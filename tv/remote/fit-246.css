@@ -36,3 +36,91 @@ body[data-tab=quiz] .player-summary .stat-grid b{font-size:18px}
 body[data-tab=quiz] .game-pause{margin:6px 0}
 @media(orientation:landscape) and (max-height:500px){.live-question .answers:not(.people){grid-template-columns:repeat(4,minmax(0,1fr));max-width:520px;margin-inline:auto}.live-question .answer:not(.person){min-height:44px}.live-question .question-image{height:max(100px,22vh)}}
 @media(prefers-reduced-motion:reduce){.answer,.dpad button{transition:none!important}}
+
+/* Majlis remote 2.5.2 — mobile entry and question studio identity.
+   Keep connection, controls, gameplay colors, and all existing IDs intact. */
+:root{--entry-radius:18px;--entry-gap:10px}
+body[data-entry=home] main{display:flex;flex-direction:column;max-width:560px}
+body[data-entry=home] header{max-width:560px;padding-block:8px 10px;border-bottom:1px solid var(--line2);margin-bottom:14px}
+body[data-entry=home] #brand{gap:7px}
+body[data-entry=home] #brand .majlis-logo{width:38px;height:36px}
+body[data-entry=home] #brand b{font-size:16px;letter-spacing:.025em}
+body[data-entry=home] #status{font-size:12px;min-height:34px!important;padding:5px 9px!important;border:1px solid var(--line2);border-radius:10px;opacity:1;max-width:46%!important}
+body[data-entry=home] #pair-view{order:0}
+body[data-entry=home] #quick-guide{order:1;margin:12px 0 0;padding:10px;background:transparent;border-color:var(--line2)}
+body[data-entry=home] #quick-guide .guide-head{display:none}
+body[data-entry=home] .guide-steps{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:0}
+body[data-entry=home] .guide-steps li{flex-direction:column;text-align:center;gap:4px;min-width:0}
+body[data-entry=home] .guide-steps li>div{min-width:0}
+body[data-entry=home] .guide-steps b{font-size:12px;line-height:1.4}
+body[data-entry=home] .guide-steps small{font-size:10px;line-height:1.35}
+body[data-entry=home] .step-num{width:24px;height:24px;font-size:12px;border-radius:8px}
+.entry-welcome{padding:1px 0 12px}
+.entry-welcome>small{font-size:11px;letter-spacing:.10em;color:var(--accent);font-weight:800}
+.entry-welcome h1{font-size:clamp(24px,6vw,32px);line-height:1.25;margin:5px 0 3px;letter-spacing:-.025em}
+.entry-welcome p{font-size:13px;line-height:1.5;margin:0}
+.entry-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--entry-gap);margin-bottom:12px}
+body .entry-grid .entry-tile,body #offline-question-history.entry-tile{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;text-align:start;min-width:0;width:100%;min-height:0;aspect-ratio:1;margin:0;padding:clamp(11px,3vw,17px);gap:6px;border-radius:var(--entry-radius);background:var(--surface);border:1px solid var(--line2);color:var(--text);box-shadow:none}
+body .entry-grid .entry-library{background:var(--panel);border-color:var(--accent)}
+.entry-icon{display:grid;place-items:center;flex-shrink:0;width:40px;height:40px;border-radius:12px;background:var(--panel);color:var(--accent);border:1px solid var(--line2)}
+.entry-library .entry-icon{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.entry-icon svg,.entry-connect svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.entry-tile-copy{display:flex;flex-direction:column;gap:3px;min-width:0;width:100%}
+.entry-tile-copy strong{font-size:clamp(16px,4.4vw,21px);line-height:1.3;overflow-wrap:anywhere}
+.entry-tile-copy small{font-size:clamp(11px,3vw,13px);font-weight:500;line-height:1.45;color:var(--muted)}
+.entry-tag{font-size:10px;line-height:1.4;font-weight:700;color:var(--accent)}
+body #pair-form.entry-pair{padding:13px;border:1px solid var(--line2);border-radius:var(--entry-radius);background:var(--surface)}
+.entry-pair-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.entry-pair-head h2{font-size:18px;margin:0;line-height:1.4}
+.entry-pair-head p{font-size:12px;margin:1px 0 0;line-height:1.45}
+.entry-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.entry-field{display:block;min-width:0;margin:0!important;font-size:12px;line-height:1.4;color:var(--text)}
+.entry-field>span{display:block;margin-bottom:5px}
+body #pair-form .entry-field input{display:block;width:100%;height:48px;min-height:48px;margin:0;padding:8px 6px;text-align:center;letter-spacing:.07em;border-color:var(--line2);border-radius:11px;font-variant-numeric:tabular-nums}
+body #pair-form .entry-field input#code{font-size:22px!important;letter-spacing:.09em}
+body #pair-form .entry-field input#entry-pin::placeholder{letter-spacing:0;font-size:13px}
+body #pair-form .entry-connect{display:flex;align-items:center;justify-content:center;gap:8px;font-size:16px;margin-top:10px;height:48px;border-radius:11px}
+.entry-connect svg{width:19px;height:19px}
+#pair-error{font-size:13px;margin:7px 0 0}
+@media(min-width:500px){body[data-entry=home] .entry-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.entry-grid .entry-tile{max-height:190px}}
+@media(max-width:350px){.entry-welcome{padding-bottom:9px}.entry-grid{gap:8px;margin-bottom:9px}body .entry-grid .entry-tile,body #offline-question-history.entry-tile{padding:10px}.entry-icon{width:34px;height:34px}.entry-icon svg{width:20px;height:20px}.entry-tag{font-size:9px}.entry-tile-copy small{font-size:11px}}
+/* Studio's controls use compact consistent two-column grids, no full-width checkbox inputs. */
+#modal.studio-modal{padding:max(8px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}
+.studio-modal .dialog{width:min(100%,600px);max-height:calc(100vh - 22px);max-height:calc(100dvh - 22px);padding:14px;border-radius:20px;overscroll-behavior:contain}
+.studio-modal #modal-title{font-size:22px;line-height:1.4;margin:0 0 12px;outline:none}
+.studio-modal #modal-body{min-width:0}
+.studio-modal #modal-body input[type=checkbox]{width:22px!important;height:22px;min-height:22px;flex:0 0 22px;margin:0;accent-color:var(--accent);padding:0;vertical-align:middle}
+.studio-modal #modal-body label:has(>input[type=checkbox]){display:flex;align-items:center;gap:10px;min-height:44px}
+.studio-overview{border:1px solid var(--line2);border-radius:14px;padding:10px;background:var(--bg)}
+.studio-overview p{font-size:12px;margin:0 0 7px}
+.studio-name{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:8px}
+.studio-name label{margin:0;font-size:12px;min-width:0}
+.studio-name input{margin-top:4px}
+.studio-name button{height:48px;font-size:13px}
+.studio-modal #pb-status{font-size:13px;line-height:1.5;margin:8px 0 0;overflow-wrap:anywhere}
+.studio-primary-grid,.studio-filter-grid,.studio-transfer{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.studio-primary-grid button{min-height:54px;font-size:14px}
+.studio-filter-grid label{min-width:0;margin:0;font-size:12px}
+.studio-filter-grid select{margin-top:3px;padding:8px;min-width:0}
+.studio-search{margin:10px 0 8px}
+.studio-selection{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.studio-selection button{font-size:11px;padding:6px 3px;min-height:44px}
+.studio-modal #pb-list .question-row{padding:10px;border-color:var(--line2);border-radius:14px;background:var(--bg)}
+.studio-question-title{display:flex!important;align-items:center;gap:10px;min-height:44px;margin:0 0 4px!important;font-size:15px!important;line-height:1.5;overflow-wrap:anywhere}
+.studio-modal #pb-list .question-row>small{display:block;font-size:11px;line-height:1.6}
+.studio-modal #pb-list .question-row .actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.studio-modal #pb-list .question-row .actions button{font-size:11px;padding:6px 3px}
+.studio-transfer button{font-size:13px;min-height:48px;padding:6px}
+.studio-cloud{border:1px solid var(--line2);border-radius:14px;background:var(--bg);padding:10px;margin:12px 0}
+.studio-cloud>summary{min-height:44px;display:flex;align-items:center;font-weight:800;cursor:pointer;color:var(--accent)}
+.studio-cloud>summary::before{content:'+';display:inline-block;margin-inline-end:9px;font-size:20px}
+.studio-cloud[open]>summary::before{content:'−'}
+.studio-cloud p{font-size:12px;line-height:1.6}
+.studio-cloud button{min-height:44px;margin:3px 0;font-size:13px}
+.studio-cloud>button{width:100%}
+.studio-close{width:100%;margin-top:8px}
+.studio-modal #pb-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.studio-modal #pb-options label{margin:0;min-width:0}
+.studio-modal #pb-options input{margin-top:4px;min-width:0}
+.studio-modal #pb-new-code{font-size:16px!important;letter-spacing:0;text-align:center;padding-inline:4px}
+@media(max-width:350px){.studio-modal .dialog{padding:10px}.studio-selection button,.studio-modal #pb-list .question-row .actions button{font-size:10px}}
