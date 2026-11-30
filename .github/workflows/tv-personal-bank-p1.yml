@@ -1,0 +1,19 @@
+name: Majlis personal bank P1
+on:
+  push:
+    branches: ['work/majlis-3.0-personal-banks']
+permissions:
+  contents: read
+jobs:
+  contract:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          node --check tv/remote/app.js
+          node --check tv/remote/personal-bank-ui.js
+          node tv/tests/personal-bank.js
+          node tv/tests/cache-247.js
