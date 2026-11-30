@@ -42,3 +42,12 @@ jobs:
       - run: python tv/tests/browser-personal-bank.py
       - run: python tv/tests/browser-question-studio.py
       - run: python tv/tests/browser-recovery-account.py
+  live-cloud:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node tv/tests/live-recovery-account.js

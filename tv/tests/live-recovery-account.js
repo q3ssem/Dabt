@@ -1,0 +1,37 @@
+/* Real external integration test, only a fresh synthetic bank; never print credentials. */
+const assert=require('node:assert/strict');
+const A=require('../shared/recovery-account.js');
+const S=require('../shared/question-studio.js');
+const B=require('../shared/personal-bank.js');
+const D=require('../shared/core.js');
+const original=global.fetch;
+global.fetch=(url,options={})=>original(url,{...options,headers:{...options.headers,Origin:'https://q3ssem.github.io'}});
+const storage=()=>{let m=new Map();return {getItem:k=>m.get(k)||null,setItem:(k,v)=>m.set(k,v),removeItem:k=>m.delete(k)}};
+let phase='init';
+(async()=>{
+ const code=A.generate(); const credentials=await A.credentials(code);
+ for(const secret of [code,A.normalize(code),credentials.email,credentials.password])console.log('::add-mask::'+secret);
+ const a=storage(),cl=B.client(a);
+ phase='create real account';await cl.register(code);const owner=cl.id();
+ assert.match(owner,/^[a-f0-9-]{36}$/);console.log('QA_SYNTHETIC_OWNER='+owner);
+ const session=JSON.parse(a.getItem('majlis:bank-session:v2'));for(const s of [session.token,session.refresh])console.log('::add-mask::'+s);
+ phase='empty bank';assert.equal(await cl.get(),null);
+ const bank=B.create(a,D);bank.name('QA MAJLIS LIVE '+owner.slice(0,8));
+ bank.put({id:B.uid(),k:'mc',t:'سؤال اختبار المزامنة',o:['أ','ب','ج','د'],a:1,s:20,studio:{folder:'اختبار',pack:'الجمعة',favorite:true}});
+ bank.put({id:B.uid(),k:'mc',tf:true,t:'سؤال الاختبار الثاني',o:[],a:0,s:10});
+ let local=bank.get();phase='write real cloud bank';let saved=await cl.put(local.name,local.questions,0);
+ bank.ack(owner,saved.revision,saved.questions,saved.display_name);
+ assert.equal(saved.revision,1);
+ phase='fresh device recovery';const b=storage(),fresh=B.client(b);
+ await fresh.recover(code,null);assert.equal(fresh.id(),owner);
+ const freshSession=JSON.parse(b.getItem('majlis:bank-session:v2'));for(const s of [freshSession.token,freshSession.refresh])console.log('::add-mask::'+s);
+ const remote=await fresh.get();assert.equal(remote.questions.length,2);assert.equal(remote.questions[0].studio.folder,'اختبار');assert.equal(remote.questions[0].studio.favorite,true);
+ phase='selected export';const selected=remote.questions.slice(0,1).map(q=>B.gameQuestion(q,D));assert.equal(selected.length,1);assert.equal(selected[0].studio,undefined);assert.equal((await fresh.get()).questions.length,2);
+ phase='offline edit then resync';const restored=B.create(b,D);restored.ack(owner,remote.revision,remote.questions,remote.display_name);
+ restored.put({...remote.questions[0],t:'سؤال اختبار بعد تعديل محلي'});
+ let edited=restored.get();saved=await fresh.put(edited.name,edited.questions,edited.revision);assert.equal(saved.revision,2);assert.equal((await cl.get()).questions[0].t,'سؤال اختبار بعد تعديل محلي');
+ phase='reject stale revision';await assert.rejects(()=>cl.put(local.name,local.questions,1));assert.equal((await cl.get()).revision,2);
+ phase='anonymous denial';const rr=await original('https://prylddivpvcsyfsqoifv.supabase.co/rest/v1/majlis_personal_banks?select=owner_id',{headers:{apikey:'sb_publishable_ncUr7VSshEaZFTn2fD7osQ_rx4vMPqF'}});assert.ok([401,403].includes(rr.status));
+ phase='remembered session';const reopened=B.client(b);assert.equal(reopened.id(),owner);assert.equal((await reopened.get()).revision,2);
+ console.log('PASS: REAL registration, cloud write, fresh device recovery, private metadata, selected export, resync, stale revision, anon denial, remembered session');
+})().catch(e=>{console.error('FAILED phase: '+phase+'; '+String(e.message).replace(/[A-Za-z0-9_-]{32,}/g,'[redacted]'));process.exitCode=1});
