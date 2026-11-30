@@ -17,3 +17,26 @@ jobs:
           node --check tv/remote/personal-bank-ui.js
           node tv/tests/personal-bank.js
           node tv/tests/cache-247.js
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit, firefox]
+    env:
+      QA_ENGINE: ${{ matrix.engine }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright==1.56.0
+      - name: Isolate unrelated Microsoft APT feed
+        run: |
+          for file in /etc/apt/sources.list.d/*.list /etc/apt/sources.list.d/*.sources; do
+            [ -f "$file" ] || continue
+            if grep -q 'packages.microsoft.com' "$file" && ! grep -Eq 'ubuntu.com|ubuntu-archive' "$file"; then sudo mv "$file" "$file.disabled"; fi
+          done
+      - run: python -m playwright install --with-deps ${{ matrix.engine }}
+      - run: python tv/tests/browser-personal-bank.py
