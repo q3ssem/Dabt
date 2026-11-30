@@ -1,0 +1,21 @@
+name: Majlis recovery accounts P1
+on:
+  push:
+    branches: ['work/majlis-2.5.1-recovery-accounts']
+permissions:
+  contents: read
+jobs:
+  contract:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          node --check tv/remote/personal-bank-ui.js
+          cmp tv/shared/recovery-account.js tv/server/accounts/recovery-account.js
+          node tv/tests/recovery-account.js
+          node tv/tests/personal-bank.js
+          node tv/tests/question-studio.js
+          node tv/tests/cache-247.js
