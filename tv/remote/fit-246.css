@@ -124,3 +124,36 @@ body #pair-form .entry-connect{display:flex;align-items:center;justify-content:c
 .studio-modal #pb-options input{margin-top:4px;min-width:0}
 .studio-modal #pb-new-code{font-size:16px!important;letter-spacing:0;text-align:center;padding-inline:4px}
 @media(max-width:350px){.studio-modal .dialog{padding:10px}.studio-selection button,.studio-modal #pb-list .question-row .actions button{font-size:10px}}
+
+/* 2.5.3: task-first question library. */
+.studio-topline{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.studio-person{display:flex;flex-direction:column;min-width:0;gap:2px}
+.studio-person strong{font-size:20px;overflow-wrap:anywhere}
+.studio-person small{font-size:12px}
+body .studio-icon-button{width:44px;min-width:44px;height:44px;min-height:44px;flex:0 0 44px;display:grid;place-items:center;padding:8px;border:1px solid var(--line2);border-radius:12px;background:var(--panel);color:var(--accent)}
+.studio-icon-button svg{width:23px;height:23px;fill:currentColor;stroke:none}
+.studio-icon-button[aria-expanded=true]{border-color:var(--accent)}
+.studio-main-actions{display:flex;gap:8px;margin:12px 0}
+.studio-main-actions #pb-new{flex:1;font-size:17px;min-height:52px}
+.studio-main-actions #pb-account{min-width:84px}
+.studio-list-head{display:flex;align-items:end;gap:8px}
+.studio-list-head .studio-search{flex:1;min-width:0;font-size:12px;margin:0}
+.studio-list-head input{margin-top:4px}
+.studio-list-head>button{flex-shrink:0;height:48px}
+.studio-more-panel{background:var(--bg);border:1px solid var(--line2);border-radius:16px;padding:10px;margin:10px 0}
+.studio-menu-title{font-weight:800;color:var(--accent);font-size:14px;display:block;margin-bottom:8px}
+.studio-question-line{display:flex;align-items:center;gap:6px}
+.studio-question-line>.studio-question-title{flex:1;min-width:0}
+body .studio-question-open{flex:1;min-width:0;text-align:start;min-height:44px;padding:4px;background:transparent;border:0;font-size:15px;overflow-wrap:anywhere;line-height:1.5}
+.studio-empty{padding:22px 12px;text-align:center;border:1px dashed var(--line2);border-radius:14px;margin:12px 0}
+.studio-empty p{font-size:12px;margin:5px 0}
+.studio-sendbar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.studio-sendbar:empty{display:none}
+.studio-recover,.studio-advanced{border:1px solid var(--line2);border-radius:12px;padding:10px;margin:12px 0;background:var(--bg)}
+.studio-recover>summary,.studio-advanced>summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:700;color:var(--accent)}
+.studio-recover>summary:before,.studio-advanced>summary:before{content:'+';margin-inline-end:8px}
+.studio-recover[open]>summary:before,.studio-advanced[open]>summary:before{content:'−'}
+.studio-editor-footer{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;position:sticky;bottom:0;background:var(--surface);padding:8px 0}
+.studio-editor-footer #pb-cancel{grid-column:1/-1}
+.studio-editor-footer button{min-height:48px;font-size:14px}
+@media(max-width:350px){.studio-main-actions #pb-account{min-width:72px}.studio-main-actions #pb-new{font-size:15px}}

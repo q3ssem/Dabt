@@ -1,0 +1,31 @@
+import os,functools,http.server,threading
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+root=Path(__file__).resolve().parents[1]
+server=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(http.server.SimpleHTTPRequestHandler,directory=str(root)))
+threading.Thread(target=server.serve_forever,daemon=True).start()
+try:
+ with sync_playwright() as p:
+  b=getattr(p,os.environ.get('QA_ENGINE','chromium')).launch()
+  c=b.new_context(viewport={'width':320,'height':568})
+  c.route('https://fonts.googleapis.com/**',lambda r:r.abort());c.route('https://fonts.gstatic.com/**',lambda r:r.abort())
+  pg=c.new_page();errors=[];pg.on('pageerror',lambda e:errors.append(str(e)))
+  pg.goto(f'http://127.0.0.1:{server.server_port}/remote/remote.html');pg.locator('#offline-personal-bank').click()
+  assert pg.locator('#pb-new').is_visible()
+  assert not pg.locator('#pb-name').is_visible() and not pg.locator('#pb-export-all').is_visible()
+  pg.locator('#pb-new').click();assert not pg.locator('#pb-seconds').is_visible()
+  pg.locator('#pb-type').select_option('tf');pg.locator('#pb-text').fill('السؤال الأول')
+  pg.locator('#pb-save-next').click();assert pg.locator('#pb-text').input_value()==''
+  pg.locator('#pb-text').fill('السؤال الثاني');pg.locator('#pb-save').click()
+  assert pg.locator('[data-pb-id]').count()==2 and not pg.locator('[data-pb-id]').first.is_visible()
+  pg.locator('#pb-select-mode').click();pg.locator('[data-pb-id]').first.check();assert '1' in pg.locator('#pb-select-mode').inner_text()
+  pg.locator('#pb-menu').click();assert pg.locator('#pb-export-all').is_visible()
+  pg.locator('#pb-menu').click();assert not pg.locator('#pb-export-all').is_visible()
+  pg.locator('#pb-select-mode').click();pg.locator('#pb-account').click();pg.locator('#pb-name').fill('كاتب')
+  pg.locator('#pb-create-recovery').click();assert pg.locator('#pb-new-code').is_visible()
+  pg.locator('#pb-create-back').click();pg.locator('#pb-account').click() if not pg.locator('#pb-setup').is_visible() else None
+  pg.locator('.studio-recover > summary').click();assert pg.locator('#pb-recovery').is_visible()
+  assert not errors,errors
+  print('PASS simple studio, no account required, save-and-next, options, selection, account recovery UI')
+  b.close()
+finally:server.shutdown();server.server_close()
