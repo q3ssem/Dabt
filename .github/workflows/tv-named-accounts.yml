@@ -1,0 +1,40 @@
+name: Majlis named accounts candidate
+on:
+  push:
+    branches: ['work/majlis-2.5.6-named-accounts']
+permissions:
+  contents: read
+jobs:
+  contract:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node tv/tests/named-account.js && node tv/tests/personal-bank.js && node tv/tests/recovery-account.js && node tv/tests/cache-247.js
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit, firefox]
+    env:
+      QA_ENGINE: ${{ matrix.engine }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright==1.56.0 websockets==15.0.1
+      - run: |
+          for file in /etc/apt/sources.list.d/*.list /etc/apt/sources.list.d/*.sources; do
+            [ -f "$file" ] || continue
+            if grep -q 'packages.microsoft.com' "$file" && ! grep -Eq 'ubuntu.com|ubuntu-archive' "$file"; then sudo mv "$file" "$file.disabled"; fi
+          done
+      - run: python -m playwright install --with-deps ${{ matrix.engine }}
+      - run: python tv/tests/browser-recovery-account.py
+      - run: python tv/tests/browser-simple-studio.py
+      - run: python tv/tests/browser-bank-answer-images.py
+      - run: python tv/tests/browser-personal-bank-connected.py

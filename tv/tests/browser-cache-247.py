@@ -25,8 +25,8 @@ try:
         pg.goto(url+'tv/index.html?tv=1',wait_until='domcontentloaded')
         pg.wait_for_function("window.DabtTV && DabtTV.version==='2.5.4'")
         pg.wait_for_function("navigator.serviceWorker.controller!==null",timeout=30000)
-        keys=pg.evaluate("""async()=>{let c=await caches.open('majlis-tv-shell-2.5.4-answer-images-p3');return (await c.keys()).map(r=>r.url)}""")
-        assert len(keys)==39,keys
+        keys=pg.evaluate("""async()=>{let c=await caches.open('majlis-tv-shell-2.5.4-named-accounts-p1');return (await c.keys()).map(r=>r.url)}""")
+        assert len(keys)==40,keys
         assert all(k.startswith(url) and '?' not in k for k in keys),keys
         pg.locator('#settings').click()
         pg.wait_for_function("document.querySelector('#local-cache').textContent.includes('38')")
