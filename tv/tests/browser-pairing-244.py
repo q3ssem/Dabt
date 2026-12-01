@@ -55,10 +55,12 @@ import time
 allow_hello=Event();allow_ack=Event();hello_seen=Event();ack_seen=Event();stats={'helloDropped':0,'ackDropped':0};hello_ids=set()
 def observe(topic,raw,broker_url):
     m=json.loads(json.loads(raw)['b'])
-    if topic.endswith('/tv') and m.get('device')=='newphone' and m.get('type')=='hello':
-        hello_ids.add(m['requestId']);hello_seen.set()
+    if topic.endswith('/tv') and m.get('kind')=='majlis-private-message-v1' and m.get('from')=='newphone' and m.get('type')=='request':
+        assert 'payload' not in m and 'entryPin' not in m
+        hello_ids.add(m['id']);hello_seen.set()
         if not allow_hello.is_set():stats['helloDropped']+=1;return True
-    if topic.endswith('/phone/newphone') and m.get('requestId') in hello_ids and (m.get('result') or {}).get('pairing')=='approved':
+    if topic.endswith('/phone/newphone') and m.get('kind')=='majlis-private-message-v1' and m.get('type')=='ack':
+        assert 'result' not in m
         ack_seen.set()
         if not allow_ack.is_set():stats['ackDropped']+=1;return True
     return False
@@ -78,7 +80,7 @@ with sync_playwright() as p:
         assert event.is_set()
     first=phone('newphone','New device','')
     first.locator('#code').fill('123456');first.locator('#pair-form button').click()
-    wait_event(hello_seen,first);first.wait_for_function('DabtRemote.snapshot()!==null');assert first.locator('.dpad').count()==0
+    wait_event(hello_seen,first);assert first.evaluate('DabtRemote.snapshot()===null');assert first.locator('.dpad').count()==0
     assert not tv.evaluate("!!DabtTV.snapshot().keys.newphone")
     allow_hello.set();wait_event(ack_seen,first)
     assert tv.evaluate("!!DabtTV.snapshot().keys.newphone")
@@ -91,9 +93,9 @@ with sync_playwright() as p:
     second=phone('pendingphone','Pending device');wait_status(second,'pending')
     assert second.locator('.dpad').count()==0 and not tv.evaluate("!!DabtTV.snapshot().keys.pendingphone")
     assert second.evaluate("async()=>{try{await DabtRemote.request('open',{});return false}catch(e){return true}}")
-    # A valid signature without approved pairing must still be refused by TV.
-    raw=second.evaluate("""()=>{let saved=JSON.parse(localStorage.getItem('dabt:remote:v2'));return JSON.stringify(DabtSec.seal({v:2,device:saved.id,requestId:'qaUnapprovedOpen',instance:DabtRemote.snapshot().instance,type:'open',payload:{},ts:DabtRemote.snapshot().ts},DabtSec.fromSecret(saved.sk)))}""")
-    tv.evaluate("raw=>DabtTV.receive('dabt/v2/123456/tv',raw)",raw)
+    # The obsolete signed plaintext protocol must be refused even on the new topic.
+    raw=second.evaluate("""()=>{let saved=JSON.parse(localStorage.getItem('dabt:remote:v2'));return JSON.stringify(DabtSec.seal({v:2,device:saved.id,requestId:'qaUnapprovedOpen',instance:'legacy-unapproved',type:'open',payload:{},ts:Date.now()},DabtSec.fromSecret(saved.sk)))}""")
+    tv.evaluate("raw=>DabtTV.receive('dabt/private-v1/123456/tv',raw)",raw)
     assert not tv.evaluate("!!DabtTV.snapshot().keys.pendingphone") and not tv.evaluate("!!DabtTV.snapshot().session")
     tv.locator('#pair-refresh').click();tv.locator('#pair-accept-pendingphone').click()
     wait_status(second,'approved');second.locator('.dpad').wait_for();first.locator('.dpad').wait_for()
