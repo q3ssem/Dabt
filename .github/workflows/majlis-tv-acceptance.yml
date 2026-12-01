@@ -80,3 +80,30 @@ jobs:
           path: tv/tests/results/
           if-no-files-found: ignore
           retention-days: 7
+
+  public-services:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'websockets==15.0.1'
+      - name: One round trip per public MQTT broker
+        working-directory: tv
+        run: python tests/public-broker-check.py
+      - name: Published Pages availability (old release)
+        if: always() && !cancelled()
+        run: |
+          curl --fail --silent --show-error --location --max-time 15 --output /dev/null --write-out 'TV HTTP %{http_code} in %{time_total}s\n' https://q3ssem.github.io/Dabt/tv/
+          curl --fail --silent --show-error --location --max-time 15 --output /dev/null --write-out 'Remote HTTP %{http_code} in %{time_total}s\n' https://q3ssem.github.io/Dabt/tv/remote/remote.html
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: majlis-public-service-check
+          path: tv/tests/results/server-check/
+          if-no-files-found: ignore
+          retention-days: 7
