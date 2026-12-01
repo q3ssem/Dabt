@@ -106,7 +106,7 @@ def setup_native_context(ctx,root,seed,broker):
     ctx.route('https://fonts.googleapis.com/**',lambda r:r.abort())
     ctx.route('https://fonts.gstatic.com/**',lambda r:r.abort())
     broker.install(ctx)
-    ctx.add_init_script('if(!sessionStorage.seeded){for(const [k,v] of Object.entries('+json.dumps(seed,ensure_ascii=True)+'))localStorage.setItem(k,JSON.stringify(v));sessionStorage.seeded=1;}')
+    ctx.add_init_script('if(location.origin===\"http://127.0.0.1:8765\"&&!sessionStorage.seeded){for(const [k,v] of Object.entries('+json.dumps(seed,ensure_ascii=True)+'))localStorage.setItem(k,JSON.stringify(v));sessionStorage.seeded=1;}')
     def watch(pg):
         pg.on('console',lambda m: print('[browser '+m.type+'] '+m.text[:500],flush=True) if m.type in ('error','warning') else None)
         pg.on('pageerror',lambda e:print('[page error] '+str(e)[:500],flush=True))
