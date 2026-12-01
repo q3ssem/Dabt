@@ -240,3 +240,9 @@ body .studio-option-remove{width:100%;min-height:44px;font-size:12px;margin-top:
 .studio-draft-row>small{color:var(--muted)}
 .studio-draft-row button,.studio-modal #pb-drafts-back,.studio-modal #pb-switch-account{min-height:44px;white-space:normal;overflow-wrap:anywhere}
 .studio-modal #pb-drafts-back,.studio-modal #pb-switch-account{width:100%;margin-top:8px}
+
+/* Folder organization: wrap controls on narrow phones. */
+.studio-modal .studio-folder-current{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.studio-modal .studio-folder-current>strong{grid-column:1/-1}
+.studio-modal .studio-folder-current button{min-width:0;white-space:normal;padding:6px;font-size:12px;overflow-wrap:anywhere}
+.studio-modal #pb-copy-confirm,.studio-modal #pb-copy-back,.studio-modal #pb-move-confirm,.studio-modal #pb-move-back{width:100%;margin-top:8px;min-height:44px}
