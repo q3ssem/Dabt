@@ -85,7 +85,16 @@ jobs:
           assert.equal(chromium.revision, process.env.CHROMIUM_REVISION);
           assert.equal(chromium.browserVersion, process.env.CHROMIUM_VERSION);
           NODE
-          ./node_modules/.bin/playwright install --with-deps --no-shell chromium
+          timeout 180 ./node_modules/.bin/playwright install --no-shell chromium
+          browser_bin=$(node -e 'console.log(require("playwright").chromium.executablePath())')
+          if ldd "$browser_bin" | grep -q 'not found'; then
+            timeout 150 ./node_modules/.bin/playwright install-deps chromium
+          fi
+          ldd "$browser_bin" > "$RUNNER_TEMP/mindlab-chromium-libraries.txt"
+          if grep -q 'not found' "$RUNNER_TEMP/mindlab-chromium-libraries.txt"; then
+            echo "::error::Chromium still has unresolved system libraries."
+            exit 1
+          fi
       - name: Open the MindLab 6 page over local HTTP and capture it
         working-directory: ${{ runner.temp }}/mindlab-chromium
         run: |
