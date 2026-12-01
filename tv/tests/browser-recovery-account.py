@@ -15,7 +15,7 @@ try:
   url=f'http://127.0.0.1:{server.server_port}/remote/remote.html'
   pg.goto(url);pg.locator('#offline-personal-bank').click();pg.locator('#pb-account').click();pg.locator('#pb-name').fill('كاتب');pg.locator('#pb-name-save').click();pg.locator('#pb-account').click()
   pg.locator('#pb-new').click();pg.locator('#pb-type').select_option('tf');pg.locator('#pb-text').fill('سؤال محلي');pg.locator('#pb-save').click()
-  pg.locator('#pb-account').click();pg.locator('#pb-create-recovery').click()
+  pg.locator('#pb-account').click();pg.locator('details.studio-recover').filter(has_text='طريقة التسجيل القديمة').locator('summary').click();pg.locator('#pb-create-recovery').click()
   code=pg.locator('#pb-new-code').input_value();assert len(code.replace('-',''))==32
   pg.locator('#pb-create-confirm').click();assert 'حفظ' in pg.locator('#pb-status').inner_text()
   pg.locator('#pb-saved-code').check();pg.locator('#pb-create-confirm').click()
@@ -25,7 +25,7 @@ try:
   assert pg.locator('[data-pb-id]').count()==1
   pg.wait_for_function("!document.querySelector('#pb-status').textContent.includes('جارٍ التنفيذ')");pg.locator('#pb-account').click();pg.locator('#pb-logout').click();pg.locator('#pb-recovery').wait_for(state='attached')
   assert pg.locator('[data-pb-id]').count()==1
-  pg.locator('#pb-account').click() if not pg.locator('#pb-setup').is_visible() else None;pg.locator('.studio-recover > summary').click()
+  pg.locator('#pb-account').click() if not pg.locator('#pb-setup').is_visible() else None;pg.locator('.studio-recover > summary').filter(has_text='دخول بالرمز الطويل').click()
   pg.locator('#pb-recovery').fill(code);pg.locator('#pb-recover').click();pg.locator('#pb-sync').wait_for(state='attached')
   assert not errors,errors
   print('PASS recovery creation confirmation, automatic cloud sync (mock), remembered session, local preservation and recovery')

@@ -160,3 +160,37 @@ body .studio-question-open{flex:1;min-width:0;text-align:start;min-height:44px;p
 
 /* Explicitly respect hidden question selection labels despite earlier display:flex!important. */
 .studio-modal #pb-list [hidden]{display:none!important}
+
+/* 2.5.5: option-level photos remain beside the answer fields, not hidden in settings. */
+.studio-modal #pb-options[hidden]{display:none!important}
+.studio-modal #pb-options .studio-option-card{min-width:0;border:1px solid var(--line2);border-radius:12px;padding:8px;background:var(--bg)}
+.studio-option-card>label{display:block;font-size:13px;font-weight:700;margin:0}
+.studio-option-card>input:not([type=file]){width:100%;margin:5px 0}
+body .studio-option-photo{display:flex;align-items:center;justify-content:center;gap:5px;width:100%;min-height:44px;padding:5px;font-size:12px;background:var(--surface);border:1px solid var(--line2);border-radius:9px}
+.studio-option-photo svg{width:20px;height:20px;flex-shrink:0;fill:none;stroke:var(--accent);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.studio-option-preview:empty{display:none}
+.studio-option-preview img{display:block;width:100%;height:96px;object-fit:contain;margin-top:6px;border-radius:7px;background:var(--surface)}
+body .studio-option-remove{width:100%;min-height:44px;font-size:12px;margin-top:5px}
+.studio-modal .studio-option-card [hidden]{display:none!important}
+.studio-modal .studio-preview-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.studio-preview-answer{display:flex;flex-direction:column;justify-content:center;align-items:center;min-width:0;min-height:70px;gap:5px}
+.studio-preview-answer img{max-width:100%;width:100%;height:100px;object-fit:contain}
+.studio-preview-answer span{overflow-wrap:anywhere;max-width:100%}
+
+.studio-answer-buttons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:6px}.studio-answer-buttons[hidden],.studio-modal #pb-answer[hidden]{display:none!important}body .studio-correct-choice{min-height:44px;font-size:13px}body .studio-correct-choice[aria-pressed=true]{border-color:var(--accent);color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+
+/* Compact account entry and truthful local/cloud status. */
+.studio-sync-card{display:flex;align-items:center;gap:8px;border:1px solid var(--line2);background:var(--bg);border-radius:12px;padding:9px;margin:7px 0;min-width:0}
+.studio-sync-dot{width:9px;height:9px;border-radius:50%;flex:0 0 9px;background:#8a8d91}
+.studio-sync-card[data-state=saved] .studio-sync-dot{background:#28a76a}
+.studio-sync-card[data-state=pending] .studio-sync-dot{background:#d59b35}
+.studio-sync-copy{min-width:0;flex:1;display:flex;flex-direction:column;gap:3px}
+.studio-sync-copy strong{font-size:13px;overflow-wrap:anywhere}
+.studio-sync-copy small{font-size:11px;line-height:1.5}
+.studio-sync-card button{min-height:44px;flex:0 0 auto;padding:6px 9px;font-size:12px}
+.studio-named-actions{display:grid;gap:7px;margin:10px 0}
+.studio-named-actions button{width:100%;min-height:48px}
+.studio-account-help{font-size:12px;line-height:1.6}
+.studio-modal #pb-named-submit,.studio-modal #pb-named-back,.studio-modal #pb-upgrade-submit,.studio-modal #pb-upgrade-back{width:100%;min-height:48px;margin:4px 0}
+.studio-modal #pb-setup .studio-name{margin-top:10px}
+.studio-modal #pb-setup .studio-cloud{margin:0}

@@ -35,6 +35,7 @@ def route_ws(ws):
 def setup(ctx,seed):
     def route(r):
         u=urlparse(r.request.url)
+        if u.scheme in ('blob','data'):return r.continue_()
         if u.netloc!='127.0.0.1:8765':return r.abort()
         f=(root/unquote(u.path).lstrip('/')).resolve()
         if f.is_dir():f=f/'index.html'
@@ -73,8 +74,18 @@ with sync_playwright() as p:
     host.locator('#personal-bank').click()
     for title in ['سؤال خاص أول','سؤال خاص ثان']:
         host.locator('#pb-new').click()
-        host.locator('#pb-type').select_option('tf')
         host.locator('#pb-text').fill(title)
+        if title=='سؤال خاص أول':
+            for i in range(4):
+                host.locator('#pb-o'+str(i)).fill('إجابة '+str(i+1))
+            import base64
+            raw=base64.b64decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aB9kAAAAASUVORK5CYII=')
+            host.locator('#pb-option-image-0').set_input_files({'name':'option.png','mimeType':'image/png','buffer':raw})
+            host.wait_for_function("!document.querySelector('#pb-save').disabled")
+            assert host.locator('#pb-option-preview-0 img').count()==1,(host.locator('#pb-status').inner_text(),errors)
+            host.wait_for_function("document.querySelector('#pb-option-preview-0 img').naturalWidth>0")
+        else:
+            host.locator('#pb-type').select_option('tf')
         host.locator('#pb-save').click()
     assert host.locator('[data-pb-id]').count()==2
     host.locator('#pb-select-mode').click()
@@ -87,6 +98,8 @@ with sync_playwright() as p:
     assert sum(q['t']=='سؤال خاص أول' for q in qs)==1,qs
     assert all(q['t']!='سؤال خاص ثان' for q in qs)
     assert all('studio' not in q for q in qs)
+    assert next(q for q in qs if q['t']=='سؤال خاص أول')['oi'][0].startswith('data:image/jpeg;base64,')
+    assert next(q for q in qs if q['t']=='سؤال خاص أول')['oi'][0]==host.evaluate("JSON.parse(localStorage.getItem('majlis:personal-bank:v1')).questions.find(q=>q.t==='سؤال خاص أول').oi[0]")
     assert host.locator('[data-pb-id]').count()==2
     host.locator('#pb-send-all').click()
     host.wait_for_function("document.querySelector('#pb-status')?.textContent.includes('وصل 2 من 2')")
