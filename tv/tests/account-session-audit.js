@@ -1,0 +1,14 @@
+const assert=require('node:assert/strict'),N=require('../shared/named-account.js'),A=require('../shared/recovery-account.js'),B=require('../shared/personal-bank.js'),D=require('../shared/core.js');
+const KEY='majlis:bank-session:v2',storage=()=>{let m=new Map();return {getItem:k=>m.get(k)||null,setItem:(k,v)=>m.set(k,v),removeItem:k=>m.delete(k)}};
+const session=(id,expired=false)=>JSON.stringify({id,token:'QA access '+id,refresh:'QA refresh '+id,expires:Date.now()+(expired?-1000:3600000),kind:'named'});
+const result=(id)=>({access_token:'QA fresh '+id,refresh_token:'QA rotate '+id,expires_in:3600,user:{id,email:'qa@named.majlis.invalid'}});
+const reply=(data,status=200)=>new Response(JSON.stringify(data),{status});
+let next,entered;global.fetch=(url,o)=>{let path=new URL(url).pathname;if(path.endsWith('/token'))return new Promise(resolve=>{next=resolve;if(entered)entered()});if(path.endsWith('/logout'))return Promise.resolve(reply({}));return Promise.resolve(reply([]))};
+(async()=>{let s=storage();s.setItem(KEY,session('one',true));let c=B.client(s);let started=new Promise(r=>entered=r),pending=c.get();await started;c.logout();next(reply(result('one')));await assert.rejects(pending);assert.equal(s.getItem(KEY),null);assert.equal(c.id(),null);
+s=storage();s.setItem(KEY,session('one'));c=B.client(s);s.setItem(KEY,session('two'));c.logout();assert.equal(JSON.parse(s.getItem(KEY)).id,'two');
+s=storage();s.setItem(KEY,session('one',true));c=B.client(s);started=new Promise(r=>entered=r);pending=c.get();await started;s.setItem(KEY,session('two'));next(reply(result('one')));await assert.rejects(pending);assert.equal(JSON.parse(s.getItem(KEY)).id,'two');
+s=storage();c=B.client(s);started=new Promise(r=>entered=r);pending=c.loginNamed('qa_one','QA password sample','one');await started;next(reply(result('two')));await assert.rejects(pending,/حساب آخر/);assert.equal(s.getItem(KEY),null);
+s=storage();c=B.client(s);started=new Promise(r=>entered=r);pending=c.recover('0123456789abcdef0123456789abcdef','one');await started;next(reply(result('one')));assert.equal(await pending,'one');
+const b=B.create(storage(),D);b.name('QA');b.put({id:B.uid(),t:'original',k:'mc',tf:true,a:0,s:20,img:'data:image/png;base64,AAAA'});const base=b.get().questions,local=base.map(q=>({...q,t:'local'})),remote=base.map(q=>({...q,t:'remote'}));let m=B.merge(base,local,remote);for(let i=0;i<5;i++){m=B.merge(base,local,m.questions);assert.equal(m.questions.length,2);assert.equal(m.questions.filter(q=>q.t==='local').length,1);assert.equal(m.questions.filter(q=>q.img).length,2)}
+console.log('PASS logout during refresh, stale tab logout, cross-tab refresh, owner mismatch, legacy recovery, five lost acknowledgement retries and image preservation')
+})().catch(e=>{console.error(e);process.exitCode=1});
