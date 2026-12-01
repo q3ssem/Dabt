@@ -2,6 +2,12 @@ name: MindLab 6 Chromium CI
 
 on:
   workflow_dispatch:
+    inputs:
+      river:
+        description: "Test the original River R08 ZIP after the Chromium runner proof"
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: read
@@ -98,7 +104,7 @@ jobs:
           const { join } = require('node:path');
           module.exports = defineConfig({
             testDir: '.',
-            testMatch: 'foundation.spec.cjs',
+            testMatch: process.env.RIVER_FIXTURE ? 'river.spec.cjs' : 'foundation.spec.cjs',
             outputDir: join(process.env.EVIDENCE, 'test-results'),
             reporter: [['line'], ['json'], ['html']],
             workers: 1,
@@ -118,7 +124,7 @@ jobs:
             },
             webServer: {
               command: 'python3 ' + JSON.stringify(join(__dirname, 'serve.py')),
-              cwd: join(process.env.GITHUB_WORKSPACE, 'mindlab6', 'dist'),
+              cwd: process.env.RIVER_FIXTURE || join(process.env.GITHUB_WORKSPACE, 'mindlab6', 'dist'),
               url: 'http://127.0.0.1:8765/',
               reuseExistingServer: false,
               timeout: 10000
@@ -161,6 +167,87 @@ jobs:
           });
           SPEC
           ./node_modules/.bin/playwright test
+      - name: Verify and test the original River R08 archive
+        if: inputs.river
+        working-directory: ${{ runner.temp }}/mindlab-chromium
+        env:
+          RIVER_ARCHIVE_URL: ${{ secrets.MINDLAB_RIVER_ARCHIVE_URL }}
+          RIVER_SHA256: '022ba969727192b6dcdcadd5c63d7b95b31828e161716524671cb61c63cc7676'
+        run: |
+          if [[ -z "$RIVER_ARCHIVE_URL" ]]; then
+            echo "::error::The Runner needs the private River R08 package URL in MINDLAB_RIVER_ARCHIVE_URL."
+            exit 1
+          fi
+          zip_path="$RUNNER_TEMP/mindlab-chromium/river.zip"
+          trap 'rm -f "$zip_path"' EXIT
+          export RIVER_FIXTURE="$RUNNER_TEMP/mindlab-chromium/river"
+          export EVIDENCE="$EVIDENCE/river"
+          export PLAYWRIGHT_HTML_OUTPUT_DIR="$EVIDENCE/playwright-report"
+          export PLAYWRIGHT_JSON_OUTPUT_FILE="$EVIDENCE/results.json"
+          mkdir -p "$RIVER_FIXTURE" "$EVIDENCE"
+          curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' \
+            --max-time 120 --max-filesize 43000000 --output "$zip_path" "$RIVER_ARCHIVE_URL"
+          unset RIVER_ARCHIVE_URL
+          printf '%s  %s\n' "$RIVER_SHA256" "$zip_path" | sha256sum --check
+          python3 - "$zip_path" <<'PYTHON'
+          import hashlib
+          import json
+          import os
+          import sys
+          from pathlib import Path
+          from zipfile import ZipFile
+
+          prefix = "pz_river_R08/"
+          manifest = prefix + "SHA256SUMS.txt"
+          entry = "pz_river_R08.html"
+          with ZipFile(sys.argv[1]) as package:
+              members = [item.filename for item in package.infolist() if not item.is_dir()]
+              if len(members) != 53 or len(set(members)) != 53 or package.testzip() is not None:
+                  raise RuntimeError("Unexpected River ZIP content")
+              verified = set()
+              for line in package.read(manifest).decode().splitlines():
+                  expected, name = line.split(maxsplit=1)
+                  path = prefix + name.lstrip("*").removeprefix("./")
+                  actual = hashlib.sha256(package.read(path)).hexdigest()
+                  if expected != actual or path in verified:
+                      raise RuntimeError("Manifest mismatch for " + path)
+                  verified.add(path)
+              if verified != set(members) - {manifest}:
+                  raise RuntimeError("Internal ZIP manifest is incomplete")
+              Path(os.environ["RIVER_FIXTURE"], entry).write_bytes(package.read(prefix + entry))
+
+          evidence = {
+              "puzzleId": "pz_river",
+              "revision": "R08",
+              "sha256": os.environ["RIVER_SHA256"],
+              "internalMembersVerified": len(verified),
+              "centralInventoryFile": "GENESIS_ZERO_GATE_INVENTORY.json",
+              "centralInventoryId": "libfile_6fb7572fbaec8191baa2d4bbbd52e50e",
+          }
+          Path(os.environ["EVIDENCE"], "package.json").write_text(json.dumps(evidence, indent=2) + "\n")
+          PYTHON
+          cp "$GITHUB_WORKSPACE/mindlab6/qa/chromium/river.spec.cjs" .
+          result=0
+          ./node_modules/.bin/playwright test || result=$?
+          node - "$result" <<'NODE'
+          const { writeFileSync } = require('node:fs');
+          const { join } = require('node:path');
+          const { EVIDENCE, GITHUB_SHA, GITHUB_SERVER_URL, GITHUB_REPOSITORY, GITHUB_RUN_ID, RIVER_SHA256 } = process.env;
+          const passed = process.argv[2] === '0';
+          const evidence = {
+            phase: 'foundation-puzzle',
+            sourceCommit: GITHUB_SHA,
+            coverageTarget: 86,
+            testedPuzzleIdentities: ['pz_river'],
+            passedPuzzleIdentities: passed ? ['pz_river'] : [],
+            packageSha256: { pz_river: RIVER_SHA256 },
+            runUrl: GITHUB_SERVER_URL + '/' + GITHUB_REPOSITORY + '/actions/runs/' + GITHUB_RUN_ID,
+            result: passed ? 'PASS' : 'FAIL',
+            nextPhase: passed ? 'calibration' : 'reproduce-foundation-failure'
+          };
+          writeFileSync(join(EVIDENCE, 'checkpoint.json'), JSON.stringify(evidence, null, 2) + '\n');
+          NODE
+          exit "$result"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
