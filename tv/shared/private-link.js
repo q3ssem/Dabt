@@ -5,8 +5,8 @@ var TTL=90000,MAX_PENDING=50,MAX_ACTIVE=50;
 function parsed(raw){if(typeof raw!=='string'&&typeof raw!=='object')return null;if((typeof raw==='string'?raw:JSON.stringify(raw)).length>C.maxWire)return null;return S.parse(raw)}
 function tv(identity,room,instance,boot,clock){
  clock=clock||Date.now;var pending=new Map(),active=new Map(),retired=new Map(),rev=0,closed=false;
- function cleanup(){var now=clock();pending.forEach(function(p,k){if(now-p.at>TTL){p.channel.close();pending.delete(k)}});retired.forEach(function(at,k){if(now-at>TTL)retired.delete(k)})}
- function announcement(){if(closed)throw Error('القناة مقفلة');return S.seal({kind:'majlis-discovery-v1',room:room,instance:instance,boot:boot,rev:++rev,ts:clock()},identity)}
+ function cleanup(){var now=clock();pending.forEach(function(p,k){if(now-p.at>TTL){p.channel.close();pending.delete(k)}});retired.forEach(function(at,k){if(now-at>TTL)retired.delete(k)});active.forEach(function(p,id){if(now-p.at>2*TTL)remove(id)});while(retired.size>200)retired.delete(retired.keys().next().value)}
+ function announcement(sequence){if(closed)throw Error('القناة مقفلة');if(sequence!==undefined){if(!Number.isSafeInteger(sequence)||sequence<=rev)throw Error('تسلسل اكتشاف غير صالح');rev=sequence}else rev++;return S.seal({kind:'majlis-discovery-v1',room:room,instance:instance,boot:boot,rev:rev,ts:clock()},identity)}
  function receive(raw,allowedIdentity){
   if(closed)return null;cleanup();var p=parsed(raw);if(!p)return null;var b=p.body;
   if(b.kind==='majlis-private-key-v1'){
@@ -25,7 +25,7 @@ function tv(identity,room,instance,boot,clock){
   if(b.kind!=='majlis-private-message-v1'||b.room!==room||b.instance!==instance||b.to!=='screen'||typeof b.from!=='string'||!allowedIdentity(b.from,p.key))return null;
   var id=b.from,k=id+'|'+b.fromBox,old=active.get(id),item=old&&old.box===b.fromBox?old:pending.get(k);
   if(!item||item.key!==p.key)return null;
-  var opened=item.channel.open(raw,id);if(!opened||opened.type!=='request')return null;
+  var opened=item.channel.open(raw,id);if(!opened||opened.type!=='request')return null;if(!opened.duplicate){var body=opened.payload;if(!body||body.v!==2||body.device!==id||body.requestId!==opened.id||body.instance!==instance||!Number.isFinite(body.ts)||Math.abs(clock()-body.ts)>30000)return null}item.at=clock();
   if(item!==old){
    if(opened.duplicate||!opened.payload||opened.payload.type!=='hello'||opened.payload.device!==id||opened.payload.requestId!==opened.id||opened.payload.instance!==instance)return null;
    if(old){old.channel.close();retired.set(id+'|'+old.box,clock())}else if(active.size>=MAX_ACTIVE)return null;
