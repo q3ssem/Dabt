@@ -4,7 +4,7 @@ returns table(display_name text, revision bigint, studio_version integer)
 language plpgsql security invoker set search_path='' as $$
 declare u uuid:=auth.uid(); old_questions jsonb:='[]'; old_revision bigint:=0; old_version int:=2; next_questions jsonb; n int; 
 begin
- if u is null or p_revision is null or p_revision<0 or p_revision>=9007199254740991 or p_name is null or char_length(p_name) not between 1 and 24 or jsonb_typeof(p_upserts) is distinct from 'array' or p_order is null or cardinality(p_order)>120 or jsonb_array_length(p_upserts)>120 then raise exception 'invalid delta'; end if;
+ if u is null or p_revision is null or p_revision<0 or p_revision>=9007199254740991 or p_name is null or char_length(p_name) not between 1 and 24 or jsonb_typeof(p_upserts) is distinct from 'array' or p_order is null or cardinality(p_order)>120 or jsonb_array_length(p_upserts)>120 or octet_length(p_upserts::text)>2000000 then raise exception 'invalid delta'; end if;
  if exists(select 1 from unnest(p_order) x where x is null or x !~ '^pb_[a-f0-9]{32}$') or cardinality(p_order)<>(select count(distinct x) from unnest(p_order) x) then raise exception 'invalid order'; end if;
  if exists(select 1 from jsonb_array_elements(p_upserts) q where jsonb_typeof(q) is distinct from 'object' or jsonb_typeof(q->'studio') is distinct from 'object' or q->>'id' is null or not ((q->>'id')=any(p_order))) or jsonb_array_length(p_upserts)<>(select count(distinct q->>'id') from jsonb_array_elements(p_upserts) q) then raise exception 'invalid upserts'; end if;
  select b.questions,b.revision,b.studio_version into old_questions,old_revision,old_version from public.majlis_personal_banks b where b.owner_id=u for update;

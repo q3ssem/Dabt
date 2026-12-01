@@ -1,6 +1,6 @@
 import os,functools,http.server,threading
 from pathlib import Path
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import sync_playwright, expect
 root=Path(__file__).resolve().parents[1]
 server=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(http.server.SimpleHTTPRequestHandler,directory=str(root)))
 threading.Thread(target=server.serve_forever,daemon=True).start()
@@ -15,15 +15,15 @@ try:
   assert not pg.locator('#pb-name').is_visible() and not pg.locator('#pb-export-all').is_visible()
   pg.locator('#pb-new').click();assert not pg.locator('#pb-seconds').is_visible()
   pg.locator('#pb-type').select_option('tf');pg.locator('#pb-text').fill('السؤال الأول')
-  pg.locator('#pb-save-next').click();assert pg.locator('#pb-text').input_value()==''
+  pg.locator('#pb-save-next').click();expect(pg.locator('#pb-text')).to_have_value('')
   pg.locator('#pb-text').fill('السؤال الثاني');pg.locator('#pb-save').click()
-  assert pg.locator('[data-pb-id]').count()==2,(pg.locator('#pb-status').inner_text(),errors)
+  expect(pg.locator('[data-pb-id]')).to_have_count(2)
   assert not pg.locator('[data-pb-id]').first.is_visible(),'selection checkbox visible outside selection mode'
   pg.locator('#pb-select-mode').click();pg.locator('[data-pb-id]').first.check();assert '1' in pg.locator('#pb-select-mode').inner_text()
   pg.locator('#pb-menu').click();assert pg.locator('#pb-export-all').is_visible()
   pg.locator('#pb-menu').click();assert not pg.locator('#pb-export-all').is_visible()
   pg.locator('#pb-select-mode').click();pg.locator('#pb-account').click();pg.locator('#pb-name').fill('كاتب')
-  pg.locator('#pb-create-recovery').click();assert pg.locator('#pb-new-code').is_visible()
+  pg.locator('#pb-create-recovery').click();expect(pg.locator('#pb-new-code')).to_be_visible()
   pg.locator('#pb-create-back').click();pg.locator('#pb-account').click() if not pg.locator('#pb-setup').is_visible() else None
   pg.locator('.studio-recover > summary').click();assert pg.locator('#pb-recovery').is_visible()
   assert not errors,errors

@@ -1,6 +1,6 @@
 import os,json,functools,http.server,threading
 from pathlib import Path
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import sync_playwright, expect
 root=Path(__file__).resolve().parents[1]
 server=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(http.server.SimpleHTTPRequestHandler,directory=str(root)))
 threading.Thread(target=server.serve_forever,daemon=True).start()
@@ -15,7 +15,7 @@ try:
   pg.goto(origin+'/remote/remote.html')
   pg.locator('#offline-personal-bank').click()
   pg.locator('#pb-account').click();pg.locator('#pb-name').fill('كاتب الاختبار')
-  pg.locator('#pb-name-save').click();pg.locator('#pb-account').click()
+  pg.locator('#pb-name-save').click();expect(pg.locator('#pb-status')).to_have_text('تم حفظ الاسم');pg.locator('#pb-account').click()
   pg.locator('#pb-new').click()
   pg.locator('#pb-text').fill('ما عاصمة السعودية؟')
   for i,v in enumerate(['الرياض','جدة','الدمام','مكة']):pg.locator('#pb-o'+str(i)).fill(v)
@@ -24,7 +24,7 @@ try:
   pg.locator('#pb-new').click();pg.locator('#pb-type').select_option('tf')
   pg.locator('#pb-text').fill('الأرض تدور حول الشمس')
   pg.locator('#pb-save').click()
-  assert pg.locator('[data-pb-id]').count()==2
+  expect(pg.locator('[data-pb-id]')).to_have_count(2)
   pg.locator('#pb-select-mode').click();pg.locator('[data-pb-id]').first.check();pg.locator('#pb-menu').click()
   with pg.expect_download() as dl:pg.locator('#pb-export').click()
   selected=json.loads(Path(dl.value.path()).read_text())
@@ -36,12 +36,12 @@ try:
   server.shutdown();server.server_close()
   pg.reload(wait_until='domcontentloaded')
   pg.locator('#offline-personal-bank').click()
-  assert pg.locator('[data-pb-id]').count()==2
+  expect(pg.locator('[data-pb-id]')).to_have_count(2)
   pg.locator('#pb-new').click();pg.locator('#pb-type').select_option('tf');pg.locator('#pb-text').fill('سؤال بدون إنترنت');pg.locator('#pb-save').click()
-  assert pg.locator('[data-pb-id]').count()==3
+  expect(pg.locator('[data-pb-id]')).to_have_count(3)
   pg.locator('#pb-close').click();pg.reload(wait_until='domcontentloaded')
   pg.locator('#offline-personal-bank').click()
-  assert pg.locator('[data-pb-id]').count()==3
+  expect(pg.locator('[data-pb-id]')).to_have_count(3)
   assert not errors,errors
   print(json.dumps({'offlineOriginStopped':True,'withoutPairing':True,'persisted':3,'selectedExport':True,'allExport':True,'pageErrors':errors}))
   b.close()
