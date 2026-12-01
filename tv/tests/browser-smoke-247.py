@@ -89,7 +89,15 @@ try:
             stage='replay';tv.wait_for_function("DabtTV.snapshot().session.phase==='final'");old=tv.evaluate("DabtTV.snapshot().session.id");tv.locator('#replay-session').click();tv.locator('#confirm-yes').click();tv.wait_for_function("DabtTV.snapshot().session.phase==='lobby' && DabtTV.snapshot().archives.length===1")
             assert tv.evaluate("DabtTV.snapshot().session.id")!=old and tv.evaluate("DabtTV.snapshot().session.players.every(p=>p.score===0)")
             assert tv.evaluate("DabtTV.snapshot().bank.questions.length")==1
-            stage='archive';tv.locator('#home').click();tv.locator('#history').click();tv.locator('#open-'+old).click();layout(tv,1280,720,'archive');tv.reload();tv.wait_for_function('window.DabtTV && DabtTV.snapshot().archives.length===1');print(json.dumps(broker.diagnostics()),flush=True);broker.assert_clean();assert not errors,errors
+            stage='history-backup';tv.locator('#home').click();tv.locator('#history').click();tv.locator('#history-backup').click();tv.locator('#history-pass').fill('QA history backup phrase 274');tv.locator('#history-pass-confirm').fill('QA history backup phrase 274')
+            with tv.expect_download(timeout=30000) as capture:tv.locator('#history-backup-go').click()
+            backup_file=capture.value.path();envelope=json.loads(backup_file.read_text());assert envelope['kind']=='majlis-encrypted-history-v1' and 'archives' not in envelope
+            tv.locator('#history-backup-close').click()
+            with tv.expect_file_chooser() as choose:tv.locator('#history-restore').click()
+            choose.value.set_files(backup_file);tv.locator('#history-pass').fill('QA wrong backup phrase 274');tv.locator('#history-backup-go').click();tv.wait_for_function("document.querySelector('#history-backup-status').textContent.includes('تعذر فك')")
+            assert tv.evaluate("DabtTV.snapshot().archives.length")==1
+            tv.locator('#history-pass').fill('QA history backup phrase 274');tv.locator('#history-backup-go').click();tv.locator('#modal').wait_for(state='hidden');assert tv.evaluate("DabtTV.snapshot().archives.length")==1
+            stage='archive';tv.locator('#open-'+old).click();layout(tv,1280,720,'archive');tv.reload();tv.wait_for_function('window.DabtTV && DabtTV.snapshot().archives.length===1');print(json.dumps(broker.diagnostics()),flush=True);broker.assert_clean();assert not errors,errors
             result={'passed':True,'browser':b.version,'transport':'3 independent loopback native WebSocket MQTT brokers','physicalTV':False,'physicalPhone':False,'publicBrokers':False,'pageErrors':errors,'layouts':layouts,'flow':'join two phones, ready gate, pause/resume, answer, ranking, replay, archive, reload'}
             (out/'browser-smoke.json').write_text(json.dumps(result,indent=2));print(json.dumps(result,indent=2))
         except Exception:
