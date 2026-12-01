@@ -60,7 +60,7 @@ broker=LocalBrokers()
 try:
     with sync_playwright() as p:
         b=p.chromium.launch(**({'executable_path':os.environ['DABT_CHROMIUM_PATH']} if os.environ.get('DABT_CHROMIUM_PATH') else {}))
-        ctx=b.new_context(viewport={'width':1920,'height':1080});setup(ctx,{'dabt:v2':seed});tv=ctx.new_page();monitor(tv)
+        ctx=b.new_context(bypass_csp=True,viewport={'width':1920,'height':1080});setup(ctx,{'dabt:v2':seed});tv=ctx.new_page();monitor(tv)
         try:
             stage='home';tv.goto('http://127.0.0.1:8765/?tv=1');tv.locator('#kahoot').wait_for();assert tv.locator('#version').inner_text()=='2.7.4'
             for w,h in [(1280,720),(1920,1080),(3840,2160)]:layout(tv,w,h,'home')
@@ -68,7 +68,7 @@ try:
             tv.set_viewport_size({'width':1920,'height':1080});tv.locator('#kahoot').click()
             stage='join';phones=[]
             for i,name in enumerate(['أحمد','بدر']):
-                c=b.new_context(viewport={'width':390,'height':844},is_mobile=True,has_touch=True);setup(c,{'dabt:remote:v2':{'id':f'phone{i}','code':('' if i==0 else '123456'),'av':-1,'brokers':BROKERS}});ph=c.new_page();monitor(ph);ph.goto('http://127.0.0.1:8765/?remote=1');
+                c=b.new_context(bypass_csp=True,viewport={'width':390,'height':844},is_mobile=True,has_touch=True);setup(c,{'dabt:remote:v2':{'id':f'phone{i}','code':('' if i==0 else '123456'),'av':-1,'brokers':BROKERS}});ph=c.new_page();monitor(ph);ph.goto('http://127.0.0.1:8765/?remote=1');
                 if i==0:
                     ph.locator('#pair-form').wait_for();layout(ph,320,568,'pair');ph.locator('#code').fill('١٢٣٤٥٦');ph.locator('#pair-form button[type=submit]').click()
                 ph.wait_for_function('window.DabtRemote && DabtRemote.snapshot()');ph.locator('[data-tab="quiz"]').click();ph.locator('#player-name').fill(name);ph.locator(f'[data-avatar="{i}"]').click();ph.locator('#join').click();tv.wait_for_function('id=>DabtTV.snapshot().session.players.some(p=>p.id===id)',arg=f'phone{i}');phones.append(ph)
