@@ -69,9 +69,9 @@ seed=json.loads(subprocess.check_output(['node','-e',"const D=require('./shared/
 seed['config']['brokers']=BROKERS
 broker=LocalBrokers(observe)
 with sync_playwright() as p:
-    b=p.chromium.launch();tc=b.new_context(viewport={'width':1280,'height':720});setup(tc,{'dabt:v2':seed});tv=tc.new_page();monitor(tv);tv.goto('http://127.0.0.1:8765/?tv=1')
+    b=p.chromium.launch();tc=b.new_context(bypass_csp=True,viewport={'width':1280,'height':720});setup(tc,{'dabt:v2':seed});tv=tc.new_page();monitor(tv);tv.goto('http://127.0.0.1:8765/?tv=1')
     def phone(pid,name,code='123456'):
-        c=b.new_context(viewport={'width':390,'height':844},is_mobile=True,has_touch=True);setup(c,{'dabt:remote:v2':{'id':pid,'code':code,'name':name,'av':0,'brokers':BROKERS}})
+        c=b.new_context(bypass_csp=True,viewport={'width':390,'height':844},is_mobile=True,has_touch=True);setup(c,{'dabt:remote:v2':{'id':pid,'code':code,'name':name,'av':0,'brokers':BROKERS}})
         pg=c.new_page();monitor(pg);pg.goto('http://127.0.0.1:8765/?remote=1');return pg
     def wait_status(ph,s):ph.wait_for_function('s=>window.DabtRemote && DabtRemote.pairingStatus()===s',arg=s,timeout=25000)
     def wait_event(event,ph):
