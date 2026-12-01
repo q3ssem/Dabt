@@ -19,3 +19,17 @@ org.copyFolder('علوم','نسخة');let copies=org.get().questions.filter(q=>q
 org.moveWithinFolder(two,-1);assert.equal(org.get().questions.filter(q=>q.studio.folder==='علوم')[0].id,two);org.moveQuestions([one],'نسخة');assert.equal(org.get().drafts[0].q.studio.folder,'نسخة');org.removeFolder('نسخة');assert.equal(org.get().questions.length,4);assert.equal(org.get().drafts[0].q.studio.folder,'');assert.equal(org.get().folders.length,1);
 let snap=B.secureSnapshot(org.get(),D);assert.equal(snap.questions.length,4);assert.equal(snap.drafts.length,1);assert.equal(snap.folders[0].name,'علوم');org.adopt('owner-org',0,[],'منظم',org.get().questions);org.acceptSecure('owner-org',1,'a'.repeat(64),snap);assert.equal(org.get().secureRevision,1);assert.deepEqual(B.secureSnapshot(org.get(),D),snap);assert.throws(()=>org.acceptSecure('wrong',2,'b'.repeat(64),snap));
 console.log('PASS folder clone, order, selected move, safe folder removal and secure snapshot persistence');
+
+const collisionId=B.uid(),otherId=B.uid();
+function conflictQ(id,t,f){return {id,k:'mc',tf:true,t,a:0,s:20,studio:{folder:f}}}
+const left={name:'محلي',questions:[conflictQ(collisionId,'نسخة محلية','علوم'),conflictQ(otherId,'مشترك','')],folders:[{name:'علوم',color:'blue',icon:'science'}],drafts:[{at:1,q:{id:collisionId,t:'مسودة محلية',studio:{folder:'علوم'}}},{at:2,q:{id:otherId,t:'مسودة مرتبطة',studio:{folder:''}}}]};
+const right={name:'سحابي',questions:[conflictQ(collisionId,'نسخة سحابية','علوم'),conflictQ(otherId,'مشترك','')],folders:[{name:'علوم',color:'green',icon:'book'}],drafts:[{at:3,q:{id:collisionId,t:'مسودة سحابية',studio:{folder:'علوم'}}}]};
+const leftBefore=JSON.stringify(left),rightBefore=JSON.stringify(right),merged=B.combineSecure(left,right,D).snapshot;
+assert.equal(merged.questions.length,3);assert.equal(merged.folders.length,2);assert.equal(merged.drafts.length,3);
+const localCopy=merged.questions.find(q=>q.t==='نسخة محلية');assert.notEqual(localCopy.id,collisionId);assert.equal(localCopy.studio.folder,'علوم - محلي');
+assert.equal(merged.drafts.find(d=>d.q.t==='مسودة محلية').q.id,localCopy.id);
+assert.equal(merged.drafts.find(d=>d.q.t==='مسودة مرتبطة').q.id,otherId);
+assert.equal(merged.questions.find(q=>q.id===collisionId).t,'نسخة سحابية');
+assert.equal(JSON.stringify(left),leftBefore);assert.equal(JSON.stringify(right),rightBefore);
+const many={name:'حد',questions:Array.from({length:120},(_,i)=>conflictQ(B.uid(),'سؤال '+i,'')),folders:[],drafts:[]};assert.throws(()=>B.combineSecure(many,right,D));
+console.log('PASS explicit secure conflict union: preserve divergent questions and folder colors, draft association, identical deduplication, immutable inputs and limit rejection');
