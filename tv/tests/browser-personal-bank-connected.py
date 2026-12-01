@@ -58,9 +58,9 @@ seed['config']['brokers']=BROKERS
 broker=LocalBrokers()
 with sync_playwright() as p:
     b=getattr(p,engine).launch()
-    tc=b.new_context(viewport={'width':1280,'height':720});setup(tc,{'dabt:v2':seed});tv=tc.new_page();monitor(tv);tv.goto('http://127.0.0.1:8765/?tv=1');tv.locator('#kahoot').click()
+    tc=b.new_context(bypass_csp=True,viewport={'width':1280,'height':720});setup(tc,{'dabt:v2':seed});tv=tc.new_page();monitor(tv);tv.goto('http://127.0.0.1:8765/?tv=1');tv.locator('#kahoot').click()
     def phone(pid,pin='',known=True,history=False):
-        pc=b.new_context(viewport={'width':390,'height':844},has_touch=True)
+        pc=b.new_context(bypass_csp=True,viewport={'width':390,'height':844},has_touch=True)
         saved={'id':pid,'code':'123456' if known else '','name':pid,'av':1,'brokers':BROKERS}
         if history:saved['mine']=[{'room':'123456','bankId':'pastbank','q':{'id':'pastq','t':'Old authored question','k':'mc','o':['a','b','c','d'],'a':1,'s':20,'authorId':pid,'author':pid},'status':'ok','bankName':'Past competition'}]
         setup(pc,{'dabt:remote:v2':saved});ph=pc.new_page();monitor(ph);ph.goto('http://127.0.0.1:8765/?remote=1')
