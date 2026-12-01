@@ -49,25 +49,30 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m pip install playwright
+      - run: python -m pip install playwright 'websockets==15.0.1'
       - run: python -m playwright install --with-deps "${{ matrix.engine }}"
-      - name: Bank and offline acceptance
+      - name: Offline acceptance
         working-directory: tv
         env:
           QA_ENGINE: ${{ matrix.engine }}
-        run: |
-          python tests/browser-cache-247.py
-          python tests/browser-personal-bank-connected.py
+        run: python tests/browser-cache-247.py
+      - name: Connected personal bank
+        if: always() && !cancelled()
+        working-directory: tv
+        env:
+          QA_ENGINE: ${{ matrix.engine }}
+        run: python tests/browser-personal-bank-connected.py
       - name: Family game, pairing and reconnect
-        if: matrix.engine == 'chromium'
+        if: always() && !cancelled() && matrix.engine == 'chromium'
         working-directory: tv
         run: |
-          python tests/browser-smoke-247.py
-          python tests/browser-pairing-244.py
-          python tests/browser-reconnect-244.py
-          python tests/browser-simple-studio.py
-          python tests/browser-named-account.py
-          python tests/browser-studio-lifecycle.py
+          failed=0
+          for test in browser-smoke-247 browser-pairing-244 browser-reconnect-244 browser-simple-studio browser-named-account browser-studio-lifecycle; do
+            echo "::group::$test"
+            python "tests/$test.py" || failed=1
+            echo "::endgroup::"
+          done
+          exit "$failed"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
