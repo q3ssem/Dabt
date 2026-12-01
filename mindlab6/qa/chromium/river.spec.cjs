@@ -2,6 +2,8 @@ const { expect, test } = require('@playwright/test');
 const { writeFileSync } = require('node:fs');
 
 const sizes = [[320, 550], [390, 730], [680, 310], [744, 1000], [1180, 770]];
+test.use({ actionTimeout: 4000, navigationTimeout: 10000 });
+
 const entry = '/pz_river_R08.html';
 const snapshot = page => page.evaluate(() => window.MindLab53.snapshot());
 const hint = page => page.evaluate(() => window.MindLab53.hint());
