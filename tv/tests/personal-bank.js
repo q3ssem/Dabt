@@ -31,5 +31,20 @@ assert.equal(merged.drafts.find(d=>d.q.t==='مسودة محلية').q.id,localCo
 assert.equal(merged.drafts.find(d=>d.q.t==='مسودة مرتبطة').q.id,otherId);
 assert.equal(merged.questions.find(q=>q.id===collisionId).t,'نسخة سحابية');
 assert.equal(JSON.stringify(left),leftBefore);assert.equal(JSON.stringify(right),rightBefore);
-const many={name:'حد',questions:Array.from({length:120},(_,i)=>conflictQ(B.uid(),'سؤال '+i,'')),folders:[],drafts:[]};assert.throws(()=>B.combineSecure(many,right,D));
+const many={name:'حد',questions:Array.from({length:B.maxQuestions},(_,i)=>conflictQ(B.uid(),'سؤال '+i,'')),folders:[],drafts:[]};assert.throws(()=>B.combineSecure(many,right,D));
 console.log('PASS explicit secure conflict union: preserve divergent questions and folder colors, draft association, identical deduplication, immutable inputs and limit rejection');
+
+const capRows=Array.from({length:1000},(_,i)=>conflictQ(B.uid(),'سؤال نصي '+i,''));
+const capDrafts=Array.from({length:100},(_,i)=>({at:1,q:{id:B.uid(),t:'مسودة '+i}}));
+const capSnap=B.secureSnapshot({name:'سعة',questions:capRows,folders:[],drafts:capDrafts},D);
+assert.equal(B.maxQuestions,1000);assert.equal(B.maxDrafts,100);
+assert.equal(B.capacity(capSnap).percent,100);assert.equal(B.capacity({questions:[],drafts:[]}).percent,0);
+assert.throws(()=>B.check(capRows.concat(conflictQ(B.uid(),'زيادة','')),D));
+assert.throws(()=>B.secureSnapshot({...capSnap,drafts:capDrafts.concat({at:1,q:{id:B.uid(),t:'زيادة'}})},D));
+const image='data:image/jpeg;base64,'+'A'.repeat(140000);
+assert.throws(()=>B.check(Array.from({length:14},(_,i)=>({...conflictQ(B.uid(),'صورة '+i,''),img:image})),D));
+let saved=null,fail=false,ignore=false;const capDisk={getItem:()=>saved,setItem:(k,v)=>{if(fail)throw Error('quota');if(!ignore)saved=v}};
+const cb=B.create(capDisk,D);cb.adopt('capacity-owner',0,[],'سعة',capRows);assert.equal(B.create(capDisk,D).get().questions.length,1000);
+const prior=saved;fail=true;assert.throws(()=>cb.name('غير محفوظ'),/التخزين/);assert.equal(saved,prior);assert.equal(cb.get().name,'سعة');
+fail=false;ignore=true;assert.throws(()=>cb.name('غير محفوظ'),/تأكيد/);assert.equal(saved,prior);assert.equal(cb.get().name,'سعة');
+console.log('PASS 1000 text-question and 100 draft limits, image byte cap, verified write and quota failure preservation');
