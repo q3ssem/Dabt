@@ -1,0 +1,236 @@
+{
+  "schemaVersion": 1,
+  "state": "FOUNDATION_GATE_FAILED_REPRODUCED",
+  "runner": {
+    "status": "PASS",
+    "branch": "work/mindlab-6-chromium-ci",
+    "node": "24.22.3",
+    "playwright": "1.62.1",
+    "chromium": "151.0.7922.34",
+    "chromiumRevision": "1234",
+    "appleDeviceTesting": "NOT_EXECUTED"
+  },
+  "totals": {
+    "targetUniquePuzzleIds": 86,
+    "testedUniquePuzzleIds": 1,
+    "passedUniquePuzzleIds": 0
+  },
+  "puzzles": [
+    {
+      "id": "pz_river",
+      "revision": "R08",
+      "packageSha256": "022ba969727192b6dcdcadd5c63d7b95b31828e161716524671cb61c63cc7676",
+      "internalFilesVerified": 52,
+      "centralInventoryFile": "GENESIS_ZERO_GATE_INVENTORY.json",
+      "centralInventoryId": "libfile_6fb7572fbaec8191baa2d4bbbd52e50e",
+      "browserResult": "FAIL",
+      "firstRun": {
+        "pass": 1,
+        "fail": 9
+      },
+      "reproduction": {
+        "pass": 1,
+        "fail": 9,
+        "cases": [
+          {
+            "case": "320×550 light",
+            "status": "failed",
+            "completedChecks": 2,
+            "browserErrorCount": 0,
+            "layoutIssueCounts": {
+              "start": 2,
+              "interact": 7
+            }
+          },
+          {
+            "case": "320×550 dark",
+            "status": "failed",
+            "completedChecks": 2,
+            "browserErrorCount": 0,
+            "layoutIssueCounts": {
+              "start": 2,
+              "interact": 7
+            }
+          },
+          {
+            "case": "390×730 light",
+            "status": "failed",
+            "completedChecks": 2,
+            "browserErrorCount": 0,
+            "layoutIssueCounts": {
+              "start": 0,
+              "interact": 4
+            }
+          },
+          {
+            "case": "390×730 dark",
+            "status": "failed",
+            "completedChecks": 2,
+            "browserErrorCount": 0,
+            "layoutIssueCounts": {
+              "start": 0,
+              "interact": 4
+            }
+          },
+          {
+            "case": "680×310 light",
+            "status": "failed",
+            "completedChecks": 2,
+            "browserErrorCount": 0,
+            "layoutIssueCounts": {
+              "start": 2,
+              "interact": 18
+            }
+          },
+          {
+            "case": "680×310 dark",
+            "status": "failed",
+            "completedChecks": 2,
+            "browserErrorCount": 0,
+            "layoutIssueCounts": {
+              "start": 2,
+              "interact": 18
+            }
+          },
+          {
+            "case": "744×1000 light",
+            "status": "passed",
+            "completedChecks": 6,
+            "browserErrorCount": 0,
+            "layoutIssueCounts": {
+              "start": 0,
+              "interact": 0,
+              "success": 0
+            }
+          },
+          {
+            "case": "744×1000 dark",
+            "status": "failed",
+            "completedChecks": 6,
+            "browserErrorCount": 0,
+            "layoutIssueCounts": {
+              "start": 0,
+              "interact": 0,
+              "success": 0
+            }
+          },
+          {
+            "case": "1180×770 light",
+            "status": "failed",
+            "completedChecks": 6,
+            "browserErrorCount": 0,
+            "layoutIssueCounts": {
+              "start": 0,
+              "interact": 1,
+              "success": 1
+            }
+          },
+          {
+            "case": "1180×770 dark",
+            "status": "failed",
+            "completedChecks": 6,
+            "browserErrorCount": 0,
+            "layoutIssueCounts": {
+              "start": 0,
+              "interact": 1,
+              "success": 1
+            }
+          }
+        ]
+      },
+      "reproducedFindings": [
+        "Hint touch intercepted at 320×550, 390×730 and 680×310 in both themes.",
+        "Home touch target covered at 1180×770 during play and success.",
+        "The dark color preference left the light palette unchanged at all five sizes."
+      ],
+      "bounds": "The original package's production target was iPhone 16 Plus portrait (430×932 CSS px)."
+    }
+  ],
+  "runs": [
+    {
+      "id": 46659968700,
+      "url": "https://github.com/q3ssem/Dabt/actions/runs/46659968700",
+      "sourceCommit": "f103092b53429f0f0aad60fc54eebe7031151b60",
+      "conclusion": "failure",
+      "artifact": {
+        "id": 15493897376,
+        "bytes": 1168775,
+        "purpose": "initial runner proof; implicit favicon HTTP 404",
+        "url": "https://github.com/q3ssem/Dabt/actions/runs/46659968700/artifacts/15493897376"
+      }
+    },
+    {
+      "id": 46660446105,
+      "url": "https://github.com/q3ssem/Dabt/actions/runs/46660446105",
+      "sourceCommit": "62e3d30b5f9942fec5ddc2cee49cf25198d46736",
+      "conclusion": "success",
+      "artifact": {
+        "id": 15493853954,
+        "bytes": 254321,
+        "purpose": "successful runner proof",
+        "url": "https://github.com/q3ssem/Dabt/actions/runs/46660446105/artifacts/15493853954"
+      }
+    },
+    {
+      "id": 46661675465,
+      "url": "https://github.com/q3ssem/Dabt/actions/runs/46661675465",
+      "sourceCommit": "f4773502c632f5c8745bffa918b5de3bd910fe27",
+      "conclusion": "failure",
+      "artifact": {
+        "id": 15495537911,
+        "bytes": 4200015164,
+        "purpose": "original full failure traces and first 10 River cases",
+        "url": "https://github.com/q3ssem/Dabt/actions/runs/46661675465/artifacts/15495537911"
+      }
+    },
+    {
+      "id": 46663050729,
+      "url": "https://github.com/q3ssem/Dabt/actions/runs/46663050729",
+      "sourceCommit": "95a9a59757fd1aa4c4d34259871f04cd5f39517c",
+      "conclusion": "cancelled",
+      "artifact": {
+        "id": 15495702997,
+        "bytes": 449,
+        "purpose": "superseded attempt, cancelled before River",
+        "url": "https://github.com/q3ssem/Dabt/actions/runs/46663050729/artifacts/15495702997"
+      }
+    },
+    {
+      "id": 46664863567,
+      "url": "https://github.com/q3ssem/Dabt/actions/runs/46664863567",
+      "sourceCommit": "b9ad7c62cbad51755d462c445c4bced6fe804a89",
+      "conclusion": "failure",
+      "artifact": {
+        "id": 15495168908,
+        "bytes": 254541,
+        "purpose": "runner proof and expired archive-link attempt",
+        "url": "https://github.com/q3ssem/Dabt/actions/runs/46664863567/artifacts/15495168908"
+      }
+    },
+    {
+      "id": 46665820032,
+      "url": "https://github.com/q3ssem/Dabt/actions/runs/46665820032",
+      "sourceCommit": "b9ad7c62cbad51755d462c445c4bced6fe804a89",
+      "conclusion": "failure",
+      "artifact": {
+        "id": 15497965423,
+        "bytes": 9997299,
+        "sha256": "3b56f0a2f0cfc9a592b77c340ffe0746de99daad68e0200efe2b458af6c9dca4",
+        "purpose": "bounded reproduction reports, screenshots and case JSON",
+        "url": "https://github.com/q3ssem/Dabt/actions/runs/46665820032/artifacts/15497965423"
+      }
+    }
+  ],
+  "evidence": {
+    "retentionDays": 7,
+    "maxUncompressedBytesPerRun": 33554432,
+    "maxBytesPerTraceCopy": 4194304,
+    "boundedReproductionTracesRetained": 0,
+    "boundedReproductionTraceFilesOmitted": 18
+  },
+  "resume": {
+    "nextPhase": "River R08 foundation retest",
+    "calibration": "BLOCKED_BY_FOUNDATION_RESULT",
+    "condition": "Verify a centrally registered package that passes the ten-case gate before counting calibration, GPT or Gemini puzzle identities."
+  }
+}
