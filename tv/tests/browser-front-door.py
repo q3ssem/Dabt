@@ -38,12 +38,18 @@ try:
   # Auto sync is explicitly opted in, never stores the cloud phrase.
   pg.locator('#entry-sync').click();pg.locator('#pb-cloud-pass').fill('QA encrypted front door phrase');pg.locator('#pb-cloud-confirm').fill('QA encrypted front door phrase')
   pg.locator('#pb-cloud-auto').check();pg.locator('#pb-cloud-submit').click()
-  pg.wait_for_function("JSON.parse(localStorage.getItem('majlis:personal-bank:v1')).secureRevision===1",timeout=30000)
+  expect(pg.locator('#pb-sync-summary')).to_contain_text('آخر نسخة سحابية مؤكدة: 1',timeout=30000)
+  def stored():
+   return {v['name']:v['value'] for origin in c.storage_state()['origins'] if origin['origin']==f'http://127.0.0.1:{server.server_port}' for v in origin['localStorage']}
+  assert json.loads(stored()['majlis:personal-bank:v1'])['secureRevision']==1
+  assert json.loads(stored()['qa-named-cloud'])['revision']==1
   expect(pg.locator('#pb-sync-summary')).to_contain_text('المزامنة التلقائية')
   pg.locator('#pb-new').click();pg.locator('#pb-type').select_option('tf');pg.locator('#pb-text').fill('سؤال المكتب الثاني');pg.locator('#pb-save').click()
-  pg.wait_for_function("JSON.parse(localStorage.getItem('majlis:personal-bank:v1')).secureRevision===2",timeout=30000)
+  expect(pg.locator('#pb-sync-summary')).to_contain_text('آخر نسخة سحابية مؤكدة: 2',timeout=30000)
+  assert json.loads(stored()['majlis:personal-bank:v1'])['secureRevision']==2
+  assert json.loads(stored()['qa-named-cloud'])['revision']==2
   pg.locator('#pb-close-top').click();expect(pg.locator('#entry-question-count')).to_have_text('2')
-  assert not pg.evaluate("Object.keys(localStorage).some(k=>localStorage.getItem(k).includes('QA encrypted front door phrase')||localStorage.getItem(k).includes('QA front door 123'))")
+  assert not any('QA encrypted front door phrase' in v or 'QA front door 123' in v for v in stored().values())
   pg.reload();expect(pg.locator('#entry-desk')).to_be_visible();expect(pg.locator('#entry-question-count')).to_have_text('2')
   pg.locator('#entry-manage').click();expect(pg.locator('#pb-logout')).to_be_visible()
   pg.on('dialog',lambda d:d.accept());pg.locator('#pb-logout').click();expect(pg.locator('[data-pb-id]')).to_have_count(0)
@@ -53,7 +59,7 @@ try:
   expect(pg.locator('#entry-question-count')).to_have_text('2')
   for width in [320,390,430,744]:
    pg.set_viewport_size({'width':width,'height':844})
-   assert pg.evaluate('document.documentElement.scrollWidth<=innerWidth'),width
+   assert pg.locator('html').evaluate('(element) => element.scrollWidth <= window.innerWidth'),width
   assert not errors,errors
   print('PASS front door account creation and login, direct desk routes, folder and draft counts, opt-in autosync, session restore, no secret persistence, guest pairing reachable')
   b.close()
