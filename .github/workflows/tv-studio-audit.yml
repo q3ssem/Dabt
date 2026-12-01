@@ -1,0 +1,51 @@
+name: Majlis 2.5.3 audit studio and telemetry
+on:
+  push:
+    branches: ['work/majlis-2.5.3-full-audit']
+permissions:
+  contents: read
+jobs:
+  contract:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: tv
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          find shared remote tv server -name '*.js' -print0 | xargs -0 -n1 node --check
+          for f in tests/{personal-bank,question-studio,recovery-account,device-lab,telemetry,telemetry-receiver,cache-247,network-guard-248,network-probe-2451,mq-refresh-2381,archive-add-244,readiness-245,audio-contract-247}.js; do node "$f" || exit 1; done
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit, firefox]
+        suite: [studio, telemetry]
+    env:
+      QA_ENGINE: ${{ matrix.engine }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright==1.56.0 websockets==15.0.1
+      - run: |
+          for file in /etc/apt/sources.list.d/*.list /etc/apt/sources.list.d/*.sources; do
+            [ -f "$file" ] || continue
+            if grep -q 'packages.microsoft.com' "$file" && ! grep -Eq 'ubuntu.com|ubuntu-archive' "$file"; then sudo mv "$file" "$file.disabled"; fi
+          done
+      - run: python -m playwright install --with-deps ${{ matrix.engine }}
+      - if: matrix.suite == 'studio'
+        run: |
+          python tv/tests/browser-simple-studio.py
+          python tv/tests/browser-personal-bank.py
+          python tv/tests/browser-question-studio.py
+          python tv/tests/browser-recovery-account.py
+          python tv/tests/browser-remote-identity.py
+      - if: matrix.suite == 'telemetry'
+        run: python tv/tests/browser-telemetry.py

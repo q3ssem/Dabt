@@ -1,0 +1,2 @@
+# Full audit of 2.5.3
+Base: published fc9aad2db74f6563c7de4a3d698e3ddd2f898f4c. No pressure tests, per earlier constraint. Re-run latest supported historical functional tests plus cache, connection, audio, device lab, studio, telemetry and all current non-load contract scripts. Physical TV/iPhone cannot be tested on Linux CI. Mock cloud browser tests are not external service integration. Do not publish audit changes without approval.
