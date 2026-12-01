@@ -55,8 +55,8 @@ seed['config']['brokers']=BROKERS
 broker=LocalBrokers()
 with sync_playwright() as p:
     b=p.chromium.launch()
-    tc=b.new_context(viewport={'width':1280,'height':720});setup(tc,{'dabt:v2':seed});tv=tc.new_page();monitor(tv);tv.goto('http://127.0.0.1:8765/?tv=1')
-    pc=b.new_context(viewport={'width':390,'height':844},is_mobile=True,has_touch=True);setup(pc,{'dabt:remote:v2':{'id':'recoverphone','code':'123456','av':-1,'brokers':BROKERS}});ph=pc.new_page();monitor(ph);ph.goto('http://127.0.0.1:8765/?remote=1');ph.wait_for_function('window.DabtRemote && DabtRemote.snapshot()')
+    tc=b.new_context(bypass_csp=True,viewport={'width':1280,'height':720});setup(tc,{'dabt:v2':seed});tv=tc.new_page();monitor(tv);tv.goto('http://127.0.0.1:8765/?tv=1')
+    pc=b.new_context(bypass_csp=True,viewport={'width':390,'height':844},is_mobile=True,has_touch=True);setup(pc,{'dabt:remote:v2':{'id':'recoverphone','code':'123456','av':-1,'brokers':BROKERS}});ph=pc.new_page();monitor(ph);ph.goto('http://127.0.0.1:8765/?remote=1');ph.wait_for_function('window.DabtRemote && DabtRemote.snapshot()')
     old=ph.evaluate('DabtRemote.snapshot().instance');identity=ph.evaluate('DabtRemote.identity()');key=ph.evaluate('DabtRemote.pinnedKey()')
     phone_topic='dabt/private-v1/123456/phone/recoverphone'
     def phone_peers():return [x for x in broker.snapshot() if x['open'] and phone_topic in x['subs']]
