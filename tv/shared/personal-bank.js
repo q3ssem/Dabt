@@ -33,7 +33,7 @@ function secureSnapshot(data,D){if(!data||typeof data.name!=='string'||!Array.is
 /* Explicit conflict union, not a deletion-aware three-way merge. Never discard either divergent version. */
 function combineSecure(local,remote,D){
  local=secureSnapshot(local,D);remote=secureSnapshot(remote,D);
- var out=copy(remote),folderNames=new Set(),rename=new Map(),idMap=new Map(),conflicts=0;
+ var out=copy(remote),folderNames=new Set(),rename=new Map(),idMap=new Map(),sharedIds=new Set(),conflicts=0;
  function names(s){return s.folders.map(function(f){return f.name}).concat(s.questions.map(function(q){return q.studio.folder}),s.drafts.map(function(d){return d.q.studio.folder})).filter(Boolean)}
  names(local).concat(names(remote)).forEach(function(n){folderNames.add(n)});
  function alternate(n){for(var i=1;i<=240;i++){var suffix=' - محلي'+(i===1?'':' '+i),v=n.slice(0,40-suffix.length)+suffix;if(!folderNames.has(v)){folderNames.add(v);return v}}throw Error('تعذر تسمية مجلد التعارض')}
@@ -45,8 +45,8 @@ function combineSecure(local,remote,D){
  function fresh(){for(var i=0;i<100;i++){var id=uid();if(!used.has(id)){used.add(id);return id}}throw Error('تعذر إنشاء معرف جديد')}
  var remoteQuestions=new Map(out.questions.map(function(q){return [q.id,q]}));
  var remoteDrafts=new Map(out.drafts.map(function(d){return [d.q.id,d]}));
- local.questions.forEach(function(q){var n=mapped(q),old=remoteQuestions.get(n.id);if(old&&equal(old,n))return;if(old||remoteDrafts.has(n.id)){var oldId=n.id;n.id=fresh();idMap.set(oldId,n.id);conflicts++}out.questions.push(n)});
- local.drafts.forEach(function(d){var n=copy(d);n.q=mapped(d.q);var old=remoteDrafts.get(n.q.id);if(idMap.has(n.q.id)){n.q.id=idMap.get(n.q.id);out.drafts.push(n);return}if(old&&equal(old,n))return;if(old||remoteQuestions.has(n.q.id)){n.q.id=fresh();conflicts++}out.drafts.push(n)});
+ local.questions.forEach(function(q){var n=mapped(q),old=remoteQuestions.get(n.id);if(old&&equal(old,n)){sharedIds.add(n.id);return}if(old||remoteDrafts.has(n.id)){var oldId=n.id;n.id=fresh();idMap.set(oldId,n.id);conflicts++}out.questions.push(n)});
+ local.drafts.forEach(function(d){var n=copy(d);n.q=mapped(d.q);var old=remoteDrafts.get(n.q.id);if(idMap.has(n.q.id)){n.q.id=idMap.get(n.q.id);out.drafts.push(n);return}if(old&&equal(old,n))return;if(old||remoteQuestions.has(n.q.id)&&!sharedIds.has(n.q.id)){n.q.id=fresh();conflicts++}out.drafts.push(n)});
  out.name=remote.name||local.name;
  return {snapshot:secureSnapshot(out,D),conflicts:conflicts}
 }
