@@ -18,6 +18,12 @@ let m=JSON.parse(message.b);m.to='bob';assert.equal(T.open(S.seal(m,a),'alice'),
 m=JSON.parse(message.b);m.cipher=(m.cipher[0]==='A'?'B':'A')+m.cipher.slice(1);assert.equal(T.open(S.seal(m,a),'alice'),null);
 m=JSON.parse(message.b);m.type='key';assert.equal(T.open(S.seal(m,a),'alice'),null);
 const state=T.seal('alice','state','s1',{question:'سؤال خاص',scores:[1,2]});assert.equal(B.open(state,'screen'),null);assert.equal(A.open(state,'screen').payload.question,'سؤال خاص');
+const first=A.seal('screen','answer','r-before',{n:1}),second=A.seal('screen','answer','r-after',{n:2});
+assert.equal(T.open(second,'alice').payload.n,2);assert.equal(T.open(first,'alice').payload.n,1);assert.equal(T.open(first,'alice').duplicate,true);
+const alteredSeq=JSON.parse(second.b);alteredSeq.seq+=10;assert.equal(T.open(S.seal(alteredSeq,a),'alice'),null);
+// Advance the sequence window without sending all intermediate packets.
+let future;for(let i=0;i<C.replayWindow;i++)future=A.seal('screen','state','advance-'+i,{n:i});
+assert.equal(T.open(future,'alice').payload.n,C.replayWindow-1);assert.equal(T.open(first,'alice'),null);
 const otherRun=C.create(tv,room,'instance-2','tv','screen');assert.equal(otherRun.remember(A.announcement(),a.pub,'alice'),false);otherRun.close();
 assert.throws(()=>A.seal('screen','large','r2',{s:'x'.repeat(C.maxBody+1)}));
 A.close();assert.throws(()=>A.seal('screen','answer','r3',{}));T.close();B.close();
