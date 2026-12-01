@@ -66,6 +66,28 @@ jobs:
           };
           writeFileSync(env.EVIDENCE + '/checkpoint.json', JSON.stringify(record, null, 2) + '\n');
           NODE
+      - name: Download and verify the authorized original archives
+        if: inputs.audit_batch != '' && !inputs.river
+        env:
+          SACRED_BATCH: ${{ inputs.audit_batch }}
+          SACRED_LINKS: ${{ secrets.MINDLAB_SACRED_AUDIT_LINKS }}
+        run: |
+          [[ "$SACRED_BATCH" =~ ^[a-z0-9-]+$ ]]
+          export SACRED_CATALOG="$GITHUB_WORKSPACE/mindlab6/qa/chromium/batches/$SACRED_BATCH.json"
+          export SACRED_FIXTURES="$RUNNER_TEMP/mindlab-fixtures"
+          export SACRED_EVIDENCE="$EVIDENCE/audit"
+          mkdir -p "$SACRED_FIXTURES" "$SACRED_EVIDENCE"
+          if [[ -z "$SACRED_LINKS" ]]; then
+            echo "::error::Audit package links are missing."
+            exit 1
+          fi
+          qa="$GITHUB_WORKSPACE/mindlab6/qa/chromium"
+          python3 "$qa/sacred-inputs.py"
+          {
+            printf 'SACRED_BATCH=%s\n' "$SACRED_BATCH"
+            printf 'SACRED_FIXTURES=%s\n' "$SACRED_FIXTURES"
+            printf 'SACRED_EVIDENCE=%s\n' "$SACRED_EVIDENCE"
+          } >> "$GITHUB_ENV"
       - name: Build the original MindLab 6 foundation page
         working-directory: mindlab6
         run: |
@@ -267,22 +289,8 @@ jobs:
           exit "$result"
       - name: Run the independent Chromium defect audit
         if: inputs.audit_batch != '' && !inputs.river
-        env:
-          SACRED_BATCH: ${{ inputs.audit_batch }}
-          SACRED_LINKS: ${{ secrets.MINDLAB_SACRED_AUDIT_LINKS }}
         run: |
-          [[ "$SACRED_BATCH" =~ ^[a-z0-9-]+$ ]]
-          export SACRED_CATALOG="$GITHUB_WORKSPACE/mindlab6/qa/chromium/batches/$SACRED_BATCH.json"
-          export SACRED_FIXTURES="$RUNNER_TEMP/mindlab-fixtures"
-          export SACRED_EVIDENCE="$EVIDENCE/audit"
-          mkdir -p "$SACRED_FIXTURES" "$SACRED_EVIDENCE"
-          if [[ -z "$SACRED_LINKS" ]]; then
-            echo "::error::Audit package links are missing."
-            exit 1
-          fi
           qa="$GITHUB_WORKSPACE/mindlab6/qa/chromium"
-          python3 "$qa/sacred-inputs.py"
-          unset SACRED_LINKS
           cp "$qa/sacred-audit.cjs" "$RUNNER_TEMP/mindlab-chromium/"
           (
             cd "$SACRED_FIXTURES"
