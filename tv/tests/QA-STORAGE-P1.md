@@ -1,0 +1,2 @@
+# Storage foundation candidate
+IDB atomic CAS and content-addressed media separated from state, 120 questions and 42M character per local snapshot cap. LocalStorage legacy untouched; if old client changes backup, new client refuses to silently overwrite. No automatic cloud media migration. Delta v2 SQL prepared but not applied; client reads revision first and sends changed questions only. Existing cloud 1.8 MB guard retained until private Storage migration. No public release.
