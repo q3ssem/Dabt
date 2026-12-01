@@ -120,7 +120,9 @@ jobs:
               hasTouch: true,
               isMobile: true,
               screenshot: 'only-on-failure',
-              trace: 'retain-on-failure'
+              trace: process.env.RIVER_FIXTURE
+                ? { mode: 'retain-on-failure', snapshots: false, screenshots: true, sources: false }
+                : 'retain-on-failure'
             },
             webServer: {
               command: 'python3 ' + JSON.stringify(join(__dirname, 'serve.py')),
@@ -247,27 +249,37 @@ jobs:
           };
           writeFileSync(join(EVIDENCE, 'checkpoint.json'), JSON.stringify(evidence, null, 2) + '\n');
           NODE
+          exit "$result"
+      - name: Enforce the evidence storage budget
+        id: evidence-check
+        if: always()
+        run: |
           python3 - <<'PYTHON'
-          # Keep action, screenshot and DOM evidence without the downloadable original HTML.
-          import hashlib
+          import json
           import os
           from pathlib import Path
-          from zipfile import ZipFile
 
-          original = Path(os.environ["RIVER_FIXTURE"], "pz_river_R08.html").read_bytes()
-          page_sha1 = hashlib.sha1(original).hexdigest()
-          for path in Path(os.environ["EVIDENCE"]).rglob("*.zip"):
-              replacement = path.with_suffix(".redacted")
-              with ZipFile(path) as source, ZipFile(replacement, "w") as target:
-                  for item in source.infolist():
-                      if item.filename.startswith("resources/") and item.filename.split("/")[-1].split(".")[0] == page_sha1:
-                          continue
-                      target.writestr(item, source.read(item))
-              replacement.replace(path)
+          mib = 1024 * 1024
+          root = Path(os.environ["RUNNER_TEMP"], "mindlab-evidence")
+          root.mkdir(exist_ok=True)
+          omitted = []
+          for path in sorted(root.rglob("*.zip")):
+              size = path.stat().st_size
+              if size > 4 * mib:
+                  omitted.append({"path": str(path.relative_to(root)), "bytes": size})
+                  path.unlink()
+          size = sum(p.stat().st_size for p in root.rglob("*") if p.is_file())
+          budget = 32 * mib
+          (root / "artifact-budget.json").write_text(json.dumps({
+              "bytesBeforeBudgetReport": size,
+              "limitBytes": budget,
+              "oversizeTraceFilesOmitted": omitted
+          }, indent=2) + "\n")
+          if size + (root / "artifact-budget.json").stat().st_size > budget:
+              raise SystemExit("Evidence exceeded the 32 MiB upload budget")
           PYTHON
-          exit "$result"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        if: always()
+        if: always() && steps.evidence-check.outcome == 'success'
         with:
           name: mindlab6-chromium-evidence-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/mindlab-evidence/
