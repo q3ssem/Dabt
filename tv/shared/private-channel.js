@@ -1,4 +1,4 @@
-/* Majlis TV encrypted point-to-point transport candidate. Not yet wired to MQTT.
+/* Majlis TV encrypted point-to-point transport core. Used by private-link.js.
  * Authentication: existing Ed25519 identity pins + signed ephemeral X25519 announcements.
  * Encryption: TweetNaCl box (X25519/XSalsa20-Poly1305), with signed routing and ciphertext.
  * No shared room PIN is used as an encryption key. */
