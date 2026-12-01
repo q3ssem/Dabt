@@ -33,7 +33,13 @@ try:
   q.goto(f'http://127.0.0.1:{server.server_port}/remote/remote.html')
   q.locator('#offline-personal-bank').click()
   q.locator('#pb-folder-new').click();q.locator('#pb-folder-name').fill('علوم')
+  q.locator('#pb-folder-color-blue').click();q.locator('#pb-folder-icon-science').click();q.locator('#pb-folder-pin').check()
   q.locator('#pb-folder-confirm').click()
+  assert q.locator('.studio-folder-tile').filter(has_text='علوم').get_attribute('data-color')=='blue'
+  assert q.locator('[data-pb-id]').count()==0
+  q.reload();q.locator('#offline-personal-bank').click()
+  tile=q.locator('.studio-folder-tile').filter(has_text='علوم');assert tile.get_attribute('data-icon')=='science';assert 'مثبت' in tile.inner_text();tile.click()
+  q.locator('#pb-new').click()
   q.locator('#pb-type').select_option('tf');q.locator('#pb-text').fill('هل تدور الأرض حول الشمس؟')
   q.locator('#pb-cancel').click()
   assert q.locator('#pb-draft').is_visible()
@@ -50,6 +56,7 @@ try:
   q.locator('#pb-folder-rename').click();q.locator('#pb-folder-name').fill('الفلك')
   q.locator('#pb-folder-confirm').click()
   assert q.locator('.studio-folder-tile').filter(has_text='الفلك').count()==1
+  assert q.locator('.studio-folder-tile').filter(has_text='الفلك').get_attribute('data-color')=='blue'
   assert q.locator('.studio-folder-tile').filter(has_text='علوم').count()==0
   q.reload();q.locator('#offline-personal-bank').click()
   q.locator('.studio-folder-tile').filter(has_text='الفلك').click()
