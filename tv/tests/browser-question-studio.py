@@ -19,8 +19,8 @@ try:
   pg.locator('#pb-pack').select_option('الجمعة')
   with pg.expect_download() as dl:pg.locator('#pb-export-pack').click()
   data=json.loads(Path(dl.value.path()).read_text());assert len(data['questions'])==1 and 'studio' not in data['questions'][0]
-  pg.locator('[id^=pb-row-menu-]').first.click();pg.locator('[id^=pb-del-]').first.click();pg.locator('#pb-mode').select_option('trash');pg.locator('#pb-pack').select_option('') if pg.locator('#pb-pack').input_value() else None
-  pg.locator('[id^=pb-restore-]').first.click();pg.locator('#pb-mode').select_option('all');expect(pg.locator('[data-pb-id]')).to_have_count(1)
+  pg.locator('[id^=pb-row-menu-]').first.click();pg.locator('[id^=pb-del-]').first.click();expect(pg.locator('[data-pb-id]')).to_have_count(0);pg.locator('#pb-mode').select_option('trash');pg.locator('#pb-pack').select_option('') if pg.locator('#pb-pack').input_value() else None
+  pg.locator('[id^=pb-restore-]').first.click();expect(pg.locator('[data-pb-id]')).to_have_count(0);pg.locator('#pb-mode').select_option('all');expect(pg.locator('[data-pb-id]')).to_have_count(1)
   pg.locator('#pb-new').click();pg.locator('#pb-text').fill('مسودة الاختبار');pg.locator('#pb-cancel').click();pg.locator('#pb-menu').click() if not pg.locator('#pb-draft').is_visible() else None;pg.locator('#pb-draft').click();assert pg.locator('#pb-text').input_value()=='مسودة الاختبار';pg.locator('#pb-cancel').click()
   assert not errors,errors
   print(json.dumps({'studio':True,'favorite':True,'packExport':True,'preview':True,'trashRestore':True,'draft':True,'errors':errors}));b.close()

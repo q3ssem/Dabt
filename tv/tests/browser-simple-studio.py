@@ -11,7 +11,7 @@ try:
   c.route('https://fonts.googleapis.com/**',lambda r:r.abort());c.route('https://fonts.gstatic.com/**',lambda r:r.abort())
   pg=c.new_page();errors=[];pg.on('pageerror',lambda e:errors.append(str(e)))
   pg.goto(f'http://127.0.0.1:{server.server_port}/remote/remote.html');pg.locator('#offline-personal-bank').click()
-  assert pg.locator('#pb-new').is_visible()
+  expect(pg.locator('#pb-new')).to_be_visible()
   assert not pg.locator('#pb-name').is_visible() and not pg.locator('#pb-export-all').is_visible()
   pg.locator('#pb-new').click();assert not pg.locator('#pb-seconds').is_visible()
   pg.locator('#pb-type').select_option('tf');pg.locator('#pb-text').fill('السؤال الأول')
