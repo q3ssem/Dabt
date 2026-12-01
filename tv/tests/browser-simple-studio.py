@@ -17,7 +17,8 @@ try:
   pg.locator('#pb-type').select_option('tf');pg.locator('#pb-text').fill('السؤال الأول')
   pg.locator('#pb-save-next').click();assert pg.locator('#pb-text').input_value()==''
   pg.locator('#pb-text').fill('السؤال الثاني');pg.locator('#pb-save').click()
-  assert pg.locator('[data-pb-id]').count()==2 and not pg.locator('[data-pb-id]').first.is_visible()
+  assert pg.locator('[data-pb-id]').count()==2,(pg.locator('#pb-status').inner_text(),errors)
+  assert not pg.locator('[data-pb-id]').first.is_visible(),'selection checkbox visible outside selection mode'
   pg.locator('#pb-select-mode').click();pg.locator('[data-pb-id]').first.check();assert '1' in pg.locator('#pb-select-mode').inner_text()
   pg.locator('#pb-menu').click();assert pg.locator('#pb-export-all').is_visible()
   pg.locator('#pb-menu').click();assert not pg.locator('#pb-export-all').is_visible()

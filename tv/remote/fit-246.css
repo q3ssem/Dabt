@@ -157,3 +157,6 @@ body .studio-question-open{flex:1;min-width:0;text-align:start;min-height:44px;p
 .studio-editor-footer #pb-cancel{grid-column:1/-1}
 .studio-editor-footer button{min-height:48px;font-size:14px}
 @media(max-width:350px){.studio-main-actions #pb-account{min-width:72px}.studio-main-actions #pb-new{font-size:15px}}
+
+/* Explicitly respect hidden question selection labels despite earlier display:flex!important. */
+.studio-modal #pb-list [hidden]{display:none!important}
