@@ -5,8 +5,8 @@ var active=false,viewSerial=0;function open(opts,store){if(active){opts.toast('�
  function el(tag,cls,label){var n=document.createElement(tag);if(cls)n.className=cls;if(label)n.textContent=label;return n}
  function makeButton(id,label,cls,fn){var b=el('button',cls,label);b.type='button';b.id=id;b.onclick=fn;return b}
  function iconButton(id,label,fn){var b=makeButton(id,'','studio-icon-button',fn);b.setAttribute('aria-label',label);b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg>';return b}
- function disposeBank(){clearTimeout(autoTimer);screen='closed';if(onlineHandler)root.removeEventListener('online',onlineHandler);if(storageHandler)root.removeEventListener('storage',storageHandler);if(modalObserver)modalObserver.disconnect();if(store.lock)store.lock()}
- function closeBank(){if(busy)return;disposeBank();opts.close()}
+ function disposeBank(){clearTimeout(autoTimer);screen='closed';if(onlineHandler)root.removeEventListener('online',onlineHandler);if(storageHandler)root.removeEventListener('storage',storageHandler);if(modalObserver)modalObserver.disconnect();if(store.lock){store.lock();if(by('modal').hidden&&by('modal-body').querySelector('[id^="pb-"]')){by('modal-body').replaceChildren();by('modal-title').textContent=''}}}
+ function closeBank(){if(busy)return;opts.close();disposeBank()}
  function status(s){var x=by('pb-status');if(x&&serial===viewSerial&&!by('modal').hidden)x.textContent=s}
  function guard(fn){return function(){try{fn()}catch(e){status(e.message||String(e))}}}
  function pick(all){return bank.get().questions.filter(function(q){return S.active(q)&&(all||selected[q.id])})}
@@ -134,7 +134,7 @@ var active=false,viewSerial=0;function open(opts,store){if(active){opts.toast('�
   var save=by('pb-save'),cancel=by('pb-cancel'),old=save.parentNode;cancel.textContent='رجوع';footer.append(save,makeButton('pb-save-next','حفظ وإضافة آخر','',guard(function(){saveQuestion(true)})),cancel);old.replaceWith(footer);
  }
  onlineHandler=function(){if(serial!==viewSerial||screen==='closed'||by('modal').hidden){root.removeEventListener('online',onlineHandler);return}if(screen==='library')changed()};root.addEventListener('online',onlineHandler);
- storageHandler=function(e){if(serial!==viewSerial||screen==='closed'||by('modal').hidden||!by('modal-body').querySelector('[id^="pb-"]')){disposeBank();return}if(e.key===root.MajlisBankVault.key||e.key===null){disposeBank();opts.close();opts.toast('تغيرت حالة الخزنة في صفحة أخرى؛ افتح البنك مجددًا',true);return}if(store.encrypted||e.key!=='majlis:bank-session:v2')return;var current=null;try{current=JSON.parse(store.getItem('majlis:bank-session:v2')||'null')}catch(_){}if(cloud.id()&&(!current||current.id!==cloud.id())){disposeBank();opts.close();opts.toast('تغيرت جلسة الحساب في صفحة أخرى؛ افتح البنك مجددًا',true)}};
+ storageHandler=function(e){if(serial!==viewSerial||screen==='closed'||by('modal').hidden||!by('modal-body').querySelector('[id^="pb-"]')){disposeBank();return}if(e.key===root.MajlisBankVault.key||e.key===null){opts.close();disposeBank();opts.toast('تغيرت حالة الخزنة في صفحة أخرى؛ افتح البنك مجددًا',true);return}if(store.encrypted||e.key!=='majlis:bank-session:v2')return;var current=null;try{current=JSON.parse(store.getItem('majlis:bank-session:v2')||'null')}catch(_){}if(cloud.id()&&(!current||current.id!==cloud.id())){opts.close();disposeBank();opts.toast('تغيرت جلسة الحساب في صفحة أخرى؛ افتح البنك مجددًا',true)}};
  root.addEventListener('storage',storageHandler);if(root.MutationObserver){modalObserver=new MutationObserver(function(){if(by('modal').hidden||!by('modal-body').querySelector('[id^="pb-"]'))disposeBank()});modalObserver.observe(by('modal'),{attributes:true,attributeFilter:['hidden']});modalObserver.observe(by('modal-body'),{childList:true,subtree:true})}draw();changed();
 
 }
