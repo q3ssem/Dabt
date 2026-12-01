@@ -49,5 +49,18 @@ function phone(identity,room,instance,device,tvKey){
  return {announcement:function(){return binding},ready:function(){return ready&&!closed},receive:receive,send:function(id,payload){if(!ready||closed)throw Error('الاتصال المشفر غير جاهز');return channel.seal('screen','request',id,payload)},close:function(){ready=false;closed=true;channel.close()}}
 }
 function discovery(raw,room){var p=parsed(raw);if(!p||!S.verify(p))return null;var b=p.body;if(b.kind!=='majlis-discovery-v1'||b.room!==room||typeof b.instance!=='string'||!b.instance||b.instance.length>96||!Number.isSafeInteger(b.boot)||b.boot<1||!Number.isSafeInteger(b.rev)||b.rev<1||!Number.isFinite(b.ts))return null;return {key:p.key,body:b}}
-return {tv:tv,phone:phone,discovery:discovery};
+/* Pairing secrets belong in the fragment, which is not sent in an HTTP request.
+ * Legacy query PINs remain readable, but are removed from the visible address on receipt. */
+function pairingURL(base,room,pin,fingerprint,brokers){
+ var url=new URL(base);if(url.protocol!=='https:'&&url.protocol!=='http:')throw Error('رابط ريموت غير صالح');
+ if(!/^\d{6}$/.test(room)||!/^[A-Za-z0-9_-]{16}$/.test(fingerprint))throw Error('بيانات الربط غير صالحة');
+ url.searchParams.set('c',room);url.searchParams.delete('p');url.searchParams.set('k',fingerprint);url.searchParams.set('b',JSON.stringify(brokers));
+ var h=new URLSearchParams();if(/^\d{6}$/.test(pin||''))h.set('p',pin);url.hash=h.toString();return url.href
+}
+function pairingParams(href){
+ var u=new URL(href),q=u.searchParams,h=new URLSearchParams(u.hash.slice(1)),room=q.get('c')||'',p=h.has('p')?h.get('p'):q.get('p'),pin=/^\d{6}$/.test(p||'')?p:'';
+ q.delete('p');h.delete('p');u.hash=h.toString();
+ return {room:room,pin:pin,hadPin:new URL(href).searchParams.has('p')||new URLSearchParams(new URL(href).hash.slice(1)).has('p'),clean:u.href}
+}
+return {tv:tv,phone:phone,discovery:discovery,pairingURL:pairingURL,pairingParams:pairingParams};
 });
