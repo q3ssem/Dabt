@@ -80,6 +80,39 @@ async function findControl(page, selector) {
   return null;
 }
 
+const winReplays = {
+  async pz_pmirror(page, tap) {
+    for (let step = 0; step < 18; step++) {
+      if (await page.evaluate(() => window.MindLab49.snapshot().trace.won))
+        return page.locator('#success[aria-hidden="false"]');
+      const index = await page.evaluate(() => window.MindLab49.hint());
+      if (!Number.isInteger(index)) throw Error('The original engine stopped offering a mirror move');
+      await tap(`[data-mirror="${index}"]`);
+    }
+    throw Error('Original mirror challenge did not reach a win');
+  },
+  async pz_sudo(page, tap, root) {
+    const [level] = JSON.parse(readFileSync(join(root, 'source', 'bank.json')));
+    for (const [cell, given] of level.givens.entries()) {
+      if (given >= 0) continue;
+      await tap(`[data-token="${level.solution[cell]}"]`);
+      await tap(`[data-cell="${cell}"]`);
+    }
+    return page.locator('#message.success');
+  },
+  async pz_pjail(page, tap) {
+    const solution = await page.evaluate(() => window.jailDebug.solve()[0]);
+    for (const [slot, event] of solution.order.entries()) {
+      await tap(`.event[data-event="${event}"]`);
+      await tap(`[data-slot="${slot}"]`);
+    }
+    await tap(`[data-w="${solution.liar}"]`);
+    await tap('#accuse');
+    await tap('#submit');
+    return page.locator('.terminal').filter({ hasText: 'أُغلقت القضية' });
+  },
+};
+
 async function auditCase(browser, row, viewport, theme) {
   const result = { id: row.id, viewport, theme, issues: [], actions: {}, errors: [], entry: row.entry, outcome: 'ERROR' };
   const issue = (code, detail) => {
@@ -161,6 +194,23 @@ async function auditCase(browser, row, viewport, theme) {
     layout(await screen(page), 'play', issue);
     await click('hint', '#hint, button[aria-label*="تلميح"], [data-action="hint"]');
     await screenshot('play', result.issues.slice(priorIssues));
+    const replay = winReplays[row.id];
+    if (replay) {
+      try {
+        const notice = await replay(page, selector => page.locator(selector).tap({ timeout: 1400 }),
+          join(process.env.SACRED_FIXTURES, row.id));
+        await notice.waitFor({ state: 'visible', timeout: 2200 });
+        result.actions.victory = { outcome: 'WIN_NOTICE_VISIBLE_AFTER_REAL_TOUCH', text: clean(await notice.innerText()) };
+        const previous = result.issues.length;
+        layout(await screen(page), 'victory', issue);
+        await screenshot('victory', result.issues.slice(previous));
+      } catch (error) {
+        const message = clean(error.message);
+        result.actions.victory = { outcome: 'WIN_PATH_INTERRUPTED', message };
+        issue('WIN_PATH_INTERRUPTED', { phase: 'victory', message });
+        await screenshot('victory', [message]);
+      }
+    }
     await click('navigation', '#next, #prev, #home, #return, [data-action="next"], [data-action="home"]');
     const beforeRotate = await screen(page);
     await page.setViewportSize({ width: viewport[1], height: viewport[0] });
@@ -172,7 +222,7 @@ async function auditCase(browser, row, viewport, theme) {
       markerBefore: beforeRotate.marker, markerAfter: afterRotate.marker };
     if (beforeRotate.marker && beforeRotate.marker !== afterRotate.marker)
       issue('RESIZE_STATE_CHANGED', { phase: 'rotate' });
-    result.actions.victory = { outcome: afterRotate.victory.length ? 'VISIBLE_NOTICE_OBSERVED' : 'WIN_STATE_NOT_EXERCISED' };
+    result.actions.victory ||= { outcome: afterRotate.victory.length ? 'VISIBLE_NOTICE_OBSERVED' : 'WIN_STATE_NOT_EXERCISED' };
     result.outcome = 'EXECUTED';
   } catch (error) {
     result.errors.push({ kind: 'navigation_or_runtime', message: clean(error.message) });
@@ -225,7 +275,7 @@ async function main() {
     scope: 'Defect discovery only', batch: process.env.SACRED_BATCH, coverage, categories,
     run: process.env.GITHUB_SERVER_URL + '/' + process.env.GITHUB_REPOSITORY + '/actions/runs/' + process.env.GITHUB_RUN_ID,
     safeAreaScope: 'viewport bounds and CSS clipping only; physical Apple safe-area insets require separate devices',
-    victoryScope: 'visible notices only; puzzle-specific winning input adapters were not run'
+    victoryScope: 'actual touch replays where the case records a winning adapter; other cases record whether a visible notice was observed'
   }, null, 2));
   console.log(JSON.stringify({ coverage, categories }));
 }
