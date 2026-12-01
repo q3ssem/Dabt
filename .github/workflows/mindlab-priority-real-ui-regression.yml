@@ -107,7 +107,7 @@ jobs:
             testMatch: process.env.RIVER_FIXTURE ? 'river.spec.cjs' : 'foundation.spec.cjs',
             outputDir: join(process.env.EVIDENCE, 'test-results'),
             reporter: [['line'], ['json'], ['html']],
-            workers: 1,
+            workers: process.env.RIVER_FIXTURE ? 2 : 1,
             retries: 0,
             timeout: 20000,
             use: {
@@ -247,6 +247,24 @@ jobs:
           };
           writeFileSync(join(EVIDENCE, 'checkpoint.json'), JSON.stringify(evidence, null, 2) + '\n');
           NODE
+          python3 - <<'PYTHON'
+          # Keep action, screenshot and DOM evidence without the downloadable original HTML.
+          import hashlib
+          import os
+          from pathlib import Path
+          from zipfile import ZipFile
+
+          original = Path(os.environ["RIVER_FIXTURE"], "pz_river_R08.html").read_bytes()
+          page_sha1 = hashlib.sha1(original).hexdigest()
+          for path in Path(os.environ["EVIDENCE"]).rglob("*.zip"):
+              replacement = path.with_suffix(".redacted")
+              with ZipFile(path) as source, ZipFile(replacement, "w") as target:
+                  for item in source.infolist():
+                      if item.filename.startswith("resources/") and item.filename.split("/")[-1].split(".")[0] == page_sha1:
+                          continue
+                      target.writestr(item, source.read(item))
+              replacement.replace(path)
+          PYTHON
           exit "$result"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
