@@ -29,7 +29,7 @@ try:
         assert len(keys)==41,keys
         assert all(k.startswith(url) and '?' not in k for k in keys),keys
         pg.locator('#settings').click()
-        pg.wait_for_function("document.querySelector('#local-cache').textContent.includes('39')")
+        pg.wait_for_function("document.querySelector('#local-cache').textContent.includes('40')")
         pg.screenshot(path=out/f'{engine}-cache-status.png')
         saved=pg.evaluate("localStorage.getItem('dabt:v2')")
         # Stop the real HTTP origin rather than using the WebKit offline emulator,
@@ -53,7 +53,7 @@ try:
         phone.screenshot(path=out/f'{engine}-offline-remote.png')
         assert not errors,errors
         ctx.close();b.close()
-        result={'passed':True,'engine':engine,'assets':39,'offlineTV':True,'offlineRemote':True,'queryNotCached':True,'realOriginStopped':True,'pageErrors':errors}
+        result={'passed':True,'engine':engine,'assets':40,'offlineTV':True,'offlineRemote':True,'queryNotCached':True,'realOriginStopped':True,'pageErrors':errors}
         (out/f'{engine}.json').write_text(json.dumps(result));print(json.dumps(result))
 finally:
     server.shutdown();server.server_close()
