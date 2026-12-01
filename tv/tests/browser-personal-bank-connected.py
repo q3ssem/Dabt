@@ -3,7 +3,7 @@ import json, os, subprocess, mimetypes, traceback
 from pathlib import Path
 from urllib.parse import urlparse, unquote
 from playwright.sync_api import sync_playwright
-from qa_mqtt_brokers import LocalBrokers, BROKERS
+from qa_mqtt_brokers import LocalBrokers, BROKERS, setup_native_context, wait_js
 root=Path(__file__).resolve().parent.parent
 out=root/'tests/results/2.4.6-family'; out.mkdir(parents=True,exist_ok=True)
 peers=[]; errors=[]; layouts=[]; stage='startup'
@@ -33,16 +33,7 @@ def route_ws(ws):
                 if p['open'] and p['broker']==peer['broker'] and t in p['subs']:p['ws'].send(encode(t,raw))
     ws.on_message(msg)
 def setup(ctx,seed):
-    def route(r):
-        u=urlparse(r.request.url)
-        if u.scheme in ('blob','data'):return r.continue_()
-        if u.netloc!='127.0.0.1:8765':return r.abort()
-        f=(root/unquote(u.path).lstrip('/')).resolve()
-        if f.is_dir():f=f/'index.html'
-        if not f.is_file() or not f.is_relative_to(root):return r.fulfill(status=404,body='missing')
-        r.fulfill(path=f,content_type=mimetypes.guess_type(f)[0] or 'application/octet-stream')
-    ctx.route('**/*',route); broker.install(ctx)
-    ctx.add_init_script('if(!sessionStorage.seeded){for(const [k,v] of Object.entries('+json.dumps(seed,ensure_ascii=True)+'))localStorage.setItem(k,JSON.stringify(v));sessionStorage.seeded=1;}')
+    setup_native_context(ctx,root,seed,broker)
 def monitor(pg):pg.on('pageerror',lambda e:errors.append(str(e)))
 def layout(pg,w,h,name):
     pg.set_viewport_size({'width':w,'height':h});pg.wait_for_timeout(250)
@@ -58,7 +49,7 @@ seed['config']['brokers']=BROKERS
 broker=LocalBrokers()
 with sync_playwright() as p:
     b=getattr(p,engine).launch()
-    tc=b.new_context(bypass_csp=True,viewport={'width':1280,'height':720});setup(tc,{'dabt:v2':seed});tv=tc.new_page();monitor(tv);tv.goto('http://127.0.0.1:8765/?tv=1');tv.locator('#kahoot').click()
+    tc=b.new_context(viewport={'width':1280,'height':720});setup(tc,{'dabt:v2':seed});tv=tc.new_page();monitor(tv);tv.goto('http://127.0.0.1:8765/?tv=1');tv.locator('#kahoot').click()
     def phone(pid,pin='',known=True,history=False):
         pc=b.new_context(bypass_csp=True,viewport={'width':390,'height':844},has_touch=True)
         saved={'id':pid,'code':'123456' if known else '','name':pid,'av':1,'brokers':BROKERS}
@@ -67,7 +58,7 @@ with sync_playwright() as p:
         if not known:
             ph.locator('#code').fill('123456');ph.locator('#entry-pin').fill(pin);ph.locator('#pair-form button[type=submit]').click()
         return pc,ph
-    def online(ph):ph.wait_for_function("window.DabtRemote && DabtRemote.pairingStatus()==='approved' && document.querySelector('#status').dataset.connection==='online'")
+    def online(ph):wait_js(ph,"window.DabtRemote && DabtRemote.pairingStatus()==='approved' && document.querySelector('#status').dataset.connection==='online'")
     c1,host=phone('family1',history=True);online(host)
     # Actual TV + phone protocol over local MQTT brokers (not a mocked send function).
     host.locator('#nav button[data-tab=questions]').click()
@@ -81,9 +72,9 @@ with sync_playwright() as p:
             import base64
             raw=base64.b64decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aB9kAAAAASUVORK5CYII=')
             host.locator('#pb-option-image-0').set_input_files({'name':'option.png','mimeType':'image/png','buffer':raw})
-            host.wait_for_function("!document.querySelector('#pb-save').disabled")
+            wait_js(host,"!document.querySelector('#pb-save').disabled")
             assert host.locator('#pb-option-preview-0 img').count()==1,(host.locator('#pb-status').inner_text(),errors)
-            host.wait_for_function("document.querySelector('#pb-option-preview-0 img').naturalWidth>0")
+            wait_js(host,"document.querySelector('#pb-option-preview-0 img').naturalWidth>0")
         else:
             host.locator('#pb-type').select_option('tf')
         host.locator('#pb-save').click()
@@ -92,8 +83,8 @@ with sync_playwright() as p:
     host.locator('[data-pb-id]').first.check()
     host.on('dialog',lambda d:d.accept())
     host.locator('#pb-send').click()
-    tv.wait_for_function("DabtTV.snapshot().bank.questions.length===2")
-    host.wait_for_function("document.querySelector('#pb-status')?.textContent.includes('وصل 1 من 1')")
+    wait_js(tv,"DabtTV.snapshot().bank.questions.length===2")
+    wait_js(host,"document.querySelector('#pb-status')?.textContent.includes('وصل 1 من 1')")
     qs=tv.evaluate('DabtTV.snapshot().bank.questions')
     assert sum(q['t']=='سؤال خاص أول' for q in qs)==1,qs
     assert all(q['t']!='سؤال خاص ثان' for q in qs)
@@ -102,8 +93,8 @@ with sync_playwright() as p:
     assert next(q for q in qs if q['t']=='سؤال خاص أول')['oi'][0]==host.evaluate("JSON.parse(localStorage.getItem('majlis:personal-bank:v1')).questions.find(q=>q.t==='سؤال خاص أول').oi[0]")
     assert host.locator('[data-pb-id]').count()==2
     host.locator('#pb-send-all').click()
-    host.wait_for_function("document.querySelector('#pb-status')?.textContent.includes('وصل 2 من 2')")
-    tv.wait_for_function("DabtTV.snapshot().bank.questions.length===3")
+    wait_js(host,"document.querySelector('#pb-status')?.textContent.includes('وصل 2 من 2')")
+    wait_js(tv,"DabtTV.snapshot().bank.questions.length===3")
     qs=tv.evaluate('DabtTV.snapshot().bank.questions')
     assert sum(q['t']=='سؤال خاص أول' for q in qs)==1
     assert sum(q['t']=='سؤال خاص ثان' for q in qs)==1
@@ -118,9 +109,9 @@ with sync_playwright() as p:
     assert host.locator('[data-pb-id]').count()==1
     assert host.locator('#pb-send-all').inner_text()=='إرسال المجلد'
     host.locator('#pb-send-all').click()
-    host.wait_for_function("document.querySelector('#pb-status')?.textContent.includes('وصل 1 من 1')")
-    tv.wait_for_function("DabtTV.snapshot().bank.questions.length===4")
+    wait_js(host,"document.querySelector('#pb-status')?.textContent.includes('وصل 1 من 1')")
+    wait_js(tv,"DabtTV.snapshot().bank.questions.length===4")
     assert all('studio' not in q for q in tv.evaluate('DabtTV.snapshot().bank.questions'))
     assert host.evaluate("JSON.parse(localStorage.getItem('majlis:personal-bank:v1')).questions.length")==3
-    broker.assert_clean();assert not errors,errors
+    print(json.dumps(broker.diagnostics()),flush=True);broker.assert_clean();assert not errors,errors
     print(json.dumps({'selectedDelivered':1,'allDelivered':2,'duplicatePrevented':True,'privateMetadataExcluded':True,'localBankPreserved':True,'engine':engine}));b.close()
