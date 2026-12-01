@@ -3,6 +3,11 @@ name: MindLab 6 Chromium CI
 on:
   workflow_dispatch:
     inputs:
+      audit_batch:
+        description: "Defect-audit batch manifest name, for example sacred-calibration"
+        required: false
+        default: ""
+        type: string
       river:
         description: "Test the original River R08 ZIP after the Chromium runner proof"
         required: false
@@ -86,6 +91,7 @@ jobs:
         run: |
           cat > serve.py <<'PYTHON'
           from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+          from os import environ
 
           class FoundationHandler(SimpleHTTPRequestHandler):
               def do_GET(self):
@@ -96,7 +102,7 @@ jobs:
                       return
                   super().do_GET()
 
-          with ThreadingHTTPServer(("127.0.0.1", 8765), FoundationHandler) as server:
+          with ThreadingHTTPServer(("127.0.0.1", int(environ.get("SACRED_PORT", "8765"))), FoundationHandler) as server:
               server.serve_forever()
           PYTHON
           cat > playwright.config.cjs <<'CONFIG'
@@ -250,6 +256,33 @@ jobs:
           writeFileSync(join(EVIDENCE, 'checkpoint.json'), JSON.stringify(evidence, null, 2) + '\n');
           NODE
           exit "$result"
+      - name: Run the independent Chromium defect audit
+        if: inputs.audit_batch != '' && !inputs.river
+        env:
+          SACRED_BATCH: ${{ inputs.audit_batch }}
+          SACRED_LINKS: ${{ secrets.MINDLAB_SACRED_AUDIT_LINKS }}
+        run: |
+          [[ "$SACRED_BATCH" =~ ^[a-z0-9-]+$ ]]
+          export SACRED_CATALOG="$GITHUB_WORKSPACE/mindlab6/qa/chromium/batches/$SACRED_BATCH.json"
+          export SACRED_FIXTURES="$RUNNER_TEMP/mindlab-fixtures"
+          export SACRED_EVIDENCE="$EVIDENCE/audit"
+          mkdir -p "$SACRED_FIXTURES" "$SACRED_EVIDENCE"
+          if [[ -z "$SACRED_LINKS" ]]; then
+            echo "::error::Audit package links are missing."
+            exit 1
+          fi
+          qa="$GITHUB_WORKSPACE/mindlab6/qa/chromium"
+          python3 "$qa/sacred-inputs.py"
+          unset SACRED_LINKS
+          cp "$qa/sacred-audit.cjs" "$RUNNER_TEMP/mindlab-chromium/"
+          (
+            cd "$SACRED_FIXTURES"
+            SACRED_PORT=8770 python3 "$RUNNER_TEMP/mindlab-chromium/serve.py" >"$RUNNER_TEMP/sacred-server.log" 2>&1
+          ) &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          curl -fsS --retry 6 --retry-delay 1 --retry-connrefused http://127.0.0.1:8770/ >/dev/null
+          node "$RUNNER_TEMP/mindlab-chromium/sacred-audit.cjs"
       - name: Enforce the evidence storage budget
         id: evidence-check
         if: always()
