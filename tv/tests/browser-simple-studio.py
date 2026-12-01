@@ -61,6 +61,16 @@ try:
   q.reload();q.locator('#offline-personal-bank').click()
   q.locator('.studio-folder-tile').filter(has_text='الفلك').click()
   assert q.locator('[data-pb-id]').count()==1
+  q.locator('#pb-new').click();q.locator('#pb-type').select_option('tf');q.locator('#pb-text').fill('مسودة الفلك الأولى');q.locator('#pb-cancel').click()
+  q.locator('#pb-folder-all').click();q.locator('#pb-new').click();q.locator('#pb-type').select_option('tf');q.locator('#pb-text').fill('مسودة عامة ثانية');q.locator('#pb-cancel').click()
+  q.reload();q.locator('#offline-personal-bank').click();q.locator('#pb-draft').click()
+  assert q.locator('.studio-draft-row').count()==2
+  q.locator('.studio-draft-row').filter(has_text='مسودة الفلك الأولى').locator('button').first.click()
+  assert q.locator('#pb-text').input_value()=='مسودة الفلك الأولى'
+  assert q.locator('#pb-edit-folder').input_value()=='الفلك'
+  q.locator('#pb-save').click();q.locator('#pb-draft').click()
+  assert q.locator('#pb-text').input_value()=='مسودة عامة ثانية'
+  q.locator('#pb-cancel').click()
   assert q.evaluate('document.documentElement.scrollWidth <= innerWidth')
   f.close()
   assert not errors,errors
