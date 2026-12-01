@@ -13,5 +13,13 @@ assert.equal(C.plan(local,{revision:1},h,h),'ack');assert.equal(C.plan(local,{re
 assert.equal(C.plan(local,{revision:2},h,'remote'),'pull');assert.equal(C.plan(local,{revision:2},'changed','remote'),'conflict');
 assert.equal(C.plan({...local,secureRevision:2},{revision:1},h,h),'rollback');assert.equal(C.plan(local,null,h,''),'missing');
 assert.equal(C.plan({...local,secureRevision:0},null,h,''),'push');
-console.log('PASS WebCrypto AES-GCM, PBKDF2, binding, tamper rejection, sync conflict and rollback plans');
+const D=require('../shared/core.js'),source=D.initial(),now=Date.now();source.config=D.config({wager:false,requireReady:false,shuffle:false});source.bank.questions=[D.question({id:'history-question',t:'اختبار السجل',tf:true,a:0,s:20})];source.session=D.newSession(source.bank,source.config,now);D.player(source.session,'qa-player','اختبار',0);D.start(source.session,source.bank,source.config,now);D.end(source.session,now+1000);D.archive(source,now+2000);
+const snapshot=D.historyBackup(source);assert.equal(snapshot.archives.length,1);assert.deepEqual(Object.keys(snapshot).sort(),['archives','kind']);assert.equal(D.validArchive(snapshot.archives[0]),true);
+const historyEnvelope=await C.encrypt(p,'majlis-history-backup',1,snapshot);assert.deepEqual(await C.decrypt(p,'majlis-history-backup',1,historyEnvelope),snapshot);
+await assert.rejects(C.decrypt(p,'owner-a',1,historyEnvelope));await assert.rejects(C.decrypt('wrong password phrase 123','majlis-history-backup',1,historyEnvelope));
+const target=D.initial(),room=target.room,bankId=target.bank.id;assert.equal(D.mergeHistory(target,snapshot),1);assert.equal(D.mergeHistory(target,snapshot),0);assert.equal(target.room,room);assert.equal(target.bank.id,bankId);assert.equal(target.archives.length,1);
+let prior=JSON.stringify(target);assert.throws(()=>D.mergeHistory(target,{...snapshot,archives:[...snapshot.archives,...snapshot.archives]}));assert.equal(JSON.stringify(target),prior);
+let conflict=D.copy(snapshot);conflict.archives[0].name='تعارض';assert.throws(()=>D.mergeHistory(target,conflict));assert.equal(JSON.stringify(target),prior);
+let malformed=D.copy(snapshot);malformed.archives[0].phase='question';assert.throws(()=>D.mergeHistory(target,malformed));assert.equal(JSON.stringify(target),prior);
+console.log('PASS WebCrypto AES-GCM, PBKDF2, binding, tamper rejection, sync conflict and rollback plans; encrypted history round trip, deduplication and conflict rejection');
 })().catch(e=>{console.error(e);process.exitCode=1});
