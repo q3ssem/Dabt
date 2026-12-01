@@ -23,7 +23,10 @@ try:
   pg.locator('#pb-account').click();pg.locator('#pb-named-change').click();pg.locator('#pb-named-user').fill('علي_١٢٣');pg.locator('#pb-named-secret').fill('QA example 123');pg.locator('#pb-named-next').fill('QA changed 456');pg.locator('#pb-named-confirm').fill('QA changed 456');pg.locator('#pb-named-submit').click()
   expect(pg.locator('#pb-status')).to_contain_text('تم تغيير كلمة السر')
   if not pg.locator('#pb-logout').is_visible():pg.locator('#pb-account').click()
-  pg.locator('#pb-logout').click();expect(pg.locator('[data-pb-id]')).to_have_count(1)
+  pg.on('dialog',lambda d:d.accept());pg.locator('#pb-logout').click();expect(pg.locator('[data-pb-id]')).to_have_count(0)
+  assert pg.evaluate("localStorage.getItem('majlis:bank-session:v2')===null")
+  assert pg.evaluate("JSON.parse(localStorage.getItem('majlis:personal-bank:v1')).questions.length") == 1
+  pg.reload();pg.locator('#offline-personal-bank').click();expect(pg.locator('[data-pb-id]')).to_have_count(0)
   if not pg.locator('#pb-named-login').is_visible():pg.locator('#pb-account').click()
   pg.locator('#pb-named-login').click();pg.locator('#pb-named-user').fill('علي_١٢٣');pg.locator('#pb-named-secret').fill('QA example 123');pg.locator('#pb-named-submit').click()
   expect(pg.locator('#pb-status')).to_contain_text('غير صحيحة')
