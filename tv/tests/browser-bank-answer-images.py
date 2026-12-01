@@ -20,12 +20,12 @@ try:
   for i in range(4):
    assert pg.locator('#pb-pick-option-'+str(i)).is_visible()
    upload(i)
-  pg.locator('#pb-answer').select_option('2')
+  pg.locator('#pb-answer').select_option(value='2');assert pg.locator('#pb-answer').input_value()=='2'
   pg.locator('#pb-cancel').click();pg.locator('#pb-menu').click();pg.locator('#pb-draft').click()
   assert pg.locator('.studio-option-preview img').count()==4
   pg.locator('#pb-editor-advanced > summary').click();pg.locator('#pb-preview').click()
   assert pg.locator('.studio-preview-answer img').count()==4
-  pg.locator('#pb-test-2').click();assert 'صحيحة' in pg.locator('#pb-test-result').inner_text()
+  pg.locator('#pb-test-2').click();assert pg.locator('#pb-test-result').inner_text()=='إجابة صحيحة'
   pg.locator('#pb-preview-back').click();pg.locator('#pb-save').click()
   assert pg.locator('[data-pb-id]').count()==1
   pg.locator('#pb-close').click();pg.reload(wait_until='domcontentloaded');pg.locator('#offline-personal-bank').click()
