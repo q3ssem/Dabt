@@ -1,0 +1,189 @@
+{
+  "scope": "sacred-chromium-iphone16plus",
+  "profile": {
+    "viewport": [
+      430,
+      932
+    ],
+    "dpr": 3,
+    "touch": true,
+    "orientation": "portrait",
+    "simulatedInsets": {
+      "top": 59,
+      "bottom": 34,
+      "left": 0,
+      "right": 0
+    },
+    "themes": [
+      "light",
+      "dark"
+    ]
+  },
+  "targetUnique": 86,
+  "targetCases": 172,
+  "executedCases": 0,
+  "testedUnique": 0,
+  "chromiumVerified": 0,
+  "deviceVerified": 0,
+  "historicalCoverage": "mindlab6/qa/chromium/sacred-coverage.json",
+  "batches": [
+    {
+      "batch": "sacred-phone-reference",
+      "ids": [
+        "pz_pjail",
+        "pz_pmaze",
+        "pz_pmirror",
+        "pz_scale",
+        "pz_soko",
+        "pz_sudo",
+        "pz_tan",
+        "pz_untangle",
+        "pz_river"
+      ],
+      "state": "PENDING"
+    },
+    {
+      "batch": "gpt-shared-1",
+      "ids": [
+        "pz_lock",
+        "pz_pboss1",
+        "pz_pclock",
+        "pz_pcrypt",
+        "pz_pdragon",
+        "pz_peng",
+        "pz_pgarden",
+        "pz_pheart"
+      ],
+      "state": "PENDING"
+    },
+    {
+      "batch": "gpt-shared-2",
+      "ids": [
+        "pz_pipe",
+        "pz_plast",
+        "pz_pliar",
+        "pz_plock",
+        "pz_stroke",
+        "pz_tent"
+      ],
+      "state": "PENDING"
+    },
+    {
+      "batch": "gpt-work-1",
+      "ids": [
+        "pz_aheart",
+        "pz_laser",
+        "pz_abridge",
+        "pz_aport",
+        "pz_aflow",
+        "pz_agiant",
+        "pz_aherd",
+        "pz_alayer"
+      ],
+      "state": "PENDING"
+    },
+    {
+      "batch": "gpt-work-2",
+      "ids": [
+        "pz_alight",
+        "pz_aarch",
+        "pz_acity",
+        "pz_acur",
+        "pz_aecho",
+        "pz_arelic",
+        "pz_aring",
+        "pz_aroot"
+      ],
+      "state": "PENDING"
+    },
+    {
+      "batch": "gpt-work-3",
+      "ids": [
+        "pz_ashade",
+        "pz_ashell",
+        "pz_asilent",
+        "pz_asong",
+        "pz_aswarm",
+        "pz_avsong",
+        "pz_binary",
+        "pz_flow"
+      ],
+      "state": "PENDING"
+    },
+    {
+      "batch": "gpt-work-4",
+      "ids": [
+        "pz_grid",
+        "pz_lights"
+      ],
+      "state": "PENDING"
+    },
+    {
+      "batch": "gemini-1",
+      "ids": [
+        "pz_tpath",
+        "pz_rush",
+        "pz_pvalve",
+        "pz_door",
+        "pz_ice",
+        "pz_parm",
+        "pz_phall",
+        "pz_plib"
+      ],
+      "state": "PENDING"
+    },
+    {
+      "batch": "gemini-2",
+      "ids": [
+        "pz_pobs",
+        "pz_pqueen",
+        "pz_rid",
+        "pz_tdig",
+        "pz_tmap",
+        "pz_wbone",
+        "pz_wfirst",
+        "pz_wlake"
+      ],
+      "state": "PENDING"
+    },
+    {
+      "batch": "gemini-3",
+      "ids": [
+        "pz_wlog",
+        "pz_wspore",
+        "pz_xbridge",
+        "pz_xcave",
+        "pz_xlock",
+        "pz_xloot",
+        "pz_xreef",
+        "pz_ybell"
+      ],
+      "state": "PENDING"
+    },
+    {
+      "batch": "gemini-4",
+      "ids": [
+        "pz_ydoor",
+        "pz_yhold",
+        "pz_ymap",
+        "pz_ytide",
+        "pz_zcode",
+        "pz_zcomp",
+        "pz_zcur",
+        "pz_zharp"
+      ],
+      "state": "PENDING"
+    },
+    {
+      "batch": "gemini-5",
+      "ids": [
+        "pz_znim",
+        "pz_zroute",
+        "pz_zshadow",
+        "pz_zstars",
+        "pz_zthrone"
+      ],
+      "state": "PENDING"
+    }
+  ]
+}

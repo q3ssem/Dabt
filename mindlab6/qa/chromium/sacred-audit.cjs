@@ -3,7 +3,15 @@ const { mkdirSync, readFileSync, writeFileSync } = require('node:fs');
 const { join } = require('node:path');
 
 const evidence = process.env.SACRED_EVIDENCE;
-const sizes = [[320, 550], [390, 730], [680, 310], [744, 1000], [1180, 770]];
+const device = {
+  reference: 'iPhone 16 Plus',
+  viewport: [430, 932],
+  deviceScaleFactor: 3,
+  orientation: 'portrait',
+  touch: true,
+  simulatedInsets: { top: 59, bottom: 34, left: 0, right: 0 },
+};
+const themes = ['light', 'dark'];
 const base = 'http://127.0.0.1:8770';
 const inputs = JSON.parse(readFileSync(join(evidence, 'inputs.json')));
 const cases = [];
@@ -18,7 +26,10 @@ const sharedCandidates = new Map([
   ['OUTSIDE_VIEWPORT', 'responsive layout / safe content bounds'],
   ['CONTROL_OVERLAP', 'responsive layout / layer order'],
   ['THEME_UNCHANGED', 'theme tokens or theme propagation'],
-  ['RESIZE_STATE_CHANGED', 'orientation state persistence'],
+  ['SAFE_AREA_CONTROL', 'safe-area padding or full-bleed controls positioned without inset awareness'],
+  ['LAYOUT_VIEWPORT_MISMATCH', 'viewport metadata or fixed-width layout'],
+  ['NAVIGATION_TAP_BLOCKED', 'navigation stacking or hit-target geometry'],
+  ['HINT_TAP_BLOCKED', 'hint target occlusion or disabled control state'],
 ]);
 
 function clean(value) {
@@ -61,7 +72,9 @@ function layout(frame, phase, issue) {
     const detail = { phase, target: c.name, box: [c.x, c.y, c.width, c.height].map(Math.round) };
     if (c.x < -1 || c.y < -1 || c.x + c.width > width + 1 || c.y + c.height > height + 1)
       issue('OUTSIDE_VIEWPORT', detail);
-    if (!c.hit) issue('TOUCH_INTERCEPTED', { ...detail, blocker: c.blocksWith });
+    if (c.hit && (c.y < device.simulatedInsets.top - 1 || c.y + c.height > device.viewport[1] - device.simulatedInsets.bottom + 1))
+      issue('SAFE_AREA_CONTROL', detail);
+    if (!c.hit && c.blocksWith) issue('TOUCH_INTERCEPTED', { ...detail, blocker: c.blocksWith });
     if (c.width < 43.9 || c.height < 43.9) issue('TOUCH_TARGET_SIZE', detail);
     for (const other of frame.controls.slice(index + 1)) {
       const overlapWidth = Math.min(c.x + c.width, other.x + other.width) - Math.max(c.x, other.x);
@@ -114,13 +127,13 @@ const winReplays = {
 };
 
 async function auditCase(browser, row, viewport, theme) {
-  const result = { id: row.id, viewport, theme, issues: [], actions: {}, errors: [], entry: row.entry, outcome: 'ERROR' };
+  const result = { id: row.id, viewport, theme, device, issues: [], actions: {}, errors: [], entry: row.entry, outcome: 'ERROR' };
   const issue = (code, detail) => {
     if (result.issues.length < 100) result.issues.push({ code, ...detail });
   };
   const context = await browser.newContext({
     viewport: { width: viewport[0], height: viewport[1] },
-    isMobile: true, hasTouch: true, deviceScaleFactor: 1, colorScheme: theme, serviceWorkers: 'block'
+    isMobile: true, hasTouch: true, deviceScaleFactor: device.deviceScaleFactor, colorScheme: theme, serviceWorkers: 'block'
   });
   try {
     await context.route(url => !['data:', 'blob:'].includes(url.protocol) && url.origin !== base, route => {
@@ -128,6 +141,8 @@ async function auditCase(browser, row, viewport, theme) {
       return route.abort();
     });
     const page = await context.newPage();
+    const cdp = await context.newCDPSession(page);
+    await cdp.send('Emulation.setSafeAreaInsetsOverride', { insets: device.simulatedInsets });
     page.on('console', message => {
       if (message.type() === 'error') result.errors.push({ kind: 'console', message: clean(message.text()) });
     });
@@ -173,12 +188,30 @@ async function auditCase(browser, row, viewport, theme) {
       } catch (error) {
         const message = clean(error.message);
         issue(message.includes('intercepts pointer') ? 'TOUCH_INTERCEPTED' : 'CONTROL_TAP_BLOCKED', { phase: name, message });
+        if (name === 'navigation' || name === 'hint') issue(name.toUpperCase() + '_TAP_BLOCKED', { phase: name, message });
         result.actions[name] = { outcome: 'TAP_BLOCKED', message };
         return false;
       }
     };
 
     const initial = await screen(page);
+    const actualDevice = await page.evaluate(() => {
+      const probe = document.createElement('div');
+      probe.style.cssText = 'position:fixed;visibility:hidden;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)';
+      document.body.append(probe);
+      const css = getComputedStyle(probe);
+      const insets = { top: parseFloat(css.paddingTop), bottom: parseFloat(css.paddingBottom),
+        left: parseFloat(css.paddingLeft), right: parseFloat(css.paddingRight) };
+      probe.remove();
+      return { dpr: devicePixelRatio, portrait: matchMedia('(orientation: portrait)').matches,
+        touch: navigator.maxTouchPoints > 0, insets };
+    });
+    result.deviceObserved = actualDevice;
+    if (actualDevice.dpr !== device.deviceScaleFactor || !actualDevice.portrait || !actualDevice.touch ||
+        Object.keys(device.simulatedInsets).some(key => actualDevice.insets[key] !== device.simulatedInsets[key]))
+      throw Error('Reference device or safe-area emulation could not be verified');
+    if (initial.viewport.some((size, i) => size !== viewport[i]))
+      issue('LAYOUT_VIEWPORT_MISMATCH', { observed: initial.viewport, expected: viewport });
     if (theme === 'dark') {
       await page.emulateMedia({ colorScheme: 'light' });
       const light = await screen(page);
@@ -211,18 +244,13 @@ async function auditCase(browser, row, viewport, theme) {
         await screenshot('victory', [message]);
       }
     }
+    const lastPlay = await screen(page);
+    result.actions.victory ||= { outcome: lastPlay.victory.length ? 'VISIBLE_NOTICE_OBSERVED' : 'WIN_STATE_NOT_EXERCISED' };
+    await click('reset', '#reset, #restart, [data-action="restart"], [data-action="reset"]');
+    const beforeNavigation = result.issues.length;
     await click('navigation', '#next, #prev, #home, #return, [data-action="next"], [data-action="home"]');
-    const beforeRotate = await screen(page);
-    await page.setViewportSize({ width: viewport[1], height: viewport[0] });
-    const onRotate = await screen(page);
-    layout(onRotate, 'rotate', issue);
-    await page.setViewportSize({ width: viewport[0], height: viewport[1] });
-    const afterRotate = await screen(page);
-    result.actions.rotation = { outcome: 'VIEWPORT_ROTATED_AND_RESTORED', size: onRotate.viewport,
-      markerBefore: beforeRotate.marker, markerAfter: afterRotate.marker };
-    if (beforeRotate.marker && beforeRotate.marker !== afterRotate.marker)
-      issue('RESIZE_STATE_CHANGED', { phase: 'rotate' });
-    result.actions.victory ||= { outcome: afterRotate.victory.length ? 'VISIBLE_NOTICE_OBSERVED' : 'WIN_STATE_NOT_EXERCISED' };
+    await screenshot('navigation', result.issues.slice(beforeNavigation));
+    result.actions.orientation = { outcome: 'PORTRAIT_FIXED' };
     result.outcome = 'EXECUTED';
   } catch (error) {
     result.errors.push({ kind: 'navigation_or_runtime', message: clean(error.message) });
@@ -239,11 +267,10 @@ async function main() {
   try {
     if (browser.version() !== process.env.CHROMIUM_VERSION) throw Error('Chromium version mismatch');
     for (const row of inputs.filter(row => row.inputStatus === 'SHA256_VERIFIED')) {
-      for (const viewport of sizes) {
-        for (const theme of ['light', 'dark']) {
-          try { cases.push(await auditCase(browser, row, viewport, theme)); }
-          catch (error) { cases.push({ id: row.id, viewport, theme, outcome: 'ERROR', errors: [{ message: clean(error.message) }], issues: [] }); }
-        }
+      for (const theme of themes) {
+        const viewport = device.viewport;
+        try { cases.push(await auditCase(browser, row, viewport, theme)); }
+        catch (error) { cases.push({ id: row.id, viewport, theme, outcome: 'ERROR', errors: [{ message: clean(error.message) }], issues: [] }); }
       }
       writeFileSync(join(evidence, 'cases.json'), JSON.stringify(cases, null, 2));
     }
@@ -255,9 +282,16 @@ async function main() {
     const recorded = cases.filter(item => item.id === row.id);
     return {
       id: row.id, sha256: row.sha256,
-      chromiumStatus: recorded.length === 10 && recorded.every(item => item.outcome === 'EXECUTED') ? 'CHROMIUM_TESTED' : 'CHROMIUM_TEST_INCOMPLETE',
+      chromiumStatus: recorded.length === themes.length && recorded.every(item => item.outcome === 'EXECUTED') ? 'CHROMIUM_TESTED' : 'CHROMIUM_TEST_INCOMPLETE',
       chromiumVerified: false, deviceVerified: false,
       casesAttempted: recorded.length,
+      casesExecuted: recorded.filter(item => item.outcome === 'EXECUTED').length,
+      dispositions: Object.fromEntries(themes.map(theme => {
+        const item = recorded.find(test => test.theme === theme);
+        const state = !item ? 'BLOCKED_INPUT' : item.outcome !== 'EXECUTED' ? 'BLOCKED_RUNTIME' :
+          item.issues.length ? 'EXECUTED_WITH_FINDINGS' : 'EXECUTED_NO_FINDINGS';
+        return [theme, state];
+      })),
       issueCount: recorded.reduce((count, item) => count + item.issues.length, 0)
     };
   });
@@ -272,9 +306,9 @@ async function main() {
     candidateCause: sharedCandidates.get(code) || null
   }));
   writeFileSync(join(evidence, 'checkpoint.json'), JSON.stringify({
-    scope: 'Defect discovery only', batch: process.env.SACRED_BATCH, coverage, categories,
+    scope: 'Defect discovery only', device, themes, batch: process.env.SACRED_BATCH, coverage, categories,
     run: process.env.GITHUB_SERVER_URL + '/' + process.env.GITHUB_REPOSITORY + '/actions/runs/' + process.env.GITHUB_RUN_ID,
-    safeAreaScope: 'viewport bounds and CSS clipping only; physical Apple safe-area insets require separate devices',
+    safeAreaScope: 'CDP CSS env override, bounds and control centers; Apple hardware remains a separate verification',
     victoryScope: 'actual touch replays where the case records a winning adapter; other cases record whether a visible notice was observed'
   }, null, 2));
   console.log(JSON.stringify({ coverage, categories }));
