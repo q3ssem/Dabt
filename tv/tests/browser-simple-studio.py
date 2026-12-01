@@ -23,9 +23,9 @@ try:
   pg.locator('#pb-menu').click();assert pg.locator('#pb-export-all').is_visible()
   pg.locator('#pb-menu').click();assert not pg.locator('#pb-export-all').is_visible()
   pg.locator('#pb-select-mode').click();pg.locator('#pb-account').click();pg.locator('#pb-name').fill('كاتب')
-  pg.locator('#pb-create-recovery').click();assert pg.locator('#pb-new-code').is_visible()
+  pg.locator('details.studio-recover').filter(has_text='طريقة التسجيل القديمة').locator('summary').click();pg.locator('#pb-create-recovery').click();assert pg.locator('#pb-new-code').is_visible()
   pg.locator('#pb-create-back').click();pg.locator('#pb-account').click() if not pg.locator('#pb-setup').is_visible() else None
-  pg.locator('.studio-recover > summary').click();assert pg.locator('#pb-recovery').is_visible()
+  pg.locator('.studio-recover > summary').filter(has_text='دخول بالرمز الطويل').click();assert pg.locator('#pb-recovery').is_visible()
   assert not errors,errors
   print('PASS simple studio, no account required, save-and-next, options, selection, account recovery UI')
   b.close()

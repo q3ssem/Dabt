@@ -38,5 +38,6 @@ function client(storage){storage=storage||root.localStorage;var sessionKey='majl
  return {signin:signin,recover:recover,register:register,registerNamed:registerNamed,loginNamed:loginNamed,changeNamed:changeNamed,upgradeNamed:upgradeNamed,named:function(){return !!auth&&auth.kind==='named'},get:get,put:put,id:function(){return auth&&auth.id},logout:logout}
 }
 
-var api={create:create,merge:merge,check:check,client:client,uid:uid,gameQuestion:function(q,D){return D.question(q)}};root.MajlisPersonalBank=api;if(typeof module==='object'&&module.exports)module.exports=api;
+function syncSummary(s,connected,online,auto){var base=new Map(s.base.map(function(q){return [q.id,q]})),now=new Map(s.questions.map(function(q){return [q.id,q]})),pending=0;now.forEach(function(q,id){if(!equal(q,base.get(id)))pending++});base.forEach(function(q,id){if(!now.has(id))pending++});var confirmed=s.revision>0?s.questions.filter(function(q){return equal(q,base.get(q.id))}).length:0;return {kind:!connected?'local':!online?'offline':pending||!s.revision?'pending':'saved',confirmed:confirmed,pending:pending,total:s.questions.length,auto:!!auto}}
+var api={syncSummary:syncSummary,create:create,merge:merge,check:check,client:client,uid:uid,gameQuestion:function(q,D){return D.question(q)}};root.MajlisPersonalBank=api;if(typeof module==='object'&&module.exports)module.exports=api;
 })(typeof globalThis!=='undefined'?globalThis:this);
