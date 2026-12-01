@@ -1,7 +1,7 @@
 name: Majlis TV acceptance
 on:
   push:
-    branches: [work/tv-270-library-20261201]
+    branches: [work/tv-270-library-20261201, work/tv-276-front-door-20261201]
     paths: ['tv/**', '.github/workflows/majlis-tv-acceptance.yml']
   pull_request:
     branches: [main]
