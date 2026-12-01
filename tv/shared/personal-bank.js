@@ -30,6 +30,26 @@ function switchAccount(storage,D,source,target){
  return create(storage,D)
 }
 function secureSnapshot(data,D){if(!data||typeof data.name!=='string'||!Array.isArray(data.questions)||!Array.isArray(data.folders)||!Array.isArray(data.drafts))throw Error('محتوى النسخة السحابية غير صالح');return {name:data.name.slice(0,24),questions:check(data.questions,D),folders:folderList(data.folders),drafts:draftList(data.drafts,D)}}
+/* Explicit conflict union, not a deletion-aware three-way merge. Never discard either divergent version. */
+function combineSecure(local,remote,D){
+ local=secureSnapshot(local,D);remote=secureSnapshot(remote,D);
+ var out=copy(remote),folderNames=new Set(),rename=new Map(),idMap=new Map(),conflicts=0;
+ function names(s){return s.folders.map(function(f){return f.name}).concat(s.questions.map(function(q){return q.studio.folder}),s.drafts.map(function(d){return d.q.studio.folder})).filter(Boolean)}
+ names(local).concat(names(remote)).forEach(function(n){folderNames.add(n)});
+ function alternate(n){for(var i=1;i<=240;i++){var suffix=' - محلي'+(i===1?'':' '+i),v=n.slice(0,40-suffix.length)+suffix;if(!folderNames.has(v)){folderNames.add(v);return v}}throw Error('تعذر تسمية مجلد التعارض')}
+ var remoteFolders=new Map(out.folders.map(function(f){return [f.name,f]}));
+ local.folders.forEach(function(f){var old=remoteFolders.get(f.name);if(!old){out.folders.push(copy(f));return}if(!equal(f,old)){var n=alternate(f.name);rename.set(f.name,n);out.folders.push(Object.assign({},f,{name:n}));conflicts++}});
+ function mapped(q){var n=copy(q);if(rename.has(n.studio.folder))n.studio.folder=rename.get(n.studio.folder);return n}
+ var used=new Set(out.questions.map(function(q){return q.id}).concat(out.drafts.map(function(d){return d.q.id})));
+ local.questions.forEach(function(q){used.add(q.id)});local.drafts.forEach(function(d){used.add(d.q.id)});
+ function fresh(){for(var i=0;i<100;i++){var id=uid();if(!used.has(id)){used.add(id);return id}}throw Error('تعذر إنشاء معرف جديد')}
+ var remoteQuestions=new Map(out.questions.map(function(q){return [q.id,q]}));
+ var remoteDrafts=new Map(out.drafts.map(function(d){return [d.q.id,d]}));
+ local.questions.forEach(function(q){var n=mapped(q),old=remoteQuestions.get(n.id);if(old&&equal(old,n))return;if(old||remoteDrafts.has(n.id)){var oldId=n.id;n.id=fresh();idMap.set(oldId,n.id);conflicts++}out.questions.push(n)});
+ local.drafts.forEach(function(d){var n=copy(d);n.q=mapped(d.q);var old=remoteDrafts.get(n.q.id);if(idMap.has(n.q.id)){n.q.id=idMap.get(n.q.id);out.drafts.push(n);return}if(old&&equal(old,n))return;if(old||remoteQuestions.has(n.q.id)){n.q.id=fresh();conflicts++}out.drafts.push(n)});
+ out.name=remote.name||local.name;
+ return {snapshot:secureSnapshot(out,D),conflicts:conflicts}
+}
 function equal(a,b){return JSON.stringify(a||null)===JSON.stringify(b||null)}
 function merge(base,local,remote){var bm={},lm={},rm={},keys={},out=[],conflicts=[];[base,local,remote].forEach(function(rows,i){rows.forEach(function(q){[bm,lm,rm][i][q.id]=q;keys[q.id]=true})});Object.keys(keys).forEach(function(id){var b=bm[id],l=lm[id],r=rm[id];if(equal(l,r)){if(l)out.push(l)}else if(equal(l,b)){if(r)out.push(r)}else if(equal(r,b)){if(l)out.push(l)}else{conflicts.push(id);if(r)out.push(r);if(l){var previous=remote.find(function(q){return q.id!==id&&!bm[q.id]&&equal(Object.assign({},q,{id:id}),l)});if(!previous)out.push(Object.assign({},l,{id:uid()}))}}});return {questions:out,conflicts:conflicts.length}}
 var URL='https://prylddivpvcsyfsqoifv.supabase.co',KEY_PUBLIC='sb_publishable_ncUr7VSshEaZFTn2fD7osQ_rx4vMPqF';
@@ -60,5 +80,5 @@ function client(storage){storage=storage||root.localStorage;var sessionKey='majl
 }
 
 function syncSummary(s,connected,online,auto){var base=new Map(s.base.map(function(q){return [q.id,q]})),now=new Map(s.questions.map(function(q){return [q.id,q]})),pending=0;now.forEach(function(q,id){if(!equal(q,base.get(id)))pending++});base.forEach(function(q,id){if(!now.has(id))pending++});var confirmed=s.revision>0?s.questions.filter(function(q){return equal(q,base.get(q.id))}).length:0;return {kind:!connected?'local':!online?'offline':pending||!s.revision?'pending':'saved',confirmed:confirmed,pending:pending,total:s.questions.length,auto:!!auto}}
-var api={secureSnapshot:secureSnapshot,switchAccount:switchAccount,folderMeta:folderMeta,folderColors:FOLDER_COLORS.slice(),folderIcons:FOLDER_ICONS.slice(),syncSummary:syncSummary,create:create,merge:merge,check:check,client:client,uid:uid,gameQuestion:function(q,D){return D.question(q)}};root.MajlisPersonalBank=api;if(typeof module==='object'&&module.exports)module.exports=api;
+var api={combineSecure:combineSecure,secureSnapshot:secureSnapshot,switchAccount:switchAccount,folderMeta:folderMeta,folderColors:FOLDER_COLORS.slice(),folderIcons:FOLDER_ICONS.slice(),syncSummary:syncSummary,create:create,merge:merge,check:check,client:client,uid:uid,gameQuestion:function(q,D){return D.question(q)}};root.MajlisPersonalBank=api;if(typeof module==='object'&&module.exports)module.exports=api;
 })(typeof globalThis!=='undefined'?globalThis:this);
