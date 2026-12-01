@@ -3,7 +3,7 @@ import json, os, subprocess, mimetypes, traceback
 from pathlib import Path
 from urllib.parse import urlparse, unquote
 from playwright.sync_api import sync_playwright
-from qa_mqtt_brokers import LocalBrokers, BROKERS
+from qa_mqtt_brokers import LocalBrokers, BROKERS, setup_native_context, wait_js
 root=Path(__file__).resolve().parent.parent
 out=root/'tests/results/2.4.4-pairing'; out.mkdir(parents=True,exist_ok=True)
 peers=[]; errors=[]; layouts=[]; stage='startup'
@@ -33,15 +33,7 @@ def route_ws(ws):
                 if p['open'] and p['broker']==peer['broker'] and t in p['subs']:p['ws'].send(encode(t,raw))
     ws.on_message(msg)
 def setup(ctx,seed):
-    def route(r):
-        u=urlparse(r.request.url)
-        if u.netloc!='127.0.0.1:8765':return r.abort()
-        f=(root/unquote(u.path).lstrip('/')).resolve()
-        if f.is_dir():f=f/'index.html'
-        if not f.is_file() or not f.is_relative_to(root):return r.fulfill(status=404,body='missing')
-        r.fulfill(path=f,content_type=mimetypes.guess_type(f)[0] or 'application/octet-stream')
-    ctx.route('**/*',route); broker.install(ctx)
-    ctx.add_init_script('if(!sessionStorage.seeded){for(const [k,v] of Object.entries('+json.dumps(seed,ensure_ascii=True)+'))localStorage.setItem(k,JSON.stringify(v));sessionStorage.seeded=1;}')
+    setup_native_context(ctx,root,seed,broker)
 def monitor(pg):pg.on('pageerror',lambda e:errors.append(str(e)))
 def layout(pg,w,h,name):
     pg.set_viewport_size({'width':w,'height':h});pg.wait_for_timeout(250)
@@ -71,7 +63,7 @@ broker=LocalBrokers(observe)
 with sync_playwright() as p:
     b=p.chromium.launch();tc=b.new_context(bypass_csp=True,viewport={'width':1280,'height':720});setup(tc,{'dabt:v2':seed});tv=tc.new_page();monitor(tv);tv.goto('http://127.0.0.1:8765/?tv=1')
     def phone(pid,name,code='123456'):
-        c=b.new_context(bypass_csp=True,viewport={'width':390,'height':844},is_mobile=True,has_touch=True);setup(c,{'dabt:remote:v2':{'id':pid,'code':code,'name':name,'av':0,'brokers':BROKERS}})
+        c=b.new_context(bypass_csp=True,bypass_csp=True,viewport={'width':390,'height':844},is_mobile=True,has_touch=True);setup(c,{'dabt:remote:v2':{'id':pid,'code':code,'name':name,'av':0,'brokers':BROKERS}})
         pg=c.new_page();monitor(pg);pg.goto('http://127.0.0.1:8765/?remote=1');return pg
     def wait_status(ph,s):ph.wait_for_function('s=>window.DabtRemote && DabtRemote.pairingStatus()===s',arg=s,timeout=25000)
     def wait_event(event,ph):
@@ -111,6 +103,6 @@ with sync_playwright() as p:
     second.reload();wait_status(second,'approved');second.locator('.dpad').wait_for()
     assert tv.evaluate('DabtTV.snapshot().keys.pendingphone')==second_key
     assert tv.evaluate('DabtTV.snapshot().keys.newphone')==first_key
-    broker.assert_clean();assert not errors,errors
+    print(json.dumps(broker.diagnostics()),flush=True);broker.assert_clean();assert not errors,errors
     (out/'pairing-result.json').write_text(json.dumps({'passed':True,'firstHelloRecovered':True,'lostAckRecovered':True,'manualApproved':True,'manualDenied':True,'conflictingKeyRejected':True,'unapprovedCommandRejected':True,'existingKeysPreserved':True,'pageErrors':errors,**stats}))
     print(json.dumps({'passed':True,**stats}),flush=True);b.close()
