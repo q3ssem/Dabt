@@ -27,6 +27,7 @@ jobs:
         working-directory: tv
         run: |
           find shared remote tv -name '*.js' -print0 | xargs -0 -n1 node --check
+          python3 -m compileall -q tests
           for test in personal-bank bank-vault cloud-vault private-channel private-link bank-lifecycle-275 account-session-audit cache-247 clean-shell; do
             echo "::group::$test"
             node "tests/$test.js"
