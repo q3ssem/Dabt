@@ -25,10 +25,10 @@ try:
     box=pg.locator('#'+id).bounding_box();assert box['height']>=44,(id,box)
    if w==390:
     pg.screenshot(path=str(out/'home-390.png'),full_page=True)
-    pg.locator('#offline-personal-bank').click();pg.locator('#pb-name').fill('اختبار الهوية');pg.locator('#pb-name-save').click()
+    pg.locator('#offline-personal-bank').click();pg.locator('#pb-account').click();pg.locator('#pb-name').fill('اختبار الهوية');pg.locator('#pb-name-save').click();pg.locator('#pb-account').click()
     pg.locator('#pb-new').click();pg.locator('#pb-type').select_option('tf');pg.locator('#pb-text').fill('اختبار التصميم');pg.locator('#pb-save').click()
     assert pg.locator('[data-pb-id]').count()==1
-    assert pg.locator('[data-pb-id]').bounding_box()['width']<=24
+    pg.locator('#pb-select-mode').click();assert pg.locator('[data-pb-id]').bounding_box()['width']<=24
     pg.screenshot(path=str(out/'studio-390.png'),full_page=True);pg.locator('#pb-close').click()
   pg.locator('#offline-question-history').click();assert 'سجل أسئلتي' in pg.locator('#modal-title').inner_text();pg.locator('#history-close').click()
   assert not errors,errors

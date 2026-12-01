@@ -14,8 +14,8 @@ try:
   pg=c.new_page();errors=[];pg.on('pageerror',lambda e:errors.append(str(e)))
   pg.goto(origin+'/remote/remote.html')
   pg.locator('#offline-personal-bank').click()
-  pg.locator('#pb-name').fill('كاتب الاختبار')
-  pg.locator('#pb-name-save').click()
+  pg.locator('#pb-account').click();pg.locator('#pb-name').fill('كاتب الاختبار')
+  pg.locator('#pb-name-save').click();pg.locator('#pb-account').click()
   pg.locator('#pb-new').click()
   pg.locator('#pb-text').fill('ما عاصمة السعودية؟')
   for i,v in enumerate(['الرياض','جدة','الدمام','مكة']):pg.locator('#pb-o'+str(i)).fill(v)
@@ -25,7 +25,7 @@ try:
   pg.locator('#pb-text').fill('الأرض تدور حول الشمس')
   pg.locator('#pb-save').click()
   assert pg.locator('[data-pb-id]').count()==2
-  pg.locator('[data-pb-id]').first.check()
+  pg.locator('#pb-select-mode').click();pg.locator('[data-pb-id]').first.check();pg.locator('#pb-menu').click()
   with pg.expect_download() as dl:pg.locator('#pb-export').click()
   selected=json.loads(Path(dl.value.path()).read_text())
   assert len(selected['questions'])==1

@@ -13,20 +13,20 @@ try:
   c.add_init_script("""(()=>{const f=window.fetch.bind(window);window.__bankCalls=[];window.fetch=async function(url,o){if(typeof url!=='string'||!url.startsWith('https://prylddivpvcsyfsqoifv.supabase.co/'))return f(url,o);let path=new URL(url).pathname;window.__bankCalls.push(path);let row=JSON.parse(localStorage.getItem('qa-cloud-row')||'null'),v={};if(path.endsWith('majlis-register-account'))v={created:true};else if(path.endsWith('/token'))v={access_token:'mock-access',refresh_token:'mock-refresh',expires_in:3600,user:{id:'mock-owner'}};else if(path.endsWith('/majlis_personal_banks'))v=row?[row]:[];else if(path.endsWith('/majlis_write_studio')){let q=JSON.parse(o.body);row={display_name:q.p_name,revision:q.p_revision+1,studio_version:2,questions:q.p_questions};localStorage.setItem('qa-cloud-row',JSON.stringify(row));v=[row]}return new Response(JSON.stringify(v),{status:200,headers:{'Content-Type':'application/json'}})}})()""")
   pg=c.new_page();errors=[];pg.on('pageerror',lambda e:errors.append(str(e)))
   url=f'http://127.0.0.1:{server.server_port}/remote/remote.html'
-  pg.goto(url);pg.locator('#offline-personal-bank').click();pg.locator('#pb-name').fill('كاتب');pg.locator('#pb-name-save').click()
+  pg.goto(url);pg.locator('#offline-personal-bank').click();pg.locator('#pb-account').click();pg.locator('#pb-name').fill('كاتب');pg.locator('#pb-name-save').click();pg.locator('#pb-account').click()
   pg.locator('#pb-new').click();pg.locator('#pb-type').select_option('tf');pg.locator('#pb-text').fill('سؤال محلي');pg.locator('#pb-save').click()
-  pg.locator('#modal-body > details > summary').first.click();pg.locator('#pb-create-recovery').click()
+  pg.locator('#pb-account').click();pg.locator('#pb-create-recovery').click()
   code=pg.locator('#pb-new-code').input_value();assert len(code.replace('-',''))==32
   pg.locator('#pb-create-confirm').click();assert 'حفظ' in pg.locator('#pb-status').inner_text()
   pg.locator('#pb-saved-code').check();pg.locator('#pb-create-confirm').click()
   pg.wait_for_function("JSON.parse(localStorage.getItem('qa-cloud-row')||'null')?.questions.length===1")
   assert not pg.evaluate("(code)=>Object.keys(localStorage).some(k=>localStorage.getItem(k).toLowerCase().includes(code.replace(/-/g,'').toLowerCase()))",code)
-  pg.reload(wait_until='domcontentloaded');pg.locator('#offline-personal-bank').click();pg.locator('#pb-sync').wait_for()
+  pg.reload(wait_until='domcontentloaded');pg.locator('#offline-personal-bank').click();pg.locator('#pb-sync').wait_for(state='attached')
   assert pg.locator('[data-pb-id]').count()==1
-  pg.wait_for_function("!document.querySelector('#pb-status').textContent.includes('جارٍ التنفيذ')");pg.locator('#pb-logout').click();pg.locator('#pb-recovery').wait_for(state='attached')
+  pg.wait_for_function("!document.querySelector('#pb-status').textContent.includes('جارٍ التنفيذ')");pg.locator('#pb-account').click();pg.locator('#pb-logout').click();pg.locator('#pb-recovery').wait_for(state='attached')
   assert pg.locator('[data-pb-id]').count()==1
-  pg.locator('#modal-body > details > summary').first.click() if not pg.locator('#pb-recovery').is_visible() else None
-  pg.locator('#pb-recovery').fill(code);pg.locator('#pb-recover').click();pg.locator('#pb-sync').wait_for()
+  pg.locator('#pb-account').click() if not pg.locator('#pb-setup').is_visible() else None;pg.locator('.studio-recover > summary').click()
+  pg.locator('#pb-recovery').fill(code);pg.locator('#pb-recover').click();pg.locator('#pb-sync').wait_for(state='attached')
   assert not errors,errors
   print('PASS recovery creation confirmation, automatic cloud sync (mock), remembered session, local preservation and recovery')
   b.close()
