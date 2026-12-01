@@ -23,8 +23,9 @@ try:
   assert not pg.evaluate("(code)=>Object.keys(localStorage).some(k=>localStorage.getItem(k).toLowerCase().includes(code.replace(/-/g,'').toLowerCase()))",code)
   pg.reload(wait_until='domcontentloaded');pg.locator('#offline-personal-bank').click();pg.locator('#pb-sync').wait_for(state='attached')
   assert pg.locator('[data-pb-id]').count()==1
-  pg.wait_for_function("!document.querySelector('#pb-status').textContent.includes('جارٍ التنفيذ')");pg.locator('#pb-account').click();pg.locator('#pb-logout').click();pg.locator('#pb-recovery').wait_for(state='attached')
-  assert pg.locator('[data-pb-id]').count()==1
+  pg.wait_for_function("!document.querySelector('#pb-status').textContent.includes('جارٍ التنفيذ')");pg.locator('#pb-account').click();pg.on('dialog',lambda d:d.accept());pg.locator('#pb-logout').click();pg.locator('#pb-recovery').wait_for(state='attached')
+  assert pg.locator('[data-pb-id]').count()==0
+  assert pg.evaluate("JSON.parse(localStorage.getItem('majlis:personal-bank:v1')).questions.length") == 1
   pg.locator('#pb-account').click() if not pg.locator('#pb-setup').is_visible() else None;pg.locator('.studio-recover > summary').filter(has_text='دخول بالرمز الطويل').click()
   pg.locator('#pb-recovery').fill(code);pg.locator('#pb-recover').click();pg.locator('#pb-sync').wait_for(state='attached')
   assert not errors,errors
