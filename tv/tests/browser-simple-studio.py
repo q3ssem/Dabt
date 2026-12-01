@@ -72,6 +72,20 @@ try:
   assert q.locator('#pb-text').input_value()=='مسودة عامة ثانية'
   q.locator('#pb-cancel').click()
   assert q.evaluate('document.documentElement.scrollWidth <= innerWidth')
+  # Optional encrypted vault, actual browser WebCrypto on localhost.
+  q.locator('#pb-cancel').click() if q.locator('#pb-cancel').is_visible() else None
+  q.locator('#pb-menu').click();q.locator('#pb-security').click()
+  phrase='عبارة خزنة اختبارية قوية 270'
+  q.locator('#pb-vault-pass').fill(phrase);q.locator('#pb-vault-confirm').fill(phrase);q.locator('#pb-vault-ack').check()
+  q.locator('#pb-vault-enable').click();q.locator('#modal').wait_for(state='hidden',timeout=30000)
+  assert q.evaluate("localStorage.getItem('majlis:personal-bank:v1')===null")
+  assert q.evaluate("!!localStorage.getItem('majlis:bank-vault:v1')")
+  assert not q.evaluate("localStorage.getItem('majlis:bank-vault:v1').includes('مسودة عامة ثانية')")
+  q.locator('#offline-personal-bank').click();q.locator('#pb-unlock-pass').fill('wrong passphrase 12345');q.locator('#pb-unlock-submit').click()
+  q.wait_for_function("document.querySelector('#pb-unlock-status').textContent.includes('تعذر فتح')",timeout=30000)
+  q.locator('#pb-unlock-pass').fill(phrase);q.locator('#pb-unlock-submit').click();q.locator('#pb-folder-all').wait_for(timeout=30000)
+  assert q.locator('.studio-folder-tile').filter(has_text='الفلك').get_attribute('data-color')=='blue'
+  q.locator('#pb-close-top').click();q.locator('#offline-personal-bank').click();q.locator('#pb-unlock-pass').wait_for()
   f.close()
   assert not errors,errors
   print('PASS simple studio, no account required, save-and-next, options, selection, account recovery UI')
