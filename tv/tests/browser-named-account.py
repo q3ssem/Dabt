@@ -7,7 +7,7 @@ threading.Thread(target=server.serve_forever,daemon=True).start()
 try:
  with sync_playwright() as p:
   b=getattr(p,os.environ.get('QA_ENGINE','chromium')).launch()
-  c=b.new_context(viewport={'width':390,'height':844})
+  c=b.new_context(bypass_csp=True,viewport={'width':390,'height':844})
   # Mock only the network service. Keep mock credentials in Python, not browser storage.
   auth_state={'email':'','secret':''}
   def auth_fixture(source, next_state=None):
