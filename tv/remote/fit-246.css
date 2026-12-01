@@ -207,3 +207,26 @@ body .studio-option-remove{width:100%;min-height:44px;font-size:12px;margin-top:
 .studio-modal .studio-folder-tile[aria-pressed=true]{outline:2px solid currentColor;outline-offset:-3px}
 .studio-modal .studio-folder-resume:empty{display:none}
 .studio-modal .studio-folder-resume button,.studio-modal #pb-folder-confirm,.studio-modal #pb-folder-back{width:100%;min-height:48px;white-space:normal;overflow-wrap:anywhere}
+
+/* 2.7.0 — full-screen library, accessible folder customization */
+#modal.studio-modal{inset:0;padding:0;background:var(--bg);align-items:stretch;justify-content:center}
+#modal.studio-modal .dialog{width:100%;max-width:760px;height:100%;max-height:none;border:0;border-radius:0;box-shadow:none;overflow-y:auto;overflow-x:hidden;padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));background:var(--bg)}
+.studio-modal .studio-folder-grid{gap:10px}
+.studio-modal .studio-folder-tile{min-height:112px;padding:12px;gap:6px;background:var(--panel);border-color:var(--line2);border-inline-start:3px solid var(--folder-accent,var(--accent));color:var(--text)}
+.studio-modal .studio-folder-tile[aria-pressed=true]{outline-color:var(--folder-accent,var(--accent))}
+.studio-folder-tile-head{display:flex;align-items:center;justify-content:space-between;width:100%;color:var(--folder-accent,var(--accent));gap:4px}
+.studio-folder-icon{display:inline-flex;width:28px;height:28px;flex:0 0 28px;color:inherit}
+.studio-folder-icon svg{width:100%;height:100%}
+.studio-modal .studio-folder-tile>small{color:var(--muted)}
+#pb-folder-custom{display:grid;gap:10px;margin:12px 0}
+.studio-folder-preview{min-height:88px;display:flex;align-items:center;justify-content:center;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:16px;color:var(--folder-accent,var(--accent));padding:12px;overflow-wrap:anywhere}
+.studio-folder-preview strong{min-width:0}
+.studio-folder-palette,.studio-folder-icons{display:grid;grid-template-columns:repeat(auto-fit,minmax(44px,1fr));gap:7px}
+.studio-modal .studio-folder-swatch,.studio-modal .studio-folder-icon-choice{min-width:0;min-height:44px;padding:7px;display:grid;place-items:center}
+.studio-modal .studio-folder-swatch{background:var(--swatch);border:2px solid var(--line)}
+.studio-modal .studio-folder-swatch[aria-pressed=true]{outline:2px solid var(--text);outline-offset:2px}
+.studio-modal .studio-folder-icon-choice[aria-pressed=true]{outline:2px solid var(--accent);outline-offset:-3px;color:var(--accent)}
+.studio-folder-pin{margin:2px 0}
+.studio-modal .studio-logout{width:100%;min-height:48px;margin-top:8px}
+.studio-locked{padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--panel)}
+.studio-locked p{margin-bottom:0}
