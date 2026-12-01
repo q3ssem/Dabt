@@ -1,0 +1,2 @@
+# Bank answer images candidate 2.5.5
+Confirmed missing input controls in personal bank (existing core and TV/remote gameplay support oi). Added visible small image picker next to each of four options, compressed images using existing UI.shrink(file,true), previews, replacement/removal, draft and preview retention, image-only answers with generated option labels, sparse vote image alignment. Existing cloud schema and storage keys unchanged. Test uses generated 1px fixture, three browsers and local MQTT actual TV transfer. Pending CI; not published.
