@@ -116,17 +116,28 @@ jobs:
           retention-days: 7
 
   live-supabase:
-    # Deliberate one-off integration test only; never create accounts on ordinary pushes/PRs.
-    if: github.event_name == 'push' && github.ref == 'refs/heads/work/tv-270-library-20261201' && contains(github.event.head_commit.message, '[live-supabase-qa]')
+    # Only this repository's dedicated QA branch, never external forks.
+    if: github.event_name == 'pull_request' && github.event.action == 'synchronize' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'work/tv-270-library-20261201'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: ${{ github.event.pull_request.head.sha }}
           persist-credentials: false
+      - name: Check explicit one-off authorization
+        id: gate
+        run: |
+          if git log -1 --format=%B | grep -Fq '[live-supabase-qa]'; then
+            echo 'run=true' >> "$GITHUB_OUTPUT"
+          else
+            echo 'run=false' >> "$GITHUB_OUTPUT"
+          fi
       - uses: actions/setup-node@v4
+        if: steps.gate.outputs.run == 'true'
         with:
           node-version: '22'
       - name: Real Supabase account and encrypted library capacity
+        if: steps.gate.outputs.run == 'true'
         working-directory: tv
         run: node tests/live-named-capacity.js
