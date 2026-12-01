@@ -1,7 +1,7 @@
 /* Majlis TV only: versioned, immutable app shell; never cache game traffic. */
 'use strict';
-const PREFIX='majlis-tv-shell-', CACHE=PREFIX+'2.7.4-r1', ROOT=new URL(self.registration.scope);
-const ASSETS=["index.html","remote.html","tv/index.html","tv/remote.html","remote/remote.html","tv/styles.css","tv/app.js","remote/styles.css","remote/app.js","shared/core.js","shared/personal-bank.js","shared/bank-vault.js","shared/cloud-vault.js","shared/named-account.js","shared/recovery-account.js","shared/question-studio.js","remote/personal-bank-ui.js","shared/av.js","shared/fit.js","shared/mq.js","shared/network-probe-2451.js","shared/network-guard-248.js","shared/device-lab.js","shared/telemetry-schema.js","shared/telemetry.js","shared/qr.js","shared/sec.js","shared/ui.js","shared/cache-247.js","vendor/nacl-fast.min.js","assets/majlis-corner.webp"];
+const PREFIX='majlis-tv-shell-', CACHE=PREFIX+'2.7.4-r2', ROOT=new URL(self.registration.scope);
+const ASSETS=["index.html","remote.html","tv/index.html","tv/remote.html","remote/remote.html","tv/styles.css","tv/app.js","remote/styles.css","remote/app.js","shared/core.js","shared/personal-bank.js","shared/bank-vault.js","shared/cloud-vault.js","shared/named-account.js","shared/recovery-account.js","shared/question-studio.js","remote/personal-bank-ui.js","shared/av.js","shared/fit.js","shared/mq.js","shared/network-probe-2451.js","shared/network-guard-248.js","shared/device-lab.js","shared/telemetry-schema.js","shared/telemetry.js","shared/qr.js","shared/sec.js","shared/private-channel.js","shared/private-link.js","shared/ui.js","shared/cache-247.js","vendor/nacl-fast.min.js","assets/majlis-corner.webp"];
 const urls=new Set(ASSETS.map(p=>new URL(p,ROOT).href));
 const marker=new URL('__majlis_shell_ready__',ROOT).href;
 self.addEventListener('install',event=>{
