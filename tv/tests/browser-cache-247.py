@@ -48,7 +48,8 @@ try:
         phone=ctx.new_page()
         phone.goto(url+'remote/remote.html?c=123456&p=345678',wait_until='domcontentloaded')
         phone.wait_for_function("window.DabtRemote && DabtRemote.version==='2.7.4'")
-        assert phone.evaluate("location.search")=='?c=123456&p=345678'
+        assert phone.evaluate("location.search")=='?c=123456'
+        assert phone.evaluate("JSON.parse(localStorage.getItem('dabt:remote:v2')).entryPin")=='345678'
         assert phone.locator('#status').is_visible()
         phone.screenshot(path=out/f'{engine}-offline-remote.png')
         assert not errors,errors
