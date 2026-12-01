@@ -1,0 +1,7 @@
+# Majlis TV 2.7 development QA
+
+Status: development only, not released.
+
+Executed against candidate 92d92509712c6a9fb972588cecec772f131fb975: actual repository core.js, question-studio.js, personal-bank.js and personal-bank.js unit test sources evaluated inside an isolated V8 harness. Harness supplies deterministic test-only crypto and a minimal assert adapter. All three groups passed: legacy local persistence/merge/deletion/owner binding; independent folders/rename/sync acknowledgement; multiple drafts/account archive round-trip/quota failure/stale writes/metadata edit draft preservation. personal-bank-ui.js parsed successfully via Function constructor. This is not Node CI, a browser run, live Supabase or real device validation.
+
+Updated browser scenarios remain unexecuted. Required release gates: browser tests for the locked logout screen, same-account login, other-account switching, migration of legacy draft, multi-draft reload and image retention; live cloud read/write regression; verify storage quota failures on actual iOS; verify full-screen layout and back navigation; verify version/cache invalidation before promotion. No server schema changes. Folder registry appearance and empty folders, account archives and drafts are local-only. Account archives are app-level separated storage, not encrypted local vaults; a shared device's browser storage is not a security boundary. Old builds should be closed before testing newer storage formats. No changes to main, MindLab or dev2.
