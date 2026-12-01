@@ -34,6 +34,7 @@ jobs:
             if grep -q 'packages.microsoft.com' "$file" && ! grep -Eq 'ubuntu.com|ubuntu-archive' "$file"; then sudo mv "$file" "$file.disabled"; fi
           done
       - run: python -m playwright install --with-deps ${{ matrix.engine }}
+      - run: python tv/tests/browser-named-account.py
       - run: python tv/tests/browser-recovery-account.py
       - run: python tv/tests/browser-simple-studio.py
       - run: python tv/tests/browser-bank-answer-images.py
