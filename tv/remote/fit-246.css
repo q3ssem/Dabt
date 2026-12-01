@@ -194,3 +194,18 @@ body .studio-option-remove{width:100%;min-height:44px;font-size:12px;margin-top:
 .studio-modal #pb-named-submit,.studio-modal #pb-named-back,.studio-modal #pb-upgrade-submit,.studio-modal #pb-upgrade-back{width:100%;min-height:48px;margin:4px 0}
 .studio-modal #pb-setup .studio-name{margin-top:10px}
 .studio-modal #pb-setup .studio-cloud{margin:0}
+
+/* 2.6 library: standalone mobile workspace, folder cards and scoped actions. */
+.studio-modal .dialog{width:min(100%,760px);max-width:760px}
+@media(max-width:700px){#modal.studio-modal{padding:0;align-items:stretch;justify-content:stretch}#modal.studio-modal .dialog{width:100%;max-width:100%;height:100%;max-height:100%;border-radius:0;padding:12px max(12px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}}
+.studio-folders{margin:14px 0;min-width:0}
+.studio-folder-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.studio-folder-head button{min-height:44px}
+.studio-folder-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+body .studio-folder-card{display:flex;flex-direction:column;align-items:flex-start;text-align:start;gap:5px;min-height:90px;padding:12px;border:1px solid var(--line2);border-radius:14px;background:var(--bg);min-width:0;overflow-wrap:anywhere}
+.studio-folder-card strong{font-size:15px;line-height:1.5}
+.studio-folder-card small,.studio-folder-caption{font-size:12px;line-height:1.5}
+.studio-folder-draft{color:var(--accent)}
+.studio-folder-caption{display:block;margin-top:7px}
+#pb-folder-resume{width:100%;min-height:48px}
+#pb-folder-save,#pb-folder-remove,#pb-folder-cancel{width:100%;min-height:48px;margin:4px 0}
