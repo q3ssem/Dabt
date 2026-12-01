@@ -1,0 +1,17 @@
+const assert=require('node:assert/strict'),{webcrypto}=require('node:crypto');
+if(!globalThis.crypto)Object.defineProperty(globalThis,'crypto',{value:webcrypto,configurable:true});
+globalThis.DabtSec=require('../shared/sec.js');const C=require('../shared/cloud-vault.js');
+(async()=>{const p='test cloud vault phrase 271',d={name:'مكتبتي',questions:[{t:'سؤال خاص',img:'data:image/png;base64,AA=='}],folders:[{name:'علوم',color:'blue'}],drafts:[{t:'مسودة'}]};
+const v=await C.encrypt(p,'owner-a',1,d),v2=await C.encrypt(p,'owner-a',1,d);
+assert(!JSON.stringify(v).includes('سؤال خاص'));assert.notEqual(v.salt,v2.salt);assert.notEqual(v.nonce,v2.nonce);
+assert.deepEqual(await C.decrypt(p,'owner-a',1,v),d);
+await assert.rejects(C.decrypt('wrong password phrase 123','owner-a',1,v));
+await assert.rejects(C.decrypt(p,'owner-b',1,v));await assert.rejects(C.decrypt(p,'owner-a',2,v));
+const tamper={...v,box:(v.box[0]==='A'?'B':'A')+v.box.slice(1)};await assert.rejects(C.decrypt(p,'owner-a',1,tamper));
+const h=await C.digest(d);assert.equal(h.length,64);const local={...d,secureRevision:1,secureDigest:h};
+assert.equal(C.plan(local,{revision:1},h,h),'ack');assert.equal(C.plan(local,{revision:1},'changed',h),'push');
+assert.equal(C.plan(local,{revision:2},h,'remote'),'pull');assert.equal(C.plan(local,{revision:2},'changed','remote'),'conflict');
+assert.equal(C.plan({...local,secureRevision:2},{revision:1},h,h),'rollback');assert.equal(C.plan(local,null,h,''),'missing');
+assert.equal(C.plan({...local,secureRevision:0},null,h,''),'push');
+console.log('PASS WebCrypto AES-GCM, PBKDF2, binding, tamper rejection, sync conflict and rollback plans');
+})().catch(e=>{console.error(e);process.exitCode=1});
