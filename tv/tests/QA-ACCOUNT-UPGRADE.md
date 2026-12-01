@@ -1,0 +1,2 @@
+# Account upgrade candidate
+Explicit opt-in, old code + signed-in session must identify same recovery user. Named credentials replace the old Auth email/password in the same UUID, no bank migration. Old code stops working after successful conversion; no forgotten-password recovery yet. Per-owner 90-second lease to serialize requests. No automatic conversion. Old browser offline QA updated to click correct-answer button rather than hidden select. Endpoint and lease require deployment and live verification. Main unchanged.

@@ -19,7 +19,7 @@ try:
   pg.locator('#pb-new').click()
   pg.locator('#pb-text').fill('ما عاصمة السعودية؟')
   for i,v in enumerate(['الرياض','جدة','الدمام','مكة']):pg.locator('#pb-o'+str(i)).fill(v)
-  pg.locator('#pb-answer').select_option('0')
+  pg.locator('#pb-correct-0').click();assert pg.locator('#pb-answer').input_value()=='0'
   pg.locator('#pb-save').click()
   pg.locator('#pb-new').click();pg.locator('#pb-type').select_option('tf')
   pg.locator('#pb-text').fill('الأرض تدور حول الشمس')
