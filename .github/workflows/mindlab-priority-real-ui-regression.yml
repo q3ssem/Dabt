@@ -125,6 +125,8 @@ jobs:
             });
             try {
               expect(browser.version()).toBe(process.env.CHROMIUM_VERSION);
+              // The foundation page declares no icon. Answer Chromium's implicit favicon request.
+              await page.route('http://127.0.0.1:8765/favicon.ico', route => route.fulfill({ status: 204 }));
               const response = await page.goto('/', { waitUntil: 'load' });
               expect(response.status()).toBe(200);
               await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
