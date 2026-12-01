@@ -230,3 +230,6 @@ body .studio-option-remove{width:100%;min-height:44px;font-size:12px;margin-top:
 .studio-modal .studio-logout{width:100%;min-height:48px;margin-top:8px}
 .studio-locked{padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--panel)}
 .studio-locked p{margin-bottom:0}
+
+.studio-modal .studio-back-top{min-width:52px;min-height:44px;padding:7px;font-size:12px;flex:0 0 auto}
+.studio-modal .studio-topline .studio-person{flex:1;min-width:0;overflow-wrap:anywhere}
