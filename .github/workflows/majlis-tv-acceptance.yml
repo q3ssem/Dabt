@@ -1,7 +1,7 @@
 name: Majlis TV acceptance
 on:
   push:
-    branches: [work/tv-270-library-20261201]
+    branches: [work/tv-270-library-20261201, work/tv-276-front-door-20261201]
     paths: ['tv/**', '.github/workflows/majlis-tv-acceptance.yml']
   pull_request:
     branches: [main]
@@ -69,6 +69,12 @@ jobs:
         env:
           QA_ENGINE: ${{ matrix.engine }}
         run: python tests/browser-library-capacity.py
+      - name: Account-first personal desk
+        if: always() && !cancelled()
+        working-directory: tv
+        env:
+          QA_ENGINE: ${{ matrix.engine }}
+        run: python tests/browser-front-door.py
       - name: Family game, pairing and reconnect
         if: always() && !cancelled() && matrix.engine == 'chromium'
         working-directory: tv
