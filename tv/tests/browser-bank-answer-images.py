@@ -19,7 +19,17 @@ try:
   pg.locator('#pb-new').click();pg.locator('#pb-text').fill('اختر الصورة الصحيحة')
   for i in range(4):
    assert pg.locator('#pb-pick-option-'+str(i)).is_visible()
+   if i==0:
+    # Force one browser object-URL failure; exercise FileReader fallback with a real file.
+    pg.evaluate("""()=>{const original=URL.createObjectURL;URL.createObjectURL=function(file){URL.createObjectURL=original;throw Error('QA object URL unavailable')}}""")
    upload(i)
+   pg.wait_for_function(f"document.querySelector('#pb-option-preview-{i} img').naturalWidth>0")
+  # Invalid replacement must leave the existing valid image intact and release the save controls.
+  prior=pg.locator('#pb-option-preview-0 img').get_attribute('src')
+  pg.locator('#pb-option-image-0').set_input_files({'name':'bad.png','mimeType':'image/png','buffer':b'not an image'})
+  pg.wait_for_function("!document.querySelector('#pb-save').disabled")
+  assert pg.locator('#pb-option-preview-0 img').get_attribute('src')==prior
+  assert 'غير مدعومة' in pg.locator('#pb-status').inner_text()
   pg.locator('#pb-correct-2').click();assert pg.locator('#pb-correct-2').get_attribute('aria-pressed')=='true';assert pg.locator('#pb-answer').input_value()=='2'
   pg.locator('#pb-cancel').click();pg.locator('#pb-menu').click();pg.locator('#pb-draft').click()
   assert pg.locator('.studio-option-preview img').count()==4
