@@ -111,6 +111,7 @@ with sync_playwright() as p:
     host.locator('#pb-folder-new').click()
     host.locator('#pb-folder-name').fill('مسابقة العلوم')
     host.locator('#pb-folder-confirm').click()
+    host.locator('#pb-new').click()
     host.locator('#pb-type').select_option('tf')
     host.locator('#pb-text').fill('هل الشمس نجم؟')
     host.locator('#pb-save').click()
