@@ -10,7 +10,7 @@ function tv(identity,room,instance,boot,clock){
  function receive(raw,allowedIdentity){
   if(closed)return null;cleanup();var p=parsed(raw);if(!p)return null;var b=p.body;
   if(b.kind==='majlis-private-key-v1'){
-   if(b.room!==room||b.instance!==instance||b.role!=='phone'||typeof b.device!=='string'||b.device.length>96||!allowedIdentity(b.device,p.key)||!S.verify(p))return null;
+   if(b.room!==room||b.instance!==instance||b.role!=='phone'||typeof b.device!=='string'||b.device.length>96||!S.verify(p))return null;var permission=allowedIdentity(b.device,p.key);if(permission==='conflict')return {kind:'welcome',device:b.device,wire:S.seal({kind:'majlis-private-denied-v1',room:room,instance:instance,device:b.device,phoneBox:b.boxKey},identity)};if(permission!==true)return null;
    var id=b.device,k=id+'|'+b.boxKey,old=active.get(id),item=pending.get(k);
    if(old&&old.key===p.key&&old.box===b.boxKey)return {kind:'welcome',device:id,wire:old.welcome};
    if(retired.has(k))return null;
@@ -22,7 +22,7 @@ function tv(identity,room,instance,boot,clock){
    item={channel:channel,key:p.key,box:b.boxKey,device:id,at:clock(),welcome:welcome};pending.set(k,item);
    return {kind:'welcome',device:id,wire:welcome}
   }
-  if(b.kind!=='majlis-private-message-v1'||b.room!==room||b.instance!==instance||b.to!=='screen'||typeof b.from!=='string'||!allowedIdentity(b.from,p.key))return null;
+  if(b.kind!=='majlis-private-message-v1'||b.room!==room||b.instance!==instance||b.to!=='screen'||typeof b.from!=='string'||allowedIdentity(b.from,p.key)!==true)return null;
   var id=b.from,k=id+'|'+b.fromBox,old=active.get(id),item=old&&old.box===b.fromBox?old:pending.get(k);
   if(!item||item.key!==p.key)return null;
   var opened=item.channel.open(raw,id);if(!opened||opened.type!=='request')return null;if(!opened.duplicate){var body=opened.payload;if(!body||body.v!==2||body.device!==id||body.requestId!==opened.id||body.instance!==instance||!Number.isFinite(body.ts)||Math.abs(clock()-body.ts)>30000)return null}item.at=clock();
@@ -42,6 +42,7 @@ function tv(identity,room,instance,boot,clock){
 function phone(identity,room,instance,device,tvKey){
  var channel=C.create(identity,room,instance,'phone',device),binding=channel.announcement(),box=S.open(binding).body.boxKey,ready=false,closed=false;
  function receive(raw){if(closed)return null;var p=parsed(raw);if(!p||p.key!==tvKey)return null;var b=p.body;
+  if(b.kind==='majlis-private-denied-v1'){if(b.room!==room||b.instance!==instance||b.device!==device||b.phoneBox!==box||!S.verify(p))return null;return {kind:'conflict'}}
   if(b.kind==='majlis-private-welcome-v1'){if(b.room!==room||b.instance!==instance||b.device!==device||b.phoneBox!==box||!S.verify(p)||!channel.remember(b.binding,tvKey,'screen'))return null;var first=!ready;ready=true;return {kind:'welcome',first:first}}
   if(!ready)return null;var m=channel.open(raw,'screen');return m&&!m.duplicate&&['ack','state'].includes(m.type)?{kind:m.type,body:m.payload}:null
  }
