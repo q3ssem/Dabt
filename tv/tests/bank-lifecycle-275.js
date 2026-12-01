@@ -24,5 +24,16 @@ if(phase==='normal'){await view.sync('phrase',true);assert.equal(writes,1);asser
 else if(phase==='cancel-conflict'){await view.sync('phrase',true);assert.equal(writes,0);assert.equal(accepted,0);assert.equal(view.phrase(),null)}
 else{await assert.rejects(()=>view.sync('phrase',true));assert.equal(accepted,0);assert.equal(writes,phase==='write-close'?1:0);assert.equal(view.phrase(),null)}
 }
-console.log('PASS four storage-session cases and eleven sync lifecycle cases (mocked dependencies)');
+const actionSrc=extract(read('remote/personal-bank-ui.js'),' function action(fn)','\n function ');
+const actionFactory=new Function('h',"var busy=false,active=false,screen='library',serial=1,viewSerial=1,libraryNode={isConnected:true},menuOpen=true,accountOpen=false,cloud=h.cloud,by=()=>h.modal,forgetCloudPhrase=()=>h.forgot++,status=s=>h.status=s,draw=()=>h.draws++;\n"+actionSrc+"\nreturn {action,flags:()=>({busy,active,menuOpen,accountOpen})}");
+for(const mode of ['401-ok','401-storage-failure','other-error','closed']){
+const h={modal:{hidden:mode==='closed'},forgot:0,draws:0,status:'',logout:0,cloud:{logout(){h.logout++;if(mode==='401-storage-failure')throw Error('quota')},id:()=>null}};
+const a=actionFactory(h);a.action(()=>Promise.reject(Object.assign(Error('test'),{status:mode==='other-error'?500:401})));
+for(let i=0;i<12;i++)await Promise.resolve();
+assert.equal(a.flags().busy,false);assert.equal(a.flags().active,false);assert.equal(h.forgot,1);
+assert.equal(h.logout,mode.startsWith('401')?1:0);assert.equal(h.draws,mode==='401-ok'?1:0);
+if(mode==='401-storage-failure')assert.match(h.status,/تعذر إنهاء الجلسة/);
+if(mode==='401-ok')assert.equal(a.flags().accountOpen,true);
+}
+console.log('PASS four storage-session cases, eleven sync lifecycle cases, four UI expired-session cases (mocked dependencies)');
 })().catch(e=>{console.error(e);process.exitCode=1});
