@@ -229,8 +229,10 @@
     "boundedReproductionTraceFilesOmitted": 18
   },
   "resume": {
-    "nextPhase": "River R08 foundation retest",
-    "calibration": "BLOCKED_BY_FOUNDATION_RESULT",
-    "condition": "Verify a centrally registered package that passes the ten-case gate before counting calibration, GPT or Gemini puzzle identities."
+    "nextPhase": "River R08 approval retest",
+    "approvalGate": "CLOSED",
+    "condition": "An original, centrally registered successor must pass the approval suite to reopen River approval.",
+    "discoveryTrack": "mindlab6/qa/chromium/sacred-coverage.json",
+    "discoveryPolicy": "Defect discovery proceeds independently of River approval."
   }
 }
