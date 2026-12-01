@@ -20,7 +20,7 @@ try:
   for i in range(4):
    assert pg.locator('#pb-pick-option-'+str(i)).is_visible()
    upload(i)
-  pg.locator('#pb-answer').select_option(value='2');assert pg.locator('#pb-answer').input_value()=='2'
+  pg.locator('#pb-correct-2').click();assert pg.locator('#pb-correct-2').get_attribute('aria-pressed')=='true';assert pg.locator('#pb-answer').input_value()=='2'
   pg.locator('#pb-cancel').click();pg.locator('#pb-menu').click();pg.locator('#pb-draft').click()
   assert pg.locator('.studio-option-preview img').count()==4
   pg.locator('#pb-editor-advanced > summary').click();pg.locator('#pb-preview').click()

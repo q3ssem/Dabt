@@ -176,3 +176,5 @@ body .studio-option-remove{width:100%;min-height:44px;font-size:12px;margin-top:
 .studio-preview-answer{display:flex;flex-direction:column;justify-content:center;align-items:center;min-width:0;min-height:70px;gap:5px}
 .studio-preview-answer img{max-width:100%;width:100%;height:100px;object-fit:contain}
 .studio-preview-answer span{overflow-wrap:anywhere;max-width:100%}
+
+.studio-answer-buttons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:6px}.studio-answer-buttons[hidden],.studio-modal #pb-answer[hidden]{display:none!important}body .studio-correct-choice{min-height:44px;font-size:13px}body .studio-correct-choice[aria-pressed=true]{border-color:var(--accent);color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
