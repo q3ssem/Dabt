@@ -1,7 +1,7 @@
 {
   "scope": "DEFECT_DISCOVERY",
-  "state": "CALIBRATION_PARTIAL",
-  "testedUnique": 7,
+  "state": "CALIBRATION_COMPLETE",
+  "testedUnique": 9,
   "verifiedUnique": 0,
   "deviceVerifiedUnique": 0,
   "targetUnique": 86,
@@ -18,7 +18,7 @@
         "pz_tan",
         "pz_untangle"
       ],
-      "state": "PARTIAL_TRANSPORT_RETRY",
+      "state": "CHROMIUM_DISCOVERY_COMPLETE",
       "runs": [
         {
           "url": "https://github.com/q3ssem/Dabt/actions/runs/46677042595",
@@ -27,6 +27,14 @@
           "cases": 60,
           "screenshots": 24,
           "bytes": 768748
+        },
+        {
+          "url": "https://github.com/q3ssem/Dabt/actions/runs/46690814598",
+          "artifact": "https://github.com/q3ssem/Dabt/actions/runs/46690814598/artifacts/15511640726",
+          "sha256": "dc5433e030ec60a213ea5af162c3244aaf86b672517ff32c0f50c54c83b92206",
+          "cases": 20,
+          "screenshots": 8,
+          "bytes": 439551
         }
       ],
       "coverage": [
@@ -78,20 +86,20 @@
         {
           "id": "pz_sudo",
           "sha256": "bcd92b0e7e3aa389e955516071227d75a84f315c2dfd2d4624411d2193d663ab",
-          "chromiumStatus": "CHROMIUM_TEST_INCOMPLETE",
+          "chromiumStatus": "CHROMIUM_TESTED",
           "chromiumVerified": false,
           "deviceVerified": false,
-          "casesAttempted": 0,
-          "issueCount": 0
+          "casesAttempted": 10,
+          "issueCount": 635
         },
         {
           "id": "pz_tan",
           "sha256": "cc596444b826be99debdec699fd8fb64f87a5942b61ff6d9ef6de60581c02986",
-          "chromiumStatus": "CHROMIUM_TEST_INCOMPLETE",
+          "chromiumStatus": "CHROMIUM_TESTED",
           "chromiumVerified": false,
           "deviceVerified": false,
-          "casesAttempted": 0,
-          "issueCount": 0
+          "casesAttempted": 10,
+          "issueCount": 410
         },
         {
           "id": "pz_untangle",
@@ -108,7 +116,9 @@
           "code": "CONTENT_OVERFLOW",
           "ids": [
             "pz_pjail",
-            "pz_untangle"
+            "pz_untangle",
+            "pz_sudo",
+            "pz_tan"
           ],
           "classification": "SHARED_ARCHITECTURAL_CANDIDATE",
           "candidateCause": "responsive layout"
@@ -121,7 +131,9 @@
             "pz_pmirror",
             "pz_scale",
             "pz_soko",
-            "pz_untangle"
+            "pz_untangle",
+            "pz_sudo",
+            "pz_tan"
           ],
           "classification": "SHARED_ARCHITECTURAL_CANDIDATE",
           "candidateCause": "responsive layout / safe content bounds"
@@ -134,7 +146,9 @@
             "pz_pmirror",
             "pz_scale",
             "pz_soko",
-            "pz_untangle"
+            "pz_untangle",
+            "pz_sudo",
+            "pz_tan"
           ],
           "classification": "SHARED_ARCHITECTURAL_CANDIDATE",
           "candidateCause": "hit testing / layer order"
@@ -164,7 +178,9 @@
             "pz_pmirror",
             "pz_scale",
             "pz_soko",
-            "pz_untangle"
+            "pz_untangle",
+            "pz_sudo",
+            "pz_tan"
           ],
           "classification": "SHARED_ARCHITECTURAL_CANDIDATE",
           "candidateCause": "theme tokens or theme propagation"
@@ -186,10 +202,8 @@
           "candidateCause": "control sizing"
         }
       ],
-      "transportBlocked": [
-        "pz_sudo",
-        "pz_tan"
-      ]
+      "totalCases": 80,
+      "totalScreenshots": 32
     },
     {
       "batch": "gpt-shared-1",
@@ -351,5 +365,6 @@
     "run": "https://github.com/q3ssem/Dabt/actions/runs/46665820032",
     "originalArtifact": "https://github.com/q3ssem/Dabt/actions/runs/46661675465/artifacts/15495537911"
   },
-  "gatePolicy": "Discovery continues after failed cases. Approval requires separate evidence."
+  "gatePolicy": "Discovery continues after failed cases. Approval requires separate evidence.",
+  "nextBatch": "gpt-shared-1"
 }
