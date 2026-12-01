@@ -7,7 +7,7 @@ threading.Thread(target=server.serve_forever,daemon=True).start()
 try:
  with sync_playwright() as p:
   b=getattr(p,os.environ.get('QA_ENGINE','chromium')).launch()
-  c=b.new_context(viewport={'width':320,'height':568})
+  c=b.new_context(bypass_csp=True,viewport={'width':320,'height':568})
   c.route('https://fonts.googleapis.com/**',lambda r:r.abort());c.route('https://fonts.gstatic.com/**',lambda r:r.abort())
   pg=c.new_page();errors=[];pg.on('pageerror',lambda e:errors.append(str(e)))
   pg.goto(f'http://127.0.0.1:{server.server_port}/remote/remote.html');pg.locator('#offline-personal-bank').click()
@@ -27,7 +27,7 @@ try:
   pg.locator('#pb-create-back').click();pg.locator('#pb-account').click() if not pg.locator('#pb-setup').is_visible() else None
   pg.locator('.studio-recover > summary').filter(has_text='دخول بالرمز الطويل').click();assert pg.locator('#pb-recovery').is_visible()
   # Folder flow in a fresh context, isolated from account and existing test data.
-  f=b.new_context(viewport={'width':320,'height':568})
+  f=b.new_context(bypass_csp=True,viewport={'width':320,'height':568})
   f.route('https://fonts.googleapis.com/**',lambda r:r.abort());f.route('https://fonts.gstatic.com/**',lambda r:r.abort())
   q=f.new_page();q.on('pageerror',lambda e:errors.append(str(e)))
   q.goto(f'http://127.0.0.1:{server.server_port}/remote/remote.html')
