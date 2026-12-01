@@ -1,6 +1,6 @@
 /* Dabt 2.0 — shared, deterministic quiz rules. No DOM or network dependencies. */
 (function(root,factory){var api=factory();if(typeof module==='object'&&module.exports)module.exports=api;else root.Dabt=api;})(typeof globalThis!=='undefined'?globalThis:this,function(){'use strict';
-var VERSION='2.6.0',KEY='dabt:v2',MAX_PLAYERS=20,MAX_QUESTIONS=120;
+var VERSION='2.7.4',KEY='dabt:v2',MAX_PLAYERS=20,MAX_QUESTIONS=120;
 function copy(v){return JSON.parse(JSON.stringify(v));}
 function uid(){var a=new Uint32Array(3);if(typeof crypto!=='undefined'&&crypto.getRandomValues){crypto.getRandomValues(a);return Array.from(a).map(function(n){return n.toString(36)}).join('');}return Date.now().toString(36)+Math.random().toString(36).slice(2);}
 function text(v,max){return typeof v==='string'?v.trim().slice(0,max):'';}
@@ -111,6 +111,17 @@ function resume(s,now){if(!s.pausedAt)return false;var delta=Math.max(0,now-s.pa
 function end(s,now){if(s.pausedAt)resume(s,now);if(s.phase==='question')closeRound(s,now,true);delete s.collect;s.phase='final';s.finishedAt=now;s.deadline=0;s.pausedAt=0;}
 function archive(d,now){var s=d.session;if(!s||s.phase!=='final')throw Error('أنهِ المسابقة أولًا');if(!d.archives.some(function(a){return a.id===s.id})&&!d.archivedIds.includes(s.id)){var a=copy(s);a.archived=true;a.archivedAt=now;d.archives.unshift(a);d.archivedIds.push(a.id);}var id=s.id;d.session=null;d.bank=bank();return id;}
 /* Archive and prepare the next lobby in one storage transaction. Replay uses the original bank, not generated round questions. */
+/* History-only backups deliberately exclude pairing, credentials, current game and configuration. */
+function historyBackup(d){return {kind:'majlis-history-v1',archives:copy(d.archives)}}
+function mergeHistory(d,backup){
+ if(!record(backup)||backup.kind!=='majlis-history-v1'||!Array.isArray(backup.archives)||backup.archives.length>1000)throw Error('ملف السجل غير صالح');
+ var ids=new Set(),incoming=backup.archives.map(function(a){var n=cleanArchive(a);if(!n||ids.has(n.id))throw Error('سجل تالف أو مكرر؛ لم تُستعد البيانات');ids.add(n.id);return n});
+ var existing=new Map(d.archives.map(function(a){return [a.id,a]})),added=[];
+ incoming.forEach(function(a){var old=existing.get(a.id);if(old){if(JSON.stringify(cleanArchive(old))!==JSON.stringify(a))throw Error('تعارض في سجل موجود؛ لم تُستبدل البيانات');return}if(d.session&&d.session.id===a.id)throw Error('السجل يتعارض مع المسابقة الحالية');added.push(a)});
+ d.archives=d.archives.concat(added).sort(function(a,b){return (b.archivedAt||b.finishedAt||0)-(a.archivedAt||a.finishedAt||0)});
+ d.archivedIds=Array.from(new Set(d.archivedIds.concat(d.archives.map(function(a){return a.id})))).slice(-1000);
+ return added.length
+}
 function restart(d,sid,mode,now){var old=d.session;if(!old||old.id!==sid||old.phase!=='final'||!['replay','new'].includes(mode))throw Error('المسابقة انتهت أو تغيرت؛ حدّث الشاشة');var original=copy(d.bank),players=copy(old.players);if(mode==='replay'&&(!original.questions.length||original.id!==old.bankId))throw Error('ملف الأسئلة الأصلي غير متاح');var archived=archive(d,now);if(mode==='replay'){original.locked=false;d.bank=original}d.session=newSession(d.bank,d.config,now);players.forEach(function(p){var q=player(d.session,p.id,p.name,p.av);q.team=p.team});return {archivedId:archived,sessionId:d.session.id,bankId:d.bank.id}}
 /* Restore question templates only; never copy generated player options, secret answers or voting results. */
 function archiveTemplate(q){var p=copy(q);if(p.k==='said'&&p.oid&&p.oid.length){if(!p.p)throw Error('نص السؤال الأصلي غير متاح');p.t=p.p;p.s=60}if(p.k==='said'||p.k==='who'){p.o=[];p.oi=[];p.a=-1;delete p.oid;delete p.oav;delete p.p;delete p.ex}delete p.win;return question(p)}
@@ -154,5 +165,5 @@ award('fooled','أفضل مموّه',function(x){return x.fooled},function(v){re
 award('steal','الحرامي الظريف',function(x){return x.steals},function(v){return 'سرق '+v+' نقطة'});
 award('nights','أكثر حضور',function(x){return x.nights>=2?x.nights:null},function(v){return v+' سهرات'});
 return {nights:nights,players:list.map(function(x){return {id:x.id,name:x.name,av:x.av,nights:x.nights,wins:x.wins,podiums:x.podiums,points:x.points,score:x.score,right:x.right}}),titles:titles};}
-return {VERSION:VERSION,KEY:KEY,MAX_PLAYERS:MAX_PLAYERS,MAX_QUESTIONS:MAX_QUESTIONS,copy:copy,uid:uid,text:text,digits:digits,esc:esc,validId:validId,reservedId:reservedId,question:question,config:config,initial:initial,normalize:normalize,repository:repository,bank:bank,newSession:newSession,player:player,ranking:ranking,start:start,next:next,begin:begin,answer:answer,objection:objection,closeRound:closeRound,showBoard:showBoard,pause:pause,resume:resume,end:end,archive:archive,restart:restart,archiveTemplates:archiveTemplates,questionFingerprint:questionFingerprint,appendArchiveQuestions:appendArchiveQuestions,bestBallot:bestBallot,voteBest:voteBest,publicState:publicState,validSession:validSession,validArchive:validArchive,cleanSession:cleanSession,cleanArchive:cleanArchive,keys:keys,safeImage:function(v){return image(v,150000)},incoming:incoming,statistics:statistics,right:right,tally:tally,isWager:isWager,betCap:betCap,bet:bet,finishWager:finishWager,said:said,finishCollect:finishCollect,help:help,league:league,aliases:aliases,KINDS:KINDS};
+return {VERSION:VERSION,KEY:KEY,MAX_PLAYERS:MAX_PLAYERS,MAX_QUESTIONS:MAX_QUESTIONS,copy:copy,uid:uid,text:text,digits:digits,esc:esc,validId:validId,reservedId:reservedId,question:question,config:config,initial:initial,normalize:normalize,repository:repository,bank:bank,newSession:newSession,player:player,ranking:ranking,start:start,next:next,begin:begin,answer:answer,objection:objection,closeRound:closeRound,showBoard:showBoard,pause:pause,resume:resume,end:end,archive:archive,historyBackup:historyBackup,mergeHistory:mergeHistory,restart:restart,archiveTemplates:archiveTemplates,questionFingerprint:questionFingerprint,appendArchiveQuestions:appendArchiveQuestions,bestBallot:bestBallot,voteBest:voteBest,publicState:publicState,validSession:validSession,validArchive:validArchive,cleanSession:cleanSession,cleanArchive:cleanArchive,keys:keys,safeImage:function(v){return image(v,150000)},incoming:incoming,statistics:statistics,right:right,tally:tally,isWager:isWager,betCap:betCap,bet:bet,finishWager:finishWager,said:said,finishCollect:finishCollect,help:help,league:league,aliases:aliases,KINDS:KINDS};
 });

@@ -2,7 +2,7 @@
 No public network, no production changes. Browser maps explicit QA WSS URLs
 to loopback WS; protocol bytes and socket lifetime are genuine.
 """
-import asyncio, json, threading
+import asyncio, json, threading, functools, http.server, atexit, time
 from websockets.asyncio.server import serve
 
 BROKERS=[f'wss://qa-broker-{i}.invalid/mqtt' for i in range(3)]
@@ -30,7 +30,7 @@ class LocalBrokers:
     def __init__(self, observe=None):
         self.observe=observe
         self.loop=asyncio.new_event_loop();self.ready=threading.Event()
-        self.peers={};self.counter=0;self.errors=[];self.mapping={}
+        self.peers={};self.counter=0;self.errors=[];self.mapping={};self.received={}
         self.thread=threading.Thread(target=self._run,daemon=True);self.thread.start()
         assert self.ready.wait(15),'loopback brokers did not start'
         assert len(self.mapping)==3,self.errors
@@ -63,6 +63,7 @@ class LocalBrokers:
                     elif typ==12:await ws.send(bytes([0xd0,0]))
                     elif typ==3:
                         n=int.from_bytes(body[:2],'big');topic=body[2:2+n].decode();payload=body[2+n:]
+                        self.received[topic]=self.received.get(topic,0)+1
                         if self.observe and self.observe(topic,payload,broker):continue
                         for other in list(self.peers.values()):
                             if other['open'] and other['broker']==broker and topic in other['subs']:
@@ -84,3 +85,39 @@ class LocalBrokers:
     def disconnect(self,pid):
         asyncio.run_coroutine_threadsafe(self._disconnect(pid),self.loop).result(15)
     def assert_clean(self):assert not self.errors,self.errors
+    def diagnostics(self):return {'peers':self.snapshot(),'topics':dict(self.received),'errors':list(self.errors)}
+
+# Serve the actual app on a genuine HTTP origin. A catch-all Playwright HTTP
+# route can interfere with native loopback WebSocket handshakes.
+_http_server=None
+def serve_app(root):
+    global _http_server
+    if _http_server is not None:return _http_server
+    class Handler(http.server.SimpleHTTPRequestHandler):
+        def log_message(self,*args):pass
+    _http_server=http.server.ThreadingHTTPServer(('127.0.0.1',8765),functools.partial(Handler,directory=str(root)))
+    threading.Thread(target=_http_server.serve_forever,daemon=True).start()
+    atexit.register(_http_server.server_close)
+    return _http_server
+
+def setup_native_context(ctx,root,seed,broker):
+    serve_app(root)
+    # Only external font requests are blocked; do not catch native WS handshakes.
+    ctx.route('https://fonts.googleapis.com/**',lambda r:r.abort())
+    ctx.route('https://fonts.gstatic.com/**',lambda r:r.abort())
+    broker.install(ctx)
+    ctx.add_init_script('if(location.origin===\"http://127.0.0.1:8765\"&&!sessionStorage.seeded){for(const [k,v] of Object.entries('+json.dumps(seed,ensure_ascii=True)+'))localStorage.setItem(k,JSON.stringify(v));sessionStorage.seeded=1;}')
+    def watch(pg):
+        pg.on('console',lambda m: print('[browser '+m.type+'] '+m.text[:500],flush=True) if m.type in ('error','warning') else None)
+        pg.on('pageerror',lambda e:print('[page error] '+str(e)[:500],flush=True))
+        pg.on('websocket',lambda ws:print('[socket] '+ws.url,flush=True))
+    ctx.on('page',watch)
+
+def wait_js(page,expression,timeout=30000):
+    # WebKit wait_for_function uses string eval, prohibited by production CSP.
+    # Playwright's privileged evaluate accepts a callable without page eval.
+    deadline=time.monotonic()+timeout/1000
+    while time.monotonic()<deadline:
+        if page.evaluate('()=>Boolean('+expression+')'):return
+        page.wait_for_timeout(100)
+    raise AssertionError('timed out waiting for '+expression)

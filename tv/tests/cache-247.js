@@ -1,6 +1,6 @@
 const assert=require('node:assert/strict'),vm=require('node:vm'),fs=require('node:fs');
 (async()=>{const events={},stores=new Map(),deleted=[],network=[];let claimed=false;
-const caches={async open(k){if(!stores.has(k)){const m=new Map();stores.set(k,{async addAll(rs){rs.forEach(r=>m.set(r.url,new Response('asset')))},async put(k,v){m.set(k,v)},async match(k){return m.get(k)}})}return stores.get(k)},async keys(){return [...stores.keys()]},async delete(k){deleted.push(k);return stores.delete(k)}};
+const caches={async open(k){if(!stores.has(k)){const m=new Map();stores.set(k,{async addAll(rs){rs.forEach(r=>m.set(r.url,new Response('asset')))},async put(k,v){m.set(k,v)},async match(k){return m.get(k)?.clone()}})}return stores.get(k)},async keys(){return [...stores.keys()]},async delete(k){deleted.push(k);return stores.delete(k)}};
 await caches.open('unrelated');await caches.open('majlis-tv-shell-2.4.6');
 const self={registration:{scope:'https://example.test/Dabt/tv/'},clients:{async claim(){claimed=true}},addEventListener(n,f){events[n]=f}};
 vm.runInNewContext(fs.readFileSync(require('node:path').join(__dirname,'../sw.js'),'utf8'),{self,caches,URL,Request,Response,fetch:async r=>{network.push(r);return new Response('network')}});
@@ -9,6 +9,7 @@ await lifecycle('install');await lifecycle('activate');assert.equal(claimed,true
 const req=(path,mode='cors',method='GET')=>({url:new URL(path,self.registration.scope).href,mode,method});
 const read=async r=>{let p;events.fetch({request:r,respondWith(x){p=x}});return p?await (await p).text():undefined};
 assert.equal(await read(req('remote/remote.html?c=123456&p=345678','navigate')),'asset');
+assert.equal(await read(req('remote/remote.html?c=123456#p=345678','navigate')),'asset');
 assert.equal(await read(req('','navigate')),'asset');
 assert.equal(await read(req('shared/core.js')),'asset');
 assert.equal(await read(req('shared/core.js?secret=1')),undefined);
@@ -16,6 +17,10 @@ assert.equal(await read(req('shared/core.js','cors','POST')),undefined);
 assert.equal(await read(req('../index.html','navigate')),undefined);
 assert.equal(await read(req('https://fonts.googleapis.com/css2')),undefined);
 assert.equal(network.length,0);
-let reply,p;events.message({data:{type:'majlis-cache-status'},ports:[{postMessage(v){reply=v}}],waitUntil(x){p=x}});await p;assert.equal(reply.complete,true);assert.equal(reply.count,39);
+let reply,p;events.message({data:{type:'majlis-cache-status'},ports:[{postMessage(v){reply=v}}],waitUntil(x){p=x}});await p;assert.equal(reply.complete,true);assert.equal(reply.count,33);
 console.log('PASS: cache shell, version isolation, private query exclusion, request bypass, status');
+const ev={},old=new Map([['majlis-tv-shell-2.7.4-r2',{}],['unrelated',{}]]);let mark=false,claim=false;
+const failing={async open(k){return {async addAll(){throw Error('missing asset')},async put(){mark=true}}},async keys(){return [...old.keys()]},async delete(k){old.delete(k)}};
+vm.runInNewContext(fs.readFileSync(require('node:path').join(__dirname,'../sw.js'),'utf8'),{self:{registration:self.registration,clients:{async claim(){claim=true}},addEventListener(n,f){ev[n]=f}},caches:failing,URL,Request,Response});
+ev.install({waitUntil(x){p=x}});await assert.rejects(p,/missing asset/);assert(!mark&&!claim);assert(old.has('majlis-tv-shell-2.7.4-r2'));console.log('PASS rejected install retains previous cache in simulated lifecycle');
 })().catch(e=>{console.error(e);process.exit(1)});
