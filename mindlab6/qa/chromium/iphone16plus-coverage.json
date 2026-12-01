@@ -40,7 +40,144 @@
         "pz_untangle",
         "pz_river"
       ],
-      "state": "PENDING"
+      "state": "PARTIAL",
+      "runs": [
+        {
+          "url": "https://github.com/q3ssem/Dabt/actions/runs/46697663413",
+          "artifact": "https://github.com/q3ssem/Dabt/actions/runs/46697663413/artifacts/15513219794",
+          "sha256": "cb816a36d84213cffe2d426c1b24d925848b89fb9cbee159196f15833a50ee48",
+          "bytes": 256510,
+          "screenshots": 0
+        }
+      ],
+      "cases": {
+        "pz_pjail:light": {
+          "disposition": "BLOCKED_INPUT",
+          "run": "https://github.com/q3ssem/Dabt/actions/runs/46697663413",
+          "issues": [],
+          "actions": {},
+          "inputBlock": "HTTPError"
+        },
+        "pz_pjail:dark": {
+          "disposition": "BLOCKED_INPUT",
+          "run": "https://github.com/q3ssem/Dabt/actions/runs/46697663413",
+          "issues": [],
+          "actions": {},
+          "inputBlock": "HTTPError"
+        },
+        "pz_pmaze:light": {
+          "disposition": "BLOCKED_INPUT",
+          "run": "https://github.com/q3ssem/Dabt/actions/runs/46697663413",
+          "issues": [],
+          "actions": {},
+          "inputBlock": "HTTPError"
+        },
+        "pz_pmaze:dark": {
+          "disposition": "BLOCKED_INPUT",
+          "run": "https://github.com/q3ssem/Dabt/actions/runs/46697663413",
+          "issues": [],
+          "actions": {},
+          "inputBlock": "HTTPError"
+        },
+        "pz_pmirror:light": {
+          "disposition": "BLOCKED_INPUT",
+          "run": "https://github.com/q3ssem/Dabt/actions/runs/46697663413",
+          "issues": [],
+          "actions": {},
+          "inputBlock": "HTTPError"
+        },
+        "pz_pmirror:dark": {
+          "disposition": "BLOCKED_INPUT",
+          "run": "https://github.com/q3ssem/Dabt/actions/runs/46697663413",
+          "issues": [],
+          "actions": {},
+          "inputBlock": "HTTPError"
+        },
+        "pz_scale:light": {
+          "disposition": "BLOCKED_INPUT",
+          "run": "https://github.com/q3ssem/Dabt/actions/runs/46697663413",
+          "issues": [],
+          "actions": {},
+          "inputBlock": "HTTPError"
+        },
+        "pz_scale:dark": {
+          "disposition": "BLOCKED_INPUT",
+          "run": "https://github.com/q3ssem/Dabt/actions/runs/46697663413",
+          "issues": [],
+          "actions": {},
+          "inputBlock": "HTTPError"
+        },
+        "pz_soko:light": {
+          "disposition": "BLOCKED_INPUT",
+          "run": "https://github.com/q3ssem/Dabt/actions/runs/46697663413",
+          "issues": [],
+          "actions": {},
+          "inputBlock": "HTTPError"
+        },
+        "pz_soko:dark": {
+          "disposition": "BLOCKED_INPUT",
+          "run": "https://github.com/q3ssem/Dabt/actions/runs/46697663413",
+          "issues": [],
+          "actions": {},
+          "inputBlock": "HTTPError"
+        },
+        "pz_sudo:light": {
+          "disposition": "BLOCKED_INPUT",
+          "run": "https://github.com/q3ssem/Dabt/actions/runs/46697663413",
+          "issues": [],
+          "actions": {},
+          "inputBlock": "HTTPError"
+        },
+        "pz_sudo:dark": {
+          "disposition": "BLOCKED_INPUT",
+          "run": "https://github.com/q3ssem/Dabt/actions/runs/46697663413",
+          "issues": [],
+          "actions": {},
+          "inputBlock": "HTTPError"
+        },
+        "pz_tan:light": {
+          "disposition": "BLOCKED_INPUT",
+          "run": "https://github.com/q3ssem/Dabt/actions/runs/46697663413",
+          "issues": [],
+          "actions": {},
+          "inputBlock": "HTTPError"
+        },
+        "pz_tan:dark": {
+          "disposition": "BLOCKED_INPUT",
+          "run": "https://github.com/q3ssem/Dabt/actions/runs/46697663413",
+          "issues": [],
+          "actions": {},
+          "inputBlock": "HTTPError"
+        },
+        "pz_untangle:light": {
+          "disposition": "BLOCKED_INPUT",
+          "run": "https://github.com/q3ssem/Dabt/actions/runs/46697663413",
+          "issues": [],
+          "actions": {},
+          "inputBlock": "HTTPError"
+        },
+        "pz_untangle:dark": {
+          "disposition": "BLOCKED_INPUT",
+          "run": "https://github.com/q3ssem/Dabt/actions/runs/46697663413",
+          "issues": [],
+          "actions": {},
+          "inputBlock": "HTTPError"
+        },
+        "pz_river:light": {
+          "disposition": "BLOCKED_INPUT",
+          "run": "https://github.com/q3ssem/Dabt/actions/runs/46697663413",
+          "issues": [],
+          "actions": {},
+          "inputBlock": "HTTPError"
+        },
+        "pz_river:dark": {
+          "disposition": "BLOCKED_INPUT",
+          "run": "https://github.com/q3ssem/Dabt/actions/runs/46697663413",
+          "issues": [],
+          "actions": {},
+          "inputBlock": "HTTPError"
+        }
+      }
     },
     {
       "batch": "gpt-shared-1",
@@ -185,5 +322,13 @@
       ],
       "state": "PENDING"
     }
-  ]
+  ],
+  "caseDispositions": {
+    "EXECUTED_WITH_FINDINGS": 0,
+    "EXECUTED_NO_FINDINGS": 0,
+    "BLOCKED_INPUT": 18,
+    "BLOCKED_RUNTIME": 0,
+    "PENDING": 154
+  },
+  "nextBatch": "gpt-shared-1"
 }
