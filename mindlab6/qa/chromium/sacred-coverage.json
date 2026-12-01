@@ -1,7 +1,7 @@
 {
   "scope": "DEFECT_DISCOVERY",
-  "state": "AUDIT_CATALOG_STAGED",
-  "testedUnique": 1,
+  "state": "CALIBRATION_PARTIAL",
+  "testedUnique": 7,
   "verifiedUnique": 0,
   "deviceVerifiedUnique": 0,
   "targetUnique": 86,
@@ -18,7 +18,178 @@
         "pz_tan",
         "pz_untangle"
       ],
-      "state": "AWAITING_CHROMIUM_EXECUTION"
+      "state": "PARTIAL_TRANSPORT_RETRY",
+      "runs": [
+        {
+          "url": "https://github.com/q3ssem/Dabt/actions/runs/46677042595",
+          "artifact": "https://github.com/q3ssem/Dabt/actions/runs/46677042595/artifacts/15505130557",
+          "sha256": "1bed3d99a9944e4bf7eb7b69409d83dbd65bf3c9ec48643d241d047ff55e00ff",
+          "cases": 60,
+          "screenshots": 24,
+          "bytes": 768748
+        }
+      ],
+      "coverage": [
+        {
+          "id": "pz_pjail",
+          "sha256": "e43482e5a6d86fbe8ed941f31e5f54bfdcf811479bfd9bdb21db10432a39b516",
+          "chromiumStatus": "CHROMIUM_TESTED",
+          "chromiumVerified": false,
+          "deviceVerified": false,
+          "casesAttempted": 10,
+          "issueCount": 328
+        },
+        {
+          "id": "pz_pmaze",
+          "sha256": "49998b9bd39e5e7f1e6d1754bd48bca965ca5caf97043cfda66e0cb33c787639",
+          "chromiumStatus": "CHROMIUM_TESTED",
+          "chromiumVerified": false,
+          "deviceVerified": false,
+          "casesAttempted": 10,
+          "issueCount": 103
+        },
+        {
+          "id": "pz_pmirror",
+          "sha256": "4740226c3127e8c4bd8828752b6241337d9ca844472a8d80c797e24c32378f3e",
+          "chromiumStatus": "CHROMIUM_TESTED",
+          "chromiumVerified": false,
+          "deviceVerified": false,
+          "casesAttempted": 10,
+          "issueCount": 77
+        },
+        {
+          "id": "pz_scale",
+          "sha256": "a9750c692bd6e5c0fb00d3a1cbb4b80f8260e4e33afd6f1972caff3f74e39eed",
+          "chromiumStatus": "CHROMIUM_TESTED",
+          "chromiumVerified": false,
+          "deviceVerified": false,
+          "casesAttempted": 10,
+          "issueCount": 305
+        },
+        {
+          "id": "pz_soko",
+          "sha256": "e28d834abef08cd00cfccfb7c27e7ba0d564b91447d1f6d0e6642829a9ac8e3f",
+          "chromiumStatus": "CHROMIUM_TESTED",
+          "chromiumVerified": false,
+          "deviceVerified": false,
+          "casesAttempted": 10,
+          "issueCount": 99
+        },
+        {
+          "id": "pz_sudo",
+          "sha256": "bcd92b0e7e3aa389e955516071227d75a84f315c2dfd2d4624411d2193d663ab",
+          "chromiumStatus": "CHROMIUM_TEST_INCOMPLETE",
+          "chromiumVerified": false,
+          "deviceVerified": false,
+          "casesAttempted": 0,
+          "issueCount": 0
+        },
+        {
+          "id": "pz_tan",
+          "sha256": "cc596444b826be99debdec699fd8fb64f87a5942b61ff6d9ef6de60581c02986",
+          "chromiumStatus": "CHROMIUM_TEST_INCOMPLETE",
+          "chromiumVerified": false,
+          "deviceVerified": false,
+          "casesAttempted": 0,
+          "issueCount": 0
+        },
+        {
+          "id": "pz_untangle",
+          "sha256": "9d69657db2917dcb60d963fb5e35084da70af41cb3f1bd76d552679f657e6d86",
+          "chromiumStatus": "CHROMIUM_TESTED",
+          "chromiumVerified": false,
+          "deviceVerified": false,
+          "casesAttempted": 10,
+          "issueCount": 211
+        }
+      ],
+      "categories": [
+        {
+          "code": "CONTENT_OVERFLOW",
+          "ids": [
+            "pz_pjail",
+            "pz_untangle"
+          ],
+          "classification": "SHARED_ARCHITECTURAL_CANDIDATE",
+          "candidateCause": "responsive layout"
+        },
+        {
+          "code": "OUTSIDE_VIEWPORT",
+          "ids": [
+            "pz_pjail",
+            "pz_pmaze",
+            "pz_pmirror",
+            "pz_scale",
+            "pz_soko",
+            "pz_untangle"
+          ],
+          "classification": "SHARED_ARCHITECTURAL_CANDIDATE",
+          "candidateCause": "responsive layout / safe content bounds"
+        },
+        {
+          "code": "TOUCH_INTERCEPTED",
+          "ids": [
+            "pz_pjail",
+            "pz_pmaze",
+            "pz_pmirror",
+            "pz_scale",
+            "pz_soko",
+            "pz_untangle"
+          ],
+          "classification": "SHARED_ARCHITECTURAL_CANDIDATE",
+          "candidateCause": "hit testing / layer order"
+        },
+        {
+          "code": "WIN_PATH_INTERRUPTED",
+          "ids": [
+            "pz_pjail"
+          ],
+          "classification": "PUZZLE_SPECIFIC_OR_UNCLASSIFIED",
+          "candidateCause": null
+        },
+        {
+          "code": "CONTROL_OVERLAP",
+          "ids": [
+            "pz_pjail",
+            "pz_pmirror"
+          ],
+          "classification": "SHARED_ARCHITECTURAL_CANDIDATE",
+          "candidateCause": "responsive layout / layer order"
+        },
+        {
+          "code": "THEME_UNCHANGED",
+          "ids": [
+            "pz_pjail",
+            "pz_pmaze",
+            "pz_pmirror",
+            "pz_scale",
+            "pz_soko",
+            "pz_untangle"
+          ],
+          "classification": "SHARED_ARCHITECTURAL_CANDIDATE",
+          "candidateCause": "theme tokens or theme propagation"
+        },
+        {
+          "code": "CONTROL_TAP_BLOCKED",
+          "ids": [
+            "pz_pmirror"
+          ],
+          "classification": "PUZZLE_SPECIFIC_OR_UNCLASSIFIED",
+          "candidateCause": null
+        },
+        {
+          "code": "TOUCH_TARGET_SIZE",
+          "ids": [
+            "pz_untangle"
+          ],
+          "classification": "PUZZLE_SPECIFIC_OR_UNCLASSIFIED",
+          "candidateCause": "control sizing"
+        }
+      ],
+      "transportBlocked": [
+        "pz_sudo",
+        "pz_tan"
+      ]
     },
     {
       "batch": "gpt-shared-1",
