@@ -107,5 +107,19 @@ with sync_playwright() as p:
     qs=tv.evaluate('DabtTV.snapshot().bank.questions')
     assert sum(q['t']=='سؤال خاص أول' for q in qs)==1
     assert sum(q['t']=='سؤال خاص ثان' for q in qs)==1
+    # Send a single named folder, never the entire personal library.
+    host.locator('#pb-folder-new').click()
+    host.locator('#pb-folder-name').fill('مسابقة العلوم')
+    host.locator('#pb-folder-confirm').click()
+    host.locator('#pb-type').select_option('tf')
+    host.locator('#pb-text').fill('هل الشمس نجم؟')
+    host.locator('#pb-save').click()
+    assert host.locator('[data-pb-id]').count()==1
+    assert host.locator('#pb-send-all').inner_text()=='إرسال المجلد'
+    host.locator('#pb-send-all').click()
+    host.wait_for_function("document.querySelector('#pb-status')?.textContent.includes('وصل 1 من 1')")
+    tv.wait_for_function("DabtTV.snapshot().bank.questions.length===4")
+    assert all('studio' not in q for q in tv.evaluate('DabtTV.snapshot().bank.questions'))
+    assert host.evaluate("JSON.parse(localStorage.getItem('majlis:personal-bank:v1')).questions.length")==3
     broker.assert_clean();assert not errors,errors
     print(json.dumps({'selectedDelivered':1,'allDelivered':2,'duplicatePrevented':True,'privateMetadataExcluded':True,'localBankPreserved':True,'engine':engine}));b.close()
