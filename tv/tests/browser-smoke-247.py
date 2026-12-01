@@ -46,7 +46,7 @@ def layout(pg,w,h,name):
         box=logo.bounding_box();assert box and box['x']>=0 and box['x']+box['width']<=w+1 and box['y']+box['height']<=h+1
         assert box['x']+box['width']/2>w/2,('logo not in right corner',name,box)
         assert 'Majlis TV' in pg.title()
-seed=json.loads(subprocess.check_output(['node','-e',"const D=require('./shared/core.js');const d=D.initial();d.room='123456';d.config=D.config({sound:false,music:'off',shuffle:false,requireReady:true});d.bank.name='اختبار التطوير';d.bank.questions=[D.question({id:'q1',t:'ما الإجابة الصحيحة؟',o:['أ','ب','ج','د'],a:0,s:60})];console.log(JSON.stringify(d))"],cwd=root))
+seed=json.loads(subprocess.check_output(['node','-e',"const D=require('./shared/core.js');const d=D.initial();d.room='123456';d.config=D.config({sound:false,music:'off',shuffle:false,requireReady:false});d.bank.name='اختبار التطوير';d.bank.questions=[D.question({id:'q1',t:'ما الإجابة الصحيحة؟',o:['أ','ب','ج','د'],a:0,s:60})];console.log(JSON.stringify(d))"],cwd=root))
 seed['config']['brokers']=BROKERS
 broker=LocalBrokers()
 try:
@@ -67,9 +67,30 @@ try:
             for w,h in [(1280,720),(1920,1080),(3840,2160)]:layout(tv,w,h,'lobby')
             for w,h in [(320,568),(390,844),(430,932),(844,390)]:layout(phones[0],w,h,'phone-lobby')
             phones[0].set_viewport_size({'width':390,'height':844});phones[0].reload();phones[0].wait_for_function("window.DabtRemote && DabtRemote.snapshot() && DabtRemote.snapshot().session.players.some(p=>p.id===DabtRemote.identity())");phones[0].wait_for_function("DabtRemote.pairingStatus()==='approved'",timeout=15000);phones[0].locator('[data-tab="quiz"]').click();phones[0].locator('.player-summary').wait_for(state='visible',timeout=15000);assert phones[0].locator('.player-summary').is_visible();assert phones[0].locator('#status').get_attribute('data-connection')=='online'
-            stage='readiness';tv.locator('#start').click();tv.locator('#confirm-yes').click();assert tv.evaluate("DabtTV.snapshot().session.phase")=='lobby'
-            for ph in phones:ph.locator('#player-ready').click()
+            stage='readiness'
+            # Even a legacy saved preference cannot bypass mandatory readiness.
+            assert tv.locator('#start').is_disabled()
+            for ph in phones:
+                ph.locator('#player-ready').wait_for()
+                assert ph.locator('#start-game').is_disabled()
+            def blocked_start(ph):
+                assert ph.evaluate("""async()=>{try{await DabtRemote.request('start',{sid:DabtRemote.snapshot().session.id});return false}catch(e){return /تأكيد جميع اللاعبين/.test(e.message)}}""")
+                assert tv.evaluate("DabtTV.snapshot().session.phase")=='lobby'
+            blocked_start(phones[0])
+            phones[0].locator('#player-ready').click()
+            phones[1].wait_for_function("DabtRemote.snapshot().session.readyIds.length===1")
+            assert tv.locator('#start').is_disabled()
+            blocked_start(phones[0])
+            phones[1].locator('#player-ready').click()
             phones[0].wait_for_function("DabtRemote.snapshot().session.readyIds.length===2")
+            assert tv.locator('#start').is_enabled()
+            phones[1].locator('#player-ready').click()
+            phones[0].wait_for_function("DabtRemote.snapshot().session.readyIds.length===1")
+            assert tv.locator('#start').is_disabled()
+            blocked_start(phones[0])
+            phones[1].locator('#player-ready').click()
+            phones[0].wait_for_function("DabtRemote.snapshot().session.readyIds.length===2")
+            assert tv.locator('#start').is_enabled()
             stage='question';tv.locator('#start').click();tv.locator('#confirm-yes').click();tv.wait_for_function("DabtTV.snapshot().session.phase==='question'")
             for ph in phones:
                 ph.wait_for_function("DabtRemote.pairingStatus()==='approved' && DabtRemote.snapshot().session.phase==='question'",timeout=10000)
