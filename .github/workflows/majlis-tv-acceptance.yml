@@ -63,6 +63,12 @@ jobs:
         env:
           QA_ENGINE: ${{ matrix.engine }}
         run: python tests/browser-personal-bank-connected.py
+      - name: Expanded library acceptance
+        if: always() && !cancelled()
+        working-directory: tv
+        env:
+          QA_ENGINE: ${{ matrix.engine }}
+        run: python tests/browser-library-capacity.py
       - name: Family game, pairing and reconnect
         if: always() && !cancelled() && matrix.engine == 'chromium'
         working-directory: tv
@@ -108,3 +114,19 @@ jobs:
           path: tv/tests/results/server-check/
           if-no-files-found: ignore
           retention-days: 7
+
+  live-supabase:
+    # Deliberate one-off integration test only; never create accounts on ordinary pushes/PRs.
+    if: github.event_name == 'push' && github.ref == 'refs/heads/work/tv-270-library-20261201' && contains(github.event.head_commit.message, '[live-supabase-qa]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Real Supabase account and encrypted library capacity
+        working-directory: tv
+        run: node tests/live-named-capacity.js
