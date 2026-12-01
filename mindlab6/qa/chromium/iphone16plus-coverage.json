@@ -21,8 +21,8 @@
   },
   "targetUnique": 86,
   "targetCases": 172,
-  "executedCases": 46,
-  "testedUnique": 23,
+  "executedCases": 62,
+  "testedUnique": 31,
   "chromiumVerified": 0,
   "deviceVerified": 0,
   "historicalCoverage": "mindlab6/qa/chromium/sacred-coverage.json",
@@ -854,7 +854,314 @@
         "pz_aherd",
         "pz_alayer"
       ],
-      "state": "PENDING"
+      "state": "COMPLETE",
+      "runs": [
+        {
+          "url": "https://github.com/q3ssem/Dabt/actions/runs/46701751182",
+          "artifact": "https://github.com/q3ssem/Dabt/actions/runs/46701751182/artifacts/15517363082",
+          "sha256": "56d769685c6149c89b07faf8d0c761d71733faed21c544f63cbce961d95ff70c",
+          "bytes": 4928663,
+          "screenshots": 32
+        }
+      ],
+      "cases": {
+        "pz_aheart:light": {
+          "disposition": "EXECUTED_WITH_FINDINGS",
+          "run": "https://github.com/q3ssem/Dabt/actions/runs/46701751182",
+          "issues": [
+            "CONTENT_OVERFLOW",
+            "CONTROL_OVERLAP",
+            "SAFE_AREA_CONTROL"
+          ],
+          "actions": {
+            "start": "NO_VISIBLE_ENABLED_CONTROL",
+            "hint": "NO_VISIBLE_ENABLED_CONTROL",
+            "victory": "WIN_STATE_NOT_EXERCISED",
+            "reset": "NO_VISIBLE_ENABLED_CONTROL",
+            "navigation": "NO_VISIBLE_ENABLED_CONTROL",
+            "orientation": "PORTRAIT_FIXED"
+          },
+          "inputBlock": null
+        },
+        "pz_aheart:dark": {
+          "disposition": "EXECUTED_WITH_FINDINGS",
+          "run": "https://github.com/q3ssem/Dabt/actions/runs/46701751182",
+          "issues": [
+            "CONTENT_OVERFLOW",
+            "CONTROL_OVERLAP",
+            "SAFE_AREA_CONTROL",
+            "THEME_UNCHANGED"
+          ],
+          "actions": {
+            "start": "NO_VISIBLE_ENABLED_CONTROL",
+            "hint": "NO_VISIBLE_ENABLED_CONTROL",
+            "victory": "WIN_STATE_NOT_EXERCISED",
+            "reset": "NO_VISIBLE_ENABLED_CONTROL",
+            "navigation": "NO_VISIBLE_ENABLED_CONTROL",
+            "orientation": "PORTRAIT_FIXED"
+          },
+          "inputBlock": null
+        },
+        "pz_laser:light": {
+          "disposition": "EXECUTED_WITH_FINDINGS",
+          "run": "https://github.com/q3ssem/Dabt/actions/runs/46701751182",
+          "issues": [
+            "CONTENT_OVERFLOW",
+            "CONTROL_OVERLAP",
+            "SAFE_AREA_CONTROL"
+          ],
+          "actions": {
+            "start": "NO_VISIBLE_ENABLED_CONTROL",
+            "hint": "NO_VISIBLE_ENABLED_CONTROL",
+            "victory": "WIN_STATE_NOT_EXERCISED",
+            "reset": "NO_VISIBLE_ENABLED_CONTROL",
+            "navigation": "NO_VISIBLE_ENABLED_CONTROL",
+            "orientation": "PORTRAIT_FIXED"
+          },
+          "inputBlock": null
+        },
+        "pz_laser:dark": {
+          "disposition": "EXECUTED_WITH_FINDINGS",
+          "run": "https://github.com/q3ssem/Dabt/actions/runs/46701751182",
+          "issues": [
+            "CONTENT_OVERFLOW",
+            "CONTROL_OVERLAP",
+            "SAFE_AREA_CONTROL",
+            "THEME_UNCHANGED"
+          ],
+          "actions": {
+            "start": "NO_VISIBLE_ENABLED_CONTROL",
+            "hint": "NO_VISIBLE_ENABLED_CONTROL",
+            "victory": "WIN_STATE_NOT_EXERCISED",
+            "reset": "NO_VISIBLE_ENABLED_CONTROL",
+            "navigation": "NO_VISIBLE_ENABLED_CONTROL",
+            "orientation": "PORTRAIT_FIXED"
+          },
+          "inputBlock": null
+        },
+        "pz_abridge:light": {
+          "disposition": "EXECUTED_WITH_FINDINGS",
+          "run": "https://github.com/q3ssem/Dabt/actions/runs/46701751182",
+          "issues": [
+            "CONTENT_OVERFLOW",
+            "CONTROL_OVERLAP",
+            "SAFE_AREA_CONTROL"
+          ],
+          "actions": {
+            "start": "NO_VISIBLE_ENABLED_CONTROL",
+            "hint": "NO_VISIBLE_ENABLED_CONTROL",
+            "victory": "WIN_STATE_NOT_EXERCISED",
+            "reset": "NO_VISIBLE_ENABLED_CONTROL",
+            "navigation": "NO_VISIBLE_ENABLED_CONTROL",
+            "orientation": "PORTRAIT_FIXED"
+          },
+          "inputBlock": null
+        },
+        "pz_abridge:dark": {
+          "disposition": "EXECUTED_WITH_FINDINGS",
+          "run": "https://github.com/q3ssem/Dabt/actions/runs/46701751182",
+          "issues": [
+            "CONTENT_OVERFLOW",
+            "CONTROL_OVERLAP",
+            "SAFE_AREA_CONTROL",
+            "THEME_UNCHANGED"
+          ],
+          "actions": {
+            "start": "NO_VISIBLE_ENABLED_CONTROL",
+            "hint": "NO_VISIBLE_ENABLED_CONTROL",
+            "victory": "WIN_STATE_NOT_EXERCISED",
+            "reset": "NO_VISIBLE_ENABLED_CONTROL",
+            "navigation": "NO_VISIBLE_ENABLED_CONTROL",
+            "orientation": "PORTRAIT_FIXED"
+          },
+          "inputBlock": null
+        },
+        "pz_aport:light": {
+          "disposition": "EXECUTED_WITH_FINDINGS",
+          "run": "https://github.com/q3ssem/Dabt/actions/runs/46701751182",
+          "issues": [
+            "CONTENT_OVERFLOW",
+            "SAFE_AREA_CONTROL"
+          ],
+          "actions": {
+            "start": "NO_VISIBLE_ENABLED_CONTROL",
+            "hint": "NO_VISIBLE_ENABLED_CONTROL",
+            "victory": "WIN_STATE_NOT_EXERCISED",
+            "reset": "NO_VISIBLE_ENABLED_CONTROL",
+            "navigation": "NO_VISIBLE_ENABLED_CONTROL",
+            "orientation": "PORTRAIT_FIXED"
+          },
+          "inputBlock": null
+        },
+        "pz_aport:dark": {
+          "disposition": "EXECUTED_WITH_FINDINGS",
+          "run": "https://github.com/q3ssem/Dabt/actions/runs/46701751182",
+          "issues": [
+            "CONTENT_OVERFLOW",
+            "SAFE_AREA_CONTROL",
+            "THEME_UNCHANGED"
+          ],
+          "actions": {
+            "start": "NO_VISIBLE_ENABLED_CONTROL",
+            "hint": "NO_VISIBLE_ENABLED_CONTROL",
+            "victory": "WIN_STATE_NOT_EXERCISED",
+            "reset": "NO_VISIBLE_ENABLED_CONTROL",
+            "navigation": "NO_VISIBLE_ENABLED_CONTROL",
+            "orientation": "PORTRAIT_FIXED"
+          },
+          "inputBlock": null
+        },
+        "pz_aflow:light": {
+          "disposition": "EXECUTED_WITH_FINDINGS",
+          "run": "https://github.com/q3ssem/Dabt/actions/runs/46701751182",
+          "issues": [
+            "CONTENT_OVERFLOW",
+            "CONTROL_OVERLAP",
+            "SAFE_AREA_CONTROL"
+          ],
+          "actions": {
+            "start": "NO_VISIBLE_ENABLED_CONTROL",
+            "hint": "NO_VISIBLE_ENABLED_CONTROL",
+            "victory": "WIN_STATE_NOT_EXERCISED",
+            "reset": "NO_VISIBLE_ENABLED_CONTROL",
+            "navigation": "NO_VISIBLE_ENABLED_CONTROL",
+            "orientation": "PORTRAIT_FIXED"
+          },
+          "inputBlock": null
+        },
+        "pz_aflow:dark": {
+          "disposition": "EXECUTED_WITH_FINDINGS",
+          "run": "https://github.com/q3ssem/Dabt/actions/runs/46701751182",
+          "issues": [
+            "CONTENT_OVERFLOW",
+            "CONTROL_OVERLAP",
+            "SAFE_AREA_CONTROL",
+            "THEME_UNCHANGED"
+          ],
+          "actions": {
+            "start": "NO_VISIBLE_ENABLED_CONTROL",
+            "hint": "NO_VISIBLE_ENABLED_CONTROL",
+            "victory": "WIN_STATE_NOT_EXERCISED",
+            "reset": "NO_VISIBLE_ENABLED_CONTROL",
+            "navigation": "NO_VISIBLE_ENABLED_CONTROL",
+            "orientation": "PORTRAIT_FIXED"
+          },
+          "inputBlock": null
+        },
+        "pz_agiant:light": {
+          "disposition": "EXECUTED_WITH_FINDINGS",
+          "run": "https://github.com/q3ssem/Dabt/actions/runs/46701751182",
+          "issues": [
+            "CONTENT_OVERFLOW",
+            "CONTROL_OVERLAP",
+            "SAFE_AREA_CONTROL"
+          ],
+          "actions": {
+            "start": "NO_VISIBLE_ENABLED_CONTROL",
+            "hint": "NO_VISIBLE_ENABLED_CONTROL",
+            "victory": "WIN_STATE_NOT_EXERCISED",
+            "reset": "NO_VISIBLE_ENABLED_CONTROL",
+            "navigation": "NO_VISIBLE_ENABLED_CONTROL",
+            "orientation": "PORTRAIT_FIXED"
+          },
+          "inputBlock": null
+        },
+        "pz_agiant:dark": {
+          "disposition": "EXECUTED_WITH_FINDINGS",
+          "run": "https://github.com/q3ssem/Dabt/actions/runs/46701751182",
+          "issues": [
+            "CONTENT_OVERFLOW",
+            "CONTROL_OVERLAP",
+            "SAFE_AREA_CONTROL",
+            "THEME_UNCHANGED"
+          ],
+          "actions": {
+            "start": "NO_VISIBLE_ENABLED_CONTROL",
+            "hint": "NO_VISIBLE_ENABLED_CONTROL",
+            "victory": "WIN_STATE_NOT_EXERCISED",
+            "reset": "NO_VISIBLE_ENABLED_CONTROL",
+            "navigation": "NO_VISIBLE_ENABLED_CONTROL",
+            "orientation": "PORTRAIT_FIXED"
+          },
+          "inputBlock": null
+        },
+        "pz_aherd:light": {
+          "disposition": "EXECUTED_WITH_FINDINGS",
+          "run": "https://github.com/q3ssem/Dabt/actions/runs/46701751182",
+          "issues": [
+            "CONTENT_OVERFLOW",
+            "CONTROL_OVERLAP",
+            "SAFE_AREA_CONTROL"
+          ],
+          "actions": {
+            "start": "NO_VISIBLE_ENABLED_CONTROL",
+            "hint": "NO_VISIBLE_ENABLED_CONTROL",
+            "victory": "WIN_STATE_NOT_EXERCISED",
+            "reset": "NO_VISIBLE_ENABLED_CONTROL",
+            "navigation": "NO_VISIBLE_ENABLED_CONTROL",
+            "orientation": "PORTRAIT_FIXED"
+          },
+          "inputBlock": null
+        },
+        "pz_aherd:dark": {
+          "disposition": "EXECUTED_WITH_FINDINGS",
+          "run": "https://github.com/q3ssem/Dabt/actions/runs/46701751182",
+          "issues": [
+            "CONTENT_OVERFLOW",
+            "CONTROL_OVERLAP",
+            "SAFE_AREA_CONTROL",
+            "THEME_UNCHANGED"
+          ],
+          "actions": {
+            "start": "NO_VISIBLE_ENABLED_CONTROL",
+            "hint": "NO_VISIBLE_ENABLED_CONTROL",
+            "victory": "WIN_STATE_NOT_EXERCISED",
+            "reset": "NO_VISIBLE_ENABLED_CONTROL",
+            "navigation": "NO_VISIBLE_ENABLED_CONTROL",
+            "orientation": "PORTRAIT_FIXED"
+          },
+          "inputBlock": null
+        },
+        "pz_alayer:light": {
+          "disposition": "EXECUTED_WITH_FINDINGS",
+          "run": "https://github.com/q3ssem/Dabt/actions/runs/46701751182",
+          "issues": [
+            "CONTENT_OVERFLOW",
+            "CONTROL_OVERLAP",
+            "OUTSIDE_VIEWPORT",
+            "SAFE_AREA_CONTROL"
+          ],
+          "actions": {
+            "start": "NO_VISIBLE_ENABLED_CONTROL",
+            "hint": "NO_VISIBLE_ENABLED_CONTROL",
+            "victory": "WIN_STATE_NOT_EXERCISED",
+            "reset": "NO_VISIBLE_ENABLED_CONTROL",
+            "navigation": "NO_VISIBLE_ENABLED_CONTROL",
+            "orientation": "PORTRAIT_FIXED"
+          },
+          "inputBlock": null
+        },
+        "pz_alayer:dark": {
+          "disposition": "EXECUTED_WITH_FINDINGS",
+          "run": "https://github.com/q3ssem/Dabt/actions/runs/46701751182",
+          "issues": [
+            "CONTENT_OVERFLOW",
+            "CONTROL_OVERLAP",
+            "OUTSIDE_VIEWPORT",
+            "SAFE_AREA_CONTROL",
+            "THEME_UNCHANGED"
+          ],
+          "actions": {
+            "start": "NO_VISIBLE_ENABLED_CONTROL",
+            "hint": "NO_VISIBLE_ENABLED_CONTROL",
+            "victory": "WIN_STATE_NOT_EXERCISED",
+            "reset": "NO_VISIBLE_ENABLED_CONTROL",
+            "navigation": "NO_VISIBLE_ENABLED_CONTROL",
+            "orientation": "PORTRAIT_FIXED"
+          },
+          "inputBlock": null
+        }
+      }
     },
     {
       "batch": "gpt-work-2",
@@ -961,11 +1268,11 @@
     }
   ],
   "caseDispositions": {
-    "EXECUTED_WITH_FINDINGS": 32,
+    "EXECUTED_WITH_FINDINGS": 48,
     "EXECUTED_NO_FINDINGS": 14,
     "BLOCKED_INPUT": 0,
     "BLOCKED_RUNTIME": 0,
-    "PENDING": 126
+    "PENDING": 110
   },
-  "nextBatch": "gpt-work-1"
+  "nextBatch": "gpt-work-2"
 }
