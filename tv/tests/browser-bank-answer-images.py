@@ -40,7 +40,8 @@ try:
   pg.locator('#pb-menu').click() if not pg.locator('#pb-export-all').is_visible() else None
   with pg.expect_download() as dl:pg.locator('#pb-export-all').click()
   rows=json.loads(Path(dl.value.path()).read_text())['questions'];a,v=rows
-  assert a['a']==2 and a['oi'][1]=='' and sum(bool(x) for x in a['oi'])==3
+  print('export summary',[(r['t'],r['a'],r['o'],[len(x) for x in r['oi']]) for r in rows])
+  assert a['a']==2 and a['oi'][1]=='' and sum(bool(x) for x in a['oi'])==3,(a['a'],[len(x) for x in a['oi']])
   assert a['o'][1]=='بديل نصي' and len(a['o'])==4
   assert len(v['o'])==2 and v['oi'][0] and v['oi'][1] and not v['oi'][2] and not v['oi'][3]
   assert all('studio' not in q for q in rows)
