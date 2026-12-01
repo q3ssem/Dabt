@@ -1,0 +1,17 @@
+/* Versioned, authenticated encrypted cloud snapshots. No cleartext fallback. */
+(function(root){'use strict';
+var ROUNDS=600000,MAX=8000000;
+function checkOwner(owner,revision){if(typeof owner!=='string'||!owner||!Number.isSafeInteger(revision)||revision<1)throw Error('بيانات النسخة غير صالحة')}
+function checkPass(pass){if(typeof pass!=='string'||pass.length<14||new TextEncoder().encode(pass).length>256)throw Error('عبارة تشفير السحابة: 14 حرفًا على الأقل، وحتى 256 بايت')}
+function sec(){if(!root.crypto||!root.crypto.subtle||!root.DabtSec)throw Error('التشفير يتطلب HTTPS ومتصفحًا حديثًا');return root.DabtSec}
+function aad(owner,rev){return new TextEncoder().encode(JSON.stringify(['majlis-cloud-v1',owner,rev]))}
+function bytes(s,n){var u=sec().unb64(s);if(!u||(n!==undefined&&u.length!==n))throw Error('غلاف النسخة المشفرة غير صالح');return u}
+async function key(pass,salt){checkPass(pass);sec();var p=new TextEncoder().encode(pass);try{var material=await root.crypto.subtle.importKey('raw',p,'PBKDF2',false,['deriveKey']);return await root.crypto.subtle.deriveKey({name:'PBKDF2',salt:salt,iterations:ROUNDS,hash:'SHA-256'},material,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}finally{p.fill(0)}}
+function shape(v){if(!v||v.v!==1||v.alg!=='AES-256-GCM'||v.kdf!=='PBKDF2-SHA256'||v.rounds!==ROUNDS||typeof v.box!=='string'||v.box.length>MAX||Object.keys(v).sort().join(',')!=='alg,box,kdf,nonce,rounds,salt,v')throw Error('غلاف النسخة المشفرة غير صالح')}
+async function encrypt(pass,owner,rev,data){checkOwner(owner,rev);var s=sec(),salt=root.crypto.getRandomValues(new Uint8Array(16)),nonce=root.crypto.getRandomValues(new Uint8Array(12)),k=await key(pass,salt),p=new TextEncoder().encode(JSON.stringify(data));try{var box=new Uint8Array(await root.crypto.subtle.encrypt({name:'AES-GCM',iv:nonce,additionalData:aad(owner,rev),tagLength:128},k,p));var v={v:1,alg:'AES-256-GCM',kdf:'PBKDF2-SHA256',rounds:ROUNDS,salt:s.b64(salt),nonce:s.b64(nonce),box:s.b64(box)};shape(v);return v}finally{p.fill(0)}}
+async function decrypt(pass,owner,rev,v){checkOwner(owner,rev);shape(v);var salt=bytes(v.salt,16),nonce=bytes(v.nonce,12),cipher=bytes(v.box),k=await key(pass,salt),p;try{p=new Uint8Array(await root.crypto.subtle.decrypt({name:'AES-GCM',iv:nonce,additionalData:aad(owner,rev),tagLength:128},k,cipher));return JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(p))}catch(e){throw Error('تعذر فك تشفير النسخة السحابية: العبارة غير صحيحة أو البيانات تغيرت')}finally{if(p)p.fill(0)}}
+async function digest(data){sec();var p=new TextEncoder().encode(JSON.stringify(data));try{return Array.from(new Uint8Array(await root.crypto.subtle.digest('SHA-256',p)),function(x){return x.toString(16).padStart(2,'0')}).join('')}finally{p.fill(0)}}
+function empty(data){return !data.questions.length&&!data.folders.length&&!data.drafts.length}
+function plan(local,remote,localDigest,remoteDigest){if(!remote)return local.secureRevision? 'missing':'push';if(localDigest===remoteDigest)return 'ack';if(local.secureRevision>remote.revision)return 'rollback';if(!local.secureRevision)return empty(local)?'pull':'conflict';if(local.secureRevision===remote.revision)return local.secureDigest===remoteDigest?'push':'conflict';if(localDigest===local.secureDigest)return 'pull';return 'conflict'}
+var api={encrypt:encrypt,decrypt:decrypt,digest:digest,plan:plan,checkPass:checkPass};root.MajlisCloudVault=api;if(typeof module==='object'&&module.exports)module.exports=api;
+})(typeof globalThis!=='undefined'?globalThis:this);
