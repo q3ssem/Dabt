@@ -22,7 +22,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: node --check tv/remote/personal-bank-ui.js && node tv/tests/bank-storage-v3.js && node tv/tests/personal-bank.js && node tv/tests/question-studio.js
+      - run: node --check tv/remote/personal-bank-ui.js && node tv/tests/bank-storage-v3.js && node tv/tests/sync-conflict-retry.js && node tv/tests/personal-bank.js && node tv/tests/question-studio.js
       - run: pip install playwright==1.56.0 websockets==15.0.1
       - run: |
           for file in /etc/apt/sources.list.d/*.list /etc/apt/sources.list.d/*.sources; do
