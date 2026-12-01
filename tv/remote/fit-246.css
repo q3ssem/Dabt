@@ -233,3 +233,10 @@ body .studio-option-remove{width:100%;min-height:44px;font-size:12px;margin-top:
 
 .studio-modal .studio-back-top{min-width:52px;min-height:44px;padding:7px;font-size:12px;flex:0 0 auto}
 .studio-modal .studio-topline .studio-person{flex:1;min-width:0;overflow-wrap:anywhere}
+
+.studio-modal #pb-draft-list{display:grid;gap:10px;margin:12px 0}
+.studio-draft-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:12px;background:var(--panel);border:1px solid var(--line);border-radius:14px;min-width:0}
+.studio-draft-row>strong,.studio-draft-row>small{grid-column:1/-1;overflow-wrap:anywhere}
+.studio-draft-row>small{color:var(--muted)}
+.studio-draft-row button,.studio-modal #pb-drafts-back,.studio-modal #pb-switch-account{min-height:44px;white-space:normal;overflow-wrap:anywhere}
+.studio-modal #pb-drafts-back,.studio-modal #pb-switch-account{width:100%;margin-top:8px}
