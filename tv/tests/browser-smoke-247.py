@@ -46,7 +46,7 @@ def layout(pg,w,h,name):
         box=logo.bounding_box();assert box and box['x']>=0 and box['x']+box['width']<=w+1 and box['y']+box['height']<=h+1
         assert box['x']+box['width']/2>w/2,('logo not in right corner',name,box)
         assert 'Majlis TV' in pg.title()
-seed=json.loads(subprocess.check_output(['node','-e',"const D=require('./shared/core.js');const d=D.initial();d.room='123456';d.config=D.config({sound:false,music:'off',shuffle:false});d.bank.name='اختبار التطوير';d.bank.questions=[D.question({id:'q1',t:'ما الإجابة الصحيحة؟',o:['أ','ب','ج','د'],a:0,s:60})];console.log(JSON.stringify(d))"],cwd=root))
+seed=json.loads(subprocess.check_output(['node','-e',"const D=require('./shared/core.js');const d=D.initial();d.room='123456';d.config=D.config({sound:false,music:'off',shuffle:false,requireReady:true});d.bank.name='اختبار التطوير';d.bank.questions=[D.question({id:'q1',t:'ما الإجابة الصحيحة؟',o:['أ','ب','ج','د'],a:0,s:60})];console.log(JSON.stringify(d))"],cwd=root))
 seed['config']['brokers']=BROKERS
 broker=LocalBrokers()
 try:
@@ -67,10 +67,18 @@ try:
             for w,h in [(1280,720),(1920,1080),(3840,2160)]:layout(tv,w,h,'lobby')
             for w,h in [(320,568),(390,844),(430,932),(844,390)]:layout(phones[0],w,h,'phone-lobby')
             phones[0].set_viewport_size({'width':390,'height':844});phones[0].reload();phones[0].wait_for_function("window.DabtRemote && DabtRemote.snapshot() && DabtRemote.snapshot().session.players.some(p=>p.id===DabtRemote.identity())");phones[0].wait_for_function("DabtRemote.pairingStatus()==='approved'",timeout=15000);phones[0].locator('[data-tab="quiz"]').click();phones[0].locator('.player-summary').wait_for(state='visible',timeout=15000);assert phones[0].locator('.player-summary').is_visible();assert phones[0].locator('#status').get_attribute('data-connection')=='online'
+            stage='readiness';tv.locator('#start').click();tv.locator('#confirm-yes').click();assert tv.evaluate("DabtTV.snapshot().session.phase")=='lobby'
+            for ph in phones:ph.locator('#player-ready').click()
+            phones[0].wait_for_function("DabtRemote.snapshot().session.readyIds.length===2")
             stage='question';tv.locator('#start').click();tv.locator('#confirm-yes').click();tv.wait_for_function("DabtTV.snapshot().session.phase==='question'")
             for ph in phones:
                 ph.wait_for_function("DabtRemote.pairingStatus()==='approved' && DabtRemote.snapshot().session.phase==='question'",timeout=10000)
                 ph.wait_for_function("document.querySelectorAll('[data-answer]').length===4",timeout=2000)
+            stage='pause-resume';tv.locator('#pause').click();tv.wait_for_function("DabtTV.snapshot().session.pausedAt>0")
+            for ph in phones:ph.wait_for_function("DabtRemote.snapshot().session.paused")
+            tv.locator('#resume').click();tv.wait_for_function("DabtTV.snapshot().session.pausedAt===0")
+            for ph in phones:ph.wait_for_function("!DabtRemote.snapshot().session.paused")
+            stage='question'
             for w,h in [(1280,720),(1920,1080),(3840,2160)]:layout(tv,w,h,'question')
             for w,h in [(320,568),(390,844),(430,932),(844,390)]:
                 layout(phones[0],w,h,'phone-question');assert phones[0].locator('[data-answer]').count()==4
@@ -78,8 +86,11 @@ try:
             phones[0].set_viewport_size({'width':390,'height':844});phones[0].locator('[data-answer="1"]').click();phones[0].wait_for_function("DabtRemote.snapshot().session.received.includes(DabtRemote.identity())");assert phones[0].locator('#answer-status').get_attribute('role')=='status';phones[1].locator('[data-answer="0"]').click()
             stage='ranking';tv.wait_for_function("DabtTV.snapshot().session.phase==='board'");assert 'بدر' in tv.locator('.rank-row').first.inner_text()
             layout(tv,1280,720,'board')
-            stage='archive';tv.wait_for_function("DabtTV.snapshot().session.phase==='final'");tv.locator('#archive-session').click();tv.wait_for_function('DabtTV.snapshot().archives.length===1');layout(tv,1280,720,'archive');tv.reload();tv.wait_for_function('window.DabtTV && DabtTV.snapshot().archives.length===1');print(json.dumps(broker.diagnostics()),flush=True);broker.assert_clean();assert not errors,errors
-            result={'passed':True,'browser':b.version,'transport':'3 independent loopback native WebSocket MQTT brokers','physicalTV':False,'physicalPhone':False,'publicBrokers':False,'pageErrors':errors,'layouts':layouts,'flow':'join two phones, answer, ranking, archive, reload'}
+            stage='replay';tv.wait_for_function("DabtTV.snapshot().session.phase==='final'");old=tv.evaluate("DabtTV.snapshot().session.id");tv.locator('#replay-session').click();tv.locator('#confirm-yes').click();tv.wait_for_function("DabtTV.snapshot().session.phase==='lobby' && DabtTV.snapshot().archives.length===1")
+            assert tv.evaluate("DabtTV.snapshot().session.id")!=old and tv.evaluate("DabtTV.snapshot().session.players.every(p=>p.score===0)")
+            assert tv.evaluate("DabtTV.snapshot().bank.questions.length")==1
+            stage='archive';tv.locator('#home').click();tv.locator('#history').click();tv.locator('#open-'+old).click();layout(tv,1280,720,'archive');tv.reload();tv.wait_for_function('window.DabtTV && DabtTV.snapshot().archives.length===1');print(json.dumps(broker.diagnostics()),flush=True);broker.assert_clean();assert not errors,errors
+            result={'passed':True,'browser':b.version,'transport':'3 independent loopback native WebSocket MQTT brokers','physicalTV':False,'physicalPhone':False,'publicBrokers':False,'pageErrors':errors,'layouts':layouts,'flow':'join two phones, ready gate, pause/resume, answer, ranking, replay, archive, reload'}
             (out/'browser-smoke.json').write_text(json.dumps(result,indent=2));print(json.dumps(result,indent=2))
         except Exception:
             try:tv.screenshot(path=out/'failure-tv.png')
