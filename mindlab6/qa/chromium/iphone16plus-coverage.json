@@ -1178,7 +1178,7 @@
       "state": "PENDING"
     },
     {
-      "batch": "gpt-work-3",
+      "batch": "gpt-work-3-4",
       "ids": [
         "pz_ashade",
         "pz_ashell",
@@ -1187,20 +1187,18 @@
         "pz_aswarm",
         "pz_avsong",
         "pz_binary",
-        "pz_flow"
-      ],
-      "state": "PENDING"
-    },
-    {
-      "batch": "gpt-work-4",
-      "ids": [
+        "pz_flow",
         "pz_grid",
         "pz_lights"
       ],
-      "state": "PENDING"
+      "state": "PENDING",
+      "orderedSourceBatches": [
+        "gpt-work-3",
+        "gpt-work-4"
+      ]
     },
     {
-      "batch": "gemini-1",
+      "batch": "gemini-1-3",
       "ids": [
         "pz_tpath",
         "pz_rush",
@@ -1209,13 +1207,7 @@
         "pz_ice",
         "pz_parm",
         "pz_phall",
-        "pz_plib"
-      ],
-      "state": "PENDING"
-    },
-    {
-      "batch": "gemini-2",
-      "ids": [
+        "pz_plib",
         "pz_pobs",
         "pz_pqueen",
         "pz_rid",
@@ -1223,13 +1215,7 @@
         "pz_tmap",
         "pz_wbone",
         "pz_wfirst",
-        "pz_wlake"
-      ],
-      "state": "PENDING"
-    },
-    {
-      "batch": "gemini-3",
-      "ids": [
+        "pz_wlake",
         "pz_wlog",
         "pz_wspore",
         "pz_xbridge",
@@ -1239,10 +1225,15 @@
         "pz_xreef",
         "pz_ybell"
       ],
-      "state": "PENDING"
+      "state": "PENDING",
+      "orderedSourceBatches": [
+        "gemini-1",
+        "gemini-2",
+        "gemini-3"
+      ]
     },
     {
-      "batch": "gemini-4",
+      "batch": "gemini-4-5",
       "ids": [
         "pz_ydoor",
         "pz_yhold",
@@ -1251,20 +1242,18 @@
         "pz_zcode",
         "pz_zcomp",
         "pz_zcur",
-        "pz_zharp"
-      ],
-      "state": "PENDING"
-    },
-    {
-      "batch": "gemini-5",
-      "ids": [
+        "pz_zharp",
         "pz_znim",
         "pz_zroute",
         "pz_zshadow",
         "pz_zstars",
         "pz_zthrone"
       ],
-      "state": "PENDING"
+      "state": "PENDING",
+      "orderedSourceBatches": [
+        "gemini-4",
+        "gemini-5"
+      ]
     }
   ],
   "caseDispositions": {

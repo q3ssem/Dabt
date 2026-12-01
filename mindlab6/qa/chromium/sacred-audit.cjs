@@ -160,7 +160,7 @@ async function auditCase(browser, row, viewport, theme) {
       if (!findings.length) return;
       const key = row.id + '-' + viewport.join('x') + '-' + theme + '-' + phase;
       const count = screenshotsPerPuzzle.get(row.id) || 0;
-      if (count >= 4 || screenshots.size >= 32 || screenshots.has(key)) return;
+      if (count >= Math.max(1, Math.min(4, Math.floor(32 / inputs.length))) || screenshots.size >= 32 || screenshots.has(key)) return;
       screenshotsPerPuzzle.set(row.id, count + 1);
       screenshots.add(key);
       try {
