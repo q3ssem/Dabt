@@ -1,0 +1,58 @@
+[
+  {
+    "id": "pz_alight",
+    "entry": "pz_alight/r02/prototype/index.html",
+    "origin": "WORK_HISTORICAL",
+    "revision": "r02",
+    "sha256": "a28e622b305b6f38e56ad0feff461140539aec92977f31b2ab7c8825ad803377"
+  },
+  {
+    "id": "pz_aarch",
+    "entry": "pz_aarch/r02/prototype/index.html",
+    "origin": "WORK_HISTORICAL",
+    "revision": "r02",
+    "sha256": "ec24583a2bfd11d16cd54bf0a7b52b624f60b78298321e7fe4b966552f5c6e7f"
+  },
+  {
+    "id": "pz_acity",
+    "entry": "pz_acity/r02/prototype/index.html",
+    "origin": "WORK_HISTORICAL",
+    "revision": "r02",
+    "sha256": "3904ce667c44eddcb95f59b8f1711bffbd5847d380beb130871d98558c90c116"
+  },
+  {
+    "id": "pz_acur",
+    "entry": "pz_acur/r02/prototype/index.html",
+    "origin": "WORK_HISTORICAL",
+    "revision": "r02",
+    "sha256": "d1b34b8c2a64a9e1737776b004a88736ba7f61aa0cc9c87568223521e311059b"
+  },
+  {
+    "id": "pz_aecho",
+    "entry": "pz_aecho/r01/prototype/index.html",
+    "origin": "WORK_HISTORICAL",
+    "revision": "r01",
+    "sha256": "2d86690d5ffb5b3575f01898f4359d220c2498a9ab4d2f2295685e944c493299"
+  },
+  {
+    "id": "pz_arelic",
+    "entry": "pz_arelic/r01/prototype/index.html",
+    "origin": "WORK_HISTORICAL",
+    "revision": "r01",
+    "sha256": "09c570df5a62497480bdcc1010ad6e4c274cc717f3d959596c4b8c66f9e829df"
+  },
+  {
+    "id": "pz_aring",
+    "entry": "pz_aring/r01/prototype/index.html",
+    "origin": "WORK_HISTORICAL",
+    "revision": "r01",
+    "sha256": "056126e5b7257608d1fe3ef583aa2c452a3a55601bc845e9993f4297cb1a247e"
+  },
+  {
+    "id": "pz_aroot",
+    "entry": "prototype/index.html",
+    "origin": "WORK_HISTORICAL",
+    "revision": "r02",
+    "sha256": "03bc6757071ac065bc9fb37c2aefd92183f4206745125f1a239577acb95292e4"
+  }
+]

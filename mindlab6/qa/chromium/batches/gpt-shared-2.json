@@ -1,0 +1,44 @@
+[
+  {
+    "id": "pz_pipe",
+    "entry": "playable.html",
+    "origin": "GPT_SHARED",
+    "revision": "R03",
+    "sha256": "872a8bdbda5cd3ac03d963330a52058b0a8f2185b61f330c94606a95c893b6a2"
+  },
+  {
+    "id": "pz_plast",
+    "entry": "pz_plast_R05.html",
+    "origin": "GPT_SHARED",
+    "revision": "R05",
+    "sha256": "cb15e7ab343e9583f08a5be0ba455283d2ea48fc1ebb7d82dcec9ad35dc83776"
+  },
+  {
+    "id": "pz_pliar",
+    "entry": "pz_pliar_R05.html",
+    "origin": "GPT_SHARED",
+    "revision": "V8 R05",
+    "sha256": "f0e5ad3c5bf2219176142a5e3c91c335d0e2993586b28af3b073ef243d2b9e91"
+  },
+  {
+    "id": "pz_plock",
+    "entry": "pz_plock_R05.html",
+    "origin": "GPT_SHARED",
+    "revision": "R05",
+    "sha256": "6ace08754c45871c7705c524d30d6cc082ae8e0e2d2262f813507f8750ac51ad"
+  },
+  {
+    "id": "pz_stroke",
+    "entry": "index.html",
+    "origin": "GPT_SHARED",
+    "revision": "R05",
+    "sha256": "464e78f31e74e9ffef01f86aede1b8fcce2123a7b9952c2c50c6513154f0b5d7"
+  },
+  {
+    "id": "pz_tent",
+    "entry": "index.html",
+    "origin": "GPT_SHARED",
+    "revision": "R05",
+    "sha256": "5cc18dadbe7fa1cb9fffbc5f00c430c5a532af8296b4e675a88b30022851f7ff"
+  }
+]

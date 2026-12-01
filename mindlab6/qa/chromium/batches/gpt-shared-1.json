@@ -1,0 +1,80 @@
+[
+  {
+    "id": "pz_lock",
+    "entry": "playable.html",
+    "origin": "GPT_SHARED",
+    "revision": "R02",
+    "sha256": "b899a0f6f3ec2a23ad929e18fcc78572a9f85a4a800fbdb668dec1db1302313f"
+  },
+  {
+    "id": "pz_pboss1",
+    "entry": "playable.html",
+    "origin": "GPT_SHARED",
+    "revision": "R03",
+    "sha256": "cca4f810f9273954a2d7ccd6992b3aff34a8ea0fc20d46f28bbd1e406922b53c"
+  },
+  {
+    "id": "pz_pclock",
+    "entry": "prototype/index.html",
+    "origin": "GPT_SHARED",
+    "revision": "R01",
+    "sha256": "33bfc46ab4e7661c7d8c4c9c7894a23bf21e292c2f8b6bdb8ff4eb18c080eb84"
+  },
+  {
+    "id": "pz_pcrypt",
+    "entry": "pz_pcrypt_R01_CHAT_STUDIO/prototype/index.html",
+    "origin": "GPT_SHARED",
+    "revision": "R01",
+    "sha256": "8abc3f68fd5f06e9731017b7c6673f5db71b302df04a6c1ec0a5a174d8cdaae4"
+  },
+  {
+    "id": "pz_pdragon",
+    "entry": "prototype/index.html",
+    "origin": "GPT_SHARED",
+    "revision": "R03",
+    "sha256": "5a7da66b784bbfcfed0885e9e85c21fac28520ef8c14da4cb51c20e5a0879e82"
+  },
+  {
+    "id": "pz_peng",
+    "entry": "pz_peng_R073.html",
+    "origin": "GPT_SHARED",
+    "revision": "R07.3",
+    "parts": [
+      {
+        "sha256": "151b1f144ba8eea3f6a6d7f984d6653e7ef5b5d9fe1ef035752801d374b09d23"
+      },
+      {
+        "sha256": "2cbe864249681099abdb137286e654599f086bbd27b896fa8c7b1cb8ac4ea1cf"
+      },
+      {
+        "sha256": "27ec9fffb656562f3a539b2120a6a8957b245177deabc89012a298e3ab5d2738"
+      },
+      {
+        "sha256": "bd460b34c67b8328077c906773248bc85adbfe544c5016e2853a06371c901141"
+      },
+      {
+        "sha256": "9e0611473bb39083b690cc7bb2db04b197ce98e46f8714d534d6f4c081e910cf"
+      },
+      {
+        "sha256": "3eb799849e01dce4cda57970aca93097ed3c56b7be283ea774c13b8a080db679"
+      },
+      {
+        "sha256": "29c77092edaed4f96f391aa90463820a654e82e52a031c6d2d82a4f6b0377753"
+      }
+    ]
+  },
+  {
+    "id": "pz_pgarden",
+    "entry": "pz_pgarden_R04_CHAT_STUDIO/prototype/index.html",
+    "origin": "GPT_SHARED",
+    "revision": "R04",
+    "sha256": "9bd3e1b96e2529c8bbb6f67cb9b6f17be05cdc2172a7638ab9a5d3b27807bd7a"
+  },
+  {
+    "id": "pz_pheart",
+    "entry": "playable.html",
+    "origin": "GPT_SHARED",
+    "revision": "R03",
+    "sha256": "7fa0a19c2fd28348b814a8915b46e51e64d7163b21a36a6980cd0be6d30c1680"
+  }
+]

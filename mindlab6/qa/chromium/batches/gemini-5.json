@@ -1,0 +1,37 @@
+[
+  {
+    "id": "pz_znim",
+    "entry": "prototype/index.html",
+    "origin": "GEMINI",
+    "revision": "R37.1",
+    "sha256": "7b9256e1d8ab3c190887cb682a33329be38075332e27215fec00407eba2dd317"
+  },
+  {
+    "id": "pz_zroute",
+    "entry": "prototype/index.html",
+    "origin": "GEMINI",
+    "revision": "R38",
+    "sha256": "72650cd90fa353b5fa4ad46c7df5da06579b7d3105f39a8f1922ec8720be2e68"
+  },
+  {
+    "id": "pz_zshadow",
+    "entry": "pz_zshadow/r39_2/prototype/index.html",
+    "origin": "GEMINI",
+    "revision": "R39.2",
+    "sha256": "059a8dd29d34a09d7cd5c94f2b6ac278365633341b091526c2b8a56c16734a1a"
+  },
+  {
+    "id": "pz_zstars",
+    "entry": "prototype/index.html",
+    "origin": "GEMINI",
+    "revision": "R40",
+    "sha256": "4e914bf53892fbe4070aa4688406a89f3b228bd92dd8157b5e836eeb6a624c6d"
+  },
+  {
+    "id": "pz_zthrone",
+    "entry": "prototype/index.html",
+    "origin": "GEMINI",
+    "revision": "R41",
+    "sha256": "5c13474ab7f2ef1b95e5f1efd81c2eaea044c675e4230e6b1b17e0f2ecb4bd8b"
+  }
+]

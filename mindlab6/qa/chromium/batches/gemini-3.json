@@ -1,0 +1,58 @@
+[
+  {
+    "id": "pz_wlog",
+    "entry": "pz_wlog/r21/prototype/index.html",
+    "origin": "GEMINI",
+    "revision": "R21",
+    "sha256": "995d2015efbebb54afd3763ef84d21e3267a6fd92211b7b640f7afcbd0eae467"
+  },
+  {
+    "id": "pz_wspore",
+    "entry": "pz_wspore/r22_2/prototype/index.html",
+    "origin": "GEMINI",
+    "revision": "R22.2",
+    "sha256": "2de27ed9c10e4fbc0bc9e1229604be53984c50598c4e75dfd26170e7c78964f5"
+  },
+  {
+    "id": "pz_xbridge",
+    "entry": "pz_xbridge/r23_1/prototype/index.html",
+    "origin": "GEMINI",
+    "revision": "R23.1",
+    "sha256": "c24fd03294af01fe573d0e8fe78d09ad1c1d1455536bb91e3fcb8e8cc7a3d8b6"
+  },
+  {
+    "id": "pz_xcave",
+    "entry": "pz_xcave/r24_1/prototype/index.html",
+    "origin": "GEMINI",
+    "revision": "R24.1",
+    "sha256": "c50b53c788e6ab7763aa20f1d658676311d9d526ef0e222cd49418fbd5ed1098"
+  },
+  {
+    "id": "pz_xlock",
+    "entry": "pz_xlock/r25_1/prototype/index.html",
+    "origin": "GEMINI",
+    "revision": "R25.1",
+    "sha256": "bc7e4d08d00031f37ecf2c87ba9cba1b0e964d44b991e3790364792c889dfb0f"
+  },
+  {
+    "id": "pz_xloot",
+    "entry": "prototype/index.html",
+    "origin": "GEMINI",
+    "revision": "R26.1",
+    "sha256": "dcacc6fc3fb9a2fe0b6955ae941276c39bf7409c93b1f1b42d54042ce9479fbf"
+  },
+  {
+    "id": "pz_xreef",
+    "entry": "pz_xreef/r27_2/prototype/index.html",
+    "origin": "GEMINI",
+    "revision": "R27.2",
+    "sha256": "fa8825dba73d78908b371409635225ff530dc6cb05e0497e6969e73771097185"
+  },
+  {
+    "id": "pz_ybell",
+    "entry": "pz_ybell/r28_4/prototype/index.html",
+    "origin": "GEMINI",
+    "revision": "R28.4",
+    "sha256": "743df1b47aa75a2939e2df99c46edb445f9514db0cba4374427e973e89416129"
+  }
+]

@@ -9,17 +9,15 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path, PurePosixPath
 from zipfile import ZipFile
 
-def prepare(row):
+def extract(row, part, expected, target, seen, runner_root):
     puzzle_id = row['id']
-    root = Path(os.environ['SACRED_FIXTURES'])
-    result = {key: row[key] for key in ('id', 'entry', 'sha256')}
-    url = links.get(puzzle_id)
-    archive_path = root / (puzzle_id + '.zip')
-    target = root / puzzle_id
+    link_key = puzzle_id if part is None else f'{puzzle_id}/{part}'
+    url = links.get(link_key)
+    archive_path = runner_root / (link_key.replace('/', '-') + '.zip')
+    parsed = urllib.parse.urlsplit(url or '')
+    if parsed.scheme != 'https' or not re.fullmatch(r'sdmntpr[a-z0-9]*\.oaiusercontent\.com', parsed.hostname or ''):
+        raise ValueError('missing or invalid private package link')
     try:
-        parsed = urllib.parse.urlsplit(url or '')
-        if parsed.scheme != 'https' or not re.fullmatch(r'sdmntpr[a-z0-9]*\.oaiusercontent\.com', parsed.hostname or ''):
-            raise ValueError('missing or invalid private package link')
         digest = hashlib.sha256()
         with urllib.request.urlopen(url, timeout=55) as response, archive_path.open('wb') as output:
             final = urllib.parse.urlsplit(response.geturl())
@@ -32,23 +30,45 @@ def prepare(row):
                     raise ValueError('compressed package exceeds runner limit')
                 digest.update(chunk)
                 output.write(chunk)
-        result['actualSha256'] = digest.hexdigest()
-        if digest.hexdigest() != row['sha256']:
-            raise ValueError('SHA-256 mismatch')
+        if digest.hexdigest() != expected:
+            raise ValueError(f'SHA-256 mismatch for package part {part or 1}')
         with ZipFile(archive_path) as package:
             members = package.infolist()
-            names = [row.filename for row in members]
-            if len(set(name.casefold() for name in names)) != len(names):
-                raise ValueError('archive has colliding paths')
             if sum(member.file_size for member in members) > 900 * 1024 * 1024:
                 raise ValueError('expanded package exceeds runner limit')
             for item in members:
                 path = PurePosixPath(item.filename)
-                if path.is_absolute() or '..' in path.parts or '\\' in item.filename or (item.external_attr >> 16) & 0o170000 == 0o120000:
+                if path.is_absolute() or '..' in path.parts or chr(92) in item.filename or (item.external_attr >> 16) & 0o170000 == 0o120000:
                     raise ValueError('archive contains unsafe paths')
-            if row['entry'] not in names:
-                raise ValueError('original entry is absent')
+                if item.is_dir():
+                    continue
+                key = item.filename.casefold()
+                if key in seen:
+                    raise ValueError('archive has colliding paths')
+                seen.add(key)
             package.extractall(target)
+        return digest.hexdigest()
+    finally:
+        archive_path.unlink(missing_ok=True)
+
+def prepare(row):
+    puzzle_id = row['id']
+    root = Path(os.environ['SACRED_FIXTURES'])
+    target = root / puzzle_id
+    result = {key: row[key] for key in ('id', 'entry')}
+    result['sha256'] = row.get('sha256') or [part['sha256'] for part in row['parts']]
+    seen = set()
+    try:
+        if 'parts' in row:
+            result['actualSha256'] = [
+                extract(row, index, part['sha256'], target, seen, root)
+                for index, part in enumerate(row['parts'], 1)
+            ]
+        else:
+            result['actualSha256'] = extract(row, None, row['sha256'], target, seen, root)
+        entry = PurePosixPath(row['entry'])
+        if entry.is_absolute() or '..' in entry.parts or not (target / entry).is_file():
+            raise ValueError('original entry is absent')
         result['inputStatus'] = 'SHA256_VERIFIED'
     except Exception as error:
         # A transport error must not disclose a signed URL in artifacts or logs.
@@ -57,8 +77,6 @@ def prepare(row):
         if isinstance(error, urllib.error.HTTPError):
             result['httpStatus'] = error.code
         shutil.rmtree(target, ignore_errors=True)
-    finally:
-        archive_path.unlink(missing_ok=True)
     return result
 
 catalog = json.loads(Path(os.environ['SACRED_CATALOG']).read_text())

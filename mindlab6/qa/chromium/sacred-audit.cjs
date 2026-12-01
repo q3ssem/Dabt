@@ -8,6 +8,7 @@ const base = 'http://127.0.0.1:8770';
 const inputs = JSON.parse(readFileSync(join(evidence, 'inputs.json')));
 const cases = [];
 const screenshots = new Set();
+const screenshotsPerPuzzle = new Map();
 const effects = ['[role=status]', '[role=alert]', '[aria-live]', '#notice', '#message', '#status', '#winbanner', '#success'];
 
 const sharedCandidates = new Map([
@@ -110,7 +111,9 @@ async function auditCase(browser, row, viewport, theme) {
     const screenshot = async (phase, findings) => {
       if (!findings.length) return;
       const key = row.id + '-' + viewport.join('x') + '-' + theme + '-' + phase;
-      if (screenshots.size >= 36 || screenshots.has(key)) return;
+      const count = screenshotsPerPuzzle.get(row.id) || 0;
+      if (count >= 4 || screenshots.size >= 32 || screenshots.has(key)) return;
+      screenshotsPerPuzzle.set(row.id, count + 1);
       screenshots.add(key);
       try {
         await page.screenshot({ path: join(evidence, 'screenshots', key + '.jpg'), type: 'jpeg', quality: 68, timeout: 3000 });

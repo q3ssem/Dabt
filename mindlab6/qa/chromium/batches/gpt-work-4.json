@@ -1,0 +1,16 @@
+[
+  {
+    "id": "pz_grid",
+    "entry": "prototype/index.html",
+    "origin": "WORK_HISTORICAL",
+    "revision": "R01_STUDIO",
+    "sha256": "32b3c533cb7b7c9e528be9f5d01a83f7bfd5e3790aa8ccbfa49ac32f1ff8b270"
+  },
+  {
+    "id": "pz_lights",
+    "entry": "prototype/index.html",
+    "origin": "WORK_HISTORICAL",
+    "revision": "R01_STUDIO",
+    "sha256": "0945bd5be51cd6c3987b1208acc5737b9b579bda23c6a5ea154fc5dedc9658b7"
+  }
+]
