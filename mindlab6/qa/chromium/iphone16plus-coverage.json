@@ -21,8 +21,8 @@
   },
   "targetUnique": 86,
   "targetCases": 172,
-  "executedCases": 34,
-  "testedUnique": 17,
+  "executedCases": 46,
+  "testedUnique": 23,
   "chromiumVerified": 0,
   "deviceVerified": 0,
   "historicalCoverage": "mindlab6/qa/chromium/sacred-coverage.json",
@@ -638,7 +638,209 @@
         "pz_stroke",
         "pz_tent"
       ],
-      "state": "PENDING"
+      "state": "COMPLETE",
+      "runs": [
+        {
+          "url": "https://github.com/q3ssem/Dabt/actions/runs/46701175898",
+          "artifact": "https://github.com/q3ssem/Dabt/actions/runs/46701175898/artifacts/15517262603",
+          "sha256": "53ca76234ac72d41c93787a1af6da266839c2a54da047b0ac22b18545ea29f33",
+          "bytes": 2008784,
+          "screenshots": 10
+        }
+      ],
+      "cases": {
+        "pz_pipe:light": {
+          "disposition": "EXECUTED_WITH_FINDINGS",
+          "run": "https://github.com/q3ssem/Dabt/actions/runs/46701175898",
+          "issues": [
+            "SAFE_AREA_CONTROL"
+          ],
+          "actions": {
+            "start": "NO_VISIBLE_ENABLED_CONTROL",
+            "hint": "TAP_DISPATCHED",
+            "victory": "WIN_STATE_NOT_EXERCISED",
+            "reset": "TAP_DISPATCHED",
+            "navigation": "NO_VISIBLE_ENABLED_CONTROL",
+            "orientation": "PORTRAIT_FIXED"
+          },
+          "inputBlock": null
+        },
+        "pz_pipe:dark": {
+          "disposition": "EXECUTED_WITH_FINDINGS",
+          "run": "https://github.com/q3ssem/Dabt/actions/runs/46701175898",
+          "issues": [
+            "SAFE_AREA_CONTROL",
+            "THEME_UNCHANGED"
+          ],
+          "actions": {
+            "start": "NO_VISIBLE_ENABLED_CONTROL",
+            "hint": "TAP_DISPATCHED",
+            "victory": "WIN_STATE_NOT_EXERCISED",
+            "reset": "TAP_DISPATCHED",
+            "navigation": "NO_VISIBLE_ENABLED_CONTROL",
+            "orientation": "PORTRAIT_FIXED"
+          },
+          "inputBlock": null
+        },
+        "pz_plast:light": {
+          "disposition": "EXECUTED_NO_FINDINGS",
+          "run": "https://github.com/q3ssem/Dabt/actions/runs/46701175898",
+          "issues": [],
+          "actions": {
+            "start": "TAP_DISPATCHED",
+            "hint": "TAP_DISPATCHED",
+            "victory": "WIN_STATE_NOT_EXERCISED",
+            "reset": "TAP_DISPATCHED",
+            "navigation": "NO_VISIBLE_ENABLED_CONTROL",
+            "orientation": "PORTRAIT_FIXED"
+          },
+          "inputBlock": null
+        },
+        "pz_plast:dark": {
+          "disposition": "EXECUTED_WITH_FINDINGS",
+          "run": "https://github.com/q3ssem/Dabt/actions/runs/46701175898",
+          "issues": [
+            "THEME_UNCHANGED"
+          ],
+          "actions": {
+            "start": "TAP_DISPATCHED",
+            "hint": "TAP_DISPATCHED",
+            "victory": "WIN_STATE_NOT_EXERCISED",
+            "reset": "TAP_DISPATCHED",
+            "navigation": "NO_VISIBLE_ENABLED_CONTROL",
+            "orientation": "PORTRAIT_FIXED"
+          },
+          "inputBlock": null
+        },
+        "pz_pliar:light": {
+          "disposition": "EXECUTED_NO_FINDINGS",
+          "run": "https://github.com/q3ssem/Dabt/actions/runs/46701175898",
+          "issues": [],
+          "actions": {
+            "start": "TAP_DISPATCHED",
+            "hint": "TAP_DISPATCHED",
+            "victory": "WIN_STATE_NOT_EXERCISED",
+            "reset": "NO_VISIBLE_ENABLED_CONTROL",
+            "navigation": "NO_VISIBLE_ENABLED_CONTROL",
+            "orientation": "PORTRAIT_FIXED"
+          },
+          "inputBlock": null
+        },
+        "pz_pliar:dark": {
+          "disposition": "EXECUTED_WITH_FINDINGS",
+          "run": "https://github.com/q3ssem/Dabt/actions/runs/46701175898",
+          "issues": [
+            "THEME_UNCHANGED"
+          ],
+          "actions": {
+            "start": "TAP_DISPATCHED",
+            "hint": "TAP_DISPATCHED",
+            "victory": "WIN_STATE_NOT_EXERCISED",
+            "reset": "NO_VISIBLE_ENABLED_CONTROL",
+            "navigation": "NO_VISIBLE_ENABLED_CONTROL",
+            "orientation": "PORTRAIT_FIXED"
+          },
+          "inputBlock": null
+        },
+        "pz_plock:light": {
+          "disposition": "EXECUTED_WITH_FINDINGS",
+          "run": "https://github.com/q3ssem/Dabt/actions/runs/46701175898",
+          "issues": [
+            "CONTROL_OVERLAP",
+            "TOUCH_INTERCEPTED"
+          ],
+          "actions": {
+            "start": "TAP_DISPATCHED",
+            "hint": "TAP_DISPATCHED",
+            "victory": "WIN_STATE_NOT_EXERCISED",
+            "reset": "TAP_DISPATCHED",
+            "navigation": "TAP_DISPATCHED",
+            "orientation": "PORTRAIT_FIXED"
+          },
+          "inputBlock": null
+        },
+        "pz_plock:dark": {
+          "disposition": "EXECUTED_WITH_FINDINGS",
+          "run": "https://github.com/q3ssem/Dabt/actions/runs/46701175898",
+          "issues": [
+            "CONTROL_OVERLAP",
+            "THEME_UNCHANGED",
+            "TOUCH_INTERCEPTED"
+          ],
+          "actions": {
+            "start": "TAP_DISPATCHED",
+            "hint": "TAP_DISPATCHED",
+            "victory": "WIN_STATE_NOT_EXERCISED",
+            "reset": "TAP_DISPATCHED",
+            "navigation": "TAP_DISPATCHED",
+            "orientation": "PORTRAIT_FIXED"
+          },
+          "inputBlock": null
+        },
+        "pz_stroke:light": {
+          "disposition": "EXECUTED_NO_FINDINGS",
+          "run": "https://github.com/q3ssem/Dabt/actions/runs/46701175898",
+          "issues": [],
+          "actions": {
+            "start": "NO_VISIBLE_ENABLED_CONTROL",
+            "hint": "TAP_DISPATCHED",
+            "victory": "WIN_STATE_NOT_EXERCISED",
+            "reset": "TAP_DISPATCHED",
+            "navigation": "TAP_DISPATCHED",
+            "orientation": "PORTRAIT_FIXED"
+          },
+          "inputBlock": null
+        },
+        "pz_stroke:dark": {
+          "disposition": "EXECUTED_WITH_FINDINGS",
+          "run": "https://github.com/q3ssem/Dabt/actions/runs/46701175898",
+          "issues": [
+            "THEME_UNCHANGED"
+          ],
+          "actions": {
+            "start": "NO_VISIBLE_ENABLED_CONTROL",
+            "hint": "TAP_DISPATCHED",
+            "victory": "WIN_STATE_NOT_EXERCISED",
+            "reset": "TAP_DISPATCHED",
+            "navigation": "TAP_DISPATCHED",
+            "orientation": "PORTRAIT_FIXED"
+          },
+          "inputBlock": null
+        },
+        "pz_tent:light": {
+          "disposition": "EXECUTED_WITH_FINDINGS",
+          "run": "https://github.com/q3ssem/Dabt/actions/runs/46701175898",
+          "issues": [
+            "BROWSER_ERROR"
+          ],
+          "actions": {
+            "start": "NO_VISIBLE_ENABLED_CONTROL",
+            "hint": "TAP_DISPATCHED",
+            "victory": "WIN_STATE_NOT_EXERCISED",
+            "reset": "TAP_DISPATCHED",
+            "navigation": "TAP_DISPATCHED",
+            "orientation": "PORTRAIT_FIXED"
+          },
+          "inputBlock": null
+        },
+        "pz_tent:dark": {
+          "disposition": "EXECUTED_WITH_FINDINGS",
+          "run": "https://github.com/q3ssem/Dabt/actions/runs/46701175898",
+          "issues": [
+            "BROWSER_ERROR",
+            "THEME_UNCHANGED"
+          ],
+          "actions": {
+            "start": "NO_VISIBLE_ENABLED_CONTROL",
+            "hint": "TAP_DISPATCHED",
+            "victory": "WIN_STATE_NOT_EXERCISED",
+            "reset": "TAP_DISPATCHED",
+            "navigation": "TAP_DISPATCHED",
+            "orientation": "PORTRAIT_FIXED"
+          },
+          "inputBlock": null
+        }
+      }
     },
     {
       "batch": "gpt-work-1",
@@ -759,11 +961,11 @@
     }
   ],
   "caseDispositions": {
-    "EXECUTED_WITH_FINDINGS": 23,
-    "EXECUTED_NO_FINDINGS": 11,
+    "EXECUTED_WITH_FINDINGS": 32,
+    "EXECUTED_NO_FINDINGS": 14,
     "BLOCKED_INPUT": 0,
     "BLOCKED_RUNTIME": 0,
-    "PENDING": 138
+    "PENDING": 126
   },
-  "nextBatch": "gpt-shared-2"
+  "nextBatch": "gpt-work-1"
 }
