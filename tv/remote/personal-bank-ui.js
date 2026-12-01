@@ -46,13 +46,13 @@ var active=false,viewSerial=0;function open(opts){if(active){opts.toast('انت�
   select.setAttribute('aria-pressed',String(selecting));
   var listHead=el('div','studio-list-head');by('pb-search').type='search';by('pb-search').placeholder='ابحث في أسئلتك';listHead.append(searchBox,select);
   var sendBar=el('div','studio-sendbar');
-  if(can){sendBar.append(by('pb-send'),by('pb-send-all'));by('pb-send').textContent='إرسال المحدد';by('pb-send-all').textContent='إرسال الكل'}
+  if(can){var send=by('pb-send'),sendAll=by('pb-send-all');send.textContent='إرسال المحدد';sendAll.textContent='إرسال الكل';sendBar.append(send,sendAll)}
   menu.append(el('strong','studio-menu-title','خيارات المكتبة'),selectBar,filters,transfer);
   setup.append(el('strong','studio-menu-title','حسابي'),nameBox,cloudPanel);
   cloudPanel.open=true;cloudPanel.querySelector('summary').textContent='الحفظ السحابي';
   var info=cloudPanel.querySelector('p');if(info)info.textContent=cloud.id()?'حسابك محفوظ على هذا الجوال.':'احفظ أسئلتك أونلاين بحسابك دون بريد إلكتروني.';
-  if(!cloud.id()&&by('pb-recovery')){var rec=el('details','studio-recover'),summary=el('summary','','لدي حساب سابق');rec.append(summary,by('pb-recovery').closest('label'),by('pb-recover'));cloudPanel.insertBefore(rec,cloudPanel.querySelector('details'))}
-  if(by('pb-create-recovery'))by('pb-create-recovery').textContent='إنشاء حساب';
+  var recovery=cloudPanel.querySelector('#pb-recovery');if(!cloud.id()&&recovery){var rec=el('details','studio-recover'),summary=el('summary','','لدي حساب سابق');rec.append(summary,recovery.closest('label'),cloudPanel.querySelector('#pb-recover'));cloudPanel.insertBefore(rec,cloudPanel.querySelector('details'))}
+  var create=cloudPanel.querySelector('#pb-create-recovery');if(create)create.textContent='إنشاء حساب';
   function layoutPanels(){menu.hidden=!menuOpen;setup.hidden=!accountOpen;options.setAttribute('aria-expanded',String(menuOpen));account.setAttribute('aria-expanded',String(accountOpen))}
   body.replaceChildren(top,statusNode,main,setup,listHead,menu,list,sendBar,close);layoutPanels();
   list.classList.toggle('studio-selecting',selecting);
@@ -62,7 +62,7 @@ var active=false,viewSerial=0;function open(opts){if(active){opts.toast('انت�
   }else{label.hidden=false;input.hidden=true}
   });
   if(!rows.length){var empty=el('div','studio-empty');empty.append(el('strong','','لا توجد أسئلة هنا'),el('p','','أضف سؤالًا جديدًا أو غيّر خيارات العرض.'));list.append(empty)}
-  if(menuOpen)menu.append(makeButton('pb-account-menu','الحساب والمزامنة','',function(){if(busy)return;menuOpen=false;accountOpen=true;layoutPanels()}));
+  menu.append(makeButton('pb-account-menu','الحساب والمزامنة','',function(){if(busy)return;menuOpen=false;accountOpen=true;layoutPanels()}));
   // Account panel is always reachable from the header; all advanced controls remain available.
  }
  function edit(q){screen='editor';editing=q?JSON.parse(JSON.stringify(q)):{id:B.uid(),t:'',o:['','','',''],a:0,s:20,k:'mc',tf:false,img:'',oi:[],x:''};var e=editing,ty=e.tf?'tf':e.k||'mc';e.studio=S.norm(e.studio);opts.modal('تحرير سؤال','<label>النوع<select id="pb-type">'+[['mc','أربعة خيارات'],['tf','صح أو خطأ'],['vote','رأي الأغلبية'],['who','مين في العائلة؟'],['said','مين قالها؟']].map(function(x){return '<option value="'+x[0]+'"'+(ty===x[0]?' selected':'')+'>'+x[1]+'</option>'}).join('')+'</select></label><label>السؤال<textarea id="pb-text" maxlength="240" rows="3">'+E(e.t)+'</textarea></label><div id="pb-options">'+[0,1,2,3].map(function(i){return '<label>الخيار '+(i+1)+'<input id="pb-o'+i+'" maxlength="100" value="'+E(e.o[i]||'')+'"></label>'}).join('')+'</div><label id="pb-answer-label">الإجابة الصحيحة<select id="pb-answer">'+[0,1,2,3].map(function(i){return '<option value="'+i+'"'+(e.a===i?' selected':'')+'>'+(i+1)+'</option>'}).join('')+'</select></label><label>المدة<select id="pb-seconds">'+[10,20,30,45,60,90].map(function(i){return '<option value="'+i+'"'+(e.s===i?' selected':'')+'>'+i+' ثانية</option>'}).join('')+'</select></label><label>صورة السؤال (اختيارية)<input id="pb-image" type="file" accept="image/*"></label><div id="pb-image-preview">'+(e.img?root.UI.img(e.img,'image-preview','معاينة صورة السؤال'):'')+'</div>'+btn('pb-image-remove','إزالة الصورة')+'<label>المجلد<input id="pb-edit-folder" maxlength="40" value="'+E(e.studio.folder)+'"></label><label>حزمة الجمعة<input id="pb-edit-pack" maxlength="40" value="'+E(e.studio.pack)+'"></label><label>الصعوبة<select id="pb-edit-difficulty">'+[['easy','سهل'],['medium','متوسط'],['hard','صعب']].map(function(a){return '<option value="'+a[0]+'"'+(e.studio.difficulty===a[0]?' selected':'')+'>'+a[1]+'</option>'}).join('')+'</select></label><label><input type="checkbox" id="pb-blur"'+(e.bl?' checked':'')+'> كشف الصورة تدريجيًا (للخيارات الأربعة)</label><label>ملاحظة<textarea id="pb-note" maxlength="240">'+E(e.x||'')+'</textarea></label><p id="pb-status" role="status">يحفظ السؤال على الجوال فور الضغط على حفظ.</p><div class="actions">'+btn('pb-save','حفظ السؤال','primary')+btn('pb-preview','معاينة وتجربة')+btn('pb-history','نسخ سابقة للنص')+btn('pb-cancel','إلغاء')+'</div>',function(){
@@ -79,7 +79,7 @@ var active=false,viewSerial=0;function open(opts){if(active){opts.toast('انت�
   advanced.id='pb-editor-advanced';advanced.append(summary);
   ['pb-seconds','pb-image','pb-edit-folder','pb-edit-pack','pb-edit-difficulty','pb-blur','pb-note'].forEach(function(id){var n=by(id);if(n)advanced.append(n.closest('label'));if(id==='pb-image')advanced.append(by('pb-image-preview'),by('pb-image-remove'))});
   var extras=el('div','actions');extras.append(by('pb-preview'),by('pb-history'));advanced.append(extras);body.insertBefore(advanced,by('pb-status'));
-  var old=by('pb-save').parentNode;footer.append(by('pb-save'),makeButton('pb-save-next','حفظ وإضافة آخر','',guard(function(){saveQuestion(true)})),by('pb-cancel'));by('pb-cancel').textContent='رجوع';old.replaceWith(footer);
+  var save=by('pb-save'),cancel=by('pb-cancel'),old=save.parentNode;cancel.textContent='رجوع';footer.append(save,makeButton('pb-save-next','حفظ وإضافة آخر','',guard(function(){saveQuestion(true)})),cancel);old.replaceWith(footer);
  }
  onlineHandler=function(){if(serial!==viewSerial||screen==='closed'||by('modal').hidden){root.removeEventListener('online',onlineHandler);return}if(screen==='library')changed()};root.addEventListener('online',onlineHandler);draw();if(cloud.id())changed();
 }
