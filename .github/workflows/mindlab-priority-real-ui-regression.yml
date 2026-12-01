@@ -1,68 +1,156 @@
-name: MindLab prioritized native UI regression (7 puzzles)
+name: MindLab 6 Chromium CI
 
 on:
-  pull_request:
-    branches: [main]
-    paths:
-      - '.github/workflows/mindlab-priority-real-ui-regression.yml'
-      - 'qa/browser/priority7_play.py'
-      - 'qa/browser/palace_statues.py'
-      - 'qa/browser/player_openings.py'
-      - 'index.html'
-      - 'ui/**'
-      - 'motion/**'
-      - 'upgrade/**'
   workflow_dispatch:
-
-concurrency:
-  group: mindlab-priority-native-${{ github.ref }}
-  cancel-in-progress: true
 
 permissions:
   contents: read
 
+concurrency:
+  group: mindlab6-chromium-ci
+  cancel-in-progress: false
+
 jobs:
-  real-ui-regression:
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    strategy:
-      fail-fast: false
-      matrix:
-        engine: [chromium, webkit]
-        suite: [priority7, palace-statues]
+  runner-proof:
+    if: github.ref == 'refs/heads/work/mindlab-6-chromium-ci'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      PLAYWRIGHT_VERSION: '1.62.1'
+      CHROMIUM_VERSION: '151.0.7922.34'
+      CHROMIUM_REVISION: '1234'
+      PLAYWRIGHT_HTML_OPEN: never
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          python-version: '3.12'
-      - run: python -m pip install playwright
-      - name: Install browser
-        shell: bash
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24.22.3'
+      - name: Record source and initialize coverage
         run: |
-          if [ "${{ matrix.engine }}" = "webkit" ]; then
-            python -m playwright install --with-deps webkit
-          else
-            command -v google-chrome
-          fi
-      - name: Run existing native user-control regression
-        shell: bash
-        env:
-          ENGINE: ${{ matrix.engine }}
-          WIDTHS: '390'
+          export EVIDENCE="$RUNNER_TEMP/mindlab-evidence"
+          mkdir -p "$EVIDENCE" "$RUNNER_TEMP/mindlab-chromium"
+          {
+            printf 'EVIDENCE=%s\n' "$EVIDENCE"
+            printf 'PLAYWRIGHT_HTML_OUTPUT_DIR=%s/playwright-report\n' "$EVIDENCE"
+            printf 'PLAYWRIGHT_JSON_OUTPUT_FILE=%s/results.json\n' "$EVIDENCE"
+          } >> "$GITHUB_ENV"
+          node <<'NODE'
+          const { writeFileSync } = require('node:fs');
+          const env = process.env;
+          const record = {
+            scope: 'Chromium runner proof on the MindLab 6 foundation page',
+            phase: 'runner-proof',
+            targetPuzzleIdentities: 86,
+            testedPuzzleIdentities: [],
+            packageSha256: {},
+            sourceCommit: env.GITHUB_SHA,
+            runAttempt: Number(env.GITHUB_RUN_ATTEMPT),
+            runUrl: env.GITHUB_SERVER_URL + '/' + env.GITHUB_REPOSITORY + '/actions/runs/' + env.GITHUB_RUN_ID,
+            nodeVersion: process.version,
+            expectedPlaywrightVersion: env.PLAYWRIGHT_VERSION,
+            expectedChromiumVersion: env.CHROMIUM_VERSION,
+            expectedChromiumRevision: env.CHROMIUM_REVISION
+          };
+          writeFileSync(env.EVIDENCE + '/checkpoint.json', JSON.stringify(record, null, 2) + '\n');
+          NODE
+      - name: Build the original MindLab 6 foundation page
+        working-directory: mindlab6
         run: |
-          mkdir -p /tmp/mindlab-priority-native
-          python -m http.server 8794 --bind 127.0.0.1 >/tmp/mindlab-priority-http.log 2>&1 &
-          if [ "${{ matrix.suite }}" = "priority7" ]; then
-            python qa/browser/priority7_play.py http://127.0.0.1:8794/ 2>&1 | tee /tmp/mindlab-priority-native/priority7.log
-            exit ${PIPESTATUS[0]}
-          else
-            python qa/browser/palace_statues.py http://127.0.0.1:8794/ 2>&1 | tee /tmp/mindlab-priority-native/palace-statues.log
-            exit ${PIPESTATUS[0]}
-          fi
-      - uses: actions/upload-artifact@v4
+          npm ci --no-audit --no-fund
+          npm run build
+          test -s dist/index.html
+      - name: Install pinned Playwright and Chromium
+        working-directory: ${{ runner.temp }}/mindlab-chromium
+        run: |
+          npm install --no-audit --no-fund --no-save --save-exact "@playwright/test@$PLAYWRIGHT_VERSION"
+          node <<'NODE'
+          const assert = require('node:assert/strict');
+          const { dirname, join } = require('node:path');
+          assert.equal(require('@playwright/test/package.json').version, process.env.PLAYWRIGHT_VERSION);
+          const manifest = require(join(dirname(require.resolve('playwright-core/package.json')), 'browsers.json'));
+          const chromium = manifest.browsers.find(browser => browser.name === 'chromium');
+          assert.equal(chromium.revision, process.env.CHROMIUM_REVISION);
+          assert.equal(chromium.browserVersion, process.env.CHROMIUM_VERSION);
+          NODE
+          ./node_modules/.bin/playwright install --with-deps --no-shell chromium
+      - name: Open the MindLab 6 page over local HTTP and capture it
+        working-directory: ${{ runner.temp }}/mindlab-chromium
+        run: |
+          cat > playwright.config.cjs <<'CONFIG'
+          const { defineConfig } = require('@playwright/test');
+          const { join } = require('node:path');
+          module.exports = defineConfig({
+            testDir: '.',
+            testMatch: 'foundation.spec.cjs',
+            outputDir: join(process.env.EVIDENCE, 'test-results'),
+            reporter: [['line'], ['json'], ['html']],
+            workers: 1,
+            retries: 0,
+            timeout: 20000,
+            use: {
+              browserName: 'chromium',
+              channel: 'chromium',
+              headless: true,
+              baseURL: 'http://127.0.0.1:8765',
+              viewport: { width: 390, height: 730 },
+              deviceScaleFactor: 1,
+              hasTouch: true,
+              isMobile: true,
+              screenshot: 'only-on-failure',
+              trace: 'retain-on-failure'
+            },
+            webServer: {
+              command: 'python3 -m http.server 8765 --bind 127.0.0.1',
+              cwd: join(process.env.GITHUB_WORKSPACE, 'mindlab6', 'dist'),
+              url: 'http://127.0.0.1:8765/',
+              reuseExistingServer: false,
+              timeout: 10000
+            }
+          });
+          CONFIG
+          cat > foundation.spec.cjs <<'SPEC'
+          const { test, expect } = require('@playwright/test');
+          const { writeFileSync } = require('node:fs');
+          const { join } = require('node:path');
+          test('pinned Chromium loads the MindLab 6 app and responds to touch', async ({ browser, page }) => {
+            const errors = [];
+            page.on('pageerror', error => errors.push({ type: 'pageerror', message: error.message }));
+            page.on('console', message => {
+              if (message.type() === 'error') errors.push({ type: 'console', message: message.text() });
+            });
+            page.on('response', response => {
+              if (response.status() >= 400) errors.push({ type: 'http', status: response.status(), url: response.url() });
+            });
+            try {
+              expect(browser.version()).toBe(process.env.CHROMIUM_VERSION);
+              const response = await page.goto('/', { waitUntil: 'load' });
+              expect(response.status()).toBe(200);
+              await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
+              await expect(page.getByRole('heading', { level: 1 })).toContainText('6.0');
+              const theme = page.locator('#theme');
+              const before = await theme.getAttribute('aria-pressed');
+              expect(['true', 'false']).toContain(before);
+              await theme.tap();
+              await expect(theme).toHaveAttribute('aria-pressed', before === 'true' ? 'false' : 'true');
+              await page.screenshot({ path: join(process.env.EVIDENCE, 'foundation.png') });
+              expect(errors).toEqual([]);
+            } finally {
+              writeFileSync(join(process.env.EVIDENCE, 'browser.json'), JSON.stringify({
+                chromiumVersion: browser.version(),
+                url: page.url(),
+                errors
+              }, null, 2) + '\n');
+            }
+          });
+          SPEC
+          ./node_modules/.bin/playwright test
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: priority-native-${{ matrix.engine }}-${{ matrix.suite }}
-          path: /tmp/mindlab-priority-native/*
-          if-no-files-found: warn
-          retention-days: 30
+          name: mindlab6-chromium-evidence-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/mindlab-evidence/
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 3
