@@ -2,7 +2,7 @@
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const root=path.resolve(__dirname,'..'),read=p=>fs.readFileSync(path.join(root,p),'utf8');
 const shell=read('sw.js'),assets=JSON.parse(shell.match(/const ASSETS=(\[[^\n]+\]);/)[1]),set=new Set(assets);
-assert.equal(set.size,assets.length);assert.equal(assets.length,33);
+assert.equal(set.size,assets.length);assert.equal(assets.length,34);
 for(const a of assets){assert(!a.includes('..'));assert(fs.statSync(path.join(root,a)).isFile(),'missing '+a)}
 const removed=['tv/layout-231.css','tv/roster-242.css','tv/game-246.css','remote/layout-232.css','remote/guide-240.css','remote/identity-241.css','remote/simple-242.css','remote/fit-246.css','shared/themes-233.css','shared/majlis-brand.css'];
 for(const p of removed){assert(!set.has(p));assert(!fs.existsSync(path.join(root,p)),'retired asset still exists '+p)}

@@ -1,7 +1,7 @@
 name: Majlis TV acceptance
 on:
   push:
-    branches: [work/tv-270-library-20261201, work/tv-276-front-door-20261201]
+    branches: [work/tv-270-library-20261201, work/tv-276-front-door-20261201, work/tv-pulse-20261202]
     paths: ['tv/**', '.github/workflows/majlis-tv-acceptance.yml']
   pull_request:
     branches: [main]
@@ -28,7 +28,7 @@ jobs:
         run: |
           find shared remote tv -name '*.js' -print0 | xargs -0 -n1 node --check
           python3 -m compileall -q tests
-          for test in personal-bank bank-vault cloud-vault private-channel private-link bank-lifecycle-275 account-session-audit cache-247 clean-shell; do
+          for test in personal-bank bank-vault cloud-vault private-channel private-link bank-lifecycle-275 account-session-audit cache-247 clean-shell pulse; do
             echo "::group::$test"
             node "tests/$test.js"
             echo "::endgroup::"
@@ -75,6 +75,12 @@ jobs:
         env:
           QA_ENGINE: ${{ matrix.engine }}
         run: python tests/browser-front-door.py
+      - name: Pulse community UI
+        if: always() && !cancelled()
+        working-directory: tv
+        env:
+          QA_ENGINE: ${{ matrix.engine }}
+        run: python tests/browser-pulse.py
       - name: Family game, pairing and reconnect
         if: always() && !cancelled() && matrix.engine == 'chromium'
         working-directory: tv
