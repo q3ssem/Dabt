@@ -57,9 +57,29 @@ try:
   pg.locator('#entry-login').click();pg.locator('#pb-named-user').fill('اختبار_المكتب');pg.locator('#pb-named-secret').fill('QA front door 123');pg.locator('#pb-named-submit').click()
   expect(pg.locator('#pb-desk-new')).to_be_visible(timeout=30000);pg.locator('#pb-desk-close').click()
   expect(pg.locator('#entry-question-count')).to_have_text('2')
-  for width in [320,390,430,744]:
-   pg.set_viewport_size({'width':width,'height':844})
+  for width,height in [(320,568),(390,844),(430,932),(744,1000),(680,310)]:
+   pg.set_viewport_size({'width':width,'height':height})
+   expect(pg.locator('.entry-welcome')).to_have_count(0)
    assert pg.locator('html').evaluate('(element) => element.scrollWidth <= window.innerWidth'),width
+   def check_row(ids):
+    boxes=[pg.locator('#'+i).bounding_box() for i in ids]
+    assert all(boxes),boxes
+    assert max(v['y'] for v in boxes)-min(v['y'] for v in boxes)<=1,boxes
+    assert max(v['width'] for v in boxes)-min(v['width'] for v in boxes)<=1,boxes
+    for v in boxes:assert v['width']>=44 and v['height']>=44 and abs(v['width']-v['height'])<=1,boxes
+    for left,right in zip(sorted(boxes,key=lambda v:v['x']),sorted(boxes,key=lambda v:v['x'])[1:]):assert left['x']+left['width']<=right['x']+1,boxes
+   check_row(['entry-folders','entry-drafts','entry-sync'])
+   assert pg.locator('#entry-account').bounding_box()['y']-pg.locator('header').bounding_box()['y']-pg.locator('header').bounding_box()['height']<=20
+   expect(pg.locator('#pulse-open')).to_be_visible()
+   expect(pg.locator('#pair-form')).to_be_visible()
+  pg.set_viewport_size({'width':320,'height':568})
+  pg.locator('#entry-manage').click()
+  pg.locator('#pb-close-top').click()
+  # Direct desk route after login is checked above; equal shortcut geometry in main is checked across all five viewports.
+  out=root/'tests/results/compact-home';out.mkdir(parents=True,exist_ok=True)
+  pg.screenshot(path=out/(os.environ.get('QA_ENGINE','chromium')+'-320.png'),full_page=True)
+  pg.set_viewport_size({'width':390,'height':844})
+  pg.screenshot(path=out/(os.environ.get('QA_ENGINE','chromium')+'-390.png'),full_page=True)
   assert not errors,errors
   print('PASS front door account creation and login, direct desk routes, folder and draft counts, opt-in autosync, session restore, no secret persistence, guest pairing reachable')
   b.close()
