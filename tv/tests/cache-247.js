@@ -17,7 +17,7 @@ assert.equal(await read(req('shared/core.js','cors','POST')),undefined);
 assert.equal(await read(req('../index.html','navigate')),undefined);
 assert.equal(await read(req('https://fonts.googleapis.com/css2')),undefined);
 assert.equal(network.length,0);
-let reply,p;events.message({data:{type:'majlis-cache-status'},ports:[{postMessage(v){reply=v}}],waitUntil(x){p=x}});await p;assert.equal(reply.complete,true);assert.equal(reply.count,33);
+let reply,p;events.message({data:{type:'majlis-cache-status'},ports:[{postMessage(v){reply=v}}],waitUntil(x){p=x}});await p;assert.equal(reply.complete,true);assert.equal(reply.count,34);
 console.log('PASS: cache shell, version isolation, private query exclusion, request bypass, status');
 const ev={},old=new Map([['majlis-tv-shell-2.7.4-r2',{}],['unrelated',{}]]);let mark=false,claim=false;
 const failing={async open(k){return {async addAll(){throw Error('missing asset')},async put(){mark=true}}},async keys(){return [...old.keys()]},async delete(k){old.delete(k)}};
