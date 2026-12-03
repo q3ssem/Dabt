@@ -1,0 +1,55 @@
+name: Majlis TV backup export
+on:
+  push:
+    branches: [backup/majlis-tv-20261203]
+permissions:
+  contents: read
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Archive exact source and verify every Git blob
+        shell: bash
+        run: |
+          set -euo pipefail
+          ref=190874bc6c1c94d2945f0c417bea0298276fbcfb
+          test "$(git rev-parse HEAD^)" = "$ref"
+          mkdir -p /tmp/majlis-export
+          git archive "$ref" tv .github/workflows/majlis-tv-acceptance.yml | tar -x -C /tmp/majlis-export
+          cp backup/MAJLIS_TV_START_HERE_AR.md /tmp/majlis-export/START_HERE_AR.md
+          git ls-tree -r "$ref" -- tv .github/workflows/majlis-tv-acceptance.yml > /tmp/majlis-export/SOURCE_MANIFEST.tsv
+          python3 - <<'PY'
+          import pathlib, hashlib
+          root=pathlib.Path('/tmp/majlis-export')
+          manifest=(root/'SOURCE_MANIFEST.tsv').read_text().splitlines()
+          expected=set()
+          for line in manifest:
+              meta, path=line.split('\t',1)
+              mode,kind,sha=meta.split()
+              assert kind=='blob' and mode in ('100644','100755'),line
+              f=root/path
+              assert f.is_file() and not f.is_symlink(),path
+              data=f.read_bytes()
+              actual=hashlib.sha1(b'blob '+str(len(data)).encode()+b'\0'+data).hexdigest()
+              assert actual==sha,path
+              expected.add(path)
+          actual={str(p.relative_to(root)) for p in root.rglob('*') if p.is_file()}
+          assert actual==expected|{'START_HERE_AR.md','SOURCE_MANIFEST.tsv'}, (actual-expected,expected-actual)
+          (root/'SHA256SUMS').write_text(''.join(hashlib.sha256((root/p).read_bytes()).hexdigest()+'  '+p+'\n' for p in sorted(actual)))
+          print('VERIFIED_SOURCE_FILES='+str(len(expected)))
+          print('VERIFIED_SOURCE_BYTES='+str(sum((root/p).stat().st_size for p in expected)))
+          PY
+          cd /tmp/majlis-export
+          sha256sum -c SHA256SUMS >/dev/null
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Majlis-TV-source-2026-12-03
+          path: /tmp/majlis-export/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 7
