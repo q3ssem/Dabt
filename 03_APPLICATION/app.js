@@ -5,11 +5,11 @@ import {AudioService} from '../02_CORE/audio.js';
 import {SaveStore} from '../02_CORE/save.js';
 import {Progress} from '../02_CORE/progress.js';
 import {resolveRoute,routeHash,publicItems,searchPublic,validateCatalog} from './navigation.js';
-import {registerDragonWar,calibration} from '../04_PUZZLES/dragonwar1/register.mjs';
+import {registerDragonWar} from '../04_PUZZLES/dragonwar1/register.mjs';
 const screen=document.querySelector('#screen'),scope=new Scope(),audio=new AudioService();
 let storage;try{storage=window.localStorage}catch{}
 const progress=new Progress(storage),libraryProgress=new Progress(storage,{namespace:'dragonwar1-library'}),registry=new Registry(),host=new Host(registry,{audio,save:new SaveStore(storage),progress:libraryProgress});
-registerDragonWar(registry);
+
 audio.bindVisibility(document,scope);
 const sound=document.querySelector('#sound');
 scope.listen(sound,'click',()=>{audio.setMuted(!audio.muted);sound.textContent=audio.muted?'الصوت مغلق':'الصوت مفعّل';sound.setAttribute('aria-pressed',String(!audio.muted));sound.setAttribute('aria-label',audio.muted?'تشغيل الصوت':'كتم الصوت')});
@@ -52,4 +52,4 @@ function render(page,id){screen.replaceChildren();
  if(page==='progress'){screen.append(head('دفتر التقدم','الإنجازات المسجلة على هذا الجهاز.'),notice('الإنجازات المعتمدة: '+ar(progress.list().length)));if(progress.status!=='ok')screen.append(notice('تعذر قراءة سجل التقدم.'));return}
 }
 scope.listen(document.querySelector('nav'),'click',e=>{const b=e.target.closest('[data-page]');if(b)go(b.dataset.page)});
-try{const response=await fetch('./content/routes.json');if(!response.ok)throw Error('catalog unavailable');routes=validateCatalog(await response.json());showRoute()}catch{screen.replaceChildren(head('تعذر تحميل الفهرس','تحقق من الاتصال وأعد فتح التطبيق.'))}
+try{const ledgerResponse=await fetch('../04_PUZZLES/PUZZLE_REGISTRY.json');if(!ledgerResponse.ok)throw Error('registry unavailable');registerDragonWar(registry,await ledgerResponse.json());const response=await fetch('./content/routes.json');if(!response.ok)throw Error('catalog unavailable');routes=validateCatalog(await response.json());showRoute()}catch{screen.replaceChildren(head('تعذر تحميل الفهرس','تحقق من الاتصال وأعد فتح التطبيق.'))}

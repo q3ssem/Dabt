@@ -27,3 +27,12 @@ GitHub writing is blocked by unavailable account authentication. Owner authorize
 Drive checkpoint 99ecb09: source ZIP `15yCDC-nVVhRB7vxUVg0ApAMLXngFoaGy`; incremental Git bundle `1YU8FFkhNaD1BRrWbarM3dWz5b9FYDOCY`. New checkpoint supersedes work contents without deleting prior checkpoint.
 
 Next: import exact 011–015 OWNER_V13 package from V15 ledger; do not rescan archived sources. Calibration has partial browser coverage only. Complete missing mandatory cases while progressing; maintain honest matrix. 011–086 NOT_INTEGRATED.
+
+
+## Batch 003 checkpoint
+
+001–015 each reached legal UI win and partial reload inside PROJECT ZERO. Node 49/49. 011–015 exact OWNER_V13 package SHA256 and CRC matched V15. PUZZLE_REGISTRY.json is now consumed by runtime registration; no parallel activation list. All original source engines and definitions retained byte for byte. 014/015 journal adapters replay legal authored commands and derive victory from their engine, never a stored win flag. 012/013 state adapters retain check-to-win semantics.
+
+Latest completed Drive checkpoint before this batch: ZIP `1A8sBc19PiAzZvPoqtBCaemc2RMAaa4OR`, Git bundle `1re64yu9m75EhmYIFPSRmxUjtPpped57x` at e5e4528. This batch is being checkpointed next.
+
+Next exact source: 016–019 R04, Drive 1JpT6OJGIdgLDuSamwWujfFNRPPVcT9GN. 016–086 not integrated at this point. Required missing tests remain explicitly NOT_EXECUTED in the matrix. No push or PR, no independent acceptance.

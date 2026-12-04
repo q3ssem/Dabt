@@ -1,0 +1,8 @@
+{
+  "number": "012",
+  "historicalId": "pz_alight",
+  "sourceRelease": "OWNER_VISUAL_V13",
+  "engineSha256": "96985357110adf4bcd94baaae283c75d9b1ee1abd693093ecccd4927c1202b32",
+  "definitionSha256": "59b30ea4b33e85262f9bdd14d52e490c81a94ff53e2225fcc29d9c810a09fbaf",
+  "viewAdaptation": "Unchanged authored view and source rules, wrapped in central Host ownership"
+}

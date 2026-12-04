@@ -1,0 +1,8 @@
+{
+  "number": "015",
+  "historicalId": "pz_acur",
+  "sourceRelease": "OWNER_VISUAL_V13",
+  "engineSha256": "d112f0d9af06e9716a8a3f0b3bb6f5ce25cdb542e7a513be8b91ade673928c1b",
+  "definitionSha256": "3aad34a83a3e90653695c5fd0931a0fe2516be5c1b50053838a9b607cb15f74a",
+  "viewAdaptation": "Unchanged authored view and source rules, wrapped in central Host ownership"
+}

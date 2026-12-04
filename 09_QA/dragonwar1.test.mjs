@@ -1,7 +1,9 @@
 import fs from 'node:fs';
 import test from 'node:test';import assert from 'node:assert/strict';
 import {Scope}from'../02_CORE/scope.js';import {Registry}from'../02_CORE/registry.js';import {Host}from'../02_CORE/host.js';import {SaveStore}from'../02_CORE/save.js';import {Progress}from'../02_CORE/progress.js';
-import {calibration}from'../04_PUZZLES/dragonwar1/register.mjs';
+import {registerDragonWar}from'../04_PUZZLES/dragonwar1/register.mjs';
+const ledger=JSON.parse(fs.readFileSync(new URL('../04_PUZZLES/PUZZLE_REGISTRY.json',import.meta.url)));
+const calibration=ledger.puzzles.filter(p=>ledger.active.includes(p.id)).map(p=>({number:p.historicalNumber,id:p.id}));
 const storage=()=>{const m=new Map();return{getItem:k=>m.get(k)??null,setItem:(k,v)=>m.set(k,v)}};
 const witness={
 '001':[30,18,22,16,13].map(cell=>({type:'pick',cell})),
@@ -10,6 +12,7 @@ const witness={
 '004':[[1,-1],[2,-2],[4,-1],[6,1],[7,2],[9,2],[5,2],[0,1],[10,-4],[0,-1],[5,-2],[7,-3],[9,-3],[2,1],[5,2],[8,3],[0,3],[5,-2],[9,1],[10,3],[6,-1],[5,-1],[0,2]].map(([i,n])=>({type:'move',i,n})),
 '005':[1,5,2,4].flatMap((v,i)=>Array.from({length:v},()=>({type:'turn',i,delta:1}))).concat({type:'submit'})};
 Object.assign(witness,JSON.parse(fs.readFileSync(new URL('./dragonwar1-b02-witness.json',import.meta.url))));
+Object.assign(witness,JSON.parse(fs.readFileSync(new URL('./dragonwar1-b03-witness.json',import.meta.url))));
 for(const p of calibration)test(p.number+' driver contract, legal witness, restore and no forged state',async()=>{
  const {createDriver}=await import('../04_PUZZLES/dragonwar1/'+p.number+'/driver.mjs');const scope=new Scope(),controller=new AbortController();const d=createDriver({target:{},scope,signal:controller.signal,services:{},manifest:{id:p.id}});assert(!d.isSolved());const original=d.serialize();assert(d.validateState(original));assert(!d.validateState({...original,state:{won:true}}));assert(!d.restore({}));assert.deepEqual(d.serialize(),original);d.dispatch({type:'hint'});assert(!d.isSolved());d.dispatch({type:'reset'});
  d.dispatch(witness[p.number][0]);const part=d.serialize();assert(d.restore(part));assert.deepEqual(d.serialize(),part);d.dispatch({type:'reset'});for(const a of witness[p.number]){assert(!d.isSolved());const r=d.dispatch(a);assert(!r?.then)}assert(d.isSolved());const saved=d.serialize();assert(d.restore(saved));assert(d.isSolved());d.dispose();assert.equal(d.dispatch({type:'reset'}),false);scope.dispose();

@@ -2,7 +2,7 @@
   "schema": 1,
   "status": "PARTIAL_NOT_ACCEPTED",
   "httpApplication": "03_APPLICATION/index.html#puzzle/<historicalId>",
-  "node": "44/44 PASS",
+  "node": "49/49 PASS",
   "browser": "Chromium",
   "viewportCss": [
     430,
@@ -25,7 +25,12 @@
     7,
     8,
     9,
-    10
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
   ],
   "partialReload": [
     1,
@@ -37,7 +42,12 @@
     7,
     8,
     9,
-    10
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
   ],
   "nativePointerDrag": [
     2,
@@ -66,6 +76,14 @@
       "bytes": 76710858,
       "zipMembers": "CRC_PASS",
       "ledgerFingerprint": "ABSENT_FROM_V15; computed fingerprint, not reference match"
+    },
+    {
+      "range": "011–015",
+      "sha256": "64a6da5814f79694dc480574f58bb7b24e4bf625652fe4356aa090dfabb122f4",
+      "crc32": "d8df796e",
+      "bytes": 82540974,
+      "zipMembers": "CRC_PASS",
+      "ledgerFingerprint": "MATCH"
     }
   ],
   "nodeFaultRecovery": "Real 001 driver with failing progress storage; pending success restored and recorded once; campaign unchanged",

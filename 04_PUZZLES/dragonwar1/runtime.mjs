@@ -18,17 +18,17 @@ export function createLegacyDriver({target,scope,signal,services,manifest},{E,cr
   const audioFacade={play:tone,setMuted(){},dispose(){services.audio?.stop()}};win.D8Audio=audioFacade;
   view=createView({window:win,document:documentProxy,scope,initialState:copy(state),send,tone,D8Audio:audioFacade,assetBase:base.href});view.setState(copy(state),{type:'restore',hintCount:hints});
  },
- dispatch(action){if(dead||!action||typeof action!=='object')return false;let next,error;
+ dispatch(action){if(dead||!action||typeof action!=='object')return false;let next,error,feedback;
   if(action.type==='reset'){next=initial();hints=0}
   else if(action.type==='hint'){hints=Math.min(3,hints+1);next=E.transition?E.transition(state,action).state:E.step?E.step(state,action):E.reduce?E.reduce(state,action):state}
-  else if(number==='001'||number==='002'){const r=E.transition(state,action);next=r.state;error=r.error}
+  else if(number==='001'||number==='002'){const r=E.transition(state,action);next=r.state;error=r.error;feedback=r}
   else if(number==='003'&&action.type==='rotate')next=E.rotate(state,action.i);
   else if(number==='004'&&action.type==='move')next=E.move(state,action.i,action.n);
   else if(number==='004'&&action.type==='undo')next=E.undo(state);
-  else if(E.transition){const r=E.transition(state,action);next=r.state;error=r.error}
+  else if(E.transition){const r=E.transition(state,action);next=r.state;error=r.error;feedback=r}
   else if(E.step)next=E.step(state,action);
   else if(E.reduce)next=E.reduce(state,action);
-  if(!next){next=state;error='الحركة غير متاحة.'}if(!valid(next))throw Error('engine produced invalid state');state=copy(next);view?.setState(copy(state),{...action,hintCount:hints},error);tone(error?'error':solved(state)?'success':action.type==='hint'?'hint':'tap');return {state:copy(state),error};
+  if(!next){next=state;error='الحركة غير متاحة.'}if(!valid(next))throw Error('engine produced invalid state');state=copy(next);view?.setState(copy(state),{...action,hintCount:hints,engineMessage:feedback?.message,engineKind:feedback?.kind},error);tone(error?'error':solved(state)?'success':action.type==='hint'?'hint':'tap');return {state:copy(state),error};
  },
  snapshot(){return copy(state)},isSolved(){return solved(state)},serialize(){return {schema:1,state:copy(state),hints}},validateState:validate,
  restore(x){if(!validate(x))return false;state=copy(x.state);hints=x.hints;view?.setState(copy(state),{type:'restore',hintCount:hints});return true},

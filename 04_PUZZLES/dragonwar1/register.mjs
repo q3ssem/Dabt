@@ -1,13 +1,13 @@
-export const calibration=[
- {number:'001',id:'pz_tpath',title:'خريطة القرصان'},
- {number:'002',id:'pz_aheart',title:'قلب أَثْرَان'},
- {number:'003',id:'pz_laser',title:'الليزر والمرايا'},
- {number:'004',id:'pz_rush',title:'موقف السيارات'},
- {number:'005',id:'pz_pvalve',title:'صمامات الأعماق'},
- {number:'006',id:'pz_abridge',title:'جسور الضباب'},
- {number:'007',id:'pz_aport',title:'ميناء ما وراء المد'},
- {number:'008',id:'pz_aflow',title:'مفترقات التيار'},
- {number:'009',id:'pz_agiant',title:'عادات العمالقة'},
- {number:'010',id:'pz_aherd',title:'عبور القطيع'}
-];
-export function registerDragonWar(registry){for(const p of calibration)registry.register({id:p.id,version:'dragonwar1-v15-calibration-1'},()=>import('./'+p.number+'/driver.mjs'))}
+// Single source of puzzle identity and availability: PUZZLE_REGISTRY.json.
+export function registerDragonWar(registry,ledger){
+ if(ledger?.schemaVersion!==2||ledger.puzzles?.length!==86)throw Error('invalid DragonWar ledger');
+ const seen=new Set(),active=new Set(ledger.active);
+ for(const puzzle of ledger.puzzles){
+  if(!/^\d{3}$/.test(puzzle.historicalNumber)||!/^pz_[a-z0-9_]+$/.test(puzzle.id)||seen.has(puzzle.id))throw Error('invalid puzzle identity');
+  seen.add(puzzle.id);
+  if(!active.has(puzzle.id))continue;
+  if(puzzle.integrationStatus!=='ADAPTER_IMPLEMENTED')throw Error('unintegrated active puzzle');
+  registry.register({id:puzzle.id,version:puzzle.runtimeVersion},()=>import('./'+puzzle.historicalNumber+'/driver.mjs'));
+ }
+ if([...active].some(id=>!seen.has(id)))throw Error('unknown active puzzle');
+}

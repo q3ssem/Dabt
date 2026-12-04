@@ -1,0 +1,8 @@
+{
+  "number": "014",
+  "historicalId": "pz_acity",
+  "sourceRelease": "OWNER_VISUAL_V13",
+  "engineSha256": "0ea3560482fcac7a8a7cced7ab18568945f81e5075f9c37d35437a8247c788df",
+  "definitionSha256": "a14f0ea588a992c97ac117721fc1efd29ee93e731aae8c72f8fe7049aa6930f9",
+  "viewAdaptation": "Unchanged authored view and source rules, wrapped in central Host ownership"
+}
