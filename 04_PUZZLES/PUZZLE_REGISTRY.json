@@ -34,7 +34,8 @@
     "pz_door",
     "pz_flow",
     "pz_grid",
-    "pz_ice"
+    "pz_ice",
+    "pz_lights"
   ],
   "approval": "PENDING_INDEPENDENT_REVIEW",
   "puzzles": [
@@ -1139,14 +1140,25 @@
       "stationBindings": [],
       "catalogVisibility": "normal",
       "sourceGroup": "training",
-      "integrationStatus": "NOT_INTEGRATED",
-      "identityVerification": "PENDING_SOURCE_VERIFICATION",
+      "integrationStatus": "ADAPTER_IMPLEMENTED",
+      "identityVerification": "APPROVED_SOURCE_AND_CATALOG",
       "browserStatus": "NOT_EXECUTED",
-      "legacySaveKeys": [],
+      "legacySaveKeys": [
+        "mindlab6:experimental-rebuild:work:lights:R01"
+      ],
       "centralSaveKey": "mindlab6:pz_lights",
       "progressNamespace": "dragonwar1-library",
       "historicalMigration": "NOT_APPROVED_NOT_APPLIED",
-      "assets": []
+      "assets": [
+        "04_PUZZLES/dragonwar1/031/assets/keeper-atlas.png",
+        "04_PUZZLES/dragonwar1/031/assets/leader.png",
+        "04_PUZZLES/dragonwar1/031/assets/sprite-0-0.png",
+        "04_PUZZLES/dragonwar1/031/assets/sprite-0-1.png",
+        "04_PUZZLES/dragonwar1/031/assets/sprite-0-2.png",
+        "04_PUZZLES/dragonwar1/031/assets/tajawal-arabic-400-normal.woff2",
+        "04_PUZZLES/dragonwar1/031/assets/tajawal-arabic-700-normal.woff2"
+      ],
+      "sourcePackageSha256": "6787849f229da851db7c50a054ca66ff3a1ef776d90e8ddcc50282d62f01f8ba"
     },
     {
       "historicalNumber": "032",
