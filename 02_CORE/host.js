@@ -18,19 +18,20 @@ export class Host {
    if(typeof driver?.dispose==='function')scope.add(()=>driver.dispose());
    for(const key of ['mount','dispose','snapshot','dispatch','isSolved',...(this.#services.save?['serialize','restore','validateState']:[])])if(typeof driver?.[key]!=='function')throw new Error('missing '+key);
    this.#driver=driver;this.#manifest=entry.manifest;
-   if(this.#services.save){const saved=this.#services.save.read(id,entry.manifest.version,x=>driver.validateState(x));this.#status.restore=saved.status;if(saved.status==='ok')driver.restore(saved.state)}
-   await driver.mount();if(!active())return false;this.#ready=true;return true;
+   if(this.#services.save){const saved=this.#services.save.read(id,entry.manifest.version,x=>driver.validateState(x));this.#status.restore=saved.status;if(saved.status==='ok'){driver.restore(saved.state);this.#pendingWin=saved.pendingCompletion===true&&driver.isSolved()===true}}
+   await driver.mount();if(!active())return false;this.#ready=true;if(this.#pendingWin)this.checkpoint();return true;
   }catch(e){if(epoch!==this.#epoch)return false;try{this.close()}catch(cleanup){throw new AggregateError([e,cleanup],'mount and cleanup failed')}throw e;}
  }
  dispatch(action){
   if(!this.#ready)throw new Error('not mounted');const driver=this.#driver,epoch=this.#epoch,before=driver.isSolved()===true;
+  if(this.#pendingWin&&this.#services.progress){this.checkpoint();if(this.#pendingWin)throw new Error('pending completion; retry checkpoint before next action');}
   const result=driver.dispatch(action);if(result&&typeof result.then==='function')throw new Error('dispatch must be synchronous');
   if(epoch!==this.#epoch)return result;if(!before&&driver.isSolved()===true)this.#pendingWin=true;if(driver.isSolved()!==true)this.#pendingWin=false;
   this.checkpoint();return result;
  }
  checkpoint(){if(!this.#ready)throw new Error('not mounted');const d=this.#driver,m=this.#manifest,s=this.#services;
-  const ok=!s.save||s.save.write(m.id,m.version,d.serialize(),x=>d.validateState(x));this.#status.save=s.save?(ok?'ok':'failed'):'not-configured';this.#status.reward=false;
-  if(ok&&this.#pendingWin&&d.isSolved()===true&&s.progress){this.#status.reward=s.progress.record(m.id,d);if(this.#status.reward||s.progress.list().includes(m.id))this.#pendingWin=false}
+  const ok=!s.save||s.save.write(m.id,m.version,d.serialize(),x=>d.validateState(x),this.#pendingWin&&d.isSolved()===true);this.#status.save=s.save?(ok?'ok':'failed'):'not-configured';this.#status.reward=false;
+  if(ok&&this.#pendingWin&&d.isSolved()===true&&s.progress){this.#status.reward=s.progress.record(m.id,d);if(this.#status.reward||s.progress.list().includes(m.id)){this.#pendingWin=false;if(s.save&&!s.save.write(m.id,m.version,d.serialize(),x=>d.validateState(x),false))this.#status.save='completion-marker-retained';}}
   return this.status();
  }
  status(){return {...this.#status};}
