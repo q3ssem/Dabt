@@ -1,0 +1,9 @@
+{
+  "status": "ISOLATED_REVIEW_SNAPSHOT_NOT_RELEASE",
+  "puzzleSource": "481a70eb5437003aa9c62ffb477636c049a9fad6",
+  "brainSource": "4e77d7670e33d2239a154e161c026adb3db0511d",
+  "puzzles": 60,
+  "brainGames": 19,
+  "hiddenSecretsExcluded": true,
+  "productionApproval": false
+}

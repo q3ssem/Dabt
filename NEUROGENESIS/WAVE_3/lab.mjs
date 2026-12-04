@@ -1,0 +1,62 @@
+import {createRound} from './session.mjs';
+const $=s=>document.querySelector(s),root=$('#round'),game=$('#game'),level=$('#level'),mode=$('#mode'),feedback=$('#feedback');
+const titles={NG04:'قصر الذاكرة',NG08:'المدينة الدوارة',NG15:'السائق اليقظ',NG16:'الرادار',NG24:'عين التقدير'};
+const rooms=['المدخل','المجلس','المكتبة','الحديقة','المطبخ','الشرفة','الممر','المخزن','المرسم','النافورة','البرج','الفناء'];
+const objects=['مفتاح','كتاب','جرس','إبريق','ريشة','ساعة','خاتم','مصباح','صدفة','مزهرية','كأس','صندوق','مرآة','بوصلة','ورقة','حجر'];
+const arrows=['↑','→','↓','←'],headings=['الشمال','الشرق','الجنوب','الغرب'],turns={0:'تقدم للأمام',1:'انعطف يمينًا ثم تقدم',3:'انعطف يسارًا ثم تقدم'},shapes=['●','◆','▲'],textures=['═','≋','⋮'];
+const ar=n=>new Intl.NumberFormat('ar-SA',{useGrouping:false}).format(n);
+let round,seed=16,epoch=0,frame=0,timer=0,driverStart=null;
+const el=(tag,t='',cls='')=>{const e=document.createElement(tag);e.textContent=t;e.className=cls;return e};
+function add(tag,t,cls){const e=el(tag,t,cls);root.append(e);return e}
+function btn(p,t,f,key,cls='',disabled=false){const b=el('button',t,cls);b.type='button';b.dataset.action=key;b.disabled=disabled;b.onclick=f;p.append(b);return b}
+function stop(){epoch++;cancelAnimationFrame(frame);clearTimeout(timer);driverStart=null}
+function act(type,args={},renderNow=true){if(!round.dispatch({type,...args})){feedback.textContent='الحركة غير متاحة.';return false}feedback.textContent='';if(renderNow)render();return true}
+function board(cols,cls=''){const b=add('div','','board '+cls);b.style.setProperty('--columns',String(cols));return b}
+function selectMode(){const opts=['NG15','NG24'].includes(game.value)?[['practice','تدريب ذاتي'],['timed','عرض موقوت تجريبي']]:[['practice','تدريب']];mode.replaceChildren(...opts.map(([v,t])=>{const e=el('option',t);e.value=v;return e}));$('#mode-label').hidden=opts.length===1}
+function newRound(){stop();seed=(seed+1)>>>0;try{round=createRound(game.value,seed,Number(level.value),mode.value);feedback.textContent='';render();root.focus({preventScroll:true})}catch{round=null;root.replaceChildren(el('h2','تعذر توليد الجولة'));btn(root,'جرب جولة جديدة',newRound,'next','action')}}
+function result(v){const r=v.result;add('h3',v.id==='NG24'?'نتيجة التقدير':r.correct?'أحسنت':'انتهت الجولة','result'+(r.correct?'':' fail'));
+ if(v.id==='NG24'){add('p','تقديرك '+ar(r.estimate)+' · العدد الحقيقي '+ar(r.actual));add('p','الخطأ المطلق: '+ar(r.absoluteError)+' · الخطأ النسبي: '+ar(Math.round(r.relativeError*100))+'٪');if(r.observedMs!==null)add('p','تقدير زمن العرض بالمتصفح '+ar(Math.round(r.observedMs))+' ms','muted')}
+ else {add('p','النتيجة: '+ar(r.score)+' / '+ar(r.max));if(v.id==='NG15'){const m=r.metrics;add('p','المسار: '+ar(m.roadCorrect)+' / '+ar(m.roadTotal)+' · الإشارات الصحيحة '+ar(m.hits)+' · الفائتة '+ar(m.misses)+' · الإنذارات الخاطئة '+ar(m.falseAlarms));add('p','درجة تجريبية مرجحة بالأولوية، ليست قياسًا معياريًا.','muted')}if(v.id==='NG16')add('p','صحيحة '+ar(r.hits)+' · فائتة '+ar(r.misses)+' · زائدة '+ar(r.falseAlarms))}
+ btn(root,'جولة جديدة',newRound,'next','action')}
+function scheduleExposure(v){const ticket=epoch;let start=null;function tick(now){if(ticket!==epoch)return;if(start===null)start=now;const elapsed=now-start;if(elapsed>=v.nominalMs){act('exposureComplete',{elapsed});return}frame=requestAnimationFrame(tick)}frame=requestAnimationFrame(tick)}
+function scheduleDriver(){const ticket=epoch;driverStart=null;function tick(now){if(ticket!==epoch)return;const v=round.view();if(v.phase!=='play'||v.id!=='NG15')return;if(driverStart===null)driverStart=now;const elapsed=now-driverStart;if(elapsed>=v.stepMs){driverStart=null;act('tick',{elapsed});if(round.view().phase!=='play')return}frame=requestAnimationFrame(tick)}frame=requestAnimationFrame(tick)}
+function render(){const v=round.view();root.replaceChildren();root.dataset.phase=v.phase;root.dataset.game=v.id;add('h2',titles[v.id]);add('p','جولة '+ar(v.seed)+' · درجة '+ar(v.level),'muted');
+ if(v.phase==='done'){result(v);return}if(v.phase==='cancelled'){add('p','أُلغيت الجولة بسبب انقطاع العرض أو تجاوز هامش التوقيت. لا نتيجة محتسبة.');btn(root,'جولة جديدة',newRound,'next','action');return}
+ if(v.phase==='mask'){add('div','استعد للإجابة','mask');const ticket=epoch;timer=setTimeout(()=>{if(ticket===epoch)act('maskComplete')},850);return}
+ if(v.id==='NG04'){
+  if(v.phase==='study'){add('p','احفظ كل مقتنى في موقعه، ثم استرجع المقتنيات بترتيب مختلف.');const b=board(2,'palace-grid');for(const pair of v.pairs){const c=el('div','','room');c.append(el('strong',rooms[pair.location]),el('span',objects[pair.object]));b.append(c)}btn(root,'احجب المقتنيات',()=>act('begin'),'begin','action');return}
+  add('p',ar(v.index+1)+' / '+ar(v.total),'stat');add('h3','ما المقتنى الموجود في '+rooms[v.location]+'؟');const b=board(4,'answers');objects.forEach((x,i)=>btn(b,x,()=>act('choose',{choice:i}),'object-'+i,'choice'));return
+ }
+ if(v.id==='NG08'){
+  add('p',v.phase==='study'?'تعلم اتجاه البداية. في كل خطوة اختر الموقع التالي وفق الاتجاه النسبي.':'اتجاهك: '+headings[v.heading]+' · '+turns[v.command]);
+  add('p','خطوة '+ar(v.index+1)+' / '+ar(v.total)+' · بعد الخطأ تعود للمسار الصحيح دون مضاعفة العقوبة.','muted');
+  const b=board(v.n,'city');for(let i=0;i<v.n*v.n;i++){if(v.phase==='study')b.append(el('div',i===v.pos?arrows[v.heading]:'·','cell'+(i===v.pos?' current':'')));else{const c=btn(b,i===v.pos?arrows[v.heading]:'·',()=>{const old=v.pos;act('move',{choice:i});if(round.view().phase==='play')feedback.textContent=round.view().pos===i?'انتقال صحيح.':'صُحح موقعك للمحطة التالية.'},'cell-'+i,'cell'+(i===v.pos?' current':''));c.setAttribute('aria-label','خانة '+ar(i+1)+(i===v.pos?' موقعك الحالي':''))}}
+  if(v.phase==='study')btn(root,'ابدأ الملاحة',()=>act('begin'),'begin','action');return
+ }
+ if(v.id==='NG15'){
+  if(v.phase==='study'){add('p','اختر المسار المحدد، واضغط الإشارة عند ظهور النجمة فقط. الأولوية تتبدل بين المسار والإشارات. '+(v.mode==='timed'?'تتقدم الخطوات تلقائيًا.':'انتقل يدويًا بعد اختيارك.'));btn(root,'ابدأ',()=>{if(act('begin')&&v.mode==='timed')scheduleDriver()},'begin','action');return}
+  add('p',ar(v.index+1)+' / '+ar(v.total)+' · الأولوية: '+(v.priority==='road'?'المسار':'الإشارات'),'stat');
+  const b=add('div','','road');b.setAttribute('aria-label','مسارات القيادة');
+  const lanes=Array.from({length:3},(_,i)=>{const e=el('div','','lane'+(i===v.road?' target':''));e.append(el('span',i===v.road?'مسار ✓':'·','route'),el('span',i===v.lane?'▰':'','car'));b.append(e);return e});
+  function steer(i){if(round.view().lane===i)return;if(act('steer',{choice:i},false)){lanes.forEach((e,j)=>e.querySelector('.car').textContent=i===j?'▰':'');root.querySelectorAll('[data-action^="lane-"]').forEach((e,j)=>{e.classList.toggle('selected',i===j);e.setAttribute('aria-pressed',String(i===j))})}}
+  function pointer(e){const r=b.getBoundingClientRect(),i=Math.max(0,Math.min(2,Math.floor((e.clientX-r.left)*3/r.width)));steer(i)}
+  b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);pointer(e)};b.onpointermove=e=>{if(b.hasPointerCapture(e.pointerId))pointer(e)};b.onpointercancel=()=>{};
+  const controls=add('div','','road-choices');['يسار','وسط','يمين'].forEach((x,i)=>{const c=btn(controls,x,()=>steer(i),'lane-'+i,'choice'+(i===v.lane?' selected':''));c.setAttribute('aria-pressed',String(i===v.lane))});
+  add('div',v.signal===1?'★':v.signal===2?'◆':'—','stimulus');
+  btn(root,v.signaled?'تم تسجيل الإشارة':'إشارة!',()=>act('signal'),'signal','action',v.signaled);
+  if(v.mode==='practice')btn(root,'الخطوة التالية',()=>act('tick'),'tick');return
+ }
+ if(v.id==='NG16'){
+  add('p','اختر جميع القطع المطابقة للشكل والنسيج معًا.');add('div',shapes[v.shape]+' '+textures[v.texture],'target-example');const b=board(4,'radar-grid');
+  v.cells.forEach((x,i)=>{const c=btn(b,shapes[x.shape]+' '+textures[x.texture],()=>act('choose',{choice:i}),'cell-'+i,'cell'+(v.picks.includes(i)?' selected':''));c.setAttribute('aria-pressed',String(v.picks.includes(i)))});add('p','المحدد: '+ar(v.picks.length),'muted');btn(root,'تحقق',()=>act('submit'),'submit','action');return
+ }
+ if(v.id==='NG24'){
+  if(v.phase==='study'){add('p','قدّر عدد النقاط دون الحاجة إلى إجابة اختيارية. '+(v.mode==='timed'?'ستختفي تلقائيًا.':'أخفها عندما تكون جاهزًا.'));btn(root,'ابدأ العرض',()=>act('begin'),'begin','action');return}
+  if(v.phase==='exposure'){const b=add('div','','dots');for(let i=0;i<64;i++)b.append(el('span',v.positions.includes(i)?'●':'','dot'));if(v.mode==='timed')scheduleExposure(v);else btn(root,'إخفاء',()=>act('exposureComplete',{elapsed:0}),'hide','action');return}
+  add('p','كم نقطة تتوقع؟');const input=el('input','','estimate-input');input.type='text';input.inputMode='numeric';input.id='estimate';input.maxLength=2;input.setAttribute('aria-label','العدد المقدر');root.append(input);
+  btn(root,'أرسل التقدير',()=>{const value=input.value.trim().replace(/[٠-٩]/g,c=>String(c.charCodeAt(0)-1632)).replace(/[۰-۹]/g,c=>String(c.charCodeAt(0)-1776));if(!/^\d{1,2}$/.test(value)||!act('estimate',{choice:Number(value)}))feedback.textContent='أدخل عددًا صحيحًا من ١ إلى ٦٤.'},'submit','action');return
+ }
+}
+$('#start').onclick=newRound;game.onchange=()=>{selectMode();newRound()};level.onchange=newRound;mode.onchange=newRound;
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&round&&!['done','cancelled'].includes(round.view().phase)){stop();act('cancel')}});
+window.addEventListener('pagehide',stop);selectMode();newRound();
