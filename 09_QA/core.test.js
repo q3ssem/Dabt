@@ -44,3 +44,26 @@ test('G03 catalog preserves all identities and distinct station records',()=>{co
 test('G03 rejects broken bindings and duplicate catalog identities',()=>{const d=structuredClone(recoveredCatalog);d.campaign[0].stations[0].puzzleId='pz_missing';assert.throws(()=>validateCatalog(d));const e=structuredClone(recoveredCatalog);e.sections[0].puzzleIds.push(e.sections[0].puzzleIds[0]);assert.throws(()=>validateCatalog(e))});
 test('G03 route guards reject hidden and malformed links',()=>{const d=recoveredCatalog;assert.deepEqual(resolveRoute('#section/first_trace',d),{page:'home'});assert.deepEqual(resolveRoute('#chapter/side',d),{page:'chapter',id:'side'});assert.deepEqual(resolveRoute('#section/logic/extra',d),{page:'home'});assert.equal(routeHash(resolveRoute('#section/logic',d)),'#section/logic')});
 test('G03 Arabic search excludes hidden and undiscovered identities',()=>{const d=recoveredCatalog;assert(searchPublic(d,'ليزر').some(p=>p.id==='pz_laser'));assert.equal(searchPublic(d,'أجراس الحطام').length,0);assert.equal(searchPublic(d,'وادي الهياكل').length,0);assert.equal(searchPublic(d,'كوكبة المعبد').length,0)});
+
+import {validatePresentation,chapterPresentation,chapterParent,libraryProgress} from '../03_APPLICATION/presentation.js';
+const g03Presentation=JSON.parse(readFileSync(new URL('../03_APPLICATION/content/presentation.json',import.meta.url),'utf8'));
+test('G03 presentation covers each chapter without treating pending art as approved',()=>{
+ const p=validatePresentation(g03Presentation,recoveredCatalog);
+ assert.equal(p.chapters.length,4);
+ assert.equal(chapterPresentation(p,'side').asset,null);
+ assert.equal(chapterPresentation(null,'unknown').asset,null);
+ const a=structuredClone(p);a.chapters[0].asset='./assets/unapproved.png';assert.throws(()=>validatePresentation(a,recoveredCatalog));
+ const b=structuredClone(p);b.chapters[0].status='approved';b.chapters[0].asset='../secret.png';assert.throws(()=>validatePresentation(b,recoveredCatalog));
+ const c=structuredClone(p);c.chapters[0].status='approved';c.chapters[0].asset='./assets/chapters/seven-seas.webp';assert.equal(chapterPresentation(validatePresentation(c,recoveredCatalog),'seven_seas').asset,c.chapters[0].asset);
+ const d=structuredClone(p);d.chapters.pop();assert.throws(()=>validatePresentation(d,recoveredCatalog));
+});
+test('G03 back navigation distinguishes the side journey from campaign',()=>{
+ assert.equal(chapterParent(recoveredCatalog,'side'),'side');
+ assert.equal(chapterParent(recoveredCatalog,'palace'),'campaign');
+});
+test('G03 public achievement projection ignores hidden, foreign and duplicate ids',()=>{
+ const hidden=recoveredCatalog.puzzles.find(p=>p.visibility!=='normal').id;
+ const p=libraryProgress(recoveredCatalog,['pz_laser','pz_laser',hidden,'pz_unknown']);
+ assert.equal(p.total,78);assert.deepEqual(p.completed.map(x=>x.id),['pz_laser']);
+ assert.equal(libraryProgress(recoveredCatalog,null).completed.length,0);
+});

@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "policy": "Permanent source pointers; keep existing Drive folders in place until owner authorizes unification. Source presence is not acceptance, runtime integration or release approval.",
+  "repository": {
+    "url": "https://github.com/q3ssem/Dabt",
+    "centralBranch": "project-zero-v6",
+    "dragon1IntegrationBranch": "integration/dragon-war-i-v15",
+    "historicalCommit": "7327fdc6c6f36deaf63a2b20a7b6db9a315ad446"
+  },
+  "sources": [
+    {
+      "id": "dragon1",
+      "scope": 86,
+      "folder": "https://drive.google.com/drive/folders/1S7ZD9vK0y2ElzLuezKWtFJ6tbIhMAcKa",
+      "activeRegistry": "https://drive.google.com/file/d/1jaOKB-QhbCVapHwBxOc0fm2qhV4UuOYj/view",
+      "checkpoint015": "https://drive.google.com/file/d/165ZFN6gfbcv0-Gk95mgxqFOp1fn9daTq/view",
+      "gitBundle015": "https://drive.google.com/file/d/1W_keWtSEWYXjJfk0sX7bUpvZ7J4788Xu/view",
+      "checksums015": "https://drive.google.com/file/d/15Ufy9SYTZPQKiNo_3Q6w7i-0meJZZ_Ab/view",
+      "note": "015 checkpoint is historical recovery point, not latest integration status; inspect branch and workshop before resuming."
+    },
+    {
+      "id": "dragon2",
+      "scope": 21,
+      "folder": "https://drive.google.com/drive/folders/1O9scQ27tTuNPDxdM1d75fIrJ6caP1Tso",
+      "candidateR03": "https://drive.google.com/file/d/113szdp9GPahRQzKvj5hdi8y4677Y53xo/view",
+      "qa": "https://drive.google.com/file/d/1DqLDA95CKciATRwYkk1YMLAE9mBwVMKu/view"
+    },
+    {
+      "id": "dragon3",
+      "scope": 24,
+      "folder": "https://drive.google.com/drive/folders/1e5lbDYj8WKX2J0aQEAInDg7qNbEBlYZa",
+      "genesis": "https://drive.google.com/drive/folders/1CNrSGPs_0LaJUSSZoUL_A_QHEC5pda0L",
+      "briefs": "https://drive.google.com/drive/folders/1M6Jk1eNHv9pbYwIduK5ZsE-N252i5IQl",
+      "charactersAndMap": "https://drive.google.com/file/d/1Q4PAqs3FkvWbRA5dKYtqhUxDuP9PqhJE/view"
+    }
+  ],
+  "shared": {
+    "omega": "https://drive.google.com/drive/folders/1Sy2rXBYqo6kWNMHzF9K7AyR4AgJJhrXq",
+    "constitution": "https://docs.google.com/document/d/1CnMaK94an7_HWlxOB1RAmcpZp1fvbzbi/edit",
+    "designCards": "https://drive.google.com/file/d/1kIIkXAGeMMmTxxPvFmMZmYN4oWG59cTU/view"
+  },
+  "verification": "Pointers recovered from existing handovers; no blanket verification of latest workshop output in this commit."
+}

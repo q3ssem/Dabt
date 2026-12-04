@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "note": "Provisional UI tones only. No final chapter artwork or new story canon approved. Approved local cover assets may be added after owner review.",
+  "chapters": [
+    {
+      "id": "seven_seas",
+      "tone": "sea",
+      "status": "pending",
+      "asset": null
+    },
+    {
+      "id": "palace",
+      "tone": "stone",
+      "status": "pending",
+      "asset": null
+    },
+    {
+      "id": "atheran",
+      "tone": "earth",
+      "status": "pending",
+      "asset": null
+    },
+    {
+      "id": "side",
+      "tone": "ink",
+      "status": "pending",
+      "asset": null
+    }
+  ]
+}

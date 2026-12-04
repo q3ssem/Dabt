@@ -3,7 +3,7 @@
   "phase": "G03 — content-independent navigation and catalog validation",
   "puzzlesImported": 0,
   "coreImplemented": "session host, scoped resources, registry, audio, persistence, recoverable pending completion",
-  "application": "RTL shell, public catalog search, browser routes, six library sections, chapter grids, journal placeholder",
+  "application": "RTL shell, light presentation, chapter cover slots with pending art fallback, public catalog search and result count, library achievement projection, journal empty shelves, distinct side-journey return",
   "catalog": "planning plus standalone digest verification",
   "testsExecuted": true,
   "testEvidence": {
@@ -44,7 +44,7 @@
   "physicalDevice": "NOT_EXECUTED",
   "memoryMeasurement": "NOT_EXECUTED",
   "release": "not-published",
-  "next": "G03: visual shell, data-driven chapter covers, accessibility and independent station progression contract; define host touch/action integration and adapter contract before importing Seven Seas candidates. Keep candidate R03 unchanged; independent HTTP and actual iPhone QA pending. Side journey story redesign can proceed independently; do not freeze story or characters without owner approval.",
+  "next": "Review CI for G03 shell increment 01; attach owner-approved shared cover assets only; reconcile application changes with Dragon I integration branch; define verified station progress and touch adapter after integration review.",
   "g03": {
     "puzzleIdentities": 86,
     "historicalVisible": 72,
@@ -148,7 +148,7 @@
     ],
     "puzzlesImported": 0,
     "scopeNote": "86 library identities plus 21 distinct Seven Seas and 24 side stations; workshop coverage and engine reuse must be verified; no import",
-    "next": "G03: visual shell, data-driven chapter covers, accessibility and independent station progression contract; define host touch/action integration and adapter contract before importing Seven Seas candidates. Keep candidate R03 unchanged; independent HTTP and actual iPhone QA pending. Side journey story redesign can proceed independently; do not freeze story or characters without owner approval.",
+    "next": "Review CI for G03 shell increment 01; attach owner-approved shared cover assets only; reconcile application changes with Dragon I integration branch; define verified station progress and touch adapter after integration review.",
     "latestAudit": {
       "candidate": "SEVEN_SEAS_REVIEW_CANDIDATE_R03.zip",
       "report": "09_QA/SEVEN_SEAS_R03_INDEPENDENT_AUDIT.json",
@@ -168,6 +168,15 @@
       "stations": 24,
       "proposedBatches": 8,
       "status": "story-redesign-brief-only; production not verified"
+    },
+    "presentation": {
+      "revision": "G03 shell increment 01",
+      "status": "IMPLEMENTED_PENDING_CI",
+      "coverArt": "PENDING_OWNER_APPROVED_ASSETS",
+      "stationProgress": "BOUNDARY_DRAFT_ONLY",
+      "sourceRegistry": "01_HANDOFF/SOURCE_REGISTRY.json",
+      "coreContracts": "unchanged",
+      "newTests": "3 node cases and expanded browser navigation checks; not yet executed for this commit"
     }
   },
   "handoverVerification": {
