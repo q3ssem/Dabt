@@ -67,3 +67,6 @@ test('G03 public achievement projection ignores hidden, foreign and duplicate id
  assert.equal(p.total,78);assert.deepEqual(p.completed.map(x=>x.id),['pz_laser']);
  assert.equal(libraryProgress(recoveredCatalog,null).completed.length,0);
 });
+
+// Isolated G03 journey projection cases; production bindings remain empty.
+import './journey-progress.test.js';

@@ -44,7 +44,7 @@
   "physicalDevice": "NOT_EXECUTED",
   "memoryMeasurement": "NOT_EXECUTED",
   "release": "not-published",
-  "next": "Review CI for G03 shell increment 01; attach owner-approved shared cover assets only; reconcile application changes with Dragon I integration branch; define verified station progress and touch adapter after integration review.",
+  "next": "Check G03 increment 02 CI; reconcile Work branch host/progress and UI before wiring station receipts. Await owner-approved cover assets. Keep zero approved station bindings until verified.",
   "g03": {
     "puzzleIdentities": 86,
     "historicalVisible": 72,
@@ -148,7 +148,7 @@
     ],
     "puzzlesImported": 0,
     "scopeNote": "86 library identities plus 21 distinct Seven Seas and 24 side stations; workshop coverage and engine reuse must be verified; no import",
-    "next": "Review CI for G03 shell increment 01; attach owner-approved shared cover assets only; reconcile application changes with Dragon I integration branch; define verified station progress and touch adapter after integration review.",
+    "next": "Check G03 increment 02 CI; reconcile Work branch host/progress and UI before wiring station receipts. Await owner-approved cover assets. Keep zero approved station bindings until verified.",
     "latestAudit": {
       "candidate": "SEVEN_SEAS_REVIEW_CANDIDATE_R03.zip",
       "report": "09_QA/SEVEN_SEAS_R03_INDEPENDENT_AUDIT.json",
@@ -171,12 +171,38 @@
     },
     "presentation": {
       "revision": "G03 shell increment 01",
-      "status": "IMPLEMENTED_PENDING_CI",
+      "status": "CI_PASS",
       "coverArt": "PENDING_OWNER_APPROVED_ASSETS",
-      "stationProgress": "BOUNDARY_DRAFT_ONLY",
+      "stationProgress": "READ_PROJECTION_IMPLEMENTED_NOT_WIRED",
       "sourceRegistry": "01_HANDOFF/SOURCE_REGISTRY.json",
       "coreContracts": "unchanged",
-      "newTests": "3 node cases and expanded browser navigation checks; not yet executed for this commit"
+      "newTests": "3 node cases and expanded browser navigation checks; not yet executed for this commit",
+      "verifiedRun": {
+        "commit": "d1e54f30cb37acac697b429df994ec49a46096cf",
+        "run": 47404093469,
+        "tests": 34,
+        "passed": 34,
+        "failed": 0,
+        "skipped": 0,
+        "chromium": "PASS",
+        "webkit": "PASS"
+      }
+    },
+    "journeyProjection": {
+      "revision": "G03 increment 02",
+      "module": "03_APPLICATION/journey-progress.js",
+      "contract": "03_APPLICATION/content/journey-contract.json",
+      "approvedBindings": 0,
+      "testsAdded": 9,
+      "status": "IMPLEMENTED_PENDING_CI",
+      "limitations": "No receipt issuance, storage, unlock, reward or production wiring. Synthetic bindings only. Actual proof authenticity must be enforced by host/service."
+    },
+    "integrationBoundary": {
+      "branch": "integration/dragon-war-i-v15",
+      "reportedIntegrated": "001–034",
+      "source": "01_HANDOFF/DRAGONWAR1_INTEGRATION_HANDOFF.md on integration branch",
+      "comparison": "11 ahead, 1 behind at inspection; host/progress/app conflicts require review; no merge",
+      "verification": "Read workshop handoff, not independent replay"
     }
   },
   "handoverVerification": {
