@@ -3722,5 +3722,383 @@
     "bytes": 2092346,
     "sha256": "6a6fe98235e0755795f40edf0e483b62bd5e5c0218c78c32f58630883772605f",
     "crc32": "37c4b8d8"
+  },
+  {
+    "puzzle": "056",
+    "path": "04_PUZZLES/dragonwar1/056/assets/rawaa_full.png",
+    "bytes": 2037075,
+    "sha256": "6f22ed396a39b72ee10141e5dacf8703ece8a7747573cb21e65c625c5bb63967",
+    "crc32": "63c5619b"
+  },
+  {
+    "puzzle": "056",
+    "path": "04_PUZZLES/dragonwar1/056/assets/tajawal-arabic-400-normal.woff2",
+    "bytes": 8932,
+    "sha256": "6c9081fd00db08800850fa7d214593aa94992be5159e97557aa60197252cb95a",
+    "crc32": "5a0a306e"
+  },
+  {
+    "puzzle": "056",
+    "path": "04_PUZZLES/dragonwar1/056/assets/tajawal-arabic-700-normal.woff2",
+    "bytes": 9024,
+    "sha256": "fa5e72326681abee3a4952be582e1c2c2abb27932ef262610c078ce89541f919",
+    "crc32": "c9ee18a8"
+  },
+  {
+    "puzzle": "056",
+    "path": "04_PUZZLES/dragonwar1/056/assets/wax_copper.png",
+    "bytes": 114678,
+    "sha256": "7811849073cc23ad484b54ff581416b665deba8bf747c25eb7f2cab40fca0384",
+    "crc32": "d50736a0"
+  },
+  {
+    "puzzle": "056",
+    "path": "04_PUZZLES/dragonwar1/056/assets/wax_seal.png",
+    "bytes": 117024,
+    "sha256": "7cc161f0455d523079df39c12f781c236ad88cc82a29915bf06d4a0e5ce6e48e",
+    "crc32": "2d1c3292"
+  },
+  {
+    "puzzle": "057",
+    "path": "04_PUZZLES/dragonwar1/057/assets/circle.webp",
+    "bytes": 9376,
+    "sha256": "08211b4e5d06615105c54fed59ff5fa7b44b0ffbf231c0c6f03378ee79619fa8",
+    "crc32": "428694de"
+  },
+  {
+    "puzzle": "057",
+    "path": "04_PUZZLES/dragonwar1/057/assets/diamond.webp",
+    "bytes": 6774,
+    "sha256": "9c4228b6845f5d660edb7dfe654054b03b7f510c147613359365d8278c000ed6",
+    "crc32": "69d7c8f2"
+  },
+  {
+    "puzzle": "057",
+    "path": "04_PUZZLES/dragonwar1/057/assets/hexagon.webp",
+    "bytes": 8208,
+    "sha256": "5dec2963077a3467ffb174b740e8e82b560eb53ec9782a4aec2f4d5fb707ef01",
+    "crc32": "2788f18c"
+  },
+  {
+    "puzzle": "057",
+    "path": "04_PUZZLES/dragonwar1/057/assets/nuha_full.png",
+    "bytes": 1996517,
+    "sha256": "b4280d3c57021f0209781d39c07fefa884e7ab206581a0cdde07c7f8ef172a15",
+    "crc32": "373d6043"
+  },
+  {
+    "puzzle": "057",
+    "path": "04_PUZZLES/dragonwar1/057/assets/square.webp",
+    "bytes": 10276,
+    "sha256": "b47353edb434682f559ea209e882bdb68eb609f4fc0b48a6db6a9940508a7ae3",
+    "crc32": "d0addb7a"
+  },
+  {
+    "puzzle": "057",
+    "path": "04_PUZZLES/dragonwar1/057/assets/star.webp",
+    "bytes": 7966,
+    "sha256": "3f4dd295923874965876232ff722f11b238838a73788fb8fbc5624135808a83e",
+    "crc32": "a6d047c5"
+  },
+  {
+    "puzzle": "057",
+    "path": "04_PUZZLES/dragonwar1/057/assets/tajawal-arabic-400-normal.woff2",
+    "bytes": 8932,
+    "sha256": "6c9081fd00db08800850fa7d214593aa94992be5159e97557aa60197252cb95a",
+    "crc32": "5a0a306e"
+  },
+  {
+    "puzzle": "057",
+    "path": "04_PUZZLES/dragonwar1/057/assets/tajawal-arabic-700-normal.woff2",
+    "bytes": 9024,
+    "sha256": "fa5e72326681abee3a4952be582e1c2c2abb27932ef262610c078ce89541f919",
+    "crc32": "c9ee18a8"
+  },
+  {
+    "puzzle": "057",
+    "path": "04_PUZZLES/dragonwar1/057/assets/triangle.webp",
+    "bytes": 6852,
+    "sha256": "8da98c479f07acec0c4400634eac6d1bb8b36f98db0f2dd329fef021ceba132b",
+    "crc32": "c8ef5e2e"
+  },
+  {
+    "puzzle": "058",
+    "path": "04_PUZZLES/dragonwar1/058/assets/ceramic_0_0.webp",
+    "bytes": 15898,
+    "sha256": "e59c3ad08a2523639883e3d21ed7cbda084ff349a8259354aea4d4ec1ab396d4",
+    "crc32": "d29e2384"
+  },
+  {
+    "puzzle": "058",
+    "path": "04_PUZZLES/dragonwar1/058/assets/ceramic_0_1.webp",
+    "bytes": 15300,
+    "sha256": "f3c9fc7e4505d651eee4bd4cd286efac928fa7b98c0365400c007d088c9297b9",
+    "crc32": "70e9f5dc"
+  },
+  {
+    "puzzle": "058",
+    "path": "04_PUZZLES/dragonwar1/058/assets/ceramic_0_2.webp",
+    "bytes": 14734,
+    "sha256": "a2f4395d2ff01b5d48a09ddc75bdd6e38be2cd9705c9ea01b06cb508f32472a4",
+    "crc32": "b1ec5970"
+  },
+  {
+    "puzzle": "058",
+    "path": "04_PUZZLES/dragonwar1/058/assets/ceramic_1_0.webp",
+    "bytes": 16672,
+    "sha256": "6e69951be9a7a1621221dc5283ecc20c219244d8a574a3a058903a84bf299db1",
+    "crc32": "7669ea51"
+  },
+  {
+    "puzzle": "058",
+    "path": "04_PUZZLES/dragonwar1/058/assets/ceramic_1_1.webp",
+    "bytes": 15726,
+    "sha256": "f5da40bccbdf0e43e7b5cdfe25abbdfe84a2406212e36c1d501f9fb58c79eac5",
+    "crc32": "b2e39dcb"
+  },
+  {
+    "puzzle": "058",
+    "path": "04_PUZZLES/dragonwar1/058/assets/ceramic_1_2.webp",
+    "bytes": 16134,
+    "sha256": "adab0dbf9be0c6b1be30e5a91c1df8949160a1a2d0892863d484a61ddf6c4eb7",
+    "crc32": "31c42550"
+  },
+  {
+    "puzzle": "058",
+    "path": "04_PUZZLES/dragonwar1/058/assets/ceramic_2_0.webp",
+    "bytes": 15158,
+    "sha256": "66b226705c8da3c1116f1a2ed01b306ee807d77a7bb8c0aa093bb804059703cc",
+    "crc32": "27791cae"
+  },
+  {
+    "puzzle": "058",
+    "path": "04_PUZZLES/dragonwar1/058/assets/ceramic_2_1.webp",
+    "bytes": 15352,
+    "sha256": "1f71b10d546f2f1ca6b995e6aca642b4674515b007f48d9e205deaf10fee2640",
+    "crc32": "de49451f"
+  },
+  {
+    "puzzle": "058",
+    "path": "04_PUZZLES/dragonwar1/058/assets/ceramic_2_2.webp",
+    "bytes": 15530,
+    "sha256": "75d9f26854f8fd868461d337d5f1f2fe1d751a99c910b494e046dae7525b5d28",
+    "crc32": "b62e3dbf"
+  },
+  {
+    "puzzle": "058",
+    "path": "04_PUZZLES/dragonwar1/058/assets/ceramic_3_0.webp",
+    "bytes": 17092,
+    "sha256": "b486a5140b11291d903a9c1ac21113068bf878d64eb4f09f7dc152e18bcbe1b8",
+    "crc32": "0cd764aa"
+  },
+  {
+    "puzzle": "058",
+    "path": "04_PUZZLES/dragonwar1/058/assets/ceramic_3_1.webp",
+    "bytes": 15676,
+    "sha256": "c1b2309492bab23484a8172fc86047cb3db9c4aa97a4c7ae461eaa46a6f30f6b",
+    "crc32": "c3dcc7a5"
+  },
+  {
+    "puzzle": "058",
+    "path": "04_PUZZLES/dragonwar1/058/assets/ceramic_3_2.webp",
+    "bytes": 16044,
+    "sha256": "308e8537d2fb61031b13800c70b0d34e500f0646cbb989597bfa26c156915a04",
+    "crc32": "edc4ab2a"
+  },
+  {
+    "puzzle": "058",
+    "path": "04_PUZZLES/dragonwar1/058/assets/ceramic_4_0.webp",
+    "bytes": 17360,
+    "sha256": "a9bb8fbb81d299fbb6f6b7291726148d0f55483ed34cef8d056aa612df21c46f",
+    "crc32": "26555734"
+  },
+  {
+    "puzzle": "058",
+    "path": "04_PUZZLES/dragonwar1/058/assets/ceramic_4_1.webp",
+    "bytes": 16640,
+    "sha256": "e3fe0028d9e9a55a1922ff47c310b63de0c788e43cf9317ce05245b0f2f0ef46",
+    "crc32": "4e9473ff"
+  },
+  {
+    "puzzle": "058",
+    "path": "04_PUZZLES/dragonwar1/058/assets/ceramic_4_2.webp",
+    "bytes": 17072,
+    "sha256": "c232df84f3b4bdbadb0d6d8f64b2202246f6469b62ccbb4c29ad63a96573ba66",
+    "crc32": "3fe87bdf"
+  },
+  {
+    "puzzle": "058",
+    "path": "04_PUZZLES/dragonwar1/058/assets/ceramic_5_0.webp",
+    "bytes": 17142,
+    "sha256": "a812ddce4669e61a72c9f1b92e73d0f0c00e2bd275305e1c998e45f428518b24",
+    "crc32": "fb617be0"
+  },
+  {
+    "puzzle": "058",
+    "path": "04_PUZZLES/dragonwar1/058/assets/ceramic_5_1.webp",
+    "bytes": 16328,
+    "sha256": "4594a12eac881b05e54fc0a159eb08eb50cb30260afaba3ffc584e07b9c38866",
+    "crc32": "7e7669ec"
+  },
+  {
+    "puzzle": "058",
+    "path": "04_PUZZLES/dragonwar1/058/assets/ceramic_5_2.webp",
+    "bytes": 16922,
+    "sha256": "6ec4f9aa09834ddeefe222269e3e1405490892ea1aa4e93e4f99dede79f7dd7f",
+    "crc32": "b9ac9f9b"
+  },
+  {
+    "puzzle": "058",
+    "path": "04_PUZZLES/dragonwar1/058/assets/ceramic_6_0.webp",
+    "bytes": 16846,
+    "sha256": "3f53fb70a2f2c5bcdee8801768bff1c7dca27d837a99bba16e87c59155ee69be",
+    "crc32": "dcd64ee0"
+  },
+  {
+    "puzzle": "058",
+    "path": "04_PUZZLES/dragonwar1/058/assets/ceramic_6_1.webp",
+    "bytes": 16244,
+    "sha256": "173ff0d04456031edf668bdced6fafc99a23cd9053331255c006a69d77ebe39d",
+    "crc32": "61352ff2"
+  },
+  {
+    "puzzle": "058",
+    "path": "04_PUZZLES/dragonwar1/058/assets/ceramic_6_2.webp",
+    "bytes": 16930,
+    "sha256": "54ab50f76f4bb39ca9c14e19cc8072ab1a0b95ca507c119613c86453dd787150",
+    "crc32": "fcc73feb"
+  },
+  {
+    "puzzle": "058",
+    "path": "04_PUZZLES/dragonwar1/058/assets/ceramic_7_0.webp",
+    "bytes": 16754,
+    "sha256": "0af274eed8081b485b57f941c44a011c2207c1de1fc34207848bdb0346018de5",
+    "crc32": "a2796327"
+  },
+  {
+    "puzzle": "058",
+    "path": "04_PUZZLES/dragonwar1/058/assets/ceramic_7_1.webp",
+    "bytes": 16356,
+    "sha256": "8033568cabff6e154e6f24456598928c2ac444c43eab21e75e99696470afba5c",
+    "crc32": "3336260a"
+  },
+  {
+    "puzzle": "058",
+    "path": "04_PUZZLES/dragonwar1/058/assets/ceramic_7_2.webp",
+    "bytes": 16880,
+    "sha256": "1825bc16b294ec8ce61c7af5f9b2aae12a5ec3460d963fa262672ddc6ec425bb",
+    "crc32": "1b83152e"
+  },
+  {
+    "puzzle": "058",
+    "path": "04_PUZZLES/dragonwar1/058/assets/tajawal-arabic-400-normal.woff2",
+    "bytes": 8932,
+    "sha256": "6c9081fd00db08800850fa7d214593aa94992be5159e97557aa60197252cb95a",
+    "crc32": "5a0a306e"
+  },
+  {
+    "puzzle": "058",
+    "path": "04_PUZZLES/dragonwar1/058/assets/tajawal-arabic-700-normal.woff2",
+    "bytes": 9024,
+    "sha256": "fa5e72326681abee3a4952be582e1c2c2abb27932ef262610c078ce89541f919",
+    "crc32": "c9ee18a8"
+  },
+  {
+    "puzzle": "058",
+    "path": "04_PUZZLES/dragonwar1/058/assets/ward_full.png",
+    "bytes": 2092346,
+    "sha256": "6a6fe98235e0755795f40edf0e483b62bd5e5c0218c78c32f58630883772605f",
+    "crc32": "37c4b8d8"
+  },
+  {
+    "puzzle": "059",
+    "path": "04_PUZZLES/dragonwar1/059/assets/dug_sand_pit.png",
+    "bytes": 64762,
+    "sha256": "40ef5e350bc01f001a6bd04e1ca128fad8539d1a6e0f0877e41c8660a77f8b9f",
+    "crc32": "b7d77d15"
+  },
+  {
+    "puzzle": "059",
+    "path": "04_PUZZLES/dragonwar1/059/assets/rawaa_full.png",
+    "bytes": 38504,
+    "sha256": "fcd772e6f62d558dd5f62dd8035d5e7d297c138d61e496a9210e93e8d0e4ff1c",
+    "crc32": "756629c4"
+  },
+  {
+    "puzzle": "059",
+    "path": "04_PUZZLES/dragonwar1/059/assets/shovel_brass.png",
+    "bytes": 18634,
+    "sha256": "c98eee236993bfee5466962de80c74d546435ee4169880822e162f77e5fb47eb",
+    "crc32": "58b1dd6b"
+  },
+  {
+    "puzzle": "059",
+    "path": "04_PUZZLES/dragonwar1/059/assets/tajawal-arabic-400-normal.woff2",
+    "bytes": 8932,
+    "sha256": "6c9081fd00db08800850fa7d214593aa94992be5159e97557aa60197252cb95a",
+    "crc32": "5a0a306e"
+  },
+  {
+    "puzzle": "059",
+    "path": "04_PUZZLES/dragonwar1/059/assets/tajawal-arabic-700-normal.woff2",
+    "bytes": 9024,
+    "sha256": "fa5e72326681abee3a4952be582e1c2c2abb27932ef262610c078ce89541f919",
+    "crc32": "c9ee18a8"
+  },
+  {
+    "puzzle": "059",
+    "path": "04_PUZZLES/dragonwar1/059/assets/tdig_success_treasure.png",
+    "bytes": 441293,
+    "sha256": "80a39204a9a84a94d265b6be1aae0779f1a53808ae307979087923c10f017d34",
+    "crc32": "580ca6d4"
+  },
+  {
+    "puzzle": "059",
+    "path": "04_PUZZLES/dragonwar1/059/assets/treasure_island_watercolor.jpg",
+    "bytes": 266800,
+    "sha256": "7f54dd87a1778757e134b4d25274e3af8093104ae792672e2fd949253888748c",
+    "crc32": "bba601d5"
+  },
+  {
+    "puzzle": "060",
+    "path": "04_PUZZLES/dragonwar1/060/assets/camp-ground-astra2.png",
+    "bytes": 1924733,
+    "sha256": "e7a365aecb0bb7d92b98e90eb69888c5da9d2904b9f7fe46809792c2452b910a",
+    "crc32": "79a4c50a"
+  },
+  {
+    "puzzle": "060",
+    "path": "04_PUZZLES/dragonwar1/060/assets/tajawal-arabic-400-normal.woff2",
+    "bytes": 8932,
+    "sha256": "6c9081fd00db08800850fa7d214593aa94992be5159e97557aa60197252cb95a",
+    "crc32": "5a0a306e"
+  },
+  {
+    "puzzle": "060",
+    "path": "04_PUZZLES/dragonwar1/060/assets/tajawal-arabic-700-normal.woff2",
+    "bytes": 9024,
+    "sha256": "fa5e72326681abee3a4952be582e1c2c2abb27932ef262610c078ce89541f919",
+    "crc32": "c9ee18a8"
+  },
+  {
+    "puzzle": "060",
+    "path": "04_PUZZLES/dragonwar1/060/assets/tent.webp",
+    "bytes": 6408,
+    "sha256": "23f2c23f81cd4f14e1c909690256833e3b2fe53e0b328b1a3e86df413659af78",
+    "crc32": "2066645f"
+  },
+  {
+    "puzzle": "060",
+    "path": "04_PUZZLES/dragonwar1/060/assets/tree.webp",
+    "bytes": 9994,
+    "sha256": "f69d430a44e3276389da26278514f7b08d523350396dccb2d0cd86f2eb49a943",
+    "crc32": "9f882042"
+  },
+  {
+    "puzzle": "060",
+    "path": "04_PUZZLES/dragonwar1/060/assets/ward_display.webp",
+    "bytes": 24816,
+    "sha256": "cc7571cf2d56b3da6fad5cb9634a2eeb612d454811478e832c59742cb6fca7c6",
+    "crc32": "c49dd5f0"
   }
 ]

@@ -1,0 +1,12 @@
+{
+  "number": "057",
+  "historicalId": "pz_sudo",
+  "sourceRelease": "ASTRA_II_B07",
+  "sourceDriveId": "1SusK2kerog6OywAWNXhpHuAdaXq5HrUl",
+  "packageSha256": "43872b8f4e10f2025e5c44ef97058be9d182040514cf55160944762c4664156a",
+  "engineSha256": "1ad4824e19ee41b14e3b5e3b55d47f589c989ccea1eb4fe5183cbdb662917669",
+  "definitionSha256": "fc3577b3c34c51700ec46c53f35927f0fc662810a6db3652658256e1deafbd37",
+  "legacySaveKeys": [
+    "mindlab6:experimental-rebuild:work:pz_sudo:R01"
+  ]
+}

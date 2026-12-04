@@ -27,7 +27,7 @@ export function replayModel({ create, act, hint }, definition) {
       if (raw.actions.length >= 10000) return { state: raw, error: 'بلغت المحاولة أقصى عدد من الحركات.' };
       const result = act(load(raw), action);
       if (!result.accepted) return { state: raw, error: result.message || 'هذه الحركة غير متاحة.' };
-      return { state: { ...raw, actions: [...raw.actions, action] } };
+      return { state: { ...raw, actions: [...raw.actions, action] }, error: result.error, message: result.message };
     }
   };
 }

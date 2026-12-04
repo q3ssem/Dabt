@@ -1,0 +1,12 @@
+{
+  "number": "059",
+  "historicalId": "pz_tdig",
+  "sourceRelease": "ASTRA_II_B07",
+  "sourceDriveId": "1SusK2kerog6OywAWNXhpHuAdaXq5HrUl",
+  "packageSha256": "43872b8f4e10f2025e5c44ef97058be9d182040514cf55160944762c4664156a",
+  "engineSha256": "aef104a645a86134c781d1e5fad7d775453bd74687b6a2aa1cde3a2ae5f9fbe7",
+  "definitionSha256": "1c6b82ca4cc9b984c71f9ebe13a8305e1faf0cdc8b66fe4120b66ee343e9979f",
+  "legacySaveKeys": [
+    "mindlab6:experimental-rebuild:work:pz_tdig:R01"
+  ]
+}
