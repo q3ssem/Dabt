@@ -1,11 +1,11 @@
 {
   "project": "MindLab 6 Project Zero",
-  "phase": "G02-G04 initial implementation",
+  "phase": "G02-G04 hardening; G05 preparation",
   "puzzlesImported": 0,
-  "coreImplemented": "partial",
+  "coreImplemented": "partial; scope host progress save hardened",
   "application": "shell",
-  "catalog": "planning only",
+  "catalog": "planning plus standalone digest verification",
   "testsExecuted": false,
   "release": "not-published",
-  "next": "run tests; harden lifecycle; wire services and catalog; G05"
+  "next": "execute regression tests; isolate mount DOM/services; wire UI; dependency and approval checks; G05"
 }
