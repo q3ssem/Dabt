@@ -16,7 +16,7 @@ jobs:
           node-version: '22'
       - run: npm test
       - name: Neurogenesis research models and sessions
-        run: node --test 07_LAB/NEUROGENESIS/R02/models.test.mjs 07_LAB/NEUROGENESIS/R03/session.test.mjs 07_LAB/NEUROGENESIS/R04/session.test.mjs 07_LAB/NEUROGENESIS/WAVE_2/models.test.mjs 07_LAB/NEUROGENESIS/WAVE_2/session.test.mjs 07_LAB/NEUROGENESIS/WAVE_3/models.test.mjs 07_LAB/NEUROGENESIS/WAVE_3/session.test.mjs
+        run: node --test 07_LAB/NEUROGENESIS/R02/models.test.mjs 07_LAB/NEUROGENESIS/R03/session.test.mjs 07_LAB/NEUROGENESIS/R04/session.test.mjs 07_LAB/NEUROGENESIS/WAVE_2/models.test.mjs 07_LAB/NEUROGENESIS/WAVE_2/session.test.mjs 07_LAB/NEUROGENESIS/WAVE_3/models.test.mjs 07_LAB/NEUROGENESIS/WAVE_3/session.test.mjs 07_LAB/NEUROGENESIS/CHALLENGERS/session.test.mjs
   browser:
     runs-on: ubuntu-24.04
     timeout-minutes: 15

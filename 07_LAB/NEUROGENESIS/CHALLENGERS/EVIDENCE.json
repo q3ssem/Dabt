@@ -1,0 +1,12 @@
+{
+  "status": "SAMPLED_JS_PASS",
+  "modelCases": 6000,
+  "legalWins": 600,
+  "losingPaths": 600,
+  "limitations": [
+    "browser pending",
+    "human replay pending",
+    "visual dual-channel not auditory",
+    "timed ring input fairness pending"
+  ]
+}

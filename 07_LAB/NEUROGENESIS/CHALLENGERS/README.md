@@ -1,0 +1,4 @@
+# Challenger lab — research only
+NG02 is dual visual location/symbol N-back, not an auditory test. Balanced four match classes, separate channel hit/miss/false alarm counts. Self-paced; no memory-speed claim.
+NG20 renders one active ring at a time (research geometry); integer window, two cycles allowed per ring, three strikes, retreat one ring on error. Practice step mode and experimental browser animation mode are separate; continuous angular motion, stale-frame input fairness and physical timing still open. No final artwork, human enjoyment data, or production integration.
+Serve repository root over HTTP; open CHALLENGERS/index.html.
