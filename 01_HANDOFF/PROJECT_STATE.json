@@ -1,11 +1,22 @@
 {
   "project": "MindLab 6 Project Zero",
-  "phase": "G02-G04 hardening; G05 preparation",
+  "phase": "G02 hardening; Node regression green; browser and integration pending",
   "puzzlesImported": 0,
-  "coreImplemented": "partial; scope host progress save hardened",
+  "coreImplemented": "partial; session-scoped audio, immutable registry, lifecycle, storage and timer foundations",
   "application": "shell",
   "catalog": "planning plus standalone digest verification",
-  "testsExecuted": false,
+  "testsExecuted": true,
+  "testEvidence": {
+    "commit": "1566b9de90c3ae705b1d478c2b2c41f169d16f88",
+    "run": 47291945624,
+    "job": 144902201010,
+    "passed": 19,
+    "failed": 0,
+    "skipped": 0,
+    "durationMs": 84.503048,
+    "environment": "Node on GitHub Actions",
+    "simulatedLifecycleCycles": 100
+  },
   "release": "not-published",
-  "next": "execute regression tests; isolate mount DOM/services; wire UI; dependency and approval checks; G05"
+  "next": "complete host-owned save/progress, contract validation, real HTTP browser and frame/audio lifecycle QA; G03-G05"
 }
