@@ -5486,5 +5486,320 @@
     "bytes": 28270,
     "sha256": "7d3bb6885c9fafadb81419e3ef3fb96fe1c772988d97cc941444c99a3fcac83f",
     "crc32": "dfbee15f"
+  },
+  {
+    "puzzle": "081",
+    "path": "04_PUZZLES/dragonwar1/081/assets/bg_paper.jpg",
+    "bytes": 60037,
+    "sha256": "5c9aa468dee1072249fa0103e391ba2430f15ac1f1be2c4e2214c489c6ce3dcd",
+    "crc32": "2f31f43b"
+  },
+  {
+    "puzzle": "081",
+    "path": "04_PUZZLES/dragonwar1/081/assets/pearl_clam.png",
+    "bytes": 91024,
+    "sha256": "0a80d3e4e50985caf49ae4dea8e961e690e9590440b98d7f8e917bdd0401a90c",
+    "crc32": "d1fd9813"
+  },
+  {
+    "puzzle": "081",
+    "path": "04_PUZZLES/dragonwar1/081/assets/seahorse_harp.png",
+    "bytes": 158846,
+    "sha256": "ad3e4942c81c3080c8c1e6e7bdfdb8fb2c940a1c96cc6d4343bd65867d39762f",
+    "crc32": "e1bceda0"
+  },
+  {
+    "puzzle": "081",
+    "path": "04_PUZZLES/dragonwar1/081/assets/string_1.png",
+    "bytes": 330,
+    "sha256": "0569eb590ba44d0fa830e3cb627bcd3b91a1fdbcdf96853dd6e5267f1a8baf6a",
+    "crc32": "e0775624"
+  },
+  {
+    "puzzle": "081",
+    "path": "04_PUZZLES/dragonwar1/081/assets/string_2.png",
+    "bytes": 330,
+    "sha256": "0569eb590ba44d0fa830e3cb627bcd3b91a1fdbcdf96853dd6e5267f1a8baf6a",
+    "crc32": "e0775624"
+  },
+  {
+    "puzzle": "081",
+    "path": "04_PUZZLES/dragonwar1/081/assets/string_3.png",
+    "bytes": 330,
+    "sha256": "0569eb590ba44d0fa830e3cb627bcd3b91a1fdbcdf96853dd6e5267f1a8baf6a",
+    "crc32": "e0775624"
+  },
+  {
+    "puzzle": "081",
+    "path": "04_PUZZLES/dragonwar1/081/assets/string_4.png",
+    "bytes": 330,
+    "sha256": "0569eb590ba44d0fa830e3cb627bcd3b91a1fdbcdf96853dd6e5267f1a8baf6a",
+    "crc32": "e0775624"
+  },
+  {
+    "puzzle": "081",
+    "path": "04_PUZZLES/dragonwar1/081/assets/string_5.png",
+    "bytes": 330,
+    "sha256": "0569eb590ba44d0fa830e3cb627bcd3b91a1fdbcdf96853dd6e5267f1a8baf6a",
+    "crc32": "e0775624"
+  },
+  {
+    "puzzle": "081",
+    "path": "04_PUZZLES/dragonwar1/081/assets/ward_welcome.png",
+    "bytes": 9925,
+    "sha256": "2d74974aba063f29c3aac6f9e15e9403c59e3fc7615f719815bc82498aa75fc6",
+    "crc32": "e1a21030"
+  },
+  {
+    "puzzle": "082",
+    "path": "04_PUZZLES/dragonwar1/082/assets/amber_scale.png",
+    "bytes": 13838,
+    "sha256": "157390140af25ec89e3186aab6e139e57e85263d68a756da76d79ccf0ed6a7ba",
+    "crc32": "293f507b"
+  },
+  {
+    "puzzle": "082",
+    "path": "04_PUZZLES/dragonwar1/082/assets/bg_paper.jpg",
+    "bytes": 59997,
+    "sha256": "80f0f9f063eff9316f1458ebad951545fbe7e95136614624f87d96106966e550",
+    "crc32": "9c39c8a2"
+  },
+  {
+    "puzzle": "082",
+    "path": "04_PUZZLES/dragonwar1/082/assets/dragon-egg-astra2.png",
+    "bytes": 1780738,
+    "sha256": "26b0a57c06205a5dcbdfc3ef229b81f27e0fc514401b5eeca56562f9416c6136",
+    "crc32": "3796af80"
+  },
+  {
+    "puzzle": "082",
+    "path": "04_PUZZLES/dragonwar1/082/assets/dragon_head.png",
+    "bytes": 24333,
+    "sha256": "d2a2c6df925d4ebb73638ee0fb21883e255c6d91e8ffb3796557298691cbf0c7",
+    "crc32": "f78a3fcb"
+  },
+  {
+    "puzzle": "082",
+    "path": "04_PUZZLES/dragonwar1/082/assets/rawaa_welcome.png",
+    "bytes": 8561,
+    "sha256": "fa0520c4fafe034f701c7deb1bcf8494f9712171412c8de8f732f9d0e3e8fb6e",
+    "crc32": "ab6c2d1a"
+  },
+  {
+    "puzzle": "082",
+    "path": "04_PUZZLES/dragonwar1/082/assets/stone_tray.png",
+    "bytes": 95711,
+    "sha256": "73e5ce1d071b2da044e3647e25a8919b371789a239fa23ac06ccaddc40df31fe",
+    "crc32": "2e4c9e03"
+  },
+  {
+    "puzzle": "083",
+    "path": "04_PUZZLES/dragonwar1/083/assets/bg_paper.jpg",
+    "bytes": 59983,
+    "sha256": "2e98b32bb339bb810eaea0d65219533f04558ace75611815d54de5777d9a5215",
+    "crc32": "2cab0581"
+  },
+  {
+    "puzzle": "083",
+    "path": "04_PUZZLES/dragonwar1/083/assets/harbor.png",
+    "bytes": 20913,
+    "sha256": "6774632070f3cffe7a22f8b4ef72a2dc0053ace9d61f5739b4e7ec170fef6622",
+    "crc32": "94f42126"
+  },
+  {
+    "puzzle": "083",
+    "path": "04_PUZZLES/dragonwar1/083/assets/nuha_welcome.png",
+    "bytes": 8813,
+    "sha256": "5a82722dff27d88456cdf1002a02ee3a512456378e87a711cabc277aab357bcf",
+    "crc32": "0527f0ba"
+  },
+  {
+    "puzzle": "083",
+    "path": "04_PUZZLES/dragonwar1/083/assets/ocean_watercolor.jpg",
+    "bytes": 145742,
+    "sha256": "8bd62d464994f7b67f59ae81f2a72971f79b5b18922d934ac437637e9018b4ea",
+    "crc32": "d420ab98"
+  },
+  {
+    "puzzle": "083",
+    "path": "04_PUZZLES/dragonwar1/083/assets/sea_rock.png",
+    "bytes": 14461,
+    "sha256": "7ec35587bee9513c26bd519c93555c79a8fc3e673e98f7a2bd76c916fb3df0ca",
+    "crc32": "f7d08cfb"
+  },
+  {
+    "puzzle": "083",
+    "path": "04_PUZZLES/dragonwar1/083/assets/serpent_green.png",
+    "bytes": 21920,
+    "sha256": "20456c210a5516ceec56053f963f5473a876799c82d91bf635e72c00c25f5b16",
+    "crc32": "80e0713f"
+  },
+  {
+    "puzzle": "083",
+    "path": "04_PUZZLES/dragonwar1/083/assets/serpent_purple.png",
+    "bytes": 17792,
+    "sha256": "31f6d5cebacaef50e54037465a463fc84a7342e57816a13474b9dfd5377ea742",
+    "crc32": "920a7cec"
+  },
+  {
+    "puzzle": "083",
+    "path": "04_PUZZLES/dragonwar1/083/assets/ship.png",
+    "bytes": 10301,
+    "sha256": "f0a229bf0b9b1b830390f8d3d6bfa5eaf6bfcfc07788488316b535e2f196500d",
+    "crc32": "e0571c6a"
+  },
+  {
+    "puzzle": "084",
+    "path": "04_PUZZLES/dragonwar1/084/assets/bg_paper.jpg",
+    "bytes": 60167,
+    "sha256": "fc2fe454c10d5ef37b92452fc8ba6891e016299c159f30796630599d8fddc84c",
+    "crc32": "1055e60d"
+  },
+  {
+    "puzzle": "084",
+    "path": "04_PUZZLES/dragonwar1/084/assets/bronze_lantern.png",
+    "bytes": 74249,
+    "sha256": "0bdc0c23b4acfe87ca1019bc4ba38bf5d7b81e364069db40235f7e9cdd1f89c8",
+    "crc32": "fd3f4851"
+  },
+  {
+    "puzzle": "084",
+    "path": "04_PUZZLES/dragonwar1/084/assets/stone_statue.png",
+    "bytes": 18941,
+    "sha256": "68ee37f06d99724c9e7990fd7f18af9a13cd786c1214bbd8845c2bb810be075b",
+    "crc32": "8c0af0e3"
+  },
+  {
+    "puzzle": "084",
+    "path": "04_PUZZLES/dragonwar1/084/assets/stone_wall_5x5.jpg",
+    "bytes": 141738,
+    "sha256": "8f0f6737dbec814d7d3e6efced1037b4a8ce3251648af3a3641f56b0e11ca41c",
+    "crc32": "01417bb4"
+  },
+  {
+    "puzzle": "084",
+    "path": "04_PUZZLES/dragonwar1/084/assets/ward_success.png",
+    "bytes": 103703,
+    "sha256": "4563cd76b3423fa4934c5e7c62ca584e1e2b44d92eb5167237709846cf7c1329",
+    "crc32": "0c92fdd3"
+  },
+  {
+    "puzzle": "084",
+    "path": "04_PUZZLES/dragonwar1/084/assets/ward_thinking.png",
+    "bytes": 89459,
+    "sha256": "8844cca7ed9c8f2a6da4c6656a892653c6a3bba57901eaabb43377daef6979bc",
+    "crc32": "1fd1e51c"
+  },
+  {
+    "puzzle": "084",
+    "path": "04_PUZZLES/dragonwar1/084/assets/ward_welcome.png",
+    "bytes": 103054,
+    "sha256": "286cf30612c3c25783fb454a3a5ee80518e677156ebc8b1e40f98dade952bb4a",
+    "crc32": "794c4e3e"
+  },
+  {
+    "puzzle": "085",
+    "path": "04_PUZZLES/dragonwar1/085/assets/bg_paper.jpg",
+    "bytes": 59895,
+    "sha256": "0f33430cdb6526f19bc0f4f54693922997a6514cb868adfa625ccd5d5aab8ef5",
+    "crc32": "067a7f4b"
+  },
+  {
+    "puzzle": "085",
+    "path": "04_PUZZLES/dragonwar1/085/assets/indigo_dome.jpg",
+    "bytes": 202536,
+    "sha256": "f20f3fee70dfe368563333b19cd49075405f2dbc9476f521d213c3260c61c748",
+    "crc32": "3a2bd29d"
+  },
+  {
+    "puzzle": "085",
+    "path": "04_PUZZLES/dragonwar1/085/assets/nuha_success.png",
+    "bytes": 8662,
+    "sha256": "1c1c9717d5360ccf1aea7cd4dc80f576cf85950d8c4ca8b1eb7f6558dcefe86d",
+    "crc32": "270a2bf8"
+  },
+  {
+    "puzzle": "085",
+    "path": "04_PUZZLES/dragonwar1/085/assets/nuha_thinking.png",
+    "bytes": 8093,
+    "sha256": "b3c81e9cc01c18e3435b162731d843a38bf5406aad9d81f0c82aeed477ead4f1",
+    "crc32": "e02d18f5"
+  },
+  {
+    "puzzle": "085",
+    "path": "04_PUZZLES/dragonwar1/085/assets/nuha_welcome.png",
+    "bytes": 8813,
+    "sha256": "5a82722dff27d88456cdf1002a02ee3a512456378e87a711cabc277aab357bcf",
+    "crc32": "0527f0ba"
+  },
+  {
+    "puzzle": "085",
+    "path": "04_PUZZLES/dragonwar1/085/assets/stone_tablet.png",
+    "bytes": 48906,
+    "sha256": "82a58de39bbd856d51d91efc8b808fb3b87363e0c07b489fe77c9110edbf6671",
+    "crc32": "2018a8fb"
+  },
+  {
+    "puzzle": "086",
+    "path": "04_PUZZLES/dragonwar1/086/assets/bg_paper.jpg",
+    "bytes": 59984,
+    "sha256": "b6bc0a823914452c0daed147a7519076c30d12b27ddba2ecc8dc71ac870cfdf6",
+    "crc32": "2aa9855a"
+  },
+  {
+    "puzzle": "086",
+    "path": "04_PUZZLES/dragonwar1/086/assets/ocean-temple-astra2.png",
+    "bytes": 3486096,
+    "sha256": "513c4a19b2a2961234ebaa620ea7c179a17de97175136ea79a0d400a5371ac4e",
+    "crc32": "1a4a123f"
+  },
+  {
+    "puzzle": "086",
+    "path": "04_PUZZLES/dragonwar1/086/assets/ocean_throne.png",
+    "bytes": 147327,
+    "sha256": "7b823315fc78d069e3318016ed0e9a9667394f30d888f0594aad5c0076542adb",
+    "crc32": "6d69f8ff"
+  },
+  {
+    "puzzle": "086",
+    "path": "04_PUZZLES/dragonwar1/086/assets/rawaa_success.png",
+    "bytes": 8436,
+    "sha256": "cf1f35e1cacaacaaf7de54d5064c28ee90178a43c46664e019a98a45fd9bee89",
+    "crc32": "57288554"
+  },
+  {
+    "puzzle": "086",
+    "path": "04_PUZZLES/dragonwar1/086/assets/rawaa_thinking.png",
+    "bytes": 8705,
+    "sha256": "98cdbda9a9a8edf37a021ea4ba9173a333c8a4381f82c37ce0d6afedb0c4a141",
+    "crc32": "7ba161b2"
+  },
+  {
+    "puzzle": "086",
+    "path": "04_PUZZLES/dragonwar1/086/assets/rawaa_welcome.png",
+    "bytes": 8561,
+    "sha256": "fa0520c4fafe034f701c7deb1bcf8494f9712171412c8de8f732f9d0e3e8fb6e",
+    "crc32": "ab6c2d1a"
+  },
+  {
+    "puzzle": "086",
+    "path": "04_PUZZLES/dragonwar1/086/assets/tool_clam.png",
+    "bytes": 18651,
+    "sha256": "7378f7864f8bad07334f006acfb699315b8af59f7d4b8367f84eff2d905b35e9",
+    "crc32": "4681045b"
+  },
+  {
+    "puzzle": "086",
+    "path": "04_PUZZLES/dragonwar1/086/assets/tool_compass.png",
+    "bytes": 18571,
+    "sha256": "12c6ce15d12f34b65f992a9f4a3c6324b1103b2b7e7c8ced8aca2f6d6a734a11",
+    "crc32": "afb58c65"
+  },
+  {
+    "puzzle": "086",
+    "path": "04_PUZZLES/dragonwar1/086/assets/tool_spyglass.png",
+    "bytes": 9354,
+    "sha256": "edf709b403e9f8af8d10734521bfbecf0c8b8a7b22c088cd6d94a7cbb78faa34",
+    "crc32": "2f157181"
   }
 ]
