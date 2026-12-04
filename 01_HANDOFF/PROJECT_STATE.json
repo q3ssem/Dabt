@@ -1,0 +1,10 @@
+{
+  "project": "MindLab 6 Project Zero",
+  "phase": "G01",
+  "puzzlesImported": 0,
+  "coreImplemented": false,
+  "testsExecuted": false,
+  "release": "not-published",
+  "next": "G02",
+  "legacy": "excluded from new tree; retained in other refs"
+}

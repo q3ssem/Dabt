@@ -1,0 +1,2 @@
+# PROJECT ZERO
+فرع مستقل نظيف، لا يحتوي ألغازاً أو أكواداً قديمة. اقرأ 00_GOVERNANCE/CONSTITUTION.md ثم 01_HANDOFF/PROJECT_STATE.json وCURRENT_TASK.md. المرحلة التالية G02 بناء النواة. لا تكرر التأسيس.
