@@ -1,0 +1,197 @@
+{
+  "061": [
+    {
+      "type": "clue",
+      "index": 3
+    },
+    {
+      "type": "dig",
+      "cell": 9
+    },
+    {
+      "type": "dig",
+      "cell": 17
+    }
+  ],
+  "062": [
+    {
+      "type": "move",
+      "index": 2,
+      "x": 279,
+      "y": 54
+    },
+    {
+      "type": "move",
+      "index": 3,
+      "x": 266,
+      "y": 201
+    },
+    {
+      "type": "move",
+      "index": 4,
+      "x": 99,
+      "y": 342
+    },
+    {
+      "type": "move",
+      "index": 0,
+      "x": 320,
+      "y": 304
+    },
+    {
+      "type": "move",
+      "index": 1,
+      "x": 47,
+      "y": 110
+    },
+    {
+      "type": "move",
+      "index": 5,
+      "x": 184,
+      "y": 144
+    },
+    {
+      "type": "move",
+      "index": 6,
+      "x": 304,
+      "y": 465
+    },
+    {
+      "type": "move",
+      "index": 7,
+      "x": 66,
+      "y": 34
+    },
+    {
+      "type": "move",
+      "index": 8,
+      "x": 56,
+      "y": 423
+    },
+    {
+      "type": "move",
+      "index": 9,
+      "x": 170,
+      "y": 251
+    },
+    {
+      "type": "move",
+      "index": 10,
+      "x": 352,
+      "y": 382
+    },
+    {
+      "type": "move",
+      "index": 11,
+      "x": 344,
+      "y": 220
+    },
+    {
+      "type": "move",
+      "index": 13,
+      "x": 235,
+      "y": 323
+    },
+    {
+      "type": "move",
+      "index": 12,
+      "x": 73,
+      "y": 252
+    }
+  ],
+  "063": [
+    {
+      "type": "piece",
+      "i": 2
+    },
+    {
+      "type": "piece",
+      "i": 0
+    },
+    {
+      "type": "piece",
+      "i": 6
+    },
+    {
+      "type": "piece",
+      "i": 4
+    },
+    {
+      "type": "piece",
+      "i": 7
+    },
+    {
+      "type": "piece",
+      "i": 3
+    },
+    {
+      "type": "piece",
+      "i": 1
+    },
+    {
+      "type": "piece",
+      "i": 5
+    }
+  ],
+  "064": [
+    {
+      "type": "rotate",
+      "ring": 0,
+      "delta": 1
+    },
+    {
+      "type": "rotate",
+      "ring": 0,
+      "delta": 1
+    },
+    {
+      "type": "rotate",
+      "ring": 0,
+      "delta": 1
+    },
+    {
+      "type": "rotate",
+      "ring": 0,
+      "delta": 1
+    },
+    {
+      "type": "rotate",
+      "ring": 1,
+      "delta": 1
+    }
+  ],
+  "065": [
+    {
+      "type": "cell",
+      "i": 31
+    },
+    {
+      "type": "cell",
+      "i": 34
+    },
+    {
+      "type": "cell",
+      "i": 22
+    },
+    {
+      "type": "cell",
+      "i": 25
+    },
+    {
+      "type": "cell",
+      "i": 16
+    },
+    {
+      "type": "cell",
+      "i": 7
+    },
+    {
+      "type": "cell",
+      "i": 11
+    },
+    {
+      "type": "cell",
+      "i": 5
+    }
+  ]
+}

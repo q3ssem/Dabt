@@ -1,7 +1,7 @@
 {
   "project": "MindLab 6 Project Zero",
-  "phase": "DragonWar1 V15 integration through 060",
-  "puzzlesImported": 60,
+  "phase": "DragonWar1 V15 integration through 065",
+  "puzzlesImported": 65,
   "coreImplemented": "session host, scoped resources, registry, audio, persistence, recoverable pending completion",
   "application": "RTL shell, public catalog search, browser routes, six library sections, chapter grids, journal placeholder",
   "catalog": "planning plus standalone digest verification",
@@ -44,7 +44,7 @@
   "physicalDevice": "NOT_EXECUTED",
   "memoryMeasurement": "NOT_EXECUTED",
   "release": "not-published",
-  "next": "Integrate active source packages from 061 in order after checking the current integration head.",
+  "next": "Integrate active source packages from 066 in order after checking the current integration head.",
   "g03": {
     "puzzleIdentities": 86,
     "historicalVisible": 72,
@@ -179,11 +179,11 @@
   },
   "dragonwar1Integration": {
     "status": "IN_PROGRESS",
-    "range": "001–060",
-    "remainingRange": "061–086",
+    "range": "001–065",
+    "remainingRange": "066–086",
     "branch": "integration/dragon-war-i-v15",
     "baseCommit": "de3d7c89d4d799d118b44590d49b8eaf1edf5cc0",
-    "node": "95/95 PASS",
+    "node": "100/100 PASS",
     "chromium": "See per-puzzle integration matrix",
     "webkit": "See per-puzzle integration matrix",
     "independentApproval": "PENDING",

@@ -1,0 +1,12 @@
+{
+  "number": "063",
+  "historicalId": "pz_wbone",
+  "sourceRelease": "ASTRA_II_B08",
+  "sourceDriveId": "1JEEJettURBF0Dn1qdy2wXS7g6AWCeK-P",
+  "packageSha256": "27b5e10c06efb8c6caff07f284f30208b04edbfeb401484691ba17ad2c484f9f",
+  "engineSha256": "269b374d53930585fd8ca6620c4cab519f27b3f7c355c9765883fd18e8210fc8",
+  "definitionSha256": "6bca87751be2397c69c41a11b3a28f3c7db4947692f2906107e4f434b90856ea",
+  "legacySaveKeys": [
+    "mindlab6.clean.pz_wbone.R01"
+  ]
+}
