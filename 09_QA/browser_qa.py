@@ -48,3 +48,39 @@ with sync_playwright() as p, tempfile.TemporaryDirectory() as profile:
     assert not errors,errors
     ctx.close()
     print(f'{engine}: PASS actual HTTP, touch, persistent browser restart, completion, 30 reopen cycles, timer/frame cleanup, no page errors')
+
+    # New isolated profile: play through actual UI, fail only the achievement write,
+    # close browser, reopen without the injected failure, verify durable recovery.
+    with tempfile.TemporaryDirectory() as failure_profile:
+        ctx=browser.launch_persistent_context(failure_profile,**opts)
+        page=ctx.pages[0]
+        page.on('pageerror',lambda e: errors.append(str(e)))
+        page.goto(base+'?blockProgress=1')
+        page.locator('#open').tap()
+        expect(page.locator('#count')).to_have_text('0')
+        page.locator('#move').tap()
+        page.locator('#move').tap()
+        expect(page.locator('#count')).to_have_text('2')
+        expect(page.locator('#progress')).to_have_text('0')
+        expect(page.locator('#status')).to_have_text('ok')
+        assert page.evaluate("JSON.parse(localStorage.getItem('mindlab6:pz_qa_fixture')).pendingCompletion") is True
+        ctx.close()
+        ctx=browser.launch_persistent_context(failure_profile,**opts)
+        page=ctx.pages[0]
+        page.on('pageerror',lambda e: errors.append(str(e)))
+        page.goto(base)
+        page.locator('#open').tap()
+        expect(page.locator('#count')).to_have_text('2')
+        expect(page.locator('#progress')).to_have_text('1')
+        assert page.evaluate("JSON.parse(localStorage.getItem('mindlab6:pz_qa_fixture')).pendingCompletion") is False
+        ctx.close()
+        ctx=browser.launch_persistent_context(failure_profile,**opts)
+        page=ctx.pages[0]
+        page.on('pageerror',lambda e: errors.append(str(e)))
+        page.goto(base)
+        page.locator('#open').tap()
+        expect(page.locator('#progress')).to_have_text('1')
+        assert page.evaluate("JSON.parse(localStorage.getItem('mindlab6:progress:v1'))")==['pz_qa_fixture']
+        assert not errors,errors
+        ctx.close()
+    print(f'{engine}: PASS injected progress-write failure, persisted solution, browser restart recovery and no duplicate achievement')
