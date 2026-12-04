@@ -1,0 +1,440 @@
+{
+  "076": [
+    {
+      "type": "source",
+      "index": 1
+    },
+    {
+      "type": "source",
+      "index": 7
+    },
+    {
+      "type": "source",
+      "index": 1
+    },
+    {
+      "type": "source",
+      "index": 1
+    },
+    {
+      "type": "source",
+      "index": 1
+    },
+    {
+      "type": "source",
+      "index": 1
+    },
+    {
+      "type": "source",
+      "index": 1
+    },
+    {
+      "type": "source",
+      "index": 1
+    },
+    {
+      "type": "source",
+      "index": 2
+    },
+    {
+      "type": "source",
+      "index": 8
+    },
+    {
+      "type": "source",
+      "index": 2
+    },
+    {
+      "type": "source",
+      "index": 2
+    },
+    {
+      "type": "source",
+      "index": 2
+    },
+    {
+      "type": "source",
+      "index": 2
+    },
+    {
+      "type": "source",
+      "index": 3
+    },
+    {
+      "type": "source",
+      "index": 8
+    },
+    {
+      "type": "source",
+      "index": 3
+    },
+    {
+      "type": "source",
+      "index": 3
+    },
+    {
+      "type": "source",
+      "index": 3
+    },
+    {
+      "type": "source",
+      "index": 3
+    },
+    {
+      "type": "source",
+      "index": 3
+    },
+    {
+      "type": "source",
+      "index": 3
+    },
+    {
+      "type": "source",
+      "index": 4
+    },
+    {
+      "type": "source",
+      "index": 5
+    },
+    {
+      "type": "source",
+      "index": 4
+    },
+    {
+      "type": "source",
+      "index": 4
+    },
+    {
+      "type": "source",
+      "index": 4
+    },
+    {
+      "type": "source",
+      "index": 4
+    },
+    {
+      "type": "source",
+      "index": 5
+    },
+    {
+      "type": "source",
+      "index": 8
+    },
+    {
+      "type": "source",
+      "index": 5
+    },
+    {
+      "type": "source",
+      "index": 5
+    },
+    {
+      "type": "source",
+      "index": 6
+    },
+    {
+      "type": "source",
+      "index": 8
+    },
+    {
+      "type": "source",
+      "index": 6
+    },
+    {
+      "type": "source",
+      "index": 6
+    },
+    {
+      "type": "source",
+      "index": 6
+    },
+    {
+      "type": "source",
+      "index": 6
+    },
+    {
+      "type": "source",
+      "index": 6
+    },
+    {
+      "type": "source",
+      "index": 6
+    },
+    {
+      "type": "source",
+      "index": 7
+    },
+    {
+      "type": "source",
+      "index": 7
+    },
+    {
+      "type": "source",
+      "index": 7
+    },
+    {
+      "type": "source",
+      "index": 7
+    },
+    {
+      "type": "source",
+      "index": 8
+    },
+    {
+      "type": "source",
+      "index": 8
+    }
+  ],
+  "077": [
+    {
+      "type": "source",
+      "index": 34
+    },
+    {
+      "type": "source",
+      "index": 34
+    },
+    {
+      "type": "source",
+      "index": 34
+    },
+    {
+      "type": "source",
+      "index": 34
+    },
+    {
+      "type": "source",
+      "index": 34
+    },
+    {
+      "type": "source",
+      "index": 33
+    },
+    {
+      "type": "source",
+      "index": 32
+    },
+    {
+      "type": "source",
+      "index": 31
+    },
+    {
+      "type": "source",
+      "index": 30
+    },
+    {
+      "type": "source",
+      "index": 25
+    },
+    {
+      "type": "source",
+      "index": 20
+    },
+    {
+      "type": "source",
+      "index": 15
+    },
+    {
+      "type": "source",
+      "index": 15
+    },
+    {
+      "type": "source",
+      "index": 15
+    },
+    {
+      "type": "source",
+      "index": 15
+    },
+    {
+      "type": "source",
+      "index": 10
+    },
+    {
+      "type": "source",
+      "index": 5
+    },
+    {
+      "type": "source",
+      "index": 0
+    }
+  ],
+  "078": [
+    {
+      "type": "select",
+      "id": 0
+    },
+    {
+      "type": "letter",
+      "letter": "ا"
+    },
+    {
+      "type": "select",
+      "id": 1
+    },
+    {
+      "type": "letter",
+      "letter": "ل"
+    },
+    {
+      "type": "select",
+      "id": 2
+    },
+    {
+      "type": "letter",
+      "letter": "م"
+    },
+    {
+      "type": "select",
+      "id": 5
+    },
+    {
+      "type": "letter",
+      "letter": "ح"
+    },
+    {
+      "type": "select",
+      "id": 6
+    },
+    {
+      "type": "letter",
+      "letter": "ق"
+    },
+    {
+      "type": "select",
+      "id": 8
+    },
+    {
+      "type": "letter",
+      "letter": "ب"
+    },
+    {
+      "type": "select",
+      "id": 9
+    },
+    {
+      "type": "letter",
+      "letter": "ج"
+    },
+    {
+      "type": "select",
+      "id": 10
+    },
+    {
+      "type": "letter",
+      "letter": "خ"
+    },
+    {
+      "type": "select",
+      "id": 11
+    },
+    {
+      "type": "letter",
+      "letter": "ن"
+    },
+    {
+      "type": "select",
+      "id": 12
+    },
+    {
+      "type": "letter",
+      "letter": "ة"
+    }
+  ],
+  "079": [
+    {
+      "type": "select",
+      "i": 0
+    },
+    {
+      "type": "bearing",
+      "d": 4
+    },
+    {
+      "type": "select",
+      "i": 1
+    },
+    {
+      "type": "bearing",
+      "d": 1
+    },
+    {
+      "type": "select",
+      "i": 2
+    },
+    {
+      "type": "bearing",
+      "d": 2
+    },
+    {
+      "type": "dig",
+      "r": 5,
+      "c": 1
+    }
+  ],
+  "080": [
+    {
+      "type": "rotate",
+      "g": 0
+    },
+    {
+      "type": "rotate",
+      "g": 0
+    },
+    {
+      "type": "rotate",
+      "g": 0
+    },
+    {
+      "type": "rotate",
+      "g": 1
+    },
+    {
+      "type": "rotate",
+      "g": 1
+    },
+    {
+      "type": "rotate",
+      "g": 1
+    },
+    {
+      "type": "rotate",
+      "g": 2
+    },
+    {
+      "type": "rotate",
+      "g": 2
+    },
+    {
+      "type": "rotate",
+      "g": 2
+    },
+    {
+      "type": "rotate",
+      "g": 3
+    },
+    {
+      "type": "rotate",
+      "g": 3
+    },
+    {
+      "type": "rotate",
+      "g": 3
+    },
+    {
+      "type": "rotate",
+      "g": 4
+    },
+    {
+      "type": "rotate",
+      "g": 4
+    },
+    {
+      "type": "rotate",
+      "g": 4
+    },
+    {
+      "type": "launch"
+    }
+  ]
+}
