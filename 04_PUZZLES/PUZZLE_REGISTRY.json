@@ -35,7 +35,10 @@
     "pz_flow",
     "pz_grid",
     "pz_ice",
-    "pz_lights"
+    "pz_lights",
+    "pz_lock",
+    "pz_parm",
+    "pz_pboss1"
   ],
   "approval": "PENDING_INDEPENDENT_REVIEW",
   "puzzles": [
@@ -1171,14 +1174,37 @@
       "stationBindings": [],
       "catalogVisibility": "normal",
       "sourceGroup": "training",
-      "integrationStatus": "NOT_INTEGRATED",
-      "identityVerification": "PENDING_SOURCE_VERIFICATION",
+      "integrationStatus": "ADAPTER_IMPLEMENTED",
+      "identityVerification": "APPROVED_SOURCE_AND_CATALOG",
       "browserStatus": "NOT_EXECUTED",
-      "legacySaveKeys": [],
+      "legacySaveKeys": [
+        "mindlab6:experimental-rebuild:work:pz_lock:R01:deep-01"
+      ],
       "centralSaveKey": "mindlab6:pz_lock",
       "progressNamespace": "dragonwar1-library",
       "historicalMigration": "NOT_APPROVED_NOT_APPLIED",
-      "assets": []
+      "assets": [
+        "04_PUZZLES/dragonwar1/032/assets/digit_0.wav",
+        "04_PUZZLES/dragonwar1/032/assets/digit_1.wav",
+        "04_PUZZLES/dragonwar1/032/assets/digit_2.wav",
+        "04_PUZZLES/dragonwar1/032/assets/digit_3.wav",
+        "04_PUZZLES/dragonwar1/032/assets/digit_4.wav",
+        "04_PUZZLES/dragonwar1/032/assets/digit_5.wav",
+        "04_PUZZLES/dragonwar1/032/assets/digit_6.wav",
+        "04_PUZZLES/dragonwar1/032/assets/digit_7.wav",
+        "04_PUZZLES/dragonwar1/032/assets/digit_8.wav",
+        "04_PUZZLES/dragonwar1/032/assets/digit_9.wav",
+        "04_PUZZLES/dragonwar1/032/assets/error.wav",
+        "04_PUZZLES/dragonwar1/032/assets/hint.wav",
+        "04_PUZZLES/dragonwar1/032/assets/lock_4_closed.png",
+        "04_PUZZLES/dragonwar1/032/assets/lock_4_open.png",
+        "04_PUZZLES/dragonwar1/032/assets/reset.wav",
+        "04_PUZZLES/dragonwar1/032/assets/success.wav",
+        "04_PUZZLES/dragonwar1/032/assets/tajawal-arabic-400-normal.woff2",
+        "04_PUZZLES/dragonwar1/032/assets/tajawal-arabic-700-normal.woff2",
+        "04_PUZZLES/dragonwar1/032/assets/ward_full.png"
+      ],
+      "sourcePackageSha256": "d5a3a1ba1880b028c2c33c9076c14782a6e41a96b2ba00f92c8440608313f49a"
     },
     {
       "historicalNumber": "033",
@@ -1198,15 +1224,37 @@
       ],
       "catalogVisibility": "normal",
       "sourceGroup": "palace",
-      "integrationStatus": "NOT_INTEGRATED",
-      "identityVerification": "PENDING_SOURCE_VERIFICATION",
+      "integrationStatus": "ADAPTER_IMPLEMENTED",
+      "identityVerification": "APPROVED_SOURCE_AND_CATALOG",
       "browserStatus": "NOT_EXECUTED",
-      "legacySaveKeys": [],
+      "legacySaveKeys": [
+        "mindlab6:experimental-rebuild:work:pz_parm:R01:deep-01"
+      ],
       "centralSaveKey": "mindlab6:pz_parm",
       "progressNamespace": "dragonwar1-library",
       "historicalMigration": "NOT_APPROVED_NOT_APPLIED",
-      "assets": [],
-      "identityNote": "Historical Astra title differs from catalog title; verify against exact source before activation."
+      "assets": [
+        "04_PUZZLES/dragonwar1/033/assets/calm_beige_paper.jpg",
+        "04_PUZZLES/dragonwar1/033/assets/cell_blocked_stone.png",
+        "04_PUZZLES/dragonwar1/033/assets/cell_recess_slot.png",
+        "04_PUZZLES/dragonwar1/033/assets/ceramic-astra2.png",
+        "04_PUZZLES/dragonwar1/033/assets/digit_0.wav",
+        "04_PUZZLES/dragonwar1/033/assets/error.wav",
+        "04_PUZZLES/dragonwar1/033/assets/hint.wav",
+        "04_PUZZLES/dragonwar1/033/assets/nuha_full.png",
+        "04_PUZZLES/dragonwar1/033/assets/reset.wav",
+        "04_PUZZLES/dragonwar1/033/assets/success.wav",
+        "04_PUZZLES/dragonwar1/033/assets/tajawal-arabic-400-normal.woff2",
+        "04_PUZZLES/dragonwar1/033/assets/tajawal-arabic-700-normal.woff2",
+        "04_PUZZLES/dragonwar1/033/assets/tile_cobalt_flower.png",
+        "04_PUZZLES/dragonwar1/033/assets/tile_cobalt_leaf.png",
+        "04_PUZZLES/dragonwar1/033/assets/tile_crimson_flower.png",
+        "04_PUZZLES/dragonwar1/033/assets/tile_crimson_leaf.png",
+        "04_PUZZLES/dragonwar1/033/assets/tile_ochre_flower.png",
+        "04_PUZZLES/dragonwar1/033/assets/tile_ochre_leaf.png"
+      ],
+      "identityNote": "Historical Astra title differs from catalog title; verify against exact source before activation.",
+      "sourcePackageSha256": "d5a3a1ba1880b028c2c33c9076c14782a6e41a96b2ba00f92c8440608313f49a"
     },
     {
       "historicalNumber": "034",
@@ -1226,14 +1274,37 @@
       ],
       "catalogVisibility": "normal",
       "sourceGroup": "palace",
-      "integrationStatus": "NOT_INTEGRATED",
-      "identityVerification": "PENDING_SOURCE_VERIFICATION",
+      "integrationStatus": "ADAPTER_IMPLEMENTED",
+      "identityVerification": "APPROVED_SOURCE_AND_CATALOG",
       "browserStatus": "NOT_EXECUTED",
-      "legacySaveKeys": [],
+      "legacySaveKeys": [
+        "mindlab6:experimental-rebuild:work:pz_pboss1:R01:deep-01"
+      ],
       "centralSaveKey": "mindlab6:pz_pboss1",
       "progressNamespace": "dragonwar1-library",
       "historicalMigration": "NOT_APPROVED_NOT_APPLIED",
-      "assets": []
+      "assets": [
+        "04_PUZZLES/dragonwar1/034/assets/bell.png",
+        "04_PUZZLES/dragonwar1/034/assets/clock_face.png",
+        "04_PUZZLES/dragonwar1/034/assets/clock_hand.png",
+        "04_PUZZLES/dragonwar1/034/assets/digit_0.wav",
+        "04_PUZZLES/dragonwar1/034/assets/door_1.png",
+        "04_PUZZLES/dragonwar1/034/assets/door_2.png",
+        "04_PUZZLES/dragonwar1/034/assets/door_3.png",
+        "04_PUZZLES/dragonwar1/034/assets/door_4.png",
+        "04_PUZZLES/dragonwar1/034/assets/door_5.png",
+        "04_PUZZLES/dragonwar1/034/assets/error.wav",
+        "04_PUZZLES/dragonwar1/034/assets/guardian.png",
+        "04_PUZZLES/dragonwar1/034/assets/hint.wav",
+        "04_PUZZLES/dragonwar1/034/assets/key.png",
+        "04_PUZZLES/dragonwar1/034/assets/portal-astra2.png",
+        "04_PUZZLES/dragonwar1/034/assets/rawaa_full.png",
+        "04_PUZZLES/dragonwar1/034/assets/reset.wav",
+        "04_PUZZLES/dragonwar1/034/assets/success.wav",
+        "04_PUZZLES/dragonwar1/034/assets/tajawal-arabic-400-normal.woff2",
+        "04_PUZZLES/dragonwar1/034/assets/tajawal-arabic-700-normal.woff2"
+      ],
+      "sourcePackageSha256": "d5a3a1ba1880b028c2c33c9076c14782a6e41a96b2ba00f92c8440608313f49a"
     },
     {
       "historicalNumber": "035",

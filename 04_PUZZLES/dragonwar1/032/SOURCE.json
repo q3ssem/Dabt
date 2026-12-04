@@ -1,0 +1,12 @@
+{
+  "number": "032",
+  "historicalId": "pz_lock",
+  "sourceRelease": "OWNER_VISUAL_V15",
+  "sourceDriveId": "17OLusat0X1lV1mc4L-JRuaVeTTw1TV6W",
+  "packageSha256": "d5a3a1ba1880b028c2c33c9076c14782a6e41a96b2ba00f92c8440608313f49a",
+  "engineSha256": "2fbc65d9ee7892f7c752165101833f55071059bcc49564a1de0d45d63f42536e",
+  "definitionSha256": "e8035e1f4cf5f39b1e938f4123d1418365ce0d2deedb838b3364e0e22132a0d4",
+  "legacySaveKeys": [
+    "mindlab6:experimental-rebuild:work:pz_lock:R01:deep-01"
+  ]
+}
