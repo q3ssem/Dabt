@@ -20,3 +20,28 @@
 .result.fail{background:#f3e0ce}
 .result-note{padding:8px 0}
 @media(max-width:350px){.archive{grid-template-columns:1fr}.panel{padding:9px}.apparatus{gap:5px}}
+
+/* Court visual pass: compact laboratory setup, preserve 44px targets. */
+body>header h1{font-size:21px;line-height:1.35}
+body>header .eyebrow{font-size:10px}
+body>header .muted{font-size:12px;line-height:1.5}
+.setup{grid-template-columns:minmax(0,1fr) 62px 70px;gap:6px;align-items:end;margin:10px 0}
+.setup #start{grid-column:auto;font-size:14px;padding-inline:4px}
+.setup select{width:100%;min-width:0;padding-inline:5px;font-size:14px}
+.setup label{min-width:0;font-size:12px;gap:3px}
+#round{gap:9px;padding:12px}
+#round h2{font-size:22px}
+#round .panel{padding:9px;gap:7px}
+#round .stat{padding:6px 10px}
+#round[data-game="NG22"] .choice-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+#round[data-game="NG22"] .choice-list .choice{font-size:14px;line-height:1.45}
+#round[data-game="NG22"] .apparatus{gap:6px}
+#round[data-game="NG22"] .intervention{min-height:48px;font-size:13px;line-height:1.4;padding:6px}
+#round[data-game="NG23"] .shop{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+#round[data-game="NG23"] .shop .choice{font-size:13px;line-height:1.45;padding:6px}
+#round[data-game="NG23"] .archive{gap:6px}
+#round[data-game="NG23"] .archive .choice{min-height:48px;line-height:1.4;padding:6px}
+#round[data-game="NG25"] .choice-list{gap:6px}
+#round[data-game="NG25"] .task{min-height:54px;gap:2px}
+#round[data-game="NG25"] .task small{line-height:1.4}
+@media(max-width:350px){.setup{grid-template-columns:minmax(0,1fr) 58px 62px}#round{padding:9px}#round[data-game="NG23"] .shop,#round[data-game="NG23"] .archive,#round[data-game="NG22"] .choice-list{grid-template-columns:1fr}}

@@ -75,6 +75,24 @@ with sync_playwright() as p:
     page.wait_for_timeout(900)
     expect(page.locator('#round')).to_have_attribute('data-phase','study')
     assert not errors,errors
+    # Measure actual fold and touch geometry on all three research levels.
+    # Below-fold controls are recorded, not silently counted as visible.
+    geometry=[]
+    for width in [320,430]:
+        page.set_viewport_size({'width':width,'height':932})
+        for id in ['NG22','NG23','NG25']:
+            page.locator('#game').select_option(id)
+            for level in ['1','2','3']:
+                page.locator('#level').select_option(level)
+                page.locator('#start').tap()
+                page.evaluate('window.scrollTo(0,0)')
+                metrics=page.locator('#round').evaluate("""e=>{const controls=[...e.querySelectorAll('button')].filter(b=>b.getClientRects().length),last=controls.at(-1);return {documentHeight:document.documentElement.scrollHeight,viewportHeight:innerHeight,lastActionBottom:Math.round(last.getBoundingClientRect().bottom),minTarget:Math.min(...controls.map(b=>Math.min(b.getBoundingClientRect().width,b.getBoundingClientRect().height))),horizontalOverflow:document.documentElement.scrollWidth>innerWidth}}""")
+                assert not metrics['horizontalOverflow'],(id,width,level,metrics)
+                assert metrics['minTarget']>=43.9,(id,width,level,metrics)
+                geometry.append({'id':id,'width':width,'level':int(level),**metrics})
+                if width==430 and level=='3':
+                    page.screenshot(path=str(out/(id+'-advanced-full.png')),full_page=True)
+    (out/'geometry.json').write_text(json.dumps(geometry,ensure_ascii=False,indent=2),encoding='utf-8')
     ctx.close();browser.close()
 (out/'report.json').write_text(json.dumps({'engine':engine,'games':ids,'legalWitnesses':6,'interruption':'PASS','incorrectAnswerWitnesses':2,'allChoicesSelectableAfterEvidence':True,'maskCancellation':'PASS','physicalDevice':False},ensure_ascii=False),encoding='utf-8')
 print(engine+': PASS NEUROGENESIS R04 six legal UI witnesses and interruption')

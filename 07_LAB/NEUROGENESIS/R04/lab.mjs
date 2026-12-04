@@ -2,7 +2,7 @@ import {createRound} from './session.mjs';
 const $=s=>document.querySelector(s),root=$('#round'),feedback=$('#feedback'),game=$('#game'),level=$('#level');
 const titles={NG03:'متحف الذاكرة',NG07:'الخريطة المقلوبة',NG21:'سرب الفراشات',NG22:'مختبر السببية',NG23:'ثمن المعلومة',NG25:'محطة الأولويات'};
 const names=['مزهرية','كتاب','مفتاح','ساعة','كأس','مرآة','ريشة','خاتم','مصباح','صدفة','جرس','حجر','إبريق','صندوق','ورقة','بوصلة'];
-const rules=['أ وحده','ب وحده','أ وب معًا','أ أو ب أو كلاهما','أ أو ب فقط'];
+const rules=['أ وحده','ب وحده','أ وب معًا','أ أو ب أو كلاهما','أحد المفتاحين فقط'];
 const turns=['دوران ٩٠° مع عقارب الساعة','دوران ١٨٠°','دوران ٢٧٠° مع عقارب الساعة','انعكاس أفقي (يمين/يسار)'];
 const ar=n=>new Intl.NumberFormat('ar-SA',{useGrouping:false}).format(n);
 let round,seed=16,epoch=0,activeAnimations=[],maskTimer=null;
@@ -81,7 +81,7 @@ function render(){
   const apparatus=add('section','','panel');apparatus.append(el('h3','جهاز التجربة'));
   const panel=el('div','','apparatus');apparatus.append(panel);
   const last=v.observations.at(-1);const output=el('p',last?'آخر تجربة: '+(last[1]?'المصباح مضيء':'المصباح مطفأ'):'الحالة الابتدائية: المصباح مطفأ','output');panel.append(output);
-  v.options.forEach((o,i)=>{const prev=v.observations.find(x=>x[0]===i),label='أ '+(o.inputs[0]?'مفتوح':'مغلق')+' · ب '+(o.inputs[1]?'مفتوح':'مغلق');btn(panel,label+(prev?' ← '+(prev[1]?'مضيء':'مطفأ'):''),()=>act('observe',{index:i}),'intervention',!!prev||v.cost>=v.budget,'observe-'+i)});
+  v.options.forEach((o,i)=>{const prev=v.observations.find(x=>x[0]===i),label='أ '+(o.inputs[0]?'مفعّل':'متوقف')+' · ب '+(o.inputs[1]?'مفعّل':'متوقف');btn(panel,label+(prev?' ← '+(prev[1]?'مضيء':'مطفأ'):''),()=>act('observe',{index:i}),'intervention',!!prev||v.cost>=v.budget,'observe-'+i)});
   add('h3','ما قاعدة تشغيل الجهاز؟');
   const answers=add('div','','choice-list');
   v.choices.forEach(x=>btn(answers,rules[x],()=>act('submit',{choice:x}),'choice',!v.observations.length,'answer-'+x));
