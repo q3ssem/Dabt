@@ -14,6 +14,10 @@
     "stations": {
       "path": "ui/designs_art/journey/v3/stations.js",
       "blob": "6334231d66c38c2423cbdf1262719bab890c5063"
+    },
+    "library": {
+      "path": "legacy/art.js",
+      "blob": "d9c45e527aab84f91cee429e6280a8146988d5e3"
     }
   },
   "policy": {
@@ -21,8 +25,27 @@
     "storyStationsDoNotEqualLibraryPuzzles": true,
     "hiddenIdsRequireOwnerApproval": true,
     "storyUnlockRules": "not migrated",
-    "trainingSubdivision": "pending exact legacy logic/movement mapping",
-    "secretDiscovery": "pending source gate verification"
+    "trainingSubdivision": "legacy section membership recovered; pz_scale provisional logic classification",
+    "secretDiscovery": "pending source gate verification",
+    "legacyExcludedTraining": [
+      "pz_scale",
+      "pz_lights",
+      "pz_soko",
+      "pz_stroke",
+      "pz_laser",
+      "pz_lock"
+    ],
+    "legacyExcludedTrainingStatus": "retained in 86; not playable pending owner-approved packages",
+    "legacyScreenshotVisibleCounts": {
+      "logic": 6,
+      "movement": 7,
+      "pirate": 8,
+      "wreck": 11,
+      "palace": 19,
+      "atheran": 21
+    },
+    "legacyScreenshotVisibleTotal": 72,
+    "legacyScreenshotComparison": "six restored training candidates increase the normal metadata catalog to 78; not an engine or release approval"
   },
   "campaign": [
     {
@@ -819,31 +842,39 @@
   ],
   "sections": [
     {
-      "id": "training",
-      "title": "ألغاز التدريب",
+      "id": "logic",
+      "title": "منطق وأرقام",
       "puzzleIds": [
         "pz_rid",
+        "pz_lock",
+        "pz_grid",
+        "pz_sudo",
+        "pz_tent",
+        "pz_binary",
+        "pz_lights",
+        "pz_door",
+        "pz_scale"
+      ],
+      "visibility": "normal",
+      "classificationStatus": "legacy membership recovered; scale assigned provisionally"
+    },
+    {
+      "id": "movement",
+      "title": "حركة ومسارات",
+      "puzzleIds": [
         "pz_river",
         "pz_rush",
-        "pz_lock",
         "pz_pipe",
-        "pz_grid",
-        "pz_scale",
         "pz_laser",
         "pz_soko",
-        "pz_sudo",
         "pz_flow",
         "pz_tan",
-        "pz_tent",
-        "pz_door",
-        "pz_lights",
         "pz_untangle",
         "pz_stroke",
-        "pz_binary",
         "pz_ice"
       ],
       "visibility": "normal",
-      "classificationStatus": "legacy-logic-motion-subdivision-pending"
+      "classificationStatus": "legacy membership recovered"
     },
     {
       "id": "pirate",
