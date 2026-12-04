@@ -1,0 +1,339 @@
+{
+  "schemaVersion": 1,
+  "basis": "07_LAB/NEUROGENESIS/CANDIDATES_R01.json",
+  "status": "PROPOSED_PORTFOLIO_GATES_NOT_APPROVED",
+  "counts": {
+    "CONDITIONAL": 8,
+    "R04_REVISED": 6,
+    "WAVE_3": 5,
+    "WAVE_2": 6
+  },
+  "entries": [
+    {
+      "id": "NG01",
+      "title": "الأرقام الطائرة",
+      "domain": "memory",
+      "gate": "CONDITIONAL",
+      "mechanic": "ذاكرة ترتيب الأهداف أثناء الحركة",
+      "compare": [
+        "NG21",
+        "NG13"
+      ],
+      "acceptanceQuestion": "إن لم يتغير قرار اللاعب جذريًا عن تتبع المجموعة أو التسلسل فحوّله إلى وضع مستقل",
+      "judgment": "Design-review only; no observed player score or production approval"
+    },
+    {
+      "id": "NG02",
+      "title": "الثنائي N-Back",
+      "domain": "memory",
+      "gate": "CONDITIONAL",
+      "mechanic": "تحديث الذاكرة عبر N خطوة",
+      "compare": [
+        "NG14",
+        "NG19"
+      ],
+      "acceptanceQuestion": "اختبر الملل والتدرج؛ لا تعتمد سمعة N-Back أو ادعاء ذكاء",
+      "judgment": "Design-review only; no observed player score or production approval"
+    },
+    {
+      "id": "NG03",
+      "title": "متحف الذاكرة",
+      "domain": "memory",
+      "gate": "R04_REVISED",
+      "mechanic": "تمييز تغير المشهد",
+      "compare": [
+        "NG04"
+      ],
+      "acceptanceQuestion": "اختبار فرق اكتشاف التغيير واسترجاع المواقع؛ لا ندمج ما لم يتكرر فعل اللاعب نفسه",
+      "judgment": "Design-review only; no observed player score or production approval"
+    },
+    {
+      "id": "NG04",
+      "title": "قصر الذاكرة",
+      "domain": "memory",
+      "gate": "WAVE_3",
+      "mechanic": "تعلم ارتباطات المكان واسترجاعها",
+      "compare": [
+        "NG03",
+        "NG07"
+      ],
+      "acceptanceQuestion": "استرجاع من غياب العناصر لا مقارنة صورتين؛ اختبر استراتيجية المسار",
+      "judgment": "Design-review only; no observed player score or production approval"
+    },
+    {
+      "id": "NG05",
+      "title": "الأسماء والوجوه",
+      "domain": "memory",
+      "gate": "CONDITIONAL",
+      "mechanic": "ارتباط اسم ووجه وتفاصيل",
+      "compare": [
+        "NG03",
+        "NG04"
+      ],
+      "acceptanceQuestion": "اختبر أصالة الارتباط، تجنب أي استنتاج عن الأشخاص أو سماتهم الحساسة؛ دمج لو مجرد استرجاع",
+      "judgment": "Design-review only; no observed player score or production approval"
+    },
+    {
+      "id": "NG06",
+      "title": "لا تنسَ!",
+      "domain": "executive",
+      "gate": "WAVE_2",
+      "mechanic": "ذاكرة النوايا المستقبلية أثناء مهمة مستمرة",
+      "compare": [
+        "NG17",
+        "NG14"
+      ],
+      "acceptanceQuestion": "مهمة أساسية ثابتة ونية مستقبلية؛ افصل أداء المهمتين وتجنب خداع التوقيت",
+      "judgment": "Design-review only; no observed player score or production approval"
+    },
+    {
+      "id": "NG07",
+      "title": "الخريطة المقلوبة",
+      "domain": "spatial",
+      "gate": "R04_REVISED",
+      "mechanic": "تحويل إطار مكاني محفوظ",
+      "compare": [
+        "NG08",
+        "NG09"
+      ],
+      "acceptanceQuestion": "اختبار التحويل الذهني لا مجرد تذكر الموضع",
+      "judgment": "Design-review only; no observed player score or production approval"
+    },
+    {
+      "id": "NG08",
+      "title": "المدينة الدوارة",
+      "domain": "spatial",
+      "gate": "WAVE_3",
+      "mechanic": "ملاحة وتغير المنظور",
+      "compare": [
+        "NG07",
+        "NG11"
+      ],
+      "acceptanceQuestion": "طرق واتجاهات جديدة لا إعادة تسمية الخريطة المقلوبة",
+      "judgment": "Design-review only; no observed player score or production approval"
+    },
+    {
+      "id": "NG09",
+      "title": "طي الورق",
+      "domain": "spatial",
+      "gate": "WAVE_2",
+      "mechanic": "طي وتحول هندسي",
+      "compare": [
+        "NG07"
+      ],
+      "acceptanceQuestion": "اختبر أكثر من تحويل ووجود جواب وحيد؛ لا يكفي تغيير مواضع قطع",
+      "judgment": "Design-review only; no observed player score or production approval"
+    },
+    {
+      "id": "NG10",
+      "title": "محقق الأنماط",
+      "domain": "reasoning",
+      "gate": "WAVE_2",
+      "mechanic": "اكتشاف قاعدة من أنماط مولدة",
+      "compare": [
+        "NG18",
+        "NG22"
+      ],
+      "acceptanceQuestion": "برهن التفرد وعدد القواعد المتوافقة؛ أزل أسئلة التخمين",
+      "judgment": "Design-review only; no observed player score or production approval"
+    },
+    {
+      "id": "NG11",
+      "title": "ورشة التخطيط",
+      "domain": "executive",
+      "gate": "CONDITIONAL",
+      "mechanic": "التخطيط المسبق للأوامر",
+      "compare": [
+        "NG08",
+        "NG25"
+      ],
+      "acceptanceQuestion": "اختبر ما إذا كان أفضل كمحرك مستقل أو تحدٍ فرعي؛ لا تكرر الألغاز القصصية",
+      "judgment": "Design-review only; no observed player score or production approval"
+    },
+    {
+      "id": "NG12",
+      "title": "عين الصقر",
+      "domain": "speed",
+      "gate": "WAVE_2",
+      "mechanic": "إدراك سريع وتمييز قصير العرض",
+      "compare": [
+        "NG16",
+        "NG24"
+      ],
+      "acceptanceQuestion": "معايرة زمن العرض الفعلي والتأخير؛ دقة قبل سرعة؛ وضع غير موقوت منفصل",
+      "judgment": "Design-review only; no observed player score or production approval"
+    },
+    {
+      "id": "NG13",
+      "title": "أوركسترا الذاكرة",
+      "domain": "memory",
+      "gate": "WAVE_2",
+      "mechanic": "استرجاع تسلسل سمعي أو بصري",
+      "compare": [
+        "NG01",
+        "NG19"
+      ],
+      "acceptanceQuestion": "مقارنة وضع اللحن بتسلسل الإضاءة؛ لا توحد درجات أوضاع مختلفة",
+      "judgment": "Design-review only; no observed player score or production approval"
+    },
+    {
+      "id": "NG14",
+      "title": "المرآة والمواقع",
+      "domain": "memory",
+      "gate": "CONDITIONAL",
+      "mechanic": "حكم تماثل متداخل مع حفظ موضع",
+      "compare": [
+        "NG02",
+        "NG06"
+      ],
+      "acceptanceQuestion": "التكلفة الذهنية وحدها لا تعني المتعة؛ لا تعتمد إذا كانت واجهة مزدوجة مرهقة",
+      "judgment": "Design-review only; no observed player score or production approval"
+    },
+    {
+      "id": "NG15",
+      "title": "السائق اليقظ",
+      "domain": "attention",
+      "gate": "WAVE_3",
+      "mechanic": "تحكم مستمر مع مهمة ثانوية",
+      "compare": [
+        "NG21",
+        "NG25"
+      ],
+      "acceptanceQuestion": "تحقق من التحكم باللمس والاستجابة المتزامنة وغياب العقاب بسبب تأخر الجهاز",
+      "judgment": "Design-review only; no observed player score or production approval"
+    },
+    {
+      "id": "NG16",
+      "title": "الرادار",
+      "domain": "attention",
+      "gate": "WAVE_3",
+      "mechanic": "بحث بصري بحسب قاعدة",
+      "compare": [
+        "NG12",
+        "NG17"
+      ],
+      "acceptanceQuestion": "قارن مسح المشهد بالعرض الخاطف؛ اختر أهدافًا غير لونية وحدها",
+      "judgment": "Design-review only; no observed player score or production approval"
+    },
+    {
+      "id": "NG17",
+      "title": "ساحة التحويل",
+      "domain": "executive",
+      "gate": "WAVE_2",
+      "mechanic": "تبديل القواعد وكبح الاستجابة",
+      "compare": [
+        "NG06",
+        "NG16"
+      ],
+      "acceptanceQuestion": "قارن تجارب التبديل والتكرار؛ لا يصبح مجرد فرز سريع",
+      "judgment": "Design-review only; no observed player score or production approval"
+    },
+    {
+      "id": "NG18",
+      "title": "محقق القواعد",
+      "domain": "reasoning",
+      "gate": "CONDITIONAL",
+      "mechanic": "الاستدلال من مقدمات",
+      "compare": [
+        "NG10",
+        "NG22",
+        "NG23"
+      ],
+      "acceptanceQuestion": "يحتاج بنك حالات مولد لا أسئلة لفظية مدرسية؛ دمج إذا تشابه الاستدلال",
+      "judgment": "Design-review only; no observed player score or production approval"
+    },
+    {
+      "id": "NG19",
+      "title": "حمولة القبطان",
+      "domain": "memory",
+      "gate": "CONDITIONAL",
+      "mechanic": "تحديث كمية مخفية",
+      "compare": [
+        "NG02",
+        "NG24"
+      ],
+      "acceptanceQuestion": "اختبار أنه ليس تمرين جمع وطرح متنكرًا؛ إذا ضعف أعِد صياغته",
+      "judgment": "Design-review only; no observed player score or production approval"
+    },
+    {
+      "id": "NG20",
+      "title": "نافذة الإشارة",
+      "domain": "speed",
+      "gate": "CONDITIONAL",
+      "mechanic": "التوقيت الحركي وكبح الاندفاع",
+      "compare": [
+        "NG12",
+        "NG15"
+      ],
+      "acceptanceQuestion": "اختبار أن الجولات تتطلب قرارًا وليس رد فعل واحدًا متكررًا؛ فصل التأخير التقني",
+      "judgment": "Design-review only; no observed player score or production approval"
+    },
+    {
+      "id": "NG21",
+      "title": "سرب الفراشات",
+      "domain": "attention",
+      "gate": "R04_REVISED",
+      "mechanic": "تتبع مجموعة متطابقة متحركة",
+      "compare": [
+        "NG01",
+        "NG15"
+      ],
+      "acceptanceQuestion": "تباعد المسارات، عدد الأهداف، زمن الحركة؛ فصلها عن حفظ الترتيب",
+      "judgment": "Design-review only; no observed player score or production approval"
+    },
+    {
+      "id": "NG22",
+      "title": "مختبر السببية",
+      "domain": "reasoning",
+      "gate": "R04_REVISED",
+      "mechanic": "استنتاج سببي بالتدخل",
+      "compare": [
+        "NG23",
+        "NG18"
+      ],
+      "acceptanceQuestion": "اختبار تجربة تغيير نظام لا مجرد شراء معلومة",
+      "judgment": "Design-review only; no observed player score or production approval"
+    },
+    {
+      "id": "NG23",
+      "title": "ثمن المعلومة",
+      "domain": "reasoning",
+      "gate": "R04_REVISED",
+      "mechanic": "استدلال اقتصادي باختيار أدلة",
+      "compare": [
+        "NG22",
+        "NG10"
+      ],
+      "acceptanceQuestion": "قارن تكلفة الأدلة والاستراتيجية والعودة الطوعية مع السببية",
+      "judgment": "Design-review only; no observed player score or production approval"
+    },
+    {
+      "id": "NG24",
+      "title": "عين التقدير",
+      "domain": "speed",
+      "gate": "WAVE_3",
+      "mechanic": "تقدير الكم والحجم والمدة",
+      "compare": [
+        "NG12",
+        "NG19"
+      ],
+      "acceptanceQuestion": "قياس الخطأ المطلق والنسبي من دون السماح بالعد؛ لا تخلط الكمية بزمن الشاشة",
+      "judgment": "Design-review only; no observed player score or production approval"
+    },
+    {
+      "id": "NG25",
+      "title": "محطة الأولويات",
+      "domain": "executive",
+      "gate": "R04_REVISED",
+      "mechanic": "جدولة الموارد والمواعيد",
+      "compare": [
+        "NG11",
+        "NG15"
+      ],
+      "acceptanceQuestion": "تأكد أن المفاضلة بين الأهداف هي قلب اللعبة؛ أحداث لاحقة بمرجع عادل",
+      "judgment": "Design-review only; no observed player score or production approval"
+    }
+  ],
+  "archivePolicy": "All 42 historical IDs remain preserved through R01 crosswalk. No new candidate added merely to increase count.",
+  "decisionRule": "No final retain/delete from theoretical ratings alone. Test game loops, compare close families, defer weak candidates from production; no historical deletion."
+}
