@@ -1,0 +1,37 @@
+import json,sys
+from pathlib import Path
+from playwright.sync_api import sync_playwright, expect
+engine=sys.argv[1]
+url='http://127.0.0.1:8765/'
+out=Path('preview-qa')/engine;out.mkdir(parents=True,exist_ok=True)
+with sync_playwright() as p:
+    browser=getattr(p,engine).launch()
+    ctx=browser.new_context(viewport={'width':430,'height':932},device_scale_factor=3,has_touch=True,is_mobile=True)
+    page=ctx.new_page()
+    errors=[];failures=[]
+    page.on('pageerror',lambda e:errors.append(str(e)))
+    page.on('response',lambda r:failures.append(r.url+':'+str(r.status)) if r.status>=400 and 'favicon' not in r.url else None)
+    page.goto(url)
+    expect(page.locator('a.puzzle')).to_have_count(60)
+    links=page.locator('a.puzzle').evaluate_all('els=>els.map(e=>e.href)')
+    assert len(set(links))==60
+    page.screenshot(path=str(out/'home.png'))
+    for link in links:
+        page.goto(link)
+        expect(page.locator('.runtime-mount')).to_be_visible()
+        page.wait_for_function("document.querySelector('.runtime-mount')?.children.length>0")
+        assert 'تعذر فتح اللغز' not in page.locator('.runtime-mount').inner_text(),link
+    page.goto(url+'NEUROGENESIS/index.html')
+    expect(page.locator('a.game')).to_have_count(19)
+    page.screenshot(path=str(out/'brain.png'))
+    brain=page.locator('a.game').evaluate_all('els=>els.map(e=>e.href)')
+    for link in brain:
+        page.goto(link)
+        expected=link.split('game=')[1]
+        expect(page.locator('#game')).to_have_value(expected)
+        expect(page.locator('#round')).not_to_be_empty()
+    assert not errors,errors
+    assert not failures,failures
+    ctx.close();browser.close()
+(out/'report.json').write_text(json.dumps({'engine':engine,'puzzlesOpened':len(links),'brainRoutesOpened':len(brain),'physicalDevice':False,'scope':'entry smoke checks only'},indent=2))
+print(engine+': combined preview opened all 60 puzzle routes and 19 brain routes')
