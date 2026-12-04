@@ -1,0 +1,32 @@
+import {drawShadows} from './shadow-view.js';
+import{bind,button,ar}from'./ui.js';import{shade}from'./engine.js';
+export function createView({window, document, scope, send, assetBase, signal}) {
+function render(main,s){const d=s.definition,n=d.size,sh=s.hour===null?[]:shade(d,d.clues[s.hour]);main.innerHTML=`<p class="intro">المدخل موضع واحد يوافق القرائن الثلاث. ارتفاع كل عمود مكتوب عليه. المس ساعة لرسم ظلها، ثم المس الرمل لاختيار موضع الحفر.</p><div class="tabs">${d.clues.map((c,i)=>button('hour:'+i,`${ar(c.hour)} · ${c.shadow?'ظل':'شمس'}`,s.hour===i?'active':'')).join('')}</div><div class="scene shade-board"><div class="grid" style="grid-template-columns:repeat(${n},1fr)">${Array.from({length:n*n},(_,k)=>{const p=d.pillars.find(([x,y])=>y*n+x===k);return button('pick:'+k,p?`<img src="${assetBase}assets/painted-pillar.png" alt="عمود"><b>${ar(p[2])}</b>`:`<span>${ar(Math.floor(k/n)+1)}·${ar(k%n+1)}</span>`,'tile '+(sh.includes(k)?'shadow ':'')+(s.selected===k?'selected':''),`aria-label="صف ${Math.floor(k/n)+1} عمود ${k%n+1}${p?' ارتفاع '+p[2]:''}"`)}).join('')}</div></div><p class="small panel">${d.clues.map(c=>`${ar(c.hour)}: ${c.dx>0?'يمينًا':'يسارًا'} · ${c.scale===2?'ضعف ارتفاع العمود':'بطول العمود'} · المطلوب ${c.shadow?'ظل':'شمس'}`).join('<br>')}<br>الأعمدة لا تحجب ظلال الأعمدة الأخرى.</p><p class="small">الخانات الملوّنة تعرض ظل الساعة المختارة. القرائن تبقى كلها مطلوبة.</p>`;drawShadows(main.querySelector('.shade-board'),d,s.hour===null?null:d.clues[s.hour]);}
+
+const model = window.Engine;
+const area = document.querySelector('main');
+const feedback = document.querySelector('#feedback');
+const undo = document.querySelector('#undo');
+const check = document.querySelector('#check');
+bind(area, send, signal);
+for (const type of ['check', 'hint', 'undo', 'reset']) {
+  const control = document.getElementById(type);
+  if (control) scope.listen(control, 'click', () => send({ type }));
+}
+return {
+  setState(raw, action, error) {
+    const state = model.snapshot(raw);
+    for (const animation of area.getAnimations({ subtree: true })) animation.cancel();
+    render(area, state);
+    feedback.textContent = action.type === 'hint' ? model.hint(raw) : error || state.message;
+    feedback.dataset.phase = error ? 'error' : action.type === 'hint' ? 'hint' : state.phase;
+    undo.disabled = raw.actions.length === 0;
+    if (check) check.disabled = state.won;
+  },
+  dispose() {
+    for (const animation of area.getAnimations({ subtree: true })) animation.cancel();
+    area.replaceChildren();
+  }
+};
+
+}

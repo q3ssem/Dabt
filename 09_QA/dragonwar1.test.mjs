@@ -26,6 +26,7 @@ const witness={
 Object.assign(witness,JSON.parse(fs.readFileSync(new URL('./dragonwar1-b02-witness.json',import.meta.url))));
 Object.assign(witness,JSON.parse(fs.readFileSync(new URL('./dragonwar1-b03-witness.json',import.meta.url))));
 Object.assign(witness,JSON.parse(fs.readFileSync(new URL('./dragonwar1-b04-witness.json',import.meta.url))));
+Object.assign(witness,JSON.parse(fs.readFileSync(new URL('./dragonwar1-b05-witness.json',import.meta.url))));
 for(const p of calibration)test(p.number+' driver contract, legal witness, restore and no forged state',async()=>{
  const {createDriver}=await import('../04_PUZZLES/dragonwar1/'+p.number+'/driver.mjs');const scope=new Scope(),controller=new AbortController();const d=createDriver({target:{},scope,signal:controller.signal,services:{},manifest:{id:p.id}});assert(!d.isSolved());const original=d.serialize();assert(d.validateState(original));assert(!d.validateState({...original,state:{won:true}}));assert(!d.restore({}));assert.deepEqual(d.serialize(),original);d.dispatch({type:'hint'});assert(!d.isSolved());d.dispatch({type:'reset'});
  d.dispatch(witness[p.number][0]);const part=d.serialize();assert(d.restore(part));assert.deepEqual(d.serialize(),part);d.dispatch({type:'reset'});for(const a of witness[p.number]){assert(!d.isSolved());const r=d.dispatch(a);assert(!r?.then)}assert(d.isSolved());const saved=d.serialize();assert(d.restore(saved));assert(d.isSolved());d.dispose();assert.equal(d.dispatch({type:'reset'}),false);scope.dispose();

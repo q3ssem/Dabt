@@ -1090,5 +1090,47 @@
     "bytes": 2092346,
     "sha256": "6a6fe98235e0755795f40edf0e483b62bd5e5c0218c78c32f58630883772605f",
     "crc32": "37c4b8d8"
+  },
+  {
+    "puzzle": "020",
+    "path": "04_PUZZLES/dragonwar1/020/assets/painted-dial.png",
+    "bytes": 544141,
+    "sha256": "753107b1851614631d94e697bce4c0849438b516c67297b81c942d937c5ea6db",
+    "crc32": "9f1f0e42"
+  },
+  {
+    "puzzle": "020",
+    "path": "04_PUZZLES/dragonwar1/020/assets/painted-pillar.png",
+    "bytes": 215784,
+    "sha256": "61f2cb963e2fdc9f8847b8970f6ef686abc950e05405c9b7c83aaece74780356",
+    "crc32": "391fd59a"
+  },
+  {
+    "puzzle": "020",
+    "path": "04_PUZZLES/dragonwar1/020/assets/painted-sandstone.png",
+    "bytes": 917323,
+    "sha256": "4a589729753614e19251b69ad5d8fae12a91834f219247aa1f75d3f6fac278ca",
+    "crc32": "e64c32a6"
+  },
+  {
+    "puzzle": "020",
+    "path": "04_PUZZLES/dragonwar1/020/assets/tajawal-arabic-400-normal.woff2",
+    "bytes": 8932,
+    "sha256": "6c9081fd00db08800850fa7d214593aa94992be5159e97557aa60197252cb95a",
+    "crc32": "5a0a306e"
+  },
+  {
+    "puzzle": "020",
+    "path": "04_PUZZLES/dragonwar1/020/assets/tajawal-arabic-700-normal.woff2",
+    "bytes": 9024,
+    "sha256": "fa5e72326681abee3a4952be582e1c2c2abb27932ef262610c078ce89541f919",
+    "crc32": "c9ee18a8"
+  },
+  {
+    "puzzle": "020",
+    "path": "04_PUZZLES/dragonwar1/020/assets/ward_full.png",
+    "bytes": 2092346,
+    "sha256": "6a6fe98235e0755795f40edf0e483b62bd5e5c0218c78c32f58630883772605f",
+    "crc32": "37c4b8d8"
   }
 ]

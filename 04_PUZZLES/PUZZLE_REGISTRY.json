@@ -23,7 +23,8 @@
     "pz_aecho",
     "pz_arelic",
     "pz_aring",
-    "pz_aroot"
+    "pz_aroot",
+    "pz_ashade"
   ],
   "approval": "PENDING_INDEPENDENT_REVIEW",
   "puzzles": [
@@ -754,14 +755,24 @@
       ],
       "catalogVisibility": "normal",
       "sourceGroup": "atheran",
-      "integrationStatus": "NOT_INTEGRATED",
-      "identityVerification": "PENDING_SOURCE_VERIFICATION",
+      "integrationStatus": "ADAPTER_IMPLEMENTED",
+      "identityVerification": "APPROVED_SOURCE_AND_CATALOG",
       "browserStatus": "NOT_EXECUTED",
-      "legacySaveKeys": [],
+      "legacySaveKeys": [
+        "mindlab6:experimental-rebuild:work:CLEAN_WORK_020_R01"
+      ],
       "centralSaveKey": "mindlab6:pz_ashade",
       "progressNamespace": "dragonwar1-library",
       "historicalMigration": "NOT_APPROVED_NOT_APPLIED",
-      "assets": []
+      "assets": [
+        "04_PUZZLES/dragonwar1/020/assets/painted-dial.png",
+        "04_PUZZLES/dragonwar1/020/assets/painted-pillar.png",
+        "04_PUZZLES/dragonwar1/020/assets/painted-sandstone.png",
+        "04_PUZZLES/dragonwar1/020/assets/tajawal-arabic-400-normal.woff2",
+        "04_PUZZLES/dragonwar1/020/assets/tajawal-arabic-700-normal.woff2",
+        "04_PUZZLES/dragonwar1/020/assets/ward_full.png"
+      ],
+      "sourcePackageSha256": "832cf3f5d9e30afd99127329bdeee2c8f2ea0171b6f3ee3edbf418d09f3f69e7"
     },
     {
       "historicalNumber": "021",
