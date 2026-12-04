@@ -84,3 +84,34 @@ with sync_playwright() as p, tempfile.TemporaryDirectory() as profile:
         assert not errors,errors
         ctx.close()
     print(f'{engine}: PASS injected progress-write failure, persisted solution, browser restart recovery and no duplicate achievement')
+
+    # G03 navigation: isolated storage, actual application URL, no production puzzle loaded.
+    with tempfile.TemporaryDirectory() as app_profile:
+        ctx=browser.launch_persistent_context(app_profile,**opts)
+        page=ctx.pages[0]
+        page.on('pageerror',lambda e: errors.append(str(e)))
+        page.goto('http://127.0.0.1:8765/03_APPLICATION/index.html')
+        expect(page.locator('main h2')).to_have_text('لكل لغز حكاية')
+        page.locator('nav [data-page="campaign"]').tap()
+        expect(page.locator('.chapter')).to_have_count(4)
+        for index, count in enumerate([21,19,21,24]):
+            page.locator('.chapter').nth(index).tap()
+            expect(page.locator('.station')).to_have_count(count)
+            page.locator('.back').tap()
+        page.locator('nav [data-page="library"]').tap()
+        expect(page.locator('.card')).to_have_count(5)
+        for index,count in enumerate([19,8,11,19,21]):
+            page.locator('.card').nth(index).tap()
+            expect(page.locator('.station')).to_have_count(count)
+            assert not any(s in page.locator('main').inner_text() for s in ['أجراس الحطام','الخريطة الممزقة','كوكبة المعبد','وادي الهياكل'])
+            page.locator('.back').tap()
+        page.locator('nav [data-page="brain"]').tap()
+        expect(page.locator('main h2')).to_have_text('ألعاب العقل')
+        page.locator('#sound').tap()
+        expect(page.locator('#sound')).to_have_attribute('aria-pressed','true')
+        page.locator('#sound').tap()
+        expect(page.locator('#sound')).to_have_attribute('aria-pressed','false')
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+        assert not errors,errors
+        ctx.close()
+    print(f'{engine}: PASS G03 application navigation, 85 historical stations, library visibility, sound controls, mobile width')
