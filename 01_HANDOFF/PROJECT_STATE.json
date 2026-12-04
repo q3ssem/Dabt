@@ -1,22 +1,43 @@
 {
   "project": "MindLab 6 Project Zero",
-  "phase": "G02 hardening; Node regression green; browser and integration pending",
+  "phase": "G02 recovery regression green; final browser re-run and device checks",
   "puzzlesImported": 0,
-  "coreImplemented": "partial; session-scoped audio, immutable registry, lifecycle, storage and timer foundations",
+  "coreImplemented": "session host, scoped resources, registry, audio, persistence, recoverable pending completion",
   "application": "shell",
   "catalog": "planning plus standalone digest verification",
   "testsExecuted": true,
   "testEvidence": {
-    "commit": "1566b9de90c3ae705b1d478c2b2c41f169d16f88",
-    "run": 47291945624,
-    "job": 144902201010,
-    "passed": 19,
+    "commit": "60135ebb53476d49fe9de89810540fba9f17e050",
+    "run": 47293622267,
+    "job": 144907735188,
+    "passed": 27,
     "failed": 0,
     "skipped": 0,
-    "durationMs": 84.503048,
-    "environment": "Node on GitHub Actions",
-    "simulatedLifecycleCycles": 100
+    "durationMs": 186.027227,
+    "browser": {
+      "browser (chromium)": {
+        "job": 144907735664,
+        "status": "completed",
+        "conclusion": "success",
+        "evidence": [
+          "2026-12-04T07:59:41.1250779Z chromium: PASS actual HTTP, touch, persistent browser restart, completion, 30 reopen cycles, timer/frame cleanup, no page errors"
+        ]
+      },
+      "browser (webkit)": {
+        "job": 144907735742,
+        "status": "in_progress",
+        "conclusion": null
+      }
+    }
   },
+  "previousBrowserEvidence": {
+    "commit": "1f459fcafd843be2ba1ec6dfcb874aa3e9506feb",
+    "run": 47293094606,
+    "chromium": "pass",
+    "webkit": "pass",
+    "cyclesPerBrowser": 30
+  },
+  "physicalDevice": "NOT_EXECUTED",
   "release": "not-published",
-  "next": "complete host-owned save/progress, contract validation, real HTTP browser and frame/audio lifecycle QA; G03-G05"
+  "next": "verify latest browser results; test interrupted completion in real browser; memory/device and cross-tab limitations; G03-G05"
 }
