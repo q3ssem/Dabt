@@ -12,5 +12,12 @@
     "status": "IMPLEMENTED_PENDING_CI_AND_HUMAN_QA",
     "evidence": "07_LAB/NEUROGENESIS/R03/README.md",
     "decision": "review real UI witness and human pilot before art or production approval"
+  },
+  {
+    "id": "NEUROGENESIS_R04",
+    "hypothesis": "Correcting inference leakage and filtering trivial rounds yields stronger candidate mechanics",
+    "status": "REVISED_RESEARCH_CANDIDATE_CI_AND_HUMAN_QA_PENDING",
+    "evidence": "07_LAB/NEUROGENESIS/R04/COURT_REPORT.md",
+    "decision": "hold production; independently validate revised browser evidence and human replay"
   }
 ]
