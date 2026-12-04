@@ -1,9 +1,9 @@
 {
   "project": "MindLab 6 Project Zero",
-  "phase": "G03 — original navigation recovery and layout",
+  "phase": "G03 — content-independent navigation and catalog validation",
   "puzzlesImported": 0,
   "coreImplemented": "session host, scoped resources, registry, audio, persistence, recoverable pending completion",
-  "application": "initial RTL application with recovered six library folders and four-across chapter grid",
+  "application": "RTL shell, public catalog search, browser routes, six library sections, chapter grids, journal placeholder",
   "catalog": "planning plus standalone digest verification",
   "testsExecuted": true,
   "testEvidence": {
@@ -44,7 +44,7 @@
   "physicalDevice": "NOT_EXECUTED",
   "memoryMeasurement": "NOT_EXECUTED",
   "release": "not-published",
-  "next": "Check latest QA; polish illustrated chapter and category assets; preserve story conditions and map distinct station engines; approve integration later",
+  "next": "Check latest browser QA, then visual shell, data-driven chapter covers, accessibility and station progression contract. Do not freeze new Seven Seas story or characters.",
   "g03": {
     "puzzleIdentities": 86,
     "historicalVisible": 72,
@@ -55,13 +55,40 @@
       21,
       24
     ],
-    "verifiedPriorRun": 47295728953,
-    "latestCommit": "5abd5505098b16980df06db2b095ffc5c7a6f359",
+    "verifiedPriorRun": 47296865731,
+    "latestCommit": "8adbed946e9f10050974dd16e57817d777f4fbc0",
     "latestRuns": [
       {
-        "id": 47296865731,
-        "status": "in_progress",
-        "conclusion": null
+        "id": 47300434381,
+        "jobs": [
+          {
+            "name": "browser (chromium)",
+            "id": 144930323977,
+            "status": "completed",
+            "conclusion": "success",
+            "evidence": [
+              "2026-12-04T08:46:51.5418715Z chromium: PASS G03 application navigation, 85 historical stations, library visibility, sound controls, mobile width"
+            ]
+          },
+          {
+            "name": "core",
+            "id": 144930324532,
+            "status": "completed",
+            "conclusion": "success",
+            "evidence": [
+              "2026-12-04T08:46:22.8199877Z # tests 31",
+              "2026-12-04T08:46:22.8201415Z # pass 31",
+              "2026-12-04T08:46:22.8202217Z # fail 0",
+              "2026-12-04T08:46:22.8203812Z # skipped 0"
+            ]
+          },
+          {
+            "name": "browser (webkit)",
+            "id": 144930324636,
+            "status": "in_progress",
+            "conclusion": null
+          }
+        ]
       }
     ],
     "art": "pending",
@@ -76,6 +103,8 @@
     "classificationPending": [
       "pz_scale"
     ],
-    "puzzlesImported": 0
+    "puzzlesImported": 0,
+    "scopeNote": "86 library identities plus 21 distinct Seven Seas and 24 side stations; workshop coverage and engine reuse must be verified; no import",
+    "next": "Check latest browser QA, then visual shell, data-driven chapter covers, accessibility and station progression contract. Do not freeze new Seven Seas story or characters."
   }
 }
