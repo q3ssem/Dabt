@@ -16,3 +16,14 @@ Source 001–005: Drive `1iaYbOTel0cwRLJRp9LGOXKZqTKOw8yxc`, 56,815,695 bytes, S
 Finish real app UI checks for 001–005 before generalizing adapter design. Record visual evidence and test results. Build the 86-entry integration ledger with original station mappings and hidden 073/076. Import subsequent exact-ledger ranges in order after calibration. Preserve the owner's open defects and inactive rule studies.
 
 GitHub writing is blocked by unavailable account authentication. Owner authorized Drive checkpoint delivery for later upload from another account. No remote push or PR exists yet. Use the packaged Git bundle/working source to resume, then push only this integration branch. Do not merge, publish, modify main or move Drive folders.
+
+
+## Batch 002 checkpoint
+
+001–010 now have adapters and each reached legal UI success inside PROJECT ZERO in Chromium. Partial state restored on reload in all ten. 001 also library exit/re-entry and success reload; native pointer drags passed in 002, 005 and 006 (006 then restored from drag state). 004 legal UI witness used keyboard accessibility controls, not a touch claim. Node now 44/44. 006–010 original engines are unchanged. No WebKit or physical iPhone run performed. Browser screenshots are actual 430×932 CSS viewport crops, not DPR3 evidence.
+
+86-entry registry records original catalog visibility, source release, campaign/side station bindings and save keys; 033 and 052 have historical/catalog title differences flagged for source verification. 073, 076 remain owner-hidden; 063–067 retain secret access, 085 legacy-hidden-review. Neither campaign routes nor these original visibility flags changed.
+
+Drive checkpoint 99ecb09: source ZIP `15yCDC-nVVhRB7vxUVg0ApAMLXngFoaGy`; incremental Git bundle `1YU8FFkhNaD1BRrWbarM3dWz5b9FYDOCY`. New checkpoint supersedes work contents without deleting prior checkpoint.
+
+Next: import exact 011–015 OWNER_V13 package from V15 ledger; do not rescan archived sources. Calibration has partial browser coverage only. Complete missing mandatory cases while progressing; maintain honest matrix. 011–086 NOT_INTEGRATED.

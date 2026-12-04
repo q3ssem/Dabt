@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "status": "PARTIAL_NOT_ACCEPTED",
+  "httpApplication": "03_APPLICATION/index.html#puzzle/<historicalId>",
+  "node": "44/44 PASS",
+  "browser": "Chromium",
+  "viewportCss": [
+    430,
+    932
+  ],
+  "dpr3": "NOT_EXECUTED",
+  "webkit": "NOT_EXECUTED",
+  "physicalIPhone": "NOT_EXECUTED",
+  "audioAudibility": "NOT_EXECUTED",
+  "pointerCancel": "NOT_EXECUTED",
+  "heapLeakMeasurement": "NOT_EXECUTED",
+  "browserRestart": "NOT_EXECUTED; reload only",
+  "legalUiWin": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "partialReload": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "nativePointerDrag": [
+    2,
+    5,
+    6
+  ],
+  "successReload": [
+    1
+  ],
+  "libraryExitReturn": [
+    1
+  ],
+  "sourcePackages": [
+    {
+      "range": "001–005",
+      "sha256": "57a42ff32269c8d509b76d9dbf67d1e3b98774ad88972c877ad7b02b3c4ef2cd",
+      "crc32": "ed05157e",
+      "bytes": 56815695,
+      "zipMembers": "CRC_PASS",
+      "ledgerFingerprint": "MATCH"
+    },
+    {
+      "range": "006–010",
+      "sha256": "27dc183d213d7e85c0ffde2979cd89b29865568a387d78703224c76c5b2c960b",
+      "crc32": "3271e96e",
+      "bytes": 76710858,
+      "zipMembers": "CRC_PASS",
+      "ledgerFingerprint": "ABSENT_FROM_V15; computed fingerprint, not reference match"
+    }
+  ],
+  "nodeFaultRecovery": "Real 001 driver with failing progress storage; pending success restored and recorded once; campaign unchanged",
+  "openDefects": [
+    "049/050 logical depth",
+    "063 symbolic nature",
+    "064/065 depth",
+    "038/059/064/065 inactive rule studies excluded",
+    "Human difficulty calibration pending",
+    "Independent court pending",
+    "Device and audio pending"
+  ]
+}

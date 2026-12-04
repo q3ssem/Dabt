@@ -1,3 +1,4 @@
+import fs from 'node:fs';
 import test from 'node:test';import assert from 'node:assert/strict';
 import {Scope}from'../02_CORE/scope.js';import {Registry}from'../02_CORE/registry.js';import {Host}from'../02_CORE/host.js';import {SaveStore}from'../02_CORE/save.js';import {Progress}from'../02_CORE/progress.js';
 import {calibration}from'../04_PUZZLES/dragonwar1/register.mjs';
@@ -8,9 +9,25 @@ const witness={
 '003':[0,1,3,4,6,8].map(i=>({type:'rotate',i})),
 '004':[[1,-1],[2,-2],[4,-1],[6,1],[7,2],[9,2],[5,2],[0,1],[10,-4],[0,-1],[5,-2],[7,-3],[9,-3],[2,1],[5,2],[8,3],[0,3],[5,-2],[9,1],[10,3],[6,-1],[5,-1],[0,2]].map(([i,n])=>({type:'move',i,n})),
 '005':[1,5,2,4].flatMap((v,i)=>Array.from({length:v},()=>({type:'turn',i,delta:1}))).concat({type:'submit'})};
+Object.assign(witness,JSON.parse(fs.readFileSync(new URL('./dragonwar1-b02-witness.json',import.meta.url))));
 for(const p of calibration)test(p.number+' driver contract, legal witness, restore and no forged state',async()=>{
  const {createDriver}=await import('../04_PUZZLES/dragonwar1/'+p.number+'/driver.mjs');const scope=new Scope(),controller=new AbortController();const d=createDriver({target:{},scope,signal:controller.signal,services:{},manifest:{id:p.id}});assert(!d.isSolved());const original=d.serialize();assert(d.validateState(original));assert(!d.validateState({...original,state:{won:true}}));assert(!d.restore({}));assert.deepEqual(d.serialize(),original);d.dispatch({type:'hint'});assert(!d.isSolved());d.dispatch({type:'reset'});
  d.dispatch(witness[p.number][0]);const part=d.serialize();assert(d.restore(part));assert.deepEqual(d.serialize(),part);d.dispatch({type:'reset'});for(const a of witness[p.number]){assert(!d.isSolved());const r=d.dispatch(a);assert(!r?.then)}assert(d.isSolved());const saved=d.serialize();assert(d.restore(saved));assert(d.isSolved());d.dispose();assert.equal(d.dispatch({type:'reset'}),false);scope.dispose();
 });
 test('library progress cannot modify campaign achievements',()=>{const s=storage(),campaign=new Progress(s),library=new Progress(s,{namespace:'dragonwar1-library'});assert(library.record('pz_tpath',{isSolved:()=>true}));assert.deepEqual(campaign.list(),[]);assert.deepEqual(new Progress(s).list(),[]);assert.deepEqual(new Progress(s,{namespace:'dragonwar1-library'}).list(),['pz_tpath']);assert(!library.record('pz_tpath',{isSolved:()=>true}))});
 test('UI action lease dispatches through Host and expires after navigation',async()=>{let lease,n=0;const r=new Registry();r.register({id:'pz_test',version:'1'},async()=>({createDriver({services}){lease=services.dispatch;return {mount(){},dispose(){},snapshot:()=>n,dispatch:a=>n+=a,isSolved:()=>false}}}));const target={ownerDocument:{createElement:()=>({remove(){}})},appendChild(){}};const h=new Host(r);await h.open('pz_test',target);lease(2);assert.equal(h.snapshot(),2);h.close();assert.throws(()=>lease(3),/expired/);assert.equal(n,2)});
+test('real driver retains pending completion across failed progress write and rewards once',async()=>{
+ const map=new Map();let fail=true;
+ const s={getItem:k=>map.get(k)??null,setItem(k,v){if(fail&&k.includes(':progress:'))throw Error('quota');map.set(k,v)}};
+ const r=new Registry(),{createDriver}=await import('../04_PUZZLES/dragonwar1/001/driver.mjs');
+ r.register({id:'pz_tpath',version:'calibration-test'},async()=>({createDriver(options){const driver=createDriver(options);driver.mount=()=>{};return driver}}));
+ const target={ownerDocument:{createElement:()=>({remove(){}})},appendChild(){}};
+ const save=new SaveStore(s),library=()=>new Progress(s,{namespace:'dragonwar1-library'});
+ const first=new Host(r,{save,progress:library()});await first.open('pz_tpath',target);
+ for(const a of witness['001'])first.dispatch(a);
+ assert.deepEqual(library().list(),[]);assert.equal(JSON.parse(map.get('mindlab6:pz_tpath')).pendingCompletion,true);first.close();
+ fail=false;const second=new Host(r,{save,progress:library()});await second.open('pz_tpath',target);
+ assert.deepEqual(library().list(),['pz_tpath']);assert.equal(JSON.parse(map.get('mindlab6:pz_tpath')).pendingCompletion,false);
+ second.checkpoint();second.close();const third=new Host(r,{save,progress:library()});await third.open('pz_tpath',target);
+ assert.deepEqual(library().list(),['pz_tpath']);assert.deepEqual(new Progress(s).list(),[]);third.close();
+});
