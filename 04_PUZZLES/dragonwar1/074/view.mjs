@@ -1,0 +1,54 @@
+
+import {frequencySequence} from '../../../02_CORE/tone.js';
+import level from './definition.mjs';
+
+export function createView({window,document,scope,signal,send,assetBase,audio}) {
+const A=assetBase+'assets/', glyph=['','●','▲','■','◆'];
+function authoredView(L,engine,act,play,listen){
+ const root=document.querySelector('#game'), board=document.querySelector('#board'), info=document.querySelector('#info'), message=document.querySelector('#message');let start=null,control=null;
+ const img=(f,cls='')=>{let i=document.createElement('img');i.src=A+f;i.className=cls;i.alt='';i.draggable=false;return i;};
+ function button(label,fn,cls=''){let b=document.createElement('button');b.type='button';b.className=cls;b.setAttribute('aria-label',label);b.addEventListener('click',fn);return b;}
+ function build(){document.querySelector('h1').textContent=L.title;document.querySelector('#leader').src=A+L.leader+'_welcome.png';document.querySelector('#rules').textContent=L.number===72?'اسحب القارب؛ ينزلق حتى الشعاب أو الحافة. بلغ الخليج في '+L.limit+' حركات.':L.number===73?'صِل المقاطع بتداخل رمزين، ثم اعكس اللحن إن كان طوله فرديًا.':'حرّك الأذرع لتطابق الرموز عند الأعلى. كل ذراع يحرّك حلقات مترابطة.';
+ if(L.number===72){board.className='reef';board.style.backgroundImage=`url(${A}lagoon_water.jpg)`;for(let p=0;p<L.cols*L.rows;p++){let c=document.createElement('div');c.className='cell';c.dataset.cell=p;if(L.rocks.includes(p))c.append(img('coral_'+(L.rocks.indexOf(p)%4)+'.png'));if(p===L.goal)c.append(img('hidden_cove.png','cove'));board.append(c);}let boat=img('boat_top.png','boat');boat.id='boat';boat.alt='القارب';boat.tabIndex=0;board.append(boat);boat.addEventListener('pointerdown',e=>{start=[e.clientX,e.clientY];boat.setPointerCapture(e.pointerId);});boat.addEventListener('pointerup',e=>{if(!start)return;let dx=e.clientX-start[0],dy=e.clientY-start[1];start=null;if(Math.max(Math.abs(dx),Math.abs(dy))<15)return;act({type:'move',value:Math.abs(dx)>Math.abs(dy)?dx>0?1:3:dy>0?2:0});});boat.addEventListener('pointercancel',()=>start=null);boat.addEventListener('keydown',e=>{let d=['ArrowUp','ArrowRight','ArrowDown','ArrowLeft'].indexOf(e.key);if(d>=0){e.preventDefault();act({type:'move',value:d});}});}
+ else if(L.number===73){board.className='bells';let clues=document.createElement('div');clues.className='clues';L.fragments.forEach((f,i)=>{let b=button('استمع للمقطع '+(i+1),()=>listen(f,b),'clue');b.dataset.fragment=i;b.innerHTML=`<span>المقطع ${i+1} · استمع</span><b dir="ltr">${f.map(v=>glyph[v]).join(' ')}</b>`;clues.append(b);});board.append(clues,img('bell_archway_4.png','arch'));let row=document.createElement('div');row.className='bellrow';for(let v=1;v<=4;v++){let b=button('جرس '+v,()=>act({type:'ring',value:v}),'bell');b.dataset.bell=v;b.append(img('bell_'+v+'.png'));let t=document.createElement('b');t.textContent=glyph[v];b.append(t);row.append(b);}board.append(row);let input=document.createElement('div');input.id='sequence';input.dir='ltr';board.append(input);let check=button('تحقق من اللحن',()=>act({type:'submit'}),'check');check.id='check';check.textContent='تحقق من اللحن';board.append(check);}
+ else {board.className='door';let face=document.createElement('div');face.className='face';face.append(img('temple_rings_base.png','faceart'));let target=document.createElement('div');target.className='target';target.textContent='▼ Ⅰ · ▷ · Ν';face.append(target);for(let r=0;r<3;r++){let ring=document.createElement('div');ring.className='ring';ring.id='ring'+r;ring.dataset.control=r;ring.addEventListener('pointerdown',ev=>{control={id:ev.pointerId,r,x:ev.clientX,y:ev.clientY};ring.setPointerCapture(ev.pointerId)});ring.addEventListener('pointerup',ev=>{if(!control||control.id!==ev.pointerId)return;let c=control;control=null;if(Math.hypot(ev.clientX-c.x,ev.clientY-c.y)>15)act({type:'pull',value:c.r})});ring.addEventListener('pointercancel',()=>control=null);for(let i=0;i<6;i++){let t=document.createElement('span');t.textContent=L.runes[r][i];let a=(i*60-90)*Math.PI/180, radius=[42,30,18][r];t.style.left=(50+radius*Math.cos(a))+'%';t.style.top=(50+radius*Math.sin(a))+'%';ring.append(t);}face.append(ring);}const ns='http://www.w3.org/2000/svg',hit=document.createElementNS(ns,'svg');hit.setAttribute('viewBox','0 0 100 100');hit.setAttribute('class','ring-gestures');[42,30,18].forEach((rad,r)=>{const c=document.createElementNS(ns,'circle');for(const[k,v]of Object.entries({cx:50,cy:50,r:rad,fill:'none',stroke:'transparent','stroke-width':11}))c.setAttribute(k,v);c.style.pointerEvents='stroke';c.setAttribute('aria-label','دوران الحلقة '+(r+1));let gesture=null;c.addEventListener('pointerdown',e=>{gesture=[e.clientX,e.clientY,e.pointerId];c.setPointerCapture(e.pointerId)});c.addEventListener('pointerup',e=>{if(!gesture)return;const g=gesture;gesture=null;if(Math.hypot(e.clientX-g[0],e.clientY-g[1])>15){act({type:'pull',value:r});document.querySelectorAll('.ring').forEach((x,k)=>x.classList.toggle('active',!!L.levers[r][k]))}});c.addEventListener('pointercancel',()=>gesture=null);hit.append(c)});face.append(hit);board.append(face);let levers=document.createElement('div');levers.className='levers';L.levers.forEach((v,i)=>{let b=button('ذراع '+(i+1),()=>{act({type:'pull',value:i});document.querySelectorAll('.ring').forEach((x,r)=>x.classList.toggle('active',!!L.levers[i][r]))},'lever');b.dataset.lever=i;b.append(img('temple_lever.png'));let t=document.createElement('span');t.textContent=v.map((x,j)=>x?['خارجية','وسطى','داخلية'][j]:'').filter(Boolean).join(' + ');b.append(t);levers.append(b);});board.append(levers);}
+ }
+ function render(text=''){let s=engine.snapshot();if(L.number===72){let boat=document.querySelector('#boat');boat.style.left=((s.pos%6)*100/6)+'%';boat.style.top=(Math.floor(s.pos/6)*100/7)+'%';info.textContent=`الحركات ${s.moves} / ${L.limit}`;}else if(L.number===73){document.querySelector('#sequence').textContent=Array.from({length:L.length},(_,i)=>glyph[s.input[i]]||'·').join(' ');document.querySelector('#check').disabled=s.input.length!==L.length||s.submitted;info.textContent=`النغمات ${s.input.length} / ${L.length}`;}else{for(let r=0;r<3;r++)document.querySelector('#ring'+r).style.transform=`rotate(${s.offsets[r]*60}deg)`;info.textContent=`السحبات ${s.moves} / ${L.limit}`;}
+ root.dataset.state=engine.isSolved()?'success':engine.failed()?'error':'playing';message.textContent=engine.isSolved()?'أحسنت!':engine.failed()?(L.number===73?'اللحن غير مطابق؛ تراجع وعدّل المحاولة.':'نفدت الحركات المتاحة؛ تراجع وجرّب مسارًا آخر.'):text;document.querySelector('#leader').src=A+L.leader+'_'+(engine.isSolved()?'success':engine.failed()?'concerned':'welcome')+'.png';}
+ build();return {render,dispose(){board.replaceChildren();}};
+}
+  const model=window.Engine;
+  const messages=document.getElementById('message');
+  const frequencies=[0,293.66,329.63,392,440];
+  let current;
+  let generation=0;
+  async function listen(sequence, button) {
+    if (!audio) return;
+    const value=++generation;
+    const started=await audio.play(frequencySequence(sequence.map(note=>frequencies[note])));
+    if (!started||signal.aborted||value!==generation) return;
+    button.classList.add('active');
+    const done=()=>button.classList.remove('active');
+    scope.timeout(done,sequence.length*440);
+    scope.add(done);
+  }
+  const display=authoredView(level,{
+    snapshot:()=>current.state,
+    isSolved:()=>current.won,
+    failed:()=>current.failed
+  },send,()=>{},listen);
+  for(const type of ['hint','reset','undo']){
+    const button=document.getElementById(type);
+    if(button)scope.listen(button,'click',()=>send({type}));
+  }
+  return {
+    setState(raw,action,error){
+      current=model.snapshot(raw);
+      const hint=action.type==='hint';
+      display.render(error||(hint?model.hint(raw):''));
+      messages.dataset.phase=current.won?'success':error||current.failed&&!hint?'error':hint?'hint':'interact';
+      if(action.type==='ring'&&audio)audio.play(frequencySequence([frequencies[action.value]]));
+    },
+    dispose(){generation++;display.dispose();}
+  };
+}

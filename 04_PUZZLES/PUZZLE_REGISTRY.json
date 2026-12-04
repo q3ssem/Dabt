@@ -74,7 +74,12 @@
     "pz_wspore",
     "pz_xbridge",
     "pz_xcave",
-    "pz_xlock"
+    "pz_xlock",
+    "pz_xloot",
+    "pz_xreef",
+    "pz_ybell",
+    "pz_ydoor",
+    "pz_yhold"
   ],
   "approval": "PENDING_INDEPENDENT_REVIEW",
   "puzzles": [
@@ -2721,14 +2726,30 @@
       "stationBindings": [],
       "catalogVisibility": "normal",
       "sourceGroup": "seven_seas",
-      "integrationStatus": "NOT_INTEGRATED",
-      "identityVerification": "PENDING_SOURCE_VERIFICATION",
+      "integrationStatus": "ADAPTER_IMPLEMENTED",
+      "identityVerification": "APPROVED_SOURCE_AND_CATALOG",
       "browserStatus": "NOT_EXECUTED",
-      "legacySaveKeys": [],
+      "legacySaveKeys": [
+        "mindlab6:experimental-rebuild:work:pz_xloot:R01"
+      ],
       "centralSaveKey": "mindlab6:pz_xloot",
       "progressNamespace": "dragonwar1-library",
       "historicalMigration": "NOT_APPROVED_NOT_APPLIED",
-      "assets": []
+      "assets": [
+        "04_PUZZLES/dragonwar1/071/assets/calm_beige_paper.jpg",
+        "04_PUZZLES/dragonwar1/071/assets/captain_portrait.png",
+        "04_PUZZLES/dragonwar1/071/assets/leader_success.png",
+        "04_PUZZLES/dragonwar1/071/assets/leader_thinking.png",
+        "04_PUZZLES/dragonwar1/071/assets/leader_welcome.png",
+        "04_PUZZLES/dragonwar1/071/assets/sack_0_crimson.png",
+        "04_PUZZLES/dragonwar1/071/assets/sack_1_indigo.png",
+        "04_PUZZLES/dragonwar1/071/assets/sack_2_olive.png",
+        "04_PUZZLES/dragonwar1/071/assets/sack_3_terracotta.png",
+        "04_PUZZLES/dragonwar1/071/assets/sack_4_plum.png",
+        "04_PUZZLES/dragonwar1/071/assets/sack_5_teal.png",
+        "04_PUZZLES/dragonwar1/071/assets/sailor_portrait.png"
+      ],
+      "sourcePackageSha256": "23db55eb036d651d2c156705e6a007a56ab4973fac0d776a6d0d3fa2f115bc01"
     },
     {
       "historicalNumber": "072",
@@ -2741,14 +2762,31 @@
       "stationBindings": [],
       "catalogVisibility": "normal",
       "sourceGroup": "seven_seas",
-      "integrationStatus": "NOT_INTEGRATED",
-      "identityVerification": "PENDING_SOURCE_VERIFICATION",
+      "integrationStatus": "ADAPTER_IMPLEMENTED",
+      "identityVerification": "APPROVED_SOURCE_AND_CATALOG",
       "browserStatus": "NOT_EXECUTED",
-      "legacySaveKeys": [],
+      "legacySaveKeys": [
+        "mindlab6:experimental-rebuild:work:pz_xreef:R01"
+      ],
       "centralSaveKey": "mindlab6:pz_xreef",
       "progressNamespace": "dragonwar1-library",
       "historicalMigration": "NOT_APPROVED_NOT_APPLIED",
-      "assets": []
+      "assets": [
+        "04_PUZZLES/dragonwar1/072/assets/boat_top.png",
+        "04_PUZZLES/dragonwar1/072/assets/calm_beige_paper.jpg",
+        "04_PUZZLES/dragonwar1/072/assets/coral_0.png",
+        "04_PUZZLES/dragonwar1/072/assets/coral_1.png",
+        "04_PUZZLES/dragonwar1/072/assets/coral_2.png",
+        "04_PUZZLES/dragonwar1/072/assets/coral_3.png",
+        "04_PUZZLES/dragonwar1/072/assets/cove_success_scene.png",
+        "04_PUZZLES/dragonwar1/072/assets/hidden_cove.png",
+        "04_PUZZLES/dragonwar1/072/assets/lagoon_water.jpg",
+        "04_PUZZLES/dragonwar1/072/assets/ward_concerned.png",
+        "04_PUZZLES/dragonwar1/072/assets/ward_success.png",
+        "04_PUZZLES/dragonwar1/072/assets/ward_thinking.png",
+        "04_PUZZLES/dragonwar1/072/assets/ward_welcome.png"
+      ],
+      "sourcePackageSha256": "23db55eb036d651d2c156705e6a007a56ab4973fac0d776a6d0d3fa2f115bc01"
     },
     {
       "historicalNumber": "073",
@@ -2761,14 +2799,29 @@
       "stationBindings": [],
       "catalogVisibility": "owner-hidden",
       "sourceGroup": "seven_seas",
-      "integrationStatus": "NOT_INTEGRATED",
-      "identityVerification": "PENDING_SOURCE_VERIFICATION",
+      "integrationStatus": "ADAPTER_IMPLEMENTED",
+      "identityVerification": "APPROVED_SOURCE_AND_CATALOG",
       "browserStatus": "NOT_EXECUTED",
-      "legacySaveKeys": [],
+      "legacySaveKeys": [
+        "mindlab6:experimental-rebuild:work:pz_ybell:R01"
+      ],
       "centralSaveKey": "mindlab6:pz_ybell",
       "progressNamespace": "dragonwar1-library",
       "historicalMigration": "NOT_APPROVED_NOT_APPLIED",
-      "assets": []
+      "assets": [
+        "04_PUZZLES/dragonwar1/073/assets/bell_1.png",
+        "04_PUZZLES/dragonwar1/073/assets/bell_2.png",
+        "04_PUZZLES/dragonwar1/073/assets/bell_3.png",
+        "04_PUZZLES/dragonwar1/073/assets/bell_4.png",
+        "04_PUZZLES/dragonwar1/073/assets/bell_archway_4.png",
+        "04_PUZZLES/dragonwar1/073/assets/bg_paper.jpg",
+        "04_PUZZLES/dragonwar1/073/assets/rawaa_concerned.png",
+        "04_PUZZLES/dragonwar1/073/assets/rawaa_success.png",
+        "04_PUZZLES/dragonwar1/073/assets/rawaa_thinking.png",
+        "04_PUZZLES/dragonwar1/073/assets/rawaa_welcome.png",
+        "04_PUZZLES/dragonwar1/073/assets/success_scene.jpg"
+      ],
+      "sourcePackageSha256": "23db55eb036d651d2c156705e6a007a56ab4973fac0d776a6d0d3fa2f115bc01"
     },
     {
       "historicalNumber": "074",
@@ -2781,14 +2834,26 @@
       "stationBindings": [],
       "catalogVisibility": "normal",
       "sourceGroup": "seven_seas",
-      "integrationStatus": "NOT_INTEGRATED",
-      "identityVerification": "PENDING_SOURCE_VERIFICATION",
+      "integrationStatus": "ADAPTER_IMPLEMENTED",
+      "identityVerification": "APPROVED_SOURCE_AND_CATALOG",
       "browserStatus": "NOT_EXECUTED",
-      "legacySaveKeys": [],
+      "legacySaveKeys": [
+        "mindlab6:experimental-rebuild:work:pz_ydoor:R01"
+      ],
       "centralSaveKey": "mindlab6:pz_ydoor",
       "progressNamespace": "dragonwar1-library",
       "historicalMigration": "NOT_APPROVED_NOT_APPLIED",
-      "assets": []
+      "assets": [
+        "04_PUZZLES/dragonwar1/074/assets/calm_beige_paper.jpg",
+        "04_PUZZLES/dragonwar1/074/assets/nuha_concerned.png",
+        "04_PUZZLES/dragonwar1/074/assets/nuha_success.png",
+        "04_PUZZLES/dragonwar1/074/assets/nuha_thinking.png",
+        "04_PUZZLES/dragonwar1/074/assets/nuha_welcome.png",
+        "04_PUZZLES/dragonwar1/074/assets/temple_door_open_success.png",
+        "04_PUZZLES/dragonwar1/074/assets/temple_lever.png",
+        "04_PUZZLES/dragonwar1/074/assets/temple_rings_base.png"
+      ],
+      "sourcePackageSha256": "23db55eb036d651d2c156705e6a007a56ab4973fac0d776a6d0d3fa2f115bc01"
     },
     {
       "historicalNumber": "075",
@@ -2801,14 +2866,28 @@
       "stationBindings": [],
       "catalogVisibility": "normal",
       "sourceGroup": "seven_seas",
-      "integrationStatus": "NOT_INTEGRATED",
-      "identityVerification": "PENDING_SOURCE_VERIFICATION",
+      "integrationStatus": "ADAPTER_IMPLEMENTED",
+      "identityVerification": "APPROVED_SOURCE_AND_CATALOG",
       "browserStatus": "NOT_EXECUTED",
-      "legacySaveKeys": [],
+      "legacySaveKeys": [
+        "mindlab6:experimental-rebuild:work:pz_yhold:R01"
+      ],
       "centralSaveKey": "mindlab6:pz_yhold",
       "progressNamespace": "dragonwar1-library",
       "historicalMigration": "NOT_APPROVED_NOT_APPLIED",
-      "assets": []
+      "assets": [
+        "04_PUZZLES/dragonwar1/075/assets/calm_beige_paper.jpg",
+        "04_PUZZLES/dragonwar1/075/assets/hull_cutaway_frame.png",
+        "04_PUZZLES/dragonwar1/075/assets/prop_barrel.png",
+        "04_PUZZLES/dragonwar1/075/assets/prop_door_red.png",
+        "04_PUZZLES/dragonwar1/075/assets/prop_exit_hatch.png",
+        "04_PUZZLES/dragonwar1/075/assets/prop_explorer.png",
+        "04_PUZZLES/dragonwar1/075/assets/prop_gold_key.png",
+        "04_PUZZLES/dragonwar1/075/assets/prop_lever_red.png",
+        "04_PUZZLES/dragonwar1/075/assets/sea_waves_watercolor.png",
+        "04_PUZZLES/dragonwar1/075/assets/ward_welcome.png"
+      ],
+      "sourcePackageSha256": "23db55eb036d651d2c156705e6a007a56ab4973fac0d776a6d0d3fa2f115bc01"
     },
     {
       "historicalNumber": "076",

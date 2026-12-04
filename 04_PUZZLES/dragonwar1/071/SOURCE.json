@@ -1,0 +1,12 @@
+{
+  "number": "071",
+  "historicalId": "pz_xloot",
+  "sourceRelease": "ASTRA_II_B10",
+  "sourceDriveId": "1fjary2wmlKvaKFO201t14jILLUR8QkCa",
+  "packageSha256": "23db55eb036d651d2c156705e6a007a56ab4973fac0d776a6d0d3fa2f115bc01",
+  "engineSha256": "32f45dc7c7f8ac2e96836a05a00c72d65953943a54b62e1e6c6b54dbb0fe43e9",
+  "definitionSha256": "0e3fbdabd45aac8feea2d1f1b93c56286f27bd1b64bb2de5a8c6836b7c1d4730",
+  "legacySaveKeys": [
+    "mindlab6:experimental-rebuild:work:pz_xloot:R01"
+  ]
+}

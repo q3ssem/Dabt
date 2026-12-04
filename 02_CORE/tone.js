@@ -33,3 +33,14 @@ export function noteSequence(notes) {
   return Math.sin(2*Math.PI*220*2**(note/12)*time)*1800*gain;
  });
 }
+
+export function frequencySequence(frequencies) {
+ const step = 3520;
+ return wave(frequencies.length * step, (sample, rate) => {
+  const hz = frequencies[Math.floor(sample / step)];
+  if (!Number.isFinite(hz) || hz <= 0) return 0;
+  const time = (sample % step) / rate;
+  const gain = Math.max(0, Math.min(time / .015, (.32-time) / .305));
+  return Math.sin(2*Math.PI*hz*time)*1800*gain;
+ });
+}
