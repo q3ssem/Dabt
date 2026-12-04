@@ -16,8 +16,15 @@
   {
     "id": "NEUROGENESIS_R04",
     "hypothesis": "Correcting inference leakage and filtering trivial rounds yields stronger candidate mechanics",
-    "status": "REVISED_RESEARCH_CANDIDATE_CI_AND_HUMAN_QA_PENDING",
+    "status": "BROWSER_PASS_HUMAN_AND_ART_QA_PENDING",
     "evidence": "07_LAB/NEUROGENESIS/R04/COURT_REPORT.md",
     "decision": "hold production; independently validate revised browser evidence and human replay"
+  },
+  {
+    "id": "NEUROGENESIS_WAVE_2",
+    "hypothesis": "Six additional distinct game loops can generate valid research rounds",
+    "status": "RULE_MODEL_PASS_UI_PENDING",
+    "evidence": "07_LAB/NEUROGENESIS/WAVE_2/EVIDENCE.json",
+    "decision": "develop isolated interactive sessions; retain research-only"
   }
 ]
