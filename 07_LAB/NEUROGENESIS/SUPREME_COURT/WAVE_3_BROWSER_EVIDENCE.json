@@ -1,0 +1,29 @@
+{
+  "sourceCommit": "07a35d5c0586c38d847a5ccf8aea2341946de858",
+  "run": 47421836325,
+  "coreTests": 43,
+  "labTests": 13,
+  "browsers": [
+    {
+      "engine": "chromium",
+      "artifact": 15890105380,
+      "exposureMs": 1417
+    },
+    {
+      "engine": "webkit",
+      "artifact": 15888491592,
+      "exposureMs": 1407
+    }
+  ],
+  "screenshots": 34,
+  "geometryChecks": 20,
+  "minimumTargetByWidth": {
+    "320": 45,
+    "430": 48
+  },
+  "horizontalOverflowCases": 0,
+  "physicalDevice": false,
+  "opticalCalibration": false,
+  "fullTimedDriverWin": false,
+  "actualDragTest": false
+}

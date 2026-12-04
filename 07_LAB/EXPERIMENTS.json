@@ -30,8 +30,15 @@
   {
     "id": "NEUROGENESIS_WAVE_3",
     "hypothesis": "Five additional distinct mechanics generate valid bounded research rounds",
-    "status": "INTERACTIVE_SESSION_PASS_BROWSER_PENDING",
+    "status": "BROWSER_PASS_CREATIVE_REVIEW_OPEN",
     "evidence": "07_LAB/NEUROGENESIS/WAVE_3/EVIDENCE.json",
-    "decision": "Verify browser evidence, then compare 17 interactive candidates and eight conditional candidates. No production approval."
+    "decision": "Five research candidates retained for provisional portfolio; see Supreme Court."
+  },
+  {
+    "id": "NEUROGENESIS_SUPREME_COURT",
+    "hypothesis": "A smaller portfolio with distinct mechanic families is preferable to preserving all 25 entries independently",
+    "status": "PROVISIONAL_VERDICT_OWNER_AND_HUMAN_QA_PENDING",
+    "evidence": "07_LAB/NEUROGENESIS/SUPREME_COURT/VERDICT.json",
+    "decision": "16 proposed production candidates, four modes to investigate, two challengers, three deferred; no deletions or production approval"
   }
 ]
