@@ -1,0 +1,58 @@
+{
+  "status": "PASS_SAMPLE",
+  "sourceCommit": "1233f70be92175be63f54b57228a482839c2b8a0",
+  "execution": "Exact R02 models read from GitHub and quality wrapper functions executed in JavaScript; independent DP oracle compared to R02 exhaustive oracle",
+  "seedLevelCases": 3000,
+  "levels": [
+    {
+      "level": 1,
+      "rounds": 1000,
+      "swarmMaxAttempts": 7,
+      "swarmAttemptSum": 1615,
+      "minMeaningfulSwaps": 3,
+      "priorityMaxAttempts": 16,
+      "priorityAttemptSum": 2563,
+      "greedyOptimal": 688,
+      "causalAllOrdersIdentifiable": 1000,
+      "infoBudgetRange": [
+        3,
+        5
+      ]
+    },
+    {
+      "level": 2,
+      "rounds": 1000,
+      "swarmMaxAttempts": 4,
+      "swarmAttemptSum": 1190,
+      "minMeaningfulSwaps": 4,
+      "priorityMaxAttempts": 9,
+      "priorityAttemptSum": 1769,
+      "greedyOptimal": 558,
+      "causalAllOrdersIdentifiable": 1000,
+      "infoBudgetRange": [
+        3,
+        5
+      ]
+    },
+    {
+      "level": 3,
+      "rounds": 1000,
+      "swarmMaxAttempts": 3,
+      "swarmAttemptSum": 1092,
+      "minMeaningfulSwaps": 5,
+      "priorityMaxAttempts": 12,
+      "priorityAttemptSum": 2173,
+      "greedyOptimal": 0,
+      "causalAllOrdersIdentifiable": 1000,
+      "infoBudgetRange": [
+        3,
+        5
+      ]
+    }
+  ],
+  "limitations": [
+    "finite sampled seeds not proof all 32-bit seeds pass",
+    "no browser or human play",
+    "advanced information permits strategically wasteful clue purchases"
+  ]
+}
