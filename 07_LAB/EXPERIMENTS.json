@@ -40,5 +40,19 @@
     "status": "PROVISIONAL_VERDICT_OWNER_AND_HUMAN_QA_PENDING",
     "evidence": "07_LAB/NEUROGENESIS/SUPREME_COURT/VERDICT.json",
     "decision": "16 proposed production candidates, four modes to investigate, two challengers, three deferred; no deletions or production approval"
+  },
+  {
+    "id": "NEUROGENESIS_CHALLENGERS",
+    "status": "INTERACTIVE_SESSION_PASS_BROWSER_AND_HUMAN_PENDING",
+    "hypothesis": "Dual visual updating and predictive timing provide distinguishable candidate loops",
+    "evidence": "07_LAB/NEUROGENESIS/CHALLENGERS/EVIDENCE.json",
+    "decision": "await real browser and comparative human pilot; do not admit automatically"
+  },
+  {
+    "id": "NEUROGENESIS_MASTER",
+    "status": "DRAFT_NOT_ASSIGNED",
+    "hypothesis": "Production can be prepared with a common creative reference without changing core or approving roster",
+    "evidence": "07_LAB/NEUROGENESIS/MASTER/MASTER.md",
+    "decision": "owner and human gates before production assignment"
   }
 ]

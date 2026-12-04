@@ -1,0 +1,262 @@
+{
+  "schemaVersion": 1,
+  "status": "DRAFT_OWNER_AND_HUMAN_REVIEW_REQUIRED",
+  "sourceVerdict": "07_LAB/NEUROGENESIS/SUPREME_COURT/VERDICT.json",
+  "packets": [
+    {
+      "id": "NG-W1",
+      "status": "DRAFT_NOT_ASSIGNED",
+      "games": [
+        {
+          "id": "NG03",
+          "title": "متحف الذاكرة",
+          "world": "غرفة المقتنيات",
+          "decisionLoop": "مقارنة مشهدين بعد حجب حقيقي؛ تحديد موضع التغيير",
+          "openGate": "منع تسرب الإجابة من اختلاف السطوع أو الحجم؛ ضبط زمن الحفظ",
+          "legacyIds": [
+            "crash",
+            "scene"
+          ]
+        },
+        {
+          "id": "NG04",
+          "title": "قصر الذاكرة",
+          "world": "قصر الغرف",
+          "decisionLoop": "استرجاع مقتنى من موقعه بعد الحجب",
+          "openGate": "تحويل القائمة النصية إلى غرف مميزة؛ مقارنة الأسماء والوجوه كوضع",
+          "legacyIds": [
+            "loci"
+          ]
+        },
+        {
+          "id": "NG07",
+          "title": "الخريطة المقلوبة",
+          "world": "أطلس المستكشف",
+          "decisionLoop": "تدوير أو عكس إطار مكاني محفوظ",
+          "openGate": "اتجاه مرجعي ثابت؛ قطع مرسومة متمايزة",
+          "legacyIds": [
+            "mmap"
+          ]
+        },
+        {
+          "id": "NG08",
+          "title": "المدينة الدوارة",
+          "world": "المدينة القديمة",
+          "decisionLoop": "ملاحة نسبية وتحديث الاتجاه",
+          "openGate": "معالم أصلية وخطة أوامر مسبقة كوضع بحثي؛ لا خلط مع حل مسار مستقل",
+          "legacyIds": [
+            "compass",
+            "nav",
+            "dx_turn",
+            "dx_route"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "NG-W2",
+      "status": "DRAFT_NOT_ASSIGNED",
+      "games": [
+        {
+          "id": "NG09",
+          "title": "طي الورق",
+          "world": "ورشة الورق",
+          "decisionLoop": "توقع ثقوب الورقة بعد طيات محددة",
+          "openGate": "طيات متنوعة ومرجع هندسي مستقل؛ تعليم بصري واضح",
+          "legacyIds": [
+            "fold"
+          ]
+        },
+        {
+          "id": "NG10",
+          "title": "محقق الأنماط",
+          "world": "متحف الأنماط",
+          "decisionLoop": "استقراء قاعدة وعنصر تال ضمن قواعد معلنة",
+          "openGate": "أنماط بصرية أصلية؛ تفرد الحل ضمن قواعد معلنة لا مطلقًا",
+          "legacyIds": [
+            "matrix",
+            "series"
+          ]
+        },
+        {
+          "id": "NG22",
+          "title": "مختبر السببية",
+          "world": "مختبر المصباح",
+          "decisionLoop": "تغيير مدخلات النظام لتفسير النتائج",
+          "openGate": "أنظمة سببية أعمق؛ كل الفرضيات قابلة للاختيار؛ منع التخمين غير المدعوم",
+          "legacyIds": []
+        },
+        {
+          "id": "NG23",
+          "title": "ثمن المعلومة",
+          "world": "أرشيف الأختام",
+          "decisionLoop": "شراء أدلة تحت ميزانية محدودة",
+          "openGate": "فصل الاستعلام عن التدخل؛ استراتيجية ممكنة مثبتة؛ خسارة مفهومة",
+          "legacyIds": []
+        }
+      ]
+    },
+    {
+      "id": "NG-W3",
+      "status": "DRAFT_NOT_ASSIGNED",
+      "games": [
+        {
+          "id": "NG21",
+          "title": "سرب الفراشات",
+          "world": "مرج الفراشات",
+          "decisionLoop": "تتبع أهداف متطابقة ثم تحديدها",
+          "openGate": "حركة عضوية متصلة ومسافات عادلة؛ اختبار الإطارات",
+          "legacyIds": [
+            "mot"
+          ]
+        },
+        {
+          "id": "NG16",
+          "title": "الرادار",
+          "world": "مرصد الرادار",
+          "decisionLoop": "تمييز اقتران الشكل والنسيج في مشهد مستمر",
+          "openGate": "قطع عضوية لا لون وحده؛ عين الصقر وضع منفصل مقترح",
+          "legacyIds": [
+            "radar",
+            "dx_search"
+          ]
+        },
+        {
+          "id": "NG15",
+          "title": "السائق اليقظ",
+          "world": "الطريق المتعرج",
+          "decisionLoop": "تحكم مستمر مع إشارة ثانوية وأولوية متبدلة",
+          "openGate": "نموذج حركة مستمر؛ اختبار سحب فعلي وتوقيت وعدالة",
+          "legacyIds": [
+            "racer"
+          ]
+        },
+        {
+          "id": "NG17",
+          "title": "ساحة التحويل",
+          "world": "ورشة التحويل",
+          "decisionLoop": "تصنيف قطع وفق قاعدة مرئية متغيرة",
+          "openGate": "دمج الشكل والنسيج في القطعة؛ توازن تكرار/تبديل",
+          "legacyIds": [
+            "sw",
+            "dx_sort",
+            "brake"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "NG-W4",
+      "status": "DRAFT_NOT_ASSIGNED",
+      "games": [
+        {
+          "id": "NG06",
+          "title": "لا تنسَ!",
+          "world": "مكتب الرسائل",
+          "decisionLoop": "مهمة ثابتة مع نية مؤجلة تظهر بإشارة",
+          "openGate": "سياق فني ذو معنى؛ فصل أداء المهمة وتذكر النية",
+          "legacyIds": [
+            "pm"
+          ]
+        },
+        {
+          "id": "NG13",
+          "title": "أوركسترا الذاكرة",
+          "world": "قاعة الألحان",
+          "decisionLoop": "استعادة تسلسل مرئي أو سمعي",
+          "openGate": "صوت أصلي واختبار مسموع؛ فصل أمامي/عكسي ومرئي/صوتي",
+          "legacyIds": [
+            "piano",
+            "dx_memory",
+            "revspan"
+          ]
+        },
+        {
+          "id": "NG24",
+          "title": "عين التقدير",
+          "world": "سوق التقدير",
+          "decisionLoop": "تقدير كمية من عرض قصير",
+          "openGate": "توزيع غير شبكي وتوازن كثافة/مساحة؛ الخطأ النسبي والمطلق",
+          "legacyIds": []
+        },
+        {
+          "id": "NG25",
+          "title": "محطة الأولويات",
+          "world": "محطة الإمداد",
+          "decisionLoop": "جدولة موارد محدودة وفق مواعيد وقيمة",
+          "openGate": "أحداث ديناميكية ومقارنة عادلة مع المعلومات المتاحة",
+          "legacyIds": []
+        }
+      ]
+    }
+  ],
+  "challengers": [
+    {
+      "id": "NG02",
+      "title": "الثنائي N-Back",
+      "status": "PLAYABLE_RESEARCH_BROWSER_PENDING_HUMAN_PENDING"
+    },
+    {
+      "id": "NG20",
+      "title": "نافذة الإشارة",
+      "status": "PLAYABLE_RESEARCH_BROWSER_PENDING_HUMAN_PENDING"
+    }
+  ],
+  "modes": [
+    {
+      "id": "NG01",
+      "title": "الأرقام الطائرة",
+      "hosts": [
+        "NG13"
+      ],
+      "status": "PROPOSED_NOT_IMPLEMENTED"
+    },
+    {
+      "id": "NG05",
+      "title": "الأسماء والوجوه",
+      "hosts": [
+        "NG04"
+      ],
+      "status": "PROPOSED_NOT_IMPLEMENTED"
+    },
+    {
+      "id": "NG11",
+      "title": "ورشة التخطيط",
+      "hosts": [
+        "NG08",
+        "NG25"
+      ],
+      "status": "PROPOSED_NOT_IMPLEMENTED"
+    },
+    {
+      "id": "NG12",
+      "title": "عين الصقر",
+      "hosts": [
+        "NG16"
+      ],
+      "status": "PROPOSED_NOT_IMPLEMENTED"
+    }
+  ],
+  "deferred": [
+    {
+      "id": "NG14",
+      "title": "المرآة والمواقع",
+      "status": "PRESERVE_ARCHIVE"
+    },
+    {
+      "id": "NG18",
+      "title": "محقق القواعد",
+      "status": "PRESERVE_ARCHIVE"
+    },
+    {
+      "id": "NG19",
+      "title": "حمولة القبطان",
+      "status": "PRESERVE_ARCHIVE"
+    }
+  ],
+  "coverage": {
+    "historical": 42,
+    "retainedMapping": 34,
+    "originalExcluded": 8
+  }
+}
