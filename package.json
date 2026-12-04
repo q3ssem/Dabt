@@ -1,0 +1,8 @@
+{
+  "name": "mindlab6-project-zero",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test 09_QA/core.test.js"
+  }
+}

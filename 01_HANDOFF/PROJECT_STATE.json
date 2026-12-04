@@ -1,10 +1,11 @@
 {
   "project": "MindLab 6 Project Zero",
-  "phase": "G01",
+  "phase": "G02-G04 initial implementation",
   "puzzlesImported": 0,
-  "coreImplemented": false,
+  "coreImplemented": "partial",
+  "application": "shell",
+  "catalog": "planning only",
   "testsExecuted": false,
   "release": "not-published",
-  "next": "G02",
-  "legacy": "excluded from new tree; retained in other refs"
+  "next": "run tests; harden lifecycle; wire services and catalog; G05"
 }

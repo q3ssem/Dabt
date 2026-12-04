@@ -1,2 +1,2 @@
 # PROJECT ZERO
-فرع مستقل نظيف، لا يحتوي ألغازاً أو أكواداً قديمة. اقرأ 00_GOVERNANCE/CONSTITUTION.md ثم 01_HANDOFF/PROJECT_STATE.json وCURRENT_TASK.md. المرحلة التالية G02 بناء النواة. لا تكرر التأسيس.
+اقرأ AGENTS.md والدستور و01_HANDOFF/PROJECT_STATE.json وCURRENT_TASK.md. توجد نواة أولية وواجهة وقواعد تخطيط سجل. لا ألغاز مدمجة. الاختبارات لم تنفذ بعد.
