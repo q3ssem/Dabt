@@ -39,3 +39,12 @@ jobs:
             sleep 1
           done
           /tmp/mindlab-qa/bin/python 09_QA/browser_qa.py ${{ matrix.engine }}
+          /tmp/mindlab-qa/bin/python 09_QA/shell_qa.py ${{ matrix.engine }}
+      - name: Preserve G03 shell evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: g03-shell-${{ matrix.engine }}
+          path: qa-shell-evidence/${{ matrix.engine }}
+          if-no-files-found: warn
+          retention-days: 30

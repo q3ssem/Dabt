@@ -44,7 +44,7 @@
   "physicalDevice": "NOT_EXECUTED",
   "memoryMeasurement": "NOT_EXECUTED",
   "release": "not-published",
-  "next": "Check G03 increment 02 CI; reconcile Work branch host/progress and UI before wiring station receipts. Await owner-approved cover assets. Keep zero approved station bindings until verified.",
+  "next": "Check increment 03 shell evidence and browser results. Reconcile Work application and progress contracts before runtime wiring. Do not approve placeholder covers or publish.",
   "g03": {
     "puzzleIdentities": 86,
     "historicalVisible": 72,
@@ -148,7 +148,7 @@
     ],
     "puzzlesImported": 0,
     "scopeNote": "86 library identities plus 21 distinct Seven Seas and 24 side stations; workshop coverage and engine reuse must be verified; no import",
-    "next": "Check G03 increment 02 CI; reconcile Work branch host/progress and UI before wiring station receipts. Await owner-approved cover assets. Keep zero approved station bindings until verified.",
+    "next": "Check increment 03 shell evidence and browser results. Reconcile Work application and progress contracts before runtime wiring. Do not approve placeholder covers or publish.",
     "latestAudit": {
       "candidate": "SEVEN_SEAS_REVIEW_CANDIDATE_R03.zip",
       "report": "09_QA/SEVEN_SEAS_R03_INDEPENDENT_AUDIT.json",
@@ -194,8 +194,18 @@
       "contract": "03_APPLICATION/content/journey-contract.json",
       "approvedBindings": 0,
       "testsAdded": 9,
-      "status": "IMPLEMENTED_PENDING_CI",
-      "limitations": "No receipt issuance, storage, unlock, reward or production wiring. Synthetic bindings only. Actual proof authenticity must be enforced by host/service."
+      "status": "NODE_PASS_BROWSER_PENDING_LAST_CHECK",
+      "limitations": "No receipt issuance, storage, unlock, reward or production wiring. Synthetic bindings only. Actual proof authenticity must be enforced by host/service.",
+      "verifiedRun": {
+        "commit": "d96a1c612bc5f63071bb2e70a5f4cae8e16f975a",
+        "run": 47405525119,
+        "tests": 43,
+        "passed": 43,
+        "failed": 0,
+        "skipped": 0,
+        "chromium": "PASS",
+        "webkit": "IN_PROGRESS_AT_CHECK"
+      }
     },
     "integrationBoundary": {
       "branch": "integration/dragon-war-i-v15",
@@ -203,6 +213,17 @@
       "source": "01_HANDOFF/DRAGONWAR1_INTEGRATION_HANDOFF.md on integration branch",
       "comparison": "11 ahead, 1 behind at inspection; host/progress/app conflicts require review; no merge",
       "verification": "Read workshop handoff, not independent replay"
+    },
+    "shellPolish": {
+      "revision": "G03 increment 03",
+      "status": "IMPLEMENTED_PENDING_CI",
+      "style": "03_APPLICATION/shell-polish.css",
+      "scope": "catalog/application shell only",
+      "evidence": "09_QA/shell_qa.py",
+      "plannedRouteViewportChecksPerBrowser": 40,
+      "plannedScreenshotsPerBrowser": 10,
+      "physicalDevice": "NOT_EXECUTED",
+      "coverArt": "PENDING_OWNER_APPROVAL"
     }
   },
   "handoverVerification": {
