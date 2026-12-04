@@ -1,0 +1,115 @@
+{
+  "066": [
+    {
+      "type": "pick",
+      "id": "D"
+    },
+    {
+      "type": "pick",
+      "id": "E"
+    },
+    {
+      "type": "pick",
+      "id": "B"
+    },
+    {
+      "type": "pick",
+      "id": "C"
+    },
+    {
+      "type": "pick",
+      "id": "A"
+    },
+    {
+      "type": "pick",
+      "id": "F"
+    }
+  ],
+  "067": [
+    {
+      "type": "seed",
+      "i": 1
+    },
+    {
+      "type": "seed",
+      "i": 3
+    },
+    {
+      "type": "seed",
+      "i": 5
+    },
+    {
+      "type": "send"
+    }
+  ],
+  "068": [
+    {
+      "type": "place",
+      "len": 3
+    },
+    {
+      "type": "place",
+      "len": 8
+    },
+    {
+      "type": "place",
+      "len": 5
+    },
+    {
+      "type": "place",
+      "len": 4
+    },
+    {
+      "type": "place",
+      "len": 6
+    }
+  ],
+  "069": [
+    {
+      "type": "pick",
+      "v": 1
+    },
+    {
+      "type": "pick",
+      "v": 0
+    },
+    {
+      "type": "pick",
+      "v": 2
+    },
+    {
+      "type": "pick",
+      "v": 3
+    },
+    {
+      "type": "pick",
+      "v": 0
+    },
+    {
+      "type": "pick",
+      "v": 1
+    },
+    {
+      "type": "pick",
+      "v": 3
+    },
+    {
+      "type": "pick",
+      "v": 2
+    }
+  ],
+  "070": [
+    {
+      "type": "pick",
+      "v": 2
+    },
+    {
+      "type": "pick",
+      "v": 0
+    },
+    {
+      "type": "pick",
+      "v": 2
+    }
+  ]
+}
