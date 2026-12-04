@@ -1,43 +1,44 @@
 {
   "project": "MindLab 6 Project Zero",
-  "phase": "G02 recovery regression green; final browser re-run and device checks",
+  "phase": "G02 final browser recovery QA pending",
   "puzzlesImported": 0,
   "coreImplemented": "session host, scoped resources, registry, audio, persistence, recoverable pending completion",
   "application": "shell",
   "catalog": "planning plus standalone digest verification",
   "testsExecuted": true,
   "testEvidence": {
-    "commit": "60135ebb53476d49fe9de89810540fba9f17e050",
-    "run": 47293622267,
-    "job": 144907735188,
+    "commit": "c838c066d6d3630340e7d6130fb11418972c6762",
+    "run": 47294131350,
+    "job": 144909402535,
     "passed": 27,
     "failed": 0,
     "skipped": 0,
-    "durationMs": 186.027227,
     "browser": {
       "browser (chromium)": {
-        "job": 144907735664,
+        "job": 144909402158,
         "status": "completed",
         "conclusion": "success",
         "evidence": [
-          "2026-12-04T07:59:41.1250779Z chromium: PASS actual HTTP, touch, persistent browser restart, completion, 30 reopen cycles, timer/frame cleanup, no page errors"
+          "2026-12-04T08:03:24.0947621Z chromium: PASS actual HTTP, touch, persistent browser restart, completion, 30 reopen cycles, timer/frame cleanup, no page errors",
+          "2026-12-04T08:03:24.0949218Z chromium: PASS injected progress-write failure, persisted solution, browser restart recovery and no duplicate achievement"
         ]
       },
       "browser (webkit)": {
-        "job": 144907735742,
+        "job": 144909402561,
         "status": "in_progress",
         "conclusion": null
       }
     }
   },
   "previousBrowserEvidence": {
-    "commit": "1f459fcafd843be2ba1ec6dfcb874aa3e9506feb",
-    "run": 47293094606,
+    "commit": "60135ebb53476d49fe9de89810540fba9f17e050",
+    "run": 47293622267,
     "chromium": "pass",
     "webkit": "pass",
     "cyclesPerBrowser": 30
   },
   "physicalDevice": "NOT_EXECUTED",
+  "memoryMeasurement": "NOT_EXECUTED",
   "release": "not-published",
-  "next": "verify latest browser results; test interrupted completion in real browser; memory/device and cross-tab limitations; G03-G05"
+  "next": "verify both browser fault injection logs; then G03 application architecture if green"
 }
