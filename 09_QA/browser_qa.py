@@ -97,10 +97,11 @@ with sync_playwright() as p, tempfile.TemporaryDirectory() as profile:
         for index, count in enumerate([21,19,21,24]):
             page.locator('.chapter').nth(index).tap()
             expect(page.locator('.station')).to_have_count(count)
+            assert page.locator('.station-grid').evaluate("el=>getComputedStyle(el).gridTemplateColumns.split(' ').length")==4
             page.locator('.back').tap()
         page.locator('nav [data-page="library"]').tap()
-        expect(page.locator('.card')).to_have_count(5)
-        for index,count in enumerate([19,8,11,19,21]):
+        expect(page.locator('.card')).to_have_count(6)
+        for index,count in enumerate([9,10,8,11,19,21]):
             page.locator('.card').nth(index).tap()
             expect(page.locator('.station')).to_have_count(count)
             assert not any(s in page.locator('main').inner_text() for s in ['أجراس الحطام','الخريطة الممزقة','كوكبة المعبد','وادي الهياكل'])
