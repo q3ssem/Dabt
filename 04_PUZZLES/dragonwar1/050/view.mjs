@@ -1,0 +1,29 @@
+import {stars,matches} from './engine.js';
+import level from './definition.mjs';
+
+export function createView({window, document, scope, signal, send, assetBase}) {
+function setup(){document.querySelector('#guide').textContent='نهى • قارني النجوم';document.querySelector('#instructions').textContent='اسحبي على الخريطة لتحريك الشفافة خطوة واحدة. المسي قبضة الشفافة النحاسية لتدويرها ٩٠°. طابقي النجوم الذهبية والزرقاء جميعًا.'}let drag=null;function render(l,s,send){let play=document.querySelector('#play');play.replaceChildren();let b=document.createElement('div');b.className='board starboard';b.id='chart';b.style.gridTemplateColumns=`repeat(${l.n},1fr)`;const gold=stars(l,s);let eq=(p,r,c)=>p.some(a=>a[0]===r&&a[1]===c);for(let r=-3;r<=3;r++)for(let c=-3;c<=3;c++){let d=document.createElement('div');d.className='cell';if(eq(l.target,r,c)){let im=document.createElement('img');im.src=assetBase+'assets/star_blue_glow.png';im.className='blue';im.alt='نجمة زرقاء';d.append(im)}b.append(d)}let layer=document.createElement('div');layer.className='gold-layer';layer.style.transform=`translate(${s[1]*100/l.n}%,${s[0]*100/l.n}%)`;let turn=document.createElement('div');turn.className='gold-rotation';turn.style.transform=`rotate(${s[2]*90}deg)`;for(let[r,c]of l.points){let im=document.createElement('img');im.src=assetBase+'assets/star_gold_glow.png';im.alt='نجمة ذهبية';im.style.left=((c+3+.5)*100/l.n)+'%';im.style.top=((r+3+.5)*100/l.n)+'%';turn.append(im)}layer.append(turn);b.append(layer);b.addEventListener('pointerdown',e=>{if(matches(l,s)===l.points.length)return;drag=[e.clientX,e.clientY];b.setPointerCapture(e.pointerId)});b.addEventListener('pointercancel',()=>drag=null);b.addEventListener('pointerup',e=>{if(!drag)return;let x=e.clientX-drag[0],y=e.clientY-drag[1];drag=null;if(Math.max(Math.abs(x),Math.abs(y))<20)return;send(Math.abs(x)>Math.abs(y)?{dy:0,dx:Math.sign(x)}:{dy:Math.sign(y),dx:0})});let cnt=document.createElement('p');cnt.className='counter';cnt.textContent=`النجوم المتطابقة: ${matches(l,s)} من ${l.points.length}`;let rot=document.createElement('button');rot.id='rotate';rot.setAttribute('aria-label','تدوير الشفافة');rot.style.cssText='display:block;margin:12px auto;padding:0 20px';rot.addEventListener('click',()=>send({rotate:true}));rot.disabled=matches(l,s)===l.points.length;rot.className="rotation-grip";rot.innerHTML=`<img src="${assetBase}assets/copper_corner_grip.png" alt="">`;rot.style.cssText="";rot.addEventListener("pointerdown",e=>e.stopPropagation());b.append(rot);play.append(b,cnt)}
+
+  const model=window.Engine;
+  const play=document.getElementById('play');
+  const feedback=document.getElementById('feedback');
+  document.getElementById('title').textContent=level.title;
+  document.getElementById('hero').src=new URL('assets/'+level.portrait,assetBase).href;
+  setup(level);
+  for (const type of ['hint','reset']) scope.listen(document.getElementById(type),'click',()=>send({type}));
+  return {
+    setState(raw, action, error) {
+      drag=null;
+      const snapshot=model.snapshot(raw);
+      for (const animation of play.getAnimations({subtree:true})) animation.cancel();
+      render(level,snapshot.value,command=>send({type:'source',command}),signal);
+      const message=action.type==='hint'?model.hint(raw):'';
+      const wrong=level.number===47&&snapshot.value.every(x=>x>0)||
+        level.number===49&&!snapshot.won&&beam(level,snapshot.value).lit.length===0;
+      feedback.textContent=snapshot.won?'أحسنت! اجتزت التحدي.':error||message||
+        (wrong?'راجع اختيارك مع القرائن.':action.type==='restore'?'ابدأ من عناصر اللعب.':'تابع الاستدلال.');
+      feedback.dataset.state=feedback.dataset.phase=snapshot.won?'success':error||wrong&&!message?'error':message?'hint':'interact';
+    },
+    dispose(){for (const animation of play.getAnimations({subtree:true})) animation.cancel();play.replaceChildren();}
+  };
+}
