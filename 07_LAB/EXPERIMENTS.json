@@ -23,8 +23,8 @@
   {
     "id": "NEUROGENESIS_WAVE_2",
     "hypothesis": "Six additional distinct game loops can generate valid research rounds",
-    "status": "RULE_MODEL_PASS_UI_PENDING",
+    "status": "INTERACTIVE_SESSION_PASS_BROWSER_PENDING",
     "evidence": "07_LAB/NEUROGENESIS/WAVE_2/EVIDENCE.json",
-    "decision": "develop isolated interactive sessions; retain research-only"
+    "decision": "Verify browser evidence and compare all twelve interactive candidates before production."
   }
 ]

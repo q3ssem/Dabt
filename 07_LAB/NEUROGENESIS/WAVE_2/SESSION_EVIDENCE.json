@@ -1,0 +1,16 @@
+{
+  "status": "PASS_JS_SAMPLE",
+  "sourceCommit": "105cba890a7fb8d2f42addb1dd28705a5a561dc1",
+  "executed": {
+    "legalWins": 1800,
+    "losingPaths": 1800,
+    "lateExposureCancellation": "PASS"
+  },
+  "limitations": [
+    "not real browser paths",
+    "audio mode not audibly verified",
+    "no human pilot or physical iPhone",
+    "no final artwork or integration"
+  ],
+  "browser": "CI pending at write"
+}
