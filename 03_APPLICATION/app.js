@@ -5,9 +5,11 @@ import {AudioService} from '../02_CORE/audio.js';
 import {SaveStore} from '../02_CORE/save.js';
 import {Progress} from '../02_CORE/progress.js';
 import {resolveRoute,routeHash,publicItems,searchPublic,validateCatalog} from './navigation.js';
+import {registerDragonWar,calibration} from '../04_PUZZLES/dragonwar1/register.mjs';
 const screen=document.querySelector('#screen'),scope=new Scope(),audio=new AudioService();
 let storage;try{storage=window.localStorage}catch{}
-const progress=new Progress(storage),registry=new Registry(),host=new Host(registry,{audio,save:new SaveStore(storage),progress});
+const progress=new Progress(storage),libraryProgress=new Progress(storage,{namespace:'dragonwar1-library'}),registry=new Registry(),host=new Host(registry,{audio,save:new SaveStore(storage),progress:libraryProgress});
+registerDragonWar(registry);
 audio.bindVisibility(document,scope);
 const sound=document.querySelector('#sound');
 scope.listen(sound,'click',()=>{audio.setMuted(!audio.muted);sound.textContent=audio.muted?'الصوت مغلق':'الصوت مفعّل';sound.setAttribute('aria-pressed',String(!audio.muted));sound.setAttribute('aria-label',audio.muted?'تشغيل الصوت':'كتم الصوت')});
@@ -21,10 +23,15 @@ function sectionItems(section){return publicItems(routes,section)}
 function notice(text){return el('p','notice',text)}
 function chapterButton(c,i,side=false){const b=button('','chapter',()=>go('chapter',c.id));const text=el('div');text.append(el('strong','',c.title),el('small','',ar(c.stations.length)+' محطة · '+(side?'مسار مستقل':'فصل من الرحلة')));b.append(el('span','number',ar(i+1)),text,el('span','muted','‹'));return b}
 function go(page='home',id){if(!routes)return;const hash=routeHash(resolveRoute(routeHash({page,id}),routes));if(location.hash!==hash)history.pushState(null,'',hash);showRoute();}
-function showRoute(){if(!routes)return;const {page,id}=resolveRoute(location.hash,routes);host.close();current=page;render(page,id);for(const b of document.querySelectorAll('[data-page]')){const active=page==='chapter'||page==='side'||page==='journal'?'campaign':page==='section'?'library':page==='progress'?'home':page;if(b.dataset.page===active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')}screen.focus({preventScroll:true});window.scrollTo(0,0)}
+function showRoute(){if(!routes)return;const {page,id}=resolveRoute(location.hash,routes);host.close();document.body.classList.toggle('playing-puzzle',page==='puzzle');current=page;render(page,id);for(const b of document.querySelectorAll('[data-page]')){const active=page==='chapter'||page==='side'||page==='journal'?'campaign':page==='section'?'library':page==='progress'?'home':page;if(b.dataset.page===active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')}screen.focus({preventScroll:true});window.scrollTo(0,0)}
 scope.listen(window,'popstate',showRoute);
 scope.listen(window,'hashchange',showRoute);
 function render(page,id){screen.replaceChildren();
+ if(page==='puzzle'){
+  const item=routes.puzzles.find(p=>p.id===id&&p.visibility==='normal');if(!item||!registry.get(id)){screen.append(head('قيد التكامل','لم يُفعّل هذا اللغز بعد.'),button('العودة للمكتبة','back',()=>go('library')));return;}
+  const bar=el('div','runtime-bar');bar.append(button('المكتبة','',()=>go('library')),button(audio.muted?'الصوت مغلق':'الصوت مفعّل','',e=>{audio.setMuted(!audio.muted);bar.lastChild.textContent=audio.muted?'الصوت مغلق':'الصوت مفعّل'}));const mount=el('div','runtime-mount');screen.append(bar,mount);host.open(id,mount).catch(()=>{if(current==='puzzle')mount.replaceChildren(notice('تعذر فتح اللغز. عد للمكتبة وأعد المحاولة.'))});return;
+ }
+
  if(page==='home'){
   const hero=el('section','hero');hero.append(el('p','eyebrow','رحلة الكنز'),el('h2','','لكل لغز حكاية'),el('p','','ثلاثة فصول، وعوالم من الأدلة والأسرار تنتظر الاكتشاف.'),button('استكشف فصول الرحلة','',()=>go('campaign')));screen.append(hero);
   screen.append(el('h3','section-heading','اختر تجربتك'));const grid=el('div','grid');grid.append(card('مكتبة الألغاز','أقسام مستقلة',null,()=>go('library')),card('رحلة جانبية','أسرار أَثْرَان',null,()=>go('side')),card('ألعاب العقل','تجارب قصيرة · قيد التطوير',null,()=>go('brain')),card('دفتر التقدم','إنجازاتك المسجلة',progress.list().length,()=>go('progress')));screen.append(grid);
@@ -39,7 +46,7 @@ function render(page,id){screen.replaceChildren();
  if(page==='library'){
   screen.append(head('مكتبة الألغاز','اكتشف الأقسام واختر نوع التحدي.'),button('رحلة الكنز · الفصول والمحطات','journey-entry',()=>go('campaign')));const grid=el('div','grid');for(const s of routes.sections.filter(s=>s.visibility==='normal'))grid.append(card(s.title,'فهرس القسم',sectionItems(s).length,()=>go('section',s.id)));const search=el('input','search');search.type='search';search.placeholder='ابحث باسم اللغز…';search.setAttribute('aria-label','ابحث باسم اللغز');const results=el('div','search-results');results.hidden=true;search.oninput=()=>{const q=search.value.trim();grid.hidden=!!q;results.hidden=!q;results.replaceChildren();if(!q)return;const found=searchPublic(routes,q);if(!found.length)results.append(notice('لا توجد نتائج مطابقة.'));else for(const item of found){const b=button('','search-item',()=>go('section',item.sectionId));b.append(el('strong','',item.title),el('small','muted',item.sectionTitle));results.append(b)}};screen.append(search,grid,results,notice('الألغاز قيد التطوير، وتُفتح للعب بعد الاعتماد.'));return;
  }
- if(page==='section'){const s=routes.sections.find(s=>s.id===id&&s.visibility==='normal');if(!s)return render('library');screen.append(button('رجوع إلى الأقسام','back',()=>go('library')),head(s.title,'ترتيب الفهرس المستعاد'));const list=el('div','station-list');sectionItems(s).forEach((p,i)=>{const row=el('div','station');row.append(el('span','number',ar(i+1)),el('strong','',p.title));list.append(row)});screen.append(list,notice('لا يوجد محرك معتمد مثبت لهذا القسم بعد.'));return}
+ if(page==='section'){const s=routes.sections.find(s=>s.id===id&&s.visibility==='normal');if(!s)return render('library');screen.append(button('رجوع إلى الأقسام','back',()=>go('library')),head(s.title,'ترتيب الفهرس المستعاد'));const list=el('div','station-list');sectionItems(s).forEach((p,i)=>{const row=el('div','station');row.append(el('span','number',ar(i+1)),el('strong','',p.title));if(registry.get(p.id))row.append(button('ابدأ اللعب','',()=>go('puzzle',p.id)));list.append(row)});screen.append(list,notice('تُتاح الألغاز تدريجيًا أثناء التكامل. إنجازات المكتبة مستقلة عن الحملة.'));return}
  if(page==='brain'){screen.append(head('ألعاب العقل','جلسات قصيرة، وتحديات متجددة في الذاكرة والتركيز والتفكير.'),notice('سيُعاد تطوير ألعاب العقل القديمة في ورشة مستقلة. لا توجد ألعاب قابلة للتشغيل بعد.'));return}
  if(page==='journal'){screen.append(button('رجوع إلى الرحلة','back',()=>go('campaign')),head('دفتر الرحلة والأدلة','مكان مخصص للمشاهد والقرائن والمقتنيات التي يكتشفها اللاعب.'),notice('لم تُعتمد بيانات المشاهد والأدلة الجديدة بعد. لا توجد مقتنيات مكتسبة في هذا الفهرس.'));return}
  if(page==='progress'){screen.append(head('دفتر التقدم','الإنجازات المسجلة على هذا الجهاز.'),notice('الإنجازات المعتمدة: '+ar(progress.list().length)));if(progress.status!=='ok')screen.append(notice('تعذر قراءة سجل التقدم.'));return}

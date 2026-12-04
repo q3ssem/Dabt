@@ -1,0 +1,18 @@
+# DRAGON WAR I — V15 integration checkpoint
+
+Owner-authorized integration branch: `integration/dragon-war-i-v15`.
+Base: `project-zero-v6` at `de3d7c89d4d799d118b44590d49b8eaf1edf5cc0`.
+
+## Actual checkpoint — 2026-12-04
+
+001–005 imported from the exact V15-ledger package (OWNER_V13 source), with original engine and art retained. Shared adapters route actions through Host.dispatch, SaveStore, scoped audio, and a library-only Progress namespace. Campaign progress and historical browser keys are not migrated or erased.
+
+Local Node: 31 core tests and 7 adapter tests PASS. Chromium actual PROJECT ZERO UI: 001 opened legally, two moves saved, library exit/re-entry restored 2/5, then legal UI actions reached success 5/5. Remaining UI, lifecycle, reward recovery, WebKit, device, audio audibility and screenshots are NOT_EXECUTED at this checkpoint. 002–005 runtime UI verification pending. 006–086 NOT_INTEGRATED. No independent acceptance implied.
+
+Source 001–005: Drive `1iaYbOTel0cwRLJRp9LGOXKZqTKOw8yxc`, 56,815,695 bytes, SHA256 `57a42ff32269c8d509b76d9dbf67d1e3b98774ad88972c877ad7b02b3c4ef2cd`, CRC32 `ed05157e`; ZIP extraction and member CRC passed. The V15 ledger actually lists 19 source ranges, not 18. Preserve all ranges.
+
+## Next concrete work
+
+Finish real app UI checks for 001–005 before generalizing adapter design. Record visual evidence and test results. Build the 86-entry integration ledger with original station mappings and hidden 073/076. Import subsequent exact-ledger ranges in order after calibration. Preserve the owner's open defects and inactive rule studies.
+
+GitHub writing is blocked by unavailable account authentication. Owner authorized Drive checkpoint delivery for later upload from another account. No remote push or PR exists yet. Use the packaged Git bundle/working source to resume, then push only this integration branch. Do not merge, publish, modify main or move Drive folders.
