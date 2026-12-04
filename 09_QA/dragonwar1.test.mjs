@@ -9,7 +9,7 @@ test('central ledger covers 86 unique identities, preserves hidden access and im
  assert.equal(ledger.puzzles.length,86);assert.equal(new Set(ledger.puzzles.map(p=>p.id)).size,86);
  assert.deepEqual(ledger.puzzles.map(p=>p.historicalNumber),Array.from({length:86},(_,i)=>String(i+1).padStart(3,'0')));
  for(const n of ['073','076'])assert.equal(ledger.puzzles.find(p=>p.historicalNumber===n).catalogVisibility,'owner-hidden');
- const registry=new Registry();registerDragonWar(registry,ledger);assert.equal(registry.list().length,15);
+ const registry=new Registry();registerDragonWar(registry,ledger);assert.equal(registry.list().length,ledger.active.length);
  assert(!registry.get('pz_ybell'));assert(!registry.get('pz_ymap'));
  const digest=buffer=>createHash('sha256').update(buffer).digest('hex');
  for(const p of calibration){const base=new URL('../04_PUZZLES/dragonwar1/'+p.number+'/',import.meta.url),source=JSON.parse(fs.readFileSync(new URL('SOURCE.json',base)));const filename=fs.existsSync(new URL('engine.js',base))?'engine.js':'engine.mjs';assert.equal(digest(fs.readFileSync(new URL(filename,base))),source.engineSha256);assert.equal(typeof (await registry.get(p.id).loader()).createDriver,'function')}
@@ -25,6 +25,7 @@ const witness={
 '005':[1,5,2,4].flatMap((v,i)=>Array.from({length:v},()=>({type:'turn',i,delta:1}))).concat({type:'submit'})};
 Object.assign(witness,JSON.parse(fs.readFileSync(new URL('./dragonwar1-b02-witness.json',import.meta.url))));
 Object.assign(witness,JSON.parse(fs.readFileSync(new URL('./dragonwar1-b03-witness.json',import.meta.url))));
+Object.assign(witness,JSON.parse(fs.readFileSync(new URL('./dragonwar1-b04-witness.json',import.meta.url))));
 for(const p of calibration)test(p.number+' driver contract, legal witness, restore and no forged state',async()=>{
  const {createDriver}=await import('../04_PUZZLES/dragonwar1/'+p.number+'/driver.mjs');const scope=new Scope(),controller=new AbortController();const d=createDriver({target:{},scope,signal:controller.signal,services:{},manifest:{id:p.id}});assert(!d.isSolved());const original=d.serialize();assert(d.validateState(original));assert(!d.validateState({...original,state:{won:true}}));assert(!d.restore({}));assert.deepEqual(d.serialize(),original);d.dispatch({type:'hint'});assert(!d.isSolved());d.dispatch({type:'reset'});
  d.dispatch(witness[p.number][0]);const part=d.serialize();assert(d.restore(part));assert.deepEqual(d.serialize(),part);d.dispatch({type:'reset'});for(const a of witness[p.number]){assert(!d.isSolved());const r=d.dispatch(a);assert(!r?.then)}assert(d.isSolved());const saved=d.serialize();assert(d.restore(saved));assert(d.isSolved());d.dispose();assert.equal(d.dispatch({type:'reset'}),false);scope.dispose();

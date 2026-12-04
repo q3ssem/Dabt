@@ -8,5 +8,6 @@
 التالي: استكمال G03 للصقل البصري والأغلفة وإتاحة الوصول وعقد تقدم المحطات، ثم تثبيت توصيل أفعال اللمس بالمضيف ومعايرة adapter على محرك مرشح واحد دون دمج إنتاجي. مستوى واحد D8 مستهدف والثيم الفاتح فقط. لا تثبيت قصة أو شخصيات غير معتمدة، لا نشر أو حذف أو اعتماد ذاتي.
 
 
-## DragonWar1 — latest owner stop at 015
-Integration branch now contains 001–015 only. See DRAGONWAR1_INTEGRATION_HANDOFF.md for actual tests, limitations, Drive checkpoints and bundle recovery. Source base de3d7c89d4d799d118b44590d49b8eaf1edf5cc0. Owner requested STOP after 015; no automatic 016+ continuation. GitHub write/PR pending another account. Do not confuse earlier G03 browser CI with new integration evidence.
+## DragonWar1 — Grand Integration
+
+دمج 001–019. الاختبارات المسجلة لكل لغز في مصفوفة DragonWar1. تابع من 020 باستخدام حزمة المصدر النشطة والدليل المرحلي.

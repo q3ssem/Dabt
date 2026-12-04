@@ -1,0 +1,35 @@
+import{bind,button,ar}from'./ui.js';import{occupied,preview}from'./engine.js';
+export function createView({window, document, scope, send, assetBase, signal}) {
+
+let previous=null;
+function rootGroups(d,s){const W=d.width,H=d.height;let out='';for(let y=0;y<H;y++){let x=0;while(x<W){if(!occupied(d,y,x,s.turn)){x++;continue}const start=x;while(x<W&&occupied(d,y,x,s.turn))x++;const length=x-start;out+=`<div class="root-band" style="left:${start/W*100}%;top:${(y+1)/(H+2)*100}%;width:${length/W*100}%;height:${100/(H+2)}%"><img class="rootart" src="${assetBase}assets/${length>1?'living-root-long':'living-root-short'}.png" alt="" style="scale:${y%2?-1:1} 1"></div>`}}return out}
+
+function render(main,s){const d=s.definition,W=d.width,H=d.height;main.innerHTML=`<p class="intro">اصعد عبر الجذور إلى الضفة العليا. المس موضعًا ملاصقًا يسارًا أو يمينًا أو فوقك؛ المس ورد للانتظار. اتجاه كل صف يبيّن انتقاله بعد الخطوة.</p><div class="scene roots" style="--w:${W};--h:${H+2}"><div class="bank top"></div><div class="bank bottom"></div>${rootGroups(d,s)}${Array.from({length:H},(_,y)=>`<span class="current" style="top:${(y+1.25)/(H+2)*100}%">${d.speeds[y]>0?'→':'←'}${ar(Math.abs(d.speeds[y]))}</span>`).join('')}${Array.from({length:(H+2)*W},(_,k)=>{const y=Math.floor(k/W)-1,x=k%W,root=y>=0&&y<H&&occupied(d,y,x,s.turn);let action=y===s.row&&x===s.col?'w':y===s.row-1&&x===s.col?'u':y===s.row&&x===s.col-1?'l':y===s.row&&x===s.col+1?'r':null;return`<div class="rootcell" style="left:${x/W*100}%;top:${(y+1)/(H+2)*100}%;width:${100/W}%;height:${100/(H+2)}%">${action?button('move:'+action,action==='w'?'انتظر':action==='u'?'↑':action==='l'?'←':'→','root-touch '+(preview(s,action).ok?'safe':'risk'),`aria-label="${action==='u'?'اصعد':action==='l'?'يسار':action==='r'?'يمين':'انتظر'}"`):''}</div>`}).join('')}<img class="traveller" src="${assetBase}assets/ward_full.png" alt="موضع ورد" style="left:${(s.col+.5)/W*100}%;top:${(s.row+1.5)/(H+2)*100}%"></div><div class="row spread small"><span>↑ الضفة المقصودة</span><span>الخطوات: ${ar(s.turn)}</span><span>الجذور تتحرك فعلًا</span></div>`;if(previous&&s.turn===previous.turn+1&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const x=(previous.col-s.col)*main.querySelector('.roots').clientWidth/W,y=(previous.row-s.row)*main.querySelector('.roots').clientHeight/(H+2);main.querySelector('.traveller').animate([{translate:x+'px '+y+'px'},{translate:'0px 0px'}],{duration:280,easing:'ease-out'});main.querySelectorAll('.rootart').forEach(el=>{const row=Math.round(parseFloat(el.parentElement.style.top)*(H+2)/100)-1;el.animate([{translate:(-d.speeds[row]*main.querySelector('.roots').clientWidth/W)+'px 0'},{translate:'0px 0px'}],{duration:280,easing:'ease-out'})})}previous={row:s.row,col:s.col,turn:s.turn};}
+
+const model = window.Engine;
+const area = document.querySelector('main');
+const feedback = document.querySelector('#feedback');
+const undo = document.querySelector('#undo');
+const check = document.querySelector('#check');
+bind(area, send, signal);
+for (const type of ['check', 'hint', 'undo', 'reset']) {
+  const control = document.getElementById(type);
+  if (control) scope.listen(control, 'click', () => send({ type }));
+}
+return {
+  setState(raw, action, error) {
+    const state = model.snapshot(raw);
+    for (const animation of area.getAnimations({ subtree: true })) animation.cancel();
+    render(area, state);
+    feedback.textContent = action.type === 'hint' ? model.hint(raw) : error || state.message;
+    feedback.dataset.phase = error ? 'error' : action.type === 'hint' ? 'hint' : state.phase;
+    undo.disabled = raw.actions.length === 0;
+    if (check) check.disabled = state.won;
+  },
+  dispose() {
+    for (const animation of area.getAnimations({ subtree: true })) animation.cancel();
+    area.replaceChildren();
+  }
+};
+
+}

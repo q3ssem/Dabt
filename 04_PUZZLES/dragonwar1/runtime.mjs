@@ -1,6 +1,6 @@
 import {interactionTone} from '../../02_CORE/tone.js';
 const copy=x=>JSON.parse(JSON.stringify(x));
-export function createLegacyDriver({target,scope,signal,services,manifest},{E,createView,number,base}){
+export function createLegacyDriver({target,scope,signal,services,manifest},{E,createView,number,base,actionAudio}){
  const initial=()=>E.initial?E.initial():E.restore(null);let state=initial(),hints=0,view,dead=false,shadow;
  const solved=s=>number==='001'?E.win(s.ends):number==='002'?E.win(s.moves):number==='003'?E.evaluate(s.orientation).won:number==='004'?s.won===true:E.won?E.won(s):E.result(s)?.won===true;
  const valid=s=>{try{return !!s&&JSON.stringify(E.restore(s))===JSON.stringify(s)}catch{return false}};
@@ -16,7 +16,7 @@ export function createLegacyDriver({target,scope,signal,services,manifest},{E,cr
   const documentProxy=new Proxy(doc,{get(o,k){if(k==='getElementById')return id=>shadow.getElementById(id);if(k==='querySelector')return q=>shadow.querySelector(q);if(k==='querySelectorAll')return q=>shadow.querySelectorAll(q);if(k==='body')return body;if(k==='elementFromPoint')return(x,y)=>shadow.elementFromPoint(x,y);if(k==='addEventListener')return(type,fn,opt)=>type==='DOMContentLoaded'?fn():scope.listen(doc,type,fn,opt);const v=o[k];return typeof v==='function'?v.bind(o):v}});
   const win={Engine:E,D8:E,MindlabSound:{muted:true},addEventListener:(...a)=>scope.listen(window,...a),dispatchEvent:e=>window.dispatchEvent(e)};
   const audioFacade={play:tone,setMuted(){},dispose(){services.audio?.stop()}};win.D8Audio=audioFacade;
-  view=createView({window:win,document:documentProxy,scope,initialState:copy(state),send,tone,D8Audio:audioFacade,assetBase:base.href});view.setState(copy(state),{type:'restore',hintCount:hints});
+  view=createView({window:win,document:documentProxy,scope,initialState:copy(state),send,tone,D8Audio:audioFacade,signal,assetBase:base.href});view.setState(copy(state),{type:'restore',hintCount:hints});
  },
  dispatch(action){if(dead||!action||typeof action!=='object')return false;let next,error,feedback;
   if(action.type==='reset'){next=initial();hints=0}
@@ -28,7 +28,7 @@ export function createLegacyDriver({target,scope,signal,services,manifest},{E,cr
   else if(E.transition){const r=E.transition(state,action);next=r.state;error=r.error;feedback=r}
   else if(E.step)next=E.step(state,action);
   else if(E.reduce)next=E.reduce(state,action);
-  if(!next){next=state;error='الحركة غير متاحة.'}if(!valid(next))throw Error('engine produced invalid state');state=copy(next);view?.setState(copy(state),{...action,hintCount:hints,engineMessage:feedback?.message,engineKind:feedback?.kind},error);tone(error?'error':solved(state)?'success':action.type==='hint'?'hint':'tap');return {state:copy(state),error};
+  if(!next){next=state;error='الحركة غير متاحة.'}if(!valid(next))throw Error('engine produced invalid state');state=copy(next);view?.setState(copy(state),{...action,hintCount:hints,engineMessage:feedback?.message,engineKind:feedback?.kind},error);const authoredAudio=services.audio&&actionAudio?.(action,state);if(authoredAudio)services.audio.play(authoredAudio);else tone(error?'error':solved(state)?'success':action.type==='hint'?'hint':'tap');return {state:copy(state),error};
  },
  snapshot(){return copy(state)},isSolved(){return solved(state)},serialize(){return {schema:1,state:copy(state),hints}},validateState:validate,
  restore(x){if(!validate(x))return false;state=copy(x.state);hints=x.hints;view?.setState(copy(state),{type:'restore',hintCount:hints});return true},
