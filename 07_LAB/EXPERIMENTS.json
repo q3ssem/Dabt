@@ -26,5 +26,12 @@
     "status": "INTERACTIVE_SESSION_PASS_BROWSER_PENDING",
     "evidence": "07_LAB/NEUROGENESIS/WAVE_2/EVIDENCE.json",
     "decision": "Verify browser evidence and compare all twelve interactive candidates before production."
+  },
+  {
+    "id": "NEUROGENESIS_WAVE_3",
+    "hypothesis": "Five additional distinct mechanics generate valid bounded research rounds",
+    "status": "RULE_MODEL_PASS_UI_PENDING",
+    "evidence": "07_LAB/NEUROGENESIS/WAVE_3/EVIDENCE.json",
+    "decision": "build isolated sessions; compare against earlier games; no production approval"
   }
 ]
