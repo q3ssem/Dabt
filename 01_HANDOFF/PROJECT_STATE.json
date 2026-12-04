@@ -44,7 +44,7 @@
   "physicalDevice": "NOT_EXECUTED",
   "memoryMeasurement": "NOT_EXECUTED",
   "release": "not-published",
-  "next": "Check latest browser QA, then visual shell, data-driven chapter covers, accessibility and station progression contract. Do not freeze new Seven Seas story or characters.",
+  "next": "G03: visual shell, data-driven chapter covers, accessibility and independent station progression contract; define host touch/action integration and adapter contract before importing Seven Seas candidates. Keep candidate R03 unchanged; independent HTTP and actual iPhone QA pending. Side journey story redesign can proceed independently; do not freeze story or characters without owner approval.",
   "g03": {
     "puzzleIdentities": 86,
     "historicalVisible": 72,
@@ -56,7 +56,7 @@
       24
     ],
     "verifiedPriorRun": 47296865731,
-    "latestCommit": "8adbed946e9f10050974dd16e57817d777f4fbc0",
+    "latestCommit": "f07a21872bd05de5c351df35cde8b08f8e2a7843",
     "latestRuns": [
       {
         "id": 47300434381,
@@ -85,8 +85,51 @@
           {
             "name": "browser (webkit)",
             "id": 144930324636,
-            "status": "in_progress",
-            "conclusion": null
+            "status": "completed",
+            "conclusion": "success",
+            "evidence": [
+              "2026-12-04T08:47:07.8334999Z webkit: PASS actual HTTP, touch, persistent browser restart, completion, 30 reopen cycles, timer/frame cleanup, no page errors",
+              "2026-12-04T08:47:07.8336206Z webkit: PASS injected progress-write failure, persisted solution, browser restart recovery and no duplicate achievement",
+              "2026-12-04T08:47:07.8337421Z webkit: PASS G03 application navigation, 85 historical stations, library visibility, sound controls, mobile width"
+            ]
+          }
+        ]
+      },
+      {
+        "id": 47313906368,
+        "commit": "f07a21872bd05de5c351df35cde8b08f8e2a7843",
+        "jobs": [
+          {
+            "name": "core",
+            "id": 144975921185,
+            "status": "completed",
+            "conclusion": "success",
+            "tests": 31,
+            "passed": 31,
+            "failed": 0,
+            "skipped": 0
+          },
+          {
+            "name": "browser (chromium)",
+            "id": 144975921104,
+            "status": "completed",
+            "conclusion": "success",
+            "evidence": [
+              "actual HTTP, touch, persistent browser restart, completion, 30 reopen cycles, timer/frame cleanup, no page errors",
+              "injected progress-write failure, persisted solution, browser restart recovery and no duplicate achievement",
+              "G03 application navigation, 85 historical stations, library visibility, sound controls, mobile width"
+            ]
+          },
+          {
+            "name": "browser (webkit)",
+            "id": 144975920717,
+            "status": "completed",
+            "conclusion": "success",
+            "evidence": [
+              "actual HTTP, touch, persistent browser restart, completion, 30 reopen cycles, timer/frame cleanup, no page errors",
+              "injected progress-write failure, persisted solution, browser restart recovery and no duplicate achievement",
+              "G03 application navigation, 85 historical stations, library visibility, sound controls, mobile width"
+            ]
           }
         ]
       }
@@ -105,6 +148,33 @@
     ],
     "puzzlesImported": 0,
     "scopeNote": "86 library identities plus 21 distinct Seven Seas and 24 side stations; workshop coverage and engine reuse must be verified; no import",
-    "next": "Check latest browser QA, then visual shell, data-driven chapter covers, accessibility and station progression contract. Do not freeze new Seven Seas story or characters."
+    "next": "G03: visual shell, data-driven chapter covers, accessibility and independent station progression contract; define host touch/action integration and adapter contract before importing Seven Seas candidates. Keep candidate R03 unchanged; independent HTTP and actual iPhone QA pending. Side journey story redesign can proceed independently; do not freeze story or characters without owner approval.",
+    "latestAudit": {
+      "candidate": "SEVEN_SEAS_REVIEW_CANDIDATE_R03.zip",
+      "report": "09_QA/SEVEN_SEAS_R03_INDEPENDENT_AUDIT.json",
+      "commit": "df14b1f1da0648dc2b55bf3f610c453dc6428a12",
+      "driveFileId": "113szdp9GPahRQzKvj5hdi8y4677Y53xo",
+      "driveMetadataSha256": "a2df5753671431b1aee0a6e8026b53e099e87c411c82af985db075dc3313630d",
+      "archiveChecksReported": 772,
+      "independentNodePassedReported": 58,
+      "nativeIconResolutionPending": 18,
+      "independentBrowser": "BLOCKED",
+      "integration": "BLOCKED_PENDING_ADAPTER_AND_RUNTIME_QA",
+      "approval": "workshop-candidate-only",
+      "note": "Audit report read and Drive metadata matched; archive/browser tests were not repeated in this handover."
+    },
+    "sideJourney": {
+      "brief": "00_GOVERNANCE/SIDE_JOURNEY_REGENESIS_BRIEF.md",
+      "stations": 24,
+      "proposedBatches": 8,
+      "status": "story-redesign-brief-only; production not verified"
+    }
+  },
+  "handoverVerification": {
+    "date": "2026-12-04",
+    "verifiedHead": "f07a21872bd05de5c351df35cde8b08f8e2a7843",
+    "method": "GitHub Actions job logs and Drive metadata; no new local execution",
+    "activePuzzleImports": "0 per project state; no import performed in this handover",
+    "decision": "One D8 target level, light only; see governance constitution and Design Cards Rev 02 (2026-12-03). No self-approval."
   }
 }
