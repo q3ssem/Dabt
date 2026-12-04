@@ -1,0 +1,671 @@
+{
+  "status": "PROPOSED_ART_BRIEFS_NOT_GENERATED",
+  "sourceCommit": "e73c8f3debf7fb91f044a58016452ab250948fde",
+  "viewport": {
+    "cssWidth": 430,
+    "cssHeight": 932,
+    "dpr": 3,
+    "referencePixels": [
+      1290,
+      2796
+    ]
+  },
+  "quantityPolicy": "Initial concept/state targets only. Shared assets and variants may reduce file count; no asset files generated or approved.",
+  "games": [
+    {
+      "id": "NG03",
+      "title": "متحف الذاكرة",
+      "world": "غرفة المقتنيات",
+      "board": "خزانة مقتنيات أمامية؛ مقصورات متساوية بلا زخرفة داخل منطقة الاختيار. ثبات زاوية التصوير والظلال بين المشهدين.",
+      "assets": [
+        {
+          "role": "board",
+          "description": "خزانة ومقصورات قابلة للتوسع",
+          "quantity": 1,
+          "format": "PNG source with true alpha when isolated; WebP delivery if tested",
+          "status": "PLANNED"
+        },
+        {
+          "role": "object",
+          "description": "مقتنيات متقاربة في السطوع والحجم ومتباينة في الهيئة",
+          "quantity": 24,
+          "format": "PNG source with true alpha when isolated; WebP delivery if tested",
+          "status": "PLANNED"
+        },
+        {
+          "role": "mask",
+          "description": "ستار قماشي معتم",
+          "quantity": 1,
+          "format": "PNG source with true alpha when isolated; WebP delivery if tested",
+          "status": "PLANNED"
+        },
+        {
+          "role": "feedback",
+          "description": "إطار تحديد ونتيجة محايدة",
+          "quantity": 2,
+          "format": "PNG source with true alpha when isolated; WebP delivery if tested",
+          "status": "PLANNED"
+        }
+      ],
+      "interaction": "احفظ، احجب، المس المقصورة المتغيرة.",
+      "axes": "عدد المقتنيات، التشابه، زمن الدراسة؛ تغيير واحد في كل جولة أولية.",
+      "audio": "صوت ستار خافت وتأكيد اختياري لا يدل على العنصر.",
+      "gate": "مراجعة عمياء للسطوع والحجم؛ اختبار جميع المقصورات كمواقع تغيير؛ لا يرى اللاعب الأصل والنسخة معًا."
+    },
+    {
+      "id": "NG04",
+      "title": "قصر الذاكرة",
+      "world": "قصر الغرف",
+      "board": "مخطط قصر علوي واضح مع غرف مميزة بصريًا. مرحلة الاسترجاع تعرض الغرفة دون المقتنى؛ لوحة اختيار ثابتة.",
+      "assets": [
+        {
+          "role": "room",
+          "description": "غرف القصر المختلفة في المعالم",
+          "quantity": 12,
+          "format": "PNG source with true alpha when isolated; WebP delivery if tested",
+          "status": "PLANNED"
+        },
+        {
+          "role": "object",
+          "description": "مقتنيات مرتبطة بالغرف دون علاقة دلالية إلزامية",
+          "quantity": 24,
+          "format": "PNG source with true alpha when isolated; WebP delivery if tested",
+          "status": "PLANNED"
+        },
+        {
+          "role": "board",
+          "description": "إطار مخطط القصر",
+          "quantity": 1,
+          "format": "PNG source with true alpha when isolated; WebP delivery if tested",
+          "status": "PLANNED"
+        },
+        {
+          "role": "mask",
+          "description": "غطاء المقتنيات",
+          "quantity": 1,
+          "format": "PNG source with true alpha when isolated; WebP delivery if tested",
+          "status": "PLANNED"
+        }
+      ],
+      "interaction": "زيارة الغرف، حجب المقتنيات، استرجاع ارتباط الغرفة والمقتنى.",
+      "axes": "عدد الارتباطات، الفاصل، التشابه، ترتيب الاسترجاع.",
+      "audio": "نقرات مكانية محايدة، لا لحن يميز غرفة الإجابة.",
+      "gate": "اختبار تغيّر ترتيب الأسئلة؛ عدم كشف المقتنى من خلفية الغرفة؛ مقارنة مع متحف الذاكرة."
+    },
+    {
+      "id": "NG07",
+      "title": "الخريطة المقلوبة",
+      "world": "أطلس المستكشف",
+      "board": "أطلس بيج مع مربع مرجعي، علامة شمال ثابتة، قطع معالم ذات صور واضحة؛ لا دوران لواجهة اللمس نفسها.",
+      "assets": [
+        {
+          "role": "board",
+          "description": "سطح أطلس وشبكتان 3×3 و4×4",
+          "quantity": 2,
+          "format": "PNG source with true alpha when isolated; WebP delivery if tested",
+          "status": "PLANNED"
+        },
+        {
+          "role": "landmark",
+          "description": "معالم ذات أشكال مختلفة",
+          "quantity": 12,
+          "format": "PNG source with true alpha when isolated; WebP delivery if tested",
+          "status": "PLANNED"
+        },
+        {
+          "role": "cue",
+          "description": "رموز دوران وانعكاس غير ملتبسة",
+          "quantity": 4,
+          "format": "PNG source with true alpha when isolated; WebP delivery if tested",
+          "status": "PLANNED"
+        },
+        {
+          "role": "mask",
+          "description": "غطاء أطلس",
+          "quantity": 1,
+          "format": "PNG source with true alpha when isolated; WebP delivery if tested",
+          "status": "PLANNED"
+        }
+      ],
+      "interaction": "حفظ مواقع المعالم، رؤية التحويل، وضع كل معلم في الموقع الجديد.",
+      "axes": "عدد المعالم، حجم الشبكة، التحويلات المتتابعة؛ لا توحيد درجات التحويلات بلا معايرة.",
+      "audio": "إشارة بداية التحويل وتثبيت القطعة، اختيارية.",
+      "gate": "مرجع مستقل لتحويل الإحداثيات؛ اختبار الاتجاهات والانعكاس؛ فحص عدم استخدام الفن كقرينة غير معلنة."
+    },
+    {
+      "id": "NG08",
+      "title": "المدينة الدوارة",
+      "world": "المدينة القديمة",
+      "board": "حي قديم من أعلى مع طرق متصلة ومعالم ثابتة؛ رمز اتجاه اللاعب مستقل عن الخريطة.",
+      "assets": [
+        {
+          "role": "board",
+          "description": "سطح مدينة قابل لتركيب طرق مختلفة",
+          "quantity": 1,
+          "format": "PNG source with true alpha when isolated; WebP delivery if tested",
+          "status": "PLANNED"
+        },
+        {
+          "role": "landmark",
+          "description": "مبانٍ ومعالم غير متشابهة",
+          "quantity": 16,
+          "format": "PNG source with true alpha when isolated; WebP delivery if tested",
+          "status": "PLANNED"
+        },
+        {
+          "role": "road",
+          "description": "وصلات مستقيمة ومنعطفات وتقاطع ونهاية",
+          "quantity": 6,
+          "format": "PNG source with true alpha when isolated; WebP delivery if tested",
+          "status": "PLANNED"
+        },
+        {
+          "role": "agent",
+          "description": "مستكشف أو مؤشر اتجاه بأربع وضعيات",
+          "quantity": 4,
+          "format": "PNG source with true alpha when isolated; WebP delivery if tested",
+          "status": "PLANNED"
+        }
+      ],
+      "interaction": "تحديد الخطوة التالية وفق اليمين واليسار والأمام من منظور اللاعب؛ تصحيح معلن بعد الخطأ.",
+      "axes": "طول المسار، عدد المنعطفات، التنوع؛ وضع التخطيط المسبق اختبار مستقل.",
+      "audio": "خطوات محايدة، تأكيد انتقال واختيارية.",
+      "gate": "لا مسارات خارج الحدود؛ استكشاف حقيقي لا مجرد تبديل اتجاه السهم؛ لا خلط مع حل المسار الحر."
+    },
+    {
+      "id": "NG09",
+      "title": "طي الورق",
+      "world": "ورشة الورق",
+      "board": "سطح ورشة مع ورقة فعلية ذات حدود طي مرئية. فصل الورقة المطوية عن مساحة الإجابة المفتوحة.",
+      "assets": [
+        {
+          "role": "board",
+          "description": "سطح الورق المفتوح والمطوي",
+          "quantity": 2,
+          "format": "PNG source with true alpha when isolated; WebP delivery if tested",
+          "status": "PLANNED"
+        },
+        {
+          "role": "paper",
+          "description": "طبقات ورق وأوجه طي واتجاه حافة",
+          "quantity": 8,
+          "format": "PNG source with true alpha when isolated; WebP delivery if tested",
+          "status": "PLANNED"
+        },
+        {
+          "role": "cue",
+          "description": "إشارات طي وثقب وفتح",
+          "quantity": 4,
+          "format": "PNG source with true alpha when isolated; WebP delivery if tested",
+          "status": "PLANNED"
+        },
+        {
+          "role": "hole",
+          "description": "ثقب مع حافة متجانسة",
+          "quantity": 1,
+          "format": "PNG source with true alpha when isolated; WebP delivery if tested",
+          "status": "PLANNED"
+        }
+      ],
+      "interaction": "مشاهدة الطيات والثقوب، تحديد مواقع الثقوب بعد الفتح باللمس.",
+      "axes": "عدد الطيات غير المتكافئة، عدد الثقوب، شكل الورقة؛ استبعاد التغيير الزخرفي فقط.",
+      "audio": "طي ورق وثقب خافتان.",
+      "gate": "محاكاة هندسية أمامية مستقلة؛ تحقق من حواف الطيات؛ لا قرينة شكلية تكشف الحل."
+    },
+    {
+      "id": "NG10",
+      "title": "محقق الأنماط",
+      "world": "متحف الأنماط",
+      "board": "بطاقات أشكال متتابعة أو مصفوفة؛ العوامل البصرية منفصلة وقابلة للتحكم: الشكل والعدد والاتجاه والنسيج.",
+      "assets": [
+        {
+          "role": "board",
+          "description": "إطار سلسلة وإطار مصفوفة",
+          "quantity": 2,
+          "format": "PNG source with true alpha when isolated; WebP delivery if tested",
+          "status": "PLANNED"
+        },
+        {
+          "role": "motif",
+          "description": "عناصر نمط أصلية يمكن تكرارها وتحويلها",
+          "quantity": 18,
+          "format": "PNG source with true alpha when isolated; WebP delivery if tested",
+          "status": "PLANNED"
+        },
+        {
+          "role": "cue",
+          "description": "مرجع القواعد المعلنة",
+          "quantity": 6,
+          "format": "PNG source with true alpha when isolated; WebP delivery if tested",
+          "status": "PLANNED"
+        },
+        {
+          "role": "feedback",
+          "description": "اختيار وتحقق محايدان",
+          "quantity": 2,
+          "format": "PNG source with true alpha when isolated; WebP delivery if tested",
+          "status": "PLANNED"
+        }
+      ],
+      "interaction": "استنتاج قاعدة وعنصر تال؛ لا تعطيل الإجابات غير الصحيحة.",
+      "axes": "عدد الصفات والقواعد المتداخلة، طول السلسلة؛ مولد بصري جديد بعد التحقق من قواعده.",
+      "audio": "اختيار بطاقة وتأكيد خافت.",
+      "gate": "تفرد الحل ضمن مجموعة قواعد معلنة؛ اختبار بدائل متكافئة؛ عدم تقليد مواد اختبارات محمية."
+    },
+    {
+      "id": "NG22",
+      "title": "مختبر السببية",
+      "world": "مختبر المصباح",
+      "board": "منضدة تجارب بجهاز فعلي؛ مدخلات ومخرج مرئي ومساحة سجل للتجارب.",
+      "assets": [
+        {
+          "role": "board",
+          "description": "منضدة مختبر محايدة",
+          "quantity": 1,
+          "format": "PNG source with true alpha when isolated; WebP delivery if tested",
+          "status": "PLANNED"
+        },
+        {
+          "role": "switch",
+          "description": "مفتاحان بأوضاع تشغيل وإيقاف",
+          "quantity": 4,
+          "format": "PNG source with true alpha when isolated; WebP delivery if tested",
+          "status": "PLANNED"
+        },
+        {
+          "role": "output",
+          "description": "مصباح أو مخرج واضح بحالات مستقلة",
+          "quantity": 4,
+          "format": "PNG source with true alpha when isolated; WebP delivery if tested",
+          "status": "PLANNED"
+        },
+        {
+          "role": "apparatus",
+          "description": "وحدات سببية قابلة للتركيب",
+          "quantity": 6,
+          "format": "PNG source with true alpha when isolated; WebP delivery if tested",
+          "status": "PLANNED"
+        },
+        {
+          "role": "record",
+          "description": "بطاقة تسجيل تجربة",
+          "quantity": 1,
+          "format": "PNG source with true alpha when isolated; WebP delivery if tested",
+          "status": "PLANNED"
+        }
+      ],
+      "interaction": "تغيير مدخلات، ملاحظة نتائج، اختيار فرضية مدعومة.",
+      "axes": "عدد المدخلات والفرضيات، ميزانية التدخل، تفاعلات سببية متنوعة.",
+      "audio": "مفاتيح ونتائج اختيارية موازية للمؤشر البصري.",
+      "gate": "تدخل حقيقي يغير النظام، استراتيجية تعريف مثبتة، جميع الفرضيات قابلة للاختيار، لا نقاط لتخمين غير مثبت."
+    },
+    {
+      "id": "NG23",
+      "title": "ثمن المعلومة",
+      "world": "أرشيف الأختام",
+      "board": "أرشيف على هيئة سجلات وأختام؛ متجر أدلة منفصل بصريًا عن قائمة الحالات المحتملة.",
+      "assets": [
+        {
+          "role": "board",
+          "description": "مكتب أرشيف",
+          "quantity": 1,
+          "format": "PNG source with true alpha when isolated; WebP delivery if tested",
+          "status": "PLANNED"
+        },
+        {
+          "role": "record",
+          "description": "قوالب سجلات لا تحتوي على إجابة مشفرة في الفن",
+          "quantity": 3,
+          "format": "PNG source with true alpha when isolated; WebP delivery if tested",
+          "status": "PLANNED"
+        },
+        {
+          "role": "seal",
+          "description": "زوج أختام مميزة بالشكل",
+          "quantity": 2,
+          "format": "PNG source with true alpha when isolated; WebP delivery if tested",
+          "status": "PLANNED"
+        },
+        {
+          "role": "clue",
+          "description": "بطاقات استعلام ومقارنة",
+          "quantity": 4,
+          "format": "PNG source with true alpha when isolated; WebP delivery if tested",
+          "status": "PLANNED"
+        },
+        {
+          "role": "token",
+          "description": "قسيمة تكلفة",
+          "quantity": 1,
+          "format": "PNG source with true alpha when isolated; WebP delivery if tested",
+          "status": "PLANNED"
+        }
+      ],
+      "interaction": "شراء دليل، مقارنة سجلات، اختيار حالة تحت قيد ميزانية.",
+      "axes": "عدد الحالات، تكاليف الأدلة، تركيب الأدلة، الميزانية.",
+      "audio": "ورق وختم ودفع رمزي اختياري.",
+      "gate": "ضمان استراتيجية حاسمة ضمن الميزانية؛ إظهار خسارة واضحة عند سوء الاختيار؛ مقارنة مباشرة مع مختبر السببية."
+    },
+    {
+      "id": "NG21",
+      "title": "سرب الفراشات",
+      "world": "مرج الفراشات",
+      "board": "مرج هادئ بزخارف على الحواف فقط، مجال حركة واسع ومعتم، كل الفراشات متطابقة خلال التتبع.",
+      "assets": [
+        {
+          "role": "board",
+          "description": "حقل محايد وحواف مرج",
+          "quantity": 1,
+          "format": "PNG source with true alpha when isolated; WebP delivery if tested",
+          "status": "PLANNED"
+        },
+        {
+          "role": "butterfly",
+          "description": "دورة رفرفة موحدة لجميع الأجسام",
+          "quantity": 6,
+          "format": "PNG source with true alpha when isolated; WebP delivery if tested",
+          "status": "PLANNED"
+        },
+        {
+          "role": "marker",
+          "description": "علامة هدف أثناء الدراسة فقط",
+          "quantity": 1,
+          "format": "PNG source with true alpha when isolated; WebP delivery if tested",
+          "status": "PLANNED"
+        },
+        {
+          "role": "feedback",
+          "description": "مؤشر اختيار",
+          "quantity": 1,
+          "format": "PNG source with true alpha when isolated; WebP delivery if tested",
+          "status": "PLANNED"
+        }
+      ],
+      "interaction": "تحديد أهداف أولية، تتبعها وسط الحركة، اختيار المجموعة النهائية.",
+      "axes": "عدد الأهداف، المشتتات، سرعة الحركة، الحد الأدنى للفصل؛ تغيير محور واحد في المعايرة.",
+      "audio": "أجواء خافتة بلا صوت خاص بهدف معين.",
+      "gate": "مسارات متصلة، لا اختلاف يكشف الهدف، لا قفز أو تداخل مبهم؛ قياس الإطارات والفصل؛ وضع تدريب أبطأ مستقل."
+    },
+    {
+      "id": "NG16",
+      "title": "الرادار",
+      "world": "مرصد الرادار",
+      "board": "مرصد بحث بعناصر ذات شكل ونسيج مدمجين، نموذج هدف واضح. لوحة قابلة للتوسع دون تصغير غير آمن.",
+      "assets": [
+        {
+          "role": "board",
+          "description": "سطح مرصد محايد",
+          "quantity": 1,
+          "format": "PNG source with true alpha when isolated; WebP delivery if tested",
+          "status": "PLANNED"
+        },
+        {
+          "role": "piece",
+          "description": "ثلاثة أشكال × ثلاثة أنسجة متكافئة بصريًا",
+          "quantity": 9,
+          "format": "PNG source with true alpha when isolated; WebP delivery if tested",
+          "status": "PLANNED"
+        },
+        {
+          "role": "cue",
+          "description": "إطار نموذج الهدف",
+          "quantity": 1,
+          "format": "PNG source with true alpha when isolated; WebP delivery if tested",
+          "status": "PLANNED"
+        },
+        {
+          "role": "feedback",
+          "description": "علامة تحديد",
+          "quantity": 1,
+          "format": "PNG source with true alpha when isolated; WebP delivery if tested",
+          "status": "PLANNED"
+        }
+      ],
+      "interaction": "البحث عن كل القطع المطابقة للصفات معًا؛ تقديم الإجابة حتى لو كانت ناقصة.",
+      "axes": "عدد القطع، تشابه المشتتات، عدد الصفات؛ عرض خاطف NG12 وضع بحثي منفصل.",
+      "audio": "اختيار وإلغاء تحديد اختياريان.",
+      "gate": "توازن السمات؛ عدم الاعتماد على اللون وحده؛ فصل البحث المستمر عن العرض الخاطف والدرجات."
+    },
+    {
+      "id": "NG15",
+      "title": "السائق اليقظ",
+      "world": "الطريق المتعرج",
+      "board": "طريق رأسي متحرك بثلاثة مسارات أو مسار مستمر؛ السيارة مركز التحكم، الإشارات خارج خط النظر المباشر دون حجب الطريق.",
+      "assets": [
+        {
+          "role": "board",
+          "description": "أرضية طريق قابلة للتكرار",
+          "quantity": 2,
+          "format": "PNG source with true alpha when isolated; WebP delivery if tested",
+          "status": "PLANNED"
+        },
+        {
+          "role": "vehicle",
+          "description": "سيارة بوضعيات أو طبقات حركة",
+          "quantity": 4,
+          "format": "PNG source with true alpha when isolated; WebP delivery if tested",
+          "status": "PLANNED"
+        },
+        {
+          "role": "road",
+          "description": "عناصر مسار وحواف منعطفات",
+          "quantity": 6,
+          "format": "PNG source with true alpha when isolated; WebP delivery if tested",
+          "status": "PLANNED"
+        },
+        {
+          "role": "signal",
+          "description": "إشارات ذات أشكال وحالات مميزة",
+          "quantity": 4,
+          "format": "PNG source with true alpha when isolated; WebP delivery if tested",
+          "status": "PLANNED"
+        },
+        {
+          "role": "cue",
+          "description": "مؤشر الأولوية",
+          "quantity": 2,
+          "format": "PNG source with true alpha when isolated; WebP delivery if tested",
+          "status": "PLANNED"
+        }
+      ],
+      "interaction": "سحب مستمر وتوجيه بديل باللمس، استجابة منفصلة للإشارة.",
+      "axes": "سرعة الطريق، تغير المسار، تواتر الإشارات والأولوية؛ معايرة كل محور.",
+      "audio": "محرك خافت وإشارات اختيارية لا تستبدل المرئي.",
+      "gate": "اختبار سحب فعلي وتحكم مستمر، لا عقوبة بسبب انقطاع الإطارات، قياسات مسار وإشارات مستقلة؛ لا ادعاء تدريب قيادة واقعية."
+    },
+    {
+      "id": "NG17",
+      "title": "ساحة التحويل",
+      "world": "ورشة التحويل",
+      "board": "ساحة فرز بصندوقين أو مخرجين، بطاقة قاعدة كبيرة ثابتة، قطعة واحدة ذات شكل ونسيج مدمجين.",
+      "assets": [
+        {
+          "role": "board",
+          "description": "سطح فرز ومخرجان",
+          "quantity": 1,
+          "format": "PNG source with true alpha when isolated; WebP delivery if tested",
+          "status": "PLANNED"
+        },
+        {
+          "role": "piece",
+          "description": "قطع أشكال وأنسجة قابلة للتمييز",
+          "quantity": 12,
+          "format": "PNG source with true alpha when isolated; WebP delivery if tested",
+          "status": "PLANNED"
+        },
+        {
+          "role": "rule",
+          "description": "بطاقات قاعدة الشكل والنسيج",
+          "quantity": 2,
+          "format": "PNG source with true alpha when isolated; WebP delivery if tested",
+          "status": "PLANNED"
+        },
+        {
+          "role": "feedback",
+          "description": "انتقال وتحديد",
+          "quantity": 2,
+          "format": "PNG source with true alpha when isolated; WebP delivery if tested",
+          "status": "PLANNED"
+        }
+      ],
+      "interaction": "فرز القطعة وفق القاعدة الحالية، تبديل القاعدة أثناء الجولة.",
+      "axes": "معدل التبديل، عدد القواعد، تشابه الصفات؛ توازن تكرار/تبديل ومتوافق/متعارض.",
+      "audio": "انتقال محايد لا يدل على صحة الإجابة قبل الالتزام.",
+      "gate": "اختبار توازن الحالات، عدم كشف الإجابة باللون أو مكان القطعة؛ لا دمج نتائج أنواع المحاولات."
+    },
+    {
+      "id": "NG06",
+      "title": "لا تنسَ!",
+      "world": "مكتب الرسائل",
+      "board": "مكتب رسائل مع بطاقة مهمة ثابتة ورمز نية يظهر في التعليم فقط؛ أثناء اللعب تعرض رسالة واحدة.",
+      "assets": [
+        {
+          "role": "board",
+          "description": "مكتب بريد هادئ",
+          "quantity": 1,
+          "format": "PNG source with true alpha when isolated; WebP delivery if tested",
+          "status": "PLANNED"
+        },
+        {
+          "role": "message",
+          "description": "قوالب رسائل متنوعة",
+          "quantity": 6,
+          "format": "PNG source with true alpha when isolated; WebP delivery if tested",
+          "status": "PLANNED"
+        },
+        {
+          "role": "seal",
+          "description": "أختام مميزة بالهيئة",
+          "quantity": 8,
+          "format": "PNG source with true alpha when isolated; WebP delivery if tested",
+          "status": "PLANNED"
+        },
+        {
+          "role": "destination",
+          "description": "مخرجا تصنيف ومخرج نية",
+          "quantity": 3,
+          "format": "PNG source with true alpha when isolated; WebP delivery if tested",
+          "status": "PLANNED"
+        }
+      ],
+      "interaction": "تنفيذ تصنيف ثابت ثم تذكر النية عند ظهور الإشارة؛ لا إظهار النية طوال الجولة.",
+      "axes": "تأخير الإشارة، عدد النوايا، تواترها، صعوبة المهمة الأساسية.",
+      "audio": "ورق وختم محايدان لا ينبهان إلى ظهور الهدف.",
+      "gate": "فصل الإصابات والفائتة والإنذارات الكاذبة عن المهمة الأساسية؛ لا يتحول إلى تبديل قاعدة معلنة."
+    },
+    {
+      "id": "NG13",
+      "title": "أوركسترا الذاكرة",
+      "world": "قاعة الألحان",
+      "board": "آلة نغمية بخمسة مفاتيح أو أوتار مرسومة، مؤشر إضاءة موحد؛ مكان ثابت لكل صوت.",
+      "assets": [
+        {
+          "role": "board",
+          "description": "جسم آلة موسيقية أصلية",
+          "quantity": 1,
+          "format": "PNG source with true alpha when isolated; WebP delivery if tested",
+          "status": "PLANNED"
+        },
+        {
+          "role": "key",
+          "description": "خمسة مفاتيح بحالتي هدوء وإضاءة",
+          "quantity": 10,
+          "format": "PNG source with true alpha when isolated; WebP delivery if tested",
+          "status": "PLANNED"
+        },
+        {
+          "role": "cue",
+          "description": "رمز أمامي وعكسي",
+          "quantity": 2,
+          "format": "PNG source with true alpha when isolated; WebP delivery if tested",
+          "status": "PLANNED"
+        }
+      ],
+      "interaction": "مشاهدة أو سماع التسلسل ثم إعادة إنتاجه؛ وضع عكسي منفصل.",
+      "axes": "طول التسلسل، عدد المفاتيح، الفواصل، الاتجاه؛ كل وسيلة قياس مستقلة.",
+      "audio": "خمس نغمات أصلية متمايزة ومتقاربة الشدة؛ لا لحن من عمل محمي.",
+      "gate": "تحقق مسموع على جهاز حقيقي، إيقاف الصوت عند الخروج، وضع مرئي اختياري، لا تلميح للتسلسل بعد بدء الإجابة."
+    },
+    {
+      "id": "NG24",
+      "title": "عين التقدير",
+      "world": "سوق التقدير",
+      "board": "سطح عرض مقتنيات صغيرة موزعة توزيعًا غير شبكي، ثم حجب مع حقل تقدير عددي واضح.",
+      "assets": [
+        {
+          "role": "board",
+          "description": "صينية تقدير محايدة",
+          "quantity": 1,
+          "format": "PNG source with true alpha when isolated; WebP delivery if tested",
+          "status": "PLANNED"
+        },
+        {
+          "role": "object",
+          "description": "مجموعة قطع متقاربة المساحة وقابلة للتوزيع",
+          "quantity": 6,
+          "format": "PNG source with true alpha when isolated; WebP delivery if tested",
+          "status": "PLANNED"
+        },
+        {
+          "role": "mask",
+          "description": "غطاء معتم",
+          "quantity": 1,
+          "format": "PNG source with true alpha when isolated; WebP delivery if tested",
+          "status": "PLANNED"
+        }
+      ],
+      "interaction": "تقدير الكمية بعد عرض قصير، إدخال العدد دون اختيارات.",
+      "axes": "الكمية، مدة العرض، الكثافة، المساحة؛ لا ربط الصعوبة بالعدد فقط.",
+      "audio": "إشارة بدء/انتهاء اختيارية لا تكشف الكمية.",
+      "gate": "منع التداخل الذي يغير العدد الظاهر، ضبط المساحة والكثافة، حساب الخطأ المطلق والنسبي، قياس العرض على الجهاز."
+    },
+    {
+      "id": "NG25",
+      "title": "محطة الأولويات",
+      "world": "محطة الإمداد",
+      "board": "محطة إمداد ولوحة زمنية مرئية، بطاقات مهام مختصرة، موارد محدودة دون ازدحام.",
+      "assets": [
+        {
+          "role": "board",
+          "description": "محطة تنسيق",
+          "quantity": 1,
+          "format": "PNG source with true alpha when isolated; WebP delivery if tested",
+          "status": "PLANNED"
+        },
+        {
+          "role": "task",
+          "description": "قوالب مهام ذات صور فريدة",
+          "quantity": 12,
+          "format": "PNG source with true alpha when isolated; WebP delivery if tested",
+          "status": "PLANNED"
+        },
+        {
+          "role": "resource",
+          "description": "رموز الموارد والمواعيد والقيمة",
+          "quantity": 6,
+          "format": "PNG source with true alpha when isolated; WebP delivery if tested",
+          "status": "PLANNED"
+        },
+        {
+          "role": "event",
+          "description": "بطاقات تغير الظروف",
+          "quantity": 6,
+          "format": "PNG source with true alpha when isolated; WebP delivery if tested",
+          "status": "PLANNED"
+        },
+        {
+          "role": "timeline",
+          "description": "مسار زمني قابل للتمدد",
+          "quantity": 1,
+          "format": "PNG source with true alpha when isolated; WebP delivery if tested",
+          "status": "PLANNED"
+        }
+      ],
+      "interaction": "اختيار المهام أو الانتظار، تحديث الخطة عند حدث معلن.",
+      "axes": "عدد الموارد والمهام، تنافس المواعيد، أحداث معلنة أو طارئة؛ مقارنة عادلة بالمعلومات المتاحة.",
+      "audio": "أصوات وصول/إتمام محايدة، إنذار اختياري غير ضاغط.",
+      "gate": "حل مرجعي مستقل، منع الجولات التي تسمح بكل المهام، عدم تقييم اللاعب على أحداث لم يكن يعلمها."
+    }
+  ],
+  "proposedAssetStateTargets": 303
+}

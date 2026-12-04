@@ -194,12 +194,12 @@
     {
       "id": "NG02",
       "title": "الثنائي N-Back",
-      "status": "PLAYABLE_RESEARCH_BROWSER_PENDING_HUMAN_PENDING"
+      "status": "BROWSER_PASS_HUMAN_AND_ART_QA_PENDING"
     },
     {
       "id": "NG20",
       "title": "نافذة الإشارة",
-      "status": "PLAYABLE_RESEARCH_BROWSER_PENDING_HUMAN_PENDING"
+      "status": "BROWSER_PASS_HUMAN_AND_ART_QA_PENDING"
     }
   ],
   "modes": [
@@ -258,5 +258,7 @@
     "historical": 42,
     "retainedMapping": 34,
     "originalExcluded": 8
-  }
+  },
+  "artBible": "07_LAB/NEUROGENESIS/MASTER/ART_BIBLE_R01.md",
+  "pilotPlan": "07_LAB/NEUROGENESIS/MASTER/PILOT_PLAN_R01.md"
 }

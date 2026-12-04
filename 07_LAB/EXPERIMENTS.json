@@ -43,10 +43,10 @@
   },
   {
     "id": "NEUROGENESIS_CHALLENGERS",
-    "status": "INTERACTIVE_SESSION_PASS_BROWSER_AND_HUMAN_PENDING",
+    "status": "BROWSER_PASS_HUMAN_AND_ART_QA_PENDING",
     "hypothesis": "Dual visual updating and predictive timing provide distinguishable candidate loops",
     "evidence": "07_LAB/NEUROGENESIS/CHALLENGERS/EVIDENCE.json",
-    "decision": "await real browser and comparative human pilot; do not admit automatically"
+    "decision": "Run 47424340456 passed both browsers; practice wins, wrong outcome, timed animation interruption, geometry. No full timed ring win or human approval."
   },
   {
     "id": "NEUROGENESIS_MASTER",
@@ -54,5 +54,12 @@
     "hypothesis": "Production can be prepared with a common creative reference without changing core or approving roster",
     "evidence": "07_LAB/NEUROGENESIS/MASTER/MASTER.md",
     "decision": "owner and human gates before production assignment"
+  },
+  {
+    "id": "NEUROGENESIS_ART_PREPRODUCTION",
+    "status": "ART_BRIEFS_AND_PILOT_PLAN_DRAFT",
+    "hypothesis": "Distinct original art and controlled comparisons can resolve remaining creative gates",
+    "evidence": "07_LAB/NEUROGENESIS/MASTER/ART_BIBLE_R01.md",
+    "decision": "No final assets; owner review of style and roster, human testing before final approval."
   }
 ]

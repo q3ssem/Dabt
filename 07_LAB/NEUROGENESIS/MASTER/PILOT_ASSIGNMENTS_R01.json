@@ -1,0 +1,698 @@
+{
+  "status": "PLANNED_NO_PARTICIPANTS_TESTED",
+  "sampleTarget": 18,
+  "groups": [
+    {
+      "id": 1,
+      "games": [
+        "NG03",
+        "NG04"
+      ]
+    },
+    {
+      "id": 2,
+      "games": [
+        "NG07",
+        "NG08",
+        "NG09"
+      ]
+    },
+    {
+      "id": 3,
+      "games": [
+        "NG06",
+        "NG17"
+      ]
+    },
+    {
+      "id": 4,
+      "games": [
+        "NG16",
+        "NG12"
+      ]
+    },
+    {
+      "id": 5,
+      "games": [
+        "NG22",
+        "NG23"
+      ]
+    },
+    {
+      "id": 6,
+      "games": [
+        "NG15",
+        "NG20"
+      ]
+    },
+    {
+      "id": 7,
+      "games": [
+        "NG13",
+        "NG02"
+      ]
+    },
+    {
+      "id": 8,
+      "games": [
+        "NG10",
+        "NG24",
+        "NG25"
+      ]
+    },
+    {
+      "id": 9,
+      "games": [
+        "NG21"
+      ]
+    }
+  ],
+  "schedule": [
+    {
+      "participant": "P01",
+      "groups": [
+        {
+          "group": 1,
+          "games": [
+            "NG03",
+            "NG04"
+          ]
+        },
+        {
+          "group": 2,
+          "games": [
+            "NG07",
+            "NG08",
+            "NG09"
+          ]
+        },
+        {
+          "group": 3,
+          "games": [
+            "NG06",
+            "NG17"
+          ]
+        },
+        {
+          "group": 4,
+          "games": [
+            "NG16",
+            "NG12"
+          ]
+        }
+      ]
+    },
+    {
+      "participant": "P02",
+      "groups": [
+        {
+          "group": 2,
+          "games": [
+            "NG07",
+            "NG08",
+            "NG09"
+          ]
+        },
+        {
+          "group": 3,
+          "games": [
+            "NG06",
+            "NG17"
+          ]
+        },
+        {
+          "group": 4,
+          "games": [
+            "NG16",
+            "NG12"
+          ]
+        },
+        {
+          "group": 5,
+          "games": [
+            "NG22",
+            "NG23"
+          ]
+        }
+      ]
+    },
+    {
+      "participant": "P03",
+      "groups": [
+        {
+          "group": 3,
+          "games": [
+            "NG06",
+            "NG17"
+          ]
+        },
+        {
+          "group": 4,
+          "games": [
+            "NG16",
+            "NG12"
+          ]
+        },
+        {
+          "group": 5,
+          "games": [
+            "NG22",
+            "NG23"
+          ]
+        },
+        {
+          "group": 6,
+          "games": [
+            "NG15",
+            "NG20"
+          ]
+        }
+      ]
+    },
+    {
+      "participant": "P04",
+      "groups": [
+        {
+          "group": 4,
+          "games": [
+            "NG16",
+            "NG12"
+          ]
+        },
+        {
+          "group": 5,
+          "games": [
+            "NG22",
+            "NG23"
+          ]
+        },
+        {
+          "group": 6,
+          "games": [
+            "NG15",
+            "NG20"
+          ]
+        },
+        {
+          "group": 7,
+          "games": [
+            "NG13",
+            "NG02"
+          ]
+        }
+      ]
+    },
+    {
+      "participant": "P05",
+      "groups": [
+        {
+          "group": 5,
+          "games": [
+            "NG22",
+            "NG23"
+          ]
+        },
+        {
+          "group": 6,
+          "games": [
+            "NG15",
+            "NG20"
+          ]
+        },
+        {
+          "group": 7,
+          "games": [
+            "NG13",
+            "NG02"
+          ]
+        },
+        {
+          "group": 8,
+          "games": [
+            "NG10",
+            "NG24",
+            "NG25"
+          ]
+        }
+      ]
+    },
+    {
+      "participant": "P06",
+      "groups": [
+        {
+          "group": 6,
+          "games": [
+            "NG15",
+            "NG20"
+          ]
+        },
+        {
+          "group": 7,
+          "games": [
+            "NG13",
+            "NG02"
+          ]
+        },
+        {
+          "group": 8,
+          "games": [
+            "NG10",
+            "NG24",
+            "NG25"
+          ]
+        },
+        {
+          "group": 9,
+          "games": [
+            "NG21"
+          ]
+        }
+      ]
+    },
+    {
+      "participant": "P07",
+      "groups": [
+        {
+          "group": 7,
+          "games": [
+            "NG13",
+            "NG02"
+          ]
+        },
+        {
+          "group": 8,
+          "games": [
+            "NG10",
+            "NG24",
+            "NG25"
+          ]
+        },
+        {
+          "group": 9,
+          "games": [
+            "NG21"
+          ]
+        },
+        {
+          "group": 1,
+          "games": [
+            "NG03",
+            "NG04"
+          ]
+        }
+      ]
+    },
+    {
+      "participant": "P08",
+      "groups": [
+        {
+          "group": 8,
+          "games": [
+            "NG10",
+            "NG24",
+            "NG25"
+          ]
+        },
+        {
+          "group": 9,
+          "games": [
+            "NG21"
+          ]
+        },
+        {
+          "group": 1,
+          "games": [
+            "NG03",
+            "NG04"
+          ]
+        },
+        {
+          "group": 2,
+          "games": [
+            "NG07",
+            "NG08",
+            "NG09"
+          ]
+        }
+      ]
+    },
+    {
+      "participant": "P09",
+      "groups": [
+        {
+          "group": 9,
+          "games": [
+            "NG21"
+          ]
+        },
+        {
+          "group": 1,
+          "games": [
+            "NG03",
+            "NG04"
+          ]
+        },
+        {
+          "group": 2,
+          "games": [
+            "NG07",
+            "NG08",
+            "NG09"
+          ]
+        },
+        {
+          "group": 3,
+          "games": [
+            "NG06",
+            "NG17"
+          ]
+        }
+      ]
+    },
+    {
+      "participant": "P10",
+      "groups": [
+        {
+          "group": 4,
+          "games": [
+            "NG12",
+            "NG16"
+          ]
+        },
+        {
+          "group": 3,
+          "games": [
+            "NG17",
+            "NG06"
+          ]
+        },
+        {
+          "group": 2,
+          "games": [
+            "NG09",
+            "NG08",
+            "NG07"
+          ]
+        },
+        {
+          "group": 1,
+          "games": [
+            "NG04",
+            "NG03"
+          ]
+        }
+      ]
+    },
+    {
+      "participant": "P11",
+      "groups": [
+        {
+          "group": 5,
+          "games": [
+            "NG23",
+            "NG22"
+          ]
+        },
+        {
+          "group": 4,
+          "games": [
+            "NG12",
+            "NG16"
+          ]
+        },
+        {
+          "group": 3,
+          "games": [
+            "NG17",
+            "NG06"
+          ]
+        },
+        {
+          "group": 2,
+          "games": [
+            "NG09",
+            "NG08",
+            "NG07"
+          ]
+        }
+      ]
+    },
+    {
+      "participant": "P12",
+      "groups": [
+        {
+          "group": 6,
+          "games": [
+            "NG20",
+            "NG15"
+          ]
+        },
+        {
+          "group": 5,
+          "games": [
+            "NG23",
+            "NG22"
+          ]
+        },
+        {
+          "group": 4,
+          "games": [
+            "NG12",
+            "NG16"
+          ]
+        },
+        {
+          "group": 3,
+          "games": [
+            "NG17",
+            "NG06"
+          ]
+        }
+      ]
+    },
+    {
+      "participant": "P13",
+      "groups": [
+        {
+          "group": 7,
+          "games": [
+            "NG02",
+            "NG13"
+          ]
+        },
+        {
+          "group": 6,
+          "games": [
+            "NG20",
+            "NG15"
+          ]
+        },
+        {
+          "group": 5,
+          "games": [
+            "NG23",
+            "NG22"
+          ]
+        },
+        {
+          "group": 4,
+          "games": [
+            "NG12",
+            "NG16"
+          ]
+        }
+      ]
+    },
+    {
+      "participant": "P14",
+      "groups": [
+        {
+          "group": 8,
+          "games": [
+            "NG25",
+            "NG24",
+            "NG10"
+          ]
+        },
+        {
+          "group": 7,
+          "games": [
+            "NG02",
+            "NG13"
+          ]
+        },
+        {
+          "group": 6,
+          "games": [
+            "NG20",
+            "NG15"
+          ]
+        },
+        {
+          "group": 5,
+          "games": [
+            "NG23",
+            "NG22"
+          ]
+        }
+      ]
+    },
+    {
+      "participant": "P15",
+      "groups": [
+        {
+          "group": 9,
+          "games": [
+            "NG21"
+          ]
+        },
+        {
+          "group": 8,
+          "games": [
+            "NG25",
+            "NG24",
+            "NG10"
+          ]
+        },
+        {
+          "group": 7,
+          "games": [
+            "NG02",
+            "NG13"
+          ]
+        },
+        {
+          "group": 6,
+          "games": [
+            "NG20",
+            "NG15"
+          ]
+        }
+      ]
+    },
+    {
+      "participant": "P16",
+      "groups": [
+        {
+          "group": 1,
+          "games": [
+            "NG04",
+            "NG03"
+          ]
+        },
+        {
+          "group": 9,
+          "games": [
+            "NG21"
+          ]
+        },
+        {
+          "group": 8,
+          "games": [
+            "NG25",
+            "NG24",
+            "NG10"
+          ]
+        },
+        {
+          "group": 7,
+          "games": [
+            "NG02",
+            "NG13"
+          ]
+        }
+      ]
+    },
+    {
+      "participant": "P17",
+      "groups": [
+        {
+          "group": 2,
+          "games": [
+            "NG09",
+            "NG08",
+            "NG07"
+          ]
+        },
+        {
+          "group": 1,
+          "games": [
+            "NG04",
+            "NG03"
+          ]
+        },
+        {
+          "group": 9,
+          "games": [
+            "NG21"
+          ]
+        },
+        {
+          "group": 8,
+          "games": [
+            "NG25",
+            "NG24",
+            "NG10"
+          ]
+        }
+      ]
+    },
+    {
+      "participant": "P18",
+      "groups": [
+        {
+          "group": 3,
+          "games": [
+            "NG17",
+            "NG06"
+          ]
+        },
+        {
+          "group": 2,
+          "games": [
+            "NG09",
+            "NG08",
+            "NG07"
+          ]
+        },
+        {
+          "group": 1,
+          "games": [
+            "NG04",
+            "NG03"
+          ]
+        },
+        {
+          "group": 9,
+          "games": [
+            "NG21"
+          ]
+        }
+      ]
+    }
+  ],
+  "expectedParticipantsPerGame": {
+    "NG03": 8,
+    "NG04": 8,
+    "NG07": 8,
+    "NG08": 8,
+    "NG09": 8,
+    "NG06": 8,
+    "NG17": 8,
+    "NG16": 8,
+    "NG12": 8,
+    "NG22": 8,
+    "NG23": 8,
+    "NG15": 8,
+    "NG20": 8,
+    "NG13": 8,
+    "NG02": 8,
+    "NG10": 8,
+    "NG24": 8,
+    "NG25": 8,
+    "NG21": 8
+  },
+  "roundsPerGame": 2,
+  "practicePerGame": 1,
+  "comparison": "Within-group counterbalanced order; exploratory only; no clinical outcomes or population norm."
+}
