@@ -1,9 +1,38 @@
 import {Scope} from './scope.js';
+const audioOwners=new WeakMap();
 export class Host {
- #epoch=0; #scope; #driver; #ready=false; #registry; #services;
+ #epoch=0; #scope; #controller; #driver; #ready=false; #registry; #services; #manifest; #pendingWin=false; #status={restore:'not-configured',save:'not-configured',reward:false};
  constructor(registry,services={}){this.#registry=registry;this.#services=services;}
- close(){this.#epoch++;const scope=this.#scope;this.#scope=undefined;this.#driver=undefined;this.#ready=false;scope?.dispose();}
- async open(id,target){this.close();const epoch=this.#epoch;const entry=this.#registry.get(id);if(!entry)throw new Error('unknown puzzle');let module;try{module=await entry.loader()}catch(e){if(epoch!==this.#epoch)return false;throw e}if(epoch!==this.#epoch)return false;const scope=new Scope(),controller=new AbortController();this.#scope=scope;try{const root=target.ownerDocument.createElement('div');root.className='puzzle-runtime';target.appendChild(root);scope.add(()=>root.remove());const audio=this.#services.audio;const active=()=>!scope.closed&&epoch===this.#epoch;const services=Object.freeze(audio?{audio:Object.freeze({play:async media=>active()?audio.play(media):false,stop:()=>{if(active())audio.stop();}})}:{});if(audio)scope.add(()=>audio.stop());const driver=module.createDriver({target:root,scope,signal:controller.signal,services,manifest:entry.manifest});if(typeof driver?.dispose==='function')scope.add(()=>driver.dispose());scope.add(()=>controller.abort());for(const key of ['mount','dispose','snapshot','dispatch','isSolved'])if(typeof driver?.[key]!=='function')throw new Error('missing '+key);this.#driver=driver;await driver.mount();if(epoch!==this.#epoch)return false;this.#ready=true;return true;}catch(e){if(epoch!==this.#epoch)return false;try{this.close()}catch(cleanup){throw new AggregateError([e,cleanup],'mount and cleanup failed')}throw e;}}
- dispatch(action){if(!this.#ready)throw new Error('not mounted');return this.#driver.dispatch(action);}
+ close(){this.#epoch++;const scope=this.#scope,controller=this.#controller;this.#scope=undefined;this.#controller=undefined;this.#driver=undefined;this.#manifest=undefined;this.#ready=false;this.#pendingWin=false;try{controller?.abort()}finally{scope?.dispose()}}
+ async open(id,target){
+  this.close();const epoch=this.#epoch;const entry=this.#registry.get(id);if(!entry)throw new Error('unknown puzzle');let module;
+  try{module=await entry.loader()}catch(e){if(epoch!==this.#epoch)return false;throw e}if(epoch!==this.#epoch)return false;
+  const scope=new Scope(),controller=new AbortController();this.#scope=scope;this.#controller=controller;this.#status={restore:'not-configured',save:'not-configured',reward:false};
+  try{
+   const root=target.ownerDocument.createElement('div');root.className='puzzle-runtime';target.appendChild(root);scope.add(()=>root.remove());
+   const audio=this.#services.audio,lease={};const active=()=>!scope.closed&&epoch===this.#epoch;
+   if(audio){audioOwners.set(audio,lease);scope.add(()=>{if(audioOwners.get(audio)===lease){audioOwners.delete(audio);audio.stop()}})}
+   const allowed=()=>active()&&audioOwners.get(audio)===lease;
+   const services=Object.freeze(audio?{audio:Object.freeze({play:async media=>allowed()?audio.play(media):false,stop:()=>{if(allowed())audio.stop()}})}:{});
+   const driver=module.createDriver({target:root,scope,signal:controller.signal,services,manifest:entry.manifest});
+   if(typeof driver?.dispose==='function')scope.add(()=>driver.dispose());
+   for(const key of ['mount','dispose','snapshot','dispatch','isSolved',...(this.#services.save?['serialize','restore','validateState']:[])])if(typeof driver?.[key]!=='function')throw new Error('missing '+key);
+   this.#driver=driver;this.#manifest=entry.manifest;
+   if(this.#services.save){const saved=this.#services.save.read(id,entry.manifest.version,x=>driver.validateState(x));this.#status.restore=saved.status;if(saved.status==='ok')driver.restore(saved.state)}
+   await driver.mount();if(!active())return false;this.#ready=true;return true;
+  }catch(e){if(epoch!==this.#epoch)return false;try{this.close()}catch(cleanup){throw new AggregateError([e,cleanup],'mount and cleanup failed')}throw e;}
+ }
+ dispatch(action){
+  if(!this.#ready)throw new Error('not mounted');const driver=this.#driver,epoch=this.#epoch,before=driver.isSolved()===true;
+  const result=driver.dispatch(action);if(result&&typeof result.then==='function')throw new Error('dispatch must be synchronous');
+  if(epoch!==this.#epoch)return result;if(!before&&driver.isSolved()===true)this.#pendingWin=true;if(driver.isSolved()!==true)this.#pendingWin=false;
+  this.checkpoint();return result;
+ }
+ checkpoint(){if(!this.#ready)throw new Error('not mounted');const d=this.#driver,m=this.#manifest,s=this.#services;
+  const ok=!s.save||s.save.write(m.id,m.version,d.serialize(),x=>d.validateState(x));this.#status.save=s.save?(ok?'ok':'failed'):'not-configured';this.#status.reward=false;
+  if(ok&&this.#pendingWin&&d.isSolved()===true&&s.progress){this.#status.reward=s.progress.record(m.id,d);if(this.#status.reward||s.progress.list().includes(m.id))this.#pendingWin=false}
+  return this.status();
+ }
+ status(){return {...this.#status};}
  snapshot(){return this.#ready?this.#driver.snapshot():undefined;}
 }
