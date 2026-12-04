@@ -1,0 +1,301 @@
+{
+  "021": [
+    {
+      "type": "shell",
+      "args": [
+        1
+      ]
+    },
+    {
+      "type": "slot",
+      "args": [
+        0
+      ]
+    },
+    {
+      "type": "shell",
+      "args": [
+        3
+      ]
+    },
+    {
+      "type": "slot",
+      "args": [
+        1
+      ]
+    },
+    {
+      "type": "shell",
+      "args": [
+        4
+      ]
+    },
+    {
+      "type": "slot",
+      "args": [
+        3
+      ]
+    },
+    {
+      "type": "shell",
+      "args": [
+        0
+      ]
+    },
+    {
+      "type": "slot",
+      "args": [
+        4
+      ]
+    },
+    {
+      "type": "shell",
+      "args": [
+        2
+      ]
+    },
+    {
+      "type": "slot",
+      "args": [
+        5
+      ]
+    },
+    {
+      "type": "note",
+      "args": [
+        4
+      ]
+    },
+    {
+      "type": "check"
+    }
+  ],
+  "022": [
+    {
+      "type": "next"
+    },
+    {
+      "type": "next"
+    },
+    {
+      "type": "next"
+    },
+    {
+      "type": "next"
+    },
+    {
+      "type": "next"
+    },
+    {
+      "type": "next"
+    },
+    {
+      "type": "next"
+    },
+    {
+      "type": "next"
+    },
+    {
+      "type": "next"
+    },
+    {
+      "type": "next"
+    },
+    {
+      "type": "answer",
+      "args": [
+        0,
+        1
+      ]
+    },
+    {
+      "type": "answer",
+      "args": [
+        1,
+        2
+      ]
+    },
+    {
+      "type": "answer",
+      "args": [
+        2,
+        3
+      ]
+    },
+    {
+      "type": "answer",
+      "args": [
+        3,
+        2
+      ]
+    },
+    {
+      "type": "check"
+    }
+  ],
+  "023": [
+    {
+      "type": "tab",
+      "args": [
+        1
+      ]
+    },
+    {
+      "type": "tab",
+      "args": [
+        2
+      ]
+    },
+    {
+      "type": "pick",
+      "args": [
+        4
+      ]
+    },
+    {
+      "type": "check"
+    }
+  ],
+  "024": [
+    {
+      "type": "row",
+      "args": [
+        1
+      ]
+    },
+    {
+      "type": "row",
+      "args": [
+        1
+      ]
+    },
+    {
+      "type": "row",
+      "args": [
+        1
+      ]
+    },
+    {
+      "type": "row",
+      "args": [
+        2
+      ]
+    },
+    {
+      "type": "row",
+      "args": [
+        3
+      ]
+    },
+    {
+      "type": "row",
+      "args": [
+        3
+      ]
+    },
+    {
+      "type": "row",
+      "args": [
+        4
+      ]
+    },
+    {
+      "type": "row",
+      "args": [
+        4
+      ]
+    },
+    {
+      "type": "row",
+      "args": [
+        4
+      ]
+    },
+    {
+      "type": "col",
+      "args": [
+        0
+      ]
+    },
+    {
+      "type": "col",
+      "args": [
+        0
+      ]
+    },
+    {
+      "type": "col",
+      "args": [
+        1
+      ]
+    },
+    {
+      "type": "col",
+      "args": [
+        2
+      ]
+    },
+    {
+      "type": "col",
+      "args": [
+        2
+      ]
+    },
+    {
+      "type": "col",
+      "args": [
+        2
+      ]
+    },
+    {
+      "type": "col",
+      "args": [
+        4
+      ]
+    },
+    {
+      "type": "col",
+      "args": [
+        5
+      ]
+    },
+    {
+      "type": "col",
+      "args": [
+        5
+      ]
+    },
+    {
+      "type": "check"
+    }
+  ],
+  "025": [
+    {
+      "type": "reverse",
+      "args": [
+        1
+      ]
+    },
+    {
+      "type": "invert",
+      "args": [
+        1
+      ]
+    },
+    {
+      "type": "transpose",
+      "args": [
+        2
+      ]
+    },
+    {
+      "type": "rotate",
+      "args": [
+        3
+      ]
+    },
+    {
+      "type": "check"
+    }
+  ]
+}

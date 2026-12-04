@@ -16,7 +16,7 @@ export function createLegacyDriver({target,scope,signal,services,manifest},{E,cr
   const documentProxy=new Proxy(doc,{get(o,k){if(k==='getElementById')return id=>shadow.getElementById(id);if(k==='querySelector')return q=>shadow.querySelector(q);if(k==='querySelectorAll')return q=>shadow.querySelectorAll(q);if(k==='body')return body;if(k==='elementFromPoint')return(x,y)=>shadow.elementFromPoint(x,y);if(k==='addEventListener')return(type,fn,opt)=>type==='DOMContentLoaded'?fn():scope.listen(doc,type,fn,opt);const v=o[k];return typeof v==='function'?v.bind(o):v}});
   const win={Engine:E,D8:E,MindlabSound:{muted:true},addEventListener:(...a)=>scope.listen(window,...a),dispatchEvent:e=>window.dispatchEvent(e)};
   const audioFacade={play:tone,setMuted(){},dispose(){services.audio?.stop()}};win.D8Audio=audioFacade;
-  view=createView({window:win,document:documentProxy,scope,initialState:copy(state),send,tone,D8Audio:audioFacade,signal,assetBase:base.href});view.setState(copy(state),{type:'restore',hintCount:hints});
+  view=createView({window:win,document:documentProxy,scope,initialState:copy(state),send,tone,D8Audio:audioFacade,audio:services.audio,signal,assetBase:base.href});view.setState(copy(state),{type:'restore',hintCount:hints});
  },
  dispatch(action){if(dead||!action||typeof action!=='object')return false;let next,error,feedback;
   if(action.type==='reset'){next=initial();hints=0}

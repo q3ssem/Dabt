@@ -22,3 +22,14 @@ export function echoTone(frequency, delaySeconds){
   Math.sin(2*Math.PI*frequency*index/rate)*1460*Math.min(index/(rate*.01),(pulse-index)/(rate*.09));
  return wave(delay+pulse,(i,rate)=>amplitude(i,rate)+amplitude(i-delay,rate));
 }
+
+export function noteSequence(notes) {
+ const step = 1600;
+ return wave(notes.length * step, (sample, rate) => {
+  const note = notes[Math.floor(sample / step)];
+  if (!Number.isFinite(note) || note < 0 || note > 12) return 0;
+  const time = (sample % step) / rate;
+  const gain = Math.max(0, Math.min(time/.015, (.17-time)/.155));
+  return Math.sin(2*Math.PI*220*2**(note/12)*time)*1800*gain;
+ });
+}
