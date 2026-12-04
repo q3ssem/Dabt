@@ -1,9 +1,1723 @@
 {
-  "schemaVersion": 1,
-  "campaign": [],
-  "sideJourneys": [],
-  "sections": [],
-  "brainGames": [],
-  "childGames": [],
-  "status": "awaiting verified content mapping"
+  "schemaVersion": 2,
+  "status": "historical metadata recovered; runtime bindings and approval pending",
+  "source": {
+    "commit": "7327fdc6c6f36deaf63a2b20a7b6db9a315ad446",
+    "puzzleIndex": {
+      "path": "docs/JAZIRAN_PUZZLE_INDEX_2026-11-22.json",
+      "blob": "eb6603adbefa064921ec77adff238b469610507b"
+    },
+    "inventory": {
+      "path": "legacy/inventory.json",
+      "blob": "13d38ae8296aa3c3517ea657a52dd49261d22538"
+    },
+    "stations": {
+      "path": "ui/designs_art/journey/v3/stations.js",
+      "blob": "6334231d66c38c2423cbdf1262719bab890c5063"
+    }
+  },
+  "policy": {
+    "activePuzzles": 0,
+    "storyStationsDoNotEqualLibraryPuzzles": true,
+    "hiddenIdsRequireOwnerApproval": true,
+    "storyUnlockRules": "not migrated",
+    "trainingSubdivision": "pending exact legacy logic/movement mapping",
+    "secretDiscovery": "pending source gate verification"
+  },
+  "campaign": [
+    {
+      "id": "seven_seas",
+      "title": "حكايات البحار السبعة",
+      "stations": [
+        {
+          "id": "sea7_0",
+          "order": 1,
+          "title": "صندوق المرجان",
+          "region": "بحر المرجان",
+          "hero": "ورد",
+          "puzzleId": null,
+          "bindingStatus": "separate-legacy-station-review"
+        },
+        {
+          "id": "sea7_1",
+          "order": 2,
+          "title": "شفرة المخزن",
+          "region": "مملكة اللؤلؤ",
+          "hero": "رواء",
+          "puzzleId": null,
+          "bindingStatus": "separate-legacy-station-review"
+        },
+        {
+          "id": "sea7_2",
+          "order": 3,
+          "title": "توجيه الشعاع",
+          "region": "جزيرة المنارة",
+          "hero": "ورد",
+          "puzzleId": null,
+          "bindingStatus": "separate-legacy-station-review"
+        },
+        {
+          "id": "sea7_3",
+          "order": 4,
+          "title": "قصاصات الساحل",
+          "region": "بحر الضباب",
+          "hero": "رواء",
+          "puzzleId": null,
+          "bindingStatus": "separate-legacy-station-review"
+        },
+        {
+          "id": "sea7_4",
+          "order": 5,
+          "title": "نداء القوارب",
+          "region": "مملكة الأجراس",
+          "hero": "ورد",
+          "puzzleId": null,
+          "bindingStatus": "separate-legacy-station-review"
+        },
+        {
+          "id": "sea7_5",
+          "order": 6,
+          "title": "الطيور المترابطة",
+          "region": "جزيرة الصدى",
+          "hero": "ورد",
+          "puzzleId": null,
+          "bindingStatus": "separate-legacy-station-review"
+        },
+        {
+          "id": "sea7_6",
+          "order": 7,
+          "title": "زورق المد",
+          "region": "بحر الرمال",
+          "hero": "ورد",
+          "puzzleId": null,
+          "bindingStatus": "separate-legacy-station-review"
+        },
+        {
+          "id": "sea7_7",
+          "order": 8,
+          "title": "الحجر الأثقل",
+          "region": "مملكة القوافل",
+          "hero": "نهى",
+          "puzzleId": null,
+          "bindingStatus": "separate-legacy-station-review"
+        },
+        {
+          "id": "sea7_8",
+          "order": 9,
+          "title": "شبكة الماء",
+          "region": "جزيرة النخيل",
+          "hero": "ورد",
+          "puzzleId": null,
+          "bindingStatus": "separate-legacy-station-review"
+        },
+        {
+          "id": "sea7_9",
+          "order": 10,
+          "title": "الخريطة المنزلقة",
+          "region": "بحر الجليد",
+          "hero": "رواء",
+          "puzzleId": null,
+          "bindingStatus": "separate-legacy-station-review"
+        },
+        {
+          "id": "sea7_10",
+          "order": 11,
+          "title": "جارات البلورة",
+          "region": "مملكة البلور",
+          "hero": "ورد",
+          "puzzleId": null,
+          "bindingStatus": "separate-legacy-station-review"
+        },
+        {
+          "id": "sea7_11",
+          "order": 12,
+          "title": "موازين المعايرة",
+          "region": "جزيرة الشتاء",
+          "hero": "نهى",
+          "puzzleId": null,
+          "bindingStatus": "separate-legacy-station-review"
+        },
+        {
+          "id": "sea7_12",
+          "order": 13,
+          "title": "فك الأوتاد",
+          "region": "بحر العواصف",
+          "hero": "ورد",
+          "puzzleId": null,
+          "bindingStatus": "separate-legacy-station-review"
+        },
+        {
+          "id": "sea7_13",
+          "order": 14,
+          "title": "تعشيق التروس",
+          "region": "مملكة الرياح",
+          "hero": "رواء",
+          "puzzleId": null,
+          "bindingStatus": "separate-legacy-station-review"
+        },
+        {
+          "id": "sea7_14",
+          "order": 15,
+          "title": "منافذ الحرارة",
+          "region": "جزيرة البركان",
+          "hero": "ورد",
+          "puzzleId": null,
+          "bindingStatus": "separate-legacy-station-review"
+        },
+        {
+          "id": "sea7_15",
+          "order": 16,
+          "title": "دفع الحجارة",
+          "region": "بحر الظلال",
+          "hero": "نهى",
+          "puzzleId": null,
+          "bindingStatus": "separate-legacy-station-review"
+        },
+        {
+          "id": "sea7_16",
+          "order": 17,
+          "title": "الخط الواحد",
+          "region": "مملكة القمر",
+          "hero": "ورد",
+          "puzzleId": null,
+          "bindingStatus": "separate-legacy-station-review"
+        },
+        {
+          "id": "sea7_17",
+          "order": 18,
+          "title": "حلقات العهد",
+          "region": "جزيرة الجمجمة",
+          "hero": "رواء",
+          "puzzleId": null,
+          "bindingStatus": "separate-legacy-station-review"
+        },
+        {
+          "id": "sea7_18",
+          "order": 19,
+          "title": "عبور المرسى",
+          "region": "البحر الأخير",
+          "hero": "ورد",
+          "puzzleId": null,
+          "bindingStatus": "separate-legacy-station-review"
+        },
+        {
+          "id": "sea7_19",
+          "order": 20,
+          "title": "قناة الزوارق",
+          "region": "مملكة الفجر",
+          "hero": "ورد",
+          "puzzleId": null,
+          "bindingStatus": "separate-legacy-station-review"
+        },
+        {
+          "id": "sea7_20",
+          "order": 21,
+          "title": "باب الطريق الثامن",
+          "region": "جزيرة الكنز",
+          "hero": "رواء",
+          "puzzleId": null,
+          "bindingStatus": "separate-legacy-station-review"
+        }
+      ]
+    },
+    {
+      "id": "palace",
+      "title": "قصر المرايا",
+      "stations": [
+        {
+          "id": "pz_plock",
+          "order": 1,
+          "title": "أقفال البوابة",
+          "region": "بوابة الملوك السبعة",
+          "hero": "نهى",
+          "puzzleId": "pz_plock",
+          "bindingStatus": "identity-match-awaiting-engine"
+        },
+        {
+          "id": "pz_pliar",
+          "order": 2,
+          "title": "التماثيل المتكلمة",
+          "region": "ساحة التماثيل الحارسة",
+          "hero": "ورد",
+          "puzzleId": "pz_pliar",
+          "bindingStatus": "identity-match-awaiting-engine"
+        },
+        {
+          "id": "pz_pclock",
+          "order": 3,
+          "title": "برج الساعات",
+          "region": "برج الساعات السبعة",
+          "hero": "نهى",
+          "puzzleId": "pz_pclock",
+          "bindingStatus": "identity-match-awaiting-engine"
+        },
+        {
+          "id": "pz_pboss1",
+          "order": 4,
+          "title": "اختبار حارس البوابة",
+          "region": "اختبار حارس البوابة",
+          "hero": "رواء",
+          "puzzleId": "pz_pboss1",
+          "bindingStatus": "identity-match-awaiting-engine"
+        },
+        {
+          "id": "pz_plib",
+          "order": 5,
+          "title": "صفحات اليوميات",
+          "region": "المكتبة المنسية",
+          "hero": "ورد",
+          "puzzleId": "pz_plib",
+          "bindingStatus": "identity-match-awaiting-engine"
+        },
+        {
+          "id": "pz_pmirror",
+          "order": 6,
+          "title": "مرايا الألوان",
+          "region": "قاعة المرايا",
+          "hero": "نهى",
+          "puzzleId": "pz_pmirror",
+          "bindingStatus": "identity-match-awaiting-engine"
+        },
+        {
+          "id": "pz_pgarden",
+          "order": 7,
+          "title": "قنوات الحديقة",
+          "region": "الحديقة المسحورة",
+          "hero": "نهى",
+          "puzzleId": "pz_pgarden",
+          "bindingStatus": "identity-match-awaiting-engine"
+        },
+        {
+          "id": "pz_pqueen",
+          "order": 8,
+          "title": "تحدي ملكة المرايا",
+          "region": "تحدي ملكة المرايا",
+          "hero": "رواء",
+          "puzzleId": "pz_pqueen",
+          "bindingStatus": "identity-match-awaiting-engine"
+        },
+        {
+          "id": "pz_parm",
+          "order": 9,
+          "title": "تركيب الأدوات",
+          "region": "مخزن أسلحة الملوك",
+          "hero": "نهى",
+          "puzzleId": "pz_parm",
+          "bindingStatus": "identity-match-awaiting-engine"
+        },
+        {
+          "id": "pz_pjail",
+          "order": 10,
+          "title": "شهادات السجناء",
+          "region": "سجن القباطنة",
+          "hero": "ورد",
+          "puzzleId": "pz_pjail",
+          "bindingStatus": "identity-match-awaiting-engine"
+        },
+        {
+          "id": "pz_pobs",
+          "order": 11,
+          "title": "الخريطتان الشفافتان",
+          "region": "المرصد الفلكي",
+          "hero": "ورد",
+          "puzzleId": "pz_pobs",
+          "bindingStatus": "identity-match-awaiting-engine"
+        },
+        {
+          "id": "pz_peng",
+          "order": 12,
+          "title": "اختبار مهندس الساعات",
+          "region": "اختبار مهندس الساعات",
+          "hero": "نهى",
+          "puzzleId": "pz_peng",
+          "bindingStatus": "identity-match-awaiting-engine"
+        },
+        {
+          "id": "pz_pmaze",
+          "order": 13,
+          "title": "المتاهة الدوّارة",
+          "region": "متاهة الملوك",
+          "hero": "رواء",
+          "puzzleId": "pz_pmaze",
+          "bindingStatus": "identity-match-awaiting-engine"
+        },
+        {
+          "id": "pz_pcrypt",
+          "order": 14,
+          "title": "النقش المخفي",
+          "region": "سراديب العرش",
+          "hero": "ورد",
+          "puzzleId": "pz_pcrypt",
+          "bindingStatus": "identity-match-awaiting-engine"
+        },
+        {
+          "id": "pz_pvalve",
+          "order": 15,
+          "title": "صمامات الأعماق",
+          "region": "الأساسات الغارقة",
+          "hero": "نهى",
+          "puzzleId": "pz_pvalve",
+          "bindingStatus": "identity-match-awaiting-engine"
+        },
+        {
+          "id": "pz_plast",
+          "order": 16,
+          "title": "تحدي السجين الأخير",
+          "region": "تحدي السجين الأخير",
+          "hero": "رواء",
+          "puzzleId": "pz_plast",
+          "bindingStatus": "identity-match-awaiting-engine"
+        },
+        {
+          "id": "pz_pdragon",
+          "order": 17,
+          "title": "لغة التنانين",
+          "region": "جناح التنانين",
+          "hero": "ورد",
+          "puzzleId": "pz_pdragon",
+          "bindingStatus": "identity-match-awaiting-engine"
+        },
+        {
+          "id": "pz_phall",
+          "order": 18,
+          "title": "قاعة الملوك السبعة",
+          "region": "قاعة الملوك السبعة",
+          "hero": "رواء",
+          "puzzleId": "pz_phall",
+          "bindingStatus": "identity-match-awaiting-engine"
+        },
+        {
+          "id": "pz_pheart",
+          "order": 19,
+          "title": "القلب الأخير",
+          "region": "القلب الأخير",
+          "hero": "رواء",
+          "puzzleId": "pz_pheart",
+          "bindingStatus": "identity-match-awaiting-engine"
+        }
+      ]
+    },
+    {
+      "id": "atheran",
+      "title": "أَثْرَان · أطلس المجهول",
+      "stations": [
+        {
+          "id": "pz_aarch",
+          "order": 1,
+          "title": "أرشيف الرحلات",
+          "region": "بوابة أَثْرَان · التحضير للإبحار",
+          "hero": "ورد",
+          "puzzleId": "pz_aarch",
+          "bindingStatus": "identity-match-awaiting-engine"
+        },
+        {
+          "id": "pz_aport",
+          "order": 2,
+          "title": "ميناء ما وراء المد",
+          "region": "بوابة أَثْرَان · التحضير للإبحار",
+          "hero": "نهى",
+          "puzzleId": "pz_aport",
+          "bindingStatus": "identity-match-awaiting-engine"
+        },
+        {
+          "id": "pz_alight",
+          "order": 3,
+          "title": "المنارة الأخيرة",
+          "region": "بوابة أَثْرَان · التحضير للإبحار",
+          "hero": "نهى",
+          "puzzleId": "pz_alight",
+          "bindingStatus": "identity-match-awaiting-engine"
+        },
+        {
+          "id": "pz_acur",
+          "order": 4,
+          "title": "حيث تعود الأشياء",
+          "region": "ساحل الأشياء التي عادت",
+          "hero": "ورد",
+          "puzzleId": "pz_acur",
+          "bindingStatus": "identity-match-awaiting-engine"
+        },
+        {
+          "id": "pz_ashell",
+          "order": 5,
+          "title": "أغنية الأصداف",
+          "region": "ساحل الأشياء التي عادت",
+          "hero": "ورد",
+          "puzzleId": "pz_ashell",
+          "bindingStatus": "identity-match-awaiting-engine"
+        },
+        {
+          "id": "pz_aroot",
+          "order": 6,
+          "title": "ممرات راعي الجذور",
+          "region": "غابة الجذور السماوية",
+          "hero": "رواء",
+          "puzzleId": "pz_aroot",
+          "bindingStatus": "identity-match-awaiting-engine"
+        },
+        {
+          "id": "pz_aring",
+          "order": 7,
+          "title": "شجرة الأسماء",
+          "region": "غابة الجذور السماوية",
+          "hero": "ورد",
+          "puzzleId": "pz_aring",
+          "bindingStatus": "identity-match-awaiting-engine"
+        },
+        {
+          "id": "pz_ashade",
+          "order": 8,
+          "title": "ساعة الظل",
+          "region": "صحراء الزجاج الأسود",
+          "hero": "نهى",
+          "puzzleId": "pz_ashade",
+          "bindingStatus": "identity-match-awaiting-engine"
+        },
+        {
+          "id": "pz_aswarm",
+          "order": 9,
+          "title": "سرب البياض",
+          "region": "صحراء الزجاج الأسود",
+          "hero": "رواء",
+          "puzzleId": "pz_aswarm",
+          "bindingStatus": "identity-match-awaiting-engine"
+        },
+        {
+          "id": "pz_aecho",
+          "order": 10,
+          "title": "مصدر الصوت",
+          "region": "وادي الأصداء السابقة",
+          "hero": "ورد",
+          "puzzleId": "pz_aecho",
+          "bindingStatus": "identity-match-awaiting-engine"
+        },
+        {
+          "id": "pz_avsong",
+          "order": 11,
+          "title": "الوادي يغني",
+          "region": "وادي الأصداء السابقة",
+          "hero": "ورد",
+          "puzzleId": "pz_avsong",
+          "bindingStatus": "identity-match-awaiting-engine"
+        },
+        {
+          "id": "pz_agiant",
+          "order": 12,
+          "title": "عادات العمالقة",
+          "region": "مراعي العمالقة النائمة",
+          "hero": "رواء",
+          "puzzleId": "pz_agiant",
+          "bindingStatus": "identity-match-awaiting-engine"
+        },
+        {
+          "id": "pz_aherd",
+          "order": 13,
+          "title": "عبور القطيع",
+          "region": "مراعي العمالقة النائمة",
+          "hero": "رواء",
+          "puzzleId": "pz_aherd",
+          "bindingStatus": "identity-match-awaiting-engine"
+        },
+        {
+          "id": "pz_abridge",
+          "order": 14,
+          "title": "جسور الضباب",
+          "region": "بحر السماء الداخلي",
+          "hero": "رواء",
+          "puzzleId": "pz_abridge",
+          "bindingStatus": "identity-match-awaiting-engine"
+        },
+        {
+          "id": "pz_asilent",
+          "order": 15,
+          "title": "الماء الصافي",
+          "region": "بحر السماء الداخلي",
+          "hero": "نهى",
+          "puzzleId": "pz_asilent",
+          "bindingStatus": "identity-match-awaiting-engine"
+        },
+        {
+          "id": "pz_alayer",
+          "order": 16,
+          "title": "طبقات الزمن",
+          "region": "الغابة المتحجرة",
+          "hero": "نهى",
+          "puzzleId": "pz_alayer",
+          "bindingStatus": "identity-match-awaiting-engine"
+        },
+        {
+          "id": "pz_acity",
+          "order": 17,
+          "title": "المدينة الحية",
+          "region": "الغابة المتحجرة",
+          "hero": "نهى",
+          "puzzleId": "pz_acity",
+          "bindingStatus": "identity-match-awaiting-engine"
+        },
+        {
+          "id": "pz_asong",
+          "order": 18,
+          "title": "أغاني الأعماق",
+          "region": "بحر المخلوقات المهاجرة",
+          "hero": "ورد",
+          "puzzleId": "pz_asong",
+          "bindingStatus": "identity-match-awaiting-engine"
+        },
+        {
+          "id": "pz_aflow",
+          "order": 19,
+          "title": "مفترقات التيار",
+          "region": "بحر المخلوقات المهاجرة",
+          "hero": "نهى",
+          "puzzleId": "pz_aflow",
+          "bindingStatus": "identity-match-awaiting-engine"
+        },
+        {
+          "id": "pz_arelic",
+          "order": 20,
+          "title": "أرشيف الآثار الأولى",
+          "region": "قلب أَثْرَان",
+          "hero": "ورد",
+          "puzzleId": "pz_arelic",
+          "bindingStatus": "identity-match-awaiting-engine"
+        },
+        {
+          "id": "pz_aheart",
+          "order": 21,
+          "title": "قلب أَثْرَان",
+          "region": "قلب أَثْرَان",
+          "hero": "رواء",
+          "puzzleId": "pz_aheart",
+          "bindingStatus": "identity-match-awaiting-engine"
+        }
+      ]
+    }
+  ],
+  "sideJourneys": [
+    {
+      "id": "side",
+      "title": "رحلة أسرار أَثْرَان",
+      "stations": [
+        {
+          "id": "ml10_01",
+          "order": 1,
+          "title": "قفل المنارة",
+          "region": "منارة الشاطئ الذهبي",
+          "hero": "رواء",
+          "puzzleId": null,
+          "bindingStatus": "separate-legacy-station-review"
+        },
+        {
+          "id": "ml10_02",
+          "order": 2,
+          "title": "معبر النهر",
+          "region": "ممر الشلالات",
+          "hero": "نهى",
+          "puzzleId": null,
+          "bindingStatus": "separate-legacy-station-review"
+        },
+        {
+          "id": "ml10_03",
+          "order": 3,
+          "title": "الخريطة الممزقة",
+          "region": "ساحة الخرائط القديمة",
+          "hero": "ورد",
+          "puzzleId": null,
+          "bindingStatus": "separate-legacy-station-review"
+        },
+        {
+          "id": "ml10_04",
+          "order": 4,
+          "title": "ميزان القراصنة",
+          "region": "مخزن الذهب الغارق",
+          "hero": "رواء",
+          "puzzleId": null,
+          "bindingStatus": "separate-legacy-station-review"
+        },
+        {
+          "id": "ml10_05",
+          "order": 5,
+          "title": "ذاكرة البلورات",
+          "region": "كهف البلور الأزرق",
+          "hero": "نهى",
+          "puzzleId": null,
+          "bindingStatus": "separate-legacy-station-review"
+        },
+        {
+          "id": "ml10_06",
+          "order": 6,
+          "title": "مرايا الكهف",
+          "region": "ممر الانعكاسات",
+          "hero": "ورد",
+          "puzzleId": null,
+          "bindingStatus": "separate-legacy-station-review"
+        },
+        {
+          "id": "ml10_07",
+          "order": 7,
+          "title": "ساعة الرمل",
+          "region": "ورشة الزمن",
+          "hero": "رواء",
+          "puzzleId": null,
+          "bindingStatus": "separate-legacy-station-review"
+        },
+        {
+          "id": "ml10_08",
+          "order": 8,
+          "title": "شبكة الجزر",
+          "region": "أرخبيل الممرات السبعة",
+          "hero": "نهى",
+          "puzzleId": null,
+          "bindingStatus": "separate-legacy-station-review"
+        },
+        {
+          "id": "ml10_09",
+          "order": 9,
+          "title": "المكتبة المفقودة",
+          "region": "أرشيف القبطان",
+          "hero": "ورد",
+          "puzzleId": null,
+          "bindingStatus": "separate-legacy-station-review"
+        },
+        {
+          "id": "ml10_10",
+          "order": 10,
+          "title": "بوابة قلب أَثْران",
+          "region": "القبة المركزية",
+          "hero": "رواء",
+          "puzzleId": null,
+          "bindingStatus": "separate-legacy-station-review"
+        },
+        {
+          "id": "ml10_11",
+          "order": 11,
+          "title": "أنابيب المد",
+          "region": "ورشة قنوات الميناء",
+          "hero": "نهى",
+          "puzzleId": null,
+          "bindingStatus": "separate-legacy-station-review"
+        },
+        {
+          "id": "ml10_12",
+          "order": 12,
+          "title": "ممر الجليد",
+          "region": "كهف البلور المتجمد",
+          "hero": "ورد",
+          "puzzleId": null,
+          "bindingStatus": "separate-legacy-station-review"
+        },
+        {
+          "id": "ml10_13",
+          "order": 13,
+          "title": "رهان حراشف التنين",
+          "region": "قاعة الرهان القديمة",
+          "hero": "رواء",
+          "puzzleId": null,
+          "bindingStatus": "separate-legacy-station-review"
+        },
+        {
+          "id": "ml10_14",
+          "order": 14,
+          "title": "مسرح الظلال",
+          "region": "معبد النقوش الضوئية",
+          "hero": "نهى",
+          "puzzleId": null,
+          "bindingStatus": "separate-legacy-station-review"
+        },
+        {
+          "id": "ml10_16",
+          "order": 15,
+          "title": "سجل الحمولة",
+          "region": "ساحة شحن الميناء القديم",
+          "hero": "رواء",
+          "puzzleId": null,
+          "bindingStatus": "separate-legacy-station-review"
+        },
+        {
+          "id": "ml10_17",
+          "order": 16,
+          "title": "ساعة المدّ",
+          "region": "برج المد والجزر",
+          "hero": "نهى",
+          "puzzleId": null,
+          "bindingStatus": "separate-legacy-station-review"
+        },
+        {
+          "id": "ml10_18",
+          "order": 17,
+          "title": "رقع رواق المرايا",
+          "region": "رواق المرايا المكسور",
+          "hero": "ورد",
+          "puzzleId": null,
+          "bindingStatus": "separate-legacy-station-review"
+        },
+        {
+          "id": "ml10_19",
+          "order": 18,
+          "title": "صندوق القبطان",
+          "region": "مخزن الرياح والبضائع",
+          "hero": "رواء",
+          "puzzleId": null,
+          "bindingStatus": "separate-legacy-station-review"
+        },
+        {
+          "id": "ml10_20",
+          "order": 19,
+          "title": "اختبار حارس الميناء",
+          "region": "بوابة الميناء الداخلي",
+          "hero": "نهى",
+          "puzzleId": null,
+          "bindingStatus": "separate-legacy-station-review"
+        },
+        {
+          "id": "ml10_21",
+          "order": 20,
+          "title": "متاهة الفوانيس",
+          "region": "حديقة الأضواء القديمة",
+          "hero": "ورد",
+          "puzzleId": null,
+          "bindingStatus": "separate-legacy-station-review"
+        },
+        {
+          "id": "ml10_22",
+          "order": 21,
+          "title": "أحواض المعبد",
+          "region": "صهريج المياه الحجري",
+          "hero": "رواء",
+          "puzzleId": null,
+          "bindingStatus": "separate-legacy-station-review"
+        },
+        {
+          "id": "ml10_23",
+          "order": 22,
+          "title": "أبراج الإشارة",
+          "region": "خليج المنارات الخمس",
+          "hero": "نهى",
+          "puzzleId": null,
+          "bindingStatus": "separate-legacy-station-review"
+        },
+        {
+          "id": "ml10_24",
+          "order": 23,
+          "title": "أقراص الحارس",
+          "region": "قاعة الأقراص الثلاثة",
+          "hero": "ورد",
+          "puzzleId": null,
+          "bindingStatus": "separate-legacy-station-review"
+        },
+        {
+          "id": "ml10_25",
+          "order": 24,
+          "title": "الختم الخماسي",
+          "region": "محراب أَثْران الأخير",
+          "hero": "رواء",
+          "puzzleId": null,
+          "bindingStatus": "separate-legacy-station-review"
+        }
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "id": "training",
+      "title": "ألغاز التدريب",
+      "puzzleIds": [
+        "pz_rid",
+        "pz_river",
+        "pz_rush",
+        "pz_lock",
+        "pz_pipe",
+        "pz_grid",
+        "pz_scale",
+        "pz_laser",
+        "pz_soko",
+        "pz_sudo",
+        "pz_flow",
+        "pz_tan",
+        "pz_tent",
+        "pz_door",
+        "pz_lights",
+        "pz_untangle",
+        "pz_stroke",
+        "pz_binary",
+        "pz_ice"
+      ],
+      "visibility": "normal",
+      "classificationStatus": "legacy-logic-motion-subdivision-pending"
+    },
+    {
+      "id": "pirate",
+      "title": "مغامرة القرصان",
+      "puzzleIds": [
+        "pz_tpath",
+        "pz_xreef",
+        "pz_xbridge",
+        "pz_xcave",
+        "pz_xloot",
+        "pz_tmap",
+        "pz_tdig",
+        "pz_xlock"
+      ],
+      "visibility": "normal",
+      "classificationStatus": "source-group-matched"
+    },
+    {
+      "id": "wreck",
+      "title": "الحطام والمعبد",
+      "puzzleIds": [
+        "pz_ybell",
+        "pz_ymap",
+        "pz_yhold",
+        "pz_ytide",
+        "pz_ydoor",
+        "pz_zcomp",
+        "pz_zroute",
+        "pz_zcur",
+        "pz_zcode",
+        "pz_zharp",
+        "pz_zshadow",
+        "pz_znim",
+        "pz_zstars",
+        "pz_zthrone"
+      ],
+      "visibility": "normal",
+      "classificationStatus": "source-group-matched"
+    },
+    {
+      "id": "palace",
+      "title": "قصر المرايا",
+      "puzzleIds": [
+        "pz_plock",
+        "pz_pliar",
+        "pz_pclock",
+        "pz_pboss1",
+        "pz_plib",
+        "pz_pmirror",
+        "pz_pgarden",
+        "pz_pqueen",
+        "pz_parm",
+        "pz_pjail",
+        "pz_pobs",
+        "pz_peng",
+        "pz_pmaze",
+        "pz_pcrypt",
+        "pz_pvalve",
+        "pz_plast",
+        "pz_pdragon",
+        "pz_phall",
+        "pz_pheart"
+      ],
+      "visibility": "normal",
+      "classificationStatus": "source-group-matched"
+    },
+    {
+      "id": "atheran",
+      "title": "أرض أَثْرَان",
+      "puzzleIds": [
+        "pz_aarch",
+        "pz_aport",
+        "pz_alight",
+        "pz_acur",
+        "pz_ashell",
+        "pz_aroot",
+        "pz_aring",
+        "pz_ashade",
+        "pz_aswarm",
+        "pz_aecho",
+        "pz_avsong",
+        "pz_agiant",
+        "pz_aherd",
+        "pz_abridge",
+        "pz_asilent",
+        "pz_alayer",
+        "pz_acity",
+        "pz_asong",
+        "pz_aflow",
+        "pz_arelic",
+        "pz_aheart"
+      ],
+      "visibility": "normal",
+      "classificationStatus": "source-group-matched"
+    },
+    {
+      "id": "first_trace",
+      "title": "الأثر الأول",
+      "puzzleIds": [
+        "pz_wbone",
+        "pz_wspore",
+        "pz_wlog",
+        "pz_wlake",
+        "pz_wfirst"
+      ],
+      "visibility": "secret",
+      "classificationStatus": "source-group-matched"
+    }
+  ],
+  "puzzles": [
+    {
+      "id": "pz_rid",
+      "title": "ألغاز القصة",
+      "sourceGroup": "training",
+      "sourcePage": 9,
+      "visibility": "normal"
+    },
+    {
+      "id": "pz_river",
+      "title": "عبور النهر",
+      "sourceGroup": "training",
+      "sourcePage": 9,
+      "visibility": "normal"
+    },
+    {
+      "id": "pz_rush",
+      "title": "موقف السيارات",
+      "sourceGroup": "training",
+      "sourcePage": 9,
+      "visibility": "normal"
+    },
+    {
+      "id": "pz_lock",
+      "title": "القفل السري",
+      "sourceGroup": "training",
+      "sourcePage": 9,
+      "visibility": "normal"
+    },
+    {
+      "id": "pz_pipe",
+      "title": "الأنابيب",
+      "sourceGroup": "training",
+      "sourcePage": 10,
+      "visibility": "normal"
+    },
+    {
+      "id": "pz_grid",
+      "title": "شبكة المنطق",
+      "sourceGroup": "training",
+      "sourcePage": 10,
+      "visibility": "normal"
+    },
+    {
+      "id": "pz_scale",
+      "title": "الميزان والقطعة المزيفة",
+      "sourceGroup": "training",
+      "sourcePage": 10,
+      "visibility": "normal"
+    },
+    {
+      "id": "pz_laser",
+      "title": "الليزر والمرايا",
+      "sourceGroup": "training",
+      "sourcePage": 11,
+      "visibility": "normal"
+    },
+    {
+      "id": "pz_soko",
+      "title": "صناديق المخزن",
+      "sourceGroup": "training",
+      "sourcePage": 11,
+      "visibility": "normal"
+    },
+    {
+      "id": "pz_sudo",
+      "title": "سودوكو الأشكال",
+      "sourceGroup": "training",
+      "sourcePage": 11,
+      "visibility": "normal"
+    },
+    {
+      "id": "pz_flow",
+      "title": "وصّل الألوان",
+      "sourceGroup": "training",
+      "sourcePage": 11,
+      "visibility": "normal"
+    },
+    {
+      "id": "pz_tan",
+      "title": "تانغرام المربعات",
+      "sourceGroup": "training",
+      "sourcePage": 12,
+      "visibility": "normal"
+    },
+    {
+      "id": "pz_tent",
+      "title": "الخيام والأشجار",
+      "sourceGroup": "training",
+      "sourcePage": 12,
+      "visibility": "normal"
+    },
+    {
+      "id": "pz_door",
+      "title": "أبواب القصر",
+      "sourceGroup": "training",
+      "sourcePage": 12,
+      "visibility": "normal"
+    },
+    {
+      "id": "pz_lights",
+      "title": "أطفئ الأنوار",
+      "sourceGroup": "training",
+      "sourcePage": 12,
+      "visibility": "normal"
+    },
+    {
+      "id": "pz_untangle",
+      "title": "فك التشابك",
+      "sourceGroup": "training",
+      "sourcePage": 13,
+      "visibility": "normal"
+    },
+    {
+      "id": "pz_stroke",
+      "title": "بخط واحد",
+      "sourceGroup": "training",
+      "sourcePage": 13,
+      "visibility": "normal"
+    },
+    {
+      "id": "pz_binary",
+      "title": "شمس وقمر",
+      "sourceGroup": "training",
+      "sourcePage": 13,
+      "visibility": "normal"
+    },
+    {
+      "id": "pz_ice",
+      "title": "الجليد المنزلق",
+      "sourceGroup": "training",
+      "sourcePage": 13,
+      "visibility": "normal"
+    },
+    {
+      "id": "pz_tpath",
+      "title": "خريطة القرصان",
+      "sourceGroup": "seven_seas",
+      "sourcePage": 14,
+      "visibility": "normal"
+    },
+    {
+      "id": "pz_xreef",
+      "title": "ممر الشعاب",
+      "sourceGroup": "seven_seas",
+      "sourcePage": 14,
+      "visibility": "normal"
+    },
+    {
+      "id": "pz_xbridge",
+      "title": "جسر الوادي",
+      "sourceGroup": "seven_seas",
+      "sourcePage": 14,
+      "visibility": "normal"
+    },
+    {
+      "id": "pz_xcave",
+      "title": "مشاعل الكهف",
+      "sourceGroup": "seven_seas",
+      "sourcePage": 15,
+      "visibility": "normal"
+    },
+    {
+      "id": "pz_xloot",
+      "title": "قسمة الغنيمة",
+      "sourceGroup": "seven_seas",
+      "sourcePage": 15,
+      "visibility": "normal"
+    },
+    {
+      "id": "pz_tmap",
+      "title": "أين دُفن الكنز؟",
+      "sourceGroup": "seven_seas",
+      "sourcePage": 15,
+      "visibility": "normal"
+    },
+    {
+      "id": "pz_tdig",
+      "title": "احفر بذكاء",
+      "sourceGroup": "seven_seas",
+      "sourcePage": 15,
+      "visibility": "normal"
+    },
+    {
+      "id": "pz_xlock",
+      "title": "قفل الصندوق",
+      "sourceGroup": "seven_seas",
+      "sourcePage": 16,
+      "visibility": "normal"
+    },
+    {
+      "id": "pz_ybell",
+      "title": "أجراس الحطام",
+      "sourceGroup": "seven_seas",
+      "sourcePage": 16,
+      "visibility": "owner-hidden"
+    },
+    {
+      "id": "pz_ymap",
+      "title": "الخريطة الممزقة",
+      "sourceGroup": "seven_seas",
+      "sourcePage": 16,
+      "visibility": "owner-hidden"
+    },
+    {
+      "id": "pz_yhold",
+      "title": "السفينة الغارقة",
+      "sourceGroup": "seven_seas",
+      "sourcePage": 16,
+      "visibility": "normal"
+    },
+    {
+      "id": "pz_ytide",
+      "title": "صخور المدّ",
+      "sourceGroup": "seven_seas",
+      "sourcePage": 17,
+      "visibility": "normal"
+    },
+    {
+      "id": "pz_ydoor",
+      "title": "باب المعبد",
+      "sourceGroup": "seven_seas",
+      "sourcePage": 17,
+      "visibility": "normal"
+    },
+    {
+      "id": "pz_zcomp",
+      "title": "بوصلة النجوم",
+      "sourceGroup": "seven_seas",
+      "sourcePage": 17,
+      "visibility": "normal"
+    },
+    {
+      "id": "pz_zroute",
+      "title": "الطريق الآمن",
+      "sourceGroup": "seven_seas",
+      "sourcePage": 17,
+      "visibility": "normal"
+    },
+    {
+      "id": "pz_zcur",
+      "title": "بوابات المرجان",
+      "sourceGroup": "seven_seas",
+      "sourcePage": 18,
+      "visibility": "normal"
+    },
+    {
+      "id": "pz_zcode",
+      "title": "سجلات القبطان",
+      "sourceGroup": "seven_seas",
+      "sourcePage": 18,
+      "visibility": "normal"
+    },
+    {
+      "id": "pz_zharp",
+      "title": "قيثارة الحورية",
+      "sourceGroup": "seven_seas",
+      "sourcePage": 18,
+      "visibility": "normal"
+    },
+    {
+      "id": "pz_zshadow",
+      "title": "ظلال الخندق",
+      "sourceGroup": "seven_seas",
+      "sourcePage": 18,
+      "visibility": "normal"
+    },
+    {
+      "id": "pz_znim",
+      "title": "لعبة التنين",
+      "sourceGroup": "seven_seas",
+      "sourcePage": 19,
+      "visibility": "normal"
+    },
+    {
+      "id": "pz_zstars",
+      "title": "كوكبة المعبد",
+      "sourceGroup": "seven_seas",
+      "sourcePage": 19,
+      "visibility": "legacy-hidden-review"
+    },
+    {
+      "id": "pz_zthrone",
+      "title": "عرش المحيط",
+      "sourceGroup": "seven_seas",
+      "sourcePage": 19,
+      "visibility": "normal"
+    },
+    {
+      "id": "pz_plock",
+      "title": "أقفال البوابة",
+      "sourceGroup": "palace",
+      "sourcePage": 20,
+      "visibility": "normal"
+    },
+    {
+      "id": "pz_pliar",
+      "title": "التماثيل المتكلمة",
+      "sourceGroup": "palace",
+      "sourcePage": 20,
+      "visibility": "normal"
+    },
+    {
+      "id": "pz_pclock",
+      "title": "برج الساعات",
+      "sourceGroup": "palace",
+      "sourcePage": 20,
+      "visibility": "normal"
+    },
+    {
+      "id": "pz_pboss1",
+      "title": "اختبار حارس البوابة",
+      "sourceGroup": "palace",
+      "sourcePage": 20,
+      "visibility": "normal"
+    },
+    {
+      "id": "pz_plib",
+      "title": "صفحات اليوميات",
+      "sourceGroup": "palace",
+      "sourcePage": 21,
+      "visibility": "normal"
+    },
+    {
+      "id": "pz_pmirror",
+      "title": "مرايا الألوان",
+      "sourceGroup": "palace",
+      "sourcePage": 21,
+      "visibility": "normal"
+    },
+    {
+      "id": "pz_pgarden",
+      "title": "قنوات الحديقة",
+      "sourceGroup": "palace",
+      "sourcePage": 21,
+      "visibility": "normal"
+    },
+    {
+      "id": "pz_pqueen",
+      "title": "تحدي ملكة المرايا",
+      "sourceGroup": "palace",
+      "sourcePage": 21,
+      "visibility": "normal"
+    },
+    {
+      "id": "pz_parm",
+      "title": "تركيب الأدوات",
+      "sourceGroup": "palace",
+      "sourcePage": 22,
+      "visibility": "normal"
+    },
+    {
+      "id": "pz_pjail",
+      "title": "شهادات السجناء",
+      "sourceGroup": "palace",
+      "sourcePage": 22,
+      "visibility": "normal"
+    },
+    {
+      "id": "pz_pobs",
+      "title": "الخريطتان الشفافتان",
+      "sourceGroup": "palace",
+      "sourcePage": 22,
+      "visibility": "normal"
+    },
+    {
+      "id": "pz_peng",
+      "title": "اختبار مهندس الساعات",
+      "sourceGroup": "palace",
+      "sourcePage": 22,
+      "visibility": "normal"
+    },
+    {
+      "id": "pz_pmaze",
+      "title": "المتاهة الدوّارة",
+      "sourceGroup": "palace",
+      "sourcePage": 23,
+      "visibility": "normal"
+    },
+    {
+      "id": "pz_pcrypt",
+      "title": "النقش المخفي",
+      "sourceGroup": "palace",
+      "sourcePage": 23,
+      "visibility": "normal"
+    },
+    {
+      "id": "pz_pvalve",
+      "title": "صمامات الأعماق",
+      "sourceGroup": "palace",
+      "sourcePage": 23,
+      "visibility": "normal"
+    },
+    {
+      "id": "pz_plast",
+      "title": "تحدي السجين الأخير",
+      "sourceGroup": "palace",
+      "sourcePage": 23,
+      "visibility": "normal"
+    },
+    {
+      "id": "pz_pdragon",
+      "title": "لغة التنانين",
+      "sourceGroup": "palace",
+      "sourcePage": 24,
+      "visibility": "normal"
+    },
+    {
+      "id": "pz_phall",
+      "title": "قاعة الملوك السبعة",
+      "sourceGroup": "palace",
+      "sourcePage": 24,
+      "visibility": "normal"
+    },
+    {
+      "id": "pz_pheart",
+      "title": "القلب الأخير",
+      "sourceGroup": "palace",
+      "sourcePage": 24,
+      "visibility": "normal"
+    },
+    {
+      "id": "pz_aarch",
+      "title": "أرشيف الرحلات",
+      "sourceGroup": "atheran",
+      "sourcePage": 25,
+      "visibility": "normal"
+    },
+    {
+      "id": "pz_aport",
+      "title": "ميناء ما وراء المد",
+      "sourceGroup": "atheran",
+      "sourcePage": 25,
+      "visibility": "normal"
+    },
+    {
+      "id": "pz_alight",
+      "title": "المنارة الأخيرة",
+      "sourceGroup": "atheran",
+      "sourcePage": 25,
+      "visibility": "normal"
+    },
+    {
+      "id": "pz_acur",
+      "title": "حيث تعود الأشياء",
+      "sourceGroup": "atheran",
+      "sourcePage": 25,
+      "visibility": "normal"
+    },
+    {
+      "id": "pz_ashell",
+      "title": "أغنية الأصداف",
+      "sourceGroup": "atheran",
+      "sourcePage": 26,
+      "visibility": "normal"
+    },
+    {
+      "id": "pz_aroot",
+      "title": "ممرات راعي الجذور",
+      "sourceGroup": "atheran",
+      "sourcePage": 26,
+      "visibility": "normal"
+    },
+    {
+      "id": "pz_aring",
+      "title": "شجرة الأسماء",
+      "sourceGroup": "atheran",
+      "sourcePage": 26,
+      "visibility": "normal"
+    },
+    {
+      "id": "pz_ashade",
+      "title": "ساعة الظل",
+      "sourceGroup": "atheran",
+      "sourcePage": 26,
+      "visibility": "normal"
+    },
+    {
+      "id": "pz_aswarm",
+      "title": "سرب البياض",
+      "sourceGroup": "atheran",
+      "sourcePage": 27,
+      "visibility": "normal"
+    },
+    {
+      "id": "pz_aecho",
+      "title": "مصدر الصوت",
+      "sourceGroup": "atheran",
+      "sourcePage": 27,
+      "visibility": "normal"
+    },
+    {
+      "id": "pz_avsong",
+      "title": "الوادي يغني",
+      "sourceGroup": "atheran",
+      "sourcePage": 27,
+      "visibility": "normal"
+    },
+    {
+      "id": "pz_agiant",
+      "title": "عادات العمالقة",
+      "sourceGroup": "atheran",
+      "sourcePage": 27,
+      "visibility": "normal"
+    },
+    {
+      "id": "pz_aherd",
+      "title": "عبور القطيع",
+      "sourceGroup": "atheran",
+      "sourcePage": 28,
+      "visibility": "normal"
+    },
+    {
+      "id": "pz_abridge",
+      "title": "جسور الضباب",
+      "sourceGroup": "atheran",
+      "sourcePage": 28,
+      "visibility": "normal"
+    },
+    {
+      "id": "pz_asilent",
+      "title": "الماء الصافي",
+      "sourceGroup": "atheran",
+      "sourcePage": 28,
+      "visibility": "normal"
+    },
+    {
+      "id": "pz_alayer",
+      "title": "طبقات الزمن",
+      "sourceGroup": "atheran",
+      "sourcePage": 29,
+      "visibility": "normal"
+    },
+    {
+      "id": "pz_acity",
+      "title": "المدينة الحية",
+      "sourceGroup": "atheran",
+      "sourcePage": 29,
+      "visibility": "normal"
+    },
+    {
+      "id": "pz_asong",
+      "title": "أغاني الأعماق",
+      "sourceGroup": "atheran",
+      "sourcePage": 29,
+      "visibility": "normal"
+    },
+    {
+      "id": "pz_aflow",
+      "title": "مفترقات التيار",
+      "sourceGroup": "atheran",
+      "sourcePage": 30,
+      "visibility": "normal"
+    },
+    {
+      "id": "pz_arelic",
+      "title": "أرشيف الآثار الأولى",
+      "sourceGroup": "atheran",
+      "sourcePage": 30,
+      "visibility": "normal"
+    },
+    {
+      "id": "pz_aheart",
+      "title": "قلب أَثْرَان",
+      "sourceGroup": "atheran",
+      "sourcePage": 30,
+      "visibility": "normal"
+    },
+    {
+      "id": "pz_wbone",
+      "title": "وادي الهياكل",
+      "sourceGroup": "first_trace",
+      "sourcePage": 31,
+      "visibility": "secret"
+    },
+    {
+      "id": "pz_wspore",
+      "title": "حديقة الأبواغ",
+      "sourceGroup": "first_trace",
+      "sourcePage": 31,
+      "visibility": "secret"
+    },
+    {
+      "id": "pz_wlog",
+      "title": "السفينة التي لم تُبحر",
+      "sourceGroup": "first_trace",
+      "sourcePage": 31,
+      "visibility": "secret"
+    },
+    {
+      "id": "pz_wlake",
+      "title": "بحيرة السماء",
+      "sourceGroup": "first_trace",
+      "sourcePage": 32,
+      "visibility": "secret"
+    },
+    {
+      "id": "pz_wfirst",
+      "title": "موطن الأثر الأول",
+      "sourceGroup": "first_trace",
+      "sourcePage": 32,
+      "visibility": "secret"
+    }
+  ],
+  "brainGames": [
+    {
+      "id": "dual",
+      "title": "الثنائي N-Back",
+      "status": "legacy-inventory-reference-only"
+    },
+    {
+      "id": "juggle",
+      "title": "الأرقام الطائرة",
+      "status": "legacy-inventory-reference-only"
+    },
+    {
+      "id": "crash",
+      "title": "الدخيل",
+      "status": "legacy-inventory-reference-only"
+    },
+    {
+      "id": "loci",
+      "title": "قصر الذاكرة",
+      "status": "legacy-inventory-reference-only"
+    },
+    {
+      "id": "faces",
+      "title": "الأسماء والوجوه",
+      "status": "legacy-inventory-reference-only"
+    },
+    {
+      "id": "cards",
+      "title": "بطاقاتي",
+      "status": "legacy-inventory-reference-only"
+    },
+    {
+      "id": "mylist",
+      "title": "قصر ذاكرتك",
+      "status": "legacy-inventory-reference-only"
+    },
+    {
+      "id": "pm",
+      "title": "لا تنسَ!",
+      "status": "legacy-inventory-reference-only"
+    },
+    {
+      "id": "mmap",
+      "title": "الخريطة المقلوبة",
+      "status": "legacy-inventory-reference-only"
+    },
+    {
+      "id": "compass",
+      "title": "البوصلة",
+      "status": "legacy-inventory-reference-only"
+    },
+    {
+      "id": "nav",
+      "title": "الملّاح",
+      "status": "legacy-inventory-reference-only"
+    },
+    {
+      "id": "delay",
+      "title": "التذكر المؤجل",
+      "status": "legacy-inventory-reference-only"
+    },
+    {
+      "id": "fold",
+      "title": "طيّ الورق",
+      "status": "legacy-inventory-reference-only"
+    },
+    {
+      "id": "matrix",
+      "title": "المصفوفات",
+      "status": "legacy-inventory-reference-only"
+    },
+    {
+      "id": "tol",
+      "title": "برج لندن",
+      "status": "legacy-inventory-reference-only"
+    },
+    {
+      "id": "series",
+      "title": "سلاسل الأنماط",
+      "status": "legacy-inventory-reference-only"
+    },
+    {
+      "id": "xw",
+      "title": "الكلمات المتقاطعة",
+      "status": "legacy-inventory-reference-only"
+    },
+    {
+      "id": "hawk",
+      "title": "عين الصقر",
+      "status": "legacy-inventory-reference-only"
+    },
+    {
+      "id": "piano",
+      "title": "العازف",
+      "status": "legacy-inventory-reference-only"
+    },
+    {
+      "id": "scene",
+      "title": "التفاصيل الدقيقة",
+      "status": "legacy-inventory-reference-only"
+    },
+    {
+      "id": "symspan",
+      "title": "المرآة والمواقع",
+      "status": "legacy-inventory-reference-only"
+    },
+    {
+      "id": "glance",
+      "title": "لمحة العين",
+      "status": "legacy-inventory-reference-only"
+    },
+    {
+      "id": "dd",
+      "title": "القرار المزدوج",
+      "status": "legacy-inventory-reference-only"
+    },
+    {
+      "id": "racer",
+      "title": "السائق اليقظ",
+      "status": "legacy-inventory-reference-only"
+    },
+    {
+      "id": "steps",
+      "title": "الخطوات الذكية",
+      "status": "legacy-inventory-reference-only"
+    },
+    {
+      "id": "radar",
+      "title": "الرادار",
+      "status": "legacy-inventory-reference-only"
+    },
+    {
+      "id": "mot",
+      "title": "تتبع الكرات",
+      "status": "legacy-inventory-reference-only"
+    },
+    {
+      "id": "conf",
+      "title": "متأكد؟",
+      "status": "legacy-inventory-reference-only"
+    },
+    {
+      "id": "sw",
+      "title": "القاعدة المتغيرة",
+      "status": "legacy-inventory-reference-only"
+    },
+    {
+      "id": "brake",
+      "title": "مكبح الاستجابة",
+      "status": "legacy-inventory-reference-only"
+    },
+    {
+      "id": "revspan",
+      "title": "الذاكرة العكسية",
+      "status": "legacy-inventory-reference-only"
+    },
+    {
+      "id": "deduce",
+      "title": "محقق القواعد",
+      "status": "legacy-inventory-reference-only"
+    }
+  ],
+  "childGames": []
 }
