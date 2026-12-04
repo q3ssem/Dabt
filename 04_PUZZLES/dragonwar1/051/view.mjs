@@ -1,0 +1,50 @@
+import {check} from './engine.js';
+import level from './definition.mjs';
+
+export function createView({window,document,scope,send,assetBase}) {
+const review=check;
+function render(root,l,s,win){let html='<p class="instruction">أكملي انعكاس اللوحة يمين المحور. الخانات المجهولة مخفية، والأرقام تحدد عدد الجواهر البنفسجية في الصفوف والأعمدة.</p><div class="mirror"><div class="mirror-label">الأصل</div><div></div><div class="mirror-label">الانعكاس</div><div></div><div class="mirror-grid">';for(let r=0;r<l.rows;r++){for(let c=0;c<l.half;c++){const v=l.given[r*l.half+c];html+=v===null?'<span class="tile unknown">؟</span>':`<span class="tile"><img src="${assetBase}assets/${v?'purple_gem_tile':'cream_mirror_tile'}.png" alt="${v?'جوهرة':'مرآة'}"></span>`;}html+='<span class="axis"></span>';for(let c=0;c<l.half;c++){const i=r*l.half+c,v=s.cells[i];html+=`<button class="tile" data-act="flip" data-i="${i}" aria-label="صف ${r+1} عمود ${c+1}" aria-pressed="${!!v}" ${win?'disabled':''}><img src="${assetBase}assets/${v?'purple_gem_tile':'cream_mirror_tile'}.png" alt=""></button>`;}html+=`<b class="count">${l.rowCounts[r]}</b>`;}html+='<span></span><span></span><span></span><span></span>'+l.colCounts.map(n=>`<b class="count">${n}</b>`).join('')+'<span></span></div></div><button class="check" data-act="check" '+(win?'disabled':'')+'>تحقق من الانعكاس</button>';root.innerHTML=html;}
+
+  const model=window.Engine;
+  const game=document.getElementById('game');
+  const feedback=document.getElementById('feedback');
+  document.querySelector('h1').textContent=level.title;
+  document.getElementById('leader').textContent=level.leader;
+  let chosen=-1;
+  let current;
+  const paint=()=>render(game,level,current.state,current.won,chosen);
+  scope.listen(game,'click',event=>{
+    const button=event.target.closest('[data-act]');
+    if(!button||current.won)return;
+    const {act,i}=button.dataset;
+    const index=Number(i);
+    if(act==='choose'){chosen=index;paint();return;}
+    if(act==='assign'){
+      if(chosen<0)return;
+      const piece=chosen;
+      chosen=-1;
+      send({type:act,i:piece,value:index});
+      return;
+    }
+    send({type:act,i:index});
+  });
+  for(const type of ['hint','reset'])scope.listen(document.getElementById(type),'click',()=>send({type}));
+  return {
+    setState(raw,action,error) {
+      const prior=current?.state;
+      current=model.snapshot(raw);
+      if(action.type==='reset')chosen=-1;
+      for(const animation of game.getAnimations({subtree:true}))animation.cancel();
+      paint();
+      const invalid=action.type==='check'&&!current.won;
+      feedback.textContent=current.won?'أحسنت! اكتمل التحدي.':error||
+        (action.type==='hint'?model.hint(raw):invalid?'راجع: '+review(current.state,level).join('، '):'');
+      feedback.dataset.phase=feedback.dataset.kind=current.won?'success':error||invalid?'error':action.type==='hint'?'hint':'interact';
+      if(action.type==='sail'&&prior?.side!==current.state.side&&!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const boat=game.querySelector('.raft');
+        boat?.animate([{transform:`translateX(${current.state.side ? -42 : 42}px)`},{transform:'translateX(0)'}],{duration:280,easing:'ease-out'});
+      }
+    },
+    dispose(){for(const animation of game.getAnimations({subtree:true}))animation.cancel();game.replaceChildren();}
+  };
+}
