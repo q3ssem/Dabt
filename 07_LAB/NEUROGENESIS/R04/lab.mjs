@@ -1,0 +1,114 @@
+import {createRound} from './session.mjs';
+const $=s=>document.querySelector(s),root=$('#round'),feedback=$('#feedback'),game=$('#game'),level=$('#level');
+const titles={NG03:'متحف الذاكرة',NG07:'الخريطة المقلوبة',NG21:'سرب الفراشات',NG22:'مختبر السببية',NG23:'ثمن المعلومة',NG25:'محطة الأولويات'};
+const names=['مزهرية','كتاب','مفتاح','ساعة','كأس','مرآة','ريشة','خاتم','مصباح','صدفة','جرس','حجر','إبريق','صندوق','ورقة','بوصلة'];
+const rules=['أ وحده','ب وحده','أ وب معًا','أ أو ب أو كلاهما','أ أو ب فقط'];
+const turns=['دوران ٩٠° مع عقارب الساعة','دوران ١٨٠°','دوران ٢٧٠° مع عقارب الساعة','انعكاس أفقي (يمين/يسار)'];
+const ar=n=>new Intl.NumberFormat('ar-SA',{useGrouping:false}).format(n);
+let round,seed=16,epoch=0,activeAnimations=[],maskTimer=null;
+const el=(tag,text='',cls='')=>{const e=document.createElement(tag);e.textContent=text;e.className=cls;return e};
+const add=(tag,text,cls)=>{const e=el(tag,text,cls);root.append(e);return e};
+function btn(parent,text,action,cls='',disabled=false,key=''){const b=el('button',text,cls);b.type='button';b.disabled=disabled;if(key)b.dataset.action=key;b.onclick=action;parent.append(b);return b}
+function cancelMotion(){epoch++;if(maskTimer!==null){clearTimeout(maskTimer);maskTimer=null}for(const a of activeAnimations)a.cancel();activeAnimations=[]}
+function act(type,args={}){if(!round.dispatch({type,...args})){feedback.textContent='هذه الحركة غير متاحة.';return}feedback.textContent='';render()}
+function board(n){const b=add('div','','board');b.style.setProperty('--columns',String(n));return b}
+function result(v){
+ const r=v.result;
+ add('h3',r.correct?'أحسنت':'انتهت الجولة','result'+(r.correct?'':' fail'));
+ add('p','النتيجة: '+ar(r.score)+' من '+ar(r.max));
+ if(r.reason){const messages={wrong:'الاختيار لا يطابق الحالة الحقيقية.',insufficient:'الاختيار مطابق، لكن الأدلة لا تستبعد جميع البدائل؛ لا نقطة للتخمين.',supported:'استنتاج صحيح ومثبت بالأدلة.',abandoned:'أنهيت الجولة دون استنتاج مثبت.'};add('p',messages[r.reason],'result-note')}
+ if(r.expected!==undefined){
+  const answer=v.id==='NG03'?'الخانة '+ar(r.expected+1):v.id==='NG22'?rules[r.expected]:stateText(r.expected,v.level===1?2:3);
+  add('p','الإجابة بعد انتهاء الجولة: '+answer,'muted')
+ }
+ if(r.cost!==undefined)add('p','التكلفة: '+ar(r.cost)+' من '+ar(r.budget));
+ btn(root,'جولة جديدة',start,'action',false,'next')
+}
+function cell(parent,text,index,click,selected=false){if(click){const b=btn(parent,text,click,'cell'+(selected?' selected':''),false,'cell-'+index);b.setAttribute('aria-label','خانة '+ar(index+1)+' '+text);if(selected)b.setAttribute('aria-pressed','true');return b}const d=el('div',text,'cell');parent.append(d);return d}
+const seals=['أ','ب','ج'];
+function stateText(s,bits){return Array.from({length:bits},(_,i)=>seals[i]+': '+(((s>>i)&1)?'نجمة':'هلال')).join(' · ')}
+function clueText(mask,bits){const letters=seals.slice(0,bits).filter((_,i)=>mask&(1<<i));return letters.length===1?'افحص الختم '+letters[0]:'هل الختمان '+letters.join(' و')+' مختلفان؟'}
+function clueResult(mask,y){return (mask&(mask-1))===0?(y?'نجمة':'هلال'):(y?'مختلفان':'متطابقان')}
+function coords(i){return {left:(i%3+.5)*100/3,top:(Math.floor(i/3)+.5)*100/3}}
+function locate(node,i){const p=coords(i);node.style.left=p.left+'%';node.style.top=p.top+'%'}
+function swarmBoard(v,interactive=false){const b=add('div','','swarm'),nodes=[];for(let i=0;i<9;i++){let n;if(interactive){n=btn(b,'◆',()=>act('choose',{index:i}),'token'+(v.selected.includes(i)?' selected':''),false,'cell-'+i);n.setAttribute('aria-label','هدف '+ar(i+1));n.setAttribute('aria-pressed',String(v.selected.includes(i)))}else {n=el('div',v.marked.includes(i)?'★':'◆','token'+(v.marked.includes(i)?' marked':''));b.append(n)}locate(n,i);nodes.push(n)}return {b,nodes}}
+async function moveSwarm(v){
+ const {b,nodes}=swarmBoard(v),ticket=epoch;
+ const duration=600;
+ for(const [a,c] of v.moves){
+  if(ticket!==epoch)return;
+  const p=nodes[a],q=nodes[c],u=coords(a),w=coords(c);
+  const horizontal=Math.floor(a/3)===Math.floor(c/3),size=b.clientWidth;
+  const dx=(w.left-u.left)*size/100,dy=(w.top-u.top)*size/100;
+  const arc=size*.105;
+  const animate=(node,x,y,sign)=>node.animate([
+   {transform:'translate(-50%,-50%) translate(0px,0px)'},
+   {transform:'translate(-50%,-50%) translate('+(x/2+(horizontal?0:arc*sign))+'px,'+(y/2+(horizontal?arc*sign:0))+'px)'},
+   {transform:'translate(-50%,-50%) translate('+x+'px,'+y+'px)'}
+  ],{duration,easing:'linear',fill:'forwards'});
+  const aa=animate(p,dx,dy,1),bb=animate(q,-dx,-dy,-1);activeAnimations=[aa,bb];
+  try{await Promise.all([aa.finished,bb.finished])}catch{return}
+  if(ticket!==epoch)return;
+  locate(p,c);locate(q,a);aa.cancel();bb.cancel();activeAnimations=[];[nodes[a],nodes[c]]=[q,p];
+ }
+ if(ticket===epoch)act('motionComplete')
+}
+function render(){
+ const v=round.view();root.replaceChildren();root.dataset.phase=v.phase;root.dataset.game=v.id;add('h2',titles[v.id]);add('p','جولة '+ar(v.seed)+' · درجة '+ar(v.level),'muted');
+ if(v.phase==='cancelled'){add('p','أُلغيت الجولة لأن العرض انقطع. ابدأ جولة جديدة.');btn(root,'جولة جديدة',start,'action');return}
+ if(v.phase==='done'){result(v);return}
+ if(v.phase==='mask'){add('div','استعد…','mask');const ticket=epoch;maskTimer=setTimeout(()=>{maskTimer=null;if(ticket===epoch&&round.view().phase==='mask')act('maskComplete')},850);return}
+ if(v.id==='NG03'){
+  add('p',v.phase==='study'?'احفظ المقتنيات ومواقعها.':'أي خانة تغيرت؟');const b=board(2);v.items.forEach((x,i)=>cell(b,names[x],i,v.phase==='play'?()=>act('choose',{index:i}):null));
+  if(v.phase==='study')btn(root,'احجب المشهد وابدأ المقارنة',()=>act('begin'),'action',false,'begin');return
+ }
+ if(v.id==='NG07'){
+  add('p',v.phase==='study'?'احفظ مواقع الحروف.':'حوّل الخريطة: '+turns[v.kind]);const b=board(v.n);
+  for(let i=0;i<v.n*v.n;i++){const pos=v.phase==='study'?v.items.indexOf(i):v.selected.indexOf(i);cell(b,pos<0?'·':String.fromCharCode(65+pos),i,v.phase==='play'?()=>act('choose',{index:i}):null,pos>=0&&v.phase==='play')}
+  if(v.phase==='study')btn(root,'ابدأ التحويل',()=>act('begin'),'action',false,'begin');
+  else {add('p',v.selected.length<v.count?'ضع الحرف '+String.fromCharCode(65+v.selected.length)+' في موضعه الجديد.':'اكتملت القطع.');btn(root,'تراجع',()=>act('undo'),'',!v.selected.length,'undo');btn(root,'تحقق',()=>act('submit'),'action',v.selected.length!==v.count,'submit')}return
+ }
+ if(v.id==='NG21'){
+  add('p',v.phase==='study'?'تتبّع الأهداف ذات النجمة وعددها '+ar(v.count)+'.':v.phase==='motion'?'تابع الأهداف أثناء تبديل المواقع.':'اختر '+ar(v.count)+' أهداف.');
+  if(v.phase==='motion'){const ticket=epoch;moveSwarm(v).catch(()=>{if(ticket===epoch&&round.view().phase==='motion'){cancelMotion();act('cancel')}});return}
+  swarmBoard(v,v.phase==='play');
+  if(v.phase==='study')btn(root,'ابدأ الحركة',()=>act('begin'),'action',false,'begin');
+  else btn(root,'تحقق',()=>act('submit'),'action',v.selected.length!==v.count,'submit');return
+ }
+ if(v.id==='NG22'){
+  add('p','المصباح مطفأ في البداية. غيّر وضع المفتاحين واختر القاعدة التي تفسر جميع التجارب.');
+  add('p','التجارب المتبقية: '+ar(v.budget-v.cost),'stat');
+  const apparatus=add('section','','panel');apparatus.append(el('h3','جهاز التجربة'));
+  const panel=el('div','','apparatus');apparatus.append(panel);
+  const last=v.observations.at(-1);const output=el('p',last?'آخر تجربة: '+(last[1]?'المصباح مضيء':'المصباح مطفأ'):'الحالة الابتدائية: المصباح مطفأ','output');panel.append(output);
+  v.options.forEach((o,i)=>{const prev=v.observations.find(x=>x[0]===i),label='أ '+(o.inputs[0]?'مفتوح':'مغلق')+' · ب '+(o.inputs[1]?'مفتوح':'مغلق');btn(panel,label+(prev?' ← '+(prev[1]?'مضيء':'مطفأ'):''),()=>act('observe',{index:i}),'intervention',!!prev||v.cost>=v.budget,'observe-'+i)});
+  add('h3','ما قاعدة تشغيل الجهاز؟');
+  const answers=add('div','','choice-list');
+  v.choices.forEach(x=>btn(answers,rules[x],()=>act('submit',{choice:x}),'choice',!v.observations.length,'answer-'+x));
+  add('p','اختيار مطابق وحده لا يكفي؛ يجب أن تستبعد تجاربك جميع القواعد البديلة.','muted');
+  btn(root,'إنهاء دون استنتاج',()=>act('end'),'',false,'end');return
+ }
+ if(v.id==='NG23'){
+  const bits=v.choices.length===4?2:3;
+  add('p','في الأرشيف سجل مخفي. لكل ختم شكلان محتملان: نجمة أو هلال. اشترِ أدلة لاختيار السجل الصحيح.');
+  add('p','رصيد الأدلة: '+ar(v.budget-v.cost)+' / '+ar(v.budget),'stat');
+  const shop=add('section','','panel');shop.append(el('h3','متجر الأدلة'));
+  const options=el('div','','shop');shop.append(options);
+  v.options.forEach((o,i)=>{const prev=v.observations.find(x=>x[0]===i);btn(options,clueText(o.mask,bits)+(prev?' ← '+clueResult(o.mask,prev[1]):' · تكلفة '+ar(o.cost)),()=>act('observe',{index:i}),'choice',!!prev||v.cost+o.cost>v.budget,'observe-'+i)});
+  add('h3','اختر السجل');const answers=add('div','','archive');
+  v.choices.forEach(x=>btn(answers,stateText(x,bits),()=>act('submit',{choice:x}),'choice',!v.observations.length,'answer-'+x));
+  add('p','قد تستهلك رصيدك دون حسم الإجابة. خطط قبل شراء الدليل.','muted');
+  btn(root,'إنهاء دون استنتاج',()=>act('end'),'',false,'end');return
+ }
+ if(v.id==='NG25'){
+  add('p','لديك مورد واحد. اختر مهمة كاملة قبل موعدها، أو انتظر وحدة زمنية.');
+  add('p','الوقت '+ar(v.time)+' / '+ar(v.horizon)+' · القيمة المكتسبة '+ar(v.score),'stat');
+  const timeline=add('div','','timeline');timeline.style.setProperty('--slots',String(v.horizon));for(let i=0;i<v.horizon;i++)timeline.append(el('span',ar(i+1),'tick'+(i<v.time?' elapsed':'')));
+  const list=add('div','','choice-list');for(const t of v.tasks){const b=btn(list,'',()=>act('task',{index:t.id}),'choice task',!v.legal.includes(t.id),'task-'+t.id);b.append(el('strong','مهمة '+ar(t.id+1)+(v.done.includes(t.id)?' — مكتملة':'')),el('small','تصل '+ar(t.release)+' · مدة '+ar(t.duration)+' · موعد '+ar(t.deadline)+' · قيمة '+ar(t.value)))}
+  btn(root,'انتظار وحدة زمنية',()=>act('wait'),'',v.time>=v.horizon,'wait');btn(root,'إنهاء الخطة',()=>act('submit'),'action',false,'submit')
+ }
+}
+function start(){cancelMotion();seed=(seed+1)>>>0;round=createRound(game.value,seed,Number(level.value));feedback.textContent='';render();root.focus({preventScroll:true})}
+$('#start').onclick=start;game.onchange=start;level.onchange=start;
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&round&&!['done','cancelled'].includes(round.view().phase)){cancelMotion();act('cancel')}});
+window.addEventListener('pagehide',cancelMotion);start();

@@ -1,0 +1,22 @@
+@import url('../R03/lab.css');
+/* R04 research layout; no production art. */
+#round[data-game="NG22"]{border-top:4px solid #657f70}
+#round[data-game="NG23"]{border-top:4px solid #987144}
+#round[data-game="NG25"]{border-top:4px solid #7086a0}
+.mask{display:grid;place-items:center;min-height:230px;background:#ddcfb8;border:1px solid var(--line);border-radius:14px;color:var(--muted)}
+.panel{border:1px solid var(--line);padding:12px;border-radius:14px;display:grid;gap:9px;background:#f5ecdc}
+.panel h3{font-size:16px}.panel .muted{font-size:13px}
+.apparatus{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:stretch}
+.apparatus .output{grid-column:1/-1;text-align:center;background:#e7e8df;padding:12px;border-radius:12px;font-weight:700}
+.intervention{font-size:14px;min-height:60px}
+.archive{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.archive .choice{min-height:66px;font-size:13px;line-height:1.6}
+.shop{display:grid;gap:7px}
+.shop .choice{font-size:14px}
+.timeline{display:grid;grid-template-columns:repeat(var(--slots),minmax(0,1fr));gap:3px;direction:ltr}
+.tick{display:grid;place-items:center;min-height:33px;border-radius:6px;background:#eee3cf;font-size:12px}
+.tick.elapsed{background:#607f71;color:#fff}
+.task{padding:7px 10px;min-height:58px}.task small{font-size:12px;line-height:1.6}
+.result.fail{background:#f3e0ce}
+.result-note{padding:8px 0}
+@media(max-width:350px){.archive{grid-template-columns:1fr}.panel{padding:9px}.apparatus{gap:5px}}
