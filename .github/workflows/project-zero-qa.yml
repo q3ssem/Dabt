@@ -15,6 +15,8 @@ jobs:
         with:
           node-version: '22'
       - run: npm test
+      - name: Neurogenesis research models and sessions
+        run: node --test 07_LAB/NEUROGENESIS/R02/models.test.mjs 07_LAB/NEUROGENESIS/R03/session.test.mjs
   browser:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
@@ -40,11 +42,21 @@ jobs:
           done
           /tmp/mindlab-qa/bin/python 09_QA/browser_qa.py ${{ matrix.engine }}
           /tmp/mindlab-qa/bin/python 09_QA/shell_qa.py ${{ matrix.engine }}
+          /tmp/mindlab-qa/bin/python 07_LAB/NEUROGENESIS/R03/browser_qa.py ${{ matrix.engine }}
       - name: Preserve G03 shell evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: g03-shell-${{ matrix.engine }}
           path: qa-shell-evidence/${{ matrix.engine }}
+          if-no-files-found: warn
+          retention-days: 30
+
+      - name: Preserve Neurogenesis research evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: neurogenesis-r03-${{ matrix.engine }}
+          path: qa-neuro-evidence/${{ matrix.engine }}
           if-no-files-found: warn
           retention-days: 30

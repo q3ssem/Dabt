@@ -5,5 +5,12 @@
     "status": "RULE_MODEL_PASS_HUMAN_QA_PENDING",
     "evidence": "07_LAB/NEUROGENESIS/R02/EVIDENCE.json",
     "decision": "advance to isolated playable prototype research; no production approval"
+  },
+  {
+    "id": "NEUROGENESIS_R03",
+    "hypothesis": "Six rule models can support playable short prototype loops",
+    "status": "IMPLEMENTED_PENDING_CI_AND_HUMAN_QA",
+    "evidence": "07_LAB/NEUROGENESIS/R03/README.md",
+    "decision": "review real UI witness and human pilot before art or production approval"
   }
 ]
