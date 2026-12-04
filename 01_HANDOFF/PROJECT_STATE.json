@@ -1,9 +1,9 @@
 {
   "project": "MindLab 6 Project Zero",
-  "phase": "G02 final browser recovery QA pending",
+  "phase": "G03 — original navigation recovery and layout",
   "puzzlesImported": 0,
   "coreImplemented": "session host, scoped resources, registry, audio, persistence, recoverable pending completion",
-  "application": "shell",
+  "application": "initial RTL application with recovered six library folders and four-across chapter grid",
   "catalog": "planning plus standalone digest verification",
   "testsExecuted": true,
   "testEvidence": {
@@ -25,8 +25,12 @@
       },
       "browser (webkit)": {
         "job": 144909402561,
-        "status": "in_progress",
-        "conclusion": null
+        "status": "completed",
+        "conclusion": "success",
+        "evidence": [
+          "2026-12-04T08:03:48.4533164Z webkit: PASS actual HTTP, touch, persistent browser restart, completion, 30 reopen cycles, timer/frame cleanup, no page errors",
+          "2026-12-04T08:03:48.4534690Z webkit: PASS injected progress-write failure, persisted solution, browser restart recovery and no duplicate achievement"
+        ]
       }
     }
   },
@@ -40,5 +44,38 @@
   "physicalDevice": "NOT_EXECUTED",
   "memoryMeasurement": "NOT_EXECUTED",
   "release": "not-published",
-  "next": "verify both browser fault injection logs; then G03 application architecture if green"
+  "next": "Check latest QA; polish illustrated chapter and category assets; preserve story conditions and map distinct station engines; approve integration later",
+  "g03": {
+    "puzzleIdentities": 86,
+    "historicalVisible": 72,
+    "normalMetadataCount": 78,
+    "chapters": [
+      21,
+      19,
+      21,
+      24
+    ],
+    "verifiedPriorRun": 47295728953,
+    "latestCommit": "5abd5505098b16980df06db2b095ffc5c7a6f359",
+    "latestRuns": [
+      {
+        "id": 47296865731,
+        "status": "in_progress",
+        "conclusion": null
+      }
+    ],
+    "art": "pending",
+    "legacyTrainingRecovered": [
+      "pz_scale",
+      "pz_lights",
+      "pz_soko",
+      "pz_stroke",
+      "pz_laser",
+      "pz_lock"
+    ],
+    "classificationPending": [
+      "pz_scale"
+    ],
+    "puzzlesImported": 0
+  }
 }
