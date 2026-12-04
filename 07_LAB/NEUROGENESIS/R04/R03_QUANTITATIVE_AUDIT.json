@@ -1,0 +1,174 @@
+{
+  "sourceCommit": "91e8293dfa454012ea63736960ea41e6f0d29d7e",
+  "execution": "Actual exact fetched R02 and R03 modules executed in JS research isolate with export/import adapters; audit script also saved for Node reproduction",
+  "seedsPerLevel": 1000,
+  "levels": [
+    {
+      "level": 1,
+      "n": 1000,
+      "museum": {
+        "changedPosition": {
+          "0": 252,
+          "1": 248,
+          "2": 250,
+          "3": 250
+        },
+        "newObjectsDistinct": 1000,
+        "randomHitRate": 0.25
+      },
+      "map": {
+        "transformCounts": {
+          "0": 499,
+          "1": 501
+        },
+        "allOnOriginal": 0,
+        "singleOrMoreUnmoved": 269
+      },
+      "swarm": {
+        "totalSwaps": 8000,
+        "targetDistractorSwaps": 3101,
+        "noTargetDistractorSwaps": 34,
+        "sameFinalTargetSet": 118,
+        "randomExactChance": 0.0278
+      },
+      "causal": {
+        "seedsWithDeadEnd": 1000,
+        "totalLegalTerminalPaths": 6000,
+        "ambiguousPaths": 4000,
+        "uniqueBeforeAnyTest": 0,
+        "wrongGuessRejected": 1000,
+        "forcedOnlyAnswer": 1000
+      },
+      "information": {
+        "seedsWithDeadEnd": 0,
+        "totalLegalTerminalPaths": 6000,
+        "ambiguousPaths": 0,
+        "redundantCluePaths": 0,
+        "forcedOnlyAnswer": 1000,
+        "minimumBudget": 2,
+        "maxBudget": 4
+      },
+      "priorities": {
+        "allTaskValueAchievable": 537,
+        "impossibleTaskRounds": 128,
+        "greedyOptimal": 658,
+        "optimumValueSum": 10901,
+        "greedyMeanRatio": 0.937
+      }
+    },
+    {
+      "level": 2,
+      "n": 1000,
+      "museum": {
+        "changedPosition": {
+          "0": 201,
+          "1": 199,
+          "2": 201,
+          "3": 199,
+          "4": 200
+        },
+        "newObjectsDistinct": 1000,
+        "randomHitRate": 0.2
+      },
+      "map": {
+        "transformCounts": {
+          "0": 255,
+          "1": 244,
+          "2": 257,
+          "3": 244
+        },
+        "allOnOriginal": 0,
+        "singleOrMoreUnmoved": 488
+      },
+      "swarm": {
+        "totalSwaps": 11000,
+        "targetDistractorSwaps": 5485,
+        "noTargetDistractorSwaps": 5,
+        "sameFinalTargetSet": 29,
+        "randomExactChance": 0.0119
+      },
+      "causal": {
+        "seedsWithDeadEnd": 0,
+        "totalLegalTerminalPaths": 5798,
+        "ambiguousPaths": 0,
+        "uniqueBeforeAnyTest": 0,
+        "wrongGuessRejected": 1000,
+        "forcedOnlyAnswer": 1000
+      },
+      "information": {
+        "seedsWithDeadEnd": 1000,
+        "totalLegalTerminalPaths": 24000,
+        "ambiguousPaths": 6000,
+        "redundantCluePaths": 1000,
+        "forcedOnlyAnswer": 1000,
+        "minimumBudget": 3,
+        "maxBudget": 6
+      },
+      "priorities": {
+        "allTaskValueAchievable": 377,
+        "impossibleTaskRounds": 102,
+        "greedyOptimal": 475,
+        "optimumValueSum": 13512,
+        "greedyMeanRatio": 0.9187
+      }
+    },
+    {
+      "level": 3,
+      "n": 1000,
+      "museum": {
+        "changedPosition": {
+          "0": 168,
+          "1": 166,
+          "2": 166,
+          "3": 167,
+          "4": 167,
+          "5": 166
+        },
+        "newObjectsDistinct": 1000,
+        "randomHitRate": 0.1667
+      },
+      "map": {
+        "transformCounts": {
+          "0": 252,
+          "1": 248,
+          "2": 250,
+          "3": 250
+        },
+        "allOnOriginal": 0,
+        "singleOrMoreUnmoved": 0
+      },
+      "swarm": {
+        "totalSwaps": 14000,
+        "targetDistractorSwaps": 7783,
+        "noTargetDistractorSwaps": 0,
+        "sameFinalTargetSet": 23,
+        "randomExactChance": 0.0079
+      },
+      "causal": {
+        "seedsWithDeadEnd": 0,
+        "totalLegalTerminalPaths": 5798,
+        "ambiguousPaths": 0,
+        "uniqueBeforeAnyTest": 0,
+        "wrongGuessRejected": 1000,
+        "forcedOnlyAnswer": 1000
+      },
+      "information": {
+        "seedsWithDeadEnd": 1000,
+        "totalLegalTerminalPaths": 24000,
+        "ambiguousPaths": 6000,
+        "redundantCluePaths": 1000,
+        "forcedOnlyAnswer": 1000,
+        "minimumBudget": 3,
+        "maxBudget": 6
+      },
+      "priorities": {
+        "allTaskValueAchievable": 246,
+        "impossibleTaskRounds": 81,
+        "greedyOptimal": 330,
+        "optimumValueSum": 16091,
+        "greedyMeanRatio": 0.9041
+      }
+    }
+  ],
+  "findings": []
+}
