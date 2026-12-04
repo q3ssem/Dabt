@@ -2,7 +2,7 @@
   "schema": 1,
   "status": "PARTIAL_NOT_ACCEPTED",
   "httpApplication": "03_APPLICATION/index.html#puzzle/<historicalId>",
-  "node": "49/49 PASS",
+  "node": "50/50 PASS",
   "browser": "Chromium",
   "viewportCss": [
     430,
@@ -58,7 +58,8 @@
     1
   ],
   "libraryExitReturn": [
-    1
+    1,
+    15
   ],
   "sourcePackages": [
     {
@@ -95,5 +96,11 @@
     "Human difficulty calibration pending",
     "Independent court pending",
     "Device and audio pending"
-  ]
+  ],
+  "ownerScope": "STOP_AFTER_015",
+  "tabCloseFreshOpenSuccess": [
+    15
+  ],
+  "perPuzzleFullHintErrorResetCoverage": "NOT_EXECUTED_COMPLETE_MATRIX",
+  "consoleCurrent015": "No application errors returned by browser log filter"
 }

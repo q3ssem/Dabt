@@ -36,3 +36,23 @@ Next: import exact 011–015 OWNER_V13 package from V15 ledger; do not rescan ar
 Latest completed Drive checkpoint before this batch: ZIP `1A8sBc19PiAzZvPoqtBCaemc2RMAaa4OR`, Git bundle `1re64yu9m75EhmYIFPSRmxUjtPpped57x` at e5e4528. This batch is being checkpointed next.
 
 Next exact source: 016–019 R04, Drive 1JpT6OJGIdgLDuSamwWujfFNRPPVcT9GN. 016–086 not integrated at this point. Required missing tests remain explicitly NOT_EXECUTED in the matrix. No push or PR, no independent acceptance.
+
+
+## OWNER STOP — 2026-12-04 — authoritative latest instruction
+
+The owner explicitly requested completion through 015 and a stop. Scope is now 001–015 only. Do not automatically continue 016–086. 016–019 source was downloaded and ZIP-verified before the stop, but no 016–019 engine, artwork, driver or activation was imported. It is not part of the production deliverable.
+
+Closing verification: Node 50/50 PASS, including 86 unique identities, original hidden flags, all 15 registered driver loaders, source engine hashes and 132 imported asset hashes. Campaign route data is unchanged from the base commit. Legal UI win and partial reload passed in Chromium for all 15; 015 success also survived library exit, tab close and fresh tab open. This is not a full browser-process restart. Actual JPEG evidence included.
+
+Unexecuted cases remain open: WebKit, physical iPhone, native DPR3, audible sound review, pointer cancellation, per-puzzle complete error/hint/reset matrix, repeated lifecycle/leak measurement, full browser restart and independent acceptance. Existing legacy saves were not migrated or removed. No PR or remote push has occurred.
+
+### Resume from another GitHub account
+
+1. Obtain repository q3ssem/Dabt at base de3d7c89d4d799d118b44590d49b8eaf1edf5cc0 (or a clone containing that commit).
+2. Verify the delivered bundle with `git bundle verify <bundle>`.
+3. Import only the integration branch with `git fetch <bundle> refs/heads/integration/dragon-war-i-v15:refs/heads/integration/dragon-war-i-v15`, then check out that branch. If the branch already exists, compare commits first; do not force-overwrite it.
+4. Run `npm test` and `npm run test:dragonwar1`. Serve repository root over HTTP and open 03_APPLICATION/index.html. Use the actual central library interface.
+5. When connected with write permission, push `integration/dragon-war-i-v15` and open a review PR against project-zero-v6. Do not merge or publish. Proposed PR text is in this folder.
+6. The source ZIP is a portable snapshot, not a replacement for repository history. The Git bundle preserves the implementation commits and requires the stated base.
+
+The owner has NOT authorized automatic continuation past 015 in the latest instruction.

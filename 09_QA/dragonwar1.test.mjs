@@ -1,9 +1,21 @@
 import fs from 'node:fs';
+import {createHash} from 'node:crypto';
 import test from 'node:test';import assert from 'node:assert/strict';
 import {Scope}from'../02_CORE/scope.js';import {Registry}from'../02_CORE/registry.js';import {Host}from'../02_CORE/host.js';import {SaveStore}from'../02_CORE/save.js';import {Progress}from'../02_CORE/progress.js';
 import {registerDragonWar}from'../04_PUZZLES/dragonwar1/register.mjs';
 const ledger=JSON.parse(fs.readFileSync(new URL('../04_PUZZLES/PUZZLE_REGISTRY.json',import.meta.url)));
 const calibration=ledger.puzzles.filter(p=>ledger.active.includes(p.id)).map(p=>({number:p.historicalNumber,id:p.id}));
+test('central ledger covers 86 unique identities, preserves hidden access and imports intact source engines/assets',async()=>{
+ assert.equal(ledger.puzzles.length,86);assert.equal(new Set(ledger.puzzles.map(p=>p.id)).size,86);
+ assert.deepEqual(ledger.puzzles.map(p=>p.historicalNumber),Array.from({length:86},(_,i)=>String(i+1).padStart(3,'0')));
+ for(const n of ['073','076'])assert.equal(ledger.puzzles.find(p=>p.historicalNumber===n).catalogVisibility,'owner-hidden');
+ const registry=new Registry();registerDragonWar(registry,ledger);assert.equal(registry.list().length,15);
+ assert(!registry.get('pz_ybell'));assert(!registry.get('pz_ymap'));
+ const digest=buffer=>createHash('sha256').update(buffer).digest('hex');
+ for(const p of calibration){const base=new URL('../04_PUZZLES/dragonwar1/'+p.number+'/',import.meta.url),source=JSON.parse(fs.readFileSync(new URL('SOURCE.json',base)));const filename=fs.existsSync(new URL('engine.js',base))?'engine.js':'engine.mjs';assert.equal(digest(fs.readFileSync(new URL(filename,base))),source.engineSha256);assert.equal(typeof (await registry.get(p.id).loader()).createDriver,'function')}
+ const assets=JSON.parse(fs.readFileSync(new URL('./DRAGONWAR1_ASSET_INVENTORY.json',import.meta.url)));
+ for(const asset of assets){assert(!/historical_evidence|ARCHIVE|\/tests\//.test(asset.path));const bytes=fs.readFileSync(new URL('../'+asset.path,import.meta.url));assert.equal(bytes.length,asset.bytes);assert.equal(digest(bytes),asset.sha256)}
+});
 const storage=()=>{const m=new Map();return{getItem:k=>m.get(k)??null,setItem:(k,v)=>m.set(k,v)}};
 const witness={
 '001':[30,18,22,16,13].map(cell=>({type:'pick',cell})),

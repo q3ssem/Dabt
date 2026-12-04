@@ -6,3 +6,7 @@
 اكتمل WebKit في run 47300434381 بنجاح. أحدث commit مختبر f07a21872bd05de5c351df35cde8b08f8e2a7843، run 47313906368: Node 31/31، Chromium وWebKit نجحا عبر HTTP، 30 دورة لكل متصفح، استعادة الحفظ والإنجاز المعلق، والتنقل في 85 محطة. هذه مراجعة لسجلات CI وليست إعادة تشغيل محلية. الجهاز الفعلي وقياس الذاكرة ما زالا غير منفذين.
 تدقيق SEVEN_SEAS R03: 09_QA/SEVEN_SEAS_R03_INDEPENDENT_AUDIT.json؛ بصمة SHA256 والحجم في بيانات Drive يطابقان السجل. المرشح محفوظ بلا اعتماد؛ 18 أيقونة تحتاج إثبات الدقة الأصلية، اختبار المتصفح المستقل محجوب، وربط المحركات بالمضيف غير مكتمل. لا استيراد. مرجع الرحلة الجانبية: 00_GOVERNANCE/SIDE_JOURNEY_REGENESIS_BRIEF.md (24 محطة/8 دفعات مقترحة، القصة أولاً).
 التالي: استكمال G03 للصقل البصري والأغلفة وإتاحة الوصول وعقد تقدم المحطات، ثم تثبيت توصيل أفعال اللمس بالمضيف ومعايرة adapter على محرك مرشح واحد دون دمج إنتاجي. مستوى واحد D8 مستهدف والثيم الفاتح فقط. لا تثبيت قصة أو شخصيات غير معتمدة، لا نشر أو حذف أو اعتماد ذاتي.
+
+
+## DragonWar1 — latest owner stop at 015
+Integration branch now contains 001–015 only. See DRAGONWAR1_INTEGRATION_HANDOFF.md for actual tests, limitations, Drive checkpoints and bundle recovery. Source base de3d7c89d4d799d118b44590d49b8eaf1edf5cc0. Owner requested STOP after 015; no automatic 016+ continuation. GitHub write/PR pending another account. Do not confuse earlier G03 browser CI with new integration evidence.

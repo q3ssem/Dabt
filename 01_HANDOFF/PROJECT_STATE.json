@@ -1,7 +1,7 @@
 {
   "project": "MindLab 6 Project Zero",
-  "phase": "G03 — content-independent navigation and catalog validation",
-  "puzzlesImported": 0,
+  "phase": "DragonWar1 integration candidate — owner stop at 015",
+  "puzzlesImported": 15,
   "coreImplemented": "session host, scoped resources, registry, audio, persistence, recoverable pending completion",
   "application": "RTL shell, public catalog search, browser routes, six library sections, chapter grids, journal placeholder",
   "catalog": "planning plus standalone digest verification",
@@ -44,7 +44,7 @@
   "physicalDevice": "NOT_EXECUTED",
   "memoryMeasurement": "NOT_EXECUTED",
   "release": "not-published",
-  "next": "G03: visual shell, data-driven chapter covers, accessibility and independent station progression contract; define host touch/action integration and adapter contract before importing Seven Seas candidates. Keep candidate R03 unchanged; independent HTTP and actual iPhone QA pending. Side journey story redesign can proceed independently; do not freeze story or characters without owner approval.",
+  "next": "Respect owner STOP at 015. Deliver verified source snapshot and Git bundle in Drive; resume only on a new owner instruction. Remaining mandatory QA is listed in integration handoff.",
   "g03": {
     "puzzleIdentities": 86,
     "historicalVisible": 72,
@@ -176,5 +176,18 @@
     "method": "GitHub Actions job logs and Drive metadata; no new local execution",
     "activePuzzleImports": "0 per project state; no import performed in this handover",
     "decision": "One D8 target level, light only; see governance constitution and Design Cards Rev 02 (2026-12-03). No self-approval."
+  },
+  "dragonwar1Integration": {
+    "status": "PAUSED_AT_OWNER_REQUEST",
+    "range": "001–015",
+    "remainingRange": "016–086 NOT_INTEGRATED",
+    "branch": "integration/dragon-war-i-v15",
+    "baseCommit": "de3d7c89d4d799d118b44590d49b8eaf1edf5cc0",
+    "node": "50/50 PASS",
+    "chromium": "15 legal UI wins and partial reloads; partial mandatory coverage",
+    "webkit": "NOT_EXECUTED for integration",
+    "independentApproval": "PENDING",
+    "githubPush": "BLOCKED_NO_AUTH",
+    "resumeFile": "01_HANDOFF/DRAGONWAR1_INTEGRATION_HANDOFF.md"
   }
 }
