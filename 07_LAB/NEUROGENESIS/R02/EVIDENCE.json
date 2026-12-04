@@ -1,0 +1,18 @@
+{
+  "status": "PASS_RESEARCH_MODEL_EXECUTION",
+  "executedIn": "JavaScript research environment",
+  "seeds": 1000,
+  "levels": 3,
+  "seedLevelCases": 3000,
+  "gameCaseChecks": 18000,
+  "tests": "invariants, inverse transform, identity tracking, hypothesis identifiability, minimax clue budget, legal optimum schedule witness",
+  "notExecuted": [
+    "Node runner",
+    "human gameplay",
+    "browser",
+    "visual motion",
+    "physical iPhone",
+    "production integration"
+  ],
+  "sampleSeed": 17
+}

@@ -1,1 +1,9 @@
-[]
+[
+  {
+    "id": "NEUROGENESIS_R02",
+    "hypothesis": "Six distinct candidate loops can generate valid bounded research rounds",
+    "status": "RULE_MODEL_PASS_HUMAN_QA_PENDING",
+    "evidence": "07_LAB/NEUROGENESIS/R02/EVIDENCE.json",
+    "decision": "advance to isolated playable prototype research; no production approval"
+  }
+]
