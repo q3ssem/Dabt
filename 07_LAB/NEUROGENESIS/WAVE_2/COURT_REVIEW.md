@@ -1,0 +1,13 @@
+# Wave II — independent evidence and creative review
+Verified source 0f0747ad8050a6be07c67e1c36795bdaeb18a4fd, CI run 47420335411: core 43/43 and lab 10/10; Chromium and WebKit six legal touch wins each, wrong answer, interruption. Downloaded both artifact ZIPs (15887120585, 15886985850); CRC PASS. Each has 14 screenshots and report.json. Chromium contact sheet of 12 start/result screenshots inspected. Both report.json read. Timing: NG12 level1 single browser rAF estimate 800ms Chromium, 803ms WebKit, nominal 800ms. AudioVisual CONTEXT_AND_UI_COMPLETION both; actual audible sound not verified. 24 start geometry checks across 320/430, min target 48 CSS px, no horizontal overflow. Not full-phase geometry or optical measurement. No physical device/human player test.
+## Decisions
+| ID | Evidence-based issue / risk | Next court gate |
+|---|---|---|
+| NG06 | Single numeric classification and remembered symbol; still very abstract. First two noncue trials, fixed cue. | Introduce coherent scene and delayed cues, measure ordinary accuracy separately from misses and false alarms; compare NG17, do not treat task switching as identical. |
+| NG09 | Actual two half-fold grids with explicit fold direction. Level3 two punches. | Teach reference orientation visually, add noncommuting folds and alternative spatial tasks only with independent validity checks. |
+| NG10 | Visible number sequence and rule categories; labels alone do not explicitly define bounded grammar parameters. | Provide an optional rule reference with exact parameter limits before scored round. Verify uniqueness within that grammar; change numeric sequence to original meaningful visual pattern if it increases distinctiveness. |
+| NG12 | One distinct shape, not yet deep visual speed game. Single successful timing sample at level1 per engine. | More difficult conjunction/peripheral perception with distinct identity from NG16, sample all durations repeatedly and report cancellations; device timing remains open. |
+| NG13 | Sequential visual keys; AudioContext/UI completion only. | Original expressive auditory cues, audible/device checks, optional visual practice; don't combine modes' scores. |
+| NG17 | Shape and texture are currently two adjacent symbols, not integrated object features; rule changes visible. | Integrate original object texture and shape, balance switch/repeat and congruency trials, avoid misleading cognitive cost claims. |
+## Verdict
+Retain six research candidates; no final art or production acceptance. Wave 3 has five sampled rule models, not playable yet. No changes to core/application or historical sources. Final roster depends on distinctiveness and actual player research; no artificial enjoyment scores.
