@@ -1,0 +1,34 @@
+{
+  "generated": "2026-12-05T11:11:12.454Z",
+  "source": {
+    "tree": "qa/r03-owner-polish-20261205",
+    "puzzles": 86
+  },
+  "driverApi": {
+    "conform": 86,
+    "withSaving": 86,
+    "failed": [],
+    "phase": "R04.34"
+  },
+  "historicalIds": {
+    "registryActive": 86,
+    "sourceIdentities": 86,
+    "notInProjectZeroCatalog": [],
+    "stable": true
+  },
+  "cssIsolation": {
+    "checked": 86,
+    "pass": 85,
+    "findings": {
+      "018": [
+        {
+          "rule": "global-selector",
+          "detail": ":root"
+        }
+      ]
+    },
+    "phase": "R04.13",
+    "mode": "shadow after runtime adapter"
+  },
+  "r03TreeUnchanged": true
+}

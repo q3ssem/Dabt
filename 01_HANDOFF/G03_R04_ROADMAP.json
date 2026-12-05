@@ -410,27 +410,89 @@
         {
           "id": "R04.26",
           "title": "التلميحات المتدرجة",
-          "status": "PLANNED"
+          "status": "IMPLEMENTED",
+          "titan": {
+            "branch": "titan/r04-complete-engineering",
+            "files": [
+              "02_CORE/hints.js"
+            ],
+            "evidence": {
+              "node": "1"
+            },
+            "limits": [
+              "Engines must implement hintFor(state,tier); R03 engines use their own hint logic"
+            ]
+          }
         },
         {
           "id": "R04.27",
           "title": "التعليم التفاعلي",
-          "status": "PLANNED"
+          "status": "IMPLEMENTED",
+          "titan": {
+            "branch": "titan/r04-complete-engineering",
+            "files": [
+              "02_CORE/player-experience.js"
+            ],
+            "evidence": {
+              "node": "1"
+            },
+            "limits": [
+              "No tutorial content authored (content workshops)"
+            ]
+          }
         },
         {
           "id": "R04.28",
           "title": "إحصائيات اللعب المحلية",
-          "status": "PLANNED"
+          "status": "IMPLEMENTED",
+          "titan": {
+            "branch": "titan/r04-complete-engineering",
+            "files": [
+              "02_CORE/player-experience.js"
+            ],
+            "evidence": {
+              "node": "1"
+            },
+            "limits": [
+              "Not wired into Host yet"
+            ]
+          }
         },
         {
           "id": "R04.29",
           "title": "الاستئناف والمفضلة",
-          "status": "PLANNED"
+          "status": "IMPLEMENTED",
+          "titan": {
+            "branch": "titan/r04-complete-engineering",
+            "files": [
+              "02_CORE/player-experience.js",
+              "05_GAMES/BRAIN_RESUME_POLICY.json"
+            ],
+            "evidence": {
+              "node": "1",
+              "browser": "timed round voided on background (titan_p9_qa)"
+            },
+            "limits": [
+              "Brain-game labs still cancel on hide (R03-QA-004); integration per game pending"
+            ]
+          }
         },
         {
           "id": "R04.30",
           "title": "مولد المراحل",
-          "status": "PLANNED"
+          "status": "IMPLEMENTED",
+          "titan": {
+            "branch": "titan/r04-complete-engineering",
+            "files": [
+              "02_CORE/level-generator.js"
+            ],
+            "evidence": {
+              "node": "1 (reproducible, every level verified by replaying the solver's presses)"
+            },
+            "limits": [
+              "Other engines need their own solver adapters"
+            ]
+          }
         }
       ]
     },
@@ -446,22 +508,76 @@
         {
           "id": "R04.32",
           "title": "النسخ الاحتياطي والاستعادة المحلية",
-          "status": "PLANNED"
+          "status": "IMPLEMENTED",
+          "titan": {
+            "branch": "titan/r04-complete-engineering",
+            "files": [
+              "02_CORE/backup.js"
+            ],
+            "evidence": {
+              "node": "1"
+            },
+            "limits": [
+              "No file picker UI yet"
+            ]
+          }
         },
         {
           "id": "R04.33",
           "title": "الفحص الذاتي والإصلاح الآمن",
-          "status": "PLANNED"
+          "status": "IMPLEMENTED",
+          "titan": {
+            "branch": "titan/r04-complete-engineering",
+            "files": [
+              "02_CORE/self-check.js"
+            ],
+            "evidence": {
+              "node": "1"
+            },
+            "limits": [
+              "Not run at app start yet"
+            ]
+          }
         },
         {
           "id": "R04.34",
           "title": "توافق المحركات القديمة",
-          "status": "PLANNED"
+          "status": "INTEGRATION_QA_PASS",
+          "titan": {
+            "branch": "titan/r04-complete-engineering",
+            "files": [
+              "02_CORE/legacy-adapter.js",
+              "09_QA/titan_realcontent.mjs",
+              "09_QA/TITAN_REAL_CONTENT_EVIDENCE.json"
+            ],
+            "evidence": {
+              "node": "1",
+              "realContent": "86/86 drivers, 0 ids missing"
+            },
+            "limits": [
+              "Driver construction checked without DOM mount; full play covered by R03 browser suites"
+            ]
+          }
         },
         {
           "id": "R04.35",
           "title": "التكيف مع الأجهزة",
-          "status": "PLANNED"
+          "status": "IMPLEMENTED",
+          "titan": {
+            "branch": "titan/r04-complete-engineering",
+            "files": [
+              "02_CORE/viewport.js",
+              "09_QA/titan-p9-fixture.html",
+              "09_QA/titan_p9_qa.py"
+            ],
+            "evidence": {
+              "chromium": "10 cases PASS",
+              "webkit": "10 cases PASS"
+            },
+            "limits": [
+              "No physical iPhone, home-screen mode or real keyboard; R03 375x667 findings in TITAN-R0415-001/002"
+            ]
+          }
         }
       ]
     },

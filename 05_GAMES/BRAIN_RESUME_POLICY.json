@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "phase": "R04.06/R04.29",
+  "status": "PROPOSED_BY_GAME_TYPE",
+  "note": "Policy per brain game; restart-round voids only the interrupted round (session and earlier rounds kept, no score from the interrupted round) instead of closing the game (R03-QA-004). Items marked 'to verify' need a code-level check before integration.",
+  "policies": {
+    "NG22": {
+      "title": "مختبر السببية",
+      "policy": "restore",
+      "basis": "implemented on R03 candidate"
+    },
+    "NG23": {
+      "title": "ثمن المعلومة",
+      "policy": "restore",
+      "basis": "implemented on R03 candidate"
+    },
+    "NG25": {
+      "title": "محطة الأولويات",
+      "policy": "restore",
+      "basis": "implemented on R03 candidate"
+    },
+    "NG09": {
+      "title": "طي الورق",
+      "policy": "restore",
+      "basis": "untimed spatial reasoning (to verify)"
+    },
+    "NG10": {
+      "title": "محقق الأنماط",
+      "policy": "restore",
+      "basis": "untimed pattern reasoning (to verify)"
+    },
+    "NG07": {
+      "title": "الخريطة المقلوبة",
+      "policy": "restart-round",
+      "basis": "spatial memory exposure suspected (to verify)"
+    },
+    "NG03": {
+      "title": "متحف الذاكرة",
+      "policy": "restart-round",
+      "basis": "memory exposure"
+    },
+    "NG04": {
+      "title": "قصر الذاكرة",
+      "policy": "restart-round",
+      "basis": "memory exposure"
+    },
+    "NG06": {
+      "title": "لا تنسَ!",
+      "policy": "restart-round",
+      "basis": "prospective memory timing"
+    },
+    "NG13": {
+      "title": "أوركسترا الذاكرة",
+      "policy": "restart-round",
+      "basis": "sequence memory exposure"
+    },
+    "NG02": {
+      "title": "الثنائي N-Back",
+      "policy": "restart-round",
+      "basis": "paced stimulus stream"
+    },
+    "NG20": {
+      "title": "نافذة الإشارة",
+      "policy": "restart-round",
+      "basis": "response window timing"
+    },
+    "NG21": {
+      "title": "سرب الفراشات — تتبع الكرات",
+      "policy": "restart-round",
+      "basis": "multiple object tracking"
+    },
+    "NG15": {
+      "title": "السائق اليقظ",
+      "policy": "restart-round",
+      "basis": "sustained attention"
+    },
+    "NG16": {
+      "title": "الرادار",
+      "policy": "restart-round",
+      "basis": "visual search timing"
+    },
+    "NG12": {
+      "title": "عين الصقر",
+      "policy": "restart-round",
+      "basis": "visual search timing"
+    },
+    "NG24": {
+      "title": "عين التقدير",
+      "policy": "restart-round",
+      "basis": "estimation under time"
+    },
+    "NG17": {
+      "title": "ساحة التحويل",
+      "policy": "restart-round",
+      "basis": "task switching reaction time"
+    },
+    "NG08": {
+      "title": "المدينة الدوارة",
+      "policy": "restart-round",
+      "basis": "mental rotation timing suspected (to verify)"
+    }
+  },
+  "counts": {
+    "restore": 5,
+    "restart-round": 14
+  }
+}

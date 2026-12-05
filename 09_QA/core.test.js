@@ -97,3 +97,6 @@ import './g03-r04-guard-p5.test.js';
 
 // TITAN R04.19–R04.25.
 import './g03-r04-experience-p7.test.js';
+
+// TITAN R04.26–R04.35.
+import './g03-r04-player-p9.test.js';

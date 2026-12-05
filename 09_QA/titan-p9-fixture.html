@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>TITAN R04.35 device fixture</title>
+<style>body{margin:0;padding:calc(8px + env(safe-area-inset-top,0px)) 8px calc(8px + env(safe-area-inset-bottom,0px));font:16px system-ui;background:#f4ebdd}
+#area{inline-size:100%;block-size:calc(var(--ml-vvh,100vh) - 120px);overflow:auto;touch-action:pan-x pan-y}#board{display:grid;gap:0;transform-origin:top right}
+#board button{border:1px solid #cfc0a7;background:#fffcf5;margin:0;padding:0}#board button[aria-pressed=true]{background:#84552e}</style></head>
+<body><h1>لوحة اختبار الأجهزة</h1><div id="area"><div id="board" role="grid" aria-label="لوحة"></div></div>
+<script type="module">
+import {fitBoard,trackViewport,REFERENCE_DEVICE} from '../02_CORE/viewport.js';
+import {createResume,resumeDecision} from '../02_CORE/player-experience.js';
+const params=new URLSearchParams(location.search),n=+(params.get('n')||6),cell=60;
+const board=document.getElementById('board'),area=document.getElementById('area');
+for(let i=0;i<n*n;i++){const b=document.createElement('button');b.type='button';b.setAttribute('role','gridcell');b.setAttribute('aria-label','خانة '+(i+1));b.setAttribute('aria-pressed','false');b.addEventListener('pointerup',()=>b.setAttribute('aria-pressed',String(b.getAttribute('aria-pressed')!=='true')));board.append(b)}
+let hiddenPhase=null;document.addEventListener('visibilitychange',()=>{if(document.hidden)hiddenPhase='exposure'});
+function layout(){const r=area.getBoundingClientRect();const f=fitBoard({boardWidth:n*cell,boardHeight:n*cell,cell,availWidth:r.width,availHeight:Math.max(100,r.height),minCell:44});board.style.gridTemplateColumns=`repeat(${n},${f.cell}px)`;for(const b of board.children){b.style.inlineSize=b.style.blockSize=f.cell+'px'}window.__fit=f}
+trackViewport(window);layout();addEventListener('resize',layout);
+window.__state=()=>({fit:window.__fit,vvh:getComputedStyle(document.documentElement).getPropertyValue('--ml-vvh'),orientation:document.documentElement.dataset.orientation,minCell:Math.min(...[...board.children].map(b=>b.getBoundingClientRect().width)),dpr:devicePixelRatio,reference:REFERENCE_DEVICE.name,pressed:board.querySelectorAll('[aria-pressed=true]').length,resume:hiddenPhase?resumeDecision('restart-round',{hiddenDuringPhase:hiddenPhase,timedPhases:['exposure']}).action:null});
+window.__ready=true;
+</script></body></html>

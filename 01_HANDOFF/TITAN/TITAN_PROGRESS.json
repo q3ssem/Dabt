@@ -32,16 +32,16 @@
     "R04.23": "IMPLEMENTED",
     "R04.24": "IMPLEMENTED",
     "R04.25": "IMPLEMENTED",
-    "R04.26": "PLANNED",
-    "R04.27": "PLANNED",
-    "R04.28": "PLANNED",
-    "R04.29": "PLANNED",
-    "R04.30": "PLANNED",
+    "R04.26": "IMPLEMENTED",
+    "R04.27": "IMPLEMENTED",
+    "R04.28": "IMPLEMENTED",
+    "R04.29": "IMPLEMENTED",
+    "R04.30": "IMPLEMENTED",
     "R04.31": "DEFERRED_OWNER",
-    "R04.32": "PLANNED",
-    "R04.33": "PLANNED",
-    "R04.34": "PLANNED",
-    "R04.35": "PLANNED",
+    "R04.32": "IMPLEMENTED",
+    "R04.33": "IMPLEMENTED",
+    "R04.34": "INTEGRATION_QA_PASS",
+    "R04.35": "IMPLEMENTED",
     "R04.36": "PLANNED",
     "R04.37": "PLANNED",
     "R04.38": "PLANNED",
@@ -395,6 +395,179 @@
       },
       "limits": [
         "No settings screen in the shell yet"
+      ],
+      "previousStatus": "PLANNED"
+    },
+    {
+      "id": "R04.26",
+      "goal": "Graduated hints",
+      "status": "IMPLEMENTED",
+      "changes": [
+        "02_CORE/hints.js: general/directed/state tiers from the engine's current state, stale-state rejection, solution-leak rejection, budget and cooldown, usage log"
+      ],
+      "files": [
+        "02_CORE/hints.js"
+      ],
+      "tests": {
+        "node": "1"
+      },
+      "limits": [
+        "Engines must implement hintFor(state,tier); R03 engines use their own hint logic"
+      ],
+      "previousStatus": "PLANNED"
+    },
+    {
+      "id": "R04.27",
+      "goal": "Interactive tutorials",
+      "status": "IMPLEMENTED",
+      "changes": [
+        "02_CORE/player-experience.js createTutorials: separate namespace, skip/replay, progress facade that records nothing"
+      ],
+      "files": [
+        "02_CORE/player-experience.js"
+      ],
+      "tests": {
+        "node": "1"
+      },
+      "limits": [
+        "No tutorial content authored (content workshops)"
+      ],
+      "previousStatus": "PLANNED"
+    },
+    {
+      "id": "R04.28",
+      "goal": "Local play statistics",
+      "status": "IMPLEMENTED",
+      "changes": [
+        "createLocalStats: attempts, completions, hints, best, journeys; play time = mounted and visible, capped 60 s after last input; local only (source checked for network APIs)"
+      ],
+      "files": [
+        "02_CORE/player-experience.js"
+      ],
+      "tests": {
+        "node": "1"
+      },
+      "limits": [
+        "Not wired into Host yet"
+      ],
+      "previousStatus": "PLANNED"
+    },
+    {
+      "id": "R04.29",
+      "goal": "Resume and favourites",
+      "status": "IMPLEMENTED",
+      "changes": [
+        "createResume (last, recents, favourites) and resumeDecision policies restore/pause/restart-round/none",
+        "05_GAMES/BRAIN_RESUME_POLICY.json: policy per brain game (5 restore, 14 restart-round; 4 marked to verify)"
+      ],
+      "files": [
+        "02_CORE/player-experience.js",
+        "05_GAMES/BRAIN_RESUME_POLICY.json"
+      ],
+      "tests": {
+        "node": "1",
+        "browser": "timed round voided on background (titan_p9_qa)"
+      },
+      "limits": [
+        "Brain-game labs still cancel on hide (R03-QA-004); integration per game pending"
+      ],
+      "previousStatus": "PLANNED"
+    },
+    {
+      "id": "R04.30",
+      "goal": "Seeded level generator",
+      "status": "IMPLEMENTED",
+      "changes": [
+        "02_CORE/level-generator.js: mulberry32 seeds, generator contract, solvability/uniqueness/difficulty/duplicate checks, free-play only; Lights Out generator with exact GF(2) solver"
+      ],
+      "files": [
+        "02_CORE/level-generator.js"
+      ],
+      "tests": {
+        "node": "1 (reproducible, every level verified by replaying the solver's presses)"
+      },
+      "limits": [
+        "Other engines need their own solver adapters"
+      ],
+      "previousStatus": "PLANNED"
+    },
+    {
+      "id": "R04.32",
+      "goal": "Local backup and restore",
+      "status": "IMPLEMENTED",
+      "changes": [
+        "02_CORE/backup.js: checksummed versioned export incl. historical keys, preview, selective restore with restore-backup first and rollback on failure, rejects non-JSON, foreign keys, newer formats and damaged files; nothing evaluated"
+      ],
+      "files": [
+        "02_CORE/backup.js"
+      ],
+      "tests": {
+        "node": "1"
+      },
+      "limits": [
+        "No file picker UI yet"
+      ],
+      "previousStatus": "PLANNED"
+    },
+    {
+      "id": "R04.33",
+      "goal": "Self-check and safe repair",
+      "status": "IMPLEMENTED",
+      "changes": [
+        "02_CORE/self-check.js: storage, saves, package pointers, offline cache integrity; repairs limited to quarantine copies and dropping a failed offline copy; reversible log; progress never reset"
+      ],
+      "files": [
+        "02_CORE/self-check.js"
+      ],
+      "tests": {
+        "node": "1"
+      },
+      "limits": [
+        "Not run at app start yet"
+      ],
+      "previousStatus": "PLANNED"
+    },
+    {
+      "id": "R04.34",
+      "goal": "Legacy engine compatibility",
+      "status": "INTEGRATION_QA_PASS",
+      "changes": [
+        "02_CORE/legacy-adapter.js: driver API v1/v2 with adapter, historical id guard, deprecation schedule",
+        "Real content: all 86 R03 drivers conform to API v1 with save methods; 86 historical ids present in the project-zero catalogue; R03 tree unchanged (09_QA/TITAN_REAL_CONTENT_EVIDENCE.json)"
+      ],
+      "files": [
+        "02_CORE/legacy-adapter.js",
+        "09_QA/titan_realcontent.mjs",
+        "09_QA/TITAN_REAL_CONTENT_EVIDENCE.json"
+      ],
+      "tests": {
+        "node": "1",
+        "realContent": "86/86 drivers, 0 ids missing"
+      },
+      "limits": [
+        "Driver construction checked without DOM mount; full play covered by R03 browser suites"
+      ],
+      "previousStatus": "PLANNED"
+    },
+    {
+      "id": "R04.35",
+      "goal": "Device adaptation",
+      "status": "IMPLEMENTED",
+      "changes": [
+        "02_CORE/viewport.js: fitBoard never below 44 px (scroll instead), visible-height and orientation tracking, safe-area variables",
+        "09_QA/titan_p9_qa.py: 5 devices x 2 boards incl. reference 430x932 DPR3, 60% visible height, landscape, touch, background"
+      ],
+      "files": [
+        "02_CORE/viewport.js",
+        "09_QA/titan-p9-fixture.html",
+        "09_QA/titan_p9_qa.py"
+      ],
+      "tests": {
+        "chromium": "10 cases PASS",
+        "webkit": "10 cases PASS"
+      },
+      "limits": [
+        "No physical iPhone, home-screen mode or real keyboard; R03 375x667 findings in TITAN-R0415-001/002"
       ],
       "previousStatus": "PLANNED"
     }
