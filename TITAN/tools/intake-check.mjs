@@ -57,12 +57,14 @@ const sacredReady=sacred.length===8&&sacred.every(p=>p.status.startsWith('VERIFI
 const athran=side.stations.map(st=>{
  const blockers=[];
  if(!sacredReady)blockers.push('art package not verified ('+sacred.filter(p=>!p.status.startsWith('VERIFIED')).map(p=>p.id+':'+p.status).join(', ')+')');
- const engineDir=join(root,'04_PUZZLES/athran',st.id);
- if(!existsSync(join(engineDir,'driver.mjs')))blockers.push('no engine package for this station (none may be invented)');
+ // RC4: the station's ORIGINAL engine is the expedition10 journey copied byte-for-byte into ATHRAN/
+ const csv=existsSync(join(root,'ATHRAN/expedition10/stages.csv'))?readFileSync(join(root,'ATHRAN/expedition10/stages.csv'),'utf8'):'';
+ const engine=csv.split('\n').some(l=>l.split(',')[1]===st.id)&&existsSync(join(root,'ATHRAN/expedition10/app.js'));
+ if(!engine)blockers.push('no original engine for this station (none may be invented)');
  const b=contract.bindings.find(x=>x.stationId===st.id);
  if(!b)blockers.push('no binding in journey-contract.json');else if(b.approval!=='approved')blockers.push('binding not approved');
  blockers.push('HOLD: owner approval of final packages required');
- return {id:st.id,order:st.order,title:st.title,puzzleId:st.puzzleId,bindingStatus:st.bindingStatus,status:'BLOCKED',blockers};
+ return {id:st.id,order:st.order,title:st.title,engine:engine?'ORIGINAL (ATHRAN/expedition10, playable owner preview)':'MISSING',status:engine&&sacredReady?'PREVIEW_HOLD':'BLOCKED',blockers};
 });
 
 // NEUROGENESIS: 16 production candidates (engines integrated: fair resume + separate results)
@@ -73,12 +75,13 @@ const neuro=NG16.map(id=>{
  const pk=(id==='NG03'?[byId.NG03]:ngPk.filter(p=>p.id!=='NG03')).filter(Boolean);
  const blockers=[];
  if(!labText.includes(id))blockers.push('engine route not found');
+ const artIdx=join(root,'NEUROGENESIS/art',id,'index.json');
  if(!pk.some(p=>p?.status?.startsWith('VERIFIED')))blockers.push('art package not verified ('+pk.map(p=>p.id+':'+p.status).join(', ')+')'+(id==='NG03'?'':' — exact wave from MANIFEST once received'));
- return {id,engine:labText.includes(id)?'INTEGRATED (lab route, fair resume, separate results)':'MISSING',art:blockers.length?'BLOCKED':'READY_FOR_INTEGRATION',status:blockers.length?'PLAYABLE_WITHOUT_FINAL_ART':'READY',blockers};
+ const imported=existsSync(artIdx);return {id,engine:labText.includes(id)?'INTEGRATED (lab route, fair resume, separate results)':'MISSING',art:blockers.length?'BLOCKED':imported?'IMPORTED (verified, board art live)':'READY_FOR_INTEGRATION',status:blockers.length?'PLAYABLE_WITHOUT_FINAL_ART':imported?'PLAYABLE_WITH_ART':'READY',blockers};
 });
 
 const report={schemaVersion:1,generatedBy:'TITAN/tools/intake-check.mjs',inbox:inbox.replace(root,''),liveContractStatus:contract.status,liveBindings:contract.bindings.length,
- packages,summary:{packages:Object.fromEntries([...new Set(packages.map(p=>p.status))].map(s=>[s,packages.filter(p=>p.status===s).length])),athran:{stations:athran.length,blocked:athran.filter(a=>a.status==='BLOCKED').length},neurogenesis:{games:neuro.length,engineIntegrated:neuro.filter(n=>n.engine.startsWith('INTEGRATED')).length,artBlocked:neuro.filter(n=>n.art==='BLOCKED').length}},
+ packages,summary:{packages:Object.fromEntries([...new Set(packages.map(p=>p.status))].map(s=>[s,packages.filter(p=>p.status===s).length])),athran:{stations:athran.length,previewHold:athran.filter(a=>a.status==='PREVIEW_HOLD').length,blocked:athran.filter(a=>a.status==='BLOCKED').length},neurogenesis:{games:neuro.length,engineIntegrated:neuro.filter(n=>n.engine.startsWith('INTEGRATED')).length,artBlocked:neuro.filter(n=>n.art==='BLOCKED').length}},
  games40:{athran,neurogenesis:neuro},rules:['nothing extracted to disk','ZIP opened only after SHA-256 match','no binding written; Atheran HOLD','no engine, rule or asset invented']};
 writeFileSync(out,JSON.stringify(report,null,1)+'\n');
 console.log(JSON.stringify(report.summary));

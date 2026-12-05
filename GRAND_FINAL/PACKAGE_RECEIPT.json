@@ -1,139 +1,152 @@
 {
-  "schemaVersion": 1,
-  "date": "2026-12-05",
-  "branch": "integration/dragon-war-v-grand-final",
-  "base": "5fc6b63 (titan2/rc2-integrated, CI 47525221966)",
-  "channel": {
-    "tried": [
-      "Google Drive connector (passes files as text through the conversation; unusable for binary ZIPs of 1.4–93 MB)",
-      "direct download from the workspace (drive.usercontent.google.com / googleapis blocked by the network allowlist)"
-    ],
-    "works": "git push to GitHub (reachable from the workspace)",
-    "requested": "push each ZIP unchanged to branch assets/grand-final-r01 under ASSETS_INBOX/ (GitHub limit 100 MB per file; all 13 are below it)"
-  },
-  "packages": [
-    {
-      "id": "NG03",
-      "file": "MINDLAB6_NG03_MUSEUM_ART_R01.zip",
-      "driveId": "1-Gpq9P446MxJE7uRIUDZsD3XFKfg4W_a",
-      "bytes": 32443310,
-      "sha256": null,
-      "status": "BLOCKED_TRANSFER",
-      "manifestRead": false
-    },
-    {
-      "id": "NG-W1",
-      "file": "MINDLAB6_NG_W1_SPATIAL_ART_R01.zip",
-      "driveId": "1UHBuQan33J6c59prqugNu1MYEo9sQ9dq",
-      "bytes": 92655924,
-      "sha256": null,
-      "status": "BLOCKED_TRANSFER",
-      "manifestRead": false
-    },
-    {
-      "id": "NG-W2",
-      "file": "MINDLAB6_NG_W2_PLAY_ART_R01.zip",
-      "driveId": "1xajX9NTqfb3jVpoIoK59paIHAHpwn_G5",
-      "bytes": 65345692,
-      "sha256": null,
-      "status": "BLOCKED_TRANSFER",
-      "manifestRead": false
-    },
-    {
-      "id": "NG-W3",
-      "file": "MINDLAB6_NG_W3_PLAY_ART_R01.zip",
-      "driveId": "1QRtVANWx2Qrn0KGWQYajQSO3Jp9tHNzK",
-      "bytes": 83238226,
-      "sha256": null,
-      "status": "BLOCKED_TRANSFER",
-      "manifestRead": false
-    },
-    {
-      "id": "NG-W4",
-      "file": "MINDLAB6_NG_W4_PLAY_ART_R01.zip",
-      "driveId": "1Du8jwbzQmmNVl12HROYzzLqeCOZptihu",
-      "bytes": 74113829,
-      "sha256": null,
-      "status": "BLOCKED_TRANSFER",
-      "manifestRead": false
-    },
-    {
-      "id": "B01",
-      "file": "SACRED_ALPHA_B01_R01.zip",
-      "driveId": "1maD2mFBp5fTdhVST7Xbbg-EOp99FPfZR",
-      "bytes": 68759720,
-      "sha256": null,
-      "status": "BLOCKED_TRANSFER",
-      "manifestRead": false
-    },
-    {
-      "id": "B02",
-      "file": "SACRED_ALPHA_B02_R01.zip",
-      "driveId": "1fBAybxXZCL8BkELtflbDpovqW35Ja_DS",
-      "bytes": 20764490,
-      "sha256": null,
-      "status": "BLOCKED_TRANSFER",
-      "manifestRead": false
-    },
-    {
-      "id": "B03",
-      "file": "SACRED_ALPHA_B03_R01.zip",
-      "driveId": "17_dR7BqxKdglUyUMq7C61CTBcITJSux0",
-      "bytes": 48324959,
-      "sha256": null,
-      "status": "BLOCKED_TRANSFER",
-      "manifestRead": false
-    },
-    {
-      "id": "B04",
-      "file": "SACRED_ALPHA_B04_R01.zip",
-      "driveId": "1Jn9JdN-BXIACCv-Fv6lmimb6FjQWmRHr",
-      "bytes": 44993671,
-      "sha256": null,
-      "status": "BLOCKED_TRANSFER",
-      "manifestRead": false
-    },
-    {
-      "id": "B05",
-      "file": "SACRED_ALPHA_B05_R01.zip",
-      "driveId": "1qPKbLcY-0UvB9Zy23NzVm_xd7m3BXIRQ",
-      "bytes": 34525212,
-      "sha256": null,
-      "status": "BLOCKED_TRANSFER",
-      "manifestRead": false
-    },
-    {
-      "id": "B06",
-      "file": "SACRED_ALPHA_B06_R01.zip",
-      "driveId": "1eVpNMXCLDidYcmU4zlbMU575ehzwi4Rq",
-      "bytes": 28750493,
-      "sha256": null,
-      "status": "BLOCKED_TRANSFER",
-      "manifestRead": false
-    },
-    {
-      "id": "B07",
-      "file": "SACRED_ALPHA_B07_R01.zip",
-      "driveId": "1vT6Jgpw9MVBUMPwVeyqDDoQ5rZk_mC-o",
-      "bytes": 34661054,
-      "sha256": null,
-      "status": "BLOCKED_TRANSFER",
-      "manifestRead": false
-    },
-    {
-      "id": "B08",
-      "file": "SACRED_ALPHA_B08_R01.zip",
-      "driveId": "1VVPXSW9mLksC8XTRgHnIGn5RE3L_90OG",
-      "bytes": 1428542,
-      "sha256": null,
-      "status": "BLOCKED_TRANSFER",
-      "manifestRead": false
-    }
+ "schemaVersion": 1,
+ "date": "2026-12-05",
+ "branch": "integration/dragon-war-v-grand-final",
+ "base": "5fc6b63 (titan2/rc2-integrated, CI 47525221966)",
+ "channel": {
+  "tried": [
+   "Google Drive connector (passes files as text through the conversation; unusable for binary ZIPs of 1.4–93 MB)",
+   "direct download from the workspace (drive.usercontent.google.com / googleapis blocked by the network allowlist)"
   ],
-  "totalBytes": 630005122,
-  "readAsText": {
-    "FINAL_HANDOFF_AR.md": "read: 99 ids (78 ACCEPTED_CANDIDATE, 11 NEEDS_REFINEMENT, 10 BLOCKED), 103 new files for 67 ids, 21 original character files; browser tests not run by PHOENIX",
-    "SACRED_ALPHA_MANIFEST.json": "320 KB, not read in full (too large for the text channel); will be read from the ZIP transfer"
+  "works": "direct upload to the session + private asset repository (both verified)",
+  "requested": "push each ZIP unchanged to branch assets/grand-final-r01 under ASSETS_INBOX/ (GitHub limit 100 MB per file; all 13 are below it)"
+ },
+ "packages": [
+  {
+   "id": "NG03",
+   "file": "MINDLAB6_NG03_MUSEUM_ART_R01.zip",
+   "driveId": "1-Gpq9P446MxJE7uRIUDZsD3XFKfg4W_a",
+   "bytes": 32443310,
+   "sha256": "465742d41be75bed5273d2c4b99b61e5fbfa6ac52ca48b41691c58e23d4758e8",
+   "status": "VERIFIED",
+   "manifestRead": true,
+   "received": "2026-12-05 direct upload; hash matched SOURCE_ARCHIVES.json in q3ssem/MindLab6-Grand-Final-Assets; original pushed to assets/grand-final-r01/ASSETS_INBOX"
   },
-  "rule": "No asset invented, regenerated or replaced; no sharing permission changed."
+  {
+   "id": "NG-W1",
+   "file": "MINDLAB6_NG_W1_SPATIAL_ART_R01.zip",
+   "driveId": "1UHBuQan33J6c59prqugNu1MYEo9sQ9dq",
+   "bytes": 92655924,
+   "sha256": "97b777cbb09ec3284e86e207147e2f890dbd7d7bc9d2618b4b12c9706e631cea",
+   "status": "VERIFIED",
+   "manifestRead": true,
+   "received": "2026-12-05 direct upload; hash matched SOURCE_ARCHIVES.json in q3ssem/MindLab6-Grand-Final-Assets; original pushed to assets/grand-final-r01/ASSETS_INBOX"
+  },
+  {
+   "id": "NG-W2",
+   "file": "MINDLAB6_NG_W2_PLAY_ART_R01.zip",
+   "driveId": "1xajX9NTqfb3jVpoIoK59paIHAHpwn_G5",
+   "bytes": 65345692,
+   "sha256": "90b42c560ecb2efb53dd7fd8c2b4e769f6cd8db7fea0954e7e2f235822fbbd76",
+   "status": "VERIFIED",
+   "manifestRead": true,
+   "received": "2026-12-05 direct upload; hash matched SOURCE_ARCHIVES.json in q3ssem/MindLab6-Grand-Final-Assets; original pushed to assets/grand-final-r01/ASSETS_INBOX"
+  },
+  {
+   "id": "NG-W3",
+   "file": "MINDLAB6_NG_W3_PLAY_ART_R01.zip",
+   "driveId": "1QRtVANWx2Qrn0KGWQYajQSO3Jp9tHNzK",
+   "bytes": 83238226,
+   "sha256": "c597fd5ed5a7ac80bc6e0dec1a790341ce8992dae8b67be02c885405fcf03179",
+   "status": "VERIFIED",
+   "manifestRead": true,
+   "received": "2026-12-05 direct upload; hash matched SOURCE_ARCHIVES.json in q3ssem/MindLab6-Grand-Final-Assets; original pushed to assets/grand-final-r01/ASSETS_INBOX"
+  },
+  {
+   "id": "NG-W4",
+   "file": "MINDLAB6_NG_W4_PLAY_ART_R01.zip",
+   "driveId": "1Du8jwbzQmmNVl12HROYzzLqeCOZptihu",
+   "bytes": 74113829,
+   "sha256": "df1948bfb13289324fadd16b0047c9e5fe68207eac782ce338f8de0a1c3e456f",
+   "status": "VERIFIED",
+   "manifestRead": true,
+   "received": "2026-12-05 direct upload; hash matched SOURCE_ARCHIVES.json in q3ssem/MindLab6-Grand-Final-Assets; original pushed to assets/grand-final-r01/ASSETS_INBOX"
+  },
+  {
+   "id": "B01",
+   "file": "SACRED_ALPHA_B01_R01.zip",
+   "driveId": "1maD2mFBp5fTdhVST7Xbbg-EOp99FPfZR",
+   "bytes": 68759720,
+   "sha256": "3ed3d4aa3f37391b3cbccefcc053cca8451576571714f0782dbd2f6f2f938b6a",
+   "status": "VERIFIED",
+   "manifestRead": true,
+   "received": "2026-12-05 direct upload; hash matched SOURCE_ARCHIVES.json in q3ssem/MindLab6-Grand-Final-Assets; original pushed to assets/grand-final-r01/ASSETS_INBOX"
+  },
+  {
+   "id": "B02",
+   "file": "SACRED_ALPHA_B02_R01.zip",
+   "driveId": "1fBAybxXZCL8BkELtflbDpovqW35Ja_DS",
+   "bytes": 20764490,
+   "sha256": "09cf527a2129cba7a10931259c48cab33a3e3755ff791eb168f212fd98392ec1",
+   "status": "VERIFIED",
+   "manifestRead": true,
+   "received": "2026-12-05 direct upload; hash matched SOURCE_ARCHIVES.json in q3ssem/MindLab6-Grand-Final-Assets; original pushed to assets/grand-final-r01/ASSETS_INBOX"
+  },
+  {
+   "id": "B03",
+   "file": "SACRED_ALPHA_B03_R01.zip",
+   "driveId": "17_dR7BqxKdglUyUMq7C61CTBcITJSux0",
+   "bytes": 48324959,
+   "sha256": "6deff5708261823eef16f191244c029e54a00e312d56942d2699f01b8b6a72df",
+   "status": "VERIFIED",
+   "manifestRead": true,
+   "received": "2026-12-05 direct upload; hash matched SOURCE_ARCHIVES.json in q3ssem/MindLab6-Grand-Final-Assets; original pushed to assets/grand-final-r01/ASSETS_INBOX"
+  },
+  {
+   "id": "B04",
+   "file": "SACRED_ALPHA_B04_R01.zip",
+   "driveId": "1Jn9JdN-BXIACCv-Fv6lmimb6FjQWmRHr",
+   "bytes": 44993671,
+   "sha256": "d059aa730a7a61b3a59bcf08eda3ca9221d6710fc5c8aeda117f704ee2e9c757",
+   "status": "VERIFIED",
+   "manifestRead": true,
+   "received": "2026-12-05 direct upload; hash matched SOURCE_ARCHIVES.json in q3ssem/MindLab6-Grand-Final-Assets; original pushed to assets/grand-final-r01/ASSETS_INBOX"
+  },
+  {
+   "id": "B05",
+   "file": "SACRED_ALPHA_B05_R01.zip",
+   "driveId": "1qPKbLcY-0UvB9Zy23NzVm_xd7m3BXIRQ",
+   "bytes": 34525212,
+   "sha256": "23860b52e9e6bb6fe7fbf44e723b593d9b6e6bdb228747cefc5dbf600c5db0ba",
+   "status": "VERIFIED",
+   "manifestRead": true,
+   "received": "2026-12-05 direct upload; hash matched SOURCE_ARCHIVES.json in q3ssem/MindLab6-Grand-Final-Assets; original pushed to assets/grand-final-r01/ASSETS_INBOX"
+  },
+  {
+   "id": "B06",
+   "file": "SACRED_ALPHA_B06_R01.zip",
+   "driveId": "1eVpNMXCLDidYcmU4zlbMU575ehzwi4Rq",
+   "bytes": 28750493,
+   "sha256": "27afdf661a0cd866c9f6cdb288947179842410c94795b40057d58fe012ec4c17",
+   "status": "VERIFIED",
+   "manifestRead": true,
+   "received": "2026-12-05 direct upload; hash matched SOURCE_ARCHIVES.json in q3ssem/MindLab6-Grand-Final-Assets; original pushed to assets/grand-final-r01/ASSETS_INBOX"
+  },
+  {
+   "id": "B07",
+   "file": "SACRED_ALPHA_B07_R01.zip",
+   "driveId": "1vT6Jgpw9MVBUMPwVeyqDDoQ5rZk_mC-o",
+   "bytes": 34661054,
+   "sha256": "24e6ce3bda1794f13f019ec3f22a049098ebc9f7981f7a9e3e190bb98d1a0d23",
+   "status": "VERIFIED",
+   "manifestRead": true,
+   "received": "2026-12-05 direct upload; hash matched SOURCE_ARCHIVES.json in q3ssem/MindLab6-Grand-Final-Assets; original pushed to assets/grand-final-r01/ASSETS_INBOX"
+  },
+  {
+   "id": "B08",
+   "file": "SACRED_ALPHA_B08_R01.zip",
+   "driveId": "1VVPXSW9mLksC8XTRgHnIGn5RE3L_90OG",
+   "bytes": 1428542,
+   "sha256": "721277c2b1e99f301b37e57a71a17b9360e0feab8fe6f8c537d1c7c73531d3bb",
+   "status": "VERIFIED",
+   "manifestRead": true,
+   "received": "2026-12-05 direct upload; hash matched SOURCE_ARCHIVES.json in q3ssem/MindLab6-Grand-Final-Assets; original pushed to assets/grand-final-r01/ASSETS_INBOX"
+  }
+ ],
+ "totalBytes": 630005122,
+ "readAsText": {
+  "FINAL_HANDOFF_AR.md": "read: 99 ids (78 ACCEPTED_CANDIDATE, 11 NEEDS_REFINEMENT, 10 BLOCKED), 103 new files for 67 ids, 21 original character files; browser tests not run by PHOENIX",
+  "SACRED_ALPHA_MANIFEST.json": "320 KB, not read in full (too large for the text channel); will be read from the ZIP transfer"
+ },
+ "rule": "No asset invented, regenerated or replaced; no sharing permission changed."
 }
