@@ -145,7 +145,8 @@ with sync_playwright() as p, tempfile.TemporaryDirectory() as profile:
 
     # R04.05–07 actual DOM/WAAPI/Blob/MutationObserver pressure fixture.
     # Logical resource counters and elapsed times are not heap measurements.
-    ctx=browser.new_context(viewport={'width':430,'height':932},device_scale_factor=3,has_touch=True,is_mobile=True)
+    pressure_browser=browser.launch(headless=True)
+    ctx=pressure_browser.new_context(viewport={'width':430,'height':932},device_scale_factor=3,has_touch=True,is_mobile=True)
     page=ctx.new_page()
     page.on('pageerror',lambda e: errors.append(str(e)))
     page.goto(base)
@@ -201,4 +202,5 @@ with sync_playwright() as p, tempfile.TemporaryDirectory() as profile:
     }""")
     assert not errors,errors
     ctx.close()
+    pressure_browser.close()
     print(f'{engine}: PASS R04.05–07 100 actual DOM resource cycles, animation cancel, blob revocation, observers, late callbacks and audio lifecycle mock: {result}')
