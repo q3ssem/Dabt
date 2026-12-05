@@ -16,7 +16,7 @@
     "R04.07": "CI_PASS_ISOLATED",
     "R04.08": "CI_PASS_ISOLATED",
     "R04.09": "CI_PASS_ISOLATED",
-    "R04.10": "IMPLEMENTED",
+    "R04.10": "CI_PASS_ISOLATED",
     "R04.11": "FOUNDATION_CI_PASS",
     "R04.12": "PLANNED",
     "R04.13": "PLANNED",
@@ -56,7 +56,7 @@
       "id": "R04.10",
       "goal": "Clean package replacement",
       "previousStatus": "FOUNDATION_CI_PASS",
-      "status": "IMPLEMENTED",
+      "status": "CI_PASS_ISOLATED",
       "changes": [
         "createPackageSlot: verified staging (every file size+SHA-256), owner-approved revisions only, activation and rollback applied only when no session lease is open, journal-backed active pointer with write-before-switch, version reuse refused by content fingerprint, story save contract protected",
         "registerPackageSlot: binds a slot to the existing Registry/Host without changing them; sessions are pinned to one revision",
@@ -79,7 +79,7 @@
         "chromium": "8/8 scripts PASS incl. replacement_qa.py",
         "webkit": "8/8 scripts PASS incl. replacement_qa.py",
         "where": "local, Playwright 1.63, 2026-12-05",
-        "ci": "PENDING — this session cannot read Actions (invalid GH token)"
+        "ci": "GitHub Actions run 47510770378 on 2b8f88c: core, browser (chromium), browser (webkit) = success (conclusions read via public API; job logs not readable)"
       },
       "limits": [
         "No real engine packaged yet: NOT_INTEGRATED",

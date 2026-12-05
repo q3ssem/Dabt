@@ -36,7 +36,7 @@
       ],
       "result": "all PASS",
       "where": "local",
-      "ci": "pending"
+      "ci": "GitHub Actions run 47510770378 on 2b8f88c: core, browser (chromium), browser (webkit) = success (conclusions read via public API; job logs not readable)"
     }
   ],
   "notExecuted": [

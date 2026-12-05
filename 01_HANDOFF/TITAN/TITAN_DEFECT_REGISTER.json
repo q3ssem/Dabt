@@ -4,7 +4,7 @@
     {
       "id": "TITAN-ENV-001",
       "status": "OPEN",
-      "summary": "Session GitHub token invalid: Actions results cannot be read or dispatched from the TITAN session",
+      "summary": "Session GitHub token invalid: Actions results cannot be read or dispatched from the TITAN session (run conclusions are readable via the public API; logs are not)",
       "impact": "CI evidence must be verified by the owner or another session"
     },
     {

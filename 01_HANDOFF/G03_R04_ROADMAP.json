@@ -69,7 +69,7 @@
         {
           "id": "R04.10",
           "title": "الاستبدال النظيف",
-          "status": "IMPLEMENTED",
+          "status": "CI_PASS_ISOLATED",
           "titan": {
             "branch": "titan/r04-complete-engineering",
             "evidence": "local Node 127/127 + lab 16/16; Chromium and WebKit 8/8 scripts each incl. replacement_qa.py (2026-12-05). CI pending on push.",
@@ -80,7 +80,8 @@
               "09_QA/g03-r04-replacement.test.js",
               "09_QA/r0410-fixture.html",
               "09_QA/replacement_qa.py"
-            ]
+            ],
+            "ci": "GitHub Actions run 47510770378 on 2b8f88c: core, browser (chromium), browser (webkit) = success (conclusions read via public API; job logs not readable)"
           }
         }
       ]

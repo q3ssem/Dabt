@@ -670,6 +670,6 @@
     "branch": "titan/r04-complete-engineering",
     "base": "5d9e79056df984a675e7e5726b89e24ebf0a2df8",
     "records": "01_HANDOFF/TITAN/",
-    "R04.10": "IMPLEMENTED (local Node 127/127, lab 16/16, Chromium+WebKit 8/8; CI pending; not integrated with real content)"
+    "R04.10": "CI_PASS_ISOLATED — GitHub Actions run 47510770378 on 2b8f88c: core, browser (chromium), browser (webkit) = success (conclusions read via public API; job logs not readable); not integrated with real content"
   }
 }
