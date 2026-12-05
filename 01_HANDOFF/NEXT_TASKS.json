@@ -5,5 +5,8 @@
   "G05 automated QA",
   "G06 pilot integration",
   "G07 integration QA",
-  "G08 approved content"
+  "G08 approved content",
+  "G03 R04.03–07 station receipts, achievements, resource lifecycle and pressure QA",
+  "G03 R04.08–10 multilevel/cache/replacement production wiring",
+  "G03 R04.11–18 SELF MAINTENANCE including mandatory post-update cleanup and engineering center production exclusion"
 ]

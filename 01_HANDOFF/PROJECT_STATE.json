@@ -359,7 +359,7 @@
       }
     },
     "extensibility": {
-      "status": "FOUNDATION_IMPLEMENTED_CI_PENDING",
+      "status": "FOUNDATION_CI_PASS",
       "ownerDecision": "Story D8 only; optional multi-level free play; bounded preload; clean replacement",
       "planned": [
         {
@@ -387,7 +387,40 @@
       "productionWiring": false,
       "actualDeletion": false,
       "publishedPreviewChanged": false,
-      "next": "Continue R04.03 station receipts; then finish extensibility in R04.08–10 before release candidate."
+      "next": "Continue R04.03 station receipts; then finish extensibility in R04.08–10 before release candidate.",
+      "verifiedRun": {
+        "id": 47495398997,
+        "core": "70/70 expected; job success",
+        "lab": "16/16 expected; job success",
+        "chromium": "PASS",
+        "webkit": "PASS"
+      }
+    },
+    "maintenance": {
+      "status": "POLICY_APPROVED_FOUNDATION_IMPLEMENTED_CI_PENDING",
+      "ownerDecision": "All proposed capabilities approved; engineering control center visible in development/protected preview and omitted from production; cleanup after every update",
+      "phases": [
+        "R04.11 asset tracker and smart cleaner",
+        "R04.12 package management and rollback",
+        "R04.13 fault and CSS isolation",
+        "R04.14 offline",
+        "R04.15 visual QA",
+        "R04.16 save guard",
+        "R04.17 engineering control center",
+        "R04.18 mandatory post-update cleanup"
+      ],
+      "implemented": [
+        "dry-run cleanup planner",
+        "exact output inventory audit",
+        "release channel policy",
+        "production path audit"
+      ],
+      "testsAdded": 8,
+      "expectedCore": 78,
+      "actualDeletion": false,
+      "uiImplemented": false,
+      "buildGateWired": false,
+      "previewChanged": false
     }
   },
   "handoverVerification": {
