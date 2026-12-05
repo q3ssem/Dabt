@@ -1,0 +1,3596 @@
+{
+  "engine": "webkit",
+  "referenceRoutes": 118,
+  "compactChecks": 18,
+  "screensWithReviewSignals": 0,
+  "pageErrors": [],
+  "httpFailures": [],
+  "physicalDevice": false,
+  "visualApproval": false,
+  "rows": [
+    {
+      "viewport": {
+        "w": 430,
+        "h": 932
+      },
+      "controlCount": 17,
+      "smallCount": 0,
+      "clippedCount": 0,
+      "outsideCount": 0,
+      "overlapCount": 0,
+      "badImageCount": 0,
+      "small": [],
+      "clipped": [],
+      "outside": [],
+      "overlap": [],
+      "badImages": [],
+      "topControls": [
+        {
+          "label": "المكتبة",
+          "visible": true
+        },
+        {
+          "label": "الصوت مغلق",
+          "visible": true
+        }
+      ],
+      "section": "library",
+      "id": "pz_rid"
+    },
+    {
+      "viewport": {
+        "w": 430,
+        "h": 932
+      },
+      "controlCount": 20,
+      "smallCount": 0,
+      "clippedCount": 0,
+      "outsideCount": 0,
+      "overlapCount": 0,
+      "badImageCount": 0,
+      "small": [],
+      "clipped": [],
+      "outside": [],
+      "overlap": [],
+      "badImages": [],
+      "topControls": [
+        {
+          "label": "المكتبة",
+          "visible": true
+        },
+        {
+          "label": "الصوت مغلق",
+          "visible": true
+        }
+      ],
+      "section": "library",
+      "id": "pz_lock"
+    },
+    {
+      "viewport": {
+        "w": 430,
+        "h": 932
+      },
+      "controlCount": 21,
+      "smallCount": 0,
+      "clippedCount": 0,
+      "outsideCount": 0,
+      "overlapCount": 0,
+      "badImageCount": 0,
+      "small": [],
+      "clipped": [],
+      "outside": [],
+      "overlap": [],
+      "badImages": [],
+      "topControls": [
+        {
+          "label": "المكتبة",
+          "visible": true
+        },
+        {
+          "label": "الصوت مغلق",
+          "visible": true
+        }
+      ],
+      "section": "library",
+      "id": "pz_grid"
+    },
+    {
+      "viewport": {
+        "w": 430,
+        "h": 932
+      },
+      "controlCount": 23,
+      "smallCount": 0,
+      "clippedCount": 0,
+      "outsideCount": 0,
+      "overlapCount": 0,
+      "badImageCount": 0,
+      "small": [],
+      "clipped": [],
+      "outside": [],
+      "overlap": [],
+      "badImages": [],
+      "topControls": [
+        {
+          "label": "المكتبة",
+          "visible": true
+        },
+        {
+          "label": "الصوت مغلق",
+          "visible": true
+        }
+      ],
+      "section": "library",
+      "id": "pz_scale"
+    },
+    {
+      "viewport": {
+        "w": 430,
+        "h": 932
+      },
+      "controlCount": 53,
+      "smallCount": 0,
+      "clippedCount": 0,
+      "outsideCount": 0,
+      "overlapCount": 0,
+      "badImageCount": 0,
+      "small": [],
+      "clipped": [],
+      "outside": [],
+      "overlap": [],
+      "badImages": [],
+      "topControls": [
+        {
+          "label": "المكتبة",
+          "visible": true
+        },
+        {
+          "label": "الصوت مغلق",
+          "visible": true
+        }
+      ],
+      "section": "library",
+      "id": "pz_sudo"
+    },
+    {
+      "viewport": {
+        "w": 430,
+        "h": 932
+      },
+      "controlCount": 60,
+      "smallCount": 0,
+      "clippedCount": 0,
+      "outsideCount": 0,
+      "overlapCount": 0,
+      "badImageCount": 0,
+      "small": [],
+      "clipped": [],
+      "outside": [],
+      "overlap": [],
+      "badImages": [],
+      "topControls": [
+        {
+          "label": "المكتبة",
+          "visible": true
+        },
+        {
+          "label": "الصوت مغلق",
+          "visible": true
+        }
+      ],
+      "section": "library",
+      "id": "pz_tent"
+    },
+    {
+      "viewport": {
+        "w": 430,
+        "h": 932
+      },
+      "controlCount": 16,
+      "smallCount": 0,
+      "clippedCount": 0,
+      "outsideCount": 0,
+      "overlapCount": 0,
+      "badImageCount": 0,
+      "small": [],
+      "clipped": [],
+      "outside": [],
+      "overlap": [],
+      "badImages": [],
+      "topControls": [
+        {
+          "label": "المكتبة",
+          "visible": true
+        },
+        {
+          "label": "الصوت مغلق",
+          "visible": true
+        }
+      ],
+      "section": "library",
+      "id": "pz_door"
+    },
+    {
+      "viewport": {
+        "w": 430,
+        "h": 932
+      },
+      "controlCount": 45,
+      "smallCount": 0,
+      "clippedCount": 0,
+      "outsideCount": 0,
+      "overlapCount": 0,
+      "badImageCount": 0,
+      "small": [],
+      "clipped": [],
+      "outside": [],
+      "overlap": [],
+      "badImages": [],
+      "topControls": [
+        {
+          "label": "المكتبة",
+          "visible": true
+        },
+        {
+          "label": "الصوت مغلق",
+          "visible": true
+        }
+      ],
+      "section": "library",
+      "id": "pz_lights"
+    },
+    {
+      "viewport": {
+        "w": 430,
+        "h": 932
+      },
+      "controlCount": 74,
+      "smallCount": 0,
+      "clippedCount": 0,
+      "outsideCount": 0,
+      "overlapCount": 0,
+      "badImageCount": 0,
+      "small": [],
+      "clipped": [],
+      "outside": [],
+      "overlap": [],
+      "badImages": [],
+      "topControls": [
+        {
+          "label": "المكتبة",
+          "visible": true
+        },
+        {
+          "label": "الصوت مغلق",
+          "visible": true
+        }
+      ],
+      "section": "library",
+      "id": "pz_binary"
+    },
+    {
+      "viewport": {
+        "w": 430,
+        "h": 932
+      },
+      "controlCount": 17,
+      "smallCount": 0,
+      "clippedCount": 0,
+      "outsideCount": 0,
+      "overlapCount": 0,
+      "badImageCount": 0,
+      "small": [],
+      "clipped": [],
+      "outside": [],
+      "overlap": [],
+      "badImages": [],
+      "topControls": [
+        {
+          "label": "المكتبة",
+          "visible": true
+        },
+        {
+          "label": "الصوت مغلق",
+          "visible": true
+        }
+      ],
+      "section": "library",
+      "id": "pz_river"
+    },
+    {
+      "viewport": {
+        "w": 430,
+        "h": 932
+      },
+      "controlCount": 20,
+      "smallCount": 0,
+      "clippedCount": 0,
+      "outsideCount": 0,
+      "overlapCount": 0,
+      "badImageCount": 0,
+      "small": [],
+      "clipped": [],
+      "outside": [],
+      "overlap": [],
+      "badImages": [],
+      "topControls": [
+        {
+          "label": "المكتبة",
+          "visible": true
+        },
+        {
+          "label": "الصوت مغلق",
+          "visible": true
+        }
+      ],
+      "section": "library",
+      "id": "pz_rush"
+    },
+    {
+      "viewport": {
+        "w": 430,
+        "h": 932
+      },
+      "controlCount": 59,
+      "smallCount": 0,
+      "clippedCount": 0,
+      "outsideCount": 0,
+      "overlapCount": 0,
+      "badImageCount": 0,
+      "small": [],
+      "clipped": [],
+      "outside": [],
+      "overlap": [],
+      "badImages": [],
+      "topControls": [
+        {
+          "label": "المكتبة",
+          "visible": true
+        },
+        {
+          "label": "الصوت مغلق",
+          "visible": true
+        }
+      ],
+      "section": "library",
+      "id": "pz_pipe"
+    },
+    {
+      "viewport": {
+        "w": 430,
+        "h": 932
+      },
+      "controlCount": 18,
+      "smallCount": 0,
+      "clippedCount": 0,
+      "outsideCount": 0,
+      "overlapCount": 0,
+      "badImageCount": 0,
+      "small": [],
+      "clipped": [],
+      "outside": [],
+      "overlap": [],
+      "badImages": [],
+      "topControls": [
+        {
+          "label": "المكتبة",
+          "visible": true
+        },
+        {
+          "label": "الصوت مغلق",
+          "visible": true
+        }
+      ],
+      "section": "library",
+      "id": "pz_laser"
+    },
+    {
+      "viewport": {
+        "w": 430,
+        "h": 932
+      },
+      "controlCount": 39,
+      "smallCount": 0,
+      "clippedCount": 0,
+      "outsideCount": 0,
+      "overlapCount": 0,
+      "badImageCount": 0,
+      "small": [],
+      "clipped": [],
+      "outside": [],
+      "overlap": [],
+      "badImages": [],
+      "topControls": [
+        {
+          "label": "المكتبة",
+          "visible": true
+        },
+        {
+          "label": "الصوت مغلق",
+          "visible": true
+        }
+      ],
+      "section": "library",
+      "id": "pz_soko"
+    },
+    {
+      "viewport": {
+        "w": 430,
+        "h": 932
+      },
+      "controlCount": 59,
+      "smallCount": 0,
+      "clippedCount": 0,
+      "outsideCount": 0,
+      "overlapCount": 0,
+      "badImageCount": 0,
+      "small": [],
+      "clipped": [],
+      "outside": [],
+      "overlap": [],
+      "badImages": [],
+      "topControls": [
+        {
+          "label": "المكتبة",
+          "visible": true
+        },
+        {
+          "label": "الصوت مغلق",
+          "visible": true
+        }
+      ],
+      "section": "library",
+      "id": "pz_flow"
+    },
+    {
+      "viewport": {
+        "w": 430,
+        "h": 932
+      },
+      "controlCount": 69,
+      "smallCount": 0,
+      "clippedCount": 0,
+      "outsideCount": 0,
+      "overlapCount": 0,
+      "badImageCount": 0,
+      "small": [],
+      "clipped": [],
+      "outside": [],
+      "overlap": [],
+      "badImages": [],
+      "topControls": [
+        {
+          "label": "المكتبة",
+          "visible": true
+        },
+        {
+          "label": "الصوت مغلق",
+          "visible": true
+        }
+      ],
+      "section": "library",
+      "id": "pz_tan"
+    },
+    {
+      "viewport": {
+        "w": 430,
+        "h": 932
+      },
+      "controlCount": 23,
+      "smallCount": 0,
+      "clippedCount": 0,
+      "outsideCount": 0,
+      "overlapCount": 0,
+      "badImageCount": 0,
+      "small": [],
+      "clipped": [],
+      "outside": [],
+      "overlap": [],
+      "badImages": [],
+      "topControls": [
+        {
+          "label": "المكتبة",
+          "visible": true
+        },
+        {
+          "label": "الصوت مغلق",
+          "visible": true
+        }
+      ],
+      "section": "library",
+      "id": "pz_untangle"
+    },
+    {
+      "viewport": {
+        "w": 430,
+        "h": 932
+      },
+      "controlCount": 26,
+      "smallCount": 0,
+      "clippedCount": 0,
+      "outsideCount": 0,
+      "overlapCount": 0,
+      "badImageCount": 0,
+      "small": [],
+      "clipped": [],
+      "outside": [],
+      "overlap": [],
+      "badImages": [],
+      "topControls": [
+        {
+          "label": "المكتبة",
+          "visible": true
+        },
+        {
+          "label": "الصوت مغلق",
+          "visible": true
+        }
+      ],
+      "section": "library",
+      "id": "pz_stroke"
+    },
+    {
+      "viewport": {
+        "w": 430,
+        "h": 932
+      },
+      "controlCount": 13,
+      "smallCount": 0,
+      "clippedCount": 0,
+      "outsideCount": 0,
+      "overlapCount": 0,
+      "badImageCount": 0,
+      "small": [],
+      "clipped": [],
+      "outside": [],
+      "overlap": [],
+      "badImages": [],
+      "topControls": [
+        {
+          "label": "المكتبة",
+          "visible": true
+        },
+        {
+          "label": "الصوت مغلق",
+          "visible": true
+        }
+      ],
+      "section": "library",
+      "id": "pz_ice"
+    },
+    {
+      "viewport": {
+        "w": 430,
+        "h": 932
+      },
+      "controlCount": 45,
+      "smallCount": 0,
+      "clippedCount": 0,
+      "outsideCount": 0,
+      "overlapCount": 0,
+      "badImageCount": 0,
+      "small": [],
+      "clipped": [],
+      "outside": [],
+      "overlap": [],
+      "badImages": [],
+      "topControls": [
+        {
+          "label": "المكتبة",
+          "visible": true
+        },
+        {
+          "label": "الصوت مغلق",
+          "visible": true
+        }
+      ],
+      "section": "library",
+      "id": "pz_tpath"
+    },
+    {
+      "viewport": {
+        "w": 430,
+        "h": 932
+      },
+      "controlCount": 10,
+      "smallCount": 0,
+      "clippedCount": 0,
+      "outsideCount": 0,
+      "overlapCount": 0,
+      "badImageCount": 0,
+      "small": [],
+      "clipped": [],
+      "outside": [],
+      "overlap": [],
+      "badImages": [],
+      "topControls": [
+        {
+          "label": "المكتبة",
+          "visible": true
+        },
+        {
+          "label": "الصوت مغلق",
+          "visible": true
+        }
+      ],
+      "section": "library",
+      "id": "pz_xreef"
+    },
+    {
+      "viewport": {
+        "w": 430,
+        "h": 932
+      },
+      "controlCount": 16,
+      "smallCount": 0,
+      "clippedCount": 0,
+      "outsideCount": 0,
+      "overlapCount": 0,
+      "badImageCount": 0,
+      "small": [],
+      "clipped": [],
+      "outside": [],
+      "overlap": [],
+      "badImages": [],
+      "topControls": [
+        {
+          "label": "المكتبة",
+          "visible": true
+        },
+        {
+          "label": "الصوت مغلق",
+          "visible": true
+        }
+      ],
+      "section": "library",
+      "id": "pz_xbridge"
+    },
+    {
+      "viewport": {
+        "w": 430,
+        "h": 932
+      },
+      "controlCount": 21,
+      "smallCount": 0,
+      "clippedCount": 0,
+      "outsideCount": 0,
+      "overlapCount": 0,
+      "badImageCount": 0,
+      "small": [],
+      "clipped": [],
+      "outside": [],
+      "overlap": [],
+      "badImages": [],
+      "topControls": [
+        {
+          "label": "المكتبة",
+          "visible": true
+        },
+        {
+          "label": "الصوت مغلق",
+          "visible": true
+        }
+      ],
+      "section": "library",
+      "id": "pz_xcave"
+    },
+    {
+      "viewport": {
+        "w": 430,
+        "h": 932
+      },
+      "controlCount": 21,
+      "smallCount": 0,
+      "clippedCount": 0,
+      "outsideCount": 0,
+      "overlapCount": 0,
+      "badImageCount": 0,
+      "small": [],
+      "clipped": [],
+      "outside": [],
+      "overlap": [],
+      "badImages": [],
+      "topControls": [
+        {
+          "label": "المكتبة",
+          "visible": true
+        },
+        {
+          "label": "الصوت مغلق",
+          "visible": true
+        }
+      ],
+      "section": "library",
+      "id": "pz_xloot"
+    },
+    {
+      "viewport": {
+        "w": 430,
+        "h": 932
+      },
+      "controlCount": 34,
+      "smallCount": 0,
+      "clippedCount": 0,
+      "outsideCount": 0,
+      "overlapCount": 0,
+      "badImageCount": 0,
+      "small": [],
+      "clipped": [],
+      "outside": [],
+      "overlap": [],
+      "badImages": [],
+      "topControls": [
+        {
+          "label": "المكتبة",
+          "visible": true
+        },
+        {
+          "label": "الصوت مغلق",
+          "visible": true
+        }
+      ],
+      "section": "library",
+      "id": "pz_tmap"
+    },
+    {
+      "viewport": {
+        "w": 430,
+        "h": 932
+      },
+      "controlCount": 74,
+      "smallCount": 0,
+      "clippedCount": 0,
+      "outsideCount": 0,
+      "overlapCount": 0,
+      "badImageCount": 0,
+      "small": [],
+      "clipped": [],
+      "outside": [],
+      "overlap": [],
+      "badImages": [],
+      "topControls": [
+        {
+          "label": "المكتبة",
+          "visible": true
+        },
+        {
+          "label": "الصوت مغلق",
+          "visible": true
+        }
+      ],
+      "section": "library",
+      "id": "pz_tdig"
+    },
+    {
+      "viewport": {
+        "w": 430,
+        "h": 932
+      },
+      "controlCount": 17,
+      "smallCount": 0,
+      "clippedCount": 0,
+      "outsideCount": 0,
+      "overlapCount": 0,
+      "badImageCount": 0,
+      "small": [],
+      "clipped": [],
+      "outside": [],
+      "overlap": [],
+      "badImages": [],
+      "topControls": [
+        {
+          "label": "المكتبة",
+          "visible": true
+        },
+        {
+          "label": "الصوت مغلق",
+          "visible": true
+        }
+      ],
+      "section": "library",
+      "id": "pz_xlock"
+    },
+    {
+      "viewport": {
+        "w": 430,
+        "h": 932
+      },
+      "controlCount": 44,
+      "smallCount": 0,
+      "clippedCount": 0,
+      "outsideCount": 0,
+      "overlapCount": 0,
+      "badImageCount": 0,
+      "small": [],
+      "clipped": [],
+      "outside": [],
+      "overlap": [],
+      "badImages": [],
+      "topControls": [
+        {
+          "label": "المكتبة",
+          "visible": true
+        },
+        {
+          "label": "الصوت مغلق",
+          "visible": true
+        }
+      ],
+      "section": "library",
+      "id": "pz_yhold"
+    },
+    {
+      "viewport": {
+        "w": 430,
+        "h": 932
+      },
+      "controlCount": 44,
+      "smallCount": 0,
+      "clippedCount": 0,
+      "outsideCount": 0,
+      "overlapCount": 0,
+      "badImageCount": 0,
+      "small": [],
+      "clipped": [],
+      "outside": [],
+      "overlap": [],
+      "badImages": [],
+      "topControls": [
+        {
+          "label": "المكتبة",
+          "visible": true
+        },
+        {
+          "label": "الصوت مغلق",
+          "visible": true
+        }
+      ],
+      "section": "library",
+      "id": "pz_ytide"
+    },
+    {
+      "viewport": {
+        "w": 430,
+        "h": 932
+      },
+      "controlCount": 13,
+      "smallCount": 0,
+      "clippedCount": 0,
+      "outsideCount": 0,
+      "overlapCount": 0,
+      "badImageCount": 0,
+      "small": [],
+      "clipped": [],
+      "outside": [],
+      "overlap": [],
+      "badImages": [],
+      "topControls": [
+        {
+          "label": "المكتبة",
+          "visible": true
+        },
+        {
+          "label": "الصوت مغلق",
+          "visible": true
+        }
+      ],
+      "section": "library",
+      "id": "pz_ydoor"
+    },
+    {
+      "viewport": {
+        "w": 430,
+        "h": 932
+      },
+      "controlCount": 33,
+      "smallCount": 0,
+      "clippedCount": 0,
+      "outsideCount": 0,
+      "overlapCount": 0,
+      "badImageCount": 0,
+      "small": [],
+      "clipped": [],
+      "outside": [],
+      "overlap": [],
+      "badImages": [],
+      "topControls": [
+        {
+          "label": "المكتبة",
+          "visible": true
+        },
+        {
+          "label": "الصوت مغلق",
+          "visible": true
+        }
+      ],
+      "section": "library",
+      "id": "pz_zcomp"
+    },
+    {
+      "viewport": {
+        "w": 430,
+        "h": 932
+      },
+      "controlCount": 66,
+      "smallCount": 0,
+      "clippedCount": 0,
+      "outsideCount": 0,
+      "overlapCount": 0,
+      "badImageCount": 0,
+      "small": [],
+      "clipped": [],
+      "outside": [],
+      "overlap": [],
+      "badImages": [],
+      "topControls": [
+        {
+          "label": "المكتبة",
+          "visible": true
+        },
+        {
+          "label": "الصوت مغلق",
+          "visible": true
+        }
+      ],
+      "section": "library",
+      "id": "pz_zroute"
+    },
+    {
+      "viewport": {
+        "w": 430,
+        "h": 932
+      },
+      "controlCount": 20,
+      "smallCount": 0,
+      "clippedCount": 0,
+      "outsideCount": 0,
+      "overlapCount": 0,
+      "badImageCount": 0,
+      "small": [],
+      "clipped": [],
+      "outside": [],
+      "overlap": [],
+      "badImages": [],
+      "topControls": [
+        {
+          "label": "المكتبة",
+          "visible": true
+        },
+        {
+          "label": "الصوت مغلق",
+          "visible": true
+        }
+      ],
+      "section": "library",
+      "id": "pz_zcur"
+    },
+    {
+      "viewport": {
+        "w": 430,
+        "h": 932
+      },
+      "controlCount": 58,
+      "smallCount": 0,
+      "clippedCount": 0,
+      "outsideCount": 0,
+      "overlapCount": 0,
+      "badImageCount": 0,
+      "small": [],
+      "clipped": [],
+      "outside": [],
+      "overlap": [],
+      "badImages": [],
+      "topControls": [
+        {
+          "label": "المكتبة",
+          "visible": true
+        },
+        {
+          "label": "الصوت مغلق",
+          "visible": true
+        }
+      ],
+      "section": "library",
+      "id": "pz_zcode"
+    },
+    {
+      "viewport": {
+        "w": 430,
+        "h": 932
+      },
+      "controlCount": 15,
+      "smallCount": 0,
+      "clippedCount": 0,
+      "outsideCount": 0,
+      "overlapCount": 0,
+      "badImageCount": 0,
+      "small": [],
+      "clipped": [],
+      "outside": [],
+      "overlap": [],
+      "badImages": [],
+      "topControls": [
+        {
+          "label": "المكتبة",
+          "visible": true
+        },
+        {
+          "label": "الصوت مغلق",
+          "visible": true
+        }
+      ],
+      "section": "library",
+      "id": "pz_zharp"
+    },
+    {
+      "viewport": {
+        "w": 430,
+        "h": 932
+      },
+      "controlCount": 30,
+      "smallCount": 0,
+      "clippedCount": 0,
+      "outsideCount": 0,
+      "overlapCount": 0,
+      "badImageCount": 0,
+      "small": [],
+      "clipped": [],
+      "outside": [],
+      "overlap": [],
+      "badImages": [],
+      "topControls": [
+        {
+          "label": "المكتبة",
+          "visible": true
+        },
+        {
+          "label": "الصوت مغلق",
+          "visible": true
+        }
+      ],
+      "section": "library",
+      "id": "pz_zshadow"
+    },
+    {
+      "viewport": {
+        "w": 430,
+        "h": 932
+      },
+      "controlCount": 18,
+      "smallCount": 0,
+      "clippedCount": 0,
+      "outsideCount": 0,
+      "overlapCount": 0,
+      "badImageCount": 0,
+      "small": [],
+      "clipped": [],
+      "outside": [],
+      "overlap": [],
+      "badImages": [],
+      "topControls": [
+        {
+          "label": "المكتبة",
+          "visible": true
+        },
+        {
+          "label": "الصوت مغلق",
+          "visible": true
+        }
+      ],
+      "section": "library",
+      "id": "pz_znim"
+    },
+    {
+      "viewport": {
+        "w": 430,
+        "h": 932
+      },
+      "controlCount": 25,
+      "smallCount": 0,
+      "clippedCount": 0,
+      "outsideCount": 0,
+      "overlapCount": 0,
+      "badImageCount": 0,
+      "small": [],
+      "clipped": [],
+      "outside": [],
+      "overlap": [],
+      "badImages": [],
+      "topControls": [
+        {
+          "label": "المكتبة",
+          "visible": true
+        },
+        {
+          "label": "الصوت مغلق",
+          "visible": true
+        }
+      ],
+      "section": "library",
+      "id": "pz_zthrone"
+    },
+    {
+      "viewport": {
+        "w": 430,
+        "h": 932
+      },
+      "controlCount": 14,
+      "smallCount": 0,
+      "clippedCount": 0,
+      "outsideCount": 0,
+      "overlapCount": 0,
+      "badImageCount": 0,
+      "small": [],
+      "clipped": [],
+      "outside": [],
+      "overlap": [],
+      "badImages": [],
+      "topControls": [
+        {
+          "label": "المكتبة",
+          "visible": true
+        },
+        {
+          "label": "الصوت مغلق",
+          "visible": true
+        }
+      ],
+      "section": "library",
+      "id": "pz_plock"
+    },
+    {
+      "viewport": {
+        "w": 430,
+        "h": 932
+      },
+      "controlCount": 20,
+      "smallCount": 0,
+      "clippedCount": 0,
+      "outsideCount": 0,
+      "overlapCount": 0,
+      "badImageCount": 0,
+      "small": [],
+      "clipped": [],
+      "outside": [],
+      "overlap": [],
+      "badImages": [],
+      "topControls": [
+        {
+          "label": "المكتبة",
+          "visible": true
+        },
+        {
+          "label": "الصوت مغلق",
+          "visible": true
+        }
+      ],
+      "section": "library",
+      "id": "pz_pliar"
+    },
+    {
+      "viewport": {
+        "w": 430,
+        "h": 932
+      },
+      "controlCount": 13,
+      "smallCount": 0,
+      "clippedCount": 0,
+      "outsideCount": 0,
+      "overlapCount": 0,
+      "badImageCount": 0,
+      "small": [],
+      "clipped": [],
+      "outside": [],
+      "overlap": [],
+      "badImages": [],
+      "topControls": [
+        {
+          "label": "المكتبة",
+          "visible": true
+        },
+        {
+          "label": "الصوت مغلق",
+          "visible": true
+        }
+      ],
+      "section": "library",
+      "id": "pz_pclock"
+    },
+    {
+      "viewport": {
+        "w": 430,
+        "h": 932
+      },
+      "controlCount": 31,
+      "smallCount": 0,
+      "clippedCount": 0,
+      "outsideCount": 0,
+      "overlapCount": 0,
+      "badImageCount": 0,
+      "small": [],
+      "clipped": [],
+      "outside": [],
+      "overlap": [],
+      "badImages": [],
+      "topControls": [
+        {
+          "label": "المكتبة",
+          "visible": true
+        },
+        {
+          "label": "الصوت مغلق",
+          "visible": true
+        }
+      ],
+      "section": "library",
+      "id": "pz_pboss1"
+    },
+    {
+      "viewport": {
+        "w": 430,
+        "h": 932
+      },
+      "controlCount": 18,
+      "smallCount": 0,
+      "clippedCount": 0,
+      "outsideCount": 0,
+      "overlapCount": 0,
+      "badImageCount": 0,
+      "small": [],
+      "clipped": [],
+      "outside": [],
+      "overlap": [],
+      "badImages": [],
+      "topControls": [
+        {
+          "label": "المكتبة",
+          "visible": true
+        },
+        {
+          "label": "الصوت مغلق",
+          "visible": true
+        }
+      ],
+      "section": "library",
+      "id": "pz_plib"
+    },
+    {
+      "viewport": {
+        "w": 430,
+        "h": 932
+      },
+      "controlCount": 15,
+      "smallCount": 0,
+      "clippedCount": 0,
+      "outsideCount": 0,
+      "overlapCount": 0,
+      "badImageCount": 0,
+      "small": [],
+      "clipped": [],
+      "outside": [],
+      "overlap": [],
+      "badImages": [],
+      "topControls": [
+        {
+          "label": "المكتبة",
+          "visible": true
+        },
+        {
+          "label": "الصوت مغلق",
+          "visible": true
+        }
+      ],
+      "section": "library",
+      "id": "pz_pmirror"
+    },
+    {
+      "viewport": {
+        "w": 430,
+        "h": 932
+      },
+      "controlCount": 21,
+      "smallCount": 0,
+      "clippedCount": 0,
+      "outsideCount": 0,
+      "overlapCount": 0,
+      "badImageCount": 0,
+      "small": [],
+      "clipped": [],
+      "outside": [],
+      "overlap": [],
+      "badImages": [],
+      "topControls": [
+        {
+          "label": "المكتبة",
+          "visible": true
+        },
+        {
+          "label": "الصوت مغلق",
+          "visible": true
+        }
+      ],
+      "section": "library",
+      "id": "pz_pgarden"
+    },
+    {
+      "viewport": {
+        "w": 430,
+        "h": 932
+      },
+      "controlCount": 28,
+      "smallCount": 0,
+      "clippedCount": 0,
+      "outsideCount": 0,
+      "overlapCount": 0,
+      "badImageCount": 0,
+      "small": [],
+      "clipped": [],
+      "outside": [],
+      "overlap": [],
+      "badImages": [],
+      "topControls": [
+        {
+          "label": "المكتبة",
+          "visible": true
+        },
+        {
+          "label": "الصوت مغلق",
+          "visible": true
+        }
+      ],
+      "section": "library",
+      "id": "pz_pqueen"
+    },
+    {
+      "viewport": {
+        "w": 430,
+        "h": 932
+      },
+      "controlCount": 33,
+      "smallCount": 0,
+      "clippedCount": 0,
+      "outsideCount": 0,
+      "overlapCount": 0,
+      "badImageCount": 0,
+      "small": [],
+      "clipped": [],
+      "outside": [],
+      "overlap": [],
+      "badImages": [],
+      "topControls": [
+        {
+          "label": "المكتبة",
+          "visible": true
+        },
+        {
+          "label": "الصوت مغلق",
+          "visible": true
+        }
+      ],
+      "section": "library",
+      "id": "pz_parm"
+    },
+    {
+      "viewport": {
+        "w": 430,
+        "h": 932
+      },
+      "controlCount": 30,
+      "smallCount": 0,
+      "clippedCount": 0,
+      "outsideCount": 0,
+      "overlapCount": 0,
+      "badImageCount": 0,
+      "small": [],
+      "clipped": [],
+      "outside": [],
+      "overlap": [],
+      "badImages": [],
+      "topControls": [
+        {
+          "label": "المكتبة",
+          "visible": true
+        },
+        {
+          "label": "الصوت مغلق",
+          "visible": true
+        }
+      ],
+      "section": "library",
+      "id": "pz_pjail"
+    },
+    {
+      "viewport": {
+        "w": 430,
+        "h": 932
+      },
+      "controlCount": 10,
+      "smallCount": 0,
+      "clippedCount": 0,
+      "outsideCount": 0,
+      "overlapCount": 0,
+      "badImageCount": 0,
+      "small": [],
+      "clipped": [],
+      "outside": [],
+      "overlap": [],
+      "badImages": [],
+      "topControls": [
+        {
+          "label": "المكتبة",
+          "visible": true
+        },
+        {
+          "label": "الصوت مغلق",
+          "visible": true
+        }
+      ],
+      "section": "library",
+      "id": "pz_pobs"
+    },
+    {
+      "viewport": {
+        "w": 430,
+        "h": 932
+      },
+      "controlCount": 15,
+      "smallCount": 0,
+      "clippedCount": 0,
+      "outsideCount": 0,
+      "overlapCount": 0,
+      "badImageCount": 0,
+      "small": [],
+      "clipped": [],
+      "outside": [],
+      "overlap": [],
+      "badImages": [],
+      "topControls": [
+        {
+          "label": "المكتبة",
+          "visible": true
+        },
+        {
+          "label": "الصوت مغلق",
+          "visible": true
+        }
+      ],
+      "section": "library",
+      "id": "pz_peng"
+    },
+    {
+      "viewport": {
+        "w": 430,
+        "h": 932
+      },
+      "controlCount": 45,
+      "smallCount": 0,
+      "clippedCount": 0,
+      "outsideCount": 0,
+      "overlapCount": 0,
+      "badImageCount": 0,
+      "small": [],
+      "clipped": [],
+      "outside": [],
+      "overlap": [],
+      "badImages": [],
+      "topControls": [
+        {
+          "label": "المكتبة",
+          "visible": true
+        },
+        {
+          "label": "الصوت مغلق",
+          "visible": true
+        }
+      ],
+      "section": "library",
+      "id": "pz_pmaze"
+    },
+    {
+      "viewport": {
+        "w": 430,
+        "h": 932
+      },
+      "controlCount": 59,
+      "smallCount": 0,
+      "clippedCount": 0,
+      "outsideCount": 0,
+      "overlapCount": 0,
+      "badImageCount": 0,
+      "small": [],
+      "clipped": [],
+      "outside": [],
+      "overlap": [],
+      "badImages": [],
+      "topControls": [
+        {
+          "label": "المكتبة",
+          "visible": true
+        },
+        {
+          "label": "الصوت مغلق",
+          "visible": true
+        }
+      ],
+      "section": "library",
+      "id": "pz_pcrypt"
+    },
+    {
+      "viewport": {
+        "w": 430,
+        "h": 932
+      },
+      "controlCount": 14,
+      "smallCount": 0,
+      "clippedCount": 0,
+      "outsideCount": 0,
+      "overlapCount": 0,
+      "badImageCount": 0,
+      "small": [],
+      "clipped": [],
+      "outside": [],
+      "overlap": [],
+      "badImages": [],
+      "topControls": [
+        {
+          "label": "المكتبة",
+          "visible": true
+        },
+        {
+          "label": "الصوت مغلق",
+          "visible": true
+        }
+      ],
+      "section": "library",
+      "id": "pz_pvalve"
+    },
+    {
+      "viewport": {
+        "w": 430,
+        "h": 932
+      },
+      "controlCount": 21,
+      "smallCount": 0,
+      "clippedCount": 0,
+      "outsideCount": 0,
+      "overlapCount": 0,
+      "badImageCount": 0,
+      "small": [],
+      "clipped": [],
+      "outside": [],
+      "overlap": [],
+      "badImages": [],
+      "topControls": [
+        {
+          "label": "المكتبة",
+          "visible": true
+        },
+        {
+          "label": "الصوت مغلق",
+          "visible": true
+        }
+      ],
+      "section": "library",
+      "id": "pz_plast"
+    },
+    {
+      "viewport": {
+        "w": 430,
+        "h": 932
+      },
+      "controlCount": 31,
+      "smallCount": 0,
+      "clippedCount": 0,
+      "outsideCount": 0,
+      "overlapCount": 0,
+      "badImageCount": 0,
+      "small": [],
+      "clipped": [],
+      "outside": [],
+      "overlap": [],
+      "badImages": [],
+      "topControls": [
+        {
+          "label": "المكتبة",
+          "visible": true
+        },
+        {
+          "label": "الصوت مغلق",
+          "visible": true
+        }
+      ],
+      "section": "library",
+      "id": "pz_pdragon"
+    },
+    {
+      "viewport": {
+        "w": 430,
+        "h": 932
+      },
+      "controlCount": 17,
+      "smallCount": 0,
+      "clippedCount": 0,
+      "outsideCount": 0,
+      "overlapCount": 0,
+      "badImageCount": 0,
+      "small": [],
+      "clipped": [],
+      "outside": [],
+      "overlap": [],
+      "badImages": [],
+      "topControls": [
+        {
+          "label": "المكتبة",
+          "visible": true
+        },
+        {
+          "label": "الصوت مغلق",
+          "visible": true
+        }
+      ],
+      "section": "library",
+      "id": "pz_phall"
+    },
+    {
+      "viewport": {
+        "w": 430,
+        "h": 932
+      },
+      "controlCount": 23,
+      "smallCount": 0,
+      "clippedCount": 0,
+      "outsideCount": 0,
+      "overlapCount": 0,
+      "badImageCount": 0,
+      "small": [],
+      "clipped": [],
+      "outside": [],
+      "overlap": [],
+      "badImages": [],
+      "topControls": [
+        {
+          "label": "المكتبة",
+          "visible": true
+        },
+        {
+          "label": "الصوت مغلق",
+          "visible": true
+        }
+      ],
+      "section": "library",
+      "id": "pz_pheart"
+    },
+    {
+      "viewport": {
+        "w": 430,
+        "h": 932
+      },
+      "controlCount": 20,
+      "smallCount": 0,
+      "clippedCount": 0,
+      "outsideCount": 0,
+      "overlapCount": 0,
+      "badImageCount": 0,
+      "small": [],
+      "clipped": [],
+      "outside": [],
+      "overlap": [],
+      "badImages": [],
+      "topControls": [
+        {
+          "label": "المكتبة",
+          "visible": true
+        },
+        {
+          "label": "الصوت مغلق",
+          "visible": true
+        }
+      ],
+      "section": "library",
+      "id": "pz_aarch"
+    },
+    {
+      "viewport": {
+        "w": 430,
+        "h": 932
+      },
+      "controlCount": 27,
+      "smallCount": 0,
+      "clippedCount": 0,
+      "outsideCount": 0,
+      "overlapCount": 0,
+      "badImageCount": 0,
+      "small": [],
+      "clipped": [],
+      "outside": [],
+      "overlap": [],
+      "badImages": [],
+      "topControls": [
+        {
+          "label": "المكتبة",
+          "visible": true
+        },
+        {
+          "label": "الصوت مغلق",
+          "visible": true
+        }
+      ],
+      "section": "library",
+      "id": "pz_aport"
+    },
+    {
+      "viewport": {
+        "w": 430,
+        "h": 932
+      },
+      "controlCount": 26,
+      "smallCount": 0,
+      "clippedCount": 0,
+      "outsideCount": 0,
+      "overlapCount": 0,
+      "badImageCount": 0,
+      "small": [],
+      "clipped": [],
+      "outside": [],
+      "overlap": [],
+      "badImages": [],
+      "topControls": [
+        {
+          "label": "المكتبة",
+          "visible": true
+        },
+        {
+          "label": "الصوت مغلق",
+          "visible": true
+        }
+      ],
+      "section": "library",
+      "id": "pz_alight"
+    },
+    {
+      "viewport": {
+        "w": 430,
+        "h": 932
+      },
+      "controlCount": 20,
+      "smallCount": 0,
+      "clippedCount": 0,
+      "outsideCount": 0,
+      "overlapCount": 0,
+      "badImageCount": 0,
+      "small": [],
+      "clipped": [],
+      "outside": [],
+      "overlap": [],
+      "badImages": [],
+      "topControls": [
+        {
+          "label": "المكتبة",
+          "visible": true
+        },
+        {
+          "label": "الصوت مغلق",
+          "visible": true
+        }
+      ],
+      "section": "library",
+      "id": "pz_acur"
+    },
+    {
+      "viewport": {
+        "w": 430,
+        "h": 932
+      },
+      "controlCount": 28,
+      "smallCount": 0,
+      "clippedCount": 0,
+      "outsideCount": 0,
+      "overlapCount": 0,
+      "badImageCount": 0,
+      "small": [],
+      "clipped": [],
+      "outside": [],
+      "overlap": [],
+      "badImages": [],
+      "topControls": [
+        {
+          "label": "المكتبة",
+          "visible": true
+        },
+        {
+          "label": "الصوت مغلق",
+          "visible": true
+        }
+      ],
+      "section": "library",
+      "id": "pz_ashell"
+    },
+    {
+      "viewport": {
+        "w": 430,
+        "h": 932
+      },
+      "controlCount": 13,
+      "smallCount": 0,
+      "clippedCount": 0,
+      "outsideCount": 0,
+      "overlapCount": 0,
+      "badImageCount": 0,
+      "small": [],
+      "clipped": [],
+      "outside": [],
+      "overlap": [],
+      "badImages": [],
+      "topControls": [
+        {
+          "label": "المكتبة",
+          "visible": true
+        },
+        {
+          "label": "الصوت مغلق",
+          "visible": true
+        }
+      ],
+      "section": "library",
+      "id": "pz_aroot"
+    },
+    {
+      "viewport": {
+        "w": 430,
+        "h": 932
+      },
+      "controlCount": 14,
+      "smallCount": 0,
+      "clippedCount": 0,
+      "outsideCount": 0,
+      "overlapCount": 0,
+      "badImageCount": 0,
+      "small": [],
+      "clipped": [],
+      "outside": [],
+      "overlap": [],
+      "badImages": [],
+      "topControls": [
+        {
+          "label": "المكتبة",
+          "visible": true
+        },
+        {
+          "label": "الصوت مغلق",
+          "visible": true
+        }
+      ],
+      "section": "library",
+      "id": "pz_aring"
+    },
+    {
+      "viewport": {
+        "w": 430,
+        "h": 932
+      },
+      "controlCount": 62,
+      "smallCount": 0,
+      "clippedCount": 0,
+      "outsideCount": 0,
+      "overlapCount": 0,
+      "badImageCount": 0,
+      "small": [],
+      "clipped": [],
+      "outside": [],
+      "overlap": [],
+      "badImages": [],
+      "topControls": [
+        {
+          "label": "المكتبة",
+          "visible": true
+        },
+        {
+          "label": "الصوت مغلق",
+          "visible": true
+        }
+      ],
+      "section": "library",
+      "id": "pz_ashade"
+    },
+    {
+      "viewport": {
+        "w": 430,
+        "h": 932
+      },
+      "controlCount": 22,
+      "smallCount": 0,
+      "clippedCount": 0,
+      "outsideCount": 0,
+      "overlapCount": 0,
+      "badImageCount": 0,
+      "small": [],
+      "clipped": [],
+      "outside": [],
+      "overlap": [],
+      "badImages": [],
+      "topControls": [
+        {
+          "label": "المكتبة",
+          "visible": true
+        },
+        {
+          "label": "الصوت مغلق",
+          "visible": true
+        }
+      ],
+      "section": "library",
+      "id": "pz_aswarm"
+    },
+    {
+      "viewport": {
+        "w": 430,
+        "h": 932
+      },
+      "controlCount": 77,
+      "smallCount": 0,
+      "clippedCount": 0,
+      "outsideCount": 0,
+      "overlapCount": 0,
+      "badImageCount": 0,
+      "small": [],
+      "clipped": [],
+      "outside": [],
+      "overlap": [],
+      "badImages": [],
+      "topControls": [
+        {
+          "label": "المكتبة",
+          "visible": true
+        },
+        {
+          "label": "الصوت مغلق",
+          "visible": true
+        }
+      ],
+      "section": "library",
+      "id": "pz_aecho"
+    },
+    {
+      "viewport": {
+        "w": 430,
+        "h": 932
+      },
+      "controlCount": 33,
+      "smallCount": 0,
+      "clippedCount": 0,
+      "outsideCount": 0,
+      "overlapCount": 0,
+      "badImageCount": 0,
+      "small": [],
+      "clipped": [],
+      "outside": [],
+      "overlap": [],
+      "badImages": [],
+      "topControls": [
+        {
+          "label": "المكتبة",
+          "visible": true
+        },
+        {
+          "label": "الصوت مغلق",
+          "visible": true
+        }
+      ],
+      "section": "library",
+      "id": "pz_avsong"
+    },
+    {
+      "viewport": {
+        "w": 430,
+        "h": 932
+      },
+      "controlCount": 52,
+      "smallCount": 0,
+      "clippedCount": 0,
+      "outsideCount": 0,
+      "overlapCount": 0,
+      "badImageCount": 0,
+      "small": [],
+      "clipped": [],
+      "outside": [],
+      "overlap": [],
+      "badImages": [],
+      "topControls": [
+        {
+          "label": "المكتبة",
+          "visible": true
+        },
+        {
+          "label": "الصوت مغلق",
+          "visible": true
+        }
+      ],
+      "section": "library",
+      "id": "pz_agiant"
+    },
+    {
+      "viewport": {
+        "w": 430,
+        "h": 932
+      },
+      "controlCount": 78,
+      "smallCount": 0,
+      "clippedCount": 0,
+      "outsideCount": 0,
+      "overlapCount": 0,
+      "badImageCount": 0,
+      "small": [],
+      "clipped": [],
+      "outside": [],
+      "overlap": [],
+      "badImages": [],
+      "topControls": [
+        {
+          "label": "المكتبة",
+          "visible": true
+        },
+        {
+          "label": "الصوت مغلق",
+          "visible": true
+        }
+      ],
+      "section": "library",
+      "id": "pz_aherd"
+    },
+    {
+      "viewport": {
+        "w": 430,
+        "h": 932
+      },
+      "controlCount": 21,
+      "smallCount": 0,
+      "clippedCount": 0,
+      "outsideCount": 0,
+      "overlapCount": 0,
+      "badImageCount": 0,
+      "small": [],
+      "clipped": [],
+      "outside": [],
+      "overlap": [],
+      "badImages": [],
+      "topControls": [
+        {
+          "label": "المكتبة",
+          "visible": true
+        },
+        {
+          "label": "الصوت مغلق",
+          "visible": true
+        }
+      ],
+      "section": "library",
+      "id": "pz_abridge"
+    },
+    {
+      "viewport": {
+        "w": 430,
+        "h": 932
+      },
+      "controlCount": 11,
+      "smallCount": 0,
+      "clippedCount": 0,
+      "outsideCount": 0,
+      "overlapCount": 0,
+      "badImageCount": 0,
+      "small": [],
+      "clipped": [],
+      "outside": [],
+      "overlap": [],
+      "badImages": [],
+      "topControls": [
+        {
+          "label": "المكتبة",
+          "visible": true
+        },
+        {
+          "label": "الصوت مغلق",
+          "visible": true
+        }
+      ],
+      "section": "library",
+      "id": "pz_asilent"
+    },
+    {
+      "viewport": {
+        "w": 430,
+        "h": 932
+      },
+      "controlCount": 20,
+      "smallCount": 0,
+      "clippedCount": 0,
+      "outsideCount": 0,
+      "overlapCount": 0,
+      "badImageCount": 0,
+      "small": [],
+      "clipped": [],
+      "outside": [],
+      "overlap": [],
+      "badImages": [],
+      "topControls": [
+        {
+          "label": "المكتبة",
+          "visible": true
+        },
+        {
+          "label": "الصوت مغلق",
+          "visible": true
+        }
+      ],
+      "section": "library",
+      "id": "pz_alayer"
+    },
+    {
+      "viewport": {
+        "w": 430,
+        "h": 932
+      },
+      "controlCount": 18,
+      "smallCount": 0,
+      "clippedCount": 0,
+      "outsideCount": 0,
+      "overlapCount": 0,
+      "badImageCount": 0,
+      "small": [],
+      "clipped": [],
+      "outside": [],
+      "overlap": [],
+      "badImages": [],
+      "topControls": [
+        {
+          "label": "المكتبة",
+          "visible": true
+        },
+        {
+          "label": "الصوت مغلق",
+          "visible": true
+        }
+      ],
+      "section": "library",
+      "id": "pz_acity"
+    },
+    {
+      "viewport": {
+        "w": 430,
+        "h": 932
+      },
+      "controlCount": 25,
+      "smallCount": 0,
+      "clippedCount": 0,
+      "outsideCount": 0,
+      "overlapCount": 0,
+      "badImageCount": 0,
+      "small": [],
+      "clipped": [],
+      "outside": [],
+      "overlap": [],
+      "badImages": [],
+      "topControls": [
+        {
+          "label": "المكتبة",
+          "visible": true
+        },
+        {
+          "label": "الصوت مغلق",
+          "visible": true
+        }
+      ],
+      "section": "library",
+      "id": "pz_asong"
+    },
+    {
+      "viewport": {
+        "w": 430,
+        "h": 932
+      },
+      "controlCount": 18,
+      "smallCount": 0,
+      "clippedCount": 0,
+      "outsideCount": 0,
+      "overlapCount": 0,
+      "badImageCount": 0,
+      "small": [],
+      "clipped": [],
+      "outside": [],
+      "overlap": [],
+      "badImages": [],
+      "topControls": [
+        {
+          "label": "المكتبة",
+          "visible": true
+        },
+        {
+          "label": "الصوت مغلق",
+          "visible": true
+        }
+      ],
+      "section": "library",
+      "id": "pz_aflow"
+    },
+    {
+      "viewport": {
+        "w": 430,
+        "h": 932
+      },
+      "controlCount": 35,
+      "smallCount": 0,
+      "clippedCount": 0,
+      "outsideCount": 0,
+      "overlapCount": 0,
+      "badImageCount": 0,
+      "small": [],
+      "clipped": [],
+      "outside": [],
+      "overlap": [],
+      "badImages": [],
+      "topControls": [
+        {
+          "label": "المكتبة",
+          "visible": true
+        },
+        {
+          "label": "الصوت مغلق",
+          "visible": true
+        }
+      ],
+      "section": "library",
+      "id": "pz_arelic"
+    },
+    {
+      "viewport": {
+        "w": 430,
+        "h": 932
+      },
+      "controlCount": 19,
+      "smallCount": 0,
+      "clippedCount": 0,
+      "outsideCount": 0,
+      "overlapCount": 0,
+      "badImageCount": 0,
+      "small": [],
+      "clipped": [],
+      "outside": [],
+      "overlap": [],
+      "badImages": [],
+      "topControls": [
+        {
+          "label": "المكتبة",
+          "visible": true
+        },
+        {
+          "label": "الصوت مغلق",
+          "visible": true
+        }
+      ],
+      "section": "library",
+      "id": "pz_aheart"
+    },
+    {
+      "viewport": {
+        "w": 430,
+        "h": 932
+      },
+      "controlCount": 34,
+      "smallCount": 0,
+      "clippedCount": 0,
+      "outsideCount": 0,
+      "overlapCount": 0,
+      "badImageCount": 0,
+      "small": [],
+      "clipped": [],
+      "outside": [],
+      "overlap": [],
+      "badImages": [],
+      "topControls": [],
+      "section": "seas",
+      "id": "sea7_0"
+    },
+    {
+      "viewport": {
+        "w": 430,
+        "h": 932
+      },
+      "controlCount": 42,
+      "smallCount": 0,
+      "clippedCount": 0,
+      "outsideCount": 0,
+      "overlapCount": 0,
+      "badImageCount": 0,
+      "small": [],
+      "clipped": [],
+      "outside": [],
+      "overlap": [],
+      "badImages": [],
+      "topControls": [],
+      "section": "seas",
+      "id": "sea7_1"
+    },
+    {
+      "viewport": {
+        "w": 430,
+        "h": 932
+      },
+      "controlCount": 40,
+      "smallCount": 0,
+      "clippedCount": 0,
+      "outsideCount": 0,
+      "overlapCount": 0,
+      "badImageCount": 0,
+      "small": [],
+      "clipped": [],
+      "outside": [],
+      "overlap": [],
+      "badImages": [],
+      "topControls": [],
+      "section": "seas",
+      "id": "sea7_2"
+    },
+    {
+      "viewport": {
+        "w": 430,
+        "h": 932
+      },
+      "controlCount": 38,
+      "smallCount": 0,
+      "clippedCount": 0,
+      "outsideCount": 0,
+      "overlapCount": 0,
+      "badImageCount": 0,
+      "small": [],
+      "clipped": [],
+      "outside": [],
+      "overlap": [],
+      "badImages": [],
+      "topControls": [],
+      "section": "seas",
+      "id": "sea7_3"
+    },
+    {
+      "viewport": {
+        "w": 430,
+        "h": 932
+      },
+      "controlCount": 48,
+      "smallCount": 0,
+      "clippedCount": 0,
+      "outsideCount": 0,
+      "overlapCount": 0,
+      "badImageCount": 0,
+      "small": [],
+      "clipped": [],
+      "outside": [],
+      "overlap": [],
+      "badImages": [],
+      "topControls": [],
+      "section": "seas",
+      "id": "sea7_4"
+    },
+    {
+      "viewport": {
+        "w": 430,
+        "h": 932
+      },
+      "controlCount": 79,
+      "smallCount": 0,
+      "clippedCount": 0,
+      "outsideCount": 0,
+      "overlapCount": 0,
+      "badImageCount": 0,
+      "small": [],
+      "clipped": [],
+      "outside": [],
+      "overlap": [],
+      "badImages": [],
+      "topControls": [],
+      "section": "seas",
+      "id": "sea7_5"
+    },
+    {
+      "viewport": {
+        "w": 430,
+        "h": 932
+      },
+      "controlCount": 30,
+      "smallCount": 0,
+      "clippedCount": 0,
+      "outsideCount": 0,
+      "overlapCount": 0,
+      "badImageCount": 0,
+      "small": [],
+      "clipped": [],
+      "outside": [],
+      "overlap": [],
+      "badImages": [],
+      "topControls": [],
+      "section": "seas",
+      "id": "sea7_6"
+    },
+    {
+      "viewport": {
+        "w": 430,
+        "h": 932
+      },
+      "controlCount": 39,
+      "smallCount": 0,
+      "clippedCount": 0,
+      "outsideCount": 0,
+      "overlapCount": 0,
+      "badImageCount": 0,
+      "small": [],
+      "clipped": [],
+      "outside": [],
+      "overlap": [],
+      "badImages": [],
+      "topControls": [],
+      "section": "seas",
+      "id": "sea7_7"
+    },
+    {
+      "viewport": {
+        "w": 430,
+        "h": 932
+      },
+      "controlCount": 33,
+      "smallCount": 0,
+      "clippedCount": 0,
+      "outsideCount": 0,
+      "overlapCount": 0,
+      "badImageCount": 0,
+      "small": [],
+      "clipped": [],
+      "outside": [],
+      "overlap": [],
+      "badImages": [],
+      "topControls": [],
+      "section": "seas",
+      "id": "sea7_8"
+    },
+    {
+      "viewport": {
+        "w": 430,
+        "h": 932
+      },
+      "controlCount": 51,
+      "smallCount": 0,
+      "clippedCount": 0,
+      "outsideCount": 0,
+      "overlapCount": 0,
+      "badImageCount": 0,
+      "small": [],
+      "clipped": [],
+      "outside": [],
+      "overlap": [],
+      "badImages": [],
+      "topControls": [],
+      "section": "seas",
+      "id": "sea7_9"
+    },
+    {
+      "viewport": {
+        "w": 430,
+        "h": 932
+      },
+      "controlCount": 34,
+      "smallCount": 0,
+      "clippedCount": 0,
+      "outsideCount": 0,
+      "overlapCount": 0,
+      "badImageCount": 0,
+      "small": [],
+      "clipped": [],
+      "outside": [],
+      "overlap": [],
+      "badImages": [],
+      "topControls": [],
+      "section": "seas",
+      "id": "sea7_10"
+    },
+    {
+      "viewport": {
+        "w": 430,
+        "h": 932
+      },
+      "controlCount": 34,
+      "smallCount": 0,
+      "clippedCount": 0,
+      "outsideCount": 0,
+      "overlapCount": 0,
+      "badImageCount": 0,
+      "small": [],
+      "clipped": [],
+      "outside": [],
+      "overlap": [],
+      "badImages": [],
+      "topControls": [],
+      "section": "seas",
+      "id": "sea7_11"
+    },
+    {
+      "viewport": {
+        "w": 430,
+        "h": 932
+      },
+      "controlCount": 62,
+      "smallCount": 0,
+      "clippedCount": 0,
+      "outsideCount": 0,
+      "overlapCount": 0,
+      "badImageCount": 0,
+      "small": [],
+      "clipped": [],
+      "outside": [],
+      "overlap": [],
+      "badImages": [],
+      "topControls": [],
+      "section": "seas",
+      "id": "sea7_12"
+    },
+    {
+      "viewport": {
+        "w": 430,
+        "h": 932
+      },
+      "controlCount": 31,
+      "smallCount": 0,
+      "clippedCount": 0,
+      "outsideCount": 0,
+      "overlapCount": 0,
+      "badImageCount": 0,
+      "small": [],
+      "clipped": [],
+      "outside": [],
+      "overlap": [],
+      "badImages": [],
+      "topControls": [],
+      "section": "seas",
+      "id": "sea7_13"
+    },
+    {
+      "viewport": {
+        "w": 430,
+        "h": 932
+      },
+      "controlCount": 75,
+      "smallCount": 0,
+      "clippedCount": 0,
+      "outsideCount": 0,
+      "overlapCount": 0,
+      "badImageCount": 0,
+      "small": [],
+      "clipped": [],
+      "outside": [],
+      "overlap": [],
+      "badImages": [],
+      "topControls": [],
+      "section": "seas",
+      "id": "sea7_14"
+    },
+    {
+      "viewport": {
+        "w": 430,
+        "h": 932
+      },
+      "controlCount": 65,
+      "smallCount": 0,
+      "clippedCount": 0,
+      "outsideCount": 0,
+      "overlapCount": 0,
+      "badImageCount": 0,
+      "small": [],
+      "clipped": [],
+      "outside": [],
+      "overlap": [],
+      "badImages": [],
+      "topControls": [],
+      "section": "seas",
+      "id": "sea7_15"
+    },
+    {
+      "viewport": {
+        "w": 430,
+        "h": 932
+      },
+      "controlCount": 62,
+      "smallCount": 0,
+      "clippedCount": 0,
+      "outsideCount": 0,
+      "overlapCount": 0,
+      "badImageCount": 0,
+      "small": [],
+      "clipped": [],
+      "outside": [],
+      "overlap": [],
+      "badImages": [],
+      "topControls": [],
+      "section": "seas",
+      "id": "sea7_16"
+    },
+    {
+      "viewport": {
+        "w": 430,
+        "h": 932
+      },
+      "controlCount": 38,
+      "smallCount": 0,
+      "clippedCount": 0,
+      "outsideCount": 0,
+      "overlapCount": 0,
+      "badImageCount": 0,
+      "small": [],
+      "clipped": [],
+      "outside": [],
+      "overlap": [],
+      "badImages": [],
+      "topControls": [],
+      "section": "seas",
+      "id": "sea7_17"
+    },
+    {
+      "viewport": {
+        "w": 430,
+        "h": 932
+      },
+      "controlCount": 30,
+      "smallCount": 0,
+      "clippedCount": 0,
+      "outsideCount": 0,
+      "overlapCount": 0,
+      "badImageCount": 0,
+      "small": [],
+      "clipped": [],
+      "outside": [],
+      "overlap": [],
+      "badImages": [],
+      "topControls": [],
+      "section": "seas",
+      "id": "sea7_18"
+    },
+    {
+      "viewport": {
+        "w": 430,
+        "h": 932
+      },
+      "controlCount": 33,
+      "smallCount": 0,
+      "clippedCount": 0,
+      "outsideCount": 0,
+      "overlapCount": 0,
+      "badImageCount": 0,
+      "small": [],
+      "clipped": [],
+      "outside": [],
+      "overlap": [],
+      "badImages": [],
+      "topControls": [],
+      "section": "seas",
+      "id": "sea7_19"
+    },
+    {
+      "viewport": {
+        "w": 430,
+        "h": 932
+      },
+      "controlCount": 33,
+      "smallCount": 0,
+      "clippedCount": 0,
+      "outsideCount": 0,
+      "overlapCount": 0,
+      "badImageCount": 0,
+      "small": [],
+      "clipped": [],
+      "outside": [],
+      "overlap": [],
+      "badImages": [],
+      "topControls": [],
+      "section": "seas",
+      "id": "sea7_20"
+    },
+    {
+      "viewport": {
+        "w": 430,
+        "h": 932
+      },
+      "controlCount": 5,
+      "smallCount": 0,
+      "clippedCount": 0,
+      "outsideCount": 0,
+      "overlapCount": 0,
+      "badImageCount": 0,
+      "small": [],
+      "clipped": [],
+      "outside": [],
+      "overlap": [],
+      "badImages": [],
+      "topControls": [],
+      "section": "brain",
+      "id": "NG03"
+    },
+    {
+      "viewport": {
+        "w": 430,
+        "h": 932
+      },
+      "controlCount": 5,
+      "smallCount": 0,
+      "clippedCount": 0,
+      "outsideCount": 0,
+      "overlapCount": 0,
+      "badImageCount": 0,
+      "small": [],
+      "clipped": [],
+      "outside": [],
+      "overlap": [],
+      "badImages": [],
+      "topControls": [],
+      "section": "brain",
+      "id": "NG04"
+    },
+    {
+      "viewport": {
+        "w": 430,
+        "h": 932
+      },
+      "controlCount": 5,
+      "smallCount": 0,
+      "clippedCount": 0,
+      "outsideCount": 0,
+      "overlapCount": 0,
+      "badImageCount": 0,
+      "small": [],
+      "clipped": [],
+      "outside": [],
+      "overlap": [],
+      "badImages": [],
+      "topControls": [],
+      "section": "brain",
+      "id": "NG07"
+    },
+    {
+      "viewport": {
+        "w": 430,
+        "h": 932
+      },
+      "controlCount": 5,
+      "smallCount": 0,
+      "clippedCount": 0,
+      "outsideCount": 0,
+      "overlapCount": 0,
+      "badImageCount": 0,
+      "small": [],
+      "clipped": [],
+      "outside": [],
+      "overlap": [],
+      "badImages": [],
+      "topControls": [],
+      "section": "brain",
+      "id": "NG08"
+    },
+    {
+      "viewport": {
+        "w": 430,
+        "h": 932
+      },
+      "controlCount": 20,
+      "smallCount": 0,
+      "clippedCount": 0,
+      "outsideCount": 0,
+      "overlapCount": 0,
+      "badImageCount": 0,
+      "small": [],
+      "clipped": [],
+      "outside": [],
+      "overlap": [],
+      "badImages": [],
+      "topControls": [],
+      "section": "brain",
+      "id": "NG09"
+    },
+    {
+      "viewport": {
+        "w": 430,
+        "h": 932
+      },
+      "controlCount": 11,
+      "smallCount": 0,
+      "clippedCount": 0,
+      "outsideCount": 0,
+      "overlapCount": 0,
+      "badImageCount": 0,
+      "small": [],
+      "clipped": [],
+      "outside": [],
+      "overlap": [],
+      "badImages": [],
+      "topControls": [],
+      "section": "brain",
+      "id": "NG10"
+    },
+    {
+      "viewport": {
+        "w": 430,
+        "h": 932
+      },
+      "controlCount": 8,
+      "smallCount": 0,
+      "clippedCount": 0,
+      "outsideCount": 0,
+      "overlapCount": 0,
+      "badImageCount": 0,
+      "small": [],
+      "clipped": [],
+      "outside": [],
+      "overlap": [],
+      "badImages": [],
+      "topControls": [],
+      "section": "brain",
+      "id": "NG22"
+    },
+    {
+      "viewport": {
+        "w": 430,
+        "h": 932
+      },
+      "controlCount": 8,
+      "smallCount": 0,
+      "clippedCount": 0,
+      "outsideCount": 0,
+      "overlapCount": 0,
+      "badImageCount": 0,
+      "small": [],
+      "clipped": [],
+      "outside": [],
+      "overlap": [],
+      "badImages": [],
+      "topControls": [],
+      "section": "brain",
+      "id": "NG23"
+    },
+    {
+      "viewport": {
+        "w": 430,
+        "h": 932
+      },
+      "controlCount": 5,
+      "smallCount": 0,
+      "clippedCount": 0,
+      "outsideCount": 0,
+      "overlapCount": 0,
+      "badImageCount": 0,
+      "small": [],
+      "clipped": [],
+      "outside": [],
+      "overlap": [],
+      "badImages": [],
+      "topControls": [],
+      "section": "brain",
+      "id": "NG21"
+    },
+    {
+      "viewport": {
+        "w": 430,
+        "h": 932
+      },
+      "controlCount": 21,
+      "smallCount": 0,
+      "clippedCount": 0,
+      "outsideCount": 0,
+      "overlapCount": 0,
+      "badImageCount": 0,
+      "small": [],
+      "clipped": [],
+      "outside": [],
+      "overlap": [],
+      "badImages": [],
+      "topControls": [],
+      "section": "brain",
+      "id": "NG16"
+    },
+    {
+      "viewport": {
+        "w": 430,
+        "h": 932
+      },
+      "controlCount": 6,
+      "smallCount": 0,
+      "clippedCount": 0,
+      "outsideCount": 0,
+      "overlapCount": 0,
+      "badImageCount": 0,
+      "small": [],
+      "clipped": [],
+      "outside": [],
+      "overlap": [],
+      "badImages": [],
+      "topControls": [],
+      "section": "brain",
+      "id": "NG15"
+    },
+    {
+      "viewport": {
+        "w": 430,
+        "h": 932
+      },
+      "controlCount": 6,
+      "smallCount": 0,
+      "clippedCount": 0,
+      "outsideCount": 0,
+      "overlapCount": 0,
+      "badImageCount": 0,
+      "small": [],
+      "clipped": [],
+      "outside": [],
+      "overlap": [],
+      "badImages": [],
+      "topControls": [],
+      "section": "brain",
+      "id": "NG17"
+    },
+    {
+      "viewport": {
+        "w": 430,
+        "h": 932
+      },
+      "controlCount": 5,
+      "smallCount": 0,
+      "clippedCount": 0,
+      "outsideCount": 0,
+      "overlapCount": 0,
+      "badImageCount": 0,
+      "small": [],
+      "clipped": [],
+      "outside": [],
+      "overlap": [],
+      "badImages": [],
+      "topControls": [],
+      "section": "brain",
+      "id": "NG06"
+    },
+    {
+      "viewport": {
+        "w": 430,
+        "h": 932
+      },
+      "controlCount": 6,
+      "smallCount": 0,
+      "clippedCount": 0,
+      "outsideCount": 0,
+      "overlapCount": 0,
+      "badImageCount": 0,
+      "small": [],
+      "clipped": [],
+      "outside": [],
+      "overlap": [],
+      "badImages": [],
+      "topControls": [],
+      "section": "brain",
+      "id": "NG13"
+    },
+    {
+      "viewport": {
+        "w": 430,
+        "h": 932
+      },
+      "controlCount": 6,
+      "smallCount": 0,
+      "clippedCount": 0,
+      "outsideCount": 0,
+      "overlapCount": 0,
+      "badImageCount": 0,
+      "small": [],
+      "clipped": [],
+      "outside": [],
+      "overlap": [],
+      "badImages": [],
+      "topControls": [],
+      "section": "brain",
+      "id": "NG24"
+    },
+    {
+      "viewport": {
+        "w": 430,
+        "h": 932
+      },
+      "controlCount": 9,
+      "smallCount": 0,
+      "clippedCount": 0,
+      "outsideCount": 0,
+      "overlapCount": 0,
+      "badImageCount": 0,
+      "small": [],
+      "clipped": [],
+      "outside": [],
+      "overlap": [],
+      "badImages": [],
+      "topControls": [],
+      "section": "brain",
+      "id": "NG25"
+    },
+    {
+      "viewport": {
+        "w": 430,
+        "h": 932
+      },
+      "controlCount": 6,
+      "smallCount": 0,
+      "clippedCount": 0,
+      "outsideCount": 0,
+      "overlapCount": 0,
+      "badImageCount": 0,
+      "small": [],
+      "clipped": [],
+      "outside": [],
+      "overlap": [],
+      "badImages": [],
+      "topControls": [],
+      "section": "brain",
+      "id": "NG12"
+    },
+    {
+      "viewport": {
+        "w": 430,
+        "h": 932
+      },
+      "controlCount": 5,
+      "smallCount": 0,
+      "clippedCount": 0,
+      "outsideCount": 0,
+      "overlapCount": 0,
+      "badImageCount": 0,
+      "small": [],
+      "clipped": [],
+      "outside": [],
+      "overlap": [],
+      "badImages": [],
+      "topControls": [],
+      "section": "brain",
+      "id": "NG02"
+    },
+    {
+      "viewport": {
+        "w": 430,
+        "h": 932
+      },
+      "controlCount": 6,
+      "smallCount": 0,
+      "clippedCount": 0,
+      "outsideCount": 0,
+      "overlapCount": 0,
+      "badImageCount": 0,
+      "small": [],
+      "clipped": [],
+      "outside": [],
+      "overlap": [],
+      "badImages": [],
+      "topControls": [],
+      "section": "brain",
+      "id": "NG20"
+    },
+    {
+      "viewport": {
+        "w": 430,
+        "h": 780
+      },
+      "controlCount": 17,
+      "smallCount": 0,
+      "clippedCount": 0,
+      "outsideCount": 0,
+      "overlapCount": 0,
+      "badImageCount": 0,
+      "small": [],
+      "clipped": [],
+      "outside": [],
+      "overlap": [],
+      "badImages": [],
+      "topControls": [
+        {
+          "label": "المكتبة",
+          "visible": true
+        },
+        {
+          "label": "الصوت مغلق",
+          "visible": true
+        }
+      ],
+      "section": "compact-430x780",
+      "id": "pz_rid"
+    },
+    {
+      "viewport": {
+        "w": 430,
+        "h": 780
+      },
+      "controlCount": 20,
+      "smallCount": 0,
+      "clippedCount": 0,
+      "outsideCount": 0,
+      "overlapCount": 0,
+      "badImageCount": 0,
+      "small": [],
+      "clipped": [],
+      "outside": [],
+      "overlap": [],
+      "badImages": [],
+      "topControls": [
+        {
+          "label": "المكتبة",
+          "visible": true
+        },
+        {
+          "label": "الصوت مغلق",
+          "visible": true
+        }
+      ],
+      "section": "compact-430x780",
+      "id": "pz_rush"
+    },
+    {
+      "viewport": {
+        "w": 430,
+        "h": 780
+      },
+      "controlCount": 14,
+      "smallCount": 0,
+      "clippedCount": 0,
+      "outsideCount": 0,
+      "overlapCount": 0,
+      "badImageCount": 0,
+      "small": [],
+      "clipped": [],
+      "outside": [],
+      "overlap": [],
+      "badImages": [],
+      "topControls": [
+        {
+          "label": "المكتبة",
+          "visible": true
+        },
+        {
+          "label": "الصوت مغلق",
+          "visible": true
+        }
+      ],
+      "section": "compact-430x780",
+      "id": "pz_aring"
+    },
+    {
+      "viewport": {
+        "w": 430,
+        "h": 780
+      },
+      "controlCount": 59,
+      "smallCount": 0,
+      "clippedCount": 0,
+      "outsideCount": 0,
+      "overlapCount": 0,
+      "badImageCount": 0,
+      "small": [],
+      "clipped": [],
+      "outside": [],
+      "overlap": [],
+      "badImages": [],
+      "topControls": [
+        {
+          "label": "المكتبة",
+          "visible": true
+        },
+        {
+          "label": "الصوت مغلق",
+          "visible": true
+        }
+      ],
+      "section": "compact-430x780",
+      "id": "pz_pipe"
+    },
+    {
+      "viewport": {
+        "w": 430,
+        "h": 780
+      },
+      "controlCount": 14,
+      "smallCount": 0,
+      "clippedCount": 0,
+      "outsideCount": 0,
+      "overlapCount": 0,
+      "badImageCount": 0,
+      "small": [],
+      "clipped": [],
+      "outside": [],
+      "overlap": [],
+      "badImages": [],
+      "topControls": [
+        {
+          "label": "المكتبة",
+          "visible": true
+        },
+        {
+          "label": "الصوت مغلق",
+          "visible": true
+        }
+      ],
+      "section": "compact-430x780",
+      "id": "pz_pvalve"
+    },
+    {
+      "viewport": {
+        "w": 430,
+        "h": 780
+      },
+      "controlCount": 21,
+      "smallCount": 0,
+      "clippedCount": 0,
+      "outsideCount": 0,
+      "overlapCount": 0,
+      "badImageCount": 0,
+      "small": [],
+      "clipped": [],
+      "outside": [],
+      "overlap": [],
+      "badImages": [],
+      "topControls": [
+        {
+          "label": "المكتبة",
+          "visible": true
+        },
+        {
+          "label": "الصوت مغلق",
+          "visible": true
+        }
+      ],
+      "section": "compact-430x780",
+      "id": "pz_abridge"
+    },
+    {
+      "viewport": {
+        "w": 390,
+        "h": 844
+      },
+      "controlCount": 17,
+      "smallCount": 0,
+      "clippedCount": 0,
+      "outsideCount": 0,
+      "overlapCount": 0,
+      "badImageCount": 0,
+      "small": [],
+      "clipped": [],
+      "outside": [],
+      "overlap": [],
+      "badImages": [],
+      "topControls": [
+        {
+          "label": "المكتبة",
+          "visible": true
+        },
+        {
+          "label": "الصوت مغلق",
+          "visible": true
+        }
+      ],
+      "section": "compact-390x844",
+      "id": "pz_rid"
+    },
+    {
+      "viewport": {
+        "w": 390,
+        "h": 844
+      },
+      "controlCount": 20,
+      "smallCount": 0,
+      "clippedCount": 0,
+      "outsideCount": 0,
+      "overlapCount": 0,
+      "badImageCount": 0,
+      "small": [],
+      "clipped": [],
+      "outside": [],
+      "overlap": [],
+      "badImages": [],
+      "topControls": [
+        {
+          "label": "المكتبة",
+          "visible": true
+        },
+        {
+          "label": "الصوت مغلق",
+          "visible": true
+        }
+      ],
+      "section": "compact-390x844",
+      "id": "pz_rush"
+    },
+    {
+      "viewport": {
+        "w": 390,
+        "h": 844
+      },
+      "controlCount": 14,
+      "smallCount": 0,
+      "clippedCount": 0,
+      "outsideCount": 0,
+      "overlapCount": 0,
+      "badImageCount": 0,
+      "small": [],
+      "clipped": [],
+      "outside": [],
+      "overlap": [],
+      "badImages": [],
+      "topControls": [
+        {
+          "label": "المكتبة",
+          "visible": true
+        },
+        {
+          "label": "الصوت مغلق",
+          "visible": true
+        }
+      ],
+      "section": "compact-390x844",
+      "id": "pz_aring"
+    },
+    {
+      "viewport": {
+        "w": 390,
+        "h": 844
+      },
+      "controlCount": 59,
+      "smallCount": 0,
+      "clippedCount": 0,
+      "outsideCount": 0,
+      "overlapCount": 0,
+      "badImageCount": 0,
+      "small": [],
+      "clipped": [],
+      "outside": [],
+      "overlap": [],
+      "badImages": [],
+      "topControls": [
+        {
+          "label": "المكتبة",
+          "visible": true
+        },
+        {
+          "label": "الصوت مغلق",
+          "visible": true
+        }
+      ],
+      "section": "compact-390x844",
+      "id": "pz_pipe"
+    },
+    {
+      "viewport": {
+        "w": 390,
+        "h": 844
+      },
+      "controlCount": 14,
+      "smallCount": 0,
+      "clippedCount": 0,
+      "outsideCount": 0,
+      "overlapCount": 0,
+      "badImageCount": 0,
+      "small": [],
+      "clipped": [],
+      "outside": [],
+      "overlap": [],
+      "badImages": [],
+      "topControls": [
+        {
+          "label": "المكتبة",
+          "visible": true
+        },
+        {
+          "label": "الصوت مغلق",
+          "visible": true
+        }
+      ],
+      "section": "compact-390x844",
+      "id": "pz_pvalve"
+    },
+    {
+      "viewport": {
+        "w": 390,
+        "h": 844
+      },
+      "controlCount": 21,
+      "smallCount": 0,
+      "clippedCount": 0,
+      "outsideCount": 0,
+      "overlapCount": 0,
+      "badImageCount": 0,
+      "small": [],
+      "clipped": [],
+      "outside": [],
+      "overlap": [],
+      "badImages": [],
+      "topControls": [
+        {
+          "label": "المكتبة",
+          "visible": true
+        },
+        {
+          "label": "الصوت مغلق",
+          "visible": true
+        }
+      ],
+      "section": "compact-390x844",
+      "id": "pz_abridge"
+    },
+    {
+      "viewport": {
+        "w": 375,
+        "h": 667
+      },
+      "controlCount": 17,
+      "smallCount": 0,
+      "clippedCount": 0,
+      "outsideCount": 0,
+      "overlapCount": 0,
+      "badImageCount": 0,
+      "small": [],
+      "clipped": [],
+      "outside": [],
+      "overlap": [],
+      "badImages": [],
+      "topControls": [
+        {
+          "label": "المكتبة",
+          "visible": true
+        },
+        {
+          "label": "الصوت مغلق",
+          "visible": true
+        }
+      ],
+      "section": "compact-375x667",
+      "id": "pz_rid"
+    },
+    {
+      "viewport": {
+        "w": 375,
+        "h": 667
+      },
+      "controlCount": 20,
+      "smallCount": 0,
+      "clippedCount": 0,
+      "outsideCount": 0,
+      "overlapCount": 0,
+      "badImageCount": 0,
+      "small": [],
+      "clipped": [],
+      "outside": [],
+      "overlap": [],
+      "badImages": [],
+      "topControls": [
+        {
+          "label": "المكتبة",
+          "visible": true
+        },
+        {
+          "label": "الصوت مغلق",
+          "visible": true
+        }
+      ],
+      "section": "compact-375x667",
+      "id": "pz_rush"
+    },
+    {
+      "viewport": {
+        "w": 375,
+        "h": 667
+      },
+      "controlCount": 14,
+      "smallCount": 0,
+      "clippedCount": 0,
+      "outsideCount": 0,
+      "overlapCount": 0,
+      "badImageCount": 0,
+      "small": [],
+      "clipped": [],
+      "outside": [],
+      "overlap": [],
+      "badImages": [],
+      "topControls": [
+        {
+          "label": "المكتبة",
+          "visible": true
+        },
+        {
+          "label": "الصوت مغلق",
+          "visible": true
+        }
+      ],
+      "section": "compact-375x667",
+      "id": "pz_aring"
+    },
+    {
+      "viewport": {
+        "w": 375,
+        "h": 667
+      },
+      "controlCount": 59,
+      "smallCount": 0,
+      "clippedCount": 0,
+      "outsideCount": 0,
+      "overlapCount": 0,
+      "badImageCount": 0,
+      "small": [],
+      "clipped": [],
+      "outside": [],
+      "overlap": [],
+      "badImages": [],
+      "topControls": [
+        {
+          "label": "المكتبة",
+          "visible": true
+        },
+        {
+          "label": "الصوت مغلق",
+          "visible": true
+        }
+      ],
+      "section": "compact-375x667",
+      "id": "pz_pipe"
+    },
+    {
+      "viewport": {
+        "w": 375,
+        "h": 667
+      },
+      "controlCount": 14,
+      "smallCount": 0,
+      "clippedCount": 0,
+      "outsideCount": 0,
+      "overlapCount": 0,
+      "badImageCount": 0,
+      "small": [],
+      "clipped": [],
+      "outside": [],
+      "overlap": [],
+      "badImages": [],
+      "topControls": [
+        {
+          "label": "المكتبة",
+          "visible": true
+        },
+        {
+          "label": "الصوت مغلق",
+          "visible": true
+        }
+      ],
+      "section": "compact-375x667",
+      "id": "pz_pvalve"
+    },
+    {
+      "viewport": {
+        "w": 375,
+        "h": 667
+      },
+      "controlCount": 21,
+      "smallCount": 0,
+      "clippedCount": 0,
+      "outsideCount": 0,
+      "overlapCount": 0,
+      "badImageCount": 0,
+      "small": [],
+      "clipped": [],
+      "outside": [],
+      "overlap": [],
+      "badImages": [],
+      "topControls": [
+        {
+          "label": "المكتبة",
+          "visible": true
+        },
+        {
+          "label": "الصوت مغلق",
+          "visible": true
+        }
+      ],
+      "section": "compact-375x667",
+      "id": "pz_abridge"
+    }
+  ]
+}

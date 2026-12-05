@@ -1,7 +1,7 @@
 name: Combined preview QA
 on:
   push:
-    branches: [mindlab6-combined-preview-r01, qa/r03-owner-polish-20261205]
+    branches: [mindlab6-combined-preview-r01, qa/r03-owner-polish-20261205, 'titan2/**']
   workflow_dispatch:
 permissions:
   contents: read
