@@ -5,7 +5,7 @@ browser actually requested (the only accepted proof that an asset is bound).
 usage: ng_final.py <engine> <base-url> <out-dir> [width height]"""
 import sys, json, re
 from pathlib import Path
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import sync_playwright, expect
 engine, base, out = sys.argv[1], sys.argv[2].rstrip('/'), Path(sys.argv[3])
 W, H = (int(sys.argv[4]), int(sys.argv[5])) if len(sys.argv) > 5 else (390, 844)
 out.mkdir(parents=True, exist_ok=True)
@@ -43,11 +43,24 @@ with sync_playwright() as p:
             done = pg.evaluate("document.querySelector('#round').dataset.phase") == 'done'
             pg.wait_for_timeout(300); pg.screenshot(path=str(out / f'{g}-3-result.png'))
             result = pg.locator('#round').inner_text()[:300] if done else None
-            report[g] = {'lab': lab, 'resultReached': done, 'steps': len(steps), 'phases': sorted(set(phases)),
+            retry_passed, retry_error = False, None
+            if done:
+                try:
+                    # Use a real Playwright pointer click, scoped to the result screen.
+                    # The setup button has the same accessible name; never click it here.
+                    pg.locator('#round').get_by_role('button', name='جولة جديدة', exact=True).click(timeout=5000)
+                    expect(pg.locator('#round')).not_to_have_attribute('data-phase', 'done', timeout=5000)
+                    expect(pg.locator('#round')).not_to_have_attribute('data-phase', 'cancelled', timeout=5000)
+                    expect(pg.locator('#round')).to_have_attribute('data-game', g, timeout=5000)
+                    retry_passed = bool(pg.locator('#round').get_attribute('data-phase'))
+                except Exception as exc:
+                    retry_error = str(exc)[:600]
+            report[g] = {'lab': lab, 'resultReached': done, 'retryPassed': retry_passed,
+                         'retryError': retry_error, 'steps': len(steps), 'phases': sorted(set(phases)),
                          'artRequested': sorted(art), 'errors': errors, 'failedRequests': failed, 'resultText': result}
             ctx.close()
     br.close()
 (out / f'NG_FINAL_{engine}_{W}x{H}.json').write_text(json.dumps(report, ensure_ascii=False, indent=1))
-bad = {g: r for g, r in report.items() if r['errors'] or r['failedRequests'] or not r['resultReached']}
-print(f'{engine} {W}x{H}: results reached {sum(r["resultReached"] for r in report.values())}/16; art files requested {sum(len(r["artRequested"]) for r in report.values())}; problems {list(bad)}')
-assert not any(r['errors'] or r['failedRequests'] for r in report.values()), {g: (r['errors'], r['failedRequests']) for g, r in bad.items()}
+bad = {g: r for g, r in report.items() if r['errors'] or r['failedRequests'] or not r['resultReached'] or not r['retryPassed']}
+print(f'{engine} {W}x{H}: results reached {sum(r["resultReached"] for r in report.values())}/16; retries {sum(r["retryPassed"] for r in report.values())}/16; art files requested {sum(len(r["artRequested"]) for r in report.values())}; problems {list(bad)}')
+assert not bad, {g: {k: r[k] for k in ('resultReached', 'retryPassed', 'retryError', 'errors', 'failedRequests')} for g, r in bad.items()}
