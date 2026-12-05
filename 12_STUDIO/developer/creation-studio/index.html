@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>استوديو الإنشاء — تطوير فقط</title>
+<link rel="stylesheet" href="../../../03_APPLICATION/ui/tokens.css"><link rel="stylesheet" href="../../../03_APPLICATION/ui/components.css">
+<style>body{margin:0;padding:14px;background:var(--ml-color-paper);color:var(--ml-color-ink);font:15px/1.6 var(--ml-font-family)}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}section{display:none;background:var(--ml-color-surface);border:1px solid var(--ml-color-line);border-radius:16px;padding:12px}section.on{display:block}
+textarea{inline-size:100%;min-block-size:180px;font:13px/1.5 ui-monospace,monospace;direction:ltr;border-radius:10px;border:1px solid var(--ml-color-line);padding:8px}
+canvas{inline-size:100%;max-inline-size:430px;border:1px solid var(--ml-color-line);border-radius:12px;background:#efe3cf;touch-action:none}
+.out{white-space:pre-wrap;direction:ltr;font:12px ui-monospace,monospace;background:#faf6ee;padding:8px;border-radius:10px;max-block-size:260px;overflow:auto}
+table{inline-size:100%;border-collapse:collapse}td,th{border-bottom:1px solid var(--ml-color-line);padding:6px;text-align:start}.banner{background:#fff3d6;padding:8px 12px;border-radius:10px}</style></head>
+<body>
+<h1>استوديو الإنشاء المرئي</h1>
+<p class="banner">بيئة تطوير محمية: معاينة وتحقق وتصدير بيانات فقط. لا نشر ولا كتابة في المستودع من داخل الاستوديو، ولا يُضمَّن في الإصدار العام.</p>
+<nav id="tabs"></nav>
+<section data-tab="validation"><h2>مركز التحقق</h2><button type="button" class="ml-button" id="validateAll">تشغيل كل الفحوص</button><div class="out" id="validationOut"></div></section>
+<section data-tab="engine"><h2>استوديو المحركات</h2><p>القوالب المتاحة وأمر المصنع. إنشاء الملفات يتم بأمر المصنع خارج المتصفح.</p><div class="out" id="engineOut"></div></section>
+<section data-tab="level"><h2>استوديو المراحل</h2><textarea id="levelJson" aria-label="بيانات المرحلة"></textarea><button type="button" class="ml-button" id="solveLevel">تحقق وحل</button><div class="out" id="levelOut"></div></section>
+<section data-tab="asset"><h2>استوديو الأصول</h2><label class="ml-choice">اختر صورة للفحص <input type="file" id="assetFile" accept="image/*"></label><div class="out" id="assetOut"></div></section>
+<section data-tab="story"><h2>استوديو القصص وباني الرحلات</h2><textarea id="journeyJson" aria-label="بيانات الرحلة"></textarea><button type="button" class="ml-button" id="checkJourney">تحقق</button><div class="out" id="journeyOut"></div></section>
+<section data-tab="characters"><h2>سجل الشخصيات</h2><table id="chars"><thead><tr><th>المعرف</th><th>الاسم</th><th>الهوية</th><th>مرجع الصورة</th></tr></thead><tbody></tbody></table></section>
+<section data-tab="map"><h2>محرر الخريطة</h2><canvas id="map" width="430" height="600" aria-label="خريطة: المس لوضع محطة"></canvas><div class="out" id="mapOut"></div></section>
+<section data-tab="dialogue"><h2>محرر الحوار</h2><textarea id="dialogueJson" aria-label="بيانات الحوار"></textarea><button type="button" class="ml-button" id="simulate">محاكاة كل المسارات</button><div class="out" id="dialogueOut"></div></section>
+<section data-tab="preview"><h2>مشغل المعاينة</h2><button type="button" class="ml-button" id="previewStory">تشغيل مرحلة القصة</button><div id="previewStage"></div><p id="previewStatus" role="status"></p></section>
+<section data-tab="export"><h2>تصدير</h2><p>تصدير البيانات المعدلة كملف JSON لمراجعتها وإدخالها عبر خط الإنتاج.</p><button type="button" class="ml-button ml-button--quiet" id="export">تنزيل JSON</button></section>
+<script type="module" src="./studio.js"></script>
+</body></html>

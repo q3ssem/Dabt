@@ -17,6 +17,11 @@ jobs:
       - uses: actions/checkout@v4
       - name: Engine package manifests are current (TITAN II)
         run: node TITAN/tools/build-engine-packages.mjs && git diff --exit-code 04_PUZZLES/PACKAGE_MANIFESTS.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Production pipeline (factory engine + Story-SDK journey)
+        run: node 11_MAINTENANCE/pipeline.mjs
       - run: |
           python3 -m venv /tmp/preview-qa
           /tmp/preview-qa/bin/pip install playwright==1.57.0
@@ -32,6 +37,9 @@ jobs:
           /tmp/preview-qa/bin/python 09_PREVIEW_QA/verified_packages.py ${{ matrix.engine }}
           /tmp/preview-qa/bin/python 09_PREVIEW_QA/titan_integration.py ${{ matrix.engine }}
           /tmp/preview-qa/bin/python 09_PREVIEW_QA/titan_visual_gate.py ${{ matrix.engine }} r03 http://127.0.0.1:8765/
+          /tmp/preview-qa/bin/python 09_QA/titan_trials_qa.py ${{ matrix.engine }}
+          /tmp/preview-qa/bin/python 09_QA/titan_studio_qa.py ${{ matrix.engine }}
+          /tmp/preview-qa/bin/python 09_QA/titan_p5_qa.py ${{ matrix.engine }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:

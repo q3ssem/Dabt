@@ -1,0 +1,44 @@
+{
+ "schemaVersion": 1,
+ "id": "pz_fixture",
+ "version": "v2bad",
+ "entry": "driver.mjs",
+ "files": [
+  {
+   "path": "assets/bg-new.svg",
+   "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+   "bytes": 108
+  },
+  {
+   "path": "driver.mjs",
+   "sha256": "2a3a0899f95d82e53157ad3429b8b5af61a82f7884ab2301f79a3d4358c95385",
+   "bytes": 295
+  },
+  {
+   "path": "levels/free1.json",
+   "sha256": "130a42cbc5394095fdeaf67ec0cf8fec408cbb1e760a80f6de45b16b5609507b",
+   "bytes": 19
+  },
+  {
+   "path": "levels/story.json",
+   "sha256": "c4206206f8b653489b3154aa8cee152f3b55515e45d1bf3513e5a196c59ec348",
+   "bytes": 32
+  }
+ ],
+ "levels": [
+  {
+   "id": "story",
+   "revision": "r1",
+   "mode": "story",
+   "difficulty": 8,
+   "data": "levels/story.json"
+  },
+  {
+   "id": "free_1",
+   "revision": "r1",
+   "mode": "free",
+   "difficulty": 3,
+   "data": "levels/free1.json"
+  }
+ ]
+}
