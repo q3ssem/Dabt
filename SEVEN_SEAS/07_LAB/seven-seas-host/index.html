@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مختبر ربط البحار السبعة</title>
+<style>
+:root{color-scheme:light;font-family:system-ui,Tahoma,sans-serif;background:#f5eddf;color:#27372e}
+*{box-sizing:border-box}body{margin:0}header,main{max-width:34rem;margin:auto;padding-inline:.75rem}
+header{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap;padding-block:.55rem}header strong{flex:1}
+button{font:inherit;color:inherit;min-height:44px;border:1px solid #b6a388;border-radius:.5rem;background:#fff9ee;padding:.3rem .55rem;touch-action:manipulation;cursor:pointer}
+button:focus-visible{outline:3px solid #276991;outline-offset:2px}h1{margin:.5rem 0 .4rem}p{margin:.4rem 0;line-height:1.5}
+#catalog{display:grid;gap:.5rem}details{background:#fff8ed;border:1px solid #cbbba3;border-radius:.5rem;padding:.35rem}
+summary{cursor:pointer;min-height:44px;padding:.43rem;display:list-item}details button{display:block;width:100%;text-align:start;margin:.24rem 0}
+#host-status{font-size:.86rem;color:#4d594e;min-height:1.5rem}#host-status:empty{min-height:0}
+</style>
+<script type="module" src="./lab.js"></script>
+</head>
+<body><a href="../../../index.html" style="display:inline-flex;align-items:center;min-height:44px;margin:8px;color:#426e59;text-decoration:none">‹ التجربة الشاملة</a>
+<header><strong>مختبر العقل ٦ · مرشح ربط البحار</strong><button id="sound" aria-pressed="false">الصوت مغلق</button><button id="back" hidden>المحطات</button></header>
+<main>
+<section id="catalog"><h1>حكايات البحار السبعة</h1><p>استعراض محطات مرشح الربط للتحقق من الحفظ والإنجاز داخل النواة.</p></section>
+<div id="runtime" hidden></div>
+<p id="host-status" role="status" aria-live="polite"></p>
+</main>
+</body>
+</html>

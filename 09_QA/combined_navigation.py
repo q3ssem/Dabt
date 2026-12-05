@@ -1,0 +1,97 @@
+"""Exercise the review shell and close real sessions over HTTP."""
+import argparse
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+import json
+import os
+from pathlib import Path
+from threading import Thread
+
+from playwright.sync_api import expect, sync_playwright
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class QuietServer(SimpleHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
+
+
+def run(engine):
+    catalog = json.loads((ROOT / "03_APPLICATION/content/routes.json").read_text())
+    visible = [item["id"] for item in catalog["puzzles"] if item["visibility"] == "normal"]
+    assert len(visible) == 78
+
+    Handler = partial(QuietServer, directory=ROOT)
+    with ThreadingHTTPServer(("127.0.0.1", 0), Handler) as server, sync_playwright() as playwright:
+        Thread(target=server.serve_forever, daemon=True).start()
+        browser = getattr(playwright, engine).launch(executable_path=os.environ.get(engine.upper() + "_BIN"))
+        try:
+            page = browser.new_page(
+                viewport={"width": 430, "height": 932}, device_scale_factor=3, has_touch=True, is_mobile=True
+            )
+            page.set_default_timeout(6500)
+            errors = []
+            page.on("pageerror", lambda error: errors.append(str(error)))
+            page.on("response", lambda response: errors.append(f"{response.status} {response.url}")
+                    if response.status >= 400 and not response.url.endswith("/favicon.ico") else None)
+            home = f"http://127.0.0.1:{server.server_port}/"
+            page.goto(home)
+            page.get_by_role("link", name="مكتبة الألغاز", exact=False).first.tap()
+            library = page.get_by_role("heading", name="مكتبة الألغاز", exact=True)
+            expect(library).to_be_visible()
+            for puzzle_id in visible:
+                page.evaluate("(id) => { location.hash = '#puzzle/' + id; }", puzzle_id)
+                page.locator(".puzzle-runtime style").wait_for(state="attached")
+                expect(page.locator(".runtime-mount > .notice")).to_have_count(0)
+                page.locator(".runtime-bar button").first.tap()
+                expect(library).to_be_visible()
+                expect(page.locator(".puzzle-runtime")).to_have_count(0)
+                assert not errors, (puzzle_id, errors)
+            page.get_by_role("link", name="التجربة الشاملة", exact=False).tap()
+
+            page.get_by_role("link", name="البحار السبعة", exact=False).first.tap()
+            expect(page.locator("[data-station]")).to_have_count(21)
+            for index in range(21):
+                group = page.locator("#catalog details").nth(index // 3)
+                if group.get_attribute("open") is None:
+                    group.locator("summary").tap()
+                page.locator(f'[data-station="sea7_{index}"]').tap()
+                page.locator(".puzzle-runtime button").first.wait_for()
+                page.locator("#back").tap()
+                expect(page.locator(".puzzle-runtime")).to_have_count(0)
+                expect(page.locator("#catalog")).to_be_visible()
+                assert not errors, (index, errors)
+            page.get_by_role("link", name="التجربة الشاملة", exact=False).tap()
+
+            page.get_by_role("link", name="ألعاب العقل", exact=False).first.tap()
+            brain_links = page.locator('a[href*="?game="]')
+            expect(brain_links).to_have_count(19)
+            for index in range(19):
+                link = brain_links.nth(index)
+                with page.expect_navigation() as navigation:
+                    link.tap()
+                assert navigation.value.ok, navigation.value.url
+                expect(page.locator("body")).to_be_visible()
+                page.go_back()
+                expect(brain_links).to_have_count(19)
+                assert not errors, (index, errors)
+            page.get_by_role("link", name="التجربة الشاملة", exact=False).tap()
+            expect(page.locator(".tile")).to_have_count(3)
+            assert not errors, errors
+        finally:
+            browser.close()
+    return {"engine": engine, "status": "PASS", "libraryClose": len(visible), "seaClose": 21,
+            "brainRoutes": 19, "uncaughtErrors": 0, "httpErrors": 0, "physicalDevice": False}
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("engine", choices=("chromium", "webkit"))
+    parser.add_argument("--report", type=Path)
+    args = parser.parse_args()
+    result = run(args.engine)
+    payload = json.dumps(result, indent=2) + "\n"
+    if args.report:
+        args.report.write_text(payload)
+    print(payload, end="")

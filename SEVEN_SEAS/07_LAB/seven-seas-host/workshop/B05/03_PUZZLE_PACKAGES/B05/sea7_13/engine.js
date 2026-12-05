@@ -1,0 +1,4 @@
+const ok=state=>({accepted:true,state});const fail=(state,message)=>({accepted:false,state,message});
+export function create(l){return {v:[...l.temps],last:-1,moves:0,won:false}}
+export function step(l,s,a){let i=a.cell;if(s.won)return fail(s,'اكتمل التبريد');if(!Number.isInteger(i)||i<0||i>=5)return fail(s,'منطقة غير صالحة');if(i===s.last)return fail(s,'دع المنطقة ترتاح قبل تكرار النبضة.');let v=s.v.map((x,j)=>x-(j===i?2:((i+1)%5===j||(i+4)%5===j)?1:0));if(v.some(x=>x<0))return fail(s,'تبريد زائد يفسد الأثر.');if(v.some((x,j)=>Math.abs(x-v[(j+1)%5])>3))return fail(s,'فرق الحرارة بين منطقتين متجاورتين تجاوز ٣.');return ok({v,last:i,moves:s.moves+1,won:v.every(x=>x===0)})}
+export function hint(l,s,i){return ['كل نبضة تخفض المنطقة درجتين والجارتين درجة واحدة.','راقب المناطق الباردة؛ لا يمكن تعويض التبريد الزائد.','وازن الحلقة ولا تكرر النبضة على المنطقة نفسها مباشرة.'][i%3]}

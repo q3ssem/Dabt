@@ -1,0 +1,7 @@
+import {names} from './engine.js';
+export function render(s,{button,selection,art}){
+ const assets=['float-coral','float-pearl','float-shell','mail-coral','mail-pearl','mail-shell'];
+ const count=side=>names.filter((_,i)=>((s.mask>>i)&1)===side).length;
+ const bank=(side,title)=>`<section class="bank ${s.side===side?'active-bank':''}"><div class="banktitle"><strong>${title}</strong><small>${count(side)} / ٦ ${s.side===side?'· القارب هنا':''}</small></div><div class="cargo">${names.map((name,i)=>((s.mask>>i)&1)===side?button(`cargo-${i}`,`<img class="cargo-art" src="${art(assets[i])}" alt=""><span>${name}</span>`,selection.includes(i)?'chosen cargo-piece':'cargo-piece',`${name}${selection.includes(i)?'، مختار':''}`):'').join('')||'<span class="empty">لا توجد شحنة</span>'}</div></section>`;
+ return `${bank(0,'السفينة الغارقة')}<div class="channel"><div class="boat-info"><img src="${art('rowboat')}" alt="" style="transform:rotate(${s.side?90:-90}deg) translateX(${selection.length*2}px)"><div><b>القارب · ${selection.length}/٢</b><small>اختر شحنة أو اثنتين ثم المس القارب</small></div></div>${button('cross',s.side?'العودة للسفينة':'عبور إلى الرصيف','primary cross')}</div>${bank(1,'الرصيف الآمن')}<div class="rules"><strong>قرينة الأمان</strong><p>كل بريد بجوار عوامته المطابقة، أو على ضفة خالية تمامًا من العوامات. القارب يحمل شحنة أو اثنتين. العوامة الأخرى وحدها لا تحمي البريد.</p></div>`;
+}

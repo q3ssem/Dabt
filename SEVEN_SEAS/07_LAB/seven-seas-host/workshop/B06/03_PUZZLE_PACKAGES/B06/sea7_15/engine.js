@@ -1,0 +1,8 @@
+import L from './level.js';
+const {w,h,starts,ends,checks,blocks}=L;
+const adj=(a,b)=>Math.abs(a%w-b%w)+Math.abs(Math.floor(a/w)-Math.floor(b/w))===1;
+export const initial=()=>({paths:starts.map(x=>[x])});
+export function validate(s){if(!s||!Array.isArray(s.paths)||s.paths.length!==3)return false;let used=new Set();return s.paths.every((p,i)=>Array.isArray(p)&&p[0]===starts[i]&&p.every((x,j)=>{if(!Number.isInteger(x)||x<0||x>=w*h||blocks.includes(x)||used.has(x)||(j&&!adj(x,p[j-1]))||starts.some((v,k)=>k!==i&&v===x)||ends.some((v,k)=>k!==i&&v===x)||checks.some((v,k)=>k!==i&&v===x)||(x===ends[i]&&(j!==p.length-1||!p.includes(checks[i]))))return false;used.add(x);return true;}));}
+export const won=s=>validate(s)&&s.paths.every((p,i)=>p.at(-1)===ends[i])&&s.paths.flat().length===w*h-blocks.length;
+export function act(s,a){if(!a||typeof a!=='object')return {ok:false,message:'حركة غير صالحة.'};if(!validate(s)||won(s))return {ok:false,message:'المسار مغلق.'};let i=a.boat,x=a.cell;if(!Number.isInteger(i)||i<0||i>2||!Number.isInteger(x))return {ok:false,message:'اختر قاربًا وخانة.'};let paths=s.paths.map(p=>[...p]),p=paths[i];if(p.length>1&&x===p.at(-2)){p.pop();return {ok:true,state:{paths}}}if(p.at(-1)===ends[i])return {ok:false,message:'ارجع خطوة لتعديل المسار المكتمل.'};p.push(x);if(!validate({paths}))return {ok:false,message:'المسار يجب أن يكون متصلًا، بلا صخور أو تقاطع، ويمر بوسم القارب.'};return {ok:true,state:{paths}};}
+export const hint=(s,n=0)=>n===0?'مسار كل قارب يمر بوسمه ◇؛ لا تحجز خلية يحتاجها قارب آخر.':n===1?'ابدأ بالقارب ذي الممرات الضيقة. ارجع من الخانات التي تصنع جيبًا معزولًا.':'استخدم كل خلية مفتوحة مرة واحدة؛ تحقق من المرافئ التي لها مدخل واحد.';

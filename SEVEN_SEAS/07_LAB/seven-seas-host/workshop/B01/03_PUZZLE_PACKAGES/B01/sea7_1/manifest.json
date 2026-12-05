@@ -1,0 +1,22 @@
+{
+  "id": "pz_sea7_1",
+  "historicalStationId": "sea7_1",
+  "version": "0.2.0",
+  "levelId": 8,
+  "engineVersion": 2,
+  "title": "سجل من خمس رقاع",
+  "leader": "ورد",
+  "saveKey": "pz_sea7_1",
+  "idStatus": "PROPOSED_NOT_REGISTERED",
+  "engine": "engine.js",
+  "view": "view.js",
+  "adapter": "driver.js",
+  "integration": "ADAPTER_INTERFACE_TESTED_HOST_BRIDGE_REQUIRED",
+  "sharedArt": "../../../04_ICONS_TRANSPARENT/B01/sea7_1.webp",
+  "assetRegistry": "../../../assets.js",
+  "story": "../../../story.js",
+  "stylesheet": "../../../style.css",
+  "audioRegistry": "../../../assets.js",
+  "status": "READY_FOR_BROWSER_QA",
+  "levelCount": 1
+}

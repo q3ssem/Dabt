@@ -1,0 +1,21 @@
+{
+  "historicalStationId": "sea7_11",
+  "stationNumber": 12,
+  "batch": "B04",
+  "name": "قياسات قبل انطفاء الساعة",
+  "leader": "ورد",
+  "version": "1.0.0",
+  "engineId": "b04.sea7_11",
+  "saveKey": "mindlab6.b04.v1.sea7_11",
+  "projectZeroEngineId": null,
+  "projectZeroSaveKey": null,
+  "targetDifficulty": "D8",
+  "difficultyHumanCalibration": "pending",
+  "entry": "engine.js",
+  "view": "view.js",
+  "level": "level.json",
+  "icon": "04_ICONS_TRANSPARENT/B04/sea7_11.png",
+  "status": "READY_FOR_BROWSER_QA",
+  "reward": "crystal_seal_story_only",
+  "visualAsset": "assets/paper.webp"
+}

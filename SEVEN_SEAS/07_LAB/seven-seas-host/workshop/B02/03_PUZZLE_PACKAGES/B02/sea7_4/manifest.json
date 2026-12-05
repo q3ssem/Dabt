@@ -1,0 +1,27 @@
+{
+  "id": "sea7_4",
+  "station": "005",
+  "engineId": "b02_echo",
+  "saveKey": "mindlab6.b02.sea7_4.v1",
+  "version": "0.2.0",
+  "title": "ثلاث درجات للرنين",
+  "hero": "ورد",
+  "heroAsset": "ward.webp",
+  "icon": "sea7_4-icon.webp",
+  "difficultyTarget": "D8",
+  "difficultyStatus": "human calibration pending",
+  "story": {
+    "intro": "«هذا نداء الصيادين أعرفه. خلّونا نسمعه من الجرس، وبعدها من البكرة. أبغى أعرف مين رد أول.»",
+    "function": "إعادة نداء يمكن مقارنته بتسجيل البكرة من حيث ترتيب الإشارات.",
+    "success": "تسجل ورد أن الرد المبكر يطابق أثر نسخة مسبقة التسجيل. تحفظ الشريط في غلافه كاملًا، فتجد تحته رقم قالب الطباعة.",
+    "art": "أجراس كرتونية بأشكال مختلفة وشريط يُظهر أثر كل إشارة في موضعها."
+  },
+  "contract": "Project Zero driver shape; host integration pending",
+  "seal": null,
+  "coreId": "pz_regenesis_sea7_4",
+  "coreSaveKey": "mindlab6:pz_regenesis_sea7_4",
+  "audioShared": "../../../05_ART_ASSETS/B02/audio",
+  "artShared": "../../../02_STORY_REFERENCE/art",
+  "status": "READY_FOR_BROWSER_QA",
+  "levelId": "sea7_4_l08"
+}

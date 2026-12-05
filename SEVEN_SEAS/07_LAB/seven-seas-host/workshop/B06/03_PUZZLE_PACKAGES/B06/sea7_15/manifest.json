@@ -1,0 +1,21 @@
+{
+  "id": "sea7_15",
+  "station": "016",
+  "title": "حراسة الأمانات في الظل",
+  "leader": "رواء",
+  "entry": "لو راحت أوراقنا كلها في زورق واحد، تروح الشهادة كلها معه. كل مركب يشيل نسخة يعرف صاحبها وين توصل.",
+  "outcome": "يصل زورقان بالشهود والنسخ، ويجذب الثالث الفارغ الضوء المتحرك من جهة القصر. ينادي الحارس من عتبة ليلية ويطلب من نهى إضاءة سجلّه.",
+  "engineId": "b06-016-v1",
+  "saveKey": "mindlab6.b06.sea7_15.v1",
+  "version": "0.2.0",
+  "difficultyTarget": "D8",
+  "coreContract": "standalone adapter; Project Zero integration pending",
+  "seal": null,
+  "entryModule": "engine.js",
+  "viewModule": "view.js",
+  "artStatus": "generated icons, official character and sea assets pending",
+  "assets": [
+    "assets/icon.webp"
+  ],
+  "audioShared": "../../../05_ART_ASSETS/B06/audio/"
+}

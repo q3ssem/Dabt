@@ -1,0 +1,22 @@
+{
+  "levelId": 8,
+  "difficultyTarget": "D8",
+  "initial": {
+    "order": [
+      4,
+      3,
+      0,
+      2,
+      1
+    ],
+    "marks": [
+      2,
+      0,
+      4,
+      1,
+      3
+    ],
+    "accused": -1
+  },
+  "humanCalibration": "PENDING"
+}

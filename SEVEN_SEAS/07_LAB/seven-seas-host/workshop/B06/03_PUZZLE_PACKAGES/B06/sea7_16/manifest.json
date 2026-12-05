@@ -1,0 +1,21 @@
+{
+  "id": "sea7_16",
+  "station": "017",
+  "title": "مدار ضوء القمر",
+  "leader": "نهى",
+  "entry": "نوصل الضوء للسجل من فوق القوس. لو دخل الشق الثاني، بنرسل صورتنا مباشرة للمكان اللي أرسل النسخة.",
+  "outcome": "يظهر ختم المراسي على الحافة السفلى للأصل وعلى الحافة المقابلة في نسخة القصر. صار اتجاه الانعكاس دليلًا على أيّ صفحة قُرئت عبر جهاز النسخ.",
+  "engineId": "b06-017-v1",
+  "saveKey": "mindlab6.b06.sea7_16.v1",
+  "version": "0.2.0",
+  "difficultyTarget": "D8",
+  "coreContract": "standalone adapter; Project Zero integration pending",
+  "seal": null,
+  "entryModule": "engine.js",
+  "viewModule": "view.js",
+  "artStatus": "generated icons, official character and sea assets pending",
+  "assets": [
+    "assets/icon.webp"
+  ],
+  "audioShared": "../../../05_ART_ASSETS/B06/audio/"
+}

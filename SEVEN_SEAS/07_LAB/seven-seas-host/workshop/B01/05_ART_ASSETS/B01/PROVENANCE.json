@@ -1,0 +1,48 @@
+{
+  "generatedPieces": {
+    "source": "pieces-source.png",
+    "generationId": "cb11ee41-d5a5-40c1-b2d1-dc123463b8c3",
+    "method": "generated watercolor/ink, alpha crop and lossless WebP",
+    "files": [
+      "float-coral",
+      "float-pearl",
+      "float-shell",
+      "rowboat",
+      "mail-coral",
+      "mail-pearl",
+      "mail-shell",
+      "parchment",
+      "seal-coral",
+      "seal-wave",
+      "seal-shell",
+      "seal-anchor",
+      "seal-star",
+      "mirror",
+      "shutter",
+      "fishing-boat"
+    ]
+  },
+  "originalArt": {
+    "source": "SEVEN_SEAS_OMEGA_REBUILD_Chat_Kit.zip",
+    "files": [
+      "01-coral.webp",
+      "rawaa.webp",
+      "ward.webp",
+      "nuha.webp"
+    ],
+    "changes": "none"
+  },
+  "icons": {
+    "source": "icon-source.png",
+    "generationId": "f03bb246-bd1e-457e-99ec-d59f7f2b2174",
+    "method": "alpha crops scaled to 1024; native per-icon size below 1024"
+  },
+  "audio": {
+    "method": "original synthesized PCM WAV, no third-party audio",
+    "files": [
+      "move.wav",
+      "error.wav",
+      "success.wav"
+    ]
+  }
+}

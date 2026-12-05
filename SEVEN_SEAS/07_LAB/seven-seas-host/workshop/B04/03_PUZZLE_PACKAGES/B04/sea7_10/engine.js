@@ -1,0 +1,3 @@
+export function initial(l){return {values:l.start.slice(),moves:0,won:false}}
+export function act(s,a,l){if(s.won)return {error:'انتهت المحاولة'};const i=a.index;if(!Number.isInteger(i)||i<0||i>=l.links.length)return {error:'بلورة غير صالحة'};if(s.moves>=l.budget)return {error:'انتهت النبضات؛ تراجع أو أعد المحاولة.'};const values=s.values.slice();for(const j of l.links[i])values[j]=(values[j]+1)%3;return {state:{values,moves:s.moves+1,won:values.every((x,j)=>x===l.target[j])}}}
+export function hint(s,l,depth){return depth===1?'كل ضغطة تغيّر البلورة وأرقام الروابط المكتوبة تحتها.':'افصل الفرق بين الحالة الحالية والمطلوبة، واحسبه بدورة ثلاثية. ثلاث ضغطات على البلورة نفسها تلغي أثرها.'}

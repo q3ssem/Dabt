@@ -32,6 +32,13 @@ export function createLegacyDriver({target,scope,signal,services,manifest},{E,cr
  },
  snapshot(){return copy(state)},isSolved(){return solved(state)},serialize(){return {schema:1,state:copy(state),hints}},validateState:validate,
  restore(x){if(!validate(x))return false;state=copy(x.state);hints=x.hints;view?.setState(copy(state),{type:'restore',hintCount:hints});return true},
- dispose(){if(dead)return;dead=true;view?.dispose();view=undefined;services.audio?.stop()}
+ dispose(){
+  if(dead)return;
+  dead=true;
+  const mountedView=view;
+  view=undefined;
+  try{mountedView?.dispose?.()}
+  finally{services.audio?.stop()}
+ }
  };scope.add(()=>{dead=true});return driver;
 }

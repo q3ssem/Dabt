@@ -1,0 +1,19 @@
+{
+  "stationId": "sea7_20",
+  "title": "باب الطريق الثامن",
+  "leader": "رواء",
+  "version": "0.2.0-b07",
+  "difficulty": "D8-target",
+  "engineId": "b07_sea7_20",
+  "saveKey": "omega.b07.sea7_20",
+  "contract": "standalone candidate; PROJECT ZERO adapter pending",
+  "entry": "كل مرسى له سطره. خلّونا نطلع بالصفحة كاملة، وكل اسم مع الشاهد اللي يخصّه.",
+  "outcome": "تنفتح بوابة الخدمة من جهة المرفأ. عند الرصيف رجل يرفع مصباح العودة لقارب سالم. تناديه رواء باسمه الذي لم تقله منذ بدأت الرحلة: «جدّي.»",
+  "asset": "assets/icon.webp",
+  "source": "05_ART_ASSETS/B07/generated-source.png",
+  "seal": null,
+  "audio": [
+    "audio/move.wav",
+    "audio/success.wav"
+  ]
+}

@@ -1,16 +1,60 @@
 {
-  "status": "ISOLATED_REVIEW_SNAPSHOT_NOT_RELEASE",
+  "status": "LOCAL_REVIEW_BROWSER_NAVIGATION_VERIFIED",
   "puzzleSource": "15532afacc07829d3b7c2370e309b546d6604655",
-  "brainSource": "4e77d7670e33d2239a154e161c026adb3db0511d",
-  "puzzles": 86,
-  "visiblePuzzles": 78,
-  "hiddenPuzzles": 8,
+  "puzzleDeltaSha256": "45f500f92d7fa8ae96e3ebaae7aee6156cb3dcb821f1a399125ee9169c9ad96e",
+  "puzzleEngines": 86,
+  "puzzlesPublic": 78,
+  "puzzlesHidden": 8,
+  "seaSource": "e49c9fb71e100df9f45a2c4d6a3a47c49ada0737",
+  "seaArchiveSha256Observed": "71df4c619f641a7ba9d4a1705b051153040fcb35f90a51df9b465df29591c61e",
+  "seaStations": 21,
   "brainGames": 19,
-  "visibleExperiences": 97,
-  "sevenSeas": {
-    "stations": 21,
-    "status": "ASSEMBLED_IN_LOCAL_R02_ARCHIVE_NOT_IMPORTED_TO_GITHUB",
-    "source": "https://drive.google.com/file/d/118D2ISzYDLtN0q_V7Qvi_CTnoKt6LZ-4/view"
+  "totalEnginesAndModels": 126,
+  "publicExperiences": 118,
+  "separateHostForSea": true,
+  "campaignBindingChanged": false,
+  "productionApproval": false,
+  "r01BrowserFailure": "Reproduced in R02 by closing pz_aring on Chromium and WebKit; verified fixed in R03",
+  "moduleLoadChecks": {
+    "library": 86,
+    "sevenSeas": 21
   },
-  "productionApproval": false
+  "seaCoreTests": {
+    "passed": 31,
+    "failed": 0
+  },
+  "assetReferences": 829,
+  "assetReferencesMissing": 0,
+  "independentFullNode": "BLOCKED_MISSING_BASE_WITNESSES; 9 journey projection tests and asset integrity case passed",
+  "browser": {
+    "chromium": {
+      "engine": "chromium",
+      "status": "PASS",
+      "libraryClose": 78,
+      "seaClose": 21,
+      "brainRoutes": 19,
+      "uncaughtErrors": 0,
+      "httpErrors": 0,
+      "physicalDevice": false
+    },
+    "webkit": {
+      "engine": "webkit",
+      "status": "PASS",
+      "libraryClose": 78,
+      "seaClose": 21,
+      "brainRoutes": 19,
+      "uncaughtErrors": 0,
+      "httpErrors": 0,
+      "physicalDevice": false
+    }
+  },
+  "sourceWorkshopReports": {
+    "library": "86/86 UI wins on each browser, 133/133 Node, per final Drive checkpoint",
+    "sevenSeas": "21/21 UI wins on each browser, per host integration report"
+  },
+  "published": false,
+  "remoteBranch": {
+    "name": "mindlab6-combined-preview-r01",
+    "updatedWithR03": false
+  }
 }

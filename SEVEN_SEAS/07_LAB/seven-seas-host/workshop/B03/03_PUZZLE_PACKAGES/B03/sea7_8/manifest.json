@@ -1,0 +1,16 @@
+{
+  "id": "sea7_8",
+  "station": "009",
+  "engineId": "b03.sea7_8.v1",
+  "saveKey": "omega.b03.v1.sea7_8",
+  "version": "0.2.0-rc.1",
+  "difficulty": "D8 target; human calibration pending",
+  "contract": "standalone pure engine; host integration pending official Project Zero review",
+  "entry": "engine.js",
+  "view": "view.js",
+  "assets": [
+    "../../../05_ART_ASSETS/B03/valve.webp"
+  ],
+  "icon": "../../../04_ICONS_TRANSPARENT/B03/sea7_8.png",
+  "audio": "../../../09_LAB/B03/audio/"
+}

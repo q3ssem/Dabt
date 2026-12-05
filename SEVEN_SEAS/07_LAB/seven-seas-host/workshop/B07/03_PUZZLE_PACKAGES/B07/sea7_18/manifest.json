@@ -1,0 +1,19 @@
+{
+  "stationId": "sea7_18",
+  "title": "جرعات الفجر",
+  "leader": "نهى",
+  "version": "0.2.0-b07",
+  "difficulty": "D8-target",
+  "engineId": "b07_sea7_18",
+  "saveKey": "omega.b07.sea7_18",
+  "contract": "standalone candidate; PROJECT ZERO adapter pending",
+  "entry": "المراكب وصلت. نحتاج نوزع الماء عليهم من هنا، ونخلّي عند كل رصيف مقدار يكفي أهله لين يطلع الضوء.",
+  "outcome": "تسلّم المراسي حصتها. يعهد سالم بالمركب إلى رواء وينزل حاملًا جرة المرفأ الأخير. يأتي أول رد من مرسى الفجر طلبًا لنداء العودة.",
+  "asset": "assets/icon.webp",
+  "source": "05_ART_ASSETS/B07/generated-source.png",
+  "seal": null,
+  "audio": [
+    "audio/move.wav",
+    "audio/success.wav"
+  ]
+}

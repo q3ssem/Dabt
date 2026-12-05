@@ -1,0 +1,30 @@
+{
+  "stationId": "sea7_14",
+  "engineId": "b05_stamp",
+  "saveKey": "b05.v1.sea7_14",
+  "title": "فسحة في قالب الريح",
+  "leader": "ورد",
+  "intro": "أبغى طبعة للسطور اللي بقيت، ومعها الفراغ اللي تركه النحاس. خلّوه يطلع مثل ما هو.",
+  "success": "تطبع ورد الطرف الناقص وتحفظه في ختم الرياح. النسخة الأصلية عند حارس بحر الظلال.",
+  "version": "0.2.0",
+  "difficulty": "D8-target",
+  "contract": "PROJECT ZERO createDriver adapter included; integration review pending",
+  "assetsStatus": "generated transparent icon; approved REGENESIS leader and shared edge art; functional board markers",
+  "id": "pz_sea7_14",
+  "assets": {
+    "icon": "assets/icon.webp",
+    "leader": "assets/leader.webp",
+    "audio": [
+      "audio/move.wav",
+      "audio/reject.wav",
+      "audio/success.wav"
+    ],
+    "pieces": [
+      "assets/copper.webp"
+    ]
+  },
+  "entry": "driver.js",
+  "levelSource": "level.json",
+  "coreEvent": "b05-action",
+  "coreIdStatus": "proposed; coordinator must approve mapping"
+}

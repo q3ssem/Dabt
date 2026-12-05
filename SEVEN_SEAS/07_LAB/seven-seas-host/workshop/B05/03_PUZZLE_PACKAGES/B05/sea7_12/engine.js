@@ -1,0 +1,4 @@
+const ok=state=>({accepted:true,state});const fail=(state,message)=>({accepted:false,state,message});
+export function create(l){return {p:l.start,t:0,flag:false,trail:[],won:false}}
+export function step(l,s,a){if(s.won)return fail(s,'انتهى العبور');const n=a.cell;if(!Number.isInteger(n)||n<0||n>=l.n*l.n)return fail(s,'موضع غير صالح');const d=Math.abs(Math.floor(n/l.n)-Math.floor(s.p/l.n))+Math.abs(n%l.n-s.p%l.n);if(d!==1&&!(d===0&&l.anchors.includes(n)))return fail(s,'تحرّك إلى خانة مجاورة؛ الانتظار عند المرساة فقط.');let t=(s.t+1)%3;if(!(l.masks[n]&(1<<t)))return fail(s,'هذا الممر مغلق في موجة الريح التالية.');if(n===l.goal&&!s.flag)return fail(s,'ثبّت علم النجاة أولاً.');let flag=s.flag||n===l.flag;return ok({...s,p:n,t,flag,trail:[...s.trail,n],won:n===l.goal&&flag})}
+export function hint(l,s,i){return ['خطّط للموجة التالية، لا الحالية.','يمكن الانتظار عند المرساة لتغيير الموجة.','مرّ بالعلم أولاً ثم ابحث عن مسار يصل للورشة.'][i%3]}

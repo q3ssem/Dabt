@@ -1,0 +1,19 @@
+{
+  "stationId": "sea7_19",
+  "title": "بكرات نداء العودة",
+  "leader": "نهى",
+  "version": "0.2.0-b07",
+  "difficulty": "D8-target",
+  "engineId": "b07_sea7_19",
+  "saveKey": "omega.b07.sea7_19",
+  "contract": "standalone candidate; PROJECT ZERO adapter pending",
+  "entry": "كل مرسى يرد من جهته. أبغى أسمع السبعة من هنا، وأطابق كل رد مع اسمه عند ورد.",
+  "outcome": "تصل الردود السبعة، وتسجل ورد أسماء أصحابها. يُضاف ختم الفجر إلى الدفتر ويصبح بوسع رواء حمل سجل متفق عليه إلى باب الطريق الثامن.",
+  "asset": "assets/icon.webp",
+  "source": "05_ART_ASSETS/B07/generated-source.png",
+  "seal": "ختم الفجر",
+  "audio": [
+    "audio/move.wav",
+    "audio/success.wav"
+  ]
+}

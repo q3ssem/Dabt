@@ -1,0 +1,124 @@
+const historyLimit = 2000;
+const actions = {hint: 'تلميح', undo: 'تراجع', reset: 'إعادة'};
+const invalid = 'الحركة غير متاحة في الحالة الحالية.';
+
+export function makeReplayDriver({target, scope, signal, services}, mechanics) {
+  const document = target.ownerDocument;
+  let history = [], state = mechanics.initial(), ui = mechanics.freshUI();
+  let board, status, outcome, undo;
+  let hints = 0, mounted = false, disposed = false;
+  const alive = () => !disposed && !signal.aborted;
+
+  function replay(record) {
+    if (record?.schema !== 1 || !Array.isArray(record.actions) || record.actions.length > historyLimit) {
+      throw new TypeError('Invalid replay record');
+    }
+    let next = mechanics.initial();
+    for (const action of record.actions) {
+      if (mechanics.won(next) || !mechanics.validAction(action)) throw new Error('Illegal replay action');
+      const result = mechanics.step(next, action);
+      if (!result.state) throw new Error('Illegal replay transition');
+      next = result.state;
+    }
+    return next;
+  }
+
+  function emit(action) {
+    if (alive()) target.dispatchEvent(new document.defaultView.CustomEvent('sea-action', {detail:action,bubbles:true}));
+  }
+
+  function show(message = '', error = false) {
+    if (!mounted || !alive()) return;
+    mechanics.render(board, state, ui, emit);
+    status.textContent = message;
+    status.classList.toggle('error', error);
+    outcome.hidden = !mechanics.won(state);
+    undo.disabled = history.length === 0;
+  }
+
+  function sound(kind) {
+    const url = mechanics.audio(kind);
+    if (url && services.audio) void services.audio.play(new document.defaultView.Audio(url));
+  }
+
+  function dispatch(action) {
+    if (!alive()) return {accepted:false};
+    if (action?.type === 'hint') {
+      const hint = mechanics.won(state) ? mechanics.outcome : mechanics.hint(state,hints++);
+      show(hint);
+      return {accepted:true,hint};
+    }
+    if (action?.type === 'reset' || action?.type === 'undo') {
+      if (action.type === 'undo' && !history.length) return {accepted:false};
+      history = action.type === 'reset' ? [] : history.slice(0,-1);
+      state = replay({schema:1,actions:history});
+      ui = mechanics.freshUI();
+      hints = 0;
+      services.audio?.stop();
+      show(action.type === 'reset' ? 'بدأت محاولة جديدة.' : 'تم التراجع عن الحركة.');
+      return {accepted:true};
+    }
+    if (mechanics.won(state) || history.length >= historyLimit || !mechanics.validAction(action)) {
+      show(invalid,true);
+      return {accepted:false,error:invalid};
+    }
+    const result = mechanics.step(state,action);
+    if (!result.state) {
+      show(result.error || invalid,true);
+      sound('error');
+      return {accepted:false,error:result.error || invalid};
+    }
+    state = result.state;
+    history.push(structuredClone(action));
+    show();
+    sound(mechanics.won(state) ? 'success' : 'move');
+    return {accepted:true};
+  }
+
+  return {
+    mount() {
+      if (!alive() || mounted) return;
+      mounted = true;
+      board = document.createElement('section');
+      board.className = 'board integrated-board';
+      board.setAttribute('aria-label','لوحة اللعب');
+      const tools = document.createElement('div');
+      tools.className = 'tools integrated-tools';
+      for (const [type,name] of Object.entries(actions)) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.textContent = name;
+        button.dataset.tool = type;
+        scope.listen(button,'click',()=>emit({type}));
+        tools.append(button);
+        if (type === 'undo') undo = button;
+      }
+      status = document.createElement('p');
+      status.className = 'integrated-feedback';
+      status.setAttribute('role','status');
+      outcome = document.createElement('p');
+      outcome.className = 'success integrated-success';
+      outcome.textContent = mechanics.outcome;
+      target.append(board,tools,status,outcome);
+      show();
+    },
+    dispose() {
+      disposed = true;
+      services.audio?.stop();
+      target.replaceChildren();
+    },
+    snapshot: () => structuredClone(state),
+    isSolved: () => mechanics.won(state),
+    serialize: () => ({schema:1, actions:structuredClone(history)}),
+    validateState(record) {
+      try { replay(record); return true; } catch { return false; }
+    },
+    restore(record) {
+      state = replay(record);
+      history = structuredClone(record.actions);
+      ui = mechanics.freshUI();
+      show('استُعيدت المحاولة المحفوظة.');
+    },
+    dispatch,
+  };
+}

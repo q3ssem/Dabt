@@ -1,0 +1,59 @@
+[
+  {
+    "path": "04_ICONS_TRANSPARENT/B06/sea7_15.png",
+    "dimensions": [
+      1024,
+      1024
+    ],
+    "alpha": [
+      0,
+      255
+    ],
+    "source": "generated composite; isolated and upscaled from 724px cell",
+    "sha256": "8628620de9ac3f71e5e024982be66af22b001995b9e5157c5e6dcd9ea881c65b"
+  },
+  {
+    "path": "04_ICONS_TRANSPARENT/B06/sea7_16.png",
+    "dimensions": [
+      1024,
+      1024
+    ],
+    "alpha": [
+      0,
+      255
+    ],
+    "source": "generated composite; isolated and upscaled from 724px cell",
+    "sha256": "1b2d6c28df71ad7eb66297d77d2e758d5ee1c588a6ce7a288d0db7c3a3ba4bbd"
+  },
+  {
+    "path": "04_ICONS_TRANSPARENT/B06/sea7_17.png",
+    "dimensions": [
+      1024,
+      1024
+    ],
+    "alpha": [
+      0,
+      255
+    ],
+    "source": "generated composite; isolated and upscaled from 724px cell",
+    "sha256": "78610cd21ad31c32a9a96b219d6210f8e56b08c1b0f28cf6ee4c084d2aa1aa52"
+  },
+  {
+    "path": "05_ART_ASSETS/B06/audio/move.wav",
+    "frames": 2205,
+    "rate": 22050,
+    "sha256": "326ebcb3d9ea69efa5203b880307ec84b496312c63540d2a899894917bb2ac7a"
+  },
+  {
+    "path": "05_ART_ASSETS/B06/audio/reject.wav",
+    "frames": 2866,
+    "rate": 22050,
+    "sha256": "3ba53b16dcf74036b54443ab0652d883380e3d0d1096cd6d67e5e666354b9594"
+  },
+  {
+    "path": "05_ART_ASSETS/B06/audio/success.wav",
+    "frames": 22270,
+    "rate": 22050,
+    "sha256": "403b87aa5c1a93435a78d0fa24a1c48f7a2a1bee5e95cf0fb04e544506fb0892"
+  }
+]
