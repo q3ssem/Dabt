@@ -90,3 +90,7 @@ run 47502695027 ناجح في المتصفحين والتغليف. تم فتح �
 
 ## رابط التجربة الدائم
 اعتماد المالك: https://mindlab6-preview-q3ssem-3208.vercel.app/ — تحقق Vercel من alias على dpl_CbH77XcAJWuDgcYE4pG2UATnADrv (R03 الأصلية READY). مرشح 8935e7b اجتاز run 47504631007: 272 فحصًا وصفر مؤشرات هندسية؛ نشر GitHub تعثر git_info_fail في dpl_B9ifBSGdy1T2NyNqhL9ERDk2eMgh. لا نقل للرابط حتى نشر المرشح والتحقق؛ لا تعديل main. اختلاف origin يعني عدم انتقال localStorage تلقائيًا. لا قياس heap أو قبول آيفون فعلي بعد.
+
+
+## نشر الإصلاحات على الرابط الدائم — 2026-12-05
+بعد تعثر GitHub 429، نجح رفع prebuilt CLI من checkout نظيف مطابق 8935e7b3af2c639b179c83001277fe47687f2500. dpl_C5L7vLeJcWB83Zrgi8fq7wQweUtT READY، target Preview. الرابط https://mindlab6-preview-q3ssem-3208.vercel.app/ نُقل إليه وتحقق HTTP محمي من app.js مطابق للبايتات. تحقق ملفات CSS المركزية و052 وlogic-draft.mjs بالبايتات، وصفحات HTML الأصلية مع إضافة script من الاستضافة. لا تغيير main أو نشر إنتاجي. السابق محفوظ. 272 فحصًا ناجحًا run 47504631007؛ لا اعتماد فعلي على الآيفون أو الصوت أو قياس الذاكرة بعد؛ الاستئناف جزئي لثلاث ألعاب منطقية. التالي مراجعة المالك ثم R04.10.
