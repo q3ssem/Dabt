@@ -234,14 +234,14 @@
     "decision": "One D8 target level, light only; see governance constitution and Design Cards Rev 02 (2026-12-03). No self-approval."
   },
   "dragonwar1Integration": {
-    "status": "INTEGRATED_PENDING_INDEPENDENT_QA",
+    "status": "READY_FOR_INDEPENDENT_QA",
     "range": "001–086",
     "remainingRange": null,
     "branch": "integration/dragon-war-i-v15",
     "baseCommit": "de3d7c89d4d799d118b44590d49b8eaf1edf5cc0",
     "node": "133/133 PASS",
-    "chromium": "See per-puzzle integration matrix",
-    "webkit": "See per-puzzle integration matrix",
+    "chromium": "86/86 legal UI wins",
+    "webkit": "86/86 legal UI wins",
     "independentApproval": "PENDING",
     "githubPush": "Last verified remote head through 060. Write authorization pending in this execution environment.",
     "resumeFile": "01_HANDOFF/DRAGONWAR1_INTEGRATION_HANDOFF.md",
@@ -257,6 +257,7 @@
     "assetCount": 829,
     "physicalIPhone": "NOT_EXECUTED",
     "audioAudibility": "NOT_EXECUTED",
-    "humanDifficultyD8": "NOT_EXECUTED"
+    "humanDifficultyD8": "NOT_EXECUTED",
+    "pointerCancel": "004, 030, 086"
   }
 }
