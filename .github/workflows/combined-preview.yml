@@ -22,6 +22,8 @@ jobs:
           node-version: '22'
       - name: Production pipeline (factory engine + Story-SDK journey)
         run: node 11_MAINTENANCE/pipeline.mjs
+      - name: RC3 build + release gate (R04.11 assets, R04.18 update)
+        run: node TITAN/tools/build-rc2.mjs /tmp/rc3 && node TITAN/tools/release-gate.mjs /tmp/rc3
       - run: |
           python3 -m venv /tmp/preview-qa
           /tmp/preview-qa/bin/pip install playwright==1.57.0
@@ -39,6 +41,7 @@ jobs:
           run_qa 09_PREVIEW_QA/titan_integration.py ${{ matrix.engine }}
           run_qa 09_PREVIEW_QA/offline.py ${{ matrix.engine }}
           run_qa 09_PREVIEW_QA/a11y.py ${{ matrix.engine }}
+          run_qa 09_PREVIEW_QA/update.py ${{ matrix.engine }} /tmp/rc3
           run_qa 09_PREVIEW_QA/titan_visual_gate.py ${{ matrix.engine }} r03 http://127.0.0.1:8765/
           run_qa 09_QA/titan_trials_qa.py ${{ matrix.engine }}
           run_qa 09_QA/titan_studio_qa.py ${{ matrix.engine }}

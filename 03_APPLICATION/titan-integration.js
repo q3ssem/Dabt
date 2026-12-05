@@ -53,7 +53,7 @@ export function initTitan({storage,doc=document,win=window}){
   screen.append(ui.status({text:games?`نتائج ألعاب العقل: ${games} لعبة مسجلة محليًا، منفصلة عن تقدم القصة.`:'لا نتائج لألعاب العقل بعد.'}));
  }
  // R04.14 offline + R04.09 bounded prefetch (not on save-data / 2g, at most 2 next puzzles).
- if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('../sw.js',{scope:'../'}).catch(()=>{});
+ if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('../sw.js',{scope:'../'}).then(r=>navigator.onLine&&r.update()).catch(()=>{});// explicit update check each load (register() alone does not re-check)
  function prefetchNext(packages,id,order){
   const c=navigator.connection;if(c?.saveData||/2g/.test(c?.effectiveType??'')||!navigator.serviceWorker?.controller)return 0;
   const i=order.indexOf(id),next=order.slice(i+1,i+3),urls=[];
