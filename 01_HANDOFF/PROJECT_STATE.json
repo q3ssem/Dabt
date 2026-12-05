@@ -44,7 +44,7 @@
   "physicalDevice": "NOT_EXECUTED",
   "memoryMeasurement": "NOT_EXECUTED",
   "release": "not-published",
-  "next": "G03 R04 compatibility matrix and isolated integration contract tests; no production station writes, migration, release or main merge.",
+  "next": "R04.03: design trusted station completion and recovery contract; no production unlocks until owner approval.",
   "g03": {
     "puzzleIdentities": 86,
     "historicalVisible": 72,
@@ -331,7 +331,25 @@
       "storageMigration": false,
       "saveStoreChanged": false,
       "previewChanged": false,
-      "next": "Verify CI; then design context-specific save ownership and station receipts without binding production stations."
+      "next": "Verify CI; then design context-specific save ownership and station receipts without binding production stations.",
+      "nodeEvidence": {
+        "run": 47494492075,
+        "core": "51/51 PASS",
+        "lab": "16/16 PASS",
+        "browser": "IN_PROGRESS_AT_CHECK"
+      }
+    },
+    "r04Save": {
+      "status": "IMPLEMENTED_CI_PENDING",
+      "testsAdded": 10,
+      "expectedCoreTests": 61,
+      "legacyKeyUnchanged": true,
+      "stationSchema": 2,
+      "productionBindings": 0,
+      "receiptIssuance": false,
+      "storageMigration": false,
+      "previewChanged": false,
+      "next": "R04.03: design trusted station completion and recovery contract; no production unlocks until owner approval."
     }
   },
   "handoverVerification": {

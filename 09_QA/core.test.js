@@ -72,3 +72,5 @@ test('G03 public achievement projection ignores hidden, foreign and duplicate id
 import './journey-progress.test.js';
 
 import './g03-r04-core.test.js';
+
+import './g03-r04-save.test.js';
