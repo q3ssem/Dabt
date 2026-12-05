@@ -52,6 +52,19 @@
       "summary": "At 375x667, 71 of 78 R03 puzzles have touch targets under 44px and 6 have text/image overlap (pz_scale, pz_xcave, pz_xlock, pz_pqueen, pz_pcrypt, pz_pdragon); 430x932 clean",
       "evidence": "visual_gate.py r03 mode",
       "target": "R04.35"
+    },
+    {
+      "id": "TITAN-R0424-001",
+      "status": "FIXED",
+      "summary": "Atheran HOLD intake was inside 03_APPLICATION/content and would have shipped in the release build with dev references",
+      "evidence": "build-release.mjs BLOCKED devReferences",
+      "fix": "moved to 08_STAGING/journeys/athran.hold.json (not in the production allowlist)"
+    },
+    {
+      "id": "TITAN-SDK-001",
+      "status": "FIXED",
+      "summary": "Conformance harness shared progress storage across levels and reported false early wins",
+      "fix": "fresh storage per level"
     }
   ],
   "linked": [

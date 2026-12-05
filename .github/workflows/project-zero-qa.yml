@@ -26,7 +26,7 @@ jobs:
         run: node --test 07_LAB/NEUROGENESIS/R02/models.test.mjs 07_LAB/NEUROGENESIS/R03/session.test.mjs 07_LAB/NEUROGENESIS/R04/session.test.mjs 07_LAB/NEUROGENESIS/WAVE_2/models.test.mjs 07_LAB/NEUROGENESIS/WAVE_2/session.test.mjs 07_LAB/NEUROGENESIS/WAVE_3/models.test.mjs 07_LAB/NEUROGENESIS/WAVE_3/session.test.mjs 07_LAB/NEUROGENESIS/CHALLENGERS/session.test.mjs
   browser:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
@@ -38,6 +38,11 @@ jobs:
           python3 -m venv /tmp/mindlab-qa
           /tmp/mindlab-qa/bin/pip install playwright==1.57.0
           /tmp/mindlab-qa/bin/playwright install --with-deps ${{ matrix.engine }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: R04.43 production pipeline (engine + journey trials)
+        run: node 11_MAINTENANCE/pipeline.mjs
       - name: Run HTTP browser checks
         run: |
           python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/mindlab-http.log 2>&1 &
@@ -54,6 +59,8 @@ jobs:
           /tmp/mindlab-qa/bin/python 09_QA/titan_p5_qa.py ${{ matrix.engine }}
           /tmp/mindlab-qa/bin/python 09_QA/titan_p7_qa.py ${{ matrix.engine }}
           /tmp/mindlab-qa/bin/python 09_QA/titan_p9_qa.py ${{ matrix.engine }}
+          /tmp/mindlab-qa/bin/python 09_QA/titan_trials_qa.py ${{ matrix.engine }}
+          /tmp/mindlab-qa/bin/python 09_QA/titan_studio_qa.py ${{ matrix.engine }}
           /tmp/mindlab-qa/bin/python 09_QA/visual_gate.py ${{ matrix.engine }} shell
           /tmp/mindlab-qa/bin/python 07_LAB/NEUROGENESIS/R03/browser_qa.py ${{ matrix.engine }}
           /tmp/mindlab-qa/bin/python 07_LAB/NEUROGENESIS/R04/browser_qa.py ${{ matrix.engine }}

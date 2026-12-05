@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TITAN acceptance trials</title>
+<style>body{margin:0;padding:12px;background:#f4ebdd;font:16px system-ui}#stage{min-block-size:420px}</style></head>
+<body><h1>تجربتا القبول — مصنع المحركات والقصص</h1><p id="where"></p><div id="stage"></div>
+<script type="module">
+// R04.43 acceptance trials in a real browser. Trial 1: engine package built by the SDK factory,
+// verified byte-for-byte, staged, conformance-tested over all levels. Trial 2: journey built by
+// the STORY SDK, played station by station through Host + station saves + receipts.
+import {createPackageReader} from '../02_CORE/package-reader.js';
+import {createPackageSlot} from '../02_CORE/package-slot.js';
+import {Registry} from '../02_CORE/registry.js';
+import {Host} from '../02_CORE/host.js';
+import {SaveStore} from '../02_CORE/save.js';
+import {StationCompletion} from '../02_CORE/station-completion.js';
+import {createJourneyRegistry} from '../02_CORE/journey-registry.js';
+import {lightsOut} from '../02_CORE/level-generator.js';
+import {runConformance} from '../12_SDK/engine/conformance.js';
+import {simulateDialogue} from '../12_SDK/story/story-sdk.js';
+const base=new URL('../qa-pipeline/trial/',location.href),out={errors:[]};
+const ENGINE='pz_sdk_trial_lanterns';let mod,manifest,journeyBundle,reg,host=null;
+const stage=document.getElementById('stage');
+try{
+ manifest=await (await fetch(new URL('engine.manifest.json',base))).json();
+ const pkgBase=new URL(`packages/${ENGINE}/${manifest.version}/`,base);
+ const reader=createPackageReader(manifest,pkgBase.href);
+ const slot=await createPackageSlot({initial:{...manifest,version:'v0'},approved:[ENGINE+'@'+manifest.version]});
+ out.stage=(await slot.stage(manifest,reader)).status;out.activation=slot.requestActivation().status;
+ // Every byte verified above; the immutable revision directory is now imported by URL.
+ mod=await import(new URL('driver.mjs',pkgBase).href);
+ const levels=manifest.levels.map(l=>mod.levels[l.id]);
+ const conf=await runConformance(mod.engine,{levels,solutionFor:l=>lightsOut.solve(l).presses.map(i=>({type:'press',i})),doc:document});
+ out.conformance={pass:conf.pass,checks:conf.results.length,failed:conf.results.filter(r=>!r.pass)};
+ journeyBundle=await (await fetch(new URL('journeys/trial_harbor.json',base))).json();
+ reg=createJourneyRegistry({engines:new Set([ENGINE]),characters:new Set(['rawaa','noha','ward'])});reg.register(journeyBundle.journey);
+ out.dialogue=journeyBundle.dialogues.map(simulateDialogue);
+}catch(e){out.errors.push(String(e?.stack||e))}
+const stations=()=>journeyBundle.journey.chapters.flatMap(c=>c.stations);
+const binding=s=>({approval:'approved',scope:'side',chapterId:'trial_c1',stationId:s.id,bindingRevision:'r1',runtimeId:ENGINE,runtimeVersion:'r1'});
+const receipts=()=>stations().filter(s=>new StationCompletion(localStorage,binding(s)).read().status==='ok').map(s=>s.id);
+window.__trial={
+ result:()=>out,
+ available:()=>reg.available('trial_harbor',receipts()),
+ receipts,
+ async open(stationId){
+  host?.close();const s=stations().find(x=>x.id===stationId);const b=binding(s);const registry=new Registry();
+  registry.register({id:ENGINE,version:'r1'},async()=>({createDriver:ctx=>mod.createDriver({...ctx,levelId:s.level})}));
+  host=new Host(registry,{save:SaveStore.forStation(localStorage,b),progress:new StationCompletion(localStorage,b)});
+  const ok=await host.open(ENGINE,stage);document.getElementById('where').textContent=stationId;
+  return {ok,presses:lightsOut.solve(mod.levels[s.level]).presses,restored:host.status().restore,solved:host.snapshot()?.board.every(x=>x===0)};
+ },
+ status:()=>host?.status(),close(){host?.close();host=null}
+};
+window.__ready=true;
+</script></body></html>

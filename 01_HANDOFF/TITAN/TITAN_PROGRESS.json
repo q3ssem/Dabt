@@ -42,14 +42,14 @@
     "R04.33": "IMPLEMENTED",
     "R04.34": "INTEGRATION_QA_PASS",
     "R04.35": "IMPLEMENTED",
-    "R04.36": "PLANNED",
-    "R04.37": "PLANNED",
-    "R04.38": "PLANNED",
-    "R04.39": "PLANNED",
-    "R04.40": "PLANNED",
-    "R04.41": "PLANNED",
-    "R04.42": "PLANNED",
-    "R04.43": "PLANNED"
+    "R04.36": "IMPLEMENTED",
+    "R04.37": "IMPLEMENTED",
+    "R04.38": "IMPLEMENTED",
+    "R04.39": "IMPLEMENTED",
+    "R04.40": "IMPLEMENTED",
+    "R04.41": "IMPLEMENTED",
+    "R04.42": "IMPLEMENTED",
+    "R04.43": "IMPLEMENTED"
   },
   "log": [
     {
@@ -568,6 +568,170 @@
       },
       "limits": [
         "No physical iPhone, home-screen mode or real keyboard; R03 375x667 findings in TITAN-R0415-001/002"
+      ],
+      "previousStatus": "PLANNED"
+    },
+    {
+      "id": "R04.36",
+      "goal": "Engine SDK",
+      "status": "IMPLEMENTED",
+      "changes": [
+        "12_SDK/engine/define-engine.js: rules + view → Host driver (lifecycle, shadow-root view, save shape, describe)",
+        "12_SDK/engine/conformance.js: browser conformance suite through real Host/SaveStore/Progress",
+        "12_SDK/README.md developer guide"
+      ],
+      "files": [
+        "12_SDK/engine/define-engine.js",
+        "12_SDK/engine/conformance.js",
+        "12_SDK/README.md"
+      ],
+      "tests": {
+        "node": "1",
+        "browser": "conformance 9/9 checks on the factory engine (Chromium+WebKit)"
+      },
+      "limits": [
+        "Existing R03 engines are not migrated to the SDK (legacy adapter covers them)"
+      ],
+      "previousStatus": "PLANNED"
+    },
+    {
+      "id": "R04.37",
+      "goal": "Mechanics library",
+      "status": "IMPLEMENTED",
+      "changes": [
+        "12_SDK/mechanics/index.js: grid, toggle, rotation/edge masks, swap/move/order, flow, path, matching pairs, slots, injected timer, state machine"
+      ],
+      "files": [
+        "12_SDK/mechanics/index.js"
+      ],
+      "tests": {
+        "node": "1"
+      },
+      "limits": [
+        "Opt-in; no mechanic imposed on specialised engines"
+      ],
+      "previousStatus": "PLANNED"
+    },
+    {
+      "id": "R04.38",
+      "goal": "Engine & level factory",
+      "status": "IMPLEMENTED",
+      "changes": [
+        "12_SDK/factory: toggle-grid template, seeded levels (one D8-target story level + free levels), solver verification, manifest from real files, verify detects tamper/duplicate/impossible/ambiguous"
+      ],
+      "files": [
+        "12_SDK/factory/factory.mjs",
+        "12_SDK/factory/templates/toggle-grid.js"
+      ],
+      "tests": {
+        "node": "1"
+      },
+      "limits": [
+        "One template; new mechanics still need hand-written rules, solver and tests",
+        "D8 needs human calibration"
+      ],
+      "previousStatus": "PLANNED"
+    },
+    {
+      "id": "R04.39",
+      "goal": "Design & asset studio",
+      "status": "IMPLEMENTED",
+      "changes": [
+        "12_SDK/assets: image header reader (PNG/JPEG/WebP/SVG), needs/budget/transparency/provenance audit, version compare, tree survey",
+        "Real content: 634 R03 images read; dimensions and alpha identical to PIL for all 634; 103 files over 1 MB"
+      ],
+      "files": [
+        "12_SDK/assets/asset-studio.mjs",
+        "12_SDK/assets/image-info.js"
+      ],
+      "tests": {
+        "node": "1",
+        "realContent": "634/634 match PIL"
+      },
+      "limits": [
+        "No compression/atlas generation; art production stays with the art workshops"
+      ],
+      "previousStatus": "PLANNED"
+    },
+    {
+      "id": "R04.40",
+      "goal": "Story SDK",
+      "status": "IMPLEMENTED",
+      "changes": [
+        "12_SDK/story/story-sdk.js: chapters, stations bound to engines, dialogue graphs, branches, map points, rewards; validation and full dialogue path simulation"
+      ],
+      "files": [
+        "12_SDK/story/story-sdk.js"
+      ],
+      "tests": {
+        "node": "1",
+        "browser": "trial journey played end to end"
+      },
+      "limits": [
+        "Atheran content not authored or imported (HOLD)"
+      ],
+      "previousStatus": "PLANNED"
+    },
+    {
+      "id": "R04.41",
+      "goal": "World & chronicle registry",
+      "status": "IMPLEMENTED",
+      "changes": [
+        "12_SDK/story/world.js: locked heroines (original art blobs), places, timeline with conflict detection, relations, secret events gated by stations, continuity checks"
+      ],
+      "files": [
+        "12_SDK/story/world.js"
+      ],
+      "tests": {
+        "node": "1"
+      },
+      "limits": [
+        "Atheran chronicle waits for approved packages"
+      ],
+      "previousStatus": "PLANNED"
+    },
+    {
+      "id": "R04.42",
+      "goal": "Creation studio",
+      "status": "IMPLEMENTED",
+      "changes": [
+        "12_STUDIO/developer/creation-studio: validation center, engine/level/asset/story/character/map/dialogue tabs, preview player via Host, JSON export, no publish control; excluded from release"
+      ],
+      "files": [
+        "12_STUDIO/developer/creation-studio/index.html",
+        "12_STUDIO/developer/creation-studio/studio.js",
+        "09_QA/titan_studio_qa.py"
+      ],
+      "tests": {
+        "chromium": "PASS",
+        "webkit": "PASS"
+      },
+      "limits": [
+        "Dev-only; file creation runs through the factory CLI, not the browser"
+      ],
+      "previousStatus": "PLANNED"
+    },
+    {
+      "id": "R04.43",
+      "goal": "Integrated production pipeline + two acceptance trials",
+      "status": "IMPLEMENTED",
+      "changes": [
+        "11_MAINTENANCE/pipeline.mjs: 11 stages to a READY_FOR_OWNER_REVIEW record",
+        "Trial 1: factory engine pz_sdk_trial_lanterns, 7 solver-verified levels, clean immutable package, byte-verified staging and activation in a test slot, browser conformance",
+        "Trial 2: Story-SDK journey trial_harbor (3 stations bound to the trial engine) played by touch taps with station saves, receipts, unlock order and persistence across browser restart"
+      ],
+      "files": [
+        "11_MAINTENANCE/pipeline.mjs",
+        "09_QA/titan-trials.html",
+        "09_QA/titan_trials_qa.py"
+      ],
+      "tests": {
+        "node": "pipeline 11/11 stages",
+        "chromium": "trials PASS",
+        "webkit": "trials PASS"
+      },
+      "limits": [
+        "Trial engine and journey are engineering artefacts, not library or story content; placeholder visuals and text"
       ],
       "previousStatus": "PLANNED"
     }

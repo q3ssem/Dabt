@@ -588,22 +588,77 @@
         {
           "id": "R04.36",
           "title": "عقود المحركات والقوالب وحقيبة التطوير",
-          "status": "PLANNED"
+          "status": "IMPLEMENTED",
+          "titan": {
+            "branch": "titan/r04-complete-engineering",
+            "files": [
+              "12_SDK/engine/define-engine.js",
+              "12_SDK/engine/conformance.js",
+              "12_SDK/README.md"
+            ],
+            "evidence": {
+              "node": "1",
+              "browser": "conformance 9/9 checks on the factory engine (Chromium+WebKit)"
+            },
+            "limits": [
+              "Existing R03 engines are not migrated to the SDK (legacy adapter covers them)"
+            ]
+          }
         },
         {
           "id": "R04.37",
           "title": "مكتبة ميكانيكيات اللعب والتفاعل",
-          "status": "PLANNED"
+          "status": "IMPLEMENTED",
+          "titan": {
+            "branch": "titan/r04-complete-engineering",
+            "files": [
+              "12_SDK/mechanics/index.js"
+            ],
+            "evidence": {
+              "node": "1"
+            },
+            "limits": [
+              "Opt-in; no mechanic imposed on specialised engines"
+            ]
+          }
         },
         {
           "id": "R04.38",
           "title": "مصنع المحركات والمراحل والتحقق من الحلول",
-          "status": "PLANNED"
+          "status": "IMPLEMENTED",
+          "titan": {
+            "branch": "titan/r04-complete-engineering",
+            "files": [
+              "12_SDK/factory/factory.mjs",
+              "12_SDK/factory/templates/toggle-grid.js"
+            ],
+            "evidence": {
+              "node": "1"
+            },
+            "limits": [
+              "One template; new mechanics still need hand-written rules, solver and tests",
+              "D8 needs human calibration"
+            ]
+          }
         },
         {
           "id": "R04.39",
           "title": "استوديو التصميم والأصول",
-          "status": "PLANNED"
+          "status": "IMPLEMENTED",
+          "titan": {
+            "branch": "titan/r04-complete-engineering",
+            "files": [
+              "12_SDK/assets/asset-studio.mjs",
+              "12_SDK/assets/image-info.js"
+            ],
+            "evidence": {
+              "node": "1",
+              "realContent": "634/634 match PIL"
+            },
+            "limits": [
+              "No compression/atlas generation; art production stays with the art workshops"
+            ]
+          }
         }
       ]
     },
@@ -614,12 +669,37 @@
         {
           "id": "R04.40",
           "title": "بناء القصص والفصول والخرائط والمهام",
-          "status": "PLANNED"
+          "status": "IMPLEMENTED",
+          "titan": {
+            "branch": "titan/r04-complete-engineering",
+            "files": [
+              "12_SDK/story/story-sdk.js"
+            ],
+            "evidence": {
+              "node": "1",
+              "browser": "trial journey played end to end"
+            },
+            "limits": [
+              "Atheran content not authored or imported (HOLD)"
+            ]
+          }
         },
         {
           "id": "R04.41",
           "title": "إدارة عالم القصص والشخصيات والتسلسل الزمني",
-          "status": "PLANNED"
+          "status": "IMPLEMENTED",
+          "titan": {
+            "branch": "titan/r04-complete-engineering",
+            "files": [
+              "12_SDK/story/world.js"
+            ],
+            "evidence": {
+              "node": "1"
+            },
+            "limits": [
+              "Atheran chronicle waits for approved packages"
+            ]
+          }
         }
       ]
     },
@@ -630,12 +710,43 @@
         {
           "id": "R04.42",
           "title": "استوديو التطوير المرئي والمعاينة",
-          "status": "PLANNED"
+          "status": "IMPLEMENTED",
+          "titan": {
+            "branch": "titan/r04-complete-engineering",
+            "files": [
+              "12_STUDIO/developer/creation-studio/index.html",
+              "12_STUDIO/developer/creation-studio/studio.js",
+              "09_QA/titan_studio_qa.py"
+            ],
+            "evidence": {
+              "chromium": "PASS",
+              "webkit": "PASS"
+            },
+            "limits": [
+              "Dev-only; file creation runs through the factory CLI, not the browser"
+            ]
+          }
         },
         {
           "id": "R04.43",
           "title": "خط الإنتاج والتغليف والتحقق والتنظيف",
-          "status": "PLANNED"
+          "status": "IMPLEMENTED",
+          "titan": {
+            "branch": "titan/r04-complete-engineering",
+            "files": [
+              "11_MAINTENANCE/pipeline.mjs",
+              "09_QA/titan-trials.html",
+              "09_QA/titan_trials_qa.py"
+            ],
+            "evidence": {
+              "node": "pipeline 11/11 stages",
+              "chromium": "trials PASS",
+              "webkit": "trials PASS"
+            },
+            "limits": [
+              "Trial engine and journey are engineering artefacts, not library or story content; placeholder visuals and text"
+            ]
+          }
         }
       ]
     }

@@ -42,7 +42,7 @@ test('R04.24 journeys are data; unlock rules, rewards and engines are validated'
  for(const bad of [j=>j.chapters[0].stations[1].unlock.after=['s9'],j=>j.chapters[0].stations[0].unlock.after=['s2'],j=>j.chapters[0].stations[1].reward='r1',j=>j.chapters[0].stations[0].engine='pz_unknown',j=>j.chapters[0].stations[0].lead='stranger']){const j=structuredClone(approved);bad(j);assert.throws(()=>validateJourney(j,{engines:new Set(['pz_pipes']),characters:new Set(['rawaa','noha'])}));}
 });
 test('R04.24 Atheran intake is registered on HOLD: validated, invisible and not playable',()=>{
- const athran=JSON.parse(readFileSync(new URL('../03_APPLICATION/content/journeys/athran.hold.json',import.meta.url),'utf8'));
+ const athran=JSON.parse(readFileSync(new URL('../08_STAGING/journeys/athran.hold.json',import.meta.url),'utf8'));
  const ids=athran.chapters.flatMap(c=>c.stations.map(s=>s.id));
  assert.equal(ids.length,24);assert(!ids.includes('ml10_15'));assert(athran.chapters.flatMap(c=>c.stations).every(s=>s.engine===null&&s.lead===null&&s.dialogue===null));assert.equal(athran.title,null);
  const routes=JSON.parse(readFileSync(new URL('../03_APPLICATION/content/routes.json',import.meta.url),'utf8'));
