@@ -37,10 +37,19 @@ with sync_playwright() as p:
     page.goto(base + '03_APPLICATION/index.html#library'); expect(page.locator('main h2')).to_be_visible()
     page.evaluate("location.hash='#puzzle/pz_aring'")
     page.wait_for_function("document.querySelector('.puzzle-runtime')?.shadowRoot?.children.length>1", timeout=20000)
-    # pick a public puzzle whose engine is NOT in the cache (prefetch timing differs between machines)
-    cached = page.evaluate("async()=>(await (await caches.open('mindlab6-sw-rc3-v1')).keys()).map(r=>new URL(r.url).pathname)")
+    # pick a public puzzle none of whose own files are cached, after background prefetch has settled
+    # (prefetch timing differs between machines; shared runtime files are cached by any puzzle)
+    keys = "async()=>(await (await caches.open('mindlab6-sw-rc3-v1')).keys()).map(r=>new URL(r.url).pathname)"
+    prev = -1
+    for _ in range(20):
+        cached = set(page.evaluate(keys))
+        if len(cached) == prev: break
+        prev = len(cached); page.wait_for_timeout(500)
     pkgs = json.load(open('04_PUZZLES/PACKAGE_MANIFESTS.json'))['packages']
-    cold = next(p['id'] for p in reversed(pkgs) if p['visibility'] == 'normal' and '/' + p['entry'] not in cached)  # shared runtime files are cached by any puzzle
+    from collections import Counter
+    use = Counter(c['path'] for p in pkgs for c in p['code'])
+    own = lambda p: [p['entry']] + [c['path'] for c in p['code'] if use[c['path']] == 1]
+    cold = next(p['id'] for p in reversed(pkgs) if p['visibility'] == 'normal' and p['id'] != 'pz_aring' and not any('/' + f in cached for f in own(p)))
     page.evaluate(f"location.hash='#puzzle/{cold}'")
     expect(page.locator('.runtime-mount')).to_contain_text('لا يتوفر دون اتصال', timeout=20000)
     page.goto(base + 'NEUROGENESIS/' + first.replace('./', '')); expect(page.locator('#round')).not_to_be_empty()
