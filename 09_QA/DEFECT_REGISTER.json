@@ -1,1 +1,36 @@
-[]
+[
+  {
+    "id": "R03-QA-001",
+    "source": "R03-OWNER-IPHONE-20261205-01",
+    "puzzleId": "pz_rush",
+    "category": "audio/controls",
+    "priority": "P1_PROVISIONAL",
+    "status": "OPEN_REPRO_REQUIRED",
+    "observation": "في موقف السيارات افعل الصوت ويختفي",
+    "ambiguity": "Whether sound control disappears, audible sound stops, or state reverts is not yet established.",
+    "acceptance": "Reproduce on same R03 source and integrated R04; clarify disappearing control vs sound vs mute state; synchronize global and runtime controls, verify touch activation and promised audio without altering unrelated engines.",
+    "target": "R04.06/R04.13/R04.25 integration"
+  },
+  {
+    "id": "R03-QA-002",
+    "source": "R03-OWNER-IPHONE-20261205-01",
+    "puzzleId": "pz_aring",
+    "category": "asset lifecycle/rendering",
+    "priority": "P1_PROVISIONAL",
+    "status": "OPEN_REPRO_REQUIRED",
+    "observation": "تضل الخلفيات والاصول",
+    "acceptance": "Determine whether duplicate visible layers within play, leftover layers after exit/re-entry or obsolete files in active package. Inspect DOM/CSS, image/resource refs and actual heap. Single active background and intended assets; no orphan roots after close; verify repeated navigation and replacement. Preserve original art/history and player saves.",
+    "target": "R04.10/R04.11/R04.13/R04.18 integration"
+  },
+  {
+    "id": "R03-UX-003",
+    "source": "R03-OWNER-IPHONE-20261205-01",
+    "puzzleId": "pz_aroot",
+    "category": "gameplay design",
+    "priority": "DEFERRED_ENHANCEMENT",
+    "status": "BACKLOG_OWNER_REQUESTED_LATER",
+    "observation": "جيد لكن يحتاج تحسين أسلوب اللعب لاحقًا",
+    "acceptance": "Review mechanics and difficulty with owner in SACRED POLISH; maintain identity and approved story station. No redesign now.",
+    "target": "SACRED POLISH"
+  }
+]

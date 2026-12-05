@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "reportId": "R03-OWNER-IPHONE-20261205-01",
+  "date": "2026-12-05",
+  "source": "owner manual report",
+  "preview": "R03",
+  "sourceCommit": "95b9326bd62f1687e7c91aec5052665bb22d8238",
+  "device": "iPhone; exact device/browser build not independently verified",
+  "scope": "partial qualitative user observations, not full acceptance or R04 certification",
+  "observations": [
+    {
+      "id": "pz_rush",
+      "title": "موقف السيارات",
+      "status": "ISSUE_REPORTED",
+      "note": "في موقف السيارات افعل الصوت ويختفي",
+      "clarification": "Whether sound control disappears, audible sound stops, or state reverts is not yet established.",
+      "defect": "R03-QA-001"
+    },
+    {
+      "id": "pz_pipe",
+      "title": "الأنابيب",
+      "status": "POSITIVE_PARTIAL",
+      "note": "جيد"
+    },
+    {
+      "id": "pz_aring",
+      "title": "شجرة الأسماء",
+      "status": "ISSUE_REPORTED",
+      "note": "تضل الخلفيات والاصول",
+      "defect": "R03-QA-002"
+    },
+    {
+      "id": "pz_pvalve",
+      "title": "صمامات الأعماق",
+      "status": "POSITIVE_PARTIAL",
+      "note": "التدوير جيد"
+    },
+    {
+      "id": "pz_aroot",
+      "title": "ممرات راعي الجذور",
+      "status": "POSITIVE_PARTIAL_WITH_ENHANCEMENT",
+      "note": "جيد لكن يحتاج تحسين أسلوب اللعب لاحقًا",
+      "defect": "R03-UX-003"
+    },
+    {
+      "id": "pz_abridge",
+      "title": "جسور الضباب",
+      "status": "POSITIVE_PARTIAL",
+      "note": "جيد"
+    },
+    {
+      "id": "pz_aecho",
+      "title": "مصدر الصوت",
+      "status": "POSITIVE_PARTIAL",
+      "note": "الصوت مسموع"
+    },
+    {
+      "id": "brain",
+      "title": "ألعاب العقل",
+      "status": "POSITIVE_PARTIAL",
+      "note": "جيد الاستجابة؛ النموذج المحدد غير مذكور"
+    }
+  ],
+  "audio": {
+    "initialMuteConfirmedByOwner": true,
+    "audibleConfirmedFor": [
+      "pz_aecho"
+    ],
+    "parkingIssueOpen": true
+  },
+  "notTested": [
+    "الليزر والمرايا",
+    "البحار السبعة",
+    "بقية اختبارات الضغط والحفظ والصوت والخروج والعودة غير المؤكدة"
+  ],
+  "heapMeasured": false,
+  "fullPhysicalQA": false,
+  "independentReproduction": false
+}

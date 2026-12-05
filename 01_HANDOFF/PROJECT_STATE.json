@@ -534,7 +534,8 @@
         "heapMeasured": false,
         "physicalDevice": false
       },
-      "realContentPlan": "09_QA/G03_REAL_CONTENT_DEVICE_QA_PLAN.md"
+      "realContentPlan": "09_QA/G03_REAL_CONTENT_DEVICE_QA_PLAN.md",
+      "ownerR03Evidence": "PARTIAL: source-of-sound audible; parking audio/control issue; tree retained background/assets; not R04 validation."
     },
     "r04FreePlay": {
       "status": "CI_PASS_ISOLATED",
@@ -550,6 +551,23 @@
       "persistentCache": false,
       "productionWiring": false,
       "verifiedRun": 47498709351
+    },
+    "r03OwnerQA": {
+      "status": "PARTIAL_OWNER_REPORT_OPEN_DEFECTS",
+      "report": "09_QA/R03_OWNER_IPHONE_20261205_01.json",
+      "reportedAreas": 8,
+      "positivePartial": 6,
+      "openDefects": [
+        "R03-QA-001",
+        "R03-QA-002"
+      ],
+      "deferredEnhancement": "R03-UX-003",
+      "audibleConfirmedFor": [
+        "pz_aecho"
+      ],
+      "fullPhysicalQA": false,
+      "heapMeasured": false,
+      "integratedR04Verified": false
     }
   },
   "handoverVerification": {

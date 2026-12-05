@@ -16,3 +16,6 @@ Open protected R03 in normal Safari, vertical iPhone 16 Plus, sound enabled and 
 
 ## D. Closure
 Node/browser fixture passes retained; real-content tests and measured memory trend, physical device touch/audio/lifecycle evidence separately required on integrated candidate. Owner approval after review. Reopen defects as needed. No publication or historical asset deletion.
+
+## Partial owner evidence — 2026-12-05
+R03_OWNER_IPHONE_20261205_01.json records 8 reported areas: 6 positive partial (including deferred roots gameplay improvement), 2 issues. Parking audio/control disappearance needs clarification, tree retained backgrounds/assets needs reproduction. Source of sound audible. Physical full checklist, actual heap and remaining tests still open. DEFECT_REGISTER.json contains R03-QA-001/002 and R03-UX-003. No R03/main modification.
