@@ -1,3 +1,4 @@
+import {bindFairResume} from '../fair-resume.mjs';
 import {createRound} from './session.mjs';
 const $=s=>document.querySelector(s),root=$('#round'),game=$('#game'),level=$('#level'),mode=$('#mode'),feedback=$('#feedback');
 const titles={NG06:'لا تنسَ!',NG09:'طي الورق',NG10:'محقق الأنماط',NG12:'عين الصقر',NG13:'أوركسترا الذاكرة',NG17:'ساحة التحويل'};
@@ -57,5 +58,5 @@ function render(){const v=round.view();root.replaceChildren();root.dataset.phase
  add('p',ar(v.index+1)+' / '+ar(v.total),'stat');add('p',v.item.rule===0?'القاعدة: الشكل':'القاعدة: النسيج','rule-banner');add('div',(v.item.shape?'◆':'●')+' '+(v.item.texture?'≋':'═'),'stimulus');const b=add('div','','response');btn(b,v.item.rule===0?'دائرة':'خطوط مستقيمة',()=>act('respond',{choice:0}),'response-0');btn(b,v.item.rule===0?'معيّن':'خطوط متموجة',()=>act('respond',{choice:1}),'response-1')
 }
 $('#start').onclick=newRound;game.onchange=()=>{selectMode();newRound()};level.onchange=newRound;mode.onchange=newRound;
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&round&&!['done','cancelled'].includes(round.view().phase)){clear();act('cancel')}});
+bindFairResume({getRound:()=>round,stop:clear,act,restart:newRound,redraw:render,notify:t=>{feedback.textContent=t}});
 window.addEventListener('pagehide',clear);selectMode();newRound();

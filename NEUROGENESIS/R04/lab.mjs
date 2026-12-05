@@ -1,3 +1,4 @@
+import {VOID_NOTICE} from '../fair-resume.mjs';
 import {createRound} from './session.mjs';
 import {createLogicDraft,resumableLogic} from './logic-draft.mjs';
 const $=s=>document.querySelector(s),root=$('#round'),feedback=$('#feedback'),game=$('#game'),level=$('#level');
@@ -115,7 +116,7 @@ function render(){
 function start(){cancelMotion();paused=false;log=[];drafts.clear();seed=(seed+1)>>>0;round=createRound(game.value,seed,Number(level.value));feedback.textContent='';render();root.focus({preventScroll:true})}
 $('#start').onclick=start;game.onchange=start;level.onchange=start;
 function background(){if(!round||paused||['done','cancelled'].includes(round.view().phase))return;cancelMotion();if(resumableLogic(round.view().id)){paused=true;drafts.write(round,log);render()}else act('cancel')}
-document.addEventListener('visibilitychange',()=>{if(document.hidden)background()});
+let voided=false;document.addEventListener('visibilitychange',()=>{if(document.hidden){const before=round?.view().phase;background();voided=!!round&&!paused&&round.view().phase==='cancelled'&&before!=='cancelled'}else if(voided){voided=false;start();feedback.textContent=VOID_NOTICE}});
 window.addEventListener('pagehide',background);
 const selected=new URLSearchParams(location.search).get('game');if([...game.options].some(o=>o.value===selected))game.value=selected;
 const restored=drafts.restore(game.value,Number(level.value));

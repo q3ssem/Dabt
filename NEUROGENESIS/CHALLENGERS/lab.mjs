@@ -1,3 +1,4 @@
+import {bindFairResume} from '../fair-resume.mjs';
 import {createRound} from './session.mjs';
 import {position} from './models.mjs';
 const $=s=>document.querySelector(s),root=$('#round'),game=$('#game'),level=$('#level'),mode=$('#mode'),feedback=$('#feedback');
@@ -22,4 +23,4 @@ function render(){
  btn(root,'اعبر',()=>{if(v.mode==='timed'&&(lastFrame===null||performance.now()-lastFrame>150)){act('cancel');return}act('cross')},'cross','action');if(v.mode==='practice')btn(root,'حرّك الحلقة خطوة',()=>act('step'),'step');
 }
 function animate(){const ticket=epoch;let origin=null,prev=null,key='';function tick(now){if(ticket!==epoch)return;let v=round.view();if(v.phase!=='play'||v.id!=='NG20')return;if(prev!==null&&now-prev>250){act('cancel');return}prev=now;lastFrame=now;const k=v.index+':'+v.strikes;if(key!==k){key=k;origin=now}const t=Math.floor((now-origin)/v.ring.tickMs);if(t!==v.tick){round.dispatch({type:'frame',tick:t});const next=round.view();if(next.phase!=='play'||next.index!==v.index||next.strikes!==v.strikes){render()}else{const r=root.querySelector('.ring'),a=position(next.ring,next.tick)*360/next.ring.period,half=(next.ring.half+.5)*360/next.ring.period;if(r)r.style.setProperty('--start',(a-half)+'deg')}}if(round.view().phase==='play')raf=requestAnimationFrame(tick)}raf=requestAnimationFrame(tick)}
-$('#start').onclick=newRound;game.onchange=()=>{selectMode();newRound()};level.onchange=newRound;mode.onchange=newRound;document.addEventListener('visibilitychange',()=>{if(document.hidden&&round&&!['done','cancelled'].includes(round.view().phase)){stop();act('cancel')}});window.addEventListener('pagehide',stop);selectMode();newRound();
+$('#start').onclick=newRound;game.onchange=()=>{selectMode();newRound()};level.onchange=newRound;mode.onchange=newRound;bindFairResume({getRound:()=>round,stop,act,restart:newRound,redraw:render,notify:t=>{feedback.textContent=t}});window.addEventListener('pagehide',stop);selectMode();newRound();
