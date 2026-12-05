@@ -74,3 +74,5 @@ import './journey-progress.test.js';
 import './g03-r04-core.test.js';
 
 import './g03-r04-save.test.js';
+
+import './g03-extensibility.test.js';

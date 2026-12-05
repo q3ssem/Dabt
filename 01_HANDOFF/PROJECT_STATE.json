@@ -340,7 +340,7 @@
       }
     },
     "r04Save": {
-      "status": "IMPLEMENTED_CI_PENDING",
+      "status": "CI_PASS",
       "testsAdded": 10,
       "expectedCoreTests": 61,
       "legacyKeyUnchanged": true,
@@ -349,7 +349,45 @@
       "receiptIssuance": false,
       "storageMigration": false,
       "previewChanged": false,
-      "next": "R04.03: design trusted station completion and recovery contract; no production unlocks until owner approval."
+      "next": "R04.03: design trusted station completion and recovery contract; no production unlocks until owner approval.",
+      "verifiedRun": {
+        "id": 47494787615,
+        "core": "61/61",
+        "lab": "16/16",
+        "chromium": "PASS",
+        "webkit": "PASS"
+      }
+    },
+    "extensibility": {
+      "status": "FOUNDATION_IMPLEMENTED_CI_PENDING",
+      "ownerDecision": "Story D8 only; optional multi-level free play; bounded preload; clean replacement",
+      "planned": [
+        {
+          "id": "R04.08",
+          "scope": "MULTI_LEVEL_ENGINE_CONTRACT"
+        },
+        {
+          "id": "R04.09",
+          "scope": "VERSIONED_CACHE_PRELOAD"
+        },
+        {
+          "id": "R04.10",
+          "scope": "CLEAN_PACKAGE_REPLACEMENT"
+        }
+      ],
+      "implemented": [
+        "package manifest validation",
+        "free level identity keys",
+        "replacement inventory diff",
+        "bounded speculative preload pool"
+      ],
+      "testsAdded": 9,
+      "expectedCore": 70,
+      "expectedLab": 16,
+      "productionWiring": false,
+      "actualDeletion": false,
+      "publishedPreviewChanged": false,
+      "next": "Continue R04.03 station receipts; then finish extensibility in R04.08–10 before release candidate."
     }
   },
   "handoverVerification": {
