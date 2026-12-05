@@ -57,8 +57,9 @@
     {
       "id": "brain",
       "title": "ألعاب العقل",
-      "status": "POSITIVE_PARTIAL",
-      "note": "جيد الاستجابة؛ النموذج المحدد غير مذكور"
+      "status": "POSITIVE_RESPONSE_WITH_BACKGROUND_ISSUE",
+      "note": "جيد الاستجابة، لكن الجولة تغلق عند الخروج من Safari/تطبيق الشاشة الرئيسية.",
+      "defect": "R03-QA-004"
     }
   ],
   "audio": {
@@ -75,5 +76,6 @@
   ],
   "heapMeasured": false,
   "fullPhysicalQA": false,
-  "independentReproduction": false
+  "independentReproduction": false,
+  "launchMode": "iOS Add to Home Screen (owner reported)"
 }

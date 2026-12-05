@@ -19,3 +19,7 @@ Node/browser fixture passes retained; real-content tests and measured memory tre
 
 ## Partial owner evidence — 2026-12-05
 R03_OWNER_IPHONE_20261205_01.json records 8 reported areas: 6 positive partial (including deferred roots gameplay improvement), 2 issues. Parking audio/control disappearance needs clarification, tree retained backgrounds/assets needs reproduction. Source of sound audible. Physical full checklist, actual heap and remaining tests still open. DEFECT_REGISTER.json contains R03-QA-001/002 and R03-UX-003. No R03/main modification.
+
+
+## Add to Home Screen clarification
+Owner uses iOS home-screen launch and reports brain rounds close when backgrounding. R03 code review confirms deliberate cancellation on hidden document in all four research labs. Track R03-QA-004; test local pause/resume and interruption handling according to each game’s rules; do not count interrupted timed research scores. OS eviction may require restoration from durable local checkpoint; do not promise uninterrupted execution. No R03 modifications.

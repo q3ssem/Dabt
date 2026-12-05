@@ -32,5 +32,26 @@
     "observation": "جيد لكن يحتاج تحسين أسلوب اللعب لاحقًا",
     "acceptance": "Review mechanics and difficulty with owner in SACRED POLISH; maintain identity and approved story station. No redesign now.",
     "target": "SACRED POLISH"
+  },
+  {
+    "id": "R03-QA-004",
+    "source": "owner clarification 2026-12-05",
+    "puzzleId": "NEUROGENESIS",
+    "category": "background lifecycle/resume",
+    "priority": "P1_PROVISIONAL",
+    "status": "OPEN_CODE_CAUSE_IDENTIFIED_DEVICE_REPRO_PENDING",
+    "observation": "عند مغادرة Safari ثم العودة، ألعاب العقل تغلق؛ المستخدم يشغل الموقع من أيقونة مضافة للشاشة الرئيسية.",
+    "codeEvidence": {
+      "sourceCommit": "95b9326bd62f1687e7c91aec5052665bb22d8238",
+      "files": [
+        "NEUROGENESIS/R04/lab.mjs",
+        "NEUROGENESIS/WAVE_2/lab.mjs",
+        "NEUROGENESIS/WAVE_3/lab.mjs",
+        "NEUROGENESIS/CHALLENGERS/lab.mjs"
+      ],
+      "finding": "All four visibilitychange handlers cancel active rounds on document.hidden; pagehide stops motion/timers. This explains round cancellation, not necessarily a full app process closure."
+    },
+    "acceptance": "Distinguish explicit exit from backgrounding. Checkpoint eligible rounds locally, pause timers/audio, display resume or restart on foreground, preserve route where possible after OS eviction. For timed/research rounds whose validity is affected, mark interrupted and offer restart or unscored practice; do not silently award or alter scores. Test home-screen launch, app switch, lock/unlock, pagehide/pageshow, OS reload, no duplicate timers or audio; device retest required.",
+    "target": "NEUROGENESIS + R04.06/R04.29"
   }
 ]
