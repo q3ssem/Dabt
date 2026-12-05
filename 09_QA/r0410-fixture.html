@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>R04.10 fixture</title></head>
+<body><main id="stage"></main>
+<script type="module">
+// TITAN R04.10 browser fixture: real HTTP bytes, real crypto.subtle, real DOM via the existing Host.
+import {createPackageReader} from '../02_CORE/package-reader.js';
+import {createPackageSlot,registerPackageSlot} from '../02_CORE/package-slot.js';
+import {Registry} from '../02_CORE/registry.js';
+import {Host} from '../02_CORE/host.js';
+const base=new URL('./fixtures/r0410/',location.href);
+const load=async name=>(await fetch(new URL(name+'.manifest.json',base))).json();
+const readerFor=(m,dir=m.version)=>createPackageReader(m,new URL('src/'+dir+'/',base).href);
+const out={errors:[]};
+try{
+ const [v1,v2,bad]=await Promise.all([load('v1'),load('v2'),load('v2bad')]);
+ const storage={getItem:k=>localStorage.getItem(k),setItem:(k,v)=>localStorage.setItem(k,v)};
+ const slot=await createPackageSlot({initial:v1,known:[v2],approved:['pz_fixture@v2'],storage});
+ out.bootActive=slot.status().active.version;out.boot=slot.status().boot;
+ // Integrity-bound import: the entry is imported from verified bytes, never re-fetched by URL.
+ const importer=async m=>{const bytes=await readerFor(m).read(m.entry);const url=URL.createObjectURL(new Blob([bytes],{type:'text/javascript'}));try{return await import(url)}finally{URL.revokeObjectURL(url)}};
+ const registry=new Registry();registerPackageSlot(registry,slot,importer);
+ const host=new Host(registry,{}),stage=document.getElementById('stage');
+ const paint=()=>{const root=stage.querySelector('.puzzle-runtime');const bg=slot.status().active.version==='v1'?'assets/bg-old.svg':'assets/bg-new.svg';if(root)root.style.backgroundImage='url("'+new URL('src/'+slot.status().active.version+'/'+bg,base).href+'")'};
+ // A wrong digest must reject the candidate after a real HTTP read.
+ out.badStage=(await slot.stage(bad,readerFor(bad,'v2'))).status;
+ if(out.bootActive==='v1'){
+  await host.open('pz_fixture',stage);paint();
+  out.stage=(await slot.stage(v2,readerFor(v2))).status;
+  out.request=slot.requestActivation().status;
+  out.duringSession=stage.querySelector('.r0410-board')?.dataset.revision;
+  host.close();out.afterClose=slot.status().active.version;
+ }
+ await host.open('pz_fixture',stage);paint();
+ out.reopenRevision=stage.querySelector('.r0410-board')?.dataset.revision;
+ out.oldBackgroundInDom=stage.innerHTML.includes('bg-old');
+ host.close();
+ let maxRoots=0;
+ for(let i=0;i<30;i++){slot.requestRollback();await host.open('pz_fixture',stage);paint();maxRoots=Math.max(maxRoots,stage.querySelectorAll('.puzzle-runtime').length);host.close();}
+ out.cycles=30;out.maxRoots=maxRoots;out.rootsAfter=stage.children.length;out.openSessions=slot.status().openSessions;out.finalActive=slot.status().active.version;
+ out.history=slot.history().length;
+}catch(e){out.errors.push(String(e?.stack||e));}
+window.__r0410=out;
+</script></body></html>

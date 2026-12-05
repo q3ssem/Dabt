@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "updated": "2026-12-05",
+  "contracts": [
+    {
+      "contract": "package manifest schema 1",
+      "by": "02_CORE/package-contract.js",
+      "consumers": [
+        "package-reader",
+        "package-slot",
+        "package-output"
+      ]
+    },
+    {
+      "contract": "Registry entry {id, version=story save revision}",
+      "by": "registerPackageSlot",
+      "note": "Host and SaveStore unchanged"
+    },
+    {
+      "contract": "package pointer journal v1",
+      "key": "mindlab6:package-pointer:v1:<id>",
+      "note": "independent from save keys; never erased automatically"
+    }
+  ],
+  "replacementRules": {
+    "sameStoryLevelAndRevision": "compatible, saves kept",
+    "storyRevisionChanged": "refused until approved migration (R04.16)",
+    "freeLevelRevisionChanged": "compatible, reported as new-revision",
+    "versionReusedWithDifferentContent": "refused"
+  }
+}

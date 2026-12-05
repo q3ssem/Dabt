@@ -30,7 +30,8 @@
       "branch": "qa/r03-owner-polish-20261205",
       "commit": "49a1c7ea2840de483710483a55b987a17e0e603e",
       "scope": "Flat comparison surfaces and shared shadow cleanup; exact reported visual retention not yet reproduced."
-    }
+    },
+    "titanNote": "2026-12-05 TITAN R04.10: package-slot activation at session boundary + clean output builder implemented and verified on a fixture package (single root, old background excluded after switch, Chromium/WebKit). pz_aring itself is not yet packaged or re-tested; defect remains open."
   },
   {
     "id": "R03-UX-003",

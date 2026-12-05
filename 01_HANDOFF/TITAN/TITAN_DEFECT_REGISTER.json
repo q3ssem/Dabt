@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "defects": [
+    {
+      "id": "TITAN-ENV-001",
+      "status": "OPEN",
+      "summary": "Session GitHub token invalid: Actions results cannot be read or dispatched from the TITAN session",
+      "impact": "CI evidence must be verified by the owner or another session"
+    },
+    {
+      "id": "TITAN-R0410-001",
+      "status": "OPEN",
+      "summary": "Integrity-bound Blob import does not support relative imports inside an engine entry",
+      "impact": "Multi-module engines need a bundled entry or a verified import map before packaging"
+    },
+    {
+      "id": "TITAN-R0410-002",
+      "status": "OPEN",
+      "summary": "freeLevelKey includes package version, so free-play saves would not carry across a clean package update",
+      "impact": "Must be resolved in R04.16 save guard before free levels ship; story saves are unaffected (save contract uses story revision)"
+    }
+  ],
+  "linked": [
+    "R03-QA-002 (09_QA/DEFECT_REGISTER.json) — still open"
+  ]
+}

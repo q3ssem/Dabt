@@ -69,7 +69,19 @@
         {
           "id": "R04.10",
           "title": "الاستبدال النظيف",
-          "status": "FOUNDATION_CI_PASS"
+          "status": "IMPLEMENTED",
+          "titan": {
+            "branch": "titan/r04-complete-engineering",
+            "evidence": "local Node 127/127 + lab 16/16; Chromium and WebKit 8/8 scripts each incl. replacement_qa.py (2026-12-05). CI pending on push.",
+            "integration": "NOT_INTEGRATED: no real engine is packaged yet; 03_APPLICATION and R03 unchanged.",
+            "files": [
+              "02_CORE/package-slot.js",
+              "11_MAINTENANCE/package-output.mjs",
+              "09_QA/g03-r04-replacement.test.js",
+              "09_QA/r0410-fixture.html",
+              "09_QA/replacement_qa.py"
+            ]
+          }
         }
       ]
     },
@@ -299,7 +311,7 @@
       ]
     }
   ],
-  "next": "R04.10",
+  "next": "TITAN: R04.10 implemented on titan/r04-complete-engineering (isolated). Next: CI evidence for R04.10, then R04.11 asset tracker with a real reference scanner, then R04.12.",
   "baseline": "R03 remains unchanged",
   "closure": "CI_PASS_ISOLATED does not mean production wiring or owner acceptance. FOUNDATION_CI_PASS is not completion.",
   "deferred": {

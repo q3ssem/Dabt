@@ -44,7 +44,7 @@
   "physicalDevice": "NOT_EXECUTED",
   "memoryMeasurement": "NOT_EXECUTED",
   "release": "not-published",
-  "next": "Owner physical iPhone retest on corrected permanent preview; full brain interruption coverage and actual memory measurements remain; R04.10 next after review.",
+  "next": "TITAN: verify CI for R04.10 on titan/r04-complete-engineering, then R04.11 asset tracker with real reference scan. Owner iPhone retest of R03 preview, heap measurement and full brain-game interruption coverage remain.",
   "g03": {
     "puzzleIdentities": 86,
     "historicalVisible": 72,
@@ -665,5 +665,11 @@
     "method": "GitHub Actions job logs and Drive metadata; no new local execution",
     "activePuzzleImports": "0 per project state; no import performed in this handover",
     "decision": "One D8 target level, light only; see governance constitution and Design Cards Rev 02 (2026-12-03). No self-approval."
+  },
+  "titan": {
+    "branch": "titan/r04-complete-engineering",
+    "base": "5d9e79056df984a675e7e5726b89e24ebf0a2df8",
+    "records": "01_HANDOFF/TITAN/",
+    "R04.10": "IMPLEMENTED (local Node 127/127, lab 16/16, Chromium+WebKit 8/8; CI pending; not integrated with real content)"
   }
 }

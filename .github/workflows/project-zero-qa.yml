@@ -1,7 +1,7 @@
 name: Project Zero QA
 on:
   push:
-    branches: [project-zero-v6]
+    branches: [project-zero-v6, 'titan/**']
   workflow_dispatch:
 permissions:
   contents: read
@@ -42,6 +42,7 @@ jobs:
           done
           /tmp/mindlab-qa/bin/python 09_QA/browser_qa.py ${{ matrix.engine }}
           /tmp/mindlab-qa/bin/python 09_QA/shell_qa.py ${{ matrix.engine }}
+          /tmp/mindlab-qa/bin/python 09_QA/replacement_qa.py ${{ matrix.engine }}
           /tmp/mindlab-qa/bin/python 07_LAB/NEUROGENESIS/R03/browser_qa.py ${{ matrix.engine }}
           /tmp/mindlab-qa/bin/python 07_LAB/NEUROGENESIS/R04/browser_qa.py ${{ matrix.engine }}
           /tmp/mindlab-qa/bin/python 07_LAB/NEUROGENESIS/WAVE_2/browser_qa.py ${{ matrix.engine }}

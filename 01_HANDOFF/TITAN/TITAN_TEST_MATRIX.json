@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "updated": "2026-12-05",
+  "runs": [
+    {
+      "commit": "5d9e790 (baseline)",
+      "node": "113/113",
+      "lab": "16/16",
+      "chromium": "browser_qa PASS",
+      "webkit": "browser_qa PASS",
+      "where": "local"
+    },
+    {
+      "commit": "TITAN R04.10",
+      "node": "127/127",
+      "lab": "16/16",
+      "chromium": [
+        "browser_qa",
+        "shell_qa",
+        "replacement_qa",
+        "neuro R03",
+        "neuro R04",
+        "wave2",
+        "wave3",
+        "challengers"
+      ],
+      "webkit": [
+        "browser_qa",
+        "shell_qa",
+        "replacement_qa",
+        "neuro R03",
+        "neuro R04",
+        "wave2",
+        "wave3",
+        "challengers"
+      ],
+      "result": "all PASS",
+      "where": "local",
+      "ci": "pending"
+    }
+  ],
+  "notExecuted": [
+    "JS heap / native memory",
+    "physical iPhone 16 Plus",
+    "audible sound",
+    "272-check visual audit (lives on qa/r03-owner-polish-20261205, not this branch)"
+  ]
+}
