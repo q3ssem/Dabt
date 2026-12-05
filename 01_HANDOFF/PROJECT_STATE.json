@@ -42,9 +42,9 @@
     "cyclesPerBrowser": 30
   },
   "physicalDevice": "NOT_EXECUTED",
-  "memoryMeasurement": "NOT_EXECUTED",
+  "memoryMeasurement": "Chromium real-content heap measured (09_QA/TITAN_MEMORY_EVIDENCE_R03.json); WebKit and physical device NOT_EXECUTED",
   "release": "not-published",
-  "next": "TITAN: verify CI for R04.10 on titan/r04-complete-engineering, then R04.11 asset tracker with real reference scan. Owner iPhone retest of R03 preview, heap measurement and full brain-game interruption coverage remain.",
+  "next": "Owner review of TITAN; then integration wave (see TITAN_FINAL_HANDOVER.md §13). Atheran HOLD.",
   "g03": {
     "puzzleIdentities": 86,
     "historicalVisible": 72,
@@ -670,6 +670,9 @@
     "branch": "titan/r04-complete-engineering",
     "base": "5d9e79056df984a675e7e5726b89e24ebf0a2df8",
     "records": "01_HANDOFF/TITAN/",
-    "R04.10": "CI_PASS_ISOLATED — GitHub Actions run 47510770378 on 2b8f88c: core, browser (chromium), browser (webkit) = success (conclusions read via public API; job logs not readable); not integrated with real content"
+    "status": "READY_FOR_OWNER_REVIEW",
+    "ci": "47514685754 success (7051236)",
+    "phases": "42/42 active with CI-passing code (39 CI_PASS_ISOLATED, 2 CI_PASS, 1 INTEGRATION_QA_PASS); 0 integrated for players; 0 owner-approved; R04.31 DEFERRED_OWNER",
+    "handover": "01_HANDOFF/TITAN/TITAN_FINAL_HANDOVER.md"
   }
 }

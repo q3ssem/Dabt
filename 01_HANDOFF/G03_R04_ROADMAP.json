@@ -131,7 +131,7 @@
         {
           "id": "R04.11",
           "title": "التنظيف الذكي وإدارة الأصول",
-          "status": "IMPLEMENTED",
+          "status": "CI_PASS_ISOLATED",
           "titan": {
             "branch": "titan/r04-complete-engineering",
             "files": [
@@ -146,13 +146,14 @@
             "limits": [
               "No deletion performed; candidates need owner review",
               "Heuristic patterns are conservative; manual review per puzzle before any fix"
-            ]
+            ],
+            "ci": "GitHub Actions run 47514685754 on 7051236: core (Node 169 + lab 16 + R04.18 gate) and browser chromium/webkit (all suites incl. visual gate, pipeline trials, studio) = success"
           }
         },
         {
           "id": "R04.12",
           "title": "إدارة الحزم والإصدارات والتراجع",
-          "status": "IMPLEMENTED",
+          "status": "CI_PASS_ISOLATED",
           "titan": {
             "branch": "titan/r04-complete-engineering",
             "files": [
@@ -164,13 +165,14 @@
             },
             "limits": [
               "Approval records are data from the release process; no UI yet (R04.17)"
-            ]
+            ],
+            "ci": "GitHub Actions run 47514685754 on 7051236: core (Node 169 + lab 16 + R04.18 gate) and browser chromium/webkit (all suites incl. visual gate, pipeline trials, studio) = success"
           }
         },
         {
           "id": "R04.13",
           "title": "عزل الأعطال والتصاميم",
-          "status": "IMPLEMENTED",
+          "status": "CI_PASS_ISOLATED",
           "titan": {
             "branch": "titan/r04-complete-engineering",
             "files": [
@@ -185,13 +187,14 @@
             },
             "limits": [
               "Boundary not yet wired into Host; R03 runtime unchanged"
-            ]
+            ],
+            "ci": "GitHub Actions run 47514685754 on 7051236: core (Node 169 + lab 16 + R04.18 gate) and browser chromium/webkit (all suites incl. visual gate, pipeline trials, studio) = success"
           }
         },
         {
           "id": "R04.14",
           "title": "اللعب دون اتصال",
-          "status": "IMPLEMENTED",
+          "status": "CI_PASS_ISOLATED",
           "titan": {
             "branch": "titan/r04-complete-engineering",
             "files": [
@@ -204,7 +207,8 @@
             },
             "limits": [
               "Service worker update/rollback not tested; existing R03 sw untouched"
-            ]
+            ],
+            "ci": "GitHub Actions run 47514685754 on 7051236: core (Node 169 + lab 16 + R04.18 gate) and browser chromium/webkit (all suites incl. visual gate, pipeline trials, studio) = success"
           }
         }
       ]
@@ -216,7 +220,7 @@
         {
           "id": "R04.15",
           "title": "المراجعة البصرية الآلية",
-          "status": "IMPLEMENTED",
+          "status": "CI_PASS_ISOLATED",
           "titan": {
             "branch": "titan/r04-complete-engineering",
             "files": [
@@ -230,13 +234,14 @@
             "limits": [
               "Geometry evidence only; human visual review still required",
               "Text scale applies to rem sizes only"
-            ]
+            ],
+            "ci": "GitHub Actions run 47514685754 on 7051236: core (Node 169 + lab 16 + R04.18 gate) and browser chromium/webkit (all suites incl. visual gate, pipeline trials, studio) = success"
           }
         },
         {
           "id": "R04.16",
           "title": "حماية الحفظ وترحيله",
-          "status": "IMPLEMENTED",
+          "status": "CI_PASS_ISOLATED",
           "titan": {
             "branch": "titan/r04-complete-engineering",
             "files": [
@@ -248,13 +253,14 @@
             },
             "limits": [
               "Not yet wired into SaveStore/Host; existing keys unchanged"
-            ]
+            ],
+            "ci": "GitHub Actions run 47514685754 on 7051236: core (Node 169 + lab 16 + R04.18 gate) and browser chromium/webkit (all suites incl. visual gate, pipeline trials, studio) = success"
           }
         },
         {
           "id": "R04.17",
           "title": "لوحة التحكم الهندسية",
-          "status": "IMPLEMENTED",
+          "status": "CI_PASS_ISOLATED",
           "titan": {
             "branch": "titan/r04-complete-engineering",
             "files": [
@@ -270,7 +276,8 @@
             },
             "limits": [
               "No access control: protected preview hosting is the owner's deployment decision"
-            ]
+            ],
+            "ci": "GitHub Actions run 47514685754 on 7051236: core (Node 169 + lab 16 + R04.18 gate) and browser chromium/webkit (all suites incl. visual gate, pipeline trials, studio) = success"
           }
         }
       ]
@@ -282,7 +289,7 @@
         {
           "id": "R04.18",
           "title": "التنظيف الإلزامي بعد التحديث",
-          "status": "IMPLEMENTED",
+          "status": "CI_PASS_ISOLATED",
           "titan": {
             "branch": "titan/r04-complete-engineering",
             "files": [
@@ -295,7 +302,8 @@
             },
             "limits": [
               "Release build covers the project-zero shell; R03 combined preview has its own deployment path"
-            ]
+            ],
+            "ci": "GitHub Actions run 47514685754 on 7051236: core (Node 169 + lab 16 + R04.18 gate) and browser chromium/webkit (all suites incl. visual gate, pipeline trials, studio) = success"
           }
         }
       ]
@@ -307,7 +315,7 @@
         {
           "id": "R04.19",
           "title": "محرك اللغات والترجمة",
-          "status": "IMPLEMENTED",
+          "status": "CI_PASS_ISOLATED",
           "titan": {
             "branch": "titan/r04-complete-engineering",
             "files": [
@@ -319,13 +327,14 @@
             },
             "limits": [
               "No English catalogue for real content yet; puzzle text still lives inside engines"
-            ]
+            ],
+            "ci": "GitHub Actions run 47514685754 on 7051236: core (Node 169 + lab 16 + R04.18 gate) and browser chromium/webkit (all suites incl. visual gate, pipeline trials, studio) = success"
           }
         },
         {
           "id": "R04.20",
           "title": "محرك الخطوط وتخصيص النص",
-          "status": "IMPLEMENTED",
+          "status": "CI_PASS_ISOLATED",
           "titan": {
             "branch": "titan/r04-complete-engineering",
             "files": [
@@ -337,13 +346,14 @@
             },
             "limits": [
               "Engines must read the variables; R03 engines use fixed sizes"
-            ]
+            ],
+            "ci": "GitHub Actions run 47514685754 on 7051236: core (Node 169 + lab 16 + R04.18 gate) and browser chromium/webkit (all suites incl. visual gate, pipeline trials, studio) = success"
           }
         },
         {
           "id": "R04.21",
           "title": "إتاحة الوصول",
-          "status": "IMPLEMENTED",
+          "status": "CI_PASS_ISOLATED",
           "titan": {
             "branch": "titan/r04-complete-engineering",
             "files": [
@@ -355,7 +365,8 @@
             },
             "limits": [
               "Screen-reader testing with VoiceOver not executed"
-            ]
+            ],
+            "ci": "GitHub Actions run 47514685754 on 7051236: core (Node 169 + lab 16 + R04.18 gate) and browser chromium/webkit (all suites incl. visual gate, pipeline trials, studio) = success"
           }
         }
       ]
@@ -367,7 +378,7 @@
         {
           "id": "R04.22",
           "title": "المكونات المشتركة",
-          "status": "IMPLEMENTED",
+          "status": "CI_PASS_ISOLATED",
           "titan": {
             "branch": "titan/r04-complete-engineering",
             "files": [
@@ -381,13 +392,14 @@
             },
             "limits": [
               "Not yet adopted by the shell (app.js unchanged)"
-            ]
+            ],
+            "ci": "GitHub Actions run 47514685754 on 7051236: core (Node 169 + lab 16 + R04.18 gate) and browser chromium/webkit (all suites incl. visual gate, pipeline trials, studio) = success"
           }
         },
         {
           "id": "R04.23",
           "title": "الهوية البصرية المركزية",
-          "status": "IMPLEMENTED",
+          "status": "CI_PASS_ISOLATED",
           "titan": {
             "branch": "titan/r04-complete-engineering",
             "files": [
@@ -400,13 +412,14 @@
             },
             "limits": [
               "Final art direction stays with the art workshops"
-            ]
+            ],
+            "ci": "GitHub Actions run 47514685754 on 7051236: core (Node 169 + lab 16 + R04.18 gate) and browser chromium/webkit (all suites incl. visual gate, pipeline trials, studio) = success"
           }
         },
         {
           "id": "R04.24",
           "title": "مدير الرحلات والمحتوى",
-          "status": "IMPLEMENTED",
+          "status": "CI_PASS_ISOLATED",
           "titan": {
             "branch": "titan/r04-complete-engineering",
             "files": [
@@ -418,13 +431,14 @@
             },
             "limits": [
               "Atheran content binding waits for owner approval of final packages"
-            ]
+            ],
+            "ci": "GitHub Actions run 47514685754 on 7051236: core (Node 169 + lab 16 + R04.18 gate) and browser chromium/webkit (all suites incl. visual gate, pipeline trials, studio) = success"
           }
         },
         {
           "id": "R04.25",
           "title": "الإعدادات المركزية",
-          "status": "IMPLEMENTED",
+          "status": "CI_PASS_ISOLATED",
           "titan": {
             "branch": "titan/r04-complete-engineering",
             "files": [
@@ -436,7 +450,8 @@
             },
             "limits": [
               "No settings screen in the shell yet"
-            ]
+            ],
+            "ci": "GitHub Actions run 47514685754 on 7051236: core (Node 169 + lab 16 + R04.18 gate) and browser chromium/webkit (all suites incl. visual gate, pipeline trials, studio) = success"
           }
         }
       ]
@@ -448,7 +463,7 @@
         {
           "id": "R04.26",
           "title": "التلميحات المتدرجة",
-          "status": "IMPLEMENTED",
+          "status": "CI_PASS_ISOLATED",
           "titan": {
             "branch": "titan/r04-complete-engineering",
             "files": [
@@ -459,13 +474,14 @@
             },
             "limits": [
               "Engines must implement hintFor(state,tier); R03 engines use their own hint logic"
-            ]
+            ],
+            "ci": "GitHub Actions run 47514685754 on 7051236: core (Node 169 + lab 16 + R04.18 gate) and browser chromium/webkit (all suites incl. visual gate, pipeline trials, studio) = success"
           }
         },
         {
           "id": "R04.27",
           "title": "التعليم التفاعلي",
-          "status": "IMPLEMENTED",
+          "status": "CI_PASS_ISOLATED",
           "titan": {
             "branch": "titan/r04-complete-engineering",
             "files": [
@@ -476,13 +492,14 @@
             },
             "limits": [
               "No tutorial content authored (content workshops)"
-            ]
+            ],
+            "ci": "GitHub Actions run 47514685754 on 7051236: core (Node 169 + lab 16 + R04.18 gate) and browser chromium/webkit (all suites incl. visual gate, pipeline trials, studio) = success"
           }
         },
         {
           "id": "R04.28",
           "title": "إحصائيات اللعب المحلية",
-          "status": "IMPLEMENTED",
+          "status": "CI_PASS_ISOLATED",
           "titan": {
             "branch": "titan/r04-complete-engineering",
             "files": [
@@ -493,13 +510,14 @@
             },
             "limits": [
               "Not wired into Host yet"
-            ]
+            ],
+            "ci": "GitHub Actions run 47514685754 on 7051236: core (Node 169 + lab 16 + R04.18 gate) and browser chromium/webkit (all suites incl. visual gate, pipeline trials, studio) = success"
           }
         },
         {
           "id": "R04.29",
           "title": "الاستئناف والمفضلة",
-          "status": "IMPLEMENTED",
+          "status": "CI_PASS_ISOLATED",
           "titan": {
             "branch": "titan/r04-complete-engineering",
             "files": [
@@ -512,13 +530,14 @@
             },
             "limits": [
               "Brain-game labs still cancel on hide (R03-QA-004); integration per game pending"
-            ]
+            ],
+            "ci": "GitHub Actions run 47514685754 on 7051236: core (Node 169 + lab 16 + R04.18 gate) and browser chromium/webkit (all suites incl. visual gate, pipeline trials, studio) = success"
           }
         },
         {
           "id": "R04.30",
           "title": "مولد المراحل",
-          "status": "IMPLEMENTED",
+          "status": "CI_PASS_ISOLATED",
           "titan": {
             "branch": "titan/r04-complete-engineering",
             "files": [
@@ -529,7 +548,8 @@
             },
             "limits": [
               "Other engines need their own solver adapters"
-            ]
+            ],
+            "ci": "GitHub Actions run 47514685754 on 7051236: core (Node 169 + lab 16 + R04.18 gate) and browser chromium/webkit (all suites incl. visual gate, pipeline trials, studio) = success"
           }
         }
       ]
@@ -546,7 +566,7 @@
         {
           "id": "R04.32",
           "title": "النسخ الاحتياطي والاستعادة المحلية",
-          "status": "IMPLEMENTED",
+          "status": "CI_PASS_ISOLATED",
           "titan": {
             "branch": "titan/r04-complete-engineering",
             "files": [
@@ -557,13 +577,14 @@
             },
             "limits": [
               "No file picker UI yet"
-            ]
+            ],
+            "ci": "GitHub Actions run 47514685754 on 7051236: core (Node 169 + lab 16 + R04.18 gate) and browser chromium/webkit (all suites incl. visual gate, pipeline trials, studio) = success"
           }
         },
         {
           "id": "R04.33",
           "title": "الفحص الذاتي والإصلاح الآمن",
-          "status": "IMPLEMENTED",
+          "status": "CI_PASS_ISOLATED",
           "titan": {
             "branch": "titan/r04-complete-engineering",
             "files": [
@@ -574,7 +595,8 @@
             },
             "limits": [
               "Not run at app start yet"
-            ]
+            ],
+            "ci": "GitHub Actions run 47514685754 on 7051236: core (Node 169 + lab 16 + R04.18 gate) and browser chromium/webkit (all suites incl. visual gate, pipeline trials, studio) = success"
           }
         },
         {
@@ -594,13 +616,14 @@
             },
             "limits": [
               "Driver construction checked without DOM mount; full play covered by R03 browser suites"
-            ]
+            ],
+            "ci": "GitHub Actions run 47514685754 on 7051236: core (Node 169 + lab 16 + R04.18 gate) and browser chromium/webkit (all suites incl. visual gate, pipeline trials, studio) = success"
           }
         },
         {
           "id": "R04.35",
           "title": "التكيف مع الأجهزة",
-          "status": "IMPLEMENTED",
+          "status": "CI_PASS_ISOLATED",
           "titan": {
             "branch": "titan/r04-complete-engineering",
             "files": [
@@ -614,7 +637,8 @@
             },
             "limits": [
               "No physical iPhone, home-screen mode or real keyboard; R03 375x667 findings in TITAN-R0415-001/002"
-            ]
+            ],
+            "ci": "GitHub Actions run 47514685754 on 7051236: core (Node 169 + lab 16 + R04.18 gate) and browser chromium/webkit (all suites incl. visual gate, pipeline trials, studio) = success"
           }
         }
       ]
@@ -626,7 +650,7 @@
         {
           "id": "R04.36",
           "title": "عقود المحركات والقوالب وحقيبة التطوير",
-          "status": "IMPLEMENTED",
+          "status": "CI_PASS_ISOLATED",
           "titan": {
             "branch": "titan/r04-complete-engineering",
             "files": [
@@ -640,13 +664,14 @@
             },
             "limits": [
               "Existing R03 engines are not migrated to the SDK (legacy adapter covers them)"
-            ]
+            ],
+            "ci": "GitHub Actions run 47514685754 on 7051236: core (Node 169 + lab 16 + R04.18 gate) and browser chromium/webkit (all suites incl. visual gate, pipeline trials, studio) = success"
           }
         },
         {
           "id": "R04.37",
           "title": "مكتبة ميكانيكيات اللعب والتفاعل",
-          "status": "IMPLEMENTED",
+          "status": "CI_PASS_ISOLATED",
           "titan": {
             "branch": "titan/r04-complete-engineering",
             "files": [
@@ -657,13 +682,14 @@
             },
             "limits": [
               "Opt-in; no mechanic imposed on specialised engines"
-            ]
+            ],
+            "ci": "GitHub Actions run 47514685754 on 7051236: core (Node 169 + lab 16 + R04.18 gate) and browser chromium/webkit (all suites incl. visual gate, pipeline trials, studio) = success"
           }
         },
         {
           "id": "R04.38",
           "title": "مصنع المحركات والمراحل والتحقق من الحلول",
-          "status": "IMPLEMENTED",
+          "status": "CI_PASS_ISOLATED",
           "titan": {
             "branch": "titan/r04-complete-engineering",
             "files": [
@@ -676,13 +702,14 @@
             "limits": [
               "One template; new mechanics still need hand-written rules, solver and tests",
               "D8 needs human calibration"
-            ]
+            ],
+            "ci": "GitHub Actions run 47514685754 on 7051236: core (Node 169 + lab 16 + R04.18 gate) and browser chromium/webkit (all suites incl. visual gate, pipeline trials, studio) = success"
           }
         },
         {
           "id": "R04.39",
           "title": "استوديو التصميم والأصول",
-          "status": "IMPLEMENTED",
+          "status": "CI_PASS_ISOLATED",
           "titan": {
             "branch": "titan/r04-complete-engineering",
             "files": [
@@ -695,7 +722,8 @@
             },
             "limits": [
               "No compression/atlas generation; art production stays with the art workshops"
-            ]
+            ],
+            "ci": "GitHub Actions run 47514685754 on 7051236: core (Node 169 + lab 16 + R04.18 gate) and browser chromium/webkit (all suites incl. visual gate, pipeline trials, studio) = success"
           }
         }
       ]
@@ -707,7 +735,7 @@
         {
           "id": "R04.40",
           "title": "بناء القصص والفصول والخرائط والمهام",
-          "status": "IMPLEMENTED",
+          "status": "CI_PASS_ISOLATED",
           "titan": {
             "branch": "titan/r04-complete-engineering",
             "files": [
@@ -719,13 +747,14 @@
             },
             "limits": [
               "Atheran content not authored or imported (HOLD)"
-            ]
+            ],
+            "ci": "GitHub Actions run 47514685754 on 7051236: core (Node 169 + lab 16 + R04.18 gate) and browser chromium/webkit (all suites incl. visual gate, pipeline trials, studio) = success"
           }
         },
         {
           "id": "R04.41",
           "title": "إدارة عالم القصص والشخصيات والتسلسل الزمني",
-          "status": "IMPLEMENTED",
+          "status": "CI_PASS_ISOLATED",
           "titan": {
             "branch": "titan/r04-complete-engineering",
             "files": [
@@ -736,7 +765,8 @@
             },
             "limits": [
               "Atheran chronicle waits for approved packages"
-            ]
+            ],
+            "ci": "GitHub Actions run 47514685754 on 7051236: core (Node 169 + lab 16 + R04.18 gate) and browser chromium/webkit (all suites incl. visual gate, pipeline trials, studio) = success"
           }
         }
       ]
@@ -748,7 +778,7 @@
         {
           "id": "R04.42",
           "title": "استوديو التطوير المرئي والمعاينة",
-          "status": "IMPLEMENTED",
+          "status": "CI_PASS_ISOLATED",
           "titan": {
             "branch": "titan/r04-complete-engineering",
             "files": [
@@ -762,13 +792,14 @@
             },
             "limits": [
               "Dev-only; file creation runs through the factory CLI, not the browser"
-            ]
+            ],
+            "ci": "GitHub Actions run 47514685754 on 7051236: core (Node 169 + lab 16 + R04.18 gate) and browser chromium/webkit (all suites incl. visual gate, pipeline trials, studio) = success"
           }
         },
         {
           "id": "R04.43",
           "title": "خط الإنتاج والتغليف والتحقق والتنظيف",
-          "status": "IMPLEMENTED",
+          "status": "CI_PASS_ISOLATED",
           "titan": {
             "branch": "titan/r04-complete-engineering",
             "files": [
@@ -783,13 +814,14 @@
             },
             "limits": [
               "Trial engine and journey are engineering artefacts, not library or story content; placeholder visuals and text"
-            ]
+            ],
+            "ci": "GitHub Actions run 47514685754 on 7051236: core (Node 169 + lab 16 + R04.18 gate) and browser chromium/webkit (all suites incl. visual gate, pipeline trials, studio) = success"
           }
         }
       ]
     }
   ],
-  "next": "TITAN: R04.10 implemented on titan/r04-complete-engineering (isolated). Next: CI evidence for R04.10, then R04.11 asset tracker with a real reference scanner, then R04.12.",
+  "next": "Owner review of TITAN candidate (titan/r04-complete-engineering). Then integration wave: wire TITAN modules into the shell/Host, package real engines, brain-game resume per policy, R03 defect fixes (TITAN-R0413-001, R0415-001/002, R0411-001), physical iPhone + WebKit memory. Atheran stays HOLD.",
   "baseline": "R03 remains unchanged",
   "closure": "CI_PASS_ISOLATED does not mean production wiring or owner acceptance. FOUNDATION_CI_PASS is not completion.",
   "deferred": {

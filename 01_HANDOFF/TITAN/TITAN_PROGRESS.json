@@ -17,39 +17,39 @@
     "R04.08": "CI_PASS_ISOLATED",
     "R04.09": "CI_PASS_ISOLATED",
     "R04.10": "CI_PASS_ISOLATED",
-    "R04.11": "IMPLEMENTED",
-    "R04.12": "IMPLEMENTED",
-    "R04.13": "IMPLEMENTED",
-    "R04.14": "IMPLEMENTED",
-    "R04.15": "IMPLEMENTED",
-    "R04.16": "IMPLEMENTED",
-    "R04.17": "IMPLEMENTED",
-    "R04.18": "IMPLEMENTED",
-    "R04.19": "IMPLEMENTED",
-    "R04.20": "IMPLEMENTED",
-    "R04.21": "IMPLEMENTED",
-    "R04.22": "IMPLEMENTED",
-    "R04.23": "IMPLEMENTED",
-    "R04.24": "IMPLEMENTED",
-    "R04.25": "IMPLEMENTED",
-    "R04.26": "IMPLEMENTED",
-    "R04.27": "IMPLEMENTED",
-    "R04.28": "IMPLEMENTED",
-    "R04.29": "IMPLEMENTED",
-    "R04.30": "IMPLEMENTED",
+    "R04.11": "CI_PASS_ISOLATED",
+    "R04.12": "CI_PASS_ISOLATED",
+    "R04.13": "CI_PASS_ISOLATED",
+    "R04.14": "CI_PASS_ISOLATED",
+    "R04.15": "CI_PASS_ISOLATED",
+    "R04.16": "CI_PASS_ISOLATED",
+    "R04.17": "CI_PASS_ISOLATED",
+    "R04.18": "CI_PASS_ISOLATED",
+    "R04.19": "CI_PASS_ISOLATED",
+    "R04.20": "CI_PASS_ISOLATED",
+    "R04.21": "CI_PASS_ISOLATED",
+    "R04.22": "CI_PASS_ISOLATED",
+    "R04.23": "CI_PASS_ISOLATED",
+    "R04.24": "CI_PASS_ISOLATED",
+    "R04.25": "CI_PASS_ISOLATED",
+    "R04.26": "CI_PASS_ISOLATED",
+    "R04.27": "CI_PASS_ISOLATED",
+    "R04.28": "CI_PASS_ISOLATED",
+    "R04.29": "CI_PASS_ISOLATED",
+    "R04.30": "CI_PASS_ISOLATED",
     "R04.31": "DEFERRED_OWNER",
-    "R04.32": "IMPLEMENTED",
-    "R04.33": "IMPLEMENTED",
+    "R04.32": "CI_PASS_ISOLATED",
+    "R04.33": "CI_PASS_ISOLATED",
     "R04.34": "INTEGRATION_QA_PASS",
-    "R04.35": "IMPLEMENTED",
-    "R04.36": "IMPLEMENTED",
-    "R04.37": "IMPLEMENTED",
-    "R04.38": "IMPLEMENTED",
-    "R04.39": "IMPLEMENTED",
-    "R04.40": "IMPLEMENTED",
-    "R04.41": "IMPLEMENTED",
-    "R04.42": "IMPLEMENTED",
-    "R04.43": "IMPLEMENTED"
+    "R04.35": "CI_PASS_ISOLATED",
+    "R04.36": "CI_PASS_ISOLATED",
+    "R04.37": "CI_PASS_ISOLATED",
+    "R04.38": "CI_PASS_ISOLATED",
+    "R04.39": "CI_PASS_ISOLATED",
+    "R04.40": "CI_PASS_ISOLATED",
+    "R04.41": "CI_PASS_ISOLATED",
+    "R04.42": "CI_PASS_ISOLATED",
+    "R04.43": "CI_PASS_ISOLATED"
   },
   "log": [
     {
@@ -92,7 +92,7 @@
     {
       "id": "R04.11",
       "goal": "Asset tracker and dry-run cleanup",
-      "status": "IMPLEMENTED",
+      "status": "CI_PASS_ISOLATED",
       "changes": [
         "11_MAINTENANCE/asset-tracker.mjs: real reference scan of JS/CSS/HTML/JSON incl. template and concatenated paths (conservative patterns), runtime package conventions, classes used/shared/missing/duplicate/orphan/protected/legacy, DRY_RUN plan that blocks incomplete packages",
         "Real-content run on R03 tree (1901 files, 328 MB): 01_HANDOFF/TITAN/TITAN_ASSET_REGISTRY.json"
@@ -104,7 +104,8 @@
       ],
       "tests": {
         "node": "4 new",
-        "realContent": "R03 8935e7b: 133 missing refs in 65 files, 98 duplicate groups (77 MB in extra copies), 343 orphans, 221 dry-run candidates (23.6 MB), SEVEN_SEAS excluded (computed imports)"
+        "realContent": "R03 8935e7b: 133 missing refs in 65 files, 98 duplicate groups (77 MB in extra copies), 343 orphans, 221 dry-run candidates (23.6 MB), SEVEN_SEAS excluded (computed imports)",
+        "ci": "GitHub Actions run 47514685754 on 7051236: core (Node 169 + lab 16 + R04.18 gate) and browser chromium/webkit (all suites incl. visual gate, pipeline trials, studio) = success"
       },
       "limits": [
         "No deletion performed; candidates need owner review",
@@ -115,7 +116,7 @@
     {
       "id": "R04.12",
       "goal": "Package manager, approvals, compatibility, feature flags, rollback",
-      "status": "IMPLEMENTED",
+      "status": "CI_PASS_ISOLATED",
       "changes": [
         "02_CORE/package-manager.js over package-slot: owner approval record required, protected packages, coreApi matrix with auto-disable, local disable/enable, rollback, changelog, loader guard"
       ],
@@ -124,7 +125,8 @@
         "09_QA/g03-r04-maintenance-p4.test.js"
       ],
       "tests": {
-        "node": "3 new"
+        "node": "3 new",
+        "ci": "GitHub Actions run 47514685754 on 7051236: core (Node 169 + lab 16 + R04.18 gate) and browser chromium/webkit (all suites incl. visual gate, pipeline trials, studio) = success"
       },
       "limits": [
         "Approval records are data from the release process; no UI yet (R04.17)"
@@ -134,7 +136,7 @@
     {
       "id": "R04.13",
       "goal": "Fault and style isolation",
-      "status": "IMPLEMENTED",
+      "status": "CI_PASS_ISOLATED",
       "changes": [
         "02_CORE/isolation.js: CSS lint (light/shadow modes), isolated shadow mount, fault boundary with recovery panel",
         "Real-content lint of 86 R03 puzzle stylesheets: 85 pass after the runtime adapter; pz_aring uses :root inside shadow DOM"
@@ -147,7 +149,8 @@
       "tests": {
         "node": "2 new",
         "chromium": "PASS titan_p4_qa.py",
-        "webkit": "PASS titan_p4_qa.py"
+        "webkit": "PASS titan_p4_qa.py",
+        "ci": "GitHub Actions run 47514685754 on 7051236: core (Node 169 + lab 16 + R04.18 gate) and browser chromium/webkit (all suites incl. visual gate, pipeline trials, studio) = success"
       },
       "limits": [
         "Boundary not yet wired into Host; R03 runtime unchanged"
@@ -157,7 +160,7 @@
     {
       "id": "R04.14",
       "goal": "Offline package cache",
-      "status": "IMPLEMENTED",
+      "status": "CI_PASS_ISOLATED",
       "changes": [
         "02_CORE/offline-cache.js: per-revision CacheStorage, staged atomic verified install, availability re-verifies SHA-256, retire keeps active+rollback and defers during sessions, never touches foreign caches or saves"
       ],
@@ -167,7 +170,8 @@
       "tests": {
         "node": "2 new",
         "chromium": "real CacheStorage PASS",
-        "webkit": "real CacheStorage PASS"
+        "webkit": "real CacheStorage PASS",
+        "ci": "GitHub Actions run 47514685754 on 7051236: core (Node 169 + lab 16 + R04.18 gate) and browser chromium/webkit (all suites incl. visual gate, pipeline trials, studio) = success"
       },
       "limits": [
         "Service worker update/rollback not tested; existing R03 sw untouched"
@@ -177,7 +181,7 @@
     {
       "id": "R04.15",
       "goal": "Permanent visual QA gate",
-      "status": "IMPLEMENTED",
+      "status": "CI_PASS_ISOLATED",
       "changes": [
         "09_QA/visual-check.js geometry signals incl. shadow roots: clipping, off-screen, broken images, text overflow, horizontal scroll (blocking); small targets, text/image overlap, unlabeled controls (review)",
         "09_QA/visual_gate.py: shell mode 10 routes x 5 widths x text scale 1.0/1.3 with before/after pixel diff; r03 mode over 78 real puzzles at 430x932 and 375x667"
@@ -188,7 +192,8 @@
       ],
       "tests": {
         "shell": "Chromium+WebKit 100 screens each, 0 blocking, 0 review; 10 screenshots vs 5d9e790 baseline: 0 changed",
-        "realContent": "R03 78 puzzles: 430x932 0 blocking/0 review in both engines; 375x667: pz_river clipping (blocking), 71 screens with small targets, 6 text/image overlaps"
+        "realContent": "R03 78 puzzles: 430x932 0 blocking/0 review in both engines; 375x667: pz_river clipping (blocking), 71 screens with small targets, 6 text/image overlaps",
+        "ci": "GitHub Actions run 47514685754 on 7051236: core (Node 169 + lab 16 + R04.18 gate) and browser chromium/webkit (all suites incl. visual gate, pipeline trials, studio) = success"
       },
       "limits": [
         "Geometry evidence only; human visual review still required",
@@ -199,7 +204,7 @@
     {
       "id": "R04.16",
       "goal": "Save guard and migration",
-      "status": "IMPLEMENTED",
+      "status": "CI_PASS_ISOLATED",
       "changes": [
         "02_CORE/save-guard.js: checksummed versioned envelopes, single-step migrations, verified backup before migrating, verify after, rollback, quarantine copy for corrupt data, refuses newer/unknown versions without loss",
         "freeLevelSaveKeyV2 keyed by level revision (fixes TITAN-R0410-002 for new saves)"
@@ -209,7 +214,8 @@
         "09_QA/g03-r04-guard-p5.test.js"
       ],
       "tests": {
-        "node": "5 new incl. interruption cases"
+        "node": "5 new incl. interruption cases",
+        "ci": "GitHub Actions run 47514685754 on 7051236: core (Node 169 + lab 16 + R04.18 gate) and browser chromium/webkit (all suites incl. visual gate, pipeline trials, studio) = success"
       },
       "limits": [
         "Not yet wired into SaveStore/Host; existing keys unchanged"
@@ -219,7 +225,7 @@
     {
       "id": "R04.17",
       "goal": "Engineering control center (dev/preview only)",
-      "status": "IMPLEMENTED",
+      "status": "CI_PASS_ISOLATED",
       "changes": [
         "12_STUDIO/engineering/control-center: package matrix, activation with owner record and rollback on fixture packages, resources/memory, cache, asset registry, tests, defects, changelog",
         "11_MAINTENANCE/build-release.mjs allowlist build proves exclusion from production"
@@ -233,7 +239,8 @@
       "tests": {
         "node": "1 new (exclusion + leak detection)",
         "chromium": "titan_p5_qa PASS",
-        "webkit": "titan_p5_qa PASS"
+        "webkit": "titan_p5_qa PASS",
+        "ci": "GitHub Actions run 47514685754 on 7051236: core (Node 169 + lab 16 + R04.18 gate) and browser chromium/webkit (all suites incl. visual gate, pipeline trials, studio) = success"
       },
       "limits": [
         "No access control: protected preview hosting is the owner's deployment decision"
@@ -243,7 +250,7 @@
     {
       "id": "R04.18",
       "goal": "Mandatory post-update gate",
-      "status": "IMPLEMENTED",
+      "status": "CI_PASS_ISOLATED",
       "changes": [
         "11_MAINTENANCE/post-update-gate.mjs: clean build, integrity, references, stale detection vs previous release, protected files, dry-run cleanup, tests, save compatibility, report, rollback kept",
         "CI core job runs the gate against the previous commit on every push"
@@ -254,7 +261,8 @@
       ],
       "tests": {
         "node": "1 new",
-        "local": "gate PASS vs 5d9e790 release with --tests"
+        "local": "gate PASS vs 5d9e790 release with --tests",
+        "ci": "GitHub Actions run 47514685754 on 7051236: core (Node 169 + lab 16 + R04.18 gate) and browser chromium/webkit (all suites incl. visual gate, pipeline trials, studio) = success"
       },
       "limits": [
         "Release build covers the project-zero shell; R03 combined preview has its own deployment path"
@@ -264,7 +272,7 @@
     {
       "id": "R04.19",
       "goal": "Language engine",
-      "status": "IMPLEMENTED",
+      "status": "CI_PASS_ISOLATED",
       "changes": [
         "02_CORE/i18n.js: central keys, Arabic primary, English, RTL/LTR, Arabic fallback, locked clue keys need approved translation, coverage report, language switch touches no player state"
       ],
@@ -273,7 +281,8 @@
       ],
       "tests": {
         "node": "1",
-        "browser": "ar/en direction switch Chromium+WebKit"
+        "browser": "ar/en direction switch Chromium+WebKit",
+        "ci": "GitHub Actions run 47514685754 on 7051236: core (Node 169 + lab 16 + R04.18 gate) and browser chromium/webkit (all suites incl. visual gate, pipeline trials, studio) = success"
       },
       "limits": [
         "No English catalogue for real content yet; puzzle text still lives inside engines"
@@ -283,7 +292,7 @@
     {
       "id": "R04.20",
       "goal": "Font and text customisation",
-      "status": "IMPLEMENTED",
+      "status": "CI_PASS_ISOLATED",
       "changes": [
         "02_CORE/text-settings.js: font stack, bounded scale 0.9–1.4, weight, line height, word spacing; no Arabic letter-spacing"
       ],
@@ -292,7 +301,8 @@
       ],
       "tests": {
         "node": "1",
-        "browser": "scale 1.4 at 320/430 without blocking geometry"
+        "browser": "scale 1.4 at 320/430 without blocking geometry",
+        "ci": "GitHub Actions run 47514685754 on 7051236: core (Node 169 + lab 16 + R04.18 gate) and browser chromium/webkit (all suites incl. visual gate, pipeline trials, studio) = success"
       },
       "limits": [
         "Engines must read the variables; R03 engines use fixed sizes"
@@ -302,7 +312,7 @@
     {
       "id": "R04.21",
       "goal": "Accessibility",
-      "status": "IMPLEMENTED",
+      "status": "CI_PASS_ISOLATED",
       "changes": [
         "02_CORE/a11y.js: audit (names, targets, colour-only state, focus), safeLabel against solution leaks, RTL-aware roving focus"
       ],
@@ -311,7 +321,8 @@
       ],
       "tests": {
         "node": "1",
-        "browser": "audit pass, RTL arrow grid, dialog Escape"
+        "browser": "audit pass, RTL arrow grid, dialog Escape",
+        "ci": "GitHub Actions run 47514685754 on 7051236: core (Node 169 + lab 16 + R04.18 gate) and browser chromium/webkit (all suites incl. visual gate, pipeline trials, studio) = success"
       },
       "limits": [
         "Screen-reader testing with VoiceOver not executed"
@@ -321,7 +332,7 @@
     {
       "id": "R04.22",
       "goal": "Shared UI components",
-      "status": "IMPLEMENTED",
+      "status": "CI_PASS_ISOLATED",
       "changes": [
         "03_APPLICATION/ui/components.js + components.css: button, card, toolbar, status/loading/error/success, progress, hint, choices, native dialog; chrome only"
       ],
@@ -332,7 +343,8 @@
         "09_QA/titan_p7_qa.py"
       ],
       "tests": {
-        "browser": "Chromium+WebKit titan_p7_qa PASS"
+        "browser": "Chromium+WebKit titan_p7_qa PASS",
+        "ci": "GitHub Actions run 47514685754 on 7051236: core (Node 169 + lab 16 + R04.18 gate) and browser chromium/webkit (all suites incl. visual gate, pipeline trials, studio) = success"
       },
       "limits": [
         "Not yet adopted by the shell (app.js unchanged)"
@@ -342,7 +354,7 @@
     {
       "id": "R04.23",
       "goal": "Design tokens",
-      "status": "IMPLEMENTED",
+      "status": "CI_PASS_ISOLATED",
       "changes": [
         "03_APPLICATION/ui/tokens.json single source, tokens.css generated by 11_MAINTENANCE/build-tokens.mjs; light beige identity; WCAG AA contrast verified for text pairs"
       ],
@@ -352,7 +364,8 @@
         "11_MAINTENANCE/build-tokens.mjs"
       ],
       "tests": {
-        "node": "1 (generation parity + 8 contrast pairs)"
+        "node": "1 (generation parity + 8 contrast pairs)",
+        "ci": "GitHub Actions run 47514685754 on 7051236: core (Node 169 + lab 16 + R04.18 gate) and browser chromium/webkit (all suites incl. visual gate, pipeline trials, studio) = success"
       },
       "limits": [
         "Final art direction stays with the art workshops"
@@ -362,7 +375,7 @@
     {
       "id": "R04.24",
       "goal": "Journey and content manager",
-      "status": "IMPLEMENTED",
+      "status": "CI_PASS_ISOLATED",
       "changes": [
         "02_CORE/journey-registry.js: journeys as validated data (chapters, stations, unlocks without cycles, unique rewards, engine/character binding), APPROVED-only visibility",
         "03_APPLICATION/content/journeys/athran.hold.json: 24 historical ids only, status HOLD, no titles/dialogue/leads/engines/order adopted"
@@ -372,7 +385,8 @@
         "03_APPLICATION/content/journeys/athran.hold.json"
       ],
       "tests": {
-        "node": "2 (incl. HOLD journey invisible and unplayable)"
+        "node": "2 (incl. HOLD journey invisible and unplayable)",
+        "ci": "GitHub Actions run 47514685754 on 7051236: core (Node 169 + lab 16 + R04.18 gate) and browser chromium/webkit (all suites incl. visual gate, pipeline trials, studio) = success"
       },
       "limits": [
         "Atheran content binding waits for owner approval of final packages"
@@ -382,7 +396,7 @@
     {
       "id": "R04.25",
       "goal": "Central settings",
-      "status": "IMPLEMENTED",
+      "status": "CI_PASS_ISOLATED",
       "changes": [
         "02_CORE/settings.js on Save Guard: versioned schema with v1 migration, validated updates, local data listing/export, category erase only for settings/package pointers with confirmation, never saves/progress"
       ],
@@ -391,7 +405,8 @@
         "09_QA/g03-r04-experience-p7.test.js"
       ],
       "tests": {
-        "node": "1"
+        "node": "1",
+        "ci": "GitHub Actions run 47514685754 on 7051236: core (Node 169 + lab 16 + R04.18 gate) and browser chromium/webkit (all suites incl. visual gate, pipeline trials, studio) = success"
       },
       "limits": [
         "No settings screen in the shell yet"
@@ -401,7 +416,7 @@
     {
       "id": "R04.26",
       "goal": "Graduated hints",
-      "status": "IMPLEMENTED",
+      "status": "CI_PASS_ISOLATED",
       "changes": [
         "02_CORE/hints.js: general/directed/state tiers from the engine's current state, stale-state rejection, solution-leak rejection, budget and cooldown, usage log"
       ],
@@ -409,7 +424,8 @@
         "02_CORE/hints.js"
       ],
       "tests": {
-        "node": "1"
+        "node": "1",
+        "ci": "GitHub Actions run 47514685754 on 7051236: core (Node 169 + lab 16 + R04.18 gate) and browser chromium/webkit (all suites incl. visual gate, pipeline trials, studio) = success"
       },
       "limits": [
         "Engines must implement hintFor(state,tier); R03 engines use their own hint logic"
@@ -419,7 +435,7 @@
     {
       "id": "R04.27",
       "goal": "Interactive tutorials",
-      "status": "IMPLEMENTED",
+      "status": "CI_PASS_ISOLATED",
       "changes": [
         "02_CORE/player-experience.js createTutorials: separate namespace, skip/replay, progress facade that records nothing"
       ],
@@ -427,7 +443,8 @@
         "02_CORE/player-experience.js"
       ],
       "tests": {
-        "node": "1"
+        "node": "1",
+        "ci": "GitHub Actions run 47514685754 on 7051236: core (Node 169 + lab 16 + R04.18 gate) and browser chromium/webkit (all suites incl. visual gate, pipeline trials, studio) = success"
       },
       "limits": [
         "No tutorial content authored (content workshops)"
@@ -437,7 +454,7 @@
     {
       "id": "R04.28",
       "goal": "Local play statistics",
-      "status": "IMPLEMENTED",
+      "status": "CI_PASS_ISOLATED",
       "changes": [
         "createLocalStats: attempts, completions, hints, best, journeys; play time = mounted and visible, capped 60 s after last input; local only (source checked for network APIs)"
       ],
@@ -445,7 +462,8 @@
         "02_CORE/player-experience.js"
       ],
       "tests": {
-        "node": "1"
+        "node": "1",
+        "ci": "GitHub Actions run 47514685754 on 7051236: core (Node 169 + lab 16 + R04.18 gate) and browser chromium/webkit (all suites incl. visual gate, pipeline trials, studio) = success"
       },
       "limits": [
         "Not wired into Host yet"
@@ -455,7 +473,7 @@
     {
       "id": "R04.29",
       "goal": "Resume and favourites",
-      "status": "IMPLEMENTED",
+      "status": "CI_PASS_ISOLATED",
       "changes": [
         "createResume (last, recents, favourites) and resumeDecision policies restore/pause/restart-round/none",
         "05_GAMES/BRAIN_RESUME_POLICY.json: policy per brain game (5 restore, 14 restart-round; 4 marked to verify)"
@@ -466,7 +484,8 @@
       ],
       "tests": {
         "node": "1",
-        "browser": "timed round voided on background (titan_p9_qa)"
+        "browser": "timed round voided on background (titan_p9_qa)",
+        "ci": "GitHub Actions run 47514685754 on 7051236: core (Node 169 + lab 16 + R04.18 gate) and browser chromium/webkit (all suites incl. visual gate, pipeline trials, studio) = success"
       },
       "limits": [
         "Brain-game labs still cancel on hide (R03-QA-004); integration per game pending"
@@ -476,7 +495,7 @@
     {
       "id": "R04.30",
       "goal": "Seeded level generator",
-      "status": "IMPLEMENTED",
+      "status": "CI_PASS_ISOLATED",
       "changes": [
         "02_CORE/level-generator.js: mulberry32 seeds, generator contract, solvability/uniqueness/difficulty/duplicate checks, free-play only; Lights Out generator with exact GF(2) solver"
       ],
@@ -484,7 +503,8 @@
         "02_CORE/level-generator.js"
       ],
       "tests": {
-        "node": "1 (reproducible, every level verified by replaying the solver's presses)"
+        "node": "1 (reproducible, every level verified by replaying the solver's presses)",
+        "ci": "GitHub Actions run 47514685754 on 7051236: core (Node 169 + lab 16 + R04.18 gate) and browser chromium/webkit (all suites incl. visual gate, pipeline trials, studio) = success"
       },
       "limits": [
         "Other engines need their own solver adapters"
@@ -494,7 +514,7 @@
     {
       "id": "R04.32",
       "goal": "Local backup and restore",
-      "status": "IMPLEMENTED",
+      "status": "CI_PASS_ISOLATED",
       "changes": [
         "02_CORE/backup.js: checksummed versioned export incl. historical keys, preview, selective restore with restore-backup first and rollback on failure, rejects non-JSON, foreign keys, newer formats and damaged files; nothing evaluated"
       ],
@@ -502,7 +522,8 @@
         "02_CORE/backup.js"
       ],
       "tests": {
-        "node": "1"
+        "node": "1",
+        "ci": "GitHub Actions run 47514685754 on 7051236: core (Node 169 + lab 16 + R04.18 gate) and browser chromium/webkit (all suites incl. visual gate, pipeline trials, studio) = success"
       },
       "limits": [
         "No file picker UI yet"
@@ -512,7 +533,7 @@
     {
       "id": "R04.33",
       "goal": "Self-check and safe repair",
-      "status": "IMPLEMENTED",
+      "status": "CI_PASS_ISOLATED",
       "changes": [
         "02_CORE/self-check.js: storage, saves, package pointers, offline cache integrity; repairs limited to quarantine copies and dropping a failed offline copy; reversible log; progress never reset"
       ],
@@ -520,7 +541,8 @@
         "02_CORE/self-check.js"
       ],
       "tests": {
-        "node": "1"
+        "node": "1",
+        "ci": "GitHub Actions run 47514685754 on 7051236: core (Node 169 + lab 16 + R04.18 gate) and browser chromium/webkit (all suites incl. visual gate, pipeline trials, studio) = success"
       },
       "limits": [
         "Not run at app start yet"
@@ -552,7 +574,7 @@
     {
       "id": "R04.35",
       "goal": "Device adaptation",
-      "status": "IMPLEMENTED",
+      "status": "CI_PASS_ISOLATED",
       "changes": [
         "02_CORE/viewport.js: fitBoard never below 44 px (scroll instead), visible-height and orientation tracking, safe-area variables",
         "09_QA/titan_p9_qa.py: 5 devices x 2 boards incl. reference 430x932 DPR3, 60% visible height, landscape, touch, background"
@@ -564,7 +586,8 @@
       ],
       "tests": {
         "chromium": "10 cases PASS",
-        "webkit": "10 cases PASS"
+        "webkit": "10 cases PASS",
+        "ci": "GitHub Actions run 47514685754 on 7051236: core (Node 169 + lab 16 + R04.18 gate) and browser chromium/webkit (all suites incl. visual gate, pipeline trials, studio) = success"
       },
       "limits": [
         "No physical iPhone, home-screen mode or real keyboard; R03 375x667 findings in TITAN-R0415-001/002"
@@ -574,7 +597,7 @@
     {
       "id": "R04.36",
       "goal": "Engine SDK",
-      "status": "IMPLEMENTED",
+      "status": "CI_PASS_ISOLATED",
       "changes": [
         "12_SDK/engine/define-engine.js: rules + view → Host driver (lifecycle, shadow-root view, save shape, describe)",
         "12_SDK/engine/conformance.js: browser conformance suite through real Host/SaveStore/Progress",
@@ -587,7 +610,8 @@
       ],
       "tests": {
         "node": "1",
-        "browser": "conformance 9/9 checks on the factory engine (Chromium+WebKit)"
+        "browser": "conformance 9/9 checks on the factory engine (Chromium+WebKit)",
+        "ci": "GitHub Actions run 47514685754 on 7051236: core (Node 169 + lab 16 + R04.18 gate) and browser chromium/webkit (all suites incl. visual gate, pipeline trials, studio) = success"
       },
       "limits": [
         "Existing R03 engines are not migrated to the SDK (legacy adapter covers them)"
@@ -597,7 +621,7 @@
     {
       "id": "R04.37",
       "goal": "Mechanics library",
-      "status": "IMPLEMENTED",
+      "status": "CI_PASS_ISOLATED",
       "changes": [
         "12_SDK/mechanics/index.js: grid, toggle, rotation/edge masks, swap/move/order, flow, path, matching pairs, slots, injected timer, state machine"
       ],
@@ -605,7 +629,8 @@
         "12_SDK/mechanics/index.js"
       ],
       "tests": {
-        "node": "1"
+        "node": "1",
+        "ci": "GitHub Actions run 47514685754 on 7051236: core (Node 169 + lab 16 + R04.18 gate) and browser chromium/webkit (all suites incl. visual gate, pipeline trials, studio) = success"
       },
       "limits": [
         "Opt-in; no mechanic imposed on specialised engines"
@@ -615,7 +640,7 @@
     {
       "id": "R04.38",
       "goal": "Engine & level factory",
-      "status": "IMPLEMENTED",
+      "status": "CI_PASS_ISOLATED",
       "changes": [
         "12_SDK/factory: toggle-grid template, seeded levels (one D8-target story level + free levels), solver verification, manifest from real files, verify detects tamper/duplicate/impossible/ambiguous"
       ],
@@ -624,7 +649,8 @@
         "12_SDK/factory/templates/toggle-grid.js"
       ],
       "tests": {
-        "node": "1"
+        "node": "1",
+        "ci": "GitHub Actions run 47514685754 on 7051236: core (Node 169 + lab 16 + R04.18 gate) and browser chromium/webkit (all suites incl. visual gate, pipeline trials, studio) = success"
       },
       "limits": [
         "One template; new mechanics still need hand-written rules, solver and tests",
@@ -635,7 +661,7 @@
     {
       "id": "R04.39",
       "goal": "Design & asset studio",
-      "status": "IMPLEMENTED",
+      "status": "CI_PASS_ISOLATED",
       "changes": [
         "12_SDK/assets: image header reader (PNG/JPEG/WebP/SVG), needs/budget/transparency/provenance audit, version compare, tree survey",
         "Real content: 634 R03 images read; dimensions and alpha identical to PIL for all 634; 103 files over 1 MB"
@@ -646,7 +672,8 @@
       ],
       "tests": {
         "node": "1",
-        "realContent": "634/634 match PIL"
+        "realContent": "634/634 match PIL",
+        "ci": "GitHub Actions run 47514685754 on 7051236: core (Node 169 + lab 16 + R04.18 gate) and browser chromium/webkit (all suites incl. visual gate, pipeline trials, studio) = success"
       },
       "limits": [
         "No compression/atlas generation; art production stays with the art workshops"
@@ -656,7 +683,7 @@
     {
       "id": "R04.40",
       "goal": "Story SDK",
-      "status": "IMPLEMENTED",
+      "status": "CI_PASS_ISOLATED",
       "changes": [
         "12_SDK/story/story-sdk.js: chapters, stations bound to engines, dialogue graphs, branches, map points, rewards; validation and full dialogue path simulation"
       ],
@@ -665,7 +692,8 @@
       ],
       "tests": {
         "node": "1",
-        "browser": "trial journey played end to end"
+        "browser": "trial journey played end to end",
+        "ci": "GitHub Actions run 47514685754 on 7051236: core (Node 169 + lab 16 + R04.18 gate) and browser chromium/webkit (all suites incl. visual gate, pipeline trials, studio) = success"
       },
       "limits": [
         "Atheran content not authored or imported (HOLD)"
@@ -675,7 +703,7 @@
     {
       "id": "R04.41",
       "goal": "World & chronicle registry",
-      "status": "IMPLEMENTED",
+      "status": "CI_PASS_ISOLATED",
       "changes": [
         "12_SDK/story/world.js: locked heroines (original art blobs), places, timeline with conflict detection, relations, secret events gated by stations, continuity checks"
       ],
@@ -683,7 +711,8 @@
         "12_SDK/story/world.js"
       ],
       "tests": {
-        "node": "1"
+        "node": "1",
+        "ci": "GitHub Actions run 47514685754 on 7051236: core (Node 169 + lab 16 + R04.18 gate) and browser chromium/webkit (all suites incl. visual gate, pipeline trials, studio) = success"
       },
       "limits": [
         "Atheran chronicle waits for approved packages"
@@ -693,7 +722,7 @@
     {
       "id": "R04.42",
       "goal": "Creation studio",
-      "status": "IMPLEMENTED",
+      "status": "CI_PASS_ISOLATED",
       "changes": [
         "12_STUDIO/developer/creation-studio: validation center, engine/level/asset/story/character/map/dialogue tabs, preview player via Host, JSON export, no publish control; excluded from release"
       ],
@@ -704,7 +733,8 @@
       ],
       "tests": {
         "chromium": "PASS",
-        "webkit": "PASS"
+        "webkit": "PASS",
+        "ci": "GitHub Actions run 47514685754 on 7051236: core (Node 169 + lab 16 + R04.18 gate) and browser chromium/webkit (all suites incl. visual gate, pipeline trials, studio) = success"
       },
       "limits": [
         "Dev-only; file creation runs through the factory CLI, not the browser"
@@ -714,7 +744,7 @@
     {
       "id": "R04.43",
       "goal": "Integrated production pipeline + two acceptance trials",
-      "status": "IMPLEMENTED",
+      "status": "CI_PASS_ISOLATED",
       "changes": [
         "11_MAINTENANCE/pipeline.mjs: 11 stages to a READY_FOR_OWNER_REVIEW record",
         "Trial 1: factory engine pz_sdk_trial_lanterns, 7 solver-verified levels, clean immutable package, byte-verified staging and activation in a test slot, browser conformance",
@@ -728,7 +758,8 @@
       "tests": {
         "node": "pipeline 11/11 stages",
         "chromium": "trials PASS",
-        "webkit": "trials PASS"
+        "webkit": "trials PASS",
+        "ci": "GitHub Actions run 47514685754 on 7051236: core (Node 169 + lab 16 + R04.18 gate) and browser chromium/webkit (all suites incl. visual gate, pipeline trials, studio) = success"
       },
       "limits": [
         "Trial engine and journey are engineering artefacts, not library or story content; placeholder visuals and text"
