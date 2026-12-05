@@ -44,7 +44,7 @@
   "physicalDevice": "NOT_EXECUTED",
   "memoryMeasurement": "NOT_EXECUTED",
   "release": "not-published",
-  "next": "R04.05–07: resource lifecycle, memory, audio/motion and pressure QA. R04.31 excluded from current delivery.",
+  "next": "Verify package 2 CI and record evidence; real content/heap/device closure gates remain.",
   "g03": {
     "puzzleIdentities": 86,
     "historicalVisible": 72,
@@ -481,6 +481,25 @@
       "visualStudioAndPipeline": "R04.42–43",
       "cloudSync": "DEFERRED_R04.31",
       "pilotRequired": true
+    },
+    "r04Lifecycle": {
+      "status": "IMPLEMENTED_CI_PENDING",
+      "phases": [
+        "R04.05",
+        "R04.06",
+        "R04.07"
+      ],
+      "testsAdded": 12,
+      "expectedCore": 103,
+      "expectedLab": 16,
+      "plannedBrowserCyclesPerEngine": 100,
+      "nodePressureCycles": 250,
+      "heapMeasured": false,
+      "physicalDevice": false,
+      "audibleAudio": false,
+      "realContentPressure": false,
+      "previewChanged": false,
+      "next": "Verify CI; fix regressions. Extend real-content and physical device evidence at integration."
     }
   },
   "handoverVerification": {

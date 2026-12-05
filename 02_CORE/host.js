@@ -34,6 +34,8 @@ export class Host {
   if(ok&&this.#pendingWin&&d.isSolved()===true&&s.progress){this.#status.reward=s.progress.record(m.id,d);if(this.#status.reward||s.progress.list().includes(m.id)){this.#pendingWin=false;if(s.save&&!s.save.write(m.id,m.version,d.serialize(),x=>d.validateState(x),false))this.#status.save='completion-marker-retained';}}
   return this.status();
  }
+ // Diagnostics are read-only and contain no puzzle identifiers or player state.
+ diagnostics(){return Object.freeze({mounted:this.#ready,resources:this.#scope?.stats()??Object.freeze({closed:true,total:0,byKind:Object.freeze({})})});}
  status(){return {...this.#status};}
  snapshot(){return this.#ready?this.#driver.snapshot():undefined;}
 }

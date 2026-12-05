@@ -141,3 +141,64 @@ with sync_playwright() as p, tempfile.TemporaryDirectory() as profile:
         assert not errors,errors
         ctx.close()
     print(f'{engine}: PASS G03 application navigation, 85 historical stations, library visibility, sound controls, mobile width')
+
+
+    # R04.05–07 actual DOM/WAAPI/Blob/MutationObserver pressure fixture.
+    # Logical resource counters and elapsed times are not heap measurements.
+    ctx=browser.new_context(viewport={'width':430,'height':932},device_scale_factor=3,has_touch=True,is_mobile=True)
+    page=ctx.new_page()
+    page.on('pageerror',lambda e: errors.append(str(e)))
+    page.goto(base)
+    result=page.evaluate("""async()=>{
+      const {Host}=await import('../02_CORE/host.js');
+      const {Registry}=await import('../02_CORE/registry.js');
+      const {AudioService}=await import('../02_CORE/audio.js');
+      const {Scope}=await import('../02_CORE/scope.js');
+      const root=document.createElement('section');document.body.append(root);
+      const r=new Registry(),events=new EventTarget(),samples=[];
+      let live=0,hits=0,ticks=0,frames=0,observations=0,lastAnimation,lastURL,lastScope;
+      r.register({id:'pz_pressure',version:'1'},async()=>({createDriver({target,scope}){
+        live++;lastScope=scope;
+        return {mount(){
+          const node=document.createElement('div');target.append(node);
+          scope.listen(events,'tick',()=>hits++);
+          scope.interval(()=>ticks++,10);
+          const frame=()=>{frames++;scope.frame(frame)};scope.frame(frame);
+          scope.observe(new MutationObserver(()=>observations++),node,{attributes:true});
+          lastAnimation=scope.animate(node,[{opacity:1},{opacity:.5}],{duration:1000,iterations:Infinity}).animation;
+          lastURL=scope.objectURL(new Blob(['qa']));
+        },dispose(){live--},snapshot(){return {}},dispatch(){},isSolved(){return false}};
+      }}));
+      const host=new Host(r);
+      function check(ok,msg){if(!ok)throw Error(msg)}
+      for(let i=0;i<100;i++){
+        const start=performance.now();check(await host.open('pz_pressure',root),'mount');
+        samples.push(performance.now()-start);
+        check(root.childElementCount===1&&live===1,'root/live count');
+        const m=host.diagnostics().resources;
+        check(m.total===8&&m.byKind.animation===1&&m.byKind.objectURL===1&&m.byKind.observer===1,'resource ownership');
+        events.dispatchEvent(new Event('tick'));
+        host.close();
+        check(root.childElementCount===0&&live===0,'retained root');
+        check(lastScope.stats().total===0&&lastScope.closed,'retained ownership');
+        check(lastAnimation.playState==='idle','animation not cancelled');
+        if(i===0||i===99){
+          let rejected=false;try{await fetch(lastURL)}catch{rejected=true}check(rejected,'blob URL retained');
+        }
+      }
+      const before={ticks,frames,hits,observations};
+      events.dispatchEvent(new Event('tick'));await new Promise(r=>setTimeout(r,100));
+      check(JSON.stringify(before)===JSON.stringify({ticks,frames,hits,observations}),'late callback');
+      check(hits===100&&host.diagnostics().resources.total===0,'final counters');
+      const d=new EventTarget();d.hidden=false;d.defaultView=new EventTarget();
+      const s=new Scope(),audio=new AudioService();let plays=0,pauses=0;
+      const media={currentTime:1,async play(){plays++},pause(){pauses++}};
+      audio.bindVisibility(d,s);audio.setMuted(false);check(await audio.play(media),'audio mock play');
+      d.defaultView.dispatchEvent(new Event('pagehide'));check(pauses===1&&media.currentTime===0,'pagehide audio');
+      d.defaultView.dispatchEvent(new Event('pageshow'));check(plays===1,'unexpected autoresume');
+      s.dispose();root.remove();samples.sort((a,b)=>a-b);
+      return {cycles:100,rootsAfterClose:0,ownedResourcesAfterClose:0,hits,lateCallbacks:0,blobRevocationSamples:2,audioLifecycleMock:true,mountP50Ms:samples[49],mountP95Ms:samples[94],heapMeasured:false,physicalDevice:false};
+    }""")
+    assert not errors,errors
+    ctx.close()
+    print(f'{engine}: PASS R04.05–07 100 actual DOM resource cycles, animation cancel, blob revocation, observers, late callbacks and audio lifecycle mock: {result}')

@@ -38,17 +38,17 @@
         {
           "id": "R04.05",
           "title": "إدارة الذاكرة والموارد",
-          "status": "NEXT"
+          "status": "IMPLEMENTED_CI_PENDING"
         },
         {
           "id": "R04.06",
           "title": "الصوت والحركة ودورة الحياة",
-          "status": "PLANNED"
+          "status": "IMPLEMENTED_CI_PENDING"
         },
         {
           "id": "R04.07",
           "title": "اختبارات الضغط والاستقرار",
-          "status": "PLANNED"
+          "status": "IMPLEMENTED_CI_PENDING"
         }
       ]
     },
@@ -299,7 +299,7 @@
       ]
     }
   ],
-  "next": "R04.05",
+  "next": "VERIFY_R04.05–07",
   "baseline": "R03 remains unchanged",
   "closure": "CI_PASS_ISOLATED does not mean production wiring or owner acceptance. FOUNDATION_CI_PASS is not completion.",
   "deferred": {
