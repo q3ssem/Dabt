@@ -13,3 +13,6 @@ main>.tools button,main>.actions button,main>footer button,main>.target-tools bu
 main>.tools .progress,main>.actions .meta{font-size:13px;flex:0 0 auto;min-width:38px;margin:0}.board{flex-shrink:0}.compact-header>header{height:82px;min-height:82px;display:grid;grid-template-columns:1fr;gap:3px}.compact-header h1{font-size:24px!important}.compact-header .toolbar{justify-content:flex-start}.compact-header .toolbar button{min-width:64px;min-height:44px}.play-content .lead{min-height:60px}.play-content .hero-img{height:64px;width:48px}.play-content .save-note{font-size:12px}.play-content .utility{min-height:44px;flex-shrink:0}
 .play-content .board{width:100%;aspect-ratio:1}.play-content .conditions{padding:0;gap:5px}.play-content .condition{font-size:13px;padding:4px}.mirror{min-width:44px;min-height:44px}.play-content .note{font-size:13px;margin:0}
 .car{padding:4px}.car img{filter:drop-shadow(0 2px 1px #45382850)}
+
+/* Compact viewport touch compensation; keep board geometry unchanged. */
+main>.actions,main>.tools,main>footer,main>.target-tools{height:auto;min-height:max(48px,var(--runtime-touch,44px))}main>.actions button,main>.tools button,main>footer button,main>.target-tools button{min-height:max(48px,var(--runtime-touch,44px));min-width:max(48px,var(--runtime-touch,44px))}

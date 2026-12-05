@@ -100,6 +100,9 @@ with sync_playwright() as p:
  (out/'audit.json').write_text(json.dumps(summary,ensure_ascii=False,indent=2))
  print('VISUAL_AUDIT '+json.dumps({k:v for k,v in summary.items() if k!='rows'},ensure_ascii=False))
  assert summary['referenceRoutes']==118 and summary['compactChecks']==18
+ flags=[{'id':r['id'],'section':r['section'],'small':r['small'],'clipped':r['clipped'],'outside':r['outside'],'overlap':r['overlap'],'badImages':r['badImages']} for r in rows if any(r[k] for k in ['smallCount','clippedCount','outsideCount','overlapCount','badImageCount'])]
+ print('VISUAL_REVIEW_FLAGS '+json.dumps(flags,ensure_ascii=False))
+ assert not flags,flags
  assert not errors,errors
  assert not failed,failed
  ctx.close();browser.close()

@@ -39,3 +39,6 @@ main>.tools .progress,main>.actions .meta{font-size:13px;flex:0 0 auto;min-width
 .machine{grid-template-columns:minmax(0,1fr) 88px minmax(0,1fr);grid-template-rows:170px 84px 170px;padding:12px 0}.tank{grid-template-rows:20px 28px 83px 25px 14px}.tank .cap,.tank .foot{object-fit:contain;width:78%;max-width:100px}.wheel{width:76px;height:76px;background-size:100% 31px}.wheel img{width:70px;height:70px;object-fit:contain}.dial{min-width:76px;min-height:76px}.dial div:first-child{padding:0 2px}.dial span{font-size:12px}.pressure-pipes{overflow:hidden}
 
 .tank .original{visibility:hidden}.tank>b{font-size:14px;line-height:20px;position:relative;z-index:2;background:#f5f1e7;width:max-content;padding:0 4px}.dial div:first-child{background:#f5f1e7e6}
+
+/* Compact viewport touch compensation; keep board geometry unchanged. */
+main>.actions,main>.tools,main>footer,main>.target-tools{height:auto;min-height:max(48px,var(--runtime-touch,44px))}#submit,#hint,#reset{min-height:max(48px,var(--runtime-touch,44px));min-width:max(48px,var(--runtime-touch,44px))}

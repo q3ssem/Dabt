@@ -20,3 +20,6 @@ main#app h1{overflow-wrap:anywhere}
 .choices button{min-height:48px;font-size:12px}.check{min-height:48px;margin:2px 0 0;flex:none}
 #feedback{min-height:0;padding:7px}#feedback:empty{display:none}
 footer{margin-top:0;flex:none;gap:6px}footer button{min-height:48px}
+
+/* Compact viewport touch compensation; keep board geometry unchanged. */
+button.sample,button.check,footer button{min-height:max(44px,var(--runtime-touch,44px))}button.check,footer button{min-height:max(48px,var(--runtime-touch,44px))}

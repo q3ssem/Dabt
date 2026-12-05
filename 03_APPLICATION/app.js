@@ -21,7 +21,7 @@ const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className
 const ar=n=>new Intl.NumberFormat('ar-SA',{useGrouping:false}).format(n);
 const button=(label,cls,fn)=>{const b=el('button',cls,label);b.type='button';b.onclick=fn;return b};
 let routes,presentation=null,current='home';
-function fitRuntime(){if(current==='puzzle'){const width=screen.clientWidth;if(width>0)screen.style.setProperty('--runtime-scale',String(Math.min(1,width/430)))}}
+function fitRuntime(){if(current==='puzzle'){const width=screen.clientWidth;if(width>0){const scale=Math.min(1,width/430);screen.style.setProperty('--runtime-scale',String(scale));screen.style.setProperty('--runtime-touch',Math.ceil(44/scale)+'px')}}}
 const viewportObserver=new ResizeObserver(fitRuntime);viewportObserver.observe(screen);scope.add(()=>viewportObserver.disconnect());scope.listen(window,'resize',fitRuntime);
 const visibleProgress=()=>libraryProgress(routes,progress.list());
 function head(title,desc){const h=el('section','page-head');h.append(el('h2','',title),el('p','muted',desc));return h}

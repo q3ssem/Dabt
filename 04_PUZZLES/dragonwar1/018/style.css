@@ -50,3 +50,6 @@ h1 { font-size: 29px; }
 footer { margin-top: auto; flex-shrink: 0; }
 
 .trunk-location{display:flex;align-items:center;gap:9px;margin-bottom:7px}.trunk-location svg{width:150px;height:102px;flex-shrink:0}.trunk-location p{font-size:13px;line-height:1.4}.tracks{background-color:#ecd2a7}.ring b{width:clamp(5px,56%,14px)}.ring.mark{background:#38644944;border-color:#28573f}.sample .ring b{background:#2d513a}.intro{min-height:88px}.lead{font-size:14px}
+
+/* Compact viewport touch compensation; keep board geometry unchanged. */
+.tabs button,.move button{min-width:var(--runtime-touch,44px);min-height:var(--runtime-touch,44px)}.move input{min-height:var(--runtime-touch,44px)}.actions button{min-height:max(48px,var(--runtime-touch,44px))}footer button{min-height:var(--runtime-touch,44px)}.page{overflow-y:auto;overflow-x:hidden}
