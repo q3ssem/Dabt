@@ -269,17 +269,56 @@
         {
           "id": "R04.19",
           "title": "محرك اللغات والترجمة",
-          "status": "PLANNED"
+          "status": "IMPLEMENTED",
+          "titan": {
+            "branch": "titan/r04-complete-engineering",
+            "files": [
+              "02_CORE/i18n.js"
+            ],
+            "evidence": {
+              "node": "1",
+              "browser": "ar/en direction switch Chromium+WebKit"
+            },
+            "limits": [
+              "No English catalogue for real content yet; puzzle text still lives inside engines"
+            ]
+          }
         },
         {
           "id": "R04.20",
           "title": "محرك الخطوط وتخصيص النص",
-          "status": "PLANNED"
+          "status": "IMPLEMENTED",
+          "titan": {
+            "branch": "titan/r04-complete-engineering",
+            "files": [
+              "02_CORE/text-settings.js"
+            ],
+            "evidence": {
+              "node": "1",
+              "browser": "scale 1.4 at 320/430 without blocking geometry"
+            },
+            "limits": [
+              "Engines must read the variables; R03 engines use fixed sizes"
+            ]
+          }
         },
         {
           "id": "R04.21",
           "title": "إتاحة الوصول",
-          "status": "PLANNED"
+          "status": "IMPLEMENTED",
+          "titan": {
+            "branch": "titan/r04-complete-engineering",
+            "files": [
+              "02_CORE/a11y.js"
+            ],
+            "evidence": {
+              "node": "1",
+              "browser": "audit pass, RTL arrow grid, dialog Escape"
+            },
+            "limits": [
+              "Screen-reader testing with VoiceOver not executed"
+            ]
+          }
         }
       ]
     },
@@ -290,22 +329,77 @@
         {
           "id": "R04.22",
           "title": "المكونات المشتركة",
-          "status": "PLANNED"
+          "status": "IMPLEMENTED",
+          "titan": {
+            "branch": "titan/r04-complete-engineering",
+            "files": [
+              "03_APPLICATION/ui/components.js",
+              "03_APPLICATION/ui/components.css",
+              "09_QA/titan-p7-fixture.html",
+              "09_QA/titan_p7_qa.py"
+            ],
+            "evidence": {
+              "browser": "Chromium+WebKit titan_p7_qa PASS"
+            },
+            "limits": [
+              "Not yet adopted by the shell (app.js unchanged)"
+            ]
+          }
         },
         {
           "id": "R04.23",
           "title": "الهوية البصرية المركزية",
-          "status": "PLANNED"
+          "status": "IMPLEMENTED",
+          "titan": {
+            "branch": "titan/r04-complete-engineering",
+            "files": [
+              "03_APPLICATION/ui/tokens.json",
+              "03_APPLICATION/ui/tokens.css",
+              "11_MAINTENANCE/build-tokens.mjs"
+            ],
+            "evidence": {
+              "node": "1 (generation parity + 8 contrast pairs)"
+            },
+            "limits": [
+              "Final art direction stays with the art workshops"
+            ]
+          }
         },
         {
           "id": "R04.24",
           "title": "مدير الرحلات والمحتوى",
-          "status": "PLANNED"
+          "status": "IMPLEMENTED",
+          "titan": {
+            "branch": "titan/r04-complete-engineering",
+            "files": [
+              "02_CORE/journey-registry.js",
+              "03_APPLICATION/content/journeys/athran.hold.json"
+            ],
+            "evidence": {
+              "node": "2 (incl. HOLD journey invisible and unplayable)"
+            },
+            "limits": [
+              "Atheran content binding waits for owner approval of final packages"
+            ]
+          }
         },
         {
           "id": "R04.25",
           "title": "الإعدادات المركزية",
-          "status": "PLANNED"
+          "status": "IMPLEMENTED",
+          "titan": {
+            "branch": "titan/r04-complete-engineering",
+            "files": [
+              "02_CORE/settings.js",
+              "09_QA/g03-r04-experience-p7.test.js"
+            ],
+            "evidence": {
+              "node": "1"
+            },
+            "limits": [
+              "No settings screen in the shell yet"
+            ]
+          }
         }
       ]
     },

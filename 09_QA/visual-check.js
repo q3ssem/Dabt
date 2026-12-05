@@ -10,9 +10,10 @@
  const controls=all.filter(e=>e.matches('button,a[href],input:not([type=hidden]),select,textarea,[role=button]')&&!e.disabled&&!e.closest('[aria-hidden=true]'));
  const out={viewport:{w:vw,h:vh},dir:document.documentElement.dir,controls:controls.length,small:[],clipped:[],outside:[],textOverflow:[],overlap:[],badImages:[],unlabeled:[],horizontalScroll:document.documentElement.scrollWidth>vw+1};
  for(const e of controls){
-  const r=rect(e),n=name(e);
+  const lab=e.labels?.[0]&&e.labels[0].contains(e)?e.labels[0]:null;// wrapping label = touch target and name
+  const r=rect(lab??e),n=name(e);
   if(r.width<43.5||r.height<43.5)out.small.push({element:n,w:Math.round(r.width),h:Math.round(r.height)});
-  if(!(e.getAttribute('aria-label')||e.textContent.trim()||e.getAttribute('title')||e.querySelector('img[alt]:not([alt=""])')))out.unlabeled.push(n);
+  if(!(e.getAttribute('aria-label')||lab?.textContent.trim()||e.textContent.trim()||e.getAttribute('title')||e.querySelector('img[alt]:not([alt=""])')))out.unlabeled.push(n);
   let sx=false,sy=false;
   for(let p=parent(e);p;p=parent(p)){const c=getComputedStyle(p),a=rect(p);
    if(/auto|scroll/.test(c.overflowX))sx=true;if(/auto|scroll/.test(c.overflowY))sy=true;

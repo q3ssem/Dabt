@@ -1,0 +1,275 @@
+{
+  "schemaVersion": 1,
+  "id": "athran_side",
+  "status": "HOLD",
+  "title": null,
+  "hold": {
+    "reason": "Owner approval pending for REGENESIS/PHOENIX final packages (2026-12-05)",
+    "approvedByOwner": false,
+    "kept": [
+      "24 historical station ids ml10_01..ml10_25 without ml10_15",
+      "original character art (Git blobs dae0606b, cee8776f, 62a8ff9b at 7327fdc)"
+    ],
+    "notAdopted": [
+      "new station titles",
+      "dialogue",
+      "station designs",
+      "chapter grouping",
+      "lead assignments",
+      "art",
+      "unlock order"
+    ],
+    "pendingReference": {
+      "drive": "https://drive.google.com/drive/folders/1CNrSGPs_0LaJUSSZoUL_A_QHEC5pda0L",
+      "stationRegistrySha256": "328c448d1af8ecd5b9ef4c4f689f062634481edff92c74c2e7e8790e265a9676",
+      "audit": "09_QA/TITAN_GENESIS_SOURCE_AUDIT.json"
+    }
+  },
+  "chapters": [
+    {
+      "id": "pending_structure",
+      "stations": [
+        {
+          "id": "ml10_01",
+          "engine": null,
+          "lead": null,
+          "reward": null,
+          "dialogue": null,
+          "unlock": {
+            "after": []
+          }
+        },
+        {
+          "id": "ml10_02",
+          "engine": null,
+          "lead": null,
+          "reward": null,
+          "dialogue": null,
+          "unlock": {
+            "after": []
+          }
+        },
+        {
+          "id": "ml10_03",
+          "engine": null,
+          "lead": null,
+          "reward": null,
+          "dialogue": null,
+          "unlock": {
+            "after": []
+          }
+        },
+        {
+          "id": "ml10_04",
+          "engine": null,
+          "lead": null,
+          "reward": null,
+          "dialogue": null,
+          "unlock": {
+            "after": []
+          }
+        },
+        {
+          "id": "ml10_05",
+          "engine": null,
+          "lead": null,
+          "reward": null,
+          "dialogue": null,
+          "unlock": {
+            "after": []
+          }
+        },
+        {
+          "id": "ml10_06",
+          "engine": null,
+          "lead": null,
+          "reward": null,
+          "dialogue": null,
+          "unlock": {
+            "after": []
+          }
+        },
+        {
+          "id": "ml10_07",
+          "engine": null,
+          "lead": null,
+          "reward": null,
+          "dialogue": null,
+          "unlock": {
+            "after": []
+          }
+        },
+        {
+          "id": "ml10_08",
+          "engine": null,
+          "lead": null,
+          "reward": null,
+          "dialogue": null,
+          "unlock": {
+            "after": []
+          }
+        },
+        {
+          "id": "ml10_09",
+          "engine": null,
+          "lead": null,
+          "reward": null,
+          "dialogue": null,
+          "unlock": {
+            "after": []
+          }
+        },
+        {
+          "id": "ml10_10",
+          "engine": null,
+          "lead": null,
+          "reward": null,
+          "dialogue": null,
+          "unlock": {
+            "after": []
+          }
+        },
+        {
+          "id": "ml10_11",
+          "engine": null,
+          "lead": null,
+          "reward": null,
+          "dialogue": null,
+          "unlock": {
+            "after": []
+          }
+        },
+        {
+          "id": "ml10_12",
+          "engine": null,
+          "lead": null,
+          "reward": null,
+          "dialogue": null,
+          "unlock": {
+            "after": []
+          }
+        },
+        {
+          "id": "ml10_13",
+          "engine": null,
+          "lead": null,
+          "reward": null,
+          "dialogue": null,
+          "unlock": {
+            "after": []
+          }
+        },
+        {
+          "id": "ml10_14",
+          "engine": null,
+          "lead": null,
+          "reward": null,
+          "dialogue": null,
+          "unlock": {
+            "after": []
+          }
+        },
+        {
+          "id": "ml10_16",
+          "engine": null,
+          "lead": null,
+          "reward": null,
+          "dialogue": null,
+          "unlock": {
+            "after": []
+          }
+        },
+        {
+          "id": "ml10_17",
+          "engine": null,
+          "lead": null,
+          "reward": null,
+          "dialogue": null,
+          "unlock": {
+            "after": []
+          }
+        },
+        {
+          "id": "ml10_18",
+          "engine": null,
+          "lead": null,
+          "reward": null,
+          "dialogue": null,
+          "unlock": {
+            "after": []
+          }
+        },
+        {
+          "id": "ml10_19",
+          "engine": null,
+          "lead": null,
+          "reward": null,
+          "dialogue": null,
+          "unlock": {
+            "after": []
+          }
+        },
+        {
+          "id": "ml10_20",
+          "engine": null,
+          "lead": null,
+          "reward": null,
+          "dialogue": null,
+          "unlock": {
+            "after": []
+          }
+        },
+        {
+          "id": "ml10_21",
+          "engine": null,
+          "lead": null,
+          "reward": null,
+          "dialogue": null,
+          "unlock": {
+            "after": []
+          }
+        },
+        {
+          "id": "ml10_22",
+          "engine": null,
+          "lead": null,
+          "reward": null,
+          "dialogue": null,
+          "unlock": {
+            "after": []
+          }
+        },
+        {
+          "id": "ml10_23",
+          "engine": null,
+          "lead": null,
+          "reward": null,
+          "dialogue": null,
+          "unlock": {
+            "after": []
+          }
+        },
+        {
+          "id": "ml10_24",
+          "engine": null,
+          "lead": null,
+          "reward": null,
+          "dialogue": null,
+          "unlock": {
+            "after": []
+          }
+        },
+        {
+          "id": "ml10_25",
+          "engine": null,
+          "lead": null,
+          "reward": null,
+          "dialogue": null,
+          "unlock": {
+            "after": []
+          }
+        }
+      ]
+    }
+  ]
+}

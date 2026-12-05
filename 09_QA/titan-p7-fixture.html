@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TITAN P7 fixture</title>
+<link rel="stylesheet" href="../03_APPLICATION/ui/tokens.css"><link rel="stylesheet" href="../03_APPLICATION/ui/components.css">
+<style>body{margin:0;padding:16px;background:var(--ml-color-paper);font-family:var(--ml-font-family);font-size:var(--ml-font-size,16px);line-height:var(--ml-line-height,1.6)}.grid{display:grid;grid-template-columns:repeat(3,48px);gap:6px}.grid button{inline-size:48px;block-size:48px}</style></head>
+<body><main id="root"></main>
+<script type="module">
+import {createComponents} from '../03_APPLICATION/ui/components.js';
+import {auditAccessibility,rovingFocus} from '../02_CORE/a11y.js';
+import {applyText} from '../02_CORE/text-settings.js';
+import {createI18n} from '../02_CORE/i18n.js';
+const ui=createComponents(document),root=document.getElementById('root'),out={errors:[]};
+try{
+ const i18n=createI18n({catalogs:{ar:{'ui.title':'مختبر العقل','ui.hint':'تلميح'},en:{'ui.title':'Mind Lab','ui.hint':'Hint'}}});
+ const status=ui.status({text:'اختر خانة للبدء'});
+ root.append(ui.card({title:i18n.t('ui.title'),detail:'٨٦ لغزًا في المكتبة',number:'١'}),
+  ui.toolbar([ui.button({label:'إعادة',variant:'quiet'}),ui.hint({label:i18n.t('ui.hint'),remaining:3}),ui.button({label:'الصوت',pressed:false})],'أدوات اللغز'),
+  ui.progress({value:3,max:10,label:'التقدم في الفصل'}),status,
+  ui.choices({name:'lvl',label:'المستوى',options:[{value:'1',label:'سهل'},{value:'2',label:'متوسط'}],value:'1'}),ui.error('الحركة غير متاحة.'),ui.success('أحسنت'));
+ const grid=document.createElement('div');grid.className='grid';grid.setAttribute('role','grid');grid.setAttribute('aria-label','لوحة');
+ for(let i=0;i<9;i++){const b=document.createElement('button');b.type='button';b.setAttribute('role','gridcell');b.setAttribute('aria-label','الخانة '+(i+1));b.textContent=String(i+1);grid.append(b)}
+ root.append(grid);rovingFocus(grid,{columns:3});
+ const dlg=ui.dialog({title:'هل تريد الخروج؟',body:'سيُحفظ تقدمك.',actions:[{label:'متابعة',variant:'quiet',value:'stay'},{label:'خروج',value:'exit'}]});root.append(dlg);
+ window.__openDialog=()=>{dlg.showModal();return document.activeElement?.textContent};
+ window.__setScale=s=>applyText(document,{scale:s});
+ window.__switch=l=>{i18n.setLang(l);i18n.apply(document);return [document.documentElement.dir,i18n.t('ui.title')]};
+ out.audit=auditAccessibility(root,{secrets:['٧٣٩']});
+}catch(e){out.errors.push(String(e?.stack||e))}
+window.__p7=out;
+</script></body></html>

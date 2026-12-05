@@ -51,6 +51,13 @@
       "chromium": "titan_p5_qa + visual_gate shell PASS",
       "webkit": "titan_p5_qa + visual_gate shell PASS",
       "where": "local"
+    },
+    {
+      "commit": "TITAN packages 7-8",
+      "node": "152/152",
+      "chromium": "titan_p7_qa PASS",
+      "webkit": "titan_p7_qa PASS",
+      "where": "local"
     }
   ],
   "notExecuted": [

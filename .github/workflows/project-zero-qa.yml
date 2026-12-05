@@ -52,6 +52,7 @@ jobs:
           /tmp/mindlab-qa/bin/python 09_QA/replacement_qa.py ${{ matrix.engine }}
           /tmp/mindlab-qa/bin/python 09_QA/titan_p4_qa.py ${{ matrix.engine }}
           /tmp/mindlab-qa/bin/python 09_QA/titan_p5_qa.py ${{ matrix.engine }}
+          /tmp/mindlab-qa/bin/python 09_QA/titan_p7_qa.py ${{ matrix.engine }}
           /tmp/mindlab-qa/bin/python 09_QA/visual_gate.py ${{ matrix.engine }} shell
           /tmp/mindlab-qa/bin/python 07_LAB/NEUROGENESIS/R03/browser_qa.py ${{ matrix.engine }}
           /tmp/mindlab-qa/bin/python 07_LAB/NEUROGENESIS/R04/browser_qa.py ${{ matrix.engine }}
