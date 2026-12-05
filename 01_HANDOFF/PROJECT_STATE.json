@@ -44,7 +44,7 @@
   "physicalDevice": "NOT_EXECUTED",
   "memoryMeasurement": "NOT_EXECUTED",
   "release": "not-published",
-  "next": "Check increment 03 shell evidence and browser results. Reconcile Work application and progress contracts before runtime wiring. Do not approve placeholder covers or publish.",
+  "next": "G03 R04 compatibility matrix and isolated integration contract tests; no production station writes, migration, release or main merge.",
   "g03": {
     "puzzleIdentities": 86,
     "historicalVisible": 72,
@@ -148,7 +148,7 @@
     ],
     "puzzlesImported": 0,
     "scopeNote": "86 library identities plus 21 distinct Seven Seas and 24 side stations; workshop coverage and engine reuse must be verified; no import",
-    "next": "Check increment 03 shell evidence and browser results. Reconcile Work application and progress contracts before runtime wiring. Do not approve placeholder covers or publish.",
+    "next": "G03 R04 compatibility matrix and isolated integration contract tests; no production station writes, migration, release or main merge.",
     "latestAudit": {
       "candidate": "SEVEN_SEAS_REVIEW_CANDIDATE_R03.zip",
       "report": "09_QA/SEVEN_SEAS_R03_INDEPENDENT_AUDIT.json",
@@ -194,7 +194,7 @@
       "contract": "03_APPLICATION/content/journey-contract.json",
       "approvedBindings": 0,
       "testsAdded": 9,
-      "status": "NODE_PASS_BROWSER_PENDING_LAST_CHECK",
+      "status": "CI_PASS_PROJECTION_ONLY",
       "limitations": "No receipt issuance, storage, unlock, reward or production wiring. Synthetic bindings only. Actual proof authenticity must be enforced by host/service.",
       "verifiedRun": {
         "commit": "d96a1c612bc5f63071bb2e70a5f4cae8e16f975a",
@@ -216,14 +216,94 @@
     },
     "shellPolish": {
       "revision": "G03 increment 03",
-      "status": "IMPLEMENTED_PENDING_CI",
+      "status": "CI_PASS",
       "style": "03_APPLICATION/shell-polish.css",
       "scope": "catalog/application shell only",
       "evidence": "09_QA/shell_qa.py",
       "plannedRouteViewportChecksPerBrowser": 40,
       "plannedScreenshotsPerBrowser": 10,
       "physicalDevice": "NOT_EXECUTED",
-      "coverArt": "PENDING_OWNER_APPROVAL"
+      "coverArt": "PENDING_OWNER_APPROVAL",
+      "verifiedRun": {
+        "run": 47405991962,
+        "node": "43/43",
+        "chromium": "PASS",
+        "webkit": "PASS"
+      }
+    },
+    "reconciliationR04": {
+      "schema": 1,
+      "status": "G03_RECONCILIATION_REVIEW_NO_RUNTIME_IMPORT",
+      "central": {
+        "head": "4e77d7670e33d2239a154e161c026adb3db0511d",
+        "coreTests": 43,
+        "shellRun": 47405991962,
+        "expandedRun": 47424340456,
+        "expandedNodeTests": {
+          "core": 43,
+          "lab": 16
+        },
+        "browser": {
+          "chromium": "PASS",
+          "webkit": "PASS"
+        },
+        "geometryPerEngine": 40,
+        "reopenCyclesPerEngine": 30
+      },
+      "library": {
+        "head": "15532afacc07829d3b7c2370e309b546d6604655",
+        "engines": 86,
+        "public": 78,
+        "hidden": 8,
+        "workshopReportedNode": "133/133",
+        "workshopReportedFullWinsPerBrowser": 86
+      },
+      "combined": {
+        "head": "95b9326bd62f1687e7c91aec5052665bb22d8238",
+        "run": 47488998893,
+        "ci": {
+          "chromium": "PASS",
+          "webkit": "PASS",
+          "package": "PASS",
+          "puzzleEntryRoutesPerEngine": 78,
+          "brainEntryRoutesPerEngine": 19,
+          "seaRoutesInThisWorkflow": 0
+        },
+        "sevenSeasTree": "28df1060cb9dcd6dd11fa6939e3a9710ef1c9a31",
+        "manifestReportedSeaClosePerBrowser": 21,
+        "manifestReportedLibraryClosePerBrowser": 78,
+        "manifestPublished": false,
+        "manifestRemoteBranchFlag": "stale: actual Git tree contains Seven Seas",
+        "campaignBindingChanged": false,
+        "totalEngineAndModels": 126,
+        "publicExperiences": 118,
+        "cleanup": "R03 manifest attributes failure to pz_aring teardown; latest CI confirms 78+19 entry routes with no page errors. Full cross-section close QA is separate manifest evidence."
+      },
+      "coreComparison": {
+        "unchanged": [
+          "Scope",
+          "Registry",
+          "AudioService",
+          "SaveStore"
+        ],
+        "changed": [
+          "Host",
+          "Progress"
+        ],
+        "added": [
+          "tone.js"
+        ],
+        "decision": "Do not overwrite either branch; inspect exact Host/progress diffs, audio lease semantics and storage namespace before reconciliation."
+      },
+      "open": [
+        "Central and library Host/progress contract reconciliation",
+        "Trusted station completion receipts; approved production bindings remain empty",
+        "Seven Seas integrated cross-section CI witness rather than only separate manifest report",
+        "G03 approved cover art and application-level route polish",
+        "Physical iPhone, audible audio and heap measurement",
+        "Vercel preview availability not verified"
+      ],
+      "next": "G03 R04 compatibility matrix and isolated integration contract tests; no production station writes, migration, release or main merge."
     }
   },
   "handoverVerification": {
