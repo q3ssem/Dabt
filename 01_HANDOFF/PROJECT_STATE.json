@@ -44,7 +44,7 @@
   "physicalDevice": "NOT_EXECUTED",
   "memoryMeasurement": "NOT_EXECUTED",
   "release": "not-published",
-  "next": "Verify corrected browser pressure and R04.08–09; continue R04.10 isolated activation/replacement. No R03/main change.",
+  "next": "R04.10 clean package activation/replacement; real-content, heap and physical-device QA remain open integration gates.",
   "g03": {
     "puzzleIdentities": 86,
     "historicalVisible": 72,
@@ -483,7 +483,7 @@
       "pilotRequired": true
     },
     "r04Lifecycle": {
-      "status": "NODE_PASS_BROWSER_QA_CORRECTED_PENDING",
+      "status": "CI_PASS_ISOLATED_REAL_CONTENT_DEVICE_PENDING",
       "phases": [
         "R04.05",
         "R04.06",
@@ -507,20 +507,49 @@
         "chromium": "FAIL blob URL retained",
         "webkit": "FAIL blob URL retained",
         "diagnosis": "fixture fetched wrapper object instead of URL string"
-      }
+      },
+      "verifiedRun": {
+        "id": 47498709351,
+        "core": "113/113",
+        "lab": "16/16",
+        "chromium": {
+          "cycles": 100,
+          "rootsAfterClose": 0,
+          "ownedResourcesAfterClose": 0,
+          "lateCallbacks": 0,
+          "blobRevocationSamples": 2,
+          "mountP50Ms": 0.2,
+          "mountP95Ms": 0.4
+        },
+        "webkit": {
+          "cycles": 100,
+          "rootsAfterClose": 0,
+          "ownedResourcesAfterClose": 0,
+          "lateCallbacks": 0,
+          "blobRevocationSamples": 2,
+          "mountP50Ms": 0,
+          "mountP95Ms": 1
+        },
+        "audioLifecycleMock": true,
+        "heapMeasured": false,
+        "physicalDevice": false
+      },
+      "realContentPlan": "09_QA/G03_REAL_CONTENT_DEVICE_QA_PLAN.md"
     },
     "r04FreePlay": {
-      "status": "ISOLATED_IMPLEMENTATION_CI_PENDING",
+      "status": "CI_PASS_ISOLATED",
       "testsAdded": 6,
       "productionBindings": 0,
       "playerUI": false,
-      "legacySaveChanged": false
+      "legacySaveChanged": false,
+      "verifiedRun": 47498709351
     },
     "r04VerifiedPreload": {
-      "status": "ISOLATED_IMPLEMENTATION_CI_PENDING",
+      "status": "CI_PASS_ISOLATED",
       "testsAdded": 4,
       "persistentCache": false,
-      "productionWiring": false
+      "productionWiring": false,
+      "verifiedRun": 47498709351
     }
   },
   "handoverVerification": {
