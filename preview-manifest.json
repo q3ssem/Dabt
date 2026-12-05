@@ -1,9 +1,16 @@
 {
   "status": "ISOLATED_REVIEW_SNAPSHOT_NOT_RELEASE",
-  "puzzleSource": "481a70eb5437003aa9c62ffb477636c049a9fad6",
+  "puzzleSource": "15532afacc07829d3b7c2370e309b546d6604655",
   "brainSource": "4e77d7670e33d2239a154e161c026adb3db0511d",
-  "puzzles": 60,
+  "puzzles": 86,
+  "visiblePuzzles": 78,
+  "hiddenPuzzles": 8,
   "brainGames": 19,
-  "hiddenSecretsExcluded": true,
+  "visibleExperiences": 97,
+  "sevenSeas": {
+    "stations": 21,
+    "status": "ASSEMBLED_IN_LOCAL_R02_ARCHIVE_NOT_IMPORTED_TO_GITHUB",
+    "source": "https://drive.google.com/file/d/118D2ISzYDLtN0q_V7Qvi_CTnoKt6LZ-4/view"
+  },
   "productionApproval": false
 }

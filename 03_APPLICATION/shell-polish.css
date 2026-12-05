@@ -1,0 +1,41 @@
+/* G03 shell only. No generated puzzle art; no rules or runtime surface changes. */
+.mast{gap:10px;align-items:center;padding-block:14px 12px}
+.mast>div{min-width:0}.mast h1{line-height:1.25;letter-spacing:normal}
+.mast .utility{min-height:48px;min-width:48px;max-width:45%;white-space:normal;line-height:1.4}
+main#screen{min-width:0;padding-block:16px 22px}
+#screen>.hero{gap:10px;padding:18px;margin-block-end:18px}
+#screen>.hero h2{font-size:clamp(24px,6.5vw,31px);line-height:1.35}
+#screen>.hero button{min-height:48px}
+#screen>.section-heading{margin-block:18px 10px}
+#screen>.grid{gap:10px}
+#screen>.grid>.card{padding:14px;gap:5px;min-height:110px;justify-content:center;overflow-wrap:anywhere}
+#screen>.grid>.card strong{font-size:17px;line-height:1.5}
+#screen>.grid>.card small{font-size:13px;line-height:1.55}
+#screen>.page-head{gap:6px;margin-block-end:16px}
+#screen>.page-head h2{font-size:clamp(23px,5.8vw,29px);overflow-wrap:anywhere}
+#screen>.chapter-list>.chapter,#screen>.chapter{min-height:88px}
+#screen .chapter strong{line-height:1.5;overflow-wrap:anywhere}
+#screen .chapter small{line-height:1.5;overflow-wrap:anywhere}
+#screen>.station-grid{gap:8px}
+#screen>.station-grid>.station{min-height:140px;padding:9px 7px}
+#screen>.station-grid>.station strong{font-size:14px;line-height:1.5}
+#screen>.station-grid>.station p,#screen>.station-grid>.station .station-status{font-size:12px;line-height:1.5}
+#screen>.search{font-size:16px}
+#screen>.search-results>.search-item{min-height:48px}
+#screen>.journal-shelves>.journal-shelf{padding:14px}
+nav[aria-label="التنقل الرئيسي"]{gap:6px;box-shadow:0 -4px 12px rgba(41,38,33,.035)}
+nav[aria-label="التنقل الرئيسي"]>button{min-height:48px;min-width:0;font-size:13px;line-height:1.4;overflow-wrap:anywhere}
+.mast button:focus-visible,#screen>button:focus-visible,#screen>.grid>button:focus-visible,#screen>.chapter-list>button:focus-visible,#screen>.search-results>button:focus-visible,nav>button:focus-visible{outline:3px solid #694521;outline-offset:2px}
+@media(max-width:350px){
+ .mast h1{font-size:23px}.mast .utility{font-size:12px}
+ #screen>.hero{padding:15px}
+ #screen>.grid>.card{min-height:100px}
+ #screen>.station-grid>.station{min-height:132px}
+ nav[aria-label="التنقل الرئيسي"]{gap:4px}
+ nav[aria-label="التنقل الرئيسي"]>button{font-size:12px;padding-inline:2px}
+}
+@media(min-width:600px){
+ #screen>.hero{padding:25px}
+ #screen>.grid>.card{min-height:128px}
+}
+@media(prefers-reduced-motion:reduce){.mast button,#screen>button,#screen>.grid>button,#screen>.chapter-list>button,nav>button{transition:none;animation:none}}

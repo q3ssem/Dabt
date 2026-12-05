@@ -1,0 +1,3 @@
+export function createEngine(l){const supports=new Set([...l.supports,l.target]);let path=[];const pos=()=>path.reduce((s,v)=>s+v,0);const solved=()=>pos()===l.target;
+ return {snapshot:()=>({path:[...path],pos:pos(),won:solved()}),dispatch(a){if(solved())return {ok:false};if(a?.type==='undo'&&path.length){path.pop();return {ok:true};}if(a?.type!=='place'||!l.planks.includes(a.len)||path.includes(a.len))return {ok:false};if(!supports.has(pos()+a.len))return {ok:false,error:true};path.push(a.len);return {ok:true};},hint(){return 'ابدأ التفكير من الضفة المقابلة إلى الخلف. بلوغ عمود ممكن لا يعني أن الأطوال المتبقية تكفي.'},reset(){path=[];}};
+}

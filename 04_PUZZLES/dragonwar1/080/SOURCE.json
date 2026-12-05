@@ -1,0 +1,12 @@
+{
+  "number": "080",
+  "historicalId": "pz_zcur",
+  "sourceRelease": "OWNER_VISUAL_V15",
+  "sourceDriveId": "1MaxQwkUCCBvS0aZS1onvpUneEVXNvqgB",
+  "packageSha256": "606ba95ad392dde99bca76289a49e0482d102cd3763cf145f0c2669cf09086a7",
+  "engineSha256": "16de98d24a869bc3fc7cafe2777753aae1cab79278cf54593b81146edb8c9968",
+  "definitionSha256": "c93ea59937571410a7b693223499146dfaaf6f1d5f20478ab9770dc23abc32ef",
+  "legacySaveKeys": [
+    "mindlab6:experimental-rebuild:work:pz_zcur:R01"
+  ]
+}

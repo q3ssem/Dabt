@@ -1,0 +1,4 @@
+const mod=x=>((x%6)+6)%6;
+export function valid(L,s){const at=(ring,pos)=>L[ring][mod(pos-s[ring==='outer'?0:1])];return at('outer',0)==='☾'&&at('inner',3)==='☀'&&at('outer',2)==='↑'&&at('inner',2)==='⋯'}
+export function create(L){let s=[...L.start];const solved=()=>valid(L,s);return {dispatch(a){if(solved()||a.type!=='rotate'||![0,1].includes(a.ring)||!Number.isInteger(a.delta)||Math.abs(a.delta)!==1)return false;s[a.ring]=mod(s[a.ring]+a.delta);return true},solved,snapshot:()=>({steps:[...s]}),hint:()=> 'ابدأ بالنقش الخارجي وحده؛ اتجاه عقارب الساعة لا يتغير بتغيير الحلقة الداخلية.',serialize:()=>({steps:[...s]}),restore(x){if(!Array.isArray(x?.steps)||x.steps.length!==2||!x.steps.every(v=>Number.isInteger(v)&&v>=0&&v<6))return false;s=[...x.steps];return true},reset(){s=[...L.start]}}}
+export function enumerate(L){let witness,count=0;for(let a=0;a<6;a++)for(let b=0;b<6;b++)if(valid(L,[a,b])){count++;witness??=[a,b]}return {count,witness}}

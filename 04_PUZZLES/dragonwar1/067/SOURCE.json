@@ -1,0 +1,12 @@
+{
+  "number": "067",
+  "historicalId": "pz_wspore",
+  "sourceRelease": "OWNER_VISUAL_V15",
+  "sourceDriveId": "1XbDtrEVIOa3QMVbUNAofmAcBxdDGqpPc",
+  "packageSha256": "0302beee572425a6a94ae1355abea5857ce8bc6f43b698b1d3d89f9958f6bbd7",
+  "engineSha256": "bc3df30d3250836ceea9e4f726b27f94b7d1c0ced26058d37a2ea0fcdef1da23",
+  "definitionSha256": "9d4c523afc8a30f570e2831ac358aa772d1366b3682f7f6e224973a1b678f03d",
+  "legacySaveKeys": [
+    "mindlab6:experimental-rebuild:work:pz_wspore:R01"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "number": "064",
+  "historicalId": "pz_wfirst",
+  "sourceRelease": "ASTRA_II_B08",
+  "sourceDriveId": "1JEEJettURBF0Dn1qdy2wXS7g6AWCeK-P",
+  "packageSha256": "27b5e10c06efb8c6caff07f284f30208b04edbfeb401484691ba17ad2c484f9f",
+  "engineSha256": "7de2031a1684fc5f279676764ee8dc2d86b5705466ec80f80ecf05460389ea6c",
+  "definitionSha256": "53f890476fed1ef2114187b7b4e6e6d1497ee11c6751e3e1169902cf2b593fa2",
+  "legacySaveKeys": [
+    "mindlab6.clean.pz_wfirst.R01"
+  ]
+}

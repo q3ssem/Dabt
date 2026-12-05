@@ -12,9 +12,9 @@ with sync_playwright() as p:
     page.on('pageerror',lambda e:errors.append(str(e)))
     page.on('response',lambda r:failures.append(r.url+':'+str(r.status)) if r.status>=400 and 'favicon' not in r.url else None)
     page.goto(url)
-    expect(page.locator('a.puzzle')).to_have_count(60)
+    expect(page.locator('a.puzzle')).to_have_count(78)
     links=page.locator('a.puzzle').evaluate_all('els=>els.map(e=>e.href)')
-    assert len(set(links))==60
+    assert len(set(links))==78
     page.screenshot(path=str(out/'home.png'))
     for link in links:
         page.goto(link)
@@ -34,4 +34,4 @@ with sync_playwright() as p:
     assert not failures,failures
     ctx.close();browser.close()
 (out/'report.json').write_text(json.dumps({'engine':engine,'puzzlesOpened':len(links),'brainRoutesOpened':len(brain),'physicalDevice':False,'scope':'entry smoke checks only'},indent=2))
-print(engine+': combined preview opened all 60 puzzle routes and 19 brain routes')
+print(engine+': combined preview opened all 78 puzzle routes and 19 brain routes')

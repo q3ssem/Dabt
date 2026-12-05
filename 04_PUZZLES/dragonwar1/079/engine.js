@@ -1,0 +1,8 @@
+const D=[[-1,0],[-1,1],[0,1],[1,1],[1,0],[1,-1],[0,-1],[-1,-1]];
+export function initial(){return {bearings:[null,null,null],active:0,dug:[],hit:null,feedback:'',kind:'start'}}
+export function ray(l,i,d){if(!Number.isInteger(d)||d<0||d>7)return [];let {r,c}=l.landmarks[i];let out=[];while(true){r+=D[d][0];c+=D[d][1];if(!l.mask[r]?.[c])return out;if(l.mask[r][c]===1)out.push(`${r},${c}`)}}
+export function intersections(l,b){if(b.some(x=>x===null)||(b[0]-b[1]+8)%8!==3||(b[2]-b[1]+8)%8!==1)return [];return ray(l,0,b[0]).filter(x=>ray(l,1,b[1]).includes(x)&&ray(l,2,b[2]).includes(x))}
+export function solved(l,s){return s.hit!==null&&intersections(l,s.bearings).includes(s.hit)}
+export function reduce(l,s,a){if(solved(l,s)||!a||typeof a!=='object')return null;let n=structuredClone(s);n.kind='interact';n.feedback='';if(a.type==='select'&&Number.isInteger(a.i)&&a.i>=0&&a.i<3){n.active=a.i;return n}if(a.type==='bearing'&&Number.isInteger(a.d)&&a.d>=0&&a.d<8){n.bearings[n.active]=a.d;return n}if(a.type==='dig'&&Number.isInteger(a.r)&&Number.isInteger(a.c)&&l.mask[a.r]?.[a.c]===1){if(n.dug.length>=2){n.kind='error';n.feedback='نفدت المحاولتان؛ أعد البدء.';return n}if(n.bearings.includes(null)){n.kind='error';n.feedback='اضبط المعالم الثلاثة قبل الحفر.';return n}let k=`${a.r},${a.c}`;if(n.dug.includes(k)){n.kind='error';n.feedback='سبق حفر هذا الموضع.';return n}n.dug.push(k);if(intersections(l,n.bearings).includes(k))n.hit=k;else{n.kind='error';n.feedback='لا يحقق الموضع تقاطع القرائن. راجع الاتجاهات.'}return n}return null}
+export function hint(l,s){return l.hint}
+export function proof(l){let result=[];for(let a=0;a<8;a++)for(let b=0;b<8;b++)for(let c=0;c<8;c++)for(const k of intersections(l,[a,b,c]))result.push({bearings:[a,b,c],tile:k});return result}

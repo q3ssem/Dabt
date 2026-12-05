@@ -1,0 +1,12 @@
+{
+  "number": "081",
+  "historicalId": "pz_zharp",
+  "sourceRelease": "ASTRA_II_B12",
+  "sourceDriveId": "1eW_tilKs5y1SvJNLst0gMG5TgOATlju2",
+  "packageSha256": "8012146bb270e2a172955395e5444d408e9a73ee253e0c11a5281431ce568c57",
+  "engineSha256": "55ad7349583f32eaf7e59b6c9f7b7236ea68c6a4954feb08aaf53eaf52fbefe0",
+  "definitionSha256": "305777110ac52d804372b295cce00f5633415e12fd67119b1e74860923610458",
+  "legacySaveKeys": [
+    "mindlab6:pz_zharp:R01"
+  ]
+}
