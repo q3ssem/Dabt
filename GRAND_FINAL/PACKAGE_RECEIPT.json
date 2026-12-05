@@ -1,0 +1,139 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-05",
+  "branch": "integration/dragon-war-v-grand-final",
+  "base": "5fc6b63 (titan2/rc2-integrated, CI 47525221966)",
+  "channel": {
+    "tried": [
+      "Google Drive connector (passes files as text through the conversation; unusable for binary ZIPs of 1.4–93 MB)",
+      "direct download from the workspace (drive.usercontent.google.com / googleapis blocked by the network allowlist)"
+    ],
+    "works": "git push to GitHub (reachable from the workspace)",
+    "requested": "push each ZIP unchanged to branch assets/grand-final-r01 under ASSETS_INBOX/ (GitHub limit 100 MB per file; all 13 are below it)"
+  },
+  "packages": [
+    {
+      "id": "NG03",
+      "file": "MINDLAB6_NG03_MUSEUM_ART_R01.zip",
+      "driveId": "1-Gpq9P446MxJE7uRIUDZsD3XFKfg4W_a",
+      "bytes": 32443310,
+      "sha256": null,
+      "status": "BLOCKED_TRANSFER",
+      "manifestRead": false
+    },
+    {
+      "id": "NG-W1",
+      "file": "MINDLAB6_NG_W1_SPATIAL_ART_R01.zip",
+      "driveId": "1UHBuQan33J6c59prqugNu1MYEo9sQ9dq",
+      "bytes": 92655924,
+      "sha256": null,
+      "status": "BLOCKED_TRANSFER",
+      "manifestRead": false
+    },
+    {
+      "id": "NG-W2",
+      "file": "MINDLAB6_NG_W2_PLAY_ART_R01.zip",
+      "driveId": "1xajX9NTqfb3jVpoIoK59paIHAHpwn_G5",
+      "bytes": 65345692,
+      "sha256": null,
+      "status": "BLOCKED_TRANSFER",
+      "manifestRead": false
+    },
+    {
+      "id": "NG-W3",
+      "file": "MINDLAB6_NG_W3_PLAY_ART_R01.zip",
+      "driveId": "1QRtVANWx2Qrn0KGWQYajQSO3Jp9tHNzK",
+      "bytes": 83238226,
+      "sha256": null,
+      "status": "BLOCKED_TRANSFER",
+      "manifestRead": false
+    },
+    {
+      "id": "NG-W4",
+      "file": "MINDLAB6_NG_W4_PLAY_ART_R01.zip",
+      "driveId": "1Du8jwbzQmmNVl12HROYzzLqeCOZptihu",
+      "bytes": 74113829,
+      "sha256": null,
+      "status": "BLOCKED_TRANSFER",
+      "manifestRead": false
+    },
+    {
+      "id": "B01",
+      "file": "SACRED_ALPHA_B01_R01.zip",
+      "driveId": "1maD2mFBp5fTdhVST7Xbbg-EOp99FPfZR",
+      "bytes": 68759720,
+      "sha256": null,
+      "status": "BLOCKED_TRANSFER",
+      "manifestRead": false
+    },
+    {
+      "id": "B02",
+      "file": "SACRED_ALPHA_B02_R01.zip",
+      "driveId": "1fBAybxXZCL8BkELtflbDpovqW35Ja_DS",
+      "bytes": 20764490,
+      "sha256": null,
+      "status": "BLOCKED_TRANSFER",
+      "manifestRead": false
+    },
+    {
+      "id": "B03",
+      "file": "SACRED_ALPHA_B03_R01.zip",
+      "driveId": "17_dR7BqxKdglUyUMq7C61CTBcITJSux0",
+      "bytes": 48324959,
+      "sha256": null,
+      "status": "BLOCKED_TRANSFER",
+      "manifestRead": false
+    },
+    {
+      "id": "B04",
+      "file": "SACRED_ALPHA_B04_R01.zip",
+      "driveId": "1Jn9JdN-BXIACCv-Fv6lmimb6FjQWmRHr",
+      "bytes": 44993671,
+      "sha256": null,
+      "status": "BLOCKED_TRANSFER",
+      "manifestRead": false
+    },
+    {
+      "id": "B05",
+      "file": "SACRED_ALPHA_B05_R01.zip",
+      "driveId": "1qPKbLcY-0UvB9Zy23NzVm_xd7m3BXIRQ",
+      "bytes": 34525212,
+      "sha256": null,
+      "status": "BLOCKED_TRANSFER",
+      "manifestRead": false
+    },
+    {
+      "id": "B06",
+      "file": "SACRED_ALPHA_B06_R01.zip",
+      "driveId": "1eVpNMXCLDidYcmU4zlbMU575ehzwi4Rq",
+      "bytes": 28750493,
+      "sha256": null,
+      "status": "BLOCKED_TRANSFER",
+      "manifestRead": false
+    },
+    {
+      "id": "B07",
+      "file": "SACRED_ALPHA_B07_R01.zip",
+      "driveId": "1vT6Jgpw9MVBUMPwVeyqDDoQ5rZk_mC-o",
+      "bytes": 34661054,
+      "sha256": null,
+      "status": "BLOCKED_TRANSFER",
+      "manifestRead": false
+    },
+    {
+      "id": "B08",
+      "file": "SACRED_ALPHA_B08_R01.zip",
+      "driveId": "1VVPXSW9mLksC8XTRgHnIGn5RE3L_90OG",
+      "bytes": 1428542,
+      "sha256": null,
+      "status": "BLOCKED_TRANSFER",
+      "manifestRead": false
+    }
+  ],
+  "totalBytes": 630005122,
+  "readAsText": {
+    "FINAL_HANDOFF_AR.md": "read: 99 ids (78 ACCEPTED_CANDIDATE, 11 NEEDS_REFINEMENT, 10 BLOCKED), 103 new files for 67 ids, 21 original character files; browser tests not run by PHOENIX",
+    "SACRED_ALPHA_MANIFEST.json": "320 KB, not read in full (too large for the text channel); will be read from the ZIP transfer"
+  },
+  "rule": "No asset invented, regenerated or replaced; no sharing permission changed."
+}
