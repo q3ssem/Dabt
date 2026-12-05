@@ -71,7 +71,7 @@ function render(){
  if(paused){root.dataset.phase='paused';add('p','توقفت الجولة مؤقتًا. استأنف عندما تكون جاهزًا.');btn(root,'استئناف الجولة',()=>{paused=false;render()},'action',false,'resume');btn(root,'جولة جديدة',start);return}
  if(v.phase==='cancelled'){add('p','أُلغيت الجولة لأن العرض انقطع. ابدأ جولة جديدة.');btn(root,'جولة جديدة',start,'action');return}
  if(v.phase==='done'){result(v);return}
- if(v.phase==='mask'){add('div','استعد…','mask');const ticket=epoch;maskTimer=setTimeout(()=>{maskTimer=null;if(ticket===epoch&&round.view().phase==='mask')act('maskComplete')},850);return}
+ if(v.phase==='mask'){const mk=add('div','استعد…','mask');if(v.id==='NG07')withArt(mk,artImg('NG07',x=>x.role==='cover','ng-art ng-cover'));const ticket=epoch;maskTimer=setTimeout(()=>{maskTimer=null;if(ticket===epoch&&round.view().phase==='mask')act('maskComplete')},850);return}
  if(v.id==='NG03'){
   add('p',v.phase==='study'?'احفظ المقتنيات ومواقعها.':'أي خانة تغيرت؟');const b=board(2);v.items.forEach((x,i)=>{const c=cell(b,names[x],i,v.phase==='play'?()=>act('choose',{index:i}):null),img=itemArt('NG03',x,'collectible');if(img)c.prepend(img)});
   if(v.phase==='study')btn(root,'احجب المشهد وابدأ المقارنة',()=>act('begin'),'action',false,'begin');return

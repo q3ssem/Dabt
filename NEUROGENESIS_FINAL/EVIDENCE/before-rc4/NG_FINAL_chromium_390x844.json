@@ -1,0 +1,328 @@
+{
+ "NG03": {
+  "lab": "R04",
+  "resultReached": true,
+  "steps": 4,
+  "phases": [
+   "done",
+   "mask",
+   "play",
+   "study"
+  ],
+  "artRequested": [
+   "NEUROGENESIS/art/NG03/art/cabinet.webp",
+   "NEUROGENESIS/art/NG03/art/objects/00-vase.webp",
+   "NEUROGENESIS/art/NG03/art/objects/02-key.webp",
+   "NEUROGENESIS/art/NG03/art/objects/05-mirror.webp",
+   "NEUROGENESIS/art/NG03/art/objects/06-quill.webp",
+   "NEUROGENESIS/art/NG03/art/objects/08-lamp.webp",
+   "NEUROGENESIS/art/NG03/art/objects/09-shell.webp",
+   "NEUROGENESIS/art/NG03/art/objects/12-ewer.webp",
+   "NEUROGENESIS/art/NG03/art/objects/13-casket.webp",
+   "NEUROGENESIS/art/NG03/art/objects/14-scroll.webp",
+   "NEUROGENESIS/art/NG03/art/objects/15-compass.webp"
+  ],
+  "errors": [],
+  "failedRequests": [],
+  "resultText": "متحف الذاكرة\n\nجولة ١٩ · درجة ١\n\nانتهت الجولة\n\nالنتيجة: ٠ من ١\n\nالإجابة بعد انتهاء الجولة: الخانة ٢\n\nجولة جديدة"
+ },
+ "NG07": {
+  "lab": "R04",
+  "resultReached": true,
+  "steps": 7,
+  "phases": [
+   "done",
+   "mask",
+   "play",
+   "study"
+  ],
+  "artRequested": [
+   "NEUROGENESIS/art/NG03/art/cabinet.webp",
+   "NEUROGENESIS/art/NG03/art/objects/00-vase.webp",
+   "NEUROGENESIS/art/NG03/art/objects/05-mirror.webp",
+   "NEUROGENESIS/art/NG03/art/objects/08-lamp.webp",
+   "NEUROGENESIS/art/NG03/art/objects/12-ewer.webp",
+   "NEUROGENESIS/art/NG07/art/atlas-3x3.webp"
+  ],
+  "errors": [],
+  "failedRequests": [],
+  "resultText": "الخريطة المقلوبة\n\nجولة ١٩ · درجة ١\n\nانتهت الجولة\n\nالنتيجة: ١ من ٣\n\nجولة جديدة"
+ },
+ "NG21": {
+  "lab": "R04",
+  "resultReached": true,
+  "steps": 13,
+  "phases": [
+   "done",
+   "motion",
+   "play",
+   "study"
+  ],
+  "artRequested": [
+   "NEUROGENESIS/art/NG03/art/cabinet.webp",
+   "NEUROGENESIS/art/NG03/art/objects/00-vase.webp",
+   "NEUROGENESIS/art/NG03/art/objects/05-mirror.webp",
+   "NEUROGENESIS/art/NG03/art/objects/08-lamp.webp",
+   "NEUROGENESIS/art/NG03/art/objects/12-ewer.webp",
+   "NEUROGENESIS/art/NG21/art/board.webp"
+  ],
+  "errors": [],
+  "failedRequests": [],
+  "resultText": "سرب الفراشات\n\nجولة ١٩ · درجة ١\n\nانتهت الجولة\n\nالنتيجة: ٠ من ٢\n\nجولة جديدة"
+ },
+ "NG22": {
+  "lab": "R04",
+  "resultReached": true,
+  "steps": 2,
+  "phases": [
+   "done",
+   "play"
+  ],
+  "artRequested": [
+   "NEUROGENESIS/art/NG03/art/cabinet.webp",
+   "NEUROGENESIS/art/NG03/art/objects/00-vase.webp",
+   "NEUROGENESIS/art/NG03/art/objects/05-mirror.webp",
+   "NEUROGENESIS/art/NG03/art/objects/08-lamp.webp",
+   "NEUROGENESIS/art/NG03/art/objects/12-ewer.webp",
+   "NEUROGENESIS/art/NG22/art/board.webp"
+  ],
+  "errors": [],
+  "failedRequests": [],
+  "resultText": "مختبر السببية\n\nجولة ١٩ · درجة ١\n\nانتهت الجولة\n\nالنتيجة: ٠ من ١\n\nالاختيار لا يطابق الحالة الحقيقية.\n\nالإجابة بعد انتهاء الجولة: أ أو ب أو كلاهما\n\nالتكلفة: ١ من ٣\n\nجولة جديدة"
+ },
+ "NG23": {
+  "lab": "R04",
+  "resultReached": true,
+  "steps": 2,
+  "phases": [
+   "done",
+   "play"
+  ],
+  "artRequested": [
+   "NEUROGENESIS/art/NG03/art/cabinet.webp",
+   "NEUROGENESIS/art/NG03/art/objects/00-vase.webp",
+   "NEUROGENESIS/art/NG03/art/objects/05-mirror.webp",
+   "NEUROGENESIS/art/NG03/art/objects/08-lamp.webp",
+   "NEUROGENESIS/art/NG03/art/objects/12-ewer.webp",
+   "NEUROGENESIS/art/NG23/art/board.webp"
+  ],
+  "errors": [],
+  "failedRequests": [],
+  "resultText": "ثمن المعلومة\n\nجولة ١٩ · درجة ١\n\nانتهت الجولة\n\nالنتيجة: ٠ من ١\n\nالاختيار مطابق، لكن الأدلة لا تستبعد جميع البدائل؛ لا نقطة للتخمين.\n\nالإجابة بعد انتهاء الجولة: أ: نجمة · ب: هلال\n\nالتكلفة: ١ من ٤\n\nجولة جديدة"
+ },
+ "NG25": {
+  "lab": "R04",
+  "resultReached": true,
+  "steps": 1,
+  "phases": [
+   "done",
+   "play"
+  ],
+  "artRequested": [
+   "NEUROGENESIS/art/NG03/art/cabinet.webp",
+   "NEUROGENESIS/art/NG03/art/objects/00-vase.webp",
+   "NEUROGENESIS/art/NG03/art/objects/05-mirror.webp",
+   "NEUROGENESIS/art/NG03/art/objects/08-lamp.webp",
+   "NEUROGENESIS/art/NG03/art/objects/12-ewer.webp",
+   "NEUROGENESIS/art/NG25/art/board.webp"
+  ],
+  "errors": [],
+  "failedRequests": [],
+  "resultText": "محطة الأولويات\n\nجولة ١٩ · درجة ١\n\nانتهت الجولة\n\nالنتيجة: ٠ من ٦\n\nجولة جديدة"
+ },
+ "NG06": {
+  "lab": "WAVE_2",
+  "resultReached": true,
+  "steps": 17,
+  "phases": [
+   "done",
+   "play",
+   "study"
+  ],
+  "artRequested": [
+   "NEUROGENESIS/art/NG06/art/board.webp",
+   "NEUROGENESIS/art/NG06/art/seals/00-round.webp",
+   "NEUROGENESIS/art/NG06/art/seals/01-diamond.webp",
+   "NEUROGENESIS/art/NG06/art/seals/02-shield.webp",
+   "NEUROGENESIS/art/NG06/art/seals/03-triangle.webp"
+  ],
+  "errors": [],
+  "failedRequests": [],
+  "resultText": "لا تنسَ!\n\nجولة ١٩ · درجة ١\n\nانتهت الجولة\n\nالدقة: ٦ / ١٦\n\nالمهمة العادية: ٦ / ١٤ · تذكر النية: ٠ · فائتة: ٢ · إنذارات خاطئة: ٠\n\nجولة جديدة"
+ },
+ "NG09": {
+  "lab": "WAVE_2",
+  "resultReached": true,
+  "steps": 3,
+  "phases": [
+   "done",
+   "play"
+  ],
+  "artRequested": [
+   "NEUROGENESIS/art/NG06/art/board.webp",
+   "NEUROGENESIS/art/NG09/art/board.webp"
+  ],
+  "errors": [],
+  "failedRequests": [],
+  "resultText": "طي الورق\n\nجولة ١٩ · درجة ١\n\nانتهت الجولة\n\nالدقة: ٠ / ٢\n\nالثقوب الصحيحة: ٧، ١١\n\nجولة جديدة"
+ },
+ "NG10": {
+  "lab": "WAVE_2",
+  "resultReached": true,
+  "steps": 3,
+  "phases": [
+   "done",
+   "play"
+  ],
+  "artRequested": [
+   "NEUROGENESIS/art/NG06/art/board.webp",
+   "NEUROGENESIS/art/NG10/art/board.webp",
+   "NEUROGENESIS/art/NG10/art/motifs/00-hoop.webp",
+   "NEUROGENESIS/art/NG10/art/motifs/01-spear.webp",
+   "NEUROGENESIS/art/NG10/art/motifs/02-rosette.webp",
+   "NEUROGENESIS/art/NG10/art/motifs/03-crescent.webp",
+   "NEUROGENESIS/art/NG10/art/motifs/04-quatrefoil.webp",
+   "NEUROGENESIS/art/NG10/art/motifs/05-diamond.webp",
+   "NEUROGENESIS/art/NG10/art/motifs/06-square.webp",
+   "NEUROGENESIS/art/NG10/art/motifs/08-oval.webp",
+   "NEUROGENESIS/art/NG10/art/motifs/10-star-six.webp"
+  ],
+  "errors": [],
+  "failedRequests": [],
+  "resultText": "محقق الأنماط\n\nجولة ١٩ · درجة ١\n\nانتهت الجولة\n\nالدقة: ١ / ٢\n\nالقاعدة: زيادة ثابتة · التالي ٥\n\nجولة جديدة"
+ },
+ "NG13": {
+  "lab": "WAVE_2",
+  "resultReached": true,
+  "steps": 12,
+  "phases": [
+   "done",
+   "play",
+   "sequence",
+   "study"
+  ],
+  "artRequested": [
+   "NEUROGENESIS/art/NG06/art/board.webp",
+   "NEUROGENESIS/art/NG13/art/board.webp",
+   "NEUROGENESIS/art/NG13/art/keys/00-diamond.webp",
+   "NEUROGENESIS/art/NG13/art/keys/00-lit.webp",
+   "NEUROGENESIS/art/NG13/art/keys/01-leaf.webp",
+   "NEUROGENESIS/art/NG13/art/keys/01-lit.webp",
+   "NEUROGENESIS/art/NG13/art/keys/02-lit.webp",
+   "NEUROGENESIS/art/NG13/art/keys/02-star.webp",
+   "NEUROGENESIS/art/NG13/art/keys/03-chevron.webp",
+   "NEUROGENESIS/art/NG13/art/keys/03-lit.webp",
+   "NEUROGENESIS/art/NG13/art/keys/04-flower.webp",
+   "NEUROGENESIS/art/NG13/art/keys/04-lit.webp"
+  ],
+  "errors": [],
+  "failedRequests": [],
+  "resultText": "أوركسترا الذاكرة\n\nجولة ١٩ · درجة ١\n\nانتهت الجولة\n\nالدقة: ٠ / ٥\n\nالتسلسل الصحيح: ٢، ١، ٥، ٢، ١\n\nجولة جديدة"
+ },
+ "NG17": {
+  "lab": "WAVE_2",
+  "resultReached": true,
+  "steps": 16,
+  "phases": [
+   "done",
+   "play"
+  ],
+  "artRequested": [
+   "NEUROGENESIS/art/NG06/art/board.webp",
+   "NEUROGENESIS/art/NG17/art/board.webp",
+   "NEUROGENESIS/art/NG17/art/pieces/shape-0-texture-0.webp",
+   "NEUROGENESIS/art/NG17/art/pieces/shape-0-texture-1.webp",
+   "NEUROGENESIS/art/NG17/art/pieces/shape-1-texture-0.webp",
+   "NEUROGENESIS/art/NG17/art/pieces/shape-1-texture-1.webp"
+  ],
+  "errors": [],
+  "failedRequests": [],
+  "resultText": "ساحة التحويل\n\nجولة ١٩ · درجة ١\n\nانتهت الجولة\n\nالدقة: ١١ / ١٦\n\nالتبديل: ٧ / ١٠ · التكرار: ٤ / ٥ · لا قياس معياري للسرعة.\n\nجولة جديدة"
+ },
+ "NG04": {
+  "lab": "WAVE_3",
+  "resultReached": true,
+  "steps": 9,
+  "phases": [
+   "done",
+   "mask",
+   "play",
+   "study"
+  ],
+  "artRequested": [
+   "NEUROGENESIS/art/NG04/art/palace-board.webp"
+  ],
+  "errors": [],
+  "failedRequests": [],
+  "resultText": "قصر الذاكرة\n\nجولة ١٩ · درجة ١\n\nانتهت الجولة\n\nالنتيجة: ١ / ٦\n\nجولة جديدة"
+ },
+ "NG08": {
+  "lab": "WAVE_3",
+  "resultReached": true,
+  "steps": 5,
+  "phases": [
+   "done",
+   "play",
+   "study"
+  ],
+  "artRequested": [
+   "NEUROGENESIS/art/NG04/art/palace-board.webp",
+   "NEUROGENESIS/art/NG08/art/city-ground.webp"
+  ],
+  "errors": [],
+  "failedRequests": [],
+  "resultText": "المدينة الدوارة\n\nجولة ١٩ · درجة ١\n\nانتهت الجولة\n\nالنتيجة: ٠ / ٤\n\nجولة جديدة"
+ },
+ "NG15": {
+  "lab": "WAVE_3",
+  "resultReached": true,
+  "steps": 25,
+  "phases": [
+   "done",
+   "play",
+   "study"
+  ],
+  "artRequested": [
+   "NEUROGENESIS/art/NG04/art/palace-board.webp",
+   "NEUROGENESIS/art/NG15/art/roadside-ground.webp"
+  ],
+  "errors": [],
+  "failedRequests": [],
+  "resultText": "السائق اليقظ\n\nجولة ١٩ · درجة ١\n\nانتهت الجولة\n\nالنتيجة: ٤١ / ٧٢\n\nالمسار: ٩ / ٢٤ · الإشارات الصحيحة ٠ · الفائتة ٦ · الإنذارات الخاطئة ٠\n\nدرجة تجريبية مرجحة بالأولوية، ليست قياسًا معياريًا.\n\nجولة جديدة"
+ },
+ "NG16": {
+  "lab": "WAVE_3",
+  "resultReached": true,
+  "steps": 1,
+  "phases": [
+   "done",
+   "play"
+  ],
+  "artRequested": [
+   "NEUROGENESIS/art/NG04/art/palace-board.webp",
+   "NEUROGENESIS/art/NG16/art/board.webp"
+  ],
+  "errors": [],
+  "failedRequests": [],
+  "resultText": "الرادار\n\nجولة ١٩ · درجة ١\n\nانتهت الجولة\n\nالنتيجة: ٠ / ٣\n\nصحيحة ٠ · فائتة ٣ · زائدة ٠\n\nجولة جديدة"
+ },
+ "NG24": {
+  "lab": "WAVE_3",
+  "resultReached": true,
+  "steps": 4,
+  "phases": [
+   "done",
+   "exposure",
+   "mask",
+   "play",
+   "study"
+  ],
+  "artRequested": [
+   "NEUROGENESIS/art/NG04/art/palace-board.webp",
+   "NEUROGENESIS/art/NG24/art/board.webp"
+  ],
+  "errors": [],
+  "failedRequests": [],
+  "resultText": "عين التقدير\n\nجولة ١٩ · درجة ١\n\nنتيجة التقدير\n\nتقديرك ١٢ · العدد الحقيقي ٢٢\n\nالخطأ المطلق: ١٠ · الخطأ النسبي: ٤٥٪\n\nجولة جديدة"
+ }
+}

@@ -34,3 +34,4 @@ h3 .ng-room-q{display:block;max-height:120px;width:auto;margin:0 auto .3rem;bord
 .ng-paper{background-image:var(--ng-paper);background-size:100% 100%}
 .ng-paper .cell{background:transparent}
 .ng-hole{width:70%;height:auto;display:block;margin:auto;pointer-events:none}
+.choice .ng-rule{display:block;max-height:56px;width:auto;margin:0 auto .2rem}

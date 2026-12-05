@@ -1,0 +1,657 @@
+{
+ "schemaVersion": 1,
+ "to": "PHOENIX III",
+ "requests": [
+  {
+   "assetId": "NG03/cover",
+   "game": "NG03",
+   "type": "cover",
+   "description": "غلاف «متحف الذاكرة»: مشهد رئيسي من عالم اللعبة، حبر وألوان مائية، خلفية بيج هادئة، بلا نص داخل الصورة",
+   "size": "1024×1536 (2:3)",
+   "states": [
+    "default"
+   ],
+   "transparent": false,
+   "references": [
+    "NEUROGENESIS/art/NG03/ (لوحة اللعبة وقطعها)"
+   ],
+   "engineBinding": "بطاقة اللعبة في قائمة ألعاب العقل؛ لا يؤثر على القواعد",
+   "file": "cover.png",
+   "folder": "NG_ART_R02/NG03/art/"
+  },
+  {
+   "assetId": "NG03/icon",
+   "game": "NG03",
+   "type": "icon",
+   "description": "أيقونة «متحف الذاكرة»: عنصر واحد مميز من اللعبة، حدود مرسومة، مقروء على 48px",
+   "size": "1024×1024 (1:1)",
+   "states": [
+    "default"
+   ],
+   "transparent": true,
+   "references": [
+    "NEUROGENESIS/art/NG03/"
+   ],
+   "engineBinding": "قائمة الألعاب والتنقل",
+   "file": "icon.png",
+   "folder": "NG_ART_R02/NG03/art/"
+  },
+  {
+   "assetId": "NG04/cover",
+   "game": "NG04",
+   "type": "cover",
+   "description": "غلاف «قصر الذاكرة»: مشهد رئيسي من عالم اللعبة، حبر وألوان مائية، خلفية بيج هادئة، بلا نص داخل الصورة",
+   "size": "1024×1536 (2:3)",
+   "states": [
+    "default"
+   ],
+   "transparent": false,
+   "references": [
+    "NEUROGENESIS/art/NG04/ (لوحة اللعبة وقطعها)"
+   ],
+   "engineBinding": "بطاقة اللعبة في قائمة ألعاب العقل؛ لا يؤثر على القواعد",
+   "file": "cover.png",
+   "folder": "NG_ART_R02/NG04/art/"
+  },
+  {
+   "assetId": "NG04/icon",
+   "game": "NG04",
+   "type": "icon",
+   "description": "أيقونة «قصر الذاكرة»: عنصر واحد مميز من اللعبة، حدود مرسومة، مقروء على 48px",
+   "size": "1024×1024 (1:1)",
+   "states": [
+    "default"
+   ],
+   "transparent": true,
+   "references": [
+    "NEUROGENESIS/art/NG04/"
+   ],
+   "engineBinding": "قائمة الألعاب والتنقل",
+   "file": "icon.png",
+   "folder": "NG_ART_R02/NG04/art/"
+  },
+  {
+   "assetId": "NG06/cover",
+   "game": "NG06",
+   "type": "cover",
+   "description": "غلاف «لا تنسَ!»: مشهد رئيسي من عالم اللعبة، حبر وألوان مائية، خلفية بيج هادئة، بلا نص داخل الصورة",
+   "size": "1024×1536 (2:3)",
+   "states": [
+    "default"
+   ],
+   "transparent": false,
+   "references": [
+    "NEUROGENESIS/art/NG06/ (لوحة اللعبة وقطعها)"
+   ],
+   "engineBinding": "بطاقة اللعبة في قائمة ألعاب العقل؛ لا يؤثر على القواعد",
+   "file": "cover.png",
+   "folder": "NG_ART_R02/NG06/art/"
+  },
+  {
+   "assetId": "NG06/icon",
+   "game": "NG06",
+   "type": "icon",
+   "description": "أيقونة «لا تنسَ!»: عنصر واحد مميز من اللعبة، حدود مرسومة، مقروء على 48px",
+   "size": "1024×1024 (1:1)",
+   "states": [
+    "default"
+   ],
+   "transparent": true,
+   "references": [
+    "NEUROGENESIS/art/NG06/"
+   ],
+   "engineBinding": "قائمة الألعاب والتنقل",
+   "file": "icon.png",
+   "folder": "NG_ART_R02/NG06/art/"
+  },
+  {
+   "assetId": "NG07/cover",
+   "game": "NG07",
+   "type": "cover",
+   "description": "غلاف «الخريطة المقلوبة»: مشهد رئيسي من عالم اللعبة، حبر وألوان مائية، خلفية بيج هادئة، بلا نص داخل الصورة",
+   "size": "1024×1536 (2:3)",
+   "states": [
+    "default"
+   ],
+   "transparent": false,
+   "references": [
+    "NEUROGENESIS/art/NG07/ (لوحة اللعبة وقطعها)"
+   ],
+   "engineBinding": "بطاقة اللعبة في قائمة ألعاب العقل؛ لا يؤثر على القواعد",
+   "file": "cover.png",
+   "folder": "NG_ART_R02/NG07/art/"
+  },
+  {
+   "assetId": "NG07/icon",
+   "game": "NG07",
+   "type": "icon",
+   "description": "أيقونة «الخريطة المقلوبة»: عنصر واحد مميز من اللعبة، حدود مرسومة، مقروء على 48px",
+   "size": "1024×1024 (1:1)",
+   "states": [
+    "default"
+   ],
+   "transparent": true,
+   "references": [
+    "NEUROGENESIS/art/NG07/"
+   ],
+   "engineBinding": "قائمة الألعاب والتنقل",
+   "file": "icon.png",
+   "folder": "NG_ART_R02/NG07/art/"
+  },
+  {
+   "assetId": "NG08/cover",
+   "game": "NG08",
+   "type": "cover",
+   "description": "غلاف «المدينة الدوارة»: مشهد رئيسي من عالم اللعبة، حبر وألوان مائية، خلفية بيج هادئة، بلا نص داخل الصورة",
+   "size": "1024×1536 (2:3)",
+   "states": [
+    "default"
+   ],
+   "transparent": false,
+   "references": [
+    "NEUROGENESIS/art/NG08/ (لوحة اللعبة وقطعها)"
+   ],
+   "engineBinding": "بطاقة اللعبة في قائمة ألعاب العقل؛ لا يؤثر على القواعد",
+   "file": "cover.png",
+   "folder": "NG_ART_R02/NG08/art/"
+  },
+  {
+   "assetId": "NG08/icon",
+   "game": "NG08",
+   "type": "icon",
+   "description": "أيقونة «المدينة الدوارة»: عنصر واحد مميز من اللعبة، حدود مرسومة، مقروء على 48px",
+   "size": "1024×1024 (1:1)",
+   "states": [
+    "default"
+   ],
+   "transparent": true,
+   "references": [
+    "NEUROGENESIS/art/NG08/"
+   ],
+   "engineBinding": "قائمة الألعاب والتنقل",
+   "file": "icon.png",
+   "folder": "NG_ART_R02/NG08/art/"
+  },
+  {
+   "assetId": "NG09/cover",
+   "game": "NG09",
+   "type": "cover",
+   "description": "غلاف «طي الورق»: مشهد رئيسي من عالم اللعبة، حبر وألوان مائية، خلفية بيج هادئة، بلا نص داخل الصورة",
+   "size": "1024×1536 (2:3)",
+   "states": [
+    "default"
+   ],
+   "transparent": false,
+   "references": [
+    "NEUROGENESIS/art/NG09/ (لوحة اللعبة وقطعها)"
+   ],
+   "engineBinding": "بطاقة اللعبة في قائمة ألعاب العقل؛ لا يؤثر على القواعد",
+   "file": "cover.png",
+   "folder": "NG_ART_R02/NG09/art/"
+  },
+  {
+   "assetId": "NG09/icon",
+   "game": "NG09",
+   "type": "icon",
+   "description": "أيقونة «طي الورق»: عنصر واحد مميز من اللعبة، حدود مرسومة، مقروء على 48px",
+   "size": "1024×1024 (1:1)",
+   "states": [
+    "default"
+   ],
+   "transparent": true,
+   "references": [
+    "NEUROGENESIS/art/NG09/"
+   ],
+   "engineBinding": "قائمة الألعاب والتنقل",
+   "file": "icon.png",
+   "folder": "NG_ART_R02/NG09/art/"
+  },
+  {
+   "assetId": "NG10/cover",
+   "game": "NG10",
+   "type": "cover",
+   "description": "غلاف «محقق الأنماط»: مشهد رئيسي من عالم اللعبة، حبر وألوان مائية، خلفية بيج هادئة، بلا نص داخل الصورة",
+   "size": "1024×1536 (2:3)",
+   "states": [
+    "default"
+   ],
+   "transparent": false,
+   "references": [
+    "NEUROGENESIS/art/NG10/ (لوحة اللعبة وقطعها)"
+   ],
+   "engineBinding": "بطاقة اللعبة في قائمة ألعاب العقل؛ لا يؤثر على القواعد",
+   "file": "cover.png",
+   "folder": "NG_ART_R02/NG10/art/"
+  },
+  {
+   "assetId": "NG10/icon",
+   "game": "NG10",
+   "type": "icon",
+   "description": "أيقونة «محقق الأنماط»: عنصر واحد مميز من اللعبة، حدود مرسومة، مقروء على 48px",
+   "size": "1024×1024 (1:1)",
+   "states": [
+    "default"
+   ],
+   "transparent": true,
+   "references": [
+    "NEUROGENESIS/art/NG10/"
+   ],
+   "engineBinding": "قائمة الألعاب والتنقل",
+   "file": "icon.png",
+   "folder": "NG_ART_R02/NG10/art/"
+  },
+  {
+   "assetId": "NG13/cover",
+   "game": "NG13",
+   "type": "cover",
+   "description": "غلاف «أوركسترا الذاكرة»: مشهد رئيسي من عالم اللعبة، حبر وألوان مائية، خلفية بيج هادئة، بلا نص داخل الصورة",
+   "size": "1024×1536 (2:3)",
+   "states": [
+    "default"
+   ],
+   "transparent": false,
+   "references": [
+    "NEUROGENESIS/art/NG13/ (لوحة اللعبة وقطعها)"
+   ],
+   "engineBinding": "بطاقة اللعبة في قائمة ألعاب العقل؛ لا يؤثر على القواعد",
+   "file": "cover.png",
+   "folder": "NG_ART_R02/NG13/art/"
+  },
+  {
+   "assetId": "NG13/icon",
+   "game": "NG13",
+   "type": "icon",
+   "description": "أيقونة «أوركسترا الذاكرة»: عنصر واحد مميز من اللعبة، حدود مرسومة، مقروء على 48px",
+   "size": "1024×1024 (1:1)",
+   "states": [
+    "default"
+   ],
+   "transparent": true,
+   "references": [
+    "NEUROGENESIS/art/NG13/"
+   ],
+   "engineBinding": "قائمة الألعاب والتنقل",
+   "file": "icon.png",
+   "folder": "NG_ART_R02/NG13/art/"
+  },
+  {
+   "assetId": "NG15/cover",
+   "game": "NG15",
+   "type": "cover",
+   "description": "غلاف «السائق اليقظ»: مشهد رئيسي من عالم اللعبة، حبر وألوان مائية، خلفية بيج هادئة، بلا نص داخل الصورة",
+   "size": "1024×1536 (2:3)",
+   "states": [
+    "default"
+   ],
+   "transparent": false,
+   "references": [
+    "NEUROGENESIS/art/NG15/ (لوحة اللعبة وقطعها)"
+   ],
+   "engineBinding": "بطاقة اللعبة في قائمة ألعاب العقل؛ لا يؤثر على القواعد",
+   "file": "cover.png",
+   "folder": "NG_ART_R02/NG15/art/"
+  },
+  {
+   "assetId": "NG15/icon",
+   "game": "NG15",
+   "type": "icon",
+   "description": "أيقونة «السائق اليقظ»: عنصر واحد مميز من اللعبة، حدود مرسومة، مقروء على 48px",
+   "size": "1024×1024 (1:1)",
+   "states": [
+    "default"
+   ],
+   "transparent": true,
+   "references": [
+    "NEUROGENESIS/art/NG15/"
+   ],
+   "engineBinding": "قائمة الألعاب والتنقل",
+   "file": "icon.png",
+   "folder": "NG_ART_R02/NG15/art/"
+  },
+  {
+   "assetId": "NG16/cover",
+   "game": "NG16",
+   "type": "cover",
+   "description": "غلاف «الرادار»: مشهد رئيسي من عالم اللعبة، حبر وألوان مائية، خلفية بيج هادئة، بلا نص داخل الصورة",
+   "size": "1024×1536 (2:3)",
+   "states": [
+    "default"
+   ],
+   "transparent": false,
+   "references": [
+    "NEUROGENESIS/art/NG16/ (لوحة اللعبة وقطعها)"
+   ],
+   "engineBinding": "بطاقة اللعبة في قائمة ألعاب العقل؛ لا يؤثر على القواعد",
+   "file": "cover.png",
+   "folder": "NG_ART_R02/NG16/art/"
+  },
+  {
+   "assetId": "NG16/icon",
+   "game": "NG16",
+   "type": "icon",
+   "description": "أيقونة «الرادار»: عنصر واحد مميز من اللعبة، حدود مرسومة، مقروء على 48px",
+   "size": "1024×1024 (1:1)",
+   "states": [
+    "default"
+   ],
+   "transparent": true,
+   "references": [
+    "NEUROGENESIS/art/NG16/"
+   ],
+   "engineBinding": "قائمة الألعاب والتنقل",
+   "file": "icon.png",
+   "folder": "NG_ART_R02/NG16/art/"
+  },
+  {
+   "assetId": "NG17/cover",
+   "game": "NG17",
+   "type": "cover",
+   "description": "غلاف «ساحة التحويل»: مشهد رئيسي من عالم اللعبة، حبر وألوان مائية، خلفية بيج هادئة، بلا نص داخل الصورة",
+   "size": "1024×1536 (2:3)",
+   "states": [
+    "default"
+   ],
+   "transparent": false,
+   "references": [
+    "NEUROGENESIS/art/NG17/ (لوحة اللعبة وقطعها)"
+   ],
+   "engineBinding": "بطاقة اللعبة في قائمة ألعاب العقل؛ لا يؤثر على القواعد",
+   "file": "cover.png",
+   "folder": "NG_ART_R02/NG17/art/"
+  },
+  {
+   "assetId": "NG17/icon",
+   "game": "NG17",
+   "type": "icon",
+   "description": "أيقونة «ساحة التحويل»: عنصر واحد مميز من اللعبة، حدود مرسومة، مقروء على 48px",
+   "size": "1024×1024 (1:1)",
+   "states": [
+    "default"
+   ],
+   "transparent": true,
+   "references": [
+    "NEUROGENESIS/art/NG17/"
+   ],
+   "engineBinding": "قائمة الألعاب والتنقل",
+   "file": "icon.png",
+   "folder": "NG_ART_R02/NG17/art/"
+  },
+  {
+   "assetId": "NG21/cover",
+   "game": "NG21",
+   "type": "cover",
+   "description": "غلاف «سرب الفراشات»: مشهد رئيسي من عالم اللعبة، حبر وألوان مائية، خلفية بيج هادئة، بلا نص داخل الصورة",
+   "size": "1024×1536 (2:3)",
+   "states": [
+    "default"
+   ],
+   "transparent": false,
+   "references": [
+    "NEUROGENESIS/art/NG21/ (لوحة اللعبة وقطعها)"
+   ],
+   "engineBinding": "بطاقة اللعبة في قائمة ألعاب العقل؛ لا يؤثر على القواعد",
+   "file": "cover.png",
+   "folder": "NG_ART_R02/NG21/art/"
+  },
+  {
+   "assetId": "NG21/icon",
+   "game": "NG21",
+   "type": "icon",
+   "description": "أيقونة «سرب الفراشات»: عنصر واحد مميز من اللعبة، حدود مرسومة، مقروء على 48px",
+   "size": "1024×1024 (1:1)",
+   "states": [
+    "default"
+   ],
+   "transparent": true,
+   "references": [
+    "NEUROGENESIS/art/NG21/"
+   ],
+   "engineBinding": "قائمة الألعاب والتنقل",
+   "file": "icon.png",
+   "folder": "NG_ART_R02/NG21/art/"
+  },
+  {
+   "assetId": "NG22/cover",
+   "game": "NG22",
+   "type": "cover",
+   "description": "غلاف «مختبر السببية»: مشهد رئيسي من عالم اللعبة، حبر وألوان مائية، خلفية بيج هادئة، بلا نص داخل الصورة",
+   "size": "1024×1536 (2:3)",
+   "states": [
+    "default"
+   ],
+   "transparent": false,
+   "references": [
+    "NEUROGENESIS/art/NG22/ (لوحة اللعبة وقطعها)"
+   ],
+   "engineBinding": "بطاقة اللعبة في قائمة ألعاب العقل؛ لا يؤثر على القواعد",
+   "file": "cover.png",
+   "folder": "NG_ART_R02/NG22/art/"
+  },
+  {
+   "assetId": "NG22/icon",
+   "game": "NG22",
+   "type": "icon",
+   "description": "أيقونة «مختبر السببية»: عنصر واحد مميز من اللعبة، حدود مرسومة، مقروء على 48px",
+   "size": "1024×1024 (1:1)",
+   "states": [
+    "default"
+   ],
+   "transparent": true,
+   "references": [
+    "NEUROGENESIS/art/NG22/"
+   ],
+   "engineBinding": "قائمة الألعاب والتنقل",
+   "file": "icon.png",
+   "folder": "NG_ART_R02/NG22/art/"
+  },
+  {
+   "assetId": "NG23/cover",
+   "game": "NG23",
+   "type": "cover",
+   "description": "غلاف «ثمن المعلومة»: مشهد رئيسي من عالم اللعبة، حبر وألوان مائية، خلفية بيج هادئة، بلا نص داخل الصورة",
+   "size": "1024×1536 (2:3)",
+   "states": [
+    "default"
+   ],
+   "transparent": false,
+   "references": [
+    "NEUROGENESIS/art/NG23/ (لوحة اللعبة وقطعها)"
+   ],
+   "engineBinding": "بطاقة اللعبة في قائمة ألعاب العقل؛ لا يؤثر على القواعد",
+   "file": "cover.png",
+   "folder": "NG_ART_R02/NG23/art/"
+  },
+  {
+   "assetId": "NG23/icon",
+   "game": "NG23",
+   "type": "icon",
+   "description": "أيقونة «ثمن المعلومة»: عنصر واحد مميز من اللعبة، حدود مرسومة، مقروء على 48px",
+   "size": "1024×1024 (1:1)",
+   "states": [
+    "default"
+   ],
+   "transparent": true,
+   "references": [
+    "NEUROGENESIS/art/NG23/"
+   ],
+   "engineBinding": "قائمة الألعاب والتنقل",
+   "file": "icon.png",
+   "folder": "NG_ART_R02/NG23/art/"
+  },
+  {
+   "assetId": "NG24/cover",
+   "game": "NG24",
+   "type": "cover",
+   "description": "غلاف «عين التقدير»: مشهد رئيسي من عالم اللعبة، حبر وألوان مائية، خلفية بيج هادئة، بلا نص داخل الصورة",
+   "size": "1024×1536 (2:3)",
+   "states": [
+    "default"
+   ],
+   "transparent": false,
+   "references": [
+    "NEUROGENESIS/art/NG24/ (لوحة اللعبة وقطعها)"
+   ],
+   "engineBinding": "بطاقة اللعبة في قائمة ألعاب العقل؛ لا يؤثر على القواعد",
+   "file": "cover.png",
+   "folder": "NG_ART_R02/NG24/art/"
+  },
+  {
+   "assetId": "NG24/icon",
+   "game": "NG24",
+   "type": "icon",
+   "description": "أيقونة «عين التقدير»: عنصر واحد مميز من اللعبة، حدود مرسومة، مقروء على 48px",
+   "size": "1024×1024 (1:1)",
+   "states": [
+    "default"
+   ],
+   "transparent": true,
+   "references": [
+    "NEUROGENESIS/art/NG24/"
+   ],
+   "engineBinding": "قائمة الألعاب والتنقل",
+   "file": "icon.png",
+   "folder": "NG_ART_R02/NG24/art/"
+  },
+  {
+   "assetId": "NG25/cover",
+   "game": "NG25",
+   "type": "cover",
+   "description": "غلاف «محطة الأولويات»: مشهد رئيسي من عالم اللعبة، حبر وألوان مائية، خلفية بيج هادئة، بلا نص داخل الصورة",
+   "size": "1024×1536 (2:3)",
+   "states": [
+    "default"
+   ],
+   "transparent": false,
+   "references": [
+    "NEUROGENESIS/art/NG25/ (لوحة اللعبة وقطعها)"
+   ],
+   "engineBinding": "بطاقة اللعبة في قائمة ألعاب العقل؛ لا يؤثر على القواعد",
+   "file": "cover.png",
+   "folder": "NG_ART_R02/NG25/art/"
+  },
+  {
+   "assetId": "NG25/icon",
+   "game": "NG25",
+   "type": "icon",
+   "description": "أيقونة «محطة الأولويات»: عنصر واحد مميز من اللعبة، حدود مرسومة، مقروء على 48px",
+   "size": "1024×1024 (1:1)",
+   "states": [
+    "default"
+   ],
+   "transparent": true,
+   "references": [
+    "NEUROGENESIS/art/NG25/"
+   ],
+   "engineBinding": "قائمة الألعاب والتنقل",
+   "file": "icon.png",
+   "folder": "NG_ART_R02/NG25/art/"
+  },
+  {
+   "assetId": "NG/sfx/select",
+   "game": "ALL",
+   "type": "sound",
+   "description": "مؤثر «اختيار قطعة»: نقرة خشبية ناعمة؛ مرخص ومعروف المصدر",
+   "size": "0.08–0.15s, mono, 48kHz, -16 LUFS",
+   "format": "WAV مصدر + OGG/M4A للعرض",
+   "transparent": null,
+   "references": [
+    "02_CORE/audio.js"
+   ],
+   "engineBinding": "خارج نوافذ القياس الموقوتة فقط؛ لا صوت يكشف الإجابة؛ يحترم الكتم؛ NG13 يحتفظ بنغماته البحثية",
+   "file": "select.wav",
+   "folder": "NG_AUDIO_R01/sfx/"
+  },
+  {
+   "assetId": "NG/sfx/move",
+   "game": "ALL",
+   "type": "sound",
+   "description": "مؤثر «انتقال قطعة»: انزلاق ورق أو خشب خفيف؛ مرخص ومعروف المصدر",
+   "size": "0.2–0.4s, mono, 48kHz, -16 LUFS",
+   "format": "WAV مصدر + OGG/M4A للعرض",
+   "transparent": null,
+   "references": [
+    "02_CORE/audio.js"
+   ],
+   "engineBinding": "خارج نوافذ القياس الموقوتة فقط؛ لا صوت يكشف الإجابة؛ يحترم الكتم؛ NG13 يحتفظ بنغماته البحثية",
+   "file": "move.wav",
+   "folder": "NG_AUDIO_R01/sfx/"
+  },
+  {
+   "assetId": "NG/sfx/round-start",
+   "game": "ALL",
+   "type": "sound",
+   "description": "مؤثر «بدء الجولة»: نغمة افتتاح هادئة؛ مرخص ومعروف المصدر",
+   "size": "0.4–0.7s, mono, 48kHz, -16 LUFS",
+   "format": "WAV مصدر + OGG/M4A للعرض",
+   "transparent": null,
+   "references": [
+    "02_CORE/audio.js"
+   ],
+   "engineBinding": "خارج نوافذ القياس الموقوتة فقط؛ لا صوت يكشف الإجابة؛ يحترم الكتم؛ NG13 يحتفظ بنغماته البحثية",
+   "file": "round-start.wav",
+   "folder": "NG_AUDIO_R01/sfx/"
+  },
+  {
+   "assetId": "NG/sfx/round-end",
+   "game": "ALL",
+   "type": "sound",
+   "description": "مؤثر «نهاية الجولة»: نغمة إغلاق محايدة؛ مرخص ومعروف المصدر",
+   "size": "0.6–1.0s, mono, 48kHz, -16 LUFS",
+   "format": "WAV مصدر + OGG/M4A للعرض",
+   "transparent": null,
+   "references": [
+    "02_CORE/audio.js"
+   ],
+   "engineBinding": "خارج نوافذ القياس الموقوتة فقط؛ لا صوت يكشف الإجابة؛ يحترم الكتم؛ NG13 يحتفظ بنغماته البحثية",
+   "file": "round-end.wav",
+   "folder": "NG_AUDIO_R01/sfx/"
+  },
+  {
+   "assetId": "NG/sfx/correct",
+   "game": "ALL",
+   "type": "sound",
+   "description": "مؤثر «إجابة صحيحة»: جرس صغير دافئ؛ مرخص ومعروف المصدر",
+   "size": "0.3–0.6s, mono, 48kHz, -16 LUFS",
+   "format": "WAV مصدر + OGG/M4A للعرض",
+   "transparent": null,
+   "references": [
+    "02_CORE/audio.js"
+   ],
+   "engineBinding": "خارج نوافذ القياس الموقوتة فقط؛ لا صوت يكشف الإجابة؛ يحترم الكتم؛ NG13 يحتفظ بنغماته البحثية",
+   "file": "correct.wav",
+   "folder": "NG_AUDIO_R01/sfx/"
+  },
+  {
+   "assetId": "NG/sfx/wrong",
+   "game": "ALL",
+   "type": "sound",
+   "description": "مؤثر «إجابة غير صحيحة»: نغمة منخفضة غير مزعجة؛ مرخص ومعروف المصدر",
+   "size": "0.3–0.5s, mono, 48kHz, -16 LUFS",
+   "format": "WAV مصدر + OGG/M4A للعرض",
+   "transparent": null,
+   "references": [
+    "02_CORE/audio.js"
+   ],
+   "engineBinding": "خارج نوافذ القياس الموقوتة فقط؛ لا صوت يكشف الإجابة؛ يحترم الكتم؛ NG13 يحتفظ بنغماته البحثية",
+   "file": "wrong.wav",
+   "folder": "NG_AUDIO_R01/sfx/"
+  }
+ ],
+ "ownerDecisions": [
+  {
+   "game": "NG15",
+   "decision": "ربط أشكال الإشارة الثلاثة (ثماني أحمر، دائري أخضر، مثلث كهرماني) بحالتي المحرك الهدف (★) والمشتت (◆)، والمحايد للحالة 0",
+   "why": "MANIFEST لا يحدد أي شكل للهدف؛ التخمين قد يقلب الهدف والمشتت"
+  },
+  {
+   "game": "NG17",
+   "decision": "ربط لوحات القواعد (almond/scallop/hatch/dots) بتسميات المحرك (دائرة/معيّن، مستقيمة/متموجة)",
+   "why": "لا ربط صريح في MANIFEST"
+  },
+  {
+   "game": "NG06",
+   "decision": "ربط الرسائل الست والوجهات الثلاث بقيم المحرك واستجاباته (زوجي/فردي/تذكرت)",
+   "why": "لا ربط صريح في MANIFEST"
+  }
+ ]
+}
