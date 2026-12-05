@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "decision": "OWNER_APPROVED_SCOPE",
-  "phaseCount": 36,
-  "activePhaseCount": 35,
+  "phaseCount": 43,
+  "activePhaseCount": 42,
   "deferredPhaseCount": 1,
   "groups": [
     {
@@ -242,11 +242,58 @@
     },
     {
       "id": 11,
-      "title": "حقيبة تطوير المحركات",
+      "title": "مصنع المحركات والألغاز — ENGINE SDK",
       "phases": [
         {
           "id": "R04.36",
-          "title": "ENGINE SDK",
+          "title": "عقود المحركات والقوالب وحقيبة التطوير",
+          "status": "PLANNED"
+        },
+        {
+          "id": "R04.37",
+          "title": "مكتبة ميكانيكيات اللعب والتفاعل",
+          "status": "PLANNED"
+        },
+        {
+          "id": "R04.38",
+          "title": "مصنع المحركات والمراحل والتحقق من الحلول",
+          "status": "PLANNED"
+        },
+        {
+          "id": "R04.39",
+          "title": "استوديو التصميم والأصول",
+          "status": "PLANNED"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "title": "مصنع القصص والرحلات — STORY SDK",
+      "phases": [
+        {
+          "id": "R04.40",
+          "title": "بناء القصص والفصول والخرائط والمهام",
+          "status": "PLANNED"
+        },
+        {
+          "id": "R04.41",
+          "title": "إدارة عالم القصص والشخصيات والتسلسل الزمني",
+          "status": "PLANNED"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "title": "CREATION STUDIO — خط الإنتاج",
+      "phases": [
+        {
+          "id": "R04.42",
+          "title": "استوديو التطوير المرئي والمعاينة",
+          "status": "PLANNED"
+        },
+        {
+          "id": "R04.43",
+          "title": "خط الإنتاج والتغليف والتحقق والتنظيف",
           "status": "PLANNED"
         }
       ]
@@ -258,5 +305,11 @@
   "deferred": {
     "id": "R04.31",
     "reason": "Owner explicitly deferred cloud sync; no account requirement, cloud backend, telemetry upload or sync implementation in current scope."
+  },
+  "creationStudio": {
+    "policy": "00_GOVERNANCE/CREATION_STUDIO_POLICY.md",
+    "status": "APPROVED_PLANNED_NOT_IMPLEMENTED",
+    "earlyContracts": "API, manifests and shared components can be designed early without displacing R04.05–07.",
+    "releaseGate": "Independent new-engine and new-story pilot; no automatic publication."
   }
 }

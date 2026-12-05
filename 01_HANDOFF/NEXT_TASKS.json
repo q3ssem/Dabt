@@ -13,5 +13,7 @@
   "G03 R04.22–25 shared components, visual tokens, content and settings",
   "G03 R04.26–30 hints, tutorials, local statistics, resume/favorites, generators",
   "G03 R04.32–35 local backup, diagnostics, compatibility, device adaptation; R04.31 deferred",
-  "G03 R04.36 Engine SDK and independent pilot"
+  "G03 R04.36–39 engine SDK, mechanics, engine/level factory, art and asset studio",
+  "G03 R04.40–41 Story SDK, narrative continuity and characters",
+  "G03 R04.42–43 visual creation studio, validated clean production pipeline and independent engine/story pilots"
 ]

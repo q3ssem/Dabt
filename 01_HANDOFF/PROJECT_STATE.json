@@ -456,12 +456,12 @@
     },
     "roadmap": {
       "path": "01_HANDOFF/G03_R04_ROADMAP.json",
-      "phaseCount": 36,
-      "activePhaseCount": 35,
+      "phaseCount": 43,
+      "activePhaseCount": 42,
       "deferred": [
         "R04.31"
       ],
-      "groupCount": 11,
+      "groupCount": 13,
       "status": "APPROVED_SCOPE",
       "next": "R04.05",
       "package1": "CI_PASS_ISOLATED; production station bindings and unlock rules pending"
@@ -471,6 +471,16 @@
       "policy": "00_GOVERNANCE/GLOBAL_EXPERIENCE_SDK_POLICY.md",
       "phases": "R04.19–36 except R04.31",
       "cloudSync": "DEFERRED_OWNER"
+    },
+    "creationStudio": {
+      "status": "APPROVED_PLANNED_NOT_IMPLEMENTED",
+      "phases": "R04.36–43",
+      "policy": "00_GOVERNANCE/CREATION_STUDIO_POLICY.md",
+      "engineSdk": "R04.36–39",
+      "storySdk": "R04.40–41",
+      "visualStudioAndPipeline": "R04.42–43",
+      "cloudSync": "DEFERRED_R04.31",
+      "pilotRequired": true
     }
   },
   "handoverVerification": {
