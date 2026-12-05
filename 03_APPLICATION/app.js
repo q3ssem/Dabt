@@ -21,6 +21,8 @@ const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className
 const ar=n=>new Intl.NumberFormat('ar-SA',{useGrouping:false}).format(n);
 const button=(label,cls,fn)=>{const b=el('button',cls,label);b.type='button';b.onclick=fn;return b};
 let routes,presentation=null,current='home';
+function fitRuntime(){if(current==='puzzle'){const width=screen.clientWidth;if(width>0)screen.style.setProperty('--runtime-scale',String(Math.min(1,width/430)))}}
+const viewportObserver=new ResizeObserver(fitRuntime);viewportObserver.observe(screen);scope.add(()=>viewportObserver.disconnect());scope.listen(window,'resize',fitRuntime);
 const visibleProgress=()=>libraryProgress(routes,progress.list());
 function head(title,desc){const h=el('section','page-head');h.append(el('h2','',title),el('p','muted',desc));return h}
 function card(title,detail,number,action){const c=button('','card',action);if(number!==null)c.append(el('span','number',ar(number)));c.append(el('strong','',title),el('small','',detail));return c}
@@ -34,7 +36,7 @@ scope.listen(window,'hashchange',showRoute);
 function render(page,id){screen.replaceChildren();
  if(page==='puzzle'){
   const item=routes.puzzles.find(p=>p.id===id&&p.visibility==='normal');if(!item||!registry.get(id)){screen.append(head('قيد التكامل','لم يُفعّل هذا اللغز بعد.'),button('العودة للمكتبة','back',()=>go('library')));return;}
-  const bar=el('div','runtime-bar');const toggle=button('','runtime-sound',toggleSound);toggle.dataset.audioToggle='true';bar.append(button('المكتبة','',()=>go('library')),toggle);const mount=el('div','runtime-mount');screen.append(bar,mount);syncSound();host.open(id,mount).catch(()=>{if(current==='puzzle')mount.replaceChildren(notice('تعذر فتح اللغز. عد للمكتبة وأعد المحاولة.'))});return;
+  const bar=el('div','runtime-bar');const toggle=button('','runtime-sound',toggleSound);toggle.dataset.audioToggle='true';bar.append(button('المكتبة','',()=>go('library')),toggle);const mount=el('div','runtime-mount');screen.append(bar,mount);fitRuntime();screen.scrollTop=0;syncSound();host.open(id,mount).catch(()=>{if(current==='puzzle')mount.replaceChildren(notice('تعذر فتح اللغز. عد للمكتبة وأعد المحاولة.'))});return;
  }
 
  if(page==='home'){

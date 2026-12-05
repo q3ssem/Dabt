@@ -1,0 +1,6 @@
+# R03 comprehensive visual audit — owner screenshot pz_rid
+Owner screenshot: top controls clipped, character/text intersection, status/check area crowded. Black floating system-like control origin unverified; do not remove unknown iOS accessibility overlay in app code.
+Shared library runtime uses safe-area-bounded scrollable shell, sticky controls in normal flow, narrow-width fitting. Existing 430x932 engine geometry retained. This can reduce physical target size on narrower widths; triage records small controls. Not an iPhone physical proof.
+052 crate puzzle overrides flex compression and centers no long content; compact tiles, header in flow, empty status hidden, check reachable. Preserve logic and original art.
+Seven Seas safe area added. Comprehensive audit opens 78 public library +21 sea +19 brain, 18 compact checks per browser; captures screenshots, geometric review signals and network/errors. Flags require human review and are not automatically visual defects or approvals. No hidden routes exposed. No deployment.
+Prior owner-polish run 47501795927 passed both browsers and package. New audit CI pending.

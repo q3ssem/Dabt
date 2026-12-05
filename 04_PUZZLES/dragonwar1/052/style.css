@@ -2,3 +2,21 @@
 header{height:82px}header img{height:80px;width:78px}.crate>button:first-child{height:104px}.crate img{height:48px;width:66px}.crates{align-items:start}.instruction{line-height:1.5}.river{height:435px}.bank{grid-template-rows:repeat(7,59px)}.animal{min-height:58px}.crate strong{min-height:24px}.choices{margin-top:6px}.check{margin-top:8px}
 @font-face{font-family:Tajawal;src:url(assets/tajawal-arabic-400-normal.woff2)}@font-face{font-family:Tajawal;src:url(assets/tajawal-arabic-700-normal.woff2);font-weight:700}html,body{height:100%;background:#f5f1e7;font-family:Tajawal,Arial,sans-serif;color:#382c25}main#app{width:100%;max-width:430px;height:100dvh;max-height:932px;min-height:0;overflow:auto;padding:59px 12px 34px;display:flex;flex-direction:column;gap:6px}main#app>*{flex-shrink:0}header{height:auto;min-height:80px;gap:9px}header img,.hero{width:60px;height:80px;object-fit:contain}h1{color:#174d49;font-size:24px;margin:0;line-height:1.25}.instruction{font-size:15px;line-height:1.4;margin:5px 0}p{font-size:15px;line-height:1.4}#feedback,#status{min-height:48px;font-size:14px;padding:7px;margin:0;background:#eee6d3;border-inline-start:3px solid #ab8550}#feedback[data-kind=error],#status[data-error=true]{background:#f2dfd1}#feedback[data-kind=success],body[data-solved=true] #status{background:#dce9d5}footer{margin-top:auto;gap:5px}footer button,#toolbar button{min-height:48px;font-size:14px}.check{min-height:48px;margin-top:6px;background:#286559;color:#fff}#game,#board{flex:1;display:flex;flex-direction:column;justify-content:center;gap:5px;min-height:0}button:focus-visible{outline:3px solid #34796a;outline-offset:-3px}.counter{font-size:15px}
 .crate>button:first-child{height:136px;font-size:13px;background:#fff8e96b;border:1px solid #c8b48d;border-radius:9px;gap:2px}.crate img{height:46px;width:66px}.crate strong{font-size:13px;min-height:43px;line-height:1.2}.crate.chosen>button:first-child{outline:3px solid #34796a;outline-offset:-3px}.fruit-icon{display:inline-block;width:25px;height:25px;background:url(assets/fruit-atlas-astra2.png) 0 0/300% 100%;mix-blend-mode:multiply;flex:none}.fruit-pair{display:flex;justify-content:center;gap:2px}.sample-fruit{display:flex;align-items:center;justify-content:center;gap:3px}.sample{font-size:13px}.sample .fruit-icon{width:24px;height:24px}.choices{margin-top:5px;gap:4px}.choices button{font-size:13px;min-height:58px;line-height:1.2;padding:3px}.clues{font-size:14px;line-height:1.35;margin-bottom:4px}.crates{gap:4px}.sample{min-height:44px}
+
+/* Owner QA: crate puzzle only. Keep content in normal flow, no negative flex overflow. */
+main#app{height:932px;max-height:none;overflow-y:auto;overflow-x:hidden;padding:12px 12px 20px;gap:8px}
+main#app header{flex:none;min-height:68px;height:auto;align-items:center;gap:10px}
+main#app header img{flex:none;width:58px;height:68px;object-fit:contain}
+main#app header>div{min-width:0;flex:1}
+main#app h1{overflow-wrap:anywhere}
+#game{flex:0 0 auto;min-height:auto;justify-content:flex-start;gap:6px}
+#game>*{flex-shrink:0}
+.instruction{margin:2px 0;font-size:14px;line-height:1.5}
+.clues{font-size:13px;line-height:1.5}
+.crates{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;align-items:start}
+.crate>button:first-child{height:106px;min-height:106px;gap:2px;padding:4px}
+.crate img{width:64px;height:42px}.crate strong{min-height:26px;font-size:12px;line-height:1.2}
+.sample{min-height:44px}.choices{grid-template-columns:repeat(3,minmax(0,1fr));margin:0;gap:5px}
+.choices button{min-height:48px;font-size:12px}.check{min-height:48px;margin:2px 0 0;flex:none}
+#feedback{min-height:0;padding:7px}#feedback:empty{display:none}
+footer{margin-top:0;flex:none;gap:6px}footer button{min-height:48px}

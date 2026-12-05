@@ -8,7 +8,7 @@ permissions:
 jobs:
   browser:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
@@ -25,6 +25,7 @@ jobs:
           trap 'kill "$server" || true' EXIT
           for i in {1..30}; do curl -fsS http://127.0.0.1:8765/ >/dev/null && break; sleep 1; done
           /tmp/preview-qa/bin/python 09_PREVIEW_QA/browser.py ${{ matrix.engine }}
+          /tmp/preview-qa/bin/python 09_PREVIEW_QA/visual_audit.py ${{ matrix.engine }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
