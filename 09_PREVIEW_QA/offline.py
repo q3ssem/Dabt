@@ -2,7 +2,7 @@
 and a Seven Seas station work with the network off; an unvisited puzzle states clearly that it
 is not available offline. Player data untouched. Service worker upgrade removes only its own
 old caches."""
-import sys
+import sys, json
 from playwright.sync_api import sync_playwright, expect
 engine = sys.argv[1] if len(sys.argv) > 1 else 'chromium'
 base = 'http://127.0.0.1:8765/'
@@ -37,8 +37,12 @@ with sync_playwright() as p:
     page.goto(base + '03_APPLICATION/index.html#library'); expect(page.locator('main h2')).to_be_visible()
     page.evaluate("location.hash='#puzzle/pz_aring'")
     page.wait_for_function("document.querySelector('.puzzle-runtime')?.shadowRoot?.children.length>1", timeout=20000)
-    page.evaluate("location.hash='#puzzle/pz_rush'")
-    expect(page.locator('.runtime-mount')).to_contain_text('لا يتوفر دون اتصال', timeout=20000)  # CI runners are slower
+    # pick a public puzzle whose engine is NOT in the cache (prefetch timing differs between machines)
+    cached = page.evaluate("async()=>(await (await caches.open('mindlab6-sw-rc3-v1')).keys()).map(r=>new URL(r.url).pathname)")
+    pkgs = json.load(open('04_PUZZLES/PACKAGE_MANIFESTS.json'))['packages']
+    cold = next(p['id'] for p in reversed(pkgs) if p['visibility'] == 'normal' and '/' + p['entry'] not in cached)  # shared runtime files are cached by any puzzle
+    page.evaluate(f"location.hash='#puzzle/{cold}'")
+    expect(page.locator('.runtime-mount')).to_contain_text('لا يتوفر دون اتصال', timeout=20000)
     page.goto(base + 'NEUROGENESIS/' + first.replace('./', '')); expect(page.locator('#round')).not_to_be_empty()
     page.goto(base + 'SEVEN_SEAS/07_LAB/seven-seas-host/index.html'); st = page.locator('[data-station]').first
     st.evaluate("e=>e.closest('details').open=true"); st.click(); expect(page.locator('#runtime .puzzle-runtime')).to_have_count(1, timeout=15000)

@@ -1,0 +1,478 @@
+{
+ "engine": "chromium",
+ "seed": 7,
+ "clicksPerPuzzle": 60,
+ "puzzles": 78,
+ "failedRequests": [],
+ "pageErrors": [],
+ "detail": {
+  "pz_tpath": {
+   "clicks": 60,
+   "targets": 38,
+   "failed": [],
+   "errors": []
+  },
+  "pz_aheart": {
+   "clicks": 60,
+   "targets": 27,
+   "failed": [],
+   "errors": []
+  },
+  "pz_laser": {
+   "clicks": 60,
+   "targets": 11,
+   "failed": [],
+   "errors": []
+  },
+  "pz_rush": {
+   "clicks": 60,
+   "targets": 13,
+   "failed": [],
+   "errors": []
+  },
+  "pz_pvalve": {
+   "clicks": 60,
+   "targets": 7,
+   "failed": [],
+   "errors": []
+  },
+  "pz_abridge": {
+   "clicks": 60,
+   "targets": 14,
+   "failed": [],
+   "errors": []
+  },
+  "pz_aport": {
+   "clicks": 60,
+   "targets": 20,
+   "failed": [],
+   "errors": []
+  },
+  "pz_aflow": {
+   "clicks": 60,
+   "targets": 11,
+   "failed": [],
+   "errors": []
+  },
+  "pz_agiant": {
+   "clicks": 60,
+   "targets": 45,
+   "failed": [],
+   "errors": []
+  },
+  "pz_aherd": {
+   "clicks": 60,
+   "targets": 72,
+   "failed": [],
+   "errors": []
+  },
+  "pz_alayer": {
+   "clicks": 60,
+   "targets": 13,
+   "failed": [],
+   "errors": []
+  },
+  "pz_alight": {
+   "clicks": 60,
+   "targets": 19,
+   "failed": [],
+   "errors": []
+  },
+  "pz_aarch": {
+   "clicks": 60,
+   "targets": 3,
+   "failed": [],
+   "errors": []
+  },
+  "pz_acity": {
+   "clicks": 60,
+   "targets": 11,
+   "failed": [],
+   "errors": []
+  },
+  "pz_acur": {
+   "clicks": 60,
+   "targets": 13,
+   "failed": [],
+   "errors": []
+  },
+  "pz_aecho": {
+   "clicks": 60,
+   "targets": 70,
+   "failed": [],
+   "errors": []
+  },
+  "pz_arelic": {
+   "clicks": 60,
+   "targets": 28,
+   "failed": [],
+   "errors": []
+  },
+  "pz_aring": {
+   "clicks": 60,
+   "targets": 7,
+   "failed": [],
+   "errors": []
+  },
+  "pz_aroot": {
+   "clicks": 60,
+   "targets": 6,
+   "failed": [],
+   "errors": []
+  },
+  "pz_ashade": {
+   "clicks": 60,
+   "targets": 55,
+   "failed": [],
+   "errors": []
+  },
+  "pz_ashell": {
+   "clicks": 60,
+   "targets": 21,
+   "failed": [],
+   "errors": []
+  },
+  "pz_asilent": {
+   "clicks": 60,
+   "targets": 3,
+   "failed": [],
+   "errors": []
+  },
+  "pz_asong": {
+   "clicks": 60,
+   "targets": 18,
+   "failed": [],
+   "errors": []
+  },
+  "pz_aswarm": {
+   "clicks": 60,
+   "targets": 15,
+   "failed": [],
+   "errors": []
+  },
+  "pz_avsong": {
+   "clicks": 60,
+   "targets": 26,
+   "failed": [],
+   "errors": []
+  },
+  "pz_binary": {
+   "clicks": 60,
+   "targets": 67,
+   "failed": [],
+   "errors": []
+  },
+  "pz_door": {
+   "clicks": 60,
+   "targets": 9,
+   "failed": [],
+   "errors": []
+  },
+  "pz_flow": {
+   "clicks": 60,
+   "targets": 52,
+   "failed": [],
+   "errors": []
+  },
+  "pz_grid": {
+   "clicks": 60,
+   "targets": 13,
+   "failed": [],
+   "errors": []
+  },
+  "pz_ice": {
+   "clicks": 60,
+   "targets": 54,
+   "failed": [],
+   "errors": []
+  },
+  "pz_lights": {
+   "clicks": 60,
+   "targets": 37,
+   "failed": [],
+   "errors": []
+  },
+  "pz_lock": {
+   "clicks": 60,
+   "targets": 13,
+   "failed": [],
+   "errors": []
+  },
+  "pz_parm": {
+   "clicks": 60,
+   "targets": 52,
+   "failed": [],
+   "errors": []
+  },
+  "pz_pboss1": {
+   "clicks": 60,
+   "targets": 24,
+   "failed": [],
+   "errors": []
+  },
+  "pz_pclock": {
+   "clicks": 60,
+   "targets": 6,
+   "failed": [],
+   "errors": []
+  },
+  "pz_pcrypt": {
+   "clicks": 60,
+   "targets": 52,
+   "failed": [],
+   "errors": []
+  },
+  "pz_pdragon": {
+   "clicks": 60,
+   "targets": 25,
+   "failed": [],
+   "errors": []
+  },
+  "pz_peng": {
+   "clicks": 60,
+   "targets": 8,
+   "failed": [],
+   "errors": []
+  },
+  "pz_pgarden": {
+   "clicks": 60,
+   "targets": 14,
+   "failed": [],
+   "errors": []
+  },
+  "pz_phall": {
+   "clicks": 60,
+   "targets": 10,
+   "failed": [],
+   "errors": []
+  },
+  "pz_pheart": {
+   "clicks": 60,
+   "targets": 16,
+   "failed": [],
+   "errors": []
+  },
+  "pz_pipe": {
+   "clicks": 60,
+   "targets": 52,
+   "failed": [],
+   "errors": []
+  },
+  "pz_pjail": {
+   "clicks": 60,
+   "targets": 23,
+   "failed": [],
+   "errors": []
+  },
+  "pz_plast": {
+   "clicks": 60,
+   "targets": 14,
+   "failed": [],
+   "errors": []
+  },
+  "pz_pliar": {
+   "clicks": 60,
+   "targets": 13,
+   "failed": [],
+   "errors": []
+  },
+  "pz_plib": {
+   "clicks": 60,
+   "targets": 11,
+   "failed": [],
+   "errors": []
+  },
+  "pz_plock": {
+   "clicks": 60,
+   "targets": 7,
+   "failed": [],
+   "errors": []
+  },
+  "pz_pmaze": {
+   "clicks": 60,
+   "targets": 38,
+   "failed": [],
+   "errors": []
+  },
+  "pz_pmirror": {
+   "clicks": 60,
+   "targets": 66,
+   "failed": [],
+   "errors": []
+  },
+  "pz_pobs": {
+   "clicks": 60,
+   "targets": 52,
+   "failed": [],
+   "errors": []
+  },
+  "pz_pqueen": {
+   "clicks": 60,
+   "targets": 38,
+   "failed": [],
+   "errors": []
+  },
+  "pz_rid": {
+   "clicks": 60,
+   "targets": 14,
+   "failed": [],
+   "errors": []
+  },
+  "pz_river": {
+   "clicks": 60,
+   "targets": 9,
+   "failed": [],
+   "errors": []
+  },
+  "pz_scale": {
+   "clicks": 60,
+   "targets": 16,
+   "failed": [],
+   "errors": []
+  },
+  "pz_soko": {
+   "clicks": 60,
+   "targets": 39,
+   "failed": [],
+   "errors": []
+  },
+  "pz_stroke": {
+   "clicks": 60,
+   "targets": 19,
+   "failed": [],
+   "errors": []
+  },
+  "pz_sudo": {
+   "clicks": 60,
+   "targets": 46,
+   "failed": [],
+   "errors": []
+  },
+  "pz_tan": {
+   "clicks": 60,
+   "targets": 62,
+   "failed": [],
+   "errors": []
+  },
+  "pz_tdig": {
+   "clicks": 60,
+   "targets": 67,
+   "failed": [],
+   "errors": []
+  },
+  "pz_tent": {
+   "clicks": 60,
+   "targets": 66,
+   "failed": [],
+   "errors": []
+  },
+  "pz_tmap": {
+   "clicks": 60,
+   "targets": 55,
+   "failed": [],
+   "errors": []
+  },
+  "pz_untangle": {
+   "clicks": 60,
+   "targets": 16,
+   "failed": [],
+   "errors": []
+  },
+  "pz_xbridge": {
+   "clicks": 60,
+   "targets": 7,
+   "failed": [],
+   "errors": []
+  },
+  "pz_xcave": {
+   "clicks": 60,
+   "targets": 14,
+   "failed": [],
+   "errors": []
+  },
+  "pz_xlock": {
+   "clicks": 60,
+   "targets": 10,
+   "failed": [],
+   "errors": []
+  },
+  "pz_xloot": {
+   "clicks": 60,
+   "targets": 14,
+   "failed": [],
+   "errors": []
+  },
+  "pz_xreef": {
+   "clicks": 60,
+   "targets": 45,
+   "failed": [],
+   "errors": []
+  },
+  "pz_ydoor": {
+   "clicks": 60,
+   "targets": 6,
+   "failed": [],
+   "errors": []
+  },
+  "pz_yhold": {
+   "clicks": 60,
+   "targets": 36,
+   "failed": [],
+   "errors": []
+  },
+  "pz_ytide": {
+   "clicks": 60,
+   "targets": 36,
+   "failed": [],
+   "errors": []
+  },
+  "pz_zcode": {
+   "clicks": 60,
+   "targets": 51,
+   "failed": [],
+   "errors": []
+  },
+  "pz_zcomp": {
+   "clicks": 60,
+   "targets": 26,
+   "failed": [],
+   "errors": []
+  },
+  "pz_zcur": {
+   "clicks": 60,
+   "targets": 33,
+   "failed": [],
+   "errors": []
+  },
+  "pz_zharp": {
+   "clicks": 60,
+   "targets": 7,
+   "failed": [],
+   "errors": []
+  },
+  "pz_znim": {
+   "clicks": 60,
+   "targets": 1,
+   "failed": [],
+   "errors": []
+  },
+  "pz_zroute": {
+   "clicks": 60,
+   "targets": 58,
+   "failed": [],
+   "errors": []
+  },
+  "pz_zshadow": {
+   "clicks": 60,
+   "targets": 48,
+   "failed": [],
+   "errors": []
+  },
+  "pz_zthrone": {
+   "clicks": 60,
+   "targets": 18,
+   "failed": [],
+   "errors": []
+  }
+ }
+}

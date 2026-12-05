@@ -3,16 +3,17 @@ Library: 3 tours of 78 puzzles inside the app document. Seven Seas: 2 tours of 2
 its host (open/back). Brain: 2 rounds of 19 games within each lab document via game switch.
 Navigation: library -> seas -> brain -> library x5. After forced GC: JS heap, DOM nodes,
 listeners. Sound toggled on/off repeatedly during the library tour."""
-import json
+import json, sys
 from pathlib import Path
 from playwright.sync_api import sync_playwright, expect
-url = 'http://127.0.0.1:8765/'
+url = sys.argv[1] if len(sys.argv) > 1 else 'http://127.0.0.1:8765/'
+label = sys.argv[2] if len(sys.argv) > 2 else 'RC3'  # same scenario run on RC2 and RC3 for before/after
 def sample(cdp, label):
     cdp.send('HeapProfiler.collectGarbage'); cdp.send('HeapProfiler.collectGarbage')
     m = {x['name']: x['value'] for x in cdp.send('Performance.getMetrics')['metrics']}
     d = cdp.send('Memory.getDOMCounters')
     return {'label': label, 'heapMB': round(m['JSHeapUsedSize'] / 1048576, 2), 'nodes': d['nodes'], 'listeners': d['jsEventListeners']}
-report = {'engine': 'chromium', 'sections': {}}
+report = {'engine': 'chromium', 'label': label, 'url': url, 'sections': {}}
 with sync_playwright() as p:
     b = p.chromium.launch(); page = b.new_page(viewport={'width': 430, 'height': 932}); errors = []
     page.on('pageerror', lambda e: errors.append(str(e)))
@@ -67,6 +68,6 @@ def growth(rows): return round(rows[-1]['heapMB'] - rows[1]['heapMB'], 2), rows[
 summary = {'library(heapMB,nodes,listeners after warm-up)': growth(report['sections']['library']), 'sevenSeas': growth(report['sections']['sevenSeas']), 'brain': {k: growth(v) for k, v in report['sections']['brain'].items()}}
 report['growthAfterWarmup'] = summary
 Path('09_PREVIEW_QA/titan2').mkdir(parents=True, exist_ok=True)
-Path('09_PREVIEW_QA/titan2/MEMORY_RC2.json').write_text(json.dumps(report, ensure_ascii=False, indent=1))
-print('MEMORY_RC2 ' + json.dumps(summary, ensure_ascii=False) + ' errors=' + str(len(errors)))
+Path(f'09_PREVIEW_QA/titan2/MEMORY_{label}.json').write_text(json.dumps(report, ensure_ascii=False, indent=1))
+print(f'MEMORY_{label} ' + json.dumps(summary, ensure_ascii=False) + ' errors=' + str(len(errors)))
 assert not errors, errors[:3]
