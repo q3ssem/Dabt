@@ -51,6 +51,9 @@ with sync_playwright() as p:
         expect(page.locator('[data-target="018"] #trunk-location svg')).to_have_count(1)
         assert page.locator('.runtime-mount .puzzle-runtime').count()==1
         assert page.locator('[data-target="018"] #log').evaluate("e=>getComputedStyle(e).backgroundImage")=='none'
+    # WebKit persists localStorage across its processes asynchronously; a reload in the same
+    # millisecond window as the write can read the old value. Give the write time to land.
+    page.wait_for_timeout(500)
     page.reload()
     expect(page.locator('.runtime-sound')).to_have_attribute('aria-pressed','true')
     page.goto(url+'NEUROGENESIS/R04/index.html?game=NG22')

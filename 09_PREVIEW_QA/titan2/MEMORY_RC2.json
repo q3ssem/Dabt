@@ -1,0 +1,176 @@
+{
+ "engine": "chromium",
+ "sections": {
+  "library": [
+   {
+    "label": "start",
+    "heapMB": 1.23,
+    "nodes": 45,
+    "listeners": 9
+   },
+   {
+    "label": "library tour 1",
+    "heapMB": 5.3,
+    "nodes": 105,
+    "listeners": 43
+   },
+   {
+    "label": "library tour 2",
+    "heapMB": 5.62,
+    "nodes": 105,
+    "listeners": 43
+   },
+   {
+    "label": "library tour 3",
+    "heapMB": 5.79,
+    "nodes": 105,
+    "listeners": 43
+   }
+  ],
+  "sevenSeas": [
+   {
+    "label": "start",
+    "heapMB": 1.55,
+    "nodes": 162,
+    "listeners": 38
+   },
+   {
+    "label": "seas tour 1",
+    "heapMB": 3.86,
+    "nodes": 205,
+    "listeners": 51
+   },
+   {
+    "label": "seas tour 2",
+    "heapMB": 3.9,
+    "nodes": 205,
+    "listeners": 51
+   }
+  ],
+  "brain": {
+   "./R04/index.html": [
+    {
+     "label": "start",
+     "heapMB": 1.01,
+     "nodes": 126,
+     "listeners": 6
+    },
+    {
+     "label": "round 1",
+     "heapMB": 1.81,
+     "nodes": 160,
+     "listeners": 24
+    },
+    {
+     "label": "round 2",
+     "heapMB": 1.85,
+     "nodes": 160,
+     "listeners": 24
+    }
+   ],
+   "./WAVE_3/index.html": [
+    {
+     "label": "start",
+     "heapMB": 1.01,
+     "nodes": 158,
+     "listeners": 10
+    },
+    {
+     "label": "round 1",
+     "heapMB": 1.76,
+     "nodes": 138,
+     "listeners": 23
+    },
+    {
+     "label": "round 2",
+     "heapMB": 1.78,
+     "nodes": 138,
+     "listeners": 23
+    }
+   ],
+   "./WAVE_2/index.html": [
+    {
+     "label": "start",
+     "heapMB": 1.02,
+     "nodes": 185,
+     "listeners": 26
+    },
+    {
+     "label": "round 1",
+     "heapMB": 1.78,
+     "nodes": 144,
+     "listeners": 23
+    },
+    {
+     "label": "round 2",
+     "heapMB": 1.81,
+     "nodes": 144,
+     "listeners": 23
+    }
+   ],
+   "./CHALLENGERS/index.html": [
+    {
+     "label": "start",
+     "heapMB": 1.0,
+     "nodes": 109,
+     "listeners": 10
+    },
+    {
+     "label": "round 1",
+     "heapMB": 1.68,
+     "nodes": 119,
+     "listeners": 23
+    },
+    {
+     "label": "round 2",
+     "heapMB": 1.73,
+     "nodes": 119,
+     "listeners": 23
+    }
+   ]
+  },
+  "navigation": [
+   {
+    "label": "after 15 section navigations",
+    "heapMB": 1.03,
+    "nodes": 131,
+    "listeners": 0
+   }
+  ]
+ },
+ "jsErrors": [],
+ "growthAfterWarmup": {
+  "library(heapMB,nodes,listeners after warm-up)": [
+   0.49,
+   0,
+   0
+  ],
+  "sevenSeas": [
+   0.04,
+   0,
+   0
+  ],
+  "brain": {
+   "./R04/index.html": [
+    0.04,
+    0,
+    0
+   ],
+   "./WAVE_3/index.html": [
+    0.02,
+    0,
+    0
+   ],
+   "./WAVE_2/index.html": [
+    0.03,
+    0,
+    0
+   ],
+   "./CHALLENGERS/index.html": [
+    0.05,
+    0,
+    0
+   ]
+  }
+ }
+}
