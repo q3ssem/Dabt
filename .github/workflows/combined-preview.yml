@@ -15,6 +15,8 @@ jobs:
         engine: [chromium, webkit]
     steps:
       - uses: actions/checkout@v4
+      - name: Engine package manifests are current (TITAN II)
+        run: node TITAN/tools/build-engine-packages.mjs && git diff --exit-code 04_PUZZLES/PACKAGE_MANIFESTS.json
       - run: |
           python3 -m venv /tmp/preview-qa
           /tmp/preview-qa/bin/pip install playwright==1.57.0
@@ -27,6 +29,7 @@ jobs:
           /tmp/preview-qa/bin/python 09_PREVIEW_QA/browser.py ${{ matrix.engine }}
           /tmp/preview-qa/bin/python 09_PREVIEW_QA/visual_audit.py ${{ matrix.engine }}
           /tmp/preview-qa/bin/python 09_PREVIEW_QA/brain_resume.py ${{ matrix.engine }}
+          /tmp/preview-qa/bin/python 09_PREVIEW_QA/verified_packages.py ${{ matrix.engine }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
