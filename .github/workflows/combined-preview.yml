@@ -31,15 +31,16 @@ jobs:
           server=$!
           trap 'kill "$server" || true' EXIT
           for i in {1..30}; do curl -fsS http://127.0.0.1:8765/ >/dev/null && break; sleep 1; done
-          /tmp/preview-qa/bin/python 09_PREVIEW_QA/browser.py ${{ matrix.engine }}
-          /tmp/preview-qa/bin/python 09_PREVIEW_QA/visual_audit.py ${{ matrix.engine }}
-          /tmp/preview-qa/bin/python 09_PREVIEW_QA/brain_resume.py ${{ matrix.engine }}
-          /tmp/preview-qa/bin/python 09_PREVIEW_QA/verified_packages.py ${{ matrix.engine }}
-          /tmp/preview-qa/bin/python 09_PREVIEW_QA/titan_integration.py ${{ matrix.engine }}
-          /tmp/preview-qa/bin/python 09_PREVIEW_QA/titan_visual_gate.py ${{ matrix.engine }} r03 http://127.0.0.1:8765/
-          /tmp/preview-qa/bin/python 09_QA/titan_trials_qa.py ${{ matrix.engine }}
-          /tmp/preview-qa/bin/python 09_QA/titan_studio_qa.py ${{ matrix.engine }}
-          /tmp/preview-qa/bin/python 09_QA/titan_p5_qa.py ${{ matrix.engine }}
+          run_qa(){ log=/tmp/qa-$RANDOM.log; if ! /tmp/preview-qa/bin/python "$@" >"$log" 2>&1; then cat "$log"; echo "::error title=$1::$(tail -c 1500 "$log" | tr '\n' ' ' | tr -d '%')"; exit 1; fi; tail -1 "$log"; }
+          run_qa 09_PREVIEW_QA/browser.py ${{ matrix.engine }}
+          run_qa 09_PREVIEW_QA/visual_audit.py ${{ matrix.engine }}
+          run_qa 09_PREVIEW_QA/brain_resume.py ${{ matrix.engine }}
+          run_qa 09_PREVIEW_QA/verified_packages.py ${{ matrix.engine }}
+          run_qa 09_PREVIEW_QA/titan_integration.py ${{ matrix.engine }}
+          run_qa 09_PREVIEW_QA/titan_visual_gate.py ${{ matrix.engine }} r03 http://127.0.0.1:8765/
+          run_qa 09_QA/titan_trials_qa.py ${{ matrix.engine }}
+          run_qa 09_QA/titan_studio_qa.py ${{ matrix.engine }}
+          run_qa 09_QA/titan_p5_qa.py ${{ matrix.engine }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
