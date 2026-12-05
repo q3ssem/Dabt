@@ -1,0 +1,12 @@
+{
+  "number": "017",
+  "historicalId": "pz_arelic",
+  "sourceRelease": "R04",
+  "sourceDriveId": "1JpT6OJGIdgLDuSamwWujfFNRPPVcT9GN",
+  "packageSha256": "7b4de9e3935be1858bef3787e451fefc14bdafb1fa7834422e3859fa4e085885",
+  "engineSha256": "9fb1bfb1dde41714923e0fd7542954ed4fafd38dccbe2a8866ee54fd66787efe",
+  "legacySaveKeys": [
+    "mindlab6:experimental-rebuild:work:CLEAN_WORK_017_R01"
+  ],
+  "definitionSha256": "6a795de4407f63f8c50e2b47010915be8e87831b2db3f3da6770e7b8db68e186"
+}

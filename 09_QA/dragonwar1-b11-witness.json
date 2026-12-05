@@ -1,0 +1,360 @@
+{
+  "041": [
+    {
+      "type": "place",
+      "i": 0,
+      "p": -2
+    },
+    {
+      "type": "place",
+      "i": 1,
+      "p": -3
+    },
+    {
+      "type": "place",
+      "i": 2,
+      "p": 3
+    },
+    {
+      "type": "place",
+      "i": 3,
+      "p": 1
+    },
+    {
+      "type": "place",
+      "i": 4,
+      "p": 4
+    },
+    {
+      "type": "place",
+      "i": 5,
+      "p": -1
+    }
+  ],
+  "042": [
+    {
+      "type": "rotate",
+      "i": 0
+    },
+    {
+      "type": "rotate",
+      "i": 0
+    },
+    {
+      "type": "rotate",
+      "i": 1
+    },
+    {
+      "type": "rotate",
+      "i": 4
+    },
+    {
+      "type": "rotate",
+      "i": 4
+    },
+    {
+      "type": "rotate",
+      "i": 4
+    },
+    {
+      "type": "rotate",
+      "i": 6
+    },
+    {
+      "type": "rotate",
+      "i": 6
+    },
+    {
+      "type": "rotate",
+      "i": 7
+    },
+    {
+      "type": "rotate",
+      "i": 7
+    },
+    {
+      "type": "rotate",
+      "i": 9
+    },
+    {
+      "type": "rotate",
+      "i": 10
+    },
+    {
+      "type": "rotate",
+      "i": 10
+    },
+    {
+      "type": "rotate",
+      "i": 10
+    },
+    {
+      "type": "rotate",
+      "i": 11
+    },
+    {
+      "type": "rotate",
+      "i": 11
+    },
+    {
+      "type": "rotate",
+      "i": 11
+    },
+    {
+      "type": "rotate",
+      "i": 12
+    },
+    {
+      "type": "rotate",
+      "i": 12
+    },
+    {
+      "type": "rotate",
+      "i": 13
+    },
+    {
+      "type": "rotate",
+      "i": 13
+    },
+    {
+      "type": "rotate",
+      "i": 19
+    },
+    {
+      "type": "rotate",
+      "i": 19
+    },
+    {
+      "type": "rotate",
+      "i": 19
+    },
+    {
+      "type": "rotate",
+      "i": 22
+    },
+    {
+      "type": "rotate",
+      "i": 23
+    },
+    {
+      "type": "rotate",
+      "i": 24
+    },
+    {
+      "type": "rotate",
+      "i": 24
+    },
+    {
+      "type": "rotate",
+      "i": 26
+    },
+    {
+      "type": "rotate",
+      "i": 27
+    },
+    {
+      "type": "rotate",
+      "i": 27
+    },
+    {
+      "type": "rotate",
+      "i": 32
+    },
+    {
+      "type": "rotate",
+      "i": 32
+    },
+    {
+      "type": "rotate",
+      "i": 33
+    },
+    {
+      "type": "rotate",
+      "i": 33
+    },
+    {
+      "type": "rotate",
+      "i": 34
+    },
+    {
+      "type": "rotate",
+      "i": 34
+    },
+    {
+      "type": "rotate",
+      "i": 34
+    },
+    {
+      "type": "rotate",
+      "i": 35
+    },
+    {
+      "type": "rotate",
+      "i": 35
+    },
+    {
+      "type": "rotate",
+      "i": 36
+    },
+    {
+      "type": "rotate",
+      "i": 37
+    },
+    {
+      "type": "rotate",
+      "i": 37
+    },
+    {
+      "type": "rotate",
+      "i": 38
+    },
+    {
+      "type": "rotate",
+      "i": 39
+    },
+    {
+      "type": "rotate",
+      "i": 40
+    },
+    {
+      "type": "rotate",
+      "i": 40
+    },
+    {
+      "type": "rotate",
+      "i": 40
+    },
+    {
+      "type": "rotate",
+      "i": 41
+    },
+    {
+      "type": "rotate",
+      "i": 42
+    },
+    {
+      "type": "rotate",
+      "i": 42
+    },
+    {
+      "type": "rotate",
+      "i": 45
+    },
+    {
+      "type": "rotate",
+      "i": 45
+    },
+    {
+      "type": "rotate",
+      "i": 46
+    },
+    {
+      "type": "rotate",
+      "i": 46
+    },
+    {
+      "type": "rotate",
+      "i": 46
+    },
+    {
+      "type": "rotate",
+      "i": 48
+    },
+    {
+      "type": "rotate",
+      "i": 48
+    },
+    {
+      "type": "rotate",
+      "i": 48
+    }
+  ],
+  "043": [
+    {
+      "type": "accuse",
+      "i": 3
+    },
+    {
+      "type": "place",
+      "i": 1,
+      "p": 0
+    },
+    {
+      "type": "place",
+      "i": 5,
+      "p": 1
+    },
+    {
+      "type": "place",
+      "i": 4,
+      "p": 2
+    },
+    {
+      "type": "place",
+      "i": 3,
+      "p": 3
+    },
+    {
+      "type": "place",
+      "i": 0,
+      "p": 4
+    },
+    {
+      "type": "place",
+      "i": 2,
+      "p": 5
+    }
+  ],
+  "044": [
+    {
+      "type": "swap",
+      "a": 0,
+      "b": 4
+    },
+    {
+      "type": "swap",
+      "a": 1,
+      "b": 3
+    },
+    {
+      "type": "swap",
+      "a": 2,
+      "b": 3
+    },
+    {
+      "type": "liar",
+      "i": 4
+    }
+  ],
+  "045": [
+    {
+      "type": "door",
+      "i": 4
+    },
+    {
+      "type": "truth",
+      "i": 0,
+      "value": 2
+    },
+    {
+      "type": "truth",
+      "i": 1,
+      "value": 2
+    },
+    {
+      "type": "truth",
+      "i": 2,
+      "value": 1
+    },
+    {
+      "type": "truth",
+      "i": 3,
+      "value": 1
+    },
+    {
+      "type": "truth",
+      "i": 4,
+      "value": 1
+    }
+  ]
+}

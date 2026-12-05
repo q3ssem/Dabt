@@ -1,0 +1,226 @@
+{
+  "081": [
+    {
+      "type": "pluck",
+      "note": 2
+    },
+    {
+      "type": "pluck",
+      "note": 5
+    },
+    {
+      "type": "pluck",
+      "note": 1
+    },
+    {
+      "type": "pluck",
+      "note": 4
+    },
+    {
+      "type": "pluck",
+      "note": 2
+    },
+    {
+      "type": "pluck",
+      "note": 3
+    },
+    {
+      "type": "pluck",
+      "note": 5
+    },
+    {
+      "type": "pluck",
+      "note": 1
+    }
+  ],
+  "082": [
+    {
+      "type": "take",
+      "pile": 0,
+      "count": 1
+    },
+    {
+      "type": "take",
+      "pile": 0,
+      "count": 2
+    },
+    {
+      "type": "take",
+      "pile": 0,
+      "count": 2
+    },
+    {
+      "type": "take",
+      "pile": 1,
+      "count": 1
+    },
+    {
+      "type": "take",
+      "pile": 1,
+      "count": 3
+    },
+    {
+      "type": "take",
+      "pile": 2,
+      "count": 1
+    },
+    {
+      "type": "take",
+      "pile": 2,
+      "count": 1
+    },
+    {
+      "type": "take",
+      "pile": 2,
+      "count": 4
+    }
+  ],
+  "083": [
+    {
+      "type": "move",
+      "cell": 47
+    },
+    {
+      "type": "move",
+      "cell": 40
+    },
+    {
+      "type": "move",
+      "cell": 39
+    },
+    {
+      "type": "move",
+      "cell": 32
+    },
+    {
+      "type": "move",
+      "cell": 25
+    },
+    {
+      "type": "move",
+      "cell": 25
+    },
+    {
+      "type": "move",
+      "cell": 18
+    },
+    {
+      "type": "move",
+      "cell": 11
+    },
+    {
+      "type": "move",
+      "cell": 4
+    },
+    {
+      "type": "move",
+      "cell": 5
+    },
+    {
+      "type": "move",
+      "cell": 6
+    }
+  ],
+  "084": [
+    {
+      "type": "slot",
+      "i": 8
+    },
+    {
+      "type": "slot",
+      "i": 14
+    },
+    {
+      "type": "slot",
+      "i": 19
+    }
+  ],
+  "085": [
+    {
+      "type": "star",
+      "i": 0
+    },
+    {
+      "type": "star",
+      "i": 1
+    },
+    {
+      "type": "star",
+      "i": 1
+    },
+    {
+      "type": "star",
+      "i": 8
+    },
+    {
+      "type": "star",
+      "i": 0
+    },
+    {
+      "type": "star",
+      "i": 8
+    },
+    {
+      "type": "star",
+      "i": 8
+    },
+    {
+      "type": "star",
+      "i": 13
+    },
+    {
+      "type": "star",
+      "i": 7
+    },
+    {
+      "type": "star",
+      "i": 8
+    },
+    {
+      "type": "star",
+      "i": 0
+    },
+    {
+      "type": "star",
+      "i": 9
+    },
+    {
+      "type": "star",
+      "i": 7
+    },
+    {
+      "type": "star",
+      "i": 9
+    }
+  ],
+  "086": [
+    {
+      "type": "tool",
+      "i": 0
+    },
+    {
+      "type": "socket",
+      "i": 1
+    },
+    {
+      "type": "tool",
+      "i": 1
+    },
+    {
+      "type": "socket",
+      "i": 5
+    },
+    {
+      "type": "tool",
+      "i": 2
+    },
+    {
+      "type": "socket",
+      "i": 4
+    },
+    {
+      "type": "clue",
+      "i": 2
+    }
+  ]
+}

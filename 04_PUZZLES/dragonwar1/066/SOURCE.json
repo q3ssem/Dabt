@@ -1,0 +1,12 @@
+{
+  "number": "066",
+  "historicalId": "pz_wlog",
+  "sourceRelease": "OWNER_VISUAL_V15",
+  "sourceDriveId": "1XbDtrEVIOa3QMVbUNAofmAcBxdDGqpPc",
+  "packageSha256": "0302beee572425a6a94ae1355abea5857ce8bc6f43b698b1d3d89f9958f6bbd7",
+  "engineSha256": "5b75c79f6581d9c1db30c2284871d0485038651c28740cba0f63f53017b0cc26",
+  "definitionSha256": "f13554e27b85381eac2da113513ba1e8f8a269416d1012363c718febf834c6e0",
+  "legacySaveKeys": [
+    "mindlab6:experimental-rebuild:work:pz_wlog:R01"
+  ]
+}

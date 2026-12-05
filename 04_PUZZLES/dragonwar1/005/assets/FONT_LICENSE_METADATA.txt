@@ -1,0 +1,4 @@
+0: (c) 2017 by Boutros International. All rights reserved.
+13: None
+14: http://scripts.sil.org/OFL
+Source files inherited from engine fonts/; metadata extracted from delivered WOFF2.

@@ -1,7 +1,7 @@
 name: Project Zero QA
 on:
   push:
-    branches: [project-zero-v6]
+    branches: [project-zero-v6, integration/dragon-war-i-v15]
   workflow_dispatch:
 permissions:
   contents: read
@@ -14,7 +14,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: npm test
+      - name: Run Node checks
+        run: |
+          if [ "$GITHUB_REF_NAME" = integration/dragon-war-i-v15 ]; then
+            npm run test:all
+          else
+            npm test
+          fi
       - name: Neurogenesis research models and sessions
         run: node --test 07_LAB/NEUROGENESIS/R02/models.test.mjs 07_LAB/NEUROGENESIS/R03/session.test.mjs 07_LAB/NEUROGENESIS/R04/session.test.mjs 07_LAB/NEUROGENESIS/WAVE_2/models.test.mjs 07_LAB/NEUROGENESIS/WAVE_2/session.test.mjs 07_LAB/NEUROGENESIS/WAVE_3/models.test.mjs 07_LAB/NEUROGENESIS/WAVE_3/session.test.mjs 07_LAB/NEUROGENESIS/CHALLENGERS/session.test.mjs
   browser:

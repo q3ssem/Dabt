@@ -1,0 +1,12 @@
+{
+  "number": "020",
+  "historicalId": "pz_ashade",
+  "sourceRelease": "R02",
+  "sourceDriveId": "1DzIuntyxH3NIPcMo2pBjQ7SMPcyuvF38",
+  "packageSha256": "832cf3f5d9e30afd99127329bdeee2c8f2ea0171b6f3ee3edbf418d09f3f69e7",
+  "engineSha256": "b1434dec3420a82cb966969282fa5cb4e35b7b1ecf9844f414604dca99a7cb7f",
+  "legacySaveKeys": [
+    "mindlab6:experimental-rebuild:work:CLEAN_WORK_020_R01"
+  ],
+  "definitionSha256": "9edc69c82ce57a18466019fa6b902212c07beda20ceffc7e5c4d1611b4f16be3"
+}

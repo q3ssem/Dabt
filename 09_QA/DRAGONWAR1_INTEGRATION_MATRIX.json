@@ -1,0 +1,5610 @@
+{
+  "schema": 1,
+  "status": "INTEGRATED_PENDING_INDEPENDENT_QA",
+  "httpApplication": "03_APPLICATION/index.html#puzzle/<historicalId>",
+  "node": "133/133 PASS",
+  "browser": [
+    "Chromium",
+    "WebKit"
+  ],
+  "viewportCss": [
+    430,
+    932
+  ],
+  "dpr3": "EXECUTED_FOR_RECORDED_BROWSER_CAPTURE",
+  "webkit": "EXECUTED_PER_PUZZLE_WHERE_RECORDED",
+  "physicalIPhone": "NOT_EXECUTED",
+  "audioAudibility": "NOT_EXECUTED",
+  "pointerCancel": "EXECUTED_FOR_004_030_086_IN_BOTH_ENGINES",
+  "heapLeakMeasurement": "NOT_EXECUTED",
+  "browserRestart": "EXECUTED_PER_PUZZLE_WHERE_RECORDED",
+  "legalUiWin": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86
+  ],
+  "partialReload": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "nativePointerDrag": [
+    2,
+    5,
+    6
+  ],
+  "successReload": [
+    1
+  ],
+  "libraryExitReturn": [
+    1,
+    15
+  ],
+  "sourcePackages": [
+    {
+      "range": "001–005",
+      "release": "OWNER_VISUAL_V13",
+      "driveId": "1iaYbOTel0cwRLJRp9LGOXKZqTKOw8yxc",
+      "bytes": 56815695,
+      "sha256": "57a42ff32269c8d509b76d9dbf67d1e3b98774ad88972c877ad7b02b3c4ef2cd",
+      "crc32": "ed05157e",
+      "bytesAndCrc": "PASS",
+      "v15Reference": "MATCH"
+    },
+    {
+      "range": "006–010",
+      "release": "R03",
+      "driveId": "1j2jXmZbpL6BQ_CuxASDdP-zVogNunOLz",
+      "bytes": 76710858,
+      "sha256": "27dc183d213d7e85c0ffde2979cd89b29865568a387d78703224c76c5b2c960b",
+      "crc32": "3271e96e",
+      "bytesAndCrc": "PASS",
+      "v15Reference": "NO_REFERENCE_COMPUTED"
+    },
+    {
+      "range": "011–015",
+      "release": "OWNER_VISUAL_V13",
+      "driveId": "1jBilnr9jkW6LOk_rE3RNIKiVqLtYA9Zs",
+      "bytes": 82540974,
+      "sha256": "64a6da5814f79694dc480574f58bb7b24e4bf625652fe4356aa090dfabb122f4",
+      "crc32": "d8df796e",
+      "bytesAndCrc": "PASS",
+      "v15Reference": "MATCH"
+    },
+    {
+      "range": "016–019",
+      "release": "R04",
+      "driveId": "1JpT6OJGIdgLDuSamwWujfFNRPPVcT9GN",
+      "bytes": 55587351,
+      "sha256": "7b4de9e3935be1858bef3787e451fefc14bdafb1fa7834422e3859fa4e085885",
+      "crc32": "c47c9596",
+      "bytesAndCrc": "PASS",
+      "v15Reference": "NO_REFERENCE_COMPUTED"
+    },
+    {
+      "range": "020",
+      "release": "R02",
+      "driveId": "1DzIuntyxH3NIPcMo2pBjQ7SMPcyuvF38",
+      "bytes": 15828057,
+      "sha256": "832cf3f5d9e30afd99127329bdeee2c8f2ea0171b6f3ee3edbf418d09f3f69e7",
+      "crc32": "8e3da520",
+      "bytesAndCrc": "PASS",
+      "v15Reference": "NO_REFERENCE_COMPUTED"
+    },
+    {
+      "range": "021–025",
+      "release": "OWNER_VISUAL_V14",
+      "driveId": "15UXW1F_YpWtRzIut9EMvIoLz8V5oMYQl",
+      "bytes": 58455047,
+      "sha256": "fe9a9d08a2df3ee5253ca93a21906f430aaade21848f014830e9b3cc54661f0d",
+      "crc32": "7c20c392",
+      "bytesAndCrc": "PASS",
+      "v15Reference": "MATCH"
+    },
+    {
+      "range": "026–030",
+      "release": "R05",
+      "driveId": "1BIhdo5UZYtftb3uSMUNEAKYy54uB8KLh",
+      "bytes": 62158341,
+      "sha256": "b84e9fe0f75fc4d61feb6e676627a0f29b3367a2e71694512451536cc8358670",
+      "crc32": "ecd90d7e",
+      "bytesAndCrc": "PASS",
+      "v15Reference": "NO_REFERENCE_COMPUTED"
+    },
+    {
+      "range": "031",
+      "release": "R06_UNCHANGED",
+      "driveId": "1XLTRAs3YFzECnbjnoc6nuzhXnG10kJZC",
+      "bytes": 12013186,
+      "sha256": "6787849f229da851db7c50a054ca66ff3a1ef776d90e8ddcc50282d62f01f8ba",
+      "crc32": "df863c57",
+      "bytesAndCrc": "PASS",
+      "v15Reference": "MATCH"
+    },
+    {
+      "range": "032–034",
+      "release": "OWNER_VISUAL_V15",
+      "driveId": "17OLusat0X1lV1mc4L-JRuaVeTTw1TV6W",
+      "bytes": 16392975,
+      "sha256": "d5a3a1ba1880b028c2c33c9076c14782a6e41a96b2ba00f92c8440608313f49a",
+      "crc32": "9889ced9",
+      "bytesAndCrc": "PASS",
+      "v15Reference": "MATCH"
+    },
+    {
+      "range": "035–040",
+      "release": "OWNER_VISUAL_V15",
+      "driveId": "1vfqUUEXYoLt1rC7ZR7yr418wayiaEWp2",
+      "bytes": 26832338,
+      "sha256": "a47ac987f4799e877eaa80681b0051e3188d626fc33d408afe8c4a1f55512acb",
+      "crc32": "1b363238",
+      "bytesAndCrc": "PASS",
+      "v15Reference": "MATCH"
+    },
+    {
+      "range": "041-045",
+      "release": "ASTRA_II_B04",
+      "driveId": "14fiNhgNT2voy7wk8BLbevZbS92YxhcPS",
+      "bytes": 23744868,
+      "sha256": "f0e13e814b9ffdd4495d4462e8c7713b050de33a0fe5fe375bcb7f0a7449b8d5",
+      "crc32": "2fd7163b",
+      "bytesAndCrc": "PASS",
+      "v15Reference": "MATCH"
+    },
+    {
+      "range": "046-050",
+      "release": "OWNER_VISUAL_V15",
+      "driveId": "1a-eLs47_D8_n1LgDyDCL3uJEz6lHbF5h",
+      "bytes": 16989309,
+      "sha256": "92e6e90d06a0ec70b904a681f9b1a2f33f7feee59c413dcfa3bf5e806e5e95a1",
+      "crc32": "fabb942c",
+      "bytesAndCrc": "PASS",
+      "v15Reference": "MATCH"
+    },
+    {
+      "range": "051-055",
+      "release": "OWNER_VISUAL_V15",
+      "driveId": "1A9o3YK30B0f-LelZy6MiN2RYpJkYqilF",
+      "bytes": 16208834,
+      "sha256": "b5af7e39b9b4ad445aaa1e94572c8e8288277201edcb4decf7b39d2da29aae96",
+      "crc32": "4940760e",
+      "bytesAndCrc": "PASS",
+      "v15Reference": "MATCH"
+    },
+    {
+      "range": "056-060",
+      "release": "ASTRA_II_B07",
+      "driveId": "1SusK2kerog6OywAWNXhpHuAdaXq5HrUl",
+      "bytes": 19581178,
+      "sha256": "43872b8f4e10f2025e5c44ef97058be9d182040514cf55160944762c4664156a",
+      "crc32": "8764a8df",
+      "bytesAndCrc": "PASS",
+      "v15Reference": "MATCH"
+    },
+    {
+      "range": "061-065",
+      "release": "ASTRA_II_B08",
+      "driveId": "1JEEJettURBF0Dn1qdy2wXS7g6AWCeK-P",
+      "bytes": 16151607,
+      "sha256": "27b5e10c06efb8c6caff07f284f30208b04edbfeb401484691ba17ad2c484f9f",
+      "crc32": "b5280640",
+      "bytesAndCrc": "PASS",
+      "v15Reference": "MATCH"
+    },
+    {
+      "range": "066-070",
+      "release": "OWNER_VISUAL_V15",
+      "driveId": "1XbDtrEVIOa3QMVbUNAofmAcBxdDGqpPc",
+      "bytes": 19025052,
+      "sha256": "0302beee572425a6a94ae1355abea5857ce8bc6f43b698b1d3d89f9958f6bbd7",
+      "crc32": "87517718",
+      "bytesAndCrc": "PASS",
+      "v15Reference": "MATCH"
+    },
+    {
+      "range": "071-075",
+      "release": "ASTRA_II_B10",
+      "driveId": "1fjary2wmlKvaKFO201t14jILLUR8QkCa",
+      "bytes": 21792920,
+      "sha256": "23db55eb036d651d2c156705e6a007a56ab4973fac0d776a6d0d3fa2f115bc01",
+      "crc32": "1613b93f",
+      "bytesAndCrc": "PASS",
+      "v15Reference": "MATCH"
+    },
+    {
+      "range": "076-080",
+      "release": "OWNER_VISUAL_V15",
+      "driveId": "1MaxQwkUCCBvS0aZS1onvpUneEVXNvqgB",
+      "bytes": 10288540,
+      "sha256": "606ba95ad392dde99bca76289a49e0482d102cd3763cf145f0c2669cf09086a7",
+      "crc32": "81d593af",
+      "bytesAndCrc": "PASS",
+      "v15Reference": "MATCH"
+    },
+    {
+      "range": "081-086",
+      "release": "ASTRA_II_B12",
+      "driveId": "1eW_tilKs5y1SvJNLst0gMG5TgOATlju2",
+      "bytes": 25695260,
+      "sha256": "8012146bb270e2a172955395e5444d408e9a73ee253e0c11a5281431ce568c57",
+      "crc32": "d9d6ebcb",
+      "bytesAndCrc": "PASS",
+      "v15Reference": "MATCH"
+    }
+  ],
+  "nodeFaultRecovery": "Real 001 driver with failing progress storage; pending success restored and recorded once; campaign unchanged",
+  "openDefects": [
+    "049/050 logical depth",
+    "063 symbolic nature",
+    "064/065 depth",
+    "038/059/064/065 inactive rule studies excluded",
+    "Human difficulty calibration pending",
+    "Independent court pending",
+    "Device and audio pending"
+  ],
+  "ownerScope": "OWNER_AUTHORIZED_001_086",
+  "tabCloseFreshOpenSuccess": [
+    15
+  ],
+  "perPuzzleFullHintErrorResetCoverage": "NOT_EXECUTED_COMPLETE_MATRIX",
+  "consoleCurrent015": "No application errors returned by browser log filter",
+  "activeCount": 86,
+  "browserEvidence001To015Commit": "a244f96b33ffbdafbf7f23a1bac33ac2ab7cee30",
+  "puzzles": [
+    {
+      "number": "001",
+      "id": "pz_tpath",
+      "sourceRelease": "OWNER_VISUAL_V13",
+      "sourceDriveId": "1iaYbOTel0cwRLJRp9LGOXKZqTKOw8yxc",
+      "sourceSha256": "57a42ff32269c8d509b76d9dbf67d1e3b98774ad88972c877ad7b02b3c4ef2cd",
+      "state": "INTEGRATION_TESTED",
+      "importStatus": "IMPORTED",
+      "integrationStatus": "INTEGRATED",
+      "logic": "PASS",
+      "chromium": {
+        "number": "001",
+        "id": "pz_tpath",
+        "error": "PASS",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS"
+      },
+      "webkit": {
+        "number": "001",
+        "id": "pz_tpath",
+        "error": "PASS",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS"
+      },
+      "assets": 14,
+      "audioAudibility": "NOT_EXECUTED",
+      "physicalIPhone": "NOT_EXECUTED",
+      "humanDifficultyCalibration": "NOT_EXECUTED",
+      "runtimeCommit": "a244f96b33ffbdafbf7f23a1bac33ac2ab7cee30",
+      "evidence": [
+        "https://drive.google.com/file/d/11dQo1bx5L3uwIM0LOX1Yd9f8xIPv58xY/view",
+        "https://drive.google.com/file/d/1XPWCWPaPMMjkVfTJU8UTeM87nAcxTGGd/view"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": ""
+    },
+    {
+      "number": "002",
+      "id": "pz_aheart",
+      "sourceRelease": "OWNER_VISUAL_V13",
+      "sourceDriveId": "1iaYbOTel0cwRLJRp9LGOXKZqTKOw8yxc",
+      "sourceSha256": "57a42ff32269c8d509b76d9dbf67d1e3b98774ad88972c877ad7b02b3c4ef2cd",
+      "state": "INTEGRATION_TESTED",
+      "importStatus": "IMPORTED",
+      "integrationStatus": "INTEGRATED",
+      "logic": "PASS",
+      "chromium": {
+        "number": "002",
+        "id": "pz_aheart",
+        "error": "PASS",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS"
+      },
+      "webkit": {
+        "number": "002",
+        "id": "pz_aheart",
+        "error": "PASS",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS"
+      },
+      "assets": 8,
+      "audioAudibility": "NOT_EXECUTED",
+      "physicalIPhone": "NOT_EXECUTED",
+      "humanDifficultyCalibration": "NOT_EXECUTED",
+      "runtimeCommit": "a244f96b33ffbdafbf7f23a1bac33ac2ab7cee30",
+      "evidence": [
+        "https://drive.google.com/file/d/11dQo1bx5L3uwIM0LOX1Yd9f8xIPv58xY/view",
+        "https://drive.google.com/file/d/1XPWCWPaPMMjkVfTJU8UTeM87nAcxTGGd/view"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": "",
+      "historicalChromiumLegalWin": "PASS_RECORDED_AT_RECOVERED_CHECKPOINT"
+    },
+    {
+      "number": "003",
+      "id": "pz_laser",
+      "sourceRelease": "OWNER_VISUAL_V13",
+      "sourceDriveId": "1iaYbOTel0cwRLJRp9LGOXKZqTKOw8yxc",
+      "sourceSha256": "57a42ff32269c8d509b76d9dbf67d1e3b98774ad88972c877ad7b02b3c4ef2cd",
+      "state": "INTEGRATION_TESTED",
+      "importStatus": "IMPORTED",
+      "integrationStatus": "INTEGRATED",
+      "logic": "PASS",
+      "chromium": {
+        "number": "003",
+        "id": "pz_laser",
+        "error": "NOT_REACHABLE_FROM_ACTIVE_RULES; NONWINNING_UI_ACTION_CHECKED",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS"
+      },
+      "webkit": {
+        "number": "003",
+        "id": "pz_laser",
+        "error": "NOT_REACHABLE_FROM_ACTIVE_RULES; NONWINNING_UI_ACTION_CHECKED",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS"
+      },
+      "assets": 11,
+      "audioAudibility": "NOT_EXECUTED",
+      "physicalIPhone": "NOT_EXECUTED",
+      "humanDifficultyCalibration": "NOT_EXECUTED",
+      "runtimeCommit": "a244f96b33ffbdafbf7f23a1bac33ac2ab7cee30",
+      "evidence": [
+        "https://drive.google.com/file/d/11dQo1bx5L3uwIM0LOX1Yd9f8xIPv58xY/view",
+        "https://drive.google.com/file/d/1XPWCWPaPMMjkVfTJU8UTeM87nAcxTGGd/view"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": "لا مسار خطأ في القواعد النشطة. اختُبرت حركة غير فائزة.",
+      "historicalChromiumLegalWin": "PASS_RECORDED_AT_RECOVERED_CHECKPOINT"
+    },
+    {
+      "number": "004",
+      "id": "pz_rush",
+      "sourceRelease": "OWNER_VISUAL_V13",
+      "sourceDriveId": "1iaYbOTel0cwRLJRp9LGOXKZqTKOw8yxc",
+      "sourceSha256": "57a42ff32269c8d509b76d9dbf67d1e3b98774ad88972c877ad7b02b3c4ef2cd",
+      "state": "INTEGRATION_TESTED",
+      "importStatus": "IMPORTED",
+      "integrationStatus": "INTEGRATED",
+      "logic": "PASS",
+      "chromium": {
+        "number": "004",
+        "id": "pz_rush",
+        "error": "PASS",
+        "pointerCancel": "CDP_TOUCH_CANCEL_PASS",
+        "winInput": "TOUCH_DRAG",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS"
+      },
+      "webkit": {
+        "number": "004",
+        "id": "pz_rush",
+        "error": "PASS",
+        "pointerCancel": "DOM_POINTER_CANCEL_PASS",
+        "winInput": "MOUSE_POINTER_DRAG",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS"
+      },
+      "assets": 14,
+      "audioAudibility": "NOT_EXECUTED",
+      "physicalIPhone": "NOT_EXECUTED",
+      "humanDifficultyCalibration": "NOT_EXECUTED",
+      "runtimeCommit": "a244f96b33ffbdafbf7f23a1bac33ac2ab7cee30",
+      "evidence": [
+        "https://drive.google.com/file/d/11dQo1bx5L3uwIM0LOX1Yd9f8xIPv58xY/view",
+        "https://drive.google.com/file/d/1XPWCWPaPMMjkVfTJU8UTeM87nAcxTGGd/view"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": "",
+      "historicalChromiumLegalWin": "PASS_RECORDED_AT_RECOVERED_CHECKPOINT"
+    },
+    {
+      "number": "005",
+      "id": "pz_pvalve",
+      "sourceRelease": "OWNER_VISUAL_V13",
+      "sourceDriveId": "1iaYbOTel0cwRLJRp9LGOXKZqTKOw8yxc",
+      "sourceSha256": "57a42ff32269c8d509b76d9dbf67d1e3b98774ad88972c877ad7b02b3c4ef2cd",
+      "state": "INTEGRATION_TESTED",
+      "importStatus": "IMPORTED",
+      "integrationStatus": "INTEGRATED",
+      "logic": "PASS",
+      "chromium": {
+        "number": "005",
+        "id": "pz_pvalve",
+        "error": "PASS",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS"
+      },
+      "webkit": {
+        "number": "005",
+        "id": "pz_pvalve",
+        "error": "PASS",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS"
+      },
+      "assets": 9,
+      "audioAudibility": "NOT_EXECUTED",
+      "physicalIPhone": "NOT_EXECUTED",
+      "humanDifficultyCalibration": "NOT_EXECUTED",
+      "runtimeCommit": "a244f96b33ffbdafbf7f23a1bac33ac2ab7cee30",
+      "evidence": [
+        "https://drive.google.com/file/d/11dQo1bx5L3uwIM0LOX1Yd9f8xIPv58xY/view",
+        "https://drive.google.com/file/d/1XPWCWPaPMMjkVfTJU8UTeM87nAcxTGGd/view"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": "تحسين المالك V15 محفوظ",
+      "historicalChromiumLegalWin": "PASS_RECORDED_AT_RECOVERED_CHECKPOINT"
+    },
+    {
+      "number": "006",
+      "id": "pz_abridge",
+      "sourceRelease": "R03",
+      "sourceDriveId": "1j2jXmZbpL6BQ_CuxASDdP-zVogNunOLz",
+      "sourceSha256": "27dc183d213d7e85c0ffde2979cd89b29865568a387d78703224c76c5b2c960b",
+      "state": "INTEGRATION_TESTED",
+      "importStatus": "IMPORTED",
+      "integrationStatus": "INTEGRATED",
+      "logic": "PASS",
+      "chromium": {
+        "number": "006",
+        "id": "pz_abridge",
+        "error": "PASS",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS"
+      },
+      "webkit": {
+        "number": "006",
+        "id": "pz_abridge",
+        "error": "PASS",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS"
+      },
+      "assets": 8,
+      "audioAudibility": "NOT_EXECUTED",
+      "physicalIPhone": "NOT_EXECUTED",
+      "humanDifficultyCalibration": "NOT_EXECUTED",
+      "runtimeCommit": "a244f96b33ffbdafbf7f23a1bac33ac2ab7cee30",
+      "evidence": [
+        "https://drive.google.com/file/d/11dQo1bx5L3uwIM0LOX1Yd9f8xIPv58xY/view",
+        "https://drive.google.com/file/d/1XPWCWPaPMMjkVfTJU8UTeM87nAcxTGGd/view"
+      ],
+      "sourceReferenceVerification": "NO_REFERENCE_COMPUTED",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": "",
+      "historicalChromiumLegalWin": "PASS_RECORDED_AT_RECOVERED_CHECKPOINT"
+    },
+    {
+      "number": "007",
+      "id": "pz_aport",
+      "sourceRelease": "R03",
+      "sourceDriveId": "1j2jXmZbpL6BQ_CuxASDdP-zVogNunOLz",
+      "sourceSha256": "27dc183d213d7e85c0ffde2979cd89b29865568a387d78703224c76c5b2c960b",
+      "state": "INTEGRATION_TESTED",
+      "importStatus": "IMPORTED",
+      "integrationStatus": "INTEGRATED",
+      "logic": "PASS",
+      "chromium": {
+        "number": "007",
+        "id": "pz_aport",
+        "error": "PASS",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS"
+      },
+      "webkit": {
+        "number": "007",
+        "id": "pz_aport",
+        "error": "PASS",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS"
+      },
+      "assets": 6,
+      "audioAudibility": "NOT_EXECUTED",
+      "physicalIPhone": "NOT_EXECUTED",
+      "humanDifficultyCalibration": "NOT_EXECUTED",
+      "runtimeCommit": "a244f96b33ffbdafbf7f23a1bac33ac2ab7cee30",
+      "evidence": [
+        "https://drive.google.com/file/d/11dQo1bx5L3uwIM0LOX1Yd9f8xIPv58xY/view",
+        "https://drive.google.com/file/d/1XPWCWPaPMMjkVfTJU8UTeM87nAcxTGGd/view"
+      ],
+      "sourceReferenceVerification": "NO_REFERENCE_COMPUTED",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": "",
+      "historicalChromiumLegalWin": "PASS_RECORDED_AT_RECOVERED_CHECKPOINT"
+    },
+    {
+      "number": "008",
+      "id": "pz_aflow",
+      "sourceRelease": "R03",
+      "sourceDriveId": "1j2jXmZbpL6BQ_CuxASDdP-zVogNunOLz",
+      "sourceSha256": "27dc183d213d7e85c0ffde2979cd89b29865568a387d78703224c76c5b2c960b",
+      "state": "INTEGRATION_TESTED",
+      "importStatus": "IMPORTED",
+      "integrationStatus": "INTEGRATED",
+      "logic": "PASS",
+      "chromium": {
+        "number": "008",
+        "id": "pz_aflow",
+        "error": "PASS",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS"
+      },
+      "webkit": {
+        "number": "008",
+        "id": "pz_aflow",
+        "error": "PASS",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS"
+      },
+      "assets": 7,
+      "audioAudibility": "NOT_EXECUTED",
+      "physicalIPhone": "NOT_EXECUTED",
+      "humanDifficultyCalibration": "NOT_EXECUTED",
+      "runtimeCommit": "a244f96b33ffbdafbf7f23a1bac33ac2ab7cee30",
+      "evidence": [
+        "https://drive.google.com/file/d/1KNSIyyxgUGkw7UxfZtY5_v4KhYgq08kf/view",
+        "https://drive.google.com/file/d/11Hx1FGZYAQXarczsXhgh8qrryjqOvioG/view"
+      ],
+      "sourceReferenceVerification": "NO_REFERENCE_COMPUTED",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": "",
+      "historicalChromiumLegalWin": "PASS_RECORDED_AT_RECOVERED_CHECKPOINT"
+    },
+    {
+      "number": "009",
+      "id": "pz_agiant",
+      "sourceRelease": "R03",
+      "sourceDriveId": "1j2jXmZbpL6BQ_CuxASDdP-zVogNunOLz",
+      "sourceSha256": "27dc183d213d7e85c0ffde2979cd89b29865568a387d78703224c76c5b2c960b",
+      "state": "INTEGRATION_TESTED",
+      "importStatus": "IMPORTED",
+      "integrationStatus": "INTEGRATED",
+      "logic": "PASS",
+      "chromium": {
+        "number": "009",
+        "id": "pz_agiant",
+        "error": "PASS",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS"
+      },
+      "webkit": {
+        "number": "009",
+        "id": "pz_agiant",
+        "error": "PASS",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS"
+      },
+      "assets": 7,
+      "audioAudibility": "NOT_EXECUTED",
+      "physicalIPhone": "NOT_EXECUTED",
+      "humanDifficultyCalibration": "NOT_EXECUTED",
+      "runtimeCommit": "a244f96b33ffbdafbf7f23a1bac33ac2ab7cee30",
+      "evidence": [
+        "https://drive.google.com/file/d/1KNSIyyxgUGkw7UxfZtY5_v4KhYgq08kf/view",
+        "https://drive.google.com/file/d/11Hx1FGZYAQXarczsXhgh8qrryjqOvioG/view"
+      ],
+      "sourceReferenceVerification": "NO_REFERENCE_COMPUTED",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": "",
+      "historicalChromiumLegalWin": "PASS_RECORDED_AT_RECOVERED_CHECKPOINT"
+    },
+    {
+      "number": "010",
+      "id": "pz_aherd",
+      "sourceRelease": "R03",
+      "sourceDriveId": "1j2jXmZbpL6BQ_CuxASDdP-zVogNunOLz",
+      "sourceSha256": "27dc183d213d7e85c0ffde2979cd89b29865568a387d78703224c76c5b2c960b",
+      "state": "INTEGRATION_TESTED",
+      "importStatus": "IMPORTED",
+      "integrationStatus": "INTEGRATED",
+      "logic": "PASS",
+      "chromium": {
+        "number": "010",
+        "id": "pz_aherd",
+        "error": "PASS",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS"
+      },
+      "webkit": {
+        "number": "010",
+        "id": "pz_aherd",
+        "error": "PASS",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS"
+      },
+      "assets": 5,
+      "audioAudibility": "NOT_EXECUTED",
+      "physicalIPhone": "NOT_EXECUTED",
+      "humanDifficultyCalibration": "NOT_EXECUTED",
+      "runtimeCommit": "a244f96b33ffbdafbf7f23a1bac33ac2ab7cee30",
+      "evidence": [
+        "https://drive.google.com/file/d/1KNSIyyxgUGkw7UxfZtY5_v4KhYgq08kf/view",
+        "https://drive.google.com/file/d/11Hx1FGZYAQXarczsXhgh8qrryjqOvioG/view"
+      ],
+      "sourceReferenceVerification": "NO_REFERENCE_COMPUTED",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": "",
+      "historicalChromiumLegalWin": "PASS_RECORDED_AT_RECOVERED_CHECKPOINT"
+    },
+    {
+      "number": "011",
+      "id": "pz_alayer",
+      "sourceRelease": "OWNER_VISUAL_V13",
+      "sourceDriveId": "1jBilnr9jkW6LOk_rE3RNIKiVqLtYA9Zs",
+      "sourceSha256": "64a6da5814f79694dc480574f58bb7b24e4bf625652fe4356aa090dfabb122f4",
+      "state": "INTEGRATION_TESTED",
+      "importStatus": "IMPORTED",
+      "integrationStatus": "INTEGRATED",
+      "logic": "PASS",
+      "chromium": {
+        "number": "011",
+        "id": "pz_alayer",
+        "error": "PASS",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS"
+      },
+      "webkit": {
+        "number": "011",
+        "id": "pz_alayer",
+        "error": "PASS",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS"
+      },
+      "assets": 12,
+      "audioAudibility": "NOT_EXECUTED",
+      "physicalIPhone": "NOT_EXECUTED",
+      "humanDifficultyCalibration": "NOT_EXECUTED",
+      "runtimeCommit": "a244f96b33ffbdafbf7f23a1bac33ac2ab7cee30",
+      "evidence": [
+        "https://drive.google.com/file/d/1KNSIyyxgUGkw7UxfZtY5_v4KhYgq08kf/view",
+        "https://drive.google.com/file/d/11Hx1FGZYAQXarczsXhgh8qrryjqOvioG/view"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": "",
+      "historicalChromiumLegalWin": "PASS_RECORDED_AT_RECOVERED_CHECKPOINT"
+    },
+    {
+      "number": "012",
+      "id": "pz_alight",
+      "sourceRelease": "OWNER_VISUAL_V13",
+      "sourceDriveId": "1jBilnr9jkW6LOk_rE3RNIKiVqLtYA9Zs",
+      "sourceSha256": "64a6da5814f79694dc480574f58bb7b24e4bf625652fe4356aa090dfabb122f4",
+      "state": "INTEGRATION_TESTED",
+      "importStatus": "IMPORTED",
+      "integrationStatus": "INTEGRATED",
+      "logic": "PASS",
+      "chromium": {
+        "number": "012",
+        "id": "pz_alight",
+        "error": "PASS",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS"
+      },
+      "webkit": {
+        "number": "012",
+        "id": "pz_alight",
+        "error": "PASS",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS"
+      },
+      "assets": 5,
+      "audioAudibility": "NOT_EXECUTED",
+      "physicalIPhone": "NOT_EXECUTED",
+      "humanDifficultyCalibration": "NOT_EXECUTED",
+      "runtimeCommit": "a244f96b33ffbdafbf7f23a1bac33ac2ab7cee30",
+      "evidence": [
+        "https://drive.google.com/file/d/1KNSIyyxgUGkw7UxfZtY5_v4KhYgq08kf/view",
+        "https://drive.google.com/file/d/11Hx1FGZYAQXarczsXhgh8qrryjqOvioG/view"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": "",
+      "historicalChromiumLegalWin": "PASS_RECORDED_AT_RECOVERED_CHECKPOINT"
+    },
+    {
+      "number": "013",
+      "id": "pz_aarch",
+      "sourceRelease": "OWNER_VISUAL_V13",
+      "sourceDriveId": "1jBilnr9jkW6LOk_rE3RNIKiVqLtYA9Zs",
+      "sourceSha256": "64a6da5814f79694dc480574f58bb7b24e4bf625652fe4356aa090dfabb122f4",
+      "state": "INTEGRATION_TESTED",
+      "importStatus": "IMPORTED",
+      "integrationStatus": "INTEGRATED",
+      "logic": "PASS",
+      "chromium": {
+        "number": "013",
+        "id": "pz_aarch",
+        "error": "PASS",
+        "winInput": "PLAYWRIGHT_NATIVE_SELECT_CHANGE",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS"
+      },
+      "webkit": {
+        "number": "013",
+        "id": "pz_aarch",
+        "error": "PASS",
+        "winInput": "PLAYWRIGHT_NATIVE_SELECT_CHANGE",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS"
+      },
+      "assets": 5,
+      "audioAudibility": "NOT_EXECUTED",
+      "physicalIPhone": "NOT_EXECUTED",
+      "humanDifficultyCalibration": "NOT_EXECUTED",
+      "runtimeCommit": "a244f96b33ffbdafbf7f23a1bac33ac2ab7cee30",
+      "evidence": [
+        "https://drive.google.com/file/d/1KNSIyyxgUGkw7UxfZtY5_v4KhYgq08kf/view",
+        "https://drive.google.com/file/d/11Hx1FGZYAQXarczsXhgh8qrryjqOvioG/view"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": "تحسين المالك V15 محفوظ",
+      "historicalChromiumLegalWin": "PASS_RECORDED_AT_RECOVERED_CHECKPOINT"
+    },
+    {
+      "number": "014",
+      "id": "pz_acity",
+      "sourceRelease": "OWNER_VISUAL_V13",
+      "sourceDriveId": "1jBilnr9jkW6LOk_rE3RNIKiVqLtYA9Zs",
+      "sourceSha256": "64a6da5814f79694dc480574f58bb7b24e4bf625652fe4356aa090dfabb122f4",
+      "state": "INTEGRATION_TESTED",
+      "importStatus": "IMPORTED",
+      "integrationStatus": "INTEGRATED",
+      "logic": "PASS",
+      "chromium": {
+        "number": "014",
+        "id": "pz_acity",
+        "error": "PASS",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS"
+      },
+      "webkit": {
+        "number": "014",
+        "id": "pz_acity",
+        "error": "PASS",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS"
+      },
+      "assets": 11,
+      "audioAudibility": "NOT_EXECUTED",
+      "physicalIPhone": "NOT_EXECUTED",
+      "humanDifficultyCalibration": "NOT_EXECUTED",
+      "runtimeCommit": "a244f96b33ffbdafbf7f23a1bac33ac2ab7cee30",
+      "evidence": [
+        "https://drive.google.com/file/d/1KNSIyyxgUGkw7UxfZtY5_v4KhYgq08kf/view",
+        "https://drive.google.com/file/d/11Hx1FGZYAQXarczsXhgh8qrryjqOvioG/view"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": "",
+      "historicalChromiumLegalWin": "PASS_RECORDED_AT_RECOVERED_CHECKPOINT"
+    },
+    {
+      "number": "015",
+      "id": "pz_acur",
+      "sourceRelease": "OWNER_VISUAL_V13",
+      "sourceDriveId": "1jBilnr9jkW6LOk_rE3RNIKiVqLtYA9Zs",
+      "sourceSha256": "64a6da5814f79694dc480574f58bb7b24e4bf625652fe4356aa090dfabb122f4",
+      "state": "INTEGRATION_TESTED",
+      "importStatus": "IMPORTED",
+      "integrationStatus": "INTEGRATED",
+      "logic": "PASS",
+      "chromium": {
+        "number": "015",
+        "id": "pz_acur",
+        "error": "PASS",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS"
+      },
+      "webkit": {
+        "number": "015",
+        "id": "pz_acur",
+        "error": "PASS",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS"
+      },
+      "assets": 10,
+      "audioAudibility": "NOT_EXECUTED",
+      "physicalIPhone": "NOT_EXECUTED",
+      "humanDifficultyCalibration": "NOT_EXECUTED",
+      "runtimeCommit": "a244f96b33ffbdafbf7f23a1bac33ac2ab7cee30",
+      "evidence": [
+        "https://drive.google.com/file/d/1KNSIyyxgUGkw7UxfZtY5_v4KhYgq08kf/view",
+        "https://drive.google.com/file/d/11Hx1FGZYAQXarczsXhgh8qrryjqOvioG/view"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": "",
+      "historicalChromiumLegalWin": "PASS_RECORDED_AT_RECOVERED_CHECKPOINT"
+    },
+    {
+      "number": "016",
+      "id": "pz_aecho",
+      "sourceRelease": "R04",
+      "sourceDriveId": "1JpT6OJGIdgLDuSamwWujfFNRPPVcT9GN",
+      "sourceSha256": "7b4de9e3935be1858bef3787e451fefc14bdafb1fa7834422e3859fa4e085885",
+      "state": "INTEGRATION_TESTED",
+      "importStatus": "IMPORTED",
+      "integrationStatus": "INTEGRATED",
+      "logic": "PASS",
+      "chromium": {
+        "number": "016",
+        "id": "pz_aecho",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": []
+      },
+      "webkit": {
+        "number": "016",
+        "id": "pz_aecho",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": []
+      },
+      "assets": 6,
+      "audioAudibility": "NOT_EXECUTED",
+      "physicalIPhone": "NOT_EXECUTED",
+      "humanDifficultyCalibration": "NOT_EXECUTED",
+      "runtimeCommit": "82cdfa76bd8c14a8e94b537b0e8b6915aad299ef",
+      "evidence": [
+        "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      ],
+      "sourceReferenceVerification": "NO_REFERENCE_COMPUTED",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": ""
+    },
+    {
+      "number": "017",
+      "id": "pz_arelic",
+      "sourceRelease": "R04",
+      "sourceDriveId": "1JpT6OJGIdgLDuSamwWujfFNRPPVcT9GN",
+      "sourceSha256": "7b4de9e3935be1858bef3787e451fefc14bdafb1fa7834422e3859fa4e085885",
+      "state": "INTEGRATION_TESTED",
+      "importStatus": "IMPORTED",
+      "integrationStatus": "INTEGRATED",
+      "logic": "PASS",
+      "chromium": {
+        "number": "017",
+        "id": "pz_arelic",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": []
+      },
+      "webkit": {
+        "number": "017",
+        "id": "pz_arelic",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": []
+      },
+      "assets": 4,
+      "audioAudibility": "NOT_EXECUTED",
+      "physicalIPhone": "NOT_EXECUTED",
+      "humanDifficultyCalibration": "NOT_EXECUTED",
+      "runtimeCommit": "82cdfa76bd8c14a8e94b537b0e8b6915aad299ef",
+      "evidence": [
+        "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      ],
+      "sourceReferenceVerification": "NO_REFERENCE_COMPUTED",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": ""
+    },
+    {
+      "number": "018",
+      "id": "pz_aring",
+      "sourceRelease": "R04",
+      "sourceDriveId": "1JpT6OJGIdgLDuSamwWujfFNRPPVcT9GN",
+      "sourceSha256": "7b4de9e3935be1858bef3787e451fefc14bdafb1fa7834422e3859fa4e085885",
+      "state": "INTEGRATION_TESTED",
+      "importStatus": "IMPORTED",
+      "integrationStatus": "INTEGRATED",
+      "logic": "PASS",
+      "chromium": {
+        "number": "018",
+        "id": "pz_aring",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": []
+      },
+      "webkit": {
+        "number": "018",
+        "id": "pz_aring",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": []
+      },
+      "assets": 7,
+      "audioAudibility": "NOT_EXECUTED",
+      "physicalIPhone": "NOT_EXECUTED",
+      "humanDifficultyCalibration": "NOT_EXECUTED",
+      "runtimeCommit": "82cdfa76bd8c14a8e94b537b0e8b6915aad299ef",
+      "evidence": [
+        "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      ],
+      "sourceReferenceVerification": "NO_REFERENCE_COMPUTED",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": ""
+    },
+    {
+      "number": "019",
+      "id": "pz_aroot",
+      "sourceRelease": "R04",
+      "sourceDriveId": "1JpT6OJGIdgLDuSamwWujfFNRPPVcT9GN",
+      "sourceSha256": "7b4de9e3935be1858bef3787e451fefc14bdafb1fa7834422e3859fa4e085885",
+      "state": "INTEGRATION_TESTED",
+      "importStatus": "IMPORTED",
+      "integrationStatus": "INTEGRATED",
+      "logic": "PASS",
+      "chromium": {
+        "number": "019",
+        "id": "pz_aroot",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": []
+      },
+      "webkit": {
+        "number": "019",
+        "id": "pz_aroot",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": []
+      },
+      "assets": 7,
+      "audioAudibility": "NOT_EXECUTED",
+      "physicalIPhone": "NOT_EXECUTED",
+      "humanDifficultyCalibration": "NOT_EXECUTED",
+      "runtimeCommit": "82cdfa76bd8c14a8e94b537b0e8b6915aad299ef",
+      "evidence": [
+        "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      ],
+      "sourceReferenceVerification": "NO_REFERENCE_COMPUTED",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": ""
+    },
+    {
+      "number": "020",
+      "id": "pz_ashade",
+      "sourceRelease": "R02",
+      "sourceDriveId": "1DzIuntyxH3NIPcMo2pBjQ7SMPcyuvF38",
+      "sourceSha256": "832cf3f5d9e30afd99127329bdeee2c8f2ea0171b6f3ee3edbf418d09f3f69e7",
+      "state": "INTEGRATION_TESTED",
+      "importStatus": "IMPORTED",
+      "integrationStatus": "INTEGRATED",
+      "logic": "PASS",
+      "chromium": {
+        "number": "020",
+        "id": "pz_ashade",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": []
+      },
+      "webkit": {
+        "number": "020",
+        "id": "pz_ashade",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": []
+      },
+      "assets": 6,
+      "audioAudibility": "NOT_EXECUTED",
+      "physicalIPhone": "NOT_EXECUTED",
+      "humanDifficultyCalibration": "NOT_EXECUTED",
+      "runtimeCommit": "320906249a0595aed7501a325bbe8dfca59ea60b",
+      "evidence": [
+        "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      ],
+      "sourceReferenceVerification": "NO_REFERENCE_COMPUTED",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": ""
+    },
+    {
+      "number": "021",
+      "id": "pz_ashell",
+      "sourceRelease": "OWNER_VISUAL_V14",
+      "sourceDriveId": "15UXW1F_YpWtRzIut9EMvIoLz8V5oMYQl",
+      "sourceSha256": "fe9a9d08a2df3ee5253ca93a21906f430aaade21848f014830e9b3cc54661f0d",
+      "state": "INTEGRATION_TESTED",
+      "importStatus": "IMPORTED",
+      "integrationStatus": "INTEGRATED",
+      "logic": "PASS",
+      "chromium": {
+        "number": "021",
+        "id": "pz_ashell",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": []
+      },
+      "webkit": {
+        "number": "021",
+        "id": "pz_ashell",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": []
+      },
+      "assets": 4,
+      "audioAudibility": "NOT_EXECUTED",
+      "physicalIPhone": "NOT_EXECUTED",
+      "humanDifficultyCalibration": "NOT_EXECUTED",
+      "runtimeCommit": "0c9f9ea1de5bfe4a84ce69b7809ab9dfdcbe280a",
+      "evidence": [
+        "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": ""
+    },
+    {
+      "number": "022",
+      "id": "pz_asilent",
+      "sourceRelease": "OWNER_VISUAL_V14",
+      "sourceDriveId": "15UXW1F_YpWtRzIut9EMvIoLz8V5oMYQl",
+      "sourceSha256": "fe9a9d08a2df3ee5253ca93a21906f430aaade21848f014830e9b3cc54661f0d",
+      "state": "INTEGRATION_TESTED",
+      "importStatus": "IMPORTED",
+      "integrationStatus": "INTEGRATED",
+      "logic": "PASS",
+      "chromium": {
+        "number": "022",
+        "id": "pz_asilent",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": []
+      },
+      "webkit": {
+        "number": "022",
+        "id": "pz_asilent",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": []
+      },
+      "assets": 5,
+      "audioAudibility": "NOT_EXECUTED",
+      "physicalIPhone": "NOT_EXECUTED",
+      "humanDifficultyCalibration": "NOT_EXECUTED",
+      "runtimeCommit": "0c9f9ea1de5bfe4a84ce69b7809ab9dfdcbe280a",
+      "evidence": [
+        "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": "تحسين المالك V15 محفوظ"
+    },
+    {
+      "number": "023",
+      "id": "pz_asong",
+      "sourceRelease": "OWNER_VISUAL_V14",
+      "sourceDriveId": "15UXW1F_YpWtRzIut9EMvIoLz8V5oMYQl",
+      "sourceSha256": "fe9a9d08a2df3ee5253ca93a21906f430aaade21848f014830e9b3cc54661f0d",
+      "state": "INTEGRATION_TESTED",
+      "importStatus": "IMPORTED",
+      "integrationStatus": "INTEGRATED",
+      "logic": "PASS",
+      "chromium": {
+        "number": "023",
+        "id": "pz_asong",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": []
+      },
+      "webkit": {
+        "number": "023",
+        "id": "pz_asong",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": []
+      },
+      "assets": 4,
+      "audioAudibility": "NOT_EXECUTED",
+      "physicalIPhone": "NOT_EXECUTED",
+      "humanDifficultyCalibration": "NOT_EXECUTED",
+      "runtimeCommit": "0c9f9ea1de5bfe4a84ce69b7809ab9dfdcbe280a",
+      "evidence": [
+        "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": ""
+    },
+    {
+      "number": "024",
+      "id": "pz_aswarm",
+      "sourceRelease": "OWNER_VISUAL_V14",
+      "sourceDriveId": "15UXW1F_YpWtRzIut9EMvIoLz8V5oMYQl",
+      "sourceSha256": "fe9a9d08a2df3ee5253ca93a21906f430aaade21848f014830e9b3cc54661f0d",
+      "state": "INTEGRATION_TESTED",
+      "importStatus": "IMPORTED",
+      "integrationStatus": "INTEGRATED",
+      "logic": "PASS",
+      "chromium": {
+        "number": "024",
+        "id": "pz_aswarm",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": []
+      },
+      "webkit": {
+        "number": "024",
+        "id": "pz_aswarm",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": []
+      },
+      "assets": 5,
+      "audioAudibility": "NOT_EXECUTED",
+      "physicalIPhone": "NOT_EXECUTED",
+      "humanDifficultyCalibration": "NOT_EXECUTED",
+      "runtimeCommit": "0c9f9ea1de5bfe4a84ce69b7809ab9dfdcbe280a",
+      "evidence": [
+        "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": ""
+    },
+    {
+      "number": "025",
+      "id": "pz_avsong",
+      "sourceRelease": "OWNER_VISUAL_V14",
+      "sourceDriveId": "15UXW1F_YpWtRzIut9EMvIoLz8V5oMYQl",
+      "sourceSha256": "fe9a9d08a2df3ee5253ca93a21906f430aaade21848f014830e9b3cc54661f0d",
+      "state": "INTEGRATION_TESTED",
+      "importStatus": "IMPORTED",
+      "integrationStatus": "INTEGRATED",
+      "logic": "PASS",
+      "chromium": {
+        "number": "025",
+        "id": "pz_avsong",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": []
+      },
+      "webkit": {
+        "number": "025",
+        "id": "pz_avsong",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": []
+      },
+      "assets": 4,
+      "audioAudibility": "NOT_EXECUTED",
+      "physicalIPhone": "NOT_EXECUTED",
+      "humanDifficultyCalibration": "NOT_EXECUTED",
+      "runtimeCommit": "0c9f9ea1de5bfe4a84ce69b7809ab9dfdcbe280a",
+      "evidence": [
+        "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": ""
+    },
+    {
+      "number": "026",
+      "id": "pz_binary",
+      "sourceRelease": "R05",
+      "sourceDriveId": "1BIhdo5UZYtftb3uSMUNEAKYy54uB8KLh",
+      "sourceSha256": "b84e9fe0f75fc4d61feb6e676627a0f29b3367a2e71694512451536cc8358670",
+      "state": "INTEGRATION_TESTED",
+      "importStatus": "IMPORTED",
+      "integrationStatus": "INTEGRATED",
+      "logic": "PASS",
+      "chromium": {
+        "number": "026",
+        "id": "pz_binary",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": []
+      },
+      "webkit": {
+        "number": "026",
+        "id": "pz_binary",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": []
+      },
+      "assets": 5,
+      "audioAudibility": "NOT_EXECUTED",
+      "physicalIPhone": "NOT_EXECUTED",
+      "humanDifficultyCalibration": "NOT_EXECUTED",
+      "runtimeCommit": "c53f4f05683caae221eaf697c99145a5bfb7e5d3",
+      "evidence": [
+        "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      ],
+      "sourceReferenceVerification": "NO_REFERENCE_COMPUTED",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": ""
+    },
+    {
+      "number": "027",
+      "id": "pz_door",
+      "sourceRelease": "R05",
+      "sourceDriveId": "1BIhdo5UZYtftb3uSMUNEAKYy54uB8KLh",
+      "sourceSha256": "b84e9fe0f75fc4d61feb6e676627a0f29b3367a2e71694512451536cc8358670",
+      "state": "INTEGRATION_TESTED",
+      "importStatus": "IMPORTED",
+      "integrationStatus": "INTEGRATED",
+      "logic": "PASS",
+      "chromium": {
+        "number": "027",
+        "id": "pz_door",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": []
+      },
+      "webkit": {
+        "number": "027",
+        "id": "pz_door",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": []
+      },
+      "assets": 12,
+      "audioAudibility": "NOT_EXECUTED",
+      "physicalIPhone": "NOT_EXECUTED",
+      "humanDifficultyCalibration": "NOT_EXECUTED",
+      "runtimeCommit": "c53f4f05683caae221eaf697c99145a5bfb7e5d3",
+      "evidence": [
+        "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      ],
+      "sourceReferenceVerification": "NO_REFERENCE_COMPUTED",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": ""
+    },
+    {
+      "number": "028",
+      "id": "pz_flow",
+      "sourceRelease": "R05",
+      "sourceDriveId": "1BIhdo5UZYtftb3uSMUNEAKYy54uB8KLh",
+      "sourceSha256": "b84e9fe0f75fc4d61feb6e676627a0f29b3367a2e71694512451536cc8358670",
+      "state": "INTEGRATION_TESTED",
+      "importStatus": "IMPORTED",
+      "integrationStatus": "INTEGRATED",
+      "logic": "PASS",
+      "chromium": {
+        "number": "028",
+        "id": "pz_flow",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": []
+      },
+      "webkit": {
+        "number": "028",
+        "id": "pz_flow",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": []
+      },
+      "assets": 4,
+      "audioAudibility": "NOT_EXECUTED",
+      "physicalIPhone": "NOT_EXECUTED",
+      "humanDifficultyCalibration": "NOT_EXECUTED",
+      "runtimeCommit": "c53f4f05683caae221eaf697c99145a5bfb7e5d3",
+      "evidence": [
+        "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      ],
+      "sourceReferenceVerification": "NO_REFERENCE_COMPUTED",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": ""
+    },
+    {
+      "number": "029",
+      "id": "pz_grid",
+      "sourceRelease": "R05",
+      "sourceDriveId": "1BIhdo5UZYtftb3uSMUNEAKYy54uB8KLh",
+      "sourceSha256": "b84e9fe0f75fc4d61feb6e676627a0f29b3367a2e71694512451536cc8358670",
+      "state": "INTEGRATION_TESTED",
+      "importStatus": "IMPORTED",
+      "integrationStatus": "INTEGRATED",
+      "logic": "PASS",
+      "chromium": {
+        "number": "029",
+        "id": "pz_grid",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": []
+      },
+      "webkit": {
+        "number": "029",
+        "id": "pz_grid",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": []
+      },
+      "assets": 16,
+      "audioAudibility": "NOT_EXECUTED",
+      "physicalIPhone": "NOT_EXECUTED",
+      "humanDifficultyCalibration": "NOT_EXECUTED",
+      "runtimeCommit": "c53f4f05683caae221eaf697c99145a5bfb7e5d3",
+      "evidence": [
+        "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      ],
+      "sourceReferenceVerification": "NO_REFERENCE_COMPUTED",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": ""
+    },
+    {
+      "number": "030",
+      "id": "pz_ice",
+      "sourceRelease": "R05",
+      "sourceDriveId": "1BIhdo5UZYtftb3uSMUNEAKYy54uB8KLh",
+      "sourceSha256": "b84e9fe0f75fc4d61feb6e676627a0f29b3367a2e71694512451536cc8358670",
+      "state": "INTEGRATION_TESTED",
+      "importStatus": "IMPORTED",
+      "integrationStatus": "INTEGRATED",
+      "logic": "PASS",
+      "chromium": {
+        "number": "030",
+        "id": "pz_ice",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": [],
+        "pointerCancel": "CDP_TOUCH_CANCEL_PASS",
+        "winInput": "TOUCH_SWIPE"
+      },
+      "webkit": {
+        "number": "030",
+        "id": "pz_ice",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": [],
+        "pointerCancel": "DOM_POINTER_CANCEL_PASS",
+        "winInput": "KEYBOARD"
+      },
+      "assets": 10,
+      "audioAudibility": "NOT_EXECUTED",
+      "physicalIPhone": "NOT_EXECUTED",
+      "humanDifficultyCalibration": "NOT_EXECUTED",
+      "runtimeCommit": "c53f4f05683caae221eaf697c99145a5bfb7e5d3",
+      "evidence": [
+        "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      ],
+      "sourceReferenceVerification": "NO_REFERENCE_COMPUTED",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": ""
+    },
+    {
+      "number": "031",
+      "id": "pz_lights",
+      "sourceRelease": "R06_UNCHANGED",
+      "sourceDriveId": "1XLTRAs3YFzECnbjnoc6nuzhXnG10kJZC",
+      "sourceSha256": "6787849f229da851db7c50a054ca66ff3a1ef776d90e8ddcc50282d62f01f8ba",
+      "state": "INTEGRATION_TESTED",
+      "importStatus": "IMPORTED",
+      "integrationStatus": "INTEGRATED",
+      "logic": "PASS",
+      "chromium": {
+        "number": "031",
+        "id": "pz_lights",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": []
+      },
+      "webkit": {
+        "number": "031",
+        "id": "pz_lights",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": []
+      },
+      "assets": 7,
+      "audioAudibility": "NOT_EXECUTED",
+      "physicalIPhone": "NOT_EXECUTED",
+      "humanDifficultyCalibration": "NOT_EXECUTED",
+      "runtimeCommit": "3048315fd97e45e8c4fa11e1e385572f55450318",
+      "evidence": [
+        "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": ""
+    },
+    {
+      "number": "032",
+      "id": "pz_lock",
+      "sourceRelease": "OWNER_VISUAL_V15",
+      "sourceDriveId": "17OLusat0X1lV1mc4L-JRuaVeTTw1TV6W",
+      "sourceSha256": "d5a3a1ba1880b028c2c33c9076c14782a6e41a96b2ba00f92c8440608313f49a",
+      "state": "INTEGRATION_TESTED",
+      "importStatus": "IMPORTED",
+      "integrationStatus": "INTEGRATED",
+      "logic": "PASS",
+      "chromium": {
+        "number": "032",
+        "id": "pz_lock",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": []
+      },
+      "webkit": {
+        "number": "032",
+        "id": "pz_lock",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": []
+      },
+      "assets": 19,
+      "audioAudibility": "NOT_EXECUTED",
+      "physicalIPhone": "NOT_EXECUTED",
+      "humanDifficultyCalibration": "NOT_EXECUTED",
+      "runtimeCommit": "4000e9bb104aac4565fc83891016a6af1be434a0",
+      "evidence": [
+        "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": ""
+    },
+    {
+      "number": "033",
+      "id": "pz_parm",
+      "sourceRelease": "OWNER_VISUAL_V15",
+      "sourceDriveId": "17OLusat0X1lV1mc4L-JRuaVeTTw1TV6W",
+      "sourceSha256": "d5a3a1ba1880b028c2c33c9076c14782a6e41a96b2ba00f92c8440608313f49a",
+      "state": "INTEGRATION_TESTED",
+      "importStatus": "IMPORTED",
+      "integrationStatus": "INTEGRATED",
+      "logic": "PASS",
+      "chromium": {
+        "number": "033",
+        "id": "pz_parm",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": []
+      },
+      "webkit": {
+        "number": "033",
+        "id": "pz_parm",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": []
+      },
+      "assets": 18,
+      "audioAudibility": "NOT_EXECUTED",
+      "physicalIPhone": "NOT_EXECUTED",
+      "humanDifficultyCalibration": "NOT_EXECUTED",
+      "runtimeCommit": "4000e9bb104aac4565fc83891016a6af1be434a0",
+      "evidence": [
+        "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": ""
+    },
+    {
+      "number": "034",
+      "id": "pz_pboss1",
+      "sourceRelease": "OWNER_VISUAL_V15",
+      "sourceDriveId": "17OLusat0X1lV1mc4L-JRuaVeTTw1TV6W",
+      "sourceSha256": "d5a3a1ba1880b028c2c33c9076c14782a6e41a96b2ba00f92c8440608313f49a",
+      "state": "INTEGRATION_TESTED",
+      "importStatus": "IMPORTED",
+      "integrationStatus": "INTEGRATED",
+      "logic": "PASS",
+      "chromium": {
+        "number": "034",
+        "id": "pz_pboss1",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": []
+      },
+      "webkit": {
+        "number": "034",
+        "id": "pz_pboss1",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": []
+      },
+      "assets": 19,
+      "audioAudibility": "NOT_EXECUTED",
+      "physicalIPhone": "NOT_EXECUTED",
+      "humanDifficultyCalibration": "NOT_EXECUTED",
+      "runtimeCommit": "4000e9bb104aac4565fc83891016a6af1be434a0",
+      "evidence": [
+        "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": "تحسين المالك V15 محفوظ"
+    },
+    {
+      "number": "035",
+      "id": "pz_pclock",
+      "sourceRelease": "OWNER_VISUAL_V15",
+      "sourceDriveId": "1vfqUUEXYoLt1rC7ZR7yr418wayiaEWp2",
+      "sourceSha256": "a47ac987f4799e877eaa80681b0051e3188d626fc33d408afe8c4a1f55512acb",
+      "state": "INTEGRATION_TESTED",
+      "importStatus": "IMPORTED",
+      "integrationStatus": "INTEGRATED",
+      "logic": "PASS",
+      "chromium": {
+        "number": "035",
+        "id": "pz_pclock",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": []
+      },
+      "webkit": {
+        "number": "035",
+        "id": "pz_pclock",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": []
+      },
+      "assets": 15,
+      "audioAudibility": "NOT_EXECUTED",
+      "physicalIPhone": "NOT_EXECUTED",
+      "humanDifficultyCalibration": "NOT_EXECUTED",
+      "runtimeCommit": "4a5de987ce9110293d3762c4a973a7c468aab855",
+      "evidence": [
+        "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": "تحسين المالك V15 وتغيير التروس المعتمد محفوظان"
+    },
+    {
+      "number": "036",
+      "id": "pz_pcrypt",
+      "sourceRelease": "OWNER_VISUAL_V15",
+      "sourceDriveId": "1vfqUUEXYoLt1rC7ZR7yr418wayiaEWp2",
+      "sourceSha256": "a47ac987f4799e877eaa80681b0051e3188d626fc33d408afe8c4a1f55512acb",
+      "state": "INTEGRATION_TESTED",
+      "importStatus": "IMPORTED",
+      "integrationStatus": "INTEGRATED",
+      "logic": "PASS",
+      "chromium": {
+        "number": "036",
+        "id": "pz_pcrypt",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": []
+      },
+      "webkit": {
+        "number": "036",
+        "id": "pz_pcrypt",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": []
+      },
+      "assets": 11,
+      "audioAudibility": "NOT_EXECUTED",
+      "physicalIPhone": "NOT_EXECUTED",
+      "humanDifficultyCalibration": "NOT_EXECUTED",
+      "runtimeCommit": "4a5de987ce9110293d3762c4a973a7c468aab855",
+      "evidence": [
+        "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": ""
+    },
+    {
+      "number": "037",
+      "id": "pz_pdragon",
+      "sourceRelease": "OWNER_VISUAL_V15",
+      "sourceDriveId": "1vfqUUEXYoLt1rC7ZR7yr418wayiaEWp2",
+      "sourceSha256": "a47ac987f4799e877eaa80681b0051e3188d626fc33d408afe8c4a1f55512acb",
+      "state": "INTEGRATION_TESTED",
+      "importStatus": "IMPORTED",
+      "integrationStatus": "INTEGRATED",
+      "logic": "PASS",
+      "chromium": {
+        "number": "037",
+        "id": "pz_pdragon",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": []
+      },
+      "webkit": {
+        "number": "037",
+        "id": "pz_pdragon",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": []
+      },
+      "assets": 19,
+      "audioAudibility": "NOT_EXECUTED",
+      "physicalIPhone": "NOT_EXECUTED",
+      "humanDifficultyCalibration": "NOT_EXECUTED",
+      "runtimeCommit": "4a5de987ce9110293d3762c4a973a7c468aab855",
+      "evidence": [
+        "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": ""
+    },
+    {
+      "number": "038",
+      "id": "pz_peng",
+      "sourceRelease": "OWNER_VISUAL_V15",
+      "sourceDriveId": "1vfqUUEXYoLt1rC7ZR7yr418wayiaEWp2",
+      "sourceSha256": "a47ac987f4799e877eaa80681b0051e3188d626fc33d408afe8c4a1f55512acb",
+      "state": "INTEGRATION_TESTED",
+      "importStatus": "IMPORTED",
+      "integrationStatus": "INTEGRATED",
+      "logic": "PASS",
+      "chromium": {
+        "number": "038",
+        "id": "pz_peng",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": []
+      },
+      "webkit": {
+        "number": "038",
+        "id": "pz_peng",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": []
+      },
+      "assets": 9,
+      "audioAudibility": "NOT_EXECUTED",
+      "physicalIPhone": "NOT_EXECUTED",
+      "humanDifficultyCalibration": "NOT_EXECUTED",
+      "runtimeCommit": "4a5de987ce9110293d3762c4a973a7c468aab855",
+      "evidence": [
+        "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": "دراسة القواعد البديلة خارج الإنتاج"
+    },
+    {
+      "number": "039",
+      "id": "pz_pgarden",
+      "sourceRelease": "OWNER_VISUAL_V15",
+      "sourceDriveId": "1vfqUUEXYoLt1rC7ZR7yr418wayiaEWp2",
+      "sourceSha256": "a47ac987f4799e877eaa80681b0051e3188d626fc33d408afe8c4a1f55512acb",
+      "state": "INTEGRATION_TESTED",
+      "importStatus": "IMPORTED",
+      "integrationStatus": "INTEGRATED",
+      "logic": "PASS",
+      "chromium": {
+        "number": "039",
+        "id": "pz_pgarden",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": []
+      },
+      "webkit": {
+        "number": "039",
+        "id": "pz_pgarden",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": []
+      },
+      "assets": 17,
+      "audioAudibility": "NOT_EXECUTED",
+      "physicalIPhone": "NOT_EXECUTED",
+      "humanDifficultyCalibration": "NOT_EXECUTED",
+      "runtimeCommit": "4a5de987ce9110293d3762c4a973a7c468aab855",
+      "evidence": [
+        "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": "تحسين المالك V15 محفوظ"
+    },
+    {
+      "number": "040",
+      "id": "pz_phall",
+      "sourceRelease": "OWNER_VISUAL_V15",
+      "sourceDriveId": "1vfqUUEXYoLt1rC7ZR7yr418wayiaEWp2",
+      "sourceSha256": "a47ac987f4799e877eaa80681b0051e3188d626fc33d408afe8c4a1f55512acb",
+      "state": "INTEGRATION_TESTED",
+      "importStatus": "IMPORTED",
+      "integrationStatus": "INTEGRATED",
+      "logic": "PASS",
+      "chromium": {
+        "number": "040",
+        "id": "pz_phall",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": []
+      },
+      "webkit": {
+        "number": "040",
+        "id": "pz_phall",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": []
+      },
+      "assets": 6,
+      "audioAudibility": "NOT_EXECUTED",
+      "physicalIPhone": "NOT_EXECUTED",
+      "humanDifficultyCalibration": "NOT_EXECUTED",
+      "runtimeCommit": "4a5de987ce9110293d3762c4a973a7c468aab855",
+      "evidence": [
+        "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": "تحسين المالك V15 محفوظ"
+    },
+    {
+      "number": "041",
+      "id": "pz_pheart",
+      "sourceRelease": "ASTRA_II_B04",
+      "sourceDriveId": "14fiNhgNT2voy7wk8BLbevZbS92YxhcPS",
+      "sourceSha256": "f0e13e814b9ffdd4495d4462e8c7713b050de33a0fe5fe375bcb7f0a7449b8d5",
+      "state": "INTEGRATION_TESTED",
+      "importStatus": "IMPORTED",
+      "integrationStatus": "INTEGRATED",
+      "logic": "PASS",
+      "chromium": {
+        "number": "041",
+        "id": "pz_pheart",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": []
+      },
+      "webkit": {
+        "number": "041",
+        "id": "pz_pheart",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": []
+      },
+      "assets": 17,
+      "audioAudibility": "NOT_EXECUTED",
+      "physicalIPhone": "NOT_EXECUTED",
+      "humanDifficultyCalibration": "NOT_EXECUTED",
+      "runtimeCommit": "5dc3bd7ed8dc0dad871d1ada69051c82735d9388",
+      "evidence": [
+        "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": ""
+    },
+    {
+      "number": "042",
+      "id": "pz_pipe",
+      "sourceRelease": "ASTRA_II_B04",
+      "sourceDriveId": "14fiNhgNT2voy7wk8BLbevZbS92YxhcPS",
+      "sourceSha256": "f0e13e814b9ffdd4495d4462e8c7713b050de33a0fe5fe375bcb7f0a7449b8d5",
+      "state": "INTEGRATION_TESTED",
+      "importStatus": "IMPORTED",
+      "integrationStatus": "INTEGRATED",
+      "logic": "PASS",
+      "chromium": {
+        "number": "042",
+        "id": "pz_pipe",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": []
+      },
+      "webkit": {
+        "number": "042",
+        "id": "pz_pipe",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": []
+      },
+      "assets": 17,
+      "audioAudibility": "NOT_EXECUTED",
+      "physicalIPhone": "NOT_EXECUTED",
+      "humanDifficultyCalibration": "NOT_EXECUTED",
+      "runtimeCommit": "5dc3bd7ed8dc0dad871d1ada69051c82735d9388",
+      "evidence": [
+        "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": ""
+    },
+    {
+      "number": "043",
+      "id": "pz_pjail",
+      "sourceRelease": "ASTRA_II_B04",
+      "sourceDriveId": "14fiNhgNT2voy7wk8BLbevZbS92YxhcPS",
+      "sourceSha256": "f0e13e814b9ffdd4495d4462e8c7713b050de33a0fe5fe375bcb7f0a7449b8d5",
+      "state": "INTEGRATION_TESTED",
+      "importStatus": "IMPORTED",
+      "integrationStatus": "INTEGRATED",
+      "logic": "PASS",
+      "chromium": {
+        "number": "043",
+        "id": "pz_pjail",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": []
+      },
+      "webkit": {
+        "number": "043",
+        "id": "pz_pjail",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": []
+      },
+      "assets": 19,
+      "audioAudibility": "NOT_EXECUTED",
+      "physicalIPhone": "NOT_EXECUTED",
+      "humanDifficultyCalibration": "NOT_EXECUTED",
+      "runtimeCommit": "5dc3bd7ed8dc0dad871d1ada69051c82735d9388",
+      "evidence": [
+        "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": ""
+    },
+    {
+      "number": "044",
+      "id": "pz_plast",
+      "sourceRelease": "ASTRA_II_B04",
+      "sourceDriveId": "14fiNhgNT2voy7wk8BLbevZbS92YxhcPS",
+      "sourceSha256": "f0e13e814b9ffdd4495d4462e8c7713b050de33a0fe5fe375bcb7f0a7449b8d5",
+      "state": "INTEGRATION_TESTED",
+      "importStatus": "IMPORTED",
+      "integrationStatus": "INTEGRATED",
+      "logic": "PASS",
+      "chromium": {
+        "number": "044",
+        "id": "pz_plast",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": []
+      },
+      "webkit": {
+        "number": "044",
+        "id": "pz_plast",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": []
+      },
+      "assets": 9,
+      "audioAudibility": "NOT_EXECUTED",
+      "physicalIPhone": "NOT_EXECUTED",
+      "humanDifficultyCalibration": "NOT_EXECUTED",
+      "runtimeCommit": "5dc3bd7ed8dc0dad871d1ada69051c82735d9388",
+      "evidence": [
+        "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": ""
+    },
+    {
+      "number": "045",
+      "id": "pz_pliar",
+      "sourceRelease": "ASTRA_II_B04",
+      "sourceDriveId": "14fiNhgNT2voy7wk8BLbevZbS92YxhcPS",
+      "sourceSha256": "f0e13e814b9ffdd4495d4462e8c7713b050de33a0fe5fe375bcb7f0a7449b8d5",
+      "state": "INTEGRATION_TESTED",
+      "importStatus": "IMPORTED",
+      "integrationStatus": "INTEGRATED",
+      "logic": "PASS",
+      "chromium": {
+        "number": "045",
+        "id": "pz_pliar",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": []
+      },
+      "webkit": {
+        "number": "045",
+        "id": "pz_pliar",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": []
+      },
+      "assets": 11,
+      "audioAudibility": "NOT_EXECUTED",
+      "physicalIPhone": "NOT_EXECUTED",
+      "humanDifficultyCalibration": "NOT_EXECUTED",
+      "runtimeCommit": "5dc3bd7ed8dc0dad871d1ada69051c82735d9388",
+      "evidence": [
+        "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": ""
+    },
+    {
+      "number": "046",
+      "id": "pz_plib",
+      "sourceRelease": "OWNER_VISUAL_V15",
+      "sourceDriveId": "1a-eLs47_D8_n1LgDyDCL3uJEz6lHbF5h",
+      "sourceSha256": "92e6e90d06a0ec70b904a681f9b1a2f33f7feee59c413dcfa3bf5e806e5e95a1",
+      "state": "INTEGRATION_TESTED",
+      "importStatus": "IMPORTED",
+      "integrationStatus": "INTEGRATED",
+      "logic": "PASS",
+      "chromium": {
+        "number": "046",
+        "id": "pz_plib",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": []
+      },
+      "webkit": {
+        "number": "046",
+        "id": "pz_plib",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": []
+      },
+      "assets": 10,
+      "audioAudibility": "NOT_EXECUTED",
+      "physicalIPhone": "NOT_EXECUTED",
+      "humanDifficultyCalibration": "NOT_EXECUTED",
+      "runtimeCommit": "bf39b6064a53ed9a1d2e3b2fe9920cde66aec40b",
+      "evidence": [
+        "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": ""
+    },
+    {
+      "number": "047",
+      "id": "pz_plock",
+      "sourceRelease": "OWNER_VISUAL_V15",
+      "sourceDriveId": "1a-eLs47_D8_n1LgDyDCL3uJEz6lHbF5h",
+      "sourceSha256": "92e6e90d06a0ec70b904a681f9b1a2f33f7feee59c413dcfa3bf5e806e5e95a1",
+      "state": "INTEGRATION_TESTED",
+      "importStatus": "IMPORTED",
+      "integrationStatus": "INTEGRATED",
+      "logic": "PASS",
+      "chromium": {
+        "number": "047",
+        "id": "pz_plock",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": []
+      },
+      "webkit": {
+        "number": "047",
+        "id": "pz_plock",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": []
+      },
+      "assets": 5,
+      "audioAudibility": "NOT_EXECUTED",
+      "physicalIPhone": "NOT_EXECUTED",
+      "humanDifficultyCalibration": "NOT_EXECUTED",
+      "runtimeCommit": "bf39b6064a53ed9a1d2e3b2fe9920cde66aec40b",
+      "evidence": [
+        "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": ""
+    },
+    {
+      "number": "048",
+      "id": "pz_pmaze",
+      "sourceRelease": "OWNER_VISUAL_V15",
+      "sourceDriveId": "1a-eLs47_D8_n1LgDyDCL3uJEz6lHbF5h",
+      "sourceSha256": "92e6e90d06a0ec70b904a681f9b1a2f33f7feee59c413dcfa3bf5e806e5e95a1",
+      "state": "INTEGRATION_TESTED",
+      "importStatus": "IMPORTED",
+      "integrationStatus": "INTEGRATED",
+      "logic": "PASS",
+      "chromium": {
+        "number": "048",
+        "id": "pz_pmaze",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": []
+      },
+      "webkit": {
+        "number": "048",
+        "id": "pz_pmaze",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": []
+      },
+      "assets": 6,
+      "audioAudibility": "NOT_EXECUTED",
+      "physicalIPhone": "NOT_EXECUTED",
+      "humanDifficultyCalibration": "NOT_EXECUTED",
+      "runtimeCommit": "bf39b6064a53ed9a1d2e3b2fe9920cde66aec40b",
+      "evidence": [
+        "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": ""
+    },
+    {
+      "number": "049",
+      "id": "pz_pmirror",
+      "sourceRelease": "OWNER_VISUAL_V15",
+      "sourceDriveId": "1a-eLs47_D8_n1LgDyDCL3uJEz6lHbF5h",
+      "sourceSha256": "92e6e90d06a0ec70b904a681f9b1a2f33f7feee59c413dcfa3bf5e806e5e95a1",
+      "state": "INTEGRATION_TESTED",
+      "importStatus": "IMPORTED",
+      "integrationStatus": "INTEGRATED",
+      "logic": "PASS",
+      "chromium": {
+        "number": "049",
+        "id": "pz_pmirror",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "NOT_REACHABLE_FROM_ACTIVE_RULES; NONWINNING_UI_ACTION_CHECKED",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": []
+      },
+      "webkit": {
+        "number": "049",
+        "id": "pz_pmirror",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "NOT_REACHABLE_FROM_ACTIVE_RULES; NONWINNING_UI_ACTION_CHECKED",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": []
+      },
+      "assets": 11,
+      "audioAudibility": "NOT_EXECUTED",
+      "physicalIPhone": "NOT_EXECUTED",
+      "humanDifficultyCalibration": "NOT_EXECUTED",
+      "runtimeCommit": "bf39b6064a53ed9a1d2e3b2fe9920cde66aec40b",
+      "evidence": [
+        "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": "تحسين المالك V15 محفوظ. العمق مفتوح. لا مسار خطأ في القواعد النشطة."
+    },
+    {
+      "number": "050",
+      "id": "pz_pobs",
+      "sourceRelease": "OWNER_VISUAL_V15",
+      "sourceDriveId": "1a-eLs47_D8_n1LgDyDCL3uJEz6lHbF5h",
+      "sourceSha256": "92e6e90d06a0ec70b904a681f9b1a2f33f7feee59c413dcfa3bf5e806e5e95a1",
+      "state": "INTEGRATION_TESTED",
+      "importStatus": "IMPORTED",
+      "integrationStatus": "INTEGRATED",
+      "logic": "PASS",
+      "chromium": {
+        "number": "050",
+        "id": "pz_pobs",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": [],
+        "winInput": "TOUCH_TAP_AND_SWIPE",
+        "resetAfterInvalidMoveInput": "KEYBOARD"
+      },
+      "webkit": {
+        "number": "050",
+        "id": "pz_pobs",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": [],
+        "winInput": "TOUCH_TAP_AND_MOUSE_DRAG",
+        "resetAfterInvalidMoveInput": "TOUCH_TAP"
+      },
+      "assets": 9,
+      "audioAudibility": "NOT_EXECUTED",
+      "physicalIPhone": "NOT_EXECUTED",
+      "humanDifficultyCalibration": "NOT_EXECUTED",
+      "runtimeCommit": "bf39b6064a53ed9a1d2e3b2fe9920cde66aec40b",
+      "evidence": [
+        "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": "تحسين المالك V15 محفوظ. العمق مفتوح."
+    },
+    {
+      "number": "051",
+      "id": "pz_pqueen",
+      "sourceRelease": "OWNER_VISUAL_V15",
+      "sourceDriveId": "1A9o3YK30B0f-LelZy6MiN2RYpJkYqilF",
+      "sourceSha256": "b5af7e39b9b4ad445aaa1e94572c8e8288277201edcb4decf7b39d2da29aae96",
+      "state": "INTEGRATION_TESTED",
+      "importStatus": "IMPORTED",
+      "integrationStatus": "INTEGRATED",
+      "logic": "PASS",
+      "chromium": {
+        "number": "051",
+        "id": "pz_pqueen",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": []
+      },
+      "webkit": {
+        "number": "051",
+        "id": "pz_pqueen",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": []
+      },
+      "assets": 9,
+      "audioAudibility": "NOT_EXECUTED",
+      "physicalIPhone": "NOT_EXECUTED",
+      "humanDifficultyCalibration": "NOT_EXECUTED",
+      "runtimeCommit": "b195a68aa9ff63f1affffa34c26a8c67e13b2a74",
+      "evidence": [
+        "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": ""
+    },
+    {
+      "number": "052",
+      "id": "pz_rid",
+      "sourceRelease": "OWNER_VISUAL_V15",
+      "sourceDriveId": "1A9o3YK30B0f-LelZy6MiN2RYpJkYqilF",
+      "sourceSha256": "b5af7e39b9b4ad445aaa1e94572c8e8288277201edcb4decf7b39d2da29aae96",
+      "state": "INTEGRATION_TESTED",
+      "importStatus": "IMPORTED",
+      "integrationStatus": "INTEGRATED",
+      "logic": "PASS",
+      "chromium": {
+        "number": "052",
+        "id": "pz_rid",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": []
+      },
+      "webkit": {
+        "number": "052",
+        "id": "pz_rid",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": []
+      },
+      "assets": 9,
+      "audioAudibility": "NOT_EXECUTED",
+      "physicalIPhone": "NOT_EXECUTED",
+      "humanDifficultyCalibration": "NOT_EXECUTED",
+      "runtimeCommit": "b195a68aa9ff63f1affffa34c26a8c67e13b2a74",
+      "evidence": [
+        "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": ""
+    },
+    {
+      "number": "053",
+      "id": "pz_river",
+      "sourceRelease": "OWNER_VISUAL_V15",
+      "sourceDriveId": "1A9o3YK30B0f-LelZy6MiN2RYpJkYqilF",
+      "sourceSha256": "b5af7e39b9b4ad445aaa1e94572c8e8288277201edcb4decf7b39d2da29aae96",
+      "state": "INTEGRATION_TESTED",
+      "importStatus": "IMPORTED",
+      "integrationStatus": "INTEGRATED",
+      "logic": "PASS",
+      "chromium": {
+        "number": "053",
+        "id": "pz_river",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": []
+      },
+      "webkit": {
+        "number": "053",
+        "id": "pz_river",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": []
+      },
+      "assets": 13,
+      "audioAudibility": "NOT_EXECUTED",
+      "physicalIPhone": "NOT_EXECUTED",
+      "humanDifficultyCalibration": "NOT_EXECUTED",
+      "runtimeCommit": "b195a68aa9ff63f1affffa34c26a8c67e13b2a74",
+      "evidence": [
+        "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": ""
+    },
+    {
+      "number": "054",
+      "id": "pz_scale",
+      "sourceRelease": "OWNER_VISUAL_V15",
+      "sourceDriveId": "1A9o3YK30B0f-LelZy6MiN2RYpJkYqilF",
+      "sourceSha256": "b5af7e39b9b4ad445aaa1e94572c8e8288277201edcb4decf7b39d2da29aae96",
+      "state": "INTEGRATION_TESTED",
+      "importStatus": "IMPORTED",
+      "integrationStatus": "INTEGRATED",
+      "logic": "PASS",
+      "chromium": {
+        "number": "054",
+        "id": "pz_scale",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": []
+      },
+      "webkit": {
+        "number": "054",
+        "id": "pz_scale",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": []
+      },
+      "assets": 8,
+      "audioAudibility": "NOT_EXECUTED",
+      "physicalIPhone": "NOT_EXECUTED",
+      "humanDifficultyCalibration": "NOT_EXECUTED",
+      "runtimeCommit": "b195a68aa9ff63f1affffa34c26a8c67e13b2a74",
+      "evidence": [
+        "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": "تحسين المالك V15 محفوظ"
+    },
+    {
+      "number": "055",
+      "id": "pz_soko",
+      "sourceRelease": "OWNER_VISUAL_V15",
+      "sourceDriveId": "1A9o3YK30B0f-LelZy6MiN2RYpJkYqilF",
+      "sourceSha256": "b5af7e39b9b4ad445aaa1e94572c8e8288277201edcb4decf7b39d2da29aae96",
+      "state": "INTEGRATION_TESTED",
+      "importStatus": "IMPORTED",
+      "integrationStatus": "INTEGRATED",
+      "logic": "PASS",
+      "chromium": {
+        "number": "055",
+        "id": "pz_soko",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": []
+      },
+      "webkit": {
+        "number": "055",
+        "id": "pz_soko",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": []
+      },
+      "assets": 8,
+      "audioAudibility": "NOT_EXECUTED",
+      "physicalIPhone": "NOT_EXECUTED",
+      "humanDifficultyCalibration": "NOT_EXECUTED",
+      "runtimeCommit": "b195a68aa9ff63f1affffa34c26a8c67e13b2a74",
+      "evidence": [
+        "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": ""
+    },
+    {
+      "number": "056",
+      "id": "pz_stroke",
+      "sourceRelease": "ASTRA_II_B07",
+      "sourceDriveId": "1SusK2kerog6OywAWNXhpHuAdaXq5HrUl",
+      "sourceSha256": "43872b8f4e10f2025e5c44ef97058be9d182040514cf55160944762c4664156a",
+      "state": "INTEGRATION_TESTED",
+      "importStatus": "IMPORTED",
+      "integrationStatus": "INTEGRATED",
+      "logic": "PASS",
+      "chromium": {
+        "number": "056",
+        "id": "pz_stroke",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": []
+      },
+      "webkit": {
+        "number": "056",
+        "id": "pz_stroke",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": []
+      },
+      "assets": 5,
+      "audioAudibility": "NOT_EXECUTED",
+      "physicalIPhone": "NOT_EXECUTED",
+      "humanDifficultyCalibration": "NOT_EXECUTED",
+      "runtimeCommit": "481a70eb5437003aa9c62ffb477636c049a9fad6",
+      "evidence": [
+        "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": ""
+    },
+    {
+      "number": "057",
+      "id": "pz_sudo",
+      "sourceRelease": "ASTRA_II_B07",
+      "sourceDriveId": "1SusK2kerog6OywAWNXhpHuAdaXq5HrUl",
+      "sourceSha256": "43872b8f4e10f2025e5c44ef97058be9d182040514cf55160944762c4664156a",
+      "state": "INTEGRATION_TESTED",
+      "importStatus": "IMPORTED",
+      "integrationStatus": "INTEGRATED",
+      "logic": "PASS",
+      "chromium": {
+        "number": "057",
+        "id": "pz_sudo",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": []
+      },
+      "webkit": {
+        "number": "057",
+        "id": "pz_sudo",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": []
+      },
+      "assets": 9,
+      "audioAudibility": "NOT_EXECUTED",
+      "physicalIPhone": "NOT_EXECUTED",
+      "humanDifficultyCalibration": "NOT_EXECUTED",
+      "runtimeCommit": "481a70eb5437003aa9c62ffb477636c049a9fad6",
+      "evidence": [
+        "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": ""
+    },
+    {
+      "number": "058",
+      "id": "pz_tan",
+      "sourceRelease": "ASTRA_II_B07",
+      "sourceDriveId": "1SusK2kerog6OywAWNXhpHuAdaXq5HrUl",
+      "sourceSha256": "43872b8f4e10f2025e5c44ef97058be9d182040514cf55160944762c4664156a",
+      "state": "INTEGRATION_TESTED",
+      "importStatus": "IMPORTED",
+      "integrationStatus": "INTEGRATED",
+      "logic": "PASS",
+      "chromium": {
+        "number": "058",
+        "id": "pz_tan",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": []
+      },
+      "webkit": {
+        "number": "058",
+        "id": "pz_tan",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": []
+      },
+      "assets": 27,
+      "audioAudibility": "NOT_EXECUTED",
+      "physicalIPhone": "NOT_EXECUTED",
+      "humanDifficultyCalibration": "NOT_EXECUTED",
+      "runtimeCommit": "481a70eb5437003aa9c62ffb477636c049a9fad6",
+      "evidence": [
+        "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": ""
+    },
+    {
+      "number": "059",
+      "id": "pz_tdig",
+      "sourceRelease": "ASTRA_II_B07",
+      "sourceDriveId": "1SusK2kerog6OywAWNXhpHuAdaXq5HrUl",
+      "sourceSha256": "43872b8f4e10f2025e5c44ef97058be9d182040514cf55160944762c4664156a",
+      "state": "INTEGRATION_TESTED",
+      "importStatus": "IMPORTED",
+      "integrationStatus": "INTEGRATED",
+      "logic": "PASS",
+      "chromium": {
+        "number": "059",
+        "id": "pz_tdig",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": []
+      },
+      "webkit": {
+        "number": "059",
+        "id": "pz_tdig",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": []
+      },
+      "assets": 7,
+      "audioAudibility": "NOT_EXECUTED",
+      "physicalIPhone": "NOT_EXECUTED",
+      "humanDifficultyCalibration": "NOT_EXECUTED",
+      "runtimeCommit": "481a70eb5437003aa9c62ffb477636c049a9fad6",
+      "evidence": [
+        "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": "دراسة القواعد البديلة خارج الإنتاج"
+    },
+    {
+      "number": "060",
+      "id": "pz_tent",
+      "sourceRelease": "ASTRA_II_B07",
+      "sourceDriveId": "1SusK2kerog6OywAWNXhpHuAdaXq5HrUl",
+      "sourceSha256": "43872b8f4e10f2025e5c44ef97058be9d182040514cf55160944762c4664156a",
+      "state": "INTEGRATION_TESTED",
+      "importStatus": "IMPORTED",
+      "integrationStatus": "INTEGRATED",
+      "logic": "PASS",
+      "chromium": {
+        "number": "060",
+        "id": "pz_tent",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": []
+      },
+      "webkit": {
+        "number": "060",
+        "id": "pz_tent",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": []
+      },
+      "assets": 6,
+      "audioAudibility": "NOT_EXECUTED",
+      "physicalIPhone": "NOT_EXECUTED",
+      "humanDifficultyCalibration": "NOT_EXECUTED",
+      "runtimeCommit": "481a70eb5437003aa9c62ffb477636c049a9fad6",
+      "evidence": [
+        "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": ""
+    },
+    {
+      "number": "061",
+      "id": "pz_tmap",
+      "sourceRelease": "ASTRA_II_B08",
+      "sourceDriveId": "1JEEJettURBF0Dn1qdy2wXS7g6AWCeK-P",
+      "sourceSha256": "27b5e10c06efb8c6caff07f284f30208b04edbfeb401484691ba17ad2c484f9f",
+      "state": "INTEGRATION_TESTED",
+      "importStatus": "IMPORTED",
+      "integrationStatus": "INTEGRATED",
+      "logic": "PASS",
+      "chromium": {
+        "number": "061",
+        "id": "pz_tmap",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": []
+      },
+      "webkit": {
+        "number": "061",
+        "id": "pz_tmap",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": []
+      },
+      "assets": 7,
+      "audioAudibility": "NOT_EXECUTED",
+      "physicalIPhone": "NOT_EXECUTED",
+      "humanDifficultyCalibration": "NOT_EXECUTED",
+      "runtimeCommit": "232ead23c6d80b3c1a3adea650440fe1d4990212",
+      "evidence": [
+        "https://drive.google.com/file/d/1GxB8xqRbbgvV7sttnbC3Qsc5i3oIi38c/view"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": ""
+    },
+    {
+      "number": "062",
+      "id": "pz_untangle",
+      "sourceRelease": "ASTRA_II_B08",
+      "sourceDriveId": "1JEEJettURBF0Dn1qdy2wXS7g6AWCeK-P",
+      "sourceSha256": "27b5e10c06efb8c6caff07f284f30208b04edbfeb401484691ba17ad2c484f9f",
+      "state": "INTEGRATION_TESTED",
+      "importStatus": "IMPORTED",
+      "integrationStatus": "INTEGRATED",
+      "logic": "PASS",
+      "chromium": {
+        "number": "062",
+        "id": "pz_untangle",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": []
+      },
+      "webkit": {
+        "number": "062",
+        "id": "pz_untangle",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": []
+      },
+      "assets": 4,
+      "audioAudibility": "NOT_EXECUTED",
+      "physicalIPhone": "NOT_EXECUTED",
+      "humanDifficultyCalibration": "NOT_EXECUTED",
+      "runtimeCommit": "232ead23c6d80b3c1a3adea650440fe1d4990212",
+      "evidence": [
+        "https://drive.google.com/file/d/1GxB8xqRbbgvV7sttnbC3Qsc5i3oIi38c/view"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": ""
+    },
+    {
+      "number": "063",
+      "id": "pz_wbone",
+      "sourceRelease": "ASTRA_II_B08",
+      "sourceDriveId": "1JEEJettURBF0Dn1qdy2wXS7g6AWCeK-P",
+      "sourceSha256": "27b5e10c06efb8c6caff07f284f30208b04edbfeb401484691ba17ad2c484f9f",
+      "state": "INTEGRATION_TESTED",
+      "importStatus": "IMPORTED",
+      "integrationStatus": "INTEGRATED",
+      "logic": "PASS",
+      "chromium": {
+        "number": "063",
+        "id": "pz_wbone",
+        "libraryStart": "QA_HOST_ONLY_PUBLIC_ROUTE_REJECTED",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": []
+      },
+      "webkit": {
+        "number": "063",
+        "id": "pz_wbone",
+        "libraryStart": "QA_HOST_ONLY_PUBLIC_ROUTE_REJECTED",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": []
+      },
+      "assets": 10,
+      "audioAudibility": "NOT_EXECUTED",
+      "physicalIPhone": "NOT_EXECUTED",
+      "humanDifficultyCalibration": "NOT_EXECUTED",
+      "runtimeCommit": "232ead23c6d80b3c1a3adea650440fe1d4990212",
+      "evidence": [
+        "https://drive.google.com/file/d/1GxB8xqRbbgvV7sttnbC3Qsc5i3oIi38c/view"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": "التركيب التشريحي الرمزي مفتوح للمراجعة"
+    },
+    {
+      "number": "064",
+      "id": "pz_wfirst",
+      "sourceRelease": "ASTRA_II_B08",
+      "sourceDriveId": "1JEEJettURBF0Dn1qdy2wXS7g6AWCeK-P",
+      "sourceSha256": "27b5e10c06efb8c6caff07f284f30208b04edbfeb401484691ba17ad2c484f9f",
+      "state": "INTEGRATION_TESTED",
+      "importStatus": "IMPORTED",
+      "integrationStatus": "INTEGRATED",
+      "logic": "PASS",
+      "chromium": {
+        "number": "064",
+        "id": "pz_wfirst",
+        "libraryStart": "QA_HOST_ONLY_PUBLIC_ROUTE_REJECTED",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": []
+      },
+      "webkit": {
+        "number": "064",
+        "id": "pz_wfirst",
+        "libraryStart": "QA_HOST_ONLY_PUBLIC_ROUTE_REJECTED",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": []
+      },
+      "assets": 8,
+      "audioAudibility": "NOT_EXECUTED",
+      "physicalIPhone": "NOT_EXECUTED",
+      "humanDifficultyCalibration": "NOT_EXECUTED",
+      "runtimeCommit": "232ead23c6d80b3c1a3adea650440fe1d4990212",
+      "evidence": [
+        "https://drive.google.com/file/d/1GxB8xqRbbgvV7sttnbC3Qsc5i3oIi38c/view"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": "العمق مفتوح. دراسة القواعد البديلة خارج الإنتاج."
+    },
+    {
+      "number": "065",
+      "id": "pz_wlake",
+      "sourceRelease": "ASTRA_II_B08",
+      "sourceDriveId": "1JEEJettURBF0Dn1qdy2wXS7g6AWCeK-P",
+      "sourceSha256": "27b5e10c06efb8c6caff07f284f30208b04edbfeb401484691ba17ad2c484f9f",
+      "state": "INTEGRATION_TESTED",
+      "importStatus": "IMPORTED",
+      "integrationStatus": "INTEGRATED",
+      "logic": "PASS",
+      "chromium": {
+        "number": "065",
+        "id": "pz_wlake",
+        "libraryStart": "QA_HOST_ONLY_PUBLIC_ROUTE_REJECTED",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": []
+      },
+      "webkit": {
+        "number": "065",
+        "id": "pz_wlake",
+        "libraryStart": "QA_HOST_ONLY_PUBLIC_ROUTE_REJECTED",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": []
+      },
+      "assets": 8,
+      "audioAudibility": "NOT_EXECUTED",
+      "physicalIPhone": "NOT_EXECUTED",
+      "humanDifficultyCalibration": "NOT_EXECUTED",
+      "runtimeCommit": "232ead23c6d80b3c1a3adea650440fe1d4990212",
+      "evidence": [
+        "https://drive.google.com/file/d/1GxB8xqRbbgvV7sttnbC3Qsc5i3oIi38c/view"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": "العمق مفتوح. دراسة القواعد البديلة خارج الإنتاج."
+    },
+    {
+      "number": "066",
+      "id": "pz_wlog",
+      "sourceRelease": "OWNER_VISUAL_V15",
+      "sourceDriveId": "1XbDtrEVIOa3QMVbUNAofmAcBxdDGqpPc",
+      "sourceSha256": "0302beee572425a6a94ae1355abea5857ce8bc6f43b698b1d3d89f9958f6bbd7",
+      "state": "INTEGRATION_TESTED",
+      "importStatus": "IMPORTED",
+      "integrationStatus": "INTEGRATED",
+      "logic": "PASS",
+      "chromium": {
+        "number": "066",
+        "id": "pz_wlog",
+        "libraryStart": "QA_HOST_ONLY_PUBLIC_ROUTE_REJECTED",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": []
+      },
+      "webkit": {
+        "number": "066",
+        "id": "pz_wlog",
+        "libraryStart": "QA_HOST_ONLY_PUBLIC_ROUTE_REJECTED",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": []
+      },
+      "assets": 12,
+      "audioAudibility": "NOT_EXECUTED",
+      "physicalIPhone": "NOT_EXECUTED",
+      "humanDifficultyCalibration": "NOT_EXECUTED",
+      "runtimeCommit": "5e03d2165c6bc9bbcdd4d9ce58b8ad49856a60eb",
+      "evidence": [
+        "https://drive.google.com/file/d/1RcZ526Gn_Ayhrmwh6fGOJXDAernffRNU/view"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": "تحسين المالك V15 محفوظ"
+    },
+    {
+      "number": "067",
+      "id": "pz_wspore",
+      "sourceRelease": "OWNER_VISUAL_V15",
+      "sourceDriveId": "1XbDtrEVIOa3QMVbUNAofmAcBxdDGqpPc",
+      "sourceSha256": "0302beee572425a6a94ae1355abea5857ce8bc6f43b698b1d3d89f9958f6bbd7",
+      "state": "INTEGRATION_TESTED",
+      "importStatus": "IMPORTED",
+      "integrationStatus": "INTEGRATED",
+      "logic": "PASS",
+      "chromium": {
+        "number": "067",
+        "id": "pz_wspore",
+        "libraryStart": "QA_HOST_ONLY_PUBLIC_ROUTE_REJECTED",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": []
+      },
+      "webkit": {
+        "number": "067",
+        "id": "pz_wspore",
+        "libraryStart": "QA_HOST_ONLY_PUBLIC_ROUTE_REJECTED",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": []
+      },
+      "assets": 12,
+      "audioAudibility": "NOT_EXECUTED",
+      "physicalIPhone": "NOT_EXECUTED",
+      "humanDifficultyCalibration": "NOT_EXECUTED",
+      "runtimeCommit": "5e03d2165c6bc9bbcdd4d9ce58b8ad49856a60eb",
+      "evidence": [
+        "https://drive.google.com/file/d/1RcZ526Gn_Ayhrmwh6fGOJXDAernffRNU/view"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": ""
+    },
+    {
+      "number": "068",
+      "id": "pz_xbridge",
+      "sourceRelease": "OWNER_VISUAL_V15",
+      "sourceDriveId": "1XbDtrEVIOa3QMVbUNAofmAcBxdDGqpPc",
+      "sourceSha256": "0302beee572425a6a94ae1355abea5857ce8bc6f43b698b1d3d89f9958f6bbd7",
+      "state": "INTEGRATION_TESTED",
+      "importStatus": "IMPORTED",
+      "integrationStatus": "INTEGRATED",
+      "logic": "PASS",
+      "chromium": {
+        "number": "068",
+        "id": "pz_xbridge",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": []
+      },
+      "webkit": {
+        "number": "068",
+        "id": "pz_xbridge",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": []
+      },
+      "assets": 11,
+      "audioAudibility": "NOT_EXECUTED",
+      "physicalIPhone": "NOT_EXECUTED",
+      "humanDifficultyCalibration": "NOT_EXECUTED",
+      "runtimeCommit": "5e03d2165c6bc9bbcdd4d9ce58b8ad49856a60eb",
+      "evidence": [
+        "https://drive.google.com/file/d/1RcZ526Gn_Ayhrmwh6fGOJXDAernffRNU/view"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": "تحسين المالك V15 محفوظ"
+    },
+    {
+      "number": "069",
+      "id": "pz_xcave",
+      "sourceRelease": "OWNER_VISUAL_V15",
+      "sourceDriveId": "1XbDtrEVIOa3QMVbUNAofmAcBxdDGqpPc",
+      "sourceSha256": "0302beee572425a6a94ae1355abea5857ce8bc6f43b698b1d3d89f9958f6bbd7",
+      "state": "INTEGRATION_TESTED",
+      "importStatus": "IMPORTED",
+      "integrationStatus": "INTEGRATED",
+      "logic": "PASS",
+      "chromium": {
+        "number": "069",
+        "id": "pz_xcave",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": []
+      },
+      "webkit": {
+        "number": "069",
+        "id": "pz_xcave",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": []
+      },
+      "assets": 13,
+      "audioAudibility": "NOT_EXECUTED",
+      "physicalIPhone": "NOT_EXECUTED",
+      "humanDifficultyCalibration": "NOT_EXECUTED",
+      "runtimeCommit": "5e03d2165c6bc9bbcdd4d9ce58b8ad49856a60eb",
+      "evidence": [
+        "https://drive.google.com/file/d/1RcZ526Gn_Ayhrmwh6fGOJXDAernffRNU/view"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": ""
+    },
+    {
+      "number": "070",
+      "id": "pz_xlock",
+      "sourceRelease": "OWNER_VISUAL_V15",
+      "sourceDriveId": "1XbDtrEVIOa3QMVbUNAofmAcBxdDGqpPc",
+      "sourceSha256": "0302beee572425a6a94ae1355abea5857ce8bc6f43b698b1d3d89f9958f6bbd7",
+      "state": "INTEGRATION_TESTED",
+      "importStatus": "IMPORTED",
+      "integrationStatus": "INTEGRATED",
+      "logic": "PASS",
+      "chromium": {
+        "number": "070",
+        "id": "pz_xlock",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": []
+      },
+      "webkit": {
+        "number": "070",
+        "id": "pz_xlock",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": []
+      },
+      "assets": 14,
+      "audioAudibility": "NOT_EXECUTED",
+      "physicalIPhone": "NOT_EXECUTED",
+      "humanDifficultyCalibration": "NOT_EXECUTED",
+      "runtimeCommit": "5e03d2165c6bc9bbcdd4d9ce58b8ad49856a60eb",
+      "evidence": [
+        "https://drive.google.com/file/d/1RcZ526Gn_Ayhrmwh6fGOJXDAernffRNU/view"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": ""
+    },
+    {
+      "number": "071",
+      "id": "pz_xloot",
+      "sourceRelease": "ASTRA_II_B10",
+      "sourceDriveId": "1fjary2wmlKvaKFO201t14jILLUR8QkCa",
+      "sourceSha256": "23db55eb036d651d2c156705e6a007a56ab4973fac0d776a6d0d3fa2f115bc01",
+      "state": "INTEGRATION_TESTED",
+      "importStatus": "IMPORTED",
+      "integrationStatus": "INTEGRATED",
+      "logic": "PASS",
+      "chromium": {
+        "number": "071",
+        "id": "pz_xloot",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": []
+      },
+      "webkit": {
+        "number": "071",
+        "id": "pz_xloot",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": []
+      },
+      "assets": 12,
+      "audioAudibility": "NOT_EXECUTED",
+      "physicalIPhone": "NOT_EXECUTED",
+      "humanDifficultyCalibration": "NOT_EXECUTED",
+      "runtimeCommit": "ae1ae52a5d294ebc56753490af7af1047cf2d642",
+      "evidence": [
+        "https://drive.google.com/file/d/1aC_xsqL49-TuYyblpRE92XRoYEczP9VQ/view"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": ""
+    },
+    {
+      "number": "072",
+      "id": "pz_xreef",
+      "sourceRelease": "ASTRA_II_B10",
+      "sourceDriveId": "1fjary2wmlKvaKFO201t14jILLUR8QkCa",
+      "sourceSha256": "23db55eb036d651d2c156705e6a007a56ab4973fac0d776a6d0d3fa2f115bc01",
+      "state": "INTEGRATION_TESTED",
+      "importStatus": "IMPORTED",
+      "integrationStatus": "INTEGRATED",
+      "logic": "PASS",
+      "chromium": {
+        "number": "072",
+        "id": "pz_xreef",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": []
+      },
+      "webkit": {
+        "number": "072",
+        "id": "pz_xreef",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": []
+      },
+      "assets": 13,
+      "audioAudibility": "NOT_EXECUTED",
+      "physicalIPhone": "NOT_EXECUTED",
+      "humanDifficultyCalibration": "NOT_EXECUTED",
+      "runtimeCommit": "ae1ae52a5d294ebc56753490af7af1047cf2d642",
+      "evidence": [
+        "https://drive.google.com/file/d/1aC_xsqL49-TuYyblpRE92XRoYEczP9VQ/view"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": ""
+    },
+    {
+      "number": "073",
+      "id": "pz_ybell",
+      "sourceRelease": "ASTRA_II_B10",
+      "sourceDriveId": "1fjary2wmlKvaKFO201t14jILLUR8QkCa",
+      "sourceSha256": "23db55eb036d651d2c156705e6a007a56ab4973fac0d776a6d0d3fa2f115bc01",
+      "state": "INTEGRATION_TESTED",
+      "importStatus": "IMPORTED",
+      "integrationStatus": "INTEGRATED",
+      "logic": "PASS",
+      "chromium": {
+        "number": "073",
+        "id": "pz_ybell",
+        "libraryStart": "QA_HOST_ONLY_PUBLIC_ROUTE_REJECTED",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": []
+      },
+      "webkit": {
+        "number": "073",
+        "id": "pz_ybell",
+        "libraryStart": "QA_HOST_ONLY_PUBLIC_ROUTE_REJECTED",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": []
+      },
+      "assets": 11,
+      "audioAudibility": "NOT_EXECUTED",
+      "physicalIPhone": "NOT_EXECUTED",
+      "humanDifficultyCalibration": "NOT_EXECUTED",
+      "runtimeCommit": "ae1ae52a5d294ebc56753490af7af1047cf2d642",
+      "evidence": [
+        "https://drive.google.com/file/d/1aC_xsqL49-TuYyblpRE92XRoYEczP9VQ/view"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": "مخفي. تحقق الرفض العام واختبر في صفحة QA محلية."
+    },
+    {
+      "number": "074",
+      "id": "pz_ydoor",
+      "sourceRelease": "ASTRA_II_B10",
+      "sourceDriveId": "1fjary2wmlKvaKFO201t14jILLUR8QkCa",
+      "sourceSha256": "23db55eb036d651d2c156705e6a007a56ab4973fac0d776a6d0d3fa2f115bc01",
+      "state": "INTEGRATION_TESTED",
+      "importStatus": "IMPORTED",
+      "integrationStatus": "INTEGRATED",
+      "logic": "PASS",
+      "chromium": {
+        "number": "074",
+        "id": "pz_ydoor",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": []
+      },
+      "webkit": {
+        "number": "074",
+        "id": "pz_ydoor",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": []
+      },
+      "assets": 8,
+      "audioAudibility": "NOT_EXECUTED",
+      "physicalIPhone": "NOT_EXECUTED",
+      "humanDifficultyCalibration": "NOT_EXECUTED",
+      "runtimeCommit": "ae1ae52a5d294ebc56753490af7af1047cf2d642",
+      "evidence": [
+        "https://drive.google.com/file/d/1aC_xsqL49-TuYyblpRE92XRoYEczP9VQ/view"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": ""
+    },
+    {
+      "number": "075",
+      "id": "pz_yhold",
+      "sourceRelease": "ASTRA_II_B10",
+      "sourceDriveId": "1fjary2wmlKvaKFO201t14jILLUR8QkCa",
+      "sourceSha256": "23db55eb036d651d2c156705e6a007a56ab4973fac0d776a6d0d3fa2f115bc01",
+      "state": "INTEGRATION_TESTED",
+      "importStatus": "IMPORTED",
+      "integrationStatus": "INTEGRATED",
+      "logic": "PASS",
+      "chromium": {
+        "number": "075",
+        "id": "pz_yhold",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": []
+      },
+      "webkit": {
+        "number": "075",
+        "id": "pz_yhold",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": []
+      },
+      "assets": 10,
+      "audioAudibility": "NOT_EXECUTED",
+      "physicalIPhone": "NOT_EXECUTED",
+      "humanDifficultyCalibration": "NOT_EXECUTED",
+      "runtimeCommit": "ae1ae52a5d294ebc56753490af7af1047cf2d642",
+      "evidence": [
+        "https://drive.google.com/file/d/1aC_xsqL49-TuYyblpRE92XRoYEczP9VQ/view"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": ""
+    },
+    {
+      "number": "076",
+      "id": "pz_ymap",
+      "sourceRelease": "OWNER_VISUAL_V15",
+      "sourceDriveId": "1MaxQwkUCCBvS0aZS1onvpUneEVXNvqgB",
+      "sourceSha256": "606ba95ad392dde99bca76289a49e0482d102cd3763cf145f0c2669cf09086a7",
+      "state": "INTEGRATION_TESTED",
+      "importStatus": "IMPORTED",
+      "integrationStatus": "INTEGRATED",
+      "logic": "PASS",
+      "chromium": {
+        "number": "076",
+        "id": "pz_ymap",
+        "libraryStart": "QA_HOST_ONLY_PUBLIC_ROUTE_REJECTED",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": []
+      },
+      "webkit": {
+        "number": "076",
+        "id": "pz_ymap",
+        "libraryStart": "QA_HOST_ONLY_PUBLIC_ROUTE_REJECTED",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": []
+      },
+      "assets": 11,
+      "audioAudibility": "NOT_EXECUTED",
+      "physicalIPhone": "NOT_EXECUTED",
+      "humanDifficultyCalibration": "NOT_EXECUTED",
+      "runtimeCommit": "a3514f25712899d1c8d645f98c8fbb6fe4515a74",
+      "evidence": [
+        "https://drive.google.com/file/d/1XwTkMJufXe0tPK8HZM9aGoQ3p3tUxPZD/view",
+        "https://drive.google.com/file/d/16HExqDWXC7brDSvpqDKKYsAA6mCNudOb/view"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": "مخفي. تحقق الرفض العام واختبر في صفحة QA محلية."
+    },
+    {
+      "number": "077",
+      "id": "pz_ytide",
+      "sourceRelease": "OWNER_VISUAL_V15",
+      "sourceDriveId": "1MaxQwkUCCBvS0aZS1onvpUneEVXNvqgB",
+      "sourceSha256": "606ba95ad392dde99bca76289a49e0482d102cd3763cf145f0c2669cf09086a7",
+      "state": "INTEGRATION_TESTED",
+      "importStatus": "IMPORTED",
+      "integrationStatus": "INTEGRATED",
+      "logic": "PASS",
+      "chromium": {
+        "number": "077",
+        "id": "pz_ytide",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": []
+      },
+      "webkit": {
+        "number": "077",
+        "id": "pz_ytide",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": []
+      },
+      "assets": 6,
+      "audioAudibility": "NOT_EXECUTED",
+      "physicalIPhone": "NOT_EXECUTED",
+      "humanDifficultyCalibration": "NOT_EXECUTED",
+      "runtimeCommit": "a3514f25712899d1c8d645f98c8fbb6fe4515a74",
+      "evidence": [
+        "https://drive.google.com/file/d/1XwTkMJufXe0tPK8HZM9aGoQ3p3tUxPZD/view",
+        "https://drive.google.com/file/d/16HExqDWXC7brDSvpqDKKYsAA6mCNudOb/view"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": ""
+    },
+    {
+      "number": "078",
+      "id": "pz_zcode",
+      "sourceRelease": "OWNER_VISUAL_V15",
+      "sourceDriveId": "1MaxQwkUCCBvS0aZS1onvpUneEVXNvqgB",
+      "sourceSha256": "606ba95ad392dde99bca76289a49e0482d102cd3763cf145f0c2669cf09086a7",
+      "state": "INTEGRATION_TESTED",
+      "importStatus": "IMPORTED",
+      "integrationStatus": "INTEGRATED",
+      "logic": "PASS",
+      "chromium": {
+        "number": "078",
+        "id": "pz_zcode",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": []
+      },
+      "webkit": {
+        "number": "078",
+        "id": "pz_zcode",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": []
+      },
+      "assets": 7,
+      "audioAudibility": "NOT_EXECUTED",
+      "physicalIPhone": "NOT_EXECUTED",
+      "humanDifficultyCalibration": "NOT_EXECUTED",
+      "runtimeCommit": "a3514f25712899d1c8d645f98c8fbb6fe4515a74",
+      "evidence": [
+        "https://drive.google.com/file/d/1XwTkMJufXe0tPK8HZM9aGoQ3p3tUxPZD/view",
+        "https://drive.google.com/file/d/16HExqDWXC7brDSvpqDKKYsAA6mCNudOb/view"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": "تحسين المالك V15 محفوظ"
+    },
+    {
+      "number": "079",
+      "id": "pz_zcomp",
+      "sourceRelease": "OWNER_VISUAL_V15",
+      "sourceDriveId": "1MaxQwkUCCBvS0aZS1onvpUneEVXNvqgB",
+      "sourceSha256": "606ba95ad392dde99bca76289a49e0482d102cd3763cf145f0c2669cf09086a7",
+      "state": "INTEGRATION_TESTED",
+      "importStatus": "IMPORTED",
+      "integrationStatus": "INTEGRATED",
+      "logic": "PASS",
+      "chromium": {
+        "number": "079",
+        "id": "pz_zcomp",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": []
+      },
+      "webkit": {
+        "number": "079",
+        "id": "pz_zcomp",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": []
+      },
+      "assets": 9,
+      "audioAudibility": "NOT_EXECUTED",
+      "physicalIPhone": "NOT_EXECUTED",
+      "humanDifficultyCalibration": "NOT_EXECUTED",
+      "runtimeCommit": "a3514f25712899d1c8d645f98c8fbb6fe4515a74",
+      "evidence": [
+        "https://drive.google.com/file/d/1XwTkMJufXe0tPK8HZM9aGoQ3p3tUxPZD/view",
+        "https://drive.google.com/file/d/16HExqDWXC7brDSvpqDKKYsAA6mCNudOb/view"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": ""
+    },
+    {
+      "number": "080",
+      "id": "pz_zcur",
+      "sourceRelease": "OWNER_VISUAL_V15",
+      "sourceDriveId": "1MaxQwkUCCBvS0aZS1onvpUneEVXNvqgB",
+      "sourceSha256": "606ba95ad392dde99bca76289a49e0482d102cd3763cf145f0c2669cf09086a7",
+      "state": "INTEGRATION_TESTED",
+      "importStatus": "IMPORTED",
+      "integrationStatus": "INTEGRATED",
+      "logic": "PASS",
+      "chromium": {
+        "number": "080",
+        "id": "pz_zcur",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": []
+      },
+      "webkit": {
+        "number": "080",
+        "id": "pz_zcur",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": []
+      },
+      "assets": 12,
+      "audioAudibility": "NOT_EXECUTED",
+      "physicalIPhone": "NOT_EXECUTED",
+      "humanDifficultyCalibration": "NOT_EXECUTED",
+      "runtimeCommit": "a3514f25712899d1c8d645f98c8fbb6fe4515a74",
+      "evidence": [
+        "https://drive.google.com/file/d/1XwTkMJufXe0tPK8HZM9aGoQ3p3tUxPZD/view",
+        "https://drive.google.com/file/d/16HExqDWXC7brDSvpqDKKYsAA6mCNudOb/view"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": "تحسين المالك V15 محفوظ"
+    },
+    {
+      "number": "081",
+      "id": "pz_zharp",
+      "sourceRelease": "ASTRA_II_B12",
+      "sourceDriveId": "1eW_tilKs5y1SvJNLst0gMG5TgOATlju2",
+      "sourceSha256": "8012146bb270e2a172955395e5444d408e9a73ee253e0c11a5281431ce568c57",
+      "state": "INTEGRATION_TESTED",
+      "importStatus": "IMPORTED",
+      "integrationStatus": "INTEGRATED",
+      "logic": "PASS",
+      "chromium": {
+        "number": "081",
+        "id": "pz_zharp",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": []
+      },
+      "webkit": {
+        "number": "081",
+        "id": "pz_zharp",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": []
+      },
+      "assets": 9,
+      "audioAudibility": "NOT_EXECUTED",
+      "physicalIPhone": "NOT_EXECUTED",
+      "humanDifficultyCalibration": "NOT_EXECUTED",
+      "runtimeCommit": "211893a1d153b5fe301ab529682b52d225784155",
+      "evidence": [
+        "https://drive.google.com/file/d/1mONOHSyKgNXPmvCqGS4widcKJ5QqssAQ/view",
+        "https://drive.google.com/file/d/1EmdnTuEK33NpYThABAZJOzoYkWM6fF20/view"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": ""
+    },
+    {
+      "number": "082",
+      "id": "pz_znim",
+      "sourceRelease": "ASTRA_II_B12",
+      "sourceDriveId": "1eW_tilKs5y1SvJNLst0gMG5TgOATlju2",
+      "sourceSha256": "8012146bb270e2a172955395e5444d408e9a73ee253e0c11a5281431ce568c57",
+      "state": "INTEGRATION_TESTED",
+      "importStatus": "IMPORTED",
+      "integrationStatus": "INTEGRATED",
+      "logic": "PASS",
+      "chromium": {
+        "number": "082",
+        "id": "pz_znim",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": []
+      },
+      "webkit": {
+        "number": "082",
+        "id": "pz_znim",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": []
+      },
+      "assets": 6,
+      "audioAudibility": "NOT_EXECUTED",
+      "physicalIPhone": "NOT_EXECUTED",
+      "humanDifficultyCalibration": "NOT_EXECUTED",
+      "runtimeCommit": "211893a1d153b5fe301ab529682b52d225784155",
+      "evidence": [
+        "https://drive.google.com/file/d/1mONOHSyKgNXPmvCqGS4widcKJ5QqssAQ/view",
+        "https://drive.google.com/file/d/1EmdnTuEK33NpYThABAZJOzoYkWM6fF20/view"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": ""
+    },
+    {
+      "number": "083",
+      "id": "pz_zroute",
+      "sourceRelease": "ASTRA_II_B12",
+      "sourceDriveId": "1eW_tilKs5y1SvJNLst0gMG5TgOATlju2",
+      "sourceSha256": "8012146bb270e2a172955395e5444d408e9a73ee253e0c11a5281431ce568c57",
+      "state": "INTEGRATION_TESTED",
+      "importStatus": "IMPORTED",
+      "integrationStatus": "INTEGRATED",
+      "logic": "PASS",
+      "chromium": {
+        "number": "083",
+        "id": "pz_zroute",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": []
+      },
+      "webkit": {
+        "number": "083",
+        "id": "pz_zroute",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": []
+      },
+      "assets": 8,
+      "audioAudibility": "NOT_EXECUTED",
+      "physicalIPhone": "NOT_EXECUTED",
+      "humanDifficultyCalibration": "NOT_EXECUTED",
+      "runtimeCommit": "211893a1d153b5fe301ab529682b52d225784155",
+      "evidence": [
+        "https://drive.google.com/file/d/1mONOHSyKgNXPmvCqGS4widcKJ5QqssAQ/view",
+        "https://drive.google.com/file/d/1EmdnTuEK33NpYThABAZJOzoYkWM6fF20/view"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": ""
+    },
+    {
+      "number": "084",
+      "id": "pz_zshadow",
+      "sourceRelease": "ASTRA_II_B12",
+      "sourceDriveId": "1eW_tilKs5y1SvJNLst0gMG5TgOATlju2",
+      "sourceSha256": "8012146bb270e2a172955395e5444d408e9a73ee253e0c11a5281431ce568c57",
+      "state": "INTEGRATION_TESTED",
+      "importStatus": "IMPORTED",
+      "integrationStatus": "INTEGRATED",
+      "logic": "PASS",
+      "chromium": {
+        "number": "084",
+        "id": "pz_zshadow",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": []
+      },
+      "webkit": {
+        "number": "084",
+        "id": "pz_zshadow",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": []
+      },
+      "assets": 7,
+      "audioAudibility": "NOT_EXECUTED",
+      "physicalIPhone": "NOT_EXECUTED",
+      "humanDifficultyCalibration": "NOT_EXECUTED",
+      "runtimeCommit": "211893a1d153b5fe301ab529682b52d225784155",
+      "evidence": [
+        "https://drive.google.com/file/d/1mONOHSyKgNXPmvCqGS4widcKJ5QqssAQ/view",
+        "https://drive.google.com/file/d/1EmdnTuEK33NpYThABAZJOzoYkWM6fF20/view"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": ""
+    },
+    {
+      "number": "085",
+      "id": "pz_zstars",
+      "sourceRelease": "ASTRA_II_B12",
+      "sourceDriveId": "1eW_tilKs5y1SvJNLst0gMG5TgOATlju2",
+      "sourceSha256": "8012146bb270e2a172955395e5444d408e9a73ee253e0c11a5281431ce568c57",
+      "state": "INTEGRATION_TESTED",
+      "importStatus": "IMPORTED",
+      "integrationStatus": "INTEGRATED",
+      "logic": "PASS",
+      "chromium": {
+        "number": "085",
+        "id": "pz_zstars",
+        "libraryStart": "QA_HOST_ONLY_PUBLIC_ROUTE_REJECTED",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": []
+      },
+      "webkit": {
+        "number": "085",
+        "id": "pz_zstars",
+        "libraryStart": "QA_HOST_ONLY_PUBLIC_ROUTE_REJECTED",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": []
+      },
+      "assets": 6,
+      "audioAudibility": "NOT_EXECUTED",
+      "physicalIPhone": "NOT_EXECUTED",
+      "humanDifficultyCalibration": "NOT_EXECUTED",
+      "runtimeCommit": "211893a1d153b5fe301ab529682b52d225784155",
+      "evidence": [
+        "https://drive.google.com/file/d/1mONOHSyKgNXPmvCqGS4widcKJ5QqssAQ/view",
+        "https://drive.google.com/file/d/1EmdnTuEK33NpYThABAZJOzoYkWM6fF20/view"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": ""
+    },
+    {
+      "number": "086",
+      "id": "pz_zthrone",
+      "sourceRelease": "ASTRA_II_B12",
+      "sourceDriveId": "1eW_tilKs5y1SvJNLst0gMG5TgOATlju2",
+      "sourceSha256": "8012146bb270e2a172955395e5444d408e9a73ee253e0c11a5281431ce568c57",
+      "state": "INTEGRATION_TESTED",
+      "importStatus": "IMPORTED",
+      "integrationStatus": "INTEGRATED",
+      "logic": "PASS",
+      "chromium": {
+        "number": "086",
+        "id": "pz_zthrone",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": []
+      },
+      "webkit": {
+        "number": "086",
+        "id": "pz_zthrone",
+        "libraryStart": "PASS",
+        "hint": "PASS",
+        "reset": "PASS",
+        "error": "PASS",
+        "legalUIWin": "PASS",
+        "partialAfterBrowserRestart": "PASS",
+        "successAfterBrowserRestart": "PASS",
+        "noDuplicateReward": "PASS",
+        "campaignProgressUntouched": "PASS",
+        "playwrightErrors": []
+      },
+      "assets": 9,
+      "audioAudibility": "NOT_EXECUTED",
+      "physicalIPhone": "NOT_EXECUTED",
+      "humanDifficultyCalibration": "NOT_EXECUTED",
+      "runtimeCommit": "211893a1d153b5fe301ab529682b52d225784155",
+      "evidence": [
+        "https://drive.google.com/file/d/1mONOHSyKgNXPmvCqGS4widcKJ5QqssAQ/view",
+        "https://drive.google.com/file/d/1EmdnTuEK33NpYThABAZJOzoYkWM6fF20/view"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": "",
+      "pointerCancelRetest": {
+        "chromium": "CDP_TOUCH_CANCEL_PASS",
+        "webkit": "DOM_POINTER_CANCEL_PASS"
+      },
+      "pointerCancelEvidence": "https://drive.google.com/file/d/1HFfCaKUZF_U71ZNXlVfBNlMre5GIip5x/view"
+    }
+  ],
+  "reconciledCentralBase": "4e77d7670e33d2239a154e161c026adb3db0511d",
+  "fullOriginalCoreAndIntegrationRun": "121/121 PASS",
+  "integratedRuntimeCheckpoint": "211893a1d153b5fe301ab529682b52d225784155",
+  "projectZeroFoundation": "de3d7c89d4d799d118b44590d49b8eaf1edf5cc0",
+  "currentScope": "READY_FOR_INDEPENDENT_QA",
+  "activeSourcePackages": 19,
+  "importedAssets": 829,
+  "fullLegalUiWins": {
+    "chromium": 86,
+    "webkit": 86
+  },
+  "technicalErrorExceptions": [
+    "003",
+    "049"
+  ]
+}

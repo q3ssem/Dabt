@@ -3,6 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test 09_QA/core.test.js"
+    "test": "node --test 09_QA/core.test.js",
+    "test:dragonwar1": "node --test 09_QA/dragonwar1.test.mjs",
+    "test:all": "node --test 09_QA/core.test.js 09_QA/dragonwar1.test.mjs"
   }
 }

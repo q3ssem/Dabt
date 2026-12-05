@@ -1,0 +1,12 @@
+{
+  "number": "052",
+  "historicalId": "pz_rid",
+  "sourceRelease": "OWNER_VISUAL_V15",
+  "sourceDriveId": "1A9o3YK30B0f-LelZy6MiN2RYpJkYqilF",
+  "packageSha256": "b5af7e39b9b4ad445aaa1e94572c8e8288277201edcb4decf7b39d2da29aae96",
+  "engineSha256": "3f2f4281038b7615a640eeca766cd93589199304ebf42e8dbe6b98fd5782fd67",
+  "definitionSha256": "8f2c82e9ee58b0aad776d2648084eab16e6b9cc7cc769874281b0daf7ec431f5",
+  "legacySaveKeys": [
+    "mindlab6:clean:R01:pz_rid"
+  ]
+}

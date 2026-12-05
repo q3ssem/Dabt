@@ -6,6 +6,7 @@ export function resolveRoute(hash,data){
  if(rest.length)return {page:'home'};
  if(topPages.has(page)&&id===undefined)return {page};
  if(!id||!validId.test(id))return {page:'home'};
+ if(page==='puzzle'&&data.puzzles.some(p=>p.id===id&&p.visibility==='normal'))return {page,id};
  if(page==='chapter'&&[...data.campaign,...data.sideJourneys].some(c=>c.id===id))return {page,id};
  if(page==='section'&&data.sections.some(s=>s.id===id&&s.visibility==='normal'))return {page,id};
  return {page:'home'};

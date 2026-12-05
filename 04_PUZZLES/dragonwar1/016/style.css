@@ -1,0 +1,24 @@
+@font-face{font-family:Tajawal;src:url('assets/tajawal-arabic-400-normal.woff2')}@font-face{font-family:Tajawal;font-weight:700;src:url('assets/tajawal-arabic-700-normal.woff2')}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:#f5f1e7;color:#3d493a;font-family:Tajawal,sans-serif}body{overflow:hidden;touch-action:manipulation}#app{position:absolute;inset:max(59px,env(safe-area-inset-top)) 0 max(34px,env(safe-area-inset-bottom));display:flex;flex-direction:column;padding:8px 14px 6px;gap:8px}header{height:61px;flex:none;display:flex;align-items:center;gap:12px}h1{font-size:24px;line-height:1.2;margin:0 0 5px}#badge{font-size:12px;color:#786b53}.hero{width:52px;height:56px;flex:none}.hero svg{width:100%;height:100%}main{flex:1;min-height:0}button{font-family:inherit;font-size:14px;color:inherit;min-width:44px;min-height:44px;touch-action:manipulation;cursor:pointer}button:focus-visible{outline:3px solid #946f32;outline-offset:2px}button:disabled{cursor:default}.rule{font-size:14px;line-height:1.45;margin:0 0 10px}#feedback{min-height:42px;flex:none;margin:0;font-size:14px;line-height:1.35;display:flex;align-items:center}#feedback[data-phase=error]{color:#9b4b32}#feedback[data-phase=success]{color:#356b4a;font-weight:700}#storage-note{font-size:12px;line-height:1.2;flex:none;min-height:0;margin:0;color:#98412e}footer{flex:none;display:flex;gap:8px;min-height:48px}footer button{border:1px solid #a6ad8e;border-radius:9px;background:#e4e7d4;padding:8px 14px;flex:1}footer #check{flex:1.7;background:#dce6cf}footer button:disabled{opacity:.55}
+
+.echo{color:#355d63}.echo-map{direction:ltr;display:grid;grid-template-columns:repeat(8,46px);gap:1px;width:375px;margin:14px auto 12px}.echo-cell{position:relative;width:46px;height:46px;min-height:46px;background:#eee5ce url(assets/floor.png) center/cover;border:0;padding:0;border-radius:5px;overflow:hidden}.echo-cell img{width:44px;height:44px;object-fit:contain}.echo-cell.selected{outline:3px solid #9e6736;outline-offset:-3px}.echo-cell.rock{background:transparent}.distance{font-size:16px;color:#364d4d;text-shadow:0 0 2px #fff8e5}.listener-tag{position:absolute;right:1px;bottom:0;padding:0 3px;background:#f7efd9;font-size:13px;font-weight:700}.listeners{display:flex;gap:6px;align-items:stretch}.listeners button{flex:1;min-height:54px;background:#e2e8d9;border:1px solid #9cae9b;border-radius:9px;padding:6px 3px;font-size:14px}.listeners button.mute{flex:0 0 48px;font-size:12px}.listeners .selected{border:2px solid #9b703a}.echo-note{font-size:14px;line-height:1.6;margin-top:13px}
+
+/* DragonWar1 targets iPhone 16 Plus portrait, 430 x 932 CSS points. */
+html { color-scheme: light; background: #f5efdf; }
+body { position: relative; width: 430px; min-width: 430px; height: 932px; margin: 0 auto; overflow: hidden; }
+button, select, input { touch-action: manipulation; }
+
+#app { inset: 59px 0 34px; padding: 8px 14px 6px; }
+main { overflow-y: auto; overflow-x: hidden; scrollbar-width: thin; overscroll-behavior: contain; }
+.rule { font-size: 15px; }
+#feedback { padding: 7px 10px; border-inline-start: 3px solid #a78b54; background: #ebe7d5; border-radius: 7px; }
+footer button { font-size: 15px; }
+footer #check { background: #285e59; color: #fff9e6; }
+
+.echo-map { border: 2px solid #b4a07a; border-radius: 10px; overflow: hidden; box-sizing: content-box; }
+.echo-cell { border: 1px solid #b6a18055; }
+.echo-cell.selected { background-color: #e2b961; box-shadow: inset 0 0 0 3px #976936; }
+.listeners button { font-size: 15px; }
+.echo-note { font-size: 15px; }
+
+.echo-cell.rock{background:#d9d6c9}.echo-cell.selected{outline:3px solid #285f63;outline-offset:-3px;background:#f4e6ab}.echo-cell.selected::after{content:'◎';position:absolute;inset:0;display:grid;place-items:center;font-size:30px;color:#205359;pointer-events:none}.echo-cell.selected .distance{position:relative;z-index:1;background:#fff4cf;font-size:12px;align-self:end}.echo-cell .listener-tag{background:#fff2d1;border:1px solid #72634a;color:#293e37;font-size:14px}.echo-map{border-color:#756e56}

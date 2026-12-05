@@ -1,0 +1,212 @@
+{
+  "011": [
+    {
+      "type": "add",
+      "id": "L0"
+    },
+    {
+      "type": "add",
+      "id": "V2"
+    },
+    {
+      "type": "add",
+      "id": "L1"
+    },
+    {
+      "type": "add",
+      "id": "F1"
+    },
+    {
+      "type": "add",
+      "id": "L2"
+    },
+    {
+      "type": "add",
+      "id": "V0"
+    },
+    {
+      "type": "add",
+      "id": "L3"
+    },
+    {
+      "type": "add",
+      "id": "F0"
+    },
+    {
+      "type": "add",
+      "id": "L4"
+    },
+    {
+      "type": "add",
+      "id": "V1"
+    },
+    {
+      "type": "add",
+      "id": "L5"
+    }
+  ],
+  "012": [
+    {
+      "type": "toggle",
+      "index": 2
+    },
+    {
+      "type": "toggle",
+      "index": 4
+    },
+    {
+      "type": "toggle",
+      "index": 6
+    },
+    {
+      "type": "toggle",
+      "index": 7
+    },
+    {
+      "type": "toggle",
+      "index": 8
+    },
+    {
+      "type": "toggle",
+      "index": 9
+    },
+    {
+      "type": "toggle",
+      "index": 11
+    },
+    {
+      "type": "toggle",
+      "index": 12
+    },
+    {
+      "type": "toggle",
+      "index": 13
+    },
+    {
+      "type": "toggle",
+      "index": 15
+    },
+    {
+      "type": "check"
+    }
+  ],
+  "013": [
+    {
+      "type": "assign",
+      "field": "captains",
+      "row": 0,
+      "value": 2
+    },
+    {
+      "type": "assign",
+      "field": "captains",
+      "row": 1,
+      "value": 4
+    },
+    {
+      "type": "assign",
+      "field": "captains",
+      "row": 2,
+      "value": 0
+    },
+    {
+      "type": "assign",
+      "field": "captains",
+      "row": 3,
+      "value": 3
+    },
+    {
+      "type": "assign",
+      "field": "captains",
+      "row": 4,
+      "value": 1
+    },
+    {
+      "type": "assign",
+      "field": "fates",
+      "row": 0,
+      "value": 3
+    },
+    {
+      "type": "assign",
+      "field": "fates",
+      "row": 1,
+      "value": 0
+    },
+    {
+      "type": "assign",
+      "field": "fates",
+      "row": 2,
+      "value": 4
+    },
+    {
+      "type": "assign",
+      "field": "fates",
+      "row": 3,
+      "value": 1
+    },
+    {
+      "type": "assign",
+      "field": "fates",
+      "row": 4,
+      "value": 2
+    },
+    {
+      "type": "check"
+    }
+  ],
+  "014": [
+    {
+      "kind": "select",
+      "index": 3
+    },
+    {
+      "kind": "check"
+    }
+  ],
+  "015": [
+    {
+      "kind": "ship",
+      "index": 0
+    },
+    {
+      "kind": "object",
+      "index": 2
+    },
+    {
+      "kind": "ship",
+      "index": 1
+    },
+    {
+      "kind": "object",
+      "index": 0
+    },
+    {
+      "kind": "ship",
+      "index": 2
+    },
+    {
+      "kind": "object",
+      "index": 4
+    },
+    {
+      "kind": "ship",
+      "index": 3
+    },
+    {
+      "kind": "object",
+      "index": 3
+    },
+    {
+      "kind": "ship",
+      "index": 4
+    },
+    {
+      "kind": "object",
+      "index": 1
+    },
+    {
+      "kind": "check"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "number": "018",
+  "historicalId": "pz_aring",
+  "sourceRelease": "R04",
+  "sourceDriveId": "1JpT6OJGIdgLDuSamwWujfFNRPPVcT9GN",
+  "packageSha256": "7b4de9e3935be1858bef3787e451fefc14bdafb1fa7834422e3859fa4e085885",
+  "engineSha256": "aa0255697905cdcfb2e80ad51a5c63ffa48aa348af84ca9331de62832dbdc97a",
+  "legacySaveKeys": [
+    "mindlab-rebuild/pz_aring/pilot/v1"
+  ]
+}

@@ -1,0 +1,13 @@
+export function makeGame(definition){
+ const side=definition.size,blocked=new Set(definition.rocks),posts=definition.listeners.map(l=>l.cell);
+ function soundField(origin){const distance=Array(side*side).fill(null),queue=[origin];distance[origin]=0;for(let cursor=0;cursor<queue.length;cursor++){const cell=queue[cursor],x=cell%side,y=Math.floor(cell/side);for(const [dx,dy] of [[1,0],[0,1],[-1,0],[0,-1]]){const nx=x+dx,ny=y+dy;if(nx<0||ny<0||nx>=side||ny>=side)continue;const next=ny*side+nx;if(!blocked.has(next)&&distance[next]===null){distance[next]=distance[cell]+1;queue.push(next)}}}return distance}
+ const fields=posts.map(soundField);let selected=null,watch=null,heard=[],muted=false,won=false,phase='start',notice='قارن أزمنة الوصول الثلاثة؛ الصوت يسير في الخانات المفتوحة ولا يعبر الصخر.';
+ function snapshot(){return structuredClone({selected,watch,heard,muted,won,phase,notice,definition,field:watch===null?null:fields[watch]})}
+ function act(a){if(!a||typeof a.kind!=='string')return false;if(a.kind==='mute'){muted=!muted;return true}if(won)return false;
+  if(a.kind==='watch'){if(!Number.isInteger(a.index)||a.index<0||a.index>=posts.length)return false;watch=a.index;if(!heard.includes(watch))heard.push(watch);phase='interact';notice='قياس '+definition.listeners[watch].label+': زمن الوصول المطلوب '+definition.listeners[watch].delay+' خطوات. الأرقام على الأرض هي المسافات الفعلية منه.';return true}
+  if(a.kind==='pick'){if(!Number.isInteger(a.index)||a.index<0||a.index>=side*side)return false;if(blocked.has(a.index)||posts.includes(a.index)){notice='لا يمكن أن يكون المصدر داخل صخرة أو موضع مستمع.';phase='error';return true}selected=a.index;phase='interact';notice='اخترت موضعًا؛ قارنه بأزمنة المستمعين قبل التحقق.';return true}
+  if(a.kind==='hint'){phase='hint';if(selected===null)notice=heard.length<3?'كل قياس يترك عدة أماكن محتملة؛ اجمع القياسات الثلاثة، ولا تعتمد على المسافة المستقيمة.':'ابحث عن خانة واحدة تحقق الأزمنة الثلاثة معًا، مع الالتفاف حول الصخر.';else{const match=fields.filter((f,i)=>f[selected]===definition.listeners[i].delay).length;notice=match===0?'موضعك لا يطابق أي زمن مسجل؛ ابدأ بقياس واحد ثم تقاطعه مع الثاني.':'موضعك يطابق '+match+' من ثلاثة أزمنة؛ راجع الالتفاف حول الصخر في القياسات الأخرى.';}return true}
+  if(a.kind==='check'){if(selected===null){notice='المس خانة مفتوحة لتحدد فرضيتك.';phase='error';return true}const match=fields.map((f,i)=>f[selected]===definition.listeners[i].delay);won=match.every(Boolean);phase=won?'success':'error';notice=won?'التقت الأصداء عند المصدر.':'هذا الموضع يوافق '+match.filter(Boolean).length+' من القياسات الثلاثة.';return true}return false;
+ }
+ return Object.freeze({act,snapshot});
+}

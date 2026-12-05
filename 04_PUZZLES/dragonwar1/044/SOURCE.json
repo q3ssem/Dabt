@@ -1,0 +1,12 @@
+{
+  "number": "044",
+  "historicalId": "pz_plast",
+  "sourceRelease": "ASTRA_II_B04",
+  "sourceDriveId": "14fiNhgNT2voy7wk8BLbevZbS92YxhcPS",
+  "packageSha256": "f0e13e814b9ffdd4495d4462e8c7713b050de33a0fe5fe375bcb7f0a7449b8d5",
+  "engineSha256": "caf12d121670f06644625b2cff6b022eb69f28bb827cf6f068dc613963499f92",
+  "definitionSha256": "db35682f0aecd1459036f0e7d5976d7f6129129c3d305f6fff3a91ab6f127336",
+  "legacySaveKeys": [
+    "mindlab6:experimental-rebuild:work:pz_plast:R01:L01"
+  ]
+}

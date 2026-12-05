@@ -1,0 +1,12 @@
+{
+  "number": "045",
+  "historicalId": "pz_pliar",
+  "sourceRelease": "ASTRA_II_B04",
+  "sourceDriveId": "14fiNhgNT2voy7wk8BLbevZbS92YxhcPS",
+  "packageSha256": "f0e13e814b9ffdd4495d4462e8c7713b050de33a0fe5fe375bcb7f0a7449b8d5",
+  "engineSha256": "caf12d121670f06644625b2cff6b022eb69f28bb827cf6f068dc613963499f92",
+  "definitionSha256": "27d9c6ce4c6ac0db796e57a356e89b8f85aa0af8f74f7274b12dd9dffdf99bb7",
+  "legacySaveKeys": [
+    "mindlab6:experimental-rebuild:work:pz_pliar:R01:L01"
+  ]
+}

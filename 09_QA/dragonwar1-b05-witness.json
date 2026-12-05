@@ -1,0 +1,25 @@
+{
+  "020": [
+    {
+      "type": "hour",
+      "args": [
+        0
+      ]
+    },
+    {
+      "type": "hour",
+      "args": [
+        1
+      ]
+    },
+    {
+      "type": "pick",
+      "args": [
+        45
+      ]
+    },
+    {
+      "type": "check"
+    }
+  ]
+}

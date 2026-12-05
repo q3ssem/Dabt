@@ -1,0 +1,15 @@
+{
+  "rootFolderId": "1S7ZD9vK0y2ElzLuezKWtFJ6tbIhMAcKa",
+  "checkpoints": [
+    {
+      "commit": "99ecb09",
+      "zip": "15yCDC-nVVhRB7vxUVg0ApAMLXngFoaGy",
+      "bundle": "1YU8FFkhNaD1BRrWbarM3dWz5b9FYDOCY"
+    },
+    {
+      "commit": "e5e4528",
+      "zip": "1A8sBc19PiAzZvPoqtBCaemc2RMAaa4OR",
+      "bundle": "1re64yu9m75EhmYIFPSRmxUjtPpped57x"
+    }
+  ]
+}

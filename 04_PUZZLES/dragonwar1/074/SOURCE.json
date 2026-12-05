@@ -1,0 +1,12 @@
+{
+  "number": "074",
+  "historicalId": "pz_ydoor",
+  "sourceRelease": "ASTRA_II_B10",
+  "sourceDriveId": "1fjary2wmlKvaKFO201t14jILLUR8QkCa",
+  "packageSha256": "23db55eb036d651d2c156705e6a007a56ab4973fac0d776a6d0d3fa2f115bc01",
+  "engineSha256": "a8e83824d55a8227caff3807079081610ea127538f9c56b457a51736425f46f5",
+  "definitionSha256": "3ddbd81a239065340a27926228da501ae69d834f3e90158c591b494dbc0e6994",
+  "legacySaveKeys": [
+    "mindlab6:experimental-rebuild:work:pz_ydoor:R01"
+  ]
+}

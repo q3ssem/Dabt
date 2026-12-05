@@ -1,7 +1,7 @@
 {
   "project": "MindLab 6 Project Zero",
   "phase": "G03 — content-independent navigation and catalog validation",
-  "puzzlesImported": 0,
+  "puzzlesImported": 86,
   "coreImplemented": "session host, scoped resources, registry, audio, persistence, recoverable pending completion",
   "application": "RTL shell, light presentation, chapter cover slots with pending art fallback, public catalog search and result count, library achievement projection, journal empty shelves, distinct side-journey return",
   "catalog": "planning plus standalone digest verification",
@@ -232,5 +232,32 @@
     "method": "GitHub Actions job logs and Drive metadata; no new local execution",
     "activePuzzleImports": "0 per project state; no import performed in this handover",
     "decision": "One D8 target level, light only; see governance constitution and Design Cards Rev 02 (2026-12-03). No self-approval."
+  },
+  "dragonwar1Integration": {
+    "status": "READY_FOR_INDEPENDENT_QA",
+    "range": "001–086",
+    "remainingRange": null,
+    "branch": "integration/dragon-war-i-v15",
+    "baseCommit": "de3d7c89d4d799d118b44590d49b8eaf1edf5cc0",
+    "node": "133/133 PASS",
+    "chromium": "86/86 legal UI wins",
+    "webkit": "86/86 legal UI wins",
+    "independentApproval": "PENDING",
+    "githubPush": "Last verified remote head through 060. Write authorization pending in this execution environment.",
+    "resumeFile": "01_HANDOFF/DRAGONWAR1_INTEGRATION_HANDOFF.md",
+    "centralBaseReviewed": "4e77d7670e33d2239a154e161c026adb3db0511d",
+    "integrationRuntimeCommit": "211893a",
+    "githubVerifiedHead": "481a70eb5437003aa9c62ffb477636c049a9fad6",
+    "runtimeEvidence": {
+      "fullBatchRuntime": "211893a1d153b5fe301ab529682b52d225784155",
+      "reconciledCentralBase": "4e77d7670e33d2239a154e161c026adb3db0511d",
+      "evidenceFolder": "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+    },
+    "sourcePackages": 19,
+    "assetCount": 829,
+    "physicalIPhone": "NOT_EXECUTED",
+    "audioAudibility": "NOT_EXECUTED",
+    "humanDifficultyD8": "NOT_EXECUTED",
+    "pointerCancel": "004, 030, 086"
   }
 }
