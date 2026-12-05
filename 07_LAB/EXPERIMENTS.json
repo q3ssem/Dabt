@@ -1,1 +1,65 @@
-[]
+[
+  {
+    "id": "NEUROGENESIS_R02",
+    "hypothesis": "Six distinct candidate loops can generate valid bounded research rounds",
+    "status": "RULE_MODEL_PASS_HUMAN_QA_PENDING",
+    "evidence": "07_LAB/NEUROGENESIS/R02/EVIDENCE.json",
+    "decision": "advance to isolated playable prototype research; no production approval"
+  },
+  {
+    "id": "NEUROGENESIS_R03",
+    "hypothesis": "Six rule models can support playable short prototype loops",
+    "status": "IMPLEMENTED_PENDING_CI_AND_HUMAN_QA",
+    "evidence": "07_LAB/NEUROGENESIS/R03/README.md",
+    "decision": "review real UI witness and human pilot before art or production approval"
+  },
+  {
+    "id": "NEUROGENESIS_R04",
+    "hypothesis": "Correcting inference leakage and filtering trivial rounds yields stronger candidate mechanics",
+    "status": "BROWSER_PASS_HUMAN_AND_ART_QA_PENDING",
+    "evidence": "07_LAB/NEUROGENESIS/R04/COURT_REPORT.md",
+    "decision": "hold production; independently validate revised browser evidence and human replay"
+  },
+  {
+    "id": "NEUROGENESIS_WAVE_2",
+    "hypothesis": "Six additional distinct game loops can generate valid research rounds",
+    "status": "BROWSER_PASS_CREATIVE_REVIEW_OPEN",
+    "evidence": "07_LAB/NEUROGENESIS/WAVE_2/EVIDENCE.json",
+    "decision": "Retain all six for comparative research; address per-game court blockers before production."
+  },
+  {
+    "id": "NEUROGENESIS_WAVE_3",
+    "hypothesis": "Five additional distinct mechanics generate valid bounded research rounds",
+    "status": "BROWSER_PASS_CREATIVE_REVIEW_OPEN",
+    "evidence": "07_LAB/NEUROGENESIS/WAVE_3/EVIDENCE.json",
+    "decision": "Five research candidates retained for provisional portfolio; see Supreme Court."
+  },
+  {
+    "id": "NEUROGENESIS_SUPREME_COURT",
+    "hypothesis": "A smaller portfolio with distinct mechanic families is preferable to preserving all 25 entries independently",
+    "status": "PROVISIONAL_VERDICT_OWNER_AND_HUMAN_QA_PENDING",
+    "evidence": "07_LAB/NEUROGENESIS/SUPREME_COURT/VERDICT.json",
+    "decision": "16 proposed production candidates, four modes to investigate, two challengers, three deferred; no deletions or production approval"
+  },
+  {
+    "id": "NEUROGENESIS_CHALLENGERS",
+    "status": "BROWSER_PASS_HUMAN_AND_ART_QA_PENDING",
+    "hypothesis": "Dual visual updating and predictive timing provide distinguishable candidate loops",
+    "evidence": "07_LAB/NEUROGENESIS/CHALLENGERS/EVIDENCE.json",
+    "decision": "Run 47424340456 passed both browsers; practice wins, wrong outcome, timed animation interruption, geometry. No full timed ring win or human approval."
+  },
+  {
+    "id": "NEUROGENESIS_MASTER",
+    "status": "DRAFT_NOT_ASSIGNED",
+    "hypothesis": "Production can be prepared with a common creative reference without changing core or approving roster",
+    "evidence": "07_LAB/NEUROGENESIS/MASTER/MASTER.md",
+    "decision": "owner and human gates before production assignment"
+  },
+  {
+    "id": "NEUROGENESIS_ART_PREPRODUCTION",
+    "status": "ART_BRIEFS_AND_PILOT_PLAN_DRAFT",
+    "hypothesis": "Distinct original art and controlled comparisons can resolve remaining creative gates",
+    "evidence": "07_LAB/NEUROGENESIS/MASTER/ART_BIBLE_R01.md",
+    "decision": "No final assets; owner review of style and roster, human testing before final approval."
+  }
+]

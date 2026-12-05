@@ -1,0 +1,17 @@
+{
+  "status": "SAMPLED_MODEL_PASS",
+  "seedLevelCases": 3000,
+  "gameCaseChecks": 15000,
+  "execution": "actual JS model bodies executed",
+  "limitations": [
+    "no Wave3 UI",
+    "driver discrete baseline, not continuous",
+    "estimate display timing not measured",
+    "human and physical-device QA pending"
+  ],
+  "wave2": {
+    "run": 47420335411,
+    "node": "53/53 PASS",
+    "browsers": "IN_PROGRESS at check"
+  }
+}

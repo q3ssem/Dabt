@@ -21,6 +21,8 @@ jobs:
           else
             npm test
           fi
+      - name: Neurogenesis research models and sessions
+        run: node --test 07_LAB/NEUROGENESIS/R02/models.test.mjs 07_LAB/NEUROGENESIS/R03/session.test.mjs 07_LAB/NEUROGENESIS/R04/session.test.mjs 07_LAB/NEUROGENESIS/WAVE_2/models.test.mjs 07_LAB/NEUROGENESIS/WAVE_2/session.test.mjs 07_LAB/NEUROGENESIS/WAVE_3/models.test.mjs 07_LAB/NEUROGENESIS/WAVE_3/session.test.mjs 07_LAB/NEUROGENESIS/CHALLENGERS/session.test.mjs
   browser:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
@@ -45,3 +47,62 @@ jobs:
             sleep 1
           done
           /tmp/mindlab-qa/bin/python 09_QA/browser_qa.py ${{ matrix.engine }}
+          /tmp/mindlab-qa/bin/python 09_QA/shell_qa.py ${{ matrix.engine }}
+          /tmp/mindlab-qa/bin/python 07_LAB/NEUROGENESIS/R03/browser_qa.py ${{ matrix.engine }}
+          /tmp/mindlab-qa/bin/python 07_LAB/NEUROGENESIS/R04/browser_qa.py ${{ matrix.engine }}
+          /tmp/mindlab-qa/bin/python 07_LAB/NEUROGENESIS/WAVE_2/browser_qa.py ${{ matrix.engine }}
+          /tmp/mindlab-qa/bin/python 07_LAB/NEUROGENESIS/WAVE_3/browser_qa.py ${{ matrix.engine }}
+          /tmp/mindlab-qa/bin/python 07_LAB/NEUROGENESIS/CHALLENGERS/browser_qa.py ${{ matrix.engine }}
+      - name: Preserve G03 shell evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: g03-shell-${{ matrix.engine }}
+          path: qa-shell-evidence/${{ matrix.engine }}
+          if-no-files-found: warn
+          retention-days: 30
+
+      - name: Preserve Neurogenesis research evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: neurogenesis-r03-${{ matrix.engine }}
+          path: qa-neuro-evidence/${{ matrix.engine }}
+          if-no-files-found: warn
+          retention-days: 30
+
+      - name: Preserve R04 court evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: neurogenesis-r04-${{ matrix.engine }}
+          path: qa-neuro-court-evidence/${{ matrix.engine }}
+          if-no-files-found: warn
+          retention-days: 30
+
+      - name: Preserve Wave 2 research evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: neurogenesis-wave2-${{ matrix.engine }}
+          path: qa-neuro-wave2-evidence/${{ matrix.engine }}
+          if-no-files-found: warn
+          retention-days: 30
+
+      - name: Preserve Wave 3 research evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: neurogenesis-wave3-${{ matrix.engine }}
+          path: qa-neuro-wave3-evidence/${{ matrix.engine }}
+          if-no-files-found: warn
+          retention-days: 30
+
+      - name: Preserve challenger research evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: neurogenesis-challengers-${{ matrix.engine }}
+          path: qa-neuro-challengers/${{ matrix.engine }}
+          if-no-files-found: warn
+          retention-days: 30

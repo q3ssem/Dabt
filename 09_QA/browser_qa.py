@@ -99,6 +99,10 @@ with sync_playwright() as p, tempfile.TemporaryDirectory() as profile:
             expect(page.locator('.station')).to_have_count(count)
             assert page.locator('.station-grid').evaluate("el=>getComputedStyle(el).gridTemplateColumns.split(' ').length")==4
             page.locator('.back').tap()
+            if index==3:
+                expect(page.locator('main h2')).to_have_text('رحلة جانبية')
+            else:
+                expect(page.locator('main h2')).to_have_text('رحلة الكنز')
         page.locator('nav [data-page="library"]').tap()
         expect(page.locator('.card')).to_have_count(6)
         for index,count in enumerate([9,10,8,11,19,21]):
@@ -109,6 +113,7 @@ with sync_playwright() as p, tempfile.TemporaryDirectory() as profile:
         search=page.locator('input[type="search"]')
         search.fill('الليزر')
         expect(page.locator('.search-item')).to_have_count(1)
+        expect(page.locator('.search-status')).to_be_visible()
         page.locator('.search-item').tap()
         expect(page.locator('main h2')).to_have_text('حركة ومسارات')
         page.go_back()
@@ -120,6 +125,12 @@ with sync_playwright() as p, tempfile.TemporaryDirectory() as profile:
         page.locator('nav [data-page="campaign"]').tap()
         page.get_by_role('button',name='دفتر الرحلة والأدلة').tap()
         expect(page.locator('main h2')).to_have_text('دفتر الرحلة والأدلة')
+        expect(page.locator('.journal-shelf')).to_have_count(3)
+        page.locator('nav [data-page="home"]').tap()
+        page.get_by_role('button',name='دفتر التقدم',exact=False).tap()
+        expect(page.locator('.progress-summary')).to_be_visible()
+        expect(page.locator('.achievement-list')).to_have_count(0)
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
         page.locator('nav [data-page="brain"]').tap()
         expect(page.locator('main h2')).to_have_text('ألعاب العقل')
         page.locator('#sound').tap()

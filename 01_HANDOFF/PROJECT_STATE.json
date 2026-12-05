@@ -1,9 +1,9 @@
 {
   "project": "MindLab 6 Project Zero",
-  "phase": "DragonWar1 V15 integration through 086",
+  "phase": "G03 — content-independent navigation and catalog validation",
   "puzzlesImported": 86,
   "coreImplemented": "session host, scoped resources, registry, audio, persistence, recoverable pending completion",
-  "application": "RTL shell, public catalog search, browser routes, six library sections, chapter grids, journal placeholder",
+  "application": "RTL shell, light presentation, chapter cover slots with pending art fallback, public catalog search and result count, library achievement projection, journal empty shelves, distinct side-journey return",
   "catalog": "planning plus standalone digest verification",
   "testsExecuted": true,
   "testEvidence": {
@@ -44,7 +44,7 @@
   "physicalDevice": "NOT_EXECUTED",
   "memoryMeasurement": "NOT_EXECUTED",
   "release": "not-published",
-  "next": "Verify GitHub head and submit to independent review. See handoff for device and qualitative checks.",
+  "next": "Check increment 03 shell evidence and browser results. Reconcile Work application and progress contracts before runtime wiring. Do not approve placeholder covers or publish.",
   "g03": {
     "puzzleIdentities": 86,
     "historicalVisible": 72,
@@ -148,7 +148,7 @@
     ],
     "puzzlesImported": 0,
     "scopeNote": "86 library identities plus 21 distinct Seven Seas and 24 side stations; workshop coverage and engine reuse must be verified; no import",
-    "next": "G03: visual shell, data-driven chapter covers, accessibility and independent station progression contract; define host touch/action integration and adapter contract before importing Seven Seas candidates. Keep candidate R03 unchanged; independent HTTP and actual iPhone QA pending. Side journey story redesign can proceed independently; do not freeze story or characters without owner approval.",
+    "next": "Check increment 03 shell evidence and browser results. Reconcile Work application and progress contracts before runtime wiring. Do not approve placeholder covers or publish.",
     "latestAudit": {
       "candidate": "SEVEN_SEAS_REVIEW_CANDIDATE_R03.zip",
       "report": "09_QA/SEVEN_SEAS_R03_INDEPENDENT_AUDIT.json",
@@ -168,6 +168,62 @@
       "stations": 24,
       "proposedBatches": 8,
       "status": "story-redesign-brief-only; production not verified"
+    },
+    "presentation": {
+      "revision": "G03 shell increment 01",
+      "status": "CI_PASS",
+      "coverArt": "PENDING_OWNER_APPROVED_ASSETS",
+      "stationProgress": "READ_PROJECTION_IMPLEMENTED_NOT_WIRED",
+      "sourceRegistry": "01_HANDOFF/SOURCE_REGISTRY.json",
+      "coreContracts": "unchanged",
+      "newTests": "3 node cases and expanded browser navigation checks; not yet executed for this commit",
+      "verifiedRun": {
+        "commit": "d1e54f30cb37acac697b429df994ec49a46096cf",
+        "run": 47404093469,
+        "tests": 34,
+        "passed": 34,
+        "failed": 0,
+        "skipped": 0,
+        "chromium": "PASS",
+        "webkit": "PASS"
+      }
+    },
+    "journeyProjection": {
+      "revision": "G03 increment 02",
+      "module": "03_APPLICATION/journey-progress.js",
+      "contract": "03_APPLICATION/content/journey-contract.json",
+      "approvedBindings": 0,
+      "testsAdded": 9,
+      "status": "NODE_PASS_BROWSER_PENDING_LAST_CHECK",
+      "limitations": "No receipt issuance, storage, unlock, reward or production wiring. Synthetic bindings only. Actual proof authenticity must be enforced by host/service.",
+      "verifiedRun": {
+        "commit": "d96a1c612bc5f63071bb2e70a5f4cae8e16f975a",
+        "run": 47405525119,
+        "tests": 43,
+        "passed": 43,
+        "failed": 0,
+        "skipped": 0,
+        "chromium": "PASS",
+        "webkit": "IN_PROGRESS_AT_CHECK"
+      }
+    },
+    "integrationBoundary": {
+      "branch": "integration/dragon-war-i-v15",
+      "reportedIntegrated": "001–034",
+      "source": "01_HANDOFF/DRAGONWAR1_INTEGRATION_HANDOFF.md on integration branch",
+      "comparison": "11 ahead, 1 behind at inspection; host/progress/app conflicts require review; no merge",
+      "verification": "Read workshop handoff, not independent replay"
+    },
+    "shellPolish": {
+      "revision": "G03 increment 03",
+      "status": "IMPLEMENTED_PENDING_CI",
+      "style": "03_APPLICATION/shell-polish.css",
+      "scope": "catalog/application shell only",
+      "evidence": "09_QA/shell_qa.py",
+      "plannedRouteViewportChecksPerBrowser": 40,
+      "plannedScreenshotsPerBrowser": 10,
+      "physicalDevice": "NOT_EXECUTED",
+      "coverArt": "PENDING_OWNER_APPROVAL"
     }
   },
   "handoverVerification": {
@@ -183,11 +239,24 @@
     "remainingRange": null,
     "branch": "integration/dragon-war-i-v15",
     "baseCommit": "de3d7c89d4d799d118b44590d49b8eaf1edf5cc0",
-    "node": "121/121 PASS",
+    "node": "133/133 PASS",
     "chromium": "See per-puzzle integration matrix",
     "webkit": "See per-puzzle integration matrix",
     "independentApproval": "PENDING",
-    "githubPush": "Original 015 checkpoint verified on GitHub; later checkpoints recorded in Git and Drive",
-    "resumeFile": "01_HANDOFF/DRAGONWAR1_INTEGRATION_HANDOFF.md"
+    "githubPush": "Last verified remote head through 060. Write authorization pending in this execution environment.",
+    "resumeFile": "01_HANDOFF/DRAGONWAR1_INTEGRATION_HANDOFF.md",
+    "centralBaseReviewed": "4e77d7670e33d2239a154e161c026adb3db0511d",
+    "integrationRuntimeCommit": "211893a",
+    "githubVerifiedHead": "481a70eb5437003aa9c62ffb477636c049a9fad6",
+    "runtimeEvidence": {
+      "fullBatchRuntime": "211893a1d153b5fe301ab529682b52d225784155",
+      "reconciledCentralBase": "4e77d7670e33d2239a154e161c026adb3db0511d",
+      "evidenceFolder": "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+    },
+    "sourcePackages": 19,
+    "assetCount": 829,
+    "physicalIPhone": "NOT_EXECUTED",
+    "audioAudibility": "NOT_EXECUTED",
+    "humanDifficultyD8": "NOT_EXECUTED"
   }
 }

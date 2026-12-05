@@ -1,0 +1,36 @@
+{
+  "sourceCommit": "e73c8f3debf7fb91f044a58016452ab250948fde",
+  "run": 47424340456,
+  "node": {
+    "core": 43,
+    "lab": 16,
+    "pass": 59,
+    "fail": 0
+  },
+  "browsers": [
+    {
+      "engine": "chromium",
+      "conclusion": "success",
+      "artifact": 15888109193
+    },
+    {
+      "engine": "webkit",
+      "conclusion": "success",
+      "artifact": 15888289216
+    }
+  ],
+  "verifiedFrom": "GitHub Actions logs and artifact metadata",
+  "observed": [
+    "two practice wins per browser",
+    "wrong outcome",
+    "timed animation and interruption",
+    "four geometry samples per browser"
+  ],
+  "notVerified": [
+    "artifact image inspection",
+    "full timed ring win",
+    "physical iPhone",
+    "human enjoyment",
+    "final artwork"
+  ]
+}

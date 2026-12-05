@@ -17,12 +17,32 @@
       "sha256": "57a42ff32269c8d509b76d9dbf67d1e3b98774ad88972c877ad7b02b3c4ef2cd",
       "crc32": "ed05157e",
       "bytes": 56815695,
-      "file": "MINDLAB6_DRAGONWAR1_001-005_OWNER_V13.zip"
+      "file": "MINDLAB6_DRAGONWAR1_001-005_OWNER_V13.zip",
+      "verification": {
+        "range": "001–005",
+        "release": "OWNER_VISUAL_V13",
+        "driveId": "1iaYbOTel0cwRLJRp9LGOXKZqTKOw8yxc",
+        "bytes": 56815695,
+        "sha256": "57a42ff32269c8d509b76d9dbf67d1e3b98774ad88972c877ad7b02b3c4ef2cd",
+        "crc32": "ed05157e",
+        "bytesAndCrc": "PASS",
+        "v15Reference": "MATCH"
+      }
     },
     {
       "puzzles": "006–010",
       "release": "R03",
-      "driveId": "1j2jXmZbpL6BQ_CuxASDdP-zVogNunOLz"
+      "driveId": "1j2jXmZbpL6BQ_CuxASDdP-zVogNunOLz",
+      "verification": {
+        "range": "006–010",
+        "release": "R03",
+        "driveId": "1j2jXmZbpL6BQ_CuxASDdP-zVogNunOLz",
+        "bytes": 76710858,
+        "sha256": "27dc183d213d7e85c0ffde2979cd89b29865568a387d78703224c76c5b2c960b",
+        "crc32": "3271e96e",
+        "bytesAndCrc": "PASS",
+        "v15Reference": "NO_REFERENCE_COMPUTED"
+      }
     },
     {
       "puzzles": "011–015",
@@ -32,19 +52,49 @@
       "previousDriveId": "1E0kXNjfkIULBp0ROPkq9K3odBfjFHjl0",
       "sha256": "64a6da5814f79694dc480574f58bb7b24e4bf625652fe4356aa090dfabb122f4",
       "crc32": "d8df796e",
-      "bytes": 82540974
+      "bytes": 82540974,
+      "verification": {
+        "range": "011–015",
+        "release": "OWNER_VISUAL_V13",
+        "driveId": "1jBilnr9jkW6LOk_rE3RNIKiVqLtYA9Zs",
+        "bytes": 82540974,
+        "sha256": "64a6da5814f79694dc480574f58bb7b24e4bf625652fe4356aa090dfabb122f4",
+        "crc32": "d8df796e",
+        "bytesAndCrc": "PASS",
+        "v15Reference": "MATCH"
+      }
     },
     {
       "puzzles": "016–019",
       "release": "R04",
       "driveId": "1JpT6OJGIdgLDuSamwWujfFNRPPVcT9GN",
-      "file": "MINDLAB6_ASTRA_016-019_R04.zip"
+      "file": "MINDLAB6_ASTRA_016-019_R04.zip",
+      "verification": {
+        "range": "016–019",
+        "release": "R04",
+        "driveId": "1JpT6OJGIdgLDuSamwWujfFNRPPVcT9GN",
+        "bytes": 55587351,
+        "sha256": "7b4de9e3935be1858bef3787e451fefc14bdafb1fa7834422e3859fa4e085885",
+        "crc32": "c47c9596",
+        "bytesAndCrc": "PASS",
+        "v15Reference": "NO_REFERENCE_COMPUTED"
+      }
     },
     {
       "puzzles": "020",
       "release": "R02",
       "driveId": "1DzIuntyxH3NIPcMo2pBjQ7SMPcyuvF38",
-      "file": "MINDLAB6_ASTRA_020_R02_STANDALONE.zip"
+      "file": "MINDLAB6_ASTRA_020_R02_STANDALONE.zip",
+      "verification": {
+        "range": "020",
+        "release": "R02",
+        "driveId": "1DzIuntyxH3NIPcMo2pBjQ7SMPcyuvF38",
+        "bytes": 15828057,
+        "sha256": "832cf3f5d9e30afd99127329bdeee2c8f2ea0171b6f3ee3edbf418d09f3f69e7",
+        "crc32": "8e3da520",
+        "bytesAndCrc": "PASS",
+        "v15Reference": "NO_REFERENCE_COMPUTED"
+      }
     },
     {
       "puzzles": "021–025",
@@ -54,20 +104,50 @@
       "previousDriveId": "1OG9PT2ULOgSyxLzp5rpEHeHDsijoI9rm",
       "sha256": "fe9a9d08a2df3ee5253ca93a21906f430aaade21848f014830e9b3cc54661f0d",
       "crc32": "7c20c392",
-      "bytes": 58455047
+      "bytes": 58455047,
+      "verification": {
+        "range": "021–025",
+        "release": "OWNER_VISUAL_V14",
+        "driveId": "15UXW1F_YpWtRzIut9EMvIoLz8V5oMYQl",
+        "bytes": 58455047,
+        "sha256": "fe9a9d08a2df3ee5253ca93a21906f430aaade21848f014830e9b3cc54661f0d",
+        "crc32": "7c20c392",
+        "bytesAndCrc": "PASS",
+        "v15Reference": "MATCH"
+      }
     },
     {
       "puzzles": "026–030",
       "release": "R05",
       "driveId": "1BIhdo5UZYtftb3uSMUNEAKYy54uB8KLh",
-      "file": "MINDLAB6_ASTRA_026-030_R05.zip"
+      "file": "MINDLAB6_ASTRA_026-030_R05.zip",
+      "verification": {
+        "range": "026–030",
+        "release": "R05",
+        "driveId": "1BIhdo5UZYtftb3uSMUNEAKYy54uB8KLh",
+        "bytes": 62158341,
+        "sha256": "b84e9fe0f75fc4d61feb6e676627a0f29b3367a2e71694512451536cc8358670",
+        "crc32": "ecd90d7e",
+        "bytesAndCrc": "PASS",
+        "v15Reference": "NO_REFERENCE_COMPUTED"
+      }
     },
     {
       "puzzles": "031",
       "release": "R06_UNCHANGED",
       "driveId": "1XLTRAs3YFzECnbjnoc6nuzhXnG10kJZC",
       "file": "MINDLAB6_ASTRA_031_R06_STANDALONE.zip",
-      "sha256": "6787849f229da851db7c50a054ca66ff3a1ef776d90e8ddcc50282d62f01f8ba"
+      "sha256": "6787849f229da851db7c50a054ca66ff3a1ef776d90e8ddcc50282d62f01f8ba",
+      "verification": {
+        "range": "031",
+        "release": "R06_UNCHANGED",
+        "driveId": "1XLTRAs3YFzECnbjnoc6nuzhXnG10kJZC",
+        "bytes": 12013186,
+        "sha256": "6787849f229da851db7c50a054ca66ff3a1ef776d90e8ddcc50282d62f01f8ba",
+        "crc32": "df863c57",
+        "bytesAndCrc": "PASS",
+        "v15Reference": "MATCH"
+      }
     },
     {
       "puzzles": "032–034",
@@ -77,7 +157,17 @@
       "sha256": "d5a3a1ba1880b028c2c33c9076c14782a6e41a96b2ba00f92c8440608313f49a",
       "crc32": "9889ced9",
       "previousDriveId": "1ar001i1mvKkAoKA0AAt-lhNOxcl17jTo",
-      "bytes": 16392975
+      "bytes": 16392975,
+      "verification": {
+        "range": "032–034",
+        "release": "OWNER_VISUAL_V15",
+        "driveId": "17OLusat0X1lV1mc4L-JRuaVeTTw1TV6W",
+        "bytes": 16392975,
+        "sha256": "d5a3a1ba1880b028c2c33c9076c14782a6e41a96b2ba00f92c8440608313f49a",
+        "crc32": "9889ced9",
+        "bytesAndCrc": "PASS",
+        "v15Reference": "MATCH"
+      }
     },
     {
       "puzzles": "035–040",
@@ -91,7 +181,17 @@
         "037"
       ],
       "previousDriveId": "16rKEQ7aRgHbp02ZR71G3xBWPpodUNSWs",
-      "bytes": 26832338
+      "bytes": 26832338,
+      "verification": {
+        "range": "035–040",
+        "release": "OWNER_VISUAL_V15",
+        "driveId": "1vfqUUEXYoLt1rC7ZR7yr418wayiaEWp2",
+        "bytes": 26832338,
+        "sha256": "a47ac987f4799e877eaa80681b0051e3188d626fc33d408afe8c4a1f55512acb",
+        "crc32": "1b363238",
+        "bytesAndCrc": "PASS",
+        "v15Reference": "MATCH"
+      }
     },
     {
       "puzzles": "041-045",
@@ -100,7 +200,17 @@
       "file": "MINDLAB6_ASTRA_II_041-045_B04.zip",
       "bytes": 23744868,
       "sha256": "f0e13e814b9ffdd4495d4462e8c7713b050de33a0fe5fe375bcb7f0a7449b8d5",
-      "crc32": "2fd7163b"
+      "crc32": "2fd7163b",
+      "verification": {
+        "range": "041-045",
+        "release": "ASTRA_II_B04",
+        "driveId": "14fiNhgNT2voy7wk8BLbevZbS92YxhcPS",
+        "bytes": 23744868,
+        "sha256": "f0e13e814b9ffdd4495d4462e8c7713b050de33a0fe5fe375bcb7f0a7449b8d5",
+        "crc32": "2fd7163b",
+        "bytesAndCrc": "PASS",
+        "v15Reference": "MATCH"
+      }
     },
     {
       "puzzles": "046-050",
@@ -110,7 +220,17 @@
       "bytes": 16989309,
       "sha256": "92e6e90d06a0ec70b904a681f9b1a2f33f7feee59c413dcfa3bf5e806e5e95a1",
       "crc32": "fabb942c",
-      "previousDriveId": "1jEJneq0HDMLfSQyCzrY7M8b5_M6th_rf"
+      "previousDriveId": "1jEJneq0HDMLfSQyCzrY7M8b5_M6th_rf",
+      "verification": {
+        "range": "046-050",
+        "release": "OWNER_VISUAL_V15",
+        "driveId": "1a-eLs47_D8_n1LgDyDCL3uJEz6lHbF5h",
+        "bytes": 16989309,
+        "sha256": "92e6e90d06a0ec70b904a681f9b1a2f33f7feee59c413dcfa3bf5e806e5e95a1",
+        "crc32": "fabb942c",
+        "bytesAndCrc": "PASS",
+        "v15Reference": "MATCH"
+      }
     },
     {
       "puzzles": "051-055",
@@ -120,7 +240,17 @@
       "bytes": 16208834,
       "sha256": "b5af7e39b9b4ad445aaa1e94572c8e8288277201edcb4decf7b39d2da29aae96",
       "crc32": "4940760e",
-      "previousDriveId": "1p1zmEEZGe1126Wd5f6pA0pevTr4Mh6J1"
+      "previousDriveId": "1p1zmEEZGe1126Wd5f6pA0pevTr4Mh6J1",
+      "verification": {
+        "range": "051-055",
+        "release": "OWNER_VISUAL_V15",
+        "driveId": "1A9o3YK30B0f-LelZy6MiN2RYpJkYqilF",
+        "bytes": 16208834,
+        "sha256": "b5af7e39b9b4ad445aaa1e94572c8e8288277201edcb4decf7b39d2da29aae96",
+        "crc32": "4940760e",
+        "bytesAndCrc": "PASS",
+        "v15Reference": "MATCH"
+      }
     },
     {
       "puzzles": "056-060",
@@ -129,7 +259,17 @@
       "file": "MINDLAB6_ASTRA_II_056-060_B07.zip",
       "bytes": 19581178,
       "sha256": "43872b8f4e10f2025e5c44ef97058be9d182040514cf55160944762c4664156a",
-      "crc32": "8764a8df"
+      "crc32": "8764a8df",
+      "verification": {
+        "range": "056-060",
+        "release": "ASTRA_II_B07",
+        "driveId": "1SusK2kerog6OywAWNXhpHuAdaXq5HrUl",
+        "bytes": 19581178,
+        "sha256": "43872b8f4e10f2025e5c44ef97058be9d182040514cf55160944762c4664156a",
+        "crc32": "8764a8df",
+        "bytesAndCrc": "PASS",
+        "v15Reference": "MATCH"
+      }
     },
     {
       "puzzles": "061-065",
@@ -138,7 +278,17 @@
       "file": "MINDLAB6_ASTRA_II_061-065_B08.zip",
       "bytes": 16151607,
       "sha256": "27b5e10c06efb8c6caff07f284f30208b04edbfeb401484691ba17ad2c484f9f",
-      "crc32": "b5280640"
+      "crc32": "b5280640",
+      "verification": {
+        "range": "061-065",
+        "release": "ASTRA_II_B08",
+        "driveId": "1JEEJettURBF0Dn1qdy2wXS7g6AWCeK-P",
+        "bytes": 16151607,
+        "sha256": "27b5e10c06efb8c6caff07f284f30208b04edbfeb401484691ba17ad2c484f9f",
+        "crc32": "b5280640",
+        "bytesAndCrc": "PASS",
+        "v15Reference": "MATCH"
+      }
     },
     {
       "puzzles": "066-070",
@@ -148,7 +298,17 @@
       "bytes": 19025052,
       "sha256": "0302beee572425a6a94ae1355abea5857ce8bc6f43b698b1d3d89f9958f6bbd7",
       "crc32": "87517718",
-      "previousDriveId": "1qhX0xjCgT68y7fyL2hJMi0umgMT1BPRS"
+      "previousDriveId": "1qhX0xjCgT68y7fyL2hJMi0umgMT1BPRS",
+      "verification": {
+        "range": "066-070",
+        "release": "OWNER_VISUAL_V15",
+        "driveId": "1XbDtrEVIOa3QMVbUNAofmAcBxdDGqpPc",
+        "bytes": 19025052,
+        "sha256": "0302beee572425a6a94ae1355abea5857ce8bc6f43b698b1d3d89f9958f6bbd7",
+        "crc32": "87517718",
+        "bytesAndCrc": "PASS",
+        "v15Reference": "MATCH"
+      }
     },
     {
       "puzzles": "071-075",
@@ -157,7 +317,17 @@
       "file": "MINDLAB6_ASTRA_II_071-075_B10.zip",
       "bytes": 21792920,
       "sha256": "23db55eb036d651d2c156705e6a007a56ab4973fac0d776a6d0d3fa2f115bc01",
-      "crc32": "1613b93f"
+      "crc32": "1613b93f",
+      "verification": {
+        "range": "071-075",
+        "release": "ASTRA_II_B10",
+        "driveId": "1fjary2wmlKvaKFO201t14jILLUR8QkCa",
+        "bytes": 21792920,
+        "sha256": "23db55eb036d651d2c156705e6a007a56ab4973fac0d776a6d0d3fa2f115bc01",
+        "crc32": "1613b93f",
+        "bytesAndCrc": "PASS",
+        "v15Reference": "MATCH"
+      }
     },
     {
       "puzzles": "076-080",
@@ -167,7 +337,17 @@
       "bytes": 10288540,
       "sha256": "606ba95ad392dde99bca76289a49e0482d102cd3763cf145f0c2669cf09086a7",
       "crc32": "81d593af",
-      "previousDriveId": "10YljQ2aVM6Txj70Ks7R937rDnhmaBqob"
+      "previousDriveId": "10YljQ2aVM6Txj70Ks7R937rDnhmaBqob",
+      "verification": {
+        "range": "076-080",
+        "release": "OWNER_VISUAL_V15",
+        "driveId": "1MaxQwkUCCBvS0aZS1onvpUneEVXNvqgB",
+        "bytes": 10288540,
+        "sha256": "606ba95ad392dde99bca76289a49e0482d102cd3763cf145f0c2669cf09086a7",
+        "crc32": "81d593af",
+        "bytesAndCrc": "PASS",
+        "v15Reference": "MATCH"
+      }
     },
     {
       "puzzles": "081-086",
@@ -176,7 +356,17 @@
       "file": "MINDLAB6_ASTRA_II_081-086_B12.zip",
       "bytes": 25695260,
       "sha256": "8012146bb270e2a172955395e5444d408e9a73ee253e0c11a5281431ce568c57",
-      "crc32": "d9d6ebcb"
+      "crc32": "d9d6ebcb",
+      "verification": {
+        "range": "081-086",
+        "release": "ASTRA_II_B12",
+        "driveId": "1eW_tilKs5y1SvJNLst0gMG5TgOATlju2",
+        "bytes": 25695260,
+        "sha256": "8012146bb270e2a172955395e5444d408e9a73ee253e0c11a5281431ce568c57",
+        "crc32": "d9d6ebcb",
+        "bytesAndCrc": "PASS",
+        "v15Reference": "MATCH"
+      }
     }
   ],
   "physicalIOS": "PENDING",

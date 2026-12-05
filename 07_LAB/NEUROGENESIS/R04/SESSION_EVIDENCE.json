@@ -1,0 +1,13 @@
+{
+  "status": "PASS_SAMPLED_JS_EXECUTION",
+  "basis": "Fetched R02 and R04 quality-model sources plus exact new session source with module adapters",
+  "wins": 1800,
+  "wrongAnswerTerminals": 600,
+  "unsupportedCorrectGuessesRejectedAsSuccess": 600,
+  "staleMaskTransitionsRejected": 300,
+  "limitations": [
+    "Node runner and browser CI pending",
+    "Not a human pilot",
+    "No final art or production integration"
+  ]
+}

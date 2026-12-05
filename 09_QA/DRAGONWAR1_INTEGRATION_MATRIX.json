@@ -2,7 +2,7 @@
   "schema": 1,
   "status": "INTEGRATED_PENDING_INDEPENDENT_QA",
   "httpApplication": "03_APPLICATION/index.html#puzzle/<historicalId>",
-  "node": "121/121 PASS",
+  "node": "133/133 PASS",
   "browser": [
     "Chromium",
     "WebKit"
@@ -12,10 +12,10 @@
     932
   ],
   "dpr3": "EXECUTED_FOR_RECORDED_BROWSER_CAPTURE",
-  "webkit": "NOT_EXECUTED",
+  "webkit": "EXECUTED_PER_PUZZLE_WHERE_RECORDED",
   "physicalIPhone": "NOT_EXECUTED",
   "audioAudibility": "NOT_EXECUTED",
-  "pointerCancel": "NOT_EXECUTED",
+  "pointerCancel": "EXECUTED_FOR_030_IN_BOTH_ENGINES",
   "heapLeakMeasurement": "NOT_EXECUTED",
   "browserRestart": "EXECUTED_PER_PUZZLE_WHERE_RECORDED",
   "legalUiWin": [
@@ -67,27 +67,193 @@
   "sourcePackages": [
     {
       "range": "001–005",
+      "release": "OWNER_VISUAL_V13",
+      "driveId": "1iaYbOTel0cwRLJRp9LGOXKZqTKOw8yxc",
+      "bytes": 56815695,
       "sha256": "57a42ff32269c8d509b76d9dbf67d1e3b98774ad88972c877ad7b02b3c4ef2cd",
       "crc32": "ed05157e",
-      "bytes": 56815695,
-      "zipMembers": "CRC_PASS",
-      "ledgerFingerprint": "MATCH"
+      "bytesAndCrc": "PASS",
+      "v15Reference": "MATCH"
     },
     {
       "range": "006–010",
+      "release": "R03",
+      "driveId": "1j2jXmZbpL6BQ_CuxASDdP-zVogNunOLz",
+      "bytes": 76710858,
       "sha256": "27dc183d213d7e85c0ffde2979cd89b29865568a387d78703224c76c5b2c960b",
       "crc32": "3271e96e",
-      "bytes": 76710858,
-      "zipMembers": "CRC_PASS",
-      "ledgerFingerprint": "ABSENT_FROM_V15; computed fingerprint, not reference match"
+      "bytesAndCrc": "PASS",
+      "v15Reference": "NO_REFERENCE_COMPUTED"
     },
     {
       "range": "011–015",
+      "release": "OWNER_VISUAL_V13",
+      "driveId": "1jBilnr9jkW6LOk_rE3RNIKiVqLtYA9Zs",
+      "bytes": 82540974,
       "sha256": "64a6da5814f79694dc480574f58bb7b24e4bf625652fe4356aa090dfabb122f4",
       "crc32": "d8df796e",
-      "bytes": 82540974,
-      "zipMembers": "CRC_PASS",
-      "ledgerFingerprint": "MATCH"
+      "bytesAndCrc": "PASS",
+      "v15Reference": "MATCH"
+    },
+    {
+      "range": "016–019",
+      "release": "R04",
+      "driveId": "1JpT6OJGIdgLDuSamwWujfFNRPPVcT9GN",
+      "bytes": 55587351,
+      "sha256": "7b4de9e3935be1858bef3787e451fefc14bdafb1fa7834422e3859fa4e085885",
+      "crc32": "c47c9596",
+      "bytesAndCrc": "PASS",
+      "v15Reference": "NO_REFERENCE_COMPUTED"
+    },
+    {
+      "range": "020",
+      "release": "R02",
+      "driveId": "1DzIuntyxH3NIPcMo2pBjQ7SMPcyuvF38",
+      "bytes": 15828057,
+      "sha256": "832cf3f5d9e30afd99127329bdeee2c8f2ea0171b6f3ee3edbf418d09f3f69e7",
+      "crc32": "8e3da520",
+      "bytesAndCrc": "PASS",
+      "v15Reference": "NO_REFERENCE_COMPUTED"
+    },
+    {
+      "range": "021–025",
+      "release": "OWNER_VISUAL_V14",
+      "driveId": "15UXW1F_YpWtRzIut9EMvIoLz8V5oMYQl",
+      "bytes": 58455047,
+      "sha256": "fe9a9d08a2df3ee5253ca93a21906f430aaade21848f014830e9b3cc54661f0d",
+      "crc32": "7c20c392",
+      "bytesAndCrc": "PASS",
+      "v15Reference": "MATCH"
+    },
+    {
+      "range": "026–030",
+      "release": "R05",
+      "driveId": "1BIhdo5UZYtftb3uSMUNEAKYy54uB8KLh",
+      "bytes": 62158341,
+      "sha256": "b84e9fe0f75fc4d61feb6e676627a0f29b3367a2e71694512451536cc8358670",
+      "crc32": "ecd90d7e",
+      "bytesAndCrc": "PASS",
+      "v15Reference": "NO_REFERENCE_COMPUTED"
+    },
+    {
+      "range": "031",
+      "release": "R06_UNCHANGED",
+      "driveId": "1XLTRAs3YFzECnbjnoc6nuzhXnG10kJZC",
+      "bytes": 12013186,
+      "sha256": "6787849f229da851db7c50a054ca66ff3a1ef776d90e8ddcc50282d62f01f8ba",
+      "crc32": "df863c57",
+      "bytesAndCrc": "PASS",
+      "v15Reference": "MATCH"
+    },
+    {
+      "range": "032–034",
+      "release": "OWNER_VISUAL_V15",
+      "driveId": "17OLusat0X1lV1mc4L-JRuaVeTTw1TV6W",
+      "bytes": 16392975,
+      "sha256": "d5a3a1ba1880b028c2c33c9076c14782a6e41a96b2ba00f92c8440608313f49a",
+      "crc32": "9889ced9",
+      "bytesAndCrc": "PASS",
+      "v15Reference": "MATCH"
+    },
+    {
+      "range": "035–040",
+      "release": "OWNER_VISUAL_V15",
+      "driveId": "1vfqUUEXYoLt1rC7ZR7yr418wayiaEWp2",
+      "bytes": 26832338,
+      "sha256": "a47ac987f4799e877eaa80681b0051e3188d626fc33d408afe8c4a1f55512acb",
+      "crc32": "1b363238",
+      "bytesAndCrc": "PASS",
+      "v15Reference": "MATCH"
+    },
+    {
+      "range": "041-045",
+      "release": "ASTRA_II_B04",
+      "driveId": "14fiNhgNT2voy7wk8BLbevZbS92YxhcPS",
+      "bytes": 23744868,
+      "sha256": "f0e13e814b9ffdd4495d4462e8c7713b050de33a0fe5fe375bcb7f0a7449b8d5",
+      "crc32": "2fd7163b",
+      "bytesAndCrc": "PASS",
+      "v15Reference": "MATCH"
+    },
+    {
+      "range": "046-050",
+      "release": "OWNER_VISUAL_V15",
+      "driveId": "1a-eLs47_D8_n1LgDyDCL3uJEz6lHbF5h",
+      "bytes": 16989309,
+      "sha256": "92e6e90d06a0ec70b904a681f9b1a2f33f7feee59c413dcfa3bf5e806e5e95a1",
+      "crc32": "fabb942c",
+      "bytesAndCrc": "PASS",
+      "v15Reference": "MATCH"
+    },
+    {
+      "range": "051-055",
+      "release": "OWNER_VISUAL_V15",
+      "driveId": "1A9o3YK30B0f-LelZy6MiN2RYpJkYqilF",
+      "bytes": 16208834,
+      "sha256": "b5af7e39b9b4ad445aaa1e94572c8e8288277201edcb4decf7b39d2da29aae96",
+      "crc32": "4940760e",
+      "bytesAndCrc": "PASS",
+      "v15Reference": "MATCH"
+    },
+    {
+      "range": "056-060",
+      "release": "ASTRA_II_B07",
+      "driveId": "1SusK2kerog6OywAWNXhpHuAdaXq5HrUl",
+      "bytes": 19581178,
+      "sha256": "43872b8f4e10f2025e5c44ef97058be9d182040514cf55160944762c4664156a",
+      "crc32": "8764a8df",
+      "bytesAndCrc": "PASS",
+      "v15Reference": "MATCH"
+    },
+    {
+      "range": "061-065",
+      "release": "ASTRA_II_B08",
+      "driveId": "1JEEJettURBF0Dn1qdy2wXS7g6AWCeK-P",
+      "bytes": 16151607,
+      "sha256": "27b5e10c06efb8c6caff07f284f30208b04edbfeb401484691ba17ad2c484f9f",
+      "crc32": "b5280640",
+      "bytesAndCrc": "PASS",
+      "v15Reference": "MATCH"
+    },
+    {
+      "range": "066-070",
+      "release": "OWNER_VISUAL_V15",
+      "driveId": "1XbDtrEVIOa3QMVbUNAofmAcBxdDGqpPc",
+      "bytes": 19025052,
+      "sha256": "0302beee572425a6a94ae1355abea5857ce8bc6f43b698b1d3d89f9958f6bbd7",
+      "crc32": "87517718",
+      "bytesAndCrc": "PASS",
+      "v15Reference": "MATCH"
+    },
+    {
+      "range": "071-075",
+      "release": "ASTRA_II_B10",
+      "driveId": "1fjary2wmlKvaKFO201t14jILLUR8QkCa",
+      "bytes": 21792920,
+      "sha256": "23db55eb036d651d2c156705e6a007a56ab4973fac0d776a6d0d3fa2f115bc01",
+      "crc32": "1613b93f",
+      "bytesAndCrc": "PASS",
+      "v15Reference": "MATCH"
+    },
+    {
+      "range": "076-080",
+      "release": "OWNER_VISUAL_V15",
+      "driveId": "1MaxQwkUCCBvS0aZS1onvpUneEVXNvqgB",
+      "bytes": 10288540,
+      "sha256": "606ba95ad392dde99bca76289a49e0482d102cd3763cf145f0c2669cf09086a7",
+      "crc32": "81d593af",
+      "bytesAndCrc": "PASS",
+      "v15Reference": "MATCH"
+    },
+    {
+      "range": "081-086",
+      "release": "ASTRA_II_B12",
+      "driveId": "1eW_tilKs5y1SvJNLst0gMG5TgOATlju2",
+      "bytes": 25695260,
+      "sha256": "8012146bb270e2a172955395e5444d408e9a73ee253e0c11a5281431ce568c57",
+      "crc32": "d9d6ebcb",
+      "bytesAndCrc": "PASS",
+      "v15Reference": "MATCH"
     }
   ],
   "nodeFaultRecovery": "Real 001 driver with failing progress storage; pending success restored and recorded once; campaign unchanged",
@@ -115,7 +281,7 @@
       "sourceRelease": "OWNER_VISUAL_V13",
       "sourceDriveId": "1iaYbOTel0cwRLJRp9LGOXKZqTKOw8yxc",
       "sourceSha256": "57a42ff32269c8d509b76d9dbf67d1e3b98774ad88972c877ad7b02b3c4ef2cd",
-      "state": "BROWSER_TESTED",
+      "state": "INTEGRATION_TESTED",
       "importStatus": "IMPORTED",
       "integrationStatus": "INTEGRATED",
       "logic": "PASS",
@@ -150,7 +316,23 @@
       "physicalIPhone": "NOT_EXECUTED",
       "humanDifficultyCalibration": "NOT_EXECUTED",
       "runtimeCommit": "1dee03e1c6980ab4baa50cd3eb3c0f20b802712c",
-      "evidence": "https://drive.google.com/file/d/1UbiRvSZukWpSgcpbwdqDRTZgfdGQa7F3/view"
+      "evidence": [
+        "https://drive.google.com/file/d/1UbiRvSZukWpSgcpbwdqDRTZgfdGQa7F3/view"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": ""
     },
     {
       "number": "002",
@@ -185,7 +367,24 @@
       "physicalIPhone": "NOT_EXECUTED",
       "humanDifficultyCalibration": "NOT_EXECUTED",
       "runtimeCommit": "1dee03e1c6980ab4baa50cd3eb3c0f20b802712c",
-      "evidence": "https://drive.google.com/file/d/1UbiRvSZukWpSgcpbwdqDRTZgfdGQa7F3/view"
+      "evidence": [
+        "https://drive.google.com/file/d/1UbiRvSZukWpSgcpbwdqDRTZgfdGQa7F3/view"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "NOT_EXECUTED",
+          "successAfterBrowserRestart": "NOT_EXECUTED",
+          "noDuplicateReward": "NOT_EXECUTED"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "NOT_EXECUTED",
+          "successAfterBrowserRestart": "NOT_EXECUTED",
+          "noDuplicateReward": "NOT_EXECUTED"
+        }
+      },
+      "openNotes": "",
+      "historicalChromiumLegalWin": "PASS_RECORDED_AT_RECOVERED_CHECKPOINT"
     },
     {
       "number": "003",
@@ -220,7 +419,24 @@
       "physicalIPhone": "NOT_EXECUTED",
       "humanDifficultyCalibration": "NOT_EXECUTED",
       "runtimeCommit": "1dee03e1c6980ab4baa50cd3eb3c0f20b802712c",
-      "evidence": "https://drive.google.com/file/d/1UbiRvSZukWpSgcpbwdqDRTZgfdGQa7F3/view"
+      "evidence": [
+        "https://drive.google.com/file/d/1UbiRvSZukWpSgcpbwdqDRTZgfdGQa7F3/view"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "NOT_EXECUTED",
+          "successAfterBrowserRestart": "NOT_EXECUTED",
+          "noDuplicateReward": "NOT_EXECUTED"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "NOT_EXECUTED",
+          "successAfterBrowserRestart": "NOT_EXECUTED",
+          "noDuplicateReward": "NOT_EXECUTED"
+        }
+      },
+      "openNotes": "",
+      "historicalChromiumLegalWin": "PASS_RECORDED_AT_RECOVERED_CHECKPOINT"
     },
     {
       "number": "004",
@@ -255,7 +471,24 @@
       "physicalIPhone": "NOT_EXECUTED",
       "humanDifficultyCalibration": "NOT_EXECUTED",
       "runtimeCommit": "1dee03e1c6980ab4baa50cd3eb3c0f20b802712c",
-      "evidence": "https://drive.google.com/file/d/1UbiRvSZukWpSgcpbwdqDRTZgfdGQa7F3/view"
+      "evidence": [
+        "https://drive.google.com/file/d/1UbiRvSZukWpSgcpbwdqDRTZgfdGQa7F3/view"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "NOT_EXECUTED",
+          "successAfterBrowserRestart": "NOT_EXECUTED",
+          "noDuplicateReward": "NOT_EXECUTED"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "NOT_EXECUTED",
+          "successAfterBrowserRestart": "NOT_EXECUTED",
+          "noDuplicateReward": "NOT_EXECUTED"
+        }
+      },
+      "openNotes": "",
+      "historicalChromiumLegalWin": "PASS_RECORDED_AT_RECOVERED_CHECKPOINT"
     },
     {
       "number": "005",
@@ -290,7 +523,24 @@
       "physicalIPhone": "NOT_EXECUTED",
       "humanDifficultyCalibration": "NOT_EXECUTED",
       "runtimeCommit": "1dee03e1c6980ab4baa50cd3eb3c0f20b802712c",
-      "evidence": "https://drive.google.com/file/d/1UbiRvSZukWpSgcpbwdqDRTZgfdGQa7F3/view"
+      "evidence": [
+        "https://drive.google.com/file/d/1UbiRvSZukWpSgcpbwdqDRTZgfdGQa7F3/view"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "NOT_EXECUTED",
+          "successAfterBrowserRestart": "NOT_EXECUTED",
+          "noDuplicateReward": "NOT_EXECUTED"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "NOT_EXECUTED",
+          "successAfterBrowserRestart": "NOT_EXECUTED",
+          "noDuplicateReward": "NOT_EXECUTED"
+        }
+      },
+      "openNotes": "تحسين المالك V15 محفوظ",
+      "historicalChromiumLegalWin": "PASS_RECORDED_AT_RECOVERED_CHECKPOINT"
     },
     {
       "number": "006",
@@ -325,7 +575,24 @@
       "physicalIPhone": "NOT_EXECUTED",
       "humanDifficultyCalibration": "NOT_EXECUTED",
       "runtimeCommit": "1dee03e1c6980ab4baa50cd3eb3c0f20b802712c",
-      "evidence": "https://drive.google.com/file/d/1UbiRvSZukWpSgcpbwdqDRTZgfdGQa7F3/view"
+      "evidence": [
+        "https://drive.google.com/file/d/1UbiRvSZukWpSgcpbwdqDRTZgfdGQa7F3/view"
+      ],
+      "sourceReferenceVerification": "NO_REFERENCE_COMPUTED",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "NOT_EXECUTED",
+          "successAfterBrowserRestart": "NOT_EXECUTED",
+          "noDuplicateReward": "NOT_EXECUTED"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "NOT_EXECUTED",
+          "successAfterBrowserRestart": "NOT_EXECUTED",
+          "noDuplicateReward": "NOT_EXECUTED"
+        }
+      },
+      "openNotes": "",
+      "historicalChromiumLegalWin": "PASS_RECORDED_AT_RECOVERED_CHECKPOINT"
     },
     {
       "number": "007",
@@ -360,7 +627,24 @@
       "physicalIPhone": "NOT_EXECUTED",
       "humanDifficultyCalibration": "NOT_EXECUTED",
       "runtimeCommit": "1dee03e1c6980ab4baa50cd3eb3c0f20b802712c",
-      "evidence": "https://drive.google.com/file/d/1UbiRvSZukWpSgcpbwdqDRTZgfdGQa7F3/view"
+      "evidence": [
+        "https://drive.google.com/file/d/1UbiRvSZukWpSgcpbwdqDRTZgfdGQa7F3/view"
+      ],
+      "sourceReferenceVerification": "NO_REFERENCE_COMPUTED",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "NOT_EXECUTED",
+          "successAfterBrowserRestart": "NOT_EXECUTED",
+          "noDuplicateReward": "NOT_EXECUTED"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "NOT_EXECUTED",
+          "successAfterBrowserRestart": "NOT_EXECUTED",
+          "noDuplicateReward": "NOT_EXECUTED"
+        }
+      },
+      "openNotes": "",
+      "historicalChromiumLegalWin": "PASS_RECORDED_AT_RECOVERED_CHECKPOINT"
     },
     {
       "number": "008",
@@ -395,7 +679,24 @@
       "physicalIPhone": "NOT_EXECUTED",
       "humanDifficultyCalibration": "NOT_EXECUTED",
       "runtimeCommit": "1dee03e1c6980ab4baa50cd3eb3c0f20b802712c",
-      "evidence": "https://drive.google.com/file/d/1UbiRvSZukWpSgcpbwdqDRTZgfdGQa7F3/view"
+      "evidence": [
+        "https://drive.google.com/file/d/1UbiRvSZukWpSgcpbwdqDRTZgfdGQa7F3/view"
+      ],
+      "sourceReferenceVerification": "NO_REFERENCE_COMPUTED",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "NOT_EXECUTED",
+          "successAfterBrowserRestart": "NOT_EXECUTED",
+          "noDuplicateReward": "NOT_EXECUTED"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "NOT_EXECUTED",
+          "successAfterBrowserRestart": "NOT_EXECUTED",
+          "noDuplicateReward": "NOT_EXECUTED"
+        }
+      },
+      "openNotes": "",
+      "historicalChromiumLegalWin": "PASS_RECORDED_AT_RECOVERED_CHECKPOINT"
     },
     {
       "number": "009",
@@ -430,7 +731,24 @@
       "physicalIPhone": "NOT_EXECUTED",
       "humanDifficultyCalibration": "NOT_EXECUTED",
       "runtimeCommit": "1dee03e1c6980ab4baa50cd3eb3c0f20b802712c",
-      "evidence": "https://drive.google.com/file/d/1UbiRvSZukWpSgcpbwdqDRTZgfdGQa7F3/view"
+      "evidence": [
+        "https://drive.google.com/file/d/1UbiRvSZukWpSgcpbwdqDRTZgfdGQa7F3/view"
+      ],
+      "sourceReferenceVerification": "NO_REFERENCE_COMPUTED",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "NOT_EXECUTED",
+          "successAfterBrowserRestart": "NOT_EXECUTED",
+          "noDuplicateReward": "NOT_EXECUTED"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "NOT_EXECUTED",
+          "successAfterBrowserRestart": "NOT_EXECUTED",
+          "noDuplicateReward": "NOT_EXECUTED"
+        }
+      },
+      "openNotes": "",
+      "historicalChromiumLegalWin": "PASS_RECORDED_AT_RECOVERED_CHECKPOINT"
     },
     {
       "number": "010",
@@ -465,7 +783,24 @@
       "physicalIPhone": "NOT_EXECUTED",
       "humanDifficultyCalibration": "NOT_EXECUTED",
       "runtimeCommit": "1dee03e1c6980ab4baa50cd3eb3c0f20b802712c",
-      "evidence": "https://drive.google.com/file/d/1UbiRvSZukWpSgcpbwdqDRTZgfdGQa7F3/view"
+      "evidence": [
+        "https://drive.google.com/file/d/1UbiRvSZukWpSgcpbwdqDRTZgfdGQa7F3/view"
+      ],
+      "sourceReferenceVerification": "NO_REFERENCE_COMPUTED",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "NOT_EXECUTED",
+          "successAfterBrowserRestart": "NOT_EXECUTED",
+          "noDuplicateReward": "NOT_EXECUTED"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "NOT_EXECUTED",
+          "successAfterBrowserRestart": "NOT_EXECUTED",
+          "noDuplicateReward": "NOT_EXECUTED"
+        }
+      },
+      "openNotes": "",
+      "historicalChromiumLegalWin": "PASS_RECORDED_AT_RECOVERED_CHECKPOINT"
     },
     {
       "number": "011",
@@ -500,7 +835,24 @@
       "physicalIPhone": "NOT_EXECUTED",
       "humanDifficultyCalibration": "NOT_EXECUTED",
       "runtimeCommit": "1dee03e1c6980ab4baa50cd3eb3c0f20b802712c",
-      "evidence": "https://drive.google.com/file/d/1UbiRvSZukWpSgcpbwdqDRTZgfdGQa7F3/view"
+      "evidence": [
+        "https://drive.google.com/file/d/1UbiRvSZukWpSgcpbwdqDRTZgfdGQa7F3/view"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "NOT_EXECUTED",
+          "successAfterBrowserRestart": "NOT_EXECUTED",
+          "noDuplicateReward": "NOT_EXECUTED"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "NOT_EXECUTED",
+          "successAfterBrowserRestart": "NOT_EXECUTED",
+          "noDuplicateReward": "NOT_EXECUTED"
+        }
+      },
+      "openNotes": "",
+      "historicalChromiumLegalWin": "PASS_RECORDED_AT_RECOVERED_CHECKPOINT"
     },
     {
       "number": "012",
@@ -535,7 +887,24 @@
       "physicalIPhone": "NOT_EXECUTED",
       "humanDifficultyCalibration": "NOT_EXECUTED",
       "runtimeCommit": "1dee03e1c6980ab4baa50cd3eb3c0f20b802712c",
-      "evidence": "https://drive.google.com/file/d/1UbiRvSZukWpSgcpbwdqDRTZgfdGQa7F3/view"
+      "evidence": [
+        "https://drive.google.com/file/d/1UbiRvSZukWpSgcpbwdqDRTZgfdGQa7F3/view"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "NOT_EXECUTED",
+          "successAfterBrowserRestart": "NOT_EXECUTED",
+          "noDuplicateReward": "NOT_EXECUTED"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "NOT_EXECUTED",
+          "successAfterBrowserRestart": "NOT_EXECUTED",
+          "noDuplicateReward": "NOT_EXECUTED"
+        }
+      },
+      "openNotes": "",
+      "historicalChromiumLegalWin": "PASS_RECORDED_AT_RECOVERED_CHECKPOINT"
     },
     {
       "number": "013",
@@ -570,7 +939,24 @@
       "physicalIPhone": "NOT_EXECUTED",
       "humanDifficultyCalibration": "NOT_EXECUTED",
       "runtimeCommit": "1dee03e1c6980ab4baa50cd3eb3c0f20b802712c",
-      "evidence": "https://drive.google.com/file/d/1UbiRvSZukWpSgcpbwdqDRTZgfdGQa7F3/view"
+      "evidence": [
+        "https://drive.google.com/file/d/1UbiRvSZukWpSgcpbwdqDRTZgfdGQa7F3/view"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "NOT_EXECUTED",
+          "successAfterBrowserRestart": "NOT_EXECUTED",
+          "noDuplicateReward": "NOT_EXECUTED"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "NOT_EXECUTED",
+          "successAfterBrowserRestart": "NOT_EXECUTED",
+          "noDuplicateReward": "NOT_EXECUTED"
+        }
+      },
+      "openNotes": "تحسين المالك V15 محفوظ",
+      "historicalChromiumLegalWin": "PASS_RECORDED_AT_RECOVERED_CHECKPOINT"
     },
     {
       "number": "014",
@@ -605,7 +991,24 @@
       "physicalIPhone": "NOT_EXECUTED",
       "humanDifficultyCalibration": "NOT_EXECUTED",
       "runtimeCommit": "1dee03e1c6980ab4baa50cd3eb3c0f20b802712c",
-      "evidence": "https://drive.google.com/file/d/1UbiRvSZukWpSgcpbwdqDRTZgfdGQa7F3/view"
+      "evidence": [
+        "https://drive.google.com/file/d/1UbiRvSZukWpSgcpbwdqDRTZgfdGQa7F3/view"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "NOT_EXECUTED",
+          "successAfterBrowserRestart": "NOT_EXECUTED",
+          "noDuplicateReward": "NOT_EXECUTED"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "NOT_EXECUTED",
+          "successAfterBrowserRestart": "NOT_EXECUTED",
+          "noDuplicateReward": "NOT_EXECUTED"
+        }
+      },
+      "openNotes": "",
+      "historicalChromiumLegalWin": "PASS_RECORDED_AT_RECOVERED_CHECKPOINT"
     },
     {
       "number": "015",
@@ -640,7 +1043,24 @@
       "physicalIPhone": "NOT_EXECUTED",
       "humanDifficultyCalibration": "NOT_EXECUTED",
       "runtimeCommit": "1dee03e1c6980ab4baa50cd3eb3c0f20b802712c",
-      "evidence": "https://drive.google.com/file/d/1UbiRvSZukWpSgcpbwdqDRTZgfdGQa7F3/view"
+      "evidence": [
+        "https://drive.google.com/file/d/1UbiRvSZukWpSgcpbwdqDRTZgfdGQa7F3/view"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "NOT_EXECUTED",
+          "successAfterBrowserRestart": "NOT_EXECUTED",
+          "noDuplicateReward": "NOT_EXECUTED"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "NOT_EXECUTED",
+          "successAfterBrowserRestart": "NOT_EXECUTED",
+          "noDuplicateReward": "NOT_EXECUTED"
+        }
+      },
+      "openNotes": "",
+      "historicalChromiumLegalWin": "PASS_RECORDED_AT_RECOVERED_CHECKPOINT"
     },
     {
       "number": "016",
@@ -648,7 +1068,7 @@
       "sourceRelease": "R04",
       "sourceDriveId": "1JpT6OJGIdgLDuSamwWujfFNRPPVcT9GN",
       "sourceSha256": "7b4de9e3935be1858bef3787e451fefc14bdafb1fa7834422e3859fa4e085885",
-      "state": "BROWSER_TESTED",
+      "state": "INTEGRATION_TESTED",
       "importStatus": "IMPORTED",
       "integrationStatus": "INTEGRATED",
       "logic": "PASS",
@@ -684,8 +1104,24 @@
       "audioAudibility": "NOT_EXECUTED",
       "physicalIPhone": "NOT_EXECUTED",
       "humanDifficultyCalibration": "NOT_EXECUTED",
-      "runtimeCommit": "see Git history for this batch",
-      "evidence": "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      "runtimeCommit": "82cdfa76bd8c14a8e94b537b0e8b6915aad299ef",
+      "evidence": [
+        "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      ],
+      "sourceReferenceVerification": "NO_REFERENCE_COMPUTED",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": ""
     },
     {
       "number": "017",
@@ -693,7 +1129,7 @@
       "sourceRelease": "R04",
       "sourceDriveId": "1JpT6OJGIdgLDuSamwWujfFNRPPVcT9GN",
       "sourceSha256": "7b4de9e3935be1858bef3787e451fefc14bdafb1fa7834422e3859fa4e085885",
-      "state": "BROWSER_TESTED",
+      "state": "INTEGRATION_TESTED",
       "importStatus": "IMPORTED",
       "integrationStatus": "INTEGRATED",
       "logic": "PASS",
@@ -729,8 +1165,24 @@
       "audioAudibility": "NOT_EXECUTED",
       "physicalIPhone": "NOT_EXECUTED",
       "humanDifficultyCalibration": "NOT_EXECUTED",
-      "runtimeCommit": "see Git history for this batch",
-      "evidence": "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      "runtimeCommit": "82cdfa76bd8c14a8e94b537b0e8b6915aad299ef",
+      "evidence": [
+        "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      ],
+      "sourceReferenceVerification": "NO_REFERENCE_COMPUTED",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": ""
     },
     {
       "number": "018",
@@ -738,7 +1190,7 @@
       "sourceRelease": "R04",
       "sourceDriveId": "1JpT6OJGIdgLDuSamwWujfFNRPPVcT9GN",
       "sourceSha256": "7b4de9e3935be1858bef3787e451fefc14bdafb1fa7834422e3859fa4e085885",
-      "state": "BROWSER_TESTED",
+      "state": "INTEGRATION_TESTED",
       "importStatus": "IMPORTED",
       "integrationStatus": "INTEGRATED",
       "logic": "PASS",
@@ -774,8 +1226,24 @@
       "audioAudibility": "NOT_EXECUTED",
       "physicalIPhone": "NOT_EXECUTED",
       "humanDifficultyCalibration": "NOT_EXECUTED",
-      "runtimeCommit": "see Git history for this batch",
-      "evidence": "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      "runtimeCommit": "82cdfa76bd8c14a8e94b537b0e8b6915aad299ef",
+      "evidence": [
+        "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      ],
+      "sourceReferenceVerification": "NO_REFERENCE_COMPUTED",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": ""
     },
     {
       "number": "019",
@@ -783,7 +1251,7 @@
       "sourceRelease": "R04",
       "sourceDriveId": "1JpT6OJGIdgLDuSamwWujfFNRPPVcT9GN",
       "sourceSha256": "7b4de9e3935be1858bef3787e451fefc14bdafb1fa7834422e3859fa4e085885",
-      "state": "BROWSER_TESTED",
+      "state": "INTEGRATION_TESTED",
       "importStatus": "IMPORTED",
       "integrationStatus": "INTEGRATED",
       "logic": "PASS",
@@ -819,8 +1287,24 @@
       "audioAudibility": "NOT_EXECUTED",
       "physicalIPhone": "NOT_EXECUTED",
       "humanDifficultyCalibration": "NOT_EXECUTED",
-      "runtimeCommit": "see Git history for this batch",
-      "evidence": "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      "runtimeCommit": "82cdfa76bd8c14a8e94b537b0e8b6915aad299ef",
+      "evidence": [
+        "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      ],
+      "sourceReferenceVerification": "NO_REFERENCE_COMPUTED",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": ""
     },
     {
       "number": "020",
@@ -828,7 +1312,7 @@
       "sourceRelease": "R02",
       "sourceDriveId": "1DzIuntyxH3NIPcMo2pBjQ7SMPcyuvF38",
       "sourceSha256": "832cf3f5d9e30afd99127329bdeee2c8f2ea0171b6f3ee3edbf418d09f3f69e7",
-      "state": "BROWSER_TESTED",
+      "state": "INTEGRATION_TESTED",
       "importStatus": "IMPORTED",
       "integrationStatus": "INTEGRATED",
       "logic": "PASS",
@@ -864,8 +1348,24 @@
       "audioAudibility": "NOT_EXECUTED",
       "physicalIPhone": "NOT_EXECUTED",
       "humanDifficultyCalibration": "NOT_EXECUTED",
-      "runtimeCommit": "see Git history for this batch",
-      "evidence": "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      "runtimeCommit": "320906249a0595aed7501a325bbe8dfca59ea60b",
+      "evidence": [
+        "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      ],
+      "sourceReferenceVerification": "NO_REFERENCE_COMPUTED",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": ""
     },
     {
       "number": "021",
@@ -873,7 +1373,7 @@
       "sourceRelease": "OWNER_VISUAL_V14",
       "sourceDriveId": "15UXW1F_YpWtRzIut9EMvIoLz8V5oMYQl",
       "sourceSha256": "fe9a9d08a2df3ee5253ca93a21906f430aaade21848f014830e9b3cc54661f0d",
-      "state": "BROWSER_TESTED",
+      "state": "INTEGRATION_TESTED",
       "importStatus": "IMPORTED",
       "integrationStatus": "INTEGRATED",
       "logic": "PASS",
@@ -909,8 +1409,24 @@
       "audioAudibility": "NOT_EXECUTED",
       "physicalIPhone": "NOT_EXECUTED",
       "humanDifficultyCalibration": "NOT_EXECUTED",
-      "runtimeCommit": "see Git history for this batch",
-      "evidence": "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      "runtimeCommit": "0c9f9ea1de5bfe4a84ce69b7809ab9dfdcbe280a",
+      "evidence": [
+        "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": ""
     },
     {
       "number": "022",
@@ -918,7 +1434,7 @@
       "sourceRelease": "OWNER_VISUAL_V14",
       "sourceDriveId": "15UXW1F_YpWtRzIut9EMvIoLz8V5oMYQl",
       "sourceSha256": "fe9a9d08a2df3ee5253ca93a21906f430aaade21848f014830e9b3cc54661f0d",
-      "state": "BROWSER_TESTED",
+      "state": "INTEGRATION_TESTED",
       "importStatus": "IMPORTED",
       "integrationStatus": "INTEGRATED",
       "logic": "PASS",
@@ -954,8 +1470,24 @@
       "audioAudibility": "NOT_EXECUTED",
       "physicalIPhone": "NOT_EXECUTED",
       "humanDifficultyCalibration": "NOT_EXECUTED",
-      "runtimeCommit": "see Git history for this batch",
-      "evidence": "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      "runtimeCommit": "0c9f9ea1de5bfe4a84ce69b7809ab9dfdcbe280a",
+      "evidence": [
+        "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": "تحسين المالك V15 محفوظ"
     },
     {
       "number": "023",
@@ -963,7 +1495,7 @@
       "sourceRelease": "OWNER_VISUAL_V14",
       "sourceDriveId": "15UXW1F_YpWtRzIut9EMvIoLz8V5oMYQl",
       "sourceSha256": "fe9a9d08a2df3ee5253ca93a21906f430aaade21848f014830e9b3cc54661f0d",
-      "state": "BROWSER_TESTED",
+      "state": "INTEGRATION_TESTED",
       "importStatus": "IMPORTED",
       "integrationStatus": "INTEGRATED",
       "logic": "PASS",
@@ -999,8 +1531,24 @@
       "audioAudibility": "NOT_EXECUTED",
       "physicalIPhone": "NOT_EXECUTED",
       "humanDifficultyCalibration": "NOT_EXECUTED",
-      "runtimeCommit": "see Git history for this batch",
-      "evidence": "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      "runtimeCommit": "0c9f9ea1de5bfe4a84ce69b7809ab9dfdcbe280a",
+      "evidence": [
+        "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": ""
     },
     {
       "number": "024",
@@ -1008,7 +1556,7 @@
       "sourceRelease": "OWNER_VISUAL_V14",
       "sourceDriveId": "15UXW1F_YpWtRzIut9EMvIoLz8V5oMYQl",
       "sourceSha256": "fe9a9d08a2df3ee5253ca93a21906f430aaade21848f014830e9b3cc54661f0d",
-      "state": "BROWSER_TESTED",
+      "state": "INTEGRATION_TESTED",
       "importStatus": "IMPORTED",
       "integrationStatus": "INTEGRATED",
       "logic": "PASS",
@@ -1044,8 +1592,24 @@
       "audioAudibility": "NOT_EXECUTED",
       "physicalIPhone": "NOT_EXECUTED",
       "humanDifficultyCalibration": "NOT_EXECUTED",
-      "runtimeCommit": "see Git history for this batch",
-      "evidence": "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      "runtimeCommit": "0c9f9ea1de5bfe4a84ce69b7809ab9dfdcbe280a",
+      "evidence": [
+        "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": ""
     },
     {
       "number": "025",
@@ -1053,7 +1617,7 @@
       "sourceRelease": "OWNER_VISUAL_V14",
       "sourceDriveId": "15UXW1F_YpWtRzIut9EMvIoLz8V5oMYQl",
       "sourceSha256": "fe9a9d08a2df3ee5253ca93a21906f430aaade21848f014830e9b3cc54661f0d",
-      "state": "BROWSER_TESTED",
+      "state": "INTEGRATION_TESTED",
       "importStatus": "IMPORTED",
       "integrationStatus": "INTEGRATED",
       "logic": "PASS",
@@ -1089,8 +1653,24 @@
       "audioAudibility": "NOT_EXECUTED",
       "physicalIPhone": "NOT_EXECUTED",
       "humanDifficultyCalibration": "NOT_EXECUTED",
-      "runtimeCommit": "see Git history for this batch",
-      "evidence": "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      "runtimeCommit": "0c9f9ea1de5bfe4a84ce69b7809ab9dfdcbe280a",
+      "evidence": [
+        "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": ""
     },
     {
       "number": "026",
@@ -1098,7 +1678,7 @@
       "sourceRelease": "R05",
       "sourceDriveId": "1BIhdo5UZYtftb3uSMUNEAKYy54uB8KLh",
       "sourceSha256": "b84e9fe0f75fc4d61feb6e676627a0f29b3367a2e71694512451536cc8358670",
-      "state": "BROWSER_TESTED",
+      "state": "INTEGRATION_TESTED",
       "importStatus": "IMPORTED",
       "integrationStatus": "INTEGRATED",
       "logic": "PASS",
@@ -1134,8 +1714,24 @@
       "audioAudibility": "NOT_EXECUTED",
       "physicalIPhone": "NOT_EXECUTED",
       "humanDifficultyCalibration": "NOT_EXECUTED",
-      "runtimeCommit": "see Git history for this batch",
-      "evidence": "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      "runtimeCommit": "c53f4f05683caae221eaf697c99145a5bfb7e5d3",
+      "evidence": [
+        "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      ],
+      "sourceReferenceVerification": "NO_REFERENCE_COMPUTED",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": ""
     },
     {
       "number": "027",
@@ -1143,7 +1739,7 @@
       "sourceRelease": "R05",
       "sourceDriveId": "1BIhdo5UZYtftb3uSMUNEAKYy54uB8KLh",
       "sourceSha256": "b84e9fe0f75fc4d61feb6e676627a0f29b3367a2e71694512451536cc8358670",
-      "state": "BROWSER_TESTED",
+      "state": "INTEGRATION_TESTED",
       "importStatus": "IMPORTED",
       "integrationStatus": "INTEGRATED",
       "logic": "PASS",
@@ -1179,8 +1775,24 @@
       "audioAudibility": "NOT_EXECUTED",
       "physicalIPhone": "NOT_EXECUTED",
       "humanDifficultyCalibration": "NOT_EXECUTED",
-      "runtimeCommit": "see Git history for this batch",
-      "evidence": "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      "runtimeCommit": "c53f4f05683caae221eaf697c99145a5bfb7e5d3",
+      "evidence": [
+        "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      ],
+      "sourceReferenceVerification": "NO_REFERENCE_COMPUTED",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": ""
     },
     {
       "number": "028",
@@ -1188,7 +1800,7 @@
       "sourceRelease": "R05",
       "sourceDriveId": "1BIhdo5UZYtftb3uSMUNEAKYy54uB8KLh",
       "sourceSha256": "b84e9fe0f75fc4d61feb6e676627a0f29b3367a2e71694512451536cc8358670",
-      "state": "BROWSER_TESTED",
+      "state": "INTEGRATION_TESTED",
       "importStatus": "IMPORTED",
       "integrationStatus": "INTEGRATED",
       "logic": "PASS",
@@ -1224,8 +1836,24 @@
       "audioAudibility": "NOT_EXECUTED",
       "physicalIPhone": "NOT_EXECUTED",
       "humanDifficultyCalibration": "NOT_EXECUTED",
-      "runtimeCommit": "see Git history for this batch",
-      "evidence": "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      "runtimeCommit": "c53f4f05683caae221eaf697c99145a5bfb7e5d3",
+      "evidence": [
+        "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      ],
+      "sourceReferenceVerification": "NO_REFERENCE_COMPUTED",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": ""
     },
     {
       "number": "029",
@@ -1233,7 +1861,7 @@
       "sourceRelease": "R05",
       "sourceDriveId": "1BIhdo5UZYtftb3uSMUNEAKYy54uB8KLh",
       "sourceSha256": "b84e9fe0f75fc4d61feb6e676627a0f29b3367a2e71694512451536cc8358670",
-      "state": "BROWSER_TESTED",
+      "state": "INTEGRATION_TESTED",
       "importStatus": "IMPORTED",
       "integrationStatus": "INTEGRATED",
       "logic": "PASS",
@@ -1269,8 +1897,24 @@
       "audioAudibility": "NOT_EXECUTED",
       "physicalIPhone": "NOT_EXECUTED",
       "humanDifficultyCalibration": "NOT_EXECUTED",
-      "runtimeCommit": "see Git history for this batch",
-      "evidence": "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      "runtimeCommit": "c53f4f05683caae221eaf697c99145a5bfb7e5d3",
+      "evidence": [
+        "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      ],
+      "sourceReferenceVerification": "NO_REFERENCE_COMPUTED",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": ""
     },
     {
       "number": "030",
@@ -1278,7 +1922,7 @@
       "sourceRelease": "R05",
       "sourceDriveId": "1BIhdo5UZYtftb3uSMUNEAKYy54uB8KLh",
       "sourceSha256": "b84e9fe0f75fc4d61feb6e676627a0f29b3367a2e71694512451536cc8358670",
-      "state": "BROWSER_TESTED",
+      "state": "INTEGRATION_TESTED",
       "importStatus": "IMPORTED",
       "integrationStatus": "INTEGRATED",
       "logic": "PASS",
@@ -1318,8 +1962,24 @@
       "audioAudibility": "NOT_EXECUTED",
       "physicalIPhone": "NOT_EXECUTED",
       "humanDifficultyCalibration": "NOT_EXECUTED",
-      "runtimeCommit": "see Git history for this batch",
-      "evidence": "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      "runtimeCommit": "c53f4f05683caae221eaf697c99145a5bfb7e5d3",
+      "evidence": [
+        "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      ],
+      "sourceReferenceVerification": "NO_REFERENCE_COMPUTED",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": ""
     },
     {
       "number": "031",
@@ -1327,7 +1987,7 @@
       "sourceRelease": "R06_UNCHANGED",
       "sourceDriveId": "1XLTRAs3YFzECnbjnoc6nuzhXnG10kJZC",
       "sourceSha256": "6787849f229da851db7c50a054ca66ff3a1ef776d90e8ddcc50282d62f01f8ba",
-      "state": "BROWSER_TESTED",
+      "state": "INTEGRATION_TESTED",
       "importStatus": "IMPORTED",
       "integrationStatus": "INTEGRATED",
       "logic": "PASS",
@@ -1363,8 +2023,24 @@
       "audioAudibility": "NOT_EXECUTED",
       "physicalIPhone": "NOT_EXECUTED",
       "humanDifficultyCalibration": "NOT_EXECUTED",
-      "runtimeCommit": "see Git history for this batch",
-      "evidence": "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      "runtimeCommit": "3048315fd97e45e8c4fa11e1e385572f55450318",
+      "evidence": [
+        "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": ""
     },
     {
       "number": "032",
@@ -1372,7 +2048,7 @@
       "sourceRelease": "OWNER_VISUAL_V15",
       "sourceDriveId": "17OLusat0X1lV1mc4L-JRuaVeTTw1TV6W",
       "sourceSha256": "d5a3a1ba1880b028c2c33c9076c14782a6e41a96b2ba00f92c8440608313f49a",
-      "state": "BROWSER_TESTED",
+      "state": "INTEGRATION_TESTED",
       "importStatus": "IMPORTED",
       "integrationStatus": "INTEGRATED",
       "logic": "PASS",
@@ -1408,8 +2084,24 @@
       "audioAudibility": "NOT_EXECUTED",
       "physicalIPhone": "NOT_EXECUTED",
       "humanDifficultyCalibration": "NOT_EXECUTED",
-      "runtimeCommit": "see Git history for this batch",
-      "evidence": "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      "runtimeCommit": "4000e9bb104aac4565fc83891016a6af1be434a0",
+      "evidence": [
+        "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": ""
     },
     {
       "number": "033",
@@ -1417,7 +2109,7 @@
       "sourceRelease": "OWNER_VISUAL_V15",
       "sourceDriveId": "17OLusat0X1lV1mc4L-JRuaVeTTw1TV6W",
       "sourceSha256": "d5a3a1ba1880b028c2c33c9076c14782a6e41a96b2ba00f92c8440608313f49a",
-      "state": "BROWSER_TESTED",
+      "state": "INTEGRATION_TESTED",
       "importStatus": "IMPORTED",
       "integrationStatus": "INTEGRATED",
       "logic": "PASS",
@@ -1453,8 +2145,24 @@
       "audioAudibility": "NOT_EXECUTED",
       "physicalIPhone": "NOT_EXECUTED",
       "humanDifficultyCalibration": "NOT_EXECUTED",
-      "runtimeCommit": "see Git history for this batch",
-      "evidence": "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      "runtimeCommit": "4000e9bb104aac4565fc83891016a6af1be434a0",
+      "evidence": [
+        "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": ""
     },
     {
       "number": "034",
@@ -1462,7 +2170,7 @@
       "sourceRelease": "OWNER_VISUAL_V15",
       "sourceDriveId": "17OLusat0X1lV1mc4L-JRuaVeTTw1TV6W",
       "sourceSha256": "d5a3a1ba1880b028c2c33c9076c14782a6e41a96b2ba00f92c8440608313f49a",
-      "state": "BROWSER_TESTED",
+      "state": "INTEGRATION_TESTED",
       "importStatus": "IMPORTED",
       "integrationStatus": "INTEGRATED",
       "logic": "PASS",
@@ -1498,8 +2206,24 @@
       "audioAudibility": "NOT_EXECUTED",
       "physicalIPhone": "NOT_EXECUTED",
       "humanDifficultyCalibration": "NOT_EXECUTED",
-      "runtimeCommit": "see Git history for this batch",
-      "evidence": "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      "runtimeCommit": "4000e9bb104aac4565fc83891016a6af1be434a0",
+      "evidence": [
+        "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": "تحسين المالك V15 محفوظ"
     },
     {
       "number": "035",
@@ -1507,7 +2231,7 @@
       "sourceRelease": "OWNER_VISUAL_V15",
       "sourceDriveId": "1vfqUUEXYoLt1rC7ZR7yr418wayiaEWp2",
       "sourceSha256": "a47ac987f4799e877eaa80681b0051e3188d626fc33d408afe8c4a1f55512acb",
-      "state": "BROWSER_TESTED",
+      "state": "INTEGRATION_TESTED",
       "importStatus": "IMPORTED",
       "integrationStatus": "INTEGRATED",
       "logic": "PASS",
@@ -1543,8 +2267,24 @@
       "audioAudibility": "NOT_EXECUTED",
       "physicalIPhone": "NOT_EXECUTED",
       "humanDifficultyCalibration": "NOT_EXECUTED",
-      "runtimeCommit": "see Git history for this batch",
-      "evidence": "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      "runtimeCommit": "4a5de987ce9110293d3762c4a973a7c468aab855",
+      "evidence": [
+        "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": "تحسين المالك V15 وتغيير التروس المعتمد محفوظان"
     },
     {
       "number": "036",
@@ -1552,7 +2292,7 @@
       "sourceRelease": "OWNER_VISUAL_V15",
       "sourceDriveId": "1vfqUUEXYoLt1rC7ZR7yr418wayiaEWp2",
       "sourceSha256": "a47ac987f4799e877eaa80681b0051e3188d626fc33d408afe8c4a1f55512acb",
-      "state": "BROWSER_TESTED",
+      "state": "INTEGRATION_TESTED",
       "importStatus": "IMPORTED",
       "integrationStatus": "INTEGRATED",
       "logic": "PASS",
@@ -1588,8 +2328,24 @@
       "audioAudibility": "NOT_EXECUTED",
       "physicalIPhone": "NOT_EXECUTED",
       "humanDifficultyCalibration": "NOT_EXECUTED",
-      "runtimeCommit": "see Git history for this batch",
-      "evidence": "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      "runtimeCommit": "4a5de987ce9110293d3762c4a973a7c468aab855",
+      "evidence": [
+        "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": ""
     },
     {
       "number": "037",
@@ -1597,7 +2353,7 @@
       "sourceRelease": "OWNER_VISUAL_V15",
       "sourceDriveId": "1vfqUUEXYoLt1rC7ZR7yr418wayiaEWp2",
       "sourceSha256": "a47ac987f4799e877eaa80681b0051e3188d626fc33d408afe8c4a1f55512acb",
-      "state": "BROWSER_TESTED",
+      "state": "INTEGRATION_TESTED",
       "importStatus": "IMPORTED",
       "integrationStatus": "INTEGRATED",
       "logic": "PASS",
@@ -1633,8 +2389,24 @@
       "audioAudibility": "NOT_EXECUTED",
       "physicalIPhone": "NOT_EXECUTED",
       "humanDifficultyCalibration": "NOT_EXECUTED",
-      "runtimeCommit": "see Git history for this batch",
-      "evidence": "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      "runtimeCommit": "4a5de987ce9110293d3762c4a973a7c468aab855",
+      "evidence": [
+        "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": ""
     },
     {
       "number": "038",
@@ -1642,7 +2414,7 @@
       "sourceRelease": "OWNER_VISUAL_V15",
       "sourceDriveId": "1vfqUUEXYoLt1rC7ZR7yr418wayiaEWp2",
       "sourceSha256": "a47ac987f4799e877eaa80681b0051e3188d626fc33d408afe8c4a1f55512acb",
-      "state": "BROWSER_TESTED",
+      "state": "INTEGRATION_TESTED",
       "importStatus": "IMPORTED",
       "integrationStatus": "INTEGRATED",
       "logic": "PASS",
@@ -1678,8 +2450,24 @@
       "audioAudibility": "NOT_EXECUTED",
       "physicalIPhone": "NOT_EXECUTED",
       "humanDifficultyCalibration": "NOT_EXECUTED",
-      "runtimeCommit": "see Git history for this batch",
-      "evidence": "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      "runtimeCommit": "4a5de987ce9110293d3762c4a973a7c468aab855",
+      "evidence": [
+        "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": "دراسة القواعد البديلة خارج الإنتاج"
     },
     {
       "number": "039",
@@ -1687,7 +2475,7 @@
       "sourceRelease": "OWNER_VISUAL_V15",
       "sourceDriveId": "1vfqUUEXYoLt1rC7ZR7yr418wayiaEWp2",
       "sourceSha256": "a47ac987f4799e877eaa80681b0051e3188d626fc33d408afe8c4a1f55512acb",
-      "state": "BROWSER_TESTED",
+      "state": "INTEGRATION_TESTED",
       "importStatus": "IMPORTED",
       "integrationStatus": "INTEGRATED",
       "logic": "PASS",
@@ -1723,8 +2511,24 @@
       "audioAudibility": "NOT_EXECUTED",
       "physicalIPhone": "NOT_EXECUTED",
       "humanDifficultyCalibration": "NOT_EXECUTED",
-      "runtimeCommit": "see Git history for this batch",
-      "evidence": "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      "runtimeCommit": "4a5de987ce9110293d3762c4a973a7c468aab855",
+      "evidence": [
+        "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": "تحسين المالك V15 محفوظ"
     },
     {
       "number": "040",
@@ -1732,7 +2536,7 @@
       "sourceRelease": "OWNER_VISUAL_V15",
       "sourceDriveId": "1vfqUUEXYoLt1rC7ZR7yr418wayiaEWp2",
       "sourceSha256": "a47ac987f4799e877eaa80681b0051e3188d626fc33d408afe8c4a1f55512acb",
-      "state": "BROWSER_TESTED",
+      "state": "INTEGRATION_TESTED",
       "importStatus": "IMPORTED",
       "integrationStatus": "INTEGRATED",
       "logic": "PASS",
@@ -1768,8 +2572,24 @@
       "audioAudibility": "NOT_EXECUTED",
       "physicalIPhone": "NOT_EXECUTED",
       "humanDifficultyCalibration": "NOT_EXECUTED",
-      "runtimeCommit": "see Git history for this batch",
-      "evidence": "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      "runtimeCommit": "4a5de987ce9110293d3762c4a973a7c468aab855",
+      "evidence": [
+        "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": "تحسين المالك V15 محفوظ"
     },
     {
       "number": "041",
@@ -1777,7 +2597,7 @@
       "sourceRelease": "ASTRA_II_B04",
       "sourceDriveId": "14fiNhgNT2voy7wk8BLbevZbS92YxhcPS",
       "sourceSha256": "f0e13e814b9ffdd4495d4462e8c7713b050de33a0fe5fe375bcb7f0a7449b8d5",
-      "state": "BROWSER_TESTED",
+      "state": "INTEGRATION_TESTED",
       "importStatus": "IMPORTED",
       "integrationStatus": "INTEGRATED",
       "logic": "PASS",
@@ -1813,8 +2633,24 @@
       "audioAudibility": "NOT_EXECUTED",
       "physicalIPhone": "NOT_EXECUTED",
       "humanDifficultyCalibration": "NOT_EXECUTED",
-      "runtimeCommit": "see Git history for this batch",
-      "evidence": "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      "runtimeCommit": "5dc3bd7ed8dc0dad871d1ada69051c82735d9388",
+      "evidence": [
+        "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": ""
     },
     {
       "number": "042",
@@ -1822,7 +2658,7 @@
       "sourceRelease": "ASTRA_II_B04",
       "sourceDriveId": "14fiNhgNT2voy7wk8BLbevZbS92YxhcPS",
       "sourceSha256": "f0e13e814b9ffdd4495d4462e8c7713b050de33a0fe5fe375bcb7f0a7449b8d5",
-      "state": "BROWSER_TESTED",
+      "state": "INTEGRATION_TESTED",
       "importStatus": "IMPORTED",
       "integrationStatus": "INTEGRATED",
       "logic": "PASS",
@@ -1858,8 +2694,24 @@
       "audioAudibility": "NOT_EXECUTED",
       "physicalIPhone": "NOT_EXECUTED",
       "humanDifficultyCalibration": "NOT_EXECUTED",
-      "runtimeCommit": "see Git history for this batch",
-      "evidence": "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      "runtimeCommit": "5dc3bd7ed8dc0dad871d1ada69051c82735d9388",
+      "evidence": [
+        "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": ""
     },
     {
       "number": "043",
@@ -1867,7 +2719,7 @@
       "sourceRelease": "ASTRA_II_B04",
       "sourceDriveId": "14fiNhgNT2voy7wk8BLbevZbS92YxhcPS",
       "sourceSha256": "f0e13e814b9ffdd4495d4462e8c7713b050de33a0fe5fe375bcb7f0a7449b8d5",
-      "state": "BROWSER_TESTED",
+      "state": "INTEGRATION_TESTED",
       "importStatus": "IMPORTED",
       "integrationStatus": "INTEGRATED",
       "logic": "PASS",
@@ -1903,8 +2755,24 @@
       "audioAudibility": "NOT_EXECUTED",
       "physicalIPhone": "NOT_EXECUTED",
       "humanDifficultyCalibration": "NOT_EXECUTED",
-      "runtimeCommit": "see Git history for this batch",
-      "evidence": "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      "runtimeCommit": "5dc3bd7ed8dc0dad871d1ada69051c82735d9388",
+      "evidence": [
+        "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": ""
     },
     {
       "number": "044",
@@ -1912,7 +2780,7 @@
       "sourceRelease": "ASTRA_II_B04",
       "sourceDriveId": "14fiNhgNT2voy7wk8BLbevZbS92YxhcPS",
       "sourceSha256": "f0e13e814b9ffdd4495d4462e8c7713b050de33a0fe5fe375bcb7f0a7449b8d5",
-      "state": "BROWSER_TESTED",
+      "state": "INTEGRATION_TESTED",
       "importStatus": "IMPORTED",
       "integrationStatus": "INTEGRATED",
       "logic": "PASS",
@@ -1948,8 +2816,24 @@
       "audioAudibility": "NOT_EXECUTED",
       "physicalIPhone": "NOT_EXECUTED",
       "humanDifficultyCalibration": "NOT_EXECUTED",
-      "runtimeCommit": "see Git history for this batch",
-      "evidence": "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      "runtimeCommit": "5dc3bd7ed8dc0dad871d1ada69051c82735d9388",
+      "evidence": [
+        "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": ""
     },
     {
       "number": "045",
@@ -1957,7 +2841,7 @@
       "sourceRelease": "ASTRA_II_B04",
       "sourceDriveId": "14fiNhgNT2voy7wk8BLbevZbS92YxhcPS",
       "sourceSha256": "f0e13e814b9ffdd4495d4462e8c7713b050de33a0fe5fe375bcb7f0a7449b8d5",
-      "state": "BROWSER_TESTED",
+      "state": "INTEGRATION_TESTED",
       "importStatus": "IMPORTED",
       "integrationStatus": "INTEGRATED",
       "logic": "PASS",
@@ -1993,8 +2877,24 @@
       "audioAudibility": "NOT_EXECUTED",
       "physicalIPhone": "NOT_EXECUTED",
       "humanDifficultyCalibration": "NOT_EXECUTED",
-      "runtimeCommit": "see Git history for this batch",
-      "evidence": "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      "runtimeCommit": "5dc3bd7ed8dc0dad871d1ada69051c82735d9388",
+      "evidence": [
+        "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": ""
     },
     {
       "number": "046",
@@ -2002,7 +2902,7 @@
       "sourceRelease": "OWNER_VISUAL_V15",
       "sourceDriveId": "1a-eLs47_D8_n1LgDyDCL3uJEz6lHbF5h",
       "sourceSha256": "92e6e90d06a0ec70b904a681f9b1a2f33f7feee59c413dcfa3bf5e806e5e95a1",
-      "state": "BROWSER_TESTED",
+      "state": "INTEGRATION_TESTED",
       "importStatus": "IMPORTED",
       "integrationStatus": "INTEGRATED",
       "logic": "PASS",
@@ -2038,8 +2938,24 @@
       "audioAudibility": "NOT_EXECUTED",
       "physicalIPhone": "NOT_EXECUTED",
       "humanDifficultyCalibration": "NOT_EXECUTED",
-      "runtimeCommit": "see Git history for this batch",
-      "evidence": "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      "runtimeCommit": "bf39b6064a53ed9a1d2e3b2fe9920cde66aec40b",
+      "evidence": [
+        "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": ""
     },
     {
       "number": "047",
@@ -2047,7 +2963,7 @@
       "sourceRelease": "OWNER_VISUAL_V15",
       "sourceDriveId": "1a-eLs47_D8_n1LgDyDCL3uJEz6lHbF5h",
       "sourceSha256": "92e6e90d06a0ec70b904a681f9b1a2f33f7feee59c413dcfa3bf5e806e5e95a1",
-      "state": "BROWSER_TESTED",
+      "state": "INTEGRATION_TESTED",
       "importStatus": "IMPORTED",
       "integrationStatus": "INTEGRATED",
       "logic": "PASS",
@@ -2083,8 +2999,24 @@
       "audioAudibility": "NOT_EXECUTED",
       "physicalIPhone": "NOT_EXECUTED",
       "humanDifficultyCalibration": "NOT_EXECUTED",
-      "runtimeCommit": "see Git history for this batch",
-      "evidence": "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      "runtimeCommit": "bf39b6064a53ed9a1d2e3b2fe9920cde66aec40b",
+      "evidence": [
+        "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": ""
     },
     {
       "number": "048",
@@ -2092,7 +3024,7 @@
       "sourceRelease": "OWNER_VISUAL_V15",
       "sourceDriveId": "1a-eLs47_D8_n1LgDyDCL3uJEz6lHbF5h",
       "sourceSha256": "92e6e90d06a0ec70b904a681f9b1a2f33f7feee59c413dcfa3bf5e806e5e95a1",
-      "state": "BROWSER_TESTED",
+      "state": "INTEGRATION_TESTED",
       "importStatus": "IMPORTED",
       "integrationStatus": "INTEGRATED",
       "logic": "PASS",
@@ -2128,8 +3060,24 @@
       "audioAudibility": "NOT_EXECUTED",
       "physicalIPhone": "NOT_EXECUTED",
       "humanDifficultyCalibration": "NOT_EXECUTED",
-      "runtimeCommit": "see Git history for this batch",
-      "evidence": "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      "runtimeCommit": "bf39b6064a53ed9a1d2e3b2fe9920cde66aec40b",
+      "evidence": [
+        "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": ""
     },
     {
       "number": "049",
@@ -2137,7 +3085,7 @@
       "sourceRelease": "OWNER_VISUAL_V15",
       "sourceDriveId": "1a-eLs47_D8_n1LgDyDCL3uJEz6lHbF5h",
       "sourceSha256": "92e6e90d06a0ec70b904a681f9b1a2f33f7feee59c413dcfa3bf5e806e5e95a1",
-      "state": "BROWSER_TESTED",
+      "state": "INTEGRATION_TESTED",
       "importStatus": "IMPORTED",
       "integrationStatus": "INTEGRATED",
       "logic": "PASS",
@@ -2173,8 +3121,24 @@
       "audioAudibility": "NOT_EXECUTED",
       "physicalIPhone": "NOT_EXECUTED",
       "humanDifficultyCalibration": "NOT_EXECUTED",
-      "runtimeCommit": "see Git history for this batch",
-      "evidence": "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      "runtimeCommit": "bf39b6064a53ed9a1d2e3b2fe9920cde66aec40b",
+      "evidence": [
+        "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": "تحسين المالك V15 محفوظ. العمق مفتوح. لا مسار خطأ في القواعد النشطة."
     },
     {
       "number": "050",
@@ -2182,7 +3146,7 @@
       "sourceRelease": "OWNER_VISUAL_V15",
       "sourceDriveId": "1a-eLs47_D8_n1LgDyDCL3uJEz6lHbF5h",
       "sourceSha256": "92e6e90d06a0ec70b904a681f9b1a2f33f7feee59c413dcfa3bf5e806e5e95a1",
-      "state": "BROWSER_TESTED",
+      "state": "INTEGRATION_TESTED",
       "importStatus": "IMPORTED",
       "integrationStatus": "INTEGRATED",
       "logic": "PASS",
@@ -2222,8 +3186,24 @@
       "audioAudibility": "NOT_EXECUTED",
       "physicalIPhone": "NOT_EXECUTED",
       "humanDifficultyCalibration": "NOT_EXECUTED",
-      "runtimeCommit": "see Git history for this batch",
-      "evidence": "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      "runtimeCommit": "bf39b6064a53ed9a1d2e3b2fe9920cde66aec40b",
+      "evidence": [
+        "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": "تحسين المالك V15 محفوظ. العمق مفتوح."
     },
     {
       "number": "051",
@@ -2231,7 +3211,7 @@
       "sourceRelease": "OWNER_VISUAL_V15",
       "sourceDriveId": "1A9o3YK30B0f-LelZy6MiN2RYpJkYqilF",
       "sourceSha256": "b5af7e39b9b4ad445aaa1e94572c8e8288277201edcb4decf7b39d2da29aae96",
-      "state": "BROWSER_TESTED",
+      "state": "INTEGRATION_TESTED",
       "importStatus": "IMPORTED",
       "integrationStatus": "INTEGRATED",
       "logic": "PASS",
@@ -2267,8 +3247,24 @@
       "audioAudibility": "NOT_EXECUTED",
       "physicalIPhone": "NOT_EXECUTED",
       "humanDifficultyCalibration": "NOT_EXECUTED",
-      "runtimeCommit": "see Git history for this batch",
-      "evidence": "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      "runtimeCommit": "b195a68aa9ff63f1affffa34c26a8c67e13b2a74",
+      "evidence": [
+        "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": ""
     },
     {
       "number": "052",
@@ -2276,7 +3272,7 @@
       "sourceRelease": "OWNER_VISUAL_V15",
       "sourceDriveId": "1A9o3YK30B0f-LelZy6MiN2RYpJkYqilF",
       "sourceSha256": "b5af7e39b9b4ad445aaa1e94572c8e8288277201edcb4decf7b39d2da29aae96",
-      "state": "BROWSER_TESTED",
+      "state": "INTEGRATION_TESTED",
       "importStatus": "IMPORTED",
       "integrationStatus": "INTEGRATED",
       "logic": "PASS",
@@ -2312,8 +3308,24 @@
       "audioAudibility": "NOT_EXECUTED",
       "physicalIPhone": "NOT_EXECUTED",
       "humanDifficultyCalibration": "NOT_EXECUTED",
-      "runtimeCommit": "see Git history for this batch",
-      "evidence": "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      "runtimeCommit": "b195a68aa9ff63f1affffa34c26a8c67e13b2a74",
+      "evidence": [
+        "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": ""
     },
     {
       "number": "053",
@@ -2321,7 +3333,7 @@
       "sourceRelease": "OWNER_VISUAL_V15",
       "sourceDriveId": "1A9o3YK30B0f-LelZy6MiN2RYpJkYqilF",
       "sourceSha256": "b5af7e39b9b4ad445aaa1e94572c8e8288277201edcb4decf7b39d2da29aae96",
-      "state": "BROWSER_TESTED",
+      "state": "INTEGRATION_TESTED",
       "importStatus": "IMPORTED",
       "integrationStatus": "INTEGRATED",
       "logic": "PASS",
@@ -2357,8 +3369,24 @@
       "audioAudibility": "NOT_EXECUTED",
       "physicalIPhone": "NOT_EXECUTED",
       "humanDifficultyCalibration": "NOT_EXECUTED",
-      "runtimeCommit": "see Git history for this batch",
-      "evidence": "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      "runtimeCommit": "b195a68aa9ff63f1affffa34c26a8c67e13b2a74",
+      "evidence": [
+        "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": ""
     },
     {
       "number": "054",
@@ -2366,7 +3394,7 @@
       "sourceRelease": "OWNER_VISUAL_V15",
       "sourceDriveId": "1A9o3YK30B0f-LelZy6MiN2RYpJkYqilF",
       "sourceSha256": "b5af7e39b9b4ad445aaa1e94572c8e8288277201edcb4decf7b39d2da29aae96",
-      "state": "BROWSER_TESTED",
+      "state": "INTEGRATION_TESTED",
       "importStatus": "IMPORTED",
       "integrationStatus": "INTEGRATED",
       "logic": "PASS",
@@ -2402,8 +3430,24 @@
       "audioAudibility": "NOT_EXECUTED",
       "physicalIPhone": "NOT_EXECUTED",
       "humanDifficultyCalibration": "NOT_EXECUTED",
-      "runtimeCommit": "see Git history for this batch",
-      "evidence": "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      "runtimeCommit": "b195a68aa9ff63f1affffa34c26a8c67e13b2a74",
+      "evidence": [
+        "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": "تحسين المالك V15 محفوظ"
     },
     {
       "number": "055",
@@ -2411,7 +3455,7 @@
       "sourceRelease": "OWNER_VISUAL_V15",
       "sourceDriveId": "1A9o3YK30B0f-LelZy6MiN2RYpJkYqilF",
       "sourceSha256": "b5af7e39b9b4ad445aaa1e94572c8e8288277201edcb4decf7b39d2da29aae96",
-      "state": "BROWSER_TESTED",
+      "state": "INTEGRATION_TESTED",
       "importStatus": "IMPORTED",
       "integrationStatus": "INTEGRATED",
       "logic": "PASS",
@@ -2447,8 +3491,24 @@
       "audioAudibility": "NOT_EXECUTED",
       "physicalIPhone": "NOT_EXECUTED",
       "humanDifficultyCalibration": "NOT_EXECUTED",
-      "runtimeCommit": "see Git history for this batch",
-      "evidence": "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      "runtimeCommit": "b195a68aa9ff63f1affffa34c26a8c67e13b2a74",
+      "evidence": [
+        "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": ""
     },
     {
       "number": "056",
@@ -2456,7 +3516,7 @@
       "sourceRelease": "ASTRA_II_B07",
       "sourceDriveId": "1SusK2kerog6OywAWNXhpHuAdaXq5HrUl",
       "sourceSha256": "43872b8f4e10f2025e5c44ef97058be9d182040514cf55160944762c4664156a",
-      "state": "BROWSER_TESTED",
+      "state": "INTEGRATION_TESTED",
       "importStatus": "IMPORTED",
       "integrationStatus": "INTEGRATED",
       "logic": "PASS",
@@ -2492,8 +3552,24 @@
       "audioAudibility": "NOT_EXECUTED",
       "physicalIPhone": "NOT_EXECUTED",
       "humanDifficultyCalibration": "NOT_EXECUTED",
-      "runtimeCommit": "see Git history for this batch",
-      "evidence": "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      "runtimeCommit": "481a70eb5437003aa9c62ffb477636c049a9fad6",
+      "evidence": [
+        "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": ""
     },
     {
       "number": "057",
@@ -2501,7 +3577,7 @@
       "sourceRelease": "ASTRA_II_B07",
       "sourceDriveId": "1SusK2kerog6OywAWNXhpHuAdaXq5HrUl",
       "sourceSha256": "43872b8f4e10f2025e5c44ef97058be9d182040514cf55160944762c4664156a",
-      "state": "BROWSER_TESTED",
+      "state": "INTEGRATION_TESTED",
       "importStatus": "IMPORTED",
       "integrationStatus": "INTEGRATED",
       "logic": "PASS",
@@ -2537,8 +3613,24 @@
       "audioAudibility": "NOT_EXECUTED",
       "physicalIPhone": "NOT_EXECUTED",
       "humanDifficultyCalibration": "NOT_EXECUTED",
-      "runtimeCommit": "see Git history for this batch",
-      "evidence": "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      "runtimeCommit": "481a70eb5437003aa9c62ffb477636c049a9fad6",
+      "evidence": [
+        "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": ""
     },
     {
       "number": "058",
@@ -2546,7 +3638,7 @@
       "sourceRelease": "ASTRA_II_B07",
       "sourceDriveId": "1SusK2kerog6OywAWNXhpHuAdaXq5HrUl",
       "sourceSha256": "43872b8f4e10f2025e5c44ef97058be9d182040514cf55160944762c4664156a",
-      "state": "BROWSER_TESTED",
+      "state": "INTEGRATION_TESTED",
       "importStatus": "IMPORTED",
       "integrationStatus": "INTEGRATED",
       "logic": "PASS",
@@ -2582,8 +3674,24 @@
       "audioAudibility": "NOT_EXECUTED",
       "physicalIPhone": "NOT_EXECUTED",
       "humanDifficultyCalibration": "NOT_EXECUTED",
-      "runtimeCommit": "see Git history for this batch",
-      "evidence": "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      "runtimeCommit": "481a70eb5437003aa9c62ffb477636c049a9fad6",
+      "evidence": [
+        "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": ""
     },
     {
       "number": "059",
@@ -2591,7 +3699,7 @@
       "sourceRelease": "ASTRA_II_B07",
       "sourceDriveId": "1SusK2kerog6OywAWNXhpHuAdaXq5HrUl",
       "sourceSha256": "43872b8f4e10f2025e5c44ef97058be9d182040514cf55160944762c4664156a",
-      "state": "BROWSER_TESTED",
+      "state": "INTEGRATION_TESTED",
       "importStatus": "IMPORTED",
       "integrationStatus": "INTEGRATED",
       "logic": "PASS",
@@ -2627,8 +3735,24 @@
       "audioAudibility": "NOT_EXECUTED",
       "physicalIPhone": "NOT_EXECUTED",
       "humanDifficultyCalibration": "NOT_EXECUTED",
-      "runtimeCommit": "see Git history for this batch",
-      "evidence": "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      "runtimeCommit": "481a70eb5437003aa9c62ffb477636c049a9fad6",
+      "evidence": [
+        "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": "دراسة القواعد البديلة خارج الإنتاج"
     },
     {
       "number": "060",
@@ -2636,7 +3760,7 @@
       "sourceRelease": "ASTRA_II_B07",
       "sourceDriveId": "1SusK2kerog6OywAWNXhpHuAdaXq5HrUl",
       "sourceSha256": "43872b8f4e10f2025e5c44ef97058be9d182040514cf55160944762c4664156a",
-      "state": "BROWSER_TESTED",
+      "state": "INTEGRATION_TESTED",
       "importStatus": "IMPORTED",
       "integrationStatus": "INTEGRATED",
       "logic": "PASS",
@@ -2672,8 +3796,24 @@
       "audioAudibility": "NOT_EXECUTED",
       "physicalIPhone": "NOT_EXECUTED",
       "humanDifficultyCalibration": "NOT_EXECUTED",
-      "runtimeCommit": "see Git history for this batch",
-      "evidence": "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      "runtimeCommit": "481a70eb5437003aa9c62ffb477636c049a9fad6",
+      "evidence": [
+        "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": ""
     },
     {
       "number": "061",
@@ -2681,7 +3821,7 @@
       "sourceRelease": "ASTRA_II_B08",
       "sourceDriveId": "1JEEJettURBF0Dn1qdy2wXS7g6AWCeK-P",
       "sourceSha256": "27b5e10c06efb8c6caff07f284f30208b04edbfeb401484691ba17ad2c484f9f",
-      "state": "BROWSER_TESTED",
+      "state": "INTEGRATION_TESTED",
       "importStatus": "IMPORTED",
       "integrationStatus": "INTEGRATED",
       "logic": "PASS",
@@ -2717,8 +3857,24 @@
       "audioAudibility": "NOT_EXECUTED",
       "physicalIPhone": "NOT_EXECUTED",
       "humanDifficultyCalibration": "NOT_EXECUTED",
-      "runtimeCommit": "see Git history for this batch",
-      "evidence": "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      "runtimeCommit": "232ead23c6d80b3c1a3adea650440fe1d4990212",
+      "evidence": [
+        "https://drive.google.com/file/d/1GxB8xqRbbgvV7sttnbC3Qsc5i3oIi38c/view"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": ""
     },
     {
       "number": "062",
@@ -2726,7 +3882,7 @@
       "sourceRelease": "ASTRA_II_B08",
       "sourceDriveId": "1JEEJettURBF0Dn1qdy2wXS7g6AWCeK-P",
       "sourceSha256": "27b5e10c06efb8c6caff07f284f30208b04edbfeb401484691ba17ad2c484f9f",
-      "state": "BROWSER_TESTED",
+      "state": "INTEGRATION_TESTED",
       "importStatus": "IMPORTED",
       "integrationStatus": "INTEGRATED",
       "logic": "PASS",
@@ -2762,8 +3918,24 @@
       "audioAudibility": "NOT_EXECUTED",
       "physicalIPhone": "NOT_EXECUTED",
       "humanDifficultyCalibration": "NOT_EXECUTED",
-      "runtimeCommit": "see Git history for this batch",
-      "evidence": "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      "runtimeCommit": "232ead23c6d80b3c1a3adea650440fe1d4990212",
+      "evidence": [
+        "https://drive.google.com/file/d/1GxB8xqRbbgvV7sttnbC3Qsc5i3oIi38c/view"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": ""
     },
     {
       "number": "063",
@@ -2771,7 +3943,7 @@
       "sourceRelease": "ASTRA_II_B08",
       "sourceDriveId": "1JEEJettURBF0Dn1qdy2wXS7g6AWCeK-P",
       "sourceSha256": "27b5e10c06efb8c6caff07f284f30208b04edbfeb401484691ba17ad2c484f9f",
-      "state": "BROWSER_TESTED",
+      "state": "INTEGRATION_TESTED",
       "importStatus": "IMPORTED",
       "integrationStatus": "INTEGRATED",
       "logic": "PASS",
@@ -2807,8 +3979,24 @@
       "audioAudibility": "NOT_EXECUTED",
       "physicalIPhone": "NOT_EXECUTED",
       "humanDifficultyCalibration": "NOT_EXECUTED",
-      "runtimeCommit": "see Git history for this batch",
-      "evidence": "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      "runtimeCommit": "232ead23c6d80b3c1a3adea650440fe1d4990212",
+      "evidence": [
+        "https://drive.google.com/file/d/1GxB8xqRbbgvV7sttnbC3Qsc5i3oIi38c/view"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": "التركيب التشريحي الرمزي مفتوح للمراجعة"
     },
     {
       "number": "064",
@@ -2816,7 +4004,7 @@
       "sourceRelease": "ASTRA_II_B08",
       "sourceDriveId": "1JEEJettURBF0Dn1qdy2wXS7g6AWCeK-P",
       "sourceSha256": "27b5e10c06efb8c6caff07f284f30208b04edbfeb401484691ba17ad2c484f9f",
-      "state": "BROWSER_TESTED",
+      "state": "INTEGRATION_TESTED",
       "importStatus": "IMPORTED",
       "integrationStatus": "INTEGRATED",
       "logic": "PASS",
@@ -2852,8 +4040,24 @@
       "audioAudibility": "NOT_EXECUTED",
       "physicalIPhone": "NOT_EXECUTED",
       "humanDifficultyCalibration": "NOT_EXECUTED",
-      "runtimeCommit": "see Git history for this batch",
-      "evidence": "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      "runtimeCommit": "232ead23c6d80b3c1a3adea650440fe1d4990212",
+      "evidence": [
+        "https://drive.google.com/file/d/1GxB8xqRbbgvV7sttnbC3Qsc5i3oIi38c/view"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": "العمق مفتوح. دراسة القواعد البديلة خارج الإنتاج."
     },
     {
       "number": "065",
@@ -2861,7 +4065,7 @@
       "sourceRelease": "ASTRA_II_B08",
       "sourceDriveId": "1JEEJettURBF0Dn1qdy2wXS7g6AWCeK-P",
       "sourceSha256": "27b5e10c06efb8c6caff07f284f30208b04edbfeb401484691ba17ad2c484f9f",
-      "state": "BROWSER_TESTED",
+      "state": "INTEGRATION_TESTED",
       "importStatus": "IMPORTED",
       "integrationStatus": "INTEGRATED",
       "logic": "PASS",
@@ -2897,8 +4101,24 @@
       "audioAudibility": "NOT_EXECUTED",
       "physicalIPhone": "NOT_EXECUTED",
       "humanDifficultyCalibration": "NOT_EXECUTED",
-      "runtimeCommit": "see Git history for this batch",
-      "evidence": "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      "runtimeCommit": "232ead23c6d80b3c1a3adea650440fe1d4990212",
+      "evidence": [
+        "https://drive.google.com/file/d/1GxB8xqRbbgvV7sttnbC3Qsc5i3oIi38c/view"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": "العمق مفتوح. دراسة القواعد البديلة خارج الإنتاج."
     },
     {
       "number": "066",
@@ -2906,7 +4126,7 @@
       "sourceRelease": "OWNER_VISUAL_V15",
       "sourceDriveId": "1XbDtrEVIOa3QMVbUNAofmAcBxdDGqpPc",
       "sourceSha256": "0302beee572425a6a94ae1355abea5857ce8bc6f43b698b1d3d89f9958f6bbd7",
-      "state": "BROWSER_TESTED",
+      "state": "INTEGRATION_TESTED",
       "importStatus": "IMPORTED",
       "integrationStatus": "INTEGRATED",
       "logic": "PASS",
@@ -2942,8 +4162,24 @@
       "audioAudibility": "NOT_EXECUTED",
       "physicalIPhone": "NOT_EXECUTED",
       "humanDifficultyCalibration": "NOT_EXECUTED",
-      "runtimeCommit": "see Git history for this batch",
-      "evidence": "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      "runtimeCommit": "5e03d2165c6bc9bbcdd4d9ce58b8ad49856a60eb",
+      "evidence": [
+        "https://drive.google.com/file/d/1RcZ526Gn_Ayhrmwh6fGOJXDAernffRNU/view"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": "تحسين المالك V15 محفوظ"
     },
     {
       "number": "067",
@@ -2951,7 +4187,7 @@
       "sourceRelease": "OWNER_VISUAL_V15",
       "sourceDriveId": "1XbDtrEVIOa3QMVbUNAofmAcBxdDGqpPc",
       "sourceSha256": "0302beee572425a6a94ae1355abea5857ce8bc6f43b698b1d3d89f9958f6bbd7",
-      "state": "BROWSER_TESTED",
+      "state": "INTEGRATION_TESTED",
       "importStatus": "IMPORTED",
       "integrationStatus": "INTEGRATED",
       "logic": "PASS",
@@ -2987,8 +4223,24 @@
       "audioAudibility": "NOT_EXECUTED",
       "physicalIPhone": "NOT_EXECUTED",
       "humanDifficultyCalibration": "NOT_EXECUTED",
-      "runtimeCommit": "see Git history for this batch",
-      "evidence": "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      "runtimeCommit": "5e03d2165c6bc9bbcdd4d9ce58b8ad49856a60eb",
+      "evidence": [
+        "https://drive.google.com/file/d/1RcZ526Gn_Ayhrmwh6fGOJXDAernffRNU/view"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": ""
     },
     {
       "number": "068",
@@ -2996,7 +4248,7 @@
       "sourceRelease": "OWNER_VISUAL_V15",
       "sourceDriveId": "1XbDtrEVIOa3QMVbUNAofmAcBxdDGqpPc",
       "sourceSha256": "0302beee572425a6a94ae1355abea5857ce8bc6f43b698b1d3d89f9958f6bbd7",
-      "state": "BROWSER_TESTED",
+      "state": "INTEGRATION_TESTED",
       "importStatus": "IMPORTED",
       "integrationStatus": "INTEGRATED",
       "logic": "PASS",
@@ -3032,8 +4284,24 @@
       "audioAudibility": "NOT_EXECUTED",
       "physicalIPhone": "NOT_EXECUTED",
       "humanDifficultyCalibration": "NOT_EXECUTED",
-      "runtimeCommit": "see Git history for this batch",
-      "evidence": "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      "runtimeCommit": "5e03d2165c6bc9bbcdd4d9ce58b8ad49856a60eb",
+      "evidence": [
+        "https://drive.google.com/file/d/1RcZ526Gn_Ayhrmwh6fGOJXDAernffRNU/view"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": "تحسين المالك V15 محفوظ"
     },
     {
       "number": "069",
@@ -3041,7 +4309,7 @@
       "sourceRelease": "OWNER_VISUAL_V15",
       "sourceDriveId": "1XbDtrEVIOa3QMVbUNAofmAcBxdDGqpPc",
       "sourceSha256": "0302beee572425a6a94ae1355abea5857ce8bc6f43b698b1d3d89f9958f6bbd7",
-      "state": "BROWSER_TESTED",
+      "state": "INTEGRATION_TESTED",
       "importStatus": "IMPORTED",
       "integrationStatus": "INTEGRATED",
       "logic": "PASS",
@@ -3077,8 +4345,24 @@
       "audioAudibility": "NOT_EXECUTED",
       "physicalIPhone": "NOT_EXECUTED",
       "humanDifficultyCalibration": "NOT_EXECUTED",
-      "runtimeCommit": "see Git history for this batch",
-      "evidence": "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      "runtimeCommit": "5e03d2165c6bc9bbcdd4d9ce58b8ad49856a60eb",
+      "evidence": [
+        "https://drive.google.com/file/d/1RcZ526Gn_Ayhrmwh6fGOJXDAernffRNU/view"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": ""
     },
     {
       "number": "070",
@@ -3086,7 +4370,7 @@
       "sourceRelease": "OWNER_VISUAL_V15",
       "sourceDriveId": "1XbDtrEVIOa3QMVbUNAofmAcBxdDGqpPc",
       "sourceSha256": "0302beee572425a6a94ae1355abea5857ce8bc6f43b698b1d3d89f9958f6bbd7",
-      "state": "BROWSER_TESTED",
+      "state": "INTEGRATION_TESTED",
       "importStatus": "IMPORTED",
       "integrationStatus": "INTEGRATED",
       "logic": "PASS",
@@ -3122,8 +4406,24 @@
       "audioAudibility": "NOT_EXECUTED",
       "physicalIPhone": "NOT_EXECUTED",
       "humanDifficultyCalibration": "NOT_EXECUTED",
-      "runtimeCommit": "see Git history for this batch",
-      "evidence": "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      "runtimeCommit": "5e03d2165c6bc9bbcdd4d9ce58b8ad49856a60eb",
+      "evidence": [
+        "https://drive.google.com/file/d/1RcZ526Gn_Ayhrmwh6fGOJXDAernffRNU/view"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": ""
     },
     {
       "number": "071",
@@ -3131,7 +4431,7 @@
       "sourceRelease": "ASTRA_II_B10",
       "sourceDriveId": "1fjary2wmlKvaKFO201t14jILLUR8QkCa",
       "sourceSha256": "23db55eb036d651d2c156705e6a007a56ab4973fac0d776a6d0d3fa2f115bc01",
-      "state": "BROWSER_TESTED",
+      "state": "INTEGRATION_TESTED",
       "importStatus": "IMPORTED",
       "integrationStatus": "INTEGRATED",
       "logic": "PASS",
@@ -3167,8 +4467,24 @@
       "audioAudibility": "NOT_EXECUTED",
       "physicalIPhone": "NOT_EXECUTED",
       "humanDifficultyCalibration": "NOT_EXECUTED",
-      "runtimeCommit": "see Git history for this batch",
-      "evidence": "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      "runtimeCommit": "ae1ae52a5d294ebc56753490af7af1047cf2d642",
+      "evidence": [
+        "https://drive.google.com/file/d/1aC_xsqL49-TuYyblpRE92XRoYEczP9VQ/view"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": ""
     },
     {
       "number": "072",
@@ -3176,7 +4492,7 @@
       "sourceRelease": "ASTRA_II_B10",
       "sourceDriveId": "1fjary2wmlKvaKFO201t14jILLUR8QkCa",
       "sourceSha256": "23db55eb036d651d2c156705e6a007a56ab4973fac0d776a6d0d3fa2f115bc01",
-      "state": "BROWSER_TESTED",
+      "state": "INTEGRATION_TESTED",
       "importStatus": "IMPORTED",
       "integrationStatus": "INTEGRATED",
       "logic": "PASS",
@@ -3212,8 +4528,24 @@
       "audioAudibility": "NOT_EXECUTED",
       "physicalIPhone": "NOT_EXECUTED",
       "humanDifficultyCalibration": "NOT_EXECUTED",
-      "runtimeCommit": "see Git history for this batch",
-      "evidence": "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      "runtimeCommit": "ae1ae52a5d294ebc56753490af7af1047cf2d642",
+      "evidence": [
+        "https://drive.google.com/file/d/1aC_xsqL49-TuYyblpRE92XRoYEczP9VQ/view"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": ""
     },
     {
       "number": "073",
@@ -3221,7 +4553,7 @@
       "sourceRelease": "ASTRA_II_B10",
       "sourceDriveId": "1fjary2wmlKvaKFO201t14jILLUR8QkCa",
       "sourceSha256": "23db55eb036d651d2c156705e6a007a56ab4973fac0d776a6d0d3fa2f115bc01",
-      "state": "BROWSER_TESTED",
+      "state": "INTEGRATION_TESTED",
       "importStatus": "IMPORTED",
       "integrationStatus": "INTEGRATED",
       "logic": "PASS",
@@ -3257,8 +4589,24 @@
       "audioAudibility": "NOT_EXECUTED",
       "physicalIPhone": "NOT_EXECUTED",
       "humanDifficultyCalibration": "NOT_EXECUTED",
-      "runtimeCommit": "see Git history for this batch",
-      "evidence": "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      "runtimeCommit": "ae1ae52a5d294ebc56753490af7af1047cf2d642",
+      "evidence": [
+        "https://drive.google.com/file/d/1aC_xsqL49-TuYyblpRE92XRoYEczP9VQ/view"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": "مخفي. تحقق الرفض العام واختبر في صفحة QA محلية."
     },
     {
       "number": "074",
@@ -3266,7 +4614,7 @@
       "sourceRelease": "ASTRA_II_B10",
       "sourceDriveId": "1fjary2wmlKvaKFO201t14jILLUR8QkCa",
       "sourceSha256": "23db55eb036d651d2c156705e6a007a56ab4973fac0d776a6d0d3fa2f115bc01",
-      "state": "BROWSER_TESTED",
+      "state": "INTEGRATION_TESTED",
       "importStatus": "IMPORTED",
       "integrationStatus": "INTEGRATED",
       "logic": "PASS",
@@ -3302,8 +4650,24 @@
       "audioAudibility": "NOT_EXECUTED",
       "physicalIPhone": "NOT_EXECUTED",
       "humanDifficultyCalibration": "NOT_EXECUTED",
-      "runtimeCommit": "see Git history for this batch",
-      "evidence": "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      "runtimeCommit": "ae1ae52a5d294ebc56753490af7af1047cf2d642",
+      "evidence": [
+        "https://drive.google.com/file/d/1aC_xsqL49-TuYyblpRE92XRoYEczP9VQ/view"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": ""
     },
     {
       "number": "075",
@@ -3311,7 +4675,7 @@
       "sourceRelease": "ASTRA_II_B10",
       "sourceDriveId": "1fjary2wmlKvaKFO201t14jILLUR8QkCa",
       "sourceSha256": "23db55eb036d651d2c156705e6a007a56ab4973fac0d776a6d0d3fa2f115bc01",
-      "state": "BROWSER_TESTED",
+      "state": "INTEGRATION_TESTED",
       "importStatus": "IMPORTED",
       "integrationStatus": "INTEGRATED",
       "logic": "PASS",
@@ -3347,8 +4711,24 @@
       "audioAudibility": "NOT_EXECUTED",
       "physicalIPhone": "NOT_EXECUTED",
       "humanDifficultyCalibration": "NOT_EXECUTED",
-      "runtimeCommit": "see Git history for this batch",
-      "evidence": "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      "runtimeCommit": "ae1ae52a5d294ebc56753490af7af1047cf2d642",
+      "evidence": [
+        "https://drive.google.com/file/d/1aC_xsqL49-TuYyblpRE92XRoYEczP9VQ/view"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": ""
     },
     {
       "number": "076",
@@ -3356,7 +4736,7 @@
       "sourceRelease": "OWNER_VISUAL_V15",
       "sourceDriveId": "1MaxQwkUCCBvS0aZS1onvpUneEVXNvqgB",
       "sourceSha256": "606ba95ad392dde99bca76289a49e0482d102cd3763cf145f0c2669cf09086a7",
-      "state": "BROWSER_TESTED",
+      "state": "INTEGRATION_TESTED",
       "importStatus": "IMPORTED",
       "integrationStatus": "INTEGRATED",
       "logic": "PASS",
@@ -3392,8 +4772,25 @@
       "audioAudibility": "NOT_EXECUTED",
       "physicalIPhone": "NOT_EXECUTED",
       "humanDifficultyCalibration": "NOT_EXECUTED",
-      "runtimeCommit": "see Git history for this batch",
-      "evidence": "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      "runtimeCommit": "a3514f25712899d1c8d645f98c8fbb6fe4515a74",
+      "evidence": [
+        "https://drive.google.com/file/d/1XwTkMJufXe0tPK8HZM9aGoQ3p3tUxPZD/view",
+        "https://drive.google.com/file/d/16HExqDWXC7brDSvpqDKKYsAA6mCNudOb/view"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": "مخفي. تحقق الرفض العام واختبر في صفحة QA محلية."
     },
     {
       "number": "077",
@@ -3401,7 +4798,7 @@
       "sourceRelease": "OWNER_VISUAL_V15",
       "sourceDriveId": "1MaxQwkUCCBvS0aZS1onvpUneEVXNvqgB",
       "sourceSha256": "606ba95ad392dde99bca76289a49e0482d102cd3763cf145f0c2669cf09086a7",
-      "state": "BROWSER_TESTED",
+      "state": "INTEGRATION_TESTED",
       "importStatus": "IMPORTED",
       "integrationStatus": "INTEGRATED",
       "logic": "PASS",
@@ -3437,8 +4834,25 @@
       "audioAudibility": "NOT_EXECUTED",
       "physicalIPhone": "NOT_EXECUTED",
       "humanDifficultyCalibration": "NOT_EXECUTED",
-      "runtimeCommit": "see Git history for this batch",
-      "evidence": "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      "runtimeCommit": "a3514f25712899d1c8d645f98c8fbb6fe4515a74",
+      "evidence": [
+        "https://drive.google.com/file/d/1XwTkMJufXe0tPK8HZM9aGoQ3p3tUxPZD/view",
+        "https://drive.google.com/file/d/16HExqDWXC7brDSvpqDKKYsAA6mCNudOb/view"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": ""
     },
     {
       "number": "078",
@@ -3446,7 +4860,7 @@
       "sourceRelease": "OWNER_VISUAL_V15",
       "sourceDriveId": "1MaxQwkUCCBvS0aZS1onvpUneEVXNvqgB",
       "sourceSha256": "606ba95ad392dde99bca76289a49e0482d102cd3763cf145f0c2669cf09086a7",
-      "state": "BROWSER_TESTED",
+      "state": "INTEGRATION_TESTED",
       "importStatus": "IMPORTED",
       "integrationStatus": "INTEGRATED",
       "logic": "PASS",
@@ -3482,8 +4896,25 @@
       "audioAudibility": "NOT_EXECUTED",
       "physicalIPhone": "NOT_EXECUTED",
       "humanDifficultyCalibration": "NOT_EXECUTED",
-      "runtimeCommit": "see Git history for this batch",
-      "evidence": "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      "runtimeCommit": "a3514f25712899d1c8d645f98c8fbb6fe4515a74",
+      "evidence": [
+        "https://drive.google.com/file/d/1XwTkMJufXe0tPK8HZM9aGoQ3p3tUxPZD/view",
+        "https://drive.google.com/file/d/16HExqDWXC7brDSvpqDKKYsAA6mCNudOb/view"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": "تحسين المالك V15 محفوظ"
     },
     {
       "number": "079",
@@ -3491,7 +4922,7 @@
       "sourceRelease": "OWNER_VISUAL_V15",
       "sourceDriveId": "1MaxQwkUCCBvS0aZS1onvpUneEVXNvqgB",
       "sourceSha256": "606ba95ad392dde99bca76289a49e0482d102cd3763cf145f0c2669cf09086a7",
-      "state": "BROWSER_TESTED",
+      "state": "INTEGRATION_TESTED",
       "importStatus": "IMPORTED",
       "integrationStatus": "INTEGRATED",
       "logic": "PASS",
@@ -3527,8 +4958,25 @@
       "audioAudibility": "NOT_EXECUTED",
       "physicalIPhone": "NOT_EXECUTED",
       "humanDifficultyCalibration": "NOT_EXECUTED",
-      "runtimeCommit": "see Git history for this batch",
-      "evidence": "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      "runtimeCommit": "a3514f25712899d1c8d645f98c8fbb6fe4515a74",
+      "evidence": [
+        "https://drive.google.com/file/d/1XwTkMJufXe0tPK8HZM9aGoQ3p3tUxPZD/view",
+        "https://drive.google.com/file/d/16HExqDWXC7brDSvpqDKKYsAA6mCNudOb/view"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": ""
     },
     {
       "number": "080",
@@ -3536,7 +4984,7 @@
       "sourceRelease": "OWNER_VISUAL_V15",
       "sourceDriveId": "1MaxQwkUCCBvS0aZS1onvpUneEVXNvqgB",
       "sourceSha256": "606ba95ad392dde99bca76289a49e0482d102cd3763cf145f0c2669cf09086a7",
-      "state": "BROWSER_TESTED",
+      "state": "INTEGRATION_TESTED",
       "importStatus": "IMPORTED",
       "integrationStatus": "INTEGRATED",
       "logic": "PASS",
@@ -3572,8 +5020,25 @@
       "audioAudibility": "NOT_EXECUTED",
       "physicalIPhone": "NOT_EXECUTED",
       "humanDifficultyCalibration": "NOT_EXECUTED",
-      "runtimeCommit": "see Git history for this batch",
-      "evidence": "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      "runtimeCommit": "a3514f25712899d1c8d645f98c8fbb6fe4515a74",
+      "evidence": [
+        "https://drive.google.com/file/d/1XwTkMJufXe0tPK8HZM9aGoQ3p3tUxPZD/view",
+        "https://drive.google.com/file/d/16HExqDWXC7brDSvpqDKKYsAA6mCNudOb/view"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": "تحسين المالك V15 محفوظ"
     },
     {
       "number": "081",
@@ -3581,7 +5046,7 @@
       "sourceRelease": "ASTRA_II_B12",
       "sourceDriveId": "1eW_tilKs5y1SvJNLst0gMG5TgOATlju2",
       "sourceSha256": "8012146bb270e2a172955395e5444d408e9a73ee253e0c11a5281431ce568c57",
-      "state": "BROWSER_TESTED",
+      "state": "INTEGRATION_TESTED",
       "importStatus": "IMPORTED",
       "integrationStatus": "INTEGRATED",
       "logic": "PASS",
@@ -3617,8 +5082,25 @@
       "audioAudibility": "NOT_EXECUTED",
       "physicalIPhone": "NOT_EXECUTED",
       "humanDifficultyCalibration": "NOT_EXECUTED",
-      "runtimeCommit": "see Git history for this batch",
-      "evidence": "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      "runtimeCommit": "211893a1d153b5fe301ab529682b52d225784155",
+      "evidence": [
+        "https://drive.google.com/file/d/1mONOHSyKgNXPmvCqGS4widcKJ5QqssAQ/view",
+        "https://drive.google.com/file/d/1EmdnTuEK33NpYThABAZJOzoYkWM6fF20/view"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": ""
     },
     {
       "number": "082",
@@ -3626,7 +5108,7 @@
       "sourceRelease": "ASTRA_II_B12",
       "sourceDriveId": "1eW_tilKs5y1SvJNLst0gMG5TgOATlju2",
       "sourceSha256": "8012146bb270e2a172955395e5444d408e9a73ee253e0c11a5281431ce568c57",
-      "state": "BROWSER_TESTED",
+      "state": "INTEGRATION_TESTED",
       "importStatus": "IMPORTED",
       "integrationStatus": "INTEGRATED",
       "logic": "PASS",
@@ -3662,8 +5144,25 @@
       "audioAudibility": "NOT_EXECUTED",
       "physicalIPhone": "NOT_EXECUTED",
       "humanDifficultyCalibration": "NOT_EXECUTED",
-      "runtimeCommit": "see Git history for this batch",
-      "evidence": "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      "runtimeCommit": "211893a1d153b5fe301ab529682b52d225784155",
+      "evidence": [
+        "https://drive.google.com/file/d/1mONOHSyKgNXPmvCqGS4widcKJ5QqssAQ/view",
+        "https://drive.google.com/file/d/1EmdnTuEK33NpYThABAZJOzoYkWM6fF20/view"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": ""
     },
     {
       "number": "083",
@@ -3671,7 +5170,7 @@
       "sourceRelease": "ASTRA_II_B12",
       "sourceDriveId": "1eW_tilKs5y1SvJNLst0gMG5TgOATlju2",
       "sourceSha256": "8012146bb270e2a172955395e5444d408e9a73ee253e0c11a5281431ce568c57",
-      "state": "BROWSER_TESTED",
+      "state": "INTEGRATION_TESTED",
       "importStatus": "IMPORTED",
       "integrationStatus": "INTEGRATED",
       "logic": "PASS",
@@ -3707,8 +5206,25 @@
       "audioAudibility": "NOT_EXECUTED",
       "physicalIPhone": "NOT_EXECUTED",
       "humanDifficultyCalibration": "NOT_EXECUTED",
-      "runtimeCommit": "see Git history for this batch",
-      "evidence": "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      "runtimeCommit": "211893a1d153b5fe301ab529682b52d225784155",
+      "evidence": [
+        "https://drive.google.com/file/d/1mONOHSyKgNXPmvCqGS4widcKJ5QqssAQ/view",
+        "https://drive.google.com/file/d/1EmdnTuEK33NpYThABAZJOzoYkWM6fF20/view"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": ""
     },
     {
       "number": "084",
@@ -3716,7 +5232,7 @@
       "sourceRelease": "ASTRA_II_B12",
       "sourceDriveId": "1eW_tilKs5y1SvJNLst0gMG5TgOATlju2",
       "sourceSha256": "8012146bb270e2a172955395e5444d408e9a73ee253e0c11a5281431ce568c57",
-      "state": "BROWSER_TESTED",
+      "state": "INTEGRATION_TESTED",
       "importStatus": "IMPORTED",
       "integrationStatus": "INTEGRATED",
       "logic": "PASS",
@@ -3752,8 +5268,25 @@
       "audioAudibility": "NOT_EXECUTED",
       "physicalIPhone": "NOT_EXECUTED",
       "humanDifficultyCalibration": "NOT_EXECUTED",
-      "runtimeCommit": "see Git history for this batch",
-      "evidence": "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      "runtimeCommit": "211893a1d153b5fe301ab529682b52d225784155",
+      "evidence": [
+        "https://drive.google.com/file/d/1mONOHSyKgNXPmvCqGS4widcKJ5QqssAQ/view",
+        "https://drive.google.com/file/d/1EmdnTuEK33NpYThABAZJOzoYkWM6fF20/view"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": ""
     },
     {
       "number": "085",
@@ -3761,7 +5294,7 @@
       "sourceRelease": "ASTRA_II_B12",
       "sourceDriveId": "1eW_tilKs5y1SvJNLst0gMG5TgOATlju2",
       "sourceSha256": "8012146bb270e2a172955395e5444d408e9a73ee253e0c11a5281431ce568c57",
-      "state": "BROWSER_TESTED",
+      "state": "INTEGRATION_TESTED",
       "importStatus": "IMPORTED",
       "integrationStatus": "INTEGRATED",
       "logic": "PASS",
@@ -3797,8 +5330,25 @@
       "audioAudibility": "NOT_EXECUTED",
       "physicalIPhone": "NOT_EXECUTED",
       "humanDifficultyCalibration": "NOT_EXECUTED",
-      "runtimeCommit": "see Git history for this batch",
-      "evidence": "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      "runtimeCommit": "211893a1d153b5fe301ab529682b52d225784155",
+      "evidence": [
+        "https://drive.google.com/file/d/1mONOHSyKgNXPmvCqGS4widcKJ5QqssAQ/view",
+        "https://drive.google.com/file/d/1EmdnTuEK33NpYThABAZJOzoYkWM6fF20/view"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": ""
     },
     {
       "number": "086",
@@ -3806,7 +5356,7 @@
       "sourceRelease": "ASTRA_II_B12",
       "sourceDriveId": "1eW_tilKs5y1SvJNLst0gMG5TgOATlju2",
       "sourceSha256": "8012146bb270e2a172955395e5444d408e9a73ee253e0c11a5281431ce568c57",
-      "state": "BROWSER_TESTED",
+      "state": "INTEGRATION_TESTED",
       "importStatus": "IMPORTED",
       "integrationStatus": "INTEGRATED",
       "logic": "PASS",
@@ -3842,8 +5392,32 @@
       "audioAudibility": "NOT_EXECUTED",
       "physicalIPhone": "NOT_EXECUTED",
       "humanDifficultyCalibration": "NOT_EXECUTED",
-      "runtimeCommit": "see Git history for this batch",
-      "evidence": "https://drive.google.com/drive/folders/1g122-GDpBpKIbSXU6Y0Laah3_-RznDs9"
+      "runtimeCommit": "211893a1d153b5fe301ab529682b52d225784155",
+      "evidence": [
+        "https://drive.google.com/file/d/1mONOHSyKgNXPmvCqGS4widcKJ5QqssAQ/view",
+        "https://drive.google.com/file/d/1EmdnTuEK33NpYThABAZJOzoYkWM6fF20/view"
+      ],
+      "sourceReferenceVerification": "MATCH",
+      "persistence": {
+        "chromium": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        },
+        "webkit": {
+          "partialAfterBrowserRestart": "PASS",
+          "successAfterBrowserRestart": "PASS",
+          "noDuplicateReward": "PASS"
+        }
+      },
+      "openNotes": ""
     }
-  ]
+  ],
+  "reconciledCentralBase": "4e77d7670e33d2239a154e161c026adb3db0511d",
+  "fullOriginalCoreAndIntegrationRun": "121/121 PASS",
+  "integratedRuntimeCheckpoint": "211893a1d153b5fe301ab529682b52d225784155",
+  "projectZeroFoundation": "de3d7c89d4d799d118b44590d49b8eaf1edf5cc0",
+  "currentScope": "IMPLEMENTATION_COMPLETE_INDEPENDENT_QA_PENDING",
+  "activeSourcePackages": 19,
+  "importedAssets": 829
 }

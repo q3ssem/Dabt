@@ -1,0 +1,12 @@
+{
+  "status": "SAMPLED_SESSION_PASS",
+  "wins": 1500,
+  "losses": 1500,
+  "lateExposure": "PASS",
+  "execution": "exact session functions executed with fetched model source in JS research isolate",
+  "limitations": [
+    "browser pending",
+    "driver discrete scoring intervals; not continuous simulation",
+    "human/physical device/art QA pending"
+  ]
+}

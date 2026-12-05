@@ -1,0 +1,42 @@
+{
+  "sourceCommit": "2c6afc5a0e6669e3f7ae3fdda3f111ffebd7cde1",
+  "status": "SAMPLED_RULE_MODELS_PASS",
+  "executedIn": "JavaScript research isolate, exact preserved function bodies",
+  "seedLevelCases": 3000,
+  "gameCaseChecks": 18000,
+  "levels": 3,
+  "seeds": 1000,
+  "notExecuted": [
+    "human play",
+    "browser wave 2",
+    "physical device",
+    "production timing calibration"
+  ],
+  "r04": {
+    "commit": "2c6afc5a0e6669e3f7ae3fdda3f111ffebd7cde1",
+    "run": 47417605475,
+    "node": "50/50",
+    "chromium": "PASS",
+    "webkit": "PASS",
+    "geometry": {
+      "widths": [
+        320,
+        430
+      ],
+      "levels": 3,
+      "games": [
+        "NG22",
+        "NG23",
+        "NG25"
+      ],
+      "checks": 36,
+      "minTargetPx": 48,
+      "belowFold320": 12,
+      "belowFold430": 0,
+      "artifactIds": [
+        15884363141,
+        15885635099
+      ]
+    }
+  }
+}

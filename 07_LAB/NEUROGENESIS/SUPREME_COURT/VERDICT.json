@@ -1,0 +1,369 @@
+{
+  "status": "PROVISIONAL_COURT_VERDICT_OWNER_AND_HUMAN_QA_PENDING",
+  "sourceCommit": "07a35d5c0586c38d847a5ccf8aea2341946de858",
+  "counts": {
+    "MODE_CANDIDATE": 4,
+    "CHALLENGER": 2,
+    "PRODUCTION_CANDIDATE": 16,
+    "DEFER": 3
+  },
+  "entries": [
+    {
+      "id": "NG01",
+      "title": "الأرقام الطائرة",
+      "legacyIds": [
+        "juggle"
+      ],
+      "decision": "MODE_CANDIDATE",
+      "proposedModeHosts": [
+        "NG13"
+      ],
+      "rationale": "ترتيب أهداف متحركة أقرب لاسترجاع تسلسل؛ وضع مستقل محتمل إن أثبت قيمة فوق التسلسل الثابت، لا نفس المحرك أو الدرجة.",
+      "evidence": "historical definition and design review; not played",
+      "approval": "PROPOSED_ONLY"
+    },
+    {
+      "id": "NG02",
+      "title": "الثنائي N-Back",
+      "legacyIds": [
+        "dual"
+      ],
+      "decision": "CHALLENGER",
+      "proposedModeHosts": [],
+      "rationale": "تحديث مرجعي متغير في قناتين مستقلتين؛ يختلف عن استرجاع قائمة كاملة. يحتاج اختبار متعة لا ادعاء رفع الذكاء.",
+      "evidence": "historical definition and design review; not played",
+      "approval": "PROPOSED_ONLY"
+    },
+    {
+      "id": "NG03",
+      "title": "متحف الذاكرة",
+      "legacyIds": [
+        "crash",
+        "scene"
+      ],
+      "decision": "PRODUCTION_CANDIDATE",
+      "proposedModeHosts": [],
+      "rationale": "كشف التغيير في مشهد مألوف، لا استرجاع اسم مقتنى؛ يبقى مستقلًا عن القصر.",
+      "evidence": "tested research prototype; human enjoyment and final art unverified",
+      "approval": "PROPOSED_ONLY"
+    },
+    {
+      "id": "NG04",
+      "title": "قصر الذاكرة",
+      "legacyIds": [
+        "loci"
+      ],
+      "decision": "PRODUCTION_CANDIDATE",
+      "proposedModeHosts": [],
+      "rationale": "استرجاع ارتباط المكان والمقتنى بعد الحجب؛ تقبل لاحقًا وضع أسماء ووجوه مستقل.",
+      "evidence": "tested research prototype; human enjoyment and final art unverified",
+      "approval": "PROPOSED_ONLY"
+    },
+    {
+      "id": "NG05",
+      "title": "الأسماء والوجوه",
+      "legacyIds": [
+        "faces"
+      ],
+      "decision": "MODE_CANDIDATE",
+      "proposedModeHosts": [
+        "NG04"
+      ],
+      "rationale": "ارتباط اسم ووجه بدل ارتباط مكان ومقتنى؛ يؤجل كمحرك مستقل، مع حفظ وضع استرجاع منفصل إن نجح.",
+      "evidence": "historical definition and design review; not played",
+      "approval": "PROPOSED_ONLY"
+    },
+    {
+      "id": "NG06",
+      "title": "لا تنسَ!",
+      "legacyIds": [
+        "pm"
+      ],
+      "decision": "PRODUCTION_CANDIDATE",
+      "proposedModeHosts": [],
+      "rationale": "نية مستقبلية تُستدعى عند ظهور إشارة، لا قاعدة تصنيف تتغير بصورة معلنة.",
+      "evidence": "tested research prototype; human enjoyment and final art unverified",
+      "approval": "PROPOSED_ONLY"
+    },
+    {
+      "id": "NG07",
+      "title": "الخريطة المقلوبة",
+      "legacyIds": [
+        "mmap"
+      ],
+      "decision": "PRODUCTION_CANDIDATE",
+      "proposedModeHosts": [],
+      "rationale": "إعادة بناء تمثيل محفوظ بعد تحويل هندسي؛ لا تتطلب متابعة اتجاه متغير كما في المدينة.",
+      "evidence": "tested research prototype; human enjoyment and final art unverified",
+      "approval": "PROPOSED_ONLY"
+    },
+    {
+      "id": "NG08",
+      "title": "المدينة الدوارة",
+      "legacyIds": [
+        "compass",
+        "nav",
+        "dx_turn",
+        "dx_route"
+      ],
+      "decision": "PRODUCTION_CANDIDATE",
+      "proposedModeHosts": [],
+      "rationale": "ملاحة نسبية متتابعة؛ خطة الأوامر المسبقة تحدٍ مرشح مستقل ضمن العائلة.",
+      "evidence": "tested research prototype; human enjoyment and final art unverified",
+      "approval": "PROPOSED_ONLY"
+    },
+    {
+      "id": "NG09",
+      "title": "طي الورق",
+      "legacyIds": [
+        "fold"
+      ],
+      "decision": "PRODUCTION_CANDIDATE",
+      "proposedModeHosts": [],
+      "rationale": "استنتاج أثر الطي والثقب؛ تحويل طبقات لا مجرد دوران قطعة.",
+      "evidence": "tested research prototype; human enjoyment and final art unverified",
+      "approval": "PROPOSED_ONLY"
+    },
+    {
+      "id": "NG10",
+      "title": "محقق الأنماط",
+      "legacyIds": [
+        "matrix",
+        "series"
+      ],
+      "decision": "PRODUCTION_CANDIDATE",
+      "proposedModeHosts": [],
+      "rationale": "استقراء قاعدة من أمثلة مع تفرد ضمن قواعد معلنة؛ لا مساواة بالاستدلال الاستنباطي.",
+      "evidence": "tested research prototype; human enjoyment and final art unverified",
+      "approval": "PROPOSED_ONLY"
+    },
+    {
+      "id": "NG11",
+      "title": "ورشة التخطيط",
+      "legacyIds": [
+        "tol",
+        "dx_order"
+      ],
+      "decision": "MODE_CANDIDATE",
+      "proposedModeHosts": [
+        "NG08",
+        "NG25"
+      ],
+      "rationale": "خطة الإقلاع مناسبة لتحدي أوامر قبل التنفيذ في المدينة؛ برج لندن تحدٍ تخطيطي مستقل محتمل في عائلة التخطيط، لا استبدال آلي بجدولة الموارد.",
+      "evidence": "historical definition and design review; not played",
+      "approval": "PROPOSED_ONLY"
+    },
+    {
+      "id": "NG12",
+      "title": "عين الصقر",
+      "legacyIds": [
+        "hawk",
+        "glance",
+        "dd"
+      ],
+      "decision": "MODE_CANDIDATE",
+      "proposedModeHosts": [
+        "NG16"
+      ],
+      "rationale": "عرض خاطف وتحديد الموضع مقابل بحث مستمر مقترن؛ عائلة بصرية واحدة مع تعليمات ومولدات وقياسات منفصلة؛ اختبار بشري قبل الدمج النهائي.",
+      "evidence": "tested research prototype; human enjoyment and final art unverified",
+      "approval": "PROPOSED_ONLY"
+    },
+    {
+      "id": "NG13",
+      "title": "أوركسترا الذاكرة",
+      "legacyIds": [
+        "piano",
+        "dx_memory",
+        "revspan"
+      ],
+      "decision": "PRODUCTION_CANDIDATE",
+      "proposedModeHosts": [],
+      "rationale": "إعادة إنتاج تسلسل مرئي أو صوتي؛ يحتفظ بالاسترجاع الأمامي والعكسي منفصلين.",
+      "evidence": "tested research prototype; human enjoyment and final art unverified",
+      "approval": "PROPOSED_ONLY"
+    },
+    {
+      "id": "NG14",
+      "title": "المرآة والمواقع",
+      "legacyIds": [
+        "symspan"
+      ],
+      "decision": "DEFER",
+      "proposedModeHosts": [],
+      "rationale": "ذاكرة مع مهمة تماثل إضافية؛ عبء الواجهة والتداخل المحتمل مع لا تنسَ والثنائي، لا إنتاج مستقل الآن دون نموذج أكثر تميزًا.",
+      "evidence": "historical definition and design review; not played",
+      "approval": "PROPOSED_ONLY"
+    },
+    {
+      "id": "NG15",
+      "title": "السائق اليقظ",
+      "legacyIds": [
+        "racer"
+      ],
+      "decision": "PRODUCTION_CANDIDATE",
+      "proposedModeHosts": [],
+      "rationale": "ضبط حركة واستجابة إشارة متزامنة؛ مستقل عن تتبع أجسام متعددة؛ يلزم تطوير قيادة مستمرة.",
+      "evidence": "tested research prototype; human enjoyment and final art unverified",
+      "approval": "PROPOSED_ONLY"
+    },
+    {
+      "id": "NG16",
+      "title": "الرادار",
+      "legacyIds": [
+        "radar",
+        "dx_search"
+      ],
+      "decision": "PRODUCTION_CANDIDATE",
+      "proposedModeHosts": [],
+      "rationale": "بحث مقترن بين مشتتات؛ يحتضن عرض عين الصقر كوضع مرشح مع فصل النتائج.",
+      "evidence": "tested research prototype; human enjoyment and final art unverified",
+      "approval": "PROPOSED_ONLY"
+    },
+    {
+      "id": "NG17",
+      "title": "ساحة التحويل",
+      "legacyIds": [
+        "sw",
+        "dx_sort",
+        "brake"
+      ],
+      "decision": "PRODUCTION_CANDIDATE",
+      "proposedModeHosts": [],
+      "rationale": "تبديل قاعدة معلنة وتداخل صفات؛ مختلف عن نية مخزنة سلفًا.",
+      "evidence": "tested research prototype; human enjoyment and final art unverified",
+      "approval": "PROPOSED_ONLY"
+    },
+    {
+      "id": "NG18",
+      "title": "محقق القواعد",
+      "legacyIds": [
+        "deduce"
+      ],
+      "decision": "DEFER",
+      "proposedModeHosts": [],
+      "rationale": "الاستنباط من مقدمات قد يكون مميزًا لكن المحتوى اللفظي غير مثبت؛ لا مساواة بالاستقراء أو السببية، يؤجل حتى بنك توليد صالح.",
+      "evidence": "historical definition and design review; not played",
+      "approval": "PROPOSED_ONLY"
+    },
+    {
+      "id": "NG19",
+      "title": "حمولة القبطان",
+      "legacyIds": [
+        "dx_cargo"
+      ],
+      "decision": "DEFER",
+      "proposedModeHosts": [],
+      "rationale": "تحديث كمية مخفية بعد إدخال وإخراج؛ مفهوم واضح لكن نموذج التميز عن الحساب الذهني غير مثبت. لا حذف للمصدر.",
+      "evidence": "historical definition and design review; not played",
+      "approval": "PROPOSED_ONLY"
+    },
+    {
+      "id": "NG20",
+      "title": "نافذة الإشارة",
+      "legacyIds": [
+        "dx_signal"
+      ],
+      "decision": "CHALLENGER",
+      "proposedModeHosts": [],
+      "rationale": "عبور فجوات دورية متغيرة يتطلب توقع اللحظة وكبح الاندفاع؛ غير مطابق للبحث البصري أو قيادة المسار.",
+      "evidence": "historical definition and design review; not played",
+      "approval": "PROPOSED_ONLY"
+    },
+    {
+      "id": "NG21",
+      "title": "سرب الفراشات",
+      "legacyIds": [
+        "mot"
+      ],
+      "decision": "PRODUCTION_CANDIDATE",
+      "proposedModeHosts": [],
+      "rationale": "تتبع مجموعة أجسام متطابقة؛ يحتاج حركة متصلة متباعدة، لا مجرد ذاكرة ترتيب.",
+      "evidence": "tested research prototype; human enjoyment and final art unverified",
+      "approval": "PROPOSED_ONLY"
+    },
+    {
+      "id": "NG22",
+      "title": "مختبر السببية",
+      "legacyIds": [],
+      "decision": "PRODUCTION_CANDIDATE",
+      "proposedModeHosts": [],
+      "rationale": "تدخل يغير النظام؛ إبقاء منفصلًا عن شراء دليل حتى مقارنة بشرية مباشرة.",
+      "evidence": "tested research prototype; human enjoyment and final art unverified",
+      "approval": "PROPOSED_ONLY"
+    },
+    {
+      "id": "NG23",
+      "title": "ثمن المعلومة",
+      "legacyIds": [],
+      "decision": "PRODUCTION_CANDIDATE",
+      "proposedModeHosts": [],
+      "rationale": "اختيار أدلة ثابتة تحت قيد ميزانية؛ عمق القرار الاقتصادي يحتاج اختبارًا مقابل السببية.",
+      "evidence": "tested research prototype; human enjoyment and final art unverified",
+      "approval": "PROPOSED_ONLY"
+    },
+    {
+      "id": "NG24",
+      "title": "عين التقدير",
+      "legacyIds": [],
+      "decision": "PRODUCTION_CANDIDATE",
+      "proposedModeHosts": [],
+      "rationale": "تقدير كمي بإجابة عددية وخطأ نسبي؛ ليس اختبار سرعة عامة، تصنيف مستقل في الإدراك الكمي.",
+      "evidence": "tested research prototype; human enjoyment and final art unverified",
+      "approval": "PROPOSED_ONLY"
+    },
+    {
+      "id": "NG25",
+      "title": "محطة الأولويات",
+      "legacyIds": [],
+      "decision": "PRODUCTION_CANDIDATE",
+      "proposedModeHosts": [],
+      "rationale": "مفاضلة بين مهام ومواعيد وقيمة؛ ليس تكرار الملاحة أو ضغط الإشارة.",
+      "evidence": "tested research prototype; human enjoyment and final art unverified",
+      "approval": "PROPOSED_ONLY"
+    }
+  ],
+  "coverage": {
+    "historical": 42,
+    "retainedMapping": 34,
+    "originalExcluded": 8
+  },
+  "rules": [
+    "No historical deletion or production imports",
+    "Mode candidates do not imply shared code or comparable scores",
+    "Two challengers must earn entry through actual play",
+    "16 is a proposed production floor, not a quality quota; 18 if both challengers win",
+    "No measured enjoyment rating or human evidence"
+  ],
+  "comparisonPairs": [
+    [
+      "NG03",
+      "NG04"
+    ],
+    [
+      "NG07",
+      "NG08",
+      "NG09"
+    ],
+    [
+      "NG06",
+      "NG17"
+    ],
+    [
+      "NG16",
+      "NG12"
+    ],
+    [
+      "NG22",
+      "NG23"
+    ],
+    [
+      "NG15",
+      "NG20"
+    ],
+    [
+      "NG13",
+      "NG02"
+    ]
+  ]
+}

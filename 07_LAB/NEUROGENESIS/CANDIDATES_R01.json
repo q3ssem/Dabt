@@ -1,0 +1,380 @@
+{
+  "schemaVersion": 1,
+  "status": "RESEARCH_CANDIDATES_NOT_APPROVED",
+  "sourceCommit": "7327fdc6c6f36deaf63a2b20a7b6db9a315ad446",
+  "sourceFiles": [
+    "legacy/inventory.json",
+    "index.html (G definitions reviewed in prior turn)",
+    "upgrade/games.js"
+  ],
+  "counts": {
+    "historical": 42,
+    "historicalRetained": 34,
+    "excludedStandalone": 8,
+    "heritageCandidates": 21,
+    "newMechanicCandidates": 4,
+    "totalCandidates": 25
+  },
+  "priorityMeaning": {
+    "A": "prioritize prototype comparison; not a measured score",
+    "B": "conditional candidate; test redundancy and replay value"
+  },
+  "candidates": [
+    {
+      "id": "NG01",
+      "title": "الأرقام الطائرة",
+      "domain": "memory",
+      "legacyIds": [
+        "juggle"
+      ],
+      "loop": "حفظ ترتيب أهداف متحركة ثم استرجاعه",
+      "adaptiveAxes": "عدد الأهداف ثم سرعة الحركة",
+      "priority": "A",
+      "status": "RESEARCH_ONLY"
+    },
+    {
+      "id": "NG02",
+      "title": "الثنائي N-Back",
+      "domain": "memory",
+      "legacyIds": [
+        "dual"
+      ],
+      "loop": "مطابقة المكان والرمز مع N خطوة سابقة",
+      "adaptiveAxes": "N ثم معدل العرض",
+      "priority": "B",
+      "status": "RESEARCH_ONLY"
+    },
+    {
+      "id": "NG03",
+      "title": "متحف الذاكرة",
+      "domain": "memory",
+      "legacyIds": [
+        "crash",
+        "scene"
+      ],
+      "loop": "مقارنة المشهد واسترجاع التفاصيل",
+      "adaptiveAxes": "عدد العناصر ثم زمن العرض",
+      "priority": "A",
+      "status": "RESEARCH_ONLY"
+    },
+    {
+      "id": "NG04",
+      "title": "قصر الذاكرة",
+      "domain": "memory",
+      "legacyIds": [
+        "loci"
+      ],
+      "loop": "ربط الأشياء بأماكن واسترجاعها",
+      "adaptiveAxes": "عدد المواقع ثم طول الفاصل",
+      "priority": "A",
+      "status": "RESEARCH_ONLY"
+    },
+    {
+      "id": "NG05",
+      "title": "الأسماء والوجوه",
+      "domain": "memory",
+      "legacyIds": [
+        "faces"
+      ],
+      "loop": "ربط الاسم بوجه مرسوم وتفاصيل غير حساسة",
+      "adaptiveAxes": "عدد الأزواج والتشابه",
+      "priority": "B",
+      "status": "RESEARCH_ONLY"
+    },
+    {
+      "id": "NG06",
+      "title": "لا تنسَ!",
+      "domain": "executive",
+      "legacyIds": [
+        "pm"
+      ],
+      "loop": "تذكر نية مستقبلية أثناء مهمة أخرى",
+      "adaptiveAxes": "عدد النوايا والفاصل",
+      "priority": "B",
+      "status": "RESEARCH_ONLY"
+    },
+    {
+      "id": "NG07",
+      "title": "الخريطة المقلوبة",
+      "domain": "spatial",
+      "legacyIds": [
+        "mmap"
+      ],
+      "loop": "إعادة بناء المواقع بعد دوران أو انعكاس",
+      "adaptiveAxes": "عدد العناصر والتحولات",
+      "priority": "A",
+      "status": "RESEARCH_ONLY"
+    },
+    {
+      "id": "NG08",
+      "title": "المدينة الدوارة",
+      "domain": "spatial",
+      "legacyIds": [
+        "compass",
+        "nav",
+        "dx_turn",
+        "dx_route"
+      ],
+      "loop": "ملاحة وتحديث المنظور؛ أوضاع متمايزة",
+      "adaptiveAxes": "حجم المسار والدورانات",
+      "priority": "A",
+      "status": "RESEARCH_ONLY"
+    },
+    {
+      "id": "NG09",
+      "title": "طي الورق",
+      "domain": "spatial",
+      "legacyIds": [
+        "fold"
+      ],
+      "loop": "توقع نتيجة الطي والثقب ثم الفتح",
+      "adaptiveAxes": "عدد الطيات ومحاورها",
+      "priority": "A",
+      "status": "RESEARCH_ONLY"
+    },
+    {
+      "id": "NG10",
+      "title": "محقق الأنماط",
+      "domain": "reasoning",
+      "legacyIds": [
+        "matrix",
+        "series"
+      ],
+      "loop": "استنتاج قواعد بصرية؛ أوضاع مصفوفة وسلسلة",
+      "adaptiveAxes": "عدد القواعد والتداخل",
+      "priority": "A",
+      "status": "RESEARCH_ONLY"
+    },
+    {
+      "id": "NG11",
+      "title": "ورشة التخطيط",
+      "domain": "executive",
+      "legacyIds": [
+        "tol",
+        "dx_order"
+      ],
+      "loop": "خطة مسبقة لنقل قطع أو تنفيذ أوامر؛ ليس محركا واحدا بالضرورة",
+      "adaptiveAxes": "القيود وطول الحل",
+      "priority": "B",
+      "status": "RESEARCH_ONLY"
+    },
+    {
+      "id": "NG12",
+      "title": "عين الصقر",
+      "domain": "speed",
+      "legacyIds": [
+        "hawk",
+        "glance",
+        "dd"
+      ],
+      "loop": "تمييز خاطف، مطابقة طرفية، وقرار مركزي وطرفي؛ نتائج منفصلة",
+      "adaptiveAxes": "زمن العرض ثم المشتتات",
+      "priority": "B",
+      "status": "RESEARCH_ONLY"
+    },
+    {
+      "id": "NG13",
+      "title": "أوركسترا الذاكرة",
+      "domain": "memory",
+      "legacyIds": [
+        "piano",
+        "dx_memory",
+        "revspan"
+      ],
+      "loop": "استرجاع تسلسل صوتي أو بصري أو رقمي عكسي؛ لا توحيد درجات الأوضاع",
+      "adaptiveAxes": "طول التسلسل",
+      "priority": "A",
+      "status": "RESEARCH_ONLY"
+    },
+    {
+      "id": "NG14",
+      "title": "المرآة والمواقع",
+      "domain": "memory",
+      "legacyIds": [
+        "symspan"
+      ],
+      "loop": "استرجاع المواقع مع حكم تماثل متداخل",
+      "adaptiveAxes": "مدى الذاكرة وتعقيد الحكم",
+      "priority": "B",
+      "status": "RESEARCH_ONLY"
+    },
+    {
+      "id": "NG15",
+      "title": "السائق اليقظ",
+      "domain": "attention",
+      "legacyIds": [
+        "racer"
+      ],
+      "loop": "توجيه مستمر مع استجابة لإشارة وأولوية متغيرة",
+      "adaptiveAxes": "سرعة المسار ثم معدل الإشارات",
+      "priority": "A",
+      "status": "RESEARCH_ONLY"
+    },
+    {
+      "id": "NG16",
+      "title": "الرادار",
+      "domain": "attention",
+      "legacyIds": [
+        "radar",
+        "dx_search"
+      ],
+      "loop": "تمييز هدف متعدد الصفات وسط مشتتات",
+      "adaptiveAxes": "تشابه المشتتات وعددها",
+      "priority": "A",
+      "status": "RESEARCH_ONLY"
+    },
+    {
+      "id": "NG17",
+      "title": "ساحة التحويل",
+      "domain": "executive",
+      "legacyIds": [
+        "sw",
+        "dx_sort",
+        "brake"
+      ],
+      "loop": "تبديل قاعدة التصنيف وتعارض اللون والكلمة بأوضاع منفصلة",
+      "adaptiveAxes": "عدد القواعد وتواتر التبديل",
+      "priority": "A",
+      "status": "RESEARCH_ONLY"
+    },
+    {
+      "id": "NG18",
+      "title": "محقق القواعد",
+      "domain": "reasoning",
+      "legacyIds": [
+        "deduce"
+      ],
+      "loop": "استنتاج لازم من مقدمات، دون افتراض معلومات خارجية",
+      "adaptiveAxes": "عدد المقدمات وعمق الاستنتاج",
+      "priority": "B",
+      "status": "RESEARCH_ONLY"
+    },
+    {
+      "id": "NG19",
+      "title": "حمولة القبطان",
+      "domain": "memory",
+      "legacyIds": [
+        "dx_cargo"
+      ],
+      "loop": "تحديث كمية مخفية مع دخول وخروج عناصر",
+      "adaptiveAxes": "عدد العمليات وقيمها",
+      "priority": "B",
+      "status": "RESEARCH_ONLY"
+    },
+    {
+      "id": "NG20",
+      "title": "نافذة الإشارة",
+      "domain": "speed",
+      "legacyIds": [
+        "dx_signal"
+      ],
+      "loop": "توقيت العبور خلال فتحات دوارة",
+      "adaptiveAxes": "عرض الفجوة وسرعة الدوران",
+      "priority": "B",
+      "status": "RESEARCH_ONLY"
+    },
+    {
+      "id": "NG21",
+      "title": "سرب الفراشات",
+      "domain": "attention",
+      "legacyIds": [
+        "mot"
+      ],
+      "loop": "تتبع مجموعة أجسام تصبح متطابقة أثناء الحركة",
+      "adaptiveAxes": "عدد الأهداف ثم السرعة والكثافة",
+      "priority": "A",
+      "status": "RESEARCH_ONLY"
+    },
+    {
+      "id": "NG22",
+      "title": "مختبر السببية",
+      "domain": "reasoning",
+      "legacyIds": [],
+      "loop": "تدخلات محدودة لتمييز فرضيات سببية لا تكفي الملاحظة لتمييزها",
+      "adaptiveAxes": "عدد الفرضيات وتعقيد التدخل",
+      "priority": "A",
+      "status": "RESEARCH_ONLY"
+    },
+    {
+      "id": "NG23",
+      "title": "ثمن المعلومة",
+      "domain": "reasoning",
+      "legacyIds": [],
+      "loop": "شراء دليل يقلل عدم اليقين ضمن ميزانية معلومة",
+      "adaptiveAxes": "عدد الفرضيات وتكاليف الأدلة",
+      "priority": "A",
+      "status": "RESEARCH_ONLY"
+    },
+    {
+      "id": "NG24",
+      "title": "عين التقدير",
+      "domain": "speed",
+      "legacyIds": [],
+      "loop": "تقدير كمية أو طول أو مساحة دون عد مباشر",
+      "adaptiveAxes": "زمن العرض وتقارب الخيارات",
+      "priority": "B",
+      "status": "RESEARCH_ONLY"
+    },
+    {
+      "id": "NG25",
+      "title": "محطة الأولويات",
+      "domain": "executive",
+      "legacyIds": [],
+      "loop": "توزيع موارد تحت مواعيد وأحداث متغيرة معلومة",
+      "adaptiveAxes": "عدد المهام والقيود وتواتر الأحداث",
+      "priority": "A",
+      "status": "RESEARCH_ONLY"
+    }
+  ],
+  "excluded": [
+    {
+      "legacyId": "cards",
+      "decision": "utility",
+      "reason": "أداة مراجعة متباعدة لا تدخل سباق الألعاب",
+      "sourcePreserved": true
+    },
+    {
+      "legacyId": "mylist",
+      "decision": "utility",
+      "reason": "أداة حفظ شخصية مستقلة",
+      "sourcePreserved": true
+    },
+    {
+      "legacyId": "delay",
+      "decision": "mechanic",
+      "reason": "مخفية تاريخيا؛ آلية استرجاع داخل ألعاب الذاكرة",
+      "sourcePreserved": true
+    },
+    {
+      "legacyId": "xw",
+      "decision": "defer",
+      "reason": "بنك لغوي عربي مستقل يحتاج تحريرا والتحقق من الحقوق",
+      "sourcePreserved": true
+    },
+    {
+      "legacyId": "steps",
+      "decision": "archive",
+      "reason": "يتطلب خطوات جسدية؛ لا يلائم تجربة الجلوس الموحدة",
+      "sourcePreserved": true
+    },
+    {
+      "legacyId": "conf",
+      "decision": "mechanic",
+      "reason": "تقييم الثقة اختياري داخل الاستدلال، لا نقاط ذكاء",
+      "sourcePreserved": true
+    },
+    {
+      "legacyId": "dx_pack",
+      "decision": "archive",
+      "reason": "تداخل تجميع الأطوال مع الألغاز التقليدية",
+      "sourcePreserved": true
+    },
+    {
+      "legacyId": "dx_balance",
+      "decision": "archive",
+      "reason": "تداخل الاستدلال العددي مع مكتبة الألغاز",
+      "sourcePreserved": true
+    }
+  ],
+  "note": "Four new concepts are new to this historical inventory, not claims of worldwide originality. No runtime IDs assigned, no production imports, no removal of historical content. The historical list is a source inventory, not verified live playability."
+}
