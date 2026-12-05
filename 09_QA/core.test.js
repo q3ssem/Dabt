@@ -82,3 +82,5 @@ import './g03-maintenance.test.js';
 import './g03-r04-journey.test.js';
 
 import './g03-r04-lifecycle.test.js';
+
+import './g03-r04-free-play.test.js';

@@ -59,12 +59,12 @@
         {
           "id": "R04.08",
           "title": "المراحل الحرة المتعددة",
-          "status": "FOUNDATION_CI_PASS"
+          "status": "IMPLEMENTED_CI_PENDING_ISOLATED"
         },
         {
           "id": "R04.09",
           "title": "الكاش والتحميل المسبق",
-          "status": "FOUNDATION_CI_PASS"
+          "status": "IMPLEMENTED_CI_PENDING_ISOLATED"
         },
         {
           "id": "R04.10",
@@ -299,7 +299,7 @@
       ]
     }
   ],
-  "next": "VERIFY_R04.05–07",
+  "next": "VERIFY_R04.05–09_THEN_R04.10",
   "baseline": "R03 remains unchanged",
   "closure": "CI_PASS_ISOLATED does not mean production wiring or owner acceptance. FOUNDATION_CI_PASS is not completion.",
   "deferred": {
