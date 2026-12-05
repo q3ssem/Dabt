@@ -1,0 +1,733 @@
+{
+ "engine": "chromium",
+ "references": 105,
+ "summary": {
+  "dead-css-rule (no element matches at load)": 44,
+  "conditional-js-path (not requested at load)": 54,
+  "not public or not mountable": 7
+ },
+ "httpFailuresDuringLoad": [],
+ "rows": [
+  {
+   "puzzle": "pz_tpath",
+   "number": "001",
+   "file": "style.css",
+   "ref": "assets/land.webp",
+   "class": "dead-css-rule (no element matches at load)"
+  },
+  {
+   "puzzle": "pz_tpath",
+   "number": "001",
+   "file": "style.css",
+   "ref": "assets/sea.webp",
+   "class": "dead-css-rule (no element matches at load)"
+  },
+  {
+   "puzzle": "pz_aheart",
+   "number": "002",
+   "file": "style.css",
+   "ref": "assets/island_map_continuous.jpg",
+   "class": "dead-css-rule (no element matches at load)"
+  },
+  {
+   "puzzle": "pz_aport",
+   "number": "007",
+   "file": "style.css",
+   "ref": "assets/tidal-water.png",
+   "class": "dead-css-rule (no element matches at load)"
+  },
+  {
+   "puzzle": "pz_aport",
+   "number": "007",
+   "file": "style.css",
+   "ref": "assets/tidal-bay.png",
+   "class": "dead-css-rule (no element matches at load)"
+  },
+  {
+   "puzzle": "pz_aflow",
+   "number": "008",
+   "file": "style.css",
+   "ref": "assets/harbor-water.png",
+   "class": "dead-css-rule (no element matches at load)"
+  },
+  {
+   "puzzle": "pz_grid",
+   "number": "029",
+   "file": "style.css",
+   "ref": "assets/ice_lake_continuous.jpg",
+   "class": "dead-css-rule (no element matches at load)"
+  },
+  {
+   "puzzle": "pz_grid",
+   "number": "029",
+   "file": "view.mjs",
+   "ref": "ice_rock_${*}.png",
+   "class": "absent (404 if that code path runs)"
+  },
+  {
+   "puzzle": "pz_grid",
+   "number": "029",
+   "file": "view.mjs",
+   "ref": "-${*}.png",
+   "class": "absent (404 if that code path runs)"
+  },
+  {
+   "puzzle": "pz_ice",
+   "number": "030",
+   "file": "view.mjs",
+   "ref": "sprite-0-${*}.png",
+   "class": "absent (404 if that code path runs)"
+  },
+  {
+   "puzzle": "pz_ice",
+   "number": "030",
+   "file": "view.mjs",
+   "ref": "-${*}.png",
+   "class": "absent (404 if that code path runs)"
+  },
+  {
+   "puzzle": "pz_ice",
+   "number": "030",
+   "file": "view.mjs",
+   "ref": "assets/sprite-0-${*}.png",
+   "class": "absent (404 if that code path runs)"
+  },
+  {
+   "puzzle": "pz_lights",
+   "number": "031",
+   "file": "style.css",
+   "ref": "assets/ice_lake_continuous.jpg",
+   "class": "dead-css-rule (no element matches at load)"
+  },
+  {
+   "puzzle": "pz_lights",
+   "number": "031",
+   "file": "view.mjs",
+   "ref": "ice_rock_${*}.png",
+   "class": "absent (404 if that code path runs)"
+  },
+  {
+   "puzzle": "pz_lights",
+   "number": "031",
+   "file": "view.mjs",
+   "ref": "-${*}.png",
+   "class": "absent (404 if that code path runs)"
+  },
+  {
+   "puzzle": "pz_pboss1",
+   "number": "034",
+   "file": "view.mjs",
+   "ref": "door_${i}.png",
+   "class": "static-false-positive (file present in the package)"
+  },
+  {
+   "puzzle": "pz_plast",
+   "number": "044",
+   "file": "authored-view.js",
+   "ref": "./assets/key.png",
+   "class": "present only in another package"
+  },
+  {
+   "puzzle": "pz_plast",
+   "number": "044",
+   "file": "authored-view.js",
+   "ref": "guardian_${*}.webp",
+   "class": "absent (404 if that code path runs)"
+  },
+  {
+   "puzzle": "pz_plast",
+   "number": "044",
+   "file": "authored-view.js",
+   "ref": "./assets/key.png",
+   "class": "present only in another package"
+  },
+  {
+   "puzzle": "pz_pliar",
+   "number": "045",
+   "file": "authored-view.js",
+   "ref": "witness${*}.webp",
+   "class": "absent (404 if that code path runs)"
+  },
+  {
+   "puzzle": "pz_plib",
+   "number": "046",
+   "file": "authored-view.js",
+   "ref": "witness${*}.webp",
+   "class": "absent (404 if that code path runs)"
+  },
+  {
+   "puzzle": "pz_plib",
+   "number": "046",
+   "file": "authored-view.js",
+   "ref": "guardian_${*}.webp",
+   "class": "absent (404 if that code path runs)"
+  },
+  {
+   "puzzle": "pz_plock",
+   "number": "047",
+   "file": "style.css",
+   "ref": "assets/star_chart_indigo.png",
+   "class": "dead-css-rule (no element matches at load)"
+  },
+  {
+   "puzzle": "pz_pmaze",
+   "number": "048",
+   "file": "style.css",
+   "ref": "assets/star_chart_indigo.png",
+   "class": "dead-css-rule (no element matches at load)"
+  },
+  {
+   "puzzle": "pz_pmirror",
+   "number": "049",
+   "file": "style.css",
+   "ref": "assets/star_chart_indigo.png",
+   "class": "dead-css-rule (no element matches at load)"
+  },
+  {
+   "puzzle": "pz_pqueen",
+   "number": "051",
+   "file": "style.css",
+   "ref": "assets/river.webp",
+   "class": "dead-css-rule (no element matches at load)"
+  },
+  {
+   "puzzle": "pz_rid",
+   "number": "052",
+   "file": "style.css",
+   "ref": "assets/mirror_axis_divider.png",
+   "class": "dead-css-rule (no element matches at load)"
+  },
+  {
+   "puzzle": "pz_rid",
+   "number": "052",
+   "file": "style.css",
+   "ref": "assets/river.webp",
+   "class": "dead-css-rule (no element matches at load)"
+  },
+  {
+   "puzzle": "pz_river",
+   "number": "053",
+   "file": "style.css",
+   "ref": "assets/mirror_axis_divider.png",
+   "class": "dead-css-rule (no element matches at load)"
+  },
+  {
+   "puzzle": "pz_scale",
+   "number": "054",
+   "file": "style.css",
+   "ref": "assets/oak_a.webp",
+   "class": "dead-css-rule (no element matches at load)"
+  },
+  {
+   "puzzle": "pz_scale",
+   "number": "054",
+   "file": "style.css",
+   "ref": "assets/sandstone_0.webp",
+   "class": "dead-css-rule (no element matches at load)"
+  },
+  {
+   "puzzle": "pz_scale",
+   "number": "054",
+   "file": "style.css",
+   "ref": "assets/wax_seal.png",
+   "class": "dead-css-rule (no element matches at load)"
+  },
+  {
+   "puzzle": "pz_scale",
+   "number": "054",
+   "file": "style.css",
+   "ref": "assets/wax_copper.png",
+   "class": "dead-css-rule (no element matches at load)"
+  },
+  {
+   "puzzle": "pz_soko",
+   "number": "055",
+   "file": "style.css",
+   "ref": "assets/pan.png",
+   "class": "dead-css-rule (no element matches at load)"
+  },
+  {
+   "puzzle": "pz_soko",
+   "number": "055",
+   "file": "style.css",
+   "ref": "assets/coin.svg",
+   "class": "dead-css-rule (no element matches at load)"
+  },
+  {
+   "puzzle": "pz_soko",
+   "number": "055",
+   "file": "style.css",
+   "ref": "assets/wax_seal.png",
+   "class": "dead-css-rule (no element matches at load)"
+  },
+  {
+   "puzzle": "pz_soko",
+   "number": "055",
+   "file": "style.css",
+   "ref": "assets/wax_copper.png",
+   "class": "dead-css-rule (no element matches at load)"
+  },
+  {
+   "puzzle": "pz_stroke",
+   "number": "056",
+   "file": "style.css",
+   "ref": "assets/pan.png",
+   "class": "dead-css-rule (no element matches at load)"
+  },
+  {
+   "puzzle": "pz_stroke",
+   "number": "056",
+   "file": "style.css",
+   "ref": "assets/coin.svg",
+   "class": "dead-css-rule (no element matches at load)"
+  },
+  {
+   "puzzle": "pz_stroke",
+   "number": "056",
+   "file": "style.css",
+   "ref": "assets/oak_a.webp",
+   "class": "dead-css-rule (no element matches at load)"
+  },
+  {
+   "puzzle": "pz_stroke",
+   "number": "056",
+   "file": "style.css",
+   "ref": "assets/sandstone_0.webp",
+   "class": "dead-css-rule (no element matches at load)"
+  },
+  {
+   "puzzle": "pz_tan",
+   "number": "058",
+   "file": "view.mjs",
+   "ref": "ceramic_${i}_${j%3}.webp",
+   "class": "static-false-positive (file present in the package)"
+  },
+  {
+   "puzzle": "pz_tan",
+   "number": "058",
+   "file": "view.mjs",
+   "ref": "ceramic_${i}_${j%3}.webp",
+   "class": "static-false-positive (file present in the package)"
+  },
+  {
+   "puzzle": "pz_wbone",
+   "number": "063",
+   "status": "not public or not mountable"
+  },
+  {
+   "puzzle": "pz_wfirst",
+   "number": "064",
+   "status": "not public or not mountable"
+  },
+  {
+   "puzzle": "pz_wlog",
+   "number": "066",
+   "status": "not public or not mountable"
+  },
+  {
+   "puzzle": "pz_wspore",
+   "number": "067",
+   "status": "not public or not mountable"
+  },
+  {
+   "puzzle": "pz_xbridge",
+   "number": "068",
+   "file": "authored-view.js",
+   "ref": "seed_orb_gold.png",
+   "class": "present only in another package"
+  },
+  {
+   "puzzle": "pz_xbridge",
+   "number": "068",
+   "file": "authored-view.js",
+   "ref": "spore_dark.png",
+   "class": "present only in another package"
+  },
+  {
+   "puzzle": "pz_xbridge",
+   "number": "068",
+   "file": "authored-view.js",
+   "ref": "spore_lit.png",
+   "class": "present only in another package"
+  },
+  {
+   "puzzle": "pz_xbridge",
+   "number": "068",
+   "file": "authored-view.js",
+   "ref": "spore_dark.png",
+   "class": "present only in another package"
+  },
+  {
+   "puzzle": "pz_xbridge",
+   "number": "068",
+   "file": "style.css",
+   "ref": "assets/open_logbook.png",
+   "class": "dead-css-rule (no element matches at load)"
+  },
+  {
+   "puzzle": "pz_xcave",
+   "number": "069",
+   "file": "authored-view.js",
+   "ref": "med_${*}.png",
+   "class": "absent (404 if that code path runs)"
+  },
+  {
+   "puzzle": "pz_xcave",
+   "number": "069",
+   "file": "authored-view.js",
+   "ref": "_${*}.png",
+   "class": "absent (404 if that code path runs)"
+  },
+  {
+   "puzzle": "pz_xcave",
+   "number": "069",
+   "file": "authored-view.js",
+   "ref": "chest_open_revealed.jpg",
+   "class": "present only in another package"
+  },
+  {
+   "puzzle": "pz_xcave",
+   "number": "069",
+   "file": "authored-view.js",
+   "ref": "chest_lock_main.png",
+   "class": "present only in another package"
+  },
+  {
+   "puzzle": "pz_xcave",
+   "number": "069",
+   "file": "authored-view.js",
+   "ref": "captain_portrait.png",
+   "class": "present only in another package"
+  },
+  {
+   "puzzle": "pz_xcave",
+   "number": "069",
+   "file": "authored-view.js",
+   "ref": "sailor_portrait.png",
+   "class": "present only in another package"
+  },
+  {
+   "puzzle": "pz_xlock",
+   "number": "070",
+   "file": "authored-view.js",
+   "ref": "torch_${*}.png",
+   "class": "absent (404 if that code path runs)"
+  },
+  {
+   "puzzle": "pz_xlock",
+   "number": "070",
+   "file": "authored-view.js",
+   "ref": "_${*}.png",
+   "class": "absent (404 if that code path runs)"
+  },
+  {
+   "puzzle": "pz_xlock",
+   "number": "070",
+   "file": "authored-view.js",
+   "ref": "cave_door_open.png",
+   "class": "present only in another package"
+  },
+  {
+   "puzzle": "pz_xlock",
+   "number": "070",
+   "file": "authored-view.js",
+   "ref": "cave_door_closed.png",
+   "class": "present only in another package"
+  },
+  {
+   "puzzle": "pz_xlock",
+   "number": "070",
+   "file": "authored-view.js",
+   "ref": "captain_portrait.png",
+   "class": "present only in another package"
+  },
+  {
+   "puzzle": "pz_xlock",
+   "number": "070",
+   "file": "authored-view.js",
+   "ref": "sailor_portrait.png",
+   "class": "present only in another package"
+  },
+  {
+   "puzzle": "pz_xloot",
+   "number": "071",
+   "file": "authored-view.js",
+   "ref": "med_${*}.png",
+   "class": "absent (404 if that code path runs)"
+  },
+  {
+   "puzzle": "pz_xloot",
+   "number": "071",
+   "file": "authored-view.js",
+   "ref": "torch_${*}.png",
+   "class": "absent (404 if that code path runs)"
+  },
+  {
+   "puzzle": "pz_xloot",
+   "number": "071",
+   "file": "authored-view.js",
+   "ref": "_${*}.png",
+   "class": "absent (404 if that code path runs)"
+  },
+  {
+   "puzzle": "pz_xloot",
+   "number": "071",
+   "file": "authored-view.js",
+   "ref": "cave_door_open.png",
+   "class": "present only in another package"
+  },
+  {
+   "puzzle": "pz_xloot",
+   "number": "071",
+   "file": "authored-view.js",
+   "ref": "cave_door_closed.png",
+   "class": "present only in another package"
+  },
+  {
+   "puzzle": "pz_xloot",
+   "number": "071",
+   "file": "authored-view.js",
+   "ref": "chest_open_revealed.jpg",
+   "class": "present only in another package"
+  },
+  {
+   "puzzle": "pz_xloot",
+   "number": "071",
+   "file": "authored-view.js",
+   "ref": "chest_lock_main.png",
+   "class": "present only in another package"
+  },
+  {
+   "puzzle": "pz_xreef",
+   "number": "072",
+   "file": "view.mjs",
+   "ref": "bell_${*}.png",
+   "class": "absent (404 if that code path runs)"
+  },
+  {
+   "puzzle": "pz_ybell",
+   "number": "073",
+   "status": "not public or not mountable"
+  },
+  {
+   "puzzle": "pz_ydoor",
+   "number": "074",
+   "file": "view.mjs",
+   "ref": "coral_${*}.png",
+   "class": "absent (404 if that code path runs)"
+  },
+  {
+   "puzzle": "pz_ydoor",
+   "number": "074",
+   "file": "view.mjs",
+   "ref": "bell_${*}.png",
+   "class": "absent (404 if that code path runs)"
+  },
+  {
+   "puzzle": "pz_ydoor",
+   "number": "074",
+   "file": "view.mjs",
+   "ref": "lagoon_water.jpg",
+   "class": "present only in another package"
+  },
+  {
+   "puzzle": "pz_yhold",
+   "number": "075",
+   "file": "view.mjs",
+   "ref": "assets/tidal_crossing_board.jpg",
+   "class": "present only in another package"
+  },
+  {
+   "puzzle": "pz_yhold",
+   "number": "075",
+   "file": "view.mjs",
+   "ref": "parchment_tile_${tile[0]}.png",
+   "class": "absent (404 if that code path runs)"
+  },
+  {
+   "puzzle": "pz_ymap",
+   "number": "076",
+   "status": "not public or not mountable"
+  },
+  {
+   "puzzle": "pz_ytide",
+   "number": "077",
+   "file": "style.css",
+   "ref": "assets/sea_waves_watercolor.png",
+   "class": "dead-css-rule (no element matches at load)"
+  },
+  {
+   "puzzle": "pz_ytide",
+   "number": "077",
+   "file": "view.mjs",
+   "ref": "assets/hull_cutaway_frame.png",
+   "class": "present only in another package"
+  },
+  {
+   "puzzle": "pz_ytide",
+   "number": "077",
+   "file": "view.mjs",
+   "ref": "parchment_tile_${tile[0]}.png",
+   "class": "absent (404 if that code path runs)"
+  },
+  {
+   "puzzle": "pz_zcode",
+   "number": "078",
+   "file": "style.css",
+   "ref": "assets/island_map.jpg",
+   "class": "dead-css-rule (no element matches at load)"
+  },
+  {
+   "puzzle": "pz_zcode",
+   "number": "078",
+   "file": "style.css",
+   "ref": "assets/ocean_board.jpg",
+   "class": "dead-css-rule (no element matches at load)"
+  },
+  {
+   "puzzle": "pz_zcode",
+   "number": "078",
+   "file": "view.mjs",
+   "ref": "_${*}.png",
+   "class": "absent (404 if that code path runs)"
+  },
+  {
+   "puzzle": "pz_zcomp",
+   "number": "079",
+   "file": "style.css",
+   "ref": "assets/captain_journal_open.png",
+   "class": "dead-css-rule (no element matches at load)"
+  },
+  {
+   "puzzle": "pz_zcomp",
+   "number": "079",
+   "file": "style.css",
+   "ref": "assets/ocean_board.jpg",
+   "class": "dead-css-rule (no element matches at load)"
+  },
+  {
+   "puzzle": "pz_zcomp",
+   "number": "079",
+   "file": "view.mjs",
+   "ref": "_${*}.png",
+   "class": "absent (404 if that code path runs)"
+  },
+  {
+   "puzzle": "pz_zcur",
+   "number": "080",
+   "file": "style.css",
+   "ref": "assets/captain_journal_open.png",
+   "class": "dead-css-rule (no element matches at load)"
+  },
+  {
+   "puzzle": "pz_zcur",
+   "number": "080",
+   "file": "style.css",
+   "ref": "assets/island_map.jpg",
+   "class": "dead-css-rule (no element matches at load)"
+  },
+  {
+   "puzzle": "pz_zcur",
+   "number": "080",
+   "file": "view.mjs",
+   "ref": "_${*}.png",
+   "class": "absent (404 if that code path runs)"
+  },
+  {
+   "puzzle": "pz_zharp",
+   "number": "081",
+   "file": "style.css",
+   "ref": "assets/stone_tray.png",
+   "class": "dead-css-rule (no element matches at load)"
+  },
+  {
+   "puzzle": "pz_zharp",
+   "number": "081",
+   "file": "style.css",
+   "ref": "assets/ocean_watercolor.jpg",
+   "class": "dead-css-rule (no element matches at load)"
+  },
+  {
+   "puzzle": "pz_znim",
+   "number": "082",
+   "file": "style.css",
+   "ref": "assets/ocean_watercolor.jpg",
+   "class": "dead-css-rule (no element matches at load)"
+  },
+  {
+   "puzzle": "pz_zroute",
+   "number": "083",
+   "file": "style.css",
+   "ref": "assets/stone_tray.png",
+   "class": "dead-css-rule (no element matches at load)"
+  },
+  {
+   "puzzle": "pz_zshadow",
+   "number": "084",
+   "file": "style.css",
+   "ref": "assets/stone_tablet.png",
+   "class": "dead-css-rule (no element matches at load)"
+  },
+  {
+   "puzzle": "pz_zshadow",
+   "number": "084",
+   "file": "style.css",
+   "ref": "assets/indigo_dome.jpg",
+   "class": "dead-css-rule (no element matches at load)"
+  },
+  {
+   "puzzle": "pz_zshadow",
+   "number": "084",
+   "file": "view.mjs",
+   "ref": "_${*}.png",
+   "class": "absent (404 if that code path runs)"
+  },
+  {
+   "puzzle": "pz_zshadow",
+   "number": "084",
+   "file": "view.mjs",
+   "ref": "ocean_throne.png",
+   "class": "present only in another package"
+  },
+  {
+   "puzzle": "pz_zstars",
+   "number": "085",
+   "status": "not public or not mountable"
+  },
+  {
+   "puzzle": "pz_zthrone",
+   "number": "086",
+   "file": "style.css",
+   "ref": "assets/stone_wall_5x5.jpg",
+   "class": "dead-css-rule (no element matches at load)"
+  },
+  {
+   "puzzle": "pz_zthrone",
+   "number": "086",
+   "file": "style.css",
+   "ref": "assets/stone_tablet.png",
+   "class": "dead-css-rule (no element matches at load)"
+  },
+  {
+   "puzzle": "pz_zthrone",
+   "number": "086",
+   "file": "style.css",
+   "ref": "assets/indigo_dome.jpg",
+   "class": "dead-css-rule (no element matches at load)"
+  },
+  {
+   "puzzle": "pz_zthrone",
+   "number": "086",
+   "file": "view.mjs",
+   "ref": "_${*}.png",
+   "class": "absent (404 if that code path runs)"
+  },
+  {
+   "puzzle": "pz_zthrone",
+   "number": "086",
+   "file": "view.mjs",
+   "ref": "stone_statue.png",
+   "class": "present only in another package"
+  }
+ ]
+}
