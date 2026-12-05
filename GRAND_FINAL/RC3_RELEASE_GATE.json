@@ -1,0 +1,52 @@
+{
+ "schemaVersion": 1,
+ "build": "/tmp/RC3",
+ "files": 1648,
+ "bytes": 251255800,
+ "pass": true,
+ "gates": {
+  "1-forbidden": {
+   "pass": true
+  },
+  "2-rewrites": {
+   "pass": true,
+   "rewrites": 277
+  },
+  "3-references": {
+   "pass": true,
+   "preexistingMissing": 128,
+   "scan": "INCOMPLETE",
+   "incomplete": [
+    "02_CORE/verified-import.js",
+    "SEVEN_SEAS/07_LAB/seven-seas-host/stations.js"
+   ]
+  },
+  "4-packages": {
+   "pass": true,
+   "packages": 86,
+   "files": 617
+  },
+  "5-offline": {
+   "pass": true,
+   "version": "mindlab6-sw-rc3-v1",
+   "shell": 8,
+   "cachePrefixOnly": true
+  },
+  "6-update": {
+   "pass": true,
+   "previous": "/tmp/rc2b",
+   "added": 2,
+   "removed": 0,
+   "changed": 3,
+   "stillReferenced": [],
+   "plan": {
+    "status": "BLOCKED",
+    "destructive": false,
+    "requiresOwnerApproval": true,
+    "candidates": 0
+   }
+  }
+ },
+ "deleted": 0,
+ "sourceModified": false
+}
