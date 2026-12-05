@@ -1,0 +1,220 @@
+{
+ "game": "NG23",
+ "revision": "ART_R01",
+ "status": "ART_FOR_INTEGRATION_REVIEW",
+ "manifestSha256": "7d52f282b33b6c136ad05bcce2a1095f9855be2843ff91d7d5d1b8b4844ab6c2",
+ "integration": {
+  "notes": "Folders and clue papers are neutral. Encode state index, purchased evidence, cost, and budget in the app rather than the art."
+ },
+ "applicationNotes": null,
+ "assets": [
+  {
+   "path": "art/board.webp",
+   "role": "board",
+   "size": [
+    768,
+    1024
+   ],
+   "sha256": "458388901e02724b860b51228e74f318337b7009edb077a51eea43e498fa25da",
+   "bytes": 156806,
+   "source": {
+    "path": "art/board.png",
+    "sha256": "29aa0ebbc8816414f06dca6813adde93dae6d9ea0a979af2381c8f3e34af8471",
+    "pixels": [
+     1086,
+     1448
+    ]
+   }
+  },
+  {
+   "path": "art/archive/ledger-a.webp",
+   "role": "archive-item",
+   "nameAr": "ملف أرشيف أول",
+   "size": [
+    291,
+    345
+   ],
+   "sha256": "bc86a3cde247585c41b94ae46d46491ba60b585992553e18e2e7c9ba4005e676",
+   "bytes": 15922,
+   "source": {
+    "path": "art/archive/ledger-a.png",
+    "sha256": "2ea7fc76e7d11ebbc575c894afd99b33eb2cdd46823922624b5fbd14fc3260c9",
+    "pixels": [
+     291,
+     345
+    ]
+   }
+  },
+  {
+   "path": "art/archive/ledger-b.webp",
+   "role": "archive-item",
+   "nameAr": "ملف أرشيف ثانٍ",
+   "size": [
+    291,
+    341
+   ],
+   "sha256": "420865ba979201ffc5d702e675b3a61c95d17aef8dfc2bd3bb1ab01f84033ac2",
+   "bytes": 17526,
+   "source": {
+    "path": "art/archive/ledger-b.png",
+    "sha256": "16fc7f9a057599c70dd36df0d017328b4f493bdd5a9935a60a5b5ecda9ae4fec",
+    "pixels": [
+     291,
+     341
+    ]
+   }
+  },
+  {
+   "path": "art/archive/ledger-c.webp",
+   "role": "archive-item",
+   "nameAr": "ملف أرشيف ثالث",
+   "size": [
+    321,
+    347
+   ],
+   "sha256": "589abecb152f08cee33a4f48ca3659ef10e9fc450fbe5fce1874e4db97f1d5f4",
+   "bytes": 17778,
+   "source": {
+    "path": "art/archive/ledger-c.png",
+    "sha256": "59c092442606d888685d3172e88d793df0d903eae72465e033ba22b57a864d6d",
+    "pixels": [
+     321,
+     347
+    ]
+   }
+  },
+  {
+   "path": "art/archive/seal-round.webp",
+   "role": "archive-item",
+   "nameAr": "ختم دائري",
+   "size": [
+    303,
+    301
+   ],
+   "sha256": "47f11d25ae7d099e70a0736160c249f99844e5d6da4fbf2efe3a6f595a38a933",
+   "bytes": 13688,
+   "source": {
+    "path": "art/archive/seal-round.png",
+    "sha256": "2df8cd48b7115e086a135baf6987797bdd7ba2ddd7701770c368a11d975359aa",
+    "pixels": [
+     303,
+     301
+    ]
+   }
+  },
+  {
+   "path": "art/archive/seal-scallop.webp",
+   "role": "archive-item",
+   "nameAr": "ختم مزخرف",
+   "size": [
+    345,
+    341
+   ],
+   "sha256": "50ec676336dd21e0b4338375fc703dd9016342964c0c0b48b34012151bd1d13b",
+   "bytes": 13764,
+   "source": {
+    "path": "art/archive/seal-scallop.png",
+    "sha256": "7e9ae2656e28f776a157746320f5cb022f7bca812b6664b4531e2f73b0b6bec4",
+    "pixels": [
+     345,
+     341
+    ]
+   }
+  },
+  {
+   "path": "art/archive/clue-envelope.webp",
+   "role": "archive-item",
+   "nameAr": "دليل ظرف",
+   "size": [
+    359,
+    248
+   ],
+   "sha256": "4344a1b901adfcec0cc7fce97045f03720fd01116cb32758aa4b9d303dc45b52",
+   "bytes": 11548,
+   "source": {
+    "path": "art/archive/clue-envelope.png",
+    "sha256": "47a9e2efc122d1a8d896abe5144596f5dea4259561ca3e8a221a5acb1ed096a0",
+    "pixels": [
+     359,
+     248
+    ]
+   }
+  },
+  {
+   "path": "art/archive/clue-scroll.webp",
+   "role": "archive-item",
+   "nameAr": "دليل لفافة",
+   "size": [
+    374,
+    209
+   ],
+   "sha256": "d9c6d7ee522ff5efbf46a24edc16812371cd8918a2676259a5e037a0bba53542",
+   "bytes": 11754,
+   "source": {
+    "path": "art/archive/clue-scroll.png",
+    "sha256": "a9bb842a7e88269fefb7ede29183a1551bd4d9bf041d0439ec3f4d1a680d8144",
+    "pixels": [
+     374,
+     209
+    ]
+   }
+  },
+  {
+   "path": "art/archive/clue-card.webp",
+   "role": "archive-item",
+   "nameAr": "دليل بطاقة",
+   "size": [
+    318,
+    306
+   ],
+   "sha256": "4fed8fe228c913e31fa4333447b45e2f4d74c67683cf69d327185a3c00d75426",
+   "bytes": 13084,
+   "source": {
+    "path": "art/archive/clue-card.png",
+    "sha256": "f0309739e916c271b3bdd04637c1ddde3dc6f9a8cac63bd33eac6243e767da3b",
+    "pixels": [
+     318,
+     306
+    ]
+   }
+  },
+  {
+   "path": "art/archive/clue-slip.webp",
+   "role": "archive-item",
+   "nameAr": "دليل قصاصة",
+   "size": [
+    372,
+    170
+   ],
+   "sha256": "6cd26521705324e45f3cd48b0ba3596e6b26cc64054d99aef3e15e8e62824083",
+   "bytes": 10458,
+   "source": {
+    "path": "art/archive/clue-slip.png",
+    "sha256": "ec140e71c057f9442fec38bf2b0bb2ea5cb32053eb21e42195fc7f32cdc421dd",
+    "pixels": [
+     372,
+     170
+    ]
+   }
+  },
+  {
+   "path": "art/archive/budget-coin.webp",
+   "role": "archive-item",
+   "nameAr": "قسيمة تكلفة",
+   "size": [
+    291,
+    297
+   ],
+   "sha256": "ad0b5c4d278622eabf20cbf07d222d56bbc6025c94f0e81a95fa41c7c225c1c3",
+   "bytes": 15570,
+   "source": {
+    "path": "art/archive/budget-coin.png",
+    "sha256": "e7f23085ef10d0b998209fcb37e0eb40cbf18ae09288ac997d71c64d3ae22bb0",
+    "pixels": [
+     291,
+     297
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,398 @@
+{
+ "game": "NG17",
+ "revision": "ART_R01",
+ "status": "ART_FOR_INTEGRATION_REVIEW",
+ "manifestSha256": "446e76e282bb896a0735696e34491345cf34382d909b69825c6f76dba4f5c008",
+ "integration": {
+  "ruleIds": {
+   "0": "shape",
+   "1": "texture"
+  },
+  "notes": "Texture 2 is a reserve entry. Both bins update their independent plaques for the active rule. No answer-color differences between bins."
+ },
+ "applicationNotes": null,
+ "assets": [
+  {
+   "path": "art/board.webp",
+   "role": "board",
+   "size": [
+    683,
+    1024
+   ],
+   "sha256": "6a9574024ea71f191a52870cc0f76cadcb85f86e717c0aa1bbdc68a79f0016f7",
+   "bytes": 95302,
+   "source": {
+    "path": "art/board.png",
+    "sha256": "ff186bd407e5b34cc32d49671b628bfed4b6f4ac8ed528a50046bb74d4ca65c2",
+    "pixels": [
+     1024,
+     1536
+    ]
+   }
+  },
+  {
+   "path": "art/pieces/shape-0-texture-0.webp",
+   "role": "sorting-piece",
+   "shape": 0,
+   "texture": 0,
+   "variant": 0,
+   "size": [
+    495,
+    313
+   ],
+   "sha256": "ea58f9c1fd9346ee1c06e662956a1f8d7143aee566f851c0c006f7a28fc5688a",
+   "bytes": 26468,
+   "source": {
+    "path": "art/pieces/shape-0-texture-0.png",
+    "sha256": "43edac335c1b692b56660820d6776d33722e979cf00e048f49463d6ef3fcc1b7",
+    "pixels": [
+     495,
+     313
+    ]
+   }
+  },
+  {
+   "path": "art/pieces/shape-0-texture-1.webp",
+   "role": "sorting-piece",
+   "shape": 0,
+   "texture": 1,
+   "variant": 0,
+   "size": [
+    497,
+    312
+   ],
+   "sha256": "f0023d33f034c636e9ec72132cd3a984cf91169a14e977cf0a05c148cbb34e84",
+   "bytes": 23758,
+   "source": {
+    "path": "art/pieces/shape-0-texture-1.png",
+    "sha256": "f0d21cd18137ce06547297b6823fde26ecd484d6f0b9b1819751f3c5b09e09f7",
+    "pixels": [
+     497,
+     312
+    ]
+   }
+  },
+  {
+   "path": "art/pieces/shape-0-texture-2.webp",
+   "role": "sorting-piece",
+   "shape": 0,
+   "texture": 2,
+   "variant": 0,
+   "size": [
+    499,
+    314
+   ],
+   "sha256": "e2d353657e3dbbecad921b4cea16b7ed7512a1461942abd6877e1768450190dc",
+   "bytes": 27100,
+   "source": {
+    "path": "art/pieces/shape-0-texture-2.png",
+    "sha256": "f7bc925cbd2cc1ca5ed64b4a2bd9294ade4d0cef6cdf320b1512801ac7bcd0b7",
+    "pixels": [
+     499,
+     314
+    ]
+   }
+  },
+  {
+   "path": "art/pieces/shape-1-texture-0.webp",
+   "role": "sorting-piece",
+   "shape": 1,
+   "texture": 0,
+   "variant": 0,
+   "size": [
+    461,
+    450
+   ],
+   "sha256": "a78d64dce85ce450603089ebd22a02eae8e4d2bc0cc894967006e009d9e6955b",
+   "bytes": 37296,
+   "source": {
+    "path": "art/pieces/shape-1-texture-0.png",
+    "sha256": "cf7af74a507fefd43a001b99cfd428dd152fceb7d8f2c19b4ef2cc7adba5d408",
+    "pixels": [
+     461,
+     450
+    ]
+   }
+  },
+  {
+   "path": "art/pieces/shape-1-texture-1.webp",
+   "role": "sorting-piece",
+   "shape": 1,
+   "texture": 1,
+   "variant": 0,
+   "size": [
+    462,
+    450
+   ],
+   "sha256": "233ec2fb5779c2ba565d91a85724ef5f52b4a039b3125d73642cc478a4428c82",
+   "bytes": 34616,
+   "source": {
+    "path": "art/pieces/shape-1-texture-1.png",
+    "sha256": "8a38c43e6345bdd1af55038c9c5de4821b9e45c861e3983bfee2649cc8f98811",
+    "pixels": [
+     462,
+     450
+    ]
+   }
+  },
+  {
+   "path": "art/pieces/shape-1-texture-2.webp",
+   "role": "sorting-piece",
+   "shape": 1,
+   "texture": 2,
+   "variant": 0,
+   "size": [
+    460,
+    449
+   ],
+   "sha256": "f87ece061fe596c13b29ca5f4c62c33fdf70188a93fe8369ff388374fbb4fff0",
+   "bytes": 37676,
+   "source": {
+    "path": "art/pieces/shape-1-texture-2.png",
+    "sha256": "49eee8a6c8c541b0f087cda43cbf10f5033a99d9548f089e14ea39b291eb2d33",
+    "pixels": [
+     460,
+     449
+    ]
+   }
+  },
+  {
+   "path": "art/pieces/shape-0-texture-0-light.webp",
+   "role": "sorting-piece",
+   "shape": 0,
+   "texture": 0,
+   "variant": 1,
+   "size": [
+    495,
+    313
+   ],
+   "sha256": "c3fabf78dc174617d8894bd1e4e088ecebc81fd766ce46cfbf6098dc10d38af9",
+   "bytes": 25726,
+   "source": {
+    "path": "art/pieces/shape-0-texture-0-light.png",
+    "sha256": "457ad92d5a5ca83509e3d2a91f59b30f6da68cb34e99c8482387297a74910967",
+    "pixels": [
+     495,
+     313
+    ]
+   }
+  },
+  {
+   "path": "art/pieces/shape-0-texture-1-light.webp",
+   "role": "sorting-piece",
+   "shape": 0,
+   "texture": 1,
+   "variant": 1,
+   "size": [
+    497,
+    312
+   ],
+   "sha256": "1b83c315c05a721e854e6fc6aa96d0acf7d42dc245f894f404448fec28eb4500",
+   "bytes": 23672,
+   "source": {
+    "path": "art/pieces/shape-0-texture-1-light.png",
+    "sha256": "c962709d7ace62279515de6a72d609a8c7429d665d78ac46e7515e07963bc07d",
+    "pixels": [
+     497,
+     312
+    ]
+   }
+  },
+  {
+   "path": "art/pieces/shape-0-texture-2-light.webp",
+   "role": "sorting-piece",
+   "shape": 0,
+   "texture": 2,
+   "variant": 1,
+   "size": [
+    499,
+    314
+   ],
+   "sha256": "507a0074e715abfc124a406af75b92f19f9aeb9a7f84f2ebed9588c708926550",
+   "bytes": 26232,
+   "source": {
+    "path": "art/pieces/shape-0-texture-2-light.png",
+    "sha256": "6910559cb85b4b3863b36a2ba315f851ec396d4746d4c42ef39d97af10fa144f",
+    "pixels": [
+     499,
+     314
+    ]
+   }
+  },
+  {
+   "path": "art/pieces/shape-1-texture-0-light.webp",
+   "role": "sorting-piece",
+   "shape": 1,
+   "texture": 0,
+   "variant": 1,
+   "size": [
+    461,
+    450
+   ],
+   "sha256": "1d525fc302bafcbe6b07c8303275bdc8cb544e29edbb8615b4b0c80d81589443",
+   "bytes": 35734,
+   "source": {
+    "path": "art/pieces/shape-1-texture-0-light.png",
+    "sha256": "d1e5acfa2b41ff7a6508bd790f18b9d0940daadea2a3d3a43735d60314df90a1",
+    "pixels": [
+     461,
+     450
+    ]
+   }
+  },
+  {
+   "path": "art/pieces/shape-1-texture-1-light.webp",
+   "role": "sorting-piece",
+   "shape": 1,
+   "texture": 1,
+   "variant": 1,
+   "size": [
+    462,
+    450
+   ],
+   "sha256": "51e5d08edf61503937c0f1e5741093432a5ac87ae850466ce4b816f921003a66",
+   "bytes": 34234,
+   "source": {
+    "path": "art/pieces/shape-1-texture-1-light.png",
+    "sha256": "f7f2be374194a95ae2fadbb6d0112fe584a47ca12feb83df372be36884a08e08",
+    "pixels": [
+     462,
+     450
+    ]
+   }
+  },
+  {
+   "path": "art/pieces/shape-1-texture-2-light.webp",
+   "role": "sorting-piece",
+   "shape": 1,
+   "texture": 2,
+   "variant": 1,
+   "size": [
+    460,
+    449
+   ],
+   "sha256": "31e0524b542295f70be28bf9b30d63a7037f3a3a4f112abac77007af2168fb2f",
+   "bytes": 36622,
+   "source": {
+    "path": "art/pieces/shape-1-texture-2-light.png",
+    "sha256": "9b77fb65e84314ee218421ee52495ea75d8e727c842f35e0586de840132a6d38",
+    "pixels": [
+     460,
+     449
+    ]
+   }
+  },
+  {
+   "path": "art/rules/almond.webp",
+   "role": "rule-label",
+   "nameAr": "المحيط اللوزي",
+   "size": [
+    512,
+    322
+   ],
+   "sha256": "06ccafe61eda86e26beb51ad119bc13d9e7ab1fd65406c1cbd284a50b6e5bdbb",
+   "bytes": 32374,
+   "source": {
+    "path": "art/rules/almond.png",
+    "sha256": "11368c12562c0a79f2f7ea83a0621e744082960983c79cca08fed21a279bd462",
+    "pixels": [
+     692,
+     435
+    ]
+   }
+  },
+  {
+   "path": "art/rules/scallop.webp",
+   "role": "rule-label",
+   "nameAr": "المحيط المتموج",
+   "size": [
+    512,
+    322
+   ],
+   "sha256": "a19a22fdd6b4ff660bb07c868e586aced509bc29a9c198f7a7a057476fac9264",
+   "bytes": 29186,
+   "source": {
+    "path": "art/rules/scallop.png",
+    "sha256": "1a6bfc0b346c0938be5c986eac7edd54624423be96f690f68a8cb3493a2722a8",
+    "pixels": [
+     692,
+     435
+    ]
+   }
+  },
+  {
+   "path": "art/rules/hatch.webp",
+   "role": "rule-label",
+   "nameAr": "خطوط",
+   "size": [
+    512,
+    321
+   ],
+   "sha256": "5132ec54120ebe85fc7ea4832ce4f93d765716656d6430a26cef4ba3694ebba8",
+   "bytes": 33410,
+   "source": {
+    "path": "art/rules/hatch.png",
+    "sha256": "f83ab6f8d26139653a477f2ca519c08dee6dca08863f52aa02a51c883f9fdcee",
+    "pixels": [
+     692,
+     434
+    ]
+   }
+  },
+  {
+   "path": "art/rules/dots.webp",
+   "role": "rule-label",
+   "nameAr": "نقاط",
+   "size": [
+    512,
+    320
+   ],
+   "sha256": "9d91e2ab7c44ea655df850f6567f84327a9552bc98f862d61bef83430cca5f75",
+   "bytes": 30368,
+   "source": {
+    "path": "art/rules/dots.png",
+    "sha256": "9ba8df6157dfa05e622e1da508a2974ff430e5749c9297a8fc8509829ab8b4bf",
+    "pixels": [
+     692,
+     433
+    ]
+   }
+  },
+  {
+   "path": "art/feedback/selected.webp",
+   "role": "feedback",
+   "size": [
+    512,
+    374
+   ],
+   "sha256": "0a21f86854410947bb998e482b7d932c5aa9d3c8d57ea835662c451b98d2ac01",
+   "bytes": 36480,
+   "source": {
+    "path": "art/feedback/selected.png",
+    "sha256": "657fc75ba7f9d6943fd9f88af1782633c52fca60ff6d731df7a73f18cefae030",
+    "pixels": [
+     801,
+     585
+    ]
+   }
+  },
+  {
+   "path": "art/feedback/transition.webp",
+   "role": "feedback",
+   "size": [
+    512,
+    374
+   ],
+   "sha256": "47c4d55349dde953aaf3698c781f8efd33b76b917c4c14c4605f6d82236689f8",
+   "bytes": 22496,
+   "source": {
+    "path": "art/feedback/transition.png",
+    "sha256": "e31b121ee9bab3eba5ddcad625dd275982180346e7b2390c18d44e5e1ed2e163",
+    "pixels": [
+     800,
+     585
+    ]
+   }
+  }
+ ]
+}

@@ -25,7 +25,7 @@ jobs:
       - name: RC3 build + release gate (R04.11 assets, R04.18 update)
         run: node TITAN/tools/build-rc2.mjs /tmp/rc3 && node TITAN/tools/release-gate.mjs /tmp/rc3
       - name: Package intake + Atheran HOLD
-        run: node 09_QA/intake_hold_qa.mjs && node TITAN/tools/intake-check.mjs --out /tmp/intake.json
+        run: node 09_QA/intake_hold_qa.mjs && node TITAN/tools/intake-check.mjs --out /tmp/intake.json && for t in ATHRAN/qa/*.cjs; do node $t; done
       - run: |
           python3 -m venv /tmp/preview-qa
           /tmp/preview-qa/bin/pip install playwright==1.57.0
@@ -46,6 +46,8 @@ jobs:
           run_qa 09_PREVIEW_QA/screen_reader.py ${{ matrix.engine }}
           run_qa 09_PREVIEW_QA/update.py ${{ matrix.engine }} /tmp/rc3
           run_qa 09_PREVIEW_QA/engine_features.py ${{ matrix.engine }}
+          run_qa 09_PREVIEW_QA/ng_art.py ${{ matrix.engine }}
+          run_qa ATHRAN/qa/athran_browser.py ${{ matrix.engine }}
           run_qa 09_PREVIEW_QA/play_monkey.py ${{ matrix.engine }} 40 7
           run_qa 09_PREVIEW_QA/titan_visual_gate.py ${{ matrix.engine }} r03 http://127.0.0.1:8765/
           run_qa 09_QA/titan_trials_qa.py ${{ matrix.engine }}

@@ -1,0 +1,261 @@
+{
+ "game": "NG13",
+ "revision": "ART_R01",
+ "status": "ART_FOR_INTEGRATION_REVIEW",
+ "manifestSha256": "3dff446837039fd79ff11d77c4c3090120cac535e992202db85c482a1f1d235f",
+ "integration": {
+  "notes": "Each note index has a rest and lit raster with the same footprint. Labels and direction follow the actual application sequence convention. No audio is part of this delivery."
+ },
+ "applicationNotes": null,
+ "assets": [
+  {
+   "path": "art/board.webp",
+   "role": "board",
+   "size": [
+    768,
+    1024
+   ],
+   "sha256": "ae338f434a75ceb69ffc418d1575b1fb323a4b6866f9f766a4cb8cdde1ff37ec",
+   "bytes": 109568,
+   "source": {
+    "path": "art/board.png",
+    "sha256": "d9f48b27fae4a1bce04194adfb19749f647bbdad82059cdc702edec855f19138",
+    "pixels": [
+     1086,
+     1448
+    ]
+   }
+  },
+  {
+   "path": "art/keys/00-diamond.webp",
+   "role": "key-rest",
+   "index": 0,
+   "nameAr": "ماسة",
+   "size": [
+    174,
+    512
+   ],
+   "sha256": "1c174f9775bbac6ef3ce5b91f7c1f2b5033c1e4fe7ea115205b5adacc774774f",
+   "bytes": 18888,
+   "source": {
+    "path": "art/keys/00-diamond.png",
+    "sha256": "ffbe7b455d7ab1e01401e8d7027e2fd48cbc2836c70d29553f9c57a4a935b813",
+    "pixels": [
+     183,
+     539
+    ]
+   }
+  },
+  {
+   "path": "art/keys/01-leaf.webp",
+   "role": "key-rest",
+   "index": 1,
+   "nameAr": "ورقة",
+   "size": [
+    158,
+    512
+   ],
+   "sha256": "95f49ff36da5479832ce49563f8693433d60448313a65db8f085015ab6389913",
+   "bytes": 19256,
+   "source": {
+    "path": "art/keys/01-leaf.png",
+    "sha256": "63decfce2bef2a35a8a4bfe081d5824f5f7ad3b7dce686b9fd2978d772575db5",
+    "pixels": [
+     194,
+     630
+    ]
+   }
+  },
+  {
+   "path": "art/keys/02-star.webp",
+   "role": "key-rest",
+   "index": 2,
+   "nameAr": "نجمة",
+   "size": [
+    143,
+    512
+   ],
+   "sha256": "8bc45d6cc5e16c629502fc8734c8d3dc51ee00641bf16544222a90d9689b470a",
+   "bytes": 18472,
+   "source": {
+    "path": "art/keys/02-star.png",
+    "sha256": "daae60eac89493b88bc00ef0d429c79b8855782bbd26d57cb2f02ca65aaa1e24",
+    "pixels": [
+     198,
+     708
+    ]
+   }
+  },
+  {
+   "path": "art/keys/03-chevron.webp",
+   "role": "key-rest",
+   "index": 3,
+   "nameAr": "شارة زاوية",
+   "size": [
+    164,
+    512
+   ],
+   "sha256": "369ac2173725d8263548629d0b2f746a7aeae5086c895e4f893c7277a5cfba7f",
+   "bytes": 19378,
+   "source": {
+    "path": "art/keys/03-chevron.png",
+    "sha256": "9db5382c72d659059e09d0bc31f07dca49dbbd0ade836cbc774a244e652e771e",
+    "pixels": [
+     195,
+     610
+    ]
+   }
+  },
+  {
+   "path": "art/keys/04-flower.webp",
+   "role": "key-rest",
+   "index": 4,
+   "nameAr": "زهرة",
+   "size": [
+    180,
+    512
+   ],
+   "sha256": "e2f6a74ace422a2fd16dda8f61fa4a0a6b996d0f376095f203188c837e415f64",
+   "bytes": 21000,
+   "source": {
+    "path": "art/keys/04-flower.png",
+    "sha256": "a4c76be1aaa12124b6321519edef2d63f2496956009ed7cbd70e96e23be7e8f2",
+    "pixels": [
+     187,
+     533
+    ]
+   }
+  },
+  {
+   "path": "art/keys/00-lit.webp",
+   "role": "key-lit",
+   "noteIndex": 0,
+   "size": [
+    174,
+    512
+   ],
+   "sha256": "6aaa3a5faa93b722910f39bcdc6ef44658250f3b6175aacb27ec8b84fe4afe14",
+   "bytes": 17906,
+   "source": {
+    "path": "art/keys/00-lit.png",
+    "sha256": "71bb484f6a4c3db544fdbd241508996e8cb0aed9fa3278d74896608fe12777c2",
+    "pixels": [
+     183,
+     539
+    ]
+   }
+  },
+  {
+   "path": "art/keys/01-lit.webp",
+   "role": "key-lit",
+   "noteIndex": 1,
+   "size": [
+    158,
+    512
+   ],
+   "sha256": "cc238d69399f73664b17ba2695333a04439a0b3a5831bdb4797526033b4293db",
+   "bytes": 18104,
+   "source": {
+    "path": "art/keys/01-lit.png",
+    "sha256": "9bbf9bc14a88400b00fc80f028c33ca60868afd85d4af7d05078debb67c293b5",
+    "pixels": [
+     194,
+     630
+    ]
+   }
+  },
+  {
+   "path": "art/keys/02-lit.webp",
+   "role": "key-lit",
+   "noteIndex": 2,
+   "size": [
+    143,
+    512
+   ],
+   "sha256": "97dd2dc2fe54bb7f493403998e7cb4923f825c286fdb5452f64db3388dd0f78c",
+   "bytes": 17394,
+   "source": {
+    "path": "art/keys/02-lit.png",
+    "sha256": "360c0e539d3f3abf642ce19e20b4d851e5befdd69f08f97e2b88244977f78bd4",
+    "pixels": [
+     198,
+     708
+    ]
+   }
+  },
+  {
+   "path": "art/keys/03-lit.webp",
+   "role": "key-lit",
+   "noteIndex": 3,
+   "size": [
+    164,
+    512
+   ],
+   "sha256": "a5ce24e5c244f9292316ab32ce23ea454c0785130f56728a539fb97ac9ae817e",
+   "bytes": 18092,
+   "source": {
+    "path": "art/keys/03-lit.png",
+    "sha256": "318489b4b13803cb3c90b6498e2be4c2a045f587b35920116c51d4c60e23f183",
+    "pixels": [
+     195,
+     610
+    ]
+   }
+  },
+  {
+   "path": "art/keys/04-lit.webp",
+   "role": "key-lit",
+   "noteIndex": 4,
+   "size": [
+    180,
+    512
+   ],
+   "sha256": "d6d9a150b1678a83369aedca67f88a8172fb0e9735c05cb5e721ff31d1cf4207",
+   "bytes": 19198,
+   "source": {
+    "path": "art/keys/04-lit.png",
+    "sha256": "9c5555221f7f6e9d81473dc5b560c3ea9307625b2a96506404b1f8f2df711102",
+    "pixels": [
+     187,
+     533
+    ]
+   }
+  },
+  {
+   "path": "art/cues/forward.webp",
+   "role": "interaction-cue",
+   "size": [
+    256,
+    160
+   ],
+   "sha256": "d626774790f57ce48e6a7c4fb1d2c93dd773d5e3df7c9d883d5fb2ecdd157d0a",
+   "bytes": 868,
+   "source": {
+    "path": "art/cues/forward.png",
+    "sha256": "b91048351ed8d627f1b6cd545960532dcb9772a6874301fbea297e845d00e4b5",
+    "pixels": [
+     256,
+     160
+    ]
+   }
+  },
+  {
+   "path": "art/cues/reverse.webp",
+   "role": "interaction-cue",
+   "size": [
+    256,
+    160
+   ],
+   "sha256": "fdb4de8bbc9a4300fbde21793628593b286c435b5937befb9d73954005e0b846",
+   "bytes": 854,
+   "source": {
+    "path": "art/cues/reverse.png",
+    "sha256": "ad4605ac4d790a6f33231d293341ae9cee9753a27482baa1970763231cbe0490",
+    "pixels": [
+     256,
+     160
+    ]
+   }
+  }
+ ]
+}

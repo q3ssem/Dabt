@@ -1,0 +1,162 @@
+{
+ "game": "NG24",
+ "revision": "ART_R01",
+ "status": "ART_FOR_INTEGRATION_REVIEW",
+ "manifestSha256": "8a0d327c737d6587c3ff0e45ad051314e6a8c3829f4ee2ccc48f101e0f312264",
+ "integration": {
+  "notes": "Travelling placements are supplied by the engine. Distribute beads independently of variants, prevent overlap, and cover only after removing the live countable pieces."
+ },
+ "applicationNotes": null,
+ "assets": [
+  {
+   "path": "art/board.webp",
+   "role": "board",
+   "size": [
+    768,
+    1024
+   ],
+   "sha256": "8272972d67c41cc9617949c06d63bc808839cca9c0f46015f186adbb70be2d44",
+   "bytes": 62860,
+   "source": {
+    "path": "art/board.png",
+    "sha256": "4e0d90272f3794ff3b7ca62d9e1e7d7e995b2167799719f79564604b73fc2f44",
+    "pixels": [
+     1086,
+     1448
+    ]
+   }
+  },
+  {
+   "path": "art/beads/00.webp",
+   "role": "bead",
+   "variant": 0,
+   "size": [
+    354,
+    357
+   ],
+   "sha256": "90d5b057c7703094ceea752eb68b6ed02841c2bc0310a3a43ea6fbd43d278057",
+   "bytes": 20816,
+   "source": {
+    "path": "art/beads/00.png",
+    "sha256": "e519633cc833ea30a681cde6af0e041fabf22f12cdccf92246b23a9ec2a26ef8",
+    "pixels": [
+     354,
+     357
+    ]
+   }
+  },
+  {
+   "path": "art/beads/01.webp",
+   "role": "bead",
+   "variant": 1,
+   "size": [
+    353,
+    356
+   ],
+   "sha256": "49423233ea4c44b34d3282ab2561446c168f2983d6bf31cdc2e53aa1f42d33ae",
+   "bytes": 20322,
+   "source": {
+    "path": "art/beads/01.png",
+    "sha256": "02955651564b1b6d7a9a1efc4e6b7b7c437f7dcae115d51944a0e03a30b2eaf8",
+    "pixels": [
+     353,
+     356
+    ]
+   }
+  },
+  {
+   "path": "art/beads/02.webp",
+   "role": "bead",
+   "variant": 2,
+   "size": [
+    352,
+    357
+   ],
+   "sha256": "22fa41ba743f8acc8ea372b573b25d52be94ee2d5621099f51fafe1c7cbd1b50",
+   "bytes": 20382,
+   "source": {
+    "path": "art/beads/02.png",
+    "sha256": "f39f55727eadf9550bd861803dcc14e92aef9b2652625b46698f2366f2ce59e4",
+    "pixels": [
+     352,
+     357
+    ]
+   }
+  },
+  {
+   "path": "art/beads/03.webp",
+   "role": "bead",
+   "variant": 3,
+   "size": [
+    353,
+    357
+   ],
+   "sha256": "8d642eaadd115375c3802be10ddae3f3694aab35642cdbf776d6de5564e7fc93",
+   "bytes": 20186,
+   "source": {
+    "path": "art/beads/03.png",
+    "sha256": "32c7b22a879186bc2b0cead82c0c6453b7789fac599015e3cc2e9ab52feef2c5",
+    "pixels": [
+     353,
+     357
+    ]
+   }
+  },
+  {
+   "path": "art/beads/04.webp",
+   "role": "bead",
+   "variant": 4,
+   "size": [
+    355,
+    357
+   ],
+   "sha256": "74b4c3fac37deb098079b6833f1faad38b5124c25606626c1266ed61adc25c84",
+   "bytes": 20240,
+   "source": {
+    "path": "art/beads/04.png",
+    "sha256": "86040c0a95191b6358d1baaf332a2901515668bb259458695475dd0fec261baf",
+    "pixels": [
+     355,
+     357
+    ]
+   }
+  },
+  {
+   "path": "art/beads/05.webp",
+   "role": "bead",
+   "variant": 5,
+   "size": [
+    352,
+    357
+   ],
+   "sha256": "87ab733c061fda4642a1be288612297a13bb7b8023053e6ef4d5d23f51a10fa3",
+   "bytes": 20348,
+   "source": {
+    "path": "art/beads/05.png",
+    "sha256": "daa5063f8d1b0cd5bab60ab8875a5c2545395ef38dbd8f0f504050e951eeb834",
+    "pixels": [
+     352,
+     357
+    ]
+   }
+  },
+  {
+   "path": "art/tray-cover.webp",
+   "role": "mask",
+   "size": [
+    512,
+    352
+   ],
+   "sha256": "e2a8a1c4f66aef436d75d8c688452bbc4b5ba62da1c9fa2608040e1faf0703af",
+   "bytes": 28402,
+   "source": {
+    "path": "art/tray-cover.png",
+    "sha256": "26398d0b91b492a79f166b46ab83771fa90d2bf2328804beac5586d1d2201d2b",
+    "pixels": [
+     1471,
+     1010
+    ]
+   }
+  }
+ ]
+}

@@ -1,4 +1,7 @@
-import {recordBrainRound} from '../results.mjs';
+import {recordBrainRound} from "../results.mjs";
+import {preloadArt,decorate,itemArt} from "../art.mjs";
+// Art loads in the background: the lab (and its fair-resume/void listeners) never waits for it.
+const artReady=preloadArt(["NG06", "NG09", "NG10", "NG13", "NG17"]);
 import {bindFairResume} from '../fair-resume.mjs';
 import {createRound} from './session.mjs';
 const $=s=>document.querySelector(s),root=$('#round'),game=$('#game'),level=$('#level'),mode=$('#mode'),feedback=$('#feedback');
@@ -31,7 +34,7 @@ function animateSequence(v){const b=add('div','','keys'),keys=Array.from({length
  step()
 }
 function timeExposure(v){const ticket=epoch;let start=null;function tick(now){if(ticket!==epoch)return;if(start===null)start=now;const elapsed=now-start;if(elapsed>=v.nominalMs){act('exposureComplete',{elapsed});return}frame=requestAnimationFrame(tick)}frame=requestAnimationFrame(tick)}
-function render(){const v=round.view();root.replaceChildren();root.dataset.phase=v.phase;recordBrainRound(v);root.dataset.game=v.id;add('h2',titles[v.id]);add('p','جولة '+ar(v.seed)+' · درجة '+ar(v.level),'muted');
+function render(){const v=round.view();root.replaceChildren();root.dataset.phase=v.phase;recordBrainRound(v);root.dataset.game=v.id;decorate(root,v.id);add('h2',titles[v.id]);add('p','جولة '+ar(v.seed)+' · درجة '+ar(v.level),'muted');
  if(v.phase==='done'){result(v);return}if(v.phase==='cancelled'){add('p','أُلغيت الجولة بسبب انقطاع العرض أو تجاوز هامش التوقيت. لا نتيجة محتسبة.');btn(root,'ابدأ من جديد',newRound,'next','action');return}
  if(v.phase==='mask'){add('div','استعد للإجابة','mask');const t=epoch;timer=setTimeout(()=>{if(t===epoch)act('maskComplete')},450);return}
  if(v.id==='NG06'){
@@ -61,3 +64,4 @@ function render(){const v=round.view();root.replaceChildren();root.dataset.phase
 $('#start').onclick=newRound;game.onchange=()=>{selectMode();newRound()};level.onchange=newRound;mode.onchange=newRound;
 bindFairResume({getRound:()=>round,stop:clear,act,restart:newRound,redraw:render,notify:t=>{feedback.textContent=t}});
 window.addEventListener('pagehide',clear);selectMode();newRound();
+artReady.then(()=>{const v=round?.view?.();if(v)decorate(root,v.id)});

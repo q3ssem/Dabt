@@ -1,0 +1,4 @@
+/* Grand Final RC4 — verified board art behind the play surface; text keeps its own opaque card */
+#round.has-art{background-image:var(--ng-board);background-size:cover;background-position:center top;border-radius:14px;padding:.75rem}
+#round.has-art>h2,#round.has-art>h3,#round.has-art>p{background:rgba(255,252,244,.94);color:#1f1a14;border-radius:10px;padding:.3rem .7rem;width:fit-content;max-width:100%}
+.cell .ng-art{display:block;width:100%;max-width:96px;height:auto;max-height:96px;object-fit:contain;margin:0 auto .25rem;pointer-events:none}

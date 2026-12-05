@@ -1,0 +1,228 @@
+{
+ "game": "NG21",
+ "revision": "ART_R01",
+ "status": "ART_FOR_INTEGRATION_REVIEW",
+ "manifestSha256": "ea9b4924498076d78c244c84af8c7c53e90443a03c6f5f7c101318c6f14f5112",
+ "integration": {
+  "notes": "One butterfly and one shared animation cycle. Remove the study marker before tracking. Never choose asset state based on whether the butterfly is a target."
+ },
+ "applicationNotes": null,
+ "assets": [
+  {
+   "path": "art/board.webp",
+   "role": "board",
+   "size": [
+    683,
+    1024
+   ],
+   "sha256": "2d71b766ba3d9a30122d28481c16dbdadb7b6312859bee82aacfbfa8a1ddf1d8",
+   "bytes": 10400,
+   "source": {
+    "path": "art/board.png",
+    "sha256": "0dcc5896848ef055681cd3e7d3cbd9f793acd799161b500755b46686f6ab543c",
+    "pixels": [
+     1024,
+     1536
+    ]
+   }
+  },
+  {
+   "path": "art/butterfly/open.webp",
+   "role": "butterfly-master",
+   "size": [
+    512,
+    334
+   ],
+   "sha256": "f5895bf5ce51113c30220caebcb8e206220cfcbff1b15b6f8f812c4dfe8f4f2f",
+   "bytes": 51444,
+   "source": {
+    "path": "art/butterfly/open.png",
+    "sha256": "8ab82a2ca0c1f9ffa9ffbd7226d60782088035e670789fa86ba31d2d7c781c4e",
+    "pixels": [
+     1536,
+     1003
+    ]
+   }
+  },
+  {
+   "path": "art/butterfly/frame-0.webp",
+   "role": "flap-frame",
+   "index": 0,
+   "bodyAnchorXY": [
+    768.0,
+    501.5
+   ],
+   "wingWidthScale": 1,
+   "size": [
+    512,
+    334
+   ],
+   "sha256": "f5895bf5ce51113c30220caebcb8e206220cfcbff1b15b6f8f812c4dfe8f4f2f",
+   "bytes": 51444,
+   "source": {
+    "path": "art/butterfly/frame-0.png",
+    "sha256": "82c8591474f64be02c3c1bfaf4ad2ba31aba87b3b2db0ef9e78c016e8e3c79b2",
+    "pixels": [
+     1536,
+     1003
+    ]
+   }
+  },
+  {
+   "path": "art/butterfly/frame-1.webp",
+   "role": "flap-frame",
+   "index": 1,
+   "bodyAnchorXY": [
+    768.0,
+    501.5
+   ],
+   "wingWidthScale": 0.88,
+   "size": [
+    512,
+    334
+   ],
+   "sha256": "57e6c730b64af4d5792d2192ec27e0102f03312e18cdabe17b076174ab84e16a",
+   "bytes": 45996,
+   "source": {
+    "path": "art/butterfly/frame-1.png",
+    "sha256": "b2727e3d50bc8715dfbfc3cd237c00a97168a161e347f26649c8f27d26f29e47",
+    "pixels": [
+     1536,
+     1003
+    ]
+   }
+  },
+  {
+   "path": "art/butterfly/frame-2.webp",
+   "role": "flap-frame",
+   "index": 2,
+   "bodyAnchorXY": [
+    768.0,
+    501.5
+   ],
+   "wingWidthScale": 0.63,
+   "size": [
+    512,
+    334
+   ],
+   "sha256": "39f42a1073c144a2eb73d00b5099813832aa0770f2f83fbc52634cc52b00e126",
+   "bytes": 36932,
+   "source": {
+    "path": "art/butterfly/frame-2.png",
+    "sha256": "d116e6a1b12a00a4c56fca699ef4577b3553cfb3350002afb95743291c088652",
+    "pixels": [
+     1536,
+     1003
+    ]
+   }
+  },
+  {
+   "path": "art/butterfly/frame-3.webp",
+   "role": "flap-frame",
+   "index": 3,
+   "bodyAnchorXY": [
+    768.0,
+    501.5
+   ],
+   "wingWidthScale": 0.43,
+   "size": [
+    512,
+    334
+   ],
+   "sha256": "879a9b992fdeba641aa455ec41a90bc84cf9ec1a20aa414a68bc78f6320e9e65",
+   "bytes": 29720,
+   "source": {
+    "path": "art/butterfly/frame-3.png",
+    "sha256": "068f42163a765c48223324de0eb008002dd6862598db90a4dd3fc1c25ec4917d",
+    "pixels": [
+     1536,
+     1003
+    ]
+   }
+  },
+  {
+   "path": "art/butterfly/frame-4.webp",
+   "role": "flap-frame",
+   "index": 4,
+   "bodyAnchorXY": [
+    768.0,
+    501.5
+   ],
+   "wingWidthScale": 0.67,
+   "size": [
+    512,
+    334
+   ],
+   "sha256": "286e730a191d9a0bc51ba1ebaca8e98ec2e299fadf04b6677a13a60d4e13dd08",
+   "bytes": 38136,
+   "source": {
+    "path": "art/butterfly/frame-4.png",
+    "sha256": "c74bea95b337591a2d3bb53db3dd1a567d3ae6f9f31cd5d80af2e1eb38848e77",
+    "pixels": [
+     1536,
+     1003
+    ]
+   }
+  },
+  {
+   "path": "art/butterfly/frame-5.webp",
+   "role": "flap-frame",
+   "index": 5,
+   "bodyAnchorXY": [
+    768.0,
+    501.5
+   ],
+   "wingWidthScale": 0.87,
+   "size": [
+    512,
+    334
+   ],
+   "sha256": "6c0fccbbf47b76908303b9259fac071d2539e5ed4ed5dd1be7e773b06cfcdbe3",
+   "bytes": 45548,
+   "source": {
+    "path": "art/butterfly/frame-5.png",
+    "sha256": "d3d43034579c9556117ad56195c8f477fbccaee71fe493e7e73e47196b355ffe",
+    "pixels": [
+     1536,
+     1003
+    ]
+   }
+  },
+  {
+   "path": "art/feedback/study-marker.webp",
+   "role": "interaction-overlay",
+   "size": [
+    192,
+    192
+   ],
+   "sha256": "1191c2df985e992cd6d2e4f21d8c311ad44b1daba4a5fd1c3427e2d91a1405ce",
+   "bytes": 3316,
+   "source": {
+    "path": "art/feedback/study-marker.png",
+    "sha256": "ee7eed2145b0377fb578b6babf6e196ed2e8c147321cb70e5eef3a8d047f995b",
+    "pixels": [
+     192,
+     192
+    ]
+   }
+  },
+  {
+   "path": "art/feedback/selection.webp",
+   "role": "interaction-overlay",
+   "size": [
+    192,
+    192
+   ],
+   "sha256": "1a574d49c8b518f71f26d08f98caa264be003c4fe05f52b881f22da99726cb3a",
+   "bytes": 2178,
+   "source": {
+    "path": "art/feedback/selection.png",
+    "sha256": "a22eb20a51feb96eac7d94ad6d227bf29f8568b0d9b5f6bcf0c422dd2fec38a0",
+    "pixels": [
+     192,
+     192
+    ]
+   }
+  }
+ ]
+}

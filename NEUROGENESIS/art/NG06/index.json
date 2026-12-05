@@ -1,0 +1,353 @@
+{
+ "game": "NG06",
+ "revision": "ART_R01",
+ "status": "ART_FOR_INTEGRATION_REVIEW",
+ "manifestSha256": "567a23e50fe045ecd7c834adf7d5cf7f083d1bbb98fca476afb817d7bb2042e8",
+ "integration": {
+  "notes": "حافظ على استقلال الختم عن الرسالة. اربط الأختام 0–3 بمعرّفات النموذج الحالية. الأختام 4–7 للتوسعة."
+ },
+ "applicationNotes": null,
+ "assets": [
+  {
+   "path": "art/board.webp",
+   "role": "board",
+   "size": [
+    683,
+    1024
+   ],
+   "sha256": "2ee0bbeddb0dca977ed6d442cecbd2a044d68ac11d1ed13d33f137a88a89ec24",
+   "bytes": 91032,
+   "source": {
+    "path": "art/board.png",
+    "sha256": "bb2dd4305018ede95e524570c527654059d57b3387e68300669aafdf61e9604a",
+    "pixels": [
+     1024,
+     1536
+    ]
+   }
+  },
+  {
+   "path": "art/messages/00-straight.webp",
+   "role": "messages",
+   "index": 0,
+   "size": [
+    411,
+    253
+   ],
+   "sha256": "d33c51324405e773598b546b86586688a50377c9ffb948490aaa8f0fec70f85b",
+   "bytes": 22048,
+   "source": {
+    "path": "art/messages/00-straight.png",
+    "sha256": "329b26b8b107feec2c009d476abbd9cb02f8b813cad601fec3e4c0934b0c56fb",
+    "pixels": [
+     411,
+     253
+    ]
+   }
+  },
+  {
+   "path": "art/messages/01-curved.webp",
+   "role": "messages",
+   "index": 1,
+   "size": [
+    403,
+    259
+   ],
+   "sha256": "de0a2c30d988e35dc6479389840f89dcf7b32f174b63af7f0668180d2ce9f3f1",
+   "bytes": 21626,
+   "source": {
+    "path": "art/messages/01-curved.png",
+    "sha256": "c5b807fb302367e59f66f43193af949889c3c8927d19f7377627cb9f20b22454",
+    "pixels": [
+     403,
+     259
+    ]
+   }
+  },
+  {
+   "path": "art/messages/02-note.webp",
+   "role": "messages",
+   "index": 2,
+   "size": [
+    212,
+    363
+   ],
+   "sha256": "3b97b01edbc977c0c711bb06a4c2749ecae796d3719fab73de387ce18f6f2212",
+   "bytes": 16272,
+   "source": {
+    "path": "art/messages/02-note.png",
+    "sha256": "c33d8e7c76d4744ddab9af083768395a21f336d1e593c064f4b773f0431d4584",
+    "pixels": [
+     212,
+     363
+    ]
+   }
+  },
+  {
+   "path": "art/messages/03-scroll.webp",
+   "role": "messages",
+   "index": 3,
+   "size": [
+    428,
+    179
+   ],
+   "sha256": "05f3e791cf96f4ccd508207f7e266515c03f9a31715b098f81cda7c89d3510aa",
+   "bytes": 18922,
+   "source": {
+    "path": "art/messages/03-scroll.png",
+    "sha256": "2219765fd7a7300a703ada4e1632e1e3b04f71d67f0c46d1078041dd41a41418",
+    "pixels": [
+     428,
+     179
+    ]
+   }
+  },
+  {
+   "path": "art/messages/04-parcel.webp",
+   "role": "messages",
+   "index": 4,
+   "size": [
+    340,
+    328
+   ],
+   "sha256": "40252a51aa24bc3c62601ffac91d305c18a5e7575caee57ae03a153eff3ad5d8",
+   "bytes": 27462,
+   "source": {
+    "path": "art/messages/04-parcel.png",
+    "sha256": "dd838a2a13e1d6be4f5bb8f87831e86a34895e017c77fa34296a8a05db18e994",
+    "pixels": [
+     340,
+     328
+    ]
+   }
+  },
+  {
+   "path": "art/messages/05-long.webp",
+   "role": "messages",
+   "index": 5,
+   "size": [
+    468,
+    167
+   ],
+   "sha256": "a31230f952905669ad8f1bdf24befc2996bdeb1ffd50563fbe21531ab8212ab5",
+   "bytes": 15594,
+   "source": {
+    "path": "art/messages/05-long.png",
+    "sha256": "0f30f606daa35578e435ad0891003ad710de38329bae7fa97d05ff935fda56bf",
+    "pixels": [
+     468,
+     167
+    ]
+   }
+  },
+  {
+   "path": "art/seals/00-round.webp",
+   "role": "seals",
+   "index": 0,
+   "size": [
+    318,
+    326
+   ],
+   "sha256": "ce9ad9247f9ba85e2971176dab1b0acf074f1e583e8918f2d9bdd9de5932526c",
+   "bytes": 17426,
+   "source": {
+    "path": "art/seals/00-round.png",
+    "sha256": "485fd56423db72521e37ec519cde63dc2d8ea370ca395426f08ab67850bfa8bd",
+    "pixels": [
+     318,
+     326
+    ]
+   }
+  },
+  {
+   "path": "art/seals/01-diamond.webp",
+   "role": "seals",
+   "index": 1,
+   "size": [
+    353,
+    346
+   ],
+   "sha256": "7ff6776aab0acbccec9eec31cb96fb82106e27e1fb3f826c0491897216dc49a1",
+   "bytes": 15496,
+   "source": {
+    "path": "art/seals/01-diamond.png",
+    "sha256": "065b93dcefea5ce83370edfcf2538c696f90b2823b4cf45a99861e091637f0fc",
+    "pixels": [
+     353,
+     346
+    ]
+   }
+  },
+  {
+   "path": "art/seals/02-shield.webp",
+   "role": "seals",
+   "index": 2,
+   "size": [
+    303,
+    351
+   ],
+   "sha256": "0930a0b19377eae83ef857819323e7e50e11575b586f421f532475f6a069b3aa",
+   "bytes": 17526,
+   "source": {
+    "path": "art/seals/02-shield.png",
+    "sha256": "6681a6f8f9c669d8131696f8674719bb11b0c4a29e57061e7a698a9a0fdf41a0",
+    "pixels": [
+     303,
+     351
+    ]
+   }
+  },
+  {
+   "path": "art/seals/03-triangle.webp",
+   "role": "seals",
+   "index": 3,
+   "size": [
+    339,
+    307
+   ],
+   "sha256": "b41d02d70288bcd353c9d83155c1a91854b491514c7f7e03e362dc2e27df41d7",
+   "bytes": 13280,
+   "source": {
+    "path": "art/seals/03-triangle.png",
+    "sha256": "f293f3ee6241bae7f282cce3c4e1a359b1c5ee02d4334142d84ef6a8c35cc178",
+    "pixels": [
+     339,
+     307
+    ]
+   }
+  },
+  {
+   "path": "art/seals/04-oval.webp",
+   "role": "seals",
+   "index": 4,
+   "size": [
+    350,
+    276
+   ],
+   "sha256": "1c8b68f24b31d019edff369d3dee4c81c5c5c1980d7e88e8236897386ec03da0",
+   "bytes": 16210,
+   "source": {
+    "path": "art/seals/04-oval.png",
+    "sha256": "b2908624989ab661a8a84699e058f8dad646e3d4ec0947192a9e4b5ae23b639d",
+    "pixels": [
+     350,
+     276
+    ]
+   }
+  },
+  {
+   "path": "art/seals/05-flower.webp",
+   "role": "seals",
+   "index": 5,
+   "size": [
+    339,
+    325
+   ],
+   "sha256": "00766f977136ebcd2431a984fc8d2740dd22aad10b088b631e6eab173a74f469",
+   "bytes": 15732,
+   "source": {
+    "path": "art/seals/05-flower.png",
+    "sha256": "2262d63a346259491c73eeddb218ad9f8db394635bbdd33d1562c49b17d405ad",
+    "pixels": [
+     339,
+     325
+    ]
+   }
+  },
+  {
+   "path": "art/seals/06-crescent.webp",
+   "role": "seals",
+   "index": 6,
+   "size": [
+    353,
+    295
+   ],
+   "sha256": "3fb86c3a45065900d41b02ba57c6b1adb26c7ed7b773d28de93fa5d3efbfe92b",
+   "bytes": 15648,
+   "source": {
+    "path": "art/seals/06-crescent.png",
+    "sha256": "79a122a223f46844673b746902b202e0527528fccdbafe976d4a16d5071fd748",
+    "pixels": [
+     353,
+     295
+    ]
+   }
+  },
+  {
+   "path": "art/seals/07-square.webp",
+   "role": "seals",
+   "index": 7,
+   "size": [
+    318,
+    308
+   ],
+   "sha256": "f7aa2d29470b625c7066fee91be1b21c40f58e6a8809fd778894b72d8974351a",
+   "bytes": 19260,
+   "source": {
+    "path": "art/seals/07-square.png",
+    "sha256": "b03a435a55ef5d7c3e0007b30aaf32f1a759f4063e2c7db07bc825b8badcf622",
+    "pixels": [
+     318,
+     308
+    ]
+   }
+  },
+  {
+   "path": "art/destinations/00-triangle.webp",
+   "role": "destinations",
+   "index": 0,
+   "size": [
+    438,
+    512
+   ],
+   "sha256": "2d751b62ab5f61adbcb5074a3fdde5b2925fdede92f0f3616162fa3fa6924894",
+   "bytes": 63420,
+   "source": {
+    "path": "art/destinations/00-triangle.png",
+    "sha256": "fc125f6b5ec7f23ec6c37dd58a891b288e97d4aec33c5e37522942763259ae29",
+    "pixels": [
+     533,
+     623
+    ]
+   }
+  },
+  {
+   "path": "art/destinations/01-circle.webp",
+   "role": "destinations",
+   "index": 1,
+   "size": [
+    438,
+    512
+   ],
+   "sha256": "e4eea591bbda51b14bcb6b0b60162647481d0eefe1fb7d3747b530dd774b5f42",
+   "bytes": 62828,
+   "source": {
+    "path": "art/destinations/01-circle.png",
+    "sha256": "20ea244dc90f22c0de29fdd63e17462c910fa1affabfa07f2b37fb651e9e8494",
+    "pixels": [
+     533,
+     623
+    ]
+   }
+  },
+  {
+   "path": "art/destinations/02-return.webp",
+   "role": "destinations",
+   "index": 2,
+   "size": [
+    512,
+    279
+   ],
+   "sha256": "8d4df202cc64ce76b4d3dd117207c4afc46b52180b48433093fcb3dc54dff614",
+   "bytes": 36062,
+   "source": {
+    "path": "art/destinations/02-return.png",
+    "sha256": "9c91808d5d04570d4ef4fd1891b7ce2bb98823d11e7eb404e108a555f85c82ee",
+    "pixels": [
+     619,
+     337
+    ]
+   }
+  }
+ ]
+}

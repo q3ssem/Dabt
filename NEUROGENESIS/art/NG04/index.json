@@ -1,0 +1,886 @@
+{
+ "game": "NG04",
+ "revision": "ART_R01",
+ "status": "ART_FOR_INTEGRATION_REVIEW",
+ "manifestSha256": "7f2bde130bdda8073c9c0e6fc383afdae05c5d5ec1a3635ed70fabb8c9e18f24",
+ "integration": null,
+ "applicationNotes": null,
+ "assets": [
+  {
+   "path": "art/rooms/01-salon.webp",
+   "role": "room",
+   "id": 1,
+   "nameAr": "المجلس",
+   "size": [
+    442,
+    456
+   ],
+   "sha256": "29274c26c0a6756c4b50d4bcfac85be5eba4cb31083e9a8c560075ca44846e5d",
+   "bytes": 52236,
+   "source": {
+    "path": "NG04/art/rooms/01-salon.png",
+    "sha256": "647aa7663c33857b90a37ddcc87520a9844bc7ca4ab97ff376e81e7e41f406e6",
+    "pixels": [
+     442,
+     456
+    ]
+   }
+  },
+  {
+   "path": "art/rooms/09-fountain.webp",
+   "role": "room",
+   "id": 9,
+   "nameAr": "النافورة",
+   "size": [
+    442,
+    444
+   ],
+   "sha256": "1529c37e2fcfa9ec84817023654ed33755a8e6b72c066c2ea526eaf77ef3dd4e",
+   "bytes": 49932,
+   "source": {
+    "path": "NG04/art/rooms/09-fountain.png",
+    "sha256": "59d2e91de7b38ef48eebbb17de3383f7406748d0276a98565c0b922784869313",
+    "pixels": [
+     442,
+     444
+    ]
+   }
+  },
+  {
+   "path": "art/rooms/02-library.webp",
+   "role": "room",
+   "id": 2,
+   "nameAr": "المكتبة",
+   "size": [
+    443,
+    445
+   ],
+   "sha256": "ae0cc94577fddf9ebf5256382933e1e229283482439e20caa01f300b8fd012d8",
+   "bytes": 43906,
+   "source": {
+    "path": "NG04/art/rooms/02-library.png",
+    "sha256": "bb58372f61994ad06d3f401bfe72ef1fa567235803f6e59f3c97ac609fc9a622",
+    "pixels": [
+     443,
+     445
+    ]
+   }
+  },
+  {
+   "path": "art/rooms/05-mosaic.webp",
+   "role": "room",
+   "id": 5,
+   "nameAr": "ردهة الفسيفساء",
+   "size": [
+    442,
+    461
+   ],
+   "sha256": "ba773891f564ce2ce78f32f19488f13d953989c90ef5fd50ee7976d4cae72b84",
+   "bytes": 54826,
+   "source": {
+    "path": "NG04/art/rooms/05-mosaic.png",
+    "sha256": "d02ecf48911a0a151c640362c47eb13375bfbed74860d9801fe355655ca3e704",
+    "pixels": [
+     442,
+     461
+    ]
+   }
+  },
+  {
+   "path": "art/rooms/00-arcade.webp",
+   "role": "room",
+   "id": 0,
+   "nameAr": "رواق المدخل",
+   "size": [
+    444,
+    443
+   ],
+   "sha256": "02aaf139ec6c06a1c04db71ef4097664b11586f54a98eebda874e020bc33012a",
+   "bytes": 41662,
+   "source": {
+    "path": "NG04/art/rooms/00-arcade.png",
+    "sha256": "6d703d41ab346121d9381d3c27dec1776acce210affcab89a52282be82a56c16",
+    "pixels": [
+     444,
+     443
+    ]
+   }
+  },
+  {
+   "path": "art/rooms/03-garden.webp",
+   "role": "room",
+   "id": 3,
+   "nameAr": "الحديقة",
+   "size": [
+    444,
+    443
+   ],
+   "sha256": "0edd7df90163e082e0e8bab8caac5ef90f5c26c612d6e6054feca273c7fde796",
+   "bytes": 47914,
+   "source": {
+    "path": "NG04/art/rooms/03-garden.png",
+    "sha256": "959b10504c4e23f96c78d85d748d32c1b31a82e260b04b9aa41c22d0720e799d",
+    "pixels": [
+     444,
+     443
+    ]
+   }
+  },
+  {
+   "path": "art/rooms/11-treasury.webp",
+   "role": "room",
+   "id": 11,
+   "nameAr": "الخزانة",
+   "size": [
+    451,
+    443
+   ],
+   "sha256": "af3b96a8d1e80341e75d2dacdcb215336c3ad1e4072574b3ab9ca39bf268a14f",
+   "bytes": 38462,
+   "source": {
+    "path": "NG04/art/rooms/11-treasury.png",
+    "sha256": "9da742e3a62325dc15ddf4eb3b4cca43a79c35e7405085c3dfbcb78f46ae2636",
+    "pixels": [
+     451,
+     443
+    ]
+   }
+  },
+  {
+   "path": "art/rooms/06-music.webp",
+   "role": "room",
+   "id": 6,
+   "nameAr": "قاعة الموسيقى",
+   "size": [
+    451,
+    443
+   ],
+   "sha256": "cf0491c00918afff92180e9ae18ee082247680d52ee1fd3ff64017fd4cc57d3e",
+   "bytes": 38074,
+   "source": {
+    "path": "NG04/art/rooms/06-music.png",
+    "sha256": "51808e20cfad619a98ddd51ec1e839f1cf1e3a20a84ad72563ae31705b43efb2",
+    "pixels": [
+     451,
+     443
+    ]
+   }
+  },
+  {
+   "path": "art/rooms/10-astronomy.webp",
+   "role": "room",
+   "id": 10,
+   "nameAr": "المرصد",
+   "size": [
+    450,
+    443
+   ],
+   "sha256": "2fcb4cb96fd1b3996d825340aba403e1170f8662943e4edc3fad688a76d318e6",
+   "bytes": 41148,
+   "source": {
+    "path": "NG04/art/rooms/10-astronomy.png",
+    "sha256": "b2d74a71f22cb517eba6651988c40721fd07235bec5ea3a578f110860c53b9a7",
+    "pixels": [
+     450,
+     443
+    ]
+   }
+  },
+  {
+   "path": "art/rooms/08-writing.webp",
+   "role": "room",
+   "id": 8,
+   "nameAr": "غرفة الكتابة",
+   "size": [
+    450,
+    443
+   ],
+   "sha256": "9e3a925626348d8f319ebcb9652809fcac0b31e1620b5d312c010259cd21277a",
+   "bytes": 38268,
+   "source": {
+    "path": "NG04/art/rooms/08-writing.png",
+    "sha256": "fa460b9204a087506f3d4cf100947ad761b4e2a55ece58eb9f2b5aa0f9ef36df",
+    "pixels": [
+     450,
+     443
+    ]
+   }
+  },
+  {
+   "path": "art/rooms/04-bath.webp",
+   "role": "room",
+   "id": 4,
+   "nameAr": "قاعة الماء",
+   "size": [
+    451,
+    443
+   ],
+   "sha256": "03b56e836b36687858118b3d9c3f40fe702ff992a121d2ec6516152fd90274ea",
+   "bytes": 43364,
+   "source": {
+    "path": "NG04/art/rooms/04-bath.png",
+    "sha256": "af013eab16c559750b65a2cfd9d15847bd4bd2be77a51d3a9147ac6125a17727",
+    "pixels": [
+     451,
+     443
+    ]
+   }
+  },
+  {
+   "path": "art/rooms/07-vault.webp",
+   "role": "room",
+   "id": 7,
+   "nameAr": "المخزن",
+   "size": [
+    450,
+    443
+   ],
+   "sha256": "ecb4d25ed8825b64f684174ed2a778d2609e33f820649181f5a2596daeef7347",
+   "bytes": 38012,
+   "source": {
+    "path": "NG04/art/rooms/07-vault.png",
+    "sha256": "6dca7038a57411822916dff6ccff2e9d07eee50ce963a21ae4cc7bc0f6cb7bb1",
+    "pixels": [
+     450,
+     443
+    ]
+   }
+  },
+  {
+   "path": "art/palace-cover.webp",
+   "role": "cover",
+   "size": [
+    1024,
+    913
+   ],
+   "sha256": "7731e0ff8e1814511a31d762ec520f99d777f4f2d8a1818476c3ddea32acdab0",
+   "bytes": 141424,
+   "source": {
+    "path": "NG04/art/palace-cover.png",
+    "sha256": "53732fddc3dd672dc4281f67e53b1f35bef04f8410b4b6e6ad5f8dd1fdf2c93c",
+    "pixels": [
+     1148,
+     1023
+    ]
+   }
+  },
+  {
+   "path": "art/palace-board.webp",
+   "role": "board",
+   "size": [
+    768,
+    1024
+   ],
+   "sha256": "dde93720ed5bf5ff084fd5bc1384957cd2f436b902f8affacab9821ee0bf066b",
+   "bytes": 42280,
+   "source": {
+    "path": "NG04/art/palace-board.png",
+    "sha256": "eb63643c80952ea6a617dfdc62262e47bdc61b392862591d70329a1a4d07a6ca",
+    "pixels": [
+     1086,
+     1448
+    ]
+   }
+  },
+  {
+   "path": "art/objects/vase.webp",
+   "role": "shared-collectible",
+   "id": "vase",
+   "researchModelId": 9,
+   "nameAr": "مزهرية",
+   "anchor": [
+    0.5,
+    0.9832
+   ],
+   "size": [
+    269,
+    477
+   ],
+   "sha256": "27a55f801c2d9e1fefc4f611e3f8bf176c79b9f353f33b94d7fc365f8c5e268f",
+   "bytes": 26626,
+   "source": {
+    "path": "NG04/art/objects/vase.png",
+    "sha256": "4b57c86938db0d3c9c194f3e74d6140e5c9ffbb96efcf0bd38cb98080c59059d",
+    "pixels": [
+     269,
+     477
+    ]
+   }
+  },
+  {
+   "path": "art/objects/book.webp",
+   "role": "shared-collectible",
+   "id": "book",
+   "researchModelId": 1,
+   "nameAr": "كتاب",
+   "anchor": [
+    0.5,
+    0.9816
+   ],
+   "size": [
+    352,
+    434
+   ],
+   "sha256": "62fdad26b79cde4d6185bd07d35bc14f8e3f62b9b99d8a2c9a6c0821d4b9e464",
+   "bytes": 39296,
+   "source": {
+    "path": "NG04/art/objects/book.png",
+    "sha256": "0edce69f765e4987578ade3f7818c5c3fafdef86bbe2540093c50ed2646f7cc8",
+    "pixels": [
+     352,
+     434
+    ]
+   }
+  },
+  {
+   "path": "art/objects/key.webp",
+   "role": "shared-collectible",
+   "id": "key",
+   "researchModelId": 0,
+   "nameAr": "مفتاح",
+   "anchor": [
+    0.5,
+    0.9855
+   ],
+   "size": [
+    269,
+    483
+   ],
+   "sha256": "86849bfed92b76d58f074cf463200a44d098d11f114ee90d0a076daa7b0c23c9",
+   "bytes": 21664,
+   "source": {
+    "path": "NG04/art/objects/key.png",
+    "sha256": "a68fbcd8548dd1300dab117720480ea051403b2c4c20fa25407074552315333b",
+    "pixels": [
+     269,
+     483
+    ]
+   }
+  },
+  {
+   "path": "art/objects/clock.webp",
+   "role": "shared-collectible",
+   "id": "clock",
+   "researchModelId": 5,
+   "nameAr": "ساعة",
+   "anchor": [
+    0.5,
+    0.9851
+   ],
+   "size": [
+    376,
+    470
+   ],
+   "sha256": "5d3267efcd51580b383b5a0f3545a8b26bf5c19233eb85690cc1775dab73f837",
+   "bytes": 31946,
+   "source": {
+    "path": "NG04/art/objects/clock.png",
+    "sha256": "bae6bfe5f34338dea992ffaf2dcdc7c9016a9774bfe95b5a40f41265cf8c41dc",
+    "pixels": [
+     376,
+     470
+    ]
+   }
+  },
+  {
+   "path": "art/objects/goblet.webp",
+   "role": "shared-collectible",
+   "id": "goblet",
+   "researchModelId": 10,
+   "nameAr": "كأس",
+   "anchor": [
+    0.5,
+    0.9843
+   ],
+   "size": [
+    296,
+    447
+   ],
+   "sha256": "307de0e04e5898364b0216bae0a2d5edc7abacf36d590d43c538a9461a6b995b",
+   "bytes": 25382,
+   "source": {
+    "path": "NG04/art/objects/goblet.png",
+    "sha256": "3a2b2b53a69f94a71d32d0abb10ce31c3d61245adaf61264b8ee03d0cb074af3",
+    "pixels": [
+     296,
+     447
+    ]
+   }
+  },
+  {
+   "path": "art/objects/mirror.webp",
+   "role": "shared-collectible",
+   "id": "mirror",
+   "researchModelId": 12,
+   "nameAr": "مرآة",
+   "anchor": [
+    0.5,
+    0.9851
+   ],
+   "size": [
+    302,
+    471
+   ],
+   "sha256": "255bec516a0579ef6d8743157520418580e9ef243b79887f8de39f39e052840f",
+   "bytes": 23512,
+   "source": {
+    "path": "NG04/art/objects/mirror.png",
+    "sha256": "da6a7be414c226b927eeeafee1271bcd794f71ee7c96a4412e613c779937b808",
+    "pixels": [
+     302,
+     471
+    ]
+   }
+  },
+  {
+   "path": "art/objects/quill.webp",
+   "role": "shared-collectible",
+   "id": "quill",
+   "researchModelId": 4,
+   "nameAr": "ريشة",
+   "anchor": [
+    0.5,
+    0.998
+   ],
+   "size": [
+    406,
+    500
+   ],
+   "sha256": "91b616901b21090d1c43640d69d8f5b866591bfde501632e4978d8ed79b24bd6",
+   "bytes": 30718,
+   "source": {
+    "path": "NG04/art/objects/quill.png",
+    "sha256": "c4cac4e19eff45987bc7284bbbc5b8853476d8cfd9c396823a43f30a8413505b",
+    "pixels": [
+     406,
+     500
+    ]
+   }
+  },
+  {
+   "path": "art/objects/ring.webp",
+   "role": "shared-collectible",
+   "id": "ring",
+   "researchModelId": 6,
+   "nameAr": "خاتم",
+   "anchor": [
+    0.5,
+    0.9804
+   ],
+   "size": [
+    423,
+    357
+   ],
+   "sha256": "2f3e70043bc1ed3bbbbadd7a74657afda2d997d4c288d119bc85e0ba777b04f0",
+   "bytes": 28776,
+   "source": {
+    "path": "NG04/art/objects/ring.png",
+    "sha256": "531ec6eab7e47198d88e7bd78c721ea22d5cd719396ea4f4e048df1bceec6196",
+    "pixels": [
+     423,
+     357
+    ]
+   }
+  },
+  {
+   "path": "art/objects/lamp.webp",
+   "role": "shared-collectible",
+   "id": "lamp",
+   "researchModelId": 7,
+   "nameAr": "مصباح",
+   "anchor": [
+    0.5,
+    0.9781
+   ],
+   "size": [
+    504,
+    365
+   ],
+   "sha256": "21ad329cf25dc37f67aa01f0e3597bcf3cc709537e2db3ca7b1e7b0331e9f4dd",
+   "bytes": 24538,
+   "source": {
+    "path": "NG04/art/objects/lamp.png",
+    "sha256": "6b525fd39a738e518f3742b4a970e9bb2769ad6246f22962736db38f29080c2f",
+    "pixels": [
+     504,
+     365
+    ]
+   }
+  },
+  {
+   "path": "art/objects/shell.webp",
+   "role": "shared-collectible",
+   "id": "shell",
+   "researchModelId": 8,
+   "nameAr": "صدفة",
+   "anchor": [
+    0.5,
+    0.9828
+   ],
+   "size": [
+    456,
+    408
+   ],
+   "sha256": "1a30a4b0488b6edfba1b6dc19c981bfd436b20bf048ff87c0e9c20dad70f9d6e",
+   "bytes": 30444,
+   "source": {
+    "path": "NG04/art/objects/shell.png",
+    "sha256": "d9644d898a0f0e9a24fe87520c0476ec9799a0c1f388f585e2346f715f2f1e0f",
+    "pixels": [
+     456,
+     408
+    ]
+   }
+  },
+  {
+   "path": "art/objects/bell.webp",
+   "role": "shared-collectible",
+   "id": "bell",
+   "researchModelId": 2,
+   "nameAr": "جرس",
+   "anchor": [
+    0.5,
+    0.9854
+   ],
+   "size": [
+    309,
+    480
+   ],
+   "sha256": "09d91997e54bafc53ea55a77662f255cae1aedbc55e8262b50bf4046cfea3423",
+   "bytes": 18824,
+   "source": {
+    "path": "NG04/art/objects/bell.png",
+    "sha256": "c317b887761443a4cbcbc3f2fe7e1f428ce4cd9d21a3a286528196bd3ad9363b",
+    "pixels": [
+     309,
+     480
+    ]
+   }
+  },
+  {
+   "path": "art/objects/stone.webp",
+   "role": "shared-collectible",
+   "id": "stone",
+   "researchModelId": 15,
+   "nameAr": "حجر",
+   "anchor": [
+    0.5,
+    0.9798
+   ],
+   "size": [
+    448,
+    347
+   ],
+   "sha256": "7c308ec70e7b7db5a21f4a2ceedb6346fbe577b5a82e0167bed86d1b93ea944d",
+   "bytes": 28456,
+   "source": {
+    "path": "NG04/art/objects/stone.png",
+    "sha256": "28318eca862f5ffb6c7f2a8f0c4e3e66e9d3baae2ec0d0f144f784a78581fc02",
+    "pixels": [
+     448,
+     347
+    ]
+   }
+  },
+  {
+   "path": "art/objects/ewer.webp",
+   "role": "shared-collectible",
+   "id": "ewer",
+   "researchModelId": 3,
+   "nameAr": "إبريق",
+   "anchor": [
+    0.5,
+    0.984
+   ],
+   "size": [
+    412,
+    500
+   ],
+   "sha256": "3d9def2dbec5dbecdbd5904fe497688379caf7c2a809f0e7924fa10d018a683b",
+   "bytes": 32144,
+   "source": {
+    "path": "NG04/art/objects/ewer.png",
+    "sha256": "71bea1f55e2edc7a6e426694fd5ff5272face98145a3916c06dd993dc91f0d52",
+    "pixels": [
+     412,
+     500
+    ]
+   }
+  },
+  {
+   "path": "art/objects/casket.webp",
+   "role": "shared-collectible",
+   "id": "casket",
+   "researchModelId": 11,
+   "nameAr": "صندوق",
+   "anchor": [
+    0.5,
+    0.9733
+   ],
+   "size": [
+    435,
+    300
+   ],
+   "sha256": "667c1dbd70c66f5fc0610dafd4643fc9c2a54277cbec4c64ea78509f57b907bd",
+   "bytes": 35970,
+   "source": {
+    "path": "NG04/art/objects/casket.png",
+    "sha256": "c558cb86248144fe1e3332ddb1b1fb4354c28a6e230ee0caaf71555d71887096",
+    "pixels": [
+     435,
+     300
+    ]
+   }
+  },
+  {
+   "path": "art/objects/scroll.webp",
+   "role": "shared-collectible",
+   "id": "scroll",
+   "researchModelId": 14,
+   "nameAr": "ورقة",
+   "anchor": [
+    0.5,
+    0.9692
+   ],
+   "size": [
+    489,
+    260
+   ],
+   "sha256": "8ad782792039154986922288139f6032a537bff06e6cd5489685fd6dc8a35a76",
+   "bytes": 27006,
+   "source": {
+    "path": "NG04/art/objects/scroll.png",
+    "sha256": "452f8ab49e5fad4a56f77a16a1e3089443d9586a65a30608a9a57ee0d79c0cc1",
+    "pixels": [
+     489,
+     260
+    ]
+   }
+  },
+  {
+   "path": "art/objects/compass.webp",
+   "role": "shared-collectible",
+   "id": "compass",
+   "researchModelId": 13,
+   "nameAr": "بوصلة",
+   "anchor": [
+    0.5,
+    0.985
+   ],
+   "size": [
+    362,
+    466
+   ],
+   "sha256": "3df81ad881bd145fab7f0d9ecbc4fa86e19ff160618569063aa6088c612a17a3",
+   "bytes": 35326,
+   "source": {
+    "path": "NG04/art/objects/compass.png",
+    "sha256": "de962673ff13726448612985e666e9fa1af753c7a194691902dcd5f28036d6fe",
+    "pixels": [
+     362,
+     466
+    ]
+   }
+  },
+  {
+   "path": "art/objects/bird.webp",
+   "role": "shared-collectible",
+   "id": "bird",
+   "researchModelId": null,
+   "nameAr": "طائر منحوت",
+   "anchor": [
+    0.5,
+    0.9843
+   ],
+   "size": [
+    315,
+    445
+   ],
+   "sha256": "ffa4cd594165b801eecd4591dbeccec2d11ff21a39da14dcd9c1eec9b3ec9c56",
+   "bytes": 28174,
+   "source": {
+    "path": "NG04/art/objects/bird.png",
+    "sha256": "27ef9b1fd1e6a4c109fe05850ffab66596309fe184542abf0108e24850d9cd1b",
+    "pixels": [
+     315,
+     445
+    ]
+   }
+  },
+  {
+   "path": "art/objects/inkwell.webp",
+   "role": "shared-collectible",
+   "id": "inkwell",
+   "researchModelId": null,
+   "nameAr": "محبرة",
+   "anchor": [
+    0.5,
+    0.9807
+   ],
+   "size": [
+    344,
+    414
+   ],
+   "sha256": "49c0d2ff47d9f7567903fdd16681916d8a1a55348fc46c093dc107bb1612e429",
+   "bytes": 35108,
+   "source": {
+    "path": "NG04/art/objects/inkwell.png",
+    "sha256": "8b1207292f5445a75152fbea5eab59ec862c08ed3d90aaa977d66d5365ee6cd5",
+    "pixels": [
+     344,
+     414
+    ]
+   }
+  },
+  {
+   "path": "art/objects/pendant.webp",
+   "role": "shared-collectible",
+   "id": "pendant",
+   "researchModelId": null,
+   "nameAr": "قلادة",
+   "anchor": [
+    0.5,
+    0.9846
+   ],
+   "size": [
+    290,
+    456
+   ],
+   "sha256": "daa420e84fefae6f2cb41e93fa43f1024a4b7f417446f1e5d030c47acf654878",
+   "bytes": 30014,
+   "source": {
+    "path": "NG04/art/objects/pendant.png",
+    "sha256": "6b6d626d98d3194bfc6291c87a1471c4daa58d37510679f740a4eca55ddbceb9",
+    "pixels": [
+     290,
+     456
+    ]
+   }
+  },
+  {
+   "path": "art/objects/bowl.webp",
+   "role": "shared-collectible",
+   "id": "bowl",
+   "researchModelId": null,
+   "nameAr": "وعاء",
+   "anchor": [
+    0.5,
+    0.9767
+   ],
+   "size": [
+    436,
+    300
+   ],
+   "sha256": "b9c904fb977b62cf0070aaed13dcddbcb00382178574ab908f7d95ab36029785",
+   "bytes": 25008,
+   "source": {
+    "path": "NG04/art/objects/bowl.png",
+    "sha256": "1489926b96e3cf7ef6d38be4d46649bdb91895acb4da4a38fc5bdf72e5131a78",
+    "pixels": [
+     436,
+     300
+    ]
+   }
+  },
+  {
+   "path": "art/objects/abacus.webp",
+   "role": "shared-collectible",
+   "id": "abacus",
+   "researchModelId": null,
+   "nameAr": "معداد",
+   "anchor": [
+    0.5,
+    0.9804
+   ],
+   "size": [
+    493,
+    358
+   ],
+   "sha256": "25c030ebf1a42b758072c82c9667c5fe0ecc7dec57fd807cf9944c592948f9d5",
+   "bytes": 44444,
+   "source": {
+    "path": "NG04/art/objects/abacus.png",
+    "sha256": "5628ff241d2499f09e137baa4c764f1b39c053564603b241ab9ee779d7c1f317",
+    "pixels": [
+     493,
+     358
+    ]
+   }
+  },
+  {
+   "path": "art/objects/astrolabe.webp",
+   "role": "shared-collectible",
+   "id": "astrolabe",
+   "researchModelId": null,
+   "nameAr": "أسطرلاب",
+   "anchor": [
+    0.5,
+    0.9857
+   ],
+   "size": [
+    394,
+    490
+   ],
+   "sha256": "1a5954a50bd71d82c8fe7873692e9260723cd1ac7842accffa1355f0a39c4e82",
+   "bytes": 44620,
+   "source": {
+    "path": "NG04/art/objects/astrolabe.png",
+    "sha256": "acc029667d23b72545b84532c055948c6fe51553739c96e66845c38c2ba2c910",
+    "pixels": [
+     394,
+     490
+    ]
+   }
+  },
+  {
+   "path": "art/objects/rook.webp",
+   "role": "shared-collectible",
+   "id": "rook",
+   "researchModelId": null,
+   "nameAr": "قلعة شطرنج",
+   "anchor": [
+    0.5,
+    0.9888
+   ],
+   "size": [
+    300,
+    446
+   ],
+   "sha256": "d232ba5731fe120174a00bdf38687d22f66a97cedcb158ad5abd8a632db40c18",
+   "bytes": 26368,
+   "source": {
+    "path": "NG04/art/objects/rook.png",
+    "sha256": "e9bcb6d6d2ae6dff7720d72c5f1c24a082accac422b918f32a3eae10aaade215",
+    "pixels": [
+     300,
+     446
+    ]
+   }
+  },
+  {
+   "path": "art/objects/seal.webp",
+   "role": "shared-collectible",
+   "id": "seal",
+   "researchModelId": null,
+   "nameAr": "ختم",
+   "anchor": [
+    0.5,
+    0.9842
+   ],
+   "size": [
+    292,
+    442
+   ],
+   "sha256": "dbfb4b954d4a40634cbd56863efc72a1fcfdb121939c3fe5f528306e543fb008",
+   "bytes": 27352,
+   "source": {
+    "path": "NG04/art/objects/seal.png",
+    "sha256": "8c2cf932e6426cdff61619734a210bb382a1200541ae006f0b760ef76085f98f",
+    "pixels": [
+     292,
+     442
+    ]
+   }
+  }
+ ]
+}

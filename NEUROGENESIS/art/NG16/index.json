@@ -1,0 +1,256 @@
+{
+ "game": "NG16",
+ "revision": "ART_R01",
+ "status": "ART_FOR_INTEGRATION_REVIEW",
+ "manifestSha256": "09fa5ba515fa3860fa72011b54bb48ad39d9a0e1feb3234383a2a147193f0f13",
+ "integration": {
+  "shapeIds": [
+   "almond",
+   "scallop",
+   "diamond"
+  ],
+  "textureIds": [
+   "dots",
+   "parallel",
+   "crosshatch"
+  ],
+  "notes": "Target sample and candidates use the same sprite for a given ID pair. Use a padded hit area independent of sprite shape."
+ },
+ "applicationNotes": null,
+ "assets": [
+  {
+   "path": "art/board.webp",
+   "role": "board",
+   "size": [
+    768,
+    1024
+   ],
+   "sha256": "4d565013934c3781c51d7325eba66102a4e6764bfad0b89f5914792196949a77",
+   "bytes": 98710,
+   "source": {
+    "path": "art/board.png",
+    "sha256": "fc0050f2dca23d838da88d3b3bdbd6afbf8bb3203306f89a5988fca304d1176d",
+    "pixels": [
+     1086,
+     1448
+    ]
+   }
+  },
+  {
+   "path": "art/pieces/almond-dots.webp",
+   "role": "radar-piece",
+   "shape": 0,
+   "texture": 0,
+   "size": [
+    265,
+    431
+   ],
+   "sha256": "cb1e28f21606245fca25d6a4616c24f1ef5aa491f6f455aa163154213b40ee2a",
+   "bytes": 17894,
+   "source": {
+    "path": "art/pieces/almond-dots.png",
+    "sha256": "385b4d9c5734b00d63581f929e493c7d53b00e56a1940b9d87d0f9231dd3f1be",
+    "pixels": [
+     265,
+     431
+    ]
+   }
+  },
+  {
+   "path": "art/pieces/almond-parallel.webp",
+   "role": "radar-piece",
+   "shape": 0,
+   "texture": 1,
+   "size": [
+    270,
+    431
+   ],
+   "sha256": "b05e965bfcdf2a22259e5dd61fcc51821462c075df2ccbc69315a1a10ba96c7b",
+   "bytes": 18786,
+   "source": {
+    "path": "art/pieces/almond-parallel.png",
+    "sha256": "c057feb64b2447be959e1727ea1e6484d85203f4ea41dd25d0b38d1dc1754a93",
+    "pixels": [
+     270,
+     431
+    ]
+   }
+  },
+  {
+   "path": "art/pieces/almond-crosshatch.webp",
+   "role": "radar-piece",
+   "shape": 0,
+   "texture": 2,
+   "size": [
+    268,
+    431
+   ],
+   "sha256": "2119299d95e0c3a38a71c3e4b8187cc710144938208692a594beb565df644b7f",
+   "bytes": 21370,
+   "source": {
+    "path": "art/pieces/almond-crosshatch.png",
+    "sha256": "6a5feffbf4b11aaf3cc9992732433c17a89cff01a80d2e99b9d451777b306762",
+    "pixels": [
+     268,
+     431
+    ]
+   }
+  },
+  {
+   "path": "art/pieces/scallop-dots.webp",
+   "role": "radar-piece",
+   "shape": 1,
+   "texture": 0,
+   "size": [
+    364,
+    381
+   ],
+   "sha256": "1eba9ae9682d125de27786dd98b4d3e63e8e365fe4c9775db0e38150db227a80",
+   "bytes": 22930,
+   "source": {
+    "path": "art/pieces/scallop-dots.png",
+    "sha256": "16625cf57a5f91a603c81a05c05c28c86646e8e604d2e6415ac74f79a3e430d1",
+    "pixels": [
+     364,
+     381
+    ]
+   }
+  },
+  {
+   "path": "art/pieces/scallop-parallel.webp",
+   "role": "radar-piece",
+   "shape": 1,
+   "texture": 1,
+   "size": [
+    369,
+    380
+   ],
+   "sha256": "9bbd94f74aed2a45dd946987779cd3a845aa7c030bf7721aec94820ac4a5b955",
+   "bytes": 23874,
+   "source": {
+    "path": "art/pieces/scallop-parallel.png",
+    "sha256": "da3b007ff46bb11ec2417daf7ae149221e4e32afb58504cdd070c622a4e27e7c",
+    "pixels": [
+     369,
+     380
+    ]
+   }
+  },
+  {
+   "path": "art/pieces/scallop-crosshatch.webp",
+   "role": "radar-piece",
+   "shape": 1,
+   "texture": 2,
+   "size": [
+    368,
+    379
+   ],
+   "sha256": "7d70f24b9e9cb10512a12d48b6fa5fefc0ff55685648dbeec9788e178de9f824",
+   "bytes": 26950,
+   "source": {
+    "path": "art/pieces/scallop-crosshatch.png",
+    "sha256": "0a3638f81405bfc65e69002408c5d5329df06daca59ccc83203cf09705ab9870",
+    "pixels": [
+     368,
+     379
+    ]
+   }
+  },
+  {
+   "path": "art/pieces/diamond-dots.webp",
+   "role": "radar-piece",
+   "shape": 2,
+   "texture": 0,
+   "size": [
+    395,
+    418
+   ],
+   "sha256": "9fc9d7f3a4b7f9ed4ef20633af7a0059397de72863e90073d9f1c380d539adb6",
+   "bytes": 18906,
+   "source": {
+    "path": "art/pieces/diamond-dots.png",
+    "sha256": "090d43f69becec49cd6338ea75e3b2e891b01db378adf91aa4d10c717df5f12f",
+    "pixels": [
+     395,
+     418
+    ]
+   }
+  },
+  {
+   "path": "art/pieces/diamond-parallel.webp",
+   "role": "radar-piece",
+   "shape": 2,
+   "texture": 1,
+   "size": [
+    399,
+    419
+   ],
+   "sha256": "5cefc7438e4e96d8501eae6c986798883d94c81f3bddde5c5d095258777cfa7f",
+   "bytes": 19668,
+   "source": {
+    "path": "art/pieces/diamond-parallel.png",
+    "sha256": "2265b09fc70f8d4519fb6bf8723d3b03f92d43cdfb704fd5df9f88937a2cb2b1",
+    "pixels": [
+     399,
+     419
+    ]
+   }
+  },
+  {
+   "path": "art/pieces/diamond-crosshatch.webp",
+   "role": "radar-piece",
+   "shape": 2,
+   "texture": 2,
+   "size": [
+    401,
+    420
+   ],
+   "sha256": "174881ad3a0212816c448dbc872acbeb4d3a06de25a0b4bcdc496337d247f892",
+   "bytes": 22026,
+   "source": {
+    "path": "art/pieces/diamond-crosshatch.png",
+    "sha256": "05bde63a3211c93c401aa7f8180dec723956021272c25be7d44471f8676236dd",
+    "pixels": [
+     401,
+     420
+    ]
+   }
+  },
+  {
+   "path": "art/feedback/reference.webp",
+   "role": "target-frame",
+   "size": [
+    512,
+    374
+   ],
+   "sha256": "0a21f86854410947bb998e482b7d932c5aa9d3c8d57ea835662c451b98d2ac01",
+   "bytes": 36480,
+   "source": {
+    "path": "art/feedback/reference.png",
+    "sha256": "657fc75ba7f9d6943fd9f88af1782633c52fca60ff6d731df7a73f18cefae030",
+    "pixels": [
+     801,
+     585
+    ]
+   }
+  },
+  {
+   "path": "art/feedback/selection.webp",
+   "role": "interaction-overlay",
+   "size": [
+    192,
+    192
+   ],
+   "sha256": "1a574d49c8b518f71f26d08f98caa264be003c4fe05f52b881f22da99726cb3a",
+   "bytes": 2178,
+   "source": {
+    "path": "art/feedback/selection.png",
+    "sha256": "2411bc730f5be28acc11ef0248fb62d680dddb742127a5a9ede9f2f6bfafe084",
+    "pixels": [
+     192,
+     192
+    ]
+   }
+  }
+ ]
+}

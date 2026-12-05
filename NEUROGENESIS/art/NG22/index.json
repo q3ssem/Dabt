@@ -1,0 +1,356 @@
+{
+ "game": "NG22",
+ "revision": "ART_R01",
+ "status": "ART_FOR_INTEGRATION_REVIEW",
+ "manifestSha256": "2f944b998d2018e562180d2610560ebd9657a84229bbb224264c517c642d9624",
+ "integration": {
+  "baselineMap": {
+   "out": 0,
+   "asset": "art/states/lamp-off.png"
+  },
+  "litMap": {
+   "out": 1,
+   "asset": "art/states/lamp-on.png"
+  },
+  "notes": "Switches share the same artwork per state. Dim and unavailable are visual states, not extra values in the binary research rule. Cartridge appearance never depends on hidden rule."
+ },
+ "applicationNotes": null,
+ "assets": [
+  {
+   "path": "art/board.webp",
+   "role": "board",
+   "size": [
+    768,
+    1024
+   ],
+   "sha256": "e39e8c20f74b389be65471f5c7915e37ca12e53755ea3e0b41adb6d7eb94ef8c",
+   "bytes": 101920,
+   "source": {
+    "path": "art/board.png",
+    "sha256": "349dd0cbe16f9ffe34ce2808a0c6e4e70312379a84163f843914430bfc4055ea",
+    "pixels": [
+     1086,
+     1448
+    ]
+   }
+  },
+  {
+   "path": "art/states/switch-up.webp",
+   "role": "control-or-output",
+   "nameAr": "مفتاح مرفوع",
+   "size": [
+    332,
+    376
+   ],
+   "sha256": "1b580f810c4001f908c9f73b41e42be514ceb73b87163c0b35b93699f208ae34",
+   "bytes": 26002,
+   "source": {
+    "path": "art/states/switch-up.png",
+    "sha256": "01019b392cde337bdb64ca7ce68c7351fc180fc926082c71863e09be56b8c2f1",
+    "pixels": [
+     332,
+     376
+    ]
+   }
+  },
+  {
+   "path": "art/states/switch-down.webp",
+   "role": "control-or-output",
+   "nameAr": "مفتاح منخفض",
+   "size": [
+    333,
+    342
+   ],
+   "sha256": "d042d404de7ecfe0baefc9706a9a7b8f77745b0e50827aea76e47008432716db",
+   "bytes": 24908,
+   "source": {
+    "path": "art/states/switch-down.png",
+    "sha256": "1ca86d305d826b2fa4a5592be30053b2a3b65dfbfc753e6e4a916533e5dd5e47",
+    "pixels": [
+     333,
+     342
+    ]
+   }
+  },
+  {
+   "path": "art/states/lamp-off.webp",
+   "role": "control-or-output",
+   "nameAr": "المصباح مطفأ",
+   "size": [
+    264,
+    433
+   ],
+   "sha256": "3e1f14f083876ee130c4544c342274cf6997ad7fa7890d7de5480037e80634b6",
+   "bytes": 17838,
+   "source": {
+    "path": "art/states/lamp-off.png",
+    "sha256": "8dcc379270342bc12bd7169ea0c3f5ae4c980bffdad32e35445a66e1d6440da0",
+    "pixels": [
+     264,
+     433
+    ]
+   }
+  },
+  {
+   "path": "art/states/lamp-dim.webp",
+   "role": "control-or-output",
+   "nameAr": "إضاءة منخفضة",
+   "size": [
+    264,
+    433
+   ],
+   "sha256": "fe22d25479a7c840192830c19527ee51ff31cbf33bf09b952260a756a6a4640a",
+   "bytes": 16682,
+   "source": {
+    "path": "art/states/lamp-dim.png",
+    "sha256": "3c89179ebb3b48cd91d9b10227d4be9141b4b6b2eec02b0bd11e4dc99de99423",
+    "pixels": [
+     264,
+     433
+    ]
+   }
+  },
+  {
+   "path": "art/states/lamp-on.webp",
+   "role": "control-or-output",
+   "nameAr": "المصباح مضاء",
+   "size": [
+    264,
+    433
+   ],
+   "sha256": "9cde80fec55a18a3fc3f0f8349e4be737356a3e414a09b44df2b50e9522d90ab",
+   "bytes": 16852,
+   "source": {
+    "path": "art/states/lamp-on.png",
+    "sha256": "e4f9211017a0483a07253460b8b338ec25973d48a57a040a9e13c18defb88275",
+    "pixels": [
+     264,
+     433
+    ]
+   }
+  },
+  {
+   "path": "art/states/lamp-unavailable.webp",
+   "role": "control-or-output",
+   "nameAr": "غطاء المصباح",
+   "size": [
+    264,
+    433
+   ],
+   "sha256": "4ae6d9ad33a2eb828e54a073d86e96b6ce76afde0036813eae9d59c1f3f6147b",
+   "bytes": 20020,
+   "source": {
+    "path": "art/states/lamp-unavailable.png",
+    "sha256": "91171eb4759fcc2e72990b550ea9ebbdc0c2bf1bd477d613b82f9f3d850dbe44",
+    "pixels": [
+     264,
+     433
+    ]
+   }
+  },
+  {
+   "path": "art/switches/a-0.webp",
+   "role": "switch-state",
+   "size": [
+    333,
+    342
+   ],
+   "sha256": "d042d404de7ecfe0baefc9706a9a7b8f77745b0e50827aea76e47008432716db",
+   "bytes": 24908,
+   "source": {
+    "path": "art/switches/a-0.png",
+    "sha256": "1ca86d305d826b2fa4a5592be30053b2a3b65dfbfc753e6e4a916533e5dd5e47",
+    "pixels": [
+     333,
+     342
+    ]
+   }
+  },
+  {
+   "path": "art/switches/a-1.webp",
+   "role": "switch-state",
+   "size": [
+    332,
+    376
+   ],
+   "sha256": "1b580f810c4001f908c9f73b41e42be514ceb73b87163c0b35b93699f208ae34",
+   "bytes": 26002,
+   "source": {
+    "path": "art/switches/a-1.png",
+    "sha256": "01019b392cde337bdb64ca7ce68c7351fc180fc926082c71863e09be56b8c2f1",
+    "pixels": [
+     332,
+     376
+    ]
+   }
+  },
+  {
+   "path": "art/switches/b-0.webp",
+   "role": "switch-state",
+   "size": [
+    333,
+    342
+   ],
+   "sha256": "d042d404de7ecfe0baefc9706a9a7b8f77745b0e50827aea76e47008432716db",
+   "bytes": 24908,
+   "source": {
+    "path": "art/switches/b-0.png",
+    "sha256": "1ca86d305d826b2fa4a5592be30053b2a3b65dfbfc753e6e4a916533e5dd5e47",
+    "pixels": [
+     333,
+     342
+    ]
+   }
+  },
+  {
+   "path": "art/switches/b-1.webp",
+   "role": "switch-state",
+   "size": [
+    332,
+    376
+   ],
+   "sha256": "1b580f810c4001f908c9f73b41e42be514ceb73b87163c0b35b93699f208ae34",
+   "bytes": 26002,
+   "source": {
+    "path": "art/switches/b-1.png",
+    "sha256": "01019b392cde337bdb64ca7ce68c7351fc180fc926082c71863e09be56b8c2f1",
+    "pixels": [
+     332,
+     376
+    ]
+   }
+  },
+  {
+   "path": "art/cartridges/sage.webp",
+   "role": "case-or-record",
+   "nameAr": "حافظة خضراء",
+   "size": [
+    385,
+    455
+   ],
+   "sha256": "2302df7fcb950db8f1a70e3154198cc2915aabacec00d84d076bb2e8085ccf7e",
+   "bytes": 31226,
+   "source": {
+    "path": "art/cartridges/sage.png",
+    "sha256": "947374ab5f67f681e83463601516b36a4415f92a74a7dd9cdd268ddca78fc0bc",
+    "pixels": [
+     385,
+     455
+    ]
+   }
+  },
+  {
+   "path": "art/cartridges/ochre.webp",
+   "role": "case-or-record",
+   "nameAr": "حافظة صفراء",
+   "size": [
+    389,
+    456
+   ],
+   "sha256": "dfc4df6c0a18119bad7aee2a286e1b2be7cb944ae5870271282a66774949656e",
+   "bytes": 31382,
+   "source": {
+    "path": "art/cartridges/ochre.png",
+    "sha256": "7e5b6dc7e7f08603752b431f9ef9242b51c364dab689ed803a22be85a0779761",
+    "pixels": [
+     389,
+     456
+    ]
+   }
+  },
+  {
+   "path": "art/cartridges/grey.webp",
+   "role": "case-or-record",
+   "nameAr": "حافظة رمادية",
+   "size": [
+    386,
+    455
+   ],
+   "sha256": "42fc0395da08952fb9bba3c8cebd7fa4be1a845c81cd2ef0e4e3063c63114482",
+   "bytes": 31038,
+   "source": {
+    "path": "art/cartridges/grey.png",
+    "sha256": "954141dc96165cf492020396b325552bc9552d7e1f7759a5ba97bff616dbbe52",
+    "pixels": [
+     386,
+     455
+    ]
+   }
+  },
+  {
+   "path": "art/cartridges/ivory.webp",
+   "role": "case-or-record",
+   "nameAr": "واجهة عاجية",
+   "size": [
+    409,
+    462
+   ],
+   "sha256": "ffd78f068db51c6f045ee13031fc4d0dd50c4f6ced4edd1bb4f8cfc47431c5b6",
+   "bytes": 35432,
+   "source": {
+    "path": "art/cartridges/ivory.png",
+    "sha256": "1537e64a8a2f2891291258b9306b01fdc956c1ae966b6168805fda019232cf75",
+    "pixels": [
+     409,
+     462
+    ]
+   }
+  },
+  {
+   "path": "art/cartridges/record.webp",
+   "role": "case-or-record",
+   "nameAr": "بطاقة سجل فارغة",
+   "size": [
+    423,
+    294
+   ],
+   "sha256": "250e52eda5a050a73c4e7794cc80484140e5be14d44c5ecb021b57d3d4d9c5a0",
+   "bytes": 21790,
+   "source": {
+    "path": "art/cartridges/record.png",
+    "sha256": "a74683afa2415afc68b8ecfacc47d2dc0e42d8b448b575e4c9c1b9440d8f26f4",
+    "pixels": [
+     423,
+     294
+    ]
+   }
+  },
+  {
+   "path": "art/cartridges/copper.webp",
+   "role": "case-or-record",
+   "nameAr": "حافظة نحاسية",
+   "size": [
+    390,
+    455
+   ],
+   "sha256": "caf8d367490bd33b40c55ef8c6865a1301f37f551e800bb723ce43029567f400",
+   "bytes": 33164,
+   "source": {
+    "path": "art/cartridges/copper.png",
+    "sha256": "8f455784949aa48844bf8f9405bd8b459dc7801bc8496482c86491c7478f2cf9",
+    "pixels": [
+     390,
+     455
+    ]
+   }
+  },
+  {
+   "path": "art/cartridges/umber.webp",
+   "role": "case",
+   "size": [
+    385,
+    455
+   ],
+   "sha256": "6831d53ba8178ffcaaa62b72f2047fd4f4a67f7ecedc318401bf121a01eb1ea8",
+   "bytes": 28414,
+   "source": {
+    "path": "art/cartridges/umber.png",
+    "sha256": "d46593a786d9a4d7deaeb8c0bb069636681a7d6c10a2c04d0372754757fa9553",
+    "pixels": [
+     385,
+     455
+    ]
+   }
+  }
+ ]
+}

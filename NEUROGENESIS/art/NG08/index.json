@@ -1,0 +1,552 @@
+{
+ "game": "NG08",
+ "revision": "ART_R01",
+ "status": "ART_FOR_INTEGRATION_REVIEW",
+ "manifestSha256": "2093ef0e259d288a09bea27d44caef11bc3ac1140e94cd357929ac105177ca6a",
+ "integration": null,
+ "applicationNotes": null,
+ "assets": [
+  {
+   "path": "art/landmarks/fountain.webp",
+   "role": "landmark",
+   "id": "fountain",
+   "nameAr": "نافورة",
+   "size": [
+    389,
+    390
+   ],
+   "sha256": "d0e1873c15fc01cdc3a5e98bc1c090015febecf80d51becb3f25d2e85535cec8",
+   "bytes": 34430,
+   "source": {
+    "path": "NG08/art/landmarks/fountain.png",
+    "sha256": "e53718cbccf6c699a88096fac4e6e02f048c75ff267f5f16790db01d637fe9b5",
+    "pixels": [
+     389,
+     390
+    ]
+   }
+  },
+  {
+   "path": "art/landmarks/tower.webp",
+   "role": "landmark",
+   "id": "tower",
+   "nameAr": "برج",
+   "size": [
+    332,
+    380
+   ],
+   "sha256": "0d971f205c3656a002fc742cc7812389681a3dae110376549ab6f0047a535828",
+   "bytes": 35440,
+   "source": {
+    "path": "NG08/art/landmarks/tower.png",
+    "sha256": "254e3c16fa3347c75c0f3aa064654cce25c9a233f2ac0183445a9ac29ab43a26",
+    "pixels": [
+     332,
+     380
+    ]
+   }
+  },
+  {
+   "path": "art/landmarks/olive-grove.webp",
+   "role": "landmark",
+   "id": "olive-grove",
+   "nameAr": "بستان زيتون",
+   "size": [
+    415,
+    401
+   ],
+   "sha256": "30302f148e4a74b771b05f71a1a37fd5d17710d6de19a7cfc44817e9e4bf8d09",
+   "bytes": 67966,
+   "source": {
+    "path": "NG08/art/landmarks/olive-grove.png",
+    "sha256": "202fca48fb54aae39cc942d4d59bb0d09cb80fe481051068d52967e7ed32e6ee",
+    "pixels": [
+     415,
+     401
+    ]
+   }
+  },
+  {
+   "path": "art/landmarks/market.webp",
+   "role": "landmark",
+   "id": "market",
+   "nameAr": "سوق",
+   "size": [
+    407,
+    355
+   ],
+   "sha256": "4ec5e202160701afffc29e12f2ebff8f7674c3fff4ad350aea387ffb104a0342",
+   "bytes": 42234,
+   "source": {
+    "path": "NG08/art/landmarks/market.png",
+    "sha256": "ee71f4944db10737f9729647403e96e6e3dabf54261c7c5d6a43e18884d0f6d7",
+    "pixels": [
+     407,
+     355
+    ]
+   }
+  },
+  {
+   "path": "art/landmarks/palm-court.webp",
+   "role": "landmark",
+   "id": "palm-court",
+   "nameAr": "فناء النخيل",
+   "size": [
+    390,
+    406
+   ],
+   "sha256": "99b4fadcafc67803faefbf63ad8528939276d6415838fd3f1081fb58b46e1ba5",
+   "bytes": 54608,
+   "source": {
+    "path": "NG08/art/landmarks/palm-court.png",
+    "sha256": "9e7fc7cce5db8a547d2804472377530fd8eca61b9ed4ed275d2ba7a43a8e2208",
+    "pixels": [
+     390,
+     406
+    ]
+   }
+  },
+  {
+   "path": "art/landmarks/gate.webp",
+   "role": "landmark",
+   "id": "gate",
+   "nameAr": "بوابة",
+   "size": [
+    434,
+    356
+   ],
+   "sha256": "3f185cb9ccd8c42410dbc960cc4e68c2c6d879f02c356e86229ec3836961f0f8",
+   "bytes": 43132,
+   "source": {
+    "path": "NG08/art/landmarks/gate.png",
+    "sha256": "266e952adb5b6b294a555acf5e11db3253809558b8ccf37b60dd9a35ce6e0e05",
+    "pixels": [
+     434,
+     356
+    ]
+   }
+  },
+  {
+   "path": "art/landmarks/red-dome.webp",
+   "role": "landmark",
+   "id": "red-dome",
+   "nameAr": "القبة الحمراء",
+   "size": [
+    357,
+    413
+   ],
+   "sha256": "744b07d237c1049337a9a5c41376380939f18b84ee587b842616599c5bdfa9be",
+   "bytes": 35852,
+   "source": {
+    "path": "NG08/art/landmarks/red-dome.png",
+    "sha256": "bc374c81c345ebd33ae9195e2b57afc5401f99cc7ab8aa956f5e251b6c1c289e",
+    "pixels": [
+     357,
+     413
+    ]
+   }
+  },
+  {
+   "path": "art/landmarks/inn.webp",
+   "role": "landmark",
+   "id": "inn",
+   "nameAr": "الخان",
+   "size": [
+    424,
+    369
+   ],
+   "sha256": "50a6996397572e3172f3e6d116da11d0e4e60682baaf771b4a81652e7bbfb255",
+   "bytes": 40866,
+   "source": {
+    "path": "NG08/art/landmarks/inn.png",
+    "sha256": "5b74f8f8c2dd58a20132234712e4e86afc1783fa2f6726163cadef522f43983e",
+    "pixels": [
+     424,
+     369
+    ]
+   }
+  },
+  {
+   "path": "art/landmarks/well.webp",
+   "role": "landmark",
+   "id": "well",
+   "nameAr": "بئر البستان",
+   "size": [
+    411,
+    406
+   ],
+   "sha256": "42597954ccfe98ec1199cfac5a8a79e4bd4042fc5179dd4a17da4968b86d6e1e",
+   "bytes": 53636,
+   "source": {
+    "path": "NG08/art/landmarks/well.png",
+    "sha256": "6311f1ba373294b426899ea6bf9ec18357ddc85c6826db5ac15f76fc76d9126c",
+    "pixels": [
+     411,
+     406
+    ]
+   }
+  },
+  {
+   "path": "art/landmarks/terrace.webp",
+   "role": "landmark",
+   "id": "terrace",
+   "nameAr": "حديقة مدرّجة",
+   "size": [
+    407,
+    390
+   ],
+   "sha256": "7361de4f9c9619e693cde0d3875cb79fe7dda02d1f15b8b9860ae212744f0773",
+   "bytes": 43420,
+   "source": {
+    "path": "NG08/art/landmarks/terrace.png",
+    "sha256": "0cf12fd9de24a32eff6b454b999ead29c601e62c14eb19a272d813e8d047a55e",
+    "pixels": [
+     407,
+     390
+    ]
+   }
+  },
+  {
+   "path": "art/landmarks/bathhouse.webp",
+   "role": "landmark",
+   "id": "bathhouse",
+   "nameAr": "حمّام",
+   "size": [
+    397,
+    383
+   ],
+   "sha256": "d26105b26de3f9fce0a3b3e2110dc59be786692eb9c947e705f6a5b1c40b6273",
+   "bytes": 32034,
+   "source": {
+    "path": "NG08/art/landmarks/bathhouse.png",
+    "sha256": "c423af846a4d2afc532e82b6d8852d4c6054981d6cb3ccb524db1294d5edf5a1",
+    "pixels": [
+     397,
+     383
+    ]
+   }
+  },
+  {
+   "path": "art/landmarks/library.webp",
+   "role": "landmark",
+   "id": "library",
+   "nameAr": "مكتبة",
+   "size": [
+    389,
+    414
+   ],
+   "sha256": "fec190cb9b224eda0811aede4c0055ec0363709f24a15500fcd04262c6d46c2f",
+   "bytes": 35458,
+   "source": {
+    "path": "NG08/art/landmarks/library.png",
+    "sha256": "1033fe5f718f9a99eb5b11e8ab4a7df4c91dcb01d5c46a8ce5191526f8bd567e",
+    "pixels": [
+     389,
+     414
+    ]
+   }
+  },
+  {
+   "path": "art/landmarks/kiln.webp",
+   "role": "landmark",
+   "id": "kiln",
+   "nameAr": "فرن خزف",
+   "size": [
+    387,
+    340
+   ],
+   "sha256": "b621d66d3a0cdc0d9a774516adf58c199670d277d44e620f4943b248380d7c25",
+   "bytes": 31398,
+   "source": {
+    "path": "NG08/art/landmarks/kiln.png",
+    "sha256": "6fcd20214286c76e6811da93f71970fbe68a49ceb83ec74b2cc6e5a27cd7b725",
+    "pixels": [
+     387,
+     340
+    ]
+   }
+  },
+  {
+   "path": "art/landmarks/smith.webp",
+   "role": "landmark",
+   "id": "smith",
+   "nameAr": "حدادة",
+   "size": [
+    412,
+    373
+   ],
+   "sha256": "73e13be30fbb9c81851160952d51d0d44aeaaa6b78d9b79324dd2f6ba7605ce9",
+   "bytes": 34050,
+   "source": {
+    "path": "NG08/art/landmarks/smith.png",
+    "sha256": "f32172e352adbb36b73daa5b9c3aff49edab7d0a9d2845bf081e323a95b3d7cf",
+    "pixels": [
+     412,
+     373
+    ]
+   }
+  },
+  {
+   "path": "art/landmarks/granary.webp",
+   "role": "landmark",
+   "id": "granary",
+   "nameAr": "مخزن غلال",
+   "size": [
+    267,
+    413
+   ],
+   "sha256": "ca284363f5c43b8de4fae35d176a03baebecbaf7e8acfb9de854c85ed008d6fe",
+   "bytes": 26470,
+   "source": {
+    "path": "NG08/art/landmarks/granary.png",
+    "sha256": "b7d55da5da233cbaaedfd4948e358454691454eb58247d7fc27f024522934f6c",
+    "pixels": [
+     267,
+     413
+    ]
+   }
+  },
+  {
+   "path": "art/landmarks/sundial.webp",
+   "role": "landmark",
+   "id": "sundial",
+   "nameAr": "مزولة",
+   "size": [
+    270,
+    357
+   ],
+   "sha256": "0da77ec0ccb64fd890e6bf05b4710ab92fc02592bd7bafeb3c1608dce6521547",
+   "bytes": 22536,
+   "source": {
+    "path": "NG08/art/landmarks/sundial.png",
+    "sha256": "cb956b1733975ee5dbe1c460d0905407b8aefd7dc5fa645c4225ecdc92196305",
+    "pixels": [
+     270,
+     357
+    ]
+   }
+  },
+  {
+   "path": "art/city-ground.webp",
+   "role": "board",
+   "size": [
+    1024,
+    1024
+   ],
+   "sha256": "9d1a81bee835d81d46d32415804ad51187b20282a71ded83e4cacd89bc62a427",
+   "bytes": 84764,
+   "source": {
+    "path": "NG08/art/city-ground.png",
+    "sha256": "173429a7efac7de0bd77552b67b316d134b7125967420d305f28473f29f1ac62",
+    "pixels": [
+     1254,
+     1254
+    ]
+   }
+  },
+  {
+   "path": "art/city-agent.webp",
+   "role": "heading-source",
+   "size": [
+    510,
+    512
+   ],
+   "sha256": "17baff8fe07d9e5ef93bde77ff1d40633c27cabcb7cd838b8c773be3663b6bba",
+   "bytes": 47296,
+   "source": {
+    "path": "NG08/art/city-agent.png",
+    "sha256": "038897afd9d321a75cf8331a0e690ce00a94fdcb59f3744c7bdff4f67cd31456",
+    "pixels": [
+     746,
+     749
+    ]
+   }
+  },
+  {
+   "path": "art/heading/north.webp",
+   "role": "heading",
+   "size": [
+    512,
+    512
+   ],
+   "sha256": "d199b91abddd7c5da5b23f7ca6ee595db4415f1e804cc663507f448369c8ada3",
+   "bytes": 46488,
+   "source": {
+    "path": "NG08/art/heading/north.png",
+    "sha256": "452d58686238fc14973c9e1d5d36d0635cee6ffb82c9cdc9c7c07aa7086ceba2",
+    "pixels": [
+     760,
+     760
+    ]
+   }
+  },
+  {
+   "path": "art/heading/east.webp",
+   "role": "heading",
+   "size": [
+    512,
+    512
+   ],
+   "sha256": "a958c53633dd3f366868a45fa3c84275622b8d975c486594305640e4ab046ea5",
+   "bytes": 46086,
+   "source": {
+    "path": "NG08/art/heading/east.png",
+    "sha256": "8292d81ea7d857f6c0dd7098cdbd632a1788480dc4a47f2d596488c70351887d",
+    "pixels": [
+     760,
+     760
+    ]
+   }
+  },
+  {
+   "path": "art/heading/south.webp",
+   "role": "heading",
+   "size": [
+    512,
+    512
+   ],
+   "sha256": "ed00b0625a0023c8f74aa3f7ceaf2fe460d786ac43dcd1c8f89fb97431d7a984",
+   "bytes": 47186,
+   "source": {
+    "path": "NG08/art/heading/south.png",
+    "sha256": "2791f0e731150864e0e37c20d6016ec8296c5f719cdd063e148e436d1bf63235",
+    "pixels": [
+     760,
+     760
+    ]
+   }
+  },
+  {
+   "path": "art/heading/west.webp",
+   "role": "heading",
+   "size": [
+    512,
+    512
+   ],
+   "sha256": "14cd48890bba83fe6ab21c03121a67e54b5229940f955e0b2544ab1035b4f2e3",
+   "bytes": 46306,
+   "source": {
+    "path": "NG08/art/heading/west.png",
+    "sha256": "a44af0b871b16c102b3f21e53a5d00eaa7cb6a95fac49f79cd5332d618c6892c",
+    "pixels": [
+     760,
+     760
+    ]
+   }
+  },
+  {
+   "path": "art/roads/straight.webp",
+   "role": "road",
+   "id": "straight",
+   "size": [
+    384,
+    384
+   ],
+   "sha256": "61821cc05acfd17c342fafe0fa4ec674ee10b1b97115702e11c8dcc578900c09",
+   "bytes": 7434,
+   "source": {
+    "path": "NG08/art/roads/straight.png",
+    "sha256": "35bc4b7867327d9f852555515e474249861b6f2413fdb3b4b6f2fcf7c764414c",
+    "pixels": [
+     384,
+     384
+    ]
+   }
+  },
+  {
+   "path": "art/roads/bend.webp",
+   "role": "road",
+   "id": "bend",
+   "size": [
+    384,
+    384
+   ],
+   "sha256": "4bd7e54adaad86dcd83da3c9c682dff540c90853b11cf2fce8a45c25a5c79f77",
+   "bytes": 7354,
+   "source": {
+    "path": "NG08/art/roads/bend.png",
+    "sha256": "3a882ce90f0d9722d0ffd160238cc97611c1275eb8dc44004060249aa8ebbc4b",
+    "pixels": [
+     384,
+     384
+    ]
+   }
+  },
+  {
+   "path": "art/roads/tee.webp",
+   "role": "road",
+   "id": "tee",
+   "size": [
+    384,
+    384
+   ],
+   "sha256": "de38cb6d75bb1113f3db22baaf0d2de8e7bf3b0e932dcee7a83b04dc111fb2f7",
+   "bytes": 9488,
+   "source": {
+    "path": "NG08/art/roads/tee.png",
+    "sha256": "26894f9e6b989a951b10d335a2732dd6d158be20762544bd43fece6e06c5211c",
+    "pixels": [
+     384,
+     384
+    ]
+   }
+  },
+  {
+   "path": "art/roads/cross.webp",
+   "role": "road",
+   "id": "cross",
+   "size": [
+    384,
+    384
+   ],
+   "sha256": "2377a549b37bf25b0a5ddd734ded2f46d9288644191f2e8fc02b7bf15d38caf7",
+   "bytes": 11834,
+   "source": {
+    "path": "NG08/art/roads/cross.png",
+    "sha256": "bfbc629307236e9b32b07e4293ca7c0bad01f202664d839200ab9d5525956c09",
+    "pixels": [
+     384,
+     384
+    ]
+   }
+  },
+  {
+   "path": "art/roads/end.webp",
+   "role": "road",
+   "id": "end",
+   "size": [
+    384,
+    384
+   ],
+   "sha256": "a448b8d92eb07ad93bcf82be4dfc2b0980d3c702e86929ca16405e3be16bb23c",
+   "bytes": 5388,
+   "source": {
+    "path": "NG08/art/roads/end.png",
+    "sha256": "38d17126132bce989c4b543574c5ac8a06d5c1c3bca877f72b345687488ad8a3",
+    "pixels": [
+     384,
+     384
+    ]
+   }
+  },
+  {
+   "path": "art/roads/plaza.webp",
+   "role": "road",
+   "id": "plaza",
+   "size": [
+    384,
+    384
+   ],
+   "sha256": "b05259cc7fa04ac6969f4d546890fde01341f32b340ff6f69049f740de728c3f",
+   "bytes": 4688,
+   "source": {
+    "path": "NG08/art/roads/plaza.png",
+    "sha256": "d7537d6a1b1fa173db3340e055a1b5895b9c92ad7946ff0d33346c80dd03c35a",
+    "pixels": [
+     384,
+     384
+    ]
+   }
+  }
+ ]
+}

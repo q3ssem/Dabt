@@ -1,0 +1,361 @@
+{
+ "game": "NG15",
+ "revision": "ART_R01",
+ "status": "ART_FOR_INTEGRATION_REVIEW",
+ "manifestSha256": "9310abcd6da802bc9c5ea8c09136ae140ebe47c192840d780e10527b48587012",
+ "integration": {
+  "tilePixels": 384,
+  "notes": "Align the exit center of each tile to the next entry center, or use the painted tarmac with continuous road geometry. The generated signals are art, mapped deliberately to existing signal and priority states."
+ },
+ "applicationNotes": null,
+ "assets": [
+  {
+   "path": "art/roadside-ground.webp",
+   "role": "board",
+   "size": [
+    683,
+    1024
+   ],
+   "sha256": "b2adabbee8dbd938a5cb845b9218b55802a3eb1d410229202b089cadc4fa88c6",
+   "bytes": 102924,
+   "source": {
+    "path": "art/roadside-ground.png",
+    "sha256": "6869d2ec82ea1a346a5ee94b58e11a6bf1aa38456e3cf005cf90458eb5b143d2",
+    "pixels": [
+     1024,
+     1536
+    ]
+   }
+  },
+  {
+   "path": "art/tarmac.webp",
+   "role": "board",
+   "size": [
+    1024,
+    1024
+   ],
+   "sha256": "0ad2f46eca197451e3351849fe6bcb4dc9bfd4c0561ba43dad38717884ebbf99",
+   "bytes": 41458,
+   "source": {
+    "path": "art/tarmac.png",
+    "sha256": "04425948e9f4f85ee8b527b2732ecbdffa126364816f0c03b0324b22d268bbf2",
+    "pixels": [
+     1254,
+     1254
+    ]
+   }
+  },
+  {
+   "path": "art/road/straight.webp",
+   "role": "road-tile",
+   "size": [
+    384,
+    384
+   ],
+   "sha256": "df9b0a60e1eee05255366c6d6a3a832888984bd33d3d3e8353548a3c1bcd9bd6",
+   "bytes": 2180,
+   "source": {
+    "path": "art/road/straight.png",
+    "sha256": "1c3a5fe15a70456d67483474857d00aeed60e631471a0be1c0713331955fafe2",
+    "pixels": [
+     384,
+     384
+    ]
+   }
+  },
+  {
+   "path": "art/road/shift-left.webp",
+   "role": "road-tile",
+   "size": [
+    384,
+    384
+   ],
+   "sha256": "55e252181f2645a5f5fed69a88b812c97f65058fe560ab5fa3a527791b606ed9",
+   "bytes": 3740,
+   "source": {
+    "path": "art/road/shift-left.png",
+    "sha256": "df27a3ea8ca415f4d3000e6c31d531739e203c04f694f188f0f575a200bf1801",
+    "pixels": [
+     384,
+     384
+    ]
+   }
+  },
+  {
+   "path": "art/road/shift-right.webp",
+   "role": "road-tile",
+   "size": [
+    384,
+    384
+   ],
+   "sha256": "d4f9cdf32b3b92c2b1c79c26b87413c46e53832079f9e55ab18a0e7a0274d890",
+   "bytes": 3788,
+   "source": {
+    "path": "art/road/shift-right.png",
+    "sha256": "862eab42e8490a439d981c819f14a706fb7f1ec9aa37ee3c666029bdf498c8c8",
+    "pixels": [
+     384,
+     384
+    ]
+   }
+  },
+  {
+   "path": "art/road/left-to-center.webp",
+   "role": "road-tile",
+   "size": [
+    384,
+    384
+   ],
+   "sha256": "7e7ddf9c438f0182c46bf51362023d115bc096960f8982cfeb0419b01e8fc0fa",
+   "bytes": 3798,
+   "source": {
+    "path": "art/road/left-to-center.png",
+    "sha256": "421d52ca385ef782762cad5d5aefc33736ddc31e06aa92f446b919c6aa0573f1",
+    "pixels": [
+     384,
+     384
+    ]
+   }
+  },
+  {
+   "path": "art/road/right-to-center.webp",
+   "role": "road-tile",
+   "size": [
+    384,
+    384
+   ],
+   "sha256": "2ac04277e9fa6606310b8d24ec86d2ff88974d64971af0871a373bb4096eefac",
+   "bytes": 3764,
+   "source": {
+    "path": "art/road/right-to-center.png",
+    "sha256": "5ca2801b2a3f1d6ba1d438d1ac1ba4accb3bdfc5e0d32c4d6312ea6463bd96e9",
+    "pixels": [
+     384,
+     384
+    ]
+   }
+  },
+  {
+   "path": "art/road/left-straight.webp",
+   "role": "road-tile",
+   "size": [
+    384,
+    384
+   ],
+   "sha256": "0e00a45beae849abe68949ac165016741867e43da45f7718dc5486794dfb6a0a",
+   "bytes": 2188,
+   "source": {
+    "path": "art/road/left-straight.png",
+    "sha256": "dab6f83f0925e27222ed93ccf58f7aa965769e79fdcb578cf6d3f4a35a35a491",
+    "pixels": [
+     384,
+     384
+    ]
+   }
+  },
+  {
+   "path": "art/vehicle/overhead.webp",
+   "role": "vehicle-master",
+   "size": [
+    252,
+    512
+   ],
+   "sha256": "ff70080b8845108fb354f15e7c396bfa1765d26507b8c8888e956e3995d116c5",
+   "bytes": 34610,
+   "source": {
+    "path": "art/vehicle/overhead.png",
+    "sha256": "1ac80487ddeb1743b0e66c54a8e30b907fecce2656cdbb71e0bb3115c87ec7f0",
+    "pixels": [
+     663,
+     1347
+    ]
+   }
+  },
+  {
+   "path": "art/vehicle/straight.webp",
+   "role": "vehicle-state",
+   "size": [
+    512,
+    512
+   ],
+   "sha256": "f33fe3afe04ac9f0faee01b96b2faf4b20b7b45431f93cbedfef901d252771fa",
+   "bytes": 23620,
+   "source": {
+    "path": "art/vehicle/straight.png",
+    "sha256": "b1ec7a23f4717a53375a46e3c005b29b74bab1c86ac1856fbb0de9048ce641ab",
+    "pixels": [
+     1630,
+     1630
+    ]
+   }
+  },
+  {
+   "path": "art/vehicle/left.webp",
+   "role": "vehicle-state",
+   "size": [
+    512,
+    512
+   ],
+   "sha256": "855c668faac98548b74b9f149243104463519f2a79c1e0b664047387f62c8dad",
+   "bytes": 24032,
+   "source": {
+    "path": "art/vehicle/left.png",
+    "sha256": "7f8f4c615dbd3b83edf829cea943d7a5fb5eb43e471368b83beb053bc2633c04",
+    "pixels": [
+     1630,
+     1630
+    ]
+   }
+  },
+  {
+   "path": "art/vehicle/right.webp",
+   "role": "vehicle-state",
+   "size": [
+    512,
+    512
+   ],
+   "sha256": "e7046a6c1b5e980057615faf1739692042acd8a27e017007859184f0d3dde624",
+   "bytes": 24242,
+   "source": {
+    "path": "art/vehicle/right.png",
+    "sha256": "d14615ed81a90f0d1c8265b47e8db5572e10a69558a8c262a1d24027c010bc34",
+    "pixels": [
+     1630,
+     1630
+    ]
+   }
+  },
+  {
+   "path": "art/vehicle/brake.webp",
+   "role": "vehicle-state",
+   "size": [
+    512,
+    512
+   ],
+   "sha256": "a4452dffe05a60af4e1c1cbadf99258a30fc7bcd0ad846276da628a79f603783",
+   "bytes": 22782,
+   "source": {
+    "path": "art/vehicle/brake.png",
+    "sha256": "e7041eb21017acbf85290a2c139c04549d0905c79e03b2407d2ff3e7db635ae3",
+    "pixels": [
+     1630,
+     1630
+    ]
+   }
+  },
+  {
+   "path": "art/markers/red-octagon.webp",
+   "role": "signal-or-priority",
+   "nameAr": "إشارة ثمانية",
+   "size": [
+    436,
+    436
+   ],
+   "sha256": "fba876b0a3c785641b79e53436c73b469aa8847d9658e99ec65b3a44355474a5",
+   "bytes": 39428,
+   "source": {
+    "path": "art/markers/red-octagon.png",
+    "sha256": "8a1bdf396a39b85e9247e9c768537f21d194d12f938e77044d9c290980746b44",
+    "pixels": [
+     436,
+     436
+    ]
+   }
+  },
+  {
+   "path": "art/markers/sage-circle.webp",
+   "role": "signal-or-priority",
+   "nameAr": "إشارة دائرية",
+   "size": [
+    427,
+    428
+   ],
+   "sha256": "75ede6d37607addd55c78c1decb1079f92a79ef802a9bc104979336a9da7b4d6",
+   "bytes": 38614,
+   "source": {
+    "path": "art/markers/sage-circle.png",
+    "sha256": "faf655f7b199b67db8b815f6b968d6338f8dac387d9fd88efd81d85b8232e8d1",
+    "pixels": [
+     427,
+     428
+    ]
+   }
+  },
+  {
+   "path": "art/markers/amber-triangle.webp",
+   "role": "signal-or-priority",
+   "nameAr": "إشارة مثلثة",
+   "size": [
+    462,
+    409
+   ],
+   "sha256": "32dc7b5b4b3952d923eec64bfb54113a5a5134149d51b3f6640677c15175d7fc",
+   "bytes": 30626,
+   "source": {
+    "path": "art/markers/amber-triangle.png",
+    "sha256": "4a10e6bbadfd4c0d3977bc8a0fa92b8c38ecc33dd08d85e2ab7b9bfd5285290d",
+    "pixels": [
+     462,
+     409
+    ]
+   }
+  },
+  {
+   "path": "art/markers/neutral.webp",
+   "role": "signal-or-priority",
+   "nameAr": "لا إشارة",
+   "size": [
+    466,
+    458
+   ],
+   "sha256": "6563f9a01aba2599b05ba5f78811552912996a9a5c525d6be451408ac7f40361",
+   "bytes": 31348,
+   "source": {
+    "path": "art/markers/neutral.png",
+    "sha256": "6b169c2f7b0ed5db89eed79ae213fb9118c7b98f171ec16b4e2ce435134dc88b",
+    "pixels": [
+     466,
+     458
+    ]
+   }
+  },
+  {
+   "path": "art/markers/steering-priority.webp",
+   "role": "signal-or-priority",
+   "nameAr": "أولوية القيادة",
+   "size": [
+    437,
+    444
+   ],
+   "sha256": "9c2c09d502c3413c6ad7180fb850d9401515969ee88f9eec033325eb049e32b1",
+   "bytes": 39194,
+   "source": {
+    "path": "art/markers/steering-priority.png",
+    "sha256": "304e095042b4729a0fc54d52008f73069dec28207ec9c6a44b144efa81b875b0",
+    "pixels": [
+     437,
+     444
+    ]
+   }
+  },
+  {
+   "path": "art/markers/signal-priority.webp",
+   "role": "signal-or-priority",
+   "nameAr": "أولوية الإشارة",
+   "size": [
+    446,
+    449
+   ],
+   "sha256": "f1b59bdb19203e3788f94ad94b943539aa9008e240bd0240a9caa465d7b499da",
+   "bytes": 39766,
+   "source": {
+    "path": "art/markers/signal-priority.png",
+    "sha256": "d2b2b03d957d07be00914f8f46e8fb332e9358f913c9e4fc83d79fe6d4834e53",
+    "pixels": [
+     446,
+     449
+    ]
+   }
+  }
+ ]
+}

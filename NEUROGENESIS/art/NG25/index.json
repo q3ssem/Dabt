@@ -1,0 +1,528 @@
+{
+ "game": "NG25",
+ "revision": "ART_R01",
+ "status": "ART_FOR_INTEGRATION_REVIEW",
+ "manifestSha256": "1b9c06335a49c1e4ef6bc2fb3e272580c46567b679242ef82f499adf871085bb",
+ "integration": {
+  "notes": "The timeline receives generated durations and deadlines as UI. Event pictures are reserved visual affordances until dynamic scenarios specify them. Never put undisclosed events into the displayed score."
+ },
+ "applicationNotes": null,
+ "assets": [
+  {
+   "path": "art/board.webp",
+   "role": "board",
+   "size": [
+    768,
+    1024
+   ],
+   "sha256": "80443492def8784ff5f88793272a4e1d2954baefa02bed129386bf422e9a4a6f",
+   "bytes": 136434,
+   "source": {
+    "path": "art/board.png",
+    "sha256": "802287cde0475d5926c597a2bc3a27598f2fc67ca89ed2740bb65ff965768f89",
+    "pixels": [
+     1086,
+     1448
+    ]
+   }
+  },
+  {
+   "path": "art/tasks/00-grain.webp",
+   "role": "task",
+   "index": 0,
+   "nameAr": "حبوب",
+   "size": [
+    441,
+    478
+   ],
+   "sha256": "74377f01887acdb00b78d56e36eddc27d5a8cfe38800f0c49c8756db019a4ebd",
+   "bytes": 57278,
+   "source": {
+    "path": "art/tasks/00-grain.png",
+    "sha256": "1dcb8638f4ae0ec7c25905a4181635f8f997788ee8f556e3ff9d70729cda143a",
+    "pixels": [
+     441,
+     478
+    ]
+   }
+  },
+  {
+   "path": "art/tasks/01-medical.webp",
+   "role": "task",
+   "index": 1,
+   "nameAr": "صندوق إسعاف",
+   "size": [
+    442,
+    478
+   ],
+   "sha256": "7d9a048eecda0376cf42db4d3022af4be42c8cfa1d51fe25406a2a2a474b2b93",
+   "bytes": 52374,
+   "source": {
+    "path": "art/tasks/01-medical.png",
+    "sha256": "b292068c0277ca5fec546c9342f5856a91aff53f6f8cad946042cfcaf48d7459",
+    "pixels": [
+     442,
+     478
+    ]
+   }
+  },
+  {
+   "path": "art/tasks/02-barrel.webp",
+   "role": "task",
+   "index": 2,
+   "nameAr": "برميل ماء",
+   "size": [
+    443,
+    478
+   ],
+   "sha256": "59b5c937f79639ec3d1499ce003aff4dd6600591026b24dd38e799d5c94dc6b8",
+   "bytes": 56788,
+   "source": {
+    "path": "art/tasks/02-barrel.png",
+    "sha256": "af45cf76c9885843ce5da9845766d97ae9f8b219788eb08aa78633f17cdee6b9",
+    "pixels": [
+     443,
+     478
+    ]
+   }
+  },
+  {
+   "path": "art/tasks/03-wood.webp",
+   "role": "task",
+   "index": 3,
+   "nameAr": "حطب",
+   "size": [
+    441,
+    478
+   ],
+   "sha256": "b1d775f5e62e17c143608f2c5be0fa5f8f2ea79c311425b666da81cdbc170728",
+   "bytes": 55410,
+   "source": {
+    "path": "art/tasks/03-wood.png",
+    "sha256": "8f4cd8b6d04db1e34153cfc9ac29d76fbc349872c0843c18eb53094c8a0f021d",
+    "pixels": [
+     441,
+     478
+    ]
+   }
+  },
+  {
+   "path": "art/tasks/04-tents.webp",
+   "role": "task",
+   "index": 4,
+   "nameAr": "خيام",
+   "size": [
+    442,
+    478
+   ],
+   "sha256": "5e903a4b69ebeaf8d05a5d2df0db7f56d175cd2c48bd45be1d6df3fdf3117a7a",
+   "bytes": 52848,
+   "source": {
+    "path": "art/tasks/04-tents.png",
+    "sha256": "825fd72be17823276e302987319efacbda3a3844b7277d5340df6947b4640298",
+    "pixels": [
+     442,
+     478
+    ]
+   }
+  },
+  {
+   "path": "art/tasks/05-harness.webp",
+   "role": "task",
+   "index": 5,
+   "nameAr": "عُدّة ركوب",
+   "size": [
+    442,
+    478
+   ],
+   "sha256": "ac1dbb9d03be992abaa81c6a87e187ddaa75fb9dab92742c471ed88c6438d02b",
+   "bytes": 54390,
+   "source": {
+    "path": "art/tasks/05-harness.png",
+    "sha256": "43cd01cf0f9372944cc3f21ea2db1923b3d290a979d969872f8d3f4690665108",
+    "pixels": [
+     442,
+     478
+    ]
+   }
+  },
+  {
+   "path": "art/tasks/06-oil.webp",
+   "role": "task",
+   "index": 6,
+   "nameAr": "جرة زيت",
+   "size": [
+    449,
+    444
+   ],
+   "sha256": "079ea906aed516d2c815cb79305bc131a34b045816e0ef38cbb7f1204d569422",
+   "bytes": 49362,
+   "source": {
+    "path": "art/tasks/06-oil.png",
+    "sha256": "abbd509e41943f0ff3ffb42b9da86b3d95f426509a691478fce7eee9f3984682",
+    "pixels": [
+     449,
+     444
+    ]
+   }
+  },
+  {
+   "path": "art/tasks/07-tools.webp",
+   "role": "task",
+   "index": 7,
+   "nameAr": "أدوات إصلاح",
+   "size": [
+    449,
+    444
+   ],
+   "sha256": "fc3bcfbc4db488f67413f421c95d493b523cd483744ff742b70ab9a30a3971ed",
+   "bytes": 52718,
+   "source": {
+    "path": "art/tasks/07-tools.png",
+    "sha256": "4b75ba6a9980778ce7645970bced07bcce82622b2fcdc32784208a04be4519f5",
+    "pixels": [
+     449,
+     444
+    ]
+   }
+  },
+  {
+   "path": "art/tasks/08-dates.webp",
+   "role": "task",
+   "index": 8,
+   "nameAr": "سلة تمر",
+   "size": [
+    449,
+    444
+   ],
+   "sha256": "22ff70ad2908c7183aeef764241afc25ad2c8e6ea95c99fe5b03147ad7002946",
+   "bytes": 52926,
+   "source": {
+    "path": "art/tasks/08-dates.png",
+    "sha256": "5cd6ee0dc962d789cb6c98f7e71330ab834c6346ed7a867d013bf3e57a738d28",
+    "pixels": [
+     449,
+     444
+    ]
+   }
+  },
+  {
+   "path": "art/tasks/09-rope.webp",
+   "role": "task",
+   "index": 9,
+   "nameAr": "حبال",
+   "size": [
+    449,
+    445
+   ],
+   "sha256": "1b3d56c071543c5fb3d3e393da7b3d2db6bfdde28a094611456e3b4866adbe4c",
+   "bytes": 52498,
+   "source": {
+    "path": "art/tasks/09-rope.png",
+    "sha256": "08a03de6d391b60e896475938c91b9867da64ac497b85e872576819d07118056",
+    "pixels": [
+     449,
+     445
+    ]
+   }
+  },
+  {
+   "path": "art/tasks/10-blankets.webp",
+   "role": "task",
+   "index": 10,
+   "nameAr": "بطانيات",
+   "size": [
+    449,
+    446
+   ],
+   "sha256": "7db413272c764885ec62a158483c1b099d89696f6ef1a94ea80a7cce4b5cf2b3",
+   "bytes": 52972,
+   "source": {
+    "path": "art/tasks/10-blankets.png",
+    "sha256": "6d00ff30d942c34a7d56f9aa3d258c0b6ac8dfc5ec2cc58892560e40d11eb99a",
+    "pixels": [
+     449,
+     446
+    ]
+   }
+  },
+  {
+   "path": "art/tasks/11-skins.webp",
+   "role": "task",
+   "index": 11,
+   "nameAr": "قرب ماء",
+   "size": [
+    449,
+    445
+   ],
+   "sha256": "a1b84a4fa57d7865eb9b1561105bd326b61fce545aee782cce1617940829c707",
+   "bytes": 52374,
+   "source": {
+    "path": "art/tasks/11-skins.png",
+    "sha256": "653bf3613431143032c2511e48cc33f9dc1a67d8a0a5abab83ae99333e4d8b7a",
+    "pixels": [
+     449,
+     445
+    ]
+   }
+  },
+  {
+   "path": "art/resources/00-time.webp",
+   "role": "resource-symbol",
+   "index": 0,
+   "nameAr": "وقت",
+   "size": [
+    482,
+    480
+   ],
+   "sha256": "903d40f5dd6c90674ea269821cb46a94b3461f690d37815ba7d4f2053709be48",
+   "bytes": 38968,
+   "source": {
+    "path": "art/resources/00-time.png",
+    "sha256": "4369f056051071d909251c83e0a2aa00ee95818980a7df59517c4a156c0ac35e",
+    "pixels": [
+     482,
+     480
+    ]
+   }
+  },
+  {
+   "path": "art/resources/01-weight.webp",
+   "role": "resource-symbol",
+   "index": 1,
+   "nameAr": "قدرة حمل",
+   "size": [
+    487,
+    480
+   ],
+   "sha256": "a39e4d2d6998748b8887487fc91e0e39c7d4bd3174e0d4d67b500853a322bfa0",
+   "bytes": 39100,
+   "source": {
+    "path": "art/resources/01-weight.png",
+    "sha256": "8c9766c95ce873c4f8e77bba3cb4528d7cc7d1e1983f5aa21c17050748997ffc",
+    "pixels": [
+     487,
+     480
+    ]
+   }
+  },
+  {
+   "path": "art/resources/02-value.webp",
+   "role": "resource-symbol",
+   "index": 2,
+   "nameAr": "قيمة",
+   "size": [
+    480,
+    476
+   ],
+   "sha256": "40d8a18a82dec0c392a8796b9dfe995a66c38588753e060eb465a3cd4bb23add",
+   "bytes": 37368,
+   "source": {
+    "path": "art/resources/02-value.png",
+    "sha256": "c925da19f1a5be32e06758b887976991d3cf055a97b93ab94446a5245bdd4cc9",
+    "pixels": [
+     480,
+     476
+    ]
+   }
+  },
+  {
+   "path": "art/resources/03-workers.webp",
+   "role": "resource-symbol",
+   "index": 3,
+   "nameAr": "عاملون",
+   "size": [
+    486,
+    484
+   ],
+   "sha256": "c772ec3f71605d25a48674d5ec4615c77fd1b3cc612ce7d8979e6aa5b279846f",
+   "bytes": 41068,
+   "source": {
+    "path": "art/resources/03-workers.png",
+    "sha256": "95427f23596d1b8ade562f50207c33e01a448c11b51f39dadeb166cea18aa383",
+    "pixels": [
+     486,
+     484
+    ]
+   }
+  },
+  {
+   "path": "art/resources/04-water.webp",
+   "role": "resource-symbol",
+   "index": 4,
+   "nameAr": "ماء",
+   "size": [
+    486,
+    484
+   ],
+   "sha256": "cb9b5cf91fdcf4b4333ef39ef699f7d0178a115f553ab162c3f273b773c55973",
+   "bytes": 36156,
+   "source": {
+    "path": "art/resources/04-water.png",
+    "sha256": "6e1a341c3fcc36834b708cfb63087e8b003f5143fcda59b72226211e5063c844",
+    "pixels": [
+     486,
+     484
+    ]
+   }
+  },
+  {
+   "path": "art/resources/05-package.webp",
+   "role": "resource-symbol",
+   "index": 5,
+   "nameAr": "مؤن",
+   "size": [
+    489,
+    485
+   ],
+   "sha256": "87ab0546cc7bdc63f83e045e44dcc496c312d43debcd0487cf68b22c36e14735",
+   "bytes": 39728,
+   "source": {
+    "path": "art/resources/05-package.png",
+    "sha256": "acad0d183085273bf082382f0f540b32d9da4363ed250b4d7a67f03f8e230f7d",
+    "pixels": [
+     489,
+     485
+    ]
+   }
+  },
+  {
+   "path": "art/events/00-delay.webp",
+   "role": "event-art",
+   "index": 0,
+   "nameAr": "تأخير",
+   "size": [
+    359,
+    482
+   ],
+   "sha256": "7fc8fd2b40ec5870f5b492e855206e3b131ba3190aff406f51d1fe57a461fd7a",
+   "bytes": 38656,
+   "source": {
+    "path": "art/events/00-delay.png",
+    "sha256": "20dc6f3d01340773330a55f788430b190a79ac0a820f7efbf12a958cef27452e",
+    "pixels": [
+     359,
+     482
+    ]
+   }
+  },
+  {
+   "path": "art/events/01-blocked.webp",
+   "role": "event-art",
+   "index": 1,
+   "nameAr": "إغلاق ممر",
+   "size": [
+    358,
+    482
+   ],
+   "sha256": "d23248aac89a29fb68b19e76fbca0393630ebc59832e49891e51d2160341dfb6",
+   "bytes": 38474,
+   "source": {
+    "path": "art/events/01-blocked.png",
+    "sha256": "4c0aed5e87a9e5ff68f25785da56796319d48f1646e7257c83f77cd9a26368a7",
+    "pixels": [
+     358,
+     482
+    ]
+   }
+  },
+  {
+   "path": "art/events/02-arrival.webp",
+   "role": "event-art",
+   "index": 2,
+   "nameAr": "وصول عربة",
+   "size": [
+    359,
+    482
+   ],
+   "sha256": "254b36a6f710c4d02b3371a5d57959d51458b9246d5f0c54fde3b19a3e6c6b70",
+   "bytes": 41148,
+   "source": {
+    "path": "art/events/02-arrival.png",
+    "sha256": "2f7b075a6d45b38abb29a11dd88392ec7eda5aed7a50ce60739fd2834a0e222d",
+    "pixels": [
+     359,
+     482
+    ]
+   }
+  },
+  {
+   "path": "art/events/03-storm.webp",
+   "role": "event-art",
+   "index": 3,
+   "nameAr": "عاصفة",
+   "size": [
+    359,
+    483
+   ],
+   "sha256": "4d4572f3c61a68619b8da46c50571cf39a97861614c8aab8cfbfa760e050dc79",
+   "bytes": 39668,
+   "source": {
+    "path": "art/events/03-storm.png",
+    "sha256": "347aa8cec7de63b237b02f6b51dbbe20577173ebc9f2115542445daa2c70475b",
+    "pixels": [
+     359,
+     483
+    ]
+   }
+  },
+  {
+   "path": "art/events/04-supply.webp",
+   "role": "event-art",
+   "index": 4,
+   "nameAr": "مؤن إضافية",
+   "size": [
+    359,
+    483
+   ],
+   "sha256": "b02b6d0c33b24a4bc5247e3a4a0a344a21a119b3d8ce095691c5dc00219ea439",
+   "bytes": 39632,
+   "source": {
+    "path": "art/events/04-supply.png",
+    "sha256": "4974c6a3f6d3aeec3cd5aacad025476abab10b23b8f4c8fc27a81a20882a80f9",
+    "pixels": [
+     359,
+     483
+    ]
+   }
+  },
+  {
+   "path": "art/events/05-repair.webp",
+   "role": "event-art",
+   "index": 5,
+   "nameAr": "إصلاح جسر",
+   "size": [
+    358,
+    483
+   ],
+   "sha256": "f67472352dd5ea3dba99ce034702e925ffca8dd75612236df2da00025e71e90d",
+   "bytes": 41800,
+   "source": {
+    "path": "art/events/05-repair.png",
+    "sha256": "f09f3025ee9a5e50582f489593e5b053f8f72892de05237299dc89d0c6b509dd",
+    "pixels": [
+     358,
+     483
+    ]
+   }
+  },
+  {
+   "path": "art/timeline-material.webp",
+   "role": "timeline",
+   "size": [
+    717,
+    130
+   ],
+   "sha256": "355f5cd3258ef2c29a277698a456ff6b6ebf1839c2ad08f8750ee52a560c8c13",
+   "bytes": 9266,
+   "source": {
+    "path": "art/timeline-material.png",
+    "sha256": "5dd2ceb74f746c0a519f86c735429e53819c8156a4b349df4ea573050daac4d4",
+    "pixels": [
+     717,
+     130
+    ]
+   }
+  }
+ ]
+}

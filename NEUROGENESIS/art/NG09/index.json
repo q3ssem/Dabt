@@ -1,0 +1,329 @@
+{
+ "game": "NG09",
+ "revision": "ART_R01",
+ "status": "ART_FOR_INTEGRATION_REVIEW",
+ "manifestSha256": "87eb353947a261467ba63453d24646771d271c4c2427bf141cafc469fa8a1770",
+ "integration": {
+  "gridSize": 4,
+  "axes": [
+   "x",
+   "y"
+  ],
+  "notes": "Draw interaction geometry from the model. Diagonal face is instructional and does not change the current fold generator."
+ },
+ "applicationNotes": null,
+ "assets": [
+  {
+   "path": "art/board.webp",
+   "role": "board",
+   "size": [
+    683,
+    1024
+   ],
+   "sha256": "cb7ae686e6e20931a619484acbf1aa2c9322ddf0e9ace65354452963b14e951a",
+   "bytes": 51980,
+   "source": {
+    "path": "art/board.png",
+    "sha256": "3594bf3e0ce2a778101312ffc3a146625ec2ebef5c05cd90b9d9b14b9e430e65",
+    "pixels": [
+     1024,
+     1536
+    ]
+   }
+  },
+  {
+   "path": "art/design/paper-front.webp",
+   "role": "art-part",
+   "nameAr": "وجه الورقة",
+   "size": [
+    424,
+    423
+   ],
+   "sha256": "918e6591a40d5ddbfb3606abb24740b646fea751b7502bdda5d39ea6f94ca714",
+   "bytes": 30660,
+   "source": {
+    "path": "art/design/paper-front.png",
+    "sha256": "9f7aa644876b88e2d8d67cd5d62b90f3992c7dd336f5eb754762b96ee863ebd5",
+    "pixels": [
+     424,
+     423
+    ]
+   }
+  },
+  {
+   "path": "art/design/paper-back.webp",
+   "role": "art-part",
+   "nameAr": "ظهر الورقة",
+   "size": [
+    457,
+    288
+   ],
+   "sha256": "9dfb8b2e022e59a148adb950efdf144683e276184d408f9e6dfac222acc0417f",
+   "bytes": 28098,
+   "source": {
+    "path": "art/design/paper-back.png",
+    "sha256": "ee2996fe9b6f09ebd8954f2826222589855cb14c1e3d5e09872a019b393994e8",
+    "pixels": [
+     457,
+     288
+    ]
+   }
+  },
+  {
+   "path": "art/design/punched-hole.webp",
+   "role": "art-part",
+   "nameAr": "حافة الثقب",
+   "size": [
+    403,
+    415
+   ],
+   "sha256": "a847cc0b67f838f8485a0d5ee24e3871d60caaffa1b1a51b48b1edbe988c1d0b",
+   "bytes": 25010,
+   "source": {
+    "path": "art/design/punched-hole.png",
+    "sha256": "5ab04d34e0a8fdf8dd5e9f01cb5d33599f3cf8f3692f809ded97e7fc0a7f7af0",
+    "pixels": [
+     403,
+     415
+    ]
+   }
+  },
+  {
+   "path": "art/design/fold.webp",
+   "role": "art-part",
+   "nameAr": "إشارة الطي",
+   "size": [
+    285,
+    175
+   ],
+   "sha256": "029e7a9147096db6b4750d45eb256f52306bc54a2c152504dd11970dcd709bfa",
+   "bytes": 8404,
+   "source": {
+    "path": "art/design/fold.png",
+    "sha256": "e15d2b63bbc4277ee7cd348aff4e7cc9be94d02f520f407a7565a68f8d0188c0",
+    "pixels": [
+     285,
+     175
+    ]
+   }
+  },
+  {
+   "path": "art/design/punch.webp",
+   "role": "art-part",
+   "nameAr": "أداة الثقب",
+   "size": [
+    408,
+    440
+   ],
+   "sha256": "b7314d538e9f46ca930f8ce117c010a16137fb9b99549bcb8a5c9a8f6a4f2ec8",
+   "bytes": 16910,
+   "source": {
+    "path": "art/design/punch.png",
+    "sha256": "4fc1049ed001c8ea02f340e10fd9033777ec619674350621f7f62f6c2ec85e58",
+    "pixels": [
+     408,
+     440
+    ]
+   }
+  },
+  {
+   "path": "art/design/open.webp",
+   "role": "art-part",
+   "nameAr": "إشارة الفتح",
+   "size": [
+    433,
+    118
+   ],
+   "sha256": "4e0b4c46ee591a6ccdd4623e9708b9685757003f7762ba952651a7c0835f9eaf",
+   "bytes": 7580,
+   "source": {
+    "path": "art/design/open.png",
+    "sha256": "f7d45190f1eaaa8d3888d325e1f2d0c705b699cc7005c4446b7e1fc58f8b23d9",
+    "pixels": [
+     433,
+     118
+    ]
+   }
+  },
+  {
+   "path": "art/surfaces/open-board.webp",
+   "role": "paper-board",
+   "size": [
+    424,
+    423
+   ],
+   "sha256": "918e6591a40d5ddbfb3606abb24740b646fea751b7502bdda5d39ea6f94ca714",
+   "bytes": 30660,
+   "source": {
+    "path": "art/surfaces/open-board.png",
+    "sha256": "9f7aa644876b88e2d8d67cd5d62b90f3992c7dd336f5eb754762b96ee863ebd5",
+    "pixels": [
+     424,
+     423
+    ]
+   }
+  },
+  {
+   "path": "art/surfaces/folded-board.webp",
+   "role": "paper-board",
+   "size": [
+    457,
+    288
+   ],
+   "sha256": "9dfb8b2e022e59a148adb950efdf144683e276184d408f9e6dfac222acc0417f",
+   "bytes": 28098,
+   "source": {
+    "path": "art/surfaces/folded-board.png",
+    "sha256": "ee2996fe9b6f09ebd8954f2826222589855cb14c1e3d5e09872a019b393994e8",
+    "pixels": [
+     457,
+     288
+    ]
+   }
+  },
+  {
+   "path": "art/faces/front-square.webp",
+   "role": "fold-face",
+   "size": [
+    384,
+    384
+   ],
+   "sha256": "24adc4bad0792e9b7fd9189424e5925941901d84ffa215430106dc089b084e4f",
+   "bytes": 10840,
+   "source": {
+    "path": "art/faces/front-square.png",
+    "sha256": "5a661b538568ecef1b760d9ca3cd5c3dc9934f69d9b65f24ae2379ab047cdda4",
+    "pixels": [
+     384,
+     384
+    ]
+   }
+  },
+  {
+   "path": "art/faces/back-square.webp",
+   "role": "fold-face",
+   "size": [
+    384,
+    384
+   ],
+   "sha256": "a0c2bf965c3a19993128b1441d8361466ac6f3fcd10825ed0b375723c043d5b9",
+   "bytes": 15872,
+   "source": {
+    "path": "art/faces/back-square.png",
+    "sha256": "0f619c02e4c415d4e12e3f1a7a599da7544e3cf4a6163d02ca704cfd7c54a14b",
+    "pixels": [
+     384,
+     384
+    ]
+   }
+  },
+  {
+   "path": "art/faces/front-x.webp",
+   "role": "fold-face",
+   "size": [
+    384,
+    384
+   ],
+   "sha256": "7dfe57cd8e0aa1464cb3e40da4f5037b4e81d93416885768b58f4da781a69e03",
+   "bytes": 5706,
+   "source": {
+    "path": "art/faces/front-x.png",
+    "sha256": "8921341698d0879b767563ecb7b32eb23e904ea5613daecf83502ff6d2917da9",
+    "pixels": [
+     384,
+     384
+    ]
+   }
+  },
+  {
+   "path": "art/faces/back-x.webp",
+   "role": "fold-face",
+   "size": [
+    384,
+    384
+   ],
+   "sha256": "440d18b0af65b55095d3562ff213be25ecbf06cbb62a82cf6cbd3536ea37129d",
+   "bytes": 7506,
+   "source": {
+    "path": "art/faces/back-x.png",
+    "sha256": "f242d181c358b92724389e9041b496d15073ee3c355a5a7b6bef665e8dddf703",
+    "pixels": [
+     384,
+     384
+    ]
+   }
+  },
+  {
+   "path": "art/faces/front-y.webp",
+   "role": "fold-face",
+   "size": [
+    384,
+    384
+   ],
+   "sha256": "a3ff5e5743ca1604511a82c089d051ebe0f0117b312135b04162048a222c48f7",
+   "bytes": 5746,
+   "source": {
+    "path": "art/faces/front-y.png",
+    "sha256": "2cee5821fad71c9d2d1e3f9ea6bf64df0ec49c1fac6083ae40e899e8c442c984",
+    "pixels": [
+     384,
+     384
+    ]
+   }
+  },
+  {
+   "path": "art/faces/back-y.webp",
+   "role": "fold-face",
+   "size": [
+    384,
+    384
+   ],
+   "sha256": "606b47749443011763c07048b21f1090bfd2f9f2d2cd162441a2b3bd64d5d5bb",
+   "bytes": 7726,
+   "source": {
+    "path": "art/faces/back-y.png",
+    "sha256": "3f974e0d2a0a6299394eae6c13848bf23a6431cd525b57fff0e0e651d4498456",
+    "pixels": [
+     384,
+     384
+    ]
+   }
+  },
+  {
+   "path": "art/faces/back-quarter.webp",
+   "role": "fold-face",
+   "size": [
+    384,
+    384
+   ],
+   "sha256": "e4be84052b2930de45f8b6c672c21b4960b9531d5b4e92361fd055c1a5fe5931",
+   "bytes": 4250,
+   "source": {
+    "path": "art/faces/back-quarter.png",
+    "sha256": "fb0a1541edbdaeeae38827143839702db26da66ad5674b692dd0aa7ebb36d482",
+    "pixels": [
+     384,
+     384
+    ]
+   }
+  },
+  {
+   "path": "art/faces/back-diagonal-demo.webp",
+   "role": "fold-face",
+   "size": [
+    384,
+    384
+   ],
+   "sha256": "50d776481431eb65a2295f3cd2ed9c72b735132bae8680f95b14e3a94f0bc9c1",
+   "bytes": 7828,
+   "source": {
+    "path": "art/faces/back-diagonal-demo.png",
+    "sha256": "ab42926ff16abf97b4f6069fd2719c351092ba4f234a6bcfafb4cf81168ae550",
+    "pixels": [
+     384,
+     384
+    ]
+   }
+  }
+ ]
+}

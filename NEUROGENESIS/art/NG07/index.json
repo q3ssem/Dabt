@@ -1,0 +1,402 @@
+{
+ "game": "NG07",
+ "revision": "ART_R01",
+ "status": "ART_FOR_INTEGRATION_REVIEW",
+ "manifestSha256": "ea39462d4009fdde3b325a09ade17798acce6d91df332ac6a541f2c4e1522050",
+ "integration": null,
+ "applicationNotes": null,
+ "assets": [
+  {
+   "path": "art/landmarks/lighthouse.webp",
+   "role": "landmark",
+   "id": "lighthouse",
+   "nameAr": "منارة",
+   "size": [
+    433,
+    492
+   ],
+   "sha256": "b34ff02736100c453b60835adf5b5f9bc1bd45313bf686a7a449e158990eaf38",
+   "bytes": 33360,
+   "source": {
+    "path": "NG07/art/landmarks/lighthouse.png",
+    "sha256": "089b62bd1ccd65e178fdc693cd1aa05bba28d4ab4dd41499c6d4065725abcf1b",
+    "pixels": [
+     433,
+     492
+    ]
+   }
+  },
+  {
+   "path": "art/landmarks/mountain.webp",
+   "role": "landmark",
+   "id": "mountain",
+   "nameAr": "جبل",
+   "size": [
+    496,
+    408
+   ],
+   "sha256": "17b40d2896cbce73570c3f6c0da6033b9b5d37f7bc5ef51598cf71e08345251c",
+   "bytes": 46196,
+   "source": {
+    "path": "NG07/art/landmarks/mountain.png",
+    "sha256": "fce58958164459040d10af40eca3efc9ba9302e9311f66b7af4a54cfc201d7af",
+    "pixels": [
+     496,
+     408
+    ]
+   }
+  },
+  {
+   "path": "art/landmarks/bridge.webp",
+   "role": "landmark",
+   "id": "bridge",
+   "nameAr": "جسر",
+   "size": [
+    492,
+    353
+   ],
+   "sha256": "7f553872f69ccef88ee15d89569591dc40cd8c82ffed102e26acc33e7b2e8ce9",
+   "bytes": 40956,
+   "source": {
+    "path": "NG07/art/landmarks/bridge.png",
+    "sha256": "514bea5d55540f3f8c2b2a4eea6ebbc7ed1429ed5242db23820c7e03f83d3530",
+    "pixels": [
+     492,
+     353
+    ]
+   }
+  },
+  {
+   "path": "art/landmarks/tower.webp",
+   "role": "landmark",
+   "id": "tower",
+   "nameAr": "برج",
+   "size": [
+    450,
+    458
+   ],
+   "sha256": "8fe3cc9693a23a3187bb98706957f3824aa151b30286c3290e6ab39c0a516735",
+   "bytes": 41734,
+   "source": {
+    "path": "NG07/art/landmarks/tower.png",
+    "sha256": "24c808e62eb2ce8bdd3fb2dbc409272989f1b79badbe718a5bd3b79ca422781e",
+    "pixels": [
+     450,
+     458
+    ]
+   }
+  },
+  {
+   "path": "art/landmarks/palm.webp",
+   "role": "landmark",
+   "id": "palm",
+   "nameAr": "نخلة",
+   "size": [
+    358,
+    468
+   ],
+   "sha256": "9f5d04aeced82b5f96328ff3f09001695addf03865cb4f2ffbdc219629d66156",
+   "bytes": 43610,
+   "source": {
+    "path": "NG07/art/landmarks/palm.png",
+    "sha256": "b374ec8f39e37c40e24e774b613e4d386c2c173c43377d6951f2458d686c0255",
+    "pixels": [
+     358,
+     468
+    ]
+   }
+  },
+  {
+   "path": "art/landmarks/bay.webp",
+   "role": "landmark",
+   "id": "bay",
+   "nameAr": "خليج",
+   "size": [
+    512,
+    365
+   ],
+   "sha256": "fae46ca3f758b83dde62438599a48a6d972ef48b30e59d419fd9c746e3dd5028",
+   "bytes": 48056,
+   "source": {
+    "path": "NG07/art/landmarks/bay.png",
+    "sha256": "075704233d70c298d72a169d6be48a89c2eb4e2ac94e6c44232e1f7c4c0d9dcf",
+    "pixels": [
+     519,
+     370
+    ]
+   }
+  },
+  {
+   "path": "art/landmarks/dome.webp",
+   "role": "landmark",
+   "id": "dome",
+   "nameAr": "قبة",
+   "size": [
+    423,
+    462
+   ],
+   "sha256": "5978d3514ab6b634cd57ae7db13be4f43abbe5a1aaa37dd403a9f5ba86640460",
+   "bytes": 38376,
+   "source": {
+    "path": "NG07/art/landmarks/dome.png",
+    "sha256": "7b7ca486b8fb3ed5cfd7e0fc331ed83139392e7da0d1b5e91dbc9a2311c689ad",
+    "pixels": [
+     423,
+     462
+    ]
+   }
+  },
+  {
+   "path": "art/landmarks/gate.webp",
+   "role": "landmark",
+   "id": "gate",
+   "nameAr": "بوابة",
+   "size": [
+    458,
+    415
+   ],
+   "sha256": "511eab261f594c2753d4da4c5a1c3218200dd042a90d9c1e9ab53b8500e95bd3",
+   "bytes": 52724,
+   "source": {
+    "path": "NG07/art/landmarks/gate.png",
+    "sha256": "f31d3d9bd3b96802571c8da2bb807a1d583d1e9c8c074b17fd7f1c43fef32c70",
+    "pixels": [
+     458,
+     415
+    ]
+   }
+  },
+  {
+   "path": "art/landmarks/cedar.webp",
+   "role": "landmark",
+   "id": "cedar",
+   "nameAr": "أرز",
+   "size": [
+    486,
+    437
+   ],
+   "sha256": "ae0f56b1df3f18b86cb1d66b4a4e18558b89ef199303dd7192d2be303e224c0a",
+   "bytes": 47540,
+   "source": {
+    "path": "NG07/art/landmarks/cedar.png",
+    "sha256": "16c98758d5d8385a9374f06be7a51f0a75f82d664c5f669aea7c652add2ccafd",
+    "pixels": [
+     486,
+     437
+    ]
+   }
+  },
+  {
+   "path": "art/landmarks/waterfall.webp",
+   "role": "landmark",
+   "id": "waterfall",
+   "nameAr": "شلال",
+   "size": [
+    463,
+    351
+   ],
+   "sha256": "a6f53952d4fb559bf263e7b97bf80d0ee0134bed7bad8f27ef3bd8b14c99e597",
+   "bytes": 44420,
+   "source": {
+    "path": "NG07/art/landmarks/waterfall.png",
+    "sha256": "03f60eb33afe95c8831dd51b1dbefdee4c9ee1dbcc505886cdba6e978a548df8",
+    "pixels": [
+     463,
+     351
+    ]
+   }
+  },
+  {
+   "path": "art/landmarks/windmill.webp",
+   "role": "landmark",
+   "id": "windmill",
+   "nameAr": "طاحونة هواء",
+   "size": [
+    386,
+    472
+   ],
+   "sha256": "7fc431f0b559af7faee26c6f11ba36358cf788943d70dacbe972d16782238f00",
+   "bytes": 44408,
+   "source": {
+    "path": "NG07/art/landmarks/windmill.png",
+    "sha256": "81f99c644a5a4ac340a8c56bd0ac0085772e7b0524f9f787044cdbbf0f612362",
+    "pixels": [
+     386,
+     472
+    ]
+   }
+  },
+  {
+   "path": "art/landmarks/pyramid.webp",
+   "role": "landmark",
+   "id": "pyramid",
+   "nameAr": "هرم مدرّج",
+   "size": [
+    495,
+    378
+   ],
+   "sha256": "dd2ff3556e8bb854a516ef727826dd455e0b88bee2ec714951946b2ed1fc5b0a",
+   "bytes": 37410,
+   "source": {
+    "path": "NG07/art/landmarks/pyramid.png",
+    "sha256": "5d6d4ce3ee6d2916d09253db1afab92b09366c9a822ff6a986dc746cd0627a3b",
+    "pixels": [
+     495,
+     378
+    ]
+   }
+  },
+  {
+   "path": "art/cues/rotate-90.webp",
+   "role": "transform-cue",
+   "id": "rotate-90",
+   "nameAr": "دوران ٩٠° مع عقارب الساعة",
+   "size": [
+    271,
+    292
+   ],
+   "sha256": "9289cc33c6b641f8c91385a12506d1f3e84c4b754b99a4e72c91761e7e585bcf",
+   "bytes": 5908,
+   "source": {
+    "path": "NG07/art/cues/rotate-90.png",
+    "sha256": "28a636b75700ac49ac53f6bccb3f8d4f0648c1b3ceebe36f8a1c4552b88ee27d",
+    "pixels": [
+     271,
+     292
+    ]
+   }
+  },
+  {
+   "path": "art/cues/rotate-180.webp",
+   "role": "transform-cue",
+   "id": "rotate-180",
+   "nameAr": "دوران ١٨٠° مع عقارب الساعة",
+   "size": [
+    239,
+    465
+   ],
+   "sha256": "6a983f8dde3545e00304127b9d50568af923270ed1247f28ab29786a4268408e",
+   "bytes": 9014,
+   "source": {
+    "path": "NG07/art/cues/rotate-180.png",
+    "sha256": "7008c160323903435567dcdaa32def51e937899ad31dbef7b54b9cb6b7f5cb2f",
+    "pixels": [
+     239,
+     465
+    ]
+   }
+  },
+  {
+   "path": "art/cues/rotate-270.webp",
+   "role": "transform-cue",
+   "id": "rotate-270",
+   "nameAr": "دوران ٢٧٠° مع عقارب الساعة",
+   "size": [
+    447,
+    428
+   ],
+   "sha256": "3a2e862cdde9f24fa4d4b767117dff6984b038aee4c98c44a52343e665fdf830",
+   "bytes": 12308,
+   "source": {
+    "path": "NG07/art/cues/rotate-270.png",
+    "sha256": "06ca8dceab59ea3e73dffc7f4c2716c457dff5a3f20b08c433aa778a4e38a26a",
+    "pixels": [
+     447,
+     428
+    ]
+   }
+  },
+  {
+   "path": "art/cues/mirror-x.webp",
+   "role": "transform-cue",
+   "id": "mirror-x",
+   "nameAr": "انعكاس يمينًا ويسارًا",
+   "size": [
+    490,
+    172
+   ],
+   "sha256": "b77b2f8a92340a88989cecbccea915aca6c27a18b89fcf0a8b0b3ba07b5577e4",
+   "bytes": 8628,
+   "source": {
+    "path": "NG07/art/cues/mirror-x.png",
+    "sha256": "bb41646e3baa5eb08caaec3536beda2e438b6b5ee0a5b6b9a82068f5d8bcce49",
+    "pixels": [
+     490,
+     172
+    ]
+   }
+  },
+  {
+   "path": "art/atlas-base.webp",
+   "role": "board-base",
+   "size": [
+    1024,
+    1024
+   ],
+   "sha256": "6a636cddc037b47c36864093eb560f5c5477014a08297ca4c016a47e8698cb34",
+   "bytes": 102742,
+   "source": {
+    "path": "NG07/art/atlas-base.png",
+    "sha256": "ce7a3e2838ea0ea694403d5401608ecea2194f8c3143cb08495b15229b8c009e",
+    "pixels": [
+     1254,
+     1254
+    ]
+   }
+  },
+  {
+   "path": "art/atlas-cover.webp",
+   "role": "cover",
+   "size": [
+    1024,
+    674
+   ],
+   "sha256": "027a2ad5f863826127a19e794601e5b19234f79f6b4bba88c0219122431a65dc",
+   "bytes": 101956,
+   "source": {
+    "path": "NG07/art/atlas-cover.png",
+    "sha256": "2f40edb972bce253ca9d3a01c11484bde774a772f60ade9098134fbda0af5605",
+    "pixels": [
+     1503,
+     990
+    ]
+   }
+  },
+  {
+   "path": "art/atlas-3x3.webp",
+   "role": "board",
+   "size": [
+    1024,
+    1024
+   ],
+   "sha256": "4f19fc8093dd05d6a6bf1ebfe4c81980fabe7bf58b2494e46d8150e4d654e8eb",
+   "bytes": 102938,
+   "source": {
+    "path": "NG07/art/atlas-3x3.png",
+    "sha256": "b69e1ce8ffc94a66c51e854b90bc5eccb4871769eff51253dfbfea887ff41544",
+    "pixels": [
+     1254,
+     1254
+    ]
+   }
+  },
+  {
+   "path": "art/atlas-4x4.webp",
+   "role": "board",
+   "size": [
+    1024,
+    1024
+   ],
+   "sha256": "25b3978278ddb533787f7195fa7465c7c2a0a7029cff758301d1ad5aa042d9d6",
+   "bytes": 103166,
+   "source": {
+    "path": "NG07/art/atlas-4x4.png",
+    "sha256": "c2799c31c0b62f6228c488fe1661ea902670fdb0877fac772b202fdd1984de80",
+    "pixels": [
+     1254,
+     1254
+    ]
+   }
+  }
+ ]
+}

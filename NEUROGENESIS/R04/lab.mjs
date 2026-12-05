@@ -1,4 +1,7 @@
-import {recordBrainRound} from '../results.mjs';
+import {recordBrainRound} from "../results.mjs";
+import {preloadArt,decorate,itemArt} from "../art.mjs";
+// Art loads in the background: the lab (and its fair-resume/void listeners) never waits for it.
+const artReady=preloadArt(["NG03", "NG07", "NG21", "NG22", "NG23", "NG25"]);
 import {VOID_NOTICE} from '../fair-resume.mjs';
 import {createRound} from './session.mjs';
 import {createLogicDraft,resumableLogic} from './logic-draft.mjs';
@@ -59,13 +62,13 @@ async function moveSwarm(v){
  if(ticket===epoch)act('motionComplete')
 }
 function render(){
- const v=round.view();root.replaceChildren();root.dataset.phase=v.phase;recordBrainRound(v);root.dataset.game=v.id;add('h2',titles[v.id]);add('p','جولة '+ar(v.seed)+' · درجة '+ar(v.level),'muted');
+ const v=round.view();root.replaceChildren();root.dataset.phase=v.phase;recordBrainRound(v);root.dataset.game=v.id;decorate(root,v.id);add('h2',titles[v.id]);add('p','جولة '+ar(v.seed)+' · درجة '+ar(v.level),'muted');
  if(paused){root.dataset.phase='paused';add('p','توقفت الجولة مؤقتًا. استأنف عندما تكون جاهزًا.');btn(root,'استئناف الجولة',()=>{paused=false;render()},'action',false,'resume');btn(root,'جولة جديدة',start);return}
  if(v.phase==='cancelled'){add('p','أُلغيت الجولة لأن العرض انقطع. ابدأ جولة جديدة.');btn(root,'جولة جديدة',start,'action');return}
  if(v.phase==='done'){result(v);return}
  if(v.phase==='mask'){add('div','استعد…','mask');const ticket=epoch;maskTimer=setTimeout(()=>{maskTimer=null;if(ticket===epoch&&round.view().phase==='mask')act('maskComplete')},850);return}
  if(v.id==='NG03'){
-  add('p',v.phase==='study'?'احفظ المقتنيات ومواقعها.':'أي خانة تغيرت؟');const b=board(2);v.items.forEach((x,i)=>cell(b,names[x],i,v.phase==='play'?()=>act('choose',{index:i}):null));
+  add('p',v.phase==='study'?'احفظ المقتنيات ومواقعها.':'أي خانة تغيرت؟');const b=board(2);v.items.forEach((x,i)=>{const c=cell(b,names[x],i,v.phase==='play'?()=>act('choose',{index:i}):null),img=itemArt('NG03',x,'collectible');if(img)c.prepend(img)});
   if(v.phase==='study')btn(root,'احجب المشهد وابدأ المقارنة',()=>act('begin'),'action',false,'begin');return
  }
  if(v.id==='NG07'){
@@ -122,3 +125,4 @@ window.addEventListener('pagehide',background);
 const selected=new URLSearchParams(location.search).get('game');if([...game.options].some(o=>o.value===selected))game.value=selected;
 const restored=drafts.restore(game.value,Number(level.value));
 if(restored){round=restored.round;log=restored.log;seed=round.view().seed;paused=true;render()}else start();
+artReady.then(()=>{const v=round?.view?.();if(!v)return;decorate(root,v.id);if(v.id==='NG03'&&v.items){const cells=root.querySelectorAll('.board .cell');v.items.forEach((x,i)=>{const c=cells[i];if(c&&!c.querySelector('.ng-art')){const img=itemArt('NG03',x,'collectible');if(img)c.prepend(img)}})}});

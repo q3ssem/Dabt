@@ -1,0 +1,24 @@
+// Grand Final RC4 — NEUROGENESIS art layer. Art comes only from art/<game>/index.json, produced by
+// TITAN/tools/import_ng_art.py from the SHA-256-verified packages (no invented or redrawn art).
+// Art never changes rules, answers or scoring: it is chosen by the model's own ids, never by whether
+// an item is a target (manifest rule), and the text labels stay for accessibility.
+const loaded=new Map();
+const url=(game,path)=>new URL(`./art/${game}/${path}`,import.meta.url).href;
+export async function preloadArt(games){
+ await Promise.all(games.map(async g=>{try{const r=await fetch(url(g,'index.json'));if(r.ok)loaded.set(g,await r.json())}catch{}}));
+}
+const find=(game,pred)=>loaded.get(game)?.assets.find(pred)??null;
+// Board art behind the round's play surface (role 'board'; first one when a game has two).
+export function decorate(root,game){
+ const a=find(game,x=>x.role==='board')??find(game,x=>x.role==='cabinet');
+ root.classList.toggle('has-art',!!a);
+ if(a)root.style.setProperty('--ng-board',`url("${url(game,a.path)}")`);else root.style.removeProperty('--ng-board');
+}
+// A model item's picture, by the research model id it already uses (e.g. NG03 objects 0–15).
+export function itemArt(game,modelId,role){
+ const a=find(game,x=>x.role===role&&x.researchModelId===modelId);
+ if(!a)return null;
+ const img=document.createElement('img');img.src=url(game,a.path);img.alt='';img.decoding='async';img.className='ng-art';img.width=a.size[0];img.height=a.size[1];
+ return img;
+}
+export const hasArt=game=>loaded.has(game);
