@@ -1,5 +1,5 @@
 import {recordBrainRound} from "../results.mjs";
-import {preloadArt,decorate,itemArt,artImg,withArt,hasArt} from "../art.mjs";
+import {preloadArt,decorate,itemArt,artImg,withArt,hasArt,artUrl} from "../art.mjs";
 // Art loads in the background: the lab (and its fair-resume/void listeners) never waits for it.
 const artReady=preloadArt(["NG06", "NG09", "NG10", "NG13", "NG17"]);
 import {bindFairResume} from '../fair-resume.mjs';
@@ -31,6 +31,9 @@ async function beginAudio(){if(mode.value!=='audio-visual'){act('begin');return}
 function beep(i){if(!audio||audio.state!=='running')throw Error('audio not running');const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime;o.frequency.value=notes[i];g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.10,t+.015);g.gain.exponentialRampToValueAtTime(.001,t+.20);o.connect(g);g.connect(audio.destination);oscillators.add(o);o.onended=()=>{oscillators.delete(o);o.disconnect();g.disconnect()};o.start(t);o.stop(t+.22)}
 // NG06: the seal art replaces the placeholder glyph (manifest binds seals 0-3 to the model ids)
 function sealNode(n,id){const img=artImg('NG06',a=>a.role==='seals'&&a.index===id,'ng-art ng-seal');if(img){img.alt='الختم '+ar(id+1);withArt(n,img)}return n}
+// NG09: paper boards and punched holes from the verified art; geometry stays the model's
+function paper(b,kind){const u=artUrl('NG09',a=>a.role==='paper-board'&&a.path.endsWith(kind+'-board.webp'));if(u){b.classList.add('ng-paper');b.style.setProperty('--ng-paper','url("'+u+'")')}return b}
+function hole(c,on){if(on){const i=artImg('NG09',a=>a.path.endsWith('/punched-hole.webp'),'ng-hole');if(i)c.append(i);else c.textContent='●'}return c}
 function keyArt(n,i){withArt(n,artImg('NG13',a=>a.role==='key-lit'&&a.noteIndex===i,'ng-art ng-key-lit'));withArt(n,artImg('NG13',a=>a.role==='key-rest'&&a.index===i,'ng-art ng-key-rest'));return n}
 function animateSequence(v){const b=add('div','','keys'),keys=Array.from({length:5},(_,i)=>{const n=el('div',ar(i+1),'key cell');keyArt(n,i);b.append(n);return n}),ticket=epoch;let i=0;
  function step(){if(ticket!==epoch)return;keys.forEach(k=>k.classList.remove('lit'));if(i>=v.sequence.length){act('sequenceComplete');return}const x=v.sequence[i++];keys[x].classList.add('lit');try{if(v.mode==='audio-visual')beep(x)}catch{clear();act('cancel');return}timer=setTimeout(()=>{if(ticket!==epoch)return;keys[x].classList.remove('lit');timer=setTimeout(step,190)},380)}
@@ -45,9 +48,9 @@ function render(){const v=round.view();root.replaceChildren();root.dataset.phase
   add('p',ar(v.index+1)+' / '+ar(v.total),'stat');sealNode(add('div',ar(v.item.value)+(hasArt('NG06')?'':' '+symbols[v.item.symbol]),'stimulus'),v.item.symbol);const b=add('div','','response');btn(b,'زوجي',()=>act('respond',{choice:0}),'response-0');btn(b,'فردي',()=>act('respond',{choice:1}),'response-1');btn(b,'تذكرت',()=>act('respond',{choice:2}),'response-2','full');return
  }
  if(v.id==='NG09'){
-  add('p','اطوِ الورقة إلى '+v.folds.map(a=>a==='x'?'النصف الأيسر':'النصف العلوي').join(' ثم ')+'. هذه الثقوب في الورقة المطوية:');
-  const f=board(v.width,'folded');for(let i=0;i<v.width*v.height;i++)f.append(el('div',v.holes.some(h=>h[0]===i%v.width&&h[1]===Math.floor(i/v.width))?'●':'·','cell'));
-  add('p','حدد '+ar(v.count)+' ثقوب في الورقة المفتوحة.','stat');const b=board(4,'paper');for(let i=0;i<16;i++){const c=choice(b,v.picks.includes(i)?'●':'·',i,v.picks.includes(i));c.setAttribute('aria-label','خانة '+ar(i+1))}btn(root,'تحقق',()=>act('submit'),'submit','action',v.picks.length!==v.count);return
+  withArt(add('p','اطوِ الورقة إلى '+v.folds.map(a=>a==='x'?'النصف الأيسر':'النصف العلوي').join(' ثم ')+'. هذه الثقوب في الورقة المطوية:'),artImg('NG09',a=>a.path.endsWith('/fold.webp'),'ng-art ng-icon'));
+  const f=paper(board(v.width,'folded'),'folded');for(let i=0;i<v.width*v.height;i++)f.append(hole(el('div','','cell'),v.holes.some(h=>h[0]===i%v.width&&h[1]===Math.floor(i/v.width))));
+  add('p','حدد '+ar(v.count)+' ثقوب في الورقة المفتوحة.','stat');const b=paper(board(4,'paper'),'open');for(let i=0;i<16;i++){const c=hole(choice(b,'',i,v.picks.includes(i)),v.picks.includes(i));c.setAttribute('aria-label','خانة '+ar(i+1))}btn(root,'تحقق',()=>act('submit'),'submit','action',v.picks.length!==v.count);return
  }
  if(v.id==='NG10'){
   add('p','الأرقام على حلقة من ٠ إلى ١٠، ثم تعود إلى الصفر. اختر القاعدة والعنصر التالي.');const b=add('div','','pattern');v.prefix.forEach(x=>b.append(withArt(el('span',ar(x)),artImg('NG10',a=>a.role==='motif'&&a.researchValue===x,'ng-art ng-motif'))));b.append(el('span','؟'));add('h3','القاعدة');const q=add('div','','response');for(let i=0;i<v.ruleCount;i++)btn(q,rules[i],()=>act('rule',{choice:i}),'rule-'+i,'choice'+(v.rule===i?' selected':''));add('h3','العنصر التالي');const n=add('div','','response');for(const i of v.choices)withArt(btn(n,ar(i),()=>act('next',{choice:i}),'next-'+i,'choice'+(v.next===i?' selected':'')),artImg('NG10',a=>a.role==='motif'&&a.researchValue===i,'ng-art ng-motif'));btn(root,'تحقق',()=>act('submit'),'submit','action',v.rule===null||v.next===null);return

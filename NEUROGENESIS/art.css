@@ -6,3 +6,31 @@
 .pattern span{display:inline-flex;flex-direction:column;align-items:center}
 .key .ng-art{display:block;max-height:84px;width:auto;margin:0 auto .2rem;pointer-events:none}
 .key .ng-key-lit{display:none}.key.lit .ng-key-lit{display:block}.key.lit .ng-key-rest{display:none}
+/* RC5 piece art */
+.ng-art.ng-cue,.ng-art.ng-icon{display:inline-block;width:auto;height:44px;vertical-align:middle;margin-inline-end:.4rem}
+.next-piece .ng-art{display:inline-block;height:48px;width:auto;vertical-align:middle;margin-inline-end:.4rem}
+.cell .ng-landmark{max-width:80px;max-height:80px}
+.token{position:absolute}
+.token .ng-fly{width:64px;height:auto;display:block;pointer-events:none}
+.token .ng-overlay{position:absolute;inset:-6px;width:calc(100% + 12px);height:calc(100% + 12px);object-fit:contain;pointer-events:none}
+.ng-switches{display:inline-flex;gap:.25rem;margin-inline-end:.4rem;vertical-align:middle}
+.ng-switch{height:40px;width:auto}
+.output .ng-lamp{display:block;height:96px;width:auto;margin:0 auto .3rem}
+.choice .ng-archive{display:inline-block;height:44px;width:auto;vertical-align:middle;margin-inline-end:.4rem}
+.task .ng-task{display:block;height:56px;width:auto;margin-bottom:.25rem}
+.timeline{background-image:var(--ng-timeline,none);background-size:cover}
+.room .ng-room{display:block;width:100%;max-height:110px;object-fit:cover;border-radius:10px;margin-bottom:.3rem}
+.room .ng-object,.answers .ng-object{display:block;max-height:64px;width:auto;margin:0 auto .2rem}
+h3 .ng-room-q{display:block;max-height:120px;width:auto;margin:0 auto .3rem;border-radius:10px}
+.city .cell{position:relative}.city .ng-landmark{max-height:52px;width:auto;display:block;margin:auto}
+.city .ng-agent{position:absolute;inset:0;margin:auto;width:60%;height:auto;pointer-events:none}
+.road{background-image:var(--ng-tarmac,none);background-size:cover}
+.car .ng-car{height:64px;width:auto;display:block;margin:auto}
+.ng-radar{max-width:72px;max-height:72px}
+.target-example,.radar-grid .cell{position:relative}
+.target-example .ng-overlay,.radar-grid .ng-overlay{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.dot .ng-bead{width:100%;height:100%;object-fit:contain}
+.mask .ng-cover{display:block;max-height:180px;width:auto;margin:0 auto .4rem}
+.ng-paper{background-image:var(--ng-paper);background-size:100% 100%}
+.ng-paper .cell{background:transparent}
+.ng-hole{width:70%;height:auto;display:block;margin:auto;pointer-events:none}

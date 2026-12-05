@@ -1,5 +1,5 @@
 import {recordBrainRound} from "../results.mjs";
-import {preloadArt,decorate,itemArt} from "../art.mjs";
+import {preloadArt,decorate,itemArt,artImg,withArt,hasArt,artUrl,artMeta} from "../art.mjs";
 // Art loads in the background: the lab (and its fair-resume/void listeners) never waits for it.
 const artReady=preloadArt(["NG04", "NG08", "NG15", "NG16", "NG24"]);
 import {bindFairResume} from '../fair-resume.mjs';
@@ -25,25 +25,32 @@ function result(v){const r=v.result;add('h3',v.id==='NG24'?'نتيجة التق�
  btn(root,'جولة جديدة',newRound,'next','action')}
 function scheduleExposure(v){const ticket=epoch;let start=null;function tick(now){if(ticket!==epoch)return;if(start===null)start=now;const elapsed=now-start;if(elapsed>=v.nominalMs){act('exposureComplete',{elapsed});return}frame=requestAnimationFrame(tick)}frame=requestAnimationFrame(tick)}
 function scheduleDriver(){const ticket=epoch;driverStart=null;function tick(now){if(ticket!==epoch)return;const v=round.view();if(v.phase!=='play'||v.id!=='NG15')return;if(driverStart===null)driverStart=now;const elapsed=now-driverStart;if(elapsed>=v.stepMs){driverStart=null;act('tick',{elapsed});if(round.view().phase!=='play')return}frame=requestAnimationFrame(tick)}frame=requestAnimationFrame(tick)}
+// RC5 art helpers (verified art; chosen by model ids or static position, never by the answer)
+// NG04: the room's art name is shown with its picture (same id); engine names stay as fallback
+const roomName=id=>artMeta('NG04',x=>x.role==='room'&&x.id===id)?.nameAr??rooms[id];
+const LM=['fountain','tower','olive-grove','market','palm-court','gate','red-dome','inn','well','terrace','bathhouse','library','kiln','smith','granary','sundial'];
+function cityCell(c,i,v){withArt(c,artImg('NG08',a=>a.role==='landmark'&&a.id===LM[i%16],'ng-art ng-landmark'));if(i===v.pos)c.append(artImg('NG08',a=>a.role==='heading'&&a.path.endsWith(['north','east','south','west'][v.heading]+'.webp'),'ng-agent')??'');return c}
+function carNode(on){const s=el('span','','car');if(on){const i=artImg('NG15',a=>a.role==='vehicle-state'&&a.path.endsWith('/straight.webp'),'ng-car');if(i)s.append(i);else s.textContent='▰'}return s}
+function radar(n,shape,texture,overlay){withArt(n,artImg('NG16',a=>a.role==='radar-piece'&&a.shape===shape&&a.texture===texture,'ng-art ng-radar'));if(overlay){const o=artImg('NG16',a=>a.path.endsWith((overlay==='reference'?'reference':'selection')+'.webp'),'ng-overlay');if(o)n.append(o)}return n}
 function render(){const v=round.view();root.replaceChildren();root.dataset.phase=v.phase;recordBrainRound(v);root.dataset.game=v.id;decorate(root,v.id);add('h2',titles[v.id]);add('p','جولة '+ar(v.seed)+' · درجة '+ar(v.level),'muted');
  if(v.phase==='done'){result(v);return}if(v.phase==='cancelled'){add('p','أُلغيت الجولة بسبب انقطاع العرض أو تجاوز هامش التوقيت. لا نتيجة محتسبة.');btn(root,'جولة جديدة',newRound,'next','action');return}
- if(v.phase==='mask'){add('div','استعد للإجابة','mask');const ticket=epoch;timer=setTimeout(()=>{if(ticket===epoch)act('maskComplete')},850);return}
+ if(v.phase==='mask'){const mk=add('div','استعد للإجابة','mask');if(v.id==='NG24')withArt(mk,artImg('NG24',a=>a.role==='mask','ng-art ng-cover'));const ticket=epoch;timer=setTimeout(()=>{if(ticket===epoch)act('maskComplete')},850);return}
  if(v.id==='NG04'){
-  if(v.phase==='study'){add('p','احفظ كل مقتنى في موقعه، ثم استرجع المقتنيات بترتيب مختلف.');const b=board(2,'palace-grid');for(const pair of v.pairs){const c=el('div','','room');c.append(el('strong',rooms[pair.location]),el('span',objects[pair.object]));b.append(c)}btn(root,'احجب المقتنيات',()=>act('begin'),'begin','action');return}
-  add('p',ar(v.index+1)+' / '+ar(v.total),'stat');add('h3','ما المقتنى الموجود في '+rooms[v.location]+'؟');const b=board(4,'answers');objects.forEach((x,i)=>btn(b,x,()=>act('choose',{choice:i}),'object-'+i,'choice'));return
+  if(v.phase==='study'){add('p','احفظ كل مقتنى في موقعه، ثم استرجع المقتنيات بترتيب مختلف.');const b=board(2,'palace-grid');for(const pair of v.pairs){const c=el('div','','room');c.append(el('strong',roomName(pair.location)),el('span',objects[pair.object]));withArt(c,artImg('NG04',a=>a.role==='shared-collectible'&&a.researchModelId===pair.object,'ng-art ng-object'));withArt(c,artImg('NG04',a=>a.role==='room'&&a.id===pair.location,'ng-art ng-room'));b.append(c)}btn(root,'احجب المقتنيات',()=>act('begin'),'begin','action');return}
+  add('p',ar(v.index+1)+' / '+ar(v.total),'stat');withArt(add('h3','ما المقتنى الموجود في '+roomName(v.location)+'؟'),artImg('NG04',a=>a.role==='room'&&a.id===v.location,'ng-art ng-room-q'));const b=board(4,'answers');objects.forEach((x,i)=>withArt(btn(b,x,()=>act('choose',{choice:i}),'object-'+i,'choice'),artImg('NG04',a=>a.role==='shared-collectible'&&a.researchModelId===i,'ng-art ng-object')));return
  }
  if(v.id==='NG08'){
   add('p',v.phase==='study'?'تعلم اتجاه البداية. في كل خطوة اختر الموقع التالي وفق الاتجاه النسبي.':'اتجاهك: '+headings[v.heading]+' · '+turns[v.command]);
   add('p','خطوة '+ar(v.index+1)+' / '+ar(v.total)+' · بعد الخطأ تعود للمسار الصحيح دون مضاعفة العقوبة.','muted');
-  const b=board(v.n,'city');for(let i=0;i<v.n*v.n;i++){if(v.phase==='study')b.append(el('div',i===v.pos?arrows[v.heading]:'·','cell'+(i===v.pos?' current':'')));else{const c=btn(b,i===v.pos?arrows[v.heading]:'·',()=>{const old=v.pos;act('move',{choice:i});if(round.view().phase==='play')feedback.textContent=round.view().pos===i?'انتقال صحيح.':'صُحح موقعك للمحطة التالية.'},'cell-'+i,'cell'+(i===v.pos?' current':''));c.setAttribute('aria-label','خانة '+ar(i+1)+(i===v.pos?' موقعك الحالي':''))}}
+  const b=board(v.n,'city');for(let i=0;i<v.n*v.n;i++){if(v.phase==='study')b.append(cityCell(el('div',i===v.pos?(hasArt('NG08')?'':arrows[v.heading]):'','cell'+(i===v.pos?' current':'')),i,v));else{const c=cityCell(btn(b,i===v.pos?(hasArt('NG08')?'':arrows[v.heading]):'',()=>{const old=v.pos;act('move',{choice:i});if(round.view().phase==='play')feedback.textContent=round.view().pos===i?'انتقال صحيح.':'صُحح موقعك للمحطة التالية.'},'cell-'+i,'cell'+(i===v.pos?' current':'')),i,v);c.setAttribute('aria-label','خانة '+ar(i+1)+(i===v.pos?' موقعك الحالي، الاتجاه '+headings[v.heading]:''))}}
   if(v.phase==='study')btn(root,'ابدأ الملاحة',()=>act('begin'),'begin','action');return
  }
  if(v.id==='NG15'){
   if(v.phase==='study'){add('p','اختر المسار المحدد، واضغط الإشارة عند ظهور النجمة فقط. الأولوية تتبدل بين المسار والإشارات. '+(v.mode==='timed'?'تتقدم الخطوات تلقائيًا.':'انتقل يدويًا بعد اختيارك.'));btn(root,'ابدأ',()=>{if(act('begin')&&v.mode==='timed')scheduleDriver()},'begin','action');return}
-  add('p',ar(v.index+1)+' / '+ar(v.total)+' · الأولوية: '+(v.priority==='road'?'المسار':'الإشارات'),'stat');
+  withArt(add('p',ar(v.index+1)+' / '+ar(v.total)+' · الأولوية: '+(v.priority==='road'?'المسار':'الإشارات'),'stat'),artImg('NG15',a=>a.path.endsWith((v.priority==='road'?'steering':'signal')+'-priority.webp'),'ng-art ng-icon'));
   const b=add('div','','road');b.setAttribute('aria-label','مسارات القيادة');
-  const lanes=Array.from({length:3},(_,i)=>{const e=el('div','','lane'+(i===v.road?' target':''));e.append(el('span',i===v.road?'مسار ✓':'·','route'),el('span',i===v.lane?'▰':'','car'));b.append(e);return e});
-  function steer(i){if(round.view().lane===i)return;if(act('steer',{choice:i},false)){lanes.forEach((e,j)=>e.querySelector('.car').textContent=i===j?'▰':'');root.querySelectorAll('[data-action^="lane-"]').forEach((e,j)=>{e.classList.toggle('selected',i===j);e.setAttribute('aria-pressed',String(i===j))})}}
+  const lanes=Array.from({length:3},(_,i)=>{const e=el('div','','lane'+(i===v.road?' target':''));e.append(el('span',i===v.road?'مسار ✓':'','route'),carNode(i===v.lane));b.append(e);return e});{const t=artUrl('NG15',a=>a.path.endsWith('tarmac.webp'));if(t)b.style.setProperty('--ng-tarmac','url("'+t+'")')}
+  function steer(i){if(round.view().lane===i)return;if(act('steer',{choice:i},false)){lanes.forEach((e,j)=>e.querySelector('.car').replaceWith(carNode(i===j)));root.querySelectorAll('[data-action^="lane-"]').forEach((e,j)=>{e.classList.toggle('selected',i===j);e.setAttribute('aria-pressed',String(i===j))})}}
   function pointer(e){const r=b.getBoundingClientRect(),i=Math.max(0,Math.min(2,Math.floor((e.clientX-r.left)*3/r.width)));steer(i)}
   b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);pointer(e)};b.onpointermove=e=>{if(b.hasPointerCapture(e.pointerId))pointer(e)};b.onpointercancel=()=>{};
   const controls=add('div','','road-choices');['يسار','وسط','يمين'].forEach((x,i)=>{const c=btn(controls,x,()=>steer(i),'lane-'+i,'choice'+(i===v.lane?' selected':''));c.setAttribute('aria-pressed',String(i===v.lane))});
@@ -52,12 +59,12 @@ function render(){const v=round.view();root.replaceChildren();root.dataset.phase
   if(v.mode==='practice')btn(root,'الخطوة التالية',()=>act('tick'),'tick');return
  }
  if(v.id==='NG16'){
-  add('p','اختر جميع القطع المطابقة للشكل والنسيج معًا.');add('div',shapes[v.shape]+' '+textures[v.texture],'target-example');const b=board(4,'radar-grid');
-  v.cells.forEach((x,i)=>{const c=btn(b,shapes[x.shape]+' '+textures[x.texture],()=>act('choose',{choice:i}),'cell-'+i,'cell'+(v.picks.includes(i)?' selected':''));c.setAttribute('aria-pressed',String(v.picks.includes(i)))});add('p','المحدد: '+ar(v.picks.length),'muted');btn(root,'تحقق',()=>act('submit'),'submit','action');return
+  add('p','اختر جميع القطع المطابقة للشكل والنسيج معًا.');radar(add('div',hasArt('NG16')?'':shapes[v.shape]+' '+textures[v.texture],'target-example'),v.shape,v.texture,'reference');const b=board(4,'radar-grid');
+  v.cells.forEach((x,i)=>{const c=radar(btn(b,hasArt('NG16')?'':shapes[x.shape]+' '+textures[x.texture],()=>act('choose',{choice:i}),'cell-'+i,'cell'+(v.picks.includes(i)?' selected':'')),x.shape,x.texture,v.picks.includes(i)?'selection':null);c.setAttribute('aria-label','قطعة '+ar(i+1)+': شكل '+ar(x.shape+1)+'، نسيج '+ar(x.texture+1));c.setAttribute('aria-pressed',String(v.picks.includes(i)))});add('p','المحدد: '+ar(v.picks.length),'muted');btn(root,'تحقق',()=>act('submit'),'submit','action');return
  }
  if(v.id==='NG24'){
   if(v.phase==='study'){add('p','قدّر عدد النقاط دون الحاجة إلى إجابة اختيارية. '+(v.mode==='timed'?'ستختفي تلقائيًا.':'أخفها عندما تكون جاهزًا.'));btn(root,'ابدأ العرض',()=>act('begin'),'begin','action');return}
-  if(v.phase==='exposure'){const b=add('div','','dots');for(let i=0;i<64;i++)b.append(el('span',v.positions.includes(i)?'●':'','dot'));if(v.mode==='timed')scheduleExposure(v);else btn(root,'إخفاء',()=>act('exposureComplete',{elapsed:0}),'hide','action');return}
+  if(v.phase==='exposure'){const b=add('div','','dots');for(let i=0;i<64;i++){const d=el('span',v.positions.includes(i)&&!hasArt('NG24')?'●':'','dot');if(v.positions.includes(i))withArt(d,artImg('NG24',a=>a.role==='bead'&&a.variant===i%6,'ng-bead'));b.append(d)}if(v.mode==='timed')scheduleExposure(v);else btn(root,'إخفاء',()=>act('exposureComplete',{elapsed:0}),'hide','action');return}
   add('p','كم نقطة تتوقع؟');const input=el('input','','estimate-input');input.type='text';input.inputMode='numeric';input.id='estimate';input.maxLength=2;input.setAttribute('aria-label','العدد المقدر');root.append(input);
   btn(root,'أرسل التقدير',()=>{const value=input.value.trim().replace(/[٠-٩]/g,c=>String(c.charCodeAt(0)-1632)).replace(/[۰-۹]/g,c=>String(c.charCodeAt(0)-1776));if(!/^\d{1,2}$/.test(value)||!act('estimate',{choice:Number(value)}))feedback.textContent='أدخل عددًا صحيحًا من ١ إلى ٦٤.'},'submit','action');return
  }

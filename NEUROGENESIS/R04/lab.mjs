@@ -1,5 +1,5 @@
 import {recordBrainRound} from "../results.mjs";
-import {preloadArt,decorate,itemArt} from "../art.mjs";
+import {preloadArt,decorate,itemArt,artImg,withArt,hasArt,setBoard,artUrl,flapCycle} from "../art.mjs";
 // Art loads in the background: the lab (and its fair-resume/void listeners) never waits for it.
 const artReady=preloadArt(["NG03", "NG07", "NG21", "NG22", "NG23", "NG25"]);
 import {VOID_NOTICE} from '../fair-resume.mjs';
@@ -32,6 +32,11 @@ function result(v){
  if(r.cost!==undefined)add('p','التكلفة: '+ar(r.cost)+' من '+ar(r.budget));
  btn(root,'جولة جديدة',start,'action',false,'next')
 }
+// RC5 art helpers (verified art only; never chosen by target, answer or hidden rule)
+const landmark=k=>{const a=artImg('NG07',x=>x.role==='landmark'&&x.id===['lighthouse','mountain','bridge','tower','palm','bay','dome','gate','cedar','waterfall','windmill','pyramid'][k],'ng-art ng-landmark');if(a)a.alt='';return a};
+function fly(n,overlay){if(!hasArt('NG21'))return;const f=artImg('NG21',a=>a.role==='flap-frame'&&a.index===0,'ng-fly');if(f)n.append(f);if(overlay){const o=artImg('NG21',a=>a.role==='interaction-overlay'&&a.path.endsWith(overlay+'.webp'),'ng-overlay');if(o)n.append(o)}}
+function switches(b,inputs){if(!hasArt('NG22'))return;const w=el('span','','ng-switches');for(const [k,x] of inputs.entries()){const i=artImg('NG22',a=>a.role==='switch-state'&&a.path.endsWith((k?'b':'a')+'-'+(x?1:0)+'.webp'),'ng-art ng-switch');if(i)w.append(i)}b.prepend(w)}
+const archive=name=>artImg('NG23',a=>a.role==='archive-item'&&a.path.endsWith(name+'.webp'),'ng-art ng-archive');
 function cell(parent,text,index,click,selected=false){if(click){const b=btn(parent,text,click,'cell'+(selected?' selected':''),false,'cell-'+index);b.setAttribute('aria-label','خانة '+ar(index+1)+' '+text);if(selected)b.setAttribute('aria-pressed','true');return b}const d=el('div',text,'cell');parent.append(d);return d}
 const seals=['أ','ب','ج'];
 function stateText(s,bits){return Array.from({length:bits},(_,i)=>seals[i]+': '+(((s>>i)&1)?'نجمة':'هلال')).join(' · ')}
@@ -39,7 +44,7 @@ function clueText(mask,bits){const letters=seals.slice(0,bits).filter((_,i)=>mas
 function clueResult(mask,y){return (mask&(mask-1))===0?(y?'نجمة':'هلال'):(y?'مختلفان':'متطابقان')}
 function coords(i){return {left:(i%3+.5)*100/3,top:(Math.floor(i/3)+.5)*100/3}}
 function locate(node,i){const p=coords(i);node.style.left=p.left+'%';node.style.top=p.top+'%'}
-function swarmBoard(v,interactive=false){const b=add('div','','swarm'),nodes=[];for(let i=0;i<9;i++){let n;if(interactive){n=btn(b,'◆',()=>act('choose',{index:i}),'token'+(v.selected.includes(i)?' selected':''),false,'cell-'+i);n.setAttribute('aria-label','هدف '+ar(i+1));n.setAttribute('aria-pressed',String(v.selected.includes(i)))}else {n=el('div',v.marked.includes(i)?'★':'◆','token'+(v.marked.includes(i)?' marked':''));b.append(n)}locate(n,i);nodes.push(n)}return {b,nodes}}
+function swarmBoard(v,interactive=false){const b=add('div','','swarm'),nodes=[];for(let i=0;i<9;i++){let n;if(interactive){n=btn(b,hasArt('NG21')?'':'◆',()=>act('choose',{index:i}),'token'+(v.selected.includes(i)?' selected':''),false,'cell-'+i);fly(n,v.selected.includes(i)?'selection':null);n.setAttribute('aria-label','هدف '+ar(i+1));n.setAttribute('aria-pressed',String(v.selected.includes(i)))}else {n=el('div',hasArt('NG21')?'':v.marked.includes(i)?'★':'◆','token'+(v.marked.includes(i)?' marked':''));fly(n,v.marked.includes(i)?'study-marker':null);b.append(n)}locate(n,i);nodes.push(n)}flapCycle('NG21');return {b,nodes}}
 async function moveSwarm(v){
  const {b,nodes}=swarmBoard(v),ticket=epoch;
  const duration=600;
@@ -73,9 +78,10 @@ function render(){
  }
  if(v.id==='NG07'){
   add('p',v.phase==='study'?'احفظ مواقع الحروف.':'حوّل الخريطة: '+turns[v.kind]);const b=board(v.n);
-  for(let i=0;i<v.n*v.n;i++){const pos=v.phase==='study'?v.items.indexOf(i):v.selected.indexOf(i);cell(b,pos<0?'·':String.fromCharCode(65+pos),i,v.phase==='play'?()=>act('choose',{index:i}):null,pos>=0&&v.phase==='play')}
+  setBoard(root,'NG07',a=>a.role==='board'&&a.path.includes(v.n+'x'+v.n));if(v.phase!=='study')withArt(root.querySelector('p:last-of-type'),artImg('NG07',a=>a.role==='transform-cue'&&a.id===['rotate-90','rotate-180','rotate-270','mirror-x'][v.kind],'ng-art ng-cue'));
+  for(let i=0;i<v.n*v.n;i++){const pos=v.phase==='study'?v.items.indexOf(i):v.selected.indexOf(i);const c=cell(b,pos<0?(hasArt('NG07')?'':'·'):String.fromCharCode(65+pos),i,v.phase==='play'?()=>act('choose',{index:i}):null,pos>=0&&v.phase==='play');if(pos>=0)withArt(c,landmark(pos))}
   if(v.phase==='study')btn(root,'ابدأ التحويل',()=>act('begin'),'action',false,'begin');
-  else {add('p',v.selected.length<v.count?'ضع الحرف '+String.fromCharCode(65+v.selected.length)+' في موضعه الجديد.':'اكتملت القطع.');btn(root,'تراجع',()=>act('undo'),'',!v.selected.length,'undo');btn(root,'تحقق',()=>act('submit'),'action',v.selected.length!==v.count,'submit')}return
+  else {withArt(add('p',v.selected.length<v.count?'ضع الحرف '+String.fromCharCode(65+v.selected.length)+' في موضعه الجديد.':'اكتملت القطع.','next-piece'),v.selected.length<v.count?landmark(v.selected.length):null);btn(root,'تراجع',()=>act('undo'),'',!v.selected.length,'undo');btn(root,'تحقق',()=>act('submit'),'action',v.selected.length!==v.count,'submit')}return
  }
  if(v.id==='NG21'){
   add('p',v.phase==='study'?'تتبّع الأهداف ذات النجمة وعددها '+ar(v.count)+'.':v.phase==='motion'?'تابع الأهداف أثناء تبديل المواقع.':'اختر '+ar(v.count)+' أهداف.');
@@ -89,8 +95,8 @@ function render(){
   add('p','التجارب المتبقية: '+ar(v.budget-v.cost),'stat');
   const apparatus=add('section','','panel');apparatus.append(el('h3','جهاز التجربة'));
   const panel=el('div','','apparatus');apparatus.append(panel);
-  const last=v.observations.at(-1);const output=el('p',last?'آخر تجربة: '+(last[1]?'المصباح مضيء':'المصباح مطفأ'):'الحالة الابتدائية: المصباح مطفأ','output');panel.append(output);
-  v.options.forEach((o,i)=>{const prev=v.observations.find(x=>x[0]===i),label='أ '+(o.inputs[0]?'مفعّل':'متوقف')+' · ب '+(o.inputs[1]?'مفعّل':'متوقف');btn(panel,label+(prev?' ← '+(prev[1]?'مضيء':'مطفأ'):''),()=>act('observe',{index:i}),'intervention',!!prev||v.cost>=v.budget,'observe-'+i)});
+  const last=v.observations.at(-1);const output=el('p',last?'آخر تجربة: '+(last[1]?'المصباح مضيء':'المصباح مطفأ'):'الحالة الابتدائية: المصباح مطفأ','output');withArt(output,artImg('NG22',a=>a.role==='control-or-output'&&a.path.endsWith(last&&last[1]?'lamp-on.webp':'lamp-off.webp'),'ng-art ng-lamp'));panel.append(output);
+  v.options.forEach((o,i)=>{const prev=v.observations.find(x=>x[0]===i),label='أ '+(o.inputs[0]?'مفعّل':'متوقف')+' · ب '+(o.inputs[1]?'مفعّل':'متوقف');const sw=btn(panel,label+(prev?' ← '+(prev[1]?'مضيء':'مطفأ'):''),()=>act('observe',{index:i}),'intervention',!!prev||v.cost>=v.budget,'observe-'+i);switches(sw,o.inputs)});
   add('h3','ما قاعدة تشغيل الجهاز؟');
   const answers=add('div','','choice-list');
   v.choices.forEach(x=>btn(answers,rules[x],()=>act('submit',{choice:x}),'choice',!v.observations.length,'answer-'+x));
@@ -100,20 +106,20 @@ function render(){
  if(v.id==='NG23'){
   const bits=v.choices.length===4?2:3;
   add('p','في الأرشيف سجل مخفي. لكل ختم شكلان محتملان: نجمة أو هلال. اشترِ أدلة لاختيار السجل الصحيح.');
-  add('p','رصيد الأدلة: '+ar(v.budget-v.cost)+' / '+ar(v.budget),'stat');
+  withArt(add('p','رصيد الأدلة: '+ar(v.budget-v.cost)+' / '+ar(v.budget),'stat'),artImg('NG23',a=>a.path.endsWith('budget-coin.webp'),'ng-art ng-icon'));
   const shop=add('section','','panel');shop.append(el('h3','متجر الأدلة'));
   const options=el('div','','shop');shop.append(options);
-  v.options.forEach((o,i)=>{const prev=v.observations.find(x=>x[0]===i);btn(options,clueText(o.mask,bits)+(prev?' ← '+clueResult(o.mask,prev[1]):' · تكلفة '+ar(o.cost)),()=>act('observe',{index:i}),'choice',!!prev||v.cost+o.cost>v.budget,'observe-'+i)});
+  v.options.forEach((o,i)=>{const prev=v.observations.find(x=>x[0]===i);withArt(btn(options,clueText(o.mask,bits)+(prev?' ← '+clueResult(o.mask,prev[1]):' · تكلفة '+ar(o.cost)),()=>act('observe',{index:i}),'choice',!!prev||v.cost+o.cost>v.budget,'observe-'+i),archive(['clue-envelope','clue-scroll','clue-card','clue-slip'][i%4]))});
   add('h3','اختر السجل');const answers=add('div','','archive');
-  v.choices.forEach(x=>btn(answers,stateText(x,bits),()=>act('submit',{choice:x}),'choice',!v.observations.length,'answer-'+x));
+  v.choices.forEach((x,i)=>withArt(btn(answers,stateText(x,bits),()=>act('submit',{choice:x}),'choice',!v.observations.length,'answer-'+x),archive(['ledger-a','ledger-b','ledger-c'][i%3])));
   add('p','قد تستهلك رصيدك دون حسم الإجابة. خطط قبل شراء الدليل.','muted');
   btn(root,'إنهاء دون استنتاج',()=>act('end'),'',false,'end');return
  }
  if(v.id==='NG25'){
   add('p','لديك مورد واحد. اختر مهمة كاملة قبل موعدها، أو انتظر وحدة زمنية.');
-  add('p','الوقت '+ar(v.time)+' / '+ar(v.horizon)+' · القيمة المكتسبة '+ar(v.score),'stat');
-  const timeline=add('div','','timeline');timeline.style.setProperty('--slots',String(v.horizon));for(let i=0;i<v.horizon;i++)timeline.append(el('span',ar(i+1),'tick'+(i<v.time?' elapsed':'')));
-  const list=add('div','','choice-list');for(const t of v.tasks){const b=btn(list,'',()=>act('task',{index:t.id}),'choice task',!v.legal.includes(t.id),'task-'+t.id);b.append(el('strong','مهمة '+ar(t.id+1)+(v.done.includes(t.id)?' — مكتملة':'')),el('small','تصل '+ar(t.release)+' · مدة '+ar(t.duration)+' · موعد '+ar(t.deadline)+' · قيمة '+ar(t.value)))}
+  withArt(add('p','الوقت '+ar(v.time)+' / '+ar(v.horizon)+' · القيمة المكتسبة '+ar(v.score),'stat'),artImg('NG25',a=>a.role==='resource-symbol'&&a.index===0,'ng-art ng-icon'));
+  const timeline=add('div','','timeline');timeline.style.setProperty('--slots',String(v.horizon));{const m=artUrl('NG25',a=>a.role==='timeline');if(m)timeline.style.setProperty('--ng-timeline','url("'+m+'")')}for(let i=0;i<v.horizon;i++)timeline.append(el('span',ar(i+1),'tick'+(i<v.time?' elapsed':'')));
+  const list=add('div','','choice-list');for(const t of v.tasks){const b=btn(list,'',()=>act('task',{index:t.id}),'choice task',!v.legal.includes(t.id),'task-'+t.id);withArt(b,artImg('NG25',a=>a.role==='task'&&a.index===t.id%12,'ng-art ng-task'));b.append(el('strong','مهمة '+ar(t.id+1)+(v.done.includes(t.id)?' — مكتملة':'')),el('small','تصل '+ar(t.release)+' · مدة '+ar(t.duration)+' · موعد '+ar(t.deadline)+' · قيمة '+ar(t.value)))}
   btn(root,'انتظار وحدة زمنية',()=>act('wait'),'',v.time>=v.horizon,'wait');btn(root,'إنهاء الخطة',()=>act('submit'),'action',false,'submit')
  }
 }
