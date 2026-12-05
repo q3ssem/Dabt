@@ -37,9 +37,8 @@ with sync_playwright() as p:
     page.goto(base + '03_APPLICATION/index.html#library'); expect(page.locator('main h2')).to_be_visible()
     page.evaluate("location.hash='#puzzle/pz_aring'")
     page.wait_for_function("document.querySelector('.puzzle-runtime')?.shadowRoot?.children.length>1", timeout=20000)
-    page.evaluate("location.hash='#puzzle/pz_rush'"); page.wait_for_timeout(2500)
-    msg = page.locator('.runtime-mount').inner_text()
-    assert 'لا يتوفر دون اتصال' in msg, msg[:200]
+    page.evaluate("location.hash='#puzzle/pz_rush'")
+    expect(page.locator('.runtime-mount')).to_contain_text('لا يتوفر دون اتصال', timeout=20000)  # CI runners are slower
     page.goto(base + 'NEUROGENESIS/' + first.replace('./', '')); expect(page.locator('#round')).not_to_be_empty()
     page.goto(base + 'SEVEN_SEAS/07_LAB/seven-seas-host/index.html'); st = page.locator('[data-station]').first
     st.evaluate("e=>e.closest('details').open=true"); st.click(); expect(page.locator('#runtime .puzzle-runtime')).to_have_count(1, timeout=15000)

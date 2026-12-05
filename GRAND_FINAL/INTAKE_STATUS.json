@@ -1,0 +1,606 @@
+{
+ "schemaVersion": 1,
+ "generatedBy": "TITAN/tools/intake-check.mjs",
+ "inbox": "ASSETS_INBOX",
+ "liveContractStatus": "NO_APPROVED_BINDINGS",
+ "liveBindings": 0,
+ "packages": [
+  {
+   "id": "NG03",
+   "file": "MINDLAB6_NG03_MUSEUM_ART_R01.zip",
+   "expectedBytes": 32443310,
+   "status": "BLOCKED_TRANSFER",
+   "reason": "file not in inbox"
+  },
+  {
+   "id": "NG-W1",
+   "file": "MINDLAB6_NG_W1_SPATIAL_ART_R01.zip",
+   "expectedBytes": 92655924,
+   "status": "BLOCKED_TRANSFER",
+   "reason": "file not in inbox"
+  },
+  {
+   "id": "NG-W2",
+   "file": "MINDLAB6_NG_W2_PLAY_ART_R01.zip",
+   "expectedBytes": 65345692,
+   "status": "BLOCKED_TRANSFER",
+   "reason": "file not in inbox"
+  },
+  {
+   "id": "NG-W3",
+   "file": "MINDLAB6_NG_W3_PLAY_ART_R01.zip",
+   "expectedBytes": 83238226,
+   "status": "BLOCKED_TRANSFER",
+   "reason": "file not in inbox"
+  },
+  {
+   "id": "NG-W4",
+   "file": "MINDLAB6_NG_W4_PLAY_ART_R01.zip",
+   "expectedBytes": 74113829,
+   "status": "BLOCKED_TRANSFER",
+   "reason": "file not in inbox"
+  },
+  {
+   "id": "B01",
+   "file": "SACRED_ALPHA_B01_R01.zip",
+   "expectedBytes": 68759720,
+   "status": "BLOCKED_TRANSFER",
+   "reason": "file not in inbox"
+  },
+  {
+   "id": "B02",
+   "file": "SACRED_ALPHA_B02_R01.zip",
+   "expectedBytes": 20764490,
+   "status": "BLOCKED_TRANSFER",
+   "reason": "file not in inbox"
+  },
+  {
+   "id": "B03",
+   "file": "SACRED_ALPHA_B03_R01.zip",
+   "expectedBytes": 48324959,
+   "status": "BLOCKED_TRANSFER",
+   "reason": "file not in inbox"
+  },
+  {
+   "id": "B04",
+   "file": "SACRED_ALPHA_B04_R01.zip",
+   "expectedBytes": 44993671,
+   "status": "BLOCKED_TRANSFER",
+   "reason": "file not in inbox"
+  },
+  {
+   "id": "B05",
+   "file": "SACRED_ALPHA_B05_R01.zip",
+   "expectedBytes": 34525212,
+   "status": "BLOCKED_TRANSFER",
+   "reason": "file not in inbox"
+  },
+  {
+   "id": "B06",
+   "file": "SACRED_ALPHA_B06_R01.zip",
+   "expectedBytes": 28750493,
+   "status": "BLOCKED_TRANSFER",
+   "reason": "file not in inbox"
+  },
+  {
+   "id": "B07",
+   "file": "SACRED_ALPHA_B07_R01.zip",
+   "expectedBytes": 34661054,
+   "status": "BLOCKED_TRANSFER",
+   "reason": "file not in inbox"
+  },
+  {
+   "id": "B08",
+   "file": "SACRED_ALPHA_B08_R01.zip",
+   "expectedBytes": 1428542,
+   "status": "BLOCKED_TRANSFER",
+   "reason": "file not in inbox"
+  }
+ ],
+ "summary": {
+  "packages": {
+   "BLOCKED_TRANSFER": 13
+  },
+  "athran": {
+   "stations": 24,
+   "blocked": 24
+  },
+  "neurogenesis": {
+   "games": 16,
+   "engineIntegrated": 16,
+   "artBlocked": 16
+  }
+ },
+ "games40": {
+  "athran": [
+   {
+    "id": "ml10_01",
+    "order": 1,
+    "title": "قفل المنارة",
+    "puzzleId": null,
+    "bindingStatus": "separate-legacy-station-review",
+    "status": "BLOCKED",
+    "blockers": [
+     "art package not verified (B01:BLOCKED_TRANSFER, B02:BLOCKED_TRANSFER, B03:BLOCKED_TRANSFER, B04:BLOCKED_TRANSFER, B05:BLOCKED_TRANSFER, B06:BLOCKED_TRANSFER, B07:BLOCKED_TRANSFER, B08:BLOCKED_TRANSFER)",
+     "no engine package for this station (none may be invented)",
+     "no binding in journey-contract.json",
+     "HOLD: owner approval of final packages required"
+    ]
+   },
+   {
+    "id": "ml10_02",
+    "order": 2,
+    "title": "معبر النهر",
+    "puzzleId": null,
+    "bindingStatus": "separate-legacy-station-review",
+    "status": "BLOCKED",
+    "blockers": [
+     "art package not verified (B01:BLOCKED_TRANSFER, B02:BLOCKED_TRANSFER, B03:BLOCKED_TRANSFER, B04:BLOCKED_TRANSFER, B05:BLOCKED_TRANSFER, B06:BLOCKED_TRANSFER, B07:BLOCKED_TRANSFER, B08:BLOCKED_TRANSFER)",
+     "no engine package for this station (none may be invented)",
+     "no binding in journey-contract.json",
+     "HOLD: owner approval of final packages required"
+    ]
+   },
+   {
+    "id": "ml10_03",
+    "order": 3,
+    "title": "الخريطة الممزقة",
+    "puzzleId": null,
+    "bindingStatus": "separate-legacy-station-review",
+    "status": "BLOCKED",
+    "blockers": [
+     "art package not verified (B01:BLOCKED_TRANSFER, B02:BLOCKED_TRANSFER, B03:BLOCKED_TRANSFER, B04:BLOCKED_TRANSFER, B05:BLOCKED_TRANSFER, B06:BLOCKED_TRANSFER, B07:BLOCKED_TRANSFER, B08:BLOCKED_TRANSFER)",
+     "no engine package for this station (none may be invented)",
+     "no binding in journey-contract.json",
+     "HOLD: owner approval of final packages required"
+    ]
+   },
+   {
+    "id": "ml10_04",
+    "order": 4,
+    "title": "ميزان القراصنة",
+    "puzzleId": null,
+    "bindingStatus": "separate-legacy-station-review",
+    "status": "BLOCKED",
+    "blockers": [
+     "art package not verified (B01:BLOCKED_TRANSFER, B02:BLOCKED_TRANSFER, B03:BLOCKED_TRANSFER, B04:BLOCKED_TRANSFER, B05:BLOCKED_TRANSFER, B06:BLOCKED_TRANSFER, B07:BLOCKED_TRANSFER, B08:BLOCKED_TRANSFER)",
+     "no engine package for this station (none may be invented)",
+     "no binding in journey-contract.json",
+     "HOLD: owner approval of final packages required"
+    ]
+   },
+   {
+    "id": "ml10_05",
+    "order": 5,
+    "title": "ذاكرة البلورات",
+    "puzzleId": null,
+    "bindingStatus": "separate-legacy-station-review",
+    "status": "BLOCKED",
+    "blockers": [
+     "art package not verified (B01:BLOCKED_TRANSFER, B02:BLOCKED_TRANSFER, B03:BLOCKED_TRANSFER, B04:BLOCKED_TRANSFER, B05:BLOCKED_TRANSFER, B06:BLOCKED_TRANSFER, B07:BLOCKED_TRANSFER, B08:BLOCKED_TRANSFER)",
+     "no engine package for this station (none may be invented)",
+     "no binding in journey-contract.json",
+     "HOLD: owner approval of final packages required"
+    ]
+   },
+   {
+    "id": "ml10_06",
+    "order": 6,
+    "title": "مرايا الكهف",
+    "puzzleId": null,
+    "bindingStatus": "separate-legacy-station-review",
+    "status": "BLOCKED",
+    "blockers": [
+     "art package not verified (B01:BLOCKED_TRANSFER, B02:BLOCKED_TRANSFER, B03:BLOCKED_TRANSFER, B04:BLOCKED_TRANSFER, B05:BLOCKED_TRANSFER, B06:BLOCKED_TRANSFER, B07:BLOCKED_TRANSFER, B08:BLOCKED_TRANSFER)",
+     "no engine package for this station (none may be invented)",
+     "no binding in journey-contract.json",
+     "HOLD: owner approval of final packages required"
+    ]
+   },
+   {
+    "id": "ml10_07",
+    "order": 7,
+    "title": "ساعة الرمل",
+    "puzzleId": null,
+    "bindingStatus": "separate-legacy-station-review",
+    "status": "BLOCKED",
+    "blockers": [
+     "art package not verified (B01:BLOCKED_TRANSFER, B02:BLOCKED_TRANSFER, B03:BLOCKED_TRANSFER, B04:BLOCKED_TRANSFER, B05:BLOCKED_TRANSFER, B06:BLOCKED_TRANSFER, B07:BLOCKED_TRANSFER, B08:BLOCKED_TRANSFER)",
+     "no engine package for this station (none may be invented)",
+     "no binding in journey-contract.json",
+     "HOLD: owner approval of final packages required"
+    ]
+   },
+   {
+    "id": "ml10_08",
+    "order": 8,
+    "title": "شبكة الجزر",
+    "puzzleId": null,
+    "bindingStatus": "separate-legacy-station-review",
+    "status": "BLOCKED",
+    "blockers": [
+     "art package not verified (B01:BLOCKED_TRANSFER, B02:BLOCKED_TRANSFER, B03:BLOCKED_TRANSFER, B04:BLOCKED_TRANSFER, B05:BLOCKED_TRANSFER, B06:BLOCKED_TRANSFER, B07:BLOCKED_TRANSFER, B08:BLOCKED_TRANSFER)",
+     "no engine package for this station (none may be invented)",
+     "no binding in journey-contract.json",
+     "HOLD: owner approval of final packages required"
+    ]
+   },
+   {
+    "id": "ml10_09",
+    "order": 9,
+    "title": "المكتبة المفقودة",
+    "puzzleId": null,
+    "bindingStatus": "separate-legacy-station-review",
+    "status": "BLOCKED",
+    "blockers": [
+     "art package not verified (B01:BLOCKED_TRANSFER, B02:BLOCKED_TRANSFER, B03:BLOCKED_TRANSFER, B04:BLOCKED_TRANSFER, B05:BLOCKED_TRANSFER, B06:BLOCKED_TRANSFER, B07:BLOCKED_TRANSFER, B08:BLOCKED_TRANSFER)",
+     "no engine package for this station (none may be invented)",
+     "no binding in journey-contract.json",
+     "HOLD: owner approval of final packages required"
+    ]
+   },
+   {
+    "id": "ml10_10",
+    "order": 10,
+    "title": "بوابة قلب أَثْران",
+    "puzzleId": null,
+    "bindingStatus": "separate-legacy-station-review",
+    "status": "BLOCKED",
+    "blockers": [
+     "art package not verified (B01:BLOCKED_TRANSFER, B02:BLOCKED_TRANSFER, B03:BLOCKED_TRANSFER, B04:BLOCKED_TRANSFER, B05:BLOCKED_TRANSFER, B06:BLOCKED_TRANSFER, B07:BLOCKED_TRANSFER, B08:BLOCKED_TRANSFER)",
+     "no engine package for this station (none may be invented)",
+     "no binding in journey-contract.json",
+     "HOLD: owner approval of final packages required"
+    ]
+   },
+   {
+    "id": "ml10_11",
+    "order": 11,
+    "title": "أنابيب المد",
+    "puzzleId": null,
+    "bindingStatus": "separate-legacy-station-review",
+    "status": "BLOCKED",
+    "blockers": [
+     "art package not verified (B01:BLOCKED_TRANSFER, B02:BLOCKED_TRANSFER, B03:BLOCKED_TRANSFER, B04:BLOCKED_TRANSFER, B05:BLOCKED_TRANSFER, B06:BLOCKED_TRANSFER, B07:BLOCKED_TRANSFER, B08:BLOCKED_TRANSFER)",
+     "no engine package for this station (none may be invented)",
+     "no binding in journey-contract.json",
+     "HOLD: owner approval of final packages required"
+    ]
+   },
+   {
+    "id": "ml10_12",
+    "order": 12,
+    "title": "ممر الجليد",
+    "puzzleId": null,
+    "bindingStatus": "separate-legacy-station-review",
+    "status": "BLOCKED",
+    "blockers": [
+     "art package not verified (B01:BLOCKED_TRANSFER, B02:BLOCKED_TRANSFER, B03:BLOCKED_TRANSFER, B04:BLOCKED_TRANSFER, B05:BLOCKED_TRANSFER, B06:BLOCKED_TRANSFER, B07:BLOCKED_TRANSFER, B08:BLOCKED_TRANSFER)",
+     "no engine package for this station (none may be invented)",
+     "no binding in journey-contract.json",
+     "HOLD: owner approval of final packages required"
+    ]
+   },
+   {
+    "id": "ml10_13",
+    "order": 13,
+    "title": "رهان حراشف التنين",
+    "puzzleId": null,
+    "bindingStatus": "separate-legacy-station-review",
+    "status": "BLOCKED",
+    "blockers": [
+     "art package not verified (B01:BLOCKED_TRANSFER, B02:BLOCKED_TRANSFER, B03:BLOCKED_TRANSFER, B04:BLOCKED_TRANSFER, B05:BLOCKED_TRANSFER, B06:BLOCKED_TRANSFER, B07:BLOCKED_TRANSFER, B08:BLOCKED_TRANSFER)",
+     "no engine package for this station (none may be invented)",
+     "no binding in journey-contract.json",
+     "HOLD: owner approval of final packages required"
+    ]
+   },
+   {
+    "id": "ml10_14",
+    "order": 14,
+    "title": "مسرح الظلال",
+    "puzzleId": null,
+    "bindingStatus": "separate-legacy-station-review",
+    "status": "BLOCKED",
+    "blockers": [
+     "art package not verified (B01:BLOCKED_TRANSFER, B02:BLOCKED_TRANSFER, B03:BLOCKED_TRANSFER, B04:BLOCKED_TRANSFER, B05:BLOCKED_TRANSFER, B06:BLOCKED_TRANSFER, B07:BLOCKED_TRANSFER, B08:BLOCKED_TRANSFER)",
+     "no engine package for this station (none may be invented)",
+     "no binding in journey-contract.json",
+     "HOLD: owner approval of final packages required"
+    ]
+   },
+   {
+    "id": "ml10_16",
+    "order": 15,
+    "title": "سجل الحمولة",
+    "puzzleId": null,
+    "bindingStatus": "separate-legacy-station-review",
+    "status": "BLOCKED",
+    "blockers": [
+     "art package not verified (B01:BLOCKED_TRANSFER, B02:BLOCKED_TRANSFER, B03:BLOCKED_TRANSFER, B04:BLOCKED_TRANSFER, B05:BLOCKED_TRANSFER, B06:BLOCKED_TRANSFER, B07:BLOCKED_TRANSFER, B08:BLOCKED_TRANSFER)",
+     "no engine package for this station (none may be invented)",
+     "no binding in journey-contract.json",
+     "HOLD: owner approval of final packages required"
+    ]
+   },
+   {
+    "id": "ml10_17",
+    "order": 16,
+    "title": "ساعة المدّ",
+    "puzzleId": null,
+    "bindingStatus": "separate-legacy-station-review",
+    "status": "BLOCKED",
+    "blockers": [
+     "art package not verified (B01:BLOCKED_TRANSFER, B02:BLOCKED_TRANSFER, B03:BLOCKED_TRANSFER, B04:BLOCKED_TRANSFER, B05:BLOCKED_TRANSFER, B06:BLOCKED_TRANSFER, B07:BLOCKED_TRANSFER, B08:BLOCKED_TRANSFER)",
+     "no engine package for this station (none may be invented)",
+     "no binding in journey-contract.json",
+     "HOLD: owner approval of final packages required"
+    ]
+   },
+   {
+    "id": "ml10_18",
+    "order": 17,
+    "title": "رقع رواق المرايا",
+    "puzzleId": null,
+    "bindingStatus": "separate-legacy-station-review",
+    "status": "BLOCKED",
+    "blockers": [
+     "art package not verified (B01:BLOCKED_TRANSFER, B02:BLOCKED_TRANSFER, B03:BLOCKED_TRANSFER, B04:BLOCKED_TRANSFER, B05:BLOCKED_TRANSFER, B06:BLOCKED_TRANSFER, B07:BLOCKED_TRANSFER, B08:BLOCKED_TRANSFER)",
+     "no engine package for this station (none may be invented)",
+     "no binding in journey-contract.json",
+     "HOLD: owner approval of final packages required"
+    ]
+   },
+   {
+    "id": "ml10_19",
+    "order": 18,
+    "title": "صندوق القبطان",
+    "puzzleId": null,
+    "bindingStatus": "separate-legacy-station-review",
+    "status": "BLOCKED",
+    "blockers": [
+     "art package not verified (B01:BLOCKED_TRANSFER, B02:BLOCKED_TRANSFER, B03:BLOCKED_TRANSFER, B04:BLOCKED_TRANSFER, B05:BLOCKED_TRANSFER, B06:BLOCKED_TRANSFER, B07:BLOCKED_TRANSFER, B08:BLOCKED_TRANSFER)",
+     "no engine package for this station (none may be invented)",
+     "no binding in journey-contract.json",
+     "HOLD: owner approval of final packages required"
+    ]
+   },
+   {
+    "id": "ml10_20",
+    "order": 19,
+    "title": "اختبار حارس الميناء",
+    "puzzleId": null,
+    "bindingStatus": "separate-legacy-station-review",
+    "status": "BLOCKED",
+    "blockers": [
+     "art package not verified (B01:BLOCKED_TRANSFER, B02:BLOCKED_TRANSFER, B03:BLOCKED_TRANSFER, B04:BLOCKED_TRANSFER, B05:BLOCKED_TRANSFER, B06:BLOCKED_TRANSFER, B07:BLOCKED_TRANSFER, B08:BLOCKED_TRANSFER)",
+     "no engine package for this station (none may be invented)",
+     "no binding in journey-contract.json",
+     "HOLD: owner approval of final packages required"
+    ]
+   },
+   {
+    "id": "ml10_21",
+    "order": 20,
+    "title": "متاهة الفوانيس",
+    "puzzleId": null,
+    "bindingStatus": "separate-legacy-station-review",
+    "status": "BLOCKED",
+    "blockers": [
+     "art package not verified (B01:BLOCKED_TRANSFER, B02:BLOCKED_TRANSFER, B03:BLOCKED_TRANSFER, B04:BLOCKED_TRANSFER, B05:BLOCKED_TRANSFER, B06:BLOCKED_TRANSFER, B07:BLOCKED_TRANSFER, B08:BLOCKED_TRANSFER)",
+     "no engine package for this station (none may be invented)",
+     "no binding in journey-contract.json",
+     "HOLD: owner approval of final packages required"
+    ]
+   },
+   {
+    "id": "ml10_22",
+    "order": 21,
+    "title": "أحواض المعبد",
+    "puzzleId": null,
+    "bindingStatus": "separate-legacy-station-review",
+    "status": "BLOCKED",
+    "blockers": [
+     "art package not verified (B01:BLOCKED_TRANSFER, B02:BLOCKED_TRANSFER, B03:BLOCKED_TRANSFER, B04:BLOCKED_TRANSFER, B05:BLOCKED_TRANSFER, B06:BLOCKED_TRANSFER, B07:BLOCKED_TRANSFER, B08:BLOCKED_TRANSFER)",
+     "no engine package for this station (none may be invented)",
+     "no binding in journey-contract.json",
+     "HOLD: owner approval of final packages required"
+    ]
+   },
+   {
+    "id": "ml10_23",
+    "order": 22,
+    "title": "أبراج الإشارة",
+    "puzzleId": null,
+    "bindingStatus": "separate-legacy-station-review",
+    "status": "BLOCKED",
+    "blockers": [
+     "art package not verified (B01:BLOCKED_TRANSFER, B02:BLOCKED_TRANSFER, B03:BLOCKED_TRANSFER, B04:BLOCKED_TRANSFER, B05:BLOCKED_TRANSFER, B06:BLOCKED_TRANSFER, B07:BLOCKED_TRANSFER, B08:BLOCKED_TRANSFER)",
+     "no engine package for this station (none may be invented)",
+     "no binding in journey-contract.json",
+     "HOLD: owner approval of final packages required"
+    ]
+   },
+   {
+    "id": "ml10_24",
+    "order": 23,
+    "title": "أقراص الحارس",
+    "puzzleId": null,
+    "bindingStatus": "separate-legacy-station-review",
+    "status": "BLOCKED",
+    "blockers": [
+     "art package not verified (B01:BLOCKED_TRANSFER, B02:BLOCKED_TRANSFER, B03:BLOCKED_TRANSFER, B04:BLOCKED_TRANSFER, B05:BLOCKED_TRANSFER, B06:BLOCKED_TRANSFER, B07:BLOCKED_TRANSFER, B08:BLOCKED_TRANSFER)",
+     "no engine package for this station (none may be invented)",
+     "no binding in journey-contract.json",
+     "HOLD: owner approval of final packages required"
+    ]
+   },
+   {
+    "id": "ml10_25",
+    "order": 24,
+    "title": "الختم الخماسي",
+    "puzzleId": null,
+    "bindingStatus": "separate-legacy-station-review",
+    "status": "BLOCKED",
+    "blockers": [
+     "art package not verified (B01:BLOCKED_TRANSFER, B02:BLOCKED_TRANSFER, B03:BLOCKED_TRANSFER, B04:BLOCKED_TRANSFER, B05:BLOCKED_TRANSFER, B06:BLOCKED_TRANSFER, B07:BLOCKED_TRANSFER, B08:BLOCKED_TRANSFER)",
+     "no engine package for this station (none may be invented)",
+     "no binding in journey-contract.json",
+     "HOLD: owner approval of final packages required"
+    ]
+   }
+  ],
+  "neurogenesis": [
+   {
+    "id": "NG03",
+    "engine": "INTEGRATED (lab route, fair resume, separate results)",
+    "art": "BLOCKED",
+    "status": "PLAYABLE_WITHOUT_FINAL_ART",
+    "blockers": [
+     "art package not verified (NG03:BLOCKED_TRANSFER)"
+    ]
+   },
+   {
+    "id": "NG04",
+    "engine": "INTEGRATED (lab route, fair resume, separate results)",
+    "art": "BLOCKED",
+    "status": "PLAYABLE_WITHOUT_FINAL_ART",
+    "blockers": [
+     "art package not verified (NG-W1:BLOCKED_TRANSFER, NG-W2:BLOCKED_TRANSFER, NG-W3:BLOCKED_TRANSFER, NG-W4:BLOCKED_TRANSFER) — exact wave from MANIFEST once received"
+    ]
+   },
+   {
+    "id": "NG06",
+    "engine": "INTEGRATED (lab route, fair resume, separate results)",
+    "art": "BLOCKED",
+    "status": "PLAYABLE_WITHOUT_FINAL_ART",
+    "blockers": [
+     "art package not verified (NG-W1:BLOCKED_TRANSFER, NG-W2:BLOCKED_TRANSFER, NG-W3:BLOCKED_TRANSFER, NG-W4:BLOCKED_TRANSFER) — exact wave from MANIFEST once received"
+    ]
+   },
+   {
+    "id": "NG07",
+    "engine": "INTEGRATED (lab route, fair resume, separate results)",
+    "art": "BLOCKED",
+    "status": "PLAYABLE_WITHOUT_FINAL_ART",
+    "blockers": [
+     "art package not verified (NG-W1:BLOCKED_TRANSFER, NG-W2:BLOCKED_TRANSFER, NG-W3:BLOCKED_TRANSFER, NG-W4:BLOCKED_TRANSFER) — exact wave from MANIFEST once received"
+    ]
+   },
+   {
+    "id": "NG08",
+    "engine": "INTEGRATED (lab route, fair resume, separate results)",
+    "art": "BLOCKED",
+    "status": "PLAYABLE_WITHOUT_FINAL_ART",
+    "blockers": [
+     "art package not verified (NG-W1:BLOCKED_TRANSFER, NG-W2:BLOCKED_TRANSFER, NG-W3:BLOCKED_TRANSFER, NG-W4:BLOCKED_TRANSFER) — exact wave from MANIFEST once received"
+    ]
+   },
+   {
+    "id": "NG09",
+    "engine": "INTEGRATED (lab route, fair resume, separate results)",
+    "art": "BLOCKED",
+    "status": "PLAYABLE_WITHOUT_FINAL_ART",
+    "blockers": [
+     "art package not verified (NG-W1:BLOCKED_TRANSFER, NG-W2:BLOCKED_TRANSFER, NG-W3:BLOCKED_TRANSFER, NG-W4:BLOCKED_TRANSFER) — exact wave from MANIFEST once received"
+    ]
+   },
+   {
+    "id": "NG10",
+    "engine": "INTEGRATED (lab route, fair resume, separate results)",
+    "art": "BLOCKED",
+    "status": "PLAYABLE_WITHOUT_FINAL_ART",
+    "blockers": [
+     "art package not verified (NG-W1:BLOCKED_TRANSFER, NG-W2:BLOCKED_TRANSFER, NG-W3:BLOCKED_TRANSFER, NG-W4:BLOCKED_TRANSFER) — exact wave from MANIFEST once received"
+    ]
+   },
+   {
+    "id": "NG13",
+    "engine": "INTEGRATED (lab route, fair resume, separate results)",
+    "art": "BLOCKED",
+    "status": "PLAYABLE_WITHOUT_FINAL_ART",
+    "blockers": [
+     "art package not verified (NG-W1:BLOCKED_TRANSFER, NG-W2:BLOCKED_TRANSFER, NG-W3:BLOCKED_TRANSFER, NG-W4:BLOCKED_TRANSFER) — exact wave from MANIFEST once received"
+    ]
+   },
+   {
+    "id": "NG15",
+    "engine": "INTEGRATED (lab route, fair resume, separate results)",
+    "art": "BLOCKED",
+    "status": "PLAYABLE_WITHOUT_FINAL_ART",
+    "blockers": [
+     "art package not verified (NG-W1:BLOCKED_TRANSFER, NG-W2:BLOCKED_TRANSFER, NG-W3:BLOCKED_TRANSFER, NG-W4:BLOCKED_TRANSFER) — exact wave from MANIFEST once received"
+    ]
+   },
+   {
+    "id": "NG16",
+    "engine": "INTEGRATED (lab route, fair resume, separate results)",
+    "art": "BLOCKED",
+    "status": "PLAYABLE_WITHOUT_FINAL_ART",
+    "blockers": [
+     "art package not verified (NG-W1:BLOCKED_TRANSFER, NG-W2:BLOCKED_TRANSFER, NG-W3:BLOCKED_TRANSFER, NG-W4:BLOCKED_TRANSFER) — exact wave from MANIFEST once received"
+    ]
+   },
+   {
+    "id": "NG17",
+    "engine": "INTEGRATED (lab route, fair resume, separate results)",
+    "art": "BLOCKED",
+    "status": "PLAYABLE_WITHOUT_FINAL_ART",
+    "blockers": [
+     "art package not verified (NG-W1:BLOCKED_TRANSFER, NG-W2:BLOCKED_TRANSFER, NG-W3:BLOCKED_TRANSFER, NG-W4:BLOCKED_TRANSFER) — exact wave from MANIFEST once received"
+    ]
+   },
+   {
+    "id": "NG21",
+    "engine": "INTEGRATED (lab route, fair resume, separate results)",
+    "art": "BLOCKED",
+    "status": "PLAYABLE_WITHOUT_FINAL_ART",
+    "blockers": [
+     "art package not verified (NG-W1:BLOCKED_TRANSFER, NG-W2:BLOCKED_TRANSFER, NG-W3:BLOCKED_TRANSFER, NG-W4:BLOCKED_TRANSFER) — exact wave from MANIFEST once received"
+    ]
+   },
+   {
+    "id": "NG22",
+    "engine": "INTEGRATED (lab route, fair resume, separate results)",
+    "art": "BLOCKED",
+    "status": "PLAYABLE_WITHOUT_FINAL_ART",
+    "blockers": [
+     "art package not verified (NG-W1:BLOCKED_TRANSFER, NG-W2:BLOCKED_TRANSFER, NG-W3:BLOCKED_TRANSFER, NG-W4:BLOCKED_TRANSFER) — exact wave from MANIFEST once received"
+    ]
+   },
+   {
+    "id": "NG23",
+    "engine": "INTEGRATED (lab route, fair resume, separate results)",
+    "art": "BLOCKED",
+    "status": "PLAYABLE_WITHOUT_FINAL_ART",
+    "blockers": [
+     "art package not verified (NG-W1:BLOCKED_TRANSFER, NG-W2:BLOCKED_TRANSFER, NG-W3:BLOCKED_TRANSFER, NG-W4:BLOCKED_TRANSFER) — exact wave from MANIFEST once received"
+    ]
+   },
+   {
+    "id": "NG24",
+    "engine": "INTEGRATED (lab route, fair resume, separate results)",
+    "art": "BLOCKED",
+    "status": "PLAYABLE_WITHOUT_FINAL_ART",
+    "blockers": [
+     "art package not verified (NG-W1:BLOCKED_TRANSFER, NG-W2:BLOCKED_TRANSFER, NG-W3:BLOCKED_TRANSFER, NG-W4:BLOCKED_TRANSFER) — exact wave from MANIFEST once received"
+    ]
+   },
+   {
+    "id": "NG25",
+    "engine": "INTEGRATED (lab route, fair resume, separate results)",
+    "art": "BLOCKED",
+    "status": "PLAYABLE_WITHOUT_FINAL_ART",
+    "blockers": [
+     "art package not verified (NG-W1:BLOCKED_TRANSFER, NG-W2:BLOCKED_TRANSFER, NG-W3:BLOCKED_TRANSFER, NG-W4:BLOCKED_TRANSFER) — exact wave from MANIFEST once received"
+    ]
+   }
+  ]
+ },
+ "rules": [
+  "nothing extracted to disk",
+  "ZIP opened only after SHA-256 match",
+  "no binding written; Atheran HOLD",
+  "no engine, rule or asset invented"
+ ]
+}
