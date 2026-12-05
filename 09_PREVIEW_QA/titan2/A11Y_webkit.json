@@ -1,0 +1,24 @@
+{
+ "engine": "webkit",
+ "shell": {
+  "home": [],
+  "library": [],
+  "settings": [],
+  "side": [],
+  "progress": [],
+  "brain-index": [],
+  "seas-host": []
+ },
+ "puzzlesWithFindings": 1,
+ "puzzleFindingsByRule": {
+  "no-accessible-name": 1
+ },
+ "detail": {
+  "pz_xreef": [
+   {
+    "rule": "no-accessible-name",
+    "element": "#boat"
+   }
+  ]
+ }
+}

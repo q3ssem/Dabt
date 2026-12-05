@@ -1,0 +1,15 @@
+{
+ "engine": "chromium",
+ "shell": {
+  "home": [],
+  "library": [],
+  "settings": [],
+  "side": [],
+  "progress": [],
+  "brain-index": [],
+  "seas-host": []
+ },
+ "puzzlesWithFindings": 0,
+ "puzzleFindingsByRule": {},
+ "detail": {}
+}

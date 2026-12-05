@@ -12,7 +12,7 @@ export function auditAccessibility(root,{secrets=[],minTarget=44}={}){
  const doc=root.ownerDocument??root,win=doc.defaultView,findings=[];
  const items=[...root.querySelectorAll('button,a[href],input:not([type=hidden]),select,textarea,[role=button],[role=gridcell],[tabindex]')];
  for(const e of items){
-  const name=(e.getAttribute('aria-label')||e.labels?.[0]?.textContent||e.getAttribute('aria-labelledby')&&doc.getElementById(e.getAttribute('aria-labelledby'))?.textContent||e.textContent||e.getAttribute('title')||e.querySelector?.('img[alt]')?.alt||'').trim();
+  const name=(e.getAttribute('aria-label')||(e.tagName==='IMG'?e.getAttribute('alt'):'')||e.labels?.[0]?.textContent||e.getAttribute('aria-labelledby')&&doc.getElementById(e.getAttribute('aria-labelledby'))?.textContent||e.textContent||e.getAttribute('title')||e.querySelector?.('img[alt]')?.alt||'').trim();
   const id=e.id?'#'+e.id:e.tagName.toLowerCase()+(e.className&&typeof e.className==='string'?'.'+e.className.split(/\s+/)[0]:'');
   if(!name)findings.push({rule:'no-accessible-name',element:id});
   else if(!safeLabel(name,secrets).ok)findings.push({rule:'label-reveals-solution',element:id});

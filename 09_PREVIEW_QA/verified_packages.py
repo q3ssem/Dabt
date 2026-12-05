@@ -14,7 +14,9 @@ with sync_playwright() as p:
     expect(page.locator('.runtime-mount .puzzle-runtime')).to_have_count(1)
     page.wait_for_function("document.querySelector('.puzzle-runtime')?.shadowRoot?.children.length>1")
     page.close()
-    page = b.new_page()
+    # Playwright routes do not see fetches made by the service worker; block it here so the
+    # altered bytes really reach the verified importer (verification itself is source-independent).
+    page = b.new_context(service_workers='block').new_page()
     evaluated = []
     page.on('console', lambda msg: evaluated.append(msg.text) if 'TAMPERED-CODE-RAN' in msg.text else None)
     def tamper(route):
