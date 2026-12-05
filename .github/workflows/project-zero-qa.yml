@@ -21,7 +21,7 @@ jobs:
         run: |
           git worktree add /tmp/prev HEAD^
           node 11_MAINTENANCE/build-release.mjs /tmp/prev /tmp/prev-release || true
-          node 11_MAINTENANCE/post-update-gate.mjs --source . --out qa-release --previous /tmp/prev-release --protect '^03_APPLICATION/content/' --package 09_QA/fixtures/r0410/v1.manifest.json 09_QA/fixtures/r0410/v2.manifest.json
+          node 11_MAINTENANCE/post-update-gate.mjs --source . --out qa-release --previous /tmp/prev-release --protect '^03_APPLICATION/content/' --removals 11_MAINTENANCE/RELEASE_REMOVALS.json --package 09_QA/fixtures/r0410/v1.manifest.json 09_QA/fixtures/r0410/v2.manifest.json
       - name: Neurogenesis research models and sessions
         run: node --test 07_LAB/NEUROGENESIS/R02/models.test.mjs 07_LAB/NEUROGENESIS/R03/session.test.mjs 07_LAB/NEUROGENESIS/R04/session.test.mjs 07_LAB/NEUROGENESIS/WAVE_2/models.test.mjs 07_LAB/NEUROGENESIS/WAVE_2/session.test.mjs 07_LAB/NEUROGENESIS/WAVE_3/models.test.mjs 07_LAB/NEUROGENESIS/WAVE_3/session.test.mjs 07_LAB/NEUROGENESIS/CHALLENGERS/session.test.mjs
   browser:

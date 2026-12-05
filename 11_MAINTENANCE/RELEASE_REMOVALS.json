@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "note": "Approved removals from the active release that the post-update gate may accept for protected paths. Removal from a release build never deletes the file from Git history or the previous release.",
+  "removals": [
+    {"path": "03_APPLICATION/content/journeys/athran.hold.json", "reason": "Atheran HOLD intake must not ship; moved to 08_STAGING/journeys/ (TITAN-R0424-001)", "date": "2026-12-05"}
+  ]
+}

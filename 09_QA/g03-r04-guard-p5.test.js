@@ -64,3 +64,9 @@ test('R04.18 post-update gate passes a clean update and blocks a lost protected 
  assert(existsSync(join(prev,'03_APPLICATION/content/routes.json')),'previous release kept for rollback');
  assert.equal(JSON.parse(readFileSync(join(after+'-gate','post-update-report.json'),'utf8')).status,'BLOCKED');
 });
+test('R04.18 a protected removal passes only with an approved, reasoned removal record',()=>{
+ const before=repo({'03_APPLICATION/content/old.json':'{}'}),after=repo(),prev=before+'-rel2';buildRelease({sourceRoot:before,outDir:prev});
+ const blocked=runPostUpdateGate({sourceRoot:after,outRoot:after+'-g1',previousRelease:prev,protect:['^03_APPLICATION/content/']});assert.equal(blocked.status,'BLOCKED');
+ const ok=runPostUpdateGate({sourceRoot:after,outRoot:after+'-g2',previousRelease:prev,protect:['^03_APPLICATION/content/'],approvedRemovals:[{path:'03_APPLICATION/content/old.json',reason:'test'}]});
+ assert.equal(ok.status,'PASS');assert.equal(ok.steps.find(s=>s.step==='5-protected').detail.approvedRemovals[0].reason,'test');
+});

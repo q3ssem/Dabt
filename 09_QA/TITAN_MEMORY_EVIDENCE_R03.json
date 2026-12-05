@@ -1,0 +1,49 @@
+{
+  "engine": "chromium",
+  "source": "R03 tree",
+  "puzzles": 78,
+  "rounds": 3,
+  "samples": [
+    {
+      "label": "start",
+      "heapMB": 0.86,
+      "nodes": 101,
+      "documents": 1,
+      "listeners": 14
+    },
+    {
+      "label": "after tour 1 (78 puzzles)",
+      "heapMB": 4.82,
+      "nodes": 101,
+      "documents": 1,
+      "listeners": 40
+    },
+    {
+      "label": "after tour 2 (78 puzzles)",
+      "heapMB": 5.15,
+      "nodes": 101,
+      "documents": 1,
+      "listeners": 40
+    },
+    {
+      "label": "after tour 3 (78 puzzles)",
+      "heapMB": 5.31,
+      "nodes": 101,
+      "documents": 1,
+      "listeners": 40
+    },
+    {
+      "label": "after 100 cycles of pz_aring",
+      "heapMB": 5.36,
+      "nodes": 101,
+      "documents": 1,
+      "listeners": 40
+    }
+  ],
+  "growthBetweenTour1AndLastTourMB": 0.49,
+  "nodeGrowthBetweenTours": 0,
+  "listenerGrowthBetweenTours": 0,
+  "jsErrors": [],
+  "physicalDevice": false,
+  "webkit": "NOT_MEASURED (no heap protocol)"
+}

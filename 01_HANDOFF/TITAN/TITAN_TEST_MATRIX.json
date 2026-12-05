@@ -73,6 +73,15 @@
       "chromium": "trials + studio PASS",
       "webkit": "trials + studio PASS",
       "where": "local"
+    },
+    {
+      "commit": "TITAN final regression",
+      "node": "169/169",
+      "lab": "16/16",
+      "chromium": "15/15 browser suites incl. visual gate",
+      "webkit": "15/15 browser suites incl. visual gate",
+      "memory": "Chromium real-content heap evidence",
+      "where": "local"
     }
   ],
   "notExecuted": [

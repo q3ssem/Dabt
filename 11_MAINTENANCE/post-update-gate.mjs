@@ -12,7 +12,7 @@ import {scanDirectory} from './package-output.mjs';
 import {planPostUpdateCleanup} from './post-update-cleanup.js';
 import {checkReplacementCompatibility} from '../02_CORE/package-slot.js';
 
-export function runPostUpdateGate({sourceRoot,outRoot,previousRelease=null,protect=[],runTests=false,packagePairs=[]}){
+export function runPostUpdateGate({sourceRoot,outRoot,previousRelease=null,protect=[],runTests=false,packagePairs=[],approvedRemovals=[]}){
  const steps=[],fail=(name,detail)=>steps.push({step:name,pass:false,detail}),pass=(name,detail)=>steps.push({step:name,pass:true,detail});
  mkdirSync(outRoot,{recursive:true});
  const out=join(outRoot,'release-'+Date.now());
@@ -29,8 +29,10 @@ export function runPostUpdateGate({sourceRoot,outRoot,previousRelease=null,prote
   cleanup=planPostUpdateCleanup({previous:prev.map(f=>({...f,path:'packages/'+f.path})),next:next.map(f=>({...f,path:'packages/'+f.path})),output:next.map(f=>({...f,path:'packages/'+f.path})),references:reachable.map(p=>'packages/'+p),referenceScanComplete:build.referenceScan==='COMPLETE'});
   const prevPaths=new Set(prev.map(f=>f.path));
   pass('4-stale-detection',{previousFiles:prev.length,removedFromActiveRelease:stale,added:next.filter(f=>!prevPaths.has(f.path)).map(f=>f.path),changed:next.filter(f=>{const o=prev.find(x=>x.path===f.path);return o&&o.sha256!==f.sha256}).map(f=>f.path)});
-  const lost=prev.filter(f=>protect.some(rx=>new RegExp(rx).test(f.path))&&!nextPaths.has(f.path)).map(f=>f.path);
-  (lost.length?fail:pass)('5-protected',{lost});
+  const removedProtected=prev.filter(f=>protect.some(rx=>new RegExp(rx).test(f.path))&&!nextPaths.has(f.path)).map(f=>f.path);
+  const approved=new Map(approvedRemovals.map(r=>[r.path,r.reason]));
+  const lost=removedProtected.filter(p=>!approved.has(p));
+  (lost.length?fail:pass)('5-protected',{lost,approvedRemovals:removedProtected.filter(p=>approved.has(p)).map(p=>({path:p,reason:approved.get(p)}))});
  }else{pass('4-stale-detection',{note:'no previous release given; first build'});pass('5-protected',{note:'no previous release'});}
  pass('6-cleanup-plan',{mode:'DRY_RUN',destructive:false,plan:cleanup?{status:cleanup.status,removable:cleanup.removable.length}:null,note:'Old release files are excluded by construction (allowlist build); nothing deleted'});
  if(runTests){const t=spawnSync('npm',['test','--silent'],{cwd:sourceRoot,encoding:'utf8'});const m=/# pass (\d+)[\s\S]*# fail (\d+)/.exec(t.stdout);(t.status===0?pass:fail)('7-tests',{exit:t.status,pass:m?+m[1]:null,fail:m?+m[2]:null});}
@@ -47,6 +49,7 @@ export function runPostUpdateGate({sourceRoot,outRoot,previousRelease=null,prote
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
  const a=process.argv.slice(2),get=k=>{const i=a.indexOf(k);return i>=0?a[i+1]:null};
  const pairs=[];for(let i=0;i<a.length;i++)if(a[i]==='--package')pairs.push([JSON.parse(readFileSync(a[i+1],'utf8')),JSON.parse(readFileSync(a[i+2],'utf8'))]);
- const r=runPostUpdateGate({sourceRoot:get('--source')??'.',outRoot:get('--out')??'qa-release',previousRelease:get('--previous'),protect:a.flatMap((x,i)=>x==='--protect'?[a[i+1]]:[]),runTests:a.includes('--tests'),packagePairs:pairs});
+ const rem=get('--removals');const approvedRemovals=rem?JSON.parse(readFileSync(rem,'utf8')).removals:[];
+ const r=runPostUpdateGate({approvedRemovals,sourceRoot:get('--source')??'.',outRoot:get('--out')??'qa-release',previousRelease:get('--previous'),protect:a.flatMap((x,i)=>x==='--protect'?[a[i+1]]:[]),runTests:a.includes('--tests'),packagePairs:pairs});
  console.log(JSON.stringify({status:r.status,steps:r.steps.map(s=>s.step+':'+(s.pass?'PASS':'FAIL')),rollback:r.rollback},null,1));process.exitCode=r.status==='PASS'?0:1;
 }
