@@ -4,47 +4,47 @@
   "library": [
    {
     "label": "start",
-    "heapMB": 1.23,
-    "nodes": 45,
-    "listeners": 9
+    "heapMB": 1.26,
+    "nodes": 105,
+    "listeners": 19
    },
    {
     "label": "library tour 1",
-    "heapMB": 5.3,
+    "heapMB": 5.31,
     "nodes": 105,
-    "listeners": 43
+    "listeners": 45
    },
    {
     "label": "library tour 2",
-    "heapMB": 5.62,
+    "heapMB": 5.63,
     "nodes": 105,
-    "listeners": 43
+    "listeners": 45
    },
    {
     "label": "library tour 3",
-    "heapMB": 5.79,
+    "heapMB": 5.8,
     "nodes": 105,
-    "listeners": 43
+    "listeners": 45
    }
   ],
   "sevenSeas": [
    {
     "label": "start",
-    "heapMB": 1.55,
+    "heapMB": 1.56,
     "nodes": 162,
-    "listeners": 38
+    "listeners": 40
    },
    {
     "label": "seas tour 1",
-    "heapMB": 3.86,
+    "heapMB": 3.87,
     "nodes": 205,
-    "listeners": 51
+    "listeners": 53
    },
    {
     "label": "seas tour 2",
-    "heapMB": 3.9,
+    "heapMB": 3.91,
     "nodes": 205,
-    "listeners": 51
+    "listeners": 53
    }
   ],
   "brain": {

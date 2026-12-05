@@ -1,9 +1,9 @@
-import {Registry} from '../../02_CORE/registry.js';
-import {Host} from '../../02_CORE/host.js';
-import {Scope} from '../../02_CORE/scope.js';
-import {SaveStore} from '../../02_CORE/save.js';
-import {Progress} from '../../02_CORE/progress.js';
-import {AudioService} from '../../02_CORE/audio.js';
+import {Registry} from '../../../02_CORE/registry.js';
+import {Host} from '../../../02_CORE/host.js';
+import {Scope} from '../../../02_CORE/scope.js';
+import {SaveStore} from '../../../02_CORE/save.js';
+import {Progress} from '../../../02_CORE/progress.js';
+import {AudioService} from '../../../02_CORE/audio.js';
 import {stations,seas,loadStation,portrait} from './stations.js';
 
 // Under the lab namespace, opening an existing prototype save cannot replace it.
