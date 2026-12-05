@@ -13,7 +13,8 @@ engine, build = sys.argv[1], sys.argv[2]
 port = 8771 if engine == 'chromium' else 8772
 work = Path(tempfile.mkdtemp(prefix=f'upd-{engine}-')) / 'site'
 shutil.copytree(build, work)
-srv = subprocess.Popen([sys.executable, '-I', str(Path(__file__).with_name('rewrite_server.py')), str(work), str(port)])
+def serve(): return subprocess.Popen([sys.executable, '-I', str(Path(__file__).with_name('rewrite_server.py')), str(work), str(port)])
+srv = serve()
 time.sleep(0.8)
 base = f'http://127.0.0.1:{port}/03_APPLICATION/index.html'
 sw = work / 'sw.js'; v1 = sw.read_text()
@@ -30,6 +31,7 @@ try:
         page.evaluate("async()=>{localStorage.setItem('mindlab6:update-probe','حفظ قبل التحديث');(await caches.open('other-app')).put('/probe',new Response('x'))}")
         assert page.evaluate(CACHES) == ['mindlab6-sw-rc3-v1', 'other-app'], page.evaluate(CACHES)
         def roll(tag):
+            global srv
             before = page.evaluate(STORE)  # opening a puzzle legitimately counts an attempt, so compare per step
             publish(tag); want = sorted([f'mindlab6-sw-rc3-{tag}', 'other-app'])
             for i in range(20):
@@ -43,9 +45,9 @@ try:
             carried = page.evaluate("async v=>(await (await caches.open(v)).keys()).filter(r=>r.url.includes('/04_PUZZLES/dragonwar1/')).length", f'mindlab6-sw-rc3-{tag}')
             offline = None
             if engine == 'chromium':
-                ctx.set_offline(True)
+                srv.terminate(); srv.wait(); ctx.set_offline(True)  # real outage: set_offline alone misses SW fetches in some versions
                 page.goto(base + '#puzzle/pz_aring'); page.wait_for_function("document.querySelector('.puzzle-runtime')?.shadowRoot?.children.length>1", timeout=20000)
-                offline = 'opened'; ctx.set_offline(False)
+                offline = 'opened'; ctx.set_offline(False); srv = serve(); time.sleep(0.8)
             return {'tag': tag, 'caches': want, 'carriedPuzzleFiles': carried, 'offlineAfterUpdate': offline}
         steps = [roll('v2'), roll('v1')]
         assert all(s['carriedPuzzleFiles'] > 0 for s in steps), steps
