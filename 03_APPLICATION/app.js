@@ -12,7 +12,11 @@ let storage;try{storage=window.localStorage}catch{}
 const progress=new Progress(storage,{namespace:'dragonwar1-library'}),registry=new Registry(),host=new Host(registry,{audio,save:new SaveStore(storage),progress});
 audio.bindVisibility(document,scope);
 const sound=document.querySelector('#sound');
-scope.listen(sound,'click',()=>{audio.setMuted(!audio.muted);sound.textContent=audio.muted?'الصوت مغلق':'الصوت مفعّل';sound.setAttribute('aria-pressed',String(!audio.muted));sound.setAttribute('aria-label',audio.muted?'تشغيل الصوت':'كتم الصوت')});
+const audioPreferenceKey='mindlab6:settings:audio-muted:v1';
+try{const stored=storage?.getItem(audioPreferenceKey);if(stored==='false'||stored==='true')audio.setMuted(stored==='true')}catch{}
+function syncSound(){for(const b of [sound,...screen.querySelectorAll('[data-audio-toggle]')]){b.textContent=audio.muted?'الصوت مغلق':'الصوت مفعّل';b.setAttribute('aria-pressed',String(!audio.muted));b.setAttribute('aria-label',audio.muted?'تشغيل الصوت':'كتم الصوت')}}
+function toggleSound(){audio.setMuted(!audio.muted);try{storage?.setItem(audioPreferenceKey,String(audio.muted))}catch{}syncSound()}
+scope.listen(sound,'click',toggleSound);syncSound();
 const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n};
 const ar=n=>new Intl.NumberFormat('ar-SA',{useGrouping:false}).format(n);
 const button=(label,cls,fn)=>{const b=el('button',cls,label);b.type='button';b.onclick=fn;return b};
@@ -30,7 +34,7 @@ scope.listen(window,'hashchange',showRoute);
 function render(page,id){screen.replaceChildren();
  if(page==='puzzle'){
   const item=routes.puzzles.find(p=>p.id===id&&p.visibility==='normal');if(!item||!registry.get(id)){screen.append(head('قيد التكامل','لم يُفعّل هذا اللغز بعد.'),button('العودة للمكتبة','back',()=>go('library')));return;}
-  const bar=el('div','runtime-bar');bar.append(button('المكتبة','',()=>go('library')),button(audio.muted?'الصوت مغلق':'الصوت مفعّل','',e=>{audio.setMuted(!audio.muted);bar.lastChild.textContent=audio.muted?'الصوت مغلق':'الصوت مفعّل'}));const mount=el('div','runtime-mount');screen.append(bar,mount);host.open(id,mount).catch(()=>{if(current==='puzzle')mount.replaceChildren(notice('تعذر فتح اللغز. عد للمكتبة وأعد المحاولة.'))});return;
+  const bar=el('div','runtime-bar');const toggle=button('','runtime-sound',toggleSound);toggle.dataset.audioToggle='true';bar.append(button('المكتبة','',()=>go('library')),toggle);const mount=el('div','runtime-mount');screen.append(bar,mount);syncSound();host.open(id,mount).catch(()=>{if(current==='puzzle')mount.replaceChildren(notice('تعذر فتح اللغز. عد للمكتبة وأعد المحاولة.'))});return;
  }
 
  if(page==='home'){

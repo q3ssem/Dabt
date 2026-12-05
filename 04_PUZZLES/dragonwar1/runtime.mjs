@@ -38,7 +38,7 @@ export function createLegacyDriver({target,scope,signal,services,manifest},{E,cr
   const mountedView=view;
   view=undefined;
   try{mountedView?.dispose?.()}
-  finally{services.audio?.stop()}
+  finally{try{services.audio?.stop()}finally{shadow?.replaceChildren();shadow=undefined}}
  }
  };scope.add(()=>{dead=true});return driver;
 }

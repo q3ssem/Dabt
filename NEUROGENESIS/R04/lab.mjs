@@ -1,16 +1,19 @@
 import {createRound} from './session.mjs';
+import {createLogicDraft,resumableLogic} from './logic-draft.mjs';
 const $=s=>document.querySelector(s),root=$('#round'),feedback=$('#feedback'),game=$('#game'),level=$('#level');
 const titles={NG03:'متحف الذاكرة',NG07:'الخريطة المقلوبة',NG21:'سرب الفراشات',NG22:'مختبر السببية',NG23:'ثمن المعلومة',NG25:'محطة الأولويات'};
 const names=['مزهرية','كتاب','مفتاح','ساعة','كأس','مرآة','ريشة','خاتم','مصباح','صدفة','جرس','حجر','إبريق','صندوق','ورقة','بوصلة'];
 const rules=['أ وحده','ب وحده','أ وب معًا','أ أو ب أو كلاهما','أحد المفتاحين فقط'];
 const turns=['دوران ٩٠° مع عقارب الساعة','دوران ١٨٠°','دوران ٢٧٠° مع عقارب الساعة','انعكاس أفقي (يمين/يسار)'];
 const ar=n=>new Intl.NumberFormat('ar-SA',{useGrouping:false}).format(n);
-let round,seed=16,epoch=0,activeAnimations=[],maskTimer=null;
+let round,seed=16,epoch=0,activeAnimations=[],maskTimer=null,paused=false,log=[];
+let storage;try{storage=window.localStorage}catch{}
+const drafts=createLogicDraft(storage,createRound);
 const el=(tag,text='',cls='')=>{const e=document.createElement(tag);e.textContent=text;e.className=cls;return e};
 const add=(tag,text,cls)=>{const e=el(tag,text,cls);root.append(e);return e};
 function btn(parent,text,action,cls='',disabled=false,key=''){const b=el('button',text,cls);b.type='button';b.disabled=disabled;if(key)b.dataset.action=key;b.onclick=action;parent.append(b);return b}
 function cancelMotion(){epoch++;if(maskTimer!==null){clearTimeout(maskTimer);maskTimer=null}for(const a of activeAnimations)a.cancel();activeAnimations=[]}
-function act(type,args={}){if(!round.dispatch({type,...args})){feedback.textContent='هذه الحركة غير متاحة.';return}feedback.textContent='';render()}
+function act(type,args={}){if(paused)return;if(!round.dispatch({type,...args})){feedback.textContent='هذه الحركة غير متاحة.';return}if(resumableLogic(round.view().id)){if(['observe','task','wait'].includes(type))log.push({type,...args});drafts.write(round,log)}feedback.textContent='';render()}
 function board(n){const b=add('div','','board');b.style.setProperty('--columns',String(n));return b}
 function result(v){
  const r=v.result;
@@ -55,6 +58,7 @@ async function moveSwarm(v){
 }
 function render(){
  const v=round.view();root.replaceChildren();root.dataset.phase=v.phase;root.dataset.game=v.id;add('h2',titles[v.id]);add('p','جولة '+ar(v.seed)+' · درجة '+ar(v.level),'muted');
+ if(paused){root.dataset.phase='paused';add('p','توقفت الجولة مؤقتًا. استأنف عندما تكون جاهزًا.');btn(root,'استئناف الجولة',()=>{paused=false;render()},'action',false,'resume');btn(root,'جولة جديدة',start);return}
  if(v.phase==='cancelled'){add('p','أُلغيت الجولة لأن العرض انقطع. ابدأ جولة جديدة.');btn(root,'جولة جديدة',start,'action');return}
  if(v.phase==='done'){result(v);return}
  if(v.phase==='mask'){add('div','استعد…','mask');const ticket=epoch;maskTimer=setTimeout(()=>{maskTimer=null;if(ticket===epoch&&round.view().phase==='mask')act('maskComplete')},850);return}
@@ -108,7 +112,11 @@ function render(){
   btn(root,'انتظار وحدة زمنية',()=>act('wait'),'',v.time>=v.horizon,'wait');btn(root,'إنهاء الخطة',()=>act('submit'),'action',false,'submit')
  }
 }
-function start(){cancelMotion();seed=(seed+1)>>>0;round=createRound(game.value,seed,Number(level.value));feedback.textContent='';render();root.focus({preventScroll:true})}
+function start(){cancelMotion();paused=false;log=[];drafts.clear();seed=(seed+1)>>>0;round=createRound(game.value,seed,Number(level.value));feedback.textContent='';render();root.focus({preventScroll:true})}
 $('#start').onclick=start;game.onchange=start;level.onchange=start;
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&round&&!['done','cancelled'].includes(round.view().phase)){cancelMotion();act('cancel')}});
-window.addEventListener('pagehide',cancelMotion);start();
+function background(){if(!round||paused||['done','cancelled'].includes(round.view().phase))return;cancelMotion();if(resumableLogic(round.view().id)){paused=true;drafts.write(round,log);render()}else act('cancel')}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)background()});
+window.addEventListener('pagehide',background);
+const selected=new URLSearchParams(location.search).get('game');if([...game.options].some(o=>o.value===selected))game.value=selected;
+const restored=drafts.restore(game.value,Number(level.value));
+if(restored){round=restored.round;log=restored.log;seed=round.view().seed;paused=true;render()}else start();

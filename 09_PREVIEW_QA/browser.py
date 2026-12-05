@@ -30,6 +30,37 @@ with sync_playwright() as p:
         expected=link.split('game=')[1]
         expect(page.locator('#game')).to_have_value(expected)
         expect(page.locator('#round')).not_to_be_empty()
+    # Owner regression cases: real routes, actual in-app hash transitions.
+    page.goto(url+'03_APPLICATION/index.html#puzzle/pz_rush')
+    expect(page.locator('.runtime-sound')).to_be_visible()
+    page.locator('.runtime-sound').tap()
+    expect(page.locator('.runtime-sound')).to_have_attribute('aria-pressed','true')
+    page.evaluate("location.hash='#puzzle/pz_aring'")
+    expect(page.locator('.runtime-mount .puzzle-runtime')).to_have_count(1)
+    expect(page.locator('[data-target="018"] #trunk-location svg')).to_have_count(1)
+    expect(page.locator('.runtime-sound')).to_have_attribute('aria-pressed','true')
+    for _ in range(10):
+        page.evaluate("location.hash='#puzzle/pz_rush'")
+        expect(page.locator('[data-target="004"] .board')).to_be_visible()
+        page.evaluate("location.hash='#puzzle/pz_aring'")
+        expect(page.locator('[data-target="018"] #trunk-location svg')).to_have_count(1)
+        assert page.locator('.runtime-mount .puzzle-runtime').count()==1
+        assert page.locator('[data-target="018"] #log').evaluate("e=>getComputedStyle(e).backgroundImage")=='none'
+    page.reload()
+    expect(page.locator('.runtime-sound')).to_have_attribute('aria-pressed','true')
+    page.goto(url+'NEUROGENESIS/R04/index.html?game=NG22')
+    expect(page.locator('#round')).to_have_attribute('data-game','NG22')
+    page.locator('[data-action="observe-0"]').tap()
+    page.evaluate("window.dispatchEvent(new Event('pagehide'))")
+    expect(page.locator('#round')).to_have_attribute('data-phase','paused')
+    page.reload()
+    expect(page.locator('#round')).to_have_attribute('data-phase','paused')
+    page.locator('[data-action="resume"]').tap()
+    expect(page.locator('[data-action="observe-0"]')).to_be_disabled()
+    expect(page.locator('#round')).to_have_attribute('data-phase','play')
+    page.goto(url+'NEUROGENESIS/R04/index.html?game=NG21')
+    page.evaluate("window.dispatchEvent(new Event('pagehide'))")
+    expect(page.locator('#round')).to_have_attribute('data-phase','cancelled')
     assert not errors,errors
     assert not failures,failures
     ctx.close();browser.close()

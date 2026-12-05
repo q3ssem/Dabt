@@ -1,7 +1,7 @@
 name: Combined preview QA
 on:
   push:
-    branches: [mindlab6-combined-preview-r01]
+    branches: [mindlab6-combined-preview-r01, qa/r03-owner-polish-20261205]
   workflow_dispatch:
 permissions:
   contents: read
@@ -37,7 +37,7 @@ jobs:
       - uses: actions/checkout@v4
       - run: |
           mkdir -p /tmp/package
-          zip -q -r /tmp/package/MINDLAB6_COMBINED_PREVIEW_R02_GITHUB.zip index.html preview-manifest.json vercel.json 02_CORE 03_APPLICATION 04_PUZZLES NEUROGENESIS
+          zip -q -r /tmp/package/MINDLAB6_COMBINED_PREVIEW_R02_GITHUB.zip index.html preview-manifest.json vercel.json 02_CORE 03_APPLICATION 04_PUZZLES NEUROGENESIS SEVEN_SEAS
           unzip -tq /tmp/package/MINDLAB6_COMBINED_PREVIEW_R02_GITHUB.zip
       - uses: actions/upload-artifact@v4
         with:

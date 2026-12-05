@@ -17,11 +17,7 @@ const content=document.createElement('div');content.className='play-content';con
 for(const child of [...main.children])if(child!==header&&child!==status&&child!==tools)content.append(child);
 main.replaceChildren(...[header,content,status,tools].filter(Boolean));
 if(['009','010'].includes(number))main.classList.add('compact-header');
-if(!main.querySelector('#mute,#sound')){
-const b=document.createElement('button');b.id='sound';b.type='button';b.textContent='صامت';b.setAttribute('aria-pressed','true');
-b.addEventListener('click',()=>{window.MindlabSound.muted=!window.MindlabSound.muted;window.D8Audio?.setMuted(window.MindlabSound.muted);b.textContent=window.MindlabSound.muted?'صامت':'صوت';b.setAttribute('aria-pressed',String(window.MindlabSound.muted));window.dispatchEvent(new Event('mindlab-mute'))});tools.append(b);
-}
-window.D8Audio?.setMuted(true);
+// Audio is controlled only by the application-owned runtime bar.
 const mute=main.querySelector('#mute');if(mute&&!['009','010'].includes(number)){mute.textContent='صامت';mute.setAttribute('aria-pressed','true')}
 if(number==='001'){
 const image=document.createElement('img');image.src=assetBase+'assets/coastal-lighthouse-r03.png';image.alt='منارة ساحلية للاتجاه';image.className='coastal-landmark';main.querySelector('.island').append(image);

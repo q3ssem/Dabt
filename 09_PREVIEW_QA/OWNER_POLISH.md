@@ -1,0 +1,6 @@
+# R03 owner feedback candidate — isolated, not deployed
+- R03-QA-001: central sound controls synchronize ARIA/text and save the explicit mute preference; remove the legacy parking toggle creation. Default remains muted when no preference exists; no audible verification yet.
+- R03-QA-002: tree track/sample backgrounds simplified to solid warm beige, existing organic trunk and header preserved; shared legacy runtime clears shadow children on disposal. No original files deleted; no claim to verified exact owner visual issue until recheck.
+- R03-QA-004: NG22/23/25 safe untimed logical rounds can pause on background/pagehide and restore a validated local action-log draft for the same game and level. Other memory/timing rounds cancel explicitly; full pause/resume for 19 games remains pending. No stored results or scores. No OS guarantee.
+- R03-UX-003 deferred at owner request.
+- Browser tests extend combined route smoke checks with ten parking/tree transitions, preference reload and NG22 draft rehydration; NG21 interruption remains explicit. Pending CI and physical iPhone. R03 published and main unchanged.
