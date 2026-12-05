@@ -13,7 +13,7 @@ export class Host {
    const audio=this.#services.audio,lease={};const active=()=>!scope.closed&&epoch===this.#epoch;
    if(audio){audioOwners.set(audio,lease);scope.add(()=>{if(audioOwners.get(audio)===lease){audioOwners.delete(audio);audio.stop()}})}
    const allowed=()=>active()&&audioOwners.get(audio)===lease;
-   const services=Object.freeze(audio?{audio:Object.freeze({play:async media=>allowed()?audio.play(media):false,stop:()=>{if(allowed())audio.stop()}})}:{});
+   const services=Object.freeze({dispatch:action=>{if(!active())throw new Error('expired puzzle session');return this.dispatch(action)},...(audio?{audio:Object.freeze({play:async media=>allowed()?audio.play(media):false,stop:()=>{if(allowed())audio.stop()}})}:{})});
    const driver=module.createDriver({target:root,scope,signal:controller.signal,services,manifest:entry.manifest});
    if(typeof driver?.dispose==='function')scope.add(()=>driver.dispose());
    for(const key of ['mount','dispose','snapshot','dispatch','isSolved',...(this.#services.save?['serialize','restore','validateState']:[])])if(typeof driver?.[key]!=='function')throw new Error('missing '+key);

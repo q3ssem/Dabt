@@ -318,6 +318,20 @@
         "Independent authenticated hosted gameplay replay and exact deployment provenance remain workshop-reported"
       ],
       "next": "G03 R04 compatibility matrix and isolated integration contract tests; no production station writes, migration, release or main merge."
+    },
+    "r04Core": {
+      "status": "IMPLEMENTED_CI_PENDING",
+      "sourceCommit": "95b9326bd62f1687e7c91aec5052665bb22d8238",
+      "adopted": [
+        "02_CORE/host.js",
+        "02_CORE/progress.js"
+      ],
+      "testsAdded": 8,
+      "expectedCoreTests": 51,
+      "storageMigration": false,
+      "saveStoreChanged": false,
+      "previewChanged": false,
+      "next": "Verify CI; then design context-specific save ownership and station receipts without binding production stations."
     }
   },
   "handoverVerification": {

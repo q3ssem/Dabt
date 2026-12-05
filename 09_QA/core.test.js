@@ -70,3 +70,5 @@ test('G03 public achievement projection ignores hidden, foreign and duplicate id
 
 // Isolated G03 journey projection cases; production bindings remain empty.
 import './journey-progress.test.js';
+
+import './g03-r04-core.test.js';
