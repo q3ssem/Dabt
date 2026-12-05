@@ -10,7 +10,7 @@
 // is still rejected by the verified importer, so a stale copy can never run.
 const VERSION='mindlab6-sw-rc3-v1';
 const SHELL=['./','./index.html','./03_APPLICATION/index.html','./03_APPLICATION/app.js','./03_APPLICATION/style.css','./03_APPLICATION/content/routes.json','./04_PUZZLES/PUZZLE_REGISTRY.json','./04_PUZZLES/PACKAGE_MANIFESTS.json'];
-const CARRY=/\/(04_PUZZLES|NEUROGENESIS|SEVEN_SEAS)\//;
+const CARRY=/\/(04_PUZZLES|NEUROGENESIS|SEVEN_SEAS|ATHRAN)\//;
 // Install (online by definition): fetch the shell, and RE-FETCH fresh every app file the player
 // already had in an older cache (code/styles outside content folders), so offline after an
 // update never mixes old app code with the new version.

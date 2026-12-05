@@ -7,8 +7,8 @@ import {createHash} from 'node:crypto';
 import {join,dirname} from 'node:path';
 const root=new URL('../../',import.meta.url).pathname,out=process.argv[2];
 if(!out||existsSync(out))throw Error('usage: build-rc2.mjs <new-output-dir> (must not exist)');
-const ALLOW=['index.html','sw.js','preview-manifest.json','vercel.json','02_CORE/','03_APPLICATION/','04_PUZZLES/','NEUROGENESIS/','SEVEN_SEAS/'];
-const BLOCK=/(^|\/)(09_QA|09_PREVIEW_QA|preview-qa|TITAN|\.github)(\/|$)|(^|\/)\.[^/]+$/;
+const ALLOW=['index.html','sw.js','preview-manifest.json','vercel.json','02_CORE/','03_APPLICATION/','04_PUZZLES/','NEUROGENESIS/','SEVEN_SEAS/','ATHRAN/'];
+const BLOCK=/(^|\/)(09_QA|09_PREVIEW_QA|preview-qa|TITAN|\.github)(\/|$)|^ATHRAN\/qa\/|(^|\/)\.[^/]+$/;
 const files=[];(function walk(d){for(const n of readdirSync(join(root,d)).sort()){const p=d?d+'/'+n:n;if(n==='.git')continue;const st=statSync(join(root,p));if(st.isDirectory())walk(p);else if(ALLOW.some(a=>a.endsWith('/')?p.startsWith(a):p===a)&&!BLOCK.test(p))files.push(p);}})('');
 const sha=p=>createHash('sha256').update(readFileSync(join(root,p))).digest('hex');
 const groups=new Map();for(const p of files)if(/\.(png|jpe?g|webp|svg|woff2?|mp3|ogg|wav)$/i.test(p)){const h=sha(p);(groups.get(h)??groups.set(h,[]).get(h)).push(p)}

@@ -18,3 +18,6 @@ main{flex:1;padding-block:22px 26px;outline:none}.page-head{display:grid;gap:8px
 .playing-puzzle #screen{position:fixed;inset:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);z-index:10;width:auto;height:auto;padding:0;margin:0;background:#f5f1e7;overflow:auto;overscroll-behavior:contain;max-width:100%;scroll-padding-top:58px}.runtime-mount{width:430px;height:932px;margin-inline:auto;zoom:var(--runtime-scale,1)}.runtime-bar{position:sticky;top:0;z-index:15;display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:56px;padding:6px 12px;background:#f5f1e7;border-bottom:1px solid #d8c9ae;max-width:430px;margin-inline:auto}.runtime-bar button{min-width:48px;min-height:44px;font-size:14px;pointer-events:auto;background:#faf7ee;border:1px solid #bba783;border-radius:8px;color:#174d49}
 
 .playing-puzzle{overflow:hidden}.runtime-bar button{flex-shrink:0;max-width:48%;white-space:normal}.playing-puzzle #screen:focus{outline:none}
+/* Grand Final: Atheran stations that open the original journey */
+a.station-link{color:inherit;text-decoration:none;min-height:44px}
+a.station-link:focus-visible{outline:3px solid var(--focus,#1a73e8);outline-offset:2px}

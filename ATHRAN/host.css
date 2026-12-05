@@ -1,0 +1,6 @@
+/* Grand Final host bar only; the journey keeps its own original style.css */
+.athran-host-bar{display:flex;gap:.75rem;align-items:center;justify-content:space-between;padding:.5rem .75rem;padding-top:max(.5rem,env(safe-area-inset-top));background:#14212b;color:#f6e7c1;font:600 14px/1.4 system-ui,sans-serif}
+.athran-back{color:#f3d18a;min-height:44px;display:inline-flex;align-items:center}
+.athran-hold{font-size:12px;opacity:.85}
+body{margin:0}
+.athran-locked{padding:1.5rem;font:500 17px/1.6 system-ui,sans-serif;color:#2b2b2b}

@@ -27,7 +27,9 @@ const inv=scanDirectory(build),have=new Set(inv.map(f=>f.path)),bySha=new Map(in
 writeFileSync(build.replace(/\/$/,'')+'.inventory.json',JSON.stringify({files:inv.length,bytes:inv.reduce((a,f)=>a+f.bytes,0),inventory:inv},null,0));
 
 // 1 forbidden
-const FORBIDDEN=/(^|\/)(09_QA|09_PREVIEW_QA|preview-qa|TITAN|\.github|08_STAGING|01_HANDOFF|11_MAINTENANCE|12_SDK|12_STUDIO|ASSETS_INBOX)(\/|$)|athran|أثران|HOLD/i;
+// Atheran ships since Grand Final RC4 as an owner preview (HOLD shown in its UI); its QA folder and the
+// staging HOLD file must never ship.
+const FORBIDDEN=/(^|\/)(09_QA|09_PREVIEW_QA|preview-qa|TITAN|\.github|08_STAGING|01_HANDOFF|11_MAINTENANCE|12_SDK|12_STUDIO|ASSETS_INBOX)(\/|$)|^ATHRAN\/qa\/|athran\.hold/i;
 const shipped=inv.map(f=>f.path).filter(p=>FORBIDDEN.test(p));
 shipped.length?fail('1-forbidden',{shipped}):ok('1-forbidden');
 
