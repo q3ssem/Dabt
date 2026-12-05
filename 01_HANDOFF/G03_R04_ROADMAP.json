@@ -178,17 +178,62 @@
         {
           "id": "R04.15",
           "title": "المراجعة البصرية الآلية",
-          "status": "PLANNED"
+          "status": "IMPLEMENTED",
+          "titan": {
+            "branch": "titan/r04-complete-engineering",
+            "files": [
+              "09_QA/visual-check.js",
+              "09_QA/visual_gate.py"
+            ],
+            "evidence": {
+              "shell": "Chromium+WebKit 100 screens each, 0 blocking, 0 review; 10 screenshots vs 5d9e790 baseline: 0 changed",
+              "realContent": "R03 78 puzzles: 430x932 0 blocking/0 review in both engines; 375x667: pz_river clipping (blocking), 71 screens with small targets, 6 text/image overlaps"
+            },
+            "limits": [
+              "Geometry evidence only; human visual review still required",
+              "Text scale applies to rem sizes only"
+            ]
+          }
         },
         {
           "id": "R04.16",
           "title": "حماية الحفظ وترحيله",
-          "status": "PLANNED"
+          "status": "IMPLEMENTED",
+          "titan": {
+            "branch": "titan/r04-complete-engineering",
+            "files": [
+              "02_CORE/save-guard.js",
+              "09_QA/g03-r04-guard-p5.test.js"
+            ],
+            "evidence": {
+              "node": "5 new incl. interruption cases"
+            },
+            "limits": [
+              "Not yet wired into SaveStore/Host; existing keys unchanged"
+            ]
+          }
         },
         {
           "id": "R04.17",
           "title": "لوحة التحكم الهندسية",
-          "status": "FOUNDATION_CI_PASS"
+          "status": "IMPLEMENTED",
+          "titan": {
+            "branch": "titan/r04-complete-engineering",
+            "files": [
+              "12_STUDIO/engineering/control-center/index.html",
+              "12_STUDIO/engineering/control-center/control-center.js",
+              "11_MAINTENANCE/build-release.mjs",
+              "09_QA/titan_p5_qa.py"
+            ],
+            "evidence": {
+              "node": "1 new (exclusion + leak detection)",
+              "chromium": "titan_p5_qa PASS",
+              "webkit": "titan_p5_qa PASS"
+            },
+            "limits": [
+              "No access control: protected preview hosting is the owner's deployment decision"
+            ]
+          }
         }
       ]
     },
@@ -199,7 +244,21 @@
         {
           "id": "R04.18",
           "title": "التنظيف الإلزامي بعد التحديث",
-          "status": "FOUNDATION_CI_PASS"
+          "status": "IMPLEMENTED",
+          "titan": {
+            "branch": "titan/r04-complete-engineering",
+            "files": [
+              "11_MAINTENANCE/post-update-gate.mjs",
+              ".github/workflows/project-zero-qa.yml"
+            ],
+            "evidence": {
+              "node": "1 new",
+              "local": "gate PASS vs 5d9e790 release with --tests"
+            },
+            "limits": [
+              "Release build covers the project-zero shell; R03 combined preview has its own deployment path"
+            ]
+          }
         }
       ]
     },

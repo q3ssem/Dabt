@@ -19,7 +19,7 @@ export function extractReferences(path,text){
  const add=(spec,kind)=>{if(!spec||external(spec))return;const s=strip(spec.trim());if(s)refs.push({spec:s,kind});};
  if(/\.m?js$/i.test(path)){
   for(const m of text.matchAll(/\b(?:import|export)\s[^'"`;]*?\bfrom\s*(['"])([^'"]+)\1/g))add(m[2],'import');
-  for(const m of text.matchAll(/\bimport\s*(['"])([^'"]+)\1/g))add(m[2],'import');
+  for(const m of text.matchAll(/(?:^|[;\n}])\s*import\s*(['"])([^'"\n]+)\1/g))add(m[2],'import');
   for(const m of text.matchAll(/\bimport\(\s*(['"])([^'"]+)\1\s*\)/g))add(m[2],'dynamic-import');
   for(const m of text.matchAll(/\bimport\(\s*(?!['"])([^)]{1,80})\)/g))dynamic.push({expr:m[1].trim(),kind:'computed-import'});
   for(const m of text.matchAll(/(['"])((?:\.{1,2}\/)?[A-Za-z0-9_\-./]+?\.[A-Za-z0-9]{2,5})\1/g))if(ASSET.test(m[2])&&!/^\d/.test(m[2]))add(m[2],'string');

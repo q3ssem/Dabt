@@ -15,9 +15,9 @@
     },
     {
       "id": "TITAN-R0410-002",
-      "status": "OPEN",
-      "summary": "freeLevelKey includes package version, so free-play saves would not carry across a clean package update",
-      "impact": "Must be resolved in R04.16 save guard before free levels ship; story saves are unaffected (save contract uses story revision)"
+      "status": "MITIGATED",
+      "summary": "freeLevelKey v1 includes package version",
+      "note": "freeLevelSaveKeyV2 added in R04.16; v1 reserved and unused in production"
     },
     {
       "id": "TITAN-R0413-001",
@@ -36,6 +36,22 @@
       "summary": "133 unresolved asset references in 65 R03 puzzle files (e.g. 001/style.css assets/land.webp, 029/view.mjs ice_rock_*.png)",
       "evidence": "TITAN_ASSET_REGISTRY.json missingReferences",
       "note": "May be dead CSS rules or latent broken images; per-puzzle review required"
+    },
+    {
+      "id": "TITAN-R0415-001",
+      "status": "OPEN",
+      "severity": "P2 device",
+      "puzzle": "pz_river",
+      "summary": "At 375x667 animals and raft buttons are clipped vertically by div.river",
+      "evidence": "visual_gate.py r03 mode, Chromium and WebKit"
+    },
+    {
+      "id": "TITAN-R0415-002",
+      "status": "OPEN",
+      "severity": "P3 device",
+      "summary": "At 375x667, 71 of 78 R03 puzzles have touch targets under 44px and 6 have text/image overlap (pz_scale, pz_xcave, pz_xlock, pz_pqueen, pz_pcrypt, pz_pdragon); 430x932 clean",
+      "evidence": "visual_gate.py r03 mode",
+      "target": "R04.35"
     }
   ],
   "linked": [

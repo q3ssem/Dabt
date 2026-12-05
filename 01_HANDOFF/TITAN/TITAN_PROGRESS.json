@@ -21,10 +21,10 @@
     "R04.12": "IMPLEMENTED",
     "R04.13": "IMPLEMENTED",
     "R04.14": "IMPLEMENTED",
-    "R04.15": "PLANNED",
-    "R04.16": "PLANNED",
-    "R04.17": "FOUNDATION_CI_PASS",
-    "R04.18": "FOUNDATION_CI_PASS",
+    "R04.15": "IMPLEMENTED",
+    "R04.16": "IMPLEMENTED",
+    "R04.17": "IMPLEMENTED",
+    "R04.18": "IMPLEMENTED",
     "R04.19": "PLANNED",
     "R04.20": "PLANNED",
     "R04.21": "PLANNED",
@@ -173,6 +173,93 @@
         "Service worker update/rollback not tested; existing R03 sw untouched"
       ],
       "previousStatus": "PLANNED"
+    },
+    {
+      "id": "R04.15",
+      "goal": "Permanent visual QA gate",
+      "status": "IMPLEMENTED",
+      "changes": [
+        "09_QA/visual-check.js geometry signals incl. shadow roots: clipping, off-screen, broken images, text overflow, horizontal scroll (blocking); small targets, text/image overlap, unlabeled controls (review)",
+        "09_QA/visual_gate.py: shell mode 10 routes x 5 widths x text scale 1.0/1.3 with before/after pixel diff; r03 mode over 78 real puzzles at 430x932 and 375x667"
+      ],
+      "files": [
+        "09_QA/visual-check.js",
+        "09_QA/visual_gate.py"
+      ],
+      "tests": {
+        "shell": "Chromium+WebKit 100 screens each, 0 blocking, 0 review; 10 screenshots vs 5d9e790 baseline: 0 changed",
+        "realContent": "R03 78 puzzles: 430x932 0 blocking/0 review in both engines; 375x667: pz_river clipping (blocking), 71 screens with small targets, 6 text/image overlaps"
+      },
+      "limits": [
+        "Geometry evidence only; human visual review still required",
+        "Text scale applies to rem sizes only"
+      ],
+      "previousStatus": "PLANNED"
+    },
+    {
+      "id": "R04.16",
+      "goal": "Save guard and migration",
+      "status": "IMPLEMENTED",
+      "changes": [
+        "02_CORE/save-guard.js: checksummed versioned envelopes, single-step migrations, verified backup before migrating, verify after, rollback, quarantine copy for corrupt data, refuses newer/unknown versions without loss",
+        "freeLevelSaveKeyV2 keyed by level revision (fixes TITAN-R0410-002 for new saves)"
+      ],
+      "files": [
+        "02_CORE/save-guard.js",
+        "09_QA/g03-r04-guard-p5.test.js"
+      ],
+      "tests": {
+        "node": "5 new incl. interruption cases"
+      },
+      "limits": [
+        "Not yet wired into SaveStore/Host; existing keys unchanged"
+      ],
+      "previousStatus": "PLANNED"
+    },
+    {
+      "id": "R04.17",
+      "goal": "Engineering control center (dev/preview only)",
+      "status": "IMPLEMENTED",
+      "changes": [
+        "12_STUDIO/engineering/control-center: package matrix, activation with owner record and rollback on fixture packages, resources/memory, cache, asset registry, tests, defects, changelog",
+        "11_MAINTENANCE/build-release.mjs allowlist build proves exclusion from production"
+      ],
+      "files": [
+        "12_STUDIO/engineering/control-center/index.html",
+        "12_STUDIO/engineering/control-center/control-center.js",
+        "11_MAINTENANCE/build-release.mjs",
+        "09_QA/titan_p5_qa.py"
+      ],
+      "tests": {
+        "node": "1 new (exclusion + leak detection)",
+        "chromium": "titan_p5_qa PASS",
+        "webkit": "titan_p5_qa PASS"
+      },
+      "limits": [
+        "No access control: protected preview hosting is the owner's deployment decision"
+      ],
+      "previousStatus": "FOUNDATION_CI_PASS"
+    },
+    {
+      "id": "R04.18",
+      "goal": "Mandatory post-update gate",
+      "status": "IMPLEMENTED",
+      "changes": [
+        "11_MAINTENANCE/post-update-gate.mjs: clean build, integrity, references, stale detection vs previous release, protected files, dry-run cleanup, tests, save compatibility, report, rollback kept",
+        "CI core job runs the gate against the previous commit on every push"
+      ],
+      "files": [
+        "11_MAINTENANCE/post-update-gate.mjs",
+        ".github/workflows/project-zero-qa.yml"
+      ],
+      "tests": {
+        "node": "1 new",
+        "local": "gate PASS vs 5d9e790 release with --tests"
+      },
+      "limits": [
+        "Release build covers the project-zero shell; R03 combined preview has its own deployment path"
+      ],
+      "previousStatus": "FOUNDATION_CI_PASS"
     }
   ]
 }

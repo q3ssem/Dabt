@@ -44,6 +44,13 @@
       "chromium": "titan_p4_qa PASS",
       "webkit": "titan_p4_qa PASS",
       "where": "local"
+    },
+    {
+      "commit": "TITAN packages 5-6",
+      "node": "145/145",
+      "chromium": "titan_p5_qa + visual_gate shell PASS",
+      "webkit": "titan_p5_qa + visual_gate shell PASS",
+      "where": "local"
     }
   ],
   "notExecuted": [

@@ -11,10 +11,17 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
       - run: npm test
+      - name: R04.18 post-update gate against the previous commit
+        run: |
+          git worktree add /tmp/prev HEAD^
+          node 11_MAINTENANCE/build-release.mjs /tmp/prev /tmp/prev-release || true
+          node 11_MAINTENANCE/post-update-gate.mjs --source . --out qa-release --previous /tmp/prev-release --protect '^03_APPLICATION/content/' --package 09_QA/fixtures/r0410/v1.manifest.json 09_QA/fixtures/r0410/v2.manifest.json
       - name: Neurogenesis research models and sessions
         run: node --test 07_LAB/NEUROGENESIS/R02/models.test.mjs 07_LAB/NEUROGENESIS/R03/session.test.mjs 07_LAB/NEUROGENESIS/R04/session.test.mjs 07_LAB/NEUROGENESIS/WAVE_2/models.test.mjs 07_LAB/NEUROGENESIS/WAVE_2/session.test.mjs 07_LAB/NEUROGENESIS/WAVE_3/models.test.mjs 07_LAB/NEUROGENESIS/WAVE_3/session.test.mjs 07_LAB/NEUROGENESIS/CHALLENGERS/session.test.mjs
   browser:
@@ -44,6 +51,8 @@ jobs:
           /tmp/mindlab-qa/bin/python 09_QA/shell_qa.py ${{ matrix.engine }}
           /tmp/mindlab-qa/bin/python 09_QA/replacement_qa.py ${{ matrix.engine }}
           /tmp/mindlab-qa/bin/python 09_QA/titan_p4_qa.py ${{ matrix.engine }}
+          /tmp/mindlab-qa/bin/python 09_QA/titan_p5_qa.py ${{ matrix.engine }}
+          /tmp/mindlab-qa/bin/python 09_QA/visual_gate.py ${{ matrix.engine }} shell
           /tmp/mindlab-qa/bin/python 07_LAB/NEUROGENESIS/R03/browser_qa.py ${{ matrix.engine }}
           /tmp/mindlab-qa/bin/python 07_LAB/NEUROGENESIS/R04/browser_qa.py ${{ matrix.engine }}
           /tmp/mindlab-qa/bin/python 07_LAB/NEUROGENESIS/WAVE_2/browser_qa.py ${{ matrix.engine }}
@@ -55,6 +64,15 @@ jobs:
         with:
           name: g03-shell-${{ matrix.engine }}
           path: qa-shell-evidence/${{ matrix.engine }}
+          if-no-files-found: warn
+          retention-days: 30
+
+      - name: Preserve R04.15 visual gate evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: titan-visual-${{ matrix.engine }}
+          path: qa-visual-evidence/${{ matrix.engine }}
           if-no-files-found: warn
           retention-days: 30
 
