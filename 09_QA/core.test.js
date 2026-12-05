@@ -78,3 +78,5 @@ import './g03-r04-save.test.js';
 import './g03-extensibility.test.js';
 
 import './g03-maintenance.test.js';
+
+import './g03-r04-journey.test.js';

@@ -44,7 +44,7 @@
   "physicalDevice": "NOT_EXECUTED",
   "memoryMeasurement": "NOT_EXECUTED",
   "release": "not-published",
-  "next": "R04.03: design trusted station completion and recovery contract; no production unlocks until owner approval.",
+  "next": "Verify CI, then R04.05–07 lifecycle and performance; real station binding review remains separate.",
   "g03": {
     "puzzleIdentities": 86,
     "historicalVisible": 72,
@@ -397,7 +397,7 @@
       }
     },
     "maintenance": {
-      "status": "POLICY_APPROVED_FOUNDATION_IMPLEMENTED_CI_PENDING",
+      "status": "FOUNDATION_CI_PASS",
       "ownerDecision": "All proposed capabilities approved; engineering control center visible in development/protected preview and omitted from production; cleanup after every update",
       "phases": [
         "R04.11 asset tracker and smart cleaner",
@@ -420,7 +420,25 @@
       "actualDeletion": false,
       "uiImplemented": false,
       "buildGateWired": false,
-      "previewChanged": false
+      "previewChanged": false,
+      "verifiedRun": {
+        "id": 47496111804,
+        "status": "success"
+      }
+    },
+    "r04Journey": {
+      "status": "IMPLEMENTED_CI_PENDING",
+      "phases": [
+        "R04.03",
+        "R04.04"
+      ],
+      "testsAdded": 13,
+      "expectedCoreTests": 91,
+      "expectedLabTests": 16,
+      "productionBindings": 0,
+      "unlockRulesActivated": false,
+      "receiptAndJournal": "local isolated reference service",
+      "next": "Verify CI, then R04.05–07 lifecycle and performance; real station binding review remains separate."
     }
   },
   "handoverVerification": {
