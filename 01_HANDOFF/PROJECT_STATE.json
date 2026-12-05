@@ -44,7 +44,7 @@
   "physicalDevice": "NOT_EXECUTED",
   "memoryMeasurement": "NOT_EXECUTED",
   "release": "not-published",
-  "next": "R04.10 clean package activation/replacement; real-content, heap and physical-device QA remain open integration gates.",
+  "next": "Verify owner-polish isolated candidate, then R04.10. R03 published/main unchanged.",
   "g03": {
     "puzzleIdentities": 86,
     "historicalVisible": 72,
@@ -570,7 +570,26 @@
       "heapMeasured": false,
       "integratedR04Verified": false,
       "launchMode": "iOS Add to Home Screen (owner reported)",
-      "brainBackground": "Round closes on app switch; all four R03 research lab visibility handlers cancel active rounds by design. Whole process closure not established."
+      "brainBackground": "Round closes on app switch; all four R03 research lab visibility handlers cancel active rounds by design. Whole process closure not established.",
+      "candidate": {
+        "status": "ISOLATED_CANDIDATE_CI_PENDING",
+        "branch": "qa/r03-owner-polish-20261205",
+        "commit": "49a1c7ea2840de483710483a55b987a17e0e603e",
+        "productionPublished": false,
+        "scope": [
+          "audio control sync and preference",
+          "tree comparison layer simplification",
+          "shared runtime shadow cleanup",
+          "NG22/23/25 local logic draft resume"
+        ],
+        "remaining": [
+          "physical iPhone retest",
+          "audible audio",
+          "remaining brain games interruption/resume",
+          "actual memory",
+          "exact tree/parking reproduction"
+        ]
+      }
     }
   },
   "handoverVerification": {

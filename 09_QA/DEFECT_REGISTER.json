@@ -5,11 +5,16 @@
     "puzzleId": "pz_rush",
     "category": "audio/controls",
     "priority": "P1_PROVISIONAL",
-    "status": "OPEN_REPRO_REQUIRED",
+    "status": "ISOLATED_CANDIDATE_CI_PENDING_OWNER_RETEST_REQUIRED",
     "observation": "في موقف السيارات افعل الصوت ويختفي",
     "ambiguity": "Whether sound control disappears, audible sound stops, or state reverts is not yet established.",
     "acceptance": "Reproduce on same R03 source and integrated R04; clarify disappearing control vs sound vs mute state; synchronize global and runtime controls, verify touch activation and promised audio without altering unrelated engines.",
-    "target": "R04.06/R04.13/R04.25 integration"
+    "target": "R04.06/R04.13/R04.25 integration",
+    "candidate": {
+      "branch": "qa/r03-owner-polish-20261205",
+      "commit": "49a1c7ea2840de483710483a55b987a17e0e603e",
+      "scope": "Central synchronized sound controls and persisted preference, legacy parking toggle removed; audible issue unconfirmed."
+    }
   },
   {
     "id": "R03-QA-002",
@@ -17,10 +22,15 @@
     "puzzleId": "pz_aring",
     "category": "asset lifecycle/rendering",
     "priority": "P1_PROVISIONAL",
-    "status": "OPEN_REPRO_REQUIRED",
+    "status": "ISOLATED_CANDIDATE_CI_PENDING_OWNER_RETEST_REQUIRED",
     "observation": "تضل الخلفيات والاصول",
     "acceptance": "Determine whether duplicate visible layers within play, leftover layers after exit/re-entry or obsolete files in active package. Inspect DOM/CSS, image/resource refs and actual heap. Single active background and intended assets; no orphan roots after close; verify repeated navigation and replacement. Preserve original art/history and player saves.",
-    "target": "R04.10/R04.11/R04.13/R04.18 integration"
+    "target": "R04.10/R04.11/R04.13/R04.18 integration",
+    "candidate": {
+      "branch": "qa/r03-owner-polish-20261205",
+      "commit": "49a1c7ea2840de483710483a55b987a17e0e603e",
+      "scope": "Flat comparison surfaces and shared shadow cleanup; exact reported visual retention not yet reproduced."
+    }
   },
   {
     "id": "R03-UX-003",
@@ -39,7 +49,7 @@
     "puzzleId": "NEUROGENESIS",
     "category": "background lifecycle/resume",
     "priority": "P1_PROVISIONAL",
-    "status": "OPEN_CODE_CAUSE_IDENTIFIED_DEVICE_REPRO_PENDING",
+    "status": "ISOLATED_CANDIDATE_CI_PENDING_OWNER_RETEST_REQUIRED",
     "observation": "عند مغادرة Safari ثم العودة، ألعاب العقل تغلق؛ المستخدم يشغل الموقع من أيقونة مضافة للشاشة الرئيسية.",
     "codeEvidence": {
       "sourceCommit": "95b9326bd62f1687e7c91aec5052665bb22d8238",
@@ -52,6 +62,11 @@
       "finding": "All four visibilitychange handlers cancel active rounds on document.hidden; pagehide stops motion/timers. This explains round cancellation, not necessarily a full app process closure."
     },
     "acceptance": "Distinguish explicit exit from backgrounding. Checkpoint eligible rounds locally, pause timers/audio, display resume or restart on foreground, preserve route where possible after OS eviction. For timed/research rounds whose validity is affected, mark interrupted and offer restart or unscored practice; do not silently award or alter scores. Test home-screen launch, app switch, lock/unlock, pagehide/pageshow, OS reload, no duplicate timers or audio; device retest required.",
-    "target": "NEUROGENESIS + R04.06/R04.29"
+    "target": "NEUROGENESIS + R04.06/R04.29",
+    "candidate": {
+      "branch": "qa/r03-owner-polish-20261205",
+      "commit": "49a1c7ea2840de483710483a55b987a17e0e603e",
+      "scope": "Local resumable draft and explicit pause for NG22/23/25; other timing and memory labs still cancel, full fix pending."
+    }
   }
 ]
