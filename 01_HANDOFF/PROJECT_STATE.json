@@ -483,7 +483,7 @@
       "pilotRequired": true
     },
     "r04Lifecycle": {
-      "status": "IMPLEMENTED_CI_PENDING",
+      "status": "NODE_PASS_BROWSER_QA_CORRECTED_PENDING",
       "phases": [
         "R04.05",
         "R04.06",
@@ -499,7 +499,15 @@
       "audibleAudio": false,
       "realContentPressure": false,
       "previewChanged": false,
-      "next": "Verify CI; fix regressions. Extend real-content and physical device evidence at integration."
+      "next": "Verify CI; fix regressions. Extend real-content and physical device evidence at integration.",
+      "priorRun": {
+        "id": 47498347020,
+        "core": "103/103",
+        "lab": "16/16",
+        "chromium": "FAIL blob URL retained",
+        "webkit": "FAIL blob URL retained",
+        "diagnosis": "fixture fetched wrapper object instead of URL string"
+      }
     }
   },
   "handoverVerification": {

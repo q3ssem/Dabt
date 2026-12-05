@@ -167,7 +167,7 @@ with sync_playwright() as p, tempfile.TemporaryDirectory() as profile:
           const frame=()=>{frames++;scope.frame(frame)};scope.frame(frame);
           scope.observe(new MutationObserver(()=>observations++),node,{attributes:true});
           lastAnimation=scope.animate(node,[{opacity:1},{opacity:.5}],{duration:1000,iterations:Infinity}).animation;
-          lastURL=scope.objectURL(new Blob(['qa']));
+          lastURL=scope.objectURL(new Blob(['qa'])).url;
         },dispose(){live--},snapshot(){return {}},dispatch(){},isSolved(){return false}};
       }}));
       const host=new Host(r);
@@ -179,6 +179,7 @@ with sync_playwright() as p, tempfile.TemporaryDirectory() as profile:
         const m=host.diagnostics().resources;
         check(m.total===8&&m.byKind.animation===1&&m.byKind.objectURL===1&&m.byKind.observer===1,'resource ownership');
         events.dispatchEvent(new Event('tick'));
+        if(i===0||i===99){const response=await fetch(lastURL);check(response.ok&&(await response.text())==='qa','live blob URL unreadable');}
         host.close();
         check(root.childElementCount===0&&live===0,'retained root');
         check(lastScope.stats().total===0&&lastScope.closed,'retained ownership');
