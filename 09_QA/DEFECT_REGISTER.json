@@ -68,5 +68,19 @@
       "commit": "49a1c7ea2840de483710483a55b987a17e0e603e",
       "scope": "Local resumable draft and explicit pause for NG22/23/25; other timing and memory labs still cancel, full fix pending."
     }
+  },
+  {
+    "id": "R03-QA-005",
+    "source": "owner screenshot 2026-12-05",
+    "puzzleId": "pz_rid",
+    "category": "safe-area/layout/clipping",
+    "priority": "P1",
+    "status": "ISOLATED_FIX_CI_PENDING",
+    "observation": "Top controls clipped in iOS home-screen mode; character overlaps instructions, check/status area crowded. Origin of black floating control unverified.",
+    "candidate": {
+      "branch": "qa/r03-owner-polish-20261205",
+      "commit": "1bceb1cf94af390df0e853cca198360f6a78ce91"
+    },
+    "acceptance": "All public routes review; controls reachable and within safe viewport; no character/instruction overlap; all puzzle controls reachable by scroll; actual iPhone standalone retest; confirm system overlay separately. No claim that geometric heuristic is visual approval."
   }
 ]
