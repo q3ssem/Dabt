@@ -44,7 +44,21 @@
     "campaignBindingChanged": false,
     "totalEngineAndModels": 126,
     "publicExperiences": 118,
-    "cleanup": "R03 manifest attributes failure to pz_aring teardown; latest CI confirms 78+19 entry routes with no page errors. Full cross-section close QA is separate manifest evidence."
+    "cleanup": "R03 manifest attributes failure to pz_aring teardown; latest CI confirms 78+19 entry routes with no page errors. Full cross-section close QA is separate manifest evidence.",
+    "deployment": {
+      "status": "READY",
+      "project": "mindlab6-combined-r03-preview",
+      "team": "q3ssem-3208",
+      "deploymentId": "dpl_CbH77XcAJWuDgcYE4pG2UATnADrv",
+      "url": "https://mindlab6-combined-r03-preview-e95wduoq2-q3ssem-3208.vercel.app",
+      "environment": "Preview (target null)",
+      "source": "cli",
+      "githubHeadVerified": "95b9326bd62f1687e7c91aec5052665bb22d8238",
+      "verification": "Vercel deployment metadata and GitHub ref independently checked. Exact deployed bytes and authenticated gameplay are workshop-reported, not independently replayed in this turn.",
+      "workshopReported": "Direct upload bypassed Git import 429; authenticated hosted index and three section entries, library tree and first coral station open/close and one brain entry in Chromium and WebKit.",
+      "productionApproval": false
+    },
+    "manifestPublishedNote": "Historical manifest is stale for deployment; Vercel preview now READY."
   },
   "coreComparison": {
     "unchanged": [
@@ -68,7 +82,7 @@
     "Seven Seas integrated cross-section CI witness rather than only separate manifest report",
     "G03 approved cover art and application-level route polish",
     "Physical iPhone, audible audio and heap measurement",
-    "Vercel preview availability not verified"
+    "Independent authenticated hosted gameplay replay and exact deployment provenance remain workshop-reported"
   ],
   "next": "G03 R04 compatibility matrix and isolated integration contract tests; no production station writes, migration, release or main merge."
 }
