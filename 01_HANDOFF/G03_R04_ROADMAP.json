@@ -1,0 +1,262 @@
+{
+  "schemaVersion": 1,
+  "decision": "OWNER_APPROVED_SCOPE",
+  "phaseCount": 36,
+  "activePhaseCount": 35,
+  "deferredPhaseCount": 1,
+  "groups": [
+    {
+      "id": 1,
+      "title": "النواة والاستقرار",
+      "phases": [
+        {
+          "id": "R04.01",
+          "title": "توحيد عقود المحركات",
+          "status": "CI_PASS"
+        },
+        {
+          "id": "R04.02",
+          "title": "ملكية الحفظ والاستعادة",
+          "status": "CI_PASS"
+        },
+        {
+          "id": "R04.03",
+          "title": "تقدم الرحلات والمحطات",
+          "status": "CI_PASS_ISOLATED"
+        },
+        {
+          "id": "R04.04",
+          "title": "الإنجازات والمقتنيات",
+          "status": "CI_PASS_ISOLATED"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "الأداء والاستقرار التشغيلي",
+      "phases": [
+        {
+          "id": "R04.05",
+          "title": "إدارة الذاكرة والموارد",
+          "status": "NEXT"
+        },
+        {
+          "id": "R04.06",
+          "title": "الصوت والحركة ودورة الحياة",
+          "status": "PLANNED"
+        },
+        {
+          "id": "R04.07",
+          "title": "اختبارات الضغط والاستقرار",
+          "status": "PLANNED"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "قابلية التوسع",
+      "phases": [
+        {
+          "id": "R04.08",
+          "title": "المراحل الحرة المتعددة",
+          "status": "FOUNDATION_CI_PASS"
+        },
+        {
+          "id": "R04.09",
+          "title": "الكاش والتحميل المسبق",
+          "status": "FOUNDATION_CI_PASS"
+        },
+        {
+          "id": "R04.10",
+          "title": "الاستبدال النظيف",
+          "status": "FOUNDATION_CI_PASS"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "الصيانة الذاتية",
+      "phases": [
+        {
+          "id": "R04.11",
+          "title": "التنظيف الذكي وإدارة الأصول",
+          "status": "FOUNDATION_CI_PASS"
+        },
+        {
+          "id": "R04.12",
+          "title": "إدارة الحزم والإصدارات والتراجع",
+          "status": "PLANNED"
+        },
+        {
+          "id": "R04.13",
+          "title": "عزل الأعطال والتصاميم",
+          "status": "PLANNED"
+        },
+        {
+          "id": "R04.14",
+          "title": "اللعب دون اتصال",
+          "status": "PLANNED"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "المراقبة والحماية",
+      "phases": [
+        {
+          "id": "R04.15",
+          "title": "المراجعة البصرية الآلية",
+          "status": "PLANNED"
+        },
+        {
+          "id": "R04.16",
+          "title": "حماية الحفظ وترحيله",
+          "status": "PLANNED"
+        },
+        {
+          "id": "R04.17",
+          "title": "لوحة التحكم الهندسية",
+          "status": "FOUNDATION_CI_PASS"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "title": "بوابة التحديث الدائمة",
+      "phases": [
+        {
+          "id": "R04.18",
+          "title": "التنظيف الإلزامي بعد التحديث",
+          "status": "FOUNDATION_CI_PASS"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "title": "اللغات والتخصيص",
+      "phases": [
+        {
+          "id": "R04.19",
+          "title": "محرك اللغات والترجمة",
+          "status": "PLANNED"
+        },
+        {
+          "id": "R04.20",
+          "title": "محرك الخطوط وتخصيص النص",
+          "status": "PLANNED"
+        },
+        {
+          "id": "R04.21",
+          "title": "إتاحة الوصول",
+          "status": "PLANNED"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "title": "استقلالية التطبيق",
+      "phases": [
+        {
+          "id": "R04.22",
+          "title": "المكونات المشتركة",
+          "status": "PLANNED"
+        },
+        {
+          "id": "R04.23",
+          "title": "الهوية البصرية المركزية",
+          "status": "PLANNED"
+        },
+        {
+          "id": "R04.24",
+          "title": "مدير الرحلات والمحتوى",
+          "status": "PLANNED"
+        },
+        {
+          "id": "R04.25",
+          "title": "الإعدادات المركزية",
+          "status": "PLANNED"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "title": "ذكاء تجربة اللاعب",
+      "phases": [
+        {
+          "id": "R04.26",
+          "title": "التلميحات المتدرجة",
+          "status": "PLANNED"
+        },
+        {
+          "id": "R04.27",
+          "title": "التعليم التفاعلي",
+          "status": "PLANNED"
+        },
+        {
+          "id": "R04.28",
+          "title": "إحصائيات اللعب المحلية",
+          "status": "PLANNED"
+        },
+        {
+          "id": "R04.29",
+          "title": "الاستئناف والمفضلة",
+          "status": "PLANNED"
+        },
+        {
+          "id": "R04.30",
+          "title": "مولد المراحل",
+          "status": "PLANNED"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "title": "حماية مستقبل المشروع",
+      "phases": [
+        {
+          "id": "R04.31",
+          "title": "المزامنة السحابية",
+          "status": "DEFERRED_OWNER"
+        },
+        {
+          "id": "R04.32",
+          "title": "النسخ الاحتياطي والاستعادة المحلية",
+          "status": "PLANNED"
+        },
+        {
+          "id": "R04.33",
+          "title": "الفحص الذاتي والإصلاح الآمن",
+          "status": "PLANNED"
+        },
+        {
+          "id": "R04.34",
+          "title": "توافق المحركات القديمة",
+          "status": "PLANNED"
+        },
+        {
+          "id": "R04.35",
+          "title": "التكيف مع الأجهزة",
+          "status": "PLANNED"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "title": "حقيبة تطوير المحركات",
+      "phases": [
+        {
+          "id": "R04.36",
+          "title": "ENGINE SDK",
+          "status": "PLANNED"
+        }
+      ]
+    }
+  ],
+  "next": "R04.05",
+  "baseline": "R03 remains unchanged",
+  "closure": "CI_PASS_ISOLATED does not mean production wiring or owner acceptance. FOUNDATION_CI_PASS is not completion.",
+  "deferred": {
+    "id": "R04.31",
+    "reason": "Owner explicitly deferred cloud sync; no account requirement, cloud backend, telemetry upload or sync implementation in current scope."
+  }
+}

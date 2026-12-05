@@ -44,7 +44,7 @@
   "physicalDevice": "NOT_EXECUTED",
   "memoryMeasurement": "NOT_EXECUTED",
   "release": "not-published",
-  "next": "Verify CI, then R04.05–07 lifecycle and performance; real station binding review remains separate.",
+  "next": "R04.05–07: resource lifecycle, memory, audio/motion and pressure QA. R04.31 excluded from current delivery.",
   "g03": {
     "puzzleIdentities": 86,
     "historicalVisible": 72,
@@ -320,7 +320,7 @@
       "next": "G03 R04 compatibility matrix and isolated integration contract tests; no production station writes, migration, release or main merge."
     },
     "r04Core": {
-      "status": "IMPLEMENTED_CI_PENDING",
+      "status": "CI_PASS",
       "sourceCommit": "95b9326bd62f1687e7c91aec5052665bb22d8238",
       "adopted": [
         "02_CORE/host.js",
@@ -337,6 +337,13 @@
         "core": "51/51 PASS",
         "lab": "16/16 PASS",
         "browser": "IN_PROGRESS_AT_CHECK"
+      },
+      "verifiedRun": {
+        "id": 47494492075,
+        "core": "51/51",
+        "lab": "16/16",
+        "chromium": "PASS",
+        "webkit": "PASS"
       }
     },
     "r04Save": {
@@ -427,7 +434,7 @@
       }
     },
     "r04Journey": {
-      "status": "IMPLEMENTED_CI_PENDING",
+      "status": "CI_PASS_ISOLATED",
       "phases": [
         "R04.03",
         "R04.04"
@@ -438,7 +445,32 @@
       "productionBindings": 0,
       "unlockRulesActivated": false,
       "receiptAndJournal": "local isolated reference service",
-      "next": "Verify CI, then R04.05–07 lifecycle and performance; real station binding review remains separate."
+      "next": "Verify CI, then R04.05–07 lifecycle and performance; real station binding review remains separate.",
+      "verifiedRun": {
+        "id": 47496599561,
+        "core": "91/91",
+        "lab": "16/16",
+        "chromium": "PASS",
+        "webkit": "PASS"
+      }
+    },
+    "roadmap": {
+      "path": "01_HANDOFF/G03_R04_ROADMAP.json",
+      "phaseCount": 36,
+      "activePhaseCount": 35,
+      "deferred": [
+        "R04.31"
+      ],
+      "groupCount": 11,
+      "status": "APPROVED_SCOPE",
+      "next": "R04.05",
+      "package1": "CI_PASS_ISOLATED; production station bindings and unlock rules pending"
+    },
+    "globalExperience": {
+      "status": "APPROVED_PLANNED_NOT_IMPLEMENTED",
+      "policy": "00_GOVERNANCE/GLOBAL_EXPERIENCE_SDK_POLICY.md",
+      "phases": "R04.19–36 except R04.31",
+      "cloudSync": "DEFERRED_OWNER"
     }
   },
   "handoverVerification": {

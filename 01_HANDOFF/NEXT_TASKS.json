@@ -8,5 +8,10 @@
   "G08 approved content",
   "G03 R04.03–07 station receipts, achievements, resource lifecycle and pressure QA",
   "G03 R04.08–10 multilevel/cache/replacement production wiring",
-  "G03 R04.11–18 SELF MAINTENANCE including mandatory post-update cleanup and engineering center production exclusion"
+  "G03 R04.11–18 SELF MAINTENANCE including mandatory post-update cleanup and engineering center production exclusion",
+  "G03 R04.19–21 language, typography, accessibility",
+  "G03 R04.22–25 shared components, visual tokens, content and settings",
+  "G03 R04.26–30 hints, tutorials, local statistics, resume/favorites, generators",
+  "G03 R04.32–35 local backup, diagnostics, compatibility, device adaptation; R04.31 deferred",
+  "G03 R04.36 Engine SDK and independent pilot"
 ]
