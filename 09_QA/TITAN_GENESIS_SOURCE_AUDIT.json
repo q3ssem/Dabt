@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "audit": "TITAN — DRAGON WAR III REGENESIS / GENESIS source audit",
+  "date": "2026-12-05",
+  "method": "Read through the owner's Google Drive connector (read-only); Git objects checked locally. Nothing imported, nothing written to Drive.",
+  "source": {
+    "folder": "https://drive.google.com/drive/folders/1CNrSGPs_0LaJUSSZoUL_A_QHEC5pda0L",
+    "characterPack": "https://drive.google.com/file/d/1Q4PAqs3FkvWbRA5dKYtqhUxDuP9PqhJE/view",
+    "files": 28,
+    "folders": [
+      "00_START_HERE",
+      "01_STORY",
+      "02_ORIGINAL_CHARACTERS",
+      "03_ART_BIBLE",
+      "04_WORLD_MAP",
+      "05_SHARED_VISUALS",
+      "06_AUDIO",
+      "07_WORKSHOP_BRIEFS",
+      "08_QA_HANDOFF",
+      "09_CHARACTER_MAP_R03"
+    ]
+  },
+  "declaredStatus": {
+    "ownerApproval": "PENDING",
+    "production": "HOLD_OWNER_REVIEW",
+    "scope": "SHARED_CREATIVE_ONLY",
+    "tests": "NOT_EXECUTED",
+    "stationStatus": "ASSIGNED_DESIGN_PENDING (24/24)",
+    "characterBinaryTransfer": "PENDING",
+    "sharedArt": "main cover candidate only (1024x1536); map, 6 chapter covers, journal, UI, audio = SPEC_ONLY",
+    "rule": "No programming before owner approval of story, shared reference and each station design; no repository writes by the GENESIS centre"
+  },
+  "checks": [
+    {
+      "check": "Station ids (24, no ml10_15) exist in 03_APPLICATION/content/routes.json",
+      "result": "PASS"
+    },
+    {
+      "check": "Station lead in STATION_REGISTRY_GENESIS.json matches CHARACTER_BIBLE_GENESIS_AR.md lists (5 رواء / 9 نهى / 10 ورد)",
+      "result": "PASS",
+      "mismatch": []
+    },
+    {
+      "check": "Original character art Git blobs at 7327fdc match the bible (rawaa dae0606b, nuha cee8776f, ward 62a8ff9b)",
+      "result": "PASS",
+      "note": "Identical blobs also on origin/main; art exists in Git history, no regeneration needed"
+    },
+    {
+      "check": "Station titles vs repo brief",
+      "result": "DIFFER_BY_DESIGN",
+      "note": "GENESIS re-authors titles (e.g. ml10_01 'مرصد الرسائل المطفأة' vs repo 'قفل المنارة'); ids unchanged. Repo catalog titles must not change until owner approval."
+    },
+    {
+      "check": "Byte-level SHA-256 of Drive files against SHA256_MANIFEST.json",
+      "result": "NOT_EXECUTED",
+      "note": "Connector returns text renderings, not exact bytes; the 6.3 MB character pack zip was not downloaded. Needs a direct download (owner attachment or a session with file transfer)."
+    }
+  ],
+  "titanDecision": "Recorded as an approved-pending creative reference only. No story text, titles, dialogue, map or art imported. Relevant future phases: R04.24 / R04.40 / R04.41 (journey data model and world registry) can be designed against these ids and lead assignments without content; content binding waits for OWNER_APPROVED."
+}
