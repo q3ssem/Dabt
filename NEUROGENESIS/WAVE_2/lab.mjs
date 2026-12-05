@@ -1,5 +1,5 @@
 import {recordBrainRound} from "../results.mjs";
-import {preloadArt,decorate,itemArt} from "../art.mjs";
+import {preloadArt,decorate,itemArt,artImg,withArt,hasArt} from "../art.mjs";
 // Art loads in the background: the lab (and its fair-resume/void listeners) never waits for it.
 const artReady=preloadArt(["NG06", "NG09", "NG10", "NG13", "NG17"]);
 import {bindFairResume} from '../fair-resume.mjs';
@@ -29,7 +29,10 @@ function result(v){const r=v.result;add('h3',r.correct?'أحسنت':'انتهت 
 }
 async function beginAudio(){if(mode.value!=='audio-visual'){act('begin');return}const ticket=epoch;try{const C=window.AudioContext||window.webkitAudioContext;if(!C)throw Error('unsupported');audio=new C();await audio.resume();if(ticket!==epoch)return;if(audio.state!=='running')throw Error('suspended');act('begin')}catch{if(ticket===epoch){clear();feedback.textContent='تعذر تشغيل الصوت. اختر الوضع المرئي.'}}}
 function beep(i){if(!audio||audio.state!=='running')throw Error('audio not running');const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime;o.frequency.value=notes[i];g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.10,t+.015);g.gain.exponentialRampToValueAtTime(.001,t+.20);o.connect(g);g.connect(audio.destination);oscillators.add(o);o.onended=()=>{oscillators.delete(o);o.disconnect();g.disconnect()};o.start(t);o.stop(t+.22)}
-function animateSequence(v){const b=add('div','','keys'),keys=Array.from({length:5},(_,i)=>{const n=el('div',ar(i+1),'key cell');b.append(n);return n}),ticket=epoch;let i=0;
+// NG06: the seal art replaces the placeholder glyph (manifest binds seals 0-3 to the model ids)
+function sealNode(n,id){const img=artImg('NG06',a=>a.role==='seals'&&a.index===id,'ng-art ng-seal');if(img){img.alt='الختم '+ar(id+1);withArt(n,img)}return n}
+function keyArt(n,i){withArt(n,artImg('NG13',a=>a.role==='key-lit'&&a.noteIndex===i,'ng-art ng-key-lit'));withArt(n,artImg('NG13',a=>a.role==='key-rest'&&a.index===i,'ng-art ng-key-rest'));return n}
+function animateSequence(v){const b=add('div','','keys'),keys=Array.from({length:5},(_,i)=>{const n=el('div',ar(i+1),'key cell');keyArt(n,i);b.append(n);return n}),ticket=epoch;let i=0;
  function step(){if(ticket!==epoch)return;keys.forEach(k=>k.classList.remove('lit'));if(i>=v.sequence.length){act('sequenceComplete');return}const x=v.sequence[i++];keys[x].classList.add('lit');try{if(v.mode==='audio-visual')beep(x)}catch{clear();act('cancel');return}timer=setTimeout(()=>{if(ticket!==epoch)return;keys[x].classList.remove('lit');timer=setTimeout(step,190)},380)}
  step()
 }
@@ -38,8 +41,8 @@ function render(){const v=round.view();root.replaceChildren();root.dataset.phase
  if(v.phase==='done'){result(v);return}if(v.phase==='cancelled'){add('p','أُلغيت الجولة بسبب انقطاع العرض أو تجاوز هامش التوقيت. لا نتيجة محتسبة.');btn(root,'ابدأ من جديد',newRound,'next','action');return}
  if(v.phase==='mask'){add('div','استعد للإجابة','mask');const t=epoch;timer=setTimeout(()=>{if(t===epoch)act('maskComplete')},450);return}
  if(v.id==='NG06'){
-  if(v.phase==='study'){add('p','صنّف الأرقام إلى زوجي وفردي. تذكّر: عند ظهور هذا الرمز اختر «تذكرت» بدل التصنيف.');add('div',symbols[v.future],'stimulus');btn(root,'ابدأ',()=>act('begin'),'begin','action');return}
-  add('p',ar(v.index+1)+' / '+ar(v.total),'stat');add('div',ar(v.item.value)+' '+symbols[v.item.symbol],'stimulus');const b=add('div','','response');btn(b,'زوجي',()=>act('respond',{choice:0}),'response-0');btn(b,'فردي',()=>act('respond',{choice:1}),'response-1');btn(b,'تذكرت',()=>act('respond',{choice:2}),'response-2','full');return
+  if(v.phase==='study'){add('p','صنّف الأرقام إلى زوجي وفردي. تذكّر: عند ظهور هذا الرمز اختر «تذكرت» بدل التصنيف.');sealNode(add('div',hasArt('NG06')?'':symbols[v.future],'stimulus'),v.future);btn(root,'ابدأ',()=>act('begin'),'begin','action');return}
+  add('p',ar(v.index+1)+' / '+ar(v.total),'stat');sealNode(add('div',ar(v.item.value)+(hasArt('NG06')?'':' '+symbols[v.item.symbol]),'stimulus'),v.item.symbol);const b=add('div','','response');btn(b,'زوجي',()=>act('respond',{choice:0}),'response-0');btn(b,'فردي',()=>act('respond',{choice:1}),'response-1');btn(b,'تذكرت',()=>act('respond',{choice:2}),'response-2','full');return
  }
  if(v.id==='NG09'){
   add('p','اطوِ الورقة إلى '+v.folds.map(a=>a==='x'?'النصف الأيسر':'النصف العلوي').join(' ثم ')+'. هذه الثقوب في الورقة المطوية:');
@@ -47,7 +50,7 @@ function render(){const v=round.view();root.replaceChildren();root.dataset.phase
   add('p','حدد '+ar(v.count)+' ثقوب في الورقة المفتوحة.','stat');const b=board(4,'paper');for(let i=0;i<16;i++){const c=choice(b,v.picks.includes(i)?'●':'·',i,v.picks.includes(i));c.setAttribute('aria-label','خانة '+ar(i+1))}btn(root,'تحقق',()=>act('submit'),'submit','action',v.picks.length!==v.count);return
  }
  if(v.id==='NG10'){
-  add('p','الأرقام على حلقة من ٠ إلى ١٠، ثم تعود إلى الصفر. اختر القاعدة والعنصر التالي.');const b=add('div','','pattern');v.prefix.forEach(x=>b.append(el('span',ar(x))));b.append(el('span','؟'));add('h3','القاعدة');const q=add('div','','response');for(let i=0;i<v.ruleCount;i++)btn(q,rules[i],()=>act('rule',{choice:i}),'rule-'+i,'choice'+(v.rule===i?' selected':''));add('h3','العنصر التالي');const n=add('div','','response');for(const i of v.choices)btn(n,ar(i),()=>act('next',{choice:i}),'next-'+i,'choice'+(v.next===i?' selected':''));btn(root,'تحقق',()=>act('submit'),'submit','action',v.rule===null||v.next===null);return
+  add('p','الأرقام على حلقة من ٠ إلى ١٠، ثم تعود إلى الصفر. اختر القاعدة والعنصر التالي.');const b=add('div','','pattern');v.prefix.forEach(x=>b.append(withArt(el('span',ar(x)),artImg('NG10',a=>a.role==='motif'&&a.researchValue===x,'ng-art ng-motif'))));b.append(el('span','؟'));add('h3','القاعدة');const q=add('div','','response');for(let i=0;i<v.ruleCount;i++)btn(q,rules[i],()=>act('rule',{choice:i}),'rule-'+i,'choice'+(v.rule===i?' selected':''));add('h3','العنصر التالي');const n=add('div','','response');for(const i of v.choices)withArt(btn(n,ar(i),()=>act('next',{choice:i}),'next-'+i,'choice'+(v.next===i?' selected':'')),artImg('NG10',a=>a.role==='motif'&&a.researchValue===i,'ng-art ng-motif'));btn(root,'تحقق',()=>act('submit'),'submit','action',v.rule===null||v.next===null);return
  }
  if(v.id==='NG12'){
   if(v.phase==='study'){add('p','سيظهر شكل مختلف واحد بين ثمانية أشكال. احفظ موقعه. '+(v.mode==='timed'?'مدة قصيرة ثم حجب.':'اضغط إخفاء عندما تكون جاهزًا.'));btn(root,'ابدأ العرض',()=>act('begin'),'begin','action');return}
@@ -57,9 +60,9 @@ function render(){const v=round.view();root.replaceChildren();root.dataset.phase
  if(v.id==='NG13'){
   if(v.phase==='study'){add('p','راقب تسلسل المفاتيح، ثم أعده '+(v.reverse?'بالعكس':'بالترتيب')+'. '+(v.mode==='audio-visual'?'الصوت مساعد للعرض المرئي.':'عرض مرئي فقط.'));btn(root,'ابدأ',beginAudio,'begin','action');return}
   if(v.phase==='sequence'){add('p','راقب المفاتيح.');animateSequence(v);return}
-  add('p','أعد '+ar(v.count)+' مفاتيح '+(v.reverse?'بالعكس.':'بالترتيب.'));const b=add('div','','keys');for(let i=0;i<5;i++)btn(b,ar(i+1),()=>act('choose',{choice:i}),'cell-'+i,'key');add('p',v.picks.map(x=>ar(x+1)).join(' · ')||'لم تختر بعد','selection');btn(root,'تراجع',()=>act('undo'),'undo','',!v.picks.length);btn(root,'تحقق',()=>act('submit'),'submit','action',v.picks.length!==v.count);return
+  add('p','أعد '+ar(v.count)+' مفاتيح '+(v.reverse?'بالعكس.':'بالترتيب.'));const b=add('div','','keys');for(let i=0;i<5;i++)keyArt(btn(b,ar(i+1),()=>act('choose',{choice:i}),'cell-'+i,'key'),i);add('p',v.picks.map(x=>ar(x+1)).join(' · ')||'لم تختر بعد','selection');btn(root,'تراجع',()=>act('undo'),'undo','',!v.picks.length);btn(root,'تحقق',()=>act('submit'),'submit','action',v.picks.length!==v.count);return
  }
- add('p',ar(v.index+1)+' / '+ar(v.total),'stat');add('p',v.item.rule===0?'القاعدة: الشكل':'القاعدة: النسيج','rule-banner');add('div',(v.item.shape?'◆':'●')+' '+(v.item.texture?'≋':'═'),'stimulus');const b=add('div','','response');btn(b,v.item.rule===0?'دائرة':'خطوط مستقيمة',()=>act('respond',{choice:0}),'response-0');btn(b,v.item.rule===0?'معيّن':'خطوط متموجة',()=>act('respond',{choice:1}),'response-1')
+ add('p',ar(v.index+1)+' / '+ar(v.total),'stat');add('p',v.item.rule===0?'القاعدة: الشكل':'القاعدة: النسيج','rule-banner');withArt(add('div',(v.item.shape?'◆':'●')+' '+(v.item.texture?'≋':'═'),'stimulus'),artImg('NG17',a=>a.role==='sorting-piece'&&a.shape===v.item.shape&&a.texture===v.item.texture&&a.variant===0,'ng-art ng-piece'));const b=add('div','','response');btn(b,v.item.rule===0?'دائرة':'خطوط مستقيمة',()=>act('respond',{choice:0}),'response-0');btn(b,v.item.rule===0?'معيّن':'خطوط متموجة',()=>act('respond',{choice:1}),'response-1')
 }
 $('#start').onclick=newRound;game.onchange=()=>{selectMode();newRound()};level.onchange=newRound;mode.onchange=newRound;
 bindFairResume({getRound:()=>round,stop:clear,act,restart:newRound,redraw:render,notify:t=>{feedback.textContent=t}});

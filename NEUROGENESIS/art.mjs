@@ -22,3 +22,10 @@ export function itemArt(game,modelId,role){
  return img;
 }
 export const hasArt=game=>loaded.has(game);
+// Generic: picture of the manifest asset matching pred (model-keyed fields only), or null.
+export function artImg(game,pred,cls='ng-art'){
+ const a=find(game,pred);if(!a)return null;
+ const img=document.createElement('img');img.src=url(game,a.path);img.alt='';img.decoding='async';img.className=cls;img.width=a.size[0];img.height=a.size[1];return img;
+}
+// Prepend art to an element; the element keeps its text label (accessibility, research values).
+export function withArt(node,img){if(node&&img)node.prepend(img);return node}

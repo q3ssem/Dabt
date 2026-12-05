@@ -2,3 +2,7 @@
 #round.has-art{background-image:var(--ng-board);background-size:cover;background-position:center top;border-radius:14px;padding:.75rem}
 #round.has-art>h2,#round.has-art>h3,#round.has-art>p{background:rgba(255,252,244,.94);color:#1f1a14;border-radius:10px;padding:.3rem .7rem;width:fit-content;max-width:100%}
 .cell .ng-art{display:block;width:100%;max-width:96px;height:auto;max-height:96px;object-fit:contain;margin:0 auto .25rem;pointer-events:none}
+.stimulus .ng-art,.pattern .ng-art,.choice .ng-art{display:block;margin:0 auto .2rem;max-width:88px;max-height:88px;width:auto;height:auto;object-fit:contain;pointer-events:none}
+.pattern span{display:inline-flex;flex-direction:column;align-items:center}
+.key .ng-art{display:block;max-height:84px;width:auto;margin:0 auto .2rem;pointer-events:none}
+.key .ng-key-lit{display:none}.key.lit .ng-key-lit{display:block}.key.lit .ng-key-rest{display:none}
