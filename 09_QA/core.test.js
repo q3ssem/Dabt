@@ -87,3 +87,7 @@ import './g03-r04-free-play.test.js';
 
 // TITAN R04.10 — clean package replacement.
 import './g03-r04-replacement.test.js';
+
+// TITAN R04.11–R04.14.
+import './g03-r04-assets.test.js';
+import './g03-r04-maintenance-p4.test.js';

@@ -37,6 +37,13 @@
       "result": "all PASS",
       "where": "local",
       "ci": "GitHub Actions run 47510770378 on 2b8f88c: core, browser (chromium), browser (webkit) = success (conclusions read via public API; job logs not readable)"
+    },
+    {
+      "commit": "TITAN package 4",
+      "node": "138/138",
+      "chromium": "titan_p4_qa PASS",
+      "webkit": "titan_p4_qa PASS",
+      "where": "local"
     }
   ],
   "notExecuted": [

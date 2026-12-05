@@ -18,6 +18,24 @@
       "status": "OPEN",
       "summary": "freeLevelKey includes package version, so free-play saves would not carry across a clean package update",
       "impact": "Must be resolved in R04.16 save guard before free levels ship; story saves are unaffected (save contract uses story revision)"
+    },
+    {
+      "id": "TITAN-R0413-001",
+      "status": "OPEN",
+      "severity": "P2 visual",
+      "puzzle": "pz_aring (018)",
+      "summary": "style.css defines its colour variables on :root, which matches nothing inside the runtime shadow root; selected tab background renders transparent instead of #244e3d",
+      "evidence": "titan_p4_qa.py on R03 stylesheet: rgba(0,0,0,0) vs rgb(36,78,61) with :root mapped to :host; Chromium and WebKit",
+      "proposedFix": "R03 runtime adapter maps :root to :host (one regex, same as html/body); not applied: R03 branch and preview are frozen",
+      "linked": "R03-QA-002"
+    },
+    {
+      "id": "TITAN-R0411-001",
+      "status": "OPEN",
+      "severity": "P3",
+      "summary": "133 unresolved asset references in 65 R03 puzzle files (e.g. 001/style.css assets/land.webp, 029/view.mjs ice_rock_*.png)",
+      "evidence": "TITAN_ASSET_REGISTRY.json missingReferences",
+      "note": "May be dead CSS rules or latent broken images; per-puzzle review required"
     }
   ],
   "linked": [

@@ -17,10 +17,10 @@
     "R04.08": "CI_PASS_ISOLATED",
     "R04.09": "CI_PASS_ISOLATED",
     "R04.10": "CI_PASS_ISOLATED",
-    "R04.11": "FOUNDATION_CI_PASS",
-    "R04.12": "PLANNED",
-    "R04.13": "PLANNED",
-    "R04.14": "PLANNED",
+    "R04.11": "IMPLEMENTED",
+    "R04.12": "IMPLEMENTED",
+    "R04.13": "IMPLEMENTED",
+    "R04.14": "IMPLEMENTED",
     "R04.15": "PLANNED",
     "R04.16": "PLANNED",
     "R04.17": "FOUNDATION_CI_PASS",
@@ -88,6 +88,91 @@
         "No heap measurement, no physical iPhone"
       ],
       "next": "R04.11"
+    },
+    {
+      "id": "R04.11",
+      "goal": "Asset tracker and dry-run cleanup",
+      "status": "IMPLEMENTED",
+      "changes": [
+        "11_MAINTENANCE/asset-tracker.mjs: real reference scan of JS/CSS/HTML/JSON incl. template and concatenated paths (conservative patterns), runtime package conventions, classes used/shared/missing/duplicate/orphan/protected/legacy, DRY_RUN plan that blocks incomplete packages",
+        "Real-content run on R03 tree (1901 files, 328 MB): 01_HANDOFF/TITAN/TITAN_ASSET_REGISTRY.json"
+      ],
+      "files": [
+        "11_MAINTENANCE/asset-tracker.mjs",
+        "09_QA/g03-r04-assets.test.js",
+        "01_HANDOFF/TITAN/TITAN_ASSET_REGISTRY.json"
+      ],
+      "tests": {
+        "node": "4 new",
+        "realContent": "R03 8935e7b: 133 missing refs in 65 files, 98 duplicate groups (77 MB in extra copies), 343 orphans, 221 dry-run candidates (23.6 MB), SEVEN_SEAS excluded (computed imports)"
+      },
+      "limits": [
+        "No deletion performed; candidates need owner review",
+        "Heuristic patterns are conservative; manual review per puzzle before any fix"
+      ],
+      "previousStatus": "FOUNDATION_CI_PASS"
+    },
+    {
+      "id": "R04.12",
+      "goal": "Package manager, approvals, compatibility, feature flags, rollback",
+      "status": "IMPLEMENTED",
+      "changes": [
+        "02_CORE/package-manager.js over package-slot: owner approval record required, protected packages, coreApi matrix with auto-disable, local disable/enable, rollback, changelog, loader guard"
+      ],
+      "files": [
+        "02_CORE/package-manager.js",
+        "09_QA/g03-r04-maintenance-p4.test.js"
+      ],
+      "tests": {
+        "node": "3 new"
+      },
+      "limits": [
+        "Approval records are data from the release process; no UI yet (R04.17)"
+      ],
+      "previousStatus": "PLANNED"
+    },
+    {
+      "id": "R04.13",
+      "goal": "Fault and style isolation",
+      "status": "IMPLEMENTED",
+      "changes": [
+        "02_CORE/isolation.js: CSS lint (light/shadow modes), isolated shadow mount, fault boundary with recovery panel",
+        "Real-content lint of 86 R03 puzzle stylesheets: 85 pass after the runtime adapter; pz_aring uses :root inside shadow DOM"
+      ],
+      "files": [
+        "02_CORE/isolation.js",
+        "09_QA/titan-p4-fixture.html",
+        "09_QA/titan_p4_qa.py"
+      ],
+      "tests": {
+        "node": "2 new",
+        "chromium": "PASS titan_p4_qa.py",
+        "webkit": "PASS titan_p4_qa.py"
+      },
+      "limits": [
+        "Boundary not yet wired into Host; R03 runtime unchanged"
+      ],
+      "previousStatus": "PLANNED"
+    },
+    {
+      "id": "R04.14",
+      "goal": "Offline package cache",
+      "status": "IMPLEMENTED",
+      "changes": [
+        "02_CORE/offline-cache.js: per-revision CacheStorage, staged atomic verified install, availability re-verifies SHA-256, retire keeps active+rollback and defers during sessions, never touches foreign caches or saves"
+      ],
+      "files": [
+        "02_CORE/offline-cache.js"
+      ],
+      "tests": {
+        "node": "2 new",
+        "chromium": "real CacheStorage PASS",
+        "webkit": "real CacheStorage PASS"
+      },
+      "limits": [
+        "Service worker update/rollback not tested; existing R03 sw untouched"
+      ],
+      "previousStatus": "PLANNED"
     }
   ]
 }

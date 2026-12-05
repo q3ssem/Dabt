@@ -56,5 +56,10 @@
       "note": "Connector returns text renderings, not exact bytes; the 6.3 MB character pack zip was not downloaded. Needs a direct download (owner attachment or a session with file transfer)."
     }
   ],
-  "titanDecision": "Recorded as an approved-pending creative reference only. No story text, titles, dialogue, map or art imported. Relevant future phases: R04.24 / R04.40 / R04.41 (journey data model and world registry) can be designed against these ids and lead assignments without content; content binding waits for OWNER_APPROVED."
+  "titanDecision": "Recorded as an approved-pending creative reference only. No story text, titles, dialogue, map or art imported. Relevant future phases: R04.24 / R04.40 / R04.41 (journey data model and world registry) can be designed against these ids and lead assignments without content; content binding waits for OWNER_APPROVED.",
+  "ownerDecision": {
+    "date": "2026-12-05",
+    "decision": "OWNER_APPROVED (audit report only)",
+    "content": "Atheran content stays HOLD until owner approves final packages from REGENESIS/PHOENIX workshops; keep 24 station ids and original character art; new names/dialogue/designs not approved; prepare engineering intake without activation."
+  }
 }

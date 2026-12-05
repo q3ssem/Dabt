@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>TITAN P4 fixture</title>
+<style>body{margin:0;font:16px system-ui}.cell{color:rgb(1,2,3)}</style></head>
+<body><div id="outside" class="cell">خارج</div><div id="a"></div><div id="b"></div>
+<script type="module">
+// R04.13/R04.14 in a real browser: shadow isolation, fault boundary, CacheStorage install,
+// and the real pz_aring stylesheet (R03 branch) under the R03 runtime adapter.
+import {mountIsolated,createFaultBoundary,lintPackageCss} from '../02_CORE/isolation.js';
+import {createOfflineCache} from '../02_CORE/offline-cache.js';
+import {createPackageReader} from '../02_CORE/package-reader.js';
+const out={errors:[]};
+try{
+ const a=mountIsolated(document.getElementById('a'),{css:'*{color:rgb(200,0,0)!important}.cell{color:rgb(200,0,0)}body,html{background:red}'});
+ const b=mountIsolated(document.getElementById('b'),{css:'.cell{color:rgb(0,0,200)}'});
+ a.body.innerHTML='<span class="cell">أ</span>';b.body.innerHTML='<span class="cell">ب</span>';
+ out.outsideColor=getComputedStyle(document.getElementById('outside')).color;
+ out.aColor=getComputedStyle(a.body.firstChild).color;out.bColor=getComputedStyle(b.body.firstChild).color;
+ out.pageBackground=getComputedStyle(document.body).backgroundColor;
+ // Fault in engine A must not affect B.
+ const fb=createFaultBoundary({target:document.getElementById('a')});
+ fb.run('dispatch',()=>{throw Error('engine bug')},{exit(){},retry(){}});
+ out.faultState=fb.state;out.recoveryPanels=document.getElementById('a').shadowRoot.querySelectorAll('.fault-recovery').length;
+ out.bStillWorks=getComputedStyle(b.body.firstChild).color;
+ a.dispose();b.dispose();out.rootsLeft=document.getElementById('a').shadowRoot.childNodes.length+document.getElementById('b').shadowRoot.childNodes.length;
+ // Real CacheStorage with the R04.10 fixture package.
+ const m=await (await fetch('./fixtures/r0410/v2.manifest.json')).json();
+ const oc=createOfflineCache();for(const k of await caches.keys())if(k.startsWith('mindlab6-pkg:'))await caches.delete(k);
+ out.install=(await oc.install(createPackageReader(m,new URL('./fixtures/r0410/src/v2/',location.href).href))).status;
+ out.available=(await oc.availability(m)).available;
+ out.offlineBytes=(await oc.read(m,'assets/bg-new.svg')).byteLength;
+ // Real-content check: R03 pz_aring stylesheet inside a shadow root (runtime adapter html/body -> :host).
+ const r=await fetch('/r03/04_PUZZLES/dragonwar1/018/style.css');
+ if(r.ok){
+  const css=(await r.text()).replace(/\bhtml\b|\bbody\b/g,':host');
+  out.aringLint=lintPackageCss(css,{mode:'shadow'}).findings.map(f=>f.detail);
+  const host=document.createElement('div');document.body.append(host);const s=mountIsolated(host,{css});
+  s.body.innerHTML='<div class="tabs"><button aria-pressed="true">x</button></div>';
+  out.aringTabBackground=getComputedStyle(s.body.querySelector('button')).backgroundColor;
+  const fixed=mountIsolated(document.body.appendChild(document.createElement('div')),{css:css.replace(/:root\b/g,':host')});
+  fixed.body.innerHTML='<div class="tabs"><button aria-pressed="true">x</button></div>';
+  out.aringTabBackgroundWithRootMapped=getComputedStyle(fixed.body.querySelector('button')).backgroundColor;
+ }else out.aringLint='R03 tree not served';
+}catch(e){out.errors.push(String(e?.stack||e))}
+window.__p4=out;
+</script></body></html>
