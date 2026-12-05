@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "defects": [
+    {
+      "id": "TITAN-ENV-001",
+      "status": "OPEN",
+      "summary": "Session GitHub token invalid: Actions results cannot be read or dispatched from the TITAN session (run conclusions are readable via the public API; logs are not)",
+      "impact": "CI evidence must be verified by the owner or another session"
+    },
+    {
+      "id": "TITAN-R0410-001",
+      "status": "OPEN",
+      "summary": "Integrity-bound Blob import does not support relative imports inside an engine entry",
+      "impact": "Multi-module engines need a bundled entry or a verified import map before packaging"
+    },
+    {
+      "id": "TITAN-R0410-002",
+      "status": "MITIGATED",
+      "summary": "freeLevelKey v1 includes package version",
+      "note": "freeLevelSaveKeyV2 added in R04.16; v1 reserved and unused in production"
+    },
+    {
+      "id": "TITAN-R0413-001",
+      "status": "OPEN",
+      "severity": "P2 visual",
+      "puzzle": "pz_aring (018)",
+      "summary": "style.css defines its colour variables on :root, which matches nothing inside the runtime shadow root; selected tab background renders transparent instead of #244e3d",
+      "evidence": "titan_p4_qa.py on R03 stylesheet: rgba(0,0,0,0) vs rgb(36,78,61) with :root mapped to :host; Chromium and WebKit",
+      "proposedFix": "R03 runtime adapter maps :root to :host (one regex, same as html/body); not applied: R03 branch and preview are frozen",
+      "linked": "R03-QA-002"
+    },
+    {
+      "id": "TITAN-R0411-001",
+      "status": "OPEN",
+      "severity": "P3",
+      "summary": "133 unresolved asset references in 65 R03 puzzle files (e.g. 001/style.css assets/land.webp, 029/view.mjs ice_rock_*.png)",
+      "evidence": "TITAN_ASSET_REGISTRY.json missingReferences",
+      "note": "May be dead CSS rules or latent broken images; per-puzzle review required"
+    },
+    {
+      "id": "TITAN-R0415-001",
+      "status": "OPEN",
+      "severity": "P2 device",
+      "puzzle": "pz_river",
+      "summary": "At 375x667 animals and raft buttons are clipped vertically by div.river",
+      "evidence": "visual_gate.py r03 mode, Chromium and WebKit"
+    },
+    {
+      "id": "TITAN-R0415-002",
+      "status": "OPEN",
+      "severity": "P3 device",
+      "summary": "At 375x667, 71 of 78 R03 puzzles have touch targets under 44px and 6 have text/image overlap (pz_scale, pz_xcave, pz_xlock, pz_pqueen, pz_pcrypt, pz_pdragon); 430x932 clean",
+      "evidence": "visual_gate.py r03 mode",
+      "target": "R04.35"
+    },
+    {
+      "id": "TITAN-R0424-001",
+      "status": "FIXED",
+      "summary": "Atheran HOLD intake was inside 03_APPLICATION/content and would have shipped in the release build with dev references",
+      "evidence": "build-release.mjs BLOCKED devReferences",
+      "fix": "moved to 08_STAGING/journeys/athran.hold.json (not in the production allowlist)"
+    },
+    {
+      "id": "TITAN-SDK-001",
+      "status": "FIXED",
+      "summary": "Conformance harness shared progress storage across levels and reported false early wins",
+      "fix": "fresh storage per level"
+    }
+  ],
+  "linked": [
+    "R03-QA-002 (09_QA/DEFECT_REGISTER.json) — still open"
+  ]
+}

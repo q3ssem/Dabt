@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "updated": "2026-12-05",
+  "runs": [
+    {
+      "commit": "5d9e790 (baseline)",
+      "node": "113/113",
+      "lab": "16/16",
+      "chromium": "browser_qa PASS",
+      "webkit": "browser_qa PASS",
+      "where": "local"
+    },
+    {
+      "commit": "TITAN R04.10",
+      "node": "127/127",
+      "lab": "16/16",
+      "chromium": [
+        "browser_qa",
+        "shell_qa",
+        "replacement_qa",
+        "neuro R03",
+        "neuro R04",
+        "wave2",
+        "wave3",
+        "challengers"
+      ],
+      "webkit": [
+        "browser_qa",
+        "shell_qa",
+        "replacement_qa",
+        "neuro R03",
+        "neuro R04",
+        "wave2",
+        "wave3",
+        "challengers"
+      ],
+      "result": "all PASS",
+      "where": "local",
+      "ci": "GitHub Actions run 47510770378 on 2b8f88c: core, browser (chromium), browser (webkit) = success (conclusions read via public API; job logs not readable)"
+    },
+    {
+      "commit": "TITAN package 4",
+      "node": "138/138",
+      "chromium": "titan_p4_qa PASS",
+      "webkit": "titan_p4_qa PASS",
+      "where": "local"
+    },
+    {
+      "commit": "TITAN packages 5-6",
+      "node": "145/145",
+      "chromium": "titan_p5_qa + visual_gate shell PASS",
+      "webkit": "titan_p5_qa + visual_gate shell PASS",
+      "where": "local"
+    },
+    {
+      "commit": "TITAN packages 7-8",
+      "node": "152/152",
+      "chromium": "titan_p7_qa PASS",
+      "webkit": "titan_p7_qa PASS",
+      "where": "local"
+    },
+    {
+      "commit": "TITAN packages 9-10",
+      "node": "161/161",
+      "chromium": "titan_p9_qa PASS",
+      "webkit": "titan_p9_qa PASS",
+      "realContent": "86/86 R03 drivers API v1",
+      "where": "local"
+    },
+    {
+      "commit": "TITAN packages 11-13",
+      "node": "168/168",
+      "chromium": "trials + studio PASS",
+      "webkit": "trials + studio PASS",
+      "where": "local"
+    },
+    {
+      "commit": "TITAN final regression",
+      "node": "169/169",
+      "lab": "16/16",
+      "chromium": "15/15 browser suites incl. visual gate",
+      "webkit": "15/15 browser suites incl. visual gate",
+      "memory": "Chromium real-content heap evidence",
+      "where": "local"
+    }
+  ],
+  "notExecuted": [
+    "JS heap / native memory",
+    "physical iPhone 16 Plus",
+    "audible sound",
+    "272-check visual audit (lives on qa/r03-owner-polish-20261205, not this branch)"
+  ]
+}
