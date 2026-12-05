@@ -1,0 +1,21 @@
+// TITAN II — local brain-game results, isolated from story progress and puzzle saves.
+// Key: mindlab6:brain-results:v1 (never mindlab6:progress:* or station saves). One record per
+// finished round (game+seed+level+mode dedupe); per game: rounds, last result, best accuracy.
+// Local only: no network, no identifiers beyond the game id.
+export const BRAIN_RESULTS_KEY='mindlab6:brain-results:v1';
+const recorded=new Set();
+function accuracy(r){
+ for(const [c,t] of [['correct','total'],['ordinaryCorrect','ordinaryTotal']])if(Number.isFinite(r?.[c])&&Number.isFinite(r?.[t])&&r[t]>0)return r[c]/r[t];
+ if(Number.isFinite(r?.accuracy))return r.accuracy;if(typeof r?.won==='boolean')return r.won?1:0;return null;
+}
+export function readBrainResults(storage=globalThis.localStorage){try{const x=JSON.parse(storage.getItem(BRAIN_RESULTS_KEY)??'null');return x?.version===1?x:{version:1,games:{}}}catch{return {version:1,games:{}}}}
+export function recordBrainRound(v,storage=globalThis.localStorage){
+ if(v?.phase!=='done'||!v.result)return false;
+ const key=[v.id,v.seed,v.level,v.mode].join(':');if(recorded.has(key))return false;recorded.add(key);
+ try{
+  const d=readBrainResults(storage),g=d.games[v.id]??={rounds:0,best:null,last:null};
+  const acc=accuracy(v.result);g.rounds++;g.last={level:v.level,mode:v.mode??null,accuracy:acc,at:Date.now()};
+  if(acc!==null&&(g.best===null||acc>g.best.accuracy))g.best={level:v.level,accuracy:acc};
+  storage.setItem(BRAIN_RESULTS_KEY,JSON.stringify(d));return true;
+ }catch{return false}
+}

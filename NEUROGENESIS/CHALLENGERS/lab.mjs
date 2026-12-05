@@ -1,3 +1,4 @@
+import {recordBrainRound} from '../results.mjs';
 import {bindFairResume} from '../fair-resume.mjs';
 import {createRound} from './session.mjs';
 import {position} from './models.mjs';
@@ -12,7 +13,7 @@ function act(type,args={}){if(!round.dispatch({type,...args})){feedback.textCont
 function newRound(){stop();round=createRound(game.value,(++seed)>>>0,Number(level.value),mode.value);feedback.textContent='';render()}
 function selectMode(){const opts=game.value==='NG20'?[['practice','خطوات تدريبية'],['timed','توقيت مستمر تجريبي']]:[['practice','تدريب ذاتي']];mode.replaceChildren(...opts.map(([v,t])=>{const e=el('option',t);e.value=v;return e}));$('#mode-label').hidden=opts.length===1}
 function render(){
- const v=round.view();root.replaceChildren();root.dataset.phase=v.phase;add('h2',v.id==='NG02'?'الثنائي N-Back':'نافذة الإشارة');add('p','جولة '+ar(v.seed)+' · درجة '+ar(v.level),'muted');
+ const v=round.view();root.replaceChildren();root.dataset.phase=v.phase;recordBrainRound(v);add('h2',v.id==='NG02'?'الثنائي N-Back':'نافذة الإشارة');add('p','جولة '+ar(v.seed)+' · درجة '+ar(v.level),'muted');
  if(v.phase==='cancelled'){add('p','أُلغيت الجولة بسبب انقطاع العرض أو التأخير.');btn(root,'جولة جديدة',newRound,'next','action');return}
  if(v.phase==='done'){const r=v.result;add('h3',r.correct?'أحسنت':'انتهت الجولة','result'+(r.correct?'':' fail'));add('p','النتيجة: '+ar(r.score)+' / '+ar(r.max));if(v.id==='NG02'){const m=r.metrics;add('p','الموقع: مطابق صحيح '+ar(m.placeHits)+' · فائت '+ar(m.placeMisses)+' · إنذار خاطئ '+ar(m.placeFalseAlarms));add('p','الرمز: مطابق صحيح '+ar(m.symbolHits)+' · فائت '+ar(m.symbolMisses)+' · إنذار خاطئ '+ar(m.symbolFalseAlarms))}else add('p','المحاولات الخاطئة: '+ar(r.strikes));btn(root,'جولة جديدة',newRound,'next','action');return}
  if(v.phase==='study'){add('p',v.id==='NG02'?'قارن الموقع والرمز مع العرض قبل '+ar(v.level)+' خطوة. اختر المطابقين أو تابع بلا تطابق. لا تظهر العروض السابقة أثناء الإجابة.':'اعبر عند وصول فتحة الحلقة إلى المؤشر العلوي. الخطأ يعيدك حلقة واحدة، وثلاثة أخطاء تنهي الجولة.');btn(root,'ابدأ',()=>{if(act('begin')&&v.mode==='timed')animate()},'begin','action');return}

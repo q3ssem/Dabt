@@ -30,6 +30,7 @@ jobs:
           /tmp/preview-qa/bin/python 09_PREVIEW_QA/visual_audit.py ${{ matrix.engine }}
           /tmp/preview-qa/bin/python 09_PREVIEW_QA/brain_resume.py ${{ matrix.engine }}
           /tmp/preview-qa/bin/python 09_PREVIEW_QA/verified_packages.py ${{ matrix.engine }}
+          /tmp/preview-qa/bin/python 09_PREVIEW_QA/titan_integration.py ${{ matrix.engine }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:

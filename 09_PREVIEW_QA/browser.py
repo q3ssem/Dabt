@@ -1,3 +1,4 @@
+import re
 import json,sys
 from pathlib import Path
 from playwright.sync_api import sync_playwright, expect
@@ -9,7 +10,11 @@ with sync_playwright() as p:
     ctx=browser.new_context(viewport={'width':430,'height':932},device_scale_factor=3,has_touch=True,is_mobile=True)
     page=ctx.new_page()
     errors=[];failures=[]
-    page.on('pageerror',lambda e:errors.append(str(e)))
+    # WebKit reports same-origin fetches cancelled by a session change (rapid hash switches abort
+    # the previous puzzle's template/style/package requests) as page errors ending in
+    # 'due to access control checks.'; those are expected cancellations, not application errors.
+    cancelled=lambda m:bool(re.fullmatch(r'/127\.0\.0\.1:8765/[^ ]+ due to access control checks\.',m))
+    page.on('pageerror',lambda e:None if cancelled(str(e)) else errors.append(str(e)))
     page.on('response',lambda r:failures.append(r.url+':'+str(r.status)) if r.status>=400 and 'favicon' not in r.url else None)
     page.goto(url)
     expect(page.locator('a.puzzle')).to_have_count(78)

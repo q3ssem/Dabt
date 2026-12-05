@@ -1,3 +1,4 @@
+import {initTitan} from './titan-integration.js';
 import {createVerifiedImporter} from '../02_CORE/verified-import.js';
 import {registerDragonWar} from '../04_PUZZLES/dragonwar1/register.mjs';
 import {Registry} from '../02_CORE/registry.js';
@@ -10,6 +11,7 @@ import {resolveRoute,routeHash,publicItems,searchPublic,validateCatalog} from '.
 import {validatePresentation,chapterPresentation,chapterParent,libraryProgress} from './presentation.js';
 const screen=document.querySelector('#screen'),scope=new Scope(),audio=new AudioService();
 let storage;try{storage=window.localStorage}catch{}
+const titan=initTitan({storage});
 const progress=new Progress(storage,{namespace:'dragonwar1-library'}),registry=new Registry(),host=new Host(registry,{audio,save:new SaveStore(storage),progress});
 audio.bindVisibility(document,scope);
 const sound=document.querySelector('#sound');
@@ -18,6 +20,9 @@ try{const stored=storage?.getItem(audioPreferenceKey);if(stored==='false'||store
 function syncSound(){for(const b of [sound,...screen.querySelectorAll('[data-audio-toggle]')]){b.textContent=audio.muted?'الصوت مغلق':'الصوت مفعّل';b.setAttribute('aria-pressed',String(!audio.muted));b.setAttribute('aria-label',audio.muted?'تشغيل الصوت':'كتم الصوت')}}
 function toggleSound(){audio.setMuted(!audio.muted);try{storage?.setItem(audioPreferenceKey,String(audio.muted))}catch{}syncSound()}
 scope.listen(sound,'click',toggleSound);syncSound();
+// TITAN II: WebKit can return a late localStorage value right after reload; re-apply the stored
+// sound preference once the page has loaded and on back-forward restores.
+const restoreSound=()=>{try{const v=storage?.getItem(audioPreferenceKey);if((v==='false'||v==='true')&&audio.muted!==(v==='true')){audio.setMuted(v==='true');syncSound()}}catch{}};scope.listen(window,'load',restoreSound);scope.listen(window,'pageshow',restoreSound);
 const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n};
 const ar=n=>new Intl.NumberFormat('ar-SA',{useGrouping:false}).format(n);
 const button=(label,cls,fn)=>{const b=el('button',cls,label);b.type='button';b.onclick=fn;return b};
@@ -34,15 +39,16 @@ function go(page='home',id){if(!routes)return;const hash=routeHash(resolveRoute(
 function showRoute(){if(!routes)return;const {page,id}=resolveRoute(location.hash,routes);host.close();document.body.classList.toggle('playing-puzzle',page==='puzzle');current=page;render(page,id);for(const b of document.querySelectorAll('[data-page]')){const active=page==='chapter'||page==='side'||page==='journal'?'campaign':page==='section'?'library':page==='progress'?'home':page;if(b.dataset.page===active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')}screen.focus({preventScroll:true});window.scrollTo(0,0)}
 scope.listen(window,'popstate',showRoute);
 scope.listen(window,'hashchange',showRoute);
-function render(page,id){screen.replaceChildren();
+function render(page,id){titan.stats.stop();screen.replaceChildren();
  if(page==='puzzle'){
   const item=routes.puzzles.find(p=>p.id===id&&p.visibility==='normal');if(!item||!registry.get(id)){screen.append(head('قيد التكامل','لم يُفعّل هذا اللغز بعد.'),button('العودة للمكتبة','back',()=>go('library')));return;}
-  const bar=el('div','runtime-bar');const toggle=button('','runtime-sound',toggleSound);toggle.dataset.audioToggle='true';bar.append(button('المكتبة','',()=>go('library')),toggle);const mount=el('div','runtime-mount');screen.append(bar,mount);fitRuntime();screen.scrollTop=0;syncSound();host.open(id,mount).catch(()=>{if(current==='puzzle')mount.replaceChildren(notice('تعذر فتح اللغز. عد للمكتبة وأعد المحاولة.'))});return;
+  const bar=el('div','runtime-bar');const toggle=button('','runtime-sound',toggleSound);toggle.dataset.audioToggle='true';bar.append(button('المكتبة','',()=>go('library')),toggle);const mount=el('div','runtime-mount');screen.append(bar,mount);fitRuntime();screen.scrollTop=0;syncSound();titan.resume.opened('library',id);titan.stats.start(id);host.open(id,mount).catch(e=>{console.warn('puzzle open failed',id,String(e?.message||e),String(e?.stack||'').slice(0,300));if(current==='puzzle')mount.replaceChildren(notice('تعذر فتح اللغز. عد للمكتبة وأعد المحاولة.'))});return;
  }
 
+ if(page==='settings'){titan.renderSettings(screen,{head,notice,go});return;}
  if(page==='home'){
   const hero=el('section','hero');hero.append(el('p','eyebrow','رحلة الكنز'),el('h2','','لكل لغز حكاية'),el('p','','ثلاثة فصول، وعوالم من الأدلة والأسرار تنتظر الاكتشاف.'),button('استكشف فصول الرحلة','',()=>go('campaign')));screen.append(hero);
-  screen.append(el('h3','section-heading','اختر تجربتك'));const grid=el('div','grid');grid.append(card('مكتبة الألغاز','أقسام مستقلة',null,()=>go('library')),card('رحلة جانبية','أسرار أَثْرَان',null,()=>go('side')),card('ألعاب العقل','١٩ تجربة بحثية',19,()=>go('brain')),card('دفتر التقدم','إنجازات المكتبة المسجلة',visibleProgress().completed.length,()=>go('progress')));screen.append(grid,button('مختبر البحار السبعة · ٢١ محطة','journey-entry',()=>{location.href='../SEVEN_SEAS/07_LAB/seven-seas-host/index.html'}));
+  screen.append(el('h3','section-heading','اختر تجربتك'));const grid=el('div','grid');{const last=titan.resume.last(),p=last&&routes.puzzles.find(x=>x.id===last.id&&x.visibility==='normal');if(p)grid.append(card('متابعة آخر لغز',p.title??p.name??p.id,null,()=>go('puzzle',p.id)));}grid.append(card('مكتبة الألغاز','أقسام مستقلة',null,()=>go('library')),card('رحلة جانبية','أسرار أَثْرَان',null,()=>go('side')),card('ألعاب العقل','١٩ تجربة بحثية',19,()=>go('brain')),card('دفتر التقدم','إنجازات المكتبة المسجلة',visibleProgress().completed.length,()=>go('progress')));screen.append(grid,button('مختبر البحار السبعة · ٢١ محطة','journey-entry',()=>{location.href='../SEVEN_SEAS/07_LAB/seven-seas-host/index.html'}));
   return;
  }
  if(page==='campaign'||page==='side'){

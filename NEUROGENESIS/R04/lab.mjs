@@ -1,3 +1,4 @@
+import {recordBrainRound} from '../results.mjs';
 import {VOID_NOTICE} from '../fair-resume.mjs';
 import {createRound} from './session.mjs';
 import {createLogicDraft,resumableLogic} from './logic-draft.mjs';
@@ -58,7 +59,7 @@ async function moveSwarm(v){
  if(ticket===epoch)act('motionComplete')
 }
 function render(){
- const v=round.view();root.replaceChildren();root.dataset.phase=v.phase;root.dataset.game=v.id;add('h2',titles[v.id]);add('p','جولة '+ar(v.seed)+' · درجة '+ar(v.level),'muted');
+ const v=round.view();root.replaceChildren();root.dataset.phase=v.phase;recordBrainRound(v);root.dataset.game=v.id;add('h2',titles[v.id]);add('p','جولة '+ar(v.seed)+' · درجة '+ar(v.level),'muted');
  if(paused){root.dataset.phase='paused';add('p','توقفت الجولة مؤقتًا. استأنف عندما تكون جاهزًا.');btn(root,'استئناف الجولة',()=>{paused=false;render()},'action',false,'resume');btn(root,'جولة جديدة',start);return}
  if(v.phase==='cancelled'){add('p','أُلغيت الجولة لأن العرض انقطع. ابدأ جولة جديدة.');btn(root,'جولة جديدة',start,'action');return}
  if(v.phase==='done'){result(v);return}

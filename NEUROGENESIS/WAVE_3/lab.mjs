@@ -1,3 +1,4 @@
+import {recordBrainRound} from '../results.mjs';
 import {bindFairResume} from '../fair-resume.mjs';
 import {createRound} from './session.mjs';
 const $=s=>document.querySelector(s),root=$('#round'),game=$('#game'),level=$('#level'),mode=$('#mode'),feedback=$('#feedback');
@@ -21,7 +22,7 @@ function result(v){const r=v.result;add('h3',v.id==='NG24'?'نتيجة التق�
  btn(root,'جولة جديدة',newRound,'next','action')}
 function scheduleExposure(v){const ticket=epoch;let start=null;function tick(now){if(ticket!==epoch)return;if(start===null)start=now;const elapsed=now-start;if(elapsed>=v.nominalMs){act('exposureComplete',{elapsed});return}frame=requestAnimationFrame(tick)}frame=requestAnimationFrame(tick)}
 function scheduleDriver(){const ticket=epoch;driverStart=null;function tick(now){if(ticket!==epoch)return;const v=round.view();if(v.phase!=='play'||v.id!=='NG15')return;if(driverStart===null)driverStart=now;const elapsed=now-driverStart;if(elapsed>=v.stepMs){driverStart=null;act('tick',{elapsed});if(round.view().phase!=='play')return}frame=requestAnimationFrame(tick)}frame=requestAnimationFrame(tick)}
-function render(){const v=round.view();root.replaceChildren();root.dataset.phase=v.phase;root.dataset.game=v.id;add('h2',titles[v.id]);add('p','جولة '+ar(v.seed)+' · درجة '+ar(v.level),'muted');
+function render(){const v=round.view();root.replaceChildren();root.dataset.phase=v.phase;recordBrainRound(v);root.dataset.game=v.id;add('h2',titles[v.id]);add('p','جولة '+ar(v.seed)+' · درجة '+ar(v.level),'muted');
  if(v.phase==='done'){result(v);return}if(v.phase==='cancelled'){add('p','أُلغيت الجولة بسبب انقطاع العرض أو تجاوز هامش التوقيت. لا نتيجة محتسبة.');btn(root,'جولة جديدة',newRound,'next','action');return}
  if(v.phase==='mask'){add('div','استعد للإجابة','mask');const ticket=epoch;timer=setTimeout(()=>{if(ticket===epoch)act('maskComplete')},850);return}
  if(v.id==='NG04'){

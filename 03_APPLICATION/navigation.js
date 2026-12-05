@@ -1,5 +1,5 @@
 // Pure, data-driven navigation and public catalog projection. No engine or secret unlock side effects.
-const topPages=new Set(['home','campaign','library','brain','side','progress','journal']);
+const topPages=new Set(['home','campaign','library','brain','side','progress','journal','settings']);
 const validId=/^[a-z0-9_]+$/;
 export function resolveRoute(hash,data){
  let raw=String(hash||'').replace(/^#/,'');const [page,id,...rest]=raw.split('/');

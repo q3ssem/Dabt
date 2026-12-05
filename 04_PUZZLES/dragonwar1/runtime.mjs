@@ -19,7 +19,10 @@ export function createLegacyDriver({target,scope,signal,services,manifest},{E,cr
  const tone=name=>{if(dead||!services.audio)return;services.audio.play(interactionTone(name))};
  const driver={
  async mount(){
-  const responses=await Promise.all(['template.html','style.css'].map(f=>fetch(new URL(f,base),{signal})));if(responses.some(r=>!r.ok))throw Error('puzzle view unavailable');const [html,css]=await Promise.all(responses.map(r=>r.text()));if(signal.aborted||dead)return;
+  // TITAN II: WebKit can fail a body read ('Load failed') when puzzles are switched quickly;
+  // one retry while this session is still alive, never after it was closed.
+  const fetchText=async f=>{for(let i=0;;i++){try{const r=await fetch(new URL(f,base),{signal});if(!r.ok)throw Error('puzzle view unavailable');return await r.text()}catch(e){if(signal.aborted||dead||i>=1||e.message==='puzzle view unavailable')throw e}}};
+  const [html,css]=await Promise.all(['template.html','style.css'].map(fetchText));if(signal.aborted||dead)return;
   target.dataset.target=number;shadow=target.attachShadow({mode:'open'});const style=target.ownerDocument.createElement('style');style.textContent=css.replace(/url\((['"]?)(assets\/[^)'"\s]+)\1\)/g,(_,q,p)=>`url("${new URL(p,base)}")`).replace(/\bhtml\b|\bbody\b|:root\b/g,':host').replace(/(\d*\.?\d+)(?:d|s|l)?vh\b/g,(_,n)=>(+n*9.32).toFixed(2)+'px')+'\n:host{display:block;width:430px;height:932px;direction:rtl;background:#f5f1e7} #sound,#mute{display:none!important}'+(DENSE_BOARDS.has(number)?CONTROL_FLOOR:TOUCH_FLOOR);shadow.append(style);
   const container=target.ownerDocument.createElement('div');container.innerHTML=html.replace(/(src|href)="(assets\/[^"\s]+)"/g,(_,a,p)=>`${a}="${new URL(p,base)}"`);shadow.append(container);
   const doc=target.ownerDocument;const body={dataset:{target:number}};
