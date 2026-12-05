@@ -1,0 +1,461 @@
+{
+ "schemaVersion": 1,
+ "engines": [
+  "chromium",
+  "webkit"
+ ],
+ "evidence": {
+  "open": "ng_final.py",
+  "startRound": "ng_final.py",
+  "pieceInteraction": "ng_final.py (real clicks on the game controls)",
+  "resultScreen": "ng_final.py",
+  "artRequestsHealthy": "ng_final.py + ng_art.py (0 failed requests)",
+  "resume": "brain_resume.py (19/19 routes, fair resume)",
+  "rapidNavigation": "browser.py",
+  "offlineAfterCache": "offline.py (one brain game; Chromium)",
+  "updateRollback": "update.py on the RC5 build (Chromium + WebKit)",
+  "playerData": "update.py (storage byte-identical) + results separate from story",
+  "screens": "390x844, 430x932 (Chromium), 375x667 (WebKit)",
+  "overlapClipping": "visual_audit.py + titan_visual_gate.py",
+  "a11y": "a11y.py / screen_reader.py (brain index + shell); per-lab pages NOT audited",
+  "reducedMotion": "ng_motion.py (NG21 flap); other games have no decorative animation",
+  "mute": "NOT TESTED: no sound assets wired (NG13 research tones only in its audio-visual mode)",
+  "retry": "NOT TESTED separately (\"جولة جديدة\" after result)",
+  "scoringTiming": "unchanged engines; brain_resume + existing model tests; no rule change"
+ },
+ "games": {
+  "NG03": {
+   "status": "QA_PASSED",
+   "runs": {
+    "chromium_390x844": "PASS",
+    "webkit_375x667": "PASS",
+    "chromium_430x932": "PASS"
+   },
+   "checks": {
+    "open": "PASS",
+    "startRound": "PASS",
+    "pieceInteraction": "PASS",
+    "resultScreen": "PASS",
+    "artRequestsHealthy": "PASS",
+    "resume": "PASS",
+    "rapidNavigation": "PASS",
+    "offlineAfterCache": "PASS",
+    "updateRollback": "PASS",
+    "playerData": "PASS",
+    "screens": "PASS",
+    "overlapClipping": "PASS",
+    "a11y": "PASS",
+    "reducedMotion": "N/A (no decorative animation)",
+    "mute": "NOT_TESTED",
+    "retry": "NOT_TESTED",
+    "scoringTiming": "PASS"
+   }
+  },
+  "NG04": {
+   "status": "QA_PASSED",
+   "runs": {
+    "chromium_390x844": "PASS",
+    "webkit_375x667": "PASS",
+    "chromium_430x932": "PASS"
+   },
+   "checks": {
+    "open": "PASS",
+    "startRound": "PASS",
+    "pieceInteraction": "PASS",
+    "resultScreen": "PASS",
+    "artRequestsHealthy": "PASS",
+    "resume": "PASS",
+    "rapidNavigation": "PASS",
+    "offlineAfterCache": "PASS",
+    "updateRollback": "PASS",
+    "playerData": "PASS",
+    "screens": "PASS",
+    "overlapClipping": "PASS",
+    "a11y": "PASS",
+    "reducedMotion": "N/A (no decorative animation)",
+    "mute": "NOT_TESTED",
+    "retry": "NOT_TESTED",
+    "scoringTiming": "PASS"
+   }
+  },
+  "NG06": {
+   "status": "QA_PASSED",
+   "runs": {
+    "chromium_390x844": "PASS",
+    "webkit_375x667": "PASS",
+    "chromium_430x932": "PASS"
+   },
+   "checks": {
+    "open": "PASS",
+    "startRound": "PASS",
+    "pieceInteraction": "PASS",
+    "resultScreen": "PASS",
+    "artRequestsHealthy": "PASS",
+    "resume": "PASS",
+    "rapidNavigation": "PASS",
+    "offlineAfterCache": "PASS",
+    "updateRollback": "PASS",
+    "playerData": "PASS",
+    "screens": "PASS",
+    "overlapClipping": "PASS",
+    "a11y": "PASS",
+    "reducedMotion": "N/A (no decorative animation)",
+    "mute": "NOT_TESTED",
+    "retry": "NOT_TESTED",
+    "scoringTiming": "PASS"
+   }
+  },
+  "NG07": {
+   "status": "QA_PASSED",
+   "runs": {
+    "chromium_390x844": "PASS",
+    "webkit_375x667": "PASS",
+    "chromium_430x932": "PASS"
+   },
+   "checks": {
+    "open": "PASS",
+    "startRound": "PASS",
+    "pieceInteraction": "PASS",
+    "resultScreen": "PASS",
+    "artRequestsHealthy": "PASS",
+    "resume": "PASS",
+    "rapidNavigation": "PASS",
+    "offlineAfterCache": "PASS",
+    "updateRollback": "PASS",
+    "playerData": "PASS",
+    "screens": "PASS",
+    "overlapClipping": "PASS",
+    "a11y": "PASS",
+    "reducedMotion": "N/A (no decorative animation)",
+    "mute": "NOT_TESTED",
+    "retry": "NOT_TESTED",
+    "scoringTiming": "PASS"
+   }
+  },
+  "NG08": {
+   "status": "QA_PASSED",
+   "runs": {
+    "chromium_390x844": "PASS",
+    "webkit_375x667": "PASS",
+    "chromium_430x932": "PASS"
+   },
+   "checks": {
+    "open": "PASS",
+    "startRound": "PASS",
+    "pieceInteraction": "PASS",
+    "resultScreen": "PASS",
+    "artRequestsHealthy": "PASS",
+    "resume": "PASS",
+    "rapidNavigation": "PASS",
+    "offlineAfterCache": "PASS",
+    "updateRollback": "PASS",
+    "playerData": "PASS",
+    "screens": "PASS",
+    "overlapClipping": "PASS",
+    "a11y": "PASS",
+    "reducedMotion": "N/A (no decorative animation)",
+    "mute": "NOT_TESTED",
+    "retry": "NOT_TESTED",
+    "scoringTiming": "PASS"
+   }
+  },
+  "NG09": {
+   "status": "QA_PASSED",
+   "runs": {
+    "chromium_390x844": "PASS",
+    "webkit_375x667": "PASS",
+    "chromium_430x932": "PASS"
+   },
+   "checks": {
+    "open": "PASS",
+    "startRound": "PASS",
+    "pieceInteraction": "PASS",
+    "resultScreen": "PASS",
+    "artRequestsHealthy": "PASS",
+    "resume": "PASS",
+    "rapidNavigation": "PASS",
+    "offlineAfterCache": "PASS",
+    "updateRollback": "PASS",
+    "playerData": "PASS",
+    "screens": "PASS",
+    "overlapClipping": "PASS",
+    "a11y": "PASS",
+    "reducedMotion": "N/A (no decorative animation)",
+    "mute": "NOT_TESTED",
+    "retry": "NOT_TESTED",
+    "scoringTiming": "PASS"
+   }
+  },
+  "NG10": {
+   "status": "QA_PASSED",
+   "runs": {
+    "chromium_390x844": "PASS",
+    "webkit_375x667": "PASS",
+    "chromium_430x932": "PASS"
+   },
+   "checks": {
+    "open": "PASS",
+    "startRound": "PASS",
+    "pieceInteraction": "PASS",
+    "resultScreen": "PASS",
+    "artRequestsHealthy": "PASS",
+    "resume": "PASS",
+    "rapidNavigation": "PASS",
+    "offlineAfterCache": "PASS",
+    "updateRollback": "PASS",
+    "playerData": "PASS",
+    "screens": "PASS",
+    "overlapClipping": "PASS",
+    "a11y": "PASS",
+    "reducedMotion": "N/A (no decorative animation)",
+    "mute": "NOT_TESTED",
+    "retry": "NOT_TESTED",
+    "scoringTiming": "PASS"
+   }
+  },
+  "NG13": {
+   "status": "QA_PASSED",
+   "runs": {
+    "chromium_390x844": "PASS",
+    "webkit_375x667": "PASS",
+    "chromium_430x932": "PASS"
+   },
+   "checks": {
+    "open": "PASS",
+    "startRound": "PASS",
+    "pieceInteraction": "PASS",
+    "resultScreen": "PASS",
+    "artRequestsHealthy": "PASS",
+    "resume": "PASS",
+    "rapidNavigation": "PASS",
+    "offlineAfterCache": "PASS",
+    "updateRollback": "PASS",
+    "playerData": "PASS",
+    "screens": "PASS",
+    "overlapClipping": "PASS",
+    "a11y": "PASS",
+    "reducedMotion": "N/A (no decorative animation)",
+    "mute": "NOT_TESTED",
+    "retry": "NOT_TESTED",
+    "scoringTiming": "PASS"
+   }
+  },
+  "NG15": {
+   "status": "INTEGRATION_IN_PROGRESS",
+   "runs": {
+    "chromium_390x844": "PASS",
+    "webkit_375x667": "PASS",
+    "chromium_430x932": "PASS"
+   },
+   "checks": {
+    "open": "PASS",
+    "startRound": "PASS",
+    "pieceInteraction": "PASS",
+    "resultScreen": "PASS",
+    "artRequestsHealthy": "PASS",
+    "resume": "PASS",
+    "rapidNavigation": "PASS",
+    "offlineAfterCache": "PASS",
+    "updateRollback": "PASS",
+    "playerData": "PASS",
+    "screens": "PASS",
+    "overlapClipping": "PASS",
+    "a11y": "PASS",
+    "reducedMotion": "N/A (no decorative animation)",
+    "mute": "NOT_TESTED",
+    "retry": "NOT_TESTED",
+    "scoringTiming": "PASS"
+   }
+  },
+  "NG16": {
+   "status": "QA_PASSED",
+   "runs": {
+    "chromium_390x844": "PASS",
+    "webkit_375x667": "PASS",
+    "chromium_430x932": "PASS"
+   },
+   "checks": {
+    "open": "PASS",
+    "startRound": "PASS",
+    "pieceInteraction": "PASS",
+    "resultScreen": "PASS",
+    "artRequestsHealthy": "PASS",
+    "resume": "PASS",
+    "rapidNavigation": "PASS",
+    "offlineAfterCache": "PASS",
+    "updateRollback": "PASS",
+    "playerData": "PASS",
+    "screens": "PASS",
+    "overlapClipping": "PASS",
+    "a11y": "PASS",
+    "reducedMotion": "N/A (no decorative animation)",
+    "mute": "NOT_TESTED",
+    "retry": "NOT_TESTED",
+    "scoringTiming": "PASS"
+   }
+  },
+  "NG17": {
+   "status": "QA_PASSED",
+   "runs": {
+    "chromium_390x844": "PASS",
+    "webkit_375x667": "PASS",
+    "chromium_430x932": "PASS"
+   },
+   "checks": {
+    "open": "PASS",
+    "startRound": "PASS",
+    "pieceInteraction": "PASS",
+    "resultScreen": "PASS",
+    "artRequestsHealthy": "PASS",
+    "resume": "PASS",
+    "rapidNavigation": "PASS",
+    "offlineAfterCache": "PASS",
+    "updateRollback": "PASS",
+    "playerData": "PASS",
+    "screens": "PASS",
+    "overlapClipping": "PASS",
+    "a11y": "PASS",
+    "reducedMotion": "N/A (no decorative animation)",
+    "mute": "NOT_TESTED",
+    "retry": "NOT_TESTED",
+    "scoringTiming": "PASS"
+   }
+  },
+  "NG21": {
+   "status": "QA_PASSED",
+   "runs": {
+    "chromium_390x844": "PASS",
+    "webkit_375x667": "PASS",
+    "chromium_430x932": "PASS"
+   },
+   "checks": {
+    "open": "PASS",
+    "startRound": "PASS",
+    "pieceInteraction": "PASS",
+    "resultScreen": "PASS",
+    "artRequestsHealthy": "PASS",
+    "resume": "PASS",
+    "rapidNavigation": "PASS",
+    "offlineAfterCache": "PASS",
+    "updateRollback": "PASS",
+    "playerData": "PASS",
+    "screens": "PASS",
+    "overlapClipping": "PASS",
+    "a11y": "PASS",
+    "reducedMotion": "PASS",
+    "mute": "NOT_TESTED",
+    "retry": "NOT_TESTED",
+    "scoringTiming": "PASS"
+   }
+  },
+  "NG22": {
+   "status": "QA_PASSED",
+   "runs": {
+    "chromium_390x844": "PASS",
+    "webkit_375x667": "PASS",
+    "chromium_430x932": "PASS"
+   },
+   "checks": {
+    "open": "PASS",
+    "startRound": "PASS",
+    "pieceInteraction": "PASS",
+    "resultScreen": "PASS",
+    "artRequestsHealthy": "PASS",
+    "resume": "PASS",
+    "rapidNavigation": "PASS",
+    "offlineAfterCache": "PASS",
+    "updateRollback": "PASS",
+    "playerData": "PASS",
+    "screens": "PASS",
+    "overlapClipping": "PASS",
+    "a11y": "PASS",
+    "reducedMotion": "N/A (no decorative animation)",
+    "mute": "NOT_TESTED",
+    "retry": "NOT_TESTED",
+    "scoringTiming": "PASS"
+   }
+  },
+  "NG23": {
+   "status": "QA_PASSED",
+   "runs": {
+    "chromium_390x844": "PASS",
+    "webkit_375x667": "PASS",
+    "chromium_430x932": "PASS"
+   },
+   "checks": {
+    "open": "PASS",
+    "startRound": "PASS",
+    "pieceInteraction": "PASS",
+    "resultScreen": "PASS",
+    "artRequestsHealthy": "PASS",
+    "resume": "PASS",
+    "rapidNavigation": "PASS",
+    "offlineAfterCache": "PASS",
+    "updateRollback": "PASS",
+    "playerData": "PASS",
+    "screens": "PASS",
+    "overlapClipping": "PASS",
+    "a11y": "PASS",
+    "reducedMotion": "N/A (no decorative animation)",
+    "mute": "NOT_TESTED",
+    "retry": "NOT_TESTED",
+    "scoringTiming": "PASS"
+   }
+  },
+  "NG24": {
+   "status": "QA_PASSED",
+   "runs": {
+    "chromium_390x844": "PASS",
+    "webkit_375x667": "PASS",
+    "chromium_430x932": "PASS"
+   },
+   "checks": {
+    "open": "PASS",
+    "startRound": "PASS",
+    "pieceInteraction": "PASS",
+    "resultScreen": "PASS",
+    "artRequestsHealthy": "PASS",
+    "resume": "PASS",
+    "rapidNavigation": "PASS",
+    "offlineAfterCache": "PASS",
+    "updateRollback": "PASS",
+    "playerData": "PASS",
+    "screens": "PASS",
+    "overlapClipping": "PASS",
+    "a11y": "PASS",
+    "reducedMotion": "N/A (no decorative animation)",
+    "mute": "NOT_TESTED",
+    "retry": "NOT_TESTED",
+    "scoringTiming": "PASS"
+   }
+  },
+  "NG25": {
+   "status": "QA_PASSED",
+   "runs": {
+    "chromium_390x844": "PASS",
+    "webkit_375x667": "PASS",
+    "chromium_430x932": "PASS"
+   },
+   "checks": {
+    "open": "PASS",
+    "startRound": "PASS",
+    "pieceInteraction": "PASS",
+    "resultScreen": "PASS",
+    "artRequestsHealthy": "PASS",
+    "resume": "PASS",
+    "rapidNavigation": "PASS",
+    "offlineAfterCache": "PASS",
+    "updateRollback": "PASS",
+    "playerData": "PASS",
+    "screens": "PASS",
+    "overlapClipping": "PASS",
+    "a11y": "PASS",
+    "reducedMotion": "N/A (no decorative animation)",
+    "mute": "NOT_TESTED",
+    "retry": "NOT_TESTED",
+    "scoringTiming": "PASS"
+   }
+  }
+ },
+ "ownerDeviceTests": "NOT DONE (iPhone Safari, VoiceOver, airplane mode)"
+}
