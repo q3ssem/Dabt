@@ -87,8 +87,10 @@ export function patchChildren(live,next){
 export function renderStable(target,paint){
   let stage=stages.get(target);
   if(!stage){stage=target.ownerDocument.createElement(target.tagName);stages.set(target,stage);}
-  stage.replaceChildren();
+  stage.replaceChildren();for(const {name} of [...stage.attributes])stage.removeAttribute(name);
   paint(stage);
-  if(stage.childNodes.length===0&&target.childNodes.length&&stage.innerHTML===''){/* painter wrote nothing: keep live as is */}
+  // what the painter put on its root (attributes, expando state such as main.__state) belongs to the live root
+  for(const {name,value} of stage.attributes)if(target.getAttribute(name)!==value)target.setAttribute(name,value);
+  for(const k of Object.keys(stage))target[k]=stage[k];
   patchChildren(target,stage);
 }
