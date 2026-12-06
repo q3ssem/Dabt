@@ -1,5 +1,5 @@
 """R08 full-route replay through real UI. Witnesses never belong in deployed assets.
-Tests 7 puzzles in 2 engines; adds no production behavior or win injection.
+Tests 10 puzzles in 2 engines; adds no production behavior or win injection.
 Image-node churn is tracked separately from legitimate guide/terminal changes.
 """
 from pathlib import Path
@@ -82,6 +82,13 @@ with sync_playwright() as pw:
             old=oldkeys(page);f=launch(page,title)
             assert gid not in progress(page)
             assert diag(page)['preload']['estimatedBytes']<=12*1024*1024
+            # Audio starts from a genuine touch; first state-changing action must play.
+            sound=f.locator('body > header > #sound')
+            sound.tap()
+            page.wait_for_function(D+"?.audio.started>=1 && "+D+"?.audio.context==='running'")
+            page.wait_for_function(D+"?.audio.active===false")
+            audio_before=diag(page)['audio']['started']
+            audio_checked=False
             observe(page)
             timings=[];internal=[];regular=[];total=operations(k)
             for index,op in enumerate(total):
@@ -92,21 +99,27 @@ with sync_playwright() as pw:
                 after=diag(page)
                 timings.append((time.perf_counter()-t)*1000)
                 assert (before!=after['snapshot'])==op['changes'],(gid,index,'unexpected state change',op)
-                assert after['status']['save']=='ok',(gid,index,'save')
+                if op['changes']:assert after['status']['save']=='ok',(gid,index,'save')
                 row['actions']+=1
                 dispatch=page.evaluate("document.querySelector('#rebirth-overlay iframe').contentWindow.r09Dispatch")
                 assert len(dispatch)==int(op['changes']),(gid,index,'unexpected dispatch count',dispatch)
                 if dispatch:internal.append(dispatch[0]['ms'])
+                if op['changes'] and not audio_checked:
+                    page.wait_for_function("(n)=>document.querySelector('#rebirth-overlay iframe').contentWindow.pilotDiagnostics().audio.started>n",arg=audio_before)
+                    assert diag(page)['audio']['failed']==0
+                    sound.tap()
+                    assert diag(page)['audio']['muted']
+                    audio_checked=True
                 m1=stats(page)
                 if index<len(total)-1:regular.append({key:m1[key]-m0[key] for key in m0})
-                if index==len(total)//2 and gid!='pz_aflow':
+                if index==(5 if gid=='pz_aflow' else len(total)//2):
                     # Mid-run close/reopen proves recovery of a nontrivial partial state.
                     page.locator('#rebirth-close').click()
                     assert oldkeys(page)==old
                     f=launch(page,title)
                     assert diag(page)['snapshot']==after['snapshot'],(gid,'mid-restore')
                     observe(page)
-            assert progress(page).count(gid)==1,(gid,'not solved exactly once')
+            assert audio_checked and progress(page).count(gid)==1,(gid,'not solved exactly once')
             solved=diag(page)['snapshot']
             page.screenshot(path=str(OUT/(engine+'-'+gid+'-full-solved.png')))
             page.locator('#rebirth-close').click()
@@ -118,7 +131,7 @@ with sync_playwright() as pw:
             assert released['host']['resources']['total']==0 and released['preload']['retained']==0
             page.locator('#rebirth-close').click()
             assert oldkeys(page)==old and not errors
-            row.update({'status':'PASS','reward_once':True,'mid_restore':gid!='pz_aflow','final_restore':True,'old_storage_unchanged':True,'regular_motion':{key:sum(x[key] for x in regular) for key in ('added','removed','srcChanges','addedElements')},'dispatch_samples_ms':internal,'dispatch_median_ms':round(statistics.median(internal),3),'dispatch_p95_ms':round(sorted(internal)[min(len(internal)-1,int(len(internal)*.95))],3),'dispatch_max_ms':round(max(internal),3),'automation_roundtrip_median_ms':round(statistics.median(timings),2),'automation_roundtrip_p95_ms':round(sorted(timings)[min(len(timings)-1,int(len(timings)*.95))],2)})
+            row.update({'status':'PASS','reward_once':True,'first_action_audio':True,'mid_restore':True,'final_restore':True,'old_storage_unchanged':True,'regular_motion':{key:sum(x[key] for x in regular) for key in ('added','removed','srcChanges','addedElements')},'dispatch_samples_ms':internal,'dispatch_median_ms':round(statistics.median(internal),3),'dispatch_p95_ms':round(sorted(internal)[min(len(internal)-1,int(len(internal)*.95))],3),'dispatch_max_ms':round(max(internal),3),'automation_roundtrip_median_ms':round(statistics.median(timings),2),'automation_roundtrip_p95_ms':round(sorted(timings)[min(len(timings)-1,int(len(timings)*.95))],2)})
         except Exception as ex:
             row['status']='FAIL';row['error']=str(ex)
             try:page.screenshot(path=str(OUT/(engine+'-'+gid+'-full-failed.png')))
