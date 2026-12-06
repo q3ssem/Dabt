@@ -1,0 +1,7 @@
+{
+  "source_commit": "5f7a9721493643af5b19253654d274e61d01c4ff",
+  "files": 2216,
+  "bytes": 227415886,
+  "missing_manifest_paths": [],
+  "scope": "isolated trial; old application plus three optimized engines; PWA disabled"
+}

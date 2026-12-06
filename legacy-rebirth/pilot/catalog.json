@@ -1,0 +1,99 @@
+[
+  {
+    "id": "pz_pvalve",
+    "title": "صمامات الأعماق",
+    "entry": "04_PUZZLES/dragonwar1/005/driver.mjs",
+    "version": "dragonwar1-v15-calibration-1",
+    "images": [
+      {
+        "path": "04_PUZZLES/dragonwar1/005/assets/copper_pedestal.png",
+        "width": 276,
+        "height": 228
+      },
+      {
+        "path": "04_PUZZLES/dragonwar1/005/assets/water_body_watercolor.png",
+        "width": 216,
+        "height": 480
+      },
+      {
+        "path": "04_PUZZLES/dragonwar1/005/assets/copper_dome_cap.png",
+        "width": 270,
+        "height": 156
+      },
+      {
+        "path": "04_PUZZLES/dragonwar1/005/assets/shell-valve-pipe.png",
+        "width": 642,
+        "height": 161
+      },
+      {
+        "path": "04_PUZZLES/dragonwar1/005/assets/shell-valve-rotor.png",
+        "width": 490,
+        "height": 478
+      },
+      {
+        "path": "04_PUZZLES/dragonwar1/005/assets/rawaa_welcome.png",
+        "width": 250,
+        "height": 246
+      }
+    ],
+    "decoded_estimate_bytes": 2431240
+  },
+  {
+    "id": "pz_abridge",
+    "title": "جسور الضباب",
+    "entry": "04_PUZZLES/dragonwar1/006/driver.mjs",
+    "version": "dragonwar1-v15-calibration-1",
+    "images": [
+      {
+        "path": "04_PUZZLES/dragonwar1/006/assets/ravine-organic.png",
+        "width": 797,
+        "height": 634
+      },
+      {
+        "path": "04_PUZZLES/dragonwar1/006/assets/leader.png",
+        "width": 160,
+        "height": 240
+      },
+      {
+        "path": "04_PUZZLES/dragonwar1/006/assets/stone-node-organic.png",
+        "width": 508,
+        "height": 489
+      },
+      {
+        "path": "04_PUZZLES/dragonwar1/006/assets/beam-organic.png",
+        "width": 1037,
+        "height": 145
+      }
+    ],
+    "decoded_estimate_bytes": 3769900
+  },
+  {
+    "id": "pz_aport",
+    "title": "ميناء ما وراء المد",
+    "entry": "04_PUZZLES/dragonwar1/007/driver.mjs",
+    "version": "dragonwar1-v15-calibration-1",
+    "images": [
+      {
+        "path": "04_PUZZLES/dragonwar1/007/assets/boat.png",
+        "width": 192,
+        "height": 128
+      },
+      {
+        "path": "04_PUZZLES/dragonwar1/007/assets/breakwater-r03.png",
+        "width": 456,
+        "height": 152
+      },
+      {
+        "path": "04_PUZZLES/dragonwar1/007/assets/leader.png",
+        "width": 160,
+        "height": 240
+      },
+      {
+        "path": "04_PUZZLES/dragonwar1/007/assets/harbor-water.png",
+        "width": 627,
+        "height": 627
+      }
+    ],
+    "decoded_estimate_bytes": 2101668
+  }
+]
