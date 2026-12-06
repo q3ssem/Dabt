@@ -1,0 +1,262 @@
+{
+ "branch": "integration/mindlab-vi-grand-unification-r01",
+ "base": "integration/dragon-war-viii-athran-final-lock @ c20adaf (restore point; tag restore/grand-unification-r01-start is local only, the remote refused the tag push)",
+ "code_commit_tested": "541185c",
+ "ci": {
+  "id": 47646350913,
+  "url": "https://github.com/q3ssem/Dabt/actions/runs/47646350913",
+  "conclusion": "success",
+  "jobs": [
+   "package",
+   "browser (chromium)",
+   "browser (webkit)"
+  ]
+ },
+ "earlier_ci": [
+  {
+   "id": 47645444192,
+   "commit": "8e5c9f3",
+   "conclusion": "success"
+  },
+  {
+   "id": 47644735752,
+   "commit": "df06737",
+   "conclusion": "failure",
+   "cause": "WebKit Page.reload internal error inside skin_equivalence.py (test harness); fixed in 541185c by loading a fresh document instead of reload, no assertion changed"
+  }
+ ],
+ "iphone": "NOT_EXECUTED — Chromium and WebKit are Playwright engines; 430x932 is the iPhone 16 Plus CSS viewport only",
+ "checks": [
+  {
+   "id": "U-01",
+   "what": "Direct interaction, production views 13/14/16/20/21/22/23/24 (real taps; real drags for 20 stamps and 22 cups)",
+   "test": "09_PREVIEW_QA/athran/real_tap.py",
+   "engines": [
+    "chromium",
+    "webkit"
+   ],
+   "viewports": [
+    "375x667",
+    "390x844",
+    "430x932"
+   ],
+   "result": "48/48 dev server; 48/48 built output; 24/24 per engine in CI",
+   "checks": "solved, reward once, recorded, no button under 44px, no horizontal overflow, no page errors, no failed requests"
+  },
+  {
+   "id": "U-02",
+   "what": "Full solve + save + resume + no duplicate reward, every playable Athran station",
+   "test": "09_PREVIEW_QA/athran/full_solve.py",
+   "engines": [
+    "chromium",
+    "webkit"
+   ],
+   "viewports": [
+    "375x667",
+    "390x844",
+    "430x932"
+   ],
+   "result": "144/144 local; 72/72 per engine in CI"
+  },
+  {
+   "id": "U-03",
+   "what": "Cross-world journey: hub -> 4 worlds -> back, library puzzle, Athran resume, station 25, brain games exit",
+   "test": "09_PREVIEW_QA/unification_journey.py",
+   "engines": [
+    "chromium",
+    "webkit"
+   ],
+   "viewports": [
+    "375x667",
+    "390x844",
+    "430x932"
+   ],
+   "result": "30/30 per engine dev; 30/30 per engine built output; 30/30 in CI",
+   "checks": "no failed requests, no page errors, no overflow, no audio/video playing after leaving a world, same Athran state after leaving and returning"
+  },
+  {
+   "id": "U-04",
+   "what": "Station 12 pieces do not change behaviour and never take taps",
+   "test": "skin_equivalence.py",
+   "engines": [
+    "chromium",
+    "webkit"
+   ],
+   "viewports": [
+    "375x667",
+    "390x844",
+    "430x932"
+   ],
+   "result": "6/6 local; 3/3 per engine in CI"
+  },
+  {
+   "id": "U-05",
+   "what": "Board 23 library strip equals engine receivers; SACRED ART LOCK runtime hashes",
+   "test": "sacred_lock.test.mjs",
+   "result": "3/3"
+  },
+  {
+   "id": "U-06",
+   "what": "Identity 17-19 migration on real old storage",
+   "test": "identity.test.mjs + identity_migration.py",
+   "result": "PASS both engines (local + CI)"
+  },
+  {
+   "id": "U-07",
+   "what": "Audio: muted default, toggle persists, 0 .wav requests, nothing plays after exit; station 25 lock",
+   "test": "audio.test.mjs + audio_lock_check.py",
+   "result": "PASS both engines (local + CI)"
+  },
+  {
+   "id": "U-08",
+   "what": "Athran engine lock",
+   "test": "ATHRAN_LOCK run_delivered_tests.py (297) + 19 node tests",
+   "result": "PASS"
+  },
+  {
+   "id": "U-09",
+   "what": "Core puzzles, Seven Seas, NEUROGENESIS, research pages, a11y, offline, update, visual gates",
+   "test": "CI suite: browser, visual_audit, brain_resume, verified_packages, titan_integration, offline, a11y, screen_reader, update, engine_features, ng_art, ng_motion, ng_final, ng_phoenix, athran_browser, play_monkey, titan_visual_gate r03, titan trials/studio/p5",
+   "result": "PASS in CI 47646350913"
+  },
+  {
+   "id": "U-10",
+   "what": "Production build and release gate",
+   "test": "build-rc2.mjs + release-gate.mjs",
+   "result": "PASS: 2434 files, 6/6 gates; no *.md/*.py, tests, QA, ATHRAN_SOURCE, ATHRAN_FINAL_LOCK or MINDLAB_VI_GRAND_UNIFICATION in the build"
+  },
+  {
+   "id": "U-11",
+   "what": "Engine packages and maintenance pipeline unchanged",
+   "test": "build-engine-packages.mjs + git diff; pipeline.mjs",
+   "result": "PASS"
+  }
+ ],
+ "interaction_matrix": [
+  {
+   "station": "ml10_01",
+   "class": "PARTIAL_VISUAL_INTERACTION",
+   "note": "drawn receivers and frequency plates (drag or touch); pulse order by letter buttons"
+  },
+  {
+   "station": "ml10_02",
+   "class": "PARTIAL_VISUAL_INTERACTION",
+   "note": "drawn cargo and docks with drag; crossing by a text button"
+  },
+  {
+   "station": "ml10_03",
+   "class": "PARTIAL_VISUAL_INTERACTION",
+   "note": "drawn landmarks placed on a grid whose cells carry text coordinates"
+  },
+  {
+   "station": "ml10_04",
+   "class": "PARTIAL_VISUAL_INTERACTION",
+   "note": "drawn weights; values chosen by number buttons"
+  },
+  {
+   "station": "ml10_05",
+   "class": "PARTIAL_VISUAL_INTERACTION",
+   "note": "drawn crystals; window/source slots are text buttons"
+  },
+  {
+   "station": "ml10_06",
+   "class": "PARTIAL_VISUAL_INTERACTION",
+   "note": "drawn seals; observation grid is text cells"
+  },
+  {
+   "station": "ml10_07",
+   "class": "LEGACY_TEXT_INTERACTION",
+   "note": "task labels and number buttons; ruler asset processed, no production view yet"
+  },
+  {
+   "station": "ml10_08",
+   "class": "LEGACY_TEXT_INTERACTION",
+   "note": "route choices as text buttons"
+  },
+  {
+   "station": "ml10_09",
+   "class": "LEGACY_TEXT_INTERACTION",
+   "note": "testimony index as text buttons"
+  },
+  {
+   "station": "ml10_10",
+   "class": "LEGACY_TEXT_INTERACTION",
+   "note": "relay icons beside text rows"
+  },
+  {
+   "station": "ml10_11",
+   "class": "LEGACY_TEXT_INTERACTION",
+   "note": "sliders; channel asset processed, no production view yet"
+  },
+  {
+   "station": "ml10_12",
+   "class": "DIRECT_VISUAL_INTERACTION",
+   "note": "touch the drawn ice tiles; carrier and record drawn on their tiles; support mode is a toggle"
+  },
+  {
+   "station": "ml10_13",
+   "class": "PARTIAL_VISUAL_INTERACTION",
+   "note": "scales drawn in the dishes (A-01); taking is by labelled take buttons"
+  },
+  {
+   "station": "ml10_14",
+   "class": "DIRECT_VISUAL_INTERACTION",
+   "note": "touch the wells of the drawn two-layer board"
+  },
+  {
+   "station": "ml10_16",
+   "class": "PARTIAL_VISUAL_INTERACTION",
+   "note": "drawn cargo cards, dock and stamp; choices are buttons"
+  },
+  {
+   "station": "ml10_17",
+   "class": "LEGACY_TEXT_INTERACTION",
+   "note": "text cards and a timeline slider"
+  },
+  {
+   "station": "ml10_18",
+   "class": "LEGACY_TEXT_INTERACTION",
+   "note": "word grid of text buttons"
+  },
+  {
+   "station": "ml10_19",
+   "class": "LEGACY_TEXT_INTERACTION",
+   "note": "pulley/load/rail text buttons; pulley, crate and counterweight art prepared (reserved)"
+  },
+  {
+   "station": "ml10_20",
+   "class": "DIRECT_VISUAL_INTERACTION",
+   "note": "drag or touch stamps onto the drawn guardian x cycle board (MINDLAB VI view)"
+  },
+  {
+   "station": "ml10_21",
+   "class": "DIRECT_VISUAL_INTERACTION",
+   "note": "touch drawn tiles to mark them, swipe the path across them (MINDLAB VI view)"
+  },
+  {
+   "station": "ml10_22",
+   "class": "DIRECT_VISUAL_INTERACTION",
+   "note": "choose a drawn vessel, drag a measuring cup onto a basin (MINDLAB VI view)"
+  },
+  {
+   "station": "ml10_23",
+   "class": "PARTIAL_VISUAL_INTERACTION",
+   "note": "drawn tablets on palette and shelves, state board (A-03); shelves are labelled buttons"
+  },
+  {
+   "station": "ml10_24",
+   "class": "PARTIAL_VISUAL_INTERACTION",
+   "note": "drawn mechanism shows state; controls are labelled buttons (contract touch zones overlap)"
+  },
+  {
+   "station": "ml10_25",
+   "class": "LOCKED",
+   "note": "never registered; no progress, no reward"
+  }
+ ],
+ "not_passed_or_not_run": [
+  "real iPhone",
+  "human listening test (no sounds produced)",
+  "owner visual approval"
+ ]
+}
