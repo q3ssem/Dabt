@@ -1,10 +1,10 @@
 name: MINDLAB VI experience verify (no login, exact commit, four doors, real browsers)
 on:
   push:
-    branches: ['verify/mindlab-vi-experience']
+    branches: ['verify/mindlab-vi-transcendence']
 env:
-  COMMIT: d34358f579d930991b3c79f3aaf20757b2cd948c
-  DEPLOYMENT: https://mindlab-vi-experience-l1801n9gb-q3ssem-3208.vercel.app
+  COMMIT: e00ab43408c765fd16a9354374837ea2f4ee00b8
+  DEPLOYMENT: https://mindlab-vi-transcendence-6um5rr74a-q3ssem-3208.vercel.app
 jobs:
   verify:
     runs-on: ubuntu-24.04
@@ -37,3 +37,4 @@ jobs:
           base=$(grep -v -- '-[a-z0-9]\{9\}-q3ssem' /tmp/good.txt | head -1); [ -n "$base" ] || base=$(head -1 /tmp/good.txt); echo "BASE=$base" | tee -a "$GITHUB_STEP_SUMMARY"
           for e in chromium webkit; do /tmp/qa/bin/python 09_PREVIEW_QA/unification_journey.py $e "$base" | tail -1 | tee -a "$GITHUB_STEP_SUMMARY"; done
           ATHRAN_BASE="$base" /tmp/qa/bin/python 09_PREVIEW_QA/athran/real_tap.py chromium webkit | tail -1 | tee -a "$GITHUB_STEP_SUMMARY"
+          for e in chromium webkit; do /tmp/qa/bin/python 09_PREVIEW_QA/purification/ui_check.py $e "$base" /tmp/ui_$e.json | tail -1 | tee -a "$GITHUB_STEP_SUMMARY"; done
