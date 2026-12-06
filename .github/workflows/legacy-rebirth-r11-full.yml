@@ -31,7 +31,7 @@ jobs:
           node tools/rebirth-r11-derive-witnesses.mjs legacy-rebirth/pilot /tmp/r11-witnesses.json
           git diff --exit-code -- index.html upgrade/core.js ui/app.js
           python -m playwright install --with-deps chromium webkit
-      - name: Full solutions through touch controls with normal motion
+      - name: Full solutions through touch controls with normal motion (final canvas revision)
         run: |
           python -m http.server 8882 --bind 127.0.0.1 >/tmp/rebirth-r11-full/server.log 2>&1 &
           python tools/legacy-rebirth-r11-full-routes.py /tmp/rebirth-r11-full http://127.0.0.1:8882/legacy-rebirth-preview.html /tmp/r11-witnesses.json
