@@ -18,7 +18,7 @@ with sync_playwright() as p:
     for name, url in [('brain-index', 'NEUROGENESIS/index.html'), ('seas-host', 'SEVEN_SEAS/07_LAB/seven-seas-host/index.html')]:
         page.goto(base + url); page.wait_for_timeout(500)
         shell[name] = page.evaluate("async()=>{const m=await import('/02_CORE/a11y.js');return m.auditAccessibility(document.body).findings}")
-    page.goto(base); ids = [h.split('#puzzle/')[-1] for h in page.locator('a.puzzle').evaluate_all('e=>e.map(x=>x.getAttribute("href"))')]
+    page.goto(base); ids = page.evaluate('ITEMS.map(i=>i.id)'); assert len(ids) == 78, len(ids)
     puzzles = {}
     for pid in ids:
         page.goto(base + '03_APPLICATION/index.html#puzzle/' + pid)

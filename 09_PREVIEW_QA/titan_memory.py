@@ -20,7 +20,7 @@ with sync_playwright() as p:
     def cdp_for(pg):
         c = pg.context.new_cdp_session(pg); c.send('Performance.enable'); return c
     # Library
-    page.goto(url); ids = [h.split('#puzzle/')[-1] for h in page.locator('a.puzzle').evaluate_all('e=>e.map(x=>x.getAttribute("href"))')]
+    page.goto(url); ids = page.evaluate('ITEMS.map(i=>i.id)')
     page.goto(url + '03_APPLICATION/index.html#library'); cdp = cdp_for(page); lib = [sample(cdp, 'start')]
     for r in range(3):
         for i, pid in enumerate(ids):

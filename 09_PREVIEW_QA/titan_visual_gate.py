@@ -66,7 +66,7 @@ with sync_playwright() as p:
             page.on('pageerror', lambda e: errors.append(str(e)))
             page.on('response', lambda r: failed.append({'url': r.url, 'status': r.status}) if r.status >= 400 and 'favicon' not in r.url else None)
             page.goto(base)
-            links = page.locator('a.puzzle').evaluate_all('els=>els.map(e=>e.href)')
+            links = page.evaluate("ITEMS.map(i=>new URL('./03_APPLICATION/index.html#puzzle/'+i.id,location.href).href)")  # MINDLAB VI start screen search index
             assert len(links) == 78, len(links)
             for link in links:
                 page.goto(link)
