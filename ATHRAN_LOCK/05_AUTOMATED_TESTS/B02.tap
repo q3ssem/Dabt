@@ -1,0 +1,30 @@
+✔ ml10_04 initial / legal actions / exact success (3.475411ms)
+✔ ml10_04 reject duplicate / invalid action / invalid save (24.384245ms)
+✔ ml10_04 hint / partial restore / solved restore / reset (0.971276ms)
+✔ ml10_04 swapped witness cannot win (0.506899ms)
+✔ ml10_05 initial / legal actions / exact success (6.684528ms)
+✔ ml10_05 reject duplicate / invalid action / invalid save (0.45465ms)
+✔ ml10_05 hint / partial restore / solved restore / reset (3.904663ms)
+✔ ml10_05 swapped witness cannot win (0.714701ms)
+✔ ml10_06 initial / legal actions / exact success (1.250454ms)
+✔ ml10_06 reject duplicate / invalid action / invalid save (3.894563ms)
+✔ ml10_06 hint / partial restore / solved restore / reset (0.675186ms)
+✔ ml10_06 swapped witness cannot win (0.331156ms)
+✔ ml10_04 — host / driver / save / progress / disposal (36.50884ms)
+✔ ml10_05 — host / driver / save / progress / disposal (7.174456ms)
+✔ ml10_06 — host / driver / save / progress / disposal (9.374755ms)
+✔ B02 registration requires explicit unique unoccupied ids (2.910403ms)
+✔ B02 action bridge rejects inactive and foreign targets; releases listener (1.929738ms)
+✔ ml10_04 real state maps to original pose key and safe fallback (4.10408ms)
+✔ ml10_05 real state maps to original pose key and safe fallback (0.303524ms)
+✔ ml10_06 real state maps to original pose key and safe fallback (0.194418ms)
+✔ audio event mapping, original media path and loop flag (1.041639ms)
+✔ original central audio service stops previous, mute, hide, disposal (1.344883ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 22
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1014.020004

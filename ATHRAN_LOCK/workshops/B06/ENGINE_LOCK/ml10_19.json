@@ -1,0 +1,60 @@
+{
+  "station_id": "ml10_19",
+  "name_ar": "رافعة الأصل المفقود",
+  "batch": "B06",
+  "observed_evidence_ar": "حصر الحالات الممكنة وقيود الأمان؛ حفظ",
+  "remaining_ar": "دمج الرافعة والحبال والطبقات",
+  "recommendation": "RECOVER_EXISTING",
+  "engine": "03_SOURCE_CODE/rules.mjs",
+  "state_schema_and_rules": "03_SOURCE_CODE/rules.mjs",
+  "level_data": "02_LOGIC_AND_LEVELS",
+  "solution_validation_and_hints": "03_SOURCE_CODE/rules.mjs",
+  "save_restore_and_host_adapter": "03_SOURCE_CODE/touch-driver.mjs",
+  "tests": "09_TEST_REPORTS",
+  "logical_runtime_id": "pz_ml10_19",
+  "qa_ids_are_isolated": true,
+  "engine_status": "ENGINE_VERIFIED",
+  "verification_scope": "recovered workshop rules and executable candidate",
+  "design_status": "ARCHIVED_DESIGN_MATCH",
+  "host_status": "HOST_INTEGRATION_PENDING",
+  "art_status": "ASSET_BINDING_REVIEW",
+  "difficulty": "D8_PLAYER_EVIDENCE_UNMEASURED",
+  "handoff": "READY_FOR_CLAUDE",
+  "asset_bindings": [
+    {
+      "id": "ml10_19/icon",
+      "status": "NEEDS_REFINEMENT",
+      "path": "B06/ml10_19/icon.png"
+    },
+    {
+      "id": "ml10_19/pulley",
+      "status": "ACCEPTED_CANDIDATE",
+      "path": "B06/ml10_19/pulley.png"
+    },
+    {
+      "id": "ml10_19/rope",
+      "status": "ACCEPTED_CANDIDATE",
+      "path": "B06/ml10_19/rope.png"
+    },
+    {
+      "id": "ml10_19/counterweight",
+      "status": "ACCEPTED_CANDIDATE",
+      "path": "B06/ml10_19/counterweight.png"
+    },
+    {
+      "id": "ml10_19/crate",
+      "status": "ACCEPTED_CANDIDATE",
+      "path": "B06/ml10_19/crate.png"
+    },
+    {
+      "id": "ml10_19/platform",
+      "status": "ACCEPTED_CANDIDATE",
+      "path": "B06/ml10_19/platform.png"
+    },
+    {
+      "id": "ml10_19/rail",
+      "status": "ACCEPTED_CANDIDATE",
+      "path": "B06/ml10_19/rail.png"
+    }
+  ]
+}

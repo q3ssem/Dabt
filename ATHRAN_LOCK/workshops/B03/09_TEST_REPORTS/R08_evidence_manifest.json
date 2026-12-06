@@ -1,0 +1,212 @@
+{
+  "mode": "offline Chromium with injected storage, not HTTP",
+  "sourceChanges": [
+    "03_SOURCE_CODE/lab/view.mjs",
+    "03_SOURCE_CODE/lab/index.html"
+  ],
+  "runtime": [
+    {
+      "path": "03_SOURCE_CODE/character-state.mjs",
+      "sha256": "4d71af2c5df3b13a57fad4d9659b94033fb7a0445c0fbf93c71255397a4c8295"
+    },
+    {
+      "path": "03_SOURCE_CODE/lab/02_CORE/audio.js",
+      "sha256": "c65bc953dcd68f0cf850248777da879bea442932d3c5b71786b03cb9c8474faa"
+    },
+    {
+      "path": "03_SOURCE_CODE/lab/02_CORE/host.js",
+      "sha256": "280173936a276feeb23426a5f9e9c0d1854196763db8963019c4e45cd07ab448"
+    },
+    {
+      "path": "03_SOURCE_CODE/lab/02_CORE/progress.js",
+      "sha256": "b0a603952a86f8557d09e97ccf4ceb2802a4b43abb97a76ac80ac071b4ca520e"
+    },
+    {
+      "path": "03_SOURCE_CODE/lab/02_CORE/registry.js",
+      "sha256": "3ab6dad0d05b1ce06d02666f76a217094a3d5625af73f73b21582c8237552837"
+    },
+    {
+      "path": "03_SOURCE_CODE/lab/02_CORE/save.js",
+      "sha256": "12bac126cb8709753e1dff8b5655e7ad1351fd76d904ca1e85443c706ab0caaa"
+    },
+    {
+      "path": "03_SOURCE_CODE/lab/02_CORE/scope.js",
+      "sha256": "54f24f27529a15b21b395dcbc5a85d0d5e005b49371e8c885c9c35643be90261"
+    },
+    {
+      "path": "03_SOURCE_CODE/lab/driver.mjs",
+      "sha256": "0eed5aaa757dade6891541a39cb357860e3ae5508bc0b702d02f2411b9e275a6"
+    },
+    {
+      "path": "03_SOURCE_CODE/lab/index.html",
+      "sha256": "d07d97ce3bc3e2a25733f9490bbd1f9862c9fa85d6fcf041b89a1ea06adfff70"
+    },
+    {
+      "path": "03_SOURCE_CODE/lab/main.mjs",
+      "sha256": "32b22feb6a18f14a8fbbf55cb0da5df5543a68be00b3c2583cd7349f0d4be11c"
+    },
+    {
+      "path": "03_SOURCE_CODE/lab/package.json",
+      "sha256": "1239d4d885dcad42201a27ed9324f8f0f760b78700d8db9ced39a511cffe7eae"
+    },
+    {
+      "path": "03_SOURCE_CODE/lab/rules.mjs",
+      "sha256": "4d9a3cd7feb4e12f15382d16da9894e3ca9a62c2fa54097e00bda0e47962a5a5"
+    },
+    {
+      "path": "03_SOURCE_CODE/lab/verified-poses.mjs",
+      "sha256": "811294263329c7ebef47420025e20779c152bea164d27209b6e89430e9e8a96d"
+    },
+    {
+      "path": "03_SOURCE_CODE/lab/view.mjs",
+      "sha256": "dd531d66ffb817980b63e051964e6579dba7be113b55a40ec46d2e174993a9be"
+    }
+  ],
+  "artSha256": "d3a69c5f4de35492f10024754097f277a28c0e3baa23be3ee17bc97f1e65a17a",
+  "screenshots": [
+    {
+      "path": "08_BROWSER_EVIDENCE/OFFLINE_CHROMIUM_R08_FINAL/ml10_07_ERROR.png",
+      "sha256": "9047330d959c486d5ef442d97c3586dec53909e27e169a6caa9b509d41b1cfc9",
+      "size": [
+        1290,
+        2796
+      ]
+    },
+    {
+      "path": "08_BROWSER_EVIDENCE/OFFLINE_CHROMIUM_R08_FINAL/ml10_07_HINT.png",
+      "sha256": "290ac75a99ed71313943a1ac18e07d7ba8efef191a2dca546a31dfc9cf7c0e68",
+      "size": [
+        1290,
+        2796
+      ]
+    },
+    {
+      "path": "08_BROWSER_EVIDENCE/OFFLINE_CHROMIUM_R08_FINAL/ml10_07_INTERACT.png",
+      "sha256": "31352a60c75792103c3eee38023d8335a3be75d0978fb729b4f0078c960026ad",
+      "size": [
+        1290,
+        2796
+      ]
+    },
+    {
+      "path": "08_BROWSER_EVIDENCE/OFFLINE_CHROMIUM_R08_FINAL/ml10_07_RESTORE.png",
+      "sha256": "080e16adf1e6de4feb8b75872a74528c9318fd2fb87ca67f143cdea2f4dc1c17",
+      "size": [
+        1290,
+        2796
+      ]
+    },
+    {
+      "path": "08_BROWSER_EVIDENCE/OFFLINE_CHROMIUM_R08_FINAL/ml10_07_START.png",
+      "sha256": "53fcda85e28d6f7fd72f3b129c88b172ccf15c87be18472e76bbf8721eccdf2f",
+      "size": [
+        1290,
+        2796
+      ]
+    },
+    {
+      "path": "08_BROWSER_EVIDENCE/OFFLINE_CHROMIUM_R08_FINAL/ml10_07_SUCCESS.png",
+      "sha256": "7c3255deb0d57c7491c95d2c8ca9436235881d79e7c0757f15964505d2af415f",
+      "size": [
+        1290,
+        2796
+      ]
+    },
+    {
+      "path": "08_BROWSER_EVIDENCE/OFFLINE_CHROMIUM_R08_FINAL/ml10_08_ERROR.png",
+      "sha256": "b99e5ef9259193cec7b32de5f9caae06c021dcab5df71ea9ec7a44467848c1bf",
+      "size": [
+        1290,
+        2796
+      ]
+    },
+    {
+      "path": "08_BROWSER_EVIDENCE/OFFLINE_CHROMIUM_R08_FINAL/ml10_08_HINT.png",
+      "sha256": "7fec35e6d95dedf627b4c258ac9a697078953c9a37691f35d33b5f5756d6deec",
+      "size": [
+        1290,
+        2796
+      ]
+    },
+    {
+      "path": "08_BROWSER_EVIDENCE/OFFLINE_CHROMIUM_R08_FINAL/ml10_08_INTERACT.png",
+      "sha256": "9772af019f43167f718bad08d8d99919fc851a9888e8a70fbf086d03bade6c97",
+      "size": [
+        1290,
+        2796
+      ]
+    },
+    {
+      "path": "08_BROWSER_EVIDENCE/OFFLINE_CHROMIUM_R08_FINAL/ml10_08_RESTORE.png",
+      "sha256": "178eb32f818bccf7f13398560623c93e6877fea3cfaccf1cd235bbf4b6aa90eb",
+      "size": [
+        1290,
+        2796
+      ]
+    },
+    {
+      "path": "08_BROWSER_EVIDENCE/OFFLINE_CHROMIUM_R08_FINAL/ml10_08_START.png",
+      "sha256": "1dc850b13b4b2112e288e398cac0830e53041dcadd98978b0a7ce806290eb285",
+      "size": [
+        1290,
+        2796
+      ]
+    },
+    {
+      "path": "08_BROWSER_EVIDENCE/OFFLINE_CHROMIUM_R08_FINAL/ml10_08_SUCCESS.png",
+      "sha256": "346e2c0ce1b59da36c42bae08528ded802e29b94a8a9172c5b37256a41985312",
+      "size": [
+        1290,
+        2796
+      ]
+    },
+    {
+      "path": "08_BROWSER_EVIDENCE/OFFLINE_CHROMIUM_R08_FINAL/ml10_09_ERROR.png",
+      "sha256": "5e6093d7ccd46f9ecacd9628f9bcd6e8a16f8e99d93882f282eed6212c81a81e",
+      "size": [
+        1290,
+        2796
+      ]
+    },
+    {
+      "path": "08_BROWSER_EVIDENCE/OFFLINE_CHROMIUM_R08_FINAL/ml10_09_HINT.png",
+      "sha256": "50df94b5cfaaef6fc608580b61e6a186b1f74941ad1fe8dc709f19364b3dc68f",
+      "size": [
+        1290,
+        2796
+      ]
+    },
+    {
+      "path": "08_BROWSER_EVIDENCE/OFFLINE_CHROMIUM_R08_FINAL/ml10_09_INTERACT.png",
+      "sha256": "243eb1fd2a6f274beaad6bc9123774c0f8414bf38ff3fdaaec933343310c001b",
+      "size": [
+        1290,
+        2796
+      ]
+    },
+    {
+      "path": "08_BROWSER_EVIDENCE/OFFLINE_CHROMIUM_R08_FINAL/ml10_09_RESTORE.png",
+      "sha256": "52059dc8223c4526c778227cffa87e33cb416127517f8a21f1f5e01a57722146",
+      "size": [
+        1290,
+        2796
+      ]
+    },
+    {
+      "path": "08_BROWSER_EVIDENCE/OFFLINE_CHROMIUM_R08_FINAL/ml10_09_START.png",
+      "sha256": "8b2612bea66f847d5c2d02a9dde3efa7f1dc4e7a69eff019aea39506c88b1bb8",
+      "size": [
+        1290,
+        2796
+      ]
+    },
+    {
+      "path": "08_BROWSER_EVIDENCE/OFFLINE_CHROMIUM_R08_FINAL/ml10_09_SUCCESS.png",
+      "sha256": "7a7e0db96f6276c987b1064b79cd17402a38ef348feabba285ef1a446eaf658f",
+      "size": [
+        1290,
+        2796
+      ]
+    }
+  ]
+}

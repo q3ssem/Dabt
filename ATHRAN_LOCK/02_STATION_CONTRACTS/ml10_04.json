@@ -1,0 +1,30 @@
+{
+  "station_id": "ml10_04",
+  "name_ar": "أثقال البراءة",
+  "batch": "B02",
+  "observed_evidence_ar": "حل وحيد؛ رفض حفظ وحركة خاطئة",
+  "remaining_ar": "قارن مع RC5 ولا تكرر المحرك",
+  "recommendation": "RECOVER_EXISTING",
+  "engine": "RC5/ATHRAN_STATIONS/ml10_04/engine.mjs",
+  "state_schema_and_rules": "RC5/ATHRAN_STATIONS/ml10_04/rules.mjs",
+  "level_data": "RC5/ATHRAN_STATIONS/ml10_04/level.mjs",
+  "solution_validation_and_hints": "RC5/ATHRAN_STATIONS/ml10_04/engine.mjs",
+  "save_restore_and_host_adapter": "03_SOURCE_CODE/rc5-driver.mjs",
+  "tests": "RC5/ATHRAN_STATIONS",
+  "logical_runtime_id": "pz_ml10_04",
+  "qa_ids_are_isolated": true,
+  "engine_status": "ENGINE_VERIFIED",
+  "verification_scope": "recovered workshop rules and executable candidate",
+  "design_status": "ARCHIVED_DESIGN_MATCH",
+  "host_status": "HOST_INTEGRATION_PENDING",
+  "art_status": "ASSET_BINDING_REVIEW",
+  "difficulty": "D8_PLAYER_EVIDENCE_UNMEASURED",
+  "handoff": "READY_FOR_CLAUDE",
+  "asset_bindings": [
+    {
+      "id": "ml10_04/board_tray",
+      "status": "ACCEPTED_CANDIDATE",
+      "path": "B02/ml10_04/board_tray.png"
+    }
+  ]
+}

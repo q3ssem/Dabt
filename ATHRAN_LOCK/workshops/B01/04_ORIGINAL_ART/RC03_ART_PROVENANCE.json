@@ -1,0 +1,107 @@
+{
+  "ml10_01": {
+    "status": "DESIGN_CANDIDATE",
+    "native_generated": "04_ORIGINAL_ART/ml10_01/LANTERN_NATIVE_GENERATED.png",
+    "native_dimensions": [
+      1254,
+      1254
+    ],
+    "native_sha256": "8d54cc652c6297f7c8c47b2cde712d750d4df98c0ae104ed0be5fb0c7aff8aad",
+    "derived_icon": "06_ICONS/ml10_01/ICON_RC02_CANDIDATE.png",
+    "derived_dimensions": [
+      1382,
+      1382
+    ],
+    "derived_sha256": "6823667bf5e79f089af3644ce4418f6e548b3624b7c0ffa2eea86ae9fb5dffc9",
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "alpha_bounds": [
+      263,
+      77,
+      1094,
+      1302
+    ],
+    "processing": "alpha <=1 set to zero; 64px transparent padding; no resampling; native preserved",
+    "generation_id": "9ddfaf06-50d7-432f-8550-b105edb4b734"
+  },
+  "ml10_02": {
+    "status": "DESIGN_CANDIDATE_ICON",
+    "native_generated": "04_ORIGINAL_ART/ml10_02/BOAT_CERTIFICATE_NATIVE_GENERATED.png",
+    "native_dimensions": [
+      1254,
+      1254
+    ],
+    "native_sha256": "cd65770d1246908710ff63999223089979345f00f5bcb66f870b4a73e3507215",
+    "derived_icon": "06_ICONS/ml10_02/ICON_RC03_CANDIDATE.png",
+    "derived_dimensions": [
+      1382,
+      1382
+    ],
+    "derived_sha256": "db99de74a27048117a5c83a15e3af693956b0ff3ae31237999fb0d4673cda478",
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "alpha_bounds": [
+      81,
+      258,
+      1307,
+      1131
+    ],
+    "processing": "alpha <=1 set to zero; 64px transparent padding; no resampling; native preserved",
+    "generation_id": "df967b05-008c-47b0-a991-88607355587d",
+    "usage": "header and success discovery only; not a map clue or empty boat",
+    "raft": {
+      "source": "04_ORIGINAL_ART/ml10_02/RAFT_NATIVE_GENERATED.png",
+      "sha256": "342627af5b5f4e19dc15d1c4a4bdda5766ba8fa6cc36308e3496c618713433fd",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "alpha_extrema": [
+        0,
+        254
+      ],
+      "generation_id": "7b9e598d-b66c-4fba-a092-5715811ed432",
+      "usage": "same base wooden platform motif, differentiated by capacity label, width and state; not three unique final assets"
+    }
+  },
+  "ml10_03": {
+    "status": "DESIGN_CANDIDATE_ICON",
+    "native_generated": "04_ORIGINAL_ART/ml10_03/ATLAS_COMPASS_NATIVE_GENERATED.png",
+    "native_dimensions": [
+      1254,
+      1254
+    ],
+    "native_sha256": "3450ad07663ae796dcc7d68eb2b9dfe362814b317fe19994015fab16bdcaf48c",
+    "derived_icon": "06_ICONS/ml10_03/ICON_RC03_CANDIDATE.png",
+    "derived_dimensions": [
+      1382,
+      1382
+    ],
+    "derived_sha256": "1ed3db4fa39227d257783727b51cf9836f1118ebfbec1a952c6405dd431b65c7",
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "alpha_bounds": [
+      84,
+      175,
+      1302,
+      1209
+    ],
+    "processing": "alpha <=1 set to zero; 64px transparent padding; no resampling; native preserved",
+    "generation_id": "c96a6d65-1948-4452-b4aa-e6d31f1f6706",
+    "usage": "header and success discovery only; not a map clue or empty boat"
+  },
+  "rejected_generations": [
+    "ab5794a8-1c82-497f-af8b-53f1a54db336",
+    "5def03d3-b23c-4669-b913-15053b39bf26",
+    "08259fc0-2daf-4105-a186-5367799e55c1",
+    "0069aa17-c62a-45a9-a78e-2f248eb459b1",
+    "70dc172f-d8ae-4733-a368-9bf3d81eb5b6"
+  ],
+  "rejected_reason": "Composite/mismatched station designs; not packaged."
+}

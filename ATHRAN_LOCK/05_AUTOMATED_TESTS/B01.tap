@@ -1,0 +1,35 @@
+✔ ml10_01 real Host state lifecycle, poses, save, progress, reopen (120.085754ms)
+✔ ml10_02 real Host state lifecycle, poses, save, progress, reopen (232.947951ms)
+✔ ml10_03 real Host state lifecycle, poses, save, progress, reopen (108.771735ms)
+✔ real Host pending completion survives failed progress write and resolves once (1.959214ms)
+✔ all 15 pose references render in actual driver markup; corresponding source files exist (36.640628ms)
+✔ actual AudioService lease, media event routing, no overlap, disposal (test media, not auditory test) (1.962771ms)
+✔ 01 initial and invalid payload (5.690409ms)
+✔ 02 initial and invalid payload (0.450201ms)
+✔ 03 initial and invalid payload (7.75347ms)
+✔ 01 exhaustive mapping and order (4.431539ms)
+✔ 01 witness, partial and corrupt (0.977789ms)
+✔ 02 exhaustive reachability and no dead end (5.641196ms)
+✔ 02 witness, invalid crossing, restore (1.601117ms)
+✔ 03 witness, reject overlap and early success (9.190416ms)
+✔ river: three illustrated platforms, four cargos, four docks; empty crossing has no loaded boat image (100.053588ms)
+✔ river: selected load and platform are state-dependent and no cross is triggered by selection (10.205346ms)
+✔ atlas: start has 25 coordinate cells, no revealed landmarks; compare masks only the deleted well (33.983111ms)
+✔ river: three illustrated platforms, four cargos, four docks; empty crossing has no loaded boat image (77.839638ms)
+✔ river: selected load and platform are state-dependent and no cross is triggered by selection (1.970515ms)
+✔ atlas: start has 25 coordinate cells, no revealed landmarks; compare masks only the deleted well (13.262486ms)
+✔ signal: five illustrated receivers remain empty at start and assets resolve (1.087145ms)
+✔ RC06: narrow platform uses distinct raster and retains all three platform controls (66.54263ms)
+✔ RC06: atlas uses true lighthouse tower art instead of lens proxy (6.628303ms)
+✔ RC07: three distinct platform rasters follow platform identities and unchanged capacities (79.282895ms)
+✔ RC07: preserved source raster and runtime raster match provenance (24.547584ms)
+✔ RC08: five painted receivers, five distinct channel controls, unassigned at start (3.354092ms)
+✔ RC08: receiver native and runtime provenance hashes verified (25.485176ms)
+ℹ tests 27
+ℹ suites 0
+ℹ pass 27
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1066.054919

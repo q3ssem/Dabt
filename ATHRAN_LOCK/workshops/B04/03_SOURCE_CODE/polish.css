@@ -1,0 +1,24 @@
+/* Functional layout only. No substitute programmatic artwork. */
+.b04 h1{font-size:21px;margin:5px 0 8px}.board p{font-size:14px;line-height:1.5;margin:4px 0 8px}.link{gap:4px;min-height:50px}.link-endpoints{font-variant-numeric:tabular-nums;direction:ltr;font-size:14px}.link-piece{min-width:76px;flex:1;border-radius:9px}.link-piece[data-setting=OFF]{border-style:dashed;color:#62574b}.link-piece:not([data-setting=OFF]){background:#e6d5ba;border-color:#957653}.range{grid-template-columns: minmax(0,1fr) minmax(0,1fr);align-items:center;gap:6px;min-height:48px;margin:2px 0}.range span{font-size:14px}.range input{min-height:48px;touch-action:pan-y}.flow-results{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:6px 0}.flow-result{min-width:0;padding:5px 2px;text-align:center;border-block-end:2px solid #b8a28a}.flow-result small{display:block;font-size:12px;line-height:1.25}.flow-result strong{display:block;font-size:15px;direction:ltr;white-space:nowrap}.flow-result[data-match=true]{border-color:#52735e;color:#365947}.ice button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:66px;padding:3px;border-color:#718e96;background:#e2eaec;color:#233f4d}.ice button[data-occupied=true]{outline:2px solid #6b5336;outline-offset:-3px;background:#efe2c6;color:#433421}.ice button[data-safe=true]{border-style:double;border-width:3px}.ice button[data-capacity="0"]:not([data-safe=true]){border-style:dashed;background:#f2e7df;color:#754237}.ice-label{font-size:12px}.ice-capacity{font-size:21px;line-height:1.1}.ice button:disabled{opacity:.3}.board button[aria-pressed=true]{background:#e6d5ba;border-color:#725333}.discovery-art{max-height:260px;object-fit:contain}.board>button{min-height:48px}.character-panel{margin:0 0 6px}.tools{margin-top:6px}.note{font-size:12px}button:focus-visible,input:focus-visible{outline:2px solid #365947;outline-offset:2px}
+
+/* R07 — independent art in laboratory navigation and confirmed discovery only. */
+.station-nav{display:flex;align-items:center;justify-content:center;gap:5px;min-height:48px;padding:3px 8px;font-weight:600}.station-nav img{width:40px;height:40px;object-fit:contain;pointer-events:none}.station-nav[aria-current=true]{border:2px solid #725333;background:#e6d5ba}.discovery-art{pointer-events:none;user-select:none;animation:b04-reveal .32s ease-out both}@keyframes b04-reveal{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}@media(prefers-reduced-motion:reduce){.discovery-art{animation:none}}
+
+/* R08: actual independently illustrated relay; archived art on two other boards is provisional. */
+.b04[data-station] .board{background:#F4EBDD;min-width:0}
+.b04[data-station=ml10_10] .links{gap:5px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.b04[data-station=ml10_10] .link{min-width:0;min-height:55px;gap:4px}
+.b04[data-station=ml10_10] .link-endpoints{flex:0 0 43px;font-size:13px;text-align:center;direction:ltr}
+.b04 .link-piece[data-art=relay]{min-width:0;min-height:54px;padding:3px 4px 3px 45px;background-image:url('../05_SEPARATED_ASSETS/board/relay.webp');background-position:left 3px center;background-size:40px 45px;background-repeat:no-repeat;font-size:13px;font-weight:700;white-space:nowrap;direction:ltr}
+.b04 .link-piece[data-art=relay][data-setting=OFF]{background-color:#f4ebdd;border-style:dashed}
+.b04 .link-piece[data-art=relay]:not([data-setting=OFF]){background-color:#e9dac1;border-color:#8e714b}
+.b04[data-station=ml10_11] .range[data-art=valve]{padding-inline-start:43px;background-image:url('../05_SEPARATED_ASSETS/board/valve.webp');background-position:right center;background-size:40px 40px;background-repeat:no-repeat;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);min-height:50px}
+.b04[data-station=ml10_11] .range input{min-width:0}
+.b04[data-station=ml10_12] .ice{gap:5px}
+.b04[data-station=ml10_12] .ice button{min-width:0;min-height:72px;position:relative;isolation:isolate}
+.b04[data-station=ml10_12] .ice button[data-art=ice]{background-color:#f4ebdd;background-image:url('../05_SEPARATED_ASSETS/board/ice.webp');background-position:center;background-size:contain;background-repeat:no-repeat;border-color:#9aafb4}
+.b04[data-station=ml10_12] .ice button[data-art=ice] .ice-capacity,.b04[data-station=ml10_12] .ice button[data-art=ice] .ice-label:not(:empty){background:#f9f5ea;color:#253c48;padding:1px 5px;border-radius:4px}
+.b04[data-station=ml10_12] .ice button[data-occupied=true]{outline:3px solid #785b39;outline-offset:-3px}
+.b04[data-station=ml10_12] .ice button[data-safe=true]{background:#eee1c7;color:#433421}
+.b04[data-station=ml10_12] .ice button[data-capacity="0"][data-safe=false]{border:2px dashed #9e5348}
+.b04[data-station=ml10_12] .ice button:disabled{background:#f4ebdd;border-color:transparent;opacity:.35}

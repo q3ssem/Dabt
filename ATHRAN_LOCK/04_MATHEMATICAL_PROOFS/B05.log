@@ -1,0 +1,15 @@
+{
+  "ml10_13": {
+    "winning_first_moves": 1,
+    "states_checked": 617
+  },
+  "ml10_14": {
+    "tested": 43758,
+    "solutions": 1
+  },
+  "ml10_16": {
+    "slot_warehouse_combinations": 64800,
+    "with_document": 259200,
+    "solutions": 1
+  }
+}

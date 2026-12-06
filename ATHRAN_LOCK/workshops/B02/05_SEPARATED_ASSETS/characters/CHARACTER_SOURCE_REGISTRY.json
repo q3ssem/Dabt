@@ -1,0 +1,185 @@
+{
+  "commit": "7327fdc6c6f36deaf63a2b20a7b6db9a315ad446",
+  "assets": [
+    {
+      "character": "roaa",
+      "kind": "portrait",
+      "local": "01_ORIGINAL_CHARACTERS/roaa_portrait.webp",
+      "gitBlob": "85efa74c19687be7d32ec707ce8521b717f83f95",
+      "source": "https://github.com/q3ssem/Dabt/blob/7327fdc6c6f36deaf63a2b20a7b6db9a315ad446/treasure/art/story5/crew_rawaa.webp",
+      "status": "VERIFIED_EXACT_BYTES"
+    },
+    {
+      "character": "roaa",
+      "kind": "full",
+      "source": "https://github.com/q3ssem/Dabt/blob/7327fdc6c6f36deaf63a2b20a7b6db9a315ad446/treasure/art/story5/crew_full_rawaa.webp",
+      "gitBlob": "dae0606b691f05e4f9080d49d63a40bad4973f8d",
+      "status": "SOURCE_VERIFIED_BINARY_NOT_PACKAGED"
+    },
+    {
+      "character": "roaa",
+      "kind": "pose",
+      "pose": "welcome",
+      "source": "https://github.com/q3ssem/Dabt/blob/7327fdc6c6f36deaf63a2b20a7b6db9a315ad446/expedition10/art/crew/poses/roaa-welcome.webp",
+      "gitBlob": "03c4bac2cf9e32c0dbc94fad502dd9c506311082",
+      "status": "VERIFIED_EXACT_BYTES",
+      "local": "05_SEPARATED_ASSETS/characters/roaa-welcome.webp"
+    },
+    {
+      "character": "roaa",
+      "kind": "pose",
+      "pose": "thinking",
+      "source": "https://github.com/q3ssem/Dabt/blob/7327fdc6c6f36deaf63a2b20a7b6db9a315ad446/expedition10/art/crew/poses/roaa-thinking.webp",
+      "gitBlob": "1eaf893436d07b9f9c4da65edf998f7c02004137",
+      "status": "VERIFIED_EXACT_BYTES",
+      "local": "05_SEPARATED_ASSETS/characters/roaa-thinking.webp"
+    },
+    {
+      "character": "roaa",
+      "kind": "pose",
+      "pose": "curious",
+      "source": "https://github.com/q3ssem/Dabt/blob/7327fdc6c6f36deaf63a2b20a7b6db9a315ad446/expedition10/art/crew/poses/roaa-curious.webp",
+      "gitBlob": "b6ac095f3f89750733bcae1d2a70740b97706c35",
+      "status": "VERIFIED_EXACT_BYTES",
+      "local": "05_SEPARATED_ASSETS/characters/roaa-curious.webp"
+    },
+    {
+      "character": "roaa",
+      "kind": "pose",
+      "pose": "worried",
+      "source": "https://github.com/q3ssem/Dabt/blob/7327fdc6c6f36deaf63a2b20a7b6db9a315ad446/expedition10/art/crew/poses/roaa-worried.webp",
+      "gitBlob": "bf9d0d56875d1665952c298975febe597d9918b3",
+      "status": "VERIFIED_EXACT_BYTES",
+      "local": "05_SEPARATED_ASSETS/characters/roaa-worried.webp"
+    },
+    {
+      "character": "roaa",
+      "kind": "pose",
+      "pose": "happy",
+      "source": "https://github.com/q3ssem/Dabt/blob/7327fdc6c6f36deaf63a2b20a7b6db9a315ad446/expedition10/art/crew/poses/roaa-happy.webp",
+      "gitBlob": "33859029c1b7c892ae755e7862c2de178e98dd65",
+      "status": "VERIFIED_EXACT_BYTES",
+      "local": "05_SEPARATED_ASSETS/characters/roaa-happy.webp"
+    },
+    {
+      "character": "noha",
+      "kind": "portrait",
+      "local": "01_ORIGINAL_CHARACTERS/noha_portrait.webp",
+      "gitBlob": "9fa4e2ebbc8eb02857442163d511d104195d4b83",
+      "source": "https://github.com/q3ssem/Dabt/blob/7327fdc6c6f36deaf63a2b20a7b6db9a315ad446/treasure/art/story5/crew_nuha.webp",
+      "status": "VERIFIED_EXACT_BYTES"
+    },
+    {
+      "character": "noha",
+      "kind": "full",
+      "source": "https://github.com/q3ssem/Dabt/blob/7327fdc6c6f36deaf63a2b20a7b6db9a315ad446/treasure/art/story5/crew_full_nuha.webp",
+      "gitBlob": "cee8776fa1433346fe0982bfafbff28f3e4a3f72",
+      "status": "SOURCE_VERIFIED_BINARY_NOT_PACKAGED"
+    },
+    {
+      "character": "noha",
+      "kind": "pose",
+      "pose": "welcome",
+      "source": "https://github.com/q3ssem/Dabt/blob/7327fdc6c6f36deaf63a2b20a7b6db9a315ad446/expedition10/art/crew/poses/noha-welcome.webp",
+      "gitBlob": "bfd93da895c567c2b5d3a7c160aca4c40f30db37",
+      "status": "VERIFIED_EXACT_BYTES",
+      "local": "05_SEPARATED_ASSETS/characters/noha-welcome.webp"
+    },
+    {
+      "character": "noha",
+      "kind": "pose",
+      "pose": "thinking",
+      "source": "https://github.com/q3ssem/Dabt/blob/7327fdc6c6f36deaf63a2b20a7b6db9a315ad446/expedition10/art/crew/poses/noha-thinking.webp",
+      "gitBlob": "44460676394eec8d264ee9fe23f57089e2a6ae76",
+      "status": "VERIFIED_EXACT_BYTES",
+      "local": "05_SEPARATED_ASSETS/characters/noha-thinking.webp"
+    },
+    {
+      "character": "noha",
+      "kind": "pose",
+      "pose": "curious",
+      "source": "https://github.com/q3ssem/Dabt/blob/7327fdc6c6f36deaf63a2b20a7b6db9a315ad446/expedition10/art/crew/poses/noha-curious.webp",
+      "gitBlob": "dbc8d7a389546fb4b6f8ffed3d31a1b531cde6d2",
+      "status": "VERIFIED_EXACT_BYTES",
+      "local": "05_SEPARATED_ASSETS/characters/noha-curious.webp"
+    },
+    {
+      "character": "noha",
+      "kind": "pose",
+      "pose": "worried",
+      "source": "https://github.com/q3ssem/Dabt/blob/7327fdc6c6f36deaf63a2b20a7b6db9a315ad446/expedition10/art/crew/poses/noha-worried.webp",
+      "gitBlob": "faab0c4b39da42fc982a57b99f7a07fa8e34809b",
+      "status": "VERIFIED_EXACT_BYTES",
+      "local": "05_SEPARATED_ASSETS/characters/noha-worried.webp"
+    },
+    {
+      "character": "noha",
+      "kind": "pose",
+      "pose": "happy",
+      "source": "https://github.com/q3ssem/Dabt/blob/7327fdc6c6f36deaf63a2b20a7b6db9a315ad446/expedition10/art/crew/poses/noha-happy.webp",
+      "gitBlob": "346cf75c3f58201208be48318f8693ab61496ff4",
+      "status": "VERIFIED_EXACT_BYTES",
+      "local": "05_SEPARATED_ASSETS/characters/noha-happy.webp"
+    },
+    {
+      "character": "ward",
+      "kind": "portrait",
+      "local": "01_ORIGINAL_CHARACTERS/ward_portrait.webp",
+      "gitBlob": "dbc06d5a5b7ffb8e9385f877e510f5144e498de6",
+      "source": "https://github.com/q3ssem/Dabt/blob/7327fdc6c6f36deaf63a2b20a7b6db9a315ad446/treasure/art/story5/crew_ward.webp",
+      "status": "VERIFIED_EXACT_BYTES"
+    },
+    {
+      "character": "ward",
+      "kind": "full",
+      "source": "https://github.com/q3ssem/Dabt/blob/7327fdc6c6f36deaf63a2b20a7b6db9a315ad446/treasure/art/story5/crew_full_ward.webp",
+      "gitBlob": "62a8ff9bdd8c04d0a5cf1d88fdf92570ad068a37",
+      "status": "SOURCE_VERIFIED_BINARY_NOT_PACKAGED"
+    },
+    {
+      "character": "ward",
+      "kind": "pose",
+      "pose": "welcome",
+      "source": "https://github.com/q3ssem/Dabt/blob/7327fdc6c6f36deaf63a2b20a7b6db9a315ad446/expedition10/art/crew/poses/ward-welcome.webp",
+      "gitBlob": "e59f08cf5b56a62b1dea6c477d61a6aeefe95b64",
+      "status": "VERIFIED_EXACT_BYTES",
+      "local": "05_SEPARATED_ASSETS/characters/ward-welcome.webp"
+    },
+    {
+      "character": "ward",
+      "kind": "pose",
+      "pose": "thinking",
+      "source": "https://github.com/q3ssem/Dabt/blob/7327fdc6c6f36deaf63a2b20a7b6db9a315ad446/expedition10/art/crew/poses/ward-thinking.webp",
+      "gitBlob": "82b39258ab414cbaf61de6523dd202ee182f6c53",
+      "status": "VERIFIED_EXACT_BYTES",
+      "local": "05_SEPARATED_ASSETS/characters/ward-thinking.webp"
+    },
+    {
+      "character": "ward",
+      "kind": "pose",
+      "pose": "curious",
+      "source": "https://github.com/q3ssem/Dabt/blob/7327fdc6c6f36deaf63a2b20a7b6db9a315ad446/expedition10/art/crew/poses/ward-curious.webp",
+      "gitBlob": "6199ee385f53e5136b7d6aee9b699837d5271e0a",
+      "status": "VERIFIED_EXACT_BYTES",
+      "local": "05_SEPARATED_ASSETS/characters/ward-curious.webp"
+    },
+    {
+      "character": "ward",
+      "kind": "pose",
+      "pose": "worried",
+      "source": "https://github.com/q3ssem/Dabt/blob/7327fdc6c6f36deaf63a2b20a7b6db9a315ad446/expedition10/art/crew/poses/ward-worried.webp",
+      "gitBlob": "602d41dd03dbb3634ed5918d882e42739faf4e0d",
+      "status": "VERIFIED_EXACT_BYTES",
+      "local": "05_SEPARATED_ASSETS/characters/ward-worried.webp"
+    },
+    {
+      "character": "ward",
+      "kind": "pose",
+      "pose": "happy",
+      "source": "https://github.com/q3ssem/Dabt/blob/7327fdc6c6f36deaf63a2b20a7b6db9a315ad446/expedition10/art/crew/poses/ward-happy.webp",
+      "gitBlob": "35a396ac0e32dd92cd59ea885b65682807cecd3e",
+      "status": "VERIFIED_EXACT_BYTES",
+      "local": "05_SEPARATED_ASSETS/characters/ward-happy.webp"
+    }
+  ]
+}

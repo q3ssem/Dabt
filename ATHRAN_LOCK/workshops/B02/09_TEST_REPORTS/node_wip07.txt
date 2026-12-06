@@ -1,0 +1,130 @@
+TAP version 13
+# Subtest: ml10_04 initial / legal actions / exact success
+ok 1 - ml10_04 initial / legal actions / exact success
+  ---
+  duration_ms: 1.672369
+  type: 'test'
+  ...
+# Subtest: ml10_04 reject duplicate / invalid action / invalid save
+ok 2 - ml10_04 reject duplicate / invalid action / invalid save
+  ---
+  duration_ms: 0.910071
+  type: 'test'
+  ...
+# Subtest: ml10_04 hint / partial restore / solved restore / reset
+ok 3 - ml10_04 hint / partial restore / solved restore / reset
+  ---
+  duration_ms: 0.375275
+  type: 'test'
+  ...
+# Subtest: ml10_04 swapped witness cannot win
+ok 4 - ml10_04 swapped witness cannot win
+  ---
+  duration_ms: 0.98287
+  type: 'test'
+  ...
+# Subtest: ml10_05 initial / legal actions / exact success
+ok 5 - ml10_05 initial / legal actions / exact success
+  ---
+  duration_ms: 0.730981
+  type: 'test'
+  ...
+# Subtest: ml10_05 reject duplicate / invalid action / invalid save
+ok 6 - ml10_05 reject duplicate / invalid action / invalid save
+  ---
+  duration_ms: 0.325711
+  type: 'test'
+  ...
+# Subtest: ml10_05 hint / partial restore / solved restore / reset
+ok 7 - ml10_05 hint / partial restore / solved restore / reset
+  ---
+  duration_ms: 0.263607
+  type: 'test'
+  ...
+# Subtest: ml10_05 swapped witness cannot win
+ok 8 - ml10_05 swapped witness cannot win
+  ---
+  duration_ms: 0.182806
+  type: 'test'
+  ...
+# Subtest: ml10_06 initial / legal actions / exact success
+ok 9 - ml10_06 initial / legal actions / exact success
+  ---
+  duration_ms: 0.6903
+  type: 'test'
+  ...
+# Subtest: ml10_06 reject duplicate / invalid action / invalid save
+ok 10 - ml10_06 reject duplicate / invalid action / invalid save
+  ---
+  duration_ms: 0.391169
+  type: 'test'
+  ...
+# Subtest: ml10_06 hint / partial restore / solved restore / reset
+ok 11 - ml10_06 hint / partial restore / solved restore / reset
+  ---
+  duration_ms: 0.465752
+  type: 'test'
+  ...
+# Subtest: ml10_06 swapped witness cannot win
+ok 12 - ml10_06 swapped witness cannot win
+  ---
+  duration_ms: 0.123025
+  type: 'test'
+  ...
+# Subtest: ml10_04 — host / driver / save / progress / disposal
+ok 13 - ml10_04 — host / driver / save / progress / disposal
+  ---
+  duration_ms: 9.516723
+  type: 'test'
+  ...
+# Subtest: ml10_05 — host / driver / save / progress / disposal
+ok 14 - ml10_05 — host / driver / save / progress / disposal
+  ---
+  duration_ms: 5.15249
+  type: 'test'
+  ...
+# Subtest: ml10_06 — host / driver / save / progress / disposal
+ok 15 - ml10_06 — host / driver / save / progress / disposal
+  ---
+  duration_ms: 9.427719
+  type: 'test'
+  ...
+# Subtest: ml10_04 real state maps to original pose key and safe fallback
+ok 16 - ml10_04 real state maps to original pose key and safe fallback
+  ---
+  duration_ms: 1.625088
+  type: 'test'
+  ...
+# Subtest: ml10_05 real state maps to original pose key and safe fallback
+ok 17 - ml10_05 real state maps to original pose key and safe fallback
+  ---
+  duration_ms: 0.201764
+  type: 'test'
+  ...
+# Subtest: ml10_06 real state maps to original pose key and safe fallback
+ok 18 - ml10_06 real state maps to original pose key and safe fallback
+  ---
+  duration_ms: 0.086691
+  type: 'test'
+  ...
+# Subtest: audio event mapping, original media path and loop flag
+ok 19 - audio event mapping, original media path and loop flag
+  ---
+  duration_ms: 0.696259
+  type: 'test'
+  ...
+# Subtest: original central audio service stops previous, mute, hide, disposal
+ok 20 - original central audio service stops previous, mute, hide, disposal
+  ---
+  duration_ms: 0.588236
+  type: 'test'
+  ...
+1..20
+# tests 20
+# suites 0
+# pass 20
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 84.655424

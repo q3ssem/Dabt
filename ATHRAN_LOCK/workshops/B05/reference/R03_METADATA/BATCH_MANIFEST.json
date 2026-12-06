@@ -1,0 +1,30 @@
+{
+  "batch": "B05",
+  "stage": "LOGIC_CHARACTER_CANDIDATE",
+  "release": false,
+  "stationIds": [
+    "ml10_13",
+    "ml10_14",
+    "ml10_16"
+  ],
+  "portraitsVerified": 3,
+  "wardPosesLocal": 0,
+  "stateTests": {
+    "pass": 31,
+    "fail": 0,
+    "scope": "25 view model checks + 6 candidate rule/session binding checks"
+  },
+  "browser": "BLOCKED_HTTP_ADMINISTRATOR",
+  "hostIntegration": "NOT_EXECUTED",
+  "productionEngines": "NOT_APPROVED_NOT_INTEGRATED",
+  "D8": "UNVALIDATED",
+  "ownerApproval": false,
+  "sourceDriveSha256": "6012b40d0d45d0244312c586f1f5cdd1f37739126c1d9432a78f50666c897f3a",
+  "beforeAfter": "NOT_EXECUTED",
+  "candidateLogic": "TESTED_NODE_3_OF_3",
+  "webkit": "NOT_INSTALLED",
+  "physicalDevice": "NOT_EXECUTED",
+  "audio": "NOT_EXECUTED",
+  "offlineSourceSha256": "13edde2706f6b8daf8cdbb978e88a542016bf803610b18a43feddc24aa3f1817",
+  "previousR02Sha256": "0541cbdcdcdc2fba3d1b4444571a5ec77ff49eff3587289b25d385d1527564d4"
+}

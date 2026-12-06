@@ -1,0 +1,59 @@
+"""Offline DOM QA: no network/navigation, explicitly not HTTP or native browser persistence."""
+from pathlib import Path
+import base64,json,re
+from PIL import Image
+from playwright.sync_api import sync_playwright
+root=Path(__file__).resolve().parents[1];lab=root/'03_SOURCE_CODE/lab'; ev=root/'08_BROWSER_EVIDENCE'/'OFFLINE_CHROMIUM_LAB';ev.mkdir(parents=True,exist_ok=True)
+def data_url(p,mime):return 'data:'+mime+';base64,'+base64.b64encode(p.read_bytes()).decode()
+levels={n:json.loads((root/f'02_LOGIC_AND_LEVELS/ml10_{n}.json').read_text()) for n in ('07','08','09')}
+portraits={c:data_url(root/f'05_SEPARATED_ASSETS/characters/{c}_portrait.webp','image/webp') for c in ('ward','roaa','noha')}
+# Only transport substitutions: module resolver, embedded assets, and injected fixture storage.
+def module(p):
+ s=p.read_text();s=re.sub(r"(from\s*['\"])(\.[^'\"]+)(['\"])",lambda m:m[1]+module((p.parent/m[2]).resolve())+m[3],s)
+ if p.name=='driver.mjs':
+  s=s.replace('new URL(`../../05_SEPARATED_ASSETS/characters/${view.leader}_portrait.webp`,import.meta.url).href','globalThis.fixturePortraits[view.leader]')
+  s=s.replace('new URL(`../../07_AUDIO/${data.stationId}/${name}.wav`,import.meta.url)','globalThis.fixtureAudio[data.stationId+"/"+name]')
+ return 'data:text/javascript;base64,'+base64.b64encode(s.encode()).decode()
+main=(lab/'main.mjs').read_text();main=re.sub(r"(from\s*['\"])(\.[^'\"]+)(['\"])",lambda m:m[1]+module((lab/m[2]).resolve())+m[3],main)
+main=main.replace('localStorage.getItem','globalThis.fixtureStorage.getItem').replace('localStorage.setItem','globalThis.fixtureStorage.setItem').replace('await fetch(`../../02_LOGIC_AND_LEVELS/ml10_${n}.json`).then(r=>r.json())','globalThis.fixtureLevels[n]')
+html=(lab/'index.html').read_text().replace('<script type="module" src="./main.mjs"></script>','')
+report=json.loads((root/'09_TEST_REPORTS/design-enumeration.json').read_text()); results=[]
+# Include actual sounds as data URLs so no fetch is required; browser audio remains muted by default.
+audio={p.parent.name+'/'+p.stem:data_url(p,'audio/wav') for p in (root/'07_AUDIO').glob('ml10_*/*.wav')}
+with sync_playwright() as p:
+ b=p.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox']); c=b.new_context(viewport={'width':430,'height':932},device_scale_factor=3,is_mobile=True,has_touch=True);page=None; errors=[];saved={}
+ def fresh():
+  global page,saved
+  if page:
+   saved=page.evaluate('Object.fromEntries(fixtureMap)');page.close()
+  page=c.new_page();page.on('pageerror',lambda e:errors.append(str(e)));page.set_content(html);page.evaluate('([s,l,p,a])=>{globalThis.fixtureMap=new Map(Object.entries(s));globalThis.fixtureStorage={getItem:k=>fixtureMap.get(k)??null,setItem:(k,v)=>fixtureMap.set(k,v)};globalThis.fixtureLevels=l;globalThis.fixturePortraits=p;globalThis.fixtureAudio=a}',[saved,levels,portraits,audio]);page.add_script_tag(type='module',content=main);page.wait_for_function('typeof window.qa === "function"')
+ def tap(k):page.locator(f'[data-key="{k}"]').tap()
+ def state():return page.evaluate('window.qa()')
+ def snap(n,kind):
+  path=ev/f'ml10_{n}_{kind}.png';page.evaluate('scrollTo(0,0)');page.screenshot(path=str(path));assert Image.open(path).size==(1290,2796)
+ def open_n(n):page.locator(f'[data-open="{n}"]').tap();page.wait_for_function(f'window.qa().snapshot?.stationId === "ml10_{n}"')
+ def measure():return page.evaluate('''()=>({viewport:[innerWidth,innerHeight],scroll:[document.documentElement.scrollWidth,document.documentElement.scrollHeight],targets:[...document.querySelectorAll('button:not(:disabled),summary')].map(b=>{let r=b.getBoundingClientRect();return [b.textContent,r.width,r.height]})})''')
+ fresh()
+ for n in ['07','08','09']:
+  open_n(n);assert not state()['snapshot']['solved'];layout=measure();assert layout['scroll'][0]==430 and min(t[1] for t in layout['targets'])>=44 and min(t[2] for t in layout['targets'])>=44;snap(n,'START');page.locator('summary').tap();assert page.locator('details').get_attribute('open') is not None;tap('hint');assert page.locator('details').get_attribute('open') is not None;page.locator('summary').tap();assert state()['snapshot']['event']['type']=='HINT';snap(n,'HINT')
+  if n=='07':tap('task-A');tap('time-1')
+  elif n=='08':tap('group-a');tap('node-Z')
+  else:tap('doc-D')
+  assert state()['snapshot']['event']['type']=='ERROR';snap(n,'ERROR');tap('reset');assert state()['snapshot']['state']=={}
+  w=report['ml10_'+n]['internalWitnesses'][0]
+  moves=([['task-'+k,'time-'+str(v)] for k,v in w.items()] if n=='07' else [['group-'+k,'node-'+v] for k,path in w.items() for v in path[1:]] if n=='08' else [['doc-'+v] for arr in w.values() for v in arr])
+  for k in moves[0]:tap(k)
+  partial=state()['snapshot']['state'];assert partial;snap(n,'INTERACT');fresh();open_n(n);assert state()['snapshot']['state']==partial;snap(n,'RESTORE')
+  for move in moves[1:]:
+   for k in move:tap(k)
+  assert state()['snapshot']['solved'];assert state()['status']['reward'];snap(n,'SUCCESS');reward=len(state()['progress']);assert not page.locator('.board').count()
+  fresh();open_n(n);assert state()['snapshot']['solved'];assert len(state()['progress'])==reward;assert not state()['status']['reward'];alternateActions=0
+  for alt in report['ml10_'+n]['internalWitnesses'][1:]:
+   tap('reset');assert not state()['snapshot']['solved'];altmoves=([['group-'+k,'node-'+v] for k,path in alt.items() for v in path[1:]] if n=='08' else [['doc-'+v] for arr in alt.values() for v in arr]);
+   for move in altmoves:
+    for k in move:tap(k);alternateActions+=1
+   assert state()['snapshot']['solved'] and not state()['status']['reward'] and len(state()['progress'])==reward
+  page.locator('#close').tap();assert state()['roots']==0;assert not errors,errors
+  results.append({'station':'ml10_'+n,'touchActions':sum(map(len,moves)),'alternateTouchActions':alternateActions,'clueDisclosurePersists':True,'start':True,'hint':True,'error':True,'reset':True,'partialFixtureRestore':True,'success':True,'successFixtureRestore':True,'noDuplicateReward':True,'disposeRoot':True,'layout':layout,'pageErrors':errors.copy()});print(n,'PASS',layout['viewport'],layout['scroll'],flush=True)
+ c.close();b.close()
+(root/'09_TEST_REPORTS/offline-browser-R05.json').write_text(json.dumps({'mode':'OFFLINE_DOCUMENT_FIXTURE; real DOM/Chromium touch; injected storage; not HTTP nor physical iPhone','results':results},ensure_ascii=False,indent=2))

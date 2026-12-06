@@ -1,0 +1,16 @@
+[
+  {
+    "archive": "GENESIS_OFFLINE_WORKSHOP_REFERENCE(5).zip",
+    "sha256": "13edde2706f6b8daf8cdbb978e88a542016bf803610b18a43feddc24aa3f1817",
+    "members": 50,
+    "manifestChecks": 49,
+    "crc": "PASS"
+  },
+  {
+    "archive": "GENESIS_SHARED_CHARACTER_MAP_R03.zip",
+    "sha256": "6012b40d0d45d0244312c586f1f5cdd1f37739126c1d9432a78f50666c897f3a",
+    "members": 15,
+    "manifestChecks": 14,
+    "crc": "PASS"
+  }
+]

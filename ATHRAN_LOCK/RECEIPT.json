@@ -1,0 +1,8 @@
+{"schemaVersion":1,"received":"2026-12-06",
+ "packages":{
+  "ATHRAN_ENGINE_LOCK_FINAL.zip":{"drive":"1QVDMlU6gt3hieyDFPLtVZzGc1EM6BIS8","bytes":2223975,"sha256":"b9729bc40debe9b978be9754c894c1d31b3c0287d9cc39dee864f07618781609"},
+  "ATHRAN_ENGINE_LOCK_TEST_MEDIA.zip":{"drive":"1CS-tZO0MkNuELHd_rpg65ryiA9L0juym","bytes":24325812,"sha256":"69cb191b5bec7532ada81b27f9ffda1a748776b34a3feddea52f4bd48469cfa8","manifest":"84/84 files match TEST_MEDIA_MANIFEST.json"},
+  "ATHRAN_VERIFIED_CHARACTERS.zip":{"bytes":1293607,"sha256":"9535fa9d7e35f0bae47ef0f394fcd2df06bdde8cd86fa815eda2a4d1f1d78a99","manifest":"21/21 match ORIGINAL_CHARACTER_SHA256.json and are byte-identical to their Dabt source blobs"},
+  "HANDOFF_FOR_CLAUDE_AR.md":{"drive":"1IYu5_aLk-0e7ZbMJJmEdTpqqu9f2OM-w"}},
+ "tests":"python3 05_AUTOMATED_TESTS/run_delivered_tests.py: 297/297 pass (B01 27, B02 46, B03 38, B04 60, B05 43, B06 30, B07 9, B08 44)",
+ "rule":"engines are locked: no rewrite; integration changes only in adapters, recorded in ATHRAN_LOCK/INTEGRATION_CHANGES.json"}

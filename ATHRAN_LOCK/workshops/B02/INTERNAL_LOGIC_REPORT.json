@@ -1,0 +1,128 @@
+{
+  "status": "LOGIC_TESTED — candidate constraints only",
+  "D8": "NOT_CALIBRATED",
+  "browser": "NOT_EXECUTED",
+  "integration": "NOT_EXECUTED",
+  "owner": "PENDING",
+  "ml10_04": {
+    "initial_candidates": 41760,
+    "remaining_after_each_clue": [
+      988,
+      42,
+      2,
+      1
+    ],
+    "solutions": [
+      [
+        7,
+        2,
+        10,
+        4,
+        11,
+        5
+      ]
+    ],
+    "solutions_without_each_clue": [
+      3,
+      2,
+      4,
+      2
+    ]
+  },
+  "ml10_05": {
+    "initial_candidates": 21600,
+    "remaining_after_each_clue": [
+      10800,
+      1152,
+      336,
+      10,
+      1
+    ],
+    "solutions": [
+      [
+        0,
+        2,
+        1,
+        2,
+        4,
+        3,
+        0,
+        0,
+        1,
+        1,
+        0,
+        1
+      ]
+    ],
+    "solutions_without_each_clue": [
+      2,
+      10,
+      6,
+      36,
+      10
+    ]
+  },
+  "ml10_06": {
+    "initial_candidates": 24480,
+    "remaining_after_each_clue": [
+      4080,
+      144,
+      36,
+      12,
+      2,
+      1
+    ],
+    "solutions": [
+      [
+        [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            2,
+            4,
+            5
+          ],
+          [
+            2,
+            0,
+            4,
+            1
+          ]
+        ]
+      ]
+    ],
+    "solutions_without_each_clue": [
+      2,
+      4,
+      4,
+      2,
+      4,
+      2
+    ]
+  }
+}

@@ -1,0 +1,255 @@
+{
+  "batch": "B02",
+  "version": "WIP-09-EDGE-ART-REVIEW",
+  "stations": [
+    "ml10_04",
+    "ml10_05",
+    "ml10_06"
+  ],
+  "status": "PARTIAL_CLOSURE / DOCUMENT_QA_PASS / EXTERNAL_QA_AND_FINAL_BOARD_ART_BLOCKED",
+  "owner_approval": "START_PRODUCTION_ONLY",
+  "D8": "NOT_CALIBRATED",
+  "node_tests": {
+    "passed": 22,
+    "failed": 0,
+    "host_dom_double": 3,
+    "presentation_and_audio": 5,
+    "integration_adapter": 2
+  },
+  "browser": "LIMITED_PASS — Chromium document harness; native media and CDP touch; HTTP, WebKit, persistent restart and physical iPhone NOT_EXECUTED",
+  "central_integration": "Reusable registration/action adapter tested with unmodified historical Host in local Chromium document; actual central app NOT_EXECUTED, IDs awaiting central approval",
+  "release": false,
+  "assets": {
+    "station_scope": [
+      "ml10_04",
+      "ml10_05",
+      "ml10_06"
+    ],
+    "character_portraits_verified": 3,
+    "historical_pose_files_recovered": 15,
+    "pose_status": "VERIFIED_EXACT_BYTES; all 15 historical poses restored and bound by state",
+    "icon_candidate": {
+      "stationId": "ml10_04",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "alpha_min_max": [
+        0,
+        255
+      ],
+      "transparent_fraction": 0.5551161323636771,
+      "visible_bbox_margin_px_threshold32": [
+        12,
+        11,
+        13,
+        19
+      ],
+      "sha256": "37eefaccfbcc83ec9548aab00a8fa07d43ea522adbb5e0741691587a09a420da",
+      "source": "Image generation, native output; unchanged pixels",
+      "status": "ART_CANDIDATE_MARGIN_REVIEW"
+    },
+    "remaining_icons": [],
+    "rejected_generated_sheets": 10,
+    "rejection_reason": "Composite sheets not usable as individual sprites; some depict wrong mechanics or leader; no cropping allowed.",
+    "original_audio_candidates": 18,
+    "audio_listening": "NOT_EXECUTED — native browser playback, interruption, close passed",
+    "runtime_integration": "Local Chromium document QA through reusable integration adapter; central app not modified",
+    "final_art": "PARTIAL — stand, beam, 3 shared piece bases, 3 icons, and ml10_04 isolated edge arch integrated; remaining board and edge art incomplete",
+    "piece_sprites": "Three independent neutral piece designs: brass weight, crystal recording, witness seal; each shared across 6 logical IDs with runtime identity label",
+    "board_art": "NOT_GENERATED; no composite used",
+    "concepts": "NOT_BROWSER_EVIDENCE",
+    "icon_05_candidate": {
+      "stationId": "ml10_05",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "alpha_min_max": [
+        0,
+        255
+      ],
+      "transparent_fraction": 0.6317099476253342,
+      "visible_bbox_margin_px_threshold32": [
+        164,
+        48,
+        168,
+        52
+      ],
+      "sha256": "9302f66470bcbf3413c0b832d14472fe15e6e4b93b9fcb705f9b4adb35a50713",
+      "source": "Independent image generation, original unchanged pixels",
+      "status": "ART_CANDIDATE"
+    },
+    "character_event_mapping": "START welcome / INTERACT thinking / ERROR worried / HINT curious / SUCCESS happy; real original poses in runtime",
+    "icon_06_candidate": {
+      "stationId": "ml10_06",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "alpha_min_max": [
+        0,
+        255
+      ],
+      "transparent_fraction": 0.4687608901912604,
+      "visible_bbox_margin_px_threshold32": [
+        124,
+        47,
+        138,
+        54
+      ],
+      "sha256": "4abdb410026f09417530e1b170e7761d51280c69d010a1e9eedbdf42c4b5a1db",
+      "source": "Independent generated icon, original unchanged pixels",
+      "status": "ART_CANDIDATE"
+    },
+    "crystal_record_candidate": {
+      "stationId": "ml10_05",
+      "role": "neutral crystal recording token shared across six independent logical identities; identity label rendered dynamically; no encoded solution",
+      "source": "ImageGen, original independent output, unchanged pixels",
+      "generation_id": "dc7bf3a3-c40d-41e9-bbc2-1676826597e4",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "alpha_min_max": [
+        0,
+        255
+      ],
+      "transparent_fraction": 0.5094568195172577,
+      "sha256": "3e82deb52a1be43336d5ed6a5b998b1255efe6da1564da4d77d8b74547c34602",
+      "status": "ART_CANDIDATE"
+    },
+    "seal_candidate": {
+      "generation_id": "a60463fc-7f15-4364-bed3-85434d51ce22",
+      "source": "independent ImageGen original; unchanged pixels",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "alpha_min_max": [
+        0,
+        255
+      ],
+      "visible_bbox_threshold32": [
+        21,
+        5,
+        1236,
+        1250
+      ],
+      "sha256": "c91e0c9b746d3babc477915ebd42fac64f82ed3fed49a181965f03c5bc234d84",
+      "status": "ART_CANDIDATE"
+    },
+    "torque_beam_candidate": {
+      "generation_id": "fff1cd03-f57a-4cb6-be7f-eced98aab89d",
+      "source": "independent ImageGen original; unchanged pixels",
+      "size": [
+        2172,
+        724
+      ],
+      "mode": "RGBA",
+      "alpha_min_max": [
+        0,
+        255
+      ],
+      "visible_bbox_threshold32": [
+        11,
+        78,
+        2160,
+        626
+      ],
+      "sha256": "c2617db88a74a1979e5461953c9265843c05f7a28289cfa9c1352cea0a8d213a",
+      "status": "ART_CANDIDATE"
+    },
+    "stand_candidate": {
+      "generation_id": "69ec2353-9b21-4452-9952-2fa447c1442d",
+      "source": "ImageGen independent original unchanged pixels",
+      "size": [
+        1274,
+        1235
+      ],
+      "mode": "RGBA",
+      "sha256": "de0d7be172c5ea931184813b3670cdb4805fb0ba888c31ba2a5fadc706eeca80",
+      "status": "ART_CANDIDATE"
+    },
+    "edge_arch_candidate": {
+      "generation_id": "9f07cdc4-7149-4160-b302-7224af95a4e6",
+      "source": "independent ImageGen output; unmodified",
+      "size": [
+        1374,
+        1145
+      ],
+      "mode": "RGBA",
+      "alpha_min_max": [
+        0,
+        255
+      ],
+      "sha256": "1cf0a9fd6351e03d43782e9da1ed7f2941b53ce5dbc70a8140063dc29b7c4e16",
+      "status": "ART_CANDIDATE",
+      "role": "decorative header edge, no puzzle semantics"
+    }
+  },
+  "core_audio_git_blob": "929890fd860368c6c1e51f47a33e9a84bfe65340",
+  "logic_unchanged_from": "WIP-07 and WIP-08; verified SHA256",
+  "browser_document_qa": {
+    "stations_passed": 3,
+    "page_errors": 0,
+    "screenshots": 20,
+    "size": [
+      1290,
+      2796
+    ],
+    "transport": "about:blank set_content + test-only bundled source + in-memory storage",
+    "limitations": [
+      "HTTP blocked; WebKit unavailable",
+      "No browser restart persistence or real iPhone test",
+      "Final board/edge art incomplete",
+      "Human listening and D8 calibration pending",
+      "Central app registration/integration pending"
+    ],
+    "all_historical_poses_loaded": true,
+    "cdp_touch_drag_passed": [
+      "ml10_04",
+      "ml10_05",
+      "ml10_06"
+    ],
+    "native_audio_passed": [
+      "ml10_04",
+      "ml10_05",
+      "ml10_06"
+    ],
+    "layout_max_scroll_height": 932,
+    "layout_max_scroll_width": 430,
+    "broken_images": 0,
+    "torque": "PASS",
+    "live_drag_sprite_cleanup": "PASS all 3",
+    "min_puzzle_button_width": 64.328125,
+    "min_puzzle_button_height": 44
+  },
+  "logic_sha256": {
+    "03_SOURCE_CODE/logic/engine.test.mjs": "e1e38a5656d8aff9087d1ffb95989d13a89a31ac168be6d25f27b3c18e1dc734",
+    "03_SOURCE_CODE/logic/levels.mjs": "dcd6a5b21d5e0100720b84df85120aaa858d74e3fd08bbcdb37a8be08eae57a1",
+    "03_SOURCE_CODE/logic/engine.mjs": "6066f0f865f73d7fbd1057be28269ed7ac81825b0d9c5bb0bc63e8a472fa5407",
+    "03_SOURCE_CODE/logic/rules.mjs": "f6a11ea3891ae64cf6c74619eb09f1793a79c50be44ad6a0f28e1377601c328f"
+  },
+  "source_recovery": {
+    "reference": "GENESIS_SHARED_CHARACTER_MAP_R03.zip",
+    "reference_sha256": "6012b40d0d45d0244312c586f1f5cdd1f37739126c1d9432a78f50666c897f3a",
+    "pose_capsules": [
+      "B01_SOURCE_CAPSULE_noha_HISTORICAL_POSES",
+      "B01_SOURCE_CAPSULE_ward_HISTORICAL_POSES",
+      "B01_SOURCE_CAPSULE_roaa_HISTORICAL_POSES"
+    ],
+    "historical_commit": "7327fdc6c6f36deaf63a2b20a7b6db9a315ad446"
+  },
+  "source_changes": [
+    "Independent transparent balance stand; assembled with torque beam",
+    "Explicit ID registration and scoped action bridge; QA uses same adapter",
+    "22 Node tests; refreshed Chromium screenshots and touch/media/torque QA",
+    "WIP09: integrated independent stone arch in 04 header edge; did not generate or replace existing parts; added per-asset prompt protocol"
+  ]
+}

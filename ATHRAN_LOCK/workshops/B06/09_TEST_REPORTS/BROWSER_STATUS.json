@@ -1,0 +1,9 @@
+{
+ "Chromium_HTTP":"BLOCKED_ERR_BLOCKED_BY_ADMINISTRATOR at http://127.0.0.1:8765/03_SOURCE_CODE/fixture.html",
+ "Chromium_route_fixture":"BLOCKED_ERR_BLOCKED_BY_ADMINISTRATOR; no browser evidence captured",
+ "WebKit":"BLOCKED_EXECUTABLE_NOT_INSTALLED",
+ "iPhone_16_Plus":"NOT_EXECUTED",
+ "screenshots":"NOT_EXECUTED",
+ "audio":"NOT_EXECUTED; no production audio",
+ "host_node_tests":"3 passed, 0 failed; exact core snapshot, minimal DOM target, model-only driver; not browser integration"
+}

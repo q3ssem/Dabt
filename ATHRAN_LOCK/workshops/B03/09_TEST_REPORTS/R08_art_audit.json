@@ -1,0 +1,33 @@
+{
+  "source": "image_gen; independently generated original",
+  "file": "05_SEPARATED_ASSETS/ml10_07/task-parchment.png",
+  "sha256": "d3a69c5f4de35492f10024754097f277a28c0e3baa23be3ee17bc97f1e65a17a",
+  "dimensions": [
+    2172,
+    724
+  ],
+  "mode": "RGBA",
+  "alphaExtrema": [
+    0,
+    255
+  ],
+  "alphaBounds": [
+    26,
+    23,
+    2144,
+    714
+  ],
+  "usage": "eight independently interactive task strips in station 07; same substrate, text supplied by runtime; not final full board",
+  "rejected": [
+    {
+      "file": "a_detailed_illustrated_game_production_delivery_po.png",
+      "sha256": "dcbaff92781da390d9e0337f2f4576f973e4281722fd3914c19f6e3bc963e960",
+      "reason": "Incorrect composite; invented completion claims and incorrect character/board details; not runtime or QA evidence."
+    },
+    {
+      "file": "a_highly_detailed_richly_illustrated_infographic.png",
+      "sha256": "b05fcee0adbe3aad2b3d3b25aaddc535bf089029540b5e7509b1fe5d0f4704f6",
+      "reason": "Incorrect composite; invented completion claims and incorrect character/board details; not runtime or QA evidence."
+    }
+  ]
+}

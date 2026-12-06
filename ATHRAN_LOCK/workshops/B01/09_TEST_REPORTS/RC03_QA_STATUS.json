@@ -1,0 +1,51 @@
+{
+  "release": "R01_VISUAL_RC03",
+  "scope": [
+    "ml10_02",
+    "ml10_03"
+  ],
+  "status": "LOGIC_TESTED",
+  "node": {
+    "passed": 17,
+    "failed": 0,
+    "scope": "real logic and Host with DOM/storage/media doubles, plus view markup assertions; not browser tests"
+  },
+  "art": {
+    "icons": "3/3 independent native generated 1254px RGBA candidates; padded without resampling",
+    "ml10_02": "one new illustrated raft; same motif differentiated by size/capacity label; four cargo controls still textual; historical loaded boat removed from empty crossing control",
+    "ml10_03": "new atlas icon in header and success only; 25-cell coordinate board and 6 labeled landmarks, not illustrated landmark assets; two mismatched composite generations rejected"
+  },
+  "browser": {
+    "chromium": {
+      "ml10_01": {
+        "status": "BLOCKED_OR_FAILED",
+        "error": "Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://127.0.0.1:8765/03_SOURCE_CODE/HOST_FIXTURE/#ml10_01\nCall log:\n  - navigating to \"http://127.0.0.1:8765/03_SOURCE_CODE/HOST_FIXTURE/#ml10_01\", waiting until \"load\"\n"
+      },
+      "ml10_02": {
+        "status": "BLOCKED_OR_FAILED",
+        "error": "Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://127.0.0.1:8765/03_SOURCE_CODE/HOST_FIXTURE/#ml10_02\nCall log:\n  - navigating to \"http://127.0.0.1:8765/03_SOURCE_CODE/HOST_FIXTURE/#ml10_02\", waiting until \"load\"\n"
+      },
+      "ml10_03": {
+        "status": "BLOCKED_OR_FAILED",
+        "error": "Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://127.0.0.1:8765/03_SOURCE_CODE/HOST_FIXTURE/#ml10_03\nCall log:\n  - navigating to \"http://127.0.0.1:8765/03_SOURCE_CODE/HOST_FIXTURE/#ml10_03\", waiting until \"load\"\n"
+      }
+    },
+    "webkit": {
+      "status": "BLOCKED",
+      "reason": "Executable missing"
+    }
+  },
+  "http_curl": 200,
+  "physical_iphone": "NOT_EXECUTED",
+  "human_D8": "PENDING",
+  "owner_approval": "PENDING",
+  "remaining": [
+    "individual cargo and landmark art",
+    "distinct platform and empty boat art",
+    "edge scene assets",
+    "browser screenshots and measured touch layout",
+    "audio listening and ambience",
+    "independent QA"
+  ],
+  "baseline_unchanged_files": 30
+}

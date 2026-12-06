@@ -1,0 +1,79 @@
+{
+  "release": "R01_VISUAL_RC07",
+  "status": "LOGIC_TESTED",
+  "node_tests": {
+    "passed": 25,
+    "failed": 0
+  },
+  "offline_static_chromium": {
+    "status": "PASS_LAYOUT_ONLY",
+    "states": 25,
+    "resolution": [
+      1290,
+      2796
+    ],
+    "viewport": [
+      430,
+      932
+    ],
+    "DPR": 3,
+    "all_controls_in_viewport": true,
+    "touch_target_css_minimum": 44,
+    "missing_images": 0,
+    "method": "Host-generated HTML via DOM double; static Chromium set_content; no live interaction"
+  },
+  "http_chromium": "BLOCKED: ERR_BLOCKED_BY_ADMINISTRATOR, all three retested; HTTP server returned 200",
+  "webkit": "NOT_EXECUTED: executable missing",
+  "physical_iphone": "NOT_EXECUTED",
+  "audio_listening": "NOT_EXECUTED",
+  "human_D8": "PENDING",
+  "independent_QA": "PENDING",
+  "art": {
+    "status": "INCOMPLETE",
+    "accepted_new_assets": 1,
+    "rejected_generations_this_turn": 2,
+    "remaining": [
+      "new independent receiver and frequency plate art",
+      "new independent remaining cargo and atlas landmark art",
+      "peripheral environment art"
+    ]
+  },
+  "preserved_files": [
+    "03_SOURCE_CODE/HOST_FIXTURE/02_CORE/audio.js",
+    "03_SOURCE_CODE/HOST_FIXTURE/02_CORE/host.js",
+    "03_SOURCE_CODE/HOST_FIXTURE/02_CORE/progress.js",
+    "03_SOURCE_CODE/HOST_FIXTURE/02_CORE/registry.js",
+    "03_SOURCE_CODE/HOST_FIXTURE/02_CORE/save.js",
+    "03_SOURCE_CODE/HOST_FIXTURE/02_CORE/scope.js",
+    "03_SOURCE_CODE/ml10_01/driver.js",
+    "03_SOURCE_CODE/ml10_01/logic.js",
+    "03_SOURCE_CODE/ml10_02/driver.js",
+    "03_SOURCE_CODE/ml10_02/logic.js",
+    "03_SOURCE_CODE/ml10_03/driver.js",
+    "03_SOURCE_CODE/ml10_03/logic.js",
+    "03_SOURCE_CODE/shared/driver.js",
+    "05_SEPARATED_ASSETS/ml10_01/character/crew_full_nuha.webp",
+    "05_SEPARATED_ASSETS/ml10_01/character/noha-curious.webp",
+    "05_SEPARATED_ASSETS/ml10_01/character/noha-happy.webp",
+    "05_SEPARATED_ASSETS/ml10_01/character/noha-thinking.webp",
+    "05_SEPARATED_ASSETS/ml10_01/character/noha-welcome.webp",
+    "05_SEPARATED_ASSETS/ml10_01/character/noha-worried.webp",
+    "05_SEPARATED_ASSETS/ml10_01/character/noha_portrait.webp",
+    "05_SEPARATED_ASSETS/ml10_02/character/crew_full_rawaa.webp",
+    "05_SEPARATED_ASSETS/ml10_02/character/roaa-curious.webp",
+    "05_SEPARATED_ASSETS/ml10_02/character/roaa-happy.webp",
+    "05_SEPARATED_ASSETS/ml10_02/character/roaa-thinking.webp",
+    "05_SEPARATED_ASSETS/ml10_02/character/roaa-welcome.webp",
+    "05_SEPARATED_ASSETS/ml10_02/character/roaa-worried.webp",
+    "05_SEPARATED_ASSETS/ml10_02/character/roaa_portrait.webp",
+    "05_SEPARATED_ASSETS/ml10_03/character/crew_full_ward.webp",
+    "05_SEPARATED_ASSETS/ml10_03/character/ward-curious.webp",
+    "05_SEPARATED_ASSETS/ml10_03/character/ward-happy.webp",
+    "05_SEPARATED_ASSETS/ml10_03/character/ward-thinking.webp",
+    "05_SEPARATED_ASSETS/ml10_03/character/ward-welcome.webp",
+    "05_SEPARATED_ASSETS/ml10_03/character/ward-worried.webp",
+    "05_SEPARATED_ASSETS/ml10_03/character/ward_portrait.webp"
+  ],
+  "release_authorized": false,
+  "main_modified": false
+}

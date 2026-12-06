@@ -1,0 +1,44 @@
+[
+  {
+    "batch": "B01",
+    "exit": 0,
+    "source": "02_LOGIC_AND_LEVELS/study.py",
+    "working_directory": "full/B01"
+  },
+  {
+    "batch": "B02",
+    "exit": 0,
+    "source": "prove_levels.py",
+    "working_directory": "full/B02"
+  },
+  {
+    "batch": "B03",
+    "exit": 0,
+    "source": "test_candidates.py",
+    "working_directory": "full/B03/02_LOGIC_AND_LEVELS"
+  },
+  {
+    "batch": "B04",
+    "exit": 0,
+    "source": "02_LOGIC_AND_LEVELS/verify_candidates.py",
+    "working_directory": "full/B04/B04_PREPRODUCTION"
+  },
+  {
+    "batch": "B05",
+    "exit": 0,
+    "source": "QA_R02/B05_independent_proof.mjs",
+    "working_directory": "recovery"
+  },
+  {
+    "batch": "B06",
+    "exit": 0,
+    "source": "02_LOGIC_AND_LEVELS/verify.mjs",
+    "working_directory": "full/B06"
+  },
+  {
+    "batch": "B08",
+    "exit": 0,
+    "source": "research.py",
+    "working_directory": "originals/B08-design"
+  }
+]

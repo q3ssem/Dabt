@@ -1,0 +1,34 @@
+test_07_clue (__main__.TestDesign.test_07_clue) ... ok
+test_07_malformed (__main__.TestDesign.test_07_malformed) ... ok
+test_07_range (__main__.TestDesign.test_07_range) ... ok
+test_07_resource (__main__.TestDesign.test_07_resource) ... ok
+test_07_shared_resources (__main__.TestDesign.test_07_shared_resources) ... ok
+test_07_start (__main__.TestDesign.test_07_start) ... ok
+test_07_unique (__main__.TestDesign.test_07_unique) ... ok
+test_07_valid_witness (__main__.TestDesign.test_07_valid_witness) ... ok
+test_08_all_solutions (__main__.TestDesign.test_08_all_solutions) ... ok
+test_08_edge_capacity (__main__.TestDesign.test_08_edge_capacity) ... ok
+test_08_loop (__main__.TestDesign.test_08_loop) ... ok
+test_08_shelter_capacity (__main__.TestDesign.test_08_shelter_capacity) ... ok
+test_08_start (__main__.TestDesign.test_08_start) ... ok
+test_08_two (__main__.TestDesign.test_08_two) ... ok
+test_08_unfinished (__main__.TestDesign.test_08_unfinished) ... ok
+test_08_wrong_edge (__main__.TestDesign.test_08_wrong_edge) ... ok
+test_08_wrong_origin (__main__.TestDesign.test_08_wrong_origin) ... ok
+test_08_wrong_shelter (__main__.TestDesign.test_08_wrong_shelter) ... ok
+test_09_all_solutions (__main__.TestDesign.test_09_all_solutions) ... ok
+test_09_corrupt_chain (__main__.TestDesign.test_09_corrupt_chain) ... ok
+test_09_cycle (__main__.TestDesign.test_09_cycle) ... ok
+test_09_duplicate (__main__.TestDesign.test_09_duplicate) ... ok
+test_09_impossible_date (__main__.TestDesign.test_09_impossible_date) ... ok
+test_09_not_selectable (__main__.TestDesign.test_09_not_selectable) ... ok
+test_09_pre_event (__main__.TestDesign.test_09_pre_event) ... ok
+test_09_shared_root (__main__.TestDesign.test_09_shared_root) ... ok
+test_09_start (__main__.TestDesign.test_09_start) ... ok
+test_09_two (__main__.TestDesign.test_09_two) ... ok
+test_09_wrong_claim (__main__.TestDesign.test_09_wrong_claim) ... ok
+
+----------------------------------------------------------------------
+Ran 29 tests in 2.451s
+
+OK

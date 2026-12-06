@@ -1,0 +1,38 @@
+[
+  {
+    "path": "02_CORE/host.js",
+    "expected": "3575ec7522aa3239c0703721954889942980ae53",
+    "actual": "3575ec7522aa3239c0703721954889942980ae53",
+    "match": true
+  },
+  {
+    "path": "02_CORE/registry.js",
+    "expected": "defdb6eb05c21440e39faf61315585abb336bac9",
+    "actual": "defdb6eb05c21440e39faf61315585abb336bac9",
+    "match": true
+  },
+  {
+    "path": "02_CORE/scope.js",
+    "expected": "43d1a47010b0015854dd32d657712f75888d3afa",
+    "actual": "43d1a47010b0015854dd32d657712f75888d3afa",
+    "match": true
+  },
+  {
+    "path": "02_CORE/save.js",
+    "expected": "e706be55ed203509fe246bffc8842f8dda016999",
+    "actual": "e706be55ed203509fe246bffc8842f8dda016999",
+    "match": true
+  },
+  {
+    "path": "02_CORE/progress.js",
+    "expected": "d0d00ffb4460308cfc1690af157d6b0835fdbe8e",
+    "actual": "d0d00ffb4460308cfc1690af157d6b0835fdbe8e",
+    "match": true
+  },
+  {
+    "path": "02_CORE/audio.js",
+    "expected": "929890fd860368c6c1e51f47a33e9a84bfe65340",
+    "actual": "929890fd860368c6c1e51f47a33e9a84bfe65340",
+    "match": true
+  }
+]

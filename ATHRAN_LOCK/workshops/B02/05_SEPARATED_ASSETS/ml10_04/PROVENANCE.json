@@ -1,0 +1,10 @@
+{
+  "status": "ART_CANDIDATE",
+  "source": "independent native image generation, no cropping or resizing",
+  "size": [
+    1254,
+    1254
+  ],
+  "sha256": "3714ba0911c2bae5ff6dd4680d60bc29aaca83badf09d77cd254f6d10f6da70f",
+  "role": "same mass-neutral sprite for all six weight identities; text labels from engine, never reveals mass"
+}

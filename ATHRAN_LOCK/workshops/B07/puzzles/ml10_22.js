@@ -1,0 +1,1 @@
+export default {"stock": [5, 4, 8, 7], "concentration_quarter_units": [0, 1, 2, 4], "volumes": [8, 8, 8], "target_mass_quarter_units": [8, 16, 24], "allowed": [[0, 1, 2], [0, 1, 2, 3], [0, 2, 3]], "cups": [2, 3]};

@@ -1,0 +1,21 @@
+{
+  "generation_id": "fff1cd03-f57a-4cb6-be7f-eced98aab89d",
+  "source": "independent ImageGen original; unchanged pixels",
+  "size": [
+    2172,
+    724
+  ],
+  "mode": "RGBA",
+  "alpha_min_max": [
+    0,
+    255
+  ],
+  "visible_bbox_threshold32": [
+    11,
+    78,
+    2160,
+    626
+  ],
+  "sha256": "c2617db88a74a1979e5461953c9265843c05f7a28289cfa9c1352cea0a8d213a",
+  "status": "ART_CANDIDATE"
+}

@@ -1,0 +1,20 @@
+{
+  "batch": "B04",
+  "files": [
+    "03_SOURCE_CODE/engine.test.mjs",
+    "03_SOURCE_CODE/sound.test.mjs",
+    "07_LAB/host-adapter.test.mjs"
+  ],
+  "exit": 0,
+  "baseline": {
+    "tests": 60,
+    "pass": 60,
+    "fail": 0,
+    "skipped": 0
+  },
+  "scope": "BASELINE_REPLAY",
+  "tests": 60,
+  "pass": 60,
+  "fail": 0,
+  "skipped": 0
+}

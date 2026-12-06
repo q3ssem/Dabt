@@ -1,0 +1,38 @@
+[
+  {
+    "station": "ml10_03",
+    "generated_id": "ed262914-4c6f-4ff6-8b27-ee3ee2395048",
+    "native": "04_ORIGINAL_ART/ml10_03/LIGHTHOUSE_TOWER_NATIVE_GENERATED.png",
+    "runtime": "05_SEPARATED_ASSETS/ml10_03/landmark_lighthouse.png",
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "transparent_pixels": 1136779,
+    "native_sha256": "1cc5c6c356ac6afc87e2432493bbc2f000b0601fb617c0e694a5ffa2171acf5c",
+    "runtime_sha256": "1d345e77167566ca306b3c346b6eff63ab3addf712402a8b2f2a4c41c77d5b95",
+    "processing": "removed detached alpha components smaller than 64 pixels; no resize or drawing"
+  },
+  {
+    "station": "ml10_02",
+    "generated_id": "4c647627-7841-4935-8934-2940225d0a86",
+    "native": "04_ORIGINAL_ART/ml10_02/NARROW_RAFT_NATIVE_GENERATED.png",
+    "runtime": "05_SEPARATED_ASSETS/ml10_02/raft_narrow.png",
+    "dimensions": [
+      2172,
+      724
+    ],
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "transparent_pixels": 741875,
+    "native_sha256": "b47a0e2f0e778a885a614001a6c5dab69b34545cfae8cbdd9387e19f6d57fafe",
+    "runtime_sha256": "48bf7adc3688250656751b47249f7f5a669d6aba9b9f83d565a6084bf2c54fdb",
+    "processing": "removed detached alpha components smaller than 64 pixels; no resize or drawing"
+  }
+]

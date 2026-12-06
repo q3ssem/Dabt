@@ -1,0 +1,34 @@
+{
+  "batch": "B05",
+  "stage": "HOST_NODE_INTEGRATION_CANDIDATE",
+  "release": false,
+  "stationIds": [
+    "ml10_13",
+    "ml10_14",
+    "ml10_16"
+  ],
+  "portraitsVerified": 3,
+  "wardPosesLocal": 0,
+  "stateTests": {
+    "pass": 37,
+    "fail": 0,
+    "scope": "31 R03 regression + 6 actual PROJECT ZERO core Node tests with DOM/storage fixtures"
+  },
+  "browser": "BLOCKED_HTTP_ADMINISTRATOR",
+  "hostIntegration": "NODE_CONTRACT_TESTED_BROWSER_BLOCKED",
+  "productionEngines": "CANDIDATE_NOT_OWNER_APPROVED",
+  "D8": "UNVALIDATED",
+  "ownerApproval": false,
+  "sourceDriveSha256": "6012b40d0d45d0244312c586f1f5cdd1f37739126c1d9432a78f50666c897f3a",
+  "beforeAfter": "NOT_EXECUTED",
+  "candidateLogic": "TESTED_NODE_3_OF_3",
+  "webkit": "NOT_INSTALLED",
+  "physicalDevice": "NOT_EXECUTED",
+  "audio": "NOT_EXECUTED",
+  "offlineSourceSha256": "13edde2706f6b8daf8cdbb978e88a542016bf803610b18a43feddc24aa3f1817",
+  "previousR02Sha256": "0541cbdcdcdc2fba3d1b4444571a5ec77ff49eff3587289b25d385d1527564d4",
+  "previousR03Sha256": "d89bab80cfa040f7db4456d81e0416d0dc066d66e314511e2a39460471d42bee",
+  "coreExactGitBlobs": 6,
+  "visualPose": "PORTRAIT_FALLBACK_ONLY",
+  "diagnosticUI": "IMPLEMENTED_NOT_BROWSER_TESTED"
+}

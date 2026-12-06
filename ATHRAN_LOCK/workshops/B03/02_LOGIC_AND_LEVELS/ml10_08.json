@@ -1,0 +1,137 @@
+{
+  "stationId": "ml10_08",
+  "status": "DESIGN_CANDIDATE",
+  "difficultyTarget": 8,
+  "nodes": {
+    "A": "منشأ أ",
+    "B": "منشأ ب",
+    "C": "منشأ ج",
+    "P": "مفترق ١",
+    "Q": "مفترق ٢",
+    "R": "مفترق ٣",
+    "X": "مأوى س",
+    "Y": "مأوى ص",
+    "Z": "مأوى ع"
+  },
+  "edges": [
+    {
+      "from": "A",
+      "to": "P",
+      "capacity": 4
+    },
+    {
+      "from": "A",
+      "to": "Q",
+      "capacity": 5
+    },
+    {
+      "from": "B",
+      "to": "P",
+      "capacity": 5
+    },
+    {
+      "from": "B",
+      "to": "R",
+      "capacity": 4
+    },
+    {
+      "from": "C",
+      "to": "Q",
+      "capacity": 4
+    },
+    {
+      "from": "C",
+      "to": "R",
+      "capacity": 4
+    },
+    {
+      "from": "P",
+      "to": "X",
+      "capacity": 5
+    },
+    {
+      "from": "P",
+      "to": "Y",
+      "capacity": 4
+    },
+    {
+      "from": "Q",
+      "to": "X",
+      "capacity": 4
+    },
+    {
+      "from": "Q",
+      "to": "Z",
+      "capacity": 4
+    },
+    {
+      "from": "R",
+      "to": "Y",
+      "capacity": 5
+    },
+    {
+      "from": "R",
+      "to": "Z",
+      "capacity": 3
+    }
+  ],
+  "groups": [
+    {
+      "id": "a",
+      "origin": "A",
+      "size": 4,
+      "allowedShelters": [
+        "X",
+        "Y"
+      ]
+    },
+    {
+      "id": "b",
+      "origin": "A",
+      "size": 2,
+      "allowedShelters": [
+        "X",
+        "Z"
+      ]
+    },
+    {
+      "id": "c",
+      "origin": "B",
+      "size": 3,
+      "allowedShelters": [
+        "X",
+        "Y"
+      ]
+    },
+    {
+      "id": "d",
+      "origin": "B",
+      "size": 2,
+      "allowedShelters": [
+        "Y",
+        "Z"
+      ]
+    },
+    {
+      "id": "e",
+      "origin": "C",
+      "size": 3,
+      "allowedShelters": [
+        "X",
+        "Z"
+      ]
+    }
+  ],
+  "shelters": {
+    "X": 4,
+    "Y": 5,
+    "Z": 5
+  },
+  "rules": [
+    "المجموعات لا تتجزأ.",
+    "السهم اتجاه مسموح، والسعة إجمالي من يُخصص للممر خلال خطة الإخلاء، لا عدد من يقف عليه لحظة واحدة.",
+    "يجب الوصول لمأوى مناسب دون تجاوز سعة أي ممر أو مأوى.",
+    "تغيير المسار يحرر حجز المسار السابق بالكامل."
+  ],
+  "start": {}
+}

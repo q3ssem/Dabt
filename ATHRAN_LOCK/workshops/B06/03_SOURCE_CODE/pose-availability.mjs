@@ -1,0 +1,1 @@
+export const verifiedPoses = Object.freeze(["noha-curious", "noha-happy", "noha-thinking", "noha-welcome", "noha-worried", "roaa-curious", "roaa-happy", "roaa-thinking", "roaa-welcome", "roaa-worried", "ward-curious", "ward-happy", "ward-thinking", "ward-welcome", "ward-worried"]);

@@ -1,0 +1,238 @@
+TAP version 13
+# Subtest: ml10_07 START
+ok 1 - ml10_07 START
+  ---
+  duration_ms: 3.642909
+  type: 'test'
+  ...
+# Subtest: ml10_07 INTERACT
+ok 2 - ml10_07 INTERACT
+  ---
+  duration_ms: 6.133163
+  type: 'test'
+  ...
+# Subtest: ml10_07 ERROR
+ok 3 - ml10_07 ERROR
+  ---
+  duration_ms: 0.295534
+  type: 'test'
+  ...
+# Subtest: ml10_07 HINT
+ok 4 - ml10_07 HINT
+  ---
+  duration_ms: 0.214462
+  type: 'test'
+  ...
+# Subtest: ml10_07 SUCCESS gate
+ok 5 - ml10_07 SUCCESS gate
+  ---
+  duration_ms: 0.486095
+  type: 'test'
+  ...
+# Subtest: ml10_07 RESET/RESTORE
+ok 6 - ml10_07 RESET/RESTORE
+  ---
+  duration_ms: 0.138207
+  type: 'test'
+  ...
+# Subtest: ml10_07 assets
+ok 7 - ml10_07 assets
+  ---
+  duration_ms: 0.259633
+  type: 'test'
+  ...
+# Subtest: ml10_08 START
+ok 8 - ml10_08 START
+  ---
+  duration_ms: 0.106494
+  type: 'test'
+  ...
+# Subtest: ml10_08 INTERACT
+ok 9 - ml10_08 INTERACT
+  ---
+  duration_ms: 0.319016
+  type: 'test'
+  ...
+# Subtest: ml10_08 ERROR
+ok 10 - ml10_08 ERROR
+  ---
+  duration_ms: 0.968942
+  type: 'test'
+  ...
+# Subtest: ml10_08 HINT
+ok 11 - ml10_08 HINT
+  ---
+  duration_ms: 0.157001
+  type: 'test'
+  ...
+# Subtest: ml10_08 SUCCESS gate
+ok 12 - ml10_08 SUCCESS gate
+  ---
+  duration_ms: 0.101542
+  type: 'test'
+  ...
+# Subtest: ml10_08 RESET/RESTORE
+ok 13 - ml10_08 RESET/RESTORE
+  ---
+  duration_ms: 0.059516
+  type: 'test'
+  ...
+# Subtest: ml10_08 assets
+ok 14 - ml10_08 assets
+  ---
+  duration_ms: 0.070093
+  type: 'test'
+  ...
+# Subtest: ml10_09 START
+ok 15 - ml10_09 START
+  ---
+  duration_ms: 0.140923
+  type: 'test'
+  ...
+# Subtest: ml10_09 INTERACT
+ok 16 - ml10_09 INTERACT
+  ---
+  duration_ms: 0.053751
+  type: 'test'
+  ...
+# Subtest: ml10_09 ERROR
+ok 17 - ml10_09 ERROR
+  ---
+  duration_ms: 0.056056
+  type: 'test'
+  ...
+# Subtest: ml10_09 HINT
+ok 18 - ml10_09 HINT
+  ---
+  duration_ms: 0.05095
+  type: 'test'
+  ...
+# Subtest: ml10_09 SUCCESS gate
+ok 19 - ml10_09 SUCCESS gate
+  ---
+  duration_ms: 4.34017
+  type: 'test'
+  ...
+# Subtest: ml10_09 RESET/RESTORE
+ok 20 - ml10_09 RESET/RESTORE
+  ---
+  duration_ms: 0.086044
+  type: 'test'
+  ...
+# Subtest: ml10_09 assets
+ok 21 - ml10_09 assets
+  ---
+  duration_ms: 0.057099
+  type: 'test'
+  ...
+# Subtest: Host 07 checkpoint restore lifecycle
+ok 22 - Host 07 checkpoint restore lifecycle
+  ---
+  duration_ms: 25.817862
+  type: 'test'
+  ...
+# Subtest: Host 08 checkpoint restore lifecycle
+ok 23 - Host 08 checkpoint restore lifecycle
+  ---
+  duration_ms: 8.946829
+  type: 'test'
+  ...
+# Subtest: Host 09 checkpoint restore lifecycle
+ok 24 - Host 09 checkpoint restore lifecycle
+  ---
+  duration_ms: 6.971492
+  type: 'test'
+  ...
+# Subtest: ml10_07 start
+ok 25 - ml10_07 start
+  ---
+  duration_ms: 2.145936
+  type: 'test'
+  ...
+# Subtest: ml10_07 reject malformed
+ok 26 - ml10_07 reject malformed
+  ---
+  duration_ms: 0.412786
+  type: 'test'
+  ...
+# Subtest: ml10_07 witness 0
+ok 27 - ml10_07 witness 0
+  ---
+  duration_ms: 0.998435
+  type: 'test'
+  ...
+# Subtest: ml10_07 illegal action unchanged
+ok 28 - ml10_07 illegal action unchanged
+  ---
+  duration_ms: 0.669908
+  type: 'test'
+  ...
+# Subtest: ml10_08 start
+ok 29 - ml10_08 start
+  ---
+  duration_ms: 0.322023
+  type: 'test'
+  ...
+# Subtest: ml10_08 reject malformed
+ok 30 - ml10_08 reject malformed
+  ---
+  duration_ms: 0.272726
+  type: 'test'
+  ...
+# Subtest: ml10_08 witness 0
+ok 31 - ml10_08 witness 0
+  ---
+  duration_ms: 0.731549
+  type: 'test'
+  ...
+# Subtest: ml10_08 witness 1
+ok 32 - ml10_08 witness 1
+  ---
+  duration_ms: 2.789425
+  type: 'test'
+  ...
+# Subtest: ml10_08 illegal action unchanged
+ok 33 - ml10_08 illegal action unchanged
+  ---
+  duration_ms: 0.479108
+  type: 'test'
+  ...
+# Subtest: ml10_09 start
+ok 34 - ml10_09 start
+  ---
+  duration_ms: 0.376872
+  type: 'test'
+  ...
+# Subtest: ml10_09 reject malformed
+ok 35 - ml10_09 reject malformed
+  ---
+  duration_ms: 0.13503
+  type: 'test'
+  ...
+# Subtest: ml10_09 witness 0
+ok 36 - ml10_09 witness 0
+  ---
+  duration_ms: 0.584778
+  type: 'test'
+  ...
+# Subtest: ml10_09 witness 1
+ok 37 - ml10_09 witness 1
+  ---
+  duration_ms: 1.069291
+  type: 'test'
+  ...
+# Subtest: ml10_09 illegal action unchanged
+ok 38 - ml10_09 illegal action unchanged
+  ---
+  duration_ms: 0.085432
+  type: 'test'
+  ...
+1..38
+# tests 38
+# suites 0
+# pass 38
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 159.79468

@@ -1,0 +1,401 @@
+{
+  "release": "R01_VISUAL_RC02",
+  "offline_reference": {
+    "source": "GENESIS_OFFLINE_WORKSHOP_REFERENCE(1).zip",
+    "sha256": "13edde2706f6b8daf8cdbb978e88a542016bf803610b18a43feddc24aa3f1817",
+    "manifest_entries": 49,
+    "checks": [
+      {
+        "path": "01_ORIGINAL_CHARACTERS/noha_portrait.webp",
+        "ok": true
+      },
+      {
+        "path": "01_ORIGINAL_CHARACTERS/roaa_portrait.webp",
+        "ok": true
+      },
+      {
+        "path": "01_ORIGINAL_CHARACTERS/ward_portrait.webp",
+        "ok": true
+      },
+      {
+        "path": "02_DESIGN_REFERENCES/CHARACTER_POSE_CONCEPT_NOT_SPRITES.png",
+        "ok": true
+      },
+      {
+        "path": "02_DESIGN_REFERENCES/MAIN_COVER_ART_CANDIDATE.png",
+        "ok": true
+      },
+      {
+        "path": "03_MAP/MAP_CONCEPT_DUPLICATE_24_NOT_RUNTIME.png",
+        "ok": true
+      },
+      {
+        "path": "04_GENESIS_MASTER/ART_BIBLE_GENESIS_AR.md",
+        "ok": true
+      },
+      {
+        "path": "04_GENESIS_MASTER/AUDIO_DIRECTION_GENESIS_AR.md",
+        "ok": true
+      },
+      {
+        "path": "04_GENESIS_MASTER/CHARACTER_BIBLE_GENESIS_AR.md",
+        "ok": true
+      },
+      {
+        "path": "04_GENESIS_MASTER/STATION_DIALOGUE_AND_TRANSITIONS_AR.md",
+        "ok": true
+      },
+      {
+        "path": "04_GENESIS_MASTER/STORY_BIBLE_GENESIS_AR.md",
+        "ok": true
+      },
+      {
+        "path": "04_GENESIS_MASTER/WORLD_AND_REVEAL_SPEC_AR.md",
+        "ok": true
+      },
+      {
+        "path": "05_R01_STATION_CARDS/ml10_01_DESIGN_R01_AR.md",
+        "ok": true
+      },
+      {
+        "path": "05_R01_STATION_CARDS/ml10_02_DESIGN_R01_AR.md",
+        "ok": true
+      },
+      {
+        "path": "05_R01_STATION_CARDS/ml10_03_DESIGN_R01_AR.md",
+        "ok": true
+      },
+      {
+        "path": "05_R01_STATION_CARDS/ml10_04_DESIGN_R01_AR.md",
+        "ok": true
+      },
+      {
+        "path": "05_R01_STATION_CARDS/ml10_05_DESIGN_R01_AR.md",
+        "ok": true
+      },
+      {
+        "path": "05_R01_STATION_CARDS/ml10_06_DESIGN_R01_AR.md",
+        "ok": true
+      },
+      {
+        "path": "05_R01_STATION_CARDS/ml10_07_DESIGN_R01_AR.md",
+        "ok": true
+      },
+      {
+        "path": "05_R01_STATION_CARDS/ml10_08_DESIGN_R01_AR.md",
+        "ok": true
+      },
+      {
+        "path": "05_R01_STATION_CARDS/ml10_09_DESIGN_R01_AR.md",
+        "ok": true
+      },
+      {
+        "path": "05_R01_STATION_CARDS/ml10_10_DESIGN_R01_AR.md",
+        "ok": true
+      },
+      {
+        "path": "05_R01_STATION_CARDS/ml10_11_DESIGN_R01_AR.md",
+        "ok": true
+      },
+      {
+        "path": "05_R01_STATION_CARDS/ml10_12_DESIGN_R01_AR.md",
+        "ok": true
+      },
+      {
+        "path": "05_R01_STATION_CARDS/ml10_13_DESIGN_R01_AR.md",
+        "ok": true
+      },
+      {
+        "path": "05_R01_STATION_CARDS/ml10_14_DESIGN_R01_AR.md",
+        "ok": true
+      },
+      {
+        "path": "05_R01_STATION_CARDS/ml10_16_DESIGN_R01_AR.md",
+        "ok": true
+      },
+      {
+        "path": "05_R01_STATION_CARDS/ml10_17_DESIGN_R01_AR.md",
+        "ok": true
+      },
+      {
+        "path": "05_R01_STATION_CARDS/ml10_18_DESIGN_R01_AR.md",
+        "ok": true
+      },
+      {
+        "path": "05_R01_STATION_CARDS/ml10_19_DESIGN_R01_AR.md",
+        "ok": true
+      },
+      {
+        "path": "05_R01_STATION_CARDS/ml10_20_DESIGN_R01_AR.md",
+        "ok": true
+      },
+      {
+        "path": "05_R01_STATION_CARDS/ml10_21_DESIGN_R01_AR.md",
+        "ok": true
+      },
+      {
+        "path": "05_R01_STATION_CARDS/ml10_22_DESIGN_R01_AR.md",
+        "ok": true
+      },
+      {
+        "path": "05_R01_STATION_CARDS/ml10_23_DESIGN_R01_AR.md",
+        "ok": true
+      },
+      {
+        "path": "05_R01_STATION_CARDS/ml10_24_DESIGN_R01_AR.md",
+        "ok": true
+      },
+      {
+        "path": "05_R01_STATION_CARDS/ml10_25_DESIGN_R01_AR.md",
+        "ok": true
+      },
+      {
+        "path": "06_WORKSHOP_BRIEFS/B01_GENESIS_BRIEF_AR.md",
+        "ok": true
+      },
+      {
+        "path": "06_WORKSHOP_BRIEFS/B02_GENESIS_BRIEF_AR.md",
+        "ok": true
+      },
+      {
+        "path": "06_WORKSHOP_BRIEFS/B03_GENESIS_BRIEF_AR.md",
+        "ok": true
+      },
+      {
+        "path": "06_WORKSHOP_BRIEFS/B04_GENESIS_BRIEF_AR.md",
+        "ok": true
+      },
+      {
+        "path": "06_WORKSHOP_BRIEFS/B05_GENESIS_BRIEF_AR.md",
+        "ok": true
+      },
+      {
+        "path": "06_WORKSHOP_BRIEFS/B06_GENESIS_BRIEF_AR.md",
+        "ok": true
+      },
+      {
+        "path": "06_WORKSHOP_BRIEFS/B07_GENESIS_BRIEF_AR.md",
+        "ok": true
+      },
+      {
+        "path": "06_WORKSHOP_BRIEFS/B08_GENESIS_BRIEF_AR.md",
+        "ok": true
+      },
+      {
+        "path": "07_SOURCE_REGISTRY/CHARACTER_SOURCE_REGISTRY.json",
+        "ok": true
+      },
+      {
+        "path": "07_SOURCE_REGISTRY/STATION_REGISTRY_GENESIS.json",
+        "ok": true
+      },
+      {
+        "path": "07_SOURCE_REGISTRY/STORY_MECHANIC_REVIEW_AR.md",
+        "ok": true
+      },
+      {
+        "path": "START_HERE_OFFLINE_AR.md",
+        "ok": true
+      },
+      {
+        "path": "WORKSHOP_PROMPT_OFFLINE_AR.md",
+        "ok": true
+      }
+    ]
+  },
+  "character_assets_verified": [
+    {
+      "path": "05_SEPARATED_ASSETS/ml10_02/character/roaa_portrait.webp",
+      "gitBlob": "85efa74c19687be7d32ec707ce8521b717f83f95",
+      "sha256": "e207363dfb2016eeb12cdc0a19928e221fe6da00870ca3bb1292a92ffdf001eb"
+    },
+    {
+      "path": "05_SEPARATED_ASSETS/ml10_01/character/noha_portrait.webp",
+      "gitBlob": "9fa4e2ebbc8eb02857442163d511d104195d4b83",
+      "sha256": "97693b7603d6e3b207575cd31475dc772d22a27a860d2714e867057f355f7e64"
+    },
+    {
+      "path": "05_SEPARATED_ASSETS/ml10_03/character/ward_portrait.webp",
+      "gitBlob": "dbc06d5a5b7ffb8e9385f877e510f5144e498de6",
+      "sha256": "5ddd5faeaf663aebc6ea57c4afa27163c9145e4fdd20a580cfd5ed048e15b349"
+    },
+    {
+      "path": "05_SEPARATED_ASSETS/ml10_01/character/noha-welcome.webp",
+      "gitBlob": "bfd93da895c567c2b5d3a7c160aca4c40f30db37",
+      "sha256": "ec7949e104f12986e2969a6a7f14747a1b70395046ea24faced8771a8f797294"
+    },
+    {
+      "path": "05_SEPARATED_ASSETS/ml10_01/character/noha-thinking.webp",
+      "gitBlob": "44460676394eec8d264ee9fe23f57089e2a6ae76",
+      "sha256": "dc2e2d6155b81825a3cac86daa52b82bc0ad8162718b55f4290cbd42abe0cab8"
+    },
+    {
+      "path": "05_SEPARATED_ASSETS/ml10_01/character/noha-worried.webp",
+      "gitBlob": "faab0c4b39da42fc982a57b99f7a07fa8e34809b",
+      "sha256": "2a47ab853a00c6f00b2d27936d0616094f5f7280476d2145afae731c0c87ef47"
+    },
+    {
+      "path": "05_SEPARATED_ASSETS/ml10_01/character/noha-curious.webp",
+      "gitBlob": "dbc8d7a389546fb4b6f8ffed3d31a1b531cde6d2",
+      "sha256": "ca3d945f2e5f800dc402e93eb5f3dd6d7b2f7581aac909444fbe07c0d462979d"
+    },
+    {
+      "path": "05_SEPARATED_ASSETS/ml10_01/character/noha-happy.webp",
+      "gitBlob": "346cf75c3f58201208be48318f8693ab61496ff4",
+      "sha256": "cdecbc790173947acc8b583a3474a58f66eefcd0f5e810aa102143e44d03cdcb"
+    },
+    {
+      "path": "05_SEPARATED_ASSETS/ml10_02/character/roaa-welcome.webp",
+      "gitBlob": "03c4bac2cf9e32c0dbc94fad502dd9c506311082",
+      "sha256": "db101bd02d0cde9741dd4fbc88e001a63083ed9607c08d7411a9bfc25c0dfe66"
+    },
+    {
+      "path": "05_SEPARATED_ASSETS/ml10_02/character/roaa-thinking.webp",
+      "gitBlob": "1eaf893436d07b9f9c4da65edf998f7c02004137",
+      "sha256": "8eadb09b463d621c24e147eb67e8e119d414a1617c10f7b0a70563739c48f583"
+    },
+    {
+      "path": "05_SEPARATED_ASSETS/ml10_02/character/roaa-worried.webp",
+      "gitBlob": "bf9d0d56875d1665952c298975febe597d9918b3",
+      "sha256": "758f47441bc27d0988489dae9747d7371d5ff267534970e648d1b377d4760a52"
+    },
+    {
+      "path": "05_SEPARATED_ASSETS/ml10_02/character/roaa-curious.webp",
+      "gitBlob": "b6ac095f3f89750733bcae1d2a70740b97706c35",
+      "sha256": "fbd4e3ebd48f38b0bd38e6b747a7a6afae0cceb51b3182ab1d2ce6d3197e015a"
+    },
+    {
+      "path": "05_SEPARATED_ASSETS/ml10_02/character/roaa-happy.webp",
+      "gitBlob": "33859029c1b7c892ae755e7862c2de178e98dd65",
+      "sha256": "690e15bf6fcc1457aed613f9c2c340767f964951cb028648376ca1972a6bb505"
+    },
+    {
+      "path": "05_SEPARATED_ASSETS/ml10_03/character/ward-welcome.webp",
+      "gitBlob": "e59f08cf5b56a62b1dea6c477d61a6aeefe95b64",
+      "sha256": "95e28a3129f2dc58cf6c2a70d525d4ef74d0d238291cd815ca3a2d0f6e8bd885"
+    },
+    {
+      "path": "05_SEPARATED_ASSETS/ml10_03/character/ward-thinking.webp",
+      "gitBlob": "82b39258ab414cbaf61de6523dd202ee182f6c53",
+      "sha256": "ba0cf92990b8afdf4b38ad93ff79bf2c7eb0eaf5b5cb42bb63be40a94dd1b1f1"
+    },
+    {
+      "path": "05_SEPARATED_ASSETS/ml10_03/character/ward-worried.webp",
+      "gitBlob": "602d41dd03dbb3634ed5918d882e42739faf4e0d",
+      "sha256": "756c9489c75303ac5225a23bb7241a5703c54eb1a45577583be480be933c97c8"
+    },
+    {
+      "path": "05_SEPARATED_ASSETS/ml10_03/character/ward-curious.webp",
+      "gitBlob": "6199ee385f53e5136b7d6aee9b699837d5271e0a",
+      "sha256": "cf0d252f15594d6c8735334ca4d6eda4a32f05eacc4f6c1ca0f771931dba337e"
+    },
+    {
+      "path": "05_SEPARATED_ASSETS/ml10_03/character/ward-happy.webp",
+      "gitBlob": "35a396ac0e32dd92cd59ea885b65682807cecd3e",
+      "sha256": "c2f80547b0b89bb412534f3ee21d934987406572ecf8d125d7b8fcfa7b47ef63"
+    },
+    {
+      "path": "05_SEPARATED_ASSETS/ml10_01/character/crew_full_nuha.webp",
+      "gitBlob": "cee8776fa1433346fe0982bfafbff28f3e4a3f72",
+      "sha256": "3697da14114ea679960bf90a477991feb8cd90185ed2e5ab59bfa3c1984d0a79"
+    },
+    {
+      "path": "05_SEPARATED_ASSETS/ml10_02/character/crew_full_rawaa.webp",
+      "gitBlob": "dae0606b691f05e4f9080d49d63a40bad4973f8d",
+      "sha256": "8f74560c9d4e7426cb0ecd55029f67f633ba257e2fddf1c38cff374226f319fe"
+    },
+    {
+      "path": "05_SEPARATED_ASSETS/ml10_03/character/crew_full_ward.webp",
+      "gitBlob": "62a8ff9bdd8c04d0a5cf1d88fdf92570ad068a37",
+      "sha256": "e6fadc774dca0e845d6ac7b9c0725f99ea127116179d863b62c7b2d6cd43715d"
+    }
+  ],
+  "unchanged_logic_and_core_files": [
+    "03_SOURCE_CODE/HOST_FIXTURE/02_CORE/audio.js",
+    "03_SOURCE_CODE/HOST_FIXTURE/02_CORE/host.js",
+    "03_SOURCE_CODE/HOST_FIXTURE/02_CORE/progress.js",
+    "03_SOURCE_CODE/HOST_FIXTURE/02_CORE/registry.js",
+    "03_SOURCE_CODE/HOST_FIXTURE/02_CORE/save.js",
+    "03_SOURCE_CODE/HOST_FIXTURE/02_CORE/scope.js",
+    "03_SOURCE_CODE/ml10_01/logic.js",
+    "03_SOURCE_CODE/ml10_02/logic.js",
+    "03_SOURCE_CODE/ml10_03/logic.js"
+  ],
+  "art": {
+    "ml10_01": {
+      "status": "DESIGN_CANDIDATE",
+      "native_generated": "04_ORIGINAL_ART/ml10_01/LANTERN_NATIVE_GENERATED.png",
+      "native_dimensions": [
+        1254,
+        1254
+      ],
+      "native_sha256": "8d54cc652c6297f7c8c47b2cde712d750d4df98c0ae104ed0be5fb0c7aff8aad",
+      "derived_icon": "06_ICONS/ml10_01/ICON_RC02_CANDIDATE.png",
+      "derived_dimensions": [
+        1382,
+        1382
+      ],
+      "derived_sha256": "6823667bf5e79f089af3644ce4418f6e548b3624b7c0ffa2eea86ae9fb5dffc9",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bounds": [
+        263,
+        77,
+        1094,
+        1302
+      ],
+      "processing": "alpha <=1 set to zero; 64px transparent padding; no resampling; native preserved",
+      "generation_id": "9ddfaf06-50d7-432f-8550-b105edb4b734"
+    },
+    "ml10_02": {
+      "status": "ART_INCOMPLETE",
+      "historical_prop": "05_SEPARATED_ASSETS/ml10_02/historical_reference/ch3_s1_piece_boat.webp",
+      "icon": "MISSING"
+    },
+    "ml10_03": {
+      "status": "ART_INCOMPLETE",
+      "historical_prop": "05_SEPARATED_ASSETS/ml10_03/historical_reference/ch2_s1_piece_map_fragment.webp",
+      "icon": "MISSING"
+    },
+    "rejected_generations": [
+      "ab5794a8-1c82-497f-af8b-53f1a54db336",
+      "5def03d3-b23c-4669-b913-15053b39bf26",
+      "08259fc0-2daf-4105-a186-5367799e55c1"
+    ],
+    "rejected_reason": "Composite/mismatched station designs; not packaged."
+  },
+  "node": {
+    "passed": 14,
+    "failed": 0,
+    "scope": "real engines and host with DOM/storage/media test doubles"
+  },
+  "browser": {
+    "chromium": {
+      "ml10_01": {
+        "status": "BLOCKED_OR_FAILED",
+        "error": "Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://127.0.0.1:8765/03_SOURCE_CODE/HOST_FIXTURE/#ml10_01\nCall log:\n  - navigating to \"http://127.0.0.1:8765/03_SOURCE_CODE/HOST_FIXTURE/#ml10_01\", waiting until \"load\"\n"
+      },
+      "ml10_02": {
+        "status": "BLOCKED_OR_FAILED",
+        "error": "Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://127.0.0.1:8765/03_SOURCE_CODE/HOST_FIXTURE/#ml10_02\nCall log:\n  - navigating to \"http://127.0.0.1:8765/03_SOURCE_CODE/HOST_FIXTURE/#ml10_02\", waiting until \"load\"\n"
+      },
+      "ml10_03": {
+        "status": "BLOCKED_OR_FAILED",
+        "error": "Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://127.0.0.1:8765/03_SOURCE_CODE/HOST_FIXTURE/#ml10_03\nCall log:\n  - navigating to \"http://127.0.0.1:8765/03_SOURCE_CODE/HOST_FIXTURE/#ml10_03\", waiting until \"load\"\n"
+      }
+    },
+    "webkit": {
+      "status": "BLOCKED",
+      "reason": "Executable missing"
+    }
+  },
+  "http_curl": "PASS",
+  "physical_iphone": "NOT_EXECUTED",
+  "layout": "CSS intent only; not measured",
+  "audio": "RC01 unchanged; auditory quality not tested; ambient absent",
+  "difficulty": "D8_TARGET_UNVERIFIED",
+  "independent_QA": "NOT_EXECUTED",
+  "owner_final_approval": "PENDING"
+}

@@ -1,0 +1,298 @@
+{
+  "stationId": "ml10_09",
+  "status": "DESIGN_CANDIDATE",
+  "difficultyTarget": 8,
+  "claims": {
+    "X": {
+      "label": "التعديل بعد اجتماع الكتبة",
+      "earliestDay": 3
+    },
+    "Y": {
+      "label": "الإخلاء كان منظمًا",
+      "earliestDay": 2
+    },
+    "Z": {
+      "label": "للرواية أكثر من أصل مستقل",
+      "earliestDay": 3
+    }
+  },
+  "records": [
+    {
+      "id": "X1",
+      "claim": "X",
+      "day": 3,
+      "refs": [],
+      "root": "scribe",
+      "selectable": false
+    },
+    {
+      "id": "X2",
+      "claim": "X",
+      "day": 4,
+      "refs": [],
+      "root": "mechanic",
+      "selectable": false
+    },
+    {
+      "id": "Y1",
+      "claim": "Y",
+      "day": 2,
+      "refs": [],
+      "root": "shelter",
+      "selectable": false
+    },
+    {
+      "id": "Y2",
+      "claim": "Y",
+      "day": 3,
+      "refs": [],
+      "root": "route",
+      "selectable": false
+    },
+    {
+      "id": "Y3",
+      "claim": "Y",
+      "day": 4,
+      "refs": [],
+      "root": "inventory",
+      "selectable": false
+    },
+    {
+      "id": "Z1",
+      "claim": "Z",
+      "day": 3,
+      "refs": [],
+      "root": "captain_copy",
+      "selectable": false
+    },
+    {
+      "id": "Z2",
+      "claim": "Z",
+      "day": 4,
+      "refs": [],
+      "root": "reader",
+      "selectable": false
+    },
+    {
+      "id": "L1",
+      "claim": "X",
+      "day": 5,
+      "refs": [
+        "X1"
+      ],
+      "root": null,
+      "selectable": false
+    },
+    {
+      "id": "L2",
+      "claim": "X",
+      "day": 6,
+      "refs": [
+        "X2"
+      ],
+      "root": null,
+      "selectable": false
+    },
+    {
+      "id": "L3",
+      "claim": "X",
+      "day": 7,
+      "refs": [
+        "L1",
+        "L2"
+      ],
+      "root": null,
+      "selectable": false
+    },
+    {
+      "id": "M1",
+      "claim": "Y",
+      "day": 5,
+      "refs": [
+        "Y1",
+        "Y3"
+      ],
+      "root": null,
+      "selectable": false
+    },
+    {
+      "id": "M2",
+      "claim": "Y",
+      "day": 5,
+      "refs": [
+        "Y2"
+      ],
+      "root": null,
+      "selectable": false
+    },
+    {
+      "id": "M3",
+      "claim": "Y",
+      "day": 6,
+      "refs": [
+        "Y3"
+      ],
+      "root": null,
+      "selectable": false
+    },
+    {
+      "id": "N1",
+      "claim": "Z",
+      "day": 5,
+      "refs": [
+        "Z1"
+      ],
+      "root": null,
+      "selectable": false
+    },
+    {
+      "id": "N2",
+      "claim": "Z",
+      "day": 6,
+      "refs": [
+        "Z2"
+      ],
+      "root": null,
+      "selectable": false
+    },
+    {
+      "id": "N3",
+      "claim": "Z",
+      "day": 7,
+      "refs": [
+        "N1",
+        "N2"
+      ],
+      "root": null,
+      "selectable": false
+    },
+    {
+      "id": "A",
+      "claim": "X",
+      "day": 8,
+      "refs": [
+        "L1"
+      ],
+      "root": null,
+      "selectable": true
+    },
+    {
+      "id": "B",
+      "claim": "X",
+      "day": 9,
+      "refs": [
+        "L2"
+      ],
+      "root": null,
+      "selectable": true
+    },
+    {
+      "id": "C",
+      "claim": "X",
+      "day": 9,
+      "refs": [
+        "L3"
+      ],
+      "root": null,
+      "selectable": true
+    },
+    {
+      "id": "D",
+      "claim": "X",
+      "day": 4,
+      "refs": [
+        "L2"
+      ],
+      "root": null,
+      "selectable": true
+    },
+    {
+      "id": "E",
+      "claim": "Y",
+      "day": 7,
+      "refs": [
+        "M1"
+      ],
+      "root": null,
+      "selectable": true
+    },
+    {
+      "id": "F",
+      "claim": "Y",
+      "day": 7,
+      "refs": [
+        "M2"
+      ],
+      "root": null,
+      "selectable": true
+    },
+    {
+      "id": "G",
+      "claim": "Y",
+      "day": 8,
+      "refs": [
+        "M3"
+      ],
+      "root": null,
+      "selectable": true
+    },
+    {
+      "id": "H",
+      "claim": "Y",
+      "day": 1,
+      "refs": [
+        "Y1"
+      ],
+      "root": null,
+      "selectable": true
+    },
+    {
+      "id": "I",
+      "claim": "Z",
+      "day": 8,
+      "refs": [
+        "N1"
+      ],
+      "root": null,
+      "selectable": true
+    },
+    {
+      "id": "J",
+      "claim": "Z",
+      "day": 9,
+      "refs": [
+        "N2"
+      ],
+      "root": null,
+      "selectable": true
+    },
+    {
+      "id": "K",
+      "claim": "Z",
+      "day": 10,
+      "refs": [
+        "N3"
+      ],
+      "root": null,
+      "selectable": true
+    },
+    {
+      "id": "L",
+      "claim": "Z",
+      "day": 3,
+      "refs": [
+        "Z2"
+      ],
+      "root": null,
+      "selectable": true
+    }
+  ],
+  "rules": [
+    "لكل ادعاء بطاقتان فقط من الوثائق القابلة للاختيار.",
+    "كل وثيقة وكل إحالة ضمن سلسلتها يجب ألا تسبق الحدث الذي تثبته، ويجب أن يكون المرجع أقدم من الوثيقة التي تنقل عنه.",
+    "تتبع الإحالات حتى الجذور، ولا تُعد وثيقتان مستقلتين إذا اشتركتا في أي جذر.",
+    "فهرس الجذور الوسيطة قرائن قراءة وليس بطاقات إثبات قابلة للسحب.",
+    "الأيام نسبية في نموذج المستوى، وليست تاريخًا قصصيًا معتمدًا."
+  ],
+  "start": {}
+}

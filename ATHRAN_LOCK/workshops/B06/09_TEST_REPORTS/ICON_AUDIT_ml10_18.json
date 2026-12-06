@@ -1,0 +1,40 @@
+{
+  "station": "ml10_18",
+  "status": "ICON_CANDIDATE",
+  "generatedOriginal": {
+    "path": "06_ICONS/ml10_18/ORIGINAL_GENERATION.png",
+    "size": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "sha256": "7d2bede751302b51cc72cb8c0cf79dd406463b7fc2b210b8ce2a85dc6b2a80a3",
+    "alphaExtrema": [
+      0,
+      255
+    ],
+    "alphaBounds": [
+      0,
+      17,
+      1232,
+      1254
+    ]
+  },
+  "export": {
+    "path": "06_ICONS/ml10_18/ICON_CANDIDATE.png",
+    "size": [
+      1374,
+      1374
+    ],
+    "sha256": "641fa3d618d2eecc207cb3ff7478636142fbe436247f142184a20924193f03d1",
+    "alphaBounds": [
+      60,
+      77,
+      1292,
+      1314
+    ],
+    "operation": "transparent padding 60px each side, no scaling/cropping",
+    "identicalSourcePixels": true
+  },
+  "limitations": "Low-alpha fringe touches source edge; padding does not reconstruct missing pixels. Review before approval."
+}

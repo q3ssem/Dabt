@@ -1,0 +1,43 @@
+{
+  "batch": "B03",
+  "stations": [
+    "ml10_07",
+    "ml10_08",
+    "ml10_09"
+  ],
+  "revision": "DESIGN_STUDY_R02",
+  "status": "DESIGN_CANDIDATE",
+  "finalRelease": "BLOCKED",
+  "packageType": "INTERNAL_DESIGN_STUDY_NOT_PLAYABLE_RELEASE",
+  "designTests": {
+    "passed": 29,
+    "failed": 0
+  },
+  "characterUnitRetest": {
+    "passed": 21,
+    "failed": 0
+  },
+  "designEnumeration": {
+    "ml10_07": {
+      "checked": 115248,
+      "solutions": 1
+    },
+    "ml10_08": {
+      "checked": 243,
+      "solutions": 2
+    },
+    "ml10_09": {
+      "checked": 216,
+      "solutions": 2
+    }
+  },
+  "originalPortraitsLocal": 3,
+  "originalPosesLocal": 0,
+  "art": "NOT_EXECUTED",
+  "gameDriver": "NOT_EXECUTED",
+  "browserGameTests": "NOT_EXECUTED",
+  "hostIntegration": "NOT_EXECUTED",
+  "humanD8": "PENDING",
+  "ownerApproval": "PENDING",
+  "publish": false
+}

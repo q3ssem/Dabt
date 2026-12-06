@@ -1,0 +1,4 @@
+import {Host} from './core/host.js';import {Registry} from './core/registry.js';import {SaveStore} from './core/save.js';import {Progress} from './core/progress.js';import {IDS} from '../logic/rules.mjs';import {labId} from './driver.mjs';
+// Namespace storage so even the shared core progress key cannot touch a campaign.
+export function isolatedStorage(storage){const prefix='b05-r04-lab:';return {getItem:key=>storage.getItem(prefix+key),setItem:(key,v)=>storage.setItem(prefix+key,v)};}
+export function createLab(storage,{audio}={}){const isolated=isolatedStorage(storage),registry=new Registry(),save=new SaveStore(isolated),progress=new Progress(isolated);for(const id of IDS)registry.register({id:labId(id),version:'r04-lab'},()=>import('./driver.mjs'));const host=new Host(registry,{save,progress,...(audio?{audio}:{})});return {host,progress,save,open:(id,target)=>host.open(labId(id),target)};}

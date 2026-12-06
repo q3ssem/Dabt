@@ -1,0 +1,29 @@
+{
+  "mode": "OFFLINE Chromium media element events; no listening or device audio assessment",
+  "results": [
+    {
+      "station": "ml10_07",
+      "actualMediaPlayingEvent": true,
+      "loopStoppedOnHint": true,
+      "allPausedAndRewoundOnClose": true,
+      "audibleHumanListening": "NOT_EXECUTED",
+      "pageErrors": []
+    },
+    {
+      "station": "ml10_08",
+      "actualMediaPlayingEvent": true,
+      "loopStoppedOnHint": true,
+      "allPausedAndRewoundOnClose": true,
+      "audibleHumanListening": "NOT_EXECUTED",
+      "pageErrors": []
+    },
+    {
+      "station": "ml10_09",
+      "actualMediaPlayingEvent": true,
+      "loopStoppedOnHint": true,
+      "allPausedAndRewoundOnClose": true,
+      "audibleHumanListening": "NOT_EXECUTED",
+      "pageErrors": []
+    }
+  ]
+}

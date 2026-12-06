@@ -1,0 +1,19 @@
+{
+  "archive_node_tests": 267,
+  "selected_delivery_tests": 297,
+  "failed": 0,
+  "browser_groups_total": 144,
+  "browser_groups_passed": 144,
+  "screenshots": 48,
+  "engine_outcome": {
+    "recoverable_B01_to_B07": 21,
+    "B08_verified_research_with_QA_host_adapter": 2,
+    "B08_design_blocked": 1,
+    "officially_integrated": 0
+  },
+  "source_refs": {
+    "RC5": "35f9474c228c6cd031c4c0b944d21f1c1b61f8e3",
+    "project-zero-v6": "5d9e79056df984a675e7e5726b89e24ebf0a2df8",
+    "grand-final": "fcd3d779be6c746091507c904103b96be9661961"
+  }
+}

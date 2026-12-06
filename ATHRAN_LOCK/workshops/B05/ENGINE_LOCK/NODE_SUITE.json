@@ -1,0 +1,21 @@
+{
+  "batch": "B05",
+  "files": [
+    "tests/host-r04.test.mjs",
+    "tests/logic-character.test.mjs",
+    "tests/play-r05.test.mjs",
+    "tests/state.test.mjs"
+  ],
+  "exit": 0,
+  "baseline": {
+    "tests": 43,
+    "pass": 43,
+    "fail": 0,
+    "skipped": 0
+  },
+  "scope": "BASELINE_REPLAY",
+  "tests": 43,
+  "pass": 43,
+  "fail": 0,
+  "skipped": 0
+}

@@ -1,0 +1,35 @@
+[
+  {
+    "stationId": "ml10_10",
+    "event": "ambient",
+    "file": "ml10_10/ambient.wav",
+    "duration": 16,
+    "sampleRate": 24000,
+    "channels": 1,
+    "sha256": "c4577c87bc06f18c1cfbb7e996531c9fc3b33e293e280350f0d8fbd165808e3d",
+    "source": "original procedural synthesis; no external composition or samples",
+    "listeningReview": "NOT_EXECUTED"
+  },
+  {
+    "stationId": "ml10_11",
+    "event": "ambient",
+    "file": "ml10_11/ambient.wav",
+    "duration": 16,
+    "sampleRate": 24000,
+    "channels": 1,
+    "sha256": "ea072489dc116ea9ba57aa54ec7df36e5fd8a9d3a60824d42b0f0786f2787b71",
+    "source": "original procedural synthesis; no external composition or samples",
+    "listeningReview": "NOT_EXECUTED"
+  },
+  {
+    "stationId": "ml10_12",
+    "event": "ambient",
+    "file": "ml10_12/ambient.wav",
+    "duration": 16,
+    "sampleRate": 24000,
+    "channels": 1,
+    "sha256": "92b781e997d11019f8e41ebe6c68174bb891f32f23a73e3e358fae80936abfa0",
+    "source": "original procedural synthesis; no external composition or samples",
+    "listeningReview": "NOT_EXECUTED"
+  }
+]

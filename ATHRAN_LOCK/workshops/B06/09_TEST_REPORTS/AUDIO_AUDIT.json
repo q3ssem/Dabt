@@ -1,0 +1,111 @@
+{
+  "files": [
+    {
+      "path": "07_AUDIO/ml10_17/error.wav",
+      "channels": 1,
+      "sampleRate": 22050,
+      "seconds": 0.26,
+      "sha256": "7209787c2a05d1c2ac44f208864c1fcd8d16d579bf9c9f2c6239e6f9dea75116"
+    },
+    {
+      "path": "07_AUDIO/ml10_17/hint.wav",
+      "channels": 1,
+      "sampleRate": 22050,
+      "seconds": 0.32,
+      "sha256": "5bf69f98edcbfee150ea34632b11940e760fc6ff051164552d105c1b6b6fb2ae"
+    },
+    {
+      "path": "07_AUDIO/ml10_17/move.wav",
+      "channels": 1,
+      "sampleRate": 22050,
+      "seconds": 0.14,
+      "sha256": "e332c6889d9dd0eae42afb714523872148655052e42d615464d35e8aecb8c262"
+    },
+    {
+      "path": "07_AUDIO/ml10_17/reset.wav",
+      "channels": 1,
+      "sampleRate": 22050,
+      "seconds": 0.24,
+      "sha256": "7a21125462d5376dabbcd82d044248f0d9988014f14cce7d8e50fda42fb39d59"
+    },
+    {
+      "path": "07_AUDIO/ml10_17/success.wav",
+      "channels": 1,
+      "sampleRate": 22050,
+      "seconds": 0.88,
+      "sha256": "45c60c56d8a0154b49a97dd8e8f01e11acfa5cb584a8563bc35328793fdb599f"
+    },
+    {
+      "path": "07_AUDIO/ml10_18/error.wav",
+      "channels": 1,
+      "sampleRate": 22050,
+      "seconds": 0.26,
+      "sha256": "f11bfd95190197c89ad94ad4d6b9d29d3a2ea6527c43ca1c1c29dcafe70adc70"
+    },
+    {
+      "path": "07_AUDIO/ml10_18/hint.wav",
+      "channels": 1,
+      "sampleRate": 22050,
+      "seconds": 0.32,
+      "sha256": "64eca335235ce43db37b353ea1eb766d513d129a4f9d525846c7e34fc53ce534"
+    },
+    {
+      "path": "07_AUDIO/ml10_18/move.wav",
+      "channels": 1,
+      "sampleRate": 22050,
+      "seconds": 0.14,
+      "sha256": "fec5eb15df17d872cd2ac4389de71c7c4898db6069576f38ee93ae960f8b4e58"
+    },
+    {
+      "path": "07_AUDIO/ml10_18/reset.wav",
+      "channels": 1,
+      "sampleRate": 22050,
+      "seconds": 0.24,
+      "sha256": "ae84c84a915c603847ae0cfc2f4cc62b6a5b6c86d96639115bbf6f04fbdb6322"
+    },
+    {
+      "path": "07_AUDIO/ml10_18/success.wav",
+      "channels": 1,
+      "sampleRate": 22050,
+      "seconds": 0.88,
+      "sha256": "8c1b0a42f495ae0435bf01efc372f930a502b18baef84262c285e0e1c20c74cb"
+    },
+    {
+      "path": "07_AUDIO/ml10_19/error.wav",
+      "channels": 1,
+      "sampleRate": 22050,
+      "seconds": 0.26,
+      "sha256": "6f03600eb026dd12f463862223fa6d260dce8735d646892b60bdf5a52af82343"
+    },
+    {
+      "path": "07_AUDIO/ml10_19/hint.wav",
+      "channels": 1,
+      "sampleRate": 22050,
+      "seconds": 0.32,
+      "sha256": "e6f8ef55db705cbc392e8b6f4195930c9dfde6bb94c3b172f24154c9dfa5522f"
+    },
+    {
+      "path": "07_AUDIO/ml10_19/move.wav",
+      "channels": 1,
+      "sampleRate": 22050,
+      "seconds": 0.14,
+      "sha256": "321f8ff5455e1bf2651faefc514315738903988f03851c9d58a6dd21720bac87"
+    },
+    {
+      "path": "07_AUDIO/ml10_19/reset.wav",
+      "channels": 1,
+      "sampleRate": 22050,
+      "seconds": 0.24,
+      "sha256": "55f8ea3702411175074bdc227bb7bedd6b194020cb6ee2090d7a1b6bfbf846ef"
+    },
+    {
+      "path": "07_AUDIO/ml10_19/success.wav",
+      "channels": 1,
+      "sampleRate": 22050,
+      "seconds": 0.88,
+      "sha256": "0f20592dbd85b67b0e64f746bbb3f5d0be126ee0aa6d637299d5004de17b1667"
+    }
+  ],
+  "humanListening": "NOT_EXECUTED",
+  "playback": "NOT_EXECUTED_BROWSER_BLOCKED"
+}

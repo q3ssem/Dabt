@@ -1,0 +1,416 @@
+{
+  "release": "GENESIS_MASTER",
+  "stationCount": 24,
+  "ownerApproval": "PENDING",
+  "scope": "SHARED_CREATIVE_ONLY",
+  "stations": [
+    {
+      "id": "ml10_01",
+      "title": "مرصد الرسائل المطفأة",
+      "chapter": 1,
+      "batch": "B01",
+      "lead": "نهى",
+      "place": "منارة الشاطئ الذهبي",
+      "discovery": "رسالة أولى عن قفل لا ينبغي إعادته؛ اتجاه النهر.",
+      "transition": "تتبع البطلات اتجاه النهر الذي دلّت عليه الرسالة؛ تتوقف رواء عند الماء قبل أن تحمل الورق إلى القارب.",
+      "source": "ml10_01_DESIGN_R01_AR.md",
+      "sha256": "07f1a442f34cf19e82b4ebdd493d767d21114a0ada087d9fc588e63aa9747a57",
+      "status": "ASSIGNED_DESIGN_PENDING",
+      "mapProvisional": {
+        "x": 0.13,
+        "y": 0.15
+      }
+    },
+    {
+      "id": "ml10_02",
+      "title": "عبور الشهادة",
+      "chapter": 1,
+      "batch": "B01",
+      "lead": "رواء",
+      "place": "ممر الشلالات",
+      "discovery": "حافظة الرسالة وجزء خريطة ينتظر في الساحة.",
+      "transition": "على الضفة الأخرى تستخرج ورد الجزء الجاف من الأطلس؛ حوافه تشهد أن النقص قديم.",
+      "source": "ml10_02_DESIGN_R01_AR.md",
+      "sha256": "6b9386771ed838b762e9d366ad22946bf483399d4194a02b442081ba4ad6338d",
+      "status": "ASSIGNED_DESIGN_PENDING",
+      "mapProvisional": {
+        "x": 0.23,
+        "y": 0.18
+      }
+    },
+    {
+      "id": "ml10_03",
+      "title": "أطلس الحذف",
+      "chapter": 1,
+      "batch": "B01",
+      "lead": "ورد",
+      "place": "ساحة الخرائط القديمة",
+      "discovery": "البئر المختفي يقود إلى مخزن أثقال المعايرة.",
+      "transition": "يظهر في الخريطة أثر بئر غائب عن الطبعة الرسمية؛ يتجه الفريق إلى مخزن الأثقال.",
+      "source": "ml10_03_DESIGN_R01_AR.md",
+      "sha256": "0b89cd9328fa97ab0fddf55d258eb3dd7c0e26ab49407585e158ca1551f6ab84",
+      "status": "ASSIGNED_DESIGN_PENDING",
+      "mapProvisional": {
+        "x": 0.31,
+        "y": 0.14
+      }
+    },
+    {
+      "id": "ml10_04",
+      "title": "أثقال البراءة",
+      "chapter": 1,
+      "batch": "B02",
+      "lead": "نهى",
+      "place": "مخزن الذهب الغارق",
+      "discovery": "عهد الشهادة؛ ختم يفتح كهف التسجيل.",
+      "transition": "تفتح علامة المعايرة طريق التسجيل البلوري، وتدخل ورد الكهف وفي يدها أول عهد.",
+      "source": "ml10_04_DESIGN_R01_AR.md",
+      "sha256": "693c7beb6e05387353d1a6bd6dae178aadbacb01628c869c969aa30d71f5de6d",
+      "status": "ASSIGNED_DESIGN_PENDING",
+      "mapProvisional": {
+        "x": 0.39,
+        "y": 0.21
+      }
+    },
+    {
+      "id": "ml10_05",
+      "title": "أصوات من أزمنة مختلفة",
+      "chapter": 2,
+      "batch": "B02",
+      "lead": "ورد",
+      "place": "كهف البلور الأزرق",
+      "discovery": "شهادة بأن الأرشيف عُدّل في يوم لاحق؛ مفتاح الكهف.",
+      "transition": "يدل اختلاف تواريخ الأصوات على نافذتين في قاعة مجاورة؛ نهى تفحص موضع كل شاهد.",
+      "source": "ml10_05_DESIGN_R01_AR.md",
+      "sha256": "899bd714bf345845793c11f1a879aeffbf145675bb98f4275060f1686940033a",
+      "status": "ASSIGNED_DESIGN_PENDING",
+      "mapProvisional": {
+        "x": 0.51,
+        "y": 0.13
+      }
+    },
+    {
+      "id": "ml10_06",
+      "title": "عينَا الشاهد",
+      "chapter": 2,
+      "batch": "B02",
+      "lead": "نهى",
+      "place": "ممر الانعكاسات",
+      "discovery": "إثبات وجود مكان اجتماع مخفي؛ يقود لورشة الزمن.",
+      "transition": "تتطابق رؤية الشاهدين في موضع أخفته الصورة اللاحقة؛ أثر الورشة يقود إلى سجل الساعات.",
+      "source": "ml10_06_DESIGN_R01_AR.md",
+      "sha256": "012d2f63eb521037a3c1b0973dec26da300c1779be0675ba03a591816274446f",
+      "status": "ASSIGNED_DESIGN_PENDING",
+      "mapProvisional": {
+        "x": 0.62,
+        "y": 0.16
+      }
+    },
+    {
+      "id": "ml10_07",
+      "title": "سجل الساعات المبدلة",
+      "chapter": 2,
+      "batch": "B03",
+      "lead": "ورد",
+      "place": "ورشة الزمن",
+      "discovery": "تاريخ السكون الصحيح؛ مخطط المسالك.",
+      "transition": "تستقر الأزمنة، وتظهر مسالك كانت تستخدم وقت الإخلاء؛ رواء تستعيد شبكة النجاة.",
+      "source": "ml10_07_DESIGN_R01_AR.md",
+      "sha256": "6a06c610efff1841d3091086e4a80fa3b0f0c29240320a3ec86a1682897acfaf",
+      "status": "ASSIGNED_DESIGN_PENDING",
+      "mapProvisional": {
+        "x": 0.73,
+        "y": 0.12
+      }
+    },
+    {
+      "id": "ml10_08",
+      "title": "طرق النجاة",
+      "chapter": 2,
+      "batch": "B03",
+      "lead": "رواء",
+      "place": "أرخبيل الممرات السبعة",
+      "discovery": "عهد الإتاحة؛ سجل ملاجئ إلى المكتبة.",
+      "transition": "تدل سجلات الملاجئ على المكتبة؛ تفتح ورد أول صفحة من دون أن تفترض صحة كل ما فيها.",
+      "source": "ml10_08_DESIGN_R01_AR.md",
+      "sha256": "a990a427d6d9ffd42d013e16be5299755953bb331dc3087fb2f4caf96af9b970",
+      "status": "ASSIGNED_DESIGN_PENDING",
+      "mapProvisional": {
+        "x": 0.82,
+        "y": 0.24
+      }
+    },
+    {
+      "id": "ml10_09",
+      "title": "فهرس الشهادات",
+      "chapter": 3,
+      "batch": "B03",
+      "lead": "ورد",
+      "place": "أرشيف القبطان",
+      "discovery": "إحالة إلى مدخل قراءة مستقل في القبة.",
+      "transition": "تظهر إحالة مستقلة إلى القبة؛ تتبعها نهى بدل البحث عن مفتاح قلب الحملة.",
+      "source": "ml10_09_DESIGN_R01_AR.md",
+      "sha256": "9aeb6a5b0c0fc99b7671b6ab4094920df87c57ea24fafe78b9a4b5d095857e7a",
+      "status": "ASSIGNED_DESIGN_PENDING",
+      "mapProvisional": {
+        "x": 0.72,
+        "y": 0.34
+      }
+    },
+    {
+      "id": "ml10_10",
+      "title": "بوابة القراءة المنفصلة",
+      "chapter": 3,
+      "batch": "B04",
+      "lead": "نهى",
+      "place": "القبة المركزية",
+      "discovery": "مخطط صلاحيات الورش، لا فتح قلب الحملة.",
+      "transition": "مخطط الأذونات يبيّن أن الورشتين تحتاجان ماءً من مسارين منفصلين؛ تتجه نهى إلى القنوات.",
+      "source": "ml10_10_DESIGN_R01_AR.md",
+      "sha256": "6d6a0f081642217860448da238731a909a7521c81697ae07204f970df51b3eb8",
+      "status": "ASSIGNED_DESIGN_PENDING",
+      "mapProvisional": {
+        "x": 0.59,
+        "y": 0.37
+      }
+    },
+    {
+      "id": "ml10_11",
+      "title": "قنوات الورشتين",
+      "chapter": 3,
+      "batch": "B04",
+      "lead": "نهى",
+      "place": "ورشة قنوات الميناء",
+      "discovery": "سجل صيانة يشير إلى كهف الجليد.",
+      "transition": "يخرج سجل الصيانة من موضع جاف؛ تحمله رواء إلى الممر الجليدي بحذر.",
+      "source": "ml10_11_DESIGN_R01_AR.md",
+      "sha256": "36e9c5500ad08fe494bfaf1673f56aaa8546dccf7353cafc3ce43030d6bb1ea0",
+      "status": "ASSIGNED_DESIGN_PENDING",
+      "mapProvisional": {
+        "x": 0.46,
+        "y": 0.32
+      }
+    },
+    {
+      "id": "ml10_12",
+      "title": "طريق السجل الهش",
+      "chapter": 3,
+      "batch": "B04",
+      "lead": "رواء",
+      "place": "كهف البلور المتجمد",
+      "discovery": "عهد التصحيح وورقة تدريب الحراس.",
+      "transition": "تكشف الورقة الناجية تدريبًا قديمًا للحراس؛ تتوقف ورد أمام الحراشف وتقرأ القواعد.",
+      "source": "ml10_12_DESIGN_R01_AR.md",
+      "sha256": "c5d67b3d800d3e212f3ebdfb3febb1d0d12f7af38e510ea0e417c914bec2781f",
+      "status": "ASSIGNED_DESIGN_PENDING",
+      "mapProvisional": {
+        "x": 0.32,
+        "y": 0.37
+      }
+    },
+    {
+      "id": "ml10_13",
+      "title": "درس الحارس المستقل",
+      "chapter": 4,
+      "batch": "B05",
+      "lead": "ورد",
+      "place": "قاعة الرهان القديمة",
+      "discovery": "قرص تدريب حراس يحدد شاهد مسرح الظلال.",
+      "transition": "يشير قرص التدريب إلى شهادة لا تظهر إلا من ثلاث زوايا؛ تستعيد ورد مسرح الظلال.",
+      "source": "ml10_13_DESIGN_R01_AR.md",
+      "sha256": "71fd9fe2ea4b6cb3ac27e140359b559221159f3695c9149787dddfd7e86d0fb1",
+      "status": "ASSIGNED_DESIGN_PENDING",
+      "mapProvisional": {
+        "x": 0.18,
+        "y": 0.48
+      }
+    },
+    {
+      "id": "ml10_14",
+      "title": "محاكاة الشاهد الغائب",
+      "chapter": 4,
+      "batch": "B05",
+      "lead": "ورد",
+      "place": "معبد النقوش الضوئية",
+      "discovery": "علامة إذن الشحن على لوحة الشاهد؛ إلى سجل الحمولة.",
+      "transition": "تظهر علامة إذن الشحن، لا اسم المذنب؛ تذهب ورد لمقارنة السجل بالوثيقة.",
+      "source": "ml10_14_DESIGN_R01_AR.md",
+      "sha256": "968aec728d9c451e1466a44650bbf7ec6ff63df6bc0d5278d4a126b1efd6f2a6",
+      "status": "ASSIGNED_DESIGN_PENDING",
+      "mapProvisional": {
+        "x": 0.28,
+        "y": 0.52
+      }
+    },
+    {
+      "id": "ml10_16",
+      "title": "إذن الرحلة الأخيرة",
+      "chapter": 4,
+      "batch": "B05",
+      "lead": "ورد",
+      "place": "ساحة شحن الميناء القديم",
+      "discovery": "إذن القبطان وشاهد وقت يناقض الرواية العامة.",
+      "transition": "تحمل الوثيقة إذنًا ووقتًا مختلفًا عن الاتهام؛ لا تحسم البراءة قبل معايرة الساعات.",
+      "source": "ml10_16_DESIGN_R01_AR.md",
+      "sha256": "556bc43c73677aac7fb4cadd70f2d056e3ed79e514d9d6d5eefbd349989b06f6",
+      "status": "ASSIGNED_DESIGN_PENDING",
+      "mapProvisional": {
+        "x": 0.42,
+        "y": 0.49
+      }
+    },
+    {
+      "id": "ml10_17",
+      "title": "ساعتان لرواية واحدة",
+      "chapter": 4,
+      "batch": "B06",
+      "lead": "نهى",
+      "place": "برج المد والجزر",
+      "discovery": "عهد الاستقلال؛ توقيت يقود لرواق الشهادات.",
+      "transition": "تثبت الساعات استحالة زمن الاتهام. تحمل ورد التصحيح إلى رواق النسخ كي تحفظه مع الأصل.",
+      "source": "ml10_17_DESIGN_R01_AR.md",
+      "sha256": "9b756d70a0cdb257aa0c37cd347cb72dba835d0809986c85a9d75055c4278593",
+      "status": "ASSIGNED_DESIGN_PENDING",
+      "mapProvisional": {
+        "x": 0.56,
+        "y": 0.54
+      }
+    },
+    {
+      "id": "ml10_18",
+      "title": "الرقيم المتعدد",
+      "chapter": 5,
+      "batch": "B06",
+      "lead": "ورد",
+      "place": "رواق المرايا المكسور",
+      "discovery": "سجل حق التصحيح وأسماء أصحاب النسخة.",
+      "transition": "تظهر أسماء أصحاب النسخة في سجل الطبقات؛ تتجه نهى إلى صندوقها المعلّق.",
+      "source": "ml10_18_DESIGN_R01_AR.md",
+      "sha256": "931f442c5f2eed3121d44279be3a30236fa135e8c2455aa0701bccd40705252d",
+      "status": "ASSIGNED_DESIGN_PENDING",
+      "mapProvisional": {
+        "x": 0.73,
+        "y": 0.48
+      }
+    },
+    {
+      "id": "ml10_19",
+      "title": "رافعة الأصل المفقود",
+      "chapter": 5,
+      "batch": "B06",
+      "lead": "نهى",
+      "place": "مخزن الرياح والبضائع",
+      "discovery": "نسخة الأسماء ورسالة الإذن للحارس.",
+      "transition": "تتحرر النسخة الأصلية دون تلف؛ تحمل رواء إذن أصحابها إلى بوابة الميناء.",
+      "source": "ml10_19_DESIGN_R01_AR.md",
+      "sha256": "6d79739ca1afe508e198f71db2c64ecf2945b7670733ad96ec5831e71b404ee2",
+      "status": "ASSIGNED_DESIGN_PENDING",
+      "mapProvisional": {
+        "x": 0.83,
+        "y": 0.58
+      }
+    },
+    {
+      "id": "ml10_20",
+      "title": "ممر الإذن",
+      "chapter": 5,
+      "batch": "B07",
+      "lead": "رواء",
+      "place": "بوابة الميناء الداخلي",
+      "discovery": "إذن دخول الحديقة وتعليمات إشارات الفوانيس.",
+      "transition": "يُثبت الإذن بحق أصحابه، لا بقوة الحارس؛ تكشف الإشارة الأولى مدخل الحديقة.",
+      "source": "ml10_20_DESIGN_R01_AR.md",
+      "sha256": "d3031c2de4393bc0b21537fc547f9afa2232f352bcd4041e5d3066ac870c31d8",
+      "status": "ASSIGNED_DESIGN_PENDING",
+      "mapProvisional": {
+        "x": 0.75,
+        "y": 0.68
+      }
+    },
+    {
+      "id": "ml10_21",
+      "title": "حديقة الإشارات المتبادلة",
+      "chapter": 5,
+      "batch": "B07",
+      "lead": "ورد",
+      "place": "حديقة الأضواء القديمة",
+      "discovery": "عهد الحفظ ومخطط الصهريج.",
+      "transition": "تصل إشارات السكان إلى مخرج الصهريج؛ تبدأ نهى خدمة المرافق لا إعادة آلة المجلس.",
+      "source": "ml10_21_DESIGN_R01_AR.md",
+      "sha256": "7cf162c96ab564a51e1529a6a53587190bc7b2d166e1361526342defd8c5f310",
+      "status": "ASSIGNED_DESIGN_PENDING",
+      "mapProvisional": {
+        "x": 0.6,
+        "y": 0.7
+      }
+    },
+    {
+      "id": "ml10_22",
+      "title": "مياه المكتبات",
+      "chapter": 6,
+      "batch": "B07",
+      "lead": "نهى",
+      "place": "صهريج المياه الحجري",
+      "discovery": "مفتاح صيانة أبراج الإرسال.",
+      "transition": "تستقر مياه الترميم، ويظهر مفتاح صيانة الإرسال؛ ورد تتجه إلى الأبراج.",
+      "source": "ml10_22_DESIGN_R01_AR.md",
+      "sha256": "e64680bae20c29d043ef6dc0b70e60f73e3d0cac094f1fa1027448a7f03dcd6c",
+      "status": "ASSIGNED_DESIGN_PENDING",
+      "mapProvisional": {
+        "x": 0.43,
+        "y": 0.68
+      }
+    },
+    {
+      "id": "ml10_23",
+      "title": "شبكة المكتبات الخمس",
+      "chapter": 6,
+      "batch": "B08",
+      "lead": "ورد",
+      "place": "خليج المنارات الخمس",
+      "discovery": "خريطة مكتبات مستقلة؛ إلى قاعة الأقراص.",
+      "transition": "تتلقى المكتبات الخمس نسخها المستقلة؛ يبقى خطر ذراع الكتابة، فتتولى نهى فصلها.",
+      "source": "ml10_23_DESIGN_R01_AR.md",
+      "sha256": "e603ba2ab85f8fa3fd0f903c06718c70bdc67993ecacdc7aacf21fd67e5fd87b",
+      "status": "ASSIGNED_DESIGN_PENDING",
+      "mapProvisional": {
+        "x": 0.32,
+        "y": 0.76
+      }
+    },
+    {
+      "id": "ml10_24",
+      "title": "فصل سلطة الكتابة",
+      "chapter": 6,
+      "batch": "B08",
+      "lead": "نهى",
+      "place": "قاعة الأقراص الثلاثة",
+      "discovery": "آلية القراءة المستقلة جاهزة للمحراب.",
+      "transition": "تظل القراءة قائمة بعد فصل الذراع. تتجه رواء إلى المحراب حاملة العهود المكتشفة.",
+      "source": "ml10_24_DESIGN_R01_AR.md",
+      "sha256": "e94778ba0c8db63d628d8f0ea580c4a5d8bbd29ae0eb9f7cf50b8eae8b7778cc",
+      "status": "ASSIGNED_DESIGN_PENDING",
+      "mapProvisional": {
+        "x": 0.46,
+        "y": 0.83
+      }
+    },
+    {
+      "id": "ml10_25",
+      "title": "عهد الذاكرة",
+      "chapter": 6,
+      "batch": "B08",
+      "lead": "رواء",
+      "place": "محراب أَثْرَان الأخير",
+      "discovery": "المكتبة مفتوحة ورسالة الأسماء؛ خاتمة مستقلة.",
+      "transition": "تظهر الرسالة والنوافذ المفتوحة بعد التحقق من المنظومة؛ تعود البطلات للمختبر أو يفتح اللاعب الدفتر.",
+      "source": "ml10_25_DESIGN_R01_AR.md",
+      "sha256": "aecd2029d5b72d59c7bafaf7ea0f5cd6ee92e0b2f63bbb4bc423814d802f49a8",
+      "status": "ASSIGNED_DESIGN_PENDING",
+      "mapProvisional": {
+        "x": 0.64,
+        "y": 0.85
+      }
+    }
+  ]
+}

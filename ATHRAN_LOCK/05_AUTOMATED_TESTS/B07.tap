@@ -1,0 +1,17 @@
+✔ ml10_20 actual Host / SaveStore / Progress contract using logic-only driver (56.143665ms)
+✔ ml10_21 actual Host / SaveStore / Progress contract using logic-only driver (143.409935ms)
+✔ ml10_22 actual Host / SaveStore / Progress contract using logic-only driver (23.094566ms)
+✔ ml10_20 start, invalid save, reset, hints (9.039922ms)
+✔ ml10_21 start, invalid save, reset, hints (1.194288ms)
+✔ ml10_22 start, invalid save, reset, hints (4.297415ms)
+✔ gate legal witness + rejection + state restore (40.053537ms)
+✔ garden unique map witness and ordered waypoints (24.332919ms)
+✔ water exact mass and conservation, undo, invalid channel (32.393698ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 896.858764

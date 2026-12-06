@@ -1,0 +1,32 @@
+{
+  "stationId": "ml10_12",
+  "generationId": "0779f5cb-900b-42f7-95bd-6a780b57aa90",
+  "source": "04_ORIGINAL_ART/ml10_12/FROZEN_RECORD_NATIVE.png",
+  "sourceNativeDimensions": [
+    1254,
+    1254
+  ],
+  "sourceSha256": "9ea3da6fbd51b3edf3e1aa64c76df4c157255c72ab48ee6d56963b786d513e66",
+  "candidate": "06_ICONS/ml10_12/FROZEN_RECORD_CANDIDATE.png",
+  "candidateDimensions": [
+    1400,
+    1400
+  ],
+  "candidateSha256": "6b6257ccb4720faaa8318836c483b778d04f5816b97a3c04a74f1bc37ccf6b0d",
+  "alphaRange": [
+    0,
+    255
+  ],
+  "bounds": [
+    73,
+    94,
+    1295,
+    1317
+  ],
+  "transform": "73px transparent padding only, no resize or crop",
+  "status": "DESIGN_CANDIDATE",
+  "excludedGenerations": [
+    "64085412-78c0-4649-83e2-4d10ee6dd9f6",
+    "082a07e9-a7ad-467d-b338-082171367701"
+  ]
+}

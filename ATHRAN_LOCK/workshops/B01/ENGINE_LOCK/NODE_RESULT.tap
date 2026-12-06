@@ -1,0 +1,172 @@
+TAP version 13
+# Subtest: ml10_01 real Host state lifecycle, poses, save, progress, reopen
+ok 1 - ml10_01 real Host state lifecycle, poses, save, progress, reopen
+  ---
+  duration_ms: 224.597368
+  type: 'test'
+  ...
+# Subtest: ml10_02 real Host state lifecycle, poses, save, progress, reopen
+ok 2 - ml10_02 real Host state lifecycle, poses, save, progress, reopen
+  ---
+  duration_ms: 510.342819
+  type: 'test'
+  ...
+# Subtest: ml10_03 real Host state lifecycle, poses, save, progress, reopen
+ok 3 - ml10_03 real Host state lifecycle, poses, save, progress, reopen
+  ---
+  duration_ms: 62.710828
+  type: 'test'
+  ...
+# Subtest: real Host pending completion survives failed progress write and resolves once
+ok 4 - real Host pending completion survives failed progress write and resolves once
+  ---
+  duration_ms: 3.946982
+  type: 'test'
+  ...
+# Subtest: all 15 pose references render in actual driver markup; corresponding source files exist
+ok 5 - all 15 pose references render in actual driver markup; corresponding source files exist
+  ---
+  duration_ms: 92.484263
+  type: 'test'
+  ...
+# Subtest: actual AudioService lease, media event routing, no overlap, disposal (test media, not auditory test)
+ok 6 - actual AudioService lease, media event routing, no overlap, disposal (test media, not auditory test)
+  ---
+  duration_ms: 3.184641
+  type: 'test'
+  ...
+# Subtest: 01 initial and invalid payload
+ok 7 - 01 initial and invalid payload
+  ---
+  duration_ms: 38.62568
+  type: 'test'
+  ...
+# Subtest: 02 initial and invalid payload
+ok 8 - 02 initial and invalid payload
+  ---
+  duration_ms: 0.845739
+  type: 'test'
+  ...
+# Subtest: 03 initial and invalid payload
+ok 9 - 03 initial and invalid payload
+  ---
+  duration_ms: 0.702178
+  type: 'test'
+  ...
+# Subtest: 01 exhaustive mapping and order
+ok 10 - 01 exhaustive mapping and order
+  ---
+  duration_ms: 11.983007
+  type: 'test'
+  ...
+# Subtest: 01 witness, partial and corrupt
+ok 11 - 01 witness, partial and corrupt
+  ---
+  duration_ms: 5.415799
+  type: 'test'
+  ...
+# Subtest: 02 exhaustive reachability and no dead end
+ok 12 - 02 exhaustive reachability and no dead end
+  ---
+  duration_ms: 19.582064
+  type: 'test'
+  ...
+# Subtest: 02 witness, invalid crossing, restore
+ok 13 - 02 witness, invalid crossing, restore
+  ---
+  duration_ms: 60.038492
+  type: 'test'
+  ...
+# Subtest: 03 witness, reject overlap and early success
+ok 14 - 03 witness, reject overlap and early success
+  ---
+  duration_ms: 1.135968
+  type: 'test'
+  ...
+# Subtest: river: three illustrated platforms, four cargos, four docks; empty crossing has no loaded boat image
+ok 15 - river: three illustrated platforms, four cargos, four docks; empty crossing has no loaded boat image
+  ---
+  duration_ms: 191.164619
+  type: 'test'
+  ...
+# Subtest: river: selected load and platform are state-dependent and no cross is triggered by selection
+ok 16 - river: selected load and platform are state-dependent and no cross is triggered by selection
+  ---
+  duration_ms: 13.013544
+  type: 'test'
+  ...
+# Subtest: atlas: start has 25 coordinate cells, no revealed landmarks; compare masks only the deleted well
+ok 17 - atlas: start has 25 coordinate cells, no revealed landmarks; compare masks only the deleted well
+  ---
+  duration_ms: 33.727809
+  type: 'test'
+  ...
+# Subtest: river: three illustrated platforms, four cargos, four docks; empty crossing has no loaded boat image
+ok 18 - river: three illustrated platforms, four cargos, four docks; empty crossing has no loaded boat image
+  ---
+  duration_ms: 114.717302
+  type: 'test'
+  ...
+# Subtest: river: selected load and platform are state-dependent and no cross is triggered by selection
+ok 19 - river: selected load and platform are state-dependent and no cross is triggered by selection
+  ---
+  duration_ms: 6.133317
+  type: 'test'
+  ...
+# Subtest: atlas: start has 25 coordinate cells, no revealed landmarks; compare masks only the deleted well
+ok 20 - atlas: start has 25 coordinate cells, no revealed landmarks; compare masks only the deleted well
+  ---
+  duration_ms: 42.146237
+  type: 'test'
+  ...
+# Subtest: signal: five illustrated receivers remain empty at start and assets resolve
+ok 21 - signal: five illustrated receivers remain empty at start and assets resolve
+  ---
+  duration_ms: 6.147403
+  type: 'test'
+  ...
+# Subtest: RC06: narrow platform uses distinct raster and retains all three platform controls
+ok 22 - RC06: narrow platform uses distinct raster and retains all three platform controls
+  ---
+  duration_ms: 272.327351
+  type: 'test'
+  ...
+# Subtest: RC06: atlas uses true lighthouse tower art instead of lens proxy
+ok 23 - RC06: atlas uses true lighthouse tower art instead of lens proxy
+  ---
+  duration_ms: 28.242187
+  type: 'test'
+  ...
+# Subtest: RC07: three distinct platform rasters follow platform identities and unchanged capacities
+ok 24 - RC07: three distinct platform rasters follow platform identities and unchanged capacities
+  ---
+  duration_ms: 62.175175
+  type: 'test'
+  ...
+# Subtest: RC07: preserved source raster and runtime raster match provenance
+ok 25 - RC07: preserved source raster and runtime raster match provenance
+  ---
+  duration_ms: 22.632651
+  type: 'test'
+  ...
+# Subtest: RC08: five painted receivers, five distinct channel controls, unassigned at start
+ok 26 - RC08: five painted receivers, five distinct channel controls, unassigned at start
+  ---
+  duration_ms: 14.511537
+  type: 'test'
+  ...
+# Subtest: RC08: receiver native and runtime provenance hashes verified
+ok 27 - RC08: receiver native and runtime provenance hashes verified
+  ---
+  duration_ms: 44.379569
+  type: 'test'
+  ...
+1..27
+# tests 27
+# suites 0
+# pass 27
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1483.442431

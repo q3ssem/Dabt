@@ -1,0 +1,508 @@
+{
+  "status": "DESIGN_STUDY_NOT_RUNTIME_TEST",
+  "ml10_01": {
+    "mapping_candidates": 120,
+    "sequence_candidates": 120,
+    "combined_candidates": 14400,
+    "valid_combination_count": 1,
+    "mapping": [
+      3,
+      0,
+      4,
+      1,
+      2
+    ],
+    "sequence": [
+      2,
+      4,
+      1,
+      0,
+      3
+    ],
+    "mapping_clues": [
+      [
+        3,
+        0,
+        1
+      ],
+      [
+        4,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        4
+      ],
+      [
+        1,
+        2,
+        4
+      ],
+      [
+        1,
+        0,
+        3
+      ],
+      [
+        2,
+        3,
+        4
+      ],
+      [
+        2,
+        2,
+        4
+      ],
+      [
+        0,
+        1,
+        2
+      ]
+    ],
+    "sequence_clues": [
+      [
+        "before",
+        4,
+        1,
+        true
+      ],
+      [
+        "before",
+        0,
+        3,
+        true
+      ],
+      [
+        "gap",
+        0,
+        3,
+        1
+      ],
+      [
+        "gap",
+        1,
+        3,
+        2
+      ],
+      [
+        "gap",
+        0,
+        2,
+        3
+      ]
+    ],
+    "solutions_if_mapping_clue_removed": [
+      3,
+      3,
+      2,
+      3,
+      3,
+      2,
+      3,
+      2
+    ],
+    "solutions_if_order_clue_removed": [
+      2,
+      2,
+      3,
+      3,
+      6
+    ]
+  },
+  "ml10_02": {
+    "start": [
+      0,
+      4,
+      0
+    ],
+    "weights": [
+      1,
+      3,
+      2,
+      1
+    ],
+    "capacity_by_platform_and_departure_bank": [
+      [
+        3,
+        2
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        2,
+        3
+      ]
+    ],
+    "reachable_states": 36,
+    "directed_legal_transitions": 98,
+    "goal_states": 3,
+    "shortest_crossings": 7,
+    "shortest_paths": 30,
+    "witness": [
+      [
+        [
+          0,
+          2
+        ],
+        [
+          2,
+          5,
+          1
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          4,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          9
+        ],
+        [
+          11,
+          5,
+          1
+        ]
+      ],
+      [
+        [
+          2,
+          2
+        ],
+        [
+          9,
+          1,
+          0
+        ]
+      ],
+      [
+        [
+          1,
+          4
+        ],
+        [
+          13,
+          3,
+          1
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          13,
+          2,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          2
+        ],
+        [
+          15,
+          3,
+          1
+        ]
+      ]
+    ],
+    "rejected_examples": 4,
+    "difficulty": "UNVERIFIED",
+    "enhanced_candidate": {
+      "selected_for_review": true,
+      "start": [
+        0,
+        [
+          2,
+          0,
+          1
+        ],
+        0
+      ],
+      "platform_capacity": [
+        3,
+        4,
+        2
+      ],
+      "dock_capacity": [
+        2,
+        4,
+        2,
+        4
+      ],
+      "reachable_states": 138,
+      "directed_legal_transitions": 360,
+      "goal_states": 6,
+      "states_without_route_to_goal": 0,
+      "shortest_crossings": 7,
+      "shortest_paths": 8,
+      "witness": [
+        [
+          [
+            1,
+            4,
+            0,
+            3
+          ],
+          [
+            4,
+            [
+              2,
+              3,
+              1
+            ],
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            2,
+            0
+          ],
+          [
+            4,
+            [
+              0,
+              3,
+              1
+            ],
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            9,
+            0,
+            2
+          ],
+          [
+            13,
+            [
+              2,
+              3,
+              1
+            ],
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            2,
+            0
+          ],
+          [
+            13,
+            [
+              0,
+              3,
+              1
+            ],
+            0
+          ]
+        ],
+        [
+          [
+            2,
+            0,
+            1,
+            2
+          ],
+          [
+            13,
+            [
+              0,
+              3,
+              2
+            ],
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            0,
+            3,
+            1
+          ],
+          [
+            13,
+            [
+              0,
+              1,
+              2
+            ],
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            2,
+            1,
+            3
+          ],
+          [
+            15,
+            [
+              0,
+              3,
+              2
+            ],
+            1
+          ]
+        ]
+      ]
+    }
+  },
+  "ml10_03": {
+    "coordinates": "row southward, column eastward; 0-based",
+    "edge_clues": [
+      [
+        0,
+        "N"
+      ],
+      [
+        1,
+        "E"
+      ],
+      [
+        5,
+        "S"
+      ],
+      [
+        3,
+        "W"
+      ]
+    ],
+    "relational_clues": [
+      [
+        0,
+        3,
+        "dy",
+        2
+      ],
+      [
+        2,
+        3,
+        "dy",
+        1
+      ],
+      [
+        0,
+        1,
+        "dy",
+        1
+      ],
+      [
+        3,
+        4,
+        "diag",
+        true
+      ],
+      [
+        0,
+        2,
+        "d",
+        5
+      ],
+      [
+        4,
+        5,
+        "row",
+        true
+      ],
+      [
+        3,
+        5,
+        "col",
+        true
+      ],
+      [
+        0,
+        3,
+        "d",
+        3
+      ]
+    ],
+    "solutions": 1,
+    "solutions_when_relational_clue_removed": [
+      2,
+      2,
+      5,
+      4,
+      9,
+      4,
+      4,
+      7
+    ],
+    "witness": {
+      "lighthouse": [
+        0,
+        1
+      ],
+      "bridge": [
+        1,
+        4
+      ],
+      "store": [
+        3,
+        3
+      ],
+      "well": [
+        2,
+        0
+      ],
+      "archive": [
+        4,
+        2
+      ],
+      "gate": [
+        4,
+        0
+      ]
+    },
+    "official": {
+      "lighthouse": [
+        0,
+        1
+      ],
+      "bridge": [
+        1,
+        4
+      ],
+      "store": [
+        3,
+        3
+      ],
+      "archive": [
+        4,
+        2
+      ],
+      "gate": [
+        4,
+        0
+      ]
+    },
+    "missing": "well"
+  }
+}

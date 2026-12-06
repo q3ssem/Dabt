@@ -1,0 +1,268 @@
+TAP version 13
+# Subtest: ml10_13 actual core: five events, partial restore, win, single award, lifecycle
+ok 1 - ml10_13 actual core: five events, partial restore, win, single award, lifecycle
+  ---
+  duration_ms: 24.368792
+  type: 'test'
+  ...
+# Subtest: ml10_13 actual core: malformed save and failed reward retry
+ok 2 - ml10_13 actual core: malformed save and failed reward retry
+  ---
+  duration_ms: 5.618247
+  type: 'test'
+  ...
+# Subtest: ml10_14 actual core: five events, partial restore, win, single award, lifecycle
+ok 3 - ml10_14 actual core: five events, partial restore, win, single award, lifecycle
+  ---
+  duration_ms: 25.673452
+  type: 'test'
+  ...
+# Subtest: ml10_14 actual core: malformed save and failed reward retry
+ok 4 - ml10_14 actual core: malformed save and failed reward retry
+  ---
+  duration_ms: 7.347995
+  type: 'test'
+  ...
+# Subtest: ml10_16 actual core: five events, partial restore, win, single award, lifecycle
+ok 5 - ml10_16 actual core: five events, partial restore, win, single award, lifecycle
+  ---
+  duration_ms: 5.373627
+  type: 'test'
+  ...
+# Subtest: ml10_16 actual core: malformed save and failed reward retry
+ok 6 - ml10_16 actual core: malformed save and failed reward retry
+  ---
+  duration_ms: 3.688283
+  type: 'test'
+  ...
+# Subtest: ml10_13: actual candidate logic -> all five phases
+ok 7 - ml10_13: actual candidate logic -> all five phases
+  ---
+  duration_ms: 17.508561
+  type: 'test'
+  ...
+# Subtest: ml10_13: actual partial/success restore and invalid history
+ok 8 - ml10_13: actual partial/success restore and invalid history
+  ---
+  duration_ms: 1.766922
+  type: 'test'
+  ...
+# Subtest: ml10_14: actual candidate logic -> all five phases
+ok 9 - ml10_14: actual candidate logic -> all five phases
+  ---
+  duration_ms: 3.947517
+  type: 'test'
+  ...
+# Subtest: ml10_14: actual partial/success restore and invalid history
+ok 10 - ml10_14: actual partial/success restore and invalid history
+  ---
+  duration_ms: 6.750157
+  type: 'test'
+  ...
+# Subtest: ml10_16: actual candidate logic -> all five phases
+ok 11 - ml10_16: actual candidate logic -> all five phases
+  ---
+  duration_ms: 1.509631
+  type: 'test'
+  ...
+# Subtest: ml10_16: actual partial/success restore and invalid history
+ok 12 - ml10_16: actual partial/success restore and invalid history
+  ---
+  duration_ms: 1.629414
+  type: 'test'
+  ...
+# Subtest: shadow display matches all three engine projections and never contains witness cells
+ok 13 - shadow display matches all three engine projections and never contains witness cells
+  ---
+  duration_ms: 2.631534
+  type: 'test'
+  ...
+# Subtest: cargo clues and selectable actions match the proven constraints
+ok 14 - cargo clues and selectable actions match the proven constraints
+  ---
+  duration_ms: 18.453804
+  type: 'test'
+  ...
+# Subtest: original audio assets: 12 PCM WAV files and hashes, no silence/clipping
+ok 15 - original audio assets: 12 PCM WAV files and hashes, no silence/clipping
+  ---
+  duration_ms: 16.381049
+  type: 'test'
+  ...
+# Subtest: ml10_13: actual host + AudioService: cues, no replay on restore or repeated success, stop on close
+ok 16 - ml10_13: actual host + AudioService: cues, no replay on restore or repeated success, stop on close
+  ---
+  duration_ms: 9.492809
+  type: 'test'
+  ...
+# Subtest: ml10_14: actual host + AudioService: cues, no replay on restore or repeated success, stop on close
+ok 17 - ml10_14: actual host + AudioService: cues, no replay on restore or repeated success, stop on close
+  ---
+  duration_ms: 13.528985
+  type: 'test'
+  ...
+# Subtest: ml10_16: actual host + AudioService: cues, no replay on restore or repeated success, stop on close
+ok 18 - ml10_16: actual host + AudioService: cues, no replay on restore or repeated success, stop on close
+  ---
+  duration_ms: 6.694695
+  type: 'test'
+  ...
+# Subtest: ml10_13 START
+ok 19 - ml10_13 START
+  ---
+  duration_ms: 1.207594
+  type: 'test'
+  ...
+# Subtest: ml10_13 INTERACT
+ok 20 - ml10_13 INTERACT
+  ---
+  duration_ms: 0.156175
+  type: 'test'
+  ...
+# Subtest: ml10_13 ERROR
+ok 21 - ml10_13 ERROR
+  ---
+  duration_ms: 0.175239
+  type: 'test'
+  ...
+# Subtest: ml10_13 HINT
+ok 22 - ml10_13 HINT
+  ---
+  duration_ms: 0.14103
+  type: 'test'
+  ...
+# Subtest: ml10_13 SUCCESS
+ok 23 - ml10_13 SUCCESS
+  ---
+  duration_ms: 0.092622
+  type: 'test'
+  ...
+# Subtest: ml10_13 reset/restore
+ok 24 - ml10_13 reset/restore
+  ---
+  duration_ms: 0.156915
+  type: 'test'
+  ...
+# Subtest: ml10_13 reject false victory
+ok 25 - ml10_13 reject false victory
+  ---
+  duration_ms: 0.230962
+  type: 'test'
+  ...
+# Subtest: ml10_13 require specific hint/error
+ok 26 - ml10_13 require specific hint/error
+  ---
+  duration_ms: 0.124707
+  type: 'test'
+  ...
+# Subtest: ml10_14 START
+ok 27 - ml10_14 START
+  ---
+  duration_ms: 0.270425
+  type: 'test'
+  ...
+# Subtest: ml10_14 INTERACT
+ok 28 - ml10_14 INTERACT
+  ---
+  duration_ms: 0.317215
+  type: 'test'
+  ...
+# Subtest: ml10_14 ERROR
+ok 29 - ml10_14 ERROR
+  ---
+  duration_ms: 0.119152
+  type: 'test'
+  ...
+# Subtest: ml10_14 HINT
+ok 30 - ml10_14 HINT
+  ---
+  duration_ms: 0.11594
+  type: 'test'
+  ...
+# Subtest: ml10_14 SUCCESS
+ok 31 - ml10_14 SUCCESS
+  ---
+  duration_ms: 0.055173
+  type: 'test'
+  ...
+# Subtest: ml10_14 reset/restore
+ok 32 - ml10_14 reset/restore
+  ---
+  duration_ms: 0.095721
+  type: 'test'
+  ...
+# Subtest: ml10_14 reject false victory
+ok 33 - ml10_14 reject false victory
+  ---
+  duration_ms: 0.118912
+  type: 'test'
+  ...
+# Subtest: ml10_14 require specific hint/error
+ok 34 - ml10_14 require specific hint/error
+  ---
+  duration_ms: 0.115225
+  type: 'test'
+  ...
+# Subtest: ml10_16 START
+ok 35 - ml10_16 START
+  ---
+  duration_ms: 0.102357
+  type: 'test'
+  ...
+# Subtest: ml10_16 INTERACT
+ok 36 - ml10_16 INTERACT
+  ---
+  duration_ms: 0.042649
+  type: 'test'
+  ...
+# Subtest: ml10_16 ERROR
+ok 37 - ml10_16 ERROR
+  ---
+  duration_ms: 0.034465
+  type: 'test'
+  ...
+# Subtest: ml10_16 HINT
+ok 38 - ml10_16 HINT
+  ---
+  duration_ms: 0.032264
+  type: 'test'
+  ...
+# Subtest: ml10_16 SUCCESS
+ok 39 - ml10_16 SUCCESS
+  ---
+  duration_ms: 0.031674
+  type: 'test'
+  ...
+# Subtest: ml10_16 reset/restore
+ok 40 - ml10_16 reset/restore
+  ---
+  duration_ms: 0.038644
+  type: 'test'
+  ...
+# Subtest: ml10_16 reject false victory
+ok 41 - ml10_16 reject false victory
+  ---
+  duration_ms: 0.044478
+  type: 'test'
+  ...
+# Subtest: ml10_16 require specific hint/error
+ok 42 - ml10_16 require specific hint/error
+  ---
+  duration_ms: 0.145849
+  type: 'test'
+  ...
+# Subtest: deleted ID rejected
+ok 43 - deleted ID rejected
+  ---
+  duration_ms: 0.169086
+  type: 'test'
+  ...
+1..43
+# tests 43
+# suites 0
+# pass 43
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 269.323184

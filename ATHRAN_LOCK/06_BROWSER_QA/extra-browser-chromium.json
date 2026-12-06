@@ -1,0 +1,128 @@
+[
+  {
+    "station": "ml10_10",
+    "width": 430,
+    "engine": "chromium",
+    "coverage": "B04 browser Host fixture; tap; keyboard for native range; success; reload and station switch",
+    "status": "PASS"
+  },
+  {
+    "station": "ml10_11",
+    "width": 430,
+    "engine": "chromium",
+    "coverage": "B04 browser Host fixture; tap; keyboard for native range; success; reload and station switch",
+    "status": "PASS"
+  },
+  {
+    "station": "ml10_12",
+    "width": 430,
+    "engine": "chromium",
+    "coverage": "B04 browser Host fixture; tap; keyboard for native range; success; reload and station switch",
+    "status": "PASS"
+  },
+  {
+    "station": "ml10_10",
+    "width": 375,
+    "engine": "chromium",
+    "coverage": "B04 browser Host fixture; tap; keyboard for native range; success; reload and station switch",
+    "status": "PASS"
+  },
+  {
+    "station": "ml10_11",
+    "width": 375,
+    "engine": "chromium",
+    "coverage": "B04 browser Host fixture; tap; keyboard for native range; success; reload and station switch",
+    "status": "PASS"
+  },
+  {
+    "station": "ml10_12",
+    "width": 375,
+    "engine": "chromium",
+    "coverage": "B04 browser Host fixture; tap; keyboard for native range; success; reload and station switch",
+    "status": "PASS"
+  },
+  {
+    "station": "ml10_10",
+    "width": 390,
+    "engine": "chromium",
+    "coverage": "B04 browser Host fixture; tap; keyboard for native range; success; reload and station switch",
+    "status": "PASS"
+  },
+  {
+    "station": "ml10_11",
+    "width": 390,
+    "engine": "chromium",
+    "coverage": "B04 browser Host fixture; tap; keyboard for native range; success; reload and station switch",
+    "status": "PASS"
+  },
+  {
+    "station": "ml10_12",
+    "width": 390,
+    "engine": "chromium",
+    "coverage": "B04 browser Host fixture; tap; keyboard for native range; success; reload and station switch",
+    "status": "PASS"
+  },
+  {
+    "station": "ml10_23",
+    "width": 430,
+    "engine": "chromium",
+    "coverage": "B08 archived diagnostic UI; taps, hint, local diagnostic save/reload, reset; research outcome only",
+    "status": "PASS"
+  },
+  {
+    "station": "ml10_24",
+    "width": 430,
+    "engine": "chromium",
+    "coverage": "B08 archived diagnostic UI; taps, hint, local diagnostic save/reload, reset; research outcome only",
+    "status": "PASS"
+  },
+  {
+    "station": "ml10_25",
+    "width": 430,
+    "engine": "chromium",
+    "coverage": "B08 archived diagnostic UI; taps, hint, local diagnostic save/reload, reset; research outcome only",
+    "status": "PASS"
+  },
+  {
+    "station": "ml10_23",
+    "width": 375,
+    "engine": "chromium",
+    "coverage": "B08 archived diagnostic UI; taps, hint, local diagnostic save/reload, reset; research outcome only",
+    "status": "PASS"
+  },
+  {
+    "station": "ml10_24",
+    "width": 375,
+    "engine": "chromium",
+    "coverage": "B08 archived diagnostic UI; taps, hint, local diagnostic save/reload, reset; research outcome only",
+    "status": "PASS"
+  },
+  {
+    "station": "ml10_25",
+    "width": 375,
+    "engine": "chromium",
+    "coverage": "B08 archived diagnostic UI; taps, hint, local diagnostic save/reload, reset; research outcome only",
+    "status": "PASS"
+  },
+  {
+    "station": "ml10_23",
+    "width": 390,
+    "engine": "chromium",
+    "coverage": "B08 archived diagnostic UI; taps, hint, local diagnostic save/reload, reset; research outcome only",
+    "status": "PASS"
+  },
+  {
+    "station": "ml10_24",
+    "width": 390,
+    "engine": "chromium",
+    "coverage": "B08 archived diagnostic UI; taps, hint, local diagnostic save/reload, reset; research outcome only",
+    "status": "PASS"
+  },
+  {
+    "station": "ml10_25",
+    "width": 390,
+    "engine": "chromium",
+    "coverage": "B08 archived diagnostic UI; taps, hint, local diagnostic save/reload, reset; research outcome only",
+    "status": "PASS"
+  }
+]

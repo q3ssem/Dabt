@@ -1,0 +1,146 @@
+{
+  "assets": [
+    {
+      "asset": "05_SEPARATED_ASSETS/ml10_02/cargo_stone.webp",
+      "git_path": "treasure/art/story5/ch3_s2_piece_stone.webp",
+      "git_blob": "8eef1dc474daf9f8add850e32833fe594f068084",
+      "sha256": "94f99433f34cf6287c1fcbdb1b3208a791b66f223e79ffa6f495c60a72fcd003",
+      "dimensions": [
+        512,
+        512
+      ],
+      "source": "historical_independent_candidate",
+      "original_bytes": true
+    },
+    {
+      "asset": "05_SEPARATED_ASSETS/ml10_02/cargo_lens.webp",
+      "git_path": "treasure/art/story5/tool_lens.webp",
+      "git_blob": "80054eaa837709060229d5652ea436f19220497d",
+      "sha256": "4ca3fe13b30834175b51929de0d77cbd879a7f94570a71e8a24008dc8241e9f2",
+      "dimensions": [
+        512,
+        512
+      ],
+      "source": "historical_independent_candidate",
+      "original_bytes": true
+    },
+    {
+      "asset": "05_SEPARATED_ASSETS/ml10_02/cargo_seal.webp",
+      "git_path": "motion/revised/boards-70/aarch/seal.webp",
+      "git_blob": "8d5da78c510d4f6f4461035216f5b2c830b90be5",
+      "sha256": "ca886e1c3f03f593aa7118c6d0be92cc2d24b0b25efd186dce2ad37bcf4d7779",
+      "dimensions": [
+        125,
+        126
+      ],
+      "source": "historical_independent_candidate",
+      "original_bytes": true
+    },
+    {
+      "asset": "05_SEPARATED_ASSETS/ml10_02/empty_boat.webp",
+      "git_path": "motion/art10/river_boat.webp",
+      "git_blob": "78b86b7fdcec7272960a2d7940fbe9bd057454b9",
+      "sha256": "1de112c5a961747f9a3b183c3587d777c0e550b08d2a50516093757837d9921c",
+      "dimensions": [
+        258,
+        360
+      ],
+      "source": "historical_independent_candidate",
+      "original_bytes": true
+    },
+    {
+      "asset": "05_SEPARATED_ASSETS/ml10_01/receiver_glass.webp",
+      "git_path": "motion/revised/boards-70/pjail/lighthouse.webp",
+      "git_blob": "fe0074a80bfd343187bd552e53d4c240cbcd48a9",
+      "sha256": "682d14df0d12baeae3d52b998e579474eb6822e78a56e1a9b5347014c688671f",
+      "dimensions": [
+        123,
+        124
+      ],
+      "source": "historical_independent_candidate",
+      "original_bytes": true
+    },
+    {
+      "asset": "05_SEPARATED_ASSETS/ml10_03/landmark_bridge.png",
+      "git_path": "atheran/assets/puzzles/pz_abridge/pz_abridge_bridge_span_default.png",
+      "git_blob": "d2b89b7fc924baac2aed49d39a8c4abcf1e45d9b",
+      "sha256": "81f9187a4be56a1cdfaee5c1a5c2d0e6046ee3cd5bb822fd59530e6fd4e0184c",
+      "dimensions": [
+        256,
+        256
+      ],
+      "source": "historical_independent_candidate",
+      "original_bytes": true
+    },
+    {
+      "asset": "05_SEPARATED_ASSETS/ml10_03/landmark_store.png",
+      "git_path": "ui/designs_art/work_review/pz_aarch/archive-crate--normal.png",
+      "git_blob": "f6094076cdda1f1a0a529a25301d43887bea4e2b",
+      "sha256": "8ac60a35106f57bddf5559045797588d6592f28b5bc786af356b5a6bea5b412e",
+      "dimensions": [
+        128,
+        128
+      ],
+      "source": "historical_independent_candidate",
+      "original_bytes": true
+    },
+    {
+      "asset": "05_SEPARATED_ASSETS/ml10_03/landmark_well.webp",
+      "git_path": "motion/pirate-revised/map/well.webp",
+      "git_blob": "1c671761d2e1eaee98b72ca0cc9b4653c9a3f3a3",
+      "sha256": "6649575e00fcf0cf63ea58bd79bf081fc877c6b8e4c06f2259eff29a4dbde56b",
+      "dimensions": [
+        104,
+        126
+      ],
+      "source": "historical_independent_candidate",
+      "original_bytes": true
+    },
+    {
+      "asset": "05_SEPARATED_ASSETS/ml10_03/landmark_archive.webp",
+      "git_path": "expedition10/art/props/09-captain-journal.webp",
+      "git_blob": "7b4d3bae5200488cea4215ebd5d6a3525861aa59",
+      "sha256": "18173b5314cb7bb05565bb61cc988397476489744d5a674c2f1ff6fabae2d3f2",
+      "dimensions": [
+        512,
+        512
+      ],
+      "source": "historical_independent_candidate",
+      "original_bytes": true
+    },
+    {
+      "asset": "05_SEPARATED_ASSETS/ml10_03/landmark_gate.webp",
+      "git_path": "motion/revised/garden/gate.webp",
+      "git_blob": "776919477e9b195265c9d11373640b36b7754af3",
+      "sha256": "fcd4bd11410a17862c495d7cdc8201abc5c4586b5dfe902ec40ed2e1299fa7d3",
+      "dimensions": [
+        126,
+        107
+      ],
+      "source": "historical_independent_candidate",
+      "original_bytes": true
+    },
+    {
+      "asset": "05_SEPARATED_ASSETS/ml10_02/cargo_message.png",
+      "source": "new_image_generation",
+      "generation_id": "4dcb197e-a3c4-40ad-8f80-2dd6411e2e35",
+      "original": "04_ORIGINAL_ART/ml10_02/MESSAGE_SATCHEL_NATIVE_GENERATED.png",
+      "dimensions": [
+        1348,
+        1167
+      ],
+      "sha256": "25f1ecd2de6b22d2c969eebd90a164d3b1f70120f9efc108769f1f45eca90936",
+      "original_bytes": true
+    },
+    {
+      "asset": "05_SEPARATED_ASSETS/ml10_03/landmark_lighthouse_proxy.png",
+      "source": "RC02 lens candidate; proxy, not a tower",
+      "sha256": "6823667bf5e79f089af3644ce4418f6e548b3624b7c0ffa2eea86ae9fb5dffc9"
+    }
+  ],
+  "rejected": [
+    "7a98562c-9832-4ed5-a771-61c7b60d3c4e",
+    "d7902cd1-a597-4bb0-ab1e-42ccfa490f18"
+  ],
+  "reason": "composite/mismatched rules; not used"
+}

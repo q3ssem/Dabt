@@ -1,0 +1,46 @@
+✔ ml10_07 START (20.62676ms)
+✔ ml10_07 INTERACT (0.546062ms)
+✔ ml10_07 ERROR (0.260943ms)
+✔ ml10_07 HINT (0.208464ms)
+✔ ml10_07 SUCCESS gate (0.373686ms)
+✔ ml10_07 RESET/RESTORE (0.503221ms)
+✔ ml10_07 assets (0.325124ms)
+✔ ml10_08 START (24.607709ms)
+✔ ml10_08 INTERACT (0.35955ms)
+✔ ml10_08 ERROR (1.742855ms)
+✔ ml10_08 HINT (0.231859ms)
+✔ ml10_08 SUCCESS gate (0.165644ms)
+✔ ml10_08 RESET/RESTORE (0.116009ms)
+✔ ml10_08 assets (0.187865ms)
+✔ ml10_09 START (0.099428ms)
+✔ ml10_09 INTERACT (0.97316ms)
+✔ ml10_09 ERROR (0.281964ms)
+✔ ml10_09 HINT (0.115248ms)
+✔ ml10_09 SUCCESS gate (6.814435ms)
+✔ ml10_09 RESET/RESTORE (2.442969ms)
+✔ ml10_09 assets (0.1956ms)
+✔ Host 07 checkpoint restore lifecycle (155.966036ms)
+✔ Host 08 checkpoint restore lifecycle (21.28258ms)
+✔ Host 09 checkpoint restore lifecycle (29.354924ms)
+✔ ml10_07 start (5.927107ms)
+✔ ml10_07 reject malformed (0.377254ms)
+✔ ml10_07 witness 0 (1.317551ms)
+✔ ml10_07 illegal action unchanged (2.211412ms)
+✔ ml10_08 start (0.245985ms)
+✔ ml10_08 reject malformed (0.254631ms)
+✔ ml10_08 witness 0 (1.1584ms)
+✔ ml10_08 witness 1 (2.06811ms)
+✔ ml10_08 illegal action unchanged (0.552144ms)
+✔ ml10_09 start (0.400868ms)
+✔ ml10_09 reject malformed (0.160874ms)
+✔ ml10_09 witness 0 (0.69289ms)
+✔ ml10_09 witness 1 (0.889272ms)
+✔ ml10_09 illegal action unchanged (0.173698ms)
+ℹ tests 38
+ℹ suites 0
+ℹ pass 38
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 988.354331

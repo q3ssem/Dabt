@@ -1,0 +1,50 @@
+{
+  "station_id": "ml10_16",
+  "name_ar": "إذن الرحلة الأخيرة",
+  "batch": "B05",
+  "observed_evidence_ar": "259200 حالة تشمل اختيار الوثيقة؛ حل واحد",
+  "remaining_ar": "تثبيت التصميم ودمج البطاقات والسحب",
+  "recommendation": "RECOVER_CANDIDATE_AND_LOCK_CONTRACT",
+  "engine": "logic/rules.mjs",
+  "state_schema_and_rules": "logic/rules.mjs",
+  "level_data": "logic",
+  "solution_validation_and_hints": "logic/rules.mjs",
+  "save_restore_and_host_adapter": "integration",
+  "tests": "tests",
+  "logical_runtime_id": "pz_ml10_16",
+  "qa_ids_are_isolated": true,
+  "engine_status": "ENGINE_VERIFIED",
+  "verification_scope": "recovered workshop rules and executable candidate",
+  "design_status": "SPECIFICATION_PENDING",
+  "host_status": "HOST_INTEGRATION_PENDING",
+  "art_status": "ASSET_BINDING_REVIEW",
+  "difficulty": "D8_PLAYER_EVIDENCE_UNMEASURED",
+  "handoff": "READY_FOR_CLAUDE",
+  "asset_bindings": [
+    {
+      "id": "ml10_16/shipping_card",
+      "status": "ACCEPTED_CANDIDATE",
+      "path": "B05/ml10_16/shipping_card.png"
+    },
+    {
+      "id": "ml10_16/dock",
+      "status": "ACCEPTED_CANDIDATE",
+      "path": "B05/ml10_16/dock.png"
+    },
+    {
+      "id": "ml10_16/stamp",
+      "status": "ACCEPTED_CANDIDATE",
+      "path": "B05/ml10_16/stamp.png"
+    },
+    {
+      "id": "ml10_16/icon",
+      "status": "NEEDS_REFINEMENT",
+      "path": "B05/ml10_16/icon.png"
+    },
+    {
+      "id": "ml10_16/historical_character_transfer",
+      "status": "ACCEPTED_CANDIDATE",
+      "path": "B05/ml10_16/historical_character_transfer.png"
+    }
+  ]
+}

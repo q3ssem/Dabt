@@ -1,0 +1,45 @@
+{
+  "station_scope": [
+    "ml10_04",
+    "ml10_05",
+    "ml10_06"
+  ],
+  "character_portraits_verified": 3,
+  "historical_pose_files_recovered": 0,
+  "pose_status": "BLOCKED_NETWORK_DNS_BINARY_NOT_PACKAGED",
+  "icon_candidate": {
+    "stationId": "ml10_04",
+    "size": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "alpha_min_max": [
+      0,
+      255
+    ],
+    "transparent_fraction": 0.5551161323636771,
+    "visible_bbox_margin_px_threshold32": [
+      12,
+      11,
+      13,
+      19
+    ],
+    "sha256": "37eefaccfbcc83ec9548aab00a8fa07d43ea522adbb5e0741691587a09a420da",
+    "source": "Image generation, native output; unchanged pixels",
+    "status": "ART_CANDIDATE_MARGIN_REVIEW"
+  },
+  "remaining_icons": [
+    "ml10_05",
+    "ml10_06"
+  ],
+  "rejected_generated_sheets": 3,
+  "rejection_reason": "Composite sheets not usable as individual sprites; some depict wrong mechanics or leader; no cropping allowed.",
+  "original_audio_candidates": 18,
+  "audio_listening": "NOT_EXECUTED",
+  "runtime_integration": "NOT_EXECUTED",
+  "final_art": "INCOMPLETE",
+  "piece_sprites": "NOT_GENERATED",
+  "board_art": "NOT_GENERATED",
+  "concepts": "NOT_BROWSER_EVIDENCE"
+}

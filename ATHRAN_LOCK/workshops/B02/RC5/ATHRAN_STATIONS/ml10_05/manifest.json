@@ -1,0 +1,41 @@
+{
+ "id": "ml10_05",
+ "engineId": "athran.ml10_05",
+ "version": "1.0.0-rc5",
+ "title": "أصوات من أزمنة مختلفة",
+ "leader": "ورد",
+ "status": "SOLVER_VERIFIED (engine only; no view/art binding yet)",
+ "source": {
+  "package": "MINDLAB6_DRAGONWAR3_B02_DESIGN_REVIEW_DRAFT.zip (Drive 1TGqZcwTOurdsgBJbIUpx5MdjTc8WuamM)",
+  "designCard": "01_DESIGN_CARDS/ml10_05.md",
+  "designCardSha256": "10b9f61763d5368227eb008bd5bc39d27a33586f53e89d9eb826c99ab72ba32e",
+  "logic": {
+   "levels.mjs": "dcd6a5b21d5e0100720b84df85120aaa858d74e3fd08bbcdb37a8be08eae57a1",
+   "rules.mjs": "f6a11ea3891ae64cf6c74619eb09f1793a79c50be44ad6a0f28e1377601c328f",
+   "engine.mjs": "6066f0f865f73d7fbd1057be28269ed7ac81825b0d9c5bb0bc63e8a472fa5407",
+   "engine.test.mjs": "e1e38a5656d8aff9087d1ffb95989d13a89a31ac168be6d25f27b3c18e1dc734"
+  },
+  "proof": "INTERNAL_LOGIC_REPORT.json",
+  "proofSha256": "4815f830da3130534d391b0e1de35eec0c31dbb94471ced7489bbb494519587f"
+ },
+ "files": {
+  "level.mjs": "679e532a0a27977e2018a151c9f058d557e1e1e0a9cf49a4754461afb7c36bee",
+  "rules.mjs": "6d9a6af1a1cbd9131013cf4dc99465628f49b0650f5841ba7dcdbd89117addef",
+  "engine.mjs": "a4166d14ac5e4f30aa28deccce64ec6f0e787c6e1af3a775d7c59507545a39bc",
+  "engine.test.mjs": "a20d8fe3d1c18f440c2356bd2f0405ba75b9f315e8a0cb85f51a16308232a026"
+ },
+ "dependsOn": [],
+ "changesFromSource": [
+  "split shared rules/levels into this station only",
+  "save schema includes engine id + version",
+  "hint tiers 2/3 point to the current failing/unresolved record and the pieces it reads (no values)",
+  "destroy() lifecycle",
+  "exhaustive uniqueness test"
+ ],
+ "notCovered": [
+  "view and touch input",
+  "SACRED ALPHA art binding",
+  "host/progress/receipt integration",
+  "browser tests"
+ ]
+}

@@ -1,0 +1,50 @@
+{
+  "station_id": "ml10_02",
+  "name_ar": "عبور الشهادة",
+  "batch": "B01",
+  "observed_evidence_ar": "حصر العبور والحركات غير القانونية",
+  "remaining_ar": "استرداد ودمج واختبار العبور",
+  "recommendation": "RECOVER_EXISTING",
+  "engine": "03_SOURCE_CODE/ml10_02/logic.js",
+  "state_schema_and_rules": "03_SOURCE_CODE/ml10_02/logic.js",
+  "level_data": "02_LOGIC_AND_LEVELS",
+  "solution_validation_and_hints": "03_SOURCE_CODE/ml10_02/logic.js",
+  "save_restore_and_host_adapter": "03_SOURCE_CODE/HOST_FIXTURE",
+  "tests": "09_TEST_REPORTS",
+  "logical_runtime_id": "pz_ml10_02",
+  "qa_ids_are_isolated": true,
+  "engine_status": "ENGINE_VERIFIED",
+  "verification_scope": "recovered workshop rules and executable candidate",
+  "design_status": "ARCHIVED_DESIGN_MATCH",
+  "host_status": "HOST_INTEGRATION_PENDING",
+  "art_status": "ASSET_BINDING_REVIEW",
+  "difficulty": "D8_PLAYER_EVIDENCE_UNMEASURED",
+  "handoff": "READY_FOR_CLAUDE",
+  "asset_bindings": [
+    {
+      "id": "ml10_02/cargo_stone",
+      "status": "ACCEPTED_CANDIDATE",
+      "path": "B01/ml10_02/cargo_stone.png"
+    },
+    {
+      "id": "ml10_02/cargo_lens",
+      "status": "ACCEPTED_CANDIDATE",
+      "path": "B01/ml10_02/cargo_lens.png"
+    },
+    {
+      "id": "ml10_02/cargo_seal",
+      "status": "ACCEPTED_CANDIDATE",
+      "path": "B01/ml10_02/cargo_seal.png"
+    },
+    {
+      "id": "ml10_02/empty_boat",
+      "status": "ACCEPTED_CANDIDATE",
+      "path": "B01/ml10_02/empty_boat.png"
+    },
+    {
+      "id": "ml10_02/edge_environment",
+      "status": "ACCEPTED_CANDIDATE",
+      "path": "B01/ml10_02/edge_environment.png"
+    }
+  ]
+}

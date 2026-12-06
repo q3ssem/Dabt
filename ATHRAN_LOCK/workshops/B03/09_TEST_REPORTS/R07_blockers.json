@@ -1,0 +1,27 @@
+{
+  "status": "LOGIC_TESTED / OFFLINE_TOUCH_VERIFIED; CHARACTER_ASSETS_RESTORED; NOT PRODUCTION COMPLETE",
+  "rejectedArt": {
+    "file": "a_highly_detailed_graphical_collage_poster_prese.png",
+    "sha256": "668f5ed3b7b1f04e16c9598e512721e04107eeef21ebdb69bcd40d72b8f4620a",
+    "reason": "Composite with invented completion evidence, wrong characters and wrong board rules; not used as a runtime asset or evidence."
+  },
+  "remaining": [
+    "Final board / interactive piece / environmental original artwork not successfully generated.",
+    "HTTP navigation ERR_BLOCKED_BY_ADMINISTRATOR",
+    "WebKit executable missing",
+    "Native browser storage not tested",
+    "Physical iPhone not tested",
+    "Human audio listening and D8 calibration not performed",
+    "Owner and independent QA approval pending"
+  ],
+  "resolved": [
+    "18 original historical character assets exact Git blobs restored; 15 pose mappings verified.",
+    "Three station leaders use historical sprites for five real gameplay states.",
+    "Chromium offline actual media play/stop events passed 3/3."
+  ],
+  "transportDocs": [
+    "1sm4akcOPIxWvzLOMjM_vfrlshvxZBMdNF4iPX5e-28g",
+    "1wJfHZChAoyM0TjmFM3XP6o_Jaazki6cAUJstWofGvtU",
+    "1aHwiUgZCX2EEV26jmH2PJfcZDuUrpooFTjU8nUi9dKk"
+  ]
+}

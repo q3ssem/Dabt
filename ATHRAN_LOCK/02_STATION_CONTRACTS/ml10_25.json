@@ -1,0 +1,41 @@
+{
+  "station_id": "ml10_25",
+  "name_ar": "عهد الذاكرة",
+  "batch": "B08",
+  "observed_evidence_ar": "3840 تكوينًا؛ 3 حلول للنموذج الأولي",
+  "remaining_ar": "شرط شاهدين مستقلين غير مكتمل؛ لا نجاح إنتاجي",
+  "recommendation": "RECOVER_AND_COMPLETE_RULES",
+  "engine": "src/logic/rules.mjs",
+  "state_schema_and_rules": "src/logic/rules.mjs",
+  "level_data": "src/logic/level.mjs",
+  "solution_validation_and_hints": "src/logic/rules.mjs",
+  "save_restore_and_host_adapter": "src/logic/host-adapter.mjs",
+  "tests": "tests",
+  "logical_runtime_id": "pz_ml10_25",
+  "qa_ids_are_isolated": true,
+  "engine_status": "SPECIFICATION_PENDING",
+  "verification_scope": "prototype research only",
+  "design_status": "SPECIFICATION_PENDING",
+  "host_status": "HOST_INTEGRATION_PENDING",
+  "art_status": "ART_CONTRACT_PENDING",
+  "difficulty": "D8_PLAYER_EVIDENCE_UNMEASURED",
+  "handoff": "READY_FOR_CLAUDE",
+  "asset_bindings": [
+    {
+      "id": "ml10_25/icon",
+      "status": "BLOCKED",
+      "path": "B08/ml10_25/icon.png"
+    },
+    {
+      "id": "ml10_25/board_and_pieces",
+      "status": "BLOCKED",
+      "path": "B08/ml10_25/board_and_pieces.png"
+    },
+    {
+      "id": "ml10_25/historical_character_transfer",
+      "status": "ACCEPTED_CANDIDATE",
+      "path": "B08/ml10_25/historical_character_transfer.png"
+    }
+  ],
+  "production_win": "disabled"
+}

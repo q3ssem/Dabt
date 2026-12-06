@@ -1,0 +1,118 @@
+TAP version 13
+# Subtest: ml10_01 real Host state lifecycle, poses, save, progress, reopen
+ok 1 - ml10_01 real Host state lifecycle, poses, save, progress, reopen
+  ---
+  duration_ms: 15.513809
+  type: 'test'
+  ...
+# Subtest: ml10_02 real Host state lifecycle, poses, save, progress, reopen
+ok 2 - ml10_02 real Host state lifecycle, poses, save, progress, reopen
+  ---
+  duration_ms: 75.958639
+  type: 'test'
+  ...
+# Subtest: ml10_03 real Host state lifecycle, poses, save, progress, reopen
+ok 3 - ml10_03 real Host state lifecycle, poses, save, progress, reopen
+  ---
+  duration_ms: 27.868041
+  type: 'test'
+  ...
+# Subtest: real Host pending completion survives failed progress write and resolves once
+ok 4 - real Host pending completion survives failed progress write and resolves once
+  ---
+  duration_ms: 2.003116
+  type: 'test'
+  ...
+# Subtest: all 15 pose references render in actual driver markup; corresponding source files exist
+ok 5 - all 15 pose references render in actual driver markup; corresponding source files exist
+  ---
+  duration_ms: 20.425545
+  type: 'test'
+  ...
+# Subtest: actual AudioService lease, media event routing, no overlap, disposal (test media, not auditory test)
+ok 6 - actual AudioService lease, media event routing, no overlap, disposal (test media, not auditory test)
+  ---
+  duration_ms: 4.128407
+  type: 'test'
+  ...
+# Subtest: 01 initial and invalid payload
+ok 7 - 01 initial and invalid payload
+  ---
+  duration_ms: 1.690275
+  type: 'test'
+  ...
+# Subtest: 02 initial and invalid payload
+ok 8 - 02 initial and invalid payload
+  ---
+  duration_ms: 0.49171
+  type: 'test'
+  ...
+# Subtest: 03 initial and invalid payload
+ok 9 - 03 initial and invalid payload
+  ---
+  duration_ms: 0.266772
+  type: 'test'
+  ...
+# Subtest: 01 exhaustive mapping and order
+ok 10 - 01 exhaustive mapping and order
+  ---
+  duration_ms: 0.840315
+  type: 'test'
+  ...
+# Subtest: 01 witness, partial and corrupt
+ok 11 - 01 witness, partial and corrupt
+  ---
+  duration_ms: 0.421445
+  type: 'test'
+  ...
+# Subtest: 02 exhaustive reachability and no dead end
+ok 12 - 02 exhaustive reachability and no dead end
+  ---
+  duration_ms: 1.191765
+  type: 'test'
+  ...
+# Subtest: 02 witness, invalid crossing, restore
+ok 13 - 02 witness, invalid crossing, restore
+  ---
+  duration_ms: 1.00957
+  type: 'test'
+  ...
+# Subtest: 03 witness, reject overlap and early success
+ok 14 - 03 witness, reject overlap and early success
+  ---
+  duration_ms: 0.516207
+  type: 'test'
+  ...
+# Subtest: river: three illustrated platforms, four cargos, four docks; empty crossing has no loaded boat image
+ok 15 - river: three illustrated platforms, four cargos, four docks; empty crossing has no loaded boat image
+  ---
+  duration_ms: 17.339859
+  type: 'test'
+  ...
+# Subtest: river: selected load and platform are state-dependent and no cross is triggered by selection
+ok 16 - river: selected load and platform are state-dependent and no cross is triggered by selection
+  ---
+  duration_ms: 0.928618
+  type: 'test'
+  ...
+# Subtest: atlas: start has 25 coordinate cells, no revealed landmarks; compare masks only the deleted well
+ok 17 - atlas: start has 25 coordinate cells, no revealed landmarks; compare masks only the deleted well
+  ---
+  duration_ms: 10.971229
+  type: 'test'
+  ...
+# Subtest: signal: five illustrated receivers remain empty at start and assets resolve
+ok 18 - signal: five illustrated receivers remain empty at start and assets resolve
+  ---
+  duration_ms: 0.842489
+  type: 'test'
+  ...
+1..18
+# tests 18
+# suites 0
+# pass 18
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 205.591004

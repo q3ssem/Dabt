@@ -1,0 +1,25 @@
+{
+  "batch": "B02",
+  "files": [
+    "03_SOURCE_CODE/logic/engine.test.mjs",
+    "03_SOURCE_CODE/qa/host.test.mjs",
+    "03_SOURCE_CODE/qa/integration.test.mjs",
+    "03_SOURCE_CODE/qa/presentation.test.mjs",
+    "RC5/ATHRAN_STATIONS/ml10_04/engine.test.mjs",
+    "RC5/ATHRAN_STATIONS/ml10_05/engine.test.mjs",
+    "RC5/ATHRAN_STATIONS/ml10_06/engine.test.mjs",
+    "RC5/ATHRAN_STATIONS/save-validation.test.mjs"
+  ],
+  "exit": 0,
+  "baseline": {
+    "tests": 22,
+    "pass": 22,
+    "fail": 0,
+    "skipped": 0
+  },
+  "scope": "BASELINE_PLUS_RC5",
+  "tests": 46,
+  "pass": 46,
+  "fail": 0,
+  "skipped": 0
+}

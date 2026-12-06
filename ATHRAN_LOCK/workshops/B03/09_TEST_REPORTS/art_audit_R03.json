@@ -1,0 +1,112 @@
+[
+  {
+    "source": "a_clean_high_resolution_transparent_png_illustrat.png",
+    "file": "04_ORIGINAL_ART/REJECTED_GENERATIONS_NOT_RUNTIME/a_clean_high_resolution_transparent_png_illustrat.png",
+    "dimensions": [
+      2172,
+      724
+    ],
+    "mode": "RGBA",
+    "alphaMin": 0,
+    "alphaMax": 255,
+    "clearFraction": 0.40309552516711944,
+    "opaqueBoundingBox": [
+      61,
+      11,
+      2155,
+      709
+    ],
+    "minOpaqueMargin": 11,
+    "sha256": "651182271e06ffa8de44cc0c39bfe9a3d9b980dbb5caed9f5a6e2cdce38e685a",
+    "status": "REJECTED_NOT_RUNTIME",
+    "reason": "Combined icons or inaccurate composite layout with invented completion labels/characters. Not browser evidence. No cropping."
+  },
+  {
+    "source": "a_clean_png_composition_with_transparent_backgroun.png",
+    "file": "04_ORIGINAL_ART/REJECTED_GENERATIONS_NOT_RUNTIME/a_clean_png_composition_with_transparent_backgroun.png",
+    "dimensions": [
+      2172,
+      724
+    ],
+    "mode": "RGBA",
+    "alphaMin": 0,
+    "alphaMax": 255,
+    "clearFraction": 0.4359731591424763,
+    "opaqueBoundingBox": [
+      113,
+      13,
+      2129,
+      703
+    ],
+    "minOpaqueMargin": 13,
+    "sha256": "d63d2f1336c920a94d2c33ded1283db9bf42ef90fa8c2d227326ea271c46ca8d",
+    "status": "REJECTED_NOT_RUNTIME",
+    "reason": "Combined icons or inaccurate composite layout with invented completion labels/characters. Not browser evidence. No cropping."
+  },
+  {
+    "source": "a_detailed_composite_game_ui_triptych_image_three.png",
+    "file": "04_ORIGINAL_ART/REJECTED_GENERATIONS_NOT_RUNTIME/a_detailed_composite_game_ui_triptych_image_three.png",
+    "dimensions": [
+      1199,
+      1312
+    ],
+    "mode": "RGBA",
+    "alphaMin": 0,
+    "alphaMax": 255,
+    "clearFraction": 0.0005657661872698794,
+    "opaqueBoundingBox": [
+      0,
+      7,
+      1199,
+      1304
+    ],
+    "minOpaqueMargin": 0,
+    "sha256": "b5b5a42988a86455e89a4e9db6899f83d4273e727d6ddd9731da638f10f917c0",
+    "status": "REJECTED_NOT_RUNTIME",
+    "reason": "Combined icons or inaccurate composite layout with invented completion labels/characters. Not browser evidence. No cropping."
+  },
+  {
+    "source": "a_detailed_consistent_triple_panel_game_ui_collag.png",
+    "file": "04_ORIGINAL_ART/REJECTED_GENERATIONS_NOT_RUNTIME/a_detailed_consistent_triple_panel_game_ui_collag.png",
+    "dimensions": [
+      1199,
+      1312
+    ],
+    "mode": "RGBA",
+    "alphaMin": 0,
+    "alphaMax": 255,
+    "clearFraction": 0.0020119662727069304,
+    "opaqueBoundingBox": [
+      5,
+      7,
+      1195,
+      1302
+    ],
+    "minOpaqueMargin": 4,
+    "sha256": "069eaafed993978b3537787b156fe88cb43b2d2a252df8a9bcc91f6eb76a4c9c",
+    "status": "REJECTED_NOT_RUNTIME",
+    "reason": "Combined icons or inaccurate composite layout with invented completion labels/characters. Not browser evidence. No cropping."
+  },
+  {
+    "source": "a_detailed_watercolor_ink_illustration_on_a_transp.png",
+    "file": "06_ICONS/ml10_07/CANDIDATE_ORIGINAL.png",
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "alphaMin": 0,
+    "alphaMax": 255,
+    "clearFraction": 0.5391989652251551,
+    "opaqueBoundingBox": [
+      162,
+      8,
+      1093,
+      1222
+    ],
+    "minOpaqueMargin": 8,
+    "sha256": "97ced476096c6a3b0d7c8b4178973c043153280228a6b528a5cecb869cdcae38",
+    "status": "CANDIDATE_MARGIN_REVIEW",
+    "reason": "Near edge: 8 px opaque top margin. Preserve native pixels; no crop/upscale."
+  }
+]

@@ -1,0 +1,21 @@
+[
+  {
+    "station": "ml10_01",
+    "generated_id": "6edad969-e1bc-4816-a259-f2b661fe6cd1",
+    "native": "04_ORIGINAL_ART/ml10_01/RECEIVER_NATIVE_GENERATED.png",
+    "runtime": "05_SEPARATED_ASSETS/ml10_01/receiver_brass.png",
+    "dimensions": [
+      1312,
+      1199
+    ],
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "transparent_pixels": 868597,
+    "native_sha256": "d7eb86077b6cabb95c7a5474480b81cbaa6ac3257cb2cf15b51efdb2cd5e5dfb",
+    "runtime_sha256": "c7fc064b2fcb2e2f54d25d58aed1536687c140385de0d96bd3724798ca6f0a7e",
+    "processing": "Removed detached alpha components smaller than 64 pixels; no resize or drawing",
+    "role": "Five receivers use the same mechanical receiver design; existing frequency plate temporary raster retained."
+  }
+]

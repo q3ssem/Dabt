@@ -1,0 +1,35 @@
+{
+  "station_id": "ml10_10",
+  "name_ar": "بوابة القراءة المنفصلة",
+  "batch": "B04",
+  "observed_evidence_ar": "تحقق الدارة و64 حالة؛ مضيف وحفظ",
+  "remaining_ar": "دمج الأصول واختبار الدارة",
+  "recommendation": "RECOVER_EXISTING",
+  "engine": "03_SOURCE_CODE/logic.mjs",
+  "state_schema_and_rules": "03_SOURCE_CODE/logic.mjs",
+  "level_data": "B04_PREPRODUCTION/02_LOGIC_AND_LEVELS",
+  "solution_validation_and_hints": "03_SOURCE_CODE/logic.mjs",
+  "save_restore_and_host_adapter": "03_SOURCE_CODE",
+  "tests": "09_TEST_REPORTS",
+  "logical_runtime_id": "pz_ml10_10",
+  "qa_ids_are_isolated": true,
+  "engine_status": "ENGINE_VERIFIED",
+  "verification_scope": "recovered workshop rules and executable candidate",
+  "design_status": "ARCHIVED_DESIGN_MATCH",
+  "host_status": "HOST_INTEGRATION_PENDING",
+  "art_status": "ASSET_BINDING_REVIEW",
+  "difficulty": "D8_PLAYER_EVIDENCE_UNMEASURED",
+  "handoff": "READY_FOR_CLAUDE",
+  "asset_bindings": [
+    {
+      "id": "ml10_10/socket",
+      "status": "ACCEPTED_CANDIDATE",
+      "path": "B04/ml10_10/socket.png"
+    },
+    {
+      "id": "ml10_10/board_base",
+      "status": "ACCEPTED_CANDIDATE",
+      "path": "B04/ml10_10/board_base.png"
+    }
+  ]
+}

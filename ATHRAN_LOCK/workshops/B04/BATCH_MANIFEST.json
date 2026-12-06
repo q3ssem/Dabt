@@ -1,0 +1,24 @@
+{
+  "revision": "R08",
+  "batch": "B04",
+  "status": "ART_INTEGRATED_PROVISIONAL_HOST_NODE_TESTED_BROWSER_BLOCKED",
+  "stations": [
+    "ml10_10",
+    "ml10_11",
+    "ml10_12"
+  ],
+  "engineTests": {
+    "passed": 60,
+    "failed": 0,
+    "note": "57 regression + 3 presentation/action tests in Node DOM doubles"
+  },
+  "browser": "BLOCKED Chromium HTTP policy; WebKit missing; physical iPhone NOT_EXECUTED",
+  "integration": "HOST_CONTRACT_NODE_TESTED; FULL_BROWSER_INTEGRATION_NOT_EXECUTED",
+  "art": "3 independent generated icons + 1 new relay + 2 provisional reused board assets; final board art not complete",
+  "audio": "15 short original cues + 3 original ambient loops; signal tested; listening NOT_EXECUTED",
+  "difficulty": "D8_TARGET_UNVERIFIED",
+  "ownerApproval": "PENDING",
+  "previous": "R07 preserved; 64 unchanged assets/core/logic files verified",
+  "assetCount": 21,
+  "coreFilesVerified": 6
+}

@@ -1,0 +1,26 @@
+{
+  "preservedR05FilesVerified": 34,
+  "rejectedGenerations": [
+    {
+      "file": "a_detailed_cinematic_promotional_collage_produc.png",
+      "sha256": "5a236f08c0b124406e198e5e76f0d81e4822aaa0d37183bb5e44986b4606ce19",
+      "reason": "Composite, invented character art and/or misleading completion labels; not used."
+    },
+    {
+      "file": "a_richly_detailed_fantasy_game_design_presentation.png",
+      "sha256": "cd825e1fdb2c21e55d05117f9ca95698f4b8adce86ed7afc84563adc867f42d6",
+      "reason": "Composite, invented character art and/or misleading completion labels; not used."
+    }
+  ],
+  "blocked": [
+    "Original separate pose/full image bytes: raw.githubusercontent.com DNS failed; prior exact Git blob refs retained",
+    "Final independent board, pieces, edges artwork not generated successfully",
+    "HTTP Chromium ERR_BLOCKED_BY_ADMINISTRATOR",
+    "WebKit NOT_EXECUTED",
+    "Physical iPhone NOT_EXECUTED",
+    "Native browser storage NOT_EXECUTED",
+    "Audio actual listening NOT_EXECUTED",
+    "D8 human calibration and owner approval PENDING"
+  ],
+  "status": "LOGIC_TESTED / OFFLINE_TOUCH_VERIFIED; NOT PRODUCTION COMPLETE"
+}

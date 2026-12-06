@@ -1,0 +1,1682 @@
+[
+  {
+    "station_id": "ml10_01",
+    "name_ar": "مرصد الرسائل المطفأة",
+    "batch": "B01",
+    "rules": "ENGINE_VERIFIED",
+    "source_scope": "recovered workshop rules and executable candidate",
+    "proof": "Historical signal proof and witness replay",
+    "design": "ARCHIVED_DESIGN_MATCH",
+    "official_host": "HOST_INTEGRATION_PENDING",
+    "art": "ASSET_BINDING_REVIEW",
+    "difficulty": "D8_PLAYER_EVIDENCE_UNMEASURED",
+    "claude": "READY_FOR_CLAUDE",
+    "browser": [
+      {
+        "engine": "chromium",
+        "css_width": 430,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Historical full Host fixture over loopback HTTP, touch path and console"
+      },
+      {
+        "engine": "chromium",
+        "css_width": 390,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Historical full Host fixture over loopback HTTP, touch path and console"
+      },
+      {
+        "engine": "chromium",
+        "css_width": 375,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Historical full Host fixture over loopback HTTP, touch path and console"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 430,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Historical full Host fixture over loopback HTTP, touch path and console"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 390,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Historical full Host fixture over loopback HTTP, touch path and console"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 375,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Historical full Host fixture over loopback HTTP, touch path and console"
+      }
+    ],
+    "independently_checked_axes": {
+      "state_move_and_win": "PACK_NODE_TESTS; mathematical evidence where specified",
+      "hints_and_retry": "WORKSHOP_BEHAVIOR; no empirical difficulty verification",
+      "restore_and_corruption": "WORKSHOP_NODE_TESTS and browser fixture save paths; RC5/B08 explicit sparse regression",
+      "exiting_and_rewards": "WORKSHOP_HOST where exercised; B08 23–24 pinned Host Node, 25 disabled",
+      "solution_privacy": "Internal test witnesses separated; verify production import graph and bundle before integration"
+    }
+  },
+  {
+    "station_id": "ml10_02",
+    "name_ar": "عبور الشهادة",
+    "batch": "B01",
+    "rules": "ENGINE_VERIFIED",
+    "source_scope": "recovered workshop rules and executable candidate",
+    "proof": "Historical legal reachability and forbidden transitions proof",
+    "design": "ARCHIVED_DESIGN_MATCH",
+    "official_host": "HOST_INTEGRATION_PENDING",
+    "art": "ASSET_BINDING_REVIEW",
+    "difficulty": "D8_PLAYER_EVIDENCE_UNMEASURED",
+    "claude": "READY_FOR_CLAUDE",
+    "browser": [
+      {
+        "engine": "chromium",
+        "css_width": 430,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Historical full Host fixture over loopback HTTP, touch path and console"
+      },
+      {
+        "engine": "chromium",
+        "css_width": 390,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Historical full Host fixture over loopback HTTP, touch path and console"
+      },
+      {
+        "engine": "chromium",
+        "css_width": 375,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Historical full Host fixture over loopback HTTP, touch path and console"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 430,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Historical full Host fixture over loopback HTTP, touch path and console"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 390,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Historical full Host fixture over loopback HTTP, touch path and console"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 375,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Historical full Host fixture over loopback HTTP, touch path and console"
+      }
+    ],
+    "independently_checked_axes": {
+      "state_move_and_win": "PACK_NODE_TESTS; mathematical evidence where specified",
+      "hints_and_retry": "WORKSHOP_BEHAVIOR; no empirical difficulty verification",
+      "restore_and_corruption": "WORKSHOP_NODE_TESTS and browser fixture save paths; RC5/B08 explicit sparse regression",
+      "exiting_and_rewards": "WORKSHOP_HOST where exercised; B08 23–24 pinned Host Node, 25 disabled",
+      "solution_privacy": "Internal test witnesses separated; verify production import graph and bundle before integration"
+    }
+  },
+  {
+    "station_id": "ml10_03",
+    "name_ar": "أطلس الحذف",
+    "batch": "B01",
+    "rules": "ENGINE_VERIFIED",
+    "source_scope": "recovered workshop rules and executable candidate",
+    "proof": "Historical ledger witness and clue validation",
+    "design": "ARCHIVED_DESIGN_MATCH",
+    "official_host": "HOST_INTEGRATION_PENDING",
+    "art": "ASSET_BINDING_REVIEW",
+    "difficulty": "D8_PLAYER_EVIDENCE_UNMEASURED",
+    "claude": "READY_FOR_CLAUDE",
+    "browser": [
+      {
+        "engine": "chromium",
+        "css_width": 430,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Historical full Host fixture over loopback HTTP, touch path and console"
+      },
+      {
+        "engine": "chromium",
+        "css_width": 390,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Historical full Host fixture over loopback HTTP, touch path and console"
+      },
+      {
+        "engine": "chromium",
+        "css_width": 375,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Historical full Host fixture over loopback HTTP, touch path and console"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 430,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Historical full Host fixture over loopback HTTP, touch path and console"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 390,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Historical full Host fixture over loopback HTTP, touch path and console"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 375,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Historical full Host fixture over loopback HTTP, touch path and console"
+      }
+    ],
+    "independently_checked_axes": {
+      "state_move_and_win": "PACK_NODE_TESTS; mathematical evidence where specified",
+      "hints_and_retry": "WORKSHOP_BEHAVIOR; no empirical difficulty verification",
+      "restore_and_corruption": "WORKSHOP_NODE_TESTS and browser fixture save paths; RC5/B08 explicit sparse regression",
+      "exiting_and_rewards": "WORKSHOP_HOST where exercised; B08 23–24 pinned Host Node, 25 disabled",
+      "solution_privacy": "Internal test witnesses separated; verify production import graph and bundle before integration"
+    }
+  },
+  {
+    "station_id": "ml10_04",
+    "name_ar": "أثقال البراءة",
+    "batch": "B02",
+    "rules": "ENGINE_VERIFIED",
+    "source_scope": "recovered workshop rules and executable candidate",
+    "proof": "Unique; original proof and selected RC5 solve replay",
+    "design": "ARCHIVED_DESIGN_MATCH",
+    "official_host": "HOST_INTEGRATION_PENDING",
+    "art": "ASSET_BINDING_REVIEW",
+    "difficulty": "D8_PLAYER_EVIDENCE_UNMEASURED",
+    "claude": "READY_FOR_CLAUDE",
+    "browser": [
+      {
+        "engine": "chromium",
+        "css_width": 430,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "RC5-selected engines with WIP09 renderer, archived Host, touch, invalid action, save/reload, cleanup and single QA reward"
+      },
+      {
+        "engine": "chromium",
+        "css_width": 390,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "RC5-selected engines with WIP09 renderer, archived Host, touch, invalid action, save/reload, cleanup and single QA reward"
+      },
+      {
+        "engine": "chromium",
+        "css_width": 375,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "RC5-selected engines with WIP09 renderer, archived Host, touch, invalid action, save/reload, cleanup and single QA reward"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 430,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "RC5-selected engines with WIP09 renderer, archived Host, touch, invalid action, save/reload, cleanup and single QA reward"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 390,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "RC5-selected engines with WIP09 renderer, archived Host, touch, invalid action, save/reload, cleanup and single QA reward"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 375,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "RC5-selected engines with WIP09 renderer, archived Host, touch, invalid action, save/reload, cleanup and single QA reward"
+      }
+    ],
+    "independently_checked_axes": {
+      "state_move_and_win": "PACK_NODE_TESTS; mathematical evidence where specified",
+      "hints_and_retry": "WORKSHOP_BEHAVIOR; no empirical difficulty verification",
+      "restore_and_corruption": "WORKSHOP_NODE_TESTS and browser fixture save paths; RC5/B08 explicit sparse regression",
+      "exiting_and_rewards": "WORKSHOP_HOST where exercised; B08 23–24 pinned Host Node, 25 disabled",
+      "solution_privacy": "Internal test witnesses separated; verify production import graph and bundle before integration"
+    }
+  },
+  {
+    "station_id": "ml10_05",
+    "name_ar": "أصوات من أزمنة مختلفة",
+    "batch": "B02",
+    "rules": "ENGINE_VERIFIED",
+    "source_scope": "recovered workshop rules and executable candidate",
+    "proof": "Unique; original proof and selected RC5 solve replay",
+    "design": "ARCHIVED_DESIGN_MATCH",
+    "official_host": "HOST_INTEGRATION_PENDING",
+    "art": "ASSET_BINDING_REVIEW",
+    "difficulty": "D8_PLAYER_EVIDENCE_UNMEASURED",
+    "claude": "READY_FOR_CLAUDE",
+    "browser": [
+      {
+        "engine": "chromium",
+        "css_width": 430,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "RC5-selected engines with WIP09 renderer, archived Host, touch, invalid action, save/reload, cleanup and single QA reward"
+      },
+      {
+        "engine": "chromium",
+        "css_width": 390,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "RC5-selected engines with WIP09 renderer, archived Host, touch, invalid action, save/reload, cleanup and single QA reward"
+      },
+      {
+        "engine": "chromium",
+        "css_width": 375,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "RC5-selected engines with WIP09 renderer, archived Host, touch, invalid action, save/reload, cleanup and single QA reward"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 430,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "RC5-selected engines with WIP09 renderer, archived Host, touch, invalid action, save/reload, cleanup and single QA reward"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 390,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "RC5-selected engines with WIP09 renderer, archived Host, touch, invalid action, save/reload, cleanup and single QA reward"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 375,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "RC5-selected engines with WIP09 renderer, archived Host, touch, invalid action, save/reload, cleanup and single QA reward"
+      }
+    ],
+    "independently_checked_axes": {
+      "state_move_and_win": "PACK_NODE_TESTS; mathematical evidence where specified",
+      "hints_and_retry": "WORKSHOP_BEHAVIOR; no empirical difficulty verification",
+      "restore_and_corruption": "WORKSHOP_NODE_TESTS and browser fixture save paths; RC5/B08 explicit sparse regression",
+      "exiting_and_rewards": "WORKSHOP_HOST where exercised; B08 23–24 pinned Host Node, 25 disabled",
+      "solution_privacy": "Internal test witnesses separated; verify production import graph and bundle before integration"
+    }
+  },
+  {
+    "station_id": "ml10_06",
+    "name_ar": "عينا الشاهد",
+    "batch": "B02",
+    "rules": "ENGINE_VERIFIED",
+    "source_scope": "recovered workshop rules and executable candidate",
+    "proof": "Unique; original proof and selected RC5 solve replay",
+    "design": "ARCHIVED_DESIGN_MATCH",
+    "official_host": "HOST_INTEGRATION_PENDING",
+    "art": "ASSET_BINDING_REVIEW",
+    "difficulty": "D8_PLAYER_EVIDENCE_UNMEASURED",
+    "claude": "READY_FOR_CLAUDE",
+    "browser": [
+      {
+        "engine": "chromium",
+        "css_width": 430,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "RC5-selected engines with WIP09 renderer, archived Host, touch, invalid action, save/reload, cleanup and single QA reward"
+      },
+      {
+        "engine": "chromium",
+        "css_width": 390,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "RC5-selected engines with WIP09 renderer, archived Host, touch, invalid action, save/reload, cleanup and single QA reward"
+      },
+      {
+        "engine": "chromium",
+        "css_width": 375,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "RC5-selected engines with WIP09 renderer, archived Host, touch, invalid action, save/reload, cleanup and single QA reward"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 430,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "RC5-selected engines with WIP09 renderer, archived Host, touch, invalid action, save/reload, cleanup and single QA reward"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 390,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "RC5-selected engines with WIP09 renderer, archived Host, touch, invalid action, save/reload, cleanup and single QA reward"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 375,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "RC5-selected engines with WIP09 renderer, archived Host, touch, invalid action, save/reload, cleanup and single QA reward"
+      }
+    ],
+    "independently_checked_axes": {
+      "state_move_and_win": "PACK_NODE_TESTS; mathematical evidence where specified",
+      "hints_and_retry": "WORKSHOP_BEHAVIOR; no empirical difficulty verification",
+      "restore_and_corruption": "WORKSHOP_NODE_TESTS and browser fixture save paths; RC5/B08 explicit sparse regression",
+      "exiting_and_rewards": "WORKSHOP_HOST where exercised; B08 23–24 pinned Host Node, 25 disabled",
+      "solution_privacy": "Internal test witnesses separated; verify production import graph and bundle before integration"
+    }
+  },
+  {
+    "station_id": "ml10_07",
+    "name_ar": "سجل الساعات المبدلة",
+    "batch": "B03",
+    "rules": "ENGINE_VERIFIED",
+    "source_scope": "recovered workshop rules and executable candidate",
+    "proof": "Unique candidate",
+    "design": "ARCHIVED_DESIGN_MATCH",
+    "official_host": "HOST_INTEGRATION_PENDING",
+    "art": "ASSET_BINDING_REVIEW",
+    "difficulty": "D8_PLAYER_EVIDENCE_UNMEASURED",
+    "claude": "READY_FOR_CLAUDE",
+    "browser": [
+      {
+        "engine": "chromium",
+        "css_width": 430,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Archived offline live browser presentation with fixture storage, real interaction, both outcomes where legal, disposal and single QA reward; touch drag and cancellation (Chromium), mouse drag (WebKit)"
+      },
+      {
+        "engine": "chromium",
+        "css_width": 390,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Archived offline live browser presentation with fixture storage, real interaction, both outcomes where legal, disposal and single QA reward; touch drag and cancellation (Chromium), mouse drag (WebKit)"
+      },
+      {
+        "engine": "chromium",
+        "css_width": 375,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Archived offline live browser presentation with fixture storage, real interaction, both outcomes where legal, disposal and single QA reward; touch drag and cancellation (Chromium), mouse drag (WebKit)"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 430,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Archived offline live browser presentation with fixture storage, real interaction, both outcomes where legal, disposal and single QA reward; touch drag and cancellation (Chromium), mouse drag (WebKit)"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 390,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Archived offline live browser presentation with fixture storage, real interaction, both outcomes where legal, disposal and single QA reward; touch drag and cancellation (Chromium), mouse drag (WebKit)"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 375,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Archived offline live browser presentation with fixture storage, real interaction, both outcomes where legal, disposal and single QA reward; touch drag and cancellation (Chromium), mouse drag (WebKit)"
+      }
+    ],
+    "independently_checked_axes": {
+      "state_move_and_win": "PACK_NODE_TESTS; mathematical evidence where specified",
+      "hints_and_retry": "WORKSHOP_BEHAVIOR; no empirical difficulty verification",
+      "restore_and_corruption": "WORKSHOP_NODE_TESTS and browser fixture save paths; RC5/B08 explicit sparse regression",
+      "exiting_and_rewards": "WORKSHOP_HOST where exercised; B08 23–24 pinned Host Node, 25 disabled",
+      "solution_privacy": "Internal test witnesses separated; verify production import graph and bundle before integration"
+    }
+  },
+  {
+    "station_id": "ml10_08",
+    "name_ar": "طرق النجاة",
+    "batch": "B03",
+    "rules": "ENGINE_VERIFIED",
+    "source_scope": "recovered workshop rules and executable candidate",
+    "proof": "Two valid candidates by design",
+    "design": "ARCHIVED_DESIGN_MATCH",
+    "official_host": "HOST_INTEGRATION_PENDING",
+    "art": "ASSET_BINDING_REVIEW",
+    "difficulty": "D8_PLAYER_EVIDENCE_UNMEASURED",
+    "claude": "READY_FOR_CLAUDE",
+    "browser": [
+      {
+        "engine": "chromium",
+        "css_width": 430,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Archived offline live browser presentation with fixture storage, real interaction, both outcomes where legal, disposal and single QA reward; touch drag and cancellation (Chromium), mouse drag (WebKit)"
+      },
+      {
+        "engine": "chromium",
+        "css_width": 390,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Archived offline live browser presentation with fixture storage, real interaction, both outcomes where legal, disposal and single QA reward; touch drag and cancellation (Chromium), mouse drag (WebKit)"
+      },
+      {
+        "engine": "chromium",
+        "css_width": 375,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Archived offline live browser presentation with fixture storage, real interaction, both outcomes where legal, disposal and single QA reward; touch drag and cancellation (Chromium), mouse drag (WebKit)"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 430,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Archived offline live browser presentation with fixture storage, real interaction, both outcomes where legal, disposal and single QA reward; touch drag and cancellation (Chromium), mouse drag (WebKit)"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 390,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Archived offline live browser presentation with fixture storage, real interaction, both outcomes where legal, disposal and single QA reward; touch drag and cancellation (Chromium), mouse drag (WebKit)"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 375,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Archived offline live browser presentation with fixture storage, real interaction, both outcomes where legal, disposal and single QA reward; touch drag and cancellation (Chromium), mouse drag (WebKit)"
+      }
+    ],
+    "independently_checked_axes": {
+      "state_move_and_win": "PACK_NODE_TESTS; mathematical evidence where specified",
+      "hints_and_retry": "WORKSHOP_BEHAVIOR; no empirical difficulty verification",
+      "restore_and_corruption": "WORKSHOP_NODE_TESTS and browser fixture save paths; RC5/B08 explicit sparse regression",
+      "exiting_and_rewards": "WORKSHOP_HOST where exercised; B08 23–24 pinned Host Node, 25 disabled",
+      "solution_privacy": "Internal test witnesses separated; verify production import graph and bundle before integration"
+    }
+  },
+  {
+    "station_id": "ml10_09",
+    "name_ar": "فهرس الشهادات",
+    "batch": "B03",
+    "rules": "ENGINE_VERIFIED",
+    "source_scope": "recovered workshop rules and executable candidate",
+    "proof": "Two valid candidates by design",
+    "design": "ARCHIVED_DESIGN_MATCH",
+    "official_host": "HOST_INTEGRATION_PENDING",
+    "art": "ASSET_BINDING_REVIEW",
+    "difficulty": "D8_PLAYER_EVIDENCE_UNMEASURED",
+    "claude": "READY_FOR_CLAUDE",
+    "browser": [
+      {
+        "engine": "chromium",
+        "css_width": 430,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Archived offline live browser presentation with fixture storage, real interaction, both outcomes where legal, disposal and single QA reward; touch drag and cancellation (Chromium), mouse drag (WebKit)"
+      },
+      {
+        "engine": "chromium",
+        "css_width": 390,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Archived offline live browser presentation with fixture storage, real interaction, both outcomes where legal, disposal and single QA reward; touch drag and cancellation (Chromium), mouse drag (WebKit)"
+      },
+      {
+        "engine": "chromium",
+        "css_width": 375,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Archived offline live browser presentation with fixture storage, real interaction, both outcomes where legal, disposal and single QA reward; touch drag and cancellation (Chromium), mouse drag (WebKit)"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 430,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Archived offline live browser presentation with fixture storage, real interaction, both outcomes where legal, disposal and single QA reward; touch drag and cancellation (Chromium), mouse drag (WebKit)"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 390,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Archived offline live browser presentation with fixture storage, real interaction, both outcomes where legal, disposal and single QA reward; touch drag and cancellation (Chromium), mouse drag (WebKit)"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 375,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Archived offline live browser presentation with fixture storage, real interaction, both outcomes where legal, disposal and single QA reward; touch drag and cancellation (Chromium), mouse drag (WebKit)"
+      }
+    ],
+    "independently_checked_axes": {
+      "state_move_and_win": "PACK_NODE_TESTS; mathematical evidence where specified",
+      "hints_and_retry": "WORKSHOP_BEHAVIOR; no empirical difficulty verification",
+      "restore_and_corruption": "WORKSHOP_NODE_TESTS and browser fixture save paths; RC5/B08 explicit sparse regression",
+      "exiting_and_rewards": "WORKSHOP_HOST where exercised; B08 23–24 pinned Host Node, 25 disabled",
+      "solution_privacy": "Internal test witnesses separated; verify production import graph and bundle before integration"
+    }
+  },
+  {
+    "station_id": "ml10_10",
+    "name_ar": "بوابة القراءة المنفصلة",
+    "batch": "B04",
+    "rules": "ENGINE_VERIFIED",
+    "source_scope": "recovered workshop rules and executable candidate",
+    "proof": "64 states; candidate checked",
+    "design": "ARCHIVED_DESIGN_MATCH",
+    "official_host": "HOST_INTEGRATION_PENDING",
+    "art": "ASSET_BINDING_REVIEW",
+    "difficulty": "D8_PLAYER_EVIDENCE_UNMEASURED",
+    "claude": "READY_FOR_CLAUDE",
+    "browser": [
+      {
+        "engine": "chromium",
+        "css_width": 430,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "B04 browser Host fixture; tap; keyboard for native range; success; reload and station switch"
+      },
+      {
+        "engine": "chromium",
+        "css_width": 390,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "B04 browser Host fixture; tap; keyboard for native range; success; reload and station switch"
+      },
+      {
+        "engine": "chromium",
+        "css_width": 375,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "B04 browser Host fixture; tap; keyboard for native range; success; reload and station switch"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 430,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "B04 browser Host fixture; tap; keyboard for native range; success; reload and station switch"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 390,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "B04 browser Host fixture; tap; keyboard for native range; success; reload and station switch"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 375,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "B04 browser Host fixture; tap; keyboard for native range; success; reload and station switch"
+      }
+    ],
+    "independently_checked_axes": {
+      "state_move_and_win": "PACK_NODE_TESTS; mathematical evidence where specified",
+      "hints_and_retry": "WORKSHOP_BEHAVIOR; no empirical difficulty verification",
+      "restore_and_corruption": "WORKSHOP_NODE_TESTS and browser fixture save paths; RC5/B08 explicit sparse regression",
+      "exiting_and_rewards": "WORKSHOP_HOST where exercised; B08 23–24 pinned Host Node, 25 disabled",
+      "solution_privacy": "Internal test witnesses separated; verify production import graph and bundle before integration"
+    }
+  },
+  {
+    "station_id": "ml10_11",
+    "name_ar": "قنوات الورشتين",
+    "batch": "B04",
+    "rules": "ENGINE_VERIFIED",
+    "source_scope": "recovered workshop rules and executable candidate",
+    "proof": "Conservation and declared candidate replay",
+    "design": "ARCHIVED_DESIGN_MATCH",
+    "official_host": "HOST_INTEGRATION_PENDING",
+    "art": "ASSET_BINDING_REVIEW",
+    "difficulty": "D8_PLAYER_EVIDENCE_UNMEASURED",
+    "claude": "READY_FOR_CLAUDE",
+    "browser": [
+      {
+        "engine": "chromium",
+        "css_width": 430,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "B04 browser Host fixture; tap; keyboard for native range; success; reload and station switch"
+      },
+      {
+        "engine": "chromium",
+        "css_width": 390,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "B04 browser Host fixture; tap; keyboard for native range; success; reload and station switch"
+      },
+      {
+        "engine": "chromium",
+        "css_width": 375,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "B04 browser Host fixture; tap; keyboard for native range; success; reload and station switch"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 430,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "B04 browser Host fixture; tap; keyboard for native range; success; reload and station switch"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 390,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "B04 browser Host fixture; tap; keyboard for native range; success; reload and station switch"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 375,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "B04 browser Host fixture; tap; keyboard for native range; success; reload and station switch"
+      }
+    ],
+    "independently_checked_axes": {
+      "state_move_and_win": "PACK_NODE_TESTS; mathematical evidence where specified",
+      "hints_and_retry": "WORKSHOP_BEHAVIOR; no empirical difficulty verification",
+      "restore_and_corruption": "WORKSHOP_NODE_TESTS and browser fixture save paths; RC5/B08 explicit sparse regression",
+      "exiting_and_rewards": "WORKSHOP_HOST where exercised; B08 23–24 pinned Host Node, 25 disabled",
+      "solution_privacy": "Internal test witnesses separated; verify production import graph and bundle before integration"
+    }
+  },
+  {
+    "station_id": "ml10_12",
+    "name_ar": "طريق السجل الهش",
+    "batch": "B04",
+    "rules": "ENGINE_VERIFIED",
+    "source_scope": "recovered workshop rules and executable candidate",
+    "proof": "Forbidden cells/weight and candidate replay",
+    "design": "ARCHIVED_DESIGN_MATCH",
+    "official_host": "HOST_INTEGRATION_PENDING",
+    "art": "ASSET_BINDING_REVIEW",
+    "difficulty": "D8_PLAYER_EVIDENCE_UNMEASURED",
+    "claude": "READY_FOR_CLAUDE",
+    "browser": [
+      {
+        "engine": "chromium",
+        "css_width": 430,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "B04 browser Host fixture; tap; keyboard for native range; success; reload and station switch"
+      },
+      {
+        "engine": "chromium",
+        "css_width": 390,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "B04 browser Host fixture; tap; keyboard for native range; success; reload and station switch"
+      },
+      {
+        "engine": "chromium",
+        "css_width": 375,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "B04 browser Host fixture; tap; keyboard for native range; success; reload and station switch"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 430,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "B04 browser Host fixture; tap; keyboard for native range; success; reload and station switch"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 390,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "B04 browser Host fixture; tap; keyboard for native range; success; reload and station switch"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 375,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "B04 browser Host fixture; tap; keyboard for native range; success; reload and station switch"
+      }
+    ],
+    "independently_checked_axes": {
+      "state_move_and_win": "PACK_NODE_TESTS; mathematical evidence where specified",
+      "hints_and_retry": "WORKSHOP_BEHAVIOR; no empirical difficulty verification",
+      "restore_and_corruption": "WORKSHOP_NODE_TESTS and browser fixture save paths; RC5/B08 explicit sparse regression",
+      "exiting_and_rewards": "WORKSHOP_HOST where exercised; B08 23–24 pinned Host Node, 25 disabled",
+      "solution_privacy": "Internal test witnesses separated; verify production import graph and bundle before integration"
+    }
+  },
+  {
+    "station_id": "ml10_13",
+    "name_ar": "درس الحارس المستقل",
+    "batch": "B05",
+    "rules": "ENGINE_VERIFIED",
+    "source_scope": "recovered workshop rules and executable candidate",
+    "proof": "617 states; one winning opening",
+    "design": "SPECIFICATION_PENDING",
+    "official_host": "HOST_INTEGRATION_PENDING",
+    "art": "ASSET_BINDING_REVIEW",
+    "difficulty": "D8_PLAYER_EVIDENCE_UNMEASURED",
+    "claude": "READY_FOR_CLAUDE",
+    "browser": [
+      {
+        "engine": "chromium",
+        "css_width": 430,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Archived functional-candidate UI over loopback HTTP; touch replay, local restore and progress"
+      },
+      {
+        "engine": "chromium",
+        "css_width": 390,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Archived functional-candidate UI over loopback HTTP; touch replay, local restore and progress"
+      },
+      {
+        "engine": "chromium",
+        "css_width": 375,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Archived functional-candidate UI over loopback HTTP; touch replay, local restore and progress"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 430,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Archived functional-candidate UI over loopback HTTP; touch replay, local restore and progress"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 390,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Archived functional-candidate UI over loopback HTTP; touch replay, local restore and progress"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 375,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Archived functional-candidate UI over loopback HTTP; touch replay, local restore and progress"
+      }
+    ],
+    "independently_checked_axes": {
+      "state_move_and_win": "PACK_NODE_TESTS; mathematical evidence where specified",
+      "hints_and_retry": "WORKSHOP_BEHAVIOR; no empirical difficulty verification",
+      "restore_and_corruption": "WORKSHOP_NODE_TESTS and browser fixture save paths; RC5/B08 explicit sparse regression",
+      "exiting_and_rewards": "WORKSHOP_HOST where exercised; B08 23–24 pinned Host Node, 25 disabled",
+      "solution_privacy": "Internal test witnesses separated; verify production import graph and bundle before integration"
+    }
+  },
+  {
+    "station_id": "ml10_14",
+    "name_ar": "محاكاة الشاهد الغائب",
+    "batch": "B05",
+    "rules": "ENGINE_VERIFIED",
+    "source_scope": "recovered workshop rules and executable candidate",
+    "proof": "43,758 candidates; one solution",
+    "design": "SPECIFICATION_PENDING",
+    "official_host": "HOST_INTEGRATION_PENDING",
+    "art": "ART_CONTRACT_PENDING",
+    "difficulty": "D8_PLAYER_EVIDENCE_UNMEASURED",
+    "claude": "READY_FOR_CLAUDE",
+    "browser": [
+      {
+        "engine": "chromium",
+        "css_width": 430,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Archived functional-candidate UI over loopback HTTP; touch replay, local restore and progress"
+      },
+      {
+        "engine": "chromium",
+        "css_width": 390,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Archived functional-candidate UI over loopback HTTP; touch replay, local restore and progress"
+      },
+      {
+        "engine": "chromium",
+        "css_width": 375,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Archived functional-candidate UI over loopback HTTP; touch replay, local restore and progress"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 430,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Archived functional-candidate UI over loopback HTTP; touch replay, local restore and progress"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 390,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Archived functional-candidate UI over loopback HTTP; touch replay, local restore and progress"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 375,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Archived functional-candidate UI over loopback HTTP; touch replay, local restore and progress"
+      }
+    ],
+    "independently_checked_axes": {
+      "state_move_and_win": "PACK_NODE_TESTS; mathematical evidence where specified",
+      "hints_and_retry": "WORKSHOP_BEHAVIOR; no empirical difficulty verification",
+      "restore_and_corruption": "WORKSHOP_NODE_TESTS and browser fixture save paths; RC5/B08 explicit sparse regression",
+      "exiting_and_rewards": "WORKSHOP_HOST where exercised; B08 23–24 pinned Host Node, 25 disabled",
+      "solution_privacy": "Internal test witnesses separated; verify production import graph and bundle before integration"
+    }
+  },
+  {
+    "station_id": "ml10_16",
+    "name_ar": "إذن الرحلة الأخيرة",
+    "batch": "B05",
+    "rules": "ENGINE_VERIFIED",
+    "source_scope": "recovered workshop rules and executable candidate",
+    "proof": "259,200 cases; one solution",
+    "design": "SPECIFICATION_PENDING",
+    "official_host": "HOST_INTEGRATION_PENDING",
+    "art": "ASSET_BINDING_REVIEW",
+    "difficulty": "D8_PLAYER_EVIDENCE_UNMEASURED",
+    "claude": "READY_FOR_CLAUDE",
+    "browser": [
+      {
+        "engine": "chromium",
+        "css_width": 430,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Archived functional-candidate UI over loopback HTTP; touch replay, local restore and progress"
+      },
+      {
+        "engine": "chromium",
+        "css_width": 390,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Archived functional-candidate UI over loopback HTTP; touch replay, local restore and progress"
+      },
+      {
+        "engine": "chromium",
+        "css_width": 375,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Archived functional-candidate UI over loopback HTTP; touch replay, local restore and progress"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 430,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Archived functional-candidate UI over loopback HTTP; touch replay, local restore and progress"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 390,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Archived functional-candidate UI over loopback HTTP; touch replay, local restore and progress"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 375,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Archived functional-candidate UI over loopback HTTP; touch replay, local restore and progress"
+      }
+    ],
+    "independently_checked_axes": {
+      "state_move_and_win": "PACK_NODE_TESTS; mathematical evidence where specified",
+      "hints_and_retry": "WORKSHOP_BEHAVIOR; no empirical difficulty verification",
+      "restore_and_corruption": "WORKSHOP_NODE_TESTS and browser fixture save paths; RC5/B08 explicit sparse regression",
+      "exiting_and_rewards": "WORKSHOP_HOST where exercised; B08 23–24 pinned Host Node, 25 disabled",
+      "solution_privacy": "Internal test witnesses separated; verify production import graph and bundle before integration"
+    }
+  },
+  {
+    "station_id": "ml10_17",
+    "name_ar": "ساعتان لرواية واحدة",
+    "batch": "B06",
+    "rules": "ENGINE_VERIFIED",
+    "source_scope": "recovered workshop rules and executable candidate",
+    "proof": "Independent timing/phase candidate verifier",
+    "design": "ARCHIVED_DESIGN_MATCH",
+    "official_host": "HOST_INTEGRATION_PENDING",
+    "art": "ASSET_BINDING_REVIEW",
+    "difficulty": "D8_PLAYER_EVIDENCE_UNMEASURED",
+    "claude": "READY_FOR_CLAUDE",
+    "browser": [
+      {
+        "engine": "chromium",
+        "css_width": 430,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Archived Host touch fixture over loopback HTTP; pointer interaction, hint/error, finish, reopen and dedupe; CDP touch gestures (Chromium), mouse pointer gestures (WebKit)"
+      },
+      {
+        "engine": "chromium",
+        "css_width": 390,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Archived Host touch fixture over loopback HTTP; pointer interaction, hint/error, finish, reopen and dedupe; CDP touch gestures (Chromium), mouse pointer gestures (WebKit)"
+      },
+      {
+        "engine": "chromium",
+        "css_width": 375,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Archived Host touch fixture over loopback HTTP; pointer interaction, hint/error, finish, reopen and dedupe; CDP touch gestures (Chromium), mouse pointer gestures (WebKit)"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 430,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Archived Host touch fixture over loopback HTTP; pointer interaction, hint/error, finish, reopen and dedupe; CDP touch gestures (Chromium), mouse pointer gestures (WebKit)"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 390,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Archived Host touch fixture over loopback HTTP; pointer interaction, hint/error, finish, reopen and dedupe; CDP touch gestures (Chromium), mouse pointer gestures (WebKit)"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 375,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Archived Host touch fixture over loopback HTTP; pointer interaction, hint/error, finish, reopen and dedupe; CDP touch gestures (Chromium), mouse pointer gestures (WebKit)"
+      }
+    ],
+    "independently_checked_axes": {
+      "state_move_and_win": "PACK_NODE_TESTS; mathematical evidence where specified",
+      "hints_and_retry": "WORKSHOP_BEHAVIOR; no empirical difficulty verification",
+      "restore_and_corruption": "WORKSHOP_NODE_TESTS and browser fixture save paths; RC5/B08 explicit sparse regression",
+      "exiting_and_rewards": "WORKSHOP_HOST where exercised; B08 23–24 pinned Host Node, 25 disabled",
+      "solution_privacy": "Internal test witnesses separated; verify production import graph and bundle before integration"
+    }
+  },
+  {
+    "station_id": "ml10_18",
+    "name_ar": "الرقيم المتعدد",
+    "batch": "B06",
+    "rules": "ENGINE_VERIFIED",
+    "source_scope": "recovered workshop rules and executable candidate",
+    "proof": "13,824 arrangements; one solution",
+    "design": "ARCHIVED_DESIGN_MATCH",
+    "official_host": "HOST_INTEGRATION_PENDING",
+    "art": "ASSET_BINDING_REVIEW",
+    "difficulty": "D8_PLAYER_EVIDENCE_UNMEASURED",
+    "claude": "READY_FOR_CLAUDE",
+    "browser": [
+      {
+        "engine": "chromium",
+        "css_width": 430,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Archived Host touch fixture over loopback HTTP; pointer interaction, hint/error, finish, reopen and dedupe; CDP touch gestures (Chromium), mouse pointer gestures (WebKit)"
+      },
+      {
+        "engine": "chromium",
+        "css_width": 390,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Archived Host touch fixture over loopback HTTP; pointer interaction, hint/error, finish, reopen and dedupe; CDP touch gestures (Chromium), mouse pointer gestures (WebKit)"
+      },
+      {
+        "engine": "chromium",
+        "css_width": 375,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Archived Host touch fixture over loopback HTTP; pointer interaction, hint/error, finish, reopen and dedupe; CDP touch gestures (Chromium), mouse pointer gestures (WebKit)"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 430,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Archived Host touch fixture over loopback HTTP; pointer interaction, hint/error, finish, reopen and dedupe; CDP touch gestures (Chromium), mouse pointer gestures (WebKit)"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 390,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Archived Host touch fixture over loopback HTTP; pointer interaction, hint/error, finish, reopen and dedupe; CDP touch gestures (Chromium), mouse pointer gestures (WebKit)"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 375,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Archived Host touch fixture over loopback HTTP; pointer interaction, hint/error, finish, reopen and dedupe; CDP touch gestures (Chromium), mouse pointer gestures (WebKit)"
+      }
+    ],
+    "independently_checked_axes": {
+      "state_move_and_win": "PACK_NODE_TESTS; mathematical evidence where specified",
+      "hints_and_retry": "WORKSHOP_BEHAVIOR; no empirical difficulty verification",
+      "restore_and_corruption": "WORKSHOP_NODE_TESTS and browser fixture save paths; RC5/B08 explicit sparse regression",
+      "exiting_and_rewards": "WORKSHOP_HOST where exercised; B08 23–24 pinned Host Node, 25 disabled",
+      "solution_privacy": "Internal test witnesses separated; verify production import graph and bundle before integration"
+    }
+  },
+  {
+    "station_id": "ml10_19",
+    "name_ar": "رافعة الأصل المفقود",
+    "batch": "B06",
+    "rules": "ENGINE_VERIFIED",
+    "source_scope": "recovered workshop rules and executable candidate",
+    "proof": "Reachability and load safety constraints; accepted witness",
+    "design": "ARCHIVED_DESIGN_MATCH",
+    "official_host": "HOST_INTEGRATION_PENDING",
+    "art": "ASSET_BINDING_REVIEW",
+    "difficulty": "D8_PLAYER_EVIDENCE_UNMEASURED",
+    "claude": "READY_FOR_CLAUDE",
+    "browser": [
+      {
+        "engine": "chromium",
+        "css_width": 430,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Archived Host touch fixture over loopback HTTP; pointer interaction, hint/error, finish, reopen and dedupe; CDP touch gestures (Chromium), mouse pointer gestures (WebKit)"
+      },
+      {
+        "engine": "chromium",
+        "css_width": 390,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Archived Host touch fixture over loopback HTTP; pointer interaction, hint/error, finish, reopen and dedupe; CDP touch gestures (Chromium), mouse pointer gestures (WebKit)"
+      },
+      {
+        "engine": "chromium",
+        "css_width": 375,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Archived Host touch fixture over loopback HTTP; pointer interaction, hint/error, finish, reopen and dedupe; CDP touch gestures (Chromium), mouse pointer gestures (WebKit)"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 430,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Archived Host touch fixture over loopback HTTP; pointer interaction, hint/error, finish, reopen and dedupe; CDP touch gestures (Chromium), mouse pointer gestures (WebKit)"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 390,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Archived Host touch fixture over loopback HTTP; pointer interaction, hint/error, finish, reopen and dedupe; CDP touch gestures (Chromium), mouse pointer gestures (WebKit)"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 375,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Archived Host touch fixture over loopback HTTP; pointer interaction, hint/error, finish, reopen and dedupe; CDP touch gestures (Chromium), mouse pointer gestures (WebKit)"
+      }
+    ],
+    "independently_checked_axes": {
+      "state_move_and_win": "PACK_NODE_TESTS; mathematical evidence where specified",
+      "hints_and_retry": "WORKSHOP_BEHAVIOR; no empirical difficulty verification",
+      "restore_and_corruption": "WORKSHOP_NODE_TESTS and browser fixture save paths; RC5/B08 explicit sparse regression",
+      "exiting_and_rewards": "WORKSHOP_HOST where exercised; B08 23–24 pinned Host Node, 25 disabled",
+      "solution_privacy": "Internal test witnesses separated; verify production import graph and bundle before integration"
+    }
+  },
+  {
+    "station_id": "ml10_20",
+    "name_ar": "ممر الإذن",
+    "batch": "B07",
+    "rules": "ENGINE_VERIFIED",
+    "source_scope": "recovered workshop rules and executable candidate",
+    "proof": "Legal constructive witness",
+    "design": "ARCHIVED_DESIGN_MATCH",
+    "official_host": "HOST_INTEGRATION_PENDING",
+    "art": "ASSET_BINDING_REVIEW",
+    "difficulty": "D8_PLAYER_EVIDENCE_UNMEASURED",
+    "claude": "READY_FOR_CLAUDE",
+    "browser": [
+      {
+        "engine": "chromium",
+        "css_width": 430,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "R01 Host candidate plus recovered original character poses; touch, invalid state, replay, persistence and single QA reward"
+      },
+      {
+        "engine": "chromium",
+        "css_width": 390,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "R01 Host candidate plus recovered original character poses; touch, invalid state, replay, persistence and single QA reward"
+      },
+      {
+        "engine": "chromium",
+        "css_width": 375,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "R01 Host candidate plus recovered original character poses; touch, invalid state, replay, persistence and single QA reward"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 430,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "R01 Host candidate plus recovered original character poses; touch, invalid state, replay, persistence and single QA reward"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 390,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "R01 Host candidate plus recovered original character poses; touch, invalid state, replay, persistence and single QA reward"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 375,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "R01 Host candidate plus recovered original character poses; touch, invalid state, replay, persistence and single QA reward"
+      }
+    ],
+    "independently_checked_axes": {
+      "state_move_and_win": "PACK_NODE_TESTS; mathematical evidence where specified",
+      "hints_and_retry": "WORKSHOP_BEHAVIOR; no empirical difficulty verification",
+      "restore_and_corruption": "WORKSHOP_NODE_TESTS and browser fixture save paths; RC5/B08 explicit sparse regression",
+      "exiting_and_rewards": "WORKSHOP_HOST where exercised; B08 23–24 pinned Host Node, 25 disabled",
+      "solution_privacy": "Internal test witnesses separated; verify production import graph and bundle before integration"
+    }
+  },
+  {
+    "station_id": "ml10_21",
+    "name_ar": "حديقة الإشارات المتبادلة",
+    "batch": "B07",
+    "rules": "ENGINE_VERIFIED",
+    "source_scope": "recovered workshop rules and executable candidate",
+    "proof": "Unique map witness and ordered legal waypoints",
+    "design": "ARCHIVED_DESIGN_MATCH",
+    "official_host": "HOST_INTEGRATION_PENDING",
+    "art": "ASSET_BINDING_REVIEW",
+    "difficulty": "D8_PLAYER_EVIDENCE_UNMEASURED",
+    "claude": "READY_FOR_CLAUDE",
+    "browser": [
+      {
+        "engine": "chromium",
+        "css_width": 430,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "R01 Host candidate plus recovered original character poses; touch, invalid state, replay, persistence and single QA reward"
+      },
+      {
+        "engine": "chromium",
+        "css_width": 390,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "R01 Host candidate plus recovered original character poses; touch, invalid state, replay, persistence and single QA reward"
+      },
+      {
+        "engine": "chromium",
+        "css_width": 375,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "R01 Host candidate plus recovered original character poses; touch, invalid state, replay, persistence and single QA reward"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 430,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "R01 Host candidate plus recovered original character poses; touch, invalid state, replay, persistence and single QA reward"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 390,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "R01 Host candidate plus recovered original character poses; touch, invalid state, replay, persistence and single QA reward"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 375,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "R01 Host candidate plus recovered original character poses; touch, invalid state, replay, persistence and single QA reward"
+      }
+    ],
+    "independently_checked_axes": {
+      "state_move_and_win": "PACK_NODE_TESTS; mathematical evidence where specified",
+      "hints_and_retry": "WORKSHOP_BEHAVIOR; no empirical difficulty verification",
+      "restore_and_corruption": "WORKSHOP_NODE_TESTS and browser fixture save paths; RC5/B08 explicit sparse regression",
+      "exiting_and_rewards": "WORKSHOP_HOST where exercised; B08 23–24 pinned Host Node, 25 disabled",
+      "solution_privacy": "Internal test witnesses separated; verify production import graph and bundle before integration"
+    }
+  },
+  {
+    "station_id": "ml10_22",
+    "name_ar": "مياه المكتبات",
+    "batch": "B07",
+    "rules": "ENGINE_VERIFIED",
+    "source_scope": "recovered workshop rules and executable candidate",
+    "proof": "Conservation and legal-flow witness",
+    "design": "ARCHIVED_DESIGN_MATCH",
+    "official_host": "HOST_INTEGRATION_PENDING",
+    "art": "ASSET_BINDING_REVIEW",
+    "difficulty": "D8_PLAYER_EVIDENCE_UNMEASURED",
+    "claude": "READY_FOR_CLAUDE",
+    "browser": [
+      {
+        "engine": "chromium",
+        "css_width": 430,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "R01 Host candidate plus recovered original character poses; touch, invalid state, replay, persistence and single QA reward"
+      },
+      {
+        "engine": "chromium",
+        "css_width": 390,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "R01 Host candidate plus recovered original character poses; touch, invalid state, replay, persistence and single QA reward"
+      },
+      {
+        "engine": "chromium",
+        "css_width": 375,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "R01 Host candidate plus recovered original character poses; touch, invalid state, replay, persistence and single QA reward"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 430,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "R01 Host candidate plus recovered original character poses; touch, invalid state, replay, persistence and single QA reward"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 390,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "R01 Host candidate plus recovered original character poses; touch, invalid state, replay, persistence and single QA reward"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 375,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "R01 Host candidate plus recovered original character poses; touch, invalid state, replay, persistence and single QA reward"
+      }
+    ],
+    "independently_checked_axes": {
+      "state_move_and_win": "PACK_NODE_TESTS; mathematical evidence where specified",
+      "hints_and_retry": "WORKSHOP_BEHAVIOR; no empirical difficulty verification",
+      "restore_and_corruption": "WORKSHOP_NODE_TESTS and browser fixture save paths; RC5/B08 explicit sparse regression",
+      "exiting_and_rewards": "WORKSHOP_HOST where exercised; B08 23–24 pinned Host Node, 25 disabled",
+      "solution_privacy": "Internal test witnesses separated; verify production import graph and bundle before integration"
+    }
+  },
+  {
+    "station_id": "ml10_23",
+    "name_ar": "شبكة المكتبات الخمس",
+    "batch": "B08",
+    "rules": "ENGINE_VERIFIED",
+    "source_scope": "prototype research only",
+    "proof": "2,040 canonical distributions; one solution under R02",
+    "design": "SPECIFICATION_PENDING",
+    "official_host": "HOST_INTEGRATION_PENDING",
+    "art": "ART_CONTRACT_PENDING",
+    "difficulty": "D8_PLAYER_EVIDENCE_UNMEASURED",
+    "claude": "READY_FOR_CLAUDE",
+    "browser": [
+      {
+        "engine": "chromium",
+        "css_width": 430,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "B08 archived diagnostic UI; taps, hint, local diagnostic save/reload, reset; research outcome only"
+      },
+      {
+        "engine": "chromium",
+        "css_width": 390,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "B08 archived diagnostic UI; taps, hint, local diagnostic save/reload, reset; research outcome only"
+      },
+      {
+        "engine": "chromium",
+        "css_width": 375,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "B08 archived diagnostic UI; taps, hint, local diagnostic save/reload, reset; research outcome only"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 430,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "B08 archived diagnostic UI; taps, hint, local diagnostic save/reload, reset; research outcome only"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 390,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "B08 archived diagnostic UI; taps, hint, local diagnostic save/reload, reset; research outcome only"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 375,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "B08 archived diagnostic UI; taps, hint, local diagnostic save/reload, reset; research outcome only"
+      }
+    ],
+    "independently_checked_axes": {
+      "state_move_and_win": "PACK_NODE_TESTS; mathematical evidence where specified",
+      "hints_and_retry": "WORKSHOP_BEHAVIOR; no empirical difficulty verification",
+      "restore_and_corruption": "WORKSHOP_NODE_TESTS and browser fixture save paths; RC5/B08 explicit sparse regression",
+      "exiting_and_rewards": "WORKSHOP_HOST where exercised; B08 23–24 pinned Host Node, 25 disabled",
+      "solution_privacy": "Internal test witnesses separated; verify production import graph and bundle before integration"
+    }
+  },
+  {
+    "station_id": "ml10_24",
+    "name_ar": "فصل سلطة الكتابة",
+    "batch": "B08",
+    "rules": "ENGINE_VERIFIED",
+    "source_scope": "prototype research only",
+    "proof": "104 reachable states; 9 moves minimum; 270 shortest sequences",
+    "design": "SPECIFICATION_PENDING",
+    "official_host": "HOST_INTEGRATION_PENDING",
+    "art": "ART_CONTRACT_PENDING",
+    "difficulty": "D8_PLAYER_EVIDENCE_UNMEASURED",
+    "claude": "READY_FOR_CLAUDE",
+    "browser": [
+      {
+        "engine": "chromium",
+        "css_width": 430,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "B08 archived diagnostic UI; taps, hint, local diagnostic save/reload, reset; research outcome only"
+      },
+      {
+        "engine": "chromium",
+        "css_width": 390,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "B08 archived diagnostic UI; taps, hint, local diagnostic save/reload, reset; research outcome only"
+      },
+      {
+        "engine": "chromium",
+        "css_width": 375,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "B08 archived diagnostic UI; taps, hint, local diagnostic save/reload, reset; research outcome only"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 430,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "B08 archived diagnostic UI; taps, hint, local diagnostic save/reload, reset; research outcome only"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 390,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "B08 archived diagnostic UI; taps, hint, local diagnostic save/reload, reset; research outcome only"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 375,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "B08 archived diagnostic UI; taps, hint, local diagnostic save/reload, reset; research outcome only"
+      }
+    ],
+    "independently_checked_axes": {
+      "state_move_and_win": "PACK_NODE_TESTS; mathematical evidence where specified",
+      "hints_and_retry": "WORKSHOP_BEHAVIOR; no empirical difficulty verification",
+      "restore_and_corruption": "WORKSHOP_NODE_TESTS and browser fixture save paths; RC5/B08 explicit sparse regression",
+      "exiting_and_rewards": "WORKSHOP_HOST where exercised; B08 23–24 pinned Host Node, 25 disabled",
+      "solution_privacy": "Internal test witnesses separated; verify production import graph and bundle before integration"
+    }
+  },
+  {
+    "station_id": "ml10_25",
+    "name_ar": "عهد الذاكرة",
+    "batch": "B08",
+    "rules": "SPECIFICATION_PENDING",
+    "source_scope": "prototype research only",
+    "proof": "3,840 prototype combinations; three solutions; independent-source law not implemented",
+    "design": "SPECIFICATION_PENDING",
+    "official_host": "HOST_INTEGRATION_PENDING",
+    "art": "ART_CONTRACT_PENDING",
+    "difficulty": "D8_PLAYER_EVIDENCE_UNMEASURED",
+    "claude": "READY_FOR_CLAUDE",
+    "browser": [
+      {
+        "engine": "chromium",
+        "css_width": 430,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "B08 archived diagnostic UI; taps, hint, local diagnostic save/reload, reset; research outcome only"
+      },
+      {
+        "engine": "chromium",
+        "css_width": 390,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "B08 archived diagnostic UI; taps, hint, local diagnostic save/reload, reset; research outcome only"
+      },
+      {
+        "engine": "chromium",
+        "css_width": 375,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "B08 archived diagnostic UI; taps, hint, local diagnostic save/reload, reset; research outcome only"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 430,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "B08 archived diagnostic UI; taps, hint, local diagnostic save/reload, reset; research outcome only"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 390,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "B08 archived diagnostic UI; taps, hint, local diagnostic save/reload, reset; research outcome only"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 375,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "B08 archived diagnostic UI; taps, hint, local diagnostic save/reload, reset; research outcome only"
+      }
+    ],
+    "independently_checked_axes": {
+      "state_move_and_win": "PACK_NODE_TESTS; mathematical evidence where specified",
+      "hints_and_retry": "WORKSHOP_BEHAVIOR; no empirical difficulty verification",
+      "restore_and_corruption": "WORKSHOP_NODE_TESTS and browser fixture save paths; RC5/B08 explicit sparse regression",
+      "exiting_and_rewards": "WORKSHOP_HOST where exercised; B08 23–24 pinned Host Node, 25 disabled",
+      "solution_privacy": "Internal test witnesses separated; verify production import graph and bundle before integration"
+    }
+  }
+]

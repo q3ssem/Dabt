@@ -1,0 +1,24 @@
+{
+  "batch": "B03",
+  "revision": "R06_OFFLINE_TOUCH_ART_PARTIAL",
+  "status": "LOGIC_TESTED",
+  "stations": [
+    "ml10_07",
+    "ml10_08",
+    "ml10_09"
+  ],
+  "productionReady": false,
+  "visualApproval": "PENDING",
+  "icons": "3/3 independent RGBA source, owner review pending",
+  "browserOffline": "PASS_3_STATIONS_5_SOLUTIONS_DRAG_CANCEL_2",
+  "browserHTTP": "BLOCKED",
+  "WebKit": "NOT_EXECUTED",
+  "physicaliPhone": "NOT_EXECUTED",
+  "nativeStorage": "NOT_EXECUTED",
+  "characterPoses": "BLOCKED",
+  "finalBoardArt": "BLOCKED",
+  "D8": "UNVERIFIED",
+  "referenceR05Sha256": "80d49a0e39de87343f3edd02f64a1a3e2edf36b1692368648de0b5d508d617ae",
+  "evidenceManifest": "09_TEST_REPORTS/R06_evidence_manifest.json",
+  "runtimeIds": "QA only pz_b03_lab_XX"
+}

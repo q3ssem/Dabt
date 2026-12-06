@@ -1,0 +1,8 @@
+{
+  "batch": "B02",
+  "original": "B02.zip",
+  "sha256": "e03076b19dce074570c8836ef66e49efe9c22016d038d19f648d18a908b414bc",
+  "expected": "e03076b19dce074570c8836ef66e49efe9c22016d038d19f648d18a908b414bc",
+  "code_checked": 24,
+  "code_differences": []
+}

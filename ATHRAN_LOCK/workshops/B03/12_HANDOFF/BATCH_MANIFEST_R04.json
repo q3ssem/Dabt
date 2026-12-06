@@ -1,0 +1,19 @@
+{
+  "batch": "B03",
+  "revision": "R04_ENGINEERING_LAB",
+  "status": "LOGIC_TESTED",
+  "stations": [
+    "ml10_07",
+    "ml10_08",
+    "ml10_09"
+  ],
+  "runtimeIds": "QA only pz_b03_lab_XX",
+  "tests": {
+    "runtime": 14,
+    "hostMockDOM": 3,
+    "characterPrevious": 21
+  },
+  "browser": "BLOCKED",
+  "visualApproval": "PENDING",
+  "productionReady": false
+}

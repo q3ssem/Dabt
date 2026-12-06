@@ -1,0 +1,50 @@
+{
+  "station_id": "ml10_12",
+  "name_ar": "طريق السجل الهش",
+  "batch": "B04",
+  "observed_evidence_ar": "رفض وزن زائد وخلايا ممنوعة",
+  "remaining_ar": "اختبار دعم الجليد",
+  "recommendation": "RECOVER_EXISTING",
+  "engine": "03_SOURCE_CODE/logic.mjs",
+  "state_schema_and_rules": "03_SOURCE_CODE/logic.mjs",
+  "level_data": "B04_PREPRODUCTION/02_LOGIC_AND_LEVELS",
+  "solution_validation_and_hints": "03_SOURCE_CODE/logic.mjs",
+  "save_restore_and_host_adapter": "03_SOURCE_CODE",
+  "tests": "09_TEST_REPORTS",
+  "logical_runtime_id": "pz_ml10_12",
+  "qa_ids_are_isolated": true,
+  "engine_status": "ENGINE_VERIFIED",
+  "verification_scope": "recovered workshop rules and executable candidate",
+  "design_status": "ARCHIVED_DESIGN_MATCH",
+  "host_status": "HOST_INTEGRATION_PENDING",
+  "art_status": "ASSET_BINDING_REVIEW",
+  "difficulty": "D8_PLAYER_EVIDENCE_UNMEASURED",
+  "handoff": "READY_FOR_CLAUDE",
+  "asset_bindings": [
+    {
+      "id": "ml10_12/ice_cell",
+      "status": "ACCEPTED_CANDIDATE",
+      "path": "B04/ml10_12/ice_cell.png"
+    },
+    {
+      "id": "ml10_12/support",
+      "status": "ACCEPTED_CANDIDATE",
+      "path": "B04/ml10_12/support.png"
+    },
+    {
+      "id": "ml10_12/record_carrier",
+      "status": "ACCEPTED_CANDIDATE",
+      "path": "B04/ml10_12/record_carrier.png"
+    },
+    {
+      "id": "ml10_12/archive_record",
+      "status": "ACCEPTED_CANDIDATE",
+      "path": "B04/ml10_12/archive_record.png"
+    },
+    {
+      "id": "ml10_12/ice_edge",
+      "status": "ACCEPTED_CANDIDATE",
+      "path": "B04/ml10_12/ice_edge.png"
+    }
+  ]
+}

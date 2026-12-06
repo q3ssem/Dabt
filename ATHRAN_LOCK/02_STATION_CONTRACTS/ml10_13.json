@@ -1,0 +1,45 @@
+{
+  "station_id": "ml10_13",
+  "name_ar": "درس الحارس المستقل",
+  "batch": "B05",
+  "observed_evidence_ar": "617 حالة minimax؛ بداية فائزة واحدة؛ حفظ ومضيف",
+  "remaining_ar": "تثبيت تصميم R03 ومراجعة الحرشفة والتلميح",
+  "recommendation": "RECOVER_CANDIDATE_AND_LOCK_CONTRACT",
+  "engine": "logic/rules.mjs",
+  "state_schema_and_rules": "logic/rules.mjs",
+  "level_data": "logic",
+  "solution_validation_and_hints": "logic/rules.mjs",
+  "save_restore_and_host_adapter": "integration",
+  "tests": "tests",
+  "logical_runtime_id": "pz_ml10_13",
+  "qa_ids_are_isolated": true,
+  "engine_status": "ENGINE_VERIFIED",
+  "verification_scope": "recovered workshop rules and executable candidate",
+  "design_status": "SPECIFICATION_PENDING",
+  "host_status": "HOST_INTEGRATION_PENDING",
+  "art_status": "ASSET_BINDING_REVIEW",
+  "difficulty": "D8_PLAYER_EVIDENCE_UNMEASURED",
+  "handoff": "READY_FOR_CLAUDE",
+  "asset_bindings": [
+    {
+      "id": "ml10_13/stone_dish",
+      "status": "ACCEPTED_CANDIDATE",
+      "path": "B05/ml10_13/stone_dish.png"
+    },
+    {
+      "id": "ml10_13/scale_piece",
+      "status": "NEEDS_REFINEMENT",
+      "path": "B05/ml10_13/scale_piece.png"
+    },
+    {
+      "id": "ml10_13/icon",
+      "status": "NEEDS_REFINEMENT",
+      "path": "B05/ml10_13/icon.png"
+    },
+    {
+      "id": "ml10_13/historical_character_transfer",
+      "status": "ACCEPTED_CANDIDATE",
+      "path": "B05/ml10_13/historical_character_transfer.png"
+    }
+  ]
+}

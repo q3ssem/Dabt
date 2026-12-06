@@ -1,0 +1,117 @@
+[
+  {
+    "path": "B02/03_SOURCE_CODE/driver.mjs",
+    "source_sha256": "63075d907acde2933b33e19c0c4f83d5dd66959fce1402b2d54f3823f11f3db3",
+    "shipping_sha256": "43a35f34b62ab47ee5083ef76515423005c0269a8fa9a2935db5b19dc2aec8ab"
+  },
+  {
+    "path": "B02/03_SOURCE_CODE/integration.mjs",
+    "source_sha256": "d13d0be8de440a1a3f075c25a7ceaa0db2f8496ebe5f229eccfb05607a15037e",
+    "shipping_sha256": "91fd00655ed0cbfe2e0eef450a6e8e516c0324f2e5efe101f5010b5b50130b64"
+  },
+  {
+    "path": "B02/03_SOURCE_CODE/presentation.mjs",
+    "source_sha256": "a9bf801f7e41d5d8f358ce51a691810c00a35d4f1bc3b153b0385d3a3cbe760a",
+    "shipping_sha256": "273eff73aa7fb05b4f31ef7de2660ad25be898c0e663e1e4517f3b122fdb6d1b"
+  },
+  {
+    "path": "B02/03_SOURCE_CODE/rc5-driver.mjs",
+    "source_sha256": null,
+    "shipping_sha256": "54b25360e2dedd654e1445e5dadd3e2220d09df90e52a873074cf6862023ee34"
+  },
+  {
+    "path": "B02/03_SOURCE_CODE/rc5-qa.mjs",
+    "source_sha256": null,
+    "shipping_sha256": "1a029d6e11b20ee9aab70965c6ed17d2b8dcc601974afb5b98c63c03f4a18c18"
+  },
+  {
+    "path": "B02/03_SOURCE_CODE/rc5-qa.html",
+    "source_sha256": null,
+    "shipping_sha256": "d6de31508e2c2680481d7d59be7a9e3514bf41d4b0467986b1e26c6c12189c2a"
+  },
+  {
+    "path": "B02/RC5/ATHRAN_STATIONS/save-validation.test.mjs",
+    "source_sha256": null,
+    "shipping_sha256": "30a0b98c77ef9e38d11542c79655c976386d013fbdf5d22f17eb653faba307ff"
+  },
+  {
+    "path": "B02/RC5/ATHRAN_STATIONS/README_AR.md",
+    "source_sha256": "d791f9a30e6bffcea7c1cfdfdfd6d5366407793a333454060b7876b6def1397f",
+    "shipping_sha256": "d791f9a30e6bffcea7c1cfdfdfd6d5366407793a333454060b7876b6def1397f"
+  },
+  {
+    "path": "B02/RC5/ATHRAN_STATIONS/ml10_05/engine.test.mjs",
+    "source_sha256": "a20d8fe3d1c18f440c2356bd2f0405ba75b9f315e8a0cb85f51a16308232a026",
+    "shipping_sha256": "a20d8fe3d1c18f440c2356bd2f0405ba75b9f315e8a0cb85f51a16308232a026"
+  },
+  {
+    "path": "B02/RC5/ATHRAN_STATIONS/ml10_05/rules.mjs",
+    "source_sha256": "6d9a6af1a1cbd9131013cf4dc99465628f49b0650f5841ba7dcdbd89117addef",
+    "shipping_sha256": "b40895a89ce744e6691bd5328168988915f619622e28707cbe19a5adede43daf"
+  },
+  {
+    "path": "B02/RC5/ATHRAN_STATIONS/ml10_05/manifest.json",
+    "source_sha256": "c087f2a840669c8b55194e56689d328ec6af49cba0287cf37e752b0f7f785b90",
+    "shipping_sha256": "c087f2a840669c8b55194e56689d328ec6af49cba0287cf37e752b0f7f785b90"
+  },
+  {
+    "path": "B02/RC5/ATHRAN_STATIONS/ml10_05/level.mjs",
+    "source_sha256": "679e532a0a27977e2018a151c9f058d557e1e1e0a9cf49a4754461afb7c36bee",
+    "shipping_sha256": "679e532a0a27977e2018a151c9f058d557e1e1e0a9cf49a4754461afb7c36bee"
+  },
+  {
+    "path": "B02/RC5/ATHRAN_STATIONS/ml10_05/engine.mjs",
+    "source_sha256": "a4166d14ac5e4f30aa28deccce64ec6f0e787c6e1af3a775d7c59507545a39bc",
+    "shipping_sha256": "33c59a84bcc3e5674a304dbc3651ba0150a13dcd13be7c2e49c4e449ffa3699e"
+  },
+  {
+    "path": "B02/RC5/ATHRAN_STATIONS/ml10_06/engine.test.mjs",
+    "source_sha256": "49daec416012bf2d33e7e86a5178a5127f7399bb72032e2b871cce0fb1fc53d8",
+    "shipping_sha256": "49daec416012bf2d33e7e86a5178a5127f7399bb72032e2b871cce0fb1fc53d8"
+  },
+  {
+    "path": "B02/RC5/ATHRAN_STATIONS/ml10_06/rules.mjs",
+    "source_sha256": "7ecb37914dfc4349a4b7db855d799e5b36bb3d2fc39736cd06c6ee50b2b358a6",
+    "shipping_sha256": "62e62b42a5de8af970162d0306745cc404124fbda38ab2bd834e859689e531b2"
+  },
+  {
+    "path": "B02/RC5/ATHRAN_STATIONS/ml10_06/manifest.json",
+    "source_sha256": "202906702770635e1658cd80888ba6bcfa619a183e534e971c25305757551914",
+    "shipping_sha256": "202906702770635e1658cd80888ba6bcfa619a183e534e971c25305757551914"
+  },
+  {
+    "path": "B02/RC5/ATHRAN_STATIONS/ml10_06/level.mjs",
+    "source_sha256": "b7b82dc6ce7d3a483a7dba8723df8f42e54e26c4efe193a69ed510b77f33a4ac",
+    "shipping_sha256": "b7b82dc6ce7d3a483a7dba8723df8f42e54e26c4efe193a69ed510b77f33a4ac"
+  },
+  {
+    "path": "B02/RC5/ATHRAN_STATIONS/ml10_06/engine.mjs",
+    "source_sha256": "d48d41edebbf3192bef45caeffb4f011eaf220925a3c79a1136d3569710badd9",
+    "shipping_sha256": "c82363a73deff7ba6e9c47aea144c9534c7cb4cdc2eaf61a445bfe00f47f7f98"
+  },
+  {
+    "path": "B02/RC5/ATHRAN_STATIONS/ml10_04/engine.test.mjs",
+    "source_sha256": "5acd9f250c8087f01729c429084b7e74b3801dd9d85181b6e146d0e0fa24339b",
+    "shipping_sha256": "5acd9f250c8087f01729c429084b7e74b3801dd9d85181b6e146d0e0fa24339b"
+  },
+  {
+    "path": "B02/RC5/ATHRAN_STATIONS/ml10_04/rules.mjs",
+    "source_sha256": "6259cf3c4bc19913d95b7231631555be84c84930f480f6940524fc3590667b19",
+    "shipping_sha256": "72a71cc79f8a78791a93d8b3196484ac93b0ef931ee3390d09f6a34178e40597"
+  },
+  {
+    "path": "B02/RC5/ATHRAN_STATIONS/ml10_04/manifest.json",
+    "source_sha256": "a6befd138ed25791a57e366668582e71e40d0f8d70079323d2e30b9e77d9e5e7",
+    "shipping_sha256": "a6befd138ed25791a57e366668582e71e40d0f8d70079323d2e30b9e77d9e5e7"
+  },
+  {
+    "path": "B02/RC5/ATHRAN_STATIONS/ml10_04/level.mjs",
+    "source_sha256": "4881622ec7a839d865b805e8405ce6dccabed5f8e349d79ec71d31d0e56db2b7",
+    "shipping_sha256": "4881622ec7a839d865b805e8405ce6dccabed5f8e349d79ec71d31d0e56db2b7"
+  },
+  {
+    "path": "B02/RC5/ATHRAN_STATIONS/ml10_04/engine.mjs",
+    "source_sha256": "6ca6341be6db2debdcb2195aa8aa57a4de26a86e557fa09550a6cda822d805b8",
+    "shipping_sha256": "5f9127501e43c1ac08f715d486834aa7522db168850067139dbacb2ccc183e42"
+  }
+]

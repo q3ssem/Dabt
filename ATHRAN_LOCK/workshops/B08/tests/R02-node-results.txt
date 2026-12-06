@@ -1,0 +1,238 @@
+TAP version 13
+# Subtest: ml10_23 START
+ok 1 - ml10_23 START
+  ---
+  duration_ms: 1.864807
+  type: 'test'
+  ...
+# Subtest: ml10_23 INTERACT
+ok 2 - ml10_23 INTERACT
+  ---
+  duration_ms: 0.360821
+  type: 'test'
+  ...
+# Subtest: ml10_23 ERROR
+ok 3 - ml10_23 ERROR
+  ---
+  duration_ms: 0.186351
+  type: 'test'
+  ...
+# Subtest: ml10_23 HINT
+ok 4 - ml10_23 HINT
+  ---
+  duration_ms: 0.170304
+  type: 'test'
+  ...
+# Subtest: ml10_23 SUCCESS
+ok 5 - ml10_23 SUCCESS
+  ---
+  duration_ms: 0.234525
+  type: 'test'
+  ...
+# Subtest: ml10_23 false success blocked
+ok 6 - ml10_23 false success blocked
+  ---
+  duration_ms: 0.350384
+  type: 'test'
+  ...
+# Subtest: ml10_23 restore
+ok 7 - ml10_23 restore
+  ---
+  duration_ms: 0.284365
+  type: 'test'
+  ...
+# Subtest: ml10_23 reset
+ok 8 - ml10_23 reset
+  ---
+  duration_ms: 0.15482
+  type: 'test'
+  ...
+# Subtest: ml10_23 feedback
+ok 9 - ml10_23 feedback
+  ---
+  duration_ms: 0.661241
+  type: 'test'
+  ...
+# Subtest: ml10_24 START
+ok 10 - ml10_24 START
+  ---
+  duration_ms: 0.767719
+  type: 'test'
+  ...
+# Subtest: ml10_24 INTERACT
+ok 11 - ml10_24 INTERACT
+  ---
+  duration_ms: 0.227106
+  type: 'test'
+  ...
+# Subtest: ml10_24 ERROR
+ok 12 - ml10_24 ERROR
+  ---
+  duration_ms: 0.100705
+  type: 'test'
+  ...
+# Subtest: ml10_24 HINT
+ok 13 - ml10_24 HINT
+  ---
+  duration_ms: 0.084044
+  type: 'test'
+  ...
+# Subtest: ml10_24 SUCCESS
+ok 14 - ml10_24 SUCCESS
+  ---
+  duration_ms: 1.468607
+  type: 'test'
+  ...
+# Subtest: ml10_24 false success blocked
+ok 15 - ml10_24 false success blocked
+  ---
+  duration_ms: 0.08992
+  type: 'test'
+  ...
+# Subtest: ml10_24 restore
+ok 16 - ml10_24 restore
+  ---
+  duration_ms: 0.098627
+  type: 'test'
+  ...
+# Subtest: ml10_24 reset
+ok 17 - ml10_24 reset
+  ---
+  duration_ms: 0.065393
+  type: 'test'
+  ...
+# Subtest: ml10_24 feedback
+ok 18 - ml10_24 feedback
+  ---
+  duration_ms: 0.06237
+  type: 'test'
+  ...
+# Subtest: ml10_25 START
+ok 19 - ml10_25 START
+  ---
+  duration_ms: 0.103055
+  type: 'test'
+  ...
+# Subtest: ml10_25 INTERACT
+ok 20 - ml10_25 INTERACT
+  ---
+  duration_ms: 0.060388
+  type: 'test'
+  ...
+# Subtest: ml10_25 ERROR
+ok 21 - ml10_25 ERROR
+  ---
+  duration_ms: 0.056218
+  type: 'test'
+  ...
+# Subtest: ml10_25 HINT
+ok 22 - ml10_25 HINT
+  ---
+  duration_ms: 0.169001
+  type: 'test'
+  ...
+# Subtest: ml10_25 SUCCESS
+ok 23 - ml10_25 SUCCESS
+  ---
+  duration_ms: 0.081316
+  type: 'test'
+  ...
+# Subtest: ml10_25 false success blocked
+ok 24 - ml10_25 false success blocked
+  ---
+  duration_ms: 0.067197
+  type: 'test'
+  ...
+# Subtest: ml10_25 restore
+ok 25 - ml10_25 restore
+  ---
+  duration_ms: 0.162685
+  type: 'test'
+  ...
+# Subtest: ml10_25 reset
+ok 26 - ml10_25 reset
+  ---
+  duration_ms: 0.062603
+  type: 'test'
+  ...
+# Subtest: ml10_25 feedback
+ok 27 - ml10_25 feedback
+  ---
+  duration_ms: 0.162894
+  type: 'test'
+  ...
+# Subtest: reject unknown outcome
+ok 28 - reject unknown outcome
+  ---
+  duration_ms: 0.503263
+  type: 'test'
+  ...
+# Subtest: reject missing verified solved flag
+ok 29 - reject missing verified solved flag
+  ---
+  duration_ms: 0.147379
+  type: 'test'
+  ...
+# Subtest: ml10_23 lifecycle, character, save
+ok 30 - ml10_23 lifecycle, character, save
+  ---
+  duration_ms: 4.6481
+  type: 'test'
+  ...
+# Subtest: ml10_24 lifecycle, character, save
+ok 31 - ml10_24 lifecycle, character, save
+  ---
+  duration_ms: 0.847808
+  type: 'test'
+  ...
+# Subtest: ml10_25 lifecycle, character, save
+ok 32 - ml10_25 lifecycle, character, save
+  ---
+  duration_ms: 0.891812
+  type: 'test'
+  ...
+# Subtest: network exhaustive balanced states and unique solution
+ok 33 - network exhaustive balanced states and unique solution
+  ---
+  duration_ms: 162.709404
+  type: 'test'
+  ...
+# Subtest: network actual actions, partial save, success and character
+ok 34 - network actual actions, partial save, success and character
+  ---
+  duration_ms: 1.155569
+  type: 'test'
+  ...
+# Subtest: mechanical BFS matches research
+ok 35 - mechanical BFS matches research
+  ---
+  duration_ms: 2.6779
+  type: 'test'
+  ...
+# Subtest: mechanical witness through dispatch
+ok 36 - mechanical witness through dispatch
+  ---
+  duration_ms: 0.33175
+  type: 'test'
+  ...
+# Subtest: oath exhaustive unchanged research laws
+ok 37 - oath exhaustive unchanged research laws
+  ---
+  duration_ms: 17.731519
+  type: 'test'
+  ...
+# Subtest: all three oath research solutions playable through dispatch
+ok 38 - all three oath research solutions playable through dispatch
+  ---
+  duration_ms: 0.808797
+  type: 'test'
+  ...
+1..38
+# tests 38
+# suites 0
+# pass 38
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 327.595442

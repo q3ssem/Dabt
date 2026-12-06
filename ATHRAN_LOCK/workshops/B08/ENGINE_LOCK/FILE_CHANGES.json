@@ -1,0 +1,62 @@
+[
+  {
+    "path": "B08/diagnostic.html",
+    "source_sha256": "3ae3219a6a7af19ba46a11330ddc1fd590ba8b52e36ec5fa28e1b7493ed72892",
+    "shipping_sha256": "3ae3219a6a7af19ba46a11330ddc1fd590ba8b52e36ec5fa28e1b7493ed72892"
+  },
+  {
+    "path": "B08/src/diagnostic.mjs",
+    "source_sha256": "fa1ded1c4f59957e7f70301426a111f8043a261df2a63470d530fa405bfc0ce4",
+    "shipping_sha256": "c0fd9fec297dcfc4b55546e6f0c1aad6ac461b51cd41e73a1d3816a17991ff6a"
+  },
+  {
+    "path": "B08/src/logic/rules.mjs",
+    "source_sha256": "2dc02ff3440d87595d66c58e06c5fdd8acb797e1c009c5f121e95fb6133b7e8c",
+    "shipping_sha256": "b5cc926c5ac3192aaffe82c33d6cf16faa2f5ae68e2ef3741f3ea41066380a6f"
+  },
+  {
+    "path": "B08/src/logic/host-adapter.mjs",
+    "source_sha256": null,
+    "shipping_sha256": "93652718443b61f03769e54dc27964c4a5d2b52537c071c1ef6e09ee343cf5a0"
+  },
+  {
+    "path": "B08/tests/engine-lock.test.mjs",
+    "source_sha256": null,
+    "shipping_sha256": "ff8caa07e53789971158d350db1e2a8548d6b723c5d1f4c88f700fa3337d560b"
+  },
+  {
+    "path": "B08/reference/station-character.json",
+    "source_sha256": "ac62f1182811e15a1abe1614879fe334f7dfcfd7d0a5461798a6ebeb04cee44e",
+    "shipping_sha256": "9ba0c7980608aaea4e70bc634ca83a58ef8d2ac3c7e97013e786923b051e2424"
+  },
+  {
+    "path": "B08/tests/fixture-core/host.js",
+    "source_sha256": null,
+    "shipping_sha256": "cd4fa6cd5fe9b647ae232bfd8f88af12ccc5e3b0969615233dc818bd53298d77"
+  },
+  {
+    "path": "B08/tests/fixture-core/progress.js",
+    "source_sha256": null,
+    "shipping_sha256": "cf8dbb0284c6ae9e43afcade49ada06e829244983bea8fffd3e03371604c5f8d"
+  },
+  {
+    "path": "B08/tests/fixture-core/registry.js",
+    "source_sha256": null,
+    "shipping_sha256": "3ab6dad0d05b1ce06d02666f76a217094a3d5625af73f73b21582c8237552837"
+  },
+  {
+    "path": "B08/tests/fixture-core/save.js",
+    "source_sha256": null,
+    "shipping_sha256": "8eb9bbed65f9a19c854e35dd6c65d147fc1a6f3ca58e615adbdd0b6a4f912a46"
+  },
+  {
+    "path": "B08/tests/fixture-core/scope.js",
+    "source_sha256": null,
+    "shipping_sha256": "0448fd4a3661c4623444a7905914636a32e2a352d116c7a173f7d6d11e5b7260"
+  },
+  {
+    "path": "B08/tests/fixture-core/station-context.js",
+    "source_sha256": null,
+    "shipping_sha256": "76214158bab9b109c5b565b2a73c45b3a67756260e35412a3c2bd557f14cfb44"
+  }
+]

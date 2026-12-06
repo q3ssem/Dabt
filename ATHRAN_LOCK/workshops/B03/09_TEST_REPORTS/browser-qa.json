@@ -1,0 +1,9 @@
+{
+  "Chromium": "BLOCKED",
+  "error": "net::ERR_BLOCKED_BY_ADMINISTRATOR",
+  "HTTP": "200 via curl; actual browser navigation rejected",
+  "WebKit": "NOT_EXECUTED: not installed",
+  "physical_iPhone": "NOT_EXECUTED",
+  "browser_evidence": 0,
+  "host_unit": "3/3 simulated DOM/storage; no real browser claim"
+}

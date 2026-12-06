@@ -1,0 +1,24 @@
+{
+  "batch": "B07",
+  "version": "R01_ENGINEERING_CANDIDATE",
+  "status": "LOGIC_TESTED",
+  "release_ready": false,
+  "stationIds": [
+    "ml10_20",
+    "ml10_21",
+    "ml10_22"
+  ],
+  "node_tests": 9,
+  "browser": "BLOCKED_ERR_BLOCKED_BY_ADMINISTRATOR",
+  "webkit": "NOT_EXECUTED",
+  "iphone": "NOT_EXECUTED",
+  "original_portraits": 3,
+  "original_poses": 0,
+  "icons": 0,
+  "audio_clips": 12,
+  "audio_listening": "NOT_EXECUTED",
+  "d8": "UNVERIFIED",
+  "publish": false,
+  "core_test": "PASS_LOGIC_ONLY_DRIVER",
+  "runtime_ids": "PROVISIONAL"
+}

@@ -1,0 +1,250 @@
+{
+  "mode": "OFFLINE_TOUCH_FIXTURE",
+  "protectedR06FilesByteIdentical": [
+    "02_LOGIC_AND_LEVELS/build_candidates.py",
+    "02_LOGIC_AND_LEVELS/ml10_07.json",
+    "02_LOGIC_AND_LEVELS/ml10_08.json",
+    "02_LOGIC_AND_LEVELS/ml10_09.json",
+    "02_LOGIC_AND_LEVELS/test_candidates.py",
+    "02_LOGIC_AND_LEVELS/verify_candidates.py",
+    "03_SOURCE_CODE/lab/02_CORE/audio.js",
+    "03_SOURCE_CODE/lab/02_CORE/host.js",
+    "03_SOURCE_CODE/lab/02_CORE/progress.js",
+    "03_SOURCE_CODE/lab/02_CORE/registry.js",
+    "03_SOURCE_CODE/lab/02_CORE/save.js",
+    "03_SOURCE_CODE/lab/02_CORE/scope.js",
+    "06_ICONS/ml10_07/CANDIDATE_ORIGINAL.png",
+    "06_ICONS/ml10_07/icon.png",
+    "06_ICONS/ml10_08/CANDIDATE_ORIGINAL.png",
+    "06_ICONS/ml10_08/icon.png",
+    "06_ICONS/ml10_09/CANDIDATE_ORIGINAL.png",
+    "06_ICONS/ml10_09/icon.png",
+    "07_AUDIO/AUDIO_MANIFEST.json",
+    "07_AUDIO/generate_original_audio.py",
+    "07_AUDIO/ml10_07/error.wav",
+    "07_AUDIO/ml10_07/hint.wav",
+    "07_AUDIO/ml10_07/interact.wav",
+    "07_AUDIO/ml10_07/mechanism.wav",
+    "07_AUDIO/ml10_07/success.wav",
+    "07_AUDIO/ml10_07/thinking_loop.wav",
+    "07_AUDIO/ml10_08/error.wav",
+    "07_AUDIO/ml10_08/hint.wav",
+    "07_AUDIO/ml10_08/interact.wav",
+    "07_AUDIO/ml10_08/mechanism.wav",
+    "07_AUDIO/ml10_08/success.wav",
+    "07_AUDIO/ml10_08/thinking_loop.wav",
+    "07_AUDIO/ml10_09/error.wav",
+    "07_AUDIO/ml10_09/hint.wav",
+    "07_AUDIO/ml10_09/interact.wav",
+    "07_AUDIO/ml10_09/mechanism.wav",
+    "07_AUDIO/ml10_09/success.wav",
+    "07_AUDIO/ml10_09/thinking_loop.wav",
+    "03_SOURCE_CODE/lab/rules.mjs",
+    "03_SOURCE_CODE/lab/driver.mjs",
+    "03_SOURCE_CODE/character-state.mjs"
+  ],
+  "runtime": [
+    {
+      "file": "03_SOURCE_CODE/character-state.mjs",
+      "sha256": "4d71af2c5df3b13a57fad4d9659b94033fb7a0445c0fbf93c71255397a4c8295"
+    },
+    {
+      "file": "03_SOURCE_CODE/lab/02_CORE/audio.js",
+      "sha256": "c65bc953dcd68f0cf850248777da879bea442932d3c5b71786b03cb9c8474faa"
+    },
+    {
+      "file": "03_SOURCE_CODE/lab/02_CORE/host.js",
+      "sha256": "280173936a276feeb23426a5f9e9c0d1854196763db8963019c4e45cd07ab448"
+    },
+    {
+      "file": "03_SOURCE_CODE/lab/02_CORE/progress.js",
+      "sha256": "b0a603952a86f8557d09e97ccf4ceb2802a4b43abb97a76ac80ac071b4ca520e"
+    },
+    {
+      "file": "03_SOURCE_CODE/lab/02_CORE/registry.js",
+      "sha256": "3ab6dad0d05b1ce06d02666f76a217094a3d5625af73f73b21582c8237552837"
+    },
+    {
+      "file": "03_SOURCE_CODE/lab/02_CORE/save.js",
+      "sha256": "12bac126cb8709753e1dff8b5655e7ad1351fd76d904ca1e85443c706ab0caaa"
+    },
+    {
+      "file": "03_SOURCE_CODE/lab/02_CORE/scope.js",
+      "sha256": "54f24f27529a15b21b395dcbc5a85d0d5e005b49371e8c885c9c35643be90261"
+    },
+    {
+      "file": "03_SOURCE_CODE/lab/driver.mjs",
+      "sha256": "0eed5aaa757dade6891541a39cb357860e3ae5508bc0b702d02f2411b9e275a6"
+    },
+    {
+      "file": "03_SOURCE_CODE/lab/index.html",
+      "sha256": "807e520e48c84165e4f05b066a726ecb29e765804673e077891de7ead1e06726"
+    },
+    {
+      "file": "03_SOURCE_CODE/lab/main.mjs",
+      "sha256": "32b22feb6a18f14a8fbbf55cb0da5df5543a68be00b3c2583cd7349f0d4be11c"
+    },
+    {
+      "file": "03_SOURCE_CODE/lab/package.json",
+      "sha256": "1239d4d885dcad42201a27ed9324f8f0f760b78700d8db9ced39a511cffe7eae"
+    },
+    {
+      "file": "03_SOURCE_CODE/lab/rules.mjs",
+      "sha256": "4d9a3cd7feb4e12f15382d16da9894e3ca9a62c2fa54097e00bda0e47962a5a5"
+    },
+    {
+      "file": "03_SOURCE_CODE/lab/verified-poses.mjs",
+      "sha256": "811294263329c7ebef47420025e20779c152bea164d27209b6e89430e9e8a96d"
+    },
+    {
+      "file": "03_SOURCE_CODE/lab/view.mjs",
+      "sha256": "2f6618b2849e4ca8520dadf583ad9b2837f49f639dd80320a8f13bb086d5a8b7"
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "08_BROWSER_EVIDENCE/OFFLINE_CHROMIUM_R07_FINAL/ml10_07_ERROR.png",
+      "sha256": "ed3c4441a94540131d72de90514a7fcd8396946aecbbf9da45f631a0c8ac5978",
+      "size": [
+        1290,
+        2796
+      ]
+    },
+    {
+      "file": "08_BROWSER_EVIDENCE/OFFLINE_CHROMIUM_R07_FINAL/ml10_07_HINT.png",
+      "sha256": "08a9ca96593a73918fcf148f93f781ed6ea39879aca63c93b8d0198403f33c49",
+      "size": [
+        1290,
+        2796
+      ]
+    },
+    {
+      "file": "08_BROWSER_EVIDENCE/OFFLINE_CHROMIUM_R07_FINAL/ml10_07_INTERACT.png",
+      "sha256": "5867469430e4e312d2e4cc884be814e2bc9589d7bc369499abecb2ec1f48f29b",
+      "size": [
+        1290,
+        2796
+      ]
+    },
+    {
+      "file": "08_BROWSER_EVIDENCE/OFFLINE_CHROMIUM_R07_FINAL/ml10_07_RESTORE.png",
+      "sha256": "c4ba2820d75b6995fac938418202837967433839af47d9818441b706779882d9",
+      "size": [
+        1290,
+        2796
+      ]
+    },
+    {
+      "file": "08_BROWSER_EVIDENCE/OFFLINE_CHROMIUM_R07_FINAL/ml10_07_START.png",
+      "sha256": "e72e6ef25809812881382bcc73e493de7c312c3be4b50603aa9d3a15eaa4b31b",
+      "size": [
+        1290,
+        2796
+      ]
+    },
+    {
+      "file": "08_BROWSER_EVIDENCE/OFFLINE_CHROMIUM_R07_FINAL/ml10_07_SUCCESS.png",
+      "sha256": "7c3255deb0d57c7491c95d2c8ca9436235881d79e7c0757f15964505d2af415f",
+      "size": [
+        1290,
+        2796
+      ]
+    },
+    {
+      "file": "08_BROWSER_EVIDENCE/OFFLINE_CHROMIUM_R07_FINAL/ml10_08_ERROR.png",
+      "sha256": "b99e5ef9259193cec7b32de5f9caae06c021dcab5df71ea9ec7a44467848c1bf",
+      "size": [
+        1290,
+        2796
+      ]
+    },
+    {
+      "file": "08_BROWSER_EVIDENCE/OFFLINE_CHROMIUM_R07_FINAL/ml10_08_HINT.png",
+      "sha256": "7fec35e6d95dedf627b4c258ac9a697078953c9a37691f35d33b5f5756d6deec",
+      "size": [
+        1290,
+        2796
+      ]
+    },
+    {
+      "file": "08_BROWSER_EVIDENCE/OFFLINE_CHROMIUM_R07_FINAL/ml10_08_INTERACT.png",
+      "sha256": "9772af019f43167f718bad08d8d99919fc851a9888e8a70fbf086d03bade6c97",
+      "size": [
+        1290,
+        2796
+      ]
+    },
+    {
+      "file": "08_BROWSER_EVIDENCE/OFFLINE_CHROMIUM_R07_FINAL/ml10_08_RESTORE.png",
+      "sha256": "178eb32f818bccf7f13398560623c93e6877fea3cfaccf1cd235bbf4b6aa90eb",
+      "size": [
+        1290,
+        2796
+      ]
+    },
+    {
+      "file": "08_BROWSER_EVIDENCE/OFFLINE_CHROMIUM_R07_FINAL/ml10_08_START.png",
+      "sha256": "1dc850b13b4b2112e288e398cac0830e53041dcadd98978b0a7ce806290eb285",
+      "size": [
+        1290,
+        2796
+      ]
+    },
+    {
+      "file": "08_BROWSER_EVIDENCE/OFFLINE_CHROMIUM_R07_FINAL/ml10_08_SUCCESS.png",
+      "sha256": "6d772e5550175641a9638aae7752d6878d6e18c65b8b6b8f42f2995ad701e8ac",
+      "size": [
+        1290,
+        2796
+      ]
+    },
+    {
+      "file": "08_BROWSER_EVIDENCE/OFFLINE_CHROMIUM_R07_FINAL/ml10_09_ERROR.png",
+      "sha256": "5e6093d7ccd46f9ecacd9628f9bcd6e8a16f8e99d93882f282eed6212c81a81e",
+      "size": [
+        1290,
+        2796
+      ]
+    },
+    {
+      "file": "08_BROWSER_EVIDENCE/OFFLINE_CHROMIUM_R07_FINAL/ml10_09_HINT.png",
+      "sha256": "50df94b5cfaaef6fc608580b61e6a186b1f74941ad1fe8dc709f19364b3dc68f",
+      "size": [
+        1290,
+        2796
+      ]
+    },
+    {
+      "file": "08_BROWSER_EVIDENCE/OFFLINE_CHROMIUM_R07_FINAL/ml10_09_INTERACT.png",
+      "sha256": "243eb1fd2a6f274beaad6bc9123774c0f8414bf38ff3fdaaec933343310c001b",
+      "size": [
+        1290,
+        2796
+      ]
+    },
+    {
+      "file": "08_BROWSER_EVIDENCE/OFFLINE_CHROMIUM_R07_FINAL/ml10_09_RESTORE.png",
+      "sha256": "52059dc8223c4526c778227cffa87e33cb416127517f8a21f1f5e01a57722146",
+      "size": [
+        1290,
+        2796
+      ]
+    },
+    {
+      "file": "08_BROWSER_EVIDENCE/OFFLINE_CHROMIUM_R07_FINAL/ml10_09_START.png",
+      "sha256": "8b2612bea66f847d5c2d02a9dde3efa7f1dc4e7a69eff019aea39506c88b1bb8",
+      "size": [
+        1290,
+        2796
+      ]
+    },
+    {
+      "file": "08_BROWSER_EVIDENCE/OFFLINE_CHROMIUM_R07_FINAL/ml10_09_SUCCESS.png",
+      "sha256": "7a7e0db96f6276c987b1064b79cd17402a38ef348feabba285ef1a446eaf658f",
+      "size": [
+        1290,
+        2796
+      ]
+    }
+  ]
+}

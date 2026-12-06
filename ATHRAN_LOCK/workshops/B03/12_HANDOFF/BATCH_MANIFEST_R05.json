@@ -1,0 +1,18 @@
+{
+  "batch": "B03",
+  "revision": "R05_OFFLINE_CHROMIUM_LAB",
+  "status": "LOGIC_TESTED",
+  "stations": [
+    "ml10_07",
+    "ml10_08",
+    "ml10_09"
+  ],
+  "productionReady": false,
+  "visualApproval": "PENDING",
+  "browserOffline": "PASS_3_STATIONS_5_SOLUTIONS",
+  "browserHTTP": "BLOCKED",
+  "WebKit": "NOT_EXECUTED",
+  "referenceR04Sha256": "a8a13c348be7593a2f5b1a735c68e414e5f5b960523f93c84b6ed51f409635e5",
+  "evidenceManifest": "09_TEST_REPORTS/R05_evidence_manifest.json",
+  "runtimeIds": "QA only pz_b03_lab_XX"
+}

@@ -1,0 +1,50 @@
+{
+  "station_id": "ml10_22",
+  "name_ar": "مياه المكتبات",
+  "batch": "B07",
+  "observed_evidence_ar": "حفظ الكمية والحركات غير القانونية",
+  "remaining_ar": "تحقق R02 والقطع والشخصيات",
+  "recommendation": "RECOVER_EXISTING",
+  "engine": "puzzles/logic.js",
+  "state_schema_and_rules": "puzzles/logic.js",
+  "level_data": "puzzles",
+  "solution_validation_and_hints": "puzzles/logic.js",
+  "save_restore_and_host_adapter": "puzzles/driver.js",
+  "tests": "qa",
+  "logical_runtime_id": "pz_ml10_22",
+  "qa_ids_are_isolated": true,
+  "engine_status": "ENGINE_VERIFIED",
+  "verification_scope": "recovered workshop rules and executable candidate",
+  "design_status": "ARCHIVED_DESIGN_MATCH",
+  "host_status": "HOST_INTEGRATION_PENDING",
+  "art_status": "ASSET_BINDING_REVIEW",
+  "difficulty": "D8_PLAYER_EVIDENCE_UNMEASURED",
+  "handoff": "READY_FOR_CLAUDE",
+  "asset_bindings": [
+    {
+      "id": "ml10_22/source_vessel",
+      "status": "ACCEPTED_CANDIDATE",
+      "path": "B07/ml10_22/source_vessel.png"
+    },
+    {
+      "id": "ml10_22/basin",
+      "status": "ACCEPTED_CANDIDATE",
+      "path": "B07/ml10_22/basin.png"
+    },
+    {
+      "id": "ml10_22/measure",
+      "status": "ACCEPTED_CANDIDATE",
+      "path": "B07/ml10_22/measure.png"
+    },
+    {
+      "id": "ml10_22/icon",
+      "status": "NEEDS_REFINEMENT",
+      "path": "B07/ml10_22/icon.png"
+    },
+    {
+      "id": "ml10_22/verify_R02_character_transfer",
+      "status": "BLOCKED",
+      "path": "B07/ml10_22/verify_R02_character_transfer.png"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+network states 2040
+network [((0, 2, 3), (0, 2)), ((0, 2, 3, 4), (0, 3)), ((0, 1, 2, 4), (0, 3)), ((0, 1, 2, 3), (2, 4)), ((0, 1, 3, 4), (1, 3))] solutions 1 without each [16, 7, 10, 2, 2]
+mechanical reachable 104 min steps 9 shortest solutions 270 witness [{'action': ('collar', 1, False), 'state': (5, 0, 0, 0)}, {'action': ('bridge', 1, True), 'state': (5, 2, 0, 0)}, {'action': ('brace', 2, 1), 'state': (5, 2, 1, 0)}, {'action': ('collar', 0, False), 'state': (4, 2, 1, 0)}, {'action': ('brace', 3, 3), 'state': (4, 2, 1, 3)}, {'action': ('collar', 2, False), 'state': (0, 2, 1, 3)}, {'action': ('bridge', 0, True), 'state': (0, 3, 1, 3)}, {'action': ('brace', 2, 0), 'state': (0, 3, 0, 3)}, {'action': ('brace', 3, 0), 'state': (0, 3, 0, 0)}]
+oath configs 3840 valid 3 [((0, 1, 2, 3, 4), (0, 0, 0, 0, 0)), ((0, 1, 2, 4, 3), (0, 0, 0, 0, 0)), ((3, 1, 2, 4, 0), (1, 0, 0, 0, 1))]

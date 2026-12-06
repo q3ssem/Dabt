@@ -1,0 +1,38 @@
+{
+  "batch": "B01",
+  "release": "R01_VISUAL_RC08",
+  "baseline": "MINDLAB6_DRAGONWAR3_B01_R01_VISUAL_RC07.zip",
+  "baseline_sha256": "fbd4b15527759ca4a7386ccfb95afa01d326ba3bcf57a8e20ec0ea2ec16687fc",
+  "stationIds": [
+    "ml10_01",
+    "ml10_02",
+    "ml10_03"
+  ],
+  "runtimeIdsCandidate": [
+    "pz_ml10_01",
+    "pz_ml10_02",
+    "pz_ml10_03"
+  ],
+  "registry": "isolated only; not central",
+  "levelCountPerStation": 1,
+  "difficultyTarget": "D8",
+  "status": "LOGIC_TESTED",
+  "character_status": "21 exact Git files; 15 poses retained; enlarged scene CSS 164x176",
+  "design_final": false,
+  "qa": {
+    "node_tests": {
+      "passed": 27,
+      "failed": 0
+    },
+    "offline_static_layout": {
+      "passed": 7,
+      "failed": 0,
+      "scope": "ml10_01 only"
+    },
+    "browser": "NOT_RETESTED; RC07 BLOCKED",
+    "art": "INCOMPLETE",
+    "report": "09_TEST_REPORTS/RC08_QA_STATUS.json"
+  },
+  "releaseAuthorized": false,
+  "main_modified": false
+}

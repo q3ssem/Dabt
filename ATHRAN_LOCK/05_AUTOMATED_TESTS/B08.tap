@@ -1,0 +1,46 @@
+✔ ml10_23 START (5.905195ms)
+✔ ml10_23 INTERACT (0.164882ms)
+✔ ml10_23 ERROR (0.158519ms)
+✔ ml10_23 HINT (0.138021ms)
+✔ ml10_23 SUCCESS (0.144564ms)
+✔ ml10_23 false success blocked (0.158399ms)
+✔ ml10_23 restore (0.191152ms)
+✔ ml10_23 reset (0.218624ms)
+✔ ml10_23 feedback (0.241416ms)
+✔ ml10_24 START (0.210227ms)
+✔ ml10_24 INTERACT (4.315088ms)
+✔ ml10_24 ERROR (0.173498ms)
+✔ ml10_24 HINT (6.312876ms)
+✔ ml10_24 SUCCESS (0.13763ms)
+✔ ml10_24 false success blocked (0.06348ms)
+✔ ml10_24 restore (0.065424ms)
+✔ ml10_24 reset (0.066616ms)
+✔ ml10_24 feedback (0.377053ms)
+✔ ml10_25 START (0.068289ms)
+✔ ml10_25 INTERACT (0.054723ms)
+✔ ml10_25 ERROR (0.09521ms)
+✔ ml10_25 HINT (0.058701ms)
+✔ ml10_25 SUCCESS (0.059513ms)
+✔ ml10_25 false success blocked (0.049764ms)
+✔ ml10_25 restore (0.048562ms)
+✔ ml10_25 reset (0.07402ms)
+✔ ml10_25 feedback (0.067137ms)
+✔ reject unknown outcome (0.504103ms)
+✔ reject missing verified solved flag (0.124104ms)
+✔ ml10_23 lifecycle, character, save (23.328128ms)
+✔ ml10_24 lifecycle, character, save (0.912906ms)
+✔ ml10_25 lifecycle, character, save (0.916082ms)
+✔ network exhaustive balanced states and unique solution (638.340492ms)
+✔ network actual actions, partial save, success and character (1.661141ms)
+✔ mechanical BFS matches research (4.974947ms)
+✔ mechanical witness through dispatch (1.140376ms)
+✔ oath exhaustive unchanged research laws (27.009449ms)
+✔ all three oath research solutions playable through dispatch (1.234354ms)
+ℹ tests 38
+ℹ suites 0
+ℹ pass 38
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1370.450713

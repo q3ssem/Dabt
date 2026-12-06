@@ -1,0 +1,55 @@
+[
+  {
+    "asset": "relay.webp",
+    "pixels": [
+      512,
+      512
+    ],
+    "alphaExtrema": [
+      0,
+      255
+    ],
+    "sha256": "a4b0ec4263ecaf64f28902517cd456787a85ddc4fcc14eaa6464b0d2e41c7b31",
+    "station": "ml10_10",
+    "source": "generated independent R08; source preserved at 04_ORIGINAL_ART/ml10_10/RELAY_NATIVE.png",
+    "status": "NEW_ART_CANDIDATE"
+  },
+  {
+    "asset": "valve.webp",
+    "pixels": [
+      230,
+      230
+    ],
+    "alphaExtrema": [
+      0,
+      255
+    ],
+    "sha256": "d4d65017a2dbf4964490e08232050a6ab204e7981de3514301664fa8e88f7eb2",
+    "station": "ml10_11",
+    "source": {
+      "archive": "SEVEN_SEAS_REVIEW_CANDIDATE_R03.zip",
+      "member": "B03/05_ART_ASSETS/B03/valve.webp",
+      "archiveSha256": "a2df5753671431b1aee0a6e8026b53e099e87c411c82af985db075dc3313630d"
+    },
+    "status": "REUSED_ARCHIVE_PROVISIONAL_NOT_FINAL"
+  },
+  {
+    "asset": "ice.webp",
+    "pixels": [
+      512,
+      476
+    ],
+    "alphaExtrema": [
+      0,
+      255
+    ],
+    "sha256": "578f4bbc47fada178113830627b5e20582ac761ad53c9b55549515b3137f15f7",
+    "station": "ml10_12",
+    "source": {
+      "archive": "SEVEN_SEAS_REVIEW_CANDIDATE_R03.zip",
+      "member": "B04/B04/03_PUZZLE_PACKAGES/B04/sea7_9/assets/ice.webp",
+      "archiveSha256": "a2df5753671431b1aee0a6e8026b53e099e87c411c82af985db075dc3313630d"
+    },
+    "status": "REUSED_ARCHIVE_PROVISIONAL_NOT_FINAL"
+  }
+]

@@ -1,0 +1,46 @@
+TAP version 13
+# Subtest: ml10_20 start, invalid save, reset, hints
+ok 1 - ml10_20 start, invalid save, reset, hints
+  ---
+  duration_ms: 4.61371
+  type: 'test'
+  ...
+# Subtest: ml10_21 start, invalid save, reset, hints
+ok 2 - ml10_21 start, invalid save, reset, hints
+  ---
+  duration_ms: 1.054527
+  type: 'test'
+  ...
+# Subtest: ml10_22 start, invalid save, reset, hints
+ok 3 - ml10_22 start, invalid save, reset, hints
+  ---
+  duration_ms: 0.707445
+  type: 'test'
+  ...
+# Subtest: gate legal witness + rejection + state restore
+ok 4 - gate legal witness + rejection + state restore
+  ---
+  duration_ms: 3.997727
+  type: 'test'
+  ...
+# Subtest: garden unique map witness and ordered waypoints
+ok 5 - garden unique map witness and ordered waypoints
+  ---
+  duration_ms: 9.10979
+  type: 'test'
+  ...
+# Subtest: water exact mass and conservation, undo, invalid channel
+ok 6 - water exact mass and conservation, undo, invalid channel
+  ---
+  duration_ms: 1.944926
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 119.692468

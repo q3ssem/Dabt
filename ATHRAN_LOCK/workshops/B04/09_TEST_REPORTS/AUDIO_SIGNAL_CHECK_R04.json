@@ -1,0 +1,92 @@
+[
+  {
+    "path": "07_AUDIO/ml10_10/error.wav",
+    "peak": 10347,
+    "rms": 2738.08,
+    "duration": 0.34
+  },
+  {
+    "path": "07_AUDIO/ml10_10/hint.wav",
+    "peak": 9526,
+    "rms": 2399.79,
+    "duration": 0.48
+  },
+  {
+    "path": "07_AUDIO/ml10_10/interact.wav",
+    "peak": 12840,
+    "rms": 2920.12,
+    "duration": 0.21
+  },
+  {
+    "path": "07_AUDIO/ml10_10/reset.wav",
+    "peak": 8355,
+    "rms": 2098.76,
+    "duration": 0.24
+  },
+  {
+    "path": "07_AUDIO/ml10_10/success.wav",
+    "peak": 10998,
+    "rms": 3151.6,
+    "duration": 1.18
+  },
+  {
+    "path": "07_AUDIO/ml10_11/error.wav",
+    "peak": 8193,
+    "rms": 2490.76,
+    "duration": 0.38
+  },
+  {
+    "path": "07_AUDIO/ml10_11/hint.wav",
+    "peak": 8473,
+    "rms": 2461.89,
+    "duration": 0.5
+  },
+  {
+    "path": "07_AUDIO/ml10_11/interact.wav",
+    "peak": 11004,
+    "rms": 2240.29,
+    "duration": 0.28
+  },
+  {
+    "path": "07_AUDIO/ml10_11/reset.wav",
+    "peak": 6071,
+    "rms": 1693.89,
+    "duration": 0.26
+  },
+  {
+    "path": "07_AUDIO/ml10_11/success.wav",
+    "peak": 9618,
+    "rms": 2957.3,
+    "duration": 1.3
+  },
+  {
+    "path": "07_AUDIO/ml10_12/error.wav",
+    "peak": 6452,
+    "rms": 1796.61,
+    "duration": 0.31
+  },
+  {
+    "path": "07_AUDIO/ml10_12/hint.wav",
+    "peak": 8165,
+    "rms": 2148.58,
+    "duration": 0.57
+  },
+  {
+    "path": "07_AUDIO/ml10_12/interact.wav",
+    "peak": 7423,
+    "rms": 1744.89,
+    "duration": 0.23
+  },
+  {
+    "path": "07_AUDIO/ml10_12/reset.wav",
+    "peak": 6942,
+    "rms": 1874.49,
+    "duration": 0.28
+  },
+  {
+    "path": "07_AUDIO/ml10_12/success.wav",
+    "peak": 10284,
+    "rms": 2838.77,
+    "duration": 1.35
+  }
+]

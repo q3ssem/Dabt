@@ -1,0 +1,174 @@
+[
+  {
+    "batch": "B01",
+    "files": [
+      "09_TEST_REPORTS/host.test.mjs",
+      "09_TEST_REPORTS/runtime.test.mjs",
+      "09_TEST_REPORTS/visual_rc03.test.mjs",
+      "09_TEST_REPORTS/visual_rc04.test.mjs",
+      "09_TEST_REPORTS/visual_rc06.test.mjs",
+      "09_TEST_REPORTS/visual_rc07.test.mjs",
+      "09_TEST_REPORTS/visual_rc08.test.mjs"
+    ],
+    "exit": 0,
+    "baseline": {
+      "tests": 27,
+      "pass": 27,
+      "fail": 0,
+      "skipped": 0
+    },
+    "scope": "BASELINE_REPLAY",
+    "tests": 27,
+    "pass": 27,
+    "fail": 0,
+    "skipped": 0
+  },
+  {
+    "batch": "B02",
+    "files": [
+      "03_SOURCE_CODE/logic/engine.test.mjs",
+      "03_SOURCE_CODE/qa/host.test.mjs",
+      "03_SOURCE_CODE/qa/integration.test.mjs",
+      "03_SOURCE_CODE/qa/presentation.test.mjs",
+      "RC5/ATHRAN_STATIONS/ml10_04/engine.test.mjs",
+      "RC5/ATHRAN_STATIONS/ml10_05/engine.test.mjs",
+      "RC5/ATHRAN_STATIONS/ml10_06/engine.test.mjs",
+      "RC5/ATHRAN_STATIONS/save-validation.test.mjs"
+    ],
+    "exit": 0,
+    "baseline": {
+      "tests": 22,
+      "pass": 22,
+      "fail": 0,
+      "skipped": 0
+    },
+    "scope": "BASELINE_PLUS_RC5",
+    "tests": 46,
+    "pass": 46,
+    "fail": 0,
+    "skipped": 0
+  },
+  {
+    "batch": "B03",
+    "files": [
+      "09_TEST_REPORTS/character-state.test.mjs",
+      "09_TEST_REPORTS/host.test.mjs",
+      "09_TEST_REPORTS/runtime.test.mjs"
+    ],
+    "exit": 0,
+    "baseline": {
+      "tests": 38,
+      "pass": 38,
+      "fail": 0,
+      "skipped": 0
+    },
+    "scope": "BASELINE_REPLAY",
+    "tests": 38,
+    "pass": 38,
+    "fail": 0,
+    "skipped": 0
+  },
+  {
+    "batch": "B04",
+    "files": [
+      "03_SOURCE_CODE/engine.test.mjs",
+      "03_SOURCE_CODE/sound.test.mjs",
+      "07_LAB/host-adapter.test.mjs"
+    ],
+    "exit": 0,
+    "baseline": {
+      "tests": 60,
+      "pass": 60,
+      "fail": 0,
+      "skipped": 0
+    },
+    "scope": "BASELINE_REPLAY",
+    "tests": 60,
+    "pass": 60,
+    "fail": 0,
+    "skipped": 0
+  },
+  {
+    "batch": "B05",
+    "files": [
+      "tests/host-r04.test.mjs",
+      "tests/logic-character.test.mjs",
+      "tests/play-r05.test.mjs",
+      "tests/state.test.mjs"
+    ],
+    "exit": 0,
+    "baseline": {
+      "tests": 43,
+      "pass": 43,
+      "fail": 0,
+      "skipped": 0
+    },
+    "scope": "BASELINE_REPLAY",
+    "tests": 43,
+    "pass": 43,
+    "fail": 0,
+    "skipped": 0
+  },
+  {
+    "batch": "B06",
+    "files": [
+      "03_SOURCE_CODE/character.test.mjs",
+      "03_SOURCE_CODE/feedback.test.mjs",
+      "03_SOURCE_CODE/gesture.test.mjs",
+      "03_SOURCE_CODE/host.test.mjs",
+      "03_SOURCE_CODE/station-audio.test.mjs",
+      "03_SOURCE_CODE/verified-poses.test.mjs"
+    ],
+    "exit": 0,
+    "baseline": {
+      "tests": 30,
+      "pass": 30,
+      "fail": 0,
+      "skipped": 0
+    },
+    "scope": "BASELINE_REPLAY",
+    "tests": 30,
+    "pass": 30,
+    "fail": 0,
+    "skipped": 0
+  },
+  {
+    "batch": "B07",
+    "files": [
+      "qa/host.test.js",
+      "qa/logic.test.js"
+    ],
+    "exit": 0,
+    "baseline": {
+      "tests": 9,
+      "pass": 9,
+      "fail": 0,
+      "skipped": 0
+    },
+    "scope": "BASELINE_REPLAY",
+    "tests": 9,
+    "pass": 9,
+    "fail": 0,
+    "skipped": 0
+  },
+  {
+    "batch": "B08",
+    "files": [
+      "tests/character.test.mjs",
+      "tests/logic.test.mjs",
+      "tests/engine-lock.test.mjs"
+    ],
+    "exit": 0,
+    "baseline": {
+      "tests": 38,
+      "pass": 38,
+      "fail": 0,
+      "skipped": 0
+    },
+    "scope": "BASELINE_PLUS_ENGINE_LOCK",
+    "tests": 44,
+    "pass": 44,
+    "fail": 0,
+    "skipped": 0
+  }
+]

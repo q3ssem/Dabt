@@ -1,0 +1,23 @@
+{
+  "batch": "B06",
+  "files": [
+    "03_SOURCE_CODE/character.test.mjs",
+    "03_SOURCE_CODE/feedback.test.mjs",
+    "03_SOURCE_CODE/gesture.test.mjs",
+    "03_SOURCE_CODE/host.test.mjs",
+    "03_SOURCE_CODE/station-audio.test.mjs",
+    "03_SOURCE_CODE/verified-poses.test.mjs"
+  ],
+  "exit": 0,
+  "baseline": {
+    "tests": 30,
+    "pass": 30,
+    "fail": 0,
+    "skipped": 0
+  },
+  "scope": "BASELINE_REPLAY",
+  "tests": 30,
+  "pass": 30,
+  "fail": 0,
+  "skipped": 0
+}

@@ -1,0 +1,410 @@
+{
+  "status": "DESIGN_CANDIDATE",
+  "scope": "Mathematical instance proofs; no production implementation, D8 not validated",
+  "ml10_13": {
+    "start": [
+      9,
+      7,
+      9
+    ],
+    "rules": [
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        3
+      ]
+    ],
+    "unique_winning_first": [
+      [
+        [
+          2,
+          2
+        ],
+        [
+          9,
+          7,
+          7
+        ]
+      ]
+    ],
+    "forced_win_all_opponent_replies": true,
+    "trace": [
+      {
+        "turn": "player",
+        "move": [
+          2,
+          2
+        ],
+        "after": [
+          9,
+          7,
+          7
+        ]
+      },
+      {
+        "turn": "opponent",
+        "move": [
+          2,
+          3
+        ],
+        "after": [
+          9,
+          7,
+          4
+        ]
+      },
+      {
+        "turn": "player",
+        "move": [
+          2,
+          2
+        ],
+        "after": [
+          9,
+          7,
+          2
+        ]
+      },
+      {
+        "turn": "opponent",
+        "move": [
+          1,
+          1
+        ],
+        "after": [
+          9,
+          6,
+          2
+        ]
+      },
+      {
+        "turn": "player",
+        "move": [
+          0,
+          2
+        ],
+        "after": [
+          7,
+          6,
+          2
+        ]
+      },
+      {
+        "turn": "opponent",
+        "move": [
+          2,
+          2
+        ],
+        "after": [
+          7,
+          6,
+          0
+        ]
+      },
+      {
+        "turn": "player",
+        "move": [
+          0,
+          1
+        ],
+        "after": [
+          6,
+          6,
+          0
+        ]
+      },
+      {
+        "turn": "opponent",
+        "move": [
+          1,
+          1
+        ],
+        "after": [
+          6,
+          5,
+          0
+        ]
+      },
+      {
+        "turn": "player",
+        "move": [
+          0,
+          2
+        ],
+        "after": [
+          4,
+          5,
+          0
+        ]
+      },
+      {
+        "turn": "opponent",
+        "move": [
+          1,
+          3
+        ],
+        "after": [
+          4,
+          2,
+          0
+        ]
+      },
+      {
+        "turn": "player",
+        "move": [
+          0,
+          1
+        ],
+        "after": [
+          3,
+          2,
+          0
+        ]
+      },
+      {
+        "turn": "opponent",
+        "move": [
+          1,
+          1
+        ],
+        "after": [
+          3,
+          1,
+          0
+        ]
+      },
+      {
+        "turn": "player",
+        "move": [
+          0,
+          2
+        ],
+        "after": [
+          1,
+          1,
+          0
+        ]
+      },
+      {
+        "turn": "opponent",
+        "move": [
+          1,
+          1
+        ],
+        "after": [
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "turn": "player",
+        "move": [
+          0,
+          1
+        ],
+        "after": [
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  "ml10_14": {
+    "dimensions": [
+      3,
+      3,
+      2
+    ],
+    "projection_clues": [
+      [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    ],
+    "piece_count": 10,
+    "bottom_count": 3,
+    "bottom_x0_count": 2,
+    "allowed_cells": 12,
+    "raw_candidates": 19,
+    "only_first_clue": 3,
+    "only_second_clue": 11,
+    "solution": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        2,
+        0
+      ],
+      [
+        1,
+        2,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        1,
+        1
+      ]
+    ]
+  },
+  "ml10_16": {
+    "search_space": 64800,
+    "slot_ship_indices": [
+      0,
+      1,
+      2,
+      0,
+      1,
+      2
+    ],
+    "reliable_survivors": 6,
+    "solutions": [
+      [
+        [
+          1,
+          5,
+          0,
+          3,
+          4,
+          2
+        ],
+        [
+          1,
+          1,
+          0,
+          2,
+          0,
+          2
+        ],
+        [
+          3
+        ]
+      ]
+    ],
+    "candidate_false_counts": [
+      2,
+      1,
+      3,
+      2,
+      3,
+      2
+    ]
+  }
+}

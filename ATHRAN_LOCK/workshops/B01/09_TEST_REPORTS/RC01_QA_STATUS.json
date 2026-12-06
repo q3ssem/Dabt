@@ -1,0 +1,36 @@
+{
+  "state": "LOGIC_TESTED",
+  "node_version": "22.16.0",
+  "node_tests": {
+    "passed": 14,
+    "failed": 0,
+    "scope": "8 game logic, 6 real Host/Registry/SaveStore/Progress driver tests with DOM/storage/media doubles"
+  },
+  "character_assets": {
+    "original_count": 21,
+    "poses": 15,
+    "full": 3,
+    "portrait": 3,
+    "git_blob_verified": 21,
+    "pose_markup_checks": 15,
+    "no_identity_changes": true
+  },
+  "browser": {
+    "chromium": "BLOCKED: net::ERR_BLOCKED_BY_ADMINISTRATOR on HTTP 127.0.0.1:8765",
+    "http_server": "200 via curl only",
+    "webkit": "BLOCKED: executable absent",
+    "screenshots": 0,
+    "physical_iphone": "NOT_EXECUTED"
+  },
+  "audio": {
+    "event_files": 12,
+    "source": "Original procedural test tones created locally",
+    "auditory_quality": "NOT_EXECUTED",
+    "ambient_music": "NOT_IMPLEMENTED",
+    "actual_service_with_test_media": "PASS"
+  },
+  "art": "BLOCKED_INCOMPLETE: final generated independent assets not available; rejected composite poster not packaged",
+  "difficulty": "D8_TARGET_UNVERIFIED",
+  "independent_review": "NOT_EXECUTED",
+  "owner_approval": "PENDING"
+}

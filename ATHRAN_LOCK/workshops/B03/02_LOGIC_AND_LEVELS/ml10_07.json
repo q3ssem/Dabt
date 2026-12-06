@@ -1,0 +1,153 @@
+{
+  "stationId": "ml10_07",
+  "status": "DESIGN_CANDIDATE",
+  "difficultyTarget": 8,
+  "horizon": 8,
+  "resources": {
+    "L": "الرافعة",
+    "I": "منضدة الحبر",
+    "P": "منضدة الأختام"
+  },
+  "tasks": [
+    {
+      "id": "A",
+      "label": "تهيئة الرافعة",
+      "duration": 2,
+      "resources": [
+        "L"
+      ],
+      "fixedStart": 0
+    },
+    {
+      "id": "B",
+      "label": "رفع الرقيمة",
+      "duration": 3,
+      "resources": [
+        "L"
+      ]
+    },
+    {
+      "id": "C",
+      "label": "تهيئة الحبر",
+      "duration": 2,
+      "resources": [
+        "I"
+      ]
+    },
+    {
+      "id": "D",
+      "label": "نسخ السجل",
+      "duration": 2,
+      "resources": [
+        "I"
+      ]
+    },
+    {
+      "id": "E",
+      "label": "مطابقة الرقيمة",
+      "duration": 1,
+      "resources": [
+        "L",
+        "I"
+      ]
+    },
+    {
+      "id": "F",
+      "label": "تهيئة الختم",
+      "duration": 2,
+      "resources": [
+        "P"
+      ]
+    },
+    {
+      "id": "G",
+      "label": "ختم المحضر",
+      "duration": 2,
+      "resources": [
+        "P"
+      ]
+    },
+    {
+      "id": "H",
+      "label": "إغلاق السجل",
+      "duration": 1,
+      "resources": [
+        "P"
+      ],
+      "fixedEnd": 8
+    }
+  ],
+  "clues": [
+    {
+      "a": "G",
+      "b": "H",
+      "minStartDelta": 2,
+      "maxStartDelta": 2,
+      "text": "الإغلاق يبدأ فور انتهاء ختم المحضر."
+    },
+    {
+      "a": "E",
+      "b": "H",
+      "minStartDelta": 1,
+      "maxStartDelta": 1,
+      "text": "الإغلاق يبدأ فور انتهاء المطابقة."
+    },
+    {
+      "a": "F",
+      "b": "B",
+      "minStartDelta": 1,
+      "maxStartDelta": 1,
+      "text": "رفع الرقيمة يبدأ بعد بدء تهيئة الختم بوحدة."
+    },
+    {
+      "a": "D",
+      "b": "G",
+      "minStartDelta": 1,
+      "maxStartDelta": 1,
+      "text": "ختم المحضر يبدأ بعد بدء النسخ بوحدة."
+    },
+    {
+      "a": "C",
+      "b": "F",
+      "minStartDelta": 1,
+      "maxStartDelta": 1,
+      "text": "تهيئة الختم تبدأ بعد بدء الحبر بوحدة."
+    },
+    {
+      "a": "D",
+      "b": "B",
+      "minStartDelta": -1,
+      "maxStartDelta": -1,
+      "text": "رفع الرقيمة يبدأ قبل بدء النسخ بوحدة."
+    },
+    {
+      "a": "A",
+      "b": "F",
+      "minStartDelta": 2,
+      "maxStartDelta": 7,
+      "text": "لا تهيئة للختم قبل انتهاء تهيئة الرافعة."
+    },
+    {
+      "a": "C",
+      "b": "D",
+      "minStartDelta": 2,
+      "maxStartDelta": 7,
+      "text": "النسخ لا يبدأ قبل اكتمال تهيئة الحبر."
+    },
+    {
+      "a": "B",
+      "b": "E",
+      "minStartDelta": 3,
+      "maxStartDelta": 7,
+      "text": "المطابقة لا تبدأ قبل انتهاء رفع الرقيمة."
+    },
+    {
+      "a": "D",
+      "b": "E",
+      "minStartDelta": 2,
+      "maxStartDelta": 7,
+      "text": "المطابقة لا تبدأ قبل انتهاء النسخ."
+    }
+  ],
+  "start": {}
+}

@@ -1,0 +1,18 @@
+{
+  "stationId": "ml10_05",
+  "role": "neutral crystal recording token shared across six independent logical identities; identity label rendered dynamically; no encoded solution",
+  "source": "ImageGen, original independent output, unchanged pixels",
+  "generation_id": "dc7bf3a3-c40d-41e9-bbc2-1676826597e4",
+  "size": [
+    1254,
+    1254
+  ],
+  "mode": "RGBA",
+  "alpha_min_max": [
+    0,
+    255
+  ],
+  "transparent_fraction": 0.5094568195172577,
+  "sha256": "3e82deb52a1be43336d5ed6a5b998b1255efe6da1564da4d77d8b74547c34602",
+  "status": "ART_CANDIDATE"
+}

@@ -1,0 +1,107 @@
+{
+  "status": "POSES_RESTORED_ICON_2_OF_3_ART_AND_BROWSER_BLOCKED",
+  "scope": "B06 16–18",
+  "productionRelease": false,
+  "stationIds": [
+    "ml10_17",
+    "ml10_18",
+    "ml10_19"
+  ],
+  "runtimeIdsProposed": [
+    "pz_ml10_17",
+    "pz_ml10_18",
+    "pz_ml10_19"
+  ],
+  "logicProof": {
+    "passed": 7,
+    "failed": 0,
+    "scope": "design proof rerun"
+  },
+  "ownerApproved": false,
+  "humanD8": "NOT_EXECUTED",
+  "browser": "BLOCKED_ERR_BLOCKED_BY_ADMINISTRATOR_HTTP",
+  "webKit": "BLOCKED_NOT_INSTALLED",
+  "integration": "NODE_CONTRACT_TESTED_BROWSER_AND_APPLICATION_BLOCKED",
+  "physicalIPhone": "NOT_EXECUTED",
+  "art": {
+    "ml10_17": "CONCEPT_ONLY",
+    "ml10_18": "ICON_CANDIDATE_ONLY_BOARD_ART_NOT_GENERATED",
+    "ml10_19": "NOT_GENERATED",
+    "icons": "2_OF_3_CANDIDATES",
+    "characters": "21_EXACT_HISTORICAL_ASSETS_LOCAL",
+    "audio": "18_WAV_ORIGINAL_UNAUDITIONED"
+  },
+  "rejectedImagesExcluded": true,
+  "characterIntegration": "HISTORICAL_POSES_RESTORED_AND_NODE_TESTED_VISUAL_BROWSER_NOT_EXECUTED",
+  "characterTests": {
+    "passed": 9,
+    "failed": 0
+  },
+  "hostNodeTests": {
+    "passed": 3,
+    "failed": 0,
+    "scope": "exact core local model fixture, no browser"
+  },
+  "originalCharacters": {
+    "portraitsVerifiedLocal": 3,
+    "historicalPosesSourceVerified": 15,
+    "historicalPosesLocal": 15,
+    "fullLocal": 3,
+    "allExactAssetsVerified": 21
+  },
+  "map": "NOT_INCLUDED_CENTRAL_RESPONSIBILITY",
+  "touch": {
+    "driver": "03_SOURCE_CODE/touch-driver.mjs",
+    "ui": "03_SOURCE_CODE/touch.html",
+    "gestureNodeTests": 4,
+    "browserVerified": false
+  },
+  "audio": {
+    "originalWav": 18,
+    "ambientTracks": 3,
+    "durationSecondsEach": 24,
+    "audioControllerNodeTests": 5,
+    "humanListening": "NOT_EXECUTED"
+  },
+  "previous": "MINDLAB6_DRAGONWAR3_B06_AUDIO_ICON_CANDIDATE.zip",
+  "tests": {
+    "designProof": 7,
+    "node": 30,
+    "total": 37,
+    "failed": 0
+  },
+  "feedback": {
+    "additionalNodeTests": 4,
+    "rulesUnchanged": true
+  },
+  "iconCandidates": {
+    "ml10_17": {
+      "native": [
+        1254,
+        1254
+      ],
+      "export": [
+        1374,
+        1374
+      ],
+      "status": "CANDIDATE_REVIEW"
+    },
+    "ml10_18": {
+      "native": [
+        1254,
+        1254
+      ],
+      "export": [
+        1374,
+        1374
+      ],
+      "status": "CANDIDATE_REVIEW"
+    },
+    "ml10_19": "BLOCKED_WRONG_GENERATION"
+  },
+  "poseRecoveryTests": {
+    "passed": 5,
+    "failed": 0,
+    "scope": "Git blob hashes and 5 distinct local image paths for each station; no browser claim"
+  }
+}

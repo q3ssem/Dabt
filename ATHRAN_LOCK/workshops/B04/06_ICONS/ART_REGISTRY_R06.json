@@ -1,0 +1,33 @@
+{
+  "stationId": "ml10_11",
+  "generationId": "50c09344-0989-480c-bd4e-6fc07331d1de",
+  "source": "04_ORIGINAL_ART/ml10_11/WATER_DIVIDER_NATIVE.png",
+  "sourceNativeDimensions": [
+    1254,
+    1254
+  ],
+  "sourceSha256": "89bd53c4e9d1c2676d5ee779e93bf2fd37581ddeb5c76181eaeea923846d0a3b",
+  "candidate": "06_ICONS/ml10_11/WATER_DIVIDER_CANDIDATE.png",
+  "candidateDimensions": [
+    1400,
+    1400
+  ],
+  "candidateSha256": "3a1c7ca5a54c7b9c96697e77c7d17556a2ae08410fb351b65a48add22cb61f35",
+  "alphaRange": [
+    0,
+    255
+  ],
+  "bounds": [
+    73,
+    88,
+    1303,
+    1313
+  ],
+  "transform": "73px transparent padding only; no crop/resampling",
+  "status": "DESIGN_CANDIDATE",
+  "rejectedGenerations": [
+    "611e0ca4-f1b4-44cc-bb08-1414045c6f1f",
+    "8ace3a64-1901-48ac-a7aa-8966eb921f1e"
+  ],
+  "rejectionReason": "Composite, invented faces and mechanics, false completion labels; not included."
+}

@@ -1,0 +1,2 @@
+export const receivers = [{"towers": [0, 2, 3], "fragments": [0, 2]}, {"towers": [0, 2, 3, 4], "fragments": [0, 3]}, {"towers": [0, 1, 2, 4], "fragments": [0, 3]}, {"towers": [0, 1, 2, 3], "fragments": [2, 4]}, {"towers": [0, 1, 3, 4], "fragments": [1, 3]}];
+export const profiles = [[[15, 0, false, 1], [6, 1, true, 3]], [[6, 0, true, 2], [12, 2, false, 1]], [[8, 1, false, 2], [10, 0, true, 3]], [[4, 2, true, 3], [15, 1, false, 1]], [[12, 2, true, 3], [8, 0, false, 2]]];

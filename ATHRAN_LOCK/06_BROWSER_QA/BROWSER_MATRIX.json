@@ -1,0 +1,1298 @@
+[
+  {
+    "id": "ml10_01",
+    "batch": "B01",
+    "checks": [
+      {
+        "engine": "chromium",
+        "css_width": 430,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Historical full Host fixture over loopback HTTP, touch path and console"
+      },
+      {
+        "engine": "chromium",
+        "css_width": 390,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Historical full Host fixture over loopback HTTP, touch path and console"
+      },
+      {
+        "engine": "chromium",
+        "css_width": 375,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Historical full Host fixture over loopback HTTP, touch path and console"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 430,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Historical full Host fixture over loopback HTTP, touch path and console"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 390,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Historical full Host fixture over loopback HTTP, touch path and console"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 375,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Historical full Host fixture over loopback HTTP, touch path and console"
+      }
+    ]
+  },
+  {
+    "id": "ml10_02",
+    "batch": "B01",
+    "checks": [
+      {
+        "engine": "chromium",
+        "css_width": 430,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Historical full Host fixture over loopback HTTP, touch path and console"
+      },
+      {
+        "engine": "chromium",
+        "css_width": 390,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Historical full Host fixture over loopback HTTP, touch path and console"
+      },
+      {
+        "engine": "chromium",
+        "css_width": 375,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Historical full Host fixture over loopback HTTP, touch path and console"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 430,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Historical full Host fixture over loopback HTTP, touch path and console"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 390,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Historical full Host fixture over loopback HTTP, touch path and console"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 375,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Historical full Host fixture over loopback HTTP, touch path and console"
+      }
+    ]
+  },
+  {
+    "id": "ml10_03",
+    "batch": "B01",
+    "checks": [
+      {
+        "engine": "chromium",
+        "css_width": 430,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Historical full Host fixture over loopback HTTP, touch path and console"
+      },
+      {
+        "engine": "chromium",
+        "css_width": 390,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Historical full Host fixture over loopback HTTP, touch path and console"
+      },
+      {
+        "engine": "chromium",
+        "css_width": 375,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Historical full Host fixture over loopback HTTP, touch path and console"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 430,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Historical full Host fixture over loopback HTTP, touch path and console"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 390,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Historical full Host fixture over loopback HTTP, touch path and console"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 375,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Historical full Host fixture over loopback HTTP, touch path and console"
+      }
+    ]
+  },
+  {
+    "id": "ml10_04",
+    "batch": "B02",
+    "checks": [
+      {
+        "engine": "chromium",
+        "css_width": 430,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "RC5-selected engines with WIP09 renderer, archived Host, touch, invalid action, save/reload, cleanup and single QA reward"
+      },
+      {
+        "engine": "chromium",
+        "css_width": 390,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "RC5-selected engines with WIP09 renderer, archived Host, touch, invalid action, save/reload, cleanup and single QA reward"
+      },
+      {
+        "engine": "chromium",
+        "css_width": 375,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "RC5-selected engines with WIP09 renderer, archived Host, touch, invalid action, save/reload, cleanup and single QA reward"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 430,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "RC5-selected engines with WIP09 renderer, archived Host, touch, invalid action, save/reload, cleanup and single QA reward"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 390,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "RC5-selected engines with WIP09 renderer, archived Host, touch, invalid action, save/reload, cleanup and single QA reward"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 375,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "RC5-selected engines with WIP09 renderer, archived Host, touch, invalid action, save/reload, cleanup and single QA reward"
+      }
+    ]
+  },
+  {
+    "id": "ml10_05",
+    "batch": "B02",
+    "checks": [
+      {
+        "engine": "chromium",
+        "css_width": 430,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "RC5-selected engines with WIP09 renderer, archived Host, touch, invalid action, save/reload, cleanup and single QA reward"
+      },
+      {
+        "engine": "chromium",
+        "css_width": 390,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "RC5-selected engines with WIP09 renderer, archived Host, touch, invalid action, save/reload, cleanup and single QA reward"
+      },
+      {
+        "engine": "chromium",
+        "css_width": 375,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "RC5-selected engines with WIP09 renderer, archived Host, touch, invalid action, save/reload, cleanup and single QA reward"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 430,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "RC5-selected engines with WIP09 renderer, archived Host, touch, invalid action, save/reload, cleanup and single QA reward"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 390,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "RC5-selected engines with WIP09 renderer, archived Host, touch, invalid action, save/reload, cleanup and single QA reward"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 375,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "RC5-selected engines with WIP09 renderer, archived Host, touch, invalid action, save/reload, cleanup and single QA reward"
+      }
+    ]
+  },
+  {
+    "id": "ml10_06",
+    "batch": "B02",
+    "checks": [
+      {
+        "engine": "chromium",
+        "css_width": 430,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "RC5-selected engines with WIP09 renderer, archived Host, touch, invalid action, save/reload, cleanup and single QA reward"
+      },
+      {
+        "engine": "chromium",
+        "css_width": 390,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "RC5-selected engines with WIP09 renderer, archived Host, touch, invalid action, save/reload, cleanup and single QA reward"
+      },
+      {
+        "engine": "chromium",
+        "css_width": 375,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "RC5-selected engines with WIP09 renderer, archived Host, touch, invalid action, save/reload, cleanup and single QA reward"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 430,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "RC5-selected engines with WIP09 renderer, archived Host, touch, invalid action, save/reload, cleanup and single QA reward"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 390,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "RC5-selected engines with WIP09 renderer, archived Host, touch, invalid action, save/reload, cleanup and single QA reward"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 375,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "RC5-selected engines with WIP09 renderer, archived Host, touch, invalid action, save/reload, cleanup and single QA reward"
+      }
+    ]
+  },
+  {
+    "id": "ml10_07",
+    "batch": "B03",
+    "checks": [
+      {
+        "engine": "chromium",
+        "css_width": 430,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Archived offline live browser presentation with fixture storage, real interaction, both outcomes where legal, disposal and single QA reward; touch drag and cancellation (Chromium), mouse drag (WebKit)"
+      },
+      {
+        "engine": "chromium",
+        "css_width": 390,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Archived offline live browser presentation with fixture storage, real interaction, both outcomes where legal, disposal and single QA reward; touch drag and cancellation (Chromium), mouse drag (WebKit)"
+      },
+      {
+        "engine": "chromium",
+        "css_width": 375,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Archived offline live browser presentation with fixture storage, real interaction, both outcomes where legal, disposal and single QA reward; touch drag and cancellation (Chromium), mouse drag (WebKit)"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 430,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Archived offline live browser presentation with fixture storage, real interaction, both outcomes where legal, disposal and single QA reward; touch drag and cancellation (Chromium), mouse drag (WebKit)"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 390,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Archived offline live browser presentation with fixture storage, real interaction, both outcomes where legal, disposal and single QA reward; touch drag and cancellation (Chromium), mouse drag (WebKit)"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 375,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Archived offline live browser presentation with fixture storage, real interaction, both outcomes where legal, disposal and single QA reward; touch drag and cancellation (Chromium), mouse drag (WebKit)"
+      }
+    ]
+  },
+  {
+    "id": "ml10_08",
+    "batch": "B03",
+    "checks": [
+      {
+        "engine": "chromium",
+        "css_width": 430,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Archived offline live browser presentation with fixture storage, real interaction, both outcomes where legal, disposal and single QA reward; touch drag and cancellation (Chromium), mouse drag (WebKit)"
+      },
+      {
+        "engine": "chromium",
+        "css_width": 390,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Archived offline live browser presentation with fixture storage, real interaction, both outcomes where legal, disposal and single QA reward; touch drag and cancellation (Chromium), mouse drag (WebKit)"
+      },
+      {
+        "engine": "chromium",
+        "css_width": 375,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Archived offline live browser presentation with fixture storage, real interaction, both outcomes where legal, disposal and single QA reward; touch drag and cancellation (Chromium), mouse drag (WebKit)"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 430,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Archived offline live browser presentation with fixture storage, real interaction, both outcomes where legal, disposal and single QA reward; touch drag and cancellation (Chromium), mouse drag (WebKit)"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 390,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Archived offline live browser presentation with fixture storage, real interaction, both outcomes where legal, disposal and single QA reward; touch drag and cancellation (Chromium), mouse drag (WebKit)"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 375,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Archived offline live browser presentation with fixture storage, real interaction, both outcomes where legal, disposal and single QA reward; touch drag and cancellation (Chromium), mouse drag (WebKit)"
+      }
+    ]
+  },
+  {
+    "id": "ml10_09",
+    "batch": "B03",
+    "checks": [
+      {
+        "engine": "chromium",
+        "css_width": 430,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Archived offline live browser presentation with fixture storage, real interaction, both outcomes where legal, disposal and single QA reward; touch drag and cancellation (Chromium), mouse drag (WebKit)"
+      },
+      {
+        "engine": "chromium",
+        "css_width": 390,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Archived offline live browser presentation with fixture storage, real interaction, both outcomes where legal, disposal and single QA reward; touch drag and cancellation (Chromium), mouse drag (WebKit)"
+      },
+      {
+        "engine": "chromium",
+        "css_width": 375,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Archived offline live browser presentation with fixture storage, real interaction, both outcomes where legal, disposal and single QA reward; touch drag and cancellation (Chromium), mouse drag (WebKit)"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 430,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Archived offline live browser presentation with fixture storage, real interaction, both outcomes where legal, disposal and single QA reward; touch drag and cancellation (Chromium), mouse drag (WebKit)"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 390,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Archived offline live browser presentation with fixture storage, real interaction, both outcomes where legal, disposal and single QA reward; touch drag and cancellation (Chromium), mouse drag (WebKit)"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 375,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Archived offline live browser presentation with fixture storage, real interaction, both outcomes where legal, disposal and single QA reward; touch drag and cancellation (Chromium), mouse drag (WebKit)"
+      }
+    ]
+  },
+  {
+    "id": "ml10_10",
+    "batch": "B04",
+    "checks": [
+      {
+        "engine": "chromium",
+        "css_width": 430,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "B04 browser Host fixture; tap; keyboard for native range; success; reload and station switch"
+      },
+      {
+        "engine": "chromium",
+        "css_width": 390,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "B04 browser Host fixture; tap; keyboard for native range; success; reload and station switch"
+      },
+      {
+        "engine": "chromium",
+        "css_width": 375,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "B04 browser Host fixture; tap; keyboard for native range; success; reload and station switch"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 430,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "B04 browser Host fixture; tap; keyboard for native range; success; reload and station switch"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 390,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "B04 browser Host fixture; tap; keyboard for native range; success; reload and station switch"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 375,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "B04 browser Host fixture; tap; keyboard for native range; success; reload and station switch"
+      }
+    ]
+  },
+  {
+    "id": "ml10_11",
+    "batch": "B04",
+    "checks": [
+      {
+        "engine": "chromium",
+        "css_width": 430,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "B04 browser Host fixture; tap; keyboard for native range; success; reload and station switch"
+      },
+      {
+        "engine": "chromium",
+        "css_width": 390,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "B04 browser Host fixture; tap; keyboard for native range; success; reload and station switch"
+      },
+      {
+        "engine": "chromium",
+        "css_width": 375,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "B04 browser Host fixture; tap; keyboard for native range; success; reload and station switch"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 430,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "B04 browser Host fixture; tap; keyboard for native range; success; reload and station switch"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 390,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "B04 browser Host fixture; tap; keyboard for native range; success; reload and station switch"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 375,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "B04 browser Host fixture; tap; keyboard for native range; success; reload and station switch"
+      }
+    ]
+  },
+  {
+    "id": "ml10_12",
+    "batch": "B04",
+    "checks": [
+      {
+        "engine": "chromium",
+        "css_width": 430,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "B04 browser Host fixture; tap; keyboard for native range; success; reload and station switch"
+      },
+      {
+        "engine": "chromium",
+        "css_width": 390,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "B04 browser Host fixture; tap; keyboard for native range; success; reload and station switch"
+      },
+      {
+        "engine": "chromium",
+        "css_width": 375,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "B04 browser Host fixture; tap; keyboard for native range; success; reload and station switch"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 430,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "B04 browser Host fixture; tap; keyboard for native range; success; reload and station switch"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 390,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "B04 browser Host fixture; tap; keyboard for native range; success; reload and station switch"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 375,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "B04 browser Host fixture; tap; keyboard for native range; success; reload and station switch"
+      }
+    ]
+  },
+  {
+    "id": "ml10_13",
+    "batch": "B05",
+    "checks": [
+      {
+        "engine": "chromium",
+        "css_width": 430,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Archived functional-candidate UI over loopback HTTP; touch replay, local restore and progress"
+      },
+      {
+        "engine": "chromium",
+        "css_width": 390,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Archived functional-candidate UI over loopback HTTP; touch replay, local restore and progress"
+      },
+      {
+        "engine": "chromium",
+        "css_width": 375,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Archived functional-candidate UI over loopback HTTP; touch replay, local restore and progress"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 430,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Archived functional-candidate UI over loopback HTTP; touch replay, local restore and progress"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 390,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Archived functional-candidate UI over loopback HTTP; touch replay, local restore and progress"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 375,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Archived functional-candidate UI over loopback HTTP; touch replay, local restore and progress"
+      }
+    ]
+  },
+  {
+    "id": "ml10_14",
+    "batch": "B05",
+    "checks": [
+      {
+        "engine": "chromium",
+        "css_width": 430,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Archived functional-candidate UI over loopback HTTP; touch replay, local restore and progress"
+      },
+      {
+        "engine": "chromium",
+        "css_width": 390,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Archived functional-candidate UI over loopback HTTP; touch replay, local restore and progress"
+      },
+      {
+        "engine": "chromium",
+        "css_width": 375,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Archived functional-candidate UI over loopback HTTP; touch replay, local restore and progress"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 430,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Archived functional-candidate UI over loopback HTTP; touch replay, local restore and progress"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 390,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Archived functional-candidate UI over loopback HTTP; touch replay, local restore and progress"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 375,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Archived functional-candidate UI over loopback HTTP; touch replay, local restore and progress"
+      }
+    ]
+  },
+  {
+    "id": "ml10_16",
+    "batch": "B05",
+    "checks": [
+      {
+        "engine": "chromium",
+        "css_width": 430,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Archived functional-candidate UI over loopback HTTP; touch replay, local restore and progress"
+      },
+      {
+        "engine": "chromium",
+        "css_width": 390,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Archived functional-candidate UI over loopback HTTP; touch replay, local restore and progress"
+      },
+      {
+        "engine": "chromium",
+        "css_width": 375,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Archived functional-candidate UI over loopback HTTP; touch replay, local restore and progress"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 430,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Archived functional-candidate UI over loopback HTTP; touch replay, local restore and progress"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 390,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Archived functional-candidate UI over loopback HTTP; touch replay, local restore and progress"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 375,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Archived functional-candidate UI over loopback HTTP; touch replay, local restore and progress"
+      }
+    ]
+  },
+  {
+    "id": "ml10_17",
+    "batch": "B06",
+    "checks": [
+      {
+        "engine": "chromium",
+        "css_width": 430,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Archived Host touch fixture over loopback HTTP; pointer interaction, hint/error, finish, reopen and dedupe; CDP touch gestures (Chromium), mouse pointer gestures (WebKit)"
+      },
+      {
+        "engine": "chromium",
+        "css_width": 390,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Archived Host touch fixture over loopback HTTP; pointer interaction, hint/error, finish, reopen and dedupe; CDP touch gestures (Chromium), mouse pointer gestures (WebKit)"
+      },
+      {
+        "engine": "chromium",
+        "css_width": 375,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Archived Host touch fixture over loopback HTTP; pointer interaction, hint/error, finish, reopen and dedupe; CDP touch gestures (Chromium), mouse pointer gestures (WebKit)"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 430,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Archived Host touch fixture over loopback HTTP; pointer interaction, hint/error, finish, reopen and dedupe; CDP touch gestures (Chromium), mouse pointer gestures (WebKit)"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 390,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Archived Host touch fixture over loopback HTTP; pointer interaction, hint/error, finish, reopen and dedupe; CDP touch gestures (Chromium), mouse pointer gestures (WebKit)"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 375,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Archived Host touch fixture over loopback HTTP; pointer interaction, hint/error, finish, reopen and dedupe; CDP touch gestures (Chromium), mouse pointer gestures (WebKit)"
+      }
+    ]
+  },
+  {
+    "id": "ml10_18",
+    "batch": "B06",
+    "checks": [
+      {
+        "engine": "chromium",
+        "css_width": 430,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Archived Host touch fixture over loopback HTTP; pointer interaction, hint/error, finish, reopen and dedupe; CDP touch gestures (Chromium), mouse pointer gestures (WebKit)"
+      },
+      {
+        "engine": "chromium",
+        "css_width": 390,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Archived Host touch fixture over loopback HTTP; pointer interaction, hint/error, finish, reopen and dedupe; CDP touch gestures (Chromium), mouse pointer gestures (WebKit)"
+      },
+      {
+        "engine": "chromium",
+        "css_width": 375,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Archived Host touch fixture over loopback HTTP; pointer interaction, hint/error, finish, reopen and dedupe; CDP touch gestures (Chromium), mouse pointer gestures (WebKit)"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 430,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Archived Host touch fixture over loopback HTTP; pointer interaction, hint/error, finish, reopen and dedupe; CDP touch gestures (Chromium), mouse pointer gestures (WebKit)"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 390,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Archived Host touch fixture over loopback HTTP; pointer interaction, hint/error, finish, reopen and dedupe; CDP touch gestures (Chromium), mouse pointer gestures (WebKit)"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 375,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Archived Host touch fixture over loopback HTTP; pointer interaction, hint/error, finish, reopen and dedupe; CDP touch gestures (Chromium), mouse pointer gestures (WebKit)"
+      }
+    ]
+  },
+  {
+    "id": "ml10_19",
+    "batch": "B06",
+    "checks": [
+      {
+        "engine": "chromium",
+        "css_width": 430,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Archived Host touch fixture over loopback HTTP; pointer interaction, hint/error, finish, reopen and dedupe; CDP touch gestures (Chromium), mouse pointer gestures (WebKit)"
+      },
+      {
+        "engine": "chromium",
+        "css_width": 390,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Archived Host touch fixture over loopback HTTP; pointer interaction, hint/error, finish, reopen and dedupe; CDP touch gestures (Chromium), mouse pointer gestures (WebKit)"
+      },
+      {
+        "engine": "chromium",
+        "css_width": 375,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Archived Host touch fixture over loopback HTTP; pointer interaction, hint/error, finish, reopen and dedupe; CDP touch gestures (Chromium), mouse pointer gestures (WebKit)"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 430,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Archived Host touch fixture over loopback HTTP; pointer interaction, hint/error, finish, reopen and dedupe; CDP touch gestures (Chromium), mouse pointer gestures (WebKit)"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 390,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Archived Host touch fixture over loopback HTTP; pointer interaction, hint/error, finish, reopen and dedupe; CDP touch gestures (Chromium), mouse pointer gestures (WebKit)"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 375,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "Archived Host touch fixture over loopback HTTP; pointer interaction, hint/error, finish, reopen and dedupe; CDP touch gestures (Chromium), mouse pointer gestures (WebKit)"
+      }
+    ]
+  },
+  {
+    "id": "ml10_20",
+    "batch": "B07",
+    "checks": [
+      {
+        "engine": "chromium",
+        "css_width": 430,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "R01 Host candidate plus recovered original character poses; touch, invalid state, replay, persistence and single QA reward"
+      },
+      {
+        "engine": "chromium",
+        "css_width": 390,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "R01 Host candidate plus recovered original character poses; touch, invalid state, replay, persistence and single QA reward"
+      },
+      {
+        "engine": "chromium",
+        "css_width": 375,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "R01 Host candidate plus recovered original character poses; touch, invalid state, replay, persistence and single QA reward"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 430,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "R01 Host candidate plus recovered original character poses; touch, invalid state, replay, persistence and single QA reward"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 390,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "R01 Host candidate plus recovered original character poses; touch, invalid state, replay, persistence and single QA reward"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 375,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "R01 Host candidate plus recovered original character poses; touch, invalid state, replay, persistence and single QA reward"
+      }
+    ]
+  },
+  {
+    "id": "ml10_21",
+    "batch": "B07",
+    "checks": [
+      {
+        "engine": "chromium",
+        "css_width": 430,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "R01 Host candidate plus recovered original character poses; touch, invalid state, replay, persistence and single QA reward"
+      },
+      {
+        "engine": "chromium",
+        "css_width": 390,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "R01 Host candidate plus recovered original character poses; touch, invalid state, replay, persistence and single QA reward"
+      },
+      {
+        "engine": "chromium",
+        "css_width": 375,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "R01 Host candidate plus recovered original character poses; touch, invalid state, replay, persistence and single QA reward"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 430,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "R01 Host candidate plus recovered original character poses; touch, invalid state, replay, persistence and single QA reward"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 390,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "R01 Host candidate plus recovered original character poses; touch, invalid state, replay, persistence and single QA reward"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 375,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "R01 Host candidate plus recovered original character poses; touch, invalid state, replay, persistence and single QA reward"
+      }
+    ]
+  },
+  {
+    "id": "ml10_22",
+    "batch": "B07",
+    "checks": [
+      {
+        "engine": "chromium",
+        "css_width": 430,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "R01 Host candidate plus recovered original character poses; touch, invalid state, replay, persistence and single QA reward"
+      },
+      {
+        "engine": "chromium",
+        "css_width": 390,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "R01 Host candidate plus recovered original character poses; touch, invalid state, replay, persistence and single QA reward"
+      },
+      {
+        "engine": "chromium",
+        "css_width": 375,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "R01 Host candidate plus recovered original character poses; touch, invalid state, replay, persistence and single QA reward"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 430,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "R01 Host candidate plus recovered original character poses; touch, invalid state, replay, persistence and single QA reward"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 390,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "R01 Host candidate plus recovered original character poses; touch, invalid state, replay, persistence and single QA reward"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 375,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "R01 Host candidate plus recovered original character poses; touch, invalid state, replay, persistence and single QA reward"
+      }
+    ]
+  },
+  {
+    "id": "ml10_23",
+    "batch": "B08",
+    "checks": [
+      {
+        "engine": "chromium",
+        "css_width": 430,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "B08 archived diagnostic UI; taps, hint, local diagnostic save/reload, reset; research outcome only"
+      },
+      {
+        "engine": "chromium",
+        "css_width": 390,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "B08 archived diagnostic UI; taps, hint, local diagnostic save/reload, reset; research outcome only"
+      },
+      {
+        "engine": "chromium",
+        "css_width": 375,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "B08 archived diagnostic UI; taps, hint, local diagnostic save/reload, reset; research outcome only"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 430,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "B08 archived diagnostic UI; taps, hint, local diagnostic save/reload, reset; research outcome only"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 390,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "B08 archived diagnostic UI; taps, hint, local diagnostic save/reload, reset; research outcome only"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 375,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "B08 archived diagnostic UI; taps, hint, local diagnostic save/reload, reset; research outcome only"
+      }
+    ]
+  },
+  {
+    "id": "ml10_24",
+    "batch": "B08",
+    "checks": [
+      {
+        "engine": "chromium",
+        "css_width": 430,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "B08 archived diagnostic UI; taps, hint, local diagnostic save/reload, reset; research outcome only"
+      },
+      {
+        "engine": "chromium",
+        "css_width": 390,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "B08 archived diagnostic UI; taps, hint, local diagnostic save/reload, reset; research outcome only"
+      },
+      {
+        "engine": "chromium",
+        "css_width": 375,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "B08 archived diagnostic UI; taps, hint, local diagnostic save/reload, reset; research outcome only"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 430,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "B08 archived diagnostic UI; taps, hint, local diagnostic save/reload, reset; research outcome only"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 390,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "B08 archived diagnostic UI; taps, hint, local diagnostic save/reload, reset; research outcome only"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 375,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "B08 archived diagnostic UI; taps, hint, local diagnostic save/reload, reset; research outcome only"
+      }
+    ]
+  },
+  {
+    "id": "ml10_25",
+    "batch": "B08",
+    "checks": [
+      {
+        "engine": "chromium",
+        "css_width": 430,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "B08 archived diagnostic UI; taps, hint, local diagnostic save/reload, reset; research outcome only"
+      },
+      {
+        "engine": "chromium",
+        "css_width": 390,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "B08 archived diagnostic UI; taps, hint, local diagnostic save/reload, reset; research outcome only"
+      },
+      {
+        "engine": "chromium",
+        "css_width": 375,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "B08 archived diagnostic UI; taps, hint, local diagnostic save/reload, reset; research outcome only"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 430,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "B08 archived diagnostic UI; taps, hint, local diagnostic save/reload, reset; research outcome only"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 390,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "B08 archived diagnostic UI; taps, hint, local diagnostic save/reload, reset; research outcome only"
+      },
+      {
+        "engine": "webkit",
+        "css_width": 375,
+        "css_height": 932,
+        "dpr": 3,
+        "status": "BROWSER_QA_PASSED",
+        "coverage": "B08 archived diagnostic UI; taps, hint, local diagnostic save/reload, reset; research outcome only"
+      }
+    ]
+  }
+]

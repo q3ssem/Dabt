@@ -1,0 +1,66 @@
+{
+  "unchanged": {
+    "03_SOURCE_CODE/logic.mjs": true,
+    "03_SOURCE_CODE/levels.mjs": true,
+    "03_SOURCE_CODE/stations.mjs": true,
+    "03_SOURCE_CODE/character.mjs": true,
+    "03_SOURCE_CODE/character-view.mjs": true,
+    "07_LAB/host-adapter.mjs": true,
+    "07_LAB/project-zero/audio.js": true,
+    "07_LAB/project-zero/host.js": true,
+    "07_LAB/project-zero/progress.js": true,
+    "07_LAB/project-zero/registry.js": true,
+    "07_LAB/project-zero/save.js": true,
+    "07_LAB/project-zero/scope.js": true,
+    "05_SEPARATED_ASSETS/characters/noha-curious.webp": true,
+    "05_SEPARATED_ASSETS/characters/noha-happy.webp": true,
+    "05_SEPARATED_ASSETS/characters/noha-thinking.webp": true,
+    "05_SEPARATED_ASSETS/characters/noha-welcome.webp": true,
+    "05_SEPARATED_ASSETS/characters/noha-worried.webp": true,
+    "05_SEPARATED_ASSETS/characters/noha_full.webp": true,
+    "05_SEPARATED_ASSETS/characters/noha_portrait.webp": true,
+    "05_SEPARATED_ASSETS/characters/roaa-curious.webp": true,
+    "05_SEPARATED_ASSETS/characters/roaa-happy.webp": true,
+    "05_SEPARATED_ASSETS/characters/roaa-thinking.webp": true,
+    "05_SEPARATED_ASSETS/characters/roaa-welcome.webp": true,
+    "05_SEPARATED_ASSETS/characters/roaa-worried.webp": true,
+    "05_SEPARATED_ASSETS/characters/roaa_full.webp": true,
+    "05_SEPARATED_ASSETS/characters/roaa_portrait.webp": true,
+    "05_SEPARATED_ASSETS/characters/ward-curious.webp": true,
+    "05_SEPARATED_ASSETS/characters/ward-happy.webp": true,
+    "05_SEPARATED_ASSETS/characters/ward-thinking.webp": true,
+    "05_SEPARATED_ASSETS/characters/ward-welcome.webp": true,
+    "05_SEPARATED_ASSETS/characters/ward-worried.webp": true,
+    "05_SEPARATED_ASSETS/characters/ward_full.webp": true,
+    "05_SEPARATED_ASSETS/characters/ward_portrait.webp": true
+  },
+  "ambientSignalChecks": [
+    {
+      "file": "07_AUDIO/ml10_10/ambient.wav",
+      "duration": 16.0,
+      "peak": 0.106842041015625,
+      "rms": 0.03440533192267249,
+      "seam_step_pcm": 117,
+      "sha256": "c4577c87bc06f18c1cfbb7e996531c9fc3b33e293e280350f0d8fbd165808e3d",
+      "listening": "NOT_EXECUTED"
+    },
+    {
+      "file": "07_AUDIO/ml10_11/ambient.wav",
+      "duration": 16.0,
+      "peak": 0.1087646484375,
+      "rms": 0.0344053306610675,
+      "seam_step_pcm": 139,
+      "sha256": "ea072489dc116ea9ba57aa54ec7df36e5fd8a9d3a60824d42b0f0786f2787b71",
+      "listening": "NOT_EXECUTED"
+    },
+    {
+      "file": "07_AUDIO/ml10_12/ambient.wav",
+      "duration": 16.0,
+      "peak": 0.108795166015625,
+      "rms": 0.034405311864085145,
+      "seam_step_pcm": 156,
+      "sha256": "92b781e997d11019f8e41ebe6c68174bb891f32f23a73e3e358fae80936abfa0",
+      "listening": "NOT_EXECUTED"
+    }
+  ]
+}

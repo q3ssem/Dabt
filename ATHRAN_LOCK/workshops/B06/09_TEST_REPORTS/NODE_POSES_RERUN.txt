@@ -1,0 +1,190 @@
+TAP version 13
+# Subtest: ml10_17 five character states derived from legal game events
+ok 1 - ml10_17 five character states derived from legal game events
+  ---
+  duration_ms: 43.920651
+  type: 'test'
+  ...
+# Subtest: ml10_17 restore actual solved and partial states; reject invalid
+ok 2 - ml10_17 restore actual solved and partial states; reject invalid
+  ---
+  duration_ms: 1.039695
+  type: 'test'
+  ...
+# Subtest: ml10_17 exact portrait fallback not falsely marked as pose
+ok 3 - ml10_17 exact portrait fallback not falsely marked as pose
+  ---
+  duration_ms: 0.72886
+  type: 'test'
+  ...
+# Subtest: ml10_18 five character states derived from legal game events
+ok 4 - ml10_18 five character states derived from legal game events
+  ---
+  duration_ms: 1.100054
+  type: 'test'
+  ...
+# Subtest: ml10_18 restore actual solved and partial states; reject invalid
+ok 5 - ml10_18 restore actual solved and partial states; reject invalid
+  ---
+  duration_ms: 0.683351
+  type: 'test'
+  ...
+# Subtest: ml10_18 exact portrait fallback not falsely marked as pose
+ok 6 - ml10_18 exact portrait fallback not falsely marked as pose
+  ---
+  duration_ms: 0.815723
+  type: 'test'
+  ...
+# Subtest: ml10_19 five character states derived from legal game events
+ok 7 - ml10_19 five character states derived from legal game events
+  ---
+  duration_ms: 1.466599
+  type: 'test'
+  ...
+# Subtest: ml10_19 restore actual solved and partial states; reject invalid
+ok 8 - ml10_19 restore actual solved and partial states; reject invalid
+  ---
+  duration_ms: 0.994792
+  type: 'test'
+  ...
+# Subtest: ml10_19 exact portrait fallback not falsely marked as pose
+ok 9 - ml10_19 exact portrait fallback not falsely marked as pose
+  ---
+  duration_ms: 0.961809
+  type: 'test'
+  ...
+# Subtest: clock hints change from calibration to time selection without changing state
+ok 10 - clock hints change from calibration to time selection without changing state
+  ---
+  duration_ms: 27.681038
+  type: 'test'
+  ...
+# Subtest: archive hint highlights a violated clue without replacing pieces
+ok 11 - archive hint highlights a violated clue without replacing pieces
+  ---
+  duration_ms: 0.561114
+  type: 'test'
+  ...
+# Subtest: crane error explains suspended load; exact legal actions remain unchanged
+ok 12 - crane error explains suspended load; exact legal actions remain unchanged
+  ---
+  duration_ms: 0.664102
+  type: 'test'
+  ...
+# Subtest: malformed crane move returns ERROR without throwing or mutating
+ok 13 - malformed crane move returns ERROR without throwing or mutating
+  ---
+  duration_ms: 0.16525
+  type: 'test'
+  ...
+# Subtest: clock swipes and touch increments are synchronous and reversible
+ok 14 - clock swipes and touch increments are synchronous and reversible
+  ---
+  duration_ms: 2.451024
+  type: 'test'
+  ...
+# Subtest: archive direct drag changes actual slot and wrong layer is rejected
+ok 15 - archive direct drag changes actual slot and wrong layer is rejected
+  ---
+  duration_ms: 0.624049
+  type: 'test'
+  ...
+# Subtest: weight, rail, load, lift and secure gestures map to actual engine constraints
+ok 16 - weight, rail, load, lift and secure gestures map to actual engine constraints
+  ---
+  duration_ms: 1.853789
+  type: 'test'
+  ...
+# Subtest: drop outside target cannot mutate puzzle; short drag ignored
+ok 17 - drop outside target cannot mutate puzzle; short drag ignored
+  ---
+  duration_ms: 1.193878
+  type: 'test'
+  ...
+# Subtest: ml10_17 exact Host/Registry/SaveStore/Progress: partial, corrupt, reward once, reopen and dispose
+ok 18 - ml10_17 exact Host/Registry/SaveStore/Progress: partial, corrupt, reward once, reopen and dispose
+  ---
+  duration_ms: 9.009234
+  type: 'test'
+  ...
+# Subtest: ml10_18 exact Host/Registry/SaveStore/Progress: partial, corrupt, reward once, reopen and dispose
+ok 19 - ml10_18 exact Host/Registry/SaveStore/Progress: partial, corrupt, reward once, reopen and dispose
+  ---
+  duration_ms: 2.354265
+  type: 'test'
+  ...
+# Subtest: ml10_19 exact Host/Registry/SaveStore/Progress: partial, corrupt, reward once, reopen and dispose
+ok 20 - ml10_19 exact Host/Registry/SaveStore/Progress: partial, corrupt, reward once, reopen and dispose
+  ---
+  duration_ms: 3.556989
+  type: 'test'
+  ...
+# Subtest: ambient and move sound use one audio service; resume on ended
+ok 21 - ambient and move sound use one audio service; resume on ended
+  ---
+  duration_ms: 8.884786
+  type: 'test'
+  ...
+# Subtest: stale ended event cannot override newer hint or success
+ok 22 - stale ended event cannot override newer hint or success
+  ---
+  duration_ms: 3.08463
+  type: 'test'
+  ...
+# Subtest: restore solved state does not start ambiance; reset restores ambient after sound
+ok 23 - restore solved state does not start ambiance; reset restores ambient after sound
+  ---
+  duration_ms: 3.963438
+  type: 'test'
+  ...
+# Subtest: dispose and abort suppress pending callbacks and stop current track
+ok 24 - dispose and abort suppress pending callbacks and stop current track
+  ---
+  duration_ms: 2.030114
+  type: 'test'
+  ...
+# Subtest: mute prevents audio from playing through the original service
+ok 25 - mute prevents audio from playing through the original service
+  ---
+  duration_ms: 1.269978
+  type: 'test'
+  ...
+# Subtest: 21 historical originals: independently verify Git blob and SHA256
+ok 26 - 21 historical originals: independently verify Git blob and SHA256
+  ---
+  duration_ms: 9.271134
+  type: 'test'
+  ...
+# Subtest: 15 historical poses enabled; no synthetic fallback
+ok 27 - 15 historical poses enabled; no synthetic fallback
+  ---
+  duration_ms: 0.360365
+  type: 'test'
+  ...
+# Subtest: ml10_17 every event chooses a distinct existing historical pose
+ok 28 - ml10_17 every event chooses a distinct existing historical pose
+  ---
+  duration_ms: 5.690218
+  type: 'test'
+  ...
+# Subtest: ml10_18 every event chooses a distinct existing historical pose
+ok 29 - ml10_18 every event chooses a distinct existing historical pose
+  ---
+  duration_ms: 3.039383
+  type: 'test'
+  ...
+# Subtest: ml10_19 every event chooses a distinct existing historical pose
+ok 30 - ml10_19 every event chooses a distinct existing historical pose
+  ---
+  duration_ms: 2.859325
+  type: 'test'
+  ...
+1..30
+# tests 30
+# suites 0
+# pass 30
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 369.112809

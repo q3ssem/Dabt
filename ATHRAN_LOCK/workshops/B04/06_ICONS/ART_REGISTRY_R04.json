@@ -1,0 +1,27 @@
+{
+  "stationId": "ml10_10",
+  "generationId": "240c1656-d8bc-4e14-addf-8faece8fa96b",
+  "source": "04_ORIGINAL_ART/ml10_10/DOUBLE_KEY_NATIVE.png",
+  "sourceNativeDimensions": [
+    1254,
+    1254
+  ],
+  "sourceSha256": "4a83da5c93d8608ae2c39fabb3ff7c8f0d38fd8f62c79ed53e96476d15f59482",
+  "candidate": "06_ICONS/ml10_10/DOUBLE_KEY_CANDIDATE.png",
+  "candidateDimensions": [
+    1400,
+    1400
+  ],
+  "candidateSha256": "101c39b9ef72deb68cd0e4fed50276aed02cfe78d7a811311aaa3fd72a32506e",
+  "alphaRange": [
+    0,
+    255
+  ],
+  "transform": "73px transparent padding each side only; no resampling or cropping",
+  "status": "DESIGN_CANDIDATE; source visible bounds close to canvas edges; owner review pending",
+  "rejectedGenerations": [
+    "54f0287a-0937-4b58-908e-6cc253ad60c2",
+    "2e6899f9-c418-4bdc-b438-5c1c7bdfbc46"
+  ],
+  "rejectionReason": "composite with incorrect mechanics and regenerated faces; not included"
+}

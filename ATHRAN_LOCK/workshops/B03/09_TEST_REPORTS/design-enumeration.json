@@ -1,0 +1,115 @@
+{
+  "ml10_07": {
+    "enumerated": 115248,
+    "legalSolutions": 1,
+    "internalWitnesses": [
+      {
+        "A": 0,
+        "B": 3,
+        "C": 1,
+        "D": 4,
+        "E": 6,
+        "F": 2,
+        "G": 5,
+        "H": 7
+      }
+    ],
+    "startRejected": true
+  },
+  "ml10_08": {
+    "enumerated": 243,
+    "legalSolutions": 2,
+    "internalWitnesses": [
+      {
+        "a": [
+          "A",
+          "P",
+          "X"
+        ],
+        "b": [
+          "A",
+          "Q",
+          "Z"
+        ],
+        "c": [
+          "B",
+          "P",
+          "Y"
+        ],
+        "d": [
+          "B",
+          "R",
+          "Y"
+        ],
+        "e": [
+          "C",
+          "R",
+          "Z"
+        ]
+      },
+      {
+        "a": [
+          "A",
+          "P",
+          "X"
+        ],
+        "b": [
+          "A",
+          "Q",
+          "Z"
+        ],
+        "c": [
+          "B",
+          "R",
+          "Y"
+        ],
+        "d": [
+          "B",
+          "P",
+          "Y"
+        ],
+        "e": [
+          "C",
+          "R",
+          "Z"
+        ]
+      }
+    ],
+    "startRejected": true
+  },
+  "ml10_09": {
+    "enumerated": 216,
+    "legalSolutions": 2,
+    "internalWitnesses": [
+      {
+        "X": [
+          "A",
+          "B"
+        ],
+        "Y": [
+          "E",
+          "F"
+        ],
+        "Z": [
+          "I",
+          "J"
+        ]
+      },
+      {
+        "X": [
+          "A",
+          "B"
+        ],
+        "Y": [
+          "F",
+          "G"
+        ],
+        "Z": [
+          "I",
+          "J"
+        ]
+      }
+    ],
+    "startRejected": true
+  }
+}

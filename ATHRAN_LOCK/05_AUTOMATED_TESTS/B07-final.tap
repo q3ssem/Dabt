@@ -1,0 +1,64 @@
+TAP version 13
+# Subtest: ml10_20 actual Host / SaveStore / Progress contract using logic-only driver
+ok 1 - ml10_20 actual Host / SaveStore / Progress contract using logic-only driver
+  ---
+  duration_ms: 148.838152
+  type: 'test'
+  ...
+# Subtest: ml10_21 actual Host / SaveStore / Progress contract using logic-only driver
+ok 2 - ml10_21 actual Host / SaveStore / Progress contract using logic-only driver
+  ---
+  duration_ms: 109.742436
+  type: 'test'
+  ...
+# Subtest: ml10_22 actual Host / SaveStore / Progress contract using logic-only driver
+ok 3 - ml10_22 actual Host / SaveStore / Progress contract using logic-only driver
+  ---
+  duration_ms: 35.956784
+  type: 'test'
+  ...
+# Subtest: ml10_20 start, invalid save, reset, hints
+ok 4 - ml10_20 start, invalid save, reset, hints
+  ---
+  duration_ms: 35.252343
+  type: 'test'
+  ...
+# Subtest: ml10_21 start, invalid save, reset, hints
+ok 5 - ml10_21 start, invalid save, reset, hints
+  ---
+  duration_ms: 1.5447
+  type: 'test'
+  ...
+# Subtest: ml10_22 start, invalid save, reset, hints
+ok 6 - ml10_22 start, invalid save, reset, hints
+  ---
+  duration_ms: 8.550286
+  type: 'test'
+  ...
+# Subtest: gate legal witness + rejection + state restore
+ok 7 - gate legal witness + rejection + state restore
+  ---
+  duration_ms: 26.754395
+  type: 'test'
+  ...
+# Subtest: garden unique map witness and ordered waypoints
+ok 8 - garden unique map witness and ordered waypoints
+  ---
+  duration_ms: 43.258138
+  type: 'test'
+  ...
+# Subtest: water exact mass and conservation, undo, invalid channel
+ok 9 - water exact mass and conservation, undo, invalid channel
+  ---
+  duration_ms: 1.168389
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 988.802704

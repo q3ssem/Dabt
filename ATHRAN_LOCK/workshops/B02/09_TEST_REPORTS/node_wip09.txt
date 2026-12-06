@@ -1,0 +1,142 @@
+TAP version 13
+# Subtest: ml10_04 initial / legal actions / exact success
+ok 1 - ml10_04 initial / legal actions / exact success
+  ---
+  duration_ms: 2.456309
+  type: 'test'
+  ...
+# Subtest: ml10_04 reject duplicate / invalid action / invalid save
+ok 2 - ml10_04 reject duplicate / invalid action / invalid save
+  ---
+  duration_ms: 1.353999
+  type: 'test'
+  ...
+# Subtest: ml10_04 hint / partial restore / solved restore / reset
+ok 3 - ml10_04 hint / partial restore / solved restore / reset
+  ---
+  duration_ms: 0.615097
+  type: 'test'
+  ...
+# Subtest: ml10_04 swapped witness cannot win
+ok 4 - ml10_04 swapped witness cannot win
+  ---
+  duration_ms: 1.041098
+  type: 'test'
+  ...
+# Subtest: ml10_05 initial / legal actions / exact success
+ok 5 - ml10_05 initial / legal actions / exact success
+  ---
+  duration_ms: 0.76349
+  type: 'test'
+  ...
+# Subtest: ml10_05 reject duplicate / invalid action / invalid save
+ok 6 - ml10_05 reject duplicate / invalid action / invalid save
+  ---
+  duration_ms: 0.339461
+  type: 'test'
+  ...
+# Subtest: ml10_05 hint / partial restore / solved restore / reset
+ok 7 - ml10_05 hint / partial restore / solved restore / reset
+  ---
+  duration_ms: 0.483859
+  type: 'test'
+  ...
+# Subtest: ml10_05 swapped witness cannot win
+ok 8 - ml10_05 swapped witness cannot win
+  ---
+  duration_ms: 0.293602
+  type: 'test'
+  ...
+# Subtest: ml10_06 initial / legal actions / exact success
+ok 9 - ml10_06 initial / legal actions / exact success
+  ---
+  duration_ms: 0.904623
+  type: 'test'
+  ...
+# Subtest: ml10_06 reject duplicate / invalid action / invalid save
+ok 10 - ml10_06 reject duplicate / invalid action / invalid save
+  ---
+  duration_ms: 0.58395
+  type: 'test'
+  ...
+# Subtest: ml10_06 hint / partial restore / solved restore / reset
+ok 11 - ml10_06 hint / partial restore / solved restore / reset
+  ---
+  duration_ms: 0.415396
+  type: 'test'
+  ...
+# Subtest: ml10_06 swapped witness cannot win
+ok 12 - ml10_06 swapped witness cannot win
+  ---
+  duration_ms: 0.226652
+  type: 'test'
+  ...
+# Subtest: ml10_04 — host / driver / save / progress / disposal
+ok 13 - ml10_04 — host / driver / save / progress / disposal
+  ---
+  duration_ms: 16.860547
+  type: 'test'
+  ...
+# Subtest: ml10_05 — host / driver / save / progress / disposal
+ok 14 - ml10_05 — host / driver / save / progress / disposal
+  ---
+  duration_ms: 7.340784
+  type: 'test'
+  ...
+# Subtest: ml10_06 — host / driver / save / progress / disposal
+ok 15 - ml10_06 — host / driver / save / progress / disposal
+  ---
+  duration_ms: 6.692138
+  type: 'test'
+  ...
+# Subtest: B02 registration requires explicit unique unoccupied ids
+ok 16 - B02 registration requires explicit unique unoccupied ids
+  ---
+  duration_ms: 1.400669
+  type: 'test'
+  ...
+# Subtest: B02 action bridge rejects inactive and foreign targets; releases listener
+ok 17 - B02 action bridge rejects inactive and foreign targets; releases listener
+  ---
+  duration_ms: 0.669779
+  type: 'test'
+  ...
+# Subtest: ml10_04 real state maps to original pose key and safe fallback
+ok 18 - ml10_04 real state maps to original pose key and safe fallback
+  ---
+  duration_ms: 0.82333
+  type: 'test'
+  ...
+# Subtest: ml10_05 real state maps to original pose key and safe fallback
+ok 19 - ml10_05 real state maps to original pose key and safe fallback
+  ---
+  duration_ms: 0.234874
+  type: 'test'
+  ...
+# Subtest: ml10_06 real state maps to original pose key and safe fallback
+ok 20 - ml10_06 real state maps to original pose key and safe fallback
+  ---
+  duration_ms: 0.085569
+  type: 'test'
+  ...
+# Subtest: audio event mapping, original media path and loop flag
+ok 21 - audio event mapping, original media path and loop flag
+  ---
+  duration_ms: 0.669578
+  type: 'test'
+  ...
+# Subtest: original central audio service stops previous, mute, hide, disposal
+ok 22 - original central audio service stops previous, mute, hide, disposal
+  ---
+  duration_ms: 0.487955
+  type: 'test'
+  ...
+1..22
+# tests 22
+# suites 0
+# pass 22
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 121.849797

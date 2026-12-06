@@ -1,0 +1,89 @@
+[
+  {
+    "stationId": "ml10_07",
+    "original": "06_ICONS/ml10_07/CANDIDATE_ORIGINAL.png",
+    "originalSize": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "alphaExtrema": [
+      0,
+      255
+    ],
+    "originalAlphaBounds": [
+      0,
+      0,
+      1240,
+      1254
+    ],
+    "runtime": "06_ICONS/ml10_07/icon.png",
+    "runtimeSize": [
+      1414,
+      1414
+    ],
+    "transparentMargin": 80,
+    "pixelPreserving": true,
+    "sourceSha256": "97ced476096c6a3b0d7c8b4178973c043153280228a6b528a5cecb869cdcae38",
+    "runtimeSha256": "2b92c0d95dae0d7c8f902bc6ab5224aa3ba8b8e276302b5b78d8964a47a9da67",
+    "ownerApproval": "PENDING"
+  },
+  {
+    "stationId": "ml10_08",
+    "original": "06_ICONS/ml10_08/CANDIDATE_ORIGINAL.png",
+    "originalSize": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "alphaExtrema": [
+      0,
+      255
+    ],
+    "originalAlphaBounds": [
+      0,
+      0,
+      1244,
+      1254
+    ],
+    "runtime": "06_ICONS/ml10_08/icon.png",
+    "runtimeSize": [
+      1414,
+      1414
+    ],
+    "transparentMargin": 80,
+    "pixelPreserving": true,
+    "sourceSha256": "18462eb6f9fceab616ff8670f7619059b9d7df6667cd2ab51a1f295e04ec2d7d",
+    "runtimeSha256": "751e5ffcc778038c4d7cc0948c5cd1d3fe0341fce7e4ec0b945db818e616768f",
+    "ownerApproval": "PENDING"
+  },
+  {
+    "stationId": "ml10_09",
+    "original": "06_ICONS/ml10_09/CANDIDATE_ORIGINAL.png",
+    "originalSize": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "alphaExtrema": [
+      0,
+      255
+    ],
+    "originalAlphaBounds": [
+      0,
+      59,
+      1220,
+      1231
+    ],
+    "runtime": "06_ICONS/ml10_09/icon.png",
+    "runtimeSize": [
+      1414,
+      1414
+    ],
+    "transparentMargin": 80,
+    "pixelPreserving": true,
+    "sourceSha256": "50faeb9102ba05b5e0770f7757ee7933b6b57f7670f31bc8c5785997cdafd398",
+    "runtimeSha256": "0695b61347382893d770e46e306df29533e384eb7143c1d3bca0d0ed3c937df2",
+    "ownerApproval": "PENDING"
+  }
+]

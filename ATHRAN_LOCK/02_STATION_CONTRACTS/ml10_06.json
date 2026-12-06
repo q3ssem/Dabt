@@ -1,0 +1,35 @@
+{
+  "station_id": "ml10_06",
+  "name_ar": "عينا الشاهد",
+  "batch": "B02",
+  "observed_evidence_ar": "حل وحيد؛ تحقق صفوف وأعمدة",
+  "remaining_ar": "قارن مع RC5 واربط اللوحة",
+  "recommendation": "RECOVER_EXISTING",
+  "engine": "RC5/ATHRAN_STATIONS/ml10_06/engine.mjs",
+  "state_schema_and_rules": "RC5/ATHRAN_STATIONS/ml10_06/rules.mjs",
+  "level_data": "RC5/ATHRAN_STATIONS/ml10_06/level.mjs",
+  "solution_validation_and_hints": "RC5/ATHRAN_STATIONS/ml10_06/engine.mjs",
+  "save_restore_and_host_adapter": "03_SOURCE_CODE/rc5-driver.mjs",
+  "tests": "RC5/ATHRAN_STATIONS",
+  "logical_runtime_id": "pz_ml10_06",
+  "qa_ids_are_isolated": true,
+  "engine_status": "ENGINE_VERIFIED",
+  "verification_scope": "recovered workshop rules and executable candidate",
+  "design_status": "ARCHIVED_DESIGN_MATCH",
+  "host_status": "HOST_INTEGRATION_PENDING",
+  "art_status": "ASSET_BINDING_REVIEW",
+  "difficulty": "D8_PLAYER_EVIDENCE_UNMEASURED",
+  "handoff": "READY_FOR_CLAUDE",
+  "asset_bindings": [
+    {
+      "id": "ml10_06/corridor_edge_column",
+      "status": "ACCEPTED_CANDIDATE",
+      "path": "B02/ml10_06/corridor_edge_column.png"
+    },
+    {
+      "id": "ml10_06/floor_tile",
+      "status": "ACCEPTED_CANDIDATE",
+      "path": "B02/ml10_06/floor_tile.png"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+[
+  {
+    "station": "ml10_02",
+    "generated_id": "01996656-ec3b-4f14-86b4-231781953ba3",
+    "native": "04_ORIGINAL_ART/ml10_02/DRY_RAFT_NATIVE_GENERATED.png",
+    "runtime": "05_SEPARATED_ASSETS/ml10_02/raft_dry.png",
+    "dimensions": [
+      1536,
+      1024
+    ],
+    "alpha_extrema": [
+      0,
+      254
+    ],
+    "transparent_pixels": 583818,
+    "native_sha256": "141dfa94755859df1fb6c7f38492db828a135747195a6d83de9d5c1463a311ca",
+    "runtime_sha256": "17e85a3dc1a464f9c89d15f0de117a77aaf5e38a84ac3aa719ed1fb6083c9eb7",
+    "processing": "removed detached alpha components smaller than 64 pixels; no resize or drawing",
+    "role": "dry platform index 0, capacity 3; existing wide index 1, narrow index 2 retained"
+  }
+]

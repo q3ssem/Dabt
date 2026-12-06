@@ -1,0 +1,33 @@
+{
+  "mode": "Chromium document / CDP touch events; in-memory storage; data URI resources; not real device or HTTP",
+  "touch": [
+    {
+      "station": "ml10_05",
+      "status": "PASS",
+      "coverage": "CDP touch cancel, legal touch drag, occupied destination rejection"
+    },
+    {
+      "station": "ml10_06",
+      "status": "PASS",
+      "coverage": "CDP touch cancel, legal touch drag, occupied destination rejection"
+    }
+  ],
+  "audio": [
+    {
+      "station": "ml10_04",
+      "status": "PASS",
+      "coverage": "native media decode/play, loop, interrupt, stop on close; not human listening"
+    },
+    {
+      "station": "ml10_05",
+      "status": "PASS",
+      "coverage": "native media decode/play, loop, interrupt, stop on close; not human listening"
+    },
+    {
+      "station": "ml10_06",
+      "status": "PASS",
+      "coverage": "native media decode/play, loop, interrupt, stop on close; not human listening"
+    }
+  ],
+  "page_errors": []
+}

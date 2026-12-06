@@ -1,0 +1,17 @@
+{
+  "source": "ImageGen",
+  "status": "ART_CANDIDATE",
+  "dimensions": [
+    1536,
+    1024
+  ],
+  "mode": "RGBA",
+  "transparent_pixels": 955800,
+  "total_pixels": 1572864,
+  "alpha_range": [
+    0,
+    254
+  ],
+  "sha256": "f005edd6fc75ddc044cf7bbac33af6b36eb8e0565a8bb0c6e02aece1235a46fa",
+  "limitation": "Combined stand and beam; not final isolated moving part or approved icon."
+}

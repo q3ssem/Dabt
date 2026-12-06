@@ -1,0 +1,17 @@
+import {clockHint,archiveHint,craneHint,craneError} from './feedback.mjs';
+import {periods,at,c,checks,rows,clues,archivalCheck,archiveValid,archiveSolved,initial,move,craneSolved,actions,visited,key} from './rules.mjs';
+import {scene} from './character.mjs';
+const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+const validClock=s=>s&&Object.keys(s).length===2&&Object.hasOwn(s,'offset')&&Object.hasOwn(s,'time')&&Array.isArray(s.offset)&&s.offset.length===3&&s.offset.every((o,i)=>Number.isInteger(o)&&o>=0&&o<periods[i])&&(s.time===null||Number.isInteger(s.time)&&s.time>=0&&s.time<70);
+const solveClock=s=>validClock(s)&&s.time!==null&&c.every(k=>checks(s.offset,k))&&same(at(s.offset,s.time),[2,4,3])&&s.time>9;
+const validCrane=s=>s&&Object.keys(s).length===Object.keys(initial).length&&Object.keys(initial).every(k=>Object.hasOwn(s,k))&&visited.has(key(Object.fromEntries(Object.keys(initial).map(k=>[k,s[k]]))));
+const normalizeCrane=s=>Object.fromEntries(Object.keys(initial).map(k=>[k,s[k]]));
+const ar={anchor:'المرساة',feather:'الريشة',moon:'الهلال',lamp:'المصباح',wax:'الشمع',reed:'القصب',fiber:'الليف',ink:'الحبر',note:'الملاحظة',gap:'الفجوة',pen:'القلم',seal:'الختم'};
+const models={
+ ml10_17:{initial:()=>({offset:[0,0,0],time:null}),valid:validClock,solved:solveClock,step(s,a){if(a.type==='rotate'&&Number.isInteger(a.index)&&a.index>=0&&a.index<3&&[-1,1].includes(a.delta)){let n=structuredClone(s);n.offset[a.index]=(n.offset[a.index]+a.delta+periods[a.index])%periods[a.index];return n}if(a.type==='time'&&Number.isInteger(a.value)&&a.value>=0&&a.value<70)return {...s,time:a.value};return null},hint:clockHint},
+ ml10_18:{initial:()=>Array(12).fill(null),valid:archiveValid,solved:archiveSolved,step(s,a){if(a.type!=='place'||!Number.isInteger(a.slot)||a.slot<0||a.slot>=12||!rows[Math.floor(a.slot/4)].includes(a.piece))return null;const n=s.slice(),old=n.indexOf(a.piece);if(old>=0)n[old]=null;n[a.slot]=a.piece;return archiveValid(n)?n:null},hint:archiveHint},
+ ml10_19:{initial:()=>({...initial}),valid:validCrane,solved:s=>validCrane(s)&&craneSolved(s),step(s,a){if(a.type!=='mechanical'||!Array.isArray(a.move)||!actions.some(x=>same(x,a.move)))return null;return move(s,a.move)},hint:craneHint}
+};
+export function createModel(station){const m=models[station];if(!m)throw Error('station');let state=m.initial(),current=scene(station,'START',false);const update=(ev,detail='')=>current=scene(station,ev,m.solved(state),detail);
+ return {snapshot:()=>({state:structuredClone(state),character:current}),isSolved:()=>m.solved(state),serialize:()=>structuredClone(state),validateState:m.valid,restore(s){if(!m.valid(s))throw Error('invalid save');state=structuredClone(station==='ml10_19'?normalizeCrane(s):s);update('RESTORE')},dispatch(a){if(!a||typeof a!=='object')return update('ERROR','إدخال غير صالح.');if(a.type==='reset'){state=m.initial();return update('RESET')}if(m.solved(state))return current;if(a.type==='hint')return update('HINT',m.hint(state));if(a.type==='check')return update('ERROR',station==='ml10_17'?'القراءات أو نافذة الوصول لا توافق السجل.':station==='ml10_18'?'بعض المواضع أو القرائن غير مكتملة.':'الصندوق والعائق لم يؤمنا في موضعيهما.');const next=m.step(state,a);if(!next)return update('ERROR',station==='ml10_19'?craneError(state,a):station==='ml10_18'?'الرقعة لا تنتمي إلى هذه الطبقة.':'القراءة خارج النطاق.');state=next;return update('INTERACT')}}}
+export {models};

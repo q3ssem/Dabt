@@ -1,0 +1,16 @@
+{
+  "generation_id": "9f07cdc4-7149-4160-b302-7224af95a4e6",
+  "source": "independent ImageGen output; unmodified",
+  "size": [
+    1374,
+    1145
+  ],
+  "mode": "RGBA",
+  "alpha_min_max": [
+    0,
+    255
+  ],
+  "sha256": "1cf0a9fd6351e03d43782e9da1ed7f2941b53ce5dbc70a8140063dc29b7c4e16",
+  "status": "ART_CANDIDATE",
+  "role": "decorative header edge, no puzzle semantics"
+}

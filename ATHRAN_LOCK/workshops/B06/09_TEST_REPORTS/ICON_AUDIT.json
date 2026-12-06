@@ -1,0 +1,40 @@
+{
+  "station": "ml10_17",
+  "status": "ICON_CANDIDATE",
+  "generatedOriginal": {
+    "path": "06_ICONS/ml10_17/ORIGINAL_GENERATION.png",
+    "size": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "sha256": "afe55f63e5019457777628a6c477368940cb30253e1d3819bc9849b8da9d35dc",
+    "alphaExtrema": [
+      0,
+      255
+    ],
+    "alphaBounds": [
+      0,
+      15,
+      1240,
+      1254
+    ]
+  },
+  "export": {
+    "path": "06_ICONS/ml10_17/ICON_CANDIDATE.png",
+    "size": [
+      1374,
+      1374
+    ],
+    "sha256": "4ba7d4eba2b90be1b09b00ed216f2aafdba28d0d8eb6fb7a212d3bd6424f88f3",
+    "alphaBounds": [
+      60,
+      75,
+      1300,
+      1314
+    ],
+    "operation": "transparent padding 60px each side, no scaling/cropping",
+    "identicalSourcePixels": true
+  },
+  "limitations": "Source contains some low-alpha fringe at canvas edge; padding protects export margins but cannot reconstruct any missing source pixels. Manual final approval required."
+}

@@ -1,0 +1,22 @@
+{
+  "stationId": "ml10_05",
+  "size": [
+    1254,
+    1254
+  ],
+  "mode": "RGBA",
+  "alpha_min_max": [
+    0,
+    255
+  ],
+  "transparent_fraction": 0.6317099476253342,
+  "visible_bbox_margin_px_threshold32": [
+    164,
+    48,
+    168,
+    52
+  ],
+  "sha256": "9302f66470bcbf3413c0b832d14472fe15e6e4b93b9fcb705f9b4adb35a50713",
+  "source": "Independent image generation, original unchanged pixels",
+  "status": "ART_CANDIDATE"
+}

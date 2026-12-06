@@ -1,0 +1,164 @@
+[
+  {
+    "path": "07_AUDIO/ml10_17/ambience.wav",
+    "sampleRate": 22050,
+    "channels": 1,
+    "seconds": 24.0,
+    "peak": 2024,
+    "loopJoinZero": true,
+    "sha256": "453d8981b5cf76327c21b56fa438a438609ca4d88b44151eb957805161aecd8e"
+  },
+  {
+    "path": "07_AUDIO/ml10_17/error.wav",
+    "sampleRate": 22050,
+    "channels": 1,
+    "seconds": 0.2599546485260771,
+    "peak": 7382,
+    "loopJoinZero": null,
+    "sha256": "7209787c2a05d1c2ac44f208864c1fcd8d16d579bf9c9f2c6239e6f9dea75116"
+  },
+  {
+    "path": "07_AUDIO/ml10_17/hint.wav",
+    "sampleRate": 22050,
+    "channels": 1,
+    "seconds": 0.32,
+    "peak": 7744,
+    "loopJoinZero": null,
+    "sha256": "5bf69f98edcbfee150ea34632b11940e760fc6ff051164552d105c1b6b6fb2ae"
+  },
+  {
+    "path": "07_AUDIO/ml10_17/move.wav",
+    "sampleRate": 22050,
+    "channels": 1,
+    "seconds": 0.14,
+    "peak": 7490,
+    "loopJoinZero": null,
+    "sha256": "e332c6889d9dd0eae42afb714523872148655052e42d615464d35e8aecb8c262"
+  },
+  {
+    "path": "07_AUDIO/ml10_17/reset.wav",
+    "sampleRate": 22050,
+    "channels": 1,
+    "seconds": 0.24,
+    "peak": 7254,
+    "loopJoinZero": null,
+    "sha256": "7a21125462d5376dabbcd82d044248f0d9988014f14cce7d8e50fda42fb39d59"
+  },
+  {
+    "path": "07_AUDIO/ml10_17/success.wav",
+    "sampleRate": 22050,
+    "channels": 1,
+    "seconds": 0.88,
+    "peak": 8186,
+    "loopJoinZero": null,
+    "sha256": "45c60c56d8a0154b49a97dd8e8f01e11acfa5cb584a8563bc35328793fdb599f"
+  },
+  {
+    "path": "07_AUDIO/ml10_18/ambience.wav",
+    "sampleRate": 22050,
+    "channels": 1,
+    "seconds": 24.0,
+    "peak": 1546,
+    "loopJoinZero": true,
+    "sha256": "c047cc541e88c0c1b35bf602a85ad8d90accfc3b2182f3842eb0397de896fd26"
+  },
+  {
+    "path": "07_AUDIO/ml10_18/error.wav",
+    "sampleRate": 22050,
+    "channels": 1,
+    "seconds": 0.2599546485260771,
+    "peak": 7338,
+    "loopJoinZero": null,
+    "sha256": "f11bfd95190197c89ad94ad4d6b9d29d3a2ea6527c43ca1c1c29dcafe70adc70"
+  },
+  {
+    "path": "07_AUDIO/ml10_18/hint.wav",
+    "sampleRate": 22050,
+    "channels": 1,
+    "seconds": 0.32,
+    "peak": 7590,
+    "loopJoinZero": null,
+    "sha256": "64eca335235ce43db37b353ea1eb766d513d129a4f9d525846c7e34fc53ce534"
+  },
+  {
+    "path": "07_AUDIO/ml10_18/move.wav",
+    "sampleRate": 22050,
+    "channels": 1,
+    "seconds": 0.14,
+    "peak": 7307,
+    "loopJoinZero": null,
+    "sha256": "fec5eb15df17d872cd2ac4389de71c7c4898db6069576f38ee93ae960f8b4e58"
+  },
+  {
+    "path": "07_AUDIO/ml10_18/reset.wav",
+    "sampleRate": 22050,
+    "channels": 1,
+    "seconds": 0.24,
+    "peak": 7049,
+    "loopJoinZero": null,
+    "sha256": "ae84c84a915c603847ae0cfc2f4cc62b6a5b6c86d96639115bbf6f04fbdb6322"
+  },
+  {
+    "path": "07_AUDIO/ml10_18/success.wav",
+    "sampleRate": 22050,
+    "channels": 1,
+    "seconds": 0.88,
+    "peak": 8101,
+    "loopJoinZero": null,
+    "sha256": "8c1b0a42f495ae0435bf01efc372f930a502b18baef84262c285e0e1c20c74cb"
+  },
+  {
+    "path": "07_AUDIO/ml10_19/ambience.wav",
+    "sampleRate": 22050,
+    "channels": 1,
+    "seconds": 24.0,
+    "peak": 1567,
+    "loopJoinZero": true,
+    "sha256": "027eea32d5ecad2453b61b65fd81e3c634318b7b1f3cf3a341b0583a1d904908"
+  },
+  {
+    "path": "07_AUDIO/ml10_19/error.wav",
+    "sampleRate": 22050,
+    "channels": 1,
+    "seconds": 0.2599546485260771,
+    "peak": 7320,
+    "loopJoinZero": null,
+    "sha256": "6f03600eb026dd12f463862223fa6d260dce8735d646892b60bdf5a52af82343"
+  },
+  {
+    "path": "07_AUDIO/ml10_19/hint.wav",
+    "sampleRate": 22050,
+    "channels": 1,
+    "seconds": 0.32,
+    "peak": 7657,
+    "loopJoinZero": null,
+    "sha256": "e6f8ef55db705cbc392e8b6f4195930c9dfde6bb94c3b172f24154c9dfa5522f"
+  },
+  {
+    "path": "07_AUDIO/ml10_19/move.wav",
+    "sampleRate": 22050,
+    "channels": 1,
+    "seconds": 0.14,
+    "peak": 7216,
+    "loopJoinZero": null,
+    "sha256": "321f8ff5455e1bf2651faefc514315738903988f03851c9d58a6dd21720bac87"
+  },
+  {
+    "path": "07_AUDIO/ml10_19/reset.wav",
+    "sampleRate": 22050,
+    "channels": 1,
+    "seconds": 0.24,
+    "peak": 6997,
+    "loopJoinZero": null,
+    "sha256": "55f8ea3702411175074bdc227bb7bedd6b194020cb6ee2090d7a1b6bfbf846ef"
+  },
+  {
+    "path": "07_AUDIO/ml10_19/success.wav",
+    "sampleRate": 22050,
+    "channels": 1,
+    "seconds": 0.88,
+    "peak": 7998,
+    "loopJoinZero": null,
+    "sha256": "0f20592dbd85b67b0e64f746bbb3f5d0be126ee0aa6d637299d5004de17b1667"
+  }
+]

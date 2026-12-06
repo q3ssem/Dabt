@@ -1,0 +1,24 @@
+{
+  "batch": "B01",
+  "files": [
+    "09_TEST_REPORTS/host.test.mjs",
+    "09_TEST_REPORTS/runtime.test.mjs",
+    "09_TEST_REPORTS/visual_rc03.test.mjs",
+    "09_TEST_REPORTS/visual_rc04.test.mjs",
+    "09_TEST_REPORTS/visual_rc06.test.mjs",
+    "09_TEST_REPORTS/visual_rc07.test.mjs",
+    "09_TEST_REPORTS/visual_rc08.test.mjs"
+  ],
+  "exit": 0,
+  "baseline": {
+    "tests": 27,
+    "pass": 27,
+    "fail": 0,
+    "skipped": 0
+  },
+  "scope": "BASELINE_REPLAY",
+  "tests": 27,
+  "pass": 27,
+  "fail": 0,
+  "skipped": 0
+}

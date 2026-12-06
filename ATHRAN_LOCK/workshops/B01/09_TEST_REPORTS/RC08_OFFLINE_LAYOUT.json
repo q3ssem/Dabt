@@ -1,0 +1,93 @@
+{
+  "ml10_01_START": {
+    "width": 430,
+    "height": 932,
+    "viewport": [
+      430,
+      932
+    ],
+    "play": 514,
+    "hero": 177,
+    "small": [],
+    "out": [],
+    "broken": 0
+  },
+  "ml10_01_ORDER_TAB": {
+    "width": 430,
+    "height": 932,
+    "viewport": [
+      430,
+      932
+    ],
+    "play": 510,
+    "hero": 177,
+    "small": [],
+    "out": [],
+    "broken": 0
+  },
+  "ml10_01_ERROR": {
+    "width": 430,
+    "height": 932,
+    "viewport": [
+      430,
+      932
+    ],
+    "play": 514,
+    "hero": 177,
+    "small": [],
+    "out": [],
+    "broken": 0
+  },
+  "ml10_01_HINT": {
+    "width": 430,
+    "height": 932,
+    "viewport": [
+      430,
+      932
+    ],
+    "play": 514,
+    "hero": 177,
+    "small": [],
+    "out": [],
+    "broken": 0
+  },
+  "ml10_01_INTERACT": {
+    "width": 430,
+    "height": 932,
+    "viewport": [
+      430,
+      932
+    ],
+    "play": 514,
+    "hero": 177,
+    "small": [],
+    "out": [],
+    "broken": 0
+  },
+  "ml10_01_RESTORE": {
+    "width": 430,
+    "height": 932,
+    "viewport": [
+      430,
+      932
+    ],
+    "play": 514,
+    "hero": 177,
+    "small": [],
+    "out": [],
+    "broken": 0
+  },
+  "ml10_01_SUCCESS": {
+    "width": 430,
+    "height": 932,
+    "viewport": [
+      430,
+      932
+    ],
+    "play": 370,
+    "hero": 177,
+    "small": [],
+    "out": [],
+    "broken": 0
+  }
+}

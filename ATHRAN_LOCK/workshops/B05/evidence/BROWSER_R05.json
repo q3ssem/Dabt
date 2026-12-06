@@ -1,0 +1,6 @@
+{
+  "scope": "R05 functional candidate; not final art; physical device not tested",
+  "cases": [],
+  "status": "BLOCKED",
+  "error": "Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://127.0.0.1:40469/integration/play.html\nCall log:\n  - navigating to \"http://127.0.0.1:40469/integration/play.html\", waiting until \"load\"\n"
+}

@@ -1,0 +1,40 @@
+{
+  "station_id": "ml10_17",
+  "name_ar": "ساعتان لرواية واحدة",
+  "batch": "B06",
+  "observed_evidence_ar": "إثبات الطور والوقت؛ السحب والحفظ",
+  "remaining_ar": "دمج R02 للمسطرة واختبار اللمس",
+  "recommendation": "RECOVER_EXISTING",
+  "engine": "03_SOURCE_CODE/rules.mjs",
+  "state_schema_and_rules": "03_SOURCE_CODE/rules.mjs",
+  "level_data": "02_LOGIC_AND_LEVELS",
+  "solution_validation_and_hints": "03_SOURCE_CODE/rules.mjs",
+  "save_restore_and_host_adapter": "03_SOURCE_CODE/touch-driver.mjs",
+  "tests": "09_TEST_REPORTS",
+  "logical_runtime_id": "pz_ml10_17",
+  "qa_ids_are_isolated": true,
+  "engine_status": "ENGINE_VERIFIED",
+  "verification_scope": "recovered workshop rules and executable candidate",
+  "design_status": "ARCHIVED_DESIGN_MATCH",
+  "host_status": "HOST_INTEGRATION_PENDING",
+  "art_status": "ASSET_BINDING_REVIEW",
+  "difficulty": "D8_PLAYER_EVIDENCE_UNMEASURED",
+  "handoff": "READY_FOR_CLAUDE",
+  "asset_bindings": [
+    {
+      "id": "ml10_17/dial_body",
+      "status": "ACCEPTED_CANDIDATE",
+      "path": "B06/ml10_17/dial_body.png"
+    },
+    {
+      "id": "ml10_17/dial_pointer",
+      "status": "ACCEPTED_CANDIDATE",
+      "path": "B06/ml10_17/dial_pointer.png"
+    },
+    {
+      "id": "ml10_17/timeline_base",
+      "status": "ACCEPTED_CANDIDATE",
+      "path": "B06/ml10_17/timeline_base.png"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "batch": "B08",
+  "files": [
+    "tests/character.test.mjs",
+    "tests/logic.test.mjs",
+    "tests/engine-lock.test.mjs"
+  ],
+  "exit": 0,
+  "baseline": {
+    "tests": 38,
+    "pass": 38,
+    "fail": 0,
+    "skipped": 0
+  },
+  "scope": "BASELINE_PLUS_ENGINE_LOCK",
+  "tests": 44,
+  "pass": 44,
+  "fail": 0,
+  "skipped": 0
+}

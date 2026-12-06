@@ -1,0 +1,32 @@
+{
+  "scope.js": {
+    "gitBlob": "43d1a47010b0015854dd32d657712f75888d3afa",
+    "sha256": "54f24f27529a15b21b395dcbc5a85d0d5e005b49371e8c885c9c35643be90261",
+    "source": "https://github.com/q3ssem/Dabt/blob/project-zero-v6/02_CORE/scope.js"
+  },
+  "host.js": {
+    "gitBlob": "3575ec7522aa3239c0703721954889942980ae53",
+    "sha256": "280173936a276feeb23426a5f9e9c0d1854196763db8963019c4e45cd07ab448",
+    "source": "https://github.com/q3ssem/Dabt/blob/project-zero-v6/02_CORE/host.js"
+  },
+  "registry.js": {
+    "gitBlob": "defdb6eb05c21440e39faf61315585abb336bac9",
+    "sha256": "3ab6dad0d05b1ce06d02666f76a217094a3d5625af73f73b21582c8237552837",
+    "source": "https://github.com/q3ssem/Dabt/blob/project-zero-v6/02_CORE/registry.js"
+  },
+  "save.js": {
+    "gitBlob": "e706be55ed203509fe246bffc8842f8dda016999",
+    "sha256": "12bac126cb8709753e1dff8b5655e7ad1351fd76d904ca1e85443c706ab0caaa",
+    "source": "https://github.com/q3ssem/Dabt/blob/project-zero-v6/02_CORE/save.js"
+  },
+  "progress.js": {
+    "gitBlob": "d0d00ffb4460308cfc1690af157d6b0835fdbe8e",
+    "sha256": "b0a603952a86f8557d09e97ccf4ceb2802a4b43abb97a76ac80ac071b4ca520e",
+    "source": "https://github.com/q3ssem/Dabt/blob/project-zero-v6/02_CORE/progress.js"
+  },
+  "audio.js": {
+    "gitBlob": "929890fd860368c6c1e51f47a33e9a84bfe65340",
+    "sha256": "c65bc953dcd68f0cf850248777da879bea442932d3c5b71786b03cb9c8474faa",
+    "source": "https://github.com/q3ssem/Dabt/blob/project-zero-v6/02_CORE/audio.js"
+  }
+}

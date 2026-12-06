@@ -1,0 +1,359 @@
+{
+  "source_bundle_sha256": "6012b40d0d45d0244312c586f1f5cdd1f37739126c1d9432a78f50666c897f3a",
+  "verified_exact_git_assets": [
+    {
+      "path": "05_SEPARATED_ASSETS/ml10_02/character/roaa_portrait.webp",
+      "source": "https://github.com/q3ssem/Dabt/blob/7327fdc6c6f36deaf63a2b20a7b6db9a315ad446/treasure/art/story5/crew_rawaa.webp",
+      "gitBlob": "85efa74c19687be7d32ec707ce8521b717f83f95",
+      "sha256": "e207363dfb2016eeb12cdc0a19928e221fe6da00870ca3bb1292a92ffdf001eb",
+      "bytes": 30216,
+      "dimensions": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "alpha": true
+    },
+    {
+      "path": "05_SEPARATED_ASSETS/ml10_01/character/noha_portrait.webp",
+      "source": "https://github.com/q3ssem/Dabt/blob/7327fdc6c6f36deaf63a2b20a7b6db9a315ad446/treasure/art/story5/crew_nuha.webp",
+      "gitBlob": "9fa4e2ebbc8eb02857442163d511d104195d4b83",
+      "sha256": "97693b7603d6e3b207575cd31475dc772d22a27a860d2714e867057f355f7e64",
+      "bytes": 30798,
+      "dimensions": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "alpha": true
+    },
+    {
+      "path": "05_SEPARATED_ASSETS/ml10_03/character/ward_portrait.webp",
+      "source": "https://github.com/q3ssem/Dabt/blob/7327fdc6c6f36deaf63a2b20a7b6db9a315ad446/treasure/art/story5/crew_ward.webp",
+      "gitBlob": "dbc06d5a5b7ffb8e9385f877e510f5144e498de6",
+      "sha256": "5ddd5faeaf663aebc6ea57c4afa27163c9145e4fdd20a580cfd5ed048e15b349",
+      "bytes": 28136,
+      "dimensions": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "alpha": true
+    },
+    {
+      "path": "05_SEPARATED_ASSETS/ml10_01/character/noha-welcome.webp",
+      "source": "expedition10/art/crew/poses/noha-welcome.webp",
+      "gitBlob": "bfd93da895c567c2b5d3a7c160aca4c40f30db37",
+      "sha256": "ec7949e104f12986e2969a6a7f14747a1b70395046ea24faced8771a8f797294",
+      "bytes": 47740,
+      "dimensions": [
+        392,
+        437
+      ],
+      "mode": "RGBA",
+      "alpha": true
+    },
+    {
+      "path": "05_SEPARATED_ASSETS/ml10_01/character/noha-thinking.webp",
+      "source": "expedition10/art/crew/poses/noha-thinking.webp",
+      "gitBlob": "44460676394eec8d264ee9fe23f57089e2a6ae76",
+      "sha256": "dc2e2d6155b81825a3cac86daa52b82bc0ad8162718b55f4290cbd42abe0cab8",
+      "bytes": 48574,
+      "dimensions": [
+        400,
+        438
+      ],
+      "mode": "RGBA",
+      "alpha": true
+    },
+    {
+      "path": "05_SEPARATED_ASSETS/ml10_01/character/noha-worried.webp",
+      "source": "expedition10/art/crew/poses/noha-worried.webp",
+      "gitBlob": "faab0c4b39da42fc982a57b99f7a07fa8e34809b",
+      "sha256": "2a47ab853a00c6f00b2d27936d0616094f5f7280476d2145afae731c0c87ef47",
+      "bytes": 51964,
+      "dimensions": [
+        400,
+        437
+      ],
+      "mode": "RGBA",
+      "alpha": true
+    },
+    {
+      "path": "05_SEPARATED_ASSETS/ml10_01/character/noha-curious.webp",
+      "source": "expedition10/art/crew/poses/noha-curious.webp",
+      "gitBlob": "dbc8d7a389546fb4b6f8ffed3d31a1b531cde6d2",
+      "sha256": "ca3d945f2e5f800dc402e93eb5f3dd6d7b2f7581aac909444fbe07c0d462979d",
+      "bytes": 55758,
+      "dimensions": [
+        294,
+        420
+      ],
+      "mode": "RGBA",
+      "alpha": true
+    },
+    {
+      "path": "05_SEPARATED_ASSETS/ml10_01/character/noha-happy.webp",
+      "source": "expedition10/art/crew/poses/noha-happy.webp",
+      "gitBlob": "346cf75c3f58201208be48318f8693ab61496ff4",
+      "sha256": "cdecbc790173947acc8b583a3474a58f66eefcd0f5e810aa102143e44d03cdcb",
+      "bytes": 56856,
+      "dimensions": [
+        276,
+        420
+      ],
+      "mode": "RGBA",
+      "alpha": true
+    },
+    {
+      "path": "05_SEPARATED_ASSETS/ml10_02/character/roaa-welcome.webp",
+      "source": "expedition10/art/crew/poses/roaa-welcome.webp",
+      "gitBlob": "03c4bac2cf9e32c0dbc94fad502dd9c506311082",
+      "sha256": "db101bd02d0cde9741dd4fbc88e001a63083ed9607c08d7411a9bfc25c0dfe66",
+      "bytes": 47872,
+      "dimensions": [
+        337,
+        437
+      ],
+      "mode": "RGBA",
+      "alpha": true
+    },
+    {
+      "path": "05_SEPARATED_ASSETS/ml10_02/character/roaa-thinking.webp",
+      "source": "expedition10/art/crew/poses/roaa-thinking.webp",
+      "gitBlob": "1eaf893436d07b9f9c4da65edf998f7c02004137",
+      "sha256": "8eadb09b463d621c24e147eb67e8e119d414a1617c10f7b0a70563739c48f583",
+      "bytes": 50044,
+      "dimensions": [
+        389,
+        438
+      ],
+      "mode": "RGBA",
+      "alpha": true
+    },
+    {
+      "path": "05_SEPARATED_ASSETS/ml10_02/character/roaa-worried.webp",
+      "source": "expedition10/art/crew/poses/roaa-worried.webp",
+      "gitBlob": "bf9d0d56875d1665952c298975febe597d9918b3",
+      "sha256": "758f47441bc27d0988489dae9747d7371d5ff267534970e648d1b377d4760a52",
+      "bytes": 55646,
+      "dimensions": [
+        389,
+        437
+      ],
+      "mode": "RGBA",
+      "alpha": true
+    },
+    {
+      "path": "05_SEPARATED_ASSETS/ml10_02/character/roaa-curious.webp",
+      "source": "expedition10/art/crew/poses/roaa-curious.webp",
+      "gitBlob": "b6ac095f3f89750733bcae1d2a70740b97706c35",
+      "sha256": "fbd4e3ebd48f38b0bd38e6b747a7a6afae0cceb51b3182ab1d2ce6d3197e015a",
+      "bytes": 61510,
+      "dimensions": [
+        366,
+        420
+      ],
+      "mode": "RGBA",
+      "alpha": true
+    },
+    {
+      "path": "05_SEPARATED_ASSETS/ml10_02/character/roaa-happy.webp",
+      "source": "expedition10/art/crew/poses/roaa-happy.webp",
+      "gitBlob": "33859029c1b7c892ae755e7862c2de178e98dd65",
+      "sha256": "690e15bf6fcc1457aed613f9c2c340767f964951cb028648376ca1972a6bb505",
+      "bytes": 64256,
+      "dimensions": [
+        304,
+        420
+      ],
+      "mode": "RGBA",
+      "alpha": true
+    },
+    {
+      "path": "05_SEPARATED_ASSETS/ml10_03/character/ward-welcome.webp",
+      "source": "expedition10/art/crew/poses/ward-welcome.webp",
+      "gitBlob": "e59f08cf5b56a62b1dea6c477d61a6aeefe95b64",
+      "sha256": "95e28a3129f2dc58cf6c2a70d525d4ef74d0d238291cd815ca3a2d0f6e8bd885",
+      "bytes": 50842,
+      "dimensions": [
+        397,
+        437
+      ],
+      "mode": "RGBA",
+      "alpha": true
+    },
+    {
+      "path": "05_SEPARATED_ASSETS/ml10_03/character/ward-thinking.webp",
+      "source": "expedition10/art/crew/poses/ward-thinking.webp",
+      "gitBlob": "82b39258ab414cbaf61de6523dd202ee182f6c53",
+      "sha256": "ba0cf92990b8afdf4b38ad93ff79bf2c7eb0eaf5b5cb42bb63be40a94dd1b1f1",
+      "bytes": 51892,
+      "dimensions": [
+        399,
+        438
+      ],
+      "mode": "RGBA",
+      "alpha": true
+    },
+    {
+      "path": "05_SEPARATED_ASSETS/ml10_03/character/ward-worried.webp",
+      "source": "expedition10/art/crew/poses/ward-worried.webp",
+      "gitBlob": "602d41dd03dbb3634ed5918d882e42739faf4e0d",
+      "sha256": "756c9489c75303ac5225a23bb7241a5703c54eb1a45577583be480be933c97c8",
+      "bytes": 56606,
+      "dimensions": [
+        399,
+        437
+      ],
+      "mode": "RGBA",
+      "alpha": true
+    },
+    {
+      "path": "05_SEPARATED_ASSETS/ml10_03/character/ward-curious.webp",
+      "source": "expedition10/art/crew/poses/ward-curious.webp",
+      "gitBlob": "6199ee385f53e5136b7d6aee9b699837d5271e0a",
+      "sha256": "cf0d252f15594d6c8735334ca4d6eda4a32f05eacc4f6c1ca0f771931dba337e",
+      "bytes": 60612,
+      "dimensions": [
+        337,
+        420
+      ],
+      "mode": "RGBA",
+      "alpha": true
+    },
+    {
+      "path": "05_SEPARATED_ASSETS/ml10_03/character/ward-happy.webp",
+      "source": "expedition10/art/crew/poses/ward-happy.webp",
+      "gitBlob": "35a396ac0e32dd92cd59ea885b65682807cecd3e",
+      "sha256": "c2f80547b0b89bb412534f3ee21d934987406572ecf8d125d7b8fcfa7b47ef63",
+      "bytes": 60376,
+      "dimensions": [
+        322,
+        420
+      ],
+      "mode": "RGBA",
+      "alpha": true
+    },
+    {
+      "path": "05_SEPARATED_ASSETS/ml10_01/character/crew_full_nuha.webp",
+      "source": "treasure/art/story5/crew_full_nuha.webp",
+      "gitBlob": "cee8776fa1433346fe0982bfafbff28f3e4a3f72",
+      "sha256": "3697da14114ea679960bf90a477991feb8cd90185ed2e5ab59bfa3c1984d0a79",
+      "bytes": 128214,
+      "dimensions": [
+        359,
+        860
+      ],
+      "mode": "RGBA",
+      "alpha": true
+    },
+    {
+      "path": "05_SEPARATED_ASSETS/ml10_02/character/crew_full_rawaa.webp",
+      "source": "treasure/art/story5/crew_full_rawaa.webp",
+      "gitBlob": "dae0606b691f05e4f9080d49d63a40bad4973f8d",
+      "sha256": "8f74560c9d4e7426cb0ecd55029f67f633ba257e2fddf1c38cff374226f319fe",
+      "bytes": 121646,
+      "dimensions": [
+        443,
+        860
+      ],
+      "mode": "RGBA",
+      "alpha": true
+    },
+    {
+      "path": "05_SEPARATED_ASSETS/ml10_03/character/crew_full_ward.webp",
+      "source": "treasure/art/story5/crew_full_ward.webp",
+      "gitBlob": "62a8ff9bdd8c04d0a5cf1d88fdf92570ad068a37",
+      "sha256": "e6fadc774dca0e845d6ac7b9c0725f99ea127116179d863b62c7b2d6cd43715d",
+      "bytes": 128628,
+      "dimensions": [
+        462,
+        858
+      ],
+      "mode": "RGBA",
+      "alpha": true
+    },
+    {
+      "path": "05_SEPARATED_ASSETS/ml10_01/historical_reference/ch1_s1_piece_lock_slider.webp",
+      "source": "treasure/art/story5/ch1_s1_piece_lock_slider.webp",
+      "gitBlob": "7c135d7c5037761c14e08058cf247182f9f100d8",
+      "sha256": "5c92c800e176303e317452613b8e622ab505f44a7a8d3bd466981925e48ae878",
+      "bytes": 17026,
+      "dimensions": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "alpha": true
+    },
+    {
+      "path": "05_SEPARATED_ASSETS/ml10_02/historical_reference/ch3_s1_piece_boat.webp",
+      "source": "treasure/art/story5/ch3_s1_piece_boat.webp",
+      "gitBlob": "c6758c1317db2d87b55a063fbfba192e0a110bdc",
+      "sha256": "ab9edee8527d25af11da3f82f26d8466f07a5dc09debde8d9180931112c6a3f0",
+      "bytes": 34138,
+      "dimensions": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "alpha": true
+    },
+    {
+      "path": "05_SEPARATED_ASSETS/ml10_03/historical_reference/ch2_s1_piece_map_fragment.webp",
+      "source": "treasure/art/story5/ch2_s1_piece_map_fragment.webp",
+      "gitBlob": "30e18e49fdc6d21af585f012e1ef44cb19430a14",
+      "sha256": "13d5a08af22693269074f90556befa021f13f856ce24cf13e2ea472a58c3eab8",
+      "bytes": 40002,
+      "dimensions": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "alpha": true
+    },
+    {
+      "path": "03_SOURCE_CODE/HOST_FIXTURE/02_CORE/host.js",
+      "source": "02_CORE/host.js",
+      "gitBlob": "3575ec7522aa3239c0703721954889942980ae53",
+      "sha256": "280173936a276feeb23426a5f9e9c0d1854196763db8963019c4e45cd07ab448",
+      "bytes": 4095
+    },
+    {
+      "path": "03_SOURCE_CODE/HOST_FIXTURE/02_CORE/scope.js",
+      "source": "02_CORE/scope.js",
+      "gitBlob": "43d1a47010b0015854dd32d657712f75888d3afa",
+      "sha256": "54f24f27529a15b21b395dcbc5a85d0d5e005b49371e8c885c9c35643be90261",
+      "bytes": 1484
+    },
+    {
+      "path": "03_SOURCE_CODE/HOST_FIXTURE/02_CORE/save.js",
+      "source": "02_CORE/save.js",
+      "gitBlob": "e706be55ed203509fe246bffc8842f8dda016999",
+      "sha256": "12bac126cb8709753e1dff8b5655e7ad1351fd76d904ca1e85443c706ab0caaa",
+      "bytes": 1072
+    },
+    {
+      "path": "03_SOURCE_CODE/HOST_FIXTURE/02_CORE/progress.js",
+      "source": "02_CORE/progress.js",
+      "gitBlob": "d0d00ffb4460308cfc1690af157d6b0835fdbe8e",
+      "sha256": "b0a603952a86f8557d09e97ccf4ceb2802a4b43abb97a76ac80ac071b4ca520e",
+      "bytes": 743
+    },
+    {
+      "path": "03_SOURCE_CODE/HOST_FIXTURE/02_CORE/registry.js",
+      "source": "02_CORE/registry.js",
+      "gitBlob": "defdb6eb05c21440e39faf61315585abb336bac9",
+      "sha256": "3ab6dad0d05b1ce06d02666f76a217094a3d5625af73f73b21582c8237552837",
+      "bytes": 571
+    },
+    {
+      "path": "03_SOURCE_CODE/HOST_FIXTURE/02_CORE/audio.js",
+      "source": "02_CORE/audio.js",
+      "gitBlob": "929890fd860368c6c1e51f47a33e9a84bfe65340",
+      "sha256": "c65bc953dcd68f0cf850248777da879bea442932d3c5b71786b03cb9c8474faa",
+      "bytes": 741
+    }
+  ]
+}

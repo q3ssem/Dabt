@@ -1,0 +1,94 @@
+TAP version 13
+# Subtest: ml10_01 real Host state lifecycle, poses, save, progress, reopen
+ok 1 - ml10_01 real Host state lifecycle, poses, save, progress, reopen
+  ---
+  duration_ms: 13.437028
+  type: 'test'
+  ...
+# Subtest: ml10_02 real Host state lifecycle, poses, save, progress, reopen
+ok 2 - ml10_02 real Host state lifecycle, poses, save, progress, reopen
+  ---
+  duration_ms: 11.506061
+  type: 'test'
+  ...
+# Subtest: ml10_03 real Host state lifecycle, poses, save, progress, reopen
+ok 3 - ml10_03 real Host state lifecycle, poses, save, progress, reopen
+  ---
+  duration_ms: 9.465197
+  type: 'test'
+  ...
+# Subtest: real Host pending completion survives failed progress write and resolves once
+ok 4 - real Host pending completion survives failed progress write and resolves once
+  ---
+  duration_ms: 1.266947
+  type: 'test'
+  ...
+# Subtest: all 15 pose references render in actual driver markup; corresponding source files exist
+ok 5 - all 15 pose references render in actual driver markup; corresponding source files exist
+  ---
+  duration_ms: 4.444391
+  type: 'test'
+  ...
+# Subtest: actual AudioService lease, media event routing, no overlap, disposal (test media, not auditory test)
+ok 6 - actual AudioService lease, media event routing, no overlap, disposal (test media, not auditory test)
+  ---
+  duration_ms: 3.881253
+  type: 'test'
+  ...
+# Subtest: 01 initial and invalid payload
+ok 7 - 01 initial and invalid payload
+  ---
+  duration_ms: 1.14279
+  type: 'test'
+  ...
+# Subtest: 02 initial and invalid payload
+ok 8 - 02 initial and invalid payload
+  ---
+  duration_ms: 0.295375
+  type: 'test'
+  ...
+# Subtest: 03 initial and invalid payload
+ok 9 - 03 initial and invalid payload
+  ---
+  duration_ms: 0.335134
+  type: 'test'
+  ...
+# Subtest: 01 exhaustive mapping and order
+ok 10 - 01 exhaustive mapping and order
+  ---
+  duration_ms: 0.783139
+  type: 'test'
+  ...
+# Subtest: 01 witness, partial and corrupt
+ok 11 - 01 witness, partial and corrupt
+  ---
+  duration_ms: 0.598171
+  type: 'test'
+  ...
+# Subtest: 02 exhaustive reachability and no dead end
+ok 12 - 02 exhaustive reachability and no dead end
+  ---
+  duration_ms: 1.345876
+  type: 'test'
+  ...
+# Subtest: 02 witness, invalid crossing, restore
+ok 13 - 02 witness, invalid crossing, restore
+  ---
+  duration_ms: 1.303923
+  type: 'test'
+  ...
+# Subtest: 03 witness, reject overlap and early success
+ok 14 - 03 witness, reject overlap and early success
+  ---
+  duration_ms: 0.74438
+  type: 'test'
+  ...
+1..14
+# tests 14
+# suites 0
+# pass 14
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 100.792271

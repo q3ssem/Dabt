@@ -1,0 +1,8 @@
+{
+  "status": "BLOCKED",
+  "error": "net::ERR_BLOCKED_BY_ADMINISTRATOR at http://b06.test/03_SOURCE_CODE/touch.html",
+  "scenariosExecuted": 0,
+  "screenshots": 0,
+  "webkit": "NOT_INSTALLED",
+  "physicalDevice": "NOT_EXECUTED"
+}

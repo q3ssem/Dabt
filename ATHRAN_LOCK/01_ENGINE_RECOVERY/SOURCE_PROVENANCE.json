@@ -1,0 +1,66 @@
+[
+  {
+    "batch": "B01",
+    "original": "MINDLAB6_DRAGONWAR3_B01_R01_VISUAL_RC08.zip",
+    "sha256": "594db1b58787b35be764a231af3fea9546be6f4dd178da8ee129cbaf756a6fc0",
+    "expected": "070622fe05d8a068d0e12b1774f55337453d22590e34c492572dc88b868a119f",
+    "code_checked": 37,
+    "code_differences": []
+  },
+  {
+    "batch": "B02",
+    "original": "B02.zip",
+    "sha256": "e03076b19dce074570c8836ef66e49efe9c22016d038d19f648d18a908b414bc",
+    "expected": "e03076b19dce074570c8836ef66e49efe9c22016d038d19f648d18a908b414bc",
+    "code_checked": 24,
+    "code_differences": []
+  },
+  {
+    "batch": "B03",
+    "original": "MINDLAB6_DRAGONWAR3_B03_R08_TASK_ART_PARTIAL.zip",
+    "sha256": "e9e06f5f8f3d2f120ace6ef7991c13f4916bff5ba87fe25dc7aeafa4f221e578",
+    "expected": "e9e06f5f8f3d2f120ace6ef7991c13f4916bff5ba87fe25dc7aeafa4f221e578",
+    "code_checked": 28,
+    "code_differences": []
+  },
+  {
+    "batch": "B04",
+    "original": "MINDLAB6_DRAGONWAR3_B04_R08_ART_INTEGRATED_PARTIAL.zip",
+    "sha256": "156b801723a2e2b491953a5aab94afc4223a0ae7f9b8c79cb56172c346f3ee68",
+    "expected": "156b801723a2e2b491953a5aab94afc4223a0ae7f9b8c79cb56172c346f3ee68",
+    "code_checked": 33,
+    "code_differences": []
+  },
+  {
+    "batch": "B07",
+    "original": "MINDLAB6_DRAGONWAR3_B07_R01_ENGINEERING_CANDIDATE.zip",
+    "sha256": "5dc839b03c9555c8a0c057eaa6eaf5fb33e15d3e196f15ae0b439d3c62783a72",
+    "expected": "5dc839b03c9555c8a0c057eaa6eaf5fb33e15d3e196f15ae0b439d3c62783a72",
+    "code_checked": 18,
+    "code_differences": []
+  },
+  {
+    "batch": "B08",
+    "original": "MINDLAB6_B08_R02_LOGIC_CANDIDATE.zip",
+    "sha256": "6df1e2cfb8db6dda5401760285d509149b886504723b6b8896fa0e0e9187af9d",
+    "expected": "6df1e2cfb8db6dda5401760285d509149b886504723b6b8896fa0e0e9187af9d",
+    "code_checked": 12,
+    "code_differences": []
+  },
+  {
+    "batch": "B05",
+    "original": "MINDLAB6_DRAGONWAR3_B05_CHARACTER_R05_PARTIAL.zip",
+    "sha256": "cc6491910cb76bc657cc31379163f242bf3d403600d1a7f18eb7dd08486bafe6",
+    "expected": "cc6491910cb76bc657cc31379163f242bf3d403600d1a7f18eb7dd08486bafe6",
+    "code_checked": 29,
+    "code_differences": []
+  },
+  {
+    "batch": "B06",
+    "original": "MINDLAB6_DRAGONWAR3_B06_POSES_RECOVERED_CANDIDATE.zip",
+    "sha256": "8cb82021de6bc5186eb03bbe420bd05398a314fc1803fd11587f460b9e0b9f30",
+    "expected": "8cb82021de6bc5186eb03bbe420bd05398a314fc1803fd11587f460b9e0b9f30",
+    "code_checked": 30,
+    "code_differences": []
+  }
+]

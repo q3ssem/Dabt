@@ -1,0 +1,337 @@
+[
+  {
+    "station": "ml10_07",
+    "touchActions": 16,
+    "alternateTouchActions": 0,
+    "dragTest": "PASS_REAL_CDP_TOUCH_AND_CANCEL",
+    "allFiveOriginalPosesVerifiedInDOM": true,
+    "clueDisclosurePersists": true,
+    "start": true,
+    "hint": true,
+    "error": true,
+    "reset": true,
+    "partialFixtureRestore": true,
+    "success": true,
+    "successFixtureRestore": true,
+    "noDuplicateReward": true,
+    "disposeRoot": true,
+    "layout": {
+      "viewport": [
+        430,
+        932
+      ],
+      "scroll": [
+        430,
+        932
+      ],
+      "targets": [
+        [
+          "07",
+          44,
+          48
+        ],
+        [
+          "08",
+          44,
+          48
+        ],
+        [
+          "09",
+          44,
+          48
+        ],
+        [
+          "إغلاق",
+          52.78125,
+          48
+        ],
+        [
+          "الصوت",
+          64.53125,
+          48
+        ],
+        [
+          "A · تهيئة الرافعة (٢)",
+          200.5,
+          48
+        ],
+        [
+          "B · رفع الرقيمة (٣)",
+          200.5,
+          48
+        ],
+        [
+          "C · تهيئة الحبر (٢)",
+          200.5,
+          48
+        ],
+        [
+          "D · نسخ السجل (٢)",
+          200.5,
+          48
+        ],
+        [
+          "E · مطابقة الرقيمة (١)",
+          200.5,
+          48
+        ],
+        [
+          "F · تهيئة الختم (٢)",
+          200.5,
+          48
+        ],
+        [
+          "G · ختم المحضر (٢)",
+          200.5,
+          48
+        ],
+        [
+          "H · إغلاق السجل (١)",
+          200.5,
+          48
+        ],
+        [
+          "القرائن والموارد",
+          388,
+          44
+        ],
+        [
+          "تلميح",
+          52.15625,
+          48
+        ],
+        [
+          "إعادة المحاولة",
+          111.5,
+          48
+        ]
+      ]
+    },
+    "pageErrors": []
+  },
+  {
+    "station": "ml10_08",
+    "touchActions": 20,
+    "alternateTouchActions": 20,
+    "dragTest": "PASS_REAL_CDP_TOUCH_AND_CANCEL",
+    "allFiveOriginalPosesVerifiedInDOM": true,
+    "clueDisclosurePersists": true,
+    "start": true,
+    "hint": true,
+    "error": true,
+    "reset": true,
+    "partialFixtureRestore": true,
+    "success": true,
+    "successFixtureRestore": true,
+    "noDuplicateReward": true,
+    "disposeRoot": true,
+    "layout": {
+      "viewport": [
+        430,
+        932
+      ],
+      "scroll": [
+        430,
+        932
+      ],
+      "targets": [
+        [
+          "07",
+          44,
+          48
+        ],
+        [
+          "08",
+          44,
+          48
+        ],
+        [
+          "09",
+          44,
+          48
+        ],
+        [
+          "إغلاق",
+          52.78125,
+          48
+        ],
+        [
+          "الصوت",
+          64.53125,
+          48
+        ],
+        [
+          "a · ٤ · A",
+          200.5,
+          48
+        ],
+        [
+          "b · ٢ · A",
+          200.5,
+          48
+        ],
+        [
+          "c · ٣ · B",
+          200.5,
+          48
+        ],
+        [
+          "d · ٢ · B",
+          200.5,
+          48
+        ],
+        [
+          "e · ٣ · C",
+          200.5,
+          48
+        ],
+        [
+          "سعات الممرات وقواعد الإخلاء",
+          388,
+          44
+        ],
+        [
+          "تلميح",
+          52.15625,
+          48
+        ],
+        [
+          "إعادة المحاولة",
+          111.5,
+          48
+        ]
+      ]
+    },
+    "pageErrors": []
+  },
+  {
+    "station": "ml10_09",
+    "touchActions": 6,
+    "alternateTouchActions": 6,
+    "dragTest": "NOT_APPLICABLE",
+    "allFiveOriginalPosesVerifiedInDOM": true,
+    "clueDisclosurePersists": true,
+    "start": true,
+    "hint": true,
+    "error": true,
+    "reset": true,
+    "partialFixtureRestore": true,
+    "success": true,
+    "successFixtureRestore": true,
+    "noDuplicateReward": true,
+    "disposeRoot": true,
+    "layout": {
+      "viewport": [
+        430,
+        932
+      ],
+      "scroll": [
+        430,
+        932
+      ],
+      "targets": [
+        [
+          "07",
+          44,
+          48
+        ],
+        [
+          "08",
+          44,
+          48
+        ],
+        [
+          "09",
+          44,
+          48
+        ],
+        [
+          "إغلاق",
+          52.78125,
+          48
+        ],
+        [
+          "الصوت",
+          64.53125,
+          48
+        ],
+        [
+          "A · يوم ٨ · L1",
+          200.5,
+          48
+        ],
+        [
+          "B · يوم ٩ · L2",
+          200.5,
+          48
+        ],
+        [
+          "C · يوم ٩ · L3",
+          200.5,
+          48
+        ],
+        [
+          "D · يوم ٤ · L2",
+          200.5,
+          48
+        ],
+        [
+          "E · يوم ٧ · M1",
+          200.5,
+          48
+        ],
+        [
+          "F · يوم ٧ · M2",
+          200.5,
+          48
+        ],
+        [
+          "G · يوم ٨ · M3",
+          200.5,
+          48
+        ],
+        [
+          "H · يوم ١ · Y1",
+          200.5,
+          48
+        ],
+        [
+          "I · يوم ٨ · N1",
+          200.5,
+          48
+        ],
+        [
+          "J · يوم ٩ · N2",
+          200.5,
+          48
+        ],
+        [
+          "K · يوم ١٠ · N3",
+          200.5,
+          48
+        ],
+        [
+          "L · يوم ٣ · Z2",
+          200.5,
+          48
+        ],
+        [
+          "فهرس الإحالات وقواعد الاستقلال",
+          388,
+          44
+        ],
+        [
+          "تلميح",
+          52.15625,
+          48
+        ],
+        [
+          "إعادة المحاولة",
+          111.5,
+          48
+        ]
+      ]
+    },
+    "pageErrors": []
+  }
+]

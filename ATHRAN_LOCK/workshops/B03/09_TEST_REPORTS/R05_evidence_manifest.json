@@ -1,0 +1,176 @@
+{
+  "mode": "OFFLINE_DOCUMENT_FIXTURE",
+  "http": "BLOCKED: Chromium navigation ERR_BLOCKED_BY_ADMINISTRATOR; no successful HTTP test in R05",
+  "webkit": "NOT_EXECUTED",
+  "nativeStorage": "NOT_EXECUTED: fixture Map rehydrated from captured state across document recreation",
+  "physicalIPhone": "NOT_EXECUTED",
+  "audioListening": "NOT_EXECUTED",
+  "art": "LAB_PLACEHOLDER_NOT_FINAL",
+  "poses": "BLOCKED_SOURCE_BYTES_NOT_RESTORED",
+  "referenceR04Sha256": "a8a13c348be7593a2f5b1a735c68e414e5f5b960523f93c84b6ed51f409635e5",
+  "nodeTests": 38,
+  "primaryTouchActions": 42,
+  "alternateTouchActions": 26,
+  "solutionsReplayed": 5,
+  "screenshots": [
+    {
+      "path": "08_BROWSER_EVIDENCE/OFFLINE_CHROMIUM_LAB/ml10_07_ERROR.png",
+      "sha256": "bbc94ee78bbe057154a4be3bd2c217bbb457398188c5eaaab594be5615d1a403",
+      "dimensions": [
+        1290,
+        2796
+      ]
+    },
+    {
+      "path": "08_BROWSER_EVIDENCE/OFFLINE_CHROMIUM_LAB/ml10_07_HINT.png",
+      "sha256": "c495f96b2564e8d38361c77645b507ea1cc492d585b7638f1abbcbaa33fcaa93",
+      "dimensions": [
+        1290,
+        2796
+      ]
+    },
+    {
+      "path": "08_BROWSER_EVIDENCE/OFFLINE_CHROMIUM_LAB/ml10_07_INTERACT.png",
+      "sha256": "ace4b132fe14a10fdb977751dce261924d65adfd0ae74ee86e60823fb4889e17",
+      "dimensions": [
+        1290,
+        2796
+      ]
+    },
+    {
+      "path": "08_BROWSER_EVIDENCE/OFFLINE_CHROMIUM_LAB/ml10_07_RESTORE.png",
+      "sha256": "7c24e9e16fbcfd9a3786b5454c205eb08222b613875528bc371e1cbb6468a268",
+      "dimensions": [
+        1290,
+        2796
+      ]
+    },
+    {
+      "path": "08_BROWSER_EVIDENCE/OFFLINE_CHROMIUM_LAB/ml10_07_START.png",
+      "sha256": "ed682b39cfeacf0edd98f39ab893b821df6dbd3dddb99f80aad350f5d15470d7",
+      "dimensions": [
+        1290,
+        2796
+      ]
+    },
+    {
+      "path": "08_BROWSER_EVIDENCE/OFFLINE_CHROMIUM_LAB/ml10_07_SUCCESS.png",
+      "sha256": "3fc51948d82c1b7c01221653fbdb12d485145dc0308a1b10c64eac10de3dc443",
+      "dimensions": [
+        1290,
+        2796
+      ]
+    },
+    {
+      "path": "08_BROWSER_EVIDENCE/OFFLINE_CHROMIUM_LAB/ml10_08_ERROR.png",
+      "sha256": "1f56b4360d6e2f444d14d4b87cbbcd072a7a5b943c7bea4c5d5807cf240d6942",
+      "dimensions": [
+        1290,
+        2796
+      ]
+    },
+    {
+      "path": "08_BROWSER_EVIDENCE/OFFLINE_CHROMIUM_LAB/ml10_08_HINT.png",
+      "sha256": "3944c5084c6e8c21358b3a0ffa007a0769fbae019ac279500c2ab731d514eed7",
+      "dimensions": [
+        1290,
+        2796
+      ]
+    },
+    {
+      "path": "08_BROWSER_EVIDENCE/OFFLINE_CHROMIUM_LAB/ml10_08_INTERACT.png",
+      "sha256": "beb12ef8171c436e4603f9efba272aeb6cebef175d8aad20ce0ac1f715a464b7",
+      "dimensions": [
+        1290,
+        2796
+      ]
+    },
+    {
+      "path": "08_BROWSER_EVIDENCE/OFFLINE_CHROMIUM_LAB/ml10_08_RESTORE.png",
+      "sha256": "5027dcbd2bce0c8238f2c75f3ee27fc4a07b28311c91224a21ec34a54347e9e3",
+      "dimensions": [
+        1290,
+        2796
+      ]
+    },
+    {
+      "path": "08_BROWSER_EVIDENCE/OFFLINE_CHROMIUM_LAB/ml10_08_START.png",
+      "sha256": "c30bd56e6572ed9f6934d3f20ffff478008efbc8bea72c41ea4e2f133680499f",
+      "dimensions": [
+        1290,
+        2796
+      ]
+    },
+    {
+      "path": "08_BROWSER_EVIDENCE/OFFLINE_CHROMIUM_LAB/ml10_08_SUCCESS.png",
+      "sha256": "dc19f9da56aa7548c15e69461b4283d6740b15718008c23d85e5163c5231364d",
+      "dimensions": [
+        1290,
+        2796
+      ]
+    },
+    {
+      "path": "08_BROWSER_EVIDENCE/OFFLINE_CHROMIUM_LAB/ml10_09_ERROR.png",
+      "sha256": "03625e7e59dc7876d224fb2fd0f03bedec9499e42ecb7aee012fc391d761c288",
+      "dimensions": [
+        1290,
+        2796
+      ]
+    },
+    {
+      "path": "08_BROWSER_EVIDENCE/OFFLINE_CHROMIUM_LAB/ml10_09_HINT.png",
+      "sha256": "b817b26c2ecea202eee432e879a56cdcc919ffec2bd56066e423a40d7954348c",
+      "dimensions": [
+        1290,
+        2796
+      ]
+    },
+    {
+      "path": "08_BROWSER_EVIDENCE/OFFLINE_CHROMIUM_LAB/ml10_09_INTERACT.png",
+      "sha256": "b196046b350a217064bb99e28317589d2e038897164076cf1a260b73d48d61e3",
+      "dimensions": [
+        1290,
+        2796
+      ]
+    },
+    {
+      "path": "08_BROWSER_EVIDENCE/OFFLINE_CHROMIUM_LAB/ml10_09_RESTORE.png",
+      "sha256": "a7258913814c74ccff5d9f020829622b19cf3a2f07b4b91d1ee3bb246f3ef2ce",
+      "dimensions": [
+        1290,
+        2796
+      ]
+    },
+    {
+      "path": "08_BROWSER_EVIDENCE/OFFLINE_CHROMIUM_LAB/ml10_09_START.png",
+      "sha256": "faa8d2306773163fa97a6ff08bd18a1ffb504335b4e7ac3bc7f3c9685beb2a84",
+      "dimensions": [
+        1290,
+        2796
+      ]
+    },
+    {
+      "path": "08_BROWSER_EVIDENCE/OFFLINE_CHROMIUM_LAB/ml10_09_SUCCESS.png",
+      "sha256": "87bc59f3c233abd0a8b6a8b7e61551268dd4c962c64b68839fd7190d54dceda2",
+      "dimensions": [
+        1290,
+        2796
+      ]
+    }
+  ],
+  "sourceFiles": {
+    "03_SOURCE_CODE/character-state.mjs": "4d71af2c5df3b13a57fad4d9659b94033fb7a0445c0fbf93c71255397a4c8295",
+    "03_SOURCE_CODE/lab/rules.mjs": "4d9a3cd7feb4e12f15382d16da9894e3ca9a62c2fa54097e00bda0e47962a5a5",
+    "03_SOURCE_CODE/lab/driver.mjs": "7d5e5ab664e9b29d135d7d42c81648a26ea0536d549ab4df739c14ea07681dd3",
+    "03_SOURCE_CODE/lab/package.json": "1239d4d885dcad42201a27ed9324f8f0f760b78700d8db9ced39a511cffe7eae",
+    "03_SOURCE_CODE/lab/view.mjs": "290e1379acc29bec1f518e2e1d6eaf08d5550c807cf9968e7d81ecef831d68a3",
+    "03_SOURCE_CODE/lab/index.html": "3612ba6c509642a868c6f9dd3b62d6ecaa87d98640aceb8fc557f8d619696602",
+    "03_SOURCE_CODE/lab/main.mjs": "32b22feb6a18f14a8fbbf55cb0da5df5543a68be00b3c2583cd7349f0d4be11c",
+    "03_SOURCE_CODE/lab/02_CORE/registry.js": "3ab6dad0d05b1ce06d02666f76a217094a3d5625af73f73b21582c8237552837",
+    "03_SOURCE_CODE/lab/02_CORE/progress.js": "b0a603952a86f8557d09e97ccf4ceb2802a4b43abb97a76ac80ac071b4ca520e",
+    "03_SOURCE_CODE/lab/02_CORE/audio.js": "c65bc953dcd68f0cf850248777da879bea442932d3c5b71786b03cb9c8474faa",
+    "03_SOURCE_CODE/lab/02_CORE/host.js": "280173936a276feeb23426a5f9e9c0d1854196763db8963019c4e45cd07ab448",
+    "03_SOURCE_CODE/lab/02_CORE/scope.js": "54f24f27529a15b21b395dcbc5a85d0d5e005b49371e8c885c9c35643be90261",
+    "03_SOURCE_CODE/lab/02_CORE/save.js": "12bac126cb8709753e1dff8b5655e7ad1351fd76d904ca1e85443c706ab0caaa"
+  }
+}

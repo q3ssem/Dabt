@@ -1,0 +1,35 @@
+{
+  "station_id": "ml10_05",
+  "name_ar": "أصوات من أزمنة مختلفة",
+  "batch": "B02",
+  "observed_evidence_ar": "حل وحيد؛ حفظ وتلميح",
+  "remaining_ar": "قارن مع RC5 واربط المسارات",
+  "recommendation": "RECOVER_EXISTING",
+  "engine": "RC5/ATHRAN_STATIONS/ml10_05/engine.mjs",
+  "state_schema_and_rules": "RC5/ATHRAN_STATIONS/ml10_05/rules.mjs",
+  "level_data": "RC5/ATHRAN_STATIONS/ml10_05/level.mjs",
+  "solution_validation_and_hints": "RC5/ATHRAN_STATIONS/ml10_05/engine.mjs",
+  "save_restore_and_host_adapter": "03_SOURCE_CODE/rc5-driver.mjs",
+  "tests": "RC5/ATHRAN_STATIONS",
+  "logical_runtime_id": "pz_ml10_05",
+  "qa_ids_are_isolated": true,
+  "engine_status": "ENGINE_VERIFIED",
+  "verification_scope": "recovered workshop rules and executable candidate",
+  "design_status": "ARCHIVED_DESIGN_MATCH",
+  "host_status": "HOST_INTEGRATION_PENDING",
+  "art_status": "ASSET_BINDING_REVIEW",
+  "difficulty": "D8_PLAYER_EVIDENCE_UNMEASURED",
+  "handoff": "READY_FOR_CLAUDE",
+  "asset_bindings": [
+    {
+      "id": "ml10_05/cave_edge_cluster",
+      "status": "ACCEPTED_CANDIDATE",
+      "path": "B02/ml10_05/cave_edge_cluster.png"
+    },
+    {
+      "id": "ml10_05/timeline_rail",
+      "status": "ACCEPTED_CANDIDATE",
+      "path": "B02/ml10_05/timeline_rail.png"
+    }
+  ]
+}

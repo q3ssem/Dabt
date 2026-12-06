@@ -1,0 +1,19 @@
+{
+  "batch": "B07",
+  "files": [
+    "qa/host.test.js",
+    "qa/logic.test.js"
+  ],
+  "exit": 0,
+  "baseline": {
+    "tests": 9,
+    "pass": 9,
+    "fail": 0,
+    "skipped": 0
+  },
+  "scope": "BASELINE_REPLAY",
+  "tests": 9,
+  "pass": 9,
+  "fail": 0,
+  "skipped": 0
+}

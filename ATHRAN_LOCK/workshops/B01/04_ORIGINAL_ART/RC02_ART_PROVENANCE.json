@@ -1,0 +1,45 @@
+{
+  "ml10_01": {
+    "status": "DESIGN_CANDIDATE",
+    "native_generated": "04_ORIGINAL_ART/ml10_01/LANTERN_NATIVE_GENERATED.png",
+    "native_dimensions": [
+      1254,
+      1254
+    ],
+    "native_sha256": "8d54cc652c6297f7c8c47b2cde712d750d4df98c0ae104ed0be5fb0c7aff8aad",
+    "derived_icon": "06_ICONS/ml10_01/ICON_RC02_CANDIDATE.png",
+    "derived_dimensions": [
+      1382,
+      1382
+    ],
+    "derived_sha256": "6823667bf5e79f089af3644ce4418f6e548b3624b7c0ffa2eea86ae9fb5dffc9",
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "alpha_bounds": [
+      263,
+      77,
+      1094,
+      1302
+    ],
+    "processing": "alpha <=1 set to zero; 64px transparent padding; no resampling; native preserved",
+    "generation_id": "9ddfaf06-50d7-432f-8550-b105edb4b734"
+  },
+  "ml10_02": {
+    "status": "ART_INCOMPLETE",
+    "historical_prop": "05_SEPARATED_ASSETS/ml10_02/historical_reference/ch3_s1_piece_boat.webp",
+    "icon": "MISSING"
+  },
+  "ml10_03": {
+    "status": "ART_INCOMPLETE",
+    "historical_prop": "05_SEPARATED_ASSETS/ml10_03/historical_reference/ch2_s1_piece_map_fragment.webp",
+    "icon": "MISSING"
+  },
+  "rejected_generations": [
+    "ab5794a8-1c82-497f-af8b-53f1a54db336",
+    "5def03d3-b23c-4669-b913-15053b39bf26",
+    "08259fc0-2daf-4105-a186-5367799e55c1"
+  ],
+  "rejected_reason": "Composite/mismatched station designs; not packaged."
+}

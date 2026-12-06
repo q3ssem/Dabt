@@ -1,0 +1,136 @@
+TAP version 13
+# Subtest: ml10_07 START
+ok 1 - ml10_07 START
+  ---
+  duration_ms: 1.627024
+  type: 'test'
+  ...
+# Subtest: ml10_07 INTERACT
+ok 2 - ml10_07 INTERACT
+  ---
+  duration_ms: 0.573091
+  type: 'test'
+  ...
+# Subtest: ml10_07 ERROR
+ok 3 - ml10_07 ERROR
+  ---
+  duration_ms: 0.22023
+  type: 'test'
+  ...
+# Subtest: ml10_07 HINT
+ok 4 - ml10_07 HINT
+  ---
+  duration_ms: 0.267512
+  type: 'test'
+  ...
+# Subtest: ml10_07 SUCCESS gate
+ok 5 - ml10_07 SUCCESS gate
+  ---
+  duration_ms: 0.508313
+  type: 'test'
+  ...
+# Subtest: ml10_07 RESET/RESTORE
+ok 6 - ml10_07 RESET/RESTORE
+  ---
+  duration_ms: 0.4196
+  type: 'test'
+  ...
+# Subtest: ml10_07 assets
+ok 7 - ml10_07 assets
+  ---
+  duration_ms: 0.373471
+  type: 'test'
+  ...
+# Subtest: ml10_08 START
+ok 8 - ml10_08 START
+  ---
+  duration_ms: 0.16622
+  type: 'test'
+  ...
+# Subtest: ml10_08 INTERACT
+ok 9 - ml10_08 INTERACT
+  ---
+  duration_ms: 0.391979
+  type: 'test'
+  ...
+# Subtest: ml10_08 ERROR
+ok 10 - ml10_08 ERROR
+  ---
+  duration_ms: 0.552019
+  type: 'test'
+  ...
+# Subtest: ml10_08 HINT
+ok 11 - ml10_08 HINT
+  ---
+  duration_ms: 0.185779
+  type: 'test'
+  ...
+# Subtest: ml10_08 SUCCESS gate
+ok 12 - ml10_08 SUCCESS gate
+  ---
+  duration_ms: 0.127852
+  type: 'test'
+  ...
+# Subtest: ml10_08 RESET/RESTORE
+ok 13 - ml10_08 RESET/RESTORE
+  ---
+  duration_ms: 0.183345
+  type: 'test'
+  ...
+# Subtest: ml10_08 assets
+ok 14 - ml10_08 assets
+  ---
+  duration_ms: 0.125519
+  type: 'test'
+  ...
+# Subtest: ml10_09 START
+ok 15 - ml10_09 START
+  ---
+  duration_ms: 0.097166
+  type: 'test'
+  ...
+# Subtest: ml10_09 INTERACT
+ok 16 - ml10_09 INTERACT
+  ---
+  duration_ms: 0.197447
+  type: 'test'
+  ...
+# Subtest: ml10_09 ERROR
+ok 17 - ml10_09 ERROR
+  ---
+  duration_ms: 0.217016
+  type: 'test'
+  ...
+# Subtest: ml10_09 HINT
+ok 18 - ml10_09 HINT
+  ---
+  duration_ms: 0.171067
+  type: 'test'
+  ...
+# Subtest: ml10_09 SUCCESS gate
+ok 19 - ml10_09 SUCCESS gate
+  ---
+  duration_ms: 0.114672
+  type: 'test'
+  ...
+# Subtest: ml10_09 RESET/RESTORE
+ok 20 - ml10_09 RESET/RESTORE
+  ---
+  duration_ms: 0.072759
+  type: 'test'
+  ...
+# Subtest: ml10_09 assets
+ok 21 - ml10_09 assets
+  ---
+  duration_ms: 0.04673
+  type: 'test'
+  ...
+1..21
+# tests 21
+# suites 0
+# pass 21
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 114.677915

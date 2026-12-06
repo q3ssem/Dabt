@@ -1,0 +1,25 @@
+{
+  "batch": "B03",
+  "stations": [
+    "ml10_07",
+    "ml10_08",
+    "ml10_09"
+  ],
+  "status": "BLOCKED",
+  "packageType": "CHARACTER_INTEGRATION_PARTIAL_NOT_RELEASE",
+  "unitTests": {
+    "passed": 21,
+    "failed": 0
+  },
+  "portraitsLocalVerified": 3,
+  "posesLocal": 0,
+  "fullCharacterImagesLocal": 0,
+  "gitBlobResponseMatches": 18,
+  "designApproval": "PENDING",
+  "gameLogic": "NOT_EXECUTED",
+  "browser": "NOT_EXECUTED",
+  "integration": "NOT_EXECUTED",
+  "physicalIOS": "NOT_EXECUTED",
+  "humanD8": "PENDING",
+  "ownerApproval": "PENDING"
+}

@@ -1,0 +1,207 @@
+{
+  "scope": "level design proof only; not production drivers or browser QA",
+  "cases": [
+    {
+      "name": "ml10_17 exhaustive phase enumeration",
+      "status": "PASS",
+      "details": {
+        "enumerated": 280,
+        "solutions": [
+          [
+            1,
+            2,
+            3
+          ]
+        ],
+        "withoutEachClue": [
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "name": "ml10_17 tide window and independent testimony",
+      "status": "PASS",
+      "details": {
+        "window": [
+          0,
+          69
+        ],
+        "tideTimes": [
+          16,
+          51
+        ],
+        "independentSeal": [
+          16
+        ],
+        "claimTime": 9
+      }
+    },
+    {
+      "name": "ml10_18 enumerate all legal complete layer arrangements",
+      "status": "PASS",
+      "details": {
+        "enumerated": 13824,
+        "solutions": [
+          [
+            "anchor",
+            "feather",
+            "moon",
+            "lamp",
+            "wax",
+            "reed",
+            "fiber",
+            "ink",
+            "note",
+            "gap",
+            "pen",
+            "seal"
+          ]
+        ],
+        "withoutEachClue": [
+          8,
+          10,
+          4,
+          2,
+          2,
+          6,
+          2,
+          4,
+          6
+        ]
+      }
+    },
+    {
+      "name": "ml10_18 empty start, duplicate, wrong layer, missing gap",
+      "status": "PASS",
+      "details": {
+        "gap": "logical designation only; no fabricated correction"
+      }
+    },
+    {
+      "name": "ml10_19 exhaustive reachable states and shortest safe witness",
+      "status": "PASS",
+      "details": {
+        "reachable": 163,
+        "winning": 36,
+        "shortestMoves": 22,
+        "witness": [
+          [
+            "weight",
+            "w1",
+            "A"
+          ],
+          [
+            "weight",
+            "w3",
+            "A"
+          ],
+          [
+            "rail",
+            "block"
+          ],
+          [
+            "attach",
+            "A",
+            "crate"
+          ],
+          [
+            "lift",
+            "A"
+          ],
+          [
+            "secure",
+            "A"
+          ],
+          [
+            "detach",
+            "A"
+          ],
+          [
+            "weight",
+            "w1",
+            "B"
+          ],
+          [
+            "attach",
+            "B",
+            "stone"
+          ],
+          [
+            "lift",
+            "B"
+          ],
+          [
+            "rail",
+            "park"
+          ],
+          [
+            "secure",
+            "B"
+          ],
+          [
+            "detach",
+            "B"
+          ],
+          [
+            "weight",
+            "w3",
+            "B"
+          ],
+          [
+            "rail",
+            "block"
+          ],
+          [
+            "rail",
+            "shelf"
+          ],
+          [
+            "attach",
+            "B",
+            "crate"
+          ],
+          [
+            "lift",
+            "B"
+          ],
+          [
+            "rail",
+            "block"
+          ],
+          [
+            "rail",
+            "dock"
+          ],
+          [
+            "secure",
+            "B"
+          ],
+          [
+            "detach",
+            "B"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "ml10_19 interlocks: no premature stone, no release in air, no weight swap under load",
+      "status": "PASS",
+      "details": {
+        "unsafeActionsRejected": 4
+      }
+    },
+    {
+      "name": "ml10_19 safety invariant for every reachable state",
+      "status": "PASS",
+      "details": {
+        "statesChecked": 163
+      }
+    }
+  ],
+  "summary": {
+    "passed": 7,
+    "failed": 0
+  }
+}

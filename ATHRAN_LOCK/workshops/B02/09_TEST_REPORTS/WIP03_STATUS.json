@@ -1,0 +1,13 @@
+{
+  "tests_passed": 20,
+  "tests_failed": 0,
+  "browser": "NOT_EXECUTED_THIS_REVISION; previous environment blocked",
+  "listening": "NOT_EXECUTED",
+  "central_app": "NOT_EXECUTED",
+  "icon_05": "ART_CANDIDATE",
+  "icon_06": "BLOCKED_GENERATOR_COMPOSITES",
+  "historical_poses": "0 recovered",
+  "original_portraits": "3 retained",
+  "logic": "byte-identical WIP02",
+  "audio_service_git_blob": "929890fd860368c6c1e51f47a33e9a84bfe65340"
+}

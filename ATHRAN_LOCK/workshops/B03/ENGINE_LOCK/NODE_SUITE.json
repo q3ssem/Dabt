@@ -1,0 +1,20 @@
+{
+  "batch": "B03",
+  "files": [
+    "09_TEST_REPORTS/character-state.test.mjs",
+    "09_TEST_REPORTS/host.test.mjs",
+    "09_TEST_REPORTS/runtime.test.mjs"
+  ],
+  "exit": 0,
+  "baseline": {
+    "tests": 38,
+    "pass": 38,
+    "fail": 0,
+    "skipped": 0
+  },
+  "scope": "BASELINE_REPLAY",
+  "tests": 38,
+  "pass": 38,
+  "fail": 0,
+  "skipped": 0
+}

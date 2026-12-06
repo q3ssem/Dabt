@@ -1,0 +1,153 @@
+{
+  "unchanged": {
+    "03_SOURCE_CODE/logic.mjs": true,
+    "03_SOURCE_CODE/levels.mjs": true,
+    "03_SOURCE_CODE/stations.mjs": true,
+    "03_SOURCE_CODE/stations.json": true,
+    "03_SOURCE_CODE/character.mjs": true,
+    "03_SOURCE_CODE/character-view.mjs": true,
+    "03_SOURCE_CODE/sound.mjs": true,
+    "07_LAB/host-adapter.mjs": true,
+    "07_LAB/project-zero/registry.js": true,
+    "07_LAB/project-zero/audio.js": true,
+    "07_LAB/project-zero/save.js": true,
+    "07_LAB/project-zero/host.js": true,
+    "07_LAB/project-zero/progress.js": true,
+    "07_LAB/project-zero/scope.js": true,
+    "05_SEPARATED_ASSETS/characters/noha-welcome.webp": true,
+    "05_SEPARATED_ASSETS/characters/ward_portrait.webp": true,
+    "05_SEPARATED_ASSETS/characters/noha-worried.webp": true,
+    "05_SEPARATED_ASSETS/characters/ward-thinking.webp": true,
+    "05_SEPARATED_ASSETS/characters/noha-happy.webp": true,
+    "05_SEPARATED_ASSETS/characters/noha_portrait.webp": true,
+    "05_SEPARATED_ASSETS/characters/noha_full.webp": true,
+    "05_SEPARATED_ASSETS/characters/ward_full.webp": true,
+    "05_SEPARATED_ASSETS/characters/ward-curious.webp": true,
+    "05_SEPARATED_ASSETS/characters/roaa-worried.webp": true,
+    "05_SEPARATED_ASSETS/characters/ward-happy.webp": true,
+    "05_SEPARATED_ASSETS/characters/noha-curious.webp": true,
+    "05_SEPARATED_ASSETS/characters/ward-worried.webp": true,
+    "05_SEPARATED_ASSETS/characters/roaa_portrait.webp": true,
+    "05_SEPARATED_ASSETS/characters/ward-welcome.webp": true,
+    "05_SEPARATED_ASSETS/characters/roaa-happy.webp": true,
+    "05_SEPARATED_ASSETS/characters/roaa-welcome.webp": true,
+    "05_SEPARATED_ASSETS/characters/roaa-curious.webp": true,
+    "05_SEPARATED_ASSETS/characters/noha-thinking.webp": true,
+    "05_SEPARATED_ASSETS/characters/roaa-thinking.webp": true,
+    "05_SEPARATED_ASSETS/characters/roaa_full.webp": true,
+    "07_AUDIO/ml10_11/interact.wav": true,
+    "07_AUDIO/ml10_11/success.wav": true,
+    "07_AUDIO/ml10_11/error.wav": true,
+    "07_AUDIO/ml10_11/ambient.wav": true,
+    "07_AUDIO/ml10_11/hint.wav": true,
+    "07_AUDIO/ml10_11/reset.wav": true,
+    "07_AUDIO/ml10_12/interact.wav": true,
+    "07_AUDIO/ml10_12/success.wav": true,
+    "07_AUDIO/ml10_12/error.wav": true,
+    "07_AUDIO/ml10_12/ambient.wav": true,
+    "07_AUDIO/ml10_12/hint.wav": true,
+    "07_AUDIO/ml10_12/reset.wav": true,
+    "07_AUDIO/ml10_10/interact.wav": true,
+    "07_AUDIO/ml10_10/success.wav": true,
+    "07_AUDIO/ml10_10/error.wav": true,
+    "07_AUDIO/ml10_10/ambient.wav": true,
+    "07_AUDIO/ml10_10/hint.wav": true,
+    "07_AUDIO/ml10_10/reset.wav": true
+  },
+  "icons": [
+    {
+      "station": "ml10_10",
+      "nativeDimensions": [
+        1254,
+        1254
+      ],
+      "candidateDimensions": [
+        1400,
+        1400
+      ],
+      "sourceSha256": "4a83da5c93d8608ae2c39fabb3ff7c8f0d38fd8f62c79ed53e96476d15f59482",
+      "candidateSha256": "101c39b9ef72deb68cd0e4fed50276aed02cfe78d7a811311aaa3fd72a32506e",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "nativeOpaqueBounds": [
+        73,
+        9,
+        1122,
+        1248
+      ],
+      "candidateAlphaBounds": [
+        73,
+        73,
+        1313,
+        1327
+      ],
+      "paddedSourcePixelExact": true,
+      "ownerApproval": "PENDING"
+    },
+    {
+      "station": "ml10_11",
+      "nativeDimensions": [
+        1254,
+        1254
+      ],
+      "candidateDimensions": [
+        1400,
+        1400
+      ],
+      "sourceSha256": "89bd53c4e9d1c2676d5ee779e93bf2fd37581ddeb5c76181eaeea923846d0a3b",
+      "candidateSha256": "3a1c7ca5a54c7b9c96697e77c7d17556a2ae08410fb351b65a48add22cb61f35",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "nativeOpaqueBounds": [
+        23,
+        22,
+        1225,
+        1231
+      ],
+      "candidateAlphaBounds": [
+        73,
+        88,
+        1303,
+        1313
+      ],
+      "paddedSourcePixelExact": true,
+      "ownerApproval": "PENDING"
+    },
+    {
+      "station": "ml10_12",
+      "nativeDimensions": [
+        1254,
+        1254
+      ],
+      "candidateDimensions": [
+        1400,
+        1400
+      ],
+      "sourceSha256": "9ea3da6fbd51b3edf3e1aa64c76df4c157255c72ab48ee6d56963b786d513e66",
+      "candidateSha256": "6b6257ccb4720faaa8318836c483b778d04f5816b97a3c04a74f1bc37ccf6b0d",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "nativeOpaqueBounds": [
+        86,
+        81,
+        1141,
+        1216
+      ],
+      "candidateAlphaBounds": [
+        73,
+        94,
+        1295,
+        1317
+      ],
+      "paddedSourcePixelExact": true,
+      "ownerApproval": "PENDING"
+    }
+  ],
+  "note": "Contact sheet of existing separate originals only; not browser evidence; no icon cropped from a composite. Native opaque bounds may be near edges. Owner visual approval pending."
+}

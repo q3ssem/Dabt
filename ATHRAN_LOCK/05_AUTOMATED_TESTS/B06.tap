@@ -1,0 +1,38 @@
+✔ ml10_17 five character states derived from legal game events (129.300411ms)
+✔ ml10_17 restore actual solved and partial states; reject invalid (38.310757ms)
+✔ ml10_17 exact portrait fallback not falsely marked as pose (1.048773ms)
+✔ ml10_18 five character states derived from legal game events (1.201442ms)
+✔ ml10_18 restore actual solved and partial states; reject invalid (8.856897ms)
+✔ ml10_18 exact portrait fallback not falsely marked as pose (0.398323ms)
+✔ ml10_19 five character states derived from legal game events (17.268762ms)
+✔ ml10_19 restore actual solved and partial states; reject invalid (0.844367ms)
+✔ ml10_19 exact portrait fallback not falsely marked as pose (0.404254ms)
+✔ clock hints change from calibration to time selection without changing state (254.147304ms)
+✔ archive hint highlights a violated clue without replacing pieces (1.052139ms)
+✔ crane error explains suspended load; exact legal actions remain unchanged (1.046629ms)
+✔ malformed crane move returns ERROR without throwing or mutating (7.188802ms)
+✔ clock swipes and touch increments are synchronous and reversible (2.5704ms)
+✔ archive direct drag changes actual slot and wrong layer is rejected (0.707909ms)
+✔ weight, rail, load, lift and secure gestures map to actual engine constraints (34.057956ms)
+✔ drop outside target cannot mutate puzzle; short drag ignored (1.584065ms)
+✔ ml10_17 exact Host/Registry/SaveStore/Progress: partial, corrupt, reward once, reopen and dispose (22.28773ms)
+✔ ml10_18 exact Host/Registry/SaveStore/Progress: partial, corrupt, reward once, reopen and dispose (6.829023ms)
+✔ ml10_19 exact Host/Registry/SaveStore/Progress: partial, corrupt, reward once, reopen and dispose (19.474151ms)
+✔ ambient and move sound use one audio service; resume on ended (41.42214ms)
+✔ stale ended event cannot override newer hint or success (37.46771ms)
+✔ restore solved state does not start ambiance; reset restores ambient after sound (7.927669ms)
+✔ dispose and abort suppress pending callbacks and stop current track (6.272711ms)
+✔ mute prevents audio from playing through the original service (8.170147ms)
+✔ 21 historical originals: independently verify Git blob and SHA256 (30.803072ms)
+✔ 15 historical poses enabled; no synthetic fallback (0.487021ms)
+✔ ml10_17 every event chooses a distinct existing historical pose (12.327489ms)
+✔ ml10_18 every event chooses a distinct existing historical pose (0.996324ms)
+✔ ml10_19 every event chooses a distinct existing historical pose (0.787579ms)
+ℹ tests 30
+ℹ suites 0
+ℹ pass 30
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1055.281956

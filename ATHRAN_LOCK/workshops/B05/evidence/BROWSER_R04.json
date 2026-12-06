@@ -1,0 +1,6 @@
+{
+  "scope": "diagnostic interface, actual Host via HTTP, not final art",
+  "tests": [],
+  "status": "BLOCKED",
+  "error": "Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://127.0.0.1:41345/integration/index.html\nCall log:\n  - navigating to \"http://127.0.0.1:41345/integration/index.html\", waiting until \"load\"\n"
+}

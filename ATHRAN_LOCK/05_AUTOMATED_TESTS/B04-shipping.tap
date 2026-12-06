@@ -1,0 +1,370 @@
+TAP version 13
+# Subtest: ml10_10 initial, rejection, hint
+ok 1 - ml10_10 initial, rejection, hint
+  ---
+  duration_ms: 9.621942
+  type: 'test'
+  ...
+# Subtest: ml10_10 legal witness / no early win / restore
+ok 2 - ml10_10 legal witness / no early win / restore
+  ---
+  duration_ms: 36.512635
+  type: 'test'
+  ...
+# Subtest: ml10_10 invalid history rejected atomically
+ok 3 - ml10_10 invalid history rejected atomically
+  ---
+  duration_ms: 7.447762
+  type: 'test'
+  ...
+# Subtest: ml10_10 partial restore and authoritative character
+ok 4 - ml10_10 partial restore and authoritative character
+  ---
+  duration_ms: 8.205204
+  type: 'test'
+  ...
+# Subtest: ml10_10 driver contract before mount
+ok 5 - ml10_10 driver contract before mount
+  ---
+  duration_ms: 2.509925
+  type: 'test'
+  ...
+# Subtest: ml10_11 initial, rejection, hint
+ok 6 - ml10_11 initial, rejection, hint
+  ---
+  duration_ms: 0.486269
+  type: 'test'
+  ...
+# Subtest: ml10_11 legal witness / no early win / restore
+ok 7 - ml10_11 legal witness / no early win / restore
+  ---
+  duration_ms: 0.943154
+  type: 'test'
+  ...
+# Subtest: ml10_11 invalid history rejected atomically
+ok 8 - ml10_11 invalid history rejected atomically
+  ---
+  duration_ms: 0.421356
+  type: 'test'
+  ...
+# Subtest: ml10_11 partial restore and authoritative character
+ok 9 - ml10_11 partial restore and authoritative character
+  ---
+  duration_ms: 1.098497
+  type: 'test'
+  ...
+# Subtest: ml10_11 driver contract before mount
+ok 10 - ml10_11 driver contract before mount
+  ---
+  duration_ms: 0.505055
+  type: 'test'
+  ...
+# Subtest: ml10_12 initial, rejection, hint
+ok 11 - ml10_12 initial, rejection, hint
+  ---
+  duration_ms: 0.273638
+  type: 'test'
+  ...
+# Subtest: ml10_12 legal witness / no early win / restore
+ok 12 - ml10_12 legal witness / no early win / restore
+  ---
+  duration_ms: 0.648355
+  type: 'test'
+  ...
+# Subtest: ml10_12 invalid history rejected atomically
+ok 13 - ml10_12 invalid history rejected atomically
+  ---
+  duration_ms: 0.254621
+  type: 'test'
+  ...
+# Subtest: ml10_12 partial restore and authoritative character
+ok 14 - ml10_12 partial restore and authoritative character
+  ---
+  duration_ms: 0.66104
+  type: 'test'
+  ...
+# Subtest: ml10_12 driver contract before mount
+ok 15 - ml10_12 driver contract before mount
+  ---
+  duration_ms: 0.278246
+  type: 'test'
+  ...
+# Subtest: circuit independently evaluates all 64 cases
+ok 16 - circuit independently evaluates all 64 cases
+  ---
+  duration_ms: 0.599553
+  type: 'test'
+  ...
+# Subtest: flow target and conservation
+ok 17 - flow target and conservation
+  ---
+  duration_ms: 0.295489
+  type: 'test'
+  ...
+# Subtest: ice rejects overweight and blocked cells
+ok 18 - ice rejects overweight and blocked cells
+  ---
+  duration_ms: 0.309345
+  type: 'test'
+  ...
+# Subtest: ml10_10 interact audio bytes
+ok 19 - ml10_10 interact audio bytes
+  ---
+  duration_ms: 1.888861
+  type: 'test'
+  ...
+# Subtest: ml10_10 error audio bytes
+ok 20 - ml10_10 error audio bytes
+  ---
+  duration_ms: 0.318923
+  type: 'test'
+  ...
+# Subtest: ml10_10 hint audio bytes
+ok 21 - ml10_10 hint audio bytes
+  ---
+  duration_ms: 0.241988
+  type: 'test'
+  ...
+# Subtest: ml10_10 reset audio bytes
+ok 22 - ml10_10 reset audio bytes
+  ---
+  duration_ms: 0.40189
+  type: 'test'
+  ...
+# Subtest: ml10_10 success audio bytes
+ok 23 - ml10_10 success audio bytes
+  ---
+  duration_ms: 0.37555
+  type: 'test'
+  ...
+# Subtest: ml10_11 interact audio bytes
+ok 24 - ml10_11 interact audio bytes
+  ---
+  duration_ms: 0.250774
+  type: 'test'
+  ...
+# Subtest: ml10_11 error audio bytes
+ok 25 - ml10_11 error audio bytes
+  ---
+  duration_ms: 0.265261
+  type: 'test'
+  ...
+# Subtest: ml10_11 hint audio bytes
+ok 26 - ml10_11 hint audio bytes
+  ---
+  duration_ms: 0.224365
+  type: 'test'
+  ...
+# Subtest: ml10_11 reset audio bytes
+ok 27 - ml10_11 reset audio bytes
+  ---
+  duration_ms: 0.506258
+  type: 'test'
+  ...
+# Subtest: ml10_11 success audio bytes
+ok 28 - ml10_11 success audio bytes
+  ---
+  duration_ms: 0.644839
+  type: 'test'
+  ...
+# Subtest: ml10_12 interact audio bytes
+ok 29 - ml10_12 interact audio bytes
+  ---
+  duration_ms: 0.429662
+  type: 'test'
+  ...
+# Subtest: ml10_12 error audio bytes
+ok 30 - ml10_12 error audio bytes
+  ---
+  duration_ms: 0.246506
+  type: 'test'
+  ...
+# Subtest: ml10_12 hint audio bytes
+ok 31 - ml10_12 hint audio bytes
+  ---
+  duration_ms: 3.86688
+  type: 'test'
+  ...
+# Subtest: ml10_12 reset audio bytes
+ok 32 - ml10_12 reset audio bytes
+  ---
+  duration_ms: 0.373636
+  type: 'test'
+  ...
+# Subtest: ml10_12 success audio bytes
+ok 33 - ml10_12 success audio bytes
+  ---
+  duration_ms: 0.236087
+  type: 'test'
+  ...
+# Subtest: event interact
+ok 34 - event interact
+  ---
+  duration_ms: 0.17975
+  type: 'test'
+  ...
+# Subtest: event error
+ok 35 - event error
+  ---
+  duration_ms: 0.069542
+  type: 'test'
+  ...
+# Subtest: event hint
+ok 36 - event hint
+  ---
+  duration_ms: 0.170623
+  type: 'test'
+  ...
+# Subtest: event reset
+ok 37 - event reset
+  ---
+  duration_ms: 0.100961
+  type: 'test'
+  ...
+# Subtest: event success
+ok 38 - event success
+  ---
+  duration_ms: 0.058351
+  type: 'test'
+  ...
+# Subtest: event null
+ok 39 - event null
+  ---
+  duration_ms: 0.066575
+  type: 'test'
+  ...
+# Subtest: audio delegated and aborted once
+ok 40 - audio delegated and aborted once
+  ---
+  duration_ms: 0.950828
+  type: 'test'
+  ...
+# Subtest: ml10_10 ambient original bytes
+ok 41 - ml10_10 ambient original bytes
+  ---
+  duration_ms: 1.599585
+  type: 'test'
+  ...
+# Subtest: ml10_11 ambient original bytes
+ok 42 - ml10_11 ambient original bytes
+  ---
+  duration_ms: 1.513001
+  type: 'test'
+  ...
+# Subtest: ml10_12 ambient original bytes
+ok 43 - ml10_12 ambient original bytes
+  ---
+  duration_ms: 1.504304
+  type: 'test'
+  ...
+# Subtest: ambient follows actual cue end; stale cue does not restart; success does not loop
+ok 44 - ambient follows actual cue end; stale cue does not restart; success does not loop
+  ---
+  duration_ms: 0.719009
+  type: 'test'
+  ...
+# Subtest: ml10_10 real Host + driver DOM-handler replay + restore/reward idempotence
+ok 45 - ml10_10 real Host + driver DOM-handler replay + restore/reward idempotence
+  ---
+  duration_ms: 168.697437
+  type: 'test'
+  ...
+# Subtest: ml10_10 corrupt save and rejected action
+ok 46 - ml10_10 corrupt save and rejected action
+  ---
+  duration_ms: 3.751183
+  type: 'test'
+  ...
+# Subtest: ml10_11 real Host + driver DOM-handler replay + restore/reward idempotence
+ok 47 - ml10_11 real Host + driver DOM-handler replay + restore/reward idempotence
+  ---
+  duration_ms: 6.386661
+  type: 'test'
+  ...
+# Subtest: ml10_11 corrupt save and rejected action
+ok 48 - ml10_11 corrupt save and rejected action
+  ---
+  duration_ms: 0.826262
+  type: 'test'
+  ...
+# Subtest: ml10_12 real Host + driver DOM-handler replay + restore/reward idempotence
+ok 49 - ml10_12 real Host + driver DOM-handler replay + restore/reward idempotence
+  ---
+  duration_ms: 10.201999
+  type: 'test'
+  ...
+# Subtest: ml10_12 corrupt save and rejected action
+ok 50 - ml10_12 corrupt save and rejected action
+  ---
+  duration_ms: 0.836622
+  type: 'test'
+  ...
+# Subtest: rapid station switching and teardown
+ok 51 - rapid station switching and teardown
+  ---
+  duration_ms: 0.545662
+  type: 'test'
+  ...
+# Subtest: R06 flow clue includes capacities and individually labeled output targets
+ok 52 - R06 flow clue includes capacities and individually labeled output targets
+  ---
+  duration_ms: 0.717627
+  type: 'test'
+  ...
+# Subtest: R06 reset clears armed support mode and occupied cells expose capacity
+ok 53 - R06 reset clears armed support mode and occupied cells expose capacity
+  ---
+  duration_ms: 1.084762
+  type: 'test'
+  ...
+# Subtest: R06 circuit legend exposes all switch symbols
+ok 54 - R06 circuit legend exposes all switch symbols
+  ---
+  duration_ms: 1.013426
+  type: 'test'
+  ...
+# Subtest: ml10_10 R07 discovery artwork gated by real engine success and restored success
+ok 55 - ml10_10 R07 discovery artwork gated by real engine success and restored success
+  ---
+  duration_ms: 46.798258
+  type: 'test'
+  ...
+# Subtest: ml10_11 R07 discovery artwork gated by real engine success and restored success
+ok 56 - ml10_11 R07 discovery artwork gated by real engine success and restored success
+  ---
+  duration_ms: 2.290962
+  type: 'test'
+  ...
+# Subtest: ml10_12 R07 discovery artwork gated by real engine success and restored success
+ok 57 - ml10_12 R07 discovery artwork gated by real engine success and restored success
+  ---
+  duration_ms: 4.794184
+  type: 'test'
+  ...
+# Subtest: ml10_10 R08 art is presentational and preserves actions
+ok 58 - ml10_10 R08 art is presentational and preserves actions
+  ---
+  duration_ms: 5.006366
+  type: 'test'
+  ...
+# Subtest: ml10_11 R08 art is presentational and preserves actions
+ok 59 - ml10_11 R08 art is presentational and preserves actions
+  ---
+  duration_ms: 0.76213
+  type: 'test'
+  ...
+# Subtest: ml10_12 R08 art is presentational and preserves actions
+ok 60 - ml10_12 R08 art is presentational and preserves actions
+  ---
+  duration_ms: 0.768443
+  type: 'test'
+  ...
+1..60
+# tests 60
+# suites 0
+# pass 60
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 417.810313

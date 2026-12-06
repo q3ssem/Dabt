@@ -1,0 +1,4 @@
+# استئناف B06
+الحالة DESIGN_CANDIDATE؛ إثبات منطق أولي منفذ 7/7، لا محركات إنتاج أو أصول مكتملة. اعتمد أو صحح الاتجاهات الثلاثة، ثم استأنف توليد الأصول المنفصلة والأيقونات الأصلية، واسترجع صور نهى وورد الأصلية من commit 7327fdc6c6f36deaf63a2b20a7b6db9a315ad446؛ المسارات treasure/art/story5/crew_full_nuha.webp وcrew_full_ward.webp. لا توليد بدائل للوجه.
+
+بعد اعتماد التصميم: فصل level/engine/state/validation/hints/view/input/audio/adapter/tests، محركات جديدة وفق createDriver. ربط لمس حقيقي بـ Host.dispatch من shell اختباري حقيقي دون تكرار SaveStore/Progress. اختبارات حالة البداية، الحركة، الخطأ، تلميح، reset، serialize/restore، فساد حفظ، نجاح قانوني ومكافأة وحيدة. HTTP، Chromium وWebKit إن توفر، 430×932 DPR3، أدلة PNG 1290×2796، واختبار جهاز فعلي منفصل. معايرة D8 بشرية ثم المحكمة المستقلة. حزمة R01 النهائية فقط بعد سد العوائق، ولا نشر.

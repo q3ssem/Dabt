@@ -1,0 +1,194 @@
+[
+  {
+    "character": "roaa",
+    "kind": "portrait",
+    "pose": null,
+    "gitBlob": "85efa74c19687be7d32ec707ce8521b717f83f95",
+    "size": [
+      256,
+      256
+    ],
+    "alpha": [
+      0,
+      255
+    ],
+    "format": "WEBP",
+    "status": "VERIFIED_EXACT_BYTES"
+  },
+  {
+    "character": "roaa",
+    "kind": "full",
+    "pose": null,
+    "gitBlob": "dae0606b691f05e4f9080d49d63a40bad4973f8d",
+    "status": "BLOCKED",
+    "reason": "Command '['git', '-C', '/mnt/data/nonexistent_git_checkout', 'cat-file', 'blob', 'dae0606b691f05e4f9080d49d63a40bad4973f8d']' returned non-zero exit status 128."
+  },
+  {
+    "character": "roaa",
+    "kind": "pose",
+    "pose": "welcome",
+    "gitBlob": "03c4bac2cf9e32c0dbc94fad502dd9c506311082",
+    "status": "BLOCKED",
+    "reason": "Command '['git', '-C', '/mnt/data/nonexistent_git_checkout', 'cat-file', 'blob', '03c4bac2cf9e32c0dbc94fad502dd9c506311082']' returned non-zero exit status 128."
+  },
+  {
+    "character": "roaa",
+    "kind": "pose",
+    "pose": "thinking",
+    "gitBlob": "1eaf893436d07b9f9c4da65edf998f7c02004137",
+    "status": "BLOCKED",
+    "reason": "Command '['git', '-C', '/mnt/data/nonexistent_git_checkout', 'cat-file', 'blob', '1eaf893436d07b9f9c4da65edf998f7c02004137']' returned non-zero exit status 128."
+  },
+  {
+    "character": "roaa",
+    "kind": "pose",
+    "pose": "curious",
+    "gitBlob": "b6ac095f3f89750733bcae1d2a70740b97706c35",
+    "status": "BLOCKED",
+    "reason": "Command '['git', '-C', '/mnt/data/nonexistent_git_checkout', 'cat-file', 'blob', 'b6ac095f3f89750733bcae1d2a70740b97706c35']' returned non-zero exit status 128."
+  },
+  {
+    "character": "roaa",
+    "kind": "pose",
+    "pose": "worried",
+    "gitBlob": "bf9d0d56875d1665952c298975febe597d9918b3",
+    "status": "BLOCKED",
+    "reason": "Command '['git', '-C', '/mnt/data/nonexistent_git_checkout', 'cat-file', 'blob', 'bf9d0d56875d1665952c298975febe597d9918b3']' returned non-zero exit status 128."
+  },
+  {
+    "character": "roaa",
+    "kind": "pose",
+    "pose": "happy",
+    "gitBlob": "33859029c1b7c892ae755e7862c2de178e98dd65",
+    "status": "BLOCKED",
+    "reason": "Command '['git', '-C', '/mnt/data/nonexistent_git_checkout', 'cat-file', 'blob', '33859029c1b7c892ae755e7862c2de178e98dd65']' returned non-zero exit status 128."
+  },
+  {
+    "character": "noha",
+    "kind": "portrait",
+    "pose": null,
+    "gitBlob": "9fa4e2ebbc8eb02857442163d511d104195d4b83",
+    "size": [
+      256,
+      256
+    ],
+    "alpha": [
+      0,
+      255
+    ],
+    "format": "WEBP",
+    "status": "VERIFIED_EXACT_BYTES"
+  },
+  {
+    "character": "noha",
+    "kind": "full",
+    "pose": null,
+    "gitBlob": "cee8776fa1433346fe0982bfafbff28f3e4a3f72",
+    "status": "BLOCKED",
+    "reason": "Command '['git', '-C', '/mnt/data/nonexistent_git_checkout', 'cat-file', 'blob', 'cee8776fa1433346fe0982bfafbff28f3e4a3f72']' returned non-zero exit status 128."
+  },
+  {
+    "character": "noha",
+    "kind": "pose",
+    "pose": "welcome",
+    "gitBlob": "bfd93da895c567c2b5d3a7c160aca4c40f30db37",
+    "status": "BLOCKED",
+    "reason": "Command '['git', '-C', '/mnt/data/nonexistent_git_checkout', 'cat-file', 'blob', 'bfd93da895c567c2b5d3a7c160aca4c40f30db37']' returned non-zero exit status 128."
+  },
+  {
+    "character": "noha",
+    "kind": "pose",
+    "pose": "thinking",
+    "gitBlob": "44460676394eec8d264ee9fe23f57089e2a6ae76",
+    "status": "BLOCKED",
+    "reason": "Command '['git', '-C', '/mnt/data/nonexistent_git_checkout', 'cat-file', 'blob', '44460676394eec8d264ee9fe23f57089e2a6ae76']' returned non-zero exit status 128."
+  },
+  {
+    "character": "noha",
+    "kind": "pose",
+    "pose": "curious",
+    "gitBlob": "dbc8d7a389546fb4b6f8ffed3d31a1b531cde6d2",
+    "status": "BLOCKED",
+    "reason": "Command '['git', '-C', '/mnt/data/nonexistent_git_checkout', 'cat-file', 'blob', 'dbc8d7a389546fb4b6f8ffed3d31a1b531cde6d2']' returned non-zero exit status 128."
+  },
+  {
+    "character": "noha",
+    "kind": "pose",
+    "pose": "worried",
+    "gitBlob": "faab0c4b39da42fc982a57b99f7a07fa8e34809b",
+    "status": "BLOCKED",
+    "reason": "Command '['git', '-C', '/mnt/data/nonexistent_git_checkout', 'cat-file', 'blob', 'faab0c4b39da42fc982a57b99f7a07fa8e34809b']' returned non-zero exit status 128."
+  },
+  {
+    "character": "noha",
+    "kind": "pose",
+    "pose": "happy",
+    "gitBlob": "346cf75c3f58201208be48318f8693ab61496ff4",
+    "status": "BLOCKED",
+    "reason": "Command '['git', '-C', '/mnt/data/nonexistent_git_checkout', 'cat-file', 'blob', '346cf75c3f58201208be48318f8693ab61496ff4']' returned non-zero exit status 128."
+  },
+  {
+    "character": "ward",
+    "kind": "portrait",
+    "pose": null,
+    "gitBlob": "dbc06d5a5b7ffb8e9385f877e510f5144e498de6",
+    "size": [
+      256,
+      256
+    ],
+    "alpha": [
+      0,
+      255
+    ],
+    "format": "WEBP",
+    "status": "VERIFIED_EXACT_BYTES"
+  },
+  {
+    "character": "ward",
+    "kind": "full",
+    "pose": null,
+    "gitBlob": "62a8ff9bdd8c04d0a5cf1d88fdf92570ad068a37",
+    "status": "BLOCKED",
+    "reason": "Command '['git', '-C', '/mnt/data/nonexistent_git_checkout', 'cat-file', 'blob', '62a8ff9bdd8c04d0a5cf1d88fdf92570ad068a37']' returned non-zero exit status 128."
+  },
+  {
+    "character": "ward",
+    "kind": "pose",
+    "pose": "welcome",
+    "gitBlob": "e59f08cf5b56a62b1dea6c477d61a6aeefe95b64",
+    "status": "BLOCKED",
+    "reason": "Command '['git', '-C', '/mnt/data/nonexistent_git_checkout', 'cat-file', 'blob', 'e59f08cf5b56a62b1dea6c477d61a6aeefe95b64']' returned non-zero exit status 128."
+  },
+  {
+    "character": "ward",
+    "kind": "pose",
+    "pose": "thinking",
+    "gitBlob": "82b39258ab414cbaf61de6523dd202ee182f6c53",
+    "status": "BLOCKED",
+    "reason": "Command '['git', '-C', '/mnt/data/nonexistent_git_checkout', 'cat-file', 'blob', '82b39258ab414cbaf61de6523dd202ee182f6c53']' returned non-zero exit status 128."
+  },
+  {
+    "character": "ward",
+    "kind": "pose",
+    "pose": "curious",
+    "gitBlob": "6199ee385f53e5136b7d6aee9b699837d5271e0a",
+    "status": "BLOCKED",
+    "reason": "Command '['git', '-C', '/mnt/data/nonexistent_git_checkout', 'cat-file', 'blob', '6199ee385f53e5136b7d6aee9b699837d5271e0a']' returned non-zero exit status 128."
+  },
+  {
+    "character": "ward",
+    "kind": "pose",
+    "pose": "worried",
+    "gitBlob": "602d41dd03dbb3634ed5918d882e42739faf4e0d",
+    "status": "BLOCKED",
+    "reason": "Command '['git', '-C', '/mnt/data/nonexistent_git_checkout', 'cat-file', 'blob', '602d41dd03dbb3634ed5918d882e42739faf4e0d']' returned non-zero exit status 128."
+  },
+  {
+    "character": "ward",
+    "kind": "pose",
+    "pose": "happy",
+    "gitBlob": "35a396ac0e32dd92cd59ea885b65682807cecd3e",
+    "status": "BLOCKED",
+    "reason": "Command '['git', '-C', '/mnt/data/nonexistent_git_checkout', 'cat-file', 'blob', '35a396ac0e32dd92cd59ea885b65682807cecd3e']' returned non-zero exit status 128."
+  }
+]

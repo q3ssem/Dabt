@@ -1,0 +1,34 @@
+{
+  "batch": "B01",
+  "release": "PREAPPROVAL_DRAFT",
+  "stationIds": [
+    "ml10_01",
+    "ml10_02",
+    "ml10_03"
+  ],
+  "levelCountPerStation": 1,
+  "difficultyTarget": "D8",
+  "humanCalibration": "NOT_EXECUTED",
+  "ownerApproval": "PENDING",
+  "storyReference": "GENESIS_MASTER",
+  "runtimeIds": "UNREGISTERED",
+  "runtime": "NOT_IMPLEMENTED",
+  "logic": "DESIGN_MATHEMATICAL_VERIFICATION_ONLY",
+  "visuals": {
+    "ml10_01": "CONCEPT_ONLY",
+    "ml10_02": "BLOCKED_GENERATION_REJECTED",
+    "ml10_03": "BLOCKED_GENERATION_REJECTED"
+  },
+  "icons": {
+    "ml10_01": "R02_CANDIDATE_NOT_APPROVED",
+    "ml10_02": "NOT_GENERATED",
+    "ml10_03": "NOT_GENERATED"
+  },
+  "browser": "NOT_EXECUTED",
+  "integration": "NOT_EXECUTED",
+  "webkit": "BLOCKED",
+  "physicalIPhone": "NOT_EXECUTED",
+  "audio": "NOT_IMPLEMENTED",
+  "independentQA": "NOT_EXECUTED",
+  "releaseAuthorized": false
+}
