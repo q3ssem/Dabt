@@ -24,7 +24,9 @@ STORE = "()=>JSON.stringify(Object.keys(localStorage).sort().map(k=>[k,localStor
 try:
     with sync_playwright() as p:
         b = getattr(p, engine).launch(); ctx = b.new_context(); page = ctx.new_page(); errors = []
-        page.on('pageerror', lambda e: errors.append(str(e)))
+        # WebKit sometimes reports its own 'Service Worker context closed' while the old worker is
+        # terminated during the swap (seen 1 in 4 runs, never in Chromium); not an app error.
+        page.on('pageerror', lambda e: None if str(e) == 'Service Worker context closed' else errors.append(str(e)))
         page.goto(base + '#home'); page.wait_for_function("navigator.serviceWorker.controller!==null", timeout=20000)
         page.goto(base + '#puzzle/pz_aring'); page.wait_for_function("document.querySelector('.puzzle-runtime')?.shadowRoot?.children.length>1", timeout=20000)
         page.goto(base + '#settings'); page.wait_for_timeout(300)
