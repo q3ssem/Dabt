@@ -122,6 +122,10 @@ jobs:
           python -m playwright install --with-deps webkit
           python -m http.server 8832 --bind 127.0.0.1 >/tmp/rebirth-evidence/extended-server.log 2>&1 &
           python tools/legacy-rebirth-full-check.py /tmp/rebirth-evidence http://127.0.0.1:8832/legacy-rebirth-preview.html
+      - name: 300 state changes and image identity metrics
+        run: |
+          python -m http.server 8833 --bind 127.0.0.1 >/tmp/rebirth-evidence/motion-server.log 2>&1 &
+          python tools/legacy-rebirth-motion-check.py /tmp/rebirth-evidence http://127.0.0.1:8833/legacy-rebirth-preview.html
       - uses: actions/upload-artifact@v4
         if: always()
         with:
