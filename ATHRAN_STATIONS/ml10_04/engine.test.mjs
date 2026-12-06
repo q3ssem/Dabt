@@ -1,0 +1,16 @@
+// ml10_04 tests: legal/illegal moves, real solve, early-win guard, invalid saves, state-linked hints,
+// destroy, and uniqueness of the solution by exhaustive enumeration over the station's own rules.
+import test from 'node:test';import assert from 'node:assert/strict';
+import {createEngine,ENGINE_ID} from './engine.mjs';import {checks,present,validPlacements} from './rules.mjs';
+const W=[7,2,10,4,11,5]; // internal witness: tests only, never shown to the player
+const play=(e,p)=>p.forEach((value,index)=>assert.equal(e.dispatch({type:'place',index,value}).accepted,true));
+test('ml10_04 solves only with every record satisfied; no early win',()=>{const e=createEngine();for(let i=0;i<5;i++){e.dispatch({type:'place',index:i,value:W[i]});assert.equal(e.isSolved(),false,'won early at piece '+i)}e.dispatch({type:'place',index:5,value:W[5]});assert.equal(e.isSolved(),true);assert.equal(e.snapshot().event,'SUCCESS');assert.equal(e.dispatch({type:'remove',index:0}).accepted,false)});
+test('ml10_04 rejects illegal and malformed actions',()=>{const e=createEngine();e.dispatch({type:'place',index:0,value:W[0]});assert.equal(e.dispatch({type:'place',index:1,value:W[0]}).accepted,false);assert.equal(e.dispatch({type:'place',index:9,value:W[1]}).accepted,false);assert.equal(e.dispatch({type:'jump'}).accepted,false);assert.equal(e.dispatch(null).accepted,false)});
+test('ml10_04 wrong arrangement never wins',()=>{const e=createEngine();play(e,[W[1],W[0],...W.slice(2)]);assert.equal(e.isSolved(),false);assert.ok(e.snapshot().clues.includes(false))});
+test('ml10_04 save/restore round trip and invalid saves rejected',()=>{const e=createEngine();play(e,W.slice(0,3).concat([null,null,null]).slice(0,3));const s=e.serialize();const f=createEngine();f.restore(s);assert.deepEqual(f.snapshot().positions,e.snapshot().positions);
+ for(const bad of [null,{},{...s,schema:2},{...s,engine:'athran.other'},{...s,positions:[1,2]},{...s,hintTier:7},{...s,positions:[W[0],W[0],null,null,null,null]}])assert.throws(()=>f.restore(bad),/invalid save/)});
+test('ml10_04 hints are tied to the current state and never give the solution',()=>{const e=createEngine();e.dispatch({type:'hint'});assert.equal(e.snapshot().hint.tier,1);assert.equal(e.snapshot().hint.clue,undefined);
+ e.dispatch({type:'place',index:0,value:W[1]});e.dispatch({type:'place',index:1,value:W[0]});e.dispatch({type:'hint'});e.dispatch({type:'hint'});const h=e.snapshot().hint;assert.equal(h.tier,3);
+ const c=checks(e.snapshot().positions);const focus=c.findIndex(v=>v===false)>=0?c.findIndex(v=>v===false):c.findIndex(v=>v===null);assert.equal(h.clue,focus);assert.ok(Array.isArray(h.pieces));assert.ok(!JSON.stringify(h).includes(JSON.stringify(W)));e.dispatch({type:'hint'});assert.equal(e.snapshot().hint.tier,3)});
+test('ml10_04 destroy stops input',()=>{const e=createEngine();e.destroy();assert.equal(e.dispatch({type:'place',index:0,value:W[0]}).accepted,false)});
+test('ml10_04 exactly one solution exists (exhaustive)',()=>{function*cands(){const v=[...Array(12)].map((_,i)=>i+1);function*go(a){if(a.length===6){if(a.reduce((x,y)=>x+y,0)===39)yield a;return}for(const x of v)if(!a.includes(x))yield*go([...a,x])}yield*go([])}let n=0,found=null;for(const p of cands()){if(validPlacements(p)&&checks(p).every(v=>v===true)){n++;found=p}}assert.equal(n,1);assert.deepEqual(found,W)});

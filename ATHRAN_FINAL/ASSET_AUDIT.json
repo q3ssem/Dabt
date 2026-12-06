@@ -1,0 +1,940 @@
+{
+ "schemaVersion": 1,
+ "source": "SACRED ALPHA WORKSHOP_MANIFEST (8 packages, verified)",
+ "classes": [
+  "AVAILABLE",
+  "INTEGRATED",
+  "NEEDS_TRANSPARENCY",
+  "NEEDS_REFINEMENT",
+  "MISSING",
+  "ENGINE_BLOCKED",
+  "SPECIFICATION_BLOCKED"
+ ],
+ "stations": {
+  "ml10_01": {
+   "total": 2,
+   "byManifestStatus": {
+    "ACCEPTED_CANDIDATE": 2
+   },
+   "integrated": 0,
+   "assets": [
+    {
+     "id": "ml10_01/frequency_plate",
+     "role": "interactive",
+     "manifestStatus": "ACCEPTED_CANDIDATE",
+     "function": "Neutral single glass frequency insert with bronze edge; reused across five distinct channel identities; labels supplied by runtime",
+     "class": "AVAILABLE"
+    },
+    {
+     "id": "ml10_01/edge_environment",
+     "role": "decorative",
+     "manifestStatus": "ACCEPTED_CANDIDATE",
+     "function": "One station-specific peripheral environment accent, empty central play surface",
+     "class": "AVAILABLE"
+    }
+   ]
+  },
+  "ml10_02": {
+   "total": 5,
+   "byManifestStatus": {
+    "ACCEPTED_CANDIDATE": 5
+   },
+   "integrated": 0,
+   "assets": [
+    {
+     "id": "ml10_02/cargo_stone",
+     "role": "interactive",
+     "manifestStatus": "ACCEPTED_CANDIDATE",
+     "function": "Calibration stone",
+     "class": "AVAILABLE"
+    },
+    {
+     "id": "ml10_02/cargo_lens",
+     "role": "interactive",
+     "manifestStatus": "ACCEPTED_CANDIDATE",
+     "function": "Optical lens",
+     "class": "AVAILABLE"
+    },
+    {
+     "id": "ml10_02/cargo_seal",
+     "role": "interactive",
+     "manifestStatus": "ACCEPTED_CANDIDATE",
+     "function": "Certificate seal",
+     "class": "AVAILABLE"
+    },
+    {
+     "id": "ml10_02/empty_boat",
+     "role": "interactive",
+     "manifestStatus": "ACCEPTED_CANDIDATE",
+     "function": "Empty boat, no cargo",
+     "class": "AVAILABLE"
+    },
+    {
+     "id": "ml10_02/edge_environment",
+     "role": "decorative",
+     "manifestStatus": "ACCEPTED_CANDIDATE",
+     "function": "One station-specific peripheral environment accent, empty central play surface",
+     "class": "AVAILABLE"
+    }
+   ]
+  },
+  "ml10_03": {
+   "total": 6,
+   "byManifestStatus": {
+    "ACCEPTED_CANDIDATE": 6
+   },
+   "integrated": 0,
+   "assets": [
+    {
+     "id": "ml10_03/landmark_archive",
+     "role": "interactive",
+     "manifestStatus": "ACCEPTED_CANDIDATE",
+     "function": "Small archive building, not a book",
+     "class": "AVAILABLE"
+    },
+    {
+     "id": "ml10_03/landmark_gate",
+     "role": "interactive",
+     "manifestStatus": "ACCEPTED_CANDIDATE",
+     "function": "Ancient gate",
+     "class": "AVAILABLE"
+    },
+    {
+     "id": "ml10_03/landmark_well",
+     "role": "interactive",
+     "manifestStatus": "ACCEPTED_CANDIDATE",
+     "function": "Stone well",
+     "class": "AVAILABLE"
+    },
+    {
+     "id": "ml10_03/landmark_store",
+     "role": "interactive",
+     "manifestStatus": "ACCEPTED_CANDIDATE",
+     "function": "Calibration warehouse, not a chest",
+     "class": "AVAILABLE"
+    },
+    {
+     "id": "ml10_03/landmark_bridge",
+     "role": "interactive",
+     "manifestStatus": "ACCEPTED_CANDIDATE",
+     "function": "Bridge landmark",
+     "class": "AVAILABLE"
+    },
+    {
+     "id": "ml10_03/edge_environment",
+     "role": "decorative",
+     "manifestStatus": "ACCEPTED_CANDIDATE",
+     "function": "One station-specific peripheral environment accent, empty central play surface",
+     "class": "AVAILABLE"
+    }
+   ]
+  },
+  "ml10_04": {
+   "total": 1,
+   "byManifestStatus": {
+    "ACCEPTED_CANDIDATE": 1
+   },
+   "integrated": 0,
+   "assets": [
+    {
+     "id": "ml10_04/board_tray",
+     "role": "decorative",
+     "manifestStatus": "ACCEPTED_CANDIDATE",
+     "function": "One shallow horizontal aged wood and bronze calibration tray, empty, no weights or labels",
+     "class": "AVAILABLE"
+    }
+   ]
+  },
+  "ml10_05": {
+   "total": 2,
+   "byManifestStatus": {
+    "ACCEPTED_CANDIDATE": 2
+   },
+   "integrated": 0,
+   "assets": [
+    {
+     "id": "ml10_05/cave_edge_cluster",
+     "role": "decorative",
+     "manifestStatus": "ACCEPTED_CANDIDATE",
+     "function": "One small blue-violet crystal cluster emerging from weathered cave rock",
+     "class": "AVAILABLE"
+    },
+    {
+     "id": "ml10_05/timeline_rail",
+     "role": "decorative",
+     "manifestStatus": "ACCEPTED_CANDIDATE",
+     "function": "One horizontal aged bronze rail on stone, unmarked, no slots or events",
+     "class": "AVAILABLE"
+    }
+   ]
+  },
+  "ml10_06": {
+   "total": 2,
+   "byManifestStatus": {
+    "ACCEPTED_CANDIDATE": 2
+   },
+   "integrated": 0,
+   "assets": [
+    {
+     "id": "ml10_06/corridor_edge_column",
+     "role": "decorative",
+     "manifestStatus": "ACCEPTED_CANDIDATE",
+     "function": "One weathered sandstone column fragment, restrained turquoise patina, a few vines",
+     "class": "AVAILABLE"
+    },
+    {
+     "id": "ml10_06/floor_tile",
+     "role": "decorative",
+     "manifestStatus": "ACCEPTED_CANDIDATE",
+     "function": "One square pale beige sandstone floor tile, blank center, no grid",
+     "class": "AVAILABLE"
+    }
+   ]
+  },
+  "ml10_07": {
+   "total": 3,
+   "byManifestStatus": {
+    "NEEDS_REFINEMENT": 1,
+    "ACCEPTED_CANDIDATE": 2
+   },
+   "integrated": 0,
+   "assets": [
+    {
+     "id": "ml10_07/resource_ruler",
+     "role": "interactive",
+     "manifestStatus": "NEEDS_REFINEMENT",
+     "function": "Blank horizontal time ruler substrate; no tick labels",
+     "class": "NEEDS_REFINEMENT"
+    },
+    {
+     "id": "ml10_07/workshop_paper",
+     "role": "interactive",
+     "manifestStatus": "ACCEPTED_CANDIDATE",
+     "function": "Blank resource-row parchment substrate",
+     "class": "AVAILABLE"
+    },
+    {
+     "id": "ml10_07/edge_clock_workshop",
+     "role": "interactive",
+     "manifestStatus": "ACCEPTED_CANDIDATE",
+     "function": "Small clock workshop edge detail",
+     "class": "AVAILABLE"
+    }
+   ]
+  },
+  "ml10_08": {
+   "total": 6,
+   "byManifestStatus": {
+    "ACCEPTED_CANDIDATE": 6
+   },
+   "integrated": 0,
+   "assets": [
+    {
+     "id": "ml10_08/source_node",
+     "role": "interactive",
+     "manifestStatus": "ACCEPTED_CANDIDATE",
+     "function": "Neutral source island marker",
+     "class": "AVAILABLE"
+    },
+    {
+     "id": "ml10_08/junction_node",
+     "role": "interactive",
+     "manifestStatus": "ACCEPTED_CANDIDATE",
+     "function": "Neutral junction island marker",
+     "class": "AVAILABLE"
+    },
+    {
+     "id": "ml10_08/shelter_node",
+     "role": "interactive",
+     "manifestStatus": "ACCEPTED_CANDIDATE",
+     "function": "Neutral shelter structure",
+     "class": "AVAILABLE"
+    },
+    {
+     "id": "ml10_08/passage",
+     "role": "interactive",
+     "manifestStatus": "ACCEPTED_CANDIDATE",
+     "function": "One stone passage segment, unmarked",
+     "class": "AVAILABLE"
+    },
+    {
+     "id": "ml10_08/group_token",
+     "role": "interactive",
+     "manifestStatus": "ACCEPTED_CANDIDATE",
+     "function": "One neutral group marker, no numbers",
+     "class": "AVAILABLE"
+    },
+    {
+     "id": "ml10_08/edge_island",
+     "role": "interactive",
+     "manifestStatus": "ACCEPTED_CANDIDATE",
+     "function": "One peripheral island accent",
+     "class": "AVAILABLE"
+    }
+   ]
+  },
+  "ml10_09": {
+   "total": 5,
+   "byManifestStatus": {
+    "ACCEPTED_CANDIDATE": 5
+   },
+   "integrated": 0,
+   "assets": [
+    {
+     "id": "ml10_09/document_card",
+     "role": "interactive",
+     "manifestStatus": "ACCEPTED_CANDIDATE",
+     "function": "One blank document card substrate",
+     "class": "AVAILABLE"
+    },
+    {
+     "id": "ml10_09/archive_tablet",
+     "role": "interactive",
+     "manifestStatus": "ACCEPTED_CANDIDATE",
+     "function": "One blank archive tablet",
+     "class": "AVAILABLE"
+    },
+    {
+     "id": "ml10_09/seal",
+     "role": "interactive",
+     "manifestStatus": "ACCEPTED_CANDIDATE",
+     "function": "One wax seal, neutral",
+     "class": "AVAILABLE"
+    },
+    {
+     "id": "ml10_09/reference_cord",
+     "role": "interactive",
+     "manifestStatus": "ACCEPTED_CANDIDATE",
+     "function": "One loose cord, no links drawn",
+     "class": "AVAILABLE"
+    },
+    {
+     "id": "ml10_09/library_edge",
+     "role": "interactive",
+     "manifestStatus": "ACCEPTED_CANDIDATE",
+     "function": "One library edge fragment",
+     "class": "AVAILABLE"
+    }
+   ]
+  },
+  "ml10_10": {
+   "total": 2,
+   "byManifestStatus": {
+    "ACCEPTED_CANDIDATE": 2
+   },
+   "integrated": 0,
+   "assets": [
+    {
+     "id": "ml10_10/socket",
+     "role": "interactive",
+     "manifestStatus": "ACCEPTED_CANDIDATE",
+     "function": "One neutral ceramic copper socket, unconnected",
+     "class": "AVAILABLE"
+    },
+    {
+     "id": "ml10_10/board_base",
+     "role": "interactive",
+     "manifestStatus": "ACCEPTED_CANDIDATE",
+     "function": "One empty ceramic/bronze substrate, no wiring",
+     "class": "AVAILABLE"
+    }
+   ]
+  },
+  "ml10_11": {
+   "total": 4,
+   "byManifestStatus": {
+    "ACCEPTED_CANDIDATE": 3,
+    "NEEDS_REFINEMENT": 1
+   },
+   "integrated": 0,
+   "assets": [
+    {
+     "id": "ml10_11/valve",
+     "role": "interactive",
+     "manifestStatus": "ACCEPTED_CANDIDATE",
+     "function": "One dedicated archaeological valve control, no marks",
+     "class": "AVAILABLE"
+    },
+    {
+     "id": "ml10_11/channel",
+     "role": "interactive",
+     "manifestStatus": "NEEDS_REFINEMENT",
+     "function": "One neutral stone channel segment",
+     "class": "NEEDS_REFINEMENT"
+    },
+    {
+     "id": "ml10_11/reservoir",
+     "role": "interactive",
+     "manifestStatus": "ACCEPTED_CANDIDATE",
+     "function": "One empty clay/stone reservoir",
+     "class": "AVAILABLE"
+    },
+    {
+     "id": "ml10_11/branch_diverter",
+     "role": "interactive",
+     "manifestStatus": "ACCEPTED_CANDIDATE",
+     "function": "One neutral side diversion element",
+     "class": "AVAILABLE"
+    }
+   ]
+  },
+  "ml10_12": {
+   "total": 5,
+   "byManifestStatus": {
+    "ACCEPTED_CANDIDATE": 5
+   },
+   "integrated": 0,
+   "assets": [
+    {
+     "id": "ml10_12/ice_cell",
+     "role": "interactive",
+     "manifestStatus": "ACCEPTED_CANDIDATE",
+     "function": "One orthographic neutral ice cell, no numbers or crack-state encoding",
+     "class": "AVAILABLE"
+    },
+    {
+     "id": "ml10_12/support",
+     "role": "interactive",
+     "manifestStatus": "ACCEPTED_CANDIDATE",
+     "function": "One independent structural ice brace",
+     "class": "AVAILABLE"
+    },
+    {
+     "id": "ml10_12/record_carrier",
+     "role": "interactive",
+     "manifestStatus": "ACCEPTED_CANDIDATE",
+     "function": "One carrier for the fragile record",
+     "class": "AVAILABLE"
+    },
+    {
+     "id": "ml10_12/archive_record",
+     "role": "interactive",
+     "manifestStatus": "ACCEPTED_CANDIDATE",
+     "function": "One ancient record, no label",
+     "class": "AVAILABLE"
+    },
+    {
+     "id": "ml10_12/ice_edge",
+     "role": "interactive",
+     "manifestStatus": "ACCEPTED_CANDIDATE",
+     "function": "One cave crystal peripheral accent",
+     "class": "AVAILABLE"
+    }
+   ]
+  },
+  "ml10_13": {
+   "total": 4,
+   "byManifestStatus": {
+    "ACCEPTED_CANDIDATE": 2,
+    "NEEDS_REFINEMENT": 2
+   },
+   "integrated": 0,
+   "assets": [
+    {
+     "id": "ml10_13/stone_dish",
+     "role": "interactive",
+     "manifestStatus": "ACCEPTED_CANDIDATE",
+     "function": "One shallow empty stone dish",
+     "class": "SPECIFICATION_BLOCKED"
+    },
+    {
+     "id": "ml10_13/scale_piece",
+     "role": "interactive",
+     "manifestStatus": "NEEDS_REFINEMENT",
+     "function": "One organic dragon scale, no count",
+     "class": "SPECIFICATION_BLOCKED"
+    },
+    {
+     "id": "ml10_13/icon",
+     "role": "icon",
+     "manifestStatus": "NEEDS_REFINEMENT",
+     "function": "Two opposing scales as one isolated emblem",
+     "class": "SPECIFICATION_BLOCKED"
+    },
+    {
+     "id": "ml10_13/historical_character_transfer",
+     "role": "recovery",
+     "manifestStatus": "ACCEPTED_CANDIDATE",
+     "function": "Recover original five lead poses and full figure from shared library, no generation",
+     "class": "SPECIFICATION_BLOCKED"
+    }
+   ]
+  },
+  "ml10_14": {
+   "total": 5,
+   "byManifestStatus": {
+    "ACCEPTED_CANDIDATE": 2,
+    "BLOCKED": 1,
+    "NEEDS_REFINEMENT": 2
+   },
+   "integrated": 0,
+   "assets": [
+    {
+     "id": "ml10_14/relief_block",
+     "role": "interactive",
+     "manifestStatus": "ACCEPTED_CANDIDATE",
+     "function": "One neutral relief block",
+     "class": "SPECIFICATION_BLOCKED"
+    },
+    {
+     "id": "ml10_14/projection_frame",
+     "role": "interactive",
+     "manifestStatus": "BLOCKED",
+     "function": "One empty stone projection frame",
+     "class": "MISSING"
+    },
+    {
+     "id": "ml10_14/layer_base",
+     "role": "interactive",
+     "manifestStatus": "NEEDS_REFINEMENT",
+     "function": "One blank translucent layer substrate",
+     "class": "SPECIFICATION_BLOCKED"
+    },
+    {
+     "id": "ml10_14/icon",
+     "role": "icon",
+     "manifestStatus": "NEEDS_REFINEMENT",
+     "function": "One engraved relief with shadow emblem",
+     "class": "SPECIFICATION_BLOCKED"
+    },
+    {
+     "id": "ml10_14/historical_character_transfer",
+     "role": "recovery",
+     "manifestStatus": "ACCEPTED_CANDIDATE",
+     "function": "Recover original five lead poses and full figure from shared library, no generation",
+     "class": "SPECIFICATION_BLOCKED"
+    }
+   ]
+  },
+  "ml10_16": {
+   "total": 5,
+   "byManifestStatus": {
+    "ACCEPTED_CANDIDATE": 4,
+    "NEEDS_REFINEMENT": 1
+   },
+   "integrated": 0,
+   "assets": [
+    {
+     "id": "ml10_16/shipping_card",
+     "role": "interactive",
+     "manifestStatus": "ACCEPTED_CANDIDATE",
+     "function": "One blank shipping document card",
+     "class": "SPECIFICATION_BLOCKED"
+    },
+    {
+     "id": "ml10_16/dock",
+     "role": "interactive",
+     "manifestStatus": "ACCEPTED_CANDIDATE",
+     "function": "One unmarked dock miniature",
+     "class": "SPECIFICATION_BLOCKED"
+    },
+    {
+     "id": "ml10_16/stamp",
+     "role": "interactive",
+     "manifestStatus": "ACCEPTED_CANDIDATE",
+     "function": "One shipping seal",
+     "class": "SPECIFICATION_BLOCKED"
+    },
+    {
+     "id": "ml10_16/icon",
+     "role": "icon",
+     "manifestStatus": "NEEDS_REFINEMENT",
+     "function": "One shipping permit with torn seal emblem",
+     "class": "SPECIFICATION_BLOCKED"
+    },
+    {
+     "id": "ml10_16/historical_character_transfer",
+     "role": "recovery",
+     "manifestStatus": "ACCEPTED_CANDIDATE",
+     "function": "Recover original five lead poses and full figure from shared library, no generation",
+     "class": "SPECIFICATION_BLOCKED"
+    }
+   ]
+  },
+  "ml10_17": {
+   "total": 3,
+   "byManifestStatus": {
+    "ACCEPTED_CANDIDATE": 3
+   },
+   "integrated": 0,
+   "assets": [
+    {
+     "id": "ml10_17/dial_body",
+     "role": "interactive",
+     "manifestStatus": "ACCEPTED_CANDIDATE",
+     "function": "One neutral bronze clock dial body, no numerals or ticks",
+     "class": "AVAILABLE"
+    },
+    {
+     "id": "ml10_17/dial_pointer",
+     "role": "interactive",
+     "manifestStatus": "ACCEPTED_CANDIDATE",
+     "function": "One bronze clock pointer",
+     "class": "AVAILABLE"
+    },
+    {
+     "id": "ml10_17/timeline_base",
+     "role": "interactive",
+     "manifestStatus": "ACCEPTED_CANDIDATE",
+     "function": "One blank horizontal ruler substrate",
+     "class": "AVAILABLE"
+    }
+   ]
+  },
+  "ml10_18": {
+   "total": 4,
+   "byManifestStatus": {
+    "ACCEPTED_CANDIDATE": 4
+   },
+   "integrated": 0,
+   "assets": [
+    {
+     "id": "ml10_18/stone_token",
+     "role": "interactive",
+     "manifestStatus": "ACCEPTED_CANDIDATE",
+     "function": "One neutral limestone token substrate",
+     "class": "AVAILABLE"
+    },
+    {
+     "id": "ml10_18/parchment_token",
+     "role": "interactive",
+     "manifestStatus": "ACCEPTED_CANDIDATE",
+     "function": "One neutral parchment token substrate",
+     "class": "AVAILABLE"
+    },
+    {
+     "id": "ml10_18/correction_token",
+     "role": "interactive",
+     "manifestStatus": "ACCEPTED_CANDIDATE",
+     "function": "One neutral correction-paper token substrate",
+     "class": "AVAILABLE"
+    },
+    {
+     "id": "ml10_18/shelf",
+     "role": "interactive",
+     "manifestStatus": "ACCEPTED_CANDIDATE",
+     "function": "One empty horizontal shelf, no slots or markings",
+     "class": "AVAILABLE"
+    }
+   ]
+  },
+  "ml10_19": {
+   "total": 7,
+   "byManifestStatus": {
+    "NEEDS_REFINEMENT": 1,
+    "ACCEPTED_CANDIDATE": 6
+   },
+   "integrated": 0,
+   "assets": [
+    {
+     "id": "ml10_19/icon",
+     "role": "icon",
+     "manifestStatus": "NEEDS_REFINEMENT",
+     "function": "One antique two-to-one pulley hoist emblem",
+     "class": "NEEDS_REFINEMENT"
+    },
+    {
+     "id": "ml10_19/pulley",
+     "role": "interactive",
+     "manifestStatus": "ACCEPTED_CANDIDATE",
+     "function": "One side-view pulley assembly; no load",
+     "class": "AVAILABLE"
+    },
+    {
+     "id": "ml10_19/rope",
+     "role": "interactive",
+     "manifestStatus": "ACCEPTED_CANDIDATE",
+     "function": "One neutral rope segment",
+     "class": "AVAILABLE"
+    },
+    {
+     "id": "ml10_19/counterweight",
+     "role": "interactive",
+     "manifestStatus": "ACCEPTED_CANDIDATE",
+     "function": "One neutral counterweight",
+     "class": "AVAILABLE"
+    },
+    {
+     "id": "ml10_19/crate",
+     "role": "interactive",
+     "manifestStatus": "ACCEPTED_CANDIDATE",
+     "function": "One ancient record crate",
+     "class": "AVAILABLE"
+    },
+    {
+     "id": "ml10_19/platform",
+     "role": "interactive",
+     "manifestStatus": "ACCEPTED_CANDIDATE",
+     "function": "One empty wooden platform",
+     "class": "AVAILABLE"
+    },
+    {
+     "id": "ml10_19/rail",
+     "role": "interactive",
+     "manifestStatus": "ACCEPTED_CANDIDATE",
+     "function": "One neutral rail segment",
+     "class": "AVAILABLE"
+    }
+   ]
+  },
+  "ml10_20": {
+   "total": 7,
+   "byManifestStatus": {
+    "ACCEPTED_CANDIDATE": 5,
+    "NEEDS_REFINEMENT": 1,
+    "BLOCKED": 1
+   },
+   "integrated": 0,
+   "assets": [
+    {
+     "id": "ml10_20/document",
+     "role": "interactive",
+     "manifestStatus": "ACCEPTED_CANDIDATE",
+     "function": "One blank rolled document",
+     "class": "AVAILABLE"
+    },
+    {
+     "id": "ml10_20/read_stamp",
+     "role": "interactive",
+     "manifestStatus": "ACCEPTED_CANDIDATE",
+     "function": "One reading seal, distinctive neutral geometry",
+     "class": "AVAILABLE"
+    },
+    {
+     "id": "ml10_20/verify_stamp",
+     "role": "interactive",
+     "manifestStatus": "ACCEPTED_CANDIDATE",
+     "function": "One verification seal, different from read seal",
+     "class": "AVAILABLE"
+    },
+    {
+     "id": "ml10_20/blocked_slot",
+     "role": "interactive",
+     "manifestStatus": "ACCEPTED_CANDIDATE",
+     "function": "One closed stone slot marker",
+     "class": "AVAILABLE"
+    },
+    {
+     "id": "ml10_20/board_base",
+     "role": "interactive",
+     "manifestStatus": "ACCEPTED_CANDIDATE",
+     "function": "One empty wood/limestone substrate",
+     "class": "AVAILABLE"
+    },
+    {
+     "id": "ml10_20/icon",
+     "role": "icon",
+     "manifestStatus": "NEEDS_REFINEMENT",
+     "function": "One open bronze seal on rolled parchment",
+     "class": "NEEDS_REFINEMENT"
+    },
+    {
+     "id": "ml10_20/verify_R02_character_transfer",
+     "role": "recovery",
+     "manifestStatus": "BLOCKED",
+     "function": "Verify R02 restored exact character assets or transfer from central original library",
+     "class": "MISSING"
+    }
+   ]
+  },
+  "ml10_21": {
+   "total": 7,
+   "byManifestStatus": {
+    "ACCEPTED_CANDIDATE": 5,
+    "NEEDS_REFINEMENT": 1,
+    "BLOCKED": 1
+   },
+   "integrated": 0,
+   "assets": [
+    {
+     "id": "ml10_21/tile",
+     "role": "interactive",
+     "manifestStatus": "ACCEPTED_CANDIDATE",
+     "function": "One orthographic stone tile",
+     "class": "AVAILABLE"
+    },
+    {
+     "id": "ml10_21/lantern",
+     "role": "interactive",
+     "manifestStatus": "ACCEPTED_CANDIDATE",
+     "function": "One ancient lantern",
+     "class": "AVAILABLE"
+    },
+    {
+     "id": "ml10_21/closed_marker",
+     "role": "interactive",
+     "manifestStatus": "ACCEPTED_CANDIDATE",
+     "function": "One closed stone marker",
+     "class": "AVAILABLE"
+    },
+    {
+     "id": "ml10_21/safe_marker",
+     "role": "interactive",
+     "manifestStatus": "ACCEPTED_CANDIDATE",
+     "function": "One traversable stone marker",
+     "class": "AVAILABLE"
+    },
+    {
+     "id": "ml10_21/witness_marker",
+     "role": "interactive",
+     "manifestStatus": "ACCEPTED_CANDIDATE",
+     "function": "One neutral witness marker",
+     "class": "AVAILABLE"
+    },
+    {
+     "id": "ml10_21/icon",
+     "role": "icon",
+     "manifestStatus": "NEEDS_REFINEMENT",
+     "function": "One copper lantern with footprint stone",
+     "class": "NEEDS_REFINEMENT"
+    },
+    {
+     "id": "ml10_21/verify_R02_character_transfer",
+     "role": "recovery",
+     "manifestStatus": "BLOCKED",
+     "function": "Verify R02 restored exact character assets or transfer from central original library",
+     "class": "MISSING"
+    }
+   ]
+  },
+  "ml10_22": {
+   "total": 5,
+   "byManifestStatus": {
+    "ACCEPTED_CANDIDATE": 3,
+    "NEEDS_REFINEMENT": 1,
+    "BLOCKED": 1
+   },
+   "integrated": 0,
+   "assets": [
+    {
+     "id": "ml10_22/source_vessel",
+     "role": "interactive",
+     "manifestStatus": "ACCEPTED_CANDIDATE",
+     "function": "One neutral source vessel, no concentration",
+     "class": "AVAILABLE"
+    },
+    {
+     "id": "ml10_22/basin",
+     "role": "interactive",
+     "manifestStatus": "ACCEPTED_CANDIDATE",
+     "function": "One neutral empty basin",
+     "class": "AVAILABLE"
+    },
+    {
+     "id": "ml10_22/measure",
+     "role": "interactive",
+     "manifestStatus": "ACCEPTED_CANDIDATE",
+     "function": "One neutral measuring cup, no numbers",
+     "class": "AVAILABLE"
+    },
+    {
+     "id": "ml10_22/icon",
+     "role": "icon",
+     "manifestStatus": "NEEDS_REFINEMENT",
+     "function": "One archaeological measuring vessel emblem",
+     "class": "NEEDS_REFINEMENT"
+    },
+    {
+     "id": "ml10_22/verify_R02_character_transfer",
+     "role": "recovery",
+     "manifestStatus": "BLOCKED",
+     "function": "Verify R02 restored exact character assets or transfer from central original library",
+     "class": "MISSING"
+    }
+   ]
+  },
+  "ml10_23": {
+   "total": 3,
+   "byManifestStatus": {
+    "BLOCKED": 2,
+    "ACCEPTED_CANDIDATE": 1
+   },
+   "integrated": 0,
+   "assets": [
+    {
+     "id": "ml10_23/icon",
+     "role": "icon",
+     "manifestStatus": "BLOCKED",
+     "function": "Independent station emblem, subject must follow approved current design brief",
+     "class": "MISSING"
+    },
+    {
+     "id": "ml10_23/board_and_pieces",
+     "role": "interactive",
+     "manifestStatus": "BLOCKED",
+     "function": "Separate board substrate and individual interactive types; expand into one row per type after exact level/art contract",
+     "class": "MISSING"
+    },
+    {
+     "id": "ml10_23/historical_character_transfer",
+     "role": "recovery",
+     "manifestStatus": "ACCEPTED_CANDIDATE",
+     "function": "Recover original five lead poses and full figure from shared library, no generation",
+     "class": "SPECIFICATION_BLOCKED"
+    }
+   ]
+  },
+  "ml10_24": {
+   "total": 3,
+   "byManifestStatus": {
+    "BLOCKED": 2,
+    "ACCEPTED_CANDIDATE": 1
+   },
+   "integrated": 0,
+   "assets": [
+    {
+     "id": "ml10_24/icon",
+     "role": "icon",
+     "manifestStatus": "BLOCKED",
+     "function": "Independent station emblem, subject must follow approved current design brief",
+     "class": "MISSING"
+    },
+    {
+     "id": "ml10_24/board_and_pieces",
+     "role": "interactive",
+     "manifestStatus": "BLOCKED",
+     "function": "Separate board substrate and individual interactive types; expand into one row per type after exact level/art contract",
+     "class": "MISSING"
+    },
+    {
+     "id": "ml10_24/historical_character_transfer",
+     "role": "recovery",
+     "manifestStatus": "ACCEPTED_CANDIDATE",
+     "function": "Recover original five lead poses and full figure from shared library, no generation",
+     "class": "SPECIFICATION_BLOCKED"
+    }
+   ]
+  },
+  "ml10_25": {
+   "total": 3,
+   "byManifestStatus": {
+    "BLOCKED": 2,
+    "ACCEPTED_CANDIDATE": 1
+   },
+   "integrated": 0,
+   "assets": [
+    {
+     "id": "ml10_25/icon",
+     "role": "icon",
+     "manifestStatus": "BLOCKED",
+     "function": "Independent station emblem, subject must follow approved current design brief",
+     "class": "MISSING"
+    },
+    {
+     "id": "ml10_25/board_and_pieces",
+     "role": "interactive",
+     "manifestStatus": "BLOCKED",
+     "function": "Separate board substrate and individual interactive types; expand into one row per type after exact level/art contract",
+     "class": "MISSING"
+    },
+    {
+     "id": "ml10_25/historical_character_transfer",
+     "role": "recovery",
+     "manifestStatus": "ACCEPTED_CANDIDATE",
+     "function": "Recover original five lead poses and full figure from shared library, no generation",
+     "class": "SPECIFICATION_BLOCKED"
+    }
+   ]
+  }
+ }
+}

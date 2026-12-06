@@ -1,0 +1,464 @@
+{
+ "schemaVersion": 1,
+ "to": "PHOENIX III",
+ "requests": [
+  {
+   "station": "ml10_07",
+   "assetId": "ml10_07/resource_ruler",
+   "class": "NEEDS_REFINEMENT",
+   "role": "interactive",
+   "function": "Blank horizontal time ruler substrate; no tick labels",
+   "description": "يُستكمل وفق الوظيفة المسجلة في WORKSHOP_MANIFEST: رسم يدوي بالحبر والألوان المائية، خلفية شفافة للقطع، بلا كتابة داخل الصورة",
+   "size": "≥1024 على الضلع الأطول، PNG RGBA للقطع",
+   "transparent": true,
+   "states": [
+    "default"
+   ],
+   "references": [
+    "SACRED_ALPHA (WORKSHOP_MANIFEST) ml10_07",
+    "GENESIS / DRAGON WAR III design card"
+   ],
+   "engineBinding": "يُربط بمعرّف العنصر في محرك المحطة بعد اعتماد المواصفات",
+   "file": "resource_ruler.png",
+   "folder": "SACRED_ALPHA_R02/ml10_07/art/"
+  },
+  {
+   "station": "ml10_11",
+   "assetId": "ml10_11/channel",
+   "class": "NEEDS_REFINEMENT",
+   "role": "interactive",
+   "function": "One neutral stone channel segment",
+   "description": "يُستكمل وفق الوظيفة المسجلة في WORKSHOP_MANIFEST: رسم يدوي بالحبر والألوان المائية، خلفية شفافة للقطع، بلا كتابة داخل الصورة",
+   "size": "≥1024 على الضلع الأطول، PNG RGBA للقطع",
+   "transparent": true,
+   "states": [
+    "default"
+   ],
+   "references": [
+    "SACRED_ALPHA (WORKSHOP_MANIFEST) ml10_11",
+    "GENESIS / DRAGON WAR III design card"
+   ],
+   "engineBinding": "يُربط بمعرّف العنصر في محرك المحطة بعد اعتماد المواصفات",
+   "file": "channel.png",
+   "folder": "SACRED_ALPHA_R02/ml10_11/art/"
+  },
+  {
+   "station": "ml10_14",
+   "assetId": "ml10_14/projection_frame",
+   "class": "MISSING",
+   "role": "interactive",
+   "function": "One empty stone projection frame",
+   "description": "يُستكمل وفق الوظيفة المسجلة في WORKSHOP_MANIFEST: رسم يدوي بالحبر والألوان المائية، خلفية شفافة للقطع، بلا كتابة داخل الصورة",
+   "size": "≥1024 على الضلع الأطول، PNG RGBA للقطع",
+   "transparent": true,
+   "states": [
+    "default"
+   ],
+   "references": [
+    "SACRED_ALPHA (WORKSHOP_MANIFEST) ml10_14",
+    "GENESIS / DRAGON WAR III design card"
+   ],
+   "engineBinding": "يُربط بمعرّف العنصر في محرك المحطة بعد اعتماد المواصفات",
+   "file": "projection_frame.png",
+   "folder": "SACRED_ALPHA_R02/ml10_14/art/"
+  },
+  {
+   "station": "ml10_19",
+   "assetId": "ml10_19/icon",
+   "class": "NEEDS_REFINEMENT",
+   "role": "icon",
+   "function": "One antique two-to-one pulley hoist emblem",
+   "description": "يُستكمل وفق الوظيفة المسجلة في WORKSHOP_MANIFEST: رسم يدوي بالحبر والألوان المائية، خلفية شفافة للقطع، بلا كتابة داخل الصورة",
+   "size": "≥1024 على الضلع الأطول، PNG RGBA للقطع",
+   "transparent": true,
+   "states": [
+    "default"
+   ],
+   "references": [
+    "SACRED_ALPHA (WORKSHOP_MANIFEST) ml10_19",
+    "GENESIS / DRAGON WAR III design card"
+   ],
+   "engineBinding": "يُربط بمعرّف العنصر في محرك المحطة بعد اعتماد المواصفات",
+   "file": "icon.png",
+   "folder": "SACRED_ALPHA_R02/ml10_19/art/"
+  },
+  {
+   "station": "ml10_20",
+   "assetId": "ml10_20/icon",
+   "class": "NEEDS_REFINEMENT",
+   "role": "icon",
+   "function": "One open bronze seal on rolled parchment",
+   "description": "يُستكمل وفق الوظيفة المسجلة في WORKSHOP_MANIFEST: رسم يدوي بالحبر والألوان المائية، خلفية شفافة للقطع، بلا كتابة داخل الصورة",
+   "size": "≥1024 على الضلع الأطول، PNG RGBA للقطع",
+   "transparent": true,
+   "states": [
+    "default"
+   ],
+   "references": [
+    "SACRED_ALPHA (WORKSHOP_MANIFEST) ml10_20",
+    "GENESIS / DRAGON WAR III design card"
+   ],
+   "engineBinding": "يُربط بمعرّف العنصر في محرك المحطة بعد اعتماد المواصفات",
+   "file": "icon.png",
+   "folder": "SACRED_ALPHA_R02/ml10_20/art/"
+  },
+  {
+   "station": "ml10_20",
+   "assetId": "ml10_20/verify_R02_character_transfer",
+   "class": "MISSING",
+   "role": "recovery",
+   "function": "Verify R02 restored exact character assets or transfer from central original library",
+   "description": "يُستكمل وفق الوظيفة المسجلة في WORKSHOP_MANIFEST: رسم يدوي بالحبر والألوان المائية، خلفية شفافة للقطع، بلا كتابة داخل الصورة",
+   "size": "≥1024 على الضلع الأطول، PNG RGBA للقطع",
+   "transparent": true,
+   "states": [
+    "default"
+   ],
+   "references": [
+    "SACRED_ALPHA (WORKSHOP_MANIFEST) ml10_20",
+    "GENESIS / DRAGON WAR III design card"
+   ],
+   "engineBinding": "يُربط بمعرّف العنصر في محرك المحطة بعد اعتماد المواصفات",
+   "file": "verify_R02_character_transfer.png",
+   "folder": "SACRED_ALPHA_R02/ml10_20/art/"
+  },
+  {
+   "station": "ml10_21",
+   "assetId": "ml10_21/icon",
+   "class": "NEEDS_REFINEMENT",
+   "role": "icon",
+   "function": "One copper lantern with footprint stone",
+   "description": "يُستكمل وفق الوظيفة المسجلة في WORKSHOP_MANIFEST: رسم يدوي بالحبر والألوان المائية، خلفية شفافة للقطع، بلا كتابة داخل الصورة",
+   "size": "≥1024 على الضلع الأطول، PNG RGBA للقطع",
+   "transparent": true,
+   "states": [
+    "default"
+   ],
+   "references": [
+    "SACRED_ALPHA (WORKSHOP_MANIFEST) ml10_21",
+    "GENESIS / DRAGON WAR III design card"
+   ],
+   "engineBinding": "يُربط بمعرّف العنصر في محرك المحطة بعد اعتماد المواصفات",
+   "file": "icon.png",
+   "folder": "SACRED_ALPHA_R02/ml10_21/art/"
+  },
+  {
+   "station": "ml10_21",
+   "assetId": "ml10_21/verify_R02_character_transfer",
+   "class": "MISSING",
+   "role": "recovery",
+   "function": "Verify R02 restored exact character assets or transfer from central original library",
+   "description": "يُستكمل وفق الوظيفة المسجلة في WORKSHOP_MANIFEST: رسم يدوي بالحبر والألوان المائية، خلفية شفافة للقطع، بلا كتابة داخل الصورة",
+   "size": "≥1024 على الضلع الأطول، PNG RGBA للقطع",
+   "transparent": true,
+   "states": [
+    "default"
+   ],
+   "references": [
+    "SACRED_ALPHA (WORKSHOP_MANIFEST) ml10_21",
+    "GENESIS / DRAGON WAR III design card"
+   ],
+   "engineBinding": "يُربط بمعرّف العنصر في محرك المحطة بعد اعتماد المواصفات",
+   "file": "verify_R02_character_transfer.png",
+   "folder": "SACRED_ALPHA_R02/ml10_21/art/"
+  },
+  {
+   "station": "ml10_22",
+   "assetId": "ml10_22/icon",
+   "class": "NEEDS_REFINEMENT",
+   "role": "icon",
+   "function": "One archaeological measuring vessel emblem",
+   "description": "يُستكمل وفق الوظيفة المسجلة في WORKSHOP_MANIFEST: رسم يدوي بالحبر والألوان المائية، خلفية شفافة للقطع، بلا كتابة داخل الصورة",
+   "size": "≥1024 على الضلع الأطول، PNG RGBA للقطع",
+   "transparent": true,
+   "states": [
+    "default"
+   ],
+   "references": [
+    "SACRED_ALPHA (WORKSHOP_MANIFEST) ml10_22",
+    "GENESIS / DRAGON WAR III design card"
+   ],
+   "engineBinding": "يُربط بمعرّف العنصر في محرك المحطة بعد اعتماد المواصفات",
+   "file": "icon.png",
+   "folder": "SACRED_ALPHA_R02/ml10_22/art/"
+  },
+  {
+   "station": "ml10_22",
+   "assetId": "ml10_22/verify_R02_character_transfer",
+   "class": "MISSING",
+   "role": "recovery",
+   "function": "Verify R02 restored exact character assets or transfer from central original library",
+   "description": "يُستكمل وفق الوظيفة المسجلة في WORKSHOP_MANIFEST: رسم يدوي بالحبر والألوان المائية، خلفية شفافة للقطع، بلا كتابة داخل الصورة",
+   "size": "≥1024 على الضلع الأطول، PNG RGBA للقطع",
+   "transparent": true,
+   "states": [
+    "default"
+   ],
+   "references": [
+    "SACRED_ALPHA (WORKSHOP_MANIFEST) ml10_22",
+    "GENESIS / DRAGON WAR III design card"
+   ],
+   "engineBinding": "يُربط بمعرّف العنصر في محرك المحطة بعد اعتماد المواصفات",
+   "file": "verify_R02_character_transfer.png",
+   "folder": "SACRED_ALPHA_R02/ml10_22/art/"
+  },
+  {
+   "station": "ml10_23",
+   "assetId": "ml10_23/icon",
+   "class": "MISSING",
+   "role": "icon",
+   "function": "Independent station emblem, subject must follow approved current design brief",
+   "description": "يُستكمل وفق الوظيفة المسجلة في WORKSHOP_MANIFEST: رسم يدوي بالحبر والألوان المائية، خلفية شفافة للقطع، بلا كتابة داخل الصورة",
+   "size": "≥1024 على الضلع الأطول، PNG RGBA للقطع",
+   "transparent": true,
+   "states": [
+    "default"
+   ],
+   "references": [
+    "SACRED_ALPHA (WORKSHOP_MANIFEST) ml10_23",
+    "GENESIS / DRAGON WAR III design card"
+   ],
+   "engineBinding": "يُربط بمعرّف العنصر في محرك المحطة بعد اعتماد المواصفات",
+   "file": "icon.png",
+   "folder": "SACRED_ALPHA_R02/ml10_23/art/"
+  },
+  {
+   "station": "ml10_23",
+   "assetId": "ml10_23/board_and_pieces",
+   "class": "MISSING",
+   "role": "interactive",
+   "function": "Separate board substrate and individual interactive types; expand into one row per type after exact level/art contract",
+   "description": "يُستكمل وفق الوظيفة المسجلة في WORKSHOP_MANIFEST: رسم يدوي بالحبر والألوان المائية، خلفية شفافة للقطع، بلا كتابة داخل الصورة",
+   "size": "≥1024 على الضلع الأطول، PNG RGBA للقطع",
+   "transparent": true,
+   "states": [
+    "default"
+   ],
+   "references": [
+    "SACRED_ALPHA (WORKSHOP_MANIFEST) ml10_23",
+    "GENESIS / DRAGON WAR III design card"
+   ],
+   "engineBinding": "يُربط بمعرّف العنصر في محرك المحطة بعد اعتماد المواصفات",
+   "file": "board_and_pieces.png",
+   "folder": "SACRED_ALPHA_R02/ml10_23/art/"
+  },
+  {
+   "station": "ml10_24",
+   "assetId": "ml10_24/icon",
+   "class": "MISSING",
+   "role": "icon",
+   "function": "Independent station emblem, subject must follow approved current design brief",
+   "description": "يُستكمل وفق الوظيفة المسجلة في WORKSHOP_MANIFEST: رسم يدوي بالحبر والألوان المائية، خلفية شفافة للقطع، بلا كتابة داخل الصورة",
+   "size": "≥1024 على الضلع الأطول، PNG RGBA للقطع",
+   "transparent": true,
+   "states": [
+    "default"
+   ],
+   "references": [
+    "SACRED_ALPHA (WORKSHOP_MANIFEST) ml10_24",
+    "GENESIS / DRAGON WAR III design card"
+   ],
+   "engineBinding": "يُربط بمعرّف العنصر في محرك المحطة بعد اعتماد المواصفات",
+   "file": "icon.png",
+   "folder": "SACRED_ALPHA_R02/ml10_24/art/"
+  },
+  {
+   "station": "ml10_24",
+   "assetId": "ml10_24/board_and_pieces",
+   "class": "MISSING",
+   "role": "interactive",
+   "function": "Separate board substrate and individual interactive types; expand into one row per type after exact level/art contract",
+   "description": "يُستكمل وفق الوظيفة المسجلة في WORKSHOP_MANIFEST: رسم يدوي بالحبر والألوان المائية، خلفية شفافة للقطع، بلا كتابة داخل الصورة",
+   "size": "≥1024 على الضلع الأطول، PNG RGBA للقطع",
+   "transparent": true,
+   "states": [
+    "default"
+   ],
+   "references": [
+    "SACRED_ALPHA (WORKSHOP_MANIFEST) ml10_24",
+    "GENESIS / DRAGON WAR III design card"
+   ],
+   "engineBinding": "يُربط بمعرّف العنصر في محرك المحطة بعد اعتماد المواصفات",
+   "file": "board_and_pieces.png",
+   "folder": "SACRED_ALPHA_R02/ml10_24/art/"
+  },
+  {
+   "station": "ml10_25",
+   "assetId": "ml10_25/icon",
+   "class": "MISSING",
+   "role": "icon",
+   "function": "Independent station emblem, subject must follow approved current design brief",
+   "description": "يُستكمل وفق الوظيفة المسجلة في WORKSHOP_MANIFEST: رسم يدوي بالحبر والألوان المائية، خلفية شفافة للقطع، بلا كتابة داخل الصورة",
+   "size": "≥1024 على الضلع الأطول، PNG RGBA للقطع",
+   "transparent": true,
+   "states": [
+    "default"
+   ],
+   "references": [
+    "SACRED_ALPHA (WORKSHOP_MANIFEST) ml10_25",
+    "GENESIS / DRAGON WAR III design card"
+   ],
+   "engineBinding": "يُربط بمعرّف العنصر في محرك المحطة بعد اعتماد المواصفات",
+   "file": "icon.png",
+   "folder": "SACRED_ALPHA_R02/ml10_25/art/"
+  },
+  {
+   "station": "ml10_25",
+   "assetId": "ml10_25/board_and_pieces",
+   "class": "MISSING",
+   "role": "interactive",
+   "function": "Separate board substrate and individual interactive types; expand into one row per type after exact level/art contract",
+   "description": "يُستكمل وفق الوظيفة المسجلة في WORKSHOP_MANIFEST: رسم يدوي بالحبر والألوان المائية، خلفية شفافة للقطع، بلا كتابة داخل الصورة",
+   "size": "≥1024 على الضلع الأطول، PNG RGBA للقطع",
+   "transparent": true,
+   "states": [
+    "default"
+   ],
+   "references": [
+    "SACRED_ALPHA (WORKSHOP_MANIFEST) ml10_25",
+    "GENESIS / DRAGON WAR III design card"
+   ],
+   "engineBinding": "يُربط بمعرّف العنصر في محرك المحطة بعد اعتماد المواصفات",
+   "file": "board_and_pieces.png",
+   "folder": "SACRED_ALPHA_R02/ml10_25/art/"
+  },
+  {
+   "station": "ml10_13",
+   "assetId": "ml10_13/SPECIFICATION",
+   "class": "SPECIFICATION_BLOCKED",
+   "role": "design",
+   "function": "مثال ثابت بقرائن ومعايرة D8 وإثبات تفرد، ثم بوابة المالك",
+   "description": "R01 DRAFT_MECHANIC فقط: «لا برمجة قبل بوابة المالك»",
+   "engineBinding": "لا محرك قبل المواصفات",
+   "file": "ml10_13_DESIGN_CANDIDATE.md",
+   "folder": "DRAGONWAR3_B05/B08"
+  },
+  {
+   "station": "ml10_14",
+   "assetId": "ml10_14/SPECIFICATION",
+   "class": "SPECIFICATION_BLOCKED",
+   "role": "design",
+   "function": "مثال ثابت بقرائن ومعايرة D8 وإثبات تفرد، ثم بوابة المالك",
+   "description": "R01 DRAFT_MECHANIC فقط: «لا برمجة قبل بوابة المالك»",
+   "engineBinding": "لا محرك قبل المواصفات",
+   "file": "ml10_14_DESIGN_CANDIDATE.md",
+   "folder": "DRAGONWAR3_B05/B08"
+  },
+  {
+   "station": "ml10_16",
+   "assetId": "ml10_16/SPECIFICATION",
+   "class": "SPECIFICATION_BLOCKED",
+   "role": "design",
+   "function": "مثال ثابت بقرائن ومعايرة D8 وإثبات تفرد، ثم بوابة المالك",
+   "description": "R01 DRAFT_MECHANIC فقط: «لا برمجة قبل بوابة المالك»",
+   "engineBinding": "لا محرك قبل المواصفات",
+   "file": "ml10_16_DESIGN_CANDIDATE.md",
+   "folder": "DRAGONWAR3_B05/B08"
+  },
+  {
+   "station": "ml10_23",
+   "assetId": "ml10_23/SPECIFICATION",
+   "class": "SPECIFICATION_BLOCKED",
+   "role": "design",
+   "function": "مثال ثابت بقرائن ومعايرة D8 وإثبات تفرد، ثم بوابة المالك",
+   "description": "R01 DRAFT_MECHANIC فقط: «لا برمجة قبل بوابة المالك»",
+   "engineBinding": "لا محرك قبل المواصفات",
+   "file": "ml10_23_DESIGN_CANDIDATE.md",
+   "folder": "DRAGONWAR3_B05/B08"
+  },
+  {
+   "station": "ml10_24",
+   "assetId": "ml10_24/SPECIFICATION",
+   "class": "SPECIFICATION_BLOCKED",
+   "role": "design",
+   "function": "مثال ثابت بقرائن ومعايرة D8 وإثبات تفرد، ثم بوابة المالك",
+   "description": "R01 DRAFT_MECHANIC فقط: «لا برمجة قبل بوابة المالك»",
+   "engineBinding": "لا محرك قبل المواصفات",
+   "file": "ml10_24_DESIGN_CANDIDATE.md",
+   "folder": "DRAGONWAR3_B05/B08"
+  },
+  {
+   "station": "ml10_25",
+   "assetId": "ml10_25/SPECIFICATION",
+   "class": "SPECIFICATION_BLOCKED",
+   "role": "design",
+   "function": "مثال ثابت بقرائن ومعايرة D8 وإثبات تفرد، ثم بوابة المالك",
+   "description": "R01 DRAFT_MECHANIC فقط: «لا برمجة قبل بوابة المالك»",
+   "engineBinding": "لا محرك قبل المواصفات",
+   "file": "ml10_25_DESIGN_CANDIDATE.md",
+   "folder": "DRAGONWAR3_B05/B08"
+  },
+  {
+   "station": "ALL",
+   "assetId": "athran/sfx/select",
+   "class": "MISSING",
+   "role": "sound",
+   "function": "اختيار قطعة",
+   "description": "مؤثر «اختيار قطعة» بطابع أثران (حجر، رق، نحاس)؛ أصلي أو مرخص ومعروف المصدر",
+   "size": "0.1–1.0s, mono 48kHz, -16 LUFS",
+   "engineBinding": "عبر 02_CORE/audio.js مع احترام الكتم",
+   "file": "select.wav",
+   "folder": "ATHRAN_AUDIO_R01/"
+  },
+  {
+   "station": "ALL",
+   "assetId": "athran/sfx/place",
+   "class": "MISSING",
+   "role": "sound",
+   "function": "وضع قطعة",
+   "description": "مؤثر «وضع قطعة» بطابع أثران (حجر، رق، نحاس)؛ أصلي أو مرخص ومعروف المصدر",
+   "size": "0.1–1.0s, mono 48kHz, -16 LUFS",
+   "engineBinding": "عبر 02_CORE/audio.js مع احترام الكتم",
+   "file": "place.wav",
+   "folder": "ATHRAN_AUDIO_R01/"
+  },
+  {
+   "station": "ALL",
+   "assetId": "athran/sfx/error",
+   "class": "MISSING",
+   "role": "sound",
+   "function": "قيد مخالف",
+   "description": "مؤثر «قيد مخالف» بطابع أثران (حجر، رق، نحاس)؛ أصلي أو مرخص ومعروف المصدر",
+   "size": "0.1–1.0s, mono 48kHz, -16 LUFS",
+   "engineBinding": "عبر 02_CORE/audio.js مع احترام الكتم",
+   "file": "error.wav",
+   "folder": "ATHRAN_AUDIO_R01/"
+  },
+  {
+   "station": "ALL",
+   "assetId": "athran/sfx/hint",
+   "class": "MISSING",
+   "role": "sound",
+   "function": "فتح تلميح",
+   "description": "مؤثر «فتح تلميح» بطابع أثران (حجر، رق، نحاس)؛ أصلي أو مرخص ومعروف المصدر",
+   "size": "0.1–1.0s, mono 48kHz, -16 LUFS",
+   "engineBinding": "عبر 02_CORE/audio.js مع احترام الكتم",
+   "file": "hint.wav",
+   "folder": "ATHRAN_AUDIO_R01/"
+  },
+  {
+   "station": "ALL",
+   "assetId": "athran/sfx/success",
+   "class": "MISSING",
+   "role": "sound",
+   "function": "حل المحطة",
+   "description": "مؤثر «حل المحطة» بطابع أثران (حجر، رق، نحاس)؛ أصلي أو مرخص ومعروف المصدر",
+   "size": "0.1–1.0s, mono 48kHz, -16 LUFS",
+   "engineBinding": "عبر 02_CORE/audio.js مع احترام الكتم",
+   "file": "success.wav",
+   "folder": "ATHRAN_AUDIO_R01/"
+  },
+  {
+   "station": "ALL",
+   "assetId": "athran/sfx/station-enter",
+   "class": "MISSING",
+   "role": "sound",
+   "function": "دخول المحطة",
+   "description": "مؤثر «دخول المحطة» بطابع أثران (حجر، رق، نحاس)؛ أصلي أو مرخص ومعروف المصدر",
+   "size": "0.1–1.0s, mono 48kHz, -16 LUFS",
+   "engineBinding": "عبر 02_CORE/audio.js مع احترام الكتم",
+   "file": "station-enter.wav",
+   "folder": "ATHRAN_AUDIO_R01/"
+  }
+ ]
+}

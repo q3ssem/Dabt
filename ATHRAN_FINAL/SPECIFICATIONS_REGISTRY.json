@@ -1,0 +1,516 @@
+{
+ "schemaVersion": 1,
+ "numbering": "24 stations ml10_01..ml10_25, no ml10_15; DW3 display numbers differ (e.g. display 19 = ml10_20) and are not storage ids",
+ "stations": {
+  "ml10_01": {
+   "id": "ml10_01",
+   "historicNumber": 1,
+   "journeyPosition": 1,
+   "batch": "B01",
+   "title": "مرصد الرسائل المطفأة",
+   "oldTitle": "قفل المنارة",
+   "oldMechanic": "استنتاج رمز رقمي",
+   "newMechanic": "",
+   "specSource": "B01_DR/01_DESIGN_CARDS/ml10_01/DESIGN_AR.md",
+   "instanceEvidence": {
+    "file": "B01_DR/09_TEST_REPORTS/DESIGN_LOGIC_VERIFICATION.json",
+    "keys": [
+     "combined_candidates",
+     "mapping",
+     "mapping_candidates",
+     "mapping_clues",
+     "sequence",
+     "sequence_candidates",
+     "sequence_clues",
+     "solutions_if_mapping_clue_removed"
+    ]
+   },
+   "status": "SPECIFICATION_VERIFIED",
+   "blocker": null,
+   "supersededRisk": "later engineering/art packages over 10 MB (Drive connector limit) may hold newer instances: B01 RC08, B02 WIP09, B03 R08 / ENGINEERING_LAB_R04, B04 R08 / LOGIC_R03 / HOST_R05, B07 ENGINEERING_CANDIDATE"
+  },
+  "ml10_02": {
+   "id": "ml10_02",
+   "historicNumber": 2,
+   "journeyPosition": 2,
+   "batch": "B01",
+   "title": "عبور الشهادة",
+   "oldTitle": "معبر النهر",
+   "oldMechanic": "مسار بياني بعقد وفروع مسدودة",
+   "newMechanic": "138 حالة قابلة للوصول، 360 انتقالًا قانونيًا موجهًا، 6 حالات هدف، 8 مسارات أقصر بطول 7 عبورات؛ كل حالة قابلة للوصول تستطيع الوصول إلى هدف. لا تفرد للحل مطلوب؛ جميع مسارات الهدف قانونية. هذه زيادة عمق في الموارد والقيود، وليست إثبات D8. يوجد نموذج سابق ضمن تقرير الدراسة للمقارنة فقط؛ المختار enhanced_candidate.",
+   "specSource": "B01_DR/01_DESIGN_CARDS/ml10_02/DESIGN_AR.md",
+   "instanceEvidence": {
+    "file": "B01_DR/09_TEST_REPORTS/DESIGN_LOGIC_VERIFICATION.json",
+    "keys": [
+     "capacity_by_platform_and_departure_bank",
+     "difficulty",
+     "directed_legal_transitions",
+     "enhanced_candidate",
+     "goal_states",
+     "reachable_states",
+     "rejected_examples",
+     "shortest_crossings"
+    ]
+   },
+   "status": "SPECIFICATION_VERIFIED",
+   "blocker": null,
+   "supersededRisk": "later engineering/art packages over 10 MB (Drive connector limit) may hold newer instances: B01 RC08, B02 WIP09, B03 R08 / ENGINEERING_LAB_R04, B04 R08 / LOGIC_R03 / HOST_R05, B07 ENGINEERING_CANDIDATE"
+  },
+  "ml10_03": {
+   "id": "ml10_03",
+   "historicNumber": 3,
+   "journeyPosition": 3,
+   "batch": "B01",
+   "title": "أطلس الحذف",
+   "oldTitle": "الخريطة الممزقة",
+   "oldMechanic": "تركيب قطع ومطابقة حواف",
+   "newMechanic": "",
+   "specSource": "B01_DR/01_DESIGN_CARDS/ml10_03/DESIGN_AR.md",
+   "instanceEvidence": {
+    "file": "B01_DR/09_TEST_REPORTS/DESIGN_LOGIC_VERIFICATION.json",
+    "keys": [
+     "coordinates",
+     "edge_clues",
+     "missing",
+     "official",
+     "relational_clues",
+     "solutions",
+     "solutions_when_relational_clue_removed",
+     "witness"
+    ]
+   },
+   "status": "SPECIFICATION_VERIFIED",
+   "blocker": null,
+   "supersededRisk": "later engineering/art packages over 10 MB (Drive connector limit) may hold newer instances: B01 RC08, B02 WIP09, B03 R08 / ENGINEERING_LAB_R04, B04 R08 / LOGIC_R03 / HOST_R05, B07 ENGINEERING_CANDIDATE"
+  },
+  "ml10_04": {
+   "id": "ml10_04",
+   "historicNumber": 4,
+   "journeyPosition": 4,
+   "batch": "B02",
+   "title": "أثقال البراءة",
+   "oldTitle": "ميزان القراصنة",
+   "oldMechanic": "وزنتان لتحديد القطعة الأثقل",
+   "newMechanic": "3. أوزان متبادلة مجهولة ضمن سجلات معايرة: المختار؛ ربط أربعة قيود عزم بمجموع معلوم وكتل صحيحة متميزة.",
+   "specSource": "B02_DR/B02_DESIGN_REVIEW/01_DESIGN_CARDS/ml10_04.md",
+   "instanceEvidence": {
+    "file": "B02_DR/.../INTERNAL_LOGIC_REPORT.json + logic/ (engine, 12 node tests)",
+    "keys": [
+     "initial_candidates",
+     "remaining_after_each_clue",
+     "solutions",
+     "solutions_without_each_clue"
+    ]
+   },
+   "status": "SPECIFICATION_VERIFIED",
+   "blocker": null,
+   "supersededRisk": "later engineering/art packages over 10 MB (Drive connector limit) may hold newer instances: B01 RC08, B02 WIP09, B03 R08 / ENGINEERING_LAB_R04, B04 R08 / LOGIC_R03 / HOST_R05, B07 ENGINEERING_CANDIDATE"
+  },
+  "ml10_05": {
+   "id": "ml10_05",
+   "historicNumber": 5,
+   "journeyPosition": 5,
+   "batch": "B02",
+   "title": "أصوات من أزمنة مختلفة",
+   "oldTitle": "ذاكرة البلورات",
+   "oldMechanic": "حفظ تسلسل رموز",
+   "newMechanic": "4. دمج الشهادات الزمنية بمصدرين مستقلين: المختار؛ نوافذ زمنية وعلاقات فروق ومصدر متقاطعة.",
+   "specSource": "B02_DR/B02_DESIGN_REVIEW/01_DESIGN_CARDS/ml10_05.md",
+   "instanceEvidence": {
+    "file": "B02_DR/.../INTERNAL_LOGIC_REPORT.json + logic/ (engine, 12 node tests)",
+    "keys": [
+     "initial_candidates",
+     "remaining_after_each_clue",
+     "solutions",
+     "solutions_without_each_clue"
+    ]
+   },
+   "status": "SPECIFICATION_VERIFIED",
+   "blocker": null,
+   "supersededRisk": "later engineering/art packages over 10 MB (Drive connector limit) may hold newer instances: B01 RC08, B02 WIP09, B03 R08 / ENGINEERING_LAB_R04, B04 R08 / LOGIC_R03 / HOST_R05, B07 ENGINEERING_CANDIDATE"
+  },
+  "ml10_06": {
+   "id": "ml10_06",
+   "historicNumber": 6,
+   "journeyPosition": 6,
+   "batch": "B02",
+   "title": "عينَا الشاهد",
+   "oldTitle": "مرايا الكهف",
+   "oldMechanic": "تدوير ثلاث مرايا",
+   "newMechanic": "4. دمج منظورين متعامدين مع احتجاب وحصص عددية: المختار؛ شهادة ناقصة من كل نافذة ومعلومة عن أثر غائب.",
+   "specSource": "B02_DR/B02_DESIGN_REVIEW/01_DESIGN_CARDS/ml10_06.md",
+   "instanceEvidence": {
+    "file": "B02_DR/.../INTERNAL_LOGIC_REPORT.json + logic/ (engine, 12 node tests)",
+    "keys": [
+     "initial_candidates",
+     "remaining_after_each_clue",
+     "solutions",
+     "solutions_without_each_clue"
+    ]
+   },
+   "status": "SPECIFICATION_VERIFIED",
+   "blocker": null,
+   "supersededRisk": "later engineering/art packages over 10 MB (Drive connector limit) may hold newer instances: B01 RC08, B02 WIP09, B03 R08 / ENGINEERING_LAB_R04, B04 R08 / LOGIC_R03 / HOST_R05, B07 ENGINEERING_CANDIDATE"
+  },
+  "ml10_07": {
+   "id": "ml10_07",
+   "historicNumber": 7,
+   "journeyPosition": 7,
+   "batch": "B03",
+   "title": "سجل الساعات المبدلة",
+   "oldTitle": "ساعة الرمل",
+   "oldMechanic": "ترتيب خمس أدوات من قرائن",
+   "newMechanic": "1. جدولة الموارد: تداخل ثلاث ورش وعمليات ذات مدد ثابتة؛ المختار لأنه يحقق ترابط القيود والتفسير التاريخي.",
+   "specSource": "B03_DS/01_DESIGN_CARDS/ml10_07_AR.md",
+   "instanceEvidence": {
+    "file": "B03_DS/09_TEST_REPORTS/design-enumeration.json + 02_LOGIC_AND_LEVELS/ml10_07.json",
+    "legalSolutions": 1
+   },
+   "status": "SPECIFICATION_VERIFIED",
+   "blocker": null,
+   "supersededRisk": "later engineering/art packages over 10 MB (Drive connector limit) may hold newer instances: B01 RC08, B02 WIP09, B03 R08 / ENGINEERING_LAB_R04, B04 R08 / LOGIC_R03 / HOST_R05, B07 ENGINEERING_CANDIDATE"
+  },
+  "ml10_08": {
+   "id": "ml10_08",
+   "historicNumber": 8,
+   "journeyPosition": 8,
+   "batch": "B03",
+   "title": "طرق النجاة",
+   "oldTitle": "شبكة الجزر",
+   "oldMechanic": "بناء شبكة بأقل كلفة",
+   "newMechanic": "1. شبكة موثوقية وإغلاق حواف: تحتاج فرض سيناريوهات انهيار جديدة. 2. مسارات مستقلة بلا اشتراك: أضيق من هدف القصة. 3. توزيع مجموعات غير قابلة للتجزئة عبر سعات وملاجئ مناسبة: المختار، قرار كل مجموعة يؤثر في الآخرين. 4. توزيع طاقة: يبتعد عن الإخلاء.",
+   "specSource": "B03_DS/01_DESIGN_CARDS/ml10_08_AR.md",
+   "instanceEvidence": {
+    "file": "B03_DS/09_TEST_REPORTS/design-enumeration.json + 02_LOGIC_AND_LEVELS/ml10_08.json",
+    "legalSolutions": 2
+   },
+   "status": "SPECIFICATION_VERIFIED",
+   "blocker": null,
+   "supersededRisk": "later engineering/art packages over 10 MB (Drive connector limit) may hold newer instances: B01 RC08, B02 WIP09, B03 R08 / ENGINEERING_LAB_R04, B04 R08 / LOGIC_R03 / HOST_R05, B07 ENGINEERING_CANDIDATE"
+  },
+  "ml10_09": {
+   "id": "ml10_09",
+   "historicNumber": 9,
+   "journeyPosition": 9,
+   "batch": "B03",
+   "title": "فهرس الشهادات",
+   "oldTitle": "المكتبة المفقودة",
+   "oldMechanic": "Nonogram 4x4 استنتاج شبكي",
+   "newMechanic": "1. شبكة إحالات واستقلال الجذور والتاريخ: المختار. 2. مطابقة اقتباسات: مطابقة سطحية قابلة للتخمين. 3. تصنيف متعدد: لا يضمن استقلال الشواهد. 4. استعادة رقيم: يحول التحقيق إلى تركيب أشكال.",
+   "specSource": "B03_DS/01_DESIGN_CARDS/ml10_09_AR.md",
+   "instanceEvidence": {
+    "file": "B03_DS/09_TEST_REPORTS/design-enumeration.json + 02_LOGIC_AND_LEVELS/ml10_09.json",
+    "legalSolutions": 2
+   },
+   "status": "SPECIFICATION_VERIFIED",
+   "blocker": null,
+   "supersededRisk": "later engineering/art packages over 10 MB (Drive connector limit) may hold newer instances: B01 RC08, B02 WIP09, B03 R08 / ENGINEERING_LAB_R04, B04 R08 / LOGIC_R03 / HOST_R05, B07 ENGINEERING_CANDIDATE"
+  },
+  "ml10_10": {
+   "id": "ml10_10",
+   "historicNumber": 10,
+   "journeyPosition": 10,
+   "batch": "B04",
+   "title": "بوابة القراءة المنفصلة",
+   "oldTitle": "بوابة قلب أَثْران",
+   "oldMechanic": "مسار نجمي متصل",
+   "newMechanic": "3. شبكة قابلة لإعادة توصيل الجسور مع تدقيق كل الحالات: المختار؛ قرائن مستقلة وقطع ذات أثر.",
+   "specSource": "B04_DG/B04_PREPRODUCTION/01_DESIGN_CARDS/ml10_10.md",
+   "instanceEvidence": {
+    "file": "B04_DG/.../INTERNAL_WITNESS_AND_RESULTS.json",
+    "valid": 1,
+    "limitations": [
+     "D8 uncalibrated",
+     "Not a runtime driver",
+     "No browser play or integration",
+     "Candidate rule extensions pending owner review"
+    ]
+   },
+   "status": "SPECIFICATION_VERIFIED",
+   "blocker": null,
+   "supersededRisk": "later engineering/art packages over 10 MB (Drive connector limit) may hold newer instances: B01 RC08, B02 WIP09, B03 R08 / ENGINEERING_LAB_R04, B04 R08 / LOGIC_R03 / HOST_R05, B07 ENGINEERING_CANDIDATE"
+  },
+  "ml10_11": {
+   "id": "ml10_11",
+   "historicNumber": 11,
+   "journeyPosition": 11,
+   "batch": "B04",
+   "title": "قنوات الورشتين",
+   "oldTitle": "أنابيب المد",
+   "oldMechanic": "تدوير 7 قطع أنابيب لتوصيل المدخل بالمصب",
+   "newMechanic": "3. حفظ التدفق مع مقسمات وتحويل جانبي وسعات رجوع: المختار.",
+   "specSource": "B04_DG/B04_PREPRODUCTION/01_DESIGN_CARDS/ml10_11.md",
+   "instanceEvidence": {
+    "file": "B04_DG/.../INTERNAL_WITNESS_AND_RESULTS.json",
+    "valid": 1,
+    "limitations": [
+     "D8 uncalibrated",
+     "Not a runtime driver",
+     "No browser play or integration",
+     "Candidate rule extensions pending owner review"
+    ]
+   },
+   "status": "SPECIFICATION_VERIFIED",
+   "blocker": null,
+   "supersededRisk": "later engineering/art packages over 10 MB (Drive connector limit) may hold newer instances: B01 RC08, B02 WIP09, B03 R08 / ENGINEERING_LAB_R04, B04 R08 / LOGIC_R03 / HOST_R05, B07 ENGINEERING_CANDIDATE"
+  },
+  "ml10_12": {
+   "id": "ml10_12",
+   "historicNumber": 12,
+   "journeyPosition": 12,
+   "batch": "B04",
+   "title": "طريق السجل الهش",
+   "oldTitle": "ممر الجليد",
+   "oldMechanic": "انزلاق قطعة حتى تصطدم بعائق",
+   "newMechanic": "2. عبور بخلايا محددة السعة مع تعب تراكمي ورحلة ذهاب وعودة: المختار.",
+   "specSource": "B04_DG/B04_PREPRODUCTION/01_DESIGN_CARDS/ml10_12.md",
+   "instanceEvidence": {
+    "file": "B04_DG/.../INTERNAL_WITNESS_AND_RESULTS.json",
+    "valid": null,
+    "limitations": [
+     "D8 uncalibrated",
+     "Not a runtime driver",
+     "No browser play or integration",
+     "Candidate rule extensions pending owner review"
+    ]
+   },
+   "status": "SPECIFICATION_VERIFIED",
+   "blocker": null,
+   "supersededRisk": "later engineering/art packages over 10 MB (Drive connector limit) may hold newer instances: B01 RC08, B02 WIP09, B03 R08 / ENGINEERING_LAB_R04, B04 R08 / LOGIC_R03 / HOST_R05, B07 ENGINEERING_CANDIDATE"
+  },
+  "ml10_13": {
+   "id": "ml10_13",
+   "historicNumber": 13,
+   "journeyPosition": 13,
+   "batch": "B05",
+   "title": "درس الحارس المستقل",
+   "oldTitle": "رهان حراشف التنين",
+   "oldMechanic": "استراتيجية أكوام Nim ضد خصم أمثل",
+   "newMechanic": "## 7. الآلية المختارة",
+   "specSource": "R01/ml10_13.md",
+   "instanceEvidence": null,
+   "status": "SPECIFICATION_BLOCKED",
+   "blocker": "R01 DRAFT_MECHANIC only (\"لا برمجة قبل بوابة المالك\"; instance not fixed for D8)",
+   "supersededRisk": "later engineering/art packages over 10 MB (Drive connector limit) may hold newer instances: B01 RC08, B02 WIP09, B03 R08 / ENGINEERING_LAB_R04, B04 R08 / LOGIC_R03 / HOST_R05, B07 ENGINEERING_CANDIDATE"
+  },
+  "ml10_14": {
+   "id": "ml10_14",
+   "historicNumber": 14,
+   "journeyPosition": 14,
+   "batch": "B05",
+   "title": "محاكاة الشاهد الغائب",
+   "oldTitle": "مسرح الظلال",
+   "oldMechanic": "استنتاج اتجاه ثلاثة فوانيس من علاقات الظلال",
+   "newMechanic": "## 7. الآلية المختارة",
+   "specSource": "R01/ml10_14.md",
+   "instanceEvidence": null,
+   "status": "SPECIFICATION_BLOCKED",
+   "blocker": "R01 DRAFT_MECHANIC only (\"لا برمجة قبل بوابة المالك\"; instance not fixed for D8)",
+   "supersededRisk": "later engineering/art packages over 10 MB (Drive connector limit) may hold newer instances: B01 RC08, B02 WIP09, B03 R08 / ENGINEERING_LAB_R04, B04 R08 / LOGIC_R03 / HOST_R05, B07 ENGINEERING_CANDIDATE"
+  },
+  "ml10_16": {
+   "id": "ml10_16",
+   "historicNumber": 16,
+   "journeyPosition": 15,
+   "batch": "B05",
+   "title": "إذن الرحلة الأخيرة",
+   "oldTitle": "سجل الحمولة",
+   "oldMechanic": "مطابقة أربع شحنات بأربعة أرصفة وفق قيود",
+   "newMechanic": "## 7. الآلية المختارة",
+   "specSource": "R01/ml10_16.md",
+   "instanceEvidence": null,
+   "status": "SPECIFICATION_BLOCKED",
+   "blocker": "R01 DRAFT_MECHANIC only (\"لا برمجة قبل بوابة المالك\"; instance not fixed for D8)",
+   "supersededRisk": "later engineering/art packages over 10 MB (Drive connector limit) may hold newer instances: B01 RC08, B02 WIP09, B03 R08 / ENGINEERING_LAB_R04, B04 R08 / LOGIC_R03 / HOST_R05, B07 ENGINEERING_CANDIDATE"
+  },
+  "ml10_17": {
+   "id": "ml10_17",
+   "historicNumber": 17,
+   "journeyPosition": 16,
+   "batch": "B06",
+   "title": "ساعتان لرواية واحدة",
+   "oldTitle": "ساعة المدّ",
+   "oldMechanic": "إيقاف مؤشر دوار عند ثلاث نوافذ آمنة",
+   "newMechanic": "4. **معايرة ثلاث دورات بقرائن ناقصة ثم مطابقة نافذة المد مع شهادة مستقلة**: المختار؛ طبقتان من الاستدلال، القرائن لا تعطي الإزاحات مباشرة، والحدث يختبر ادعاء السجل.",
+   "specSource": "B06_TP/01_DESIGN_CARDS/ml10_17_AR.md",
+   "instanceEvidence": {
+    "file": "B06_DC/09_TEST_REPORTS/LEVEL_PROOF.json + B06_TP/03_SOURCE_CODE (rules, model, touch driver)",
+    "cases": [
+     "ml10_17 exhaustive phase enumeration",
+     "ml10_17 tide window and independent testimony",
+     "ml10_18 enumerate all legal complete layer arrangements",
+     "ml10_18 empty start, duplicate, wrong layer, missing gap",
+     "ml10_19 exhaustive reachable states and shortest safe witness",
+     "ml10_19 interlocks: no premature stone, no release in air, no weight swap under load",
+     "ml10_19 safety invariant for every reachable state"
+    ],
+    "summary": {
+     "passed": 7,
+     "failed": 0
+    }
+   },
+   "status": "SPECIFICATION_VERIFIED",
+   "blocker": null,
+   "supersededRisk": "later engineering/art packages over 10 MB (Drive connector limit) may hold newer instances: B01 RC08, B02 WIP09, B03 R08 / ENGINEERING_LAB_R04, B04 R08 / LOGIC_R03 / HOST_R05, B07 ENGINEERING_CANDIDATE"
+  },
+  "ml10_18": {
+   "id": "ml10_18",
+   "historicNumber": 18,
+   "journeyPosition": 17,
+   "batch": "B06",
+   "title": "الرقيم المتعدد",
+   "oldTitle": "رقع رواق المرايا",
+   "oldMechanic": "لغز رقع منزلق 3x3",
+   "newMechanic": "",
+   "specSource": "B06_TP/01_DESIGN_CARDS/ml10_18_AR.md",
+   "instanceEvidence": {
+    "file": "B06_DC/09_TEST_REPORTS/LEVEL_PROOF.json + B06_TP/03_SOURCE_CODE (rules, model, touch driver)",
+    "cases": [
+     "ml10_17 exhaustive phase enumeration",
+     "ml10_17 tide window and independent testimony",
+     "ml10_18 enumerate all legal complete layer arrangements",
+     "ml10_18 empty start, duplicate, wrong layer, missing gap",
+     "ml10_19 exhaustive reachable states and shortest safe witness",
+     "ml10_19 interlocks: no premature stone, no release in air, no weight swap under load",
+     "ml10_19 safety invariant for every reachable state"
+    ],
+    "summary": {
+     "passed": 7,
+     "failed": 0
+    }
+   },
+   "status": "SPECIFICATION_VERIFIED",
+   "blocker": null,
+   "supersededRisk": "later engineering/art packages over 10 MB (Drive connector limit) may hold newer instances: B01 RC08, B02 WIP09, B03 R08 / ENGINEERING_LAB_R04, B04 R08 / LOGIC_R03 / HOST_R05, B07 ENGINEERING_CANDIDATE"
+  },
+  "ml10_19": {
+   "id": "ml10_19",
+   "historicNumber": 19,
+   "journeyPosition": 18,
+   "batch": "B06",
+   "title": "رافعة الأصل المفقود",
+   "oldTitle": "صندوق القبطان",
+   "oldMechanic": "دفع صندوق واحد إلى هدف داخل ممرات",
+   "newMechanic": "",
+   "specSource": "B06_TP/01_DESIGN_CARDS/ml10_19_AR.md",
+   "instanceEvidence": {
+    "file": "B06_DC/09_TEST_REPORTS/LEVEL_PROOF.json + B06_TP/03_SOURCE_CODE (rules, model, touch driver)",
+    "cases": [
+     "ml10_17 exhaustive phase enumeration",
+     "ml10_17 tide window and independent testimony",
+     "ml10_18 enumerate all legal complete layer arrangements",
+     "ml10_18 empty start, duplicate, wrong layer, missing gap",
+     "ml10_19 exhaustive reachable states and shortest safe witness",
+     "ml10_19 interlocks: no premature stone, no release in air, no weight swap under load",
+     "ml10_19 safety invariant for every reachable state"
+    ],
+    "summary": {
+     "passed": 7,
+     "failed": 0
+    }
+   },
+   "status": "SPECIFICATION_VERIFIED",
+   "blocker": null,
+   "supersededRisk": "later engineering/art packages over 10 MB (Drive connector limit) may hold newer instances: B01 RC08, B02 WIP09, B03 R08 / ENGINEERING_LAB_R04, B04 R08 / LOGIC_R03 / HOST_R05, B07 ENGINEERING_CANDIDATE"
+  },
+  "ml10_20": {
+   "id": "ml10_20",
+   "historicNumber": 20,
+   "journeyPosition": 19,
+   "batch": "B07",
+   "title": "ممر الإذن",
+   "oldTitle": "اختبار حارس الميناء",
+   "oldMechanic": "قفزات فارس على شبكة مع 3 أختام إلزامية",
+   "newMechanic": "اتجاهات الآلية: (1) قفزات عبر أختام: يكرر الأصل ولا يعبر استقلال الشهادة؛ (2) لغز ترتيب الأختام: مباشر سطحي؛ (3) مسار صلاحيات مكاني: مناسب لكن قد يشبه مسارات النجاة؛ (4) جدولة تدقيق مستقلة متعددة الأطراف: المختار، لأن تعارض الموارد والأدوار والنوافذ الزمنية يولد استنتاجا مترابطا لا مؤقتا. أربعة دورات ثابتة للتخطيط، أربعة حراس؛ كل وثيقة قراءة ثم توثيق في دورة لاحقة بحارسين مختلفين، كلاهما غير مصدره",
+   "specSource": "B07_DR/DESIGN_REVIEW_AR.md",
+   "instanceEvidence": {
+    "file": "B07_DR/INTERNAL_RESEARCH_EVIDENCE.json",
+    "solutions": 1
+   },
+   "status": "SPECIFICATION_VERIFIED",
+   "blocker": null,
+   "supersededRisk": "later engineering/art packages over 10 MB (Drive connector limit) may hold newer instances: B01 RC08, B02 WIP09, B03 R08 / ENGINEERING_LAB_R04, B04 R08 / LOGIC_R03 / HOST_R05, B07 ENGINEERING_CANDIDATE"
+  },
+  "ml10_21": {
+   "id": "ml10_21",
+   "historicNumber": 21,
+   "journeyPosition": 20,
+   "batch": "B07",
+   "title": "حديقة الإشارات المتبادلة",
+   "oldTitle": "متاهة الفوانيس",
+   "oldMechanic": "تخطيط مسار في متاهة",
+   "newMechanic": "اتجاهات الآلية: (1) قفزات عبر أختام: يكرر الأصل ولا يعبر استقلال الشهادة؛ (2) لغز ترتيب الأختام: مباشر سطحي؛ (3) مسار صلاحيات مكاني: مناسب لكن قد يشبه مسارات النجاة؛ (4) جدولة تدقيق مستقلة متعددة الأطراف: المختار، لأن تعارض الموارد والأدوار والنوافذ الزمنية يولد استنتاجا مترابطا لا مؤقتا. أربعة دورات ثابتة للتخطيط، أربعة حراس؛ كل وثيقة قراءة ثم توثيق في دورة لاحقة بحارسين مختلفين، كلاهما غير مصدره",
+   "specSource": "B07_DR/DESIGN_REVIEW_AR.md",
+   "instanceEvidence": {
+    "file": "B07_DR/INTERNAL_RESEARCH_EVIDENCE.json",
+    "solutions": 1
+   },
+   "status": "SPECIFICATION_VERIFIED",
+   "blocker": null,
+   "supersededRisk": "later engineering/art packages over 10 MB (Drive connector limit) may hold newer instances: B01 RC08, B02 WIP09, B03 R08 / ENGINEERING_LAB_R04, B04 R08 / LOGIC_R03 / HOST_R05, B07 ENGINEERING_CANDIDATE"
+  },
+  "ml10_22": {
+   "id": "ml10_22",
+   "historicNumber": 22,
+   "journeyPosition": 21,
+   "batch": "B07",
+   "title": "مياه المكتبات",
+   "oldTitle": "أحواض المعبد",
+   "oldMechanic": "قياس ونقل السوائل بين حوضين",
+   "newMechanic": "اتجاهات الآلية: (1) قفزات عبر أختام: يكرر الأصل ولا يعبر استقلال الشهادة؛ (2) لغز ترتيب الأختام: مباشر سطحي؛ (3) مسار صلاحيات مكاني: مناسب لكن قد يشبه مسارات النجاة؛ (4) جدولة تدقيق مستقلة متعددة الأطراف: المختار، لأن تعارض الموارد والأدوار والنوافذ الزمنية يولد استنتاجا مترابطا لا مؤقتا. أربعة دورات ثابتة للتخطيط، أربعة حراس؛ كل وثيقة قراءة ثم توثيق في دورة لاحقة بحارسين مختلفين، كلاهما غير مصدره",
+   "specSource": "B07_DR/DESIGN_REVIEW_AR.md",
+   "instanceEvidence": {
+    "file": "B07_DR/INTERNAL_RESEARCH_EVIDENCE.json",
+    "solutions": 1
+   },
+   "status": "SPECIFICATION_VERIFIED",
+   "blocker": null,
+   "supersededRisk": "later engineering/art packages over 10 MB (Drive connector limit) may hold newer instances: B01 RC08, B02 WIP09, B03 R08 / ENGINEERING_LAB_R04, B04 R08 / LOGIC_R03 / HOST_R05, B07 ENGINEERING_CANDIDATE"
+  },
+  "ml10_23": {
+   "id": "ml10_23",
+   "historicNumber": 23,
+   "journeyPosition": 22,
+   "batch": "B08",
+   "title": "شبكة المكتبات الخمس",
+   "oldTitle": "أبراج الإشارة",
+   "oldMechanic": "تبديل حالة البرج والجيران الأربعة",
+   "newMechanic": "## 7. الآلية المختارة",
+   "specSource": "R01/ml10_23.md",
+   "instanceEvidence": null,
+   "status": "SPECIFICATION_BLOCKED",
+   "blocker": "R01 DRAFT_MECHANIC only (\"لا برمجة قبل بوابة المالك\"; instance not fixed for D8)",
+   "supersededRisk": "later engineering/art packages over 10 MB (Drive connector limit) may hold newer instances: B01 RC08, B02 WIP09, B03 R08 / ENGINEERING_LAB_R04, B04 R08 / LOGIC_R03 / HOST_R05, B07 ENGINEERING_CANDIDATE"
+  },
+  "ml10_24": {
+   "id": "ml10_24",
+   "historicNumber": 24,
+   "journeyPosition": 23,
+   "batch": "B08",
+   "title": "فصل سلطة الكتابة",
+   "oldTitle": "أقراص الحارس",
+   "oldMechanic": "أبراج هانوي بثلاثة أقراص",
+   "newMechanic": "## 7. الآلية المختارة",
+   "specSource": "R01/ml10_24.md",
+   "instanceEvidence": null,
+   "status": "SPECIFICATION_BLOCKED",
+   "blocker": "R01 DRAFT_MECHANIC only (\"لا برمجة قبل بوابة المالك\"; instance not fixed for D8)",
+   "supersededRisk": "later engineering/art packages over 10 MB (Drive connector limit) may hold newer instances: B01 RC08, B02 WIP09, B03 R08 / ENGINEERING_LAB_R04, B04 R08 / LOGIC_R03 / HOST_R05, B07 ENGINEERING_CANDIDATE"
+  },
+  "ml10_25": {
+   "id": "ml10_25",
+   "historicNumber": 25,
+   "journeyPosition": 24,
+   "batch": "B08",
+   "title": "عهد الذاكرة",
+   "oldTitle": "الختم الخماسي",
+   "oldMechanic": "ترتيب خمسة رموز وفق قيود متسلسلة",
+   "newMechanic": "## 7. الآلية المختارة",
+   "specSource": "R01/ml10_25.md",
+   "instanceEvidence": null,
+   "status": "SPECIFICATION_BLOCKED",
+   "blocker": "R01 DRAFT_MECHANIC only (\"لا برمجة قبل بوابة المالك\"; instance not fixed for D8)",
+   "supersededRisk": "later engineering/art packages over 10 MB (Drive connector limit) may hold newer instances: B01 RC08, B02 WIP09, B03 R08 / ENGINEERING_LAB_R04, B04 R08 / LOGIC_R03 / HOST_R05, B07 ENGINEERING_CANDIDATE"
+  }
+ }
+}

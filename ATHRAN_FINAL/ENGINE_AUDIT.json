@@ -1,0 +1,221 @@
+{
+ "schemaVersion": 1,
+ "stations": {
+  "ml10_01": {
+   "oldEngine": "ATHRAN/expedition10 (renderer + ML10Logic)",
+   "oldMechanic": "استنتاج رمز رقمي",
+   "newMechanic": "",
+   "compatibility": "INCOMPATIBLE",
+   "reason": "DRAGON WAR III replaces the mechanic (different rules/instance); the old engine stays as restore point only",
+   "newEngine": null,
+   "newEngineStatus": "NOT_STARTED"
+  },
+  "ml10_02": {
+   "oldEngine": "ATHRAN/expedition10 (renderer + ML10Logic)",
+   "oldMechanic": "مسار بياني بعقد وفروع مسدودة",
+   "newMechanic": "138 حالة قابلة للوصول، 360 انتقالًا قانونيًا موجهًا، 6 حالات هدف، 8 مسارات أقصر بطول 7 عبورات؛ كل حالة قابلة للوصول تستطيع الوصول إلى هدف. لا تفرد للحل مطلوب؛ جميع مسارات الهدف قانونية. هذه زيادة عمق في الموارد والقيود، وليست إثبات D8. يوجد نموذج سابق ضمن تقرير الدراسة للمقارنة فقط؛ المختار enhanced_candidate.",
+   "compatibility": "INCOMPATIBLE",
+   "reason": "DRAGON WAR III replaces the mechanic (different rules/instance); the old engine stays as restore point only",
+   "newEngine": null,
+   "newEngineStatus": "NOT_STARTED"
+  },
+  "ml10_03": {
+   "oldEngine": "ATHRAN/expedition10 (renderer + ML10Logic)",
+   "oldMechanic": "تركيب قطع ومطابقة حواف",
+   "newMechanic": "",
+   "compatibility": "INCOMPATIBLE",
+   "reason": "DRAGON WAR III replaces the mechanic (different rules/instance); the old engine stays as restore point only",
+   "newEngine": null,
+   "newEngineStatus": "NOT_STARTED"
+  },
+  "ml10_04": {
+   "oldEngine": "ATHRAN/expedition10 (renderer + ML10Logic)",
+   "oldMechanic": "وزنتان لتحديد القطعة الأثقل",
+   "newMechanic": "3. أوزان متبادلة مجهولة ضمن سجلات معايرة: المختار؛ ربط أربعة قيود عزم بمجموع معلوم وكتل صحيحة متميزة.",
+   "compatibility": "INCOMPATIBLE",
+   "reason": "DRAGON WAR III replaces the mechanic (different rules/instance); the old engine stays as restore point only",
+   "newEngine": "ATHRAN_STATIONS/ml10_04",
+   "newEngineStatus": "ENGINE_IN_PROGRESS"
+  },
+  "ml10_05": {
+   "oldEngine": "ATHRAN/expedition10 (renderer + ML10Logic)",
+   "oldMechanic": "حفظ تسلسل رموز",
+   "newMechanic": "4. دمج الشهادات الزمنية بمصدرين مستقلين: المختار؛ نوافذ زمنية وعلاقات فروق ومصدر متقاطعة.",
+   "compatibility": "INCOMPATIBLE",
+   "reason": "DRAGON WAR III replaces the mechanic (different rules/instance); the old engine stays as restore point only",
+   "newEngine": "ATHRAN_STATIONS/ml10_05",
+   "newEngineStatus": "ENGINE_IN_PROGRESS"
+  },
+  "ml10_06": {
+   "oldEngine": "ATHRAN/expedition10 (renderer + ML10Logic)",
+   "oldMechanic": "تدوير ثلاث مرايا",
+   "newMechanic": "4. دمج منظورين متعامدين مع احتجاب وحصص عددية: المختار؛ شهادة ناقصة من كل نافذة ومعلومة عن أثر غائب.",
+   "compatibility": "INCOMPATIBLE",
+   "reason": "DRAGON WAR III replaces the mechanic (different rules/instance); the old engine stays as restore point only",
+   "newEngine": "ATHRAN_STATIONS/ml10_06",
+   "newEngineStatus": "ENGINE_IN_PROGRESS"
+  },
+  "ml10_07": {
+   "oldEngine": "ATHRAN/expedition10 (renderer + ML10Logic)",
+   "oldMechanic": "ترتيب خمس أدوات من قرائن",
+   "newMechanic": "1. جدولة الموارد: تداخل ثلاث ورش وعمليات ذات مدد ثابتة؛ المختار لأنه يحقق ترابط القيود والتفسير التاريخي.",
+   "compatibility": "INCOMPATIBLE",
+   "reason": "DRAGON WAR III replaces the mechanic (different rules/instance); the old engine stays as restore point only",
+   "newEngine": null,
+   "newEngineStatus": "NOT_STARTED"
+  },
+  "ml10_08": {
+   "oldEngine": "ATHRAN/expedition10 (renderer + ML10Logic)",
+   "oldMechanic": "بناء شبكة بأقل كلفة",
+   "newMechanic": "1. شبكة موثوقية وإغلاق حواف: تحتاج فرض سيناريوهات انهيار جديدة. 2. مسارات مستقلة بلا اشتراك: أضيق من هدف القصة. 3. توزيع مجموعات غير قابلة للتجزئة عبر سعات وملاجئ مناسبة: المختار، قرار كل مجموعة يؤثر في الآخرين. 4. توزيع طاقة: يبتعد عن الإخلاء.",
+   "compatibility": "INCOMPATIBLE",
+   "reason": "DRAGON WAR III replaces the mechanic (different rules/instance); the old engine stays as restore point only",
+   "newEngine": null,
+   "newEngineStatus": "NOT_STARTED"
+  },
+  "ml10_09": {
+   "oldEngine": "ATHRAN/expedition10 (renderer + ML10Logic)",
+   "oldMechanic": "Nonogram 4x4 استنتاج شبكي",
+   "newMechanic": "1. شبكة إحالات واستقلال الجذور والتاريخ: المختار. 2. مطابقة اقتباسات: مطابقة سطحية قابلة للتخمين. 3. تصنيف متعدد: لا يضمن استقلال الشواهد. 4. استعادة رقيم: يحول التحقيق إلى تركيب أشكال.",
+   "compatibility": "INCOMPATIBLE",
+   "reason": "DRAGON WAR III replaces the mechanic (different rules/instance); the old engine stays as restore point only",
+   "newEngine": null,
+   "newEngineStatus": "NOT_STARTED"
+  },
+  "ml10_10": {
+   "oldEngine": "ATHRAN/expedition10 (renderer + ML10Logic)",
+   "oldMechanic": "مسار نجمي متصل",
+   "newMechanic": "3. شبكة قابلة لإعادة توصيل الجسور مع تدقيق كل الحالات: المختار؛ قرائن مستقلة وقطع ذات أثر.",
+   "compatibility": "INCOMPATIBLE",
+   "reason": "DRAGON WAR III replaces the mechanic (different rules/instance); the old engine stays as restore point only",
+   "newEngine": null,
+   "newEngineStatus": "NOT_STARTED"
+  },
+  "ml10_11": {
+   "oldEngine": "ATHRAN/expedition10 (renderer + ML10Logic)",
+   "oldMechanic": "تدوير 7 قطع أنابيب لتوصيل المدخل بالمصب",
+   "newMechanic": "3. حفظ التدفق مع مقسمات وتحويل جانبي وسعات رجوع: المختار.",
+   "compatibility": "INCOMPATIBLE",
+   "reason": "DRAGON WAR III replaces the mechanic (different rules/instance); the old engine stays as restore point only",
+   "newEngine": null,
+   "newEngineStatus": "NOT_STARTED"
+  },
+  "ml10_12": {
+   "oldEngine": "ATHRAN/expedition10 (renderer + ML10Logic)",
+   "oldMechanic": "انزلاق قطعة حتى تصطدم بعائق",
+   "newMechanic": "2. عبور بخلايا محددة السعة مع تعب تراكمي ورحلة ذهاب وعودة: المختار.",
+   "compatibility": "INCOMPATIBLE",
+   "reason": "DRAGON WAR III replaces the mechanic (different rules/instance); the old engine stays as restore point only",
+   "newEngine": null,
+   "newEngineStatus": "NOT_STARTED"
+  },
+  "ml10_13": {
+   "oldEngine": "ATHRAN/expedition10 (renderer + ML10Logic)",
+   "oldMechanic": "استراتيجية أكوام Nim ضد خصم أمثل",
+   "newMechanic": "## 7. الآلية المختارة",
+   "compatibility": "INCOMPATIBLE",
+   "reason": "DRAGON WAR III replaces the mechanic (different rules/instance); the old engine stays as restore point only",
+   "newEngine": null,
+   "newEngineStatus": "SPECIFICATION_BLOCKED"
+  },
+  "ml10_14": {
+   "oldEngine": "ATHRAN/expedition10 (renderer + ML10Logic)",
+   "oldMechanic": "استنتاج اتجاه ثلاثة فوانيس من علاقات الظلال",
+   "newMechanic": "## 7. الآلية المختارة",
+   "compatibility": "INCOMPATIBLE",
+   "reason": "DRAGON WAR III replaces the mechanic (different rules/instance); the old engine stays as restore point only",
+   "newEngine": null,
+   "newEngineStatus": "SPECIFICATION_BLOCKED"
+  },
+  "ml10_16": {
+   "oldEngine": "ATHRAN/expedition10 (renderer + ML10Logic)",
+   "oldMechanic": "مطابقة أربع شحنات بأربعة أرصفة وفق قيود",
+   "newMechanic": "## 7. الآلية المختارة",
+   "compatibility": "INCOMPATIBLE",
+   "reason": "DRAGON WAR III replaces the mechanic (different rules/instance); the old engine stays as restore point only",
+   "newEngine": null,
+   "newEngineStatus": "SPECIFICATION_BLOCKED"
+  },
+  "ml10_17": {
+   "oldEngine": "ATHRAN/expedition10 (renderer + ML10Logic)",
+   "oldMechanic": "إيقاف مؤشر دوار عند ثلاث نوافذ آمنة",
+   "newMechanic": "4. **معايرة ثلاث دورات بقرائن ناقصة ثم مطابقة نافذة المد مع شهادة مستقلة**: المختار؛ طبقتان من الاستدلال، القرائن لا تعطي الإزاحات مباشرة، والحدث يختبر ادعاء السجل.",
+   "compatibility": "INCOMPATIBLE",
+   "reason": "DRAGON WAR III replaces the mechanic (different rules/instance); the old engine stays as restore point only",
+   "newEngine": null,
+   "newEngineStatus": "NOT_STARTED"
+  },
+  "ml10_18": {
+   "oldEngine": "ATHRAN/expedition10 (renderer + ML10Logic)",
+   "oldMechanic": "لغز رقع منزلق 3x3",
+   "newMechanic": "",
+   "compatibility": "INCOMPATIBLE",
+   "reason": "DRAGON WAR III replaces the mechanic (different rules/instance); the old engine stays as restore point only",
+   "newEngine": null,
+   "newEngineStatus": "NOT_STARTED"
+  },
+  "ml10_19": {
+   "oldEngine": "ATHRAN/expedition10 (renderer + ML10Logic)",
+   "oldMechanic": "دفع صندوق واحد إلى هدف داخل ممرات",
+   "newMechanic": "",
+   "compatibility": "INCOMPATIBLE",
+   "reason": "DRAGON WAR III replaces the mechanic (different rules/instance); the old engine stays as restore point only",
+   "newEngine": null,
+   "newEngineStatus": "NOT_STARTED"
+  },
+  "ml10_20": {
+   "oldEngine": "ATHRAN/expedition10 (renderer + ML10Logic)",
+   "oldMechanic": "قفزات فارس على شبكة مع 3 أختام إلزامية",
+   "newMechanic": "اتجاهات الآلية: (1) قفزات عبر أختام: يكرر الأصل ولا يعبر استقلال الشهادة؛ (2) لغز ترتيب الأختام: مباشر سطحي؛ (3) مسار صلاحيات مكاني: مناسب لكن قد يشبه مسارات النجاة؛ (4) جدولة تدقيق مستقلة متعددة الأطراف: المختار، لأن تعارض الموارد والأدوار والنوافذ الزمنية يولد استنتاجا مترابطا لا مؤقتا. أربعة دورات ثابتة للتخطيط، أربعة حراس؛ كل وثيقة قراءة ثم توثيق في دورة لاحقة بحارسين مختلفين، كلاهما غير مصدره",
+   "compatibility": "INCOMPATIBLE",
+   "reason": "DRAGON WAR III replaces the mechanic (different rules/instance); the old engine stays as restore point only",
+   "newEngine": null,
+   "newEngineStatus": "NOT_STARTED"
+  },
+  "ml10_21": {
+   "oldEngine": "ATHRAN/expedition10 (renderer + ML10Logic)",
+   "oldMechanic": "تخطيط مسار في متاهة",
+   "newMechanic": "اتجاهات الآلية: (1) قفزات عبر أختام: يكرر الأصل ولا يعبر استقلال الشهادة؛ (2) لغز ترتيب الأختام: مباشر سطحي؛ (3) مسار صلاحيات مكاني: مناسب لكن قد يشبه مسارات النجاة؛ (4) جدولة تدقيق مستقلة متعددة الأطراف: المختار، لأن تعارض الموارد والأدوار والنوافذ الزمنية يولد استنتاجا مترابطا لا مؤقتا. أربعة دورات ثابتة للتخطيط، أربعة حراس؛ كل وثيقة قراءة ثم توثيق في دورة لاحقة بحارسين مختلفين، كلاهما غير مصدره",
+   "compatibility": "INCOMPATIBLE",
+   "reason": "DRAGON WAR III replaces the mechanic (different rules/instance); the old engine stays as restore point only",
+   "newEngine": null,
+   "newEngineStatus": "NOT_STARTED"
+  },
+  "ml10_22": {
+   "oldEngine": "ATHRAN/expedition10 (renderer + ML10Logic)",
+   "oldMechanic": "قياس ونقل السوائل بين حوضين",
+   "newMechanic": "اتجاهات الآلية: (1) قفزات عبر أختام: يكرر الأصل ولا يعبر استقلال الشهادة؛ (2) لغز ترتيب الأختام: مباشر سطحي؛ (3) مسار صلاحيات مكاني: مناسب لكن قد يشبه مسارات النجاة؛ (4) جدولة تدقيق مستقلة متعددة الأطراف: المختار، لأن تعارض الموارد والأدوار والنوافذ الزمنية يولد استنتاجا مترابطا لا مؤقتا. أربعة دورات ثابتة للتخطيط، أربعة حراس؛ كل وثيقة قراءة ثم توثيق في دورة لاحقة بحارسين مختلفين، كلاهما غير مصدره",
+   "compatibility": "INCOMPATIBLE",
+   "reason": "DRAGON WAR III replaces the mechanic (different rules/instance); the old engine stays as restore point only",
+   "newEngine": null,
+   "newEngineStatus": "NOT_STARTED"
+  },
+  "ml10_23": {
+   "oldEngine": "ATHRAN/expedition10 (renderer + ML10Logic)",
+   "oldMechanic": "تبديل حالة البرج والجيران الأربعة",
+   "newMechanic": "## 7. الآلية المختارة",
+   "compatibility": "INCOMPATIBLE",
+   "reason": "DRAGON WAR III replaces the mechanic (different rules/instance); the old engine stays as restore point only",
+   "newEngine": null,
+   "newEngineStatus": "SPECIFICATION_BLOCKED"
+  },
+  "ml10_24": {
+   "oldEngine": "ATHRAN/expedition10 (renderer + ML10Logic)",
+   "oldMechanic": "أبراج هانوي بثلاثة أقراص",
+   "newMechanic": "## 7. الآلية المختارة",
+   "compatibility": "INCOMPATIBLE",
+   "reason": "DRAGON WAR III replaces the mechanic (different rules/instance); the old engine stays as restore point only",
+   "newEngine": null,
+   "newEngineStatus": "SPECIFICATION_BLOCKED"
+  },
+  "ml10_25": {
+   "oldEngine": "ATHRAN/expedition10 (renderer + ML10Logic)",
+   "oldMechanic": "ترتيب خمسة رموز وفق قيود متسلسلة",
+   "newMechanic": "## 7. الآلية المختارة",
+   "compatibility": "INCOMPATIBLE",
+   "reason": "DRAGON WAR III replaces the mechanic (different rules/instance); the old engine stays as restore point only",
+   "newEngine": null,
+   "newEngineStatus": "SPECIFICATION_BLOCKED"
+  }
+ }
+}
