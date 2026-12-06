@@ -1,0 +1,39 @@
+name: MINDLAB VI experience verify (no login, exact commit, four doors, real browsers)
+on:
+  push:
+    branches: ['verify/mindlab-vi-experience']
+env:
+  COMMIT: d34358f579d930991b3c79f3aaf20757b2cd948c
+  DEPLOYMENT: https://mindlab-vi-experience-l1801n9gb-q3ssem-3208.vercel.app
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: '${{ env.COMMIT }}'}
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - name: Find the production alias of the separate project
+        env: {VERCEL_TOKEN: '${{ secrets.VERCEL_TOKEN }}'}
+        run: |
+          npx --yes vercel@latest inspect "$DEPLOYMENT" --token "$VERCEL_TOKEN" > /tmp/inspect.txt 2>&1 || true
+          cat /tmp/inspect.txt | grep -v -i token
+          grep -o 'https://[a-z0-9.-]*\.vercel\.app' /tmp/inspect.txt | sort -u > /tmp/urls.txt; echo "$DEPLOYMENT" >> /tmp/urls.txt; sort -u /tmp/urls.txt -o /tmp/urls.txt; cat /tmp/urls.txt
+      - name: Anonymous HTTP checks (no cookies, no token)
+        run: |
+          fail=0
+          for u in $(cat /tmp/urls.txt); do
+            c=$(curl -s -m 30 "$u/BUILD_COMMIT.txt" | tr -d '\r\n'); echo "$u BUILD_COMMIT=$c"
+            for p in / /index.html /03_APPLICATION/index.html /SEVEN_SEAS/07_LAB/seven-seas-host/index.html /NEUROGENESIS/index.html /ATHRAN/regenesis/index.html /ATHRAN/regenesis/art/sacred_lock/ml10_23/board_bg.webp /ATHRAN/regenesis/production/view-b07.mjs; do
+              s=$(curl -s -o /tmp/b -w '%{http_code}' -m 30 "$u$p"); l=$(grep -c -i 'vercel.com/login\|Authentication Required\|sso-api' /tmp/b || true); echo "  $s login=$l $p"
+            done
+            if [ "$c" = "$COMMIT" ]; then echo "$u" >> /tmp/good.txt; fi
+          done
+          echo "### Anonymous URLs serving $COMMIT" >> "$GITHUB_STEP_SUMMARY"; cat /tmp/good.txt >> "$GITHUB_STEP_SUMMARY" || { echo none >> "$GITHUB_STEP_SUMMARY"; exit 1; }
+      - name: Real browsers on the public URL
+        run: |
+          python3 -m venv /tmp/qa && /tmp/qa/bin/pip -q install playwright==1.57.0 && /tmp/qa/bin/playwright install --with-deps chromium webkit >/dev/null
+          node 09_PREVIEW_QA/athran/witness_export.mjs
+          base=$(grep -v -- '-[a-z0-9]\{9\}-q3ssem' /tmp/good.txt | head -1); [ -n "$base" ] || base=$(head -1 /tmp/good.txt); echo "BASE=$base" | tee -a "$GITHUB_STEP_SUMMARY"
+          for e in chromium webkit; do /tmp/qa/bin/python 09_PREVIEW_QA/unification_journey.py $e "$base" | tail -1 | tee -a "$GITHUB_STEP_SUMMARY"; done
+          ATHRAN_BASE="$base" /tmp/qa/bin/python 09_PREVIEW_QA/athran/real_tap.py chromium webkit | tail -1 | tee -a "$GITHUB_STEP_SUMMARY"
