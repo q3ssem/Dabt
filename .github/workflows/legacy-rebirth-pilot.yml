@@ -23,6 +23,7 @@ jobs:
           python-version: '3.12'
       - name: Copy and verify exact donor package bytes
         run: |
+          python -m pip install Pillow==11.3.0
           git cat-file -e e00ab43408c765fd16a9354374837ea2f4ee00b8^{commit}
           python -m py_compile legacy-rebirth/prepare-pilot.py
           python legacy-rebirth/prepare-pilot.py
