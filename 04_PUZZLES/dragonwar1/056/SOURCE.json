@@ -1,0 +1,12 @@
+{
+  "number": "056",
+  "historicalId": "pz_stroke",
+  "sourceRelease": "ASTRA_II_B07",
+  "sourceDriveId": "1SusK2kerog6OywAWNXhpHuAdaXq5HrUl",
+  "packageSha256": "43872b8f4e10f2025e5c44ef97058be9d182040514cf55160944762c4664156a",
+  "engineSha256": "9e7a44ae979fce270384531e42a19e4a85b91c9c605d94de39a56a1334bc2649",
+  "definitionSha256": "b185245d3f155784dba0c3ceea49bc667584dbfccddaa367d62ddf5bd1f17258",
+  "legacySaveKeys": [
+    "mindlab6:clean:بخط واحد:R01"
+  ]
+}

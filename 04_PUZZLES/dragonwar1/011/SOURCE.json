@@ -1,0 +1,8 @@
+{
+  "number": "011",
+  "historicalId": "pz_alayer",
+  "sourceRelease": "OWNER_VISUAL_V13",
+  "engineSha256": "834d55ad231ea520ee9a5449f6721162aa1ef41cfe7ad899ee74ad7e58eb529b",
+  "definitionSha256": "3beb065e5ee588b8715b94e5ff23c634fa4920cbe85e2499cb20181e9b997ecb",
+  "viewAdaptation": "Unchanged authored view and source rules, wrapped in central Host ownership"
+}
