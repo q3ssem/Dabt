@@ -17,6 +17,66 @@ def safe_path(path):
     if p.is_absolute() or ".." in p.parts:
         raise ValueError(path)
     return p
+# Only these verified pilot assets are resized; donor files and original application stay untouched.
+PRELOAD = {
+ "005": ["copper_pedestal.png","water_body_watercolor.png","copper_dome_cap.png","shell-valve-pipe.png","shell-valve-rotor.png","rawaa_welcome.png"],
+ "006": ["ravine-organic.png","leader.png","stone-node-organic.png","beam-organic.png"],
+ "007": ["boat.png","breakwater-r03.png","leader.png","harbor-water.png"],
+}
+DISPLAY_LIMITS = {"006/leader.png":(192,240),"007/leader.png":(192,240),
+                  "007/boat.png":(192,168),"007/breakwater-r03.png":(456,240)}
+def optimize_display(dst, entries):
+    from PIL import Image
+    changes=[]
+    for entry in entries:
+        number=Path(entry["entry"]).parent.name
+        directory=Path(entry["entry"]).parent/"assets"
+        images=[]
+        for name in PRELOAD[number]:
+            rel=directory/name
+            path=dst/rel
+            before=path.read_bytes()
+            with Image.open(path) as im:
+                original=im.size
+                limit=DISPLAY_LIMITS.get(number+"/"+name)
+                if limit:
+                    art=im.convert("RGBA")
+                    art.thumbnail(limit,Image.Resampling.LANCZOS)
+                    art.save(path,format="PNG",optimize=True)
+                else:
+                    art=None
+                size=art.size if art is not None else original
+            after=path.read_bytes()
+            images.append({"path":rel.as_posix(),"width":size[0],"height":size[1]})
+            if after!=before:
+                changes.append({"path":rel.as_posix(),"original_size":original,"display_size":size,
+                  "original_bytes":len(before),"display_bytes":len(after),
+                  "original_sha256":hashlib.sha256(before).hexdigest(),"display_sha256":hashlib.sha256(after).hexdigest()})
+        entry["images"]=images
+        entry["decoded_estimate_bytes"]=sum(x["width"]*x["height"]*4 for x in images)
+        if entry["decoded_estimate_bytes"]>12*1024*1024:
+            raise ValueError("pilot image budget exceeded: "+entry["id"])
+    return changes
+
+def stabilize_harbor(dst):
+    path=dst/"04_PUZZLES/dragonwar1/007/view.mjs"
+    before=path.read_bytes()
+    text=before.decode("utf-8")
+    start=text.index("function render(){drawHarbor")
+    stop=text.index("const e=E.evaluate(state.hour,state.route)",start)
+    old=text[start:stop]
+    if not all(x in old for x in ("clear('tides')","clear('hours')","clear('routes')")):
+        raise ValueError("unexpected harbor render implementation")
+    # Build static controls once; preserve direct listeners and only update aria-pressed.
+    new="""const hours=[], routes=[];
+E.tides.forEach((v,i)=>{let d=document.createElement('div');d.innerHTML=`${num(i)}<b>${num(v)}</b>`;put('tides',d)});
+for(let h=0;h<8;h++){const b=button(num(h),{type:'hour',value:h});hours.push(b);put('hours',b)}
+E.legs.forEach((l,i)=>{let d=document.createElement('div');d.className='route';d.innerHTML=`<strong>ممر ${num(i+1)}</strong>`;routes[i]=[];l.forEach(([dt,lo,hi,f,b],j)=>{const control=button(`${j?'ب':'أ'} ${b?'★':''}<span>${num(dt)}س | ${num(lo)}–${num(hi)}م | ${num(f)}و</span>`,{type:'route',index:i,value:j});routes[i].push(control);d.append(control)});put('routes',d)});
+function render(){drawHarbor(state.route,!!E.result(state)?.won);hours.forEach((b,h)=>b.setAttribute('aria-pressed',String(state.hour===h)));routes.forEach((r,i)=>r.forEach((b,j)=>b.setAttribute('aria-pressed',String(state.route[i]===j))));"""
+    text=text[:start]+new+text[stop:]
+    path.write_text(text,encoding="utf-8")
+    return {"path":path.relative_to(dst).as_posix(),"source_sha256":hashlib.sha256(before).hexdigest(),"derived_sha256":hashlib.sha256(path.read_bytes()).hexdigest(),"change":"retain hour and route controls"}
+
 def main():
     # Refuse other base histories; never overwrite a previous generated pilot.
     subprocess.run(["git","-C",str(ROOT),"merge-base","--is-ancestor",BASE,"HEAD"],check=True)
@@ -46,6 +106,8 @@ def main():
             f = dst / safe_path(path)
             f.parent.mkdir(parents=True, exist_ok=True)
             f.write_bytes(data)
+        display_changes=optimize_display(dst,entries)
+        view_change=stabilize_harbor(dst)
         (dst/"package.json").write_text('{"type":"module"}\n',encoding="utf-8")
         (dst/"catalog.json").write_text(json.dumps(entries,ensure_ascii=False,indent=2),encoding="utf-8")
         (dst/"index.html").write_text(HTML,encoding="utf-8")
@@ -56,7 +118,7 @@ def main():
         evidence = {"base":BASE,"donor":DONOR,"packages":entries,"copied_files":len(files),
           "copied_bytes":sum(map(len,files.values())),
           "files":[{"path":p,"sha256":hashlib.sha256(b).hexdigest(),"bytes":len(b)} for p,b in sorted(files.items())],
-          "syntax":"PASS","browser":"NOT_RUN","legacy_integration":"NOT_RUN","iphone":"NOT_RUN"}
+          "derived_display_assets":display_changes,"derived_view":view_change,"syntax":"PASS","browser":"NOT_RUN","legacy_integration":"NOT_RUN","iphone":"NOT_RUN"}
         (dst/"build-evidence.json").write_text(json.dumps(evidence,ensure_ascii=False,indent=2),encoding="utf-8")
         dst.rename(OUT)
     print("Pilot prepared:",OUT,"; original application untouched.")
@@ -96,24 +158,54 @@ const host=new Host(registry,{audio,save:new SaveStore(storage),progress:new Pro
 audio.bindVisibility(document,scope);
 const catalog=await fetch('./catalog.json').then(r=>{if(!r.ok)throw Error('catalog');return r.json()});
 const menu=document.querySelector('#menu');
-let generation=0;
+let generation=0, warmImages=[], warmController=null;
+let warmStats={status:'idle',count:0,estimatedBytes:0};
+async function warm(item, signal){
+ const start=performance.now(),refs=[];
+ const limit=12*1024*1024;
+ if(item.decoded_estimate_bytes>limit)throw Error('تجاوز ميزانية الصور');
+ warmImages=refs;warmStats={status:'loading',count:0,estimatedBytes:item.decoded_estimate_bytes};
+ let timer;
+ const cancelled=new Promise((_,reject)=>{
+  if(signal.aborted){reject(Error('cancelled'));return}
+  signal.addEventListener('abort',()=>reject(Error('cancelled')),{once:true});
+  timer=setTimeout(()=>reject(Error('انتهت مهلة تجهيز الصور')),15000);
+ });
+ try{
+  const load=async row=>{
+   if(signal.aborted)throw Error('cancelled');
+   const img=new Image();refs.push(img);img.src=new URL(row.path,document.baseURI).href;
+   await img.decode();
+   if(signal.aborted)throw Error('cancelled');
+   if(img.naturalWidth!==row.width||img.naturalHeight!==row.height)throw Error('أبعاد صورة غير متوقعة');
+  };
+  // At most two decodes concurrently, selected puzzle only.
+  for(let i=0;i<item.images.length;i+=2)await Promise.race([Promise.all(item.images.slice(i,i+2).map(load)),cancelled]);
+  if(signal.aborted)throw Error('cancelled');
+  warmStats={status:'ready',count:refs.length,estimatedBytes:item.decoded_estimate_bytes,ms:performance.now()-start};
+ }finally{clearTimeout(timer)}
+}
 if(window.parent!==window){document.body.classList.add('embedded');document.querySelector('#close').textContent='الألغاز';}
 function fit(){const z=Math.min(1,document.querySelector('#viewport').clientWidth/430);
 const s=document.querySelector('#scaled');s.style.width=430*z+'px';s.style.height=932*z+'px';
 target.style.transform='scale('+z+')';target.style.setProperty('--runtime-touch',Math.ceil(44/z)+'px');}
-function close(){generation++;delete document.body.dataset.playing;try{host.close();target.replaceChildren();status.textContent='اختر لغزًا.'}catch(e){status.textContent='تعذر إغلاق اللغز: '+e.message}}
+function close(){generation++;warmController?.abort();warmController=null;warmImages=[];warmStats={status:'idle',count:0,estimatedBytes:0};target.style.visibility='';delete document.body.dataset.playing;try{host.close();target.replaceChildren();status.textContent='اختر لغزًا.'}catch(e){status.textContent='تعذر إغلاق اللغز: '+e.message}}
 for(const item of catalog){
  registry.register({id:item.id,version:item.version},()=>import('./'+item.entry));
  const b=document.createElement('button');b.textContent=item.title;menu.append(b);
  b.onclick=async()=>{close();const current=generation;status.textContent='جارٍ فتح '+item.title;
- try{if(await host.open(item.id,target)&&current===generation){document.body.dataset.playing='true';fit();status.textContent=item.title}}
- catch(e){if(current===generation)status.textContent='تعذر فتح اللغز: '+e.message}};
+ try{const controller=new AbortController();warmController=controller;target.style.visibility='hidden';
+ await warm(item,controller.signal);if(current!==generation)return;
+ if(await host.open(item.id,target)&&current===generation){
+ document.body.dataset.playing='true';fit();target.style.visibility='';status.textContent=item.title;
+ }} 
+ catch(e){if(current===generation){close();status.textContent='تعذر فتح اللغز: '+e.message}}};
 }
 document.querySelector('#close').onclick=close;
 const sound=document.querySelector('#sound');
 sound.onclick=()=>{audio.setMuted(!audio.muted);sound.textContent=audio.muted?'تشغيل الصوت':'كتم الصوت';sound.setAttribute('aria-pressed',String(!audio.muted))};
 scope.listen(window,'resize',fit);scope.listen(window,'pagehide',close);fit();
-window.pilotDiagnostics=()=>({host:host.diagnostics(),status:host.status(),snapshot:host.snapshot()});
+window.pilotDiagnostics=()=>({host:host.diagnostics(),status:host.status(),snapshot:host.snapshot(),preload:{...warmStats,retained:warmImages.length}});
 """
 if __name__=="__main__":
     main()
