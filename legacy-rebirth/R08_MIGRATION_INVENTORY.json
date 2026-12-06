@@ -1,0 +1,1430 @@
+{
+  "source_commit": "e00ab43408c765fd16a9354374837ea2f4ee00b8",
+  "source_manifest_blob_sha": "623807f1265a01b05deff2ea5a50ae4fca64624a",
+  "scope": "manifest metadata only, not runtime certification or decoded image budget",
+  "counts": {
+    "normal": 78,
+    "secret": 5,
+    "owner-hidden": 2,
+    "legacy-hidden-review": 1
+  },
+  "packages": 86,
+  "staged": 10,
+  "visible_pending": 68,
+  "unique_paths": 1523,
+  "total_unique_source_bytes": 310012984,
+  "asset_bytes_sum": 309262382,
+  "next_batch_candidates": [
+    "pz_ytide",
+    "pz_ice",
+    "pz_aheart",
+    "pz_soko",
+    "pz_tpath",
+    "pz_ashell",
+    "pz_aflow",
+    "pz_agiant",
+    "pz_aherd",
+    "pz_alayer"
+  ],
+  "packages_detail": [
+    {
+      "id": "pz_tpath",
+      "number": "001",
+      "visibility": "normal",
+      "active": true,
+      "driver": "04_PUZZLES/dragonwar1/001/driver.mjs",
+      "source_asset_bytes": 3493385,
+      "source_asset_mib": 3.33,
+      "source_code_files": 5,
+      "source_asset_files": 17,
+      "view_family": [
+        "view.mjs"
+      ],
+      "migration_status": "PENDING",
+      "budget_priority": "MEDIUM"
+    },
+    {
+      "id": "pz_aheart",
+      "number": "002",
+      "visibility": "normal",
+      "active": true,
+      "driver": "04_PUZZLES/dragonwar1/002/driver.mjs",
+      "source_asset_bytes": 2264481,
+      "source_asset_mib": 2.16,
+      "source_code_files": 5,
+      "source_asset_files": 11,
+      "view_family": [
+        "view.mjs"
+      ],
+      "migration_status": "PENDING",
+      "budget_priority": "LOW"
+    },
+    {
+      "id": "pz_laser",
+      "number": "003",
+      "visibility": "normal",
+      "active": true,
+      "driver": "04_PUZZLES/dragonwar1/003/driver.mjs",
+      "source_asset_bytes": 1538695,
+      "source_asset_mib": 1.47,
+      "source_code_files": 6,
+      "source_asset_files": 14,
+      "view_family": [
+        "view.mjs"
+      ],
+      "migration_status": "R07_STAGED_RUNTIME_SMOKE_PASS",
+      "budget_priority": "LOW"
+    },
+    {
+      "id": "pz_rush",
+      "number": "004",
+      "visibility": "normal",
+      "active": true,
+      "driver": "04_PUZZLES/dragonwar1/004/driver.mjs",
+      "source_asset_bytes": 1332482,
+      "source_asset_mib": 1.27,
+      "source_code_files": 6,
+      "source_asset_files": 17,
+      "view_family": [
+        "view.mjs"
+      ],
+      "migration_status": "R07_STAGED_RUNTIME_SMOKE_PASS",
+      "budget_priority": "LOW"
+    },
+    {
+      "id": "pz_pvalve",
+      "number": "005",
+      "visibility": "normal",
+      "active": true,
+      "driver": "04_PUZZLES/dragonwar1/005/driver.mjs",
+      "source_asset_bytes": 1207784,
+      "source_asset_mib": 1.15,
+      "source_code_files": 5,
+      "source_asset_files": 12,
+      "view_family": [
+        "view.mjs"
+      ],
+      "migration_status": "R07_STAGED_RUNTIME_SMOKE_PASS",
+      "budget_priority": "LOW"
+    },
+    {
+      "id": "pz_abridge",
+      "number": "006",
+      "visibility": "normal",
+      "active": true,
+      "driver": "04_PUZZLES/dragonwar1/006/driver.mjs",
+      "source_asset_bytes": 4016151,
+      "source_asset_mib": 3.83,
+      "source_code_files": 5,
+      "source_asset_files": 11,
+      "view_family": [
+        "view.mjs"
+      ],
+      "migration_status": "R07_STAGED_RUNTIME_SMOKE_PASS",
+      "budget_priority": "MEDIUM"
+    },
+    {
+      "id": "pz_aport",
+      "number": "007",
+      "visibility": "normal",
+      "active": true,
+      "driver": "04_PUZZLES/dragonwar1/007/driver.mjs",
+      "source_asset_bytes": 6413045,
+      "source_asset_mib": 6.12,
+      "source_code_files": 5,
+      "source_asset_files": 9,
+      "view_family": [
+        "view.mjs"
+      ],
+      "migration_status": "R07_STAGED_RUNTIME_SMOKE_PASS",
+      "budget_priority": "MEDIUM"
+    },
+    {
+      "id": "pz_aflow",
+      "number": "008",
+      "visibility": "normal",
+      "active": true,
+      "driver": "04_PUZZLES/dragonwar1/008/driver.mjs",
+      "source_asset_bytes": 6020086,
+      "source_asset_mib": 5.74,
+      "source_code_files": 5,
+      "source_asset_files": 10,
+      "view_family": [
+        "view.mjs"
+      ],
+      "migration_status": "PENDING",
+      "budget_priority": "MEDIUM"
+    },
+    {
+      "id": "pz_agiant",
+      "number": "009",
+      "visibility": "normal",
+      "active": true,
+      "driver": "04_PUZZLES/dragonwar1/009/driver.mjs",
+      "source_asset_bytes": 7365772,
+      "source_asset_mib": 7.02,
+      "source_code_files": 6,
+      "source_asset_files": 10,
+      "view_family": [
+        "view.mjs"
+      ],
+      "migration_status": "PENDING",
+      "budget_priority": "MEDIUM"
+    },
+    {
+      "id": "pz_aherd",
+      "number": "010",
+      "visibility": "normal",
+      "active": true,
+      "driver": "04_PUZZLES/dragonwar1/010/driver.mjs",
+      "source_asset_bytes": 7846733,
+      "source_asset_mib": 7.48,
+      "source_code_files": 6,
+      "source_asset_files": 8,
+      "view_family": [
+        "view.mjs"
+      ],
+      "migration_status": "PENDING",
+      "budget_priority": "MEDIUM"
+    },
+    {
+      "id": "pz_alayer",
+      "number": "011",
+      "visibility": "normal",
+      "active": true,
+      "driver": "04_PUZZLES/dragonwar1/011/driver.mjs",
+      "source_asset_bytes": 16505050,
+      "source_asset_mib": 15.74,
+      "source_code_files": 7,
+      "source_asset_files": 16,
+      "view_family": [
+        "view.mjs"
+      ],
+      "migration_status": "PENDING",
+      "budget_priority": "HIGH"
+    },
+    {
+      "id": "pz_alight",
+      "number": "012",
+      "visibility": "normal",
+      "active": true,
+      "driver": "04_PUZZLES/dragonwar1/012/driver.mjs",
+      "source_asset_bytes": 4630382,
+      "source_asset_mib": 4.42,
+      "source_code_files": 7,
+      "source_asset_files": 9,
+      "view_family": [
+        "view.mjs"
+      ],
+      "migration_status": "PENDING",
+      "budget_priority": "MEDIUM"
+    },
+    {
+      "id": "pz_aarch",
+      "number": "013",
+      "visibility": "normal",
+      "active": true,
+      "driver": "04_PUZZLES/dragonwar1/013/driver.mjs",
+      "source_asset_bytes": 5856063,
+      "source_asset_mib": 5.58,
+      "source_code_files": 7,
+      "source_asset_files": 9,
+      "view_family": [
+        "view.mjs"
+      ],
+      "migration_status": "PENDING",
+      "budget_priority": "MEDIUM"
+    },
+    {
+      "id": "pz_acity",
+      "number": "014",
+      "visibility": "normal",
+      "active": true,
+      "driver": "04_PUZZLES/dragonwar1/014/driver.mjs",
+      "source_asset_bytes": 16526155,
+      "source_asset_mib": 15.76,
+      "source_code_files": 7,
+      "source_asset_files": 15,
+      "view_family": [
+        "view.mjs"
+      ],
+      "migration_status": "PENDING",
+      "budget_priority": "HIGH"
+    },
+    {
+      "id": "pz_acur",
+      "number": "015",
+      "visibility": "normal",
+      "active": true,
+      "driver": "04_PUZZLES/dragonwar1/015/driver.mjs",
+      "source_asset_bytes": 17070325,
+      "source_asset_mib": 16.28,
+      "source_code_files": 7,
+      "source_asset_files": 14,
+      "view_family": [
+        "view.mjs"
+      ],
+      "migration_status": "PENDING",
+      "budget_priority": "HIGH"
+    },
+    {
+      "id": "pz_aecho",
+      "number": "016",
+      "visibility": "normal",
+      "active": true,
+      "driver": "04_PUZZLES/dragonwar1/016/driver.mjs",
+      "source_asset_bytes": 8697356,
+      "source_asset_mib": 8.29,
+      "source_code_files": 7,
+      "source_asset_files": 10,
+      "view_family": [
+        "view.mjs"
+      ],
+      "migration_status": "PENDING",
+      "budget_priority": "HIGH"
+    },
+    {
+      "id": "pz_arelic",
+      "number": "017",
+      "visibility": "normal",
+      "active": true,
+      "driver": "04_PUZZLES/dragonwar1/017/driver.mjs",
+      "source_asset_bytes": 5071188,
+      "source_asset_mib": 4.84,
+      "source_code_files": 7,
+      "source_asset_files": 8,
+      "view_family": [
+        "view.mjs"
+      ],
+      "migration_status": "PENDING",
+      "budget_priority": "MEDIUM"
+    },
+    {
+      "id": "pz_aring",
+      "number": "018",
+      "visibility": "normal",
+      "active": true,
+      "driver": "04_PUZZLES/dragonwar1/018/driver.mjs",
+      "source_asset_bytes": 5025029,
+      "source_asset_mib": 4.79,
+      "source_code_files": 6,
+      "source_asset_files": 10,
+      "view_family": [
+        "view.mjs"
+      ],
+      "migration_status": "PENDING",
+      "budget_priority": "MEDIUM"
+    },
+    {
+      "id": "pz_aroot",
+      "number": "019",
+      "visibility": "normal",
+      "active": true,
+      "driver": "04_PUZZLES/dragonwar1/019/driver.mjs",
+      "source_asset_bytes": 3347593,
+      "source_asset_mib": 3.19,
+      "source_code_files": 8,
+      "source_asset_files": 11,
+      "view_family": [
+        "view.mjs"
+      ],
+      "migration_status": "R07_STAGED_RUNTIME_SMOKE_PASS",
+      "budget_priority": "MEDIUM"
+    },
+    {
+      "id": "pz_ashade",
+      "number": "020",
+      "visibility": "normal",
+      "active": true,
+      "driver": "04_PUZZLES/dragonwar1/020/driver.mjs",
+      "source_asset_bytes": 3794763,
+      "source_asset_mib": 3.62,
+      "source_code_files": 9,
+      "source_asset_files": 10,
+      "view_family": [
+        "shadow-view.js",
+        "view.mjs"
+      ],
+      "migration_status": "PENDING",
+      "budget_priority": "MEDIUM"
+    },
+    {
+      "id": "pz_ashell",
+      "number": "021",
+      "visibility": "normal",
+      "active": true,
+      "driver": "04_PUZZLES/dragonwar1/021/driver.mjs",
+      "source_asset_bytes": 5338675,
+      "source_asset_mib": 5.09,
+      "source_code_files": 9,
+      "source_asset_files": 8,
+      "view_family": [
+        "authored-view.js",
+        "replay-view.mjs"
+      ],
+      "migration_status": "PENDING",
+      "budget_priority": "MEDIUM"
+    },
+    {
+      "id": "pz_asilent",
+      "number": "022",
+      "visibility": "normal",
+      "active": true,
+      "driver": "04_PUZZLES/dragonwar1/022/driver.mjs",
+      "source_asset_bytes": 7446445,
+      "source_asset_mib": 7.1,
+      "source_code_files": 9,
+      "source_asset_files": 9,
+      "view_family": [
+        "authored-view.js",
+        "replay-view.mjs"
+      ],
+      "migration_status": "PENDING",
+      "budget_priority": "MEDIUM"
+    },
+    {
+      "id": "pz_asong",
+      "number": "023",
+      "visibility": "normal",
+      "active": true,
+      "driver": "04_PUZZLES/dragonwar1/023/driver.mjs",
+      "source_asset_bytes": 3982607,
+      "source_asset_mib": 3.8,
+      "source_code_files": 9,
+      "source_asset_files": 8,
+      "view_family": [
+        "authored-view.js",
+        "replay-view.mjs"
+      ],
+      "migration_status": "PENDING",
+      "budget_priority": "MEDIUM"
+    },
+    {
+      "id": "pz_aswarm",
+      "number": "024",
+      "visibility": "normal",
+      "active": true,
+      "driver": "04_PUZZLES/dragonwar1/024/driver.mjs",
+      "source_asset_bytes": 6534990,
+      "source_asset_mib": 6.23,
+      "source_code_files": 9,
+      "source_asset_files": 9,
+      "view_family": [
+        "authored-view.js",
+        "replay-view.mjs"
+      ],
+      "migration_status": "PENDING",
+      "budget_priority": "MEDIUM"
+    },
+    {
+      "id": "pz_avsong",
+      "number": "025",
+      "visibility": "normal",
+      "active": true,
+      "driver": "04_PUZZLES/dragonwar1/025/driver.mjs",
+      "source_asset_bytes": 4500570,
+      "source_asset_mib": 4.29,
+      "source_code_files": 9,
+      "source_asset_files": 8,
+      "view_family": [
+        "authored-view.js",
+        "replay-view.mjs"
+      ],
+      "migration_status": "PENDING",
+      "budget_priority": "MEDIUM"
+    },
+    {
+      "id": "pz_binary",
+      "number": "026",
+      "visibility": "normal",
+      "active": true,
+      "driver": "04_PUZZLES/dragonwar1/026/driver.mjs",
+      "source_asset_bytes": 6408321,
+      "source_asset_mib": 6.11,
+      "source_code_files": 9,
+      "source_asset_files": 9,
+      "view_family": [
+        "authored-view.js",
+        "replay-view.mjs"
+      ],
+      "migration_status": "PENDING",
+      "budget_priority": "MEDIUM"
+    },
+    {
+      "id": "pz_door",
+      "number": "027",
+      "visibility": "normal",
+      "active": true,
+      "driver": "04_PUZZLES/dragonwar1/027/driver.mjs",
+      "source_asset_bytes": 5244432,
+      "source_asset_mib": 5,
+      "source_code_files": 9,
+      "source_asset_files": 16,
+      "view_family": [
+        "authored-view.js",
+        "replay-view.mjs"
+      ],
+      "migration_status": "PENDING",
+      "budget_priority": "MEDIUM"
+    },
+    {
+      "id": "pz_flow",
+      "number": "028",
+      "visibility": "normal",
+      "active": true,
+      "driver": "04_PUZZLES/dragonwar1/028/driver.mjs",
+      "source_asset_bytes": 5417625,
+      "source_asset_mib": 5.17,
+      "source_code_files": 9,
+      "source_asset_files": 8,
+      "view_family": [
+        "authored-view.js",
+        "replay-view.mjs"
+      ],
+      "migration_status": "R07_STAGED_RUNTIME_SMOKE_PASS",
+      "budget_priority": "MEDIUM"
+    },
+    {
+      "id": "pz_grid",
+      "number": "029",
+      "visibility": "normal",
+      "active": true,
+      "driver": "04_PUZZLES/dragonwar1/029/driver.mjs",
+      "source_asset_bytes": 6077884,
+      "source_asset_mib": 5.8,
+      "source_code_files": 7,
+      "source_asset_files": 20,
+      "view_family": [
+        "view.mjs"
+      ],
+      "migration_status": "PENDING",
+      "budget_priority": "MEDIUM"
+    },
+    {
+      "id": "pz_ice",
+      "number": "030",
+      "visibility": "normal",
+      "active": true,
+      "driver": "04_PUZZLES/dragonwar1/030/driver.mjs",
+      "source_asset_bytes": 801332,
+      "source_asset_mib": 0.76,
+      "source_code_files": 7,
+      "source_asset_files": 14,
+      "view_family": [
+        "view.mjs"
+      ],
+      "migration_status": "PENDING",
+      "budget_priority": "LOW"
+    },
+    {
+      "id": "pz_lights",
+      "number": "031",
+      "visibility": "normal",
+      "active": true,
+      "driver": "04_PUZZLES/dragonwar1/031/driver.mjs",
+      "source_asset_bytes": 5846830,
+      "source_asset_mib": 5.58,
+      "source_code_files": 7,
+      "source_asset_files": 11,
+      "view_family": [
+        "view.mjs"
+      ],
+      "migration_status": "PENDING",
+      "budget_priority": "MEDIUM"
+    },
+    {
+      "id": "pz_lock",
+      "number": "032",
+      "visibility": "normal",
+      "active": true,
+      "driver": "04_PUZZLES/dragonwar1/032/driver.mjs",
+      "source_asset_bytes": 3897006,
+      "source_asset_mib": 3.72,
+      "source_code_files": 7,
+      "source_asset_files": 23,
+      "view_family": [
+        "view.mjs"
+      ],
+      "migration_status": "PENDING",
+      "budget_priority": "MEDIUM"
+    },
+    {
+      "id": "pz_parm",
+      "number": "033",
+      "visibility": "normal",
+      "active": true,
+      "driver": "04_PUZZLES/dragonwar1/033/driver.mjs",
+      "source_asset_bytes": 4779315,
+      "source_asset_mib": 4.56,
+      "source_code_files": 7,
+      "source_asset_files": 22,
+      "view_family": [
+        "view.mjs"
+      ],
+      "migration_status": "PENDING",
+      "budget_priority": "MEDIUM"
+    },
+    {
+      "id": "pz_pboss1",
+      "number": "034",
+      "visibility": "normal",
+      "active": true,
+      "driver": "04_PUZZLES/dragonwar1/034/driver.mjs",
+      "source_asset_bytes": 5922101,
+      "source_asset_mib": 5.65,
+      "source_code_files": 7,
+      "source_asset_files": 23,
+      "view_family": [
+        "view.mjs"
+      ],
+      "migration_status": "PENDING",
+      "budget_priority": "MEDIUM"
+    },
+    {
+      "id": "pz_pclock",
+      "number": "035",
+      "visibility": "normal",
+      "active": true,
+      "driver": "04_PUZZLES/dragonwar1/035/driver.mjs",
+      "source_asset_bytes": 3848798,
+      "source_asset_mib": 3.67,
+      "source_code_files": 7,
+      "source_asset_files": 18,
+      "view_family": [
+        "view.mjs"
+      ],
+      "migration_status": "PENDING",
+      "budget_priority": "MEDIUM"
+    },
+    {
+      "id": "pz_pcrypt",
+      "number": "036",
+      "visibility": "normal",
+      "active": true,
+      "driver": "04_PUZZLES/dragonwar1/036/driver.mjs",
+      "source_asset_bytes": 3020062,
+      "source_asset_mib": 2.88,
+      "source_code_files": 9,
+      "source_asset_files": 15,
+      "view_family": [
+        "authored-view.js",
+        "view.mjs"
+      ],
+      "migration_status": "PENDING",
+      "budget_priority": "LOW"
+    },
+    {
+      "id": "pz_pdragon",
+      "number": "037",
+      "visibility": "normal",
+      "active": true,
+      "driver": "04_PUZZLES/dragonwar1/037/driver.mjs",
+      "source_asset_bytes": 5452100,
+      "source_asset_mib": 5.2,
+      "source_code_files": 9,
+      "source_asset_files": 23,
+      "view_family": [
+        "authored-view.js",
+        "view.mjs"
+      ],
+      "migration_status": "PENDING",
+      "budget_priority": "MEDIUM"
+    },
+    {
+      "id": "pz_peng",
+      "number": "038",
+      "visibility": "normal",
+      "active": true,
+      "driver": "04_PUZZLES/dragonwar1/038/driver.mjs",
+      "source_asset_bytes": 2722298,
+      "source_asset_mib": 2.6,
+      "source_code_files": 6,
+      "source_asset_files": 13,
+      "view_family": [
+        "view.mjs"
+      ],
+      "migration_status": "PENDING",
+      "budget_priority": "LOW"
+    },
+    {
+      "id": "pz_pgarden",
+      "number": "039",
+      "visibility": "normal",
+      "active": true,
+      "driver": "04_PUZZLES/dragonwar1/039/driver.mjs",
+      "source_asset_bytes": 3567562,
+      "source_asset_mib": 3.4,
+      "source_code_files": 6,
+      "source_asset_files": 21,
+      "view_family": [
+        "view.mjs"
+      ],
+      "migration_status": "PENDING",
+      "budget_priority": "MEDIUM"
+    },
+    {
+      "id": "pz_phall",
+      "number": "040",
+      "visibility": "normal",
+      "active": true,
+      "driver": "04_PUZZLES/dragonwar1/040/driver.mjs",
+      "source_asset_bytes": 2965641,
+      "source_asset_mib": 2.83,
+      "source_code_files": 6,
+      "source_asset_files": 10,
+      "view_family": [
+        "view.mjs"
+      ],
+      "migration_status": "PENDING",
+      "budget_priority": "LOW"
+    },
+    {
+      "id": "pz_pheart",
+      "number": "041",
+      "visibility": "normal",
+      "active": true,
+      "driver": "04_PUZZLES/dragonwar1/041/driver.mjs",
+      "source_asset_bytes": 3440842,
+      "source_asset_mib": 3.28,
+      "source_code_files": 8,
+      "source_asset_files": 21,
+      "view_family": [
+        "authored-view.js",
+        "board-view.mjs"
+      ],
+      "migration_status": "PENDING",
+      "budget_priority": "MEDIUM"
+    },
+    {
+      "id": "pz_pipe",
+      "number": "042",
+      "visibility": "normal",
+      "active": true,
+      "driver": "04_PUZZLES/dragonwar1/042/driver.mjs",
+      "source_asset_bytes": 6270823,
+      "source_asset_mib": 5.98,
+      "source_code_files": 8,
+      "source_asset_files": 21,
+      "view_family": [
+        "authored-view.js",
+        "board-view.mjs"
+      ],
+      "migration_status": "R07_STAGED_RUNTIME_SMOKE_PASS",
+      "budget_priority": "MEDIUM"
+    },
+    {
+      "id": "pz_pjail",
+      "number": "043",
+      "visibility": "normal",
+      "active": true,
+      "driver": "04_PUZZLES/dragonwar1/043/driver.mjs",
+      "source_asset_bytes": 1583892,
+      "source_asset_mib": 1.51,
+      "source_code_files": 8,
+      "source_asset_files": 23,
+      "view_family": [
+        "authored-view.js",
+        "board-view.mjs"
+      ],
+      "migration_status": "PENDING",
+      "budget_priority": "LOW"
+    },
+    {
+      "id": "pz_plast",
+      "number": "044",
+      "visibility": "normal",
+      "active": true,
+      "driver": "04_PUZZLES/dragonwar1/044/driver.mjs",
+      "source_asset_bytes": 229546,
+      "source_asset_mib": 0.22,
+      "source_code_files": 8,
+      "source_asset_files": 13,
+      "view_family": [
+        "authored-view.js",
+        "statement-view.mjs"
+      ],
+      "migration_status": "PENDING",
+      "budget_priority": "LOW"
+    },
+    {
+      "id": "pz_pliar",
+      "number": "045",
+      "visibility": "normal",
+      "active": true,
+      "driver": "04_PUZZLES/dragonwar1/045/driver.mjs",
+      "source_asset_bytes": 592351,
+      "source_asset_mib": 0.56,
+      "source_code_files": 8,
+      "source_asset_files": 15,
+      "view_family": [
+        "authored-view.js",
+        "statement-view.mjs"
+      ],
+      "migration_status": "PENDING",
+      "budget_priority": "LOW"
+    },
+    {
+      "id": "pz_plib",
+      "number": "046",
+      "visibility": "normal",
+      "active": true,
+      "driver": "04_PUZZLES/dragonwar1/046/driver.mjs",
+      "source_asset_bytes": 952084,
+      "source_asset_mib": 0.91,
+      "source_code_files": 8,
+      "source_asset_files": 14,
+      "view_family": [
+        "authored-view.js",
+        "statement-view.mjs"
+      ],
+      "migration_status": "PENDING",
+      "budget_priority": "LOW"
+    },
+    {
+      "id": "pz_plock",
+      "number": "047",
+      "visibility": "normal",
+      "active": true,
+      "driver": "04_PUZZLES/dragonwar1/047/driver.mjs",
+      "source_asset_bytes": 6083007,
+      "source_asset_mib": 5.8,
+      "source_code_files": 7,
+      "source_asset_files": 9,
+      "view_family": [
+        "view.mjs"
+      ],
+      "migration_status": "PENDING",
+      "budget_priority": "MEDIUM"
+    },
+    {
+      "id": "pz_pmaze",
+      "number": "048",
+      "visibility": "normal",
+      "active": true,
+      "driver": "04_PUZZLES/dragonwar1/048/driver.mjs",
+      "source_asset_bytes": 2915699,
+      "source_asset_mib": 2.78,
+      "source_code_files": 7,
+      "source_asset_files": 10,
+      "view_family": [
+        "view.mjs"
+      ],
+      "migration_status": "PENDING",
+      "budget_priority": "LOW"
+    },
+    {
+      "id": "pz_pmirror",
+      "number": "049",
+      "visibility": "normal",
+      "active": true,
+      "driver": "04_PUZZLES/dragonwar1/049/driver.mjs",
+      "source_asset_bytes": 145531,
+      "source_asset_mib": 0.14,
+      "source_code_files": 7,
+      "source_asset_files": 15,
+      "view_family": [
+        "view.mjs"
+      ],
+      "migration_status": "PENDING",
+      "budget_priority": "LOW"
+    },
+    {
+      "id": "pz_pobs",
+      "number": "050",
+      "visibility": "normal",
+      "active": true,
+      "driver": "04_PUZZLES/dragonwar1/050/driver.mjs",
+      "source_asset_bytes": 3764248,
+      "source_asset_mib": 3.59,
+      "source_code_files": 7,
+      "source_asset_files": 13,
+      "view_family": [
+        "view.mjs"
+      ],
+      "migration_status": "PENDING",
+      "budget_priority": "MEDIUM"
+    },
+    {
+      "id": "pz_pqueen",
+      "number": "051",
+      "visibility": "normal",
+      "active": true,
+      "driver": "04_PUZZLES/dragonwar1/051/driver.mjs",
+      "source_asset_bytes": 631206,
+      "source_asset_mib": 0.6,
+      "source_code_files": 7,
+      "source_asset_files": 13,
+      "view_family": [
+        "view.mjs"
+      ],
+      "migration_status": "PENDING",
+      "budget_priority": "LOW"
+    },
+    {
+      "id": "pz_rid",
+      "number": "052",
+      "visibility": "normal",
+      "active": true,
+      "driver": "04_PUZZLES/dragonwar1/052/driver.mjs",
+      "source_asset_bytes": 3538401,
+      "source_asset_mib": 3.37,
+      "source_code_files": 7,
+      "source_asset_files": 13,
+      "view_family": [
+        "view.mjs"
+      ],
+      "migration_status": "PENDING",
+      "budget_priority": "MEDIUM"
+    },
+    {
+      "id": "pz_river",
+      "number": "053",
+      "visibility": "normal",
+      "active": true,
+      "driver": "04_PUZZLES/dragonwar1/053/driver.mjs",
+      "source_asset_bytes": 1195714,
+      "source_asset_mib": 1.14,
+      "source_code_files": 7,
+      "source_asset_files": 17,
+      "view_family": [
+        "view.mjs"
+      ],
+      "migration_status": "R07_STAGED_RUNTIME_SMOKE_PASS",
+      "budget_priority": "LOW"
+    },
+    {
+      "id": "pz_scale",
+      "number": "054",
+      "visibility": "normal",
+      "active": true,
+      "driver": "04_PUZZLES/dragonwar1/054/driver.mjs",
+      "source_asset_bytes": 7048287,
+      "source_asset_mib": 6.72,
+      "source_code_files": 7,
+      "source_asset_files": 12,
+      "view_family": [
+        "view.mjs"
+      ],
+      "migration_status": "PENDING",
+      "budget_priority": "MEDIUM"
+    },
+    {
+      "id": "pz_soko",
+      "number": "055",
+      "visibility": "normal",
+      "active": true,
+      "driver": "04_PUZZLES/dragonwar1/055/driver.mjs",
+      "source_asset_bytes": 2311210,
+      "source_asset_mib": 2.2,
+      "source_code_files": 7,
+      "source_asset_files": 12,
+      "view_family": [
+        "view.mjs"
+      ],
+      "migration_status": "PENDING",
+      "budget_priority": "LOW"
+    },
+    {
+      "id": "pz_stroke",
+      "number": "056",
+      "visibility": "normal",
+      "active": true,
+      "driver": "04_PUZZLES/dragonwar1/056/driver.mjs",
+      "source_asset_bytes": 2293235,
+      "source_asset_mib": 2.19,
+      "source_code_files": 7,
+      "source_asset_files": 9,
+      "view_family": [
+        "view.mjs"
+      ],
+      "migration_status": "PENDING",
+      "budget_priority": "LOW"
+    },
+    {
+      "id": "pz_sudo",
+      "number": "057",
+      "visibility": "normal",
+      "active": true,
+      "driver": "04_PUZZLES/dragonwar1/057/driver.mjs",
+      "source_asset_bytes": 2069755,
+      "source_asset_mib": 1.97,
+      "source_code_files": 7,
+      "source_asset_files": 13,
+      "view_family": [
+        "view.mjs"
+      ],
+      "migration_status": "PENDING",
+      "budget_priority": "LOW"
+    },
+    {
+      "id": "pz_tan",
+      "number": "058",
+      "visibility": "normal",
+      "active": true,
+      "driver": "04_PUZZLES/dragonwar1/058/driver.mjs",
+      "source_asset_bytes": 2508061,
+      "source_asset_mib": 2.39,
+      "source_code_files": 7,
+      "source_asset_files": 31,
+      "view_family": [
+        "view.mjs"
+      ],
+      "migration_status": "PENDING",
+      "budget_priority": "LOW"
+    },
+    {
+      "id": "pz_tdig",
+      "number": "059",
+      "visibility": "normal",
+      "active": true,
+      "driver": "04_PUZZLES/dragonwar1/059/driver.mjs",
+      "source_asset_bytes": 853627,
+      "source_asset_mib": 0.81,
+      "source_code_files": 7,
+      "source_asset_files": 11,
+      "view_family": [
+        "view.mjs"
+      ],
+      "migration_status": "PENDING",
+      "budget_priority": "LOW"
+    },
+    {
+      "id": "pz_tent",
+      "number": "060",
+      "visibility": "normal",
+      "active": true,
+      "driver": "04_PUZZLES/dragonwar1/060/driver.mjs",
+      "source_asset_bytes": 1988687,
+      "source_asset_mib": 1.9,
+      "source_code_files": 7,
+      "source_asset_files": 10,
+      "view_family": [
+        "view.mjs"
+      ],
+      "migration_status": "PENDING",
+      "budget_priority": "LOW"
+    },
+    {
+      "id": "pz_tmap",
+      "number": "061",
+      "visibility": "normal",
+      "active": true,
+      "driver": "04_PUZZLES/dragonwar1/061/driver.mjs",
+      "source_asset_bytes": 2073542,
+      "source_asset_mib": 1.98,
+      "source_code_files": 7,
+      "source_asset_files": 11,
+      "view_family": [
+        "view.mjs"
+      ],
+      "migration_status": "PENDING",
+      "budget_priority": "LOW"
+    },
+    {
+      "id": "pz_untangle",
+      "number": "062",
+      "visibility": "normal",
+      "active": true,
+      "driver": "04_PUZZLES/dragonwar1/062/driver.mjs",
+      "source_asset_bytes": 158789,
+      "source_asset_mib": 0.15,
+      "source_code_files": 7,
+      "source_asset_files": 8,
+      "view_family": [
+        "view.mjs"
+      ],
+      "migration_status": "PENDING",
+      "budget_priority": "LOW"
+    },
+    {
+      "id": "pz_wbone",
+      "number": "063",
+      "visibility": "secret",
+      "active": true,
+      "driver": "04_PUZZLES/dragonwar1/063/driver.mjs",
+      "source_asset_bytes": 619286,
+      "source_asset_mib": 0.59,
+      "source_code_files": 7,
+      "source_asset_files": 14,
+      "view_family": [
+        "view.mjs"
+      ],
+      "migration_status": "HIDDEN_PRESERVE",
+      "budget_priority": "LOW"
+    },
+    {
+      "id": "pz_wfirst",
+      "number": "064",
+      "visibility": "secret",
+      "active": true,
+      "driver": "04_PUZZLES/dragonwar1/064/driver.mjs",
+      "source_asset_bytes": 1176878,
+      "source_asset_mib": 1.12,
+      "source_code_files": 7,
+      "source_asset_files": 12,
+      "view_family": [
+        "view.mjs"
+      ],
+      "migration_status": "HIDDEN_PRESERVE",
+      "budget_priority": "LOW"
+    },
+    {
+      "id": "pz_wlake",
+      "number": "065",
+      "visibility": "secret",
+      "active": true,
+      "driver": "04_PUZZLES/dragonwar1/065/driver.mjs",
+      "source_asset_bytes": 235717,
+      "source_asset_mib": 0.22,
+      "source_code_files": 7,
+      "source_asset_files": 12,
+      "view_family": [
+        "view.mjs"
+      ],
+      "migration_status": "HIDDEN_PRESERVE",
+      "budget_priority": "LOW"
+    },
+    {
+      "id": "pz_wlog",
+      "number": "066",
+      "visibility": "secret",
+      "active": true,
+      "driver": "04_PUZZLES/dragonwar1/066/driver.mjs",
+      "source_asset_bytes": 3679178,
+      "source_asset_mib": 3.51,
+      "source_code_files": 8,
+      "source_asset_files": 16,
+      "view_family": [
+        "authored-view.js",
+        "notice-board-view.mjs"
+      ],
+      "migration_status": "HIDDEN_PRESERVE",
+      "budget_priority": "MEDIUM"
+    },
+    {
+      "id": "pz_wspore",
+      "number": "067",
+      "visibility": "secret",
+      "active": true,
+      "driver": "04_PUZZLES/dragonwar1/067/driver.mjs",
+      "source_asset_bytes": 1901139,
+      "source_asset_mib": 1.81,
+      "source_code_files": 8,
+      "source_asset_files": 16,
+      "view_family": [
+        "authored-view.js",
+        "notice-board-view.mjs"
+      ],
+      "migration_status": "HIDDEN_PRESERVE",
+      "budget_priority": "LOW"
+    },
+    {
+      "id": "pz_xbridge",
+      "number": "068",
+      "visibility": "normal",
+      "active": true,
+      "driver": "04_PUZZLES/dragonwar1/068/driver.mjs",
+      "source_asset_bytes": 3477509,
+      "source_asset_mib": 3.32,
+      "source_code_files": 8,
+      "source_asset_files": 15,
+      "view_family": [
+        "authored-view.js",
+        "notice-board-view.mjs"
+      ],
+      "migration_status": "PENDING",
+      "budget_priority": "MEDIUM"
+    },
+    {
+      "id": "pz_xcave",
+      "number": "069",
+      "visibility": "normal",
+      "active": true,
+      "driver": "04_PUZZLES/dragonwar1/069/driver.mjs",
+      "source_asset_bytes": 1229350,
+      "source_asset_mib": 1.17,
+      "source_code_files": 8,
+      "source_asset_files": 17,
+      "view_family": [
+        "authored-view.js",
+        "choice-board-view.mjs"
+      ],
+      "migration_status": "PENDING",
+      "budget_priority": "LOW"
+    },
+    {
+      "id": "pz_xlock",
+      "number": "070",
+      "visibility": "normal",
+      "active": true,
+      "driver": "04_PUZZLES/dragonwar1/070/driver.mjs",
+      "source_asset_bytes": 4750522,
+      "source_asset_mib": 4.53,
+      "source_code_files": 8,
+      "source_asset_files": 18,
+      "view_family": [
+        "authored-view.js",
+        "choice-board-view.mjs"
+      ],
+      "migration_status": "PENDING",
+      "budget_priority": "MEDIUM"
+    },
+    {
+      "id": "pz_xloot",
+      "number": "071",
+      "visibility": "normal",
+      "active": true,
+      "driver": "04_PUZZLES/dragonwar1/071/driver.mjs",
+      "source_asset_bytes": 1749154,
+      "source_asset_mib": 1.67,
+      "source_code_files": 8,
+      "source_asset_files": 16,
+      "view_family": [
+        "authored-view.js",
+        "choice-board-view.mjs"
+      ],
+      "migration_status": "PENDING",
+      "budget_priority": "LOW"
+    },
+    {
+      "id": "pz_xreef",
+      "number": "072",
+      "visibility": "normal",
+      "active": true,
+      "driver": "04_PUZZLES/dragonwar1/072/driver.mjs",
+      "source_asset_bytes": 1857277,
+      "source_asset_mib": 1.77,
+      "source_code_files": 7,
+      "source_asset_files": 17,
+      "view_family": [
+        "view.mjs"
+      ],
+      "migration_status": "PENDING",
+      "budget_priority": "LOW"
+    },
+    {
+      "id": "pz_ybell",
+      "number": "073",
+      "visibility": "owner-hidden",
+      "active": true,
+      "driver": "04_PUZZLES/dragonwar1/073/driver.mjs",
+      "source_asset_bytes": 510307,
+      "source_asset_mib": 0.49,
+      "source_code_files": 7,
+      "source_asset_files": 15,
+      "view_family": [
+        "view.mjs"
+      ],
+      "migration_status": "HIDDEN_PRESERVE",
+      "budget_priority": "LOW"
+    },
+    {
+      "id": "pz_ydoor",
+      "number": "074",
+      "visibility": "normal",
+      "active": true,
+      "driver": "04_PUZZLES/dragonwar1/074/driver.mjs",
+      "source_asset_bytes": 1789029,
+      "source_asset_mib": 1.71,
+      "source_code_files": 7,
+      "source_asset_files": 12,
+      "view_family": [
+        "view.mjs"
+      ],
+      "migration_status": "PENDING",
+      "budget_priority": "LOW"
+    },
+    {
+      "id": "pz_yhold",
+      "number": "075",
+      "visibility": "normal",
+      "active": true,
+      "driver": "04_PUZZLES/dragonwar1/075/driver.mjs",
+      "source_asset_bytes": 697691,
+      "source_asset_mib": 0.67,
+      "source_code_files": 7,
+      "source_asset_files": 14,
+      "view_family": [
+        "view.mjs"
+      ],
+      "migration_status": "R07_STAGED_RUNTIME_SMOKE_PASS",
+      "budget_priority": "LOW"
+    },
+    {
+      "id": "pz_ymap",
+      "number": "076",
+      "visibility": "owner-hidden",
+      "active": true,
+      "driver": "04_PUZZLES/dragonwar1/076/driver.mjs",
+      "source_asset_bytes": 709001,
+      "source_asset_mib": 0.68,
+      "source_code_files": 7,
+      "source_asset_files": 15,
+      "view_family": [
+        "view.mjs"
+      ],
+      "migration_status": "HIDDEN_PRESERVE",
+      "budget_priority": "LOW"
+    },
+    {
+      "id": "pz_ytide",
+      "number": "077",
+      "visibility": "normal",
+      "active": true,
+      "driver": "04_PUZZLES/dragonwar1/077/driver.mjs",
+      "source_asset_bytes": 702618,
+      "source_asset_mib": 0.67,
+      "source_code_files": 7,
+      "source_asset_files": 10,
+      "view_family": [
+        "view.mjs"
+      ],
+      "migration_status": "PENDING",
+      "budget_priority": "LOW"
+    },
+    {
+      "id": "pz_zcode",
+      "number": "078",
+      "visibility": "normal",
+      "active": true,
+      "driver": "04_PUZZLES/dragonwar1/078/driver.mjs",
+      "source_asset_bytes": 1216100,
+      "source_asset_mib": 1.16,
+      "source_code_files": 7,
+      "source_asset_files": 11,
+      "view_family": [
+        "view.mjs"
+      ],
+      "migration_status": "PENDING",
+      "budget_priority": "LOW"
+    },
+    {
+      "id": "pz_zcomp",
+      "number": "079",
+      "visibility": "normal",
+      "active": true,
+      "driver": "04_PUZZLES/dragonwar1/079/driver.mjs",
+      "source_asset_bytes": 660556,
+      "source_asset_mib": 0.63,
+      "source_code_files": 7,
+      "source_asset_files": 13,
+      "view_family": [
+        "view.mjs"
+      ],
+      "migration_status": "PENDING",
+      "budget_priority": "LOW"
+    },
+    {
+      "id": "pz_zcur",
+      "number": "080",
+      "visibility": "normal",
+      "active": true,
+      "driver": "04_PUZZLES/dragonwar1/080/driver.mjs",
+      "source_asset_bytes": 519169,
+      "source_asset_mib": 0.5,
+      "source_code_files": 7,
+      "source_asset_files": 16,
+      "view_family": [
+        "view.mjs"
+      ],
+      "migration_status": "PENDING",
+      "budget_priority": "LOW"
+    },
+    {
+      "id": "pz_zharp",
+      "number": "081",
+      "visibility": "normal",
+      "active": true,
+      "driver": "04_PUZZLES/dragonwar1/081/driver.mjs",
+      "source_asset_bytes": 326174,
+      "source_asset_mib": 0.31,
+      "source_code_files": 7,
+      "source_asset_files": 13,
+      "view_family": [
+        "view.mjs"
+      ],
+      "migration_status": "PENDING",
+      "budget_priority": "LOW"
+    },
+    {
+      "id": "pz_znim",
+      "number": "082",
+      "visibility": "normal",
+      "active": true,
+      "driver": "04_PUZZLES/dragonwar1/082/driver.mjs",
+      "source_asset_bytes": 1987893,
+      "source_asset_mib": 1.9,
+      "source_code_files": 7,
+      "source_asset_files": 10,
+      "view_family": [
+        "view.mjs"
+      ],
+      "migration_status": "PENDING",
+      "budget_priority": "LOW"
+    },
+    {
+      "id": "pz_zroute",
+      "number": "083",
+      "visibility": "normal",
+      "active": true,
+      "driver": "04_PUZZLES/dragonwar1/083/driver.mjs",
+      "source_asset_bytes": 304370,
+      "source_asset_mib": 0.29,
+      "source_code_files": 7,
+      "source_asset_files": 12,
+      "view_family": [
+        "view.mjs"
+      ],
+      "migration_status": "PENDING",
+      "budget_priority": "LOW"
+    },
+    {
+      "id": "pz_zshadow",
+      "number": "084",
+      "visibility": "normal",
+      "active": true,
+      "driver": "04_PUZZLES/dragonwar1/084/driver.mjs",
+      "source_asset_bytes": 599343,
+      "source_asset_mib": 0.57,
+      "source_code_files": 7,
+      "source_asset_files": 11,
+      "view_family": [
+        "view.mjs"
+      ],
+      "migration_status": "PENDING",
+      "budget_priority": "LOW"
+    },
+    {
+      "id": "pz_zstars",
+      "number": "085",
+      "visibility": "legacy-hidden-review",
+      "active": true,
+      "driver": "04_PUZZLES/dragonwar1/085/driver.mjs",
+      "source_asset_bytes": 344625,
+      "source_asset_mib": 0.33,
+      "source_code_files": 7,
+      "source_asset_files": 10,
+      "view_family": [
+        "view.mjs"
+      ],
+      "migration_status": "HIDDEN_PRESERVE",
+      "budget_priority": "LOW"
+    },
+    {
+      "id": "pz_zthrone",
+      "number": "086",
+      "visibility": "normal",
+      "active": true,
+      "driver": "04_PUZZLES/dragonwar1/086/driver.mjs",
+      "source_asset_bytes": 3773847,
+      "source_asset_mib": 3.6,
+      "source_code_files": 7,
+      "source_asset_files": 13,
+      "view_family": [
+        "view.mjs"
+      ],
+      "migration_status": "PENDING",
+      "budget_priority": "MEDIUM"
+    }
+  ]
+}
