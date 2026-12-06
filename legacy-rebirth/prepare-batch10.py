@@ -61,6 +61,52 @@ def stabilize_svg_engines():
         changes.append({"path":p.relative_to(OUT).as_posix(),"source_sha256":digest(old),"derived_sha256":digest(p.read_bytes()),"change":"retain SVG and interactive car elements; stable guide source"})
     return changes
 
+def stabilize_remaining_views():
+    """Keep visual nodes alive during ordinary moves; preserve donor rules."""
+    changes=[]
+    for n in ("019","053","075"):
+        p=OUT/"04_PUZZLES/dragonwar1"/n/"view.mjs"
+        old=p.read_bytes();s=old.decode("utf-8")
+        def replace(a,b):
+            nonlocal s
+            if s.count(a)!=1:raise ValueError(f"{n}: expected one source marker: {a[:90]}")
+            s=s.replace(a,b,1)
+        if n=="019":
+            s="import {renderStable} from '../runtime.mjs';\n"+s
+            start=s.index("function rootGroups(");end=s.index("\n\nfunction render(",start)
+            s=s[:start]+"""function rootGroups(d,s){
+ const W=d.width,H=d.height;let out='';
+ for(let y=0;y<H;y++){
+  let x=0;const runs=[];
+  while(x<W){if(!occupied(d,y,x,s.turn)){x++;continue}
+   const start=x;while(x<W&&occupied(d,y,x,s.turn))x++;
+   runs.push([start,x-start]);}
+  const ones=d.patterns[y].filter(Boolean).length,cap=Math.min(ones,W-ones+1);
+  for(let i=0;i<cap;i++){const run=runs[i],start=run?.[0]??0,length=run?.[1]??1;
+   out+=`<div class="root-band" style="left:${start/W*100}%;top:${(y+1)/(H+2)*100}%;width:${length/W*100}%;height:${100/(H+2)}%;${run?'':'display:none;'}"><img class="rootart" src="${assetBase}assets/living-root-long.png" alt="" style="scale:${y%2?-1:1} 1;${length>1?'':'display:none;'}"><img class="rootart" src="${assetBase}assets/living-root-short.png" alt="" style="scale:${y%2?-1:1} 1;${length===1?'':'display:none;'}"></div>`;
+  }
+ }return out;
+}"""+s[end:]
+            replace("main.innerHTML=`","const html=`")
+            replace("`;if(previous","`;renderStable(main,stage=>{stage.innerHTML=html});if(previous")
+            replace("main.querySelectorAll('.rootart').forEach(el=>{","main.querySelectorAll('.rootart').forEach(el=>{if(el.style.display==='none'||el.parentElement.style.display==='none')return;")
+        elif n=="053":
+            s="import {renderStable} from '../runtime.mjs';\n"+s
+            replace("if((s.mask>>i&1)!==side)continue;const sel=", "const visible=(s.mask>>i&1)===side;const sel=")
+            replace('data-i="${i}" aria-pressed=', 'data-i="${i}" style="${visible?\'\':\'display:none;\'}" aria-pressed=')
+            replace("""${cargo.map((i,j)=>`<img class="cargo c${j} ${crossing?'transit':''}" src="${assetBase}assets/${l.items[i]}.webp" alt="${l.labels[i]}">`).join('')}""", """${l.items.map((name,i)=>{const j=cargo.indexOf(i);return `<img class="cargo c${Math.max(0,j)} ${crossing?'transit':''}" src="${assetBase}assets/${name}.webp" alt="${l.labels[i]}" style="${j>=0?'':'display:none;'}">`}).join('')}""")
+            replace("root.innerHTML=html;if(crossing){","renderStable(root,stage=>{stage.innerHTML=html});const raft=root.querySelector('.raft');raft.onanimationend=null;if(crossing){")
+            replace("root.querySelector('.raft').addEventListener('animationend',()=>{","raft.onanimationend=()=>{")
+            replace("},{once:true})}lastTrips=","};}lastTrips=")
+        else:
+            replace(" function render(s,msg='',kind=''){"," const player=L.number===75?img('prop_explorer.png','player'):null;if(player){Object.assign(player.style,{position:'absolute',left:'6%',top:'6%',width:'88%',height:'88%',objectFit:'contain',pointerEvents:'none',zIndex:4,filter:'drop-shadow(0 2px 2px #0008)'});board.append(player)}\n function render(s,msg='',kind=''){")
+            replace("if(i===L.key&&!s.key)b.append(img('prop_gold_key.png'));","if(i===L.key){const key=img('prop_gold_key.png');if(s.key)key.style.display='none';b.append(key)}")
+            replace("if(i===s.p){b.classList.add('current');b.append(img('prop_explorer.png','player'));}","if(i===s.p)b.classList.add('current');")
+            replace(" });}\n const onClick"," });if(player){player.style.gridRowStart=String(Math.floor(s.p/L.width)+1);player.style.gridColumnStart=String(s.p%L.width+1);player.style.gridRowEnd='span 1';player.style.gridColumnEnd='span 1';}}\n const onClick")
+        p.write_text(s,encoding="utf-8")
+        changes.append({"path":p.relative_to(OUT).as_posix(),"source_sha256":digest(old),"derived_sha256":digest(p.read_bytes()),"change":"stable artwork slots and player positioning; visual review pending"})
+    return changes
+
 def main():
     base["main"]()
     source=base["source"];safe=base["safe_path"]
@@ -118,7 +164,7 @@ sound.onclick=async()=>{if(!audio.muted){audio.setMuted(true);soundLabel();retur
     js=js.replace(old,new).replace("snapshot:host.snapshot(),preload:","snapshot:host.snapshot(),audio:audio.diagnostics(),preload:")
     assert "audio=new PilotAudio()" in js and "audio:audio.diagnostics()" in js
     pilot.write_text(js,encoding="utf-8")
-    svg_changes=stabilize_svg_engines()
+    svg_changes=stabilize_svg_engines()+stabilize_remaining_views()
     assert len(catalog)==10
     (OUT/"catalog.json").write_text(json.dumps(catalog,ensure_ascii=False,indent=2),encoding="utf-8")
     html=OUT/"index.html"
