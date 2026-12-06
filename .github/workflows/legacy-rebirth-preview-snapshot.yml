@@ -1,0 +1,68 @@
+name: Legacy Rebirth static owner preview
+on:
+  push:
+    branches: [integration/mindlab-legacy-rebirth-r01]
+    paths: ['.github/workflows/legacy-rebirth-preview-snapshot.yml']
+permissions:
+  contents: write
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build verified static owner snapshot
+        run: |
+          python -m pip install Pillow==11.3.0 playwright
+          python legacy-rebirth/prepare-pilot.py
+          python tools/legacy-rebirth-bridge.py
+          python tools/legacy-rebirth-release-snapshot.py /tmp/rebirth-static
+          git diff --exit-code -- index.html upgrade/core.js ui/app.js
+          python -m playwright install --with-deps chromium
+      - name: Smoke test exact static snapshot
+        run: |
+          python -m http.server 8845 --bind 127.0.0.1 --directory /tmp/rebirth-static >/tmp/rebirth-server.log 2>&1 &
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          with sync_playwright() as p:
+              b=p.chromium.launch()
+              ctx=b.new_context(viewport={'width':430,'height':932},is_mobile=True,has_touch=True,service_workers='block')
+              ctx.add_init_script("if(window===window.top && !localStorage.getItem('dabt:mode'))localStorage.setItem('dabt:mode','main')")
+              pg=ctx.new_page()
+              pg.goto('http://127.0.0.1:8845/',wait_until='domcontentloaded')
+              for title,selector in [('صمامات الأعماق','[data-valve="0"]'),('جسور الضباب','[data-node="1"]'),('ميناء ما وراء المد','#hours button')]:
+                  pg.locator('#rebirth-entry').click()
+                  frame=pg.frame_locator('#rebirth-overlay iframe')
+                  frame.get_by_role('button',name=title,exact=True).click()
+                  pg.wait_for_function("document.querySelector('#rebirth-overlay iframe')?.contentWindow.pilotDiagnostics?.().preload.status==='ready'")
+                  pg.wait_for_function("document.querySelector('#rebirth-overlay iframe')?.contentWindow.pilotDiagnostics?.().host.mounted===true")
+                  frame.locator(selector).first.click()
+                  assert pg.evaluate("document.querySelector('#rebirth-overlay iframe').contentWindow.pilotDiagnostics().status.save")=='ok'
+                  pg.locator('#rebirth-close').click()
+              b.close()
+          PY
+      - name: Publish new isolated static snapshot branch only
+        run: |
+          set -euo pipefail
+          target=refs/heads/preview/mindlab-legacy-rebirth-r06
+          test "$GITHUB_REF" = refs/heads/integration/mindlab-legacy-rebirth-r01
+          if git ls-remote --exit-code --heads origin "$target"; then echo "Ref already exists; refusing overwrite"; exit 1; fi
+          export GIT_INDEX_FILE="$(mktemp -u)"
+          git --git-dir="$GITHUB_WORKSPACE/.git" --work-tree=/tmp/rebirth-static read-tree --empty
+          git --git-dir="$GITHUB_WORKSPACE/.git" --work-tree=/tmp/rebirth-static add -f -A -- /tmp/rebirth-static
+          tree=$(git write-tree)
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          sha=$(printf 'MindLab legacy rebirth R06 owner preview; source %s\n' "$GITHUB_SHA" | git commit-tree "$tree")
+          git push origin "$sha:$target"
+          echo "PREVIEW_SNAPSHOT_SHA=$sha"
+          echo "PREVIEW_SNAPSHOT_SHA=$sha" >> "$GITHUB_STEP_SUMMARY"
