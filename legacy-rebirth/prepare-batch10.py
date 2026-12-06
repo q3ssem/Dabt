@@ -1,0 +1,86 @@
+#!/usr/bin/env python3
+"""R07: extend the approved R06 pilot, never change the R06 deployment or legacy source."""
+from pathlib import Path
+import hashlib, json, subprocess, runpy
+from PIL import Image
+ROOT=Path(__file__).resolve().parents[1]
+base=runpy.run_path(str(ROOT/"legacy-rebirth/prepare-pilot.py"))
+OUT=base["OUT"]
+ADDITIONS={
+ "pz_laser":"الليزر والمرايا","pz_rush":"مواقف السيارات",
+ "pz_aroot":"ممرات راعي الجذور","pz_flow":"توصيل المسارات",
+ "pz_pipe":"الأنابيب","pz_river":"عبور النهر","pz_yhold":"السفينة الغارقة"
+}
+# Explicit, provisional display derivatives for 430 CSS px stage at up to 3x DPR.
+# No source art is overwritten; visual acceptance is mandatory.
+LIMITS={
+ "003":{"paper-wash.png":(1200,1200),"emitter_nozzle.png":(240,240),"gem.png":(180,180),"new-mirror.png":(240,240)},
+ "004":{"courtyard.jpg":(1200,1200)},
+ "019":{"ward_full.png":(192,256),"mangrove-water.png":(1080,1200),"mangrove-bank.png":(1200,240),"living-root-long.png":(1200,240),"living-root-short.png":(600,240)},
+ "028":{"ward_full.png":(192,256),"seals-atlas.png":(540,540)},
+ "042":{"hero.png":(240,300),"fountain.png":(240,240),"pipe-atlas-astra2.png":(900,600)},
+ "053":{"river.webp":(1080,1200),"raft.webp":(420,420)},
+ "075":{"calm_beige_paper.jpg":(720,960),"hull_cutaway_frame.png":(1080,1260),"sea_waves_watercolor.png":(270,270),"ward_welcome.png":(240,300)}
+}
+# The 042 current renderer uses the atlas, not old per-shape source images.
+# Keep unused original alternatives in the trial tree, but do not decode them.
+UNUSED_042={"pipe1.png","pipe3.png","pipe5.png","pipe7.png","pipe15.png","house_dry.png","house_wet.png","splash.png"}
+def digest(b):return hashlib.sha256(b).hexdigest()
+def limit(n,name):
+    if name in LIMITS.get(n,{}):return LIMITS[n][name]
+    if n in {"003","004"} and name.startswith("leader_"):return (192,256)
+    if n=="004" and name.startswith("car_"):return (540,540)
+    if n=="053":return (300,300)
+    if n=="075" and name.startswith("prop_"):return (270,270)
+    return None
+def main():
+    base["main"]()
+    source=base["source"];safe=base["safe_path"]
+    selected=[x for x in json.loads(source("04_PUZZLES/PACKAGE_MANIFESTS.json"))["packages"] if x["id"] in ADDITIONS]
+    assert len(selected)==7 and {x["id"] for x in selected}==set(ADDITIONS)
+    catalog=json.loads((OUT/"catalog.json").read_text(encoding="utf-8"))
+    audit=[]
+    for p in selected:
+        assert p["visibility"]=="normal"
+        files={}
+        for row in p["code"]+p["assets"]:
+            name=row["path"];b=source(name)
+            assert len(b)==row["bytes"] and digest(b)==row["sha256"],name
+            dest=OUT/safe(name)
+            if dest.exists():
+                assert dest.read_bytes()==b,"shared dependency mismatch: "+name
+            else:
+                dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(b)
+            files[name]=b
+        n=p["number"];images=[];derivatives=[];original_rgba=0
+        for name,b in files.items():
+            dest=OUT/safe(name)
+            if dest.suffix.lower() not in {".png",".jpg",".jpeg",".webp"}:continue
+            if n=="042" and dest.name in UNUSED_042:continue
+            with Image.open(dest) as im:
+                before=im.size;original_rgba+=before[0]*before[1]*4
+                cap=limit(n,dest.name)
+                if cap and (before[0]>cap[0] or before[1]>cap[1]):
+                    fmt=im.format
+                    # Keep original encoding and alpha; preserve aspect ratio.
+                    art=im.convert("RGB" if fmt=="JPEG" else "RGBA")
+                    art.thumbnail(cap,Image.Resampling.LANCZOS)
+                    opts={"quality":92} if fmt=="JPEG" else {"lossless":True,"method":4} if fmt=="WEBP" else {"optimize":True}
+                    art.save(dest,format=fmt,**opts)
+                    after=art.size
+                    derivatives.append({"path":name,"source_size":before,"display_size":after,"source_sha256":digest(b),"display_sha256":digest(dest.read_bytes()),"source_bytes":len(b),"display_bytes":dest.stat().st_size})
+                else:after=before
+            images.append({"path":name,"width":after[0],"height":after[1]})
+        estimate=sum(x["width"]*x["height"]*4 for x in images)
+        if estimate>12*1024*1024:raise ValueError(f"{p['id']} decoded estimate {estimate} exceeds 12 MiB; review art manually")
+        catalog.append({"id":p["id"],"title":ADDITIONS[p["id"]],"entry":p["entry"],"version":p["version"],"images":images,"decoded_estimate_bytes":estimate})
+        audit.append({"id":p["id"],"number":n,"verified_files":len(files),"original_rgba_estimate":original_rgba,"display_rgba_estimate":estimate,"derivatives":derivatives,"view_status":"donor unchanged; performance review pending"})
+    assert len(catalog)==10
+    (OUT/"catalog.json").write_text(json.dumps(catalog,ensure_ascii=False,indent=2),encoding="utf-8")
+    html=OUT/"index.html"
+    html.write_text(html.read_text(encoding="utf-8").replace("اختبار المحركات الثلاثة","اختبار عشرة ألغاز"),encoding="utf-8")
+    for f in OUT.rglob("*"):
+        if f.suffix in (".js",".mjs"):subprocess.run(["node","--check",str(f)],check=True)
+    (OUT/"batch10-evidence.json").write_text(json.dumps({"source":base["DONOR"],"approved_reference":"cca74cb57d097f9c8c1894fd6021a9596324f4c9","catalog_count":10,"new":audit,"status":"BUILD_ONLY","physical_iphone":"NOT_RUN"},ensure_ascii=False,indent=2),encoding="utf-8")
+    print("R07 staged 10 puzzles; approved three engine files unchanged.")
+if __name__=="__main__":main()
