@@ -1,0 +1,543 @@
+{
+  "station_id": "ml10_24",
+  "logical_runtime_id": "pz_ml10_24",
+  "name_ar": "فصل سلطة الكتابة",
+  "leader": "نهى",
+  "batch": "B08",
+  "workshop": "PHOENIX IV — SACRED FINAL ART",
+  "status": "READY_FOR_ENGINEERING_INTEGRATION_AND_OWNER_REVIEW",
+  "coordinate_system": "normalized_0_to_1_top_left_origin",
+  "preview_file": "PREVIEW/ml10_24_preview.png",
+  "assets": [
+    {
+      "asset_name": "icon",
+      "file_path": "ml10_24/icon.png",
+      "webp_path": "ml10_24/icon.webp",
+      "original_dimensions": {
+        "width": 1024,
+        "height": 1024
+      },
+      "transparency": true,
+      "alpha_verified": true,
+      "asset_type": "station_icon",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "visual_states": [
+        "default"
+      ],
+      "engine_state_binding": "station_badge:pz_ml10_24",
+      "sha256": "fc47a27f4c9a1c7128f46ed0280e1ded3bb77bc0c2fef46768cae795d88bf265",
+      "webp_sha256": "48fe51d84dbfe3443a84e47b13dad81eb026115ca14e586123939851e99ed825",
+      "bytes_png": 1376519,
+      "bytes_webp": 216028
+    },
+    {
+      "asset_name": "board_base",
+      "file_path": "ml10_24/board_base.png",
+      "webp_path": "ml10_24/board_base.webp",
+      "original_dimensions": {
+        "width": 1536,
+        "height": 2048
+      },
+      "transparency": false,
+      "alpha_verified": true,
+      "asset_type": "static_board",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "visual_states": [
+        "default_empty_mechanical_chassis"
+      ],
+      "engine_state_binding": "ml10_24 chassis; start=[7,0,0,0], goal=[0,3,0,0], support(s)===15",
+      "sha256": "ab14c1d5485ce2dec7cfec5b1ef838a5534f72b5cd078092bbed1b6387100ebc",
+      "webp_sha256": "2ff0406eb69e0541924b0ffd3bf2bb4e66e516adc3574487dc03e6428ae0c211",
+      "bytes_png": 4233522,
+      "bytes_webp": 342146,
+      "pivots_coordinate_map": [
+        {
+          "pivot_index": 0,
+          "bit": 1,
+          "center": {
+            "x": 0.207,
+            "y": 0.356
+          },
+          "diameter_w": 0.145
+        },
+        {
+          "pivot_index": 1,
+          "bit": 2,
+          "center": {
+            "x": 0.402,
+            "y": 0.356
+          },
+          "diameter_w": 0.145
+        },
+        {
+          "pivot_index": 2,
+          "bit": 4,
+          "center": {
+            "x": 0.598,
+            "y": 0.356
+          },
+          "diameter_w": 0.145
+        },
+        {
+          "pivot_index": 3,
+          "bit": 8,
+          "center": {
+            "x": 0.793,
+            "y": 0.356
+          },
+          "diameter_w": 0.145
+        }
+      ],
+      "collars_coordinate_map": [
+        {
+          "collar_index": 0,
+          "bit": 1,
+          "supports_pivots": [
+            0,
+            1
+          ],
+          "support_mask": 3,
+          "center": {
+            "x": 0.3045,
+            "y": 0.356
+          },
+          "rect": {
+            "x": 0.125,
+            "y": 0.285,
+            "w": 0.359,
+            "h": 0.142
+          }
+        },
+        {
+          "collar_index": 1,
+          "bit": 2,
+          "supports_pivots": [
+            1,
+            2
+          ],
+          "support_mask": 6,
+          "center": {
+            "x": 0.5,
+            "y": 0.356
+          },
+          "rect": {
+            "x": 0.32,
+            "y": 0.285,
+            "w": 0.359,
+            "h": 0.142
+          }
+        },
+        {
+          "collar_index": 2,
+          "bit": 4,
+          "supports_pivots": [
+            2,
+            3
+          ],
+          "support_mask": 12,
+          "center": {
+            "x": 0.6955,
+            "y": 0.356
+          },
+          "rect": {
+            "x": 0.516,
+            "y": 0.285,
+            "w": 0.359,
+            "h": 0.142
+          }
+        }
+      ],
+      "bridges_coordinate_map": [
+        {
+          "bridge_index": 0,
+          "bit": 1,
+          "supports_pivots": [
+            0,
+            2
+          ],
+          "support_mask": 5,
+          "blocked_by_collars_mask": 5,
+          "center": {
+            "x": 0.4025,
+            "y": 0.21
+          },
+          "rect": {
+            "x": 0.155,
+            "y": 0.145,
+            "w": 0.495,
+            "h": 0.13
+          }
+        },
+        {
+          "bridge_index": 1,
+          "bit": 2,
+          "supports_pivots": [
+            1,
+            3
+          ],
+          "support_mask": 10,
+          "blocked_by_collars_mask": 2,
+          "center": {
+            "x": 0.5975,
+            "y": 0.258
+          },
+          "rect": {
+            "x": 0.35,
+            "y": 0.193,
+            "w": 0.495,
+            "h": 0.13
+          }
+        }
+      ],
+      "long_brace_track_positions": [
+        {
+          "position": 0,
+          "label": "shelf_rest",
+          "support_mask": 0,
+          "center": {
+            "x": 0.235,
+            "y": 0.586
+          }
+        },
+        {
+          "position": 1,
+          "label": "pivots_1_2",
+          "support_mask": 3,
+          "center": {
+            "x": 0.412,
+            "y": 0.586
+          }
+        },
+        {
+          "position": 2,
+          "label": "pivots_2_3",
+          "support_mask": 6,
+          "center": {
+            "x": 0.588,
+            "y": 0.586
+          }
+        },
+        {
+          "position": 3,
+          "label": "pivots_3_4",
+          "support_mask": 12,
+          "center": {
+            "x": 0.765,
+            "y": 0.586
+          }
+        }
+      ],
+      "short_brace_track_positions": [
+        {
+          "position": 0,
+          "label": "shelf_rest",
+          "support_mask": 0,
+          "center": {
+            "x": 0.215,
+            "y": 0.728
+          }
+        },
+        {
+          "position": 1,
+          "label": "pivot_1",
+          "support_mask": 1,
+          "center": {
+            "x": 0.358,
+            "y": 0.728
+          }
+        },
+        {
+          "position": 2,
+          "label": "pivot_2",
+          "support_mask": 2,
+          "center": {
+            "x": 0.5,
+            "y": 0.728
+          }
+        },
+        {
+          "position": 3,
+          "label": "pivot_3",
+          "support_mask": 4,
+          "center": {
+            "x": 0.642,
+            "y": 0.728
+          }
+        },
+        {
+          "position": 4,
+          "label": "pivot_4",
+          "support_mask": 8,
+          "center": {
+            "x": 0.785,
+            "y": 0.728
+          }
+        }
+      ],
+      "support_indicators_coordinate_map": [
+        {
+          "pivot_index": 0,
+          "center": {
+            "x": 0.207,
+            "y": 0.465
+          },
+          "diameter_w": 0.068
+        },
+        {
+          "pivot_index": 1,
+          "center": {
+            "x": 0.402,
+            "y": 0.465
+          },
+          "diameter_w": 0.068
+        },
+        {
+          "pivot_index": 2,
+          "center": {
+            "x": 0.598,
+            "y": 0.465
+          },
+          "diameter_w": 0.068
+        },
+        {
+          "pivot_index": 3,
+          "center": {
+            "x": 0.793,
+            "y": 0.465
+          },
+          "diameter_w": 0.068
+        }
+      ]
+    },
+    {
+      "asset_name": "collar_locked",
+      "file_path": "ml10_24/collar_locked.png",
+      "webp_path": "ml10_24/collar_locked.webp",
+      "original_dimensions": {
+        "width": 1024,
+        "height": 576
+      },
+      "transparency": true,
+      "alpha_verified": true,
+      "asset_type": "movable_piece",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "visual_states": [
+        "locked_engaged"
+      ],
+      "engine_state_binding": "state[0] bit i == 1 (collars=[3,6,12])",
+      "sha256": "c9df1c45ea850a174374afc0b2fefb804e140d46655468998b1bc8b7ae66f3a0",
+      "webp_sha256": "c3513137ad5e40f7ccd2e436854e7678f1aff29d939b7e6aa58a1024bbb5e41e",
+      "bytes_png": 460011,
+      "bytes_webp": 82492
+    },
+    {
+      "asset_name": "collar_released",
+      "file_path": "ml10_24/collar_released.png",
+      "webp_path": "ml10_24/collar_released.webp",
+      "original_dimensions": {
+        "width": 1024,
+        "height": 576
+      },
+      "transparency": true,
+      "alpha_verified": true,
+      "asset_type": "movable_piece",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "visual_states": [
+        "released_open"
+      ],
+      "engine_state_binding": "state[0] bit i == 0",
+      "sha256": "f519109239b05070cf9e5d96f6413c3da11e2e43b2e97a4861fbf5c874e2f200",
+      "webp_sha256": "36a1f2b95b7f4402a47ca2f9a1f62593006258a191abcf1e6fdb10d68a1d46fc",
+      "bytes_png": 481203,
+      "bytes_webp": 83180
+    },
+    {
+      "asset_name": "bridge_engaged",
+      "file_path": "ml10_24/bridge_engaged.png",
+      "webp_path": "ml10_24/bridge_engaged.webp",
+      "original_dimensions": {
+        "width": 1024,
+        "height": 576
+      },
+      "transparency": true,
+      "alpha_verified": true,
+      "asset_type": "movable_piece",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "visual_states": [
+        "engaged_locked"
+      ],
+      "engine_state_binding": "state[1] bit i == 1 (bridges=[5,10])",
+      "sha256": "8eaa67496e30f1629c928e001e532ef3999aa747f780b3cd2a67f896c1d4d7b9",
+      "webp_sha256": "46e53ae1e3fee0775d6d241d4b264d3c53a9980e5eca09c835fa742a61809c51",
+      "bytes_png": 411362,
+      "bytes_webp": 73948
+    },
+    {
+      "asset_name": "bridge_disengaged",
+      "file_path": "ml10_24/bridge_disengaged.png",
+      "webp_path": "ml10_24/bridge_disengaged.webp",
+      "original_dimensions": {
+        "width": 1024,
+        "height": 576
+      },
+      "transparency": true,
+      "alpha_verified": true,
+      "asset_type": "movable_piece",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "visual_states": [
+        "disengaged_retracted"
+      ],
+      "engine_state_binding": "state[1] bit i == 0 (pixel-aligned with bridge_engaged)",
+      "sha256": "ea772f2fc2f86375f7b6c81fb5c7458fd749bd0f4c32ccfd51ad39ff26017a6c",
+      "webp_sha256": "5a2f8d9338277d4ece75518c60477adbfb4dadd466c463559c2e51a9989807df",
+      "bytes_png": 349494,
+      "bytes_webp": 57816
+    },
+    {
+      "asset_name": "brace_long",
+      "file_path": "ml10_24/brace_long.png",
+      "webp_path": "ml10_24/brace_long.webp",
+      "original_dimensions": {
+        "width": 1024,
+        "height": 512
+      },
+      "transparency": true,
+      "alpha_verified": true,
+      "asset_type": "movable_piece",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "visual_states": [
+        "pos_0_shelf",
+        "pos_1_p12",
+        "pos_2_p23",
+        "pos_3_p34"
+      ],
+      "engine_state_binding": "state[2] in [0..3], masks=[0,3,6,12]",
+      "sha256": "17e3cb78c29187dfbc98344bfa0d61ad6893ac45f05af43fbefdeae28b3e0722",
+      "webp_sha256": "a214c1f595eb9bd5dad82b6b66a5a7d7c0f13d958a7cab3c1f748ea69e9a6e6a",
+      "bytes_png": 326584,
+      "bytes_webp": 55720
+    },
+    {
+      "asset_name": "brace_short",
+      "file_path": "ml10_24/brace_short.png",
+      "webp_path": "ml10_24/brace_short.webp",
+      "original_dimensions": {
+        "width": 512,
+        "height": 512
+      },
+      "transparency": true,
+      "alpha_verified": true,
+      "asset_type": "movable_piece",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "visual_states": [
+        "pos_0_shelf",
+        "pos_1_p1",
+        "pos_2_p2",
+        "pos_3_p3",
+        "pos_4_p4"
+      ],
+      "engine_state_binding": "state[3] in [0..4], masks=[0,1,2,4,8]",
+      "sha256": "b62f0cf573727d415e104af14e0da9abe9298e113d1016443434f3565b7e87c0",
+      "webp_sha256": "716ca7fcb7b13e077fa0c798f4b8836e900279a8105aa2e8ca52f352e3bb18ef",
+      "bytes_png": 271509,
+      "bytes_webp": 47282
+    },
+    {
+      "asset_name": "pivot_axis",
+      "file_path": "ml10_24/pivot_axis.png",
+      "webp_path": "ml10_24/pivot_axis.webp",
+      "original_dimensions": {
+        "width": 512,
+        "height": 512
+      },
+      "transparency": true,
+      "alpha_verified": true,
+      "asset_type": "interactive_structure",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "visual_states": [
+        "supported",
+        "unsupported"
+      ],
+      "engine_state_binding": "4 mechanical axes (bits 1,2,4,8); all 4 must remain supported (mask===15)",
+      "sha256": "04dd3b636da4ab96ce3ac5ec1efb92be380e8781b6fa2bd3db7469a6d8f70485",
+      "webp_sha256": "ed4cc1adccee7650894007f4f4f54972307d199b1aa1a8ae7d78b33882414a0e",
+      "bytes_png": 472579,
+      "bytes_webp": 87086
+    },
+    {
+      "asset_name": "support_indicator_on",
+      "file_path": "ml10_24/support_indicator_on.png",
+      "webp_path": "ml10_24/support_indicator_on.webp",
+      "original_dimensions": {
+        "width": 256,
+        "height": 256
+      },
+      "transparency": true,
+      "alpha_verified": true,
+      "asset_type": "status_indicator",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "visual_states": [
+        "supported_on"
+      ],
+      "engine_state_binding": "(support(state) & (1<<pivot)) !== 0",
+      "sha256": "12fd5c5ae4f3d9e0788832a1ccc2842ce181fcb125e5c795f6ebc1c09564dcbc",
+      "webp_sha256": "e9acabfd33ddbb8ea6b881a3a4eab8053a0ce23c64cae30b7116c5c02397517d",
+      "bytes_png": 118145,
+      "bytes_webp": 24830
+    },
+    {
+      "asset_name": "support_indicator_off",
+      "file_path": "ml10_24/support_indicator_off.png",
+      "webp_path": "ml10_24/support_indicator_off.webp",
+      "original_dimensions": {
+        "width": 256,
+        "height": 256
+      },
+      "transparency": true,
+      "alpha_verified": true,
+      "asset_type": "status_indicator",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "visual_states": [
+        "unsupported_off"
+      ],
+      "engine_state_binding": "(support(state) & (1<<pivot)) === 0 (pixel-aligned with support_indicator_on)",
+      "sha256": "fd28158d0c0cd11866fe0898edeaf3f0a0cf765637d305f40b847e1cbebc2c27",
+      "webp_sha256": "f85bcf7d4e99f32dd072f8c24e97415c0e06edec8fec1d2a1814be05391841ac",
+      "bytes_png": 107825,
+      "bytes_webp": 21778
+    }
+  ]
+}

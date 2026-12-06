@@ -1,0 +1,37 @@
+{
+  "station_id": "ml10_16",
+  "logical_runtime_id": "pz_ml10_16",
+  "name_ar": "إذن الرحلة الأخيرة",
+  "leader": "ورد",
+  "batch": "B05",
+  "workshop": "PHOENIX IV — SACRED FINAL ART",
+  "status": "READY_FOR_ENGINEERING_INTEGRATION_AND_OWNER_REVIEW",
+  "coordinate_system": "normalized_0_to_1_top_left_origin",
+  "preview_file": "PREVIEW/ml10_16_preview.png",
+  "assets": [
+    {
+      "asset_name": "icon",
+      "file_path": "ml10_16/icon.png",
+      "webp_path": "ml10_16/icon.webp",
+      "original_dimensions": {
+        "width": 1024,
+        "height": 1024
+      },
+      "transparency": true,
+      "alpha_verified": true,
+      "asset_type": "station_icon",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "visual_states": [
+        "default"
+      ],
+      "engine_state_binding": "station_badge:pz_ml10_16 (preserves accepted shipping_card, dock, stamp)",
+      "sha256": "a9c43ffbeff81874adec891ad566c22470be8c7437ce44f480a47a8f5846c0fc",
+      "webp_sha256": "6b35728a7971025d11793dec1812aefc5344023364ad658459a03fba49bfc1f2",
+      "bytes_png": 1016382,
+      "bytes_webp": 145028
+    }
+  ]
+}

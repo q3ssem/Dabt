@@ -6,6 +6,11 @@ import {receivers} from '../../../ATHRAN_LOCK/workshops/B08/src/logic/level.mjs'
 import {projectCharacter} from '../../../ATHRAN_LOCK/workshops/B08/src/character-state.mjs';
 import {mountCharacter} from '../../../ATHRAN_LOCK/workshops/B08/src/character-view.mjs';
 import {createRoot, tools, arNum} from './ui.mjs';
+import {P4_ML10_24} from './phoenix4-contracts.mjs';
+// PHOENIX IV art (REUSE, bound 2026-12-06). Not bound: board_bg 23 (REVIEW: drawn links between towers
+// that no rule defines), tower_selected / tower_failed (no matching UI/rule state shown to the player).
+const p4 = (sid, name) => new URL(`../art/phoenix4/${sid}/${name}`, import.meta.url).href;
+const PIECES = ['piece_star', 'piece_crescent', 'piece_wave', 'piece_branch', 'piece_shell'];
 
 const B08 = new URL('../../../ATHRAN_LOCK/workshops/B08/', import.meta.url);
 let chars = null, resolved = null;
@@ -37,25 +42,36 @@ export function mountB08View(target, sid, {signal}) {
     board.append(el('div', {class: 'gx-row gx-wrap', role: 'group', 'aria-label': 'الرُّقُم'},
       ...symbols.map((name, i) => {
         const b = el('button', {type: 'button', class: 'gx-token', 'aria-pressed': picked === i, 'data-testid': `fragment-${i}`},
-          el('strong', {text: name}), el('small', {text: `${arNum(used(i))}/${arNum(2)}`}));
+          el('img', {src: p4('ml10_23', PIECES[i] + '.webp'), alt: '', class: 'gx-p4tablet', draggable: false}), el('strong', {text: name}), el('small', {text: `${arNum(used(i))}/${arNum(2)}`}));
         b.addEventListener('click', () => { picked = i; paint(); }, {signal});
         return b;
       }),
       (() => { const b = el('button', {type: 'button', class: 'gx-token', 'aria-pressed': picked === null, 'data-testid': 'erase', text: 'إزالة'});
         b.addEventListener('click', () => { picked = null; paint(); }, {signal}); return b; })()));
     const towers = el('div', {class: 'gx-towers'});
-    s.forEach((shelves, t) => towers.append(el('div', {class: 'gx-tower'}, el('h3', {text: `البرج ${arNum(t + 1)}`}),
-      ...shelves.map((v, slot) => button(v === null ? 'رف فارغ' : symbols[v], () => ({type: 'place', tower: t, slot, fragment: picked}),
+    s.forEach((shelves, t) => towers.append(el('div', {class: 'gx-tower'}, el('img', {src: p4('ml10_23', 'tower_normal.webp'), alt: '', class: 'gx-p4tower', draggable: false}), el('h3', {text: `البرج ${arNum(t + 1)}`}),
+      ...shelves.map((v, slot) => button(v === null ? 'رف فارغ' : [el('img', {src: p4('ml10_23', PIECES[v] + '.webp'), alt: '', class: 'gx-p4tablet-sm', draggable: false}), el('span', {text: symbols[v]})], () => ({type: 'place', tower: t, slot, fragment: picked}),
         {class: 'gx-shelf' + (v === null ? '' : ' is-filled'), 'data-testid': `tower-${t}-${slot}`,
           'aria-label': `البرج ${t + 1}، الرف ${slot + 1}: ${v === null ? 'فارغ' : symbols[v]}`})))));
     board.append(towers);
     board.append(el('details', {class: 'gx-clues', open: true}, el('summary', {text: 'المكتبات الخمس'}),
-      el('ol', {}, ...receivers.map(r => el('li', {text: `تستقبل من الأبراج ${r.towers.map(x => arNum(x + 1)).join('، ')} وتحتاج ${r.fragments.map(x => symbols[x]).join(' و')}`})))));
+      el('ol', {class: 'gx-libraries'}, ...receivers.map(r => el('li', {}, el('img', {src: p4('ml10_23', 'library_node.webp'), alt: '', class: 'gx-p4lib', draggable: false}), el('span', {text: `تستقبل من الأبراج ${r.towers.map(x => arNum(x + 1)).join('، ')} وتحتاج ${r.fragments.map(x => symbols[x]).join(' و')}`}))))));
   }
 
   function render24(s) {
     const [c, b, l, q] = s;
     board.append(el('p', {class: 'gx-rule', text: 'الهدف: فصل الأطواق الثلاثة، وتركيب الوصلتين، وبقاء الدعامتين على الرف. يجب أن تبقى النقاط الأربع مدعومة بعد كل حركة. الوصلة ١ تتطلب فصل الطوقين ١ و٣، والوصلة ٢ تتطلب فصل الطوق ٢، والدعامتان لا تتداخلان.'}));
+    // PHOENIX IV mechanism: shows the engine state only (pointer-events none). Its painted pieces overlap
+    // (collar zones share pivots), so the controls stay as separate labelled buttons below.
+    const M = P4_ML10_24, mech = el('div', {class: 'gx-p4board gx-p4board24', dir: 'ltr', 'aria-hidden': 'true', style: `background-image:url("${p4('ml10_24', 'board_base.webp')}")`});
+    const at = (cx, cy, w, ratio) => `left:${(cx - w / 2) * 100}%;top:${(cy - w * ratio * 0.75 / 2) * 100}%;width:${w * 100}%`;
+    M.bridges_coordinate_map.forEach((g, i) => mech.append(el('img', {src: p4('ml10_24', b & (1 << i) ? 'bridge_engaged.webp' : 'bridge_disengaged.webp'), alt: '', class: 'gx-p4piece', style: `left:${g.rect.x * 100}%;top:${g.rect.y * 100}%;width:${g.rect.w * 100}%`})));
+    M.pivots_coordinate_map.forEach(g => mech.append(el('img', {src: p4('ml10_24', 'pivot_axis.webp'), alt: '', class: 'gx-p4piece', style: at(g.center.x, g.center.y, g.diameter_w, 1)})));
+    M.collars_coordinate_map.forEach((g, i) => mech.append(el('img', {src: p4('ml10_24', c & (1 << i) ? 'collar_locked.webp' : 'collar_released.webp'), alt: '', class: 'gx-p4piece', style: `left:${g.rect.x * 100}%;top:${g.rect.y * 100}%;width:${g.rect.w * 100}%`})));
+    M.pivots_coordinate_map.forEach((g, i) => mech.append(el('img', {src: p4('ml10_24', support(s) & (1 << i) ? 'support_indicator_on.webp' : 'support_indicator_off.webp'), alt: '', class: 'gx-p4piece', style: at(g.center.x, g.center.y + 0.11, 0.06, 1)})));
+    { const g = M.long_brace_track_positions[l]; mech.append(el('img', {src: p4('ml10_24', 'brace_long.webp'), alt: '', class: 'gx-p4piece', style: at(g.center.x, g.center.y, 0.26, 0.5)})); }
+    { const g = M.short_brace_track_positions[q]; mech.append(el('img', {src: p4('ml10_24', 'brace_short.webp'), alt: '', class: 'gx-p4piece', style: at(g.center.x, g.center.y, 0.12, 1)})); }
+    board.append(mech);
     board.append(el('div', {class: 'gx-pivots', role: 'img', 'aria-label': `نقاط الارتكاز المدعومة: ${supportList(support(s))}`},
       ...PIVOTS(support(s)).map((on, i) => el('span', {class: on ? 'is-on' : 'is-off', text: `ارتكاز ${arNum(i + 1)}`}))));
     const group = (title, items) => el('div', {class: 'gx-part'}, el('h3', {text: title}), el('div', {class: 'gx-row gx-wrap'}, ...items));

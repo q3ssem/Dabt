@@ -1,0 +1,403 @@
+{
+  "station_id": "ml10_14",
+  "logical_runtime_id": "pz_ml10_14",
+  "name_ar": "محاكاة الشاهد الغائب",
+  "leader": "ورد",
+  "batch": "B05",
+  "workshop": "PHOENIX IV — SACRED FINAL ART",
+  "status": "READY_FOR_ENGINEERING_INTEGRATION_AND_OWNER_REVIEW",
+  "coordinate_system": "normalized_0_to_1_top_left_origin",
+  "preview_file": "PREVIEW/ml10_14_preview.png",
+  "assets": [
+    {
+      "asset_name": "projection_frame",
+      "file_path": "ml10_14/projection_frame.png",
+      "webp_path": "ml10_14/projection_frame.webp",
+      "original_dimensions": {
+        "width": 1024,
+        "height": 1024
+      },
+      "transparency": true,
+      "alpha_verified": true,
+      "asset_type": "static_overlay_frame",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "visual_states": [
+        "default_3x3_top_projection"
+      ],
+      "engine_state_binding": "project(cells)[0] plane (x,y) 3x3",
+      "sha256": "daca1a4ae39f762f0caa9b9f6afa7ce96abaa5d5228424f6927d033c5bdff792",
+      "webp_sha256": "696010507a0a58bf04a27bff02c48eb5277e3ee005ccd93714c9db77246f69f8",
+      "bytes_png": 1211696,
+      "bytes_webp": 191642,
+      "aperture_rect_normalized": {
+        "x": 0.2197,
+        "y": 0.2129,
+        "w": 0.5576,
+        "h": 0.5596
+      },
+      "grid_dimensions": {
+        "cols": 3,
+        "rows": 3
+      }
+    },
+    {
+      "asset_name": "projection_frame_3x2",
+      "file_path": "ml10_14/projection_frame_3x2.png",
+      "webp_path": "ml10_14/projection_frame_3x2.webp",
+      "original_dimensions": {
+        "width": 1200,
+        "height": 800
+      },
+      "transparency": true,
+      "alpha_verified": true,
+      "asset_type": "static_overlay_frame",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "visual_states": [
+        "default_3x2_front_and_side_projections"
+      ],
+      "engine_state_binding": "project(cells)[1] plane (x,z) 3x2 and project(cells)[2] plane (y,z) 3x2",
+      "sha256": "73ebade3d146e9d8060ff6464c675b82a8f53d3bc8ec602eb92891b10e46c201",
+      "webp_sha256": "ffcb3a73f42d3c1a48fd4a7bf9e6eafa28deb2fc4d57ccade8a5d6c9a9094c19",
+      "bytes_png": 1063574,
+      "bytes_webp": 156684,
+      "aperture_rect_normalized": {
+        "x": 0.2233,
+        "y": 0.2638,
+        "w": 0.5542,
+        "h": 0.4712
+      },
+      "grid_dimensions": {
+        "cols": 3,
+        "rows": 2
+      }
+    },
+    {
+      "asset_name": "layer_base",
+      "file_path": "ml10_14/layer_base.png",
+      "webp_path": "ml10_14/layer_base.webp",
+      "original_dimensions": {
+        "width": 1536,
+        "height": 2048
+      },
+      "transparency": false,
+      "alpha_verified": true,
+      "asset_type": "static_board",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "visual_states": [
+        "empty_two_layer_3x3_base"
+      ],
+      "engine_state_binding": "state.cells in 3x3x2 (z=0 lower layer, z=1 upper layer, max 10 blocks)",
+      "sha256": "4b4d37115e4526a8e24dee1405542f0b0cf9470ce291c422955d0ee097c386ab",
+      "webp_sha256": "a32caf1cf1f7c8b49f1a6d9bacd5a12131e255af60b9f185a5db09c9734b0d00",
+      "bytes_png": 4186166,
+      "bytes_webp": 330110,
+      "hit_zones_normalized": {
+        "upper_layer_z1": {
+          "plinth_rect": {
+            "x": 0.0,
+            "y": 0.0781,
+            "w": 0.9993,
+            "h": 0.3984
+          },
+          "cells": [
+            {
+              "x": 0,
+              "y": 0,
+              "rect": {
+                "x": 0.1207,
+                "y": 0.1263,
+                "w": 0.2316,
+                "h": 0.0923
+              },
+              "center": {
+                "x": 0.2365,
+                "y": 0.1724
+              }
+            },
+            {
+              "x": 1,
+              "y": 0,
+              "rect": {
+                "x": 0.3839,
+                "y": 0.1263,
+                "w": 0.2316,
+                "h": 0.0923
+              },
+              "center": {
+                "x": 0.4997,
+                "y": 0.1724
+              }
+            },
+            {
+              "x": 2,
+              "y": 0,
+              "rect": {
+                "x": 0.647,
+                "y": 0.1263,
+                "w": 0.2316,
+                "h": 0.0923
+              },
+              "center": {
+                "x": 0.7628,
+                "y": 0.1724
+              }
+            },
+            {
+              "x": 0,
+              "y": 1,
+              "rect": {
+                "x": 0.1207,
+                "y": 0.2312,
+                "w": 0.2316,
+                "h": 0.0923
+              },
+              "center": {
+                "x": 0.2365,
+                "y": 0.2773
+              }
+            },
+            {
+              "x": 1,
+              "y": 1,
+              "rect": {
+                "x": 0.3839,
+                "y": 0.2312,
+                "w": 0.2316,
+                "h": 0.0923
+              },
+              "center": {
+                "x": 0.4997,
+                "y": 0.2773
+              }
+            },
+            {
+              "x": 2,
+              "y": 1,
+              "rect": {
+                "x": 0.647,
+                "y": 0.2312,
+                "w": 0.2316,
+                "h": 0.0923
+              },
+              "center": {
+                "x": 0.7628,
+                "y": 0.2773
+              }
+            },
+            {
+              "x": 0,
+              "y": 2,
+              "rect": {
+                "x": 0.1207,
+                "y": 0.3361,
+                "w": 0.2316,
+                "h": 0.0923
+              },
+              "center": {
+                "x": 0.2365,
+                "y": 0.3823
+              }
+            },
+            {
+              "x": 1,
+              "y": 2,
+              "rect": {
+                "x": 0.3839,
+                "y": 0.3361,
+                "w": 0.2316,
+                "h": 0.0923
+              },
+              "center": {
+                "x": 0.4997,
+                "y": 0.3823
+              }
+            },
+            {
+              "x": 2,
+              "y": 2,
+              "rect": {
+                "x": 0.647,
+                "y": 0.3361,
+                "w": 0.2316,
+                "h": 0.0923
+              },
+              "center": {
+                "x": 0.7628,
+                "y": 0.3823
+              }
+            }
+          ]
+        },
+        "lower_layer_z0": {
+          "plinth_rect": {
+            "x": 0.0,
+            "y": 0.5249,
+            "w": 0.9993,
+            "h": 0.3984
+          },
+          "cells": [
+            {
+              "x": 0,
+              "y": 0,
+              "rect": {
+                "x": 0.1207,
+                "y": 0.573,
+                "w": 0.2316,
+                "h": 0.0923
+              },
+              "center": {
+                "x": 0.2365,
+                "y": 0.6192
+              }
+            },
+            {
+              "x": 1,
+              "y": 0,
+              "rect": {
+                "x": 0.3839,
+                "y": 0.573,
+                "w": 0.2316,
+                "h": 0.0923
+              },
+              "center": {
+                "x": 0.4997,
+                "y": 0.6192
+              }
+            },
+            {
+              "x": 2,
+              "y": 0,
+              "rect": {
+                "x": 0.647,
+                "y": 0.573,
+                "w": 0.2316,
+                "h": 0.0923
+              },
+              "center": {
+                "x": 0.7628,
+                "y": 0.6192
+              }
+            },
+            {
+              "x": 0,
+              "y": 1,
+              "rect": {
+                "x": 0.1207,
+                "y": 0.678,
+                "w": 0.2316,
+                "h": 0.0923
+              },
+              "center": {
+                "x": 0.2365,
+                "y": 0.7241
+              }
+            },
+            {
+              "x": 1,
+              "y": 1,
+              "rect": {
+                "x": 0.3839,
+                "y": 0.678,
+                "w": 0.2316,
+                "h": 0.0923
+              },
+              "center": {
+                "x": 0.4997,
+                "y": 0.7241
+              }
+            },
+            {
+              "x": 2,
+              "y": 1,
+              "rect": {
+                "x": 0.647,
+                "y": 0.678,
+                "w": 0.2316,
+                "h": 0.0923
+              },
+              "center": {
+                "x": 0.7628,
+                "y": 0.7241
+              }
+            },
+            {
+              "x": 0,
+              "y": 2,
+              "rect": {
+                "x": 0.1207,
+                "y": 0.7829,
+                "w": 0.2316,
+                "h": 0.0923
+              },
+              "center": {
+                "x": 0.2365,
+                "y": 0.829
+              }
+            },
+            {
+              "x": 1,
+              "y": 2,
+              "rect": {
+                "x": 0.3839,
+                "y": 0.7829,
+                "w": 0.2316,
+                "h": 0.0923
+              },
+              "center": {
+                "x": 0.4997,
+                "y": 0.829
+              }
+            },
+            {
+              "x": 2,
+              "y": 2,
+              "rect": {
+                "x": 0.647,
+                "y": 0.7829,
+                "w": 0.2316,
+                "h": 0.0923
+              },
+              "center": {
+                "x": 0.7628,
+                "y": 0.829
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "asset_name": "icon",
+      "file_path": "ml10_14/icon.png",
+      "webp_path": "ml10_14/icon.webp",
+      "original_dimensions": {
+        "width": 1024,
+        "height": 1024
+      },
+      "transparency": true,
+      "alpha_verified": true,
+      "asset_type": "station_icon",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "visual_states": [
+        "default"
+      ],
+      "engine_state_binding": "station_badge:pz_ml10_14",
+      "sha256": "1bcc24fd4be6b75f6a9f8765413563bb6095087532d37bd93717d067c62ca129",
+      "webp_sha256": "0ac40659e92a02b6f3b358fcfdfd592c585c4034718c1dde4b70443714fc78fd",
+      "bytes_png": 1003233,
+      "bytes_webp": 165946
+    }
+  ]
+}

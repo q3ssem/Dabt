@@ -1,0 +1,620 @@
+{
+  "station_id": "ml10_23",
+  "logical_runtime_id": "pz_ml10_23",
+  "name_ar": "شبكة المكتبات الخمس",
+  "leader": "ورد",
+  "batch": "B08",
+  "workshop": "PHOENIX IV — SACRED FINAL ART",
+  "status": "READY_FOR_ENGINEERING_INTEGRATION_AND_OWNER_REVIEW",
+  "coordinate_system": "normalized_0_to_1_top_left_origin",
+  "preview_file": "PREVIEW/ml10_23_preview.png",
+  "assets": [
+    {
+      "asset_name": "icon",
+      "file_path": "ml10_23/icon.png",
+      "webp_path": "ml10_23/icon.webp",
+      "original_dimensions": {
+        "width": 1024,
+        "height": 1024
+      },
+      "transparency": true,
+      "alpha_verified": true,
+      "asset_type": "station_icon",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "visual_states": [
+        "default"
+      ],
+      "engine_state_binding": "station_badge:pz_ml10_23",
+      "sha256": "818e9d7b210ae3924f455fbe07be209d17ee305dc9c4c074e10c34d87277a528",
+      "webp_sha256": "9feacb46b42bbe9e9485da3f891369a7b38a44ba0bb48de767c3d06806970e42",
+      "bytes_png": 1283551,
+      "bytes_webp": 225426
+    },
+    {
+      "asset_name": "board_bg",
+      "file_path": "ml10_23/board_bg.png",
+      "webp_path": "ml10_23/board_bg.webp",
+      "original_dimensions": {
+        "width": 1536,
+        "height": 2048
+      },
+      "transparency": false,
+      "alpha_verified": true,
+      "asset_type": "static_board",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "visual_states": [
+        "default_empty_archipelago_board"
+      ],
+      "engine_state_binding": "ml10_23 backdrop (5 tower pedestals + 5 library receiver strip, no solution tablets baked)",
+      "sha256": "b1be5d4b2b62f3940b11ce12dd456748ba47b5f18cf7237e12164ee0f2d99d8b",
+      "webp_sha256": "b391a2a12d9a4aec1d930d2563e53e1cb169f1d253521452c2f20e75333fa59f",
+      "bytes_png": 4050210,
+      "bytes_webp": 283572,
+      "towers_coordinate_map": [
+        {
+          "tower_index": 0,
+          "anchor": {
+            "x": 0.265,
+            "y": 0.235
+          },
+          "render_box": {
+            "x": 0.145,
+            "y": 0.055,
+            "w": 0.24,
+            "h": 0.24
+          },
+          "slots_board_normalized": [
+            {
+              "slot_index": 0,
+              "x": 0.2386,
+              "y": 0.1222,
+              "w": 0.0528,
+              "h": 0.0456
+            },
+            {
+              "slot_index": 1,
+              "x": 0.2386,
+              "y": 0.187,
+              "w": 0.0528,
+              "h": 0.0456
+            }
+          ]
+        },
+        {
+          "tower_index": 1,
+          "anchor": {
+            "x": 0.735,
+            "y": 0.235
+          },
+          "render_box": {
+            "x": 0.615,
+            "y": 0.055,
+            "w": 0.24,
+            "h": 0.24
+          },
+          "slots_board_normalized": [
+            {
+              "slot_index": 0,
+              "x": 0.7086,
+              "y": 0.1222,
+              "w": 0.0528,
+              "h": 0.0456
+            },
+            {
+              "slot_index": 1,
+              "x": 0.7086,
+              "y": 0.187,
+              "w": 0.0528,
+              "h": 0.0456
+            }
+          ]
+        },
+        {
+          "tower_index": 2,
+          "anchor": {
+            "x": 0.5,
+            "y": 0.44
+          },
+          "render_box": {
+            "x": 0.38,
+            "y": 0.26,
+            "w": 0.24,
+            "h": 0.24
+          },
+          "slots_board_normalized": [
+            {
+              "slot_index": 0,
+              "x": 0.4736,
+              "y": 0.3272,
+              "w": 0.0528,
+              "h": 0.0456
+            },
+            {
+              "slot_index": 1,
+              "x": 0.4736,
+              "y": 0.392,
+              "w": 0.0528,
+              "h": 0.0456
+            }
+          ]
+        },
+        {
+          "tower_index": 3,
+          "anchor": {
+            "x": 0.265,
+            "y": 0.65
+          },
+          "render_box": {
+            "x": 0.145,
+            "y": 0.47,
+            "w": 0.24,
+            "h": 0.24
+          },
+          "slots_board_normalized": [
+            {
+              "slot_index": 0,
+              "x": 0.2386,
+              "y": 0.5372,
+              "w": 0.0528,
+              "h": 0.0456
+            },
+            {
+              "slot_index": 1,
+              "x": 0.2386,
+              "y": 0.602,
+              "w": 0.0528,
+              "h": 0.0456
+            }
+          ]
+        },
+        {
+          "tower_index": 4,
+          "anchor": {
+            "x": 0.735,
+            "y": 0.65
+          },
+          "render_box": {
+            "x": 0.615,
+            "y": 0.47,
+            "w": 0.24,
+            "h": 0.24
+          },
+          "slots_board_normalized": [
+            {
+              "slot_index": 0,
+              "x": 0.7086,
+              "y": 0.5372,
+              "w": 0.0528,
+              "h": 0.0456
+            },
+            {
+              "slot_index": 1,
+              "x": 0.7086,
+              "y": 0.602,
+              "w": 0.0528,
+              "h": 0.0456
+            }
+          ]
+        }
+      ],
+      "libraries_coordinate_map": [
+        {
+          "library_index": 0,
+          "towers": [
+            0,
+            2,
+            3
+          ],
+          "fragments": [
+            0,
+            2
+          ],
+          "anchor": {
+            "x": 0.16,
+            "y": 0.875
+          },
+          "rect": {
+            "x": 0.095,
+            "y": 0.815,
+            "w": 0.13,
+            "h": 0.115
+          }
+        },
+        {
+          "library_index": 1,
+          "towers": [
+            0,
+            2,
+            3,
+            4
+          ],
+          "fragments": [
+            0,
+            3
+          ],
+          "anchor": {
+            "x": 0.33,
+            "y": 0.875
+          },
+          "rect": {
+            "x": 0.265,
+            "y": 0.815,
+            "w": 0.13,
+            "h": 0.115
+          }
+        },
+        {
+          "library_index": 2,
+          "towers": [
+            0,
+            1,
+            2,
+            4
+          ],
+          "fragments": [
+            0,
+            3
+          ],
+          "anchor": {
+            "x": 0.5,
+            "y": 0.875
+          },
+          "rect": {
+            "x": 0.435,
+            "y": 0.815,
+            "w": 0.13,
+            "h": 0.115
+          }
+        },
+        {
+          "library_index": 3,
+          "towers": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "fragments": [
+            2,
+            4
+          ],
+          "anchor": {
+            "x": 0.67,
+            "y": 0.875
+          },
+          "rect": {
+            "x": 0.605,
+            "y": 0.815,
+            "w": 0.13,
+            "h": 0.115
+          }
+        },
+        {
+          "library_index": 4,
+          "towers": [
+            0,
+            1,
+            3,
+            4
+          ],
+          "fragments": [
+            1,
+            3
+          ],
+          "anchor": {
+            "x": 0.84,
+            "y": 0.875
+          },
+          "rect": {
+            "x": 0.775,
+            "y": 0.815,
+            "w": 0.13,
+            "h": 0.115
+          }
+        }
+      ]
+    },
+    {
+      "asset_name": "tower_normal",
+      "file_path": "ml10_23/tower_normal.png",
+      "webp_path": "ml10_23/tower_normal.webp",
+      "original_dimensions": {
+        "width": 768,
+        "height": 1024
+      },
+      "transparency": true,
+      "alpha_verified": true,
+      "asset_type": "interactive_structure",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.88
+      },
+      "visual_states": [
+        "normal",
+        "selected",
+        "failed"
+      ],
+      "engine_state_binding": "tower[0..4] normal active state",
+      "sha256": "065f694691533cabd49cf156d14e4596943dfce36819b53b4d68c7d660493d5d",
+      "webp_sha256": "3122fb1c396210a03c93eb7c339fa773e76851bfe4a0ea6104018510647aac1c",
+      "bytes_png": 560917,
+      "bytes_webp": 99234,
+      "local_shelf_slots_normalized": [
+        {
+          "slot_index": 0,
+          "label": "upper_shelf",
+          "rect": {
+            "x": 0.39,
+            "y": 0.28,
+            "w": 0.22,
+            "h": 0.19
+          }
+        },
+        {
+          "slot_index": 1,
+          "label": "lower_shelf",
+          "rect": {
+            "x": 0.39,
+            "y": 0.55,
+            "w": 0.22,
+            "h": 0.19
+          }
+        }
+      ]
+    },
+    {
+      "asset_name": "tower_selected",
+      "file_path": "ml10_23/tower_selected.png",
+      "webp_path": "ml10_23/tower_selected.webp",
+      "original_dimensions": {
+        "width": 768,
+        "height": 1024
+      },
+      "transparency": true,
+      "alpha_verified": true,
+      "asset_type": "interactive_structure_state",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.88
+      },
+      "visual_states": [
+        "selected"
+      ],
+      "engine_state_binding": "tower[0..4] selected focus state (pixel-aligned with tower_normal)",
+      "sha256": "c155823c3b73e1b6cb50e93a3fcc7dee2ad73ee6a4574af15c7ea6d027ff69fa",
+      "webp_sha256": "052a162d4c2d34d27c2635da756b81fdb6e6f0000119f4eac05e4266f347c57e",
+      "bytes_png": 573793,
+      "bytes_webp": 117076,
+      "local_shelf_slots_normalized": [
+        {
+          "slot_index": 0,
+          "label": "upper_shelf",
+          "rect": {
+            "x": 0.39,
+            "y": 0.28,
+            "w": 0.22,
+            "h": 0.19
+          }
+        },
+        {
+          "slot_index": 1,
+          "label": "lower_shelf",
+          "rect": {
+            "x": 0.39,
+            "y": 0.55,
+            "w": 0.22,
+            "h": 0.19
+          }
+        }
+      ]
+    },
+    {
+      "asset_name": "tower_failed",
+      "file_path": "ml10_23/tower_failed.png",
+      "webp_path": "ml10_23/tower_failed.webp",
+      "original_dimensions": {
+        "width": 768,
+        "height": 1024
+      },
+      "transparency": true,
+      "alpha_verified": true,
+      "asset_type": "interactive_structure_state",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.88
+      },
+      "visual_states": [
+        "failed"
+      ],
+      "engine_state_binding": "networkFailure(state).failed tower offline state (pixel-aligned with tower_normal)",
+      "sha256": "85347e1c59a8d7a729cfa63eb52f18d346e27a91ddad66acfb4924c649a0292f",
+      "webp_sha256": "085b2542ca331232ca2d8e380ee811f8ac802a2d4a0d799479f34b7238867e14",
+      "bytes_png": 526292,
+      "bytes_webp": 90038,
+      "local_shelf_slots_normalized": [
+        {
+          "slot_index": 0,
+          "label": "upper_shelf",
+          "rect": {
+            "x": 0.39,
+            "y": 0.28,
+            "w": 0.22,
+            "h": 0.19
+          }
+        },
+        {
+          "slot_index": 1,
+          "label": "lower_shelf",
+          "rect": {
+            "x": 0.39,
+            "y": 0.55,
+            "w": 0.22,
+            "h": 0.19
+          }
+        }
+      ]
+    },
+    {
+      "asset_name": "piece_star",
+      "file_path": "ml10_23/piece_star.png",
+      "webp_path": "ml10_23/piece_star.webp",
+      "original_dimensions": {
+        "width": 512,
+        "height": 512
+      },
+      "transparency": true,
+      "alpha_verified": true,
+      "asset_type": "movable_piece",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "visual_states": [
+        "in_tray",
+        "placed_on_shelf",
+        "selected"
+      ],
+      "engine_state_binding": "fragment=0 (نجمة), max 2 copies across 10 shelves",
+      "sha256": "be4b9ac4984824d262b6617978d6daa2583256de5cfdc06400899532c126dab8",
+      "webp_sha256": "7e986fb0fdd0bfce2105a822f0317842d0770ce2eced6b099c8122797634bd3f",
+      "bytes_png": 382961,
+      "bytes_webp": 66310
+    },
+    {
+      "asset_name": "piece_crescent",
+      "file_path": "ml10_23/piece_crescent.png",
+      "webp_path": "ml10_23/piece_crescent.webp",
+      "original_dimensions": {
+        "width": 512,
+        "height": 512
+      },
+      "transparency": true,
+      "alpha_verified": true,
+      "asset_type": "movable_piece",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "visual_states": [
+        "in_tray",
+        "placed_on_shelf",
+        "selected"
+      ],
+      "engine_state_binding": "fragment=1 (هلال), max 2 copies across 10 shelves",
+      "sha256": "3ff71aabdaeaea800cf3f9c7cbcd02203a7fb4e42cbf39e5ab03c25efaa1c001",
+      "webp_sha256": "dd5a02f1da8361d419f21e1de736fa84b5e259dfa70aac7bdb8eedfea4758177",
+      "bytes_png": 338934,
+      "bytes_webp": 60138
+    },
+    {
+      "asset_name": "piece_wave",
+      "file_path": "ml10_23/piece_wave.png",
+      "webp_path": "ml10_23/piece_wave.webp",
+      "original_dimensions": {
+        "width": 512,
+        "height": 512
+      },
+      "transparency": true,
+      "alpha_verified": true,
+      "asset_type": "movable_piece",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "visual_states": [
+        "in_tray",
+        "placed_on_shelf",
+        "selected"
+      ],
+      "engine_state_binding": "fragment=2 (موج), max 2 copies across 10 shelves",
+      "sha256": "a40ac753729fba1ee2f01b5c7b0d5541c7bdb62b1abbe52e7409ed10411c05c4",
+      "webp_sha256": "c5bc006b134349596b9c55bb52da80c7c736ce084379634ab2527a1b03a84729",
+      "bytes_png": 350412,
+      "bytes_webp": 63354
+    },
+    {
+      "asset_name": "piece_branch",
+      "file_path": "ml10_23/piece_branch.png",
+      "webp_path": "ml10_23/piece_branch.webp",
+      "original_dimensions": {
+        "width": 512,
+        "height": 512
+      },
+      "transparency": true,
+      "alpha_verified": true,
+      "asset_type": "movable_piece",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "visual_states": [
+        "in_tray",
+        "placed_on_shelf",
+        "selected"
+      ],
+      "engine_state_binding": "fragment=3 (غصن), max 2 copies across 10 shelves",
+      "sha256": "2eb8d9dfdedd7e37b077182001b6ce1f2d64e53d1c8245f66795d2a5ef60c52c",
+      "webp_sha256": "839929d28854bdd0d873f905648741d9d25103f92aeb39f202960ee470b0d6ba",
+      "bytes_png": 272638,
+      "bytes_webp": 42430
+    },
+    {
+      "asset_name": "piece_shell",
+      "file_path": "ml10_23/piece_shell.png",
+      "webp_path": "ml10_23/piece_shell.webp",
+      "original_dimensions": {
+        "width": 512,
+        "height": 512
+      },
+      "transparency": true,
+      "alpha_verified": true,
+      "asset_type": "movable_piece",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "visual_states": [
+        "in_tray",
+        "placed_on_shelf",
+        "selected"
+      ],
+      "engine_state_binding": "fragment=4 (صدفة), max 2 copies across 10 shelves",
+      "sha256": "5f161bc75b6c7f30f8a3a594850295293e883f03113abf1ce0f135c34ef962a0",
+      "webp_sha256": "a356533e5ec92ed9ee530c5a1456979a40b85c159f677dd847369cd94679deb2",
+      "bytes_png": 399536,
+      "bytes_webp": 72102
+    },
+    {
+      "asset_name": "library_node",
+      "file_path": "ml10_23/library_node.png",
+      "webp_path": "ml10_23/library_node.webp",
+      "original_dimensions": {
+        "width": 512,
+        "height": 512
+      },
+      "transparency": true,
+      "alpha_verified": true,
+      "asset_type": "interactive_structure",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "visual_states": [
+        "default",
+        "satisfied",
+        "missing_fragment"
+      ],
+      "engine_state_binding": "receivers[0..4] library emblem in bottom archive band",
+      "sha256": "811b8241a0741258526f39e47995f9a3392be31f7c690d715e2cde760398b8b8",
+      "webp_sha256": "7d04bbacdf0d3993f33ab46e16cb9981258bc7c06b28c7fa37d66489da5fc6e6",
+      "bytes_png": 250324,
+      "bytes_webp": 44526
+    }
+  ]
+}

@@ -14,8 +14,12 @@ const BLOCKED=new Set(['pz_ml10_25']);
 import {migrateLegacyIds,lockedIdAdapter,B06_LEGACY} from './production/identity.mjs';
 const identityMigration=migrateLegacyIds(storage);
 const progress=new Progress(storage);const record=progress.record.bind(progress);progress.record=(id,engine)=>BLOCKED.has(id)?false:record(id,engine);
-const registry=new Registry(),scope=new Scope(),audio=new AudioService(),save=new SaveStore(storage),host=new Host(registry,{save,progress,audio});
+import {athranAudio} from './production/audio-adapter.mjs';
+const registry=new Registry(),scope=new Scope(),coreAudio=new AudioService(),audio=athranAudio(coreAudio),save=new SaveStore(storage),host=new Host(registry,{save,progress,audio});
 audio.bindVisibility(document,scope);
+// sound control: muted by default (AudioService), the choice is kept in the preview namespace
+{const t=document.querySelector('#sound-toggle');const apply=m=>{audio.setMuted(m);if(t){t.setAttribute('aria-pressed',String(!m));t.textContent=m?'الصوت: مكتوم':'الصوت: مفعّل'}};
+ apply(storage.getItem('sound')!=='on');t?.addEventListener('click',()=>{const m=!audio.muted;try{storage.setItem('sound',m?'off':'on')}catch{}apply(m)});}
 const runtime=document.querySelector('#runtime');
 const send=a=>host.dispatch(a);
 // station -> {registry id, loader}; ids follow what each locked driver accepts (see INTEGRATION_CHANGES.json)
@@ -57,5 +61,5 @@ async function route(){
 }
 document.querySelector('#close').onclick=()=>{location.hash=''};
 scope.listen(window,'hashchange',route);scope.listen(window,'pagehide',()=>host.close());
-window.athranPreview=Object.freeze({identityMigration:()=>identityMigration,status:()=>host.status(),snapshot:()=>host.snapshot(),progress:()=>progress.list(),dispatch:a=>host.dispatch(a)});
+window.athranPreview=Object.freeze({audioLog:()=>audio.log.slice(),identityMigration:()=>identityMigration,status:()=>host.status(),snapshot:()=>host.snapshot(),progress:()=>progress.list(),dispatch:a=>host.dispatch(a)});
 await route();

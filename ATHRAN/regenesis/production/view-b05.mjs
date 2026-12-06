@@ -6,6 +6,10 @@ import {cargoNames, ships, cargoClues, documentClues, shadowClues, projectionVie
 import {createRoot, tools, arNum} from './ui.mjs';
 
 const art = (sid, name) => new URL(`../art/${sid}/${name}`, import.meta.url).href;
+const p4 = (sid, name) => new URL(`../art/phoenix4/${sid}/${name}`, import.meta.url).href;
+const pos = (r, pad = 0) => `left:${(r.x + pad) * 100}%;top:${(r.y + pad) * 100}%;width:${r.w * 100}%;height:${r.h * 100}%`;
+// PHOENIX IV ml10_14 contract (ATHRAN_SOURCE/PHOENIX_IV_R01/ASSET_CONTRACTS/ml10_14_ASSET_CONTRACT.json)
+import {P4_ML10_14 as P4} from './phoenix4-contracts.mjs';
 const TITLES = {ml10_13: 'درس الحارس المستقل', ml10_14: 'محاكاة الشاهد الغائب', ml10_16: 'إذن الرحلة الأخيرة'};
 // each dish's law, read from the engine's own move generator on a full board
 const LAWS = [0, 1, 2].map(i => moves([9, 9, 9]).filter(m => m.i === i).map(m => m.n));
@@ -46,24 +50,29 @@ export function mountB05View(target, sid, {signal}) {
   function render14(s) {
     for (const c of shadowClues) board.append(el('p', {class: 'gx-rule', text: c}));
     board.append(el('p', {class: 'gx-count', text: `${arNum(s.cells.length)} / ${arNum(10)} قطع`}));
-    const layers = el('div', {class: 'gx-layers'});
-    for (const z of [0, 1]) {
-      const grid = el('div', {class: 'gx-grid3', role: 'group', 'aria-label': z ? 'الطبقة العليا' : 'الطبقة السفلى'});
-      for (let y = 0; y < 3; y++) for (let x = 0; x < 3; x++) {
-        const on = s.cells.some(c => c[0] === x && c[1] === y && c[2] === z);
-        grid.append(button(on ? el('img', {src: art('ml10_14', 'block.png'), alt: '', draggable: false}) : '', {type: 'toggle', x, y, z}, {
-          class: 'gx-cell' + (x === 0 && z === 0 ? ' gx-marked' : ''), 'data-testid': `toggle-${x}-${y}-${z}`,
+    // PHOENIX IV layer_base: the two 3x3 plinths are drawn on the board; each cell button sits on its
+    // painted hit zone (contract coordinates). The board runs left-to-right (x = 0 on the left), and the
+    // projection panels below use the same direction so a column means the same thing in both.
+    const zones = P4.layers, wrap = el('div', {class: 'gx-p4board gx-p4board14', dir: 'ltr', style: `background-image:url("${p4('ml10_14', 'layer_base.webp')}")`});
+    for (const z of [1, 0]) {
+      const zone = zones[z ? 'upper_layer_z1' : 'lower_layer_z0'];
+      wrap.append(el('span', {class: 'gx-p4caption', 'aria-hidden': 'true', style: `left:${(zone.plinth_rect.x + 0.03) * 100}%;top:${(zone.plinth_rect.y + 0.004) * 100}%`, text: z ? 'الطبقة العليا' : 'الطبقة السفلى'}));
+      for (const c of zone.cells) {
+        const {x, y} = c, on = s.cells.some(q => q[0] === x && q[1] === y && q[2] === z);
+        wrap.append(button(on ? el('img', {src: art('ml10_14', 'block.png'), alt: '', draggable: false}) : '', {type: 'toggle', x, y, z}, {
+          class: 'gx-p4cell' + (x === 0 && z === 0 ? ' gx-marked' : ''), style: pos(c.rect), 'data-testid': `toggle-${x}-${y}-${z}`,
           'aria-pressed': on, 'aria-label': `${z ? 'العليا' : 'السفلى'}، العمود ${x + 1}، الصف ${y + 1}${on ? '، قطعة' : ''}`}));
       }
-      layers.append(el('div', {class: 'gx-layer'}, el('h3', {text: z ? 'الطبقة العليا' : 'الطبقة السفلى'}), grid));
     }
-    board.append(layers);
-    const proj = el('div', {class: 'gx-projections'});
+    board.append(wrap);
+    const proj = el('div', {class: 'gx-projections', dir: 'ltr'});
     for (const p of projectionView(s.cells)) {
-      const g = el('div', {class: 'gx-proj', style: `grid-template-columns:repeat(${p.width},1fr)`, role: 'img',
+      const frame = p.height === 3 ? P4.frame3 : P4.frame2;
+      const g = el('div', {class: 'gx-proj', style: `grid-template-columns:repeat(${p.width},1fr);${pos(frame.aperture)}`, role: 'img',
         'aria-label': `${p.label}: ${p.cells.filter(c => c.target && c.current).length} من ${p.cells.filter(c => c.target).length}`});
       for (const c of p.cells) g.append(el('span', {class: [c.target && 'is-target', c.current && 'is-current'].filter(Boolean).join(' ')}));
-      proj.append(el('figure', {}, el('figcaption', {text: p.label}), g));
+      proj.append(el('figure', {}, el('figcaption', {text: p.label}),
+        el('div', {class: 'gx-p4frame', style: `aspect-ratio:${frame.ratio};background-image:url("${p4('ml10_14', frame.file)}")`}, g)));
     }
     board.append(proj);
   }

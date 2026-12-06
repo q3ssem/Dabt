@@ -1,0 +1,76 @@
+{
+ "chromium": {
+  "default": "false",
+  "muted0": 0,
+  "afterClick": "true",
+  "afterReload": "true",
+  "audioLog": [
+   {
+    "name": "ml10_20_error.wav",
+    "known": true,
+    "available": false,
+    "muted": false
+   },
+   {
+    "name": "ml10_21_interact.wav",
+    "known": true,
+    "available": false,
+    "muted": false
+   }
+  ],
+  "wavRequests": [],
+  "playingAfterExit": 0,
+  "runtimeEmptyAfterExit": true,
+  "lock25": {
+   "playHidden": true,
+   "listItem": [
+    {
+     "text": "24. عهد الذاكرةالمحطة 25: مواصفة الشهادة المستقلة غير محسومة؛ لا تقدم ولا مكافأة",
+     "buttons": 1
+    }
+   ],
+   "dispatch": "REFUSED: not mounted",
+   "progressHas25": false,
+   "storageHas25": []
+  },
+  "errors": [],
+  "failed": []
+ },
+ "webkit": {
+  "default": "false",
+  "muted0": 0,
+  "afterClick": "true",
+  "afterReload": "true",
+  "audioLog": [
+   {
+    "name": "ml10_20_error.wav",
+    "known": true,
+    "available": false,
+    "muted": false
+   },
+   {
+    "name": "ml10_21_interact.wav",
+    "known": true,
+    "available": false,
+    "muted": false
+   }
+  ],
+  "wavRequests": [],
+  "playingAfterExit": 0,
+  "runtimeEmptyAfterExit": true,
+  "lock25": {
+   "playHidden": true,
+   "listItem": [
+    {
+     "text": "24. عهد الذاكرةالمحطة 25: مواصفة الشهادة المستقلة غير محسومة؛ لا تقدم ولا مكافأة",
+     "buttons": 1
+    }
+   ],
+   "dispatch": "REFUSED: not mounted",
+   "progressHas25": false,
+   "storageHas25": []
+  },
+  "errors": [],
+  "failed": []
+ }
+}

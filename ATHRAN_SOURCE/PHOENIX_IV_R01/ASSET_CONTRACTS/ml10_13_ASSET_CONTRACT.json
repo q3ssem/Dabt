@@ -1,0 +1,63 @@
+{
+  "station_id": "ml10_13",
+  "logical_runtime_id": "pz_ml10_13",
+  "name_ar": "درس الحارس المستقل",
+  "leader": "ورد",
+  "batch": "B05",
+  "workshop": "PHOENIX IV — SACRED FINAL ART",
+  "status": "READY_FOR_ENGINEERING_INTEGRATION_AND_OWNER_REVIEW",
+  "coordinate_system": "normalized_0_to_1_top_left_origin",
+  "preview_file": "PREVIEW/ml10_13_preview.png",
+  "assets": [
+    {
+      "asset_name": "scale_piece",
+      "file_path": "ml10_13/scale_piece.png",
+      "webp_path": "ml10_13/scale_piece.webp",
+      "original_dimensions": {
+        "width": 512,
+        "height": 512
+      },
+      "transparency": true,
+      "alpha_verified": true,
+      "asset_type": "movable_piece",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "visual_states": [
+        "default",
+        "selectable_take_1_to_3",
+        "taken"
+      ],
+      "engine_state_binding": "state.h[i] (dish 0: 9 take 1|2; dish 1: 7 take 1|3; dish 2: 9 take 2|3)",
+      "sha256": "6c52a6ee1d8e29732469a72078b844c08d19dcedf318d3702bab0e42b28ca443",
+      "webp_sha256": "304b5f9d9e43806ba52b917ddf175d7af8428f59855b41d460fde845295d7887",
+      "bytes_png": 346112,
+      "bytes_webp": 61620
+    },
+    {
+      "asset_name": "icon",
+      "file_path": "ml10_13/icon.png",
+      "webp_path": "ml10_13/icon.webp",
+      "original_dimensions": {
+        "width": 1024,
+        "height": 1024
+      },
+      "transparency": true,
+      "alpha_verified": true,
+      "asset_type": "station_icon",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "visual_states": [
+        "default"
+      ],
+      "engine_state_binding": "station_badge:pz_ml10_13",
+      "sha256": "8b09b8240e03a78f222473d2f568f66814fed9d10051bd24c372b773eabba7aa",
+      "webp_sha256": "d318d3318fc5ab56627d357e9c55fe5f710092288a8fef3ae3aef91f6562412f",
+      "bytes_png": 1045453,
+      "bytes_webp": 165252
+    }
+  ]
+}
