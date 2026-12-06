@@ -1,16 +1,16 @@
-name: MINDLAB VI experience preview (manual)
-# One separate Vercel project ("mindlab-vi-experience") for the owner's playtest. Never touches main,
+name: MINDLAB VI transcendence preview
+# One separate Vercel project ("mindlab-vi-transcendence") for the owner's playtest. Never touches main,
 # GitHub Pages, or the existing mindlab6-preview-q3ssem-3208 alias. Builds with the tested build path,
 # refuses to deploy unless the release gate passes and the checked-out commit is the requested one.
 # Needs the repository secret VERCEL_TOKEN (added by the owner in GitHub settings, never in code or chat).
-# Runs only when the branch deploy/mindlab-vi-experience is pushed (manual dispatch needs the file on main,
+# Runs only when the branch deploy/mindlab-vi-transcendence is pushed (manual dispatch needs the file on main,
 # which this workshop must not touch). COMMIT is the exact release to deploy; TARGET production means the
 # production URL of this separate project only (opens without login), not the official site.
 on:
   push:
-    branches: ['deploy/mindlab-vi-experience']
+    branches: ['deploy/mindlab-vi-transcendence']
 env:
-  COMMIT: d34358f579d930991b3c79f3aaf20757b2cd948c
+  COMMIT: e00ab43408c765fd16a9354374837ea2f4ee00b8
   TARGET: production
 jobs:
   deploy:
@@ -29,13 +29,13 @@ jobs:
           node TITAN/tools/build-rc2.mjs /tmp/rel
           node TITAN/tools/release-gate.mjs /tmp/rel
           echo "${{ env.COMMIT }}" > /tmp/rel/BUILD_COMMIT.txt
-          mkdir -p /tmp/deploy && mv /tmp/rel /tmp/deploy/mindlab-vi-experience
+          mkdir -p /tmp/deploy && mv /tmp/rel /tmp/deploy/mindlab-vi-transcendence
       - name: Deploy to the separate Vercel project
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
         run: |
           test -n "$VERCEL_TOKEN" || { echo "::error::VERCEL_TOKEN secret is missing"; exit 1; }
-          cd /tmp/deploy/mindlab-vi-experience
+          cd /tmp/deploy/mindlab-vi-transcendence
           flag=""; [ "$TARGET" = production ] && flag="--prod"
           url=$(npx --yes vercel@latest deploy . --yes $flag --token "$VERCEL_TOKEN" 2>/tmp/vercel.log | tail -1) || { cat /tmp/vercel.log; exit 1; }
           echo "Deployed: $url"; echo "### Deployed ${{ env.COMMIT }}" >> "$GITHUB_STEP_SUMMARY"; echo "$url" >> "$GITHUB_STEP_SUMMARY"
