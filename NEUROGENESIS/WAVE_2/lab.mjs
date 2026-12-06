@@ -1,6 +1,6 @@
 import {recordBrainRound} from "../results.mjs";
-import {preloadArt,decorate,itemArt,artImg,withArt,hasArt,artUrl} from "../art.mjs";
-// Art loads in the background: the lab (and its fair-resume/void listeners) never waits for it.
+import {preloadArt,initialArtGate,decorate,itemArt,artImg,withArt,hasArt,artUrl} from "../art.mjs";
+// Load manifest metadata before the first round; install lifecycle listeners before the gate.
 const artReady=preloadArt(["NG06", "NG09", "NG10", "NG13", "NG17"]);
 import {bindFairResume} from '../fair-resume.mjs';
 import {createRound} from './session.mjs';
@@ -17,7 +17,7 @@ function act(type,args={}){if(!round.dispatch({type,...args})){feedback.textCont
 function board(cols,cls=''){const b=add('div','','board '+cls);b.style.setProperty('--columns',String(cols));return b}
 function choice(p,t,i,selected=false){const b=btn(p,t,()=>act('choose',{choice:i}),'cell-'+i,'cell'+(selected?' selected':''));b.setAttribute('aria-pressed',String(selected));return b}
 function selectMode(){const opts=game.value==='NG12'?[['practice','عرض ذاتي بلا توقيت'],['timed','عرض موقوت تجريبي']]:game.value==='NG13'?[['practice','مرئي فقط'],['audio-visual','مرئي وصوتي']]:[['practice','تدريب']];mode.replaceChildren(...opts.map(([v,t])=>{const o=el('option',t);o.value=v;return o}));$('#mode-label').hidden=opts.length===1}
-function newRound(){clear();seed=(seed+1)>>>0;round=createRound(game.value,seed,Number(level.value),mode.value);feedback.textContent='';render();root.focus({preventScroll:true})}
+function newRound(){if(root.getAttribute('aria-busy')==='true')return;clear();seed=(seed+1)>>>0;round=createRound(game.value,seed,Number(level.value),mode.value);feedback.textContent='';render();root.focus({preventScroll:true})}
 function result(v){const r=v.result;add('h3',r.correct?'أحسنت':'انتهت الجولة','result'+(r.correct?'':' fail'));add('p','الدقة: '+ar(r.score)+' / '+ar(r.max));
  if(v.id==='NG06'){const m=r.metrics;add('p','المهمة العادية: '+ar(m.ordinaryCorrect)+' / '+ar(m.ordinaryTotal)+' · تذكر النية: '+ar(m.intentHits)+' · فائتة: '+ar(m.intentMisses)+' · إنذارات خاطئة: '+ar(m.falseAlarms))}
  if(v.id==='NG17'){const m=r.metrics;add('p','التبديل: '+ar(m.switchCorrect)+' / '+ar(m.switchTotal)+' · التكرار: '+ar(m.repeatCorrect)+' / '+ar(m.repeatTotal)+' · لا قياس معياري للسرعة.')}
@@ -71,5 +71,6 @@ function render(){const v=round.view();root.replaceChildren();root.dataset.phase
 }
 $('#start').onclick=newRound;game.onchange=()=>{selectMode();newRound()};level.onchange=newRound;mode.onchange=newRound;
 bindFairResume({getRound:()=>round,stop:clear,act,restart:newRound,redraw:render,notify:t=>{feedback.textContent=t}});
-window.addEventListener('pagehide',clear);selectMode();newRound();
-artReady.then(()=>{const v=round?.view?.();if(v)decorate(root,v.id)});
+window.addEventListener('pagehide',clear);
+const selected=new URLSearchParams(location.search).get('game');if([...game.options].some(o=>o.value===selected))game.value=selected;
+selectMode();await initialArtGate(root,artReady);selectMode();newRound();

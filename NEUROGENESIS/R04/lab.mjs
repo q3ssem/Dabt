@@ -1,6 +1,6 @@
 import {recordBrainRound} from "../results.mjs";
-import {preloadArt,decorate,itemArt,artImg,withArt,hasArt,setBoard,artUrl,flapCycle} from "../art.mjs";
-// Art loads in the background: the lab (and its fair-resume/void listeners) never waits for it.
+import {preloadArt,initialArtGate,decorate,itemArt,artImg,withArt,hasArt,setBoard,artUrl,flapCycle} from "../art.mjs";
+// Load manifest metadata before the first round; install lifecycle listeners before the gate.
 const artReady=preloadArt(["NG03", "NG07", "NG21", "NG22", "NG23", "NG25"]);
 import {VOID_NOTICE} from '../fair-resume.mjs';
 import {createRound} from './session.mjs';
@@ -123,12 +123,12 @@ function render(){
   btn(root,'انتظار وحدة زمنية',()=>act('wait'),'',v.time>=v.horizon,'wait');btn(root,'إنهاء الخطة',()=>act('submit'),'action',false,'submit')
  }
 }
-function start(){cancelMotion();paused=false;log=[];drafts.clear();seed=(seed+1)>>>0;round=createRound(game.value,seed,Number(level.value));feedback.textContent='';render();root.focus({preventScroll:true})}
+function start(){if(root.getAttribute('aria-busy')==='true')return;cancelMotion();paused=false;log=[];drafts.clear();seed=(seed+1)>>>0;round=createRound(game.value,seed,Number(level.value));feedback.textContent='';render();root.focus({preventScroll:true})}
 $('#start').onclick=start;game.onchange=start;level.onchange=start;
 function background(){if(!round||paused||['done','cancelled'].includes(round.view().phase))return;cancelMotion();if(resumableLogic(round.view().id)){paused=true;drafts.write(round,log);render()}else act('cancel')}
 let voided=false;document.addEventListener('visibilitychange',()=>{if(document.hidden){const before=round?.view().phase;background();voided=!!round&&!paused&&round.view().phase==='cancelled'&&before!=='cancelled'}else if(voided){voided=false;start();feedback.textContent=VOID_NOTICE}});
 window.addEventListener('pagehide',background);
 const selected=new URLSearchParams(location.search).get('game');if([...game.options].some(o=>o.value===selected))game.value=selected;
+await initialArtGate(root,artReady);
 const restored=drafts.restore(game.value,Number(level.value));
 if(restored){round=restored.round;log=restored.log;seed=round.view().seed;paused=true;render()}else start();
-artReady.then(()=>{const v=round?.view?.();if(!v)return;decorate(root,v.id);if(v.id==='NG03'&&v.items){const cells=root.querySelectorAll('.board .cell');v.items.forEach((x,i)=>{const c=cells[i];if(c&&!c.querySelector('.ng-art')){const img=itemArt('NG03',x,'collectible');if(img)c.prepend(img)}})}});

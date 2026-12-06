@@ -1,6 +1,6 @@
 import {recordBrainRound} from "../results.mjs";
-import {preloadArt,decorate,itemArt,artImg,withArt,hasArt,artUrl,artMeta} from "../art.mjs";
-// Art loads in the background: the lab (and its fair-resume/void listeners) never waits for it.
+import {preloadArt,initialArtGate,decorate,itemArt,artImg,withArt,hasArt,artUrl,artMeta} from "../art.mjs";
+// Load manifest metadata before the first round; install lifecycle listeners before the gate.
 const artReady=preloadArt(["NG04", "NG08", "NG15", "NG16", "NG24"]);
 import {bindFairResume} from '../fair-resume.mjs';
 import {createRound} from './session.mjs';
@@ -18,7 +18,7 @@ function stop(){epoch++;cancelAnimationFrame(frame);clearTimeout(timer);driverSt
 function act(type,args={},renderNow=true){if(!round.dispatch({type,...args})){feedback.textContent='الحركة غير متاحة.';return false}feedback.textContent='';if(renderNow)render();return true}
 function board(cols,cls=''){const b=add('div','','board '+cls);b.style.setProperty('--columns',String(cols));return b}
 function selectMode(){const opts=['NG15','NG24'].includes(game.value)?[['practice','تدريب ذاتي'],['timed','عرض موقوت تجريبي']]:[['practice','تدريب']];mode.replaceChildren(...opts.map(([v,t])=>{const e=el('option',t);e.value=v;return e}));$('#mode-label').hidden=opts.length===1}
-function newRound(){stop();seed=(seed+1)>>>0;try{round=createRound(game.value,seed,Number(level.value),mode.value);feedback.textContent='';render();root.focus({preventScroll:true})}catch{round=null;root.replaceChildren(el('h2','تعذر توليد الجولة'));btn(root,'جرب جولة جديدة',newRound,'next','action')}}
+function newRound(){if(root.getAttribute('aria-busy')==='true')return;stop();seed=(seed+1)>>>0;try{round=createRound(game.value,seed,Number(level.value),mode.value);feedback.textContent='';render();root.focus({preventScroll:true})}catch{round=null;root.replaceChildren(el('h2','تعذر توليد الجولة'));btn(root,'جرب جولة جديدة',newRound,'next','action')}}
 function result(v){const r=v.result;add('h3',v.id==='NG24'?'نتيجة التقدير':r.correct?'أحسنت':'انتهت الجولة','result'+(r.correct?'':' fail'));
  if(v.id==='NG24'){add('p','تقديرك '+ar(r.estimate)+' · العدد الحقيقي '+ar(r.actual));add('p','الخطأ المطلق: '+ar(r.absoluteError)+' · الخطأ النسبي: '+ar(Math.round(r.relativeError*100))+'٪');if(r.observedMs!==null)add('p','تقدير زمن العرض بالمتصفح '+ar(Math.round(r.observedMs))+' ms','muted')}
  else {add('p','النتيجة: '+ar(r.score)+' / '+ar(r.max));if(v.id==='NG15'){const m=r.metrics;add('p','المسار: '+ar(m.roadCorrect)+' / '+ar(m.roadTotal)+' · الإشارات الصحيحة '+ar(m.hits)+' · الفائتة '+ar(m.misses)+' · الإنذارات الخاطئة '+ar(m.falseAlarms));add('p','درجة تجريبية مرجحة بالأولوية، ليست قياسًا معياريًا.','muted')}if(v.id==='NG16')add('p','صحيحة '+ar(r.hits)+' · فائتة '+ar(r.misses)+' · زائدة '+ar(r.falseAlarms))}
@@ -71,5 +71,6 @@ function render(){const v=round.view();root.replaceChildren();root.dataset.phase
 }
 $('#start').onclick=newRound;game.onchange=()=>{selectMode();newRound()};level.onchange=newRound;mode.onchange=newRound;
 bindFairResume({getRound:()=>round,stop,act,restart:newRound,redraw:render,notify:t=>{feedback.textContent=t}});
-window.addEventListener('pagehide',stop);selectMode();newRound();
-artReady.then(()=>{const v=round?.view?.();if(v)decorate(root,v.id)});
+window.addEventListener('pagehide',stop);
+const selected=new URLSearchParams(location.search).get('game');if([...game.options].some(o=>o.value===selected))game.value=selected;
+selectMode();await initialArtGate(root,artReady);selectMode();newRound();

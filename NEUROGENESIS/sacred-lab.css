@@ -57,3 +57,28 @@ body>header .muted{font-size:12px;line-height:1.5}
 #round[data-game=NG25] .task:not(:has(.ng-task)){grid-template-columns:1fr}
 #round[data-game=NG25] .task:not(:has(.ng-task)) strong,#round[data-game=NG25] .task:not(:has(.ng-task)) small{grid-column:1}
 @media(max-width:350px){.setup{grid-template-columns:minmax(0,1fr) 55px 60px}#round,#round.has-art{padding:8px}#round[data-game=NG03] .board .cell{min-height:100px}}
+
+/* DIAMOND R03 — measured from WebKit 375px initial layouts. Compact chrome, retain notices. */
+body>header{padding:0 2px 5px}
+body>header h1{font-size:18px;line-height:1.35}
+body>header .eyebrow{font-size:10px;line-height:1.3}
+body>header .muted{font-size:11px;line-height:1.4}
+.preview-back{font-size:13px}
+.setup{margin:6px 0 8px;gap:5px}
+#round,#round.has-art{gap:7px;padding:9px}
+#round.has-art>h2{font-size:22px;padding:.2rem .5rem;background:#fffcf4;border-radius:6px}
+#round.has-art>p.muted{font-size:12px;padding:.15rem .45rem}
+#round .action{min-height:48px;padding:7px 10px}
+#round[data-game=NG03] .board .cell{min-height:100px;padding:4px}
+#round[data-game=NG04] .room .ng-room{max-height:77px}
+#round[data-game=NG04] .room .ng-object{max-height:42px}
+#round[data-game=NG07] .cell .ng-landmark{max-height:52px}
+#round[data-game=NG09] .folded .cell{min-height:44px}
+#round[data-game=NG09] .paper .cell{min-height:50px}
+#round[data-game=NG10] .response .ng-art{max-height:43px}
+#round[data-game=NG10] .pattern .ng-art{max-height:42px;max-width:42px}
+#round[data-game=NG16] .radar-grid .cell{min-height:50px;padding:4px}
+#round[data-game=NG22] .panel,#round[data-game=NG23] .panel{padding:6px;gap:5px}
+#round[data-game=NG25] .task .ng-task{max-height:46px}
+#round[data-game=NG25] .task{min-height:48px;padding-block:5px}
+#round[aria-busy=true]{min-height:220px;place-content:center;color:var(--muted)}

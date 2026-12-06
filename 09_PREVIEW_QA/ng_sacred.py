@@ -31,6 +31,11 @@ with sync_playwright() as p:
    expect(page.locator('#round h2')).to_be_visible()
    assert page.locator('link[href="../sacred-lab.css"]').count()==1
    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2'),(id,width)
+   # Initial study/play must contain real piece art without clicking New.
+   selectors={'NG03':'.board .ng-art','NG04':'.room .ng-room','NG06':'.ng-seal','NG07':'.ng-landmark','NG08':'.ng-landmark','NG09':'.ng-hole','NG10':'.ng-motif','NG16':'.radar-grid .ng-radar','NG17':'.ng-piece','NG21':'.ng-fly','NG22':'.ng-lamp','NG23':'.ng-archive','NG25':'.ng-task'}
+   if id in selectors:
+    expect(page.locator('#round '+selectors[id]).first).to_be_visible()
+    page.wait_for_function("sel=>[...document.querySelectorAll('#round '+sel)].every(x=>x.complete&&x.naturalWidth>0)",arg=selectors[id])
    page.screenshot(path=str(out/f'{width}-{id}.png'),full_page=True,animations='disabled')
    rows.append({'id':id,'viewport':[width,height],'entryLayout':True})
   assert not errors,errors
