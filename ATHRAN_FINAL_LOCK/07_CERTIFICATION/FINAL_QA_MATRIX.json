@@ -1,0 +1,127 @@
+{
+ "branch": "integration/dragon-war-viii-athran-final-lock",
+ "base": "d441358 (CI 47629675051)",
+ "code_commit": "d46c92f",
+ "ci_run": {
+  "id": 47635132377,
+  "url": "https://github.com/q3ssem/Dabt/actions/runs/47635132377",
+  "conclusion": "success",
+  "jobs": {
+   "package": 146036404629,
+   "browser (webkit)": 146036404851,
+   "browser (chromium)": 146036405022
+  }
+ },
+ "note": "Chromium and WebKit are Playwright engines. WebKit is NOT a real iPhone test. 430x932 matches the iPhone 16 Plus CSS viewport only; no real-device test was run.",
+ "checks": [
+  {
+   "id": "Q-01",
+   "area": "PHOENIX IV binding 13/14/16/23/24",
+   "test": "09_PREVIEW_QA/athran/real_tap.py (real taps on the real buttons, every witness move)",
+   "engines": [
+    "chromium",
+    "webkit"
+   ],
+   "viewports": [
+    "375x667",
+    "390x844",
+    "430x932"
+   ],
+   "result": "PASS 30/30 local dev server; PASS 30/30 built output via rewrite_server; PASS in CI",
+   "details": "no button under 44px, no page errors, no failed requests"
+  },
+  {
+   "id": "Q-02",
+   "area": "Full solve start->solve->save->resume->reward (affected stations)",
+   "test": "09_PREVIEW_QA/athran/full_solve.py",
+   "engines": [
+    "chromium",
+    "webkit"
+   ],
+   "viewports": [
+    "375x667",
+    "390x844",
+    "430x932"
+   ],
+   "result": "PASS 144/144 local; PASS in CI"
+  },
+  {
+   "id": "Q-03",
+   "area": "Identity 17-19",
+   "test": "identity.test.mjs (4) + identity_migration.py on real d441358 storage",
+   "engines": [
+    "node",
+    "chromium",
+    "webkit"
+   ],
+   "result": "PASS",
+   "details": "restore old save, fresh session, progress moved, no duplicate reward/record, 0 conflicts, idempotent"
+  },
+  {
+   "id": "Q-04",
+   "area": "Audio adapter + sound toggle + exit cleanup",
+   "test": "audio.test.mjs (4) + audio_lock_check.py",
+   "engines": [
+    "node",
+    "chromium",
+    "webkit"
+   ],
+   "result": "PASS",
+   "details": "muted by default, toggle persists, 0 .wav requests, 0 audio playing after exit, runtime emptied on exit"
+  },
+  {
+   "id": "Q-05",
+   "area": "Station 25 lock",
+   "test": "audio_lock_check.py lock25 block",
+   "engines": [
+    "chromium",
+    "webkit"
+   ],
+   "result": "PASS",
+   "details": "list button disabled, #station/ml10_25 stays on list, dispatch refused (not mounted), nothing in progress/storage"
+  },
+  {
+   "id": "Q-06",
+   "area": "Athran engine lock",
+   "test": "ATHRAN_LOCK run_delivered_tests.py (297) + production.test.mjs",
+   "result": "PASS"
+  },
+  {
+   "id": "Q-07",
+   "area": "Seven Seas / 86 core puzzles / brain games / NEUROGENESIS / research tools",
+   "test": "CI full suite: browser, visual_audit, brain_resume, verified_packages, titan_integration, offline, a11y, screen_reader, update, engine_features, ng_art, ng_motion, ng_final, ng_phoenix, athran_browser, play_monkey, titan_visual_gate, titan trials/studio/p5",
+   "engines": [
+    "chromium",
+    "webkit"
+   ],
+   "result": "PASS (CI 47635132377)"
+  },
+  {
+   "id": "Q-08",
+   "area": "Build and release gate",
+   "test": "build-rc2.mjs + release-gate.mjs",
+   "result": "PASS",
+   "details": "2423 files, gates 1-forbidden..6-update all true; no ATHRAN_SOURCE, ATHRAN_FINAL_LOCK, or *.test.mjs in the build; phoenix4 WebP 2.0MB included"
+  },
+  {
+   "id": "Q-09",
+   "area": "Engine packages unchanged",
+   "test": "build-engine-packages.mjs + git diff --exit-code",
+   "result": "PASS"
+  },
+  {
+   "id": "Q-10",
+   "area": "Real iPhone",
+   "result": "NOT_EXECUTED",
+   "details": "not claimed"
+  }
+ ],
+ "unresolved": [
+  "A-01 scale_piece (art)",
+  "A-03 board_bg dashed lines (art)",
+  "12 B07 sounds missing (audio contract issued)",
+  "67 SACRED ALPHA candidates not replaced (need production views)",
+  "icons (D-05)",
+  "owner visual approval pending"
+ ]
+}
