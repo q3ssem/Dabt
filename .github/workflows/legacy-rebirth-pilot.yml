@@ -75,6 +75,48 @@ jobs:
               (out/'browser-results.json').write_text(json.dumps({'tests':tests,'storage_keys':keys,'errors':errors,'browser':'Chromium','width':390,'iphone':'NOT_RUN','legacy_integration':'NOT_RUN'},indent=2))
               browser.close()
           PY
+      - name: Test launch from actual legacy shell without replacing it
+        run: |
+          python tools/legacy-rebirth-bridge.py
+          node --check legacy-rebirth/entry.js
+          python -m http.server 8831 --bind 127.0.0.1 >/tmp/rebirth-evidence/bridge-server.log 2>&1 &
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          from pathlib import Path
+          import json
+          out=Path('/tmp/rebirth-evidence')
+          with sync_playwright() as p:
+              browser=p.chromium.launch()
+              ctx=browser.new_context(viewport={'width':390,'height':844},device_scale_factor=3,has_touch=True,is_mobile=True,service_workers='block')
+              ctx.add_init_script("if(window===window.top && !localStorage.getItem('dabt:mode')) localStorage.setItem('dabt:mode','main')")
+              page=ctx.new_page()
+              page.goto('http://127.0.0.1:8831/legacy-rebirth-preview.html',wait_until='domcontentloaded')
+              entry=page.locator('#rebirth-entry')
+              entry.wait_for(state='visible')
+              page.screenshot(path=str(out/'legacy-shell-entry.png'))
+              old=page.evaluate("Object.fromEntries(Object.entries(localStorage).filter(([k])=>!k.startsWith('mindlab:legacy-rebirth-pilot:r01:')))")
+              entry.click()
+              frame=page.frame_locator('#rebirth-overlay iframe')
+              frame.get_by_role('button',name='صمامات الأعماق',exact=True).click()
+              frame.locator('[data-valve="0"]').first.click()
+              page.wait_for_function("document.querySelector('#rebirth-overlay iframe')?.contentWindow.pilotDiagnostics?.().status.save==='ok'")
+              page.screenshot(path=str(out/'legacy-shell-pilot.png'))
+              page.locator('#rebirth-close').click()
+              assert page.locator('#rebirth-overlay iframe').count()==0
+              assert entry.is_visible()
+              after=page.evaluate("Object.fromEntries(Object.entries(localStorage).filter(([k])=>!k.startsWith('mindlab:legacy-rebirth-pilot:r01:')))")
+              assert after==old, 'Legacy storage changed during bridge interaction'
+              (out/'bridge-results.json').write_text(json.dumps({'legacy_shell_entry':True,'iframe_mount_and_action':True,'return_to_legacy':True,'old_storage_unchanged':True,'browser':'Chromium','native_engine_replacement':'NOT_RUN','iphone':'NOT_RUN'},indent=2))
+              browser.close()
+          PY
+          git diff --exit-code -- index.html upgrade/core.js ui/app.js
+      - name: Package runnable isolated engine pilot
+        if: always()
+        run: |
+          if test -f legacy-rebirth/pilot/index.html; then
+            cd legacy-rebirth/pilot
+            zip -qr /tmp/rebirth-evidence/standalone-pilot.zip .
+          fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
