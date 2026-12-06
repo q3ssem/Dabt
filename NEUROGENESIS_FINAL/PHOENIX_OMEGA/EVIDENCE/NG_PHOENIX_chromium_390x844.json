@@ -1,0 +1,1156 @@
+{
+ "menu": {
+  "icons": [
+   {
+    "g": "NG03",
+    "w": 256,
+    "h": 256,
+    "cw": 78
+   },
+   {
+    "g": "NG04",
+    "w": 256,
+    "h": 256,
+    "cw": 78
+   },
+   {
+    "g": "NG07",
+    "w": 256,
+    "h": 256,
+    "cw": 78
+   },
+   {
+    "g": "NG08",
+    "w": 256,
+    "h": 256,
+    "cw": 78
+   },
+   {
+    "g": "NG09",
+    "w": 256,
+    "h": 256,
+    "cw": 78
+   },
+   {
+    "g": "NG10",
+    "w": 256,
+    "h": 256,
+    "cw": 78
+   },
+   {
+    "g": "NG22",
+    "w": 256,
+    "h": 256,
+    "cw": 78
+   },
+   {
+    "g": "NG23",
+    "w": 256,
+    "h": 256,
+    "cw": 78
+   },
+   {
+    "g": "NG15",
+    "w": 256,
+    "h": 256,
+    "cw": 78
+   },
+   {
+    "g": "NG16",
+    "w": 256,
+    "h": 256,
+    "cw": 78
+   },
+   {
+    "g": "NG17",
+    "w": 256,
+    "h": 256,
+    "cw": 78
+   },
+   {
+    "g": "NG21",
+    "w": 256,
+    "h": 256,
+    "cw": 78
+   },
+   {
+    "g": "NG06",
+    "w": 256,
+    "h": 256,
+    "cw": 78
+   },
+   {
+    "g": "NG13",
+    "w": 256,
+    "h": 256,
+    "cw": 78
+   },
+   {
+    "g": "NG24",
+    "w": 256,
+    "h": 256,
+    "cw": 78
+   },
+   {
+    "g": "NG25",
+    "w": 256,
+    "h": 256,
+    "cw": 78
+   }
+  ],
+  "failed": []
+ },
+ "NG03:practice": {
+  "cover": {
+   "w": 1024,
+   "h": 1536,
+   "src": "http://127.0.0.1:8765/NEUROGENESIS/art/NG03/cover.webp"
+  },
+  "phase": "done",
+  "effects": [
+   {
+    "ev": "wrong",
+    "id": "NG03",
+    "mode": null,
+    "type": "choose",
+    "from": "play",
+    "to": "done",
+    "audible": true
+   }
+  ],
+  "audioRequested": [
+   "correct.ogg",
+   "move.ogg",
+   "round-end.ogg",
+   "round-start.ogg",
+   "select.ogg",
+   "wrong.ogg"
+  ],
+  "violations": []
+ },
+ "NG07:practice": {
+  "cover": {
+   "w": 1024,
+   "h": 1536,
+   "src": "http://127.0.0.1:8765/NEUROGENESIS/art/NG07/cover.webp"
+  },
+  "phase": "done",
+  "effects": [
+   {
+    "ev": "select",
+    "id": "NG07",
+    "mode": null,
+    "type": "choose",
+    "from": "play",
+    "to": "play",
+    "audible": true
+   },
+   {
+    "ev": "select",
+    "id": "NG07",
+    "mode": null,
+    "type": "choose",
+    "from": "play",
+    "to": "play",
+    "audible": true
+   },
+   {
+    "ev": "select",
+    "id": "NG07",
+    "mode": null,
+    "type": "choose",
+    "from": "play",
+    "to": "play",
+    "audible": true
+   },
+   {
+    "ev": "wrong",
+    "id": "NG07",
+    "mode": null,
+    "type": "submit",
+    "from": "play",
+    "to": "done",
+    "audible": true
+   }
+  ],
+  "audioRequested": [
+   "correct.ogg",
+   "move.ogg",
+   "round-end.ogg",
+   "round-start.ogg",
+   "select.ogg",
+   "wrong.ogg"
+  ],
+  "violations": []
+ },
+ "NG21:practice": {
+  "cover": {
+   "w": 1024,
+   "h": 1536,
+   "src": "http://127.0.0.1:8765/NEUROGENESIS/art/NG21/cover.webp"
+  },
+  "phase": "done",
+  "effects": [
+   {
+    "ev": "select",
+    "id": "NG21",
+    "mode": null,
+    "type": "choose",
+    "from": "play",
+    "to": "play",
+    "audible": true
+   },
+   {
+    "ev": "select",
+    "id": "NG21",
+    "mode": null,
+    "type": "choose",
+    "from": "play",
+    "to": "play",
+    "audible": true
+   },
+   {
+    "ev": "wrong",
+    "id": "NG21",
+    "mode": null,
+    "type": "submit",
+    "from": "play",
+    "to": "done",
+    "audible": true
+   }
+  ],
+  "audioRequested": [
+   "correct.ogg",
+   "move.ogg",
+   "round-end.ogg",
+   "round-start.ogg",
+   "select.ogg",
+   "wrong.ogg"
+  ],
+  "violations": []
+ },
+ "NG22:practice": {
+  "cover": {
+   "w": 1024,
+   "h": 1536,
+   "src": "http://127.0.0.1:8765/NEUROGENESIS/art/NG22/cover.webp"
+  },
+  "phase": "done",
+  "effects": [
+   {
+    "ev": "round-start",
+    "id": "NG22",
+    "mode": null,
+    "type": "new-round",
+    "from": null,
+    "to": "play",
+    "audible": true
+   },
+   {
+    "ev": "select",
+    "id": "NG22",
+    "mode": null,
+    "type": "observe",
+    "from": "play",
+    "to": "play",
+    "audible": true
+   },
+   {
+    "ev": "wrong",
+    "id": "NG22",
+    "mode": null,
+    "type": "submit",
+    "from": "play",
+    "to": "done",
+    "audible": true
+   }
+  ],
+  "audioRequested": [
+   "correct.ogg",
+   "move.ogg",
+   "round-end.ogg",
+   "round-start.ogg",
+   "select.ogg",
+   "wrong.ogg"
+  ],
+  "violations": []
+ },
+ "NG23:practice": {
+  "cover": {
+   "w": 1024,
+   "h": 1536,
+   "src": "http://127.0.0.1:8765/NEUROGENESIS/art/NG23/cover.webp"
+  },
+  "phase": "done",
+  "effects": [
+   {
+    "ev": "round-start",
+    "id": "NG23",
+    "mode": null,
+    "type": "new-round",
+    "from": null,
+    "to": "play",
+    "audible": true
+   },
+   {
+    "ev": "select",
+    "id": "NG23",
+    "mode": null,
+    "type": "observe",
+    "from": "play",
+    "to": "play",
+    "audible": true
+   },
+   {
+    "ev": "wrong",
+    "id": "NG23",
+    "mode": null,
+    "type": "submit",
+    "from": "play",
+    "to": "done",
+    "audible": true
+   }
+  ],
+  "audioRequested": [
+   "correct.ogg",
+   "move.ogg",
+   "round-end.ogg",
+   "round-start.ogg",
+   "select.ogg",
+   "wrong.ogg"
+  ],
+  "violations": []
+ },
+ "NG25:practice": {
+  "cover": {
+   "w": 1024,
+   "h": 1536,
+   "src": "http://127.0.0.1:8765/NEUROGENESIS/art/NG25/cover.webp"
+  },
+  "phase": "done",
+  "effects": [
+   {
+    "ev": "round-start",
+    "id": "NG25",
+    "mode": null,
+    "type": "new-round",
+    "from": null,
+    "to": "play",
+    "audible": true
+   },
+   {
+    "ev": "wrong",
+    "id": "NG25",
+    "mode": null,
+    "type": "submit",
+    "from": "play",
+    "to": "done",
+    "audible": true
+   }
+  ],
+  "audioRequested": [
+   "correct.ogg",
+   "move.ogg",
+   "round-end.ogg",
+   "round-start.ogg",
+   "select.ogg",
+   "wrong.ogg"
+  ],
+  "violations": []
+ },
+ "NG06:practice": {
+  "cover": {
+   "w": 1024,
+   "h": 1536,
+   "src": "http://127.0.0.1:8765/NEUROGENESIS/art/NG06/cover.webp"
+  },
+  "phase": "done",
+  "effects": [
+   {
+    "ev": "select",
+    "id": "NG06",
+    "mode": "practice",
+    "type": "respond",
+    "from": "play",
+    "to": "play",
+    "audible": true
+   },
+   {
+    "ev": "select",
+    "id": "NG06",
+    "mode": "practice",
+    "type": "respond",
+    "from": "play",
+    "to": "play",
+    "audible": true
+   },
+   {
+    "ev": "select",
+    "id": "NG06",
+    "mode": "practice",
+    "type": "respond",
+    "from": "play",
+    "to": "play",
+    "audible": true
+   },
+   {
+    "ev": "select",
+    "id": "NG06",
+    "mode": "practice",
+    "type": "respond",
+    "from": "play",
+    "to": "play",
+    "audible": true
+   },
+   {
+    "ev": "select",
+    "id": "NG06",
+    "mode": "practice",
+    "type": "respond",
+    "from": "play",
+    "to": "play",
+    "audible": true
+   },
+   {
+    "ev": "select",
+    "id": "NG06",
+    "mode": "practice",
+    "type": "respond",
+    "from": "play",
+    "to": "play",
+    "audible": true
+   },
+   {
+    "ev": "select",
+    "id": "NG06",
+    "mode": "practice",
+    "type": "respond",
+    "from": "play",
+    "to": "play",
+    "audible": true
+   },
+   {
+    "ev": "select",
+    "id": "NG06",
+    "mode": "practice",
+    "type": "respond",
+    "from": "play",
+    "to": "play",
+    "audible": true
+   },
+   {
+    "ev": "select",
+    "id": "NG06",
+    "mode": "practice",
+    "type": "respond",
+    "from": "play",
+    "to": "play",
+    "audible": true
+   },
+   {
+    "ev": "select",
+    "id": "NG06",
+    "mode": "practice",
+    "type": "respond",
+    "from": "play",
+    "to": "play",
+    "audible": true
+   },
+   {
+    "ev": "select",
+    "id": "NG06",
+    "mode": "practice",
+    "type": "respond",
+    "from": "play",
+    "to": "play",
+    "audible": true
+   },
+   {
+    "ev": "select",
+    "id": "NG06",
+    "mode": "practice",
+    "type": "respond",
+    "from": "play",
+    "to": "play",
+    "audible": true
+   },
+   {
+    "ev": "select",
+    "id": "NG06",
+    "mode": "practice",
+    "type": "respond",
+    "from": "play",
+    "to": "play",
+    "audible": true
+   },
+   {
+    "ev": "select",
+    "id": "NG06",
+    "mode": "practice",
+    "type": "respond",
+    "from": "play",
+    "to": "play",
+    "audible": true
+   },
+   {
+    "ev": "select",
+    "id": "NG06",
+    "mode": "practice",
+    "type": "respond",
+    "from": "play",
+    "to": "play",
+    "audible": true
+   },
+   {
+    "ev": "wrong",
+    "id": "NG06",
+    "mode": "practice",
+    "type": "respond",
+    "from": "play",
+    "to": "done",
+    "audible": true
+   }
+  ],
+  "audioRequested": [
+   "correct.ogg",
+   "move.ogg",
+   "round-end.ogg",
+   "round-start.ogg",
+   "select.ogg",
+   "wrong.ogg"
+  ],
+  "violations": []
+ },
+ "NG09:practice": {
+  "cover": {
+   "w": 1024,
+   "h": 1536,
+   "src": "http://127.0.0.1:8765/NEUROGENESIS/art/NG09/cover.webp"
+  },
+  "phase": "done",
+  "effects": [
+   {
+    "ev": "round-start",
+    "id": "NG09",
+    "mode": "practice",
+    "type": "new-round",
+    "from": null,
+    "to": "play",
+    "audible": true
+   },
+   {
+    "ev": "select",
+    "id": "NG09",
+    "mode": "practice",
+    "type": "choose",
+    "from": "play",
+    "to": "play",
+    "audible": true
+   },
+   {
+    "ev": "select",
+    "id": "NG09",
+    "mode": "practice",
+    "type": "choose",
+    "from": "play",
+    "to": "play",
+    "audible": true
+   },
+   {
+    "ev": "wrong",
+    "id": "NG09",
+    "mode": "practice",
+    "type": "submit",
+    "from": "play",
+    "to": "done",
+    "audible": true
+   }
+  ],
+  "audioRequested": [
+   "correct.ogg",
+   "move.ogg",
+   "round-end.ogg",
+   "round-start.ogg",
+   "select.ogg",
+   "wrong.ogg"
+  ],
+  "violations": []
+ },
+ "NG10:practice": {
+  "cover": {
+   "w": 1024,
+   "h": 1536,
+   "src": "http://127.0.0.1:8765/NEUROGENESIS/art/NG10/cover.webp"
+  },
+  "phase": "done",
+  "effects": [
+   {
+    "ev": "round-start",
+    "id": "NG10",
+    "mode": "practice",
+    "type": "new-round",
+    "from": null,
+    "to": "play",
+    "audible": true
+   },
+   {
+    "ev": "select",
+    "id": "NG10",
+    "mode": "practice",
+    "type": "rule",
+    "from": "play",
+    "to": "play",
+    "audible": true
+   },
+   {
+    "ev": "select",
+    "id": "NG10",
+    "mode": "practice",
+    "type": "next",
+    "from": "play",
+    "to": "play",
+    "audible": true
+   },
+   {
+    "ev": "wrong",
+    "id": "NG10",
+    "mode": "practice",
+    "type": "submit",
+    "from": "play",
+    "to": "done",
+    "audible": true
+   }
+  ],
+  "audioRequested": [
+   "correct.ogg",
+   "move.ogg",
+   "round-end.ogg",
+   "round-start.ogg",
+   "select.ogg",
+   "wrong.ogg"
+  ],
+  "violations": []
+ },
+ "NG13:practice": {
+  "cover": {
+   "w": 1024,
+   "h": 1536,
+   "src": "http://127.0.0.1:8765/NEUROGENESIS/art/NG13/cover.webp"
+  },
+  "phase": "done",
+  "effects": [
+   {
+    "ev": "select",
+    "id": "NG13",
+    "mode": "practice",
+    "type": "choose",
+    "from": "play",
+    "to": "play",
+    "audible": true
+   },
+   {
+    "ev": "select",
+    "id": "NG13",
+    "mode": "practice",
+    "type": "choose",
+    "from": "play",
+    "to": "play",
+    "audible": true
+   },
+   {
+    "ev": "select",
+    "id": "NG13",
+    "mode": "practice",
+    "type": "choose",
+    "from": "play",
+    "to": "play",
+    "audible": true
+   },
+   {
+    "ev": "select",
+    "id": "NG13",
+    "mode": "practice",
+    "type": "choose",
+    "from": "play",
+    "to": "play",
+    "audible": true
+   },
+   {
+    "ev": "select",
+    "id": "NG13",
+    "mode": "practice",
+    "type": "choose",
+    "from": "play",
+    "to": "play",
+    "audible": true
+   },
+   {
+    "ev": "wrong",
+    "id": "NG13",
+    "mode": "practice",
+    "type": "submit",
+    "from": "play",
+    "to": "done",
+    "audible": true
+   }
+  ],
+  "audioRequested": [
+   "correct.ogg",
+   "move.ogg",
+   "round-end.ogg",
+   "round-start.ogg",
+   "select.ogg",
+   "wrong.ogg"
+  ],
+  "violations": []
+ },
+ "NG17:practice": {
+  "cover": {
+   "w": 1024,
+   "h": 1536,
+   "src": "http://127.0.0.1:8765/NEUROGENESIS/art/NG17/cover.webp"
+  },
+  "phase": "done",
+  "effects": [
+   {
+    "ev": "round-start",
+    "id": "NG17",
+    "mode": "practice",
+    "type": "new-round",
+    "from": null,
+    "to": "play",
+    "audible": true
+   },
+   {
+    "ev": "select",
+    "id": "NG17",
+    "mode": "practice",
+    "type": "respond",
+    "from": "play",
+    "to": "play",
+    "audible": true
+   },
+   {
+    "ev": "select",
+    "id": "NG17",
+    "mode": "practice",
+    "type": "respond",
+    "from": "play",
+    "to": "play",
+    "audible": true
+   },
+   {
+    "ev": "select",
+    "id": "NG17",
+    "mode": "practice",
+    "type": "respond",
+    "from": "play",
+    "to": "play",
+    "audible": true
+   },
+   {
+    "ev": "select",
+    "id": "NG17",
+    "mode": "practice",
+    "type": "respond",
+    "from": "play",
+    "to": "play",
+    "audible": true
+   },
+   {
+    "ev": "select",
+    "id": "NG17",
+    "mode": "practice",
+    "type": "respond",
+    "from": "play",
+    "to": "play",
+    "audible": true
+   },
+   {
+    "ev": "select",
+    "id": "NG17",
+    "mode": "practice",
+    "type": "respond",
+    "from": "play",
+    "to": "play",
+    "audible": true
+   },
+   {
+    "ev": "select",
+    "id": "NG17",
+    "mode": "practice",
+    "type": "respond",
+    "from": "play",
+    "to": "play",
+    "audible": true
+   },
+   {
+    "ev": "select",
+    "id": "NG17",
+    "mode": "practice",
+    "type": "respond",
+    "from": "play",
+    "to": "play",
+    "audible": true
+   },
+   {
+    "ev": "select",
+    "id": "NG17",
+    "mode": "practice",
+    "type": "respond",
+    "from": "play",
+    "to": "play",
+    "audible": true
+   },
+   {
+    "ev": "select",
+    "id": "NG17",
+    "mode": "practice",
+    "type": "respond",
+    "from": "play",
+    "to": "play",
+    "audible": true
+   },
+   {
+    "ev": "select",
+    "id": "NG17",
+    "mode": "practice",
+    "type": "respond",
+    "from": "play",
+    "to": "play",
+    "audible": true
+   },
+   {
+    "ev": "select",
+    "id": "NG17",
+    "mode": "practice",
+    "type": "respond",
+    "from": "play",
+    "to": "play",
+    "audible": true
+   },
+   {
+    "ev": "select",
+    "id": "NG17",
+    "mode": "practice",
+    "type": "respond",
+    "from": "play",
+    "to": "play",
+    "audible": true
+   },
+   {
+    "ev": "select",
+    "id": "NG17",
+    "mode": "practice",
+    "type": "respond",
+    "from": "play",
+    "to": "play",
+    "audible": true
+   },
+   {
+    "ev": "select",
+    "id": "NG17",
+    "mode": "practice",
+    "type": "respond",
+    "from": "play",
+    "to": "play",
+    "audible": true
+   },
+   {
+    "ev": "wrong",
+    "id": "NG17",
+    "mode": "practice",
+    "type": "respond",
+    "from": "play",
+    "to": "done",
+    "audible": true
+   }
+  ],
+  "audioRequested": [
+   "correct.ogg",
+   "move.ogg",
+   "round-end.ogg",
+   "round-start.ogg",
+   "select.ogg",
+   "wrong.ogg"
+  ],
+  "violations": []
+ },
+ "NG04:practice": {
+  "cover": {
+   "w": 1024,
+   "h": 1536,
+   "src": "http://127.0.0.1:8765/NEUROGENESIS/art/NG04/cover.webp"
+  },
+  "phase": "done",
+  "effects": [
+   {
+    "ev": "select",
+    "id": "NG04",
+    "mode": "practice",
+    "type": "choose",
+    "from": "play",
+    "to": "play",
+    "audible": true
+   },
+   {
+    "ev": "select",
+    "id": "NG04",
+    "mode": "practice",
+    "type": "choose",
+    "from": "play",
+    "to": "play",
+    "audible": true
+   },
+   {
+    "ev": "select",
+    "id": "NG04",
+    "mode": "practice",
+    "type": "choose",
+    "from": "play",
+    "to": "play",
+    "audible": true
+   },
+   {
+    "ev": "select",
+    "id": "NG04",
+    "mode": "practice",
+    "type": "choose",
+    "from": "play",
+    "to": "play",
+    "audible": true
+   },
+   {
+    "ev": "select",
+    "id": "NG04",
+    "mode": "practice",
+    "type": "choose",
+    "from": "play",
+    "to": "play",
+    "audible": true
+   },
+   {
+    "ev": "wrong",
+    "id": "NG04",
+    "mode": "practice",
+    "type": "choose",
+    "from": "play",
+    "to": "done",
+    "audible": true
+   }
+  ],
+  "audioRequested": [
+   "correct.ogg",
+   "move.ogg",
+   "round-end.ogg",
+   "round-start.ogg",
+   "select.ogg",
+   "wrong.ogg"
+  ],
+  "violations": []
+ },
+ "NG08:practice": {
+  "cover": {
+   "w": 1024,
+   "h": 1536,
+   "src": "http://127.0.0.1:8765/NEUROGENESIS/art/NG08/cover.webp"
+  },
+  "phase": "done",
+  "effects": [
+   {
+    "ev": "move",
+    "id": "NG08",
+    "mode": "practice",
+    "type": "move",
+    "from": "play",
+    "to": "play",
+    "audible": true
+   },
+   {
+    "ev": "move",
+    "id": "NG08",
+    "mode": "practice",
+    "type": "move",
+    "from": "play",
+    "to": "play",
+    "audible": true
+   },
+   {
+    "ev": "move",
+    "id": "NG08",
+    "mode": "practice",
+    "type": "move",
+    "from": "play",
+    "to": "play",
+    "audible": true
+   },
+   {
+    "ev": "wrong",
+    "id": "NG08",
+    "mode": "practice",
+    "type": "move",
+    "from": "play",
+    "to": "done",
+    "audible": true
+   }
+  ],
+  "audioRequested": [
+   "correct.ogg",
+   "move.ogg",
+   "round-end.ogg",
+   "round-start.ogg",
+   "select.ogg",
+   "wrong.ogg"
+  ],
+  "violations": []
+ },
+ "NG15:practice": {
+  "cover": {
+   "w": 1024,
+   "h": 1536,
+   "src": "http://127.0.0.1:8765/NEUROGENESIS/art/NG15/cover.webp"
+  },
+  "phase": "done",
+  "effects": [
+   {
+    "ev": "round-end",
+    "id": "NG15",
+    "mode": "practice",
+    "type": "tick",
+    "from": "play",
+    "to": "done",
+    "audible": true
+   }
+  ],
+  "audioRequested": [
+   "correct.ogg",
+   "move.ogg",
+   "round-end.ogg",
+   "round-start.ogg",
+   "select.ogg",
+   "wrong.ogg"
+  ],
+  "violations": []
+ },
+ "NG16:practice": {
+  "cover": {
+   "w": 1024,
+   "h": 1536,
+   "src": "http://127.0.0.1:8765/NEUROGENESIS/art/NG16/cover.webp"
+  },
+  "phase": "done",
+  "effects": [
+   {
+    "ev": "round-start",
+    "id": "NG16",
+    "mode": "practice",
+    "type": "new-round",
+    "from": null,
+    "to": "play",
+    "audible": true
+   },
+   {
+    "ev": "wrong",
+    "id": "NG16",
+    "mode": "practice",
+    "type": "submit",
+    "from": "play",
+    "to": "done",
+    "audible": true
+   }
+  ],
+  "audioRequested": [
+   "correct.ogg",
+   "move.ogg",
+   "round-end.ogg",
+   "round-start.ogg",
+   "select.ogg",
+   "wrong.ogg"
+  ],
+  "violations": []
+ },
+ "NG24:practice": {
+  "cover": {
+   "w": 1024,
+   "h": 1536,
+   "src": "http://127.0.0.1:8765/NEUROGENESIS/art/NG24/cover.webp"
+  },
+  "phase": "done",
+  "effects": [
+   {
+    "ev": "round-end",
+    "id": "NG24",
+    "mode": "practice",
+    "type": "estimate",
+    "from": "play",
+    "to": "done",
+    "audible": true
+   }
+  ],
+  "audioRequested": [
+   "correct.ogg",
+   "move.ogg",
+   "round-end.ogg",
+   "round-start.ogg",
+   "select.ogg",
+   "wrong.ogg"
+  ],
+  "violations": []
+ },
+ "NG15:timed": {
+  "cover": {
+   "w": 1024,
+   "h": 1536,
+   "src": "http://127.0.0.1:8765/NEUROGENESIS/art/NG15/cover.webp"
+  },
+  "phase": "done",
+  "effects": [
+   {
+    "ev": "round-end",
+    "id": "NG15",
+    "mode": "timed",
+    "type": "tick",
+    "from": "play",
+    "to": "done",
+    "audible": true
+   }
+  ],
+  "audioRequested": [
+   "correct.ogg",
+   "move.ogg",
+   "round-end.ogg",
+   "round-start.ogg",
+   "select.ogg",
+   "wrong.ogg"
+  ],
+  "violations": []
+ },
+ "NG24:timed": {
+  "cover": {
+   "w": 1024,
+   "h": 1536,
+   "src": "http://127.0.0.1:8765/NEUROGENESIS/art/NG24/cover.webp"
+  },
+  "phase": "done",
+  "effects": [
+   {
+    "ev": "round-end",
+    "id": "NG24",
+    "mode": "timed",
+    "type": "estimate",
+    "from": "play",
+    "to": "done",
+    "audible": true
+   }
+  ],
+  "audioRequested": [
+   "correct.ogg",
+   "move.ogg",
+   "round-end.ogg",
+   "round-start.ogg",
+   "select.ogg",
+   "wrong.ogg"
+  ],
+  "violations": []
+ }
+}
