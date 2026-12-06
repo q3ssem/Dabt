@@ -1,0 +1,412 @@
+[
+  {
+    "id": "pz_pvalve",
+    "title": "صمامات الأعماق",
+    "entry": "04_PUZZLES/dragonwar1/005/driver.mjs",
+    "version": "dragonwar1-v15-calibration-1",
+    "images": [
+      {
+        "path": "04_PUZZLES/dragonwar1/005/assets/copper_pedestal.png",
+        "width": 276,
+        "height": 228
+      },
+      {
+        "path": "04_PUZZLES/dragonwar1/005/assets/water_body_watercolor.png",
+        "width": 216,
+        "height": 480
+      },
+      {
+        "path": "04_PUZZLES/dragonwar1/005/assets/copper_dome_cap.png",
+        "width": 270,
+        "height": 156
+      },
+      {
+        "path": "04_PUZZLES/dragonwar1/005/assets/shell-valve-pipe.png",
+        "width": 642,
+        "height": 161
+      },
+      {
+        "path": "04_PUZZLES/dragonwar1/005/assets/shell-valve-rotor.png",
+        "width": 490,
+        "height": 478
+      },
+      {
+        "path": "04_PUZZLES/dragonwar1/005/assets/rawaa_welcome.png",
+        "width": 250,
+        "height": 246
+      }
+    ],
+    "decoded_estimate_bytes": 2431240
+  },
+  {
+    "id": "pz_abridge",
+    "title": "جسور الضباب",
+    "entry": "04_PUZZLES/dragonwar1/006/driver.mjs",
+    "version": "dragonwar1-v15-calibration-1",
+    "images": [
+      {
+        "path": "04_PUZZLES/dragonwar1/006/assets/ravine-organic.png",
+        "width": 797,
+        "height": 634
+      },
+      {
+        "path": "04_PUZZLES/dragonwar1/006/assets/leader.png",
+        "width": 160,
+        "height": 240
+      },
+      {
+        "path": "04_PUZZLES/dragonwar1/006/assets/stone-node-organic.png",
+        "width": 508,
+        "height": 489
+      },
+      {
+        "path": "04_PUZZLES/dragonwar1/006/assets/beam-organic.png",
+        "width": 1037,
+        "height": 145
+      }
+    ],
+    "decoded_estimate_bytes": 3769900
+  },
+  {
+    "id": "pz_aport",
+    "title": "ميناء ما وراء المد",
+    "entry": "04_PUZZLES/dragonwar1/007/driver.mjs",
+    "version": "dragonwar1-v15-calibration-1",
+    "images": [
+      {
+        "path": "04_PUZZLES/dragonwar1/007/assets/boat.png",
+        "width": 192,
+        "height": 128
+      },
+      {
+        "path": "04_PUZZLES/dragonwar1/007/assets/breakwater-r03.png",
+        "width": 456,
+        "height": 152
+      },
+      {
+        "path": "04_PUZZLES/dragonwar1/007/assets/leader.png",
+        "width": 160,
+        "height": 240
+      },
+      {
+        "path": "04_PUZZLES/dragonwar1/007/assets/harbor-water.png",
+        "width": 627,
+        "height": 627
+      }
+    ],
+    "decoded_estimate_bytes": 2101668
+  },
+  {
+    "id": "pz_laser",
+    "title": "الليزر والمرايا",
+    "entry": "04_PUZZLES/dragonwar1/003/driver.mjs",
+    "version": "dragonwar1-v15-calibration-1",
+    "images": [
+      {
+        "path": "04_PUZZLES/dragonwar1/003/assets/emitter_nozzle.png",
+        "width": 217,
+        "height": 240
+      },
+      {
+        "path": "04_PUZZLES/dragonwar1/003/assets/gem.png",
+        "width": 160,
+        "height": 160
+      },
+      {
+        "path": "04_PUZZLES/dragonwar1/003/assets/leader_concerned.png",
+        "width": 192,
+        "height": 203
+      },
+      {
+        "path": "04_PUZZLES/dragonwar1/003/assets/leader_success.png",
+        "width": 192,
+        "height": 201
+      },
+      {
+        "path": "04_PUZZLES/dragonwar1/003/assets/leader_thinking.png",
+        "width": 192,
+        "height": 203
+      },
+      {
+        "path": "04_PUZZLES/dragonwar1/003/assets/leader_welcome.png",
+        "width": 192,
+        "height": 192
+      },
+      {
+        "path": "04_PUZZLES/dragonwar1/003/assets/new-mirror.png",
+        "width": 240,
+        "height": 50
+      },
+      {
+        "path": "04_PUZZLES/dragonwar1/003/assets/paper-wash.png",
+        "width": 631,
+        "height": 624
+      }
+    ],
+    "decoded_estimate_bytes": 2547328
+  },
+  {
+    "id": "pz_rush",
+    "title": "مواقف السيارات",
+    "entry": "04_PUZZLES/dragonwar1/004/driver.mjs",
+    "version": "dragonwar1-v15-calibration-1",
+    "images": [
+      {
+        "path": "04_PUZZLES/dragonwar1/004/assets/car_gold_v.png",
+        "width": 158,
+        "height": 412
+      },
+      {
+        "path": "04_PUZZLES/dragonwar1/004/assets/car_purple_h.png",
+        "width": 340,
+        "height": 131
+      },
+      {
+        "path": "04_PUZZLES/dragonwar1/004/assets/car_purple_v.png",
+        "width": 131,
+        "height": 340
+      },
+      {
+        "path": "04_PUZZLES/dragonwar1/004/assets/car_red_h.png",
+        "width": 340,
+        "height": 139
+      },
+      {
+        "path": "04_PUZZLES/dragonwar1/004/assets/car_teal_h.png",
+        "width": 340,
+        "height": 132
+      },
+      {
+        "path": "04_PUZZLES/dragonwar1/004/assets/car_teal_v.png",
+        "width": 132,
+        "height": 340
+      },
+      {
+        "path": "04_PUZZLES/dragonwar1/004/assets/courtyard.jpg",
+        "width": 554,
+        "height": 1200
+      },
+      {
+        "path": "04_PUZZLES/dragonwar1/004/assets/leader_concerned.png",
+        "width": 192,
+        "height": 191
+      },
+      {
+        "path": "04_PUZZLES/dragonwar1/004/assets/leader_success.png",
+        "width": 192,
+        "height": 188
+      },
+      {
+        "path": "04_PUZZLES/dragonwar1/004/assets/leader_thinking.png",
+        "width": 192,
+        "height": 195
+      },
+      {
+        "path": "04_PUZZLES/dragonwar1/004/assets/leader_welcome.png",
+        "width": 192,
+        "height": 189
+      }
+    ],
+    "decoded_estimate_bytes": 4409968
+  },
+  {
+    "id": "pz_aroot",
+    "title": "ممرات راعي الجذور",
+    "entry": "04_PUZZLES/dragonwar1/019/driver.mjs",
+    "version": "dragonwar1-v15-calibration-1",
+    "images": [
+      {
+        "path": "04_PUZZLES/dragonwar1/019/assets/living-root-long.png",
+        "width": 861,
+        "height": 212
+      },
+      {
+        "path": "04_PUZZLES/dragonwar1/019/assets/living-root-short.png",
+        "width": 213,
+        "height": 240
+      },
+      {
+        "path": "04_PUZZLES/dragonwar1/019/assets/mangrove-bank.png",
+        "width": 866,
+        "height": 161
+      },
+      {
+        "path": "04_PUZZLES/dragonwar1/019/assets/mangrove-water.png",
+        "width": 883,
+        "height": 440
+      },
+      {
+        "path": "04_PUZZLES/dragonwar1/019/assets/ward_full.png",
+        "width": 171,
+        "height": 256
+      }
+    ],
+    "decoded_estimate_bytes": 3221496
+  },
+  {
+    "id": "pz_flow",
+    "title": "توصيل المسارات",
+    "entry": "04_PUZZLES/dragonwar1/028/driver.mjs",
+    "version": "dragonwar1-v15-calibration-1",
+    "images": [
+      {
+        "path": "04_PUZZLES/dragonwar1/028/assets/seals-atlas.png",
+        "width": 540,
+        "height": 540
+      },
+      {
+        "path": "04_PUZZLES/dragonwar1/028/assets/ward_full.png",
+        "width": 171,
+        "height": 256
+      }
+    ],
+    "decoded_estimate_bytes": 1341504
+  },
+  {
+    "id": "pz_pipe",
+    "title": "الأنابيب",
+    "entry": "04_PUZZLES/dragonwar1/042/driver.mjs",
+    "version": "dragonwar1-v15-calibration-1",
+    "images": [
+      {
+        "path": "04_PUZZLES/dragonwar1/042/assets/fountain.png",
+        "width": 228,
+        "height": 240
+      },
+      {
+        "path": "04_PUZZLES/dragonwar1/042/assets/hero.png",
+        "width": 200,
+        "height": 300
+      },
+      {
+        "path": "04_PUZZLES/dragonwar1/042/assets/pipe-atlas-astra2.png",
+        "width": 900,
+        "height": 600
+      }
+    ],
+    "decoded_estimate_bytes": 2618880
+  },
+  {
+    "id": "pz_river",
+    "title": "عبور النهر",
+    "entry": "04_PUZZLES/dragonwar1/053/driver.mjs",
+    "version": "dragonwar1-v15-calibration-1",
+    "images": [
+      {
+        "path": "04_PUZZLES/dragonwar1/053/assets/corn.webp",
+        "width": 297,
+        "height": 300
+      },
+      {
+        "path": "04_PUZZLES/dragonwar1/053/assets/dog.webp",
+        "width": 91,
+        "height": 77
+      },
+      {
+        "path": "04_PUZZLES/dragonwar1/053/assets/fox.webp",
+        "width": 300,
+        "height": 203
+      },
+      {
+        "path": "04_PUZZLES/dragonwar1/053/assets/grass.webp",
+        "width": 65,
+        "height": 66
+      },
+      {
+        "path": "04_PUZZLES/dragonwar1/053/assets/hen.webp",
+        "width": 76,
+        "height": 57
+      },
+      {
+        "path": "04_PUZZLES/dragonwar1/053/assets/raft.webp",
+        "width": 420,
+        "height": 161
+      },
+      {
+        "path": "04_PUZZLES/dragonwar1/053/assets/river.webp",
+        "width": 1080,
+        "height": 1179
+      },
+      {
+        "path": "04_PUZZLES/dragonwar1/053/assets/seated.webp",
+        "width": 300,
+        "height": 293
+      },
+      {
+        "path": "04_PUZZLES/dragonwar1/053/assets/sheep.webp",
+        "width": 203,
+        "height": 198
+      },
+      {
+        "path": "04_PUZZLES/dragonwar1/053/assets/ward.webp",
+        "width": 200,
+        "height": 300
+      },
+      {
+        "path": "04_PUZZLES/dragonwar1/053/assets/wolf.webp",
+        "width": 269,
+        "height": 231
+      }
+    ],
+    "decoded_estimate_bytes": 7027208
+  },
+  {
+    "id": "pz_yhold",
+    "title": "السفينة الغارقة",
+    "entry": "04_PUZZLES/dragonwar1/075/driver.mjs",
+    "version": "dragonwar1-v15-calibration-1",
+    "images": [
+      {
+        "path": "04_PUZZLES/dragonwar1/075/assets/calm_beige_paper.jpg",
+        "width": 443,
+        "height": 960
+      },
+      {
+        "path": "04_PUZZLES/dragonwar1/075/assets/hull_cutaway_frame.png",
+        "width": 528,
+        "height": 748
+      },
+      {
+        "path": "04_PUZZLES/dragonwar1/075/assets/prop_barrel.png",
+        "width": 172,
+        "height": 220
+      },
+      {
+        "path": "04_PUZZLES/dragonwar1/075/assets/prop_door_red.png",
+        "width": 145,
+        "height": 220
+      },
+      {
+        "path": "04_PUZZLES/dragonwar1/075/assets/prop_exit_hatch.png",
+        "width": 183,
+        "height": 220
+      },
+      {
+        "path": "04_PUZZLES/dragonwar1/075/assets/prop_explorer.png",
+        "width": 169,
+        "height": 220
+      },
+      {
+        "path": "04_PUZZLES/dragonwar1/075/assets/prop_gold_key.png",
+        "width": 204,
+        "height": 220
+      },
+      {
+        "path": "04_PUZZLES/dragonwar1/075/assets/prop_lever_red.png",
+        "width": 153,
+        "height": 220
+      },
+      {
+        "path": "04_PUZZLES/dragonwar1/075/assets/sea_waves_watercolor.png",
+        "width": 270,
+        "height": 125
+      },
+      {
+        "path": "04_PUZZLES/dragonwar1/075/assets/ward_welcome.png",
+        "width": 169,
+        "height": 180
+      }
+    ],
+    "decoded_estimate_bytes": 4440456
+  }
+]

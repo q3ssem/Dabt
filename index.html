@@ -1,0 +1,21 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>مختبر العقل — اختبار المحركات</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f1e5;color:#231f1a;font:16px system-ui,sans-serif}
+header{padding:12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+a,button{font:inherit;color:inherit;background:#fffdf8;border:1px solid #dfd2bc;border-radius:12px;padding:10px;min-height:44px}
+#menu{display:flex;gap:8px;flex-wrap:wrap;padding:0 12px 10px}
+#status{margin:0 12px 10px;min-height:24px}
+body.embedded>header{padding:4px 8px;justify-content:space-between;flex-wrap:nowrap}
+body.embedded>header>a,body.embedded>header>strong{display:none}
+body.embedded>header>button{min-height:44px;padding:6px 14px}
+body.embedded[data-playing] #menu{display:none}
+body.embedded[data-playing] #status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0;min-height:0}
+#viewport{width:100%;overflow:auto;direction:ltr}
+#scaled{margin:auto;position:relative}
+#target{position:absolute;left:0;top:0;width:430px;height:932px;transform-origin:top left}
+</style></head><body class="embedded"><header><strong>اختبار عشرة ألغاز</strong><button id="sound" aria-pressed="false">تشغيل الصوت</button><button id="close">الألغاز</button></header>
+<nav id="menu" aria-label="الألغاز"></nav><p id="status" role="status">اختر لغزًا.</p>
+<div id="viewport"><div id="scaled"><div id="target"></div></div></div>
+<script type="module" src="./pilot.mjs"></script></body></html>
