@@ -1,0 +1,366 @@
+[
+ {
+  "asset_id": "ml10_12/support",
+  "use": "prepared, reserved: its station (19) or control (12 support mode) has no drawn piece yet",
+  "source": "SACRED_ALPHA_B04_R01/ACCEPTED_CANDIDATE/new/ml10_12/ml10_12_support_R02.png",
+  "source_sha256": "2cba6bdbefa597ccb3f493b353bbef698f368d97a322f66243fba1cbaeded6b7",
+  "output": "ATHRAN_SOURCE/SACRED_ALPHA_PROCESSED/reserved/ml10_12/support.webp",
+  "output_sha256": "abfe58f573f826c6191713e482084599231b11d93d5a0c367e42b063f4f7fe39",
+  "output_size": [
+   128,
+   34
+  ],
+  "bytes": 3878,
+  "processing": "alpha-bbox trim +4%, Lanczos to 128px, WebP q86"
+ },
+ {
+  "asset_id": "ml10_12/record_carrier",
+  "use": "runtime (production view)",
+  "source": "SACRED_ALPHA_B04_R01/ACCEPTED_CANDIDATE/new/ml10_12/ml10_12_record_carrier_R02.png",
+  "source_sha256": "6b53cb977bb5035f77f4270f0f9067c682ca875ad4c5487dfa9456f489f02112",
+  "output": "ATHRAN/regenesis/art/sacred_alpha/ml10_12/record_carrier.webp",
+  "output_sha256": "e6e1135e5ea770ab913871055cf204baba34f4622cf4e8d23f45ebc3369e8d35",
+  "output_size": [
+   128,
+   105
+  ],
+  "bytes": 7000,
+  "processing": "alpha-bbox trim +4%, Lanczos to 128px, WebP q86"
+ },
+ {
+  "asset_id": "ml10_12/archive_record",
+  "use": "runtime (production view)",
+  "source": "SACRED_ALPHA_B04_R01/ACCEPTED_CANDIDATE/new/ml10_12/ml10_12_archive_record_R01.png",
+  "source_sha256": "965847a8685cb2f3901ac9a3f6804dc4edad6afce6f9196c8a456095698bac5c",
+  "output": "ATHRAN/regenesis/art/sacred_alpha/ml10_12/archive_record.webp",
+  "output_sha256": "31d5a2be0689257a298c84b0bd34fc4639ba525621d621babff37296425adb86",
+  "output_size": [
+   96,
+   128
+  ],
+  "bytes": 9070,
+  "processing": "alpha-bbox trim +4%, Lanczos to 128px, WebP q86"
+ },
+ {
+  "asset_id": "ml10_19/pulley",
+  "use": "prepared, reserved: its station (19) or control (12 support mode) has no drawn piece yet",
+  "source": "SACRED_ALPHA_B06_R01/ACCEPTED_CANDIDATE/new/ml10_19/ml10_19_pulley_R02.png",
+  "source_sha256": "6e7e07985c0ae1cb1d5f33392ac788c7e3db44fdf546d3e385f61073e549d03b",
+  "output": "ATHRAN_SOURCE/SACRED_ALPHA_PROCESSED/reserved/ml10_19/pulley.webp",
+  "output_sha256": "b22daf15cf76799b4328269d0bf95e8a6b2ce24998ddce7d5059052cd1948ab4",
+  "output_size": [
+   62,
+   128
+  ],
+  "bytes": 4538,
+  "processing": "alpha-bbox trim +4%, Lanczos to 128px, WebP q86"
+ },
+ {
+  "asset_id": "ml10_19/counterweight",
+  "use": "prepared, reserved: its station (19) or control (12 support mode) has no drawn piece yet",
+  "source": "SACRED_ALPHA_B06_R01/ACCEPTED_CANDIDATE/new/ml10_19/ml10_19_counterweight_R02.png",
+  "source_sha256": "967301ac0f9d96334edf223b15f5fc6eae21f1dccfdc2167c83b501b7a42af77",
+  "output": "ATHRAN_SOURCE/SACRED_ALPHA_PROCESSED/reserved/ml10_19/counterweight.webp",
+  "output_sha256": "867a3b54b3d4ec6bf775ba6a720c2d854364c54969636a0c7bc9babac870d2bf",
+  "output_size": [
+   97,
+   128
+  ],
+  "bytes": 5364,
+  "processing": "alpha-bbox trim +4%, Lanczos to 128px, WebP q86"
+ },
+ {
+  "asset_id": "ml10_19/crate",
+  "use": "prepared, reserved: its station (19) or control (12 support mode) has no drawn piece yet",
+  "source": "SACRED_ALPHA_B06_R01/ACCEPTED_CANDIDATE/new/ml10_19/ml10_19_crate_R02.png",
+  "source_sha256": "20cecf90dd0a7e33f28da4c84bec71469613c3a9a4037e48c530f4c895ef12e4",
+  "output": "ATHRAN_SOURCE/SACRED_ALPHA_PROCESSED/reserved/ml10_19/crate.webp",
+  "output_sha256": "d0f7c00af6b64316f150c7c96fd9a870d74a14d5b019c0e2c79d140edfb12ffb",
+  "output_size": [
+   99,
+   128
+  ],
+  "bytes": 5516,
+  "processing": "alpha-bbox trim +4%, Lanczos to 128px, WebP q86"
+ },
+ {
+  "asset_id": "ml10_20/read_stamp",
+  "use": "runtime (production view)",
+  "source": "SACRED_ALPHA_B07_R01/ACCEPTED_CANDIDATE/new/ml10_20/ml10_20_read_stamp_R02.png",
+  "source_sha256": "1736336d39c54936109ac67e4e97be53c8a1fe3da7756a65bfc59a8e5c32d3ed",
+  "output": "ATHRAN/regenesis/art/sacred_alpha/ml10_20/read_stamp.webp",
+  "output_sha256": "671d672aa58dcc759d9a0550a6dbc12e8255b2460d0b6573d190ea92148d6888",
+  "output_size": [
+   123,
+   128
+  ],
+  "bytes": 7098,
+  "processing": "alpha-bbox trim +4%, Lanczos to 128px, WebP q86"
+ },
+ {
+  "asset_id": "ml10_20/verify_stamp",
+  "use": "runtime (production view)",
+  "source": "SACRED_ALPHA_B07_R01/ACCEPTED_CANDIDATE/new/ml10_20/ml10_20_verify_stamp_R01.png",
+  "source_sha256": "0478a477d4f33f38502a9d57b3e374df586c73075b677d5836992f2814dbb6cd",
+  "output": "ATHRAN/regenesis/art/sacred_alpha/ml10_20/verify_stamp.webp",
+  "output_sha256": "91c6bfadeb3b97289498f08c9caa764659959379e19689f3de86aa1423d552d9",
+  "output_size": [
+   123,
+   128
+  ],
+  "bytes": 8264,
+  "processing": "alpha-bbox trim +4%, Lanczos to 128px, WebP q86"
+ },
+ {
+  "asset_id": "ml10_20/blocked_slot",
+  "use": "runtime (production view)",
+  "source": "SACRED_ALPHA_B07_R01/ACCEPTED_CANDIDATE/new/ml10_20/ml10_20_blocked_slot_R01.png",
+  "source_sha256": "4e4468839b5bf9e93f5fb54f64b941c99020a46bc42bb3201d6fd939e5221ae3",
+  "output": "ATHRAN/regenesis/art/sacred_alpha/ml10_20/blocked_slot.webp",
+  "output_sha256": "91c209f4ea959d7b918d3ccbcfbda5a887d549e9caab7458eca41e95c2bd6daa",
+  "output_size": [
+   107,
+   128
+  ],
+  "bytes": 6160,
+  "processing": "alpha-bbox trim +4%, Lanczos to 128px, WebP q86"
+ },
+ {
+  "asset_id": "ml10_22/source_vessel",
+  "use": "runtime (production view)",
+  "source": "SACRED_ALPHA_B07_R01/ACCEPTED_CANDIDATE/new/ml10_22/ml10_22_source_vessel_R01.png",
+  "source_sha256": "585ca25d7d56ee7fb0ad645f9b874eb64ec7b386f6b24abea207605f016c85b3",
+  "output": "ATHRAN/regenesis/art/sacred_alpha/ml10_22/source_vessel.webp",
+  "output_sha256": "ae7d46bb58dff821908a988975d8d202c6b44a79023bdf6a8abef5df98b8a826",
+  "output_size": [
+   105,
+   160
+  ],
+  "bytes": 8432,
+  "processing": "alpha-bbox trim +4%, Lanczos to 160px, WebP q86"
+ },
+ {
+  "asset_id": "ml10_22/basin",
+  "use": "runtime (production view)",
+  "source": "SACRED_ALPHA_B07_R01/ACCEPTED_CANDIDATE/new/ml10_22/ml10_22_basin_R01.png",
+  "source_sha256": "ef03ba9257e25a722181ccc9cffc0e1a3c9e4d1393470b3df13200a3c1624bd0",
+  "output": "ATHRAN/regenesis/art/sacred_alpha/ml10_22/basin.webp",
+  "output_sha256": "ba235149a129fa82e21bd59ddb8dff67914418b6118d45fa712f4d8296e35362",
+  "output_size": [
+   192,
+   115
+  ],
+  "bytes": 9812,
+  "processing": "alpha-bbox trim +4%, Lanczos to 192px, WebP q86"
+ },
+ {
+  "asset_id": "ml10_22/measure",
+  "use": "runtime (production view)",
+  "source": "SACRED_ALPHA_B07_R01/ACCEPTED_CANDIDATE/new/ml10_22/ml10_22_measure_R01.png",
+  "source_sha256": "e0485eadea3406156003ff8765d6e1020e29215283e3fbe6ee089f0b9a83a338",
+  "output": "ATHRAN/regenesis/art/sacred_alpha/ml10_22/measure.webp",
+  "output_sha256": "12d72121c1553e483e3849619779aedaf1b47cee999ff92e72e905e3d88f838a",
+  "output_size": [
+   160,
+   95
+  ],
+  "bytes": 8176,
+  "processing": "alpha-bbox trim +4%, Lanczos to 160px, WebP q86"
+ },
+ {
+  "asset_id": "ml10_20/document",
+  "use": "runtime (production view)",
+  "source": "SACRED_ALPHA_B07_R01/ACCEPTED_CANDIDATE/new/ml10_20/ml10_20_document_R01.png",
+  "source_sha256": "f16d85ba1b451e779d22a3dc185970a56f6d7c613ec5f0e65158fc26905aeadd",
+  "output": "ATHRAN/regenesis/art/sacred_alpha/ml10_20/document.webp",
+  "output_sha256": "d36a3bdc6ef9116d8d085fb5615070a136c5804f5860e5f7c03c1e9a53610409",
+  "output_size": [
+   219,
+   256
+  ],
+  "bytes": 17000,
+  "processing": "alpha-bbox trim +4%, Lanczos to 256px, WebP q86"
+ },
+ {
+  "asset_id": "ml10_21/lantern",
+  "use": "runtime (production view)",
+  "source": "SACRED_ALPHA_B07_R01/ACCEPTED_CANDIDATE/new/ml10_21/ml10_21_lantern_R01.png",
+  "source_sha256": "06b349e51aee1211000db55760d1a5aaf5c840b27ab77aa358c11368c7566e0c",
+  "output": "ATHRAN/regenesis/art/sacred_alpha/ml10_21/lantern.webp",
+  "output_sha256": "81956955bba92a26317ec421177aa37fb94d715e988ce40474d12de3976069d0",
+  "output_size": [
+   61,
+   128
+  ],
+  "bytes": 4688,
+  "processing": "alpha-bbox trim +4%, Lanczos to 128px, WebP q86"
+ },
+ {
+  "asset_id": "ml10_21/closed_marker",
+  "use": "runtime (production view)",
+  "source": "SACRED_ALPHA_B07_R01/ACCEPTED_CANDIDATE/new/ml10_21/ml10_21_closed_marker_R02.png",
+  "source_sha256": "cad80e3cc91115f89d8b7d61cd244e7dc7327271eb96db5ead8a997b1b0f93ae",
+  "output": "ATHRAN/regenesis/art/sacred_alpha/ml10_21/closed_marker.webp",
+  "output_sha256": "8f0d166c0825579993e26b4a50d2d05df0622b1858da9cab179ea89cdd859031",
+  "output_size": [
+   128,
+   128
+  ],
+  "bytes": 8668,
+  "processing": "alpha-bbox trim +4%, Lanczos to 128px, WebP q86"
+ },
+ {
+  "asset_id": "ml10_21/safe_marker",
+  "use": "runtime (production view)",
+  "source": "SACRED_ALPHA_B07_R01/ACCEPTED_CANDIDATE/new/ml10_21/ml10_21_safe_marker_R02.png",
+  "source_sha256": "3b400773c8945db31be92068fa97020061387457085755477be37de73fe8b91b",
+  "output": "ATHRAN/regenesis/art/sacred_alpha/ml10_21/safe_marker.webp",
+  "output_sha256": "1d0599b396da2f13970a69a72510b176231a8c8d0ddf33eb81d4d090c5245017",
+  "output_size": [
+   114,
+   128
+  ],
+  "bytes": 8708,
+  "processing": "alpha-bbox trim +4%, Lanczos to 128px, WebP q86"
+ },
+ {
+  "asset_id": "ml10_21/witness_marker",
+  "use": "runtime (production view)",
+  "source": "SACRED_ALPHA_B07_R01/ACCEPTED_CANDIDATE/new/ml10_21/ml10_21_witness_marker_R02.png",
+  "source_sha256": "eb34edd19fd72762b5afb727102bb584dcb53a191f83566a61d6ae28d293acf3",
+  "output": "ATHRAN/regenesis/art/sacred_alpha/ml10_21/witness_marker.webp",
+  "output_sha256": "db868a7f05509638d1978a1b1f4c961bcaf56924b5ddac2dfd9d57210de19ea9",
+  "output_size": [
+   124,
+   128
+  ],
+  "bytes": 6534,
+  "processing": "alpha-bbox trim +4%, Lanczos to 128px, WebP q86"
+ },
+ {
+  "asset_id": "ml10_21/tile",
+  "use": "runtime (production view)",
+  "source": "SACRED_ALPHA_B07_R01/ACCEPTED_CANDIDATE/prior/ml10_21/ml10_21_tile_original.jpg",
+  "source_sha256": "748e49b3699bb591f708595f5e8860f59e1cee88db23cf60d2c964ac92bba2cf",
+  "output": "ATHRAN/regenesis/art/sacred_alpha/ml10_21/tile.webp",
+  "output_sha256": "bd7a747c65fc5e6f3fa73d10419b65e2187ec04ca465afc70f7a08834a0812c5",
+  "output_size": [
+   128,
+   128
+  ],
+  "bytes": 1824,
+  "processing": "alpha-bbox trim +4%, Lanczos to 128px, WebP q86"
+ },
+ {
+  "asset_id": "ml10_20/board_base",
+  "use": "runtime (production view)",
+  "source": "SACRED_ALPHA_B07_R01/ACCEPTED_CANDIDATE/prior/ml10_20/ml10_20_board_base_original.jpg",
+  "source_sha256": "a109833d9ad9071f91256b591c9067fc2f8e6bb885191d8113a2e6ffce1a0a8d",
+  "output": "ATHRAN/regenesis/art/sacred_alpha/ml10_20/board_base.webp",
+  "output_sha256": "fca2afec517b3d36431f3b58f25eac0b86610ad841baae360e6574ecc3f82712",
+  "output_size": [
+   483,
+   720
+  ],
+  "bytes": 27114,
+  "processing": "alpha-bbox trim +4%, Lanczos to 720px, WebP q86"
+ },
+ {
+  "asset_id": "ml10_07/resource_ruler",
+  "use": "prepared, not bound (no slot in the locked 07 view)",
+  "source": "SACRED_ALPHA_B03_R01/NEEDS_REFINEMENT/new/ml10_07/ml10_07_resource_ruler_R02.png",
+  "source_sha256": "66d8ce44983b0d212f6cd5b1321400a5451c9a74552658fb4f15360d7315e470",
+  "crop_box": [
+   0,
+   0,
+   2172,
+   724
+  ],
+  "output": [
+   "ATHRAN_SOURCE/SACRED_ALPHA_PROCESSED/ml10_07_resource_ruler_1024.webp",
+   "ATHRAN_SOURCE/SACRED_ALPHA_PROCESSED/ml10_07_resource_ruler_1024.webp"
+  ],
+  "output_sha256": [
+   "0c4b56f87719e0c4128e62df654303b867acffd0cc8a4f8b8f0af1576d91f463",
+   "0c4b56f87719e0c4128e62df654303b867acffd0cc8a4f8b8f0af1576d91f463"
+  ],
+  "output_size": [
+   1024,
+   341
+  ],
+  "processing": "crop to frame, RGBA, Lanczos 1024w"
+ },
+ {
+  "asset_id": "ml10_11/channel",
+  "use": "prepared, not bound (no slot in the locked 11 view)",
+  "source": "SACRED_ALPHA_B04_R01/NEEDS_REFINEMENT/new/ml10_11/ml10_11_channel_R02.png",
+  "source_sha256": "20901dfa10ba33bc49677e46a1a5a05c771cd901a11ce624cf8b8e3f35ded9df",
+  "output": "ATHRAN_SOURCE/SACRED_ALPHA_PROCESSED/ml10_11_channel_1024.webp",
+  "output_sha256": "4bf05a5d99e1535a2038113ca9ba8c0344780fe9f64bfa1dc44a65b91d57399b",
+  "output_size": [
+   1024,
+   341
+  ],
+  "processing": "Lanczos 1024w, alpha kept"
+ },
+ {
+  "asset_id": "ml10_19/icon",
+  "use": "prepared, not bound (D-05 icon system)",
+  "source": "SACRED_ALPHA_B06_R01/NEEDS_REFINEMENT/new/ml10_19/ml10_19_icon_R01.png",
+  "source_sha256": "145b4bfec0badb0aa4450f27b4e3f1b9a393d7278e989a3a5b5d6d04492f09e9",
+  "output": [
+   "ATHRAN_SOURCE/SACRED_ALPHA_PROCESSED/ml10_19_icon_1024.webp",
+   "ATHRAN_SOURCE/SACRED_ALPHA_PROCESSED/ml10_19_icon_256.webp"
+  ],
+  "output_sha256": [
+   "67653d88853da14422f7cb3a52dd85085688724cfc38fe0fd7fb996fc30501d3",
+   "b04f9bfeba4efe8ad256926d460b68c89325dd69579d5e7efdf9cb60726d4fad"
+  ],
+  "processing": "Lanczos 1254->1024 WebP q90 and 256 WebP (1024 PNG reproducible with this script)"
+ },
+ {
+  "asset_id": "ml10_20/icon",
+  "use": "prepared, not bound (D-05 icon system)",
+  "source": "SACRED_ALPHA_B07_R01/NEEDS_REFINEMENT/new/ml10_20/ml10_20_icon_R01.png",
+  "source_sha256": "2c1b009f13ef57d2eb18a391dd71722593fffbc9008c46c9832957cf60139c9a",
+  "output": [
+   "ATHRAN_SOURCE/SACRED_ALPHA_PROCESSED/ml10_20_icon_1024.webp",
+   "ATHRAN_SOURCE/SACRED_ALPHA_PROCESSED/ml10_20_icon_256.webp"
+  ],
+  "output_sha256": [
+   "bb775c998404e23c260e906ba9c3ab7a0a064612b5d4de604eefdd74b9f03eab",
+   "ddbbb4e0294a8d3b452189f859b6153ceaf52a337a0b44562f268a28d49dae2b"
+  ],
+  "processing": "Lanczos 1254->1024 WebP q90 and 256 WebP (1024 PNG reproducible with this script)"
+ },
+ {
+  "asset_id": "ml10_21/icon",
+  "use": "prepared, not bound (D-05 icon system)",
+  "source": "SACRED_ALPHA_B07_R01/NEEDS_REFINEMENT/new/ml10_21/ml10_21_icon_R02.png",
+  "source_sha256": "58a63c7df04d8a0a303c6bad5d2bb2ff42d985087237a0d20e20dc12a25aa9b4",
+  "output": [
+   "ATHRAN_SOURCE/SACRED_ALPHA_PROCESSED/ml10_21_icon_1024.webp",
+   "ATHRAN_SOURCE/SACRED_ALPHA_PROCESSED/ml10_21_icon_256.webp"
+  ],
+  "output_sha256": [
+   "185c9b1f773219abe998e500781d2a3175698b38f9d21ebc7145ee72a170990c",
+   "5b55c7d9df15f05254c582c8b7e0d0b324758fc3147c2c3eee7ef38b2cc1163c"
+  ],
+  "processing": "Lanczos 1254->1024 WebP q90 and 256 WebP (1024 PNG reproducible with this script)"
+ },
+ {
+  "asset_id": "ml10_22/icon",
+  "use": "prepared, not bound (D-05 icon system)",
+  "source": "SACRED_ALPHA_B07_R01/NEEDS_REFINEMENT/new/ml10_22/ml10_22_icon_R02.png",
+  "source_sha256": "a4d42490684d6bf66e714be128f4d41d205852c5b7cc30f7273b27061dbda305",
+  "output": [
+   "ATHRAN_SOURCE/SACRED_ALPHA_PROCESSED/ml10_22_icon_1024.webp",
+   "ATHRAN_SOURCE/SACRED_ALPHA_PROCESSED/ml10_22_icon_256.webp"
+  ],
+  "output_sha256": [
+   "360d36d58c46df2088738d68c8b0531d2064529aeded56d98d19216042dc4931",
+   "aa542f1c78539ac371ce20459f0ecf680cfb98aa4ec1a30227347ae26b499051"
+  ],
+  "processing": "Lanczos 1254->1024 WebP q90 and 256 WebP (1024 PNG reproducible with this script)"
+ }
+]

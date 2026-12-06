@@ -15,6 +15,8 @@ import {migrateLegacyIds,lockedIdAdapter,B06_LEGACY} from './production/identity
 const identityMigration=migrateLegacyIds(storage);
 const progress=new Progress(storage);const record=progress.record.bind(progress);progress.record=(id,engine)=>BLOCKED.has(id)?false:record(id,engine);
 import {athranAudio} from './production/audio-adapter.mjs';
+import {attachSkin} from './production/art-skin.mjs';
+let detachSkin=()=>{};
 const registry=new Registry(),scope=new Scope(),coreAudio=new AudioService(),audio=athranAudio(coreAudio),save=new SaveStore(storage),host=new Host(registry,{save,progress,audio});
 audio.bindVisibility(document,scope);
 // sound control: muted by default (AudioService), the choice is kept in the preview namespace
@@ -32,9 +34,10 @@ for(const n of ['10','11','12'])ENTRY['ml10_'+n]={id:'pz_ml10_'+n,load:()=>impor
 for(const n of ['13','14','16'])ENTRY['ml10_'+n]={id:'pz_ml10_'+n,load:async()=>(await import('./production/binding.mjs')).b05Module('ml10_'+n)};
 for(const n of ['23','24'])ENTRY['ml10_'+n]={id:'pz_ml10_'+n,load:async()=>(await import('./production/binding.mjs')).b08Module('ml10_'+n)};
 for(const n of ['17','18','19'])ENTRY['ml10_'+n]={id:'pz_ml10_'+n,load:async()=>lockedIdAdapter(await import(W+'B06/03_SOURCE_CODE/touch-driver.mjs'),B06_LEGACY['ml10_'+n])};
-for(const n of ['20','21','22'])ENTRY['ml10_'+n]={id:'pz_ml10_'+n,load:()=>import(W+'B07/puzzles/driver.js')};
+// MINDLAB VI: 20-22 play through the production view (direct manipulation); the locked B07 driver keeps state
+for(const n of ['20','21','22'])ENTRY['ml10_'+n]={id:'pz_ml10_'+n,load:async()=>(await import('./production/view-b07.mjs')).b07Module('ml10_'+n)};
 // each locked station is styled by its own workshop's delivered stylesheet(s); loaded only while it is open
-const STYLE={B01:[W+'B01/03_SOURCE_CODE/HOST_FIXTURE/style.css'],B02:[W+'B02/03_SOURCE_CODE/qa.css'],B03:['styles/b03-lab.css'],B04:['styles/b04-lab.css',W+'B04/03_SOURCE_CODE/character-view.css',W+'B04/03_SOURCE_CODE/polish.css'],B06:[W+'B06/03_SOURCE_CODE/touch.css'],B07:[W+'B07/style.css'],B05:[W+'B05/character.css','production/production.css'],B08:[W+'B08/src/character.css','production/production.css']};
+const STYLE={B01:[W+'B01/03_SOURCE_CODE/HOST_FIXTURE/style.css'],B02:[W+'B02/03_SOURCE_CODE/qa.css'],B03:['styles/b03-lab.css'],B04:['styles/b04-lab.css',W+'B04/03_SOURCE_CODE/character-view.css',W+'B04/03_SOURCE_CODE/polish.css','production/art-skin.css'],B06:[W+'B06/03_SOURCE_CODE/touch.css'],B07:['production/production.css'],B05:[W+'B05/character.css','production/production.css'],B08:[W+'B08/src/character.css','production/production.css']};
 let styleLinks=[];
 function useStyles(batch){for(const l of styleLinks)l.remove();styleLinks=(STYLE[batch]||[]).map(href=>{const l=document.createElement('link');l.rel='stylesheet';l.href=href;l.dataset.stationStyle=batch;document.head.append(l);return l});return Promise.all(styleLinks.map(l=>new Promise(r=>{l.onload=l.onerror=r})))}
 const GATE={B05:'بوابة تصميم: المحرك مثبت (حل وحيد)، والمواصفة تنتظر اعتماد المالك، وواجهة الإنتاج لم تُربط.',B08:'واجهة الإنتاج ومساحات اللمس وعناوين الاستحقاق معلقة (العرض الحالي تشخيصي).'};
@@ -54,12 +57,14 @@ function render(){
 }
 async function route(){
  const m=/^#station\/(ml10_\d\d)$/.exec(location.hash);
+ detachSkin();detachSkin=()=>{};
  if(!m||!ENTRY[m[1]]){host.close();useStyles(null);document.querySelector('#play').hidden=true;document.querySelector('#list').hidden=false;render();return}
  document.querySelector('#list').hidden=true;document.querySelector('#play').hidden=false;
  const batch=stations.find(s=>s.id===m[1]).batch;await useStyles(batch);
  try{await host.open(ENTRY[m[1]].id,runtime)}catch(err){console.error('station open failed',err);runtime.textContent='تعذر فتح المحطة.'}
+ detachSkin=attachSkin(m[1],runtime);
 }
 document.querySelector('#close').onclick=()=>{location.hash=''};
-scope.listen(window,'hashchange',route);scope.listen(window,'pagehide',()=>host.close());
+scope.listen(window,'hashchange',route);scope.listen(window,'pagehide',()=>{detachSkin();host.close()});
 window.athranPreview=Object.freeze({audioLog:()=>audio.log.slice(),identityMigration:()=>identityMigration,status:()=>host.status(),snapshot:()=>host.snapshot(),progress:()=>progress.list(),dispatch:a=>host.dispatch(a)});
 await route();

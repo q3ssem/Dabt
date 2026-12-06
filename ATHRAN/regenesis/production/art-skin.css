@@ -1,0 +1,11 @@
+/* SACRED ALPHA art skin (MINDLAB VI). Pictures never take taps. */
+img.gx-skin{pointer-events:none;object-fit:contain;flex:none;vertical-align:middle}
+.gx-skinned{gap:4px}
+img.gx-skin-pulley,img.gx-skin-crate,img.gx-skin-weight,img.gx-skin-support-mode{width:30px;height:30px;margin-inline-end:4px}
+img.gx-skin-carrier,img.gx-skin-record{width:26px;height:26px;display:block;margin:0 auto}
+img.gx-skin-stamp{width:26px;height:26px;display:block;margin:0 auto 2px}
+img.gx-skin-blocked{width:80%;height:80%;max-width:34px;max-height:34px;display:block;margin:auto}
+button[data-slot][disabled].gx-skinned{font-size:0}
+img.gx-skin-vessel{width:34px;height:34px;display:block;margin:0 auto 2px}
+img.gx-skin-measure{width:38px;height:28px;display:inline-block;margin-inline-end:4px}
+img.gx-skin-basin{width:56px;height:36px;display:block;margin:0 auto 2px}
