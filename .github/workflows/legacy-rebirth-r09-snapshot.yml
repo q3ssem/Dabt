@@ -1,0 +1,117 @@
+name: Legacy Rebirth R09 isolated owner snapshot
+on:
+  push:
+    branches: [integration/mindlab-legacy-rebirth-r07]
+    paths: ['.github/workflows/legacy-rebirth-r09-snapshot.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 66fadfb3226c665b879812aced499f1f85803fdd
+          fetch-depth: 0
+          persist-credentials: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Assemble standalone owner trial from certified source
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 66fadfb3226c665b879812aced499f1f85803fdd
+          python -m pip install Pillow==11.3.0 playwright==1.65.3
+          python legacy-rebirth/prepare-batch10.py
+          cp -a legacy-rebirth/pilot /tmp/r09-owner
+          mkdir -p /tmp/r09-evidence
+          cp /tmp/r09-owner/{build-evidence,batch10-evidence}.json /tmp/r09-evidence/
+          rm /tmp/r09-owner/{build-evidence,batch10-evidence}.json
+          python - <<'PY'
+          from pathlib import Path
+          import hashlib,json
+          root=Path('/tmp/r09-owner')
+          h=root/'index.html'
+          s=h.read_text(encoding='utf-8')
+          assert '<body><header>' in s
+          s=s.replace('<body><header>','<body class="embedded"><header>',1)
+          s=s.replace('<a href="../../index.html">النسخة الأصلية</a>','',1)
+          s=s.replace('>إغلاق اللغز</button>','>الألغاز</button>',1)
+          h.write_text(s,encoding='utf-8')
+          rows=[]
+          for p in sorted(root.rglob('*')):
+              if p.is_file():
+                  assert not p.is_symlink()
+                  b=p.read_bytes()
+                  rows.append({'file':p.relative_to(root).as_posix(),'size':len(b),'sha256':hashlib.sha256(b).hexdigest(),'sha1':hashlib.sha1(b).hexdigest()})
+          report={'source':'66fadfb3226c665b879812aced499f1f85803fdd','runtime_files':len(rows),'runtime_bytes':sum(r['size'] for r in rows),'files':rows,'shell_change':'compact standalone UI; no donor engine changes','qa_witnesses_included':False}
+          (root/'release-manifest.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8')
+          print('R09 standalone snapshot:',report['runtime_files'],report['runtime_bytes'])
+          PY
+          git diff --exit-code -- index.html upgrade/core.js ui/app.js
+          python -m playwright install --with-deps chromium webkit
+      - name: Verify exact standalone snapshot on both browser engines
+        run: |
+          python -m http.server 8860 --bind 127.0.0.1 --directory /tmp/r09-owner >/tmp/r09-evidence/server.log 2>&1 &
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from playwright.sync_api import sync_playwright
+          catalog=json.loads(Path('/tmp/r09-owner/catalog.json').read_text())
+          assert len(catalog)==10
+          rows=[]
+          with sync_playwright() as p:
+              for engine in ('chromium','webkit'):
+                  b=getattr(p,engine).launch()
+                  ctx=b.new_context(viewport={'width':430,'height':932},device_scale_factor=3,is_mobile=True,has_touch=True,service_workers='block')
+                  pg=ctx.new_page()
+                  errors=[]
+                  pg.on('pageerror',lambda e:errors.append(str(e)))
+                  pg.goto('http://127.0.0.1:8860/')
+                  assert pg.locator('#menu button').count()==10
+                  pg.locator('body > header > #sound').click()
+                  pg.wait_for_function("pilotDiagnostics().audio.started>=1 && pilotDiagnostics().audio.context==='running'")
+                  for item in catalog:
+                      pg.get_by_role('button',name=item['title'],exact=True).click()
+                      pg.wait_for_function("pilotDiagnostics().host.mounted===true && pilotDiagnostics().preload.status==='ready'")
+                      assert not pg.locator('#menu').is_visible()
+                      d=pg.evaluate("pilotDiagnostics()")
+                      assert d['preload']['estimatedBytes']<=12*1024*1024
+                      pg.screenshot(path='/tmp/r09-evidence/'+engine+'-'+item['id']+'.png')
+                      pg.locator('body > header > #close').click()
+                      assert pg.locator('#menu').is_visible()
+                      assert pg.evaluate("!pilotDiagnostics().host.mounted && pilotDiagnostics().host.resources.total===0 && pilotDiagnostics().preload.retained===0")
+                      rows.append({'browser':engine,'id':item['id'],'status':'PASS'})
+                  assert not errors,errors
+                  ctx.close();b.close()
+          assert len(rows)==20
+          Path('/tmp/r09-evidence/standalone-results.json').write_text(json.dumps(rows,indent=2))
+          PY
+      - name: Publish only a new immutable isolated snapshot branch
+        run: |
+          set -euo pipefail
+          target=refs/heads/preview/mindlab-legacy-rebirth-r09
+          test "$GITHUB_REF" = refs/heads/integration/mindlab-legacy-rebirth-r07
+          if git ls-remote --exit-code --heads origin "$target"; then echo "Ref already exists; refusing overwrite"; exit 1; fi
+          export GIT_INDEX_FILE="$(mktemp -u)"
+          git --git-dir="$GITHUB_WORKSPACE/.git" --work-tree=/tmp/r09-owner read-tree --empty
+          git --git-dir="$GITHUB_WORKSPACE/.git" --work-tree=/tmp/r09-owner add -f -A -- /tmp/r09-owner
+          tree=$(git write-tree)
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          sha=$(printf 'R09 standalone owner trial; certified source 66fadfb3226c665b879812aced499f1f85803fdd\n' | git commit-tree "$tree")
+          git push origin "$sha:$target"
+          echo "R09_SNAPSHOT_SHA=$sha"
+          echo "R09_SNAPSHOT_SHA=$sha" >> "$GITHUB_STEP_SUMMARY"
+          cp /tmp/r09-owner/release-manifest.json /tmp/r09-evidence/
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r09-owner-snapshot-evidence
+          path: /tmp/r09-evidence/
+          if-no-files-found: warn
