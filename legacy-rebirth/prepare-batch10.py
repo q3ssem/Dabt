@@ -75,6 +75,21 @@ def main():
         if estimate>12*1024*1024:raise ValueError(f"{p['id']} decoded estimate {estimate} exceeds 12 MiB; review art manually")
         catalog.append({"id":p["id"],"title":ADDITIONS[p["id"]],"entry":p["entry"],"version":p["version"],"images":images,"decoded_estimate_bytes":estimate})
         audit.append({"id":p["id"],"number":n,"verified_files":len(files),"original_rgba_estimate":original_rgba,"display_rgba_estimate":estimate,"derivatives":derivatives,"view_status":"donor unchanged; performance review pending"})
+    # R07-only sound adapter: leave the verified donor audio service intact.
+    (OUT/"pilot-audio.mjs").write_bytes((ROOT/"legacy-rebirth/pilot-audio.mjs").read_bytes())
+    pilot=OUT/"pilot.mjs"
+    js=pilot.read_text(encoding="utf-8")
+    js=js.replace("import {AudioService} from './02_CORE/audio.js';","import {PilotAudio} from './pilot-audio.mjs';").replace("audio=new AudioService()","audio=new PilotAudio()")
+    old="sound.onclick=()=>{audio.setMuted(!audio.muted);sound.textContent=audio.muted?'تشغيل الصوت':'كتم الصوت';sound.setAttribute('aria-pressed',String(!audio.muted))};"
+    new="""function soundLabel(){sound.textContent=audio.muted?'تشغيل الصوت':'كتم الصوت';sound.setAttribute('aria-pressed',String(!audio.muted))}
+sound.onclick=async()=>{if(!audio.muted){audio.setMuted(true);soundLabel();return}
+ const ready=audio.enable();soundLabel();
+ if(!await ready&&!audio.muted){audio.setMuted(true);soundLabel();status.textContent='تعذر تفعيل الصوت؛ المس زر الصوت مجددًا.'}
+};"""
+    assert old in js,"audio button contract changed"
+    js=js.replace(old,new).replace("snapshot:host.snapshot(),preload:","snapshot:host.snapshot(),audio:audio.diagnostics(),preload:")
+    assert "audio=new PilotAudio()" in js and "audio:audio.diagnostics()" in js
+    pilot.write_text(js,encoding="utf-8")
     assert len(catalog)==10
     (OUT/"catalog.json").write_text(json.dumps(catalog,ensure_ascii=False,indent=2),encoding="utf-8")
     html=OUT/"index.html"
