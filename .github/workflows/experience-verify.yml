@@ -7,7 +7,7 @@ env:
   DEPLOYMENT: https://mindlab-vi-experience-l1801n9gb-q3ssem-3208.vercel.app
 jobs:
   verify:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
         with: {ref: '${{ env.COMMIT }}'}
