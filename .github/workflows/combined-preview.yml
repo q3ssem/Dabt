@@ -26,6 +26,8 @@ jobs:
         run: node TITAN/tools/build-rc2.mjs /tmp/rc3 && node TITAN/tools/release-gate.mjs /tmp/rc3
       - name: Package intake + Atheran HOLD
         run: node 09_QA/intake_hold_qa.mjs && node TITAN/tools/intake-check.mjs --out /tmp/intake.json && for t in ATHRAN/qa/*.cjs; do node $t; done
+      - name: Athran station engines (DW3)
+        run: for d in ATHRAN_STATIONS/ml10_*; do (cd $d && node --test engine.test.mjs) || exit 1; done
       - run: |
           python3 -m venv /tmp/preview-qa
           /tmp/preview-qa/bin/pip install playwright==1.57.0
