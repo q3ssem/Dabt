@@ -1,0 +1,20 @@
+﻿issue_id,priority,status,what_changed_or_found,evidence,remaining_condition
+ISS-001,P0,PARTIALLY_FIXED_OPEN_REQUIRES_REAL_IPHONE,"عرض مستقر لعائلات board/replay/statement/choice/notice (20 لغزًا) والسفينة 075–077 وأثران 20–22: صور مُعاد إنشاؤها لكل نقرة في Chromium من 817 إلى 605 (مجموع 100 شاشة)، وWebKit من 163 إلى 75؛ pz_yhold 14→0، pz_ytide 19→0، pz_pipe عقد 261→0.2، ml10_20/21/22 → ≤0.9. أدلة R03 (075:7,14–17,34–38؛ 042 + board-view:16,60–69) مضافة. 58 شاشة ما زالت تعيد إنشاء صور (O-2).",02_BASELINE_AND_FINAL_METRICS.csv; 04_RENDERING_AND_MEMORY_REPORT.md,لا يُغلق دون 50 حركة على iPhone Safari (O-4)
+ISS-002,P0,FIXED,الشريط صف واحد بخمسة أزرار بأيقونات على 375/390/430 في المتصفحين، لا يخرج عن الشاشة، ومخفي أثناء اللعب؛ أيقونة لزر الصوت,EVIDENCE/after/ui_check_*.json; EVIDENCE/ui_before_after/library_375.jpg,تأكيد بصري من المالك على الجهاز
+ISS-003,P0,FIXED,#brain يستبدل السجل؛ الرجوع من ألعاب العقل يعود إلى الصفحة السابقة بمحتوى (اختبار ذهاب وعودة على 3 مقاسات × متصفحين),ui_check,—
+ISS-004,P0,FIXED,Tajawal (OFL) محلي WOFF2 في 02_CORE/fonts، مسجل في shell العامل دون اتصال، ومربوط بكل مداخل العوالم؛ أسماء بديلة لنطاق العربية في Arial/Tahoma/Taj؛ محمّل في وضع عدم الاتصال (Chromium),ui_check offline font,—
+ISS-005,P1,FIXED,حُذفت HOLD ومعاينة المالك وعدد المحركات والنماذج ومختبر الرحلة/البحار وتشخيصي من 12 شاشة لاعب (فحص آلي),ui_check technical_words=[],—
+ISS-006,P1,FIXED,١٦ لعبة في الشاشة الرئيسية والتطبيق؛ النماذج البحثية الثلاثة في قسم ظاهر منفصل بلا رموز NG؛ MINDLAB VI في ألعاب العقل,browser.py (19 بطاقة = 16+3),—
+ISS-007,P1,STRUCTURE_DONE_ART_PENDING,الشاشة الرئيسية: أبواب مصورة كبيرة، استكمل، تقدم، بطاقات أقسام؛ لا ازدواج مع قوائم؛ الفن النهائي لـ Gemini,ui_before_after/hub_375.jpg,09_GEMINI_CREATIVE_HANDOVER.md
+ISS-008,P1,ACCORDION_FIXED; GRID_6x6_NOT_REPRODUCED,سبع بطاقات بحار وصفحة لكل بحر؛ شبكة 6×6 غير محددة في R01 ولم يُعَد إنتاج عدم الاستجابة؛ المحطات الـ21 تُفتح وتستجيب في visual_audit وcombined_navigation,ui_before_after/seven_seas_375.jpg,تحديد المحطة بدقة
+ISS-009,P1,FIXED,ارتفاع ثابت 64px لكل رف: الإزاحة 19px → 0 في المتصفحين,EVIDENCE/after (shift23),—
+ISS-010,P1,PARTIALLY_FIXED,pz_rid: التلميح يبقى حتى اللمس أو الإعادة؛ توحيد النقر/السحب (yhold/xreef) قرار تصميمي,O-5,—
+ISS-011,P2,OPEN,المحطات النصية الثماني في أثران — للقيادة الإبداعية,09_GEMINI_CREATIVE_HANDOVER.md,—
+ISS-012,P2,OPEN_ART,توحيد رسم ورد,09,—
+ISS-013,P2,OPEN_UI,مصغّر الختم وهوامش المخطوطة في 20؛ الحامل والسجل في 12,09,—
+ISS-014,P2,PARTIAL,أيقونة حالة الصوت في التطبيق (مكتوم/مفعّل) مضافة؛ مؤثرات 20–22 HOLD,ui,—
+ISS-015,P3,FIXED_BY_HIDING,خيار English لا يظهر إلا لمن اختاره سابقًا (ليعود إلى العربية),a11y.py,—
+R03-01,P2,FIXED_PRECAUTION; NO_LEAK_MEASURED,dispose ينادي destroy الآن؛ قبل الإصلاح: 0 زيادة في المستمعات بعد 8 دورات، heap ≤114KB,EVIDENCE/baseline,—
+R03-02,P3,CONFIRMED_SMALL,34 مجموعة متطابقة، 117KB؛ البناء يزيل المكرر من المخرجات,05_BUILD_SIZE_AND_ASSET_AUDIT.md,—
+NEW-01,P1,FIXED,اختبار a11y أصبح فارغًا بعد إزالة a.puzzle (يقرأ الآن فهرس البحث، 78 لغزًا),commit 7e61ea3,—
+NEW-02,P1,FIXED,انحدار أثناء الإصلاح: renderStable لم ينقل main.__state في 021/023/025 — كشفه القياس وplay_monkey، أُصلح في 7b4b6df,play_monkey 78×40 ×2 متصفح 0 أخطاء,—

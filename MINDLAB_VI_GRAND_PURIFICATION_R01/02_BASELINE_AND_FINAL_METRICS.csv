@@ -1,0 +1,1235 @@
+engine,screen,metric,baseline_d34358f,after,delta,measured_how
+chromium,pz_rid,load_ms_to_interactive,97,152,55,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_rid,img_recreated_per_click,5,5,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_rid,img_removed_per_click,5,5,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_rid,nodes_churn_per_click,118.2,118.2,0.0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_rid,click_to_2raf_ms_median,5.6,14.3,8.7,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_rid,click_to_2raf_ms_max,23.2,18.8,-4.4,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_rid,layout_shift_sum,0.0041,0.0041,0.0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_rid,long_tasks,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_rid,open_close_8_cycles_heap_delta_bytes,73132,73736,604,CDP after GC
+chromium,pz_rid,open_close_8_cycles_listeners_delta,0,0,0,CDP after GC
+chromium,pz_rid,open_close_8_cycles_nodes_delta,0,0,0,CDP after GC
+chromium,pz_lock,load_ms_to_interactive,140,128,-12,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_lock,img_recreated_per_click,5,5,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_lock,img_removed_per_click,3,3,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_lock,nodes_churn_per_click,253,253,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_lock,click_to_2raf_ms_median,7.3,9.0,1.7,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_lock,click_to_2raf_ms_max,17.2,17.2,0.0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_lock,layout_shift_sum,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_lock,long_tasks,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_lock,open_close_8_cycles_heap_delta_bytes,50908,55060,4152,CDP after GC
+chromium,pz_lock,open_close_8_cycles_listeners_delta,0,0,0,CDP after GC
+chromium,pz_lock,open_close_8_cycles_nodes_delta,0,0,0,CDP after GC
+chromium,pz_grid,load_ms_to_interactive,623,87,-536,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_grid,img_recreated_per_click,6.5,6.5,0.0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_grid,img_removed_per_click,5.5,5.5,0.0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_grid,nodes_churn_per_click,36,36,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_grid,click_to_2raf_ms_median,10.9,4.6,-6.3,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_grid,click_to_2raf_ms_max,18.5,20.2,1.7,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_grid,layout_shift_sum,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_grid,long_tasks,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_grid,open_close_8_cycles_heap_delta_bytes,68348,68308,-40,CDP after GC
+chromium,pz_grid,open_close_8_cycles_listeners_delta,0,0,0,CDP after GC
+chromium,pz_grid,open_close_8_cycles_nodes_delta,0,0,0,CDP after GC
+chromium,pz_scale,load_ms_to_interactive,477,174,-303,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_scale,img_recreated_per_click,2,2,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_scale,img_removed_per_click,2,2,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_scale,nodes_churn_per_click,50.7,50.7,0.0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_scale,click_to_2raf_ms_median,5.8,17.2,11.4,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_scale,click_to_2raf_ms_max,18,19,1,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_scale,layout_shift_sum,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_scale,long_tasks,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_scale,open_close_8_cycles_heap_delta_bytes,68920,69704,784,CDP after GC
+chromium,pz_scale,open_close_8_cycles_listeners_delta,0,0,0,CDP after GC
+chromium,pz_scale,open_close_8_cycles_nodes_delta,0,0,0,CDP after GC
+chromium,pz_sudo,load_ms_to_interactive,181,87,-94,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_sudo,img_recreated_per_click,19,19,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_sudo,img_removed_per_click,19,19,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_sudo,nodes_churn_per_click,122,122,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_sudo,click_to_2raf_ms_median,6.6,9.8,3.2,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_sudo,click_to_2raf_ms_max,18.6,17.6,-1.0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_sudo,layout_shift_sum,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_sudo,long_tasks,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_sudo,open_close_8_cycles_heap_delta_bytes,89752,89752,0,CDP after GC
+chromium,pz_sudo,open_close_8_cycles_listeners_delta,0,0,0,CDP after GC
+chromium,pz_sudo,open_close_8_cycles_nodes_delta,0,0,0,CDP after GC
+chromium,pz_tent,load_ms_to_interactive,154,130,-24,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_tent,img_recreated_per_click,3,3,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_tent,img_removed_per_click,2.58,2.58,0.0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_tent,nodes_churn_per_click,5.6,5.6,0.0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_tent,click_to_2raf_ms_median,18.9,19.1,0.2,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_tent,click_to_2raf_ms_max,20.5,32.4,11.9,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_tent,layout_shift_sum,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_tent,long_tasks,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_tent,open_close_8_cycles_heap_delta_bytes,64416,64416,0,CDP after GC
+chromium,pz_tent,open_close_8_cycles_listeners_delta,0,0,0,CDP after GC
+chromium,pz_tent,open_close_8_cycles_nodes_delta,0,0,0,CDP after GC
+chromium,pz_door,load_ms_to_interactive,132,141,9,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_door,img_recreated_per_click,3.92,0.5,-3.42,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_door,img_removed_per_click,3.83,0.42,-3.41,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_door,nodes_churn_per_click,69.8,0.9,-68.9,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_door,click_to_2raf_ms_median,15.3,17.4,2.1,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_door,click_to_2raf_ms_max,20,19.6,-0.4,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_door,layout_shift_sum,0,0.0,0.0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_door,long_tasks,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_door,open_close_8_cycles_heap_delta_bytes,65860,66908,1048,CDP after GC
+chromium,pz_door,open_close_8_cycles_listeners_delta,0,0,0,CDP after GC
+chromium,pz_door,open_close_8_cycles_nodes_delta,0,0,0,CDP after GC
+chromium,pz_lights,load_ms_to_interactive,155,128,-27,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_lights,img_recreated_per_click,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_lights,img_removed_per_click,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_lights,nodes_churn_per_click,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_lights,click_to_2raf_ms_median,10.8,18.6,7.8,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_lights,click_to_2raf_ms_max,18.8,23.7,4.9,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_lights,layout_shift_sum,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_lights,long_tasks,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_lights,open_close_8_cycles_heap_delta_bytes,62636,62636,0,CDP after GC
+chromium,pz_lights,open_close_8_cycles_listeners_delta,0,0,0,CDP after GC
+chromium,pz_lights,open_close_8_cycles_nodes_delta,0,0,0,CDP after GC
+chromium,pz_binary,load_ms_to_interactive,123,139,16,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_binary,img_recreated_per_click,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_binary,img_removed_per_click,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_binary,nodes_churn_per_click,216.6,0.8,-215.8,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_binary,click_to_2raf_ms_median,13.4,17.6,4.2,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_binary,click_to_2raf_ms_max,20,23.6,3.6,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_binary,layout_shift_sum,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_binary,long_tasks,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_binary,open_close_8_cycles_heap_delta_bytes,66940,66872,-68,CDP after GC
+chromium,pz_binary,open_close_8_cycles_listeners_delta,0,0,0,CDP after GC
+chromium,pz_binary,open_close_8_cycles_nodes_delta,0,0,0,CDP after GC
+chromium,pz_river,load_ms_to_interactive,130,75,-55,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_river,img_recreated_per_click,10.42,10.42,0.0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_river,img_removed_per_click,10.33,10.33,0.0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_river,nodes_churn_per_click,80.8,80.8,0.0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_river,click_to_2raf_ms_median,19.4,19.2,-0.2,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_river,click_to_2raf_ms_max,20.2,20.1,-0.1,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_river,layout_shift_sum,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_river,long_tasks,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_river,open_close_8_cycles_heap_delta_bytes,62860,62892,32,CDP after GC
+chromium,pz_river,open_close_8_cycles_listeners_delta,0,0,0,CDP after GC
+chromium,pz_river,open_close_8_cycles_nodes_delta,0,0,0,CDP after GC
+chromium,pz_rush,load_ms_to_interactive,140,143,3,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_rush,img_recreated_per_click,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_rush,img_removed_per_click,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_rush,nodes_churn_per_click,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_rush,click_to_2raf_ms_median,2.7,2.5,-0.2,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_rush,click_to_2raf_ms_max,3.3,13.9,10.6,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_rush,layout_shift_sum,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_rush,long_tasks,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_rush,open_close_8_cycles_heap_delta_bytes,80792,80828,36,CDP after GC
+chromium,pz_rush,open_close_8_cycles_listeners_delta,0,0,0,CDP after GC
+chromium,pz_rush,open_close_8_cycles_nodes_delta,0,0,0,CDP after GC
+chromium,pz_pipe,load_ms_to_interactive,137,213,76,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_pipe,img_recreated_per_click,1,0,-1,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_pipe,img_removed_per_click,1,0,-1,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_pipe,nodes_churn_per_click,261.2,0.2,-261.0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_pipe,click_to_2raf_ms_median,19.5,19.0,-0.5,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_pipe,click_to_2raf_ms_max,21.5,29.6,8.1,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_pipe,layout_shift_sum,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_pipe,long_tasks,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_pipe,open_close_8_cycles_heap_delta_bytes,62020,62068,48,CDP after GC
+chromium,pz_pipe,open_close_8_cycles_listeners_delta,0,0,0,CDP after GC
+chromium,pz_pipe,open_close_8_cycles_nodes_delta,0,0,0,CDP after GC
+chromium,pz_laser,load_ms_to_interactive,77,162,85,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_laser,img_recreated_per_click,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_laser,img_removed_per_click,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_laser,nodes_churn_per_click,72.7,72.7,0.0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_laser,click_to_2raf_ms_median,19.3,19.7,0.4,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_laser,click_to_2raf_ms_max,20.6,28.2,7.6,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_laser,layout_shift_sum,0.0,0.0,0.0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_laser,long_tasks,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_laser,open_close_8_cycles_heap_delta_bytes,64752,64692,-60,CDP after GC
+chromium,pz_laser,open_close_8_cycles_listeners_delta,0,0,0,CDP after GC
+chromium,pz_laser,open_close_8_cycles_nodes_delta,0,0,0,CDP after GC
+chromium,pz_soko,load_ms_to_interactive,131,132,1,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_soko,img_recreated_per_click,0.75,0.75,0.0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_soko,img_removed_per_click,0.75,0.75,0.0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_soko,nodes_churn_per_click,8,8,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_soko,click_to_2raf_ms_median,4.7,16.4,11.7,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_soko,click_to_2raf_ms_max,28.6,18.1,-10.5,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_soko,layout_shift_sum,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_soko,long_tasks,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_soko,open_close_8_cycles_heap_delta_bytes,74812,74812,0,CDP after GC
+chromium,pz_soko,open_close_8_cycles_listeners_delta,0,0,0,CDP after GC
+chromium,pz_soko,open_close_8_cycles_nodes_delta,0,0,0,CDP after GC
+chromium,pz_flow,load_ms_to_interactive,214,186,-28,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_flow,img_recreated_per_click,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_flow,img_removed_per_click,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_flow,nodes_churn_per_click,187.7,0.2,-187.5,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_flow,click_to_2raf_ms_median,14.3,13.4,-0.9,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_flow,click_to_2raf_ms_max,18.6,18.8,0.2,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_flow,layout_shift_sum,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_flow,long_tasks,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_flow,open_close_8_cycles_heap_delta_bytes,74296,74256,-40,CDP after GC
+chromium,pz_flow,open_close_8_cycles_listeners_delta,0,0,0,CDP after GC
+chromium,pz_flow,open_close_8_cycles_nodes_delta,0,0,0,CDP after GC
+chromium,pz_tan,load_ms_to_interactive,106,142,36,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_tan,img_recreated_per_click,31.67,31.67,0.0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_tan,img_removed_per_click,31.42,31.42,0.0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_tan,nodes_churn_per_click,221.1,221.1,0.0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_tan,click_to_2raf_ms_median,13.8,10.4,-3.4,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_tan,click_to_2raf_ms_max,23.5,16.8,-6.7,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_tan,layout_shift_sum,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_tan,long_tasks,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_tan,open_close_8_cycles_heap_delta_bytes,67696,67696,0,CDP after GC
+chromium,pz_tan,open_close_8_cycles_listeners_delta,0,0,0,CDP after GC
+chromium,pz_tan,open_close_8_cycles_nodes_delta,0,0,0,CDP after GC
+chromium,pz_untangle,load_ms_to_interactive,127,142,15,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_untangle,img_recreated_per_click,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_untangle,img_removed_per_click,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_untangle,nodes_churn_per_click,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_untangle,click_to_2raf_ms_median,3.5,2.7,-0.8,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_untangle,click_to_2raf_ms_max,11.9,18.4,6.5,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_untangle,layout_shift_sum,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_untangle,long_tasks,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_untangle,open_close_8_cycles_heap_delta_bytes,77440,77440,0,CDP after GC
+chromium,pz_untangle,open_close_8_cycles_listeners_delta,0,0,0,CDP after GC
+chromium,pz_untangle,open_close_8_cycles_nodes_delta,0,0,0,CDP after GC
+chromium,pz_stroke,load_ms_to_interactive,81,137,56,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_stroke,img_recreated_per_click,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_stroke,img_removed_per_click,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_stroke,nodes_churn_per_click,88,88,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_stroke,click_to_2raf_ms_median,4.7,13.3,8.6,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_stroke,click_to_2raf_ms_max,32.1,18.6,-13.5,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_stroke,layout_shift_sum,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_stroke,long_tasks,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_stroke,open_close_8_cycles_heap_delta_bytes,62104,62128,24,CDP after GC
+chromium,pz_stroke,open_close_8_cycles_listeners_delta,0,0,0,CDP after GC
+chromium,pz_stroke,open_close_8_cycles_nodes_delta,0,0,0,CDP after GC
+chromium,pz_ice,load_ms_to_interactive,97,143,46,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_ice,img_recreated_per_click,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_ice,img_removed_per_click,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_ice,nodes_churn_per_click,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_ice,click_to_2raf_ms_median,18.4,17.9,-0.5,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_ice,click_to_2raf_ms_max,19.3,19.9,0.6,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_ice,layout_shift_sum,0.0007,0.0007,0.0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_ice,long_tasks,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_ice,open_close_8_cycles_heap_delta_bytes,68596,68596,0,CDP after GC
+chromium,pz_ice,open_close_8_cycles_listeners_delta,0,0,0,CDP after GC
+chromium,pz_ice,open_close_8_cycles_nodes_delta,0,0,0,CDP after GC
+chromium,pz_tpath,load_ms_to_interactive,96,138,42,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_tpath,img_recreated_per_click,3,3,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_tpath,img_removed_per_click,3,3,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_tpath,nodes_churn_per_click,8.3,8.3,0.0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_tpath,click_to_2raf_ms_median,11.0,16.8,5.8,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_tpath,click_to_2raf_ms_max,18.5,20.9,2.4,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_tpath,layout_shift_sum,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_tpath,long_tasks,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_tpath,open_close_8_cycles_heap_delta_bytes,73468,73468,0,CDP after GC
+chromium,pz_tpath,open_close_8_cycles_listeners_delta,0,0,0,CDP after GC
+chromium,pz_tpath,open_close_8_cycles_nodes_delta,0,0,0,CDP after GC
+chromium,pz_xreef,load_ms_to_interactive,112,137,25,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_xreef,open_close_8_cycles_heap_delta_bytes,116884,115328,-1556,CDP after GC
+chromium,pz_xreef,open_close_8_cycles_listeners_delta,0,0,0,CDP after GC
+chromium,pz_xreef,open_close_8_cycles_nodes_delta,0,0,0,CDP after GC
+chromium,pz_xbridge,load_ms_to_interactive,104,159,55,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_xbridge,img_recreated_per_click,30,0,-30,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_xbridge,img_removed_per_click,30,0,-30,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_xbridge,nodes_churn_per_click,154,0,-154,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_xbridge,click_to_2raf_ms_median,12.5,4.2,-8.3,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_xbridge,click_to_2raf_ms_max,16.8,19.9,3.1,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_xbridge,layout_shift_sum,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_xbridge,long_tasks,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_xbridge,open_close_8_cycles_heap_delta_bytes,59072,58996,-76,CDP after GC
+chromium,pz_xbridge,open_close_8_cycles_listeners_delta,0,0,0,CDP after GC
+chromium,pz_xbridge,open_close_8_cycles_nodes_delta,0,0,0,CDP after GC
+chromium,pz_xcave,load_ms_to_interactive,137,148,11,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_xcave,img_recreated_per_click,8.83,0.67,-8.16,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_xcave,img_removed_per_click,8.33,0.17,-8.16,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_xcave,nodes_churn_per_click,118.6,1.2,-117.4,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_xcave,click_to_2raf_ms_median,18.1,18.7,0.6,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_xcave,click_to_2raf_ms_max,19.8,29.4,9.6,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_xcave,layout_shift_sum,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_xcave,long_tasks,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_xcave,open_close_8_cycles_heap_delta_bytes,60708,60696,-12,CDP after GC
+chromium,pz_xcave,open_close_8_cycles_listeners_delta,0,0,0,CDP after GC
+chromium,pz_xcave,open_close_8_cycles_nodes_delta,0,0,0,CDP after GC
+chromium,pz_xloot,load_ms_to_interactive,134,178,44,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_xloot,img_recreated_per_click,15,0,-15,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_xloot,img_removed_per_click,15,0,-15,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_xloot,nodes_churn_per_click,150,0,-150,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_xloot,click_to_2raf_ms_median,6.6,14.3,7.7,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_xloot,click_to_2raf_ms_max,18.5,21.1,2.6,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_xloot,layout_shift_sum,0,0.0007,0.001,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_xloot,long_tasks,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_xloot,open_close_8_cycles_heap_delta_bytes,60232,57972,-2260,CDP after GC
+chromium,pz_xloot,open_close_8_cycles_listeners_delta,0,0,0,CDP after GC
+chromium,pz_xloot,open_close_8_cycles_nodes_delta,0,0,0,CDP after GC
+chromium,pz_tmap,load_ms_to_interactive,95,133,38,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_tmap,img_recreated_per_click,1.44,1.44,0.0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_tmap,img_removed_per_click,1,1,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_tmap,nodes_churn_per_click,18.4,18.4,0.0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_tmap,click_to_2raf_ms_median,13.9,11.6,-2.3,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_tmap,click_to_2raf_ms_max,20.6,28.5,7.9,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_tmap,layout_shift_sum,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_tmap,long_tasks,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_tmap,open_close_8_cycles_heap_delta_bytes,63196,63196,0,CDP after GC
+chromium,pz_tmap,open_close_8_cycles_listeners_delta,0,0,0,CDP after GC
+chromium,pz_tmap,open_close_8_cycles_nodes_delta,0,0,0,CDP after GC
+chromium,pz_tdig,load_ms_to_interactive,122,129,7,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_tdig,img_recreated_per_click,6.5,6.5,0.0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_tdig,img_removed_per_click,6.17,6.17,0.0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_tdig,nodes_churn_per_click,149.3,149.3,0.0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_tdig,click_to_2raf_ms_median,15.3,12.1,-3.2,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_tdig,click_to_2raf_ms_max,18.7,18.1,-0.6,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_tdig,layout_shift_sum,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_tdig,long_tasks,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_tdig,open_close_8_cycles_heap_delta_bytes,67204,67180,-24,CDP after GC
+chromium,pz_tdig,open_close_8_cycles_listeners_delta,0,0,0,CDP after GC
+chromium,pz_tdig,open_close_8_cycles_nodes_delta,0,0,0,CDP after GC
+chromium,pz_xlock,load_ms_to_interactive,134,155,21,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_xlock,img_recreated_per_click,20.75,0.5,-20.25,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_xlock,img_removed_per_click,20.5,0.25,-20.25,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_xlock,nodes_churn_per_click,138,1.5,-136.5,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_xlock,click_to_2raf_ms_median,16.4,5.2,-11.2,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_xlock,click_to_2raf_ms_max,18.6,18.4,-0.2,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_xlock,layout_shift_sum,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_xlock,long_tasks,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_xlock,open_close_8_cycles_heap_delta_bytes,59604,59528,-76,CDP after GC
+chromium,pz_xlock,open_close_8_cycles_listeners_delta,0,0,0,CDP after GC
+chromium,pz_xlock,open_close_8_cycles_nodes_delta,0,0,0,CDP after GC
+chromium,pz_yhold,load_ms_to_interactive,207,89,-118,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_yhold,img_recreated_per_click,14,0,-14,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_yhold,img_removed_per_click,14,0,-14,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_yhold,nodes_churn_per_click,28,0,-28,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_yhold,click_to_2raf_ms_median,18.7,15.8,-2.9,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_yhold,click_to_2raf_ms_max,19.3,18.9,-0.4,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_yhold,layout_shift_sum,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_yhold,long_tasks,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_yhold,open_close_8_cycles_heap_delta_bytes,62840,69452,6612,CDP after GC
+chromium,pz_yhold,open_close_8_cycles_listeners_delta,0,0,0,CDP after GC
+chromium,pz_yhold,open_close_8_cycles_nodes_delta,0,0,0,CDP after GC
+chromium,pz_ytide,load_ms_to_interactive,150,134,-16,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_ytide,img_recreated_per_click,19,0,-19,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_ytide,img_removed_per_click,19,0,-19,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_ytide,nodes_churn_per_click,74,0,-74,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_ytide,click_to_2raf_ms_median,18.8,4.1,-14.7,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_ytide,click_to_2raf_ms_max,20.4,17.8,-2.6,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_ytide,layout_shift_sum,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_ytide,long_tasks,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_ytide,open_close_8_cycles_heap_delta_bytes,68700,68512,-188,CDP after GC
+chromium,pz_ytide,open_close_8_cycles_listeners_delta,0,0,0,CDP after GC
+chromium,pz_ytide,open_close_8_cycles_nodes_delta,0,0,0,CDP after GC
+chromium,pz_ydoor,load_ms_to_interactive,149,129,-20,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_ydoor,img_recreated_per_click,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_ydoor,img_removed_per_click,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_ydoor,nodes_churn_per_click,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_ydoor,click_to_2raf_ms_median,19.0,19.7,0.7,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_ydoor,click_to_2raf_ms_max,31.2,32.9,1.7,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_ydoor,layout_shift_sum,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_ydoor,long_tasks,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_ydoor,open_close_8_cycles_heap_delta_bytes,66216,66216,0,CDP after GC
+chromium,pz_ydoor,open_close_8_cycles_listeners_delta,0,0,0,CDP after GC
+chromium,pz_ydoor,open_close_8_cycles_nodes_delta,0,0,0,CDP after GC
+chromium,pz_zcomp,load_ms_to_interactive,177,130,-47,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_zcomp,img_recreated_per_click,2,2,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_zcomp,img_removed_per_click,2,2,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_zcomp,nodes_churn_per_click,163.1,163.1,0.0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_zcomp,click_to_2raf_ms_median,13.5,18.0,4.5,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_zcomp,click_to_2raf_ms_max,18.5,23.1,4.6,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_zcomp,layout_shift_sum,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_zcomp,long_tasks,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_zcomp,open_close_8_cycles_heap_delta_bytes,61964,62072,108,CDP after GC
+chromium,pz_zcomp,open_close_8_cycles_listeners_delta,0,0,0,CDP after GC
+chromium,pz_zcomp,open_close_8_cycles_nodes_delta,0,0,0,CDP after GC
+chromium,pz_zroute,load_ms_to_interactive,97,155,58,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_zroute,img_recreated_per_click,33,33,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_zroute,img_removed_per_click,33,33,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_zroute,nodes_churn_per_click,190,190,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_zroute,click_to_2raf_ms_median,11.1,14.9,3.8,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_zroute,click_to_2raf_ms_max,17.5,19.6,2.1,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_zroute,layout_shift_sum,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_zroute,long_tasks,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_zroute,open_close_8_cycles_heap_delta_bytes,62156,62236,80,CDP after GC
+chromium,pz_zroute,open_close_8_cycles_listeners_delta,0,0,0,CDP after GC
+chromium,pz_zroute,open_close_8_cycles_nodes_delta,0,0,0,CDP after GC
+chromium,pz_zcur,load_ms_to_interactive,124,136,12,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_zcur,img_recreated_per_click,17,17,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_zcur,img_removed_per_click,17,17,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_zcur,nodes_churn_per_click,148.3,148.3,0.0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_zcur,click_to_2raf_ms_median,13.0,14.7,1.7,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_zcur,click_to_2raf_ms_max,20,26.1,6.1,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_zcur,layout_shift_sum,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_zcur,long_tasks,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_zcur,open_close_8_cycles_heap_delta_bytes,61940,61940,0,CDP after GC
+chromium,pz_zcur,open_close_8_cycles_listeners_delta,0,0,0,CDP after GC
+chromium,pz_zcur,open_close_8_cycles_nodes_delta,0,0,0,CDP after GC
+chromium,pz_zcode,load_ms_to_interactive,105,122,17,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_zcode,img_recreated_per_click,1,1,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_zcode,img_removed_per_click,1,1,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_zcode,nodes_churn_per_click,242,242,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_zcode,click_to_2raf_ms_median,12.5,11.8,-0.7,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_zcode,click_to_2raf_ms_max,17.9,19.7,1.8,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_zcode,layout_shift_sum,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_zcode,long_tasks,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_zcode,open_close_8_cycles_heap_delta_bytes,60080,60104,24,CDP after GC
+chromium,pz_zcode,open_close_8_cycles_listeners_delta,0,0,0,CDP after GC
+chromium,pz_zcode,open_close_8_cycles_nodes_delta,0,0,0,CDP after GC
+chromium,pz_zharp,load_ms_to_interactive,133,129,-4,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_zharp,img_recreated_per_click,7,7,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_zharp,img_removed_per_click,7,7,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_zharp,nodes_churn_per_click,58,58,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_zharp,click_to_2raf_ms_median,19.5,19.6,0.1,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_zharp,click_to_2raf_ms_max,20.1,32.4,12.3,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_zharp,layout_shift_sum,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_zharp,long_tasks,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_zharp,open_close_8_cycles_heap_delta_bytes,81164,81164,0,CDP after GC
+chromium,pz_zharp,open_close_8_cycles_listeners_delta,0,0,0,CDP after GC
+chromium,pz_zharp,open_close_8_cycles_nodes_delta,0,0,0,CDP after GC
+chromium,pz_zshadow,load_ms_to_interactive,88,134,46,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_zshadow,img_recreated_per_click,8.75,8.75,0.0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_zshadow,img_removed_per_click,8.5,8.5,0.0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_zshadow,nodes_churn_per_click,193,193,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_zshadow,click_to_2raf_ms_median,19.3,20.9,1.6,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_zshadow,click_to_2raf_ms_max,21.7,35.5,13.8,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_zshadow,layout_shift_sum,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_zshadow,long_tasks,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_zshadow,open_close_8_cycles_heap_delta_bytes,63852,64024,172,CDP after GC
+chromium,pz_zshadow,open_close_8_cycles_listeners_delta,0,0,0,CDP after GC
+chromium,pz_zshadow,open_close_8_cycles_nodes_delta,0,0,0,CDP after GC
+chromium,pz_znim,load_ms_to_interactive,125,130,5,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_znim,img_recreated_per_click,10.29,10.29,0.0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_znim,img_removed_per_click,13.43,13.43,0.0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_znim,nodes_churn_per_click,70.3,70.3,0.0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_znim,click_to_2raf_ms_median,15.2,7.7,-7.5,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_znim,click_to_2raf_ms_max,19.8,18.4,-1.4,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_znim,layout_shift_sum,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_znim,long_tasks,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_znim,open_close_8_cycles_heap_delta_bytes,63240,63240,0,CDP after GC
+chromium,pz_znim,open_close_8_cycles_listeners_delta,0,0,0,CDP after GC
+chromium,pz_znim,open_close_8_cycles_nodes_delta,0,0,0,CDP after GC
+chromium,pz_zthrone,load_ms_to_interactive,155,129,-26,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_zthrone,img_recreated_per_click,4.58,4.58,0.0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_zthrone,img_removed_per_click,4.5,4.5,0.0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_zthrone,nodes_churn_per_click,77.1,77.1,0.0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_zthrone,click_to_2raf_ms_median,17.9,19.0,1.1,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_zthrone,click_to_2raf_ms_max,19.8,20.2,0.4,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_zthrone,layout_shift_sum,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_zthrone,long_tasks,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_zthrone,open_close_8_cycles_heap_delta_bytes,65656,65656,0,CDP after GC
+chromium,pz_zthrone,open_close_8_cycles_listeners_delta,0,0,0,CDP after GC
+chromium,pz_zthrone,open_close_8_cycles_nodes_delta,0,0,0,CDP after GC
+chromium,pz_plock,load_ms_to_interactive,141,139,-2,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_plock,img_recreated_per_click,6,6,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_plock,img_removed_per_click,6,6,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_plock,nodes_churn_per_click,58,58,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_plock,click_to_2raf_ms_median,15.8,9.5,-6.3,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_plock,click_to_2raf_ms_max,19.9,18.3,-1.6,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_plock,layout_shift_sum,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_plock,long_tasks,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_plock,open_close_8_cycles_heap_delta_bytes,63816,63856,40,CDP after GC
+chromium,pz_plock,open_close_8_cycles_listeners_delta,0,0,0,CDP after GC
+chromium,pz_plock,open_close_8_cycles_nodes_delta,0,0,0,CDP after GC
+chromium,pz_pliar,load_ms_to_interactive,123,197,74,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_pliar,img_recreated_per_click,12,0.5,-11.5,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_pliar,img_removed_per_click,11.92,0.42,-11.5,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_pliar,nodes_churn_per_click,113.9,0.9,-113.0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_pliar,click_to_2raf_ms_median,15.2,11.3,-3.9,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_pliar,click_to_2raf_ms_max,20.8,19.5,-1.3,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_pliar,layout_shift_sum,0,0.0002,0.0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_pliar,long_tasks,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_pliar,open_close_8_cycles_heap_delta_bytes,60840,59064,-1776,CDP after GC
+chromium,pz_pliar,open_close_8_cycles_listeners_delta,0,0,0,CDP after GC
+chromium,pz_pliar,open_close_8_cycles_nodes_delta,0,0,0,CDP after GC
+chromium,pz_pclock,load_ms_to_interactive,155,140,-15,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_pclock,img_recreated_per_click,11,11,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_pclock,img_removed_per_click,11,11,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_pclock,nodes_churn_per_click,82,82,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_pclock,click_to_2raf_ms_median,12.1,9.7,-2.4,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_pclock,click_to_2raf_ms_max,17.9,18.5,0.6,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_pclock,layout_shift_sum,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_pclock,long_tasks,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_pclock,open_close_8_cycles_heap_delta_bytes,64504,64488,-16,CDP after GC
+chromium,pz_pclock,open_close_8_cycles_listeners_delta,0,0,0,CDP after GC
+chromium,pz_pclock,open_close_8_cycles_nodes_delta,0,0,0,CDP after GC
+chromium,pz_pboss1,load_ms_to_interactive,128,71,-57,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_pboss1,img_recreated_per_click,33,33,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_pboss1,img_removed_per_click,16.92,16.92,0.0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_pboss1,nodes_churn_per_click,236.9,236.9,0.0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_pboss1,click_to_2raf_ms_median,11.5,15.6,4.1,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_pboss1,click_to_2raf_ms_max,18.2,17.8,-0.4,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_pboss1,layout_shift_sum,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_pboss1,long_tasks,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_pboss1,open_close_8_cycles_heap_delta_bytes,54172,54172,0,CDP after GC
+chromium,pz_pboss1,open_close_8_cycles_listeners_delta,0,0,0,CDP after GC
+chromium,pz_pboss1,open_close_8_cycles_nodes_delta,0,0,0,CDP after GC
+chromium,pz_plib,load_ms_to_interactive,102,149,47,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_plib,img_recreated_per_click,1,0,-1,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_plib,img_removed_per_click,1,0,-1,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_plib,nodes_churn_per_click,108,0,-108,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_plib,click_to_2raf_ms_median,4.9,17.1,12.2,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_plib,click_to_2raf_ms_max,17.6,19.2,1.6,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_plib,layout_shift_sum,0,0.0061,0.006,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_plib,long_tasks,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_plib,open_close_8_cycles_heap_delta_bytes,69804,68208,-1596,CDP after GC
+chromium,pz_plib,open_close_8_cycles_listeners_delta,0,0,0,CDP after GC
+chromium,pz_plib,open_close_8_cycles_nodes_delta,0,0,0,CDP after GC
+chromium,pz_pmirror,load_ms_to_interactive,90,131,41,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_pmirror,img_recreated_per_click,13,13,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_pmirror,img_removed_per_click,13,13,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_pmirror,nodes_churn_per_click,172,172,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_pmirror,click_to_2raf_ms_median,13.1,13.3,0.2,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_pmirror,click_to_2raf_ms_max,18.2,20.4,2.2,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_pmirror,layout_shift_sum,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_pmirror,long_tasks,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_pmirror,open_close_8_cycles_heap_delta_bytes,62728,62740,12,CDP after GC
+chromium,pz_pmirror,open_close_8_cycles_listeners_delta,0,0,0,CDP after GC
+chromium,pz_pmirror,open_close_8_cycles_nodes_delta,0,0,0,CDP after GC
+chromium,pz_pgarden,load_ms_to_interactive,137,128,-9,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_pgarden,img_recreated_per_click,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_pgarden,img_removed_per_click,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_pgarden,nodes_churn_per_click,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_pgarden,click_to_2raf_ms_median,19.6,19.7,0.1,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_pgarden,click_to_2raf_ms_max,24.6,25.9,1.3,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_pgarden,layout_shift_sum,0.0002,0.0001,-0.0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_pgarden,long_tasks,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_pgarden,open_close_8_cycles_heap_delta_bytes,64936,64936,0,CDP after GC
+chromium,pz_pgarden,open_close_8_cycles_listeners_delta,0,0,0,CDP after GC
+chromium,pz_pgarden,open_close_8_cycles_nodes_delta,0,0,0,CDP after GC
+chromium,pz_pqueen,load_ms_to_interactive,124,128,4,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_pqueen,img_recreated_per_click,24,24,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_pqueen,img_removed_per_click,24,24,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_pqueen,nodes_churn_per_click,176,176,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_pqueen,click_to_2raf_ms_median,12.2,17.7,5.5,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_pqueen,click_to_2raf_ms_max,17.6,18.9,1.3,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_pqueen,layout_shift_sum,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_pqueen,long_tasks,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_pqueen,open_close_8_cycles_heap_delta_bytes,72996,72948,-48,CDP after GC
+chromium,pz_pqueen,open_close_8_cycles_listeners_delta,0,0,0,CDP after GC
+chromium,pz_pqueen,open_close_8_cycles_nodes_delta,0,0,0,CDP after GC
+chromium,pz_parm,load_ms_to_interactive,175,130,-45,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_parm,img_recreated_per_click,52,52,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_parm,img_removed_per_click,26,26,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_parm,nodes_churn_per_click,298,298,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_parm,click_to_2raf_ms_median,13.1,14.2,1.1,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_parm,click_to_2raf_ms_max,20.2,17.5,-2.7,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_parm,layout_shift_sum,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_parm,long_tasks,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_parm,open_close_8_cycles_heap_delta_bytes,56700,56004,-696,CDP after GC
+chromium,pz_parm,open_close_8_cycles_listeners_delta,0,0,0,CDP after GC
+chromium,pz_parm,open_close_8_cycles_nodes_delta,0,0,0,CDP after GC
+chromium,pz_pjail,load_ms_to_interactive,150,149,-1,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_pjail,img_recreated_per_click,12,0,-12,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_pjail,img_removed_per_click,12,0,-12,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_pjail,nodes_churn_per_click,122,0,-122,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_pjail,click_to_2raf_ms_median,9.2,2.8,-6.4,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_pjail,click_to_2raf_ms_max,18.8,18.4,-0.4,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_pjail,layout_shift_sum,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_pjail,long_tasks,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_pjail,open_close_8_cycles_heap_delta_bytes,76408,76476,68,CDP after GC
+chromium,pz_pjail,open_close_8_cycles_listeners_delta,0,0,0,CDP after GC
+chromium,pz_pjail,open_close_8_cycles_nodes_delta,0,0,0,CDP after GC
+chromium,pz_pobs,load_ms_to_interactive,69,77,8,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_pobs,img_recreated_per_click,15,15,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_pobs,img_removed_per_click,15,15,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_pobs,nodes_churn_per_click,138,138,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_pobs,click_to_2raf_ms_median,15.9,9.9,-6.0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_pobs,click_to_2raf_ms_max,19.5,19.4,-0.1,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_pobs,layout_shift_sum,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_pobs,long_tasks,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_pobs,open_close_8_cycles_heap_delta_bytes,61840,61728,-112,CDP after GC
+chromium,pz_pobs,open_close_8_cycles_listeners_delta,0,0,0,CDP after GC
+chromium,pz_pobs,open_close_8_cycles_nodes_delta,0,0,0,CDP after GC
+chromium,pz_peng,load_ms_to_interactive,124,87,-37,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_peng,img_recreated_per_click,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_peng,img_removed_per_click,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_peng,nodes_churn_per_click,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_peng,click_to_2raf_ms_median,19.7,19.1,-0.6,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_peng,click_to_2raf_ms_max,20.4,32,11.6,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_peng,layout_shift_sum,0.0022,0.0016,-0.001,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_peng,long_tasks,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_peng,open_close_8_cycles_heap_delta_bytes,71284,71380,96,CDP after GC
+chromium,pz_peng,open_close_8_cycles_listeners_delta,0,0,0,CDP after GC
+chromium,pz_peng,open_close_8_cycles_nodes_delta,0,0,0,CDP after GC
+chromium,pz_pmaze,load_ms_to_interactive,123,89,-34,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_pmaze,img_recreated_per_click,1,1,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_pmaze,img_removed_per_click,1,1,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_pmaze,nodes_churn_per_click,152,152,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_pmaze,click_to_2raf_ms_median,11.3,5.8,-5.5,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_pmaze,click_to_2raf_ms_max,17.6,18.6,1.0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_pmaze,layout_shift_sum,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_pmaze,long_tasks,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_pmaze,open_close_8_cycles_heap_delta_bytes,63148,63196,48,CDP after GC
+chromium,pz_pmaze,open_close_8_cycles_listeners_delta,0,0,0,CDP after GC
+chromium,pz_pmaze,open_close_8_cycles_nodes_delta,0,0,0,CDP after GC
+chromium,pz_pcrypt,load_ms_to_interactive,127,124,-3,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_pcrypt,img_recreated_per_click,53,53,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_pcrypt,img_removed_per_click,53,53,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_pcrypt,nodes_churn_per_click,280,280,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_pcrypt,click_to_2raf_ms_median,12.1,6.5,-5.6,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_pcrypt,click_to_2raf_ms_max,19,18.5,-0.5,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_pcrypt,layout_shift_sum,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_pcrypt,long_tasks,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_pcrypt,open_close_8_cycles_heap_delta_bytes,60480,60564,84,CDP after GC
+chromium,pz_pcrypt,open_close_8_cycles_listeners_delta,0,0,0,CDP after GC
+chromium,pz_pcrypt,open_close_8_cycles_nodes_delta,0,0,0,CDP after GC
+chromium,pz_pvalve,load_ms_to_interactive,112,84,-28,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_pvalve,img_recreated_per_click,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_pvalve,img_removed_per_click,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_pvalve,nodes_churn_per_click,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_pvalve,click_to_2raf_ms_median,19.1,19.6,0.5,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_pvalve,click_to_2raf_ms_max,30.1,21.1,-9.0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_pvalve,layout_shift_sum,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_pvalve,long_tasks,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_pvalve,open_close_8_cycles_heap_delta_bytes,83852,78884,-4968,CDP after GC
+chromium,pz_pvalve,open_close_8_cycles_listeners_delta,0,0,0,CDP after GC
+chromium,pz_pvalve,open_close_8_cycles_nodes_delta,0,0,0,CDP after GC
+chromium,pz_plast,load_ms_to_interactive,146,79,-67,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_plast,img_recreated_per_click,7,0,-7,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_plast,img_removed_per_click,7,0,-7,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_plast,nodes_churn_per_click,100,0,-100,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_plast,click_to_2raf_ms_median,8.2,9.2,1.0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_plast,click_to_2raf_ms_max,17.4,17.7,0.3,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_plast,layout_shift_sum,0,0.0003,0.0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_plast,long_tasks,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_plast,open_close_8_cycles_heap_delta_bytes,61680,60084,-1596,CDP after GC
+chromium,pz_plast,open_close_8_cycles_listeners_delta,0,0,0,CDP after GC
+chromium,pz_plast,open_close_8_cycles_nodes_delta,0,0,0,CDP after GC
+chromium,pz_pdragon,load_ms_to_interactive,126,147,21,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_pdragon,img_recreated_per_click,19.83,19.83,0.0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_pdragon,img_removed_per_click,19.75,19.75,0.0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_pdragon,nodes_churn_per_click,145.2,145.2,0.0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_pdragon,click_to_2raf_ms_median,10.3,6.6,-3.7,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_pdragon,click_to_2raf_ms_max,18.4,18.6,0.2,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_pdragon,layout_shift_sum,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_pdragon,long_tasks,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_pdragon,open_close_8_cycles_heap_delta_bytes,64024,64024,0,CDP after GC
+chromium,pz_pdragon,open_close_8_cycles_listeners_delta,0,0,0,CDP after GC
+chromium,pz_pdragon,open_close_8_cycles_nodes_delta,0,0,0,CDP after GC
+chromium,pz_phall,load_ms_to_interactive,106,121,15,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_phall,img_recreated_per_click,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_phall,img_removed_per_click,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_phall,nodes_churn_per_click,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_phall,click_to_2raf_ms_median,4.2,3.9,-0.3,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_phall,click_to_2raf_ms_max,17.9,18.7,0.8,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_phall,layout_shift_sum,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_phall,long_tasks,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_phall,open_close_8_cycles_heap_delta_bytes,80860,81004,144,CDP after GC
+chromium,pz_phall,open_close_8_cycles_listeners_delta,0,0,0,CDP after GC
+chromium,pz_phall,open_close_8_cycles_nodes_delta,0,0,0,CDP after GC
+chromium,pz_pheart,load_ms_to_interactive,93,149,56,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_pheart,img_recreated_per_click,15.5,0.08,-15.42,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_pheart,img_removed_per_click,15.42,0,-15.42,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_pheart,nodes_churn_per_click,133.6,0.1,-133.5,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_pheart,click_to_2raf_ms_median,4.3,18.5,14.2,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_pheart,click_to_2raf_ms_max,17.6,32.4,14.8,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_pheart,layout_shift_sum,0,0.0,0.0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_pheart,long_tasks,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_pheart,open_close_8_cycles_heap_delta_bytes,66852,67588,736,CDP after GC
+chromium,pz_pheart,open_close_8_cycles_listeners_delta,0,0,0,CDP after GC
+chromium,pz_pheart,open_close_8_cycles_nodes_delta,0,0,0,CDP after GC
+chromium,pz_aarch,load_ms_to_interactive,87,83,-4,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_aarch,img_recreated_per_click,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_aarch,img_removed_per_click,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_aarch,nodes_churn_per_click,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_aarch,click_to_2raf_ms_median,4.2,3.8,-0.4,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_aarch,click_to_2raf_ms_max,4.5,18.8,14.3,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_aarch,layout_shift_sum,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_aarch,long_tasks,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_aarch,open_close_8_cycles_heap_delta_bytes,68764,68764,0,CDP after GC
+chromium,pz_aarch,open_close_8_cycles_listeners_delta,0,0,0,CDP after GC
+chromium,pz_aarch,open_close_8_cycles_nodes_delta,0,0,0,CDP after GC
+chromium,pz_aport,load_ms_to_interactive,128,120,-8,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_aport,img_recreated_per_click,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_aport,img_removed_per_click,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_aport,nodes_churn_per_click,152,152,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_aport,click_to_2raf_ms_median,13.4,12.6,-0.8,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_aport,click_to_2raf_ms_max,21.7,20,-1.7,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_aport,layout_shift_sum,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_aport,long_tasks,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_aport,open_close_8_cycles_heap_delta_bytes,72340,72336,-4,CDP after GC
+chromium,pz_aport,open_close_8_cycles_listeners_delta,0,0,0,CDP after GC
+chromium,pz_aport,open_close_8_cycles_nodes_delta,0,0,0,CDP after GC
+chromium,pz_alight,load_ms_to_interactive,132,141,9,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_alight,img_recreated_per_click,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_alight,img_removed_per_click,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_alight,nodes_churn_per_click,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_alight,click_to_2raf_ms_median,19.6,19.4,-0.2,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_alight,click_to_2raf_ms_max,21,20.7,-0.3,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_alight,layout_shift_sum,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_alight,long_tasks,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_alight,open_close_8_cycles_heap_delta_bytes,49404,49380,-24,CDP after GC
+chromium,pz_alight,open_close_8_cycles_listeners_delta,0,0,0,CDP after GC
+chromium,pz_alight,open_close_8_cycles_nodes_delta,0,0,0,CDP after GC
+chromium,pz_acur,load_ms_to_interactive,134,125,-9,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_acur,img_recreated_per_click,13.33,13.33,0.0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_acur,img_removed_per_click,13,13,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_acur,nodes_churn_per_click,182.3,182.3,0.0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_acur,click_to_2raf_ms_median,11.4,9.0,-2.4,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_acur,click_to_2raf_ms_max,18.3,17.8,-0.5,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_acur,layout_shift_sum,0.0005,0.0005,0.0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_acur,long_tasks,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_acur,open_close_8_cycles_heap_delta_bytes,61200,64624,3424,CDP after GC
+chromium,pz_acur,open_close_8_cycles_listeners_delta,0,0,0,CDP after GC
+chromium,pz_acur,open_close_8_cycles_nodes_delta,0,0,0,CDP after GC
+chromium,pz_ashell,load_ms_to_interactive,121,134,13,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_ashell,img_recreated_per_click,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_ashell,img_removed_per_click,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_ashell,nodes_churn_per_click,148.9,0.2,-148.7,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_ashell,click_to_2raf_ms_median,14.5,12.8,-1.7,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_ashell,click_to_2raf_ms_max,19.9,17.8,-2.1,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_ashell,layout_shift_sum,0,0.0005,0.001,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_ashell,long_tasks,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_ashell,open_close_8_cycles_heap_delta_bytes,72516,70612,-1904,CDP after GC
+chromium,pz_ashell,open_close_8_cycles_listeners_delta,0,0,0,CDP after GC
+chromium,pz_ashell,open_close_8_cycles_nodes_delta,0,0,0,CDP after GC
+chromium,pz_aroot,load_ms_to_interactive,127,128,1,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_aroot,img_recreated_per_click,12.58,12.58,0.0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_aroot,img_removed_per_click,12.33,12.33,0.0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_aroot,nodes_churn_per_click,195.8,195.8,0.0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_aroot,click_to_2raf_ms_median,19.4,17.5,-1.9,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_aroot,click_to_2raf_ms_max,26.2,19.7,-6.5,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_aroot,layout_shift_sum,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_aroot,long_tasks,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_aroot,open_close_8_cycles_heap_delta_bytes,66036,66036,0,CDP after GC
+chromium,pz_aroot,open_close_8_cycles_listeners_delta,0,0,0,CDP after GC
+chromium,pz_aroot,open_close_8_cycles_nodes_delta,0,0,0,CDP after GC
+chromium,pz_aring,load_ms_to_interactive,148,121,-27,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_aring,img_recreated_per_click,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_aring,img_removed_per_click,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_aring,nodes_churn_per_click,174,174,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_aring,click_to_2raf_ms_median,5.4,7.2,1.8,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_aring,click_to_2raf_ms_max,17.4,19.2,1.8,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_aring,layout_shift_sum,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_aring,long_tasks,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_aring,open_close_8_cycles_heap_delta_bytes,55508,55508,0,CDP after GC
+chromium,pz_aring,open_close_8_cycles_listeners_delta,0,0,0,CDP after GC
+chromium,pz_aring,open_close_8_cycles_nodes_delta,0,0,0,CDP after GC
+chromium,pz_ashade,load_ms_to_interactive,134,127,-7,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_ashade,img_recreated_per_click,6,6,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_ashade,img_removed_per_click,6,6,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_ashade,nodes_churn_per_click,234.9,234.9,0.0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_ashade,click_to_2raf_ms_median,20.2,18.8,-1.4,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_ashade,click_to_2raf_ms_max,39.9,22.8,-17.1,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_ashade,layout_shift_sum,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_ashade,long_tasks,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_ashade,open_close_8_cycles_heap_delta_bytes,62556,62556,0,CDP after GC
+chromium,pz_ashade,open_close_8_cycles_listeners_delta,0,0,0,CDP after GC
+chromium,pz_ashade,open_close_8_cycles_nodes_delta,0,0,0,CDP after GC
+chromium,pz_aswarm,load_ms_to_interactive,124,218,94,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_aswarm,img_recreated_per_click,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_aswarm,img_removed_per_click,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_aswarm,nodes_churn_per_click,334,0,-334,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_aswarm,click_to_2raf_ms_median,19.7,18.9,-0.8,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_aswarm,click_to_2raf_ms_max,31.3,19.9,-11.4,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_aswarm,layout_shift_sum,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_aswarm,long_tasks,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_aswarm,open_close_8_cycles_heap_delta_bytes,60700,60252,-448,CDP after GC
+chromium,pz_aswarm,open_close_8_cycles_listeners_delta,0,0,0,CDP after GC
+chromium,pz_aswarm,open_close_8_cycles_nodes_delta,0,0,0,CDP after GC
+chromium,pz_aecho,load_ms_to_interactive,162,131,-31,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_aecho,img_recreated_per_click,15,15,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_aecho,img_removed_per_click,15,15,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_aecho,nodes_churn_per_click,178,178,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_aecho,click_to_2raf_ms_median,11.4,14.2,2.8,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_aecho,click_to_2raf_ms_max,17.3,18.8,1.5,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_aecho,layout_shift_sum,0.0005,0.0005,0.0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_aecho,long_tasks,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_aecho,open_close_8_cycles_heap_delta_bytes,63204,63204,0,CDP after GC
+chromium,pz_aecho,open_close_8_cycles_listeners_delta,0,0,0,CDP after GC
+chromium,pz_aecho,open_close_8_cycles_nodes_delta,0,0,0,CDP after GC
+chromium,pz_avsong,load_ms_to_interactive,128,181,53,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_avsong,img_recreated_per_click,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_avsong,img_removed_per_click,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_avsong,nodes_churn_per_click,124.5,0,-124.5,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_avsong,click_to_2raf_ms_median,14.3,9.2,-5.1,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_avsong,click_to_2raf_ms_max,20.2,18.1,-2.1,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_avsong,layout_shift_sum,0,0.0017,0.002,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_avsong,long_tasks,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_avsong,open_close_8_cycles_heap_delta_bytes,70444,68684,-1760,CDP after GC
+chromium,pz_avsong,open_close_8_cycles_listeners_delta,0,0,0,CDP after GC
+chromium,pz_avsong,open_close_8_cycles_nodes_delta,0,0,0,CDP after GC
+chromium,pz_agiant,load_ms_to_interactive,70,73,3,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_agiant,img_recreated_per_click,5,5,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_agiant,img_removed_per_click,5,5,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_agiant,nodes_churn_per_click,19.8,19.8,0.0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_agiant,click_to_2raf_ms_median,5.9,6.2,0.3,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_agiant,click_to_2raf_ms_max,18.1,17.6,-0.5,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_agiant,layout_shift_sum,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_agiant,long_tasks,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_agiant,open_close_8_cycles_heap_delta_bytes,61068,61068,0,CDP after GC
+chromium,pz_agiant,open_close_8_cycles_listeners_delta,0,0,0,CDP after GC
+chromium,pz_agiant,open_close_8_cycles_nodes_delta,0,0,0,CDP after GC
+chromium,pz_aherd,load_ms_to_interactive,130,87,-43,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_aherd,img_recreated_per_click,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_aherd,img_removed_per_click,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_aherd,nodes_churn_per_click,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_aherd,click_to_2raf_ms_median,14.5,16.5,2.0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_aherd,click_to_2raf_ms_max,20.1,32.5,12.4,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_aherd,layout_shift_sum,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_aherd,long_tasks,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_aherd,open_close_8_cycles_heap_delta_bytes,67044,67044,0,CDP after GC
+chromium,pz_aherd,open_close_8_cycles_listeners_delta,0,0,0,CDP after GC
+chromium,pz_aherd,open_close_8_cycles_nodes_delta,0,0,0,CDP after GC
+chromium,pz_abridge,load_ms_to_interactive,126,101,-25,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_abridge,img_recreated_per_click,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_abridge,img_removed_per_click,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_abridge,nodes_churn_per_click,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_abridge,click_to_2raf_ms_median,5.4,5.1,-0.3,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_abridge,click_to_2raf_ms_max,18.9,18.2,-0.7,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_abridge,layout_shift_sum,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_abridge,long_tasks,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_abridge,open_close_8_cycles_heap_delta_bytes,73404,73404,0,CDP after GC
+chromium,pz_abridge,open_close_8_cycles_listeners_delta,0,0,0,CDP after GC
+chromium,pz_abridge,open_close_8_cycles_nodes_delta,0,0,0,CDP after GC
+chromium,pz_asilent,load_ms_to_interactive,121,127,6,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_asilent,img_recreated_per_click,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_asilent,img_removed_per_click,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_asilent,nodes_churn_per_click,27.8,0.8,-27.0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_asilent,click_to_2raf_ms_median,20.4,15.2,-5.2,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_asilent,click_to_2raf_ms_max,20.7,31,10.3,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_asilent,layout_shift_sum,0,0.0451,0.045,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_asilent,long_tasks,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_asilent,open_close_8_cycles_heap_delta_bytes,65988,63992,-1996,CDP after GC
+chromium,pz_asilent,open_close_8_cycles_listeners_delta,0,0,0,CDP after GC
+chromium,pz_asilent,open_close_8_cycles_nodes_delta,0,0,0,CDP after GC
+chromium,pz_alayer,load_ms_to_interactive,121,134,13,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_alayer,img_recreated_per_click,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_alayer,img_removed_per_click,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_alayer,nodes_churn_per_click,22,22,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_alayer,click_to_2raf_ms_median,5.3,10.8,5.5,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_alayer,click_to_2raf_ms_max,17.3,18.6,1.3,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_alayer,layout_shift_sum,0.0007,0.0007,0.0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_alayer,long_tasks,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_alayer,open_close_8_cycles_heap_delta_bytes,53624,53624,0,CDP after GC
+chromium,pz_alayer,open_close_8_cycles_listeners_delta,0,0,0,CDP after GC
+chromium,pz_alayer,open_close_8_cycles_nodes_delta,0,0,0,CDP after GC
+chromium,pz_acity,load_ms_to_interactive,147,121,-26,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_acity,img_recreated_per_click,8,8,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_acity,img_removed_per_click,8,8,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_acity,nodes_churn_per_click,118.2,118.2,0.0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_acity,click_to_2raf_ms_median,6.4,13.6,7.2,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_acity,click_to_2raf_ms_max,17.6,19.6,2.0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_acity,layout_shift_sum,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_acity,long_tasks,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_acity,open_close_8_cycles_heap_delta_bytes,60928,64424,3496,CDP after GC
+chromium,pz_acity,open_close_8_cycles_listeners_delta,0,0,0,CDP after GC
+chromium,pz_acity,open_close_8_cycles_nodes_delta,0,0,0,CDP after GC
+chromium,pz_asong,load_ms_to_interactive,118,134,16,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_asong,img_recreated_per_click,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_asong,img_removed_per_click,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_asong,nodes_churn_per_click,123.8,8.5,-115.3,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_asong,click_to_2raf_ms_median,6.2,17.2,11.0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_asong,click_to_2raf_ms_max,18.9,19.1,0.2,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_asong,layout_shift_sum,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_asong,long_tasks,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_asong,open_close_8_cycles_heap_delta_bytes,67524,67596,72,CDP after GC
+chromium,pz_asong,open_close_8_cycles_listeners_delta,0,0,0,CDP after GC
+chromium,pz_asong,open_close_8_cycles_nodes_delta,0,0,0,CDP after GC
+chromium,pz_aflow,load_ms_to_interactive,96,102,6,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_aflow,img_recreated_per_click,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_aflow,img_removed_per_click,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_aflow,nodes_churn_per_click,44,44,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_aflow,click_to_2raf_ms_median,42.2,45.8,3.6,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_aflow,click_to_2raf_ms_max,48.1,67.1,19.0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_aflow,layout_shift_sum,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_aflow,long_tasks,0,1,1,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_aflow,open_close_8_cycles_heap_delta_bytes,71580,70592,-988,CDP after GC
+chromium,pz_aflow,open_close_8_cycles_listeners_delta,0,0,0,CDP after GC
+chromium,pz_aflow,open_close_8_cycles_nodes_delta,0,0,0,CDP after GC
+chromium,pz_arelic,load_ms_to_interactive,91,79,-12,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_arelic,img_recreated_per_click,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_arelic,img_removed_per_click,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_arelic,nodes_churn_per_click,92,92,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_arelic,click_to_2raf_ms_median,5.4,5.2,-0.2,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_arelic,click_to_2raf_ms_max,17,17.3,0.3,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_arelic,layout_shift_sum,0.0011,0,-0.001,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_arelic,long_tasks,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_arelic,open_close_8_cycles_heap_delta_bytes,63848,63848,0,CDP after GC
+chromium,pz_arelic,open_close_8_cycles_listeners_delta,0,0,0,CDP after GC
+chromium,pz_arelic,open_close_8_cycles_nodes_delta,0,0,0,CDP after GC
+chromium,pz_aheart,load_ms_to_interactive,107,73,-34,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_aheart,img_recreated_per_click,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_aheart,img_removed_per_click,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_aheart,nodes_churn_per_click,7,7,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_aheart,click_to_2raf_ms_median,18.7,20.0,1.3,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_aheart,click_to_2raf_ms_max,20.1,21.2,1.1,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_aheart,layout_shift_sum,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_aheart,long_tasks,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,pz_aheart,open_close_8_cycles_heap_delta_bytes,67640,67640,0,CDP after GC
+chromium,pz_aheart,open_close_8_cycles_listeners_delta,0,0,0,CDP after GC
+chromium,pz_aheart,open_close_8_cycles_nodes_delta,0,0,0,CDP after GC
+chromium,ml10_01,load_ms_to_interactive,62,73,11,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_01,img_recreated_per_click,12,12,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_01,img_removed_per_click,12,12,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_01,nodes_churn_per_click,171,171,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_01,click_to_2raf_ms_median,11.0,10.3,-0.7,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_01,click_to_2raf_ms_max,19.2,18.7,-0.5,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_01,layout_shift_sum,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_01,long_tasks,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_01,open_close_8_cycles_heap_delta_bytes,840,840,0,CDP after GC
+chromium,ml10_01,open_close_8_cycles_listeners_delta,0,0,0,CDP after GC
+chromium,ml10_01,open_close_8_cycles_nodes_delta,0,0,0,CDP after GC
+chromium,ml10_02,load_ms_to_interactive,89,88,-1,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_02,img_recreated_per_click,10,10,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_02,img_removed_per_click,10,10,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_02,nodes_churn_per_click,150.8,150.8,0.0,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_02,click_to_2raf_ms_median,8.3,9.3,1.0,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_02,click_to_2raf_ms_max,17.4,16.3,-1.1,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_02,layout_shift_sum,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_02,long_tasks,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_02,open_close_8_cycles_heap_delta_bytes,360,232,-128,CDP after GC
+chromium,ml10_02,open_close_8_cycles_listeners_delta,0,0,0,CDP after GC
+chromium,ml10_02,open_close_8_cycles_nodes_delta,0,0,0,CDP after GC
+chromium,ml10_03,load_ms_to_interactive,80,62,-18,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_03,img_recreated_per_click,8.58,8.58,0.0,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_03,img_removed_per_click,8.5,8.5,0.0,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_03,nodes_churn_per_click,216.2,216.2,0.0,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_03,click_to_2raf_ms_median,13.1,14.1,1.0,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_03,click_to_2raf_ms_max,19.7,30.6,10.9,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_03,layout_shift_sum,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_03,long_tasks,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_03,open_close_8_cycles_heap_delta_bytes,840,968,128,CDP after GC
+chromium,ml10_03,open_close_8_cycles_listeners_delta,0,0,0,CDP after GC
+chromium,ml10_03,open_close_8_cycles_nodes_delta,0,0,0,CDP after GC
+chromium,ml10_04,load_ms_to_interactive,64,77,13,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_04,img_recreated_per_click,11,11,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_04,img_removed_per_click,11,11,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_04,nodes_churn_per_click,132,132,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_04,click_to_2raf_ms_median,19.5,19.6,0.1,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_04,click_to_2raf_ms_max,20.8,32.6,11.8,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_04,layout_shift_sum,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_04,long_tasks,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_04,open_close_8_cycles_heap_delta_bytes,216,344,128,CDP after GC
+chromium,ml10_04,open_close_8_cycles_listeners_delta,0,0,0,CDP after GC
+chromium,ml10_04,open_close_8_cycles_nodes_delta,0,0,0,CDP after GC
+chromium,ml10_05,load_ms_to_interactive,65,69,4,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_05,img_recreated_per_click,10.42,10.42,0.0,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_05,img_removed_per_click,10,10,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_05,nodes_churn_per_click,121.4,121.4,0.0,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_05,click_to_2raf_ms_median,7.8,4.7,-3.1,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_05,click_to_2raf_ms_max,17.2,18.2,1.0,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_05,layout_shift_sum,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_05,long_tasks,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_05,open_close_8_cycles_heap_delta_bytes,1032,904,-128,CDP after GC
+chromium,ml10_05,open_close_8_cycles_listeners_delta,0,0,0,CDP after GC
+chromium,ml10_05,open_close_8_cycles_nodes_delta,0,0,0,CDP after GC
+chromium,ml10_06,load_ms_to_interactive,69,75,6,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_06,img_recreated_per_click,9.92,9.92,0.0,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_06,img_removed_per_click,9.58,9.58,0.0,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_06,nodes_churn_per_click,167,167,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_06,click_to_2raf_ms_median,10.9,5.4,-5.5,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_06,click_to_2raf_ms_max,19,19.9,0.9,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_06,layout_shift_sum,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_06,long_tasks,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_06,open_close_8_cycles_heap_delta_bytes,216,-876,-1092,CDP after GC
+chromium,ml10_06,open_close_8_cycles_listeners_delta,0,0,0,CDP after GC
+chromium,ml10_06,open_close_8_cycles_nodes_delta,0,0,0,CDP after GC
+chromium,ml10_07,load_ms_to_interactive,67,64,-3,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_07,img_recreated_per_click,2,2,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_07,img_removed_per_click,2,2,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_07,nodes_churn_per_click,262.2,262.2,0.0,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_07,click_to_2raf_ms_median,10.0,6.4,-3.6,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_07,click_to_2raf_ms_max,17.7,17.2,-0.5,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_07,layout_shift_sum,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_07,long_tasks,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_07,open_close_8_cycles_heap_delta_bytes,76,24,-52,CDP after GC
+chromium,ml10_07,open_close_8_cycles_listeners_delta,0,0,0,CDP after GC
+chromium,ml10_07,open_close_8_cycles_nodes_delta,0,0,0,CDP after GC
+chromium,ml10_08,load_ms_to_interactive,64,62,-2,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_08,img_recreated_per_click,2,2,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_08,img_removed_per_click,2,2,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_08,nodes_churn_per_click,138.9,138.9,0.0,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_08,click_to_2raf_ms_median,6.4,8.2,1.8,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_08,click_to_2raf_ms_max,17.2,36.3,19.1,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_08,layout_shift_sum,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_08,long_tasks,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_08,open_close_8_cycles_heap_delta_bytes,60,60,0,CDP after GC
+chromium,ml10_08,open_close_8_cycles_listeners_delta,0,0,0,CDP after GC
+chromium,ml10_08,open_close_8_cycles_nodes_delta,0,0,0,CDP after GC
+chromium,ml10_09,load_ms_to_interactive,65,66,1,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_09,img_recreated_per_click,2.08,2.08,0.0,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_09,img_removed_per_click,2,2,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_09,nodes_churn_per_click,138.1,138.1,0.0,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_09,click_to_2raf_ms_median,12.9,6.9,-6.0,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_09,click_to_2raf_ms_max,17.8,18.3,0.5,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_09,layout_shift_sum,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_09,long_tasks,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_09,open_close_8_cycles_heap_delta_bytes,60,60,0,CDP after GC
+chromium,ml10_09,open_close_8_cycles_listeners_delta,0,0,0,CDP after GC
+chromium,ml10_09,open_close_8_cycles_nodes_delta,0,0,0,CDP after GC
+chromium,ml10_10,load_ms_to_interactive,67,85,18,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_10,img_recreated_per_click,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_10,img_removed_per_click,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_10,nodes_churn_per_click,66,66,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_10,click_to_2raf_ms_median,13.0,13.6,0.6,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_10,click_to_2raf_ms_max,19.8,25.5,5.7,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_10,layout_shift_sum,0.0033,0.0033,0.0,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_10,long_tasks,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_10,open_close_8_cycles_heap_delta_bytes,240,60,-180,CDP after GC
+chromium,ml10_10,open_close_8_cycles_listeners_delta,0,0,0,CDP after GC
+chromium,ml10_10,open_close_8_cycles_nodes_delta,0,0,0,CDP after GC
+chromium,ml10_11,load_ms_to_interactive,67,64,-3,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_11,img_recreated_per_click,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_11,img_removed_per_click,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_11,nodes_churn_per_click,68,68,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_11,click_to_2raf_ms_median,5.2,5.1,-0.1,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_11,click_to_2raf_ms_max,17.6,18.2,0.6,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_11,layout_shift_sum,0.0005,0.0005,0.0,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_11,long_tasks,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_11,open_close_8_cycles_heap_delta_bytes,324,308,-16,CDP after GC
+chromium,ml10_11,open_close_8_cycles_listeners_delta,0,0,0,CDP after GC
+chromium,ml10_11,open_close_8_cycles_nodes_delta,0,0,0,CDP after GC
+chromium,ml10_12,load_ms_to_interactive,67,73,6,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_12,img_recreated_per_click,4,4,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_12,img_removed_per_click,2,2,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_12,nodes_churn_per_click,110,110,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_12,click_to_2raf_ms_median,12.9,6.9,-6.0,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_12,click_to_2raf_ms_max,19.3,18,-1.3,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_12,layout_shift_sum,0.0005,0.0005,0.0,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_12,long_tasks,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_12,open_close_8_cycles_heap_delta_bytes,308,308,0,CDP after GC
+chromium,ml10_12,open_close_8_cycles_listeners_delta,0,0,0,CDP after GC
+chromium,ml10_12,open_close_8_cycles_nodes_delta,0,0,0,CDP after GC
+chromium,ml10_13,load_ms_to_interactive,67,61,-6,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_13,img_recreated_per_click,13.83,13.83,0.0,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_13,img_removed_per_click,17.83,17.83,0.0,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_13,nodes_churn_per_click,91.5,91.5,0.0,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_13,click_to_2raf_ms_median,14.1,4.4,-9.7,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_13,click_to_2raf_ms_max,19,17.8,-1.2,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_13,layout_shift_sum,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_13,long_tasks,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_13,open_close_8_cycles_heap_delta_bytes,140,140,0,CDP after GC
+chromium,ml10_13,open_close_8_cycles_listeners_delta,0,0,0,CDP after GC
+chromium,ml10_13,open_close_8_cycles_nodes_delta,0,0,0,CDP after GC
+chromium,ml10_14,load_ms_to_interactive,65,64,-1,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_14,img_recreated_per_click,6.25,6.25,0.0,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_14,img_removed_per_click,5.42,5.42,0.0,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_14,nodes_churn_per_click,129.7,129.7,0.0,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_14,click_to_2raf_ms_median,15.6,10.4,-5.2,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_14,click_to_2raf_ms_max,19.1,27.8,8.7,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_14,layout_shift_sum,0.0007,0.0007,0.0,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_14,long_tasks,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_14,open_close_8_cycles_heap_delta_bytes,408,408,0,CDP after GC
+chromium,ml10_14,open_close_8_cycles_listeners_delta,0,0,0,CDP after GC
+chromium,ml10_14,open_close_8_cycles_nodes_delta,0,0,0,CDP after GC
+chromium,ml10_16,load_ms_to_interactive,61,71,10,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_16,img_recreated_per_click,3.58,3.58,0.0,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_16,img_removed_per_click,3.5,3.5,0.0,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_16,nodes_churn_per_click,123.1,123.1,0.0,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_16,click_to_2raf_ms_median,5.0,12.5,7.5,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_16,click_to_2raf_ms_max,18.2,18.2,0.0,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_16,layout_shift_sum,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_16,long_tasks,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_16,open_close_8_cycles_heap_delta_bytes,60,24,-36,CDP after GC
+chromium,ml10_16,open_close_8_cycles_listeners_delta,0,0,0,CDP after GC
+chromium,ml10_16,open_close_8_cycles_nodes_delta,0,0,0,CDP after GC
+chromium,ml10_17,load_ms_to_interactive,61,64,3,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_17,img_recreated_per_click,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_17,img_removed_per_click,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_17,nodes_churn_per_click,26,26,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_17,click_to_2raf_ms_median,3.9,4.4,0.5,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_17,click_to_2raf_ms_max,19.5,17.4,-2.1,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_17,layout_shift_sum,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_17,long_tasks,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_17,open_close_8_cycles_heap_delta_bytes,756,-480,-1236,CDP after GC
+chromium,ml10_17,open_close_8_cycles_listeners_delta,0,0,0,CDP after GC
+chromium,ml10_17,open_close_8_cycles_nodes_delta,0,0,0,CDP after GC
+chromium,ml10_18,load_ms_to_interactive,60,61,1,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_18,img_recreated_per_click,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_18,img_removed_per_click,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_18,nodes_churn_per_click,6.7,6.7,0.0,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_18,click_to_2raf_ms_median,3.5,3.1,-0.4,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_18,click_to_2raf_ms_max,11.5,13.5,2.0,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_18,layout_shift_sum,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_18,long_tasks,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_18,open_close_8_cycles_heap_delta_bytes,756,672,-84,CDP after GC
+chromium,ml10_18,open_close_8_cycles_listeners_delta,0,0,0,CDP after GC
+chromium,ml10_18,open_close_8_cycles_nodes_delta,0,0,0,CDP after GC
+chromium,ml10_19,load_ms_to_interactive,65,63,-2,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_19,img_recreated_per_click,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_19,img_removed_per_click,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_19,nodes_churn_per_click,3.5,3.5,0.0,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_19,click_to_2raf_ms_median,3.1,3.8,0.7,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_19,click_to_2raf_ms_max,19,16.4,-2.6,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_19,layout_shift_sum,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_19,long_tasks,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_19,open_close_8_cycles_heap_delta_bytes,756,612,-144,CDP after GC
+chromium,ml10_19,open_close_8_cycles_listeners_delta,0,0,0,CDP after GC
+chromium,ml10_19,open_close_8_cycles_nodes_delta,0,0,0,CDP after GC
+chromium,ml10_20,load_ms_to_interactive,67,69,2,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_20,img_recreated_per_click,15.5,0.25,-15.25,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_20,img_removed_per_click,15.33,0.08,-15.25,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_20,nodes_churn_per_click,163.7,0.7,-163.0,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_20,click_to_2raf_ms_median,11.5,17.5,6.0,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_20,click_to_2raf_ms_max,18.3,19.4,1.1,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_20,layout_shift_sum,0.0687,0.0031,-0.066,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_20,long_tasks,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_20,open_close_8_cycles_heap_delta_bytes,516,-2636,-3152,CDP after GC
+chromium,ml10_20,open_close_8_cycles_listeners_delta,0,0,0,CDP after GC
+chromium,ml10_20,open_close_8_cycles_nodes_delta,0,0,0,CDP after GC
+chromium,ml10_21,load_ms_to_interactive,62,62,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_21,img_recreated_per_click,29.92,0.92,-29.0,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_21,img_removed_per_click,29,0,-29,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_21,nodes_churn_per_click,196.9,0.9,-196.0,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_21,click_to_2raf_ms_median,9.4,17.3,7.9,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_21,click_to_2raf_ms_max,17.4,19.7,2.3,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_21,layout_shift_sum,0.0327,0,-0.033,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_21,long_tasks,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_21,open_close_8_cycles_heap_delta_bytes,516,516,0,CDP after GC
+chromium,ml10_21,open_close_8_cycles_listeners_delta,0,0,0,CDP after GC
+chromium,ml10_21,open_close_8_cycles_nodes_delta,0,0,0,CDP after GC
+chromium,ml10_22,load_ms_to_interactive,63,61,-2,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_22,img_recreated_per_click,10,0,-10,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_22,img_removed_per_click,10,0,-10,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_22,nodes_churn_per_click,112,0,-112,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_22,click_to_2raf_ms_median,5.4,4.2,-1.2,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_22,click_to_2raf_ms_max,17.9,16,-1.9,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_22,layout_shift_sum,0.0335,0,-0.034,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_22,long_tasks,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_22,open_close_8_cycles_heap_delta_bytes,516,516,0,CDP after GC
+chromium,ml10_22,open_close_8_cycles_listeners_delta,0,0,0,CDP after GC
+chromium,ml10_22,open_close_8_cycles_nodes_delta,0,0,0,CDP after GC
+chromium,ml10_23,load_ms_to_interactive,63,68,5,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_23,img_recreated_per_click,25.67,25.67,0.0,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_23,img_removed_per_click,24.83,24.83,0.0,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_23,nodes_churn_per_click,191.8,191.8,0.0,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_23,click_to_2raf_ms_median,10.4,10.5,0.1,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_23,click_to_2raf_ms_max,20.3,18.5,-1.8,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_23,layout_shift_sum,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_23,long_tasks,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_23,open_close_8_cycles_heap_delta_bytes,60,60,0,CDP after GC
+chromium,ml10_23,open_close_8_cycles_listeners_delta,0,0,0,CDP after GC
+chromium,ml10_23,open_close_8_cycles_nodes_delta,0,0,0,CDP after GC
+chromium,ml10_24,load_ms_to_interactive,103,72,-31,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_24,img_recreated_per_click,15,15,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_24,img_removed_per_click,15,15,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_24,nodes_churn_per_click,96,96,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_24,click_to_2raf_ms_median,10.7,10.8,0.1,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_24,click_to_2raf_ms_max,18,17.9,-0.1,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_24,layout_shift_sum,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_24,long_tasks,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+chromium,ml10_24,open_close_8_cycles_heap_delta_bytes,-3092,44,3136,CDP after GC
+chromium,ml10_24,open_close_8_cycles_listeners_delta,0,0,0,CDP after GC
+chromium,ml10_24,open_close_8_cycles_nodes_delta,0,0,0,CDP after GC
+webkit,pz_yhold,load_ms_to_interactive,157,129,-28,"perf_probe 390x844, 12 in-page clicks"
+webkit,pz_yhold,img_recreated_per_click,14,0,-14,"perf_probe 390x844, 12 in-page clicks"
+webkit,pz_yhold,img_removed_per_click,14,0,-14,"perf_probe 390x844, 12 in-page clicks"
+webkit,pz_yhold,nodes_churn_per_click,28,0,-28,"perf_probe 390x844, 12 in-page clicks"
+webkit,pz_yhold,click_to_2raf_ms_median,60.5,50.0,-10.5,"perf_probe 390x844, 12 in-page clicks"
+webkit,pz_yhold,click_to_2raf_ms_max,102,79,-23,"perf_probe 390x844, 12 in-page clicks"
+webkit,pz_yhold,layout_shift_sum,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+webkit,pz_yhold,long_tasks,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+webkit,pz_ytide,load_ms_to_interactive,123,74,-49,"perf_probe 390x844, 12 in-page clicks"
+webkit,pz_ytide,img_recreated_per_click,19,0,-19,"perf_probe 390x844, 12 in-page clicks"
+webkit,pz_ytide,img_removed_per_click,19,0,-19,"perf_probe 390x844, 12 in-page clicks"
+webkit,pz_ytide,nodes_churn_per_click,74,0,-74,"perf_probe 390x844, 12 in-page clicks"
+webkit,pz_ytide,click_to_2raf_ms_median,63.0,40.5,-22.5,"perf_probe 390x844, 12 in-page clicks"
+webkit,pz_ytide,click_to_2raf_ms_max,76,60,-16,"perf_probe 390x844, 12 in-page clicks"
+webkit,pz_ytide,layout_shift_sum,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+webkit,pz_ytide,long_tasks,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+webkit,pz_ymap,load_ms_to_interactive,12052,12027,-25,"perf_probe 390x844, 12 in-page clicks"
+webkit,pz_pipe,load_ms_to_interactive,75,175,100,"perf_probe 390x844, 12 in-page clicks"
+webkit,pz_pipe,img_recreated_per_click,1,0,-1,"perf_probe 390x844, 12 in-page clicks"
+webkit,pz_pipe,img_removed_per_click,1,0,-1,"perf_probe 390x844, 12 in-page clicks"
+webkit,pz_pipe,nodes_churn_per_click,261.2,0.2,-261.0,"perf_probe 390x844, 12 in-page clicks"
+webkit,pz_pipe,click_to_2raf_ms_median,107.5,89.5,-18.0,"perf_probe 390x844, 12 in-page clicks"
+webkit,pz_pipe,click_to_2raf_ms_max,131,118,-13,"perf_probe 390x844, 12 in-page clicks"
+webkit,pz_pipe,layout_shift_sum,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+webkit,pz_pipe,long_tasks,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+webkit,pz_rush,load_ms_to_interactive,177,75,-102,"perf_probe 390x844, 12 in-page clicks"
+webkit,pz_rush,img_recreated_per_click,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+webkit,pz_rush,img_removed_per_click,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+webkit,pz_rush,nodes_churn_per_click,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+webkit,pz_rush,click_to_2raf_ms_median,32.0,17.0,-15.0,"perf_probe 390x844, 12 in-page clicks"
+webkit,pz_rush,click_to_2raf_ms_max,33,33,0,"perf_probe 390x844, 12 in-page clicks"
+webkit,pz_rush,layout_shift_sum,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+webkit,pz_rush,long_tasks,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+webkit,pz_soko,load_ms_to_interactive,171,150,-21,"perf_probe 390x844, 12 in-page clicks"
+webkit,pz_soko,img_recreated_per_click,0.75,0.75,0.0,"perf_probe 390x844, 12 in-page clicks"
+webkit,pz_soko,img_removed_per_click,0.75,0.75,0.0,"perf_probe 390x844, 12 in-page clicks"
+webkit,pz_soko,nodes_churn_per_click,8,8,0,"perf_probe 390x844, 12 in-page clicks"
+webkit,pz_soko,click_to_2raf_ms_median,32.5,31.5,-1.0,"perf_probe 390x844, 12 in-page clicks"
+webkit,pz_soko,click_to_2raf_ms_max,79,77,-2,"perf_probe 390x844, 12 in-page clicks"
+webkit,pz_soko,layout_shift_sum,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+webkit,pz_soko,long_tasks,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+webkit,pz_xreef,load_ms_to_interactive,173,168,-5,"perf_probe 390x844, 12 in-page clicks"
+webkit,pz_rid,load_ms_to_interactive,142,124,-18,"perf_probe 390x844, 12 in-page clicks"
+webkit,pz_rid,img_recreated_per_click,5,5,0,"perf_probe 390x844, 12 in-page clicks"
+webkit,pz_rid,img_removed_per_click,5,5,0,"perf_probe 390x844, 12 in-page clicks"
+webkit,pz_rid,nodes_churn_per_click,118.2,118.2,0.0,"perf_probe 390x844, 12 in-page clicks"
+webkit,pz_rid,click_to_2raf_ms_median,44.5,51.5,7.0,"perf_probe 390x844, 12 in-page clicks"
+webkit,pz_rid,click_to_2raf_ms_max,78,78,0,"perf_probe 390x844, 12 in-page clicks"
+webkit,pz_rid,layout_shift_sum,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+webkit,pz_rid,long_tasks,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+webkit,pz_tpath,load_ms_to_interactive,75,135,60,"perf_probe 390x844, 12 in-page clicks"
+webkit,pz_tpath,img_recreated_per_click,3,3,0,"perf_probe 390x844, 12 in-page clicks"
+webkit,pz_tpath,img_removed_per_click,3,3,0,"perf_probe 390x844, 12 in-page clicks"
+webkit,pz_tpath,nodes_churn_per_click,8.3,8.3,0.0,"perf_probe 390x844, 12 in-page clicks"
+webkit,pz_tpath,click_to_2raf_ms_median,158.5,161.5,3.0,"perf_probe 390x844, 12 in-page clicks"
+webkit,pz_tpath,click_to_2raf_ms_max,201,192,-9,"perf_probe 390x844, 12 in-page clicks"
+webkit,pz_tpath,layout_shift_sum,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+webkit,pz_tpath,long_tasks,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+webkit,pz_pgarden,load_ms_to_interactive,173,174,1,"perf_probe 390x844, 12 in-page clicks"
+webkit,pz_pgarden,img_recreated_per_click,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+webkit,pz_pgarden,img_removed_per_click,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+webkit,pz_pgarden,nodes_churn_per_click,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+webkit,pz_pgarden,click_to_2raf_ms_median,75.5,94.0,18.5,"perf_probe 390x844, 12 in-page clicks"
+webkit,pz_pgarden,click_to_2raf_ms_max,96,108,12,"perf_probe 390x844, 12 in-page clicks"
+webkit,pz_pgarden,layout_shift_sum,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+webkit,pz_pgarden,long_tasks,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+webkit,ml10_12,load_ms_to_interactive,79,77,-2,"perf_probe 390x844, 12 in-page clicks"
+webkit,ml10_12,img_recreated_per_click,4,4,0,"perf_probe 390x844, 12 in-page clicks"
+webkit,ml10_12,img_removed_per_click,2,2,0,"perf_probe 390x844, 12 in-page clicks"
+webkit,ml10_12,nodes_churn_per_click,110,110,0,"perf_probe 390x844, 12 in-page clicks"
+webkit,ml10_12,click_to_2raf_ms_median,43.5,46.0,2.5,"perf_probe 390x844, 12 in-page clicks"
+webkit,ml10_12,click_to_2raf_ms_max,76,78,2,"perf_probe 390x844, 12 in-page clicks"
+webkit,ml10_12,layout_shift_sum,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+webkit,ml10_12,long_tasks,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+webkit,ml10_13,load_ms_to_interactive,76,186,110,"perf_probe 390x844, 12 in-page clicks"
+webkit,ml10_13,img_recreated_per_click,13.83,13.83,0.0,"perf_probe 390x844, 12 in-page clicks"
+webkit,ml10_13,img_removed_per_click,17.83,17.83,0.0,"perf_probe 390x844, 12 in-page clicks"
+webkit,ml10_13,nodes_churn_per_click,91.5,91.5,0.0,"perf_probe 390x844, 12 in-page clicks"
+webkit,ml10_13,click_to_2raf_ms_median,54.0,66.5,12.5,"perf_probe 390x844, 12 in-page clicks"
+webkit,ml10_13,click_to_2raf_ms_max,100,146,46,"perf_probe 390x844, 12 in-page clicks"
+webkit,ml10_13,layout_shift_sum,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+webkit,ml10_13,long_tasks,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+webkit,ml10_14,load_ms_to_interactive,74,181,107,"perf_probe 390x844, 12 in-page clicks"
+webkit,ml10_14,img_recreated_per_click,6.25,6.25,0.0,"perf_probe 390x844, 12 in-page clicks"
+webkit,ml10_14,img_removed_per_click,5.42,5.42,0.0,"perf_probe 390x844, 12 in-page clicks"
+webkit,ml10_14,nodes_churn_per_click,129.7,129.7,0.0,"perf_probe 390x844, 12 in-page clicks"
+webkit,ml10_14,click_to_2raf_ms_median,35.0,48.5,13.5,"perf_probe 390x844, 12 in-page clicks"
+webkit,ml10_14,click_to_2raf_ms_max,56,70,14,"perf_probe 390x844, 12 in-page clicks"
+webkit,ml10_14,layout_shift_sum,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+webkit,ml10_14,long_tasks,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+webkit,ml10_20,load_ms_to_interactive,88,85,-3,"perf_probe 390x844, 12 in-page clicks"
+webkit,ml10_20,img_recreated_per_click,15.5,0.25,-15.25,"perf_probe 390x844, 12 in-page clicks"
+webkit,ml10_20,img_removed_per_click,15.33,0.08,-15.25,"perf_probe 390x844, 12 in-page clicks"
+webkit,ml10_20,nodes_churn_per_click,163.7,0.7,-163.0,"perf_probe 390x844, 12 in-page clicks"
+webkit,ml10_20,click_to_2raf_ms_median,65.5,42.5,-23.0,"perf_probe 390x844, 12 in-page clicks"
+webkit,ml10_20,click_to_2raf_ms_max,80,94,14,"perf_probe 390x844, 12 in-page clicks"
+webkit,ml10_20,layout_shift_sum,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+webkit,ml10_20,long_tasks,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+webkit,ml10_21,load_ms_to_interactive,90,105,15,"perf_probe 390x844, 12 in-page clicks"
+webkit,ml10_21,img_recreated_per_click,29.92,0.92,-29.0,"perf_probe 390x844, 12 in-page clicks"
+webkit,ml10_21,img_removed_per_click,29,0,-29,"perf_probe 390x844, 12 in-page clicks"
+webkit,ml10_21,nodes_churn_per_click,196.9,0.9,-196.0,"perf_probe 390x844, 12 in-page clicks"
+webkit,ml10_21,click_to_2raf_ms_median,63.0,67.0,4.0,"perf_probe 390x844, 12 in-page clicks"
+webkit,ml10_21,click_to_2raf_ms_max,85,93,8,"perf_probe 390x844, 12 in-page clicks"
+webkit,ml10_21,layout_shift_sum,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+webkit,ml10_21,long_tasks,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+webkit,ml10_22,load_ms_to_interactive,80,96,16,"perf_probe 390x844, 12 in-page clicks"
+webkit,ml10_22,img_recreated_per_click,10,0,-10,"perf_probe 390x844, 12 in-page clicks"
+webkit,ml10_22,img_removed_per_click,10,0,-10,"perf_probe 390x844, 12 in-page clicks"
+webkit,ml10_22,nodes_churn_per_click,112,0,-112,"perf_probe 390x844, 12 in-page clicks"
+webkit,ml10_22,click_to_2raf_ms_median,37.5,32.5,-5.0,"perf_probe 390x844, 12 in-page clicks"
+webkit,ml10_22,click_to_2raf_ms_max,53,56,3,"perf_probe 390x844, 12 in-page clicks"
+webkit,ml10_22,layout_shift_sum,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+webkit,ml10_22,long_tasks,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+webkit,ml10_23,load_ms_to_interactive,173,86,-87,"perf_probe 390x844, 12 in-page clicks"
+webkit,ml10_23,img_recreated_per_click,25.67,25.67,0.0,"perf_probe 390x844, 12 in-page clicks"
+webkit,ml10_23,img_removed_per_click,24.83,24.83,0.0,"perf_probe 390x844, 12 in-page clicks"
+webkit,ml10_23,nodes_churn_per_click,191.8,191.8,0.0,"perf_probe 390x844, 12 in-page clicks"
+webkit,ml10_23,click_to_2raf_ms_median,50.5,56.5,6.0,"perf_probe 390x844, 12 in-page clicks"
+webkit,ml10_23,click_to_2raf_ms_max,73,68,-5,"perf_probe 390x844, 12 in-page clicks"
+webkit,ml10_23,layout_shift_sum,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+webkit,ml10_23,long_tasks,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+webkit,ml10_24,load_ms_to_interactive,66,123,57,"perf_probe 390x844, 12 in-page clicks"
+webkit,ml10_24,img_recreated_per_click,15,15,0,"perf_probe 390x844, 12 in-page clicks"
+webkit,ml10_24,img_removed_per_click,15,15,0,"perf_probe 390x844, 12 in-page clicks"
+webkit,ml10_24,nodes_churn_per_click,96,96,0,"perf_probe 390x844, 12 in-page clicks"
+webkit,ml10_24,click_to_2raf_ms_median,48.0,48.5,0.5,"perf_probe 390x844, 12 in-page clicks"
+webkit,ml10_24,click_to_2raf_ms_max,70,70,0,"perf_probe 390x844, 12 in-page clicks"
+webkit,ml10_24,layout_shift_sum,0,0,0,"perf_probe 390x844, 12 in-page clicks"
+webkit,ml10_24,long_tasks,0,0,0,"perf_probe 390x844, 12 in-page clicks"

@@ -1,0 +1,143 @@
+/* Production layout for stations 13/14/16/23/24. Visual material is the bound drawn art only;
+   CSS here does layout, spacing and state outlines, never pictures. */
+.gx-board{max-width:430px;margin:0 auto;padding:8px 12px calc(12px + env(safe-area-inset-bottom));color:#2a2118;font:500 16px/1.55 system-ui,'Noto Naskh Arabic',sans-serif}
+.gx-board *{box-sizing:border-box}
+.gx-head h2{font-size:20px;margin:6px 0}
+.gx-board h3{font-size:15px;margin:10px 0 6px}
+.gx-rule{font-size:14px;margin:4px 0;color:#4a3b2a}
+.gx-status{min-height:1.6em;font-size:14px;color:#7a3b14;margin:8px 0}
+.gx-board button{font:inherit;color:inherit;min-height:44px;min-width:44px;border:1px solid #a28c6c;border-radius:10px;background:#fffaf0;padding:6px 10px;touch-action:manipulation;cursor:pointer}
+.gx-board button:disabled{opacity:.45;cursor:default}
+.gx-board button[aria-pressed=true]{outline:3px solid #4f6745;outline-offset:1px;background:#eef3e6}
+.gx-board button:focus-visible{outline:3px solid #1f5f8b;outline-offset:2px}
+.gx-row{display:flex;gap:6px}.gx-wrap{flex-wrap:wrap}
+.gx-tools{display:flex;gap:8px;margin-top:10px}.gx-tools button{flex:1}
+.gx-dishes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.gx-dish{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px}
+.gx-dish-art{width:100%;max-width:120px;aspect-ratio:1;object-fit:contain}
+.gx-dish .gx-row{flex-direction:column;width:100%}
+.gx-count{font-size:16px}
+.gx-reply{background:#f3e6cf;border-radius:8px;padding:6px 8px;font-size:14px}
+.gx-warn{color:#8a2d14;font-weight:700}
+.gx-layers{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gx-grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.gx-cell{aspect-ratio:1;padding:2px!important;display:flex;align-items:center;justify-content:center}
+.gx-cell img{width:100%;height:100%;object-fit:contain;pointer-events:none}
+.gx-marked{border-width:2px!important;border-style:dashed!important}
+.gx-projections{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.gx-projections figure{margin:0}.gx-projections figcaption{font-size:11px;line-height:1.3;min-height:2.6em}
+.gx-proj{display:grid;gap:2px}
+.gx-proj span{aspect-ratio:1;border:1px solid #b9a789;border-radius:3px}
+.gx-proj .is-target{border:2px solid #6b5a44}
+.gx-proj .is-current{background:#c9a46a}
+.gx-proj .is-current:not(.is-target){background:#c46a4a}
+.gx-clues{margin:6px 0;padding:6px 8px;border:1px solid #cdbb9c;border-radius:8px;font-size:14px}
+.gx-clues summary{min-height:44px;display:flex;align-items:center;font-weight:700}
+.gx-clues ol{margin:0;padding-inline-start:20px}
+.gx-cargo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.gx-board .gx-card{min-height:76px;background-size:100% 100%;background-repeat:no-repeat;background-color:transparent;border-color:transparent;display:flex;flex-direction:column;justify-content:center;font-size:14px}
+.gx-card small{font-size:12px}
+.gx-selected{font-size:14px;margin:6px 0}
+.gx-docks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.gx-dock{display:flex;flex-direction:column;align-items:center;padding:4px!important}
+.gx-dock img{width:64px;height:64px;object-fit:contain;pointer-events:none}
+.gx-docs{display:grid;gap:6px}
+.gx-doc{position:relative;text-align:start;padding-inline-end:56px!important}
+.gx-stamp{position:absolute;inset-inline-end:6px;top:50%;transform:translateY(-50%);width:44px;height:44px;object-fit:contain;pointer-events:none}
+.gx-token{display:flex;flex-direction:column;align-items:center;line-height:1.2}
+.gx-towers{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin-top:8px}
+.gx-tower{display:flex;flex-direction:column;gap:4px;text-align:center}
+.gx-tower h3{font-size:12px;margin:0}
+.gx-shelf{font-size:13px;padding:4px 2px!important}
+.gx-shelf.is-filled{background:#f1e2c4}
+.gx-pivots{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:8px 0}
+.gx-pivots span{text-align:center;border-radius:8px;padding:6px 2px;font-size:13px;border:1px solid #a28c6c}
+.gx-pivots .is-on{background:#dce7d1}.gx-pivots .is-off{background:#f2d0c4;font-weight:700}
+.gx-part button{font-size:14px}
+.gx-discovery{font-size:17px;font-weight:700;background:#f3e6cf;border-radius:10px;padding:12px;text-align:center}
+.gx-transition{font-size:14px;text-align:center}
+.gx-guide{margin-bottom:4px}
+/* PHOENIX IV boards (contract coordinates, normalized 0..1 of a 1536x2048 board) */
+.gx-p4board{position:relative;width:100%;aspect-ratio:1536/2048;background-size:100% 100%;background-repeat:no-repeat;border-radius:10px;margin:6px 0}
+.gx-board .gx-p4cell{position:absolute;min-height:0!important;min-width:0!important;padding:2px!important;background:rgba(255,250,240,.08)!important;border:2px solid transparent!important;display:flex;align-items:center;justify-content:center}
+.gx-board .gx-p4cell[aria-pressed=true]{outline:3px solid #4f6745;outline-offset:-3px}
+.gx-board .gx-p4cell.gx-marked{border:2px dashed #6b4b1e!important}
+.gx-p4cell img{max-width:100%;max-height:100%;object-fit:contain;pointer-events:none}
+.gx-p4caption{position:absolute;font-size:12px;font-weight:700;color:#3b2a16;background:rgba(255,248,232,.85);padding:0 6px;border-radius:6px}
+.gx-p4frame{position:relative;width:100%;background-size:100% 100%;background-repeat:no-repeat}
+.gx-p4frame .gx-proj{position:absolute}
+.gx-p4tablet{width:40px;height:40px;object-fit:contain;pointer-events:none}
+.gx-p4tablet-sm{width:28px;height:28px;object-fit:contain;pointer-events:none;display:block;margin:0 auto}
+.gx-p4tower{width:100%;height:auto;max-height:90px;object-fit:contain;pointer-events:none}
+.gx-libraries li{display:flex;align-items:center;gap:6px;margin:3px 0}
+.gx-p4lib{width:28px;height:28px;object-fit:contain;flex:none}
+.gx-p4board24{pointer-events:none}
+.gx-p4piece{position:absolute;height:auto;pointer-events:none}
+/* SACRED ART LOCK R01 — 13 scales heap, 23 board */
+/* 13: one dish per row so a full heap (up to 9 scales at 40px) can sit inside the bowl */
+.gx-dishes.gx-dishes-rows{grid-template-columns:1fr;gap:10px}
+.gx-dishes-rows .gx-dish{display:grid;grid-template-columns:minmax(0,58%) minmax(0,1fr);align-items:center;gap:6px;text-align:center}
+.gx-dishes-rows .gx-dish-info{display:flex;flex-direction:column;gap:4px}
+.gx-dish-stage{position:relative;width:100%;aspect-ratio:100/60;overflow:hidden}
+.gx-dish-stage .gx-dish-art{position:absolute;left:0;top:-25%;width:100%;max-width:none;height:auto;aspect-ratio:1}
+.gx-heap{position:absolute;left:50%;bottom:33%;transform:translateX(-50%);width:184px;display:flex;flex-wrap:wrap-reverse;justify-content:center;direction:ltr;pointer-events:none}
+.gx-scale{width:40px;height:40px;margin:-9px -2px;object-fit:contain;filter:drop-shadow(0 1px 1px rgba(60,40,10,.35))}
+.gx-board23{pointer-events:none}
+.gx-b23num{position:absolute;min-width:22px;height:22px;border-radius:11px;background:#3b2a16;color:#fff;font:700 13px/22px system-ui,sans-serif;text-align:center}
+.gx-b23tablet{object-fit:contain}
+.gx-b23lib{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.gx-b23lib img{width:60%;height:auto}
+.gx-b23lib b{font-size:12px;color:#3b2a16}
+/* MINDLAB VI — B07 production view (20, 21, 22) */
+.gx-b07 .gx-hero{display:flex;gap:10px;align-items:center}
+.gx-b07 .gx-heroimg{width:96px;height:auto;flex:none}
+.gx-b07 .gx-hero p{margin:4px 0}
+.gx-b07 .gx-wide{width:100%;min-height:44px;margin-top:8px}
+.gx-ghost{position:fixed;z-index:50;pointer-events:none;transform:translate(-50%,-60%) scale(1.08);opacity:.92;filter:drop-shadow(0 6px 8px rgba(0,0,0,.3))}
+.gx-doc{background-size:100% 100%;background-repeat:no-repeat;padding:18px 26px;display:flex;flex-direction:column;gap:2px;font-size:13px;color:#3b2a16;min-height:96px;justify-content:center}
+.gx-gate{display:grid;grid-template-columns:34px repeat(4,minmax(0,1fr));gap:6px;padding:10px;background-size:cover;border-radius:12px;margin:8px 0;align-items:center}
+.gx-gh{text-align:center;font-weight:700;font-size:13px;color:#3b2a16;background:rgba(255,248,232,.8);border-radius:6px}
+.gx-slot{position:relative;aspect-ratio:1;min-height:48px;border-radius:10px;border:2px dashed #8e714b;background:rgba(255,250,240,.7);display:flex;align-items:center;justify-content:center;padding:2px}
+.gx-slot.is-placed{border-style:solid;background:rgba(255,250,240,.92)}
+.gx-slot.is-blocked{border:0;background:none}
+.gx-slot .gx-fill{width:100%;height:100%;object-fit:contain;opacity:.9}
+.gx-slot .gx-stamp{width:70%;height:70%;object-fit:contain;pointer-events:none}
+.gx-slot b{position:absolute;bottom:2px;right:4px;font-size:12px;background:#fff8e8;border-radius:4px;padding:0 3px}
+.gx-stamps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.gx-stampbtn{display:flex;flex-direction:column;align-items:center;min-height:64px;padding:4px 2px;border-radius:10px;border:2px solid #c9b48f;background:#fffaf0;touch-action:none}
+.gx-stampbtn .gx-stamp{width:34px;height:34px;object-fit:contain;pointer-events:none}
+.gx-stampbtn small{font-size:11px}
+.gx-stampbtn.is-chosen,.gx-vessel.is-chosen,.gx-cup.is-chosen{border-color:#4f6745;box-shadow:0 0 0 2px #4f6745 inset}
+.gx-stampbtn.is-used{opacity:.55}
+.gx-garden{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px;margin:8px 0;touch-action:none}
+.gx-tile{position:relative;aspect-ratio:1;min-height:48px;padding:0;border:1px solid #8e714b;border-radius:6px;background-size:cover;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.gx-tile:disabled{opacity:1}
+.gx-tile img{pointer-events:none}
+.gx-tile .gx-mark{width:78%;height:78%;object-fit:contain}
+.gx-tile .gx-lantern{width:62%;height:62%;object-fit:contain}
+.gx-tile .gx-clue{position:absolute;bottom:1px;left:3px;background:#3b2a16;color:#fff;border-radius:8px;font-size:12px;padding:0 5px}
+.gx-tile .gx-witness{position:absolute;top:1px;right:1px;width:36%;height:36%;object-fit:contain}
+.gx-tile .gx-wp{position:absolute;top:1px;left:2px;font-size:10px;font-weight:700;background:rgba(255,248,232,.9);border-radius:4px;padding:0 2px}
+.gx-tile .gx-gate-l{position:absolute;bottom:1px;right:2px;font-size:9px;background:rgba(255,248,232,.9);border-radius:4px;padding:0 2px}
+.gx-tile.on-path{outline:3px solid #b8860b;outline-offset:-3px}
+.gx-tile .gx-step{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:12px;font-weight:700;color:#fff;background:rgba(122,75,20,.85);border-radius:10px;padding:0 5px}
+.gx-legend{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:13px}
+.gx-leg{width:22px;height:22px;object-fit:contain}
+.gx-vessels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.gx-vessel,.gx-cup,.gx-basin{display:flex;flex-direction:column;align-items:center;border-radius:12px;border:2px solid #c9b48f;background:#fffaf0;padding:4px 2px;min-height:44px}
+.gx-vimg{width:44px;height:44px;object-fit:contain;pointer-events:none}
+.gx-cups{display:flex;gap:10px;justify-content:center;margin:8px 0}
+.gx-cup{flex:1;touch-action:none}
+.gx-cimg{object-fit:contain;pointer-events:none}
+.gx-cimg.gx-cup2{width:40px;height:32px}.gx-cimg.gx-cup3{width:54px;height:40px}
+.gx-basins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.gx-basin small{font-size:11px}
+.gx-bwrap{position:relative;width:100%;height:56px;display:block}
+.gx-bimg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.gx-level{position:absolute;left:22%;right:22%;bottom:18%;max-height:52%;background:rgba(70,130,160,.45);border-radius:0 0 40% 40%;pointer-events:none}
+.gx-b07 .gx-tile:disabled{opacity:1!important;filter:none;cursor:default}
+.gx-b07 .gx-tile .gx-clue{font-size:15px;line-height:18px;min-width:18px;text-align:center;padding:0 4px;left:2px;bottom:2px}
+.gx-b07 .gx-tile .gx-lantern{width:58%;height:58%}
+/* PURIFICATION ISS-009: every shelf keeps the height of a filled shelf, so placing a tablet never pushes the
+   shelves below it (was 44px empty -> 63px filled, a 19px jump). */
+.gx-tower .gx-shelf{min-height:64px}

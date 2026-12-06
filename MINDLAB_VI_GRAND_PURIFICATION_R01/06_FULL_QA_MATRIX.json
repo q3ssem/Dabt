@@ -1,0 +1,94 @@
+{
+ "branch": "integration/mindlab-vi-transcendence-r01",
+ "reference": "d34358f (owner deployment, untouched)",
+ "ci": {
+  "id": 47669588317,
+  "url": "https://github.com/q3ssem/Dabt/actions/runs/47669588317",
+  "commit": "7e61ea3",
+  "conclusion": "success"
+ },
+ "earlier_ci": [
+  {
+   "id": 47665367990,
+   "commit": "fefc363",
+   "conclusion": "failure",
+   "cause": "play_monkey caught renderStable regression in 021/023/025 (fixed 7b4b6df)"
+  },
+  {
+   "id": 47665758452,
+   "commit": "2801851",
+   "conclusion": "failure",
+   "cause": "same"
+  },
+  {
+   "id": 47667392548,
+   "commit": "7b4b6df",
+   "conclusion": "failure",
+   "cause": "titan_visual_gate read puzzles from removed hub links (fixed 7e61ea3 with a11y/titan_memory)"
+  }
+ ],
+ "iphone": "NOT_EXECUTED — WebKit is an engine emulation; ISS-001/UX-001/UX-002 stay open until the owner checks a real iPhone",
+ "checks": [
+  {
+   "what": "Full CI suite (browser 78 puzzles, visual_audit, brain_resume, verified_packages, titan_integration, offline, a11y 78, screen_reader, update, engine_features, NG art/motion/final/phoenix, Athran browser/real_tap/full_solve/identity/audio/skin, unification_journey, play_monkey 78x40, titan_visual_gate r03, titan trials/studio/p5)",
+   "engines": [
+    "chromium",
+    "webkit"
+   ],
+   "result": "PASS (CI 47669588317)"
+  },
+  {
+   "what": "Athran 297 delivered tests + 22 node tests + engine packages + maintenance 11 stages",
+   "result": "PASS"
+  },
+  {
+   "what": "UI rules: no dropdown/accordion on 12 player screens, one-row nav with icons, nav hidden in play, #brain round trip, no technical words",
+   "engines": [
+    "chromium",
+    "webkit"
+   ],
+   "viewports": [
+    "375x667",
+    "390x844",
+    "430x932"
+   ],
+   "result": "43/43 chromium, 42/42 webkit (EVIDENCE/after/ui_check_*.json)"
+  },
+  {
+   "what": "Arabic font offline",
+   "result": "Tajawal loaded offline (chromium); WebKit offline navigation NOT_MEASURED (Playwright limitation)"
+  },
+  {
+   "what": "Direct interaction Athran production views (taps + drags)",
+   "result": "48/48 (24 per engine, 3 viewports)"
+  },
+  {
+   "what": "Solve + save + resume + single reward, every playable Athran station",
+   "result": "144/144"
+  },
+  {
+   "what": "Random play 78 puzzles x 40 clicks",
+   "engines": [
+    "chromium",
+    "webkit"
+   ],
+   "result": "0 page errors, 0 failed requests"
+  },
+  {
+   "what": "Stable rendering before/after",
+   "result": "02_BASELINE_AND_FINAL_METRICS.csv (1234 rows)"
+  },
+  {
+   "what": "Layout shift station 23 (ISS-009)",
+   "result": "19px -> 0 both engines"
+  },
+  {
+   "what": "Release gate on the new build",
+   "result": "6/6, 2437 files"
+  },
+  {
+   "what": "Fun/difficulty judgement",
+   "result": "NOT_JUDGED — automated solving is not a measure of enjoyment"
+  }
+ ]
+}

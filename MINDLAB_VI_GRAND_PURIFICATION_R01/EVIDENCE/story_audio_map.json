@@ -1,0 +1,102 @@
+{
+ "characters_named_in_puzzles": [
+  {
+   "name": "nuha",
+   "puzzles": 7,
+   "refs": 14
+  },
+  {
+   "name": "ward",
+   "puzzles": 6,
+   "refs": 12
+  },
+  {
+   "name": "rawaa",
+   "puzzles": 6,
+   "refs": 12
+  },
+  {
+   "name": "رواء",
+   "puzzles": 3,
+   "refs": 6
+  },
+  {
+   "name": "نهى",
+   "puzzles": 3,
+   "refs": 6
+  },
+  {
+   "name": "ورد",
+   "puzzles": 3,
+   "refs": 6
+  },
+  {
+   "name": "rawaa_full.png",
+   "puzzles": 1,
+   "refs": 2
+  },
+  {
+   "name": "ward_full.png",
+   "puzzles": 1,
+   "refs": 2
+  },
+  {
+   "name": "nuha_full.png",
+   "puzzles": 1,
+   "refs": 2
+  }
+ ],
+ "athran_dialogue_files": [
+  {
+   "file": "ATHRAN_LOCK/workshops/B05/dialogues.json",
+   "hero_fields": [],
+   "lines": 12
+  },
+  {
+   "file": "ATHRAN_LOCK/workshops/B05/dialogues.mjs",
+   "hero_fields": [],
+   "lines": 12
+  },
+  {
+   "file": "ATHRAN_LOCK/workshops/B07/puzzles/dialogue.js",
+   "hero_fields": [
+    "رواء",
+    "نهى",
+    "ورد"
+   ],
+   "lines": 14
+  },
+  {
+   "file": "ATHRAN_LOCK/workshops/B06/03_SOURCE_CODE/dialogue.mjs",
+   "hero_fields": [],
+   "lines": 18
+  }
+ ],
+ "audio_shipped_by_world": {
+  "NEUROGENESIS": {
+   "files": 12,
+   "bytes": 78729,
+   "named_in_code": 12
+  },
+  "ATHRAN_LOCK": {
+   "files": 96,
+   "bytes": 14066010,
+   "named_in_code": 93
+  },
+  "04_PUZZLES": {
+   "files": 42,
+   "bytes": 739706,
+   "named_in_code": 42
+  },
+  "SEVEN_SEAS": {
+   "files": 30,
+   "bytes": 468768,
+   "named_in_code": 23
+  }
+ },
+ "audio_missing": {
+  "ATHRAN 20-22 (B07)": "12 effects, HOLD (ATHRAN_FINAL_LOCK/04_AUDIO/AUDIO_REMAINING_REQUIREMENTS.md)",
+  "ATHRAN 23-24": "no events defined"
+ },
+ "note": "named_in_code counts files whose name appears in shipped code; runtime-built names are not counted, so this is a lower bound of use"
+}

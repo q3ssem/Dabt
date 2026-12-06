@@ -1,0 +1,15 @@
+/* Grand Final host shell for the locked Atheran engines; stations keep their own styles */
+body{margin:0;background:#f4ebdd;color:#2a2118;font:500 16px/1.6 Tajawal,system-ui,'Noto Naskh Arabic',sans-serif}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:.5rem;padding:.5rem .75rem;padding-top:max(.5rem,env(safe-area-inset-top));background:#1f2a2e;color:#f3e3c0;font-size:13px}
+.back{color:#7a4b14;background:none;border:0;min-height:44px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.bar .back{color:#f3d18a}
+main{max-width:480px;margin:0 auto;padding:.75rem}
+h1{font-size:22px;margin:.25rem 0}
+.muted{color:#6b5a44;font-size:14px}
+.stations{list-style:none;padding:0;margin:0;display:grid;gap:.5rem}
+.stations button{width:100%;min-height:56px;text-align:start;display:flex;justify-content:space-between;align-items:center;gap:.5rem;padding:.6rem .8rem;border:1px solid #d6c3a0;border-radius:12px;background:#fffaf0;font:inherit;color:inherit;cursor:pointer}
+.stations button[disabled]{opacity:.65;cursor:default}
+.stations small{font-size:12px;color:#6b5a44}
+.badge{font-size:12px;border-radius:999px;padding:.1rem .5rem;background:#e8dcc6}
+.badge.done{background:#cfe6c9}.badge.gate{background:#f2d7c4}
+#runtime{min-height:60vh}

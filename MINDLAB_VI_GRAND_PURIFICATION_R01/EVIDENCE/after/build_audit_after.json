@@ -1,0 +1,776 @@
+{
+ "build_dir": "/tmp/rel_after",
+ "total_bytes": 356063468,
+ "total_MB": 339.57,
+ "files": 2438,
+ "by_world": {
+  "04_PUZZLES": {
+   "files": 1298,
+   "bytes": 234911955
+  },
+  "ATHRAN_LOCK": {
+   "files": 263,
+   "bytes": 67961569
+  },
+  "ATHRAN": {
+   "files": 199,
+   "bytes": 21550447
+  },
+  "NEUROGENESIS": {
+   "files": 366,
+   "bytes": 15922285
+  },
+  "SEVEN_SEAS": {
+   "files": 255,
+   "bytes": 15392321
+  },
+  "02_CORE": {
+   "files": 35,
+   "bytes": 117834
+  },
+  "03_APPLICATION": {
+   "files": 17,
+   "bytes": 108818
+  },
+  "(root)": {
+   "files": 5,
+   "bytes": 98239
+  }
+ },
+ "by_kind": {
+  "image": {
+   "files": 1138,
+   "bytes": 336091138
+  },
+  "audio": {
+   "files": 180,
+   "bytes": 15353213
+  },
+  "code": {
+   "files": 837,
+   "bytes": 3616950
+  },
+  "data": {
+   "files": 281,
+   "bytes": 984211
+  },
+  "font": {
+   "files": 2,
+   "bytes": 17956
+  }
+ },
+ "by_extension": {
+  ".png": {
+   "files": 443,
+   "bytes": 291489385
+  },
+  ".webp": {
+   "files": 648,
+   "bytes": 39210898
+  },
+  ".wav": {
+   "files": 168,
+   "bytes": 15274484
+  },
+  ".jpg": {
+   "files": 47,
+   "bytes": 5390855
+  },
+  ".js": {
+   "files": 288,
+   "bytes": 1931290
+  },
+  ".json": {
+   "files": 268,
+   "bytes": 976628
+  },
+  ".mjs": {
+   "files": 331,
+   "bytes": 810671
+  },
+  ".css": {
+   "files": 122,
+   "bytes": 801588
+  },
+  ".html": {
+   "files": 96,
+   "bytes": 73401
+  },
+  ".m4a": {
+   "files": 6,
+   "bytes": 40600
+  },
+  ".ogg": {
+   "files": 6,
+   "bytes": 38129
+  },
+  ".woff2": {
+   "files": 2,
+   "bytes": 17956
+  },
+  ".csv": {
+   "files": 1,
+   "bytes": 5368
+  },
+  ".txt": {
+   "files": 12,
+   "bytes": 2215
+  }
+ },
+ "top20_files": [
+  {
+   "path": "04_PUZZLES/dragonwar1/011/assets/mineral-red.png",
+   "bytes": 3864618,
+   "kind": "image"
+  },
+  {
+   "path": "04_PUZZLES/dragonwar1/033/assets/ceramic-astra2.png",
+   "bytes": 3839659,
+   "kind": "image"
+  },
+  {
+   "path": "04_PUZZLES/dragonwar1/011/assets/mineral-blue.png",
+   "bytes": 3674134,
+   "kind": "image"
+  },
+  {
+   "path": "04_PUZZLES/dragonwar1/011/assets/mineral-gold.png",
+   "bytes": 3564429,
+   "kind": "image"
+  },
+  {
+   "path": "04_PUZZLES/dragonwar1/047/assets/gate-astra2.png",
+   "bytes": 3529106,
+   "kind": "image"
+  },
+  {
+   "path": "04_PUZZLES/dragonwar1/086/assets/ocean-temple-astra2.png",
+   "bytes": 3486096,
+   "kind": "image"
+  },
+  {
+   "path": "04_PUZZLES/dragonwar1/028/assets/seals-atlas.png",
+   "bytes": 3301124,
+   "kind": "image"
+  },
+  {
+   "path": "04_PUZZLES/dragonwar1/012/assets/lens.png",
+   "bytes": 3287456,
+   "kind": "image"
+  },
+  {
+   "path": "ATHRAN_LOCK/workshops/B01/05_SEPARATED_ASSETS/ml10_02/raft_dry.png",
+   "bytes": 3237312,
+   "kind": "image"
+  },
+  {
+   "path": "04_PUZZLES/dragonwar1/021/assets/shells-light.png",
+   "bytes": 3222407,
+   "kind": "image"
+  },
+  {
+   "path": "04_PUZZLES/dragonwar1/050/assets/chart-full-v15.png",
+   "bytes": 3218681,
+   "kind": "image"
+  },
+  {
+   "path": "04_PUZZLES/dragonwar1/054/assets/coin-astra2.png",
+   "bytes": 3198614,
+   "kind": "image"
+  },
+  {
+   "path": "04_PUZZLES/dragonwar1/070/assets/chest-astra2.png",
+   "bytes": 3081585,
+   "kind": "image"
+  },
+  {
+   "path": "04_PUZZLES/dragonwar1/010/assets/giant.png",
+   "bytes": 3079542,
+   "kind": "image"
+  },
+  {
+   "path": "04_PUZZLES/dragonwar1/013/assets/ledger-page.png",
+   "bytes": 3037015,
+   "kind": "image"
+  },
+  {
+   "path": "04_PUZZLES/dragonwar1/017/assets/records.png",
+   "bytes": 3030897,
+   "kind": "image"
+  },
+  {
+   "path": "04_PUZZLES/dragonwar1/022/assets/lake.png",
+   "bytes": 3021284,
+   "kind": "image"
+  },
+  {
+   "path": "04_PUZZLES/dragonwar1/016/assets/floor.png",
+   "bytes": 3015507,
+   "kind": "image"
+  },
+  {
+   "path": "ATHRAN_LOCK/workshops/B01/05_SEPARATED_ASSETS/ml10_02/raft.png",
+   "bytes": 2969263,
+   "kind": "image"
+  },
+  {
+   "path": "ATHRAN_LOCK/workshops/B01/05_SEPARATED_ASSETS/ml10_02/cargo_message.png",
+   "bytes": 2951521,
+   "kind": "image"
+  }
+ ],
+ "top_asset_groups": {
+  "ATHRAN_LOCK/workshops/B01": {
+   "files": 28,
+   "bytes": 21118478
+  },
+  "ATHRAN_LOCK/workshops/B02": {
+   "files": 27,
+   "bytes": 20569164
+  },
+  "04_PUZZLES/dragonwar1/015": {
+   "files": 8,
+   "bytes": 17045339
+  },
+  "04_PUZZLES/dragonwar1/011": {
+   "files": 10,
+   "bytes": 16480959
+  },
+  "04_PUZZLES/dragonwar1/014": {
+   "files": 8,
+   "bytes": 14485495
+  },
+  "SEVEN_SEAS/07_LAB/seven-seas-host": {
+   "files": 115,
+   "bytes": 13940628
+  },
+  "ATHRAN_LOCK/workshops/B03": {
+   "files": 22,
+   "bytes": 13348795
+  },
+  "ATHRAN/regenesis/art": {
+   "files": 42,
+   "bytes": 9939539
+  },
+  "ATHRAN_LOCK/workshops/B04": {
+   "files": 24,
+   "bytes": 8856622
+  },
+  "04_PUZZLES/dragonwar1/016": {
+   "files": 4,
+   "bytes": 8673813
+  },
+  "04_PUZZLES/dragonwar1/009": {
+   "files": 4,
+   "bytes": 7339448
+  },
+  "04_PUZZLES/dragonwar1/007": {
+   "files": 5,
+   "bytes": 6405661
+  },
+  "04_PUZZLES/dragonwar1/047": {
+   "files": 3,
+   "bytes": 6057949
+  },
+  "04_PUZZLES/dragonwar1/022": {
+   "files": 2,
+   "bytes": 5329016
+  },
+  "ATHRAN/treasure/art": {
+   "files": 44,
+   "bytes": 5188072
+  },
+  "04_PUZZLES/dragonwar1/054": {
+   "files": 5,
+   "bytes": 5026890
+  },
+  "04_PUZZLES/dragonwar1/033": {
+   "files": 10,
+   "bytes": 4652125
+  },
+  "04_PUZZLES/dragonwar1/012": {
+   "files": 3,
+   "bytes": 4607011
+  },
+  "ATHRAN/expedition10/art": {
+   "files": 53,
+   "bytes": 4588016
+  },
+  "04_PUZZLES/dragonwar1/070": {
+   "files": 9,
+   "bytes": 4435691
+  }
+ },
+ "duplicates": {
+  "groups": 34,
+  "extra_files": 94,
+  "extra_bytes": 117059,
+  "top": [
+   {
+    "sha256": "280173936a276feeb23426a5f9e9c0d1854196763db8963019c4e45cd07ab448",
+    "bytes_each": 4095,
+    "copies": 5,
+    "extra_bytes": 16380,
+    "paths": [
+     "ATHRAN_LOCK/workshops/B05/integration/core/host.js",
+     "ATHRAN_LOCK/workshops/B03/03_SOURCE_CODE/lab/02_CORE/host.js",
+     "ATHRAN_LOCK/workshops/B01/03_SOURCE_CODE/HOST_FIXTURE/02_CORE/host.js",
+     "ATHRAN_LOCK/workshops/B06/03_SOURCE_CODE/core_reference/host.js",
+     "SEVEN_SEAS/02_CORE/host.js"
+    ]
+   },
+   {
+    "sha256": "caf12d121670f06644625b2cff6b022eb69f28bb827cf6f068dc613963499f92",
+    "bytes_each": 5178,
+    "copies": 3,
+    "extra_bytes": 10356,
+    "paths": [
+     "04_PUZZLES/dragonwar1/044/engine.js",
+     "04_PUZZLES/dragonwar1/046/engine.js",
+     "04_PUZZLES/dragonwar1/045/engine.js"
+    ]
+   },
+   {
+    "sha256": "3df64a6e7abc2a5f2ac1fa6e31ae5c743239332f294947da44c429a2016d7183",
+    "bytes_each": 4800,
+    "copies": 3,
+    "extra_bytes": 9600,
+    "paths": [
+     "04_PUZZLES/dragonwar1/075/view.mjs",
+     "04_PUZZLES/dragonwar1/077/view.mjs",
+     "04_PUZZLES/dragonwar1/076/view.mjs"
+    ]
+   },
+   {
+    "sha256": "f8d943b6e3877958c78b253093a6c51120b7c0f5404325048fb6eb1ab6c6afb0",
+    "bytes_each": 4514,
+    "copies": 3,
+    "extra_bytes": 9028,
+    "paths": [
+     "04_PUZZLES/dragonwar1/085/engine.js",
+     "04_PUZZLES/dragonwar1/086/engine.js",
+     "04_PUZZLES/dragonwar1/084/engine.js"
+    ]
+   },
+   {
+    "sha256": "a8e83824d55a8227caff3807079081610ea127538f9c56b457a51736425f46f5",
+    "bytes_each": 4083,
+    "copies": 3,
+    "extra_bytes": 8166,
+    "paths": [
+     "04_PUZZLES/dragonwar1/072/engine.js",
+     "04_PUZZLES/dragonwar1/074/engine.js",
+     "04_PUZZLES/dragonwar1/073/engine.js"
+    ]
+   },
+   {
+    "sha256": "32f45dc7c7f8ac2e96836a05a00c72d65953943a54b62e1e6c6b54dbb0fe43e9",
+    "bytes_each": 3593,
+    "copies": 3,
+    "extra_bytes": 7186,
+    "paths": [
+     "04_PUZZLES/dragonwar1/071/engine.js",
+     "04_PUZZLES/dragonwar1/070/engine.js",
+     "04_PUZZLES/dragonwar1/069/engine.js"
+    ]
+   },
+   {
+    "sha256": "d788e6b5fbc0a2f41593df4b7a9e8808957ac60bcfc964f7d8aab7becfc97163",
+    "bytes_each": 6981,
+    "copies": 2,
+    "extra_bytes": 6981,
+    "paths": [
+     "04_PUZZLES/dragonwar1/072/view.mjs",
+     "04_PUZZLES/dragonwar1/073/view.mjs"
+    ]
+   },
+   {
+    "sha256": "6f1f4e084207c3461562b4eca55b5c0241d871864b854e8629f32bf627aa9cab",
+    "bytes_each": 983,
+    "copies": 8,
+    "extra_bytes": 6881,
+    "paths": [
+     "04_PUZZLES/dragonwar1/025/ui.js",
+     "04_PUZZLES/dragonwar1/023/ui.js",
+     "04_PUZZLES/dragonwar1/024/ui.js",
+     "04_PUZZLES/dragonwar1/027/ui.js",
+     "04_PUZZLES/dragonwar1/021/ui.js",
+     "04_PUZZLES/dragonwar1/022/ui.js",
+     "04_PUZZLES/dragonwar1/028/ui.js",
+     "04_PUZZLES/dragonwar1/026/ui.js"
+    ]
+   },
+   {
+    "sha256": "74201a187b12d8d93b6ae6087a0210b19705c5ecd6783bad83d99c7deabf96a1",
+    "bytes_each": 3279,
+    "copies": 3,
+    "extra_bytes": 6558,
+    "paths": [
+     "04_PUZZLES/dragonwar1/030/engine.js",
+     "04_PUZZLES/dragonwar1/031/engine.js",
+     "04_PUZZLES/dragonwar1/029/engine.js"
+    ]
+   },
+   {
+    "sha256": "54f24f27529a15b21b395dcbc5a85d0d5e005b49371e8c885c9c35643be90261",
+    "bytes_each": 1484,
+    "copies": 5,
+    "extra_bytes": 5936,
+    "paths": [
+     "ATHRAN_LOCK/workshops/B05/integration/core/scope.js",
+     "ATHRAN_LOCK/workshops/B03/03_SOURCE_CODE/lab/02_CORE/scope.js",
+     "ATHRAN_LOCK/workshops/B01/03_SOURCE_CODE/HOST_FIXTURE/02_CORE/scope.js",
+     "ATHRAN_LOCK/workshops/B06/03_SOURCE_CODE/core_reference/scope.js",
+     "SEVEN_SEAS/02_CORE/scope.js"
+    ]
+   },
+   {
+    "sha256": "12bac126cb8709753e1dff8b5655e7ad1351fd76d904ca1e85443c706ab0caaa",
+    "bytes_each": 1072,
+    "copies": 5,
+    "extra_bytes": 4288,
+    "paths": [
+     "ATHRAN_LOCK/workshops/B05/integration/core/save.js",
+     "ATHRAN_LOCK/workshops/B03/03_SOURCE_CODE/lab/02_CORE/save.js",
+     "ATHRAN_LOCK/workshops/B01/03_SOURCE_CODE/HOST_FIXTURE/02_CORE/save.js",
+     "ATHRAN_LOCK/workshops/B06/03_SOURCE_CODE/core_reference/save.js",
+     "SEVEN_SEAS/02_CORE/save.js"
+    ]
+   },
+   {
+    "sha256": "7fcc52149dd341092e01932f3d4b3115b3d51ccdcd4f69c6e601edcb3f6bae7e",
+    "bytes_each": 4286,
+    "copies": 2,
+    "extra_bytes": 4286,
+    "paths": [
+     "04_PUZZLES/dragonwar1/044/authored-view.js",
+     "04_PUZZLES/dragonwar1/045/authored-view.js"
+    ]
+   },
+   {
+    "sha256": "b0a603952a86f8557d09e97ccf4ceb2802a4b43abb97a76ac80ac071b4ca520e",
+    "bytes_each": 743,
+    "copies": 5,
+    "extra_bytes": 2972,
+    "paths": [
+     "ATHRAN_LOCK/workshops/B05/integration/core/progress.js",
+     "ATHRAN_LOCK/workshops/B03/03_SOURCE_CODE/lab/02_CORE/progress.js",
+     "ATHRAN_LOCK/workshops/B01/03_SOURCE_CODE/HOST_FIXTURE/02_CORE/progress.js",
+     "ATHRAN_LOCK/workshops/B06/03_SOURCE_CODE/core_reference/progress.js",
+     "SEVEN_SEAS/02_CORE/progress.js"
+    ]
+   },
+   {
+    "sha256": "c65bc953dcd68f0cf850248777da879bea442932d3c5b71786b03cb9c8474faa",
+    "bytes_each": 741,
+    "copies": 5,
+    "extra_bytes": 2964,
+    "paths": [
+     "ATHRAN_LOCK/workshops/B05/integration/core/audio.js",
+     "ATHRAN_LOCK/workshops/B03/03_SOURCE_CODE/lab/02_CORE/audio.js",
+     "ATHRAN_LOCK/workshops/B01/03_SOURCE_CODE/HOST_FIXTURE/02_CORE/audio.js",
+     "ATHRAN_LOCK/workshops/B06/03_SOURCE_CODE/core_reference/audio.js",
+     "SEVEN_SEAS/02_CORE/audio.js"
+    ]
+   },
+   {
+    "sha256": "3ab6dad0d05b1ce06d02666f76a217094a3d5625af73f73b21582c8237552837",
+    "bytes_each": 571,
+    "copies": 6,
+    "extra_bytes": 2855,
+    "paths": [
+     "ATHRAN_LOCK/workshops/B05/integration/core/registry.js",
+     "ATHRAN_LOCK/workshops/B03/03_SOURCE_CODE/lab/02_CORE/registry.js",
+     "ATHRAN_LOCK/workshops/B01/03_SOURCE_CODE/HOST_FIXTURE/02_CORE/registry.js",
+     "ATHRAN_LOCK/workshops/B06/03_SOURCE_CODE/core_reference/registry.js",
+     "02_CORE/registry.js",
+     "SEVEN_SEAS/02_CORE/registry.js"
+    ]
+   },
+   {
+    "sha256": "1e4632c09733c1c5af09f20726c7923584528ef909bbb5e6bd42cd23f13d7779",
+    "bytes_each": 974,
+    "copies": 3,
+    "extra_bytes": 1948,
+    "paths": [
+     "04_PUZZLES/dragonwar1/036/core.js",
+     "04_PUZZLES/dragonwar1/035/core.js",
+     "04_PUZZLES/dragonwar1/037/core.js"
+    ]
+   },
+   {
+    "sha256": "7d1940095390aff385ab479eacd46bd8df0d4e4b6b4986deb2e4a43d6974c3d4",
+    "bytes_each": 577,
+    "copies": 4,
+    "extra_bytes": 1731,
+    "paths": [
+     "04_PUZZLES/dragonwar1/050/template.html",
+     "04_PUZZLES/dragonwar1/047/template.html",
+     "04_PUZZLES/dragonwar1/049/template.html",
+     "04_PUZZLES/dragonwar1/048/template.html"
+    ]
+   },
+   {
+    "sha256": "65cdf0b1435e37df479bd5cfbe551dcf84526e75d1c7a0cd2961e1f49886ca5b",
+    "bytes_each": 183,
+    "copies": 10,
+    "extra_bytes": 1647,
+    "paths": [
+     "04_PUZZLES/dragonwar1/009/assets/FONT_LICENSE_METADATA.txt",
+     "04_PUZZLES/dragonwar1/007/assets/FONT_LICENSE_METADATA.txt",
+     "04_PUZZLES/dragonwar1/005/assets/FONT_LICENSE_METADATA.txt",
+     "04_PUZZLES/dragonwar1/006/assets/FONT_LICENSE_METADATA.txt",
+     "04_PUZZLES/dragonwar1/018/assets/FONT_LICENSE_METADATA.txt",
+     "04_PUZZLES/dragonwar1/001/assets/FONT_LICENSE_METADATA.txt",
+     "04_PUZZLES/dragonwar1/003/assets/FONT_LICENSE_METADATA.txt",
+     "04_PUZZLES/dragonwar1/002/assets/FONT_LICENSE_METADATA.txt",
+     "04_PUZZLES/dragonwar1/004/assets/FONT_LICENSE_METADATA.txt",
+     "04_PUZZLES/dragonwar1/008/assets/FONT_LICENSE_METADATA.txt"
+    ]
+   },
+   {
+    "sha256": "4ae239ea8a36e24a7ea058b937b4d8cab83e9e18748a7bb30eb24e8c26a0b736",
+    "bytes_each": 575,
+    "copies": 3,
+    "extra_bytes": 1150,
+    "paths": [
+     "04_PUZZLES/dragonwar1/043/template.html",
+     "04_PUZZLES/dragonwar1/042/template.html",
+     "04_PUZZLES/dragonwar1/041/template.html"
+    ]
+   },
+   {
+    "sha256": "b379b2b406fb9304d299dd60d69ac2f618fe7b16109681b138854edebf8b1ea5",
+    "bytes_each": 539,
+    "copies": 3,
+    "extra_bytes": 1078,
+    "paths": [
+     "04_PUZZLES/dragonwar1/085/template.html",
+     "04_PUZZLES/dragonwar1/086/template.html",
+     "04_PUZZLES/dragonwar1/084/template.html"
+    ]
+   },
+   {
+    "sha256": "e36d5e7d686765476143c358a5bd8815f6b97e677912f5b4512561ea0e914b2b",
+    "bytes_each": 537,
+    "copies": 3,
+    "extra_bytes": 1074,
+    "paths": [
+     "04_PUZZLES/dragonwar1/040/template.html",
+     "04_PUZZLES/dragonwar1/038/template.html",
+     "04_PUZZLES/dragonwar1/039/template.html"
+    ]
+   },
+   {
+    "sha256": "fcabf39b3af6b1ae56226edf2c21b06107bb90ab286090ca1d89df840c6d5a8c",
+    "bytes_each": 954,
+    "copies": 2,
+    "extra_bytes": 954,
+    "paths": [
+     "04_PUZZLES/dragonwar1/019/ui.js",
+     "04_PUZZLES/dragonwar1/020/ui.js"
+    ]
+   },
+   {
+    "sha256": "116e82eff19dc41b65614c62dd3f4ef4e49b9f1097e4d530bca95e6374a5661a",
+    "bytes_each": 456,
+    "copies": 3,
+    "extra_bytes": 912,
+    "paths": [
+     "04_PUZZLES/dragonwar1/072/template.html",
+     "04_PUZZLES/dragonwar1/074/template.html",
+     "04_PUZZLES/dragonwar1/073/template.html"
+    ]
+   },
+   {
+    "sha256": "ff649c8dd95ca9c3556cc2bb71ec3faf07fcb4b7602137ae19399279ef1ff651",
+    "bytes_each": 446,
+    "copies": 3,
+    "extra_bytes": 892,
+    "paths": [
+     "04_PUZZLES/dragonwar1/075/template.html",
+     "04_PUZZLES/dragonwar1/077/template.html",
+     "04_PUZZLES/dragonwar1/076/template.html"
+    ]
+   },
+   {
+    "sha256": "a1e899ca1244b94810d1686fe481b53747e99383158a6c01b3f8c991f546d270",
+    "bytes_each": 316,
+    "copies": 3,
+    "extra_bytes": 632,
+    "paths": [
+     "SEVEN_SEAS/07_LAB/seven-seas-host/workshop/B02/03_PUZZLE_PACKAGES/B02/sea7_4/driver.js",
+     "SEVEN_SEAS/07_LAB/seven-seas-host/workshop/B02/03_PUZZLE_PACKAGES/B02/sea7_5/driver.js",
+     "SEVEN_SEAS/07_LAB/seven-seas-host/workshop/B02/03_PUZZLE_PACKAGES/B02/sea7_3/driver.js"
+    ]
+   }
+  ]
+ },
+ "unreferenced_by_name_candidates": {
+  "files": 49,
+  "bytes": 12944275,
+  "note": "basename not found in any shipped code/data file; candidates only, not proof of non-use (names may be built at runtime)",
+  "top": [
+   {
+    "path": "SEVEN_SEAS/07_LAB/seven-seas-host/workshop/B04/04_ICONS_TRANSPARENT/B04/SOURCE.png",
+    "bytes": 2448459
+   },
+   {
+    "path": "ATHRAN_LOCK/workshops/B02/06_ICONS/ml10_06/mirrors_icon_candidate.png",
+    "bytes": 2420604
+   },
+   {
+    "path": "ATHRAN_LOCK/workshops/B02/06_ICONS/ml10_04/balance_icon_candidate.png",
+    "bytes": 2127836
+   },
+   {
+    "path": "ATHRAN_LOCK/workshops/B02/06_ICONS/ml10_05/resonance_icon_candidate.png",
+    "bytes": 1697290
+   },
+   {
+    "path": "ATHRAN_LOCK/workshops/B06/07_AUDIO/ml10_18/ambience.wav",
+    "bytes": 1058444
+   },
+   {
+    "path": "ATHRAN_LOCK/workshops/B06/07_AUDIO/ml10_17/ambience.wav",
+    "bytes": 1058444
+   },
+   {
+    "path": "ATHRAN_LOCK/workshops/B06/07_AUDIO/ml10_19/ambience.wav",
+    "bytes": 1058444
+   },
+   {
+    "path": "SEVEN_SEAS/07_LAB/seven-seas-host/workshop/B07/03_PUZZLE_PACKAGES/B07/sea7_20/assets/seal-oasis.webp",
+    "bytes": 87438
+   },
+   {
+    "path": "SEVEN_SEAS/07_LAB/seven-seas-host/workshop/B07/03_PUZZLE_PACKAGES/B07/sea7_20/assets/seal-echo.webp",
+    "bytes": 77762
+   },
+   {
+    "path": "SEVEN_SEAS/07_LAB/seven-seas-host/workshop/B07/03_PUZZLE_PACKAGES/B07/sea7_20/assets/seal-wind.webp",
+    "bytes": 77374
+   },
+   {
+    "path": "ATHRAN/regenesis/art/phoenix4/ml10_23/piece_star.webp",
+    "bytes": 66310
+   },
+   {
+    "path": "ATHRAN/regenesis/art/phoenix4/ml10_23/piece_wave.webp",
+    "bytes": 63354
+   },
+   {
+    "path": "ATHRAN/regenesis/art/phoenix4/ml10_23/piece_crescent.webp",
+    "bytes": 60138
+   },
+   {
+    "path": "ATHRAN/regenesis/art/phoenix4/ml10_23/piece_branch.webp",
+    "bytes": 42430
+   },
+   {
+    "path": "SEVEN_SEAS/07_LAB/seven-seas-host/workshop/B07/03_PUZZLE_PACKAGES/B07/sea7_18/assets/piece0.webp",
+    "bytes": 33710
+   },
+   {
+    "path": "SEVEN_SEAS/07_LAB/seven-seas-host/workshop/B07/03_PUZZLE_PACKAGES/B07/sea7_19/assets/piece4.webp",
+    "bytes": 29748
+   },
+   {
+    "path": "SEVEN_SEAS/07_LAB/seven-seas-host/workshop/B07/03_PUZZLE_PACKAGES/B07/sea7_19/assets/piece6.webp",
+    "bytes": 29016
+   },
+   {
+    "path": "SEVEN_SEAS/07_LAB/seven-seas-host/workshop/B07/03_PUZZLE_PACKAGES/B07/sea7_19/assets/piece8.webp",
+    "bytes": 28860
+   },
+   {
+    "path": "SEVEN_SEAS/07_LAB/seven-seas-host/workshop/B07/03_PUZZLE_PACKAGES/B07/sea7_19/assets/piece10.webp",
+    "bytes": 28442
+   },
+   {
+    "path": "SEVEN_SEAS/07_LAB/seven-seas-host/workshop/B07/03_PUZZLE_PACKAGES/B07/sea7_19/assets/piece7.webp",
+    "bytes": 28270
+   },
+   {
+    "path": "SEVEN_SEAS/07_LAB/seven-seas-host/workshop/B07/03_PUZZLE_PACKAGES/B07/sea7_19/assets/piece5.webp",
+    "bytes": 28162
+   },
+   {
+    "path": "SEVEN_SEAS/07_LAB/seven-seas-host/workshop/B07/03_PUZZLE_PACKAGES/B07/sea7_19/assets/piece9.webp",
+    "bytes": 27942
+   },
+   {
+    "path": "SEVEN_SEAS/07_LAB/seven-seas-host/workshop/B07/03_PUZZLE_PACKAGES/B07/sea7_18/assets/piece2.webp",
+    "bytes": 26276
+   },
+   {
+    "path": "SEVEN_SEAS/07_LAB/seven-seas-host/workshop/B07/03_PUZZLE_PACKAGES/B07/sea7_20/assets/piece11.webp",
+    "bytes": 25800
+   },
+   {
+    "path": "SEVEN_SEAS/07_LAB/seven-seas-host/workshop/B07/03_PUZZLE_PACKAGES/B07/sea7_20/assets/piece14.webp",
+    "bytes": 23504
+   },
+   {
+    "path": "SEVEN_SEAS/07_LAB/seven-seas-host/workshop/B07/03_PUZZLE_PACKAGES/B07/sea7_20/assets/piece13.webp",
+    "bytes": 23180
+   },
+   {
+    "path": "SEVEN_SEAS/07_LAB/seven-seas-host/workshop/B07/03_PUZZLE_PACKAGES/B07/sea7_20/assets/piece15.webp",
+    "bytes": 23130
+   },
+   {
+    "path": "SEVEN_SEAS/07_LAB/seven-seas-host/workshop/B07/03_PUZZLE_PACKAGES/B07/sea7_20/assets/piece12.webp",
+    "bytes": 22640
+   },
+   {
+    "path": "SEVEN_SEAS/07_LAB/seven-seas-host/workshop/B07/03_PUZZLE_PACKAGES/B07/sea7_18/assets/piece1.webp",
+    "bytes": 18224
+   },
+   {
+    "path": "SEVEN_SEAS/07_LAB/seven-seas-host/workshop/B02/05_ART_ASSETS/B02/audio/wait.wav",
+    "bytes": 17462
+   },
+   {
+    "path": "ATHRAN/regenesis/art/sacred_alpha/ml10_20/document.webp",
+    "bytes": 17000
+   },
+   {
+    "path": "SEVEN_SEAS/07_LAB/seven-seas-host/workshop/B02/05_ART_ASSETS/B02/audio/bell-high.wav",
+    "bytes": 13494
+   },
+   {
+    "path": "SEVEN_SEAS/07_LAB/seven-seas-host/workshop/B02/05_ART_ASSETS/B02/audio/ink.wav",
+    "bytes": 13494
+   },
+   {
+    "path": "SEVEN_SEAS/07_LAB/seven-seas-host/workshop/B02/05_ART_ASSETS/B02/audio/bell-mid.wav",
+    "bytes": 13494
+   },
+   {
+    "path": "SEVEN_SEAS/07_LAB/seven-seas-host/workshop/B02/05_ART_ASSETS/B02/audio/bell-low.wav",
+    "bytes": 13494
+   },
+   {
+    "path": "SEVEN_SEAS/07_LAB/seven-seas-host/workshop/B07/03_PUZZLE_PACKAGES/B07/sea7_18/assets/piece3.webp",
+    "bytes": 12486
+   },
+   {
+    "path": "SEVEN_SEAS/07_LAB/seven-seas-host/workshop/B03/09_LAB/B03/audio/pour.wav",
+    "bytes": 10186
+   },
+   {
+    "path": "ATHRAN/regenesis/art/sacred_alpha/ml10_22/basin.webp",
+    "bytes": 9812
+   },
+   {
+    "path": "ATHRAN/regenesis/art/sacred_alpha/ml10_12/archive_record.webp",
+    "bytes": 9070
+   },
+   {
+    "path": "ATHRAN/regenesis/art/sacred_alpha/ml10_21/safe_marker.webp",
+    "bytes": 8708
+   }
+  ]
+ }
+}
