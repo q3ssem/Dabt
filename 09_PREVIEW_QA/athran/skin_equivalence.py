@@ -7,7 +7,8 @@ from playwright.sync_api import sync_playwright
 B=os.environ.get('ATHRAN_BASE','http://127.0.0.1:8765')+'/ATHRAN/regenesis/index.html'
 SEQ={'ml10_12':['button[aria-pressed]:not([data-cell])','button[data-cell="0"]','button[data-cell="1"]','button[data-cell="4"]','button[data-cell="12"]','button[data-cell="8"]']}
 def run(pg,sid,q):
-    pg.goto(f'{B}{q}');pg.evaluate('localStorage.clear()');pg.goto(f'{B}{q}#station/{sid}');pg.reload();pg.wait_for_timeout(1100);out=[]
+    # fresh document each run (WebKit can fail on reload after a hash change): clear storage, leave, load again
+    pg.goto(f'{B}{q}');pg.evaluate('localStorage.clear()');pg.goto('about:blank');pg.goto(f'{B}{q}#station/{sid}');pg.wait_for_timeout(1100);out=[]
     for sel in SEQ[sid]:
         loc=pg.locator('#runtime '+sel).first;loc.scroll_into_view_if_needed();loc.tap();pg.wait_for_timeout(120)
         out.append(json.dumps(pg.evaluate('athranPreview.snapshot()?.state ?? athranPreview.snapshot()'),sort_keys=True))

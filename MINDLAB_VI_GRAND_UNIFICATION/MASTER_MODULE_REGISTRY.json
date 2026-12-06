@@ -1,0 +1,223 @@
+{
+ "generated": "2026-12-06",
+ "branch": "integration/mindlab-vi-grand-unification-r01",
+ "modules": [
+  {
+   "module": "Core puzzle library",
+   "path": "03_APPLICATION, 04_PUZZLES",
+   "scope": "86 engines, 78 public in the library",
+   "status": "STABLE",
+   "evidence": [
+    "browser.py",
+    "visual_audit.py",
+    "verified_packages.py",
+    "titan_visual_gate.py r03",
+    "play_monkey.py"
+   ]
+  },
+  {
+   "module": "Seven Seas (21 stations)",
+   "path": "SEVEN_SEAS/07_LAB/seven-seas-host",
+   "status": "STABLE",
+   "evidence": [
+    "titan_integration.py",
+    "unification_journey.py"
+   ]
+  },
+  {
+   "module": "Athran — Secrets of the Forgotten Memory (24 stations, 23 playable)",
+   "path": "ATHRAN/regenesis + ATHRAN_LOCK/workshops",
+   "status": "PLAYABLE_WITH_EXPLICIT_HOLD",
+   "interaction_audit": [
+    {
+     "station": "ml10_01",
+     "class": "PARTIAL_VISUAL_INTERACTION",
+     "note": "drawn receivers and frequency plates (drag or touch); pulse order by letter buttons"
+    },
+    {
+     "station": "ml10_02",
+     "class": "PARTIAL_VISUAL_INTERACTION",
+     "note": "drawn cargo and docks with drag; crossing by a text button"
+    },
+    {
+     "station": "ml10_03",
+     "class": "PARTIAL_VISUAL_INTERACTION",
+     "note": "drawn landmarks placed on a grid whose cells carry text coordinates"
+    },
+    {
+     "station": "ml10_04",
+     "class": "PARTIAL_VISUAL_INTERACTION",
+     "note": "drawn weights; values chosen by number buttons"
+    },
+    {
+     "station": "ml10_05",
+     "class": "PARTIAL_VISUAL_INTERACTION",
+     "note": "drawn crystals; window/source slots are text buttons"
+    },
+    {
+     "station": "ml10_06",
+     "class": "PARTIAL_VISUAL_INTERACTION",
+     "note": "drawn seals; observation grid is text cells"
+    },
+    {
+     "station": "ml10_07",
+     "class": "LEGACY_TEXT_INTERACTION",
+     "note": "task labels and number buttons; ruler asset processed, no production view yet"
+    },
+    {
+     "station": "ml10_08",
+     "class": "LEGACY_TEXT_INTERACTION",
+     "note": "route choices as text buttons"
+    },
+    {
+     "station": "ml10_09",
+     "class": "LEGACY_TEXT_INTERACTION",
+     "note": "testimony index as text buttons"
+    },
+    {
+     "station": "ml10_10",
+     "class": "LEGACY_TEXT_INTERACTION",
+     "note": "relay icons beside text rows"
+    },
+    {
+     "station": "ml10_11",
+     "class": "LEGACY_TEXT_INTERACTION",
+     "note": "sliders; channel asset processed, no production view yet"
+    },
+    {
+     "station": "ml10_12",
+     "class": "DIRECT_VISUAL_INTERACTION",
+     "note": "touch the drawn ice tiles; carrier and record drawn on their tiles; support mode is a toggle"
+    },
+    {
+     "station": "ml10_13",
+     "class": "PARTIAL_VISUAL_INTERACTION",
+     "note": "scales drawn in the dishes (A-01); taking is by labelled take buttons"
+    },
+    {
+     "station": "ml10_14",
+     "class": "DIRECT_VISUAL_INTERACTION",
+     "note": "touch the wells of the drawn two-layer board"
+    },
+    {
+     "station": "ml10_16",
+     "class": "PARTIAL_VISUAL_INTERACTION",
+     "note": "drawn cargo cards, dock and stamp; choices are buttons"
+    },
+    {
+     "station": "ml10_17",
+     "class": "LEGACY_TEXT_INTERACTION",
+     "note": "text cards and a timeline slider"
+    },
+    {
+     "station": "ml10_18",
+     "class": "LEGACY_TEXT_INTERACTION",
+     "note": "word grid of text buttons"
+    },
+    {
+     "station": "ml10_19",
+     "class": "LEGACY_TEXT_INTERACTION",
+     "note": "pulley/load/rail text buttons; pulley, crate and counterweight art prepared (reserved)"
+    },
+    {
+     "station": "ml10_20",
+     "class": "DIRECT_VISUAL_INTERACTION",
+     "note": "drag or touch stamps onto the drawn guardian x cycle board (MINDLAB VI view)"
+    },
+    {
+     "station": "ml10_21",
+     "class": "DIRECT_VISUAL_INTERACTION",
+     "note": "touch drawn tiles to mark them, swipe the path across them (MINDLAB VI view)"
+    },
+    {
+     "station": "ml10_22",
+     "class": "DIRECT_VISUAL_INTERACTION",
+     "note": "choose a drawn vessel, drag a measuring cup onto a basin (MINDLAB VI view)"
+    },
+    {
+     "station": "ml10_23",
+     "class": "PARTIAL_VISUAL_INTERACTION",
+     "note": "drawn tablets on palette and shelves, state board (A-03); shelves are labelled buttons"
+    },
+    {
+     "station": "ml10_24",
+     "class": "PARTIAL_VISUAL_INTERACTION",
+     "note": "drawn mechanism shows state; controls are labelled buttons (contract touch zones overlap)"
+    },
+    {
+     "station": "ml10_25",
+     "class": "LOCKED",
+     "note": "never registered; no progress, no reward"
+    }
+   ],
+   "evidence": [
+    "athran_browser.py",
+    "real_tap.py (8 production views)",
+    "full_solve.py (all stations)",
+    "identity_migration.py",
+    "audio_lock_check.py",
+    "skin_equivalence.py",
+    "ATHRAN_LOCK 297 delivered tests"
+   ]
+  },
+  {
+   "module": "NEUROGENESIS brain games",
+   "path": "NEUROGENESIS",
+   "status": "STABLE (research measures untouched)",
+   "evidence": [
+    "brain_resume.py",
+    "ng_art.py",
+    "ng_motion.py",
+    "ng_final.py",
+    "ng_phoenix.py"
+   ]
+  },
+  {
+   "module": "Research tools",
+   "path": "NEUROGENESIS research pages",
+   "status": "UNCHANGED",
+   "evidence": [
+    "ng_final.py"
+   ]
+  },
+  {
+   "module": "Characters, stories, journeys",
+   "path": "03_APPLICATION content, ATHRAN dialogues",
+   "status": "STABLE",
+   "evidence": [
+    "browser.py",
+    "athran_browser.py"
+   ]
+  },
+  {
+   "module": "Navigation, save, progress, rewards",
+   "path": "02_CORE, 03_APPLICATION, ATHRAN/regenesis/app.mjs",
+   "status": "STABLE",
+   "evidence": [
+    "unification_journey.py",
+    "full_solve.py",
+    "identity_migration.py",
+    "brain_resume.py",
+    "offline.py",
+    "update.py"
+   ]
+  },
+  {
+   "module": "Visual identity MINDLAB VI",
+   "path": "index.html, 03_APPLICATION/index.html, world titles",
+   "status": "APPLIED (titles, start screen); logo unchanged",
+   "evidence": [
+    "unification_journey.py titles"
+   ]
+  },
+  {
+   "module": "Audio",
+   "path": "02_CORE/audio.js, ATHRAN/regenesis/production/audio-adapter.mjs",
+   "status": "HOLD for B07 12 effects (silent adapter); brain-game audio unchanged",
+   "evidence": [
+    "audio.test.mjs",
+    "audio_lock_check.py"
+   ]
+  }
+ ]
+}
