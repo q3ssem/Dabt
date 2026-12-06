@@ -1,0 +1,7 @@
+{
+  "number": "009",
+  "historicalId": "pz_agiant",
+  "sourceRelease": "R03",
+  "engineSha256": "05d507250b9de55304372b602d205a5bd6ff9823d2576a0f6abefb11e5939a64",
+  "viewAdaptation": "Original engine and authored view; actions, persistence, audio and lifecycle owned by central Host"
+}

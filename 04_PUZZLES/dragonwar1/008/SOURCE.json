@@ -1,0 +1,7 @@
+{
+  "number": "008",
+  "historicalId": "pz_aflow",
+  "sourceRelease": "R03",
+  "engineSha256": "b270eb28359411db802d4a57818ee88f059bcf568b9b901f14bfa2187a61b68b",
+  "viewAdaptation": "Original engine and authored view; actions, persistence, audio and lifecycle owned by central Host"
+}
