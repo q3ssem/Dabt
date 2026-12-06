@@ -1,0 +1,59 @@
+/* SACRED POLISH II — presentation only; no model, timing, save, scoring or phase changes. */
+body{max-width:570px;padding-inline:max(11px,env(safe-area-inset-right)) max(11px,env(safe-area-inset-left));font-family:'Tajawal','IBM Plex Sans Arabic',system-ui,-apple-system,sans-serif}
+body>header{padding:0 2px 6px;border-bottom:1px solid var(--line)}
+body>header h1{font-size:20px;line-height:1.35}
+body>header .eyebrow{font-size:10px;letter-spacing:0}
+body>header .muted{font-size:12px;line-height:1.5}
+.preview-back{font-weight:600}
+.setup{gap:6px;grid-template-columns:minmax(0,1fr) 60px 64px;margin:8px 0 10px;align-items:end}
+.setup select,.setup #start{min-height:48px;font-size:14px;padding-inline:6px}
+.setup label{font-size:12px;min-width:0;gap:3px}
+#round{min-width:0;gap:8px;padding:10px;border-radius:14px}
+#round.has-art{padding:10px}
+#round>h2{font-size:23px;line-height:1.35}
+#round>h2,#round>h3,#round>p{overflow-wrap:anywhere}
+#round.has-art>h2,#round.has-art>h3,#round.has-art>p{background:#fffcf4;border-radius:6px;padding:.25rem .5rem}
+#round>p{font-size:15px;line-height:1.55}
+#round>p.muted{font-size:13px}
+#round button:not(.token):not(.cell):not(.key){min-height:48px}
+#round button:focus-visible,#round input:focus-visible{outline:3px solid #365d78;outline-offset:2px}
+#round .panel{padding:8px;gap:7px;border-radius:10px}
+#round .stat{border-radius:7px;font-weight:600}
+#round .ng-art{max-inline-size:100%;object-fit:contain}
+#round[data-game=NG03] .board{gap:7px}
+#round[data-game=NG03] .board .cell{min-height:112px;padding:6px;background:#f5ead9}
+#round[data-game=NG03] .cell .ng-art{max-height:88px;max-width:96px}
+#round[data-game=NG04] .palace-grid{gap:7px}
+#round[data-game=NG04] .room{padding:5px;background:#f5ead9}
+#round[data-game=NG04] .room .ng-room{object-fit:contain;background:transparent}
+#round[data-game=NG04] .answers .choice{padding:4px;min-width:0}
+#round[data-game=NG07] .board{gap:5px}
+#round[data-game=NG07] .cell .ng-landmark{max-width:100%;max-height:64px;object-fit:contain}
+#round[data-game=NG08] .city{max-width:360px}
+#round[data-game=NG08] .city .ng-landmark{max-width:100%;object-fit:contain}
+#round[data-game=NG09] .paper{max-width:330px}
+#round[data-game=NG09] .paper .cell{min-height:56px}
+#round[data-game=NG09] .ng-hole{max-width:100%;max-height:40px;object-fit:contain}
+#round[data-game=NG10] .pattern{gap:5px}
+#round[data-game=NG10] .pattern .ng-art{max-width:54px;max-height:54px}
+#round[data-game=NG10] .response .ng-art{max-height:62px}
+#round[data-game=NG06] .stimulus,#round[data-game=NG17] .stimulus{background:#f4e9d5}
+#round[data-game=NG06] .stimulus .ng-art,#round[data-game=NG17] .stimulus .ng-art{max-height:110px;max-width:90%}
+#round[data-game=NG13] .keys .key{padding:4px;min-width:44px}
+#round[data-game=NG13] .keys .ng-art{max-width:100%;height:72px;object-fit:contain}
+#round[data-game=NG15] .road-choices button{padding-inline:5px}
+#round[data-game=NG16] .radar-grid .ng-radar{max-width:100%;max-height:48px}
+#round[data-game=NG21] .token .ng-fly{max-width:100%;object-fit:contain}
+#round[data-game=NG22] .apparatus .output .ng-lamp{max-height:82px}
+#round[data-game=NG22] .intervention{padding:5px}
+#round[data-game=NG22] .ng-switches{max-width:100%;gap:3px}
+#round[data-game=NG22] .ng-switch{height:36px;max-width:45%;object-fit:contain}
+#round[data-game=NG23] .shop .choice,#round[data-game=NG23] .archive .choice{min-width:0;padding:6px}
+#round[data-game=NG23] .choice .ng-archive{max-height:42px;max-width:100%;object-fit:contain}
+#round[data-game=NG24] .dots{max-width:320px}
+#round[data-game=NG25] .task{grid-template-columns:54px minmax(0,1fr);column-gap:8px;align-items:center}
+#round[data-game=NG25] .task .ng-task{grid-column:1;grid-row:1/3;max-height:54px;max-width:54px;margin:0}
+#round[data-game=NG25] .task strong,#round[data-game=NG25] .task small{grid-column:2;min-width:0}
+#round[data-game=NG25] .task:not(:has(.ng-task)){grid-template-columns:1fr}
+#round[data-game=NG25] .task:not(:has(.ng-task)) strong,#round[data-game=NG25] .task:not(:has(.ng-task)) small{grid-column:1}
+@media(max-width:350px){.setup{grid-template-columns:minmax(0,1fr) 55px 60px}#round,#round.has-art{padding:8px}#round[data-game=NG03] .board .cell{min-height:100px}}

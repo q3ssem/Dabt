@@ -1,0 +1,94 @@
+{
+  "status": "CANDIDATE_PENDING_BROWSER_AND_OWNER_REVIEW",
+  "base": "6b8da0f37a112cbd2465b21972be2c7dab74a489",
+  "scope": "Presentation only: 16 official games, three labs, menu; no mechanics, scoring, timing, save or art file changes.",
+  "originalIcons": [
+    {
+      "id": "NG03",
+      "path": "art/objects/02-key.webp",
+      "webpAlphaFlagVerified": true
+    },
+    {
+      "id": "NG04",
+      "path": "art/objects/book.webp",
+      "webpAlphaFlagVerified": true
+    },
+    {
+      "id": "NG07",
+      "path": "art/landmarks/lighthouse.webp",
+      "webpAlphaFlagVerified": true
+    },
+    {
+      "id": "NG08",
+      "path": "art/landmarks/fountain.webp",
+      "webpAlphaFlagVerified": true
+    },
+    {
+      "id": "NG09",
+      "path": "art/design/punch.webp",
+      "webpAlphaFlagVerified": true
+    },
+    {
+      "id": "NG10",
+      "path": "art/motifs/02-rosette.webp",
+      "webpAlphaFlagVerified": true
+    },
+    {
+      "id": "NG22",
+      "path": "art/states/lamp-on.webp",
+      "webpAlphaFlagVerified": true
+    },
+    {
+      "id": "NG23",
+      "path": "art/archive/clue-envelope.webp",
+      "webpAlphaFlagVerified": true
+    },
+    {
+      "id": "NG15",
+      "path": "art/vehicle/overhead.webp",
+      "webpAlphaFlagVerified": true
+    },
+    {
+      "id": "NG16",
+      "path": "art/pieces/diamond-parallel.webp",
+      "webpAlphaFlagVerified": true
+    },
+    {
+      "id": "NG17",
+      "path": "art/pieces/shape-0-texture-0.webp",
+      "webpAlphaFlagVerified": true
+    },
+    {
+      "id": "NG21",
+      "path": "art/butterfly/open.webp",
+      "webpAlphaFlagVerified": true
+    },
+    {
+      "id": "NG06",
+      "path": "art/messages/00-straight.webp",
+      "webpAlphaFlagVerified": true
+    },
+    {
+      "id": "NG13",
+      "path": "art/keys/02-star.webp",
+      "webpAlphaFlagVerified": true
+    },
+    {
+      "id": "NG24",
+      "path": "art/beads/00.webp",
+      "webpAlphaFlagVerified": true
+    },
+    {
+      "id": "NG25",
+      "path": "art/tasks/07-tools.webp",
+      "webpAlphaFlagVerified": true
+    }
+  ],
+  "excludedResearch": [
+    "NG12",
+    "NG02",
+    "NG20"
+  ],
+  "knownUnresolved": "No new cover art or fixes to unresolved model-art mapping; engine workshop owns integration; no visual approval. NG12 shares WAVE_2 shell styling only.",
+  "tests": "Full existing CI plus ng_sacred.py: 16 entries × 3 viewports per browser, menu assets, no horizontal overflow and screenshot evidence. Existing ng_final.py checks results and retry."
+}
