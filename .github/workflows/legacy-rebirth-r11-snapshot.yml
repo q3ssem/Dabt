@@ -1,0 +1,151 @@
+name: Legacy Rebirth R11 isolated owner snapshot
+on:
+  push:
+    branches: [integration/mindlab-legacy-rebirth-r11]
+    paths: ['.github/workflows/legacy-rebirth-r11-snapshot.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 61bc1e66f7751540e00f58acff4ad1d70a1bd393
+          fetch-depth: 0
+          persist-credentials: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Require exact completed R11 evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          # Read-only dependency on the actual prior test runs.
+          mkdir -p /tmp/r11-smoke /tmp/r11-full /tmp/r11-evidence
+          gh run watch 47698016985 --exit-status --interval 15
+          gh run view 47698016985 --json headSha,conclusion | python -c 'import json,sys;r=json.load(sys.stdin);assert r["headSha"]=="e55227ebd56daba568a97a689912e1542869b68b" and r["conclusion"]=="success"'
+          gh run watch 47698518635 --exit-status --interval 15
+          gh run view 47698518635 --json headSha,conclusion | python -c 'import json,sys;r=json.load(sys.stdin);assert r["headSha"]=="164e9a060724364158c4f32d6bb2cc51da74a994" and r["conclusion"]=="success"'
+          gh run download 47698016985 --name legacy-rebirth-r11-evidence --dir /tmp/r11-smoke
+          gh run download 47698518635 --name legacy-rebirth-r11-full-evidence --dir /tmp/r11-full
+          cmp /tmp/r11-smoke/batch30-evidence.json /tmp/r11-full/batch30-evidence.json
+          python tools/legacy-rebirth-r11-release-gate.py /tmp/r11-full/batch30-evidence.json /tmp/r11-smoke/batch30-browser-results.json /tmp/r11-full/r11-full-route-results.json --output /tmp/r11-evidence/release-gate.json
+      - name: Assemble standalone owner trial from certified source
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 61bc1e66f7751540e00f58acff4ad1d70a1bd393
+          python -m pip install Pillow==11.3.0 playwright==1.65.3
+          python legacy-rebirth/prepare-batch30.py
+          cp -a legacy-rebirth/pilot /tmp/r11-owner
+          mkdir -p /tmp/r11-evidence
+          cp /tmp/r11-owner/{build-evidence,batch10-evidence,batch20-evidence,batch30-evidence}.json /tmp/r11-evidence/
+          cmp /tmp/r11-owner/batch30-evidence.json /tmp/r11-full/batch30-evidence.json
+          rm /tmp/r11-owner/{build-evidence,batch10-evidence,batch20-evidence,batch30-evidence}.json
+          python - <<'PY'
+          from pathlib import Path
+          import hashlib,json
+          root=Path('/tmp/r11-owner')
+          h=root/'index.html'
+          s=h.read_text(encoding='utf-8')
+          assert '<body><header>' in s
+          s=s.replace('<body><header>','<body class="embedded"><header>',1)
+          s=s.replace('<a href="../../index.html">النسخة الأصلية</a>','',1)
+          s=s.replace('>إغلاق اللغز</button>','>الألغاز</button>',1)
+          h.write_text(s,encoding='utf-8')
+          rows=[]
+          for p in sorted(root.rglob('*')):
+              if p.is_file():
+                  assert not p.is_symlink()
+                  b=p.read_bytes()
+                  rows.append({'file':p.relative_to(root).as_posix(),'size':len(b),'sha256':hashlib.sha256(b).hexdigest(),'sha1':hashlib.sha1(b).hexdigest()})
+          report={'source':'61bc1e66f7751540e00f58acff4ad1d70a1bd393','runtime_files':len(rows),'runtime_bytes':sum(r['size'] for r in rows),'files':rows,'shell_change':'compact standalone UI; no donor engine changes','qa_witnesses_included':False}
+          (root/'release-manifest.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8')
+          print('R11 standalone snapshot:',report['runtime_files'],report['runtime_bytes'])
+          PY
+          git diff --exit-code -- index.html upgrade/core.js ui/app.js
+          python -m playwright install --with-deps chromium webkit
+      - name: Verify exact standalone snapshot on both browser engines
+        run: |
+          python -m http.server 8860 --bind 127.0.0.1 --directory /tmp/r11-owner >/tmp/r11-evidence/server.log 2>&1 &
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from playwright.sync_api import sync_playwright
+          catalog=json.loads(Path('/tmp/r11-owner/catalog.json').read_text())
+          assert len(catalog)==30
+          rows=[]
+          with sync_playwright() as p:
+              for engine in ('chromium','webkit'):
+                  b=getattr(p,engine).launch()
+                  ctx=b.new_context(viewport={'width':430,'height':932},device_scale_factor=3,is_mobile=True,has_touch=True,service_workers='block')
+                  pg=ctx.new_page()
+                  errors=[]
+                  pg.on('pageerror',lambda e:errors.append(str(e)))
+                  pg.goto('http://127.0.0.1:8860/')
+                  assert pg.locator('#menu button').count()==30
+                  pg.locator('body > header > #sound').click()
+                  pg.wait_for_function("pilotDiagnostics().audio.started>=1 && pilotDiagnostics().audio.context==='running'")
+                  for item in catalog:
+                      pg.get_by_role('button',name=item['title'],exact=True).click()
+                      pg.wait_for_function("pilotDiagnostics().host.mounted===true && pilotDiagnostics().preload.status==='ready'")
+                      assert not pg.locator('#menu').is_visible()
+                      d=pg.evaluate("pilotDiagnostics()")
+                      assert d['preload']['estimatedBytes']<=12*1024*1024
+                      geometry={
+                          'pz_soko':('[data-i="46"]','.soko > [data-player]','[data-i="46"]'),
+                          'pz_ytide':('[data-cell="33"]','.board > .player','[data-cell="33"]'),
+                          'pz_ice':('[data-direction="1"]','.ice.board > .piece','.ice.board > .tile:nth-child(3)')
+                      }
+                      if item['id'] in geometry:
+                          target,figure,cell=geometry[item['id']]
+                          initial=pg.evaluate("pilotDiagnostics().snapshot")
+                          pg.locator(target).first.tap()
+                          assert initial!=pg.evaluate("pilotDiagnostics().snapshot")
+                          pg.wait_for_timeout(450)
+                          a=pg.locator(figure).bounding_box()
+                          z=pg.locator(cell).bounding_box()
+                          assert a and z,(item['id'],'missing geometry')
+                          dx=abs(a['x']+a['width']/2-z['x']-z['width']/2)
+                          dy=abs(a['y']+a['height']/2-z['y']-z['height']/2)
+                          assert max(dx,dy)<3,(engine,item['id'],'figure alignment',dx,dy)
+                      pg.screenshot(path='/tmp/r11-evidence/'+engine+'-'+item['id']+'.png')
+                      pg.locator('body > header > #close').click()
+                      assert pg.locator('#menu').is_visible()
+                      assert pg.evaluate("!pilotDiagnostics().host.mounted && pilotDiagnostics().host.resources.total===0 && pilotDiagnostics().preload.retained===0")
+                      rows.append({'browser':engine,'id':item['id'],'status':'PASS'})
+                  assert not errors,errors
+                  ctx.close();b.close()
+          assert len(rows)==60
+          Path('/tmp/r11-evidence/standalone-results.json').write_text(json.dumps(rows,indent=2))
+          PY
+      - name: Publish only a new immutable isolated snapshot branch
+        run: |
+          set -euo pipefail
+          target=refs/heads/preview/mindlab-legacy-rebirth-r11
+          test "$GITHUB_REF" = refs/heads/integration/mindlab-legacy-rebirth-r11
+          if git ls-remote --exit-code --heads origin "$target"; then echo "Ref already exists; refusing overwrite"; exit 1; fi
+          export GIT_INDEX_FILE="$(mktemp -u)"
+          git --git-dir="$GITHUB_WORKSPACE/.git" --work-tree=/tmp/r11-owner read-tree --empty
+          git --git-dir="$GITHUB_WORKSPACE/.git" --work-tree=/tmp/r11-owner add -f -A -- /tmp/r11-owner
+          tree=$(git write-tree)
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          sha=$(printf 'R11 standalone owner trial; certified source 61bc1e66f7751540e00f58acff4ad1d70a1bd393\n' | git commit-tree "$tree")
+          git push origin "$sha:$target"
+          echo "R11_SNAPSHOT_SHA=$sha"
+          echo "R11_SNAPSHOT_SHA=$sha" >> "$GITHUB_STEP_SUMMARY"
+          cp /tmp/r11-owner/release-manifest.json /tmp/r11-evidence/
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r11-owner-snapshot-evidence
+          path: /tmp/r11-evidence/
+          if-no-files-found: warn
