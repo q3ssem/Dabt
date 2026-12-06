@@ -8,16 +8,16 @@ batch=runpy.run_path(str(ROOT/"legacy-rebirth/prepare-batch40.py"))
 OUT=batch["OUT"];base=batch["base"]
 SNAPSHOT="45e40c06e3fe13d3f23fbc27ab8e661f10b9cc05"
 PICKS={
- "033":("pz_parm","درع الفسيفساء"),
- "034":("pz_pboss1","بوابة القصر"),
+ "033":("pz_parm","تركيب الأدوات"),
+ "034":("pz_pboss1","اختبار حارس البوابة"),
  "035":("pz_pclock","برج الساعات"),
  "036":("pz_pcrypt","النقش المخفي"),
  "037":("pz_pdragon","لغة التنانين"),
  "039":("pz_pgarden","قنوات الحديقة"),
  "040":("pz_phall","قاعة الملوك السبعة"),
- "041":("pz_pheart","ميزان القلب"),
- "043":("pz_pjail","شهادات السجن"),
- "044":("pz_plast","الشاهد الأخير"),
+ "041":("pz_pheart","القلب الأخير"),
+ "043":("pz_pjail","شهادات السجناء"),
+ "044":("pz_plast","تحدي السجين الأخير"),
 }
 LIMITS={
  "033":{"ceramic-astra2.png":(720,480),"calm_beige_paper.jpg":(900,900)},
