@@ -10,7 +10,7 @@ items=[{'id':i,'t':pz[i]['title'],'s':s['title']} for s in secs for i in s['puzz
 ar=lambda n:str(n).translate(str.maketrans('0123456789','٠١٢٣٤٥٦٧٨٩'))
 DOORS=[('./03_APPLICATION/index.html#library','مكتبة الألغاز',f'{ar(len(items))} لغزًا في {ar(len(secs))} أقسام','./04_PUZZLES/dragonwar1/045/assets/door_closed.webp'),
  ('./SEVEN_SEAS/07_LAB/seven-seas-host/index.html','البحار السبعة','سبعة بحار · ٢١ محطة','./SEVEN_SEAS/07_LAB/seven-seas-host/workshop/B03/05_ART_ASSETS/B03/boat.webp'),
- ('./NEUROGENESIS/index.html','ألعاب العقل','١٦ لعبة','./NEUROGENESIS/art/NG06/icon-256.webp'),
+ ('./NEUROGENESIS/index.html','ألعاب العقل','١٦ لعبة','./NEUROGENESIS/art/NG04/icon-256.webp'),
  ('./ATHRAN/regenesis/index.html','أسرار أَثْرَان','عهد الذاكرة المنسية · ٢٣ محطة','./ATHRAN/regenesis/art/phoenix4/ml10_23/tower_normal.webp')]
 for _,_,_,img in DOORS: assert (R/img[2:]).exists(),img
 doors=''.join(f'<a class="door" href="{h}"><img src="{i}" alt="" loading="eager" decoding="async"><b>{html.escape(t)}</b><span>{html.escape(sub)}</span></a>' for h,t,sub,i in DOORS)

@@ -51,7 +51,7 @@ const seaPages=[];
 for (const [i,name] of seas.entries()){
   const list=stations.filter(s=>s.sea===i);
   const card=make('button','sea-card');card.type='button';card.dataset.sea=String(i);
-  card.append(make('b','','بحر '+name),make('small','',list.length+' محطات'));
+  card.append(make('b','','بحر '+name),make('small','',String(list.length).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d])+' محطات'));
   const pageEl=make('section','sea-page');pageEl.hidden=true;pageEl.dataset.sea=String(i);
   const backToSeas=make('button','sea-back','‹ البحار السبعة');backToSeas.type='button';
   pageEl.append(backToSeas,make('h2','sea-title','بحر '+name));
