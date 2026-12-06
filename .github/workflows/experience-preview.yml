@@ -1,0 +1,45 @@
+name: MINDLAB VI experience preview (manual)
+# One separate Vercel project ("mindlab-vi-experience") for the owner's playtest. Never touches main,
+# GitHub Pages, or the existing mindlab6-preview-q3ssem-3208 alias. Builds with the tested build path,
+# refuses to deploy unless the release gate passes and the checked-out commit is the requested one.
+# Needs the repository secret VERCEL_TOKEN (added by the owner in GitHub settings, never in code or chat).
+on:
+  workflow_dispatch:
+    inputs:
+      commit:
+        description: Exact commit to deploy
+        default: d34358f579d930991b3c79f3aaf20757b2cd948c
+        required: true
+      target:
+        description: "preview (may ask for Vercel login if the project keeps Deployment Protection) or production (of this separate project only: opens without login)"
+        default: production
+        type: choice
+        options: [production, preview]
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.commit }}
+      - name: Verify commit
+        run: test "$(git rev-parse HEAD)" = "${{ inputs.commit }}"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build with the tested path and run the release gate
+        run: |
+          node TITAN/tools/build-rc2.mjs /tmp/rel
+          node TITAN/tools/release-gate.mjs /tmp/rel
+          echo "${{ inputs.commit }}" > /tmp/rel/BUILD_COMMIT.txt
+          mkdir -p /tmp/deploy && mv /tmp/rel /tmp/deploy/mindlab-vi-experience
+      - name: Deploy to the separate Vercel project
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        run: |
+          test -n "$VERCEL_TOKEN" || { echo "::error::VERCEL_TOKEN secret is missing"; exit 1; }
+          cd /tmp/deploy/mindlab-vi-experience
+          flag=""; [ "${{ inputs.target }}" = production ] && flag="--prod"
+          url=$(npx --yes vercel@latest deploy . --yes $flag --token "$VERCEL_TOKEN" 2>/tmp/vercel.log | tail -1) || { cat /tmp/vercel.log; exit 1; }
+          echo "Deployed: $url"; echo "### Deployed ${{ inputs.commit }}" >> "$GITHUB_STEP_SUMMARY"; echo "$url" >> "$GITHUB_STEP_SUMMARY"
+          grep -i -E "https://[a-z0-9.-]+\.vercel\.app" /tmp/vercel.log | tail -3 >> "$GITHUB_STEP_SUMMARY" || true
