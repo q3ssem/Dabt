@@ -1,0 +1,7 @@
+{
+  "number": "007",
+  "historicalId": "pz_aport",
+  "sourceRelease": "R03",
+  "engineSha256": "49861506a8bc806c41d8ce15e59452c34c8d8f620005c3785e34c4c0ad079749",
+  "viewAdaptation": "Original engine and authored view; actions, persistence, audio and lifecycle owned by central Host"
+}

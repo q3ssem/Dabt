@@ -1,0 +1,12 @@
+{
+  "number": "031",
+  "historicalId": "pz_lights",
+  "sourceRelease": "R06_UNCHANGED",
+  "sourceDriveId": "1XLTRAs3YFzECnbjnoc6nuzhXnG10kJZC",
+  "packageSha256": "6787849f229da851db7c50a054ca66ff3a1ef776d90e8ddcc50282d62f01f8ba",
+  "engineSha256": "74201a187b12d8d93b6ae6087a0210b19705c5ecd6783bad83d99c7deabf96a1",
+  "definitionSha256": "a6f594dc145c0b4bc43f0f0213c39056dd9165413ce30381bf50007240785818",
+  "legacySaveKeys": [
+    "mindlab6:experimental-rebuild:work:lights:R01"
+  ]
+}

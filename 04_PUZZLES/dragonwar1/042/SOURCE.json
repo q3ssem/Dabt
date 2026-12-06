@@ -1,0 +1,12 @@
+{
+  "number": "042",
+  "historicalId": "pz_pipe",
+  "sourceRelease": "ASTRA_II_B04",
+  "sourceDriveId": "14fiNhgNT2voy7wk8BLbevZbS92YxhcPS",
+  "packageSha256": "f0e13e814b9ffdd4495d4462e8c7713b050de33a0fe5fe375bcb7f0a7449b8d5",
+  "engineSha256": "128f4b977f5fbf9cc2480d4b606bb95e29457af37fa03413412bb3217eb53933",
+  "definitionSha256": "ae226e181e743baaef60186d29c86694d501e529186b7f5b9f5ad9a53bcffcb7",
+  "legacySaveKeys": [
+    "mindlab6:experimental:pz_pipe:CLEAN_WORK_042_R01:deep-01"
+  ]
+}

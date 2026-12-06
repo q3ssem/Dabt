@@ -1,0 +1,26 @@
+@font-face{font-family:Tajawal;src:url('assets/tajawal-arabic-400-normal.woff2')}@font-face{font-family:Tajawal;font-weight:700;src:url('assets/tajawal-arabic-700-normal.woff2')}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:#f5f1e7;color:#3d493a;font-family:Tajawal,sans-serif}body{overflow:hidden;touch-action:manipulation}#app{position:absolute;inset:max(59px,env(safe-area-inset-top)) 0 max(34px,env(safe-area-inset-bottom));display:flex;flex-direction:column;padding:8px 14px 6px;gap:8px}header{height:61px;flex:none;display:flex;align-items:center;gap:12px}h1{font-size:24px;line-height:1.2;margin:0 0 5px}#badge{font-size:12px;color:#786b53}.hero{width:52px;height:56px;flex:none}.hero svg{width:100%;height:100%}main{flex:1;min-height:0}button{font-family:inherit;font-size:14px;color:inherit;min-width:44px;min-height:44px;touch-action:manipulation;cursor:pointer}button:focus-visible{outline:3px solid #946f32;outline-offset:2px}button:disabled{cursor:default}.rule{font-size:14px;line-height:1.45;margin:0 0 10px}#feedback{min-height:42px;flex:none;margin:0;font-size:14px;line-height:1.35;display:flex;align-items:center}#feedback[data-phase=error]{color:#9b4b32}#feedback[data-phase=success]{color:#356b4a;font-weight:700}#storage-note{font-size:12px;line-height:1.2;flex:none;min-height:0;margin:0;color:#98412e}footer{flex:none;display:flex;gap:8px;min-height:48px}footer button{border:1px solid #a6ad8e;border-radius:9px;background:#e4e7d4;padding:8px 14px;flex:1}footer #check{flex:1.7;background:#dce6cf}footer button:disabled{opacity:.55}
+
+.archive{color:#635139}.records{display:grid;grid-template-columns:64px repeat(4,minmax(0,1fr));column-gap:3px;row-gap:9px;margin-top:14px;align-items:stretch}.column-heading{font-size:13px;text-align:center;font-weight:700;padding-bottom:4px}.records button{border:0;background:transparent;padding:4px 3px;min-height:77px;border-bottom:1px solid #b3a48588;border-radius:8px}.source{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:12px;line-height:1.2}.record-icon{display:block;width:44px;height:44px;background-image:url(assets/records.png);background-size:400% 400%;background-repeat:no-repeat}.fact{font-size:13px;line-height:1.4;overflow-wrap:normal}.records .fact.proposed{background:#dce5cf66}.records .fact.marked{background:#ead6bbaa;box-shadow:inset 0 -3px #a7713c}.records .source.chosen{outline:2px solid #8a703d;outline-offset:-2px;background:#e7e6cf}.archive-guide{font-size:14px;line-height:1.5;margin-top:18px}
+
+/* DragonWar1 targets iPhone 16 Plus portrait, 430 x 932 CSS points. */
+html { color-scheme: light; background: #f5efdf; }
+body { position: relative; width: 430px; min-width: 430px; height: 932px; margin: 0 auto; overflow: hidden; }
+button, select, input { touch-action: manipulation; }
+
+#app { inset: 59px 0 34px; padding: 8px 14px 6px; }
+main { overflow-y: auto; overflow-x: hidden; scrollbar-width: thin; overscroll-behavior: contain; }
+.rule { font-size: 15px; }
+#feedback { padding: 7px 10px; border-inline-start: 3px solid #a78b54; background: #ebe7d5; border-radius: 7px; }
+footer button { font-size: 15px; }
+footer #check { background: #285e59; color: #fff9e6; }
+
+.records { row-gap: 6px; }
+.records button { background: #fbf6e8; border: 1px solid #d0c0a0; }
+.fact { font-size: 14px; }
+.records .fact.marked { background: #ecd2a5; box-shadow: inset 0 -3px #a7713c; }
+.records .source.chosen { background: #d4e0c6; }
+.archive-guide { margin-top: 12px; }
+
+.source-preview{display:flex;align-items:center;gap:12px;margin-bottom:8px;border-bottom:1px solid #b7a481;padding-bottom:7px}.source-preview .record-icon{width:68px;height:68px;flex-shrink:0}.source-preview p{font-size:15px;font-weight:700;margin:0}.records .record-icon{width:52px;height:52px}.source{font-size:12px}.records .fact.marked{outline:2px solid #92703d;outline-offset:-2px}.records .source.chosen{outline-width:3px}
+footer button{min-width:48px;min-height:48px;padding-inline:6px;font-size:14px}

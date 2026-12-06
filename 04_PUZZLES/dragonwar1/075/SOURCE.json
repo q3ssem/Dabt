@@ -1,0 +1,12 @@
+{
+  "number": "075",
+  "historicalId": "pz_yhold",
+  "sourceRelease": "ASTRA_II_B10",
+  "sourceDriveId": "1fjary2wmlKvaKFO201t14jILLUR8QkCa",
+  "packageSha256": "23db55eb036d651d2c156705e6a007a56ab4973fac0d776a6d0d3fa2f115bc01",
+  "engineSha256": "a83fb039a64c9f03a4d3574dbaae181013324b070f7c4da0a59aa90710b399b8",
+  "definitionSha256": "722495ae4625e28f23c1c955f49195e581dd644def1d29f14f01b7db4a16b3b6",
+  "legacySaveKeys": [
+    "mindlab6:experimental-rebuild:work:pz_yhold:R01"
+  ]
+}

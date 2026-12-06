@@ -1,0 +1,14 @@
+// Fresh current-field engine: routes are calculated from the chart, not stored answers.
+export function makeGame(definition){
+ let selected=null,assignments=definition.starts.map(()=>null),voyages=null,serial=0,won=false,phase='start',notice='اتبع الأسهم من كل مرسى، ثم حمّل الغرض الذي سيصل إلى أثره على الشاطئ.';
+ function sail(ship){let x=definition.width-1,y=definition.starts[ship],path=[],seen=new Set();for(let step=0;step<=definition.width*definition.height;step++){if(x<0)return{path,landing:y,sunk:false};if(x>=definition.width||y<0||y>=definition.height)throw Error('Current leaves the chart');const cell=y*definition.width+x;if(seen.has(cell))throw Error('Closed current loop');seen.add(cell);path.push(cell);if(cell===definition.sink)return{path,landing:null,sunk:true};const arrow=definition.field[cell];if(arrow==='L')x--;else if(arrow==='U')y--;else if(arrow==='D')y++;else throw Error('Invalid current')}throw Error('Current exceeded chart bounds')}
+ const routes=definition.starts.map((_,i)=>sail(i));
+ function snapshot(){return structuredClone({selected,assignments,voyages,serial,won,phase,notice,definition})}
+ function act(a){if(!a||typeof a.kind!=='string'||won)return false;
+  if(a.kind==='ship'){if(!Number.isInteger(a.index)||a.index<0||a.index>=assignments.length)return false;selected=a.index;phase='interact';notice='حمّل '+definition.shipNames[selected]+' بغرض واحد، بحسب مسار الأسهم.';return true}
+  if(a.kind==='object'){if(!Number.isInteger(a.index)||a.index<0||a.index>=definition.objects.length)return false;if(selected===null){notice='اختر مرسى أولًا.';phase='error';return true}const occupied=assignments.indexOf(a.index);if(occupied>=0)assignments[occupied]=null;assignments[selected]=a.index;voyages=null;phase='interact';notice='تغيّرت حمولة '+definition.shipNames[selected]+'. كل غرض يستخدم مرة واحدة.';return true}
+  if(a.kind==='hint'){phase='hint';const missing=assignments.filter(v=>v===null).length;if(missing)notice='بقيت '+missing+' مراسٍ دون قرار. عند سهم رأسي غيّر الصف أولًا، ثم تابع السهم في الخانة الجديدة.';else if(voyages)notice='راجع موضع الدوامة قبل اختيار «غارق»، وقارن صف الوصول بالأثر المصوّر لا بصف البداية.';else notice='الصف الذي تبدأ فيه الرحلة ليس بالضرورة صف وصولها؛ تتبّع الانعطافات الرأسية بالترتيب.';return true}
+  if(a.kind==='check'){if(assignments.some(v=>v===null)){notice='أكمل الحمولات الخمس قبل الإطلاق.';phase='error';return true}serial++;voyages=routes.map((r,i)=>({...r,object:assignments[i]}));const correct=routes.map((r,i)=>r.sunk?assignments[i]===4:definition.finds.some(f=>f.row===r.landing&&f.object===assignments[i]));won=correct.every(Boolean);phase=won?'success':'error';notice=won?'عادت الأغراض إلى آثارها.':'وصلت '+correct.filter(Boolean).length+' حمولات إلى آثارها؛ راجع توزيع بقية الأغراض.';return true}return false;
+ }
+ return Object.freeze({act,snapshot});
+}

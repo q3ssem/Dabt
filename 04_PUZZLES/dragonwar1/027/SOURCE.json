@@ -1,0 +1,12 @@
+{
+  "number": "027",
+  "historicalId": "pz_door",
+  "sourceRelease": "R05",
+  "sourceDriveId": "1BIhdo5UZYtftb3uSMUNEAKYy54uB8KLh",
+  "packageSha256": "b84e9fe0f75fc4d61feb6e676627a0f29b3367a2e71694512451536cc8358670",
+  "engineSha256": "807138f8af90992ebee71480bc42325b60534f9be4a302447c8a899df10fad24",
+  "definitionSha256": "635c1c1e5e23d36d35429c29778facd4d8561fbada9e99434a5bca84f303d712",
+  "legacySaveKeys": [
+    "mindlab6:experimental-rebuild:work:CLEAN_WORK_027_R01"
+  ]
+}
