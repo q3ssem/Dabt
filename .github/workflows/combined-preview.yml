@@ -1,7 +1,7 @@
 name: Combined preview QA
 on:
   push:
-    branches: [mindlab6-combined-preview-r01, qa/r03-owner-polish-20261205, 'titan2/**', 'integration/dragon-war-v-grand-final']
+    branches: [mindlab6-combined-preview-r01, qa/r03-owner-polish-20261205, 'titan2/**', 'integration/dragon-war-v-grand-final', 'integration/celestial-ui-rc6']
   workflow_dispatch:
 permissions:
   contents: read
@@ -41,6 +41,7 @@ jobs:
           run_qa 09_PREVIEW_QA/brain_resume.py ${{ matrix.engine }}
           run_qa 09_PREVIEW_QA/verified_packages.py ${{ matrix.engine }}
           run_qa 09_PREVIEW_QA/titan_integration.py ${{ matrix.engine }}
+          run_qa 09_PREVIEW_QA/celestial_ui.py ${{ matrix.engine }}
           run_qa 09_PREVIEW_QA/offline.py ${{ matrix.engine }}
           run_qa 09_PREVIEW_QA/a11y.py ${{ matrix.engine }}
           run_qa 09_PREVIEW_QA/screen_reader.py ${{ matrix.engine }}
