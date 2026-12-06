@@ -1,0 +1,49 @@
+name: Legacy Rebirth R11 thirty-engine gate
+on:
+  push:
+    branches: [integration/mindlab-legacy-rebirth-r11]
+    paths: ['legacy-rebirth/prepare-batch30.py','tools/legacy-rebirth-batch30-check.py','.github/workflows/legacy-rebirth-r11.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  batch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify exact R10 runtime and stage ten donor packages
+        run: |
+          mkdir -p /tmp/rebirth-r11
+          python -m pip install Pillow==11.3.0 playwright==1.65.3
+          python legacy-rebirth/prepare-batch30.py
+          python tools/legacy-rebirth-bridge.py
+          cp legacy-rebirth/pilot/batch30-evidence.json /tmp/rebirth-r11/
+          git diff --exit-code -- index.html upgrade/core.js ui/app.js
+          python -m playwright install --with-deps chromium webkit
+      - name: Ten new engines, motion, recovery and audio
+        run: |
+          python -m http.server 8880 --bind 127.0.0.1 >/tmp/rebirth-r11/server.log 2>&1 &
+          python tools/legacy-rebirth-batch30-check.py /tmp/rebirth-r11 http://127.0.0.1:8880/legacy-rebirth-preview.html
+      - name: Regression on approved ten from R10
+        if: always()
+        run: |
+          test -f legacy-rebirth-preview.html
+          node tools/rebirth-r10-derive-witnesses.mjs legacy-rebirth/pilot /tmp/r11-r10-witnesses.json
+          python -m http.server 8881 --bind 127.0.0.1 >/tmp/rebirth-r11/regression.log 2>&1 &
+          python tools/legacy-rebirth-r10-full-routes.py /tmp/rebirth-r11 http://127.0.0.1:8881/legacy-rebirth-preview.html /tmp/r11-r10-witnesses.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: legacy-rebirth-r11-evidence
+          path: /tmp/rebirth-r11/
+          if-no-files-found: warn
