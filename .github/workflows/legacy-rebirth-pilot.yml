@@ -1,0 +1,83 @@
+name: Legacy Rebirth pilot (isolated)
+on:
+  push:
+    branches: [integration/mindlab-legacy-rebirth-r01]
+    paths: ['legacy-rebirth/**', '.github/workflows/legacy-rebirth-pilot.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Copy and verify exact donor package bytes
+        run: |
+          git cat-file -e e00ab43408c765fd16a9354374837ea2f4ee00b8^{commit}
+          python -m py_compile legacy-rebirth/prepare-pilot.py
+          python legacy-rebirth/prepare-pilot.py
+          git diff --exit-code -- index.html upgrade/core.js ui/app.js
+      - name: Install Chromium
+        run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Real browser smoke and isolated save
+        run: |
+          mkdir -p /tmp/rebirth-evidence
+          cp legacy-rebirth/pilot/build-evidence.json /tmp/rebirth-evidence/
+          python -m http.server 8830 --bind 127.0.0.1 >/tmp/rebirth-evidence/server.log 2>&1 &
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          from pathlib import Path
+          import json, time
+          out=Path('/tmp/rebirth-evidence')
+          tests=[]
+          with sync_playwright() as p:
+              browser=p.chromium.launch()
+              ctx=browser.new_context(viewport={'width':390,'height':844},device_scale_factor=3,has_touch=True,is_mobile=True)
+              page=ctx.new_page()
+              errors=[]
+              page.on('pageerror',lambda e: errors.append(str(e)))
+              url='http://127.0.0.1:8830/legacy-rebirth/pilot/'
+              for i,(id,title,selector) in enumerate([
+                  ('pz_pvalve','صمامات الأعماق','[data-valve="0"]'),
+                  ('pz_abridge','جسور الضباب','[data-node="1"]'),
+                  ('pz_aport','ميناء ما وراء المد','#hours button')]):
+                  page.goto(url)
+                  page.get_by_role('button',name=title,exact=True).click()
+                  page.wait_for_function('window.pilotDiagnostics?.().host.mounted === true')
+                  initial=page.evaluate('window.pilotDiagnostics().snapshot')
+                  page.locator(selector).first.click()
+                  changed=page.evaluate('window.pilotDiagnostics().snapshot')
+                  assert initial!=changed,(id,initial,changed)
+                  assert page.evaluate('window.pilotDiagnostics().status.save')=='ok'
+                  page.screenshot(path=str(out/(id+'.png')),full_page=True)
+                  page.reload()
+                  page.get_by_role('button',name=title,exact=True).click()
+                  page.wait_for_function('window.pilotDiagnostics?.().host.mounted === true')
+                  assert page.evaluate('window.pilotDiagnostics().snapshot')==changed,id
+                  page.locator('#close').click()
+                  assert page.evaluate('window.pilotDiagnostics().host.resources.total')==0,id
+                  tests.append({'id':id,'mount':True,'interaction':True,'save_restore':True,'close':True})
+              keys=page.evaluate('Object.keys(localStorage)')
+              assert keys and all(k.startswith('mindlab:legacy-rebirth-pilot:r01:') for k in keys),keys
+              assert not errors,errors
+              (out/'browser-results.json').write_text(json.dumps({'tests':tests,'storage_keys':keys,'errors':errors,'browser':'Chromium','width':390,'iphone':'NOT_RUN','legacy_integration':'NOT_RUN'},indent=2))
+              browser.close()
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: legacy-rebirth-pilot-evidence
+          path: /tmp/rebirth-evidence/
+          if-no-files-found: warn
