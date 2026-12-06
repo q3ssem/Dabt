@@ -32,6 +32,47 @@ jobs:
           git diff --exit-code -- index.html upgrade/core.js ui/app.js
       - name: Browser installation
         run: python -m playwright install --with-deps chromium webkit
+      - name: Actual audio playback and mute gate
+        run: |
+          python -m http.server 8849 --bind 127.0.0.1 >/tmp/rebirth-r07/audio-server.log 2>&1 &
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          from pathlib import Path
+          import json
+          results=[]
+          cases=[('صمامات الأعماق','[data-valve="0"]'),('جسور الضباب','[data-node="1"]'),('ميناء ما وراء المد','#hours button >> nth=1'),('الأنابيب','[data-rotate="0"]')]
+          with sync_playwright() as p:
+              for engine in ('chromium','webkit'):
+                  b=getattr(p,engine).launch()
+                  for title,selector in cases:
+                      ctx=b.new_context(viewport={'width':430,'height':932},is_mobile=True,has_touch=True,service_workers='block')
+                      pg=ctx.new_page()
+                      pg.goto('http://127.0.0.1:8849/legacy-rebirth/pilot/index.html')
+                      pg.get_by_role('button',name=title,exact=True).click()
+                      pg.wait_for_function("window.pilotDiagnostics?.().host.mounted===true")
+                      assert pg.evaluate("pilotDiagnostics().audio.muted && pilotDiagnostics().audio.started===0")
+                      pg.locator('#sound').click()
+                      pg.wait_for_function("pilotDiagnostics().audio.started>=1 && pilotDiagnostics().audio.context==='running'")
+                      pg.wait_for_function("!pilotDiagnostics().audio.active")
+                      n=pg.evaluate("pilotDiagnostics().audio.started")
+                      pg.locator(selector).first.click()
+                      pg.wait_for_function("(n)=>pilotDiagnostics().audio.started>n",arg=n)
+                      pg.wait_for_function("!pilotDiagnostics().audio.active")
+                      d=pg.evaluate("pilotDiagnostics().audio")
+                      assert d['failed']==0 and d['blocked']==0
+                      pg.locator('#sound').click()
+                      assert pg.evaluate("pilotDiagnostics().audio.muted")
+                      pg.locator(selector).first.click()
+                      pg.wait_for_timeout(250)
+                      assert pg.evaluate("pilotDiagnostics().audio.started")==d['started']
+                      pg.locator('#close').click()
+                      assert not pg.evaluate("pilotDiagnostics().audio.active")
+                      results.append({'browser':engine,'puzzle':title,'status':'PASS','audio':d})
+                      Path('/tmp/rebirth-r07/audio-results.json').write_text(json.dumps({'cases':results,'physical_iphone_audibility':'NOT_RUN'},ensure_ascii=False,indent=2))
+                      ctx.close()
+                  b.close()
+          assert len(results)==8
+          PY
       - name: Seven-engine launch, interaction, restore and motion diagnostics
         run: |
           python -m http.server 8846 --bind 127.0.0.1 >/tmp/rebirth-r07/server.log 2>&1 &
