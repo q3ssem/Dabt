@@ -9,12 +9,14 @@ const root=new URL('../../',import.meta.url).pathname,out=process.argv[2];
 if(!out||existsSync(out))throw Error('usage: build-rc2.mjs <new-output-dir> (must not exist)');
 const ALLOW=['index.html','sw.js','preview-manifest.json','vercel.json','02_CORE/','03_APPLICATION/','04_PUZZLES/','NEUROGENESIS/','SEVEN_SEAS/','ATHRAN/','ATHRAN_LOCK/workshops/'];
 const BLOCK=/(^|\/)(09_QA|09_PREVIEW_QA|preview-qa|TITAN|\.github)(\/|$)|^ATHRAN\/qa\/|(^|\/)\.[^/]+$/;
+// MINDLAB VI: developer notes and tooling scripts never ship (README/notes *.md, *.py helpers)
+const DEV_ONLY=/\.(md|py)$/i;
 // Atheran engine lock: ship only the runtime parts of each locked workshop (drivers, engines, levels,
 // drawn art, audio, character assets); never tests, proofs, witnesses, reports or tooling.
 const LOCK_RUNTIME=/^ATHRAN_LOCK\/workshops\/B0[1-8]\/(03_SOURCE_CODE|05_SEPARATED_ASSETS|06_ICONS|07_AUDIO|RC5\/ATHRAN_STATIONS|02_LOGIC_AND_LEVELS\/ml10_\d\d\.json$|logic|integration|assets|character\.(css|mjs)$|dialogues\.(mjs|json)$|puzzles|style\.css$|src|reference\/station-character\.json$)/;
 const LOCK_BLOCK=/\.test\.[cm]?js$|\.(py|md|tap|txt|zip)$|(^|\/)(tests?|qa|proof|internal|evidence)(\/|$)|witness(?!_seal)|proof|enumeration|INTERNAL_|LEVEL_PROOF|PROVENANCE|provenance|QA\.json$|browser-lab|\/(lab|main|qa|rc5-qa|play)\.mjs$|\.html$/i;
 const lockOk=p=>!p.startsWith('ATHRAN_LOCK/')||(LOCK_RUNTIME.test(p)&&!LOCK_BLOCK.test(p));
-const files=[];(function walk(d){for(const n of readdirSync(join(root,d)).sort()){const p=d?d+'/'+n:n;if(n==='.git')continue;const st=statSync(join(root,p));if(st.isDirectory())walk(p);else if(ALLOW.some(a=>a.endsWith('/')?p.startsWith(a):p===a)&&!BLOCK.test(p)&&lockOk(p))files.push(p);}})('');
+const files=[];(function walk(d){for(const n of readdirSync(join(root,d)).sort()){const p=d?d+'/'+n:n;if(n==='.git')continue;const st=statSync(join(root,p));if(st.isDirectory())walk(p);else if(ALLOW.some(a=>a.endsWith('/')?p.startsWith(a):p===a)&&!BLOCK.test(p)&&!DEV_ONLY.test(p)&&lockOk(p))files.push(p);}})('');
 const sha=p=>createHash('sha256').update(readFileSync(join(root,p))).digest('hex');
 const groups=new Map();for(const p of files)if(/\.(png|jpe?g|webp|svg|woff2?|mp3|ogg|wav)$/i.test(p)){const h=sha(p);(groups.get(h)??groups.set(h,[]).get(h)).push(p)}
 const rewrites=[];let saved=0,removed=0;const skip=new Set();

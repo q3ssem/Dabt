@@ -61,6 +61,7 @@ jobs:
           run_qa 09_PREVIEW_QA/athran/identity_migration.py ${{ matrix.engine }} ATHRAN_FINAL_LOCK/06_EVIDENCE/identity/old_build_d441358_storage_state.json ATHRAN_FINAL_LOCK/06_EVIDENCE/identity/partial17_state.json
           run_qa 09_PREVIEW_QA/athran/audio_lock_check.py /tmp ${{ matrix.engine }}
           run_qa 09_PREVIEW_QA/athran/skin_equivalence.py ${{ matrix.engine }}
+          run_qa 09_PREVIEW_QA/unification_journey.py ${{ matrix.engine }}
           run_qa 09_PREVIEW_QA/play_monkey.py ${{ matrix.engine }} 40 7
           run_qa 09_PREVIEW_QA/titan_visual_gate.py ${{ matrix.engine }} r03 http://127.0.0.1:8765/
           run_qa 09_QA/titan_trials_qa.py ${{ matrix.engine }}
