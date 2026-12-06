@@ -66,7 +66,7 @@ async function moveSwarm(v){
  }
  if(ticket===epoch)act('motionComplete')
 }
-function render(){
+function render(){if(root.getAttribute('aria-busy')==='true')return;
  const v=round.view();root.replaceChildren();root.dataset.phase=v.phase;recordBrainRound(v);root.dataset.game=v.id;decorate(root,v.id);add('h2',titles[v.id]);add('p','جولة '+ar(v.seed)+' · درجة '+ar(v.level),'muted');
  if(paused){root.dataset.phase='paused';add('p','توقفت الجولة مؤقتًا. استأنف عندما تكون جاهزًا.');btn(root,'استئناف الجولة',()=>{paused=false;render()},'action',false,'resume');btn(root,'جولة جديدة',start);return}
  if(v.phase==='cancelled'){add('p','أُلغيت الجولة لأن العرض انقطع. ابدأ جولة جديدة.');btn(root,'جولة جديدة',start,'action');return}
@@ -123,12 +123,23 @@ function render(){
   btn(root,'انتظار وحدة زمنية',()=>act('wait'),'',v.time>=v.horizon,'wait');btn(root,'إنهاء الخطة',()=>act('submit'),'action',false,'submit')
  }
 }
-function start(){if(root.getAttribute('aria-busy')==='true')return;cancelMotion();paused=false;log=[];drafts.clear();seed=(seed+1)>>>0;round=createRound(game.value,seed,Number(level.value));feedback.textContent='';render();root.focus({preventScroll:true})}
+function start(){cancelMotion();paused=false;log=[];drafts.clear();seed=(seed+1)>>>0;round=createRound(game.value,seed,Number(level.value));feedback.textContent='';render();if(root.getAttribute('aria-busy')!=='true')root.focus({preventScroll:true})}
 $('#start').onclick=start;game.onchange=start;level.onchange=start;
-function background(){if(!round||paused||['done','cancelled'].includes(round.view().phase))return;cancelMotion();if(resumableLogic(round.view().id)){paused=true;drafts.write(round,log);render()}else act('cancel')}
-let voided=false;document.addEventListener('visibilitychange',()=>{if(document.hidden){const before=round?.view().phase;background();voided=!!round&&!paused&&round.view().phase==='cancelled'&&before!=='cancelled'}else if(voided){voided=false;start();feedback.textContent=VOID_NOTICE}});
+let voided=false;
+function background(){
+ if(!round||paused||['done','cancelled'].includes(round.view().phase))return;
+ cancelMotion();
+ if(resumableLogic(round.view().id)){paused=true;drafts.write(round,log);render()}
+ else{act('cancel');if(round.view().phase==='cancelled')voided=true}
+}
+function foreground(){if(document.hidden||!voided)return;voided=false;start();feedback.textContent=VOID_NOTICE}
+document.addEventListener('visibilitychange',()=>document.hidden?background():foreground());
 window.addEventListener('pagehide',background);
+window.addEventListener('pageshow',e=>{if(e.persisted)foreground()});
 const selected=new URLSearchParams(location.search).get('game');if([...game.options].some(o=>o.value===selected))game.value=selected;
-await initialArtGate(root,artReady);
+const artGate=initialArtGate(root,artReady);
 const restored=drafts.restore(game.value,Number(level.value));
 if(restored){round=restored.round;log=restored.log;seed=round.view().seed;paused=true;render()}else start();
+if(document.hidden)background();
+await artGate;
+render();

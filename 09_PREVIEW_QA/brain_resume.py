@@ -19,7 +19,8 @@ with sync_playwright() as p:
     for link in links:
         gid = link.split('game=')[1]
         page.goto(base + link)
-        expect(page.locator('#round')).not_to_be_empty()
+        expect(page.locator('#round')).to_have_attribute('data-game',gid)
+        expect(page.locator('#round h2')).to_be_visible()
         before = page.locator('#round').get_attribute('data-phase')
         page.evaluate(HIDE % 'true')
         page.wait_for_timeout(50)
@@ -34,7 +35,7 @@ with sync_playwright() as p:
         # hide/return twice: still playable
         page.evaluate(HIDE % 'true'); page.evaluate(HIDE % 'false'); page.wait_for_timeout(100)
         assert page.locator('#round').get_attribute('data-phase') != 'cancelled', gid
-        page.reload(); expect(page.locator('#round')).not_to_be_empty()
+        page.reload(); expect(page.locator('#round')).to_have_attribute('data-game',gid)
         rows.append((gid, before, after, 'void-restart' if voided else 'kept'))
     assert not errors, errors[:3]
     browser.close()

@@ -67,6 +67,8 @@ with sync_playwright() as p:
     expect(page.locator('[data-action="observe-0"]')).to_be_disabled()
     expect(page.locator('#round')).to_have_attribute('data-phase','play')
     page.goto(url+'NEUROGENESIS/R04/index.html?game=NG21')
+    # This is the active-round lifecycle test; a separate deterministic test covers the loading race.
+    expect(page.locator('#round')).to_have_attribute('data-phase','study')
     page.evaluate("window.dispatchEvent(new Event('pagehide'))")
     expect(page.locator('#round')).to_have_attribute('data-phase','cancelled')
     assert not errors,errors

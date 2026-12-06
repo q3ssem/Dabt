@@ -18,7 +18,7 @@ function stop(){epoch++;cancelAnimationFrame(frame);clearTimeout(timer);driverSt
 function act(type,args={},renderNow=true){if(!round.dispatch({type,...args})){feedback.textContent='الحركة غير متاحة.';return false}feedback.textContent='';if(renderNow)render();return true}
 function board(cols,cls=''){const b=add('div','','board '+cls);b.style.setProperty('--columns',String(cols));return b}
 function selectMode(){const opts=['NG15','NG24'].includes(game.value)?[['practice','تدريب ذاتي'],['timed','عرض موقوت تجريبي']]:[['practice','تدريب']];mode.replaceChildren(...opts.map(([v,t])=>{const e=el('option',t);e.value=v;return e}));$('#mode-label').hidden=opts.length===1}
-function newRound(){if(root.getAttribute('aria-busy')==='true')return;stop();seed=(seed+1)>>>0;try{round=createRound(game.value,seed,Number(level.value),mode.value);feedback.textContent='';render();root.focus({preventScroll:true})}catch{round=null;root.replaceChildren(el('h2','تعذر توليد الجولة'));btn(root,'جرب جولة جديدة',newRound,'next','action')}}
+function newRound(){stop();seed=(seed+1)>>>0;try{round=createRound(game.value,seed,Number(level.value),mode.value);feedback.textContent='';render();if(root.getAttribute('aria-busy')!=='true')root.focus({preventScroll:true})}catch{round=null;root.replaceChildren(el('h2','تعذر توليد الجولة'));btn(root,'جرب جولة جديدة',newRound,'next','action')}}
 function result(v){const r=v.result;add('h3',v.id==='NG24'?'نتيجة التقدير':r.correct?'أحسنت':'انتهت الجولة','result'+(r.correct?'':' fail'));
  if(v.id==='NG24'){add('p','تقديرك '+ar(r.estimate)+' · العدد الحقيقي '+ar(r.actual));add('p','الخطأ المطلق: '+ar(r.absoluteError)+' · الخطأ النسبي: '+ar(Math.round(r.relativeError*100))+'٪');if(r.observedMs!==null)add('p','تقدير زمن العرض بالمتصفح '+ar(Math.round(r.observedMs))+' ms','muted')}
  else {add('p','النتيجة: '+ar(r.score)+' / '+ar(r.max));if(v.id==='NG15'){const m=r.metrics;add('p','المسار: '+ar(m.roadCorrect)+' / '+ar(m.roadTotal)+' · الإشارات الصحيحة '+ar(m.hits)+' · الفائتة '+ar(m.misses)+' · الإنذارات الخاطئة '+ar(m.falseAlarms));add('p','درجة تجريبية مرجحة بالأولوية، ليست قياسًا معياريًا.','muted')}if(v.id==='NG16')add('p','صحيحة '+ar(r.hits)+' · فائتة '+ar(r.misses)+' · زائدة '+ar(r.falseAlarms))}
@@ -32,7 +32,7 @@ const LM=['fountain','tower','olive-grove','market','palm-court','gate','red-dom
 function cityCell(c,i,v){withArt(c,artImg('NG08',a=>a.role==='landmark'&&a.id===LM[i%16],'ng-art ng-landmark'));if(i===v.pos)c.append(artImg('NG08',a=>a.role==='heading'&&a.path.endsWith(['north','east','south','west'][v.heading]+'.webp'),'ng-agent')??'');return c}
 function carNode(on){const s=el('span','','car');if(on){const i=artImg('NG15',a=>a.role==='vehicle-state'&&a.path.endsWith('/straight.webp'),'ng-car');if(i)s.append(i);else s.textContent='▰'}return s}
 function radar(n,shape,texture,overlay){withArt(n,artImg('NG16',a=>a.role==='radar-piece'&&a.shape===shape&&a.texture===texture,'ng-art ng-radar'));if(overlay){const o=artImg('NG16',a=>a.path.endsWith((overlay==='reference'?'reference':'selection')+'.webp'),'ng-overlay');if(o)n.append(o)}return n}
-function render(){const v=round.view();root.replaceChildren();root.dataset.phase=v.phase;recordBrainRound(v);root.dataset.game=v.id;decorate(root,v.id);add('h2',titles[v.id]);add('p','جولة '+ar(v.seed)+' · درجة '+ar(v.level),'muted');
+function render(){if(root.getAttribute('aria-busy')==='true')return;const v=round.view();root.replaceChildren();root.dataset.phase=v.phase;recordBrainRound(v);root.dataset.game=v.id;decorate(root,v.id);add('h2',titles[v.id]);add('p','جولة '+ar(v.seed)+' · درجة '+ar(v.level),'muted');
  if(v.phase==='done'){result(v);return}if(v.phase==='cancelled'){add('p','أُلغيت الجولة بسبب انقطاع العرض أو تجاوز هامش التوقيت. لا نتيجة محتسبة.');btn(root,'جولة جديدة',newRound,'next','action');return}
  if(v.phase==='mask'){const mk=add('div','استعد للإجابة','mask');if(v.id==='NG24')withArt(mk,artImg('NG24',a=>a.role==='mask','ng-art ng-cover'));if(v.id==='NG04')withArt(mk,artImg('NG04',a=>a.role==='cover','ng-art ng-cover'));/* NG04/NG07 'cover' art is a concealment layer (cloth/sheet), not a title cover */const ticket=epoch;timer=setTimeout(()=>{if(ticket===epoch)act('maskComplete')},850);return}
  if(v.id==='NG04'){
@@ -70,7 +70,10 @@ function render(){const v=round.view();root.replaceChildren();root.dataset.phase
  }
 }
 $('#start').onclick=newRound;game.onchange=()=>{selectMode();newRound()};level.onchange=newRound;mode.onchange=newRound;
-bindFairResume({getRound:()=>round,stop,act,restart:newRound,redraw:render,notify:t=>{feedback.textContent=t}});
+const lifecycle=bindFairResume({getRound:()=>round,stop,act,restart:newRound,redraw:render,notify:t=>{feedback.textContent=t}});
 window.addEventListener('pagehide',stop);
 const selected=new URLSearchParams(location.search).get('game');if([...game.options].some(o=>o.value===selected))game.value=selected;
-selectMode();await initialArtGate(root,artReady);selectMode();newRound();
+selectMode();const artGate=initialArtGate(root,artReady);newRound();
+lifecycle.sync();
+await artGate;
+if(round)render();

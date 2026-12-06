@@ -18,5 +18,5 @@ export function bindFairResume({getRound,stop,act,restart,redraw,notify,doc=docu
  const show=()=>{const p=pending;pending=null;if(p==='void'){restart();notify(VOID_NOTICE)}else if(p==='pause')redraw()};
  doc.addEventListener('visibilitychange',()=>doc.hidden?hide():show());
  win.addEventListener('pagehide',hide);win.addEventListener('pageshow',e=>{if(e.persisted||pending)show()});
- return {pending:()=>pending};
+ return {pending:()=>pending,sync:()=>doc.hidden?hide():show()};
 }

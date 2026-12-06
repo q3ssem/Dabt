@@ -8,13 +8,15 @@ export async function preloadArt(games){
  const abort=new AbortController();const deadline=setTimeout(()=>abort.abort(),8000);
  try{await Promise.all(games.map(async g=>{try{const r=await fetch(url(g,'index.json'),{signal:abort.signal});if(r.ok){const index=await r.json();if(Array.isArray(index.assets)&&!abort.signal.aborted)loaded.set(g,index)}}catch{}}))}finally{clearTimeout(deadline)}
 }
-// The initial round must not mix the old glyphs with late-loaded art.
-// Fair-resume listeners are installed by the host before awaiting this bounded gate.
+// The initial round must not mix old glyphs with late-loaded art.
+// Hosts create the logical round synchronously while this gate is active, so lifecycle
+// handlers always have a round to pause/void. Only rendering waits; no stimulus/timer
+// starts before metadata readiness. The gate must never create or replace a round.
 export async function initialArtGate(root,ready){
  const controls=[...document.querySelectorAll('.setup select,.setup button')];
- controls.forEach(c=>c.disabled=true);root.setAttribute('aria-busy','true');
+ const priorDisabled=controls.map(c=>c.disabled);controls.forEach(c=>c.disabled=true);root.setAttribute('aria-busy','true');
  const msg=document.createElement('p');msg.textContent='تهيئة لوحة اللعب…';msg.setAttribute('role','status');root.replaceChildren(msg);
- try{await ready}finally{root.removeAttribute('aria-busy');controls.forEach(c=>c.disabled=false)}
+ try{await ready}finally{root.removeAttribute('aria-busy');controls.forEach((c,i)=>c.disabled=priorDisabled[i])}
 }
 const find=(game,pred)=>loaded.get(game)?.assets.find(pred)??null;
 // Board art behind the round's play surface (role 'board'; first one when a game has two).

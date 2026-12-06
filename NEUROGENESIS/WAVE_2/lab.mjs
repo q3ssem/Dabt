@@ -17,7 +17,7 @@ function act(type,args={}){if(!round.dispatch({type,...args})){feedback.textCont
 function board(cols,cls=''){const b=add('div','','board '+cls);b.style.setProperty('--columns',String(cols));return b}
 function choice(p,t,i,selected=false){const b=btn(p,t,()=>act('choose',{choice:i}),'cell-'+i,'cell'+(selected?' selected':''));b.setAttribute('aria-pressed',String(selected));return b}
 function selectMode(){const opts=game.value==='NG12'?[['practice','عرض ذاتي بلا توقيت'],['timed','عرض موقوت تجريبي']]:game.value==='NG13'?[['practice','مرئي فقط'],['audio-visual','مرئي وصوتي']]:[['practice','تدريب']];mode.replaceChildren(...opts.map(([v,t])=>{const o=el('option',t);o.value=v;return o}));$('#mode-label').hidden=opts.length===1}
-function newRound(){if(root.getAttribute('aria-busy')==='true')return;clear();seed=(seed+1)>>>0;round=createRound(game.value,seed,Number(level.value),mode.value);feedback.textContent='';render();root.focus({preventScroll:true})}
+function newRound(){clear();seed=(seed+1)>>>0;round=createRound(game.value,seed,Number(level.value),mode.value);feedback.textContent='';render();if(root.getAttribute('aria-busy')!=='true')root.focus({preventScroll:true})}
 function result(v){const r=v.result;add('h3',r.correct?'أحسنت':'انتهت الجولة','result'+(r.correct?'':' fail'));add('p','الدقة: '+ar(r.score)+' / '+ar(r.max));
  if(v.id==='NG06'){const m=r.metrics;add('p','المهمة العادية: '+ar(m.ordinaryCorrect)+' / '+ar(m.ordinaryTotal)+' · تذكر النية: '+ar(m.intentHits)+' · فائتة: '+ar(m.intentMisses)+' · إنذارات خاطئة: '+ar(m.falseAlarms))}
  if(v.id==='NG17'){const m=r.metrics;add('p','التبديل: '+ar(m.switchCorrect)+' / '+ar(m.switchTotal)+' · التكرار: '+ar(m.repeatCorrect)+' / '+ar(m.repeatTotal)+' · لا قياس معياري للسرعة.')}
@@ -42,7 +42,7 @@ function animateSequence(v){const b=add('div','','keys'),keys=Array.from({length
  step()
 }
 function timeExposure(v){const ticket=epoch;let start=null;function tick(now){if(ticket!==epoch)return;if(start===null)start=now;const elapsed=now-start;if(elapsed>=v.nominalMs){act('exposureComplete',{elapsed});return}frame=requestAnimationFrame(tick)}frame=requestAnimationFrame(tick)}
-function render(){const v=round.view();root.replaceChildren();root.dataset.phase=v.phase;recordBrainRound(v);root.dataset.game=v.id;decorate(root,v.id);add('h2',titles[v.id]);add('p','جولة '+ar(v.seed)+' · درجة '+ar(v.level),'muted');
+function render(){if(root.getAttribute('aria-busy')==='true')return;const v=round.view();root.replaceChildren();root.dataset.phase=v.phase;recordBrainRound(v);root.dataset.game=v.id;decorate(root,v.id);add('h2',titles[v.id]);add('p','جولة '+ar(v.seed)+' · درجة '+ar(v.level),'muted');
  if(v.phase==='done'){result(v);return}if(v.phase==='cancelled'){add('p','أُلغيت الجولة بسبب انقطاع العرض أو تجاوز هامش التوقيت. لا نتيجة محتسبة.');btn(root,'ابدأ من جديد',newRound,'next','action');return}
  if(v.phase==='mask'){add('div','استعد للإجابة','mask');const t=epoch;timer=setTimeout(()=>{if(t===epoch)act('maskComplete')},450);return}
  if(v.id==='NG06'){
@@ -70,7 +70,10 @@ function render(){const v=round.view();root.replaceChildren();root.dataset.phase
  add('p',ar(v.index+1)+' / '+ar(v.total),'stat');add('p',v.item.rule===0?'القاعدة: الشكل':'القاعدة: النسيج','rule-banner');withArt(ariaPiece(add('div',hasArt('NG17')?'':(v.item.shape?'◆':'●')+' '+(v.item.texture?'≋':'═'),'stimulus'),v.item),artImg('NG17',a=>a.role==='sorting-piece'&&a.shape===v.item.shape&&a.texture===v.item.texture&&a.variant===0,'ng-art ng-piece'));const b=add('div','','response');btn(b,v.item.rule===0?'دائرة':'خطوط مستقيمة',()=>act('respond',{choice:0}),'response-0');btn(b,v.item.rule===0?'معيّن':'خطوط متموجة',()=>act('respond',{choice:1}),'response-1')
 }
 $('#start').onclick=newRound;game.onchange=()=>{selectMode();newRound()};level.onchange=newRound;mode.onchange=newRound;
-bindFairResume({getRound:()=>round,stop:clear,act,restart:newRound,redraw:render,notify:t=>{feedback.textContent=t}});
+const lifecycle=bindFairResume({getRound:()=>round,stop:clear,act,restart:newRound,redraw:render,notify:t=>{feedback.textContent=t}});
 window.addEventListener('pagehide',clear);
 const selected=new URLSearchParams(location.search).get('game');if([...game.options].some(o=>o.value===selected))game.value=selected;
-selectMode();await initialArtGate(root,artReady);selectMode();newRound();
+selectMode();const artGate=initialArtGate(root,artReady);newRound();
+lifecycle.sync();
+await artGate;
+if(round)render();

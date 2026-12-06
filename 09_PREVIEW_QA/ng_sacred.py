@@ -41,6 +41,50 @@ with sync_playwright() as p:
   assert not errors,errors
   assert not failed,failed
   ctx.close()
+ # Deliberately hold the manifest responses before round rendering.
+ # This is not a timing sleep: pagehide happens while the gate is provably active.
+ race_rows=[]
+ for lab,id in [('R04','NG21'),('WAVE_2','NG13'),('WAVE_3','NG24'),('R04','NG22')]:
+  for scenario in ('pagehide','visibility'):
+   ctx=b.new_context(viewport={'width':375,'height':667},has_touch=True,service_workers='block')
+   page=ctx.new_page();held=[];errors=[];released=False
+   page.on('pageerror',lambda e:errors.append(str(e)))
+   def hold(route):
+    if released: route.continue_()
+    else: held.append(route)
+   page.route('**/NEUROGENESIS/art/*/index.json',hold)
+   page.goto(f'http://127.0.0.1:8765/NEUROGENESIS/{lab}/index.html?game={id}',wait_until='commit')
+   root=page.locator('#round')
+   expect(root).to_have_attribute('aria-busy','true')
+   expect(page.locator('#start')).to_be_disabled()
+   expect(root.locator('h2')).to_have_count(0)
+   if scenario=='pagehide':
+    page.evaluate("window.dispatchEvent(new Event('pagehide'));window.dispatchEvent(new Event('pagehide'))")
+   else:
+    page.evaluate("Object.defineProperty(document,'hidden',{configurable:true,get:()=>true});document.dispatchEvent(new Event('visibilitychange'));document.dispatchEvent(new Event('visibilitychange'))")
+   # The UI must still be gated while the lifecycle handlers have already run.
+   expect(root).to_have_attribute('aria-busy','true')
+   released=True
+   for route in list(held): route.continue_()
+   assert held, (lab,id,'no intercepted manifest')
+   expect(root).not_to_have_attribute('aria-busy','true',timeout=12000)
+   expect(root).to_have_attribute('data-game',id)
+   expect(root).to_have_attribute('data-phase','paused' if id=='NG22' else 'cancelled')
+   expect(page.locator('#start')).to_be_enabled()
+   if scenario=='pagehide':
+    page.evaluate("window.dispatchEvent(new PageTransitionEvent('pageshow',{persisted:true}))")
+   else:
+    page.evaluate("Object.defineProperty(document,'hidden',{configurable:true,get:()=>false});document.dispatchEvent(new Event('visibilitychange'))")
+   if id=='NG22':
+    expect(root).to_have_attribute('data-phase','paused')
+    root.locator('[data-action=resume]').click()
+    expect(root).to_have_attribute('data-phase','play')
+   else:
+    expect(root).to_have_attribute('data-phase','study')
+    expect(page.locator('#feedback')).to_contain_text('أُعيدت الجولة')
+   assert not errors, errors
+   race_rows.append({'game':id,'scenario':scenario,'passed':True})
+   ctx.close()
  b.close()
-(out/'report.json').write_text(json.dumps({'browser':engine,'routes':rows,'physicalDevice':False},indent=2))
+(out/'report.json').write_text(json.dumps({'browser':engine,'routes':rows,'lifecycleRace':race_rows,'physicalDevice':False},indent=2))
 print(f'{engine}: SACRED menu and {len(rows)} initial game layouts checked')
