@@ -1,0 +1,37 @@
+name: Rebirth native VI rehearsal (read-only target)
+on:
+  push:
+    branches: [integration/mindlab-legacy-rebirth-r13]
+    paths: ['tools/rebirth-vi-native-preflight.py','tools/rebirth-vi-native-smoke.py','.github/workflows/rebirth-vi-native-rehearsal.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Create isolated exact VI reference and reconcile package integrity
+        run: |
+          mkdir -p /tmp/rebirth-native-evidence
+          git worktree add --detach /tmp/rebirth-native-vi d34358f579d930991b3c79f3aaf20757b2cd948
+          python tools/rebirth-vi-native-preflight.py /tmp/rebirth-native-vi /tmp/rebirth-native-evidence
+          python -m pip install playwright==1.65.3
+          python -m playwright install --with-deps chromium webkit
+      - name: Native shell rehearsal with verified imports and synthetic local saves
+        run: |
+          python -m http.server 8910 --bind 127.0.0.1 --directory /tmp/rebirth-native-vi >/tmp/rebirth-native-evidence/server.log 2>&1 &
+          python tools/rebirth-vi-native-smoke.py /tmp/rebirth-native-evidence http://127.0.0.1:8910/03_APPLICATION/index.html
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rebirth-vi-native-evidence
+          path: /tmp/rebirth-native-evidence/
+          if-no-files-found: warn
