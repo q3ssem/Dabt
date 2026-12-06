@@ -1,3 +1,4 @@
+import {renderStable} from './runtime.mjs';
 import { noteSequence } from '../../02_CORE/tone.js';
 
 // Keep puzzle-specific rendering and click binding from the active source package.
@@ -61,7 +62,7 @@ export function createReplayView({ document, scope, signal, send, audio }, { mou
       clearHighlights();
       for (const effect of board.getAnimations({ subtree: true })) effect.cancel();
       const state = model.snapshot(raw);
-      render(board, state);
+      renderStable(board, stage => render(stage, state));
       feedback.textContent = action.type === 'hint' ? model.hint(raw) : error || state.message || 'ابدأ بالملاحظة، ثم اختبر فكرتك.';
       feedback.dataset.phase = error ? 'error' : action.type === 'hint' ? 'hint' : state.phase || 'start';
       if (undo) undo.disabled = !raw.actions.length;

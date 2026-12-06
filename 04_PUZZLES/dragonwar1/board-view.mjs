@@ -1,3 +1,4 @@
+import {renderStable} from './runtime.mjs';
 export function createView({ window, document, scope, send, assetBase }, { render, level }) {
   const board = document.getElementById('board');
   board.getRootNode().host.dataset.puzzle=String(level.number);
@@ -12,7 +13,7 @@ export function createView({ window, document, scope, send, assetBase }, { rende
   let state;
   let drag;
   let suppress = false;
-  const paint = () => render(board, level, state, ui);
+  const paint = () => renderStable(board, stage => render(stage, level, state, ui));
 
   scope.listen(board, 'click', event => {
     if (suppress) {suppress=false;return;}

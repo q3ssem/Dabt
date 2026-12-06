@@ -1,3 +1,4 @@
+import {renderStable} from './runtime.mjs';
 export function createView({window,document,scope,send}, {render,level}) {
   const root=document.getElementById('app');
   const model=window.Engine;
@@ -50,7 +51,7 @@ export function createView({window,document,scope,send}, {render,level}) {
       const notice=state.won?'أحسنت! اكتمل التحدي.':error||(hint?model.hint(raw):action.type==='reset'?'بدأت محاولة جديدة.':'');
       const pose=state.won?'success':error?'concerned':hint?'thinking':'welcome';
       for(const animation of root.getAnimations({subtree:true}))animation.cancel();
-      render(root,level,state,notice,pose);
+      renderStable(root,stage=>render(stage,level,state,notice,pose));
       root.dataset.phase=state.won?'success':error?'error':hint?'hint':'interact';
     },
     dispose(){gesture=null;for(const animation of root.getAnimations({subtree:true}))animation.cancel();root.replaceChildren();}

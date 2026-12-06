@@ -29,6 +29,7 @@ const fruitIcon=i=>`<i class=fruit-icon style="background-position:${[0,50,100][
     send({type:act,i:index});
   });
   for(const type of ['hint','reset'])scope.listen(document.getElementById(type),'click',()=>send({type}));
+  let lastHint='';scope.listen(feedback,'click',()=>{if(feedback.dataset.kind==='hint'){lastHint='';feedback.textContent='';feedback.dataset.kind=feedback.dataset.phase='interact'}});
   return {
     setState(raw,action,error) {
       const prior=current?.state;
@@ -37,9 +38,9 @@ const fruitIcon=i=>`<i class=fruit-icon style="background-position:${[0,50,100][
       for(const animation of game.getAnimations({subtree:true}))animation.cancel();
       paint();
       const invalid=action.type==='check'&&!current.won;
-      feedback.textContent=current.won?'أحسنت! اكتمل التحدي.':error||
-        (action.type==='hint'?model.hint(raw):invalid?'راجع: '+review(current.state,level).join('، '):'');
-      feedback.dataset.phase=feedback.dataset.kind=current.won?'success':error||invalid?'error':action.type==='hint'?'hint':'interact';
+      if(action.type==='hint')lastHint=model.hint(raw);if(action.type==='reset'||current.won)lastHint='';/* ISS-010: a hint stays until the player dismisses it (tap) or resets */
+      feedback.textContent=current.won?'أحسنت! اكتمل التحدي.':error||(invalid?'راجع: '+review(current.state,level).join('، '):lastHint);
+      feedback.dataset.phase=feedback.dataset.kind=current.won?'success':error||invalid?'error':lastHint?'hint':'interact';
       if(action.type==='sail'&&prior?.side!==current.state.side&&!matchMedia('(prefers-reduced-motion: reduce)').matches) {
         const boat=game.querySelector('.raft');
         boat?.animate([{transform:`translateX(${current.state.side ? -42 : 42}px)`},{transform:'translateX(0)'}],{duration:280,easing:'ease-out'});

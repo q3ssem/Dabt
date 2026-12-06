@@ -1,3 +1,4 @@
+import {renderStable} from './runtime.mjs';
 export function createView({ window, document, scope, send }, { render, level }) {
   const root=document.getElementById('app');
   const model=window.Engine;
@@ -6,7 +7,7 @@ export function createView({ window, document, scope, send }, { render, level })
   let suppress=false;
   let state;
   function paint(){
-    render(root,level,state,ui);
+    renderStable(root,stage=>render(stage,level,state,ui));
     root.dataset.phase=ui.status;
   }
   scope.listen(root,'click',event=>{

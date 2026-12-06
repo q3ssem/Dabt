@@ -37,3 +37,26 @@ export function tools(ui, {hintLabel = 'تلميح', resetLabel = 'إعادة ا
     ui.button(hintLabel, {type: 'hint'}, {'data-testid': 'hint'}),
     ui.button(resetLabel, {type: 'reset'}, {'data-testid': 'reset'}));
 }
+
+// MINDLAB VI PURIFICATION — patch a live subtree from a freshly built one: same tag (and data-key) at the
+// same position keeps the node (an <img> keeps its decoded bitmap); only changed attributes/text are
+// written. Nodes carrying their own listeners must have a stable data-key so a different control is
+// never reused in their place.
+function syncAttributes(a, b) {
+  for (const {name} of [...a.attributes]) if (!b.hasAttribute(name)) a.removeAttribute(name);
+  for (const {name, value} of b.attributes) if (a.getAttribute(name) !== value) a.setAttribute(name, value);
+  if ('disabled' in a) a.disabled = b.disabled;
+}
+const sameKind = (a, b) => a.nodeType === b.nodeType && (a.nodeType !== 1 || (a.tagName === b.tagName && a.getAttribute('data-key') === b.getAttribute('data-key')));
+export function patchChildren(live, next) {
+  let a = live.firstChild, b = next.firstChild;
+  while (b) {
+    const nb = b.nextSibling;
+    if (a && sameKind(a, b)) {
+      if (a.nodeType === 1) { syncAttributes(a, b); patchChildren(a, b); } else if (a.nodeValue !== b.nodeValue) a.nodeValue = b.nodeValue;
+      a = a.nextSibling;
+    } else live.insertBefore(b, a);
+    b = nb;
+  }
+  while (a) { const na = a.nextSibling; a.remove(); a = na; }
+}

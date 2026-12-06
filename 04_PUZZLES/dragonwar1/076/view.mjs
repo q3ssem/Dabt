@@ -1,3 +1,4 @@
+import {patchChildren} from '../runtime.mjs';
 
 import level from './definition.mjs';
 
@@ -13,10 +14,12 @@ function mount(L,E,dispatch){
  const cells=Array.from({length:L.width*L.height},(_,i)=>{const b=document.createElement('button');b.className='cell';b.dataset.cell=i;b.type='button';board.append(b);return b;});
  function render(s,msg='',kind=''){const win=E.won(s);feedback.textContent=win?'أحسنت! اكتمل التحدي.':msg;feedback.dataset.kind=win?'success':kind;
  status.textContent=L.number===75?`المفتاح: ${s.key?'معك':'لم يُجمع'} · الأبواب: ${s.gate?'مفتوحة':'مغلقة'} · المدّ: ${num(Math.floor(s.t/L.interval))} صف`:L.number===76?`تعارضات الحواف: ${num(E.faults(s))}`:`الدقة ${num(s.t)} · الأرقام حتى انقلاب الصخرة`;
- cells.forEach((b,i)=>{b.replaceChildren();b.className='cell';b.disabled=win;b.setAttribute('aria-label',`خانة ${num(Math.floor(i/L.width)+1)}، ${num(i%L.width+1)}`);
+ cells.forEach((live,i)=>{const b=document.createElement('button');b.className='cell';b.disabled=win;b.setAttribute('aria-label',`خانة ${num(Math.floor(i/L.width)+1)}، ${num(i%L.width+1)}`);
  if(L.number===75){if(E.flooded(i,s.t))b.classList.add('flood');if(L.walls.includes(i))b.append(img('prop_barrel.png'));if(L.doors.includes(i)){b.append(img('prop_door_red.png'));if(s.gate)b.classList.add('open');}if(i===L.key&&!s.key)b.append(img('prop_gold_key.png'));if(i===L.lever)b.append(img('prop_lever_red.png'));if(i===L.exit)b.append(img('prop_exit_hatch.png'));if(i===s.p){b.classList.add('current');b.append(img('prop_explorer.png','player'));}}
  if(L.number===76){const tile=s.board[i];const im=img(`parchment_tile_${tile[0]}.png`,'tile');im.style.transform=`rotate(${tile[1]*90}deg)`;b.append(im);E.edges(tile).forEach((e,d)=>{const x=document.createElement('span');x.className='edge '+['north','east','south','west'][d];x.dataset.kind=e;x.textContent={B:'حد',C:'جرف',P:'درب',R:'نهر'}[e];b.append(x);});if(i===0)b.classList.add('anchored');if(i===s.selected)b.classList.add('selected');b.setAttribute('aria-label',`شظية ${num(i+1)}، ${E.edges(tile).map(e=>({B:'حد',C:'جرف',P:'درب',R:'نهر'}[e])).join('، ')}`);}
  if(L.number===77){const r=E.rock(i,s.t);if(!r.shore&&!r.empty){b.append(img(r.safe?'rock_exposed.png':'rock_submerged.png'));mark(b,r.remaining===null?'ثابت':num(r.remaining));}if(i===s.p){b.classList.add('current');b.append(img('explorer_top.png','player'));}}
+ // PURIFICATION: patch the live cell (stable <img> identity) instead of rebuilding it
+ if(live.className!==b.className)live.className=b.className;live.disabled=b.disabled;if(live.getAttribute('aria-label')!==b.getAttribute('aria-label'))live.setAttribute('aria-label',b.getAttribute('aria-label'));patchChildren(live,b);
  });}
  const onClick=e=>{const b=e.target.closest('[data-cell]');if(b)dispatch(Number(b.dataset.cell));};board.addEventListener('click',onClick);
  return {render,destroy:()=>board.removeEventListener('click',onClick)};
@@ -38,6 +41,6 @@ function mount(L,E,dispatch){
       main.dataset.phase=kind;
       if(status)status.dataset.phase=kind;
     },
-    dispose(){display.dispose?.();main.replaceChildren();}
+    dispose(){display.destroy?.();display.dispose?.();main.replaceChildren();}
   };
 }

@@ -5,7 +5,7 @@
 // Local selection (stamp, source, cup) lives here, as it lived inside the old view.
 import {levels, totals, hint} from '../../../ATHRAN_LOCK/workshops/B07/puzzles/logic.js';
 import {dialogue} from '../../../ATHRAN_LOCK/workshops/B07/puzzles/dialogue.js';
-import {createRoot, tools, arNum} from './ui.mjs';
+import {createRoot, tools, arNum, patchChildren} from './ui.mjs';
 
 const W = new URL('../../../ATHRAN_LOCK/workshops/B07/', import.meta.url);
 const ART = n => new URL(`../art/sacred_alpha/${n}.webp`, import.meta.url).href;
@@ -81,7 +81,20 @@ export function mountB07View(target, sid, {signal}) {
   win.addEventListener('pointercancel', () => { drag?.ghost?.remove(); drag = null; }, {signal});
   root.addEventListener('click', e => { if (suppress) { e.stopPropagation(); e.preventDefault(); } }, {capture: true, signal});
 
-  const tap = (node, fn) => { node.addEventListener('click', () => { if (!suppress) fn(); }, {signal}); return node; };
+  // PURIFICATION: one delegated handler; nodes carry data-act and survive between paints
+  const tap = (node, act) => { node.dataset.act = act; return node; };
+  root.addEventListener('click', e => {
+    if (suppress) return;
+    const t = e.target.closest('[data-act]');
+    if (!t || t.disabled || !root.contains(t) || !snap) return;
+    const [k, v] = t.dataset.act.split(':'), n = Number(v);
+    if (k === 'slot') send({type: 'assign', token: selected, slot: n});
+    else if (k === 'stamp') { selected = n; paint(); }
+    else if (k === 'mark') send({type: 'mark', cell: n});
+    else if (k === 'source') { source = n; paint(); }
+    else if (k === 'cup') { cup = n; paint(); }
+    else if (k === 'tank') send({type: 'pour', source, tank: n, cup});
+  }, {signal});
   const img = (n, cls) => el('img', {src: ART(n), alt: '', class: cls, draggable: false});
 
   // ---- 20: guardians × cycles board, stamps placed by touch or drag ----
@@ -101,7 +114,7 @@ export function mountB07View(target, sid, {signal}) {
         grid.append(tap(el('button', {type: 'button', class: 'gx-slot' + (i >= 0 ? ' is-placed' : ''), 'data-drop': 'slot', 'data-value': k, 'data-testid': `slot-${k}`,
           'aria-label': `الحارس ${c + 1} في الدورة ${r + 1}${i >= 0 ? `: ${L.documents[i >> 1].id} ${KIND[i % 2]}` : ': فارغ'}`},
           ...(i >= 0 ? [img(i % 2 ? 'ml10_20/verify_stamp' : 'ml10_20/read_stamp', 'gx-stamp'), el('b', {text: L.documents[i >> 1].id})] : [])),
-          () => send({type: 'assign', token: selected, slot: k})));
+          `slot:${k}`));
       }
     }
     const tray = el('div', {class: 'gx-stamps', role: 'group', 'aria-label': 'الأختام'},
@@ -109,9 +122,9 @@ export function mountB07View(target, sid, {signal}) {
         'data-drag': 'stamp', 'data-value': i, 'data-testid': `token-${i}`, 'aria-pressed': selected === i,
         'aria-label': `ختم ${KIND[i % 2]} للوثيقة ${L.documents[i >> 1].id}${s.assign[i] >= 0 ? '، موضوع' : ''}`},
         img(i % 2 ? 'ml10_20/verify_stamp' : 'ml10_20/read_stamp', 'gx-stamp'), el('b', {text: L.documents[i >> 1].id}), el('small', {text: KIND[i % 2]})),
-        () => { selected = i; paint(); })));
+        `stamp:${i}`)));
     return [el('p', {class: 'gx-rule', text: `اسحب ختمًا إلى خانة الحارس والدورة، أو المسه ثم المس الخانة. ${arNum(s.assign.filter(x => x >= 0).length)} / ${arNum(10)}`}),
-      card, grid, tray, button('إزالة الختم المختار', () => ({type: 'assign', token: selected, slot: -1}), {'data-testid': 'remove', class: 'gx-wide'})];
+      card, grid, tray, button('إزالة الختم المختار', () => ({type: 'assign', token: selected, slot: -1}), {'data-testid': 'remove', 'data-key': 'remove', class: 'gx-wide'})];
   }
 
   // ---- 21: lantern garden; touch tiles to classify, then trace the path across the tiles ----
@@ -132,12 +145,12 @@ export function mountB07View(target, sid, {signal}) {
       const b = el('button', {type: 'button', class: `gx-tile${onPath >= 0 ? ' on-path' : ''}`, style: `background-image:url("${ART('ml10_21/tile')}")`,
         'data-testid': `cell-${i}`, 'data-value': i, ...(s.confirmed ? {'data-drag': 'path'} : {}), disabled: !s.confirmed && clue,
         'aria-label': `الصف ${Math.floor(i / 6) + 1} العمود ${i % 6 + 1}: ${state}${onPath >= 0 ? `، خطوة ${onPath + 1}` : ''}`}, ...kids);
-      g.append(s.confirmed ? b : tap(b, () => send({type: 'mark', cell: i})));
+      g.append(s.confirmed ? b : tap(b, `mark:${i}`));
     });
     return [el('p', {class: 'gx-rule', text: s.confirmed ? 'اسحب إصبعك على البلاط من المدخل عبر الشاهدين بالترتيب حتى المخرج، أو المس البلاط خطوة خطوة.' : 'الفانوس يذكر عدد الجيران المغلقين أفقيًا وعموديًا. المس البلاطة لتبدّل علامتها: آمن ← مغلق ← غير محسوم.'}),
       g, el('p', {class: 'gx-legend'}, img('ml10_21/safe_marker', 'gx-leg'), el('span', {text: 'آمن'}), img('ml10_21/closed_marker', 'gx-leg'), el('span', {text: 'مغلق'}), el('span', {text: 'بلا علامة: غير محسوم'})),
-      ...(s.confirmed ? [button('تعديل الخريطة', {type: 'unconfirm'}, {'data-testid': 'unconfirm', class: 'gx-wide'}), button('مسح المسار', {type: 'clearPath'}, {'data-testid': 'clearPath', class: 'gx-wide'})]
-        : [button('تحقق من الخريطة', {type: 'confirm'}, {'data-testid': 'confirm', class: 'gx-wide'})])];
+      ...(s.confirmed ? [button('تعديل الخريطة', {type: 'unconfirm'}, {'data-testid': 'unconfirm', 'data-key': 'unconfirm', class: 'gx-wide'}), button('مسح المسار', {type: 'clearPath'}, {'data-testid': 'clearPath', 'data-key': 'clearPath', class: 'gx-wide'})]
+        : [button('تحقق من الخريطة', {type: 'confirm'}, {'data-testid': 'confirm', 'data-key': 'confirm', class: 'gx-wide'})])];
   }
 
   // ---- 22: vessels, measuring cups and basins; drag a cup onto a basin or touch in turn ----
@@ -146,34 +159,37 @@ export function mountB07View(target, sid, {signal}) {
     const sources = el('div', {class: 'gx-vessels', role: 'group', 'aria-label': 'المصادر'}, ...q.stock.map((n, i) => tap(el('button', {type: 'button',
       class: 'gx-vessel' + (source === i ? ' is-chosen' : ''), 'data-testid': `source-${i}`, 'aria-pressed': source === i,
       'aria-label': `مصدر تركيزه ${L.concentration_quarter_units[i] * 25}%، متبقي ${n}`},
-      img('ml10_22/source_vessel', 'gx-vimg'), el('b', {text: `${arNum(L.concentration_quarter_units[i] * 25)}٪`}), el('small', {text: `متبقٍ ${arNum(n)}`})), () => { source = i; paint(); })));
+      img('ml10_22/source_vessel', 'gx-vimg'), el('b', {text: `${arNum(L.concentration_quarter_units[i] * 25)}٪`}), el('small', {text: `متبقٍ ${arNum(n)}`})), `source:${i}`)));
     const cups = el('div', {class: 'gx-cups', role: 'group', 'aria-label': 'المكاييل'}, ...L.cups.map(n => tap(el('button', {type: 'button',
       class: 'gx-cup' + (cup === n ? ' is-chosen' : ''), 'data-drag': 'cup', 'data-value': n, 'data-testid': `cup-${n}`, 'aria-pressed': cup === n, 'aria-label': `مكيال ${n}`},
-      img('ml10_22/measure', 'gx-cimg gx-cup' + n), el('b', {text: `مكيال ${arNum(n)}`})), () => { cup = n; paint(); })));
+      img('ml10_22/measure', 'gx-cimg gx-cup' + n), el('b', {text: `مكيال ${arNum(n)}`})), `cup:${n}`)));
     const tanks = el('div', {class: 'gx-basins'}, ...q.vol.map((v, i) => tap(el('button', {type: 'button', class: 'gx-basin', 'data-drop': 'tank', 'data-value': i, 'data-testid': `tank-${i}`,
       'aria-label': `حوض ${i + 1}: الحجم ${v} من 8، المادة ${q.mass[i]} من ${L.target_mass_quarter_units[i]} ربع وحدة`},
       el('span', {class: 'gx-bwrap'}, img('ml10_22/basin', 'gx-bimg'), el('span', {class: 'gx-level', style: `height:${v / 8 * 100}%`})),
       el('b', {text: `حوض ${arNum(i + 1)}`}), el('small', {text: `الحجم ${arNum(v)}/${arNum(8)}`}),
       el('small', {text: `المادة ${arNum(q.mass[i])}/${arNum(L.target_mass_quarter_units[i])} ربع`}), el('small', {text: `الهدف ${arNum(L.target_mass_quarter_units[i] / 32 * 100)}٪`})),
-      () => send({type: 'pour', source, tank: i, cup}))));
+      `tank:${i}`)));
     return [el('p', {class: 'gx-rule', text: 'اختر الإناء المصدر، ثم اسحب المكيال إلى الحوض أو المس الحوض للسكب.'}), sources, cups, tanks,
-      el('p', {class: 'gx-legend', text: 'حوض ١ لا يقبل ١٠٠٪؛ حوض ٣ لا يقبل ٢٥٪.'}), button('تراجع عن آخر سكب', {type: 'undo'}, {'data-testid': 'undo', class: 'gx-wide'})];
+      el('p', {class: 'gx-legend', text: 'حوض ١ لا يقبل ١٠٠٪؛ حوض ٣ لا يقبل ٢٥٪.'}), button('تراجع عن آخر سكب', {type: 'undo'}, {'data-testid': 'undo', 'data-key': 'undo', class: 'gx-wide'})];
   }
 
   const head = el('header', {class: 'gx-head'}, el('h2', {text: d.name}));
   const hero = el('div', {class: 'gx-hero'}), board = el('div', {class: 'gx-b07board'}), status = el('p', {class: 'gx-status', role: 'status'});
   root.append(head, hero, board, status, tools(ui));
+  const failed = new Set();
+  hero.addEventListener('error', e => { const t = e.target; if (t.tagName === 'IMG' && !failed.has(t.src)) { failed.add(t.src); t.src = new URL(`assets/${d.portrait}_portrait.webp`, W).href; } }, {capture: true, signal});
   function paint() {
     if (!snap) return;
     const s = snap.state, phase = snap.phase, pose = POSE[phase] ?? 'thinking';
     const o = ctx.outcome;
     const msg = phase === 'HINT' ? hint(sid, s) : o && o.ok === false ? o.error : ctx.action?.type === 'restore' && !snap.solved ? 'تمت استعادة تقدمك.' : d[phase] || d.INTERACT;
-    const pic = el('img', {src: new URL(`assets/${d.portrait}-${pose}.webp`, W).href, alt: d.hero, 'data-pose': pose, class: 'gx-heroimg'});
-    pic.addEventListener('error', () => { pic.src = new URL(`assets/${d.portrait}_portrait.webp`, W).href; }, {once: true});
-    hero.replaceChildren(pic, el('div', {}, el('b', {text: d.hero}), el('p', {text: msg})));
+    const want = new URL(`assets/${d.portrait}-${pose}.webp`, W).href, fall = new URL(`assets/${d.portrait}_portrait.webp`, W).href;
+    const pic = el('img', {src: failed.has(want) ? fall : want, alt: d.hero, 'data-pose': pose, class: 'gx-heroimg'});
+    const h2 = el('div'); h2.append(pic, el('div', {}, el('b', {text: d.hero}), el('p', {text: msg}))); patchChildren(hero, h2);
     status.textContent = o && o.ok === false ? o.error : '';
-    board.replaceChildren(...(snap.solved ? [el('section', {class: 'gx-discovery'}, el('h3', {text: 'اكتشاف'}), el('p', {text: d.reward}), el('p', {text: d.SUCCESS}))]
+    const next = el('div'); next.append(...(snap.solved ? [el('section', {class: 'gx-discovery', 'data-key': 'done'}, el('h3', {text: 'اكتشاف'}), el('p', {text: d.reward}), el('p', {text: d.SUCCESS}))]
       : sid === 'ml10_20' ? gate(s) : sid === 'ml10_21' ? garden(s) : water(s)));
+    patchChildren(board, next);
     root.querySelector('.gx-tools [data-testid=hint]').disabled = snap.solved;
     root.dataset.solved = String(Boolean(snap.solved));
   }
