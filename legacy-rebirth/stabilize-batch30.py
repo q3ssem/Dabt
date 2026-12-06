@@ -31,7 +31,7 @@ scope.listen(area,'click',event=>{
             s="import {renderStable} from '../runtime.mjs';\n"+s
             replace("main.innerHTML=`","const html=`")
             replace("</div></div><p class=\"small panel\">","</div><canvas class=\"shadow-overlay\" aria-hidden=\"true\"></canvas></div><p class=\"small panel\">")
-            replace("`;drawShadows(main.querySelector","`;renderStable(main,stage=>{stage.innerHTML=html});drawShadows(main.querySelector")
+            replace("`;drawShadows(main.querySelector","`;const oldCanvas=main.querySelector(\'.shadow-overlay\');renderStable(main,stage=>{stage.innerHTML=html;if(oldCanvas){const next=stage.querySelector(\'.shadow-overlay\');for(const a of oldCanvas.attributes)next.setAttribute(a.name,a.value)}});drawShadows(main.querySelector")
             shadow=path.with_name("shadow-view.js");original=shadow.read_bytes();v=original.decode("utf-8")
             a=v.index("  if (!clue) return;");b=v.index("  const cells = [...grid.children];")
             v=v[:a]+"""  const grid=board.querySelector('.grid');
