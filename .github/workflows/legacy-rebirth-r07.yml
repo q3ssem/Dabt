@@ -1,0 +1,56 @@
+name: Legacy Rebirth R07 ten-engine gate
+on:
+  push:
+    branches: [integration/mindlab-legacy-rebirth-r07]
+    paths: ['legacy-rebirth/**','tools/legacy-rebirth-batch10-check.py','.github/workflows/legacy-rebirth-r07.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  batch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify donor bytes and generate ten-engine trial
+        run: |
+          mkdir -p /tmp/rebirth-r07
+          python -m pip install Pillow==11.3.0 playwright
+          python legacy-rebirth/prepare-batch10.py
+          python tools/legacy-rebirth-bridge.py
+          cp legacy-rebirth/pilot/batch10-evidence.json /tmp/rebirth-r07/
+          cp legacy-rebirth/pilot/build-evidence.json /tmp/rebirth-r07/
+          git diff --exit-code -- index.html upgrade/core.js ui/app.js
+      - name: Browser installation
+        run: python -m playwright install --with-deps chromium webkit
+      - name: Seven-engine launch, interaction, restore and motion diagnostics
+        run: |
+          python -m http.server 8846 --bind 127.0.0.1 >/tmp/rebirth-r07/server.log 2>&1 &
+          python tools/legacy-rebirth-batch10-check.py /tmp/rebirth-r07 http://127.0.0.1:8846/legacy-rebirth-preview.html
+      - name: Recheck approved three full solutions
+        if: always()
+        run: |
+          test -f legacy-rebirth-preview.html
+          python -m http.server 8847 --bind 127.0.0.1 >/tmp/rebirth-r07/regression-server.log 2>&1 &
+          python tools/legacy-rebirth-full-check.py /tmp/rebirth-r07 http://127.0.0.1:8847/legacy-rebirth-preview.html
+      - name: Recheck approved three 300 movements
+        if: always()
+        run: |
+          test -f legacy-rebirth-preview.html
+          python -m http.server 8848 --bind 127.0.0.1 >/tmp/rebirth-r07/motion-server.log 2>&1 &
+          python tools/legacy-rebirth-motion-check.py /tmp/rebirth-r07 http://127.0.0.1:8848/legacy-rebirth-preview.html
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: legacy-rebirth-r07-evidence
+          path: /tmp/rebirth-r07/
+          if-no-files-found: warn
