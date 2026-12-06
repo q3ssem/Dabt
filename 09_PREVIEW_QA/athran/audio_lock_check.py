@@ -5,7 +5,7 @@ U=os.environ.get('ATHRAN_BASE','http://127.0.0.1:8765')+'/ATHRAN/regenesis/index
 OUT=pathlib.Path(sys.argv[1]) if len(sys.argv)>1 else pathlib.Path('.')
 res={};ok=True
 with sync_playwright() as p:
-  for bn in ['chromium','webkit']:
+  for bn in sys.argv[2:] or ['chromium','webkit']:
     br=getattr(p,bn).launch();pg=br.new_page(viewport={'width':390,'height':844});F=[];E=[];WAV=[]
     pg.on('pageerror',lambda e:E.append(str(e)[:200]));pg.on('response',lambda r:F.append(r.url) if r.status>=400 else None)
     pg.on('request',lambda r:WAV.append(r.url) if r.url.endswith('.wav') else None)

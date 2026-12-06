@@ -1,0 +1,328 @@
+{
+ "files": [
+  {
+   "phoenix_iv_file": "ml10_13/scale_piece",
+   "asset_id": "ml10_13/scale_piece",
+   "status": "REVIEW",
+   "png_sha256": "6c52a6ee1d8e29732469a72078b844c08d19dcedf318d3702bab0e42b28ca443",
+   "webp_sha256": "304b5f9d9e43806ba52b917ddf175d7af8428f59855b41d460fde845295d7887",
+   "runtime_path": null,
+   "usage": null,
+   "reason": "reads as a leaf/shell, not a balance pan: art defect, see SACRED_ART_LOCK_GEMINI_R01 A-01",
+   "source": "Drive folder 1-WyzKsgdIQDcjCP3h5PWgCpdpOjmJPwD (PHOENIX IV R01, PNG originals; SHA256SUMS 70/70)"
+  },
+  {
+   "phoenix_iv_file": "ml10_13/icon",
+   "asset_id": "ml10_13/icon",
+   "status": "REVIEW",
+   "png_sha256": "8b09b8240e03a78f222473d2f568f66814fed9d10051bd24c372b773eabba7aa",
+   "webp_sha256": "d318d3318fc5ab56627d357e9c55fe5f710092288a8fef3ae3aef91f6562412f",
+   "runtime_path": null,
+   "usage": null,
+   "reason": "owl motif inside icon: art-direction decision A-02; no icon slot in the station list (D-05)",
+   "source": "Drive folder 1-WyzKsgdIQDcjCP3h5PWgCpdpOjmJPwD (PHOENIX IV R01, PNG originals; SHA256SUMS 70/70)"
+  },
+  {
+   "phoenix_iv_file": "ml10_14/layer_base",
+   "asset_id": "ml10_14/layer_base",
+   "status": "INTEGRATED",
+   "png_sha256": "4b4d37115e4526a8e24dee1405542f0b0cf9470ce291c422955d0ee097c386ab",
+   "webp_sha256": "a32caf1cf1f7c8b49f1a6d9bacd5a12131e255af60b9f185a5db09c9734b0d00",
+   "runtime_path": "ATHRAN/regenesis/art/phoenix4/ml10_14/layer_base.webp",
+   "usage": "view-b05.mjs render14: board behind the 18 cell buttons",
+   "reason": "bound 2026-12-06 in ATHRAN/regenesis/production; contract hit zones do not sit on the painted wells, cell rects re-measured (contract values kept as contract_rect)",
+   "source": "Drive folder 1-WyzKsgdIQDcjCP3h5PWgCpdpOjmJPwD (PHOENIX IV R01, PNG originals; SHA256SUMS 70/70)"
+  },
+  {
+   "phoenix_iv_file": "ml10_14/projection_frame",
+   "asset_id": "ml10_14/projection_frame",
+   "status": "INTEGRATED",
+   "png_sha256": "daca1a4ae39f762f0caa9b9f6afa7ce96abaa5d5228424f6927d033c5bdff792",
+   "webp_sha256": "696010507a0a58bf04a27bff02c48eb5277e3ee005ccd93714c9db77246f69f8",
+   "runtime_path": "ATHRAN/regenesis/art/phoenix4/ml10_14/projection_frame.webp",
+   "usage": "view-b05.mjs: side projection frame (3x3)",
+   "reason": "bound 2026-12-06 in ATHRAN/regenesis/production",
+   "source": "Drive folder 1-WyzKsgdIQDcjCP3h5PWgCpdpOjmJPwD (PHOENIX IV R01, PNG originals; SHA256SUMS 70/70)"
+  },
+  {
+   "phoenix_iv_file": "ml10_14/projection_frame_3x2",
+   "asset_id": "ml10_14/projection_frame",
+   "status": "INTEGRATED",
+   "png_sha256": "73ebade3d146e9d8060ff6464c675b82a8f53d3bc8ec602eb92891b10e46c201",
+   "webp_sha256": "ffcb3a73f42d3c1a48fd4a7bf9e6eafa28deb2fc4d57ccade8a5d6c9a9094c19",
+   "runtime_path": "ATHRAN/regenesis/art/phoenix4/ml10_14/projection_frame_3x2.webp",
+   "usage": "view-b05.mjs: top/front projection frames (3x2)",
+   "reason": "bound 2026-12-06 in ATHRAN/regenesis/production",
+   "source": "Drive folder 1-WyzKsgdIQDcjCP3h5PWgCpdpOjmJPwD (PHOENIX IV R01, PNG originals; SHA256SUMS 70/70)"
+  },
+  {
+   "phoenix_iv_file": "ml10_14/icon",
+   "asset_id": "ml10_14/icon",
+   "status": "RESERVED",
+   "png_sha256": "1bcc24fd4be6b75f6a9f8765413563bb6095087532d37bd93717d067c62ca129",
+   "webp_sha256": "0ac40659e92a02b6f3b358fcfdfd592c585c4034718c1dde4b70443714fc78fd",
+   "runtime_path": null,
+   "usage": null,
+   "reason": "no icon slot in the station list; binding 5 of 24 icons would be inconsistent (D-05)",
+   "source": "Drive folder 1-WyzKsgdIQDcjCP3h5PWgCpdpOjmJPwD (PHOENIX IV R01, PNG originals; SHA256SUMS 70/70)"
+  },
+  {
+   "phoenix_iv_file": "ml10_16/icon",
+   "asset_id": "ml10_16/icon",
+   "status": "RESERVED",
+   "png_sha256": "a9c43ffbeff81874adec891ad566c22470be8c7437ce44f480a47a8f5846c0fc",
+   "webp_sha256": "6b35728a7971025d11793dec1812aefc5344023364ad658459a03fba49bfc1f2",
+   "runtime_path": null,
+   "usage": null,
+   "reason": "no icon slot (D-05)",
+   "source": "Drive folder 1-WyzKsgdIQDcjCP3h5PWgCpdpOjmJPwD (PHOENIX IV R01, PNG originals; SHA256SUMS 70/70)"
+  },
+  {
+   "phoenix_iv_file": "ml10_23/board_bg",
+   "asset_id": "ml10_23/board_and_pieces",
+   "status": "REVIEW",
+   "png_sha256": "b1be5d4b2b62f3940b11ce12dd456748ba47b5f18cf7237e12164ee0f2d99d8b",
+   "webp_sha256": "b391a2a12d9a4aec1d930d2563e53e1cb169f1d253521452c2f20e75333fa59f",
+   "runtime_path": null,
+   "usage": null,
+   "reason": "dashed lines between towers that no rule defines: would read as a hint/link (art A-03)",
+   "source": "Drive folder 1-WyzKsgdIQDcjCP3h5PWgCpdpOjmJPwD (PHOENIX IV R01, PNG originals; SHA256SUMS 70/70)"
+  },
+  {
+   "phoenix_iv_file": "ml10_23/icon",
+   "asset_id": "ml10_23/icon",
+   "status": "RESERVED",
+   "png_sha256": "818e9d7b210ae3924f455fbe07be209d17ee305dc9c4c074e10c34d87277a528",
+   "webp_sha256": "9feacb46b42bbe9e9485da3f891369a7b38a44ba0bb48de767c3d06806970e42",
+   "runtime_path": null,
+   "usage": null,
+   "reason": "no icon slot (D-05)",
+   "source": "Drive folder 1-WyzKsgdIQDcjCP3h5PWgCpdpOjmJPwD (PHOENIX IV R01, PNG originals; SHA256SUMS 70/70)"
+  },
+  {
+   "phoenix_iv_file": "ml10_23/tower_normal",
+   "asset_id": "ml10_23/tower",
+   "status": "INTEGRATED",
+   "png_sha256": "065f694691533cabd49cf156d14e4596943dfce36819b53b4d68c7d660493d5d",
+   "webp_sha256": "3122fb1c396210a03c93eb7c339fa773e76851bfe4a0ea6104018510647aac1c",
+   "runtime_path": "ATHRAN/regenesis/art/phoenix4/ml10_23/tower_normal.webp",
+   "usage": "view-b08.mjs: picture above each tower",
+   "reason": "bound 2026-12-06 in ATHRAN/regenesis/production",
+   "source": "Drive folder 1-WyzKsgdIQDcjCP3h5PWgCpdpOjmJPwD (PHOENIX IV R01, PNG originals; SHA256SUMS 70/70)"
+  },
+  {
+   "phoenix_iv_file": "ml10_23/tower_selected",
+   "asset_id": "ml10_23/tower",
+   "status": "RESERVED",
+   "png_sha256": "c155823c3b73e1b6cb50e93a3fcc7dee2ad73ee6a4574af15c7ea6d027ff69fa",
+   "webp_sha256": "052a162d4c2d34d27c2635da756b81fdb6e6f0000119f4eac05e4266f347c57e",
+   "runtime_path": null,
+   "usage": null,
+   "reason": "the engine has no tower-selection state; showing it would invent a state",
+   "source": "Drive folder 1-WyzKsgdIQDcjCP3h5PWgCpdpOjmJPwD (PHOENIX IV R01, PNG originals; SHA256SUMS 70/70)"
+  },
+  {
+   "phoenix_iv_file": "ml10_23/tower_failed",
+   "asset_id": "ml10_23/tower",
+   "status": "RESERVED",
+   "png_sha256": "85347e1c59a8d7a729cfa63eb52f18d346e27a91ddad66acfb4924c649a0292f",
+   "webp_sha256": "085b2542ca331232ca2d8e380ee811f8ac802a2d4a0d799479f34b7238867e14",
+   "runtime_path": null,
+   "usage": null,
+   "reason": "a per-tower failure picture would reveal which tower breaks the rule (solution hint)",
+   "source": "Drive folder 1-WyzKsgdIQDcjCP3h5PWgCpdpOjmJPwD (PHOENIX IV R01, PNG originals; SHA256SUMS 70/70)"
+  },
+  {
+   "phoenix_iv_file": "ml10_23/library_node",
+   "asset_id": "ml10_23/library_marker",
+   "status": "INTEGRATED",
+   "png_sha256": "811b8241a0741258526f39e47995f9a3392be31f7c690d715e2cde760398b8b8",
+   "webp_sha256": "7d04bbacdf0d3993f33ab46e16cb9981258bc7c06b28c7fa37d66489da5fc6e6",
+   "runtime_path": "ATHRAN/regenesis/art/phoenix4/ml10_23/library_node.webp",
+   "usage": "view-b08.mjs: marker beside each library requirement (decorative)",
+   "reason": "bound 2026-12-06 in ATHRAN/regenesis/production",
+   "source": "Drive folder 1-WyzKsgdIQDcjCP3h5PWgCpdpOjmJPwD (PHOENIX IV R01, PNG originals; SHA256SUMS 70/70)"
+  },
+  {
+   "phoenix_iv_file": "ml10_23/piece_star",
+   "asset_id": "ml10_23/tablet_star",
+   "status": "INTEGRATED",
+   "png_sha256": "be4b9ac4984824d262b6617978d6daa2583256de5cfdc06400899532c126dab8",
+   "webp_sha256": "7e986fb0fdd0bfce2105a822f0317842d0770ce2eced6b099c8122797634bd3f",
+   "runtime_path": "ATHRAN/regenesis/art/phoenix4/ml10_23/piece_star.webp",
+   "usage": "view-b08.mjs: palette token and placed shelf (with name)",
+   "reason": "bound 2026-12-06 in ATHRAN/regenesis/production",
+   "source": "Drive folder 1-WyzKsgdIQDcjCP3h5PWgCpdpOjmJPwD (PHOENIX IV R01, PNG originals; SHA256SUMS 70/70)"
+  },
+  {
+   "phoenix_iv_file": "ml10_23/piece_crescent",
+   "asset_id": "ml10_23/tablet_crescent",
+   "status": "INTEGRATED",
+   "png_sha256": "3ff71aabdaeaea800cf3f9c7cbcd02203a7fb4e42cbf39e5ab03c25efaa1c001",
+   "webp_sha256": "dd5a02f1da8361d419f21e1de736fa84b5e259dfa70aac7bdb8eedfea4758177",
+   "runtime_path": "ATHRAN/regenesis/art/phoenix4/ml10_23/piece_crescent.webp",
+   "usage": "view-b08.mjs: palette token and placed shelf (with name)",
+   "reason": "bound 2026-12-06 in ATHRAN/regenesis/production",
+   "source": "Drive folder 1-WyzKsgdIQDcjCP3h5PWgCpdpOjmJPwD (PHOENIX IV R01, PNG originals; SHA256SUMS 70/70)"
+  },
+  {
+   "phoenix_iv_file": "ml10_23/piece_wave",
+   "asset_id": "ml10_23/tablet_wave",
+   "status": "INTEGRATED",
+   "png_sha256": "a40ac753729fba1ee2f01b5c7b0d5541c7bdb62b1abbe52e7409ed10411c05c4",
+   "webp_sha256": "c5bc006b134349596b9c55bb52da80c7c736ce084379634ab2527a1b03a84729",
+   "runtime_path": "ATHRAN/regenesis/art/phoenix4/ml10_23/piece_wave.webp",
+   "usage": "view-b08.mjs: palette token and placed shelf (with name)",
+   "reason": "bound 2026-12-06 in ATHRAN/regenesis/production",
+   "source": "Drive folder 1-WyzKsgdIQDcjCP3h5PWgCpdpOjmJPwD (PHOENIX IV R01, PNG originals; SHA256SUMS 70/70)"
+  },
+  {
+   "phoenix_iv_file": "ml10_23/piece_branch",
+   "asset_id": "ml10_23/tablet_branch",
+   "status": "INTEGRATED",
+   "png_sha256": "2eb8d9dfdedd7e37b077182001b6ce1f2d64e53d1c8245f66795d2a5ef60c52c",
+   "webp_sha256": "839929d28854bdd0d873f905648741d9d25103f92aeb39f202960ee470b0d6ba",
+   "runtime_path": "ATHRAN/regenesis/art/phoenix4/ml10_23/piece_branch.webp",
+   "usage": "view-b08.mjs: palette token and placed shelf (with name)",
+   "reason": "bound 2026-12-06 in ATHRAN/regenesis/production",
+   "source": "Drive folder 1-WyzKsgdIQDcjCP3h5PWgCpdpOjmJPwD (PHOENIX IV R01, PNG originals; SHA256SUMS 70/70)"
+  },
+  {
+   "phoenix_iv_file": "ml10_23/piece_shell",
+   "asset_id": "ml10_23/tablet_shell",
+   "status": "INTEGRATED",
+   "png_sha256": "5f161bc75b6c7f30f8a3a594850295293e883f03113abf1ce0f135c34ef962a0",
+   "webp_sha256": "a356533e5ec92ed9ee530c5a1456979a40b85c159f677dd847369cd94679deb2",
+   "runtime_path": "ATHRAN/regenesis/art/phoenix4/ml10_23/piece_shell.webp",
+   "usage": "view-b08.mjs: palette token and placed shelf (with name)",
+   "reason": "bound 2026-12-06 in ATHRAN/regenesis/production",
+   "source": "Drive folder 1-WyzKsgdIQDcjCP3h5PWgCpdpOjmJPwD (PHOENIX IV R01, PNG originals; SHA256SUMS 70/70)"
+  },
+  {
+   "phoenix_iv_file": "ml10_24/board_base",
+   "asset_id": "ml10_24/board_and_pieces",
+   "status": "INTEGRATED",
+   "png_sha256": "ab14c1d5485ce2dec7cfec5b1ef838a5534f72b5cd078092bbed1b6387100ebc",
+   "webp_sha256": "2ff0406eb69e0541924b0ffd3bf2bb4e66e516adc3574487dc03e6428ae0c211",
+   "runtime_path": "ATHRAN/regenesis/art/phoenix4/ml10_24/board_base.webp",
+   "usage": "view-b08.mjs: mechanism picture showing engine state (not interactive; labelled buttons stay the controls)",
+   "reason": "bound 2026-12-06 in ATHRAN/regenesis/production; contract collar/bridge hit rects overlap, so they are not used as touch zones",
+   "source": "Drive folder 1-WyzKsgdIQDcjCP3h5PWgCpdpOjmJPwD (PHOENIX IV R01, PNG originals; SHA256SUMS 70/70)"
+  },
+  {
+   "phoenix_iv_file": "ml10_24/support_indicator_on",
+   "asset_id": "ml10_24/board_and_pieces",
+   "status": "INTEGRATED",
+   "png_sha256": "12fd5c5ae4f3d9e0788832a1ccc2842ce181fcb125e5c795f6ebc1c09564dcbc",
+   "webp_sha256": "e9acabfd33ddbb8ea6b881a3a4eab8053a0ce23c64cae30b7116c5c02397517d",
+   "runtime_path": "ATHRAN/regenesis/art/phoenix4/ml10_24/support_indicator_on.webp",
+   "usage": "view-b08.mjs: mechanism picture showing engine state (not interactive; labelled buttons stay the controls)",
+   "reason": "bound 2026-12-06 in ATHRAN/regenesis/production; contract collar/bridge hit rects overlap, so they are not used as touch zones",
+   "source": "Drive folder 1-WyzKsgdIQDcjCP3h5PWgCpdpOjmJPwD (PHOENIX IV R01, PNG originals; SHA256SUMS 70/70)"
+  },
+  {
+   "phoenix_iv_file": "ml10_24/support_indicator_off",
+   "asset_id": "ml10_24/board_and_pieces",
+   "status": "INTEGRATED",
+   "png_sha256": "fd28158d0c0cd11866fe0898edeaf3f0a0cf765637d305f40b847e1cbebc2c27",
+   "webp_sha256": "f85bcf7d4e99f32dd072f8c24e97415c0e06edec8fec1d2a1814be05391841ac",
+   "runtime_path": "ATHRAN/regenesis/art/phoenix4/ml10_24/support_indicator_off.webp",
+   "usage": "view-b08.mjs: mechanism picture showing engine state (not interactive; labelled buttons stay the controls)",
+   "reason": "bound 2026-12-06 in ATHRAN/regenesis/production; contract collar/bridge hit rects overlap, so they are not used as touch zones",
+   "source": "Drive folder 1-WyzKsgdIQDcjCP3h5PWgCpdpOjmJPwD (PHOENIX IV R01, PNG originals; SHA256SUMS 70/70)"
+  },
+  {
+   "phoenix_iv_file": "ml10_24/collar_locked",
+   "asset_id": "ml10_24/collar",
+   "status": "INTEGRATED",
+   "png_sha256": "c9df1c45ea850a174374afc0b2fefb804e140d46655468998b1bc8b7ae66f3a0",
+   "webp_sha256": "c3513137ad5e40f7ccd2e436854e7678f1aff29d939b7e6aa58a1024bbb5e41e",
+   "runtime_path": "ATHRAN/regenesis/art/phoenix4/ml10_24/collar_locked.webp",
+   "usage": "view-b08.mjs: mechanism picture showing engine state (not interactive; labelled buttons stay the controls)",
+   "reason": "bound 2026-12-06 in ATHRAN/regenesis/production; contract collar/bridge hit rects overlap, so they are not used as touch zones",
+   "source": "Drive folder 1-WyzKsgdIQDcjCP3h5PWgCpdpOjmJPwD (PHOENIX IV R01, PNG originals; SHA256SUMS 70/70)"
+  },
+  {
+   "phoenix_iv_file": "ml10_24/collar_released",
+   "asset_id": "ml10_24/collar",
+   "status": "INTEGRATED",
+   "png_sha256": "f519109239b05070cf9e5d96f6413c3da11e2e43b2e97a4861fbf5c874e2f200",
+   "webp_sha256": "36a1f2b95b7f4402a47ca2f9a1f62593006258a191abcf1e6fdb10d68a1d46fc",
+   "runtime_path": "ATHRAN/regenesis/art/phoenix4/ml10_24/collar_released.webp",
+   "usage": "view-b08.mjs: mechanism picture showing engine state (not interactive; labelled buttons stay the controls)",
+   "reason": "bound 2026-12-06 in ATHRAN/regenesis/production; contract collar/bridge hit rects overlap, so they are not used as touch zones",
+   "source": "Drive folder 1-WyzKsgdIQDcjCP3h5PWgCpdpOjmJPwD (PHOENIX IV R01, PNG originals; SHA256SUMS 70/70)"
+  },
+  {
+   "phoenix_iv_file": "ml10_24/bridge_engaged",
+   "asset_id": "ml10_24/bridge",
+   "status": "INTEGRATED",
+   "png_sha256": "8eaa67496e30f1629c928e001e532ef3999aa747f780b3cd2a67f896c1d4d7b9",
+   "webp_sha256": "46e53ae1e3fee0775d6d241d4b264d3c53a9980e5eca09c835fa742a61809c51",
+   "runtime_path": "ATHRAN/regenesis/art/phoenix4/ml10_24/bridge_engaged.webp",
+   "usage": "view-b08.mjs: mechanism picture showing engine state (not interactive; labelled buttons stay the controls)",
+   "reason": "bound 2026-12-06 in ATHRAN/regenesis/production; contract collar/bridge hit rects overlap, so they are not used as touch zones",
+   "source": "Drive folder 1-WyzKsgdIQDcjCP3h5PWgCpdpOjmJPwD (PHOENIX IV R01, PNG originals; SHA256SUMS 70/70)"
+  },
+  {
+   "phoenix_iv_file": "ml10_24/bridge_disengaged",
+   "asset_id": "ml10_24/bridge",
+   "status": "INTEGRATED",
+   "png_sha256": "ea772f2fc2f86375f7b6c81fb5c7458fd749bd0f4c32ccfd51ad39ff26017a6c",
+   "webp_sha256": "5a2f8d9338277d4ece75518c60477adbfb4dadd466c463559c2e51a9989807df",
+   "runtime_path": "ATHRAN/regenesis/art/phoenix4/ml10_24/bridge_disengaged.webp",
+   "usage": "view-b08.mjs: mechanism picture showing engine state (not interactive; labelled buttons stay the controls)",
+   "reason": "bound 2026-12-06 in ATHRAN/regenesis/production; contract collar/bridge hit rects overlap, so they are not used as touch zones",
+   "source": "Drive folder 1-WyzKsgdIQDcjCP3h5PWgCpdpOjmJPwD (PHOENIX IV R01, PNG originals; SHA256SUMS 70/70)"
+  },
+  {
+   "phoenix_iv_file": "ml10_24/brace_long",
+   "asset_id": "ml10_24/brace_long",
+   "status": "INTEGRATED",
+   "png_sha256": "17e3cb78c29187dfbc98344bfa0d61ad6893ac45f05af43fbefdeae28b3e0722",
+   "webp_sha256": "a214c1f595eb9bd5dad82b6b66a5a7d7c0f13d958a7cab3c1f748ea69e9a6e6a",
+   "runtime_path": "ATHRAN/regenesis/art/phoenix4/ml10_24/brace_long.webp",
+   "usage": "view-b08.mjs: mechanism picture showing engine state (not interactive; labelled buttons stay the controls)",
+   "reason": "bound 2026-12-06 in ATHRAN/regenesis/production; contract collar/bridge hit rects overlap, so they are not used as touch zones",
+   "source": "Drive folder 1-WyzKsgdIQDcjCP3h5PWgCpdpOjmJPwD (PHOENIX IV R01, PNG originals; SHA256SUMS 70/70)"
+  },
+  {
+   "phoenix_iv_file": "ml10_24/brace_short",
+   "asset_id": "ml10_24/brace_short",
+   "status": "INTEGRATED",
+   "png_sha256": "b62f0cf573727d415e104af14e0da9abe9298e113d1016443434f3565b7e87c0",
+   "webp_sha256": "716ca7fcb7b13e077fa0c798f4b8836e900279a8105aa2e8ca52f352e3bb18ef",
+   "runtime_path": "ATHRAN/regenesis/art/phoenix4/ml10_24/brace_short.webp",
+   "usage": "view-b08.mjs: mechanism picture showing engine state (not interactive; labelled buttons stay the controls)",
+   "reason": "bound 2026-12-06 in ATHRAN/regenesis/production; contract collar/bridge hit rects overlap, so they are not used as touch zones",
+   "source": "Drive folder 1-WyzKsgdIQDcjCP3h5PWgCpdpOjmJPwD (PHOENIX IV R01, PNG originals; SHA256SUMS 70/70)"
+  },
+  {
+   "phoenix_iv_file": "ml10_24/pivot_axis",
+   "asset_id": "ml10_24/pivot",
+   "status": "INTEGRATED",
+   "png_sha256": "04dd3b636da4ab96ce3ac5ec1efb92be380e8781b6fa2bd3db7469a6d8f70485",
+   "webp_sha256": "ed4cc1adccee7650894007f4f4f54972307d199b1aa1a8ae7d78b33882414a0e",
+   "runtime_path": "ATHRAN/regenesis/art/phoenix4/ml10_24/pivot_axis.webp",
+   "usage": "view-b08.mjs: mechanism picture showing engine state (not interactive; labelled buttons stay the controls)",
+   "reason": "bound 2026-12-06 in ATHRAN/regenesis/production; contract collar/bridge hit rects overlap, so they are not used as touch zones",
+   "source": "Drive folder 1-WyzKsgdIQDcjCP3h5PWgCpdpOjmJPwD (PHOENIX IV R01, PNG originals; SHA256SUMS 70/70)"
+  },
+  {
+   "phoenix_iv_file": "ml10_24/icon",
+   "asset_id": "ml10_24/icon",
+   "status": "RESERVED",
+   "png_sha256": "fc47a27f4c9a1c7128f46ed0280e1ded3bb77bc0c2fef46768cae795d88bf265",
+   "webp_sha256": "48fe51d84dbfe3443a84e47b13dad81eb026115ca14e586123939851e99ed825",
+   "runtime_path": null,
+   "usage": null,
+   "reason": "no icon slot (D-05)",
+   "source": "Drive folder 1-WyzKsgdIQDcjCP3h5PWgCpdpOjmJPwD (PHOENIX IV R01, PNG originals; SHA256SUMS 70/70)"
+  }
+ ],
+ "counts": {
+  "REVIEW": 3,
+  "INTEGRATED": 20,
+  "RESERVED": 6
+ }
+}

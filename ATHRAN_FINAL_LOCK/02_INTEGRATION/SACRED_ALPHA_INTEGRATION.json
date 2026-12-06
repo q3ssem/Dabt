@@ -1,0 +1,1319 @@
+{
+ "reviewed_unintegrated": [
+  {
+   "asset_id": "ml10_01/frequency_plate",
+   "station": "ml10_01",
+   "role": "interactive",
+   "function": "Neutral single glass frequency insert with bronze edge; reused across five distinct channel identities; labels supplied by runtime",
+   "source": "extracted SACRED_ALPHA_B01_R01/ACCEPTED_CANDIDATE/new/ml10_01/ml10_01_frequency_plate_R01.png",
+   "sha256": "af091425669add2bedd763fa1369295f25bff3cc9bd7516a0f86e24a08d1be70",
+   "sha_matches_manifest": true,
+   "size": [
+    1254,
+    1254
+   ],
+   "mode": "RGBA",
+   "in_runtime": false,
+   "decision": "NO_REPLACEMENT",
+   "status": "REVIEW",
+   "reason": "the locked B01 view already shows its own approved workshop art for this object; the candidate is an alternative version with no proven improvement -> no replacement",
+   "before_after_board": "ATHRAN_FINAL_LOCK/06_EVIDENCE/sacred_alpha/before_after_ml10_01.jpg"
+  },
+  {
+   "asset_id": "ml10_01/edge_environment",
+   "station": "ml10_01",
+   "role": "decorative",
+   "function": "One station-specific peripheral environment accent, empty central play surface",
+   "source": "extracted SACRED_ALPHA_B01_R01/ACCEPTED_CANDIDATE/prior/ml10_01/ml10_01_edge_environment_original.jpg",
+   "sha256": "bd98f4d1dd887883889d2f8e097a493ffefbc12ffc17e1feef32f60750ef18ad",
+   "sha_matches_manifest": true,
+   "size": [
+    768,
+    1376
+   ],
+   "mode": "RGB",
+   "in_runtime": false,
+   "decision": "NO_REPLACEMENT",
+   "status": "RESERVED",
+   "reason": "decorative backdrop/edge/substrate: the locked view has no slot for it; adding one changes layout and readability on iPhone without a functional gain",
+   "before_after_board": "ATHRAN_FINAL_LOCK/06_EVIDENCE/sacred_alpha/before_after_ml10_01.jpg"
+  },
+  {
+   "asset_id": "ml10_02/cargo_stone",
+   "station": "ml10_02",
+   "role": "interactive",
+   "function": "Calibration stone",
+   "source": "extracted SACRED_ALPHA_B01_R01/ACCEPTED_CANDIDATE/new/ml10_02/ml10_02_cargo_stone_R01.png",
+   "sha256": "8e18270e824e8173214da555255e3e026cd3d3c2df6bb7382e2ee0f2372b7364",
+   "sha_matches_manifest": true,
+   "size": [
+    1536,
+    1024
+   ],
+   "mode": "RGBA",
+   "in_runtime": false,
+   "decision": "NO_REPLACEMENT",
+   "status": "REVIEW",
+   "reason": "the locked B01 view already shows its own approved workshop art for this object; the candidate is an alternative version with no proven improvement -> no replacement",
+   "before_after_board": "ATHRAN_FINAL_LOCK/06_EVIDENCE/sacred_alpha/before_after_ml10_02.jpg"
+  },
+  {
+   "asset_id": "ml10_02/cargo_lens",
+   "station": "ml10_02",
+   "role": "interactive",
+   "function": "Optical lens",
+   "source": "extracted SACRED_ALPHA_B01_R01/ACCEPTED_CANDIDATE/new/ml10_02/ml10_02_cargo_lens_R01.png",
+   "sha256": "e01ea36928e6f1e6e81b19f53c21859d14041302e4294db3b86e1e341e2efe4c",
+   "sha_matches_manifest": true,
+   "size": [
+    1536,
+    1024
+   ],
+   "mode": "RGBA",
+   "in_runtime": false,
+   "decision": "NO_REPLACEMENT",
+   "status": "REVIEW",
+   "reason": "the locked B01 view already shows its own approved workshop art for this object; the candidate is an alternative version with no proven improvement -> no replacement",
+   "before_after_board": "ATHRAN_FINAL_LOCK/06_EVIDENCE/sacred_alpha/before_after_ml10_02.jpg"
+  },
+  {
+   "asset_id": "ml10_02/cargo_seal",
+   "station": "ml10_02",
+   "role": "interactive",
+   "function": "Certificate seal",
+   "source": "extracted SACRED_ALPHA_B01_R01/ACCEPTED_CANDIDATE/new/ml10_02/ml10_02_cargo_seal_R01.png",
+   "sha256": "9fe9b0dc72342741c3e01fea3f926a8ebda815f4f155daf67ccb037842da4ed7",
+   "sha_matches_manifest": true,
+   "size": [
+    1263,
+    1245
+   ],
+   "mode": "RGBA",
+   "in_runtime": false,
+   "decision": "NO_REPLACEMENT",
+   "status": "REVIEW",
+   "reason": "the locked B01 view already shows its own approved workshop art for this object; the candidate is an alternative version with no proven improvement -> no replacement",
+   "before_after_board": "ATHRAN_FINAL_LOCK/06_EVIDENCE/sacred_alpha/before_after_ml10_02.jpg"
+  },
+  {
+   "asset_id": "ml10_02/empty_boat",
+   "station": "ml10_02",
+   "role": "interactive",
+   "function": "Empty boat, no cargo",
+   "source": "extracted SACRED_ALPHA_B01_R01/ACCEPTED_CANDIDATE/new/ml10_02/ml10_02_empty_boat_R02.png",
+   "sha256": "3d6a6b5e3b49605beec44f92e948cd19951135deb3b9c875bf1499a11239bc5c",
+   "sha_matches_manifest": true,
+   "size": [
+    1254,
+    1254
+   ],
+   "mode": "RGBA",
+   "in_runtime": false,
+   "decision": "NO_REPLACEMENT",
+   "status": "REVIEW",
+   "reason": "the locked B01 view already shows its own approved workshop art for this object; the candidate is an alternative version with no proven improvement -> no replacement",
+   "before_after_board": "ATHRAN_FINAL_LOCK/06_EVIDENCE/sacred_alpha/before_after_ml10_02.jpg"
+  },
+  {
+   "asset_id": "ml10_02/edge_environment",
+   "station": "ml10_02",
+   "role": "decorative",
+   "function": "One station-specific peripheral environment accent, empty central play surface",
+   "source": "extracted SACRED_ALPHA_B01_R01/ACCEPTED_CANDIDATE/prior/ml10_02/ml10_02_edge_environment_original.jpg",
+   "sha256": "e89176b59ac667cceb338817b6fdbdfa4d503f5883886c1a68fbb794c9905216",
+   "sha_matches_manifest": true,
+   "size": [
+    768,
+    1376
+   ],
+   "mode": "RGB",
+   "in_runtime": false,
+   "decision": "NO_REPLACEMENT",
+   "status": "RESERVED",
+   "reason": "decorative backdrop/edge/substrate: the locked view has no slot for it; adding one changes layout and readability on iPhone without a functional gain",
+   "before_after_board": "ATHRAN_FINAL_LOCK/06_EVIDENCE/sacred_alpha/before_after_ml10_02.jpg"
+  },
+  {
+   "asset_id": "ml10_03/landmark_archive",
+   "station": "ml10_03",
+   "role": "interactive",
+   "function": "Small archive building, not a book",
+   "source": "extracted SACRED_ALPHA_B01_R01/ACCEPTED_CANDIDATE/new/ml10_03/ml10_03_landmark_archive_R01.png",
+   "sha256": "f630efef728f4a08dae7b560de3bb001729c593bd1fe2cef3018700ed6d8cb67",
+   "sha_matches_manifest": true,
+   "size": [
+    1254,
+    1254
+   ],
+   "mode": "RGBA",
+   "in_runtime": false,
+   "decision": "NO_REPLACEMENT",
+   "status": "REVIEW",
+   "reason": "the locked B01 view already shows its own approved workshop art for this object; the candidate is an alternative version with no proven improvement -> no replacement",
+   "before_after_board": "ATHRAN_FINAL_LOCK/06_EVIDENCE/sacred_alpha/before_after_ml10_03.jpg"
+  },
+  {
+   "asset_id": "ml10_03/landmark_gate",
+   "station": "ml10_03",
+   "role": "interactive",
+   "function": "Ancient gate",
+   "source": "extracted SACRED_ALPHA_B01_R01/ACCEPTED_CANDIDATE/new/ml10_03/ml10_03_landmark_gate_R01.png",
+   "sha256": "89be702180cdd9795b96a85f75f922bb0be21cb291dfd8caf7eac8644ad934e4",
+   "sha_matches_manifest": true,
+   "size": [
+    1254,
+    1254
+   ],
+   "mode": "RGBA",
+   "in_runtime": false,
+   "decision": "NO_REPLACEMENT",
+   "status": "REVIEW",
+   "reason": "the locked B01 view already shows its own approved workshop art for this object; the candidate is an alternative version with no proven improvement -> no replacement",
+   "before_after_board": "ATHRAN_FINAL_LOCK/06_EVIDENCE/sacred_alpha/before_after_ml10_03.jpg"
+  },
+  {
+   "asset_id": "ml10_03/landmark_well",
+   "station": "ml10_03",
+   "role": "interactive",
+   "function": "Stone well",
+   "source": "extracted SACRED_ALPHA_B01_R01/ACCEPTED_CANDIDATE/new/ml10_03/ml10_03_landmark_well_R01.png",
+   "sha256": "9227cb373c29bb6e17d1ac17ad938c51f8b748be1a1b5cf5070a828e56c51208",
+   "sha_matches_manifest": true,
+   "size": [
+    1254,
+    1254
+   ],
+   "mode": "RGBA",
+   "in_runtime": false,
+   "decision": "NO_REPLACEMENT",
+   "status": "REVIEW",
+   "reason": "the locked B01 view already shows its own approved workshop art for this object; the candidate is an alternative version with no proven improvement -> no replacement",
+   "before_after_board": "ATHRAN_FINAL_LOCK/06_EVIDENCE/sacred_alpha/before_after_ml10_03.jpg"
+  },
+  {
+   "asset_id": "ml10_03/landmark_store",
+   "station": "ml10_03",
+   "role": "interactive",
+   "function": "Calibration warehouse, not a chest",
+   "source": "extracted SACRED_ALPHA_B01_R01/ACCEPTED_CANDIDATE/new/ml10_03/ml10_03_landmark_store_R02.png",
+   "sha256": "d278fb4818d04bebc02608c718cca84c1114b9d7465ca8350e4c3c68e48fa620",
+   "sha_matches_manifest": true,
+   "size": [
+    1536,
+    1024
+   ],
+   "mode": "RGBA",
+   "in_runtime": false,
+   "decision": "NO_REPLACEMENT",
+   "status": "REVIEW",
+   "reason": "the locked B01 view already shows its own approved workshop art for this object; the candidate is an alternative version with no proven improvement -> no replacement",
+   "before_after_board": "ATHRAN_FINAL_LOCK/06_EVIDENCE/sacred_alpha/before_after_ml10_03.jpg"
+  },
+  {
+   "asset_id": "ml10_03/landmark_bridge",
+   "station": "ml10_03",
+   "role": "interactive",
+   "function": "Bridge landmark",
+   "source": "extracted SACRED_ALPHA_B01_R01/ACCEPTED_CANDIDATE/new/ml10_03/ml10_03_landmark_bridge_R02.png",
+   "sha256": "0cdfe496cdc975f586eb519647c5e35ee48782ad200543827ad7c0ae9530de63",
+   "sha_matches_manifest": true,
+   "size": [
+    1254,
+    1254
+   ],
+   "mode": "RGBA",
+   "in_runtime": false,
+   "decision": "NO_REPLACEMENT",
+   "status": "REVIEW",
+   "reason": "the locked B01 view already shows its own approved workshop art for this object; the candidate is an alternative version with no proven improvement -> no replacement",
+   "before_after_board": "ATHRAN_FINAL_LOCK/06_EVIDENCE/sacred_alpha/before_after_ml10_03.jpg"
+  },
+  {
+   "asset_id": "ml10_03/edge_environment",
+   "station": "ml10_03",
+   "role": "decorative",
+   "function": "One station-specific peripheral environment accent, empty central play surface",
+   "source": "extracted SACRED_ALPHA_B01_R01/ACCEPTED_CANDIDATE/prior/ml10_03/ml10_03_edge_environment_original.jpg",
+   "sha256": "d627e8347fef7e0cd9c2982b92c4adbe4b65f05f0aaa2d92e7c045799dc5123b",
+   "sha_matches_manifest": true,
+   "size": [
+    768,
+    1376
+   ],
+   "mode": "RGB",
+   "in_runtime": false,
+   "decision": "NO_REPLACEMENT",
+   "status": "RESERVED",
+   "reason": "decorative backdrop/edge/substrate: the locked view has no slot for it; adding one changes layout and readability on iPhone without a functional gain",
+   "before_after_board": "ATHRAN_FINAL_LOCK/06_EVIDENCE/sacred_alpha/before_after_ml10_03.jpg"
+  },
+  {
+   "asset_id": "ml10_04/board_tray",
+   "station": "ml10_04",
+   "role": "decorative",
+   "function": "One shallow horizontal aged wood and bronze calibration tray, empty, no weights or labels",
+   "source": "extracted SACRED_ALPHA_B02_R01/ACCEPTED_CANDIDATE/prior/ml10_04/ml10_04_board_tray_original.jpg",
+   "sha256": "1b6ad4bd4f46ad94949349fc3dbce0e92eebc26b865d5b69079b26a3382eae3e",
+   "sha_matches_manifest": true,
+   "size": [
+    1264,
+    848
+   ],
+   "mode": "RGB",
+   "in_runtime": false,
+   "decision": "NO_REPLACEMENT",
+   "status": "RESERVED",
+   "reason": "decorative backdrop/edge/substrate: the locked view has no slot for it; adding one changes layout and readability on iPhone without a functional gain",
+   "before_after_board": "ATHRAN_FINAL_LOCK/06_EVIDENCE/sacred_alpha/before_after_ml10_04.jpg"
+  },
+  {
+   "asset_id": "ml10_05/cave_edge_cluster",
+   "station": "ml10_05",
+   "role": "decorative",
+   "function": "One small blue-violet crystal cluster emerging from weathered cave rock",
+   "source": "extracted SACRED_ALPHA_B02_R01/ACCEPTED_CANDIDATE/new/ml10_05/ml10_05_cave_edge_cluster_R01.png",
+   "sha256": "d8fc1becb4e38c45728b05f00a4c6e4de593af87f4e035d8f389c36ff17c3357",
+   "sha_matches_manifest": true,
+   "size": [
+    1254,
+    1254
+   ],
+   "mode": "RGBA",
+   "in_runtime": false,
+   "decision": "NO_REPLACEMENT",
+   "status": "RESERVED",
+   "reason": "decorative backdrop/edge/substrate: the locked view has no slot for it; adding one changes layout and readability on iPhone without a functional gain",
+   "before_after_board": "ATHRAN_FINAL_LOCK/06_EVIDENCE/sacred_alpha/before_after_ml10_05.jpg"
+  },
+  {
+   "asset_id": "ml10_05/timeline_rail",
+   "station": "ml10_05",
+   "role": "decorative",
+   "function": "One horizontal aged bronze rail on stone, unmarked, no slots or events",
+   "source": "extracted SACRED_ALPHA_B02_R01/ACCEPTED_CANDIDATE/prior/ml10_05/ml10_05_timeline_rail_original.jpg",
+   "sha256": "da382cac9c3205c48f8d47417262b28b998478facb9db834a78ea1d7b8886c75",
+   "sha_matches_manifest": true,
+   "size": [
+    2064,
+    512
+   ],
+   "mode": "RGB",
+   "in_runtime": false,
+   "decision": "NO_REPLACEMENT",
+   "status": "RESERVED",
+   "reason": "decorative backdrop/edge/substrate: the locked view has no slot for it; adding one changes layout and readability on iPhone without a functional gain",
+   "before_after_board": "ATHRAN_FINAL_LOCK/06_EVIDENCE/sacred_alpha/before_after_ml10_05.jpg"
+  },
+  {
+   "asset_id": "ml10_06/corridor_edge_column",
+   "station": "ml10_06",
+   "role": "decorative",
+   "function": "One weathered sandstone column fragment, restrained turquoise patina, a few vines",
+   "source": "extracted SACRED_ALPHA_B02_R01/ACCEPTED_CANDIDATE/new/ml10_06/ml10_06_corridor_edge_column_R01.png",
+   "sha256": "a4bfe8d9d6753f3726c9b3bde1296a26d5ea45358796512fbaeb17b0794f6c1b",
+   "sha_matches_manifest": true,
+   "size": [
+    1254,
+    1254
+   ],
+   "mode": "RGBA",
+   "in_runtime": false,
+   "decision": "NO_REPLACEMENT",
+   "status": "RESERVED",
+   "reason": "decorative backdrop/edge/substrate: the locked view has no slot for it; adding one changes layout and readability on iPhone without a functional gain",
+   "before_after_board": "ATHRAN_FINAL_LOCK/06_EVIDENCE/sacred_alpha/before_after_ml10_06.jpg"
+  },
+  {
+   "asset_id": "ml10_06/floor_tile",
+   "station": "ml10_06",
+   "role": "decorative",
+   "function": "One square pale beige sandstone floor tile, blank center, no grid",
+   "source": "extracted SACRED_ALPHA_B02_R01/ACCEPTED_CANDIDATE/prior/ml10_06/ml10_06_floor_tile_original.jpg",
+   "sha256": "59b3cb2d0eaaced4b75bf137775aec69328275efd7b96dedf6d5f4e5576297ad",
+   "sha_matches_manifest": true,
+   "size": [
+    1024,
+    1024
+   ],
+   "mode": "RGB",
+   "in_runtime": false,
+   "decision": "NO_REPLACEMENT",
+   "status": "RESERVED",
+   "reason": "decorative backdrop/edge/substrate: the locked view has no slot for it; adding one changes layout and readability on iPhone without a functional gain",
+   "before_after_board": "ATHRAN_FINAL_LOCK/06_EVIDENCE/sacred_alpha/before_after_ml10_06.jpg"
+  },
+  {
+   "asset_id": "ml10_07/workshop_paper",
+   "station": "ml10_07",
+   "role": "interactive",
+   "function": "Blank resource-row parchment substrate",
+   "source": "extracted SACRED_ALPHA_B03_R01/ACCEPTED_CANDIDATE/prior/ml10_07/ml10_07_workshop_paper_original.jpg",
+   "sha256": "f394af5d08284b11caf9f093e60ca5becf2e7339e1a45cb79da2eb408ba62760",
+   "sha_matches_manifest": true,
+   "size": [
+    1264,
+    848
+   ],
+   "mode": "RGB",
+   "in_runtime": false,
+   "decision": "NO_REPLACEMENT",
+   "status": "RESERVED",
+   "reason": "decorative backdrop/edge/substrate: the locked view has no slot for it; adding one changes layout and readability on iPhone without a functional gain",
+   "before_after_board": "ATHRAN_FINAL_LOCK/06_EVIDENCE/sacred_alpha/before_after_ml10_07.jpg"
+  },
+  {
+   "asset_id": "ml10_07/edge_clock_workshop",
+   "station": "ml10_07",
+   "role": "interactive",
+   "function": "Small clock workshop edge detail",
+   "source": "extracted SACRED_ALPHA_B03_R01/ACCEPTED_CANDIDATE/new/ml10_07/ml10_07_edge_clock_workshop_R01.png",
+   "sha256": "629e39e4ebe9c096f0075a58750f20833c4a45c3a570ab54bc64f2ec332b96bc",
+   "sha_matches_manifest": true,
+   "size": [
+    1254,
+    1254
+   ],
+   "mode": "RGBA",
+   "in_runtime": false,
+   "decision": "NO_REPLACEMENT",
+   "status": "RESERVED",
+   "reason": "decorative backdrop/edge/substrate: the locked view has no slot for it; adding one changes layout and readability on iPhone without a functional gain",
+   "before_after_board": "ATHRAN_FINAL_LOCK/06_EVIDENCE/sacred_alpha/before_after_ml10_07.jpg"
+  },
+  {
+   "asset_id": "ml10_08/source_node",
+   "station": "ml10_08",
+   "role": "interactive",
+   "function": "Neutral source island marker",
+   "source": "extracted SACRED_ALPHA_B03_R01/ACCEPTED_CANDIDATE/new/ml10_08/ml10_08_source_node_R02.png",
+   "sha256": "d746760ed036be8b52ff6caba940a4c7ebed4c9b124e485c1b1c61650d210e2c",
+   "sha_matches_manifest": true,
+   "size": [
+    1254,
+    1254
+   ],
+   "mode": "RGBA",
+   "in_runtime": false,
+   "decision": "NO_REPLACEMENT",
+   "status": "REVIEW",
+   "reason": "interactive object drawn today as a labelled text button in the locked workshop view; binding needs a production view (binding layer, like 13/14/16/23/24) with tap tests -> not a drop-in replacement",
+   "before_after_board": "ATHRAN_FINAL_LOCK/06_EVIDENCE/sacred_alpha/before_after_ml10_08.jpg"
+  },
+  {
+   "asset_id": "ml10_08/junction_node",
+   "station": "ml10_08",
+   "role": "interactive",
+   "function": "Neutral junction island marker",
+   "source": "extracted SACRED_ALPHA_B03_R01/ACCEPTED_CANDIDATE/new/ml10_08/ml10_08_junction_node_R02.png",
+   "sha256": "8540521f997afddb3a1393351708e8ceae625fa3403574db53199c540168058c",
+   "sha_matches_manifest": true,
+   "size": [
+    1254,
+    1254
+   ],
+   "mode": "RGBA",
+   "in_runtime": false,
+   "decision": "NO_REPLACEMENT",
+   "status": "REVIEW",
+   "reason": "interactive object drawn today as a labelled text button in the locked workshop view; binding needs a production view (binding layer, like 13/14/16/23/24) with tap tests -> not a drop-in replacement",
+   "before_after_board": "ATHRAN_FINAL_LOCK/06_EVIDENCE/sacred_alpha/before_after_ml10_08.jpg"
+  },
+  {
+   "asset_id": "ml10_08/shelter_node",
+   "station": "ml10_08",
+   "role": "interactive",
+   "function": "Neutral shelter structure",
+   "source": "extracted SACRED_ALPHA_B03_R01/ACCEPTED_CANDIDATE/new/ml10_08/ml10_08_shelter_node_R02.png",
+   "sha256": "4211ad43b29d3a112c97b6b0cff6471fce8d1d67e9e21cdc817ee6ab5713265e",
+   "sha_matches_manifest": true,
+   "size": [
+    1254,
+    1254
+   ],
+   "mode": "RGBA",
+   "in_runtime": false,
+   "decision": "NO_REPLACEMENT",
+   "status": "REVIEW",
+   "reason": "interactive object drawn today as a labelled text button in the locked workshop view; binding needs a production view (binding layer, like 13/14/16/23/24) with tap tests -> not a drop-in replacement",
+   "before_after_board": "ATHRAN_FINAL_LOCK/06_EVIDENCE/sacred_alpha/before_after_ml10_08.jpg"
+  },
+  {
+   "asset_id": "ml10_08/passage",
+   "station": "ml10_08",
+   "role": "interactive",
+   "function": "One stone passage segment, unmarked",
+   "source": "extracted SACRED_ALPHA_B03_R01/ACCEPTED_CANDIDATE/new/ml10_08/ml10_08_passage_R01.png",
+   "sha256": "8bd03c286da0867a8aec749398624e062c74a14c4a6e5e5204f062db09eb314d",
+   "sha_matches_manifest": true,
+   "size": [
+    1254,
+    1254
+   ],
+   "mode": "RGBA",
+   "in_runtime": false,
+   "decision": "NO_REPLACEMENT",
+   "status": "REVIEW",
+   "reason": "interactive object drawn today as a labelled text button in the locked workshop view; binding needs a production view (binding layer, like 13/14/16/23/24) with tap tests -> not a drop-in replacement",
+   "before_after_board": "ATHRAN_FINAL_LOCK/06_EVIDENCE/sacred_alpha/before_after_ml10_08.jpg"
+  },
+  {
+   "asset_id": "ml10_08/group_token",
+   "station": "ml10_08",
+   "role": "interactive",
+   "function": "One neutral group marker, no numbers",
+   "source": "extracted SACRED_ALPHA_B03_R01/ACCEPTED_CANDIDATE/new/ml10_08/ml10_08_group_token_R02.png",
+   "sha256": "e66d29c7b7e3706b769f54a74706169dc50e2ac4e40ed7192638f5a7c67d9ced",
+   "sha_matches_manifest": true,
+   "size": [
+    1254,
+    1254
+   ],
+   "mode": "RGBA",
+   "in_runtime": false,
+   "decision": "NO_REPLACEMENT",
+   "status": "REVIEW",
+   "reason": "interactive object drawn today as a labelled text button in the locked workshop view; binding needs a production view (binding layer, like 13/14/16/23/24) with tap tests -> not a drop-in replacement",
+   "before_after_board": "ATHRAN_FINAL_LOCK/06_EVIDENCE/sacred_alpha/before_after_ml10_08.jpg"
+  },
+  {
+   "asset_id": "ml10_08/edge_island",
+   "station": "ml10_08",
+   "role": "interactive",
+   "function": "One peripheral island accent",
+   "source": "extracted SACRED_ALPHA_B03_R01/ACCEPTED_CANDIDATE/new/ml10_08/ml10_08_edge_island_R02.png",
+   "sha256": "c7da84631bc89f945a8403a62d5b9c6e150b157428f5a259e2334e009294a208",
+   "sha_matches_manifest": true,
+   "size": [
+    1254,
+    1254
+   ],
+   "mode": "RGBA",
+   "in_runtime": false,
+   "decision": "NO_REPLACEMENT",
+   "status": "RESERVED",
+   "reason": "decorative backdrop/edge/substrate: the locked view has no slot for it; adding one changes layout and readability on iPhone without a functional gain",
+   "before_after_board": "ATHRAN_FINAL_LOCK/06_EVIDENCE/sacred_alpha/before_after_ml10_08.jpg"
+  },
+  {
+   "asset_id": "ml10_09/document_card",
+   "station": "ml10_09",
+   "role": "interactive",
+   "function": "One blank document card substrate",
+   "source": "extracted SACRED_ALPHA_B03_R01/ACCEPTED_CANDIDATE/prior/ml10_09/ml10_09_document_card_original.jpg",
+   "sha256": "ee38d58f2eac403aef46ea5f05634b823a840dcc36509f1a038acc73e3d5f474",
+   "sha_matches_manifest": true,
+   "size": [
+    1200,
+    896
+   ],
+   "mode": "RGB",
+   "in_runtime": false,
+   "decision": "NO_REPLACEMENT",
+   "status": "RESERVED",
+   "reason": "decorative backdrop/edge/substrate: the locked view has no slot for it; adding one changes layout and readability on iPhone without a functional gain",
+   "before_after_board": "ATHRAN_FINAL_LOCK/06_EVIDENCE/sacred_alpha/before_after_ml10_09.jpg"
+  },
+  {
+   "asset_id": "ml10_09/archive_tablet",
+   "station": "ml10_09",
+   "role": "interactive",
+   "function": "One blank archive tablet",
+   "source": "extracted SACRED_ALPHA_B03_R01/ACCEPTED_CANDIDATE/prior/ml10_09/ml10_09_archive_tablet_original.jpg",
+   "sha256": "7666d32d899d7e354d315b57ec1964654f74fc6c8e1134125167c8de9023a2b4",
+   "sha_matches_manifest": true,
+   "size": [
+    896,
+    1200
+   ],
+   "mode": "RGB",
+   "in_runtime": false,
+   "decision": "NO_REPLACEMENT",
+   "status": "RESERVED",
+   "reason": "decorative backdrop/edge/substrate: the locked view has no slot for it; adding one changes layout and readability on iPhone without a functional gain",
+   "before_after_board": "ATHRAN_FINAL_LOCK/06_EVIDENCE/sacred_alpha/before_after_ml10_09.jpg"
+  },
+  {
+   "asset_id": "ml10_09/seal",
+   "station": "ml10_09",
+   "role": "interactive",
+   "function": "One wax seal, neutral",
+   "source": "extracted SACRED_ALPHA_B03_R01/ACCEPTED_CANDIDATE/new/ml10_09/ml10_09_seal_R01.png",
+   "sha256": "28059591022e274e4655bcfd2d703fa9d07968bc6825f33a34aa02c2ace9b915",
+   "sha_matches_manifest": true,
+   "size": [
+    1254,
+    1254
+   ],
+   "mode": "RGBA",
+   "in_runtime": false,
+   "decision": "NO_REPLACEMENT",
+   "status": "REVIEW",
+   "reason": "interactive object drawn today as a labelled text button in the locked workshop view; binding needs a production view (binding layer, like 13/14/16/23/24) with tap tests -> not a drop-in replacement",
+   "before_after_board": "ATHRAN_FINAL_LOCK/06_EVIDENCE/sacred_alpha/before_after_ml10_09.jpg"
+  },
+  {
+   "asset_id": "ml10_09/reference_cord",
+   "station": "ml10_09",
+   "role": "interactive",
+   "function": "One loose cord, no links drawn",
+   "source": "extracted SACRED_ALPHA_B03_R01/ACCEPTED_CANDIDATE/new/ml10_09/ml10_09_reference_cord_R01.png",
+   "sha256": "b2c17bdbb5b445906ee7d6eda92e6ade1ea892b759d9c6552d7310dd28d61654",
+   "sha_matches_manifest": true,
+   "size": [
+    1254,
+    1254
+   ],
+   "mode": "RGBA",
+   "in_runtime": false,
+   "decision": "NO_REPLACEMENT",
+   "status": "REVIEW",
+   "reason": "interactive object drawn today as a labelled text button in the locked workshop view; binding needs a production view (binding layer, like 13/14/16/23/24) with tap tests -> not a drop-in replacement",
+   "before_after_board": "ATHRAN_FINAL_LOCK/06_EVIDENCE/sacred_alpha/before_after_ml10_09.jpg"
+  },
+  {
+   "asset_id": "ml10_09/library_edge",
+   "station": "ml10_09",
+   "role": "interactive",
+   "function": "One library edge fragment",
+   "source": "extracted SACRED_ALPHA_B03_R01/ACCEPTED_CANDIDATE/new/ml10_09/ml10_09_library_edge_R01.png",
+   "sha256": "d90bb5ec643c8977919ddbeb7b39b748e3af7d60746c03207848ad592b104721",
+   "sha_matches_manifest": true,
+   "size": [
+    1254,
+    1254
+   ],
+   "mode": "RGBA",
+   "in_runtime": false,
+   "decision": "NO_REPLACEMENT",
+   "status": "RESERVED",
+   "reason": "decorative backdrop/edge/substrate: the locked view has no slot for it; adding one changes layout and readability on iPhone without a functional gain",
+   "before_after_board": "ATHRAN_FINAL_LOCK/06_EVIDENCE/sacred_alpha/before_after_ml10_09.jpg"
+  },
+  {
+   "asset_id": "ml10_10/socket",
+   "station": "ml10_10",
+   "role": "interactive",
+   "function": "One neutral ceramic copper socket, unconnected",
+   "source": "extracted SACRED_ALPHA_B04_R01/ACCEPTED_CANDIDATE/new/ml10_10/ml10_10_socket_R02.png",
+   "sha256": "c79597ded2236389ce1a589f952a4425248b53d311d657c5346f75651c9241ab",
+   "sha_matches_manifest": true,
+   "size": [
+    1254,
+    1254
+   ],
+   "mode": "RGBA",
+   "in_runtime": false,
+   "decision": "NO_REPLACEMENT",
+   "status": "REVIEW",
+   "reason": "interactive object drawn today as a labelled text button in the locked workshop view; binding needs a production view (binding layer, like 13/14/16/23/24) with tap tests -> not a drop-in replacement",
+   "before_after_board": "ATHRAN_FINAL_LOCK/06_EVIDENCE/sacred_alpha/before_after_ml10_10.jpg"
+  },
+  {
+   "asset_id": "ml10_10/board_base",
+   "station": "ml10_10",
+   "role": "interactive",
+   "function": "One empty ceramic/bronze substrate, no wiring",
+   "source": "extracted SACRED_ALPHA_B04_R01/ACCEPTED_CANDIDATE/prior/ml10_10/ml10_10_board_base_original.jpg",
+   "sha256": "55ec68838bcb41d00a2317cad8a72421e7368fc68bfdfafb2992abd9c2774481",
+   "sha_matches_manifest": true,
+   "size": [
+    848,
+    1264
+   ],
+   "mode": "RGB",
+   "in_runtime": false,
+   "decision": "NO_REPLACEMENT",
+   "status": "RESERVED",
+   "reason": "decorative backdrop/edge/substrate: the locked view has no slot for it; adding one changes layout and readability on iPhone without a functional gain",
+   "before_after_board": "ATHRAN_FINAL_LOCK/06_EVIDENCE/sacred_alpha/before_after_ml10_10.jpg"
+  },
+  {
+   "asset_id": "ml10_11/valve",
+   "station": "ml10_11",
+   "role": "interactive",
+   "function": "One dedicated archaeological valve control, no marks",
+   "source": "extracted SACRED_ALPHA_B04_R01/ACCEPTED_CANDIDATE/new/ml10_11/ml10_11_valve_R02.png",
+   "sha256": "ffb02ea0fd1ecc2c3ad1f4c6e59eafe55d85b474a489b2b435fd0a6dcf510b8f",
+   "sha_matches_manifest": true,
+   "size": [
+    1254,
+    1254
+   ],
+   "mode": "RGBA",
+   "in_runtime": false,
+   "decision": "NO_REPLACEMENT",
+   "status": "REVIEW",
+   "reason": "interactive object drawn today as a labelled text button in the locked workshop view; binding needs a production view (binding layer, like 13/14/16/23/24) with tap tests -> not a drop-in replacement",
+   "before_after_board": "ATHRAN_FINAL_LOCK/06_EVIDENCE/sacred_alpha/before_after_ml10_11.jpg"
+  },
+  {
+   "asset_id": "ml10_11/reservoir",
+   "station": "ml10_11",
+   "role": "interactive",
+   "function": "One empty clay/stone reservoir",
+   "source": "extracted SACRED_ALPHA_B04_R01/ACCEPTED_CANDIDATE/new/ml10_11/ml10_11_reservoir_R01.png",
+   "sha256": "828c45df2f961a74d9927c843cb378493bf3886ac1f52a318ced5dd92a73eee9",
+   "sha_matches_manifest": true,
+   "size": [
+    1254,
+    1254
+   ],
+   "mode": "RGBA",
+   "in_runtime": false,
+   "decision": "NO_REPLACEMENT",
+   "status": "REVIEW",
+   "reason": "interactive object drawn today as a labelled text button in the locked workshop view; binding needs a production view (binding layer, like 13/14/16/23/24) with tap tests -> not a drop-in replacement",
+   "before_after_board": "ATHRAN_FINAL_LOCK/06_EVIDENCE/sacred_alpha/before_after_ml10_11.jpg"
+  },
+  {
+   "asset_id": "ml10_11/branch_diverter",
+   "station": "ml10_11",
+   "role": "interactive",
+   "function": "One neutral side diversion element",
+   "source": "extracted SACRED_ALPHA_B04_R01/ACCEPTED_CANDIDATE/new/ml10_11/ml10_11_branch_diverter_R02.png",
+   "sha256": "53f0e81e03a68b1ce34cdd4ce80c235b2443cdb3ee04b147b574c3b9733a48d4",
+   "sha_matches_manifest": true,
+   "size": [
+    1254,
+    1254
+   ],
+   "mode": "RGBA",
+   "in_runtime": false,
+   "decision": "NO_REPLACEMENT",
+   "status": "REVIEW",
+   "reason": "interactive object drawn today as a labelled text button in the locked workshop view; binding needs a production view (binding layer, like 13/14/16/23/24) with tap tests -> not a drop-in replacement",
+   "before_after_board": "ATHRAN_FINAL_LOCK/06_EVIDENCE/sacred_alpha/before_after_ml10_11.jpg"
+  },
+  {
+   "asset_id": "ml10_12/ice_cell",
+   "station": "ml10_12",
+   "role": "interactive",
+   "function": "One orthographic neutral ice cell, no numbers or crack-state encoding",
+   "source": "extracted SACRED_ALPHA_B04_R01/ACCEPTED_CANDIDATE/new/ml10_12/ml10_12_ice_cell_R01.png",
+   "sha256": "1ccc35e02ffa46de095666af7da4de91ccca6724ea49ec5805a0c63d79b884c1",
+   "sha_matches_manifest": true,
+   "size": [
+    1254,
+    1254
+   ],
+   "mode": "RGBA",
+   "in_runtime": false,
+   "decision": "NO_REPLACEMENT",
+   "status": "REVIEW",
+   "reason": "interactive object drawn today as a labelled text button in the locked workshop view; binding needs a production view (binding layer, like 13/14/16/23/24) with tap tests -> not a drop-in replacement",
+   "before_after_board": "ATHRAN_FINAL_LOCK/06_EVIDENCE/sacred_alpha/before_after_ml10_12.jpg"
+  },
+  {
+   "asset_id": "ml10_12/support",
+   "station": "ml10_12",
+   "role": "interactive",
+   "function": "One independent structural ice brace",
+   "source": "extracted SACRED_ALPHA_B04_R01/ACCEPTED_CANDIDATE/new/ml10_12/ml10_12_support_R02.png",
+   "sha256": "2cba6bdbefa597ccb3f493b353bbef698f368d97a322f66243fba1cbaeded6b7",
+   "sha_matches_manifest": true,
+   "size": [
+    1254,
+    1254
+   ],
+   "mode": "RGBA",
+   "in_runtime": false,
+   "decision": "NO_REPLACEMENT",
+   "status": "REVIEW",
+   "reason": "interactive object drawn today as a labelled text button in the locked workshop view; binding needs a production view (binding layer, like 13/14/16/23/24) with tap tests -> not a drop-in replacement",
+   "before_after_board": "ATHRAN_FINAL_LOCK/06_EVIDENCE/sacred_alpha/before_after_ml10_12.jpg"
+  },
+  {
+   "asset_id": "ml10_12/record_carrier",
+   "station": "ml10_12",
+   "role": "interactive",
+   "function": "One carrier for the fragile record",
+   "source": "extracted SACRED_ALPHA_B04_R01/ACCEPTED_CANDIDATE/new/ml10_12/ml10_12_record_carrier_R02.png",
+   "sha256": "6b53cb977bb5035f77f4270f0f9067c682ca875ad4c5487dfa9456f489f02112",
+   "sha_matches_manifest": true,
+   "size": [
+    1254,
+    1254
+   ],
+   "mode": "RGBA",
+   "in_runtime": false,
+   "decision": "NO_REPLACEMENT",
+   "status": "REVIEW",
+   "reason": "interactive object drawn today as a labelled text button in the locked workshop view; binding needs a production view (binding layer, like 13/14/16/23/24) with tap tests -> not a drop-in replacement",
+   "before_after_board": "ATHRAN_FINAL_LOCK/06_EVIDENCE/sacred_alpha/before_after_ml10_12.jpg"
+  },
+  {
+   "asset_id": "ml10_12/archive_record",
+   "station": "ml10_12",
+   "role": "interactive",
+   "function": "One ancient record, no label",
+   "source": "extracted SACRED_ALPHA_B04_R01/ACCEPTED_CANDIDATE/new/ml10_12/ml10_12_archive_record_R01.png",
+   "sha256": "965847a8685cb2f3901ac9a3f6804dc4edad6afce6f9196c8a456095698bac5c",
+   "sha_matches_manifest": true,
+   "size": [
+    1254,
+    1254
+   ],
+   "mode": "RGBA",
+   "in_runtime": false,
+   "decision": "NO_REPLACEMENT",
+   "status": "REVIEW",
+   "reason": "interactive object drawn today as a labelled text button in the locked workshop view; binding needs a production view (binding layer, like 13/14/16/23/24) with tap tests -> not a drop-in replacement",
+   "before_after_board": "ATHRAN_FINAL_LOCK/06_EVIDENCE/sacred_alpha/before_after_ml10_12.jpg"
+  },
+  {
+   "asset_id": "ml10_12/ice_edge",
+   "station": "ml10_12",
+   "role": "interactive",
+   "function": "One cave crystal peripheral accent",
+   "source": "extracted SACRED_ALPHA_B04_R01/ACCEPTED_CANDIDATE/new/ml10_12/ml10_12_ice_edge_R02.png",
+   "sha256": "3a9b96febb5de4588e4867e3be8a5700ede080dea5489ffe852ac6e0baf5cbf7",
+   "sha_matches_manifest": true,
+   "size": [
+    1254,
+    1254
+   ],
+   "mode": "RGBA",
+   "in_runtime": false,
+   "decision": "NO_REPLACEMENT",
+   "status": "RESERVED",
+   "reason": "decorative backdrop/edge/substrate: the locked view has no slot for it; adding one changes layout and readability on iPhone without a functional gain",
+   "before_after_board": "ATHRAN_FINAL_LOCK/06_EVIDENCE/sacred_alpha/before_after_ml10_12.jpg"
+  },
+  {
+   "asset_id": "ml10_17/dial_body",
+   "station": "ml10_17",
+   "role": "interactive",
+   "function": "One neutral bronze clock dial body, no numerals or ticks",
+   "source": "extracted SACRED_ALPHA_B06_R01/ACCEPTED_CANDIDATE/new/ml10_17/ml10_17_dial_body_R02.png",
+   "sha256": "235d9875b257f253ab462b9808380f56c746d312da62e43ef76ca680b76813f4",
+   "sha_matches_manifest": true,
+   "size": [
+    1254,
+    1254
+   ],
+   "mode": "RGBA",
+   "in_runtime": false,
+   "decision": "NO_REPLACEMENT",
+   "status": "REVIEW",
+   "reason": "interactive object drawn today as a labelled text button in the locked workshop view; binding needs a production view (binding layer, like 13/14/16/23/24) with tap tests -> not a drop-in replacement",
+   "before_after_board": "ATHRAN_FINAL_LOCK/06_EVIDENCE/sacred_alpha/before_after_ml10_17.jpg"
+  },
+  {
+   "asset_id": "ml10_17/dial_pointer",
+   "station": "ml10_17",
+   "role": "interactive",
+   "function": "One bronze clock pointer",
+   "source": "extracted SACRED_ALPHA_B06_R01/ACCEPTED_CANDIDATE/new/ml10_17/ml10_17_dial_pointer_R02.png",
+   "sha256": "423d22693c132b3fda3bcbad5f73cf01f1705ceb8d9c66eadedf6156496f55f2",
+   "sha_matches_manifest": true,
+   "size": [
+    1254,
+    1254
+   ],
+   "mode": "RGBA",
+   "in_runtime": false,
+   "decision": "NO_REPLACEMENT",
+   "status": "REVIEW",
+   "reason": "interactive object drawn today as a labelled text button in the locked workshop view; binding needs a production view (binding layer, like 13/14/16/23/24) with tap tests -> not a drop-in replacement",
+   "before_after_board": "ATHRAN_FINAL_LOCK/06_EVIDENCE/sacred_alpha/before_after_ml10_17.jpg"
+  },
+  {
+   "asset_id": "ml10_17/timeline_base",
+   "station": "ml10_17",
+   "role": "interactive",
+   "function": "One blank horizontal ruler substrate",
+   "source": "extracted SACRED_ALPHA_B06_R01/ACCEPTED_CANDIDATE/prior/ml10_17/ml10_17_timeline_base_R02_original.jpg",
+   "sha256": "fcb290683cb6dd2b4654b4a679b7d8f5128cc958cede4ccfe602e2132798f5f8",
+   "sha_matches_manifest": true,
+   "size": [
+    2064,
+    512
+   ],
+   "mode": "RGB",
+   "in_runtime": false,
+   "decision": "NO_REPLACEMENT",
+   "status": "RESERVED",
+   "reason": "decorative backdrop/edge/substrate: the locked view has no slot for it; adding one changes layout and readability on iPhone without a functional gain",
+   "before_after_board": "ATHRAN_FINAL_LOCK/06_EVIDENCE/sacred_alpha/before_after_ml10_17.jpg"
+  },
+  {
+   "asset_id": "ml10_18/stone_token",
+   "station": "ml10_18",
+   "role": "interactive",
+   "function": "One neutral limestone token substrate",
+   "source": "extracted SACRED_ALPHA_B06_R01/ACCEPTED_CANDIDATE/new/ml10_18/ml10_18_stone_token_R01.png",
+   "sha256": "ea4975c8b4622c6215fc91bcb9cefa80475dccf985d7b5ee5adc40384396ec2b",
+   "sha_matches_manifest": true,
+   "size": [
+    1254,
+    1254
+   ],
+   "mode": "RGBA",
+   "in_runtime": false,
+   "decision": "NO_REPLACEMENT",
+   "status": "REVIEW",
+   "reason": "interactive object drawn today as a labelled text button in the locked workshop view; binding needs a production view (binding layer, like 13/14/16/23/24) with tap tests -> not a drop-in replacement",
+   "before_after_board": "ATHRAN_FINAL_LOCK/06_EVIDENCE/sacred_alpha/before_after_ml10_18.jpg"
+  },
+  {
+   "asset_id": "ml10_18/parchment_token",
+   "station": "ml10_18",
+   "role": "interactive",
+   "function": "One neutral parchment token substrate",
+   "source": "extracted SACRED_ALPHA_B06_R01/ACCEPTED_CANDIDATE/new/ml10_18/ml10_18_parchment_token_R01.png",
+   "sha256": "30884341d100102a0ac4aff76574fa62d4ef1d0686c20dc279b2fb53fffe48f6",
+   "sha_matches_manifest": true,
+   "size": [
+    1254,
+    1254
+   ],
+   "mode": "RGBA",
+   "in_runtime": false,
+   "decision": "NO_REPLACEMENT",
+   "status": "REVIEW",
+   "reason": "interactive object drawn today as a labelled text button in the locked workshop view; binding needs a production view (binding layer, like 13/14/16/23/24) with tap tests -> not a drop-in replacement",
+   "before_after_board": "ATHRAN_FINAL_LOCK/06_EVIDENCE/sacred_alpha/before_after_ml10_18.jpg"
+  },
+  {
+   "asset_id": "ml10_18/correction_token",
+   "station": "ml10_18",
+   "role": "interactive",
+   "function": "One neutral correction-paper token substrate",
+   "source": "extracted SACRED_ALPHA_B06_R01/ACCEPTED_CANDIDATE/new/ml10_18/ml10_18_correction_token_R01.png",
+   "sha256": "1a3a25fa432d5cff91fd744c410806c8bb715f71ddfb934f5554af70487cba82",
+   "sha_matches_manifest": true,
+   "size": [
+    1254,
+    1254
+   ],
+   "mode": "RGBA",
+   "in_runtime": false,
+   "decision": "NO_REPLACEMENT",
+   "status": "REVIEW",
+   "reason": "interactive object drawn today as a labelled text button in the locked workshop view; binding needs a production view (binding layer, like 13/14/16/23/24) with tap tests -> not a drop-in replacement",
+   "before_after_board": "ATHRAN_FINAL_LOCK/06_EVIDENCE/sacred_alpha/before_after_ml10_18.jpg"
+  },
+  {
+   "asset_id": "ml10_18/shelf",
+   "station": "ml10_18",
+   "role": "interactive",
+   "function": "One empty horizontal shelf, no slots or markings",
+   "source": "extracted SACRED_ALPHA_B06_R01/ACCEPTED_CANDIDATE/prior/ml10_18/ml10_18_shelf_original.jpg",
+   "sha256": "376fd70b20f91d98e04d94c1f1d7590401ce89d7c7494f5c05b6c3d33a259792",
+   "sha_matches_manifest": true,
+   "size": [
+    2064,
+    512
+   ],
+   "mode": "RGB",
+   "in_runtime": false,
+   "decision": "NO_REPLACEMENT",
+   "status": "RESERVED",
+   "reason": "decorative backdrop/edge/substrate: the locked view has no slot for it; adding one changes layout and readability on iPhone without a functional gain",
+   "before_after_board": "ATHRAN_FINAL_LOCK/06_EVIDENCE/sacred_alpha/before_after_ml10_18.jpg"
+  },
+  {
+   "asset_id": "ml10_19/pulley",
+   "station": "ml10_19",
+   "role": "interactive",
+   "function": "One side-view pulley assembly; no load",
+   "source": "extracted SACRED_ALPHA_B06_R01/ACCEPTED_CANDIDATE/new/ml10_19/ml10_19_pulley_R02.png",
+   "sha256": "6e7e07985c0ae1cb1d5f33392ac788c7e3db44fdf546d3e385f61073e549d03b",
+   "sha_matches_manifest": true,
+   "size": [
+    1254,
+    1254
+   ],
+   "mode": "RGBA",
+   "in_runtime": false,
+   "decision": "NO_REPLACEMENT",
+   "status": "REVIEW",
+   "reason": "interactive object drawn today as a labelled text button in the locked workshop view; binding needs a production view (binding layer, like 13/14/16/23/24) with tap tests -> not a drop-in replacement",
+   "before_after_board": "ATHRAN_FINAL_LOCK/06_EVIDENCE/sacred_alpha/before_after_ml10_19.jpg"
+  },
+  {
+   "asset_id": "ml10_19/rope",
+   "station": "ml10_19",
+   "role": "interactive",
+   "function": "One neutral rope segment",
+   "source": "extracted SACRED_ALPHA_B06_R01/ACCEPTED_CANDIDATE/new/ml10_19/ml10_19_rope_R02.png",
+   "sha256": "095cae74be8eafc753d784314dab50c05a21723f57476066e360587ccf414eac",
+   "sha_matches_manifest": true,
+   "size": [
+    1254,
+    1254
+   ],
+   "mode": "RGBA",
+   "in_runtime": false,
+   "decision": "NO_REPLACEMENT",
+   "status": "REVIEW",
+   "reason": "interactive object drawn today as a labelled text button in the locked workshop view; binding needs a production view (binding layer, like 13/14/16/23/24) with tap tests -> not a drop-in replacement",
+   "before_after_board": "ATHRAN_FINAL_LOCK/06_EVIDENCE/sacred_alpha/before_after_ml10_19.jpg"
+  },
+  {
+   "asset_id": "ml10_19/counterweight",
+   "station": "ml10_19",
+   "role": "interactive",
+   "function": "One neutral counterweight",
+   "source": "extracted SACRED_ALPHA_B06_R01/ACCEPTED_CANDIDATE/new/ml10_19/ml10_19_counterweight_R02.png",
+   "sha256": "967301ac0f9d96334edf223b15f5fc6eae21f1dccfdc2167c83b501b7a42af77",
+   "sha_matches_manifest": true,
+   "size": [
+    1254,
+    1254
+   ],
+   "mode": "RGBA",
+   "in_runtime": false,
+   "decision": "NO_REPLACEMENT",
+   "status": "REVIEW",
+   "reason": "interactive object drawn today as a labelled text button in the locked workshop view; binding needs a production view (binding layer, like 13/14/16/23/24) with tap tests -> not a drop-in replacement",
+   "before_after_board": "ATHRAN_FINAL_LOCK/06_EVIDENCE/sacred_alpha/before_after_ml10_19.jpg"
+  },
+  {
+   "asset_id": "ml10_19/crate",
+   "station": "ml10_19",
+   "role": "interactive",
+   "function": "One ancient record crate",
+   "source": "extracted SACRED_ALPHA_B06_R01/ACCEPTED_CANDIDATE/new/ml10_19/ml10_19_crate_R02.png",
+   "sha256": "20cecf90dd0a7e33f28da4c84bec71469613c3a9a4037e48c530f4c895ef12e4",
+   "sha_matches_manifest": true,
+   "size": [
+    1254,
+    1254
+   ],
+   "mode": "RGBA",
+   "in_runtime": false,
+   "decision": "NO_REPLACEMENT",
+   "status": "REVIEW",
+   "reason": "interactive object drawn today as a labelled text button in the locked workshop view; binding needs a production view (binding layer, like 13/14/16/23/24) with tap tests -> not a drop-in replacement",
+   "before_after_board": "ATHRAN_FINAL_LOCK/06_EVIDENCE/sacred_alpha/before_after_ml10_19.jpg"
+  },
+  {
+   "asset_id": "ml10_19/platform",
+   "station": "ml10_19",
+   "role": "interactive",
+   "function": "One empty wooden platform",
+   "source": "extracted SACRED_ALPHA_B06_R01/ACCEPTED_CANDIDATE/prior/ml10_19/ml10_19_platform_original.jpg",
+   "sha256": "8532f8fe4705b0c633b0cc1b1d4ee17de8155a8e3c116b8ab9be543362f11c2f",
+   "sha_matches_manifest": true,
+   "size": [
+    2064,
+    512
+   ],
+   "mode": "RGB",
+   "in_runtime": false,
+   "decision": "NO_REPLACEMENT",
+   "status": "REVIEW",
+   "reason": "interactive object drawn today as a labelled text button in the locked workshop view; binding needs a production view (binding layer, like 13/14/16/23/24) with tap tests -> not a drop-in replacement",
+   "before_after_board": "ATHRAN_FINAL_LOCK/06_EVIDENCE/sacred_alpha/before_after_ml10_19.jpg"
+  },
+  {
+   "asset_id": "ml10_19/rail",
+   "station": "ml10_19",
+   "role": "interactive",
+   "function": "One neutral rail segment",
+   "source": "extracted SACRED_ALPHA_B06_R01/ACCEPTED_CANDIDATE/new/ml10_19/ml10_19_rail_R02.png",
+   "sha256": "aa572ea54eabfff4560dd79ab29916bba7e8ef88713951fa87a5b86c566a085f",
+   "sha_matches_manifest": true,
+   "size": [
+    1254,
+    1254
+   ],
+   "mode": "RGBA",
+   "in_runtime": false,
+   "decision": "NO_REPLACEMENT",
+   "status": "REVIEW",
+   "reason": "interactive object drawn today as a labelled text button in the locked workshop view; binding needs a production view (binding layer, like 13/14/16/23/24) with tap tests -> not a drop-in replacement",
+   "before_after_board": "ATHRAN_FINAL_LOCK/06_EVIDENCE/sacred_alpha/before_after_ml10_19.jpg"
+  },
+  {
+   "asset_id": "ml10_20/document",
+   "station": "ml10_20",
+   "role": "interactive",
+   "function": "One blank rolled document",
+   "source": "extracted SACRED_ALPHA_B07_R01/ACCEPTED_CANDIDATE/new/ml10_20/ml10_20_document_R01.png",
+   "sha256": "f16d85ba1b451e779d22a3dc185970a56f6d7c613ec5f0e65158fc26905aeadd",
+   "sha_matches_manifest": true,
+   "size": [
+    1330,
+    1183
+   ],
+   "mode": "RGBA",
+   "in_runtime": false,
+   "decision": "NO_REPLACEMENT",
+   "status": "REVIEW",
+   "reason": "interactive object drawn today as a labelled text button in the locked workshop view; binding needs a production view (binding layer, like 13/14/16/23/24) with tap tests -> not a drop-in replacement",
+   "before_after_board": "ATHRAN_FINAL_LOCK/06_EVIDENCE/sacred_alpha/before_after_ml10_20.jpg"
+  },
+  {
+   "asset_id": "ml10_20/read_stamp",
+   "station": "ml10_20",
+   "role": "interactive",
+   "function": "One reading seal, distinctive neutral geometry",
+   "source": "extracted SACRED_ALPHA_B07_R01/ACCEPTED_CANDIDATE/new/ml10_20/ml10_20_read_stamp_R02.png",
+   "sha256": "1736336d39c54936109ac67e4e97be53c8a1fe3da7756a65bfc59a8e5c32d3ed",
+   "sha_matches_manifest": true,
+   "size": [
+    1254,
+    1254
+   ],
+   "mode": "RGBA",
+   "in_runtime": false,
+   "decision": "NO_REPLACEMENT",
+   "status": "REVIEW",
+   "reason": "state marker: binding needs a rule-by-rule check that the picture shows only states the engine already shows (no new hint); needs a production-view pass",
+   "before_after_board": "ATHRAN_FINAL_LOCK/06_EVIDENCE/sacred_alpha/before_after_ml10_20.jpg"
+  },
+  {
+   "asset_id": "ml10_20/verify_stamp",
+   "station": "ml10_20",
+   "role": "interactive",
+   "function": "One verification seal, different from read seal",
+   "source": "extracted SACRED_ALPHA_B07_R01/ACCEPTED_CANDIDATE/new/ml10_20/ml10_20_verify_stamp_R01.png",
+   "sha256": "0478a477d4f33f38502a9d57b3e374df586c73075b677d5836992f2814dbb6cd",
+   "sha_matches_manifest": true,
+   "size": [
+    1261,
+    1247
+   ],
+   "mode": "RGBA",
+   "in_runtime": false,
+   "decision": "NO_REPLACEMENT",
+   "status": "REVIEW",
+   "reason": "state marker: binding needs a rule-by-rule check that the picture shows only states the engine already shows (no new hint); needs a production-view pass",
+   "before_after_board": "ATHRAN_FINAL_LOCK/06_EVIDENCE/sacred_alpha/before_after_ml10_20.jpg"
+  },
+  {
+   "asset_id": "ml10_20/blocked_slot",
+   "station": "ml10_20",
+   "role": "interactive",
+   "function": "One closed stone slot marker",
+   "source": "extracted SACRED_ALPHA_B07_R01/ACCEPTED_CANDIDATE/new/ml10_20/ml10_20_blocked_slot_R01.png",
+   "sha256": "4e4468839b5bf9e93f5fb54f64b941c99020a46bc42bb3201d6fd939e5221ae3",
+   "sha_matches_manifest": true,
+   "size": [
+    1312,
+    1199
+   ],
+   "mode": "RGBA",
+   "in_runtime": false,
+   "decision": "NO_REPLACEMENT",
+   "status": "REVIEW",
+   "reason": "state marker: binding needs a rule-by-rule check that the picture shows only states the engine already shows (no new hint); needs a production-view pass",
+   "before_after_board": "ATHRAN_FINAL_LOCK/06_EVIDENCE/sacred_alpha/before_after_ml10_20.jpg"
+  },
+  {
+   "asset_id": "ml10_20/board_base",
+   "station": "ml10_20",
+   "role": "interactive",
+   "function": "One empty wood/limestone substrate",
+   "source": "extracted SACRED_ALPHA_B07_R01/ACCEPTED_CANDIDATE/prior/ml10_20/ml10_20_board_base_original.jpg",
+   "sha256": "a109833d9ad9071f91256b591c9067fc2f8e6bb885191d8113a2e6ffce1a0a8d",
+   "sha_matches_manifest": true,
+   "size": [
+    848,
+    1264
+   ],
+   "mode": "RGB",
+   "in_runtime": false,
+   "decision": "NO_REPLACEMENT",
+   "status": "RESERVED",
+   "reason": "decorative backdrop/edge/substrate: the locked view has no slot for it; adding one changes layout and readability on iPhone without a functional gain",
+   "before_after_board": "ATHRAN_FINAL_LOCK/06_EVIDENCE/sacred_alpha/before_after_ml10_20.jpg"
+  },
+  {
+   "asset_id": "ml10_21/tile",
+   "station": "ml10_21",
+   "role": "interactive",
+   "function": "One orthographic stone tile",
+   "source": "extracted SACRED_ALPHA_B07_R01/ACCEPTED_CANDIDATE/prior/ml10_21/ml10_21_tile_original.jpg",
+   "sha256": "748e49b3699bb591f708595f5e8860f59e1cee88db23cf60d2c964ac92bba2cf",
+   "sha_matches_manifest": true,
+   "size": [
+    1024,
+    1024
+   ],
+   "mode": "RGB",
+   "in_runtime": false,
+   "decision": "NO_REPLACEMENT",
+   "status": "RESERVED",
+   "reason": "decorative backdrop/edge/substrate: the locked view has no slot for it; adding one changes layout and readability on iPhone without a functional gain",
+   "before_after_board": "ATHRAN_FINAL_LOCK/06_EVIDENCE/sacred_alpha/before_after_ml10_21.jpg"
+  },
+  {
+   "asset_id": "ml10_21/lantern",
+   "station": "ml10_21",
+   "role": "interactive",
+   "function": "One ancient lantern",
+   "source": "extracted SACRED_ALPHA_B07_R01/ACCEPTED_CANDIDATE/new/ml10_21/ml10_21_lantern_R01.png",
+   "sha256": "06b349e51aee1211000db55760d1a5aaf5c840b27ab77aa358c11368c7566e0c",
+   "sha_matches_manifest": true,
+   "size": [
+    1091,
+    1442
+   ],
+   "mode": "RGBA",
+   "in_runtime": false,
+   "decision": "NO_REPLACEMENT",
+   "status": "REVIEW",
+   "reason": "interactive object drawn today as a labelled text button in the locked workshop view; binding needs a production view (binding layer, like 13/14/16/23/24) with tap tests -> not a drop-in replacement",
+   "before_after_board": "ATHRAN_FINAL_LOCK/06_EVIDENCE/sacred_alpha/before_after_ml10_21.jpg"
+  },
+  {
+   "asset_id": "ml10_21/closed_marker",
+   "station": "ml10_21",
+   "role": "interactive",
+   "function": "One closed stone marker",
+   "source": "extracted SACRED_ALPHA_B07_R01/ACCEPTED_CANDIDATE/new/ml10_21/ml10_21_closed_marker_R02.png",
+   "sha256": "cad80e3cc91115f89d8b7d61cd244e7dc7327271eb96db5ead8a997b1b0f93ae",
+   "sha_matches_manifest": true,
+   "size": [
+    1263,
+    1245
+   ],
+   "mode": "RGBA",
+   "in_runtime": false,
+   "decision": "NO_REPLACEMENT",
+   "status": "REVIEW",
+   "reason": "state marker: binding needs a rule-by-rule check that the picture shows only states the engine already shows (no new hint); needs a production-view pass",
+   "before_after_board": "ATHRAN_FINAL_LOCK/06_EVIDENCE/sacred_alpha/before_after_ml10_21.jpg"
+  },
+  {
+   "asset_id": "ml10_21/safe_marker",
+   "station": "ml10_21",
+   "role": "interactive",
+   "function": "One traversable stone marker",
+   "source": "extracted SACRED_ALPHA_B07_R01/ACCEPTED_CANDIDATE/new/ml10_21/ml10_21_safe_marker_R02.png",
+   "sha256": "3b400773c8945db31be92068fa97020061387457085755477be37de73fe8b91b",
+   "sha_matches_manifest": true,
+   "size": [
+    1312,
+    1199
+   ],
+   "mode": "RGBA",
+   "in_runtime": false,
+   "decision": "NO_REPLACEMENT",
+   "status": "REVIEW",
+   "reason": "state marker: binding needs a rule-by-rule check that the picture shows only states the engine already shows (no new hint); needs a production-view pass",
+   "before_after_board": "ATHRAN_FINAL_LOCK/06_EVIDENCE/sacred_alpha/before_after_ml10_21.jpg"
+  },
+  {
+   "asset_id": "ml10_21/witness_marker",
+   "station": "ml10_21",
+   "role": "interactive",
+   "function": "One neutral witness marker",
+   "source": "extracted SACRED_ALPHA_B07_R01/ACCEPTED_CANDIDATE/new/ml10_21/ml10_21_witness_marker_R02.png",
+   "sha256": "eb34edd19fd72762b5afb727102bb584dcb53a191f83566a61d6ae28d293acf3",
+   "sha_matches_manifest": true,
+   "size": [
+    1262,
+    1246
+   ],
+   "mode": "RGBA",
+   "in_runtime": false,
+   "decision": "NO_REPLACEMENT",
+   "status": "REVIEW",
+   "reason": "state marker: binding needs a rule-by-rule check that the picture shows only states the engine already shows (no new hint); needs a production-view pass",
+   "before_after_board": "ATHRAN_FINAL_LOCK/06_EVIDENCE/sacred_alpha/before_after_ml10_21.jpg"
+  },
+  {
+   "asset_id": "ml10_22/source_vessel",
+   "station": "ml10_22",
+   "role": "interactive",
+   "function": "One neutral source vessel, no concentration",
+   "source": "extracted SACRED_ALPHA_B07_R01/ACCEPTED_CANDIDATE/new/ml10_22/ml10_22_source_vessel_R01.png",
+   "sha256": "585ca25d7d56ee7fb0ad645f9b874eb64ec7b386f6b24abea207605f016c85b3",
+   "sha_matches_manifest": true,
+   "size": [
+    1312,
+    1199
+   ],
+   "mode": "RGBA",
+   "in_runtime": false,
+   "decision": "NO_REPLACEMENT",
+   "status": "REVIEW",
+   "reason": "interactive object drawn today as a labelled text button in the locked workshop view; binding needs a production view (binding layer, like 13/14/16/23/24) with tap tests -> not a drop-in replacement",
+   "before_after_board": "ATHRAN_FINAL_LOCK/06_EVIDENCE/sacred_alpha/before_after_ml10_22.jpg"
+  },
+  {
+   "asset_id": "ml10_22/basin",
+   "station": "ml10_22",
+   "role": "interactive",
+   "function": "One neutral empty basin",
+   "source": "extracted SACRED_ALPHA_B07_R01/ACCEPTED_CANDIDATE/new/ml10_22/ml10_22_basin_R01.png",
+   "sha256": "ef03ba9257e25a722181ccc9cffc0e1a3c9e4d1393470b3df13200a3c1624bd0",
+   "sha_matches_manifest": true,
+   "size": [
+    1536,
+    1024
+   ],
+   "mode": "RGBA",
+   "in_runtime": false,
+   "decision": "NO_REPLACEMENT",
+   "status": "REVIEW",
+   "reason": "interactive object drawn today as a labelled text button in the locked workshop view; binding needs a production view (binding layer, like 13/14/16/23/24) with tap tests -> not a drop-in replacement",
+   "before_after_board": "ATHRAN_FINAL_LOCK/06_EVIDENCE/sacred_alpha/before_after_ml10_22.jpg"
+  },
+  {
+   "asset_id": "ml10_22/measure",
+   "station": "ml10_22",
+   "role": "interactive",
+   "function": "One neutral measuring cup, no numbers",
+   "source": "extracted SACRED_ALPHA_B07_R01/ACCEPTED_CANDIDATE/new/ml10_22/ml10_22_measure_R01.png",
+   "sha256": "e0485eadea3406156003ff8765d6e1020e29215283e3fbe6ee089f0b9a83a338",
+   "sha_matches_manifest": true,
+   "size": [
+    1536,
+    1024
+   ],
+   "mode": "RGBA",
+   "in_runtime": false,
+   "decision": "NO_REPLACEMENT",
+   "status": "REVIEW",
+   "reason": "interactive object drawn today as a labelled text button in the locked workshop view; binding needs a production view (binding layer, like 13/14/16/23/24) with tap tests -> not a drop-in replacement",
+   "before_after_board": "ATHRAN_FINAL_LOCK/06_EVIDENCE/sacred_alpha/before_after_ml10_22.jpg"
+  }
+ ],
+ "replaced": [],
+ "bound_reviewed": [
+  {
+   "asset_id": "ml10_13/stone_dish",
+   "path": "ATHRAN/regenesis/art/ml10_13/dish.png",
+   "sha256": "2c7c3996aeca6eed53521245bf49ed3324a5f2dc2037d774dfb9ee1332d7c70c",
+   "runtime_sha_ok": true,
+   "decision": "KEEP (no final approval)"
+  },
+  {
+   "asset_id": "ml10_14/relief_block",
+   "path": "ATHRAN/regenesis/art/ml10_14/block.png",
+   "sha256": "5ef679605349f1b5d27ef88e2f6a91fca44d62f8f4e16a81c9bbc37480812014",
+   "runtime_sha_ok": true,
+   "decision": "KEEP (no final approval)"
+  },
+  {
+   "asset_id": "ml10_16/shipping_card",
+   "path": "ATHRAN/regenesis/art/ml10_16/cargo_card.jpg",
+   "sha256": "d2c91e0359ca1683ce59696a8aee714a9bc02f352f16fd06161b67080e8381bd",
+   "runtime_sha_ok": true,
+   "decision": "KEEP (no final approval)"
+  },
+  {
+   "asset_id": "ml10_16/dock",
+   "path": "ATHRAN/regenesis/art/ml10_16/warehouse.png",
+   "sha256": "2e014d1b739c0676c3d5ba7bfa6cf7a70853450e8a5a524a98ff379ea36400ce",
+   "runtime_sha_ok": true,
+   "decision": "KEEP (no final approval)"
+  },
+  {
+   "asset_id": "ml10_16/stamp",
+   "path": "ATHRAN/regenesis/art/ml10_16/stamp.png",
+   "sha256": "307bf2f92fba835a0b8a4694196c0e41233b9e9732bac43b94f8d15589aa7b92",
+   "runtime_sha_ok": true,
+   "decision": "KEEP (no final approval)"
+  }
+ ],
+ "counts": {
+  "REVIEW": 47,
+  "RESERVED": 20
+ }
+}

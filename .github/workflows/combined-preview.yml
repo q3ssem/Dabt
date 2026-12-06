@@ -55,6 +55,11 @@ jobs:
           run_qa 09_PREVIEW_QA/ng_final.py ${{ matrix.engine }} http://127.0.0.1:8765 /tmp/ng-final
           run_qa 09_PREVIEW_QA/ng_phoenix.py ${{ matrix.engine }} http://127.0.0.1:8765 /tmp/ng-phoenix
           run_qa ATHRAN/qa/athran_browser.py ${{ matrix.engine }}
+          node 09_PREVIEW_QA/athran/witness_export.mjs
+          run_qa 09_PREVIEW_QA/athran/real_tap.py ${{ matrix.engine }}
+          run_qa 09_PREVIEW_QA/athran/full_solve.py ${{ matrix.engine }}
+          run_qa 09_PREVIEW_QA/athran/identity_migration.py ${{ matrix.engine }} ATHRAN_FINAL_LOCK/06_EVIDENCE/identity/old_build_d441358_storage_state.json ATHRAN_FINAL_LOCK/06_EVIDENCE/identity/partial17_state.json
+          run_qa 09_PREVIEW_QA/athran/audio_lock_check.py /tmp ${{ matrix.engine }}
           run_qa 09_PREVIEW_QA/play_monkey.py ${{ matrix.engine }} 40 7
           run_qa 09_PREVIEW_QA/titan_visual_gate.py ${{ matrix.engine }} r03 http://127.0.0.1:8765/
           run_qa 09_QA/titan_trials_qa.py ${{ matrix.engine }}

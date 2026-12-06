@@ -1,0 +1,110 @@
+[
+ {
+  "item": "A-01 ml10_13 scale_piece",
+  "file": "phx4/x/ml10_13/scale_piece.png",
+  "sha256": "6c52a6ee1d8e29732469a72078b844c08d19dcedf318d3702bab0e42b28ca443",
+  "size": [
+   512,
+   512
+  ],
+  "mode": "RGBA",
+  "has_alpha": true,
+  "transparent_px_pct": 53.2
+ },
+ {
+  "item": "A-02 ml10_13 icon",
+  "file": "phx4/x/ml10_13/icon.png",
+  "sha256": "8b09b8240e03a78f222473d2f568f66814fed9d10051bd24c372b773eabba7aa",
+  "size": [
+   1024,
+   1024
+  ],
+  "mode": "RGBA",
+  "has_alpha": true,
+  "transparent_px_pct": 61.4
+ },
+ {
+  "item": "A-03 ml10_23 board_bg",
+  "file": "phx4/x/ml10_23/board_bg.png",
+  "sha256": "b1be5d4b2b62f3940b11ce12dd456748ba47b5f18cf7237e12164ee0f2d99d8b",
+  "size": [
+   1536,
+   2048
+  ],
+  "mode": "RGBA",
+  "has_alpha": true,
+  "transparent_px_pct": 0.0
+ },
+ {
+  "item": "A-04 ml10_07 resource_ruler R02",
+  "file": "extract/SACRED_ALPHA_B03_R01/NEEDS_REFINEMENT/new/ml10_07/ml10_07_resource_ruler_R02.png",
+  "sha256": "66d8ce44983b0d212f6cd5b1321400a5451c9a74552658fb4f15360d7315e470",
+  "size": [
+   2172,
+   724
+  ],
+  "mode": "RGB",
+  "has_alpha": false,
+  "transparent_px_pct": 0.0
+ },
+ {
+  "item": "A-05 ml10_11 channel R02",
+  "file": "extract/SACRED_ALPHA_B04_R01/NEEDS_REFINEMENT/new/ml10_11/ml10_11_channel_R02.png",
+  "sha256": "20901dfa10ba33bc49677e46a1a5a05c771cd901a11ce624cf8b8e3f35ded9df",
+  "size": [
+   2172,
+   724
+  ],
+  "mode": "RGBA",
+  "has_alpha": true,
+  "transparent_px_pct": 52.2
+ },
+ {
+  "item": "A-06 ml10_19 icon R01",
+  "file": "extract/SACRED_ALPHA_B06_R01/NEEDS_REFINEMENT/new/ml10_19/ml10_19_icon_R01.png",
+  "sha256": "145b4bfec0badb0aa4450f27b4e3f1b9a393d7278e989a3a5b5d6d04492f09e9",
+  "size": [
+   1254,
+   1254
+  ],
+  "mode": "RGBA",
+  "has_alpha": true,
+  "transparent_px_pct": 83.2
+ },
+ {
+  "item": "A-06 ml10_20 icon R01",
+  "file": "extract/SACRED_ALPHA_B07_R01/NEEDS_REFINEMENT/new/ml10_20/ml10_20_icon_R01.png",
+  "sha256": "2c1b009f13ef57d2eb18a391dd71722593fffbc9008c46c9832957cf60139c9a",
+  "size": [
+   1254,
+   1254
+  ],
+  "mode": "RGBA",
+  "has_alpha": true,
+  "transparent_px_pct": 55.3
+ },
+ {
+  "item": "A-06 ml10_21 icon R02",
+  "file": "extract/SACRED_ALPHA_B07_R01/NEEDS_REFINEMENT/new/ml10_21/ml10_21_icon_R02.png",
+  "sha256": "58a63c7df04d8a0a303c6bad5d2bb2ff42d985087237a0d20e20dc12a25aa9b4",
+  "size": [
+   1254,
+   1254
+  ],
+  "mode": "RGBA",
+  "has_alpha": true,
+  "transparent_px_pct": 62.8
+ },
+ {
+  "item": "A-06 ml10_22 icon R02",
+  "file": "extract/SACRED_ALPHA_B07_R01/NEEDS_REFINEMENT/new/ml10_22/ml10_22_icon_R02.png",
+  "sha256": "a4d42490684d6bf66e714be128f4d41d205852c5b7cc30f7273b27061dbda305",
+  "size": [
+   1254,
+   1254
+  ],
+  "mode": "RGBA",
+  "has_alpha": true,
+  "transparent_px_pct": 60.9
+ }
+]
