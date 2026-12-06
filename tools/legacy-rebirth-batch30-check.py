@@ -75,7 +75,14 @@ with sync_playwright() as p:
         f.locator('[data-action^="listen:"]').first.tap(timeout=10000)
         pg.wait_for_function("(n)=>document.querySelector('#rebirth-overlay iframe').contentWindow.pilotDiagnostics().audio.started>n",arg=prior,timeout=5000)
         assert snapshot(pg)['snapshot']==changed['snapshot']
+        # Authored playback adds its own highlight only after noteSequence audio starts.
+        f.locator('[data-action^="listen:"].playing').first.wait_for(state='visible',timeout=5000)
+        assert snapshot(pg)['audio']['active'] is True
+        pg.wait_for_function(diag+"?.audio.active===false",timeout=10000)
+        f.locator('[data-action^="listen:"].playing').first.wait_for(state='hidden',timeout=5000)
+        assert snapshot(pg)['snapshot']==changed['snapshot']
         row['melody_audio_started']=True
+        row['melody_highlight_and_completion']=True
     row['motion']=pg.evaluate("document.querySelector('#rebirth-overlay iframe').contentWindow.r07")
     pg.screenshot(path=str(out/(name+'-'+gid+'-changed.png')))
     pg.locator('#rebirth-close').click()
