@@ -1,0 +1,43 @@
+name: Legacy Rebirth R12 full-route gate
+on:
+  push:
+    branches: [integration/mindlab-legacy-rebirth-r12]
+    paths: ['.github/workflows/legacy-rebirth-r12-full.yml','tools/rebirth-r12-derive-witnesses.mjs','tools/legacy-rebirth-r12-full-routes.py','legacy-rebirth/prepare-batch40.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  routes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Generate trial and derive solution witnesses outside runtime
+        run: |
+          mkdir -p /tmp/rebirth-r12-full
+          python -m pip install Pillow==11.3.0 playwright==1.65.3
+          python legacy-rebirth/prepare-batch40.py
+          python tools/legacy-rebirth-bridge.py
+          cp legacy-rebirth/pilot/batch40-evidence.json /tmp/rebirth-r12-full/
+          node tools/rebirth-r12-derive-witnesses.mjs legacy-rebirth/pilot /tmp/r12-witnesses.json
+          git diff --exit-code -- index.html upgrade/core.js ui/app.js
+          python -m playwright install --with-deps chromium webkit
+      - name: Full solutions through touch controls with normal motion
+        run: |
+          python -m http.server 8892 --bind 127.0.0.1 >/tmp/rebirth-r12-full/server.log 2>&1 &
+          python tools/legacy-rebirth-r12-full-routes.py /tmp/rebirth-r12-full http://127.0.0.1:8892/legacy-rebirth-preview.html /tmp/r12-witnesses.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: legacy-rebirth-r12-full-evidence
+          path: /tmp/rebirth-r12-full/
+          if-no-files-found: warn
