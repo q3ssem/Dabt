@@ -28,6 +28,17 @@ with sync_playwright() as p:
     page.wait_for_function("[...document.querySelectorAll('#screen .world-art')].every(i=>i.complete&&i.naturalWidth>0)")
     assert page.locator('#screen .world-art').count()==(4 if route=='home' else 6)
     assert page.locator('#screen .grid>.card[data-kind]').evaluate_all("els=>els.every(e=>getComputedStyle(e).backgroundColor==='rgba(0, 0, 0, 0)')")
+   if route=='home':
+    expect(page.locator('.vignette-art:visible')).to_have_count(3)
+    assert page.locator('.celestial-hero').evaluate("e=>{const a=e.querySelector('.celestial-hero-copy').getBoundingClientRect(),b=e.querySelector('.sacred-vignette').getBoundingClientRect();return Math.min(a.right,b.right)-Math.max(a.left,b.left)<=1}")
+   if route=='campaign':
+    expect(page.locator('.sacred-atlas .chapter-symbol:visible')).to_have_count(4)
+   if route=='journal':
+    expect(page.locator('.museum-symbol:visible')).to_have_count(3)
+    expect(page.locator('.museum-copy .empty-state')).to_have_count(3)
+    expect(page.locator('.museum-copy .empty-state').first).to_have_text('لا توجد بيانات معتمدة للعرض.')
+   if route=='progress':
+    expect(page.locator('.progress-emblem')).to_be_visible()
    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+2'),(route,w)
    assert page.locator('nav button').evaluate_all('(els)=>els.every(e=>e.getBoundingClientRect().width>=44 && e.getBoundingClientRect().height>=44)'),(route,w)
    page.screenshot(path=str(out/f'{w}x{h}-{route}.png'),animations='disabled',full_page=True)

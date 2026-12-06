@@ -27,7 +27,7 @@ const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className
 
 // CELESTIAL: decorative chrome only; local artwork already shipped in NG R01.
 // No new gameplay bindings, no cover approval and no additional binary copies.
-const CHROME_ART=Object.freeze({"home":"NG03/art/objects/08-lamp.webp","campaign":"NG03/art/objects/15-compass.webp","library":"NG03/art/objects/01-book.webp","brain":"NG21/art/butterfly/open.webp","settings":"NG25/art/tasks/07-tools.webp","athran":"NG03/art/objects/02-key.webp","progress":"NG03/art/objects/14-scroll.webp","seas":"NG03/art/objects/09-shell.webp","palace":"NG03/art/objects/05-mirror.webp","logic":"NG03/art/objects/20-abacus.webp","movement":"NG03/art/objects/21-astrolabe.webp","wreck":"NG03/art/objects/13-casket.webp"});
+const CHROME_ART=Object.freeze({"home":"NG03/art/objects/08-lamp.webp","campaign":"NG03/art/objects/15-compass.webp","library":"NG03/art/objects/01-book.webp","brain":"NG21/art/butterfly/open.webp","settings":"NG25/art/tasks/07-tools.webp","athran":"NG03/art/objects/02-key.webp","progress":"NG03/art/objects/14-scroll.webp","seas":"NG03/art/objects/09-shell.webp","palace":"NG03/art/objects/05-mirror.webp","logic":"NG03/art/objects/20-abacus.webp","movement":"NG03/art/objects/21-astrolabe.webp","wreck":"NG03/art/objects/13-casket.webp","lighthouse":"NG07/art/landmarks/lighthouse.webp","gate":"NG07/art/landmarks/gate.webp","quill":"NG03/art/objects/06-quill.webp","goblet":"NG03/art/objects/04-goblet.webp"});
 function chromeArt(kind,cls,onReady){
  const path=CHROME_ART[kind];if(!path)return null;
  const img=el('img',cls);img.alt='';img.setAttribute('aria-hidden','true');img.decoding='async';
@@ -41,7 +41,7 @@ for(const b of document.querySelectorAll('nav button[data-page]')){
  if(img)b.prepend(img);
 }
 function decorateCard(c,kind){const img=chromeArt(kind,'world-art');if(img)c.prepend(img);c.dataset.kind=kind;return c}
-const chapterSymbols=Object.freeze({seven_seas:'seas',palace:'palace',atheran:'athran',side:'athran'});
+const chapterSymbols=Object.freeze({seven_seas:'lighthouse',palace:'palace',atheran:'gate',side:'athran'});
 const librarySymbols=Object.freeze({logic:'logic',movement:'movement',pirate:'seas',wreck:'wreck',palace:'palace',atheran:'athran'});
 
 const ar=n=>new Intl.NumberFormat('ar-SA',{useGrouping:false}).format(n);
@@ -69,7 +69,11 @@ function render(page,id){titan.stats.stop();screen.replaceChildren();
  if(page==='home'){
   const hero=el('section','hero celestial-hero');
   const intro=el('div','celestial-hero-copy');intro.append(el('p','eyebrow','رحلة الكنز'),el('h2','','لكل لغز حكاية'),el('p','','ثلاثة فصول، وعوالم من الأدلة والأسرار تنتظر الاكتشاف.'));
-  hero.append(intro,button('استكشف فصول الرحلة','hero-action',()=>go('campaign')));screen.append(hero);
+  const vignette=el('div','sacred-vignette');vignette.setAttribute('aria-hidden','true');
+  for(const [kind,position] of [['campaign','central'],['progress','paper'],['home','lantern']]){
+   const art=chromeArt(kind,'vignette-art vignette-'+position);if(art)vignette.append(art);
+  }
+  hero.append(vignette,intro,button('استكشف فصول الرحلة','hero-action',()=>go('campaign')));screen.append(hero);
   const last=titan.resume.last(),p=last&&routes.puzzles.find(x=>x.id===last.id&&x.visibility==='normal'&&registry.get(x.id));
   if(p){const resume=button('','celestial-resume',()=>go('puzzle',p.id));const copy=el('span','resume-copy');copy.append(el('strong','','متابعة آخر لغز'),el('small','',p.title??p.name??p.id));const arrow=el('span','resume-arrow','‹');arrow.setAttribute('aria-hidden','true');resume.append(copy,arrow);screen.append(resume)}
   screen.append(el('h3','section-heading','اختر تجربتك'));const grid=el('div','grid celestial-worlds');
@@ -83,7 +87,7 @@ function render(page,id){titan.stats.stop();screen.replaceChildren();
   return;
  }
  if(page==='campaign'||page==='side'){
-  const side=page==='side',list=side?routes.sideJourneys:routes.campaign;screen.append(head(side?'رحلة جانبية':'رحلة الكنز',side?'مغامرة مستقلة عن تقدم القصة الرئيسية.':'تبدأ بالبحار السبعة، ثم قصر المرايا، ثم أرض أَثْرَان.'));const group=el('div','chapter-list');list.forEach((c,i)=>group.append(chapterButton(c,i,side)));screen.append(group);if(!side){screen.append(el('h3','section-heading','رحلات أخرى'),chapterButton(routes.sideJourneys[0],0,true));screen.append(button('دفتر الرحلة والأدلة','journey-entry journal-entry',()=>go('journal')))}screen.append(notice(side?'رحلة أَثْرَان متاحة كمعاينة للمالك (HOLD) بمحركاتها الأصلية وتقدمها المستقل.':'الفهرس متاح للاستعراض، أما اللعب وشروط الفتح فتنتظر اعتماد المحركات.'));return;
+  const side=page==='side',list=side?routes.sideJourneys:routes.campaign;screen.append(head(side?'رحلة جانبية':'رحلة الكنز',side?'مغامرة مستقلة عن تقدم القصة الرئيسية.':'تبدأ بالبحار السبعة، ثم قصر المرايا، ثم أرض أَثْرَان.'));const group=el('div','chapter-list sacred-atlas');list.forEach((c,i)=>group.append(chapterButton(c,i,side)));screen.append(group);if(!side){const other=el('div','chapter-list sacred-atlas sacred-atlas-side');other.append(chapterButton(routes.sideJourneys[0],0,true));screen.append(el('h3','section-heading','رحلات أخرى'),other);screen.append(button('دفتر الرحلة والأدلة','journey-entry journal-entry',()=>go('journal')))}screen.append(notice(side?'رحلة أَثْرَان متاحة كمعاينة للمالك (HOLD) بمحركاتها الأصلية وتقدمها المستقل.':'الفهرس متاح للاستعراض، أما اللعب وشروط الفتح فتنتظر اعتماد المحركات.'));return;
  }
  if(page==='chapter'){
   const c=[...routes.campaign,...routes.sideJourneys].find(x=>x.id===id);if(!c)return render('campaign');const parent=chapterParent(routes,id);screen.append(button(parent==='side'?'رجوع إلى الرحلة الجانبية':'رجوع إلى الرحلات','back',()=>go(parent)),head(c.title,ar(c.stations.length)+' محطة حسب الترتيب الأصلي'),(c.id==='side'?notice('رحلة أَثْرَان الأصلية · معاينة للمالك (HOLD): تُحفظ في سجلها المستقل ولا تدخل في تقدم القصة.'):notice('المحطات قيد التجهيز؛ لا يمكن بدء اللعب من الفهرس الحالي.')));const list=el('div','station-list station-grid');
@@ -97,8 +101,18 @@ function render(page,id){titan.stats.stop();screen.replaceChildren();
  }
  if(page==='section'){const s=routes.sections.find(s=>s.id===id&&s.visibility==='normal');if(!s)return render('library');screen.append(button('رجوع إلى الأقسام','back',()=>go('library')),head(s.title,'ترتيب الفهرس المستعاد'));const list=el('div','station-list');sectionItems(s).forEach((p,i)=>{const row=el('div','station');row.append(el('span','number',ar(i+1)),el('strong','',p.title));if(registry.get(p.id))row.append(button('ابدأ اللعب','',()=>go('puzzle',p.id)));list.append(row)});screen.append(list);return}
  if(page==='brain'){location.href='../NEUROGENESIS/index.html';return}
- if(page==='journal'){screen.append(button('رجوع إلى الرحلة','back',()=>go('campaign')),head('دفتر الرحلة والأدلة','سجل الاكتشافات، مستقل عن إنجازات مكتبة الألغاز.'));const shelves=el('div','journal-shelves');for(const [title,description] of [['المشاهد','تظهر المشاهد التي اكتشفها اللاعب.'],['القرائن','تظهر الأدلة بعد تحقق شروط اكتشافها.'],['المقتنيات','تظهر المقتنيات الموثقة فقط.']]){const shelf=el('section','journal-shelf');shelf.append(el('h3','',title),el('p','muted',description),el('p','empty-state','لا توجد بيانات معتمدة للعرض.'));shelves.append(shelf)}screen.append(shelves,notice('لم تُربط بيانات الرحلات المعتمدة بعد. لا تُمنح اكتشافات من فهرس المحطات.'));return}
- if(page==='progress'){const p=visibleProgress();screen.append(head('دفتر التقدم','إنجازات مكتبة الألغاز العامة المسجلة على هذا الجهاز.'));if(progress.status!=='ok'){screen.append(notice('تعذر قراءة سجل التقدم.'));return}const summary=el('section','progress-summary');summary.append(el('strong','',ar(p.completed.length)+' إنجاز مسجل'),el('p','muted',ar(p.total)+' هوية عامة في الفهرس؛ العدد لا يعني أنها قابلة للعب.'));screen.append(summary);if(p.completed.length){const list=el('ul','achievement-list');for(const item of p.completed)list.append(el('li','',item.title));screen.append(list)}else screen.append(notice('لا توجد إنجازات عامة مسجلة بعد.'));screen.append(el('h3','section-heading','تقدم المحطات'),notice('مستقل عن حل المحركات. لا توجد بيانات تقدم محطات موثقة ومربوطة بعد.'));return}
+ if(page==='journal'){
+  screen.append(button('رجوع إلى الرحلة','back',()=>go('campaign')),head('دفتر الرحلة والأدلة','سجل الاكتشافات، مستقل عن إنجازات مكتبة الألغاز.'));
+  const exhibit=el('section','sacred-museum');exhibit.append(el('h3','section-heading','متحف الاكتشافات'));
+  const shelves=el('div','journal-shelves');
+  for(const [kind,title,description] of [['gate','المشاهد','تظهر المشاهد التي اكتشفها اللاعب.'],['quill','القرائن','تظهر الأدلة بعد تحقق شروط اكتشافها.'],['goblet','المقتنيات','تظهر المقتنيات الموثقة فقط.']]){
+   const shelf=el('section','journal-shelf');const art=chromeArt(kind,'museum-symbol');if(art)shelf.append(art);
+   const copy=el('div','museum-copy');copy.append(el('h3','',title),el('p','muted',description),el('p','empty-state','لا توجد بيانات معتمدة للعرض.'));
+   shelf.append(copy);shelves.append(shelf);
+  }
+  exhibit.append(shelves);screen.append(exhibit,notice('لم تُربط بيانات الرحلات المعتمدة بعد. لا تُمنح اكتشافات من فهرس المحطات.'));return
+ }
+ if(page==='progress'){const p=visibleProgress();screen.append(head('دفتر التقدم','إنجازات مكتبة الألغاز العامة المسجلة على هذا الجهاز.'));if(progress.status!=='ok'){screen.append(notice('تعذر قراءة سجل التقدم.'));return}const summary=el('section','progress-summary sacred-progress');const emblem=chromeArt('progress','progress-emblem');if(emblem)summary.append(emblem);const stat=el('div','progress-copy');stat.append(el('strong','',ar(p.completed.length)+' إنجاز مسجل'),el('p','muted',ar(p.total)+' هوية عامة في الفهرس؛ العدد لا يعني أنها قابلة للعب.'));summary.append(stat);screen.append(summary);if(p.completed.length){const list=el('ul','achievement-list');for(const item of p.completed)list.append(el('li','',item.title));screen.append(list)}else screen.append(notice('لا توجد إنجازات عامة مسجلة بعد.'));screen.append(el('h3','section-heading','تقدم المحطات'),notice('مستقل عن حل المحركات. لا توجد بيانات تقدم محطات موثقة ومربوطة بعد.'));return}
 }
 scope.listen(document.querySelector('nav'),'click',e=>{const b=e.target.closest('[data-page]');if(b)go(b.dataset.page)});
 try{const ledgerResponse=await fetch('../04_PUZZLES/PUZZLE_REGISTRY.json');if(!ledgerResponse.ok)throw Error('registry unavailable');const pkgResponse=await fetch('../04_PUZZLES/PACKAGE_MANIFESTS.json');if(!pkgResponse.ok)throw Error('package manifests unavailable');enginePackages=await pkgResponse.json();registerDragonWar(registry,await ledgerResponse.json(),{packages:enginePackages,importer:createVerifiedImporter({baseURL:'../'})});const response=await fetch('./content/routes.json');if(!response.ok)throw Error('catalog unavailable');routes=validateCatalog(await response.json());try{const p=await fetch('./content/presentation.json');if(!p.ok)throw Error('presentation unavailable');presentation=validatePresentation(await p.json(),routes)}catch(e){console.warn('G03 presentation fallback',e)}showRoute()}catch{screen.replaceChildren(head('تعذر تحميل الفهرس','تحقق من الاتصال وأعد فتح التطبيق.'))}
