@@ -1,0 +1,673 @@
+{
+  "status": "VERIFIED_PACKAGE_ART_AND_SHARED_AUDIO_REVIEW_PENDING",
+  "archive": {
+    "url": "https://drive.google.com/file/d/1Qz1Os0z7wEgvUtNS6zPXXrJUNTKA_0lh/view",
+    "bytes": 64213091,
+    "sha256": "f1a90e622cee4a6cb14265dbcd4d0acf70ff2224f035eb6fa5b2b6f03d43daf9",
+    "entries": 102,
+    "sha256sums_verified": 101,
+    "crc": "ok",
+    "manifest": "PRODUCTION_MANIFEST.json",
+    "base_commit": "6b8da0f37a112cbd2465b21972be2c7dab74a489"
+  },
+  "audio_note": "مؤثرات مشتركة للمراجعة؛ لم يحدد manifest تخصيصًا لكل لعبة أو يثبت الربط. احفظ أصوات NG13 البحثية واحترم الكتم ولا تكشف الإجابة خلال القياس الموقوت.",
+  "shared_audio": [
+    {
+      "path": "NG_AUDIO_R01/sfx/select.wav",
+      "bytes": 11564,
+      "sha256": "f0cff82a04ef0737d3d88bc76095a0faded5ba65acbf1783b8344452d98bb302",
+      "assetId": "NG/sfx/select",
+      "role": "sound",
+      "durationSeconds": 0.12,
+      "sampleRate": 48000,
+      "channels": 1,
+      "peakDbFS": -3.74,
+      "measuredIntegratedLUFS": "-inf",
+      "loudnessNote": "Integrated LUFS not reliable for short UI transients; use peak and listening review. No forced gain if peak headroom would be exceeded.",
+      "display": [
+        {
+          "path": "NG_AUDIO_R01/sfx/select.ogg",
+          "bytes": 5163,
+          "sha256": "f1e988750d3b0642712198a4b6406689d838521b7ecd0acc63dcafc44df94626",
+          "format": "ogg"
+        },
+        {
+          "path": "NG_AUDIO_R01/sfx/select.m4a",
+          "bytes": 2794,
+          "sha256": "d7160e07412c037e8af1c4eaeb7056df6fafdd81c70f93269a3ed94db6f91d0c",
+          "format": "m4a"
+        }
+      ],
+      "source": "original synthesized UI sound, no third-party sample or melody",
+      "status": "READY_FOR_AUDIO_REVIEW"
+    },
+    {
+      "path": "NG_AUDIO_R01/sfx/move.wav",
+      "bytes": 29804,
+      "sha256": "0d7f773d71560fad4cc5a799f36a5aeba61f69cfd7a5c0e98c0cade5993fb041",
+      "assetId": "NG/sfx/move",
+      "role": "sound",
+      "durationSeconds": 0.31,
+      "sampleRate": 48000,
+      "channels": 1,
+      "peakDbFS": -3.74,
+      "measuredIntegratedLUFS": "-inf",
+      "loudnessNote": "Integrated LUFS not reliable for short UI transients; use peak and listening review. No forced gain if peak headroom would be exceeded.",
+      "display": [
+        {
+          "path": "NG_AUDIO_R01/sfx/move.ogg",
+          "bytes": 6806,
+          "sha256": "66a4ddf327c46a175ee45c0b0b5bf7410c62c1614925929a86ca0313375676e3",
+          "format": "ogg"
+        },
+        {
+          "path": "NG_AUDIO_R01/sfx/move.m4a",
+          "bytes": 5069,
+          "sha256": "deb55bef942c4ffbe7f4e0d1e80150ec7ae5a7e59fc997a1d4fefabedbdbee9c",
+          "format": "m4a"
+        }
+      ],
+      "source": "original synthesized UI sound, no third-party sample or melody",
+      "status": "READY_FOR_AUDIO_REVIEW"
+    },
+    {
+      "path": "NG_AUDIO_R01/sfx/round-start.wav",
+      "bytes": 55722,
+      "sha256": "17ecda8e59001a20912c376bab553a8e0c0a6f15e724c405a3d8f768eb316e54",
+      "assetId": "NG/sfx/round-start",
+      "role": "sound",
+      "durationSeconds": 0.58,
+      "sampleRate": 48000,
+      "channels": 1,
+      "peakDbFS": -4.52,
+      "measuredIntegratedLUFS": "-16.02",
+      "loudnessNote": "Integrated LUFS not reliable for short UI transients; use peak and listening review. No forced gain if peak headroom would be exceeded.",
+      "display": [
+        {
+          "path": "NG_AUDIO_R01/sfx/round-start.ogg",
+          "bytes": 6616,
+          "sha256": "e8835512e55973f8f7ddaf44f91044aa6ea103b9a2c783f7d09f6b3732dfad65",
+          "format": "ogg"
+        },
+        {
+          "path": "NG_AUDIO_R01/sfx/round-start.m4a",
+          "bytes": 8288,
+          "sha256": "76c6762fc9c0ce010f737e904a9fe6cbca36dda901f15a4e113efad484a5babc",
+          "format": "m4a"
+        }
+      ],
+      "source": "original synthesized UI sound, no third-party sample or melody",
+      "status": "READY_FOR_AUDIO_REVIEW"
+    },
+    {
+      "path": "NG_AUDIO_R01/sfx/round-end.wav",
+      "bytes": 74924,
+      "sha256": "7b3eeb9336bfa5c32f0d49ec3c8872a3cf532cfa07f6457cc3b85a37decebefd",
+      "assetId": "NG/sfx/round-end",
+      "role": "sound",
+      "durationSeconds": 0.78,
+      "sampleRate": 48000,
+      "channels": 1,
+      "peakDbFS": -4.06,
+      "measuredIntegratedLUFS": "-16.03",
+      "loudnessNote": "Integrated LUFS not reliable for short UI transients; use peak and listening review. No forced gain if peak headroom would be exceeded.",
+      "display": [
+        {
+          "path": "NG_AUDIO_R01/sfx/round-end.ogg",
+          "bytes": 7487,
+          "sha256": "89d8d80a81f962b0ec5a7908c4aab0058df407c5650c5e11c5d2eca15d739e22",
+          "format": "ogg"
+        },
+        {
+          "path": "NG_AUDIO_R01/sfx/round-end.m4a",
+          "bytes": 10858,
+          "sha256": "c50108195131d727b5700f3733e0553b5897a90939a9f4a10346d872602d5798",
+          "format": "m4a"
+        }
+      ],
+      "source": "original synthesized UI sound, no third-party sample or melody",
+      "status": "READY_FOR_AUDIO_REVIEW"
+    },
+    {
+      "path": "NG_AUDIO_R01/sfx/correct.wav",
+      "bytes": 46124,
+      "sha256": "fe8b308d875a34a3417b7311e515f6baf6ea1879ef50ba6243d8dfa34384d469",
+      "assetId": "NG/sfx/correct",
+      "role": "sound",
+      "durationSeconds": 0.48,
+      "sampleRate": 48000,
+      "channels": 1,
+      "peakDbFS": -4.09,
+      "measuredIntegratedLUFS": "-16.05",
+      "loudnessNote": "Integrated LUFS not reliable for short UI transients; use peak and listening review. No forced gain if peak headroom would be exceeded.",
+      "display": [
+        {
+          "path": "NG_AUDIO_R01/sfx/correct.ogg",
+          "bytes": 6082,
+          "sha256": "386811cac5de6939508cd75f090bc9fa0ed6d1d901597d55dd5346283ef7aba6",
+          "format": "ogg"
+        },
+        {
+          "path": "NG_AUDIO_R01/sfx/correct.m4a",
+          "bytes": 7161,
+          "sha256": "2007bd37ce2652c0cdfbf0a69e66aea9f37b025f8dd2d8606bd153faabd6a3d2",
+          "format": "m4a"
+        }
+      ],
+      "source": "original synthesized UI sound, no third-party sample or melody",
+      "status": "READY_FOR_AUDIO_REVIEW"
+    },
+    {
+      "path": "NG_AUDIO_R01/sfx/wrong.wav",
+      "bytes": 40364,
+      "sha256": "96a99c9af2b161eadc66b0f3e0a7bed61dac85b1b3d7909d26fc266b7d048626",
+      "assetId": "NG/sfx/wrong",
+      "role": "sound",
+      "durationSeconds": 0.42,
+      "sampleRate": 48000,
+      "channels": 1,
+      "peakDbFS": -4.49,
+      "measuredIntegratedLUFS": "-16.05",
+      "loudnessNote": "Integrated LUFS not reliable for short UI transients; use peak and listening review. No forced gain if peak headroom would be exceeded.",
+      "display": [
+        {
+          "path": "NG_AUDIO_R01/sfx/wrong.ogg",
+          "bytes": 5975,
+          "sha256": "55c2eae4a975e11b8ece5fd5a5c2d4d4ead814224a03eb1044f2507e69a82e11",
+          "format": "ogg"
+        },
+        {
+          "path": "NG_AUDIO_R01/sfx/wrong.m4a",
+          "bytes": 6430,
+          "sha256": "15f6a0be044f4e5bfb7d278106d93b794cbe9e33feb2f2fbf330d3846907581a",
+          "format": "m4a"
+        }
+      ],
+      "source": "original synthesized UI sound, no third-party sample or melody",
+      "status": "READY_FOR_AUDIO_REVIEW"
+    }
+  ],
+  "games": [
+    {
+      "id": "NG03",
+      "title": "Memory Museum",
+      "manifest": "NG_ART_R02/NG03/MANIFEST.json",
+      "assets": {
+        "icon": {
+          "png": "NG_ART_R02/NG03/art/icon.png",
+          "png_sha256": "d7cf640a87658721d8a8cf540f136deb799e5948e6ac0b0c7af1e7ba8a554ddd",
+          "webp": "NG_ART_R02/NG03/art/icon.webp",
+          "webp_sha256": "2e3861f5cb52ed397d97479db0face3231ac90c56e0a13ab269b4c58cde9dcd6",
+          "pixels": [
+            1024,
+            1024
+          ],
+          "status": "READY_FOR_ART_REVIEW"
+        },
+        "cover": {
+          "png": "NG_ART_R02/NG03/art/cover.png",
+          "png_sha256": "d9a1537e1f26e6c2210b05147d96549be71960dc0510cfb76f4cb62c3dbd0aa2",
+          "webp": "NG_ART_R02/NG03/art/cover.webp",
+          "webp_sha256": "e70acf1f8ba0d8ad87d72b81d07c7cf6acd8f57cbe5550819b39d9f0e9e63cd6",
+          "pixels": [
+            1024,
+            1536
+          ],
+          "status": "READY_FOR_ART_REVIEW"
+        }
+      },
+      "audio": "shared_audio; game-specific mapping not specified"
+    },
+    {
+      "id": "NG04",
+      "title": "Memory Palace",
+      "manifest": "NG_ART_R02/NG04/MANIFEST.json",
+      "assets": {
+        "icon": {
+          "png": "NG_ART_R02/NG04/art/icon.png",
+          "png_sha256": "6dd8d967654c5c1096c2a2d925bd71152c3fba39669cac4ce6f53d8d87e05ee9",
+          "webp": "NG_ART_R02/NG04/art/icon.webp",
+          "webp_sha256": "bbbe4b559fc1ff3652d51a9c5f35ee5e186313e3164e3cf558c46704eab3c2ab",
+          "pixels": [
+            1024,
+            1024
+          ],
+          "status": "READY_FOR_ART_REVIEW"
+        },
+        "cover": {
+          "png": "NG_ART_R02/NG04/art/cover.png",
+          "png_sha256": "f4dab7d312b295ab9d3b2d85dbfe7565c2b3147a8c3a507be7a7df22382c6383",
+          "webp": "NG_ART_R02/NG04/art/cover.webp",
+          "webp_sha256": "7fa02e625bfe10e2de13e709aa3ae9cb58b8abdefc710f58e08c618efbf4456b",
+          "pixels": [
+            1024,
+            1536
+          ],
+          "status": "READY_FOR_ART_REVIEW"
+        }
+      },
+      "audio": "shared_audio; game-specific mapping not specified"
+    },
+    {
+      "id": "NG06",
+      "title": "Do Not Forget",
+      "manifest": "NG_ART_R02/NG06/MANIFEST.json",
+      "assets": {
+        "icon": {
+          "png": "NG_ART_R02/NG06/art/icon.png",
+          "png_sha256": "fa34a16dbcee31fb07d0b5db3ed01bba997d416f12d63e694f28d85bab03a407",
+          "webp": "NG_ART_R02/NG06/art/icon.webp",
+          "webp_sha256": "1eca5941824c090f7521c7bd4467bd7628790f484a5bc37be0978479f434f997",
+          "pixels": [
+            1024,
+            1024
+          ],
+          "status": "READY_FOR_ART_REVIEW"
+        },
+        "cover": {
+          "png": "NG_ART_R02/NG06/art/cover.png",
+          "png_sha256": "f368b2730be4e2ed169224c3edc8b55773986972e60a277c54f60da7554bb996",
+          "webp": "NG_ART_R02/NG06/art/cover.webp",
+          "webp_sha256": "c0f20e832c3252cd9e7522fab1da79209f676f262919e9c2605dfd6aad3306bd",
+          "pixels": [
+            1024,
+            1536
+          ],
+          "status": "READY_FOR_ART_REVIEW"
+        }
+      },
+      "audio": "shared_audio; game-specific mapping not specified"
+    },
+    {
+      "id": "NG07",
+      "title": "Inverted Map",
+      "manifest": "NG_ART_R02/NG07/MANIFEST.json",
+      "assets": {
+        "icon": {
+          "png": "NG_ART_R02/NG07/art/icon.png",
+          "png_sha256": "00acb730863e76b50f80231df65f2513817c6cdef7d841d930e2204768e2b726",
+          "webp": "NG_ART_R02/NG07/art/icon.webp",
+          "webp_sha256": "8e4ab20f5531380437792190e0f5602d5e59889e22570d3152b3b32ceca99945",
+          "pixels": [
+            1024,
+            1024
+          ],
+          "status": "READY_FOR_ART_REVIEW"
+        },
+        "cover": {
+          "png": "NG_ART_R02/NG07/art/cover.png",
+          "png_sha256": "f2b3ce883dac9199f7c6c96bfcc82d9056e5648c4e38a846d01442208409ae7b",
+          "webp": "NG_ART_R02/NG07/art/cover.webp",
+          "webp_sha256": "1cdac4fe9b134603cdf825a284a77a5fb59bf472c9b83b02956d8802811d93d2",
+          "pixels": [
+            1024,
+            1536
+          ],
+          "status": "READY_FOR_ART_REVIEW"
+        }
+      },
+      "audio": "shared_audio; game-specific mapping not specified"
+    },
+    {
+      "id": "NG08",
+      "title": "Rotating City",
+      "manifest": "NG_ART_R02/NG08/MANIFEST.json",
+      "assets": {
+        "icon": {
+          "png": "NG_ART_R02/NG08/art/icon.png",
+          "png_sha256": "7670fba9668d8dd8df52676b93353a57f00edbc44b9f54a2d7f170da15f445bf",
+          "webp": "NG_ART_R02/NG08/art/icon.webp",
+          "webp_sha256": "8085d1c5adab15a761811cb2f711a7052ec9563ba8f60eebab491b56b25d402a",
+          "pixels": [
+            1024,
+            1024
+          ],
+          "status": "READY_FOR_ART_REVIEW"
+        },
+        "cover": {
+          "png": "NG_ART_R02/NG08/art/cover.png",
+          "png_sha256": "4029275521f1e06d7825317447334c995af8d7aedf6a3c67879044859dabd08d",
+          "webp": "NG_ART_R02/NG08/art/cover.webp",
+          "webp_sha256": "e4e63793661f57f3dc6cb5b6f765a22706c8ee674eb6fad0e0bec18600b80eb7",
+          "pixels": [
+            1024,
+            1536
+          ],
+          "status": "READY_FOR_ART_REVIEW"
+        }
+      },
+      "audio": "shared_audio; game-specific mapping not specified"
+    },
+    {
+      "id": "NG09",
+      "title": "Paper Folding",
+      "manifest": "NG_ART_R02/NG09/MANIFEST.json",
+      "assets": {
+        "icon": {
+          "png": "NG_ART_R02/NG09/art/icon.png",
+          "png_sha256": "3c4a9489c003f49df22c2dfc2e34e997bd401ab2f9dd03455401797af93ee9c8",
+          "webp": "NG_ART_R02/NG09/art/icon.webp",
+          "webp_sha256": "263edf27e809edd38199d3e0af8bd8dbd3de43b19d5e5d2f287b65edcd06a5ae",
+          "pixels": [
+            1024,
+            1024
+          ],
+          "status": "READY_FOR_ART_REVIEW"
+        },
+        "cover": {
+          "png": "NG_ART_R02/NG09/art/cover.png",
+          "png_sha256": "685886f57ae58b63e4cabebcbe8acf45b92f676f0dd763b66e409f8eed44196e",
+          "webp": "NG_ART_R02/NG09/art/cover.webp",
+          "webp_sha256": "a8e6fdf3d6de95d6497583a053b114c60a7e41f48111aa1a1e1139ce6280ef85",
+          "pixels": [
+            1024,
+            1536
+          ],
+          "status": "READY_FOR_ART_REVIEW"
+        }
+      },
+      "audio": "shared_audio; game-specific mapping not specified"
+    },
+    {
+      "id": "NG10",
+      "title": "Pattern Detective",
+      "manifest": "NG_ART_R02/NG10/MANIFEST.json",
+      "assets": {
+        "icon": {
+          "png": "NG_ART_R02/NG10/art/icon.png",
+          "png_sha256": "dfebf5cb3b7b15a522b8021f7fe275cd8f22fdea93df81a440c1ecd27afa0eb9",
+          "webp": "NG_ART_R02/NG10/art/icon.webp",
+          "webp_sha256": "4a56bb5dfcf8c92e50ca6a6ac0dc4c27ca07b82d5de9fcb1bf30081512731b9f",
+          "pixels": [
+            1024,
+            1024
+          ],
+          "status": "READY_FOR_ART_REVIEW"
+        },
+        "cover": {
+          "png": "NG_ART_R02/NG10/art/cover.png",
+          "png_sha256": "9f993ca1b69fb005f073d982acbbab64467be33e07165b4e203f19011b29fa3f",
+          "webp": "NG_ART_R02/NG10/art/cover.webp",
+          "webp_sha256": "4f638388716e97b911fbb3b3b3dcc5de0a2963d2f4fbc82ac8f94cdf46c9090c",
+          "pixels": [
+            1024,
+            1536
+          ],
+          "status": "READY_FOR_ART_REVIEW"
+        }
+      },
+      "audio": "shared_audio; game-specific mapping not specified"
+    },
+    {
+      "id": "NG13",
+      "title": "Memory Orchestra",
+      "manifest": "NG_ART_R02/NG13/MANIFEST.json",
+      "assets": {
+        "icon": {
+          "png": "NG_ART_R02/NG13/art/icon.png",
+          "png_sha256": "8bae8af9532218f1427f7b93f68c8922a0e1bd153f345d49467e95c0e22c2ec5",
+          "webp": "NG_ART_R02/NG13/art/icon.webp",
+          "webp_sha256": "f0121fceefc4b2f46dfa6263b624f3d492ca787a10652806277455478098a330",
+          "pixels": [
+            1024,
+            1024
+          ],
+          "status": "READY_FOR_ART_REVIEW"
+        },
+        "cover": {
+          "png": "NG_ART_R02/NG13/art/cover.png",
+          "png_sha256": "17efc0a11e0de2af4c6befa5b5e6861f49f4ed69021147342d8a28529fe269ed",
+          "webp": "NG_ART_R02/NG13/art/cover.webp",
+          "webp_sha256": "4a2f64c6b040f26d789af8ace4a875cad93d99bde322175caadd6da38034f265",
+          "pixels": [
+            1024,
+            1536
+          ],
+          "status": "READY_FOR_ART_REVIEW"
+        }
+      },
+      "audio": "shared_audio; game-specific mapping not specified"
+    },
+    {
+      "id": "NG15",
+      "title": "Vigilant Driver",
+      "manifest": "NG_ART_R02/NG15/MANIFEST.json",
+      "assets": {
+        "icon": {
+          "png": "NG_ART_R02/NG15/art/icon.png",
+          "png_sha256": "f185a4926eb9aa776e731669967728d62eb72ac82ea9f52d3d2be58b4472a265",
+          "webp": "NG_ART_R02/NG15/art/icon.webp",
+          "webp_sha256": "39bb3dee4e530f13d99724ff241a302c380c328e6605d235236d2a02e18aa543",
+          "pixels": [
+            1024,
+            1024
+          ],
+          "status": "READY_FOR_ART_REVIEW"
+        },
+        "cover": {
+          "png": "NG_ART_R02/NG15/art/cover.png",
+          "png_sha256": "e59c7d63d9a001b94cb42ff6eae6b2807dd501842cb38ce6781022f1f6eb533f",
+          "webp": "NG_ART_R02/NG15/art/cover.webp",
+          "webp_sha256": "00aa4af6422a8394331f0e5684b414e7bbea9780c5c97bbb0c741a63c219cbc3",
+          "pixels": [
+            1024,
+            1536
+          ],
+          "status": "READY_FOR_ART_REVIEW"
+        }
+      },
+      "audio": "shared_audio; game-specific mapping not specified"
+    },
+    {
+      "id": "NG16",
+      "title": "Radar",
+      "manifest": "NG_ART_R02/NG16/MANIFEST.json",
+      "assets": {
+        "icon": {
+          "png": "NG_ART_R02/NG16/art/icon.png",
+          "png_sha256": "43d6f8e7a9546bb7a9fe2b707319bc68a181e44f18d6c315526e6a7e80d7d528",
+          "webp": "NG_ART_R02/NG16/art/icon.webp",
+          "webp_sha256": "ebc15ceabf8299dae0e9219c0ed58b60cdbe99b056072d82b2f05247c1954435",
+          "pixels": [
+            1024,
+            1024
+          ],
+          "status": "READY_FOR_ART_REVIEW"
+        },
+        "cover": {
+          "png": "NG_ART_R02/NG16/art/cover.png",
+          "png_sha256": "910c3e84e45aefc84f82ba20f97d9ff665878fcdc1dc4f05f4dc7ebb622a3f6c",
+          "webp": "NG_ART_R02/NG16/art/cover.webp",
+          "webp_sha256": "3e7f098483e6ce718e68569eba1e2cc714f242376f404a8100951ef2f7d9c3e4",
+          "pixels": [
+            1024,
+            1536
+          ],
+          "status": "READY_FOR_ART_REVIEW"
+        }
+      },
+      "audio": "shared_audio; game-specific mapping not specified"
+    },
+    {
+      "id": "NG17",
+      "title": "Switching Arena",
+      "manifest": "NG_ART_R02/NG17/MANIFEST.json",
+      "assets": {
+        "icon": {
+          "png": "NG_ART_R02/NG17/art/icon.png",
+          "png_sha256": "fa86c798da0ab1c7e23dfe27589209e80fc50216c606c2d503ae77899dad220f",
+          "webp": "NG_ART_R02/NG17/art/icon.webp",
+          "webp_sha256": "3ec2c068511d10bbd70c7ba85d8d2442d7a471f760165ac8b3e0b2454968e7dd",
+          "pixels": [
+            1024,
+            1024
+          ],
+          "status": "READY_FOR_ART_REVIEW"
+        },
+        "cover": {
+          "png": "NG_ART_R02/NG17/art/cover.png",
+          "png_sha256": "784507c29d6bfe823eb1d001bc266c417db1db9ed796aabd5c96c6013b52b156",
+          "webp": "NG_ART_R02/NG17/art/cover.webp",
+          "webp_sha256": "20e28e3327ec8edb74e63accf6ccf703715dc200d24eeadb5c4a48194819dc56",
+          "pixels": [
+            1024,
+            1536
+          ],
+          "status": "READY_FOR_ART_REVIEW"
+        }
+      },
+      "audio": "shared_audio; game-specific mapping not specified"
+    },
+    {
+      "id": "NG21",
+      "title": "Butterfly Swarm",
+      "manifest": "NG_ART_R02/NG21/MANIFEST.json",
+      "assets": {
+        "icon": {
+          "png": "NG_ART_R02/NG21/art/icon.png",
+          "png_sha256": "1e2ab8febb628534d39bb5c676a3373ad5297749c64aab258354e55b985308f4",
+          "webp": "NG_ART_R02/NG21/art/icon.webp",
+          "webp_sha256": "0fcdc328be1615e474d74dcb60d3d9a5c3cbd37f9fcbcbbcf4deeb1f762cbff7",
+          "pixels": [
+            1024,
+            1024
+          ],
+          "status": "READY_FOR_ART_REVIEW"
+        },
+        "cover": {
+          "png": "NG_ART_R02/NG21/art/cover.png",
+          "png_sha256": "98c30ede9172f84358d25209d12c415dcce7b2d9cc6f736995fe538a717dc39a",
+          "webp": "NG_ART_R02/NG21/art/cover.webp",
+          "webp_sha256": "b33bdc9c2092f12c67782f0fc3da7f18d0d25664448480acccce234316f0d250",
+          "pixels": [
+            1024,
+            1536
+          ],
+          "status": "READY_FOR_ART_REVIEW"
+        }
+      },
+      "audio": "shared_audio; game-specific mapping not specified"
+    },
+    {
+      "id": "NG22",
+      "title": "Causality Lab",
+      "manifest": "NG_ART_R02/NG22/MANIFEST.json",
+      "assets": {
+        "icon": {
+          "png": "NG_ART_R02/NG22/art/icon.png",
+          "png_sha256": "d688d77b08d657636720fba3d8157c6743ecc3ed817cf6bbc4c72816e26b8917",
+          "webp": "NG_ART_R02/NG22/art/icon.webp",
+          "webp_sha256": "357da1587f3e9373ff3488e1fe36722a59bad071be62b992a554b04fec8f17ac",
+          "pixels": [
+            1024,
+            1024
+          ],
+          "status": "READY_FOR_ART_REVIEW"
+        },
+        "cover": {
+          "png": "NG_ART_R02/NG22/art/cover.png",
+          "png_sha256": "1256fb7257f3355fd231f1d2b054078878ecef42b5dd04cea7d44a55f7219598",
+          "webp": "NG_ART_R02/NG22/art/cover.webp",
+          "webp_sha256": "1c3a5805e4ee6a770729f66d9103bbeff6cb30c773056ff18dfef8a5240b3ed6",
+          "pixels": [
+            1024,
+            1536
+          ],
+          "status": "READY_FOR_ART_REVIEW"
+        }
+      },
+      "audio": "shared_audio; game-specific mapping not specified"
+    },
+    {
+      "id": "NG23",
+      "title": "Price of Information",
+      "manifest": "NG_ART_R02/NG23/MANIFEST.json",
+      "assets": {
+        "icon": {
+          "png": "NG_ART_R02/NG23/art/icon.png",
+          "png_sha256": "424f001f6708ac2372baa36bb76b3ef7b192d1753c3432a20a42e4bd0a06b48e",
+          "webp": "NG_ART_R02/NG23/art/icon.webp",
+          "webp_sha256": "0b6bc44477928fc1e486ae43c02c1da9f5820e53396010d792598cb9e4c82889",
+          "pixels": [
+            1024,
+            1024
+          ],
+          "status": "READY_FOR_ART_REVIEW"
+        },
+        "cover": {
+          "png": "NG_ART_R02/NG23/art/cover.png",
+          "png_sha256": "cb977724d26fcda4b42e2977f42670e9c2f0d94c5dc3cccd1469e0ac613d99cb",
+          "webp": "NG_ART_R02/NG23/art/cover.webp",
+          "webp_sha256": "6b864ebc877edf1dbc1b1a349e5d6683f2ec31f70977f1383adaf5ec7e0c9e9e",
+          "pixels": [
+            1024,
+            1536
+          ],
+          "status": "READY_FOR_ART_REVIEW"
+        }
+      },
+      "audio": "shared_audio; game-specific mapping not specified"
+    },
+    {
+      "id": "NG24",
+      "title": "Estimation Eye",
+      "manifest": "NG_ART_R02/NG24/MANIFEST.json",
+      "assets": {
+        "icon": {
+          "png": "NG_ART_R02/NG24/art/icon.png",
+          "png_sha256": "bf3902fb3630f2972e33bdbf4283214bc599743daf488912600c7fa3d5c576f1",
+          "webp": "NG_ART_R02/NG24/art/icon.webp",
+          "webp_sha256": "a4bd5eb21e3b7be76404703d276e12e7b768c92c542bc76d2699dabbf3323da3",
+          "pixels": [
+            1024,
+            1024
+          ],
+          "status": "READY_FOR_ART_REVIEW"
+        },
+        "cover": {
+          "png": "NG_ART_R02/NG24/art/cover.png",
+          "png_sha256": "78043efea8b79d9972148f8ecd15887f0767128aa56d1ffbe9c69131afdc6b1b",
+          "webp": "NG_ART_R02/NG24/art/cover.webp",
+          "webp_sha256": "11879fd9cb09c7b86d9422cc7c6aa4be11bdd32c5d0ea60f9439dc852634ae65",
+          "pixels": [
+            1024,
+            1536
+          ],
+          "status": "READY_FOR_ART_REVIEW"
+        }
+      },
+      "audio": "shared_audio; game-specific mapping not specified"
+    },
+    {
+      "id": "NG25",
+      "title": "Priority Station",
+      "manifest": "NG_ART_R02/NG25/MANIFEST.json",
+      "assets": {
+        "icon": {
+          "png": "NG_ART_R02/NG25/art/icon.png",
+          "png_sha256": "3b7fe17f4f92b19c4e377182f5b451d7038904273f980d2eb63fc10cb80ea944",
+          "webp": "NG_ART_R02/NG25/art/icon.webp",
+          "webp_sha256": "eb0da5f0b0dfdaa8c7b2334c74da2740ecff6c39429fd5bd97b3b5f6a0b6fbba",
+          "pixels": [
+            1024,
+            1024
+          ],
+          "status": "READY_FOR_ART_REVIEW"
+        },
+        "cover": {
+          "png": "NG_ART_R02/NG25/art/cover.png",
+          "png_sha256": "cf8c4b9fde9ec17010827bfcc3e678257efbeb832d2dd453626edbe10f27b93c",
+          "webp": "NG_ART_R02/NG25/art/cover.webp",
+          "webp_sha256": "31d2e03107941ab472fdc48cfa61725d1be60828d1bfd7bbed5d6323ccfcf4a3",
+          "pixels": [
+            1024,
+            1536
+          ],
+          "status": "READY_FOR_ART_REVIEW"
+        }
+      },
+      "audio": "shared_audio; game-specific mapping not specified"
+    }
+  ],
+  "missing": "لا نقص في أزواج الأغلفة والأيقونات المطلوبة داخل هذه الحزمة؛ احتياج صوت خاص لكل لعبة غير محدد ولا يمكن الجزم بفقده."
+}

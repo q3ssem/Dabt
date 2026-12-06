@@ -1,0 +1,389 @@
+{
+ "schemaVersion": 1,
+ "statuses": [
+  "NOT_STARTED",
+  "ART_MISSING",
+  "ART_AVAILABLE",
+  "INTEGRATION_IN_PROGRESS",
+  "ENGINE_BLOCKED",
+  "INTEGRATED",
+  "QA_PASSED",
+  "READY_FOR_OWNER_REVIEW",
+  "OWNER_APPROVED"
+ ],
+ "games": {
+  "NG03": {
+   "title": "متحف الذاكرة",
+   "lab": "R04",
+   "status": "QA_PASSED",
+   "engine": "verified (fair resume, separate results)",
+   "art": {
+    "bound": 17,
+    "total": 29
+   },
+   "rounds": {
+    "runs": 4,
+    "resultReached": 4,
+    "errors": 0,
+    "failedRequests": 0
+   },
+   "missing": [
+    "cover",
+    "icon",
+    "sound events"
+   ],
+   "pending": [],
+   "ownerApproval": "NOT_GIVEN"
+  },
+  "NG04": {
+   "title": "قصر الذاكرة",
+   "lab": "WAVE_3",
+   "status": "QA_PASSED",
+   "engine": "verified (fair resume, separate results)",
+   "art": {
+    "bound": 30,
+    "total": 38
+   },
+   "rounds": {
+    "runs": 4,
+    "resultReached": 4,
+    "errors": 0,
+    "failedRequests": 0
+   },
+   "missing": [
+    "cover",
+    "icon",
+    "sound events"
+   ],
+   "pending": [],
+   "ownerApproval": "NOT_GIVEN"
+  },
+  "NG06": {
+   "title": "لا تنسَ!",
+   "lab": "WAVE_2",
+   "status": "QA_PASSED",
+   "engine": "verified (fair resume, separate results)",
+   "art": {
+    "bound": 5,
+    "total": 18
+   },
+   "rounds": {
+    "runs": 4,
+    "resultReached": 4,
+    "errors": 0,
+    "failedRequests": 0
+   },
+   "missing": [
+    "cover",
+    "icon",
+    "sound events"
+   ],
+   "pending": [],
+   "ownerApproval": "NOT_GIVEN"
+  },
+  "NG07": {
+   "title": "الخريطة المقلوبة",
+   "lab": "R04",
+   "status": "QA_PASSED",
+   "engine": "verified (fair resume, separate results)",
+   "art": {
+    "bound": 19,
+    "total": 20
+   },
+   "rounds": {
+    "runs": 4,
+    "resultReached": 4,
+    "errors": 0,
+    "failedRequests": 0
+   },
+   "missing": [
+    "cover",
+    "icon",
+    "sound events"
+   ],
+   "pending": [],
+   "ownerApproval": "NOT_GIVEN"
+  },
+  "NG08": {
+   "title": "المدينة الدوارة",
+   "lab": "WAVE_3",
+   "status": "QA_PASSED",
+   "engine": "verified (fair resume, separate results)",
+   "art": {
+    "bound": 21,
+    "total": 28
+   },
+   "rounds": {
+    "runs": 4,
+    "resultReached": 4,
+    "errors": 0,
+    "failedRequests": 0
+   },
+   "missing": [
+    "cover",
+    "icon",
+    "sound events"
+   ],
+   "pending": [],
+   "ownerApproval": "NOT_GIVEN"
+  },
+  "NG09": {
+   "title": "طي الورق",
+   "lab": "WAVE_2",
+   "status": "QA_PASSED",
+   "engine": "verified (fair resume, separate results)",
+   "art": {
+    "bound": 5,
+    "total": 17
+   },
+   "rounds": {
+    "runs": 4,
+    "resultReached": 4,
+    "errors": 0,
+    "failedRequests": 0
+   },
+   "missing": [
+    "cover",
+    "icon",
+    "sound events"
+   ],
+   "pending": [],
+   "ownerApproval": "NOT_GIVEN"
+  },
+  "NG10": {
+   "title": "محقق الأنماط",
+   "lab": "WAVE_2",
+   "status": "QA_PASSED",
+   "engine": "verified (fair resume, separate results)",
+   "art": {
+    "bound": 17,
+    "total": 27
+   },
+   "rounds": {
+    "runs": 4,
+    "resultReached": 4,
+    "errors": 0,
+    "failedRequests": 0
+   },
+   "missing": [
+    "cover",
+    "icon",
+    "sound events"
+   ],
+   "pending": [],
+   "ownerApproval": "NOT_GIVEN"
+  },
+  "NG13": {
+   "title": "أوركسترا الذاكرة",
+   "lab": "WAVE_2",
+   "status": "QA_PASSED",
+   "engine": "verified (fair resume, separate results)",
+   "art": {
+    "bound": 13,
+    "total": 13
+   },
+   "rounds": {
+    "runs": 4,
+    "resultReached": 4,
+    "errors": 0,
+    "failedRequests": 0
+   },
+   "missing": [
+    "cover",
+    "icon",
+    "sound events"
+   ],
+   "pending": [],
+   "ownerApproval": "NOT_GIVEN"
+  },
+  "NG15": {
+   "title": "السائق اليقظ",
+   "lab": "WAVE_3",
+   "status": "INTEGRATION_IN_PROGRESS",
+   "engine": "verified (fair resume, separate results)",
+   "art": {
+    "bound": 5,
+    "total": 19
+   },
+   "rounds": {
+    "runs": 4,
+    "resultReached": 4,
+    "errors": 0,
+    "failedRequests": 0
+   },
+   "missing": [
+    "cover",
+    "icon",
+    "sound events"
+   ],
+   "pending": [
+    "art/markers/red-octagon.webp",
+    "art/markers/sage-circle.webp",
+    "art/markers/amber-triangle.webp",
+    "art/markers/neutral.webp"
+   ],
+   "ownerApproval": "NOT_GIVEN"
+  },
+  "NG16": {
+   "title": "الرادار",
+   "lab": "WAVE_3",
+   "status": "QA_PASSED",
+   "engine": "verified (fair resume, separate results)",
+   "art": {
+    "bound": 12,
+    "total": 12
+   },
+   "rounds": {
+    "runs": 4,
+    "resultReached": 4,
+    "errors": 0,
+    "failedRequests": 0
+   },
+   "missing": [
+    "cover",
+    "icon",
+    "sound events"
+   ],
+   "pending": [],
+   "ownerApproval": "NOT_GIVEN"
+  },
+  "NG17": {
+   "title": "ساحة التحويل",
+   "lab": "WAVE_2",
+   "status": "QA_PASSED",
+   "engine": "verified (fair resume, separate results)",
+   "art": {
+    "bound": 5,
+    "total": 19
+   },
+   "rounds": {
+    "runs": 4,
+    "resultReached": 4,
+    "errors": 0,
+    "failedRequests": 0
+   },
+   "missing": [
+    "cover",
+    "icon",
+    "sound events"
+   ],
+   "pending": [],
+   "ownerApproval": "NOT_GIVEN"
+  },
+  "NG21": {
+   "title": "سرب الفراشات",
+   "lab": "R04",
+   "status": "QA_PASSED",
+   "engine": "verified (fair resume, separate results)",
+   "art": {
+    "bound": 9,
+    "total": 10
+   },
+   "rounds": {
+    "runs": 4,
+    "resultReached": 4,
+    "errors": 0,
+    "failedRequests": 0
+   },
+   "missing": [
+    "cover",
+    "icon",
+    "sound events"
+   ],
+   "pending": [],
+   "ownerApproval": "NOT_GIVEN"
+  },
+  "NG22": {
+   "title": "مختبر السببية",
+   "lab": "R04",
+   "status": "QA_PASSED",
+   "engine": "verified (fair resume, separate results)",
+   "art": {
+    "bound": 7,
+    "total": 18
+   },
+   "rounds": {
+    "runs": 4,
+    "resultReached": 4,
+    "errors": 0,
+    "failedRequests": 0
+   },
+   "missing": [
+    "cover",
+    "icon",
+    "sound events"
+   ],
+   "pending": [],
+   "ownerApproval": "NOT_GIVEN"
+  },
+  "NG23": {
+   "title": "ثمن المعلومة",
+   "lab": "R04",
+   "status": "QA_PASSED",
+   "engine": "verified (fair resume, separate results)",
+   "art": {
+    "bound": 9,
+    "total": 11
+   },
+   "rounds": {
+    "runs": 4,
+    "resultReached": 4,
+    "errors": 0,
+    "failedRequests": 0
+   },
+   "missing": [
+    "cover",
+    "icon",
+    "sound events"
+   ],
+   "pending": [],
+   "ownerApproval": "NOT_GIVEN"
+  },
+  "NG24": {
+   "title": "عين التقدير",
+   "lab": "WAVE_3",
+   "status": "QA_PASSED",
+   "engine": "verified (fair resume, separate results)",
+   "art": {
+    "bound": 8,
+    "total": 8
+   },
+   "rounds": {
+    "runs": 4,
+    "resultReached": 4,
+    "errors": 0,
+    "failedRequests": 0
+   },
+   "missing": [
+    "cover",
+    "icon",
+    "sound events"
+   ],
+   "pending": [],
+   "ownerApproval": "NOT_GIVEN"
+  },
+  "NG25": {
+   "title": "محطة الأولويات",
+   "lab": "R04",
+   "status": "QA_PASSED",
+   "engine": "verified (fair resume, separate results)",
+   "art": {
+    "bound": 15,
+    "total": 26
+   },
+   "rounds": {
+    "runs": 4,
+    "resultReached": 4,
+    "errors": 0,
+    "failedRequests": 0
+   },
+   "missing": [
+    "cover",
+    "icon",
+    "sound events"
+   ],
+   "pending": [],
+   "ownerApproval": "NOT_GIVEN"
+  }
+ }
+}
