@@ -1,0 +1,353 @@
+{
+ "archive_sha256": "f1a90e622cee4a6cb14265dbcd4d0acf70ff2224f035eb6fa5b2b6f03d43daf9",
+ "sha256sums_checked": 101,
+ "matrix_entries_checked": 82,
+ "games": [
+  {
+   "game": "NG03",
+   "cover_webp": {
+    "path": "NEUROGENESIS/art/NG03/cover.webp",
+    "sha256": "e70acf1f8ba0d8ad87d72b81d07c7cf6acd8f57cbe5550819b39d9f0e9e63cd6",
+    "derived": false
+   },
+   "icon_256": {
+    "path": "NEUROGENESIS/art/NG03/icon-256.webp",
+    "sha256": "11174d1edce8ca79ac9d397c10032d931177a2a9447c0713478e4b25b925320d",
+    "derived_from": "NG_ART_R02/NG03/art/icon.png",
+    "from_sha256": "d7cf640a87658721d8a8cf540f136deb799e5948e6ac0b0c7af1e7ba8a554ddd",
+    "op": "RGBA LANCZOS 1024->256, WebP q90 method6 exact alpha"
+   },
+   "sources": {
+    "cover.png": "NEUROGENESIS_SOURCE/PHOENIX_III_R02/NG03/cover.png",
+    "icon.png": "NEUROGENESIS_SOURCE/PHOENIX_III_R02/NG03/icon.png",
+    "icon.webp": "NEUROGENESIS_SOURCE/PHOENIX_III_R02/NG03/icon.webp"
+   }
+  },
+  {
+   "game": "NG04",
+   "cover_webp": {
+    "path": "NEUROGENESIS/art/NG04/cover.webp",
+    "sha256": "7fa02e625bfe10e2de13e709aa3ae9cb58b8abdefc710f58e08c618efbf4456b",
+    "derived": false
+   },
+   "icon_256": {
+    "path": "NEUROGENESIS/art/NG04/icon-256.webp",
+    "sha256": "a167f0855c92cdf75be4e2e183f2700a610722abf29ca82c5cf790fdd2ddb40c",
+    "derived_from": "NG_ART_R02/NG04/art/icon.png",
+    "from_sha256": "6dd8d967654c5c1096c2a2d925bd71152c3fba39669cac4ce6f53d8d87e05ee9",
+    "op": "RGBA LANCZOS 1024->256, WebP q90 method6 exact alpha"
+   },
+   "sources": {
+    "cover.png": "NEUROGENESIS_SOURCE/PHOENIX_III_R02/NG04/cover.png",
+    "icon.png": "NEUROGENESIS_SOURCE/PHOENIX_III_R02/NG04/icon.png",
+    "icon.webp": "NEUROGENESIS_SOURCE/PHOENIX_III_R02/NG04/icon.webp"
+   }
+  },
+  {
+   "game": "NG06",
+   "cover_webp": {
+    "path": "NEUROGENESIS/art/NG06/cover.webp",
+    "sha256": "c0f20e832c3252cd9e7522fab1da79209f676f262919e9c2605dfd6aad3306bd",
+    "derived": false
+   },
+   "icon_256": {
+    "path": "NEUROGENESIS/art/NG06/icon-256.webp",
+    "sha256": "1fb197e96ebbf60ed91e82b38ba5900587401b5319b0ab553db4446ecb37c235",
+    "derived_from": "NG_ART_R02/NG06/art/icon.png",
+    "from_sha256": "fa34a16dbcee31fb07d0b5db3ed01bba997d416f12d63e694f28d85bab03a407",
+    "op": "RGBA LANCZOS 1024->256, WebP q90 method6 exact alpha"
+   },
+   "sources": {
+    "cover.png": "NEUROGENESIS_SOURCE/PHOENIX_III_R02/NG06/cover.png",
+    "icon.png": "NEUROGENESIS_SOURCE/PHOENIX_III_R02/NG06/icon.png",
+    "icon.webp": "NEUROGENESIS_SOURCE/PHOENIX_III_R02/NG06/icon.webp"
+   }
+  },
+  {
+   "game": "NG07",
+   "cover_webp": {
+    "path": "NEUROGENESIS/art/NG07/cover.webp",
+    "sha256": "1cdac4fe9b134603cdf825a284a77a5fb59bf472c9b83b02956d8802811d93d2",
+    "derived": false
+   },
+   "icon_256": {
+    "path": "NEUROGENESIS/art/NG07/icon-256.webp",
+    "sha256": "65dd50016bdadfc3e019ca7c0c95104f322e266c57a06ed9996e55959c6bfb46",
+    "derived_from": "NG_ART_R02/NG07/art/icon.png",
+    "from_sha256": "00acb730863e76b50f80231df65f2513817c6cdef7d841d930e2204768e2b726",
+    "op": "RGBA LANCZOS 1024->256, WebP q90 method6 exact alpha"
+   },
+   "sources": {
+    "cover.png": "NEUROGENESIS_SOURCE/PHOENIX_III_R02/NG07/cover.png",
+    "icon.png": "NEUROGENESIS_SOURCE/PHOENIX_III_R02/NG07/icon.png",
+    "icon.webp": "NEUROGENESIS_SOURCE/PHOENIX_III_R02/NG07/icon.webp"
+   }
+  },
+  {
+   "game": "NG08",
+   "cover_webp": {
+    "path": "NEUROGENESIS/art/NG08/cover.webp",
+    "sha256": "e4e63793661f57f3dc6cb5b6f765a22706c8ee674eb6fad0e0bec18600b80eb7",
+    "derived": false
+   },
+   "icon_256": {
+    "path": "NEUROGENESIS/art/NG08/icon-256.webp",
+    "sha256": "fddfe4f4b5e510a3ed998197034d52fc47642c86170d0a6e9b5fd9be69579064",
+    "derived_from": "NG_ART_R02/NG08/art/icon.png",
+    "from_sha256": "7670fba9668d8dd8df52676b93353a57f00edbc44b9f54a2d7f170da15f445bf",
+    "op": "RGBA LANCZOS 1024->256, WebP q90 method6 exact alpha"
+   },
+   "sources": {
+    "cover.png": "NEUROGENESIS_SOURCE/PHOENIX_III_R02/NG08/cover.png",
+    "icon.png": "NEUROGENESIS_SOURCE/PHOENIX_III_R02/NG08/icon.png",
+    "icon.webp": "NEUROGENESIS_SOURCE/PHOENIX_III_R02/NG08/icon.webp"
+   }
+  },
+  {
+   "game": "NG09",
+   "cover_webp": {
+    "path": "NEUROGENESIS/art/NG09/cover.webp",
+    "sha256": "a8e6fdf3d6de95d6497583a053b114c60a7e41f48111aa1a1e1139ce6280ef85",
+    "derived": false
+   },
+   "icon_256": {
+    "path": "NEUROGENESIS/art/NG09/icon-256.webp",
+    "sha256": "d890a531280bd350c741d1fa3b339f0847f5a34b35ac42a6d49d2968a5360b1a",
+    "derived_from": "NG_ART_R02/NG09/art/icon.png",
+    "from_sha256": "3c4a9489c003f49df22c2dfc2e34e997bd401ab2f9dd03455401797af93ee9c8",
+    "op": "RGBA LANCZOS 1024->256, WebP q90 method6 exact alpha"
+   },
+   "sources": {
+    "cover.png": "NEUROGENESIS_SOURCE/PHOENIX_III_R02/NG09/cover.png",
+    "icon.png": "NEUROGENESIS_SOURCE/PHOENIX_III_R02/NG09/icon.png",
+    "icon.webp": "NEUROGENESIS_SOURCE/PHOENIX_III_R02/NG09/icon.webp"
+   }
+  },
+  {
+   "game": "NG10",
+   "cover_webp": {
+    "path": "NEUROGENESIS/art/NG10/cover.webp",
+    "sha256": "4f638388716e97b911fbb3b3b3dcc5de0a2963d2f4fbc82ac8f94cdf46c9090c",
+    "derived": false
+   },
+   "icon_256": {
+    "path": "NEUROGENESIS/art/NG10/icon-256.webp",
+    "sha256": "7b7c77a43b2cf48833dd22565c699398b5ba6af45421f2091459dcde34217222",
+    "derived_from": "NG_ART_R02/NG10/art/icon.png",
+    "from_sha256": "dfebf5cb3b7b15a522b8021f7fe275cd8f22fdea93df81a440c1ecd27afa0eb9",
+    "op": "RGBA LANCZOS 1024->256, WebP q90 method6 exact alpha"
+   },
+   "sources": {
+    "cover.png": "NEUROGENESIS_SOURCE/PHOENIX_III_R02/NG10/cover.png",
+    "icon.png": "NEUROGENESIS_SOURCE/PHOENIX_III_R02/NG10/icon.png",
+    "icon.webp": "NEUROGENESIS_SOURCE/PHOENIX_III_R02/NG10/icon.webp"
+   }
+  },
+  {
+   "game": "NG13",
+   "cover_webp": {
+    "path": "NEUROGENESIS/art/NG13/cover.webp",
+    "sha256": "4a2f64c6b040f26d789af8ace4a875cad93d99bde322175caadd6da38034f265",
+    "derived": false
+   },
+   "icon_256": {
+    "path": "NEUROGENESIS/art/NG13/icon-256.webp",
+    "sha256": "f031176f50a64031c8f7e1664e6acce30cab55d5a6d780c565d44caec7fa795c",
+    "derived_from": "NG_ART_R02/NG13/art/icon.png",
+    "from_sha256": "8bae8af9532218f1427f7b93f68c8922a0e1bd153f345d49467e95c0e22c2ec5",
+    "op": "RGBA LANCZOS 1024->256, WebP q90 method6 exact alpha"
+   },
+   "sources": {
+    "cover.png": "NEUROGENESIS_SOURCE/PHOENIX_III_R02/NG13/cover.png",
+    "icon.png": "NEUROGENESIS_SOURCE/PHOENIX_III_R02/NG13/icon.png",
+    "icon.webp": "NEUROGENESIS_SOURCE/PHOENIX_III_R02/NG13/icon.webp"
+   }
+  },
+  {
+   "game": "NG15",
+   "cover_webp": {
+    "path": "NEUROGENESIS/art/NG15/cover.webp",
+    "sha256": "00aa4af6422a8394331f0e5684b414e7bbea9780c5c97bbb0c741a63c219cbc3",
+    "derived": false
+   },
+   "icon_256": {
+    "path": "NEUROGENESIS/art/NG15/icon-256.webp",
+    "sha256": "686c38cf1fa3487b67af494cf83b8a1103e8dc4767047ab3f1f4c7df92074b00",
+    "derived_from": "NG_ART_R02/NG15/art/icon.png",
+    "from_sha256": "f185a4926eb9aa776e731669967728d62eb72ac82ea9f52d3d2be58b4472a265",
+    "op": "RGBA LANCZOS 1024->256, WebP q90 method6 exact alpha"
+   },
+   "sources": {
+    "cover.png": "NEUROGENESIS_SOURCE/PHOENIX_III_R02/NG15/cover.png",
+    "icon.png": "NEUROGENESIS_SOURCE/PHOENIX_III_R02/NG15/icon.png",
+    "icon.webp": "NEUROGENESIS_SOURCE/PHOENIX_III_R02/NG15/icon.webp"
+   }
+  },
+  {
+   "game": "NG16",
+   "cover_webp": {
+    "path": "NEUROGENESIS/art/NG16/cover.webp",
+    "sha256": "3e7f098483e6ce718e68569eba1e2cc714f242376f404a8100951ef2f7d9c3e4",
+    "derived": false
+   },
+   "icon_256": {
+    "path": "NEUROGENESIS/art/NG16/icon-256.webp",
+    "sha256": "a81e72f5d1862a5e7a7cbfeeb365ee34699ade5e0f310b58c696d4be7de65864",
+    "derived_from": "NG_ART_R02/NG16/art/icon.png",
+    "from_sha256": "43d6f8e7a9546bb7a9fe2b707319bc68a181e44f18d6c315526e6a7e80d7d528",
+    "op": "RGBA LANCZOS 1024->256, WebP q90 method6 exact alpha"
+   },
+   "sources": {
+    "cover.png": "NEUROGENESIS_SOURCE/PHOENIX_III_R02/NG16/cover.png",
+    "icon.png": "NEUROGENESIS_SOURCE/PHOENIX_III_R02/NG16/icon.png",
+    "icon.webp": "NEUROGENESIS_SOURCE/PHOENIX_III_R02/NG16/icon.webp"
+   }
+  },
+  {
+   "game": "NG17",
+   "cover_webp": {
+    "path": "NEUROGENESIS/art/NG17/cover.webp",
+    "sha256": "20e28e3327ec8edb74e63accf6ccf703715dc200d24eeadb5c4a48194819dc56",
+    "derived": false
+   },
+   "icon_256": {
+    "path": "NEUROGENESIS/art/NG17/icon-256.webp",
+    "sha256": "156c92eebf2082a06a68134431a92867568809470ad488b3c2d06d49f743a676",
+    "derived_from": "NG_ART_R02/NG17/art/icon.png",
+    "from_sha256": "fa86c798da0ab1c7e23dfe27589209e80fc50216c606c2d503ae77899dad220f",
+    "op": "RGBA LANCZOS 1024->256, WebP q90 method6 exact alpha"
+   },
+   "sources": {
+    "cover.png": "NEUROGENESIS_SOURCE/PHOENIX_III_R02/NG17/cover.png",
+    "icon.png": "NEUROGENESIS_SOURCE/PHOENIX_III_R02/NG17/icon.png",
+    "icon.webp": "NEUROGENESIS_SOURCE/PHOENIX_III_R02/NG17/icon.webp"
+   }
+  },
+  {
+   "game": "NG21",
+   "cover_webp": {
+    "path": "NEUROGENESIS/art/NG21/cover.webp",
+    "sha256": "b33bdc9c2092f12c67782f0fc3da7f18d0d25664448480acccce234316f0d250",
+    "derived": false
+   },
+   "icon_256": {
+    "path": "NEUROGENESIS/art/NG21/icon-256.webp",
+    "sha256": "e057157f0c19a256a554d622a48dc8fb081992cb5174f9bd7d80d336b865ae1c",
+    "derived_from": "NG_ART_R02/NG21/art/icon.png",
+    "from_sha256": "1e2ab8febb628534d39bb5c676a3373ad5297749c64aab258354e55b985308f4",
+    "op": "RGBA LANCZOS 1024->256, WebP q90 method6 exact alpha"
+   },
+   "sources": {
+    "cover.png": "NEUROGENESIS_SOURCE/PHOENIX_III_R02/NG21/cover.png",
+    "icon.png": "NEUROGENESIS_SOURCE/PHOENIX_III_R02/NG21/icon.png",
+    "icon.webp": "NEUROGENESIS_SOURCE/PHOENIX_III_R02/NG21/icon.webp"
+   }
+  },
+  {
+   "game": "NG22",
+   "cover_webp": {
+    "path": "NEUROGENESIS/art/NG22/cover.webp",
+    "sha256": "1c3a5805e4ee6a770729f66d9103bbeff6cb30c773056ff18dfef8a5240b3ed6",
+    "derived": false
+   },
+   "icon_256": {
+    "path": "NEUROGENESIS/art/NG22/icon-256.webp",
+    "sha256": "afb6a5eeaf808eeb271ddb9c8c4a6d7ccad74af33b29a6525593f6b341f7830a",
+    "derived_from": "NG_ART_R02/NG22/art/icon.png",
+    "from_sha256": "d688d77b08d657636720fba3d8157c6743ecc3ed817cf6bbc4c72816e26b8917",
+    "op": "RGBA LANCZOS 1024->256, WebP q90 method6 exact alpha"
+   },
+   "sources": {
+    "cover.png": "NEUROGENESIS_SOURCE/PHOENIX_III_R02/NG22/cover.png",
+    "icon.png": "NEUROGENESIS_SOURCE/PHOENIX_III_R02/NG22/icon.png",
+    "icon.webp": "NEUROGENESIS_SOURCE/PHOENIX_III_R02/NG22/icon.webp"
+   }
+  },
+  {
+   "game": "NG23",
+   "cover_webp": {
+    "path": "NEUROGENESIS/art/NG23/cover.webp",
+    "sha256": "6b864ebc877edf1dbc1b1a349e5d6683f2ec31f70977f1383adaf5ec7e0c9e9e",
+    "derived": false
+   },
+   "icon_256": {
+    "path": "NEUROGENESIS/art/NG23/icon-256.webp",
+    "sha256": "2faef11bc6f33fe097ca88d302be7c4024b57ca030312b1bd002b9c8e9d5180b",
+    "derived_from": "NG_ART_R02/NG23/art/icon.png",
+    "from_sha256": "424f001f6708ac2372baa36bb76b3ef7b192d1753c3432a20a42e4bd0a06b48e",
+    "op": "RGBA LANCZOS 1024->256, WebP q90 method6 exact alpha"
+   },
+   "sources": {
+    "cover.png": "NEUROGENESIS_SOURCE/PHOENIX_III_R02/NG23/cover.png",
+    "icon.png": "NEUROGENESIS_SOURCE/PHOENIX_III_R02/NG23/icon.png",
+    "icon.webp": "NEUROGENESIS_SOURCE/PHOENIX_III_R02/NG23/icon.webp"
+   }
+  },
+  {
+   "game": "NG24",
+   "cover_webp": {
+    "path": "NEUROGENESIS/art/NG24/cover.webp",
+    "sha256": "11879fd9cb09c7b86d9422cc7c6aa4be11bdd32c5d0ea60f9439dc852634ae65",
+    "derived": false
+   },
+   "icon_256": {
+    "path": "NEUROGENESIS/art/NG24/icon-256.webp",
+    "sha256": "253eb020452f330323449b851168cf64667d745ba374ab3b38678f927b96383f",
+    "derived_from": "NG_ART_R02/NG24/art/icon.png",
+    "from_sha256": "bf3902fb3630f2972e33bdbf4283214bc599743daf488912600c7fa3d5c576f1",
+    "op": "RGBA LANCZOS 1024->256, WebP q90 method6 exact alpha"
+   },
+   "sources": {
+    "cover.png": "NEUROGENESIS_SOURCE/PHOENIX_III_R02/NG24/cover.png",
+    "icon.png": "NEUROGENESIS_SOURCE/PHOENIX_III_R02/NG24/icon.png",
+    "icon.webp": "NEUROGENESIS_SOURCE/PHOENIX_III_R02/NG24/icon.webp"
+   }
+  },
+  {
+   "game": "NG25",
+   "cover_webp": {
+    "path": "NEUROGENESIS/art/NG25/cover.webp",
+    "sha256": "31d2e03107941ab472fdc48cfa61725d1be60828d1bfd7bbed5d6323ccfcf4a3",
+    "derived": false
+   },
+   "icon_256": {
+    "path": "NEUROGENESIS/art/NG25/icon-256.webp",
+    "sha256": "56a7d6dd2a49dfddeb660aef1526b3f67db611699b89fce02f95b107ec76a10e",
+    "derived_from": "NG_ART_R02/NG25/art/icon.png",
+    "from_sha256": "3b7fe17f4f92b19c4e377182f5b451d7038904273f980d2eb63fc10cb80ea944",
+    "op": "RGBA LANCZOS 1024->256, WebP q90 method6 exact alpha"
+   },
+   "sources": {
+    "cover.png": "NEUROGENESIS_SOURCE/PHOENIX_III_R02/NG25/cover.png",
+    "icon.png": "NEUROGENESIS_SOURCE/PHOENIX_III_R02/NG25/icon.png",
+    "icon.webp": "NEUROGENESIS_SOURCE/PHOENIX_III_R02/NG25/icon.webp"
+   }
+  }
+ ],
+ "sfx": {
+  "select": {
+   "ogg": "audio/sfx/select.ogg",
+   "m4a": "audio/sfx/select.m4a"
+  },
+  "move": {
+   "ogg": "audio/sfx/move.ogg",
+   "m4a": "audio/sfx/move.m4a"
+  },
+  "round-start": {
+   "ogg": "audio/sfx/round-start.ogg",
+   "m4a": "audio/sfx/round-start.m4a"
+  },
+  "round-end": {
+   "ogg": "audio/sfx/round-end.ogg",
+   "m4a": "audio/sfx/round-end.m4a"
+  },
+  "correct": {
+   "ogg": "audio/sfx/correct.ogg",
+   "m4a": "audio/sfx/correct.m4a"
+  },
+  "wrong": {
+   "ogg": "audio/sfx/wrong.ogg",
+   "m4a": "audio/sfx/wrong.m4a"
+  }
+ }
+}

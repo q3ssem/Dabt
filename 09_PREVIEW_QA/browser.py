@@ -56,8 +56,13 @@ with sync_playwright() as p:
     page.wait_for_timeout(500)
     page.reload()
     expect(page.locator('.runtime-sound')).to_have_attribute('aria-pressed','true')
+    # PHOENIX III: each game opens on its start screen (cover); the round starts from it
+    def enter_game():
+        b=page.locator('#round [data-action="cover-start"]')
+        expect(page.locator('#round')).to_have_attribute('data-phase','cover'); b.tap()
     page.goto(url+'NEUROGENESIS/R04/index.html?game=NG22')
     expect(page.locator('#round')).to_have_attribute('data-game','NG22')
+    enter_game()
     page.locator('[data-action="observe-0"]').tap()
     page.evaluate("window.dispatchEvent(new Event('pagehide'))")
     expect(page.locator('#round')).to_have_attribute('data-phase','paused')
@@ -67,6 +72,7 @@ with sync_playwright() as p:
     expect(page.locator('[data-action="observe-0"]')).to_be_disabled()
     expect(page.locator('#round')).to_have_attribute('data-phase','play')
     page.goto(url+'NEUROGENESIS/R04/index.html?game=NG21')
+    enter_game()
     page.evaluate("window.dispatchEvent(new Event('pagehide'))")
     expect(page.locator('#round')).to_have_attribute('data-phase','cancelled')
     assert not errors,errors

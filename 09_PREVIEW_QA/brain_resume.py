@@ -20,6 +20,9 @@ with sync_playwright() as p:
         gid = link.split('game=')[1]
         page.goto(base + link)
         expect(page.locator('#round')).not_to_be_empty()
+        # PHOENIX III: official games open on their start screen (cover); start the round from it
+        if page.locator('#round').get_attribute('data-phase') == 'cover':
+            page.locator('#round [data-action="cover-start"]').click(); expect(page.locator('#round')).not_to_have_attribute('data-phase', 'cover')
         before = page.locator('#round').get_attribute('data-phase')
         page.evaluate(HIDE % 'true')
         page.wait_for_timeout(50)

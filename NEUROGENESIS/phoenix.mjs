@@ -61,12 +61,12 @@ export function createSfx() {
 
   // Pure decision: which effect (if any) a player action may produce. Exported for tests.
   function decide(id, mode, type, before, after) {
-    if (!before || !after || SYSTEM.has(type)) return null;
-    if (after.phase === 'cancelled') return null;
-    if (before.phase !== 'done' && after.phase === 'done') {
+    if (!before || !after || after.phase === 'cancelled') return null;
+    if (before.phase !== 'done' && after.phase === 'done') {   // the result is reached (also by a timed tick)
       if (NEUTRAL_RESULT.has(id)) return 'round-end';
       return after.result?.correct ? 'correct' : 'wrong';
     }
+    if (SYSTEM.has(type)) return null;
     if (before.phase !== 'play' || after.phase !== 'play') return null;   // encoding/timed phases stay silent
     if (mode === 'timed' || SILENT_PLAY.has(id)) return null;
     if (id === 'NG13' && mode === 'audio-visual') return null;

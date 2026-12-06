@@ -53,6 +53,7 @@ jobs:
           run_qa 09_PREVIEW_QA/ng_art.py ${{ matrix.engine }}
           run_qa 09_PREVIEW_QA/ng_motion.py ${{ matrix.engine }}
           run_qa 09_PREVIEW_QA/ng_final.py ${{ matrix.engine }} http://127.0.0.1:8765 /tmp/ng-final
+          run_qa 09_PREVIEW_QA/ng_phoenix.py ${{ matrix.engine }} http://127.0.0.1:8765 /tmp/ng-phoenix
           run_qa ATHRAN/qa/athran_browser.py ${{ matrix.engine }}
           run_qa 09_PREVIEW_QA/play_monkey.py ${{ matrix.engine }} 40 7
           run_qa 09_PREVIEW_QA/titan_visual_gate.py ${{ matrix.engine }} r03 http://127.0.0.1:8765/
