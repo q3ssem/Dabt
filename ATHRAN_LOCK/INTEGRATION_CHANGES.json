@@ -1,0 +1,69 @@
+{
+ "status": "HOLD_PREVIEW_NOT_RELEASED",
+ "date": "2026-12-06",
+ "rule": "Engines, rules, levels and drivers are untouched; changes are host-side registration, event bridging and verified-asset placement only.",
+ "host": {
+  "page": "ATHRAN/regenesis/index.html",
+  "glue": "ATHRAN/regenesis/app.mjs",
+  "core": "02_CORE (Host/Registry/SaveStore/Progress/Scope/AudioService) unchanged",
+  "storage": "all keys prefixed mindlab6:athran-preview: (isolated from story progress and other workshops)",
+  "station_25": "never registered; Progress.record wrapper refuses pz_ml10_25; list entry disabled"
+ },
+ "registrations": {
+  "B01 ml10_01-03": "pz_ml10_NN -> 03_SOURCE_CODE/ml10_NN/driver.js",
+  "B02 ml10_04-06": "pz_ml10_NN -> rc5-driver.mjs rc5DriverFor()",
+  "B03 ml10_07-09": "pz_ml10_NN -> lab/driver.mjs makeModule(level json, send=Host.dispatch, view.render)",
+  "B04 ml10_10-12": "pz_ml10_NN -> 03_SOURCE_CODE/driver.mjs",
+  "B06 ml10_17-19": "pz_qa_b06_NN (id the locked driver accepts) -> touch-driver.mjs",
+  "B07 ml10_20-22": "pz_ml10_NN -> puzzles/driver.js"
+ },
+ "event_bridges": [
+  "b01:action",
+  "b02-action",
+  "b04-action",
+  "b06:action",
+  "b07-action"
+ ],
+ "bridge_rule": "listener on #runtime via Scope; stopPropagation; Host.dispatch(detail) is the only path to state, so solve checkpoint and reward-once stay in the official core",
+ "not_integrated_gates": {
+  "B05 ml10_13,14,16": "engine locked (unique solution); design SPECIFICATION_PENDING; production view not supplied in driver.mjs",
+  "B08 ml10_23,24": "logic adapter only; production view/touch targets pending",
+  "ml10_25": "SPECIFICATION_PENDING: owner evidence matrix with two independent sources required; prototype has 3 solutions"
+ },
+ "asset_placement": {
+  "source": "ATHRAN_LOCK/characters_verified/originals (21 files, sha256 + Dabt git blob verified)",
+  "copied_to": [
+   "workshops/B02/05_SEPARATED_ASSETS/characters",
+   "workshops/B03/05_SEPARATED_ASSETS/characters",
+   "workshops/B04/05_SEPARATED_ASSETS/characters",
+   "workshops/B07/assets",
+   "workshops/B08/assets (per CHARACTER_OVERLAY_AR.md)",
+   "ATHRAN/regenesis/assets (B07 driver resolves ./assets/ against the document)"
+  ],
+  "cross_check": "B02 21/21, B03 21/21, B04 18/18 gitBlob matches"
+ },
+ "missing_art_not_delivered": [
+  "B01/05_SEPARATED_ASSETS/ml10_01/lighthouse_lens.png",
+  "B01/05_SEPARATED_ASSETS/ml10_02/station_icon.png",
+  "B01/05_SEPARATED_ASSETS/ml10_03/station_icon.png",
+  "B02/05_SEPARATED_ASSETS/ml10_04/balance_stand.png",
+  "B02/05_SEPARATED_ASSETS/ml10_04/calibration_weight.png",
+  "B02/05_SEPARATED_ASSETS/ml10_04/store_edge_arch.png",
+  "B02/05_SEPARATED_ASSETS/ml10_04/torque_beam.png",
+  "B02/05_SEPARATED_ASSETS/ml10_05/crystal_record.png",
+  "B02/05_SEPARATED_ASSETS/ml10_06/witness_seal.png",
+  "B02/06_ICONS/ml10_04/balance_icon_candidate.png",
+  "B02/06_ICONS/ml10_05/resonance_icon_candidate.png",
+  "B02/06_ICONS/ml10_06/mirrors_icon_candidate.png",
+  "B03/05_SEPARATED_ASSETS/ml10_07/task-parchment.png",
+  "B03/06_ICONS/ml10_07/icon.png",
+  "B03/06_ICONS/ml10_08/icon.png",
+  "B03/06_ICONS/ml10_09/icon.png"
+ ],
+ "missing_art_policy": "not substituted with code-drawn art; requested in ATHRAN_FINAL/PRODUCTION_REQUESTS",
+ "verification": {
+  "delivered_tests": "297/297 after placement",
+  "browser": "Chromium+WebKit at 375x667, 390x844, 430x932: 18 stations open with no page errors; real tap changes state in 01/04/07/10/20; ml10_17 solved through b06:action bridge -> recorded once, reward true, replay does not duplicate; no horizontal overflow; station 25 disabled",
+  "failed_requests": "16 (the missing art files above), nothing else"
+ }
+}
