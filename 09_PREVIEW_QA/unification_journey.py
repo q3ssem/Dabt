@@ -20,10 +20,10 @@ with sync_playwright() as p:
     ctx=br.new_context(viewport={'width':vw,'height':vh},has_touch=True);pg=ctx.new_page();E=[];F=[]
     pg.on('pageerror',lambda e:E.append(str(e)[:160]));pg.on('response',lambda r:F.append(r.url) if r.status>=400 else None)
     pg.goto(B+'/index.html');pg.wait_for_timeout(600)
-    doors=pg.evaluate("[...document.querySelectorAll('a.tile')].map(a=>a.getAttribute('href'))");check(pg,f'{vw} hub',E,F)
+    doors=pg.evaluate("[...document.querySelectorAll('a.door')].map(a=>a.getAttribute('href'))");check(pg,f'{vw} hub',E,F)
     assert len(doors)==4,doors
     for d in doors:
-        pg.goto(B+'/index.html');pg.wait_for_timeout(300);pg.locator(f'a.tile[href="{d}"]').tap();pg.wait_for_timeout(1500);check(pg,f'{vw} door {d}',E,F)
+        pg.goto(B+'/index.html');pg.wait_for_timeout(300);pg.locator(f'a.door[href="{d}"]').tap();pg.wait_for_timeout(1500);check(pg,f'{vw} door {d}',E,F)
     # library: open a puzzle and return home
     pg.goto(B+'/03_APPLICATION/index.html#puzzle/pz_lights');pg.wait_for_timeout(1500);check(pg,f'{vw} library puzzle',E,F)
     pg.goto(B+'/03_APPLICATION/index.html#home');pg.wait_for_timeout(800);check(pg,f'{vw} app home',E,F)

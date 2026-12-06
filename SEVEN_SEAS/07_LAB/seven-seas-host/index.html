@@ -1,11 +1,11 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
-<head>
+<head><link rel="stylesheet" href="../../../02_CORE/fonts/mindlab-fonts.css">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>MINDLAB VI | البحار السبعة</title>
 <style>
-:root{color-scheme:light;font-family:system-ui,Tahoma,sans-serif;background:#f5eddf;color:#27372e}
+:root{color-scheme:light;font-family:Tajawal,system-ui,Tahoma,sans-serif;background:#f5eddf;color:#27372e}
 *{box-sizing:border-box}body{margin:0}header,main{max-width:34rem;margin:auto;padding-inline:.75rem}
 header{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap;padding-block:.55rem}header strong{flex:1}
 button{font:inherit;color:inherit;min-height:44px;border:1px solid #b6a388;border-radius:.5rem;background:#fff9ee;padding:.3rem .55rem;touch-action:manipulation;cursor:pointer}
@@ -17,9 +17,9 @@ body{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bot
 header strong{min-width:0;overflow-wrap:anywhere}#runtime{max-width:100%;min-width:0}
 </style>
 <script type="module" src="./lab.js"></script>
-</head>
+<style>.sea-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.sea-card{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;min-height:96px;padding:12px;border-radius:16px;border:1px solid #c9b48f;background:linear-gradient(160deg,#e6f0ec,#fff8ea);font:inherit;text-align:start}.sea-card b{font-size:17px}.sea-card small{color:#5e6a5d}.sea-back{min-height:44px;margin:4px 0;background:none;border:0;color:#426e59;font:inherit}.sea-title{margin:4px 0 10px}.station-grid{display:grid;grid-template-columns:1fr;gap:8px}.station-card{min-height:56px;text-align:start;padding:10px 14px;border-radius:14px;border:1px solid #c9b48f;background:#fffaf0;font:inherit}[hidden]{display:none!important}</style></head>
 <body><a href="../../../index.html" style="display:inline-flex;align-items:center;min-height:44px;margin:8px;color:#426e59;text-decoration:none">‹ التجربة الشاملة</a>
-<header><strong>مختبر العقل ٦ · مرشح ربط البحار</strong><button id="sound" aria-pressed="false">الصوت مغلق</button><button id="back" hidden>المحطات</button></header>
+<header><strong>MINDLAB VI · البحار السبعة</strong><button id="sound" aria-pressed="false">الصوت مغلق</button><button id="back" hidden>المحطات</button></header>
 <main>
 <section id="catalog"><h1>حكايات البحار السبعة</h1><p>استعراض محطات مرشح الربط للتحقق من الحفظ والإنجاز داخل النواة.</p></section>
 <div id="runtime" hidden></div>

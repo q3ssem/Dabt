@@ -17,8 +17,10 @@ with sync_playwright() as p:
     page.on('pageerror',lambda e:None if cancelled(str(e)) else errors.append(str(e)))
     page.on('response',lambda r:failures.append(r.url+':'+str(r.status)) if r.status>=400 and 'favicon' not in r.url else None)
     page.goto(url)
-    expect(page.locator('a.puzzle')).to_have_count(78)
-    links=page.locator('a.puzzle').evaluate_all('els=>els.map(e=>e.href)')
+    # MINDLAB VI start screen: four doors and section cards, no accordion; the 78 public puzzles are the
+    # search index of the page (every one is still opened below)
+    expect(page.locator('a.door')).to_have_count(4); expect(page.locator('a.sec')).to_have_count(6); expect(page.locator('details')).to_have_count(0)
+    links=page.evaluate("ITEMS.map(i=>new URL('./03_APPLICATION/index.html#puzzle/'+i.id,location.href).href)")
     assert len(set(links))==78
     page.screenshot(path=str(out/'home.png'))
     for link in links:

@@ -32,7 +32,8 @@ export function initTitan({storage,doc=document,win=window}){
   const set=(patch)=>{const r=settings.update(patch);if(r.status!=='ok')screen.append(ui.error('تعذر حفظ الإعداد.'));};
   screen.append(ui.choices({name:'text',label:'حجم النص',value:String(s.text.scale),options:[{value:'1',label:'عادي'},{value:'1.15',label:'كبير'},{value:'1.3',label:'أكبر'}],onChange:v=>set({text:{scale:+v}})}));
   screen.append(ui.choices({name:'motion',label:'الحركة',value:s.motion,options:[{value:'system',label:'حسب إعداد الجهاز'},{value:'reduce',label:'تقليل الحركة'},{value:'full',label:'كاملة'}],onChange:v=>set({motion:v})}));
-  screen.append(ui.choices({name:'lang',label:i18n.t('settings.lang'),value:s.lang,options:[{value:'ar',label:'العربية'},{value:'en',label:'English'}],onChange:v=>set({lang:v})}),ui.status({text:i18n.t('settings.lang_note')}));
+  /* ISS-015: English covers the navigation only, so the choice is offered only to bring a player who already picked it back to Arabic */
+  if(s.lang!=='ar')screen.append(ui.choices({name:'lang',label:i18n.t('settings.lang'),value:s.lang,options:[{value:'ar',label:'العربية'},{value:'en',label:'English'}],onChange:v=>set({lang:v})}),ui.status({text:i18n.t('settings.lang_note')}));
   screen.append(ui.choices({name:'contrast',label:'التباين',value:s.contrast,options:[{value:'normal',label:'عادي'},{value:'high',label:'مرتفع'}],onChange:v=>set({contrast:v})}));
   const data=doc.createElement('section');data.className='titan-data';data.append(Object.assign(doc.createElement('h3'),{textContent:'البيانات المحلية'}));
   const local=settings.localData();data.append(ui.status({text:`${local.length} سجلًا محفوظًا لهذا التطبيق على هذا الجهاز.`}));

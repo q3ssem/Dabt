@@ -26,7 +26,10 @@ with sync_playwright() as p:
         f = page.evaluate("async()=>{const m=await import('/02_CORE/a11y.js');const s=document.querySelector('.puzzle-runtime').shadowRoot;return m.auditAccessibility(s,{}).findings.filter(x=>x.rule!=='missing-lang')}")
         if f: puzzles[pid] = f
     # R04.19 language: chrome switches, puzzle text stays Arabic
-    page.goto(base + '03_APPLICATION/index.html#settings'); page.get_by_label('English').check()
+    # ISS-015: the English choice is no longer offered to Arabic players (it translates the navigation only);
+    # the mechanism itself is still checked by setting it through the settings store.
+    page.goto(base + '03_APPLICATION/index.html#settings'); expect(page.get_by_label('English')).to_have_count(0)
+    page.evaluate("async()=>{const m=await import('/02_CORE/settings.js');m.createSettings({storage:localStorage}).update({lang:'en'})}"); page.reload()
     expect(page.locator('nav button[data-page=library]')).to_have_text('Library')
     assert page.evaluate("document.querySelector('nav').dir") == 'ltr'
     page.goto(base + '03_APPLICATION/index.html#puzzle/pz_aring')

@@ -1,5 +1,5 @@
 /* Grand Final host shell for the locked Atheran engines; stations keep their own styles */
-body{margin:0;background:#f4ebdd;color:#2a2118;font:500 16px/1.6 system-ui,'Noto Naskh Arabic',sans-serif}
+body{margin:0;background:#f4ebdd;color:#2a2118;font:500 16px/1.6 Tajawal,system-ui,'Noto Naskh Arabic',sans-serif}
 .bar{display:flex;justify-content:space-between;align-items:center;gap:.5rem;padding:.5rem .75rem;padding-top:max(.5rem,env(safe-area-inset-top));background:#1f2a2e;color:#f3e3c0;font-size:13px}
 .back{color:#7a4b14;background:none;border:0;min-height:44px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
 .bar .back{color:#f3d18a}

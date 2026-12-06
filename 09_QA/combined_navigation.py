@@ -53,9 +53,11 @@ def run(engine):
             page.get_by_role("link", name="البحار السبعة", exact=False).first.tap()
             expect(page.locator("[data-station]")).to_have_count(21)
             for index in range(21):
-                group = page.locator("#catalog details").nth(index // 3)
-                if group.get_attribute("open") is None:
-                    group.locator("summary").tap()
+                # MINDLAB VI: seas are cards; a sea opens its own page of station cards
+                if not page.locator(f'[data-station="sea7_{index}"]').is_visible():
+                    if page.locator(".sea-back:visible").count():
+                        page.locator(".sea-back:visible").tap()
+                    page.locator(f'.sea-card[data-sea="{index // 3}"]').tap()
                 page.locator(f'[data-station="sea7_{index}"]').tap()
                 page.locator(".puzzle-runtime button").first.wait_for()
                 page.locator("#back").tap()
@@ -77,7 +79,7 @@ def run(engine):
                 expect(brain_links).to_have_count(19)
                 assert not errors, (index, errors)
             page.get_by_role("link", name="التجربة الشاملة", exact=False).tap()
-            expect(page.locator(".tile")).to_have_count(3)
+            expect(page.locator("a.door")).to_have_count(4)
             assert not errors, errors
         finally:
             browser.close()

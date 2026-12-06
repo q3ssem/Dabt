@@ -56,7 +56,7 @@ with sync_playwright() as p:
   rows.append(data)
   page.screenshot(path=str(out/(section+'-'+id+'.png')),animations='disabled',timeout=15000)
  page.goto(url)
- links=page.locator('a.puzzle').evaluate_all('els=>els.map(e=>e.href)')
+ links=page.evaluate("ITEMS.map(i=>new URL('./03_APPLICATION/index.html#puzzle/'+i.id,location.href).href)")  # MINDLAB VI start screen: search index, no accordion
  assert len(links)==78
  for link in links:
   page.goto(link)
@@ -68,7 +68,7 @@ with sync_playwright() as p:
  assert len(stations)==21
  for id in stations:
   button=page.locator('[data-station="'+id+'"]')
-  button.evaluate("e=>e.closest('details').open=true")
+  button.evaluate("e=>{const p=e.closest('.sea-page');if(p&&p.hidden)document.querySelector('.sea-card[data-sea=\"'+p.dataset.sea+'\"]').click()}")
   button.tap()
   expect(page.locator('#runtime .puzzle-runtime')).to_have_count(1,timeout=15000)
   record('seas',id)

@@ -44,20 +44,32 @@ const make=(tag,className,txt)=>{
   return node;
 };
 const buttons=new Map();
+// MINDLAB VI PURIFICATION (ISS-008): no accordions. Seven sea cards; each sea opens its own page of
+// station cards with a visible way back. Station buttons keep data-station and the same open() path.
+const seaGrid=make('div','sea-grid');seaGrid.setAttribute('role','list');
+const seaPages=[];
 for (const [i,name] of seas.entries()){
-  const group=make('details');
-  group.append(make('summary','','بحر '+name));
-  group.open=i===0;
-  for(const station of stations.filter(s=>s.sea===i)){
-    const button=make('button','',station.title);
+  const list=stations.filter(s=>s.sea===i);
+  const card=make('button','sea-card');card.type='button';card.dataset.sea=String(i);
+  card.append(make('b','','بحر '+name),make('small','',list.length+' محطات'));
+  const pageEl=make('section','sea-page');pageEl.hidden=true;pageEl.dataset.sea=String(i);
+  const backToSeas=make('button','sea-back','‹ البحار السبعة');backToSeas.type='button';
+  pageEl.append(backToSeas,make('h2','sea-title','بحر '+name));
+  const grid=make('div','station-grid');
+  for(const station of list){
+    const button=make('button','station-card',station.title);
     button.type='button';
     button.dataset.station=station.legacyId;
     page.listen(button,'click',()=>void open(station));
-    group.append(button);
+    grid.append(button);
     buttons.set(station.id,button);
   }
-  catalog.append(group);
+  pageEl.append(grid);seaPages.push(pageEl);
+  page.listen(card,'click',()=>{seaGrid.hidden=true;for(const x of seaPages)x.hidden=x!==pageEl;pageEl.querySelector('button')?.focus()});
+  page.listen(backToSeas,'click',()=>{pageEl.hidden=true;seaGrid.hidden=false;card.focus()});
+  seaGrid.append(card);
 }
+catalog.append(seaGrid,...seaPages);
 
 function clear(){
   generation++;

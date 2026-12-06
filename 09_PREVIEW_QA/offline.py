@@ -30,7 +30,7 @@ with sync_playwright() as p:
     page.goto(base + 'NEUROGENESIS/index.html'); first = page.locator('a.game').first.get_attribute('href')
     page.goto(base + 'NEUROGENESIS/' + first.replace('./', '')); expect(page.locator('#round')).not_to_be_empty()
     page.goto(base + 'SEVEN_SEAS/07_LAB/seven-seas-host/index.html'); st = page.locator('[data-station]').first
-    st.evaluate("e=>e.closest('details').open=true"); st.click(); expect(page.locator('#runtime .puzzle-runtime')).to_have_count(1, timeout=15000)
+    st.evaluate("e=>{const p=e.closest('.sea-page');if(p&&p.hidden)document.querySelector('.sea-card[data-sea=\"'+p.dataset.sea+'\"]').click()}"); st.click(); expect(page.locator('#runtime .puzzle-runtime')).to_have_count(1, timeout=15000)
     page.wait_for_timeout(800)
     if engine == 'webkit':
         # Playwright's WebKit cannot navigate offline through a service worker (internal error);
@@ -65,7 +65,7 @@ with sync_playwright() as p:
     expect(page.locator('.runtime-mount')).to_contain_text('لا يتوفر دون اتصال', timeout=20000)
     page.goto(base + 'NEUROGENESIS/' + first.replace('./', '')); expect(page.locator('#round')).not_to_be_empty()
     page.goto(base + 'SEVEN_SEAS/07_LAB/seven-seas-host/index.html'); st = page.locator('[data-station]').first
-    st.evaluate("e=>e.closest('details').open=true"); st.click(); expect(page.locator('#runtime .puzzle-runtime')).to_have_count(1, timeout=15000)
+    st.evaluate("e=>{const p=e.closest('.sea-page');if(p&&p.hidden)document.querySelector('.sea-card[data-sea=\"'+p.dataset.sea+'\"]').click()}"); st.click(); expect(page.locator('#runtime .puzzle-runtime')).to_have_count(1, timeout=15000)
     assert page.evaluate("localStorage.getItem('mindlab6:progress:v1')") == '["pz_rid"]'
     ctx.set_offline(False)
     keys = page.evaluate("caches.keys()")

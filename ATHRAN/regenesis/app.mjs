@@ -40,7 +40,7 @@ for(const n of ['20','21','22'])ENTRY['ml10_'+n]={id:'pz_ml10_'+n,load:async()=>
 const STYLE={B01:[W+'B01/03_SOURCE_CODE/HOST_FIXTURE/style.css'],B02:[W+'B02/03_SOURCE_CODE/qa.css'],B03:['styles/b03-lab.css'],B04:['styles/b04-lab.css',W+'B04/03_SOURCE_CODE/character-view.css',W+'B04/03_SOURCE_CODE/polish.css','production/art-skin.css'],B06:[W+'B06/03_SOURCE_CODE/touch.css'],B07:['production/production.css'],B05:[W+'B05/character.css','production/production.css'],B08:[W+'B08/src/character.css','production/production.css']};
 let styleLinks=[];
 function useStyles(batch){for(const l of styleLinks)l.remove();styleLinks=(STYLE[batch]||[]).map(href=>{const l=document.createElement('link');l.rel='stylesheet';l.href=href;l.dataset.stationStyle=batch;document.head.append(l);return l});return Promise.all(styleLinks.map(l=>new Promise(r=>{l.onload=l.onerror=r})))}
-const GATE={B05:'بوابة تصميم: المحرك مثبت (حل وحيد)، والمواصفة تنتظر اعتماد المالك، وواجهة الإنتاج لم تُربط.',B08:'واجهة الإنتاج ومساحات اللمس وعناوين الاستحقاق معلقة (العرض الحالي تشخيصي).'};
+const GATE={B05:'هذه المحطة لم تُفتح بعد.',B08:'هذه المحطة لم تُفتح بعد.'};
 for(const [sid,e] of Object.entries(ENTRY))registry.register({id:e.id,version:'ENGINE_LOCK'},e.load);
 // the locked views announce moves with these events; Host.dispatch is the only path to state
 for(const ev of ['b01:action','b02-action','b04-action','b06:action','b07-action','b05:action','b08:action'])scope.listen(runtime,ev,e=>{e.stopPropagation();host.dispatch(e.detail)});
@@ -48,7 +48,7 @@ const stations=await fetch('stations.json').then(r=>r.json());
 function render(){
  const won=new Set(progress.list()),list=document.querySelector('#stations');list.replaceChildren();
  const playable=stations.filter(s=>ENTRY[s.id]).length,done=stations.filter(s=>ENTRY[s.id]&&won.has(ENTRY[s.id].id)).length;
- document.querySelector('#summary').textContent=`${playable} محطة قابلة للعب في المعاينة · أُنجز ${done} · ${stations.length-playable} خلف بوابات`;
+ document.querySelector('#summary').textContent=`${playable} محطة · أُنجز ${done}${stations.length-playable?` · ${stations.length-playable} مقفلة`:''}`;
  stations.forEach((s,i)=>{const li=document.createElement('li'),b=document.createElement('button');b.type='button';b.dataset.station=s.id;
   const gate=s.id==='ml10_25'?'المحطة 25: مواصفة الشهادة المستقلة غير محسومة؛ لا تقدم ولا مكافأة.':!ENTRY[s.id]?GATE[s.batch]:null;
   const t=document.createElement('span');t.append(document.createTextNode(`${i+1}. ${s.name}`));const sm=document.createElement('small');sm.textContent=gate??`${s.id} · ${s.batch}`;t.append(document.createElement('br'),sm);

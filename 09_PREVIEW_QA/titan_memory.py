@@ -36,7 +36,7 @@ with sync_playwright() as p:
     seas = [sample(cdp, 'start')]
     for r in range(2):
         for sid in stations:
-            btn = page.locator(f'[data-station="{sid}"]'); btn.evaluate("e=>e.closest('details').open=true"); btn.click()
+            btn = page.locator(f'[data-station="{sid}"]'); btn.evaluate("e=>{const p=e.closest('.sea-page');if(p&&p.hidden)document.querySelector('.sea-card[data-sea=\"'+p.dataset.sea+'\"]').click()}"); btn.click()
             expect(page.locator('#runtime .puzzle-runtime')).to_have_count(1, timeout=15000)
             page.locator('#back').click(); expect(page.locator('#runtime .puzzle-runtime')).to_have_count(0)
         seas.append(sample(cdp, f'seas tour {r+1}'))

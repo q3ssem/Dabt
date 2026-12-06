@@ -1,7 +1,7 @@
 name: Combined preview QA
 on:
   push:
-    branches: [mindlab6-combined-preview-r01, qa/r03-owner-polish-20261205, 'titan2/**', 'integration/dragon-war-v-grand-final', 'integration/athran-regenesis-rc5', 'integration/neurogenesis-final-rc5', 'integration/mindlab6-unified-trial-r01', 'integration/dragon-war-viii-athran-final-lock', 'integration/mindlab-vi-grand-unification-r01']
+    branches: [mindlab6-combined-preview-r01, qa/r03-owner-polish-20261205, 'titan2/**', 'integration/dragon-war-v-grand-final', 'integration/athran-regenesis-rc5', 'integration/neurogenesis-final-rc5', 'integration/mindlab6-unified-trial-r01', 'integration/dragon-war-viii-athran-final-lock', 'integration/mindlab-vi-grand-unification-r01', 'integration/mindlab-vi-transcendence-r01']
   workflow_dispatch:
 permissions:
   contents: read

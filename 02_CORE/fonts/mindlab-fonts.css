@@ -1,0 +1,12 @@
+/* MINDLAB VI — local Arabic font (ISS-004). Tajawal (c) 2017 Boutros International, SIL Open Font
+   License 1.1 (see OFL.txt). Shipped with the app and cached by the service worker, so Arabic renders
+   offline and on systems without an Arabic system font. The extra family names map the Arabic range of
+   the stacks the worlds already use (Arial, Tahoma, Taj) onto the same files; Latin keeps its own font. */
+@font-face{font-family:Tajawal;src:url('./tajawal-arabic-400-normal.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Tajawal;src:url('./tajawal-arabic-700-normal.woff2') format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:Taj;src:url('./tajawal-arabic-400-normal.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Taj;src:url('./tajawal-arabic-700-normal.woff2') format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'MINDLAB Arabic';src:url('./tajawal-arabic-400-normal.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'MINDLAB Arabic';src:url('./tajawal-arabic-700-normal.woff2') format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:Arial;src:url('./tajawal-arabic-400-normal.woff2') format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+0660-0669;font-display:swap}
+@font-face{font-family:Tahoma;src:url('./tajawal-arabic-400-normal.woff2') format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+0660-0669;font-display:swap}
