@@ -14,10 +14,10 @@ PICKS={
  "022":("pz_asilent","الماء الصافي"),
  "024":("pz_aswarm","سرب البياض"),
  "026":("pz_binary","شمس وقمر"),
- "027":("pz_door","الأبواب الثلاثة"),
- "029":("pz_grid","يوميات الرحالة"),
- "031":("pz_lights","إطفاء المصابيح"),
- "032":("pz_lock","القفل الرقمي"),
+ "027":("pz_door","أبواب القصر"),
+ "029":("pz_grid","شبكة المنطق"),
+ "031":("pz_lights","أطفئ الأنوار"),
+ "032":("pz_lock","القفل السري"),
 }
 LIMITS={
  "014":{"nuha_expressions.png":(480,480)},
@@ -90,6 +90,7 @@ def main():
         assert estimate<=12*1024*1024,(pid,"decoded budget exceeded",estimate)
         catalog.append({"id":pid,"title":title,"entry":p["entry"],"version":p["version"],"images":images,"decoded_estimate_bytes":estimate})
         evidence.append({"id":pid,"number":n,"source_files_verified":len(files),"original_rgba_estimate":original_rgba,"display_rgba_estimate":estimate,"derivatives":changes,"view_status":"donor unchanged; motion certification pending"})
+    view_changes=runpy.run_path(str(ROOT/"legacy-rebirth/stabilize-batch40.py"))["stabilize"](OUT)
     assert catalog[:30]==old_catalog and len(catalog)==40 and len({p["id"] for p in catalog})==40
     assert verify_approved()==approved_before
     (OUT/"catalog.json").write_text(json.dumps(catalog,ensure_ascii=False,indent=2),encoding="utf-8")
@@ -97,6 +98,6 @@ def main():
     html.write_text(html.read_text(encoding="utf-8").replace("اختبار ثلاثين لغزًا","اختبار أربعين لغزًا"),encoding="utf-8")
     for f in OUT.rglob("*"):
         if f.suffix in (".js",".mjs"):subprocess.run(["node","--check",str(f)],check=True)
-    (OUT/"batch40-evidence.json").write_text(json.dumps({"source":base["DONOR"],"approved_snapshot":SNAPSHOT,"approved_runtime_files_verified":approved_before,"catalog_count":40,"new":evidence,"status":"BUILD_ONLY","physical_iphone":"NOT_RUN","ship_redesign":"DEFERRED","tide_redesign":"DEFERRED"},ensure_ascii=False,indent=2),encoding="utf-8")
+    (OUT/"batch40-evidence.json").write_text(json.dumps({"source":base["DONOR"],"approved_snapshot":SNAPSHOT,"approved_runtime_files_verified":approved_before,"catalog_count":40,"new":evidence,"derived_view_changes":view_changes,"status":"BUILD_ONLY","physical_iphone":"NOT_RUN","ship_redesign":"DEFERRED","tide_redesign":"DEFERRED","audio_redesign":"DEFERRED"},ensure_ascii=False,indent=2),encoding="utf-8")
     print("R12: 40 staged; approved R11 runtime files verified:",approved_before)
 if __name__=="__main__":main()
