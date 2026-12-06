@@ -33,6 +33,33 @@ def limit(n,name):
     if n=="053":return (300,300)
     if n=="075" and name.startswith("prop_"):return (270,270)
     return None
+def stabilize_svg_engines():
+    """Keep SVG elements and car controls alive during ordinary valid moves."""
+    changes=[]
+    for n in ("003","004"):
+        p=OUT/"04_PUZZLES/dragonwar1"/n/"view.mjs"
+        old=p.read_bytes();s=old.decode("utf-8")
+        def replace(a,b):
+            nonlocal s
+            if s.count(a)!=1:raise ValueError(f"{n}: expected one source marker: {a[:80]}")
+            s=s.replace(a,b,1)
+        s="import {patchChildren} from '../runtime.mjs';\n"+s
+        replace("svg=board.querySelector('svg'),msg=", "svg=board.querySelector('svg'),liveSvg=svg,msg=")
+        replace("svg.replaceChildren();","svg=document.createElementNS(NS,'svg');")
+        if n=="003":
+            replace("if(e.crystals[i])add('circle',{cx:x,cy:y,r:18,fill:'#f6dd75',opacity:.7});","add('circle',{cx:x,cy:y,r:18,fill:'#f6dd75',opacity:e.crystals[i]?.7:0});")
+            replace("controls.forEach((b,i)=>{","patchChildren(liveSvg,svg);svg=liveSvg;controls.forEach((b,i)=>{")
+        else:
+            replace("board.querySelectorAll('.car').forEach(el=>el.remove());","patchChildren(liveSvg,svg);svg=liveSvg;")
+            replace("if(s.won&&i===0)return;let el=document.createElement('button');","if(s.won&&i===0){board.querySelector('[data-car=\"0\"]')?.remove();return;}let el=board.querySelector('[data-car=\"'+i+'\"]')||document.createElement('button');")
+            replace("let im=document.createElement('img');im.src=assetBase+'assets/car_'+col+'_'+(v?'v':'h')+'.png';im.alt='';im.draggable=false;el.append(im);","let im=el.querySelector('img');if(!im){im=document.createElement('img');im.src=assetBase+'assets/car_'+col+'_'+(v?'v':'h')+'.png';im.alt='';im.draggable=false;el.append(im);}")
+            replace("board.append(el)});","if(!el.isConnected)board.append(el)});")
+        replace("$('hero').src=assetBase+'assets/leader_'+", "const nextHero=assetBase+'assets/leader_'+")
+        replace("'.png';$('count').textContent", "'.png';if($('hero').getAttribute('src')!==nextHero)$('hero').src=nextHero;$('count').textContent")
+        p.write_text(s,encoding="utf-8")
+        changes.append({"path":p.relative_to(OUT).as_posix(),"source_sha256":digest(old),"derived_sha256":digest(p.read_bytes()),"change":"retain SVG and interactive car elements; stable guide source"})
+    return changes
+
 def main():
     base["main"]()
     source=base["source"];safe=base["safe_path"]
@@ -90,12 +117,13 @@ sound.onclick=async()=>{if(!audio.muted){audio.setMuted(true);soundLabel();retur
     js=js.replace(old,new).replace("snapshot:host.snapshot(),preload:","snapshot:host.snapshot(),audio:audio.diagnostics(),preload:")
     assert "audio=new PilotAudio()" in js and "audio:audio.diagnostics()" in js
     pilot.write_text(js,encoding="utf-8")
+    svg_changes=stabilize_svg_engines()
     assert len(catalog)==10
     (OUT/"catalog.json").write_text(json.dumps(catalog,ensure_ascii=False,indent=2),encoding="utf-8")
     html=OUT/"index.html"
     html.write_text(html.read_text(encoding="utf-8").replace("اختبار المحركات الثلاثة","اختبار عشرة ألغاز"),encoding="utf-8")
     for f in OUT.rglob("*"):
         if f.suffix in (".js",".mjs"):subprocess.run(["node","--check",str(f)],check=True)
-    (OUT/"batch10-evidence.json").write_text(json.dumps({"source":base["DONOR"],"approved_reference":"cca74cb57d097f9c8c1894fd6021a9596324f4c9","catalog_count":10,"new":audit,"status":"BUILD_ONLY","physical_iphone":"NOT_RUN"},ensure_ascii=False,indent=2),encoding="utf-8")
+    (OUT/"batch10-evidence.json").write_text(json.dumps({"source":base["DONOR"],"approved_reference":"cca74cb57d097f9c8c1894fd6021a9596324f4c9","catalog_count":10,"new":audit,"derived_view_changes":svg_changes,"status":"BUILD_ONLY","physical_iphone":"NOT_RUN"},ensure_ascii=False,indent=2),encoding="utf-8")
     print("R07 staged 10 puzzles; approved three engine files unchanged.")
 if __name__=="__main__":main()
