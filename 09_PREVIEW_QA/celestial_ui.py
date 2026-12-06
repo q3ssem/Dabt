@@ -20,7 +20,9 @@ with sync_playwright() as p:
    expect(page.locator('#screen h2')).to_have_text(heading)
    expect(page.locator('nav button .nav-art')).to_have_count(5)
    page.wait_for_function("[...document.querySelectorAll('nav .nav-art')].every(i=>i.complete&&i.naturalWidth>0)")
-   assert page.locator('nav button .nav-icon:visible').count()==0
+   expect(page.locator('nav button .nav-icon[hidden]')).to_have_count(5)
+   expect(page.locator('nav button .nav-icon:visible')).to_have_count(0)
+   expect(page.locator('nav button .nav-art:visible')).to_have_count(5)
    assert page.locator('nav button[aria-current=page]').evaluate("e=>getComputedStyle(e).backgroundColor")=='rgba(0, 0, 0, 0)'
    if route in ('home','library'):
     page.wait_for_function("[...document.querySelectorAll('#screen .world-art')].every(i=>i.complete&&i.naturalWidth>0)")
@@ -49,6 +51,18 @@ with sync_playwright() as p:
   assert not failures,failures
   report.append({'viewport':[w,h],'shellRoutes':7,'textContrastMotionAndLanguage':True,'physicalDevice':False})
   ctx.close()
+ # Check the real fallback with a failed decorative asset, no service-worker interception.
+ ctx=b.new_context(viewport={'width':390,'height':844},service_workers='block')
+ page=ctx.new_page()
+ page.route('**/NG03/art/objects/08-lamp.webp',lambda route:route.abort())
+ page.goto(base+'#home')
+ expect(page.locator('.celestial-hero')).to_be_visible()
+ expect(page.locator('nav [data-page=home] .nav-art')).to_have_count(0)
+ expect(page.locator('nav [data-page=home] .nav-icon')).to_be_visible()
+ expect(page.locator('nav [data-page=campaign] .nav-icon')).to_be_hidden()
+ page.locator('nav [data-page=library]').click()
+ expect(page.locator('#screen h2')).to_have_text('مكتبة الألغاز')
+ ctx.close()
  b.close()
 (out/'report.json').write_text(json.dumps(report,indent=2))
 print(engine+': CELESTIAL shell PASS at four viewports')

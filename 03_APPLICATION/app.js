@@ -31,11 +31,13 @@ const CHROME_ART=Object.freeze({"home":"NG03/art/objects/08-lamp.webp","campaign
 function chromeArt(kind,cls,onReady){
  const path=CHROME_ART[kind];if(!path)return null;
  const img=el('img',cls);img.alt='';img.setAttribute('aria-hidden','true');img.decoding='async';
- img.addEventListener('load',()=>onReady?.(),{once:true});img.addEventListener('error',()=>img.remove(),{once:true});
+ // Keep pending art invisible; show it only once decoded enough for display.
+ img.setAttribute('hidden','');
+ img.addEventListener('load',()=>{img.removeAttribute('hidden');onReady?.()},{once:true});img.addEventListener('error',()=>img.remove(),{once:true});
  img.src='../NEUROGENESIS/art/'+path;return img;
 }
 for(const b of document.querySelectorAll('nav button[data-page]')){
- const fallback=b.querySelector('.nav-icon'),img=chromeArt(b.dataset.page,'nav-art',()=>{if(fallback)fallback.hidden=true});
+ const fallback=b.querySelector('.nav-icon'),img=chromeArt(b.dataset.page,'nav-art',()=>{if(fallback)fallback.setAttribute('hidden','')});
  if(img)b.prepend(img);
 }
 function decorateCard(c,kind){const img=chromeArt(kind,'world-art');if(img)c.prepend(img);c.dataset.kind=kind;return c}

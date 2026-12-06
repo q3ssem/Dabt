@@ -188,3 +188,6 @@ body:not(.playing-puzzle) nav[aria-label="التنقل الرئيسي"]>button:f
  .nav-art{width:30px;height:30px}
  body:not(.playing-puzzle) #screen>.grid>.card[data-kind] .world-art{width:56px;height:54px}
 }
+
+/* R02 hotfix: hidden on SVG is an attribute, not HTMLElement.hidden. */
+.nav-icon[hidden],.nav-art[hidden],.world-art[hidden],.chapter-symbol[hidden],.seas-art[hidden]{display:none!important}

@@ -7,3 +7,6 @@ QA: dedicated browser script 09_PREVIEW_QA/celestial_ui.py added; no successful 
 
 ## Batch 02 — transparent icon polish
 Reuses 12 existing WebP art assets, verified to have the WebP alpha flag (not a visual approval). No art bytes are copied or altered. Nav: lamp/compass/book/butterfly/tools; home: book/butterfly/key/scroll/shell; library: abacus/astrolabe/shell/casket/mirror/key. Chapter icons are decorative symbols, not approved chapter covers. Removed opaque card fills and active nav block; preserved labels, focus, fallback SVGs, and touch targets. Added QA checks for actual image decoding and transparent chrome; current batch awaits CI and visual review. Batch 01 CI 47607262158 completed successfully. No engine or save changes.
+
+## R02 hotfix — icon visibility
+CI 47610448604 failed in both browsers at the assertion that no SVG fallback is visible after artwork loads. The preceding five suites passed in both browsers. Corrected the SVG hidden attribute (SVGElement does not implement HTMLElement.hidden), hide pending artwork, retain the fallback on failed loads, and use retrying Playwright assertions for actual rendered visibility. Added an isolated image-failure/navigation regression. Full CI rerun required; no success claimed yet. No engine, save, story or main changes.
