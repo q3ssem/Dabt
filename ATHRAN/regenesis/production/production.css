@@ -73,3 +73,18 @@
 .gx-p4lib{width:28px;height:28px;object-fit:contain;flex:none}
 .gx-p4board24{pointer-events:none}
 .gx-p4piece{position:absolute;height:auto;pointer-events:none}
+/* SACRED ART LOCK R01 — 13 scales heap, 23 board */
+/* 13: one dish per row so a full heap (up to 9 scales at 40px) can sit inside the bowl */
+.gx-dishes.gx-dishes-rows{grid-template-columns:1fr;gap:10px}
+.gx-dishes-rows .gx-dish{display:grid;grid-template-columns:minmax(0,58%) minmax(0,1fr);align-items:center;gap:6px;text-align:center}
+.gx-dishes-rows .gx-dish-info{display:flex;flex-direction:column;gap:4px}
+.gx-dish-stage{position:relative;width:100%;aspect-ratio:100/60;overflow:hidden}
+.gx-dish-stage .gx-dish-art{position:absolute;left:0;top:-25%;width:100%;max-width:none;height:auto;aspect-ratio:1}
+.gx-heap{position:absolute;left:50%;bottom:33%;transform:translateX(-50%);width:184px;display:flex;flex-wrap:wrap-reverse;justify-content:center;direction:ltr;pointer-events:none}
+.gx-scale{width:40px;height:40px;margin:-9px -2px;object-fit:contain;filter:drop-shadow(0 1px 1px rgba(60,40,10,.35))}
+.gx-board23{pointer-events:none}
+.gx-b23num{position:absolute;min-width:22px;height:22px;border-radius:11px;background:#3b2a16;color:#fff;font:700 13px/22px system-ui,sans-serif;text-align:center}
+.gx-b23tablet{object-fit:contain}
+.gx-b23lib{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.gx-b23lib img{width:60%;height:auto}
+.gx-b23lib b{font-size:12px;color:#3b2a16}

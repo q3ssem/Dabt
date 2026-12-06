@@ -6,7 +6,8 @@ import {receivers} from '../../../ATHRAN_LOCK/workshops/B08/src/logic/level.mjs'
 import {projectCharacter} from '../../../ATHRAN_LOCK/workshops/B08/src/character-state.mjs';
 import {mountCharacter} from '../../../ATHRAN_LOCK/workshops/B08/src/character-view.mjs';
 import {createRoot, tools, arNum} from './ui.mjs';
-import {P4_ML10_24} from './phoenix4-contracts.mjs';
+import {P4_ML10_24, P4_ML10_23} from './phoenix4-contracts.mjs';
+const BOARD23 = new URL('../art/sacred_lock/ml10_23/board_bg.webp', import.meta.url).href;
 // PHOENIX IV art (REUSE, bound 2026-12-06). Not bound: board_bg 23 (REVIEW: drawn links between towers
 // that no rule defines), tower_selected / tower_failed (no matching UI/rule state shown to the player).
 const p4 = (sid, name) => new URL(`../art/phoenix4/${sid}/${name}`, import.meta.url).href;
@@ -48,8 +49,20 @@ export function mountB08View(target, sid, {signal}) {
       }),
       (() => { const b = el('button', {type: 'button', class: 'gx-token', 'aria-pressed': picked === null, 'data-testid': 'erase', text: 'إزالة'});
         b.addEventListener('click', () => { picked = null; paint(); }, {signal}); return b; })()));
+    // SACRED ART LOCK A-03 board (dashed lines removed): towers on their pedestals and the library strip at
+    // the contract coordinates. It mirrors the engine state only (aria-hidden, no pointer events); the
+    // contract shelf rects are ~19px wide on a phone, so the labelled shelf buttons below stay the controls.
+    const map = el('div', {class: 'gx-p4board gx-board23', dir: 'ltr', 'aria-hidden': 'true', style: `background-image:url("${BOARD23}")`});
+    const box = r => `left:${r.x * 100}%;top:${r.y * 100}%;width:${r.w * 100}%;height:${r.h * 100}%`;
+    P4_ML10_23.towers.forEach(T => {
+      map.append(el('img', {src: p4('ml10_23', 'tower_normal.webp'), alt: '', class: 'gx-p4piece gx-b23tower', style: box(T.render_box), draggable: false}));
+      map.append(el('span', {class: 'gx-b23num', style: `left:${(T.render_box.x + T.render_box.w * 0.78) * 100}%;top:${(T.render_box.y + 0.01) * 100}%`, text: arNum(T.tower_index + 1)}));
+      T.slots.forEach((r, slot) => { const v = s[T.tower_index][slot]; if (v !== null) map.append(el('img', {src: p4('ml10_23', PIECES[v] + '.webp'), alt: '', class: 'gx-p4piece gx-b23tablet', style: box(r), draggable: false})); });
+    });
+    P4_ML10_23.libraries.forEach(L => map.append(el('span', {class: 'gx-b23lib', style: box(L.rect)}, el('img', {src: p4('ml10_23', 'library_node.webp'), alt: '', draggable: false}), el('b', {text: arNum(L.library_index + 1)}))));
+    board.append(map);
     const towers = el('div', {class: 'gx-towers'});
-    s.forEach((shelves, t) => towers.append(el('div', {class: 'gx-tower'}, el('img', {src: p4('ml10_23', 'tower_normal.webp'), alt: '', class: 'gx-p4tower', draggable: false}), el('h3', {text: `البرج ${arNum(t + 1)}`}),
+    s.forEach((shelves, t) => towers.append(el('div', {class: 'gx-tower'}, el('h3', {text: `البرج ${arNum(t + 1)}`}),
       ...shelves.map((v, slot) => button(v === null ? 'رف فارغ' : [el('img', {src: p4('ml10_23', PIECES[v] + '.webp'), alt: '', class: 'gx-p4tablet-sm', draggable: false}), el('span', {text: symbols[v]})], () => ({type: 'place', tower: t, slot, fragment: picked}),
         {class: 'gx-shelf' + (v === null ? '' : ' is-filled'), 'data-testid': `tower-${t}-${slot}`,
           'aria-label': `البرج ${t + 1}، الرف ${slot + 1}: ${v === null ? 'فارغ' : symbols[v]}`})))));

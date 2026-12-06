@@ -6,6 +6,7 @@ import {cargoNames, ships, cargoClues, documentClues, shadowClues, projectionVie
 import {createRoot, tools, arNum} from './ui.mjs';
 
 const art = (sid, name) => new URL(`../art/${sid}/${name}`, import.meta.url).href;
+const SCALE = new URL('../art/sacred_lock/ml10_13/scale_piece.webp', import.meta.url).href;
 const p4 = (sid, name) => new URL(`../art/phoenix4/${sid}/${name}`, import.meta.url).href;
 const pos = (r, pad = 0) => `left:${(r.x + pad) * 100}%;top:${(r.y + pad) * 100}%;width:${r.w * 100}%;height:${r.h * 100}%`;
 // PHOENIX IV ml10_14 contract (ATHRAN_SOURCE/PHOENIX_IV_R01/ASSET_CONTRACTS/ml10_14_ASSET_CONTRACT.json)
@@ -32,15 +33,21 @@ export function mountB05View(target, sid, {signal}) {
     }
     board.append(el('p', {class: 'gx-rule', text: 'خذ من صحن واحد بحسب قانونه. يرد الحارس فورًا. من لا يجد حركة قانونية يخسر.'}));
     const legal = s.end ? [] : moves(s.h);
-    const dishes = el('div', {class: 'gx-dishes'});
+    const dishes = el('div', {class: 'gx-dishes gx-dishes-rows'});
     s.h.forEach((count, i) => {
       dishes.append(el('div', {class: 'gx-dish', 'data-dish': i},
-        el('img', {src: art('ml10_13', 'dish.png'), alt: '', class: 'gx-dish-art', draggable: false}),
-        el('strong', {class: 'gx-count', text: `${arNum(count)} حراشف`}),
-        el('small', {text: `الصحن ${arNum(i + 1)} · يؤخذ ${LAWS[i].map(arNum).join(' أو ')}`}),
-        el('div', {class: 'gx-row'}, ...LAWS[i].map(n => button(`خذ ${arNum(n)}`, {type: 'take', i, n}, {
-          'data-testid': `take-${i}-${n}`, disabled: !legal.some(m => m.i === i && m.n === n),
-          'aria-label': `خذ ${n} من الصحن ${i + 1}`})))));
+        // SACRED ART LOCK A-01: the dish holds exactly `count` scales (one 40px picture each, a heap of
+        // rows of three). Pictures only mirror the engine count; no piece is marked, so no move is hinted.
+        el('div', {class: 'gx-dish-stage', 'aria-hidden': 'true'},
+          el('img', {src: art('ml10_13', 'dish.png'), alt: '', class: 'gx-dish-art', draggable: false}),
+          el('div', {class: 'gx-heap', 'data-count': count}, ...Array.from({length: count}, () =>
+            el('img', {src: SCALE, alt: '', class: 'gx-scale', draggable: false})))),
+        el('div', {class: 'gx-dish-info'},
+          el('strong', {class: 'gx-count', text: `${arNum(count)} حراشف`}),
+          el('small', {text: `الصحن ${arNum(i + 1)} · يؤخذ ${LAWS[i].map(arNum).join(' أو ')}`}),
+          el('div', {class: 'gx-row'}, ...LAWS[i].map(n => button(`خذ ${arNum(n)}`, {type: 'take', i, n}, {
+            'data-testid': `take-${i}-${n}`, disabled: !legal.some(m => m.i === i && m.n === n),
+            'aria-label': `خذ ${n} من الصحن ${i + 1}`}))))));
     });
     board.append(dishes);
     if (reply) board.append(el('p', {class: 'gx-reply', text: reply}));

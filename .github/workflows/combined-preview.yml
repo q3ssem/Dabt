@@ -29,7 +29,7 @@ jobs:
       - name: Athran station engines (DW3)
         run: for d in ATHRAN_STATIONS/ml10_*; do (cd $d && node --test engine.test.mjs) || exit 1; done
       - name: Athran engine lock (297 delivered) + gated production stations
-        run: (cd ATHRAN_LOCK && python3 -I 05_AUTOMATED_TESTS/run_delivered_tests.py) && node --test 09_PREVIEW_QA/athran/production.test.mjs 09_PREVIEW_QA/athran/identity.test.mjs 09_PREVIEW_QA/athran/audio.test.mjs
+        run: (cd ATHRAN_LOCK && python3 -I 05_AUTOMATED_TESTS/run_delivered_tests.py) && node --test 09_PREVIEW_QA/athran/production.test.mjs 09_PREVIEW_QA/athran/identity.test.mjs 09_PREVIEW_QA/athran/audio.test.mjs 09_PREVIEW_QA/athran/sacred_lock.test.mjs
       - run: |
           python3 -m venv /tmp/preview-qa
           /tmp/preview-qa/bin/pip install playwright==1.57.0
