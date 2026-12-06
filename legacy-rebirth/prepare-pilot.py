@@ -69,6 +69,11 @@ header{padding:12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 a,button{font:inherit;color:inherit;background:#fffdf8;border:1px solid #dfd2bc;border-radius:12px;padding:10px;min-height:44px}
 #menu{display:flex;gap:8px;flex-wrap:wrap;padding:0 12px 10px}
 #status{margin:0 12px 10px;min-height:24px}
+body.embedded>header{padding:4px 8px;justify-content:space-between;flex-wrap:nowrap}
+body.embedded>header>a,body.embedded>header>strong{display:none}
+body.embedded>header>button{min-height:44px;padding:6px 14px}
+body.embedded[data-playing] #menu{display:none}
+body.embedded[data-playing] #status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0;min-height:0}
 #viewport{width:100%;overflow:auto;direction:ltr}
 #scaled{margin:auto;position:relative}
 #target{position:absolute;left:0;top:0;width:430px;height:932px;transform-origin:top left}
@@ -92,15 +97,16 @@ audio.bindVisibility(document,scope);
 const catalog=await fetch('./catalog.json').then(r=>{if(!r.ok)throw Error('catalog');return r.json()});
 const menu=document.querySelector('#menu');
 let generation=0;
+if(window.parent!==window){document.body.classList.add('embedded');document.querySelector('#close').textContent='الألغاز';}
 function fit(){const z=Math.min(1,document.querySelector('#viewport').clientWidth/430);
 const s=document.querySelector('#scaled');s.style.width=430*z+'px';s.style.height=932*z+'px';
 target.style.transform='scale('+z+')';target.style.setProperty('--runtime-touch',Math.ceil(44/z)+'px');}
-function close(){generation++;try{host.close();target.replaceChildren();status.textContent='اختر لغزًا.'}catch(e){status.textContent='تعذر إغلاق اللغز: '+e.message}}
+function close(){generation++;delete document.body.dataset.playing;try{host.close();target.replaceChildren();status.textContent='اختر لغزًا.'}catch(e){status.textContent='تعذر إغلاق اللغز: '+e.message}}
 for(const item of catalog){
  registry.register({id:item.id,version:item.version},()=>import('./'+item.entry));
  const b=document.createElement('button');b.textContent=item.title;menu.append(b);
  b.onclick=async()=>{close();const current=generation;status.textContent='جارٍ فتح '+item.title;
- try{if(await host.open(item.id,target)&&current===generation){fit();status.textContent=item.title}}
+ try{if(await host.open(item.id,target)&&current===generation){document.body.dataset.playing='true';fit();status.textContent=item.title}}
  catch(e){if(current===generation)status.textContent='تعذر فتح اللغز: '+e.message}};
 }
 document.querySelector('#close').onclick=close;
