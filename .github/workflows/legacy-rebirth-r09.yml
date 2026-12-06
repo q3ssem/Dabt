@@ -1,0 +1,43 @@
+name: Legacy Rebirth R09 normal-motion certification
+on:
+  push:
+    branches: [integration/mindlab-legacy-rebirth-r07]
+    paths: ['.github/workflows/legacy-rebirth-r09.yml','tools/legacy-rebirth-r09-normal-motion.py','tools/rebirth-r08-qa-witnesses.json']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  full-routes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Generate exact reviewed ten-engine trial
+        run: |
+          mkdir -p /tmp/rebirth-r09
+          python -m pip install Pillow==11.3.0 playwright==1.65.3
+          python legacy-rebirth/prepare-batch10.py
+          python tools/legacy-rebirth-bridge.py
+          cp legacy-rebirth/pilot/batch10-evidence.json /tmp/rebirth-r09/
+          cp legacy-rebirth/pilot/build-evidence.json /tmp/rebirth-r09/
+          git diff --exit-code -- index.html upgrade/core.js ui/app.js
+          python -m playwright install --with-deps chromium webkit
+      - name: Replay seven solution routes with normal motion and measure internal dispatch
+        run: |
+          python -m http.server 8850 --bind 127.0.0.1 >/tmp/rebirth-r09/server.log 2>&1 &
+          python tools/legacy-rebirth-r09-normal-motion.py /tmp/rebirth-r09 http://127.0.0.1:8850/legacy-rebirth-preview.html
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: legacy-rebirth-r09-evidence
+          path: /tmp/rebirth-r09/
+          if-no-files-found: warn
