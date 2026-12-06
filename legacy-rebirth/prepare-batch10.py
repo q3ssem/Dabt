@@ -55,7 +55,8 @@ def stabilize_svg_engines():
             replace("let im=document.createElement('img');im.src=assetBase+'assets/car_'+col+'_'+(v?'v':'h')+'.png';im.alt='';im.draggable=false;el.append(im);","let im=el.querySelector('img');if(!im){im=document.createElement('img');im.src=assetBase+'assets/car_'+col+'_'+(v?'v':'h')+'.png';im.alt='';im.draggable=false;el.append(im);}")
             replace("board.append(el)});","if(!el.isConnected)board.append(el)});")
         replace("$('hero').src=assetBase+'assets/leader_'+", "const nextHero=assetBase+'assets/leader_'+")
-        replace("'.png';$('count').textContent", "'.png';if($('hero').getAttribute('src')!==nextHero)$('hero').src=nextHero;$('count').textContent")
+        following="$('count').textContent" if n=="003" else "$('hint').disabled"
+        replace("'.png';"+following,"'.png';if($('hero').getAttribute('src')!==nextHero)$('hero').src=nextHero;"+following)
         p.write_text(s,encoding="utf-8")
         changes.append({"path":p.relative_to(OUT).as_posix(),"source_sha256":digest(old),"derived_sha256":digest(p.read_bytes()),"change":"retain SVG and interactive car elements; stable guide source"})
     return changes
