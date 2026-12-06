@@ -1,0 +1,57 @@
+[
+  {
+    "destination": "workshops/B02/05_SEPARATED_ASSETS/ml10_04/balance_stand.png",
+    "source_archive": "MINDLAB6_DRAGONWAR3_B02_WIP09_REVIEW.zip",
+    "source_archive_sha256": "e03076b19dce074570c8836ef66e49efe9c22016d038d19f648d18a908b414bc",
+    "source_entry": "05_SEPARATED_ASSETS/ml10_04/balance_stand.png",
+    "sha256": "de0d7be172c5ea931184813b3670cdb4805fb0ba888c31ba2a5fadc706eeca80",
+    "bytes": 1162321,
+    "width": 1274,
+    "height": 1235,
+    "mode": "RGBA"
+  },
+  {
+    "destination": "workshops/B02/05_SEPARATED_ASSETS/ml10_04/calibration_weight.png",
+    "source_archive": "MINDLAB6_DRAGONWAR3_B02_WIP09_REVIEW.zip",
+    "source_archive_sha256": "e03076b19dce074570c8836ef66e49efe9c22016d038d19f648d18a908b414bc",
+    "source_entry": "05_SEPARATED_ASSETS/ml10_04/calibration_weight.png",
+    "sha256": "3714ba0911c2bae5ff6dd4680d60bc29aaca83badf09d77cd254f6d10f6da70f",
+    "bytes": 1883746,
+    "width": 1254,
+    "height": 1254,
+    "mode": "RGBA"
+  },
+  {
+    "destination": "workshops/B02/05_SEPARATED_ASSETS/ml10_04/store_edge_arch.png",
+    "source_archive": "MINDLAB6_DRAGONWAR3_B02_WIP09_REVIEW.zip",
+    "source_archive_sha256": "e03076b19dce074570c8836ef66e49efe9c22016d038d19f648d18a908b414bc",
+    "source_entry": "05_SEPARATED_ASSETS/ml10_04/store_edge_arch.png",
+    "sha256": "1cf0a9fd6351e03d43782e9da1ed7f2941b53ce5dbc70a8140063dc29b7c4e16",
+    "bytes": 2328649,
+    "width": 1374,
+    "height": 1145,
+    "mode": "RGBA"
+  },
+  {
+    "destination": "workshops/B02/05_SEPARATED_ASSETS/ml10_04/torque_beam.png",
+    "source_archive": "MINDLAB6_DRAGONWAR3_B02_WIP09_REVIEW.zip",
+    "source_archive_sha256": "e03076b19dce074570c8836ef66e49efe9c22016d038d19f648d18a908b414bc",
+    "source_entry": "05_SEPARATED_ASSETS/ml10_04/torque_beam.png",
+    "sha256": "c2617db88a74a1979e5461953c9265843c05f7a28289cfa9c1352cea0a8d213a",
+    "bytes": 1208636,
+    "width": 2172,
+    "height": 724,
+    "mode": "RGBA"
+  },
+  {
+    "destination": "workshops/B02/05_SEPARATED_ASSETS/ml10_05/crystal_record.png",
+    "source_archive": "MINDLAB6_DRAGONWAR3_B02_WIP09_REVIEW.zip",
+    "source_archive_sha256": "e03076b19dce074570c8836ef66e49efe9c22016d038d19f648d18a908b414bc",
+    "source_entry": "05_SEPARATED_ASSETS/ml10_05/crystal_record.png",
+    "sha256": "3e82deb52a1be43336d5ed6a5b998b1255efe6da1564da4d77d8b74547c34602",
+    "bytes": 2099997,
+    "width": 1254,
+    "height": 1254,
+    "mode": "RGBA"
+  }
+]

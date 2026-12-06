@@ -42,28 +42,31 @@
   ],
   "cross_check": "B02 21/21, B03 21/21, B04 18/18 gitBlob matches"
  },
- "missing_art_not_delivered": [
-  "B01/05_SEPARATED_ASSETS/ml10_01/lighthouse_lens.png",
-  "B01/05_SEPARATED_ASSETS/ml10_02/station_icon.png",
-  "B01/05_SEPARATED_ASSETS/ml10_03/station_icon.png",
-  "B02/05_SEPARATED_ASSETS/ml10_04/balance_stand.png",
-  "B02/05_SEPARATED_ASSETS/ml10_04/calibration_weight.png",
-  "B02/05_SEPARATED_ASSETS/ml10_04/store_edge_arch.png",
-  "B02/05_SEPARATED_ASSETS/ml10_04/torque_beam.png",
-  "B02/05_SEPARATED_ASSETS/ml10_05/crystal_record.png",
-  "B02/05_SEPARATED_ASSETS/ml10_06/witness_seal.png",
-  "B02/06_ICONS/ml10_04/balance_icon_candidate.png",
-  "B02/06_ICONS/ml10_05/resonance_icon_candidate.png",
-  "B02/06_ICONS/ml10_06/mirrors_icon_candidate.png",
-  "B03/05_SEPARATED_ASSETS/ml10_07/task-parchment.png",
-  "B03/06_ICONS/ml10_07/icon.png",
-  "B03/06_ICONS/ml10_08/icon.png",
-  "B03/06_ICONS/ml10_09/icon.png"
- ],
+ "missing_art_not_delivered": [],
  "missing_art_policy": "not substituted with code-drawn art; requested in ATHRAN_FINAL/PRODUCTION_REQUESTS",
  "verification": {
-  "delivered_tests": "297/297 after placement",
-  "browser": "Chromium+WebKit at 375x667, 390x844, 430x932: 18 stations open with no page errors; real tap changes state in 01/04/07/10/20; ml10_17 solved through b06:action bridge -> recorded once, reward true, replay does not duplicate; no horizontal overflow; station 25 disabled",
-  "failed_requests": "16 (the missing art files above), nothing else"
+  "delivered_tests": "297/297",
+  "full_solve": "09_PREVIEW_QA/athran/full_solve.py: 18 stations x Chromium+WebKit x 375/390/430 = 108 runs; all pass save/restore/identical state/complete/record once/reward once/no duplicate on replay/no overflow/no page error; only failures are the 12 missing B01 audio files (10 runs)",
+  "station_25": "0 records in all 6 runs; entry disabled"
+ },
+ "art_recovery_R01": {
+  "source": "ATHRAN_ART_RECOVERY_B01/B02_A/B02_B/B03_R01 (uploaded)",
+  "files": 16,
+  "checks": "package SHA256SUMS 16/16; independent match to original batch records (B02 provenance 9/9, B01 SHA256SUMS/RC provenance 3/3, B03 SHA256SUMS 4/4); RGBA decoded",
+  "manifests": "ATHRAN_LOCK/ART_RECOVERY_R01/"
+ },
+ "audio_recovery": {
+  "method": "re-ran each batch's own deterministic generator in an isolated copy; placed only byte-identical outputs",
+  "B02": "18/18 sha256 match AUDIO_MANIFEST (audio section of generation_provenance.py)",
+  "B03": "18/18 match AUDIO_MANIFEST",
+  "B06": "18/18 match AUDIO_AUDIT_R02"
+ },
+ "other_recovered": {
+  "B04/06_ICONS 10-12": "3 icons sha256 = ART_REGISTRY_R07 candidateSha256, from SACRED_ALPHA_B04_R01",
+  "B04/05_SEPARATED_ASSETS/board": "relay.webp, valve.webp, ice.webp sha256 = BOARD_ART_REGISTRY_R08; byte copies (valve/ice read from the Seven Seas folder without modifying it, as the registry records)"
+ },
+ "station_styles": "each station loads its own workshop's delivered CSS while open (B03/B04 inline harness styles copied verbatim to ATHRAN/regenesis/styles with source sha256)",
+ "missing_still": {
+  "B01/07_AUDIO": "12 wav (error/hint/interact/success for 01-03); listed in B01/SHA256SUMS.txt, no generator delivered"
  }
 }

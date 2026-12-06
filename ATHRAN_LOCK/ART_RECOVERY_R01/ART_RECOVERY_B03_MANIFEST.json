@@ -1,0 +1,46 @@
+[
+  {
+    "destination": "workshops/B03/05_SEPARATED_ASSETS/ml10_07/task-parchment.png",
+    "source_archive": "MINDLAB6_DRAGONWAR3_B03_R08_TASK_ART_PARTIAL.zip",
+    "source_archive_sha256": "e9e06f5f8f3d2f120ace6ef7991c13f4916bff5ba87fe25dc7aeafa4f221e578",
+    "source_entry": "05_SEPARATED_ASSETS/ml10_07/task-parchment.png",
+    "sha256": "d3a69c5f4de35492f10024754097f277a28c0e3baa23be3ee17bc97f1e65a17a",
+    "bytes": 2634898,
+    "width": 2172,
+    "height": 724,
+    "mode": "RGBA"
+  },
+  {
+    "destination": "workshops/B03/06_ICONS/ml10_07/icon.png",
+    "source_archive": "MINDLAB6_DRAGONWAR3_B03_R08_TASK_ART_PARTIAL.zip",
+    "source_archive_sha256": "e9e06f5f8f3d2f120ace6ef7991c13f4916bff5ba87fe25dc7aeafa4f221e578",
+    "source_entry": "06_ICONS/ml10_07/icon.png",
+    "sha256": "2b92c0d95dae0d7c8f902bc6ab5224aa3ba8b8e276302b5b78d8964a47a9da67",
+    "bytes": 1974028,
+    "width": 1414,
+    "height": 1414,
+    "mode": "RGBA"
+  },
+  {
+    "destination": "workshops/B03/06_ICONS/ml10_08/icon.png",
+    "source_archive": "MINDLAB6_DRAGONWAR3_B03_R08_TASK_ART_PARTIAL.zip",
+    "source_archive_sha256": "e9e06f5f8f3d2f120ace6ef7991c13f4916bff5ba87fe25dc7aeafa4f221e578",
+    "source_entry": "06_ICONS/ml10_08/icon.png",
+    "sha256": "751e5ffcc778038c4d7cc0948c5cd1d3fe0341fce7e4ec0b945db818e616768f",
+    "bytes": 2246685,
+    "width": 1414,
+    "height": 1414,
+    "mode": "RGBA"
+  },
+  {
+    "destination": "workshops/B03/06_ICONS/ml10_09/icon.png",
+    "source_archive": "MINDLAB6_DRAGONWAR3_B03_R08_TASK_ART_PARTIAL.zip",
+    "source_archive_sha256": "e9e06f5f8f3d2f120ace6ef7991c13f4916bff5ba87fe25dc7aeafa4f221e578",
+    "source_entry": "06_ICONS/ml10_09/icon.png",
+    "sha256": "0695b61347382893d770e46e306df29533e384eb7143c1d3bca0d0ed3c937df2",
+    "bytes": 2240270,
+    "width": 1414,
+    "height": 1414,
+    "mode": "RGBA"
+  }
+]

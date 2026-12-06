@@ -1,0 +1,35 @@
+[
+  {
+    "destination": "workshops/B01/05_SEPARATED_ASSETS/ml10_01/lighthouse_lens.png",
+    "source_archive": "MINDLAB6_DRAGONWAR3_B01_R01_VISUAL_RC08_DELIVERY.zip",
+    "source_archive_sha256": "070622fe05d8a068d0e12b1774f55337453d22590e34c492572dc88b868a119f",
+    "source_entry": "05_SEPARATED_ASSETS/ml10_01/lighthouse_lens.png",
+    "sha256": "6823667bf5e79f089af3644ce4418f6e548b3624b7c0ffa2eea86ae9fb5dffc9",
+    "bytes": 1997446,
+    "width": 1382,
+    "height": 1382,
+    "mode": "RGBA"
+  },
+  {
+    "destination": "workshops/B01/05_SEPARATED_ASSETS/ml10_02/station_icon.png",
+    "source_archive": "MINDLAB6_DRAGONWAR3_B01_R01_VISUAL_RC08_DELIVERY.zip",
+    "source_archive_sha256": "070622fe05d8a068d0e12b1774f55337453d22590e34c492572dc88b868a119f",
+    "source_entry": "05_SEPARATED_ASSETS/ml10_02/station_icon.png",
+    "sha256": "db99de74a27048117a5c83a15e3af693956b0ff3ae31237999fb0d4673cda478",
+    "bytes": 1823835,
+    "width": 1382,
+    "height": 1382,
+    "mode": "RGBA"
+  },
+  {
+    "destination": "workshops/B01/05_SEPARATED_ASSETS/ml10_03/station_icon.png",
+    "source_archive": "MINDLAB6_DRAGONWAR3_B01_R01_VISUAL_RC08_DELIVERY.zip",
+    "source_archive_sha256": "070622fe05d8a068d0e12b1774f55337453d22590e34c492572dc88b868a119f",
+    "source_entry": "05_SEPARATED_ASSETS/ml10_03/station_icon.png",
+    "sha256": "1ed3db4fa39227d257783727b51cf9836f1118ebfbec1a952c6405dd431b65c7",
+    "bytes": 2529695,
+    "width": 1382,
+    "height": 1382,
+    "mode": "RGBA"
+  }
+]

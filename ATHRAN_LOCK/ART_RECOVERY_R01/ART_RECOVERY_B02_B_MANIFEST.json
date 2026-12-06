@@ -1,0 +1,46 @@
+[
+  {
+    "destination": "workshops/B02/05_SEPARATED_ASSETS/ml10_06/witness_seal.png",
+    "source_archive": "MINDLAB6_DRAGONWAR3_B02_WIP09_REVIEW.zip",
+    "source_archive_sha256": "e03076b19dce074570c8836ef66e49efe9c22016d038d19f648d18a908b414bc",
+    "source_entry": "05_SEPARATED_ASSETS/ml10_06/witness_seal.png",
+    "sha256": "c91e0c9b746d3babc477915ebd42fac64f82ed3fed49a181965f03c5bc234d84",
+    "bytes": 2439613,
+    "width": 1254,
+    "height": 1254,
+    "mode": "RGBA"
+  },
+  {
+    "destination": "workshops/B02/06_ICONS/ml10_04/balance_icon_candidate.png",
+    "source_archive": "MINDLAB6_DRAGONWAR3_B02_WIP09_REVIEW.zip",
+    "source_archive_sha256": "e03076b19dce074570c8836ef66e49efe9c22016d038d19f648d18a908b414bc",
+    "source_entry": "06_ICONS/ml10_04/balance_icon_candidate.png",
+    "sha256": "37eefaccfbcc83ec9548aab00a8fa07d43ea522adbb5e0741691587a09a420da",
+    "bytes": 2127836,
+    "width": 1254,
+    "height": 1254,
+    "mode": "RGBA"
+  },
+  {
+    "destination": "workshops/B02/06_ICONS/ml10_05/resonance_icon_candidate.png",
+    "source_archive": "MINDLAB6_DRAGONWAR3_B02_WIP09_REVIEW.zip",
+    "source_archive_sha256": "e03076b19dce074570c8836ef66e49efe9c22016d038d19f648d18a908b414bc",
+    "source_entry": "06_ICONS/ml10_05/resonance_icon_candidate.png",
+    "sha256": "9302f66470bcbf3413c0b832d14472fe15e6e4b93b9fcb705f9b4adb35a50713",
+    "bytes": 1697290,
+    "width": 1254,
+    "height": 1254,
+    "mode": "RGBA"
+  },
+  {
+    "destination": "workshops/B02/06_ICONS/ml10_06/mirrors_icon_candidate.png",
+    "source_archive": "MINDLAB6_DRAGONWAR3_B02_WIP09_REVIEW.zip",
+    "source_archive_sha256": "e03076b19dce074570c8836ef66e49efe9c22016d038d19f648d18a908b414bc",
+    "source_entry": "06_ICONS/ml10_06/mirrors_icon_candidate.png",
+    "sha256": "4abdb410026f09417530e1b170e7761d51280c69d010a1e9eedbdf42c4b5a1db",
+    "bytes": 2420604,
+    "width": 1254,
+    "height": 1254,
+    "mode": "RGBA"
+  }
+]

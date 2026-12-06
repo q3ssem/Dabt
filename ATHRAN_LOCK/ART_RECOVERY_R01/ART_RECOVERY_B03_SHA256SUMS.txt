@@ -1,0 +1,4 @@
+d3a69c5f4de35492f10024754097f277a28c0e3baa23be3ee17bc97f1e65a17a  workshops/B03/05_SEPARATED_ASSETS/ml10_07/task-parchment.png
+2b92c0d95dae0d7c8f902bc6ab5224aa3ba8b8e276302b5b78d8964a47a9da67  workshops/B03/06_ICONS/ml10_07/icon.png
+751e5ffcc778038c4d7cc0948c5cd1d3fe0341fce7e4ec0b945db818e616768f  workshops/B03/06_ICONS/ml10_08/icon.png
+0695b61347382893d770e46e306df29533e384eb7143c1d3bca0d0ed3c937df2  workshops/B03/06_ICONS/ml10_09/icon.png
