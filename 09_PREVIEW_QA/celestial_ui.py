@@ -1,0 +1,47 @@
+"""CELESTIAL RC6 — actual app shell, mobile layouts, navigation, text scale and evidence."""
+import json,sys
+from pathlib import Path
+from playwright.sync_api import sync_playwright,expect
+engine=sys.argv[1]
+base='http://127.0.0.1:8765/03_APPLICATION/index.html'
+out=Path('preview-qa')/engine/'celestial'
+out.mkdir(parents=True,exist_ok=True)
+report=[]
+with sync_playwright() as p:
+ b=getattr(p,engine).launch()
+ for w,h in [(375,667),(390,844),(430,932),(768,1024)]:
+  ctx=b.new_context(viewport={'width':w,'height':h},has_touch=True)
+  page=ctx.new_page();errors=[];failures=[]
+  page.on('pageerror',lambda e:errors.append(str(e)))
+  page.on('response',lambda r:failures.append(r.url) if r.status>=400 and 'favicon' not in r.url else None)
+  page.goto(base+'#home');expect(page.locator('.celestial-hero')).to_be_visible()
+  for route,heading in [('home','لكل لغز حكاية'),('campaign','رحلة الكنز'),('library','مكتبة الألغاز'),('settings','الإعدادات'),('side','رحلة جانبية'),('progress','دفتر التقدم'),('journal','دفتر الرحلة والأدلة')]:
+   page.evaluate("(route)=>location.hash='#'+route",route)
+   expect(page.locator('#screen h2')).to_have_text(heading)
+   expect(page.locator('nav button .nav-icon')).to_have_count(5)
+   assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+2'),(route,w)
+   assert page.locator('nav button').evaluate_all('(els)=>els.every(e=>e.getBoundingClientRect().width>=44 && e.getBoundingClientRect().height>=44)'),(route,w)
+   page.screenshot(path=str(out/f'{w}x{h}-{route}.png'),animations='disabled',full_page=True)
+  page.evaluate("location.hash='#settings'")
+  expect(page.locator('#screen h2')).to_have_text('الإعدادات')
+  page.get_by_label('أكبر',exact=True).check()
+  page.get_by_label('مرتفع',exact=True).check()
+  page.get_by_label('تقليل الحركة',exact=True).check()
+  page.get_by_label('English',exact=True).check()
+  expect(page.locator('nav [data-page=home] .nav-label')).to_have_text('Home')
+  expect(page.locator('nav button .nav-icon')).to_have_count(5)
+  page.locator('nav [data-page=home]').click()
+  expect(page.locator('.celestial-hero')).to_be_visible()
+  assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+2'),('large text',w)
+  page.screenshot(path=str(out/f'{w}x{h}-large-text.png'),full_page=True)
+  page.locator('nav [data-page=library]').click()
+  expect(page.locator('#screen h2')).to_have_text('مكتبة الألغاز')
+  page.locator('nav [data-page=campaign]').click()
+  expect(page.locator('#screen h2')).to_have_text('رحلة الكنز')
+  assert not errors,errors
+  assert not failures,failures
+  report.append({'viewport':[w,h],'shellRoutes':7,'textContrastMotionAndLanguage':True,'physicalDevice':False})
+  ctx.close()
+ b.close()
+(out/'report.json').write_text(json.dumps(report,indent=2))
+print(engine+': CELESTIAL shell PASS at four viewports')

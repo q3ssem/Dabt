@@ -19,7 +19,7 @@ export function initTitan({storage,doc=document,win=window}){
  const media=win.matchMedia?.('(prefers-reduced-motion: reduce)');
  // A catalogue problem must never stop the app: fall back to Arabic-only chrome.
  let i18n;try{i18n=createI18n({catalogs:CATALOGS,lang:settings.get().lang})}catch(e){console.warn('i18n disabled',e?.message);i18n={t:k=>CATALOGS.ar[k]??k,dir:'rtl',lang:'ar',setLang(){return 'rtl'}}}
- function applyChrome(){const nav=doc.querySelector('nav');if(!nav)return;nav.dir=i18n.dir;nav.lang=i18n.lang;for(const b of nav.querySelectorAll('button[data-page]')){const k='nav.'+b.dataset.page;if(CATALOGS.ar[k])b.textContent=i18n.t(k)}}
+ function applyChrome(){const nav=doc.querySelector('nav');if(!nav)return;nav.dir=i18n.dir;nav.lang=i18n.lang;for(const b of nav.querySelectorAll('button[data-page]')){const k='nav.'+b.dataset.page;if(CATALOGS.ar[k]){const label=b.querySelector('.nav-label');if(label)label.textContent=i18n.t(k);else b.textContent=i18n.t(k)}}}
  function apply(){const s=settings.get();i18n.setLang(s.lang);applyChrome();applyText(doc,s.text);doc.documentElement.dataset.motion=settings.reducedMotion(media)?'reduce':'full';doc.documentElement.dataset.contrast=s.contrast;}
  apply();settings.subscribe(apply);
  let check={status:'pending',findings:[],repairs:[]};

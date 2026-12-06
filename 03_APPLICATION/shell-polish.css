@@ -39,3 +39,101 @@ nav[aria-label="التنقل الرئيسي"]>button{min-height:48px;min-width:0
  #screen>.grid>.card{min-height:128px}
 }
 @media(prefers-reduced-motion:reduce){.mast button,#screen>button,#screen>.grid>button,#screen>.chapter-list>button,nav>button{transition:none;animation:none}}
+
+/* CELESTIAL UI RC6 — chrome only. No puzzle artwork, runtime layout or engine changes. */
+body:not(.playing-puzzle){
+ --paper:#f4ecdd;--card:#fffcf5;--ink:#2d3931;--sub:#675c4c;--line:#cfc0a7;--accent:#80552d;--sea:#e5ebe1;
+ font-family:var(--ml-font,var(--ml-font-family,system-ui,sans-serif));
+ font-size:var(--ml-font-size,16px);line-height:var(--ml-line-height,1.65);
+ word-spacing:var(--ml-word-spacing,0);padding-inline:max(14px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-left));
+}
+body:not(.playing-puzzle) .preview-home{margin:0;min-height:44px;color:var(--sub);font-size:.8em}
+body:not(.playing-puzzle) .mast{padding-block:6px 13px;gap:8px}
+.mast-brand{display:flex;align-items:center;gap:10px;min-width:0}
+.mast-title{min-width:0}
+.mast-seal{display:grid;place-items:center;flex:0 0 43px;width:43px;height:43px;background:#e3e9db;color:#364d40;border:1px solid #97a68e;border-radius:14px 14px 18px 18px;font-size:1.5em;font-weight:700}
+body:not(.playing-puzzle) .mast h1{font-size:clamp(1.15em,5.6vw,1.8em);line-height:1.3;overflow-wrap:anywhere}
+body:not(.playing-puzzle) .mast h1 span{color:var(--accent)}
+body:not(.playing-puzzle) .eyebrow{font-size:.77em;letter-spacing:normal}
+body:not(.playing-puzzle) .mast .utility{min-height:44px;font-size:.76em;padding:5px 9px;border-radius:999px;color:var(--ink)}
+body:not(.playing-puzzle) main#screen{padding-block:14px 18px}
+body:not(.playing-puzzle) #screen>.celestial-hero{
+ position:relative;overflow:hidden;isolation:isolate;display:grid;gap:16px;padding:22px 20px;margin-block-end:14px;
+ border:1px solid #405c4b;border-radius:24px;background:#354e40;color:#fff9ec;
+ box-shadow:0 8px 20px rgba(52,70,57,.14)
+}
+body:not(.playing-puzzle) #screen>.celestial-hero .eyebrow{color:#ead6ab;font-size:.82em}
+body:not(.playing-puzzle) #screen>.celestial-hero h2{font-size:clamp(1.65em,7.1vw,2.3em);line-height:1.32;color:#fff9ec}
+body:not(.playing-puzzle) #screen>.celestial-hero p:not(.eyebrow){color:#f1eadb;font-size:.95em;line-height:1.65;max-width:36ch}
+.celestial-hero-copy{display:grid;gap:8px;min-width:0}
+body:not(.playing-puzzle) #screen>.celestial-hero .hero-action{background:#fff9ec;color:#30483a;border:1px solid #fff9ec;font-weight:700;min-height:50px;border-radius:13px;font-size:1em}
+body:not(.playing-puzzle) #screen>.section-heading{font-size:1.17em;line-height:1.45;margin-block:19px 10px}
+body:not(.playing-puzzle) #screen>.grid{gap:10px}
+body:not(.playing-puzzle) #screen>.grid>.card{padding:15px;gap:6px;min-height:120px;justify-content:flex-end;border-radius:18px;box-shadow:0 2px 7px rgba(64,54,40,.045)}
+body:not(.playing-puzzle) #screen>.grid>.card strong{font-size:1.04em;line-height:1.4}
+body:not(.playing-puzzle) #screen>.grid>.card small{font-size:.82em;line-height:1.5;color:var(--sub)}
+body:not(.playing-puzzle) #screen>.grid>.card .number{font-size:1.7em;line-height:1.1;font-weight:700}
+body:not(.playing-puzzle) #screen>.celestial-worlds>.card{min-height:135px;border-block-start:3px solid var(--tile-accent,#a28b61)}
+.celestial-worlds>.card[data-kind=library]{--tile-accent:#a78751;background:#fff9eb}
+.celestial-worlds>.card[data-kind=brain]{--tile-accent:#6d8b75;background:#edf0e5}
+.celestial-worlds>.card[data-kind=athran]{--tile-accent:#a07d61;background:#f3e5d7}
+.celestial-worlds>.card[data-kind=progress]{--tile-accent:#7d8790;background:#eaece8}
+.celestial-resume,.celestial-seas{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:start;padding:13px 15px;border-radius:17px;min-height:65px;background:#fffcf5}
+.celestial-resume{border-inline-start:4px solid #8b693c}
+.resume-copy,.seas-copy{display:grid;gap:2px;min-width:0;overflow-wrap:anywhere}
+.resume-copy strong,.seas-copy strong{font-size:1.02em;line-height:1.45}
+.resume-copy small,.seas-copy small{font-size:.82em;color:var(--sub);line-height:1.45}
+.resume-arrow{font-size:1.7em;color:var(--accent);flex-shrink:0;line-height:1}
+.celestial-seas{margin-block:12px 0;background:#e5ebe1;border-color:#b6c3ad}
+body:not(.playing-puzzle) #screen>.page-head{gap:5px;margin-block-end:15px}
+body:not(.playing-puzzle) #screen>.page-head h2{font-size:1.55em;line-height:1.35}
+body:not(.playing-puzzle) #screen>.page-head p{font-size:.88em}
+body:not(.playing-puzzle) .chapter{border-radius:18px;padding:13px;gap:12px;background:var(--card);box-shadow:0 2px 8px rgba(50,42,30,.035)}
+body:not(.playing-puzzle) .chapter strong{font-size:1.03em}
+body:not(.playing-puzzle) .chapter small{font-size:.83em}
+body:not(.playing-puzzle) .chapter-cover{width:62px;height:62px;border-radius:14px}
+body:not(.playing-puzzle) .station-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+body:not(.playing-puzzle) #screen>.station-grid>.station{min-height:120px;padding:12px;border-radius:16px}
+body:not(.playing-puzzle) #screen>.station-grid>.station strong{font-size:.98em}
+body:not(.playing-puzzle) #screen>.station-grid>.station p,body:not(.playing-puzzle) .station-status{font-size:.82em}
+body:not(.playing-puzzle) .station-list:not(.station-grid) .station{align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;gap:8px}
+body:not(.playing-puzzle) .station-list:not(.station-grid) .station strong{flex:1;min-width:0;overflow-wrap:anywhere}
+body:not(.playing-puzzle) .station-list:not(.station-grid) .station button{font-size:.85em;padding:6px 10px;min-width:44px}
+body:not(.playing-puzzle) .notice{font-size:.86em;line-height:1.6;border:1px solid #c5cfbd;border-radius:14px}
+body:not(.playing-puzzle) .search{font-size:1em;min-height:50px;border-radius:16px}
+body:not(.playing-puzzle) #screen[data-page=settings]{display:grid;gap:13px;align-content:start}
+body:not(.playing-puzzle) #screen[data-page=settings]>.page-head{margin:0 0 2px}
+body:not(.playing-puzzle) #screen[data-page=settings]>.ml-choices,body:not(.playing-puzzle) #screen[data-page=settings]>section:not(.page-head){min-width:0;border:1px solid var(--line);border-radius:18px;padding:14px;background:var(--card);display:grid;gap:8px}
+body:not(.playing-puzzle) #screen[data-page=settings] .ml-choices__legend{font-weight:700;font-size:1em;padding-inline:5px}
+body:not(.playing-puzzle) #screen[data-page=settings] .ml-choice{min-height:48px;font-size:.95em;line-height:1.4}
+body:not(.playing-puzzle) #screen[data-page=settings] .ml-button{min-height:48px;font-size:.92em;white-space:normal;overflow-wrap:anywhere;padding:8px 12px}
+body:not(.playing-puzzle) #screen[data-page=settings] input[type=file]{max-width:100%;min-height:44px;font:inherit;font-size:.8em}
+body:not(.playing-puzzle) .journal-shelf,body:not(.playing-puzzle) .progress-summary{border-radius:18px;background:var(--card)}
+body:not(.playing-puzzle) nav[aria-label="التنقل الرئيسي"]{
+ grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;padding:8px 3px max(8px,env(safe-area-inset-bottom));border:1px solid var(--line);border-radius:20px 20px 0 0;
+ background:var(--card);box-shadow:0 -5px 20px rgba(52,45,32,.07);z-index:2
+}
+body:not(.playing-puzzle) nav[aria-label="التنقل الرئيسي"]>button{
+ display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:60px;min-width:0;padding:6px 1px;border:1px solid transparent;border-radius:14px;
+ background:transparent;color:#665a4b;font-size:.72em;font-weight:600;line-height:1.3
+}
+.nav-icon{width:24px;height:24px;flex:none;display:block}
+.nav-label{max-width:100%;overflow-wrap:anywhere}
+body:not(.playing-puzzle) nav[aria-label="التنقل الرئيسي"]>button[aria-current=page]{color:#fff9ec;background:#354e40;border-color:#354e40}
+body:not(.playing-puzzle) #screen button,body:not(.playing-puzzle) nav button{touch-action:manipulation}
+body:not(.playing-puzzle) #screen button:focus-visible,body:not(.playing-puzzle) nav button:focus-visible{outline:3px solid #1f5f8b;outline-offset:2px}
+@media (min-width:600px){
+ body:not(.playing-puzzle) #screen>.celestial-hero{padding:30px;grid-template-columns:minmax(0,1fr) minmax(140px,200px);align-items:end}
+ body:not(.playing-puzzle) #screen>.celestial-worlds{grid-template-columns:repeat(4,minmax(0,1fr))}
+ body:not(.playing-puzzle) .station-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(max-width:350px){
+ body:not(.playing-puzzle){padding-inline:10px}
+ .mast-seal{width:36px;height:36px;flex-basis:36px}
+ body:not(.playing-puzzle) #screen>.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ body:not(.playing-puzzle) #screen>.grid>.card{padding:12px}
+ body:not(.playing-puzzle) nav[aria-label="التنقل الرئيسي"]>button{font-size:.68em}
+}
+html[data-contrast=high] body:not(.playing-puzzle){--paper:#fff8e9;--card:#fffdf7;--ink:#1b211d;--sub:#40392f;--line:#786952;--accent:#553516}
+html[data-contrast=high] body:not(.playing-puzzle) #screen>.grid>.card{border-color:var(--line)}
+html[data-motion=reduce] body:not(.playing-puzzle) *,html[data-motion=reduce] body:not(.playing-puzzle) *::before,html[data-motion=reduce] body:not(.playing-puzzle) *::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}

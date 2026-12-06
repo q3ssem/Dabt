@@ -36,7 +36,7 @@ function sectionItems(section){return publicItems(routes,section).filter(p=>regi
 function notice(text){return el('p','notice',text)}
 function chapterButton(c,i,side=false){const b=button('','chapter',()=>go('chapter',c.id));const meta=chapterPresentation(presentation,c.id);b.dataset.tone=meta.tone;const cover=el('span','chapter-cover');cover.setAttribute('aria-hidden','true');if(meta.asset){const img=el('img');img.alt='';img.src=meta.asset;img.onerror=()=>img.remove();cover.append(img)}cover.append(el('span','number',ar(i+1)));const text=el('div');text.append(el('strong','',c.title),el('small','',ar(c.stations.length)+' محطة · '+(side?'مسار مستقل':'فصل من الرحلة')));const arrow=el('span','muted','‹');arrow.setAttribute('aria-hidden','true');b.append(cover,text,arrow);return b}
 function go(page='home',id){if(!routes)return;const hash=routeHash(resolveRoute(routeHash({page,id}),routes));if(location.hash!==hash)history.pushState(null,'',hash);showRoute();}
-function showRoute(){if(!routes)return;const {page,id}=resolveRoute(location.hash,routes);host.close();document.body.classList.toggle('playing-puzzle',page==='puzzle');current=page;render(page,id);for(const b of document.querySelectorAll('[data-page]')){const active=page==='chapter'||page==='side'||page==='journal'?'campaign':page==='section'?'library':page==='progress'?'home':page;if(b.dataset.page===active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')}screen.focus({preventScroll:true});window.scrollTo(0,0)}
+function showRoute(){if(!routes)return;const {page,id}=resolveRoute(location.hash,routes);host.close();document.body.classList.toggle('playing-puzzle',page==='puzzle');current=page;screen.dataset.page=page;render(page,id);for(const b of document.querySelectorAll('[data-page]')){const active=page==='chapter'||page==='side'||page==='journal'?'campaign':page==='section'?'library':page==='progress'?'home':page;if(b.dataset.page===active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')}screen.focus({preventScroll:true});window.scrollTo(0,0)}
 scope.listen(window,'popstate',showRoute);
 scope.listen(window,'hashchange',showRoute);
 function render(page,id){titan.stats.stop();screen.replaceChildren();
@@ -47,8 +47,19 @@ function render(page,id){titan.stats.stop();screen.replaceChildren();
 
  if(page==='settings'){titan.renderSettings(screen,{head,notice,go});return;}
  if(page==='home'){
-  const hero=el('section','hero');hero.append(el('p','eyebrow','رحلة الكنز'),el('h2','','لكل لغز حكاية'),el('p','','ثلاثة فصول، وعوالم من الأدلة والأسرار تنتظر الاكتشاف.'),button('استكشف فصول الرحلة','',()=>go('campaign')));screen.append(hero);
-  screen.append(el('h3','section-heading','اختر تجربتك'));const grid=el('div','grid');{const last=titan.resume.last(),p=last&&routes.puzzles.find(x=>x.id===last.id&&x.visibility==='normal');if(p)grid.append(card('متابعة آخر لغز',p.title??p.name??p.id,null,()=>go('puzzle',p.id)));}grid.append(card('مكتبة الألغاز','أقسام مستقلة',null,()=>go('library')),card('رحلة جانبية','أسرار أَثْرَان',null,()=>go('side')),card('ألعاب العقل','١٩ تجربة بحثية',19,()=>go('brain')),card('دفتر التقدم','إنجازات المكتبة المسجلة',visibleProgress().completed.length,()=>go('progress')));screen.append(grid,button('مختبر البحار السبعة · ٢١ محطة','journey-entry',()=>{location.href='../SEVEN_SEAS/07_LAB/seven-seas-host/index.html'}));
+  const hero=el('section','hero celestial-hero');
+  const intro=el('div','celestial-hero-copy');intro.append(el('p','eyebrow','رحلة الكنز'),el('h2','','لكل لغز حكاية'),el('p','','ثلاثة فصول، وعوالم من الأدلة والأسرار تنتظر الاكتشاف.'));
+  hero.append(intro,button('استكشف فصول الرحلة','hero-action',()=>go('campaign')));screen.append(hero);
+  const last=titan.resume.last(),p=last&&routes.puzzles.find(x=>x.id===last.id&&x.visibility==='normal'&&registry.get(x.id));
+  if(p){const resume=button('','celestial-resume',()=>go('puzzle',p.id));const copy=el('span','resume-copy');copy.append(el('strong','','متابعة آخر لغز'),el('small','',p.title??p.name??p.id));const arrow=el('span','resume-arrow','‹');arrow.setAttribute('aria-hidden','true');resume.append(copy,arrow);screen.append(resume)}
+  screen.append(el('h3','section-heading','اختر تجربتك'));const grid=el('div','grid celestial-worlds');
+  const tile=(title,detail,number,kind,action)=>{const c=card(title,detail,number,action);c.dataset.kind=kind;return c};
+  grid.append(tile('مكتبة الألغاز','تحديات مستقلة ومتنوعة',visibleProgress().total,'library',()=>go('library')),
+   tile('ألعاب العقل','الذاكرة والانتباه والاستدلال',null,'brain',()=>go('brain')),
+   tile('رحلة جانبية','أسرار أَثْرَان · معاينة',null,'athran',()=>go('side')),
+   tile('دفتر التقدم','إنجازات المكتبة المسجلة',visibleProgress().completed.length,'progress',()=>go('progress')));
+  screen.append(grid);
+  const seas=button('','journey-entry celestial-seas',()=>{location.href='../SEVEN_SEAS/07_LAB/seven-seas-host/index.html'});const seasCopy=el('span','seas-copy');seasCopy.append(el('strong','','مختبر البحار السبعة'),el('small','','٢١ محطة · رحلة مستقلة'));const seaArrow=el('span','resume-arrow','‹');seaArrow.setAttribute('aria-hidden','true');seas.append(seasCopy,seaArrow);screen.append(seas);
   return;
  }
  if(page==='campaign'||page==='side'){
