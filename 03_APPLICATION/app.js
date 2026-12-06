@@ -24,6 +24,24 @@ scope.listen(sound,'click',toggleSound);syncSound();
 // sound preference once the page has loaded and on back-forward restores.
 const restoreSound=()=>{try{const v=storage?.getItem(audioPreferenceKey);if((v==='false'||v==='true')&&audio.muted!==(v==='true')){audio.setMuted(v==='true');syncSound()}}catch{}};scope.listen(window,'load',restoreSound);scope.listen(window,'pageshow',restoreSound);
 const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n};
+
+// CELESTIAL: decorative chrome only; local artwork already shipped in NG R01.
+// No new gameplay bindings, no cover approval and no additional binary copies.
+const CHROME_ART=Object.freeze({"home":"NG03/art/objects/08-lamp.webp","campaign":"NG03/art/objects/15-compass.webp","library":"NG03/art/objects/01-book.webp","brain":"NG21/art/butterfly/open.webp","settings":"NG25/art/tasks/07-tools.webp","athran":"NG03/art/objects/02-key.webp","progress":"NG03/art/objects/14-scroll.webp","seas":"NG03/art/objects/09-shell.webp","palace":"NG03/art/objects/05-mirror.webp","logic":"NG03/art/objects/20-abacus.webp","movement":"NG03/art/objects/21-astrolabe.webp","wreck":"NG03/art/objects/13-casket.webp"});
+function chromeArt(kind,cls,onReady){
+ const path=CHROME_ART[kind];if(!path)return null;
+ const img=el('img',cls);img.alt='';img.setAttribute('aria-hidden','true');img.decoding='async';
+ img.addEventListener('load',()=>onReady?.(),{once:true});img.addEventListener('error',()=>img.remove(),{once:true});
+ img.src='../NEUROGENESIS/art/'+path;return img;
+}
+for(const b of document.querySelectorAll('nav button[data-page]')){
+ const fallback=b.querySelector('.nav-icon'),img=chromeArt(b.dataset.page,'nav-art',()=>{if(fallback)fallback.hidden=true});
+ if(img)b.prepend(img);
+}
+function decorateCard(c,kind){const img=chromeArt(kind,'world-art');if(img)c.prepend(img);c.dataset.kind=kind;return c}
+const chapterSymbols=Object.freeze({seven_seas:'seas',palace:'palace',atheran:'athran',side:'athran'});
+const librarySymbols=Object.freeze({logic:'logic',movement:'movement',pirate:'seas',wreck:'wreck',palace:'palace',atheran:'athran'});
+
 const ar=n=>new Intl.NumberFormat('ar-SA',{useGrouping:false}).format(n);
 const button=(label,cls,fn)=>{const b=el('button',cls,label);b.type='button';b.onclick=fn;return b};
 let routes,presentation=null,current='home';
@@ -34,7 +52,7 @@ function head(title,desc){const h=el('section','page-head');h.append(el('h2','',
 function card(title,detail,number,action){const c=button('','card',action);if(number!==null)c.append(el('span','number',ar(number)));c.append(el('strong','',title),el('small','',detail));return c}
 function sectionItems(section){return publicItems(routes,section).filter(p=>registry.get(p.id))}
 function notice(text){return el('p','notice',text)}
-function chapterButton(c,i,side=false){const b=button('','chapter',()=>go('chapter',c.id));const meta=chapterPresentation(presentation,c.id);b.dataset.tone=meta.tone;const cover=el('span','chapter-cover');cover.setAttribute('aria-hidden','true');if(meta.asset){const img=el('img');img.alt='';img.src=meta.asset;img.onerror=()=>img.remove();cover.append(img)}cover.append(el('span','number',ar(i+1)));const text=el('div');text.append(el('strong','',c.title),el('small','',ar(c.stations.length)+' محطة · '+(side?'مسار مستقل':'فصل من الرحلة')));const arrow=el('span','muted','‹');arrow.setAttribute('aria-hidden','true');b.append(cover,text,arrow);return b}
+function chapterButton(c,i,side=false){const b=button('','chapter',()=>go('chapter',c.id));const meta=chapterPresentation(presentation,c.id);b.dataset.tone=meta.tone;const cover=el('span','chapter-cover');cover.setAttribute('aria-hidden','true');if(meta.asset){const img=el('img');img.alt='';img.src=meta.asset;img.onerror=()=>img.remove();cover.append(img)}if(!meta.asset){const symbol=chromeArt(chapterSymbols[c.id],'chapter-symbol',()=>cover.classList.add('has-symbol'));if(symbol)cover.append(symbol)}cover.append(el('span','number',ar(i+1)));const text=el('div');text.append(el('strong','',c.title),el('small','',ar(c.stations.length)+' محطة · '+(side?'مسار مستقل':'فصل من الرحلة')));const arrow=el('span','muted','‹');arrow.setAttribute('aria-hidden','true');b.append(cover,text,arrow);return b}
 function go(page='home',id){if(!routes)return;const hash=routeHash(resolveRoute(routeHash({page,id}),routes));if(location.hash!==hash)history.pushState(null,'',hash);showRoute();}
 function showRoute(){if(!routes)return;const {page,id}=resolveRoute(location.hash,routes);host.close();document.body.classList.toggle('playing-puzzle',page==='puzzle');current=page;screen.dataset.page=page;render(page,id);for(const b of document.querySelectorAll('[data-page]')){const active=page==='chapter'||page==='side'||page==='journal'?'campaign':page==='section'?'library':page==='progress'?'home':page;if(b.dataset.page===active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')}screen.focus({preventScroll:true});window.scrollTo(0,0)}
 scope.listen(window,'popstate',showRoute);
@@ -53,13 +71,13 @@ function render(page,id){titan.stats.stop();screen.replaceChildren();
   const last=titan.resume.last(),p=last&&routes.puzzles.find(x=>x.id===last.id&&x.visibility==='normal'&&registry.get(x.id));
   if(p){const resume=button('','celestial-resume',()=>go('puzzle',p.id));const copy=el('span','resume-copy');copy.append(el('strong','','متابعة آخر لغز'),el('small','',p.title??p.name??p.id));const arrow=el('span','resume-arrow','‹');arrow.setAttribute('aria-hidden','true');resume.append(copy,arrow);screen.append(resume)}
   screen.append(el('h3','section-heading','اختر تجربتك'));const grid=el('div','grid celestial-worlds');
-  const tile=(title,detail,number,kind,action)=>{const c=card(title,detail,number,action);c.dataset.kind=kind;return c};
+  const tile=(title,detail,number,kind,action)=>{const c=card(title,detail,number,action);return decorateCard(c,kind)};
   grid.append(tile('مكتبة الألغاز','تحديات مستقلة ومتنوعة',visibleProgress().total,'library',()=>go('library')),
    tile('ألعاب العقل','الذاكرة والانتباه والاستدلال',null,'brain',()=>go('brain')),
    tile('رحلة جانبية','أسرار أَثْرَان · معاينة',null,'athran',()=>go('side')),
    tile('دفتر التقدم','إنجازات المكتبة المسجلة',visibleProgress().completed.length,'progress',()=>go('progress')));
   screen.append(grid);
-  const seas=button('','journey-entry celestial-seas',()=>{location.href='../SEVEN_SEAS/07_LAB/seven-seas-host/index.html'});const seasCopy=el('span','seas-copy');seasCopy.append(el('strong','','مختبر البحار السبعة'),el('small','','٢١ محطة · رحلة مستقلة'));const seaArrow=el('span','resume-arrow','‹');seaArrow.setAttribute('aria-hidden','true');seas.append(seasCopy,seaArrow);screen.append(seas);
+  const seas=button('','journey-entry celestial-seas',()=>{location.href='../SEVEN_SEAS/07_LAB/seven-seas-host/index.html'});const seasCopy=el('span','seas-copy');seasCopy.append(el('strong','','مختبر البحار السبعة'),el('small','','٢١ محطة · رحلة مستقلة'));const seaArrow=el('span','resume-arrow','‹');seaArrow.setAttribute('aria-hidden','true');const seaArt=chromeArt('seas','seas-art');if(seaArt)seas.append(seaArt);seas.append(seasCopy,seaArrow);screen.append(seas);
   return;
  }
  if(page==='campaign'||page==='side'){
@@ -73,7 +91,7 @@ function render(page,id){titan.stats.stop();screen.replaceChildren();
   for(const st of c.stations){const row=el('div','station'),info=el('div');info.append(el('strong','',st.title),el('p','muted',st.region));row.append(el('span','number',ar(st.order)),info,el('small','station-status','قيد التجهيز'));list.append(row)}screen.append(list);return;
  }
  if(page==='library'){
-  screen.append(head('مكتبة الألغاز','اكتشف الأقسام واختر نوع التحدي.'),button('رحلة الكنز · الفصول والمحطات','journey-entry',()=>go('campaign')));const grid=el('div','grid');for(const s of routes.sections.filter(s=>s.visibility==='normal'&&sectionItems(s).length))grid.append(card(s.title,'فهرس القسم',sectionItems(s).length,()=>go('section',s.id)));const search=el('input','search');search.type='search';search.placeholder='ابحث باسم اللغز…';search.setAttribute('aria-label','ابحث باسم اللغز');const searchStatus=el('p','search-status');searchStatus.setAttribute('role','status');searchStatus.hidden=true;const results=el('div','search-results');results.hidden=true;search.oninput=()=>{const q=search.value.trim();grid.hidden=!!q;results.hidden=!q;searchStatus.hidden=!q;searchStatus.textContent='';results.replaceChildren();if(!q)return;const found=searchPublic(routes,q).filter(p=>registry.get(p.id));searchStatus.textContent=ar(found.length)+' نتيجة';if(!found.length)results.append(notice('لا توجد نتائج مطابقة.'));else for(const item of found){const b=button('','search-item',()=>go('section',item.sectionId));b.append(el('strong','',item.title),el('small','muted',item.sectionTitle));results.append(b)}};screen.append(search,searchStatus,grid,results,notice('٧٨ لغزًا ظاهرًا متاحًا للمراجعة، و٨ هويات مخفية محفوظة.'));return;
+  screen.append(head('مكتبة الألغاز','اكتشف الأقسام واختر نوع التحدي.'),button('رحلة الكنز · الفصول والمحطات','journey-entry',()=>go('campaign')));const grid=el('div','grid');for(const s of routes.sections.filter(s=>s.visibility==='normal'&&sectionItems(s).length))grid.append(decorateCard(card(s.title,'فهرس القسم',sectionItems(s).length,()=>go('section',s.id)),librarySymbols[s.id]));const search=el('input','search');search.type='search';search.placeholder='ابحث باسم اللغز…';search.setAttribute('aria-label','ابحث باسم اللغز');const searchStatus=el('p','search-status');searchStatus.setAttribute('role','status');searchStatus.hidden=true;const results=el('div','search-results');results.hidden=true;search.oninput=()=>{const q=search.value.trim();grid.hidden=!!q;results.hidden=!q;searchStatus.hidden=!q;searchStatus.textContent='';results.replaceChildren();if(!q)return;const found=searchPublic(routes,q).filter(p=>registry.get(p.id));searchStatus.textContent=ar(found.length)+' نتيجة';if(!found.length)results.append(notice('لا توجد نتائج مطابقة.'));else for(const item of found){const b=button('','search-item',()=>go('section',item.sectionId));b.append(el('strong','',item.title),el('small','muted',item.sectionTitle));results.append(b)}};screen.append(search,searchStatus,grid,results,notice('٧٨ لغزًا ظاهرًا متاحًا للمراجعة، و٨ هويات مخفية محفوظة.'));return;
  }
  if(page==='section'){const s=routes.sections.find(s=>s.id===id&&s.visibility==='normal');if(!s)return render('library');screen.append(button('رجوع إلى الأقسام','back',()=>go('library')),head(s.title,'ترتيب الفهرس المستعاد'));const list=el('div','station-list');sectionItems(s).forEach((p,i)=>{const row=el('div','station');row.append(el('span','number',ar(i+1)),el('strong','',p.title));if(registry.get(p.id))row.append(button('ابدأ اللعب','',()=>go('puzzle',p.id)));list.append(row)});screen.append(list);return}
  if(page==='brain'){location.href='../NEUROGENESIS/index.html';return}

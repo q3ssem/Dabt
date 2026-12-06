@@ -18,7 +18,14 @@ with sync_playwright() as p:
   for route,heading in [('home','لكل لغز حكاية'),('campaign','رحلة الكنز'),('library','مكتبة الألغاز'),('settings','الإعدادات'),('side','رحلة جانبية'),('progress','دفتر التقدم'),('journal','دفتر الرحلة والأدلة')]:
    page.evaluate("(route)=>location.hash='#'+route",route)
    expect(page.locator('#screen h2')).to_have_text(heading)
-   expect(page.locator('nav button .nav-icon')).to_have_count(5)
+   expect(page.locator('nav button .nav-art')).to_have_count(5)
+   page.wait_for_function("[...document.querySelectorAll('nav .nav-art')].every(i=>i.complete&&i.naturalWidth>0)")
+   assert page.locator('nav button .nav-icon:visible').count()==0
+   assert page.locator('nav button[aria-current=page]').evaluate("e=>getComputedStyle(e).backgroundColor")=='rgba(0, 0, 0, 0)'
+   if route in ('home','library'):
+    page.wait_for_function("[...document.querySelectorAll('#screen .world-art')].every(i=>i.complete&&i.naturalWidth>0)")
+    assert page.locator('#screen .world-art').count()==(4 if route=='home' else 6)
+    assert page.locator('#screen .grid>.card[data-kind]').evaluate_all("els=>els.every(e=>getComputedStyle(e).backgroundColor==='rgba(0, 0, 0, 0)')")
    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+2'),(route,w)
    assert page.locator('nav button').evaluate_all('(els)=>els.every(e=>e.getBoundingClientRect().width>=44 && e.getBoundingClientRect().height>=44)'),(route,w)
    page.screenshot(path=str(out/f'{w}x{h}-{route}.png'),animations='disabled',full_page=True)
@@ -29,7 +36,7 @@ with sync_playwright() as p:
   page.get_by_label('تقليل الحركة',exact=True).check()
   page.get_by_label('English',exact=True).check()
   expect(page.locator('nav [data-page=home] .nav-label')).to_have_text('Home')
-  expect(page.locator('nav button .nav-icon')).to_have_count(5)
+  expect(page.locator('nav button .nav-art')).to_have_count(5)
   page.locator('nav [data-page=home]').click()
   expect(page.locator('.celestial-hero')).to_be_visible()
   assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+2'),('large text',w)

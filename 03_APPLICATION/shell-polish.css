@@ -137,3 +137,54 @@ body:not(.playing-puzzle) #screen button:focus-visible,body:not(.playing-puzzle)
 html[data-contrast=high] body:not(.playing-puzzle){--paper:#fff8e9;--card:#fffdf7;--ink:#1b211d;--sub:#40392f;--line:#786952;--accent:#553516}
 html[data-contrast=high] body:not(.playing-puzzle) #screen>.grid>.card{border-color:var(--line)}
 html[data-motion=reduce] body:not(.playing-puzzle) *,html[data-motion=reduce] body:not(.playing-puzzle) *::before,html[data-motion=reduce] body:not(.playing-puzzle) *::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+
+/* CELESTIAL batch 02 — detached original art. Transparent hit targets, visible focus. */
+body:not(.playing-puzzle) .mast-seal{background:transparent;border:0;color:var(--accent);font-size:2.05em}
+body:not(.playing-puzzle) #screen>.grid>.card[data-kind]{
+ background:transparent;border:0;border-radius:0;border-block-end:1px solid var(--line);
+ box-shadow:none;position:relative;display:grid;grid-template-columns:1fr auto;align-content:start;
+ align-items:center;gap:4px 8px;min-height:132px;padding:9px 9px 13px;text-align:start
+}
+body:not(.playing-puzzle) #screen>.grid>.card[data-kind] .world-art{
+ grid-column:1;grid-row:1;width:66px;height:62px;object-fit:contain;object-position:center;display:block;
+ background:transparent;border:0;filter:drop-shadow(0 3px 3px rgba(64,46,24,.12))
+}
+body:not(.playing-puzzle) #screen>.grid>.card[data-kind] .number{
+ grid-column:2;grid-row:1;justify-self:end;font-size:1.45em;color:var(--accent)
+}
+body:not(.playing-puzzle) #screen>.grid>.card[data-kind] strong,
+body:not(.playing-puzzle) #screen>.grid>.card[data-kind] small{grid-column:1/-1}
+body:not(.playing-puzzle) #screen>.grid>.card[data-kind] strong{font-size:1.08em}
+body:not(.playing-puzzle) #screen>.grid>.card[data-kind]:active{background:rgba(132,85,46,.055)}
+body:not(.playing-puzzle) .celestial-seas{
+ display:grid;grid-template-columns:auto minmax(0,1fr) auto;
+ background:transparent;border:0;border-block-start:1px solid var(--line);border-radius:0;padding:12px 5px;
+}
+.seas-art{width:60px;height:54px;object-fit:contain;background:transparent}
+body:not(.playing-puzzle) .chapter-cover.has-symbol{background:transparent;border:0;border-radius:0;overflow:visible}
+body:not(.playing-puzzle) .chapter-cover .chapter-symbol{position:static;width:100%;height:100%;object-fit:contain;z-index:auto}
+body:not(.playing-puzzle) .chapter-cover.has-symbol .number{position:absolute;inset-block-end:-4px;inset-inline-end:-4px;background:var(--paper);border:0;padding:0 4px;color:var(--accent);font-size:.75em}
+body:not(.playing-puzzle) .chapter:has(.has-symbol){background:transparent;border:0;border-block-end:1px solid var(--line);border-radius:0;box-shadow:none}
+body:not(.playing-puzzle) nav[aria-label="التنقل الرئيسي"]{
+ background:var(--paper);border:0;border-block-start:1px solid var(--line);border-radius:0;
+ box-shadow:0 -5px 15px rgba(52,45,32,.045);gap:2px
+}
+body:not(.playing-puzzle) nav[aria-label="التنقل الرئيسي"]>button{
+ position:relative;background:transparent;border:1px solid transparent;border-radius:0;
+ min-height:68px;gap:3px;color:var(--sub);font-size:.77em;padding:5px 1px 10px
+}
+.nav-art{width:34px;height:34px;object-fit:contain;display:block;flex:none;background:transparent;border:0}
+body:not(.playing-puzzle) nav[aria-label="التنقل الرئيسي"]>button[aria-current=page]{
+ background:transparent;border-color:transparent;color:#304d3d;font-weight:800
+}
+body:not(.playing-puzzle) nav[aria-label="التنقل الرئيسي"]>button[aria-current=page]::after{
+ content:"";position:absolute;inset-block-end:3px;inset-inline:31%;height:3px;border-radius:99px;background:#52705a
+}
+body:not(.playing-puzzle) nav[aria-label="التنقل الرئيسي"]>button:focus-visible{
+ outline:3px solid #1f5f8b;outline-offset:-3px;border-radius:8px
+}
+@media(max-width:350px){
+ body:not(.playing-puzzle) nav[aria-label="التنقل الرئيسي"]>button{font-size:.70em}
+ .nav-art{width:30px;height:30px}
+ body:not(.playing-puzzle) #screen>.grid>.card[data-kind] .world-art{width:56px;height:54px}
+}
