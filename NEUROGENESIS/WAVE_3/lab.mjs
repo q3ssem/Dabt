@@ -3,6 +3,7 @@ import {preloadArt,decorate,itemArt,artImg,withArt,hasArt,artUrl,artMeta} from "
 // Art loads in the background: the lab (and its fair-resume/void listeners) never waits for it.
 const artReady=preloadArt(["NG04", "NG08", "NG15", "NG16", "NG24"]);
 import {bindFairResume} from '../fair-resume.mjs';
+import {coverGate,sfx} from '../phoenix.mjs';
 import {createRound} from './session.mjs';
 const $=s=>document.querySelector(s),root=$('#round'),game=$('#game'),level=$('#level'),mode=$('#mode'),feedback=$('#feedback');
 const titles={NG04:'قصر الذاكرة',NG08:'المدينة الدوارة',NG15:'السائق اليقظ',NG16:'الرادار',NG24:'عين التقدير'};
@@ -15,10 +16,10 @@ const el=(tag,t='',cls='')=>{const e=document.createElement(tag);e.textContent=t
 function add(tag,t,cls){const e=el(tag,t,cls);root.append(e);return e}
 function btn(p,t,f,key,cls='',disabled=false){const b=el('button',t,cls);b.type='button';b.dataset.action=key;b.disabled=disabled;b.onclick=f;p.append(b);return b}
 function stop(){epoch++;cancelAnimationFrame(frame);clearTimeout(timer);driverStart=null}
-function act(type,args={},renderNow=true){if(!round.dispatch({type,...args})){feedback.textContent='الحركة غير متاحة.';return false}feedback.textContent='';if(renderNow)render();return true}
+function act(type,args={},renderNow=true){const before=round.view();if(!round.dispatch({type,...args})){feedback.textContent='الحركة غير متاحة.';return false}feedback.textContent='';if(renderNow)render();sfx.after(type,before,round.view());return true}
 function board(cols,cls=''){const b=add('div','','board '+cls);b.style.setProperty('--columns',String(cols));return b}
 function selectMode(){const opts=['NG15','NG24'].includes(game.value)?[['practice','تدريب ذاتي'],['timed','عرض موقوت تجريبي']]:[['practice','تدريب']];mode.replaceChildren(...opts.map(([v,t])=>{const e=el('option',t);e.value=v;return e}));$('#mode-label').hidden=opts.length===1}
-function newRound(){stop();seed=(seed+1)>>>0;try{round=createRound(game.value,seed,Number(level.value),mode.value);feedback.textContent='';render();root.focus({preventScroll:true})}catch{round=null;root.replaceChildren(el('h2','تعذر توليد الجولة'));btn(root,'جرب جولة جديدة',newRound,'next','action')}}
+function newRound(){stop();sfx.stop();seed=(seed+1)>>>0;try{round=createRound(game.value,seed,Number(level.value),mode.value);feedback.textContent='';render();sfx.roundStart(round.view());root.focus({preventScroll:true})}catch{round=null;root.replaceChildren(el('h2','تعذر توليد الجولة'));btn(root,'جرب جولة جديدة',newRound,'next','action')}}
 function result(v){const r=v.result;add('h3',v.id==='NG24'?'نتيجة التقدير':r.correct?'أحسنت':'انتهت الجولة','result'+(r.correct?'':' fail'));
  if(v.id==='NG24'){add('p','تقديرك '+ar(r.estimate)+' · العدد الحقيقي '+ar(r.actual));add('p','الخطأ المطلق: '+ar(r.absoluteError)+' · الخطأ النسبي: '+ar(Math.round(r.relativeError*100))+'٪');if(r.observedMs!==null)add('p','تقدير زمن العرض بالمتصفح '+ar(Math.round(r.observedMs))+' ms','muted')}
  else {add('p','النتيجة: '+ar(r.score)+' / '+ar(r.max));if(v.id==='NG15'){const m=r.metrics;add('p','المسار: '+ar(m.roadCorrect)+' / '+ar(m.roadTotal)+' · الإشارات الصحيحة '+ar(m.hits)+' · الفائتة '+ar(m.misses)+' · الإنذارات الخاطئة '+ar(m.falseAlarms));add('p','درجة تجريبية مرجحة بالأولوية، ليست قياسًا معياريًا.','muted')}if(v.id==='NG16')add('p','صحيحة '+ar(r.hits)+' · فائتة '+ar(r.misses)+' · زائدة '+ar(r.falseAlarms))}
@@ -69,7 +70,9 @@ function render(){const v=round.view();root.replaceChildren();root.dataset.phase
   btn(root,'أرسل التقدير',()=>{const value=input.value.trim().replace(/[٠-٩]/g,c=>String(c.charCodeAt(0)-1632)).replace(/[۰-۹]/g,c=>String(c.charCodeAt(0)-1776));if(!/^\d{1,2}$/.test(value)||!act('estimate',{choice:Number(value)}))feedback.textContent='أدخل عددًا صحيحًا من ١ إلى ٦٤.'},'submit','action');return
  }
 }
-$('#start').onclick=newRound;game.onchange=()=>{selectMode();newRound()};level.onchange=newRound;mode.onchange=newRound;
+$('#start').onclick=newRound;game.onchange=()=>{selectMode();openGame()};level.onchange=newRound;mode.onchange=newRound;
 bindFairResume({getRound:()=>round,stop,act,restart:newRound,redraw:render,notify:t=>{feedback.textContent=t}});
-window.addEventListener('pagehide',stop);selectMode();newRound();
+// PHOENIX III: the game's start screen (cover) before its first round; no round exists meanwhile
+function openGame(){stop();sfx.stop();round=null;feedback.textContent='';coverGate(root,game.value,titles[game.value],newRound)}
+window.addEventListener('pagehide',stop);sfx.mount(document.querySelector('.setup'));selectMode();openGame();
 artReady.then(()=>{const v=round?.view?.();if(v)decorate(root,v.id)});

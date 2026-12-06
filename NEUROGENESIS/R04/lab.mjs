@@ -4,6 +4,7 @@ import {preloadArt,decorate,itemArt,artImg,withArt,hasArt,setBoard,artUrl,flapCy
 const artReady=preloadArt(["NG03", "NG07", "NG21", "NG22", "NG23", "NG25"]);
 import {VOID_NOTICE} from '../fair-resume.mjs';
 import {createRound} from './session.mjs';
+import {coverGate,sfx} from '../phoenix.mjs';
 import {createLogicDraft,resumableLogic} from './logic-draft.mjs';
 const $=s=>document.querySelector(s),root=$('#round'),feedback=$('#feedback'),game=$('#game'),level=$('#level');
 const titles={NG03:'متحف الذاكرة',NG07:'الخريطة المقلوبة',NG21:'سرب الفراشات',NG22:'مختبر السببية',NG23:'ثمن المعلومة',NG25:'محطة الأولويات'};
@@ -18,7 +19,7 @@ const el=(tag,text='',cls='')=>{const e=document.createElement(tag);e.textConten
 const add=(tag,text,cls)=>{const e=el(tag,text,cls);root.append(e);return e};
 function btn(parent,text,action,cls='',disabled=false,key=''){const b=el('button',text,cls);b.type='button';b.disabled=disabled;if(key)b.dataset.action=key;b.onclick=action;parent.append(b);return b}
 function cancelMotion(){epoch++;if(maskTimer!==null){clearTimeout(maskTimer);maskTimer=null}for(const a of activeAnimations)a.cancel();activeAnimations=[]}
-function act(type,args={}){if(paused)return;if(!round.dispatch({type,...args})){feedback.textContent='هذه الحركة غير متاحة.';return}if(resumableLogic(round.view().id)){if(['observe','task','wait'].includes(type))log.push({type,...args});drafts.write(round,log)}feedback.textContent='';render()}
+function act(type,args={}){if(paused)return;const before=round.view();if(!round.dispatch({type,...args})){feedback.textContent='هذه الحركة غير متاحة.';return}if(resumableLogic(round.view().id)){if(['observe','task','wait'].includes(type))log.push({type,...args});drafts.write(round,log)}feedback.textContent='';render();sfx.after(type,before,round.view())}
 function board(n){const b=add('div','','board');b.style.setProperty('--columns',String(n));return b}
 function result(v){
  const r=v.result;
@@ -123,12 +124,14 @@ function render(){
   btn(root,'انتظار وحدة زمنية',()=>act('wait'),'',v.time>=v.horizon,'wait');btn(root,'إنهاء الخطة',()=>act('submit'),'action',false,'submit')
  }
 }
-function start(){cancelMotion();paused=false;log=[];drafts.clear();seed=(seed+1)>>>0;round=createRound(game.value,seed,Number(level.value));feedback.textContent='';render();root.focus({preventScroll:true})}
-$('#start').onclick=start;game.onchange=start;level.onchange=start;
+function start(){cancelMotion();sfx.stop();paused=false;log=[];drafts.clear();seed=(seed+1)>>>0;round=createRound(game.value,seed,Number(level.value));feedback.textContent='';render();sfx.roundStart(round.view());root.focus({preventScroll:true})}
+// PHOENIX III: the game's start screen (cover) before its first round; no round exists meanwhile
+function openGame(){cancelMotion();sfx.stop();paused=false;round=null;feedback.textContent='';coverGate(root,game.value,titles[game.value],start)}
+$('#start').onclick=start;game.onchange=openGame;level.onchange=start;sfx.mount(document.querySelector('.setup'));
 function background(){if(!round||paused||['done','cancelled'].includes(round.view().phase))return;cancelMotion();if(resumableLogic(round.view().id)){paused=true;drafts.write(round,log);render()}else act('cancel')}
 let voided=false;document.addEventListener('visibilitychange',()=>{if(document.hidden){const before=round?.view().phase;background();voided=!!round&&!paused&&round.view().phase==='cancelled'&&before!=='cancelled'}else if(voided){voided=false;start();feedback.textContent=VOID_NOTICE}});
 window.addEventListener('pagehide',background);
 const selected=new URLSearchParams(location.search).get('game');if([...game.options].some(o=>o.value===selected))game.value=selected;
 const restored=drafts.restore(game.value,Number(level.value));
-if(restored){round=restored.round;log=restored.log;seed=round.view().seed;paused=true;render()}else start();
+if(restored){round=restored.round;log=restored.log;seed=round.view().seed;paused=true;render()}else openGame();
 artReady.then(()=>{const v=round?.view?.();if(!v)return;decorate(root,v.id);if(v.id==='NG03'&&v.items){const cells=root.querySelectorAll('.board .cell');v.items.forEach((x,i)=>{const c=cells[i];if(c&&!c.querySelector('.ng-art')){const img=itemArt('NG03',x,'collectible');if(img)c.prepend(img)}})}});

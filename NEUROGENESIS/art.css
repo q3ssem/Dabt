@@ -35,3 +35,10 @@ h3 .ng-room-q{display:block;max-height:120px;width:auto;margin:0 auto .3rem;bord
 .ng-paper .cell{background:transparent}
 .ng-hole{width:70%;height:auto;display:block;margin:auto;pointer-events:none}
 .choice .ng-rule{display:block;max-height:56px;width:auto;margin:0 auto .2rem}
+/* PHOENIX III — NG17 bin plaques, start-screen cover and sound toggle (presentation only) */
+.response button.has-plaque{display:flex;flex-direction:column;align-items:center;gap:.15rem}
+.ng-art.ng-plaque{display:block;width:100%;max-width:120px;height:auto;max-height:76px;object-fit:contain;pointer-events:none}
+.ng-cover{margin:.5rem auto 1rem;max-width:240px}
+.ng-cover img{display:block;width:100%;height:auto;aspect-ratio:2/3;object-fit:cover;border-radius:12px}
+.ng-cover-start{display:block;margin:0 auto;min-height:48px;min-width:160px}
+#sfx-toggle{min-height:44px}

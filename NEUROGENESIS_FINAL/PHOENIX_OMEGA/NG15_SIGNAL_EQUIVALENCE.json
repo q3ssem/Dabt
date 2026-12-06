@@ -1,0 +1,50 @@
+{
+ "decision": "NG-D7",
+ "engine": {
+  "signals": "0 = no signal, 1 = target (★ today), 2 = lure (◆ today); WAVE_3/models.mjs driver(); unchanged"
+ },
+ "background": "art/tarmac.webp (mean Lab used for contrast)",
+ "metrics": {
+  "red-octagon": {
+   "fill_fraction": 0.754,
+   "L": 48.5,
+   "chroma": 53.6,
+   "hue_deg": 45.0,
+   "deltaE_vs_tarmac": 41.6,
+   "edge": 28.4
+  },
+  "sage-circle": {
+   "fill_fraction": 0.705,
+   "L": 59.0,
+   "chroma": 30.4,
+   "hue_deg": 96.0,
+   "deltaE_vs_tarmac": 25.1,
+   "edge": 29.9
+  },
+  "amber-triangle": {
+   "fill_fraction": 0.522,
+   "L": 65.2,
+   "chroma": 49.2,
+   "hue_deg": 71.0,
+   "deltaE_vs_tarmac": 43.3,
+   "edge": 30.4
+  },
+  "neutral": {
+   "fill_fraction": 0.6,
+   "L": 76.8,
+   "chroma": 23.2,
+   "hue_deg": 75.0,
+   "deltaE_vs_tarmac": 36.5,
+   "edge": 22.8
+  }
+ },
+ "pairs": {
+  "red-octagon vs sage-circle": "not equivalent: deltaE vs tarmac 41.6 vs 25.1, chroma 53.6 vs 30.4 — colour pop-out would decide, not shape",
+  "red-octagon vs amber-triangle": "not equivalent: contrast close (41.6/43.3) but painted area 0.754 vs 0.522 and lightness 48.5 vs 65.2; red/amber also carry stop/warning meaning",
+  "sage-circle vs amber-triangle": "not equivalent: deltaE 25.1 vs 43.3, chroma 30.4 vs 49.2",
+  "neutral marker": "would add a visible plaque on every no-signal step (today the slot is empty) — a display change, not only a skin"
+ },
+ "conclusion": "Equivalence not established for any target/lure pair. Per NG-D7 the current ★/◆ symbols are kept (same colour, size and rendering; only shape differs) and the choice is referred to management.",
+ "what_would_establish_it": "a matched pair (same painted area ±5%, deltaE vs tarmac ±5, similar chroma and lightness, no traffic-sign semantics) or an owner-approved pilot comparing detection rates; neither is in scope without new art or measurement work",
+ "changed": "nothing"
+}

@@ -3,6 +3,7 @@ import {preloadArt,decorate,itemArt,artImg,withArt,hasArt,artUrl} from "../art.m
 // Art loads in the background: the lab (and its fair-resume/void listeners) never waits for it.
 const artReady=preloadArt(["NG06", "NG09", "NG10", "NG13", "NG17"]);
 import {bindFairResume} from '../fair-resume.mjs';
+import {coverGate,sfx} from '../phoenix.mjs';
 import {createRound} from './session.mjs';
 const $=s=>document.querySelector(s),root=$('#round'),game=$('#game'),level=$('#level'),mode=$('#mode'),feedback=$('#feedback');
 const titles={NG06:'لا تنسَ!',NG09:'طي الورق',NG10:'محقق الأنماط',NG12:'عين الصقر',NG13:'أوركسترا الذاكرة',NG17:'ساحة التحويل'};
@@ -13,11 +14,13 @@ const el=(tag,t='',cls='')=>{const e=document.createElement(tag);e.textContent=t
 function add(tag,t,cls){const e=el(tag,t,cls);root.append(e);return e}
 function btn(p,t,f,key,cls='',disabled=false){const b=el('button',t,cls);b.type='button';b.dataset.action=key;b.disabled=disabled;b.onclick=f;p.append(b);return b}
 function clear(){epoch++;cancelAnimationFrame(frame);clearTimeout(timer);for(const o of oscillators){try{o.stop()}catch{}}oscillators.clear();if(audio){const a=audio;audio=null;a.close().catch(()=>{})}}
-function act(type,args={}){if(!round.dispatch({type,...args})){feedback.textContent='الحركة غير متاحة.';return false}feedback.textContent='';render();return true}
+function act(type,args={}){const before=round.view();if(!round.dispatch({type,...args})){feedback.textContent='الحركة غير متاحة.';return false}feedback.textContent='';render();sfx.after(type,before,round.view());return true}
 function board(cols,cls=''){const b=add('div','','board '+cls);b.style.setProperty('--columns',String(cols));return b}
 function choice(p,t,i,selected=false){const b=btn(p,t,()=>act('choose',{choice:i}),'cell-'+i,'cell'+(selected?' selected':''));b.setAttribute('aria-pressed',String(selected));return b}
 function selectMode(){const opts=game.value==='NG12'?[['practice','عرض ذاتي بلا توقيت'],['timed','عرض موقوت تجريبي']]:game.value==='NG13'?[['practice','مرئي فقط'],['audio-visual','مرئي وصوتي']]:[['practice','تدريب']];mode.replaceChildren(...opts.map(([v,t])=>{const o=el('option',t);o.value=v;return o}));$('#mode-label').hidden=opts.length===1}
-function newRound(){clear();seed=(seed+1)>>>0;round=createRound(game.value,seed,Number(level.value),mode.value);feedback.textContent='';render();root.focus({preventScroll:true})}
+function newRound(){clear();sfx.stop();seed=(seed+1)>>>0;round=createRound(game.value,seed,Number(level.value),mode.value);feedback.textContent='';render();sfx.roundStart(round.view());root.focus({preventScroll:true})}
+// PHOENIX III: the game's start screen (cover) before its first round; no round exists meanwhile
+function openGame(){clear();sfx.stop();round=null;feedback.textContent='';coverGate(root,game.value,titles[game.value],newRound)}
 function result(v){const r=v.result;add('h3',r.correct?'أحسنت':'انتهت الجولة','result'+(r.correct?'':' fail'));add('p','الدقة: '+ar(r.score)+' / '+ar(r.max));
  if(v.id==='NG06'){const m=r.metrics;add('p','المهمة العادية: '+ar(m.ordinaryCorrect)+' / '+ar(m.ordinaryTotal)+' · تذكر النية: '+ar(m.intentHits)+' · فائتة: '+ar(m.intentMisses)+' · إنذارات خاطئة: '+ar(m.falseAlarms))}
  if(v.id==='NG17'){const m=r.metrics;add('p','التبديل: '+ar(m.switchCorrect)+' / '+ar(m.switchTotal)+' · التكرار: '+ar(m.repeatCorrect)+' / '+ar(m.repeatTotal)+' · لا قياس معياري للسرعة.')}
@@ -35,7 +38,11 @@ function sealNode(n,id){const img=artImg('NG06',a=>a.role==='seals'&&a.index===i
 function paper(b,kind){const u=artUrl('NG09',a=>a.role==='paper-board'&&a.path.endsWith(kind+'-board.webp'));if(u){b.classList.add('ng-paper');b.style.setProperty('--ng-paper','url("'+u+'")')}return b}
 function hole(c,on){if(on){const i=artImg('NG09',a=>a.path.endsWith('/punched-hole.webp'),'ng-hole');if(i)c.append(i);else c.textContent='●'}return c}
 // NG17: the piece art replaces the placeholder glyphs; shape/texture stay readable for screen readers
-function ariaPiece(n,it){n.setAttribute('role','img');n.setAttribute('aria-label','قطعة: '+(it.shape?'معيّن':'دائرة')+'، '+(it.texture?'خطوط متموجة':'خطوط مستقيمة'));return n}
+// NG-D8: the engine's shape ids are drawn as almond (0) / scallop (1) outlines and its texture ids as
+// hatch (0) / dots (1); the bin plaques name the same categories. Choice indices are unchanged.
+const NG17_LABEL=[['المحيط اللوزي','المحيط المتموج'],['خطوط','نقاط']],NG17_PLAQUE=[['almond','scallop'],['hatch','dots']];
+function ariaPiece(n,it){n.setAttribute('role','img');n.setAttribute('aria-label','قطعة: '+NG17_LABEL[0][it.shape]+'، '+NG17_LABEL[1][it.texture]);return n}
+function plaque(b,rule,choice){const i=artImg('NG17',a=>a.role==='rule-label'&&a.path.endsWith('/'+NG17_PLAQUE[rule][choice]+'.webp'),'ng-art ng-plaque');if(i){b.classList.add('has-plaque');b.prepend(i)}return b}
 function keyArt(n,i){withArt(n,artImg('NG13',a=>a.role==='key-lit'&&a.noteIndex===i,'ng-art ng-key-lit'));withArt(n,artImg('NG13',a=>a.role==='key-rest'&&a.index===i,'ng-art ng-key-rest'));return n}
 function animateSequence(v){const b=add('div','','keys'),keys=Array.from({length:5},(_,i)=>{const n=el('div',ar(i+1),'key cell');keyArt(n,i);b.append(n);return n}),ticket=epoch;let i=0;
  function step(){if(ticket!==epoch)return;keys.forEach(k=>k.classList.remove('lit'));if(i>=v.sequence.length){act('sequenceComplete');return}const x=v.sequence[i++];keys[x].classList.add('lit');try{if(v.mode==='audio-visual')beep(x)}catch{clear();act('cancel');return}timer=setTimeout(()=>{if(ticket!==epoch)return;keys[x].classList.remove('lit');timer=setTimeout(step,190)},380)}
@@ -67,9 +74,9 @@ function render(){const v=round.view();root.replaceChildren();root.dataset.phase
   if(v.phase==='sequence'){add('p','راقب المفاتيح.');animateSequence(v);return}
   withArt(add('p','أعد '+ar(v.count)+' مفاتيح '+(v.reverse?'بالعكس.':'بالترتيب.')),artImg('NG13',x=>x.role==='interaction-cue'&&x.path.endsWith((v.reverse?'reverse':'forward')+'.webp'),'ng-art ng-icon'));const b=add('div','','keys');for(let i=0;i<5;i++)keyArt(btn(b,ar(i+1),()=>act('choose',{choice:i}),'cell-'+i,'key'),i);add('p',v.picks.map(x=>ar(x+1)).join(' · ')||'لم تختر بعد','selection');btn(root,'تراجع',()=>act('undo'),'undo','',!v.picks.length);btn(root,'تحقق',()=>act('submit'),'submit','action',v.picks.length!==v.count);return
  }
- add('p',ar(v.index+1)+' / '+ar(v.total),'stat');add('p',v.item.rule===0?'القاعدة: الشكل':'القاعدة: النسيج','rule-banner');withArt(ariaPiece(add('div',hasArt('NG17')?'':(v.item.shape?'◆':'●')+' '+(v.item.texture?'≋':'═'),'stimulus'),v.item),artImg('NG17',a=>a.role==='sorting-piece'&&a.shape===v.item.shape&&a.texture===v.item.texture&&a.variant===0,'ng-art ng-piece'));const b=add('div','','response');btn(b,v.item.rule===0?'دائرة':'خطوط مستقيمة',()=>act('respond',{choice:0}),'response-0');btn(b,v.item.rule===0?'معيّن':'خطوط متموجة',()=>act('respond',{choice:1}),'response-1')
+ add('p',ar(v.index+1)+' / '+ar(v.total),'stat');add('p',v.item.rule===0?'القاعدة: الشكل':'القاعدة: النسيج','rule-banner');withArt(ariaPiece(add('div',hasArt('NG17')?'':(v.item.shape?'◆':'●')+' '+(v.item.texture?'≋':'═'),'stimulus'),v.item),artImg('NG17',a=>a.role==='sorting-piece'&&a.shape===v.item.shape&&a.texture===v.item.texture&&a.variant===0,'ng-art ng-piece'));const b=add('div','','response');plaque(btn(b,NG17_LABEL[v.item.rule][0],()=>act('respond',{choice:0}),'response-0'),v.item.rule,0);plaque(btn(b,NG17_LABEL[v.item.rule][1],()=>act('respond',{choice:1}),'response-1'),v.item.rule,1)
 }
-$('#start').onclick=newRound;game.onchange=()=>{selectMode();newRound()};level.onchange=newRound;mode.onchange=newRound;
+$('#start').onclick=newRound;game.onchange=()=>{selectMode();openGame()};level.onchange=newRound;mode.onchange=newRound;
 bindFairResume({getRound:()=>round,stop:clear,act,restart:newRound,redraw:render,notify:t=>{feedback.textContent=t}});
-window.addEventListener('pagehide',clear);selectMode();newRound();
-artReady.then(()=>{const v=round?.view?.();if(v)decorate(root,v.id)});
+window.addEventListener('pagehide',clear);sfx.mount(document.querySelector('.setup'));selectMode();openGame();
+artReady.then(()=>{const v=round?.view?.();if(v)decorate(root,v.id);if(v?.id==='NG17'&&v.phase==='play')render()}); // NG17 is untimed: redraw once so the bin plaques appear
