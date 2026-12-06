@@ -95,6 +95,7 @@ def main():
         assert estimate<=12*1024*1024,(pid,"decoded budget exceeded",estimate)
         catalog.append({"id":pid,"title":title,"entry":p["entry"],"version":p["version"],"images":images,"decoded_estimate_bytes":estimate})
         evidence.append({"id":pid,"number":n,"source_files_verified":len(files),"original_rgba_estimate":original_rgba,"display_rgba_estimate":estimate,"derivatives":changes,"view_status":"donor unchanged; motion certification pending"})
+    view_changes=runpy.run_path(str(ROOT/"legacy-rebirth/stabilize-batch20.py"))["stabilize"](OUT)
     assert catalog[:10]==old_catalog and len(catalog)==20 and len({p["id"] for p in catalog})==20
     assert verify_approved()==approved_before
     (OUT/"catalog.json").write_text(json.dumps(catalog,ensure_ascii=False,indent=2),encoding="utf-8")
@@ -102,6 +103,6 @@ def main():
     html.write_text(html.read_text(encoding="utf-8").replace("اختبار عشرة ألغاز","اختبار عشرين لغزًا"),encoding="utf-8")
     for f in OUT.rglob("*"):
         if f.suffix in (".js",".mjs"):subprocess.run(["node","--check",str(f)],check=True)
-    (OUT/"batch20-evidence.json").write_text(json.dumps({"source":base["DONOR"],"approved_snapshot":SNAPSHOT,"approved_runtime_files_verified":approved_before,"catalog_count":20,"new":evidence,"status":"BUILD_ONLY","physical_iphone":"NOT_RUN","ship_redesign":"DEFERRED"},ensure_ascii=False,indent=2),encoding="utf-8")
+    (OUT/"batch20-evidence.json").write_text(json.dumps({"source":base["DONOR"],"approved_snapshot":SNAPSHOT,"approved_runtime_files_verified":approved_before,"catalog_count":20,"new":evidence,"derived_view_changes":view_changes,"status":"BUILD_ONLY","physical_iphone":"NOT_RUN","ship_redesign":"DEFERRED"},ensure_ascii=False,indent=2),encoding="utf-8")
     print("R10: 20 staged; approved R09 runtime files verified:",approved_before)
 if __name__=="__main__":main()
