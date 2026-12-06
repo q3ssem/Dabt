@@ -1,0 +1,6368 @@
+[
+ {
+  "id": "/index.html",
+  "unique_images": 0,
+  "decoded_MB": 0.0,
+  "over_2x": 0,
+  "images": []
+ },
+ {
+  "id": "/03_APPLICATION/index.html#library",
+  "unique_images": 0,
+  "decoded_MB": 0.0,
+  "over_2x": 0,
+  "images": []
+ },
+ {
+  "id": "/SEVEN_SEAS/07_LAB/seven-seas-host/index.html",
+  "unique_images": 0,
+  "decoded_MB": 0.0,
+  "over_2x": 0,
+  "images": []
+ },
+ {
+  "id": "/NEUROGENESIS/index.html",
+  "unique_images": 16,
+  "decoded_MB": 4.0,
+  "over_2x": 0,
+  "images": [
+   {
+    "src": "art/NG03/icon-256.webp",
+    "nw": 256,
+    "nh": 256,
+    "cw": 78,
+    "ch": 70,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 262144,
+    "oversize_x": 1.09
+   },
+   {
+    "src": "art/NG04/icon-256.webp",
+    "nw": 256,
+    "nh": 256,
+    "cw": 78,
+    "ch": 70,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 262144,
+    "oversize_x": 1.09
+   },
+   {
+    "src": "art/NG07/icon-256.webp",
+    "nw": 256,
+    "nh": 256,
+    "cw": 78,
+    "ch": 70,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 262144,
+    "oversize_x": 1.09
+   },
+   {
+    "src": "art/NG08/icon-256.webp",
+    "nw": 256,
+    "nh": 256,
+    "cw": 78,
+    "ch": 70,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 262144,
+    "oversize_x": 1.09
+   },
+   {
+    "src": "art/NG09/icon-256.webp",
+    "nw": 256,
+    "nh": 256,
+    "cw": 78,
+    "ch": 70,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 262144,
+    "oversize_x": 1.09
+   },
+   {
+    "src": "art/NG10/icon-256.webp",
+    "nw": 256,
+    "nh": 256,
+    "cw": 78,
+    "ch": 70,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 262144,
+    "oversize_x": 1.09
+   },
+   {
+    "src": "art/NG22/icon-256.webp",
+    "nw": 256,
+    "nh": 256,
+    "cw": 78,
+    "ch": 70,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 262144,
+    "oversize_x": 1.09
+   },
+   {
+    "src": "art/NG23/icon-256.webp",
+    "nw": 256,
+    "nh": 256,
+    "cw": 78,
+    "ch": 70,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 262144,
+    "oversize_x": 1.09
+   },
+   {
+    "src": "art/NG15/icon-256.webp",
+    "nw": 256,
+    "nh": 256,
+    "cw": 78,
+    "ch": 70,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 262144,
+    "oversize_x": 1.09
+   },
+   {
+    "src": "art/NG16/icon-256.webp",
+    "nw": 256,
+    "nh": 256,
+    "cw": 78,
+    "ch": 70,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 262144,
+    "oversize_x": 1.09
+   },
+   {
+    "src": "art/NG17/icon-256.webp",
+    "nw": 256,
+    "nh": 256,
+    "cw": 78,
+    "ch": 70,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 262144,
+    "oversize_x": 1.09
+   },
+   {
+    "src": "art/NG21/icon-256.webp",
+    "nw": 256,
+    "nh": 256,
+    "cw": 78,
+    "ch": 70,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 262144,
+    "oversize_x": 1.09
+   }
+  ]
+ },
+ {
+  "id": "/ATHRAN/regenesis/index.html",
+  "unique_images": 0,
+  "decoded_MB": 0.0,
+  "over_2x": 0,
+  "images": []
+ },
+ {
+  "id": "pz_rid",
+  "unique_images": 3,
+  "decoded_MB": 6.5,
+  "over_2x": 1,
+  "images": [
+   {
+    "src": "052/assets/fruit-atlas-astra2.png",
+    "nw": 2172,
+    "nh": 724,
+    "cw": 23,
+    "ch": 23,
+    "kind": "background",
+    "count": 7,
+    "decoded_bytes": 6290112,
+    "oversize_x": 31.48
+   },
+   {
+    "src": "052/assets/wooden_crate_closed.png",
+    "nw": 300,
+    "nh": 272,
+    "cw": 58,
+    "ch": 38,
+    "kind": "img",
+    "count": 5,
+    "decoded_bytes": 326400,
+    "oversize_x": 1.72
+   },
+   {
+    "src": "052/assets/rawaa_welcome.png",
+    "nw": 250,
+    "nh": 246,
+    "cw": 53,
+    "ch": 62,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 246000,
+    "oversize_x": 1.57
+   }
+  ]
+ },
+ {
+  "id": "pz_lock",
+  "unique_images": 2,
+  "decoded_MB": 8.0,
+  "over_2x": 1,
+  "images": [
+   {
+    "src": "032/assets/ward_full.png",
+    "nw": 1024,
+    "nh": 1536,
+    "cw": 58,
+    "ch": 74,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 6291456,
+    "oversize_x": 5.89
+   },
+   {
+    "src": "032/assets/lock_4_closed.png",
+    "nw": 696,
+    "nh": 750,
+    "cw": 184,
+    "ch": 189,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 2088000,
+    "oversize_x": 1.26
+   }
+  ]
+ },
+ {
+  "id": "pz_grid",
+  "unique_images": 4,
+  "decoded_MB": 7.1,
+  "over_2x": 4,
+  "images": [
+   {
+    "src": "029/assets/leader.png",
+    "nw": 1024,
+    "nh": 1536,
+    "cw": 76,
+    "ch": 107,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 6291456,
+    "oversize_x": 4.49
+   },
+   {
+    "src": "029/assets/sprite-0-0.png",
+    "nw": 314,
+    "nh": 314,
+    "cw": 32,
+    "ch": 27,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 394384,
+    "oversize_x": 3.27
+   },
+   {
+    "src": "029/assets/sprite-1-0.png",
+    "nw": 314,
+    "nh": 313,
+    "cw": 32,
+    "ch": 27,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 393128,
+    "oversize_x": 3.27
+   },
+   {
+    "src": "029/assets/sprite-2-0.png",
+    "nw": 314,
+    "nh": 313,
+    "cw": 32,
+    "ch": 27,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 393128,
+    "oversize_x": 3.27
+   }
+  ]
+ },
+ {
+  "id": "pz_scale",
+  "unique_images": 5,
+  "decoded_MB": 19.1,
+  "over_2x": 3,
+  "images": [
+   {
+    "src": "054/assets/nuha_full.png",
+    "nw": 1024,
+    "nh": 1536,
+    "cw": 54,
+    "ch": 73,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 6291456,
+    "oversize_x": 6.32
+   },
+   {
+    "src": "054/assets/coin-astra2.png",
+    "nw": 1261,
+    "nh": 1247,
+    "cw": 47,
+    "ch": 47,
+    "kind": "background",
+    "count": 12,
+    "decoded_bytes": 6289868,
+    "oversize_x": 8.94
+   },
+   {
+    "src": "054/assets/pan-hanging-astra2.png",
+    "nw": 1239,
+    "nh": 1269,
+    "cw": 140,
+    "ch": 128,
+    "kind": "background",
+    "count": 2,
+    "decoded_bytes": 6289164,
+    "oversize_x": 2.95
+   },
+   {
+    "src": "054/assets/pillar.png",
+    "nw": 370,
+    "nh": 679,
+    "cw": 96,
+    "ch": 177,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 1004920,
+    "oversize_x": 1.28
+   },
+   {
+    "src": "054/assets/beam.png",
+    "nw": 666,
+    "nh": 60,
+    "cw": 228,
+    "ch": 21,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 159840,
+    "oversize_x": 0.97
+   }
+  ]
+ },
+ {
+  "id": "pz_sudo",
+  "unique_images": 7,
+  "decoded_MB": 6.3,
+  "over_2x": 1,
+  "images": [
+   {
+    "src": "057/assets/nuha_full.png",
+    "nw": 1024,
+    "nh": 1536,
+    "cw": 48,
+    "ch": 73,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 6291456,
+    "oversize_x": 7.11
+   },
+   {
+    "src": "057/assets/circle.webp",
+    "nw": 125,
+    "nh": 126,
+    "cw": 51,
+    "ch": 43,
+    "kind": "img",
+    "count": 2,
+    "decoded_bytes": 63000,
+    "oversize_x": 0.82
+   },
+   {
+    "src": "057/assets/square.webp",
+    "nw": 125,
+    "nh": 126,
+    "cw": 51,
+    "ch": 43,
+    "kind": "img",
+    "count": 3,
+    "decoded_bytes": 63000,
+    "oversize_x": 0.82
+   },
+   {
+    "src": "057/assets/star.webp",
+    "nw": 126,
+    "nh": 122,
+    "cw": 51,
+    "ch": 43,
+    "kind": "img",
+    "count": 2,
+    "decoded_bytes": 61488,
+    "oversize_x": 0.82
+   },
+   {
+    "src": "057/assets/diamond.webp",
+    "nw": 121,
+    "nh": 126,
+    "cw": 51,
+    "ch": 43,
+    "kind": "img",
+    "count": 4,
+    "decoded_bytes": 60984,
+    "oversize_x": 0.79
+   },
+   {
+    "src": "057/assets/hexagon.webp",
+    "nw": 126,
+    "nh": 112,
+    "cw": 51,
+    "ch": 43,
+    "kind": "img",
+    "count": 6,
+    "decoded_bytes": 56448,
+    "oversize_x": 0.82
+   },
+   {
+    "src": "057/assets/triangle.webp",
+    "nw": 126,
+    "nh": 112,
+    "cw": 51,
+    "ch": 43,
+    "kind": "img",
+    "count": 2,
+    "decoded_bytes": 56448,
+    "oversize_x": 0.82
+   }
+  ]
+ },
+ {
+  "id": "pz_tent",
+  "unique_images": 3,
+  "decoded_MB": 6.4,
+  "over_2x": 0,
+  "images": [
+   {
+    "src": "060/assets/camp-ground-astra2.png",
+    "nw": 1254,
+    "nh": 1254,
+    "cw": 368,
+    "ch": 368,
+    "kind": "background",
+    "count": 1,
+    "decoded_bytes": 6290064,
+    "oversize_x": 1.14
+   },
+   {
+    "src": "060/assets/ward_display.webp",
+    "nw": 240,
+    "nh": 360,
+    "cw": 54,
+    "ch": 73,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 345600,
+    "oversize_x": 1.48
+   },
+   {
+    "src": "060/assets/tree.webp",
+    "nw": 126,
+    "nh": 125,
+    "cw": 37,
+    "ch": 37,
+    "kind": "img",
+    "count": 13,
+    "decoded_bytes": 63000,
+    "oversize_x": 1.14
+   }
+  ]
+ },
+ {
+  "id": "pz_door",
+  "unique_images": 5,
+  "decoded_MB": 13.2,
+  "over_2x": 2,
+  "images": [
+   {
+    "src": "027/assets/palace-guardian-r05.png",
+    "nw": 1774,
+    "nh": 887,
+    "cw": 67,
+    "ch": 67,
+    "kind": "background",
+    "count": 3,
+    "decoded_bytes": 6294152,
+    "oversize_x": 8.83
+   },
+   {
+    "src": "027/assets/ward_full.png",
+    "nw": 1024,
+    "nh": 1536,
+    "cw": 41,
+    "ch": 56,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 6291456,
+    "oversize_x": 8.33
+   },
+   {
+    "src": "027/assets/door_1_teal.png",
+    "nw": 282,
+    "nh": 360,
+    "cw": 111,
+    "ch": 120,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 406080,
+    "oversize_x": 0.85
+   },
+   {
+    "src": "027/assets/door_2_olive.png",
+    "nw": 282,
+    "nh": 360,
+    "cw": 111,
+    "ch": 120,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 406080,
+    "oversize_x": 0.85
+   },
+   {
+    "src": "027/assets/door_3_gold.png",
+    "nw": 282,
+    "nh": 360,
+    "cw": 111,
+    "ch": 120,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 406080,
+    "oversize_x": 0.85
+   }
+  ]
+ },
+ {
+  "id": "pz_lights",
+  "unique_images": 4,
+  "decoded_MB": 9.0,
+  "over_2x": 4,
+  "images": [
+   {
+    "src": "031/assets/leader.png",
+    "nw": 1024,
+    "nh": 1536,
+    "cw": 76,
+    "ch": 107,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 6291456,
+    "oversize_x": 4.49
+   },
+   {
+    "src": "031/assets/sprite-0-1.png",
+    "nw": 512,
+    "nh": 512,
+    "cw": 41,
+    "ch": 41,
+    "kind": "img",
+    "count": 14,
+    "decoded_bytes": 1048576,
+    "oversize_x": 4.16
+   },
+   {
+    "src": "031/assets/sprite-0-0.png",
+    "nw": 512,
+    "nh": 512,
+    "cw": 41,
+    "ch": 41,
+    "kind": "img",
+    "count": 18,
+    "decoded_bytes": 1048576,
+    "oversize_x": 4.16
+   },
+   {
+    "src": "031/assets/sprite-0-2.png",
+    "nw": 512,
+    "nh": 512,
+    "cw": 41,
+    "ch": 41,
+    "kind": "img",
+    "count": 4,
+    "decoded_bytes": 1048576,
+    "oversize_x": 4.16
+   }
+  ]
+ },
+ {
+  "id": "pz_binary",
+  "unique_images": 2,
+  "decoded_MB": 12.0,
+  "over_2x": 2,
+  "images": [
+   {
+    "src": "026/assets/ward_full.png",
+    "nw": 1024,
+    "nh": 1536,
+    "cw": 41,
+    "ch": 56,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 6291456,
+    "oversize_x": 8.33
+   },
+   {
+    "src": "026/assets/celestial-atlas.png",
+    "nw": 1536,
+    "nh": 1024,
+    "cw": 36,
+    "ch": 36,
+    "kind": "background",
+    "count": 16,
+    "decoded_bytes": 6291456,
+    "oversize_x": 14.22
+   }
+  ]
+ },
+ {
+  "id": "pz_river",
+  "unique_images": 10,
+  "decoded_MB": 10.0,
+  "over_2x": 5,
+  "images": [
+   {
+    "src": "053/assets/river.webp",
+    "nw": 1200,
+    "nh": 1310,
+    "cw": 368,
+    "ch": 375,
+    "kind": "background",
+    "count": 1,
+    "decoded_bytes": 6288000,
+    "oversize_x": 1.09
+   },
+   {
+    "src": "053/assets/raft.webp",
+    "nw": 900,
+    "nh": 345,
+    "cw": 112,
+    "ch": 49,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 1242000,
+    "oversize_x": 2.68
+   },
+   {
+    "src": "053/assets/seated.webp",
+    "nw": 550,
+    "nh": 537,
+    "cw": 56,
+    "ch": 69,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 1181400,
+    "oversize_x": 3.27
+   },
+   {
+    "src": "053/assets/fox.webp",
+    "nw": 550,
+    "nh": 373,
+    "cw": 39,
+    "ch": 43,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 820600,
+    "oversize_x": 4.7
+   },
+   {
+    "src": "053/assets/corn.webp",
+    "nw": 348,
+    "nh": 351,
+    "cw": 39,
+    "ch": 43,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 488592,
+    "oversize_x": 2.97
+   },
+   {
+    "src": "053/assets/wolf.webp",
+    "nw": 269,
+    "nh": 231,
+    "cw": 39,
+    "ch": 43,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 248556,
+    "oversize_x": 2.3
+   },
+   {
+    "src": "053/assets/sheep.webp",
+    "nw": 203,
+    "nh": 198,
+    "cw": 39,
+    "ch": 43,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 160776,
+    "oversize_x": 1.74
+   },
+   {
+    "src": "053/assets/dog.webp",
+    "nw": 91,
+    "nh": 77,
+    "cw": 39,
+    "ch": 43,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 28028,
+    "oversize_x": 0.78
+   },
+   {
+    "src": "053/assets/hen.webp",
+    "nw": 76,
+    "nh": 57,
+    "cw": 39,
+    "ch": 43,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 17328,
+    "oversize_x": 0.65
+   },
+   {
+    "src": "053/assets/grass.webp",
+    "nw": 65,
+    "nh": 66,
+    "cw": 39,
+    "ch": 43,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 17160,
+    "oversize_x": 0.56
+   }
+  ]
+ },
+ {
+  "id": "pz_rush",
+  "unique_images": 7,
+  "decoded_MB": 1.4,
+  "over_2x": 0,
+  "images": [
+   {
+    "src": "004/assets/leader_welcome.png",
+    "nw": 260,
+    "nh": 256,
+    "cw": 44,
+    "ch": 58,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 266240,
+    "oversize_x": 1.97
+   },
+   {
+    "src": "004/assets/car_gold_v.png",
+    "nw": 158,
+    "nh": 412,
+    "cw": 44,
+    "ch": 147,
+    "kind": "img",
+    "count": 2,
+    "decoded_bytes": 260384,
+    "oversize_x": 1.2
+   },
+   {
+    "src": "004/assets/car_red_h.png",
+    "nw": 340,
+    "nh": 139,
+    "cw": 95,
+    "ch": 44,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 189040,
+    "oversize_x": 1.19
+   },
+   {
+    "src": "004/assets/car_teal_v.png",
+    "nw": 132,
+    "nh": 340,
+    "cw": 44,
+    "ch": 113,
+    "kind": "img",
+    "count": 3,
+    "decoded_bytes": 179520,
+    "oversize_x": 1.0
+   },
+   {
+    "src": "004/assets/car_teal_h.png",
+    "nw": 340,
+    "nh": 132,
+    "cw": 95,
+    "ch": 44,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 179520,
+    "oversize_x": 1.19
+   },
+   {
+    "src": "004/assets/car_purple_v.png",
+    "nw": 131,
+    "nh": 340,
+    "cw": 44,
+    "ch": 114,
+    "kind": "img",
+    "count": 2,
+    "decoded_bytes": 178160,
+    "oversize_x": 0.99
+   },
+   {
+    "src": "004/assets/car_purple_h.png",
+    "nw": 340,
+    "nh": 131,
+    "cw": 95,
+    "ch": 44,
+    "kind": "img",
+    "count": 2,
+    "decoded_bytes": 178160,
+    "oversize_x": 1.19
+   }
+  ]
+ },
+ {
+  "id": "pz_pipe",
+  "unique_images": 3,
+  "decoded_MB": 12.8,
+  "over_2x": 3,
+  "images": [
+   {
+    "src": "042/assets/hero.png",
+    "nw": 1024,
+    "nh": 1536,
+    "cw": 54,
+    "ch": 76,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 6291456,
+    "oversize_x": 6.32
+   },
+   {
+    "src": "042/assets/pipe-atlas-astra2.png",
+    "nw": 1536,
+    "nh": 1024,
+    "cw": 51,
+    "ch": 51,
+    "kind": "background",
+    "count": 49,
+    "decoded_bytes": 6291456,
+    "oversize_x": 10.04
+   },
+   {
+    "src": "042/assets/fountain.png",
+    "nw": 459,
+    "nh": 483,
+    "cw": 54,
+    "ch": 54,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 886788,
+    "oversize_x": 2.83
+   }
+  ]
+ },
+ {
+  "id": "pz_laser",
+  "unique_images": 2,
+  "decoded_MB": 0.5,
+  "over_2x": 1,
+  "images": [
+   {
+    "src": "003/assets/new-mirror.png",
+    "nw": 558,
+    "nh": 117,
+    "cw": 34,
+    "ch": 34,
+    "kind": "img",
+    "count": 9,
+    "decoded_bytes": 261144,
+    "oversize_x": 5.47
+   },
+   {
+    "src": "003/assets/leader_welcome.png",
+    "nw": 250,
+    "nh": 250,
+    "cw": 44,
+    "ch": 58,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 250000,
+    "oversize_x": 1.89
+   }
+  ]
+ },
+ {
+  "id": "pz_soko",
+  "unique_images": 6,
+  "decoded_MB": 8.2,
+  "over_2x": 2,
+  "images": [
+   {
+    "src": "055/assets/ward_full.png",
+    "nw": 1024,
+    "nh": 1536,
+    "cw": 54,
+    "ch": 73,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 6291456,
+    "oversize_x": 6.32
+   },
+   {
+    "src": "055/assets/shibl.webp",
+    "nw": 485,
+    "nh": 850,
+    "cw": 45,
+    "ch": 61,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 1649000,
+    "oversize_x": 3.59
+   },
+   {
+    "src": "055/assets/sandstone_0.webp",
+    "nw": 256,
+    "nh": 256,
+    "cw": 61,
+    "ch": 61,
+    "kind": "background",
+    "count": 7,
+    "decoded_bytes": 262144,
+    "oversize_x": 1.4
+   },
+   {
+    "src": "055/assets/goal.png",
+    "nw": 192,
+    "nh": 192,
+    "cw": 56,
+    "ch": 56,
+    "kind": "img",
+    "count": 4,
+    "decoded_bytes": 147456,
+    "oversize_x": 1.14
+   },
+   {
+    "src": "055/assets/oak_a.webp",
+    "nw": 192,
+    "nh": 192,
+    "cw": 61,
+    "ch": 61,
+    "kind": "background",
+    "count": 29,
+    "decoded_bytes": 147456,
+    "oversize_x": 1.05
+   },
+   {
+    "src": "055/assets/crate.webp",
+    "nw": 144,
+    "nh": 144,
+    "cw": 56,
+    "ch": 56,
+    "kind": "img",
+    "count": 4,
+    "decoded_bytes": 82944,
+    "oversize_x": 0.86
+   }
+  ]
+ },
+ {
+  "id": "pz_flow",
+  "unique_images": 2,
+  "decoded_MB": 12.0,
+  "over_2x": 2,
+  "images": [
+   {
+    "src": "028/assets/ward_full.png",
+    "nw": 1024,
+    "nh": 1536,
+    "cw": 41,
+    "ch": 56,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 6291456,
+    "oversize_x": 8.33
+   },
+   {
+    "src": "028/assets/seals-atlas.png",
+    "nw": 1254,
+    "nh": 1254,
+    "cw": 38,
+    "ch": 38,
+    "kind": "background",
+    "count": 21,
+    "decoded_bytes": 6290064,
+    "oversize_x": 11.0
+   }
+  ]
+ },
+ {
+  "id": "pz_tan",
+  "unique_images": 25,
+  "decoded_MB": 12.0,
+  "over_2x": 25,
+  "images": [
+   {
+    "src": "058/assets/ward_full.png",
+    "nw": 1024,
+    "nh": 1536,
+    "cw": 48,
+    "ch": 73,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 6291456,
+    "oversize_x": 7.11
+   },
+   {
+    "src": "058/assets/ceramic_0_0.webp",
+    "nw": 256,
+    "nh": 256,
+    "cw": 18,
+    "ch": 18,
+    "kind": "img",
+    "count": 2,
+    "decoded_bytes": 262144,
+    "oversize_x": 4.74
+   },
+   {
+    "src": "058/assets/ceramic_0_1.webp",
+    "nw": 256,
+    "nh": 256,
+    "cw": 18,
+    "ch": 18,
+    "kind": "img",
+    "count": 2,
+    "decoded_bytes": 262144,
+    "oversize_x": 4.74
+   },
+   {
+    "src": "058/assets/ceramic_0_2.webp",
+    "nw": 256,
+    "nh": 256,
+    "cw": 18,
+    "ch": 18,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 262144,
+    "oversize_x": 4.74
+   },
+   {
+    "src": "058/assets/ceramic_1_0.webp",
+    "nw": 256,
+    "nh": 256,
+    "cw": 18,
+    "ch": 18,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 262144,
+    "oversize_x": 4.74
+   },
+   {
+    "src": "058/assets/ceramic_1_1.webp",
+    "nw": 256,
+    "nh": 256,
+    "cw": 18,
+    "ch": 18,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 262144,
+    "oversize_x": 4.74
+   },
+   {
+    "src": "058/assets/ceramic_1_2.webp",
+    "nw": 256,
+    "nh": 256,
+    "cw": 18,
+    "ch": 18,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 262144,
+    "oversize_x": 4.74
+   },
+   {
+    "src": "058/assets/ceramic_2_0.webp",
+    "nw": 256,
+    "nh": 256,
+    "cw": 18,
+    "ch": 18,
+    "kind": "img",
+    "count": 2,
+    "decoded_bytes": 262144,
+    "oversize_x": 4.74
+   },
+   {
+    "src": "058/assets/ceramic_2_1.webp",
+    "nw": 256,
+    "nh": 256,
+    "cw": 18,
+    "ch": 18,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 262144,
+    "oversize_x": 4.74
+   },
+   {
+    "src": "058/assets/ceramic_2_2.webp",
+    "nw": 256,
+    "nh": 256,
+    "cw": 18,
+    "ch": 18,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 262144,
+    "oversize_x": 4.74
+   },
+   {
+    "src": "058/assets/ceramic_3_0.webp",
+    "nw": 256,
+    "nh": 256,
+    "cw": 18,
+    "ch": 18,
+    "kind": "img",
+    "count": 2,
+    "decoded_bytes": 262144,
+    "oversize_x": 4.74
+   },
+   {
+    "src": "058/assets/ceramic_3_1.webp",
+    "nw": 256,
+    "nh": 256,
+    "cw": 18,
+    "ch": 18,
+    "kind": "img",
+    "count": 2,
+    "decoded_bytes": 262144,
+    "oversize_x": 4.74
+   }
+  ]
+ },
+ {
+  "id": "pz_untangle",
+  "unique_images": 2,
+  "decoded_MB": 0.6,
+  "over_2x": 1,
+  "images": [
+   {
+    "src": "062/assets/nuha.webp",
+    "nw": 240,
+    "nh": 360,
+    "cw": 54,
+    "ch": 73,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 345600,
+    "oversize_x": 1.48
+   },
+   {
+    "src": "062/assets/copper-ring.png",
+    "nw": 256,
+    "nh": 256,
+    "cw": 39,
+    "ch": 39,
+    "kind": "img",
+    "count": 14,
+    "decoded_bytes": 262144,
+    "oversize_x": 2.19
+   }
+  ]
+ },
+ {
+  "id": "pz_stroke",
+  "unique_images": 2,
+  "decoded_MB": 6.2,
+  "over_2x": 1,
+  "images": [
+   {
+    "src": "056/assets/rawaa_full.png",
+    "nw": 1024,
+    "nh": 1536,
+    "cw": 54,
+    "ch": 73,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 6291456,
+    "oversize_x": 6.32
+   },
+   {
+    "src": "056/assets/wax_seal.png",
+    "nw": 243,
+    "nh": 243,
+    "cw": 51,
+    "ch": 51,
+    "kind": "background",
+    "count": 17,
+    "decoded_bytes": 236196,
+    "oversize_x": 1.59
+   }
+  ]
+ },
+ {
+  "id": "pz_ice",
+  "unique_images": 7,
+  "decoded_MB": 3.9,
+  "over_2x": 0,
+  "images": [
+   {
+    "src": "030/assets/ice_lake_continuous.jpg",
+    "nw": 840,
+    "nh": 840,
+    "cw": 361,
+    "ch": 361,
+    "kind": "background",
+    "count": 1,
+    "decoded_bytes": 2822400,
+    "oversize_x": 0.78
+   },
+   {
+    "src": "030/assets/igloo_glow.png",
+    "nw": 280,
+    "nh": 208,
+    "cw": 48,
+    "ch": 36,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 232960,
+    "oversize_x": 1.94
+   },
+   {
+    "src": "030/assets/ice_rock_1.png",
+    "nw": 230,
+    "nh": 240,
+    "cw": 48,
+    "ch": 50,
+    "kind": "img",
+    "count": 8,
+    "decoded_bytes": 220800,
+    "oversize_x": 1.6
+   },
+   {
+    "src": "030/assets/ice_rock_3.png",
+    "nw": 240,
+    "nh": 224,
+    "cw": 48,
+    "ch": 50,
+    "kind": "img",
+    "count": 3,
+    "decoded_bytes": 215040,
+    "oversize_x": 1.67
+   },
+   {
+    "src": "030/assets/ice_rock_2.png",
+    "nw": 240,
+    "nh": 221,
+    "cw": 48,
+    "ch": 50,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 212160,
+    "oversize_x": 1.67
+   },
+   {
+    "src": "030/assets/penguin_idle.png",
+    "nw": 197,
+    "nh": 260,
+    "cw": 52,
+    "ch": 52,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 204880,
+    "oversize_x": 1.26
+   },
+   {
+    "src": "030/assets/leader.png",
+    "nw": 154,
+    "nh": 250,
+    "cw": 76,
+    "ch": 107,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 154000,
+    "oversize_x": 0.68
+   }
+  ]
+ },
+ {
+  "id": "pz_tpath",
+  "unique_images": 6,
+  "decoded_MB": 9.5,
+  "over_2x": 1,
+  "images": [
+   {
+    "src": "001/assets/coastal-lighthouse-r03.png",
+    "nw": 1024,
+    "nh": 1536,
+    "cw": 31,
+    "ch": 49,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 6291456,
+    "oversize_x": 11.01
+   },
+   {
+    "src": "001/assets/island_map_continuous.jpg",
+    "nw": 840,
+    "nh": 840,
+    "cw": 359,
+    "ch": 359,
+    "kind": "background",
+    "count": 1,
+    "decoded_bytes": 2822400,
+    "oversize_x": 0.78
+   },
+   {
+    "src": "001/assets/nuha_welcome.png",
+    "nw": 250,
+    "nh": 250,
+    "cw": 44,
+    "ch": 58,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 250000,
+    "oversize_x": 1.89
+   },
+   {
+    "src": "001/assets/stone_well.png",
+    "nw": 240,
+    "nh": 229,
+    "cw": 43,
+    "ch": 43,
+    "kind": "img",
+    "count": 2,
+    "decoded_bytes": 219840,
+    "oversize_x": 1.86
+   },
+   {
+    "src": "001/assets/moss_cave.png",
+    "nw": 240,
+    "nh": 214,
+    "cw": 43,
+    "ch": 43,
+    "kind": "img",
+    "count": 2,
+    "decoded_bytes": 205440,
+    "oversize_x": 1.86
+   },
+   {
+    "src": "001/assets/skull_rock.png",
+    "nw": 240,
+    "nh": 213,
+    "cw": 43,
+    "ch": 43,
+    "kind": "img",
+    "count": 2,
+    "decoded_bytes": 204480,
+    "oversize_x": 1.86
+   }
+  ]
+ },
+ {
+  "id": "pz_xreef",
+  "unique_images": 8,
+  "decoded_MB": 4.5,
+  "over_2x": 0,
+  "images": [
+   {
+    "src": "072/assets/lagoon_water.jpg",
+    "nw": 816,
+    "nh": 952,
+    "cw": 357,
+    "ch": 417,
+    "kind": "background",
+    "count": 1,
+    "decoded_bytes": 3107328,
+    "oversize_x": 0.76
+   },
+   {
+    "src": "072/assets/hidden_cove.png",
+    "nw": 320,
+    "nh": 308,
+    "cw": 57,
+    "ch": 66,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 394240,
+    "oversize_x": 1.87
+   },
+   {
+    "src": "072/assets/ward_welcome.png",
+    "nw": 240,
+    "nh": 256,
+    "cw": 83,
+    "ch": 96,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 245760,
+    "oversize_x": 0.96
+   },
+   {
+    "src": "072/assets/boat_top.png",
+    "nw": 239,
+    "nh": 240,
+    "cw": 59,
+    "ch": 59,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 229440,
+    "oversize_x": 1.35
+   },
+   {
+    "src": "072/assets/coral_0.png",
+    "nw": 217,
+    "nh": 220,
+    "cw": 57,
+    "ch": 66,
+    "kind": "img",
+    "count": 3,
+    "decoded_bytes": 190960,
+    "oversize_x": 1.27
+   },
+   {
+    "src": "072/assets/coral_3.png",
+    "nw": 217,
+    "nh": 220,
+    "cw": 57,
+    "ch": 66,
+    "kind": "img",
+    "count": 2,
+    "decoded_bytes": 190960,
+    "oversize_x": 1.27
+   },
+   {
+    "src": "072/assets/coral_2.png",
+    "nw": 202,
+    "nh": 220,
+    "cw": 57,
+    "ch": 66,
+    "kind": "img",
+    "count": 2,
+    "decoded_bytes": 177760,
+    "oversize_x": 1.18
+   },
+   {
+    "src": "072/assets/coral_1.png",
+    "nw": 220,
+    "nh": 174,
+    "cw": 57,
+    "ch": 49,
+    "kind": "img",
+    "count": 2,
+    "decoded_bytes": 153120,
+    "oversize_x": 1.29
+   }
+  ]
+ },
+ {
+  "id": "pz_xbridge",
+  "unique_images": 5,
+  "decoded_MB": 8.2,
+  "over_2x": 2,
+  "images": [
+   {
+    "src": "068/assets/foundation-v15.png",
+    "nw": 2172,
+    "nh": 724,
+    "cw": 42,
+    "ch": 42,
+    "kind": "img",
+    "count": 11,
+    "decoded_bytes": 6290112,
+    "oversize_x": 17.24
+   },
+   {
+    "src": "068/assets/canyon_valley.png",
+    "nw": 820,
+    "nh": 520,
+    "cw": 368,
+    "ch": 236,
+    "kind": "background",
+    "count": 1,
+    "decoded_bytes": 1705600,
+    "oversize_x": 0.74
+   },
+   {
+    "src": "068/assets/ward_welcome.png",
+    "nw": 234,
+    "nh": 250,
+    "cw": 54,
+    "ch": 73,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 234000,
+    "oversize_x": 1.44
+   },
+   {
+    "src": "068/assets/wood_plank.png",
+    "nw": 417,
+    "nh": 130,
+    "cw": 75,
+    "ch": 52,
+    "kind": "img",
+    "count": 7,
+    "decoded_bytes": 216840,
+    "oversize_x": 1.85
+   },
+   {
+    "src": "068/assets/stone_pillar.png",
+    "nw": 120,
+    "nh": 227,
+    "cw": 12,
+    "ch": 86,
+    "kind": "img",
+    "count": 11,
+    "decoded_bytes": 108960,
+    "oversize_x": 3.33
+   }
+  ]
+ },
+ {
+  "id": "pz_xcave",
+  "unique_images": 6,
+  "decoded_MB": 1.5,
+  "over_2x": 0,
+  "images": [
+   {
+    "src": "069/assets/cave_door_closed.png",
+    "nw": 261,
+    "nh": 380,
+    "cw": 103,
+    "ch": 159,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 396720,
+    "oversize_x": 0.84
+   },
+   {
+    "src": "069/assets/leader_welcome.png",
+    "nw": 250,
+    "nh": 246,
+    "cw": 54,
+    "ch": 73,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 246000,
+    "oversize_x": 1.54
+   },
+   {
+    "src": "069/assets/torch_anchor.png",
+    "nw": 164,
+    "nh": 360,
+    "cw": 68,
+    "ch": 124,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 236160,
+    "oversize_x": 0.8
+   },
+   {
+    "src": "069/assets/torch_sword.png",
+    "nw": 163,
+    "nh": 360,
+    "cw": 68,
+    "ch": 124,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 234720,
+    "oversize_x": 0.8
+   },
+   {
+    "src": "069/assets/torch_star.png",
+    "nw": 162,
+    "nh": 360,
+    "cw": 68,
+    "ch": 124,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 233280,
+    "oversize_x": 0.79
+   },
+   {
+    "src": "069/assets/torch_sun.png",
+    "nw": 162,
+    "nh": 360,
+    "cw": 68,
+    "ch": 124,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 233280,
+    "oversize_x": 0.79
+   }
+  ]
+ },
+ {
+  "id": "pz_xloot",
+  "unique_images": 9,
+  "decoded_MB": 3.0,
+  "over_2x": 2,
+  "images": [
+   {
+    "src": "071/assets/captain_portrait.png",
+    "nw": 360,
+    "nh": 360,
+    "cw": 56,
+    "ch": 56,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 518400,
+    "oversize_x": 2.14
+   },
+   {
+    "src": "071/assets/sailor_portrait.png",
+    "nw": 360,
+    "nh": 360,
+    "cw": 56,
+    "ch": 56,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 518400,
+    "oversize_x": 2.14
+   },
+   {
+    "src": "071/assets/sack_0_crimson.png",
+    "nw": 272,
+    "nh": 280,
+    "cw": 68,
+    "ch": 72,
+    "kind": "img",
+    "count": 2,
+    "decoded_bytes": 304640,
+    "oversize_x": 1.33
+   },
+   {
+    "src": "071/assets/sack_1_indigo.png",
+    "nw": 272,
+    "nh": 280,
+    "cw": 68,
+    "ch": 72,
+    "kind": "img",
+    "count": 2,
+    "decoded_bytes": 304640,
+    "oversize_x": 1.33
+   },
+   {
+    "src": "071/assets/sack_2_olive.png",
+    "nw": 268,
+    "nh": 280,
+    "cw": 68,
+    "ch": 72,
+    "kind": "img",
+    "count": 2,
+    "decoded_bytes": 300160,
+    "oversize_x": 1.31
+   },
+   {
+    "src": "071/assets/sack_4_plum.png",
+    "nw": 268,
+    "nh": 280,
+    "cw": 68,
+    "ch": 72,
+    "kind": "img",
+    "count": 2,
+    "decoded_bytes": 300160,
+    "oversize_x": 1.31
+   },
+   {
+    "src": "071/assets/sack_5_teal.png",
+    "nw": 268,
+    "nh": 280,
+    "cw": 68,
+    "ch": 72,
+    "kind": "img",
+    "count": 2,
+    "decoded_bytes": 300160,
+    "oversize_x": 1.31
+   },
+   {
+    "src": "071/assets/sack_3_terracotta.png",
+    "nw": 267,
+    "nh": 280,
+    "cw": 68,
+    "ch": 72,
+    "kind": "img",
+    "count": 2,
+    "decoded_bytes": 299040,
+    "oversize_x": 1.31
+   },
+   {
+    "src": "071/assets/leader_welcome.png",
+    "nw": 250,
+    "nh": 250,
+    "cw": 54,
+    "ch": 73,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 250000,
+    "oversize_x": 1.54
+   }
+  ]
+ },
+ {
+  "id": "pz_tmap",
+  "unique_images": 3,
+  "decoded_MB": 8.8,
+  "over_2x": 1,
+  "images": [
+   {
+    "src": "061/assets/landmarks-astra2.png",
+    "nw": 1254,
+    "nh": 1254,
+    "cw": 39,
+    "ch": 39,
+    "kind": "background",
+    "count": 8,
+    "decoded_bytes": 6290064,
+    "oversize_x": 10.72
+   },
+   {
+    "src": "061/assets/island_map_continuous.jpg",
+    "nw": 812,
+    "nh": 812,
+    "cw": 368,
+    "ch": 368,
+    "kind": "background",
+    "count": 1,
+    "decoded_bytes": 2637376,
+    "oversize_x": 0.74
+   },
+   {
+    "src": "061/assets/rawaa_display.webp",
+    "nw": 240,
+    "nh": 360,
+    "cw": 54,
+    "ch": 73,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 345600,
+    "oversize_x": 1.48
+   }
+  ]
+ },
+ {
+  "id": "pz_tdig",
+  "unique_images": 4,
+  "decoded_MB": 4.0,
+  "over_2x": 0,
+  "images": [
+   {
+    "src": "059/assets/treasure_island_watercolor.jpg",
+    "nw": 800,
+    "nh": 800,
+    "cw": 368,
+    "ch": 368,
+    "kind": "background",
+    "count": 1,
+    "decoded_bytes": 2560000,
+    "oversize_x": 0.72
+   },
+   {
+    "src": "059/assets/tdig_success_treasure.png",
+    "nw": 800,
+    "nh": 448,
+    "cw": 0,
+    "ch": 0,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 1433600,
+    "oversize_x": null
+   },
+   {
+    "src": "059/assets/rawaa_full.png",
+    "nw": 148,
+    "nh": 220,
+    "cw": 49,
+    "ch": 73,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 130240,
+    "oversize_x": 1.01
+   },
+   {
+    "src": "059/assets/shovel_brass.png",
+    "nw": 131,
+    "nh": 180,
+    "cw": 33,
+    "ch": 44,
+    "kind": "img",
+    "count": 4,
+    "decoded_bytes": 94320,
+    "oversize_x": 1.32
+   }
+  ]
+ },
+ {
+  "id": "pz_xlock",
+  "unique_images": 7,
+  "decoded_MB": 6.8,
+  "over_2x": 0,
+  "images": [
+   {
+    "src": "070/assets/chest-astra2.png",
+    "nw": 1635,
+    "nh": 962,
+    "cw": 368,
+    "ch": 198,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 6291480,
+    "oversize_x": 1.48
+   },
+   {
+    "src": "070/assets/leader_welcome.png",
+    "nw": 234,
+    "nh": 250,
+    "cw": 54,
+    "ch": 73,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 234000,
+    "oversize_x": 1.44
+   },
+   {
+    "src": "070/assets/med_moon.png",
+    "nw": 161,
+    "nh": 180,
+    "cw": 47,
+    "ch": 47,
+    "kind": "img",
+    "count": 4,
+    "decoded_bytes": 115920,
+    "oversize_x": 1.14
+   },
+   {
+    "src": "070/assets/med_sun.png",
+    "nw": 161,
+    "nh": 180,
+    "cw": 47,
+    "ch": 47,
+    "kind": "img",
+    "count": 3,
+    "decoded_bytes": 115920,
+    "oversize_x": 1.14
+   },
+   {
+    "src": "070/assets/med_anchor.png",
+    "nw": 159,
+    "nh": 180,
+    "cw": 47,
+    "ch": 47,
+    "kind": "img",
+    "count": 3,
+    "decoded_bytes": 114480,
+    "oversize_x": 1.13
+   },
+   {
+    "src": "070/assets/med_coin.png",
+    "nw": 159,
+    "nh": 180,
+    "cw": 47,
+    "ch": 47,
+    "kind": "img",
+    "count": 3,
+    "decoded_bytes": 114480,
+    "oversize_x": 1.13
+   },
+   {
+    "src": "070/assets/med_skull.png",
+    "nw": 158,
+    "nh": 180,
+    "cw": 47,
+    "ch": 47,
+    "kind": "img",
+    "count": 4,
+    "decoded_bytes": 113760,
+    "oversize_x": 1.12
+   }
+  ]
+ },
+ {
+  "id": "pz_yhold",
+  "unique_images": 8,
+  "decoded_MB": 2.5,
+  "over_2x": 0,
+  "images": [
+   {
+    "src": "075/assets/hull_cutaway_frame.png",
+    "nw": 528,
+    "nh": 748,
+    "cw": 368,
+    "ch": 426,
+    "kind": "background",
+    "count": 1,
+    "decoded_bytes": 1579776,
+    "oversize_x": 0.48
+   },
+   {
+    "src": "075/assets/prop_gold_key.png",
+    "nw": 204,
+    "nh": 220,
+    "cw": 59,
+    "ch": 49,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 179520,
+    "oversize_x": 1.15
+   },
+   {
+    "src": "075/assets/prop_exit_hatch.png",
+    "nw": 183,
+    "nh": 220,
+    "cw": 59,
+    "ch": 49,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 161040,
+    "oversize_x": 1.03
+   },
+   {
+    "src": "075/assets/prop_barrel.png",
+    "nw": 172,
+    "nh": 220,
+    "cw": 59,
+    "ch": 49,
+    "kind": "img",
+    "count": 8,
+    "decoded_bytes": 151360,
+    "oversize_x": 0.97
+   },
+   {
+    "src": "075/assets/prop_explorer.png",
+    "nw": 169,
+    "nh": 220,
+    "cw": 59,
+    "ch": 49,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 148720,
+    "oversize_x": 0.95
+   },
+   {
+    "src": "075/assets/prop_lever_red.png",
+    "nw": 153,
+    "nh": 220,
+    "cw": 59,
+    "ch": 49,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 134640,
+    "oversize_x": 0.86
+   },
+   {
+    "src": "075/assets/prop_door_red.png",
+    "nw": 145,
+    "nh": 220,
+    "cw": 59,
+    "ch": 49,
+    "kind": "img",
+    "count": 2,
+    "decoded_bytes": 127600,
+    "oversize_x": 0.82
+   },
+   {
+    "src": "075/assets/ward_welcome.png",
+    "nw": 169,
+    "nh": 180,
+    "cw": 58,
+    "ch": 77,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 121680,
+    "oversize_x": 0.97
+   }
+  ]
+ },
+ {
+  "id": "pz_ytide",
+  "unique_images": 5,
+  "decoded_MB": 3.8,
+  "over_2x": 0,
+  "images": [
+   {
+    "src": "077/assets/tidal_crossing_board.jpg",
+    "nw": 808,
+    "nh": 980,
+    "cw": 365,
+    "ch": 422,
+    "kind": "background",
+    "count": 1,
+    "decoded_bytes": 3167360,
+    "oversize_x": 0.74
+   },
+   {
+    "src": "077/assets/rock_exposed.png",
+    "nw": 240,
+    "nh": 240,
+    "cw": 58,
+    "ch": 48,
+    "kind": "img",
+    "count": 9,
+    "decoded_bytes": 230400,
+    "oversize_x": 1.38
+   },
+   {
+    "src": "077/assets/rock_submerged.png",
+    "nw": 240,
+    "nh": 240,
+    "cw": 58,
+    "ch": 48,
+    "kind": "img",
+    "count": 9,
+    "decoded_bytes": 230400,
+    "oversize_x": 1.38
+   },
+   {
+    "src": "077/assets/rawaa_welcome.png",
+    "nw": 240,
+    "nh": 237,
+    "cw": 98,
+    "ch": 112,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 227520,
+    "oversize_x": 0.82
+   },
+   {
+    "src": "077/assets/explorer_top.png",
+    "nw": 138,
+    "nh": 180,
+    "cw": 58,
+    "ch": 48,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 99360,
+    "oversize_x": 0.79
+   }
+  ]
+ },
+ {
+  "id": "pz_ydoor",
+  "unique_images": 3,
+  "decoded_MB": 1.9,
+  "over_2x": 0,
+  "images": [
+   {
+    "src": "074/assets/temple_rings_base.png",
+    "nw": 640,
+    "nh": 635,
+    "cw": 357,
+    "ch": 357,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 1625600,
+    "oversize_x": 0.6
+   },
+   {
+    "src": "074/assets/nuha_welcome.png",
+    "nw": 240,
+    "nh": 240,
+    "cw": 83,
+    "ch": 96,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 230400,
+    "oversize_x": 0.96
+   },
+   {
+    "src": "074/assets/temple_lever.png",
+    "nw": 101,
+    "nh": 320,
+    "cw": 104,
+    "ch": 76,
+    "kind": "img",
+    "count": 3,
+    "decoded_bytes": 129280,
+    "oversize_x": 0.32
+   }
+  ]
+ },
+ {
+  "id": "pz_zcomp",
+  "unique_images": 3,
+  "decoded_MB": 3.9,
+  "over_2x": 0,
+  "images": [
+   {
+    "src": "079/assets/island_map.jpg",
+    "nw": 680,
+    "nh": 880,
+    "cw": 178,
+    "ch": 305,
+    "kind": "background",
+    "count": 1,
+    "decoded_bytes": 2393600,
+    "oversize_x": 1.27
+   },
+   {
+    "src": "079/assets/star_compass.png",
+    "nw": 640,
+    "nh": 640,
+    "cw": 136,
+    "ch": 136,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 1638400,
+    "oversize_x": 1.57
+   },
+   {
+    "src": "079/assets/rawaa_welcome.png",
+    "nw": 156,
+    "nh": 154,
+    "cw": 58,
+    "ch": 73,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 96096,
+    "oversize_x": 0.9
+   }
+  ]
+ },
+ {
+  "id": "pz_zroute",
+  "unique_images": 7,
+  "decoded_MB": 2.8,
+  "over_2x": 0,
+  "images": [
+   {
+    "src": "083/assets/ocean_watercolor.jpg",
+    "nw": 700,
+    "nh": 800,
+    "cw": 368,
+    "ch": 364,
+    "kind": "background",
+    "count": 1,
+    "decoded_bytes": 2240000,
+    "oversize_x": 0.63
+   },
+   {
+    "src": "083/assets/harbor.png",
+    "nw": 196,
+    "nh": 195,
+    "cw": 40,
+    "ch": 40,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 152880,
+    "oversize_x": 1.63
+   },
+   {
+    "src": "083/assets/serpent_green.png",
+    "nw": 185,
+    "nh": 196,
+    "cw": 40,
+    "ch": 40,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 145040,
+    "oversize_x": 1.54
+   },
+   {
+    "src": "083/assets/serpent_purple.png",
+    "nw": 164,
+    "nh": 196,
+    "cw": 40,
+    "ch": 40,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 128576,
+    "oversize_x": 1.37
+   },
+   {
+    "src": "083/assets/sea_rock.png",
+    "nw": 180,
+    "nh": 156,
+    "cw": 40,
+    "ch": 40,
+    "kind": "img",
+    "count": 29,
+    "decoded_bytes": 112320,
+    "oversize_x": 1.5
+   },
+   {
+    "src": "083/assets/nuha_welcome.png",
+    "nw": 144,
+    "nh": 144,
+    "cw": 74,
+    "ch": 82,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 82944,
+    "oversize_x": 0.65
+   },
+   {
+    "src": "083/assets/ship.png",
+    "nw": 97,
+    "nh": 196,
+    "cw": 40,
+    "ch": 40,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 76048,
+    "oversize_x": 0.81
+   }
+  ]
+ },
+ {
+  "id": "pz_zcur",
+  "unique_images": 7,
+  "decoded_MB": 3.4,
+  "over_2x": 0,
+  "images": [
+   {
+    "src": "080/assets/ocean_board.jpg",
+    "nw": 680,
+    "nh": 960,
+    "cw": 331,
+    "ch": 397,
+    "kind": "background",
+    "count": 1,
+    "decoded_bytes": 2611200,
+    "oversize_x": 0.68
+   },
+   {
+    "src": "080/assets/whirlpool.png",
+    "nw": 220,
+    "nh": 216,
+    "cw": 57,
+    "ch": 57,
+    "kind": "img",
+    "count": 3,
+    "decoded_bytes": 190080,
+    "oversize_x": 1.29
+   },
+   {
+    "src": "080/assets/coral_ring.png",
+    "nw": 214,
+    "nh": 220,
+    "cw": 57,
+    "ch": 57,
+    "kind": "img",
+    "count": 10,
+    "decoded_bytes": 188320,
+    "oversize_x": 1.25
+   },
+   {
+    "src": "080/assets/pearl_clam.png",
+    "nw": 207,
+    "nh": 220,
+    "cw": 57,
+    "ch": 57,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 182160,
+    "oversize_x": 1.21
+   },
+   {
+    "src": "080/assets/jellyfish.png",
+    "nw": 192,
+    "nh": 220,
+    "cw": 47,
+    "ch": 47,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 168960,
+    "oversize_x": 1.36
+   },
+   {
+    "src": "080/assets/coral_rock.png",
+    "nw": 220,
+    "nh": 191,
+    "cw": 57,
+    "ch": 57,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 168080,
+    "oversize_x": 1.29
+   },
+   {
+    "src": "080/assets/ward_welcome.png",
+    "nw": 135,
+    "nh": 144,
+    "cw": 58,
+    "ch": 73,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 77760,
+    "oversize_x": 0.78
+   }
+  ]
+ },
+ {
+  "id": "pz_zcode",
+  "unique_images": 2,
+  "decoded_MB": 2.1,
+  "over_2x": 0,
+  "images": [
+   {
+    "src": "078/assets/captain_journal_open.png",
+    "nw": 840,
+    "nh": 583,
+    "cw": 368,
+    "ch": 307,
+    "kind": "background",
+    "count": 1,
+    "decoded_bytes": 1958880,
+    "oversize_x": 0.76
+   },
+   {
+    "src": "078/assets/nuha_welcome.png",
+    "nw": 240,
+    "nh": 240,
+    "cw": 58,
+    "ch": 73,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 230400,
+    "oversize_x": 1.38
+   }
+  ]
+ },
+ {
+  "id": "pz_zharp",
+  "unique_images": 8,
+  "decoded_MB": 3.1,
+  "over_2x": 2,
+  "images": [
+   {
+    "src": "081/assets/seahorse_harp.png",
+    "nw": 745,
+    "nh": 760,
+    "cw": 350,
+    "ch": 308,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 2264800,
+    "oversize_x": 0.71
+   },
+   {
+    "src": "081/assets/pearl_clam.png",
+    "nw": 560,
+    "nh": 360,
+    "cw": 78,
+    "ch": 50,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 806400,
+    "oversize_x": 2.39
+   },
+   {
+    "src": "081/assets/ward_welcome.png",
+    "nw": 135,
+    "nh": 144,
+    "cw": 74,
+    "ch": 82,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 77760,
+    "oversize_x": 0.61
+   },
+   {
+    "src": "081/assets/string_1.png",
+    "nw": 22,
+    "nh": 250,
+    "cw": 16,
+    "ch": 191,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 22000,
+    "oversize_x": 0.46
+   },
+   {
+    "src": "081/assets/string_2.png",
+    "nw": 22,
+    "nh": 250,
+    "cw": 9,
+    "ch": 199,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 22000,
+    "oversize_x": 0.81
+   },
+   {
+    "src": "081/assets/string_3.png",
+    "nw": 22,
+    "nh": 250,
+    "cw": 3,
+    "ch": 201,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 22000,
+    "oversize_x": 2.44
+   },
+   {
+    "src": "081/assets/string_4.png",
+    "nw": 22,
+    "nh": 250,
+    "cw": 10,
+    "ch": 199,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 22000,
+    "oversize_x": 0.73
+   },
+   {
+    "src": "081/assets/string_5.png",
+    "nw": 22,
+    "nh": 250,
+    "cw": 16,
+    "ch": 191,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 22000,
+    "oversize_x": 0.46
+   }
+  ]
+ },
+ {
+  "id": "pz_zshadow",
+  "unique_images": 3,
+  "decoded_MB": 2.0,
+  "over_2x": 1,
+  "images": [
+   {
+    "src": "084/assets/stone_wall_5x5.jpg",
+    "nw": 660,
+    "nh": 660,
+    "cw": 50,
+    "ch": 50,
+    "kind": "background",
+    "count": 25,
+    "decoded_bytes": 1742400,
+    "oversize_x": 4.4
+   },
+   {
+    "src": "084/assets/ward_welcome.png",
+    "nw": 240,
+    "nh": 256,
+    "cw": 73,
+    "ch": 73,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 245760,
+    "oversize_x": 1.1
+   },
+   {
+    "src": "084/assets/stone_statue.png",
+    "nw": 200,
+    "nh": 191,
+    "cw": 43,
+    "ch": 43,
+    "kind": "img",
+    "count": 6,
+    "decoded_bytes": 152800,
+    "oversize_x": 1.55
+   }
+  ]
+ },
+ {
+  "id": "pz_znim",
+  "unique_images": 4,
+  "decoded_MB": 7.1,
+  "over_2x": 1,
+  "images": [
+   {
+    "src": "082/assets/dragon-egg-astra2.png",
+    "nw": 1288,
+    "nh": 1221,
+    "cw": 32,
+    "ch": 44,
+    "kind": "img",
+    "count": 22,
+    "decoded_bytes": 6290592,
+    "oversize_x": 13.42
+   },
+   {
+    "src": "082/assets/stone_tray.png",
+    "nw": 760,
+    "nh": 283,
+    "cw": 368,
+    "ch": 122,
+    "kind": "background",
+    "count": 3,
+    "decoded_bytes": 860320,
+    "oversize_x": 0.69
+   },
+   {
+    "src": "082/assets/dragon_head.png",
+    "nw": 192,
+    "nh": 300,
+    "cw": 55,
+    "ch": 86,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 230400,
+    "oversize_x": 1.16
+   },
+   {
+    "src": "082/assets/rawaa_welcome.png",
+    "nw": 144,
+    "nh": 142,
+    "cw": 74,
+    "ch": 82,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 81792,
+    "oversize_x": 0.65
+   }
+  ]
+ },
+ {
+  "id": "pz_zthrone",
+  "unique_images": 5,
+  "decoded_MB": 6.4,
+  "over_2x": 0,
+  "images": [
+   {
+    "src": "086/assets/ocean-temple-astra2.png",
+    "nw": 1448,
+    "nh": 1086,
+    "cw": 287,
+    "ch": 215,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 6290112,
+    "oversize_x": 1.68
+   },
+   {
+    "src": "086/assets/tool_clam.png",
+    "nw": 180,
+    "nh": 180,
+    "cw": 33,
+    "ch": 38,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 129600,
+    "oversize_x": 1.82
+   },
+   {
+    "src": "086/assets/tool_spyglass.png",
+    "nw": 173,
+    "nh": 180,
+    "cw": 33,
+    "ch": 38,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 124560,
+    "oversize_x": 1.75
+   },
+   {
+    "src": "086/assets/tool_compass.png",
+    "nw": 159,
+    "nh": 180,
+    "cw": 33,
+    "ch": 38,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 114480,
+    "oversize_x": 1.61
+   },
+   {
+    "src": "086/assets/rawaa_welcome.png",
+    "nw": 144,
+    "nh": 142,
+    "cw": 56,
+    "ch": 56,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 81792,
+    "oversize_x": 0.86
+   }
+  ]
+ },
+ {
+  "id": "pz_plock",
+  "unique_images": 3,
+  "decoded_MB": 12.6,
+  "over_2x": 1,
+  "images": [
+   {
+    "src": "047/assets/padlock-astra2.png",
+    "nw": 1187,
+    "nh": 1326,
+    "cw": 44,
+    "ch": 69,
+    "kind": "img",
+    "count": 5,
+    "decoded_bytes": 6295848,
+    "oversize_x": 8.99
+   },
+   {
+    "src": "047/assets/gate-astra2.png",
+    "nw": 1448,
+    "nh": 1086,
+    "cw": 368,
+    "ch": 277,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 6290112,
+    "oversize_x": 1.31
+   },
+   {
+    "src": "047/assets/nuha.webp",
+    "nw": 320,
+    "nh": 480,
+    "cw": 54,
+    "ch": 71,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 614400,
+    "oversize_x": 1.98
+   }
+  ]
+ },
+ {
+  "id": "pz_pliar",
+  "unique_images": 7,
+  "decoded_MB": 5.3,
+  "over_2x": 5,
+  "images": [
+   {
+    "src": "045/assets/guardian_oracle.webp",
+    "nw": 480,
+    "nh": 480,
+    "cw": 68,
+    "ch": 68,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 921600,
+    "oversize_x": 2.35
+   },
+   {
+    "src": "045/assets/guardian_owl.webp",
+    "nw": 480,
+    "nh": 480,
+    "cw": 68,
+    "ch": 68,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 921600,
+    "oversize_x": 2.35
+   },
+   {
+    "src": "045/assets/guardian_jester.webp",
+    "nw": 480,
+    "nh": 480,
+    "cw": 68,
+    "ch": 68,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 921600,
+    "oversize_x": 2.35
+   },
+   {
+    "src": "045/assets/guardian_navigator.webp",
+    "nw": 480,
+    "nh": 480,
+    "cw": 68,
+    "ch": 68,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 921600,
+    "oversize_x": 2.35
+   },
+   {
+    "src": "045/assets/guardian_crocodile.webp",
+    "nw": 480,
+    "nh": 480,
+    "cw": 68,
+    "ch": 68,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 921600,
+    "oversize_x": 2.35
+   },
+   {
+    "src": "045/assets/ward.webp",
+    "nw": 320,
+    "nh": 480,
+    "cw": 54,
+    "ch": 76,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 614400,
+    "oversize_x": 1.98
+   },
+   {
+    "src": "045/assets/door_closed.webp",
+    "nw": 256,
+    "nh": 280,
+    "cw": 65,
+    "ch": 61,
+    "kind": "img",
+    "count": 5,
+    "decoded_bytes": 286720,
+    "oversize_x": 1.31
+   }
+  ]
+ },
+ {
+  "id": "pz_pclock",
+  "unique_images": 8,
+  "decoded_MB": 13.4,
+  "over_2x": 2,
+  "images": [
+   {
+    "src": "assets/heroines/nuha_full.png",
+    "nw": 1024,
+    "nh": 1536,
+    "cw": 52,
+    "ch": 78,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 6291456,
+    "oversize_x": 6.56
+   },
+   {
+    "src": "assets/art/tower-astra2.png",
+    "nw": 1254,
+    "nh": 1254,
+    "cw": 368,
+    "ch": 396,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 6290064,
+    "oversize_x": 1.14
+   },
+   {
+    "src": "assets/art/clock_1.png",
+    "nw": 338,
+    "nh": 316,
+    "cw": 111,
+    "ch": 111,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 427232,
+    "oversize_x": 1.02
+   },
+   {
+    "src": "assets/art/clock_2.png",
+    "nw": 317,
+    "nh": 332,
+    "cw": 111,
+    "ch": 121,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 420976,
+    "oversize_x": 0.95
+   },
+   {
+    "src": "assets/art/clock_3.png",
+    "nw": 319,
+    "nh": 327,
+    "cw": 111,
+    "ch": 118,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 417252,
+    "oversize_x": 0.96
+   },
+   {
+    "src": "assets/art/bell.png",
+    "nw": 128,
+    "nh": 154,
+    "cw": 77,
+    "ch": 80,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 78848,
+    "oversize_x": 0.55
+   },
+   {
+    "src": "assets/art/gear_teal.png",
+    "nw": 138,
+    "nh": 139,
+    "cw": 125,
+    "ch": 126,
+    "kind": "img",
+    "count": 3,
+    "decoded_bytes": 76728,
+    "oversize_x": 0.37
+   },
+   {
+    "src": "assets/art/hand.png",
+    "nw": 278,
+    "nh": 60,
+    "cw": 45,
+    "ch": 46,
+    "kind": "img",
+    "count": 3,
+    "decoded_bytes": 66720,
+    "oversize_x": 2.06
+   }
+  ]
+ },
+ {
+  "id": "pz_pboss1",
+  "unique_images": 10,
+  "decoded_MB": 14.8,
+  "over_2x": 7,
+  "images": [
+   {
+    "src": "034/assets/rawaa_full.png",
+    "nw": 1024,
+    "nh": 1536,
+    "cw": 54,
+    "ch": 76,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 6291456,
+    "oversize_x": 6.32
+   },
+   {
+    "src": "034/assets/portal-astra2.png",
+    "nw": 1536,
+    "nh": 1024,
+    "cw": 363,
+    "ch": 160,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 6291456,
+    "oversize_x": 1.41
+   },
+   {
+    "src": "034/assets/door_4.png",
+    "nw": 342,
+    "nh": 336,
+    "cw": 46,
+    "ch": 72,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 459648,
+    "oversize_x": 2.48
+   },
+   {
+    "src": "034/assets/door_3.png",
+    "nw": 342,
+    "nh": 335,
+    "cw": 46,
+    "ch": 72,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 458280,
+    "oversize_x": 2.48
+   },
+   {
+    "src": "034/assets/door_2.png",
+    "nw": 342,
+    "nh": 334,
+    "cw": 46,
+    "ch": 72,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 456912,
+    "oversize_x": 2.48
+   },
+   {
+    "src": "034/assets/door_1.png",
+    "nw": 341,
+    "nh": 334,
+    "cw": 46,
+    "ch": 72,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 455576,
+    "oversize_x": 2.47
+   },
+   {
+    "src": "034/assets/bell.png",
+    "nw": 320,
+    "nh": 339,
+    "cw": 34,
+    "ch": 34,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 433920,
+    "oversize_x": 3.14
+   },
+   {
+    "src": "034/assets/key.png",
+    "nw": 221,
+    "nh": 349,
+    "cw": 24,
+    "ch": 31,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 308516,
+    "oversize_x": 3.07
+   },
+   {
+    "src": "034/assets/guardian.png",
+    "nw": 172,
+    "nh": 330,
+    "cw": 34,
+    "ch": 34,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 227040,
+    "oversize_x": 1.69
+   },
+   {
+    "src": "034/assets/door_5.png",
+    "nw": 141,
+    "nh": 172,
+    "cw": 46,
+    "ch": 72,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 97008,
+    "oversize_x": 1.02
+   }
+  ]
+ },
+ {
+  "id": "pz_plib",
+  "unique_images": 6,
+  "decoded_MB": 1.7,
+  "over_2x": 0,
+  "images": [
+   {
+    "src": "046/assets/torn_strip_1.png",
+    "nw": 520,
+    "nh": 146,
+    "cw": 368,
+    "ch": 53,
+    "kind": "background",
+    "count": 2,
+    "decoded_bytes": 303680,
+    "oversize_x": 0.47
+   },
+   {
+    "src": "046/assets/torn_strip_3.png",
+    "nw": 520,
+    "nh": 146,
+    "cw": 368,
+    "ch": 53,
+    "kind": "background",
+    "count": 2,
+    "decoded_bytes": 303680,
+    "oversize_x": 0.47
+   },
+   {
+    "src": "046/assets/torn_strip_5.png",
+    "nw": 520,
+    "nh": 146,
+    "cw": 368,
+    "ch": 53,
+    "kind": "background",
+    "count": 1,
+    "decoded_bytes": 303680,
+    "oversize_x": 0.47
+   },
+   {
+    "src": "046/assets/torn_strip_2.png",
+    "nw": 520,
+    "nh": 146,
+    "cw": 368,
+    "ch": 53,
+    "kind": "background",
+    "count": 2,
+    "decoded_bytes": 303680,
+    "oversize_x": 0.47
+   },
+   {
+    "src": "046/assets/torn_strip_4.png",
+    "nw": 520,
+    "nh": 146,
+    "cw": 368,
+    "ch": 53,
+    "kind": "background",
+    "count": 1,
+    "decoded_bytes": 303680,
+    "oversize_x": 0.47
+   },
+   {
+    "src": "046/assets/nuha_welcome.png",
+    "nw": 250,
+    "nh": 250,
+    "cw": 71,
+    "ch": 65,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 250000,
+    "oversize_x": 1.17
+   }
+  ]
+ },
+ {
+  "id": "pz_pmirror",
+  "unique_images": 9,
+  "decoded_MB": 1.0,
+  "over_2x": 0,
+  "images": [
+   {
+    "src": "049/assets/rawaa.webp",
+    "nw": 320,
+    "nh": 480,
+    "cw": 54,
+    "ch": 71,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 614400,
+    "oversize_x": 1.98
+   },
+   {
+    "src": "049/assets/emitter.webp",
+    "nw": 126,
+    "nh": 125,
+    "cw": 38,
+    "ch": 38,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 63000,
+    "oversize_x": 1.11
+   },
+   {
+    "src": "049/assets/red.webp",
+    "nw": 123,
+    "nh": 126,
+    "cw": 33,
+    "ch": 33,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 61992,
+    "oversize_x": 1.24
+   },
+   {
+    "src": "049/assets/green.webp",
+    "nw": 121,
+    "nh": 126,
+    "cw": 33,
+    "ch": 33,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 60984,
+    "oversize_x": 1.22
+   },
+   {
+    "src": "049/assets/mirror.webp",
+    "nw": 119,
+    "nh": 126,
+    "cw": 33,
+    "ch": 33,
+    "kind": "img",
+    "count": 6,
+    "decoded_bytes": 59976,
+    "oversize_x": 1.2
+   },
+   {
+    "src": "049/assets/blue.webp",
+    "nw": 119,
+    "nh": 126,
+    "cw": 33,
+    "ch": 33,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 59976,
+    "oversize_x": 1.2
+   },
+   {
+    "src": "049/assets/gem_red.webp",
+    "nw": 75,
+    "nh": 126,
+    "cw": 33,
+    "ch": 33,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 37800,
+    "oversize_x": 0.76
+   },
+   {
+    "src": "049/assets/gem_blue.webp",
+    "nw": 75,
+    "nh": 126,
+    "cw": 33,
+    "ch": 33,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 37800,
+    "oversize_x": 0.76
+   },
+   {
+    "src": "049/assets/gem_green.webp",
+    "nw": 75,
+    "nh": 126,
+    "cw": 33,
+    "ch": 33,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 37800,
+    "oversize_x": 0.76
+   }
+  ]
+ },
+ {
+  "id": "pz_pgarden",
+  "unique_images": 10,
+  "decoded_MB": 8.9,
+  "over_2x": 3,
+  "images": [
+   {
+    "src": "039/assets/leader.png",
+    "nw": 1024,
+    "nh": 1536,
+    "cw": 53,
+    "ch": 76,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 6291456,
+    "oversize_x": 6.44
+   },
+   {
+    "src": "039/assets/fountain.png",
+    "nw": 592,
+    "nh": 477,
+    "cw": 56,
+    "ch": 49,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 1129536,
+    "oversize_x": 3.52
+   },
+   {
+    "src": "039/assets/flower_red.png",
+    "nw": 278,
+    "nh": 240,
+    "cw": 47,
+    "ch": 38,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 266880,
+    "oversize_x": 1.97
+   },
+   {
+    "src": "039/assets/flower_white.png",
+    "nw": 275,
+    "nh": 237,
+    "cw": 47,
+    "ch": 38,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 260700,
+    "oversize_x": 1.95
+   },
+   {
+    "src": "039/assets/flower_purple.png",
+    "nw": 269,
+    "nh": 241,
+    "cw": 47,
+    "ch": 38,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 259316,
+    "oversize_x": 1.91
+   },
+   {
+    "src": "039/assets/flower_gold.png",
+    "nw": 270,
+    "nh": 236,
+    "cw": 47,
+    "ch": 38,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 254880,
+    "oversize_x": 1.91
+   },
+   {
+    "src": "039/assets/flower_pink.png",
+    "nw": 265,
+    "nh": 236,
+    "cw": 47,
+    "ch": 38,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 250160,
+    "oversize_x": 1.88
+   },
+   {
+    "src": "039/assets/channel_dry.png",
+    "nw": 306,
+    "nh": 196,
+    "cw": 122,
+    "ch": 106,
+    "kind": "img",
+    "count": 22,
+    "decoded_bytes": 239904,
+    "oversize_x": 0.84
+   },
+   {
+    "src": "039/assets/channel_wet.png",
+    "nw": 297,
+    "nh": 201,
+    "cw": 90,
+    "ch": 168,
+    "kind": "img",
+    "count": 3,
+    "decoded_bytes": 238788,
+    "oversize_x": 1.1
+   },
+   {
+    "src": "039/assets/valve.png",
+    "nw": 231,
+    "nh": 188,
+    "cw": 29,
+    "ch": 24,
+    "kind": "img",
+    "count": 11,
+    "decoded_bytes": 173712,
+    "oversize_x": 2.66
+   }
+  ]
+ },
+ {
+  "id": "pz_pqueen",
+  "unique_images": 5,
+  "decoded_MB": 1.0,
+  "over_2x": 0,
+  "images": [
+   {
+    "src": "051/assets/royal_mirror_grand.png",
+    "nw": 277,
+    "nh": 420,
+    "cw": 368,
+    "ch": 410,
+    "kind": "background",
+    "count": 1,
+    "decoded_bytes": 465360,
+    "oversize_x": 0.25
+   },
+   {
+    "src": "051/assets/nuha_welcome.png",
+    "nw": 250,
+    "nh": 250,
+    "cw": 54,
+    "ch": 73,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 250000,
+    "oversize_x": 1.54
+   },
+   {
+    "src": "051/assets/purple_gem_tile.png",
+    "nw": 179,
+    "nh": 180,
+    "cw": 42,
+    "ch": 42,
+    "kind": "img",
+    "count": 4,
+    "decoded_bytes": 128880,
+    "oversize_x": 1.42
+   },
+   {
+    "src": "051/assets/cream_mirror_tile.png",
+    "nw": 160,
+    "nh": 160,
+    "cw": 42,
+    "ch": 42,
+    "kind": "img",
+    "count": 20,
+    "decoded_bytes": 102400,
+    "oversize_x": 1.27
+   },
+   {
+    "src": "051/assets/mirror_axis_divider.png",
+    "nw": 55,
+    "nh": 300,
+    "cw": 13,
+    "ch": 44,
+    "kind": "background",
+    "count": 6,
+    "decoded_bytes": 66000,
+    "oversize_x": 1.41
+   }
+  ]
+ },
+ {
+  "id": "pz_parm",
+  "unique_images": 4,
+  "decoded_MB": 6.5,
+  "over_2x": 1,
+  "images": [
+   {
+    "src": "033/assets/ceramic-astra2.png",
+    "nw": 1536,
+    "nh": 1024,
+    "cw": 31,
+    "ch": 56,
+    "kind": "background",
+    "count": 19,
+    "decoded_bytes": 6291456,
+    "oversize_x": 16.52
+   },
+   {
+    "src": "033/assets/nuha_full.png",
+    "nw": 166,
+    "nh": 250,
+    "cw": 54,
+    "ch": 76,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 166000,
+    "oversize_x": 1.02
+   },
+   {
+    "src": "033/assets/cell_blocked_stone.png",
+    "nw": 200,
+    "nh": 200,
+    "cw": 72,
+    "ch": 72,
+    "kind": "img",
+    "count": 6,
+    "decoded_bytes": 160000,
+    "oversize_x": 0.93
+   },
+   {
+    "src": "033/assets/cell_recess_slot.png",
+    "nw": 200,
+    "nh": 200,
+    "cw": 72,
+    "ch": 72,
+    "kind": "img",
+    "count": 19,
+    "decoded_bytes": 160000,
+    "oversize_x": 0.93
+   }
+  ]
+ },
+ {
+  "id": "pz_pjail",
+  "unique_images": 13,
+  "decoded_MB": 5.3,
+  "over_2x": 6,
+  "images": [
+   {
+    "src": "043/assets/event2.webp",
+    "nw": 497,
+    "nh": 486,
+    "cw": 38,
+    "ch": 29,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 966168,
+    "oversize_x": 4.36
+   },
+   {
+    "src": "043/assets/event5.webp",
+    "nw": 499,
+    "nh": 453,
+    "cw": 38,
+    "ch": 29,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 904188,
+    "oversize_x": 4.38
+   },
+   {
+    "src": "043/assets/event1.webp",
+    "nw": 464,
+    "nh": 343,
+    "cw": 38,
+    "ch": 29,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 636608,
+    "oversize_x": 4.07
+   },
+   {
+    "src": "043/assets/hero.webp",
+    "nw": 320,
+    "nh": 480,
+    "cw": 54,
+    "ch": 76,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 614400,
+    "oversize_x": 1.98
+   },
+   {
+    "src": "043/assets/event0.webp",
+    "nw": 360,
+    "nh": 347,
+    "cw": 34,
+    "ch": 29,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 499680,
+    "oversize_x": 3.53
+   },
+   {
+    "src": "043/assets/event4.webp",
+    "nw": 360,
+    "nh": 345,
+    "cw": 38,
+    "ch": 29,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 496800,
+    "oversize_x": 3.16
+   },
+   {
+    "src": "043/assets/event3.webp",
+    "nw": 239,
+    "nh": 285,
+    "cw": 38,
+    "ch": 29,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 272460,
+    "oversize_x": 2.1
+   },
+   {
+    "src": "043/assets/witness5.webp",
+    "nw": 210,
+    "nh": 256,
+    "cw": 37,
+    "ch": 44,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 215040,
+    "oversize_x": 1.89
+   },
+   {
+    "src": "043/assets/witness0.webp",
+    "nw": 189,
+    "nh": 256,
+    "cw": 38,
+    "ch": 44,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 193536,
+    "oversize_x": 1.66
+   },
+   {
+    "src": "043/assets/witness3.webp",
+    "nw": 188,
+    "nh": 256,
+    "cw": 38,
+    "ch": 44,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 192512,
+    "oversize_x": 1.65
+   },
+   {
+    "src": "043/assets/witness4.webp",
+    "nw": 187,
+    "nh": 256,
+    "cw": 38,
+    "ch": 44,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 191488,
+    "oversize_x": 1.64
+   },
+   {
+    "src": "043/assets/witness1.webp",
+    "nw": 186,
+    "nh": 256,
+    "cw": 38,
+    "ch": 44,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 190464,
+    "oversize_x": 1.63
+   }
+  ]
+ },
+ {
+  "id": "pz_pobs",
+  "unique_images": 5,
+  "decoded_MB": 6.5,
+  "over_2x": 0,
+  "images": [
+   {
+    "src": "050/assets/chart-full-v15.png",
+    "nw": 1254,
+    "nh": 1254,
+    "cw": 368,
+    "ch": 368,
+    "kind": "background",
+    "count": 1,
+    "decoded_bytes": 6290064,
+    "oversize_x": 1.14
+   },
+   {
+    "src": "050/assets/nuha_welcome.png",
+    "nw": 250,
+    "nh": 250,
+    "cw": 54,
+    "ch": 71,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 250000,
+    "oversize_x": 1.54
+   },
+   {
+    "src": "050/assets/star_gold_glow.png",
+    "nw": 160,
+    "nh": 160,
+    "cw": 37,
+    "ch": 37,
+    "kind": "img",
+    "count": 7,
+    "decoded_bytes": 102400,
+    "oversize_x": 1.44
+   },
+   {
+    "src": "050/assets/star_blue_glow.png",
+    "nw": 159,
+    "nh": 160,
+    "cw": 35,
+    "ch": 35,
+    "kind": "img",
+    "count": 7,
+    "decoded_bytes": 101760,
+    "oversize_x": 1.51
+   },
+   {
+    "src": "050/assets/copper_corner_grip.png",
+    "nw": 159,
+    "nh": 160,
+    "cw": 42,
+    "ch": 42,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 101760,
+    "oversize_x": 1.26
+   }
+  ]
+ },
+ {
+  "id": "pz_peng",
+  "unique_images": 7,
+  "decoded_MB": 8.8,
+  "over_2x": 2,
+  "images": [
+   {
+    "src": "038/assets/leader.png",
+    "nw": 1024,
+    "nh": 1536,
+    "cw": 53,
+    "ch": 67,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 6291456,
+    "oversize_x": 6.44
+   },
+   {
+    "src": "038/assets/sky.webp",
+    "nw": 505,
+    "nh": 485,
+    "cw": 123,
+    "ch": 123,
+    "kind": "background",
+    "count": 2,
+    "decoded_bytes": 979700,
+    "oversize_x": 1.37
+   },
+   {
+    "src": "038/assets/workbench.webp",
+    "nw": 900,
+    "nh": 265,
+    "cw": 365,
+    "ch": 22,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 954000,
+    "oversize_x": 0.82
+   },
+   {
+    "src": "038/assets/dial.png",
+    "nw": 344,
+    "nh": 348,
+    "cw": 102,
+    "ch": 102,
+    "kind": "img",
+    "count": 4,
+    "decoded_bytes": 478848,
+    "oversize_x": 1.12
+   },
+   {
+    "src": "038/assets/witness.png",
+    "nw": 288,
+    "nh": 390,
+    "cw": 32,
+    "ch": 40,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 449280,
+    "oversize_x": 3.0
+   },
+   {
+    "src": "038/assets/star.png",
+    "nw": 128,
+    "nh": 130,
+    "cw": 25,
+    "ch": 25,
+    "kind": "img",
+    "count": 10,
+    "decoded_bytes": 66560,
+    "oversize_x": 1.71
+   },
+   {
+    "src": "038/assets/hand.png",
+    "nw": 62,
+    "nh": 158,
+    "cw": 43,
+    "ch": 43,
+    "kind": "img",
+    "count": 4,
+    "decoded_bytes": 39184,
+    "oversize_x": 0.48
+   }
+  ]
+ },
+ {
+  "id": "pz_pmaze",
+  "unique_images": 3,
+  "decoded_MB": 6.6,
+  "over_2x": 1,
+  "images": [
+   {
+    "src": "048/assets/room-atlas-astra2.png",
+    "nw": 2172,
+    "nh": 724,
+    "cw": 61,
+    "ch": 61,
+    "kind": "background",
+    "count": 36,
+    "decoded_bytes": 6290112,
+    "oversize_x": 11.87
+   },
+   {
+    "src": "048/assets/ward.webp",
+    "nw": 320,
+    "nh": 480,
+    "cw": 54,
+    "ch": 71,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 614400,
+    "oversize_x": 1.98
+   },
+   {
+    "src": "048/assets/player.webp",
+    "nw": 84,
+    "nh": 126,
+    "cw": 39,
+    "ch": 39,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 42336,
+    "oversize_x": 0.72
+   }
+  ]
+ },
+ {
+  "id": "pz_pcrypt",
+  "unique_images": 5,
+  "decoded_MB": 7.7,
+  "over_2x": 5,
+  "images": [
+   {
+    "src": "assets/heroines/rawaa_full.png",
+    "nw": 1024,
+    "nh": 1536,
+    "cw": 52,
+    "ch": 78,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 6291456,
+    "oversize_x": 6.56
+   },
+   {
+    "src": "assets/art/stone_engraved.png",
+    "nw": 346,
+    "nh": 337,
+    "cw": 22,
+    "ch": 22,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 466408,
+    "oversize_x": 5.24
+   },
+   {
+    "src": "assets/art/stone_raw.png",
+    "nw": 342,
+    "nh": 338,
+    "cw": 45,
+    "ch": 44,
+    "kind": "img",
+    "count": 50,
+    "decoded_bytes": 462384,
+    "oversize_x": 2.53
+   },
+   {
+    "src": "assets/art/stone_empty.png",
+    "nw": 342,
+    "nh": 337,
+    "cw": 22,
+    "ch": 22,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 461016,
+    "oversize_x": 5.18
+   },
+   {
+    "src": "assets/art/chisel.png",
+    "nw": 345,
+    "nh": 305,
+    "cw": 32,
+    "ch": 32,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 420900,
+    "oversize_x": 3.59
+   }
+  ]
+ },
+ {
+  "id": "pz_pvalve",
+  "unique_images": 6,
+  "decoded_MB": 2.3,
+  "over_2x": 2,
+  "images": [
+   {
+    "src": "005/assets/shell-valve-rotor.png",
+    "nw": 490,
+    "nh": 478,
+    "cw": 63,
+    "ch": 63,
+    "kind": "img",
+    "count": 4,
+    "decoded_bytes": 936880,
+    "oversize_x": 2.59
+   },
+   {
+    "src": "005/assets/water_body_watercolor.png",
+    "nw": 216,
+    "nh": 480,
+    "cw": 89,
+    "ch": 66,
+    "kind": "background",
+    "count": 4,
+    "decoded_bytes": 414720,
+    "oversize_x": 0.81
+   },
+   {
+    "src": "005/assets/shell-valve-pipe.png",
+    "nw": 642,
+    "nh": 161,
+    "cw": 69,
+    "ch": 69,
+    "kind": "background",
+    "count": 4,
+    "decoded_bytes": 413448,
+    "oversize_x": 3.1
+   },
+   {
+    "src": "005/assets/copper_pedestal.png",
+    "nw": 276,
+    "nh": 228,
+    "cw": 91,
+    "ch": 23,
+    "kind": "img",
+    "count": 4,
+    "decoded_bytes": 251712,
+    "oversize_x": 1.01
+   },
+   {
+    "src": "005/assets/rawaa_welcome.png",
+    "nw": 250,
+    "nh": 246,
+    "cw": 44,
+    "ch": 58,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 246000,
+    "oversize_x": 1.89
+   },
+   {
+    "src": "005/assets/copper_dome_cap.png",
+    "nw": 270,
+    "nh": 156,
+    "cw": 91,
+    "ch": 25,
+    "kind": "img",
+    "count": 4,
+    "decoded_bytes": 168480,
+    "oversize_x": 0.99
+   }
+  ]
+ },
+ {
+  "id": "pz_plast",
+  "unique_images": 7,
+  "decoded_MB": 1.7,
+  "over_2x": 0,
+  "images": [
+   {
+    "src": "044/assets/rawaa.webp",
+    "nw": 320,
+    "nh": 480,
+    "cw": 54,
+    "ch": 76,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 614400,
+    "oversize_x": 1.98
+   },
+   {
+    "src": "044/assets/witness5.webp",
+    "nw": 210,
+    "nh": 256,
+    "cw": 51,
+    "ch": 65,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 215040,
+    "oversize_x": 1.37
+   },
+   {
+    "src": "044/assets/witness0.webp",
+    "nw": 189,
+    "nh": 256,
+    "cw": 48,
+    "ch": 65,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 193536,
+    "oversize_x": 1.31
+   },
+   {
+    "src": "044/assets/witness3.webp",
+    "nw": 188,
+    "nh": 256,
+    "cw": 48,
+    "ch": 65,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 192512,
+    "oversize_x": 1.31
+   },
+   {
+    "src": "044/assets/witness4.webp",
+    "nw": 187,
+    "nh": 256,
+    "cw": 48,
+    "ch": 65,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 191488,
+    "oversize_x": 1.3
+   },
+   {
+    "src": "044/assets/witness1.webp",
+    "nw": 186,
+    "nh": 256,
+    "cw": 47,
+    "ch": 65,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 190464,
+    "oversize_x": 1.32
+   },
+   {
+    "src": "044/assets/witness2.webp",
+    "nw": 186,
+    "nh": 256,
+    "cw": 51,
+    "ch": 65,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 190464,
+    "oversize_x": 1.22
+   }
+  ]
+ },
+ {
+  "id": "pz_pdragon",
+  "unique_images": 13,
+  "decoded_MB": 11.4,
+  "over_2x": 6,
+  "images": [
+   {
+    "src": "assets/heroines/ward_full.png",
+    "nw": 1024,
+    "nh": 1536,
+    "cw": 52,
+    "ch": 78,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 6291456,
+    "oversize_x": 6.56
+   },
+   {
+    "src": "assets/art/dragon_5.png",
+    "nw": 449,
+    "nh": 492,
+    "cw": 52,
+    "ch": 41,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 883632,
+    "oversize_x": 2.88
+   },
+   {
+    "src": "assets/art/dragon_2.png",
+    "nw": 441,
+    "nh": 485,
+    "cw": 52,
+    "ch": 41,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 855540,
+    "oversize_x": 2.83
+   },
+   {
+    "src": "assets/art/dragon_3.png",
+    "nw": 428,
+    "nh": 498,
+    "cw": 52,
+    "ch": 41,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 852576,
+    "oversize_x": 2.74
+   },
+   {
+    "src": "assets/art/dragon_4.png",
+    "nw": 426,
+    "nh": 496,
+    "cw": 52,
+    "ch": 41,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 845184,
+    "oversize_x": 2.73
+   },
+   {
+    "src": "assets/art/dragon_0.png",
+    "nw": 422,
+    "nh": 487,
+    "cw": 118,
+    "ch": 136,
+    "kind": "img",
+    "count": 2,
+    "decoded_bytes": 822056,
+    "oversize_x": 1.19
+   },
+   {
+    "src": "assets/art/dragon_1.png",
+    "nw": 414,
+    "nh": 479,
+    "cw": 52,
+    "ch": 41,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 793224,
+    "oversize_x": 2.65
+   },
+   {
+    "src": "assets/art/rune_5.png",
+    "nw": 166,
+    "nh": 159,
+    "cw": 36,
+    "ch": 36,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 105576,
+    "oversize_x": 1.54
+   },
+   {
+    "src": "assets/art/rune_4.png",
+    "nw": 161,
+    "nh": 159,
+    "cw": 36,
+    "ch": 36,
+    "kind": "img",
+    "count": 3,
+    "decoded_bytes": 102396,
+    "oversize_x": 1.49
+   },
+   {
+    "src": "assets/art/rune_3.png",
+    "nw": 159,
+    "nh": 159,
+    "cw": 36,
+    "ch": 36,
+    "kind": "img",
+    "count": 3,
+    "decoded_bytes": 101124,
+    "oversize_x": 1.47
+   },
+   {
+    "src": "assets/art/rune_1.png",
+    "nw": 160,
+    "nh": 157,
+    "cw": 36,
+    "ch": 36,
+    "kind": "img",
+    "count": 3,
+    "decoded_bytes": 100480,
+    "oversize_x": 1.48
+   },
+   {
+    "src": "assets/art/rune_2.png",
+    "nw": 160,
+    "nh": 157,
+    "cw": 36,
+    "ch": 36,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 100480,
+    "oversize_x": 1.48
+   }
+  ]
+ },
+ {
+  "id": "pz_phall",
+  "unique_images": 3,
+  "decoded_MB": 6.5,
+  "over_2x": 2,
+  "images": [
+   {
+    "src": "040/assets/thrones-v15.png",
+    "nw": 2172,
+    "nh": 724,
+    "cw": 54,
+    "ch": 98,
+    "kind": "background",
+    "count": 7,
+    "decoded_bytes": 6290112,
+    "oversize_x": 13.41
+   },
+   {
+    "src": "040/assets/dial.png",
+    "nw": 300,
+    "nh": 380,
+    "cw": 44,
+    "ch": 44,
+    "kind": "img",
+    "count": 7,
+    "decoded_bytes": 456000,
+    "oversize_x": 2.27
+   },
+   {
+    "src": "040/assets/leader.png",
+    "nw": 136,
+    "nh": 220,
+    "cw": 53,
+    "ch": 76,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 119680,
+    "oversize_x": 0.86
+   }
+  ]
+ },
+ {
+  "id": "pz_pheart",
+  "unique_images": 10,
+  "decoded_MB": 8.6,
+  "over_2x": 6,
+  "images": [
+   {
+    "src": "041/assets/hero.png",
+    "nw": 1024,
+    "nh": 1536,
+    "cw": 54,
+    "ch": 76,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 6291456,
+    "oversize_x": 6.32
+   },
+   {
+    "src": "041/assets/fulcrum.png",
+    "nw": 328,
+    "nh": 307,
+    "cw": 83,
+    "ch": 136,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 402784,
+    "oversize_x": 1.32
+   },
+   {
+    "src": "041/assets/crown.png",
+    "nw": 343,
+    "nh": 273,
+    "cw": 44,
+    "ch": 35,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 374556,
+    "oversize_x": 2.6
+   },
+   {
+    "src": "041/assets/amulet.png",
+    "nw": 312,
+    "nh": 296,
+    "cw": 44,
+    "ch": 42,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 369408,
+    "oversize_x": 2.36
+   },
+   {
+    "src": "041/assets/gear.png",
+    "nw": 301,
+    "nh": 302,
+    "cw": 44,
+    "ch": 44,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 363608,
+    "oversize_x": 2.28
+   },
+   {
+    "src": "041/assets/ring.png",
+    "nw": 291,
+    "nh": 294,
+    "cw": 44,
+    "ch": 44,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 342216,
+    "oversize_x": 2.2
+   },
+   {
+    "src": "041/assets/seal.png",
+    "nw": 222,
+    "nh": 332,
+    "cw": 44,
+    "ch": 44,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 294816,
+    "oversize_x": 1.68
+   },
+   {
+    "src": "041/assets/key.png",
+    "nw": 180,
+    "nh": 315,
+    "cw": 44,
+    "ch": 44,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 226800,
+    "oversize_x": 1.36
+   },
+   {
+    "src": "041/assets/beam_reference.png",
+    "nw": 434,
+    "nh": 125,
+    "cw": 363,
+    "ch": 105,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 217000,
+    "oversize_x": 0.4
+   },
+   {
+    "src": "041/assets/hook.png",
+    "nw": 141,
+    "nh": 291,
+    "cw": 20,
+    "ch": 23,
+    "kind": "img",
+    "count": 8,
+    "decoded_bytes": 164124,
+    "oversize_x": 2.35
+   }
+  ]
+ },
+ {
+  "id": "pz_aarch",
+  "unique_images": 3,
+  "decoded_MB": 13.5,
+  "over_2x": 2,
+  "images": [
+   {
+    "src": "013/assets/boat.png",
+    "nw": 1536,
+    "nh": 1024,
+    "cw": 38,
+    "ch": 27,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 6291456,
+    "oversize_x": 13.47
+   },
+   {
+    "src": "013/assets/ledger-page.png",
+    "nw": 1086,
+    "nh": 1448,
+    "cw": 361,
+    "ch": 312,
+    "kind": "background",
+    "count": 1,
+    "decoded_bytes": 6290112,
+    "oversize_x": 1.0
+   },
+   {
+    "src": "013/assets/leader.png",
+    "nw": 627,
+    "nh": 627,
+    "cw": 69,
+    "ch": 69,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 1572516,
+    "oversize_x": 3.03
+   }
+  ]
+ },
+ {
+  "id": "pz_aport",
+  "unique_images": 3,
+  "decoded_MB": 13.5,
+  "over_2x": 2,
+  "images": [
+   {
+    "src": "007/assets/leader.png",
+    "nw": 1024,
+    "nh": 1536,
+    "cw": 44,
+    "ch": 58,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 6291456,
+    "oversize_x": 7.76
+   },
+   {
+    "src": "007/assets/boat.png",
+    "nw": 1536,
+    "nh": 1024,
+    "cw": 44,
+    "ch": 38,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 6291456,
+    "oversize_x": 11.64
+   },
+   {
+    "src": "007/assets/harbor-water.png",
+    "nw": 627,
+    "nh": 627,
+    "cw": 359,
+    "ch": 140,
+    "kind": "background",
+    "count": 1,
+    "decoded_bytes": 1572516,
+    "oversize_x": 0.58
+   }
+  ]
+ },
+ {
+  "id": "pz_alight",
+  "unique_images": 2,
+  "decoded_MB": 7.5,
+  "over_2x": 1,
+  "images": [
+   {
+    "src": "012/assets/lens.png",
+    "nw": 1254,
+    "nh": 1254,
+    "cw": 278,
+    "ch": 278,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 6290064,
+    "oversize_x": 1.5
+   },
+   {
+    "src": "012/assets/leader.png",
+    "nw": 627,
+    "nh": 627,
+    "cw": 69,
+    "ch": 69,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 1572516,
+    "oversize_x": 3.03
+   }
+  ]
+ },
+ {
+  "id": "pz_acur",
+  "unique_images": 7,
+  "decoded_MB": 42.0,
+  "over_2x": 6,
+  "images": [
+   {
+    "src": "015/assets/wreck.png",
+    "nw": 1536,
+    "nh": 1024,
+    "cw": 38,
+    "ch": 42,
+    "kind": "img",
+    "count": 2,
+    "decoded_bytes": 6291456,
+    "oversize_x": 13.47
+   },
+   {
+    "src": "015/assets/chest.png",
+    "nw": 1536,
+    "nh": 1024,
+    "cw": 40,
+    "ch": 40,
+    "kind": "img",
+    "count": 2,
+    "decoded_bytes": 6291456,
+    "oversize_x": 12.8
+   },
+   {
+    "src": "015/assets/coast.png",
+    "nw": 724,
+    "nh": 2172,
+    "cw": 43,
+    "ch": 292,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 6290112,
+    "oversize_x": 5.61
+   },
+   {
+    "src": "015/assets/water.png",
+    "nw": 1254,
+    "nh": 1254,
+    "cw": 276,
+    "ch": 292,
+    "kind": "background",
+    "count": 1,
+    "decoded_bytes": 6290064,
+    "oversize_x": 1.51
+   },
+   {
+    "src": "015/assets/anchor.png",
+    "nw": 1263,
+    "nh": 1245,
+    "cw": 40,
+    "ch": 40,
+    "kind": "img",
+    "count": 2,
+    "decoded_bytes": 6289740,
+    "oversize_x": 10.53
+   },
+   {
+    "src": "015/assets/jar.png",
+    "nw": 1263,
+    "nh": 1245,
+    "cw": 40,
+    "ch": 40,
+    "kind": "img",
+    "count": 2,
+    "decoded_bytes": 6289740,
+    "oversize_x": 10.53
+   },
+   {
+    "src": "015/assets/bell.png",
+    "nw": 1278,
+    "nh": 1230,
+    "cw": 40,
+    "ch": 40,
+    "kind": "img",
+    "count": 2,
+    "decoded_bytes": 6287760,
+    "oversize_x": 10.65
+   }
+  ]
+ },
+ {
+  "id": "pz_ashell",
+  "unique_images": 2,
+  "decoded_MB": 12.0,
+  "over_2x": 2,
+  "images": [
+   {
+    "src": "021/assets/ward_full.png",
+    "nw": 1024,
+    "nh": 1536,
+    "cw": 41,
+    "ch": 56,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 6291456,
+    "oversize_x": 8.33
+   },
+   {
+    "src": "021/assets/shells-light.png",
+    "nw": 1536,
+    "nh": 1024,
+    "cw": 60,
+    "ch": 54,
+    "kind": "background",
+    "count": 5,
+    "decoded_bytes": 6291456,
+    "oversize_x": 8.53
+   }
+  ]
+ },
+ {
+  "id": "pz_aroot",
+  "unique_images": 5,
+  "decoded_MB": 9.1,
+  "over_2x": 2,
+  "images": [
+   {
+    "src": "019/assets/ward_full.png",
+    "nw": 1024,
+    "nh": 1536,
+    "cw": 41,
+    "ch": 56,
+    "kind": "img",
+    "count": 2,
+    "decoded_bytes": 6291456,
+    "oversize_x": 8.33
+   },
+   {
+    "src": "019/assets/mangrove-water.png",
+    "nw": 883,
+    "nh": 440,
+    "cw": 361,
+    "ch": 363,
+    "kind": "background",
+    "count": 1,
+    "decoded_bytes": 1554080,
+    "oversize_x": 0.82
+   },
+   {
+    "src": "019/assets/living-root-long.png",
+    "nw": 861,
+    "nh": 212,
+    "cw": 309,
+    "ch": 40,
+    "kind": "img",
+    "count": 5,
+    "decoded_bytes": 730128,
+    "oversize_x": 0.93
+   },
+   {
+    "src": "019/assets/mangrove-bank.png",
+    "nw": 866,
+    "nh": 161,
+    "cw": 361,
+    "ch": 45,
+    "kind": "background",
+    "count": 2,
+    "decoded_bytes": 557704,
+    "oversize_x": 0.8
+   },
+   {
+    "src": "019/assets/living-root-short.png",
+    "nw": 319,
+    "nh": 359,
+    "cw": 52,
+    "ch": 40,
+    "kind": "img",
+    "count": 5,
+    "decoded_bytes": 458084,
+    "oversize_x": 2.04
+   }
+  ]
+ },
+ {
+  "id": "pz_aring",
+  "unique_images": 2,
+  "decoded_MB": 11.6,
+  "over_2x": 1,
+  "images": [
+   {
+    "src": "018/assets/rawaa.png",
+    "nw": 1254,
+    "nh": 1254,
+    "cw": 62,
+    "ch": 62,
+    "kind": "background",
+    "count": 1,
+    "decoded_bytes": 6290064,
+    "oversize_x": 6.74
+   },
+   {
+    "src": "018/assets/tree.png",
+    "nw": 2130,
+    "nh": 685,
+    "cw": 361,
+    "ch": 93,
+    "kind": "background",
+    "count": 1,
+    "decoded_bytes": 5836200,
+    "oversize_x": 1.97
+   }
+  ]
+ },
+ {
+  "id": "pz_ashade",
+  "unique_images": 3,
+  "decoded_MB": 7.9,
+  "over_2x": 2,
+  "images": [
+   {
+    "src": "020/assets/ward_full.png",
+    "nw": 1024,
+    "nh": 1536,
+    "cw": 41,
+    "ch": 56,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 6291456,
+    "oversize_x": 8.33
+   },
+   {
+    "src": "020/assets/painted-sandstone.png",
+    "nw": 627,
+    "nh": 627,
+    "cw": 361,
+    "ch": 361,
+    "kind": "background",
+    "count": 1,
+    "decoded_bytes": 1572516,
+    "oversize_x": 0.58
+   },
+   {
+    "src": "020/assets/painted-pillar.png",
+    "nw": 200,
+    "nh": 517,
+    "cw": 25,
+    "ch": 39,
+    "kind": "img",
+    "count": 6,
+    "decoded_bytes": 413600,
+    "oversize_x": 2.67
+   }
+  ]
+ },
+ {
+  "id": "pz_aswarm",
+  "unique_images": 3,
+  "decoded_MB": 18.0,
+  "over_2x": 3,
+  "images": [
+   {
+    "src": "024/assets/bird-tracks-r05.png",
+    "nw": 1774,
+    "nh": 887,
+    "cw": 47,
+    "ch": 47,
+    "kind": "background",
+    "count": 2,
+    "decoded_bytes": 6294152,
+    "oversize_x": 12.58
+   },
+   {
+    "src": "024/assets/ward_full.png",
+    "nw": 1024,
+    "nh": 1536,
+    "cw": 41,
+    "ch": 56,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 6291456,
+    "oversize_x": 8.33
+   },
+   {
+    "src": "024/assets/excavation-atlas.png",
+    "nw": 1536,
+    "nh": 1024,
+    "cw": 40,
+    "ch": 40,
+    "kind": "background",
+    "count": 36,
+    "decoded_bytes": 6291456,
+    "oversize_x": 12.8
+   }
+  ]
+ },
+ {
+  "id": "pz_aecho",
+  "unique_images": 3,
+  "decoded_MB": 18.0,
+  "over_2x": 3,
+  "images": [
+   {
+    "src": "016/assets/rock.png",
+    "nw": 1536,
+    "nh": 1024,
+    "cw": 40,
+    "ch": 40,
+    "kind": "img",
+    "count": 12,
+    "decoded_bytes": 6291456,
+    "oversize_x": 12.8
+   },
+   {
+    "src": "016/assets/listener.png",
+    "nw": 1208,
+    "nh": 1302,
+    "cw": 40,
+    "ch": 40,
+    "kind": "img",
+    "count": 3,
+    "decoded_bytes": 6291264,
+    "oversize_x": 10.07
+   },
+   {
+    "src": "016/assets/floor.png",
+    "nw": 1254,
+    "nh": 1254,
+    "cw": 44,
+    "ch": 44,
+    "kind": "background",
+    "count": 52,
+    "decoded_bytes": 6290064,
+    "oversize_x": 9.5
+   }
+  ]
+ },
+ {
+  "id": "pz_avsong",
+  "unique_images": 2,
+  "decoded_MB": 12.0,
+  "over_2x": 2,
+  "images": [
+   {
+    "src": "025/assets/ward_full.png",
+    "nw": 1024,
+    "nh": 1536,
+    "cw": 41,
+    "ch": 56,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 6291456,
+    "oversize_x": 8.33
+   },
+   {
+    "src": "025/assets/valley-atlas.png",
+    "nw": 1536,
+    "nh": 1024,
+    "cw": 91,
+    "ch": 47,
+    "kind": "background",
+    "count": 3,
+    "decoded_bytes": 6291456,
+    "oversize_x": 5.63
+   }
+  ]
+ },
+ {
+  "id": "pz_agiant",
+  "unique_images": 4,
+  "decoded_MB": 18.0,
+  "over_2x": 2,
+  "images": [
+   {
+    "src": "009/assets/leader.png",
+    "nw": 1024,
+    "nh": 1536,
+    "cw": 44,
+    "ch": 44,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 6291456,
+    "oversize_x": 7.76
+   },
+   {
+    "src": "009/assets/pond.png",
+    "nw": 1254,
+    "nh": 1254,
+    "cw": 42,
+    "ch": 42,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 6290064,
+    "oversize_x": 9.95
+   },
+   {
+    "src": "009/assets/grass.png",
+    "nw": 1254,
+    "nh": 1254,
+    "cw": 327,
+    "ch": 327,
+    "kind": "background",
+    "count": 1,
+    "decoded_bytes": 6290064,
+    "oversize_x": 1.28
+   },
+   {
+    "src": "009/assets/wide-foot.png",
+    "nw": 89,
+    "nh": 126,
+    "cw": 22,
+    "ch": 31,
+    "kind": "img",
+    "count": 4,
+    "decoded_bytes": 44856,
+    "oversize_x": 1.35
+   }
+  ]
+ },
+ {
+  "id": "pz_aherd",
+  "unique_images": 3,
+  "decoded_MB": 18.0,
+  "over_2x": 2,
+  "images": [
+   {
+    "src": "010/assets/giant.png",
+    "nw": 1280,
+    "nh": 1229,
+    "cw": 40,
+    "ch": 40,
+    "kind": "img",
+    "count": 7,
+    "decoded_bytes": 6292480,
+    "oversize_x": 10.67
+   },
+   {
+    "src": "010/assets/leader.png",
+    "nw": 1024,
+    "nh": 1536,
+    "cw": 44,
+    "ch": 59,
+    "kind": "img",
+    "count": 2,
+    "decoded_bytes": 6291456,
+    "oversize_x": 7.76
+   },
+   {
+    "src": "010/assets/grass.png",
+    "nw": 1254,
+    "nh": 1254,
+    "cw": 341,
+    "ch": 341,
+    "kind": "background",
+    "count": 1,
+    "decoded_bytes": 6290064,
+    "oversize_x": 1.23
+   }
+  ]
+ },
+ {
+  "id": "pz_abridge",
+  "unique_images": 3,
+  "decoded_MB": 8.9,
+  "over_2x": 2,
+  "images": [
+   {
+    "src": "006/assets/leader.png",
+    "nw": 1024,
+    "nh": 1536,
+    "cw": 44,
+    "ch": 58,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 6291456,
+    "oversize_x": 7.76
+   },
+   {
+    "src": "006/assets/ravine-organic.png",
+    "nw": 797,
+    "nh": 634,
+    "cw": 359,
+    "ch": 431,
+    "kind": "background",
+    "count": 1,
+    "decoded_bytes": 2021192,
+    "oversize_x": 0.74
+   },
+   {
+    "src": "006/assets/stone-node-organic.png",
+    "nw": 508,
+    "nh": 489,
+    "cw": 56,
+    "ch": 56,
+    "kind": "background",
+    "count": 12,
+    "decoded_bytes": 993648,
+    "oversize_x": 3.02
+   }
+  ]
+ },
+ {
+  "id": "pz_asilent",
+  "unique_images": 2,
+  "decoded_MB": 12.0,
+  "over_2x": 1,
+  "images": [
+   {
+    "src": "022/assets/ward_full.png",
+    "nw": 1024,
+    "nh": 1536,
+    "cw": 41,
+    "ch": 56,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 6291456,
+    "oversize_x": 8.33
+   },
+   {
+    "src": "022/assets/lake.png",
+    "nw": 1024,
+    "nh": 1536,
+    "cw": 361,
+    "ch": 390,
+    "kind": "background",
+    "count": 1,
+    "decoded_bytes": 6291456,
+    "oversize_x": 0.95
+   }
+  ]
+ },
+ {
+  "id": "pz_alayer",
+  "unique_images": 10,
+  "decoded_MB": 29.9,
+  "over_2x": 4,
+  "images": [
+   {
+    "src": "011/assets/mineral-blue.png",
+    "nw": 1254,
+    "nh": 1254,
+    "cw": 46,
+    "ch": 180,
+    "kind": "img",
+    "count": 2,
+    "decoded_bytes": 6290064,
+    "oversize_x": 9.09
+   },
+   {
+    "src": "011/assets/mineral-red.png",
+    "nw": 1254,
+    "nh": 1254,
+    "cw": 46,
+    "ch": 36,
+    "kind": "img",
+    "count": 2,
+    "decoded_bytes": 6290064,
+    "oversize_x": 9.09
+   },
+   {
+    "src": "011/assets/mineral-gold.png",
+    "nw": 1254,
+    "nh": 1254,
+    "cw": 46,
+    "ch": 108,
+    "kind": "img",
+    "count": 2,
+    "decoded_bytes": 6290064,
+    "oversize_x": 9.09
+   },
+   {
+    "src": "assets/heroines/nuha_expressions.png",
+    "nw": 1254,
+    "nh": 1254,
+    "cw": 60,
+    "ch": 60,
+    "kind": "background",
+    "count": 1,
+    "decoded_bytes": 6290064,
+    "oversize_x": 6.97
+   },
+   {
+    "src": "011/assets/organic-layer-marl.png",
+    "nw": 508,
+    "nh": 508,
+    "cw": 359,
+    "ch": 36,
+    "kind": "img",
+    "count": 2,
+    "decoded_bytes": 1032256,
+    "oversize_x": 0.47
+   },
+   {
+    "src": "011/assets/organic-layer-umber.png",
+    "nw": 508,
+    "nh": 508,
+    "cw": 359,
+    "ch": 36,
+    "kind": "img",
+    "count": 2,
+    "decoded_bytes": 1032256,
+    "oversize_x": 0.47
+   },
+   {
+    "src": "011/assets/organic-layer-limestone.png",
+    "nw": 508,
+    "nh": 508,
+    "cw": 359,
+    "ch": 36,
+    "kind": "img",
+    "count": 2,
+    "decoded_bytes": 1032256,
+    "oversize_x": 0.47
+   },
+   {
+    "src": "011/assets/organic-layer-slate.png",
+    "nw": 508,
+    "nh": 508,
+    "cw": 359,
+    "ch": 36,
+    "kind": "img",
+    "count": 2,
+    "decoded_bytes": 1032256,
+    "oversize_x": 0.47
+   },
+   {
+    "src": "011/assets/organic-layer-clay.png",
+    "nw": 508,
+    "nh": 508,
+    "cw": 359,
+    "ch": 36,
+    "kind": "img",
+    "count": 2,
+    "decoded_bytes": 1032256,
+    "oversize_x": 0.47
+   },
+   {
+    "src": "011/assets/organic-layer-sandstone.png",
+    "nw": 508,
+    "nh": 508,
+    "cw": 359,
+    "ch": 36,
+    "kind": "img",
+    "count": 2,
+    "decoded_bytes": 1032256,
+    "oversize_x": 0.47
+   }
+  ]
+ },
+ {
+  "id": "pz_acity",
+  "unique_images": 8,
+  "decoded_MB": 48.0,
+  "over_2x": 8,
+  "images": [
+   {
+    "src": "014/assets/root-sap.png",
+    "nw": 1312,
+    "nh": 1199,
+    "cw": 38,
+    "ch": 34,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 6292352,
+    "oversize_x": 11.51
+   },
+   {
+    "src": "014/assets/light-fungus.png",
+    "nw": 1312,
+    "nh": 1199,
+    "cw": 38,
+    "ch": 34,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 6292352,
+    "oversize_x": 11.51
+   },
+   {
+    "src": "014/assets/root-lanterns.png",
+    "nw": 1312,
+    "nh": 1199,
+    "cw": 38,
+    "ch": 34,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 6292352,
+    "oversize_x": 11.51
+   },
+   {
+    "src": "014/assets/living-water.png",
+    "nw": 1536,
+    "nh": 1024,
+    "cw": 38,
+    "ch": 34,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 6291456,
+    "oversize_x": 13.47
+   },
+   {
+    "src": "014/assets/stone-beetle.png",
+    "nw": 1536,
+    "nh": 1024,
+    "cw": 38,
+    "ch": 34,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 6291456,
+    "oversize_x": 13.47
+   },
+   {
+    "src": "014/assets/hollow-dwellers.png",
+    "nw": 1536,
+    "nh": 1024,
+    "cw": 38,
+    "ch": 34,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 6291456,
+    "oversize_x": 13.47
+   },
+   {
+    "src": "014/assets/dew-moss.png",
+    "nw": 1536,
+    "nh": 1024,
+    "cw": 38,
+    "ch": 34,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 6291456,
+    "oversize_x": 13.47
+   },
+   {
+    "src": "014/assets/mist-bees.png",
+    "nw": 1536,
+    "nh": 1024,
+    "cw": 38,
+    "ch": 34,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 6291456,
+    "oversize_x": 13.47
+   }
+  ]
+ },
+ {
+  "id": "pz_asong",
+  "unique_images": 2,
+  "decoded_MB": 12.0,
+  "over_2x": 2,
+  "images": [
+   {
+    "src": "023/assets/ward_full.png",
+    "nw": 1024,
+    "nh": 1536,
+    "cw": 41,
+    "ch": 56,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 6291456,
+    "oversize_x": 8.33
+   },
+   {
+    "src": "023/assets/whales.png",
+    "nw": 2172,
+    "nh": 724,
+    "cw": 105,
+    "ch": 58,
+    "kind": "background",
+    "count": 12,
+    "decoded_bytes": 6290112,
+    "oversize_x": 6.9
+   }
+  ]
+ },
+ {
+  "id": "pz_aflow",
+  "unique_images": 1,
+  "decoded_MB": 6.0,
+  "over_2x": 1,
+  "images": [
+   {
+    "src": "008/assets/leader.png",
+    "nw": 1024,
+    "nh": 1536,
+    "cw": 41,
+    "ch": 56,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 6291456,
+    "oversize_x": 8.33
+   }
+  ]
+ },
+ {
+  "id": "pz_arelic",
+  "unique_images": 1,
+  "decoded_MB": 6.0,
+  "over_2x": 1,
+  "images": [
+   {
+    "src": "017/assets/records.png",
+    "nw": 1254,
+    "nh": 1254,
+    "cw": 62,
+    "ch": 62,
+    "kind": "background",
+    "count": 6,
+    "decoded_bytes": 6290064,
+    "oversize_x": 6.74
+   }
+  ]
+ },
+ {
+  "id": "pz_aheart",
+  "unique_images": 3,
+  "decoded_MB": 1.0,
+  "over_2x": 0,
+  "images": [
+   {
+    "src": "002/assets/land.webp",
+    "nw": 320,
+    "nh": 320,
+    "cw": 63,
+    "ch": 63,
+    "kind": "background",
+    "count": 9,
+    "decoded_bytes": 409600,
+    "oversize_x": 1.69
+   },
+   {
+    "src": "002/assets/sea.webp",
+    "nw": 320,
+    "nh": 320,
+    "cw": 63,
+    "ch": 63,
+    "kind": "background",
+    "count": 7,
+    "decoded_bytes": 409600,
+    "oversize_x": 1.69
+   },
+   {
+    "src": "002/assets/leader_welcome.png",
+    "nw": 234,
+    "nh": 250,
+    "cw": 44,
+    "ch": 58,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 234000,
+    "oversize_x": 1.77
+   }
+  ]
+ },
+ {
+  "id": "ml10_01",
+  "unique_images": 4,
+  "decoded_MB": 14.0,
+  "over_2x": 2,
+  "images": [
+   {
+    "src": "05_SEPARATED_ASSETS/ml10_01/lighthouse_lens.png",
+    "nw": 1382,
+    "nh": 1382,
+    "cw": 48,
+    "ch": 48,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 7639696,
+    "oversize_x": 9.6
+   },
+   {
+    "src": "05_SEPARATED_ASSETS/ml10_01/receiver_brass.png",
+    "nw": 1312,
+    "nh": 1199,
+    "cw": 48,
+    "ch": 44,
+    "kind": "img",
+    "count": 5,
+    "decoded_bytes": 6292352,
+    "oversize_x": 9.11
+   },
+   {
+    "src": "ml10_01/character/noha-welcome.webp",
+    "nw": 392,
+    "nh": 437,
+    "cw": 132,
+    "ch": 145,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 685216,
+    "oversize_x": 0.99
+   },
+   {
+    "src": "05_SEPARATED_ASSETS/ml10_01/receiver_glass.webp",
+    "nw": 123,
+    "nh": 124,
+    "cw": 25,
+    "ch": 25,
+    "kind": "img",
+    "count": 5,
+    "decoded_bytes": 61008,
+    "oversize_x": 1.64
+   }
+  ]
+ },
+ {
+  "id": "ml10_02",
+  "unique_images": 10,
+  "decoded_MB": 34.3,
+  "over_2x": 8,
+  "images": [
+   {
+    "src": "05_SEPARATED_ASSETS/ml10_02/station_icon.png",
+    "nw": 1382,
+    "nh": 1382,
+    "cw": 48,
+    "ch": 48,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 7639696,
+    "oversize_x": 9.6
+   },
+   {
+    "src": "05_SEPARATED_ASSETS/ml10_02/cargo_message.png",
+    "nw": 1348,
+    "nh": 1167,
+    "cw": 39,
+    "ch": 35,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 6292464,
+    "oversize_x": 11.52
+   },
+   {
+    "src": "05_SEPARATED_ASSETS/ml10_02/raft.png",
+    "nw": 1536,
+    "nh": 1024,
+    "cw": 72,
+    "ch": 43,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 6291456,
+    "oversize_x": 7.11
+   },
+   {
+    "src": "05_SEPARATED_ASSETS/ml10_02/raft_dry.png",
+    "nw": 1536,
+    "nh": 1024,
+    "cw": 60,
+    "ch": 43,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 6291456,
+    "oversize_x": 8.53
+   },
+   {
+    "src": "05_SEPARATED_ASSETS/ml10_02/raft_narrow.png",
+    "nw": 2172,
+    "nh": 724,
+    "cw": 43,
+    "ch": 43,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 6290112,
+    "oversize_x": 16.84
+   },
+   {
+    "src": "05_SEPARATED_ASSETS/ml10_02/cargo_stone.webp",
+    "nw": 512,
+    "nh": 512,
+    "cw": 39,
+    "ch": 35,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 1048576,
+    "oversize_x": 4.38
+   },
+   {
+    "src": "05_SEPARATED_ASSETS/ml10_02/cargo_lens.webp",
+    "nw": 512,
+    "nh": 512,
+    "cw": 39,
+    "ch": 35,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 1048576,
+    "oversize_x": 4.38
+   },
+   {
+    "src": "ml10_02/character/roaa-welcome.webp",
+    "nw": 337,
+    "nh": 437,
+    "cw": 132,
+    "ch": 145,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 589076,
+    "oversize_x": 0.85
+   },
+   {
+    "src": "05_SEPARATED_ASSETS/ml10_02/empty_boat.webp",
+    "nw": 258,
+    "nh": 360,
+    "cw": 38,
+    "ch": 44,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 371520,
+    "oversize_x": 2.26
+   },
+   {
+    "src": "05_SEPARATED_ASSETS/ml10_02/cargo_seal.webp",
+    "nw": 125,
+    "nh": 126,
+    "cw": 39,
+    "ch": 35,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 63000,
+    "oversize_x": 1.07
+   }
+  ]
+ },
+ {
+  "id": "ml10_03",
+  "unique_images": 8,
+  "decoded_MB": 15.4,
+  "over_2x": 4,
+  "images": [
+   {
+    "src": "05_SEPARATED_ASSETS/ml10_03/station_icon.png",
+    "nw": 1382,
+    "nh": 1382,
+    "cw": 48,
+    "ch": 48,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 7639696,
+    "oversize_x": 9.6
+   },
+   {
+    "src": "05_SEPARATED_ASSETS/ml10_03/landmark_lighthouse.png",
+    "nw": 1254,
+    "nh": 1254,
+    "cw": 40,
+    "ch": 42,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 6290064,
+    "oversize_x": 10.45
+   },
+   {
+    "src": "05_SEPARATED_ASSETS/ml10_03/landmark_archive.webp",
+    "nw": 512,
+    "nh": 512,
+    "cw": 40,
+    "ch": 42,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 1048576,
+    "oversize_x": 4.27
+   },
+   {
+    "src": "ml10_03/character/ward-welcome.webp",
+    "nw": 397,
+    "nh": 437,
+    "cw": 132,
+    "ch": 145,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 693956,
+    "oversize_x": 1.0
+   },
+   {
+    "src": "05_SEPARATED_ASSETS/ml10_03/landmark_bridge.png",
+    "nw": 256,
+    "nh": 256,
+    "cw": 40,
+    "ch": 42,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 262144,
+    "oversize_x": 2.13
+   },
+   {
+    "src": "05_SEPARATED_ASSETS/ml10_03/landmark_store.png",
+    "nw": 128,
+    "nh": 128,
+    "cw": 40,
+    "ch": 42,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 65536,
+    "oversize_x": 1.07
+   },
+   {
+    "src": "05_SEPARATED_ASSETS/ml10_03/landmark_gate.webp",
+    "nw": 126,
+    "nh": 107,
+    "cw": 40,
+    "ch": 42,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 53928,
+    "oversize_x": 1.05
+   },
+   {
+    "src": "05_SEPARATED_ASSETS/ml10_03/landmark_well.webp",
+    "nw": 104,
+    "nh": 126,
+    "cw": 40,
+    "ch": 42,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 52416,
+    "oversize_x": 0.87
+   }
+  ]
+ },
+ {
+  "id": "ml10_04",
+  "unique_images": 6,
+  "decoded_MB": 30.7,
+  "over_2x": 5,
+  "images": [
+   {
+    "src": "05_SEPARATED_ASSETS/ml10_04/balance_stand.png",
+    "nw": 1274,
+    "nh": 1235,
+    "cw": 105,
+    "ch": 105,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 6293560,
+    "oversize_x": 4.04
+   },
+   {
+    "src": "05_SEPARATED_ASSETS/ml10_04/store_edge_arch.png",
+    "nw": 1374,
+    "nh": 1145,
+    "cw": 64,
+    "ch": 50,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 6292920,
+    "oversize_x": 7.16
+   },
+   {
+    "src": "05_SEPARATED_ASSETS/ml10_04/torque_beam.png",
+    "nw": 2172,
+    "nh": 724,
+    "cw": 291,
+    "ch": 80,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 6290112,
+    "oversize_x": 2.49
+   },
+   {
+    "src": "06_ICONS/ml10_04/balance_icon_candidate.png",
+    "nw": 1254,
+    "nh": 1254,
+    "cw": 49,
+    "ch": 49,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 6290064,
+    "oversize_x": 8.53
+   },
+   {
+    "src": "05_SEPARATED_ASSETS/ml10_04/calibration_weight.png",
+    "nw": 1254,
+    "nh": 1254,
+    "cw": 40,
+    "ch": 51,
+    "kind": "img",
+    "count": 6,
+    "decoded_bytes": 6290064,
+    "oversize_x": 10.45
+   },
+   {
+    "src": "05_SEPARATED_ASSETS/characters/noha-welcome.webp",
+    "nw": 392,
+    "nh": 437,
+    "cw": 132,
+    "ch": 110,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 685216,
+    "oversize_x": 0.99
+   }
+  ]
+ },
+ {
+  "id": "ml10_05",
+  "unique_images": 3,
+  "decoded_MB": 12.7,
+  "over_2x": 2,
+  "images": [
+   {
+    "src": "06_ICONS/ml10_05/resonance_icon_candidate.png",
+    "nw": 1254,
+    "nh": 1254,
+    "cw": 49,
+    "ch": 49,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 6290064,
+    "oversize_x": 8.53
+   },
+   {
+    "src": "05_SEPARATED_ASSETS/ml10_05/crystal_record.png",
+    "nw": 1254,
+    "nh": 1254,
+    "cw": 40,
+    "ch": 54,
+    "kind": "img",
+    "count": 6,
+    "decoded_bytes": 6290064,
+    "oversize_x": 10.45
+   },
+   {
+    "src": "05_SEPARATED_ASSETS/characters/ward-welcome.webp",
+    "nw": 397,
+    "nh": 437,
+    "cw": 150,
+    "ch": 154,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 693956,
+    "oversize_x": 0.88
+   }
+  ]
+ },
+ {
+  "id": "ml10_06",
+  "unique_images": 3,
+  "decoded_MB": 12.7,
+  "over_2x": 2,
+  "images": [
+   {
+    "src": "06_ICONS/ml10_06/mirrors_icon_candidate.png",
+    "nw": 1254,
+    "nh": 1254,
+    "cw": 49,
+    "ch": 49,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 6290064,
+    "oversize_x": 8.53
+   },
+   {
+    "src": "05_SEPARATED_ASSETS/ml10_06/witness_seal.png",
+    "nw": 1254,
+    "nh": 1254,
+    "cw": 40,
+    "ch": 54,
+    "kind": "img",
+    "count": 6,
+    "decoded_bytes": 6290064,
+    "oversize_x": 10.45
+   },
+   {
+    "src": "05_SEPARATED_ASSETS/characters/noha-welcome.webp",
+    "nw": 392,
+    "nh": 437,
+    "cw": 150,
+    "ch": 154,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 685216,
+    "oversize_x": 0.87
+   }
+  ]
+ },
+ {
+  "id": "ml10_07",
+  "unique_images": 3,
+  "decoded_MB": 14.3,
+  "over_2x": 2,
+  "images": [
+   {
+    "src": "06_ICONS/ml10_07/icon.png",
+    "nw": 1414,
+    "nh": 1414,
+    "cw": 52,
+    "ch": 52,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 7997584,
+    "oversize_x": 9.06
+   },
+   {
+    "src": "05_SEPARATED_ASSETS/ml10_07/task-parchment.png",
+    "nw": 2172,
+    "nh": 724,
+    "cw": 169,
+    "ch": 52,
+    "kind": "background",
+    "count": 8,
+    "decoded_bytes": 6290112,
+    "oversize_x": 4.28
+   },
+   {
+    "src": "05_SEPARATED_ASSETS/characters/ward-welcome.webp",
+    "nw": 397,
+    "nh": 437,
+    "cw": 148,
+    "ch": 148,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 693956,
+    "oversize_x": 0.89
+   }
+  ]
+ },
+ {
+  "id": "ml10_08",
+  "unique_images": 2,
+  "decoded_MB": 8.2,
+  "over_2x": 1,
+  "images": [
+   {
+    "src": "06_ICONS/ml10_08/icon.png",
+    "nw": 1414,
+    "nh": 1414,
+    "cw": 52,
+    "ch": 52,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 7997584,
+    "oversize_x": 9.06
+   },
+   {
+    "src": "05_SEPARATED_ASSETS/characters/roaa-welcome.webp",
+    "nw": 337,
+    "nh": 437,
+    "cw": 148,
+    "ch": 148,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 589076,
+    "oversize_x": 0.76
+   }
+  ]
+ },
+ {
+  "id": "ml10_09",
+  "unique_images": 2,
+  "decoded_MB": 8.3,
+  "over_2x": 1,
+  "images": [
+   {
+    "src": "06_ICONS/ml10_09/icon.png",
+    "nw": 1414,
+    "nh": 1414,
+    "cw": 52,
+    "ch": 52,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 7997584,
+    "oversize_x": 9.06
+   },
+   {
+    "src": "05_SEPARATED_ASSETS/characters/ward-welcome.webp",
+    "nw": 397,
+    "nh": 437,
+    "cw": 148,
+    "ch": 148,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 693956,
+    "oversize_x": 0.89
+   }
+  ]
+ },
+ {
+  "id": "ml10_10",
+  "unique_images": 2,
+  "decoded_MB": 1.7,
+  "over_2x": 0,
+  "images": [
+   {
+    "src": "05_SEPARATED_ASSETS/board/relay.webp",
+    "nw": 512,
+    "nh": 512,
+    "cw": 130,
+    "ch": 54,
+    "kind": "background",
+    "count": 10,
+    "decoded_bytes": 1048576,
+    "oversize_x": 1.31
+   },
+   {
+    "src": "05_SEPARATED_ASSETS/characters/noha-welcome.webp",
+    "nw": 392,
+    "nh": 437,
+    "cw": 156,
+    "ch": 156,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 685216,
+    "oversize_x": 0.84
+   }
+  ]
+ },
+ {
+  "id": "ml10_11",
+  "unique_images": 2,
+  "decoded_MB": 0.9,
+  "over_2x": 0,
+  "images": [
+   {
+    "src": "05_SEPARATED_ASSETS/characters/noha-welcome.webp",
+    "nw": 392,
+    "nh": 437,
+    "cw": 156,
+    "ch": 156,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 685216,
+    "oversize_x": 0.84
+   },
+   {
+    "src": "05_SEPARATED_ASSETS/board/valve.webp",
+    "nw": 230,
+    "nh": 230,
+    "cw": 358,
+    "ch": 52,
+    "kind": "background",
+    "count": 5,
+    "decoded_bytes": 211600,
+    "oversize_x": 0.21
+   }
+  ]
+ },
+ {
+  "id": "ml10_12",
+  "unique_images": 4,
+  "decoded_MB": 1.6,
+  "over_2x": 0,
+  "images": [
+   {
+    "src": "05_SEPARATED_ASSETS/board/ice.webp",
+    "nw": 512,
+    "nh": 476,
+    "cw": 86,
+    "ch": 80,
+    "kind": "background",
+    "count": 12,
+    "decoded_bytes": 974848,
+    "oversize_x": 1.98
+   },
+   {
+    "src": "05_SEPARATED_ASSETS/characters/roaa-welcome.webp",
+    "nw": 337,
+    "nh": 437,
+    "cw": 156,
+    "ch": 156,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 589076,
+    "oversize_x": 0.72
+   },
+   {
+    "src": "sacred_alpha/ml10_12/record_carrier.webp",
+    "nw": 128,
+    "nh": 105,
+    "cw": 26,
+    "ch": 26,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 53760,
+    "oversize_x": 1.64
+   },
+   {
+    "src": "sacred_alpha/ml10_12/archive_record.webp",
+    "nw": 96,
+    "nh": 128,
+    "cw": 26,
+    "ch": 26,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 49152,
+    "oversize_x": 1.23
+   }
+  ]
+ },
+ {
+  "id": "ml10_13",
+  "unique_images": 3,
+  "decoded_MB": 7.2,
+  "over_2x": 2,
+  "images": [
+   {
+    "src": "art/ml10_13/dish.png",
+    "nw": 1254,
+    "nh": 1254,
+    "cw": 198,
+    "ch": 198,
+    "kind": "img",
+    "count": 3,
+    "decoded_bytes": 6290064,
+    "oversize_x": 2.11
+   },
+   {
+    "src": "sacred_lock/ml10_13/scale_piece.webp",
+    "nw": 512,
+    "nh": 512,
+    "cw": 40,
+    "ch": 40,
+    "kind": "img",
+    "count": 25,
+    "decoded_bytes": 1048576,
+    "oversize_x": 4.27
+   },
+   {
+    "src": "assets/characters/ward_portrait.webp",
+    "nw": 256,
+    "nh": 256,
+    "cw": 124,
+    "ch": 124,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 262144,
+    "oversize_x": 0.69
+   }
+  ]
+ },
+ {
+  "id": "ml10_14",
+  "unique_images": 4,
+  "decoded_MB": 19.9,
+  "over_2x": 2,
+  "images": [
+   {
+    "src": "phoenix4/ml10_14/layer_base.webp",
+    "nw": 1536,
+    "nh": 2048,
+    "cw": 342,
+    "ch": 456,
+    "kind": "background",
+    "count": 1,
+    "decoded_bytes": 12582912,
+    "oversize_x": 1.5
+   },
+   {
+    "src": "phoenix4/ml10_14/projection_frame.webp",
+    "nw": 1024,
+    "nh": 1024,
+    "cw": 109,
+    "ch": 109,
+    "kind": "background",
+    "count": 1,
+    "decoded_bytes": 4194304,
+    "oversize_x": 3.13
+   },
+   {
+    "src": "phoenix4/ml10_14/projection_frame_3x2.webp",
+    "nw": 1200,
+    "nh": 800,
+    "cw": 109,
+    "ch": 72,
+    "kind": "background",
+    "count": 2,
+    "decoded_bytes": 3840000,
+    "oversize_x": 3.67
+   },
+   {
+    "src": "assets/characters/ward_portrait.webp",
+    "nw": 256,
+    "nh": 256,
+    "cw": 124,
+    "ch": 124,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 262144,
+    "oversize_x": 0.69
+   }
+  ]
+ },
+ {
+  "id": "ml10_16",
+  "unique_images": 3,
+  "decoded_MB": 10.4,
+  "over_2x": 2,
+  "images": [
+   {
+    "src": "art/ml10_16/warehouse.png",
+    "nw": 1254,
+    "nh": 1254,
+    "cw": 64,
+    "ch": 64,
+    "kind": "img",
+    "count": 3,
+    "decoded_bytes": 6290064,
+    "oversize_x": 6.53
+   },
+   {
+    "src": "art/ml10_16/cargo_card.jpg",
+    "nw": 1200,
+    "nh": 896,
+    "cw": 110,
+    "ch": 76,
+    "kind": "background",
+    "count": 6,
+    "decoded_bytes": 4300800,
+    "oversize_x": 3.64
+   },
+   {
+    "src": "assets/characters/ward_portrait.webp",
+    "nw": 256,
+    "nh": 256,
+    "cw": 124,
+    "ch": 124,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 262144,
+    "oversize_x": 0.69
+   }
+  ]
+ },
+ {
+  "id": "ml10_17",
+  "unique_images": 1,
+  "decoded_MB": 0.7,
+  "over_2x": 0,
+  "images": [
+   {
+    "src": "05_SEPARATED_ASSETS/characters/noha-welcome.webp",
+    "nw": 392,
+    "nh": 437,
+    "cw": 156,
+    "ch": 156,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 685216,
+    "oversize_x": 0.84
+   }
+  ]
+ },
+ {
+  "id": "ml10_18",
+  "unique_images": 1,
+  "decoded_MB": 0.7,
+  "over_2x": 0,
+  "images": [
+   {
+    "src": "05_SEPARATED_ASSETS/characters/ward-welcome.webp",
+    "nw": 397,
+    "nh": 437,
+    "cw": 156,
+    "ch": 156,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 693956,
+    "oversize_x": 0.85
+   }
+  ]
+ },
+ {
+  "id": "ml10_19",
+  "unique_images": 1,
+  "decoded_MB": 0.7,
+  "over_2x": 0,
+  "images": [
+   {
+    "src": "05_SEPARATED_ASSETS/characters/noha-welcome.webp",
+    "nw": 392,
+    "nh": 437,
+    "cw": 156,
+    "ch": 156,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 685216,
+    "oversize_x": 0.84
+   }
+  ]
+ },
+ {
+  "id": "ml10_20",
+  "unique_images": 6,
+  "decoded_MB": 2.3,
+  "over_2x": 0,
+  "images": [
+   {
+    "src": "sacred_alpha/ml10_20/board_base.webp",
+    "nw": 483,
+    "nh": 720,
+    "cw": 342,
+    "ch": 328,
+    "kind": "background",
+    "count": 1,
+    "decoded_bytes": 1391040,
+    "oversize_x": 0.47
+   },
+   {
+    "src": "B07/assets/roaa-welcome.webp",
+    "nw": 337,
+    "nh": 437,
+    "cw": 96,
+    "ch": 124,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 589076,
+    "oversize_x": 1.17
+   },
+   {
+    "src": "sacred_alpha/ml10_20/document.webp",
+    "nw": 219,
+    "nh": 256,
+    "cw": 342,
+    "ch": 100,
+    "kind": "background",
+    "count": 1,
+    "decoded_bytes": 224256,
+    "oversize_x": 0.21
+   },
+   {
+    "src": "sacred_alpha/ml10_20/read_stamp.webp",
+    "nw": 123,
+    "nh": 128,
+    "cw": 34,
+    "ch": 34,
+    "kind": "img",
+    "count": 5,
+    "decoded_bytes": 62976,
+    "oversize_x": 1.21
+   },
+   {
+    "src": "sacred_alpha/ml10_20/verify_stamp.webp",
+    "nw": 123,
+    "nh": 128,
+    "cw": 34,
+    "ch": 34,
+    "kind": "img",
+    "count": 5,
+    "decoded_bytes": 62976,
+    "oversize_x": 1.21
+   },
+   {
+    "src": "sacred_alpha/ml10_20/blocked_slot.webp",
+    "nw": 107,
+    "nh": 128,
+    "cw": 62,
+    "ch": 62,
+    "kind": "img",
+    "count": 4,
+    "decoded_bytes": 54784,
+    "oversize_x": 0.58
+   }
+  ]
+ },
+ {
+  "id": "ml10_21",
+  "unique_images": 6,
+  "decoded_MB": 0.9,
+  "over_2x": 1,
+  "images": [
+   {
+    "src": "B07/assets/ward-welcome.webp",
+    "nw": 397,
+    "nh": 437,
+    "cw": 96,
+    "ch": 106,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 693956,
+    "oversize_x": 1.38
+   },
+   {
+    "src": "sacred_alpha/ml10_21/closed_marker.webp",
+    "nw": 128,
+    "nh": 128,
+    "cw": 22,
+    "ch": 22,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 65536,
+    "oversize_x": 1.94
+   },
+   {
+    "src": "sacred_alpha/ml10_21/tile.webp",
+    "nw": 128,
+    "nh": 128,
+    "cw": 55,
+    "ch": 55,
+    "kind": "background",
+    "count": 36,
+    "decoded_bytes": 65536,
+    "oversize_x": 0.78
+   },
+   {
+    "src": "sacred_alpha/ml10_21/witness_marker.webp",
+    "nw": 124,
+    "nh": 128,
+    "cw": 19,
+    "ch": 19,
+    "kind": "img",
+    "count": 2,
+    "decoded_bytes": 63488,
+    "oversize_x": 2.18
+   },
+   {
+    "src": "sacred_alpha/ml10_21/safe_marker.webp",
+    "nw": 114,
+    "nh": 128,
+    "cw": 22,
+    "ch": 22,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 58368,
+    "oversize_x": 1.73
+   },
+   {
+    "src": "sacred_alpha/ml10_21/lantern.webp",
+    "nw": 61,
+    "nh": 128,
+    "cw": 19,
+    "ch": 23,
+    "kind": "img",
+    "count": 19,
+    "decoded_bytes": 31232,
+    "oversize_x": 1.07
+   }
+  ]
+ },
+ {
+  "id": "ml10_22",
+  "unique_images": 4,
+  "decoded_MB": 0.9,
+  "over_2x": 0,
+  "images": [
+   {
+    "src": "B07/assets/noha-welcome.webp",
+    "nw": 392,
+    "nh": 437,
+    "cw": 96,
+    "ch": 107,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 685216,
+    "oversize_x": 1.36
+   },
+   {
+    "src": "sacred_alpha/ml10_22/basin.webp",
+    "nw": 192,
+    "nh": 115,
+    "cw": 88,
+    "ch": 56,
+    "kind": "img",
+    "count": 3,
+    "decoded_bytes": 88320,
+    "oversize_x": 0.73
+   },
+   {
+    "src": "sacred_alpha/ml10_22/source_vessel.webp",
+    "nw": 105,
+    "nh": 160,
+    "cw": 44,
+    "ch": 44,
+    "kind": "img",
+    "count": 4,
+    "decoded_bytes": 67200,
+    "oversize_x": 0.8
+   },
+   {
+    "src": "sacred_alpha/ml10_22/measure.webp",
+    "nw": 160,
+    "nh": 95,
+    "cw": 54,
+    "ch": 40,
+    "kind": "img",
+    "count": 2,
+    "decoded_bytes": 60800,
+    "oversize_x": 0.99
+   }
+  ]
+ },
+ {
+  "id": "ml10_23",
+  "unique_images": 9,
+  "decoded_MB": 21.7,
+  "over_2x": 7,
+  "images": [
+   {
+    "src": "sacred_lock/ml10_23/board_bg.webp",
+    "nw": 1536,
+    "nh": 2048,
+    "cw": 342,
+    "ch": 456,
+    "kind": "background",
+    "count": 1,
+    "decoded_bytes": 12582912,
+    "oversize_x": 1.5
+   },
+   {
+    "src": "phoenix4/ml10_23/tower_normal.webp",
+    "nw": 768,
+    "nh": 1024,
+    "cw": 82,
+    "ch": 109,
+    "kind": "img",
+    "count": 5,
+    "decoded_bytes": 3145728,
+    "oversize_x": 3.12
+   },
+   {
+    "src": "phoenix4/ml10_23/piece_star.webp",
+    "nw": 512,
+    "nh": 512,
+    "cw": 40,
+    "ch": 40,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 1048576,
+    "oversize_x": 4.27
+   },
+   {
+    "src": "phoenix4/ml10_23/piece_crescent.webp",
+    "nw": 512,
+    "nh": 512,
+    "cw": 40,
+    "ch": 40,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 1048576,
+    "oversize_x": 4.27
+   },
+   {
+    "src": "phoenix4/ml10_23/piece_wave.webp",
+    "nw": 512,
+    "nh": 512,
+    "cw": 40,
+    "ch": 40,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 1048576,
+    "oversize_x": 4.27
+   },
+   {
+    "src": "phoenix4/ml10_23/piece_branch.webp",
+    "nw": 512,
+    "nh": 512,
+    "cw": 40,
+    "ch": 40,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 1048576,
+    "oversize_x": 4.27
+   },
+   {
+    "src": "phoenix4/ml10_23/piece_shell.webp",
+    "nw": 512,
+    "nh": 512,
+    "cw": 40,
+    "ch": 40,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 1048576,
+    "oversize_x": 4.27
+   },
+   {
+    "src": "phoenix4/ml10_23/library_node.webp",
+    "nw": 512,
+    "nh": 512,
+    "cw": 28,
+    "ch": 28,
+    "kind": "img",
+    "count": 10,
+    "decoded_bytes": 1048576,
+    "oversize_x": 6.1
+   },
+   {
+    "src": "B08/assets/ward-welcome.webp",
+    "nw": 397,
+    "nh": 437,
+    "cw": 140,
+    "ch": 140,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 693956,
+    "oversize_x": 0.95
+   }
+  ]
+ },
+ {
+  "id": "ml10_24",
+  "unique_images": 8,
+  "decoded_MB": 21.4,
+  "over_2x": 6,
+  "images": [
+   {
+    "src": "phoenix4/ml10_24/board_base.webp",
+    "nw": 1536,
+    "nh": 2048,
+    "cw": 342,
+    "ch": 456,
+    "kind": "background",
+    "count": 1,
+    "decoded_bytes": 12582912,
+    "oversize_x": 1.5
+   },
+   {
+    "src": "phoenix4/ml10_24/bridge_disengaged.webp",
+    "nw": 1024,
+    "nh": 576,
+    "cw": 169,
+    "ch": 95,
+    "kind": "img",
+    "count": 2,
+    "decoded_bytes": 2359296,
+    "oversize_x": 2.02
+   },
+   {
+    "src": "phoenix4/ml10_24/collar_locked.webp",
+    "nw": 1024,
+    "nh": 576,
+    "cw": 123,
+    "ch": 69,
+    "kind": "img",
+    "count": 3,
+    "decoded_bytes": 2359296,
+    "oversize_x": 2.78
+   },
+   {
+    "src": "phoenix4/ml10_24/brace_long.webp",
+    "nw": 1024,
+    "nh": 512,
+    "cw": 89,
+    "ch": 44,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 2097152,
+    "oversize_x": 3.84
+   },
+   {
+    "src": "phoenix4/ml10_24/pivot_axis.webp",
+    "nw": 512,
+    "nh": 512,
+    "cw": 50,
+    "ch": 50,
+    "kind": "img",
+    "count": 4,
+    "decoded_bytes": 1048576,
+    "oversize_x": 3.41
+   },
+   {
+    "src": "phoenix4/ml10_24/brace_short.webp",
+    "nw": 512,
+    "nh": 512,
+    "cw": 41,
+    "ch": 41,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 1048576,
+    "oversize_x": 4.16
+   },
+   {
+    "src": "B08/assets/noha-welcome.webp",
+    "nw": 392,
+    "nh": 437,
+    "cw": 140,
+    "ch": 140,
+    "kind": "img",
+    "count": 1,
+    "decoded_bytes": 685216,
+    "oversize_x": 0.93
+   },
+   {
+    "src": "phoenix4/ml10_24/support_indicator_on.webp",
+    "nw": 256,
+    "nh": 256,
+    "cw": 21,
+    "ch": 21,
+    "kind": "img",
+    "count": 4,
+    "decoded_bytes": 262144,
+    "oversize_x": 4.06
+   }
+  ]
+ }
+]

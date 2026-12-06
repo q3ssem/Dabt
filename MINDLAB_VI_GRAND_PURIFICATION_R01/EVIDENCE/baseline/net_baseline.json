@@ -1,0 +1,71 @@
+{
+ "base": "http://127.0.0.1:8790",
+ "cold_open": [
+  {
+   "screen": "hub",
+   "path": "/index.html",
+   "transfer_bytes": 12702,
+   "transfer_MB": 0.01,
+   "requests": 1
+  },
+  {
+   "screen": "library",
+   "path": "/03_APPLICATION/index.html#library",
+   "transfer_bytes": 556218,
+   "transfer_MB": 0.53,
+   "requests": 32
+  },
+  {
+   "screen": "puzzle pz_yhold",
+   "path": "/03_APPLICATION/index.html#puzzle/pz_yhold",
+   "transfer_bytes": 1150434,
+   "transfer_MB": 1.1,
+   "requests": 56
+  },
+  {
+   "screen": "puzzle pz_pipe",
+   "path": "/03_APPLICATION/index.html#puzzle/pz_pipe",
+   "transfer_bytes": 4907661,
+   "transfer_MB": 4.68,
+   "requests": 53
+  },
+  {
+   "screen": "seven seas",
+   "path": "/SEVEN_SEAS/07_LAB/seven-seas-host/index.html",
+   "transfer_bytes": 38193,
+   "transfer_MB": 0.04,
+   "requests": 11
+  },
+  {
+   "screen": "brain games",
+   "path": "/NEUROGENESIS/index.html",
+   "transfer_bytes": 234372,
+   "transfer_MB": 0.22,
+   "requests": 18
+  },
+  {
+   "screen": "athran map",
+   "path": "/ATHRAN/regenesis/index.html",
+   "transfer_bytes": 37608,
+   "transfer_MB": 0.04,
+   "requests": 14
+  },
+  {
+   "screen": "athran ml10_20",
+   "path": "/ATHRAN/regenesis/index.html#station/ml10_20",
+   "transfer_bytes": 248611,
+   "transfer_MB": 0.24,
+   "requests": 30
+  }
+ ],
+ "session": {
+  "storage_estimate_usage": 1649289,
+  "cache_entries": 82,
+  "cache_bytes": 1593997,
+  "cache_names": [
+   "mindlab6-sw-rc3-v1"
+  ],
+  "localStorage_bytes": 576,
+  "sw": true
+ }
+}
