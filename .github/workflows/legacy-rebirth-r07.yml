@@ -51,7 +51,7 @@ jobs:
                       pg.get_by_role('button',name=title,exact=True).click()
                       pg.wait_for_function("window.pilotDiagnostics?.().host.mounted===true")
                       assert pg.evaluate("pilotDiagnostics().audio.muted && pilotDiagnostics().audio.started===0")
-                      pg.locator('#sound').click()
+                      pg.locator('body > header > #sound').click()
                       pg.wait_for_function("pilotDiagnostics().audio.started>=1 && pilotDiagnostics().audio.context==='running'")
                       pg.wait_for_function("!pilotDiagnostics().audio.active")
                       n=pg.evaluate("pilotDiagnostics().audio.started")
@@ -60,7 +60,7 @@ jobs:
                       pg.wait_for_function("!pilotDiagnostics().audio.active")
                       d=pg.evaluate("pilotDiagnostics().audio")
                       assert d['failed']==0 and d['blocked']==0
-                      pg.locator('#sound').click()
+                      pg.locator('body > header > #sound').click()
                       assert pg.evaluate("pilotDiagnostics().audio.muted")
                       pg.locator(selector).first.click()
                       pg.wait_for_timeout(250)
@@ -74,6 +74,7 @@ jobs:
           assert len(results)==8
           PY
       - name: Seven-engine launch, interaction, restore and motion diagnostics
+        if: always()
         run: |
           python -m http.server 8846 --bind 127.0.0.1 >/tmp/rebirth-r07/server.log 2>&1 &
           python tools/legacy-rebirth-batch10-check.py /tmp/rebirth-r07 http://127.0.0.1:8846/legacy-rebirth-preview.html
