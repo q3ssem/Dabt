@@ -21,6 +21,9 @@ with sync_playwright() as p:
    frame.locator(selectors[0]).first.wait_for()
    page.wait_for_function("document.querySelector('#rebirth-overlay iframe')?.contentWindow.pilotDiagnostics?.().host.mounted===true")
    assert not frame.locator('#menu').is_visible()
+   warmed=page.evaluate("document.querySelector('#rebirth-overlay iframe').contentWindow.pilotDiagnostics().preload")
+   assert warmed['status']=='ready' and warmed['retained']==warmed['count'] and warmed['count']>0
+   assert warmed['estimatedBytes']<=12*1024*1024
    if name=='chromium': page.screenshot(path=str(out/(id+'-compact.png')))
    page.evaluate("""() => {
     const w=document.querySelector('#rebirth-overlay iframe').contentWindow;
@@ -44,7 +47,12 @@ with sync_playwright() as p:
     durations.append((time.perf_counter()-start)*1000)
     assert before!=after,(name,id,i)
    stats=page.evaluate("document.querySelector('#rebirth-overlay iframe').contentWindow.motionStats")
-   results.append({'browser':name,'id':id,'changed_actions':50,**stats,'automation_roundtrip_median_ms':round(statistics.median(durations),2),'automation_roundtrip_p95_ms':round(sorted(durations)[47],2)})
+   assert stats['addedImages']==stats['removedImages']==stats['sourceChanges']==0,(name,id,stats)
+   assert stats['addedElements']==0,(name,id,stats)
+   frame.locator('#close').click()
+   released=page.evaluate("document.querySelector('#rebirth-overlay iframe').contentWindow.pilotDiagnostics()")
+   assert released['preload']['retained']==0 and released['host']['resources']['total']==0
+   results.append({'preload':warmed,'retained_after_close':released['preload']['retained'],'browser':name,'id':id,'changed_actions':50,**stats,'automation_roundtrip_median_ms':round(statistics.median(durations),2),'automation_roundtrip_p95_ms':round(sorted(durations)[47],2)})
    (out/'motion-results.json').write_text(json.dumps({'cases':results,'metric_note':'automation roundtrip includes Playwright overhead; not input latency','iphone':'NOT_RUN','visual_flicker':'NOT_MEASURED'},indent=2))
    page.locator('#rebirth-close').click();ctx.close()
   browser.close()
