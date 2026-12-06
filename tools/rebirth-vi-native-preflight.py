@@ -2,7 +2,7 @@
 """Read-only source compatibility / disposable VI fixture. Never changes the reference branch."""
 import argparse,hashlib,json,re,subprocess
 from pathlib import Path,PurePosixPath
-VI="d34358f579d930991b3c79f3aaf20757b2cd948"
+VI="d34358f579d930991b3c79f3aaf20757b2cd948c"
 SNAP="45e40c06e3fe13d3f23fbc27ab8e661f10b9cc05"
 DONOR="e00ab43408c765fd16a9354374837ea2f4ee00b8"
 ROOT=Path(__file__).resolve().parents[1]
