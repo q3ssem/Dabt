@@ -1,0 +1,55 @@
+name: Legacy Rebirth R10 twenty-engine gate
+on:
+  push:
+    branches: [integration/mindlab-legacy-rebirth-r10]
+    paths: ['legacy-rebirth/prepare-batch20.py','tools/legacy-rebirth-batch20-check.py','.github/workflows/legacy-rebirth-r10.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  batch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify exact R09 approved runtime and stage ten donor packages
+        run: |
+          mkdir -p /tmp/rebirth-r10
+          python -m pip install Pillow==11.3.0 playwright==1.65.3
+          python legacy-rebirth/prepare-batch20.py
+          python tools/legacy-rebirth-bridge.py
+          cp legacy-rebirth/pilot/batch20-evidence.json /tmp/rebirth-r10/
+          git diff --exit-code -- index.html upgrade/core.js ui/app.js
+          python -m playwright install --with-deps chromium webkit
+      - name: New ten engines interaction, image churn and recovery
+        run: |
+          python -m http.server 8870 --bind 127.0.0.1 >/tmp/rebirth-r10/server.log 2>&1 &
+          python tools/legacy-rebirth-batch20-check.py /tmp/rebirth-r10 http://127.0.0.1:8870/legacy-rebirth-preview.html
+      - name: Regression on previously approved three
+        if: always()
+        run: |
+          test -f legacy-rebirth-preview.html
+          python -m http.server 8871 --bind 127.0.0.1 >/tmp/rebirth-r10/regression.log 2>&1 &
+          python tools/legacy-rebirth-full-check.py /tmp/rebirth-r10 http://127.0.0.1:8871/legacy-rebirth-preview.html
+          python tools/legacy-rebirth-motion-check.py /tmp/rebirth-r10 http://127.0.0.1:8871/legacy-rebirth-preview.html
+      - name: Regression on approved seven, normal motion and full solution
+        if: always()
+        run: |
+          test -f legacy-rebirth-preview.html
+          python -m http.server 8872 --bind 127.0.0.1 >/tmp/rebirth-r10/normal-motion.log 2>&1 &
+          python tools/legacy-rebirth-r09-normal-motion.py /tmp/rebirth-r10 http://127.0.0.1:8872/legacy-rebirth-preview.html
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: legacy-rebirth-r10-evidence
+          path: /tmp/rebirth-r10/
+          if-no-files-found: warn
