@@ -10,6 +10,9 @@ const W='../../ATHRAN_LOCK/workshops/';
 const PREFIX='mindlab6:athran-preview:';
 const storage={getItem:k=>{try{return localStorage.getItem(PREFIX+k)}catch{return null}},setItem:(k,v)=>localStorage.setItem(PREFIX+k,v),removeItem:k=>localStorage.removeItem(PREFIX+k)};
 const BLOCKED=new Set(['pz_ml10_25']);
+// IDENTITY LOCK: data written under the old B06 ids moves to pz_ml10_NN before Progress loads
+import {migrateLegacyIds,lockedIdAdapter,B06_LEGACY} from './production/identity.mjs';
+const identityMigration=migrateLegacyIds(storage);
 const progress=new Progress(storage);const record=progress.record.bind(progress);progress.record=(id,engine)=>BLOCKED.has(id)?false:record(id,engine);
 const registry=new Registry(),scope=new Scope(),audio=new AudioService(),save=new SaveStore(storage),host=new Host(registry,{save,progress,audio});
 audio.bindVisibility(document,scope);
@@ -24,7 +27,7 @@ for(const n of ['10','11','12'])ENTRY['ml10_'+n]={id:'pz_ml10_'+n,load:()=>impor
 // gated stations, approved by the owner 2026-12-06: production ids through the binding layer (engines unchanged)
 for(const n of ['13','14','16'])ENTRY['ml10_'+n]={id:'pz_ml10_'+n,load:async()=>(await import('./production/binding.mjs')).b05Module('ml10_'+n)};
 for(const n of ['23','24'])ENTRY['ml10_'+n]={id:'pz_ml10_'+n,load:async()=>(await import('./production/binding.mjs')).b08Module('ml10_'+n)};
-for(const n of ['17','18','19'])ENTRY['ml10_'+n]={id:'pz_qa_b06_'+n,load:()=>import(W+'B06/03_SOURCE_CODE/touch-driver.mjs')};
+for(const n of ['17','18','19'])ENTRY['ml10_'+n]={id:'pz_ml10_'+n,load:async()=>lockedIdAdapter(await import(W+'B06/03_SOURCE_CODE/touch-driver.mjs'),B06_LEGACY['ml10_'+n])};
 for(const n of ['20','21','22'])ENTRY['ml10_'+n]={id:'pz_ml10_'+n,load:()=>import(W+'B07/puzzles/driver.js')};
 // each locked station is styled by its own workshop's delivered stylesheet(s); loaded only while it is open
 const STYLE={B01:[W+'B01/03_SOURCE_CODE/HOST_FIXTURE/style.css'],B02:[W+'B02/03_SOURCE_CODE/qa.css'],B03:['styles/b03-lab.css'],B04:['styles/b04-lab.css',W+'B04/03_SOURCE_CODE/character-view.css',W+'B04/03_SOURCE_CODE/polish.css'],B06:[W+'B06/03_SOURCE_CODE/touch.css'],B07:[W+'B07/style.css'],B05:[W+'B05/character.css','production/production.css'],B08:[W+'B08/src/character.css','production/production.css']};
@@ -54,5 +57,5 @@ async function route(){
 }
 document.querySelector('#close').onclick=()=>{location.hash=''};
 scope.listen(window,'hashchange',route);scope.listen(window,'pagehide',()=>host.close());
-window.athranPreview=Object.freeze({status:()=>host.status(),snapshot:()=>host.snapshot(),progress:()=>progress.list(),dispatch:a=>host.dispatch(a)});
+window.athranPreview=Object.freeze({identityMigration:()=>identityMigration,status:()=>host.status(),snapshot:()=>host.snapshot(),progress:()=>progress.list(),dispatch:a=>host.dispatch(a)});
 await route();
