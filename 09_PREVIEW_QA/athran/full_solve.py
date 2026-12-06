@@ -2,9 +2,10 @@
 import json,sys,pathlib
 from playwright.sync_api import sync_playwright
 HERE=pathlib.Path(__file__).parent;WIT=json.loads((HERE/'witnesses.local.json').read_text())
-EV={'B01':'b01:action','B02':'b02-action','B04':'b04-action','B06':'b06:action','B07':'b07-action'}
-BATCH={**{f'ml10_{n:02d}':b for b,r in [('B01',(1,4)),('B02',(4,7)),('B03',(7,10)),('B04',(10,13)),('B06',(17,20)),('B07',(20,23))] for n in range(*r)}}
-URL='http://127.0.0.1:8765/ATHRAN/regenesis/index.html'
+EV={'B05':'b05:action','B08':'b08:action','B01':'b01:action','B02':'b02-action','B04':'b04-action','B06':'b06:action','B07':'b07-action'}
+BATCH={**{f'ml10_{n:02d}':b for b,r in [('B01',(1,4)),('B02',(4,7)),('B03',(7,10)),('B04',(10,13)),('B06',(17,20)),('B07',(20,23)),('B05',(13,15)),('B05',(16,17)),('B08',(23,25))] for n in range(*r)}}
+import os
+URL=os.environ.get('ATHRAN_BASE','http://127.0.0.1:8765')+'/ATHRAN/regenesis/index.html'
 FIRE="""([ev,a])=>{const rt=document.querySelector('#runtime');if(!ev)return athranPreview.dispatch(a).accepted;
  rt.firstElementChild.dispatchEvent(new CustomEvent(ev,{bubbles:true,detail:a}));return null}"""
 # presentation fields (event/phase/pose/message) legitimately read RESTORE after reopening; the game state must match

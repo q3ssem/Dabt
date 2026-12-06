@@ -17,5 +17,12 @@ const out={};
 {const {ids,initial}=await import(new URL('B07/puzzles/logic.js',W));const e=J('B07/qa/INTERNAL_RESEARCH_EVIDENCE.json');
  const wit=id=>{if(id===ids[0])return Object.entries(e[id].solution).flatMap(([i,a])=>a.map(([r,g],j)=>({type:'assign',token:+i*2+j,slot:(r-1)*4+g-1})));if(id===ids[1]){let blocked=new Set(e[id].blocked.map(([r,c])=>r*6+c));return initial(id).marks.flatMap((v,i)=>v===-1?Array.from({length:blocked.has(i)?2:1},()=>({type:'mark',cell:i})):[]).concat([{type:'confirm'}],e[id].witness.map(([r,c])=>({type:'path',cell:r*6+c})))}return e[id].witness.flatMap((row,tank)=>row.flatMap((n,source)=>{let a=[];while(n){let cup=n%2?3:2;n-=cup;a.push({type:'pour',tank,source,cup})}return a}));};
  for(const id of ids)out[id]=wit(id);}
+{const proof=J('B05/tests/logic_proof_internal.json');
+ out.ml10_13=proof.ml10_13.trace.filter(t=>t.turn==='player').map(t=>({type:'take',i:t.move[0],n:t.move[1]}));
+ out.ml10_14=proof.ml10_14.solution.map(([x,y,z])=>({type:'toggle',x,y,z}));
+ const [t,w,[doc]]=proof.ml10_16.solutions[0];out.ml10_16=[...Array.from({length:6},(_,c)=>[{type:'slot',cargo:c,value:t[c]},{type:'warehouse',cargo:c,value:w[c]}]).flat(),{type:'document',value:doc}];}
+{const research=J('B08/tests/internal/research_results.json');
+ out.ml10_23=research.network.witness.flatMap((pair,tower)=>pair.map((fragment,slot)=>({type:'place',tower,slot,fragment})));
+ out.ml10_24=research.mechanical.witness.map(({action:[type,index,value]})=>type==='brace'?{type,index,position:value}:{type,index,on:value});}
 writeFileSync(new URL('./witnesses.local.json',import.meta.url),JSON.stringify(out));
 console.log(Object.entries(out).map(([k,v])=>k+':'+v.length).join(' '));

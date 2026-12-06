@@ -1,6 +1,6 @@
 {
  "common": {
-  "status": "DRAFT_FOR_OWNER_APPROVAL",
+  "status": "OWNER_APPROVED_2026-12-06 (specification and production ids); art still subject to visual review",
   "host": "02_CORE Host/Registry/SaveStore/Progress/Scope/AudioService, unchanged",
   "input_rule": "every player move is a CustomEvent from inside #runtime, bridged by the preview host to Host.dispatch; the view never mutates state and never awards",
   "viewports": [
@@ -104,10 +104,11 @@
    ],
    "design_status": "SPECIFICATION_PENDING",
    "owner_decisions": [
-    "approve the design specification (SPECIFICATION_PENDING)",
-    "approve production runtime id pz_ml10_13 and its registry mapping",
-    "approve art bindings marked NEEDS_REFINEMENT/BLOCKED or supply replacements"
-   ]
+    "specification approved by owner 2026-12-06",
+    "production id pz_ml10_13 approved via binding layer",
+    "pending art: see PHOENIX_CENTRAL_ART_CONTRACTS"
+   ],
+   "production_id": "pz_ml10_13"
   },
   "ml10_14": {
    "engine": "B05/logic/rules.mjs",
@@ -191,10 +192,11 @@
    ],
    "design_status": "SPECIFICATION_PENDING",
    "owner_decisions": [
-    "approve the design specification (SPECIFICATION_PENDING)",
-    "approve production runtime id pz_ml10_14 and its registry mapping",
-    "approve art bindings marked NEEDS_REFINEMENT/BLOCKED or supply replacements"
-   ]
+    "specification approved by owner 2026-12-06",
+    "production id pz_ml10_14 approved via binding layer",
+    "pending art: see PHOENIX_CENTRAL_ART_CONTRACTS"
+   ],
+   "production_id": "pz_ml10_14"
   },
   "ml10_16": {
    "engine": "B05/logic/rules.mjs",
@@ -287,10 +289,11 @@
    ],
    "design_status": "SPECIFICATION_PENDING",
    "owner_decisions": [
-    "approve the design specification (SPECIFICATION_PENDING)",
-    "approve production runtime id pz_ml10_16 and its registry mapping",
-    "approve art bindings marked NEEDS_REFINEMENT/BLOCKED or supply replacements"
-   ]
+    "specification approved by owner 2026-12-06",
+    "production id pz_ml10_16 approved via binding layer",
+    "pending art: see PHOENIX_CENTRAL_ART_CONTRACTS"
+   ],
+   "production_id": "pz_ml10_16"
   },
   "ml10_23": {
    "engine": "B08/src/logic/rules.mjs",
@@ -363,10 +366,11 @@
    ],
    "design_status": "SPECIFICATION_PENDING",
    "owner_decisions": [
-    "approve the design specification (SPECIFICATION_PENDING)",
-    "approve production runtime id pz_ml10_23 and its registry mapping",
-    "approve art bindings marked NEEDS_REFINEMENT/BLOCKED or supply replacements"
-   ]
+    "specification approved by owner 2026-12-06",
+    "production id pz_ml10_23 approved via binding layer",
+    "pending art: see PHOENIX_CENTRAL_ART_CONTRACTS"
+   ],
+   "production_id": "pz_ml10_23"
   },
   "ml10_24": {
    "engine": "B08/src/logic/rules.mjs",
@@ -448,10 +452,11 @@
    ],
    "design_status": "SPECIFICATION_PENDING",
    "owner_decisions": [
-    "approve the design specification (SPECIFICATION_PENDING)",
-    "approve production runtime id pz_ml10_24 and its registry mapping",
-    "approve art bindings marked NEEDS_REFINEMENT/BLOCKED or supply replacements"
-   ]
+    "specification approved by owner 2026-12-06",
+    "production id pz_ml10_24 approved via binding layer",
+    "pending art: see PHOENIX_CENTRAL_ART_CONTRACTS"
+   ],
+   "production_id": "pz_ml10_24"
   }
  },
  "excluded": {

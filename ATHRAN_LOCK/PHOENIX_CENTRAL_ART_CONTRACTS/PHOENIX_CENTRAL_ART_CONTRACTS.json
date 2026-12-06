@@ -1,0 +1,791 @@
+{
+ "to": "PHOENIX CENTRAL",
+ "from": "Claude — ATHRAN GRAND FINAL integration",
+ "date": "2026-12-06",
+ "branch": "integration/athran-regenesis-rc5",
+ "common_requirements": {
+  "style": "DRAGON WAR III / SACRED ALPHA: hand-painted watercolor and ink, warm parchment palette, same light direction as accepted candidates",
+  "format": "PNG RGBA, real transparency (alpha 0 at corners), sRGB",
+  "native_size": "short side >= 1024 px; keep native pixels (no upscale)",
+  "margins": "visible alpha bbox >= 24 px from every edge",
+  "forbidden": [
+   "text, letters or digits inside the art",
+   "characters or faces (heroines come from the verified originals)",
+   "drop shadows baked outside the object",
+   "composite sheets — one object per file",
+   "copies of the old expedition10 art"
+  ],
+  "delivery": "file named exactly as output_path, with sha256 and a provenance json (generator id, prompt summary, revision)",
+  "acceptance": [
+   "alpha check passes (corners 0, margin >= 24 px)",
+   "reads clearly at the measured slot size on 375 and 430 widths at DPR 3",
+   "owner visual review — no asset counts as approved before this review"
+  ],
+  "not_approved_until_reviewed": true
+ },
+ "pending_bindings": [
+  {
+   "asset_id": "ml10_07/resource_ruler",
+   "station": "ml10_07",
+   "status": "NEEDS_REFINEMENT",
+   "role": "interactive",
+   "need": "refine the existing candidate per its review notes",
+   "function": "Blank horizontal time ruler substrate; no tick labels",
+   "perspective": "front orthographic",
+   "output_path": "B03/ml10_07/resource_ruler.png",
+   "prior_attempts": [
+    {
+     "file": "ml10_07_resource_ruler_R01.png",
+     "status": "NEEDS_REFINEMENT",
+     "visual_review": "One clear and continuous blank ruler. Native short side is below target and the opaque field includes a generous surround. Runtime lane inset remains unverified.",
+     "technical_flags": [
+      "NATIVE_SHORT_SIDE_BELOW_1024"
+     ]
+    },
+    {
+     "file": "ml10_07_resource_ruler_R02.png",
+     "status": "NEEDS_REFINEMENT",
+     "visual_review": "One blank continuous lane with a wide clean center. The native short side remains 724 px. Inset and alignment require runtime checks.",
+     "technical_flags": [
+      "NATIVE_SHORT_SIDE_BELOW_1024"
+     ]
+    }
+   ],
+   "display_slot_css_px": null,
+   "note": null,
+   "priority": "P1"
+  },
+  {
+   "asset_id": "ml10_11/channel",
+   "station": "ml10_11",
+   "status": "NEEDS_REFINEMENT",
+   "role": "interactive",
+   "need": "refine the existing candidate per its review notes",
+   "function": "One neutral stone channel segment",
+   "perspective": "front orthographic",
+   "output_path": "B04/ml10_11/channel.png",
+   "prior_attempts": [
+    {
+     "file": "ml10_11_channel_R01.png",
+     "status": "NEEDS_REFINEMENT",
+     "visual_review": "The single trough reads but appears predominantly metallic and the native short side is below target.",
+     "technical_flags": [
+      "NATIVE_SHORT_SIDE_BELOW_1024"
+     ]
+    },
+    {
+     "file": "ml10_11_channel_R02.png",
+     "status": "NEEDS_REFINEMENT",
+     "visual_review": "One continuous unmarked pale stone channel, open ends and clean contour. Native short side remains below target.",
+     "technical_flags": [
+      "NATIVE_SHORT_SIDE_BELOW_1024"
+     ]
+    }
+   ],
+   "display_slot_css_px": null,
+   "note": null,
+   "priority": "P1"
+  },
+  {
+   "asset_id": "ml10_13/scale_piece",
+   "station": "ml10_13",
+   "status": "NEEDS_REFINEMENT",
+   "role": "interactive",
+   "need": "refine the existing candidate per its review notes",
+   "function": "One organic dragon scale, no count",
+   "perspective": "front orthographic",
+   "output_path": "B05/ml10_13/scale_piece.png",
+   "prior_attempts": [
+    {
+     "file": "ml10_13_scale_piece_R01.png",
+     "status": "NEEDS_REFINEMENT",
+     "visual_review": "Readable as a stack of several visible overlapping plates. Each draggable instance needs to read as exactly one biological scale.",
+     "technical_flags": []
+    },
+    {
+     "file": "ml10_13_scale_piece_R02.png",
+     "status": "NEEDS_REFINEMENT",
+     "visual_review": "The piece is now singular, but the long central vein makes it read as a leaf at mobile size.",
+     "technical_flags": []
+    }
+   ],
+   "display_slot_css_px": null,
+   "note": null,
+   "priority": "P1"
+  },
+  {
+   "asset_id": "ml10_13/icon",
+   "station": "ml10_13",
+   "status": "NEEDS_REFINEMENT",
+   "role": "icon",
+   "need": "refine the existing candidate per its review notes",
+   "function": "Two opposing scales as one isolated emblem",
+   "perspective": "front orthographic",
+   "output_path": "B05/ml10_13/icon.png",
+   "prior_attempts": [
+    {
+     "file": "ml10_13_icon_R01.png",
+     "status": "NEEDS_REFINEMENT",
+     "visual_review": "Two distinct opposing pans on one emblem. Broad translucent background residue crosses edges and gaps.",
+     "technical_flags": [
+      "ICON_NATIVE_DIMENSIONS_MUST_BE_1024x1024",
+      "INSUFFICIENT_CLEAR_FIELD"
+     ]
+    },
+    {
+     "file": "ml10_13_icon_R02.png",
+     "status": "NEEDS_REFINEMENT",
+     "visual_review": "Two opposing pans, clean open negative spaces on the proof, with a coherent bronze-stone base. Native icon size is noncompliant.",
+     "technical_flags": [
+      "ICON_NATIVE_DIMENSIONS_MUST_BE_1024x1024"
+     ]
+    }
+   ],
+   "display_slot_css_px": null,
+   "note": null,
+   "priority": "P0"
+  },
+  {
+   "asset_id": "ml10_14/projection_frame",
+   "station": "ml10_14",
+   "status": "BLOCKED",
+   "role": "interactive",
+   "need": "produce from an approved design brief",
+   "function": "One empty stone projection frame",
+   "perspective": "front orthographic",
+   "output_path": "B05/ml10_14/projection_frame.png",
+   "prior_attempts": [],
+   "display_slot_css_px": null,
+   "note": "frame for 3x3 (top) and 3x2 (front/side) projection panels; inner window transparent so the live cells show through; one frame scales to both by 9-slice",
+   "priority": "P1"
+  },
+  {
+   "asset_id": "ml10_14/layer_base",
+   "station": "ml10_14",
+   "status": "NEEDS_REFINEMENT",
+   "role": "interactive",
+   "need": "refine the existing candidate per its review notes",
+   "function": "One blank translucent layer substrate",
+   "perspective": "front orthographic",
+   "output_path": "B05/ml10_14/layer_base.png",
+   "prior_attempts": [
+    {
+     "file": "ml10_14_layer_base_R01.png",
+     "status": "NEEDS_REFINEMENT",
+     "visual_review": "One pale layer substrate. Prominent ornamental rim and opaque-looking center may obscure underlying content.",
+     "technical_flags": [
+      "LAYER_CENTER_SEMITRANSPARENCY_NOT_DEMONSTRATED"
+     ]
+    },
+    {
+     "file": "ml10_14_layer_base_R02.png",
+     "status": "NEEDS_REFINEMENT",
+     "visual_review": "Blank pale rectangular layer has clear exterior alpha, but its middle third remains nearly opaque (alpha 250–253 of 255).",
+     "technical_flags": [
+      "LAYER_CENTER_SEMITRANSPARENCY_NOT_DEMONSTRATED"
+     ]
+    }
+   ],
+   "display_slot_css_px": null,
+   "note": null,
+   "priority": "P1"
+  },
+  {
+   "asset_id": "ml10_14/icon",
+   "station": "ml10_14",
+   "status": "NEEDS_REFINEMENT",
+   "role": "icon",
+   "need": "refine the existing candidate per its review notes",
+   "function": "One engraved relief with shadow emblem",
+   "perspective": "front orthographic",
+   "output_path": "B05/ml10_14/icon.png",
+   "prior_attempts": [
+    {
+     "file": "ml10_14_icon_R01.png",
+     "status": "NEEDS_REFINEMENT",
+     "visual_review": "Single sandstone dragon relief reads as an emblem. Engraved relief is clear, projected shadow cue is indistinct.",
+     "technical_flags": [
+      "ICON_NATIVE_DIMENSIONS_MUST_BE_1024x1024"
+     ]
+    },
+    {
+     "file": "ml10_14_icon_R02.png",
+     "status": "REJECTED",
+     "visual_review": "Strong carved relief and displaced shadow cue, but the background shows through as a full-width matte; no production cutout.",
+     "technical_flags": [
+      "ICON_NATIVE_DIMENSIONS_MUST_BE_1024x1024",
+      "INSUFFICIENT_CLEAR_FIELD",
+      "VISIBLE_ART_TOUCHES_CANVAS_EDGE"
+     ]
+    }
+   ],
+   "display_slot_css_px": null,
+   "note": null,
+   "priority": "P0"
+  },
+  {
+   "asset_id": "ml10_16/icon",
+   "station": "ml10_16",
+   "status": "NEEDS_REFINEMENT",
+   "role": "icon",
+   "need": "refine the existing candidate per its review notes",
+   "function": "One shipping permit with torn seal emblem",
+   "perspective": "front orthographic",
+   "output_path": "B05/ml10_16/icon.png",
+   "prior_attempts": [
+    {
+     "file": "ml10_16_icon_R01.png",
+     "status": "NEEDS_REFINEMENT",
+     "visual_review": "One torn-seal maritime permit emblem reads clearly, with blank parchment for neutrality.",
+     "technical_flags": [
+      "ICON_NATIVE_DIMENSIONS_MUST_BE_1024x1024"
+     ]
+    }
+   ],
+   "display_slot_css_px": null,
+   "note": null,
+   "priority": "P0"
+  },
+  {
+   "asset_id": "ml10_19/icon",
+   "station": "ml10_19",
+   "status": "NEEDS_REFINEMENT",
+   "role": "icon",
+   "need": "refine the existing candidate per its review notes",
+   "function": "One antique two-to-one pulley hoist emblem",
+   "perspective": "front orthographic",
+   "output_path": "B06/ml10_19/icon.png",
+   "prior_attempts": [
+    {
+     "file": "ml10_19_icon_R01.png",
+     "status": "NEEDS_REFINEMENT",
+     "visual_review": "One hoist with two pulleys and hook. Confirm 2:1 rope path if used beyond an emblem.",
+     "technical_flags": [
+      "ICON_NATIVE_DIMENSIONS_MUST_BE_1024x1024"
+     ]
+    }
+   ],
+   "display_slot_css_px": null,
+   "note": null,
+   "priority": "P0"
+  },
+  {
+   "asset_id": "ml10_20/icon",
+   "station": "ml10_20",
+   "status": "NEEDS_REFINEMENT",
+   "role": "icon",
+   "need": "refine the existing candidate per its review notes",
+   "function": "One open bronze seal on rolled parchment",
+   "perspective": "front orthographic",
+   "output_path": "B07/ml10_20/icon.png",
+   "prior_attempts": [
+    {
+     "file": "ml10_20_icon_R01.png",
+     "status": "NEEDS_REFINEMENT",
+     "visual_review": "One open bronze seal on blank rolled parchment, with both shapes readable at mobile scale. Native icon size is noncompliant.",
+     "technical_flags": [
+      "ICON_NATIVE_DIMENSIONS_MUST_BE_1024x1024"
+     ]
+    }
+   ],
+   "display_slot_css_px": null,
+   "note": null,
+   "priority": "P0"
+  },
+  {
+   "asset_id": "ml10_20/verify_R02_character_transfer",
+   "station": "ml10_20",
+   "status": "BLOCKED",
+   "role": "recovery",
+   "need": "produce from an approved design brief",
+   "function": "Verify R02 restored exact character assets or transfer from central original library",
+   "perspective": "front orthographic",
+   "output_path": "B07/ml10_20/verify_R02_character_transfer.png",
+   "prior_attempts": [],
+   "display_slot_css_px": null,
+   "note": "character transfer blocked: use only the verified original poses; supply a transfer only if the owner asks for it",
+   "priority": "P0"
+  },
+  {
+   "asset_id": "ml10_21/icon",
+   "station": "ml10_21",
+   "status": "NEEDS_REFINEMENT",
+   "role": "icon",
+   "need": "refine the existing candidate per its review notes",
+   "function": "One copper lantern with footprint stone",
+   "perspective": "front orthographic",
+   "output_path": "B07/ml10_21/icon.png",
+   "prior_attempts": [
+    {
+     "file": "ml10_21_icon_R01.png",
+     "status": "NEEDS_REFINEMENT",
+     "visual_review": "Lantern is clear; the stone does not display the distinct footprint from the station brief.",
+     "technical_flags": [
+      "ICON_NATIVE_DIMENSIONS_MUST_BE_1024x1024"
+     ]
+    },
+    {
+     "file": "ml10_21_icon_R02.png",
+     "status": "NEEDS_REFINEMENT",
+     "visual_review": "One unified lantern and prominent engraved footprint stone. Native icon size is noncompliant.",
+     "technical_flags": [
+      "ICON_NATIVE_DIMENSIONS_MUST_BE_1024x1024"
+     ]
+    }
+   ],
+   "display_slot_css_px": null,
+   "note": null,
+   "priority": "P0"
+  },
+  {
+   "asset_id": "ml10_21/verify_R02_character_transfer",
+   "station": "ml10_21",
+   "status": "BLOCKED",
+   "role": "recovery",
+   "need": "produce from an approved design brief",
+   "function": "Verify R02 restored exact character assets or transfer from central original library",
+   "perspective": "front orthographic",
+   "output_path": "B07/ml10_21/verify_R02_character_transfer.png",
+   "prior_attempts": [],
+   "display_slot_css_px": null,
+   "note": "character transfer blocked: use only the verified original poses; supply a transfer only if the owner asks for it",
+   "priority": "P0"
+  },
+  {
+   "asset_id": "ml10_22/icon",
+   "station": "ml10_22",
+   "status": "NEEDS_REFINEMENT",
+   "role": "icon",
+   "need": "refine the existing candidate per its review notes",
+   "function": "One archaeological measuring vessel emblem",
+   "perspective": "front orthographic",
+   "output_path": "B07/ml10_22/icon.png",
+   "prior_attempts": [
+    {
+     "file": "ml10_22_icon_R01.png",
+     "status": "NEEDS_REFINEMENT",
+     "visual_review": "One jug with water emblem; lacks the visibly measuring form specified by the station brief.",
+     "technical_flags": [
+      "ICON_NATIVE_DIMENSIONS_MUST_BE_1024x1024"
+     ]
+    },
+    {
+     "file": "ml10_22_icon_R02.png",
+     "status": "NEEDS_REFINEMENT",
+     "visual_review": "One archaeological measuring-vessel emblem with recognizable marks and no numbers. Native icon size is noncompliant.",
+     "technical_flags": [
+      "ICON_NATIVE_DIMENSIONS_MUST_BE_1024x1024"
+     ]
+    }
+   ],
+   "display_slot_css_px": null,
+   "note": null,
+   "priority": "P0"
+  },
+  {
+   "asset_id": "ml10_22/verify_R02_character_transfer",
+   "station": "ml10_22",
+   "status": "BLOCKED",
+   "role": "recovery",
+   "need": "produce from an approved design brief",
+   "function": "Verify R02 restored exact character assets or transfer from central original library",
+   "perspective": "front orthographic",
+   "output_path": "B07/ml10_22/verify_R02_character_transfer.png",
+   "prior_attempts": [],
+   "display_slot_css_px": null,
+   "note": "character transfer blocked: use only the verified original poses; supply a transfer only if the owner asks for it",
+   "priority": "P0"
+  },
+  {
+   "asset_id": "ml10_23/icon",
+   "station": "ml10_23",
+   "status": "BLOCKED",
+   "role": "icon",
+   "need": "produce from an approved design brief",
+   "function": "Independent station emblem, subject must follow approved current design brief",
+   "perspective": "front orthographic",
+   "output_path": "B08/ml10_23/icon.png",
+   "prior_attempts": [],
+   "display_slot_css_px": null,
+   "note": null,
+   "priority": "P0"
+  },
+  {
+   "asset_id": "ml10_23/board_and_pieces",
+   "station": "ml10_23",
+   "status": "BLOCKED",
+   "role": "interactive",
+   "need": "produce from an approved design brief",
+   "function": "Separate board substrate and individual interactive types; expand into one row per type after exact level/art contract",
+   "perspective": "front orthographic",
+   "output_path": "B08/ml10_23/board_and_pieces.png",
+   "prior_attempts": [],
+   "display_slot_css_px": null,
+   "note": "split into the separate pieces listed under production_pieces; no single composite image",
+   "priority": "P0"
+  },
+  {
+   "asset_id": "ml10_24/icon",
+   "station": "ml10_24",
+   "status": "BLOCKED",
+   "role": "icon",
+   "need": "produce from an approved design brief",
+   "function": "Independent station emblem, subject must follow approved current design brief",
+   "perspective": "front orthographic",
+   "output_path": "B08/ml10_24/icon.png",
+   "prior_attempts": [],
+   "display_slot_css_px": null,
+   "note": null,
+   "priority": "P0"
+  },
+  {
+   "asset_id": "ml10_24/board_and_pieces",
+   "station": "ml10_24",
+   "status": "BLOCKED",
+   "role": "interactive",
+   "need": "produce from an approved design brief",
+   "function": "Separate board substrate and individual interactive types; expand into one row per type after exact level/art contract",
+   "perspective": "front orthographic",
+   "output_path": "B08/ml10_24/board_and_pieces.png",
+   "prior_attempts": [],
+   "display_slot_css_px": null,
+   "note": "split into the separate pieces listed under production_pieces; no single composite image",
+   "priority": "P0"
+  },
+  {
+   "asset_id": "ml10_25/icon",
+   "station": "ml10_25",
+   "status": "BLOCKED",
+   "role": "icon",
+   "need": "produce from an approved design brief",
+   "function": "Independent station emblem, subject must follow approved current design brief",
+   "perspective": "front orthographic",
+   "output_path": "B08/ml10_25/icon.png",
+   "prior_attempts": [],
+   "display_slot_css_px": null,
+   "note": "HOLD: station 25 evidence matrix not settled — do not produce",
+   "priority": "HOLD"
+  },
+  {
+   "asset_id": "ml10_25/board_and_pieces",
+   "station": "ml10_25",
+   "status": "BLOCKED",
+   "role": "interactive",
+   "need": "produce from an approved design brief",
+   "function": "Separate board substrate and individual interactive types; expand into one row per type after exact level/art contract",
+   "perspective": "front orthographic",
+   "output_path": "B08/ml10_25/board_and_pieces.png",
+   "prior_attempts": [],
+   "display_slot_css_px": null,
+   "note": "split into the separate pieces listed under production_pieces; no single composite image",
+   "priority": "HOLD"
+  }
+ ],
+ "production_pieces": [
+  {
+   "asset_id": "ml10_13/scale_piece",
+   "station": "ml10_13",
+   "status": "NEW_REQUEST",
+   "need": "single stone scale token shown inside each dish count",
+   "display_slot_css_px": {
+    "375": [
+     105,
+     105
+    ],
+    "430": [
+     120,
+     120
+    ]
+   },
+   "output_path": "B05/ml10_13/scale_piece.png",
+   "priority": "P1"
+  },
+  {
+   "asset_id": "ml10_14/layer_base",
+   "station": "ml10_14",
+   "status": "NEW_REQUEST",
+   "need": "3x3 stone layer plate behind each layer grid (two plates on screen)",
+   "display_slot_css_px": {
+    "375": [
+     158,
+     158
+    ],
+    "430": [
+     185,
+     185
+    ]
+   },
+   "output_path": "B05/ml10_14/layer_base.png",
+   "priority": "P1"
+  },
+  {
+   "asset_id": "ml10_23/tower",
+   "station": "ml10_23",
+   "status": "NEW_REQUEST",
+   "need": "one library tower with two shelf niches (used 5 times)",
+   "display_slot_css_px": {
+    "375": [
+     62,
+     146
+    ],
+    "430": [
+     73,
+     115
+    ]
+   },
+   "output_path": "B08/ml10_23/tower.png",
+   "priority": "P0"
+  },
+  {
+   "asset_id": "ml10_23/tablet_star",
+   "station": "ml10_23",
+   "status": "NEW_REQUEST",
+   "need": "clay tablet — نجمة motif (no letters)",
+   "display_slot_css_px": {
+    "375": [
+     55,
+     59
+    ],
+    "430": [
+     55,
+     59
+    ]
+   },
+   "output_path": "B08/ml10_23/tablet_star.png",
+   "priority": "P0"
+  },
+  {
+   "asset_id": "ml10_23/tablet_crescent",
+   "station": "ml10_23",
+   "status": "NEW_REQUEST",
+   "need": "clay tablet — هلال motif",
+   "display_slot_css_px": {
+    "375": [
+     55,
+     59
+    ],
+    "430": [
+     55,
+     59
+    ]
+   },
+   "output_path": "B08/ml10_23/tablet_crescent.png",
+   "priority": "P0"
+  },
+  {
+   "asset_id": "ml10_23/tablet_wave",
+   "station": "ml10_23",
+   "status": "NEW_REQUEST",
+   "need": "clay tablet — موج motif",
+   "display_slot_css_px": {
+    "375": [
+     55,
+     59
+    ],
+    "430": [
+     55,
+     59
+    ]
+   },
+   "output_path": "B08/ml10_23/tablet_wave.png",
+   "priority": "P0"
+  },
+  {
+   "asset_id": "ml10_23/tablet_branch",
+   "station": "ml10_23",
+   "status": "NEW_REQUEST",
+   "need": "clay tablet — غصن motif",
+   "display_slot_css_px": {
+    "375": [
+     55,
+     59
+    ],
+    "430": [
+     55,
+     59
+    ]
+   },
+   "output_path": "B08/ml10_23/tablet_branch.png",
+   "priority": "P0"
+  },
+  {
+   "asset_id": "ml10_23/tablet_shell",
+   "station": "ml10_23",
+   "status": "NEW_REQUEST",
+   "need": "clay tablet — صدفة motif",
+   "display_slot_css_px": {
+    "375": [
+     55,
+     59
+    ],
+    "430": [
+     55,
+     59
+    ]
+   },
+   "output_path": "B08/ml10_23/tablet_shell.png",
+   "priority": "P0"
+  },
+  {
+   "asset_id": "ml10_23/library_marker",
+   "station": "ml10_23",
+   "status": "NEW_REQUEST",
+   "need": "small library emblem for the five library list (used 5 times)",
+   "display_slot_css_px": null,
+   "output_path": "B08/ml10_23/library_marker.png",
+   "priority": "P0"
+  },
+  {
+   "asset_id": "ml10_24/mechanism_frame",
+   "station": "ml10_24",
+   "status": "NEW_REQUEST",
+   "need": "writing-arm mechanism frame with four pivot points, empty sockets",
+   "display_slot_css_px": null,
+   "output_path": "B08/ml10_24/mechanism_frame.png",
+   "priority": "P0"
+  },
+  {
+   "asset_id": "ml10_24/collar",
+   "station": "ml10_24",
+   "status": "NEW_REQUEST",
+   "need": "one collar ring, attached and detached states as two files",
+   "display_slot_css_px": {
+    "375": [
+     178,
+     44
+    ],
+    "430": [
+     178,
+     44
+    ]
+   },
+   "output_path": "B08/ml10_24/collar.png",
+   "priority": "P0"
+  },
+  {
+   "asset_id": "ml10_24/bridge",
+   "station": "ml10_24",
+   "status": "NEW_REQUEST",
+   "need": "one bridge link, attached and detached states as two files",
+   "display_slot_css_px": null,
+   "output_path": "B08/ml10_24/bridge.png",
+   "priority": "P0"
+  },
+  {
+   "asset_id": "ml10_24/brace_long",
+   "station": "ml10_24",
+   "status": "NEW_REQUEST",
+   "need": "double brace bar",
+   "display_slot_css_px": {
+    "375": [
+     135,
+     44
+    ],
+    "430": [
+     135,
+     44
+    ]
+   },
+   "output_path": "B08/ml10_24/brace_long.png",
+   "priority": "P0"
+  },
+  {
+   "asset_id": "ml10_24/brace_short",
+   "station": "ml10_24",
+   "status": "NEW_REQUEST",
+   "need": "single brace bar",
+   "display_slot_css_px": {
+    "375": [
+     135,
+     44
+    ],
+    "430": [
+     135,
+     44
+    ]
+   },
+   "output_path": "B08/ml10_24/brace_short.png",
+   "priority": "P0"
+  },
+  {
+   "asset_id": "ml10_24/pivot",
+   "station": "ml10_24",
+   "status": "NEW_REQUEST",
+   "need": "pivot point, supported and unsupported states as two files",
+   "display_slot_css_px": {
+    "375": [
+     79,
+     34
+    ],
+    "430": [
+     92,
+     34
+    ]
+   },
+   "output_path": "B08/ml10_24/pivot.png",
+   "priority": "P0"
+  }
+ ],
+ "already_bound_for_preview": [
+  {
+   "station": "ml10_13",
+   "role": "dish",
+   "path": "ATHRAN/regenesis/art/ml10_13/dish.png",
+   "sha256": "2c7c3996aeca6eed53521245bf49ed3324a5f2dc2037d774dfb9ee1332d7c70c",
+   "source": "SACRED_ALPHA_B05_R01/ACCEPTED_CANDIDATE/new/ml10_13/ml10_13_stone_dish_R02.png",
+   "asset_id": "ml10_13/stone_dish",
+   "manifest_status": "ACCEPTED_CANDIDATE",
+   "visual_check": "2026-12-06 contact-sheet review: single clean object, transparent background (card is opaque paper by design), no text, no characters",
+   "approval": "ACCEPTED_CANDIDATE — bound for preview; final visual approval remains with owner"
+  },
+  {
+   "station": "ml10_14",
+   "role": "block",
+   "path": "ATHRAN/regenesis/art/ml10_14/block.png",
+   "sha256": "5ef679605349f1b5d27ef88e2f6a91fca44d62f8f4e16a81c9bbc37480812014",
+   "source": "SACRED_ALPHA_B05_R01/ACCEPTED_CANDIDATE/new/ml10_14/ml10_14_relief_block_R02.png",
+   "asset_id": "ml10_14/relief_block",
+   "manifest_status": "ACCEPTED_CANDIDATE",
+   "visual_check": "2026-12-06 contact-sheet review: single clean object, transparent background (card is opaque paper by design), no text, no characters",
+   "approval": "ACCEPTED_CANDIDATE — bound for preview; final visual approval remains with owner"
+  },
+  {
+   "station": "ml10_16",
+   "role": "cargo_card",
+   "path": "ATHRAN/regenesis/art/ml10_16/cargo_card.jpg",
+   "sha256": "d2c91e0359ca1683ce59696a8aee714a9bc02f352f16fd06161b67080e8381bd",
+   "source": "SACRED_ALPHA_B05_R01/ACCEPTED_CANDIDATE/prior/ml10_16/ml10_16_shipping_card_original.jpg",
+   "asset_id": "ml10_16/shipping_card",
+   "manifest_status": "ACCEPTED_CANDIDATE",
+   "visual_check": "2026-12-06 contact-sheet review: single clean object, transparent background (card is opaque paper by design), no text, no characters",
+   "approval": "ACCEPTED_CANDIDATE — bound for preview; final visual approval remains with owner"
+  },
+  {
+   "station": "ml10_16",
+   "role": "warehouse",
+   "path": "ATHRAN/regenesis/art/ml10_16/warehouse.png",
+   "sha256": "2e014d1b739c0676c3d5ba7bfa6cf7a70853450e8a5a524a98ff379ea36400ce",
+   "source": "SACRED_ALPHA_B05_R01/ACCEPTED_CANDIDATE/new/ml10_16/ml10_16_dock_R02.png",
+   "asset_id": "ml10_16/dock",
+   "manifest_status": "ACCEPTED_CANDIDATE",
+   "visual_check": "2026-12-06 contact-sheet review: single clean object, transparent background (card is opaque paper by design), no text, no characters",
+   "approval": "ACCEPTED_CANDIDATE — bound for preview; final visual approval remains with owner"
+  },
+  {
+   "station": "ml10_16",
+   "role": "stamp",
+   "path": "ATHRAN/regenesis/art/ml10_16/stamp.png",
+   "sha256": "307bf2f92fba835a0b8a4694196c0e41233b9e9732bac43b94f8d15589aa7b92",
+   "source": "SACRED_ALPHA_B05_R01/ACCEPTED_CANDIDATE/new/ml10_16/ml10_16_stamp_R01.png",
+   "asset_id": "ml10_16/stamp",
+   "manifest_status": "ACCEPTED_CANDIDATE",
+   "visual_check": "2026-12-06 contact-sheet review: single clean object, transparent background (card is opaque paper by design), no text, no characters",
+   "approval": "ACCEPTED_CANDIDATE — bound for preview; final visual approval remains with owner"
+  }
+ ],
+ "counts": {
+  "pending_bindings": 21,
+  "hold_station_25": 2,
+  "production_pieces": 15
+ }
+}

@@ -1,0 +1,59 @@
+/* Production layout for stations 13/14/16/23/24. Visual material is the bound drawn art only;
+   CSS here does layout, spacing and state outlines, never pictures. */
+.gx-board{max-width:430px;margin:0 auto;padding:8px 12px calc(12px + env(safe-area-inset-bottom));color:#2a2118;font:500 16px/1.55 system-ui,'Noto Naskh Arabic',sans-serif}
+.gx-board *{box-sizing:border-box}
+.gx-head h2{font-size:20px;margin:6px 0}
+.gx-board h3{font-size:15px;margin:10px 0 6px}
+.gx-rule{font-size:14px;margin:4px 0;color:#4a3b2a}
+.gx-status{min-height:1.6em;font-size:14px;color:#7a3b14;margin:8px 0}
+.gx-board button{font:inherit;color:inherit;min-height:44px;min-width:44px;border:1px solid #a28c6c;border-radius:10px;background:#fffaf0;padding:6px 10px;touch-action:manipulation;cursor:pointer}
+.gx-board button:disabled{opacity:.45;cursor:default}
+.gx-board button[aria-pressed=true]{outline:3px solid #4f6745;outline-offset:1px;background:#eef3e6}
+.gx-board button:focus-visible{outline:3px solid #1f5f8b;outline-offset:2px}
+.gx-row{display:flex;gap:6px}.gx-wrap{flex-wrap:wrap}
+.gx-tools{display:flex;gap:8px;margin-top:10px}.gx-tools button{flex:1}
+.gx-dishes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.gx-dish{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px}
+.gx-dish-art{width:100%;max-width:120px;aspect-ratio:1;object-fit:contain}
+.gx-dish .gx-row{flex-direction:column;width:100%}
+.gx-count{font-size:16px}
+.gx-reply{background:#f3e6cf;border-radius:8px;padding:6px 8px;font-size:14px}
+.gx-warn{color:#8a2d14;font-weight:700}
+.gx-layers{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gx-grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.gx-cell{aspect-ratio:1;padding:2px!important;display:flex;align-items:center;justify-content:center}
+.gx-cell img{width:100%;height:100%;object-fit:contain;pointer-events:none}
+.gx-marked{border-width:2px!important;border-style:dashed!important}
+.gx-projections{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.gx-projections figure{margin:0}.gx-projections figcaption{font-size:11px;line-height:1.3;min-height:2.6em}
+.gx-proj{display:grid;gap:2px}
+.gx-proj span{aspect-ratio:1;border:1px solid #b9a789;border-radius:3px}
+.gx-proj .is-target{border:2px solid #6b5a44}
+.gx-proj .is-current{background:#c9a46a}
+.gx-proj .is-current:not(.is-target){background:#c46a4a}
+.gx-clues{margin:6px 0;padding:6px 8px;border:1px solid #cdbb9c;border-radius:8px;font-size:14px}
+.gx-clues summary{min-height:44px;display:flex;align-items:center;font-weight:700}
+.gx-clues ol{margin:0;padding-inline-start:20px}
+.gx-cargo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.gx-board .gx-card{min-height:76px;background-size:100% 100%;background-repeat:no-repeat;background-color:transparent;border-color:transparent;display:flex;flex-direction:column;justify-content:center;font-size:14px}
+.gx-card small{font-size:12px}
+.gx-selected{font-size:14px;margin:6px 0}
+.gx-docks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.gx-dock{display:flex;flex-direction:column;align-items:center;padding:4px!important}
+.gx-dock img{width:64px;height:64px;object-fit:contain;pointer-events:none}
+.gx-docs{display:grid;gap:6px}
+.gx-doc{position:relative;text-align:start;padding-inline-end:56px!important}
+.gx-stamp{position:absolute;inset-inline-end:6px;top:50%;transform:translateY(-50%);width:44px;height:44px;object-fit:contain;pointer-events:none}
+.gx-token{display:flex;flex-direction:column;align-items:center;line-height:1.2}
+.gx-towers{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin-top:8px}
+.gx-tower{display:flex;flex-direction:column;gap:4px;text-align:center}
+.gx-tower h3{font-size:12px;margin:0}
+.gx-shelf{font-size:13px;padding:4px 2px!important}
+.gx-shelf.is-filled{background:#f1e2c4}
+.gx-pivots{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:8px 0}
+.gx-pivots span{text-align:center;border-radius:8px;padding:6px 2px;font-size:13px;border:1px solid #a28c6c}
+.gx-pivots .is-on{background:#dce7d1}.gx-pivots .is-off{background:#f2d0c4;font-weight:700}
+.gx-part button{font-size:14px}
+.gx-discovery{font-size:17px;font-weight:700;background:#f3e6cf;border-radius:10px;padding:12px;text-align:center}
+.gx-transition{font-size:14px;text-align:center}
+.gx-guide{margin-bottom:4px}

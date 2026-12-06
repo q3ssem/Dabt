@@ -45,7 +45,9 @@ badTarget.length||shadowed.length||dupSources?fail('2-rewrites',{badTarget,shado
 const key=m=>m.from+' -> '+m.spec;
 const esc=x=>x.replace(/[.+?^()|[\]\\]/g,'\\$&');
 const resolvedPresent=m=>{
- if(m.kind==='pattern'){const rx=new RegExp('^'+esc(posix.dirname(m.from))+'/(?:.+/)?'+esc(m.spec).replace(/\$\{[^}]*\}/g,'[^/]*')+'$');return [...rwSources].some(p=>rx.test(p))}
+ if(m.kind==='pattern'){const rx=new RegExp('^'+esc(posix.dirname(m.from))+'/(?:.+/)?'+esc(m.spec).replace(/\$\{[^}]*\}/g,'[^/]*')+'$');if([...rwSources].some(p=>rx.test(p)))return true;
+  // relative template specs ("../x/${a}.webp"): resolve the directory part, then match shipped files or rewrites
+  const norm=posix.normalize(posix.join(posix.dirname(m.from),m.spec));if(norm.startsWith('..'))return false;const rx2=new RegExp('^'+esc(norm).replace(/\$\{[^}]*\}/g,'[^/]*')+'$');return [...have,...rwSources].some(p=>rx2.test(p))}
  const p=posix.normalize(posix.join(posix.dirname(m.from),m.spec));return rwSources.has(p)||have.has(p)};
 const inBuild=trackAssets({root:build,entries:[]});
 const srcTrack=trackAssets({root:src,entries:[]});

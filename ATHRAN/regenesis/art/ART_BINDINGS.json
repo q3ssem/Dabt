@@ -1,0 +1,57 @@
+[
+ {
+  "station": "ml10_13",
+  "role": "dish",
+  "path": "ATHRAN/regenesis/art/ml10_13/dish.png",
+  "sha256": "2c7c3996aeca6eed53521245bf49ed3324a5f2dc2037d774dfb9ee1332d7c70c",
+  "source": "SACRED_ALPHA_B05_R01/ACCEPTED_CANDIDATE/new/ml10_13/ml10_13_stone_dish_R02.png",
+  "asset_id": "ml10_13/stone_dish",
+  "manifest_status": "ACCEPTED_CANDIDATE",
+  "visual_check": "2026-12-06 contact-sheet review: single clean object, transparent background (card is opaque paper by design), no text, no characters",
+  "approval": "ACCEPTED_CANDIDATE — bound for preview; final visual approval remains with owner"
+ },
+ {
+  "station": "ml10_14",
+  "role": "block",
+  "path": "ATHRAN/regenesis/art/ml10_14/block.png",
+  "sha256": "5ef679605349f1b5d27ef88e2f6a91fca44d62f8f4e16a81c9bbc37480812014",
+  "source": "SACRED_ALPHA_B05_R01/ACCEPTED_CANDIDATE/new/ml10_14/ml10_14_relief_block_R02.png",
+  "asset_id": "ml10_14/relief_block",
+  "manifest_status": "ACCEPTED_CANDIDATE",
+  "visual_check": "2026-12-06 contact-sheet review: single clean object, transparent background (card is opaque paper by design), no text, no characters",
+  "approval": "ACCEPTED_CANDIDATE — bound for preview; final visual approval remains with owner"
+ },
+ {
+  "station": "ml10_16",
+  "role": "cargo_card",
+  "path": "ATHRAN/regenesis/art/ml10_16/cargo_card.jpg",
+  "sha256": "d2c91e0359ca1683ce59696a8aee714a9bc02f352f16fd06161b67080e8381bd",
+  "source": "SACRED_ALPHA_B05_R01/ACCEPTED_CANDIDATE/prior/ml10_16/ml10_16_shipping_card_original.jpg",
+  "asset_id": "ml10_16/shipping_card",
+  "manifest_status": "ACCEPTED_CANDIDATE",
+  "visual_check": "2026-12-06 contact-sheet review: single clean object, transparent background (card is opaque paper by design), no text, no characters",
+  "approval": "ACCEPTED_CANDIDATE — bound for preview; final visual approval remains with owner"
+ },
+ {
+  "station": "ml10_16",
+  "role": "warehouse",
+  "path": "ATHRAN/regenesis/art/ml10_16/warehouse.png",
+  "sha256": "2e014d1b739c0676c3d5ba7bfa6cf7a70853450e8a5a524a98ff379ea36400ce",
+  "source": "SACRED_ALPHA_B05_R01/ACCEPTED_CANDIDATE/new/ml10_16/ml10_16_dock_R02.png",
+  "asset_id": "ml10_16/dock",
+  "manifest_status": "ACCEPTED_CANDIDATE",
+  "visual_check": "2026-12-06 contact-sheet review: single clean object, transparent background (card is opaque paper by design), no text, no characters",
+  "approval": "ACCEPTED_CANDIDATE — bound for preview; final visual approval remains with owner"
+ },
+ {
+  "station": "ml10_16",
+  "role": "stamp",
+  "path": "ATHRAN/regenesis/art/ml10_16/stamp.png",
+  "sha256": "307bf2f92fba835a0b8a4694196c0e41233b9e9732bac43b94f8d15589aa7b92",
+  "source": "SACRED_ALPHA_B05_R01/ACCEPTED_CANDIDATE/new/ml10_16/ml10_16_stamp_R01.png",
+  "asset_id": "ml10_16/stamp",
+  "manifest_status": "ACCEPTED_CANDIDATE",
+  "visual_check": "2026-12-06 contact-sheet review: single clean object, transparent background (card is opaque paper by design), no text, no characters",
+  "approval": "ACCEPTED_CANDIDATE — bound for preview; final visual approval remains with owner"
+ }
+]

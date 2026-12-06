@@ -21,16 +21,19 @@ for(const n of ['01','02','03'])ENTRY['ml10_'+n]={id:'pz_ml10_'+n,load:()=>impor
 for(const n of ['04','05','06'])ENTRY['ml10_'+n]={id:'pz_ml10_'+n,load:async()=>(await import(W+'B02/03_SOURCE_CODE/rc5-driver.mjs')).rc5DriverFor('ml10_'+n)};
 for(const n of ['07','08','09'])ENTRY['ml10_'+n]={id:'pz_ml10_'+n,load:async()=>{const [{makeModule},{render},d]=await Promise.all([import(W+'B03/03_SOURCE_CODE/lab/driver.mjs'),import(W+'B03/03_SOURCE_CODE/lab/view.mjs'),fetch(W+`B03/02_LOGIC_AND_LEVELS/ml10_${n}.json`).then(r=>r.json())]);return makeModule(d,send,render)}};
 for(const n of ['10','11','12'])ENTRY['ml10_'+n]={id:'pz_ml10_'+n,load:()=>import(W+'B04/03_SOURCE_CODE/driver.mjs')};
+// gated stations, approved by the owner 2026-12-06: production ids through the binding layer (engines unchanged)
+for(const n of ['13','14','16'])ENTRY['ml10_'+n]={id:'pz_ml10_'+n,load:async()=>(await import('./production/binding.mjs')).b05Module('ml10_'+n)};
+for(const n of ['23','24'])ENTRY['ml10_'+n]={id:'pz_ml10_'+n,load:async()=>(await import('./production/binding.mjs')).b08Module('ml10_'+n)};
 for(const n of ['17','18','19'])ENTRY['ml10_'+n]={id:'pz_qa_b06_'+n,load:()=>import(W+'B06/03_SOURCE_CODE/touch-driver.mjs')};
 for(const n of ['20','21','22'])ENTRY['ml10_'+n]={id:'pz_ml10_'+n,load:()=>import(W+'B07/puzzles/driver.js')};
 // each locked station is styled by its own workshop's delivered stylesheet(s); loaded only while it is open
-const STYLE={B01:[W+'B01/03_SOURCE_CODE/HOST_FIXTURE/style.css'],B02:[W+'B02/03_SOURCE_CODE/qa.css'],B03:['styles/b03-lab.css'],B04:['styles/b04-lab.css',W+'B04/03_SOURCE_CODE/character-view.css',W+'B04/03_SOURCE_CODE/polish.css'],B06:[W+'B06/03_SOURCE_CODE/touch.css'],B07:[W+'B07/style.css']};
+const STYLE={B01:[W+'B01/03_SOURCE_CODE/HOST_FIXTURE/style.css'],B02:[W+'B02/03_SOURCE_CODE/qa.css'],B03:['styles/b03-lab.css'],B04:['styles/b04-lab.css',W+'B04/03_SOURCE_CODE/character-view.css',W+'B04/03_SOURCE_CODE/polish.css'],B06:[W+'B06/03_SOURCE_CODE/touch.css'],B07:[W+'B07/style.css'],B05:[W+'B05/character.css','production/production.css'],B08:[W+'B08/src/character.css','production/production.css']};
 let styleLinks=[];
 function useStyles(batch){for(const l of styleLinks)l.remove();styleLinks=(STYLE[batch]||[]).map(href=>{const l=document.createElement('link');l.rel='stylesheet';l.href=href;l.dataset.stationStyle=batch;document.head.append(l);return l});return Promise.all(styleLinks.map(l=>new Promise(r=>{l.onload=l.onerror=r})))}
 const GATE={B05:'بوابة تصميم: المحرك مثبت (حل وحيد)، والمواصفة تنتظر اعتماد المالك، وواجهة الإنتاج لم تُربط.',B08:'واجهة الإنتاج ومساحات اللمس وعناوين الاستحقاق معلقة (العرض الحالي تشخيصي).'};
 for(const [sid,e] of Object.entries(ENTRY))registry.register({id:e.id,version:'ENGINE_LOCK'},e.load);
 // the locked views announce moves with these events; Host.dispatch is the only path to state
-for(const ev of ['b01:action','b02-action','b04-action','b06:action','b07-action'])scope.listen(runtime,ev,e=>{e.stopPropagation();host.dispatch(e.detail)});
+for(const ev of ['b01:action','b02-action','b04-action','b06:action','b07-action','b05:action','b08:action'])scope.listen(runtime,ev,e=>{e.stopPropagation();host.dispatch(e.detail)});
 const stations=await fetch('stations.json').then(r=>r.json());
 function render(){
  const won=new Set(progress.list()),list=document.querySelector('#stations');list.replaceChildren();

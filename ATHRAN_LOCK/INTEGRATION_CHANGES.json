@@ -46,8 +46,10 @@
  "missing_art_policy": "not substituted with code-drawn art; requested in ATHRAN_FINAL/PRODUCTION_REQUESTS",
  "verification": {
   "delivered_tests": "297/297",
-  "full_solve": "09_PREVIEW_QA/athran/full_solve.py: 18 stations x Chromium+WebKit x 375/390/430 = 108 runs; all pass save/restore/identical state/complete/record once/reward once/no duplicate on replay/no overflow/no page error; only failures are the 12 missing B01 audio files (10 runs)",
-  "station_25": "0 records in all 6 runs; entry disabled"
+  "new_node_tests": "09_PREVIEW_QA/athran/production.test.mjs 8/8 (Host save/restore, full solve, record+reward once, no 2nd reward, 25 never registered, no witness imports) — added to CI",
+  "full_solve": "23 stations x Chromium+WebKit x 375/390/430 = 138/138 pass, zero failed requests (B01 audio now present); station 25: 0 records in 6 runs",
+  "real_tap": "13/14/16/23/24 solved by tapping real buttons: 30/30 (Chromium+WebKit, 3 viewports), touch targets >= 44px",
+  "built_output": "same full solve (69/69) and real tap (15/15) against /tmp build served with vercel rewrites, Chromium"
  },
  "art_recovery_R01": {
   "source": "ATHRAN_ART_RECOVERY_B01/B02_A/B02_B/B03_R01 (uploaded)",
@@ -66,7 +68,20 @@
   "B04/05_SEPARATED_ASSETS/board": "relay.webp, valve.webp, ice.webp sha256 = BOARD_ART_REGISTRY_R08; byte copies (valve/ice read from the Seven Seas folder without modifying it, as the registry records)"
  },
  "station_styles": "each station loads its own workshop's delivered CSS while open (B03/B04 inline harness styles copied verbatim to ATHRAN/regenesis/styles with source sha256)",
- "missing_still": {
-  "B01/07_AUDIO": "12 wav (error/hint/interact/success for 01-03); listed in B01/SHA256SUMS.txt, no generator delivered"
- }
+ "missing_still": {},
+ "b01_audio_recovery": {
+  "source": "ATHRAN_GRAND_FINAL_ALL_IN_ONE_R01 / ATHRAN_AUDIO_RECOVERY_B01_R01.zip",
+  "files": 12,
+  "checks": "outer ALL_IN_ONE_SHA256 OK; package sums 12/12; B01/SHA256SUMS.txt 12/12"
+ },
+ "art_recovery_full_R01": "16/16 identical to files already placed (no change)",
+ "gated_stations": {
+  "approved": "owner 2026-12-06: specifications 13/14/16/23/24 per PRODUCTION_UI_CONTRACTS; production ids pz_ml10_NN",
+  "binding": "ATHRAN/regenesis/production/binding.mjs maps pz_ml10_NN to the locked driver ids (pz_b05_lab_*, pz_qa_b08_*) and mounts the production view; locked drivers/rules imported unchanged",
+  "views": "production/view-b05.mjs, view-b08.mjs (+ui.mjs, production.css); actions leave the view only as b05:action / b08:action events bridged to Host.dispatch",
+  "art_bound": "5 ACCEPTED_CANDIDATE files from SACRED_ALPHA_B05_R01 (ATHRAN/regenesis/art/ART_BINDINGS.json); NEEDS_REFINEMENT/BLOCKED art not bound, controls are plain labelled buttons (no drawn substitutes)",
+  "characters": "B05 verified originals placed in B05/assets/characters (gitBlob checked); B08 uses locked character view with VERIFIED_EXACT_BYTES poses",
+  "station_25": "not registered, Progress refuses pz_ml10_25, entry disabled"
+ },
+ "build": "TITAN/tools/build-rc2.mjs now ships only runtime parts of ATHRAN_LOCK/workshops (LOCK_RUNTIME allowlist, LOCK_BLOCK for tests/proofs/witnesses/reports/harness pages); release-gate resolves relative template asset paths; gate passes"
 }

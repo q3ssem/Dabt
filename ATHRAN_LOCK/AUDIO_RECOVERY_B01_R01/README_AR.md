@@ -1,0 +1,1 @@
+استرداد ملفات WAV الأصلية الـ12 من B01 RC08 DELIVERY. جميع بصمات SHA256 مطابقة لسجل ATHRAN_LOCK/workshops/B01/SHA256SUMS.txt في الالتزام 1f3aa76708288f9b85a2d71dedf637faae4b44d3. فك الحزمة داخل ATHRAN_LOCK بحيث تندمج المسارات مع workshops/B01/07_AUDIO. لا تعدل المحركات أو الأصوات. أعد اختبار تحميل الصوت والحل الكامل.
