@@ -4,6 +4,7 @@ import {Scope} from '../../../02_CORE/scope.js';
 import {SaveStore} from '../../../02_CORE/save.js';
 import {Progress} from '../../../02_CORE/progress.js';
 import {AudioService} from '../../../02_CORE/audio.js';
+import {bindWorldSound} from '../../../03_APPLICATION/world-sound.js';
 import {stations,seas,loadStation,portrait} from './stations.js';
 
 // Under the lab namespace, opening an existing prototype save cannot replace it.
@@ -77,11 +78,8 @@ function close(){
   }
 }
 page.listen(back,'click',close);
-page.listen(sound,'click',()=>{
-  audio.setMuted(!audio.muted);
-  sound.setAttribute('aria-pressed',String(!audio.muted));
-  sound.textContent=audio.muted?'الصوت مغلق':'الصوت مفعّل';
-});
+const soundBinding=bindWorldSound({storage,key:'sound',audio,onChange:muted=>{sound.setAttribute('aria-pressed',String(!muted));sound.textContent=muted?'الصوت مغلق':'الصوت مفعّل'},onError:()=>{status.textContent='تعذر حفظ تفضيل الصوت.'}});
+page.listen(sound,'click',()=>soundBinding.toggle());
 page.listen(window,'pagehide',event=>{if(!event.persisted){try{clear();}finally{page.dispose();}}});
 
 const isolatedStyles=`

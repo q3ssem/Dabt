@@ -15,13 +15,13 @@ import {migrateLegacyIds,lockedIdAdapter,B06_LEGACY} from './production/identity
 const identityMigration=migrateLegacyIds(storage);
 const progress=new Progress(storage);const record=progress.record.bind(progress);progress.record=(id,engine)=>BLOCKED.has(id)?false:record(id,engine);
 import {athranAudio} from './production/audio-adapter.mjs';
+import {bindWorldSound} from '../../03_APPLICATION/world-sound.js';
 import {attachSkin} from './production/art-skin.mjs';
 let detachSkin=()=>{};
 const registry=new Registry(),scope=new Scope(),coreAudio=new AudioService(),audio=athranAudio(coreAudio),save=new SaveStore(storage),host=new Host(registry,{save,progress,audio});
 audio.bindVisibility(document,scope);
 // sound control: muted by default (AudioService), the choice is kept in the preview namespace
-{const t=document.querySelector('#sound-toggle');const apply=m=>{audio.setMuted(m);if(t){t.setAttribute('aria-pressed',String(!m));t.textContent=m?'الصوت: مكتوم':'الصوت: مفعّل'}};
- apply(storage.getItem('sound')!=='on');t?.addEventListener('click',()=>{const m=!audio.muted;try{storage.setItem('sound',m?'off':'on')}catch{}apply(m)});}
+{const t=document.querySelector('#sound-toggle'),notice=document.querySelector('#sound-status');const binding=bindWorldSound({storage,key:'sound',audio,onChange:m=>{t.setAttribute('aria-pressed',String(!m));t.textContent=m?'الصوت: مكتوم':'الصوت: مفعّل'},onError:()=>{notice.hidden=false;notice.textContent='تعذر حفظ تفضيل الصوت.'}});scope.listen(t,'click',()=>{if(binding.toggle())notice.hidden=true});}
 const runtime=document.querySelector('#runtime');
 const send=a=>host.dispatch(a);
 // station -> {registry id, loader}; ids follow what each locked driver accepts (see INTEGRATION_CHANGES.json)

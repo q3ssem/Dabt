@@ -5,9 +5,21 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>أسرار أَثْرَان — MINDLAB VI</title>
 <link rel="stylesheet" href="regenesis.css">
+<style>
+body>.bar,#list,main>#play>#close{font-family:var(--ml-font,system-ui,sans-serif);font-size:var(--ml-font-size,16px);line-height:var(--ml-line-height,1.6);overflow-wrap:anywhere}
+body>.bar{flex-wrap:wrap}
+#list h1{font-size:calc(22px * var(--ml-text-scale,1))}
+#list .muted{font-size:calc(14px * var(--ml-text-scale,1))}
+#list :is(.stations small,.badge){font-size:calc(12px * var(--ml-text-scale,1))}
+#list .stations button{box-sizing:border-box;flex-wrap:wrap;overflow-wrap:anywhere}
+html[data-contrast=high] #list :is(button,.muted,small){color:#161616}
+html[data-contrast=high] #list button{background:#fff;border-color:#333}
+html[data-motion=reduce] :is(body>.bar,#list) *{animation:none!important;transition:none!important}
+</style>
+<script type="module" src="../../03_APPLICATION/world-display.js"></script>
 </head>
 <body>
-<header class="bar"><a href="../../03_APPLICATION/index.html#side" class="back">رجوع إلى MINDLAB VI</a><button type="button" id="sound-toggle" class="back sound" aria-pressed="false">الصوت: مكتوم</button><span class="hold" role="note">معاينة للمالك · HOLD · تقدم منفصل عن القصة</span></header>
+<header class="bar"><a href="../../03_APPLICATION/index.html#side" class="back">رجوع إلى MINDLAB VI</a><button type="button" id="sound-toggle" class="back sound" aria-pressed="false">الصوت: مكتوم</button><a class="back" href="../../03_APPLICATION/index.html#settings">إعدادات العرض</a><span class="hold" role="note">معاينة للمالك · HOLD · تقدم منفصل عن القصة</span></header><p id="sound-status" role="status" hidden></p>
 <main>
  <section id="list" aria-labelledby="t"><h1 id="t">أسرار أَثْرَان — عهد الذاكرة المنسية</h1><p id="summary" class="muted"></p><ol id="stations" class="stations"></ol></section>
  <section id="play" hidden aria-live="polite"><button type="button" id="close" class="back">العودة إلى المحطات</button><div id="runtime"></div></section>

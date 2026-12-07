@@ -15,10 +15,20 @@ summary{cursor:pointer;min-height:44px;padding:.43rem;display:list-item}details 
 #host-status{font-size:.86rem;color:#4d594e;min-height:1.5rem}#host-status:empty{min-height:0}
 body{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);padding-inline-start:env(safe-area-inset-right);padding-inline-end:env(safe-area-inset-left)}
 header strong{min-width:0;overflow-wrap:anywhere}#runtime{max-width:100%;min-width:0}
+/* CRYSTAL catalog and shell only */
+header,#catalog,#host-status,body>a{font-family:var(--ml-font,system-ui,sans-serif);font-size:var(--ml-font-size,16px);line-height:var(--ml-line-height,1.5);overflow-wrap:anywhere}
+#catalog h1{font-size:calc(24px * var(--ml-text-scale,1))}
+#catalog button{white-space:normal;min-height:44px}
+html[data-contrast=high] :is(header,#catalog,#host-status,body>a){color:#161616}
+html[data-contrast=high] #catalog :is(button,details){background:#fff;color:#161616;border-color:#333}
+html[data-motion=reduce] :is(header,#catalog,#host-status) *{animation:none!important;transition:none!important}
+[hidden]{display:none!important}
 </style>
+<script type="module" src="../../../03_APPLICATION/world-display.js"></script>
 <script type="module" src="./lab.js"></script>
 </head>
 <body><a href="../../../index.html" style="display:inline-flex;align-items:center;min-height:44px;margin:8px;color:#426e59;text-decoration:none">‹ التجربة الشاملة</a>
+<a href="../../../03_APPLICATION/index.html#settings" style="display:inline-flex;min-height:44px;align-items:center;margin:8px;color:#426e59">إعدادات العرض</a>
 <header><strong>مختبر العقل ٦ · مرشح ربط البحار</strong><button id="sound" aria-pressed="false">الصوت مغلق</button><button id="back" hidden>المحطات</button></header>
 <main>
 <section id="catalog"><h1>حكايات البحار السبعة</h1><p>استعراض محطات مرشح الربط للتحقق من الحفظ والإنجاز داخل النواة.</p></section>
