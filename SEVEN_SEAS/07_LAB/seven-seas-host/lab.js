@@ -64,7 +64,7 @@ function clear(){
   generation++;
   const closing=session;
   session=undefined;
-  try{host.close();}finally{closing?.dispose();runtime.replaceChildren();}
+  try{host.close();}finally{try{closing?.dispose()}finally{runtime.replaceChildren()}}
 }
 function close(){
   clear();
@@ -72,15 +72,19 @@ function close(){
   catalog.hidden=false;
   back.hidden=true;
   status.textContent='';
+  refreshProgress();
+}
+function refreshProgress(){
   const wins=new Set(progress.list());
   for(const station of stations){
     buttons.get(station.id).textContent=station.title+(wins.has(station.id)?' · حُفظ الأثر':'');
   }
 }
+refreshProgress();
 page.listen(back,'click',close);
 const soundBinding=bindWorldSound({storage,key:'sound',audio,onChange:muted=>{sound.setAttribute('aria-pressed',String(!muted));sound.textContent=muted?'الصوت مغلق':'الصوت مفعّل'},onError:()=>{status.textContent='تعذر حفظ تفضيل الصوت.'}});
 page.listen(sound,'click',()=>soundBinding.toggle());
-page.listen(window,'pagehide',event=>{if(!event.persisted){try{clear();}finally{page.dispose();}}});
+page.listen(window,'pagehide',event=>{try{close()}catch(error){console.error('sea cleanup failed',error)}finally{if(!event.persisted)page.dispose()}});
 
 const isolatedStyles=`
 :host{display:block;position:relative;color:#2a3027;font-family:system-ui,Tahoma,sans-serif}
@@ -178,6 +182,6 @@ async function open(station){
     if(restored==='invalid'||restored==='unavailable-or-corrupt')status.textContent='تعذر استعادة سجل المحطة؛ عُرضت بدايتها.';
   }catch(error){
     if(ticket!==generation)return;
-    status.textContent=error instanceof Error?error.message:'تعذر تشغيل المحطة.';
+    console.error('sea station open failed',error);try{clear()}catch(cleanup){console.error('sea cleanup failed',cleanup)}status.textContent='تعذر تشغيل المحطة. ارجع إلى المحطات وأعد المحاولة.';
   }
 }

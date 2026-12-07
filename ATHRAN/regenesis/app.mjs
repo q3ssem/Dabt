@@ -16,6 +16,7 @@ const identityMigration=migrateLegacyIds(storage);
 const progress=new Progress(storage);const record=progress.record.bind(progress);progress.record=(id,engine)=>BLOCKED.has(id)?false:record(id,engine);
 import {athranAudio} from './production/audio-adapter.mjs';
 import {bindWorldSound} from '../../03_APPLICATION/world-sound.js';
+import {createRouteGate} from '../../03_APPLICATION/route-gate.js';
 import {attachSkin} from './production/art-skin.mjs';
 let detachSkin=()=>{};
 const registry=new Registry(),scope=new Scope(),coreAudio=new AudioService(),audio=athranAudio(coreAudio),save=new SaveStore(storage),host=new Host(registry,{save,progress,audio});
@@ -38,8 +39,19 @@ for(const n of ['17','18','19'])ENTRY['ml10_'+n]={id:'pz_ml10_'+n,load:async()=>
 for(const n of ['20','21','22'])ENTRY['ml10_'+n]={id:'pz_ml10_'+n,load:async()=>(await import('./production/view-b07.mjs')).b07Module('ml10_'+n)};
 // each locked station is styled by its own workshop's delivered stylesheet(s); loaded only while it is open
 const STYLE={B01:[W+'B01/03_SOURCE_CODE/HOST_FIXTURE/style.css'],B02:[W+'B02/03_SOURCE_CODE/qa.css'],B03:['styles/b03-lab.css'],B04:['styles/b04-lab.css',W+'B04/03_SOURCE_CODE/character-view.css',W+'B04/03_SOURCE_CODE/polish.css','production/art-skin.css'],B06:[W+'B06/03_SOURCE_CODE/touch.css'],B07:['production/production.css'],B05:[W+'B05/character.css','production/production.css'],B08:[W+'B08/src/character.css','production/production.css']};
-let styleLinks=[];
-function useStyles(batch){for(const l of styleLinks)l.remove();styleLinks=(STYLE[batch]||[]).map(href=>{const l=document.createElement('link');l.rel='stylesheet';l.href=href;l.dataset.stationStyle=batch;document.head.append(l);return l});return Promise.all(styleLinks.map(l=>new Promise(r=>{l.onload=l.onerror=r})))}
+let styleLinks=[],cancelStyles=()=>{};
+const gate=createRouteGate();
+function clearStyles(){cancelStyles();cancelStyles=()=>{};for(const l of styleLinks)l.remove();styleLinks=[]}
+function useStyles(batch){
+ clearStyles();const finishers=[];
+ const pending=(STYLE[batch]||[]).map(href=>new Promise(resolve=>{
+  const l=document.createElement('link');l.rel='stylesheet';l.href=href;l.dataset.stationStyle=batch;styleLinks.push(l);
+  let done=false,timer;const finish=ok=>{if(done)return;done=true;clearTimeout(timer);l.onload=l.onerror=null;resolve(ok)};
+  finishers.push(()=>finish(false));l.onload=()=>finish(true);l.onerror=()=>finish(false);timer=setTimeout(()=>finish(false),10000);document.head.append(l);
+ }));
+ cancelStyles=()=>finishers.forEach(f=>f());
+ return Promise.all(pending).then(results=>results.every(Boolean));
+}
 const GATE={B05:'بوابة تصميم: المحرك مثبت (حل وحيد)، والمواصفة تنتظر اعتماد المالك، وواجهة الإنتاج لم تُربط.',B08:'واجهة الإنتاج ومساحات اللمس وعناوين الاستحقاق معلقة (العرض الحالي تشخيصي).'};
 for(const [sid,e] of Object.entries(ENTRY))registry.register({id:e.id,version:'ENGINE_LOCK'},e.load);
 // the locked views announce moves with these events; Host.dispatch is the only path to state
@@ -55,16 +67,24 @@ function render(){
   const badge=document.createElement('span');badge.className='badge'+(gate?' gate':ENTRY[s.id]&&won.has(ENTRY[s.id].id)?' done':'');badge.textContent=gate?'بوابة':won.has(ENTRY[s.id].id)?'مكتملة':'متاحة';
   b.append(t,badge);if(gate)b.disabled=true;else b.onclick=()=>{location.hash='#station/'+s.id};li.append(b);list.append(li)});
 }
+function releaseStation(){detachSkin();detachSkin=()=>{};try{host.close()}finally{clearStyles();runtime.replaceChildren()}}
 async function route(){
- const m=/^#station\/(ml10_\d\d)$/.exec(location.hash);
- detachSkin();detachSkin=()=>{};
- if(!m||!ENTRY[m[1]]){host.close();useStyles(null);document.querySelector('#play').hidden=true;document.querySelector('#list').hidden=false;render();return}
+ const ticket=gate.begin(),m=/^#station\/(ml10_\d\d)$/.exec(location.hash);
+ try{releaseStation()}catch(error){console.error('station cleanup failed',error);runtime.textContent='تعذر تنظيف المحطة السابقة.';return}
+ if(!m||!ENTRY[m[1]]){document.querySelector('#play').hidden=true;document.querySelector('#list').hidden=false;render();return}
  document.querySelector('#list').hidden=true;document.querySelector('#play').hidden=false;
- const batch=stations.find(s=>s.id===m[1]).batch;await useStyles(batch);
- try{await host.open(ENTRY[m[1]].id,runtime)}catch(err){console.error('station open failed',err);runtime.textContent='تعذر فتح المحطة.'}
- detachSkin=attachSkin(m[1],runtime);
+ const station=stations.find(s=>s.id===m[1]);if(!station){runtime.textContent='المحطة غير متاحة.';return}
+ runtime.textContent='تحميل المحطة…';
+ try{
+  const styled=await useStyles(station.batch);if(!gate.current(ticket))return;
+  if(!styled)throw Error('station styles unavailable');runtime.replaceChildren();
+  const opened=await host.open(ENTRY[m[1]].id,runtime);if(!opened||!gate.current(ticket))return;
+  detachSkin=attachSkin(m[1],runtime);
+ }catch(err){if(!gate.current(ticket))return;console.error('station open failed',err);try{releaseStation()}catch(cleanup){console.error('station cleanup failed',cleanup)}runtime.textContent='تعذر فتح المحطة.'}
 }
 document.querySelector('#close').onclick=()=>{location.hash=''};
-scope.listen(window,'hashchange',route);scope.listen(window,'pagehide',()=>{detachSkin();host.close()});
+scope.listen(window,'hashchange',route);
+scope.listen(window,'pagehide',event=>{gate.invalidate();try{releaseStation()}catch(error){console.error('station cleanup failed',error)}finally{if(!event.persisted)scope.dispose()}});
+scope.listen(window,'pageshow',event=>{if(event.persisted)void route()});
 window.athranPreview=Object.freeze({audioLog:()=>audio.log.slice(),identityMigration:()=>identityMigration,status:()=>host.status(),snapshot:()=>host.snapshot(),progress:()=>progress.list(),dispatch:a=>host.dispatch(a)});
 await route();
