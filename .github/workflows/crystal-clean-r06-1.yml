@@ -1,0 +1,57 @@
+name: CRYSTAL R06.1 clean build and visual certification
+on:
+  push:
+    branches: ['qa/crystal-r06-1-clean-build']
+permissions:
+  contents: read
+jobs:
+  build-and-audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: cp 09_QA/crystal_clean_r06_1.py /tmp/crystal_clean_r06_1.py
+      - uses: actions/checkout@v4
+        with:
+          ref: dccb8588ff9aea11837354f0c8daf279eadde666
+          path: previous-crystal
+          persist-credentials: false
+      - run: |
+          test "$(git -C previous-crystal rev-parse HEAD)" = "dccb8588ff9aea11837354f0c8daf279eadde666"
+          mv previous-crystal /tmp/crystal-previous
+      - uses: actions/checkout@v4
+        with:
+          ref: 4ec0505d80eb7d8649ad1278da808d1ad0863218
+          persist-credentials: false
+      - run: |
+          test "$(git rev-parse HEAD)" = "4ec0505d80eb7d8649ad1278da808d1ad0863218"
+          mkdir -p /tmp/crystal-clean-evidence
+          node --check 03_APPLICATION/app.js
+          node --check 03_APPLICATION/ui/icons.js
+          node --check sw.js
+          node /tmp/crystal-previous/TITAN/tools/build-rc2.mjs /tmp/crystal-old-build
+          node TITAN/tools/build-rc2.mjs /tmp/crystal-new-build
+          cp /tmp/crystal-new-build.dedupe-report.json /tmp/crystal-clean-evidence/dedupe.json
+          rc=0
+          node TITAN/tools/release-gate.mjs /tmp/crystal-new-build --previous /tmp/crystal-old-build || rc=$?
+          cp /tmp/crystal-new-build.release-gate.json /tmp/crystal-clean-evidence/release-gate.json
+          cp /tmp/crystal-new-build.inventory.json /tmp/crystal-clean-evidence/inventory.json
+          echo "RELEASE_GATE_EXIT=$rc"
+          exit "$rc"
+      - run: |
+          python3 -m venv /tmp/crystal-clean-env
+          /tmp/crystal-clean-env/bin/pip install playwright==1.57.0
+          /tmp/crystal-clean-env/bin/playwright install --with-deps chromium webkit
+      - run: |
+          rc=0
+          /tmp/crystal-clean-env/bin/python /tmp/crystal_clean_r06_1.py chromium /tmp/crystal-new-build || rc=1
+          /tmp/crystal-clean-env/bin/python /tmp/crystal_clean_r06_1.py webkit /tmp/crystal-new-build || rc=1
+          exit "$rc"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: crystal-r06-1-clean-build-evidence
+          path: /tmp/crystal-clean-evidence/
+          retention-days: 7
