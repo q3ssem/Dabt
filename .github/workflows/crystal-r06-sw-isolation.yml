@@ -1,0 +1,30 @@
+name: CRYSTAL R06 WebKit cache isolation
+on:
+  push:
+    branches: ['qa/crystal-r06-sw-isolation']
+permissions:
+  contents: read
+jobs:
+  isolate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: cp 09_QA/crystal_r06_sw_isolation.py /tmp/crystal_r06_sw_isolation.py
+      - uses: actions/checkout@v4
+        with:
+          ref: dccb8588ff9aea11837354f0c8daf279eadde666
+          persist-credentials: false
+      - run: |
+          test "$(git rev-parse HEAD)" = "dccb8588ff9aea11837354f0c8daf279eadde666"
+          python3 -m venv /tmp/crystal-sw-env
+          /tmp/crystal-sw-env/bin/pip install playwright==1.57.0
+          /tmp/crystal-sw-env/bin/playwright install --with-deps webkit
+          /tmp/crystal-sw-env/bin/python /tmp/crystal_r06_sw_isolation.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: crystal-r06-webkit-cache-isolation
+          path: /tmp/crystal-sw-isolation/
