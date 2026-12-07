@@ -1,0 +1,2 @@
+# R16 candidate
+Seven visible and three secret source packages in a separate QA archive, never in visible pilot/catalog. Prior 70 byte hashes and identity prefix enforced. Six targeted view candidates. Remaining four renderer candidates require CLEAN refinement. Model and syntax checks only; browser and visual certification deferred. 062 is excluded pending REFORGE reconciliation. No deployment or main edit.
