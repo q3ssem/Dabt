@@ -1,0 +1,2 @@
+# R15 — 70-engine candidate
+Ten distinct visible non-REFORGE engines. Six view candidates (059,060,061,072,074,078), four remaining donor-view refinements (068–071). Asset derivatives preserve originals; exact 60-engine prefix and previous runtime hash checks before catalog expansion. Ten model-only solution routes. No browser, physical device or native integration certification. No official deployment.
