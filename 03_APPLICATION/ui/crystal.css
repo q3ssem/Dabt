@@ -1,0 +1,35 @@
+/* CRYSTAL R03.1: consume existing TITAN tokens; no runtime geometry or image dependencies. */
+.cr-icon{display:block;flex:none;width:24px;height:24px;color:inherit}
+.cr-shell{--cr-surface:var(--ml-color-surface,#fffcf5);--cr-ink:var(--ml-color-ink,#292621);--cr-muted:var(--ml-color-ink-muted,#62584b);--cr-line:var(--ml-color-line,#cfc0a7);--cr-paper:var(--ml-color-paper,#f4ebdd);--cr-gap:var(--ml-space-3,12px)}
+.cr-shell:not(.playing-puzzle){background:var(--cr-paper);color:var(--cr-ink)}
+.cr-shell:not(.playing-puzzle) :is(.tile,.cr-card,.chapter,.training-summary,.progress-summary,.journal-shelf,.ml-choice){background:var(--cr-surface);border-color:var(--cr-line);border-radius:var(--ml-radius-medium,14px);color:var(--cr-ink)}
+.cr-shell:not(.playing-puzzle) :is(.tile,.cr-card,.chapter,.cr-world-card,.training-summary){box-shadow:none}
+.cr-shell:not(.playing-puzzle) :is(.tile,.cr-card){gap:8px;justify-content:flex-start;min-height:132px;text-align:start;padding:var(--cr-gap);min-width:0}
+.cr-shell:not(.playing-puzzle) :is(.tile,.cr-card) .cr-icon{box-sizing:content-box;width:26px;height:26px;padding:9px;border-radius:12px;background:#e9ded0;color:#74502e}
+.cr-shell:not(.playing-puzzle) [data-cr-tone=sea] .cr-icon{background:#dcebe6;color:#285b51}
+.cr-shell:not(.playing-puzzle) [data-cr-tone=brain] .cr-icon{background:#e7e4f0;color:#51416f}
+.cr-shell:not(.playing-puzzle) [data-cr-tone=athran] .cr-icon{background:#f0e1cd;color:#784e24}
+.cr-shell:not(.playing-puzzle) [data-cr-tone=progress] .cr-icon{background:#e2ebd9;color:#3b6436}
+.cr-shell:not(.playing-puzzle) :is(.tile,.cr-card) :is(small,span):not(.number){color:var(--cr-muted)}
+.cr-shell:not(.playing-puzzle) :is(.tile,.cr-card,.chapter) :is(strong,b){line-height:1.45}
+.cr-shell:not(.playing-puzzle) :is(.tile,.cr-card,.chapter,.ml-choice) :is(strong,b,small,span){overflow-wrap:anywhere}
+.cr-shell:not(.playing-puzzle) .chapter-cover{background:#e9ded0;width:56px;height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#74502e}
+.cr-shell:not(.playing-puzzle) .chapter-cover .cr-icon{width:23px;height:23px}
+.cr-shell:not(.playing-puzzle) .chapter-cover .number{font-size:calc(12px * var(--ml-text-scale,1));line-height:1}
+.cr-shell:not(.playing-puzzle) .chapter[data-tone=sea] .chapter-cover{color:#285b51;background:#dcebe6}
+.cr-shell:not(.playing-puzzle) .chapter[data-tone=ink] .chapter-cover{color:#51416f;background:#e7e4f0}
+.cr-shell:not(.playing-puzzle) nav[aria-label="التنقل الرئيسي"]{box-shadow:none;gap:5px}
+.cr-shell:not(.playing-puzzle) nav[aria-label="التنقل الرئيسي"]>button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:7px 3px;min-height:64px;border-radius:12px;background:var(--cr-surface);color:var(--cr-muted)}
+.cr-shell:not(.playing-puzzle) nav[aria-label="التنقل الرئيسي"]>button[aria-current=page]{background:#344b41;color:#fff;border-color:#344b41}
+.cr-shell:not(.playing-puzzle) nav .cr-icon{width:23px;height:23px}
+.cr-shell:not(.playing-puzzle) .ml-choices{border:1px solid var(--cr-line);border-radius:var(--ml-radius-medium,14px);padding:12px;margin-block:12px;min-inline-size:0}
+.cr-shell:not(.playing-puzzle) .ml-choices__legend{font-weight:700;padding-inline:6px;color:var(--cr-ink)}
+.cr-shell:not(.playing-puzzle) .ml-choice:has(input:checked){border-color:#344b41;background:#edf2eb}
+.cr-shell:not(.playing-puzzle) .ml-status:empty{display:none}
+.cr-shell:not(.playing-puzzle) :is(.tile,.cr-card,.chapter,.ml-button,.ml-choice,nav button):focus-visible{outline:3px solid var(--ml-color-focus,#1f5f8b);outline-offset:2px}
+.cr-shell:not(.playing-puzzle) .cr-world-card{border-radius:var(--ml-radius-medium,14px);min-width:0}
+html[data-contrast=high] .cr-shell:not(.playing-puzzle){--cr-paper:#fff;--cr-surface:#fff;--cr-ink:#161616;--cr-muted:#242424;--cr-line:#333}
+html[data-contrast=high] .cr-shell:not(.playing-puzzle) :is(.tile,.cr-card,.chapter) .cr-icon{background:#fff;color:#161616;border:1px solid #333}
+html[data-contrast=high] .cr-shell:not(.playing-puzzle) .ml-choice:has(input:checked){background:#fff;border:2px solid #161616}
+html[data-text-size=large] .cr-shell:not(.playing-puzzle) .tiles{grid-template-columns:1fr}
+@media(max-width:350px){.cr-shell:not(.playing-puzzle) .tiles{grid-template-columns:1fr}}

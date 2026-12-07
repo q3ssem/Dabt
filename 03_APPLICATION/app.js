@@ -1,4 +1,5 @@
 import {initTitan} from './titan-integration.js';
+import {iconNode,decorateNavigation} from './ui/icons.js';
 import {bindLibrarySound} from './library-sound.js';
 import {createVerifiedImporter} from '../02_CORE/verified-import.js';
 import {registerDragonWar} from '../04_PUZZLES/dragonwar1/register.mjs';
@@ -12,6 +13,7 @@ import {resolveRoute,routeHash,publicItems,searchPublic,validateCatalog} from '.
 import {validatePresentation,chapterPresentation,chapterParent,libraryProgress} from './presentation.js';
 const screen=document.querySelector('#screen'),scope=new Scope(),audio=new AudioService();
 let storage;try{storage=window.localStorage}catch{}
+decorateNavigation(document);
 const titan=initTitan({storage});let enginePackages=null;
 const progress=new Progress(storage,{namespace:'dragonwar1-library'}),registry=new Registry(),host=new Host(registry,{audio,save:new SaveStore(storage),progress});
 audio.bindVisibility(document,scope);
@@ -31,10 +33,10 @@ function fitRuntime(){if(current==='puzzle'){const width=screen.clientWidth;if(w
 const viewportObserver=new ResizeObserver(fitRuntime);viewportObserver.observe(screen);scope.add(()=>viewportObserver.disconnect());scope.listen(window,'resize',fitRuntime);
 const visibleProgress=()=>libraryProgress(routes,progress.list());
 function head(title,desc){const h=el('section','page-head');h.append(el('h2','',title),el('p','muted',desc));return h}
-function card(title,detail,number,action){const c=button('','card',action);if(number!==null)c.append(el('span','number',ar(number)));c.append(el('strong','',title),el('small','',detail));return c}
+function card(title,detail,number,action,icon='library',tone='neutral'){const c=button('','card cr-card',action);c.dataset.crTone=tone;c.append(iconNode(document,icon));if(number!==null)c.append(el('span','number',ar(number)));c.append(el('strong','',title),el('small','',detail));return c}
 function sectionItems(section){return publicItems(routes,section).filter(p=>registry.get(p.id))}
 function notice(text){return el('p','notice',text)}
-function chapterButton(c,i,side=false){const b=button('','chapter',()=>go('chapter',c.id));const meta=chapterPresentation(presentation,c.id);b.dataset.tone=meta.tone;const cover=el('span','chapter-cover');cover.setAttribute('aria-hidden','true');if(meta.asset){const img=el('img');img.alt='';img.loading='lazy';img.decoding='async';img.src=meta.asset;img.onerror=()=>img.remove();cover.append(img)}cover.append(el('span','number',ar(i+1)));const text=el('div');text.append(el('strong','',c.title),el('small','',ar(c.stations.length)+' محطة · '+(side?'مسار مستقل':'فصل من الرحلة')));const arrow=el('span','muted','‹');arrow.setAttribute('aria-hidden','true');b.append(cover,text,arrow);return b}
+function chapterButton(c,i,side=false){const b=button('','chapter',()=>go('chapter',c.id));const meta=chapterPresentation(presentation,c.id);b.dataset.tone=meta.tone;const cover=el('span','chapter-cover');cover.setAttribute('aria-hidden','true');cover.append(iconNode(document,side?'athran':meta.tone==='sea'?'sea':'chapter'));cover.append(el('span','number',ar(i+1)));const text=el('div');text.append(el('strong','',c.title),el('small','',ar(c.stations.length)+' محطة · '+(side?'مسار مستقل':'فصل من الرحلة')));const arrow=el('span','muted','‹');arrow.setAttribute('aria-hidden','true');b.append(cover,text,arrow);return b}
 function go(page='home',id){if(!routes)return;if(page==='brain'){location.href='../NEUROGENESIS/index.html';return;}const hash=routeHash(resolveRoute(routeHash({page,id}),routes));if(location.hash!==hash)history.pushState(null,'',hash);showRoute();}
 function showRoute(){if(!routes||suspended)return;const {page,id}=resolveRoute(location.hash,routes);const key=routeHash({page,id});if(key===renderedRoute)return;host.close();document.body.classList.toggle('playing-puzzle',page==='puzzle');current=page;render(page,id);renderedRoute=key;for(const b of document.querySelectorAll('[data-page]')){const active=page==='chapter'||page==='side'||page==='journal'?'campaign':page==='section'?'library':page==='progress'?'home':page;if(b.dataset.page===active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')}screen.focus({preventScroll:true});window.scrollTo(0,0)}
 scope.listen(window,'popstate',showRoute);
@@ -50,7 +52,7 @@ function render(page,id){titan.stats.stop();screen.replaceChildren();
  if(page==='settings'){titan.renderSettings(screen,{head,notice,go,soundBinding});return;}
  if(page==='home'){
   const hero=el('section','hero');hero.append(el('p','eyebrow','رحلة الكنز'),el('h2','','لكل لغز حكاية'),el('p','','ثلاثة فصول، وعوالم من الأدلة والأسرار تنتظر الاكتشاف.'),button('استكشف فصول الرحلة','',()=>go('campaign')));screen.append(hero);
-  screen.append(el('h3','section-heading','اختر تجربتك'));const grid=el('div','grid');{const last=titan.resume.last(),p=last&&routes.puzzles.find(x=>x.id===last.id&&x.visibility==='normal');if(p)grid.append(card('متابعة آخر لغز',p.title??p.name??p.id,null,()=>go('puzzle',p.id)));}grid.append(card('مكتبة الألغاز','أقسام مستقلة',null,()=>go('library')),card('رحلة جانبية','أسرار أَثْرَان',null,()=>go('side')),card('ألعاب العقل','١٩ تجربة بحثية',19,()=>go('brain')),card('دفتر التقدم','إنجازات المكتبة المسجلة',visibleProgress().completed.length,()=>go('progress')));screen.append(grid,button('مختبر البحار السبعة · ٢١ محطة','journey-entry',()=>{location.href='../SEVEN_SEAS/07_LAB/seven-seas-host/index.html'}));
+  screen.append(el('h3','section-heading','اختر تجربتك'));const grid=el('div','grid');{const last=titan.resume.last(),p=last&&routes.puzzles.find(x=>x.id===last.id&&x.visibility==='normal');if(p)grid.append(card('متابعة آخر لغز',p.title??p.name??p.id,null,()=>go('puzzle',p.id),'resume','progress'));}grid.append(card('مكتبة الألغاز','أقسام مستقلة',null,()=>go('library')),card('رحلة جانبية','أسرار أَثْرَان',null,()=>go('side'),'athran','athran'),card('ألعاب العقل','١٩ تجربة بحثية',19,()=>go('brain'),'brain','brain'),card('دفتر التقدم','إنجازات المكتبة المسجلة',visibleProgress().completed.length,()=>go('progress'),'progress','progress'));screen.append(grid,button('مختبر البحار السبعة · ٢١ محطة','journey-entry',()=>{location.href='../SEVEN_SEAS/07_LAB/seven-seas-host/index.html'}));
   return;
  }
  if(page==='campaign'||page==='side'){
