@@ -3,6 +3,7 @@
 // startup self-check (R04.33), local backup/restore with preview (R04.32), shared components
 // (R04.22/23). Player progress keys are never written here except through explicit restore.
 import {createSettings} from '../02_CORE/settings.js';
+import {singleFlight,planPrefetch} from './ui/efficiency.js';
 import {applyText} from '../02_CORE/text-settings.js';
 import {createLocalStats,createResume} from '../02_CORE/player-experience.js';
 import {runSelfCheck,createRepairer} from '../02_CORE/self-check.js';
@@ -23,8 +24,7 @@ export function initTitan({storage,doc=document,win=window}){
  function applyChrome(){const nav=doc.querySelector('nav');if(!nav)return;nav.dir=i18n.dir;nav.lang=i18n.lang;for(const b of nav.querySelectorAll('button[data-page]')){const k='nav.'+b.dataset.page;if(CATALOGS.ar[k]){const label=b.querySelector('.cr-nav-label');if(label)label.textContent=i18n.t(k);else b.textContent=i18n.t(k)}}}
  function apply(){const s=settings.get();const soundChoice=doc.querySelectorAll('input[type=radio][name=sound]');for(const input of soundChoice)input.checked=input.value===String(s.sound);i18n.setLang(s.lang);applyChrome();applyText(doc,s.text);doc.documentElement.dataset.textSize=s.text.scale>1?'large':'normal';doc.documentElement.dataset.motion=settings.reducedMotion(media)?'reduce':'full';doc.documentElement.dataset.contrast=s.contrast;}
  apply();settings.subscribe(apply);media?.addEventListener?.('change',apply);
- let check={status:'pending',findings:[],repairs:[]};
- const checking=runSelfCheck({storage:safe,saveKinds:{'mindlab6:progress:':x=>Array.isArray(x)||typeof x==='object'}}).then(r=>check=r).catch(()=>check={status:'unavailable',findings:[],repairs:[]});
+ const checkNow=singleFlight(()=>runSelfCheck({storage:safe,saveKinds:{'mindlab6:progress:':x=>Array.isArray(x)||typeof x==='object'}}).catch(()=>({status:'unavailable',findings:[],repairs:[]})));
  doc.addEventListener('visibilitychange',()=>stats.visibility(!doc.hidden));win.addEventListener('pagehide',e=>{if(e.persisted)stats.visibility(false);else stats.stop()});
 
  function renderSettings(screen,{head,notice,go,soundBinding}){
@@ -48,9 +48,9 @@ export function initTitan({storage,doc=document,win=window}){
   data.append(Object.assign(doc.createElement('label'),{className:'ml-choice',textContent:'استعادة من ملف '}),file,preview);
   screen.append(data);
   const report=doc.createElement('details');report.className='cr-settings-group cr-diagnostics';report.append(Object.assign(doc.createElement('summary'),{textContent:'الفحص الذاتي والصيانة'}));
-  const out=ui.status({text:'جارٍ الفحص…'});report.append(out);screen.append(report);
-  checking.then(()=>{if(!report.isConnected)return;out.textContent=check.status==='ok'?'كل شيء سليم.':check.status==='attention'?`يحتاج انتباهًا: ${check.findings.filter(f=>f.status!=='ok').length} ملاحظة. لم يُحذف أي تقدم.`:'تعذر الفحص على هذا الجهاز.';
-   for(const r of check.repairs)report.append(ui.button({label:'إصلاح آمن: نسخ السجل المتضرر للحجر',variant:'quiet',onPress:async()=>{const a=await createRepairer({storage:safe}).apply(r);out.textContent=a.status==='applied'?'تم حفظ نسخة في الحجر. السجل الأصلي لم يُحذف.':'لم يُطبق الإصلاح.'}}))});
+  const out=ui.status({text:'افتح هذا القسم لإجراء الفحص.'});report.append(out);screen.append(report);
+  let inspected=false;report.addEventListener('toggle',()=>{if(!report.open||inspected)return;inspected=true;out.textContent='جارٍ الفحص…';checkNow().then(check=>{if(!report.isConnected)return;out.textContent=check.status==='ok'?'كل شيء سليم.':check.status==='attention'?`يحتاج انتباهًا: ${check.findings.filter(f=>f.status!=='ok').length} ملاحظة. لم يُحذف أي تقدم.`:'تعذر الفحص على هذا الجهاز.';
+   for(const r of check.repairs)report.append(ui.button({label:'إصلاح آمن: نسخ السجل المتضرر للحجر',variant:'quiet',onPress:async()=>{const a=await createRepairer({storage:safe}).apply(r);out.textContent=a.status==='applied'?'تم حفظ نسخة في الحجر. السجل الأصلي لم يُحذف.':'لم يُطبق الإصلاح.'}}))})});
   const brain=readBrainResults(safe),games=Object.keys(brain?.games??{}).length;
   screen.append(ui.status({text:games?`نتائج ألعاب العقل: ${games} لعبة مسجلة محليًا، منفصلة عن تقدم القصة.`:'لا نتائج لألعاب العقل بعد.'}));
  }
@@ -58,9 +58,7 @@ export function initTitan({storage,doc=document,win=window}){
  if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('../sw.js',{scope:'../'}).then(r=>navigator.onLine&&r.update()).catch(()=>{});// explicit update check each load (register() alone does not re-check)
  function prefetchNext(packages,id,order){
   const c=navigator.connection;if(c?.saveData||/2g/.test(c?.effectiveType??'')||!navigator.serviceWorker?.controller)return 0;
-  const i=order.indexOf(id),next=order.slice(i+1,i+3),urls=[];
-  for(const n of next){const p=packages.find(x=>x.id===n);if(p)urls.push(...p.code.map(f=>'../'+f.path))}
-  navigator.serviceWorker.controller.postMessage({type:'prefetch',urls});return urls.length;
+  const urls=planPrefetch(packages,id,order);if(urls.length)navigator.serviceWorker.controller.postMessage({type:'prefetch',urls});return urls.length;
  }
- return Object.freeze({settings,stats,resume,ui,renderSettings,prefetchNext,selfCheck:()=>checking.then(()=>check)});
+ return Object.freeze({settings,stats,resume,ui,renderSettings,prefetchNext,selfCheck:checkNow});
 }

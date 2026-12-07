@@ -1,0 +1,4 @@
+// CRYSTAL R04: pure helpers for shell work coalescing and bounded prefetch.
+export function singleFlight(task){let active=null;return ()=>{if(!active)active=Promise.resolve().then(task).finally(()=>{active=null});return active}}
+export function cachedDisplay(write){let prior=null;return (settings,motion)=>{const signature=JSON.stringify([settings.text,settings.contrast,motion]);if(signature===prior)return false;write(settings,motion);prior=signature;return true}}
+export function planPrefetch(packages,id,order,limit=60){const index=order.indexOf(id);if(index<0)return [];const wanted=order.slice(index+1,index+3);const map=new Map(packages.map(p=>[p.id,p]));const urls=new Set();for(const k of wanted){for(const f of map.get(k)?.code??[]){if(typeof f.path==='string'&&f.path.startsWith('04_PUZZLES/')&&!f.path.split('/').includes('..'))urls.add('../'+f.path);if(urls.size>=limit)return [...urls]}}return [...urls]}
