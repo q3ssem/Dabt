@@ -6,8 +6,8 @@ from PIL import Image
 ROOT=Path(__file__).resolve().parents[1]
 prior=runpy.run_path(str(ROOT/'legacy-rebirth/prepare-batch70.py'))
 OUT=prior['OUT'];source=prior['source'];safe=prior['safe']
-PICKS={"079":["pz_zcomp","بوصلة النجوم"],"080":["pz_zcur","بوابات المرجان"],"081":["pz_zharp","قيثارة الحورية"],"082":["pz_znim","لعبة التنين"],"083":["pz_zroute","الطريق الآمن"],"084":["pz_zshadow","ظلال الخندق"],"086":["pz_zthrone","عرش المحيط"],"063":["pz_wbone",null],"064":["pz_wfirst",null],"065":["pz_wlake",null]}
-OVERLAYS={n:['view.mjs'] for n in ('081','082','083','086','064','065')}
+PICKS={"079":["pz_zcomp","بوصلة النجوم"],"080":["pz_zcur","بوابات المرجان"],"081":["pz_zharp","قيثارة الحورية"],"082":["pz_znim","لعبة التنين"],"083":["pz_zroute","الطريق الآمن"],"084":["pz_zshadow","ظلال الخندق"],"086":["pz_zthrone","عرش المحيط"],"063":["pz_wbone",None],"064":["pz_wfirst",None],"065":["pz_wlake",None]}
+OVERLAYS={n:['view.mjs'] for n in ('079','080','081','082','083','084','086','063','064','065')}
 SPECIAL={'island_map.jpg':(1200,1200),'ocean_board.jpg':(1200,1200),'ocean_watercolor.jpg':(1200,1200),'stone_wall_5x5.jpg':(1080,1080),'ocean-temple-astra2.png':(1200,1200),'ocean_throne.png':(1080,1080),'dragon-egg-astra2.png':(360,360),'wheel_outer_ring.png':(1020,1020),'wheel_inner_ring.png':(570,570),'lake_water_empty.jpg':(1080,600),'night_sky_strip.jpg':(1080,600),'bg_paper.jpg':(1080,1080)}
 def digest(b):return hashlib.sha256(b).hexdigest()
 def snap():return {p.relative_to(OUT).as_posix():digest(p.read_bytes()) for p in OUT.rglob('*') if p.is_file()}
