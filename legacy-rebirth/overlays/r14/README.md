@@ -1,2 +1,2 @@
-# R14 candidate
-Ten normal non-REFORGE IDs; source preservation, targeted derivatives and model solution routes. Stable-view candidates for 047–051 only. 038 already mounts once; 045,046,052,054 donor views require CLEAN refinement. No browser claims. Atlas derivative sizes require visual review. Prior R13.2 preserved byte for byte before catalog/index expansion.
+# R14.1 — all ten view candidates
+All ten normal non-REFORGE identities have targeted view candidates. 038 already mounted once; conditional star position updates. 045/046 persistent door/statue and diary controls using local statement interaction copies. 052 preallocated crate/sample visuals. 054 fixed scale/pan/coin/history/guess controls. 047–051 prior overlays preserved. Build/model validation only; browser, visual, save lifecycle, idle and touch remain deferred. No shared runtime or original asset changes. No official deployment.
