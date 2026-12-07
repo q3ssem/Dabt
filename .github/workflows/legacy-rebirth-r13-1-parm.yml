@@ -2,6 +2,7 @@ name: Legacy Rebirth R13.1 palace 033 CLEAN gate
 on:
   push:
     branches: [integration/mindlab-legacy-rebirth-r13-1-palace]
+    paths: ['legacy-rebirth/overlays/r13-1/033/**','tools/legacy-rebirth-r13-1-parm.py','.github/workflows/legacy-rebirth-r13-1-parm.yml']
   workflow_dispatch:
 permissions:
   contents: read

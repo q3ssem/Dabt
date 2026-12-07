@@ -1,0 +1,2 @@
+# 037 / pz_pdragon — R13.1
+Persistent six dragon controls, focus portrait, rune slots, palette, choices, rules and check. Rune slots preallocate image, number and placeholder. Update only source, text, classes and disabled state; no runtime replacement. Keeps rules expanded during row navigation. Original assets, CSS, engine, audio and save contracts unchanged. Original full-route browser witnesses and zero live image/element churn gates. No native or physical device certification.

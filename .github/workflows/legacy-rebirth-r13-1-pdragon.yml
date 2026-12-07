@@ -1,0 +1,57 @@
+name: Legacy Rebirth R13.1 palace 037 CLEAN gate
+on:
+  push:
+    branches: [integration/mindlab-legacy-rebirth-r13-1-palace]
+    paths: ['legacy-rebirth/overlays/r13-1/037/**','tools/legacy-rebirth-r13-1-pdragon.py','.github/workflows/legacy-rebirth-r13-1-pdragon.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  routes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Generate trial and derive solution witnesses outside runtime
+        run: |
+          mkdir -p /tmp/rebirth-r13-full
+          python -m pip install Pillow==11.3.0 playwright==1.65.3
+          python legacy-rebirth/prepare-batch50.py
+          python - <<'PY'
+          import hashlib, pathlib, shutil, subprocess
+          for number,name in (('036','authored-view.js'),('036','view.mjs'),('033','view.mjs'),('037','authored-view.js')):
+              path='04_PUZZLES/dragonwar1/'+number+'/'+name
+              dst=pathlib.Path('legacy-rebirth/pilot')/path
+              expected=subprocess.check_output(['git','show','e00ab43408c765fd16a9354374837ea2f4ee00b8:'+path])
+              assert dst.read_bytes()==expected, path
+              shutil.copyfile(pathlib.Path('legacy-rebirth/overlays/r13-1')/number/name,dst)
+              print(path,hashlib.sha256(dst.read_bytes()).hexdigest())
+          PY
+          node --check legacy-rebirth/pilot/04_PUZZLES/dragonwar1/036/authored-view.js
+          node --check legacy-rebirth/pilot/04_PUZZLES/dragonwar1/036/view.mjs
+          node --check legacy-rebirth/pilot/04_PUZZLES/dragonwar1/033/view.mjs
+          node --check legacy-rebirth/pilot/04_PUZZLES/dragonwar1/037/authored-view.js
+          python tools/legacy-rebirth-bridge.py
+          cp legacy-rebirth/pilot/batch50-evidence.json /tmp/rebirth-r13-full/
+          node tools/rebirth-r13-derive-witnesses.mjs legacy-rebirth/pilot /tmp/r13-witnesses.json
+          git diff --exit-code -- index.html upgrade/core.js ui/app.js
+          python -m playwright install --with-deps chromium webkit
+      - name: Full solutions through touch controls with normal motion
+        run: |
+          python -m http.server 8902 --bind 127.0.0.1 >/tmp/rebirth-r13-full/server.log 2>&1 &
+          python tools/legacy-rebirth-r13-1-pdragon.py /tmp/rebirth-r13-full http://127.0.0.1:8902/legacy-rebirth-preview.html /tmp/r13-witnesses.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: legacy-rebirth-r13-1-pdragon-evidence
+          path: /tmp/rebirth-r13-full/
+          if-no-files-found: warn
