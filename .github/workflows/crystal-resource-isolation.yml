@@ -1,0 +1,31 @@
+name: Crystal resource isolation R02
+on:
+  push:
+    branches: ['qa/crystal-resource-isolation-r02']
+permissions:
+  contents: read
+jobs:
+  isolate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: cp 09_QA/crystal_resource_isolation.py /tmp/crystal_resource_isolation.py
+      - uses: actions/checkout@v4
+        with:
+          ref: adf12678a438ce37ff77bfebd11cc3f1b7a75028
+          persist-credentials: false
+      - run: test "$(git rev-parse HEAD)" = "adf12678a438ce37ff77bfebd11cc3f1b7a75028"
+      - run: |
+          python3 -m venv /tmp/crystal-isolation
+          /tmp/crystal-isolation/bin/pip install playwright==1.57.0
+          /tmp/crystal-isolation/bin/playwright install --with-deps chromium
+      - run: /tmp/crystal-isolation/bin/python /tmp/crystal_resource_isolation.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: crystal-resource-isolation-r02
+          path: /tmp/crystal-resource-isolation/
+          retention-days: 7
