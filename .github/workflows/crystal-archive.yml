@@ -22,31 +22,55 @@ jobs:
           unzip -tq MINDLAB_VI_CRYSTAL_R04_1_1.zip
           sha256sum MINDLAB_VI_CRYSTAL_R04_1_1.zip > SHA256SUMS.txt
           echo "b36342ffca23cec7f4dc3fd4c252f174ab0a8cb2" > BUILD_COMMIT.txt
-          split -b 200MiB -d -a 2 MINDLAB_VI_CRYSTAL_R04_1_1.zip CRYSTAL.zip.part
+          split -b 80MiB -d -a 2 MINDLAB_VI_CRYSTAL_R04_1_1.zip CRYSTAL.zip.part
           sha256sum CRYSTAL.zip.part* > PARTS_SHA256SUMS.txt
           test "$(cat CRYSTAL.zip.part* | sha256sum | cut -d' ' -f1)" = "$(cut -d' ' -f1 SHA256SUMS.txt)"
-          test "$(find . -name 'CRYSTAL.zip.part*' | wc -l)" -eq 3
+          test "$(find . -name 'CRYSTAL.zip.part*' | wc -l)" -eq 7
       - uses: actions/upload-artifact@v4
         with:
-          name: crystal-r04-1-1-part00
+          name: crystal-r04-1-1-80m-part00
           path: /tmp/crystal-archive/CRYSTAL.zip.part00
           compression-level: 0
           retention-days: 3
       - uses: actions/upload-artifact@v4
         with:
-          name: crystal-r04-1-1-part01
+          name: crystal-r04-1-1-80m-part01
           path: /tmp/crystal-archive/CRYSTAL.zip.part01
           compression-level: 0
           retention-days: 3
       - uses: actions/upload-artifact@v4
         with:
-          name: crystal-r04-1-1-part02
+          name: crystal-r04-1-1-80m-part02
           path: /tmp/crystal-archive/CRYSTAL.zip.part02
           compression-level: 0
           retention-days: 3
       - uses: actions/upload-artifact@v4
         with:
-          name: crystal-r04-1-1-checksums
+          name: crystal-r04-1-1-80m-part03
+          path: /tmp/crystal-archive/CRYSTAL.zip.part03
+          compression-level: 0
+          retention-days: 3
+      - uses: actions/upload-artifact@v4
+        with:
+          name: crystal-r04-1-1-80m-part04
+          path: /tmp/crystal-archive/CRYSTAL.zip.part04
+          compression-level: 0
+          retention-days: 3
+      - uses: actions/upload-artifact@v4
+        with:
+          name: crystal-r04-1-1-80m-part05
+          path: /tmp/crystal-archive/CRYSTAL.zip.part05
+          compression-level: 0
+          retention-days: 3
+      - uses: actions/upload-artifact@v4
+        with:
+          name: crystal-r04-1-1-80m-part06
+          path: /tmp/crystal-archive/CRYSTAL.zip.part06
+          compression-level: 0
+          retention-days: 3
+      - uses: actions/upload-artifact@v4
+        with:
+          name: crystal-r04-1-1-80m-checksums
           path: |
             /tmp/crystal-archive/*SUMS.txt
             /tmp/crystal-archive/BUILD_COMMIT.txt
