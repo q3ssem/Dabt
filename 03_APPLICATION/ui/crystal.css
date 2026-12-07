@@ -33,3 +33,70 @@ html[data-contrast=high] .cr-shell:not(.playing-puzzle) :is(.tile,.cr-card,.chap
 html[data-contrast=high] .cr-shell:not(.playing-puzzle) .ml-choice:has(input:checked){background:#fff;border:2px solid #161616}
 html[data-text-size=large] .cr-shell:not(.playing-puzzle) .tiles{grid-template-columns:1fr}
 @media(max-width:350px){.cr-shell:not(.playing-puzzle) .tiles{grid-template-columns:1fr}}
+
+/* R03.2 — focused mobile screens, shell-only; no new image/font requests. */
+.cr-shell[data-cr-view=library]:not(.playing-puzzle) main#screen{padding-block:12px 18px}
+.cr-shell[data-cr-view=library]:not(.playing-puzzle) .mast{padding-block:8px 12px}
+.cr-shell[data-cr-view=library]:not(.playing-puzzle) .preview-home{margin-inline:0;min-height:44px}
+.cr-shell:not(.playing-puzzle) .cr-page-head{border-inline-start:3px solid var(--ml-color-accent);padding-inline-start:12px}
+.cr-shell:not(.playing-puzzle) .cr-hero{position:relative;border:1px solid #a9bbaf;background:#e4eee6;color:#253e34;border-radius:20px}
+.cr-shell:not(.playing-puzzle) .cr-hero-mark{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:#344b41;color:#fff}
+.cr-shell:not(.playing-puzzle) .cr-hero-mark .cr-icon{width:28px;height:28px}
+.cr-shell:not(.playing-puzzle) #screen>.cr-hero>button{background:#344b41;color:#fff;border-color:#344b41}
+.cr-shell:not(.playing-puzzle) .cr-resume{display:flex;align-items:center;gap:12px;width:100%;text-align:start;padding:12px;margin-block:8px;border:1px solid var(--cr-line);border-radius:14px;background:var(--cr-surface);color:var(--cr-ink);min-height:64px}
+.cr-shell:not(.playing-puzzle) .cr-resume>.cr-icon{width:28px;height:28px;color:#285b51}
+.cr-shell:not(.playing-puzzle) .cr-stack{display:grid;gap:2px;min-width:0;overflow-wrap:anywhere}
+.cr-shell:not(.playing-puzzle) .cr-stack small{color:var(--cr-muted)}
+.cr-shell:not(.playing-puzzle) #screen>.grid>.cr-card{position:relative;justify-content:flex-start;min-height:136px;padding:12px;gap:6px}
+.cr-shell:not(.playing-puzzle) .cr-card .cr-count{font-size:calc(20px * var(--ml-text-scale,1));line-height:1.25;margin-block-start:1px}
+.cr-shell:not(.playing-puzzle) .cr-search-box{margin-block-end:12px}
+.cr-shell:not(.playing-puzzle) .cr-search-box .search{margin:0;border:1px solid var(--cr-line);border-radius:14px;background:var(--cr-surface);font-size:var(--ml-font-size,16px)}
+.cr-shell:not(.playing-puzzle) .cr-secondary{margin-block-start:16px}
+.cr-shell:not(.playing-puzzle) .cr-footnote{font-size:calc(12px * var(--ml-text-scale,1));color:var(--cr-muted);padding-block:8px}
+.cr-shell:not(.playing-puzzle) .cr-puzzle-row{display:grid;grid-template-columns:32px minmax(0,1fr) auto;align-items:center;text-align:start;gap:8px;min-height:60px;width:100%;padding:10px 12px;background:var(--cr-surface);border:1px solid var(--cr-line);border-radius:14px;overflow-wrap:anywhere}
+.cr-shell:not(.playing-puzzle) .cr-puzzle-row .number{font-size:calc(14px * var(--ml-text-scale,1));font-weight:700}
+.cr-shell:not(.playing-puzzle) .cr-row-action{color:#285b51;font-size:calc(13px * var(--ml-text-scale,1));font-weight:700}
+.cr-shell:not(.playing-puzzle) #screen>.station-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cr-shell:not(.playing-puzzle) #screen>.station-grid>.station{min-height:110px;padding:12px;gap:5px}
+.cr-shell:not(.playing-puzzle) #screen>.station-grid>.station strong{font-size:calc(15px * var(--ml-text-scale,1))}
+.cr-shell:not(.playing-puzzle) .cr-progress-hero{display:grid;grid-template-columns:44px 1fr;gap:10px;align-items:center;margin-block-end:12px}
+.cr-shell:not(.playing-puzzle) .cr-progress-hero>.cr-icon{width:34px;height:34px;color:#3b6436}
+.cr-shell:not(.playing-puzzle) .cr-progress-hero>p{grid-column:1/-1}
+.cr-shell:not(.playing-puzzle) .cr-metric{font-size:calc(24px * var(--ml-text-scale,1));font-weight:700;color:#344b41;line-height:1.25;font-variant-numeric:tabular-nums}
+.cr-shell:not(.playing-puzzle) .cr-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-block:8px}
+.cr-shell:not(.playing-puzzle) .cr-metrics>.cr-stack{padding:8px;background:#e5ebe3;border-radius:10px}
+.cr-shell:not(.playing-puzzle) .cr-metrics small{font-size:calc(12px * var(--ml-text-scale,1))}
+.cr-shell:not(.playing-puzzle) .cr-settings-group{margin-block:12px;padding:12px;border:1px solid var(--cr-line);background:var(--cr-surface);border-radius:16px;min-width:0}
+.cr-shell:not(.playing-puzzle) .cr-settings-group .ml-choices{border:0;border-top:1px solid var(--cr-line);border-radius:0;padding:8px 0;margin-block:12px 4px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.cr-shell:not(.playing-puzzle) .cr-settings-group .ml-choice{font-size:calc(14px * var(--ml-text-scale,1));padding:8px;min-height:48px}
+.cr-shell:not(.playing-puzzle) .cr-settings-group input[type=radio]{width:18px;height:18px;flex-shrink:0}
+.cr-shell:not(.playing-puzzle) .cr-type-preview{padding:12px;background:#e5ebe3;border-radius:10px;font-size:var(--ml-font-size,16px);margin-block:8px}
+.cr-shell:not(.playing-puzzle) .cr-diagnostics>summary{min-height:44px;cursor:pointer;font-weight:700}
+.cr-shell:not(.playing-puzzle) nav[aria-label="التنقل الرئيسي"]>button{min-height:64px;font-size:calc(12px * var(--ml-text-scale,1));line-height:1.25;min-width:0}
+.cr-shell:not(.playing-puzzle) nav .cr-nav-label{overflow-wrap:anywhere}
+.cr-shell[data-cr-view=landing] header{padding:16px;border:1px solid var(--cr-line);border-radius:18px;background:var(--cr-surface)}
+.cr-shell[data-cr-view=landing] .tiles>.tile{position:relative;min-height:128px}
+.cr-shell[data-cr-view=landing] .tile b{font-size:calc(16px * var(--ml-text-scale,1))}
+.cr-shell[data-cr-view=landing] .tile strong{font-size:calc(23px * var(--ml-text-scale,1));line-height:1.15}
+.cr-shell[data-cr-view=landing] .tile span{font-size:calc(13px * var(--ml-text-scale,1))}
+.cr-shell[data-cr-view=landing] #groups details{background:var(--cr-surface)}
+.cr-shell[data-cr-view=landing] #groups .puzzle{background:var(--cr-paper);min-height:56px}
+.cr-shell[data-cr-view=brain] .grid .game{min-height:108px;gap:5px;padding:12px;background:var(--cr-surface);border-color:var(--cr-line)}
+.cr-shell[data-cr-view=brain] .game .cr-icon{box-sizing:content-box;width:28px;height:28px;padding:8px;border-radius:10px;background:#e7e4f0;color:#51416f}
+.cr-shell[data-cr-view=brain] [data-cr-domain="1"] .game .cr-icon{background:#dcebe6;color:#285b51}
+.cr-shell[data-cr-view=brain] [data-cr-domain="2"] .game .cr-icon{background:#f0e1cd;color:#784e24}
+.cr-shell[data-cr-view=brain] [data-cr-domain="3"] .game .cr-icon{background:#e7e4f0;color:#51416f}
+.cr-shell[data-cr-view=brain] [data-cr-domain="4"] .game .cr-icon{background:#e2ebd9;color:#3b6436}
+.cr-shell[data-cr-view=brain] .domain{margin-block:18px 6px;border-inline-start:3px solid #51416f;padding-inline-start:9px}
+.cr-shell[data-cr-view=sea] #catalog details{border-radius:14px;background:var(--cr-surface);border-color:var(--cr-line);padding:8px}
+.cr-shell[data-cr-view=sea] #catalog summary{font-weight:700;color:#285b51}
+.cr-shell[data-cr-view=sea] #catalog details button{border-radius:10px;min-height:48px}
+.cr-shell[data-cr-view=athran] #list .stations button{min-height:64px;background:var(--cr-surface);border-color:var(--cr-line)}
+.cr-shell[data-cr-view=athran] #list .stations button:disabled{opacity:1;background:#eee8dc;color:#62584b}
+.cr-shell[data-cr-view=athran] #list .badge{font-weight:700}
+html[data-contrast=high] .cr-shell:not(.playing-puzzle) :is(.cr-hero,.cr-type-preview,.cr-metrics>.cr-stack,.cr-resume){background:#fff;color:#161616;border:1px solid #333}
+html[data-contrast=high] .cr-shell:not(.playing-puzzle) :is(.cr-row-action,.cr-metric,.cr-resume>.cr-icon){color:#161616}
+html[data-contrast=high] .cr-shell[data-cr-view=brain] .game .cr-icon{background:#fff;color:#161616;border:1px solid #333}
+html[data-text-size=large] .cr-shell:not(.playing-puzzle) :is(.cr-metrics,.cr-settings-group .ml-choices){grid-template-columns:1fr}
+html[data-text-size=large] .cr-shell[data-cr-view=brain] .grid{grid-template-columns:1fr}
+@media(max-width:350px){.cr-shell:not(.playing-puzzle) .cr-metrics,.cr-shell:not(.playing-puzzle) .cr-settings-group .ml-choices{grid-template-columns:1fr}}
