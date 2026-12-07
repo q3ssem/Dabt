@@ -1,4 +1,5 @@
 import {stationContext,stationStorageKey,sameStationContext} from './station-context.js';
+import {checksum} from './save-guard.js';
 export class SaveStore {
  #station=null;
  constructor(storage,options={}){this.storage=storage;if(Object.hasOwn(options,'station'))this.#station=stationContext(options.station);}
@@ -16,7 +17,30 @@ export class SaveStore {
    const envelope=this.#station?{schemaVersion:2,id,version,owner:this.#station,state,pendingCompletion:pendingCompletion===true}:{schemaVersion:1,id,version,state,pendingCompletion:pendingCompletion===true};
    const raw=JSON.stringify(envelope),copy=JSON.parse(raw);
    if(!Object.hasOwn(copy,'state')||!validate(copy.state))return false;
-   this.storage.setItem(this.key(id),raw);return true;
+   const key=this.key(id),previous=this.storage.getItem(key);
+   // A save that the current driver cannot read must never be silently replaced.
+   // Keep its exact bytes under a backup/export-compatible quarantine key before
+   // writing new progress. Refuse on quota, collision, verification or read errors.
+   if(previous!==null){
+    let compatible=false;
+    try{const x=JSON.parse(previous);compatible=!!x&&x.schemaVersion===(this.#station?2:1)&&x.id===id&&x.version===version&&Object.hasOwn(x,'state')&&validate(x.state)&&(!this.#station||(sameStationContext(x.owner,this.#station)&&typeof x.pendingCompletion==='boolean'))}catch{}
+    if(!compatible){
+     const archive=key+':quarantine:unification-r02:'+checksum(previous);
+     if(archive.length>300)return false;
+     const existing=this.storage.getItem(archive);
+     if(existing!==null&&existing!==previous)return false;
+     if(existing===null)this.storage.setItem(archive,previous);
+     if(this.storage.getItem(archive)!==previous)return false;
+    }
+    if(this.storage.getItem(key)!==previous)return false;
+   }
+   this.storage.setItem(key,raw);
+   if(this.storage.getItem(key)!==raw){
+    // Best-effort rollback; incompatible old data already has a verified archive.
+    if(previous!==null)this.storage.setItem(key,previous);else this.storage.removeItem?.(key);
+    return false;
+   }
+   return true;
   }catch{return false}
  }
  read(id,version,validate){

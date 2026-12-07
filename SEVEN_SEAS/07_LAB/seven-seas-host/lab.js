@@ -179,7 +179,7 @@ async function open(station){
     if(!opened||ticket!==generation)return;
     const restored=host.status().restore;
     update();
-    if(restored==='invalid'||restored==='unavailable-or-corrupt')status.textContent='تعذر استعادة سجل المحطة؛ عُرضت بدايتها.';
+    if(restored==='invalid'||restored==='unavailable-or-corrupt')status.textContent='تعذر استعادة سجل المحطة؛ عُرضت بدايتها. لا يُستبدل السجل السابق دون حفظ نسخة مطابقة منه أولًا.';
   }catch(error){
     if(ticket!==generation)return;
     console.error('sea station open failed',error);try{clear()}catch(cleanup){console.error('sea cleanup failed',cleanup)}status.textContent='تعذر تشغيل المحطة. ارجع إلى المحطات وأعد المحاولة.';
