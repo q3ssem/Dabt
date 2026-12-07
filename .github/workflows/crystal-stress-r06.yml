@@ -1,0 +1,41 @@
+name: CRYSTAL R06 broad stress audit
+on:
+  push:
+    branches: ['qa/crystal-r06-stress']
+permissions:
+  contents: read
+jobs:
+  stress:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: cp 09_QA/crystal_stress_r06.py /tmp/crystal_stress_r06.py
+      - uses: actions/checkout@v4
+        with:
+          ref: dccb8588ff9aea11837354f0c8daf279eadde666
+          persist-credentials: false
+      - run: |
+          test "$(git rev-parse HEAD)" = "dccb8588ff9aea11837354f0c8daf279eadde666"
+          node --check 03_APPLICATION/app.js
+          node --check 03_APPLICATION/ui/icons.js
+          node --check ATHRAN/regenesis/app.mjs
+          node --check SEVEN_SEAS/07_LAB/seven-seas-host/lab.js
+          node --check sw.js
+      - run: |
+          python3 -m venv /tmp/crystal-stress-env
+          /tmp/crystal-stress-env/bin/pip install playwright==1.57.0
+          /tmp/crystal-stress-env/bin/playwright install --with-deps ${{ matrix.engine }}
+      - run: /tmp/crystal-stress-env/bin/python /tmp/crystal_stress_r06.py ${{ matrix.engine }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: crystal-r06-stress-${{ matrix.engine }}
+          path: /tmp/crystal-stress/
+          retention-days: 7
