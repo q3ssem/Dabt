@@ -1,4 +1,4 @@
-name: CRYSTAL closure R05.1 targeted upgrade and offline
+name: CRYSTAL closure R05.2 targeted upgrade and offline
 on:
   push:
     branches: ['qa/crystal-closure-r05']
@@ -17,11 +17,20 @@ jobs:
         with:
           fetch-depth: 3
           persist-credentials: false
+      - run: cp 09_QA/crystal_closure_r05.py /tmp/crystal_closure_r05.py
+      - uses: actions/checkout@v4
+        with:
+          ref: adf12678a438ce37ff77bfebd11cc3f1b7a75028
+          path: crystal-old-source
+          persist-credentials: false
       - run: |
-          cp 09_QA/crystal_closure_r05.py /tmp/crystal_closure_r05.py
-          git worktree add --detach /tmp/crystal-old adf12678a438ce37ff77bfebd11cc3f1b7a75028
-          git checkout --detach 841824b024284138cb11897b9689dba3208ee448
-          test "$(git rev-parse HEAD)" = "841824b024284138cb11897b9689dba3208ee448"
+          test "$(git -C crystal-old-source rev-parse HEAD)" = "adf12678a438ce37ff77bfebd11cc3f1b7a75028"
+          mv crystal-old-source /tmp/crystal-old
+      - uses: actions/checkout@v4
+        with:
+          ref: 841824b024284138cb11897b9689dba3208ee448
+          persist-credentials: false
+      - run: test "$(git rev-parse HEAD)" = "841824b024284138cb11897b9689dba3208ee448"
       - run: |
           python3 -m venv /tmp/crystal-closure-env
           /tmp/crystal-closure-env/bin/pip install playwright==1.57.0
@@ -30,6 +39,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: crystal-closure-r05-1-${{ matrix.engine }}
+          name: crystal-closure-r05-2-${{ matrix.engine }}
           path: /tmp/crystal-closure/
           retention-days: 7
