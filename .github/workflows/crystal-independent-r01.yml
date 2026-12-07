@@ -1,0 +1,36 @@
+name: CRYSTAL independent browser audit R01
+on:
+  push:
+    branches: ['qa/crystal-independent-r01']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Test exact source revision, not test branch
+        run: |
+          cp 09_QA/crystal_independent_r01.py /tmp/crystal_independent_r01.py
+          git checkout --detach b36342ffca23cec7f4dc3fd4c252f174ab0a8cb2
+          test "$(git rev-parse HEAD)" = "b36342ffca23cec7f4dc3fd4c252f174ab0a8cb2"
+      - run: |
+          python3 -m venv /tmp/crystal-qa
+          /tmp/crystal-qa/bin/pip install playwright==1.57.0
+          /tmp/crystal-qa/bin/playwright install --with-deps ${{ matrix.engine }}
+      - name: Actual browser audit
+        run: /tmp/crystal-qa/bin/python /tmp/crystal_independent_r01.py ${{ matrix.engine }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: crystal-independent-r01-${{ matrix.engine }}
+          path: /tmp/crystal-evidence/
+          retention-days: 7
