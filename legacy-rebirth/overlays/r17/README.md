@@ -1,0 +1,2 @@
+# R17 — inventory completion candidate
+77 visible unchanged, eight hidden isolated in separate QA archive; one shared REFORGE 062 legacy reference only, never staged in pilot or overwritten. Five hidden view candidates and model routes; 062 source hashes checked only, authoritative multistage reconciliation remains pending. Exact registry set equality gate. No official deployment or browser claims.
