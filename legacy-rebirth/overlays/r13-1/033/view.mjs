@@ -1,0 +1,98 @@
+import {shape,cells} from './engine.js';
+import level from './definition.mjs';
+
+export function createView({window, document, send, assetBase, scope}) {
+const el=(tag,cls='',text='')=>{let e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e};
+function img(src,cls='',alt=''){let e=el('img',cls);e.src=assetBase+'assets/'+src;e.alt=alt;e.draggable=false;return e}
+function btn(label,id,action,ctx,cls=''){let e=el('button',cls,label);e.type='button';e.dataset.test=id;e.addEventListener('click',()=>ctx.dispatch(action));return e}
+function section(root,cls){let e=el('section',cls);root.append(e);return e}
+function header(root,L,c,rule){let h=section(root,'head');let info=el('div','intro');info.append(el('div','eyebrow','مختبر العقل · المستوى العميق'),el('h1','',L.title),el('p','rule',rule));h.append(info,img(L.leader+'_full.png','hero','الشخصية القائدة'));let tools=section(root,'tools');tools.append(btn('تلميح','hint',{type:'hint'},c),btn('إعادة','reset',{type:'reset'},c),btn(c.muted?'الصوت مغلق':'الصوت يعمل','mute',{type:'mute'},c));}
+function footer(root,c){let e=section(root,'feedback');e.setAttribute('role','status');e.dataset.test='feedback';e.textContent=c.solved?'نجحت!':c.error||c.notice||' ';e.classList.toggle('success',c.solved);e.classList.toggle('error',!!c.error);}
+const k=p=>p.join(',');
+function tile(p,j){let e=el('span','tile ceramic');const col={ochre:0,cobalt:1,crimson:2}[p.color];e.style.backgroundImage=`url(${assetBase}assets/ceramic-astra2.png)`;e.style.backgroundPosition=(col*50)+'% '+(j===0?0:100)+'%';return e}
+function preview(p,r){let sh=shape(p,r);let e=el('div','piecepreview');e.style.gridTemplateColumns=`repeat(${1+Math.max(...sh.map(p=>p[0]))},1fr)`;e.style.gridTemplateRows=`repeat(${1+Math.max(...sh.map(p=>p[1]))},1fr)`;sh.forEach(([x,y],j)=>{let im=tile(p,j);im.style.gridColumn=x+1;im.style.gridRow=y+1;e.append(im)});return e}
+// Stable board, tray and ceramic tiles: no per-action subtree replacement.
+  const main=document.querySelector('main'),model=window.Engine,L=level;
+  let state,ctx,dead=false;
+  const proxy={dispatch(a){if(!dead)send(a)},muted:true};
+  const set=(node,key,value)=>{if(node[key]!==value)node[key]=value};
+  const attr=(node,key,value)=>{if(node.getAttribute(key)!==value)node.setAttribute(key,value)};
+  const toggle=(node,key,value)=>{if(node.classList.contains(key)!==value)node.classList.toggle(key,value)};
+  const openSet=new Set(L.open.map(k));
+  main.replaceChildren();
+  header(main,L,proxy,'املأ التجاويف بكل القطع. التاء الذهبية تغطي الختم؛ اختر القطعة ودوّرها ثم المس أو اسحب إلى موضع زاويتها العليا اليسرى.');
+  const board=section(main,'board');board.dir='ltr';
+  const boardCells=[];
+  for(let y=0;y<L.size;y++)for(let x=0;x<L.size;x++){
+    const id=k([x,y]),open=openSet.has(id),b=el('button','cell');
+    b.type='button';b.dataset.test=`cell-${x}-${y}`;
+    const art=img(open?'cell_recess_slot.png':'cell_blocked_stone.png');
+    const ceramic=tile(L.pieces[0],0);ceramic.style.display='none';
+    b.append(art,ceramic);
+    if(id===k(L.anchor))b.append(el('span','anchor','✦'));
+    const cell={x,y,id,open,b,ceramic,occupant:null};
+    scope.listen(b,'click',()=>{if(!dead&&!b.disabled)send(cell.occupant&&state.selected===null?{type:'select',i:cell.occupant[0]}:{type:'place',x,y})});
+    board.append(b);boardCells.push(cell);
+  }
+  const tray=section(main,'tray');tray.dir='ltr';
+  const pieces=L.pieces.map((p,i)=>{
+    const b=el('button','piece');b.type='button';b.dataset.test='piece'+i;b.style.touchAction='none';b.setAttribute('aria-label',`قطعة ${i+1}`);
+    const previewNode=preview(p,0),tiles=Array.from(previewNode.children);
+    b.append(previewNode,el('span','',String(i+1)));tray.append(b);
+    let start=null,suppress=false;
+    scope.listen(b,'pointerdown',e=>{if(dead||!ctx||ctx.solved||start)return;suppress=false;start={id:e.pointerId,x:e.clientX,y:e.clientY};b.setPointerCapture(e.pointerId)});
+    const cancel=e=>{if(start&&start.id===e.pointerId)start=null};
+    scope.listen(b,'pointercancel',cancel);scope.listen(b,'lostpointercapture',cancel);
+    scope.listen(b,'pointerup',e=>{
+      if(!start||start.id!==e.pointerId)return;
+      const moved=Math.hypot(e.clientX-start.x,e.clientY-start.y)>12;start=null;
+      if(!moved||dead||ctx.solved)return;
+      suppress=true;
+      const target=document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-test^=cell-]');
+      if(target&&!target.disabled){let [,x,y]=target.dataset.test.split('-');send({type:'select',i});send({type:'place',x:Number(x),y:Number(y)})}
+    });
+    scope.listen(b,'click',e=>{if(suppress){suppress=false;if(e.detail!==0)return}if(!dead&&!ctx.solved)send({type:'select',i})});
+    scope.listen(b,'dblclick',()=>{if(!dead&&!ctx.solved){if(state.selected!==i)send({type:'select',i});send({type:'rotate'})}});
+    return {b,previewNode,tiles,rotation:0,clear:()=>{start=null;suppress=false}};
+  });
+  const rotate=section(main,'rotate'),rotateButton=btn('↻ تدوير القطعة','rotate',{type:'rotate'},proxy);rotate.append(rotateButton);
+  footer(main,{solved:false,error:'',notice:''});
+  const feedback=main.querySelector('[data-test=feedback]');
+  function paint(s,c){
+    const occ=new Map();
+    s.placed.forEach((p,i)=>{if(p)cells(L,i,p).forEach((cell,j)=>occ.set(k(cell),[i,j]))});
+    for(const cell of boardCells){
+      const {b,ceramic,open,id,x,y}=cell,o=occ.get(id)||null,helper=!open&&s.selected!==null;
+      set(b,'disabled',(!open&&!helper)||c.solved);toggle(b,'helper-anchor',helper);
+      attr(b,'aria-label',`خانة ${x+1}، ${y+1}${helper?'، موضع ارتكاز مساعد':''}`);
+      if(o?.join(',')!==cell.occupant?.join(',')){
+        if(o){const col={ochre:0,cobalt:1,crimson:2}[L.pieces[o[0]].color];ceramic.style.backgroundPosition=(col*50)+'% '+(o[1]===0?0:100)+'%';ceramic.style.display='block'}
+        else ceramic.style.display='none';
+        cell.occupant=o;
+      }
+    }
+    pieces.forEach((node,i)=>{
+      toggle(node.b,'selected',s.selected===i);toggle(node.b,'placed',!!s.placed[i]);
+      if(node.rotation!==s.rot[i]){
+        const sh=shape(L.pieces[i],s.rot[i]);
+        node.previewNode.style.gridTemplateColumns=`repeat(${1+Math.max(...sh.map(p=>p[0]))},1fr)`;
+        node.previewNode.style.gridTemplateRows=`repeat(${1+Math.max(...sh.map(p=>p[1]))},1fr)`;
+        sh.forEach(([x,y],j)=>{node.tiles[j].style.gridColumn=x+1;node.tiles[j].style.gridRow=y+1});node.rotation=s.rot[i];
+      }
+    });
+    set(rotateButton,'disabled',s.selected===null||c.solved);
+    set(feedback,'textContent',c.solved?'نجحت!':c.error||c.notice||' ');
+    toggle(feedback,'success',c.solved);toggle(feedback,'error',!!c.error);
+  }
+  return {
+    setState(raw,action,error){
+      const snapshot=model.snapshot(raw);state=snapshot.state;
+      if(action.type==='reset')pieces.forEach(p=>p.clear());
+      ctx={notice:error||(action.type==='hint'?model.hint(raw):action.type==='reset'?'بدأت محاولة جديدة.':''),muted:true,solved:snapshot.won,error:snapshot.error};
+      paint(state,ctx);
+      main.dataset.solved=String(snapshot.won);
+      feedback.dataset.phase=snapshot.won?'success':error||snapshot.error?'error':action.type==='hint'?'hint':'interact';
+    },
+    dispose(){dead=true;pieces.forEach(p=>p.clear());for(const animation of main.getAnimations({subtree:true}))animation.cancel();main.replaceChildren()}
+  };
+}

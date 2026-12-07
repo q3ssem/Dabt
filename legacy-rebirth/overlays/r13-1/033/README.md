@@ -1,0 +1,2 @@
+# 033 / pz_parm — R13.1
+Stable 25 board cells, five tray buttons and preallocated ceramic spans. Update only occupancy, rotation, selected classes, disabled state and feedback. Original source art, model, save keys, audio, CSS and level unchanged. Scoped pointer handlers keep drag state separate. Apply overlay after exact donor byte comparison. Gate uses original full-route witnesses in Chromium and WebKit, checks no live image or element additions/removals. Drag, double-click and visual sign-off require dedicated verification. No native or physical device certification.
