@@ -1,4 +1,4 @@
-name: CRYSTAL closure R05.2 targeted upgrade and offline
+name: CRYSTAL closure R05.3 Chromium diagnostic upgrade and offline
 on:
   push:
     branches: ['qa/crystal-closure-r05']
@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        engine: [chromium, webkit]
+        engine: [chromium]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -39,6 +39,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: crystal-closure-r05-2-${{ matrix.engine }}
+          name: crystal-closure-r05-3-${{ matrix.engine }}
           path: /tmp/crystal-closure/
           retention-days: 7

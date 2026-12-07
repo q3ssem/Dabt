@@ -7,13 +7,19 @@ out=Path('/tmp/crystal-closure')/engine;out.mkdir(parents=True,exist_ok=True)
 class Handler(SimpleHTTPRequestHandler):
  def __init__(self,*args,**kwargs):super().__init__(*args,directory=str(root[0]),**kwargs)
  def log_message(self,*args):pass
+ def do_GET(self):
+  if self.path.split('?')[0]=='/sw.js':
+   source=(root[0]/'sw.js').read_bytes()
+   self.send_response(200);self.send_header('Content-Type','application/javascript');self.send_header('Cache-Control','no-store');self.send_header('Content-Length',str(len(source)));self.end_headers();self.wfile.write(source)
+   print('SW_SERVED '+('NEW' if root[0]==new else 'OLD'),flush=True)
+  else:super().do_GET()
 def serve(port=8765):
  srv=ThreadingHTTPServer(('127.0.0.1',port),Handler);threading.Thread(target=srv.serve_forever,daemon=True).start();return srv
 srv=serve(); origin='http://127.0.0.1:8765'; app=origin+'/03_APPLICATION/index.html'
 version='mindlab6-sw-crystal-r05'; oldversion='mindlab6-sw-rc3-v1'
 r={'revision':'841824b024284138cb11897b9689dba3208ee448','previous':'adf12678a438ce37ff77bfebd11cc3f1b7a75028','engine':engine,'tests':[]}
 def test(name,fn):
- if name=='D01_partial_rollback_recovery':return
+ if name!='D02_actual_upgrade_and_offline':return
  try: detail=fn();status='PASS'
  except Exception as e:detail=str(e)[:1800];status='FAIL'
  r['tests'].append({'name':name,'status':status,'detail':detail});print(json.dumps(r['tests'][-1],ensure_ascii=False),flush=True)
@@ -61,11 +67,15 @@ try:
    page.wait_for_function("""async()=> (await(await caches.open('mindlab6-sw-rc3-v1')).keys()).some(r=>r.url.includes('/018/driver.mjs'))""",timeout=20000)
    page.evaluate("location.hash='#settings'");page.locator('.cr-type-preview').wait_for()
    # Observe actual controller change before publishing; do not create a cache while polling.
-   page.evaluate("""()=>{window.__changed=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{window.__changed=true},{once:true})}""")
+   page.evaluate("""()=>{window.__changed=false;window.__swEvents=[];navigator.serviceWorker.addEventListener('controllerchange',()=>{window.__changed=true;window.__swEvents.push('controllerchange')})}""")
    root[0]=new
-   page.evaluate("async()=>{const r=await navigator.serviceWorker.getRegistration();await r.update()}")
-   page.wait_for_function("()=>window.__changed&&navigator.serviceWorker.controller?.state==='activated'",timeout=45000)
-   page.wait_for_function("""async ({v,old,paths})=>{const k=await caches.keys();if(!k.includes(v)||k.includes(old))return false;const c=await caches.open(v);const keys=new Set((await c.keys()).map(r=>new URL(r.url).pathname));return paths.every(x=>keys.has(x))}""",arg={'v':version,'old':oldversion,'paths':sorted(required)},timeout=45000)
+   page.evaluate("""async()=>{const r=await navigator.serviceWorker.getRegistration();r.addEventListener('updatefound',()=>{const w=r.installing;window.__swEvents.push('updatefound');w?.addEventListener('statechange',()=>window.__swEvents.push(w.state))});await r.update()}""")
+   snapshot="""async ({v,paths})=>{const r=await navigator.serviceWorker.getRegistration(),names=await caches.keys(),c=names.includes(v)?await caches.open(v):null,keys=c?new Set((await c.keys()).map(x=>new URL(x.url).pathname)):new Set();return {active:r?.active?.state,installing:r?.installing?.state,waiting:r?.waiting?.state,controller:navigator.serviceWorker.controller?.state,changed:window.__changed,events:window.__swEvents,caches:names,missing:paths.filter(x=>!keys.has(x))}}"""
+   args={'v':version,'paths':sorted(required)}
+   try:
+    page.wait_for_function("()=>window.__changed&&navigator.serviceWorker.controller?.state==='activated'",timeout=30000)
+    page.wait_for_function("""async ({v,old,paths})=>{const k=await caches.keys();if(!k.includes(v)||k.includes(old))return false;const c=await caches.open(v);const keys=new Set((await c.keys()).map(r=>new URL(r.url).pathname));return paths.every(x=>keys.has(x))}""",arg={'v':version,'old':oldversion,'paths':sorted(required)},timeout=30000)
+   finally:print('UPGRADE_STATE '+json.dumps(page.evaluate(snapshot,args),ensure_ascii=False),flush=True)
    page.reload();page.locator('.cr-type-preview').wait_for();controlled(page,version)
    keys=set(cachekeys(page,version));assert required<=keys,sorted(required-keys)
    assert any('/018/driver.mjs' in k for k in keys), 'visited content not carried'
