@@ -21,8 +21,11 @@ const sound=document.querySelector('#sound');
 /* R02 integration: multi-stage engines mount their own shadow root without the shared runtime, so they
    miss its 44px touch floor. Re-apply the same floor from the host as an adopted sheet; engine files untouched. */
 const TOUCH_FLOOR_CSS='button,[role=button],input:not([type=hidden]):not([type=range]),select{min-width:var(--runtime-touch,44px)!important;min-height:var(--runtime-touch,44px)!important}';
+/* CRYSTAL text size inside puzzles: the setting (--ml-text-scale, inherited into shadow roots) scales the reading
+   text only — headings, instructions, status lines, notes, labels and buttons — never the board or its tiles. */
+const TEXT_SCALE_CSS=':is(h1,h2,h3,h4,p,small,label,figcaption,[role=status],[aria-live],.status,.note,.title,.meta,.progress,.actions button,.stageNav button,header button,li,#hint,#undo,#reset,#restart,#again,[data-test=hint]){zoom:var(--ml-text-scale,1)}:is(h1,h2,h3,h4,p,small,label,figcaption,[role=status],[aria-live],.status,.note,.title,.meta,.progress,li) :is(li,h1,h2,h3,h4,p,small,label,figcaption,[role=status],[aria-live],.status,.note,.title,.meta,.progress,button){zoom:1}';
 let touchSheet=null;
-function touchFloor(root){try{if(!touchSheet){touchSheet=new CSSStyleSheet();touchSheet.replaceSync(TOUCH_FLOOR_CSS)}
+function touchFloor(root){try{if(!touchSheet){touchSheet=new CSSStyleSheet();touchSheet.replaceSync(TOUCH_FLOOR_CSS+TEXT_SCALE_CSS)}
  const visit=n=>n.querySelectorAll('*').forEach(e=>{const r=e.shadowRoot;if(!r)return;if(!r.adoptedStyleSheets.includes(touchSheet))r.adoptedStyleSheets=[...r.adoptedStyleSheets,touchSheet];visit(r)});visit(root)}catch{}}
 function syncSound(){for(const b of [sound,...screen.querySelectorAll('[data-audio-toggle]')]){b.textContent=audio.muted?'الصوت مغلق':'الصوت مفعّل';b.setAttribute('aria-pressed',String(!audio.muted));b.setAttribute('aria-label',audio.muted?'تشغيل الصوت':'كتم الصوت')}}
 const soundBinding=bindLibrarySound({settings:titan.settings,storage,audio,onChange:syncSound});
