@@ -41,6 +41,8 @@ jobs:
           echo "RELEASE_GATE_EXIT=$rc"
           exit "$rc"
       - run: |
+          test -s /tmp/crystal-clean-evidence/release-gate.json
+          test -s /tmp/crystal-clean-evidence/dedupe.json
           python3 -m venv /tmp/crystal-clean-env
           /tmp/crystal-clean-env/bin/pip install playwright==1.57.0
           /tmp/crystal-clean-env/bin/playwright install --with-deps chromium webkit
