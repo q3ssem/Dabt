@@ -5,7 +5,7 @@ engine=sys.argv[1]; root=Path.cwd(); out=Path('/tmp/crystal-evidence')/engine; o
 server=subprocess.Popen(['python','-m','http.server','8765','--bind','127.0.0.1'],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
 time.sleep(0.6)
 base='http://127.0.0.1:8765'; app=base+'/03_APPLICATION/index.html'
-r={'commit':'b36342ffca23cec7f4dc3fd4c252f174ab0a8cb2','engine':engine,'scope':'actual headless browser; not physical device; loopback network','tests':[],'screens':[],'pageerrors':[],'http_errors':[]}
+r={'commit':'adf12678a438ce37ff77bfebd11cc3f1b7a75028','engine':engine,'scope':'actual headless browser; not physical device; loopback network','tests':[],'screens':[],'pageerrors':[],'http_errors':[]}
 def test(name,fn):
  try: result=fn(); r['tests'].append({'name':name,'status':'PASS','detail':result})
  except Exception as e: r['tests'].append({'name':name,'status':'FAIL','detail':str(e)[:1500]})
@@ -25,7 +25,7 @@ try:
   pages=[('landing',base+'/','a.tile'),('home',app+'#home','.cr-hero'),('library',app+'#library','.cr-search-box'),('campaign',app+'#campaign','.chapter'),('progress',app+'#progress','.cr-progress-hero'),('settings',app+'#settings','.cr-type-preview'),('brain',base+'/NEUROGENESIS/index.html','.game'),('sea',base+'/SEVEN_SEAS/07_LAB/seven-seas-host/index.html','#catalog'),('athran',base+'/ATHRAN/regenesis/index.html','#stations button')]
   for n,u,s in pages:test('screen_'+n,lambda n=n,u=u,s=s:measure(n,u,s))
   def font():
-   go(app+'#settings','.cr-type-preview');loc=page.locator('.cr-type-preview');before=loc.evaluate('e=>getComputedStyle(e).fontSize');page.get_by_label('أكبر',exact=True).check();after=loc.evaluate('e=>getComputedStyle(e).fontSize');page.reload();page.locator('.cr-type-preview').wait_for();persist=page.locator('.cr-type-preview').evaluate('e=>getComputedStyle(e).fontSize');assert (before,after,persist)==('16px','20.8px','20.8px'),(before,after,persist);page.screenshot(path=str(out/'settings_large.png'),scale='css');return [before,after,persist]
+   go(app+'#settings','.cr-type-preview');loc=page.locator('.cr-type-preview');before=loc.evaluate('e=>getComputedStyle(e).fontSize');page.get_by_label('أكبر',exact=True).check();after=loc.evaluate('e=>getComputedStyle(e).fontSize');page.reload();page.locator('.cr-type-preview').wait_for();persist=page.locator('.cr-type-preview').evaluate('e=>getComputedStyle(e).fontSize');assert all(abs(float(v.removesuffix('px'))-expected)<0.02 for v,expected in zip((before,after,persist),(16,20.8,20.8))),(before,after,persist);page.screenshot(path=str(out/'settings_large.png'),scale='css');return [before,after,persist]
   test('font_scale_persistence',font)
   for w in (320,430):
    page.set_viewport_size({'width':w,'height':932})
@@ -36,7 +36,7 @@ try:
    go(app+'#library','.cr-search-box');page.locator('input.search').fill('القفل');page.locator('.search-item').first.wait_for();names=page.locator('.search-item').all_text_contents();page.locator('input.search').fill('zzzz-no-match');assert 'لا توجد نتائج' in page.locator('.search-results').inner_text();return names
   test('library_search',search)
   def settings():
-   go(app+'#settings','.cr-type-preview');page.get_by_label('مرتفع',exact=True).check();assert page.locator('html').get_attribute('data-contrast')=='high';page.get_by_label('تقليل الحركة',exact=True).check();assert page.locator('html').get_attribute('data-motion')=='reduce';page.locator('.cr-diagnostics summary').click();page.wait_for_function("!document.querySelector('.cr-diagnostics').textContent.includes('جارٍ الفحص')");return page.locator('.cr-diagnostics').inner_text()[:250]
+   go(app+'#settings','.cr-type-preview');page.get_by_label('مرتفع',exact=True).check();assert page.locator('html').get_attribute('data-contrast')=='high';page.get_by_label('تقليل الحركة',exact=True).check();assert page.locator('html').get_attribute('data-motion')=='reduce';page.locator('.cr-diagnostics summary').click();page.wait_for_function("""()=>{const el=document.querySelector('.cr-diagnostics');return el.open&&['كل شيء سليم.','يحتاج انتباهًا:','تعذر الفحص على هذا الجهاز.'].some(v=>el.textContent.includes(v))}""");assert not page.locator('.cr-diagnostics').inner_text().includes('تعذر الفحص على هذا الجهاز.');return page.locator('.cr-diagnostics').inner_text()[:250]
   test('contrast_motion_diagnostics',settings)
   def brain():
    go(base+'/NEUROGENESIS/index.html','.game');a=page.locator('.game[data-game]');assert a.count()==16;assert a.locator('svg').count()==16;assert page.locator('a.game').count()==19;assert page.locator('img.ng-game-icon').count()==0;return {'official':16,'total':19,'icons':16}
@@ -53,7 +53,7 @@ try:
    backup=json.load(open(d.value.path()));key='mindlab6:stats:v1';desired={'version':1,'items':{'pz_aring':{'attempts':987,'completions':0,'hints':0,'playMs':0,'best':None}},'journeys':{}}
    backup['entries']=[e for e in backup['entries'] if e[0]!=key]+[[key,json.dumps(desired,separators=(',',':'))]];backup['count']=len(backup['entries'])
    backup['checksum']=page.evaluate("async entries=>(await import('/02_CORE/save-guard.js')).checksum(JSON.stringify(entries))",backup['entries'])
-   f=out/'synthetic_restore.json';f.write_text(json.dumps(backup));page.locator('input[type=file]').set_input_files(str(f));page.get_by_role('button',name='استعادة (تُحفظ نسخة من بياناتك الحالية أولًا)').click();page.wait_for_timeout(1000);page.locator('.cr-type-preview').wait_for(timeout=8000);actual=page.evaluate("JSON.parse(localStorage.getItem('mindlab6:stats:v1')).items.pz_aring.attempts");assert actual==987,f'expected 987; restored {actual} after reload';return actual
+   f=out/'synthetic_restore.json';f.write_text(json.dumps(backup));page.locator('input[type=file]').set_input_files(str(f));page.get_by_role('button',name='استعادة (تُحفظ نسخة من بياناتك الحالية أولًا)').click();page.wait_for_timeout(1000);page.locator('.cr-type-preview').wait_for(timeout=8000);actual=page.evaluate("JSON.parse(localStorage.getItem('mindlab6:stats:v1')).items.pz_aring.attempts");assert actual==987,f'expected 987; restored {actual} after reload';page.reload();page.locator('.cr-type-preview').wait_for();again=page.evaluate("JSON.parse(localStorage.getItem('mindlab6:stats:v1')).items.pz_aring.attempts");assert again==987,f'second reload lost stats: {again}';return {'first_reload':actual,'second_reload':again}
   test('restore_stats_survives_reload',restore)
   ctx.close();browser.close()
 finally:

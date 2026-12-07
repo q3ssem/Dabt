@@ -1,4 +1,4 @@
-name: CRYSTAL independent browser audit R01
+name: CRYSTAL independent browser audit R02
 on:
   push:
     branches: ['qa/crystal-independent-r01']
@@ -17,11 +17,14 @@ jobs:
         with:
           fetch-depth: 2
           persist-credentials: false
-      - name: Test exact source revision, not test branch
-        run: |
-          cp 09_QA/crystal_independent_r01.py /tmp/crystal_independent_r01.py
-          git checkout --detach b36342ffca23cec7f4dc3fd4c252f174ab0a8cb2
-          test "$(git rev-parse HEAD)" = "b36342ffca23cec7f4dc3fd4c252f174ab0a8cb2"
+      - name: Preserve independent audit script
+        run: cp 09_QA/crystal_independent_r01.py /tmp/crystal_independent_r01.py
+      - uses: actions/checkout@v4
+        with:
+          ref: adf12678a438ce37ff77bfebd11cc3f1b7a75028
+          persist-credentials: false
+      - name: Test exact corrected source revision
+        run: test "$(git rev-parse HEAD)" = "adf12678a438ce37ff77bfebd11cc3f1b7a75028"
       - run: |
           python3 -m venv /tmp/crystal-qa
           /tmp/crystal-qa/bin/pip install playwright==1.57.0
@@ -31,6 +34,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: crystal-independent-r01-${{ matrix.engine }}
+          name: crystal-independent-r02-${{ matrix.engine }}
           path: /tmp/crystal-evidence/
           retention-days: 7
