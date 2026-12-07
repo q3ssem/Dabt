@@ -24,10 +24,15 @@ with sync_playwright() as p:
     ctx = br.new_context(viewport={'width': W, 'height': H}); pg = ctx.new_page(); failed = []
     pg.on('response', lambda r: failed.append(f'{r.status} {r.url}') if r.status >= 400 else None)
     pg.goto(f'{base}/NEUROGENESIS/index.html'); pg.wait_for_timeout(600)
-    icons = pg.evaluate("[...document.querySelectorAll('a.game[data-game] img.ng-game-icon')].map(i=>({g:i.closest('a').dataset.game,w:i.naturalWidth,h:i.naturalHeight,cw:Math.round(i.getBoundingClientRect().width)}))")
+    # CRYSTAL R03.2 (3a14a96) replaced the menu raster icons with line icons on purpose; the 16 PHOENIX
+    # WebP icons are kept as art (ART FREEZE): check both — CRYSTAL icon per game, and every WebP still loads at 256px.
+    icons = pg.evaluate("[...document.querySelectorAll('a.game[data-game]')].map(a=>({g:a.dataset.game,svg:!!a.querySelector('svg.cr-icon'),cw:Math.round(a.querySelector('svg.cr-icon')?.getBoundingClientRect().width||0)}))")
+    import glob, os
+    webps = sorted(glob.glob('NEUROGENESIS/**/*icon*/*.webp', recursive=True)) or sorted(glob.glob('NEUROGENESIS/**/*icon*.webp', recursive=True))
+    art = pg.evaluate("async us=>Promise.all(us.map(u=>new Promise(r=>{const i=new Image();i.onload=()=>r(i.naturalWidth);i.onerror=()=>r(0);i.src=u})))", ['/' + w for w in webps])
     pg.screenshot(path=str(out / f'menu_{engine}_{W}.png'), full_page=True)
-    report['menu'] = {'icons': icons, 'failed': list(failed)}
-    if len(icons) != 16 or any(i['w'] != 256 for i in icons) or failed: problems['menu'] = report['menu']
+    report['menu'] = {'icons': icons, 'art': dict(zip(webps, art)), 'failed': list(failed)}
+    if len(icons) != 16 or not all(i['svg'] and i['cw'] > 0 for i in icons) or len(webps) != 16 or any(w != 256 for w in art) or failed: problems['menu'] = report['menu']
     ctx.close()
     for g, mode in RUNS:
         ctx = br.new_context(viewport={'width': W, 'height': H}); pg = ctx.new_page(); failed, errors, audio = [], [], set()

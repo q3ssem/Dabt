@@ -12,6 +12,7 @@ with sync_playwright() as p:
     page.on('pageerror', lambda e: errors.append(str(e)))
     page.goto(app + '#settings')
     expect(page.locator('main h2')).to_have_text('الإعدادات')
+    page.locator('details.cr-diagnostics > summary').click()  # CRYSTAL runs the self-check when its section is opened
     expect(page.locator('main')).to_contain_text('كل شيء سليم', timeout=10000)
     page.get_by_label('أكبر').check()
     assert page.evaluate("getComputedStyle(document.documentElement).getPropertyValue('--ml-font-size').trim()") == '20.8px'

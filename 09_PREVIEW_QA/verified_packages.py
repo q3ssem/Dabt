@@ -23,7 +23,12 @@ with sync_playwright() as p:
         r = route.fetch(); body = r.body().replace(b'const copy=', b'console.log("TAMPERED-CODE-RAN");const copy=', 1)
         route.fulfill(response=r, body=body)
     page.route('**/04_PUZZLES/dragonwar1/runtime.mjs', tamper)
-    for pid in ['pz_aring', 'pz_rid', 'pz_river']:
+    # tamper only puzzles whose verified code graph really contains the shared runtime (R02 multi-stage engines own their runtime)
+    users = [x['id'] for x in json.load(open('04_PUZZLES/PACKAGE_MANIFESTS.json'))['packages'] if x['visibility'] == 'normal' and any(c['path'] == '04_PUZZLES/dragonwar1/runtime.mjs' for c in x['code'])]
+    picks = [i for i in ['pz_aring', 'pz_rid', 'pz_river'] if i in users]
+    picks += [i for i in users if i not in picks][:3 - len(picks)]
+    assert len(picks) == 3, users
+    for pid in picks:
         page.goto(base + pid); page.wait_for_timeout(1200)
         assert 'تعذر فتح اللغز' in page.locator('.runtime-mount').inner_text(), pid
     assert not evaluated, evaluated

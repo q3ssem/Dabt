@@ -6,7 +6,7 @@ usage: update.py <engine> <build-dir>
 3 roll back to v1 -> same guarantees in reverse
 WebKit: Playwright WebKit cannot navigate offline (internal error), so steps 2/3 check caches and storage
 only; the offline part needs a real iPhone."""
-import sys, json, shutil, subprocess, time, tempfile, os
+import re, sys, json, shutil, subprocess, time, tempfile, os
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 engine, build = sys.argv[1], sys.argv[2]
@@ -18,7 +18,12 @@ srv = serve()
 time.sleep(0.8)
 base = f'http://127.0.0.1:{port}/03_APPLICATION/index.html'
 sw = work / 'sw.js'; v1 = sw.read_text()
-def publish(tag): sw.write_text(v1.replace("const VERSION='mindlab6-sw-rc3-v1'", f"const VERSION='mindlab6-sw-rc3-{tag}'"))
+# the cache name follows whatever sw.js ships (R02: mindlab6-sw-unification-r02); never a hard-coded release name
+SHIPPED = re.search(r"const VERSION='([^']+)'", v1).group(1)
+def publish(tag):
+    out = v1.replace(f"const VERSION='{SHIPPED}'", f"const VERSION='mindlab6-sw-rc3-{tag}'", 1)
+    assert out != v1, 'sw.js VERSION line not found'
+    sw.write_text(out)
 CACHES = "async()=>(await caches.keys()).sort()"
 STORE = "()=>JSON.stringify(Object.keys(localStorage).sort().map(k=>[k,localStorage.getItem(k)]))"
 try:
@@ -31,9 +36,10 @@ try:
         page.goto(base + '#puzzle/pz_aring'); page.wait_for_function("document.querySelector('.puzzle-runtime')?.shadowRoot?.children.length>1", timeout=20000)
         page.goto(base + '#settings'); page.wait_for_timeout(300)
         page.evaluate("async()=>{localStorage.setItem('mindlab6:update-probe','حفظ قبل التحديث');(await caches.open('other-app')).put('/probe',new Response('x'))}")
-        assert page.evaluate(CACHES) == ['mindlab6-sw-rc3-v1', 'other-app'], page.evaluate(CACHES)
+        assert page.evaluate(CACHES) == sorted([SHIPPED, 'other-app']), page.evaluate(CACHES)
         def roll(tag):
             global srv
+            page.goto(base + '#home'); page.wait_for_timeout(500)  # close any open puzzle session first: leaving a puzzle records its play time, which is not an update effect
             before = page.evaluate(STORE)  # opening a puzzle legitimately counts an attempt, so compare per step
             publish(tag); want = sorted([f'mindlab6-sw-rc3-{tag}', 'other-app'])
             for i in range(20):

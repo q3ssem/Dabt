@@ -46,7 +46,7 @@ with sync_playwright() as p:
     expect(page.locator('.runtime-sound')).to_have_attribute('aria-pressed','true')
     for _ in range(10):
         page.evaluate("location.hash='#puzzle/pz_rush'")
-        expect(page.locator('[data-target="004"] .board')).to_be_visible()
+        expect(page.locator('.runtime-mount .rush .board')).to_be_visible()  # R02: 004 is multi-stage and mounts its own shadow root
         page.evaluate("location.hash='#puzzle/pz_aring'")
         expect(page.locator('[data-target="018"] #trunk-location svg')).to_have_count(1)
         assert page.locator('.runtime-mount .puzzle-runtime').count()==1

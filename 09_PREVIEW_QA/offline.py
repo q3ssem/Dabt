@@ -2,7 +2,8 @@
 and a Seven Seas station work with the network off; an unvisited puzzle states clearly that it
 is not available offline. Player data untouched. Service worker upgrade removes only its own
 old caches."""
-import sys, json, subprocess, time, os
+import sys, json, subprocess, time, os, re
+SW_CACHE = re.search(r"const VERSION='([^']+)'", open('sw.js').read()).group(1)  # cache name shipped by sw.js
 from playwright.sync_api import sync_playwright, expect
 engine = sys.argv[1] if len(sys.argv) > 1 else 'chromium'
 # A private server that is STOPPED for the offline phase: a real outage. Playwright's set_offline
@@ -25,7 +26,7 @@ with sync_playwright() as p:
     page.goto(base + '03_APPLICATION/index.html#puzzle/pz_aring')
     page.wait_for_function("document.querySelector('.puzzle-runtime')?.shadowRoot?.children.length>1", timeout=20000)
     page.wait_for_timeout(2500)
-    drivers = page.evaluate("caches.open('mindlab6-sw-rc3-v1').then(c=>c.keys()).then(k=>k.filter(r=>r.url.endsWith('/driver.mjs')).length)")
+    drivers = page.evaluate("caches.open('"+SW_CACHE+"').then(c=>c.keys()).then(k=>k.filter(r=>r.url.endsWith('/driver.mjs')).length)")
     assert drivers >= 3, ('R04.09 prefetch of the next two puzzles', drivers)
     page.goto(base + 'NEUROGENESIS/index.html'); first = page.locator('a.game').first.get_attribute('href')
     page.goto(base + 'NEUROGENESIS/' + first.replace('./', '')); expect(page.locator('#round')).not_to_be_empty()
@@ -35,7 +36,7 @@ with sync_playwright() as p:
     if engine == 'webkit':
         # Playwright's WebKit cannot navigate offline through a service worker (internal error);
         # here we verify registration, control and caching only. Offline play in Safari needs the iPhone.
-        n = page.evaluate("caches.open('mindlab6-sw-rc3-v1').then(c=>c.keys()).then(k=>k.length)")
+        n = page.evaluate("caches.open('"+SW_CACHE+"').then(c=>c.keys()).then(k=>k.length)")
         assert n > 20, n
         assert page.evaluate("!!navigator.serviceWorker.controller")
         b.close(); print(f'webkit: PASS R04.14 service worker controls the app and cached {n} responses (offline navigation needs a real iPhone)'); sys.exit(0)
@@ -45,7 +46,7 @@ with sync_playwright() as p:
     page.wait_for_function("document.querySelector('.puzzle-runtime')?.shadowRoot?.children.length>1", timeout=20000)
     # pick a public puzzle none of whose own files are cached, after background prefetch has settled
     # (prefetch timing differs between machines; shared runtime files are cached by any puzzle)
-    keys = "async()=>(await (await caches.open('mindlab6-sw-rc3-v1')).keys()).map(r=>new URL(r.url).pathname)"
+    keys = "async()=>(await (await caches.open('"+SW_CACHE+"')).keys()).map(r=>new URL(r.url).pathname)"
     prev = -1
     for _ in range(20):
         cached = set(page.evaluate(keys))
