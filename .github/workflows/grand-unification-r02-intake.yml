@@ -1,0 +1,16 @@
+name: Grand Unification R02 source lock
+on:
+  push:
+    branches: [integration/mindlab-vi-grand-unification-r02]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  intake:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python tools/grand-unification-r02-intake.py
