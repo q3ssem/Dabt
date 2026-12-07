@@ -1,0 +1,17 @@
+name: Grand Unification R02 output retirement guard
+on:
+  push:
+    branches: [integration/mindlab-vi-grand-unification-r02]
+    paths: ['TITAN/tools/build-rc2.mjs','TITAN/tools/retire-output-code.mjs','tools/grand-unification-r02-retirement.test.mjs','.github/workflows/grand-unification-r02-retirement.yml']
+permissions:
+  contents: read
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --check TITAN/tools/build-rc2.mjs
+      - run: node tools/grand-unification-r02-retirement.test.mjs

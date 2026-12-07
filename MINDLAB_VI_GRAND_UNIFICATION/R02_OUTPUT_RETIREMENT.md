@@ -1,0 +1,3 @@
+# R02 — output-only retirement
+Optional build flag: `node TITAN/tools/build-rc2.mjs <new-output> --retirement-plan <verified-plan.json>`.
+Never delete the source. Plan must match the new driver and old module SHA-256, stay outside manifest graph, and have no surviving explicit runtime references. All 004 workers/adapters remain. The 35-module plan has been applied to the private full 86-engine candidate; 6/6 TITAN build gates passed, 2747 shipped files, 247008187 bytes. General asset cleanup remains blocked by incomplete reference analysis. The public branch does not contain the 655 engine overlay files; hidden QA is not public and direct visible binary transfer failed. No main changes, no deploy, no Gold Master.

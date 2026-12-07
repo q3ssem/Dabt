@@ -1,0 +1,31 @@
+import assert from 'node:assert/strict';
+import {mkdtempSync,mkdirSync,writeFileSync,readFileSync,rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join,dirname} from 'node:path';
+import {createHash} from 'node:crypto';
+import {retirementSet} from '../TITAN/tools/retire-output-code.mjs';
+const root=mkdtempSync(join(tmpdir(),'r02-retirement-'));
+const put=(p,s)=>{mkdirSync(dirname(join(root,p)),{recursive:true});writeFileSync(join(root,p),s)};
+const hash=p=>createHash('sha256').update(readFileSync(join(root,p))).digest('hex');
+const old='04_PUZZLES/dragonwar1/003/old-engine.js',driver='04_PUZZLES/dragonwar1/003/driver.mjs',manifest='04_PUZZLES/PACKAGE_MANIFESTS.json',planFile=join(root,'plan.json');
+try{
+ put(old,'export const legacy=1;');put(driver,'export const candidate=2;');
+ const item={path:old,bytes:readFileSync(join(root,old)).length,sha256:hash(old),driver,driverSha256:hash(driver)};
+ const plan=(entries=[item])=>writeFileSync(planFile,JSON.stringify({schema:1,status:'OUTPUT_ONLY_APPROVED_RETIREMENT',entries}));
+ const graph=(extra=[])=>put(manifest,JSON.stringify({packages:[{code:[{path:driver},...extra],assets:[]}]}));
+ graph();plan();
+ assert.equal(retirementSet(root).size,0);
+ assert.deepEqual([...retirementSet(root,planFile)],[old]);
+ assert.equal(readFileSync(join(root,old),'utf8'),'export const legacy=1;');
+ graph([{path:old}]);assert.throws(()=>retirementSet(root,planFile),/dependency/);graph();
+ put(driver,'export const changed=3;');assert.throws(()=>retirementSet(root,planFile),/driver/);
+ put(driver,'export const candidate=2;');
+ put('04_PUZZLES/dragonwar1/003/template.html','<script src="old-engine.js"></script>');assert.throws(()=>retirementSet(root,planFile),/references/);
+ put('04_PUZZLES/dragonwar1/003/template.html','<main></main>');
+ put('03_APPLICATION/app.js','const a="04_PUZZLES/dragonwar1/003/old-engine.js";');assert.throws(()=>retirementSet(root,planFile),/references/);
+ put('03_APPLICATION/app.js','const a=1;');
+ plan([item,item]);assert.throws(()=>retirementSet(root,planFile),/duplicate/);
+ plan([{...item,path:'04_PUZZLES/dragonwar1/004/hint-worker.mjs'}]);assert.throws(()=>retirementSet(root,planFile),/scope/);
+ plan();put(old,'different');assert.throws(()=>retirementSet(root,planFile),/source hash/);
+ console.log('PASS: explicit lock, source retained, changed driver, dependency, references, duplicates, worker scope and changed source fail closed');
+}finally{rmSync(root,{recursive:true,force:true})}
