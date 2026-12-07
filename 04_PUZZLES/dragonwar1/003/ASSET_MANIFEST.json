@@ -1,0 +1,683 @@
+{
+  "package": "THE_PRISM_SANCTUARY_GEMINI_ART_R02_FINAL_LOCK",
+  "productionId": "003",
+  "puzzleId": "pz_laser",
+  "stagesSupported": "20 (5x5, 6x6, 7x7 dynamic grids)",
+  "referenceDevice": {
+    "device": "iPhone 16 Plus",
+    "cssViewport": "430x932",
+    "dpr": 3,
+    "pixelResolution": "1290x2796"
+  },
+  "totalAssets": 31,
+  "assets": [
+    {
+      "id": "board_prism_sanctuary_bg",
+      "masterPng": "master_png/board/prism_sanctuary_bg.png",
+      "runtimeWebp": "runtime_webp/board/prism_sanctuary_bg.webp",
+      "width": 1290,
+      "height": 2796,
+      "pngBytes": 4725046,
+      "webpBytes": 370542,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "layer": "z-0_background",
+      "opticalPorts": {},
+      "provenance": "NEW_MASTERPIECE_R01",
+      "pngSha256": "dbc909cba85bfdda7bd057705c5fd6e6c7c616bd13512dbc862ab31da1c655a3",
+      "webpSha256": "90aba3c391705bca05a6dfbbee2c9d8612ee474b7200bcca51d359c021ce7f26",
+      "notes": "Clean sandstone Temple of Light floor supporting dynamic 5x5, 6x6, and 7x7 grids without baked lines"
+    },
+    {
+      "id": "mirrors_mirror_slash",
+      "masterPng": "master_png/mirrors/mirror_slash.png",
+      "runtimeWebp": "runtime_webp/mirrors/mirror_slash.webp",
+      "width": 512,
+      "height": 512,
+      "pngBytes": 307745,
+      "webpBytes": 42692,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "layer": "z-20_mirror",
+      "opticalPorts": {
+        "orientation": 0,
+        "diagonal": "/"
+      },
+      "provenance": "NEW_MASTERPIECE_R01",
+      "pngSha256": "f1456bf3d81bcfc61db38f188c2a5b02d3e62f34e9fed2d06f5dcdc90ecbc968",
+      "webpSha256": "7d26c5d6399579f786fa00a459559370d6d99c213888d247d4a12aa756ceed82",
+      "notes": "Strict top-down 45-deg / optical mirror on antique brass gimbal (orientation 0)"
+    },
+    {
+      "id": "mirrors_mirror_backslash",
+      "masterPng": "master_png/mirrors/mirror_backslash.png",
+      "runtimeWebp": "runtime_webp/mirrors/mirror_backslash.webp",
+      "width": 512,
+      "height": 512,
+      "pngBytes": 297908,
+      "webpBytes": 40508,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "layer": "z-20_mirror",
+      "opticalPorts": {
+        "orientation": 1,
+        "diagonal": "\\"
+      },
+      "provenance": "NEW_MASTERPIECE_R01",
+      "pngSha256": "0bc83add5194ff0f34d96027ee244de54929de74336175ad11037e6ce9f31065",
+      "webpSha256": "3a560336af4d2a720c956c4b442ec2a401b6f4c69970dbf50d287ed1b9a50d3b",
+      "notes": "Exact 90-deg rotated \\ optical mirror (orientation 1), identical pivot [0.5, 0.5]"
+    },
+    {
+      "id": "crystals_crystal_gold_dormant",
+      "masterPng": "master_png/crystals/crystal_gold_dormant.png",
+      "runtimeWebp": "runtime_webp/crystals/crystal_gold_dormant.webp",
+      "width": 512,
+      "height": 512,
+      "pngBytes": 226214,
+      "webpBytes": 29182,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "layer": "z-22_crystal",
+      "opticalPorts": {
+        "crystalIndex": 0
+      },
+      "provenance": "REFINED_R02_READABILITY_AND_CONTROLLED_GLOW",
+      "pngSha256": "b35d4568f41e2f476a85c3b4d56e32aad7e5615fda7e20356fa71bee06377178",
+      "webpSha256": "9990bc6c310ddb7bb0c9f14345debba36bb9c4ba1b5eee1b7b44ee210030ef18",
+      "notes": ""
+    },
+    {
+      "id": "crystals_crystal_gold_lit",
+      "masterPng": "master_png/crystals/crystal_gold_lit.png",
+      "runtimeWebp": "runtime_webp/crystals/crystal_gold_lit.webp",
+      "width": 512,
+      "height": 512,
+      "pngBytes": 247261,
+      "webpBytes": 35104,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "layer": "z-22_crystal",
+      "opticalPorts": {
+        "crystalIndex": 0
+      },
+      "provenance": "NEW_MASTERPIECE_R01",
+      "pngSha256": "6eab0e7345e5157fbea1dea1e99763ea6265d1f204f0a9edb633f3df5073944d",
+      "webpSha256": "b6bfc38c614bd72e236275722332c83851905c62929805ec5d7a6996505a2c36",
+      "notes": ""
+    },
+    {
+      "id": "crystals_crystal_gold_mismatch",
+      "masterPng": "master_png/crystals/crystal_gold_mismatch.png",
+      "runtimeWebp": "runtime_webp/crystals/crystal_gold_mismatch.webp",
+      "width": 512,
+      "height": 512,
+      "pngBytes": 206807,
+      "webpBytes": 29476,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "layer": "z-22_crystal",
+      "opticalPorts": {
+        "crystalIndex": 0
+      },
+      "provenance": "NEW_MASTERPIECE_R01",
+      "pngSha256": "a8c67de499017f0c7caa39942da933f675454f9127a84abcfbf86301c534cb0d",
+      "webpSha256": "4810161b6bead40ad8400c0a5c423e6abbd1cd946d4871a43abf984e3c310ae1",
+      "notes": ""
+    },
+    {
+      "id": "crystals_crystal_gold_glow",
+      "masterPng": "master_png/crystals/crystal_gold_glow.png",
+      "runtimeWebp": "runtime_webp/crystals/crystal_gold_glow.webp",
+      "width": 512,
+      "height": 512,
+      "pngBytes": 15959,
+      "webpBytes": 6160,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "layer": "z-24_glow",
+      "opticalPorts": {},
+      "provenance": "REFINED_R02_READABILITY_AND_CONTROLLED_GLOW",
+      "pngSha256": "4f6c345aff3339ee0474b5eb9b951d88a6cf2e40b5928a0db7770ad365cbe6b7",
+      "webpSha256": "0d291506eeadb16264df6a9cf27dfa96d47fbff32db09d128a022ff8637a9644",
+      "notes": ""
+    },
+    {
+      "id": "crystals_crystal_blue_dormant",
+      "masterPng": "master_png/crystals/crystal_blue_dormant.png",
+      "runtimeWebp": "runtime_webp/crystals/crystal_blue_dormant.webp",
+      "width": 512,
+      "height": 512,
+      "pngBytes": 153298,
+      "webpBytes": 22650,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "layer": "z-22_crystal",
+      "opticalPorts": {
+        "crystalIndex": 1
+      },
+      "provenance": "REFINED_R02_READABILITY_AND_CONTROLLED_GLOW",
+      "pngSha256": "ea57e9e5e216c7a13de7d6b645d0f27e1358be6012f887d153c1a04fbdfb058b",
+      "webpSha256": "3fe29d482bc7147583a19f26e036aa273a09be8c2dbba1fa2f98f7b336252e73",
+      "notes": ""
+    },
+    {
+      "id": "crystals_crystal_blue_lit",
+      "masterPng": "master_png/crystals/crystal_blue_lit.png",
+      "runtimeWebp": "runtime_webp/crystals/crystal_blue_lit.webp",
+      "width": 512,
+      "height": 512,
+      "pngBytes": 165591,
+      "webpBytes": 26014,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "layer": "z-22_crystal",
+      "opticalPorts": {
+        "crystalIndex": 1
+      },
+      "provenance": "NEW_MASTERPIECE_R01",
+      "pngSha256": "38a3880561fb271f5c539118a186b17146e61b6b8f89e7f2eed43d2c04de143d",
+      "webpSha256": "2937ebb22d7ef7b40e571ba329b65d9389c3b38549e6de588142e053d0774974",
+      "notes": ""
+    },
+    {
+      "id": "crystals_crystal_blue_mismatch",
+      "masterPng": "master_png/crystals/crystal_blue_mismatch.png",
+      "runtimeWebp": "runtime_webp/crystals/crystal_blue_mismatch.webp",
+      "width": 512,
+      "height": 512,
+      "pngBytes": 152467,
+      "webpBytes": 24356,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "layer": "z-22_crystal",
+      "opticalPorts": {
+        "crystalIndex": 1
+      },
+      "provenance": "NEW_MASTERPIECE_R01",
+      "pngSha256": "34a5115981d85b07ca3b89e5e947a0cc51b017bd3630ec938e99f604f4b4cac9",
+      "webpSha256": "c592a51b504b363bd6302a04cfc7f9d768413d49e8054dea5a5158d022fa99fb",
+      "notes": ""
+    },
+    {
+      "id": "crystals_crystal_blue_glow",
+      "masterPng": "master_png/crystals/crystal_blue_glow.png",
+      "runtimeWebp": "runtime_webp/crystals/crystal_blue_glow.webp",
+      "width": 512,
+      "height": 512,
+      "pngBytes": 15959,
+      "webpBytes": 6052,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "layer": "z-24_glow",
+      "opticalPorts": {},
+      "provenance": "REFINED_R02_READABILITY_AND_CONTROLLED_GLOW",
+      "pngSha256": "cde39971428c4e809a05e63e9ef573559002fdb7bdbede48dbc702aec40d02e0",
+      "webpSha256": "13fd2699db8c9662d3ed9f5b06cdc2677505d0a6f53c546b5c5427ae1cfabc16",
+      "notes": ""
+    },
+    {
+      "id": "crystals_crystal_shared_dormant",
+      "masterPng": "master_png/crystals/crystal_shared_dormant.png",
+      "runtimeWebp": "runtime_webp/crystals/crystal_shared_dormant.webp",
+      "width": 512,
+      "height": 512,
+      "pngBytes": 248565,
+      "webpBytes": 36292,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "layer": "z-22_crystal",
+      "opticalPorts": {
+        "crystalIndex": 2
+      },
+      "provenance": "REFINED_R02_READABILITY_AND_CONTROLLED_GLOW",
+      "pngSha256": "bf7ca8106bc910c279d569261b6eb2f80fda3277c94e5c91d220a9ebd3c68ec0",
+      "webpSha256": "51006f5517565e594d9c759d321d45702de41640ad758782985f264ac18b3007",
+      "notes": ""
+    },
+    {
+      "id": "crystals_crystal_shared_gold_only",
+      "masterPng": "master_png/crystals/crystal_shared_gold_only.png",
+      "runtimeWebp": "runtime_webp/crystals/crystal_shared_gold_only.webp",
+      "width": 512,
+      "height": 512,
+      "pngBytes": 251137,
+      "webpBytes": 38212,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "layer": "z-22_crystal",
+      "opticalPorts": {
+        "crystalIndex": 2
+      },
+      "provenance": "NEW_MASTERPIECE_R01",
+      "pngSha256": "5accc745ba3c9722fb81c2893d7853e28673f186fdbff9cdc60ef9e3ed09ccfe",
+      "webpSha256": "199b71e788a64564c0f80653ce9288ea14f69b8bf45a75899701446013e723ce",
+      "notes": ""
+    },
+    {
+      "id": "crystals_crystal_shared_blue_only",
+      "masterPng": "master_png/crystals/crystal_shared_blue_only.png",
+      "runtimeWebp": "runtime_webp/crystals/crystal_shared_blue_only.webp",
+      "width": 512,
+      "height": 512,
+      "pngBytes": 251374,
+      "webpBytes": 37524,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "layer": "z-22_crystal",
+      "opticalPorts": {
+        "crystalIndex": 2
+      },
+      "provenance": "NEW_MASTERPIECE_R01",
+      "pngSha256": "a7a3f44b4f88cf5f15c9c78c30fe0c28c872e94c8445a12197748977cedac26b",
+      "webpSha256": "4bc54502bafbfe3cda63bbf03bedf183a15b3e68f4d6c6433358cb10361ef729",
+      "notes": ""
+    },
+    {
+      "id": "crystals_crystal_shared_lit_both",
+      "masterPng": "master_png/crystals/crystal_shared_lit_both.png",
+      "runtimeWebp": "runtime_webp/crystals/crystal_shared_lit_both.webp",
+      "width": 512,
+      "height": 512,
+      "pngBytes": 268955,
+      "webpBytes": 42386,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "layer": "z-22_crystal",
+      "opticalPorts": {
+        "crystalIndex": 2
+      },
+      "provenance": "NEW_MASTERPIECE_R01",
+      "pngSha256": "3c8e1f3854bce48fd85d2cbb8aeec13d660c4e9a39b1d00ee431d39964a87f77",
+      "webpSha256": "7f24a445d4114d308bb9f8da2bcab8edc7b89f29af41767de611f74e08823eb5",
+      "notes": ""
+    },
+    {
+      "id": "crystals_crystal_shared_glow",
+      "masterPng": "master_png/crystals/crystal_shared_glow.png",
+      "runtimeWebp": "runtime_webp/crystals/crystal_shared_glow.webp",
+      "width": 512,
+      "height": 512,
+      "pngBytes": 17319,
+      "webpBytes": 6660,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "layer": "z-24_glow",
+      "opticalPorts": {},
+      "provenance": "REFINED_R02_READABILITY_AND_CONTROLLED_GLOW",
+      "pngSha256": "b1d79a155680c0de7ee301ad4ddd7810b24dcaea8592cc745ce97321cd668909",
+      "webpSha256": "09712cc895b4155260da1c3cd97b3a9574a3d3f37a9fa7922c159a2c701f2d81",
+      "notes": ""
+    },
+    {
+      "id": "sources_source_gold",
+      "masterPng": "master_png/sources/source_gold.png",
+      "runtimeWebp": "runtime_webp/sources/source_gold.webp",
+      "width": 512,
+      "height": 512,
+      "pngBytes": 244231,
+      "webpBytes": 38948,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "layer": "z-25_source",
+      "opticalPorts": {
+        "beamEmit": [
+          0.94,
+          0.5
+        ],
+        "defaultDir": [
+          1,
+          0
+        ]
+      },
+      "provenance": "NEW_MASTERPIECE_R01",
+      "pngSha256": "dc51559c8a38853d2bd8e1aad00d3ce2da35c5749f7fa47ff705b6753a1ef18a",
+      "webpSha256": "e1cb1c5ca69570886ba37ca6286529d12605190d298bd5dd3e907ce4d39336d6",
+      "notes": "Gold light projector facing RIGHT; rotate 0/90/180/270 deg for all 4 directions"
+    },
+    {
+      "id": "sources_source_blue",
+      "masterPng": "master_png/sources/source_blue.png",
+      "runtimeWebp": "runtime_webp/sources/source_blue.webp",
+      "width": 512,
+      "height": 512,
+      "pngBytes": 240056,
+      "webpBytes": 36980,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "layer": "z-25_source",
+      "opticalPorts": {
+        "beamEmit": [
+          0.94,
+          0.5
+        ],
+        "defaultDir": [
+          1,
+          0
+        ]
+      },
+      "provenance": "NEW_MASTERPIECE_R01",
+      "pngSha256": "8c262ded2f37e7c71300c1771e8d0d2e68b75749a737c5b23ac51ce794ed9273",
+      "webpSha256": "9a8c6180c2611b476eef2df37de12581fe0d99bd0577447116ac3f4bdecc5d94",
+      "notes": "Blue light projector facing RIGHT; rotate 0/90/180/270 deg for all 4 directions"
+    },
+    {
+      "id": "receivers_receiver_gold_dormant",
+      "masterPng": "master_png/receivers/receiver_gold_dormant.png",
+      "runtimeWebp": "runtime_webp/receivers/receiver_gold_dormant.webp",
+      "width": 512,
+      "height": 512,
+      "pngBytes": 221053,
+      "webpBytes": 27822,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "layer": "z-25_receiver",
+      "opticalPorts": {
+        "beamAccept": [
+          0.5,
+          0.5
+        ]
+      },
+      "provenance": "NEW_MASTERPIECE_R01",
+      "pngSha256": "8336565ea7d59df5fbac9da098855331bf7f5ffcd5a43a833e1d117539710c3a",
+      "webpSha256": "6a6653bb94a76ae120864b1556da91467899231357689fd5b6170bdbc570db65",
+      "notes": ""
+    },
+    {
+      "id": "receivers_receiver_gold_lit",
+      "masterPng": "master_png/receivers/receiver_gold_lit.png",
+      "runtimeWebp": "runtime_webp/receivers/receiver_gold_lit.webp",
+      "width": 512,
+      "height": 512,
+      "pngBytes": 258958,
+      "webpBytes": 34916,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "layer": "z-25_receiver",
+      "opticalPorts": {
+        "beamAccept": [
+          0.5,
+          0.5
+        ]
+      },
+      "provenance": "NEW_MASTERPIECE_R01",
+      "pngSha256": "092de2edf67aef74a1c4fc10c7f4cd967ed40b998065b0be15ab556d495feeae",
+      "webpSha256": "8da48100ed018bceafcc7e006bd8926019501ff3399d3c3194dde97a2215647a",
+      "notes": ""
+    },
+    {
+      "id": "receivers_receiver_gold_glow",
+      "masterPng": "master_png/receivers/receiver_gold_glow.png",
+      "runtimeWebp": "runtime_webp/receivers/receiver_gold_glow.webp",
+      "width": 512,
+      "height": 512,
+      "pngBytes": 19537,
+      "webpBytes": 7896,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "layer": "z-26_glow",
+      "opticalPorts": {},
+      "provenance": "NEW_MASTERPIECE_R01",
+      "pngSha256": "39bc2328e3ee36d67be171776ca8d27a98cc2001c0d7a5f064a6e6285c085522",
+      "webpSha256": "f4324276131f95fbb5fc2c44980ac302b3321c52f97f4ea17ad3f1f972cdda81",
+      "notes": ""
+    },
+    {
+      "id": "receivers_receiver_blue_dormant",
+      "masterPng": "master_png/receivers/receiver_blue_dormant.png",
+      "runtimeWebp": "runtime_webp/receivers/receiver_blue_dormant.webp",
+      "width": 512,
+      "height": 512,
+      "pngBytes": 215670,
+      "webpBytes": 26928,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "layer": "z-25_receiver",
+      "opticalPorts": {
+        "beamAccept": [
+          0.5,
+          0.5
+        ]
+      },
+      "provenance": "NEW_MASTERPIECE_R01",
+      "pngSha256": "9b483e6e794befbb4565ec871d01ecc0b1a58b280994e37d2e33ac02842fbd22",
+      "webpSha256": "2881ad5ba4034235d1e6980c4363b0cc9c7730cf86643f8decc05864264ff6ab",
+      "notes": ""
+    },
+    {
+      "id": "receivers_receiver_blue_lit",
+      "masterPng": "master_png/receivers/receiver_blue_lit.png",
+      "runtimeWebp": "runtime_webp/receivers/receiver_blue_lit.webp",
+      "width": 512,
+      "height": 512,
+      "pngBytes": 252089,
+      "webpBytes": 32784,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "layer": "z-25_receiver",
+      "opticalPorts": {
+        "beamAccept": [
+          0.5,
+          0.5
+        ]
+      },
+      "provenance": "NEW_MASTERPIECE_R01",
+      "pngSha256": "ba701fcca572a475410a52a851db51b60909695c4ae8936fcb4e715220216f9e",
+      "webpSha256": "be713dda3de0d97ac2054fb483461d581545a574c36148fecec5b31fd7230c63",
+      "notes": ""
+    },
+    {
+      "id": "receivers_receiver_blue_glow",
+      "masterPng": "master_png/receivers/receiver_blue_glow.png",
+      "runtimeWebp": "runtime_webp/receivers/receiver_blue_glow.webp",
+      "width": 512,
+      "height": 512,
+      "pngBytes": 19537,
+      "webpBytes": 7896,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "layer": "z-26_glow",
+      "opticalPorts": {},
+      "provenance": "NEW_MASTERPIECE_R01",
+      "pngSha256": "39fb7e953171302995ceba7801ff7308bde67787b36d58f992b1fee143d3982e",
+      "webpSha256": "2622c15516812748c9f080b5319b99f978039b9bf61b38eff4a71df88010b504",
+      "notes": ""
+    },
+    {
+      "id": "fx_fx_mirror_reflect_gold",
+      "masterPng": "master_png/fx/fx_mirror_reflect_gold.png",
+      "runtimeWebp": "runtime_webp/fx/fx_mirror_reflect_gold.webp",
+      "width": 256,
+      "height": 256,
+      "pngBytes": 56430,
+      "webpBytes": 12034,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "layer": "z-30_fx",
+      "opticalPorts": {},
+      "provenance": "NEW_MASTERPIECE_R01",
+      "pngSha256": "cfd9b231b972a1f11f6906db10869601cc8c52f3d3fafbad32bf9d8c721d2cb0",
+      "webpSha256": "6e99b1e94d9af27b531c91faf33add9514d3257be9ecdbecb3f4f8947ed2744f",
+      "notes": ""
+    },
+    {
+      "id": "fx_fx_mirror_reflect_blue",
+      "masterPng": "master_png/fx/fx_mirror_reflect_blue.png",
+      "runtimeWebp": "runtime_webp/fx/fx_mirror_reflect_blue.webp",
+      "width": 256,
+      "height": 256,
+      "pngBytes": 57809,
+      "webpBytes": 12692,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "layer": "z-30_fx",
+      "opticalPorts": {},
+      "provenance": "NEW_MASTERPIECE_R01",
+      "pngSha256": "6d6347564349eec26055c824e62bcf50d37458f1628146336826443b76c02c06",
+      "webpSha256": "7854b9ad296d3f9f04df466cce8e57623158933529ba2db79f9f300086f0ed44",
+      "notes": ""
+    },
+    {
+      "id": "fx_fx_stage_victory_prism",
+      "masterPng": "master_png/fx/fx_stage_victory_prism.png",
+      "runtimeWebp": "runtime_webp/fx/fx_stage_victory_prism.webp",
+      "width": 512,
+      "height": 512,
+      "pngBytes": 320479,
+      "webpBytes": 43734,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "layer": "z-35_fx",
+      "opticalPorts": {},
+      "provenance": "REFINED_R02_TRANSPARENT_CENTER_RING",
+      "pngSha256": "c17fb397204a1ac1cc1c94a0920c6927ef8309f425dab6b5bed3516090b7b188",
+      "webpSha256": "216afba1df283b562ed0de6f0dba2de58624bafbe301d8ab419c0de0aa3399aa",
+      "notes": ""
+    },
+    {
+      "id": "characters_nuha_welcome",
+      "masterPng": "master_png/characters/nuha_welcome.png",
+      "runtimeWebp": "runtime_webp/characters/nuha_welcome.webp",
+      "width": 250,
+      "height": 250,
+      "pngBytes": 89958,
+      "webpBytes": 25302,
+      "anchor": [
+        0.5,
+        0.92
+      ],
+      "layer": "z-40_character",
+      "opticalPorts": {},
+      "provenance": "KEPT_LOCKED_ORIGINAL_NUHA",
+      "pngSha256": "17046a9e28e524d84d36aab1a09ad70ef9128b81fa0be8007851a0f14b932f45",
+      "webpSha256": "1d20005d3dc82637bac66aabab8140534a8ed6f3631d7301cd86410cbf374b86",
+      "notes": "Original locked MindLab VI leader Nuha preserved untouched"
+    },
+    {
+      "id": "characters_nuha_thinking",
+      "masterPng": "master_png/characters/nuha_thinking.png",
+      "runtimeWebp": "runtime_webp/characters/nuha_thinking.webp",
+      "width": 236,
+      "height": 250,
+      "pngBytes": 81274,
+      "webpBytes": 22108,
+      "anchor": [
+        0.5,
+        0.92
+      ],
+      "layer": "z-40_character",
+      "opticalPorts": {},
+      "provenance": "KEPT_LOCKED_ORIGINAL_NUHA",
+      "pngSha256": "e67841088a2807073bdb3b29e1125b8dc6d500171bf953f36f3a35c72952388b",
+      "webpSha256": "e91289e3205293ee73f558fa7ecb92018c7f514c257ab03e81671a9a777ff680",
+      "notes": "Original locked MindLab VI leader Nuha preserved untouched"
+    },
+    {
+      "id": "characters_nuha_success",
+      "masterPng": "master_png/characters/nuha_success.png",
+      "runtimeWebp": "runtime_webp/characters/nuha_success.webp",
+      "width": 239,
+      "height": 250,
+      "pngBytes": 89173,
+      "webpBytes": 24240,
+      "anchor": [
+        0.5,
+        0.92
+      ],
+      "layer": "z-40_character",
+      "opticalPorts": {},
+      "provenance": "KEPT_LOCKED_ORIGINAL_NUHA",
+      "pngSha256": "a0f3a9c15b1d492a650f4b9026f76a13de9bc8628291b0944f33cf9c731d0368",
+      "webpSha256": "b70afe5d81a12659ac203736c6a7bf9c6dbdf4f4b970d8c629c3c3bc4505a822",
+      "notes": "Original locked MindLab VI leader Nuha preserved untouched"
+    },
+    {
+      "id": "characters_nuha_concerned",
+      "masterPng": "master_png/characters/nuha_concerned.png",
+      "runtimeWebp": "runtime_webp/characters/nuha_concerned.webp",
+      "width": 236,
+      "height": 250,
+      "pngBytes": 89640,
+      "webpBytes": 24552,
+      "anchor": [
+        0.5,
+        0.92
+      ],
+      "layer": "z-40_character",
+      "opticalPorts": {},
+      "provenance": "KEPT_LOCKED_ORIGINAL_NUHA",
+      "pngSha256": "9df7cf880717998a038c6140943f1561d87ccf9cb81a78a3bd153c80a5b41c7a",
+      "webpSha256": "1b778c01f73181c05a3cd1e42df6e5113b1d27cb432f8099377910e9d4a897ed",
+      "notes": "Original locked MindLab VI leader Nuha preserved untouched"
+    }
+  ],
+  "revision": "ART_R02_FINAL_LOCK",
+  "refinedInR02": [
+    "crystal_gold_dormant",
+    "crystal_blue_dormant",
+    "crystal_shared_dormant",
+    "crystal_gold_glow",
+    "crystal_blue_glow",
+    "crystal_shared_glow"
+  ],
+  "nuhaSha256VerifiedAgainstRepoPack": {
+    "nuha_welcome": "17046a9e28e524d84d36aab1a09ad70ef9128b81fa0be8007851a0f14b932f45",
+    "nuha_thinking": "e67841088a2807073bdb3b29e1125b8dc6d500171bf953f36f3a35c72952388b",
+    "nuha_success": "a0f3a9c15b1d492a650f4b9026f76a13de9bc8628291b0944f33cf9c731d0368",
+    "nuha_concerned": "9df7cf880717998a038c6140943f1561d87ccf9cb81a78a3bd153c80a5b41c7a"
+  }
+}

@@ -1,0 +1,512 @@
+{
+  "revision": "GEMINI_ART_R02_FINAL_LOCK",
+  "runtime_assets": [
+    {
+      "path": "characters/leader.png",
+      "width": 154,
+      "height": 250,
+      "mode": "RGBA",
+      "bytes": 48692,
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sha256": "17671c418cfda9c45fd9f6fbd2231ba1b687c8b2f519a044988aa67ff55f0521"
+    },
+    {
+      "path": "characters/penguin_idle.png",
+      "width": 197,
+      "height": 260,
+      "mode": "RGBA",
+      "bytes": 91712,
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sha256": "39c5bd5d50fb73abd3fd39990e8ac07afe17fec673b71371e55cdcf64a974ffa"
+    },
+    {
+      "path": "characters/penguin_slide_down.webp",
+      "width": 256,
+      "height": 256,
+      "mode": "RGBA",
+      "bytes": 16324,
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sha256": "2cb0fc825984944dd953e83e47b0719acff124f9f9e571de6af6a7a668e2c4f0"
+    },
+    {
+      "path": "characters/penguin_slide_left.webp",
+      "width": 256,
+      "height": 256,
+      "mode": "RGBA",
+      "bytes": 15752,
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sha256": "afa5604b48d31408f8a40627e49b2bb0cbc91d27ecd09c2dc01d7d79df2eaa8c"
+    },
+    {
+      "path": "characters/penguin_slide_right.webp",
+      "width": 256,
+      "height": 256,
+      "mode": "RGBA",
+      "bytes": 15734,
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sha256": "40b45f6d129d9b411b07e8939fe6446ed6eb86b667dd2a5a6c5488970190b756"
+    },
+    {
+      "path": "characters/penguin_slide_up.webp",
+      "width": 256,
+      "height": 256,
+      "mode": "RGBA",
+      "bytes": 14808,
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sha256": "7861464ca253bf1b7034f62eabbae513b768d459a23d3915fbf8e059cf8f9ee3"
+    },
+    {
+      "path": "characters/penguin_win.png",
+      "width": 196,
+      "height": 260,
+      "mode": "RGBA",
+      "bytes": 97483,
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sha256": "1bdf14cdb2017ceae567aa5f3c10aca80f100d104ca1e58a3274311c36e15fb4"
+    },
+    {
+      "path": "fx/fx_ice_glide_trail.webp",
+      "width": 256,
+      "height": 128,
+      "mode": "RGBA",
+      "bytes": 3534,
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sha256": "cb8705b86d19e10a37b5bc7824ac57bcbfc21796ae7dae1b2500122261a09bf7"
+    },
+    {
+      "path": "fx/fx_igloo_warm_glow.webp",
+      "width": 256,
+      "height": 256,
+      "mode": "RGBA",
+      "bytes": 10524,
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sha256": "9e186f45cd3aff29e71c5511d752aa081455e47a55497a113096fb0c65e3d4ed"
+    },
+    {
+      "path": "fx/fx_snow_puff_stop.webp",
+      "width": 128,
+      "height": 128,
+      "mode": "RGBA",
+      "bytes": 2346,
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sha256": "de7ea73cd2e90a6c0abf585614dc667b6b4589104c30ee63cedf553d83728ffd"
+    },
+    {
+      "path": "fx/fx_victory_frost_ring.webp",
+      "width": 256,
+      "height": 256,
+      "mode": "RGBA",
+      "bytes": 12636,
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sha256": "d53a8e6a4bfe1472e61e1c9a3226e13b771ade3b66919bc1eb4ea687d4f193a3"
+    },
+    {
+      "path": "goal/igloo_glow.png",
+      "width": 280,
+      "height": 208,
+      "mode": "RGBA",
+      "bytes": 97307,
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sha256": "f6abf707e1835440186608788892c08f2300f57ea3dac7251456609a959b5f24"
+    },
+    {
+      "path": "lakes/A01_crystal_lake/ice_cracks_overlay.webp",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "bytes": 9588,
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sha256": "bcc14be654bed5965e11f65d92f08f31feabae46e8351bce59e1f904a42f33f5"
+    },
+    {
+      "path": "lakes/A01_crystal_lake/outer_backdrop_1290x2796.webp",
+      "width": 1290,
+      "height": 2796,
+      "mode": "RGB",
+      "bytes": 197686,
+      "corners_alpha": null,
+      "sha256": "54668062a540d5a65982a0bee8bce2361be2a0f96284392023eb9fb9970676dd"
+    },
+    {
+      "path": "lakes/A01_crystal_lake/snow_rim_frame.webp",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "bytes": 67380,
+      "corners_alpha": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "sha256": "8ca8a094f4d3a66631aceef13dfb3a6eefcc452b106fca258d4db0b0d66006a2"
+    },
+    {
+      "path": "lakes/A01_crystal_lake/surface_continuous.webp",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGB",
+      "bytes": 107392,
+      "corners_alpha": null,
+      "sha256": "a9eea991387a0452bfca92c7a90dd2eddd04b77fb63032da949ccf3172383927"
+    },
+    {
+      "path": "lakes/A01_crystal_lake/watercolor_texture_overlay.webp",
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "bytes": 221702,
+      "corners_alpha": [
+        2,
+        3,
+        1,
+        2
+      ],
+      "sha256": "98f0ad1d9344392a7d2b5f4de74dc79a45b40dae5f16ca545c30f8f9c111d499"
+    },
+    {
+      "path": "lakes/A02_ancient_glacier/ice_cracks_overlay.webp",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "bytes": 46350,
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sha256": "a35744b33468136dd96359be2142c4b5418c58639d1515e5f61c576c0a8fa3d2"
+    },
+    {
+      "path": "lakes/A02_ancient_glacier/outer_backdrop_1290x2796.webp",
+      "width": 1290,
+      "height": 2796,
+      "mode": "RGB",
+      "bytes": 318500,
+      "corners_alpha": null,
+      "sha256": "f614bd7f157730f1bdcee950778a147f878c594c434174eb28df81779e0fda43"
+    },
+    {
+      "path": "lakes/A02_ancient_glacier/snow_rim_frame.webp",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "bytes": 64852,
+      "corners_alpha": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "sha256": "7f3dab7ac5873c6ae8efc6e01e278d394052bf6a078553ba70f0afa14c3b4443"
+    },
+    {
+      "path": "lakes/A02_ancient_glacier/surface_continuous.webp",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGB",
+      "bytes": 179522,
+      "corners_alpha": null,
+      "sha256": "962c65994ed5755d43fb41f342048ffe0fc6ccfb981925a54335db3f51ea7536"
+    },
+    {
+      "path": "lakes/A02_ancient_glacier/watercolor_texture_overlay.webp",
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "bytes": 230566,
+      "corners_alpha": [
+        4,
+        3,
+        4,
+        6
+      ],
+      "sha256": "14cbf38f9403b26535c11a2581930946ddba72460a4d2c0e8a0270a2fd0f3c95"
+    },
+    {
+      "path": "lakes/A03_polar_sanctuary/ice_cracks_overlay.webp",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "bytes": 45712,
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sha256": "9d9c4293f519d8b973cf68a801374fabc6ab97d90c52793442652e288b898b0a"
+    },
+    {
+      "path": "lakes/A03_polar_sanctuary/outer_backdrop_1290x2796.webp",
+      "width": 1290,
+      "height": 2796,
+      "mode": "RGB",
+      "bytes": 199874,
+      "corners_alpha": null,
+      "sha256": "216d7239d09718abd50be5069f8ca09ece7beee2c81afe9cb67776d000d5e231"
+    },
+    {
+      "path": "lakes/A03_polar_sanctuary/snow_rim_frame.webp",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "bytes": 65246,
+      "corners_alpha": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "sha256": "2c29a6619b4677c824b09ba7aa581bbebe7ff3025c58ced223d9b81e02da2e30"
+    },
+    {
+      "path": "lakes/A03_polar_sanctuary/surface_continuous.webp",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGB",
+      "bytes": 112764,
+      "corners_alpha": null,
+      "sha256": "e5a8ce57a07c88bf0077760c0138176449221da1a27294a7093061a1716639f0"
+    },
+    {
+      "path": "lakes/A03_polar_sanctuary/watercolor_texture_overlay.webp",
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "bytes": 235884,
+      "corners_alpha": [
+        13,
+        3,
+        0,
+        11
+      ],
+      "sha256": "9fe3f0f093f6ede4cd3db24bfd8a98bb0f86437fa861fcd32067f2f9d6f89145"
+    },
+    {
+      "path": "rocks/ice_rock_1.png",
+      "width": 230,
+      "height": 240,
+      "mode": "RGBA",
+      "bytes": 101264,
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sha256": "40ff099ad0e4e4f18ab9da334aabb7bb2ee05c6051958e4e7d1600056908a0ba"
+    },
+    {
+      "path": "rocks/ice_rock_2.png",
+      "width": 240,
+      "height": 221,
+      "mode": "RGBA",
+      "bytes": 91839,
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sha256": "85b5dc43ac01f34e1ec9b5f6506c9c91bf9cfaa523d83281feb0d82f97388b4e"
+    },
+    {
+      "path": "rocks/ice_rock_3.png",
+      "width": 240,
+      "height": 224,
+      "mode": "RGBA",
+      "bytes": 100500,
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sha256": "de898da2cb45dd3aa7d6d56695971a7501d5644fb81e99054cd1b2f6e226f08e"
+    },
+    {
+      "path": "rocks/ice_rock_4_crystalline.webp",
+      "width": 256,
+      "height": 256,
+      "mode": "RGBA",
+      "bytes": 18392,
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sha256": "7f11a0d3de03733ec3c7a2924db88a8d2301395d1f65734c0f30b8dd6843667f"
+    },
+    {
+      "path": "rocks/ice_rock_5_translucent_block.webp",
+      "width": 256,
+      "height": 256,
+      "mode": "RGBA",
+      "bytes": 17274,
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sha256": "e32a9462242fc4e55281719b06d05a6aea0a01463d6c863e9a459206b0b46e95"
+    },
+    {
+      "path": "rocks/ice_rock_6_snow_capped.webp",
+      "width": 256,
+      "height": 256,
+      "mode": "RGBA",
+      "bytes": 15104,
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sha256": "5a3f676380d43d4825c26bb3a2195fb0ed594abbb30a7a492aaaf0efe0c377d1"
+    },
+    {
+      "path": "rocks/ice_rock_7_ancient_turquoise.webp",
+      "width": 256,
+      "height": 256,
+      "mode": "RGBA",
+      "bytes": 16488,
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sha256": "04feeac7092798b0a9bc5666aab38b9231a83da610eb39c7edb316d80b3c39ea"
+    },
+    {
+      "path": "rocks/ice_rock_8_frozen_outcrop.webp",
+      "width": 256,
+      "height": 256,
+      "mode": "RGBA",
+      "bytes": 18706,
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sha256": "58140abf37f0f0da1bf5e64e526fc9618704cc09505e7d1817b4058cbb227859"
+    },
+    {
+      "path": "rocks/ice_rock_9_wind_carved.webp",
+      "width": 256,
+      "height": 256,
+      "mode": "RGBA",
+      "bytes": 14448,
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sha256": "c57ff569c4112ae9aac7a2e77b5cc7806c57005b6f025c84a73a70d050d13b86"
+    }
+  ],
+  "board_geometry": {
+    "playableInsetNorm": 0.08,
+    "playableSpanNorm": 0.84,
+    "playableRectNonZeroAlphaPixels": 0,
+    "playableRectEncroachmentPercent": 0.0,
+    "supportedGrids": [
+      "5x5",
+      "6x6",
+      "7x7"
+    ]
+  },
+  "penguin_motion_rig": {
+    "directions": [
+      "right",
+      "left",
+      "up",
+      "down"
+    ],
+    "unifiedSizePx": {
+      "master": [
+        512,
+        512
+      ],
+      "runtime": [
+        256,
+        256
+      ]
+    },
+    "unifiedAnchorPivotNorm": [
+      0.5,
+      0.52
+    ]
+  }
+}

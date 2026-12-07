@@ -1,0 +1,127 @@
+{
+  "package": "THE_PRISM_SANCTUARY_GEMINI_ART_R02_FINAL_LOCK",
+  "productionId": "003",
+  "puzzleId": "pz_laser",
+  "referenceViewportCss": {
+    "w": 430,
+    "h": 932,
+    "dpr": 3,
+    "pxW": 1290,
+    "pxH": 2796
+  },
+  "recommendedPlayfieldLayout": {
+    "boardCenterXNorm": 0.5,
+    "boardTopNorm": 0.215,
+    "boardSizePxAt1290": 900,
+    "boardNote": "Centered 900x900px grid (plus outer edge source/receiver ring) fills the primary courtyard cleanly across 5x5, 6x6, and 7x7."
+  },
+  "mirrors": {
+    "pivotNorm": [
+      0.5,
+      0.5
+    ],
+    "orientation0_slash": {
+      "asset": "mirrors/mirror_slash",
+      "alphaBbox": [
+        30,
+        31,
+        482,
+        481
+      ],
+      "reflectionLaw": "[dx, dy] -> [-dy, -dx]"
+    },
+    "orientation1_backslash": {
+      "asset": "mirrors/mirror_backslash",
+      "alphaBbox": [
+        30,
+        31,
+        482,
+        481
+      ],
+      "reflectionLaw": "[dx, dy] -> [dy, dx]"
+    }
+  },
+  "sources": {
+    "defaultFacing": "RIGHT (+x)",
+    "rotationsDeg": {
+      "right(1,0)": 0,
+      "down(0,1)": 90,
+      "left(-1,0)": 180,
+      "up(0,-1)": -90
+    },
+    "source_gold": {
+      "alphaBbox": [
+        30,
+        93,
+        482,
+        418
+      ],
+      "nozzleExitNorm": [
+        0.941,
+        0.5
+      ]
+    },
+    "source_blue": {
+      "alphaBbox": [
+        30,
+        93,
+        482,
+        419
+      ],
+      "nozzleExitNorm": [
+        0.941,
+        0.5
+      ]
+    }
+  },
+  "receivers": {
+    "defaultOpening": "LEFT (-x)",
+    "rotationsDeg": {
+      "fromLeft(tx<0)": 180,
+      "fromRight(tx>=N)": 0,
+      "fromTop(ty<0)": -90,
+      "fromBottom(ty>=N)": 90
+    },
+    "receiver_gold": {
+      "alphaBbox": [
+        30,
+        67,
+        482,
+        445
+      ],
+      "dishCenterNorm": [
+        0.5,
+        0.5
+      ],
+      "rimEntryNorm": [
+        0.059,
+        0.5
+      ]
+    },
+    "receiver_blue": {
+      "alphaBbox": [
+        30,
+        67,
+        482,
+        445
+      ],
+      "dishCenterNorm": [
+        0.5,
+        0.5
+      ],
+      "rimEntryNorm": [
+        0.059,
+        0.5
+      ]
+    }
+  },
+  "crystals": {
+    "anchorNorm": [
+      0.5,
+      0.5
+    ],
+    "goldIndex": 0,
+    "blueIndex": 1,
+    "sharedIndex": 2
+  }
+}

@@ -1,0 +1,490 @@
+/* MINDLAB VI — SACRED OMEGA III — THE ABYSSAL WORLD (005 / pz_pvalve)
+ * Sunken Atlantean Mechanical Underwater World · iPhone 16 Plus Portrait (430×932 @3x)
+ */
+
+:root {
+  --ab-deep: #071926;
+  --ab-gold: #f1cf88;
+  --ab-bronze: #8e5f2e;
+  --ab-parchment-ink: #2a1c10;
+  --ab-turquoise: #25d0df;
+  --ab-turquoise-glow: rgba(37, 208, 223, 0.55);
+  --ab-danger: #ff7a59;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body.ab-body {
+  margin: 0;
+  background: var(--ab-deep);
+  color: #f6ecd5;
+  font-family: 'Tajawal', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  direction: rtl;
+  min-height: 100dvh;
+  display: flex;
+  justify-content: center;
+  overflow-x: hidden;
+}
+
+.ab-stage {
+  position: relative;
+  width: 100%;
+  max-width: 430px;
+  min-height: 100dvh;
+  padding: env(safe-area-inset-top, 8px) 10px env(safe-area-inset-bottom, 12px);
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  background: url('../assets/runtime_webp/bg/abyssal_ocean_bg.webp') center / cover no-repeat;
+  overflow: hidden;
+}
+
+/* Subtle dark veil ONLY over the central machine zone for crisp figure-ground contrast */
+.ab-stage::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 56%, rgba(4, 20, 34, 0.54) 0%, rgba(4, 20, 34, 0.22) 65%, rgba(4, 20, 34, 0.45) 100%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.ab-stage > * {
+  position: relative;
+  z-index: 2;
+}
+
+.ab-stage.is-paused *,
+.ab-stage.is-paused *::before,
+.ab-stage.is-paused *::after {
+  animation-play-state: paused !important;
+}
+
+/* Top Header Row: Title Plaque + Mute Button */
+.ab-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ab-title-plaque {
+  flex: 1;
+  min-height: 54px;
+  background: url('../assets/runtime_webp/ui/ui_title_plaque_frame.webp') center / 100% 100% no-repeat;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 28px;
+  text-align: center;
+}
+
+.ab-title-plaque h1 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 800;
+  color: #fce2a6;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.7);
+  line-height: 1.15;
+}
+
+.ab-stage-name {
+  font-size: 11px;
+  font-weight: 700;
+  color: #b7eef5;
+}
+
+.ab-pill-btn {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 2px solid #b5894c;
+  background: linear-gradient(180deg, #1b4056, #0d2536);
+  color: #fce8bc;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.38);
+}
+
+/* Stage Selector Row (5 Stages) */
+.ab-stages-row {
+  display: flex;
+  justify-content: center;
+  gap: 7px;
+}
+
+.ab-stage-btn {
+  min-width: 46px;
+  min-height: 36px;
+  border-radius: 999px;
+  border: 2px solid #a87d43;
+  background: linear-gradient(180deg, #e5cda0, #bfa06c);
+  color: var(--ab-parchment-ink);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.4);
+}
+
+.ab-stage-btn.is-active {
+  background: linear-gradient(180deg, #25b5c4, #116f7e);
+  border-color: #8bf3ff;
+  color: #fff;
+  box-shadow: 0 0 14px var(--ab-turquoise-glow);
+}
+
+.ab-stage-btn.is-done {
+  border-color: #5ee6b5;
+}
+
+.ab-stage-btn.is-locked {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+/* Parchment Clue Scroll */
+.ab-clue-scroll {
+  background: url('../assets/runtime_webp/ui/ui_clue_scroll_frame.webp') center / 100% 100% no-repeat;
+  padding: 12px 18px 13px;
+  color: var(--ab-parchment-ink);
+  min-height: 92px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+}
+
+.ab-clue-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 800;
+  color: #4b2d12;
+  padding: 0 6px;
+}
+
+.ab-clue-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3px 26px;
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+/* =========================================================
+ * THE ABYSSAL MACHINE (2x2 Closed Loop of 4 Tanks + 4 Valves)
+ * Direction LTR for exact geometric ring placement:
+ *   Top-Right: Tank A (0) | Top-Mid: Valve 0 (A->B) | Top-Left: Tank B (1)
+ *   Left-Mid: Valve 1 (B->C) | Right-Mid: Valve 3 (D->A)
+ *   Bottom-Left: Tank C (2) | Bottom-Mid: Valve 2 (C->D) | Bottom-Right: Tank D (3)
+ * ========================================================= */
+.ab-machine {
+  direction: ltr;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1.06;
+  max-height: 430px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 0.88fr 1fr;
+  grid-template-rows: 1fr 0.78fr 1fr;
+  align-items: center;
+  justify-items: center;
+}
+
+/* Connecting Pipes from Aquatic Forge (behind tanks & valves) */
+.ab-pipe {
+  position: absolute;
+  pointer-events: none;
+  z-index: 5;
+  object-fit: contain;
+  transition: filter 0.25s ease;
+}
+.ab-pipe-top    { top: 13%; left: 26%; width: 48%; height: 14%; }
+.ab-pipe-bottom { bottom: 13%; left: 26%; width: 48%; height: 14%; }
+.ab-pipe-left   { top: 26%; left: 10%; width: 14%; height: 48%; }
+.ab-pipe-right  { top: 26%; right: 10%; width: 14%; height: 48%; }
+
+.ab-pipe.is-flowing {
+  filter: drop-shadow(0 0 8px rgba(37, 208, 223, 0.65));
+}
+
+/* Tank Assembly (Multi-Layer Organic Glass + Dynamic Water Level) */
+.ab-tank {
+  position: relative;
+  width: 132px;
+  height: 140px;
+  z-index: 12;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ab-tank-water-window {
+  position: absolute;
+  /* Matches exact glass cylinder bounds from ASSET_MANIFEST.json */
+  left: 32.4%;
+  top: 30.5%;
+  width: 35.7%;
+  height: 41.2%;
+  overflow: hidden;
+  border-radius: 6px;
+  z-index: 1;
+  background: rgba(5, 24, 38, 0.45);
+}
+
+.ab-tank-water-fill {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 0%;
+  background: url('../assets/runtime_webp/fx/water_flow_tile.webp') center / 180% 180% repeat;
+  transition: height 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+  animation: abWaterDrift 5.2s linear infinite;
+}
+
+.ab-tank-water-fill::before {
+  content: '';
+  position: absolute;
+  top: -3px;
+  left: -10%;
+  right: -10%;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(205, 250, 255, 0.85);
+  box-shadow: 0 0 8px #5ef2ff;
+}
+
+.ab-tank.is-overflow .ab-tank-water-fill {
+  filter: hue-rotate(155deg) saturate(1.5);
+}
+
+.ab-tank-shell,
+.ab-tank-spec {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.ab-tank-shell { z-index: 2; }
+.ab-tank-spec  { z-index: 3; }
+
+.ab-tank-name {
+  position: absolute;
+  top: 4px;
+  z-index: 5;
+  background: linear-gradient(180deg, #f3dfb6, #cfa86b);
+  border: 1.5px solid #6b431c;
+  border-radius: 999px;
+  padding: 1px 10px;
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--ab-parchment-ink);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.45);
+}
+
+.ab-tank-value {
+  position: relative;
+  z-index: 5;
+  margin-top: 8px;
+  min-width: 34px;
+  padding: 2px 8px;
+  border-radius: 9px;
+  background: rgba(252, 244, 224, 0.94);
+  border: 2px solid #8a5c28;
+  color: var(--ab-parchment-ink);
+  font-size: 17px;
+  font-weight: 900;
+  text-align: center;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.4);
+}
+
+.ab-tank.is-overflow .ab-tank-value {
+  background: #ffe0d6;
+  border-color: var(--ab-danger);
+  color: #8f1d00;
+}
+
+.ab-tank-start {
+  position: absolute;
+  bottom: -4px;
+  z-index: 5;
+  background: rgba(246, 232, 200, 0.95);
+  border: 1.5px solid #7d5426;
+  border-radius: 999px;
+  padding: 0 8px;
+  font-size: 10.5px;
+  font-weight: 800;
+  color: #3d240f;
+}
+
+/* Valve Assembly (Fixed Mossy Bronze Body + Independent Centered Rotating Wheel) */
+.ab-valve {
+  position: relative;
+  width: 104px;
+  height: 104px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  z-index: 18;
+  touch-action: pan-y;
+}
+
+.ab-valve-body {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.ab-valve-wheel {
+  position: absolute;
+  width: 68%;
+  height: 68%;
+  top: 16%;
+  left: 16%;
+  object-fit: contain;
+  transform-origin: 50% 50%;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+  z-index: 2;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.5));
+}
+
+.ab-valve-dir {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  z-index: 4;
+  background: linear-gradient(180deg, #f3dfb6, #cfa86b);
+  border: 1.5px solid #6b431c;
+  border-radius: 999px;
+  padding: 0 8px;
+  font-size: 10.5px;
+  font-weight: 800;
+  color: var(--ab-parchment-ink);
+}
+
+.ab-valve-rate {
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  min-width: 28px;
+  z-index: 4;
+  background: #fdf5e1;
+  border: 1.5px solid #7d5426;
+  border-radius: 8px;
+  padding: 0 6px;
+  font-size: 13px;
+  font-weight: 900;
+  color: var(--ab-parchment-ink);
+  text-align: center;
+}
+
+/* Telemetry Strip & Feedback */
+.ab-telemetry {
+  background: rgba(7, 30, 44, 0.86);
+  border: 1.5px solid #b5894c;
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #d8f7fb;
+  text-align: center;
+  min-height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ab-telemetry.is-victory {
+  background: rgba(14, 92, 86, 0.92);
+  border-color: #79f7e8;
+  color: #fff;
+}
+
+.ab-telemetry.is-error {
+  border-color: var(--ab-danger);
+  color: #ffd7cc;
+}
+
+/* Bottom Controls Row */
+.ab-controls {
+  display: grid;
+  grid-template-columns: 1.35fr 0.85fr 0.85fr;
+  gap: 8px;
+  align-items: center;
+}
+
+.ab-btn-submit {
+  min-height: 50px;
+  border: 0;
+  background: url('../assets/runtime_webp/ui/ui_btn_pressure_teal.webp') center / 100% 100% no-repeat;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 900;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.65);
+  cursor: pointer;
+}
+
+.ab-btn-wood {
+  min-height: 46px;
+  border-radius: 14px;
+  border: 2px solid #996d34;
+  background: linear-gradient(180deg, #f3e0b8, #cfa96c);
+  color: var(--ab-parchment-ink);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+}
+
+.ab-stage.is-victory .ab-tank-water-fill {
+  filter: brightness(1.18) saturate(1.2);
+}
+
+@keyframes abWaterDrift {
+  0% { background-position: 0% 0%; }
+  100% { background-position: 100% 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ab-tank-water-fill, .ab-valve-wheel {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* R06: cropped links centered on actual 3-column ring; full axis span under tanks & valve bodies. */
+.ab-pipe {object-fit:fill;}
+.ab-pipe-top,.ab-pipe-bottom {left:17.36%;width:65.28%;height:7.5%;transform:translateY(-50%);}
+.ab-pipe-top {top:17.99%;}
+.ab-pipe-bottom {top:82.01%;bottom:auto;}
+.ab-pipe-left,.ab-pipe-right {top:17.99%;height:64.02%;width:7.5%;transform:translateX(-50%);}
+.ab-pipe-left {left:17.36%;}
+.ab-pipe-right {left:82.64%;right:auto;}

@@ -1,33 +1,15 @@
-import level from './definition.mjs';
-import * as rules from './engine.js';
-import {createView} from './view.mjs';
-import {replayModel} from '../replay-model.mjs';
-import {createLegacyDriver} from '../runtime.mjs';
-
-const replay = replayModel({
-  create: rules.initial,
-  hint: state => rules.hint(state, level),
-  act(state, action) {
-    const next = rules.step(state, action, level);
-    return {accepted:Boolean(next), state:next, message:'أكمل الاختيارات المطلوبة أو اختر حركة صالحة.'};
-  }
-}, level);
-
-const model = {
-  ...replay,
-  snapshot(raw) {
-    const state = replay.snapshot(raw);
-    return {state, won:rules.solved(state, level), error:rules.error(state, level)};
-  },
-  won:raw => rules.solved(replay.snapshot(raw), level)
-};
-const base = new URL('./', import.meta.url);
-
-function actionAudio(action, raw) {
-  const state = model.snapshot(raw);
-  const name = action.type === 'hint' ? 'hint' : action.type === 'reset' ? 'reset' :
-    state.won ? 'success' : state.error ? 'error' : action.type === 'digit' ? 'digit_' + action.value : 'digit_0';
-  return new Audio(new URL('assets/' + name + '.wav', base));
+import {createModel} from './model.mjs';
+import {mountView} from './stage-view.mjs';
+import kind from './kind.mjs';
+import {interactionTone} from '../../../02_CORE/tone.js';
+const base=new URL('./',import.meta.url);
+export function createDriver({target,scope,signal,services}){
+ const m=createModel();let root,stageRoot,stageAbort,view,style,template,dead=false,stageId,selector,progress,undo,redo;
+ const doc=target.ownerDocument;const asset=n=>new URL('assets/'+n,base).href;
+ const send=a=>{if(!dead&&!signal?.aborted)return services.dispatch(a)};
+ function stageDispose(){stageAbort?.abort();view?.dispose?.();stageAbort=view=undefined;stageRoot?.replaceChildren();services.audio?.stop?.()}
+ function stageBuild(){stageDispose();stageAbort=new AbortController();stageRoot.innerHTML=template.replace(/(src|href)="(assets\/[^"\s]+)"/g,(_,a,p)=>`${a}="${new URL(p,base)}"`);const ctx={root:stageRoot,doc,asset,signal:stageAbort.signal,send,d:m.definition()};view=mountView(ctx);const tools=view.tools,head=view.head;selector=doc.createElement('select');selector.setAttribute('aria-label','اختيار المرحلة');selector.style.cssText='max-width:100%;font:inherit;color:inherit;background:#faf7ee;border:1px solid #cabf9f;border-radius:6px;min-height:28px';m.stages.forEach((s,i)=>{const o=doc.createElement('option');o.value=s.stageId;o.textContent=`مرحلة ${i+1} / ${m.stages.length}`;selector.append(o)});selector.addEventListener('change',()=>send({type:'stage',stageId:selector.value}),{signal:stageAbort.signal});progress=doc.createElement('small');progress.style.marginInlineStart='4px';head.append(selector,progress);undo=view.undo||doc.createElement('button');if(!view.undo){undo.textContent='تراجع';undo.type='button';tools.append(undo);undo.addEventListener('click',()=>send({type:'undo'}),{signal:stageAbort.signal})}redo=doc.createElement('button');redo.type='button';redo.textContent='إعادة حركة';tools.append(redo);redo.addEventListener('click',()=>send({type:'redo'}),{signal:stageAbort.signal});stageId=m.stage()}
+ function update(action={},out={}){if(!root||dead)return;if(stageId!==m.stage()||!view)stageBuild();const state=m.snapshot();selector.value=state.stageId;progress.textContent=`${state.completed.length}/${m.stages.length}`;undo.disabled=!state.canUndo;redo.disabled=!state.canRedo;view.update(m.viewSnapshot(),action,out,m.stageWon())}
+ function audio(a,out){if(!services.audio||a.type==='stage')return;try{const name=a.type==='hint'?'hint':a.type==='reset'?'reset':m.stageWon()?'success':kind==='lock'&&m.viewSnapshot().error?'error':a.type==='digit'?'digit_'+a.value:'digit_0';const media=kind==='lock'?new doc.defaultView.Audio(asset(name+'.wav')):interactionTone(!out.ok?'error':m.stageWon()?'success':a.type==='hint'?'hint':'tap');Promise.resolve(services.audio.play(media)).catch(()=>{})}catch{}}
+ const driver={async mount(){if(dead||root||signal?.aborted)return;const fetchText=async f=>{const r=await fetch(new URL(f,base),{signal});if(!r.ok)throw Error('missing approved source: '+f);return r.text()};let css;[template,css]=await Promise.all([fetchText('template.html'),fetchText('style.css')]);if(dead||signal?.aborted)return;root=target.attachShadow({mode:'open'});style=doc.createElement('style');style.textContent=css.replace(/url\((['"]?)(assets\/[^)'"\s]+)\1\)/g,(_,q,p)=>`url("${new URL(p,base)}")`).replace(/\bhtml\b|\bbody\b|:root\b/g,':host').replace(/(\d*\.?\d+)(?:d|s|l)?vh\b/g,(_,n)=>(+n*9.32).toFixed(2)+'px')+'\n:host{display:block;width:430px;height:932px;direction:rtl;background:#f5f1e7}';stageRoot=doc.createElement('div');root.append(style,stageRoot);update();},dispatch(a){if(dead||signal?.aborted)return false;const out=m.dispatch(a);update(a,out);audio(a,out);return {accepted:out.ok,state:m.snapshot(),error:out.ok?undefined:out.message||'الحركة غير متاحة.'}},snapshot:()=>m.snapshot(),serialize:()=>m.serialize(),validateState:x=>m.validateState(x),restore(x){if(dead||!m.restore(x))return false;update();return true},isSolved:()=>m.isSolved(),dispose(){if(dead)return;dead=true;stageDispose();root?.replaceChildren();root=stageRoot=undefined}};scope?.add?.(()=>driver.dispose());return driver;
 }
-
-export const createDriver = options => createLegacyDriver(options, {E:model, createView, number:'032', base, actionAudio});

@@ -1,4 +1,3 @@
-import E from './engine.module.mjs';
+import {createSession} from './session.mjs';
 import {createView} from './view.mjs';
-import {createLegacyDriver} from '../runtime.mjs';
-export const createDriver=options=>createLegacyDriver(options,{E,createView,number:'003',base:new URL('./',import.meta.url)});
+export function createDriver({target,scope,signal,services,manifest}){const session=createSession();let view,dead=false;const asset=path=>new URL(`runtime_webp/${path}.webp`,import.meta.url).href;return {async mount(){if(dead||signal.aborted)return;view=createView({target,send:a=>services.dispatch(a),get:session.snapshot,asset});},dispatch(a){if(dead||signal.aborted)return false;const r=session.dispatch(a);if(r)view?.update(r.message);return r;},snapshot:session.snapshot,serialize:session.serialize,validateState:session.validateState,restore(x){const ok=session.restore(x);if(ok)view?.update();return ok;},isSolved:session.isSolved,dispose(){if(dead)return;dead=true;view?.dispose();view=undefined;services.audio?.stop();}};}

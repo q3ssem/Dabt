@@ -1,0 +1,128 @@
+{
+  "release": "LIVING_WATERWAYS_R06",
+  "productionId": "005",
+  "assets": [
+    {
+      "path": "assets/abyssal/audio/error.wav",
+      "bytes": 11068,
+      "sha256": "c1cfd531b9c74c8eb4203db92e35f0e171934f6eccc4651c629cb50257c2aa76"
+    },
+    {
+      "path": "assets/abyssal/audio/hint.wav",
+      "bytes": 11510,
+      "sha256": "e77aeb4ee080b0af966c125c0723b08f44378158e0b6e160463a38e35a7e339a"
+    },
+    {
+      "path": "assets/abyssal/audio/success.wav",
+      "bytes": 30912,
+      "sha256": "3aee7e65e876d4bddae4d1155caf2b327dfb731a2b7af12db559fd3f1ea52d6b"
+    },
+    {
+      "path": "assets/abyssal/audio/turn.wav",
+      "bytes": 8864,
+      "sha256": "15f579db50200ba3e2b5cee4964b45fc8562e31197765cb85fd8765b15ee83ec"
+    },
+    {
+      "path": "assets/runtime_webp/atlas/abyssal_world_atlas.webp",
+      "bytes": 83142,
+      "sha256": "c50ba06b30f37a7c611aaac7076e6cf73afdcffff99e1e7187d39f8051a7fea6"
+    },
+    {
+      "path": "assets/runtime_webp/bg/abyssal_ocean_bg.webp",
+      "bytes": 131188,
+      "sha256": "492f7138c9a8d700e7f05a73b73cb09df9094fc2421678bb6a967c004c7d72e1"
+    },
+    {
+      "path": "assets/runtime_webp/fx/water_flow_tile.webp",
+      "bytes": 18252,
+      "sha256": "a626638b01ce783894be2c0f94740cda01d8e60c1c3e9725c43964ba02e7a719"
+    },
+    {
+      "path": "assets/runtime_webp/pipes/pipe_link_horizontal_dry.webp",
+      "bytes": 26198,
+      "sha256": "f2b96aa5aee1f80f599c7595ffda17a1db7880eabe672f5c7f11dbbfab793ec9"
+    },
+    {
+      "path": "assets/runtime_webp/pipes/pipe_link_horizontal_wet.webp",
+      "bytes": 27382,
+      "sha256": "4a77b36c1a23c20c7de027b01d1170f1f2e0cabb774f0110970c0800dbe32c43"
+    },
+    {
+      "path": "assets/runtime_webp/pipes/pipe_link_vertical_dry.webp",
+      "bytes": 25804,
+      "sha256": "1c3a6fde505df0e99a6bcacd62f52985b424efc30af58f63872faa37f192d6f8"
+    },
+    {
+      "path": "assets/runtime_webp/pipes/pipe_link_vertical_wet.webp",
+      "bytes": 26924,
+      "sha256": "c0bd6d7510a2e862480cbe103fa7c1e726170b73207a65e56dffb979f4c4d0fa"
+    },
+    {
+      "path": "assets/runtime_webp/pipes/pipe_straight_horizontal_dry.webp",
+      "bytes": 8362,
+      "sha256": "87288b6974666c2792896b419ba1572d1de4d92a0a57f187272989e1da92d339"
+    },
+    {
+      "path": "assets/runtime_webp/pipes/pipe_straight_horizontal_wet.webp",
+      "bytes": 8292,
+      "sha256": "806234c2e2c388b701dd2bdd80344af81522cd8593497e8bd45038f7d4668f43"
+    },
+    {
+      "path": "assets/runtime_webp/pipes/pipe_straight_vertical_dry.webp",
+      "bytes": 8494,
+      "sha256": "b5c65c1d648a6761eec89258237ae0ae6c49aca256cb30bfe42b9e862ff84e6e"
+    },
+    {
+      "path": "assets/runtime_webp/pipes/pipe_straight_vertical_wet.webp",
+      "bytes": 8552,
+      "sha256": "984c649ebe06bffa8e7030450ab18b53863ccb7c34b41730988f6b5395cd2814"
+    },
+    {
+      "path": "assets/runtime_webp/tank/tank_body_shell.webp",
+      "bytes": 19392,
+      "sha256": "d9ab9aedaed398205da31e50d96f6a25077da7e2633998b924fbed826c607e2a"
+    },
+    {
+      "path": "assets/runtime_webp/tank/tank_glass_specular.webp",
+      "bytes": 930,
+      "sha256": "4cf5b11a4c98b361b65757853f6e5cd46140153ce5e1fa61c76d8967898511e1"
+    },
+    {
+      "path": "assets/runtime_webp/tank/tank_water_mask.webp",
+      "bytes": 854,
+      "sha256": "d33e856094889da599480163f166f24e833604a991d5144e877719a999fe78e0"
+    },
+    {
+      "path": "assets/runtime_webp/ui/ui_btn_pressure_teal.webp",
+      "bytes": 20342,
+      "sha256": "662ec29fe2c21bd51e40c0a72c0cdbc665bc3f5759a4aa8c696d031cbc746f5e"
+    },
+    {
+      "path": "assets/runtime_webp/ui/ui_clue_scroll_frame.webp",
+      "bytes": 44864,
+      "sha256": "477ea6d45adabdd20b0269c1a0b88cb5c2969b76ff63c1ac3c60149a044b7132"
+    },
+    {
+      "path": "assets/runtime_webp/ui/ui_title_plaque_frame.webp",
+      "bytes": 31360,
+      "sha256": "7aa2fbaf13f8b42725e49503364dd05d0aa00893d81a9ef37caa521519069320"
+    },
+    {
+      "path": "assets/runtime_webp/valves/valve_body_horizontal.webp",
+      "bytes": 17358,
+      "sha256": "a991f50daa838aee2e50749772759e324262a1c4bdf34e9e7457135947276af1"
+    },
+    {
+      "path": "assets/runtime_webp/valves/valve_body_vertical.webp",
+      "bytes": 18160,
+      "sha256": "7ad486e968dd057cc5d48d7b3f452a199f95bd960f68bfeba76261ad8d44cd21"
+    },
+    {
+      "path": "assets/runtime_webp/valves/valve_wheel_front.webp",
+      "bytes": 30888,
+      "sha256": "12f047c1428137af20ecba2588a8f137bf86e750dcb63e208f184de54d072c3c"
+    }
+  ],
+  "source": "R05 + R04 audio / R03.1 + R04 corrected masks and audio",
+  "masterAssets": "external source archives; not included in runtime"
+}

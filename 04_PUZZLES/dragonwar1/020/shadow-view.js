@@ -1,21 +1,17 @@
 export function drawShadows(board, definition, clue) {
-  if (!clue) return;
-  const grid = board.querySelector('.grid');
-  const canvas = document.createElement('canvas');
-  canvas.className = 'shadow-overlay';
-  canvas.setAttribute('aria-hidden', 'true');
-  board.append(canvas);
-  const width = grid.offsetWidth;
-  const height = grid.offsetHeight;
-  const ratio = Math.max(3,window.devicePixelRatio || 1);
-  canvas.width = Math.round(width * ratio);
-  canvas.height = Math.round(height * ratio);
-  canvas.style.width = 'calc(100% - 20px)';
-  canvas.style.height = 'calc(100% - 20px)';
-  canvas.style.left = '10px';
-  canvas.style.top = '10px';
-  const context = canvas.getContext('2d');
-  context.scale(ratio, ratio);
+  const grid=board.querySelector('.grid');
+  const canvas=board.querySelector('.shadow-overlay');
+  const width=grid.offsetWidth,height=grid.offsetHeight;
+  const ratio=Math.min(3,Math.max(1,window.devicePixelRatio||1));
+  const w=Math.round(width*ratio),h=Math.round(height*ratio);
+  if(canvas.width!==w)canvas.width=w;
+  if(canvas.height!==h)canvas.height=h;
+  canvas.style.width='calc(100% - 20px)';canvas.style.height='calc(100% - 20px)';
+  canvas.style.left='10px';canvas.style.top='10px';
+  const context=canvas.getContext('2d');
+  context.setTransform(ratio,0,0,ratio,0,0);
+  context.clearRect(0,0,width,height);
+  if(!clue)return;
   const cells = [...grid.children];
   for (const [x, y, pillarHeight] of definition.pillars) {
     const origin = cells[y * definition.size + x];

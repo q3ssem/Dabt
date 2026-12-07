@@ -2,7 +2,7 @@
 import level from './definition.mjs';
 
 export function createView({window,document,scope,send,assetBase}) {
-const arrows=['↑','→','↓','←'];const ar=['١','٢','٣','٤','٥'];function render(l,s,host,act,button){let grid=document.createElement('div');grid.className='oceangrid';grid.dir='ltr';let last=s.last?.path||[];for(let r=0;r<l.rows;r++)for(let c=0;c<l.cols;c++){let key=`${r},${c}`,g=l.gates[key],haz=l.hazards[key],goal=key===l.goal.join(','),start=key===l.start.join(','),b;if(g){b=button('',()=>act({type:'rotate',g:g[0]}),`gate-${g[0]}-${r}-${c}`);b.className='gate';let img=document.createElement('img');img.src=assetBase+'assets/coral_ring.png';img.alt='';b.append(img);let label=document.createElement('span');label.textContent=`${ar[g[0]]} ${arrows[(s.groups[g[0]]+g[1])%4]}`;b.append(label);b.setAttribute('aria-label',`بوابة ${ar[g[0]]} ${arrows[(s.groups[g[0]]+g[1])%4]}`)}else{b=document.createElement('div');b.className='current';if(haz||goal){let img=document.createElement('img');img.src=assetBase+'assets/'+(haz||'pearl_clam.png');img.alt=haz?'عائق':'الصدفة';b.append(img)}else b.textContent=arrows[l.fixed[key]]||''}if(last.some(p=>p.join(',')===key))b.classList.add('visited');let ck=l.checkpoints.findIndex(p=>p.join(',')===key);if(ck>=0){let mark=document.createElement('small');mark.className='checkpoint';mark.textContent='م'+ar[ck];b.append(mark)}b.dataset.cell=key;grid.append(b)}if(last.length>1){let svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 50 60');svg.setAttribute('class','flow-trace');let line=document.createElementNS(svg.namespaceURI,'polyline');line.setAttribute('points',last.map(([r,c])=>[(c+.5)*10,(r+.5)*10].join(',')).join(' '));svg.append(line);grid.append(svg)}host.append(grid);let launch=button('',()=>act({type:'launch'}),'launch');launch.className='launch';launch.innerHTML=`<img src="${assetBase}assets/jellyfish.png" alt=""> <span>أطلق القنديل</span>`;host.append(launch);let p=document.createElement('div');p.className='small';p.textContent=`المحاولات المتبقية: ${3-s.attempts} • المحطات: ١ ← ٢ ← ٣`;host.append(p)}
+const arrows=['↑','→','↓','←'];const ar=['١','٢','٣','٤','٥'];function mount(l,s,host,act,button){let grid=document.createElement('div');grid.className='oceangrid';grid.dir='ltr';let last=s.last?.path||[];for(let r=0;r<l.rows;r++)for(let c=0;c<l.cols;c++){let key=`${r},${c}`,g=l.gates[key],haz=l.hazards[key],goal=key===l.goal.join(','),start=key===l.start.join(','),b;if(g){b=button('',()=>act({type:'rotate',g:g[0]}),`gate-${g[0]}-${r}-${c}`);b.className='gate';let img=document.createElement('img');img.src=assetBase+'assets/coral_ring.png';img.alt='';b.append(img);let label=document.createElement('span');label.textContent=`${ar[g[0]]} ${arrows[(s.groups[g[0]]+g[1])%4]}`;b.append(label);b.setAttribute('aria-label',`بوابة ${ar[g[0]]} ${arrows[(s.groups[g[0]]+g[1])%4]}`)}else{b=document.createElement('div');b.className='current';if(haz||goal){let img=document.createElement('img');img.src=assetBase+'assets/'+(haz||'pearl_clam.png');img.alt=haz?'عائق':'الصدفة';b.append(img)}else b.textContent=arrows[l.fixed[key]]||''}if(last.some(p=>p.join(',')===key))b.classList.add('visited');let ck=l.checkpoints.findIndex(p=>p.join(',')===key);if(ck>=0){let mark=document.createElement('small');mark.className='checkpoint';mark.textContent='م'+ar[ck];b.append(mark)}b.dataset.cell=key;grid.append(b)}if(last.length>1){let svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 50 60');svg.setAttribute('class','flow-trace');let line=document.createElementNS(svg.namespaceURI,'polyline');line.setAttribute('points',last.map(([r,c])=>[(c+.5)*10,(r+.5)*10].join(',')).join(' '));svg.append(line);grid.append(svg)}host.append(grid);let launch=button('',()=>act({type:'launch'}),'launch');launch.className='launch';launch.innerHTML=`<img src="${assetBase}assets/jellyfish.png" alt=""> <span>أطلق القنديل</span>`;host.append(launch);let p=document.createElement('div');p.className='small';p.textContent=`المحاولات المتبقية: ${3-s.attempts} • المحطات: ١ ← ٢ ← ٣`;host.append(p)}
   const model=window.Engine;
   const root=document.getElementById('app');
   function button(text,handler,id){
@@ -10,9 +10,11 @@ const arrows=['↑','→','↓','←'];const ar=['١','٢','٣','٤','٥'];funct
     element.type='button';
     element.textContent=text;
     if(id)element.id=id;
-    element.addEventListener('click',handler);
+    scope.listen(element,'click',handler);
     return element;
   }
+  const prop=(e,k,v)=>{if(e[k]!==v)e[k]=v};const attr=(e,k,v)=>{if(e.getAttribute(k)!==v)e.setAttribute(k,v)};
+  let refs;
   return {
     setState(raw,action,error){
       for(const animation of root.getAnimations({subtree:true}))animation.cancel();
@@ -20,36 +22,14 @@ const arrows=['↑','→','↓','←'];const ar=['١','٢','٣','٤','٥'];funct
       const won=model.won(raw);
       const hint=action.type==='hint';
       const note=error||(hint?model.hint(raw):'');
-      const header=document.createElement('header');
-      const portrait=document.createElement('img');
       const pose=won?'success':hint?'thinking':state.kind==='error'?'concerned':'welcome';
-      portrait.src=assetBase+'assets/'+level.character+'_'+pose+'.png';
-      portrait.alt='';
-      const text=document.createElement('div');
-      const title=document.createElement('h1');
-      const instruction=document.createElement('p');
-      title.textContent=level.title;
-      instruction.textContent=level.instruction;
-      text.append(title,instruction);
-      header.append(text,portrait);
-      const board=document.createElement('article');
-      board.className='play';
-      render(level,state,board,send,button);
-      if(won)for(const element of board.querySelectorAll('button'))element.disabled=true;
-      const status=document.createElement('div');
-      status.className='message';
-      status.setAttribute('role','status');
-      status.textContent=won?'أحسنت!':note||state.feedback||'تأمل القرائن قبل الاختيار.';
-      const tools=document.createElement('div');
-      tools.className='tools';
-      for(const [type,label] of [['hint','تلميح'],['reset','إعادة']]){
-        tools.append(button(label,()=>send({type}),type));
-      }
-      const footer=document.createElement('footer');
-      footer.append(status,tools);
-      root.dataset.state=won?'success':state.kind;
-      status.dataset.phase=won?'success':hint?'hint':error||state.kind==='error'?'error':'interact';
-      root.replaceChildren(header,board,footer);
+      if(!refs){const header=document.createElement('header'),portrait=document.createElement('img'),text=document.createElement('div'),title=document.createElement('h1'),instruction=document.createElement('p');portrait.alt='';title.textContent=level.title;instruction.textContent=level.instruction;text.append(title,instruction);header.append(text,portrait);
+      const board=document.createElement('article');board.className='play';mount(level,{...state,last:null},board,send,button);
+      const status=document.createElement('div');status.className='message';status.setAttribute('role','status');const tools=document.createElement('div');tools.className='tools';for(const [type,label] of [['hint','تلميح'],['reset','إعادة']])tools.append(button(label,()=>send({type}),type));const footer=document.createElement('footer');footer.append(status,tools);root.replaceChildren(header,board,footer);
+      const grid=board.querySelector('.oceangrid'),ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg'),line=document.createElementNS(ns,'polyline');svg.setAttribute('viewBox','0 0 50 60');svg.setAttribute('class','flow-trace');svg.append(line);grid.append(svg);
+ refs={portrait,board,status,cells:[...grid.querySelectorAll('[data-cell]')],svg,line,small:board.querySelector('.small'),launch:board.querySelector('#launch')};}
+      const last=state.last?.path||[],visited=new Set(last.map(p=>p.join(',')));refs.cells.forEach(b=>{const key=b.dataset.cell,g=level.gates[key];b.classList.toggle('visited',visited.has(key));if(g){const text=ar[g[0]]+' '+arrows[(state.groups[g[0]]+g[1])%4];prop(b.querySelector('span'),'textContent',text);attr(b,'aria-label','بوابة '+text)}});attr(refs.line,'points',last.map(([r,c])=>[(c+.5)*10,(r+.5)*10].join(',')).join(' '));prop(refs.svg.style,'display',last.length>1?'':'none');prop(refs.small,'textContent',`المحاولات المتبقية: ${3-state.attempts} • المحطات: ١ ← ٢ ← ٣`);
+      attr(refs.portrait,'src',assetBase+'assets/'+level.character+'_'+pose+'.png');refs.board.querySelectorAll('button').forEach(b=>prop(b,'disabled',won));prop(refs.status,'textContent',won?'أحسنت!':note||state.feedback||'تأمل القرائن قبل الاختيار.');root.dataset.state=won?'success':state.kind;refs.status.dataset.phase=won?'success':hint?'hint':error||state.kind==='error'?'error':'interact';
     },
     dispose(){for(const animation of root.getAnimations({subtree:true}))animation.cancel();root.replaceChildren();}
   };

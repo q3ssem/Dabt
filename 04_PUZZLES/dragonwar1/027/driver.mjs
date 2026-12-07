@@ -1,15 +1,24 @@
-import definition from './definition.mjs';
-import {create, act, hint} from './engine.js';
-import {mount, render} from './authored-view.js';
-import {replayModel} from '../replay-model.mjs';
-import {createReplayView} from '../replay-view.mjs';
-import {createLegacyDriver} from '../runtime.mjs';
-
-const model = replayModel({create, act, hint}, definition);
-
-export const createDriver = options => createLegacyDriver(options, {
-  E: model,
-  number: '027',
-  base: new URL('./', import.meta.url),
-  createView: context => createReplayView(context, {mount, render, model})
-});
+import {initial,current,defs,stages,countCompleted,validateState,normalize,isSolved,transition,copy} from './model.mjs';
+import styleText from './style.mjs';
+export function createDriver({target,scope,signal,services}){
+ let state=initial(),dead=false,root,app,select,main,doors,guards,key,chest,feedback,feedbackText,progress,undo,redo,check,prevId,prior,handler;
+ let db=[],gb=[],motion=new Set();const doc=target?.ownerDocument,ar=n=>String(n).replace(/\d/g,x=>'٠١٢٣٤٥٦٧٨٩'[x]);
+ const asset=n=>new URL('assets/'+n+'.webp',import.meta.url).href;
+ const el=(t,c='',v='')=>{const x=doc.createElement(t);if(c)x.className=c;if(v)x.textContent=v;return x};
+ const setText=(e,v)=>{if(e.firstChild?.nodeType===3&&e.childNodes.length===1){if(e.firstChild.data!==v)e.firstChild.data=v}else if(e.textContent!==v)e.textContent=v};
+ const img=(n,c='',alt='')=>{const x=el('img',c);x.src=asset(n);x.alt=alt;x.draggable=false;return x};
+ const button=(c,txt,act)=>{const b=el('button',c,txt);b.type='button';b.dataset.act=act;return b};
+ const reduce=()=>doc.defaultView?.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ function cancel(){for(const a of motion)a.cancel();motion.clear();}
+ function animate(e,frames,options){if(reduce()||!e.animate)return;const a=e.animate(frames,options);motion.add(a);a.onfinish=a.oncancel=()=>motion.delete(a);}
+ function build(){cancel();main.replaceChildren();main.scrollTop=0;db=[];gb=[];prior=null;const d=defs.get(state.stageId);main.append(el('p','intro','نقش واحد فقط صادق، والآخران كاذبان. المس الحارس لتوجيهه: نحوك = صادق، بعيدًا = كاذب. المس بابًا لنقل المفتاح إليه. قد تشير النقوش إلى بعضها.'));
+ doors=el('div','doors ltr');for(let i=0;i<3;i++){const b=button('door','','door');b.dataset.i=i+1;b.append(img(['door_1_teal','door_2_olive','door_3_gold'][i]),el('b','',ar(i+1)));b.setAttribute('aria-label',`الباب ${ar(i+1)}`);doors.append(b);db.push(b)}key=img('golden_key','key-layer','المفتاح');doors.append(key);main.append(doors);
+ guards=el('div','guards');d.inscriptions.forEach((text,i)=>{const b=button('guard','','orient');b.dataset.i=i;const statue=el('span','statue'),poses=el('span','poses'),front=img('guardian_r05_facing_slot','pose'),back=img('guardian_r05_away_slot','pose'),label=el('small');poses.append(front,back);statue.append(poses,label);const clue=el('span');clue.append(el('b','',`النقش ${ar(i+1)}`),el('p','',text));b.append(statue,clue);guards.append(b);gb.push({b,poses,front,back,label,text});});main.append(guards,el('p','small','«واحد فقط صحيح» = أحد الجزأين صادق والآخر كاذب. يُقرأ رقم النقش المكتوب، لا موضعه على الشاشة.'));prevId=state.stageId;}
+ function update(message,kind,animateAction=false){if(dead||!main)return;const switched=prevId!==state.stageId;if(switched)build();const f=current(state).frame;const old=prior;cancel();const moving=animateAction&&!switched&&old;
+ db.forEach((b,i)=>{b.classList.toggle('active',f.door===i+1);b.setAttribute('aria-pressed',String(f.door===i+1));b.disabled=f.won});const left=i=>`${(i-.5)*100/3}%`;key.style.visibility=f.door===null?'hidden':'visible';key.style.left=left(f.door??1);key.style.transform='translateX(-50%)';if(moving&&old.door!==null&&f.door!==null&&old.door!==f.door)animate(key,[{left:left(old.door)},{left:left(f.door)}],{duration:240,easing:'ease-in-out'});
+ gb.forEach(({b,poses,front,back,label,text},i)=>{const v=f.orient[i];b.classList.toggle('neutral',v===null);front.style.opacity=v===0?'0':'1';back.style.opacity=v===0?'1':'0';setText(label,v===null?'لم يُحدد':v===1?'مواجه':'مدبر');b.setAttribute('aria-label',`النقش ${ar(i+1)}: ${text} — ${label.textContent}`);b.disabled=f.won;if(moving&&old.orient[i]!==v){animate(poses,[{transform:'scaleX(1)'},{transform:'scaleX(.08)'},{transform:'scaleX(1)'}],{duration:240,easing:'ease-in-out'});if((old.orient[i]===0)!==(v===0)){const departing=old.orient[i]===0?back:front,arriving=v===0?back:front;animate(departing,[{opacity:1,offset:0},{opacity:1,offset:.49},{opacity:0,offset:.5},{opacity:0,offset:1}],{duration:240});animate(arriving,[{opacity:0,offset:0},{opacity:0,offset:.49},{opacity:1,offset:.5},{opacity:1,offset:1}],{duration:240})}}});
+ chest.hidden=!f.won;if(moving&&f.won&&!old.won)animate(chest,[{opacity:0,transform:'scale(.9)'},{opacity:1,transform:'scale(1)'}],{duration:300,easing:'ease-out'});
+ select.value=state.stageId;setText(progress,`المراحل المكتملة ${ar(countCompleted(state))} / ٧`);setText(feedbackText,message||(f.won?'اتّفقت النقوش والاتجاهات، وظهر الكنز.':'ابدأ بالملاحظة، ثم اختبر فكرتك.'));feedback.dataset.phase=f.won?'success':kind||'interact';undo.disabled=!current(state).undo.length;redo.disabled=!current(state).redo.length;check.disabled=f.won;prior=copy(f);}
+ const send=a=>{if(!dead&&!signal?.aborted)return services.dispatch(a)};
+ const driver={mount(){if(dead||root||signal?.aborted)return;root=target.shadowRoot||target.attachShadow({mode:'open'});const style=el('style');style.textContent=styleText;app=el('div');app.id='app';const header=el('header'),heading=el('div');heading.append(el('h1','','أبواب القصر'));const ctr=el('div','stage-controls');select=el('select');select.setAttribute('aria-label','اختيار المرحلة');for(const s of stages){const o=el('option','',`${ar(s.displayOrder)} / ٧`);o.value=s.stageId;select.append(o)}redo=button('','إعادة','redo');ctr.append(select,redo);progress=el('p','completion');heading.append(ctr,progress);header.append(img('ward_full','','ورد'),heading);main=el('main');main.tabIndex=0;main.setAttribute('aria-label','الأبواب والنقوش');feedback=el('div');feedback.id='feedback';feedback.setAttribute('role','status');feedback.setAttribute('aria-live','polite');feedbackText=el('span','feedback-text');chest=img('treasure_chest','treasure','ظهر الكنز');chest.hidden=true;feedback.append(feedbackText,chest);const footer=el('footer');for(const [a,t] of [['hint','تلميح'],['undo','تراجع'],['reset','إعادة البدء'],['check','تحقّق']]){const b=button('',t,a);b.id=a;footer.append(b);if(a==='undo')undo=b;if(a==='check')check=b}app.append(header,main,feedback,footer);root.append(style,app);handler=e=>{if(dead)return;if(e.type==='change'&&e.target===select)return send({type:'stage',stageId:select.value});if(e.type!=='click')return;const b=e.target.closest?.('button[data-act]');if(!b)return;const type=b.dataset.act;send(b.dataset.i===undefined?{type}:{type,args:[Number(b.dataset.i)]});};app.addEventListener('click',handler);app.addEventListener('change',handler);scope?.add?.(()=>driver.dispose());update()},dispatch(a){if(dead||signal?.aborted)return false;const result=transition(state,a);update(result.message,result.kind,result.accepted&&['door','orient','check','undo','redo'].includes(a?.type));return {accepted:result.accepted,state:copy(state)}},snapshot:()=>copy(state),serialize:()=>copy(state),validateState,restore(x){if(dead)return false;const next=normalize(x);if(!next)return false;state=next;prior=null;update();return true},isSolved:()=>isSolved(state),dispose(){if(dead)return;dead=true;cancel();app?.removeEventListener('click',handler);app?.removeEventListener('change',handler);root?.replaceChildren();db=[];gb=[];root=app=select=main=doors=guards=key=chest=feedback=progress=undo=redo=check=handler=undefined;services.audio?.stop?.()}};return driver;
+}

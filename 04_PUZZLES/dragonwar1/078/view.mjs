@@ -10,9 +10,10 @@ function render(l,s,host,act,button){let board=document.createElement('section')
     element.type='button';
     element.textContent=text;
     if(id)element.id=id;
-    element.addEventListener('click',handler);
+    scope.listen(element,'click',handler);
     return element;
   }
+  let refs;
   return {
     setState(raw,action,error){
       for(const animation of root.getAnimations({subtree:true}))animation.cancel();
@@ -20,36 +21,20 @@ function render(l,s,host,act,button){let board=document.createElement('section')
       const won=model.won(raw);
       const hint=action.type==='hint';
       const note=error||(hint?model.hint(raw):'');
-      const header=document.createElement('header');
-      const portrait=document.createElement('img');
       const pose=won?'success':hint?'thinking':state.kind==='error'?'concerned':'welcome';
-      portrait.src=assetBase+'assets/'+level.character+'_'+pose+'.png';
-      portrait.alt='';
-      const text=document.createElement('div');
-      const title=document.createElement('h1');
-      const instruction=document.createElement('p');
-      title.textContent=level.title;
-      instruction.textContent=level.instruction;
-      text.append(title,instruction);
-      header.append(text,portrait);
-      const board=document.createElement('article');
-      board.className='play';
-      render(level,state,board,send,button);
-      if(won)for(const element of board.querySelectorAll('button'))element.disabled=true;
-      const status=document.createElement('div');
-      status.className='message';
-      status.setAttribute('role','status');
-      status.textContent=won?'أحسنت!':note||state.feedback||'تأمل القرائن قبل الاختيار.';
-      const tools=document.createElement('div');
-      tools.className='tools';
-      for(const [type,label] of [['hint','تلميح'],['reset','إعادة']]){
-        tools.append(button(label,()=>send({type}),type));
+      if(!refs){
+        const header=document.createElement('header'),portrait=document.createElement('img'),text=document.createElement('div'),title=document.createElement('h1'),instruction=document.createElement('p');
+        portrait.alt='';title.textContent=level.title;instruction.textContent=level.instruction;text.append(title,instruction);header.append(text,portrait);
+        const board=document.createElement('article');board.className='play';render(level,state,board,send,button);
+        const status=document.createElement('div');status.className='message';status.setAttribute('role','status');
+        const tools=document.createElement('div');tools.className='tools';for(const [type,label] of [['hint','تلميح'],['reset','إعادة']])tools.append(button(label,()=>send({type}),type));const footer=document.createElement('footer');footer.append(status,tools);root.replaceChildren(header,board,footer);
+        refs={portrait,board,status,rows:[...board.querySelectorAll('.cipherrow')],cells:[...board.querySelectorAll('.cipher')].map(el=>({el,id:Number(el.id.slice(4))}))};
       }
-      const footer=document.createElement('footer');
-      footer.append(status,tools);
-      root.dataset.state=won?'success':state.kind;
-      status.dataset.phase=won?'success':hint?'hint':error||state.kind==='error'?'error':'interact';
-      root.replaceChildren(header,board,footer);
+      const src=assetBase+'assets/'+level.character+'_'+pose+'.png';if(refs.portrait.getAttribute('src')!==src)refs.portrait.src=src;
+      refs.rows.forEach((row,i)=>row.classList.toggle('active',level.lines[i].includes(state.selected)));
+      refs.cells.forEach(({el,id})=>{el.classList.toggle('selected',state.selected===id);el.disabled=won||Object.hasOwn(level.givens,id);const t=state.mapping[id]||'؟';if(el.querySelector('strong').textContent!==t)el.querySelector('strong').textContent=t});
+      refs.board.querySelectorAll('.keyboard button').forEach(el=>el.disabled=won);
+      refs.status.textContent=won?'أحسنت!':note||state.feedback||'تأمل القرائن قبل الاختيار.';root.dataset.state=won?'success':state.kind;refs.status.dataset.phase=won?'success':hint?'hint':error||state.kind==='error'?'error':'interact';
     },
     dispose(){for(const animation of root.getAnimations({subtree:true}))animation.cancel();root.replaceChildren();}
   };

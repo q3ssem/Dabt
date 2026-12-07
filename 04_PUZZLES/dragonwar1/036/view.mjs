@@ -1,5 +1,5 @@
 import level from './definition.mjs';
-import {render, action as actionFor, message} from './authored-view.js';
+import {render, disposeRender, action as actionFor, message} from './authored-view.js';
 
 export function createView({window, document, scope, send}) {
   const model = window.Engine;
@@ -9,11 +9,12 @@ export function createView({window, document, scope, send}) {
   let current;
   let stroke;
   let suppressClick = false;
+  function clearPreview() { for (const button of board.querySelectorAll('.stroke-preview')) button.classList.remove('stroke-preview'); }
   function paint() {render(board,level,current,ui);}
   scope.listen(board,'click',event=>{
     const button = event.target.closest('button[data-action]');
     if (!button || button.disabled) return;
-    if (suppressClick) {suppressClick=false;return;}
+    if (suppressClick) {suppressClick=false;if(event.detail!==0)return;}
     const command=actionFor(button,ui);
     if (command) send(command);
     else paint();
@@ -21,6 +22,7 @@ export function createView({window, document, scope, send}) {
   if (level.id === 'pz_pcrypt') {
     scope.listen(board,'pointerdown',event=>{
       suppressClick=false;
+      if (stroke) return;
       const button=event.target.closest('[data-action=cell]');
       if (!button || button.disabled) return;
       const record={r:Number(button.dataset.r),c:Number(button.dataset.c)};
@@ -42,22 +44,25 @@ export function createView({window, document, scope, send}) {
       if (!stroke || stroke.id!==event.pointerId) return;
       const finished=stroke;
       stroke=null;
+      clearPreview();
       if (!finished.moved) return;
       suppressClick=true;
       for (const record of finished.cells.values()) send({type:'cell',...record,value:finished.value});
     });
-    scope.listen(board,'pointercancel',()=>{stroke=null;paint();});
+    const cancelStroke=event=>{if(stroke && stroke.id===event.pointerId){stroke=null;suppressClick=false;clearPreview();}};
+    scope.listen(board,'pointercancel',cancelStroke);
+    scope.listen(board,'lostpointercapture',cancelStroke);
   }
   for (const type of ['hint','reset']) scope.listen(document.getElementById(type),'click',()=>send({type}));
   return {
     setState(raw, command, error) {
       current=model.snapshot(raw);
-      if (command.type==='reset') {ui.row=0;ui.slot='next';}
+      if (command.type==='reset') {stroke=null;suppressClick=false;clearPreview();ui.row=0;ui.slot='next';}
       paint();
       feedback.textContent=error || (command.type==='hint' ? model.hint(raw) : message(level,current));
       feedback.dataset.phase=current.won?'success':error||current.submitted?'error':command.type==='hint'?'hint':'interact';
       feedback.className=feedback.dataset.phase;
     },
-    dispose(){stroke=null;board.replaceChildren();}
+    dispose(){stroke=null;clearPreview();disposeRender(board);board.replaceChildren();}
   };
 }

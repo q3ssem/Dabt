@@ -1,21 +1,25 @@
-import Board from './board.module.mjs';
-const module={exports:{}};
-const require=()=>Board;
-((r)=>{'use strict';const B=typeof module!=='undefined'?require('./board'):r.Board;const size=6;
-const tile=(c,j)=>[c[0]+j*c[3],c[1]+j*(1-c[3])];const key=c=>c.map(v=>v.slice(0,2).join('')).join('');
-const gate=c=>[c[5][0]===0,c[10][0]===3];
-function bounds(c,i){if(!Number.isInteger(i)||!c[i])return null;let car=c[i],wall=new Set;for(let j=0;j<c.length;j++)if(j!==i)for(let k=0;k<c[j][2];k++)wall.add(tile(c[j],k).join());let open=([y,x])=>y>=0&&x>=0&&y<size&&x<size&&!wall.has([y,x].join());let left=0,right=0;while(open(tile(car,left-1)))left--;while(open(tile(car,car[2]+right)))right++;let corridor=i===0&&car[1]+car[2]+right===size;return{left,right,corridor,exit:corridor&&gate(c).every(Boolean)}}
-function next(c,i,n){let b=bounds(c,i);if(!b||!Number.isInteger(n)||n===0||n<b.left||n>b.right+(b.exit?1:0))return null;let a=c.map(v=>v.slice()),v=a[i],won=b.exit&&n===b.right+1;if(won)n--;v[0]+=v[3]*n;v[1]+=(1-v[3])*n;return{cars:a,won}}
-function initial(){return{v:1,cars:B.map(x=>x.slice()),won:false,journal:[]}}
-function move(s,i,n){if(s.won||s.journal.length>=20000)return null;let t=next(s.cars,i,n);return t?{v:1,...t,journal:[...s.journal,[i,n]]}:null}
-function restore(raw){let s=initial();if(raw?.v!==1||!Array.isArray(raw.journal)||raw.journal.length>20000)return s;for(let a of raw.journal){if(!Array.isArray(a)||a.length!==2)return initial();let t=move(s,...a);if(!t)return initial();s=t}return s}
-function undo(s){
-  if(s.won||s.journal.length===0)return s;
-  return restore({v:1,journal:s.journal.slice(0,-1)});
+// RUSH R02: exact original collision/explicit exit semantics, parameterized by stage.
+export const LIMIT=20000;
+export const tile=(c,j)=>[c[0]+j*c[3],c[1]+j*(1-c[3])];
+export const gate=(cars,gates)=>gates.map(g=>cars[g.car][cars[g.car][3]?0:1]===g.offset);
+export function bounds(cars,i,gates){
+ if(!Number.isInteger(i)||!cars[i])return null;
+ const car=cars[i], occupied=new Uint8Array(36);
+ for(let k=0;k<cars.length;k++)if(k!==i)for(let j=0;j<cars[k][2];j++){const [y,x]=tile(cars[k],j);occupied[y*6+x]=1;}
+ const open=([y,x])=>y>=0&&x>=0&&y<6&&x<6&&!occupied[y*6+x];
+ let left=0,right=0;while(open(tile(car,left-1)))left--;while(open(tile(car,car[2]+right)))right++;
+ const corridor=i===0&&car[1]+car[2]+right===6;return {left,right,corridor,exit:corridor&&gate(cars,gates).every(Boolean)};
 }
-function neighbors(c){let a=[];for(let i=0;i<c.length;i++){let b=bounds(c,i);for(let n=b.left;n<=b.right;n++)if(n)a.push({i,n,cars:next(c,i,n).cars})}return a}
-function graph(){let start=initial().cars,q=[start],seen=new Map([[key(start),start]]),goals=[];for(let j=0;j<q.length;j++){let c=q[j];if(bounds(c,0).exit)goals.push(c);for(let t of neighbors(c)){let k=key(t.cars);if(!seen.has(k)){seen.set(k,t.cars);q.push(t.cars)}}}let ds=new Map(goals.map(c=>[key(c),1])),front=goals.slice();for(let j=0;j<front.length;j++){let c=front[j],d=ds.get(key(c));for(let t of neighbors(c)){let k=key(t.cars);if(!ds.has(k)){ds.set(k,d+1);front.push(t.cars)}}}return{seen,goals,ds}}
-let cached;function hint(s,stage,ds){if(s.won)return'وصلت السيارة إلى الخارج.';const g=gate(s.cars),b=bounds(s.cars,0);if(b.exit)return'الممران متاحان والبوابة مفتوحة؛ اسحب السيارة الحمراء إلى الخارج.';if(stage===1)return !g[0]||!g[1]?'لا يكفي فتح المخرج. افحص كيف سيبقى ختمَا الاصطفاف مغطّيين عند خروج السيارة الحمراء.':'الختمان جاهزان الآن؛ قد تحتاج إلى تحريرهما مؤقتًا لتفتح ممرًا آخر.';ds=ds??(cached??=graph()).ds;let d=ds.get(key(s.cars)),a=neighbors(s.cars).find(t=>ds.get(key(t.cars))===d-1);if(!a)return'راجع السيارات المتقاطعة مع صف المخرج.';const v=s.cars[a.i],name={red:'الحمراء',teal:'الفيروزية',purple:'البنفسجية',gold:'الذهبية'}[v[4]];let loc=`السيارة ${name} عند الصف ${v[0]+1} والعمود ${v[1]+1} من اليسار`;return stage===2?`فكّر في تحرير مساحة قرب ${loc}.`:`${loc}؛ حرّكها ${Math.abs(a.n)} خانة ${v[3]?(a.n>0?'للأسفل':'للأعلى'):(a.n>0?'لليمين':'لليسار')}.`}
-const api={B,size,key,tile,gate,bounds,next,initial,move,restore,undo,neighbors,graph,hint};if(typeof module!=='undefined')module.exports=api;else r.Engine=api})(globalThis);
-
-export default module.exports;
+export function next(cars,i,n,gates){const b=bounds(cars,i,gates);if(!b||!Number.isInteger(n)||!n||n<b.left||n>b.right+(b.exit?1:0))return null;
+ const a=cars.map(v=>v.slice()),v=a[i],won=b.exit&&n===b.right+1; if(won)n--;v[0]+=v[3]*n;v[1]+=(1-v[3])*n;return {cars:a,won};}
+export function validateStage(s){if(!s||s.boardSize!==6||!Array.isArray(s.cars)||!s.cars.length||!Array.isArray(s.gates))return false;
+ const seen=new Set();for(const c of s.cars){if(!Array.isArray(c)||c.length!==5||!c.slice(0,4).every(Number.isInteger)||![2,3].includes(c[2])||![0,1].includes(c[3])||!['red','teal','purple','gold'].includes(c[4]))return false;for(let j=0;j<c[2];j++){const[y,x]=tile(c,j);if(y<0||x<0||y>=6||x>=6||seen.has(y*6+x))return false;seen.add(y*6+x);}}
+ const r=s.cars[0];if(r[0]!==2||r[2]!==2||r[3]!==0||r[4]!=='red'||s.cars.slice(1).some(c=>c[4]==='red'))return false;
+ const marked=new Set();return s.gates.every(g=>g&&Number.isInteger(g.car)&&g.car>0&&g.car<s.cars.length&&!marked.has(g.car)&&marked.add(g.car)&&Number.isInteger(g.offset)&&g.offset>=0&&g.offset<=6-s.cars[g.car][2]);}
+export function createRushEngine(stage){if(!validateStage(stage))throw Error('invalid stage');let cars=stage.cars.map(c=>c.slice()),journal=[],won=false;
+ return {stage,bounds:i=>bounds(cars,i,stage.gates),gate:()=>gate(cars,stage.gates),get won(){return won},get moves(){return journal.length},snapshot:()=>({cars:cars.map(c=>c.slice()),journal:journal.map(a=>a.slice()),won}),
+ move(i,n){if(won||journal.length>=LIMIT)return false;const t=next(cars,i,n,stage.gates);if(!t)return false;cars=t.cars;won=t.won;journal.push([i,n]);return true;},
+ undo(){if(won||!journal.length)return false;const[i,n]=journal.at(-1),c=cars[i];c[0]-=c[3]*n;c[1]-=(1-c[3])*n;journal.pop();return true;},
+ reset(){cars=stage.cars.map(c=>c.slice());journal=[];won=false;},
+ restore(j){if(!Array.isArray(j)||j.length>LIMIT)return false;let cs=stage.cars.map(c=>c.slice()),w=false;for(const a of j){if(w||!Array.isArray(a)||a.length!==2)return false;const t=next(cs,a[0],a[1],stage.gates);if(!t)return false;cs=t.cars;w=t.won;}cars=cs;won=w;journal=j.map(a=>a.slice());return true;}
+ };}

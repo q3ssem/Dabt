@@ -1,0 +1,278 @@
+{
+  "release": "LIVING_WATERWAYS_R06",
+  "productionId": "042",
+  "assets": [
+    {
+      "path": "assets/character/nuha_success.webp",
+      "bytes": 24846,
+      "sha256": "100d271380e60d470c7c2c7a7de60d92cd26bd1f3c02bc7d72318b0f78fc42d8"
+    },
+    {
+      "path": "assets/character/nuha_thinking.webp",
+      "bytes": 23250,
+      "sha256": "4d0207d3050ce80ccb930ddf98e14307ec259a329b3953f3f73247968b3b8af2"
+    },
+    {
+      "path": "assets/character/nuha_welcome.webp",
+      "bytes": 25910,
+      "sha256": "db43e1bb300cce06b6a005d230d26645936cdbb6e3b851c56fffaa0d918adf66"
+    },
+    {
+      "path": "assets/character/ward_concerned.webp",
+      "bytes": 26032,
+      "sha256": "82603c5ff9f99b6058c58804fe3f71cdba369f3819444452e1929e968a46453b"
+    },
+    {
+      "path": "assets/character/ward_success.webp",
+      "bytes": 25828,
+      "sha256": "c58328e3e667fdb9836c37c3fd5f23601dd3309b452509e3ad41172b93be65b7"
+    },
+    {
+      "path": "assets/character/ward_thinking.webp",
+      "bytes": 24828,
+      "sha256": "432fd2ff56f1bb368557be85dadb44a202960e251561b49269b4971297ea7a5e"
+    },
+    {
+      "path": "assets/character/ward_welcome.webp",
+      "bytes": 26088,
+      "sha256": "bf286613affa923e34cc02cd97f99dc0402675a7c744d76e4e2dbe98d81cc9f8"
+    },
+    {
+      "path": "assets/living_audio/hint.wav",
+      "bytes": 11510,
+      "sha256": "e77aeb4ee080b0af966c125c0723b08f44378158e0b6e160463a38e35a7e339a"
+    },
+    {
+      "path": "assets/living_audio/success.wav",
+      "bytes": 30912,
+      "sha256": "3aee7e65e876d4bddae4d1155caf2b327dfb731a2b7af12db559fd3f1ea52d6b"
+    },
+    {
+      "path": "assets/living_audio/turn.wav",
+      "bytes": 8864,
+      "sha256": "15f579db50200ba3e2b5cee4964b45fc8562e31197765cb85fd8765b15ee83ec"
+    },
+    {
+      "path": "assets/runtime_webp/atlas/aquatic_forge_atlas.webp",
+      "bytes": 149540,
+      "sha256": "628308e4e12545150abcd888fd8d5cba497c49c078f94390fe16b4aa10ef2cd6"
+    },
+    {
+      "path": "assets/runtime_webp/fx/fx_water_leak.webp",
+      "bytes": 10020,
+      "sha256": "217afada1be34dd06b15f930f65a5ee16f64123d9b0af748ab75e3e400509bba"
+    },
+    {
+      "path": "assets/runtime_webp/fx/source_fountain.webp",
+      "bytes": 24662,
+      "sha256": "335e49ba5117fd4085a3653e1628039304768f6eca370b69c0fdb8e747999ae5"
+    },
+    {
+      "path": "assets/runtime_webp/fx/water_flow_tile.webp",
+      "bytes": 18252,
+      "sha256": "a626638b01ce783894be2c0f94740cda01d8e60c1c3e9725c43964ba02e7a719"
+    },
+    {
+      "path": "assets/runtime_webp/layers/pipe_15_cross_body.webp",
+      "bytes": 17392,
+      "sha256": "90e9bd23403ff69bb0c26a2e8b5c836891e337b2090649b079af75fd2d8e2d5e"
+    },
+    {
+      "path": "assets/runtime_webp/layers/pipe_15_cross_channel.webp",
+      "bytes": 5208,
+      "sha256": "f460f15db57bbe67aef519213e7cf3400b638045c36366ff9b834718daa4a3a7"
+    },
+    {
+      "path": "assets/runtime_webp/layers/pipe_15_cross_channel_mask.webp",
+      "bytes": 1084,
+      "sha256": "18023ab7f638ffe212322a4271dccb323f4d0c3716e21f7bb3d3ac030bdf39b0"
+    },
+    {
+      "path": "assets/runtime_webp/layers/pipe_15_cross_glass.webp",
+      "bytes": 2078,
+      "sha256": "eb6105337452213382eeb0a4ea97ca48b5aceeb8d9bcc2b6c68cdc23f1a1c167"
+    },
+    {
+      "path": "assets/runtime_webp/layers/pipe_15_cross_lighting.webp",
+      "bytes": 3704,
+      "sha256": "b92521f7ba8477de60d30352ec7a794fd3264b2b9b3344ac8eb9b9685abd4afc"
+    },
+    {
+      "path": "assets/runtime_webp/layers/pipe_15_cross_water.webp",
+      "bytes": 5608,
+      "sha256": "5dea481d421cb269c46c7f60e6a096eb79e26703dda7f785ad4f3be343125efc"
+    },
+    {
+      "path": "assets/runtime_webp/layers/pipe_1_end_body.webp",
+      "bytes": 10052,
+      "sha256": "17dfcbbed79904ffcb8bc13a3e93f620f0c86e5148c96d1674c97da6e1e4221e"
+    },
+    {
+      "path": "assets/runtime_webp/layers/pipe_1_end_channel.webp",
+      "bytes": 1276,
+      "sha256": "887d62bd590afc33b2357cb02567b7773d96c6accdd9ecf99cc4b595a06a40f8"
+    },
+    {
+      "path": "assets/runtime_webp/layers/pipe_1_end_channel_mask.webp",
+      "bytes": 740,
+      "sha256": "f2fe31e23b7001f290495b0b1f563e765fb8b7487b1420f9a714236f90182a1b"
+    },
+    {
+      "path": "assets/runtime_webp/layers/pipe_1_end_glass.webp",
+      "bytes": 1112,
+      "sha256": "b3a6329832e6cc35bdf5f7b332adc5a5352ee24fb74a5d457b1441f589cdbc61"
+    },
+    {
+      "path": "assets/runtime_webp/layers/pipe_1_end_lighting.webp",
+      "bytes": 2424,
+      "sha256": "fdc9cd1a1718b3f4e1732098b975b0ec9d283262a4f1da2ca3ae9f67550a1d88"
+    },
+    {
+      "path": "assets/runtime_webp/layers/pipe_1_end_water.webp",
+      "bytes": 1580,
+      "sha256": "7d7ed770be12943f4c49528e25c41dfa219c087c47745f590437c772cc796af5"
+    },
+    {
+      "path": "assets/runtime_webp/layers/pipe_3_elbow_body.webp",
+      "bytes": 10158,
+      "sha256": "62da582cfb9a47877f5ab8328a566d8e5792dff5d10f777bef51a1b114cf1e88"
+    },
+    {
+      "path": "assets/runtime_webp/layers/pipe_3_elbow_channel.webp",
+      "bytes": 3404,
+      "sha256": "5e16a3cfd3de4cddf9cf7b4d53dab87f4ee5dd58f694802d6806956b5c41641a"
+    },
+    {
+      "path": "assets/runtime_webp/layers/pipe_3_elbow_channel_mask.webp",
+      "bytes": 986,
+      "sha256": "16492b6a326e5983a5f361baeda6da32c6a2e51566d4d43e2a34d6ba05409c30"
+    },
+    {
+      "path": "assets/runtime_webp/layers/pipe_3_elbow_glass.webp",
+      "bytes": 1796,
+      "sha256": "aafc725c800602587dec73d148ee0a65f9f52b51f89405dfae30fdfef5770bdd"
+    },
+    {
+      "path": "assets/runtime_webp/layers/pipe_3_elbow_lighting.webp",
+      "bytes": 2320,
+      "sha256": "0714f02a22fa7ba15e05ed5c47bc7df27e2751367e8d8eeb3b5719551b3e08c9"
+    },
+    {
+      "path": "assets/runtime_webp/layers/pipe_3_elbow_water.webp",
+      "bytes": 3500,
+      "sha256": "5f7690f414c37ab5fc05d8abce70b44fb6c02e13eb0f5373e0d1fe59b1a59e9d"
+    },
+    {
+      "path": "assets/runtime_webp/layers/pipe_5_straight_body.webp",
+      "bytes": 8826,
+      "sha256": "1a31fe7113e02eb2e4b54ec1f41e577f839a5a22c430fdc84bb04a7e271a9b8c"
+    },
+    {
+      "path": "assets/runtime_webp/layers/pipe_5_straight_channel.webp",
+      "bytes": 2950,
+      "sha256": "7828a9fb91de9b337ae88cf044e527efdfa21c76c8960b41317c19d738ca788c"
+    },
+    {
+      "path": "assets/runtime_webp/layers/pipe_5_straight_channel_mask.webp",
+      "bytes": 546,
+      "sha256": "21288da53d1e96fc53e0b8f20e9b3e386ff6bad7b0b087fe13c5ea17e9a3d1ec"
+    },
+    {
+      "path": "assets/runtime_webp/layers/pipe_5_straight_glass.webp",
+      "bytes": 942,
+      "sha256": "4f521a77e178f986b4c38391733211f66194845e7b0d573975bf63f0c85fa87d"
+    },
+    {
+      "path": "assets/runtime_webp/layers/pipe_5_straight_lighting.webp",
+      "bytes": 2270,
+      "sha256": "558ef6dd26b43f171a01c25b4763838dc130690bf3425126d5d3f0b0017a72e9"
+    },
+    {
+      "path": "assets/runtime_webp/layers/pipe_5_straight_water.webp",
+      "bytes": 3250,
+      "sha256": "844f6e86da9d61f7a7d4c81e8bb567ac698f96f1d840843f845ecdd5d5b07b19"
+    },
+    {
+      "path": "assets/runtime_webp/layers/pipe_7_tee_body.webp",
+      "bytes": 13670,
+      "sha256": "0cf85a022f6ec17bf3cec96e19b1e0c34140b2bf44232958328f67393699d1d2"
+    },
+    {
+      "path": "assets/runtime_webp/layers/pipe_7_tee_channel.webp",
+      "bytes": 4288,
+      "sha256": "fea63e9244b7058c10409c465939db2bf08614a85408118b522cc0a3e358e97f"
+    },
+    {
+      "path": "assets/runtime_webp/layers/pipe_7_tee_channel_mask.webp",
+      "bytes": 908,
+      "sha256": "e6cb12fa54d8275fa9b79c17ec4f295665b64080440fd89d1f28b21e73924a3c"
+    },
+    {
+      "path": "assets/runtime_webp/layers/pipe_7_tee_glass.webp",
+      "bytes": 1664,
+      "sha256": "22d7d94c495720c98f58319fd3915506979d682f5c509df3bd44927ab5a3d62f"
+    },
+    {
+      "path": "assets/runtime_webp/layers/pipe_7_tee_lighting.webp",
+      "bytes": 2178,
+      "sha256": "3cfae92eff5ae511899cb19cb21352a1fa6b3c7c49dbfb0276565f2dad2018dd"
+    },
+    {
+      "path": "assets/runtime_webp/layers/pipe_7_tee_water.webp",
+      "bytes": 4474,
+      "sha256": "e264ba87f4d7d55f2fac22930a2c76f655d21b2642f8000e884b1c6b9540748e"
+    },
+    {
+      "path": "assets/runtime_webp/pieces/pipe_15_cross_dry.webp",
+      "bytes": 16602,
+      "sha256": "fedfd38097029ab433ff040064f5865c6fc426c1da789f31d301e8d57cf5a7f4"
+    },
+    {
+      "path": "assets/runtime_webp/pieces/pipe_15_cross_wet.webp",
+      "bytes": 16410,
+      "sha256": "8a4d68b806af45e1d0cb4f6f87ce3b3d37e808b20d07f27b441e9f133734505c"
+    },
+    {
+      "path": "assets/runtime_webp/pieces/pipe_1_end_dry.webp",
+      "bytes": 9810,
+      "sha256": "4969e9aa42f680777111a20250e914e7b30591618d070c68dbab7de18aab872f"
+    },
+    {
+      "path": "assets/runtime_webp/pieces/pipe_1_end_wet.webp",
+      "bytes": 9904,
+      "sha256": "db851ce0e54ee66c882aa0aec74ef653efacc9f23a825e578b24131b268b273d"
+    },
+    {
+      "path": "assets/runtime_webp/pieces/pipe_3_elbow_dry.webp",
+      "bytes": 9764,
+      "sha256": "8e68286608cb72d8529b1f185eac5de9d82eb8a07b9ecdd610f1a74e76aec7b6"
+    },
+    {
+      "path": "assets/runtime_webp/pieces/pipe_3_elbow_wet.webp",
+      "bytes": 9718,
+      "sha256": "744e6acdcbdee8fb44c3e2c193319c96fbdb3263d54c52612aaa9598b66b5659"
+    },
+    {
+      "path": "assets/runtime_webp/pieces/pipe_5_straight_dry.webp",
+      "bytes": 8494,
+      "sha256": "b5c65c1d648a6761eec89258237ae0ae6c49aca256cb30bfe42b9e862ff84e6e"
+    },
+    {
+      "path": "assets/runtime_webp/pieces/pipe_5_straight_wet.webp",
+      "bytes": 8552,
+      "sha256": "984c649ebe06bffa8e7030450ab18b53863ccb7c34b41730988f6b5395cd2814"
+    },
+    {
+      "path": "assets/runtime_webp/pieces/pipe_7_tee_dry.webp",
+      "bytes": 13244,
+      "sha256": "7a0554a6b35f3d7947f46601d9e930117ce56e5027da98585b5b515399477290"
+    },
+    {
+      "path": "assets/runtime_webp/pieces/pipe_7_tee_wet.webp",
+      "bytes": 13030,
+      "sha256": "c2c4d8ce9838f7c5f87c4f2ecb1f48f04b759942bcf95368e24a03a10640e63c"
+    }
+  ],
+  "source": "R05 + R04 audio / R03.1 + R04 corrected masks and audio",
+  "masterAssets": "external source archives; not included in runtime"
+}
