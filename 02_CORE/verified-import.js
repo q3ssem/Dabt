@@ -23,6 +23,8 @@ export function createVerifiedImporter({baseURL,fetcher=globalThis.fetch.bind(gl
    const key=f.path+'@'+f.sha256;
    if(!moduleCache.has(key))moduleCache.set(key,(async()=>{
     const text=new TextDecoder().decode(await bytesOf(f,signal));
+    // JSON modules (import x from './a.json' with {type:'json'}) must keep a JSON MIME type and are not rewritten.
+    if(/\.json$/i.test(f.path))return URL.createObjectURL(new Blob([text],{type:'application/json'}));
     const dir=f.path.slice(0,f.path.lastIndexOf('/')+1);
     const resolve=spec=>{if(!/^\.{1,2}\//.test(spec))throw Error('non-relative import in package: '+spec);const p=new URL(spec,'https://pkg/'+dir).pathname.slice(1);const dep=byPath.get(p);if(!dep)throw Error('import outside manifest: '+p);const u=urlOf.get(p);if(!u)throw Error('dependency order violated: '+p);return u;};
     const rewritten=text.replace(SPEC,(m,a,q1,s1,b,q2,s2,c,q3,s3,d)=>a!==undefined?a+q1+resolve(s1)+q1:b!==undefined?b+q2+resolve(s2)+q2:c+q3+resolve(s3)+q3+d)
