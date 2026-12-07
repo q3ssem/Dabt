@@ -20,20 +20,21 @@ export function initTitan({storage,doc=document,win=window}){
  // A catalogue problem must never stop the app: fall back to Arabic-only chrome.
  let i18n;try{i18n=createI18n({catalogs:CATALOGS,lang:settings.get().lang})}catch(e){console.warn('i18n disabled',e?.message);i18n={t:k=>CATALOGS.ar[k]??k,dir:'rtl',lang:'ar',setLang(){return 'rtl'}}}
  function applyChrome(){const nav=doc.querySelector('nav');if(!nav)return;nav.dir=i18n.dir;nav.lang=i18n.lang;for(const b of nav.querySelectorAll('button[data-page]')){const k='nav.'+b.dataset.page;if(CATALOGS.ar[k])b.textContent=i18n.t(k)}}
- function apply(){const s=settings.get();i18n.setLang(s.lang);applyChrome();applyText(doc,s.text);doc.documentElement.dataset.textSize=s.text.scale>1?'large':'normal';doc.documentElement.dataset.motion=settings.reducedMotion(media)?'reduce':'full';doc.documentElement.dataset.contrast=s.contrast;}
+ function apply(){const s=settings.get();const soundChoice=doc.querySelectorAll('input[type=radio][name=sound]');for(const input of soundChoice)input.checked=input.value===String(s.sound);i18n.setLang(s.lang);applyChrome();applyText(doc,s.text);doc.documentElement.dataset.textSize=s.text.scale>1?'large':'normal';doc.documentElement.dataset.motion=settings.reducedMotion(media)?'reduce':'full';doc.documentElement.dataset.contrast=s.contrast;}
  apply();settings.subscribe(apply);media?.addEventListener?.('change',apply);
  let check={status:'pending',findings:[],repairs:[]};
  const checking=runSelfCheck({storage:safe,saveKinds:{'mindlab6:progress:':x=>Array.isArray(x)||typeof x==='object'}}).then(r=>check=r).catch(()=>check={status:'unavailable',findings:[],repairs:[]});
- doc.addEventListener('visibilitychange',()=>stats.visibility(!doc.hidden));
+ doc.addEventListener('visibilitychange',()=>stats.visibility(!doc.hidden));win.addEventListener('pagehide',e=>{if(e.persisted)stats.visibility(false);else stats.stop()});
 
  function renderSettings(screen,{head,notice,go}){
   const s=settings.get();
   screen.append(head('الإعدادات','تفضيلات العرض والبيانات المحفوظة على هذا الجهاز.'));
   const feedback=ui.status({text:''});const set=(patch)=>{const r=settings.update(patch);feedback.textContent=r.status==='ok'?'تم حفظ الإعداد.':'تعذر حفظ الإعداد.';if(r.status!=='ok'){const actual=settings.get();for(const input of screen.querySelectorAll('input[type=radio]')){const value=input.name==='text'?actual.text.scale:actual[input.name];input.checked=input.value===String(value)}}};
   screen.append(ui.choices({name:'text',label:'حجم النص',value:String(s.text.scale),options:[{value:'1',label:'عادي'},{value:'1.15',label:'كبير'},{value:'1.3',label:'أكبر'}],onChange:v=>set({text:{scale:+v}})}));
+  screen.append(ui.choices({name:'sound',label:'صوت الألغاز في المكتبة',value:String(s.sound),options:[{value:'true',label:'تشغيل'},{value:'false',label:'كتم'}],onChange:v=>set({sound:v==='true'})}));
   screen.append(ui.choices({name:'motion',label:'الحركة',value:s.motion,options:[{value:'system',label:'حسب إعداد الجهاز'},{value:'reduce',label:'تقليل الحركة'},{value:'full',label:'كاملة'}],onChange:v=>set({motion:v})}));
   screen.append(ui.choices({name:'lang',label:i18n.t('settings.lang'),value:s.lang,options:[{value:'ar',label:'العربية'},{value:'en',label:'English'}],onChange:v=>set({lang:v})}),ui.status({text:i18n.t('settings.lang_note')}));
-  screen.append(ui.choices({name:'contrast',label:'التباين',value:s.contrast,options:[{value:'normal',label:'عادي'},{value:'high',label:'مرتفع'}],onChange:v=>set({contrast:v})}));screen.append(ui.status({text:'حجم النص والتباين والحركة تخص واجهة المكتبة والتجربة الشاملة (حجم النص). قد تختلف داخل الألعاب والعوالم المستقلة.'}),feedback);
+  screen.append(ui.choices({name:'contrast',label:'التباين',value:s.contrast,options:[{value:'normal',label:'عادي'},{value:'high',label:'مرتفع'}],onChange:v=>set({contrast:v})}));screen.append(ui.status({text:'الموسيقى والمؤثرات والاهتزاز وسياسة التلميح ليست إعدادات عامة موحدة بعد؛ لا توجد مفاتيح تحكم غير مرتبطة.'}));screen.append(ui.status({text:'حجم النص والتباين والحركة تخص واجهة المكتبة والتجربة الشاملة (حجم النص). قد تختلف داخل الألعاب والعوالم المستقلة.'}),feedback);
   const data=doc.createElement('section');data.className='titan-data';data.append(Object.assign(doc.createElement('h3'),{textContent:'البيانات المحلية'}));
   const local=settings.localData();data.append(ui.status({text:`${local.length} سجلًا محفوظًا لهذا التطبيق على هذا الجهاز.`}));
   data.append(ui.button({label:'تنزيل نسخة احتياطية',variant:'quiet',onPress:()=>{const blob=new Blob([exportBackup({storage:safe})],{type:'application/json'});const a=doc.createElement('a');a.href=URL.createObjectURL(blob);a.download='mindlab6-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}}));
