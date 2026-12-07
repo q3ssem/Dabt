@@ -7,8 +7,8 @@ ROOT=Path(__file__).resolve().parents[1]
 base=runpy.run_path(str(ROOT/'legacy-rebirth/prepare-batch50.py'))
 palace=runpy.run_path(str(ROOT/'tools/legacy-rebirth-r13-2-palace-build.py'))
 OUT=base['OUT'];source=base['base']['source'];safe=base['base']['safe_path']
-PICKS={"038":["pz_peng","اختبار مهندس الساعات"],"045":["pz_pliar","التماثيل المتكلمة"],"046":["pz_plib","صفحات اليوميات"],"047":["pz_plock","أقفال البوابة"],"048":["pz_pmaze","المتاهة الدوّارة"],"049":["pz_pmirror","مرايا الألوان"],"050":["pz_pobs","الخريطتان الشفافتان"],"051":["pz_pqueen","تحدي ملكة المرايا"],"052":["pz_rid","ألغاز القصة"],"054":["pz_scale","الميزان والقطعة المزيفة"]}
-OVERLAYS={n:['view.mjs'] for n in ('038','047','048','049','050','051','052','054')}
+PICKS={"057":["pz_sudo","سودوكو الأشكال"],"045":["pz_pliar","التماثيل المتكلمة"],"046":["pz_plib","صفحات اليوميات"],"047":["pz_plock","أقفال البوابة"],"048":["pz_pmaze","المتاهة الدوّارة"],"049":["pz_pmirror","مرايا الألوان"],"050":["pz_pobs","الخريطتان الشفافتان"],"051":["pz_pqueen","تحدي ملكة المرايا"],"052":["pz_rid","ألغاز القصة"],"054":["pz_scale","الميزان والقطعة المزيفة"]}
+OVERLAYS={n:['view.mjs'] for n in ('057','047','048','049','050','051','052','054')}
 OVERLAYS.update({n:['authored-view.js','driver.mjs'] for n in ('045','046')})
 SPECIAL={'gate-astra2.png':(1200,900),'padlock-astra2.png':(360,540),'room-atlas-astra2.png':(1080,360),'chart-full-v15.png':(1200,1200),'fruit-atlas-astra2.png':(900,450),'coin-astra2.png':(360,360),'pan-hanging-astra2.png':(540,540),'royal_mirror_grand.png':(1080,1080),'calm_beige_paper.jpg':(1080,1080),'sky.webp':(600,600),'workbench.webp':(1080,450),'torn_strip_1.png':(1080,300),'torn_strip_2.png':(1080,300),'torn_strip_3.png':(1080,300),'torn_strip_4.png':(1080,300),'torn_strip_5.png':(1080,300)}
 def digest(b):return hashlib.sha256(b).hexdigest()
@@ -24,7 +24,7 @@ def main():
  selected=[p for p in json.loads(source('04_PUZZLES/PACKAGE_MANIFESTS.json'))['packages'] if p['number'] in PICKS]
  assert len(selected)==10
  for p in selected:
-  n=p['number'];pid,title=PICKS[n];assert p['id']==pid and p['visibility']=='normal' and pid not in {x['id'] for x in catalog}
+  n=p['number'];pid,title=PICKS[n];assert p['id']==pid and p['visibility']=='normal' and pid not in {x['id'] for x in catalog},(n,pid,p['id'],p['visibility'],'duplicate' if pid in {x['id'] for x in catalog} else 'identity/visibility')
   images=[];derivatives=[];files={}
   for row in p['code']+p['assets']:
    name=row['path'];b=source(name);assert len(b)==row['bytes'] and digest(b)==row['sha256'],name
