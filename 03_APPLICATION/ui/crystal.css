@@ -127,3 +127,25 @@ html[data-text-size=large] .cr-shell[data-cr-view=library]:not(.playing-puzzle) 
 @media(max-width:350px){.cr-shell:not(.playing-puzzle) :is(.tiles,.cr-metrics,.cr-settings-group .ml-choices){grid-template-columns:minmax(0,1fr)}.cr-shell[data-cr-view=brain] .grid{grid-template-columns:minmax(0,1fr)}}
 @media(max-height:500px){.cr-shell[data-cr-view=library]:not(.playing-puzzle) nav[aria-label="التنقل الرئيسي"]{position:static}}
 html[data-motion=reduce] .cr-shell[data-cr-view=sea] #catalog *,html[data-motion=reduce] .cr-shell[data-cr-view=athran] #list *,html[data-motion=reduce] .cr-shell[data-cr-view=brain] main *,html[data-motion=reduce] .cr-shell[data-cr-view=landing] main *,html[data-motion=reduce] .cr-shell[data-cr-view=library]:not(.playing-puzzle) :is(#screen,nav) *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+
+/* R06 visual arbitration: shell chrome only. */
+.cr-shell[data-cr-view=library]:not(.playing-puzzle) nav[aria-label="التنقل الرئيسي"]{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.cr-shell[data-cr-view=library]:not(.playing-puzzle) nav[aria-label="التنقل الرئيسي"]>button{font-size:clamp(11px,calc(12px * var(--ml-text-scale,1)),14px);min-height:58px;padding:5px 2px;gap:3px}
+.cr-shell[data-cr-view=library]:not(.playing-puzzle) nav .cr-icon{width:21px;height:21px}
+.cr-shell[data-cr-view=library]:not(.playing-puzzle) .cr-chapter-arrow{width:18px;height:18px;color:var(--cr-muted);direction:ltr}
+.cr-shell[data-cr-view=library]:not(.playing-puzzle) .cr-search-box{position:relative}
+.cr-shell[data-cr-view=library]:not(.playing-puzzle) .cr-search-box>.cr-icon{position:absolute;inset-inline-start:12px;top:50%;transform:translateY(-50%);pointer-events:none;color:var(--cr-muted)}
+.cr-shell[data-cr-view=library]:not(.playing-puzzle) .cr-search-box>.search{padding-inline-start:44px}
+.cr-shell[data-cr-view=library]:not(.playing-puzzle) .cr-settings-group .ml-choices:has(>label:nth-of-type(3)){grid-template-columns:minmax(0,1fr)}
+.cr-shell[data-cr-view=library]:not(.playing-puzzle) nav:has(>button:disabled){opacity:.55}
+.cr-shell[data-cr-view=library]:not(.playing-puzzle) nav>button:disabled{background:var(--cr-disabled);color:var(--cr-muted);border-color:var(--cr-line)}
+.cr-shell[data-cr-view=library]:not(.playing-puzzle) [data-cr-recovery]>.ml-button{display:block;width:100%;margin-block:8px}
+.cr-shell[data-cr-view=athran]>.bar{background:var(--cr-surface);color:var(--cr-ink);border-bottom:1px solid var(--cr-line);gap:8px;padding:12px}
+.cr-shell[data-cr-view=athran]>.bar .back{color:var(--cr-active);background:var(--cr-paper);border:1px solid var(--cr-line);border-radius:10px;padding:0 10px;min-height:44px}
+.cr-shell[data-cr-view=athran]>.bar .hold{flex-basis:100%;font-size:calc(13px * var(--ml-text-scale,1));color:var(--cr-muted)}
+.cr-shell[data-cr-view=sea] #catalog summary{list-style:none;display:flex;align-items:center;gap:10px}
+.cr-shell[data-cr-view=sea] #catalog summary::-webkit-details-marker{display:none}
+.cr-shell[data-cr-view=sea] #catalog summary>.cr-icon:first-child{background:var(--cr-sea-tint);padding:5px;box-sizing:content-box;border-radius:8px}
+.cr-shell[data-cr-view=sea] #catalog summary>.cr-sea-arrow{margin-inline-start:auto;width:16px;height:16px}
+.cr-shell[data-cr-view=sea] #catalog details[open]>summary>.cr-sea-arrow{transform:rotate(-90deg)}
+.cr-shell[data-cr-view=brain] .cr-return,.cr-shell[data-cr-view=landing] .crystal-settings{display:inline-flex;align-items:center;min-height:44px;padding:6px 12px;border:1px solid var(--cr-line);border-radius:10px;color:var(--cr-active);text-decoration:none;background:var(--cr-paper)}

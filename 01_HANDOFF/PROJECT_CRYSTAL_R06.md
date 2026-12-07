@@ -1,0 +1,2 @@
+# R06 visual arbitration response — 2026-12-07
+Source R05 841824b. Shell-only changes for V01–V04, V06–V14. V07 is scoped to catalog counters, not puzzle art or engine numbers. V05 pending evidence-specific runtime art review; no engine edits. V14 low priority styling applied. R06 SW version increment and explicit refresh of changed world shells, so old cached catalog files are not carried over. 46 required paths. No main, engines, assets or deployment changes. Browser proof pending.

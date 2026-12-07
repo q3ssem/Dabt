@@ -1,3 +1,4 @@
+import {iconNode} from '../../../03_APPLICATION/ui/icons.js';
 import {Registry} from '../../../02_CORE/registry.js';
 import {Host} from '../../../02_CORE/host.js';
 import {Scope} from '../../../02_CORE/scope.js';
@@ -47,7 +48,7 @@ const make=(tag,className,txt)=>{
 const buttons=new Map();
 for (const [i,name] of seas.entries()){
   const group=make('details');
-  group.append(make('summary','','بحر '+name));
+  const summary=make('summary');const seaIcons=['sea-coral','sea-mist','sea-sand','sea-ice','sea-storm','sea-shadow','sea-final'];const arrow=iconNode(document,'chevron-left');arrow.classList.add('cr-sea-arrow');summary.append(iconNode(document,seaIcons[i]),make('span','',name.startsWith('البحر')?name:'بحر '+name),arrow);group.append(summary);
   group.open=i===0;
   for(const station of stations.filter(s=>s.sea===i)){
     const button=make('button','',station.title);

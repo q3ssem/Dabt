@@ -22,7 +22,7 @@ let detachSkin=()=>{};
 const registry=new Registry(),scope=new Scope(),coreAudio=new AudioService(),audio=athranAudio(coreAudio),save=new SaveStore(storage),host=new Host(registry,{save,progress,audio});
 audio.bindVisibility(document,scope);
 // sound control: muted by default (AudioService), the choice is kept in the preview namespace
-{const t=document.querySelector('#sound-toggle'),notice=document.querySelector('#sound-status');const binding=bindWorldSound({storage,key:'sound',audio,onChange:m=>{t.setAttribute('aria-pressed',String(!m));t.textContent=m?'الصوت: مكتوم':'الصوت: مفعّل'},onError:()=>{notice.hidden=false;notice.textContent='تعذر حفظ تفضيل الصوت.'}});scope.listen(t,'click',()=>{if(binding.toggle())notice.hidden=true});}
+{const t=document.querySelector('#sound-toggle'),notice=document.querySelector('#sound-status');const binding=bindWorldSound({storage,key:'sound',audio,onChange:m=>{t.setAttribute('aria-pressed',String(!m));t.textContent=m?'الصوت مغلق':'الصوت مفعّل'},onError:()=>{notice.hidden=false;notice.textContent='تعذر حفظ تفضيل الصوت.'}});scope.listen(t,'click',()=>{if(binding.toggle())notice.hidden=true});}
 const runtime=document.querySelector('#runtime');
 const send=a=>host.dispatch(a);
 // station -> {registry id, loader}; ids follow what each locked driver accepts (see INTEGRATION_CHANGES.json)
@@ -60,10 +60,10 @@ const stations=await fetch('stations.json').then(r=>r.json());
 function render(){
  const won=new Set(progress.list()),list=document.querySelector('#stations');list.replaceChildren();
  const playable=stations.filter(s=>ENTRY[s.id]).length,done=stations.filter(s=>ENTRY[s.id]&&won.has(ENTRY[s.id].id)).length;
- document.querySelector('#summary').textContent=`${playable} محطة قابلة للعب في المعاينة · أُنجز ${done} · ${stations.length-playable} خلف بوابات`;
+ document.querySelector('#summary').textContent=`${playable} محطة متاحة — ${done} مكتملة — ${stations.length-playable} مقفلة`;
  stations.forEach((s,i)=>{const li=document.createElement('li'),b=document.createElement('button');b.type='button';b.dataset.station=s.id;
   const gate=s.id==='ml10_25'?'المحطة 25: مواصفة الشهادة المستقلة غير محسومة؛ لا تقدم ولا مكافأة.':!ENTRY[s.id]?GATE[s.batch]:null;
-  const t=document.createElement('span');t.append(document.createTextNode(`${i+1}. ${s.name}`));const sm=document.createElement('small');sm.textContent=gate??`${s.id} · ${s.batch}`;t.append(document.createElement('br'),sm);
+  const t=document.createElement('span');t.append(document.createTextNode(`${i+1}. ${s.name}`));const sm=document.createElement('small');sm.textContent=gate?'المحطة غير متاحة في هذه المعاينة':'محطة من الرحلة';t.append(document.createElement('br'),sm);
   const badge=document.createElement('span');badge.className='badge'+(gate?' gate':ENTRY[s.id]&&won.has(ENTRY[s.id].id)?' done':'');badge.textContent=gate?'بوابة':won.has(ENTRY[s.id].id)?'مكتملة':'متاحة';
   b.append(t,badge);if(gate)b.disabled=true;else b.onclick=()=>{location.hash='#station/'+s.id};li.append(b);list.append(li)});
 }
