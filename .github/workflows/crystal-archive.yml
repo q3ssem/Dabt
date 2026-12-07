@@ -1,0 +1,30 @@
+name: Crystal exact source archive
+on:
+  push:
+    branches: ['archive/crystal-r04-1-1']
+permissions:
+  contents: read
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: b36342ffca23cec7f4dc3fd4c252f174ab0a8cb2
+          persist-credentials: false
+      - name: Verify and archive exact tracked source
+        run: |
+          test "$(git rev-parse HEAD)" = "b36342ffca23cec7f4dc3fd4c252f174ab0a8cb2"
+          mkdir -p /tmp/crystal-archive
+          git archive --format=zip --prefix=MINDLAB_VI_CRYSTAL_R04_1_1/ -o /tmp/crystal-archive/MINDLAB_VI_CRYSTAL_R04_1_1.zip HEAD
+          unzip -tq /tmp/crystal-archive/MINDLAB_VI_CRYSTAL_R04_1_1.zip
+          cd /tmp/crystal-archive
+          sha256sum MINDLAB_VI_CRYSTAL_R04_1_1.zip > SHA256SUMS.txt
+          echo "b36342ffca23cec7f4dc3fd4c252f174ab0a8cb2" > BUILD_COMMIT.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: crystal-r04-1-1-exact-source
+          path: /tmp/crystal-archive/
+          compression-level: 0
+          retention-days: 3
