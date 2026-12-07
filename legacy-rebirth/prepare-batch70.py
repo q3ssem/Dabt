@@ -8,6 +8,7 @@ prior=runpy.run_path(str(ROOT/'legacy-rebirth/prepare-batch60.py'))
 OUT=prior['OUT'];source=prior['source'];safe=prior['safe']
 PICKS={"059":["pz_tdig","احفر بذكاء"],"060":["pz_tent","الخيام والأشجار"],"061":["pz_tmap","أين دُفن الكنز؟"],"068":["pz_xbridge","جسر الوادي"],"069":["pz_xcave","مشاعل الكهف"],"070":["pz_xlock","قفل الصندوق"],"071":["pz_xloot","قسمة الغنيمة"],"072":["pz_xreef","ممر الشعاب"],"074":["pz_ydoor","باب المعبد"],"078":["pz_zcode","سجلات القبطان"]}
 OVERLAYS={n:['view.mjs'] for n in ('059','060','061','072','074','078')}
+OVERLAYS.update({n:['authored-view.js','driver.mjs'] for n in ('068','069','070','071')})
 SPECIAL={'treasure_island_watercolor.jpg':(1200,1200),'camp-ground-astra2.png':(1200,1200),'island_map_continuous.jpg':(1200,1200),'landmarks-astra2.png':(900,900),'foundation-v15.png':(540,540),'canyon_valley.png':(1200,900),'chest-astra2.png':(1200,900),'chest_lock_main.png':(900,900),'temple_rings_base.png':(1080,1080),'captain_journal_open.png':(1200,900),'cove_success_scene.png':(1080,900),'temple_door_open_success.png':(1080,900),'calm_beige_paper.jpg':(1080,1080)}
 def digest(b):return hashlib.sha256(b).hexdigest()
 def snap():return {p.relative_to(OUT).as_posix():digest(p.read_bytes()) for p in OUT.rglob('*') if p.is_file()}

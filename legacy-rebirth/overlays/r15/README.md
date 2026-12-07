@@ -1,2 +1,2 @@
-# R15 — 70-engine candidate
-Ten distinct visible non-REFORGE engines. Six view candidates (059,060,061,072,074,078), four remaining donor-view refinements (068–071). Asset derivatives preserve originals; exact 60-engine prefix and previous runtime hash checks before catalog expansion. Ten model-only solution routes. No browser, physical device or native integration certification. No official deployment.
+# R15.1 — ten view candidates
+All ten new visible IDs have targeted view refinements. 068 preallocates bridge spans and undo controls. 069/070 retain slot images, markers, and controls. 071 retains sack art and updates assignment totals. Engine-local interaction views; no shared runtime or source art changes. Prior 60 runtime byte equality required. Model and syntax gate separate from deferred browser, visual, lifecycle and physical-device certification.
