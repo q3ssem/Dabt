@@ -4,3 +4,5 @@ Parent d087b564bd00d3a62e5b98dca3951269ccfa8536
 - Stats: record resume and attempt only on successful mount; track pointer/key activity, visibility and pagehide. Display attempts, approximate active minutes, hint clicks with explicit labels; achievements still use real progress. Existing historical stats may contain attempted mounts before R02 and should be labeled historical; no fabricated completion or cross-world aggregation.
 - Avoid #brain back-loop on direct route; clarify partial navigation translation. Music/effects/haptics/hint policy remain unsupported globally; no fake toggles.
 - Shared core, puzzle rules, registry, assets, save schema, independent worlds untouched. R01/R02 browser, build, offline and physical tests pending. Revert commit for rollback.
+
+Follow-up source review: disable settings radio during failed migration, keep the old activity history explicitly labelled, and position shell audio feedback adjacent to the header. Browser verification pending.
