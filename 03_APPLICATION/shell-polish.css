@@ -39,3 +39,36 @@ nav[aria-label="التنقل الرئيسي"]>button{min-height:48px;min-width:0
  #screen>.grid>.card{min-height:128px}
 }
 @media(prefers-reduced-motion:reduce){.mast button,#screen>button,#screen>.grid>button,#screen>.chapter-list>button,nav>button{transition:none;animation:none}}
+
+/* CRYSTAL R01: shell-only typography; never scale the 430x932 puzzle coordinate system. */
+body:not(.playing-puzzle){font-family:var(--ml-font,system-ui,sans-serif);font-size:var(--ml-font-size,16px);line-height:var(--ml-line-height,1.65);word-spacing:var(--ml-word-spacing,0)}
+body:not(.playing-puzzle) #screen p{line-height:var(--ml-line-height,1.75)}
+body:not(.playing-puzzle) :is(.mast,.preview-home,nav,#screen){overflow-wrap:anywhere}
+body:not(.playing-puzzle) .mast h1{font-size:calc(clamp(25px,6vw,34px) * var(--ml-text-scale,1))}
+body:not(.playing-puzzle) :is(.mast .utility,.eyebrow,.chapter small){font-size:calc(13px * var(--ml-text-scale,1));letter-spacing:normal}
+body:not(.playing-puzzle) :is(.muted,.notice,.search-status,.preview-home){font-size:calc(14px * var(--ml-text-scale,1))}
+body:not(.playing-puzzle) #screen h2{font-size:calc(26px * var(--ml-text-scale,1))}
+body:not(.playing-puzzle) #screen h3{font-size:calc(19px * var(--ml-text-scale,1))}
+body:not(.playing-puzzle) #screen>.hero h2{font-size:calc(clamp(24px,6.5vw,31px) * var(--ml-text-scale,1))}
+body:not(.playing-puzzle) #screen>.page-head h2{font-size:calc(clamp(23px,5.8vw,29px) * var(--ml-text-scale,1))}
+body:not(.playing-puzzle) #screen>.grid>.card strong{font-size:calc(17px * var(--ml-text-scale,1))}
+body:not(.playing-puzzle) #screen>.grid>.card small{font-size:calc(13px * var(--ml-text-scale,1))}
+body:not(.playing-puzzle) .card .number{font-size:calc(27px * var(--ml-text-scale,1))}
+body:not(.playing-puzzle) .chapter .number{font-size:calc(22px * var(--ml-text-scale,1))}
+body:not(.playing-puzzle) #screen>.station-grid>.station strong{font-size:calc(14px * var(--ml-text-scale,1))}
+body:not(.playing-puzzle) #screen>.station-grid>.station :is(p,.station-status,.number){font-size:calc(12px * var(--ml-text-scale,1))}
+body:not(.playing-puzzle) #screen>.search{font-size:var(--ml-font-size,16px)}
+body:not(.playing-puzzle) .station{flex-wrap:wrap}
+body:not(.playing-puzzle) nav[aria-label="التنقل الرئيسي"]{grid-template-columns:repeat(5,minmax(0,1fr))}
+body:not(.playing-puzzle) nav[aria-label="التنقل الرئيسي"]>button{font-size:calc(13px * var(--ml-text-scale,1));min-height:48px}
+body:not(.playing-puzzle) .ml-button{font-size:var(--ml-font-size,16px);white-space:normal;padding-block:8px}
+body:not(.playing-puzzle) .ml-choice{min-width:0;padding-block:8px}
+body:not(.playing-puzzle) .ml-choice input{flex-shrink:0}
+body:not(.playing-puzzle) .ml-dialog__actions{flex-wrap:wrap}
+body:not(.playing-puzzle) input[type=file]{max-width:100%;font:inherit}
+html[data-text-size="large"] body:not(.playing-puzzle) #screen>.station-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+html[data-text-size="large"] body:not(.playing-puzzle) nav[aria-label="التنقل الرئيسي"]{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:350px){body:not(.playing-puzzle) nav[aria-label="التنقل الرئيسي"]{grid-template-columns:repeat(3,minmax(0,1fr))}}
+html[data-contrast="high"] body:not(.playing-puzzle){--paper:#fff;--card:#fff;--ink:#161616;--sub:#242424;--line:#333;--accent:#543018;--sea:#e9efea;--ml-color-paper:#fff;--ml-color-surface:#fff;--ml-color-ink:#161616;--ml-color-ink-muted:#242424;--ml-color-line:#333;--ml-color-accent:#543018}
+html[data-motion="reduce"] body:not(.playing-puzzle) :is(.mast,#screen,nav) *,
+html[data-motion="reduce"] body:not(.playing-puzzle) :is(.mast,#screen,nav){transition:none!important;animation:none!important;scroll-behavior:auto!important}
