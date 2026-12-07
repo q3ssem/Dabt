@@ -1,0 +1,2 @@
+# R14 candidate
+Ten normal non-REFORGE IDs; source preservation, targeted derivatives and model solution routes. Stable-view candidates for 047–051 only. 038 already mounts once; 045,046,052,054 donor views require CLEAN refinement. No browser claims. Atlas derivative sizes require visual review. Prior R13.2 preserved byte for byte before catalog/index expansion.
