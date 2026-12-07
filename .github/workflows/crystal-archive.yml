@@ -7,24 +7,47 @@ permissions:
 jobs:
   archive:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
           ref: b36342ffca23cec7f4dc3fd4c252f174ab0a8cb2
           persist-credentials: false
-      - name: Verify and archive exact tracked source
+      - name: Verify and split exact tracked source
         run: |
           test "$(git rev-parse HEAD)" = "b36342ffca23cec7f4dc3fd4c252f174ab0a8cb2"
           mkdir -p /tmp/crystal-archive
-          git archive --format=zip --prefix=MINDLAB_VI_CRYSTAL_R04_1_1/ -o /tmp/crystal-archive/MINDLAB_VI_CRYSTAL_R04_1_1.zip HEAD
-          unzip -tq /tmp/crystal-archive/MINDLAB_VI_CRYSTAL_R04_1_1.zip
           cd /tmp/crystal-archive
+          git -C "$GITHUB_WORKSPACE" archive --format=zip --prefix=MINDLAB_VI_CRYSTAL_R04_1_1/ -o MINDLAB_VI_CRYSTAL_R04_1_1.zip HEAD
+          unzip -tq MINDLAB_VI_CRYSTAL_R04_1_1.zip
           sha256sum MINDLAB_VI_CRYSTAL_R04_1_1.zip > SHA256SUMS.txt
           echo "b36342ffca23cec7f4dc3fd4c252f174ab0a8cb2" > BUILD_COMMIT.txt
+          split -b 200MiB -d -a 2 MINDLAB_VI_CRYSTAL_R04_1_1.zip CRYSTAL.zip.part
+          sha256sum CRYSTAL.zip.part* > PARTS_SHA256SUMS.txt
+          test "$(cat CRYSTAL.zip.part* | sha256sum | cut -d' ' -f1)" = "$(cut -d' ' -f1 SHA256SUMS.txt)"
+          test "$(find . -name 'CRYSTAL.zip.part*' | wc -l)" -eq 3
       - uses: actions/upload-artifact@v4
         with:
-          name: crystal-r04-1-1-exact-source
-          path: /tmp/crystal-archive/
+          name: crystal-r04-1-1-part00
+          path: /tmp/crystal-archive/CRYSTAL.zip.part00
           compression-level: 0
+          retention-days: 3
+      - uses: actions/upload-artifact@v4
+        with:
+          name: crystal-r04-1-1-part01
+          path: /tmp/crystal-archive/CRYSTAL.zip.part01
+          compression-level: 0
+          retention-days: 3
+      - uses: actions/upload-artifact@v4
+        with:
+          name: crystal-r04-1-1-part02
+          path: /tmp/crystal-archive/CRYSTAL.zip.part02
+          compression-level: 0
+          retention-days: 3
+      - uses: actions/upload-artifact@v4
+        with:
+          name: crystal-r04-1-1-checksums
+          path: |
+            /tmp/crystal-archive/*SUMS.txt
+            /tmp/crystal-archive/BUILD_COMMIT.txt
           retention-days: 3
