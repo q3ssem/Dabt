@@ -1,0 +1,22 @@
+name: Grand Unification R02 release tooling snapshot
+on:
+  push:
+    branches: [integration/mindlab-vi-grand-unification-r02]
+    paths: ['.github/workflows/grand-unification-r02-maintenance-intake.yml']
+permissions:
+  contents: read
+jobs:
+  maintenance:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p /tmp/release-tooling
+          git archive HEAD 11_MAINTENANCE > /tmp/release-tooling/maintenance.tar
+          cd /tmp/release-tooling
+          sha256sum maintenance.tar > SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: grand-unification-r02-maintenance
+          path: /tmp/release-tooling/
+          retention-days: 14

@@ -2,6 +2,8 @@ name: Grand Unification R02 core snapshot and compatibility
 on:
   push:
     branches: [integration/mindlab-vi-grand-unification-r02]
+    paths: ['04_PUZZLES/dragonwar1/runtime.mjs']
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
