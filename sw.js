@@ -8,16 +8,18 @@
 // into the new cache only where the new cache has no entry for it, then the old caches are
 // deleted. App files outside content folders are never carried: install re-fetched them fresh. Engine code that changed
 // is still rejected by the verified importer, so a stale copy can never run.
-const VERSION='mindlab6-sw-rc3-v1';
-const SHELL=['./','./index.html','./03_APPLICATION/index.html','./03_APPLICATION/app.js','./03_APPLICATION/style.css','./03_APPLICATION/content/routes.json','./04_PUZZLES/PUZZLE_REGISTRY.json','./04_PUZZLES/PACKAGE_MANIFESTS.json'];
+const VERSION='mindlab6-sw-crystal-r05';
+const SHELL=["./","./index.html","./03_APPLICATION/index.html","./03_APPLICATION/app.js","./03_APPLICATION/style.css","./03_APPLICATION/shell-polish.css","./03_APPLICATION/ui/tokens.css","./03_APPLICATION/ui/components.css","./03_APPLICATION/ui/crystal.css","./03_APPLICATION/ui/components.js","./03_APPLICATION/ui/icons.js","./03_APPLICATION/ui/efficiency.js","./03_APPLICATION/titan-integration.js","./03_APPLICATION/library-sound.js","./03_APPLICATION/world-display.js","./03_APPLICATION/restore-transaction.js","./03_APPLICATION/restore-gate.js","./03_APPLICATION/navigation.js","./03_APPLICATION/presentation.js","./03_APPLICATION/i18n-catalog.js","./03_APPLICATION/content/routes.json","./03_APPLICATION/content/presentation.json","./02_CORE/settings.js","./02_CORE/text-settings.js","./02_CORE/i18n.js","./02_CORE/player-experience.js","./02_CORE/self-check.js","./02_CORE/backup.js","./02_CORE/save-guard.js","./02_CORE/verified-import.js","./02_CORE/registry.js","./02_CORE/host.js","./02_CORE/scope.js","./02_CORE/audio.js","./02_CORE/save.js","./02_CORE/station-context.js","./02_CORE/progress.js","./04_PUZZLES/PUZZLE_REGISTRY.json","./04_PUZZLES/PACKAGE_MANIFESTS.json","./04_PUZZLES/dragonwar1/register.mjs","./NEUROGENESIS/results.mjs"];
 const CARRY=/\/(04_PUZZLES|NEUROGENESIS|SEVEN_SEAS|ATHRAN)\//;
 // Install (online by definition): fetch the shell, and RE-FETCH fresh every app file the player
 // already had in an older cache (code/styles outside content folders), so offline after an
 // update never mixes old app code with the new version.
 self.addEventListener('install',e=>{e.waitUntil((async()=>{
- const c=await caches.open(VERSION),urls=new Set(SHELL.map(u=>new URL(u,location).href));
+ const c=await caches.open(VERSION),required=new Set(SHELL.map(u=>new URL(u,location).href)),urls=new Set(required);
  for(const k of await caches.keys())if(k.startsWith('mindlab6-sw-')&&k!==VERSION)for(const r of await (await caches.open(k)).keys())if(!CARRY.test(new URL(r.url).pathname))urls.add(r.url);
- await Promise.all([...urls].map(u=>c.add(u).catch(()=>null)));
+ // Fail installation if any required dependency is missing; the prior active worker stays usable.
+ await Promise.all([...required].map(u=>c.add(new Request(u,{cache:'reload'}))));
+ await Promise.all([...urls].filter(u=>!required.has(u)).map(u=>c.add(new Request(u,{cache:'reload'})).catch(()=>null)));
  await self.skipWaiting();
 })())});
 self.addEventListener('activate',e=>{e.waitUntil((async()=>{
@@ -35,7 +37,7 @@ self.addEventListener('fetch',e=>{
  if(r.method!=='GET'||u.origin!==location.origin)return;
  e.respondWith((async()=>{
   const cache=await caches.open(VERSION);
-  try{const res=await fetch(r);if(res.ok&&res.type==='basic')cache.put(r,res.clone());return res}
+  try{const res=await fetch(r);if(res.ok&&res.type==='basic')await cache.put(r,res.clone()).catch(()=>{});return res}
   catch(err){const hit=await cache.match(r,{ignoreSearch:u.pathname.endsWith('.html')});if(hit)return hit;throw err}
  })());
 });

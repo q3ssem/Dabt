@@ -1,0 +1,3 @@
+# CRYSTAL R05 — independent arbitration closure candidate
+D-01: read-only recovery export with exact pre-restore values (including originally absent keys), explicit reload and blocked normal controls. Does not claim rollback repaired. Injected storage failure mock passed. D-02: new cache namespace; required root/library dependency set must install successfully; optional cached shell refresh retained; cache writes awaited; prior world/puzzle content carry unchanged. Source and browser regression required; shared SW change is isolated to CRYSTAL and must be reconciled during group integration. No engine/assets/main/deployment changes.
+D-03: actual R04.2 screenshot artifacts transferred to Drive, visual arbitration pending. D-04: physical iPhone pending.

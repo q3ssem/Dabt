@@ -30,6 +30,6 @@ export function restoreSafely(text,{storage,inspect,now=()=>Date.now()}){
    try{const v=old.get(k);if(v===null)storage.removeItem(k);else storage.setItem(k,v);if(storage.getItem(k)!==v)throw Error('rollback verification failed')}
    catch{failed.push(k)}
   }
-  return {status:failed.length?'rollback-incomplete':'rolled-back',reason:failed.length?'rollback could not be verified':'write failed; touched keys restored',backupKey,failed};
+  return {status:failed.length?'rollback-incomplete':'rolled-back',reason:failed.length?'rollback could not be verified':'write failed; touched keys restored',backupKey,failed,...(failed.length?{recovery:{format:'mindlab6-restore-recovery',schemaVersion:1,backupKey,previous,failed}}:{})};
  }
 }
