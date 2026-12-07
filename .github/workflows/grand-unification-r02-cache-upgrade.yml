@@ -1,0 +1,16 @@
+name: Grand Unification R02 cache upgrade
+on:
+  push:
+    branches: [integration/mindlab-vi-grand-unification-r02]
+    paths: ['sw.js','tools/grand-unification-r02-cache-upgrade.test.mjs','.github/workflows/grand-unification-r02-cache-upgrade.yml']
+permissions:
+  contents: read
+jobs:
+  upgrade:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node tools/grand-unification-r02-cache-upgrade.test.mjs

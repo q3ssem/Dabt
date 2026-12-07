@@ -1,0 +1,2 @@
+# R02 cache upgrade candidate
+Change cache generation only on the isolated branch. Refresh required shell first; verify prior cached package bytes against the new package manifest and reuse only exact matches. Re-fetch changed files and cached world resources, omit retired unlisted 404/410 paths. Failed installation leaves old cache untouched and deletes the incomplete candidate. Activation never carries stale bytes. Browser/real offline upgrade still required. No player storage changes, no production release.

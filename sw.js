@@ -4,32 +4,52 @@
 // versioned cache so content already opened works offline. Nothing is claimed offline that was
 // never fetched; player data (localStorage) is never touched. Only this app's own caches are
 // removed on upgrade.
-// R04.18 update cleanup: on activate, content already opened (puzzle/brain/seas files) is carried
-// into the new cache only where the new cache has no entry for it, then the old caches are
-// deleted. App files outside content folders are never carried: install re-fetched them fresh. Engine code that changed
-// is still rejected by the verified importer, so a stale copy can never run.
-const VERSION='mindlab6-sw-crystal-r05';
+// R02: verify or refresh cached runtime resources before activation; preserve the old worker on failure.
+const VERSION='mindlab6-sw-unification-r02';
 const SHELL=["./","./index.html","./03_APPLICATION/index.html","./03_APPLICATION/app.js","./03_APPLICATION/style.css","./03_APPLICATION/shell-polish.css","./03_APPLICATION/ui/tokens.css","./03_APPLICATION/ui/components.css","./03_APPLICATION/ui/crystal.css","./03_APPLICATION/ui/components.js","./03_APPLICATION/ui/icons.js","./03_APPLICATION/ui/efficiency.js","./03_APPLICATION/titan-integration.js","./03_APPLICATION/library-sound.js","./03_APPLICATION/world-display.js","./03_APPLICATION/restore-transaction.js","./03_APPLICATION/restore-gate.js","./03_APPLICATION/navigation.js","./03_APPLICATION/presentation.js","./03_APPLICATION/i18n-catalog.js","./03_APPLICATION/content/routes.json","./03_APPLICATION/content/presentation.json","./02_CORE/settings.js","./02_CORE/text-settings.js","./02_CORE/i18n.js","./02_CORE/player-experience.js","./02_CORE/self-check.js","./02_CORE/backup.js","./02_CORE/save-guard.js","./02_CORE/verified-import.js","./02_CORE/registry.js","./02_CORE/host.js","./02_CORE/scope.js","./02_CORE/audio.js","./02_CORE/save.js","./02_CORE/station-context.js","./02_CORE/progress.js","./04_PUZZLES/PUZZLE_REGISTRY.json","./04_PUZZLES/PACKAGE_MANIFESTS.json","./04_PUZZLES/dragonwar1/register.mjs","./NEUROGENESIS/results.mjs"];
-const CARRY=/\/(04_PUZZLES|NEUROGENESIS|SEVEN_SEAS|ATHRAN)\//;
-// Install (online by definition): fetch the shell, and RE-FETCH fresh every app file the player
-// already had in an older cache (code/styles outside content folders), so offline after an
-// update never mixes old app code with the new version.
+// Upgrade must not carry stale code or art into a new manifest generation.
+const ownURL=u=>new URL(u,location).origin===location.origin;
+const hash=async response=>{const bytes=await response.clone().arrayBuffer();return {bytes:bytes.byteLength,sha256:Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),x=>x.toString(16).padStart(2,'0')).join('')}};
+async function matches(response,expected){if(!response?.ok||!expected)return false;const actual=await hash(response);return actual.bytes===expected.bytes&&actual.sha256===expected.sha256}
+async function limited(items,fn){let i=0;await Promise.all(Array.from({length:Math.min(4,items.length)},async()=>{for(;;){const n=i++;if(n>=items.length)return;await fn(items[n])}}))}
 self.addEventListener('install',e=>{e.waitUntil((async()=>{
- const c=await caches.open(VERSION),required=new Set(SHELL.map(u=>new URL(u,location).href)),urls=new Set(required);
- for(const k of await caches.keys())if(k.startsWith('mindlab6-sw-')&&k!==VERSION)for(const r of await (await caches.open(k)).keys())if(!CARRY.test(new URL(r.url).pathname))urls.add(r.url);
- // Fail installation if any required dependency is missing; the prior active worker stays usable.
- await Promise.all([...required].map(u=>c.add(new Request(u,{cache:'reload'}))));
- await Promise.all([...urls].filter(u=>!required.has(u)).map(u=>c.add(new Request(u,{cache:'reload'})).catch(()=>null)));
- await self.skipWaiting();
+ const c=await caches.open(VERSION),required=new Set(SHELL.map(u=>new URL(u,location).href));
+ // Reinstall from a clean target cache; never touch the previous active generation on failure.
+ try{
+  for(const req of await c.keys())await c.delete(req);
+  await limited([...required],u=>c.add(new Request(u,{cache:'reload'})));
+  const manifestURL=new URL('./04_PUZZLES/PACKAGE_MANIFESTS.json',location).href;
+  const registry=await (await c.match(manifestURL)).json();
+  if(!Array.isArray(registry.packages)||registry.packages.length!==86)throw Error('invalid package inventory');
+  const expected=new Map();
+  for(const p of registry.packages)for(const f of [...(p.code??[]),...(p.assets??[])]){
+   if(typeof f.path!=='string'||!Number.isSafeInteger(f.bytes)||!(/^[a-f0-9]{64}$/.test(f.sha256)))throw Error('invalid manifest member');
+   const url=new URL('./'+f.path,location).href,prev=expected.get(url);
+   if(prev&&(prev.sha256!==f.sha256||prev.bytes!==f.bytes))throw Error('conflicting package manifest');
+   expected.set(url,f);
+  }
+  const previous=new Map();
+  for(const k of await caches.keys())if(k.startsWith('mindlab6-sw-')&&k!==VERSION){
+   const cache=await caches.open(k);
+   for(const req of await cache.keys())if(ownURL(req.url)&&req.method==='GET'&&!required.has(req.url))previous.set(req.url,{cache,req});
+  }
+  await limited([...previous.values()],async({cache,req})=>{
+   const u=new URL(req.url),entry=expected.get(u.origin+u.pathname);
+   const cached=entry?await cache.match(req):null;
+   // Reuse only bytes that match the new authoritative manifest.
+   if(entry&&await matches(cached,entry)){await c.put(req,cached);return}
+   const fresh=await fetch(new Request(req,{cache:'reload'}));
+   // Retired, unlisted resources must not be carried; known package paths are mandatory.
+   if(!fresh.ok){if(!entry&&[404,410].includes(fresh.status))return;throw Error('cached runtime refresh failed')}
+   if(entry&&!await matches(fresh,entry))throw Error('updated package integrity failed');
+   await c.put(req,fresh);
+  });
+  await self.skipWaiting();
+ }catch(error){await caches.delete(VERSION);throw error}
 })())});
 self.addEventListener('activate',e=>{e.waitUntil((async()=>{
- const next=await caches.open(VERSION);
- for(const k of await caches.keys()){
-  if(!k.startsWith('mindlab6-sw-')||k===VERSION)continue;
-  const old=await caches.open(k);
-  for(const req of await old.keys())if(CARRY.test(new URL(req.url).pathname)&&!(await next.match(req))){const res=await old.match(req);if(res)await next.put(req,res)}
-  await caches.delete(k);
- }
+ // New generation has already refreshed or verified prior content. Never copy stale bytes here.
+ for(const k of await caches.keys())if(k.startsWith('mindlab6-sw-')&&k!==VERSION)await caches.delete(k);
  await self.clients.claim();
 })())});
 self.addEventListener('fetch',e=>{
