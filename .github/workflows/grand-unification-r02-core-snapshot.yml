@@ -1,0 +1,34 @@
+name: Grand Unification R02 core snapshot and compatibility
+on:
+  push:
+    branches: [integration/mindlab-vi-grand-unification-r02]
+permissions:
+  contents: read
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate additive runtime and identity gate
+        run: |
+          python tools/grand-unification-r02-intake.py
+          node --check 04_PUZZLES/dragonwar1/runtime.mjs
+          node --input-type=module -e "import {createLegacyDriver,patchChildren,renderStable} from './04_PUZZLES/dragonwar1/runtime.mjs'; if (![createLegacyDriver,patchChildren,renderStable].every(x=>typeof x==='function')) throw Error('missing export')"
+      - name: Export pinned runtime source tree for local integration
+        run: |
+          mkdir -p /tmp/snapshot
+          git archive HEAD index.html sw.js preview-manifest.json vercel.json 02_CORE 03_APPLICATION 04_PUZZLES NEUROGENESIS SEVEN_SEAS ATHRAN ATHRAN_LOCK/workshops TITAN/tools MINDLAB_VI_GRAND_UNIFICATION tools | gzip -1 > /tmp/core-source.tar.gz
+          cd /tmp
+          sha256sum core-source.tar.gz > snapshot/SHA256SUMS.txt
+          git -C "$GITHUB_WORKSPACE" rev-parse HEAD > snapshot/COMMIT.txt
+          split -b 75M -d -a 2 core-source.tar.gz snapshot/core-source.part-
+          ls -lh snapshot
+      - uses: actions/upload-artifact@v4
+        with:
+          name: grand-unification-r02-core-source
+          path: /tmp/snapshot/
+          compression-level: 0
+          retention-days: 14

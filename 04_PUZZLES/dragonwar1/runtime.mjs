@@ -57,3 +57,40 @@ export function createLegacyDriver({target,scope,signal,services,manifest},{E,cr
  }
  };scope.add(()=>{dead=true});return driver;
 }
+
+// MINDLAB VI PURIFICATION — stable rendering for views that rebuild their board from an HTML string.
+// renderStable(target, paint): the view paints into a detached element of the same tag, then the live
+// tree is patched in place: nodes with the same tag at the same position are kept (an <img> with the
+// same src keeps its identity and decoded bitmap), only changed attributes and text are written, and
+// extra/missing nodes are removed/inserted. Rules, actions and saved state are untouched; listeners must
+// be delegated on the target (the shared views do this), so no listener is duplicated or lost.
+const stages=new WeakMap();
+function syncAttributes(a,b){
+  for(const {name} of [...a.attributes])if(!b.hasAttribute(name))a.removeAttribute(name);
+  for(const {name,value} of b.attributes)if(a.getAttribute(name)!==value)a.setAttribute(name,value);
+  if(a.tagName==='INPUT'){if(b.hasAttribute('value')&&a.value!==b.getAttribute('value'))a.value=b.getAttribute('value');a.checked=b.hasAttribute('checked');}
+}
+function sameKind(a,b){return a.nodeType===b.nodeType&&(a.nodeType!==1||(a.tagName===b.tagName&&a.getAttribute('data-key')===b.getAttribute('data-key')));}
+export function patchChildren(live,next){
+  let a=live.firstChild,b=next.firstChild;
+  while(b){
+    const nb=b.nextSibling;
+    if(a&&sameKind(a,b)){
+      if(a.nodeType===1){syncAttributes(a,b);patchChildren(a,b);}
+      else if(a.nodeValue!==b.nodeValue)a.nodeValue=b.nodeValue;
+      a=a.nextSibling;
+    }else live.insertBefore(b,a);
+    b=nb;
+  }
+  while(a){const na=a.nextSibling;a.remove();a=na;}
+}
+export function renderStable(target,paint){
+  let stage=stages.get(target);
+  if(!stage){stage=target.ownerDocument.createElement(target.tagName);stages.set(target,stage);}
+  stage.replaceChildren();for(const {name} of [...stage.attributes])stage.removeAttribute(name);
+  paint(stage);
+  // what the painter put on its root (attributes, expando state such as main.__state) belongs to the live root
+  for(const {name,value} of stage.attributes)if(target.getAttribute(name)!==value)target.setAttribute(name,value);
+  for(const k of Object.keys(stage))target[k]=stage[k];
+  patchChildren(target,stage);
+}

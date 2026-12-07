@@ -1,0 +1,2 @@
+# CORE VI reconciliation — additive compatibility
+The pinned donor runtime is byte-for-byte the current runtime prefix plus patchChildren/renderStable. Restore only those two compatibility exports; keep the base driver, host, scope, save, audio and station contracts unchanged. replay-view.mjs differs by switching a renderer to detached-stage rendering; do not replace globally until per-engine listener and DOM behavior is tested. Export a pinned source snapshot for the isolated local overlay/build rehearsal. No engine replacement, deployment, or main edits in this commit.
