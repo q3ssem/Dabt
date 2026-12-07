@@ -9,6 +9,7 @@ import {createLocalStats,createResume} from '../02_CORE/player-experience.js';
 import {runSelfCheck,createRepairer} from '../02_CORE/self-check.js';
 import {exportBackup,inspectBackup} from '../02_CORE/backup.js';
 import {inspectForRestore,restoreSafely} from './restore-transaction.js';
+import {createRestoreGate} from './restore-gate.js';
 import {createComponents} from './ui/components.js';
 import {readBrainResults} from '../NEUROGENESIS/results.mjs';
 import {createI18n} from '../02_CORE/i18n.js';
@@ -16,7 +17,7 @@ import {CATALOGS} from './i18n-catalog.js';
 
 export function initTitan({storage,doc=document,win=window}){
  const safe=storage??{getItem:()=>null,setItem(){},removeItem(){},key:()=>null,length:0};
- const settings=createSettings({storage:safe}),stats=createLocalStats({storage:safe}),resume=createResume({storage:safe});
+ const settings=createSettings({storage:safe}),restoreGate=createRestoreGate(createLocalStats({storage:safe})),stats=restoreGate.stats,resume=createResume({storage:safe});
  const ui=createComponents(doc);
  const media=win.matchMedia?.('(prefers-reduced-motion: reduce)');
  // A catalogue problem must never stop the app: fall back to Arabic-only chrome.
@@ -38,14 +39,14 @@ export function initTitan({storage,doc=document,win=window}){
   display.append(ui.choices({name:'contrast',label:'التباين',value:s.contrast,options:[{value:'normal',label:'عادي'},{value:'high',label:'مرتفع'}],onChange:v=>set({contrast:v})}));screen.append(soundGroup);soundGroup.append(ui.status({text:'الموسيقى والمؤثرات والاهتزاز وسياسة التلميح ليست إعدادات عامة موحدة بعد؛ لا توجد مفاتيح تحكم غير مرتبطة.'}));screen.append(ui.status({text:'تفضيلات العرض تخص فهارس المكتبة والبحار وأثران وألعاب العقل، وحجم النص في التجربة الشاملة. لا تغيّر هندسة لوحات اللعب. لكل عالم تفضيل صوت مستقل.'}));screen.append(feedback);
   const data=doc.createElement('section');data.className='titan-data cr-settings-group';data.append(Object.assign(doc.createElement('h3'),{textContent:'البيانات المحلية'}));
   const local=settings.localData();data.append(ui.status({text:`${local.length} سجلًا محفوظًا لهذا التطبيق على هذا الجهاز.`}));
-  data.append(ui.button({label:'تنزيل نسخة احتياطية',variant:'quiet',onPress:()=>{const blob=new Blob([exportBackup({storage:safe})],{type:'application/json'});const a=doc.createElement('a');a.href=URL.createObjectURL(blob);a.download='mindlab6-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}}));
-  const file=doc.createElement('input');file.type='file';file.accept='application/json,.json';file.setAttribute('aria-label','اختر ملف نسخة احتياطية');
+  data.append(ui.button({label:'تنزيل نسخة احتياطية',variant:'quiet',onPress:()=>{try{const blob=new Blob([exportBackup({storage:safe})],{type:'application/json'});const a=doc.createElement('a');a.href=URL.createObjectURL(blob);a.download='mindlab6-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}catch{feedback.textContent='تعذر إنشاء النسخة الاحتياطية. تحقق من توفر التخزين المحلي.'}}}));
+  const file=doc.createElement('input');file.type='file';file.id='cr-restore-file';file.accept='application/json,.json';file.setAttribute('aria-label','اختر ملف نسخة احتياطية');
   const preview=ui.status({text:''});
   let selection=0,restoreButton=null;file.addEventListener('change',async()=>{const ticket=++selection;restoreButton?.remove();restoreButton=null;preview.textContent='';const f=file.files[0];if(!f)return;let text;try{text=await f.text()}catch{if(ticket===selection)preview.textContent='تعذر قراءة الملف.';return}if(ticket!==selection||!file.isConnected)return;const info=inspectForRestore(text,{storage:safe,inspect:inspectBackup});
    if(!info.ok){preview.textContent='لا يمكن استخدام هذا الملف: '+info.reason;return}
    const diff=info.preview.filter(p=>p.status!=='same');preview.textContent=`نسخة بتاريخ ${info.createdAt.slice(0,10)}: ${info.count} سجلًا، ${diff.length} مختلفًا عن الجهاز.`;
-   restoreButton=ui.button({label:'استعادة (تُحفظ نسخة من بياناتك الحالية أولًا)',onPress:()=>{if(ticket!==selection)return;const r=restoreSafely(text,{storage:safe,inspect:inspectBackup});preview.textContent=r.status==='restored'?`تمت الاستعادة: ${r.written.length} سجلًا. أعد تحميل التطبيق قبل متابعة اللعب.`:r.status==='rollback-incomplete'?'تعذر التحقق من التراجع الكامل. احتفظ بسجل الحماية ولا تتابع اللعب قبل المراجعة.':'لم تتم الاستعادة: '+(r.reason??r.status);if(r.status==='restored'||r.status==='rollback-incomplete'){restoreButton?.remove();restoreButton=null;selection++;file.disabled=true;if(r.status==='restored')win.location.reload();else for(const b of doc.querySelectorAll('nav button'))b.disabled=true}}});preview.after(restoreButton);});
-  data.append(Object.assign(doc.createElement('label'),{className:'ml-choice',textContent:'استعادة من ملف '}),file,preview);
+   restoreButton=ui.button({label:'استعادة (تُحفظ نسخة من بياناتك الحالية أولًا)',onPress:()=>{if(ticket!==selection)return;if(restoreGate.isLocked())return;const r=restoreSafely(text,{storage:safe,inspect:inspectBackup});if(r.status==='restored'||r.status==='rollback-incomplete')restoreGate.lock();preview.textContent=r.status==='restored'?`تمت الاستعادة: ${r.written.length} سجلًا. أعد تحميل التطبيق قبل متابعة اللعب.`:r.status==='rollback-incomplete'?'تعذر التحقق من التراجع الكامل. احتفظ بسجل الحماية ولا تتابع اللعب قبل المراجعة.':'لم تتم الاستعادة: '+(r.reason??r.status);if(r.status==='restored'||r.status==='rollback-incomplete'){restoreButton?.remove();restoreButton=null;selection++;file.disabled=true;for(const b of doc.querySelectorAll('button,input,select,textarea'))b.disabled=true;for(const a of doc.querySelectorAll('a[href]')){a.removeAttribute('href');a.setAttribute('aria-disabled','true')}if(r.status==='restored')win.location.reload()}}});preview.after(restoreButton);});
+  data.append(Object.assign(doc.createElement('label'),{className:'ml-choice',htmlFor:'cr-restore-file',textContent:'استعادة من ملف '}),file,preview);
   screen.append(data);
   const report=doc.createElement('details');report.className='cr-settings-group cr-diagnostics';report.append(Object.assign(doc.createElement('summary'),{textContent:'الفحص الذاتي والصيانة'}));
   const out=ui.status({text:'افتح هذا القسم لإجراء الفحص.'});report.append(out);screen.append(report);
@@ -60,5 +61,5 @@ export function initTitan({storage,doc=document,win=window}){
   const c=navigator.connection;if(c?.saveData||/2g/.test(c?.effectiveType??'')||!navigator.serviceWorker?.controller)return 0;
   const urls=planPrefetch(packages,id,order);if(urls.length)navigator.serviceWorker.controller.postMessage({type:'prefetch',urls});return urls.length;
  }
- return Object.freeze({settings,stats,resume,ui,renderSettings,prefetchNext,selfCheck:checkNow});
+ return Object.freeze({settings,stats,resume,ui,renderSettings,prefetchNext,selfCheck:checkNow,restoreLocked:restoreGate.isLocked});
 }

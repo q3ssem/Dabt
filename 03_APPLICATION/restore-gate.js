@@ -1,0 +1,2 @@
+// CRYSTAL R04.2 — prevent old in-memory statistics from overwriting a restored backup during reload or BFCache teardown.
+export function createRestoreGate(stats){let locked=false;const readers=new Set(['summary','item']);const facade=Object.freeze(Object.fromEntries(Object.entries(stats).map(([key,fn])=>[key,(...args)=>{if(!locked||readers.has(key))return fn(...args)}])));return Object.freeze({stats:facade,isLocked:()=>locked,lock:()=>{locked=true}})}
