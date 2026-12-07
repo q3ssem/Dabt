@@ -1,4 +1,4 @@
-name: CRYSTAL independent browser audit R02
+name: CRYSTAL independent browser audit R03 — targeted diagnostics
 on:
   push:
     branches: ['qa/crystal-independent-r01']
@@ -29,11 +29,13 @@ jobs:
           python3 -m venv /tmp/crystal-qa
           /tmp/crystal-qa/bin/pip install playwright==1.57.0
           /tmp/crystal-qa/bin/playwright install --with-deps ${{ matrix.engine }}
-      - name: Actual browser audit
+      - name: Targeted diagnostics regression
+        env:
+          CRYSTAL_ONLY: contrast_motion_diagnostics
         run: /tmp/crystal-qa/bin/python /tmp/crystal_independent_r01.py ${{ matrix.engine }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: crystal-independent-r02-${{ matrix.engine }}
+          name: crystal-independent-r03-diagnostics-${{ matrix.engine }}
           path: /tmp/crystal-evidence/
           retention-days: 7

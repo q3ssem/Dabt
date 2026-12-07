@@ -7,6 +7,7 @@ time.sleep(0.6)
 base='http://127.0.0.1:8765'; app=base+'/03_APPLICATION/index.html'
 r={'commit':'adf12678a438ce37ff77bfebd11cc3f1b7a75028','engine':engine,'scope':'actual headless browser; not physical device; loopback network','tests':[],'screens':[],'pageerrors':[],'http_errors':[]}
 def test(name,fn):
+ if os.environ.get('CRYSTAL_ONLY') and name != os.environ['CRYSTAL_ONLY']: return
  try: result=fn(); r['tests'].append({'name':name,'status':'PASS','detail':result})
  except Exception as e: r['tests'].append({'name':name,'status':'FAIL','detail':str(e)[:1500]})
  print(json.dumps(r['tests'][-1],ensure_ascii=False),flush=True)
@@ -36,7 +37,7 @@ try:
    go(app+'#library','.cr-search-box');page.locator('input.search').fill('القفل');page.locator('.search-item').first.wait_for();names=page.locator('.search-item').all_text_contents();page.locator('input.search').fill('zzzz-no-match');assert 'لا توجد نتائج' in page.locator('.search-results').inner_text();return names
   test('library_search',search)
   def settings():
-   go(app+'#settings','.cr-type-preview');page.get_by_label('مرتفع',exact=True).check();assert page.locator('html').get_attribute('data-contrast')=='high';page.get_by_label('تقليل الحركة',exact=True).check();assert page.locator('html').get_attribute('data-motion')=='reduce';page.locator('.cr-diagnostics summary').click();page.wait_for_function("""()=>{const el=document.querySelector('.cr-diagnostics');return el.open&&['كل شيء سليم.','يحتاج انتباهًا:','تعذر الفحص على هذا الجهاز.'].some(v=>el.textContent.includes(v))}""");assert not page.locator('.cr-diagnostics').inner_text().includes('تعذر الفحص على هذا الجهاز.');return page.locator('.cr-diagnostics').inner_text()[:250]
+   go(app+'#settings','.cr-type-preview');page.get_by_label('مرتفع',exact=True).check();assert page.locator('html').get_attribute('data-contrast')=='high';page.get_by_label('تقليل الحركة',exact=True).check();assert page.locator('html').get_attribute('data-motion')=='reduce';page.locator('.cr-diagnostics summary').click();page.wait_for_function("""()=>{const el=document.querySelector('.cr-diagnostics');return el.open&&['كل شيء سليم.','يحتاج انتباهًا:','تعذر الفحص على هذا الجهاز.'].some(v=>el.textContent.includes(v))}""");assert 'تعذر الفحص على هذا الجهاز.' not in page.locator('.cr-diagnostics').inner_text();return page.locator('.cr-diagnostics').inner_text()[:250]
   test('contrast_motion_diagnostics',settings)
   def brain():
    go(base+'/NEUROGENESIS/index.html','.game');a=page.locator('.game[data-game]');assert a.count()==16;assert a.locator('svg').count()==16;assert page.locator('a.game').count()==19;assert page.locator('img.ng-game-icon').count()==0;return {'official':16,'total':19,'icons':16}
@@ -58,4 +59,4 @@ try:
   ctx.close();browser.close()
 finally:
  server.terminate();(out/'audit_results.json').write_text(json.dumps(r,ensure_ascii=False,indent=2));print('SUMMARY',sum(t['status']=='PASS' for t in r['tests']),len(r['tests']),flush=True)
-sys.exit(1 if any(t['status']=='FAIL' for t in r['tests']) else 0)
+sys.exit(1 if not r['tests'] or any(t['status']=='FAIL' for t in r['tests']) else 0)
