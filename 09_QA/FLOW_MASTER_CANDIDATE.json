@@ -1,0 +1,2074 @@
+{
+  "schema": 1,
+  "family": "pz_flow",
+  "generated": 20500,
+  "method": "exact path-cover DFS with safe degree and connectivity pruning; unique solutions; score detours and solver work; historical last has multiple solutions, no matched score claim",
+  "engineAssertions": 266,
+  "stages": [
+    {
+      "stageId": "pz_flow:SO3:01",
+      "layoutId": "FLOW-MASTER-01",
+      "definition": {
+        "size": 4,
+        "ends": [
+          [
+            5,
+            4
+          ],
+          [
+            0,
+            6
+          ],
+          [
+            10,
+            14
+          ]
+        ],
+        "names": [
+          "المرساة",
+          "الموجة",
+          "الغصن"
+        ],
+        "spriteIndices": [
+          0,
+          1,
+          2
+        ],
+        "colors": [
+          "#a24942",
+          "#397d86",
+          "#66854c"
+        ]
+      },
+      "metrics": {
+        "score": 13.49,
+        "detour": 8,
+        "solverNodes": 45
+      },
+      "classic": {
+        "solutionsFound": 1,
+        "cut": false,
+        "score": 13.21
+      },
+      "qaActions": [
+        {
+          "type": "cell",
+          "args": [
+            5
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            9
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            13
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            12
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            8
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            4
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            0
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            1
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            2
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            3
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            7
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            6
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            10
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            11
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            15
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            14
+          ]
+        }
+      ]
+    },
+    {
+      "stageId": "pz_flow:SO3:02",
+      "layoutId": "FLOW-MASTER-02",
+      "definition": {
+        "size": 4,
+        "ends": [
+          [
+            5,
+            4
+          ],
+          [
+            8,
+            13
+          ],
+          [
+            14,
+            11
+          ]
+        ],
+        "names": [
+          "المرساة",
+          "الموجة",
+          "الغصن"
+        ],
+        "spriteIndices": [
+          0,
+          1,
+          2
+        ],
+        "colors": [
+          "#a24942",
+          "#397d86",
+          "#66854c"
+        ]
+      },
+      "metrics": {
+        "score": 13.55,
+        "detour": 8,
+        "solverNodes": 47
+      },
+      "classic": {
+        "solutionsFound": 1,
+        "cut": false,
+        "score": 6.91
+      },
+      "qaActions": [
+        {
+          "type": "cell",
+          "args": [
+            5
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            9
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            10
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            6
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            7
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            3
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            2
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            1
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            0
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            4
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            8
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            12
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            13
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            14
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            15
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            11
+          ]
+        }
+      ]
+    },
+    {
+      "stageId": "pz_flow:SO3:03",
+      "layoutId": "FLOW-MASTER-03",
+      "definition": {
+        "size": 4,
+        "ends": [
+          [
+            13,
+            9
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "names": [
+          "المرساة",
+          "الموجة",
+          "الغصن"
+        ],
+        "spriteIndices": [
+          0,
+          1,
+          2
+        ],
+        "colors": [
+          "#a24942",
+          "#397d86",
+          "#66854c"
+        ]
+      },
+      "metrics": {
+        "score": 14.95,
+        "detour": 10,
+        "solverNodes": 31
+      },
+      "classic": {
+        "solutionsFound": 1,
+        "cut": false,
+        "score": 10.39
+      },
+      "qaActions": [
+        {
+          "type": "cell",
+          "args": [
+            13
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            12
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            8
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            9
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            5
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            4
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            0
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            1
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            2
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            6
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            10
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            14
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            15
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            11
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            7
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "stageId": "pz_flow:SO3:08",
+      "layoutId": "FLOW-MASTER-04",
+      "definition": {
+        "size": 5,
+        "ends": [
+          [
+            2,
+            10
+          ],
+          [
+            15,
+            12
+          ],
+          [
+            17,
+            18
+          ],
+          [
+            13,
+            6
+          ]
+        ],
+        "names": [
+          "المرساة",
+          "الموجة",
+          "الغصن",
+          "النجمة"
+        ],
+        "spriteIndices": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "colors": [
+          "#a24942",
+          "#397d86",
+          "#66854c",
+          "#b28a2e"
+        ]
+      },
+      "metrics": {
+        "score": 16,
+        "detour": 10,
+        "solverNodes": 64
+      },
+      "classic": {
+        "solutionsFound": 1,
+        "cut": false,
+        "score": 11.83
+      },
+      "qaActions": [
+        {
+          "type": "cell",
+          "args": [
+            2
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            1
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            0
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            5
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            10
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            15
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            20
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            21
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            16
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            11
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            12
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            17
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            22
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            23
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            24
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            19
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            18
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            13
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            14
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            9
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            4
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            3
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            8
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            7
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "stageId": "pz_flow:R02:01",
+      "layoutId": "FLOW-MASTER-05",
+      "definition": {
+        "size": 5,
+        "ends": [
+          [
+            22,
+            24
+          ],
+          [
+            19,
+            3
+          ],
+          [
+            8,
+            11
+          ],
+          [
+            10,
+            6
+          ]
+        ],
+        "names": [
+          "المرساة",
+          "الموجة",
+          "الغصن",
+          "النجمة"
+        ],
+        "spriteIndices": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "colors": [
+          "#a24942",
+          "#397d86",
+          "#66854c",
+          "#b28a2e"
+        ]
+      },
+      "metrics": {
+        "score": 16.99,
+        "detour": 10,
+        "solverNodes": 127
+      },
+      "classic": {
+        "solutionsFound": 1,
+        "cut": false,
+        "score": 9.39
+      },
+      "qaActions": [
+        {
+          "type": "cell",
+          "args": [
+            22
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            21
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            20
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            15
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            16
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            17
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            18
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            23
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            24
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            19
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            14
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            9
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            4
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            3
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            8
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            13
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            12
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            11
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            10
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            5
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            0
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            1
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            2
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            7
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "stageId": "pz_flow:R02:02",
+      "layoutId": "FLOW-MASTER-06",
+      "definition": {
+        "size": 5,
+        "ends": [
+          [
+            6,
+            7
+          ],
+          [
+            8,
+            14
+          ],
+          [
+            19,
+            16
+          ],
+          [
+            21,
+            18
+          ]
+        ],
+        "names": [
+          "المرساة",
+          "الموجة",
+          "الغصن",
+          "النجمة"
+        ],
+        "spriteIndices": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "colors": [
+          "#a24942",
+          "#397d86",
+          "#66854c",
+          "#b28a2e"
+        ]
+      },
+      "metrics": {
+        "score": 18.94,
+        "detour": 12,
+        "solverNodes": 123
+      },
+      "classic": {
+        "solutionsFound": 1,
+        "cut": false,
+        "score": 14.77
+      },
+      "qaActions": [
+        {
+          "type": "cell",
+          "args": [
+            6
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            5
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            0
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            1
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            2
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            7
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            8
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            3
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            4
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            9
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            14
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            19
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            24
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            23
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            22
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            17
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            16
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            21
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            20
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            15
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            10
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            11
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            12
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            13
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            18
+          ]
+        }
+      ]
+    },
+    {
+      "stageId": "pz_flow:R02:03",
+      "layoutId": "FLOW-MASTER-07",
+      "definition": {
+        "size": 6,
+        "ends": [
+          [
+            33,
+            22
+          ],
+          [
+            16,
+            10
+          ],
+          [
+            9,
+            7
+          ],
+          [
+            13,
+            26
+          ],
+          [
+            25,
+            8
+          ]
+        ],
+        "names": [
+          "المرساة",
+          "الموجة",
+          "الغصن",
+          "النجمة",
+          "الصدفة"
+        ],
+        "spriteIndices": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "colors": [
+          "#a24942",
+          "#397d86",
+          "#66854c",
+          "#b28a2e",
+          "#8e6388"
+        ]
+      },
+      "metrics": {
+        "score": 25.06,
+        "detour": 18,
+        "solverNodes": 133
+      },
+      "classic": {
+        "solutionsFound": 1,
+        "cut": false,
+        "score": 24.89
+      },
+      "qaActions": [
+        {
+          "type": "cell",
+          "args": [
+            33
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            27
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            28
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            34
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            35
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            29
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            23
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            22
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            16
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            17
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            11
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            5
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            4
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            10
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            9
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            3
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            2
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            1
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            0
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            6
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            7
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            13
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            12
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            18
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            24
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            30
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            31
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            32
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            26
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            25
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            19
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            20
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            21
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            15
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            14
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            8
+          ]
+        }
+      ]
+    },
+    {
+      "stageId": "pz_flow:R02:04",
+      "layoutId": "FLOW-MASTER-08",
+      "definition": {
+        "size": 7,
+        "ends": [
+          [
+            8,
+            29
+          ],
+          [
+            36,
+            39
+          ],
+          [
+            46,
+            43
+          ],
+          [
+            42,
+            16
+          ],
+          [
+            15,
+            11
+          ],
+          [
+            12,
+            26
+          ],
+          [
+            27,
+            48
+          ]
+        ],
+        "names": [
+          "المرساة",
+          "الموجة",
+          "الغصن",
+          "النجمة",
+          "الصدفة",
+          "الشراع",
+          "السمكة"
+        ],
+        "spriteIndices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          8
+        ],
+        "colors": [
+          "#a24942",
+          "#397d86",
+          "#66854c",
+          "#b28a2e",
+          "#8e6388",
+          "#bf7545",
+          "#466f87"
+        ]
+      },
+      "metrics": {
+        "score": 25.75,
+        "detour": 18,
+        "solverNodes": 215
+      },
+      "classic": {
+        "solutionsFound": 1,
+        "cut": false,
+        "score": 22.34
+      },
+      "qaActions": [
+        {
+          "type": "cell",
+          "args": [
+            8
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            9
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            10
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            17
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            24
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            31
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            30
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            29
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            36
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            37
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            38
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            39
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            46
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            45
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            44
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            43
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            42
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            35
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            28
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            21
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            22
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            23
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            16
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            15
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            14
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            7
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            0
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            1
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            2
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            3
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            4
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            11
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            12
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            5
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            6
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            13
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            20
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            19
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            18
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            25
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            32
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            33
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            26
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            27
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            34
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            41
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            40
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            47
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            48
+          ]
+        }
+      ]
+    },
+    {
+      "stageId": "pz_flow:SO3:20",
+      "layoutId": "FLOW-MASTER-09",
+      "definition": {
+        "size": 7,
+        "ends": [
+          [
+            30,
+            17
+          ],
+          [
+            16,
+            8
+          ],
+          [
+            9,
+            3
+          ],
+          [
+            10,
+            27
+          ],
+          [
+            34,
+            47
+          ],
+          [
+            40,
+            44
+          ],
+          [
+            43,
+            22
+          ]
+        ],
+        "names": [
+          "المرساة",
+          "الموجة",
+          "الغصن",
+          "النجمة",
+          "الصدفة",
+          "الشراع",
+          "السمكة"
+        ],
+        "spriteIndices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          8
+        ],
+        "colors": [
+          "#a24942",
+          "#397d86",
+          "#66854c",
+          "#b28a2e",
+          "#8e6388",
+          "#bf7545",
+          "#466f87"
+        ]
+      },
+      "metrics": {
+        "score": 29.28,
+        "detour": 20,
+        "solverNodes": 620
+      },
+      "classic": {
+        "solutionsFound": 2,
+        "cut": false,
+        "score": null
+      },
+      "qaActions": [
+        {
+          "type": "cell",
+          "args": [
+            30
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            23
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            24
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            31
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            32
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            33
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            26
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            25
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            18
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            17
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            16
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            15
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            14
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            7
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            0
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            1
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            8
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            9
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            2
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            3
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            10
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            11
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            4
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            5
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            6
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            13
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            12
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            19
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            20
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            27
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            34
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            41
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            48
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            47
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            40
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            39
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            46
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            45
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            38
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            37
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            44
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            43
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            42
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            35
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            36
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            29
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            28
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            21
+          ]
+        },
+        {
+          "type": "cell",
+          "args": [
+            22
+          ]
+        }
+      ]
+    }
+  ]
+}
