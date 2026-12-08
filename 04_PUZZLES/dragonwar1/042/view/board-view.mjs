@@ -130,7 +130,7 @@ export function createAquaticBoardView({
 
   function buildBoard(stage, snap) {
     clearHintHighlight();
-    currentStageId = stage.id;
+    currentStageId = stage.layoutId ?? stage.id;
     domBuildsCount += 1;
 
     container.replaceChildren();
@@ -288,7 +288,7 @@ export function createAquaticBoardView({
   }
 
   function update(snap, meta = {}) {
-    if (snap.stageId !== currentStageId) {
+    if ((snap.stageMeta.layoutId ?? snap.stageId) !== currentStageId) {
       buildBoard(snap.stageMeta, snap);
       return;
     }
