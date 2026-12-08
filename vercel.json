@@ -1,6 +1,6 @@
 {
   "framework": null,
-  "buildCommand": "node TITAN/tools/build-rc2.mjs /tmp/mindlab-preview && node TITAN/tools/release-gate.mjs /tmp/mindlab-preview && mv /tmp/mindlab-preview dist-owner-preview",
+  "buildCommand": "node TITAN/tools/build-rc2.mjs /tmp/mindlab-preview && node TITAN/tools/release-gate.mjs /tmp/mindlab-preview && node tools/owner-preview-static.mjs /tmp/mindlab-preview dist-owner-preview",
   "installCommand": "",
   "outputDirectory": "dist-owner-preview",
   "headers": [
