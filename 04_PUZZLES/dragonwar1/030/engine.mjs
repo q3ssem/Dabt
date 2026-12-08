@@ -1,8 +1,9 @@
 import {stages} from './stages.mjs';
+import {masterStages} from './master-stages.mjs';
 export const stageIds=Object.freeze(stages.map(s=>s.stageId));
 export const dirs=['up','right','down','left'];
-export function createEngine(id){
- const stage=stages.find(s=>s.stageId===id);if(!stage)throw Error('unknown stage');
+export function createEngine(id,bank='classic'){
+ const stage=(bank==='master'?masterStages:stages).find(s=>s.stageId===id);if(!stage)throw Error('unknown stage');
  const {n,rocks,start,goal}=stage.definition,blocked=new Set(rocks),free=p=>Number.isInteger(p)&&p>=0&&p<n*n&&!blocked.has(p);
  function slide(p,d){if(!free(p)||!Number.isInteger(d)||d<0||d>3)return null;const [dr,dc]=[[-1,0],[0,1],[1,0],[0,-1]][d];let r=Math.floor(p/n),c=p%n,path=[];while(r+dr>=0&&r+dr<n&&c+dc>=0&&c+dc<n&&!blocked.has((r+dr)*n+c+dc)){r+=dr;c+=dc;path.push(r*n+c)}return {pos:r*n+c,path};}
  function step(p,d){if(p===goal)return null;const a=slide(p,d);return a?.path.length?a:null;}

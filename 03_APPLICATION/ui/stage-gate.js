@@ -5,7 +5,7 @@ export function stageMenu(info){
  const open=new Set(info.available),done=new Set(info.completed);
  return info.order.map((id,i)=>({id,number:i+1,active:id===info.active,done:done.has(id),locked:!open.has(id)}));
 }
-const mark=n=>{if(n&&!n.hasAttribute('data-cr-stage-hidden')){n.setAttribute('data-cr-stage-hidden','');n.hidden=true;n.inert=true;}};
+const mark=n=>{if(n&&!n.hasAttribute('data-cr-stage-hidden')){n.setAttribute('data-cr-stage-hidden','');n.hidden=true;n.inert=true;n.setAttribute('aria-hidden','true');}};
 export function hideEmbeddedStages(mount,config,id){
  const root=mount.querySelector('.puzzle-runtime')?.shadowRoot;if(!root)return ()=>{};
  const doc=mount.ownerDocument;const style=doc.createElement('style');style.textContent='[data-cr-stage-hidden]{display:none!important}';root.append(style);

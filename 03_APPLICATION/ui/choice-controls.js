@@ -23,7 +23,7 @@ export function chooseOption(select,index){
  select.selectedIndex=index;const E=select.ownerDocument.defaultView.Event;
  select.dispatchEvent(new E('input',{bubbles:true}));select.dispatchEvent(new E('change',{bubbles:true}));return true;
 }
-const isEligible=s=>s.tagName==='SELECT'&&!s.multiple&&s.size<=1&&s.options.length&&!s.dataset.mlStage&&!s.classList.contains('ml-stage-src')&&!s.dataset.mlChoice;
+const isEligible=s=>s.tagName==='SELECT'&&!s.multiple&&s.size<=1&&s.options.length&&!s.dataset.mlStage&&!s.classList.contains('ml-stage-src')&&!s.dataset.mlChoice&&!s.hasAttribute('data-cr-stage-hidden');
 export function installChoiceControls(root,{onLayout}={}){
  const doc=root.ownerDocument??root,view=doc.defaultView,probe=doc.createElement('dialog');
  if(typeof probe.showModal!=='function')return ()=>{};
