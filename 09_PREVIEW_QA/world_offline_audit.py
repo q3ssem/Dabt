@@ -99,11 +99,12 @@ try:
      page.locator('[data-station="'+sid+'"]').tap()
      expect(page.locator('#runtime .puzzle-runtime')).to_have_count(1,timeout=15000)
      page.wait_for_function("""()=>{const r=document.querySelector('#runtime .puzzle-runtime');const roots=[r,r?.shadowRoot].filter(Boolean);return roots.flatMap(x=>[...x.querySelectorAll('img')]).filter(i=>i.getClientRects().length&&i.getAttribute('src')).every(i=>i.complete&&i.naturalWidth>0)}""",timeout=15000)
+     page.locator('#close').tap()
+     expect(page.locator('#list')).to_be_visible(timeout=15000)
      report['routes'].append({'world':'athran','id':sid})
     except Exception as e:
      report['worldFailures']['athran/'+sid]=str(e)
      print('WORLD_FAILURE athran/'+sid+' '+str(e),flush=True)
-    finally:
      page.goto(url+'ATHRAN/regenesis/index.html')
      expect(page.locator('#list')).to_be_visible(timeout=15000)
   except Exception as e:
