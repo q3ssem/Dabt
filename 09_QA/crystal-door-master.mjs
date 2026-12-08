@@ -1,0 +1,5 @@
+import assert from 'node:assert/strict';
+import * as E from '../04_PUZZLES/dragonwar1/027/original-engine.mjs';
+import * as M from '../04_PUZZLES/dragonwar1/027/model.mjs';
+function solution(def,engine){let wins=[];for(let door=1;door<=3;door++)for(let t=0;t<8;t++){const o=[0,1,2].map(i=>t>>i&1),r=engine.act({...engine.create(def),door,orient:o},{type:"check"});if(r.state?.won)wins.push({door,o})}if(wins.length!==1)throw Error("not unique");return wins[0]}
+const s=M.initial();for(const id of M.ids){assert.ok(M.transition(s,{type:'stage',stageId:id}).accepted);const w=solution(M.stageDefinition(s),E);assert.ok(M.transition(s,{type:'door',args:[w.door]}).accepted);for(let i=0;i<3;i++){assert.ok(M.transition(s,{type:'orient',args:[i]}).accepted);if(!w.o[i])assert.ok(M.transition(s,{type:'orient',args:[i]}).accepted)}assert.ok(M.transition(s,{type:'check'}).accepted);assert.ok(M.current(s).frame.won);assert.ok(M.normalize(s));}assert.ok(M.isSolved(s));console.log('Door Master replay verified');

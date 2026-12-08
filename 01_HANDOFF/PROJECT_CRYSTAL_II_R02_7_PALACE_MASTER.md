@@ -1,0 +1,3 @@
+# R02.7 PALACE MASTER
+
+Seven unique logical stages, each all three inscriptions necessary; four one-true and three two-true. All exceed matched baseline on declared inference proxy. Actual engine candidate replay 228 checks; integrated model 121 checks including exact legacy proofs, old attempts, undo/redo, new layouts, invalid IDs, package hashes. Existing art retained. Dynamic intro and hints, layout-aware rebuild, reduced motion app setting. Browser and Node process unverified; long inscriptions require mobile layout review. Schema 3 is not backward readable; backup before rollback. River decor binary install remains pending (Drive write denied and direct git unavailable). No main or production changes.
