@@ -40,7 +40,7 @@ function preview(p,r){let sh=shape(p,r);let e=el('div','piecepreview');e.style.g
     const previewNode=preview(p,0),tiles=Array.from(previewNode.children);
     b.append(previewNode,el('span','',String(i+1)));tray.append(b);
     let start=null,suppress=false;
-    scope.listen(b,'pointerdown',e=>{if(dead||!ctx||ctx.solved||start)return;suppress=false;start={id:e.pointerId,x:e.clientX,y:e.clientY};b.setPointerCapture(e.pointerId)});
+    scope.listen(b,'pointerdown',e=>{if(dead||!ctx||ctx.solved||start||!e.isPrimary||e.button!==0)return;suppress=false;start={id:e.pointerId,x:e.clientX,y:e.clientY};try{b.setPointerCapture(e.pointerId)}catch{start=null}});
     const cancel=e=>{if(start&&start.id===e.pointerId)start=null};
     scope.listen(b,'pointercancel',cancel);scope.listen(b,'lostpointercapture',cancel);
     scope.listen(b,'pointerup',e=>{
@@ -58,6 +58,11 @@ function preview(p,r){let sh=shape(p,r);let e=el('div','piecepreview');e.style.g
   const rotate=section(main,'rotate'),rotateButton=btn('↻ تدوير القطعة','rotate',{type:'rotate'},proxy);rotate.append(rotateButton);
   footer(main,{solved:false,error:'',notice:''});
   const feedback=main.querySelector('[data-test=feedback]');
+  const doc=main.ownerDocument;let previousPlaced=null;
+  const allowMotion=()=>!doc.hidden&&!doc.defaultView.matchMedia('(prefers-reduced-motion: reduce)').matches&&doc.documentElement.dataset.motion!=='reduce';
+  const cancelMotion=()=>{for(const a of main.getAnimations({subtree:true}))a.cancel()};
+  scope.listen(doc,'visibilitychange',()=>{if(doc.hidden){pieces.forEach(p=>p.clear());cancelMotion()}});
+  scope.listen(doc.defaultView,'blur',()=>pieces.forEach(p=>p.clear()));
   function paint(s,c){
     const occ=new Map();
     s.placed.forEach((p,i)=>{if(p)cells(L,i,p).forEach((cell,j)=>occ.set(k(cell),[i,j]))});
@@ -89,7 +94,11 @@ function preview(p,r){let sh=shape(p,r);let e=el('div','piecepreview');e.style.g
       const snapshot=model.snapshot(raw);state=snapshot.state;
       if(action.type==='reset')pieces.forEach(p=>p.clear());
       ctx={notice:error||(action.type==='hint'?model.hint(raw):action.type==='reset'?'بدأت محاولة جديدة.':''),muted:true,solved:snapshot.won,error:snapshot.error};
-      paint(state,ctx);
+      cancelMotion();paint(state,ctx);
+      if(previousPlaced&&action.type==='place'&&!snapshot.error&&!error&&allowMotion()){
+        const placed=state.placed.findIndex((p,i)=>p&&!previousPlaced[i]);
+        if(placed>=0)for(const cell of boardCells)if(cell.occupant?.[0]===placed&&typeof cell.ceramic.animate==='function')cell.ceramic.animate([{scale:'1.08',opacity:.78},{scale:'.98',opacity:1,offset:.68},{scale:'1',opacity:1}],{duration:220,easing:'ease-out'});
+      }previousPlaced=state.placed.map(p=>p&&{...p});
       main.dataset.solved=String(snapshot.won);
       feedback.dataset.phase=snapshot.won?'success':error||snapshot.error?'error':action.type==='hint'?'hint':'interact';
     },

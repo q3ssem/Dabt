@@ -8,12 +8,19 @@ function draw(root,l,s,act){if(!refs){mount(root,l,s,act);refs={harp:root.queryS
   const model=window.Engine;
   const board=document.getElementById('board');
   const message=document.getElementById('msg');
+  const doc=board.ownerDocument;let previousCount=null;
+  const stop=()=>{for(const a of board.getAnimations({subtree:true}))a.cancel()};
+  const allowMotion=()=>!doc.hidden&&!doc.defaultView.matchMedia('(prefers-reduced-motion: reduce)').matches&&doc.documentElement.dataset.motion!=='reduce';
+  scope.listen(doc,'visibilitychange',()=>{if(doc.hidden)stop()});
   for(const type of ['hint','reset'])scope.listen(document.getElementById(type),'click',()=>send({type}));
   return {
     setState(raw,action,error){
       const state=model.snapshot(raw);
       const won=model.won(raw);
-      draw(board,level,state,send);
+      stop();draw(board,level,state,send);
+      if(action.type==='pluck'&&!error&&previousCount!==null&&state.notes.length===previousCount+1&&allowMotion()){
+        const string=refs.images[action.note-1];if(string&&typeof string.animate==='function')string.animate([{translate:'0px 0px'},{translate:'3px 0px',offset:.13},{translate:'-2.1px 0px',offset:.32},{translate:'1.4px 0px',offset:.51},{translate:'-.7px 0px',offset:.72},{translate:'0px 0px'}],{duration:320,easing:'linear'});
+      }previousCount=state.notes.length;
       const kind=won?'success':error||state.status==='error'&&action.type!=='hint'?'error':action.type==='hint'?'hint':'interact';
       message.textContent=won?'أحسنت! نجحت في التحدي.':error||(kind==='hint'?model.hint(raw):kind==='error'?'راجع ترتيب المحاولة.':'');
       message.dataset.state=message.dataset.phase=kind;

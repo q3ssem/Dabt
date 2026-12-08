@@ -43,7 +43,7 @@ export function createLegacyDriver({target,scope,signal,services,manifest},{E,cr
   else if(E.transition){const r=E.transition(state,action);next=r.state;error=r.error;feedback=r}
   else if(E.step)next=E.step(state,action);
   else if(E.reduce)next=E.reduce(state,action);
-  if(!next){next=state;error='الحركة غير متاحة.'}if(!valid(next))throw Error('engine produced invalid state');state=copy(next);view?.setState(copy(state),{...action,hintCount:hints,engineMessage:feedback?.message,engineKind:feedback?.kind},error);const authoredAudio=services.audio&&actionAudio?.(action,state);if(authoredAudio)services.audio.play(authoredAudio);else tone(error?'error':solved(state)?'success':action.type==='hint'?'hint':'tap');return {state:copy(state),error};
+  if(!next){next=state;error='الحركة غير متاحة.'}if(!valid(next))throw Error('engine produced invalid state');state=copy(next);view?.setState(copy(state),{...action,hintCount:hints,engineMessage:feedback?.message,engineKind:feedback?.kind},error);const authoredAudio=!error&&services.audio&&actionAudio?.(action,state);if(authoredAudio)services.audio.play(authoredAudio);else tone(error?'error':solved(state)?'success':action.type==='hint'?'hint':'tap');return {state:copy(state),error};
  },
  snapshot(){return copy(state)},isSolved(){return solved(state)},serialize(){return {schema:1,state:copy(state),hints}},validateState:validate,
  restore(x){if(!validate(x))return false;state=copy(x.state);hints=x.hints;view?.setState(copy(state),{type:'restore',hintCount:hints});return true},

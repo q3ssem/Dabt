@@ -8,7 +8,10 @@ function paint(s,area,send){const d=s.definition;area.className='echo';area.repl
  const clue=document.createElement('p');clue.className='echo-note';clue.textContent=s.mode==='expert'?'المحترفون: الأرقام المساعدة مخفية؛ احسب أقصر المسارات حول الصخور.':s.watch===null?'المس أحد المستمعين لرؤية مسافات الوصول الفعلية على الأرض.':'الأرقام تخص المستمع '+d.listeners[s.watch].label+'؛ تبقى قياسات الآخرين ظاهرة في الأزرار.';area.append(clue);
 }
 
-const area = document.querySelector('main');scope.listen(area,'click',e=>{const b=e.target.closest('button[data-action]');if(b&&!b.disabled){const [kind,i]=b.dataset.action.split(':');send(kind==='challenge'?{kind,mode:i}:{kind,index:Number(i)})}});
+const area = document.querySelector('main');
+const doc=area.ownerDocument;const stop=()=>{for(const a of area.getAnimations({subtree:true}))a.cancel()};
+const allowMotion=()=>!doc.hidden&&!doc.defaultView.matchMedia('(prefers-reduced-motion: reduce)').matches&&doc.documentElement.dataset.motion!=='reduce';
+scope.listen(doc,'visibilitychange',()=>{if(doc.hidden)stop()});scope.listen(area,'click',e=>{const b=e.target.closest('button[data-action]');if(b&&!b.disabled){const [kind,i]=b.dataset.action.split(':');send(kind==='challenge'?{kind,mode:i}:{kind,index:Number(i)})}});
 const feedback = document.querySelector('#feedback');
 const check = document.querySelector('#check');
 const hint = document.querySelector('#hint');
@@ -18,7 +21,19 @@ for (const type of ['check', 'hint', 'reset']) {
 return {
   setState(raw, action, error) {
     const state = window.Engine.snapshot(raw);
-    renderStable(area,stage=>paint(state,stage,send));
+    stop();renderStable(area,stage=>paint(state,stage,send));
+    if(action.kind==='watch'&&!error&&allowMotion()){
+      const listener=state.definition.listeners[action.index];const cell=listener&&area.querySelector('[data-action="pick:'+listener.cell+'"] img');
+      if(cell&&typeof cell.animate==='function'){
+        const delay=listener.delay*60,duration=delay+100,edge=100/duration;
+        // Two bounded visual pulses follow the same 60ms/step timing as echoTone.
+        // Existing delay label remains the only measurement; no new map cells are marked.
+        const frames=[{offset:0,opacity:1},{offset:Math.min(.04,edge/2),opacity:.65},{offset:edge,opacity:1}];
+        if(delay>100)frames.push({offset:delay/duration,opacity:1});
+        frames.push({offset:Math.max(edge,(delay+35)/duration),opacity:.65},{offset:1,opacity:1});
+        cell.animate(frames,{duration,easing:'linear'});
+      }
+    }
     feedback.textContent = action.type === 'hint' ? window.Engine.hint(raw) : error || state.notice;
     feedback.dataset.phase = error ? 'error' : action.type === 'hint' ? 'hint' : state.phase;
     check.disabled = state.won;
