@@ -227,7 +227,29 @@ with sync_playwright() as p:
     expect(traveller).to_be_hidden(timeout=2000)
    else:
     expect(traveller).to_be_hidden()
-   motion_results.append({'reducedMotion':reduced,'river':'PASS','valve':'PASS','reef':'PASS','hold':'PASS','tide':'PASS','flow':'PASS','coral':'PASS'})
+   enter_water('pz_agiant')
+   giant=play.locator('.puzzle-runtime #board')
+   expect(giant).to_be_visible()
+   play.locator('.puzzle-runtime [data-giant="1"]').tap()
+   expect(giant.locator('.foot-pair:visible')).to_have_count(2)
+   enter_water('pz_aherd')
+   herd=play.locator('.puzzle-runtime #board')
+   expect(herd.locator('.token.giant')).to_have_count(7)
+   play.locator('.puzzle-runtime .move-controls button[aria-label="انتظار خطوة"]').tap()
+   expect(play.locator('.puzzle-runtime #turn')).to_contain_text('1')
+   if reduced:
+    assert herd.locator('.token.giant').first.evaluate("e=>e.getAnimations().length===0")
+   else:
+    assert herd.locator('.token.giant').first.evaluate("e=>e.getAnimations().some(a=>a.effect.getTiming().duration===360)")
+   enter_water('pz_aroot')
+   roots=play.locator('.puzzle-runtime .scene.roots')
+   expect(roots).to_be_visible()
+   roots.locator('[data-action="move:w"]').tap()
+   if reduced:
+    assert roots.locator('.traveller').evaluate("e=>e.getAnimations().length===0")
+   else:
+    assert roots.locator('.traveller').evaluate("e=>e.getAnimations().some(a=>a.effect.getTiming().duration===340)")
+   motion_results.append({'reducedMotion':reduced,'river':'PASS','valve':'PASS','reef':'PASS','hold':'PASS','tide':'PASS','flow':'PASS','coral':'PASS','footprints':'PASS','herd':'PASS','roots':'PASS'})
   finally:
    live.close()
  (out/'motion-audit.json').write_text(json.dumps(motion_results,indent=2))
