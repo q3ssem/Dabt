@@ -58,5 +58,31 @@ export default {
   ],
   "budget": 11,
   "id": "pz_zroute",
-  "levelId": "L01"
+  "levelId": "L01",
+  "expert": {
+    "levelId": "R03.9-EXPERT",
+    "budget": 12,
+    "patrols": [
+      [
+        36,
+        37,
+        38,
+        39,
+        38,
+        37,
+        36,
+        35
+      ],
+      [
+        19,
+        20,
+        19,
+        18,
+        17,
+        16,
+        17,
+        18
+      ]
+    ]
+  }
 };

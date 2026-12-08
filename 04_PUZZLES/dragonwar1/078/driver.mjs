@@ -3,13 +3,15 @@ import * as rules from './engine.js';
 import {createView} from './view.mjs';
 import {replayModel} from '../replay-model.mjs';
 import {createLegacyDriver} from '../runtime.mjs';
+const variant=s=>s.mode==='expert'?{...level,...level.expert}:level;
+const fresh=mode=>({...rules.initial(mode==='expert'?{...level,...level.expert}:level),mode,started:false});
 const replay=replayModel({
-  create:rules.initial,
-  hint:state=>rules.hint(level,state),
-  act(state,action){
-    const next=rules.reduce(level,state,action);
-    return {accepted:Boolean(next),state:next,message:'هذه الحركة غير متاحة.'};
-  }
+ create:()=>fresh('classic'),hint:s=>rules.hint(variant(s),s),
+ act(s,a){
+  if(a?.type==='challenge'){if(s.started||!['classic','expert'].includes(a.mode))return {accepted:false,message:'اختر التحدي قبل أول حركة'};return {accepted:true,state:fresh(a.mode)}}
+  const next=rules.reduce(variant(s),s,a);
+  return {accepted:Boolean(next),state:next&&{...next,started:true},message:'هذه الحركة غير متاحة.'};
+ }
 },level);
-const model={...replay,won:raw=>rules.solved(level,replay.snapshot(raw))};
+export const model={...replay,won:raw=>{const s=replay.snapshot(raw);return !!s&&rules.solved(variant(s),s)}};
 export const createDriver=options=>createLegacyDriver(options,{E:model,createView,number:'078',base:new URL('./',import.meta.url)});

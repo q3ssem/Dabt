@@ -87,5 +87,9 @@ export default {
   "number": 48,
   "version": "CLEAN_WORK_R01",
   "leader": "ward",
-  "portrait": "ward.webp"
+  "portrait": "ward.webp",
+  "expert": {
+    "levelId": "R03.9-EXPERT",
+    "limit": 16
+  }
 };
