@@ -5,13 +5,14 @@
 // never fetched; player data (localStorage) is never touched. Only this app's own caches are
 // removed on upgrade.
 // R02: verify or refresh cached runtime resources before activation; preserve the old worker on failure.
-const VERSION='mindlab6-sw-crystal-ii-r04-2-smart-preload-r03-5';
+const SCOPE=new URL(self.registration.scope);
+const CACHE_PREFIX='mindlab6-sw-scope:'+encodeURIComponent(SCOPE.pathname)+':';
+const VERSION=CACHE_PREFIX+'crystal-iii-smart-preload-r03-5-storage-r04-0';
 const SHELL=["./03_APPLICATION/ui/offline-library.js","./03_APPLICATION/ui/stage-gate.js","./03_APPLICATION/ui/choice-controls.js","./03_APPLICATION/ui/stage-policy.js","./03_APPLICATION/ui/completion.js","./03_APPLICATION/ui/polish-sound.js","./02_CORE/tone.js","./manifest.webmanifest","./03_APPLICATION/ui/app-icon.svg","./03_APPLICATION/ui/runtime-fit.js","./","./index.html","./03_APPLICATION/index.html","./03_APPLICATION/app.js","./03_APPLICATION/style.css","./03_APPLICATION/shell-polish.css","./03_APPLICATION/ui/tokens.css","./03_APPLICATION/ui/components.css","./03_APPLICATION/ui/crystal.css","./03_APPLICATION/ui/components.js","./03_APPLICATION/ui/icons.js","./03_APPLICATION/ui/efficiency.js","./03_APPLICATION/titan-integration.js","./03_APPLICATION/library-sound.js","./03_APPLICATION/world-display.js","./03_APPLICATION/restore-transaction.js","./03_APPLICATION/restore-gate.js","./03_APPLICATION/navigation.js","./03_APPLICATION/presentation.js","./03_APPLICATION/i18n-catalog.js","./03_APPLICATION/content/routes.json","./03_APPLICATION/content/presentation.json","./02_CORE/settings.js","./02_CORE/text-settings.js","./02_CORE/i18n.js","./02_CORE/player-experience.js","./02_CORE/self-check.js","./02_CORE/backup.js","./02_CORE/save-guard.js","./02_CORE/verified-import.js","./02_CORE/registry.js","./02_CORE/host.js","./02_CORE/scope.js","./02_CORE/audio.js","./02_CORE/save.js","./02_CORE/station-context.js","./02_CORE/progress.js","./04_PUZZLES/PUZZLE_REGISTRY.json","./04_PUZZLES/PACKAGE_MANIFESTS.json","./04_PUZZLES/dragonwar1/register.mjs","./NEUROGENESIS/results.mjs","./NEUROGENESIS/index.html","./ATHRAN/regenesis/index.html","./ATHRAN/regenesis/app.mjs","./SEVEN_SEAS/07_LAB/seven-seas-host/index.html","./SEVEN_SEAS/07_LAB/seven-seas-host/lab.js","./03_APPLICATION/ui/stage-strip.js"];
 // Upgrade must not carry stale code or art into a new manifest generation.
 
 // Only verified members are stored here; normal browsing never writes to this cache.
 const PRELOAD=VERSION+'-verified';
-const SCOPE=new URL(self.registration.scope);
 const MANIFEST_URL=new URL('04_PUZZLES/PACKAGE_MANIFESTS.json',SCOPE).href;
 const PIN=new URL('__mindlab_internal__/preload-inventory',SCOPE).href;
 const WORLD_URL=new URL('03_APPLICATION/content/WORLD_OFFLINE_MANIFEST.json',SCOPE).href;
@@ -47,33 +48,70 @@ function inventory(){
  if(!inventoryPromise)inventoryPromise=caches.open(PRELOAD).then(c=>c.match(PIN)).then(r=>{if(!r)throw Error('inventory missing');return r.json()}).then(m=>{if(m.count!==85||m.packages?.length!==85)throw Error('inventory invalid');return m}).catch(e=>{inventoryPromise=null;throw e});
  return inventoryPromise;
 }
-async function fetchVerified(f,normal,verified){
+// R04.0: conservative transfer deduplication. Exact media bytes and extension
+// must agree; script/HTML/CSS response identity and relative resolution stay untouched.
+const MEDIA=/\.(png|webp|jpg|jpeg|gif|avif|svg|woff2?|ttf|otf|wav|ogg|mp3|m4a)$/i;
+function mediaKey(f){const ext=MEDIA.exec(f.path)?.[1]?.toLowerCase();return ext?ext+':'+f.bytes+':'+f.sha256:null}
+function reuseIndex(files,keys){
+ const byKey=new Map(),pending=new Map();
+ const remember=f=>{const key=mediaKey(f);if(!key)return;const url=new URL(f.path,SCOPE).href;if(!byKey.has(key))byKey.set(key,new Set());byKey.get(key).add(url)};
+ for(const f of files)if(keys.has(new URL(f.path,SCOPE).href))remember(f);
+ return {byKey,pending,remember};
+}
+async function createReuseIndex(verified){
+ const files=libraryPlan(await inventory()).files.slice();
+ const world=await verified.match(WORLD_PIN);
+ if(world)for(const w of validateWorldManifest(await world.json()).worlds)files.push(...w.files);
+ return reuseIndex(files,new Set((await verified.keys()).map(r=>r.url)));
+}
+async function fetchVerified(f,normal,verified,reuse){
+ const key=mediaKey(f);
+ if(!reuse||!key)return fetchVerifiedOne(f,normal,verified,reuse);
+ // Serialize identical content only; unrelated media and code retain concurrency.
+ const prior=reuse.pending.get(key)??Promise.resolve();
+ const work=prior.catch(()=>{}).then(()=>fetchVerifiedOne(f,normal,verified,reuse));
+ reuse.pending.set(key,work);
+ try{return await work}finally{if(reuse.pending.get(key)===work)reuse.pending.delete(key)}
+}
+async function fetchVerifiedOne(f,normal,verified,reuse){
  const url=new URL(f.path,SCOPE).href;
  const ready=await verified.match(url);
- if(ready&&await matches(ready,f))return {status:'cached',bytes:f.bytes};
+ if(ready&&await matches(ready,f)){reuse?.remember(f);return {status:'cached',bytes:f.bytes};}
  if(ready)await verified.delete(url);
  const hit=await normal.match(url);
  if(hit&&await matches(hit,f)){
-  await verified.put(url,hit);await normal.delete(url);
+  await verified.put(url,hit);await normal.delete(url);reuse?.remember(f);
   return {status:'cached',bytes:f.bytes};
+ }
+ const key=mediaKey(f);
+ for(const other of reuse?.byKey.get(key)??[]){
+  if(other===url)continue;
+  const source=await verified.match(other);
+  if(!source||!await matches(source,f)){reuse.byKey.get(key).delete(other);continue;}
+  // A new response avoids attaching another URL's identity or transport headers.
+  const headers=new Headers();const type=source.headers.get('content-type');if(type)headers.set('content-type',type);
+  await verified.put(url,new Response(await source.arrayBuffer(),{status:200,headers}));
+  await normal.delete(url);reuse.remember(f);
+  return {status:'cached',bytes:f.bytes,reused:true};
  }
  const res=await fetch(new Request(url,{cache:'no-cache',credentials:'same-origin'}));
  if(res.status!==200||!await matches(res,f))throw Error('asset integrity failure: '+f.path);
- await verified.put(url,res);await normal.delete(url);
+ await verified.put(url,res);await normal.delete(url);reuse?.remember(f);
  return {status:'downloaded',bytes:f.bytes};
 }
 async function smartPrefetch(ids){
  const plan=buildSmartPlan(await inventory(),ids);
  const normal=await caches.open(VERSION),verified=await caches.open(PRELOAD);
- let cursor=0,cached=0,downloaded=0,downloadedBytes=0,failed=0;
+ const reuse=await createReuseIndex(verified);
+ let cursor=0,cached=0,downloaded=0,downloadedBytes=0,reusedBytes=0,failed=0;
  // Three concurrent tasks maximum; one automatic job across all clients.
  await Promise.all(Array.from({length:Math.min(3,plan.files.length)},async()=>{
   for(;;){const i=cursor++;if(i>=plan.files.length)return;
-   try{const r=await fetchVerified(plan.files[i],normal,verified);if(r.status==='cached')cached++;else{downloaded++;downloadedBytes+=r.bytes}}
+   try{const r=await fetchVerified(plan.files[i],normal,verified,reuse);if(r.reused)reusedBytes+=r.bytes;if(r.status==='cached')cached++;else{downloaded++;downloadedBytes+=r.bytes}}
    catch{failed++}
   }
  }));
- return {status:failed?'partial':'ok',packages:plan.packages,planned:plan.files.length,plannedBytes:plan.bytes,cached,downloaded,downloadedBytes,failed};
+ return {status:failed?'partial':'ok',packages:plan.packages,planned:plan.files.length,plannedBytes:plan.bytes,cached,downloaded,downloadedBytes,reusedBytes,failed};
 }
 
 const MANUAL_LIMIT=Object.freeze({files:24,bytes:12*1024*1024});
@@ -112,15 +150,16 @@ function publicLibraryState(s,status='ok',extra={}){
 async function libraryBatch(id='library'){
  const before=await libraryStatus(id),selected=selectLibraryBatch(before.missing);
  const normal=await caches.open(VERSION),verified=await caches.open(PRELOAD);
- let cursor=0,failed=0,downloadedBytes=0,quota=false;
+ const reuse=await createReuseIndex(verified);
+ let cursor=0,failed=0,downloadedBytes=0,reusedBytes=0,quota=false;
  await Promise.all(Array.from({length:Math.min(3,selected.length)},async()=>{
   for(;;){if(quota)return;const i=cursor++;if(i>=selected.length)return;
-   try{const r=await fetchVerified(selected[i],normal,verified);if(r.status==='downloaded')downloadedBytes+=r.bytes}
+   try{const r=await fetchVerified(selected[i],normal,verified,reuse);if(r.reused)reusedBytes+=r.bytes;if(r.status==='downloaded')downloadedBytes+=r.bytes}
    catch(e){failed++;if(e?.name==='QuotaExceededError')quota=true;}
   }
  }));
  const after=await libraryStatus(id);
- return publicLibraryState(after,quota?'quota':failed?'partial':'ok',{failed,downloadedBytes});
+ return publicLibraryState(after,quota?'quota':failed?'partial':'ok',{failed,downloadedBytes,reusedBytes});
 }
 
 // Safari sometimes requests byte ranges for WAV files. Serve a valid single range
@@ -139,6 +178,17 @@ const ownURL=u=>new URL(u,location).href.startsWith(SCOPE.href);
 const hash=async response=>{const bytes=await response.clone().arrayBuffer();return {bytes:bytes.byteLength,sha256:Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),x=>x.toString(16).padStart(2,'0')).join('')}};
 async function matches(response,expected){if(!response?.ok||!expected)return false;const actual=await hash(response);return actual.bytes===expected.bytes&&actual.sha256===expected.sha256}
 async function limited(items,fn){let i=0;await Promise.all(Array.from({length:Math.min(4,items.length)},async()=>{for(;;){const n=i++;if(n>=items.length)return;await fn(items[n])}}))}
+// Legacy unscoped cache names were shared across app scopes on an origin.
+// Only migrate pinned, exact-scope legacy generations. Do not delete them automatically.
+function isScopedGeneration(name){return name.startsWith(CACHE_PREFIX)}
+async function previousGenerations(){
+ const names=await caches.keys(),legacyVerified=new Set();
+ for(const name of names){
+  if(!name.startsWith('mindlab6-sw-')||name.startsWith('mindlab6-sw-scope:')||!name.endsWith('-verified'))continue;
+  const c=await caches.open(name);if(await c.match(PIN))legacyVerified.add(name);
+ }
+ return names.filter(name=>name!==VERSION&&name!==PRELOAD&&(isScopedGeneration(name)||legacyVerified.has(name)||legacyVerified.has(name+'-verified')));
+}
 self.addEventListener('install',e=>{e.waitUntil((async()=>{
  const c=await caches.open(VERSION),verified=await caches.open(PRELOAD),required=new Set(SHELL.map(u=>new URL(u,location).href));
  // Reinstall from a clean target cache; never touch the previous active generation on failure.
@@ -161,9 +211,9 @@ self.addEventListener('install',e=>{e.waitUntil((async()=>{
   const worldResponse=await fetch(new Request(WORLD_URL,{cache:'reload'}));
   if(worldResponse.status!==404){if(!worldResponse.ok)throw Error('world inventory unavailable');const worlds=validateWorldManifest(await worldResponse.clone().json());for(const w of worlds.worlds)for(const f of w.files){const u=new URL(f.path,SCOPE).href,prev=expected.get(u);if(prev&&(prev.bytes!==f.bytes||prev.sha256!==f.sha256))throw Error('world manifest conflicts with package');expected.set(u,f);}await verified.put(WORLD_PIN,worldResponse);}
   const previous=new Map();
-  for(const k of await caches.keys())if(k.startsWith('mindlab6-sw-')&&k!==VERSION&&k!==PRELOAD){
+  for(const k of await previousGenerations()){
    const cache=await caches.open(k);
-   for(const req of await cache.keys())if(ownURL(req.url)&&req.method==='GET'&&!required.has(req.url)&&req.url!==PIN&&req.url!==WORLD_PIN){const wasVerified=k.endsWith('-verified');if(wasVerified||!previous.has(req.url))previous.set(req.url,{cache,req,wasVerified});}
+   for(const req of await cache.keys())if(ownURL(req.url)&&req.method==='GET'&&!required.has(req.url)&&req.url!==PIN&&req.url!==WORLD_PIN&&(isScopedGeneration(k)||expected.has(req.url))){const wasVerified=k.endsWith('-verified');if(wasVerified||!previous.has(req.url))previous.set(req.url,{cache,req,wasVerified});}
   }
   await limited([...previous.values()],async({cache,req,wasVerified})=>{
    const u=new URL(req.url),entry=expected.get(u.origin+u.pathname);
@@ -183,7 +233,7 @@ self.addEventListener('install',e=>{e.waitUntil((async()=>{
 })())});
 self.addEventListener('activate',e=>{e.waitUntil((async()=>{
  // New generation has already refreshed or verified prior content. Never copy stale bytes here.
- for(const k of await caches.keys())if(k.startsWith('mindlab6-sw-')&&k!==VERSION&&k!==PRELOAD)await caches.delete(k);
+ for(const k of await caches.keys())if(isScopedGeneration(k)&&k!==VERSION&&k!==PRELOAD)await caches.delete(k);
  await self.clients.claim();
 })())});
 self.addEventListener('fetch',e=>{
