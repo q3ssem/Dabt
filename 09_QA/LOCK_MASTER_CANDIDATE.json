@@ -1,0 +1,1860 @@
+{
+  "schema": 1,
+  "family": "pz_lock",
+  "seed": 632910,
+  "generated": 8879,
+  "eligible": 450,
+  "enumerations": 95760,
+  "engineAssertions": 114,
+  "method": "exact enumeration of 5040 nonrepeating codes; all clues necessary, no zero/all-present or 3-exact giveaways; difficulty proxy based on minimum clue count, best subset residual ambiguity, membership ambiguity",
+  "stages": [
+    {
+      "stageId": "pz_lock-01",
+      "layoutId": "LOCK-MASTER-01",
+      "definition": {
+        "puzzleId": "pz_lock",
+        "title": "القفل السري",
+        "levelId": "omega-01",
+        "leader": "ward",
+        "digits": 4,
+        "clues": [
+          {
+            "g": [
+              9,
+              7,
+              5,
+              8
+            ],
+            "fb": [
+              0,
+              2
+            ]
+          },
+          {
+            "g": [
+              4,
+              0,
+              2,
+              9
+            ],
+            "fb": [
+              0,
+              1
+            ]
+          },
+          {
+            "g": [
+              7,
+              1,
+              5,
+              9
+            ],
+            "fb": [
+              0,
+              3
+            ]
+          },
+          {
+            "g": [
+              7,
+              5,
+              6,
+              4
+            ],
+            "fb": [
+              2,
+              1
+            ]
+          }
+        ]
+      },
+      "metrics": {
+        "score": 39.1,
+        "minClues": 4,
+        "curve": [
+          72,
+          4,
+          2,
+          1
+        ],
+        "omission": [
+          2,
+          2,
+          11,
+          41
+        ],
+        "essential": 4,
+        "membershipSets": 1
+      },
+      "classic": {
+        "score": 11.7,
+        "minClues": 2,
+        "essential": 2
+      }
+    },
+    {
+      "stageId": "pz_lock-02",
+      "layoutId": "LOCK-MASTER-02",
+      "definition": {
+        "puzzleId": "pz_lock",
+        "title": "القفل السري",
+        "levelId": "omega-02",
+        "leader": "ward",
+        "digits": 4,
+        "clues": [
+          {
+            "g": [
+              6,
+              9,
+              3,
+              5
+            ],
+            "fb": [
+              2,
+              1
+            ]
+          },
+          {
+            "g": [
+              5,
+              3,
+              0,
+              8
+            ],
+            "fb": [
+              1,
+              1
+            ]
+          },
+          {
+            "g": [
+              5,
+              3,
+              6,
+              7
+            ],
+            "fb": [
+              1,
+              2
+            ]
+          },
+          {
+            "g": [
+              7,
+              6,
+              1,
+              8
+            ],
+            "fb": [
+              1,
+              1
+            ]
+          }
+        ]
+      },
+      "metrics": {
+        "score": 40.2,
+        "minClues": 4,
+        "curve": [
+          72,
+          7,
+          2,
+          1
+        ],
+        "omission": [
+          6,
+          2,
+          2,
+          3
+        ],
+        "essential": 4,
+        "membershipSets": 1
+      },
+      "classic": {
+        "score": 14,
+        "minClues": 2,
+        "essential": 2
+      }
+    },
+    {
+      "stageId": "pz_lock-03",
+      "layoutId": "LOCK-MASTER-03",
+      "definition": {
+        "puzzleId": "pz_lock",
+        "title": "القفل السري",
+        "levelId": "omega-03",
+        "leader": "ward",
+        "digits": 4,
+        "clues": [
+          {
+            "g": [
+              7,
+              1,
+              6,
+              9
+            ],
+            "fb": [
+              2,
+              1
+            ]
+          },
+          {
+            "g": [
+              0,
+              6,
+              5,
+              3
+            ],
+            "fb": [
+              0,
+              2
+            ]
+          },
+          {
+            "g": [
+              2,
+              9,
+              0,
+              3
+            ],
+            "fb": [
+              0,
+              2
+            ]
+          },
+          {
+            "g": [
+              1,
+              9,
+              5,
+              3
+            ],
+            "fb": [
+              1,
+              1
+            ]
+          }
+        ]
+      },
+      "metrics": {
+        "score": 42.2,
+        "minClues": 4,
+        "curve": [
+          72,
+          7,
+          2,
+          1
+        ],
+        "omission": [
+          16,
+          2,
+          2,
+          5
+        ],
+        "essential": 4,
+        "membershipSets": 2
+      },
+      "classic": {
+        "score": 28,
+        "minClues": 2,
+        "essential": 2
+      }
+    },
+    {
+      "stageId": "pz_lock-05",
+      "layoutId": "LOCK-MASTER-04",
+      "definition": {
+        "puzzleId": "pz_lock",
+        "title": "القفل السري",
+        "levelId": "omega-05",
+        "leader": "ward",
+        "digits": 4,
+        "clues": [
+          {
+            "g": [
+              2,
+              4,
+              9,
+              3
+            ],
+            "fb": [
+              0,
+              2
+            ]
+          },
+          {
+            "g": [
+              9,
+              6,
+              7,
+              0
+            ],
+            "fb": [
+              0,
+              2
+            ]
+          },
+          {
+            "g": [
+              3,
+              7,
+              5,
+              6
+            ],
+            "fb": [
+              0,
+              3
+            ]
+          },
+          {
+            "g": [
+              9,
+              5,
+              0,
+              7
+            ],
+            "fb": [
+              0,
+              3
+            ]
+          }
+        ]
+      },
+      "metrics": {
+        "score": 44.2,
+        "minClues": 4,
+        "curve": [
+          264,
+          16,
+          2,
+          1
+        ],
+        "omission": [
+          3,
+          2,
+          24,
+          12
+        ],
+        "essential": 4,
+        "membershipSets": 1
+      },
+      "classic": {
+        "score": 37.5,
+        "minClues": 3,
+        "essential": 3
+      }
+    },
+    {
+      "stageId": "pz_lock-06",
+      "layoutId": "LOCK-MASTER-05",
+      "definition": {
+        "puzzleId": "pz_lock",
+        "title": "القفل السري",
+        "levelId": "omega-06",
+        "leader": "ward",
+        "digits": 4,
+        "clues": [
+          {
+            "g": [
+              7,
+              6,
+              3,
+              0
+            ],
+            "fb": [
+              0,
+              2
+            ]
+          },
+          {
+            "g": [
+              5,
+              1,
+              9,
+              6
+            ],
+            "fb": [
+              2,
+              0
+            ]
+          },
+          {
+            "g": [
+              5,
+              9,
+              4,
+              3
+            ],
+            "fb": [
+              0,
+              2
+            ]
+          },
+          {
+            "g": [
+              3,
+              4,
+              8,
+              6
+            ],
+            "fb": [
+              1,
+              2
+            ]
+          }
+        ]
+      },
+      "metrics": {
+        "score": 46.3,
+        "minClues": 4,
+        "curve": [
+          180,
+          9,
+          3,
+          1
+        ],
+        "omission": [
+          3,
+          15,
+          3,
+          8
+        ],
+        "essential": 4,
+        "membershipSets": 3
+      },
+      "classic": {
+        "score": 41.9,
+        "minClues": 4,
+        "essential": 4
+      }
+    },
+    {
+      "stageId": "pz_lock-07",
+      "layoutId": "LOCK-MASTER-06",
+      "definition": {
+        "puzzleId": "pz_lock",
+        "title": "القفل السري",
+        "levelId": "omega-07",
+        "leader": "ward",
+        "digits": 4,
+        "clues": [
+          {
+            "g": [
+              3,
+              0,
+              7,
+              1
+            ],
+            "fb": [
+              0,
+              3
+            ]
+          },
+          {
+            "g": [
+              0,
+              7,
+              6,
+              3
+            ],
+            "fb": [
+              1,
+              2
+            ]
+          },
+          {
+            "g": [
+              2,
+              4,
+              5,
+              7
+            ],
+            "fb": [
+              0,
+              2
+            ]
+          },
+          {
+            "g": [
+              2,
+              5,
+              8,
+              9
+            ],
+            "fb": [
+              1,
+              0
+            ]
+          }
+        ]
+      },
+      "metrics": {
+        "score": 48.4,
+        "minClues": 4,
+        "curve": [
+          216,
+          32,
+          4,
+          1
+        ],
+        "omission": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "essential": 4,
+        "membershipSets": 2
+      },
+      "classic": {
+        "score": 38.6,
+        "minClues": 3,
+        "essential": 3
+      }
+    },
+    {
+      "stageId": "pz_lock-08",
+      "layoutId": "LOCK-MASTER-07",
+      "definition": {
+        "puzzleId": "pz_lock",
+        "title": "القفل السري",
+        "levelId": "omega-08",
+        "leader": "ward",
+        "digits": 4,
+        "clues": [
+          {
+            "g": [
+              8,
+              1,
+              9,
+              6
+            ],
+            "fb": [
+              1,
+              1
+            ]
+          },
+          {
+            "g": [
+              6,
+              9,
+              4,
+              0
+            ],
+            "fb": [
+              1,
+              1
+            ]
+          },
+          {
+            "g": [
+              4,
+              9,
+              5,
+              8
+            ],
+            "fb": [
+              0,
+              3
+            ]
+          },
+          {
+            "g": [
+              5,
+              7,
+              6,
+              0
+            ],
+            "fb": [
+              0,
+              1
+            ]
+          }
+        ]
+      },
+      "metrics": {
+        "score": 50.5,
+        "minClues": 4,
+        "curve": [
+          264,
+          41,
+          8,
+          1
+        ],
+        "omission": [
+          11,
+          15,
+          22,
+          8
+        ],
+        "essential": 4,
+        "membershipSets": 2
+      },
+      "classic": {
+        "score": 22.8,
+        "minClues": 3,
+        "essential": 3
+      }
+    },
+    {
+      "stageId": "pz_lock-09",
+      "layoutId": "LOCK-MASTER-08",
+      "definition": {
+        "puzzleId": "pz_lock",
+        "title": "القفل السري",
+        "levelId": "omega-09",
+        "leader": "ward",
+        "digits": 4,
+        "clues": [
+          {
+            "g": [
+              8,
+              4,
+              7,
+              3
+            ],
+            "fb": [
+              2,
+              0
+            ]
+          },
+          {
+            "g": [
+              6,
+              3,
+              4,
+              9
+            ],
+            "fb": [
+              0,
+              2
+            ]
+          },
+          {
+            "g": [
+              3,
+              4,
+              1,
+              9
+            ],
+            "fb": [
+              1,
+              1
+            ]
+          },
+          {
+            "g": [
+              4,
+              2,
+              1,
+              3
+            ],
+            "fb": [
+              1,
+              2
+            ]
+          },
+          {
+            "g": [
+              0,
+              9,
+              2,
+              1
+            ],
+            "fb": [
+              0,
+              1
+            ]
+          }
+        ]
+      },
+      "metrics": {
+        "score": 52.7,
+        "minClues": 5,
+        "curve": [
+          180,
+          15,
+          4,
+          2,
+          1
+        ],
+        "omission": [
+          6,
+          2,
+          2,
+          6,
+          4
+        ],
+        "essential": 5,
+        "membershipSets": 1
+      },
+      "classic": {
+        "score": 11,
+        "minClues": 2,
+        "essential": 2
+      }
+    },
+    {
+      "stageId": "pz_lock-10",
+      "layoutId": "LOCK-MASTER-09",
+      "definition": {
+        "puzzleId": "pz_lock",
+        "title": "القفل السري",
+        "levelId": "omega-10",
+        "leader": "ward",
+        "digits": 4,
+        "clues": [
+          {
+            "g": [
+              0,
+              1,
+              7,
+              3
+            ],
+            "fb": [
+              1,
+              2
+            ]
+          },
+          {
+            "g": [
+              6,
+              8,
+              7,
+              3
+            ],
+            "fb": [
+              1,
+              1
+            ]
+          },
+          {
+            "g": [
+              3,
+              9,
+              2,
+              7
+            ],
+            "fb": [
+              0,
+              2
+            ]
+          },
+          {
+            "g": [
+              0,
+              8,
+              4,
+              3
+            ],
+            "fb": [
+              0,
+              1
+            ]
+          },
+          {
+            "g": [
+              1,
+              4,
+              9,
+              6
+            ],
+            "fb": [
+              1,
+              0
+            ]
+          }
+        ]
+      },
+      "metrics": {
+        "score": 54.8,
+        "minClues": 5,
+        "curve": [
+          216,
+          25,
+          6,
+          2,
+          1
+        ],
+        "omission": [
+          3,
+          3,
+          2,
+          3,
+          2
+        ],
+        "essential": 5,
+        "membershipSets": 1
+      },
+      "classic": {
+        "score": 39.6,
+        "minClues": 3,
+        "essential": 3
+      }
+    },
+    {
+      "stageId": "pz_lock-11",
+      "layoutId": "LOCK-MASTER-10",
+      "definition": {
+        "puzzleId": "pz_lock",
+        "title": "القفل السري",
+        "levelId": "omega-11",
+        "leader": "ward",
+        "digits": 4,
+        "clues": [
+          {
+            "g": [
+              9,
+              2,
+              3,
+              0
+            ],
+            "fb": [
+              0,
+              2
+            ]
+          },
+          {
+            "g": [
+              7,
+              5,
+              6,
+              2
+            ],
+            "fb": [
+              1,
+              0
+            ]
+          },
+          {
+            "g": [
+              2,
+              6,
+              0,
+              3
+            ],
+            "fb": [
+              0,
+              2
+            ]
+          },
+          {
+            "g": [
+              3,
+              9,
+              8,
+              4
+            ],
+            "fb": [
+              0,
+              3
+            ]
+          },
+          {
+            "g": [
+              2,
+              6,
+              7,
+              9
+            ],
+            "fb": [
+              0,
+              1
+            ]
+          }
+        ]
+      },
+      "metrics": {
+        "score": 57,
+        "minClues": 5,
+        "curve": [
+          264,
+          44,
+          9,
+          2,
+          1
+        ],
+        "omission": [
+          4,
+          2,
+          3,
+          24,
+          3
+        ],
+        "essential": 5,
+        "membershipSets": 1
+      },
+      "classic": {
+        "score": 35,
+        "minClues": 3,
+        "essential": 3
+      }
+    },
+    {
+      "stageId": "pz_lock-12",
+      "layoutId": "LOCK-MASTER-11",
+      "definition": {
+        "puzzleId": "pz_lock",
+        "title": "القفل السري",
+        "levelId": "omega-12",
+        "leader": "ward",
+        "digits": 4,
+        "clues": [
+          {
+            "g": [
+              7,
+              9,
+              3,
+              5
+            ],
+            "fb": [
+              1,
+              1
+            ]
+          },
+          {
+            "g": [
+              7,
+              3,
+              6,
+              4
+            ],
+            "fb": [
+              0,
+              3
+            ]
+          },
+          {
+            "g": [
+              8,
+              7,
+              2,
+              4
+            ],
+            "fb": [
+              0,
+              2
+            ]
+          },
+          {
+            "g": [
+              2,
+              7,
+              9,
+              6
+            ],
+            "fb": [
+              0,
+              2
+            ]
+          },
+          {
+            "g": [
+              0,
+              4,
+              3,
+              7
+            ],
+            "fb": [
+              1,
+              1
+            ]
+          }
+        ]
+      },
+      "metrics": {
+        "score": 59,
+        "minClues": 5,
+        "curve": [
+          264,
+          41,
+          10,
+          2,
+          1
+        ],
+        "omission": [
+          10,
+          7,
+          2,
+          2,
+          3
+        ],
+        "essential": 5,
+        "membershipSets": 2
+      },
+      "classic": {
+        "score": 46.6,
+        "minClues": 4,
+        "essential": 4
+      }
+    },
+    {
+      "stageId": "pz_lock-13",
+      "layoutId": "LOCK-MASTER-12",
+      "definition": {
+        "puzzleId": "pz_lock",
+        "title": "القفل السري",
+        "levelId": "omega-13",
+        "leader": "ward",
+        "digits": 4,
+        "clues": [
+          {
+            "g": [
+              1,
+              5,
+              9,
+              3
+            ],
+            "fb": [
+              0,
+              2
+            ]
+          },
+          {
+            "g": [
+              0,
+              5,
+              4,
+              2
+            ],
+            "fb": [
+              1,
+              1
+            ]
+          },
+          {
+            "g": [
+              6,
+              1,
+              7,
+              5
+            ],
+            "fb": [
+              1,
+              1
+            ]
+          },
+          {
+            "g": [
+              5,
+              3,
+              7,
+              6
+            ],
+            "fb": [
+              1,
+              0
+            ]
+          },
+          {
+            "g": [
+              6,
+              0,
+              9,
+              4
+            ],
+            "fb": [
+              0,
+              1
+            ]
+          }
+        ]
+      },
+      "metrics": {
+        "score": 61.1,
+        "minClues": 5,
+        "curve": [
+          480,
+          66,
+          10,
+          2,
+          1
+        ],
+        "omission": [
+          3,
+          10,
+          6,
+          7,
+          2
+        ],
+        "essential": 5,
+        "membershipSets": 2
+      },
+      "classic": {
+        "score": 45.8,
+        "minClues": 4,
+        "essential": 4
+      }
+    },
+    {
+      "stageId": "pz_lock-14",
+      "layoutId": "LOCK-MASTER-13",
+      "definition": {
+        "puzzleId": "pz_lock",
+        "title": "القفل السري",
+        "levelId": "omega-14",
+        "leader": "ward",
+        "digits": 4,
+        "clues": [
+          {
+            "g": [
+              3,
+              7,
+              1,
+              4
+            ],
+            "fb": [
+              0,
+              1
+            ]
+          },
+          {
+            "g": [
+              7,
+              8,
+              5,
+              3
+            ],
+            "fb": [
+              1,
+              1
+            ]
+          },
+          {
+            "g": [
+              9,
+              3,
+              7,
+              8
+            ],
+            "fb": [
+              1,
+              1
+            ]
+          },
+          {
+            "g": [
+              2,
+              6,
+              9,
+              7
+            ],
+            "fb": [
+              0,
+              2
+            ]
+          },
+          {
+            "g": [
+              3,
+              2,
+              4,
+              7
+            ],
+            "fb": [
+              1,
+              1
+            ]
+          }
+        ]
+      },
+      "metrics": {
+        "score": 63.2,
+        "minClues": 5,
+        "curve": [
+          720,
+          92,
+          8,
+          2,
+          1
+        ],
+        "omission": [
+          2,
+          10,
+          7,
+          2,
+          9
+        ],
+        "essential": 5,
+        "membershipSets": 3
+      },
+      "classic": {
+        "score": 51.9,
+        "minClues": 5,
+        "essential": 5
+      }
+    },
+    {
+      "stageId": "pz_lock-15",
+      "layoutId": "LOCK-MASTER-14",
+      "definition": {
+        "puzzleId": "pz_lock",
+        "title": "القفل السري",
+        "levelId": "omega-15",
+        "leader": "ward",
+        "digits": 4,
+        "clues": [
+          {
+            "g": [
+              3,
+              6,
+              1,
+              5
+            ],
+            "fb": [
+              0,
+              2
+            ]
+          },
+          {
+            "g": [
+              4,
+              5,
+              6,
+              3
+            ],
+            "fb": [
+              1,
+              2
+            ]
+          },
+          {
+            "g": [
+              7,
+              3,
+              6,
+              8
+            ],
+            "fb": [
+              0,
+              2
+            ]
+          },
+          {
+            "g": [
+              5,
+              1,
+              0,
+              3
+            ],
+            "fb": [
+              1,
+              0
+            ]
+          },
+          {
+            "g": [
+              9,
+              3,
+              0,
+              5
+            ],
+            "fb": [
+              0,
+              1
+            ]
+          },
+          {
+            "g": [
+              6,
+              0,
+              4,
+              8
+            ],
+            "fb": [
+              1,
+              1
+            ]
+          }
+        ]
+      },
+      "metrics": {
+        "score": 65.2,
+        "minClues": 6,
+        "curve": [
+          216,
+          20,
+          6,
+          3,
+          2,
+          1
+        ],
+        "omission": [
+          2,
+          3,
+          2,
+          2,
+          2,
+          2
+        ],
+        "essential": 6,
+        "membershipSets": 2
+      },
+      "classic": {
+        "score": 58.1,
+        "minClues": 5,
+        "essential": 5
+      }
+    },
+    {
+      "stageId": "pz_lock-16",
+      "layoutId": "LOCK-MASTER-15",
+      "definition": {
+        "puzzleId": "pz_lock",
+        "title": "القفل السري",
+        "levelId": "omega-16",
+        "leader": "ward",
+        "digits": 4,
+        "clues": [
+          {
+            "g": [
+              9,
+              1,
+              5,
+              2
+            ],
+            "fb": [
+              0,
+              1
+            ]
+          },
+          {
+            "g": [
+              2,
+              9,
+              7,
+              4
+            ],
+            "fb": [
+              0,
+              1
+            ]
+          },
+          {
+            "g": [
+              9,
+              2,
+              4,
+              7
+            ],
+            "fb": [
+              0,
+              1
+            ]
+          },
+          {
+            "g": [
+              9,
+              1,
+              5,
+              7
+            ],
+            "fb": [
+              0,
+              1
+            ]
+          },
+          {
+            "g": [
+              3,
+              4,
+              6,
+              7
+            ],
+            "fb": [
+              0,
+              3
+            ]
+          },
+          {
+            "g": [
+              1,
+              3,
+              0,
+              9
+            ],
+            "fb": [
+              1,
+              1
+            ]
+          }
+        ]
+      },
+      "metrics": {
+        "score": 67.4,
+        "minClues": 6,
+        "curve": [
+          264,
+          36,
+          10,
+          5,
+          3,
+          1
+        ],
+        "omission": [
+          3,
+          3,
+          3,
+          3,
+          27,
+          5
+        ],
+        "essential": 6,
+        "membershipSets": 1
+      },
+      "classic": {
+        "score": 53.4,
+        "minClues": 5,
+        "essential": 5
+      }
+    },
+    {
+      "stageId": "pz_lock-17",
+      "layoutId": "LOCK-MASTER-16",
+      "definition": {
+        "puzzleId": "pz_lock",
+        "title": "القفل السري",
+        "levelId": "omega-17",
+        "leader": "ward",
+        "digits": 4,
+        "clues": [
+          {
+            "g": [
+              3,
+              8,
+              6,
+              0
+            ],
+            "fb": [
+              0,
+              2
+            ]
+          },
+          {
+            "g": [
+              6,
+              0,
+              4,
+              7
+            ],
+            "fb": [
+              1,
+              0
+            ]
+          },
+          {
+            "g": [
+              4,
+              7,
+              8,
+              6
+            ],
+            "fb": [
+              0,
+              2
+            ]
+          },
+          {
+            "g": [
+              2,
+              1,
+              9,
+              6
+            ],
+            "fb": [
+              0,
+              1
+            ]
+          },
+          {
+            "g": [
+              5,
+              3,
+              7,
+              8
+            ],
+            "fb": [
+              1,
+              1
+            ]
+          },
+          {
+            "g": [
+              9,
+              4,
+              0,
+              6
+            ],
+            "fb": [
+              0,
+              2
+            ]
+          }
+        ]
+      },
+      "metrics": {
+        "score": 69.5,
+        "minClues": 6,
+        "curve": [
+          480,
+          66,
+          14,
+          5,
+          2,
+          1
+        ],
+        "omission": [
+          3,
+          8,
+          3,
+          3,
+          2,
+          3
+        ],
+        "essential": 6,
+        "membershipSets": 1
+      },
+      "classic": {
+        "score": 47.4,
+        "minClues": 4,
+        "essential": 4
+      }
+    },
+    {
+      "stageId": "pz_lock-18",
+      "layoutId": "LOCK-MASTER-17",
+      "definition": {
+        "puzzleId": "pz_lock",
+        "title": "القفل السري",
+        "levelId": "omega-18",
+        "leader": "ward",
+        "digits": 4,
+        "clues": [
+          {
+            "g": [
+              2,
+              3,
+              7,
+              9
+            ],
+            "fb": [
+              0,
+              1
+            ]
+          },
+          {
+            "g": [
+              5,
+              6,
+              7,
+              1
+            ],
+            "fb": [
+              0,
+              2
+            ]
+          },
+          {
+            "g": [
+              4,
+              8,
+              6,
+              3
+            ],
+            "fb": [
+              0,
+              1
+            ]
+          },
+          {
+            "g": [
+              8,
+              1,
+              9,
+              6
+            ],
+            "fb": [
+              0,
+              2
+            ]
+          },
+          {
+            "g": [
+              2,
+              8,
+              6,
+              1
+            ],
+            "fb": [
+              0,
+              2
+            ]
+          },
+          {
+            "g": [
+              6,
+              9,
+              0,
+              2
+            ],
+            "fb": [
+              1,
+              0
+            ]
+          }
+        ]
+      },
+      "metrics": {
+        "score": 71.6,
+        "minClues": 6,
+        "curve": [
+          480,
+          126,
+          28,
+          4,
+          2,
+          1
+        ],
+        "omission": [
+          2,
+          3,
+          7,
+          8,
+          4,
+          5
+        ],
+        "essential": 6,
+        "membershipSets": 1
+      },
+      "classic": {
+        "score": 45.8,
+        "minClues": 4,
+        "essential": 4
+      }
+    },
+    {
+      "stageId": "pz_lock-19",
+      "layoutId": "LOCK-MASTER-18",
+      "definition": {
+        "puzzleId": "pz_lock",
+        "title": "القفل السري",
+        "levelId": "omega-19",
+        "leader": "ward",
+        "digits": 4,
+        "clues": [
+          {
+            "g": [
+              9,
+              3,
+              5,
+              1
+            ],
+            "fb": [
+              0,
+              1
+            ]
+          },
+          {
+            "g": [
+              0,
+              8,
+              1,
+              2
+            ],
+            "fb": [
+              1,
+              0
+            ]
+          },
+          {
+            "g": [
+              6,
+              8,
+              2,
+              3
+            ],
+            "fb": [
+              0,
+              1
+            ]
+          },
+          {
+            "g": [
+              1,
+              7,
+              9,
+              8
+            ],
+            "fb": [
+              0,
+              1
+            ]
+          },
+          {
+            "g": [
+              3,
+              5,
+              8,
+              1
+            ],
+            "fb": [
+              0,
+              1
+            ]
+          },
+          {
+            "g": [
+              8,
+              0,
+              3,
+              1
+            ],
+            "fb": [
+              0,
+              1
+            ]
+          }
+        ]
+      },
+      "metrics": {
+        "score": 73.7,
+        "minClues": 6,
+        "curve": [
+          480,
+          126,
+          34,
+          10,
+          2,
+          1
+        ],
+        "omission": [
+          5,
+          8,
+          2,
+          8,
+          7,
+          3
+        ],
+        "essential": 6,
+        "membershipSets": 1
+      },
+      "classic": {
+        "score": 51.1,
+        "minClues": 4,
+        "essential": 4
+      }
+    },
+    {
+      "stageId": "pz_lock-20",
+      "layoutId": "LOCK-MASTER-19",
+      "definition": {
+        "puzzleId": "pz_lock",
+        "title": "القفل السري",
+        "levelId": "deep-01",
+        "leader": "ward",
+        "digits": 4,
+        "clues": [
+          {
+            "g": [
+              3,
+              0,
+              5,
+              2
+            ],
+            "fb": [
+              1,
+              1
+            ]
+          },
+          {
+            "g": [
+              9,
+              4,
+              8,
+              1
+            ],
+            "fb": [
+              0,
+              2
+            ]
+          },
+          {
+            "g": [
+              8,
+              5,
+              2,
+              3
+            ],
+            "fb": [
+              0,
+              1
+            ]
+          },
+          {
+            "g": [
+              8,
+              3,
+              4,
+              6
+            ],
+            "fb": [
+              0,
+              1
+            ]
+          },
+          {
+            "g": [
+              9,
+              3,
+              6,
+              4
+            ],
+            "fb": [
+              0,
+              1
+            ]
+          },
+          {
+            "g": [
+              7,
+              6,
+              5,
+              1
+            ],
+            "fb": [
+              0,
+              1
+            ]
+          }
+        ]
+      },
+      "metrics": {
+        "score": 75.8,
+        "minClues": 6,
+        "curve": [
+          720,
+          168,
+          35,
+          10,
+          3,
+          1
+        ],
+        "omission": [
+          7,
+          5,
+          3,
+          6,
+          8,
+          3
+        ],
+        "essential": 6,
+        "membershipSets": 1
+      },
+      "classic": {
+        "score": 70.1,
+        "minClues": 6,
+        "essential": 6
+      }
+    }
+  ]
+}
