@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import {bridgeGeometry,createSurfaceMotion,createCardBridge,motionSummary} from '../03_APPLICATION/ui/efficiency.js';
+assert.deepEqual(bridgeGeometry({left:0,top:0,width:100,height:80},{left:20,top:100,width:60,height:40}),{x:0,y:80,scale:.5});
+assert.equal(bridgeGeometry({left:0,top:0,width:0,height:10},{left:1,top:2,width:3,height:4}),null);
+let cancelled=0,played=0,reduced=false;
+const n={isConnected:true,hidden:false,animate(){played++;return {cancel(){cancelled++}}}};
+const motion=createSurfaceMotion({reduced:()=>reduced});motion.enter(n);motion.enter(n);assert.equal(played,2);assert.equal(cancelled,1);reduced=true;motion.enter(n);assert.equal(played,2);assert.equal(cancelled,2);
+const bridge=createCardBridge({}, {reduced:()=>true});assert.equal(bridge.capture(n),null);assert.equal(bridge.play({},n),false);
+assert.deepEqual(motionSummary([{kind:'route',ms:10},{kind:'route',ms:40},{kind:'route',ms:20},{kind:'puzzle',ms:500}]),{route:{count:3,p50:20,p95:40},puzzle:{count:1,p50:500,p95:500}});
+console.log(JSON.stringify({bridgeGeometry:'PASS',reducedMotion:'PASS',surfaceCancellation:'PASS',aggregateTiming:'PASS'}));

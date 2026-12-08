@@ -17,6 +17,7 @@ const identityMigration=migrateLegacyIds(storage);
 const progress=new Progress(storage);const record=progress.record.bind(progress);progress.record=(id,engine)=>BLOCKED.has(id)?false:record(id,engine);
 import {athranAudio} from './production/audio-adapter.mjs';
 import {bindWorldSound} from '../../03_APPLICATION/world-sound.js';
+import {createSurfaceMotion} from '../../03_APPLICATION/ui/efficiency.js';
 import {createRouteGate} from '../../03_APPLICATION/route-gate.js';
 import {attachSkin} from './production/art-skin.mjs';
 let detachSkin=()=>{};
@@ -42,6 +43,8 @@ for(const n of ['20','21','22'])ENTRY['ml10_'+n]={id:'pz_ml10_'+n,load:async()=>
 const STYLE={B01:[W+'B01/03_SOURCE_CODE/HOST_FIXTURE/style.css'],B02:[W+'B02/03_SOURCE_CODE/qa.css'],B03:['styles/b03-lab.css'],B04:['styles/b04-lab.css',W+'B04/03_SOURCE_CODE/character-view.css',W+'B04/03_SOURCE_CODE/polish.css','production/art-skin.css'],B06:[W+'B06/03_SOURCE_CODE/touch.css'],B07:['production/production.css'],B05:[W+'B05/character.css','production/production.css'],B08:[W+'B08/src/character.css','production/production.css']};
 let styleLinks=[],cancelStyles=()=>{};
 const gate=createRouteGate();
+const motion=createSurfaceMotion({reduced:()=>document.documentElement.dataset.motion==='reduce'||window.matchMedia?.('(prefers-reduced-motion: reduce)').matches});let catalogTop=0,lastStation=null;
+scope.add(()=>motion.cancel());scope.listen(document,'visibilitychange',()=>{if(document.hidden)motion.cancel()});
 function clearStyles(){cancelStyles();cancelStyles=()=>{};for(const l of styleLinks)l.remove();styleLinks=[]}
 function useStyles(batch){
  clearStyles();const finishers=[];
@@ -66,13 +69,13 @@ function render(){
   const gate=s.id==='ml10_25'?'المحطة 25: مواصفة الشهادة المستقلة غير محسومة؛ لا تقدم ولا مكافأة.':!ENTRY[s.id]?GATE[s.batch]:null;
   const t=document.createElement('span');t.append(document.createTextNode(`${i+1}. ${s.name}`));const sm=document.createElement('small');sm.textContent=gate?'المحطة غير متاحة في هذه المعاينة':'محطة من الرحلة';t.append(document.createElement('br'),sm);
   const badge=document.createElement('span');badge.className='badge'+(gate?' gate':ENTRY[s.id]&&won.has(ENTRY[s.id].id)?' done':'');badge.textContent=gate?'بوابة':won.has(ENTRY[s.id].id)?'مكتملة':'متاحة';
-  b.append(t,badge);if(gate)b.disabled=true;else b.onclick=()=>{location.hash='#station/'+s.id};li.append(b);list.append(li)});
+  b.append(t,badge);if(gate)b.disabled=true;else b.onclick=()=>{catalogTop=window.scrollY;lastStation=s.id;location.hash='#station/'+s.id};li.append(b);list.append(li)});
 }
-function releaseStation(){detachSkin();detachSkin=()=>{};try{host.close()}finally{clearStyles();runtime.replaceChildren()}}
+function releaseStation(){motion.cancel();detachSkin();detachSkin=()=>{};try{host.close()}finally{clearStyles();runtime.replaceChildren()}}
 async function route(){
  const ticket=gate.begin(),m=/^#station\/(ml10_\d\d)$/.exec(location.hash);
  try{releaseStation()}catch(error){console.error('station cleanup failed',error);runtime.textContent='تعذر تنظيف المحطة السابقة.';return}
- if(!m||!ENTRY[m[1]]){document.querySelector('#play').hidden=true;document.querySelector('#list').hidden=false;render();return}
+ if(!m||!ENTRY[m[1]]){document.querySelector('#play').hidden=true;document.querySelector('#list').hidden=false;render();if(lastStation){window.scrollTo(0,catalogTop);document.querySelector('[data-station="'+lastStation+'"]')?.focus({preventScroll:true});motion.enter(document.querySelector('#list'));}return}
  document.querySelector('#list').hidden=true;document.querySelector('#play').hidden=false;
  const station=stations.find(s=>s.id===m[1]);if(!station){runtime.textContent='المحطة غير متاحة.';return}
  runtime.textContent='تحميل المحطة…';
@@ -80,7 +83,7 @@ async function route(){
   const styled=await useStyles(station.batch);if(!gate.current(ticket))return;
   if(!styled)throw Error('station styles unavailable');runtime.replaceChildren();
   const opened=await host.open(ENTRY[m[1]].id,runtime);if(!opened||!gate.current(ticket))return;
-  const releaseSkin=attachSkin(m[1],runtime),releaseChoices=installChoiceControls(runtime);detachSkin=()=>{releaseChoices();releaseSkin()};
+  const releaseSkin=attachSkin(m[1],runtime),releaseChoices=installChoiceControls(runtime);detachSkin=()=>{releaseChoices();releaseSkin()};motion.enter(runtime);
  }catch(err){if(!gate.current(ticket))return;console.error('station open failed',err);try{releaseStation()}catch(cleanup){console.error('station cleanup failed',cleanup)}runtime.textContent='تعذر فتح المحطة.'}
 }
 document.querySelector('#close').onclick=()=>{location.hash=''};

@@ -221,3 +221,14 @@ html[data-contrast=high] .cr-shell[data-cr-view=library]:not(.playing-puzzle) na
 html[data-contrast=high] .cr-shell[data-cr-view=library]:not(.playing-puzzle) nav[aria-label="التنقل الرئيسي"]>button[aria-current=page]{background:var(--cr-active);color:#fff}
 html[data-motion=reduce] .cr-shell nav::before{transition:none!important}
 @media(prefers-reduced-motion:reduce){.cr-shell nav::before{transition:none!important}.cr-shell[data-cr-view=library]:not(.playing-puzzle) :is(.cr-card,.cr-puzzle-card,.cr-resume,.chapter,.search-item):active{transform:none}}
+
+
+/* R05.1 shared visual language across catalogues, never transform active boards. */
+.cr-card-bridge{position:fixed;z-index:1000;display:grid;place-items:center;text-align:center;pointer-events:none;overflow:hidden;border-radius:18px;background:var(--cr-surface,#fff9ed);color:var(--cr-ink,#40382e);border:1px solid var(--cr-line,#d8c9ae);font:700 16px system-ui;transform-origin:center;box-shadow:0 6px 18px #35291d16}
+.cr-shell[data-cr-view=landing] .tile,.cr-shell[data-cr-view=brain] .game,.cr-shell[data-cr-view=sea] #catalog details,.cr-shell[data-cr-view=athran] #list .stations button{border-radius:17px;box-shadow:0 2px 6px #49372708}
+.cr-shell[data-cr-view=brain] .game,.cr-shell[data-cr-view=landing] :is(.tile,.puzzle),.cr-shell[data-cr-view=sea] #catalog button,.cr-shell[data-cr-view=athran] #list .stations button:not(:disabled){transition:transform 120ms cubic-bezier(.22,.72,.25,1),background-color 140ms,border-color 140ms;touch-action:manipulation}
+.cr-shell[data-cr-view=brain] .game:active,.cr-shell[data-cr-view=landing] :is(.tile,.puzzle):active,.cr-shell[data-cr-view=sea] #catalog button:active,.cr-shell[data-cr-view=athran] #list .stations button:not(:disabled):active{transform:scale(.985)}
+.cr-shell[data-cr-view=brain] main>header,.cr-shell[data-cr-view=landing] main>header{border-radius:20px}
+html[data-motion=reduce] .cr-card-bridge{display:none!important}
+html[data-motion=reduce] .cr-shell :is(.tile,.puzzle,.game,#catalog button,#list .stations button){transform:none!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){.cr-card-bridge{display:none!important}.cr-shell :is(.tile,.puzzle,.game,#catalog button,#list .stations button){transform:none!important;transition:none!important}}

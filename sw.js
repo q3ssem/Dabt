@@ -7,7 +7,7 @@
 // R02: verify or refresh cached runtime resources before activation; preserve the old worker on failure.
 const SCOPE=new URL(self.registration.scope);
 const CACHE_PREFIX='mindlab6-sw-scope:'+encodeURIComponent(SCOPE.pathname)+':';
-const VERSION=CACHE_PREFIX+'crystal-iii-smart-preload-r03-5-storage-r04-2-liquid-r05-0';
+const VERSION=CACHE_PREFIX+'crystal-iii-smart-preload-r03-5-storage-r04-2-liquid-r05-1';
 const SHELL=["./03_APPLICATION/ui/offline-library.js","./03_APPLICATION/ui/stage-gate.js","./03_APPLICATION/ui/choice-controls.js","./03_APPLICATION/ui/stage-policy.js","./03_APPLICATION/ui/completion.js","./03_APPLICATION/ui/polish-sound.js","./02_CORE/tone.js","./manifest.webmanifest","./03_APPLICATION/ui/app-icon.svg","./03_APPLICATION/ui/runtime-fit.js","./","./index.html","./03_APPLICATION/index.html","./03_APPLICATION/app.js","./03_APPLICATION/style.css","./03_APPLICATION/shell-polish.css","./03_APPLICATION/ui/tokens.css","./03_APPLICATION/ui/components.css","./03_APPLICATION/ui/crystal.css","./03_APPLICATION/ui/components.js","./03_APPLICATION/ui/icons.js","./03_APPLICATION/ui/efficiency.js","./03_APPLICATION/titan-integration.js","./03_APPLICATION/library-sound.js","./03_APPLICATION/world-display.js","./03_APPLICATION/restore-transaction.js","./03_APPLICATION/restore-gate.js","./03_APPLICATION/navigation.js","./03_APPLICATION/presentation.js","./03_APPLICATION/i18n-catalog.js","./03_APPLICATION/content/routes.json","./03_APPLICATION/content/presentation.json","./02_CORE/settings.js","./02_CORE/text-settings.js","./02_CORE/i18n.js","./02_CORE/player-experience.js","./02_CORE/self-check.js","./02_CORE/backup.js","./02_CORE/save-guard.js","./02_CORE/verified-import.js","./02_CORE/registry.js","./02_CORE/host.js","./02_CORE/scope.js","./02_CORE/audio.js","./02_CORE/save.js","./02_CORE/station-context.js","./02_CORE/progress.js","./04_PUZZLES/PUZZLE_REGISTRY.json","./04_PUZZLES/PACKAGE_MANIFESTS.json","./04_PUZZLES/dragonwar1/register.mjs","./NEUROGENESIS/results.mjs","./NEUROGENESIS/index.html","./ATHRAN/regenesis/index.html","./ATHRAN/regenesis/app.mjs","./SEVEN_SEAS/07_LAB/seven-seas-host/index.html","./SEVEN_SEAS/07_LAB/seven-seas-host/lab.js","./03_APPLICATION/ui/stage-strip.js"];
 // Upgrade must not carry stale code or art into a new manifest generation.
 
@@ -46,7 +46,7 @@ function buildSmartPlan(inventory,ids,limit=AUTO_LIMIT){
  return {files:list,bytes,packages:selected.map(p=>p.id)};
 }
 
-let inventoryPromise=null,autoJob=null,manualJob=null,storageJob=null;
+let inventoryPromise=null,autoJob=null,manualJob=null,storageJob=null,autoOwner=null,autoAbort=null;
 function inventory(){
  if(!inventoryPromise)inventoryPromise=caches.open(PRELOAD).then(c=>c.match(PIN)).then(r=>{if(!r)throw Error('inventory missing');return r.json()}).then(m=>{if(m.count!==85||m.packages?.length!==85)throw Error('inventory invalid');return m}).catch(e=>{inventoryPromise=null;throw e});
  return inventoryPromise;
@@ -92,16 +92,18 @@ async function createReuseIndex(verified){
  if(world)for(const w of validateWorldManifest(await world.json()).worlds)files.push(...w.files);
  return reuseIndex(files,new Set((await verified.keys()).map(r=>r.url)));
 }
-async function fetchVerified(f,normal,verified,reuse){
+async function fetchVerified(f,normal,verified,reuse,signal){
+ signal?.throwIfAborted();
  const key=mediaKey(f);
- if(!reuse||!key)return fetchVerifiedOne(f,normal,verified,reuse);
+ if(!reuse||!key)return fetchVerifiedOne(f,normal,verified,reuse,signal);
  // Serialize identical content only; unrelated media and code retain concurrency.
  const prior=reuse.pending.get(key)??Promise.resolve();
- const work=prior.catch(()=>{}).then(()=>fetchVerifiedOne(f,normal,verified,reuse));
+ const work=prior.catch(()=>{}).then(()=>fetchVerifiedOne(f,normal,verified,reuse,signal));
  reuse.pending.set(key,work);
  try{return await work}finally{if(reuse.pending.get(key)===work)reuse.pending.delete(key)}
 }
-async function fetchVerifiedOne(f,normal,verified,reuse){
+async function fetchVerifiedOne(f,normal,verified,reuse,signal){
+ signal?.throwIfAborted();
  const url=new URL(f.path,SCOPE).href;
  const ready=await readVerified(verified,url);
  if(ready&&await matches(ready,f)){await storeVerified(verified,url,f,ready);reuse?.remember(f);return {status:'cached',bytes:f.bytes};}
@@ -128,26 +130,27 @@ async function fetchVerifiedOne(f,normal,verified,reuse){
   await normal.delete(url);reuse.remember(f);
   return {status:'cached',bytes:f.bytes,reused:true};
  }
- const res=await fetch(new Request(url,{cache:'no-cache',credentials:'same-origin'}));
+ signal?.throwIfAborted();
+ const res=await fetch(new Request(url,{cache:'no-cache',credentials:'same-origin',signal}));
  if(res.status!==200||!await matches(res,f))throw Error('asset integrity failure: '+f.path);
  await storeVerified(verified,url,f,res);await normal.delete(url);reuse?.remember(f);
  return {status:'downloaded',bytes:f.bytes};
 }
-async function smartPrefetch(ids){
+async function smartPrefetch(ids,signal){
  const plan=buildSmartPlan(await inventory(),ids);
  const normal=await caches.open(VERSION),verified=await caches.open(PRELOAD);
  const reuse=await createReuseIndex(verified);
  const keys=new Set((await verified.keys()).map(r=>r.url)),needed=new Map();for(const f of plan.files){const key=contentURL(f)??new URL(f.path,SCOPE).href;if(!keys.has(key))needed.set(key,f.bytes);}
  if(!await availableFor([...needed.values()].reduce((n,b)=>n+b,0)))return {status:'quota',packages:plan.packages,planned:plan.files.length,downloaded:0,downloadedBytes:0,failed:0};
  let cursor=0,cached=0,downloaded=0,downloadedBytes=0,reusedBytes=0,failed=0,quota=false;
- // Three concurrent tasks maximum; one automatic job across all clients.
+ // Two concurrent tasks maximum; one automatic job across all clients.
  await Promise.all(Array.from({length:Math.min(2,plan.files.length)},async()=>{
-  for(;;){if(quota)return;const i=cursor++;if(i>=plan.files.length)return;
-   try{const r=await fetchVerified(plan.files[i],normal,verified,reuse);if(r.reused)reusedBytes+=r.bytes;if(r.status==='cached')cached++;else{downloaded++;downloadedBytes+=r.bytes}}
+  for(;;){if(quota||signal?.aborted)return;const i=cursor++;if(i>=plan.files.length)return;
+   try{const r=await fetchVerified(plan.files[i],normal,verified,reuse,signal);if(r.reused)reusedBytes+=r.bytes;if(r.status==='cached')cached++;else{downloaded++;downloadedBytes+=r.bytes}}
    catch(error){failed++;if(error?.name==='QuotaExceededError')quota=true;}
   }
  }));
- return {status:quota?'quota':failed?'partial':'ok',packages:plan.packages,planned:plan.files.length,plannedBytes:plan.bytes,cached,downloaded,downloadedBytes,reusedBytes,failed};
+ return {status:signal?.aborted?'cancelled':quota?'quota':failed?'partial':'ok',packages:plan.packages,planned:plan.files.length,plannedBytes:plan.bytes,cached,downloaded,downloadedBytes,reusedBytes,failed};
 }
 
 const MANUAL_LIMIT=Object.freeze({files:24,bytes:12*1024*1024});
@@ -384,6 +387,7 @@ self.addEventListener('message',e=>{
  const data=e.data,port=e.ports?.[0],reply=value=>{try{port?.postMessage(value)}catch{}};
  // Explicit owner download is paged by the visible app. A closed/suspended page
  // cannot trigger a second batch; previously verified files survive reopening.
+ if(data?.type==='smart-cancel'){if(e.source?.id&&e.source.id===autoOwner)autoAbort?.abort();reply({status:'ok'});return;}
  const group=data?.group??'library';if(group!=='library'&&!WORLD_IDS.has(group))return;
  if(data?.type==='storage-overview'){
   if(!port)return;
@@ -413,6 +417,7 @@ self.addEventListener('message',e=>{
  }
  if(data?.type!=='smart-prefetch'||!Array.isArray(data.ids)||data.ids.length>2||!data.ids.every(x=>typeof x==='string'&&/^pz_[a-z0-9_]+$/.test(x)))return;
  if(autoJob||manualJob||storageJob){reply({status:'busy'});return}
- autoJob=smartPrefetch(data.ids).then(reply,()=>reply({status:'unavailable'})).finally(()=>{autoJob=null});
+ autoOwner=e.source?.id??null;autoAbort=new AbortController();
+ autoJob=smartPrefetch(data.ids,autoAbort.signal).then(reply,()=>reply({status:'unavailable'})).finally(()=>{autoJob=null;autoOwner=null;autoAbort=null});
  e.waitUntil(autoJob);
 });

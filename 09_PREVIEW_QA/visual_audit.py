@@ -502,6 +502,8 @@ with sync_playwright() as p:
   expect(preload_page.locator('nav [data-page=library]')).to_have_attribute('aria-current','page')
   expect(preload_page.locator('.puzzle-runtime')).to_have_count(0)
   assert preload_page.evaluate("document.querySelector('nav').style.getPropertyValue('--liquid-index')")=='2'
+  preload_page.wait_for_function("window.mindlabLiquidDiagnostics?.summary().route?.count>=1")
+  print('LIQUID_ROUTE_TIMING '+json.dumps(preload_page.evaluate('window.mindlabLiquidDiagnostics.summary()')))
   # Return to the expected screen for the offline mount test.
   preload_page.goto(url+'03_APPLICATION/index.html#settings')
   # Keep the native WebKit offline test; capture diagnostics instead of treating

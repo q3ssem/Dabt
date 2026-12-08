@@ -71,7 +71,7 @@ export function initTitan({storage,doc=document,win=window}){
  // R04.14 offline + R04.09 bounded prefetch (not on save-data / 2g, at most 2 next puzzles).
  if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('../sw.js',{scope:'../'}).then(r=>navigator.onLine&&r.update()).catch(()=>{});// explicit update check each load (register() alone does not re-check)
  let preloadTimer=null;
- const cancelPreload=()=>{if(preloadTimer!==null)win.clearTimeout(preloadTimer);preloadTimer=null};
+ const cancelPreload=()=>{if(preloadTimer!==null)win.clearTimeout(preloadTimer);preloadTimer=null;try{win.navigator.serviceWorker?.controller?.postMessage({type:'smart-cancel'})}catch{}};
  doc.addEventListener('visibilitychange',()=>{if(doc.hidden)cancelPreload()});win.addEventListener('pagehide',cancelPreload);
  function prefetchCandidates(packages,candidates,{slowFrames=false}={}){
   cancelPreload();const nav=win.navigator,policy=adaptivePolicy(nav,{slowFrames,hidden:doc.hidden});

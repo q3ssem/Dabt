@@ -1,3 +1,4 @@
+import {createSurfaceMotion} from '../../../03_APPLICATION/ui/efficiency.js';
 import {installChoiceControls} from '../../../03_APPLICATION/ui/choice-controls.js';
 import {iconNode} from '../../../03_APPLICATION/ui/icons.js';
 import {Registry} from '../../../02_CORE/registry.js';
@@ -39,7 +40,9 @@ const runtime=document.querySelector('#runtime');
 const back=document.querySelector('#back');
 const sound=document.querySelector('#sound');
 const status=document.querySelector('#host-status');
-let session, generation=0;
+let session, generation=0,lastButton=null,catalogTop=0;
+const motion=createSurfaceMotion({reduced:()=>document.documentElement.dataset.motion==='reduce'||window.matchMedia?.('(prefers-reduced-motion: reduce)').matches});
+page.add(()=>motion.cancel());page.listen(document,'visibilitychange',()=>{if(document.hidden)motion.cancel()});
 const make=(tag,className,txt)=>{
   const node=document.createElement(tag);
   if(className)node.className=className;
@@ -63,18 +66,19 @@ for (const [i,name] of seas.entries()){
 }
 
 function clear(){
-  generation++;
+  generation++;motion.cancel();
   const closing=session;
   session=undefined;
   try{host.close();}finally{try{closing?.dispose()}finally{runtime.replaceChildren()}}
 }
-function close(){
+function close({restore=true}={}){
   clear();
   runtime.hidden=true;
   catalog.hidden=false;
   back.hidden=true;
   status.textContent='';
   refreshProgress();
+  if(restore){window.scrollTo(0,catalogTop);lastButton?.focus({preventScroll:true});motion.enter(catalog);}
 }
 function refreshProgress(){
   const wins=new Set(progress.list());
@@ -83,10 +87,10 @@ function refreshProgress(){
   }
 }
 refreshProgress();
-page.listen(back,'click',close);
+page.listen(back,'click',()=>close());
 const soundBinding=bindWorldSound({storage,key:'sound',audio,onChange:muted=>{sound.setAttribute('aria-pressed',String(!muted));sound.textContent=muted?'الصوت مغلق':'الصوت مفعّل'},onError:()=>{status.textContent='تعذر حفظ تفضيل الصوت.'}});
 page.listen(sound,'click',()=>soundBinding.toggle());
-page.listen(window,'pagehide',event=>{try{close()}catch(error){console.error('sea cleanup failed',error)}finally{if(!event.persisted)page.dispose()}});
+page.listen(window,'pagehide',event=>{try{close({restore:false})}catch(error){console.error('sea cleanup failed',error)}finally{if(!event.persisted)page.dispose()}});
 
 const isolatedStyles=`
 :host{display:block;position:relative;color:#2a3027;font-family:system-ui,Tahoma,sans-serif}
@@ -108,7 +112,7 @@ button{min-height:44px;min-width:44px;font:inherit}
 `;
 
 async function open(station){
-  clear();
+  catalogTop=window.scrollY;lastButton=buttons.get(station.id);clear();
   const ticket=generation;
   const scope=new Scope();
   session=scope;
@@ -179,7 +183,7 @@ async function open(station){
     }
     const opened=await host.open(station.id,target);
     if(!opened||ticket!==generation)return;
-    scope.add(installChoiceControls(shadow));
+    scope.add(installChoiceControls(shadow));motion.enter(surface);
     const restored=host.status().restore;
     update();
     if(restored==='invalid'||restored==='unavailable-or-corrupt')status.textContent='تعذر استعادة سجل المحطة؛ عُرضت بدايتها. لا يُستبدل السجل السابق دون حفظ نسخة مطابقة منه أولًا.';
