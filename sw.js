@@ -5,8 +5,8 @@
 // never fetched; player data (localStorage) is never touched. Only this app's own caches are
 // removed on upgrade.
 // R02: verify or refresh cached runtime resources before activation; preserve the old worker on failure.
-const VERSION='mindlab6-sw-crystal-ii-r04-2-smart-preload-r01';
-const SHELL=["./03_APPLICATION/ui/stage-gate.js","./03_APPLICATION/ui/choice-controls.js","./03_APPLICATION/ui/stage-policy.js","./03_APPLICATION/ui/completion.js","./03_APPLICATION/ui/polish-sound.js","./02_CORE/tone.js","./manifest.webmanifest","./03_APPLICATION/ui/app-icon.svg","./03_APPLICATION/ui/runtime-fit.js","./","./index.html","./03_APPLICATION/index.html","./03_APPLICATION/app.js","./03_APPLICATION/style.css","./03_APPLICATION/shell-polish.css","./03_APPLICATION/ui/tokens.css","./03_APPLICATION/ui/components.css","./03_APPLICATION/ui/crystal.css","./03_APPLICATION/ui/components.js","./03_APPLICATION/ui/icons.js","./03_APPLICATION/ui/efficiency.js","./03_APPLICATION/titan-integration.js","./03_APPLICATION/library-sound.js","./03_APPLICATION/world-display.js","./03_APPLICATION/restore-transaction.js","./03_APPLICATION/restore-gate.js","./03_APPLICATION/navigation.js","./03_APPLICATION/presentation.js","./03_APPLICATION/i18n-catalog.js","./03_APPLICATION/content/routes.json","./03_APPLICATION/content/presentation.json","./02_CORE/settings.js","./02_CORE/text-settings.js","./02_CORE/i18n.js","./02_CORE/player-experience.js","./02_CORE/self-check.js","./02_CORE/backup.js","./02_CORE/save-guard.js","./02_CORE/verified-import.js","./02_CORE/registry.js","./02_CORE/host.js","./02_CORE/scope.js","./02_CORE/audio.js","./02_CORE/save.js","./02_CORE/station-context.js","./02_CORE/progress.js","./04_PUZZLES/PUZZLE_REGISTRY.json","./04_PUZZLES/PACKAGE_MANIFESTS.json","./04_PUZZLES/dragonwar1/register.mjs","./NEUROGENESIS/results.mjs","./NEUROGENESIS/index.html","./ATHRAN/regenesis/index.html","./ATHRAN/regenesis/app.mjs","./SEVEN_SEAS/07_LAB/seven-seas-host/index.html","./SEVEN_SEAS/07_LAB/seven-seas-host/lab.js","./03_APPLICATION/ui/stage-strip.js"];
+const VERSION='mindlab6-sw-crystal-ii-r04-2-smart-preload-r02';
+const SHELL=["./03_APPLICATION/ui/offline-library.js","./03_APPLICATION/ui/stage-gate.js","./03_APPLICATION/ui/choice-controls.js","./03_APPLICATION/ui/stage-policy.js","./03_APPLICATION/ui/completion.js","./03_APPLICATION/ui/polish-sound.js","./02_CORE/tone.js","./manifest.webmanifest","./03_APPLICATION/ui/app-icon.svg","./03_APPLICATION/ui/runtime-fit.js","./","./index.html","./03_APPLICATION/index.html","./03_APPLICATION/app.js","./03_APPLICATION/style.css","./03_APPLICATION/shell-polish.css","./03_APPLICATION/ui/tokens.css","./03_APPLICATION/ui/components.css","./03_APPLICATION/ui/crystal.css","./03_APPLICATION/ui/components.js","./03_APPLICATION/ui/icons.js","./03_APPLICATION/ui/efficiency.js","./03_APPLICATION/titan-integration.js","./03_APPLICATION/library-sound.js","./03_APPLICATION/world-display.js","./03_APPLICATION/restore-transaction.js","./03_APPLICATION/restore-gate.js","./03_APPLICATION/navigation.js","./03_APPLICATION/presentation.js","./03_APPLICATION/i18n-catalog.js","./03_APPLICATION/content/routes.json","./03_APPLICATION/content/presentation.json","./02_CORE/settings.js","./02_CORE/text-settings.js","./02_CORE/i18n.js","./02_CORE/player-experience.js","./02_CORE/self-check.js","./02_CORE/backup.js","./02_CORE/save-guard.js","./02_CORE/verified-import.js","./02_CORE/registry.js","./02_CORE/host.js","./02_CORE/scope.js","./02_CORE/audio.js","./02_CORE/save.js","./02_CORE/station-context.js","./02_CORE/progress.js","./04_PUZZLES/PUZZLE_REGISTRY.json","./04_PUZZLES/PACKAGE_MANIFESTS.json","./04_PUZZLES/dragonwar1/register.mjs","./NEUROGENESIS/results.mjs","./NEUROGENESIS/index.html","./ATHRAN/regenesis/index.html","./ATHRAN/regenesis/app.mjs","./SEVEN_SEAS/07_LAB/seven-seas-host/index.html","./SEVEN_SEAS/07_LAB/seven-seas-host/lab.js","./03_APPLICATION/ui/stage-strip.js"];
 // Upgrade must not carry stale code or art into a new manifest generation.
 
 // Only verified members are stored here; normal browsing never writes to this cache.
@@ -37,7 +37,7 @@ function buildSmartPlan(inventory,ids,limit=AUTO_LIMIT){
  return {files:list,bytes,packages:selected.map(p=>p.id)};
 }
 
-let inventoryPromise=null,autoJob=null;
+let inventoryPromise=null,autoJob=null,manualJob=null;
 function inventory(){
  if(!inventoryPromise)inventoryPromise=caches.open(PRELOAD).then(c=>c.match(PIN)).then(r=>{if(!r)throw Error('inventory missing');return r.json()}).then(m=>{if(m.count!==85||m.packages?.length!==85)throw Error('inventory invalid');return m}).catch(e=>{inventoryPromise=null;throw e});
  return inventoryPromise;
@@ -70,6 +70,51 @@ async function smartPrefetch(ids){
  }));
  return {status:failed?'partial':'ok',packages:plan.packages,planned:plan.files.length,plannedBytes:plan.bytes,cached,downloaded,downloadedBytes,failed};
 }
+
+const MANUAL_LIMIT=Object.freeze({files:24,bytes:12*1024*1024});
+function libraryPlan(m){
+ const packages=m.packages.filter(p=>p.active&&p.visibility==='normal'),map=new Map();
+ for(const p of packages)for(const f of [...p.code,...p.assets]){
+  if(!packagePath(f.path)||!Number.isSafeInteger(f.bytes)||f.bytes<0||!/^[a-f0-9]{64}$/.test(f.sha256))throw Error('invalid library inventory');
+  const old=map.get(f.path);if(old&&(old.sha256!==f.sha256||old.bytes!==f.bytes))throw Error('conflicting library inventory');
+  if(!old)map.set(f.path,f);
+ }
+ const files=[...map.values()];
+ return {packages:packages.length,files,bytes:files.reduce((n,f)=>n+f.bytes,0)};
+}
+function librarySnapshot(plan,keys){
+ let readyBytes=0,readyFiles=0;const missing=[];
+ for(const f of plan.files){if(keys.has(new URL(f.path,SCOPE).href)){readyBytes+=f.bytes;readyFiles++}else missing.push(f)}
+ return {packages:plan.packages,totalFiles:plan.files.length,totalBytes:plan.bytes,readyFiles,readyBytes,missing};
+}
+function selectLibraryBatch(missing,limit=MANUAL_LIMIT){
+ const selected=[];let bytes=0;
+ for(const f of missing){if(selected.length>=limit.files)break;if(bytes+f.bytes>limit.bytes&&selected.length)break;selected.push(f);bytes+=f.bytes}
+ return selected;
+}
+async function libraryStatus(){
+ const plan=libraryPlan(await inventory()),verified=await caches.open(PRELOAD);
+ const keys=new Set((await verified.keys()).map(r=>r.url));
+ return librarySnapshot(plan,keys);
+}
+function publicLibraryState(s,status='ok',extra={}){
+ const {missing,...counts}=s;
+ return {status,...counts,complete:counts.readyFiles===counts.totalFiles,...extra};
+}
+async function libraryBatch(){
+ const before=await libraryStatus(),selected=selectLibraryBatch(before.missing);
+ const normal=await caches.open(VERSION),verified=await caches.open(PRELOAD);
+ let cursor=0,failed=0,downloadedBytes=0,quota=false;
+ await Promise.all(Array.from({length:Math.min(3,selected.length)},async()=>{
+  for(;;){if(quota)return;const i=cursor++;if(i>=selected.length)return;
+   try{const r=await fetchVerified(selected[i],normal,verified);if(r.status==='downloaded')downloadedBytes+=r.bytes}
+   catch(e){failed++;if(e?.name==='QuotaExceededError')quota=true;}
+  }
+ }));
+ const after=await libraryStatus();
+ return publicLibraryState(after,quota?'quota':failed?'partial':'ok',{failed,downloadedBytes});
+}
+
 // Safari sometimes requests byte ranges for WAV files. Serve a valid single range
 // from a complete verified cached response instead of returning a full 200 body.
 async function rangeResponse(request,hit){
@@ -137,6 +182,7 @@ self.addEventListener('fetch',e=>{
   const cache=await caches.open(VERSION);
   // Explicitly verified package bytes are safe to use immediately. Shell and
   // manifests still refresh online, so normal updates are not blocked.
+  if(u.href===MANIFEST_URL){const verified=await caches.open(PRELOAD),snapshot=await verified.match(PIN);if(snapshot)return snapshot;}
   if(u.href!==MANIFEST_URL){
    const verified=await caches.open(PRELOAD),hit=await verified.match(u.href);
    if(hit){const ranged=await rangeResponse(r,hit);if(ranged)return ranged;}
@@ -146,10 +192,22 @@ self.addEventListener('fetch',e=>{
  })());
 });
 self.addEventListener('message',e=>{
- const data=e.data,port=e.ports?.[0];
+ const data=e.data,port=e.ports?.[0],reply=value=>{try{port?.postMessage(value)}catch{}};
+ // Explicit owner download is paged by the visible app. A closed/suspended page
+ // cannot trigger a second batch; previously verified files survive reopening.
+ if(data?.type==='library-offline-status'){
+  if(!port)return;
+  e.waitUntil(libraryStatus().then(s=>reply(publicLibraryState(s)),()=>reply({status:'unavailable'})));
+  return;
+ }
+ if(data?.type==='library-offline-batch'){
+  if(!port)return;
+  if(autoJob||manualJob){reply({status:'busy'});return}
+  manualJob=libraryBatch().then(reply,()=>reply({status:'unavailable'})).finally(()=>{manualJob=null});
+  e.waitUntil(manualJob);return;
+ }
  if(data?.type!=='smart-prefetch'||!Array.isArray(data.ids)||data.ids.length>2||!data.ids.every(x=>typeof x==='string'&&/^pz_[a-z0-9_]+$/.test(x)))return;
- const reply=value=>{try{port?.postMessage(value)}catch{}};
- if(autoJob){reply({status:'busy'});return}
+ if(autoJob||manualJob){reply({status:'busy'});return}
  autoJob=smartPrefetch(data.ids).then(reply,()=>reply({status:'unavailable'})).finally(()=>{autoJob=null});
  e.waitUntil(autoJob);
 });

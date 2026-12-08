@@ -454,8 +454,31 @@ with sync_playwright() as p:
   })""")
   assert result['status']=='ok' and result['planned']>5 and result['failed']==0,result
   assert result['cached']+result['downloaded']==result['planned'],result
-  cached=preload_page.evaluate("""async()=>{const m=await (await fetch('../04_PUZZLES/PACKAGE_MANIFESTS.json')).json(),p=m.packages.find(p=>p.id==='pz_aheart');const names=await caches.keys(),name=names.find(k=>k.includes('smart-preload-r01')&&k.endsWith('-verified'));const c=await caches.open(name);let n=0;for(const f of [...p.code,...p.assets])if(await c.match(new URL('../'+f.path,location.href).href))n++;return {n,total:p.code.length+p.assets.length}}""")
+  cached=preload_page.evaluate("""async()=>{const m=await (await fetch('../04_PUZZLES/PACKAGE_MANIFESTS.json')).json(),p=m.packages.find(p=>p.id==='pz_aheart');const names=await caches.keys(),name=names.find(k=>k.includes('smart-preload-r02')&&k.endsWith('-verified'));const c=await caches.open(name);let n=0;for(const f of [...p.code,...p.assets])if(await c.match(new URL('../'+f.path,location.href).href))n++;return {n,total:p.code.length+p.assets.length}}""")
   assert cached['n']==cached['total'],cached
+  # Manual library inventory is calculated from verified entries, and a single
+  # explicit batch adds only missing files. Do not download all 137 MB in each QA job.
+  def worker_call(kind):
+   return preload_page.evaluate("""kind=>new Promise((resolve,reject)=>{
+     const ch=new MessageChannel(),timer=setTimeout(()=>reject(Error('offline library timed out')),60000);
+     ch.port1.onmessage=e=>{clearTimeout(timer);ch.port1.close();resolve(e.data)};
+     navigator.serviceWorker.controller.postMessage({type:kind},[ch.port2]);
+   })""",kind)
+  before=worker_call('library-offline-status')
+  assert before['status']=='ok' and before['packages']==77 and before['totalFiles']>=1602,before
+  assert before['readyFiles']>=cached['total'] and not before['complete'],before
+  batch=worker_call('library-offline-batch')
+  assert batch['status']=='ok' and batch['readyFiles']>before['readyFiles'],batch
+  assert batch['readyFiles']-before['readyFiles']<=24 and batch['downloadedBytes']<=12*1024*1024,batch
+  after=worker_call('library-offline-status')
+  assert after['readyFiles']==batch['readyFiles'] and after['readyBytes']==batch['readyBytes'],after
+  preload_page.goto(url+'03_APPLICATION/index.html#settings')
+  panel=preload_page.locator('[data-offline-library]')
+  expect(panel.get_by_role('button',name='فحص الملفات')).to_be_visible()
+  panel.get_by_role('button',name='فحص الملفات').click()
+  expect(panel.locator('[data-offline-status]')).to_contain_text('يمكن تنزيل')
+  expect(panel.get_by_role('button',name='تنزيل / استكمال المكتبة')).to_be_enabled()
+  print('OFFLINE_LIBRARY_AUDIT '+json.dumps({'before':before,'batch':batch,'after':after}))
   preload_ctx.set_offline(True)
   preload_page.goto(url+'03_APPLICATION/index.html#puzzle/pz_aheart')
   expect(preload_page.locator('.runtime-mount .puzzle-runtime')).to_have_count(1,timeout=20000)
