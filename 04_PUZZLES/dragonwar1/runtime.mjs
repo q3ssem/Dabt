@@ -12,7 +12,7 @@ const DENSE_BOARDS=new Set(['010','015','016','060','079']);
 const DENSE_SCROLL={'010':'#board','015':'.chart','016':'.echo-map','060':'#board','079':'.mapgrid'};
 const CONTROL_FLOOR='\nheader button,.toolbar button,.actions button,#hint,#reset,#undo,#check,#next{min-width:var(--runtime-touch,44px)!important;min-height:var(--runtime-touch,44px)!important}';
 const TOUCH_FLOOR='\nbutton,[role=button],input:not([type=hidden]):not([type=range]),select{min-width:var(--runtime-touch,44px)!important;min-height:var(--runtime-touch,44px)!important}';
-export function createLegacyDriver({target,scope,signal,services,manifest},{E,createView,number,base,actionAudio}){
+export function createLegacyDriver({target,scope,signal,services,manifest,verifiedResources},{E,createView,number,base,actionAudio,offlineAssets=[]}){
  const initial=()=>E.initial?E.initial():E.restore(null);let state=initial(),hints=0,view,dead=false,shadow;
  const solved=s=>number==='001'?E.win(s.ends):number==='002'?E.win(s.moves):number==='003'?E.evaluate(s.orientation).won:number==='004'?s.won===true:E.won?E.won(s):E.result(s)?.won===true;
  const valid=s=>{try{return !!s&&JSON.stringify(E.restore(s))===JSON.stringify(s)}catch{return false}};
@@ -23,15 +23,32 @@ export function createLegacyDriver({target,scope,signal,services,manifest},{E,cr
  async mount(){
   // TITAN II: WebKit can fail a body read ('Load failed') when puzzles are switched quickly;
   // one retry while this session is still alive, never after it was closed.
-  const fetchText=async f=>{for(let i=0;;i++){try{const r=await fetch(new URL(f,base),{signal});if(!r.ok)throw Error('puzzle view unavailable');return await r.text()}catch(e){if(signal.aborted||dead||i>=1||e.message==='puzzle view unavailable')throw e}}};
+  const fetchText=async f=>{if(verifiedResources)return verifiedResources.text(new URL(f,base),signal);for(let i=0;;i++){try{const r=await fetch(new URL(f,base),{signal});if(!r.ok)throw Error('puzzle view unavailable');return await r.text()}catch(e){if(signal.aborted||dead||i>=1||e.message==='puzzle view unavailable')throw e}}};
   const [html,css]=await Promise.all(['template.html','style.css'].map(fetchText));if(signal.aborted||dead)return;
-  target.dataset.target=number;shadow=target.attachShadow({mode:'open'});const style=target.ownerDocument.createElement('style');style.textContent=css.replace(/url\((['"]?)(assets\/[^)'"\s]+)\1\)/g,(_,q,p)=>`url("${new URL(p,base)}")`).replace(/\bhtml\b|\bbody\b|:root\b/g,':host').replace(/(\d*\.?\d+)(?:d|s|l)?vh\b/g,(_,n)=>(+n*9.32).toFixed(2)+'px')+'\n:host{display:block;width:430px;height:932px;direction:rtl;background:#f5f1e7} #sound,#mute{display:none!important}'+(DENSE_BOARDS.has(number)?TOUCH_FLOOR+'\n'+DENSE_SCROLL[number]+'{overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}':TOUCH_FLOOR)+RANGE_FLOOR;shadow.append(style);
-  const container=target.ownerDocument.createElement('div');container.innerHTML=html.replace(/(src|href)="(assets\/[^"\s]+)"/g,(_,a,p)=>`${a}="${new URL(p,base)}"`);shadow.append(container);
+  // Native WebKit offline may reject ordinary HTTP resource URLs despite a populated
+  // worker cache. Materialize only the presentation references needed by this session.
+  const localURLs=new Map();
+  const assetURL=p=>localURLs.get(p)??new URL(p,base).href;
+  if(verifiedResources){
+   const refs=new Set(offlineAssets);
+   for(const m of css.matchAll(/url\((['"]?)(assets\/[^)'"\s]+)\1\)/g))refs.add(m[2]);
+   for(const m of html.matchAll(/(?:src|href)="(assets\/[^"\s]+)"/g))refs.add(m[1]);
+   for(const p of refs){
+    if(signal.aborted||dead)return;
+    const url=new URL(p,base);
+    // Some historical styles contain selectors for other engines; ignore an
+    // unlisted reference here rather than loading an unverified file as data.
+    if(verifiedResources.has(url))localURLs.set(p,await verifiedResources.url(url,signal));
+   }
+  }
+  if(signal.aborted||dead)return;
+  target.dataset.target=number;shadow=target.attachShadow({mode:'open'});const style=target.ownerDocument.createElement('style');style.textContent=css.replace(/url\((['"]?)(assets\/[^)'"\s]+)\1\)/g,(_,q,p)=>`url("${assetURL(p)}")`).replace(/\bhtml\b|\bbody\b|:root\b/g,':host').replace(/(\d*\.?\d+)(?:d|s|l)?vh\b/g,(_,n)=>(+n*9.32).toFixed(2)+'px')+'\n:host{display:block;width:430px;height:932px;direction:rtl;background:#f5f1e7} #sound,#mute{display:none!important}'+(DENSE_BOARDS.has(number)?TOUCH_FLOOR+'\n'+DENSE_SCROLL[number]+'{overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}':TOUCH_FLOOR)+RANGE_FLOOR;shadow.append(style);
+  const container=target.ownerDocument.createElement('div');container.innerHTML=html.replace(/(src|href)="(assets\/[^"\s]+)"/g,(_,a,p)=>`${a}="${assetURL(p)}"`);shadow.append(container);
   const doc=target.ownerDocument;const body={dataset:{target:number}};
   const documentProxy=new Proxy(doc,{get(o,k){if(k==='getElementById')return id=>shadow.getElementById(id);if(k==='querySelector')return q=>shadow.querySelector(q);if(k==='querySelectorAll')return q=>shadow.querySelectorAll(q);if(k==='body')return body;if(k==='elementFromPoint')return(x,y)=>shadow.elementFromPoint(x,y);if(k==='addEventListener')return(type,fn,opt)=>type==='DOMContentLoaded'?fn():scope.listen(doc,type,fn,opt);const v=o[k];return typeof v==='function'?v.bind(o):v}});
   const win={Engine:E,D8:E,MindlabSound:{muted:true},addEventListener:(...a)=>scope.listen(window,...a),dispatchEvent:e=>window.dispatchEvent(e)};
   const audioFacade={play:tone,setMuted(){},dispose(){services.audio?.stop()}};win.D8Audio=audioFacade;
-  view=createView({window:win,document:documentProxy,scope,initialState:copy(state),send,tone,D8Audio:audioFacade,audio:services.audio,signal,assetBase:base.href});view.setState(copy(state),{type:'restore',hintCount:hints});
+  view=createView({window:win,document:documentProxy,scope,initialState:copy(state),send,tone,D8Audio:audioFacade,audio:services.audio,signal,assetBase:base.href,assetURL});view.setState(copy(state),{type:'restore',hintCount:hints});
  },
  dispatch(action){if(dead||!action||typeof action!=='object')return false;let next,error,feedback;
   if(action.type==='reset'){next=initial();hints=0}

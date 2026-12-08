@@ -26,3 +26,17 @@ const offlineGraph=createVerifiedImporter({baseURL,crypto:webcrypto,isOffline:()
 const graph=await offlineGraph.load({code,entry:code[1].path});
 assert.equal(graph.answer,42);assert.equal(graph.source,baseURL+code[1].path);
 console.log('Offline verified data module graph and original import.meta.url passed');
+
+// Offline presentation adapter: only pinned package files, including dynamic art.
+const entry='04_PUZZLES/offline-fixture/driver.mjs',html='04_PUZZLES/offline-fixture/template.html',image='04_PUZZLES/offline-fixture/guide.png';
+const fixture=new Map([[entry,'export const createDriver=o=>o.verifiedResources;'],[html,'<main>verified</main>'],[image,'PNG fixture']]);
+const fixtureCode=[meta(entry,fixture.get(entry))],fixtureAssets=[html,image].map(path=>meta(path,fixture.get(path)));
+const fixtureImporter=createVerifiedImporter({baseURL,crypto:webcrypto,isOffline:()=>true,fetcher,cacheStorage:{keys:async()=>[cacheName],match:async(url)=>new Response(fixture.get(new URL(url).pathname.replace(/^\/Dabt\//,'')))}});
+const fixtureModule=await fixtureImporter.load({entry,code:fixtureCode,assets:fixtureAssets});
+const resources=fixtureModule.createDriver({});
+assert.equal(await resources.text(baseURL+html),fixture.get(html));
+assert.ok((await resources.url(baseURL+image)).startsWith('data:image/png;base64,'));
+assert.equal(resources.has(baseURL+'foreign.png'),false);
+await assert.rejects(resources.text(baseURL+'foreign.png'),/outside verified package/);
+await assert.rejects(resources.url(baseURL+image,aborted.signal),{name:'AbortError'});
+console.log('Verified scoped offline presentation resource transport passed');

@@ -9,12 +9,13 @@ const SPEC=/(\b(?:import|export)\s*[{*\w$][^'"`;]*?\bfrom\s*)(['"])([^'"]+)\2|((
 const moduleCache=new Map();// verified module URLs, separated by origin and transport
 // WebKit can reject blob: module loads while its native offline mode is active.
 // Base64 avoids escaping nested specifiers; the fragment keeps distinct paths distinct.
-function offlineModuleURL(text,mime,original){
- const bytes=new TextEncoder().encode(text);
- if(bytes.byteLength>2*1024*1024)throw Error('offline module exceeds safe size');
+function dataURL(bytes,mime,limit){
+ if(bytes.byteLength>limit)throw Error('offline resource exceeds safe size');
  let binary='';for(let i=0;i<bytes.length;i+=8192)binary+=String.fromCharCode(...bytes.subarray(i,i+8192));
- return 'data:'+mime+';base64,'+btoa(binary)+'#'+encodeURIComponent(original);
+ return 'data:'+mime+';base64,'+btoa(binary);
 }
+function offlineModuleURL(text,mime,original){return dataURL(new TextEncoder().encode(text),mime,2*1024*1024)+'#'+encodeURIComponent(original)}
+const ASSET_MIME=Object.freeze({png:'image/png',webp:'image/webp',jpg:'image/jpeg',jpeg:'image/jpeg',gif:'image/gif',svg:'image/svg+xml',avif:'image/avif',woff:'font/woff',woff2:'font/woff2',ttf:'font/ttf',otf:'font/otf',wav:'audio/wav',ogg:'audio/ogg',mp3:'audio/mpeg',m4a:'audio/mp4'});
 export function createVerifiedImporter({baseURL,fetcher=globalThis.fetch.bind(globalThis),crypto=globalThis.crypto,cacheStorage=globalThis.caches,isOffline=()=>globalThis.navigator?.onLine===false}){
  const base=new URL(baseURL,location.href);
  async function bytesOf(f,signal){
@@ -65,7 +66,18 @@ export function createVerifiedImporter({baseURL,fetcher=globalThis.fetch.bind(gl
    urlOf.set(f.path,await moduleCache.get(key));
   }
   signal?.throwIfAborted();
-  return import(urlOf.get(pkg.entry));
+  const module=await import(urlOf.get(pkg.entry));
+  if(!offline||typeof module.createDriver!=='function')return module;
+  // The adapter receives only this package's pinned resources. No global fetch or
+  // DOM monkey-patch; every read is re-verified and bound to the host session signal.
+  const assets=new Map(pkg.assets.map(a=>[new URL(a.path,base).href,a]));
+  const resource=url=>{const f=assets.get(new URL(url,base).href);if(!f)throw Error('resource outside verified package');return f};
+  const verifiedResources=Object.freeze({
+   has:url=>assets.has(new URL(url,base).href),
+   async text(url,signal){return new TextDecoder().decode(await bytesOf(resource(url),signal))},
+   async url(url,signal){const f=resource(url),mime=ASSET_MIME[f.path.split('.').pop().toLowerCase()];if(!mime)throw Error('unsupported offline asset type');return dataURL(await bytesOf(f,signal),mime,12*1024*1024)}
+  });
+  return Object.freeze({...module,createDriver:options=>module.createDriver({...options,verifiedResources})});
  }
  return Object.freeze({load,verifyAssets:async(pkg,{signal}={})=>{for(const a of pkg.assets)await bytesOf(a,signal);return pkg.assets.length}});
 }

@@ -1,8 +1,8 @@
-export function createView({window,document,scope,initialState,send,tone,D8Audio,assetBase}){
+export function createView({window,document,scope,initialState,send,tone,D8Audio,assetBase,assetURL=p=>assetBase+p}){
 
 const E=window.Engine,$=id=>document.getElementById(id),root=$('board'),key='mindlab/D8_R01/'+document.title,ar=n=>String(n).replace(/[0-9]/g,x=>'٠١٢٣٤٥٦٧٨٩'[+x]);
 let s=initialState;function sound(win=false){tone(win?'success':'tap')}
-function say(msg,kind='normal'){ $('status').textContent=msg;$('status').dataset.kind=kind; const guide=$('guide'),src=assetBase+'assets/'+prefix+({error:'concerned',hint:'thinking',success:'success'}[kind]||'welcome')+'.png';if(guide.getAttribute('src')!==src)guide.src=src;}
+function say(msg,kind='normal'){ $('status').textContent=msg;$('status').dataset.kind=kind; const guide=$('guide'),src=assetURL('assets/'+prefix+({error:'concerned',hint:'thinking',success:'success'}[kind]||'welcome')+'.png');if(guide.getAttribute('src')!==src)guide.src=src;}
 function update(res,a={type:'restore'}){s=res.state;render();if(res.error)say(res.error,'error');else if(won())say(success,'success');else if(a.type==='hint')say(hint(),'hint');else if(full())say(failure,'error');else say(opening);}
 const dispatch=send;
 for(const a of ['undo','hint','reset'])$(a).addEventListener('click',()=>dispatch({type:a}));
