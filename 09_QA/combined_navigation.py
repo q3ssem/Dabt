@@ -20,7 +20,7 @@ class QuietServer(SimpleHTTPRequestHandler):
 def run(engine):
     catalog = json.loads((ROOT / "03_APPLICATION/content/routes.json").read_text())
     visible = [item["id"] for item in catalog["puzzles"] if item["visibility"] == "normal"]
-    assert len(visible) == 78
+    assert len(visible) == 77
 
     Handler = partial(QuietServer, directory=ROOT)
     with ThreadingHTTPServer(("127.0.0.1", 0), Handler) as server, sync_playwright() as playwright:

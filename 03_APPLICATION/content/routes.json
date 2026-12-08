@@ -30,12 +30,11 @@
     "legacyExcludedTraining": [
       "pz_scale",
       "pz_lights",
-      "pz_soko",
       "pz_stroke",
       "pz_laser",
       "pz_lock"
     ],
-    "legacyExcludedTrainingStatus": "retained in 86; not playable pending owner-approved packages",
+    "legacyExcludedTrainingStatus": "Historical list retained for context; pz_soko retired by owner in R02.8.",
     "legacyScreenshotVisibleCounts": {
       "logic": 6,
       "movement": 7,
@@ -45,7 +44,7 @@
       "atheran": 21
     },
     "legacyScreenshotVisibleTotal": 72,
-    "legacyScreenshotComparison": "six restored training candidates increase the normal metadata catalog to 78; not an engine or release approval"
+    "legacyScreenshotComparison": "Historical screenshot counts retained; active catalog now excludes retired puzzle 055."
   },
   "campaign": [
     {
@@ -858,7 +857,6 @@
       "puzzleIds": [
         "pz_rush",
         "pz_river",
-        "pz_soko",
         "pz_ice"
       ],
       "visibility": "normal",
@@ -1061,13 +1059,6 @@
     {
       "id": "pz_laser",
       "title": "الليزر والمرايا",
-      "sourceGroup": "training",
-      "sourcePage": 11,
-      "visibility": "normal"
-    },
-    {
-      "id": "pz_soko",
-      "title": "صناديق المخزن",
       "sourceGroup": "training",
       "sourcePage": 11,
       "visibility": "normal"

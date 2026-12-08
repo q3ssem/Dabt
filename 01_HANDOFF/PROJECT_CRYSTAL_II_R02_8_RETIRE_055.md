@@ -1,0 +1,3 @@
+# R02.8 — owner-directed retirement of puzzle 055
+
+Removed pz_soko from active ledger, package manifest, route catalog, stage policy and all 91 files in its dedicated runtime directory. 85 library engines, 77 public, 8 hidden, 13 stage families, 198 stages. Save data and Git history retained; no destructive localStorage mutation. Previous commit 8fdabbab7c5b8ee1922bda50a012875f5027de0c is recovery point. Service worker generation bumped; retired runtime paths excluded from cache migration. Registration validated in JS isolate, Node regression added but not run; full build/browser tests and wider historical reference audit pending. No main or official deployment.

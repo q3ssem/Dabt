@@ -1,12 +1,12 @@
 // Single source of puzzle identity and availability: PUZZLE_REGISTRY.json.
 // TITAN II: with package manifests every engine is loaded through the verified importer
-// (SHA-256 of every code file before evaluation). Identity, version and 78/8 visibility come
+// (SHA-256 of every code file before evaluation). Identity, version and catalog visibility come
 // from the ledger and must match the manifest; any mismatch refuses the whole registration.
 export function registerDragonWar(registry,ledger,{packages=null,importer=null}={}){
- if(ledger?.schemaVersion!==2||ledger.puzzles?.length!==86)throw Error('invalid DragonWar ledger');
+ if(ledger?.schemaVersion!==2||!Array.isArray(ledger.puzzles)||ledger.puzzles.length!==ledger.expectedIdentities)throw Error('invalid DragonWar ledger');
  const seen=new Set(),active=new Set(ledger.active);
  const pkgs=packages?new Map(packages.packages.map(p=>[p.id,p])):null;
- if(packages&&(packages.kind!=='mindlab6-engine-packages'||packages.count!==86||!importer))throw Error('invalid engine package manifests');
+ if(packages&&(packages.kind!=='mindlab6-engine-packages'||packages.count!==ledger.expectedIdentities||packages.packages?.length!==packages.count||!importer))throw Error('invalid engine package manifests');
  for(const puzzle of ledger.puzzles){
   if(!/^\d{3}$/.test(puzzle.historicalNumber)||!/^pz_[a-z0-9_]+$/.test(puzzle.id)||seen.has(puzzle.id))throw Error('invalid puzzle identity');
   seen.add(puzzle.id);

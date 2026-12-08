@@ -3,7 +3,7 @@
   "release": "DRAGONWAR1_V15_INTEGRATION_CANDIDATE",
   "baseCommit": "de3d7c89d4d799d118b44590d49b8eaf1edf5cc0",
   "sourcePackageCount": 19,
-  "expectedIdentities": 86,
+  "expectedIdentities": 85,
   "active": [
     "pz_tpath",
     "pz_aheart",
@@ -59,7 +59,6 @@
     "pz_rid",
     "pz_river",
     "pz_scale",
-    "pz_soko",
     "pz_stroke",
     "pz_sudo",
     "pz_tan",
@@ -2178,38 +2177,6 @@
         "04_PUZZLES/dragonwar1/054/assets/pillar.png",
         "04_PUZZLES/dragonwar1/054/assets/tajawal-arabic-400-normal.woff2",
         "04_PUZZLES/dragonwar1/054/assets/tajawal-arabic-700-normal.woff2"
-      ],
-      "sourcePackageSha256": "b5af7e39b9b4ad445aaa1e94572c8e8288277201edcb4decf7b39d2da29aae96"
-    },
-    {
-      "historicalNumber": "055",
-      "id": "pz_soko",
-      "engineId": "pz_soko",
-      "runtimeVersion": "dragonwar1-v15-calibration-1",
-      "arabicName": "صناديق المخزن",
-      "sourceRelease": "OWNER_VISUAL_V15",
-      "sourceDriveId": "1A9o3YK30B0f-LelZy6MiN2RYpJkYqilF",
-      "stationBindings": [],
-      "catalogVisibility": "normal",
-      "sourceGroup": "training",
-      "integrationStatus": "ADAPTER_IMPLEMENTED",
-      "identityVerification": "APPROVED_SOURCE_AND_CATALOG",
-      "browserStatus": "NOT_EXECUTED",
-      "legacySaveKeys": [
-        "mindlab6:clean:صناديق المخزن:R01"
-      ],
-      "centralSaveKey": "mindlab6:pz_soko",
-      "progressNamespace": "dragonwar1-library",
-      "historicalMigration": "NOT_APPROVED_NOT_APPLIED",
-      "assets": [
-        "04_PUZZLES/dragonwar1/055/assets/crate.webp",
-        "04_PUZZLES/dragonwar1/055/assets/goal.png",
-        "04_PUZZLES/dragonwar1/055/assets/oak_a.webp",
-        "04_PUZZLES/dragonwar1/055/assets/sandstone_0.webp",
-        "04_PUZZLES/dragonwar1/055/assets/shibl.webp",
-        "04_PUZZLES/dragonwar1/055/assets/tajawal-arabic-400-normal.woff2",
-        "04_PUZZLES/dragonwar1/055/assets/tajawal-arabic-700-normal.woff2",
-        "04_PUZZLES/dragonwar1/055/assets/ward_full.png"
       ],
       "sourcePackageSha256": "b5af7e39b9b4ad445aaa1e94572c8e8288277201edcb4decf7b39d2da29aae96"
     },
