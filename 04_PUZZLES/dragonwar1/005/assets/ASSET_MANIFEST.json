@@ -1,5 +1,5 @@
 {
-  "release": "LIVING_WATERWAYS_R06",
+  "release": "CRYSTAL_II_R03_7_VALVE_MASTER_ART",
   "productionId": "005",
   "assets": [
     {
@@ -109,20 +109,20 @@
     },
     {
       "path": "assets/runtime_webp/valves/valve_body_horizontal.webp",
-      "bytes": 17358,
-      "sha256": "a991f50daa838aee2e50749772759e324262a1c4bdf34e9e7457135947276af1"
+      "sha256": "8c884e8902f2afaf4382cce01bf0614d6abd361c019d3e56f1304ba4f0008df9",
+      "bytes": 31482
     },
     {
       "path": "assets/runtime_webp/valves/valve_body_vertical.webp",
-      "bytes": 18160,
-      "sha256": "7ad486e968dd057cc5d48d7b3f452a199f95bd960f68bfeba76261ad8d44cd21"
+      "sha256": "c7fccbaa23dee22dce9e331fd596bb3ea031ed0451911c61919f2c77ba8166fa",
+      "bytes": 33928
     },
     {
       "path": "assets/runtime_webp/valves/valve_wheel_front.webp",
-      "bytes": 30888,
-      "sha256": "12f047c1428137af20ecba2588a8f137bf86e750dcb63e208f184de54d072c3c"
+      "sha256": "45b5dca71473feff3fc7bff267f6f9380575882ea9208ebd4b143c25a71c5145",
+      "bytes": 53084
     }
   ],
-  "source": "R05 + R04 audio / R03.1 + R04 corrected masks and audio",
+  "source": "LIVING_WATERWAYS_R06 + owner-approved original Valve Master raster pack",
   "masterAssets": "external source archives; not included in runtime"
 }

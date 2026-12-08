@@ -1,0 +1,51 @@
+{
+  "sourceCommit": "b7df18dd9755820d4712eec0e6c478a3a11fa115",
+  "assets": [
+    {
+      "path": "04_PUZZLES/dragonwar1/005/assets/runtime_webp/valves/valve_body_horizontal.webp",
+      "bytes": 31482,
+      "sha256": "8c884e8902f2afaf4382cce01bf0614d6abd361c019d3e56f1304ba4f0008df9",
+      "sha": "b6a93377bc72f6ac43db790b46b697a67fafab9e",
+      "previous_sha256": "a991f50daa838aee2e50749772759e324262a1c4bdf34e9e7457135947276af1"
+    },
+    {
+      "path": "04_PUZZLES/dragonwar1/005/assets/runtime_webp/valves/valve_body_vertical.webp",
+      "bytes": 33928,
+      "sha256": "c7fccbaa23dee22dce9e331fd596bb3ea031ed0451911c61919f2c77ba8166fa",
+      "sha": "8fdbc021b33a2511097c1f639cc7b61e282f746c",
+      "previous_sha256": "7ad486e968dd057cc5d48d7b3f452a199f95bd960f68bfeba76261ad8d44cd21"
+    },
+    {
+      "path": "04_PUZZLES/dragonwar1/005/assets/runtime_webp/valves/valve_wheel_front.webp",
+      "bytes": 53084,
+      "sha256": "45b5dca71473feff3fc7bff267f6f9380575882ea9208ebd4b143c25a71c5145",
+      "sha": "c093caded97adf531dd3c18fd28f516be26023ad",
+      "previous_sha256": "12f047c1428137af20ecba2588a8f137bf86e750dcb63e208f184de54d072c3c"
+    },
+    {
+      "path": "04_PUZZLES/dragonwar1/053/assets/env/river_birds.webp",
+      "bytes": 8716,
+      "sha256": "6a24bf60d90c00cd335fc07b153a006b3c3c90acc0e79ab2c6098f93a8980282",
+      "sha": "34ece49681f4ba3449735e9f1b6b6701e9d4d3c5",
+      "previous_sha256": null
+    },
+    {
+      "path": "04_PUZZLES/dragonwar1/053/assets/env/river_clouds.webp",
+      "bytes": 16080,
+      "sha256": "3a3ccc57129508a32b3bba583c43dde08f71721e356c6f709076cb07e7f97668",
+      "sha": "789580202f3ed5019d510dafcaadb01fbc9bc614",
+      "previous_sha256": null
+    },
+    {
+      "path": "04_PUZZLES/dragonwar1/053/assets/env/river_cottage.webp",
+      "bytes": 30594,
+      "sha256": "b89b277afce916f2576cb55a1078ed352cd6f3c6794a9c6e6b1d6ec34ec04728",
+      "sha": "29f77a88a524c601502e290da966a522a3fcadea",
+      "previous_sha256": null
+    }
+  ],
+  "totalBytes": 173884,
+  "riverDecorEnabled": true,
+  "originalValveRecovery": "b7df18dd9755820d4712eec0e6c478a3a11fa115",
+  "verification": "Original SHA-256, exact Git blob SHA-1, image decoding and alpha channel verified locally; original bytes uploaded via Git blobs; browser QA pending."
+}
