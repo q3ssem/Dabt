@@ -145,6 +145,8 @@ with sync_playwright() as p:
    if not reduced:
     expect(board).to_have_attribute('data-busy','true',timeout=900)
     assert raft.evaluate("e=>e.getAnimations().some(a=>a.playState==='running')")
+    timing=raft.evaluate("e=>{const a=e.getAnimations().find(a=>a.playState==='running');return {duration:a.effect.getTiming().duration,frames:a.effect.getKeyframes().length,wake:getComputedStyle(e.querySelector('.wake')).animationDuration}}")
+    assert timing['duration']==1560 and timing['frames']==25 and timing['wake']=='1.56s',timing
     play.screenshot(path=str(out/'river-crossing-live.png'),animations='allow',timeout=15000)
    expect(board).to_have_attribute('data-busy','false',timeout=5000)
    expect(raft).to_have_attribute('data-side','1')
