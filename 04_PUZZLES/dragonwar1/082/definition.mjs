@@ -10,5 +10,6 @@ export default {
     4
   ],
   "id": "pz_znim",
-  "levelId": "L01"
+  "levelId": "L01",
+  "expert": {"piles":[8,8,9],"limits":[4,4,4],"levelId":"R03.9-EXPERT"}
 };

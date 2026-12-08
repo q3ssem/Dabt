@@ -1,0 +1,2 @@
+# CRYSTAL II R03.9 — strategic difficulty, batch 1
+082 Dragon: original L01 unchanged, optional Expert before first move. 25 eggs vs 22; 12 legal opening moves vs 9; exactly one winning opening vs three against optimal play. Challenge choice is replayed in existing action log; historical logs retain original implicit L01. No change to game identity, rewards, assets, or old proof format. Expert uses same deterministic optimal opponent. Three progressive hint tiers. Runtime and browser CI pending; this is not visual approval or a claim about all remaining puzzles.
