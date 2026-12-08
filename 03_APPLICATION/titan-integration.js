@@ -3,7 +3,7 @@
 // startup self-check (R04.33), local backup/restore with preview (R04.32), shared components
 // (R04.22/23). Player progress keys are never written here except through explicit restore.
 import {createSettings} from '../02_CORE/settings.js';
-import {singleFlight,planPrefetch} from './ui/efficiency.js';
+import {singleFlight,planSmartPackages,smartNetworkAllowed} from './ui/efficiency.js';
 import {applyText} from '../02_CORE/text-settings.js';
 import {createLocalStats,createResume} from '../02_CORE/player-experience.js';
 import {runSelfCheck,createRepairer} from '../02_CORE/self-check.js';
@@ -58,6 +58,7 @@ export function initTitan({storage,doc=document,win=window}){
    restoreButton=ui.button({label:'استعادة (تُحفظ نسخة من بياناتك الحالية أولًا)',onPress:()=>{if(ticket!==selection)return;if(restoreGate.isLocked())return;const r=restoreSafely(text,{storage:safe,inspect:inspectBackup});if(r.status==='restored'||r.status==='rollback-incomplete')restoreGate.lock();preview.textContent=r.status==='restored'?`تمت الاستعادة: ${r.written.length} سجلًا. أعد تحميل التطبيق قبل متابعة اللعب.`:r.status==='rollback-incomplete'?'تعذر التحقق من التراجع الكامل. احتفظ بسجل الحماية ولا تتابع اللعب قبل المراجعة.':'لم تتم الاستعادة: '+(r.reason??r.status);if(r.status==='restored'||r.status==='rollback-incomplete'){restoreButton?.remove();restoreButton=null;selection++;file.disabled=true;for(const b of doc.querySelectorAll('button,input,select,textarea'))b.disabled=true;for(const a of doc.querySelectorAll('a[href]')){a.removeAttribute('href');a.setAttribute('aria-disabled','true')}if(r.status==='restored')win.location.reload();else showRecovery(r)}}});preview.after(restoreButton);});
   data.append(Object.assign(doc.createElement('label'),{className:'ml-choice',htmlFor:'cr-restore-file',textContent:'استعادة من ملف '}),file,preview);
   screen.append(data);
+  const preload=doc.createElement('section');preload.className='cr-settings-group';preload.append(Object.assign(doc.createElement('h3'),{textContent:'التحميل الذكي'}),ui.status({text:'تجهيز ملفات وأصول اللغزين التاليين تلقائيًا، بحد أقصى 8 ميبيبايت لكل دفعة. يتوقف عند توفير البيانات أو ضعف الاتصال. تنزيل المكتبة كاملة دون اتصال لم يُفعّل بعد.'}));screen.append(preload);
   const report=doc.createElement('details');report.className='cr-settings-group cr-diagnostics';report.append(Object.assign(doc.createElement('summary'),{textContent:'الفحص الذاتي والصيانة'}));
   const out=ui.status({text:'افتح هذا القسم لإجراء الفحص.'});report.append(out);screen.append(report);
   let inspected=false;report.addEventListener('toggle',()=>{if(!report.open||inspected)return;inspected=true;out.textContent='جارٍ الفحص…';checkNow().then(check=>{if(!report.isConnected||restoreGate.isLocked())return;out.textContent=check.status==='ok'?'كل شيء سليم.':check.status==='attention'?`يحتاج انتباهًا: ${check.findings.filter(f=>f.status!=='ok').length} ملاحظة. لم يُحذف أي تقدم.`:'تعذر الفحص على هذا الجهاز.';
@@ -67,9 +68,16 @@ export function initTitan({storage,doc=document,win=window}){
  }
  // R04.14 offline + R04.09 bounded prefetch (not on save-data / 2g, at most 2 next puzzles).
  if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('../sw.js',{scope:'../'}).then(r=>navigator.onLine&&r.update()).catch(()=>{});// explicit update check each load (register() alone does not re-check)
+ let preloadTimer=null;
+ const cancelPreload=()=>{if(preloadTimer!==null)win.clearTimeout(preloadTimer);preloadTimer=null};
+ doc.addEventListener('visibilitychange',()=>{if(doc.hidden)cancelPreload()});win.addEventListener('pagehide',cancelPreload);
  function prefetchNext(packages,id,order){
-  const c=navigator.connection;if(c?.saveData||/2g/.test(c?.effectiveType??'')||!navigator.serviceWorker?.controller)return 0;
-  const urls=planPrefetch(packages,id,order);if(urls.length)navigator.serviceWorker.controller.postMessage({type:'prefetch',urls});return urls.length;
+  cancelPreload();const nav=win.navigator,ids=planSmartPackages(packages,id,order);
+  if(!ids.length||!smartNetworkAllowed(nav)||doc.hidden||!nav.serviceWorker?.controller)return 0;
+  // Defer until after mounting and the first interaction frames. Fast navigation
+  // replaces the timer; the worker bounds in-flight work independently.
+  preloadTimer=win.setTimeout(()=>{preloadTimer=null;if(doc.hidden||!smartNetworkAllowed(nav)||!nav.serviceWorker?.controller)return;nav.serviceWorker.controller.postMessage({type:'smart-prefetch',ids});},1400);
+  return ids.length;
  }
  return Object.freeze({settings,stats,resume,ui,renderSettings,prefetchNext,selfCheck:checkNow,restoreLocked:restoreGate.isLocked});
 }

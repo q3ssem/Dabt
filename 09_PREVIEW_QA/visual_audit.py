@@ -438,6 +438,35 @@ with sync_playwright() as p:
    motion_results[-1]['expertSaveRestore']=['031','057','082','086']
   finally:
    live.close()
+ # R04.2: fresh context, actual service-worker prefetch, cached integrity and
+ # offline load of a puzzle never opened in this context. Keep result separate
+ # from the full-catalog online audit.
+ preload_ctx=browser.new_context(viewport={'width':430,'height':932},device_scale_factor=1,has_touch=True,is_mobile=True)
+ preload_page=preload_ctx.new_page()
+ try:
+  preload_page.goto(url+'03_APPLICATION/index.html#library')
+  assert preload_page.evaluate("'serviceWorker' in navigator"),'Service worker unsupported in this browser context'
+  preload_page.wait_for_function("!!navigator.serviceWorker.controller",timeout=45000)
+  result=preload_page.evaluate("""() => new Promise((resolve,reject)=>{
+    const channel=new MessageChannel(),timer=setTimeout(()=>reject(Error('smart preload timed out')),60000);
+    channel.port1.onmessage=e=>{clearTimeout(timer);channel.port1.close();resolve(e.data)};
+    navigator.serviceWorker.controller.postMessage({type:'smart-prefetch',ids:['pz_aheart']},[channel.port2]);
+  })""")
+  assert result['status']=='ok' and result['planned']>5 and result['failed']==0,result
+  assert result['cached']+result['downloaded']==result['planned'],result
+  cached=preload_page.evaluate("""async()=>{const m=await (await fetch('../04_PUZZLES/PACKAGE_MANIFESTS.json')).json(),p=m.packages.find(p=>p.id==='pz_aheart');const names=await caches.keys(),name=names.find(k=>k.includes('smart-preload-r01')&&k.endsWith('-verified'));const c=await caches.open(name);let n=0;for(const f of [...p.code,...p.assets])if(await c.match(new URL('../'+f.path,location.href).href))n++;return {n,total:p.code.length+p.assets.length}}""")
+  assert cached['n']==cached['total'],cached
+  preload_ctx.set_offline(True)
+  preload_page.goto(url+'03_APPLICATION/index.html#puzzle/pz_aheart')
+  expect(preload_page.locator('.runtime-mount .puzzle-runtime')).to_have_count(1,timeout=20000)
+  preload_page.wait_for_function("document.querySelector('.puzzle-runtime')?.shadowRoot?.children.length>1",timeout=20000)
+  preload_page.evaluate("document.fonts.ready")
+  assert preload_page.locator('.puzzle-runtime img').count()>0
+  assert preload_page.locator('.puzzle-runtime img').evaluate_all("els=>Promise.all(els.map(e=>e.decode().then(()=>true,()=>false))).then(v=>v.every(Boolean))")
+  (out/'smart-preload-audit.json').write_text(json.dumps({'result':result,'cached':cached,'offlineMount':True,'physicalDevice':False},indent=2))
+  print('SMART_PRELOAD_AUDIT '+json.dumps({'result':result,'cached':cached,'offlineMount':True}))
+ finally:
+  preload_ctx.close()
  (out/'motion-audit.json').write_text(json.dumps(motion_results,indent=2))
  print('MOTION_AUDIT '+json.dumps(motion_results))
  (out/'performance-audit.json').write_text(json.dumps(performance_results,indent=2))
