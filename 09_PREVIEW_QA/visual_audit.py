@@ -493,6 +493,17 @@ with sync_playwright() as p:
    prior=worker_call('library-offline-status')
    remove.click()
    assert worker_call('library-offline-status')['readyFiles']==prior['readyFiles']
+  # Liquid shell: interrupt route transitions repeatedly, keep one active tab,
+  # verify a route round trip and ensure no puzzle runtime leaks into catalog.
+  preload_page.evaluate("""()=>{for(const page of ['home','library','campaign','settings','library']){
+   document.querySelector('nav [data-page="'+page+'"]').click();
+  }}""")
+  expect(preload_page.locator('nav [aria-current=page]')).to_have_count(1)
+  expect(preload_page.locator('nav [data-page=library]')).to_have_attribute('aria-current','page')
+  expect(preload_page.locator('.puzzle-runtime')).to_have_count(0)
+  assert preload_page.evaluate("document.querySelector('nav').style.getPropertyValue('--liquid-index')")=='2'
+  # Return to the expected screen for the offline mount test.
+  preload_page.goto(url+'03_APPLICATION/index.html#settings')
   # Keep the native WebKit offline test; capture diagnostics instead of treating
   # successful cache population as proof of offline runtime readiness.
   offline_errors=[]
