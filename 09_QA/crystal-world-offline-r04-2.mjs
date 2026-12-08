@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import vm from 'node:vm';
+const root=new URL('../',import.meta.url);
+const ctx=vm.createContext({URL,Set,self:{registration:{scope:'https://q3ssem.github.io/Dabt/'},addEventListener(){}}});
+vm.runInContext(readFileSync(new URL('sw.js',root),'utf8')+'\nthis.validate=validateWorldManifest;this.validPath=validWorldPath;',ctx);
+const dirs={seas:'SEVEN_SEAS/07_LAB/seven-seas-host',brain:'NEUROGENESIS',athran:'ATHRAN/regenesis'};
+const worlds=Object.entries(dirs).map(([id,path])=>({id,entry:path+'/index.html',files:[{path:path+'/index.html',bytes:10,sha256:'a'.repeat(64)}],totalBytes:10}));
+const m={schemaVersion:1,kind:'mindlab6-offline-worlds',worlds};
+assert.equal(ctx.validate(m).worlds.length,3);
+assert.ok(!ctx.validPath('ATHRAN/regenesis/../other'));
+assert.ok(!ctx.validPath('https://example.com/a'));
+assert.throws(()=>ctx.validate({...m,worlds:[worlds[0],worlds[0],worlds[2]]}));
+assert.throws(()=>ctx.validate({...m,worlds:[{...worlds[0],totalBytes:9},...worlds.slice(1)]}));
+assert.throws(()=>ctx.validate({...m,worlds:[{...worlds[0],files:[{...worlds[0].files[0],bytes:13*1024*1024}],totalBytes:13*1024*1024},...worlds.slice(1)]}));
+console.log('R03 world manifest validation and isolated group bounds passed');

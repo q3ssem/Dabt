@@ -454,7 +454,7 @@ with sync_playwright() as p:
   })""")
   assert result['status']=='ok' and result['planned']>5 and result['failed']==0,result
   assert result['cached']+result['downloaded']==result['planned'],result
-  cached=preload_page.evaluate("""async()=>{const m=await (await fetch('../04_PUZZLES/PACKAGE_MANIFESTS.json')).json(),p=m.packages.find(p=>p.id==='pz_aheart');const names=await caches.keys(),name=names.find(k=>k.includes('smart-preload-r02')&&k.endsWith('-verified'));const c=await caches.open(name);let n=0;for(const f of [...p.code,...p.assets])if(await c.match(new URL('../'+f.path,location.href).href))n++;return {n,total:p.code.length+p.assets.length}}""")
+  cached=preload_page.evaluate("""async()=>{const m=await (await fetch('../04_PUZZLES/PACKAGE_MANIFESTS.json')).json(),p=m.packages.find(p=>p.id==='pz_aheart');const names=await caches.keys(),name=names.find(k=>k.includes('smart-preload-r03')&&k.endsWith('-verified'));const c=await caches.open(name);let n=0;for(const f of [...p.code,...p.assets])if(await c.match(new URL('../'+f.path,location.href).href))n++;return {n,total:p.code.length+p.assets.length}}""")
   assert cached['n']==cached['total'],cached
   # Manual library inventory is calculated from verified entries, and a single
   # explicit batch adds only missing files. Do not download all 137 MB in each QA job.
@@ -478,6 +478,8 @@ with sync_playwright() as p:
   panel.get_by_role('button',name='فحص الملفات').click()
   expect(panel.locator('[data-offline-status]')).to_contain_text('يمكن تنزيل')
   expect(panel.get_by_role('button',name='تنزيل / استكمال المكتبة')).to_be_enabled()
+  for group in ['seas','brain','athran']:
+   expect(preload_page.locator('[data-offline-world="'+group+'"]').get_by_role('button',name='فحص الملفات')).to_be_visible()
   print('OFFLINE_LIBRARY_AUDIT '+json.dumps({'before':before,'batch':batch,'after':after}))
   preload_ctx.set_offline(True)
   preload_page.goto(url+'03_APPLICATION/index.html#puzzle/pz_aheart')

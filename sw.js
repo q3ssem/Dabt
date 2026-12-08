@@ -5,7 +5,7 @@
 // never fetched; player data (localStorage) is never touched. Only this app's own caches are
 // removed on upgrade.
 // R02: verify or refresh cached runtime resources before activation; preserve the old worker on failure.
-const VERSION='mindlab6-sw-crystal-ii-r04-2-smart-preload-r02';
+const VERSION='mindlab6-sw-crystal-ii-r04-2-smart-preload-r03';
 const SHELL=["./03_APPLICATION/ui/offline-library.js","./03_APPLICATION/ui/stage-gate.js","./03_APPLICATION/ui/choice-controls.js","./03_APPLICATION/ui/stage-policy.js","./03_APPLICATION/ui/completion.js","./03_APPLICATION/ui/polish-sound.js","./02_CORE/tone.js","./manifest.webmanifest","./03_APPLICATION/ui/app-icon.svg","./03_APPLICATION/ui/runtime-fit.js","./","./index.html","./03_APPLICATION/index.html","./03_APPLICATION/app.js","./03_APPLICATION/style.css","./03_APPLICATION/shell-polish.css","./03_APPLICATION/ui/tokens.css","./03_APPLICATION/ui/components.css","./03_APPLICATION/ui/crystal.css","./03_APPLICATION/ui/components.js","./03_APPLICATION/ui/icons.js","./03_APPLICATION/ui/efficiency.js","./03_APPLICATION/titan-integration.js","./03_APPLICATION/library-sound.js","./03_APPLICATION/world-display.js","./03_APPLICATION/restore-transaction.js","./03_APPLICATION/restore-gate.js","./03_APPLICATION/navigation.js","./03_APPLICATION/presentation.js","./03_APPLICATION/i18n-catalog.js","./03_APPLICATION/content/routes.json","./03_APPLICATION/content/presentation.json","./02_CORE/settings.js","./02_CORE/text-settings.js","./02_CORE/i18n.js","./02_CORE/player-experience.js","./02_CORE/self-check.js","./02_CORE/backup.js","./02_CORE/save-guard.js","./02_CORE/verified-import.js","./02_CORE/registry.js","./02_CORE/host.js","./02_CORE/scope.js","./02_CORE/audio.js","./02_CORE/save.js","./02_CORE/station-context.js","./02_CORE/progress.js","./04_PUZZLES/PUZZLE_REGISTRY.json","./04_PUZZLES/PACKAGE_MANIFESTS.json","./04_PUZZLES/dragonwar1/register.mjs","./NEUROGENESIS/results.mjs","./NEUROGENESIS/index.html","./ATHRAN/regenesis/index.html","./ATHRAN/regenesis/app.mjs","./SEVEN_SEAS/07_LAB/seven-seas-host/index.html","./SEVEN_SEAS/07_LAB/seven-seas-host/lab.js","./03_APPLICATION/ui/stage-strip.js"];
 // Upgrade must not carry stale code or art into a new manifest generation.
 
@@ -14,6 +14,11 @@ const PRELOAD=VERSION+'-verified';
 const SCOPE=new URL(self.registration.scope);
 const MANIFEST_URL=new URL('04_PUZZLES/PACKAGE_MANIFESTS.json',SCOPE).href;
 const PIN=new URL('__mindlab_internal__/preload-inventory',SCOPE).href;
+const WORLD_URL=new URL('03_APPLICATION/content/WORLD_OFFLINE_MANIFEST.json',SCOPE).href;
+const WORLD_PIN=new URL('__mindlab_internal__/world-inventory',SCOPE).href;
+const WORLD_IDS=new Set(['seas','brain','athran']);
+function validWorldPath(p){return typeof p==='string'&&/^(02_CORE|03_APPLICATION|NEUROGENESIS|LEGACY_NEURO|ATHRAN\/regenesis|ATHRAN_LOCK\/workshops|SEVEN_SEAS\/07_LAB\/seven-seas-host)\/[a-zA-Z0-9_.\/-]+$/.test(p)&&p.split('/').every(x=>x&&x!=='.'&&x!=='..')&&new URL(p,SCOPE).href!==WORLD_URL;}
+function validateWorldManifest(m){if(m?.schemaVersion!==1||m.kind!=='mindlab6-offline-worlds'||!Array.isArray(m.worlds)||m.worlds.length!==3||new Set(m.worlds.map(w=>w.id)).size!==3)throw Error('invalid world inventory');for(const w of m.worlds){if(!WORLD_IDS.has(w.id)||!validWorldPath(w.entry)||!Array.isArray(w.files)||!w.files.length||!w.files.some(f=>f.path===w.entry))throw Error('invalid world');const seen=new Set();let n=0;for(const f of w.files){if(!validWorldPath(f.path)||seen.has(f.path)||!Number.isSafeInteger(f.bytes)||f.bytes<0||f.bytes>12*1024*1024||!/^[a-f0-9]{64}$/.test(f.sha256))throw Error('invalid world member');seen.add(f.path);n+=f.bytes;}if(n!==w.totalBytes)throw Error('invalid world total');}return m;}
 
 // Worker-only authoritative planner: input contains package IDs, never URLs.
 // Select code and presentation resources first; cap automatic work across both puzzles.
@@ -92,8 +97,11 @@ function selectLibraryBatch(missing,limit=MANUAL_LIMIT){
  for(const f of missing){if(selected.length>=limit.files)break;if(bytes+f.bytes>limit.bytes&&selected.length)break;selected.push(f);bytes+=f.bytes}
  return selected;
 }
-async function libraryStatus(){
- const plan=libraryPlan(await inventory()),verified=await caches.open(PRELOAD);
+async function worldPlan(id){
+ if(!WORLD_IDS.has(id))throw Error('unknown world');const c=await caches.open(PRELOAD),r=await c.match(WORLD_PIN);if(!r)throw Error('world inventory not installed');const w=validateWorldManifest(await r.json()).worlds.find(w=>w.id===id);return {packages:1,files:w.files,bytes:w.totalBytes};
+}
+async function libraryStatus(id='library'){
+ const plan=id==='library'?libraryPlan(await inventory()):await worldPlan(id),verified=await caches.open(PRELOAD);
  const keys=new Set((await verified.keys()).map(r=>r.url));
  return librarySnapshot(plan,keys);
 }
@@ -101,8 +109,8 @@ function publicLibraryState(s,status='ok',extra={}){
  const {missing,...counts}=s;
  return {status,...counts,complete:counts.readyFiles===counts.totalFiles,...extra};
 }
-async function libraryBatch(){
- const before=await libraryStatus(),selected=selectLibraryBatch(before.missing);
+async function libraryBatch(id='library'){
+ const before=await libraryStatus(id),selected=selectLibraryBatch(before.missing);
  const normal=await caches.open(VERSION),verified=await caches.open(PRELOAD);
  let cursor=0,failed=0,downloadedBytes=0,quota=false;
  await Promise.all(Array.from({length:Math.min(3,selected.length)},async()=>{
@@ -111,7 +119,7 @@ async function libraryBatch(){
    catch(e){failed++;if(e?.name==='QuotaExceededError')quota=true;}
   }
  }));
- const after=await libraryStatus();
+ const after=await libraryStatus(id);
  return publicLibraryState(after,quota?'quota':failed?'partial':'ok',{failed,downloadedBytes});
 }
 
@@ -149,10 +157,13 @@ self.addEventListener('install',e=>{e.waitUntil((async()=>{
    expected.set(url,f);
   }
   await verified.put(PIN,snapshot);
+  // Optional while R03 inventory is being certified. Missing inventory disables world download only.
+  const worldResponse=await fetch(new Request(WORLD_URL,{cache:'reload'}));
+  if(worldResponse.status!==404){if(!worldResponse.ok)throw Error('world inventory unavailable');const worlds=validateWorldManifest(await worldResponse.clone().json());for(const w of worlds.worlds)for(const f of w.files){const u=new URL(f.path,SCOPE).href,prev=expected.get(u);if(prev&&(prev.bytes!==f.bytes||prev.sha256!==f.sha256))throw Error('world manifest conflicts with package');expected.set(u,f);}await verified.put(WORLD_PIN,worldResponse);}
   const previous=new Map();
   for(const k of await caches.keys())if(k.startsWith('mindlab6-sw-')&&k!==VERSION&&k!==PRELOAD){
    const cache=await caches.open(k);
-   for(const req of await cache.keys())if(ownURL(req.url)&&req.method==='GET'&&!required.has(req.url)&&req.url!==PIN){const wasVerified=k.endsWith('-verified');if(wasVerified||!previous.has(req.url))previous.set(req.url,{cache,req,wasVerified});}
+   for(const req of await cache.keys())if(ownURL(req.url)&&req.method==='GET'&&!required.has(req.url)&&req.url!==PIN&&req.url!==WORLD_PIN){const wasVerified=k.endsWith('-verified');if(wasVerified||!previous.has(req.url))previous.set(req.url,{cache,req,wasVerified});}
   }
   await limited([...previous.values()],async({cache,req,wasVerified})=>{
    const u=new URL(req.url),entry=expected.get(u.origin+u.pathname);
@@ -177,14 +188,15 @@ self.addEventListener('activate',e=>{e.waitUntil((async()=>{
 })())});
 self.addEventListener('fetch',e=>{
  const r=e.request,u=new URL(r.url);
- if(r.method!=='GET'||!ownURL(u.href)||u.href===PIN)return;
+ if(r.method!=='GET'||!ownURL(u.href)||u.href===PIN||u.href===WORLD_PIN)return;
  e.respondWith((async()=>{
   const cache=await caches.open(VERSION);
   // Explicitly verified package bytes are safe to use immediately. Shell and
   // manifests still refresh online, so normal updates are not blocked.
   if(u.href===MANIFEST_URL){const verified=await caches.open(PRELOAD),snapshot=await verified.match(PIN);if(snapshot)return snapshot;}
-  if(u.href!==MANIFEST_URL){
-   const verified=await caches.open(PRELOAD),hit=await verified.match(u.href);
+  if(u.href===WORLD_URL){const verified=await caches.open(PRELOAD),snapshot=await verified.match(WORLD_PIN);if(snapshot)return snapshot;}
+  if(u.href!==MANIFEST_URL&&u.href!==WORLD_URL){
+   const verified=await caches.open(PRELOAD),hit=await verified.match(u.href,{ignoreSearch:u.pathname.endsWith('.html')});
    if(hit){const ranged=await rangeResponse(r,hit);if(ranged)return ranged;}
   }
   try{const res=await fetch(r);if(res.status===200&&res.type==='basic'&&!r.headers.has('range'))await cache.put(r,res.clone()).catch(()=>{});return res}
@@ -195,15 +207,16 @@ self.addEventListener('message',e=>{
  const data=e.data,port=e.ports?.[0],reply=value=>{try{port?.postMessage(value)}catch{}};
  // Explicit owner download is paged by the visible app. A closed/suspended page
  // cannot trigger a second batch; previously verified files survive reopening.
+ const group=data?.group??'library';if(group!=='library'&&!WORLD_IDS.has(group))return;
  if(data?.type==='library-offline-status'){
   if(!port)return;
-  e.waitUntil(libraryStatus().then(s=>reply(publicLibraryState(s)),()=>reply({status:'unavailable'})));
+  e.waitUntil(libraryStatus(group).then(s=>reply(publicLibraryState(s)),()=>reply({status:'unavailable'})));
   return;
  }
  if(data?.type==='library-offline-batch'){
   if(!port)return;
   if(autoJob||manualJob){reply({status:'busy'});return}
-  manualJob=libraryBatch().then(reply,()=>reply({status:'unavailable'})).finally(()=>{manualJob=null});
+  manualJob=libraryBatch(group).then(reply,()=>reply({status:'unavailable'})).finally(()=>{manualJob=null});
   e.waitUntil(manualJob);return;
  }
  if(data?.type!=='smart-prefetch'||!Array.isArray(data.ids)||data.ids.length>2||!data.ids.every(x=>typeof x==='string'&&/^pz_[a-z0-9_]+$/.test(x)))return;

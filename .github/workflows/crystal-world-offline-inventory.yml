@@ -1,0 +1,26 @@
+name: Crystal world offline inventory
+on:
+  push:
+    branches:
+      - integration/mindlab-vi-crystal-ii-r01
+    paths:
+      - TITAN/tools/build-world-offline-manifest.mjs
+      - .github/workflows/crystal-world-offline-inventory.yml
+      - 03_APPLICATION/content/WORLD_OFFLINE_MANIFEST.json
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build actual runtime inventory
+        run: node TITAN/tools/build-world-offline-manifest.mjs --emit
+      - uses: actions/upload-artifact@v4
+        with:
+          name: world-offline-manifest
+          path: 03_APPLICATION/content/WORLD_OFFLINE_MANIFEST.json
+          if-no-files-found: error
