@@ -1,4 +1,4 @@
-import {interactionTone} from '../../02_CORE/tone.js';
+import {puzzleTone} from '../../02_CORE/tone.js';
 const copy=x=>JSON.parse(JSON.stringify(x));
 // TITAN II: the app shell zooms the 430px stage on narrower screens and publishes
 // --runtime-touch = ceil(44/zoom). Every engine control gets that floor, so touch targets stay
@@ -18,7 +18,7 @@ export function createLegacyDriver({target,scope,signal,services,manifest},{E,cr
  const valid=s=>{try{return !!s&&JSON.stringify(E.restore(s))===JSON.stringify(s)}catch{return false}};
  const validate=x=>!!x&&x.schema===1&&Number.isInteger(x.hints)&&x.hints>=0&&x.hints<=3&&valid(x.state);
  const send=a=>{if(dead||signal.aborted)return false;try{return services.dispatch(a)}catch(e){const box=shadow?.querySelector('[role=status]');if(box)box.textContent='تعذر حفظ التقدم؛ اخرج وأعد المحاولة.';throw e}};
- const tone=name=>{if(dead||!services.audio)return;services.audio.play(interactionTone(name))};
+ const tone=name=>{if(dead||!services.audio||services.audio.muted)return;services.audio.play(puzzleTone(number,name))};
  const driver={
  async mount(){
   // TITAN II: WebKit can fail a body read ('Load failed') when puzzles are switched quickly;
