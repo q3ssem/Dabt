@@ -63,7 +63,7 @@ jobs:
         run: |
           set -euo pipefail
           cd /tmp/deploy/site
-          url=$(npx --yes vercel@48.12.0 deploy . --yes --scope "$SCOPE" --token "$VERCEL_TOKEN" 2>/tmp/vercel.log | tail -1) || { cat /tmp/vercel.log; exit 1; }
+          url=$(npx --yes vercel@48.12.0 deploy . --yes --token "$VERCEL_TOKEN" 2>/tmp/vercel.log | tail -1) || { cat /tmp/vercel.log; exit 1; }
           case "$url" in https://*.vercel.app) ;; *) echo "::error::unexpected deploy output"; cat /tmp/vercel.log; exit 1;; esac
           echo "$url" > /tmp/url.txt; echo "Deployed preview: $url"
           code=$(curl -s -o /dev/null -w '%{http_code}' "$url/")
