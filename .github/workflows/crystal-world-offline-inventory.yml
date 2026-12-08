@@ -18,7 +18,12 @@ jobs:
         with:
           node-version: '22'
       - name: Build actual runtime inventory
-        run: node TITAN/tools/build-world-offline-manifest.mjs --emit
+        run: |
+          if test -f 03_APPLICATION/content/WORLD_OFFLINE_MANIFEST.json; then
+            node TITAN/tools/build-world-offline-manifest.mjs --check
+          else
+            node TITAN/tools/build-world-offline-manifest.mjs --emit
+          fi
       - uses: actions/upload-artifact@v4
         with:
           name: world-offline-manifest

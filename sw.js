@@ -199,6 +199,8 @@ self.addEventListener('fetch',e=>{
    const verified=await caches.open(PRELOAD),hit=await verified.match(u.href,{ignoreSearch:u.pathname.endsWith('.html')});
    if(hit){const ranged=await rangeResponse(r,hit);if(ranged)return ranged;}
   }
+  // Offline-aware shell fallback avoids waiting on a known disconnected network.
+  if(self.navigator?.onLine===false){const hit=await cache.match(r,{ignoreSearch:u.pathname.endsWith('.html')});if(hit){const ranged=await rangeResponse(r,hit);if(ranged)return ranged}}
   try{const res=await fetch(r);if(res.status===200&&res.type==='basic'&&!r.headers.has('range'))await cache.put(r,res.clone()).catch(()=>{});return res}
   catch(err){const hit=await cache.match(r,{ignoreSearch:u.pathname.endsWith('.html')});if(hit){const ranged=await rangeResponse(r,hit);if(ranged)return ranged}throw err}
  })());

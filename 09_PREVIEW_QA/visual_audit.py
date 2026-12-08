@@ -481,9 +481,24 @@ with sync_playwright() as p:
   for group in ['seas','brain','athran']:
    expect(preload_page.locator('[data-offline-world="'+group+'"]').get_by_role('button',name='فحص الملفات')).to_be_visible()
   print('OFFLINE_LIBRARY_AUDIT '+json.dumps({'before':before,'batch':batch,'after':after}))
+  # Keep the native WebKit offline test; capture diagnostics instead of treating
+  # successful cache population as proof of offline runtime readiness.
+  offline_errors=[]
+  preload_page.on('console',lambda msg:offline_errors.append({'type':msg.type,'text':msg.text[:400]}) if msg.type in ['warning','error'] else None)
+  preload_page.on('pageerror',lambda e:offline_errors.append({'type':'pageerror','text':str(e)[:400]}))
+  preload_page.on('requestfailed',lambda req:offline_errors.append({'type':'requestfailed','url':req.url,'failure':req.failure}))
   preload_ctx.set_offline(True)
-  preload_page.goto(url+'03_APPLICATION/index.html#puzzle/pz_aheart')
-  expect(preload_page.locator('.runtime-mount .puzzle-runtime')).to_have_count(1,timeout=20000)
+  try:
+   preload_page.goto(url+'03_APPLICATION/index.html#puzzle/pz_aheart')
+   expect(preload_page.locator('.runtime-mount .puzzle-runtime')).to_have_count(1,timeout=20000)
+  except Exception:
+   try:
+    diag=preload_page.evaluate("""async()=>({url:location.href,online:navigator.onLine,controller:!!navigator.serviceWorker?.controller,body:document.body?.innerText.slice(0,1200),caches:await caches.keys()})""")
+   except Exception as e:
+    diag={'diagnosticFailure':str(e)}
+   print('OFFLINE_FAILURE_DIAGNOSTIC '+json.dumps({'diag':diag,'errors':offline_errors[-30:]},ensure_ascii=False))
+   preload_page.screenshot(path=str(out/'offline-failure.png'),timeout=10000)
+   raise
   preload_page.wait_for_function("document.querySelector('.puzzle-runtime')?.shadowRoot?.children.length>1",timeout=20000)
   preload_page.evaluate("document.fonts.ready")
   assert preload_page.locator('.puzzle-runtime img').count()>0
