@@ -21,8 +21,7 @@ export const STAGE_STRIP_CSS = `
 const SHEET_CSS = `
 .ml-stage-sheet{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:flex-end;justify-content:center;background:rgba(41,38,33,.38);padding:0 max(10px,env(safe-area-inset-right)) 0 max(10px,env(safe-area-inset-left))}
 .ml-stage-sheet[hidden]{display:none}
-.ml-stage-panel{inline-size:min(560px,100%);max-block-size:min(78vh,620px);overflow:auto;overscroll-behavior:contain;background:var(--ml-color-surface,#fffcf5);color:var(--ml-color-ink,#292621);border-radius:var(--ml-radius-large,22px) var(--ml-radius-large,22px) 0 0;box-shadow:var(--ml-shadow-raised);padding:var(--ml-space-4,16px) var(--ml-space-4,16px) max(var(--ml-space-5,24px),env(safe-area-inset-bottom));font-family:var(--ml-font-family,system-ui,sans-serif);animation:ml-stage-up var(--ml-motion-base,200ms) var(--ml-motion-easing,ease)}
-@keyframes ml-stage-up{from{transform:translateY(24px);opacity:.6}}
+.ml-stage-panel{inline-size:min(560px,100%);max-block-size:min(78vh,620px);overflow:auto;overscroll-behavior:contain;background:var(--ml-color-surface,#fffcf5);color:var(--ml-color-ink,#292621);border-radius:var(--ml-radius-large,22px) var(--ml-radius-large,22px) 0 0;box-shadow:var(--ml-shadow-raised);padding:var(--ml-space-4,16px) var(--ml-space-4,16px) max(var(--ml-space-5,24px),env(safe-area-inset-bottom));font-family:var(--ml-font-family,system-ui,sans-serif)}
 .ml-stage-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-block-end:var(--ml-space-3,12px)}
 .ml-stage-head h2{margin:0;font-size:calc(18px * var(--ml-text-scale,1))}
 .ml-stage-head p{margin:2px 0 0;font-size:calc(13px * var(--ml-text-scale,1));color:var(--ml-color-ink-muted,#62584b)}
@@ -37,8 +36,6 @@ const SHEET_CSS = `
 .ml-stage-grid button:disabled::after{content:'🔒';position:absolute;inset-block-start:3px;inset-inline-end:4px;font-size:11px}
 .ml-stage-legend{display:flex;flex-wrap:wrap;gap:12px;margin-block-start:var(--ml-space-3,12px);font-size:calc(12px * var(--ml-text-scale,1));color:var(--ml-color-ink-muted,#62584b)}
 html[data-contrast=high] .ml-stage-grid button{border-width:2px;border-color:currentColor}
-html[data-motion=reduce] .ml-stage-panel{animation:none}
-@media (prefers-reduced-motion: reduce){.ml-stage-panel{animation:none}}
 `;
 
 let sheetSheet = null;
