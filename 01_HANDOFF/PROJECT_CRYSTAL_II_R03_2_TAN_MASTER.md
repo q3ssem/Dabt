@@ -1,0 +1,3 @@
+# R03.2 — Tan Master
+
+Six exact-cover unique geometric regions (identical-piece swaps excluded), 114 candidate checks, 208 integration assertions including original and mixed save proof replay, stage gate, undo/redo and package hashes. Eight original pieces and art retained. Drag placement preview green/red, placed piece count, rotation/flip controls disabled when selected piece is installed. Original input rules unchanged. Difficulty metric is a search proxy, not a human trial. New schema not backward readable; backups required for rollback. UI syntax checked but actual pointer/touch/browser rendering and Node build remain pending. No main/production changes.
