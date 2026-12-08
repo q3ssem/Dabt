@@ -1,0 +1,20 @@
+{
+  "id": "./",
+  "name": "MINDLAB VI — مختبر العقل",
+  "short_name": "MINDLAB VI",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F4EBDB",
+  "theme_color": "#344b41",
+  "icons": [
+    {
+      "src": "./03_APPLICATION/ui/app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
