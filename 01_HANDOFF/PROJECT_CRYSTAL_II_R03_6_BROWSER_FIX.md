@@ -1,0 +1,3 @@
+# R03.6 — First live browser findings
+
+Run 48048051975: engine job PASS (85 packages, 1953 entries, 1742 unique files, 198 stages; regenerated manifest and all regressions passed). Both browser jobs reached end of 77 library navigation/close loop, then timed out on obsolete link label. Visual audit stopped on 78 static landing links (retired pz_soko retained there). Removed the stale link and corrected group count, added exact catalog parity regression. Corrected library return link selector, 4 world tiles, 19 modern/research routes and separate 40 classic route smoke (not full gameplay). Excluded hidden buttons from visible top-control check. Cache bumped. Retest needed; no browser PASS claim. No official release or main changes.

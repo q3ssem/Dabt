@@ -58,7 +58,7 @@ def run(engine):
                 expect(library).to_be_visible()
                 expect(page.locator(".puzzle-runtime")).to_have_count(0)
                 assert not errors, (puzzle_id, errors)
-            page.get_by_role("link", name="التجربة الشاملة", exact=False).tap()
+            page.get_by_role("link", name="جميع العوالم", exact=False).tap()
 
             page.get_by_role("link", name="البحار السبعة", exact=False).first.tap()
             expect(page.locator("[data-station]")).to_have_count(21)
@@ -75,24 +75,32 @@ def run(engine):
             page.get_by_role("link", name="التجربة الشاملة", exact=False).tap()
 
             page.get_by_role("link", name="ألعاب العقل", exact=False).first.tap()
-            brain_links = page.locator('a[href*="?game="]')
+            brain_links = page.locator('a.game:not(.classic)[href*="?game="]')
             expect(brain_links).to_have_count(19)
-            for index in range(19):
-                link = brain_links.nth(index)
-                with page.expect_navigation() as navigation:
-                    link.tap()
-                assert navigation.value.ok, navigation.value.url
+            # Modern/research games: some are under a collapsed research section.
+            modern = brain_links.evaluate_all('els=>els.map(e=>e.href)')
+            classic = page.locator('a.game.classic[href*="?game="]').evaluate_all('els=>els.map(e=>e.href)')
+            assert len(classic) == 40
+            catalog_url = page.url
+            for index, href in enumerate(modern + classic):
+                response = page.goto(href)
+                assert response and response.ok, href
                 expect(page.locator("body")).to_be_visible()
-                page.go_back()
-                expect(brain_links).to_have_count(19)
-                assert not errors, (index, errors)
+                if index < len(modern):
+                    expect(page.locator('#game')).to_have_value(href.split('game=')[1])
+                    expect(page.locator('#round')).not_to_be_empty()
+                else:
+                    expect(page.locator('#app')).to_be_attached()
+                assert not errors, (index, href, errors)
+            page.goto(catalog_url)
+            expect(brain_links).to_have_count(19)
             page.get_by_role("link", name="التجربة الشاملة", exact=False).tap()
-            expect(page.locator(".tile")).to_have_count(3)
+            expect(page.locator(".tile")).to_have_count(4)
             assert not errors, errors
         finally:
             browser.close()
     return {"engine": engine, "status": "PASS", "libraryClose": len(visible), "seaClose": 21,
-            "brainRoutes": 19, "uncaughtErrors": 0, "httpErrors": 0, "physicalDevice": False}
+            "brainRoutes": 19, "classicRouteSmoke": 40, "uncaughtErrors": 0, "httpErrors": 0, "physicalDevice": False}
 
 
 if __name__ == "__main__":

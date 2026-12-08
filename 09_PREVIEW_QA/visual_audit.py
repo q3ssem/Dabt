@@ -38,7 +38,7 @@ CHECK=r"""() => {
   }
  }
  const bar=document.querySelector('.runtime-bar');
- const topControls=bar?[...bar.querySelectorAll('button')].map(e=>{const r=rect(e);return {label:e.textContent,visible:r.top>=-1&&r.left>=-1&&r.bottom<=viewport.h+1&&r.right<=viewport.w+1}}):[];
+ const topControls=bar?[...bar.querySelectorAll('button')].filter(visible).map(e=>{const r=rect(e);return {label:e.textContent,visible:r.top>=-1&&r.left>=-1&&r.bottom<=viewport.h+1&&r.right<=viewport.w+1}}):[];
  return {viewport,controlCount:controls.length,smallCount:small.length,clippedCount:clipped.length,outsideCount:outside.length,overlapCount:overlap.length,badImageCount:badImages.length,small:small.slice(0,30),clipped:clipped.slice(0,30),outside:outside.slice(0,30),overlap:overlap.slice(0,30),badImages:badImages.slice(0,30),topControls};
 }"""
 with sync_playwright() as p:
@@ -57,7 +57,7 @@ with sync_playwright() as p:
   page.screenshot(path=str(out/(section+'-'+id+'.png')),animations='disabled',timeout=15000)
  page.goto(url)
  links=page.locator('a.puzzle').evaluate_all('els=>els.map(e=>e.href)')
- assert len(links)==77
+ assert len(links)==77, len(links)
  for link in links:
   page.goto(link)
   expect(page.locator('.runtime-mount .puzzle-runtime')).to_have_count(1)
