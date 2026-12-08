@@ -1,0 +1,4648 @@
+{
+  "schema": 1,
+  "family": "pz_untangle",
+  "method": "planar wheel subgraphs with permuted starts; crossing count is a difficulty proxy, not shortest move proof; actual legal move replay",
+  "engineAssertions": 382,
+  "stages": [
+    {
+      "stageId": "pz_untangle:SO3:01",
+      "layoutId": "UNTANGLE-MASTER-01",
+      "definition": {
+        "width": 400,
+        "height": 520,
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            0,
+            4
+          ]
+        ],
+        "start": [
+          [
+            355,
+            260
+          ],
+          [
+            45,
+            260
+          ],
+          [
+            200,
+            260
+          ],
+          [
+            200,
+            465
+          ],
+          [
+            200,
+            55
+          ]
+        ],
+        "source_challenge": "SO3-01",
+        "puzzleId": "pz_untangle",
+        "levelId": "SO3-01",
+        "title": "فك التشابك"
+      },
+      "metrics": {
+        "crossings": 3,
+        "verifiedMoves": 6
+      },
+      "classic": {
+        "crossings": 2
+      },
+      "qaActions": [
+        {
+          "type": "move",
+          "index": 1,
+          "x": 200,
+          "y": 145
+        },
+        {
+          "type": "move",
+          "index": 3,
+          "x": 45,
+          "y": 260
+        },
+        {
+          "type": "move",
+          "index": 1,
+          "x": 200,
+          "y": 465
+        },
+        {
+          "type": "move",
+          "index": 2,
+          "x": 200,
+          "y": 145
+        },
+        {
+          "type": "move",
+          "index": 3,
+          "x": 200,
+          "y": 260
+        },
+        {
+          "type": "move",
+          "index": 2,
+          "x": 45,
+          "y": 260
+        }
+      ]
+    },
+    {
+      "stageId": "pz_untangle:SO3:02",
+      "layoutId": "UNTANGLE-MASTER-02",
+      "definition": {
+        "width": 400,
+        "height": 520,
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            1,
+            4
+          ]
+        ],
+        "start": [
+          [
+            200,
+            465
+          ],
+          [
+            200,
+            260
+          ],
+          [
+            355,
+            260
+          ],
+          [
+            45,
+            260
+          ],
+          [
+            200,
+            55
+          ]
+        ],
+        "source_challenge": "SO3-02",
+        "puzzleId": "pz_untangle",
+        "levelId": "SO3-02",
+        "title": "فك التشابك"
+      },
+      "metrics": {
+        "crossings": 3,
+        "verifiedMoves": 11
+      },
+      "classic": {
+        "crossings": 2
+      },
+      "qaActions": [
+        {
+          "type": "move",
+          "index": 0,
+          "x": 200,
+          "y": 145
+        },
+        {
+          "type": "move",
+          "index": 2,
+          "x": 200,
+          "y": 465
+        },
+        {
+          "type": "move",
+          "index": 0,
+          "x": 355,
+          "y": 260
+        },
+        {
+          "type": "move",
+          "index": 1,
+          "x": 200,
+          "y": 145
+        },
+        {
+          "type": "move",
+          "index": 2,
+          "x": 200,
+          "y": 260
+        },
+        {
+          "type": "move",
+          "index": 1,
+          "x": 200,
+          "y": 465
+        },
+        {
+          "type": "move",
+          "index": 2,
+          "x": 200,
+          "y": 145
+        },
+        {
+          "type": "move",
+          "index": 3,
+          "x": 200,
+          "y": 260
+        },
+        {
+          "type": "move",
+          "index": 2,
+          "x": 45,
+          "y": 260
+        },
+        {
+          "type": "move",
+          "index": 3,
+          "x": 200,
+          "y": 145
+        },
+        {
+          "type": "move",
+          "index": 4,
+          "x": 200,
+          "y": 260
+        }
+      ]
+    },
+    {
+      "stageId": "pz_untangle:SO3:03",
+      "layoutId": "UNTANGLE-MASTER-03",
+      "definition": {
+        "width": 400,
+        "height": 520,
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            0
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            1,
+            5
+          ]
+        ],
+        "start": [
+          [
+            75,
+            140
+          ],
+          [
+            200,
+            260
+          ],
+          [
+            248,
+            65
+          ],
+          [
+            75,
+            380
+          ],
+          [
+            355,
+            260
+          ],
+          [
+            248,
+            455
+          ]
+        ],
+        "source_challenge": "SO3-03",
+        "puzzleId": "pz_untangle",
+        "levelId": "SO3-03",
+        "title": "فك التشابك"
+      },
+      "metrics": {
+        "crossings": 6,
+        "verifiedMoves": 11
+      },
+      "classic": {
+        "crossings": 5
+      },
+      "qaActions": [
+        {
+          "type": "move",
+          "index": 0,
+          "x": 200,
+          "y": 145
+        },
+        {
+          "type": "move",
+          "index": 4,
+          "x": 75,
+          "y": 140
+        },
+        {
+          "type": "move",
+          "index": 0,
+          "x": 355,
+          "y": 260
+        },
+        {
+          "type": "move",
+          "index": 1,
+          "x": 200,
+          "y": 145
+        },
+        {
+          "type": "move",
+          "index": 5,
+          "x": 200,
+          "y": 260
+        },
+        {
+          "type": "move",
+          "index": 1,
+          "x": 248,
+          "y": 455
+        },
+        {
+          "type": "move",
+          "index": 2,
+          "x": 200,
+          "y": 145
+        },
+        {
+          "type": "move",
+          "index": 3,
+          "x": 248,
+          "y": 65
+        },
+        {
+          "type": "move",
+          "index": 2,
+          "x": 75,
+          "y": 380
+        },
+        {
+          "type": "move",
+          "index": 3,
+          "x": 200,
+          "y": 145
+        },
+        {
+          "type": "move",
+          "index": 4,
+          "x": 248,
+          "y": 65
+        }
+      ]
+    },
+    {
+      "stageId": "pz_untangle:SO3:04",
+      "layoutId": "UNTANGLE-MASTER-04",
+      "definition": {
+        "width": 400,
+        "height": 520,
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            0
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            3,
+            5
+          ]
+        ],
+        "start": [
+          [
+            248,
+            65
+          ],
+          [
+            200,
+            260
+          ],
+          [
+            75,
+            140
+          ],
+          [
+            355,
+            260
+          ],
+          [
+            75,
+            380
+          ],
+          [
+            248,
+            455
+          ]
+        ],
+        "source_challenge": "SO3-04",
+        "puzzleId": "pz_untangle",
+        "levelId": "SO3-04",
+        "title": "فك التشابك"
+      },
+      "metrics": {
+        "crossings": 7,
+        "verifiedMoves": 11
+      },
+      "classic": {
+        "crossings": 1
+      },
+      "qaActions": [
+        {
+          "type": "move",
+          "index": 0,
+          "x": 200,
+          "y": 145
+        },
+        {
+          "type": "move",
+          "index": 3,
+          "x": 248,
+          "y": 65
+        },
+        {
+          "type": "move",
+          "index": 0,
+          "x": 355,
+          "y": 260
+        },
+        {
+          "type": "move",
+          "index": 1,
+          "x": 200,
+          "y": 145
+        },
+        {
+          "type": "move",
+          "index": 5,
+          "x": 200,
+          "y": 260
+        },
+        {
+          "type": "move",
+          "index": 1,
+          "x": 248,
+          "y": 455
+        },
+        {
+          "type": "move",
+          "index": 2,
+          "x": 200,
+          "y": 145
+        },
+        {
+          "type": "move",
+          "index": 4,
+          "x": 75,
+          "y": 140
+        },
+        {
+          "type": "move",
+          "index": 2,
+          "x": 75,
+          "y": 380
+        },
+        {
+          "type": "move",
+          "index": 3,
+          "x": 200,
+          "y": 145
+        },
+        {
+          "type": "move",
+          "index": 4,
+          "x": 248,
+          "y": 65
+        }
+      ]
+    },
+    {
+      "stageId": "pz_untangle:SO3:05",
+      "layoutId": "UNTANGLE-MASTER-05",
+      "definition": {
+        "width": 400,
+        "height": 520,
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            5,
+            0
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            1,
+            6
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            5,
+            6
+          ]
+        ],
+        "start": [
+          [
+            355,
+            260
+          ],
+          [
+            200,
+            260
+          ],
+          [
+            123,
+            438
+          ],
+          [
+            122,
+            82
+          ],
+          [
+            45,
+            260
+          ],
+          [
+            278,
+            82
+          ],
+          [
+            278,
+            438
+          ]
+        ],
+        "source_challenge": "SO3-05",
+        "puzzleId": "pz_untangle",
+        "levelId": "SO3-05",
+        "title": "فك التشابك"
+      },
+      "metrics": {
+        "crossings": 8,
+        "verifiedMoves": 6
+      },
+      "classic": {
+        "crossings": 7
+      },
+      "qaActions": [
+        {
+          "type": "move",
+          "index": 1,
+          "x": 200,
+          "y": 145
+        },
+        {
+          "type": "move",
+          "index": 6,
+          "x": 200,
+          "y": 260
+        },
+        {
+          "type": "move",
+          "index": 1,
+          "x": 278,
+          "y": 438
+        },
+        {
+          "type": "move",
+          "index": 3,
+          "x": 200,
+          "y": 145
+        },
+        {
+          "type": "move",
+          "index": 4,
+          "x": 122,
+          "y": 82
+        },
+        {
+          "type": "move",
+          "index": 3,
+          "x": 45,
+          "y": 260
+        }
+      ]
+    },
+    {
+      "stageId": "pz_untangle:SO3:06",
+      "layoutId": "UNTANGLE-MASTER-06",
+      "definition": {
+        "width": 400,
+        "height": 520,
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            5,
+            0
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            1,
+            6
+          ]
+        ],
+        "start": [
+          [
+            123,
+            438
+          ],
+          [
+            278,
+            82
+          ],
+          [
+            200,
+            260
+          ],
+          [
+            45,
+            260
+          ],
+          [
+            278,
+            438
+          ],
+          [
+            355,
+            260
+          ],
+          [
+            122,
+            82
+          ]
+        ],
+        "source_challenge": "SO3-06",
+        "puzzleId": "pz_untangle",
+        "levelId": "SO3-06",
+        "title": "فك التشابك"
+      },
+      "metrics": {
+        "crossings": 9,
+        "verifiedMoves": 14
+      },
+      "classic": {
+        "crossings": 3
+      },
+      "qaActions": [
+        {
+          "type": "move",
+          "index": 0,
+          "x": 200,
+          "y": 145
+        },
+        {
+          "type": "move",
+          "index": 5,
+          "x": 123,
+          "y": 438
+        },
+        {
+          "type": "move",
+          "index": 0,
+          "x": 355,
+          "y": 260
+        },
+        {
+          "type": "move",
+          "index": 1,
+          "x": 200,
+          "y": 145
+        },
+        {
+          "type": "move",
+          "index": 4,
+          "x": 278,
+          "y": 82
+        },
+        {
+          "type": "move",
+          "index": 1,
+          "x": 278,
+          "y": 438
+        },
+        {
+          "type": "move",
+          "index": 2,
+          "x": 200,
+          "y": 145
+        },
+        {
+          "type": "move",
+          "index": 5,
+          "x": 200,
+          "y": 260
+        },
+        {
+          "type": "move",
+          "index": 2,
+          "x": 123,
+          "y": 438
+        },
+        {
+          "type": "move",
+          "index": 4,
+          "x": 200,
+          "y": 145
+        },
+        {
+          "type": "move",
+          "index": 6,
+          "x": 278,
+          "y": 82
+        },
+        {
+          "type": "move",
+          "index": 4,
+          "x": 122,
+          "y": 82
+        },
+        {
+          "type": "move",
+          "index": 5,
+          "x": 200,
+          "y": 145
+        },
+        {
+          "type": "move",
+          "index": 6,
+          "x": 200,
+          "y": 260
+        }
+      ]
+    },
+    {
+      "stageId": "pz_untangle:SO3:07",
+      "layoutId": "UNTANGLE-MASTER-07",
+      "definition": {
+        "width": 400,
+        "height": 520,
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            6,
+            0
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            3,
+            7
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            2,
+            7
+          ]
+        ],
+        "start": [
+          [
+            297,
+            100
+          ],
+          [
+            166,
+            60
+          ],
+          [
+            200,
+            260
+          ],
+          [
+            355,
+            260
+          ],
+          [
+            60,
+            171
+          ],
+          [
+            297,
+            420
+          ],
+          [
+            166,
+            460
+          ],
+          [
+            60,
+            349
+          ]
+        ],
+        "source_challenge": "SO3-07",
+        "puzzleId": "pz_untangle",
+        "levelId": "SO3-07",
+        "title": "فك التشابك"
+      },
+      "metrics": {
+        "crossings": 11,
+        "verifiedMoves": 14
+      },
+      "classic": {
+        "crossings": 5
+      },
+      "qaActions": [
+        {
+          "type": "move",
+          "index": 0,
+          "x": 200,
+          "y": 145
+        },
+        {
+          "type": "move",
+          "index": 3,
+          "x": 297,
+          "y": 100
+        },
+        {
+          "type": "move",
+          "index": 0,
+          "x": 355,
+          "y": 260
+        },
+        {
+          "type": "move",
+          "index": 1,
+          "x": 200,
+          "y": 145
+        },
+        {
+          "type": "move",
+          "index": 5,
+          "x": 166,
+          "y": 60
+        },
+        {
+          "type": "move",
+          "index": 1,
+          "x": 297,
+          "y": 420
+        },
+        {
+          "type": "move",
+          "index": 2,
+          "x": 200,
+          "y": 145
+        },
+        {
+          "type": "move",
+          "index": 6,
+          "x": 200,
+          "y": 260
+        },
+        {
+          "type": "move",
+          "index": 2,
+          "x": 166,
+          "y": 460
+        },
+        {
+          "type": "move",
+          "index": 3,
+          "x": 200,
+          "y": 145
+        },
+        {
+          "type": "move",
+          "index": 7,
+          "x": 297,
+          "y": 100
+        },
+        {
+          "type": "move",
+          "index": 3,
+          "x": 60,
+          "y": 349
+        },
+        {
+          "type": "move",
+          "index": 6,
+          "x": 200,
+          "y": 145
+        },
+        {
+          "type": "move",
+          "index": 7,
+          "x": 200,
+          "y": 260
+        }
+      ]
+    },
+    {
+      "stageId": "pz_untangle:SO3:08",
+      "layoutId": "UNTANGLE-MASTER-08",
+      "definition": {
+        "width": 400,
+        "height": 520,
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            6,
+            0
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            6,
+            7
+          ]
+        ],
+        "start": [
+          [
+            200,
+            260
+          ],
+          [
+            166,
+            60
+          ],
+          [
+            166,
+            460
+          ],
+          [
+            297,
+            100
+          ],
+          [
+            355,
+            260
+          ],
+          [
+            60,
+            349
+          ],
+          [
+            297,
+            420
+          ],
+          [
+            60,
+            171
+          ]
+        ],
+        "source_challenge": "SO3-08",
+        "puzzleId": "pz_untangle",
+        "levelId": "SO3-08",
+        "title": "فك التشابك"
+      },
+      "metrics": {
+        "crossings": 15,
+        "verifiedMoves": 14
+      },
+      "classic": {
+        "crossings": 9
+      },
+      "qaActions": [
+        {
+          "type": "move",
+          "index": 0,
+          "x": 200,
+          "y": 145
+        },
+        {
+          "type": "move",
+          "index": 4,
+          "x": 200,
+          "y": 260
+        },
+        {
+          "type": "move",
+          "index": 0,
+          "x": 355,
+          "y": 260
+        },
+        {
+          "type": "move",
+          "index": 1,
+          "x": 200,
+          "y": 145
+        },
+        {
+          "type": "move",
+          "index": 6,
+          "x": 166,
+          "y": 60
+        },
+        {
+          "type": "move",
+          "index": 1,
+          "x": 297,
+          "y": 420
+        },
+        {
+          "type": "move",
+          "index": 3,
+          "x": 200,
+          "y": 145
+        },
+        {
+          "type": "move",
+          "index": 5,
+          "x": 297,
+          "y": 100
+        },
+        {
+          "type": "move",
+          "index": 3,
+          "x": 60,
+          "y": 349
+        },
+        {
+          "type": "move",
+          "index": 4,
+          "x": 200,
+          "y": 145
+        },
+        {
+          "type": "move",
+          "index": 7,
+          "x": 200,
+          "y": 260
+        },
+        {
+          "type": "move",
+          "index": 4,
+          "x": 60,
+          "y": 171
+        },
+        {
+          "type": "move",
+          "index": 5,
+          "x": 200,
+          "y": 145
+        },
+        {
+          "type": "move",
+          "index": 6,
+          "x": 297,
+          "y": 100
+        }
+      ]
+    },
+    {
+      "stageId": "pz_untangle:SO3:09",
+      "layoutId": "UNTANGLE-MASTER-09",
+      "definition": {
+        "width": 400,
+        "height": 520,
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            7,
+            0
+          ],
+          [
+            0,
+            8
+          ],
+          [
+            7,
+            8
+          ],
+          [
+            6,
+            8
+          ],
+          [
+            1,
+            8
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            2,
+            8
+          ]
+        ],
+        "start": [
+          [
+            200,
+            55
+          ],
+          [
+            200,
+            465
+          ],
+          [
+            355,
+            260
+          ],
+          [
+            200,
+            260
+          ],
+          [
+            310,
+            115
+          ],
+          [
+            90,
+            115
+          ],
+          [
+            90,
+            405
+          ],
+          [
+            45,
+            260
+          ],
+          [
+            310,
+            405
+          ]
+        ],
+        "source_challenge": "SO3-09",
+        "puzzleId": "pz_untangle",
+        "levelId": "SO3-09",
+        "title": "فك التشابك"
+      },
+      "metrics": {
+        "crossings": 19,
+        "verifiedMoves": 17
+      },
+      "classic": {
+        "crossings": 9
+      },
+      "qaActions": [
+        {
+          "type": "move",
+          "index": 0,
+          "x": 200,
+          "y": 145
+        },
+        {
+          "type": "move",
+          "index": 2,
+          "x": 200,
+          "y": 55
+        },
+        {
+          "type": "move",
+          "index": 0,
+          "x": 355,
+          "y": 260
+        },
+        {
+          "type": "move",
+          "index": 1,
+          "x": 200,
+          "y": 145
+        },
+        {
+          "type": "move",
+          "index": 8,
+          "x": 200,
+          "y": 465
+        },
+        {
+          "type": "move",
+          "index": 1,
+          "x": 310,
+          "y": 405
+        },
+        {
+          "type": "move",
+          "index": 2,
+          "x": 200,
+          "y": 145
+        },
+        {
+          "type": "move",
+          "index": 8,
+          "x": 200,
+          "y": 55
+        },
+        {
+          "type": "move",
+          "index": 2,
+          "x": 200,
+          "y": 465
+        },
+        {
+          "type": "move",
+          "index": 3,
+          "x": 200,
+          "y": 145
+        },
+        {
+          "type": "move",
+          "index": 6,
+          "x": 200,
+          "y": 260
+        },
+        {
+          "type": "move",
+          "index": 3,
+          "x": 90,
+          "y": 405
+        },
+        {
+          "type": "move",
+          "index": 4,
+          "x": 200,
+          "y": 145
+        },
+        {
+          "type": "move",
+          "index": 7,
+          "x": 310,
+          "y": 115
+        },
+        {
+          "type": "move",
+          "index": 4,
+          "x": 45,
+          "y": 260
+        },
+        {
+          "type": "move",
+          "index": 6,
+          "x": 200,
+          "y": 145
+        },
+        {
+          "type": "move",
+          "index": 8,
+          "x": 200,
+          "y": 260
+        }
+      ]
+    },
+    {
+      "stageId": "pz_untangle:SO3:10",
+      "layoutId": "UNTANGLE-MASTER-10",
+      "definition": {
+        "width": 400,
+        "height": 520,
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            7,
+            0
+          ],
+          [
+            2,
+            8
+          ],
+          [
+            3,
+            8
+          ],
+          [
+            4,
+            8
+          ],
+          [
+            7,
+            8
+          ],
+          [
+            6,
+            8
+          ],
+          [
+            0,
+            8
+          ]
+        ],
+        "start": [
+          [
+            200,
+            465
+          ],
+          [
+            200,
+            55
+          ],
+          [
+            45,
+            260
+          ],
+          [
+            90,
+            115
+          ],
+          [
+            355,
+            260
+          ],
+          [
+            90,
+            405
+          ],
+          [
+            200,
+            260
+          ],
+          [
+            310,
+            115
+          ],
+          [
+            310,
+            405
+          ]
+        ],
+        "source_challenge": "SO3-10",
+        "puzzleId": "pz_untangle",
+        "levelId": "SO3-10",
+        "title": "فك التشابك"
+      },
+      "metrics": {
+        "crossings": 24,
+        "verifiedMoves": 14
+      },
+      "classic": {
+        "crossings": 9
+      },
+      "qaActions": [
+        {
+          "type": "move",
+          "index": 0,
+          "x": 200,
+          "y": 145
+        },
+        {
+          "type": "move",
+          "index": 4,
+          "x": 200,
+          "y": 465
+        },
+        {
+          "type": "move",
+          "index": 0,
+          "x": 355,
+          "y": 260
+        },
+        {
+          "type": "move",
+          "index": 1,
+          "x": 200,
+          "y": 145
+        },
+        {
+          "type": "move",
+          "index": 8,
+          "x": 200,
+          "y": 55
+        },
+        {
+          "type": "move",
+          "index": 1,
+          "x": 310,
+          "y": 405
+        },
+        {
+          "type": "move",
+          "index": 2,
+          "x": 200,
+          "y": 145
+        },
+        {
+          "type": "move",
+          "index": 4,
+          "x": 45,
+          "y": 260
+        },
+        {
+          "type": "move",
+          "index": 2,
+          "x": 200,
+          "y": 465
+        },
+        {
+          "type": "move",
+          "index": 3,
+          "x": 200,
+          "y": 145
+        },
+        {
+          "type": "move",
+          "index": 5,
+          "x": 90,
+          "y": 115
+        },
+        {
+          "type": "move",
+          "index": 3,
+          "x": 90,
+          "y": 405
+        },
+        {
+          "type": "move",
+          "index": 6,
+          "x": 200,
+          "y": 145
+        },
+        {
+          "type": "move",
+          "index": 8,
+          "x": 200,
+          "y": 260
+        }
+      ]
+    },
+    {
+      "stageId": "pz_untangle:SO3:11",
+      "layoutId": "UNTANGLE-MASTER-11",
+      "definition": {
+        "width": 400,
+        "height": 520,
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            7,
+            8
+          ],
+          [
+            8,
+            0
+          ],
+          [
+            2,
+            9
+          ],
+          [
+            3,
+            9
+          ],
+          [
+            0,
+            9
+          ],
+          [
+            7,
+            9
+          ],
+          [
+            1,
+            9
+          ],
+          [
+            5,
+            9
+          ],
+          [
+            8,
+            9
+          ]
+        ],
+        "start": [
+          [
+            122,
+            82
+          ],
+          [
+            123,
+            438
+          ],
+          [
+            355,
+            260
+          ],
+          [
+            200,
+            260
+          ],
+          [
+            319,
+            128
+          ],
+          [
+            54,
+            190
+          ],
+          [
+            54,
+            330
+          ],
+          [
+            227,
+            58
+          ],
+          [
+            227,
+            462
+          ],
+          [
+            319,
+            392
+          ]
+        ],
+        "source_challenge": "SO3-11",
+        "puzzleId": "pz_untangle",
+        "levelId": "SO3-11",
+        "title": "فك التشابك"
+      },
+      "metrics": {
+        "crossings": 29,
+        "verifiedMoves": 17
+      },
+      "classic": {
+        "crossings": 7
+      },
+      "qaActions": [
+        {
+          "type": "move",
+          "index": 0,
+          "x": 200,
+          "y": 145
+        },
+        {
+          "type": "move",
+          "index": 2,
+          "x": 122,
+          "y": 82
+        },
+        {
+          "type": "move",
+          "index": 0,
+          "x": 355,
+          "y": 260
+        },
+        {
+          "type": "move",
+          "index": 1,
+          "x": 200,
+          "y": 145
+        },
+        {
+          "type": "move",
+          "index": 9,
+          "x": 123,
+          "y": 438
+        },
+        {
+          "type": "move",
+          "index": 1,
+          "x": 319,
+          "y": 392
+        },
+        {
+          "type": "move",
+          "index": 2,
+          "x": 200,
+          "y": 145
+        },
+        {
+          "type": "move",
+          "index": 8,
+          "x": 122,
+          "y": 82
+        },
+        {
+          "type": "move",
+          "index": 2,
+          "x": 227,
+          "y": 462
+        },
+        {
+          "type": "move",
+          "index": 3,
+          "x": 200,
+          "y": 145
+        },
+        {
+          "type": "move",
+          "index": 9,
+          "x": 200,
+          "y": 260
+        },
+        {
+          "type": "move",
+          "index": 3,
+          "x": 123,
+          "y": 438
+        },
+        {
+          "type": "move",
+          "index": 4,
+          "x": 200,
+          "y": 145
+        },
+        {
+          "type": "move",
+          "index": 6,
+          "x": 319,
+          "y": 128
+        },
+        {
+          "type": "move",
+          "index": 4,
+          "x": 54,
+          "y": 330
+        },
+        {
+          "type": "move",
+          "index": 6,
+          "x": 200,
+          "y": 145
+        },
+        {
+          "type": "move",
+          "index": 8,
+          "x": 319,
+          "y": 128
+        }
+      ]
+    },
+    {
+      "stageId": "pz_untangle:SO3:12",
+      "layoutId": "UNTANGLE-MASTER-12",
+      "definition": {
+        "width": 400,
+        "height": 520,
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            7,
+            8
+          ],
+          [
+            8,
+            0
+          ],
+          [
+            7,
+            9
+          ],
+          [
+            4,
+            9
+          ],
+          [
+            2,
+            9
+          ],
+          [
+            8,
+            9
+          ],
+          [
+            1,
+            9
+          ],
+          [
+            6,
+            9
+          ],
+          [
+            3,
+            9
+          ]
+        ],
+        "start": [
+          [
+            319,
+            392
+          ],
+          [
+            227,
+            58
+          ],
+          [
+            227,
+            462
+          ],
+          [
+            200,
+            260
+          ],
+          [
+            319,
+            128
+          ],
+          [
+            54,
+            330
+          ],
+          [
+            355,
+            260
+          ],
+          [
+            54,
+            190
+          ],
+          [
+            122,
+            82
+          ],
+          [
+            123,
+            438
+          ]
+        ],
+        "source_challenge": "SO3-12",
+        "puzzleId": "pz_untangle",
+        "levelId": "SO3-12",
+        "title": "فك التشابك"
+      },
+      "metrics": {
+        "crossings": 36,
+        "verifiedMoves": 19
+      },
+      "classic": {
+        "crossings": 18
+      },
+      "qaActions": [
+        {
+          "type": "move",
+          "index": 0,
+          "x": 200,
+          "y": 145
+        },
+        {
+          "type": "move",
+          "index": 6,
+          "x": 319,
+          "y": 392
+        },
+        {
+          "type": "move",
+          "index": 0,
+          "x": 355,
+          "y": 260
+        },
+        {
+          "type": "move",
+          "index": 1,
+          "x": 200,
+          "y": 145
+        },
+        {
+          "type": "move",
+          "index": 6,
+          "x": 227,
+          "y": 58
+        },
+        {
+          "type": "move",
+          "index": 1,
+          "x": 319,
+          "y": 392
+        },
+        {
+          "type": "move",
+          "index": 3,
+          "x": 200,
+          "y": 145
+        },
+        {
+          "type": "move",
+          "index": 9,
+          "x": 200,
+          "y": 260
+        },
+        {
+          "type": "move",
+          "index": 3,
+          "x": 123,
+          "y": 438
+        },
+        {
+          "type": "move",
+          "index": 4,
+          "x": 200,
+          "y": 145
+        },
+        {
+          "type": "move",
+          "index": 5,
+          "x": 319,
+          "y": 128
+        },
+        {
+          "type": "move",
+          "index": 4,
+          "x": 54,
+          "y": 330
+        },
+        {
+          "type": "move",
+          "index": 5,
+          "x": 200,
+          "y": 145
+        },
+        {
+          "type": "move",
+          "index": 7,
+          "x": 319,
+          "y": 128
+        },
+        {
+          "type": "move",
+          "index": 5,
+          "x": 54,
+          "y": 190
+        },
+        {
+          "type": "move",
+          "index": 6,
+          "x": 200,
+          "y": 145
+        },
+        {
+          "type": "move",
+          "index": 8,
+          "x": 227,
+          "y": 58
+        },
+        {
+          "type": "move",
+          "index": 6,
+          "x": 122,
+          "y": 82
+        },
+        {
+          "type": "move",
+          "index": 7,
+          "x": 200,
+          "y": 145
+        }
+      ]
+    },
+    {
+      "stageId": "pz_untangle:SO3:13",
+      "layoutId": "UNTANGLE-MASTER-13",
+      "definition": {
+        "width": 400,
+        "height": 520,
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            7,
+            8
+          ],
+          [
+            8,
+            9
+          ],
+          [
+            9,
+            0
+          ],
+          [
+            4,
+            10
+          ],
+          [
+            6,
+            10
+          ],
+          [
+            2,
+            10
+          ],
+          [
+            8,
+            10
+          ],
+          [
+            9,
+            10
+          ],
+          [
+            1,
+            10
+          ],
+          [
+            7,
+            10
+          ],
+          [
+            3,
+            10
+          ]
+        ],
+        "start": [
+          [
+            325,
+            140
+          ],
+          [
+            45,
+            260
+          ],
+          [
+            200,
+            260
+          ],
+          [
+            75,
+            140
+          ],
+          [
+            355,
+            260
+          ],
+          [
+            325,
+            380
+          ],
+          [
+            152,
+            455
+          ],
+          [
+            248,
+            455
+          ],
+          [
+            152,
+            65
+          ],
+          [
+            75,
+            380
+          ],
+          [
+            248,
+            65
+          ]
+        ],
+        "source_challenge": "SO3-13",
+        "puzzleId": "pz_untangle",
+        "levelId": "SO3-13",
+        "title": "فك التشابك"
+      },
+      "metrics": {
+        "crossings": 43,
+        "verifiedMoves": 20
+      },
+      "classic": {
+        "crossings": 19
+      },
+      "qaActions": [
+        {
+          "type": "move",
+          "index": 0,
+          "x": 200,
+          "y": 145
+        },
+        {
+          "type": "move",
+          "index": 4,
+          "x": 325,
+          "y": 140
+        },
+        {
+          "type": "move",
+          "index": 0,
+          "x": 355,
+          "y": 260
+        },
+        {
+          "type": "move",
+          "index": 1,
+          "x": 200,
+          "y": 145
+        },
+        {
+          "type": "move",
+          "index": 5,
+          "x": 45,
+          "y": 260
+        },
+        {
+          "type": "move",
+          "index": 1,
+          "x": 325,
+          "y": 380
+        },
+        {
+          "type": "move",
+          "index": 2,
+          "x": 200,
+          "y": 145
+        },
+        {
+          "type": "move",
+          "index": 7,
+          "x": 200,
+          "y": 260
+        },
+        {
+          "type": "move",
+          "index": 2,
+          "x": 248,
+          "y": 455
+        },
+        {
+          "type": "move",
+          "index": 3,
+          "x": 200,
+          "y": 145
+        },
+        {
+          "type": "move",
+          "index": 6,
+          "x": 75,
+          "y": 140
+        },
+        {
+          "type": "move",
+          "index": 3,
+          "x": 152,
+          "y": 455
+        },
+        {
+          "type": "move",
+          "index": 4,
+          "x": 200,
+          "y": 145
+        },
+        {
+          "type": "move",
+          "index": 9,
+          "x": 325,
+          "y": 140
+        },
+        {
+          "type": "move",
+          "index": 4,
+          "x": 75,
+          "y": 380
+        },
+        {
+          "type": "move",
+          "index": 7,
+          "x": 200,
+          "y": 145
+        },
+        {
+          "type": "move",
+          "index": 8,
+          "x": 200,
+          "y": 260
+        },
+        {
+          "type": "move",
+          "index": 7,
+          "x": 152,
+          "y": 65
+        },
+        {
+          "type": "move",
+          "index": 8,
+          "x": 200,
+          "y": 145
+        },
+        {
+          "type": "move",
+          "index": 10,
+          "x": 200,
+          "y": 260
+        }
+      ]
+    },
+    {
+      "stageId": "pz_untangle:SO3:14",
+      "layoutId": "UNTANGLE-MASTER-14",
+      "definition": {
+        "width": 400,
+        "height": 520,
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            7,
+            8
+          ],
+          [
+            8,
+            9
+          ],
+          [
+            9,
+            0
+          ],
+          [
+            2,
+            10
+          ],
+          [
+            7,
+            10
+          ],
+          [
+            9,
+            10
+          ],
+          [
+            6,
+            10
+          ],
+          [
+            3,
+            10
+          ],
+          [
+            5,
+            10
+          ],
+          [
+            0,
+            10
+          ],
+          [
+            1,
+            10
+          ]
+        ],
+        "start": [
+          [
+            248,
+            455
+          ],
+          [
+            325,
+            380
+          ],
+          [
+            152,
+            65
+          ],
+          [
+            75,
+            380
+          ],
+          [
+            325,
+            140
+          ],
+          [
+            75,
+            140
+          ],
+          [
+            152,
+            455
+          ],
+          [
+            248,
+            65
+          ],
+          [
+            45,
+            260
+          ],
+          [
+            355,
+            260
+          ],
+          [
+            200,
+            260
+          ]
+        ],
+        "source_challenge": "SO3-14",
+        "puzzleId": "pz_untangle",
+        "levelId": "SO3-14",
+        "title": "فك التشابك"
+      },
+      "metrics": {
+        "crossings": 51,
+        "verifiedMoves": 22
+      },
+      "classic": {
+        "crossings": 25
+      },
+      "qaActions": [
+        {
+          "type": "move",
+          "index": 0,
+          "x": 200,
+          "y": 145
+        },
+        {
+          "type": "move",
+          "index": 9,
+          "x": 248,
+          "y": 455
+        },
+        {
+          "type": "move",
+          "index": 0,
+          "x": 355,
+          "y": 260
+        },
+        {
+          "type": "move",
+          "index": 2,
+          "x": 200,
+          "y": 145
+        },
+        {
+          "type": "move",
+          "index": 9,
+          "x": 152,
+          "y": 65
+        },
+        {
+          "type": "move",
+          "index": 2,
+          "x": 248,
+          "y": 455
+        },
+        {
+          "type": "move",
+          "index": 3,
+          "x": 200,
+          "y": 145
+        },
+        {
+          "type": "move",
+          "index": 6,
+          "x": 75,
+          "y": 380
+        },
+        {
+          "type": "move",
+          "index": 3,
+          "x": 152,
+          "y": 455
+        },
+        {
+          "type": "move",
+          "index": 4,
+          "x": 200,
+          "y": 145
+        },
+        {
+          "type": "move",
+          "index": 6,
+          "x": 325,
+          "y": 140
+        },
+        {
+          "type": "move",
+          "index": 4,
+          "x": 75,
+          "y": 380
+        },
+        {
+          "type": "move",
+          "index": 5,
+          "x": 200,
+          "y": 145
+        },
+        {
+          "type": "move",
+          "index": 8,
+          "x": 75,
+          "y": 140
+        },
+        {
+          "type": "move",
+          "index": 5,
+          "x": 45,
+          "y": 260
+        },
+        {
+          "type": "move",
+          "index": 6,
+          "x": 200,
+          "y": 145
+        },
+        {
+          "type": "move",
+          "index": 8,
+          "x": 325,
+          "y": 140
+        },
+        {
+          "type": "move",
+          "index": 6,
+          "x": 75,
+          "y": 140
+        },
+        {
+          "type": "move",
+          "index": 7,
+          "x": 200,
+          "y": 145
+        },
+        {
+          "type": "move",
+          "index": 9,
+          "x": 248,
+          "y": 65
+        },
+        {
+          "type": "move",
+          "index": 7,
+          "x": 152,
+          "y": 65
+        },
+        {
+          "type": "move",
+          "index": 8,
+          "x": 200,
+          "y": 145
+        }
+      ]
+    },
+    {
+      "stageId": "pz_untangle:SO3:15",
+      "layoutId": "UNTANGLE-MASTER-15",
+      "definition": {
+        "width": 400,
+        "height": 520,
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            7,
+            8
+          ],
+          [
+            8,
+            9
+          ],
+          [
+            9,
+            10
+          ],
+          [
+            10,
+            0
+          ],
+          [
+            3,
+            11
+          ],
+          [
+            7,
+            11
+          ],
+          [
+            6,
+            11
+          ],
+          [
+            0,
+            11
+          ],
+          [
+            8,
+            11
+          ],
+          [
+            10,
+            11
+          ],
+          [
+            5,
+            11
+          ],
+          [
+            4,
+            11
+          ],
+          [
+            2,
+            11
+          ]
+        ],
+        "start": [
+          [
+            200,
+            260
+          ],
+          [
+            264,
+            74
+          ],
+          [
+            178,
+            463
+          ],
+          [
+            51,
+            318
+          ],
+          [
+            330,
+            371
+          ],
+          [
+            51,
+            202
+          ],
+          [
+            355,
+            260
+          ],
+          [
+            98,
+            415
+          ],
+          [
+            264,
+            446
+          ],
+          [
+            98,
+            105
+          ],
+          [
+            330,
+            149
+          ],
+          [
+            178,
+            57
+          ]
+        ],
+        "source_challenge": "SO3-15",
+        "puzzleId": "pz_untangle",
+        "levelId": "SO3-15",
+        "title": "فك التشابك"
+      },
+      "metrics": {
+        "crossings": 60,
+        "verifiedMoves": 26
+      },
+      "classic": {
+        "crossings": 39
+      },
+      "qaActions": [
+        {
+          "type": "move",
+          "index": 0,
+          "x": 200,
+          "y": 145
+        },
+        {
+          "type": "move",
+          "index": 6,
+          "x": 200,
+          "y": 260
+        },
+        {
+          "type": "move",
+          "index": 0,
+          "x": 355,
+          "y": 260
+        },
+        {
+          "type": "move",
+          "index": 1,
+          "x": 200,
+          "y": 145
+        },
+        {
+          "type": "move",
+          "index": 4,
+          "x": 264,
+          "y": 74
+        },
+        {
+          "type": "move",
+          "index": 1,
+          "x": 330,
+          "y": 371
+        },
+        {
+          "type": "move",
+          "index": 2,
+          "x": 200,
+          "y": 145
+        },
+        {
+          "type": "move",
+          "index": 8,
+          "x": 178,
+          "y": 463
+        },
+        {
+          "type": "move",
+          "index": 2,
+          "x": 264,
+          "y": 446
+        },
+        {
+          "type": "move",
+          "index": 3,
+          "x": 200,
+          "y": 145
+        },
+        {
+          "type": "move",
+          "index": 8,
+          "x": 51,
+          "y": 318
+        },
+        {
+          "type": "move",
+          "index": 3,
+          "x": 178,
+          "y": 463
+        },
+        {
+          "type": "move",
+          "index": 4,
+          "x": 200,
+          "y": 145
+        },
+        {
+          "type": "move",
+          "index": 7,
+          "x": 264,
+          "y": 74
+        },
+        {
+          "type": "move",
+          "index": 4,
+          "x": 98,
+          "y": 415
+        },
+        {
+          "type": "move",
+          "index": 5,
+          "x": 200,
+          "y": 145
+        },
+        {
+          "type": "move",
+          "index": 8,
+          "x": 51,
+          "y": 202
+        },
+        {
+          "type": "move",
+          "index": 5,
+          "x": 51,
+          "y": 318
+        },
+        {
+          "type": "move",
+          "index": 6,
+          "x": 200,
+          "y": 145
+        },
+        {
+          "type": "move",
+          "index": 8,
+          "x": 200,
+          "y": 260
+        },
+        {
+          "type": "move",
+          "index": 6,
+          "x": 51,
+          "y": 202
+        },
+        {
+          "type": "move",
+          "index": 7,
+          "x": 200,
+          "y": 145
+        },
+        {
+          "type": "move",
+          "index": 9,
+          "x": 264,
+          "y": 74
+        },
+        {
+          "type": "move",
+          "index": 7,
+          "x": 98,
+          "y": 105
+        },
+        {
+          "type": "move",
+          "index": 8,
+          "x": 200,
+          "y": 145
+        },
+        {
+          "type": "move",
+          "index": 11,
+          "x": 200,
+          "y": 260
+        }
+      ]
+    },
+    {
+      "stageId": "pz_untangle:SO3:16",
+      "layoutId": "UNTANGLE-MASTER-16",
+      "definition": {
+        "width": 400,
+        "height": 520,
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            7,
+            8
+          ],
+          [
+            8,
+            9
+          ],
+          [
+            9,
+            10
+          ],
+          [
+            10,
+            0
+          ],
+          [
+            9,
+            11
+          ],
+          [
+            5,
+            11
+          ],
+          [
+            8,
+            11
+          ],
+          [
+            10,
+            11
+          ],
+          [
+            6,
+            11
+          ],
+          [
+            4,
+            11
+          ],
+          [
+            0,
+            11
+          ],
+          [
+            3,
+            11
+          ],
+          [
+            7,
+            11
+          ]
+        ],
+        "start": [
+          [
+            98,
+            105
+          ],
+          [
+            264,
+            446
+          ],
+          [
+            178,
+            57
+          ],
+          [
+            98,
+            415
+          ],
+          [
+            355,
+            260
+          ],
+          [
+            51,
+            318
+          ],
+          [
+            264,
+            74
+          ],
+          [
+            200,
+            260
+          ],
+          [
+            51,
+            202
+          ],
+          [
+            330,
+            149
+          ],
+          [
+            178,
+            463
+          ],
+          [
+            330,
+            371
+          ]
+        ],
+        "source_challenge": "SO3-16",
+        "puzzleId": "pz_untangle",
+        "levelId": "SO3-16",
+        "title": "فك التشابك"
+      },
+      "metrics": {
+        "crossings": 66,
+        "verifiedMoves": 30
+      },
+      "classic": {
+        "crossings": 53
+      },
+      "qaActions": [
+        {
+          "type": "move",
+          "index": 0,
+          "x": 200,
+          "y": 145
+        },
+        {
+          "type": "move",
+          "index": 4,
+          "x": 98,
+          "y": 105
+        },
+        {
+          "type": "move",
+          "index": 0,
+          "x": 355,
+          "y": 260
+        },
+        {
+          "type": "move",
+          "index": 1,
+          "x": 200,
+          "y": 145
+        },
+        {
+          "type": "move",
+          "index": 11,
+          "x": 264,
+          "y": 446
+        },
+        {
+          "type": "move",
+          "index": 1,
+          "x": 330,
+          "y": 371
+        },
+        {
+          "type": "move",
+          "index": 2,
+          "x": 200,
+          "y": 145
+        },
+        {
+          "type": "move",
+          "index": 11,
+          "x": 178,
+          "y": 57
+        },
+        {
+          "type": "move",
+          "index": 2,
+          "x": 264,
+          "y": 446
+        },
+        {
+          "type": "move",
+          "index": 3,
+          "x": 200,
+          "y": 145
+        },
+        {
+          "type": "move",
+          "index": 10,
+          "x": 98,
+          "y": 415
+        },
+        {
+          "type": "move",
+          "index": 3,
+          "x": 178,
+          "y": 463
+        },
+        {
+          "type": "move",
+          "index": 4,
+          "x": 200,
+          "y": 145
+        },
+        {
+          "type": "move",
+          "index": 10,
+          "x": 98,
+          "y": 105
+        },
+        {
+          "type": "move",
+          "index": 4,
+          "x": 98,
+          "y": 415
+        },
+        {
+          "type": "move",
+          "index": 6,
+          "x": 200,
+          "y": 145
+        },
+        {
+          "type": "move",
+          "index": 8,
+          "x": 264,
+          "y": 74
+        },
+        {
+          "type": "move",
+          "index": 6,
+          "x": 51,
+          "y": 202
+        },
+        {
+          "type": "move",
+          "index": 7,
+          "x": 200,
+          "y": 145
+        },
+        {
+          "type": "move",
+          "index": 10,
+          "x": 200,
+          "y": 260
+        },
+        {
+          "type": "move",
+          "index": 7,
+          "x": 98,
+          "y": 105
+        },
+        {
+          "type": "move",
+          "index": 8,
+          "x": 200,
+          "y": 145
+        },
+        {
+          "type": "move",
+          "index": 11,
+          "x": 264,
+          "y": 74
+        },
+        {
+          "type": "move",
+          "index": 8,
+          "x": 178,
+          "y": 57
+        },
+        {
+          "type": "move",
+          "index": 9,
+          "x": 200,
+          "y": 145
+        },
+        {
+          "type": "move",
+          "index": 11,
+          "x": 330,
+          "y": 149
+        },
+        {
+          "type": "move",
+          "index": 9,
+          "x": 264,
+          "y": 74
+        },
+        {
+          "type": "move",
+          "index": 10,
+          "x": 200,
+          "y": 145
+        },
+        {
+          "type": "move",
+          "index": 11,
+          "x": 200,
+          "y": 260
+        },
+        {
+          "type": "move",
+          "index": 10,
+          "x": 330,
+          "y": 149
+        }
+      ]
+    },
+    {
+      "stageId": "pz_untangle:SO3:17",
+      "layoutId": "UNTANGLE-MASTER-17",
+      "definition": {
+        "width": 400,
+        "height": 520,
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            7,
+            8
+          ],
+          [
+            8,
+            9
+          ],
+          [
+            9,
+            10
+          ],
+          [
+            10,
+            11
+          ],
+          [
+            11,
+            0
+          ],
+          [
+            6,
+            12
+          ],
+          [
+            9,
+            12
+          ],
+          [
+            7,
+            12
+          ],
+          [
+            5,
+            12
+          ],
+          [
+            1,
+            12
+          ],
+          [
+            4,
+            12
+          ],
+          [
+            3,
+            12
+          ],
+          [
+            2,
+            12
+          ],
+          [
+            0,
+            12
+          ],
+          [
+            11,
+            12
+          ]
+        ],
+        "start": [
+          [
+            334,
+            363
+          ],
+          [
+            122,
+            82
+          ],
+          [
+            278,
+            438
+          ],
+          [
+            200,
+            260
+          ],
+          [
+            66,
+            363
+          ],
+          [
+            123,
+            438
+          ],
+          [
+            334,
+            157
+          ],
+          [
+            45,
+            260
+          ],
+          [
+            278,
+            82
+          ],
+          [
+            200,
+            465
+          ],
+          [
+            355,
+            260
+          ],
+          [
+            66,
+            158
+          ],
+          [
+            200,
+            55
+          ]
+        ],
+        "source_challenge": "SO3-17",
+        "puzzleId": "pz_untangle",
+        "levelId": "SO3-17",
+        "title": "فك التشابك"
+      },
+      "metrics": {
+        "crossings": 81,
+        "verifiedMoves": 23
+      },
+      "classic": {
+        "crossings": 41
+      },
+      "qaActions": [
+        {
+          "type": "move",
+          "index": 0,
+          "x": 200,
+          "y": 145
+        },
+        {
+          "type": "move",
+          "index": 10,
+          "x": 334,
+          "y": 363
+        },
+        {
+          "type": "move",
+          "index": 0,
+          "x": 355,
+          "y": 260
+        },
+        {
+          "type": "move",
+          "index": 1,
+          "x": 200,
+          "y": 145
+        },
+        {
+          "type": "move",
+          "index": 10,
+          "x": 122,
+          "y": 82
+        },
+        {
+          "type": "move",
+          "index": 1,
+          "x": 334,
+          "y": 363
+        },
+        {
+          "type": "move",
+          "index": 3,
+          "x": 200,
+          "y": 145
+        },
+        {
+          "type": "move",
+          "index": 9,
+          "x": 200,
+          "y": 260
+        },
+        {
+          "type": "move",
+          "index": 3,
+          "x": 200,
+          "y": 465
+        },
+        {
+          "type": "move",
+          "index": 4,
+          "x": 200,
+          "y": 145
+        },
+        {
+          "type": "move",
+          "index": 5,
+          "x": 66,
+          "y": 363
+        },
+        {
+          "type": "move",
+          "index": 4,
+          "x": 123,
+          "y": 438
+        },
+        {
+          "type": "move",
+          "index": 6,
+          "x": 200,
+          "y": 145
+        },
+        {
+          "type": "move",
+          "index": 7,
+          "x": 334,
+          "y": 157
+        },
+        {
+          "type": "move",
+          "index": 6,
+          "x": 45,
+          "y": 260
+        },
+        {
+          "type": "move",
+          "index": 7,
+          "x": 200,
+          "y": 145
+        },
+        {
+          "type": "move",
+          "index": 11,
+          "x": 334,
+          "y": 157
+        },
+        {
+          "type": "move",
+          "index": 7,
+          "x": 66,
+          "y": 158
+        },
+        {
+          "type": "move",
+          "index": 8,
+          "x": 200,
+          "y": 145
+        },
+        {
+          "type": "move",
+          "index": 10,
+          "x": 278,
+          "y": 82
+        },
+        {
+          "type": "move",
+          "index": 8,
+          "x": 122,
+          "y": 82
+        },
+        {
+          "type": "move",
+          "index": 9,
+          "x": 200,
+          "y": 145
+        },
+        {
+          "type": "move",
+          "index": 12,
+          "x": 200,
+          "y": 260
+        }
+      ]
+    },
+    {
+      "stageId": "pz_untangle:SO3:18",
+      "layoutId": "UNTANGLE-MASTER-18",
+      "definition": {
+        "width": 400,
+        "height": 520,
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            7,
+            8
+          ],
+          [
+            8,
+            9
+          ],
+          [
+            9,
+            10
+          ],
+          [
+            10,
+            11
+          ],
+          [
+            11,
+            0
+          ],
+          [
+            2,
+            12
+          ],
+          [
+            10,
+            12
+          ],
+          [
+            5,
+            12
+          ],
+          [
+            1,
+            12
+          ],
+          [
+            4,
+            12
+          ],
+          [
+            0,
+            12
+          ],
+          [
+            8,
+            12
+          ],
+          [
+            7,
+            12
+          ],
+          [
+            11,
+            12
+          ],
+          [
+            3,
+            12
+          ]
+        ],
+        "start": [
+          [
+            122,
+            82
+          ],
+          [
+            123,
+            438
+          ],
+          [
+            200,
+            260
+          ],
+          [
+            66,
+            158
+          ],
+          [
+            334,
+            363
+          ],
+          [
+            200,
+            465
+          ],
+          [
+            200,
+            55
+          ],
+          [
+            278,
+            438
+          ],
+          [
+            66,
+            363
+          ],
+          [
+            334,
+            157
+          ],
+          [
+            45,
+            260
+          ],
+          [
+            355,
+            260
+          ],
+          [
+            278,
+            82
+          ]
+        ],
+        "source_challenge": "SO3-18",
+        "puzzleId": "pz_untangle",
+        "levelId": "SO3-18",
+        "title": "فك التشابك"
+      },
+      "metrics": {
+        "crossings": 87,
+        "verifiedMoves": 33
+      },
+      "classic": {
+        "crossings": 32
+      },
+      "qaActions": [
+        {
+          "type": "move",
+          "index": 0,
+          "x": 200,
+          "y": 145
+        },
+        {
+          "type": "move",
+          "index": 11,
+          "x": 122,
+          "y": 82
+        },
+        {
+          "type": "move",
+          "index": 0,
+          "x": 355,
+          "y": 260
+        },
+        {
+          "type": "move",
+          "index": 1,
+          "x": 200,
+          "y": 145
+        },
+        {
+          "type": "move",
+          "index": 4,
+          "x": 123,
+          "y": 438
+        },
+        {
+          "type": "move",
+          "index": 1,
+          "x": 334,
+          "y": 363
+        },
+        {
+          "type": "move",
+          "index": 2,
+          "x": 200,
+          "y": 145
+        },
+        {
+          "type": "move",
+          "index": 7,
+          "x": 200,
+          "y": 260
+        },
+        {
+          "type": "move",
+          "index": 2,
+          "x": 278,
+          "y": 438
+        },
+        {
+          "type": "move",
+          "index": 3,
+          "x": 200,
+          "y": 145
+        },
+        {
+          "type": "move",
+          "index": 5,
+          "x": 66,
+          "y": 158
+        },
+        {
+          "type": "move",
+          "index": 3,
+          "x": 200,
+          "y": 465
+        },
+        {
+          "type": "move",
+          "index": 5,
+          "x": 200,
+          "y": 145
+        },
+        {
+          "type": "move",
+          "index": 8,
+          "x": 66,
+          "y": 158
+        },
+        {
+          "type": "move",
+          "index": 5,
+          "x": 66,
+          "y": 363
+        },
+        {
+          "type": "move",
+          "index": 6,
+          "x": 200,
+          "y": 145
+        },
+        {
+          "type": "move",
+          "index": 10,
+          "x": 200,
+          "y": 55
+        },
+        {
+          "type": "move",
+          "index": 6,
+          "x": 45,
+          "y": 260
+        },
+        {
+          "type": "move",
+          "index": 7,
+          "x": 200,
+          "y": 145
+        },
+        {
+          "type": "move",
+          "index": 8,
+          "x": 200,
+          "y": 260
+        },
+        {
+          "type": "move",
+          "index": 7,
+          "x": 66,
+          "y": 158
+        },
+        {
+          "type": "move",
+          "index": 8,
+          "x": 200,
+          "y": 145
+        },
+        {
+          "type": "move",
+          "index": 11,
+          "x": 200,
+          "y": 260
+        },
+        {
+          "type": "move",
+          "index": 8,
+          "x": 122,
+          "y": 82
+        },
+        {
+          "type": "move",
+          "index": 9,
+          "x": 200,
+          "y": 145
+        },
+        {
+          "type": "move",
+          "index": 10,
+          "x": 334,
+          "y": 157
+        },
+        {
+          "type": "move",
+          "index": 9,
+          "x": 200,
+          "y": 55
+        },
+        {
+          "type": "move",
+          "index": 10,
+          "x": 200,
+          "y": 145
+        },
+        {
+          "type": "move",
+          "index": 12,
+          "x": 334,
+          "y": 157
+        },
+        {
+          "type": "move",
+          "index": 10,
+          "x": 278,
+          "y": 82
+        },
+        {
+          "type": "move",
+          "index": 11,
+          "x": 200,
+          "y": 145
+        },
+        {
+          "type": "move",
+          "index": 12,
+          "x": 200,
+          "y": 260
+        },
+        {
+          "type": "move",
+          "index": 11,
+          "x": 334,
+          "y": 157
+        }
+      ]
+    },
+    {
+      "stageId": "pz_untangle:SO3:19",
+      "layoutId": "UNTANGLE-MASTER-19",
+      "definition": {
+        "width": 400,
+        "height": 520,
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            7,
+            8
+          ],
+          [
+            8,
+            9
+          ],
+          [
+            9,
+            10
+          ],
+          [
+            10,
+            11
+          ],
+          [
+            11,
+            12
+          ],
+          [
+            12,
+            0
+          ],
+          [
+            12,
+            13
+          ],
+          [
+            2,
+            13
+          ],
+          [
+            11,
+            13
+          ],
+          [
+            7,
+            13
+          ],
+          [
+            9,
+            13
+          ],
+          [
+            8,
+            13
+          ],
+          [
+            4,
+            13
+          ],
+          [
+            1,
+            13
+          ],
+          [
+            10,
+            13
+          ],
+          [
+            6,
+            13
+          ],
+          [
+            0,
+            13
+          ]
+        ],
+        "start": [
+          [
+            50,
+            309
+          ],
+          [
+            288,
+            429
+          ],
+          [
+            84,
+            124
+          ],
+          [
+            288,
+            91
+          ],
+          [
+            145,
+            452
+          ],
+          [
+            145,
+            68
+          ],
+          [
+            219,
+            464
+          ],
+          [
+            200,
+            260
+          ],
+          [
+            50,
+            211
+          ],
+          [
+            337,
+            355
+          ],
+          [
+            219,
+            56
+          ],
+          [
+            84,
+            396
+          ],
+          [
+            337,
+            165
+          ],
+          [
+            355,
+            260
+          ]
+        ],
+        "source_challenge": "SO3-19",
+        "puzzleId": "pz_untangle",
+        "levelId": "SO3-19",
+        "title": "فك التشابك"
+      },
+      "metrics": {
+        "crossings": 96,
+        "verifiedMoves": 30
+      },
+      "classic": {
+        "crossings": 55
+      },
+      "qaActions": [
+        {
+          "type": "move",
+          "index": 0,
+          "x": 200,
+          "y": 145
+        },
+        {
+          "type": "move",
+          "index": 13,
+          "x": 50,
+          "y": 309
+        },
+        {
+          "type": "move",
+          "index": 0,
+          "x": 355,
+          "y": 260
+        },
+        {
+          "type": "move",
+          "index": 1,
+          "x": 200,
+          "y": 145
+        },
+        {
+          "type": "move",
+          "index": 9,
+          "x": 288,
+          "y": 429
+        },
+        {
+          "type": "move",
+          "index": 1,
+          "x": 337,
+          "y": 355
+        },
+        {
+          "type": "move",
+          "index": 2,
+          "x": 200,
+          "y": 145
+        },
+        {
+          "type": "move",
+          "index": 9,
+          "x": 84,
+          "y": 124
+        },
+        {
+          "type": "move",
+          "index": 2,
+          "x": 288,
+          "y": 429
+        },
+        {
+          "type": "move",
+          "index": 3,
+          "x": 200,
+          "y": 145
+        },
+        {
+          "type": "move",
+          "index": 6,
+          "x": 288,
+          "y": 91
+        },
+        {
+          "type": "move",
+          "index": 3,
+          "x": 219,
+          "y": 464
+        },
+        {
+          "type": "move",
+          "index": 5,
+          "x": 200,
+          "y": 145
+        },
+        {
+          "type": "move",
+          "index": 11,
+          "x": 145,
+          "y": 68
+        },
+        {
+          "type": "move",
+          "index": 5,
+          "x": 84,
+          "y": 396
+        },
+        {
+          "type": "move",
+          "index": 6,
+          "x": 200,
+          "y": 145
+        },
+        {
+          "type": "move",
+          "index": 13,
+          "x": 288,
+          "y": 91
+        },
+        {
+          "type": "move",
+          "index": 6,
+          "x": 50,
+          "y": 309
+        },
+        {
+          "type": "move",
+          "index": 7,
+          "x": 200,
+          "y": 145
+        },
+        {
+          "type": "move",
+          "index": 8,
+          "x": 200,
+          "y": 260
+        },
+        {
+          "type": "move",
+          "index": 7,
+          "x": 50,
+          "y": 211
+        },
+        {
+          "type": "move",
+          "index": 8,
+          "x": 200,
+          "y": 145
+        },
+        {
+          "type": "move",
+          "index": 9,
+          "x": 200,
+          "y": 260
+        },
+        {
+          "type": "move",
+          "index": 8,
+          "x": 84,
+          "y": 124
+        },
+        {
+          "type": "move",
+          "index": 9,
+          "x": 200,
+          "y": 145
+        },
+        {
+          "type": "move",
+          "index": 11,
+          "x": 200,
+          "y": 260
+        },
+        {
+          "type": "move",
+          "index": 9,
+          "x": 145,
+          "y": 68
+        },
+        {
+          "type": "move",
+          "index": 11,
+          "x": 200,
+          "y": 145
+        },
+        {
+          "type": "move",
+          "index": 13,
+          "x": 200,
+          "y": 260
+        },
+        {
+          "type": "move",
+          "index": 11,
+          "x": 288,
+          "y": 91
+        }
+      ]
+    },
+    {
+      "stageId": "pz_untangle:SO3:20",
+      "layoutId": "UNTANGLE-MASTER-20",
+      "definition": {
+        "width": 400,
+        "height": 520,
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            7,
+            8
+          ],
+          [
+            8,
+            9
+          ],
+          [
+            9,
+            10
+          ],
+          [
+            10,
+            11
+          ],
+          [
+            11,
+            12
+          ],
+          [
+            12,
+            0
+          ],
+          [
+            2,
+            13
+          ],
+          [
+            9,
+            13
+          ],
+          [
+            6,
+            13
+          ],
+          [
+            4,
+            13
+          ],
+          [
+            1,
+            13
+          ],
+          [
+            5,
+            13
+          ],
+          [
+            10,
+            13
+          ],
+          [
+            7,
+            13
+          ],
+          [
+            11,
+            13
+          ],
+          [
+            8,
+            13
+          ],
+          [
+            12,
+            13
+          ],
+          [
+            0,
+            13
+          ],
+          [
+            3,
+            13
+          ]
+        ],
+        "start": [
+          [
+            145,
+            68
+          ],
+          [
+            145,
+            452
+          ],
+          [
+            288,
+            91
+          ],
+          [
+            219,
+            464
+          ],
+          [
+            219,
+            56
+          ],
+          [
+            84,
+            396
+          ],
+          [
+            337,
+            165
+          ],
+          [
+            50,
+            211
+          ],
+          [
+            355,
+            260
+          ],
+          [
+            50,
+            309
+          ],
+          [
+            337,
+            355
+          ],
+          [
+            84,
+            124
+          ],
+          [
+            288,
+            429
+          ],
+          [
+            200,
+            260
+          ]
+        ],
+        "source_challenge": "7-1",
+        "puzzleId": "pz_untangle",
+        "levelId": "deep-01",
+        "title": "فك التشابك"
+      },
+      "metrics": {
+        "crossings": 118,
+        "verifiedMoves": 24
+      },
+      "classic": {
+        "crossings": 116
+      },
+      "qaActions": [
+        {
+          "type": "move",
+          "index": 0,
+          "x": 200,
+          "y": 145
+        },
+        {
+          "type": "move",
+          "index": 8,
+          "x": 145,
+          "y": 68
+        },
+        {
+          "type": "move",
+          "index": 0,
+          "x": 355,
+          "y": 260
+        },
+        {
+          "type": "move",
+          "index": 1,
+          "x": 200,
+          "y": 145
+        },
+        {
+          "type": "move",
+          "index": 10,
+          "x": 145,
+          "y": 452
+        },
+        {
+          "type": "move",
+          "index": 1,
+          "x": 337,
+          "y": 355
+        },
+        {
+          "type": "move",
+          "index": 2,
+          "x": 200,
+          "y": 145
+        },
+        {
+          "type": "move",
+          "index": 12,
+          "x": 288,
+          "y": 91
+        },
+        {
+          "type": "move",
+          "index": 2,
+          "x": 288,
+          "y": 429
+        },
+        {
+          "type": "move",
+          "index": 4,
+          "x": 200,
+          "y": 145
+        },
+        {
+          "type": "move",
+          "index": 10,
+          "x": 219,
+          "y": 56
+        },
+        {
+          "type": "move",
+          "index": 4,
+          "x": 145,
+          "y": 452
+        },
+        {
+          "type": "move",
+          "index": 6,
+          "x": 200,
+          "y": 145
+        },
+        {
+          "type": "move",
+          "index": 9,
+          "x": 337,
+          "y": 165
+        },
+        {
+          "type": "move",
+          "index": 6,
+          "x": 50,
+          "y": 309
+        },
+        {
+          "type": "move",
+          "index": 8,
+          "x": 200,
+          "y": 145
+        },
+        {
+          "type": "move",
+          "index": 11,
+          "x": 145,
+          "y": 68
+        },
+        {
+          "type": "move",
+          "index": 8,
+          "x": 84,
+          "y": 124
+        },
+        {
+          "type": "move",
+          "index": 9,
+          "x": 200,
+          "y": 145
+        },
+        {
+          "type": "move",
+          "index": 11,
+          "x": 337,
+          "y": 165
+        },
+        {
+          "type": "move",
+          "index": 9,
+          "x": 145,
+          "y": 68
+        },
+        {
+          "type": "move",
+          "index": 11,
+          "x": 200,
+          "y": 145
+        },
+        {
+          "type": "move",
+          "index": 12,
+          "x": 337,
+          "y": 165
+        },
+        {
+          "type": "move",
+          "index": 11,
+          "x": 288,
+          "y": 91
+        }
+      ]
+    }
+  ]
+}
