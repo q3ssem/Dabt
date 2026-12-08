@@ -517,3 +517,8 @@ body.ab-body {
 @media(max-width:360px){.ab-clue-grid{font-size:12px}.ab-valve-dir{font-size:10px}.ab-valve-rate{font-size:15px}}
 @media(prefers-reduced-motion:reduce){.ab-stage *,.ab-stage *::before,.ab-stage *::after{animation:none!important;transition:none!important}}
 :host-context(html[data-motion=reduce]) .ab-stage *,:host-context(html[data-motion=reduce]) .ab-stage *::before,:host-context(html[data-motion=reduce]) .ab-stage *::after{animation:none!important;transition:none!important}
+
+/* R04 mechanical: wheel inertia, liquid settling, fixed painted body. */
+.ab-valve-wheel{transition:transform 360ms cubic-bezier(.28,.08,.2,1),filter 180ms ease}
+.ab-tank-water-fill{transition:height 520ms cubic-bezier(.25,.65,.25,1)}
+@media(prefers-reduced-motion:reduce){.ab-valve-wheel,.ab-tank-water-fill{transition:none!important}}

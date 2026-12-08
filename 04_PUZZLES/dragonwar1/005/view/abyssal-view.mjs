@@ -187,7 +187,7 @@ export function createAbyssalView({
       vr.wheel.style.transform = `rotate(${snap.wheelAngles[i].toFixed(2)}deg)`;
       vr.btn.dataset.flow=String(snap.rates[i]);
       vr.btn.style.setProperty('--flow-glow',String(snap.rates[i]/Math.max(1,snap.maxRate??6)));
-      if(lastAngles&&lastAngles[i]!==snap.wheelAngles[i]&&!snap.isSolved){vr.btn.classList.remove('is-turning');void vr.btn.offsetWidth;vr.btn.classList.add('is-turning');}
+      if(lastAngles&&lastAngles[i]!==snap.wheelAngles[i]&&!snap.isSolved){for(const a of vr.rateEl.getAnimations())a.cancel();if(!doc.hidden&&!doc.defaultView.matchMedia('(prefers-reduced-motion: reduce)').matches&&doc.documentElement.dataset.motion!=='reduce'&&typeof vr.rateEl.animate==='function')vr.rateEl.animate([{opacity:.68},{opacity:1}],{duration:360,easing:'ease-out'});}
       vr.rateEl.textContent = String(snap.rates[i]);
       vr.btn.setAttribute('aria-label', `صمام ${VALVE_LABELS_AR[i]}: تدفق ${snap.rates[i]}`);
 
@@ -207,6 +207,7 @@ export function createAbyssalView({
   }
 
   function dispose() {
+    for(const vr of valveRefs)for(const a of vr.rateEl.getAnimations())a.cancel();
     cancel();
     controller.abort();
     machineEl.replaceChildren();

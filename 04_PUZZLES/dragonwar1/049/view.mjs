@@ -9,6 +9,10 @@ function setup(){document.querySelector('#guide').textContent='رواء • مس
   const model=window.Engine;
   const play=document.getElementById('play');
   const feedback=document.getElementById('feedback');
+  const doc=play.ownerDocument;
+  const allowMotion=()=>!doc.hidden&&!doc.defaultView.matchMedia('(prefers-reduced-motion: reduce)').matches&&doc.documentElement.dataset.motion!=='reduce';
+  scope.listen(doc,'visibilitychange',()=>{if(doc.hidden)for(const a of play.getAnimations({subtree:true}))a.cancel()});
+  let previousValues=null;
   const choices=document.createElement('div');choices.className='expert-choices';choices.setAttribute('role','group');choices.setAttribute('aria-label','اختر التحدي قبل اللعب');
   for(const [id,label] of [['classic','التحدي الأصلي'],['expert','المحترفون']]){const b=document.createElement('button');b.type='button';b.dataset.challenge=id;b.textContent=label;scope.listen(b,'click',()=>send({type:'challenge',mode:id}));choices.append(b)}
   play.before(choices);
@@ -25,6 +29,7 @@ function setup(){document.querySelector('#guide').textContent='رواء • مس
       for(const b of choices.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.challenge===snapshot.mode));
       const active=snapshot.mode==='expert'?{...level,...level.expert}:level;
       render(active,snapshot.value,command=>send({type:'source',command}),signal);
+      if(previousValues&&action.type==='source'&&allowMotion())refs.cells.forEach((cell,i)=>{const m=active.cell[i].m;if(m===undefined||previousValues[m]===snapshot.value[m])return;const im=cell.querySelector('img');if(typeof im.animate==='function')im.animate([{rotate:(previousValues[m]-snapshot.value[m])*90+'deg'},{rotate:'0deg'}],{duration:280,easing:'cubic-bezier(.28,.08,.22,1)'});});previousValues=snapshot.value.slice();
       const message=action.type==='hint'?model.hint(raw):'';
       const wrong=!snapshot.won&&beam(active,snapshot.value).lit.length===0;
       feedback.textContent=snapshot.won?'أحسنت! اجتزت التحدي.':error||message||

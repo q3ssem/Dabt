@@ -12,6 +12,10 @@ function setup(){document.querySelector('#guide').textContent='ورد • راق
   const model=window.Engine;
   const play=document.getElementById('play');
   const feedback=document.getElementById('feedback');
+  const doc=play.ownerDocument;
+  const allowMotion=()=>!doc.hidden&&!doc.defaultView.matchMedia('(prefers-reduced-motion: reduce)').matches&&doc.documentElement.dataset.motion!=='reduce';
+  scope.listen(doc,'visibilitychange',()=>{if(doc.hidden)for(const a of play.getAnimations({subtree:true}))a.cancel()});
+  let previousTurn=null;
   const choices=makeChoices(document,send,(...a)=>scope.listen(...a));play.before(choices);
   document.getElementById('title').textContent=level.title;
   document.getElementById('hero').src=new URL('assets/'+level.portrait,assetBase).href;
@@ -22,7 +26,9 @@ function setup(){document.querySelector('#guide').textContent='ورد • راق
       const snapshot=model.snapshot(raw);
       for (const animation of play.getAnimations({subtree:true})) animation.cancel();
       paintChoices(choices,{...snapshot.value,won:snapshot.won});
-      render(snapshot.value.mode==='expert'?{...level,...level.expert}:level,snapshot.value,command=>send({type:'source',command}),signal);
+      const active=snapshot.value.mode==='expert'?{...level,...level.expert}:level;
+      render(active,snapshot.value,command=>send({type:'source',command}),signal);
+      if(previousTurn!==null&&action.type==='source'&&snapshot.value.t===previousTurn+1&&allowMotion())refs.forEach((b,i)=>{const art=b.querySelector('.room-art');if(active.rot[i]&&typeof art.animate==='function')art.animate([{rotate:'-90deg'},{rotate:'0deg'}],{duration:300,easing:'cubic-bezier(.28,.08,.22,1)'});});previousTurn=snapshot.value.t;
       const message=action.type==='hint'?model.hint(raw):'';
       const wrong=level.number===47&&snapshot.value.every(x=>x>0)||
         level.number===49&&!snapshot.won&&beam(level,snapshot.value).lit.length===0;

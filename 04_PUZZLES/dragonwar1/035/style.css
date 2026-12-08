@@ -15,3 +15,6 @@ header nav button{font-size:14px;font-weight:700}
 
 /* Keep the authored board below the header inside the central mount. */
 #board { flex: 1 0 auto; justify-content: flex-start; }
+
+.hand,.gears img{transition:transform 290ms cubic-bezier(.28,.08,.22,1)}
+:host-context(html[data-motion=reduce]) .hand,:host-context(html[data-motion=reduce]) .gears img{transition:none!important}

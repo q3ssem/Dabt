@@ -10,6 +10,10 @@ function mount(l,s,send){const play=document.querySelector('#play');play.replace
   const model=window.Engine;
   const play=document.getElementById('play');
   const feedback=document.getElementById('feedback');
+  const doc=play.ownerDocument;
+  const allowMotion=()=>!doc.hidden&&!doc.defaultView.matchMedia('(prefers-reduced-motion: reduce)').matches&&doc.documentElement.dataset.motion!=='reduce';
+  scope.listen(doc,'visibilitychange',()=>{if(doc.hidden)for(const a of play.getAnimations({subtree:true}))a.cancel()});
+  let previousValues=null;
   document.getElementById('title').textContent=level.title;
   document.getElementById('hero').src=new URL('assets/'+level.portrait,assetBase).href;
   setup(level);
@@ -19,6 +23,7 @@ function mount(l,s,send){const play=document.querySelector('#play');play.replace
       const snapshot=model.snapshot(raw);
       for (const animation of play.getAnimations({subtree:true})) animation.cancel();
       render(level,snapshot.value,command=>send({type:'source',command}),signal);
+      if(previousValues&&action.type==='source'&&allowMotion())refs.forEach((b,i)=>{if(previousValues[i]!==snapshot.value[i]&&typeof b.animate==='function')b.animate([{rotate:'0deg'},{rotate:'4deg',offset:.25},{rotate:'-1.5deg',offset:.65},{rotate:'0deg'}],{duration:260,easing:'ease-out'});});previousValues=snapshot.value.slice();
       const message=action.type==='hint'?model.hint(raw):'';
       const wrong=level.number===47&&snapshot.value.every(x=>x>0)||
         level.number===49&&!snapshot.won&&beam(level,snapshot.value).lit.length===0;
