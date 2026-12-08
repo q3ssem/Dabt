@@ -1,0 +1,22 @@
+import {Host} from '../02_CORE/host.js';
+import {createStagePolicy,STAGE_CONFIG} from '../03_APPLICATION/ui/stage-policy.js';
+const clone=x=>JSON.parse(JSON.stringify(x));let checks=0;const assert=(v,label)=>{checks++;if(!v)throw Error(label)};
+function sample(c,active,done=[]){let x={[c.active]:active};if(c.proof==='objectCompleted')x.completed=Object.fromEntries(done.map(k=>[k,{}]));else if(['completed','completedStages'].includes(c.proof))x[c.proof]=done.slice();else if(['proofs','completionProofs'].includes(c.proof))x[c.proof]=Object.fromEntries(done.map(k=>[k,[]]));else x.records=Object.fromEntries((c.proof==='completion'?[...new Set([...done,active])]:c.order).map(k=>[k,c.proof==='checked'?{checked:done.includes(k)}:c.proof==='proof'?{proof:done.includes(k)?{}:null}:{completion:done.includes(k)?[]:null}]));return c.wrapped?{state:x}:x}
+async function run(id,c,legacy=false){
+ const action=k=>c.action==='select'?{type:c.action,id:k}:{type:c.action,stageId:k};
+ let active=c.order[0],done=[],saved=null,fail=false,failReward=false,won=false,dispatches=0;
+ const extract=raw=>{let x=c.wrapped?raw.state:raw;active=x[c.active];if(c.proof==='objectCompleted')done=Object.keys(x.completed);else if(['completed','completedStages'].includes(c.proof))done=x[c.proof].slice();else if(['proofs','completionProofs'].includes(c.proof))done=Object.keys(x[c.proof]);else done=c.order.filter(k=>c.proof==='checked'?x.records[k]?.checked:x.records[k]?.[c.proof]!=null)};
+ const driver={mount(){},dispose(){},snapshot(){return sample(c,active,done)},serialize(){return sample(c,active,done)},validateState(){return true},restore:extract,isSolved(){return legacy||done.length===c.order.length},dispatch(a){dispatches++;if(a.type===c.action)active=a.stageId??a.id;else if(a.type==='solve'&&!done.includes(active))done.push(active);return true}};
+ const registry={get(k){return {manifest:{id:k,version:'test'},loader:async()=>({createDriver(){return driver}})}}};
+ const target={ownerDocument:{createElement(){return {remove(){}}}},appendChild(){}};
+ const progress={record(){if(failReward)return false;won=true;return true},list(){return won?[id]:[]}};
+ const save={read(){return saved?{status:'ok',state:clone(saved.state),pendingCompletion:saved.pending}:{status:'missing'}},write(id,v,state,valid,pending){if(fail)return false;saved={state:clone(state),pending};return true}};
+ const e=[];const host=new Host(registry,{stagePolicy:createStagePolicy,onCheckpoint:x=>e.push(x),save,progress});
+ assert(await host.open(id,target),id+' open');assert(host.dispatch(action(c.order[1]))===false&&dispatches===0,id+' blocked at Host');
+ fail=true;host.dispatch({type:'solve'});assert(host.status().save==='failed'&&!host.stageInfo().available.includes(c.order[1])&&!e.some(x=>x.event==='stage'),id+' failed save');
+ fail=false;host.checkpoint();assert(host.stageInfo().available.includes(c.order[1])&&e.filter(x=>x.event==='stage').length===1,id+' retry earned');host.checkpoint();assert(e.filter(x=>x.event==='stage').length===1,id+' retry no duplicate');
+ for(let i=1;i<c.order.length;i++){assert(host.dispatch(action(c.order[i]))===true,id+' allowed step');if(i+1<c.order.length)assert(host.dispatch(action(c.order[i+1]))===false,id+' skip blocked');if(i===c.order.length-1)failReward=true;host.dispatch({type:'solve'});if(i===c.order.length-1){assert(!e.some(x=>x.event==='victory')&&host.stageInfo().all,id+' pending receipt');failReward=false;host.checkpoint();assert(e.filter(x=>x.event==='victory').length===1&&won,id+' reward retry');}else assert(e.filter(x=>x.event==='stage').length===i+1,id+' stage announcement');}
+ assert(host.stageInfo().all&&host.stageInfo().next===null,id+' final');host.checkpoint();assert(e.filter(x=>x.event==='victory').length===1,id+' no duplicate final');host.close();assert(!host.diagnostics().mounted&&host.diagnostics().resources.total===0,id+' scope cleanup');const count=e.length;await host.open(id,target);assert(e.length===count&&host.stageInfo().all,id+' restore no false celebration');host.close();
+ return {id,legacy,stages:c.order.length,stageEvents:e.filter(x=>x.event==='stage').length,victories:e.filter(x=>x.event==='victory').length};
+}
+const runs=[];for(const [id,c] of Object.entries(STAGE_CONFIG))runs.push(await run(id,c));runs.push(await run('pz_laser',STAGE_CONFIG.pz_laser,true));console.log(JSON.stringify({checks,runs:runs.length,stageEvents:runs.reduce((n,r)=>n+r.stageEvents,0),victories:runs.reduce((n,r)=>n+r.victories,0)}));

@@ -30,6 +30,6 @@ export function createStagePolicy(id,serialized){
  admit();
  const actionFor=k=>c.action==='select'?{type:'select',id:k}:{type:c.action,stageId:k};
  const info=()=>{const next=c.order[c.order.indexOf(live.active)+1];return {id,order:c.order.slice(),active:live.active,completed:durable.slice(),available:c.order.filter(k=>retained.has(k)),next:next&&retained.has(next)?actionFor(next):null,all:durable.length===c.order.length};};
- return {info,allow(action){if(action?.type!==c.action)return true;const k=c.action==='select'?action.id:action.stageId;return c.order.includes(k)&&retained.has(k);},
+ return {info,completes(state){return projectStage(id,state).completed.length===c.order.length},allow(action){if(action?.type!==c.action)return true;const k=c.action==='select'?action.id:action.stageId;return c.order.includes(k)&&retained.has(k);},
  capture(state,saved){const old=new Set(durable);live=projectStage(id,state);if(!saved)return {earned:[],changed:false};const changed=savedActive!==live.active;savedActive=live.active;durable=live.completed.slice();admit();retained.add(live.active);return {earned:durable.filter(k=>!old.has(k)),changed};}};
 }

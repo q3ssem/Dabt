@@ -16,7 +16,7 @@ export function syncStageControls(mount,info){
   }
  }
  const selector=info.id==='pz_pvalve'?'.ab-stage-btn':info.id==='pz_pipe'?'.living-stages button':null;
- if(selector){const bs=[...shadow.querySelectorAll(selector)];if(bs.length===info.order.length)bs.forEach((b,i)=>{const id=info.order[i];b.disabled=!open.has(id);b.dataset.crStageState=done.has(id)?'done':open.has(id)?'open':'locked';});}
+ if(selector){const bs=[...shadow.querySelectorAll(selector)];if(bs.length===info.order.length)bs.forEach((b,i)=>{const id=info.order[i];const disabled=!open.has(id),state=done.has(id)?'done':open.has(id)?'open':'locked';if(b.disabled!==disabled)b.disabled=disabled;if(b.dataset.crStageState!==state)b.dataset.crStageState=state;});}
 }
 export function completionSound(audio,event){if(audio.muted||document.hidden)return;try{void audio.play(noteSequence(event==='victory'?[0,4,7,12]:event==='stage'?[4,7,12]:[7,12]));}catch{}}
 export function showCompletion(screen,{title,event,stage,onNext,onLibrary}){

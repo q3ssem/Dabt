@@ -162,6 +162,7 @@ function enhance(sel) {
   // the puzzle closes (route change / engine teardown): remove its sheet with it
   const gone = new MutationObserver(() => { if (!chip.isConnected) { close(false); sheet?.remove(); changes.disconnect(); gone.disconnect(); } });
   gone.observe(document.body, {subtree: true, childList: true});
+  const localRoot=sel.getRootNode();if(localRoot!==document)gone.observe(localRoot,{subtree:true,childList:true});
   render();
 }
 
