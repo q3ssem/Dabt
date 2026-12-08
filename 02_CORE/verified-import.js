@@ -1,12 +1,20 @@
 // TITAN II — verified package import with relative module support (fixes TITAN-R0410-001).
 // Every code file of the package graph is fetched, checked against its SHA-256 and size, and
 // only then evaluated. Relative specifiers inside the verified sources are rewritten to blob
-// URLs of their already-verified dependencies (dependencies first), and import.meta.url is
+// URLs (or self-contained data URLs in native offline mode) of verified dependencies; import.meta.url is
 // pinned to the file's original http URL so asset paths built from it keep working.
 // Nothing is evaluated from an unverified byte; any mismatch fails the whole package.
 const hex=b=>Array.from(new Uint8Array(b),x=>x.toString(16).padStart(2,'0')).join('');
 const SPEC=/(\b(?:import|export)\s*[{*\w$][^'"`;]*?\bfrom\s*)(['"])([^'"]+)\2|((?:^|[;\n}])\s*import\s*)(['"])([^'"\n]+)\5|(\bimport\(\s*)(['"])([^'"]+)\8(\s*\))/g;
-const moduleCache=new Map();// key: path@sha256 -> Promise<blobURL>; one evaluation per verified file
+const moduleCache=new Map();// verified module URLs, separated by origin and transport
+// WebKit can reject blob: module loads while its native offline mode is active.
+// Base64 avoids escaping nested specifiers; the fragment keeps distinct paths distinct.
+function offlineModuleURL(text,mime,original){
+ const bytes=new TextEncoder().encode(text);
+ if(bytes.byteLength>2*1024*1024)throw Error('offline module exceeds safe size');
+ let binary='';for(let i=0;i<bytes.length;i+=8192)binary+=String.fromCharCode(...bytes.subarray(i,i+8192));
+ return 'data:'+mime+';base64,'+btoa(binary)+'#'+encodeURIComponent(original);
+}
 export function createVerifiedImporter({baseURL,fetcher=globalThis.fetch.bind(globalThis),crypto=globalThis.crypto,cacheStorage=globalThis.caches,isOffline=()=>globalThis.navigator?.onLine===false}){
  const base=new URL(baseURL,location.href);
  async function bytesOf(f,signal){
@@ -37,22 +45,26 @@ export function createVerifiedImporter({baseURL,fetcher=globalThis.fetch.bind(gl
   return b;
  }
  async function load(pkg,{signal}={}){
+  signal?.throwIfAborted();
+  const offline=isOffline();
+  const moduleURL=(text,mime,path)=>offline?offlineModuleURL(text,mime,new URL(path,base).href):URL.createObjectURL(new Blob([text],{type:mime}));
   const byPath=new Map(pkg.code.map(f=>[f.path,f]));
   const urlOf=new Map();
   for(const f of pkg.code){// manifest order: dependencies before dependants
-   const key=f.path+'@'+f.sha256;
+   const key=base.href+'|'+(offline?'data':'blob')+'|'+f.path+'@'+f.sha256;
    if(!moduleCache.has(key))moduleCache.set(key,(async()=>{
     const text=new TextDecoder().decode(await bytesOf(f,signal));
     // JSON modules (import x from './a.json' with {type:'json'}) must keep a JSON MIME type and are not rewritten.
-    if(/\.json$/i.test(f.path))return URL.createObjectURL(new Blob([text],{type:'application/json'}));
+    if(/\.json$/i.test(f.path))return moduleURL(text,'application/json',f.path);
     const dir=f.path.slice(0,f.path.lastIndexOf('/')+1);
     const resolve=spec=>{if(!/^\.{1,2}\//.test(spec))throw Error('non-relative import in package: '+spec);const p=new URL(spec,'https://pkg/'+dir).pathname.slice(1);const dep=byPath.get(p);if(!dep)throw Error('import outside manifest: '+p);const u=urlOf.get(p);if(!u)throw Error('dependency order violated: '+p);return u;};
     const rewritten=text.replace(SPEC,(m,a,q1,s1,b,q2,s2,c,q3,s3,d)=>a!==undefined?a+q1+resolve(s1)+q1:b!==undefined?b+q2+resolve(s2)+q2:c+q3+resolve(s3)+q3+d)
      .replace(/\bimport\.meta\.url\b/g,JSON.stringify(new URL(f.path,base).href));
-    return URL.createObjectURL(new Blob([rewritten],{type:'text/javascript'}));
+    return moduleURL(rewritten,'text/javascript',f.path);
    })().catch(e=>{moduleCache.delete(key);throw e}));
    urlOf.set(f.path,await moduleCache.get(key));
   }
+  signal?.throwIfAborted();
   return import(urlOf.get(pkg.entry));
  }
  return Object.freeze({load,verifyAssets:async(pkg,{signal}={})=>{for(const a of pkg.assets)await bytesOf(a,signal);return pkg.assets.length}});

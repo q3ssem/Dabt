@@ -24,6 +24,10 @@ try:
   ctx=browser.new_context(viewport={'width':430,'height':932},is_mobile=True,has_touch=True)
   page=ctx.new_page()
   page.on('pageerror',lambda e:report['errors'].append(str(e)))
+  report['consoleErrors']=[]
+  page.on('console',lambda m:report['consoleErrors'].append(m.text[:500]) if m.type=='error' else None)
+  report['failedRequests']=[]
+  page.on('requestfailed',lambda r:report['failedRequests'].append({'url':r.url,'failure':r.failure}))
   page.goto(url+'03_APPLICATION/index.html#settings')
   page.wait_for_function('!!navigator.serviceWorker.controller',timeout=60000)
   def call(kind,group):
@@ -89,11 +93,19 @@ try:
    expect(stations.first).to_be_visible(timeout=15000)
    ids=stations.evaluate_all('els=>els.map(e=>e.dataset.station)')
    assert len(ids)==23,ids
+   assert 'ml10_25' not in ids,ids
    for sid in ids:
-    page.locator('[data-station="'+sid+'"]').tap()
-    expect(page.locator('#runtime .puzzle-runtime')).to_have_count(1,timeout=15000)
-    report['routes'].append({'world':'athran','id':sid})
-    page.locator('#close').tap();expect(page.locator('#list')).to_be_visible()
+    try:
+     page.locator('[data-station="'+sid+'"]').tap()
+     expect(page.locator('#runtime .puzzle-runtime')).to_have_count(1,timeout=15000)
+     page.wait_for_function("""()=>{const r=document.querySelector('#runtime .puzzle-runtime');const roots=[r,r?.shadowRoot].filter(Boolean);return roots.flatMap(x=>[...x.querySelectorAll('img')]).filter(i=>i.getClientRects().length&&i.getAttribute('src')).every(i=>i.complete&&i.naturalWidth>0)}""",timeout=15000)
+     report['routes'].append({'world':'athran','id':sid})
+    except Exception as e:
+     report['worldFailures']['athran/'+sid]=str(e)
+     print('WORLD_FAILURE athran/'+sid+' '+str(e),flush=True)
+    finally:
+     page.goto(url+'ATHRAN/regenesis/index.html')
+     expect(page.locator('#list')).to_be_visible(timeout=15000)
   except Exception as e:
    report['worldFailures']['athran']=str(e)
    print('WORLD_FAILURE athran '+str(e),flush=True)

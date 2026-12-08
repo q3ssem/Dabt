@@ -15,3 +15,14 @@ const aborted=new AbortController();aborted.abort();await assert.rejects(importe
 const online=createVerifiedImporter({baseURL,crypto:webcrypto,cacheStorage,isOffline:()=>false,fetcher:async(url,o)=>{assert.equal(o.cache,'no-cache');return new Response(content)}});
 assert.equal(await online.verifyAssets(pkg),1);assert.equal(cacheReads,1);
 console.log('Verified offline bytes, rejection of corrupt cache, abort and online path passed');
+
+const modules=new Map([
+ ['04_PUZZLES/offline-dep.mjs','export const number=41;'],
+ ['04_PUZZLES/offline-entry.mjs',"import {number} from './offline-dep.mjs';\nexport const answer=number+1;export const source=import.meta.url;"]
+]);
+const meta=(path,src)=>({path,bytes:Buffer.byteLength(src),sha256:createHash('sha256').update(src).digest('hex')});
+const code=[...modules].map(([path,src])=>meta(path,src));
+const offlineGraph=createVerifiedImporter({baseURL,crypto:webcrypto,isOffline:()=>true,fetcher,cacheStorage:{keys:async()=>[cacheName],match:async(url)=>new Response(modules.get(new URL(url).pathname.replace(/^\/Dabt\//,'')))}});
+const graph=await offlineGraph.load({code,entry:code[1].path});
+assert.equal(graph.answer,42);assert.equal(graph.source,baseURL+code[1].path);
+console.log('Offline verified data module graph and original import.meta.url passed');
