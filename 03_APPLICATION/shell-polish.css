@@ -67,8 +67,7 @@ body:not(.playing-puzzle) .ml-choice input{flex-shrink:0}
 body:not(.playing-puzzle) .ml-dialog__actions{flex-wrap:wrap}
 body:not(.playing-puzzle) input[type=file]{max-width:100%;font:inherit}
 html[data-text-size="large"] body:not(.playing-puzzle) #screen>.station-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-html[data-text-size="large"] body:not(.playing-puzzle) nav[aria-label="التنقل الرئيسي"]{grid-template-columns:repeat(3,minmax(0,1fr))}
-@media(max-width:350px){body:not(.playing-puzzle) nav[aria-label="التنقل الرئيسي"]{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
 html[data-contrast="high"] body:not(.playing-puzzle){--paper:#fff;--card:#fff;--ink:#161616;--sub:#242424;--line:#333;--accent:#543018;--sea:#e9efea;--ml-color-paper:#fff;--ml-color-surface:#fff;--ml-color-ink:#161616;--ml-color-ink-muted:#242424;--ml-color-line:#333;--ml-color-accent:#543018}
 html[data-motion="reduce"] body:not(.playing-puzzle) :is(.mast,#screen,nav) *,
 html[data-motion="reduce"] body:not(.playing-puzzle) :is(.mast,#screen,nav){transition:none!important;animation:none!important;scroll-behavior:auto!important}
