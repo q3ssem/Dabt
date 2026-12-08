@@ -1,0 +1,3 @@
+# R02.3.2 — Stage Mastery
+
+Research implementation: candidate-first, preserve historical IDs, existing attempts and proofs, no blind guessing, family-specific metrics, solver evidence outside runtime. Binary candidate bank: 200 symmetry-filtered candidates, 19 selected; all unique solutions under existing balance/no-three rules, solved with line consensus and optional contradiction deductions. All 19 replayed through original-engine.mjs in JS isolate. Score is a design proxy, not human playtest certification. Not playable-integrated yet; save migration/browser tests pending. No main or production changes.
