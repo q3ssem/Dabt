@@ -12,10 +12,11 @@ function mount(l,s,root){let board='';const toolFiles=['tool_clam.png','tool_com
  else{let xy=[[50,11],[82,32],[82,66],[50,84],[17,66],[17,32]];board=`<div class="throne" dir="ltr">${img('ocean-temple-astra2.png','throne-art')}${xy.map(([x,y],i)=>{let occupant=s.placement.indexOf(i);return `<div class="socketpos" style="left:${x}%;top:${y}%">${btn('socket',i,occupant>=0?img(toolFiles[occupant]):ar(i+1),'throne-slot','فتحة '+ar(i+1))}</div>`}).join('')}</div><div class="tray">${l.tools.map((name,i)=>btn('tool',i,img(toolFiles[i])+`<span>${name}</span>`,'tool '+(s.selected===i?'active':'')+(s.placement[i]!==null?' placed':''),name)).join('')}</div><div class="clues"><div class="small-note">المس النقش الذي تظنه كاذبًا</div>${l.clues.map((c,i)=>btn('clue',i,`<span>${ar(i+1)}.</span> ${c.text}`,'clue '+(s.false===i?'active':''),c.text)).join('')}</div>`}
  root.innerHTML=board;}
   const prop=(e,k,v)=>{if(e[k]!==v)e[k]=v};let refs;
-function render(l,s,root){const toolFiles=['tool_clam.png','tool_compass.png','tool_spyglass.png'];if(!refs){mount(l,{...s,placement:[null,null,null]},root);refs={sockets:[...root.querySelectorAll('[data-action=socket]')].map(b=>{const label=b.firstChild,im=b.ownerDocument.createElement('img');im.alt='';im.draggable=false;b.append(im);return {b,label,im}}),tools:[...root.querySelectorAll('[data-action=tool]')],clues:[...root.querySelectorAll('[data-action=clue]')]}}refs.sockets.forEach(({label,im},i)=>{const x=s.placement.indexOf(i);if(x>=0){const src=assetBase+'assets/'+toolFiles[x];if(im.getAttribute('src')!==src)im.src=src}prop(im.style,'display',x<0?'none':'');prop(label,'nodeValue',x<0?ar(i+1):'')});refs.tools.forEach((b,i)=>{b.classList.toggle('active',s.selected===i);b.classList.toggle('placed',s.placement[i]!==null)});refs.clues.forEach((b,i)=>b.classList.toggle('active',s.false===i));root.querySelectorAll('button').forEach(b=>prop(b,'disabled',s.won))}
+function render(l,s,root){const toolFiles=['tool_clam.png','tool_compass.png','tool_spyglass.png'];if(!refs){mount(l,{...s,placement:[null,null,null]},root);refs={sockets:[...root.querySelectorAll('[data-action=socket]')].map(b=>{const label=b.firstChild,im=b.ownerDocument.createElement('img');im.alt='';im.draggable=false;b.append(im);return {b,label,im}}),tools:[...root.querySelectorAll('[data-action=tool]')],clues:[...root.querySelectorAll('[data-action=clue]')]}}refs.sockets.forEach(({label,im},i)=>{const x=s.placement.indexOf(i);if(x>=0){const src=assetBase+'assets/'+toolFiles[x];if(im.getAttribute('src')!==src)im.src=src}prop(im.style,'display',x<0?'none':'');prop(label,'nodeValue',x<0?ar(i+1):'')});refs.tools.forEach((b,i)=>{b.classList.toggle('active',s.selected===i);b.classList.toggle('placed',s.placement[i]!==null)});refs.clues.forEach((b,i)=>{b.classList.toggle('active',s.false===i);const c=l.clues[i];if(b.getAttribute('aria-label')!==c.text){b.setAttribute('aria-label',c.text);b.replaceChildren();const n=b.ownerDocument.createElement('span');n.textContent=ar(i+1)+'.';b.append(n,' '+c.text)}});root.querySelectorAll('button').forEach(b=>prop(b,'disabled',s.won))}
   const model=window.Engine;
   const board=document.getElementById('board');
   const surface=board.getRootNode();
+  const choices=document.createElement('div');choices.className='expert-choices';choices.setAttribute('role','group');choices.setAttribute('aria-label','اختر التحدي قبل اللعب');for(const [i,label] of [[0,'التحدي الأصلي'],[1,'المحترفون']]){const b=document.createElement('button');b.type='button';b.dataset.action='challenge';b.dataset.i=String(i);b.textContent=label;choices.append(b)}board.before(choices);
   const message=document.getElementById('message');
   const portrait=document.getElementById('portrait');
   document.getElementById('title').textContent=level.title;
@@ -58,7 +59,7 @@ function render(l,s,root){const toolFiles=['tool_clam.png','tool_compass.png','t
   return {
     setState(raw,action,error){
       if(action.type==='reset'){drag=null;suppress=false;}state=model.snapshot(raw);
-      render(level,state,board);
+      choices.hidden=state.started||state.won;for(const b of choices.querySelectorAll('button'))b.setAttribute('aria-pressed',String((state.mode==='expert'?1:0)===Number(b.dataset.i)));render(state.mode==='expert'?{...level,...level.expert}:level,state,board);
       if(state.won)for(const b of board.querySelectorAll('button'))b.disabled=true;
       const kind=state.won?'success':error||action.type==='check'?'error':action.type==='hint'?'hint':'interact';
       message.dataset.state=message.dataset.phase=kind;
@@ -67,6 +68,6 @@ function render(l,s,root){const toolFiles=['tool_clam.png','tool_compass.png','t
       message.textContent=state.won?'أضاء الختم وانفتح الطريق!':error||
         (kind==='hint'?model.hint(raw):kind==='error'?state.checkMessage:action.type==='reset'?'ابدأ من جديد.':'تابع؛ راقب أثر اختيارك.');
     },
-    dispose(){drag=null;for(const effect of board.getAnimations({subtree:true}))effect.cancel();board.replaceChildren();}
+    dispose(){drag=null;for(const effect of board.getAnimations({subtree:true}))effect.cancel();board.replaceChildren();choices.remove();}
   };
 }
