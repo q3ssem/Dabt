@@ -1,0 +1,7 @@
+# R04.0 WORLD MOTION R02
+Base 48638c9d51f920101112ca85e2776d3978580ba1. CI 48105589258 all three jobs passed (manifest repair verified). Four additional targets:
+- NG15 Alert Driver: reuse the active vehicle node rather than recreating all three lanes; visual glide 180ms in practice only; immediate lane state, timed mode unanimated, primary pointer guard. No scoring, stimulus or step timing changes.
+- Seven Seas sea7_9 Ice Windows: committed current-marker glide 240ms between accepted adjacent cells, no change to tide, safety rope or anchors.
+- sea7_15 Guarding the cargo in shadow: only newly committed route segment fades in 250ms; rejected/retracted moves do not animate.
+- sea7_19 Return-call reels: 280ms damped rotation of the original raster on all changed reels, including linked reels; no change to modulo arithmetic.
+Uses existing art; no engine files, saved state formats, level files, library manifest, or main changed. New source-level regression and browser interaction checks in both motion settings. Final CI, actual device performance and visual approval pending. 27 unique games/stations have received R04.0 targeted refinements; this is not full-catalog certification. Clock-1 visual backlog remains deferred by owner.

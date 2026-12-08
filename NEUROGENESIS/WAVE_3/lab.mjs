@@ -1,5 +1,5 @@
 import {recordBrainRound} from "../results.mjs";
-import {preloadArt,decorate,itemArt,artImg,withArt,hasArt,artUrl,artMeta} from "../art.mjs";
+import {preloadArt,decorate,itemArt,artImg,withArt,hasArt,artUrl,artMeta,reducedMotion} from "../art.mjs";
 // Art loads in the background: the lab (and its fair-resume/void listeners) never waits for it.
 const artReady=preloadArt(["NG04", "NG08", "NG15", "NG16", "NG24"]);
 import {bindFairResume} from '../fair-resume.mjs';
@@ -11,11 +11,12 @@ const rooms=['المدخل','المجلس','المكتبة','الحديقة','ا
 const objects=['مفتاح','كتاب','جرس','إبريق','ريشة','ساعة','خاتم','مصباح','صدفة','مزهرية','كأس','صندوق','مرآة','بوصلة','ورقة','حجر'];
 const arrows=['↑','→','↓','←'],headings=['الشمال','الشرق','الجنوب','الغرب'],turns={0:'تقدم للأمام',1:'انعطف يمينًا ثم تقدم',3:'انعطف يسارًا ثم تقدم'},shapes=['●','◆','▲'],textures=['═','≋','⋮'];
 const ar=n=>new Intl.NumberFormat('ar-SA',{useGrouping:false}).format(n);
-let round,seed=16,epoch=0,frame=0,timer=0,driverStart=null;
+let round,seed=16,epoch=0,frame=0,timer=0,driverStart=null,steerEffect=null;
+function stopSteer(){steerEffect?.cancel();steerEffect=null}
 const el=(tag,t='',cls='')=>{const e=document.createElement(tag);e.textContent=t;e.className=cls;return e};
 function add(tag,t,cls){const e=el(tag,t,cls);root.append(e);return e}
 function btn(p,t,f,key,cls='',disabled=false){const b=el('button',t,cls);b.type='button';b.dataset.action=key;b.disabled=disabled;b.onclick=f;p.append(b);return b}
-function stop(){epoch++;cancelAnimationFrame(frame);clearTimeout(timer);driverStart=null}
+function stop(){stopSteer();epoch++;cancelAnimationFrame(frame);clearTimeout(timer);driverStart=null}
 function act(type,args={},renderNow=true){const before=round.view();if(!round.dispatch({type,...args})){feedback.textContent='الحركة غير متاحة.';return false}feedback.textContent='';if(renderNow)render();sfx.after(type,before,round.view());return true}
 function board(cols,cls=''){const b=add('div','','board '+cls);b.style.setProperty('--columns',String(cols));return b}
 function selectMode(){const opts=['NG15','NG24'].includes(game.value)?[['practice','تدريب ذاتي'],['timed','عرض موقوت تجريبي']]:[['practice','تدريب']];mode.replaceChildren(...opts.map(([v,t])=>{const e=el('option',t);e.value=v;return e}));$('#mode-label').hidden=opts.length===1}
@@ -33,7 +34,7 @@ const LM=['fountain','tower','olive-grove','market','palm-court','gate','red-dom
 function cityCell(c,i,v){withArt(c,artImg('NG08',a=>a.role==='landmark'&&a.id===LM[i%16],'ng-art ng-landmark'));if(i===v.pos)c.append(artImg('NG08',a=>a.role==='heading'&&a.path.endsWith(['north','east','south','west'][v.heading]+'.webp'),'ng-agent')??'');return c}
 function carNode(on){const s=el('span','','car');if(on){const i=artImg('NG15',a=>a.role==='vehicle-state'&&a.path.endsWith('/straight.webp'),'ng-car');if(i)s.append(i);else s.textContent='▰'}return s}
 function radar(n,shape,texture,overlay){withArt(n,artImg('NG16',a=>a.role==='radar-piece'&&a.shape===shape&&a.texture===texture,'ng-art ng-radar'));if(overlay){const o=artImg('NG16',a=>a.path.endsWith((overlay==='reference'?'reference':'selection')+'.webp'),'ng-overlay');if(o)n.append(o)}return n}
-function render(){const v=round.view();root.replaceChildren();root.dataset.phase=v.phase;recordBrainRound(v);root.dataset.game=v.id;decorate(root,v.id);add('h2',titles[v.id]);add('p','جولة '+ar(v.seed)+' · درجة '+ar(v.level),'muted');
+function render(){stopSteer();const v=round.view();root.replaceChildren();root.dataset.phase=v.phase;recordBrainRound(v);root.dataset.game=v.id;decorate(root,v.id);add('h2',titles[v.id]);add('p','جولة '+ar(v.seed)+' · درجة '+ar(v.level),'muted');
  if(v.phase==='done'){result(v);return}if(v.phase==='cancelled'){add('p','أُلغيت الجولة بسبب انقطاع العرض أو تجاوز هامش التوقيت. لا نتيجة محتسبة.');btn(root,'جولة جديدة',newRound,'next','action');return}
  if(v.phase==='mask'){const mk=add('div','استعد للإجابة','mask');if(v.id==='NG24')withArt(mk,artImg('NG24',a=>a.role==='mask','ng-art ng-cover'));if(v.id==='NG04')withArt(mk,artImg('NG04',a=>a.role==='cover','ng-art ng-cover'));/* NG04/NG07 'cover' art is a concealment layer (cloth/sheet), not a title cover */const ticket=epoch;timer=setTimeout(()=>{if(ticket===epoch)act('maskComplete')},850);return}
  if(v.id==='NG04'){
@@ -51,9 +52,22 @@ function render(){const v=round.view();root.replaceChildren();root.dataset.phase
   withArt(add('p',ar(v.index+1)+' / '+ar(v.total)+' · الأولوية: '+(v.priority==='road'?'المسار':'الإشارات'),'stat'),artImg('NG15',a=>a.path.endsWith((v.priority==='road'?'steering':'signal')+'-priority.webp'),'ng-art ng-icon'));
   const b=add('div','','road');b.setAttribute('aria-label','مسارات القيادة');
   const lanes=Array.from({length:3},(_,i)=>{const e=el('div','','lane'+(i===v.road?' target':''));e.append(el('span',i===v.road?'مسار ✓':'','route'),carNode(i===v.lane));b.append(e);return e});{const t=artUrl('NG15',a=>a.path.endsWith('tarmac.webp'));if(t)b.style.setProperty('--ng-tarmac','url("'+t+'")')}
-  function steer(i){if(round.view().lane===i)return;if(act('steer',{choice:i},false)){lanes.forEach((e,j)=>e.querySelector('.car').replaceWith(carNode(i===j)));root.querySelectorAll('[data-action^="lane-"]').forEach((e,j)=>{e.classList.toggle('selected',i===j);e.setAttribute('aria-pressed',String(i===j))})}}
+  function steer(i){
+   const previous=round.view().lane;if(previous===i)return;
+   const car=lanes[previous].querySelector('.car'),destination=lanes[i].querySelector('.car');
+   const animate=v.mode==='practice'&&!document.hidden&&!reducedMotion()&&typeof car.animate==='function';
+   const before=animate?car.getBoundingClientRect():null;
+   if(!act('steer',{choice:i},false))return;
+   stopSteer();
+   car.replaceWith(carNode(false));destination.replaceWith(car);
+   root.querySelectorAll('[data-action^="lane-"]').forEach((e,j)=>{e.classList.toggle('selected',i===j);e.setAttribute('aria-pressed',String(i===j))});
+   if(before){const after=car.getBoundingClientRect(),dx=before.left-after.left,dy=before.top-after.top;
+    const effect=car.animate([{translate:dx+'px '+dy+'px'},{translate:'0px 0px'}],{duration:180,easing:'cubic-bezier(.25,.65,.3,1)'});
+    steerEffect=effect;effect.finished.then(()=>{if(steerEffect===effect)steerEffect=null}).catch(()=>{});
+   }
+  }
   function pointer(e){const r=b.getBoundingClientRect(),i=Math.max(0,Math.min(2,Math.floor((e.clientX-r.left)*3/r.width)));steer(i)}
-  b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);pointer(e)};b.onpointermove=e=>{if(b.hasPointerCapture(e.pointerId))pointer(e)};b.onpointercancel=()=>{};
+  b.onpointerdown=e=>{if(!e.isPrimary||e.button!==0)return;try{b.setPointerCapture(e.pointerId)}catch{return}pointer(e)};b.onpointermove=e=>{if(e.isPrimary&&b.hasPointerCapture(e.pointerId))pointer(e)};
   const controls=add('div','','road-choices');['يسار','وسط','يمين'].forEach((x,i)=>{const c=btn(controls,x,()=>steer(i),'lane-'+i,'choice'+(i===v.lane?' selected':''));c.setAttribute('aria-pressed',String(i===v.lane))});
   add('div',v.signal===1?'★':v.signal===2?'◆':'—','stimulus');
   btn(root,v.signaled?'تم تسجيل الإشارة':'إشارة!',()=>act('signal'),'signal','action',v.signaled);
