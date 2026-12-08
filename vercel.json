@@ -1,8 +1,8 @@
 {
   "framework": null,
-  "buildCommand": "",
+  "buildCommand": "node TITAN/tools/build-rc2.mjs /tmp/mindlab-preview && node TITAN/tools/release-gate.mjs /tmp/mindlab-preview && mv /tmp/mindlab-preview dist-owner-preview",
   "installCommand": "",
-  "outputDirectory": ".",
+  "outputDirectory": "dist-owner-preview",
   "headers": [
     {
       "source": "/(.*)",
@@ -22,5 +22,8 @@
         }
       ]
     }
-  ]
+  ],
+  "git": {
+    "deploymentEnabled": false
+  }
 }
