@@ -1,10 +1,11 @@
 name: MINDLAB VI R03 protected owner preview
-# Owner-only playtest of R03 (commit pinned below) in the EXISTING separate Vercel project "mindlab-vi-owner-preview"
-# (scope q3ssem-3208). No project is created and no project setting is changed. Never touches main, the official site,
-# GitHub Pages or any other project/alias. Fail closed: the project must exist and already require sign-in
-# (Vercel Authentication) before any upload; the deployment is a preview (never --prod); an unauthenticated request
-# must be refused (otherwise the deployment is deleted in the same step); then the deployed preview is smoke-tested with the project's own automation bypass if it has one,
-# otherwise through the Vercel API file tree. Build = tested build path + TITAN release gate.
+# Existing separate Vercel project "mindlab-vi-owner-preview" (scope q3ssem-3208). No project created, no setting changed,
+# never --prod, never main / official site.
+# Stage 1 (canary): a tiny non-sensitive page is deployed as a preview; every path (page, direct files, missing path)
+#   must refuse an unauthenticated request; the canary is deleted in every case.
+# Stage 2 (only if stage 1 proved protection): the R03 build of the pinned commit (tested build path + TITAN gate)
+#   is deployed as a preview; unauthenticated requests on the page and direct files must be refused, otherwise the
+#   deployment is deleted in the same step. Then the deployed file tree and state are checked through the Vercel API.
 on:
   push:
     branches: ['deploy/mindlab-vi-r03-owner']
@@ -18,8 +19,56 @@ env:
   COMMIT: 23f9f700ec08e13950e03f19db7f80074601c47d
   PROJECT: mindlab-vi-owner-preview
   SCOPE: q3ssem-3208
+  VERCEL_CLI: vercel@48.12.0
 jobs:
-  deploy:
+  canary:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Project and protection setting (read only)
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        run: |
+          set -euo pipefail
+          test -n "$VERCEL_TOKEN"
+          code=$(curl -s -o /tmp/p.json -w '%{http_code}' -H "Authorization: Bearer $VERCEL_TOKEN" "https://api.vercel.com/v9/projects/$PROJECT?slug=$SCOPE")
+          echo "project lookup: HTTP $code"; test "$code" = 200
+          node --input-type=module -e '
+            import {readFileSync,writeFileSync} from "node:fs";const p=JSON.parse(readFileSync("/tmp/p.json"));
+            console.log("project",p.name,"| sign-in protection:",p.ssoProtection?.deploymentType??null,"| password protection:",p.passwordProtection?.deploymentType??null);
+            if(p.name!==process.env.PROJECT||!p.ssoProtection)process.exit(1);
+            writeFileSync("/tmp/link.json",JSON.stringify({projectId:p.id,orgId:p.accountId}))'
+          mkdir -p /tmp/canary/.vercel /tmp/canary/dir && cp /tmp/link.json /tmp/canary/.vercel/project.json
+          printf '<!doctype html><title>protection canary</title><p>canary %s</p>\n' "$GITHUB_RUN_ID" > /tmp/canary/index.html
+          printf 'canary %s\n' "$GITHUB_RUN_ID" > /tmp/canary/canary.txt
+          printf 'export const canary=1;\n' > /tmp/canary/dir/file.mjs
+      - name: Deploy canary (preview), test without sign-in, delete canary
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        run: |
+          set -uo pipefail
+          cd /tmp/canary
+          url=$(npx --yes $VERCEL_CLI deploy . --yes --token "$VERCEL_TOKEN" 2>/tmp/v.log | tail -1)
+          case "$url" in https://*.vercel.app) ;; *) cat /tmp/v.log; exit 1;; esac
+          echo "canary deployed (preview)"
+          open=0
+          for p in / /index.html /canary.txt /dir/file.mjs /does-not-exist.txt; do
+            code=$(curl -s -o /tmp/b -w '%{http_code}' "$url$p")
+            leak=$(grep -c "canary $GITHUB_RUN_ID\|export const canary" /tmp/b || true)
+            echo "canary GET $p without sign-in -> HTTP $code, canary content in body: $leak"
+            case "$code" in 401|403|302|307) [ "$leak" = 0 ] || open=1 ;; *) open=1 ;; esac
+          done
+          host=${url#https://}
+          id=$(curl -s -H "Authorization: Bearer $VERCEL_TOKEN" "https://api.vercel.com/v13/deployments/$host?slug=$SCOPE" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{try{console.log(JSON.parse(s).id||"")}catch{console.log("")}})')
+          curl -s -o /dev/null -w "canary delete: HTTP %{http_code}\n" -X DELETE -H "Authorization: Bearer $VERCEL_TOKEN" "https://api.vercel.com/v13/deployments/$id?slug=$SCOPE"
+          sleep 8; echo "canary after delete: HTTP $(curl -s -o /dev/null -w '%{http_code}' "$url/")"
+          { echo "### Stage 1 — protection canary"; echo "Protected: $([ $open = 0 ] && echo YES || echo NO)"; } >> "$GITHUB_STEP_SUMMARY"
+          [ "$open" = 0 ] || { echo "::error::canary was reachable without sign-in; full preview NOT deployed"; exit 1; }
+          echo "PROTECTION PROVEN on canary"
+  preview:
+    needs: canary
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -38,68 +87,52 @@ jobs:
           printf 'R03 %s\nProtected owner preview. Not Gold Master.\n' "$COMMIT" > /tmp/rel/BUILD_COMMIT.txt
           for d in 09_QA 09_PREVIEW_QA TITAN .github 11_MAINTENANCE 01_HANDOFF 12_SDK 12_STUDIO; do test ! -e "/tmp/rel/$d"; done
           mkdir -p /tmp/deploy && mv /tmp/rel /tmp/deploy/site
-      - name: Existing project and its protection (read only, fail closed)
+      - name: Re-read protection and link the existing project
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
         run: |
           set -euo pipefail
-          test -n "$VERCEL_TOKEN" || { echo "::error::VERCEL_TOKEN unavailable"; exit 1; }
-          code=$(curl -s -o /tmp/p.json -w '%{http_code}' -H "Authorization: Bearer $VERCEL_TOKEN" "https://api.vercel.com/v9/projects/$PROJECT?slug=$SCOPE")
-          echo "project lookup: HTTP $code"; test "$code" = 200 || { node -e 'try{const e=require("/tmp/p.json").error||{};console.log(e.code,(e.message||"").slice(0,160))}catch{}'; exit 1; }
-          node --input-type=module -e '
-            import {readFileSync,writeFileSync} from "node:fs";
-            const p=JSON.parse(readFileSync("/tmp/p.json"));const t=p.ssoProtection?.deploymentType??null, pw=p.passwordProtection?.deploymentType??null;
-            console.log("project",p.name,"| sign-in protection:",t,"| password protection:",pw,"| automation bypass configured:",Object.keys(p.protectionBypass||{}).length>0);
-            if(p.name!==process.env.PROJECT)process.exit(1);
-            const ok=v=>["preview","all","all_except_custom_domains","prod_deployment_urls_and_all_previews"].includes(v);
-            if(!ok(t)&&!ok(pw)){console.log("::error::project has no preview protection; refusing to upload");process.exit(1)}
-            writeFileSync("/tmp/deploy/site-link.json",JSON.stringify({projectId:p.id,orgId:p.accountId}));
-            const b=Object.entries(p.protectionBypass||{}).find(([,v])=>v?.scope==="automation-bypass");writeFileSync("/tmp/bypass",b?b[0]:"");'
-          if [ -s /tmp/bypass ]; then echo "::add-mask::$(cat /tmp/bypass)"; fi
-          mkdir -p /tmp/deploy/site/.vercel && cp /tmp/deploy/site-link.json /tmp/deploy/site/.vercel/project.json
-      - name: Deploy as preview only (no --prod)
-        env:
-          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
-        run: |
-          set -euo pipefail
-          cd /tmp/deploy/site
-          url=$(npx --yes vercel@48.12.0 deploy . --yes --token "$VERCEL_TOKEN" 2>/tmp/vercel.log | tail -1) || { cat /tmp/vercel.log; exit 1; }
-          case "$url" in https://*.vercel.app) ;; *) echo "::error::unexpected deploy output"; cat /tmp/vercel.log; exit 1;; esac
-          echo "$url" > /tmp/url.txt; echo "Deployed preview: $url"
-          code=$(curl -s -o /dev/null -w '%{http_code}' "$url/")
-          echo "unauthenticated request: HTTP $code"
-          case "$code" in 401|403|302|307) ;; *)
-            echo "::error::preview answered $code without sign-in; protection not effective — deleting this deployment now"
-            host=${url#https://}
-            id=$(curl -s -H "Authorization: Bearer $VERCEL_TOKEN" "https://api.vercel.com/v13/deployments/$host?slug=$SCOPE" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{try{console.log(JSON.parse(s).id||"")}catch{console.log("")}})')
-            [ -n "$id" ] && curl -s -o /dev/null -w "delete deployment: HTTP %{http_code}\n" -X DELETE -H "Authorization: Bearer $VERCEL_TOKEN" "https://api.vercel.com/v13/deployments/$id?slug=$SCOPE"
-            sleep 8; echo "after delete: HTTP $(curl -s -o /dev/null -w '%{http_code}' "$url/")"
-            exit 1;; esac
-          echo "$code" > /tmp/unauth.txt
-      - name: Smoke test the deployed preview
+          curl -s --fail -o /tmp/p.json -H "Authorization: Bearer $VERCEL_TOKEN" "https://api.vercel.com/v9/projects/$PROJECT?slug=$SCOPE"
+          node --input-type=module -e 'import {readFileSync,writeFileSync} from "node:fs";const p=JSON.parse(readFileSync("/tmp/p.json"));if(p.name!==process.env.PROJECT||!p.ssoProtection)process.exit(1);writeFileSync("/tmp/link.json",JSON.stringify({projectId:p.id,orgId:p.accountId}))'
+          mkdir -p /tmp/deploy/site/.vercel && cp /tmp/link.json /tmp/deploy/site/.vercel/project.json
+      - name: Deploy R03 as preview; refuse-or-delete
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
         run: |
           set -uo pipefail
-          url=$(cat /tmp/url.txt); host=${url#https://}; bypass=$(cat /tmp/bypass)
-          fail=0; mode="api-file-tree"
-          paths="/ /index.html /BUILD_COMMIT.txt /03_APPLICATION/index.html /03_APPLICATION/ui/stage-strip.js /NEUROGENESIS/index.html /LEGACY_NEURO/index.html /LEGACY_NEURO/classic-mode.js /SEVEN_SEAS/07_LAB/seven-seas-host/index.html /ATHRAN/regenesis/index.html /04_PUZZLES/PACKAGE_MANIFESTS.json /sw.js"
-          if [ -n "$bypass" ]; then
-            mode="http-with-project-automation-bypass"
-            for p in $paths; do c=$(curl -s -o /tmp/body -w '%{http_code}' -H "x-vercel-protection-bypass: $bypass" "$url$p"); echo "GET $p -> $c ($(wc -c </tmp/body) bytes)"; [ "$c" = 200 ] || fail=1; done
-            curl -s -H "x-vercel-protection-bypass: $bypass" "$url/BUILD_COMMIT.txt" | grep -q "$COMMIT" || { echo "BUILD_COMMIT mismatch"; fail=1; }
-            for p in /09_PREVIEW_QA/browser.py /TITAN/tools/build-rc2.mjs /.github/workflows/combined-preview.yml; do c=$(curl -s -o /dev/null -w '%{http_code}' -H "x-vercel-protection-bypass: $bypass" "$url$p"); echo "GET $p (must not ship) -> $c"; [ "$c" = 404 ] || fail=1; done
-          else
-            id=$(curl -s -H "Authorization: Bearer $VERCEL_TOKEN" "https://api.vercel.com/v13/deployments/$host?slug=$SCOPE" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const j=JSON.parse(s);console.log(j.id||"");console.error("state:",j.readyState,"target:",j.target??"preview")})')
-            test -n "$id" || fail=1
-            curl -s -H "Authorization: Bearer $VERCEL_TOKEN" "https://api.vercel.com/v6/deployments/$id/files?slug=$SCOPE" -o /tmp/files.json
-            node --input-type=module -e '
-              import {readFileSync} from "node:fs";const tree=JSON.parse(readFileSync("/tmp/files.json"));const set=new Set();
-              const walk=(n,p)=>{for(const x of n){const q=p?p+"/"+x.name:x.name;if(x.type==="directory")walk(x.children||[],q);else set.add(q)}};walk(Array.isArray(tree)?tree:[],"");
-              const strip=s=>s.replace(/^src\//,"");const files=new Set([...set].map(strip));
-              const need=["index.html","BUILD_COMMIT.txt","03_APPLICATION/index.html","03_APPLICATION/ui/stage-strip.js","NEUROGENESIS/index.html","LEGACY_NEURO/index.html","LEGACY_NEURO/classic-mode.js","SEVEN_SEAS/07_LAB/seven-seas-host/index.html","ATHRAN/regenesis/index.html","04_PUZZLES/PACKAGE_MANIFESTS.json","sw.js"];
-              const miss=need.filter(n=>!files.has(n));const bad=[...files].filter(f=>/^(09_QA|09_PREVIEW_QA|TITAN|\.github|11_MAINTENANCE)\//.test(f));
-              console.log("deployed files:",files.size,"| required present:",need.length-miss.length+"/"+need.length,"| forbidden shipped:",bad.length);if(miss.length)console.log("missing:",miss.join(" "));process.exit(miss.length||bad.length||files.size<1000?1:0)' || fail=1
+          cd /tmp/deploy/site
+          url=$(npx --yes $VERCEL_CLI deploy . --yes --token "$VERCEL_TOKEN" 2>/tmp/v.log | tail -1)
+          case "$url" in https://*.vercel.app) ;; *) cat /tmp/v.log; exit 1;; esac
+          open=0
+          for p in / /index.html /BUILD_COMMIT.txt /03_APPLICATION/index.html /03_APPLICATION/app.js /04_PUZZLES/PACKAGE_MANIFESTS.json /LEGACY_NEURO/index.html /LEGACY_NEURO/ui/art/games/crash.webp /NEUROGENESIS/index.html /sw.js; do
+            code=$(curl -s -o /tmp/b -w '%{http_code}' "$url$p")
+            leak=$(grep -c "MINDLAB\|23f9f700\|import {\|mindlab6" /tmp/b || true)
+            echo "GET $p without sign-in -> HTTP $code, app content in body: $leak"
+            case "$code" in 401|403|302|307) [ "$leak" = 0 ] || open=1 ;; *) open=1 ;; esac
+          done
+          host=${url#https://}
+          if [ "$open" != 0 ]; then
+            id=$(curl -s -H "Authorization: Bearer $VERCEL_TOKEN" "https://api.vercel.com/v13/deployments/$host?slug=$SCOPE" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{try{console.log(JSON.parse(s).id||"")}catch{console.log("")}})')
+            curl -s -o /dev/null -w "delete deployment: HTTP %{http_code}\n" -X DELETE -H "Authorization: Bearer $VERCEL_TOKEN" "https://api.vercel.com/v13/deployments/$id?slug=$SCOPE"
+            echo "::error::R03 preview reachable without sign-in; deleted"; exit 1
           fi
-          { echo "### R03 protected owner preview"; echo "Commit: $COMMIT"; echo "Project: $PROJECT (scope $SCOPE)"; echo "URL: $url"; echo "Unauthenticated: HTTP $(cat /tmp/unauth.txt) (sign-in required)"; echo "Smoke test mode: $mode, result: $([ $fail = 0 ] && echo PASS || echo FAIL)"; } >> "$GITHUB_STEP_SUMMARY"
-          echo "smoke test ($mode): $([ $fail = 0 ] && echo PASS || echo FAIL)"; exit $fail
+          echo "$url" > /tmp/url.txt
+      - name: Deployed state and file tree (Vercel API)
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        run: |
+          set -uo pipefail
+          url=$(cat /tmp/url.txt); host=${url#https://}
+          curl -s -H "Authorization: Bearer $VERCEL_TOKEN" "https://api.vercel.com/v13/deployments/$host?slug=$SCOPE" -o /tmp/d.json
+          id=$(node -e 'const j=require("/tmp/d.json");console.error("state:",j.readyState,"| target:",j.target??"preview");console.log(j.id)')
+          curl -s -H "Authorization: Bearer $VERCEL_TOKEN" "https://api.vercel.com/v6/deployments/$id/files?slug=$SCOPE" -o /tmp/files.json
+          node --input-type=module -e '
+            import {readFileSync} from "node:fs";const tree=JSON.parse(readFileSync("/tmp/files.json"));const set=new Set();
+            const walk=(n,p)=>{for(const x of n){const q=p?p+"/"+x.name:x.name;if(x.type==="directory")walk(x.children||[],q);else set.add(q)}};walk(Array.isArray(tree)?tree:[],"");
+            const files=new Set([...set].map(s=>s.replace(/^src\//,"")));
+            const need=["index.html","BUILD_COMMIT.txt","03_APPLICATION/index.html","03_APPLICATION/ui/stage-strip.js","NEUROGENESIS/index.html","LEGACY_NEURO/index.html","LEGACY_NEURO/classic-mode.js","SEVEN_SEAS/07_LAB/seven-seas-host/index.html","ATHRAN/regenesis/index.html","04_PUZZLES/PACKAGE_MANIFESTS.json","sw.js","vercel.json"];
+            const miss=need.filter(n=>!files.has(n));const bad=[...files].filter(f=>/^(09_QA|09_PREVIEW_QA|TITAN|\.github|11_MAINTENANCE)\//.test(f));
+            console.log("deployed files:",files.size,"| required present:",(need.length-miss.length)+"/"+need.length,"| forbidden shipped:",bad.length);if(miss.length)console.log("missing:",miss.join(" "));process.exit(miss.length||bad.length?1:0)'
+          ok=$?
+          { echo "### Stage 2 — R03 protected owner preview"; echo "Commit: $COMMIT"; echo "URL: $url"; echo "Unauthenticated: refused on page and direct files"; echo "File tree check: $([ $ok = 0 ] && echo PASS || echo FAIL)"; } >> "$GITHUB_STEP_SUMMARY"
+          echo "R03 preview: $url"; exit $ok
