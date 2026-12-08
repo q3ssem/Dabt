@@ -22,3 +22,6 @@ footer #check { background: #285e59; color: #fff9e6; }
 .echo-note { font-size: 15px; }
 
 .echo-cell.rock{background:#d9d6c9}.echo-cell.selected{outline:3px solid #285f63;outline-offset:-3px;background:#f4e6ab}.echo-cell.selected::after{content:'◎';position:absolute;inset:0;display:grid;place-items:center;font-size:30px;color:#205359;pointer-events:none}.echo-cell.selected .distance{position:relative;z-index:1;background:#fff4cf;font-size:12px;align-self:end}.echo-cell .listener-tag{background:#fff2d1;border:1px solid #72634a;color:#293e37;font-size:14px}.echo-map{border-color:#756e56}
+
+/* R03.9: optional expert choice before play. */
+.expert-choices{display:flex;gap:6px;width:100%;flex-shrink:0;justify-content:center}.expert-choices[hidden]{display:none!important}.expert-choices button{flex:1;min-height:44px;padding:3px 6px;border:1px solid #a39170;border-radius:9px;background:#f9f5e8}.expert-choices button[aria-pressed=true]{background:#174d49;color:#fff;border-color:#174d49}

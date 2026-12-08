@@ -1,0 +1,22 @@
+import assert from 'node:assert/strict';
+import echo from '../04_PUZZLES/dragonwar1/016/definition.mjs';
+import {makeGame} from '../04_PUZZLES/dragonwar1/016/engine.js';
+import {journalModel} from '../04_PUZZLES/dragonwar1/level-model.mjs';
+import roots from '../04_PUZZLES/dragonwar1/019/definition.mjs';
+import {create,preview} from '../04_PUZZLES/dragonwar1/019/engine.js';
+import {model as rm} from '../04_PUZZLES/dragonwar1/019/driver.mjs';
+const em=journalModel(makeGame,echo);
+const field=i=>{const e=makeGame(echo);assert.ok(e.act({kind:'watch',index:i}));return e.snapshot().field};
+const fields=echo.listeners.map((_,i)=>field(i));
+const candidates=Array.from({length:64},(_,i)=>i).filter(i=>!echo.rocks.includes(i)&&!echo.listeners.some(l=>l.cell===i)&&fields.every((f,k)=>f[i]===echo.listeners[k].delay));
+assert.equal(candidates.length,1);
+const run=(m,s,a)=>{const r=m.transition(s,a);assert.equal(r.error,undefined);assert.deepEqual(m.restore(r.state),r.state);return r.state};
+let s=run(em,em.initial(),{kind:'challenge',mode:'expert'});
+s=run(em,s,{kind:'watch',index:0});assert.equal(em.snapshot(s).field,null);assert.ok(em.transition(s,{kind:'challenge',mode:'classic'}).error);
+s=run(em,s,{kind:'pick',index:candidates[0]});s=run(em,s,{kind:'check'});assert.ok(em.won(s));
+const old=run(em,em.initial(),{kind:'watch',index:0});assert.deepEqual(em.snapshot(old).field,fields[0]);assert.equal(em.snapshot(old).mode,'classic');
+function shortest(d){let init=create(d),q=[[init,[]]],seen=new Set([[init.row,init.col,0].join()]);for(let i=0;i<q.length;i++){let [s,path]=q[i];if(s.row<0)return path;for(const a of ['u','l','r','w']){const p=preview(s,a);if(!p.ok)continue;const k=[p.row,p.col,p.turn%d.width].join();if(!seen.has(k)){seen.add(k);q.push([{...s,...p},[...path,a]])}}}return null}
+const normal=shortest(roots),hard=shortest({...roots,...roots.expert});assert.equal(normal.length,13);assert.equal(hard.length,17);
+let r=run(rm,rm.initial(),{type:'challenge',args:['expert']});for(const a of hard)r=run(rm,r,{type:'move',args:[a]});assert.ok(rm.won(r));assert.equal(rm.snapshot(r).mode,'expert');assert.equal(rm.snapshot(r).turn,17);
+let legacy=run(rm,rm.initial(),{type:'move',args:[normal[0]]});assert.equal(rm.snapshot(legacy).mode,'classic');assert.ok(rm.transition(legacy,{type:'challenge',args:['expert']}).error);
+console.log(JSON.stringify({echo:{uniqueSource:1,expertDistanceOverlay:false},roots:{minimum:[13,17]},legacyReplay:true}));
