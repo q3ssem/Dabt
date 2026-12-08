@@ -108,6 +108,75 @@ with sync_playwright() as p:
     assert page.locator('[data-target="052"] .check').count()==1
     page.locator('[data-target="052"] .check').scroll_into_view_if_needed()
     expect(page.locator('[data-target="052"] .check')).to_be_in_viewport()
+ # R03.8: exercise the real artwork in motion, in fresh disposable browser contexts.
+ motion_results=[]
+ for reduced in (False,True):
+  live=browser.new_context(viewport={'width':430,'height':932},device_scale_factor=1,has_touch=True,is_mobile=True,reduced_motion='reduce' if reduced else 'no-preference')
+  try:
+   play=live.new_page()
+   play.on('pageerror',lambda e:errors.append(str(e)))
+   play.on('response',lambda r:failed.append({'url':r.url,'status':r.status}) if r.status>=400 and 'favicon' not in r.url else None)
+   def enter(game):
+    play.goto(url+'03_APPLICATION/index.html#puzzle/'+game)
+    expect(play.locator('.runtime-mount .puzzle-runtime')).to_have_count(1)
+    gate=play.locator('.cr-stage-gate')
+    expect(gate).to_be_visible()
+    gate.locator('.cr-stage-tile:not(:disabled)').first.tap()
+    expect(gate).to_be_hidden()
+   enter('pz_river')
+   board=play.locator('.puzzle-runtime .board')
+   raft=board.locator('.raft')
+   expect(raft).to_be_visible()
+   expect(board.locator('.river-decor')).to_have_count(3)
+   for art in board.locator('.river-decor').all():
+    expect(art).to_be_visible()
+    art.evaluate("e=>e.decode()")
+    assert art.evaluate("e=>e.naturalWidth>0 && getComputedStyle(e).pointerEvents==='none'")
+   # RIVER-01 master: sheep and fox cover every unattended-bank conflict.
+   expect(board.locator('.animal')).to_have_count(6)
+   expect(raft).to_have_attribute('data-side','0')
+   for i in (1,5):
+    animal=board.locator('.animal[data-i="'+str(i)+'"]')
+    animal.tap()
+    expect(animal).to_have_attribute('aria-pressed','true')
+   expect(raft.locator('.cargo:visible')).to_have_count(2)
+   start=raft.evaluate("e=>e.getBoundingClientRect().x")
+   play.locator('.puzzle-runtime .sail').tap()
+   if not reduced:
+    expect(board).to_have_attribute('data-busy','true',timeout=900)
+    assert raft.evaluate("e=>e.getAnimations().some(a=>a.playState==='running')")
+    play.screenshot(path=str(out/'river-crossing-live.png'),animations='allow',timeout=15000)
+   expect(board).to_have_attribute('data-busy','false',timeout=5000)
+   expect(raft).to_have_attribute('data-side','1')
+   assert raft.evaluate("e=>e.getBoundingClientRect().x")>start+20
+   expect(board.locator('.bank.right .animal')).to_have_count(2)
+   expect(raft.locator('.cargo:visible')).to_have_count(0)
+   expect(play.locator('.puzzle-runtime .sail')).to_be_enabled()
+   if reduced:
+    assert board.locator('.river-clouds').evaluate("e=>getComputedStyle(e).animationName")== 'none'
+   play.screenshot(path=str(out/('river-arrival-reduced.png' if reduced else 'river-arrival.png')),animations='disabled',timeout=15000)
+   enter('pz_pvalve')
+   valves=play.locator('.puzzle-runtime .ab-valve')
+   expect(valves).to_have_count(4)
+   v=valves.first
+   body=v.locator('.ab-valve-body')
+   wheel=v.locator('.ab-valve-wheel')
+   for art in (body,wheel):
+    art.evaluate("e=>e.decode()")
+    assert art.evaluate("e=>e.naturalWidth>0")
+   body_before=body.evaluate("e=>getComputedStyle(e).transform")
+   wheel_before=wheel.evaluate("e=>e.style.transform")
+   expect(v).to_have_attribute('data-flow','0')
+   v.tap()
+   expect(v).to_have_attribute('data-flow','1')
+   assert wheel.evaluate("e=>e.style.transform")!=wheel_before
+   assert body.evaluate("e=>getComputedStyle(e).transform")==body_before
+   play.screenshot(path=str(out/('valve-turn-reduced.png' if reduced else 'valve-turn.png')),animations='disabled',timeout=15000)
+   motion_results.append({'reducedMotion':reduced,'river':'PASS','valve':'PASS'})
+  finally:
+   live.close()
+ (out/'motion-audit.json').write_text(json.dumps(motion_results,indent=2))
+ print('MOTION_AUDIT '+json.dumps(motion_results))
  summary={'engine':engine,'referenceRoutes':sum(r['section'] in ['library','seas','brain'] for r in rows),'compactChecks':sum(r['section'].startswith('compact') for r in rows),'screensWithReviewSignals':sum(any(r[k] for k in ['smallCount','clippedCount','outsideCount','overlapCount','badImageCount']) for r in rows),'pageErrors':errors,'httpFailures':failed,'physicalDevice':False,'visualApproval':False,'rows':rows}
  (out/'audit.json').write_text(json.dumps(summary,ensure_ascii=False,indent=2))
  print('VISUAL_AUDIT '+json.dumps({k:v for k,v in summary.items() if k!='rows'},ensure_ascii=False))
