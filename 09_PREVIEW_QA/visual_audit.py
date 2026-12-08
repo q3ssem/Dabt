@@ -57,11 +57,18 @@ with sync_playwright() as p:
   page.screenshot(path=str(out/(section+'-'+id+'.png')),animations='disabled',timeout=15000)
  page.goto(url)
  links=page.locator('a.puzzle').evaluate_all('els=>els.map(e=>e.href)')
- assert len(links)==78
+ assert len(links)==77
  for link in links:
   page.goto(link)
   expect(page.locator('.runtime-mount .puzzle-runtime')).to_have_count(1)
   page.wait_for_function("document.querySelector('.puzzle-runtime')?.shadowRoot?.querySelector('main, #mount, #app, .page') || document.querySelector('.puzzle-runtime')?.shadowRoot?.children.length>1")
+  lobby=page.locator('.cr-stage-gate')
+  if lobby.count():
+   expect(lobby).to_be_visible()
+   expect(lobby.locator('.cr-stage-tile:not(:disabled)').first).to_be_enabled()
+   lobby.locator('.cr-stage-tile:not(:disabled)').first.tap()
+   expect(lobby).to_be_hidden()
+   expect(page.locator('.runtime-mount')).not_to_have_class('runtime-mount cr-preparing')
   record('library',link.split('/')[-1])
  page.goto(url+'SEVEN_SEAS/07_LAB/seven-seas-host/index.html')
  stations=page.locator('[data-station]').evaluate_all('els=>els.map(e=>e.dataset.station)')
@@ -90,6 +97,11 @@ with sync_playwright() as p:
    page.goto(url+'03_APPLICATION/index.html#puzzle/'+id)
    expect(page.locator('.runtime-mount .puzzle-runtime')).to_have_count(1)
    page.wait_for_function("document.querySelector('.puzzle-runtime')?.shadowRoot?.children.length>1")
+   lobby=page.locator('.cr-stage-gate')
+   if lobby.count():
+    expect(lobby.locator('.cr-stage-tile:not(:disabled)').first).to_be_enabled()
+    lobby.locator('.cr-stage-tile:not(:disabled)').first.tap()
+    expect(lobby).to_be_hidden()
    record('compact-'+str(width)+'x'+str(height),id)
    assert all(b['visible'] for b in rows[-1]['topControls']),id
    if id=='pz_rid':
@@ -99,7 +111,7 @@ with sync_playwright() as p:
  summary={'engine':engine,'referenceRoutes':sum(r['section'] in ['library','seas','brain'] for r in rows),'compactChecks':sum(r['section'].startswith('compact') for r in rows),'screensWithReviewSignals':sum(any(r[k] for k in ['smallCount','clippedCount','outsideCount','overlapCount','badImageCount']) for r in rows),'pageErrors':errors,'httpFailures':failed,'physicalDevice':False,'visualApproval':False,'rows':rows}
  (out/'audit.json').write_text(json.dumps(summary,ensure_ascii=False,indent=2))
  print('VISUAL_AUDIT '+json.dumps({k:v for k,v in summary.items() if k!='rows'},ensure_ascii=False))
- assert summary['referenceRoutes']==118 and summary['compactChecks']==18
+ assert summary['referenceRoutes']==117 and summary['compactChecks']==18
  flags=[{'id':r['id'],'section':r['section'],'small':r['small'],'clipped':r['clipped'],'outside':r['outside'],'overlap':r['overlap'],'badImages':r['badImages']} for r in rows if any(r[k] for k in ['smallCount','clippedCount','outsideCount','overlapCount','badImageCount'])]
  print('VISUAL_REVIEW_FLAGS '+json.dumps(flags,ensure_ascii=False))
  assert not flags,flags

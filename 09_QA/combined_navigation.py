@@ -42,7 +42,17 @@ def run(engine):
             expect(library).to_be_visible()
             for puzzle_id in visible:
                 page.evaluate("(id) => { location.hash = '#puzzle/' + id; }", puzzle_id)
-                page.locator(".puzzle-runtime style").wait_for(state="attached")
+                page.locator(".puzzle-runtime style").first.wait_for(state="attached")
+                lobby = page.locator('.cr-stage-gate')
+                if lobby.count():
+                    expect(lobby).to_be_visible()
+                    lobby.locator('.cr-stage-tile:not(:disabled)').first.tap()
+                    expect(lobby).to_be_hidden()
+                    expect(page.locator('.runtime-mount')).to_have_attribute('class', 'runtime-mount')
+                    page.locator('.runtime-stages-back').tap()
+                    expect(lobby).to_be_visible()
+                    lobby.locator('.cr-stage-tile:not(:disabled)').first.tap()
+                    expect(lobby).to_be_hidden()
                 expect(page.locator(".runtime-mount > .notice")).to_have_count(0)
                 page.locator(".runtime-bar button").first.tap()
                 expect(library).to_be_visible()
