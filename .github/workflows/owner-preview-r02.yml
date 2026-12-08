@@ -1,0 +1,68 @@
+name: MINDLAB VI protected owner preview
+on:
+  push:
+    branches: ['deploy/mindlab-vi-owner-preview']
+    paths: ['.github/workflows/owner-preview-r02.yml']
+permissions:
+  contents: read
+concurrency:
+  group: mindlab-vi-owner-preview
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: '800c511267c35349ea9db652b5fe60aba90457db'
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build and verify
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 800c511267c35349ea9db652b5fe60aba90457db
+          node TITAN/tools/build-rc2.mjs /tmp/owner-r02
+          node TITAN/tools/release-gate.mjs /tmp/owner-r02
+          mkdir -p /tmp/owner-payload
+          node tools/owner-preview-static.mjs /tmp/owner-r02 /tmp/owner-payload/static
+          node --input-type=module -e 'import {writeFileSync} from "node:fs"; writeFileSync("/tmp/owner-payload/config.json",JSON.stringify({version:3,routes:[{src:"/(.*)",headers:{"X-Robots-Tag":"noindex, nofollow"},continue:true},{src:"/(.*)\\.mjs",headers:{"Content-Type":"text/javascript; charset=utf-8"},continue:true},{handle:"filesystem"}]}))'
+          test -f /tmp/owner-payload/static/index.html
+          test -f /tmp/owner-payload/static/BUILD_COMMIT.txt
+          test ! -e /tmp/owner-payload/static/.git
+          test ! -e /tmp/owner-payload/static/09_PREVIEW_QA
+          test ! -e /tmp/owner-payload/static/TITAN
+      - uses: actions/upload-artifact@v4
+        with:
+          name: protected-owner-preview-output
+          path: /tmp/owner-payload/
+          retention-days: 1
+  preview:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --global vercel@48.12.0
+      - uses: actions/download-artifact@v4
+        with:
+          name: protected-owner-preview-output
+          path: .vercel/output
+      - name: Verify deployment scope
+        run: |
+          set -euo pipefail
+          test -f .vercel/output/config.json
+          test -f .vercel/output/static/index.html
+          printf '%s\n' '{"projectId":"prj_BOFqG48lulMJeywOlSW5Os7g3plQ","orgId":"team_eApSKQqnKjRSYQ0tzsg9YJtl","projectName":"mindlab-vi-owner-preview"}' > .vercel/project.json
+      - name: Deploy preview only
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        run: |
+          set -euo pipefail
+          test -n "$VERCEL_TOKEN" || { echo "::error::VERCEL_TOKEN unavailable"; exit 1; }
+          # Verify owner-only preview protection before any upload; fail closed.
+          curl --fail --silent --show-error -H "Authorization: Bearer $VERCEL_TOKEN" 'https://api.vercel.com/v9/projects/prj_BOFqG48lulMJeywOlSW5Os7g3plQ?teamId=team_eApSKQqnKjRSYQ0tzsg9YJtl' -o /tmp/project-check.json
+          node --input-type=module -e 'import {readFileSync} from "node:fs"; const p=JSON.parse(readFileSync("/tmp/project-check.json")); if(p.id!=="prj_BOFqG48lulMJeywOlSW5Os7g3plQ"||p.accountId!=="team_eApSKQqnKjRSYQ0tzsg9YJtl"||!["preview","all","all_except_custom_domains","prod_deployment_urls_and_all_previews"].includes(p.ssoProtection?.deploymentType))process.exit(1)'
+          vercel deploy --prebuilt --yes --scope q3ssem-3208
