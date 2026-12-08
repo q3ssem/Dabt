@@ -36,6 +36,16 @@ jobs:
           printf 'R03 %s\nProtected owner preview. Not Gold Master.\n' "$COMMIT" > /tmp/rel/BUILD_COMMIT.txt
           for d in 09_QA 09_PREVIEW_QA TITAN .github 11_MAINTENANCE 01_HANDOFF; do test ! -e "/tmp/rel/$d"; done
           mkdir -p /tmp/deploy && mv /tmp/rel "/tmp/deploy/$PROJECT"
+      - name: Token scope check (prints status and error codes only, no account data)
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        run: |
+          set -uo pipefail
+          for u in https://api.vercel.com/v2/user https://api.vercel.com/v2/teams https://api.vercel.com/v9/projects "https://api.vercel.com/v6/deployments?limit=1"; do
+            code=$(curl -s -o /tmp/r.json -w '%{http_code}' -H "Authorization: Bearer $VERCEL_TOKEN" "$u")
+            err=$(node -e 'try{const j=require("/tmp/r.json");const e=j.error||{};console.log((e.code||"-")+" | "+(e.message||"").slice(0,120)+" | teams:"+((j.teams||[]).length)+" | projects:"+((j.projects||[]).length))}catch{console.log("non-json")}')
+            echo "$(echo $u | sed 's#https://api.vercel.com##') -> HTTP $code $err"
+          done
       - name: Create project and enable owner sign-in protection (fail closed)
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
