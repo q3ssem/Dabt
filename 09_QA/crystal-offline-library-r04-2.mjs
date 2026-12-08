@@ -5,7 +5,10 @@ import {storageEnough,offlinePercent} from '../03_APPLICATION/ui/offline-library
 const root=new URL('../',import.meta.url),inventory=JSON.parse(readFileSync(new URL('04_PUZZLES/PACKAGE_MANIFESTS.json',root),'utf8'));
 const ctx=vm.createContext({URL,Set,self:{registration:{scope:'https://q3ssem.github.io/Dabt/'},addEventListener(){}}});
 vm.runInContext(readFileSync(new URL('sw.js',root),'utf8')+'\nthis.lib=libraryPlan;this.snap=librarySnapshot;this.batch=selectLibraryBatch;',ctx);
-const plan=ctx.lib(inventory);assert.equal(plan.packages,77);assert.equal(plan.files.length,1602);assert.equal(plan.bytes,136896692);
+const plan=ctx.lib(inventory);assert.equal(plan.packages,77);assert.equal(plan.files.length,1602);// Exact size is derived independently from pinned members and verified by crystal-polish-integrity.
+const unique=new Map();for(const p of inventory.packages.filter(p=>p.active&&p.visibility==='normal'))for(const f of [...p.code,...p.assets]){const old=unique.get(f.path);if(old)assert.deepEqual(old,f);else unique.set(f.path,f);}
+assert.equal(plan.bytes,[...unique.values()].reduce((s,f)=>s+f.bytes,0));
+assert.equal(plan.bytes,136897801); // R03.5 explicit byte baseline; update only for evidenced inventory changes.
 assert.equal(new Set(plan.files.map(f=>f.path)).size,plan.files.length);
 const keys=new Set(),scope='https://q3ssem.github.io/Dabt/';let n=0;
 for(;;){const s=ctx.snap(plan,keys);assert.equal(s.readyFiles,keys.size);if(!s.missing.length){assert.equal(s.readyBytes,plan.bytes);break}
