@@ -481,6 +481,18 @@ with sync_playwright() as p:
   for group in ['seas','brain','athran']:
    expect(preload_page.locator('[data-offline-world="'+group+'"]').get_by_role('button',name='فحص الملفات')).to_be_visible()
   print('OFFLINE_LIBRARY_AUDIT '+json.dumps({'before':before,'batch':batch,'after':after}))
+  center=preload_page.locator('[data-storage-center]')
+  expect(center).to_be_visible()
+  center.get_by_role('button',name='فحص المساحة').click()
+  expect(center.locator('[data-storage-summary]')).to_contain_text('بيانات الحزم:',timeout=90000)
+  expect(center.locator('[data-storage-remove]')).to_have_count(4)
+  # A cancelled confirmation must not send a deletion command.
+  remove=center.locator('[data-storage-remove="library"]')
+  if remove.is_enabled():
+   preload_page.once('dialog',lambda d:d.dismiss())
+   prior=worker_call('library-offline-status')
+   remove.click()
+   assert worker_call('library-offline-status')['readyFiles']==prior['readyFiles']
   # Keep the native WebKit offline test; capture diagnostics instead of treating
   # successful cache population as proof of offline runtime readiness.
   offline_errors=[]
