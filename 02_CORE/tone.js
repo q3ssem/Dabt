@@ -73,3 +73,46 @@ export function frequencySequence(frequencies) {
   return Math.sin(2*Math.PI*hz*time)*1800*gain;
  });
 }
+
+
+/** R04.1 — material identity for each legacy-runtime puzzle.
+ * Only public puzzle identity and existing feedback kind are inputs.
+ * No cell, answer, hidden state, score or puzzle difficulty can affect sound.
+ * Authored recordings and functional auditory clues retain precedence.
+ */
+export const PUZZLE_SOUND_PROFILES=Object.freeze(Object.fromEntries([["001","parchment",310,0.135,"map parchment"],["002","crystal",285,0.19,"Athran heart"],["006","rope",178,0.16,"mist bridge"],["007","wood",145,0.135,"harbor timber"],["008","water",320,0.19,"current eddy"],["009","stone",95,0.15,"giant footfall"],["010","grass",185,0.13,"herd pasture"],["011","sand",255,0.18,"time sediment"],["012","glass",585,0.21,"lighthouse lens"],["013","parchment",238,0.17,"voyage ledger"],["014","brick",210,0.14,"city masonry"],["015","water",185,0.18,"returning current"],["016","crystal",390,0.115,"neutral echo controls"],["017","stone",168,0.19,"artifact stone"],["018","wood",278,0.14,"name tree"],["019","root",120,0.175,"root movement"],["020","clock",415,0.12,"shadow clock"],["021","shell",610,0.19,"shell resonance"],["022","water",490,0.17,"clear spring"],["023","reed",330,0.18,"deep song"],["024","feather",370,0.13,"wing flutter"],["025","reed",220,0.21,"valley resonance"],["029","ceramic",405,0.105,"logic tile"],["031","spark",760,0.105,"lamp switch"],["033","ceramic",315,0.14,"tool assembly"],["034","metal",190,0.18,"gatekeeper"],["035","clock",550,0.11,"clockwork fallback"],["036","stone",280,0.15,"etched stone"],["037","crystal",465,0.175,"dragon inscription"],["038","clock",335,0.15,"clock engineer"],["039","water",265,0.17,"garden channel"],["040","stone",130,0.18,"royal hall"],["041","crystal",355,0.2,"last heart"],["043","parchment",180,0.14,"prison record"],["044","metal",155,0.155,"last prisoner latch"],["045","stone",225,0.14,"statue"],["046","parchment",390,0.13,"diary page"],["047","metal",305,0.13,"gate lock"],["048","brick",115,0.19,"maze room"],["049","glass",710,0.16,"color mirror"],["050","glass",455,0.13,"transparent map"],["051","glass",825,0.18,"mirror queen"],["052","parchment",285,0.12,"story clue"],["054","metal",425,0.17,"weighing scale"],["057","ceramic",515,0.12,"shape tile"],["059","sand",110,0.15,"excavation"],["060","cloth",240,0.15,"tent fabric"],["061","sand",175,0.19,"buried treasure"],["063","bone",170,0.145,"bone"],["064","stone",260,0.16,"first trace"],["065","water",575,0.19,"sky lake"],["066","wood",105,0.18,"ship hull"],["067","grass",340,0.15,"spore garden"],["068","rope",135,0.19,"valley bridge"],["069","fire",215,0.15,"cave torch"],["070","metal",365,0.14,"chest latch"],["071","coin",660,0.14,"booty coin"],["072","water",235,0.21,"reef surf"],["073","bell",440,0.24,"wreck bell fallback"],["074","stone",110,0.22,"temple door"],["075","wood",82,0.19,"sinking hull"],["076","parchment",205,0.18,"torn chart"],["077","stone",195,0.18,"tide rock"],["078","parchment",345,0.14,"captain ledger"],["079","crystal",525,0.21,"star compass"],["080","water",405,0.2,"coral gate"],["081","shell",470,0.14,"harp controls only"],["082","bone",125,0.16,"dragon egg"],["083","cloth",195,0.13,"quiet patrol step"],["084","stone",75,0.2,"trench shadow"],["085","bell",730,0.21,"constellation"],["086","shell",365,0.2,"ocean throne"]].map(([id,material,hz,duration,label])=>[id,Object.freeze({material,hz,duration,label})])));
+const MATERIALS=Object.freeze({
+ parchment:[.12,.23,.65,1.4,.01],wood:[.66,.24,.10,2.13,.004],stone:[.58,.25,.17,1.62,.003],brick:[.48,.32,.20,1.87,.003],ceramic:[.57,.34,.09,2.47,.003],
+ metal:[.43,.47,.10,2.76,.003],clock:[.46,.35,.19,3.33,.002],coin:[.44,.52,.04,2.93,.002],bell:[.42,.55,.03,2.41,.005],glass:[.47,.49,.04,2.81,.005],crystal:[.55,.42,.03,2.01,.008],
+ water:[.25,.23,.52,1.67,.025],shell:[.50,.40,.10,1.89,.008],reed:[.64,.30,.06,2.00,.018],rope:[.19,.18,.63,1.31,.012],root:[.43,.24,.33,1.41,.009],sand:[.10,.16,.74,1.25,.008],grass:[.12,.22,.66,1.55,.013],feather:[.10,.20,.70,1.72,.018],cloth:[.14,.18,.68,1.20,.016],bone:[.63,.28,.09,2.31,.003],spark:[.32,.36,.32,3.21,.003],fire:[.14,.27,.59,1.48,.008]
+});
+const FEEDBACK=Object.freeze({tap:[1,1],error:[.72,1.25],hint:[1.25,1.3],success:[1.5,1.8]});
+export function puzzleTone(number,kind='tap'){
+ const id=String(number).padStart(3,'0'),profile=PUZZLE_SOUND_PROFILES[id];
+ if(!profile)return interactionTone(kind);
+ const k=Object.hasOwn(FEEDBACK,kind)?kind:'tap',[pitch,timeScale]=FEEDBACK[k];
+ const [fund,partial,noiseWeight,ratio,attack]=MATERIALS[profile.material],d=profile.duration*timeScale,hz=profile.hz*pitch;
+ // Deterministic filtered noise, damped inharmonic resonators and material-specific
+ // modulation. Seeds are fixed by public identity; repeated actions do not leak clues.
+ let seed=(Number(id)*2654435761)>>>0,low=0,slower=0;
+ return effect('puzzle:'+id+':'+k,d+.012,(i,rate)=>{
+  const t=i/rate;if(t>=d)return 0;
+  seed=(Math.imul(seed,1664525)+1013904223)>>>0;
+  const white=seed/2147483648-1;
+  low+=.24*(white-low);slower+=.035*(low-slower);
+  const env=envelope(t,d,attack),phase=2*Math.PI*hz*t;
+  let resonance=fund*Math.sin(phase)*Math.exp(-4*t)+partial*Math.sin(phase*ratio)*Math.exp(-15*t);
+  let texture=(low-slower)*noiseWeight;
+  if(['water','feather','grass','cloth','rope','parchment','sand','fire','root'].includes(profile.material)){
+   const swell=.60+.40*Math.sin(2*Math.PI*(profile.material==='water'?8:17)*t);
+   texture*=swell;
+   if(profile.material==='water')resonance+=.22*Math.sin(phase*(1+.5*t/d))*Math.exp(-7*t);
+   if(profile.material==='fire')texture*=.65+.35*Math.sin(2*Math.PI*31*t);
+  }
+  if(k==='hint'||k==='success'){
+   const start=d*(k==='success'?.30:.44),u=t-start;
+   if(u>0)resonance+=.34*Math.sin(2*Math.PI*hz*1.5*u)*envelope(u,d-start,.008);
+  }else if(k==='error')resonance*=.8+.2*Math.cos(2*Math.PI*11*t);
+  return Math.round(32767*Math.max(-.5,Math.min(.5,.24*env*(resonance+texture))));
+ });
+}
