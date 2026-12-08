@@ -1,0 +1,2 @@
+# CRYSTAL II R03.9 — batch 2
+031 Lights: verified minimum 12 → 20 presses on same 6×6 geometry and blockers. 057 Shape Sudoku: givens 13 → 8, exactly one solution in each variant. Both optional Expert before first accepted action; action-log replay keeps classic implicit for historical saves. No shared engine, asset, identity, or reward changes. New deterministic tests prove complete expert solves and replay; CI and targeted interaction review pending.

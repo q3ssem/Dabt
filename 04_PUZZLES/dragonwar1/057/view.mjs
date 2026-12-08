@@ -13,24 +13,30 @@ function paint(s){state=s;cells.forEach(({el,im},i)=>{const x=s.cells[i];el.clas
 u.b('مسح',()=>{if(sel>=0){let i=sel;sel=-1;api.action({i,x:-1})}},'erase');return {draw(s,n,k,m){paint(s);u.feedback(s,n,k,m)},reset(){sel=-1;shape=-1}}}
   const main=document.querySelector('main');
   const model=window.Engine;
-  const view=mount(main,level,{
-    action:command=>send({type:'source',command}),
-    hint:()=>send({type:'hint'}),
-    reset:()=>send({type:'reset'}),
-    undo:()=>send({type:'undo'}),
-    mute:()=>{}
-  },signal);
-  const feedback=document.getElementById('status');
+  let view,mode,controller,choices,feedback;
+  signal.addEventListener('abort',()=>controller?.abort(),{once:true});
+  function build(nextMode){
+   controller?.abort();main.replaceChildren();controller=new AbortController();mode=nextMode;
+   const activeSignal=controller.signal;
+   choices=$('div','expert-choices');choices.setAttribute('role','group');choices.setAttribute('aria-label','اختر التحدي قبل اللعب');
+   for(const [id,label] of [['classic','التحدي الأصلي'],['expert','المحترفون']]){const b=$('button','',label);b.type='button';b.dataset.challenge=id;b.setAttribute('aria-pressed',String(mode===id));b.addEventListener('click',()=>send({type:'challenge',mode:id}),{signal:activeSignal});choices.append(b);}
+   main.append(choices);
+   view=mount(main,mode==='expert'?{...level,...level.expert}:level,{
+    action:command=>send({type:'source',command}),hint:()=>send({type:'hint'}),reset:()=>send({type:'reset'}),undo:()=>send({type:'undo'}),mute:()=>{}
+   },activeSignal);
+   feedback=document.getElementById('status');
+  }
   return {
-    setState(raw,action,error) {
-      if(action.type==='reset'||action.type==='undo')view.reset?.();
-      const state=model.snapshot(raw);
-      const won=model.won(raw);
-      const kind=won?'success':error?'error':action.type==='hint'?'hint':'interact';
-      view.draw(state,won?'أحسنت! اكتمل التحدي.':error||(action.type==='hint'?model.hint(raw):action.engineMessage||''),kind,true);
-      feedback.dataset.phase=kind;
-    },
-    dispose(){view.dispose?.();main.replaceChildren();}
+   setState(raw,action,error){
+    const state=model.snapshot(raw);
+    if(!view||mode!==state.mode)build(state.mode);
+    if(action.type==='reset'||action.type==='undo')view.reset?.();
+    const won=model.won(raw);
+    choices.hidden=state.started||won;
+    const kind=won?'success':error?'error':action.type==='hint'?'hint':'interact';
+    view.draw(state,won?'أحسنت! اكتمل التحدي.':error||(action.type==='hint'?model.hint(raw):action.engineMessage||''),kind,true);
+    feedback.dataset.phase=kind;
+   },
+   dispose(){controller?.abort();main.replaceChildren();view=undefined;}
   };
-
 }

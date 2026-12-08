@@ -8,20 +8,27 @@ function authoredView(l,dispatch){const play=document.querySelector('#play');con
  function render(s,won){if(l.kind==='grid'){nodes.forEach((b,i)=>{let v=s.cells[i],c=i%3;b.replaceChildren();if(v<0)b.append(el('span','','—'));else {b.append(img('sprite-'+c+'-'+v+'.png',l.labels[c][v]),el('span','',l.labels[c][v]));}b.setAttribute('aria-label',l.people[Math.floor(i/3)]+' '+['المشروب','الحيوان','اللون'][c]+': '+(v<0?'فارغ':l.labels[c][v]));});}else if(l.kind==='ice'){piece.style.left=(s.pos%l.n)*100/l.n+'%';piece.style.top=Math.floor(s.pos/l.n)*100/l.n+'%';piece.src=assetBase+'assets/'+(won?'penguin_win.png':'penguin_idle.png');}else{nodes.forEach((b,i)=>{let blocked=l.blocks.includes(i),on=s.on.includes(i);b.querySelectorAll('img').forEach((im,j)=>im.style.display=j===(blocked?2:on?0:1)?'':'none');b.setAttribute('aria-label',blocked?'حجر '+(i+1):'مصباح '+(i+1)+(on?' مضاء':' مطفأ'));b.setAttribute('aria-pressed',String(on));b.classList.toggle('stone',blocked);b.querySelector('.lamp-state').textContent=blocked?'حجر':on?'مضاء':'مطفأ';});}if(l.kind==='lights')play.querySelector('.light-count').textContent='مصابيح مضاءة: '+s.on.length+' من '+(l.n*l.n-l.blocks.length);play.classList.toggle('won',won);}
  return {render,destroy:()=>{abort.abort();origin=null;play.replaceChildren();}};}
 
-  const model = window.Engine;
-  const feedback = document.getElementById('feedback');
-  const view = authoredView(definition, send);
-  for (const type of ['hint', 'reset']) {
-    scope.listen(document.getElementById(type), 'click', () => send({type}));
-  }
+  const model=window.Engine;
+  const feedback=document.getElementById('feedback');
+  const play=document.getElementById('play');
+  let view,mode,choices;
+  scope.listen(play,'click',e=>{const b=e.target.closest?.('button[data-challenge]');if(b&&!b.disabled)send({type:'challenge',mode:b.dataset.challenge});});
+  for(const type of ['hint','reset'])scope.listen(document.getElementById(type),'click',()=>send({type}));
   return {
-    setState(raw, action, error) {
-      const state = model.snapshot(raw);
-      view.render(state, state.won);
-      feedback.textContent = error || (action.type === 'hint' ? model.hint(raw) : state.message) || ' ';
-      feedback.dataset.phase = error || (!state.won && state.message && action.type !== 'restore' && action.type !== 'hint')
-        ? 'error' : action.type === 'hint' ? 'hint' : state.won ? 'success' : 'interact';
-    },
-    dispose: () => view.destroy()
+   setState(raw,action,error){
+    const state=model.snapshot(raw);
+    if(!view||mode!==state.mode){
+     view?.destroy();mode=state.mode;
+     view=authoredView(mode==='expert'?{...definition,...definition.expert}:definition,send);
+     choices=document.createElement('div');choices.className='expert-choices';choices.setAttribute('role','group');choices.setAttribute('aria-label','اختر التحدي قبل اللعب');
+     for(const [id,label] of [['classic','التحدي الأصلي'],['expert','المحترفون']]){const b=document.createElement('button');b.type='button';b.dataset.challenge=id;b.textContent=label;b.setAttribute('aria-pressed',String(mode===id));choices.append(b);}
+     play.prepend(choices);
+    }
+    choices.hidden=state.started||state.won;
+    view.render(state,state.won);
+    feedback.textContent=error||(action.type==='hint'?model.hint(raw):state.message)||' ';
+    feedback.dataset.phase=error?'error':action.type==='hint'?'hint':state.won?'success':'interact';
+   },
+   dispose(){view?.destroy();view=undefined;}
   };
 }
