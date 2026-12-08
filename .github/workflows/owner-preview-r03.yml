@@ -3,7 +3,7 @@ name: MINDLAB VI R03 protected owner preview
 # (scope q3ssem-3208). No project is created and no project setting is changed. Never touches main, the official site,
 # GitHub Pages or any other project/alias. Fail closed: the project must exist and already require sign-in
 # (Vercel Authentication) before any upload; the deployment is a preview (never --prod); an unauthenticated request
-# must be refused; then the deployed preview is smoke-tested with the project's own automation bypass if it has one,
+# must be refused (otherwise the deployment is deleted in the same step); then the deployed preview is smoke-tested with the project's own automation bypass if it has one,
 # otherwise through the Vercel API file tree. Build = tested build path + TITAN release gate.
 on:
   push:
@@ -68,7 +68,13 @@ jobs:
           echo "$url" > /tmp/url.txt; echo "Deployed preview: $url"
           code=$(curl -s -o /dev/null -w '%{http_code}' "$url/")
           echo "unauthenticated request: HTTP $code"
-          case "$code" in 401|403|302|307) ;; *) echo "::error::preview answered $code without sign-in; protection not effective"; exit 1;; esac
+          case "$code" in 401|403|302|307) ;; *)
+            echo "::error::preview answered $code without sign-in; protection not effective — deleting this deployment now"
+            host=${url#https://}
+            id=$(curl -s -H "Authorization: Bearer $VERCEL_TOKEN" "https://api.vercel.com/v13/deployments/$host?slug=$SCOPE" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{try{console.log(JSON.parse(s).id||"")}catch{console.log("")}})')
+            [ -n "$id" ] && curl -s -o /dev/null -w "delete deployment: HTTP %{http_code}\n" -X DELETE -H "Authorization: Bearer $VERCEL_TOKEN" "https://api.vercel.com/v13/deployments/$id?slug=$SCOPE"
+            sleep 8; echo "after delete: HTTP $(curl -s -o /dev/null -w '%{http_code}' "$url/")"
+            exit 1;; esac
           echo "$code" > /tmp/unauth.txt
       - name: Smoke test the deployed preview
         env:
