@@ -1,0 +1,24 @@
+import assert from 'node:assert/strict';
+import dig from '../04_PUZZLES/dragonwar1/059/definition.mjs';
+import {makeEngine} from '../04_PUZZLES/dragonwar1/059/engine.js';
+import {model as dm} from '../04_PUZZLES/dragonwar1/059/driver.mjs';
+import coral from '../04_PUZZLES/dragonwar1/080/definition.mjs';
+import * as C from '../04_PUZZLES/dragonwar1/080/engine.js';
+import {model as cm} from '../04_PUZZLES/dragonwar1/080/driver.mjs';
+const ch={type:'challenge',mode:'expert'},source=at=>({type:'source',command:{at}});
+const act=(m,s,a)=>{const r=m.transition(s,a);assert.equal(r.error,undefined);return r.state};
+const hard={...dig,...dig.expert},distance=(a,b)=>Math.abs(a%hard.n-b%hard.n)+Math.abs(Math.floor(a/hard.n)-Math.floor(b/hard.n));
+const candidates=l=>l.land.filter(x=>l.clues.every(c=>distance(x,c.at)===c.distance));
+assert.equal(candidates(dig).length,4);assert.equal(candidates(hard).length,5);
+assert.equal(dig.maxDigs,4);assert.equal(hard.maxDigs,2);
+const pool=candidates(hard);assert.ok(pool.includes(hard.target));assert.equal(new Set(pool.map(x=>distance(x,13))).size,5);
+for(const target of pool){const e=makeEngine({...hard,target});assert.ok(e.act({at:13}).ok);if(!e.solved()){const d=e.snapshot().digs[0].distance;const next=pool.find(x=>distance(x,13)===d);assert.ok(e.act({at:next}).ok)}assert.ok(e.solved());}
+let s=act(dm,dm.initial(),ch);s=act(dm,s,source(13));s=act(dm,s,source(hard.target));assert.ok(dm.won(s));assert.deepEqual(dm.restore(s),s);
+let old=act(dm,dm.initial(),source(13));assert.equal(dm.snapshot(old).mode,'classic');assert.deepEqual(dm.restore(old),old);assert.ok(dm.transition(old,ch).error);
+const hc={...coral,...coral.expert},p=C.proof(coral);assert.equal(p.length,1);assert.equal(C.proof(hc).length,1);assert.equal(hc.maxAttempts,1);assert.equal(coral.maxAttempts??3,3);
+let c=act(cm,cm.initial(),ch);
+for(let i=0;i<p[0].groups.length;i++)while(cm.snapshot(c).groups[i]!==p[0].groups[i])c=act(cm,c,{type:'rotate',g:i});
+c=act(cm,c,{type:'launch'});assert.ok(cm.won(c));assert.deepEqual(cm.restore(c),c);
+let fail=act(cm,cm.initial(),ch);fail=act(cm,fail,{type:'launch'});assert.equal(cm.snapshot(fail).attempts,1);assert.equal(cm.won(fail),false);const before=cm.snapshot(fail).groups;fail=act(cm,fail,{type:'rotate',g:0});assert.deepEqual(cm.snapshot(fail).groups,before);assert.equal(cm.snapshot(fail).attempts,1);
+old=act(cm,cm.initial(),{type:'rotate',g:0});assert.equal(cm.snapshot(old).mode,'classic');assert.deepEqual(cm.restore(old),old);assert.ok(cm.transition(old,ch).error);
+console.log(JSON.stringify({dig:{candidates:[4,5],attempts:[4,2],guaranteedTwoDigs:true},coral:{launches:[3,1],unique:true},legacyReplay:'PASS'}));

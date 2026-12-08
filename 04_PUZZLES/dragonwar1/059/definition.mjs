@@ -53,5 +53,22 @@ export default {
       "label": "ب",
       "distance": 3
     }
-  ]
+  ],
+  "expert": {
+    "levelId": "R03.9-EXPERT",
+    "target": 27,
+    "maxDigs": 2,
+    "clues": [
+      {
+        "at": 9,
+        "label": "أ",
+        "distance": 4
+      },
+      {
+        "at": 54,
+        "label": "ب",
+        "distance": 6
+      }
+    ]
+  }
 };
