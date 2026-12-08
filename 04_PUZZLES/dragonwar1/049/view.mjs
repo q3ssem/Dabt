@@ -9,6 +9,10 @@ function setup(){document.querySelector('#guide').textContent='رواء • مس
   const model=window.Engine;
   const play=document.getElementById('play');
   const feedback=document.getElementById('feedback');
+  const choices=document.createElement('div');choices.className='expert-choices';choices.setAttribute('role','group');choices.setAttribute('aria-label','اختر التحدي قبل اللعب');
+  for(const [id,label] of [['classic','التحدي الأصلي'],['expert','المحترفون']]){const b=document.createElement('button');b.type='button';b.dataset.challenge=id;b.textContent=label;scope.listen(b,'click',()=>send({type:'challenge',mode:id}));choices.append(b)}
+  play.before(choices);
+
   document.getElementById('title').textContent=level.title;
   document.getElementById('hero').src=new URL('assets/'+level.portrait,assetBase).href;
   setup(level);
@@ -17,14 +21,16 @@ function setup(){document.querySelector('#guide').textContent='رواء • مس
     setState(raw, action, error) {
       const snapshot=model.snapshot(raw);
       for (const animation of play.getAnimations({subtree:true})) animation.cancel();
-      render(level,snapshot.value,command=>send({type:'source',command}),signal);
+      choices.hidden=snapshot.started||snapshot.won;
+      for(const b of choices.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.challenge===snapshot.mode));
+      const active=snapshot.mode==='expert'?{...level,...level.expert}:level;
+      render(active,snapshot.value,command=>send({type:'source',command}),signal);
       const message=action.type==='hint'?model.hint(raw):'';
-      const wrong=level.number===47&&snapshot.value.every(x=>x>0)||
-        level.number===49&&!snapshot.won&&beam(level,snapshot.value).lit.length===0;
+      const wrong=!snapshot.won&&beam(active,snapshot.value).lit.length===0;
       feedback.textContent=snapshot.won?'أحسنت! اجتزت التحدي.':error||message||
         (wrong?'راجع اختيارك مع القرائن.':action.type==='restore'?'ابدأ من عناصر اللعب.':'تابع الاستدلال.');
       feedback.dataset.state=feedback.dataset.phase=snapshot.won?'success':error||wrong&&!message?'error':message?'hint':'interact';
     },
-    dispose(){for (const animation of play.getAnimations({subtree:true})) animation.cancel();play.replaceChildren();}
+    dispose(){for (const animation of play.getAnimations({subtree:true})) animation.cancel();play.replaceChildren();choices.remove();}
   };
 }

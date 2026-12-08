@@ -234,5 +234,16 @@ export default {
   "number": 49,
   "version": "CLEAN_WORK_R01",
   "leader": "rawaa",
-  "portrait": "rawaa.webp"
+  "portrait": "rawaa.webp",
+  "expert": {
+    "levelId": "R03.9-EXPERT",
+    "s0": [
+      1,
+      1,
+      0,
+      0,
+      0,
+      1
+    ]
+  }
 };

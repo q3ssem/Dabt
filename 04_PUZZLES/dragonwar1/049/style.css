@@ -4,3 +4,6 @@
 .board{background:#f0e7d4}.cell{border-color:#d7c7ac}.cell img{width:88%;height:88%}.cell .label{font-size:14px;color:#174d49;background:#fff8e9dd;z-index:4}.beam{opacity:.9}.wall{background:#b9a88d}.cell:has(.lit){background:#e2eacb}.lit{filter:drop-shadow(0 0 6px #e3a83b)}
 /* Owner visual V15 */
 .cell{overflow:hidden}.cell img{position:absolute;inset:12%;width:76%;height:76%;max-width:none}.cell .label{display:none}.beam{z-index:1}.cell img{z-index:2}
+
+/* Optional expert challenge before the first accepted action. */
+.expert-choices{display:flex;gap:6px;width:100%;justify-content:center;flex-shrink:0}.expert-choices[hidden]{display:none!important}.expert-choices button{flex:1;min-height:44px;padding:3px 6px}.expert-choices button[aria-pressed=true]{background:#174d49;color:#fff;border-color:#174d49}

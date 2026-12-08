@@ -70,5 +70,13 @@ export default {
   "number": 50,
   "version": "CLEAN_WORK_R01",
   "leader": "nuha",
-  "portrait": "nuha_welcome.png"
+  "portrait": "nuha_welcome.png",
+  "expert": {
+    "levelId": "R03.9-EXPERT",
+    "start": [
+      -1,
+      1,
+      0
+    ]
+  }
 };
