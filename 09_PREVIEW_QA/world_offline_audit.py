@@ -47,6 +47,22 @@ try:
     assert batch<=200,(group,batch)
    report['downloads'][group]={**s,'batches':batch}
    print('WORLD_DOWNLOAD '+json.dumps({'group':group,**report['downloads'][group]}),flush=True)
+  # Inspect actual cache response bodies: a shared digest has one body, every path
+  # marker has zero bytes. The world test must still mount all original paths.
+  report['physicalCache']=page.evaluate("""async()=>{
+   const name=(await caches.keys()).find(n=>n.includes('storage-r04-1')&&n.endsWith('-verified'));
+   const c=await caches.open(name),keys=await c.keys(),aliases=new Map();let logicalBytes=0,bodyBytes=0;
+   for(const req of keys){const hit=await c.match(req),alias=hit.headers.get('x-mindlab-media-key');if(!alias)continue;
+    if((await hit.arrayBuffer()).byteLength!==0)throw Error('alias has body');
+    const bytes=Number(alias.split(':')[1]);logicalBytes+=bytes;aliases.set(alias,bytes);
+   }
+   for(const [key,bytes] of aliases){const hit=await c.match(new URL('../__mindlab_internal__/media/'+key,location.href).href);
+    if(!hit||(await hit.arrayBuffer()).byteLength!==bytes)throw Error('canonical body missing');bodyBytes+=bytes;
+   }
+   return {aliasPaths:[...aliases.keys()].length,logicalBytes,bodyBytes,savedBytes:logicalBytes-bodyBytes};
+  }""")
+  assert report['physicalCache']['savedBytes']>0,report['physicalCache']
+  print('PHYSICAL_CACHE '+json.dumps(report['physicalCache']),flush=True)
   # No game in these worlds was opened before cutting the server connection.
   close_origin()
   report['worldFailures']={}

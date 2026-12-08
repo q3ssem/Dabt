@@ -7,7 +7,7 @@
 // R02: verify or refresh cached runtime resources before activation; preserve the old worker on failure.
 const SCOPE=new URL(self.registration.scope);
 const CACHE_PREFIX='mindlab6-sw-scope:'+encodeURIComponent(SCOPE.pathname)+':';
-const VERSION=CACHE_PREFIX+'crystal-iii-smart-preload-r03-5-storage-r04-0';
+const VERSION=CACHE_PREFIX+'crystal-iii-smart-preload-r03-5-storage-r04-1';
 const SHELL=["./03_APPLICATION/ui/offline-library.js","./03_APPLICATION/ui/stage-gate.js","./03_APPLICATION/ui/choice-controls.js","./03_APPLICATION/ui/stage-policy.js","./03_APPLICATION/ui/completion.js","./03_APPLICATION/ui/polish-sound.js","./02_CORE/tone.js","./manifest.webmanifest","./03_APPLICATION/ui/app-icon.svg","./03_APPLICATION/ui/runtime-fit.js","./","./index.html","./03_APPLICATION/index.html","./03_APPLICATION/app.js","./03_APPLICATION/style.css","./03_APPLICATION/shell-polish.css","./03_APPLICATION/ui/tokens.css","./03_APPLICATION/ui/components.css","./03_APPLICATION/ui/crystal.css","./03_APPLICATION/ui/components.js","./03_APPLICATION/ui/icons.js","./03_APPLICATION/ui/efficiency.js","./03_APPLICATION/titan-integration.js","./03_APPLICATION/library-sound.js","./03_APPLICATION/world-display.js","./03_APPLICATION/restore-transaction.js","./03_APPLICATION/restore-gate.js","./03_APPLICATION/navigation.js","./03_APPLICATION/presentation.js","./03_APPLICATION/i18n-catalog.js","./03_APPLICATION/content/routes.json","./03_APPLICATION/content/presentation.json","./02_CORE/settings.js","./02_CORE/text-settings.js","./02_CORE/i18n.js","./02_CORE/player-experience.js","./02_CORE/self-check.js","./02_CORE/backup.js","./02_CORE/save-guard.js","./02_CORE/verified-import.js","./02_CORE/registry.js","./02_CORE/host.js","./02_CORE/scope.js","./02_CORE/audio.js","./02_CORE/save.js","./02_CORE/station-context.js","./02_CORE/progress.js","./04_PUZZLES/PUZZLE_REGISTRY.json","./04_PUZZLES/PACKAGE_MANIFESTS.json","./04_PUZZLES/dragonwar1/register.mjs","./NEUROGENESIS/results.mjs","./NEUROGENESIS/index.html","./ATHRAN/regenesis/index.html","./ATHRAN/regenesis/app.mjs","./SEVEN_SEAS/07_LAB/seven-seas-host/index.html","./SEVEN_SEAS/07_LAB/seven-seas-host/lab.js","./03_APPLICATION/ui/stage-strip.js"];
 // Upgrade must not carry stale code or art into a new manifest generation.
 
@@ -17,6 +17,9 @@ const MANIFEST_URL=new URL('04_PUZZLES/PACKAGE_MANIFESTS.json',SCOPE).href;
 const PIN=new URL('__mindlab_internal__/preload-inventory',SCOPE).href;
 const WORLD_URL=new URL('03_APPLICATION/content/WORLD_OFFLINE_MANIFEST.json',SCOPE).href;
 const WORLD_PIN=new URL('__mindlab_internal__/world-inventory',SCOPE).href;
+const INTERNAL=new URL('__mindlab_internal__/',SCOPE).href;
+const MEDIA_PREFIX=INTERNAL+'media/';
+const MEDIA_ALIAS='x-mindlab-media-key';
 const WORLD_IDS=new Set(['seas','brain','athran']);
 function validWorldPath(p){return typeof p==='string'&&/^(02_CORE|03_APPLICATION|NEUROGENESIS|LEGACY_NEURO|ATHRAN\/regenesis|ATHRAN_LOCK\/workshops|SEVEN_SEAS\/07_LAB\/seven-seas-host)\/[a-zA-Z0-9_.\/-]+$/.test(p)&&p.split('/').every(x=>x&&x!=='.'&&x!=='..')&&new URL(p,SCOPE).href!==WORLD_URL;}
 function validateWorldManifest(m){if(m?.schemaVersion!==1||m.kind!=='mindlab6-offline-worlds'||!Array.isArray(m.worlds)||m.worlds.length!==3||new Set(m.worlds.map(w=>w.id)).size!==3)throw Error('invalid world inventory');for(const w of m.worlds){if(!WORLD_IDS.has(w.id)||!validWorldPath(w.entry)||!Array.isArray(w.files)||!w.files.length||!w.files.some(f=>f.path===w.entry))throw Error('invalid world');const seen=new Set();let n=0;for(const f of w.files){if(!validWorldPath(f.path)||seen.has(f.path)||!Number.isSafeInteger(f.bytes)||f.bytes<0||f.bytes>12*1024*1024||!/^[a-f0-9]{64}$/.test(f.sha256))throw Error('invalid world member');seen.add(f.path);n+=f.bytes;}if(n!==w.totalBytes)throw Error('invalid world total');}return m;}
@@ -52,10 +55,35 @@ function inventory(){
 // must agree; script/HTML/CSS response identity and relative resolution stay untouched.
 const MEDIA=/\.(png|webp|jpg|jpeg|gif|avif|svg|woff2?|ttf|otf|wav|ogg|mp3|m4a)$/i;
 function mediaKey(f){const ext=MEDIA.exec(f.path)?.[1]?.toLowerCase();return ext?ext+':'+f.bytes+':'+f.sha256:null}
+// One canonical payload per exact media identity. Zero-body path markers preserve
+// explicit download membership and upgrade semantics. Commit the payload first.
+const contentURL=f=>{const key=mediaKey(f);return key?MEDIA_PREFIX+key:null};
+const validMediaKey=k=>/^(png|webp|jpg|jpeg|gif|avif|svg|woff2?|ttf|otf|wav|ogg|mp3|m4a):\d+:[a-f0-9]{64}$/.test(k??'');
+async function readVerified(cache,url,options){
+ const hit=await cache.match(url,options);if(!hit)return null;
+ const key=hit.headers.get(MEDIA_ALIAS);if(!key)return hit;
+ if(!validMediaKey(key))return null;
+ return (await cache.match(MEDIA_PREFIX+key))??null;
+}
+async function storeVerified(cache,url,f,response){
+ const key=mediaKey(f);if(!key){await cache.put(url,response);return false}
+ const canonical=contentURL(f),existing=await cache.match(canonical);
+ const reused=!!existing&&await matches(existing,f);
+ if(!reused){
+  const headers=new Headers(),type=response.headers.get('content-type');if(type)headers.set('content-type',type);
+  await cache.put(canonical,new Response(await response.arrayBuffer(),{status:200,headers}));
+ }
+ await cache.put(url,new Response(null,{status:200,headers:{[MEDIA_ALIAS]:key}}));
+ return reused;
+}
+function readyMember(f,keys){
+ const url=new URL(f.path,SCOPE).href,key=contentURL(f);
+ return keys.has(url)&&(!key||keys.has(key));
+}
 function reuseIndex(files,keys){
  const byKey=new Map(),pending=new Map();
  const remember=f=>{const key=mediaKey(f);if(!key)return;const url=new URL(f.path,SCOPE).href;if(!byKey.has(key))byKey.set(key,new Set());byKey.get(key).add(url)};
- for(const f of files)if(keys.has(new URL(f.path,SCOPE).href))remember(f);
+ for(const f of files)if(readyMember(f,keys))remember(f);
  return {byKey,pending,remember};
 }
 async function createReuseIndex(verified){
@@ -75,28 +103,34 @@ async function fetchVerified(f,normal,verified,reuse){
 }
 async function fetchVerifiedOne(f,normal,verified,reuse){
  const url=new URL(f.path,SCOPE).href;
- const ready=await verified.match(url);
- if(ready&&await matches(ready,f)){reuse?.remember(f);return {status:'cached',bytes:f.bytes};}
- if(ready)await verified.delete(url);
+ const ready=await readVerified(verified,url);
+ if(ready&&await matches(ready,f)){await storeVerified(verified,url,f,ready);reuse?.remember(f);return {status:'cached',bytes:f.bytes};}
+ await verified.delete(url);
+ const canonical=contentURL(f);
+ if(canonical){
+  const source=await verified.match(canonical);
+  if(source&&await matches(source,f)){
+   await storeVerified(verified,url,f,source);await normal.delete(url);reuse?.remember(f);
+   return {status:'cached',bytes:f.bytes,reused:true};
+  }
+ }
  const hit=await normal.match(url);
  if(hit&&await matches(hit,f)){
-  await verified.put(url,hit);await normal.delete(url);reuse?.remember(f);
+  await storeVerified(verified,url,f,hit);await normal.delete(url);reuse?.remember(f);
   return {status:'cached',bytes:f.bytes};
  }
  const key=mediaKey(f);
  for(const other of reuse?.byKey.get(key)??[]){
   if(other===url)continue;
-  const source=await verified.match(other);
+  const source=await readVerified(verified,other);
   if(!source||!await matches(source,f)){reuse.byKey.get(key).delete(other);continue;}
-  // A new response avoids attaching another URL's identity or transport headers.
-  const headers=new Headers();const type=source.headers.get('content-type');if(type)headers.set('content-type',type);
-  await verified.put(url,new Response(await source.arrayBuffer(),{status:200,headers}));
+  await storeVerified(verified,url,f,source);
   await normal.delete(url);reuse.remember(f);
   return {status:'cached',bytes:f.bytes,reused:true};
  }
  const res=await fetch(new Request(url,{cache:'no-cache',credentials:'same-origin'}));
  if(res.status!==200||!await matches(res,f))throw Error('asset integrity failure: '+f.path);
- await verified.put(url,res);await normal.delete(url);reuse?.remember(f);
+ await storeVerified(verified,url,f,res);await normal.delete(url);reuse?.remember(f);
  return {status:'downloaded',bytes:f.bytes};
 }
 async function smartPrefetch(ids){
@@ -127,7 +161,7 @@ function libraryPlan(m){
 }
 function librarySnapshot(plan,keys){
  let readyBytes=0,readyFiles=0;const missing=[];
- for(const f of plan.files){if(keys.has(new URL(f.path,SCOPE).href)){readyBytes+=f.bytes;readyFiles++}else missing.push(f)}
+ for(const f of plan.files){if(readyMember(f,keys)){readyBytes+=f.bytes;readyFiles++}else missing.push(f)}
  return {packages:plan.packages,totalFiles:plan.files.length,totalBytes:plan.bytes,readyFiles,readyBytes,missing};
 }
 function selectLibraryBatch(missing,limit=MANUAL_LIMIT){
@@ -213,20 +247,30 @@ self.addEventListener('install',e=>{e.waitUntil((async()=>{
   const previous=new Map();
   for(const k of await previousGenerations()){
    const cache=await caches.open(k);
-   for(const req of await cache.keys())if(ownURL(req.url)&&req.method==='GET'&&!required.has(req.url)&&req.url!==PIN&&req.url!==WORLD_PIN&&(isScopedGeneration(k)||expected.has(req.url))){const wasVerified=k.endsWith('-verified');if(wasVerified||!previous.has(req.url))previous.set(req.url,{cache,req,wasVerified});}
+   for(const req of await cache.keys())if(ownURL(req.url)&&req.method==='GET'&&!required.has(req.url)&&!req.url.startsWith(INTERNAL)&&(isScopedGeneration(k)||expected.has(req.url))){const wasVerified=k.endsWith('-verified');if(wasVerified||!previous.has(req.url))previous.set(req.url,{cache,req,wasVerified});}
   }
+  // Migration writes of identical content serialize as well. Old generation remains
+  // untouched until activation, including when quota or integrity aborts installation.
+  const migrationPending=new Map();
+  const migrate=async(req,entry,response,target)=>{
+   if(target!==verified||!mediaKey(entry)){await target.put(req,response);return;}
+   const key=mediaKey(entry),prior=migrationPending.get(key)??Promise.resolve();
+   const task=prior.catch(()=>{}).then(()=>storeVerified(verified,req.url,entry,response));
+   migrationPending.set(key,task);
+   try{await task}finally{if(migrationPending.get(key)===task)migrationPending.delete(key);}
+  };
   await limited([...previous.values()],async({cache,req,wasVerified})=>{
    const u=new URL(req.url),entry=expected.get(u.origin+u.pathname);
-   const cached=entry?await cache.match(req):null;
+   const cached=entry?(wasVerified?await readVerified(cache,req.url):await cache.match(req)):null;
    // Reuse only bytes that match the new authoritative manifest.
    const target=entry&&wasVerified?verified:c;
-   if(entry&&await matches(cached,entry)){await target.put(req,cached);return}
+   if(entry&&await matches(cached,entry)){await migrate(req,entry,cached,target);return}
    if(u.pathname.includes('/04_PUZZLES/dragonwar1/055/'))return;
    const fresh=await fetch(new Request(req,{cache:'reload'}));
    // Retired, unlisted resources must not be carried; known package paths are mandatory.
    if(!fresh.ok){if(!entry&&[404,410].includes(fresh.status))return;throw Error('cached runtime refresh failed')}
    if(entry&&!await matches(fresh,entry))throw Error('updated package integrity failed');
-   await target.put(req,fresh);
+   await migrate(req,entry,fresh,target);
   });
   await self.skipWaiting();
  }catch(error){await caches.delete(VERSION);await caches.delete(PRELOAD);throw error}
@@ -238,7 +282,8 @@ self.addEventListener('activate',e=>{e.waitUntil((async()=>{
 })())});
 self.addEventListener('fetch',e=>{
  const r=e.request,u=new URL(r.url);
- if(r.method!=='GET'||!ownURL(u.href)||u.href===PIN||u.href===WORLD_PIN)return;
+ if(r.method!=='GET'||!ownURL(u.href))return;
+ if(u.href.startsWith(INTERNAL)){e.respondWith(Promise.resolve(new Response(null,{status:404})));return;}
  e.respondWith((async()=>{
   const cache=await caches.open(VERSION);
   // Explicitly verified package bytes are safe to use immediately. Shell and
@@ -246,7 +291,7 @@ self.addEventListener('fetch',e=>{
   if(u.href===MANIFEST_URL){const verified=await caches.open(PRELOAD),snapshot=await verified.match(PIN);if(snapshot)return snapshot;}
   if(u.href===WORLD_URL){const verified=await caches.open(PRELOAD),snapshot=await verified.match(WORLD_PIN);if(snapshot)return snapshot;}
   if(u.href!==MANIFEST_URL&&u.href!==WORLD_URL){
-   const verified=await caches.open(PRELOAD),hit=await verified.match(u.href,{ignoreSearch:u.pathname.endsWith('.html')});
+   const verified=await caches.open(PRELOAD),hit=await readVerified(verified,u.href,{ignoreSearch:u.pathname.endsWith('.html')});
    if(hit){const ranged=await rangeResponse(r,hit);if(ranged)return ranged;}
   }
   // Offline-aware shell fallback avoids waiting on a known disconnected network.

@@ -454,7 +454,7 @@ with sync_playwright() as p:
   })""")
   assert result['status']=='ok' and result['planned']>5 and result['failed']==0,result
   assert result['cached']+result['downloaded']==result['planned'],result
-  cached=preload_page.evaluate("""async()=>{const m=await (await fetch('../04_PUZZLES/PACKAGE_MANIFESTS.json')).json(),p=m.packages.find(p=>p.id==='pz_aheart');const names=await caches.keys(),name=names.find(k=>k.includes('smart-preload-r03')&&k.endsWith('-verified'));const c=await caches.open(name);let n=0;for(const f of [...p.code,...p.assets])if(await c.match(new URL('../'+f.path,location.href).href))n++;return {n,total:p.code.length+p.assets.length}}""")
+  cached=preload_page.evaluate("""async()=>{const m=await (await fetch('../04_PUZZLES/PACKAGE_MANIFESTS.json')).json(),p=m.packages.find(p=>p.id==='pz_aheart');const names=await caches.keys(),name=names.find(k=>k.includes('smart-preload-r03')&&k.endsWith('-verified'));const c=await caches.open(name);let n=0;for(const f of [...p.code,...p.assets]){const hit=await c.match(new URL('../'+f.path,location.href).href);if(!hit)continue;const alias=hit.headers.get('x-mindlab-media-key');if(alias){const key=f.path.split('.').pop().toLowerCase()+':'+f.bytes+':'+f.sha256;if(alias!==key||!await c.match(new URL('../__mindlab_internal__/media/'+key,location.href).href))continue;}n++;}return {n,total:p.code.length+p.assets.length}}""")
   assert cached['n']==cached['total'],cached
   # Manual library inventory is calculated from verified entries, and a single
   # explicit batch adds only missing files. Do not download all 137 MB in each QA job.
