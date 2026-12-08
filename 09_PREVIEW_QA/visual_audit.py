@@ -102,6 +102,13 @@ with sync_playwright() as p:
     expect(lobby.locator('.cr-stage-tile:not(:disabled)').first).to_be_enabled()
     lobby.locator('.cr-stage-tile:not(:disabled)').first.tap()
     expect(lobby).to_be_hidden()
+   # Installed-app regression: use full safe width, never shrink to fit stage height.
+   fit=page.locator('#screen').evaluate("e=>({w:e.clientWidth,scale:Number(e.style.getPropertyValue('--runtime-scale')),mount:e.querySelector('.runtime-mount').getBoundingClientRect().width})")
+   assert abs(fit['scale']-min(1,fit['w']/430))<.005,(id,fit)
+   assert abs(fit['mount']-min(430,fit['w']))<2,(id,fit)
+   if id=='pz_pipe':
+    board=page.locator('.puzzle-runtime .af-board-frame').bounding_box()
+    assert board['width']>=min(430,fit['w'])*.94,(id,fit,board)
    record('compact-'+str(width)+'x'+str(height),id)
    assert all(b['visible'] for b in rows[-1]['topControls']),id
    if id=='pz_rid':
