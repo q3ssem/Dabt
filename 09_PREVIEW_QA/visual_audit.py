@@ -438,6 +438,75 @@ with sync_playwright() as p:
    motion_results[-1]['expertSaveRestore']=['031','057','082','086']
   finally:
    live.close()
+ # R04.2: fresh context, actual service-worker prefetch, cached integrity and
+ # offline load of a puzzle never opened in this context. Keep result separate
+ # from the full-catalog online audit.
+ preload_ctx=browser.new_context(viewport={'width':430,'height':932},device_scale_factor=1,has_touch=True,is_mobile=True)
+ preload_page=preload_ctx.new_page()
+ try:
+  preload_page.goto(url+'03_APPLICATION/index.html#library')
+  assert preload_page.evaluate("'serviceWorker' in navigator"),'Service worker unsupported in this browser context'
+  preload_page.wait_for_function("!!navigator.serviceWorker.controller",timeout=45000)
+  result=preload_page.evaluate("""() => new Promise((resolve,reject)=>{
+    const channel=new MessageChannel(),timer=setTimeout(()=>reject(Error('smart preload timed out')),60000);
+    channel.port1.onmessage=e=>{clearTimeout(timer);channel.port1.close();resolve(e.data)};
+    navigator.serviceWorker.controller.postMessage({type:'smart-prefetch',ids:['pz_aheart']},[channel.port2]);
+  })""")
+  assert result['status']=='ok' and result['planned']>5 and result['failed']==0,result
+  assert result['cached']+result['downloaded']==result['planned'],result
+  cached=preload_page.evaluate("""async()=>{const m=await (await fetch('../04_PUZZLES/PACKAGE_MANIFESTS.json')).json(),p=m.packages.find(p=>p.id==='pz_aheart');const names=await caches.keys(),name=names.find(k=>k.includes('smart-preload-r03')&&k.endsWith('-verified'));const c=await caches.open(name);let n=0;for(const f of [...p.code,...p.assets])if(await c.match(new URL('../'+f.path,location.href).href))n++;return {n,total:p.code.length+p.assets.length}}""")
+  assert cached['n']==cached['total'],cached
+  # Manual library inventory is calculated from verified entries, and a single
+  # explicit batch adds only missing files. Do not download all 137 MB in each QA job.
+  def worker_call(kind):
+   return preload_page.evaluate("""kind=>new Promise((resolve,reject)=>{
+     const ch=new MessageChannel(),timer=setTimeout(()=>reject(Error('offline library timed out')),60000);
+     ch.port1.onmessage=e=>{clearTimeout(timer);ch.port1.close();resolve(e.data)};
+     navigator.serviceWorker.controller.postMessage({type:kind},[ch.port2]);
+   })""",kind)
+  before=worker_call('library-offline-status')
+  assert before['status']=='ok' and before['packages']==77 and before['totalFiles']>=1602,before
+  assert before['readyFiles']>=cached['total'] and not before['complete'],before
+  batch=worker_call('library-offline-batch')
+  assert batch['status']=='ok' and batch['readyFiles']>before['readyFiles'],batch
+  assert batch['readyFiles']-before['readyFiles']<=24 and batch['downloadedBytes']<=12*1024*1024,batch
+  after=worker_call('library-offline-status')
+  assert after['readyFiles']==batch['readyFiles'] and after['readyBytes']==batch['readyBytes'],after
+  preload_page.goto(url+'03_APPLICATION/index.html#settings')
+  panel=preload_page.locator('[data-offline-library]')
+  expect(panel.get_by_role('button',name='فحص الملفات')).to_be_visible()
+  panel.get_by_role('button',name='فحص الملفات').click()
+  expect(panel.locator('[data-offline-status]')).to_contain_text('يمكن تنزيل')
+  expect(panel.get_by_role('button',name='تنزيل / استكمال المكتبة')).to_be_enabled()
+  for group in ['seas','brain','athran']:
+   expect(preload_page.locator('[data-offline-world="'+group+'"]').get_by_role('button',name='فحص الملفات')).to_be_visible()
+  print('OFFLINE_LIBRARY_AUDIT '+json.dumps({'before':before,'batch':batch,'after':after}))
+  # Keep the native WebKit offline test; capture diagnostics instead of treating
+  # successful cache population as proof of offline runtime readiness.
+  offline_errors=[]
+  preload_page.on('console',lambda msg:offline_errors.append({'type':msg.type,'text':msg.text[:400]}) if msg.type in ['warning','error'] else None)
+  preload_page.on('pageerror',lambda e:offline_errors.append({'type':'pageerror','text':str(e)[:400]}))
+  preload_page.on('requestfailed',lambda req:offline_errors.append({'type':'requestfailed','url':req.url,'failure':req.failure}))
+  preload_ctx.set_offline(True)
+  try:
+   preload_page.goto(url+'03_APPLICATION/index.html#puzzle/pz_aheart')
+   expect(preload_page.locator('.runtime-mount .puzzle-runtime')).to_have_count(1,timeout=20000)
+  except Exception:
+   try:
+    diag=preload_page.evaluate("""async()=>({url:location.href,online:navigator.onLine,controller:!!navigator.serviceWorker?.controller,body:document.body?.innerText.slice(0,1200),caches:await caches.keys()})""")
+   except Exception as e:
+    diag={'diagnosticFailure':str(e)}
+   print('OFFLINE_FAILURE_DIAGNOSTIC '+json.dumps({'diag':diag,'errors':offline_errors[-30:]},ensure_ascii=False))
+   preload_page.screenshot(path=str(out/'offline-failure.png'),timeout=10000)
+   raise
+  preload_page.wait_for_function("document.querySelector('.puzzle-runtime')?.shadowRoot?.children.length>1",timeout=20000)
+  preload_page.evaluate("document.fonts.ready")
+  assert preload_page.locator('.puzzle-runtime img').count()>0
+  assert preload_page.locator('.puzzle-runtime img').evaluate_all("els=>Promise.all(els.map(e=>e.decode().then(()=>true,()=>false))).then(v=>v.every(Boolean))")
+  (out/'smart-preload-audit.json').write_text(json.dumps({'result':result,'cached':cached,'offlineMount':True,'physicalDevice':False},indent=2))
+  print('SMART_PRELOAD_AUDIT '+json.dumps({'result':result,'cached':cached,'offlineMount':True}))
+ finally:
+  preload_ctx.close()
  (out/'motion-audit.json').write_text(json.dumps(motion_results,indent=2))
  print('MOTION_AUDIT '+json.dumps(motion_results))
  (out/'performance-audit.json').write_text(json.dumps(performance_results,indent=2))

@@ -16,3 +16,14 @@ export function appendBounded(list,value,limit=512){
  if(!Number.isInteger(limit)||limit<1)throw new RangeError('trace limit');
  list.push(value);if(list.length>limit)list.splice(0,list.length-limit);
 }
+
+// Public catalogue order is the prediction; the worker independently validates IDs
+// against its pinned inventory before resolving any source path.
+export function planSmartPackages(packages,id,order){
+ const at=order.indexOf(id);if(at<0)return [];
+ const allowed=new Set(packages.filter(p=>p.active&&p.visibility==='normal').map(p=>p.id));
+ return [...new Set(order.slice(at+1,at+3))].filter(x=>allowed.has(x)&&x!==id);
+}
+export function smartNetworkAllowed(nav){
+ return nav.onLine!==false&&!nav.connection?.saveData&&!/2g/.test(nav.connection?.effectiveType??'');
+}
