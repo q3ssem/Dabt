@@ -1,2 +1,4 @@
 # CRYSTAL II R02.3.1
 Four mechanics-based categories for 14 stage families. All 78 public routes and hidden guards, puzzle identities, journey bindings and saved data unchanged. Landing uses open groups without collapsible lists. 38 catalog checks pass. Browser certification pending. Difficulty migration requires separate proof and save compatibility. No main or production deployment.
+
+R02.3.1b — non-stage single-select controls now have a shared touch choice sheet. Native options retained as engine source of truth; blocked and disabled choices checked before dispatch, native input/change semantics retained. Applied to library runtime, both story world hosts, four Neurogenesis labs and classic shell. Multi-select/listbox and closed shadow controls not transformed; full visual and dynamic lifecycle verification pending. 11 option contract assertions pass. No engine package or save schema changes.

@@ -1,3 +1,4 @@
+import {installChoiceControls} from '../../03_APPLICATION/ui/choice-controls.js';
 // Grand Final — host shell for the DRAGON WAR VI locked Atheran engines (ATHRAN_LOCK, 297/297 tests).
 // Engines are used as delivered: this file only registers them with the official Grand Final core,
 // forwards their action events to Host.dispatch (the synchronous checkpoint), and keeps everything
@@ -79,7 +80,7 @@ async function route(){
   const styled=await useStyles(station.batch);if(!gate.current(ticket))return;
   if(!styled)throw Error('station styles unavailable');runtime.replaceChildren();
   const opened=await host.open(ENTRY[m[1]].id,runtime);if(!opened||!gate.current(ticket))return;
-  detachSkin=attachSkin(m[1],runtime);
+  const releaseSkin=attachSkin(m[1],runtime),releaseChoices=installChoiceControls(runtime);detachSkin=()=>{releaseChoices();releaseSkin()};
  }catch(err){if(!gate.current(ticket))return;console.error('station open failed',err);try{releaseStation()}catch(cleanup){console.error('station cleanup failed',cleanup)}runtime.textContent='تعذر فتح المحطة.'}
 }
 document.querySelector('#close').onclick=()=>{location.hash=''};

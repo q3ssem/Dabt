@@ -1,3 +1,4 @@
+import {installChoiceControls} from '../../../03_APPLICATION/ui/choice-controls.js';
 import {iconNode} from '../../../03_APPLICATION/ui/icons.js';
 import {Registry} from '../../../02_CORE/registry.js';
 import {Host} from '../../../02_CORE/host.js';
@@ -178,6 +179,7 @@ async function open(station){
     }
     const opened=await host.open(station.id,target);
     if(!opened||ticket!==generation)return;
+    scope.add(installChoiceControls(shadow));
     const restored=host.status().restore;
     update();
     if(restored==='invalid'||restored==='unavailable-or-corrupt')status.textContent='تعذر استعادة سجل المحطة؛ عُرضت بدايتها. لا يُستبدل السجل السابق دون حفظ نسخة مطابقة منه أولًا.';
