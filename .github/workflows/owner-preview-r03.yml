@@ -1,9 +1,10 @@
 name: MINDLAB VI R03 protected owner preview
-# Owner-only playtest of R03 (commit pinned below). Separate Vercel project "mindlab-vi-r03-owner".
-# Never touches main, the official site, GitHub Pages or any existing project/alias.
-# Fail closed: Vercel Authentication (owner sign-in) is enabled and read back on the project BEFORE any upload;
-# the deployment is a preview (never --prod), then an unauthenticated request must be refused.
-# The build is the tested build path + TITAN release gate (QA folders, solutions and tooling never ship).
+# Owner-only playtest of R03 (commit pinned below) in the EXISTING separate Vercel project "mindlab-vi-owner-preview"
+# (scope q3ssem-3208). No project is created and no project setting is changed. Never touches main, the official site,
+# GitHub Pages or any other project/alias. Fail closed: the project must exist and already require sign-in
+# (Vercel Authentication) before any upload; the deployment is a preview (never --prod); an unauthenticated request
+# must be refused; then the deployed preview is smoke-tested with the project's own automation bypass if it has one,
+# otherwise through the Vercel API file tree. Build = tested build path + TITAN release gate.
 on:
   push:
     branches: ['deploy/mindlab-vi-r03-owner']
@@ -11,11 +12,12 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: mindlab-vi-r03-owner
+  group: mindlab-vi-owner-preview
   cancel-in-progress: false
 env:
   COMMIT: 23f9f700ec08e13950e03f19db7f80074601c47d
-  PROJECT: mindlab-vi-r03-owner
+  PROJECT: mindlab-vi-owner-preview
+  SCOPE: q3ssem-3208
 jobs:
   deploy:
     runs-on: ubuntu-latest
@@ -34,40 +36,64 @@ jobs:
           node TITAN/tools/build-rc2.mjs /tmp/rel
           node TITAN/tools/release-gate.mjs /tmp/rel
           printf 'R03 %s\nProtected owner preview. Not Gold Master.\n' "$COMMIT" > /tmp/rel/BUILD_COMMIT.txt
-          for d in 09_QA 09_PREVIEW_QA TITAN .github 11_MAINTENANCE 01_HANDOFF; do test ! -e "/tmp/rel/$d"; done
-          mkdir -p /tmp/deploy && mv /tmp/rel "/tmp/deploy/$PROJECT"
-      - name: Token scope check (prints status and error codes only, no account data)
-        env:
-          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
-        run: |
-          set -uo pipefail
-          for u in https://api.vercel.com/v2/user https://api.vercel.com/v2/teams https://api.vercel.com/v9/projects "https://api.vercel.com/v6/deployments?limit=1"; do
-            code=$(curl -s -o /tmp/r.json -w '%{http_code}' -H "Authorization: Bearer $VERCEL_TOKEN" "$u")
-            err=$(node -e 'try{const j=require("/tmp/r.json");const e=j.error||{};console.log((e.code||"-")+" | "+(e.message||"").slice(0,120)+" | teams:"+((j.teams||[]).length)+" | projects:"+((j.projects||[]).length))}catch{console.log("non-json")}')
-            echo "$(echo $u | sed 's#https://api.vercel.com##') -> HTTP $code $err"
-          done
-      - name: Create project and enable owner sign-in protection (fail closed)
+          for d in 09_QA 09_PREVIEW_QA TITAN .github 11_MAINTENANCE 01_HANDOFF 12_SDK 12_STUDIO; do test ! -e "/tmp/rel/$d"; done
+          mkdir -p /tmp/deploy && mv /tmp/rel /tmp/deploy/site
+      - name: Existing project and its protection (read only, fail closed)
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
         run: |
           set -euo pipefail
           test -n "$VERCEL_TOKEN" || { echo "::error::VERCEL_TOKEN unavailable"; exit 1; }
-          api() { curl --fail-with-body --silent --show-error -H "Authorization: Bearer $VERCEL_TOKEN" -H 'Content-Type: application/json' "$@"; }
-          api "https://api.vercel.com/v9/projects/$PROJECT" -o /tmp/p.json || api -X POST https://api.vercel.com/v10/projects -d "{\"name\":\"$PROJECT\",\"framework\":null}" -o /tmp/p.json
-          api -X PATCH "https://api.vercel.com/v9/projects/$PROJECT" -d '{"ssoProtection":{"deploymentType":"all_except_custom_domains"}}' -o /tmp/patch.json \
-            || api -X PATCH "https://api.vercel.com/v9/projects/$PROJECT" -d '{"ssoProtection":{"deploymentType":"preview"}}' -o /tmp/patch.json
-          api "https://api.vercel.com/v9/projects/$PROJECT" -o /tmp/p.json
-          node --input-type=module -e 'import {readFileSync} from "node:fs";const p=JSON.parse(readFileSync("/tmp/p.json"));const t=p.ssoProtection?.deploymentType;console.log("project",p.name,"protection",t);if(p.name!==process.env.PROJECT||!["preview","all","all_except_custom_domains","prod_deployment_urls_and_all_previews"].includes(t))process.exit(1)'
-      - name: Deploy as preview only
+          code=$(curl -s -o /tmp/p.json -w '%{http_code}' -H "Authorization: Bearer $VERCEL_TOKEN" "https://api.vercel.com/v9/projects/$PROJECT?slug=$SCOPE")
+          echo "project lookup: HTTP $code"; test "$code" = 200 || { node -e 'try{const e=require("/tmp/p.json").error||{};console.log(e.code,(e.message||"").slice(0,160))}catch{}'; exit 1; }
+          node --input-type=module -e '
+            import {readFileSync,writeFileSync} from "node:fs";
+            const p=JSON.parse(readFileSync("/tmp/p.json"));const t=p.ssoProtection?.deploymentType??null, pw=p.passwordProtection?.deploymentType??null;
+            console.log("project",p.name,"| sign-in protection:",t,"| password protection:",pw,"| automation bypass configured:",Object.keys(p.protectionBypass||{}).length>0);
+            if(p.name!==process.env.PROJECT)process.exit(1);
+            const ok=v=>["preview","all","all_except_custom_domains","prod_deployment_urls_and_all_previews"].includes(v);
+            if(!ok(t)&&!ok(pw)){console.log("::error::project has no preview protection; refusing to upload");process.exit(1)}
+            writeFileSync("/tmp/deploy/site-link.json",JSON.stringify({projectId:p.id,orgId:p.accountId}));
+            const b=Object.entries(p.protectionBypass||{}).find(([,v])=>v?.scope==="automation-bypass");writeFileSync("/tmp/bypass",b?b[0]:"");'
+          if [ -s /tmp/bypass ]; then echo "::add-mask::$(cat /tmp/bypass)"; fi
+          mkdir -p /tmp/deploy/site/.vercel && cp /tmp/deploy/site-link.json /tmp/deploy/site/.vercel/project.json
+      - name: Deploy as preview only (no --prod)
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
         run: |
           set -euo pipefail
-          cd "/tmp/deploy/$PROJECT"
-          url=$(npx --yes vercel@48.12.0 deploy . --yes --token "$VERCEL_TOKEN" 2>/tmp/vercel.log | tail -1) || { cat /tmp/vercel.log; exit 1; }
+          cd /tmp/deploy/site
+          url=$(npx --yes vercel@48.12.0 deploy . --yes --scope "$SCOPE" --token "$VERCEL_TOKEN" 2>/tmp/vercel.log | tail -1) || { cat /tmp/vercel.log; exit 1; }
           case "$url" in https://*.vercel.app) ;; *) echo "::error::unexpected deploy output"; cat /tmp/vercel.log; exit 1;; esac
-          echo "$url" > /tmp/url.txt
+          echo "$url" > /tmp/url.txt; echo "Deployed preview: $url"
           code=$(curl -s -o /dev/null -w '%{http_code}' "$url/")
           echo "unauthenticated request: HTTP $code"
           case "$code" in 401|403|302|307) ;; *) echo "::error::preview answered $code without sign-in; protection not effective"; exit 1;; esac
-          { echo "### R03 protected owner preview"; echo "Commit: $COMMIT"; echo "URL: $url"; echo "Unauthenticated request: HTTP $code (sign-in required)"; } >> "$GITHUB_STEP_SUMMARY"
+          echo "$code" > /tmp/unauth.txt
+      - name: Smoke test the deployed preview
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        run: |
+          set -uo pipefail
+          url=$(cat /tmp/url.txt); host=${url#https://}; bypass=$(cat /tmp/bypass)
+          fail=0; mode="api-file-tree"
+          paths="/ /index.html /BUILD_COMMIT.txt /03_APPLICATION/index.html /03_APPLICATION/ui/stage-strip.js /NEUROGENESIS/index.html /LEGACY_NEURO/index.html /LEGACY_NEURO/classic-mode.js /SEVEN_SEAS/07_LAB/seven-seas-host/index.html /ATHRAN/regenesis/index.html /04_PUZZLES/PACKAGE_MANIFESTS.json /sw.js"
+          if [ -n "$bypass" ]; then
+            mode="http-with-project-automation-bypass"
+            for p in $paths; do c=$(curl -s -o /tmp/body -w '%{http_code}' -H "x-vercel-protection-bypass: $bypass" "$url$p"); echo "GET $p -> $c ($(wc -c </tmp/body) bytes)"; [ "$c" = 200 ] || fail=1; done
+            curl -s -H "x-vercel-protection-bypass: $bypass" "$url/BUILD_COMMIT.txt" | grep -q "$COMMIT" || { echo "BUILD_COMMIT mismatch"; fail=1; }
+            for p in /09_PREVIEW_QA/browser.py /TITAN/tools/build-rc2.mjs /.github/workflows/combined-preview.yml; do c=$(curl -s -o /dev/null -w '%{http_code}' -H "x-vercel-protection-bypass: $bypass" "$url$p"); echo "GET $p (must not ship) -> $c"; [ "$c" = 404 ] || fail=1; done
+          else
+            id=$(curl -s -H "Authorization: Bearer $VERCEL_TOKEN" "https://api.vercel.com/v13/deployments/$host?slug=$SCOPE" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const j=JSON.parse(s);console.log(j.id||"");console.error("state:",j.readyState,"target:",j.target??"preview")})')
+            test -n "$id" || fail=1
+            curl -s -H "Authorization: Bearer $VERCEL_TOKEN" "https://api.vercel.com/v6/deployments/$id/files?slug=$SCOPE" -o /tmp/files.json
+            node --input-type=module -e '
+              import {readFileSync} from "node:fs";const tree=JSON.parse(readFileSync("/tmp/files.json"));const set=new Set();
+              const walk=(n,p)=>{for(const x of n){const q=p?p+"/"+x.name:x.name;if(x.type==="directory")walk(x.children||[],q);else set.add(q)}};walk(Array.isArray(tree)?tree:[],"");
+              const strip=s=>s.replace(/^src\//,"");const files=new Set([...set].map(strip));
+              const need=["index.html","BUILD_COMMIT.txt","03_APPLICATION/index.html","03_APPLICATION/ui/stage-strip.js","NEUROGENESIS/index.html","LEGACY_NEURO/index.html","LEGACY_NEURO/classic-mode.js","SEVEN_SEAS/07_LAB/seven-seas-host/index.html","ATHRAN/regenesis/index.html","04_PUZZLES/PACKAGE_MANIFESTS.json","sw.js"];
+              const miss=need.filter(n=>!files.has(n));const bad=[...files].filter(f=>/^(09_QA|09_PREVIEW_QA|TITAN|\.github|11_MAINTENANCE)\//.test(f));
+              console.log("deployed files:",files.size,"| required present:",need.length-miss.length+"/"+need.length,"| forbidden shipped:",bad.length);if(miss.length)console.log("missing:",miss.join(" "));process.exit(miss.length||bad.length||files.size<1000?1:0)' || fail=1
+          fi
+          { echo "### R03 protected owner preview"; echo "Commit: $COMMIT"; echo "Project: $PROJECT (scope $SCOPE)"; echo "URL: $url"; echo "Unauthenticated: HTTP $(cat /tmp/unauth.txt) (sign-in required)"; echo "Smoke test mode: $mode, result: $([ $fail = 0 ] && echo PASS || echo FAIL)"; } >> "$GITHUB_STEP_SUMMARY"
+          echo "smoke test ($mode): $([ $fail = 0 ] && echo PASS || echo FAIL)"; exit $fail
