@@ -2,3 +2,6 @@
 @media(max-height:932px){header{min-height:130px}header img{height:124px}.status{margin:4px 0 6px}.feedback{min-height:54px;padding:6px 4px}.board{max-height:465px}}
 
 html,body{background:#f5f1e7;color:#382c25}h1{color:#174d49;font-size:24px}button:focus-visible{outline:3px solid #34796a;outline-offset:-3px}.marker{background:#fff7e5;border:1px solid #8b785c;font-size:15px;min-width:26px}.cell.current{outline:3px solid #34796a}.cell{border:1px solid #8b795866}.board{border:1px solid #ad9877}
+
+/* Keep rock art and player movement on compositor; state and countdown stay immediate. */
+.board>.player{will-change:transform}

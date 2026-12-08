@@ -174,7 +174,34 @@ with sync_playwright() as p:
    assert wheel.evaluate("e=>e.style.transform")!=wheel_before
    assert body.evaluate("e=>getComputedStyle(e).transform")==body_before
    play.screenshot(path=str(out/('valve-turn-reduced.png' if reduced else 'valve-turn.png')),animations='disabled',timeout=15000)
-   motion_results.append({'reducedMotion':reduced,'river':'PASS','valve':'PASS'})
+   # R04.0 water: no stage gate on these three standalone engines.
+   def enter_water(game):
+    play.goto(url+'03_APPLICATION/index.html#puzzle/'+game)
+    expect(play.locator('.runtime-mount .puzzle-runtime')).to_have_count(1)
+   enter_water('pz_xreef')
+   reef=play.locator('.puzzle-runtime #boat')
+   expect(reef).to_be_visible()
+   reef.press('ArrowRight')
+   assert reef.evaluate("e=>parseFloat(e.style.left)")>80
+   if not reduced:
+    assert reef.evaluate("e=>e.getAnimations().some(a=>a.effect.getTiming().duration===410)")
+   else:
+    assert reef.evaluate("e=>e.getAnimations().length===0")
+   expect(play.locator('.puzzle-runtime #info')).to_contain_text('1 / 10')
+   enter_water('pz_yhold')
+   hold=play.locator('.puzzle-runtime .board')
+   expect(hold.locator('[data-cell="34"]')).to_have_class('cell current')
+   for cell in (33,28,23,18):
+    hold.locator('[data-cell="'+str(cell)+'"]').tap()
+   expect(hold.locator('.cell.flood')).to_have_count(5)
+   expect(hold.locator('[data-cell="18"]')).to_have_class('cell current')
+   enter_water('pz_ytide')
+   tide=play.locator('.puzzle-runtime .board')
+   expect(tide.locator('[data-cell="26"] img').first).to_be_visible()
+   tide.locator('[data-cell="34"]').tap()
+   expect(tide.locator('[data-cell="26"] img').first).to_be_hidden()
+   expect(tide.locator('[data-cell="26"] img').nth(1)).to_be_visible()
+   motion_results.append({'reducedMotion':reduced,'river':'PASS','valve':'PASS','reef':'PASS','hold':'PASS','tide':'PASS'})
   finally:
    live.close()
  (out/'motion-audit.json').write_text(json.dumps(motion_results,indent=2))

@@ -2,10 +2,16 @@
 import {frequencySequence} from '../../../02_CORE/tone.js';
 import level from './definition.mjs';
 
+// Visual-only distance-dependent glide; no change to logical move count.
+export const reefGlideDuration=steps=>Math.min(680,240+Math.max(0,steps)*85);
+
 export function createView({window,document,scope,signal,send,assetBase,audio}) {
 const A=assetBase+'assets/', glyph=['','●','▲','■','◆'];
 function authoredView(L,engine,act,play,listen){
- const root=document.querySelector('#game'), board=document.querySelector('#board'), info=document.querySelector('#info'), message=document.querySelector('#message');let start=null,control=null;
+ const root=document.querySelector('#game'), board=document.querySelector('#board'), info=document.querySelector('#info'), message=document.querySelector('#message');let start=null,control=null,previous=null,glide=null;const doc=board.ownerDocument,win=doc.defaultView;
+ const motion=()=>!doc.hidden&&!win.matchMedia('(prefers-reduced-motion: reduce)').matches&&doc.documentElement.dataset.motion!=='reduce';
+ const stopGlide=()=>{glide?.cancel();glide=null;};
+ scope.listen(doc,'visibilitychange',()=>{if(doc.hidden)stopGlide()});
  const img=(f,cls='')=>{let i=document.createElement('img');i.src=A+f;i.className=cls;i.alt='';i.draggable=false;return i;};
  function button(label,fn,cls=''){let b=document.createElement('button');b.type='button';b.className=cls;b.setAttribute('aria-label',label);b.addEventListener('click',fn);return b;}
  function build(){document.querySelector('h1').textContent=L.title;document.querySelector('#leader').src=A+L.leader+'_welcome.png';document.querySelector('#rules').textContent=L.number===72?'اسحب القارب؛ ينزلق حتى الشعاب أو الحافة. بلغ الخليج في '+L.limit+' حركات.':L.number===73?'صِل المقاطع بتداخل رمزين، ثم اعكس اللحن إن كان طوله فرديًا.':'حرّك الأذرع لتطابق الرموز عند الأعلى. كل ذراع يحرّك حلقات مترابطة.';
@@ -13,9 +19,9 @@ function authoredView(L,engine,act,play,listen){
  else if(L.number===73){board.className='bells';let clues=document.createElement('div');clues.className='clues';L.fragments.forEach((f,i)=>{let b=button('استمع للمقطع '+(i+1),()=>listen(f,b),'clue');b.dataset.fragment=i;b.innerHTML=`<span>المقطع ${i+1} · استمع</span><b dir="ltr">${f.map(v=>glyph[v]).join(' ')}</b>`;clues.append(b);});board.append(clues,img('bell_archway_4.png','arch'));let row=document.createElement('div');row.className='bellrow';for(let v=1;v<=4;v++){let b=button('جرس '+v,()=>act({type:'ring',value:v}),'bell');b.dataset.bell=v;b.append(img('bell_'+v+'.png'));let t=document.createElement('b');t.textContent=glyph[v];b.append(t);row.append(b);}board.append(row);let input=document.createElement('div');input.id='sequence';input.dir='ltr';board.append(input);let check=button('تحقق من اللحن',()=>act({type:'submit'}),'check');check.id='check';check.textContent='تحقق من اللحن';board.append(check);}
  else {board.className='door';let face=document.createElement('div');face.className='face';face.append(img('temple_rings_base.png','faceart'));let target=document.createElement('div');target.className='target';target.textContent='▼ Ⅰ · ▷ · Ν';face.append(target);for(let r=0;r<3;r++){let ring=document.createElement('div');ring.className='ring';ring.id='ring'+r;for(let i=0;i<6;i++){let t=document.createElement('span');t.textContent=L.runes[r][i];let a=(i*60-90)*Math.PI/180, radius=[42,30,18][r];t.style.left=(50+radius*Math.cos(a))+'%';t.style.top=(50+radius*Math.sin(a))+'%';ring.append(t);}face.append(ring);}board.append(face);let levers=document.createElement('div');levers.className='levers';L.levers.forEach((v,i)=>{let b=button('ذراع '+(i+1),()=>act({type:'pull',value:i}),'lever');b.dataset.lever=i;b.append(img('temple_lever.png'));let t=document.createElement('span');t.textContent=v.map((x,j)=>x?['خارجية','وسطى','داخلية'][j]:'').filter(Boolean).join(' + ');b.append(t);levers.append(b);});board.append(levers);}
  }
- function render(text=''){let s=engine.snapshot();if(L.number===72){let boat=document.querySelector('#boat');boat.style.left=((s.pos%6)*100/6)+'%';boat.style.top=(Math.floor(s.pos/6)*100/7)+'%';info.textContent=`الحركات ${s.moves} / ${L.limit}`;}else if(L.number===73){document.querySelector('#sequence').textContent=Array.from({length:L.length},(_,i)=>glyph[s.input[i]]||'·').join(' ');document.querySelector('#check').disabled=s.input.length!==L.length||s.submitted;info.textContent=`النغمات ${s.input.length} / ${L.length}`;}else{for(let r=0;r<3;r++)document.querySelector('#ring'+r).style.transform=`rotate(${s.offsets[r]*60}deg)`;info.textContent=`السحبات ${s.moves} / ${L.limit}`;}
+ function render(text='',action={}){let s=engine.snapshot();if(L.number===72){let boat=document.querySelector('#boat');const changed=previous!==null&&previous!==s.pos,animate=changed&&action.type==='move'&&motion()&&typeof boat.animate==='function';const before=animate?boat.getBoundingClientRect():null;if(changed||action.type==='reset'||action.type==='restore')stopGlide();boat.style.left=((s.pos%L.cols)*100/L.cols)+'%';boat.style.top=(Math.floor(s.pos/L.cols)*100/L.rows)+'%';if(before){const after=boat.getBoundingClientRect();const dx=(before.left-after.left)/Math.max(1,after.width)*100,dy=(before.top-after.top)/Math.max(1,after.height)*100;const steps=Math.abs(previous%L.cols-s.pos%L.cols)+Math.abs(Math.floor(previous/L.cols)-Math.floor(s.pos/L.cols));glide=boat.animate([{transform:`translate(${dx}%,${dy}%)`},{transform:`translate(${dx*.38}%,${dy*.38}%)`,offset:.48},{transform:'translate(0%,0%)'}],{duration:reefGlideDuration(steps),easing:'cubic-bezier(.36,.04,.22,1)'});}previous=s.pos;info.textContent=`الحركات ${s.moves} / ${L.limit}`;}else if(L.number===73){document.querySelector('#sequence').textContent=Array.from({length:L.length},(_,i)=>glyph[s.input[i]]||'·').join(' ');document.querySelector('#check').disabled=s.input.length!==L.length||s.submitted;info.textContent=`النغمات ${s.input.length} / ${L.length}`;}else{for(let r=0;r<3;r++)document.querySelector('#ring'+r).style.transform=`rotate(${s.offsets[r]*60}deg)`;info.textContent=`السحبات ${s.moves} / ${L.limit}`;}
  root.dataset.state=engine.isSolved()?'success':engine.failed()?'error':'playing';message.textContent=engine.isSolved()?'أحسنت!':engine.failed()?(L.number===73?'اللحن غير مطابق؛ تراجع وعدّل المحاولة.':'نفدت الحركات المتاحة؛ تراجع وجرّب مسارًا آخر.'):text;const hero=document.querySelector('#leader'),src=A+L.leader+'_'+(engine.isSolved()?'success':engine.failed()?'concerned':'welcome')+'.png';if(hero.getAttribute('src')!==src)hero.src=src;}
- build();return {render,dispose(){start=null;control=null;for(const effect of board.getAnimations({subtree:true}))effect.cancel();board.replaceChildren();}};
+ build();return {render,dispose(){start=null;control=null;stopGlide();for(const effect of board.getAnimations({subtree:true}))effect.cancel();board.replaceChildren();}};
 }
   const model=window.Engine;
   const messages=document.getElementById('message');
@@ -45,7 +51,7 @@ function authoredView(L,engine,act,play,listen){
     setState(raw,action,error){
       current=model.snapshot(raw);
       const hint=action.type==='hint';
-      display.render(error||(hint?model.hint(raw):''));
+      display.render(error||(hint?model.hint(raw):''),action);
       messages.dataset.phase=current.won?'success':error||current.failed&&!hint?'error':hint?'hint':'interact';
       if(action.type==='ring'&&audio)audio.play(frequencySequence([frequencies[action.value]]));
     },
