@@ -50,7 +50,7 @@ try:
   # Inspect actual cache response bodies: a shared digest has one body, every path
   # marker has zero bytes. The world test must still mount all original paths.
   report['physicalCache']=page.evaluate("""async()=>{
-   const name=(await caches.keys()).find(n=>n.includes('storage-r04-1')&&n.endsWith('-verified'));
+   const name=(await caches.keys()).find(n=>n.includes('storage-r04-2')&&n.endsWith('-verified'));
    const c=await caches.open(name),keys=await c.keys(),aliases=new Map();let logicalBytes=0,bodyBytes=0,aliasPaths=0;
    for(const req of keys){const hit=await c.match(req),alias=hit.headers.get('x-mindlab-media-key');if(!alias)continue;
     if((await hit.arrayBuffer()).byteLength!==0)throw Error('alias has body');
@@ -63,6 +63,30 @@ try:
   }""")
   assert report['physicalCache']['savedBytes']>0,report['physicalCache']
   print('PHYSICAL_CACHE '+json.dumps(report['physicalCache']),flush=True)
+  # Real worker deletion and re-download: all other world memberships must survive.
+  before=call('storage-overview','library')
+  assert before['status']=='ok' and before['savedBytes']>0,before
+  # Unconfirmed mutation must be rejected even with an in-scope client.
+  refused=call('storage-remove-group','athran')
+  assert refused['status']=='refused',refused
+  other={g:call('library-offline-status',g)['readyFiles'] for g in ['seas','brain']}
+  removed=page.evaluate("""()=>new Promise((resolve,reject)=>{
+   const c=new MessageChannel(),t=setTimeout(()=>reject(Error('remove timeout')),90000);
+   c.port1.onmessage=e=>{clearTimeout(t);c.port1.close();resolve(e.data)};
+   navigator.serviceWorker.controller.postMessage({type:'storage-remove-group',group:'athran',confirmed:true},[c.port2]);
+  })""")
+  assert removed['status']=='ok' and removed['removedPaths']>0 and removed['removedBodies']>0,removed
+  assert removed['overview']['physicalBytes']<before['physicalBytes'],removed
+  for g,n in other.items():assert call('library-offline-status',g)['readyFiles']==n,g
+  s=call('library-offline-status','athran')
+  assert not s['complete'],s
+  for i in range(200):
+   if s['complete']:break
+   prev=s['readyFiles'];s=call('library-offline-batch','athran')
+   assert s['status']=='ok' and s['readyFiles']>prev,s
+  assert s['complete'],s
+  report['storageControl']={'removedPaths':removed['removedPaths'],'removedBodies':removed['removedBodies'],'verifiedBytesFreed':before['physicalBytes']-removed['overview']['physicalBytes'],'otherWorldsPreserved':True,'restored':True,'unconfirmedRefused':True}
+  print('STORAGE_CONTROL '+json.dumps(report['storageControl']),flush=True)
   # No game in these worlds was opened before cutting the server connection.
   close_origin()
   report['worldFailures']={}

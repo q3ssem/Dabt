@@ -37,7 +37,9 @@ export function createVerifiedImporter({baseURL,fetcher=globalThis.fetch.bind(gl
    const mediaKey=Object.hasOwn(ASSET_MIME,ext)?ext+':'+f.bytes+':'+f.sha256:null;
    const prefix='mindlab6-sw-scope:'+encodeURIComponent(base.pathname)+':';
    let names=[];try{names=await cacheStorage.keys()}catch{}
-   for(const name of names.filter(n=>n.endsWith('-verified')&&(n.startsWith(prefix)||(n.startsWith('mindlab6-sw-')&&!n.startsWith('mindlab6-sw-scope:')))).sort((a,b)=>Number(b.startsWith(prefix))-Number(a.startsWith(prefix)))){
+   const scoped=names.filter(n=>n.startsWith(prefix)&&n.endsWith('-verified'));
+   const candidates=scoped.length?scoped:names.filter(n=>n.startsWith('mindlab6-sw-')&&!n.startsWith('mindlab6-sw-scope:')&&n.endsWith('-verified'));
+   for(const name of candidates){
     signal?.throwIfAborted();
     try{let r=await cacheStorage.match(url,{cacheName:name});const alias=r?.headers.get('x-mindlab-media-key');if(alias){if(!mediaKey||alias!==mediaKey)continue;r=await cacheStorage.match(new URL('__mindlab_internal__/media/'+mediaKey,base).href,{cacheName:name});}const b=await checked(r);if(b)return b}catch(e){if(signal?.aborted)throw e;}
    }

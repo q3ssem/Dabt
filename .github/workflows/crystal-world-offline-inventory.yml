@@ -7,6 +7,9 @@ on:
       - TITAN/tools/build-world-offline-manifest.mjs
       - .github/workflows/crystal-world-offline-inventory.yml
       - 03_APPLICATION/content/WORLD_OFFLINE_MANIFEST.json
+      - 03_APPLICATION/ui/offline-library.js
+      - 03_APPLICATION/titan-integration.js
+      - 02_CORE/verified-import.js
 permissions:
   contents: read
 jobs:
