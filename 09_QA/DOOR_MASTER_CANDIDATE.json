@@ -1,0 +1,578 @@
+{
+  "schema": 1,
+  "family": "pz_door",
+  "seed": 472192,
+  "generated": 300000,
+  "eligible": 2282,
+  "method": "exact truth table; all three inscriptions necessary, distinct atoms, no constant rules or simpler single-op equivalents, exact engine replay; difficulty proxy only",
+  "engineAssertions": 228,
+  "stages": [
+    {
+      "stageId": "pz_door-01",
+      "layoutId": "DOOR-MASTER-01",
+      "definition": {
+        "rules": [
+          [
+            "not",
+            [
+              "door",
+              1
+            ]
+          ],
+          [
+            "and",
+            [
+              "ref",
+              2
+            ],
+            [
+              "eq",
+              [
+                "ref",
+                0
+              ],
+              [
+                "door",
+                2
+              ]
+            ]
+          ],
+          [
+            "door",
+            2
+          ]
+        ],
+        "requiredTrue": 1,
+        "doors": 3,
+        "inscriptions": [
+          "الكنز ليس خلف الباب ١",
+          "(النقش الثالث صادق)، و((النقش الأول صادق) و(الكنز خلف الباب ٢) لهما الصدق نفسه) معًا",
+          "الكنز خلف الباب ٢"
+        ]
+      },
+      "metrics": {
+        "score": 40,
+        "passes": [
+          4,
+          4,
+          5
+        ],
+        "pairs": [
+          3,
+          2,
+          2
+        ],
+        "essential": 3,
+        "op": 3,
+        "refs": 2,
+        "depth": 2,
+        "cycle": false
+      },
+      "classic": {
+        "score": 22.8,
+        "essential": 2
+      }
+    },
+    {
+      "stageId": "pz_door-02",
+      "layoutId": "DOOR-MASTER-02",
+      "definition": {
+        "rules": [
+          [
+            "not",
+            [
+              "door",
+              1
+            ]
+          ],
+          [
+            "not",
+            [
+              "ref",
+              2
+            ]
+          ],
+          [
+            "and",
+            [
+              "not",
+              [
+                "ref",
+                0
+              ]
+            ],
+            [
+              "door",
+              1
+            ]
+          ]
+        ],
+        "requiredTrue": 1,
+        "doors": 3,
+        "inscriptions": [
+          "الكنز ليس خلف الباب ١",
+          "النقش الثالث كاذب",
+          "(النقش الأول كاذب)، و(الكنز خلف الباب ١) معًا"
+        ]
+      },
+      "metrics": {
+        "score": 42,
+        "passes": [
+          4,
+          6,
+          6
+        ],
+        "pairs": [
+          3,
+          3,
+          2
+        ],
+        "essential": 3,
+        "op": 4,
+        "refs": 2,
+        "depth": 2,
+        "cycle": false
+      },
+      "classic": {
+        "score": 35.6,
+        "essential": 3
+      }
+    },
+    {
+      "stageId": "pz_door-06",
+      "layoutId": "DOOR-MASTER-03",
+      "definition": {
+        "rules": [
+          [
+            "eq",
+            [
+              "xor",
+              [
+                "ref",
+                2
+              ],
+              [
+                "door",
+                1
+              ]
+            ],
+            [
+              "ref",
+              1
+            ]
+          ],
+          [
+            "not",
+            [
+              "door",
+              3
+            ]
+          ],
+          [
+            "ref",
+            0
+          ]
+        ],
+        "requiredTrue": 1,
+        "doors": 3,
+        "inscriptions": [
+          "(واحد فقط من العبارتين صحيح: (النقش الثالث صادق) أو (الكنز خلف الباب ١)) و(النقش الثاني صادق) لهما الصدق نفسه",
+          "الكنز ليس خلف الباب ٣",
+          "النقش الأول صادق"
+        ]
+      },
+      "metrics": {
+        "score": 43.9,
+        "passes": [
+          6,
+          4,
+          3
+        ],
+        "pairs": [
+          2,
+          2,
+          3
+        ],
+        "essential": 3,
+        "op": 3,
+        "refs": 3,
+        "depth": 2,
+        "cycle": true
+      },
+      "classic": {
+        "score": 36.5,
+        "essential": 3
+      }
+    },
+    {
+      "stageId": "pz_door-11",
+      "layoutId": "DOOR-MASTER-04",
+      "definition": {
+        "rules": [
+          [
+            "not",
+            [
+              "ref",
+              1
+            ]
+          ],
+          [
+            "and",
+            [
+              "eq",
+              [
+                "door",
+                3
+              ],
+              [
+                "ref",
+                2
+              ]
+            ],
+            [
+              "and",
+              [
+                "ref",
+                0
+              ],
+              [
+                "door",
+                1
+              ]
+            ]
+          ],
+          [
+            "xor",
+            [
+              "not",
+              [
+                "door",
+                3
+              ]
+            ],
+            [
+              "and",
+              [
+                "door",
+                1
+              ],
+              [
+                "ref",
+                0
+              ]
+            ]
+          ]
+        ],
+        "requiredTrue": 1,
+        "doors": 3,
+        "inscriptions": [
+          "النقش الثاني كاذب",
+          "((الكنز خلف الباب ٣) و(النقش الثالث صادق) لهما الصدق نفسه)، و((النقش الأول صادق)، و(الكنز خلف الباب ١) معًا) معًا",
+          "واحد فقط من العبارتين صحيح: (الكنز ليس خلف الباب ٣) أو ((الكنز خلف الباب ١)، و(النقش الأول صادق) معًا)"
+        ]
+      },
+      "metrics": {
+        "score": 50.1,
+        "passes": [
+          6,
+          5,
+          5
+        ],
+        "pairs": [
+          3,
+          3,
+          2
+        ],
+        "essential": 3,
+        "op": 7,
+        "refs": 4,
+        "depth": 2,
+        "cycle": true
+      },
+      "classic": {
+        "score": 49.9,
+        "essential": 3
+      }
+    },
+    {
+      "stageId": "pz_door:R02:12",
+      "layoutId": "DOOR-MASTER-05",
+      "definition": {
+        "rules": [
+          [
+            "xor",
+            [
+              "and",
+              [
+                "ref",
+                2
+              ],
+              [
+                "door",
+                3
+              ]
+            ],
+            [
+              "ref",
+              1
+            ]
+          ],
+          [
+            "eq",
+            [
+              "ref",
+              0
+            ],
+            [
+              "eq",
+              [
+                "door",
+                3
+              ],
+              [
+                "ref",
+                2
+              ]
+            ]
+          ],
+          [
+            "xor",
+            [
+              "xor",
+              [
+                "ref",
+                0
+              ],
+              [
+                "door",
+                2
+              ]
+            ],
+            [
+              "ref",
+              1
+            ]
+          ]
+        ],
+        "requiredTrue": 2,
+        "doors": 3,
+        "inscriptions": [
+          "واحد فقط من العبارتين صحيح: ((النقش الثالث صادق)، و(الكنز خلف الباب ٣) معًا) أو (النقش الثاني صادق)",
+          "(النقش الأول صادق) و((الكنز خلف الباب ٣) و(النقش الثالث صادق) لهما الصدق نفسه) لهما الصدق نفسه",
+          "واحد فقط من العبارتين صحيح: (واحد فقط من العبارتين صحيح: (النقش الأول صادق) أو (الكنز خلف الباب ٢)) أو (النقش الثاني صادق)"
+        ]
+      },
+      "metrics": {
+        "score": 51.1,
+        "passes": [
+          5,
+          6,
+          6
+        ],
+        "pairs": [
+          3,
+          4,
+          2
+        ],
+        "essential": 3,
+        "op": 6,
+        "refs": 6,
+        "depth": 2,
+        "cycle": true
+      },
+      "classic": {
+        "score": 42.6,
+        "essential": 3
+      }
+    },
+    {
+      "stageId": "pz_door:R02:13",
+      "layoutId": "DOOR-MASTER-06",
+      "definition": {
+        "rules": [
+          [
+            "and",
+            [
+              "door",
+              3
+            ],
+            [
+              "xor",
+              [
+                "ref",
+                1
+              ],
+              [
+                "ref",
+                2
+              ]
+            ]
+          ],
+          [
+            "eq",
+            [
+              "ref",
+              0
+            ],
+            [
+              "and",
+              [
+                "ref",
+                2
+              ],
+              [
+                "door",
+                1
+              ]
+            ]
+          ],
+          [
+            "and",
+            [
+              "eq",
+              [
+                "ref",
+                1
+              ],
+              [
+                "door",
+                3
+              ]
+            ],
+            [
+              "eq",
+              [
+                "door",
+                2
+              ],
+              [
+                "ref",
+                0
+              ]
+            ]
+          ]
+        ],
+        "requiredTrue": 2,
+        "doors": 3,
+        "inscriptions": [
+          "(الكنز خلف الباب ٣)، و(واحد فقط من العبارتين صحيح: (النقش الثاني صادق) أو (النقش الثالث صادق)) معًا",
+          "(النقش الأول صادق) و((النقش الثالث صادق)، و(الكنز خلف الباب ١) معًا) لهما الصدق نفسه",
+          "((النقش الثاني صادق) و(الكنز خلف الباب ٣) لهما الصدق نفسه)، و((الكنز خلف الباب ٢) و(النقش الأول صادق) لهما الصدق نفسه) معًا"
+        ]
+      },
+      "metrics": {
+        "score": 51.3,
+        "passes": [
+          5,
+          4,
+          5
+        ],
+        "pairs": [
+          2,
+          2,
+          3
+        ],
+        "essential": 3,
+        "op": 7,
+        "refs": 6,
+        "depth": 2,
+        "cycle": true
+      },
+      "classic": {
+        "score": 41.4,
+        "essential": 3
+      }
+    },
+    {
+      "stageId": "pz_door-20",
+      "layoutId": "DOOR-MASTER-07",
+      "definition": {
+        "rules": [
+          [
+            "eq",
+            [
+              "door",
+              1
+            ],
+            [
+              "and",
+              [
+                "ref",
+                2
+              ],
+              [
+                "ref",
+                1
+              ]
+            ]
+          ],
+          [
+            "eq",
+            [
+              "ref",
+              0
+            ],
+            [
+              "eq",
+              [
+                "ref",
+                2
+              ],
+              [
+                "door",
+                3
+              ]
+            ]
+          ],
+          [
+            "eq",
+            [
+              "and",
+              [
+                "door",
+                1
+              ],
+              [
+                "ref",
+                0
+              ]
+            ],
+            [
+              "door",
+              2
+            ]
+          ]
+        ],
+        "requiredTrue": 2,
+        "doors": 3,
+        "inscriptions": [
+          "(الكنز خلف الباب ١) و((النقش الثالث صادق)، و(النقش الثاني صادق) معًا) لهما الصدق نفسه",
+          "(النقش الأول صادق) و((النقش الثالث صادق) و(الكنز خلف الباب ٣) لهما الصدق نفسه) لهما الصدق نفسه",
+          "((الكنز خلف الباب ١)، و(النقش الأول صادق) معًا) و(الكنز خلف الباب ٢) لهما الصدق نفسه"
+        ]
+      },
+      "metrics": {
+        "score": 54.2,
+        "passes": [
+          6,
+          6,
+          5
+        ],
+        "pairs": [
+          3,
+          3,
+          3
+        ],
+        "essential": 3,
+        "op": 6,
+        "refs": 5,
+        "depth": 2,
+        "cycle": true
+      },
+      "classic": {
+        "score": 49,
+        "essential": 3
+      }
+    }
+  ]
+}
