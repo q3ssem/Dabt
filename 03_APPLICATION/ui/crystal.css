@@ -185,3 +185,6 @@ html[data-contrast=high] .cr-puzzle-row :is(.cr-icon,.cr-row-status){color:#1616
 html[data-contrast=high] .cr-puzzle-card{border-color:#333}
 html[data-contrast=high] .cr-puzzle-card :is(.cr-icon,.cr-card-state),html[data-contrast=high] .cr-shell[data-cr-view=landing] a.puzzle>.cr-icon{color:#161616}
 @media(min-width:600px){.cr-shell:not(.playing-puzzle) #screen>.cr-puzzle-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+.cr-stage-count{font-size:calc(12px * var(--ml-text-scale,1));color:var(--cr-muted)}
+.cr-catalog-group{margin-block:18px}.cr-catalog-group h3{display:flex;justify-content:space-between;align-items:center;font-size:calc(16px * var(--ml-text-scale,1));margin:0 0 8px;color:inherit}.cr-puzzle-grid[data-section=stage_movement] .cr-puzzle-icon{color:var(--cr-sea)}.cr-puzzle-grid[data-section=stage_engineering] .cr-puzzle-icon{color:var(--cr-brain)}.cr-puzzle-grid[data-section=stage_spatial] .cr-puzzle-icon{color:var(--cr-progress)}

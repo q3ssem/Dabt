@@ -842,39 +842,64 @@
   ],
   "sections": [
     {
+      "id": "stage_logic",
+      "title": "تحديات المنطق",
+      "puzzleIds": [
+        "pz_lock",
+        "pz_binary",
+        "pz_door"
+      ],
+      "visibility": "normal",
+      "classificationStatus": "owner-stage-classification"
+    },
+    {
+      "id": "stage_movement",
+      "title": "تحديات الحركة",
+      "puzzleIds": [
+        "pz_rush",
+        "pz_river",
+        "pz_soko",
+        "pz_ice"
+      ],
+      "visibility": "normal",
+      "classificationStatus": "owner-stage-classification"
+    },
+    {
+      "id": "stage_engineering",
+      "title": "تحديات التوصيل والهندسة",
+      "puzzleIds": [
+        "pz_pipe",
+        "pz_laser",
+        "pz_flow",
+        "pz_pvalve"
+      ],
+      "visibility": "normal",
+      "classificationStatus": "owner-stage-classification"
+    },
+    {
+      "id": "stage_spatial",
+      "title": "تحديات الأشكال والمسارات",
+      "puzzleIds": [
+        "pz_tan",
+        "pz_untangle",
+        "pz_stroke"
+      ],
+      "visibility": "normal",
+      "classificationStatus": "owner-stage-classification"
+    },
+    {
       "id": "logic",
       "title": "منطق وأرقام",
       "puzzleIds": [
         "pz_rid",
-        "pz_lock",
         "pz_grid",
         "pz_sudo",
         "pz_tent",
-        "pz_binary",
         "pz_lights",
-        "pz_door",
         "pz_scale"
       ],
       "visibility": "normal",
       "classificationStatus": "legacy membership recovered; scale assigned provisionally"
-    },
-    {
-      "id": "movement",
-      "title": "حركة ومسارات",
-      "puzzleIds": [
-        "pz_river",
-        "pz_rush",
-        "pz_pipe",
-        "pz_laser",
-        "pz_soko",
-        "pz_flow",
-        "pz_tan",
-        "pz_untangle",
-        "pz_stroke",
-        "pz_ice"
-      ],
-      "visibility": "normal",
-      "classificationStatus": "legacy membership recovered"
     },
     {
       "id": "pirate",
@@ -932,7 +957,6 @@
         "pz_peng",
         "pz_pmaze",
         "pz_pcrypt",
-        "pz_pvalve",
         "pz_plast",
         "pz_pdragon",
         "pz_phall",
