@@ -27,14 +27,21 @@ with sync_playwright() as p:
         page.wait_for_function("document.querySelector('.runtime-mount')?.children.length>0")
         assert 'تعذر فتح اللغز' not in page.locator('.runtime-mount').inner_text(),link
     page.goto(url+'NEUROGENESIS/index.html')
-    expect(page.locator('a.game')).to_have_count(19)
+    expect(page.locator('a.game:not(.classic)')).to_have_count(19)  # NEUROGENESIS 16 + 3 research
+    expect(page.locator('a.game.classic')).to_have_count(40)  # R03 CLASSIC BRAIN TRAINING (42, two historically hidden)
     page.screenshot(path=str(out/'brain.png'))
-    brain=page.locator('a.game').evaluate_all('els=>els.map(e=>e.href)')
+    brain=page.locator('a.game:not(.classic)').evaluate_all('els=>els.map(e=>e.href)')
+    classic=page.locator('a.game.classic').evaluate_all('els=>els.map(e=>e.href)')
     for link in brain:
         page.goto(link)
         expected=link.split('game=')[1]
         expect(page.locator('#game')).to_have_value(expected)
         expect(page.locator('#round')).not_to_be_empty()
+    # CLASSIC BRAIN TRAINING: each card opens its original game (the original app's own runner)
+    for link in classic:
+        page.goto(link)
+        expect(page.locator('#play')).to_be_visible(timeout=10000)
+        expect(page.locator('#play #go, #play #stage *').first).to_be_visible(timeout=10000)
     # Owner regression cases: real routes, actual in-app hash transitions.
     page.goto(url+'03_APPLICATION/index.html#puzzle/pz_rush')
     expect(page.locator('.runtime-sound')).to_be_visible()

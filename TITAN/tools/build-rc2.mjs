@@ -8,7 +8,7 @@ import {join,dirname} from 'node:path';
 import {retirementSet} from './retire-output-code.mjs';
 const root=new URL('../../',import.meta.url).pathname,out=process.argv[2];
 if(!out||existsSync(out))throw Error('usage: build-rc2.mjs <new-output-dir> (must not exist)');
-const ALLOW=['index.html','sw.js','preview-manifest.json','vercel.json','02_CORE/','03_APPLICATION/','04_PUZZLES/','NEUROGENESIS/','SEVEN_SEAS/','ATHRAN/','ATHRAN_LOCK/workshops/'];
+const ALLOW=['index.html','sw.js','preview-manifest.json','vercel.json','02_CORE/','03_APPLICATION/','04_PUZZLES/','NEUROGENESIS/','LEGACY_NEURO/','SEVEN_SEAS/','ATHRAN/','ATHRAN_LOCK/workshops/'];
 const BLOCK=/(^|\/)(09_QA|09_PREVIEW_QA|preview-qa|TITAN|\.github)(\/|$)|^ATHRAN\/qa\/|(^|\/)\.[^/]+$/;
 // MINDLAB VI: developer notes and tooling scripts never ship (README/notes *.md, *.py helpers)
 const DEV_ONLY=/\.(md|py)$/i;

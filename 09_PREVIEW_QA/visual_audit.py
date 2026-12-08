@@ -75,7 +75,7 @@ with sync_playwright() as p:
   page.locator('#back').tap()
   expect(page.locator('#runtime .puzzle-runtime')).to_have_count(0)
  page.goto(url+'NEUROGENESIS/index.html')
- links=page.locator('a.game').evaluate_all('els=>els.map(e=>e.href)')
+ links=page.locator('a.game:not(.classic)').evaluate_all('els=>els.map(e=>e.href)')
  assert len(links)==19
  for link in links:
   page.goto(link)

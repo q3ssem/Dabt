@@ -14,7 +14,7 @@ with sync_playwright() as p:
     errors = []
     page.on('pageerror', lambda e: errors.append(str(e)))
     page.goto(base + 'index.html')
-    links = [h.replace('./', '') for h in page.locator('a.game').evaluate_all('els=>els.map(e=>e.getAttribute("href"))')]
+    links = [h.replace('./', '') for h in page.locator('a.game:not(.classic)').evaluate_all('els=>els.map(e=>e.getAttribute("href"))')]
     assert len(links) == 19, links
     for link in links:
         gid = link.split('game=')[1]
