@@ -1,0 +1,2045 @@
+{
+  "schema": 1,
+  "family": "pz_tan",
+  "seed": 829174,
+  "generated": 3200,
+  "eligible": 21,
+  "method": "exact cover using MRV on free cells and group multiplicities; geometrically identical pieces interchangeable; unique cover not counting identical-piece swaps; first-solution nodes, dead branches and placement count as difficulty proxy; actual engine replay",
+  "engineAssertions": 114,
+  "stages": [
+    {
+      "stageId": "pz_tan:R02:01",
+      "layoutId": "TAN-MASTER-01",
+      "definition": {
+        "id": "pz_tan",
+        "levelId": "R02-01",
+        "name": "تانغرام المربعات",
+        "leaderName": "ورد",
+        "leader": "ward_full.png",
+        "n": 7,
+        "region": [
+          0,
+          1,
+          3,
+          4,
+          5,
+          7,
+          10,
+          11,
+          12,
+          13,
+          14,
+          17,
+          18,
+          19,
+          21,
+          22,
+          23,
+          24,
+          25,
+          27,
+          28,
+          29,
+          32,
+          33,
+          34,
+          36,
+          37,
+          41,
+          42,
+          43,
+          44
+        ],
+        "pieces": [
+          [
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              1
+            ]
+          ],
+          [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              1
+            ]
+          ],
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          [
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ]
+          ]
+        ],
+        "rule": "غطِّ التجويف بكل القطع الثماني دون تداخل. اختر القطعة أو اسحبها؛ دوّرها أو اقلبها عند الحاجة."
+      },
+      "metrics": {
+        "score": 52.75,
+        "firstNodes": 20,
+        "firstDead": 10,
+        "placements": 155,
+        "uniqueGeometricCover": true,
+        "flips": 2,
+        "searchNodes": 60
+      },
+      "classic": {
+        "score": 47.14,
+        "firstNodes": 21,
+        "solutionsFound": 1,
+        "cut": false
+      },
+      "qaActions": [
+        {
+          "type": "source",
+          "command": {
+            "type": "place",
+            "i": 1,
+            "at": 0
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "rotate",
+            "i": 7
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "place",
+            "i": 7,
+            "at": 27
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "place",
+            "i": 2,
+            "at": 14
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "rotate",
+            "i": 6
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "rotate",
+            "i": 6
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "rotate",
+            "i": 6
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "place",
+            "i": 6,
+            "at": 28
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "flip",
+            "i": 4
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "place",
+            "i": 4,
+            "at": 35
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "place",
+            "i": 3,
+            "at": 17
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "place",
+            "i": 5,
+            "at": 3
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "flip",
+            "i": 0
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "place",
+            "i": 0,
+            "at": 4
+          }
+        }
+      ]
+    },
+    {
+      "stageId": "pz_tan:R02:02",
+      "layoutId": "TAN-MASTER-02",
+      "definition": {
+        "id": "pz_tan",
+        "levelId": "R02-02",
+        "name": "تانغرام المربعات",
+        "leaderName": "ورد",
+        "leader": "ward_full.png",
+        "n": 7,
+        "region": [
+          4,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          23,
+          25,
+          26,
+          28,
+          29,
+          30,
+          31,
+          33,
+          36,
+          37,
+          38,
+          39,
+          40,
+          43,
+          44,
+          47,
+          48
+        ],
+        "pieces": [
+          [
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              1
+            ]
+          ],
+          [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              1
+            ]
+          ],
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          [
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ]
+          ]
+        ],
+        "rule": "غطِّ التجويف بكل القطع الثماني دون تداخل. اختر القطعة أو اسحبها؛ دوّرها أو اقلبها عند الحاجة."
+      },
+      "metrics": {
+        "score": 55.89,
+        "firstNodes": 26,
+        "firstDead": 10,
+        "placements": 163,
+        "uniqueGeometricCover": true,
+        "flips": 2,
+        "searchNodes": 46
+      },
+      "classic": {
+        "score": 34.24,
+        "firstNodes": 11,
+        "solutionsFound": 2,
+        "cut": false
+      },
+      "qaActions": [
+        {
+          "type": "source",
+          "command": {
+            "type": "rotate",
+            "i": 1
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "rotate",
+            "i": 1
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "place",
+            "i": 1,
+            "at": 5
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "rotate",
+            "i": 6
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "place",
+            "i": 6,
+            "at": 40
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "rotate",
+            "i": 3
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "rotate",
+            "i": 3
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "place",
+            "i": 3,
+            "at": 17
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "flip",
+            "i": 2
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "place",
+            "i": 2,
+            "at": 2
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "place",
+            "i": 5,
+            "at": 7
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "rotate",
+            "i": 7
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "place",
+            "i": 7,
+            "at": 16
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "flip",
+            "i": 4
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "rotate",
+            "i": 4
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "rotate",
+            "i": 4
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "rotate",
+            "i": 4
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "place",
+            "i": 4,
+            "at": 28
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "rotate",
+            "i": 0
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "place",
+            "i": 0,
+            "at": 30
+          }
+        }
+      ]
+    },
+    {
+      "stageId": "pz_tan:R02:03",
+      "layoutId": "TAN-MASTER-03",
+      "definition": {
+        "id": "pz_tan",
+        "levelId": "R02-03",
+        "name": "تانغرام المربعات",
+        "leaderName": "ورد",
+        "leader": "ward_full.png",
+        "n": 7,
+        "region": [
+          0,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          17,
+          18,
+          19,
+          23,
+          24,
+          25,
+          31,
+          32,
+          38,
+          39,
+          40,
+          41,
+          44,
+          45,
+          46,
+          47
+        ],
+        "pieces": [
+          [
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              1
+            ]
+          ],
+          [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              1
+            ]
+          ],
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          [
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ]
+          ]
+        ],
+        "rule": "غطِّ التجويف بكل القطع الثماني دون تداخل. اختر القطعة أو اسحبها؛ دوّرها أو اقلبها عند الحاجة."
+      },
+      "metrics": {
+        "score": 60.47,
+        "firstNodes": 23,
+        "firstDead": 11,
+        "placements": 235,
+        "uniqueGeometricCover": true,
+        "flips": 3,
+        "searchNodes": 217
+      },
+      "classic": {
+        "score": 38.13,
+        "firstNodes": 12,
+        "solutionsFound": 1,
+        "cut": false
+      },
+      "qaActions": [
+        {
+          "type": "source",
+          "command": {
+            "type": "flip",
+            "i": 2
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "rotate",
+            "i": 2
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "place",
+            "i": 2,
+            "at": 0
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "flip",
+            "i": 0
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "rotate",
+            "i": 0
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "rotate",
+            "i": 0
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "rotate",
+            "i": 0
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "place",
+            "i": 0,
+            "at": 1
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "place",
+            "i": 1,
+            "at": 40
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "rotate",
+            "i": 3
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "rotate",
+            "i": 3
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "place",
+            "i": 3,
+            "at": 3
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "rotate",
+            "i": 6
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "rotate",
+            "i": 6
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "rotate",
+            "i": 6
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "place",
+            "i": 6,
+            "at": 5
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "flip",
+            "i": 4
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "place",
+            "i": 4,
+            "at": 16
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "place",
+            "i": 7,
+            "at": 44
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "place",
+            "i": 5,
+            "at": 31
+          }
+        }
+      ]
+    },
+    {
+      "stageId": "pz_tan:R02:04",
+      "layoutId": "TAN-MASTER-04",
+      "definition": {
+        "id": "pz_tan",
+        "levelId": "R02-04",
+        "name": "تانغرام المربعات",
+        "leaderName": "ورد",
+        "leader": "ward_full.png",
+        "n": 7,
+        "region": [
+          0,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          17,
+          18,
+          21,
+          23,
+          24,
+          25,
+          26,
+          29,
+          30,
+          31,
+          32,
+          33,
+          36,
+          37,
+          40,
+          41,
+          42,
+          43,
+          46,
+          47,
+          48
+        ],
+        "pieces": [
+          [
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              1
+            ]
+          ],
+          [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              1
+            ]
+          ],
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          [
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ]
+          ]
+        ],
+        "rule": "غطِّ التجويف بكل القطع الثماني دون تداخل. اختر القطعة أو اسحبها؛ دوّرها أو اقلبها عند الحاجة."
+      },
+      "metrics": {
+        "score": 65,
+        "firstNodes": 48,
+        "firstDead": 20,
+        "placements": 167,
+        "uniqueGeometricCover": true,
+        "flips": 2,
+        "searchNodes": 62
+      },
+      "classic": {
+        "score": 41.59,
+        "firstNodes": 16,
+        "solutionsFound": 2,
+        "cut": false
+      },
+      "qaActions": [
+        {
+          "type": "source",
+          "command": {
+            "type": "place",
+            "i": 7,
+            "at": 11
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "place",
+            "i": 1,
+            "at": 14
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "place",
+            "i": 2,
+            "at": 0
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "flip",
+            "i": 0
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "place",
+            "i": 0,
+            "at": 28
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "flip",
+            "i": 4
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "place",
+            "i": 4,
+            "at": 39
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "place",
+            "i": 3,
+            "at": 10
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "rotate",
+            "i": 6
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "rotate",
+            "i": 6
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "rotate",
+            "i": 6
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "place",
+            "i": 6,
+            "at": 32
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "place",
+            "i": 5,
+            "at": 23
+          }
+        }
+      ]
+    },
+    {
+      "stageId": "pz_tan:SO3:07",
+      "layoutId": "TAN-MASTER-05",
+      "definition": {
+        "id": "pz_tan",
+        "levelId": "SO3-07",
+        "name": "تانغرام المربعات",
+        "leaderName": "ورد",
+        "leader": "ward_full.png",
+        "n": 7,
+        "region": [
+          1,
+          4,
+          5,
+          6,
+          8,
+          9,
+          10,
+          12,
+          13,
+          15,
+          16,
+          17,
+          18,
+          19,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          31,
+          32,
+          33,
+          34,
+          38,
+          39,
+          40,
+          41,
+          44,
+          45,
+          46
+        ],
+        "pieces": [
+          [
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              1
+            ]
+          ],
+          [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              1
+            ]
+          ],
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          [
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ]
+          ]
+        ],
+        "rule": "غطِّ التجويف بكل القطع الثماني دون تداخل. اختر القطعة أو اسحبها؛ دوّرها أو اقلبها عند الحاجة."
+      },
+      "metrics": {
+        "score": 99.08,
+        "firstNodes": 278,
+        "firstDead": 143,
+        "placements": 276,
+        "uniqueGeometricCover": true,
+        "flips": 1,
+        "searchNodes": 284
+      },
+      "classic": {
+        "score": 97.58,
+        "firstNodes": 126,
+        "solutionsFound": 2,
+        "cut": false
+      },
+      "qaActions": [
+        {
+          "type": "source",
+          "command": {
+            "type": "place",
+            "i": 7,
+            "at": 4
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "rotate",
+            "i": 3
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "place",
+            "i": 3,
+            "at": 11
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "place",
+            "i": 2,
+            "at": 1
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "rotate",
+            "i": 1
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "rotate",
+            "i": 1
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "place",
+            "i": 1,
+            "at": 14
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "rotate",
+            "i": 4
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "rotate",
+            "i": 4
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "rotate",
+            "i": 4
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "place",
+            "i": 4,
+            "at": 30
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "rotate",
+            "i": 6
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "rotate",
+            "i": 6
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "place",
+            "i": 6,
+            "at": 39
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "place",
+            "i": 5,
+            "at": 16
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "flip",
+            "i": 0
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "rotate",
+            "i": 0
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "rotate",
+            "i": 0
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "rotate",
+            "i": 0
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "place",
+            "i": 0,
+            "at": 25
+          }
+        }
+      ]
+    },
+    {
+      "stageId": "pz_tan:SO3:20",
+      "layoutId": "TAN-MASTER-06",
+      "definition": {
+        "id": "pz_tan",
+        "levelId": "L01",
+        "name": "تانغرام المربعات",
+        "leaderName": "ورد",
+        "leader": "ward_full.png",
+        "n": 7,
+        "region": [
+          1,
+          2,
+          5,
+          8,
+          11,
+          12,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          36,
+          38,
+          39,
+          40,
+          47
+        ],
+        "pieces": [
+          [
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              1
+            ]
+          ],
+          [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              1
+            ]
+          ],
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          [
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ]
+          ]
+        ],
+        "rule": "غطِّ التجويف بكل القطع الثماني دون تداخل. اختر القطعة أو اسحبها؛ دوّرها أو اقلبها عند الحاجة."
+      },
+      "metrics": {
+        "score": 101.95,
+        "firstNodes": 361,
+        "firstDead": 171,
+        "placements": 269,
+        "uniqueGeometricCover": true,
+        "flips": 2,
+        "searchNodes": 606
+      },
+      "classic": {
+        "score": 57.53,
+        "firstNodes": 17,
+        "solutionsFound": 2,
+        "cut": false
+      },
+      "qaActions": [
+        {
+          "type": "source",
+          "command": {
+            "type": "place",
+            "i": 1,
+            "at": 1
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "rotate",
+            "i": 3
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "rotate",
+            "i": 3
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "rotate",
+            "i": 3
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "place",
+            "i": 3,
+            "at": 3
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "flip",
+            "i": 2
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "rotate",
+            "i": 2
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "rotate",
+            "i": 2
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "rotate",
+            "i": 2
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "place",
+            "i": 2,
+            "at": 19
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "rotate",
+            "i": 7
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "place",
+            "i": 7,
+            "at": 33
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "flip",
+            "i": 0
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "rotate",
+            "i": 0
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "place",
+            "i": 0,
+            "at": 21
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "rotate",
+            "i": 6
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "rotate",
+            "i": 6
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "rotate",
+            "i": 6
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "place",
+            "i": 6,
+            "at": 14
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "place",
+            "i": 4,
+            "at": 16
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "place",
+            "i": 5,
+            "at": 31
+          }
+        }
+      ]
+    }
+  ]
+}
