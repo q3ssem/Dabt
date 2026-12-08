@@ -7,13 +7,33 @@
 const hex=b=>Array.from(new Uint8Array(b),x=>x.toString(16).padStart(2,'0')).join('');
 const SPEC=/(\b(?:import|export)\s*[{*\w$][^'"`;]*?\bfrom\s*)(['"])([^'"]+)\2|((?:^|[;\n}])\s*import\s*)(['"])([^'"\n]+)\5|(\bimport\(\s*)(['"])([^'"]+)\8(\s*\))/g;
 const moduleCache=new Map();// key: path@sha256 -> Promise<blobURL>; one evaluation per verified file
-export function createVerifiedImporter({baseURL,fetcher=globalThis.fetch.bind(globalThis),crypto=globalThis.crypto}){
+export function createVerifiedImporter({baseURL,fetcher=globalThis.fetch.bind(globalThis),crypto=globalThis.crypto,cacheStorage=globalThis.caches,isOffline=()=>globalThis.navigator?.onLine===false}){
  const base=new URL(baseURL,location.href);
  async function bytesOf(f,signal){
-  const r=await fetcher(new URL(f.path,base).href,{signal,cache:'no-cache',credentials:'same-origin'});
+  const url=new URL(f.path,base).href;
+  const checked=async r=>{
+   signal?.throwIfAborted();
+   if(!r?.ok)return null;
+   const b=new Uint8Array(await r.arrayBuffer());
+   signal?.throwIfAborted();
+   const valid=b.byteLength===f.bytes&&hex(await crypto.subtle.digest('SHA-256',b))===f.sha256;
+   signal?.throwIfAborted();
+   return valid?b:null;
+  };
+  // Native offline fetch may fail before reaching the controlling worker.
+  // Existing verified caches are only candidates: check pinned digest again.
+  const offline=isOffline();
+  if(offline&&cacheStorage){
+   let names=[];try{names=await cacheStorage.keys()}catch{}
+   for(const name of names.filter(n=>n.startsWith('mindlab6-sw-')&&n.endsWith('-verified'))){
+    signal?.throwIfAborted();
+    try{const b=await checked(await cacheStorage.match(url,{cacheName:name}));if(b)return b}catch(e){if(signal?.aborted)throw e;}
+   }
+  }
+  const r=await fetcher(url,{signal,cache:offline?'default':'no-cache',credentials:'same-origin'});
   if(!r.ok)throw Error('package file unavailable: '+f.path);
-  const b=new Uint8Array(await r.arrayBuffer());
-  if(b.byteLength!==f.bytes||hex(await crypto.subtle.digest('SHA-256',b))!==f.sha256)throw Error('package integrity failure: '+f.path);
+  const b=await checked(r);
+  if(!b)throw Error('package integrity failure: '+f.path);
   return b;
  }
  async function load(pkg,{signal}={}){

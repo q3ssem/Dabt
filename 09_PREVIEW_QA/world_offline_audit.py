@@ -45,38 +45,59 @@ try:
    print('WORLD_DOWNLOAD '+json.dumps({'group':group,**report['downloads'][group]}),flush=True)
   # No game in these worlds was opened before cutting the server connection.
   close_origin()
-  page.goto(url+'SEVEN_SEAS/07_LAB/seven-seas-host/index.html')
-  buttons=page.locator('[data-station]')
-  expect(buttons).to_have_count(21,timeout=20000)
-  ids=buttons.evaluate_all('els=>els.map(e=>e.dataset.station)')
-  for sid in ids:
-   b=page.locator('[data-station="'+sid+'"]');b.evaluate("e=>e.closest('details').open=true");b.tap()
-   expect(page.locator('#runtime .puzzle-runtime')).to_have_count(1,timeout=15000)
-   report['routes'].append({'world':'seas','id':sid})
-   page.locator('#back').tap();expect(page.locator('#runtime .puzzle-runtime')).to_have_count(0)
-  page.goto(url+'NEUROGENESIS/index.html')
-  expect(page.locator('a.game:not(.classic)')).to_have_count(19)
-  brain_links=page.locator('a.game:not(.classic)').evaluate_all('els=>els.map(e=>e.href)')
-  classic_links=page.locator('a.game.classic').evaluate_all('els=>els.map(e=>e.href)')
-  for link in brain_links:
-   page.goto(link);gid=link.split('game=')[1]
-   expect(page.locator('#game')).to_have_value(gid)
-   expect(page.locator('#round')).not_to_be_empty()
-   report['routes'].append({'world':'brain','id':gid})
-  for link in classic_links:
-   page.goto(link);gid=link.split('game=')[1]
-   expect(page.locator('#play')).to_be_visible(timeout=15000)
-   report['routes'].append({'world':'classic','id':gid})
-  page.goto(url+'ATHRAN/regenesis/index.html')
-  stations=page.locator('[data-station]:not(:disabled)')
-  expect(stations.first).to_be_visible(timeout=15000)
-  ids=stations.evaluate_all('els=>els.map(e=>e.dataset.station)')
-  assert len(ids)==23,ids
-  for sid in ids:
-   page.locator('[data-station="'+sid+'"]').tap()
-   expect(page.locator('#runtime .puzzle-runtime')).to_have_count(1,timeout=15000)
-   report['routes'].append({'world':'athran','id':sid})
-   page.locator('#close').tap();expect(page.locator('#list')).to_be_visible()
+  report['worldFailures']={}
+  try:
+   page.goto(url+'SEVEN_SEAS/07_LAB/seven-seas-host/index.html')
+   buttons=page.locator('[data-station]')
+   expect(buttons).to_have_count(21,timeout=20000)
+   ids=buttons.evaluate_all('els=>els.map(e=>e.dataset.station)')
+   for sid in ids:
+    b=page.locator('[data-station="'+sid+'"]');b.evaluate("e=>e.closest('details').open=true");b.tap()
+    expect(page.locator('#runtime .puzzle-runtime')).to_have_count(1,timeout=15000)
+    report['routes'].append({'world':'seas','id':sid})
+    page.locator('#back').tap();expect(page.locator('#runtime .puzzle-runtime')).to_have_count(0)
+  except Exception as e:
+   report['worldFailures']['seas']=str(e)
+   print('WORLD_FAILURE seas '+str(e),flush=True)
+  try:
+   page.goto(url+'NEUROGENESIS/index.html')
+   expect(page.locator('a.game:not(.classic)')).to_have_count(19)
+   brain_links=page.locator('a.game:not(.classic)').evaluate_all('els=>els.map(e=>e.href)')
+   for link in brain_links:
+    page.goto(link);gid=link.split('game=')[1]
+    expect(page.locator('#game')).to_have_value(gid)
+    expect(page.locator('#round')).not_to_be_empty()
+    report['routes'].append({'world':'brain','id':gid})
+  except Exception as e:
+   report['worldFailures']['brain']=str(e)
+   print('WORLD_FAILURE brain '+str(e),flush=True)
+  try:
+   page.goto(url+'NEUROGENESIS/index.html')
+   classic_links=page.locator('a.game.classic').evaluate_all('els=>els.map(e=>e.href)')
+   assert classic_links,'no classic routes'
+   for link in classic_links:
+    page.goto(link);gid=link.split('game=')[1]
+    expect(page.locator('#play')).to_be_visible(timeout=15000)
+    page.wait_for_function("""()=>[...document.querySelectorAll('#play img')].filter(i=>i.getClientRects().length&&i.getAttribute('src')).every(i=>i.complete&&i.naturalWidth>0)""",timeout=15000)
+    report['routes'].append({'world':'classic','id':gid})
+  except Exception as e:
+   report['worldFailures']['classic']=str(e)
+   print('WORLD_FAILURE classic '+str(e),flush=True)
+  try:
+   page.goto(url+'ATHRAN/regenesis/index.html')
+   stations=page.locator('[data-station]:not(:disabled)')
+   expect(stations.first).to_be_visible(timeout=15000)
+   ids=stations.evaluate_all('els=>els.map(e=>e.dataset.station)')
+   assert len(ids)==23,ids
+   for sid in ids:
+    page.locator('[data-station="'+sid+'"]').tap()
+    expect(page.locator('#runtime .puzzle-runtime')).to_have_count(1,timeout=15000)
+    report['routes'].append({'world':'athran','id':sid})
+    page.locator('#close').tap();expect(page.locator('#list')).to_be_visible()
+  except Exception as e:
+   report['worldFailures']['athran']=str(e)
+   print('WORLD_FAILURE athran '+str(e),flush=True)
+  assert not report['worldFailures'],report['worldFailures']
   assert not report['errors'],report['errors']
   ctx.close();browser.close()
 finally:

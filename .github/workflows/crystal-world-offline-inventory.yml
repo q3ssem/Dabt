@@ -19,12 +19,10 @@ jobs:
           node-version: '22'
       - name: Build actual runtime inventory
         run: |
-          if test -f 03_APPLICATION/content/WORLD_OFFLINE_MANIFEST.json; then
-            node TITAN/tools/build-world-offline-manifest.mjs --check
-          else
-            node TITAN/tools/build-world-offline-manifest.mjs --emit
-          fi
+          node TITAN/tools/build-world-offline-manifest.mjs --emit
+          git diff --quiet -- 03_APPLICATION/content/WORLD_OFFLINE_MANIFEST.json
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: world-offline-manifest
           path: 03_APPLICATION/content/WORLD_OFFLINE_MANIFEST.json
