@@ -6,6 +6,7 @@
 //   encoding or timed display phases, never before the result in timed modes. NG13 keeps its
 //   own research tones; shared effects are silent there in audio-visual mode until the result.
 import {PHOENIX} from './phoenix-manifest.mjs';
+import {appendBounded} from '../03_APPLICATION/ui/efficiency.js';
 
 const base = new URL('./', import.meta.url);
 const SENSITIVE = new Set(['study', 'exposure', 'sequence', 'mask', 'motion', 'warmup']);
@@ -78,18 +79,18 @@ export function createSfx() {
     if (view.id === 'NG13' && view.mode === 'audio-visual') return null;
     return 'round-start';
   }
-  const history = [];   // QA trace of fired effects (event, action, phases); never persisted
+  const history = [];   // Most recent 512 QA events; never persisted
   const api = {
     decide, roundStartFor, history,
     get on() { return on; },
     after(type, before, after) {
       const ev = decide(after?.id, after?.mode, type, before, after);
-      if (ev) history.push({ev, id: after.id, mode: after.mode ?? null, type, from: before.phase, to: after.phase, audible: on});
+      if (ev) appendBounded(history,{ev, id: after.id, mode: after.mode ?? null, type, from: before.phase, to: after.phase, audible: on});
       return play(ev);
     },
     roundStart(view) {
       const ev = roundStartFor(view);
-      if (ev) history.push({ev, id: view.id, mode: view.mode ?? null, type: 'new-round', from: null, to: view.phase, audible: on});
+      if (ev) appendBounded(history,{ev, id: view.id, mode: view.mode ?? null, type: 'new-round', from: null, to: view.phase, audible: on});
       return play(ev);
     },
     stop,

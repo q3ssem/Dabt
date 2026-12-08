@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import {frameCoalescer,appendBounded} from '../03_APPLICATION/ui/efficiency.js';
+let id=0,work=0;const queue=new Map();
+const f=frameCoalescer(()=>work++,cb=>{queue.set(++id,cb);return id},id=>queue.delete(id));
+for(let i=0;i<100;i++)f.schedule();assert.equal(queue.size,1);
+let [key,cb]=queue.entries().next().value;queue.delete(key);cb();assert.equal(work,1);
+f.schedule();f.cancel();assert.equal(queue.size,0);f.schedule();assert.equal(queue.size,1);f.cancel();
+const list=[];for(let i=0;i<5000;i++)appendBounded(list,i);assert.equal(list.length,512);assert.equal(list[0],4488);assert.equal(list.at(-1),4999);
+assert.throws(()=>appendBounded([],0,0),RangeError);
+console.log(JSON.stringify({resizeRequests:100,layoutPasses:1,traceEvents:5000,retained:512,cancellation:'PASS'}));

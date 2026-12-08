@@ -110,6 +110,7 @@ with sync_playwright() as p:
     expect(page.locator('[data-target="052"] .check')).to_be_in_viewport()
  # R03.8: exercise the real artwork in motion, in fresh disposable browser contexts.
  motion_results=[]
+ performance_results=[]
  for reduced in (False,True):
   live=browser.new_context(viewport={'width':430,'height':932},device_scale_factor=1,has_touch=True,is_mobile=True,reduced_motion='reduce' if reduced else 'no-preference')
   try:
@@ -354,11 +355,19 @@ with sync_playwright() as p:
    dest.tap()
    expect(dest).to_have_attribute('aria-pressed','true')
    check_effect(play.locator('.road'),180)
+   # Measure visible browser frame intervals during an actual practice interaction.
+   # CI VM timings are diagnostic, not physical iPhone FPS certification.
+   samples=play.evaluate("() => new Promise(resolve=>{const times=[];function f(t){times.push(t);if(times.length===31)resolve(times.slice(1).map((x,i)=>x-times[i]));else requestAnimationFrame(f)}requestAnimationFrame(f)})")
+   assert len(samples)==30 and all(x>0 for x in samples),samples
+   ordered=sorted(samples)
+   performance_results.append({'reducedMotion':reduced,'sampleCount':len(samples),'medianMs':round((ordered[14]+ordered[15])/2,2),'p95Ms':round(ordered[28],2),'maxMs':round(max(samples),2),'physicalDevice':False})
    motion_results.append({'reducedMotion':reduced,'river':'PASS','valve':'PASS','reef':'PASS','hold':'PASS','tide':'PASS','flow':'PASS','coral':'PASS','footprints':'PASS','herd':'PASS','roots':'PASS','clock':'PASS','temple':'PASS','lock':'PASS','mirror':'PASS','mazeMount':'PASS','mapControl':'PASS','pieceSelection':'PASS','harpRepeatedNote':'PASS','echo':'PASS','seaPour':'PASS','seaIce':'PASS','seaRoute':'PASS','seaReels':'PASS','driverPractice':'PASS'})
   finally:
    live.close()
  (out/'motion-audit.json').write_text(json.dumps(motion_results,indent=2))
  print('MOTION_AUDIT '+json.dumps(motion_results))
+ (out/'performance-audit.json').write_text(json.dumps(performance_results,indent=2))
+ print('PERFORMANCE_AUDIT '+json.dumps(performance_results))
  summary={'engine':engine,'referenceRoutes':sum(r['section'] in ['library','seas','brain'] for r in rows),'compactChecks':sum(r['section'].startswith('compact') for r in rows),'screensWithReviewSignals':sum(any(r[k] for k in ['smallCount','clippedCount','outsideCount','overlapCount','badImageCount']) for r in rows),'pageErrors':errors,'httpFailures':failed,'physicalDevice':False,'visualApproval':False,'rows':rows}
  (out/'audit.json').write_text(json.dumps(summary,ensure_ascii=False,indent=2))
  print('VISUAL_AUDIT '+json.dumps({k:v for k,v in summary.items() if k!='rows'},ensure_ascii=False))
