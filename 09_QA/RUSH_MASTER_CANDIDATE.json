@@ -1,0 +1,2073 @@
+{
+  "kind": "non-deployable difficulty bank",
+  "baseline": "d306608b4a3ed6331d905f3dabe8bfbf4098a9bb",
+  "metrics": {
+    "stages": 20,
+    "minimum": 13,
+    "maximum": 25,
+    "distinctGeometries": 19,
+    "graphCount": 497,
+    "gateConfigurationsExamined": 5426,
+    "allProved": true
+  },
+  "stages": [
+    {
+      "id": "RUSH-MASTER-01",
+      "title": "التحدي 1",
+      "boardSize": 6,
+      "cars": [
+        [
+          2,
+          0,
+          2,
+          0,
+          "red"
+        ],
+        [
+          0,
+          1,
+          3,
+          0,
+          "purple"
+        ],
+        [
+          1,
+          1,
+          2,
+          0,
+          "gold"
+        ],
+        [
+          2,
+          5,
+          2,
+          1,
+          "teal"
+        ],
+        [
+          1,
+          3,
+          3,
+          0,
+          "purple"
+        ],
+        [
+          0,
+          0,
+          2,
+          1,
+          "gold"
+        ],
+        [
+          2,
+          4,
+          3,
+          1,
+          "teal"
+        ],
+        [
+          0,
+          4,
+          2,
+          0,
+          "purple"
+        ],
+        [
+          4,
+          5,
+          2,
+          1,
+          "gold"
+        ],
+        [
+          5,
+          2,
+          2,
+          0,
+          "teal"
+        ],
+        [
+          3,
+          0,
+          3,
+          0,
+          "purple"
+        ],
+        [
+          3,
+          3,
+          2,
+          1,
+          "gold"
+        ]
+      ],
+      "gates": [
+        {
+          "car": 8,
+          "offset": 3
+        }
+      ],
+      "legacyOriginal": false,
+      "displayOrder": 1
+    },
+    {
+      "id": "RUSH-MASTER-02",
+      "title": "التحدي 2",
+      "boardSize": 6,
+      "cars": [
+        [
+          2,
+          0,
+          2,
+          0,
+          "red"
+        ],
+        [
+          4,
+          1,
+          2,
+          0,
+          "purple"
+        ],
+        [
+          0,
+          2,
+          3,
+          0,
+          "gold"
+        ],
+        [
+          3,
+          1,
+          3,
+          0,
+          "teal"
+        ],
+        [
+          3,
+          0,
+          3,
+          1,
+          "purple"
+        ],
+        [
+          1,
+          4,
+          3,
+          1,
+          "gold"
+        ],
+        [
+          1,
+          0,
+          3,
+          0,
+          "teal"
+        ],
+        [
+          5,
+          1,
+          3,
+          0,
+          "purple"
+        ],
+        [
+          4,
+          4,
+          2,
+          0,
+          "gold"
+        ],
+        [
+          0,
+          5,
+          2,
+          1,
+          "teal"
+        ],
+        [
+          0,
+          0,
+          2,
+          0,
+          "purple"
+        ]
+      ],
+      "gates": [
+        {
+          "car": 3,
+          "offset": 0
+        },
+        {
+          "car": 7,
+          "offset": 0
+        }
+      ],
+      "legacyOriginal": false,
+      "displayOrder": 2
+    },
+    {
+      "id": "RUSH-MASTER-03",
+      "title": "التحدي 3",
+      "boardSize": 6,
+      "cars": [
+        [
+          2,
+          0,
+          2,
+          0,
+          "red"
+        ],
+        [
+          5,
+          4,
+          2,
+          0,
+          "purple"
+        ],
+        [
+          1,
+          2,
+          2,
+          1,
+          "gold"
+        ],
+        [
+          4,
+          3,
+          3,
+          0,
+          "teal"
+        ],
+        [
+          0,
+          2,
+          3,
+          0,
+          "purple"
+        ],
+        [
+          0,
+          1,
+          2,
+          1,
+          "gold"
+        ],
+        [
+          1,
+          4,
+          3,
+          1,
+          "teal"
+        ],
+        [
+          1,
+          3,
+          2,
+          1,
+          "purple"
+        ],
+        [
+          1,
+          5,
+          3,
+          1,
+          "gold"
+        ],
+        [
+          3,
+          2,
+          2,
+          0,
+          "teal"
+        ]
+      ],
+      "gates": [
+        {
+          "car": 3,
+          "offset": 0
+        },
+        {
+          "car": 7,
+          "offset": 0
+        }
+      ],
+      "legacyOriginal": false,
+      "displayOrder": 3
+    },
+    {
+      "id": "RUSH-MASTER-04",
+      "title": "التحدي 4",
+      "boardSize": 6,
+      "cars": [
+        [
+          2,
+          0,
+          2,
+          0,
+          "red"
+        ],
+        [
+          2,
+          3,
+          3,
+          1,
+          "purple"
+        ],
+        [
+          5,
+          2,
+          2,
+          0,
+          "gold"
+        ],
+        [
+          5,
+          4,
+          2,
+          0,
+          "teal"
+        ],
+        [
+          3,
+          0,
+          2,
+          0,
+          "purple"
+        ],
+        [
+          2,
+          5,
+          2,
+          1,
+          "gold"
+        ],
+        [
+          1,
+          2,
+          3,
+          1,
+          "teal"
+        ],
+        [
+          4,
+          0,
+          2,
+          1,
+          "purple"
+        ],
+        [
+          3,
+          4,
+          2,
+          1,
+          "gold"
+        ]
+      ],
+      "gates": [
+        {
+          "car": 5,
+          "offset": 0
+        },
+        {
+          "car": 3,
+          "offset": 2
+        }
+      ],
+      "legacyOriginal": false,
+      "displayOrder": 4
+    },
+    {
+      "id": "RUSH-MASTER-05",
+      "title": "التحدي 5",
+      "boardSize": 6,
+      "cars": [
+        [
+          2,
+          1,
+          2,
+          0,
+          "red"
+        ],
+        [
+          3,
+          2,
+          3,
+          0,
+          "purple"
+        ],
+        [
+          4,
+          3,
+          2,
+          0,
+          "gold"
+        ],
+        [
+          3,
+          1,
+          2,
+          1,
+          "teal"
+        ],
+        [
+          5,
+          3,
+          3,
+          0,
+          "purple"
+        ],
+        [
+          1,
+          4,
+          2,
+          0,
+          "gold"
+        ],
+        [
+          5,
+          1,
+          2,
+          0,
+          "teal"
+        ],
+        [
+          1,
+          3,
+          2,
+          1,
+          "purple"
+        ],
+        [
+          2,
+          5,
+          2,
+          1,
+          "gold"
+        ],
+        [
+          2,
+          0,
+          3,
+          1,
+          "teal"
+        ],
+        [
+          0,
+          1,
+          3,
+          0,
+          "purple"
+        ]
+      ],
+      "gates": [
+        {
+          "car": 8,
+          "offset": 0
+        }
+      ],
+      "legacyOriginal": false,
+      "displayOrder": 5
+    },
+    {
+      "id": "RUSH-MASTER-06",
+      "title": "التحدي 6",
+      "boardSize": 6,
+      "cars": [
+        [
+          2,
+          0,
+          2,
+          0,
+          "red"
+        ],
+        [
+          3,
+          0,
+          2,
+          0,
+          "purple"
+        ],
+        [
+          4,
+          1,
+          3,
+          0,
+          "gold"
+        ],
+        [
+          0,
+          3,
+          3,
+          0,
+          "teal"
+        ],
+        [
+          1,
+          3,
+          3,
+          0,
+          "purple"
+        ],
+        [
+          1,
+          1,
+          2,
+          0,
+          "gold"
+        ],
+        [
+          3,
+          4,
+          2,
+          0,
+          "teal"
+        ],
+        [
+          4,
+          5,
+          2,
+          1,
+          "purple"
+        ],
+        [
+          5,
+          2,
+          3,
+          0,
+          "gold"
+        ],
+        [
+          0,
+          1,
+          2,
+          0,
+          "teal"
+        ],
+        [
+          0,
+          0,
+          2,
+          1,
+          "purple"
+        ],
+        [
+          2,
+          2,
+          2,
+          1,
+          "gold"
+        ]
+      ],
+      "gates": [
+        {
+          "car": 1,
+          "offset": 1
+        },
+        {
+          "car": 7,
+          "offset": 3
+        }
+      ],
+      "legacyOriginal": false,
+      "displayOrder": 6
+    },
+    {
+      "id": "RUSH-MASTER-07",
+      "title": "التحدي 7",
+      "boardSize": 6,
+      "cars": [
+        [
+          2,
+          2,
+          2,
+          0,
+          "red"
+        ],
+        [
+          3,
+          3,
+          3,
+          0,
+          "purple"
+        ],
+        [
+          1,
+          1,
+          2,
+          0,
+          "gold"
+        ],
+        [
+          4,
+          0,
+          3,
+          0,
+          "teal"
+        ],
+        [
+          4,
+          3,
+          2,
+          1,
+          "purple"
+        ],
+        [
+          2,
+          1,
+          2,
+          1,
+          "gold"
+        ],
+        [
+          0,
+          0,
+          2,
+          0,
+          "teal"
+        ],
+        [
+          1,
+          0,
+          3,
+          1,
+          "purple"
+        ],
+        [
+          5,
+          1,
+          2,
+          0,
+          "gold"
+        ],
+        [
+          0,
+          2,
+          2,
+          0,
+          "teal"
+        ],
+        [
+          1,
+          4,
+          2,
+          1,
+          "purple"
+        ],
+        [
+          5,
+          4,
+          2,
+          0,
+          "gold"
+        ],
+        [
+          1,
+          5,
+          2,
+          1,
+          "teal"
+        ]
+      ],
+      "gates": [
+        {
+          "car": 2,
+          "offset": 4
+        },
+        {
+          "car": 1,
+          "offset": 2
+        }
+      ],
+      "legacyOriginal": false,
+      "displayOrder": 7
+    },
+    {
+      "id": "RUSH-MASTER-08",
+      "title": "التحدي 8",
+      "boardSize": 6,
+      "cars": [
+        [
+          2,
+          1,
+          2,
+          0,
+          "red"
+        ],
+        [
+          1,
+          0,
+          3,
+          0,
+          "purple"
+        ],
+        [
+          4,
+          2,
+          2,
+          1,
+          "gold"
+        ],
+        [
+          3,
+          0,
+          2,
+          1,
+          "teal"
+        ],
+        [
+          0,
+          4,
+          2,
+          1,
+          "purple"
+        ],
+        [
+          2,
+          4,
+          2,
+          1,
+          "gold"
+        ],
+        [
+          4,
+          5,
+          2,
+          1,
+          "teal"
+        ],
+        [
+          4,
+          3,
+          2,
+          0,
+          "purple"
+        ],
+        [
+          5,
+          0,
+          2,
+          0,
+          "gold"
+        ],
+        [
+          1,
+          3,
+          3,
+          1,
+          "teal"
+        ]
+      ],
+      "gates": [],
+      "legacyOriginal": false,
+      "displayOrder": 8
+    },
+    {
+      "id": "RUSH-MASTER-09",
+      "title": "التحدي 9",
+      "boardSize": 6,
+      "cars": [
+        [
+          2,
+          0,
+          2,
+          0,
+          "red"
+        ],
+        [
+          4,
+          1,
+          2,
+          1,
+          "purple"
+        ],
+        [
+          1,
+          3,
+          2,
+          0,
+          "gold"
+        ],
+        [
+          0,
+          0,
+          3,
+          0,
+          "teal"
+        ],
+        [
+          4,
+          0,
+          2,
+          1,
+          "purple"
+        ],
+        [
+          2,
+          5,
+          3,
+          1,
+          "gold"
+        ],
+        [
+          2,
+          4,
+          3,
+          1,
+          "teal"
+        ],
+        [
+          0,
+          5,
+          2,
+          1,
+          "purple"
+        ],
+        [
+          5,
+          4,
+          2,
+          0,
+          "gold"
+        ],
+        [
+          5,
+          2,
+          2,
+          0,
+          "teal"
+        ],
+        [
+          1,
+          2,
+          2,
+          1,
+          "purple"
+        ],
+        [
+          4,
+          2,
+          2,
+          0,
+          "gold"
+        ]
+      ],
+      "gates": [
+        {
+          "car": 10,
+          "offset": 3
+        },
+        {
+          "car": 2,
+          "offset": 3
+        }
+      ],
+      "legacyOriginal": false,
+      "displayOrder": 9
+    },
+    {
+      "id": "RUSH-MASTER-10",
+      "title": "التحدي 10",
+      "boardSize": 6,
+      "cars": [
+        [
+          2,
+          0,
+          2,
+          0,
+          "red"
+        ],
+        [
+          1,
+          3,
+          3,
+          1,
+          "purple"
+        ],
+        [
+          2,
+          2,
+          2,
+          1,
+          "gold"
+        ],
+        [
+          4,
+          0,
+          3,
+          0,
+          "teal"
+        ],
+        [
+          1,
+          4,
+          2,
+          0,
+          "purple"
+        ],
+        [
+          1,
+          1,
+          2,
+          0,
+          "gold"
+        ],
+        [
+          5,
+          2,
+          3,
+          0,
+          "teal"
+        ],
+        [
+          4,
+          5,
+          2,
+          1,
+          "purple"
+        ],
+        [
+          0,
+          1,
+          3,
+          0,
+          "gold"
+        ],
+        [
+          4,
+          3,
+          2,
+          0,
+          "teal"
+        ],
+        [
+          3,
+          4,
+          2,
+          0,
+          "purple"
+        ]
+      ],
+      "gates": [],
+      "legacyOriginal": false,
+      "displayOrder": 10
+    },
+    {
+      "id": "RUSH-MASTER-11",
+      "title": "التحدي 11",
+      "boardSize": 6,
+      "cars": [
+        [
+          2,
+          0,
+          2,
+          0,
+          "red"
+        ],
+        [
+          2,
+          2,
+          2,
+          1,
+          "purple"
+        ],
+        [
+          5,
+          3,
+          3,
+          0,
+          "gold"
+        ],
+        [
+          1,
+          0,
+          3,
+          0,
+          "teal"
+        ],
+        [
+          0,
+          2,
+          3,
+          0,
+          "purple"
+        ],
+        [
+          4,
+          4,
+          2,
+          0,
+          "gold"
+        ],
+        [
+          4,
+          2,
+          2,
+          1,
+          "teal"
+        ],
+        [
+          0,
+          5,
+          2,
+          1,
+          "purple"
+        ],
+        [
+          3,
+          0,
+          2,
+          0,
+          "gold"
+        ],
+        [
+          4,
+          0,
+          2,
+          1,
+          "teal"
+        ],
+        [
+          1,
+          4,
+          2,
+          1,
+          "purple"
+        ]
+      ],
+      "gates": [
+        {
+          "car": 1,
+          "offset": 1
+        },
+        {
+          "car": 9,
+          "offset": 0
+        }
+      ],
+      "legacyOriginal": false,
+      "displayOrder": 11
+    },
+    {
+      "id": "RUSH-MASTER-12",
+      "title": "التحدي 12",
+      "boardSize": 6,
+      "cars": [
+        [
+          2,
+          0,
+          2,
+          0,
+          "red"
+        ],
+        [
+          0,
+          1,
+          3,
+          0,
+          "purple"
+        ],
+        [
+          1,
+          2,
+          2,
+          1,
+          "gold"
+        ],
+        [
+          4,
+          4,
+          2,
+          0,
+          "teal"
+        ],
+        [
+          0,
+          4,
+          2,
+          1,
+          "purple"
+        ],
+        [
+          3,
+          3,
+          2,
+          0,
+          "gold"
+        ],
+        [
+          3,
+          1,
+          2,
+          0,
+          "teal"
+        ],
+        [
+          4,
+          2,
+          2,
+          1,
+          "purple"
+        ],
+        [
+          2,
+          5,
+          2,
+          1,
+          "gold"
+        ],
+        [
+          4,
+          3,
+          2,
+          1,
+          "teal"
+        ]
+      ],
+      "gates": [
+        {
+          "car": 1,
+          "offset": 1
+        },
+        {
+          "car": 2,
+          "offset": 1
+        }
+      ],
+      "legacyOriginal": false,
+      "displayOrder": 12
+    },
+    {
+      "id": "RUSH-MASTER-13",
+      "title": "التحدي 13",
+      "boardSize": 6,
+      "cars": [
+        [
+          2,
+          2,
+          2,
+          0,
+          "red"
+        ],
+        [
+          1,
+          1,
+          3,
+          1,
+          "purple"
+        ],
+        [
+          3,
+          4,
+          2,
+          0,
+          "gold"
+        ],
+        [
+          4,
+          5,
+          2,
+          1,
+          "teal"
+        ],
+        [
+          0,
+          2,
+          2,
+          0,
+          "purple"
+        ],
+        [
+          5,
+          2,
+          2,
+          0,
+          "gold"
+        ],
+        [
+          1,
+          0,
+          3,
+          1,
+          "teal"
+        ],
+        [
+          5,
+          0,
+          2,
+          0,
+          "purple"
+        ],
+        [
+          4,
+          0,
+          2,
+          0,
+          "gold"
+        ],
+        [
+          0,
+          0,
+          2,
+          0,
+          "teal"
+        ],
+        [
+          3,
+          2,
+          2,
+          0,
+          "purple"
+        ],
+        [
+          4,
+          4,
+          2,
+          1,
+          "gold"
+        ]
+      ],
+      "gates": [
+        {
+          "car": 7,
+          "offset": 2
+        },
+        {
+          "car": 9,
+          "offset": 0
+        }
+      ],
+      "legacyOriginal": false,
+      "displayOrder": 13
+    },
+    {
+      "id": "RUSH-MASTER-14",
+      "title": "التحدي 14",
+      "boardSize": 6,
+      "cars": [
+        [
+          2,
+          0,
+          2,
+          0,
+          "red"
+        ],
+        [
+          3,
+          4,
+          2,
+          1,
+          "purple"
+        ],
+        [
+          4,
+          5,
+          2,
+          1,
+          "gold"
+        ],
+        [
+          1,
+          1,
+          3,
+          0,
+          "teal"
+        ],
+        [
+          0,
+          0,
+          2,
+          1,
+          "purple"
+        ],
+        [
+          1,
+          4,
+          2,
+          0,
+          "gold"
+        ],
+        [
+          0,
+          4,
+          2,
+          0,
+          "teal"
+        ],
+        [
+          4,
+          1,
+          2,
+          1,
+          "purple"
+        ],
+        [
+          2,
+          3,
+          2,
+          1,
+          "gold"
+        ],
+        [
+          0,
+          2,
+          2,
+          0,
+          "teal"
+        ],
+        [
+          5,
+          2,
+          2,
+          0,
+          "purple"
+        ],
+        [
+          3,
+          0,
+          3,
+          0,
+          "gold"
+        ],
+        [
+          4,
+          2,
+          2,
+          0,
+          "teal"
+        ]
+      ],
+      "gates": [
+        {
+          "car": 6,
+          "offset": 3
+        }
+      ],
+      "legacyOriginal": false,
+      "displayOrder": 14
+    },
+    {
+      "id": "RUSH-MASTER-15",
+      "title": "التحدي 15",
+      "boardSize": 6,
+      "cars": [
+        [
+          2,
+          0,
+          2,
+          0,
+          "red"
+        ],
+        [
+          0,
+          0,
+          3,
+          0,
+          "purple"
+        ],
+        [
+          3,
+          0,
+          2,
+          1,
+          "gold"
+        ],
+        [
+          1,
+          0,
+          3,
+          0,
+          "teal"
+        ],
+        [
+          2,
+          2,
+          2,
+          1,
+          "purple"
+        ],
+        [
+          2,
+          5,
+          3,
+          1,
+          "gold"
+        ],
+        [
+          2,
+          4,
+          3,
+          1,
+          "teal"
+        ],
+        [
+          4,
+          1,
+          2,
+          0,
+          "purple"
+        ],
+        [
+          0,
+          3,
+          2,
+          1,
+          "gold"
+        ],
+        [
+          0,
+          5,
+          2,
+          1,
+          "teal"
+        ],
+        [
+          5,
+          4,
+          2,
+          0,
+          "purple"
+        ],
+        [
+          5,
+          2,
+          2,
+          0,
+          "gold"
+        ]
+      ],
+      "gates": [
+        {
+          "car": 8,
+          "offset": 2
+        },
+        {
+          "car": 11,
+          "offset": 0
+        }
+      ],
+      "legacyOriginal": false,
+      "displayOrder": 15
+    },
+    {
+      "id": "RUSH-MASTER-16",
+      "title": "التحدي 16",
+      "boardSize": 6,
+      "cars": [
+        [
+          2,
+          2,
+          2,
+          0,
+          "red"
+        ],
+        [
+          5,
+          0,
+          3,
+          0,
+          "purple"
+        ],
+        [
+          1,
+          0,
+          3,
+          1,
+          "gold"
+        ],
+        [
+          0,
+          5,
+          3,
+          1,
+          "teal"
+        ],
+        [
+          3,
+          3,
+          3,
+          0,
+          "purple"
+        ],
+        [
+          4,
+          4,
+          2,
+          0,
+          "gold"
+        ],
+        [
+          0,
+          2,
+          2,
+          1,
+          "teal"
+        ],
+        [
+          0,
+          0,
+          2,
+          0,
+          "purple"
+        ],
+        [
+          4,
+          3,
+          2,
+          1,
+          "gold"
+        ],
+        [
+          4,
+          0,
+          2,
+          0,
+          "teal"
+        ],
+        [
+          5,
+          4,
+          2,
+          0,
+          "purple"
+        ]
+      ],
+      "gates": [
+        {
+          "car": 4,
+          "offset": 1
+        },
+        {
+          "car": 7,
+          "offset": 0
+        }
+      ],
+      "legacyOriginal": false,
+      "displayOrder": 16
+    },
+    {
+      "id": "RUSH-MASTER-17",
+      "title": "التحدي 17",
+      "boardSize": 6,
+      "cars": [
+        [
+          2,
+          2,
+          2,
+          0,
+          "red"
+        ],
+        [
+          3,
+          3,
+          3,
+          0,
+          "purple"
+        ],
+        [
+          2,
+          1,
+          2,
+          1,
+          "gold"
+        ],
+        [
+          4,
+          0,
+          2,
+          0,
+          "teal"
+        ],
+        [
+          3,
+          2,
+          2,
+          1,
+          "purple"
+        ],
+        [
+          4,
+          4,
+          2,
+          1,
+          "gold"
+        ],
+        [
+          0,
+          1,
+          2,
+          0,
+          "teal"
+        ],
+        [
+          0,
+          4,
+          2,
+          0,
+          "purple"
+        ],
+        [
+          1,
+          0,
+          2,
+          1,
+          "gold"
+        ],
+        [
+          1,
+          1,
+          2,
+          0,
+          "teal"
+        ],
+        [
+          0,
+          3,
+          2,
+          1,
+          "purple"
+        ]
+      ],
+      "gates": [
+        {
+          "car": 2,
+          "offset": 1
+        }
+      ],
+      "legacyOriginal": false,
+      "displayOrder": 17
+    },
+    {
+      "id": "RUSH-MASTER-18",
+      "title": "التحدي 18",
+      "boardSize": 6,
+      "cars": [
+        [
+          2,
+          1,
+          2,
+          0,
+          "red"
+        ],
+        [
+          4,
+          1,
+          2,
+          1,
+          "purple"
+        ],
+        [
+          0,
+          3,
+          3,
+          1,
+          "gold"
+        ],
+        [
+          4,
+          2,
+          2,
+          1,
+          "teal"
+        ],
+        [
+          1,
+          4,
+          3,
+          1,
+          "purple"
+        ],
+        [
+          2,
+          5,
+          3,
+          1,
+          "gold"
+        ],
+        [
+          4,
+          3,
+          2,
+          0,
+          "teal"
+        ],
+        [
+          4,
+          0,
+          2,
+          1,
+          "purple"
+        ],
+        [
+          1,
+          0,
+          2,
+          1,
+          "gold"
+        ],
+        [
+          5,
+          3,
+          3,
+          0,
+          "teal"
+        ]
+      ],
+      "gates": [
+        {
+          "car": 9,
+          "offset": 1
+        },
+        {
+          "car": 7,
+          "offset": 2
+        }
+      ],
+      "legacyOriginal": false,
+      "displayOrder": 18
+    },
+    {
+      "id": "RUSH-MASTER-19",
+      "title": "التحدي 19",
+      "boardSize": 6,
+      "cars": [
+        [
+          2,
+          0,
+          2,
+          0,
+          "red"
+        ],
+        [
+          0,
+          3,
+          2,
+          1,
+          "purple"
+        ],
+        [
+          2,
+          3,
+          2,
+          1,
+          "teal"
+        ],
+        [
+          4,
+          5,
+          2,
+          1,
+          "purple"
+        ],
+        [
+          2,
+          5,
+          2,
+          1,
+          "teal"
+        ],
+        [
+          0,
+          2,
+          3,
+          1,
+          "gold"
+        ],
+        [
+          0,
+          4,
+          2,
+          0,
+          "teal"
+        ],
+        [
+          5,
+          3,
+          2,
+          0,
+          "purple"
+        ],
+        [
+          2,
+          4,
+          3,
+          1,
+          "gold"
+        ],
+        [
+          4,
+          2,
+          2,
+          0,
+          "purple"
+        ],
+        [
+          4,
+          0,
+          2,
+          1,
+          "teal"
+        ]
+      ],
+      "gates": [
+        {
+          "car": 5,
+          "offset": 0
+        },
+        {
+          "car": 10,
+          "offset": 3
+        }
+      ],
+      "legacyOriginal": false,
+      "displayOrder": 19
+    },
+    {
+      "id": "RUSH-MASTER-20",
+      "title": "التحدي 20",
+      "boardSize": 6,
+      "cars": [
+        [
+          2,
+          0,
+          2,
+          0,
+          "red"
+        ],
+        [
+          1,
+          1,
+          3,
+          0,
+          "purple"
+        ],
+        [
+          2,
+          2,
+          2,
+          1,
+          "gold"
+        ],
+        [
+          0,
+          0,
+          2,
+          1,
+          "teal"
+        ],
+        [
+          0,
+          4,
+          2,
+          1,
+          "purple"
+        ],
+        [
+          2,
+          4,
+          2,
+          1,
+          "gold"
+        ],
+        [
+          1,
+          5,
+          2,
+          1,
+          "teal"
+        ],
+        [
+          4,
+          4,
+          2,
+          0,
+          "purple"
+        ],
+        [
+          5,
+          4,
+          2,
+          0,
+          "gold"
+        ],
+        [
+          3,
+          3,
+          3,
+          1,
+          "teal"
+        ]
+      ],
+      "gates": [
+        {
+          "car": 1,
+          "offset": 0
+        }
+      ],
+      "legacyOriginal": false,
+      "displayOrder": 20
+    }
+  ],
+  "proofs": [
+    {
+      "id": "RUSH-MASTER-01",
+      "minimumMoves": 13,
+      "visited": 1155,
+      "proofReplay": true,
+      "source": "generated-56",
+      "geometry": "0:0:2|0:0:3|0:1:2|0:1:3|0:2:2|0:3:3|0:5:2|1:0:2|1:3:2|1:4:3|1:5:2|1:5:2"
+    },
+    {
+      "id": "RUSH-MASTER-02",
+      "minimumMoves": 13,
+      "visited": 2416,
+      "proofReplay": true,
+      "source": "generated-59",
+      "geometry": "0:0:2|0:0:3|0:1:3|0:2:2|0:3:3|0:4:2|0:4:2|0:5:3|1:0:3|1:4:3|1:5:2"
+    },
+    {
+      "id": "RUSH-MASTER-03",
+      "minimumMoves": 14,
+      "visited": 4560,
+      "proofReplay": true,
+      "source": "generated-95",
+      "geometry": "0:0:3|0:2:2|0:3:2|0:4:3|0:5:2|1:1:2|1:2:2|1:3:2|1:4:3|1:5:3"
+    },
+    {
+      "id": "RUSH-MASTER-04",
+      "minimumMoves": 14,
+      "visited": 2884,
+      "proofReplay": true,
+      "source": "generated-104",
+      "geometry": "0:2:2|0:3:2|0:5:2|0:5:2|1:0:2|1:2:3|1:3:3|1:4:2|1:5:2"
+    },
+    {
+      "id": "RUSH-MASTER-05",
+      "minimumMoves": 15,
+      "visited": 2980,
+      "proofReplay": true,
+      "source": "generated-115",
+      "geometry": "0:0:3|0:1:2|0:2:2|0:3:3|0:4:2|0:5:2|0:5:3|1:0:3|1:1:2|1:3:2|1:5:2"
+    },
+    {
+      "id": "RUSH-MASTER-06",
+      "minimumMoves": 15,
+      "visited": 1560,
+      "proofReplay": true,
+      "source": "generated-139",
+      "geometry": "0:0:2|0:0:3|0:1:2|0:1:3|0:2:2|0:3:2|0:3:2|0:4:3|0:5:3|1:0:2|1:2:2|1:5:2"
+    },
+    {
+      "id": "RUSH-MASTER-07",
+      "minimumMoves": 16,
+      "visited": 4156,
+      "proofReplay": true,
+      "source": "generated-156",
+      "geometry": "0:0:2|0:0:2|0:1:2|0:2:2|0:3:3|0:4:3|0:5:2|0:5:2|1:0:3|1:1:2|1:3:2|1:4:2|1:5:2"
+    },
+    {
+      "id": "RUSH-MASTER-08",
+      "minimumMoves": 16,
+      "visited": 3705,
+      "proofReplay": true,
+      "source": "generated-158",
+      "geometry": "0:1:3|0:2:2|0:4:2|0:5:2|1:0:2|1:2:2|1:3:3|1:4:2|1:4:2|1:5:2"
+    },
+    {
+      "id": "RUSH-MASTER-09",
+      "minimumMoves": 17,
+      "visited": 7408,
+      "proofReplay": true,
+      "source": "generated-178",
+      "geometry": "0:0:3|0:1:2|0:2:2|0:4:2|0:5:2|0:5:2|1:0:2|1:1:2|1:2:2|1:4:3|1:5:2|1:5:3"
+    },
+    {
+      "id": "RUSH-MASTER-10",
+      "minimumMoves": 17,
+      "visited": 1102,
+      "proofReplay": true,
+      "source": "generated-186",
+      "geometry": "0:0:3|0:1:2|0:1:2|0:2:2|0:3:2|0:4:2|0:4:3|0:5:3|1:2:2|1:3:3|1:5:2"
+    },
+    {
+      "id": "RUSH-MASTER-11",
+      "minimumMoves": 18,
+      "visited": 1251,
+      "proofReplay": true,
+      "source": "generated-232",
+      "geometry": "0:0:3|0:1:3|0:2:2|0:3:2|0:4:2|0:5:3|1:0:2|1:2:2|1:2:2|1:4:2|1:5:2"
+    },
+    {
+      "id": "RUSH-MASTER-12",
+      "minimumMoves": 18,
+      "visited": 2874,
+      "proofReplay": true,
+      "source": "generated-249",
+      "geometry": "0:0:3|0:2:2|0:3:2|0:3:2|0:4:2|1:2:2|1:2:2|1:3:2|1:4:2|1:5:2"
+    },
+    {
+      "id": "RUSH-MASTER-13",
+      "minimumMoves": 19,
+      "visited": 3880,
+      "proofReplay": true,
+      "source": "generated-363",
+      "geometry": "0:0:2|0:0:2|0:2:2|0:3:2|0:3:2|0:4:2|0:5:2|0:5:2|1:0:3|1:1:3|1:4:2|1:5:2"
+    },
+    {
+      "id": "RUSH-MASTER-14",
+      "minimumMoves": 19,
+      "visited": 4628,
+      "proofReplay": true,
+      "source": "generated-444",
+      "geometry": "0:0:2|0:0:2|0:1:2|0:1:3|0:2:2|0:3:3|0:4:2|0:5:2|1:0:2|1:1:2|1:3:2|1:4:2|1:5:2"
+    },
+    {
+      "id": "RUSH-MASTER-15",
+      "minimumMoves": 20,
+      "visited": 6198,
+      "proofReplay": true,
+      "source": "generated-466",
+      "geometry": "0:0:3|0:1:3|0:2:2|0:4:2|0:5:2|0:5:2|1:0:2|1:2:2|1:3:2|1:4:3|1:5:2|1:5:3"
+    },
+    {
+      "id": "RUSH-MASTER-16",
+      "minimumMoves": 20,
+      "visited": 2260,
+      "proofReplay": true,
+      "source": "generated-542",
+      "geometry": "0:0:2|0:2:2|0:3:3|0:4:2|0:4:2|0:5:2|0:5:3|1:0:3|1:2:2|1:3:2|1:5:3"
+    },
+    {
+      "id": "RUSH-MASTER-17",
+      "minimumMoves": 21,
+      "visited": 7601,
+      "proofReplay": true,
+      "source": "generated-950",
+      "geometry": "0:0:2|0:0:2|0:1:2|0:2:2|0:3:3|0:4:2|1:0:2|1:1:2|1:2:2|1:3:2|1:4:2"
+    },
+    {
+      "id": "RUSH-MASTER-18",
+      "minimumMoves": 22,
+      "visited": 10738,
+      "proofReplay": true,
+      "source": "generated-1007",
+      "geometry": "0:2:2|0:4:2|0:5:3|1:0:2|1:0:2|1:1:2|1:2:2|1:3:3|1:4:3|1:5:3"
+    },
+    {
+      "id": "RUSH-MASTER-19",
+      "minimumMoves": 23,
+      "visited": 15724,
+      "proofReplay": true,
+      "source": "RUSH-20",
+      "geometry": "0:0:2|0:2:2|0:4:2|0:5:2|1:0:2|1:2:3|1:3:2|1:3:2|1:4:3|1:5:2|1:5:2"
+    },
+    {
+      "id": "RUSH-MASTER-20",
+      "minimumMoves": 25,
+      "visited": 5235,
+      "proofReplay": true,
+      "source": "generated-158",
+      "geometry": "0:1:3|0:2:2|0:4:2|0:5:2|1:0:2|1:2:2|1:3:3|1:4:2|1:4:2|1:5:2"
+    }
+  ]
+}
