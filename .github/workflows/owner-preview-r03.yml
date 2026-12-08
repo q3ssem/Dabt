@@ -1,0 +1,63 @@
+name: MINDLAB VI R03 protected owner preview
+# Owner-only playtest of R03 (commit pinned below). Separate Vercel project "mindlab-vi-r03-owner".
+# Never touches main, the official site, GitHub Pages or any existing project/alias.
+# Fail closed: Vercel Authentication (owner sign-in) is enabled and read back on the project BEFORE any upload;
+# the deployment is a preview (never --prod), then an unauthenticated request must be refused.
+# The build is the tested build path + TITAN release gate (QA folders, solutions and tooling never ship).
+on:
+  push:
+    branches: ['deploy/mindlab-vi-r03-owner']
+    paths: ['.github/workflows/owner-preview-r03.yml']
+permissions:
+  contents: read
+concurrency:
+  group: mindlab-vi-r03-owner
+  cancel-in-progress: false
+env:
+  COMMIT: 23f9f700ec08e13950e03f19db7f80074601c47d
+  PROJECT: mindlab-vi-r03-owner
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.COMMIT }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build with the tested path and run the release gate
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$COMMIT"
+          node TITAN/tools/build-rc2.mjs /tmp/rel
+          node TITAN/tools/release-gate.mjs /tmp/rel
+          printf 'R03 %s\nProtected owner preview. Not Gold Master.\n' "$COMMIT" > /tmp/rel/BUILD_COMMIT.txt
+          for d in 09_QA 09_PREVIEW_QA TITAN .github 11_MAINTENANCE 01_HANDOFF; do test ! -e "/tmp/rel/$d"; done
+          mkdir -p /tmp/deploy && mv /tmp/rel "/tmp/deploy/$PROJECT"
+      - name: Create project and enable owner sign-in protection (fail closed)
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        run: |
+          set -euo pipefail
+          test -n "$VERCEL_TOKEN" || { echo "::error::VERCEL_TOKEN unavailable"; exit 1; }
+          api() { curl --fail-with-body --silent --show-error -H "Authorization: Bearer $VERCEL_TOKEN" -H 'Content-Type: application/json' "$@"; }
+          api "https://api.vercel.com/v9/projects/$PROJECT" -o /tmp/p.json || api -X POST https://api.vercel.com/v10/projects -d "{\"name\":\"$PROJECT\",\"framework\":null}" -o /tmp/p.json
+          api -X PATCH "https://api.vercel.com/v9/projects/$PROJECT" -d '{"ssoProtection":{"deploymentType":"all_except_custom_domains"}}' -o /tmp/patch.json \
+            || api -X PATCH "https://api.vercel.com/v9/projects/$PROJECT" -d '{"ssoProtection":{"deploymentType":"preview"}}' -o /tmp/patch.json
+          api "https://api.vercel.com/v9/projects/$PROJECT" -o /tmp/p.json
+          node --input-type=module -e 'import {readFileSync} from "node:fs";const p=JSON.parse(readFileSync("/tmp/p.json"));const t=p.ssoProtection?.deploymentType;console.log("project",p.name,"protection",t);if(p.name!==process.env.PROJECT||!["preview","all","all_except_custom_domains","prod_deployment_urls_and_all_previews"].includes(t))process.exit(1)'
+      - name: Deploy as preview only
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        run: |
+          set -euo pipefail
+          cd "/tmp/deploy/$PROJECT"
+          url=$(npx --yes vercel@48.12.0 deploy . --yes --token "$VERCEL_TOKEN" 2>/tmp/vercel.log | tail -1) || { cat /tmp/vercel.log; exit 1; }
+          case "$url" in https://*.vercel.app) ;; *) echo "::error::unexpected deploy output"; cat /tmp/vercel.log; exit 1;; esac
+          echo "$url" > /tmp/url.txt
+          code=$(curl -s -o /dev/null -w '%{http_code}' "$url/")
+          echo "unauthenticated request: HTTP $code"
+          case "$code" in 401|403|302|307) ;; *) echo "::error::preview answered $code without sign-in; protection not effective"; exit 1;; esac
+          { echo "### R03 protected owner preview"; echo "Commit: $COMMIT"; echo "URL: $url"; echo "Unauthenticated request: HTTP $code (sign-in required)"; } >> "$GITHUB_STEP_SUMMARY"
