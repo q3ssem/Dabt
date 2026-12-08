@@ -40,3 +40,19 @@ assert.equal(resources.has(baseURL+'foreign.png'),false);
 await assert.rejects(resources.text(baseURL+'foreign.png'),/outside verified package/);
 await assert.rejects(resources.url(baseURL+image,aborted.signal),{name:'AbortError'});
 console.log('Verified scoped offline presentation resource transport passed');
+
+const scoped='mindlab6-sw-scope:%2FDabt%2F:fixture-verified',otherScope='mindlab6-sw-scope:%2FOther%2F:fixture-verified';
+const a=fixtureAssets[1],aliasKey='png:'+a.bytes+':'+a.sha256,canonical=baseURL+'__mindlab_internal__/media/'+aliasKey;
+let mode='valid',foreignReads=0;
+const aliasReader=createVerifiedImporter({baseURL,crypto:webcrypto,isOffline:()=>true,fetcher,cacheStorage:{
+ keys:async()=>[otherScope,scoped],
+ match:async(url,{cacheName})=>{
+  if(cacheName!==scoped){foreignReads++;throw Error('foreign cache read')}
+  if(url===baseURL+a.path)return new Response(null,{headers:{'x-mindlab-media-key':mode==='wrongAlias'?'png:1:'+'0'.repeat(64):aliasKey}});
+  if(url===canonical)return mode==='missing'?undefined:new Response(mode==='corrupt'?'tampered':fixture.get(image));
+ }
+}});
+assert.equal(await aliasReader.verifyAssets({assets:[a]}),1);
+for(const bad of ['missing','corrupt','wrongAlias']){mode=bad;await assert.rejects(aliasReader.verifyAssets({assets:[a]}),/offline network blocked/)}
+assert.equal(foreignReads,0);
+console.log('Native offline canonical asset: valid, missing, corrupt, wrong alias and foreign scope checks passed');
