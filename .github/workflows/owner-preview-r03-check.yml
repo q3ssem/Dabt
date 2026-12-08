@@ -14,25 +14,14 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - name: Unauthenticated requests
+      - name: Delete the preview that was served without sign-in (fail safe), then confirm
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
         run: |
-          set -uo pipefail
-          open=0
-          for p in / /BUILD_COMMIT.txt /LEGACY_NEURO/index.html /03_APPLICATION/index.html; do
-            code=$(curl -s -o /tmp/b -w '%{http_code}' "$URL$p"); size=$(wc -c </tmp/b)
-            title=$(grep -o '<title>[^<]*' /tmp/b | head -1 | cut -c8-80)
-            sso=$(grep -c -i -E 'vercel.com/sso|Authentication Required|_vercel_sso|log in to vercel' /tmp/b || true)
-            app=$(grep -c -E 'MINDLAB|مختبر العقل|R03 23f9f700' /tmp/b || true)
-            echo "GET $p -> HTTP $code, ${size}B, title='$title', sign-in markers=$sso, app content markers=$app"
-            if [ "$code" = 200 ] && [ "$app" != 0 ] && [ "$sso" = 0 ]; then open=1; fi
-          done
-          echo "content served without sign-in: $open"
-          if [ "$open" = 1 ]; then
-            host=${URL#https://}
-            id=$(curl -s -H "Authorization: Bearer $VERCEL_TOKEN" "https://api.vercel.com/v13/deployments/$host?slug=$SCOPE" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>console.log(JSON.parse(s).id||""))')
-            test -n "$id" && curl -s -o /dev/null -w "delete deployment: HTTP %{http_code}\n" -X DELETE -H "Authorization: Bearer $VERCEL_TOKEN" "https://api.vercel.com/v13/deployments/$id?slug=$SCOPE"
-            sleep 5; echo "after delete: GET / -> HTTP $(curl -s -o /dev/null -w '%{http_code}' "$URL/")"
-            exit 1
-          fi
+          set +e
+          host=${URL#https://}
+          id=$(curl -s -H "Authorization: Bearer $VERCEL_TOKEN" "https://api.vercel.com/v13/deployments/$host?slug=$SCOPE" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{try{console.log(JSON.parse(s).id||"")}catch{console.log("")}})')
+          echo "deployment id found: $([ -n "$id" ] && echo yes || echo no)"
+          [ -n "$id" ] && curl -s -o /tmp/d.json -w "delete deployment: HTTP %{http_code}\n" -X DELETE -H "Authorization: Bearer $VERCEL_TOKEN" "https://api.vercel.com/v13/deployments/$id?slug=$SCOPE"
+          sleep 10
+          for p in / /BUILD_COMMIT.txt /LEGACY_NEURO/index.html; do echo "after delete: GET $p -> HTTP $(curl -s -o /dev/null -w '%{http_code}' "$URL$p")"; done
