@@ -1,4 +1,5 @@
 import {recordBrainRound} from "../results.mjs";
+import {swarmTrajectory,SWARM_SWAP_MS} from './swarm-motion.mjs';
 import {preloadArt,decorate,itemArt,artImg,withArt,hasArt,setBoard,artUrl,flapCycle} from "../art.mjs";
 // Art loads in the background: the lab (and its fair-resume/void listeners) never waits for it.
 const artReady=preloadArt(["NG03", "NG07", "NG21", "NG22", "NG23", "NG25"]);
@@ -48,18 +49,14 @@ function locate(node,i){const p=coords(i);node.style.left=p.left+'%';node.style.
 function swarmBoard(v,interactive=false){const b=add('div','','swarm'),nodes=[];for(let i=0;i<9;i++){let n;if(interactive){n=btn(b,hasArt('NG21')?'':'◆',()=>act('choose',{index:i}),'token'+(v.selected.includes(i)?' selected':''),false,'cell-'+i);fly(n,v.selected.includes(i)?'selection':null);n.setAttribute('aria-label','هدف '+ar(i+1));n.setAttribute('aria-pressed',String(v.selected.includes(i)))}else {n=el('div',hasArt('NG21')?'':v.marked.includes(i)?'★':'◆','token'+(v.marked.includes(i)?' marked':''));fly(n,v.marked.includes(i)?'study-marker':null);b.append(n)}locate(n,i);nodes.push(n)}flapCycle('NG21');return {b,nodes}}
 async function moveSwarm(v){
  const {b,nodes}=swarmBoard(v),ticket=epoch;
- const duration=600;
+ const duration=SWARM_SWAP_MS;
  for(const [a,c] of v.moves){
   if(ticket!==epoch)return;
   const p=nodes[a],q=nodes[c],u=coords(a),w=coords(c);
-  const horizontal=Math.floor(a/3)===Math.floor(c/3),size=b.clientWidth;
-  const dx=(w.left-u.left)*size/100,dy=(w.top-u.top)*size/100;
-  const arc=size*.105;
-  const animate=(node,x,y,sign)=>node.animate([
-   {transform:'translate(-50%,-50%) translate(0px,0px)'},
-   {transform:'translate(-50%,-50%) translate('+(x/2+(horizontal?0:arc*sign))+'px,'+(y/2+(horizontal?arc*sign:0))+'px)'},
-   {transform:'translate(-50%,-50%) translate('+x+'px,'+y+'px)'}
-  ],{duration,easing:'linear',fill:'forwards'});
+  const horizontal=Math.floor(a/3)===Math.floor(c/3),width=b.clientWidth,height=b.clientHeight;
+  const dx=(w.left-u.left)*width/100,dy=(w.top-u.top)*height/100;
+  const arc=Math.min(width,height)*.105;
+  const animate=(node,x,y,sign)=>node.animate(swarmTrajectory(x,y,arc,horizontal,sign),{duration,easing:'linear',fill:'forwards'});
   const aa=animate(p,dx,dy,1),bb=animate(q,-dx,-dy,-1);activeAnimations=[aa,bb];
   try{await Promise.all([aa.finished,bb.finished])}catch{return}
   if(ticket!==epoch)return;

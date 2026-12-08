@@ -300,7 +300,23 @@ with sync_playwright() as p:
    echo=play.locator('.puzzle-runtime .listeners')
    echo.locator('[data-action="watch:0"]').tap()
    expect(echo.locator('[data-action="watch:0"]')).to_have_class('selected')
-   motion_results.append({'reducedMotion':reduced,'river':'PASS','valve':'PASS','reef':'PASS','hold':'PASS','tide':'PASS','flow':'PASS','coral':'PASS','footprints':'PASS','herd':'PASS','roots':'PASS','clock':'PASS','temple':'PASS','lock':'PASS','mirror':'PASS','mazeMount':'PASS','mapControl':'PASS','pieceSelection':'PASS','harpRepeatedNote':'PASS','echo':'PASS'})
+   play.goto(url+'SEVEN_SEAS/07_LAB/seven-seas-host/index.html')
+   station=play.locator('[data-station="sea7_6"]')
+   station.evaluate("e=>e.closest('details').open=true")
+   station.tap()
+   vessels=play.locator('#runtime .jug')
+   expect(vessels).to_have_count(4)
+   vessels.nth(0).tap()
+   vessels.nth(3).tap()
+   expect(vessels.nth(3).locator('.measure i')).to_have_attribute('style','height:100%')
+   assert vessels.nth(0).locator('.measure i').evaluate("e=>parseFloat(e.style.height)")>66
+   if not reduced:
+    assert vessels.nth(3).locator('.measure i').evaluate("e=>e.getAnimations().some(a=>a.effect.getTiming().duration===460)")
+   else:
+    assert vessels.nth(3).locator('.measure i').evaluate("e=>e.getAnimations().length===0")
+   play.locator('#back').tap()
+   expect(play.locator('#runtime .puzzle-runtime')).to_have_count(0)
+   motion_results.append({'reducedMotion':reduced,'river':'PASS','valve':'PASS','reef':'PASS','hold':'PASS','tide':'PASS','flow':'PASS','coral':'PASS','footprints':'PASS','herd':'PASS','roots':'PASS','clock':'PASS','temple':'PASS','lock':'PASS','mirror':'PASS','mazeMount':'PASS','mapControl':'PASS','pieceSelection':'PASS','harpRepeatedNote':'PASS','echo':'PASS','seaPour':'PASS'})
   finally:
    live.close()
  (out/'motion-audit.json').write_text(json.dumps(motion_results,indent=2))

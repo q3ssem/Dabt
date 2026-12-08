@@ -7,6 +7,13 @@ export function makeReplayDriver({target, scope, signal, services}, mechanics) {
   let history = [], state = mechanics.initial(), ui = mechanics.freshUI();
   let board, status, outcome, undo;
   let hints = 0, mounted = false, disposed = false;
+  let waterEffects=[];
+  const stopWater=()=>{for(const a of waterEffects)a.cancel();waterEffects=[]};
+  const canMotion=()=>!document.hidden&&document.documentElement.dataset.motion!=='reduce'&&!document.defaultView.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const gauges=()=>Array.from(board?.querySelectorAll('.jug .measure i')??[]);
+  const gaugeHeights=()=>gauges().map(el=>el.style.height);
+  function animateWater(previous){if(!canMotion())return;gauges().forEach((el,i)=>{const from=previous[i],to=el.style.height;if(from===undefined||from===to||typeof el.animate!=='function')return;const a=el.animate([{height:from},{height:to}],{duration:460,easing:'cubic-bezier(.25,.65,.25,1)'});waterEffects.push(a);a.finished.then(()=>{waterEffects=waterEffects.filter(x=>x!==a)}).catch(()=>{});});}
+  scope.listen(document,'visibilitychange',()=>{if(document.hidden)stopWater()});
   const alive = () => !disposed && !signal.aborted;
 
   function replay(record) {
@@ -29,6 +36,7 @@ export function makeReplayDriver({target, scope, signal, services}, mechanics) {
 
   function show(message = '', error = false) {
     if (!mounted || !alive()) return;
+    stopWater();
     mechanics.render(board, state, ui, emit);
     status.textContent = message;
     status.classList.toggle('error', error);
@@ -68,9 +76,11 @@ export function makeReplayDriver({target, scope, signal, services}, mechanics) {
       sound('error');
       return {accepted:false,error:result.error || invalid};
     }
+    const previous=action.type==='pour'?gaugeHeights():null;
     state = result.state;
     history.push(structuredClone(action));
     show();
+    if(previous)animateWater(previous);
     sound(mechanics.won(state) ? 'success' : 'move');
     return {accepted:true};
   }
@@ -104,6 +114,7 @@ export function makeReplayDriver({target, scope, signal, services}, mechanics) {
     },
     dispose() {
       disposed = true;
+      stopWater();
       services.audio?.stop();
       target.replaceChildren();
     },

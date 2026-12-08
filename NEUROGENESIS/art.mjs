@@ -37,11 +37,24 @@ export function reducedMotion(){let m='system';try{m=/"motion":"(reduce|full|sys
 // NG21: one shared wing-flap cycle for every butterfly on screen (manifest: one butterfly, one
 // shared animation). Purely visual; never depends on which butterfly is a target. Stops itself
 // when no butterfly remains; frozen on frame 0 under reduced motion.
-let flapTimer=null,flapFrame=0;
+let flapTimer=null,flapFrame=0,flapGame=null;
+const stopFlaps=()=>{if(flapTimer!==null)clearInterval(flapTimer);flapTimer=null};
 export function flapCycle(game){
+ if(flapGame!==game){stopFlaps();flapFrame=0;flapGame=game;}
  const frames=(loaded.get(game)?.assets??[]).filter(a=>a.role==='flap-frame').sort((a,b)=>a.index-b.index).map(a=>url(game,a.path));
- if(!frames.length||flapTimer!==null||reducedMotion())return;
- flapTimer=setInterval(()=>{const flies=document.querySelectorAll('img.ng-fly');if(!flies.length){clearInterval(flapTimer);flapTimer=null;return}flapFrame=(flapFrame+1)%frames.length;for(const f of flies)f.src=frames[flapFrame]},110);
+ if(!frames.length)return;
+ const paint=()=>{const flies=document.querySelectorAll('img.ng-fly');for(const f of flies){const src=frames[flapFrame];if(f.src!==src)f.src=src}return flies.length};
+ if(document.hidden||reducedMotion()){stopFlaps();flapFrame=0;paint();return;}
+ // Newly mounted insects always join the same phase, never a target-specific frame.
+ if(!paint()||flapTimer!==null)return;
+ flapTimer=setInterval(()=>{if(document.hidden||reducedMotion()){stopFlaps();flapFrame=0;paint();return}flapFrame=(flapFrame+1)%frames.length;if(!paint())stopFlaps()},110);
+}
+if(typeof document!=='undefined'){
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)stopFlaps();else if(flapGame)flapCycle(flapGame)});
+ window.addEventListener('pagehide',stopFlaps);
+ window.addEventListener('pageshow',()=>{if(flapGame)flapCycle(flapGame)});
+ window.addEventListener('storage',e=>{if((e.key==='mindlab6:settings'||e.key===null)&&flapGame)flapCycle(flapGame)});
+ window.matchMedia('(prefers-reduced-motion: reduce)').addEventListener?.('change',()=>{if(flapGame)flapCycle(flapGame)});
 }
 // Manifest metadata of an asset (e.g. its Arabic name), or null.
 export const artMeta=(game,pred)=>find(game,pred);
