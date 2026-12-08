@@ -24,3 +24,17 @@ a.station-link:focus-visible{outline:3px solid var(--focus,#1a73e8);outline-offs
 
 /* Keep the playing surface inside the safe viewport without hiding overflow in compact/large-text modes. */
 .playing-puzzle #screen{overflow:auto;overscroll-behavior:none;scrollbar-gutter:auto}.playing-puzzle .runtime-bar{background:#f5f1e7;touch-action:manipulation}.playing-puzzle .runtime-mount{overscroll-behavior:contain}
+
+/* R02.3 victory dialog: lightweight, no backdrop blur or continuous animation. */
+.cr-victory{box-sizing:border-box;inline-size:min(350px,calc(100% - 32px));max-block-size:calc(100dvh - 36px);margin:auto;padding:24px 18px;border:1px solid #cfc0a7;border-radius:22px;background:#fffcf5;color:#292621;text-align:center;overflow:auto}
+.cr-victory::backdrop{background:rgba(41,38,33,.45)}
+.cr-victory .cr-win-mark{width:62px;height:62px;color:#34654e;margin:0 auto 12px;stroke-width:1.9}
+.cr-victory h2{font-size:calc(25px * var(--ml-text-scale,1));margin:0 0 8px;color:#344b41}
+.cr-victory p{overflow-wrap:anywhere;font-size:calc(16px * var(--ml-text-scale,1));line-height:1.5;margin:0 0 12px}
+.cr-victory .cr-win-saved{color:#34654e;font-size:14px}
+.cr-victory button{display:block;width:100%;min-height:48px;margin-top:8px;padding:8px 10px;border-radius:12px;border:1px solid #897c6b;font:inherit}
+.cr-victory .cr-win-primary{background:#344b41;color:#fff;border-color:#344b41}
+.cr-victory .cr-win-secondary{background:transparent;color:#344b41}
+@media(prefers-reduced-motion:no-preference){.cr-victory[open]{animation:cr-win-in .16s ease-out}@keyframes cr-win-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}}
+html[data-motion=reduce] .cr-victory{animation:none!important}
+html[data-contrast=high] .cr-victory{background:#fff;color:#111;border:2px solid #111}

@@ -49,7 +49,7 @@ const isStageSelect = s => s.tagName === 'SELECT' && !s.dataset.mlStage && s.opt
   // are game controls (e.g. 054 chooses a coin 1–12) and are never touched.
   (/مرحل/.test(s.getAttribute('aria-label') || '') || s.classList.contains('stages') || [...s.options].every(o => /مرحل/.test(o.textContent)));
 
-const stateOf = o => /✓/.test(o.textContent) ? 'done' : o.disabled ? 'locked' : 'open';
+const stateOf = o => o.disabled ? 'locked' : (o.dataset.mlCompleted==='true'||/✓/.test(o.textContent)) ? 'done' : 'open';
 
 function enhance(sel) {
   sel.dataset.mlStage = '1';
@@ -91,7 +91,7 @@ function enhance(sel) {
     sub.textContent = `${opts.length} مرحلة${done ? ` · ${done} مكتملة` : ''}${locked ? ` · ${locked} مقفلة` : ''}`;
   };
   const render = () => {
-    const sig = [...sel.options].map(o => o.value + stateOf(o)).join('|') + '#' + sel.value + (grid ? 'g' : '');
+    const sig = [...sel.options].map(o => o.value + ':' + stateOf(o) + ':' + String(o.disabled)).join('|') + '#' + sel.value + (grid ? 'g' : '');
     if (sig === last) return;
     last = sig; renderChip(); renderGrid();
   };
@@ -135,9 +135,9 @@ function enhance(sel) {
     grid.addEventListener('click', e => {
       const b = e.target.closest('button[data-stage]');
       if (!b || b.disabled) return;
+      const option=[...sel.options].find(o=>o.value===b.dataset.stage);if(!option||option.disabled){last='';render();return;}
       if (b.dataset.stage !== sel.value) {
         sel.value = b.dataset.stage;
-        sel.dispatchEvent(new Event('input', {bubbles: true}));
         sel.dispatchEvent(new Event('change', {bubbles: true}));
       }
       close();
@@ -157,10 +157,10 @@ function enhance(sel) {
   // follow the engine: it sets .value directly (no event) and edits options (disabled, ✓) on every update
   const proto = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, 'value');
   Object.defineProperty(sel, 'value', {configurable: true, get() { return proto.get.call(this); }, set(v) { proto.set.call(this, v); queueMicrotask(render); }});
-  new MutationObserver(() => render()).observe(sel, {subtree: true, childList: true, attributes: true, characterData: true});
+  const changes=new MutationObserver(() => render());changes.observe(sel, {subtree: true, childList: true, attributes: true, characterData: true});
   sel.addEventListener('change', render);
   // the puzzle closes (route change / engine teardown): remove its sheet with it
-  const gone = new MutationObserver(() => { if (!chip.isConnected) { close(false); sheet?.remove(); gone.disconnect(); } });
+  const gone = new MutationObserver(() => { if (!chip.isConnected) { close(false); sheet?.remove(); changes.disconnect(); gone.disconnect(); } });
   gone.observe(document.body, {subtree: true, childList: true});
   render();
 }

@@ -1,3 +1,5 @@
+import {createStagePolicy} from './ui/stage-policy.js';
+import {syncStageControls,showCompletion,completionSound} from './ui/completion.js';
 import {runtimeFit,polishRuntimeFit} from './ui/runtime-fit.js';
 import {initTitan} from './titan-integration.js';
 import {iconNode,decorateNavigation,polishTreeChrome} from './ui/icons.js';
@@ -17,7 +19,7 @@ const screen=document.querySelector('#screen'),scope=new Scope(),audio=new Audio
 let storage;try{storage=window.localStorage}catch{}
 decorateNavigation(document);
 const titan=initTitan({storage});let enginePackages=null;
-const progress=new Progress(storage,{namespace:'dragonwar1-library'}),registry=new Registry(),host=new Host(registry,{audio,save:new SaveStore(storage),progress});
+const progress=new Progress(storage,{namespace:'dragonwar1-library'}),registry=new Registry(),host=new Host(registry,{audio,save:new SaveStore(storage),progress,stagePolicy:createStagePolicy,onCheckpoint:presentCheckpoint});
 audio.bindVisibility(document,scope);
 const sound=document.querySelector('#sound');
 /* R02 integration: multi-stage engines mount their own shadow root without the shared runtime, so they
@@ -54,10 +56,27 @@ scope.listen(window,'popstate',showRoute);
 scope.listen(window,'hashchange',showRoute);
 scope.listen(window,'pagehide',event=>{suspended=true;try{settingsAtHide=storage?.getItem('mindlab6:settings')??null}catch{}try{host.close()}catch(error){console.error('library cleanup failed',error)}finally{titan.stats.stop();renderedRoute=null;if(!event.persisted)scope.dispose()}});
 scope.listen(window,'pageshow',event=>{if(!event.persisted)return;suspended=false;try{if((storage?.getItem('mindlab6:settings')??null)!==settingsAtHide){location.reload();return}}catch{}showRoute()});
+function presentCheckpoint(update){
+ if(current!=='puzzle'||suspended)return;
+ const mount=screen.querySelector('.runtime-mount');if(!mount?.isConnected)return;
+ syncStageControls(mount,update.stage);
+ let failure=screen.querySelector('[data-cr-save-error]');
+ if(update.denied)return;
+ if(update.save==='failed'||update.pending){
+  if(!failure){failure=el('div','notice');failure.dataset.crSaveError='1';failure.setAttribute('role','status');failure.append(el('p','','تعذر تثبيت التقدم. حاول الحفظ مجددًا قبل الانتقال.'),button('إعادة محاولة الحفظ','',()=>{try{host.checkpoint()}catch{}}));mount.before(failure);fitRuntime();}return;
+ }
+ if(failure){failure.remove();fitRuntime();}
+ if(!update.event)return;
+ completionSound(audio,update.event);
+ if(update.event==='transition')return;
+ const id=resolveRoute(location.hash,routes).id,item=routes.puzzles.find(p=>p.id===id&&p.visibility==='normal');if(!item)return;
+ showCompletion(screen,{title:item.title,event:update.event,stage:update.stage,onNext:()=>{if(mount.isConnected){const next=host.stageInfo()?.next;if(next)try{host.dispatch(next)}catch{presentCheckpoint({save:'failed',stage:host.stageInfo()})}}},onLibrary:()=>go('library')});
+}
+
 function render(page,id){titan.stats.stop();screen.dataset.crPage=page;screen.replaceChildren();
  if(page==='puzzle'){
   const item=routes.puzzles.find(p=>p.id===id&&p.visibility==='normal');if(!item||!registry.get(id)){screen.append(head('اللغز غير متاح','اختر لغزًا آخر من المكتبة.'),button('العودة للمكتبة','back',()=>go('library')));return;}
-  const bar=el('div','runtime-bar');const toggle=button('','runtime-sound',toggleSound);toggle.dataset.audioToggle='true';const soundStatus=el('p','notice','');soundStatus.dataset.runtimeSoundStatus='true';soundStatus.setAttribute('role','status');soundStatus.hidden=true;bar.append(button('المكتبة','',()=>go('library')),toggle);const mount=el('div','runtime-mount');screen.append(bar,soundStatus,mount);fitRuntime();screen.scrollTop=0;syncSound();let mounted=false;mount.addEventListener('pointerdown',()=>{if(mounted)titan.stats.input()},{passive:true});mount.addEventListener('keydown',()=>{if(mounted)titan.stats.input()});mount.addEventListener('click',e=>{if(mounted&&e.composedPath().some(n=>n?.tagName==='BUTTON'&&(n.id==='hint'||n.dataset?.test==='hint'||n.textContent.trim()==='تلميح')))titan.stats.hint()});/* R04.26: count the engine's own hint button; hints themselves stay the engine's */host.open(id,mount).then(ok=>{if(!ok||!mount.isConnected||suspended)return;mounted=true;touchFloor(mount);polishRuntimeFit(mount.querySelector('.puzzle-runtime'));if(id==='pz_aring')polishTreeChrome(mount);try{enhanceStages(mount)}catch{}const restored=host.status().restore;if(restored==='invalid'||restored==='unavailable-or-corrupt')screen.querySelector('[data-runtime-sound-status]').after(notice('تعذر استعادة سجل اللغز السابق. عُرضت بدايته دون تغيير السجل. لن يُستبدل عند الحفظ إلا بعد حفظ نسخة مطابقة منه في البيانات المحلية؛ إذا تعذرت الحماية فلن يُحفظ التقدم الجديد.'));fitRuntime();scope.frame(()=>{if(mount.isConnected)fitRuntime()});titan.resume.opened('library',id);titan.stats.start(id);titan.stats.visibility(!document.hidden);try{titan.prefetchNext(enginePackages?.packages??[],id,routes.puzzles.filter(x=>x.visibility==='normal').map(x=>x.id))}catch{}}).catch(e=>{console.warn('puzzle open failed',id,String(e?.message||e),String(e?.stack||'').slice(0,300));if(!mount.isConnected||suspended)return;if(!navigator.onLine){mount.replaceChildren(notice('هذا اللغز لم يُفتح سابقًا على هذا الجهاز، لذلك لا يتوفر دون اتصال. اتصل بالإنترنت مرة واحدة لفتحه.'));return}if(current==='puzzle')mount.replaceChildren(notice('تعذر فتح اللغز. عد للمكتبة وأعد المحاولة.'))});return;
+  const bar=el('div','runtime-bar');const toggle=button('','runtime-sound',toggleSound);toggle.dataset.audioToggle='true';const soundStatus=el('p','notice','');soundStatus.dataset.runtimeSoundStatus='true';soundStatus.setAttribute('role','status');soundStatus.hidden=true;bar.append(button('المكتبة','',()=>go('library')),toggle);const mount=el('div','runtime-mount');screen.append(bar,soundStatus,mount);fitRuntime();screen.scrollTop=0;syncSound();let mounted=false;mount.addEventListener('pointerdown',()=>{if(mounted)titan.stats.input()},{passive:true});mount.addEventListener('keydown',()=>{if(mounted)titan.stats.input()});mount.addEventListener('click',e=>{if(mounted&&e.composedPath().some(n=>n?.tagName==='BUTTON'&&(n.id==='hint'||n.dataset?.test==='hint'||n.textContent.trim()==='تلميح')))titan.stats.hint()});/* R04.26: count the engine's own hint button; hints themselves stay the engine's */host.open(id,mount).then(ok=>{if(!ok||!mount.isConnected||suspended)return;mounted=true;touchFloor(mount);polishRuntimeFit(mount.querySelector('.puzzle-runtime'));if(id==='pz_aring')polishTreeChrome(mount);try{syncStageControls(mount,host.stageInfo());enhanceStages(mount)}catch{}const restored=host.status().restore;if(restored==='invalid'||restored==='unavailable-or-corrupt')screen.querySelector('[data-runtime-sound-status]').after(notice('تعذر استعادة سجل اللغز السابق. عُرضت بدايته دون تغيير السجل. لن يُستبدل عند الحفظ إلا بعد حفظ نسخة مطابقة منه في البيانات المحلية؛ إذا تعذرت الحماية فلن يُحفظ التقدم الجديد.'));fitRuntime();scope.frame(()=>{if(mount.isConnected)fitRuntime()});titan.resume.opened('library',id);titan.stats.start(id);titan.stats.visibility(!document.hidden);try{titan.prefetchNext(enginePackages?.packages??[],id,routes.puzzles.filter(x=>x.visibility==='normal').map(x=>x.id))}catch{}}).catch(e=>{console.warn('puzzle open failed',id,String(e?.message||e),String(e?.stack||'').slice(0,300));if(!mount.isConnected||suspended)return;if(!navigator.onLine){mount.replaceChildren(notice('هذا اللغز لم يُفتح سابقًا على هذا الجهاز، لذلك لا يتوفر دون اتصال. اتصل بالإنترنت مرة واحدة لفتحه.'));return}if(current==='puzzle')mount.replaceChildren(notice('تعذر فتح اللغز. عد للمكتبة وأعد المحاولة.'))});return;
  }
 
  if(page==='settings'){titan.renderSettings(screen,{head,notice,go,soundBinding});return;}
