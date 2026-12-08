@@ -25,7 +25,7 @@ export function createAbyssalView({
   const valveRefs = [];
   const pipeRefs = [];
   let domBuildsCount = 0;
-  let drag = null;
+  let drag = null; let lastAngles=null;
   const cancel = () => { if (!drag) return; const d=drag; drag=null; try { if(d.btn.hasPointerCapture(d.id)) d.btn.releasePointerCapture(d.id); } catch {} };
   const doc=machineEl.ownerDocument; doc.addEventListener("visibilitychange",cancel,{signal}); doc.defaultView?.addEventListener("blur",cancel,{signal});
 
@@ -161,6 +161,7 @@ export function createAbyssalView({
       btn.addEventListener('pointerdown', ev => { if (drag || !ev.isPrimary || ev.button!==0 || btn.disabled) return; drag={id:ev.pointerId,x:ev.clientX,btn}; try{btn.setPointerCapture(ev.pointerId)}catch{} }, {signal});
       btn.addEventListener('pointerup', ev => { if (!drag || drag.id!==ev.pointerId || drag.btn!==btn) return; const dx=ev.clientX-drag.x;cancel();if(!btn.disabled)onValveTurn?.(i,dx < -22 ? -1 : 1); }, {signal});
       for(const event of ['pointercancel','lostpointercapture'])btn.addEventListener(event,ev=>{if(drag?.id===ev.pointerId)cancel()},{signal});
+      btn.addEventListener('click',ev=>{if(ev.detail===0&&!btn.disabled)onValveTurn?.(i,1)},{signal});
       btn.addEventListener('keydown',ev=>{if(btn.disabled)return;if(['ArrowLeft','ArrowRight',' ','Enter'].includes(ev.key)){ev.preventDefault();onValveTurn?.(i,ev.key==='ArrowLeft'?-1:1)}},{signal});
 
       frag.appendChild(btn);
@@ -184,6 +185,9 @@ export function createAbyssalView({
 
       const vr = valveRefs[i];
       vr.wheel.style.transform = `rotate(${snap.wheelAngles[i].toFixed(2)}deg)`;
+      vr.btn.dataset.flow=String(snap.rates[i]);
+      vr.btn.style.setProperty('--flow-glow',String(snap.rates[i]/Math.max(1,snap.maxRate??6)));
+      if(lastAngles&&lastAngles[i]!==snap.wheelAngles[i]&&!snap.isSolved){vr.btn.classList.remove('is-turning');void vr.btn.offsetWidth;vr.btn.classList.add('is-turning');}
       vr.rateEl.textContent = String(snap.rates[i]);
       vr.btn.setAttribute('aria-label', `صمام ${VALVE_LABELS_AR[i]}: تدفق ${snap.rates[i]}`);
 
@@ -196,6 +200,7 @@ export function createAbyssalView({
       }
     }
 
+    lastAngles=snap.wheelAngles.slice();
     if (stageRootEl) {
       stageRootEl.classList.toggle('is-victory', Boolean(snap.isSolved));
     }

@@ -488,3 +488,32 @@ body.ab-body {
 .ab-pipe-left,.ab-pipe-right {top:17.99%;height:64.02%;width:7.5%;transform:translateX(-50%);}
 .ab-pipe-left {left:17.36%;}
 .ab-pipe-right {left:82.64%;right:auto;}
+
+/* R03.3 Valve Master: layered painted hardware, no programmatically drawn assets. */
+.ab-stage{--ab-gold:#f1cf88;--ab-danger:#ff7a59;--ab-turquoise-glow:rgba(37,208,223,.45);--ab-parchment-ink:#2a1c10}
+.ab-machine{isolation:isolate;grid-template-columns:1fr .92fr 1fr;grid-template-rows:1fr .9fr 1fr;aspect-ratio:1/1.06;max-height:430px}
+.ab-pipe-top,.ab-pipe-bottom{left:17.12%;width:65.76%}
+.ab-pipe-top{top:17.24%}.ab-pipe-bottom{top:82.76%}
+.ab-pipe-left,.ab-pipe-right{top:17.24%;height:65.52%}.ab-pipe-left{left:17.12%}.ab-pipe-right{left:82.88%}
+.ab-tank{width:min(100%,124px);height:auto;aspect-ratio:132/140}
+.ab-valve{width:min(100%,126px);height:auto;aspect-ratio:1;isolation:isolate;touch-action:pan-y;outline-offset:3px}
+.ab-valve-body{filter:drop-shadow(0 4px 5px #03111bdc) drop-shadow(0 0 1px #c79557);transform:scale(1.02)}
+.ab-valve-wheel{width:82%;height:82%;top:9%;left:9%;filter:drop-shadow(0 5px 3px #020b12d9) drop-shadow(0 0 1px #edbe76);transition:transform 280ms cubic-bezier(.18,.82,.24,1),filter 180ms ease;will-change:transform}
+.ab-valve[data-flow]:not([data-flow="0"]) .ab-valve-wheel{filter:drop-shadow(0 5px 3px #020b12d9) drop-shadow(0 0 calc(2px + 3px * var(--flow-glow)) rgba(92,218,221,.55))}
+.ab-valve-dir{top:-5px;font-size:11px;padding:2px 7px}
+.ab-valve-rate{bottom:-5px;font-size:17px;min-width:34px;padding:1px 8px;color:#f5e6c0;background:#12343f;border-color:#bb9256;box-shadow:0 2px 5px #0008}
+.ab-valve:focus-visible{outline:2px solid #d9fcfa}
+.ab-valve.is-turning .ab-valve-rate{animation:abRatePulse 280ms ease-out}
+@keyframes abRatePulse{0%{opacity:.68}100%{opacity:1}}
+.ab-pipe{transition:filter 250ms ease}
+.ab-pipe.is-flowing{animation:abPressureGlow 2.8s ease-in-out infinite alternate}
+@keyframes abPressureGlow{from{filter:drop-shadow(0 0 3px #25d0df55)}to{filter:drop-shadow(0 0 6px #25d0dfaa)}}
+.ab-stage.is-victory .ab-valve-wheel{filter:drop-shadow(0 4px 3px #00151b) drop-shadow(0 0 7px #95ebc2)}
+.ab-stage.is-victory .ab-pipe.is-flowing{animation:abPressureGlow 1.6s ease-in-out 2 alternate}
+.ab-clue-grid{grid-template-columns:1fr;gap:4px;font-size:13px;line-height:1.45}
+.ab-clue-scroll{flex-shrink:0;padding:13px 21px 15px}.ab-clue-grid span{overflow-wrap:normal}
+.ab-telemetry{border-radius:12px;min-height:42px;line-height:1.45;flex-shrink:0}
+.ab-controls button:disabled{opacity:.55;cursor:default}
+@media(max-width:360px){.ab-clue-grid{font-size:12px}.ab-valve-dir{font-size:10px}.ab-valve-rate{font-size:15px}}
+@media(prefers-reduced-motion:reduce){.ab-stage *,.ab-stage *::before,.ab-stage *::after{animation:none!important;transition:none!important}}
+:host-context(html[data-motion=reduce]) .ab-stage *,:host-context(html[data-motion=reduce]) .ab-stage *::before,:host-context(html[data-motion=reduce]) .ab-stage *::after{animation:none!important;transition:none!important}

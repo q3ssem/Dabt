@@ -1,0 +1,3 @@
+# R03.3 Valve Master
+
+Five new exact unique pressure stages; 12,060 candidate checks across both engines, 110 integration checks, 8–12 minimum cyclic turns. Historic proofs/rates and current/attempted stages retained; old pristine prior visits cannot be distinguished. Fixed universal animation suppression; larger layered valve wheel, 280ms rotation, pressure glow and tank animation, readable four clue lines, reduced motion. Current certified raster artwork retained pending import of new painted transparent art. Browser/touch, Node full build and actual art fit pending. Old reader does not accept new format; backup before rollback. No main or production changes.
