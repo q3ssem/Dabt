@@ -1,0 +1,3 @@
+import assert from 'node:assert/strict';
+import {CUE_RATE,completionPCM,completionWav} from '../03_APPLICATION/ui/polish-sound.js';
+for(const name of ['stage','victory']){const pcm=completionPCM(name),wav=completionWav(name),v=new DataView(wav.buffer);assert.equal(CUE_RATE,22050);assert.equal(pcm[0],0);assert.ok(pcm.slice(-400).every(x=>x===0));assert.ok(Math.max(...pcm.map(Math.abs))<10000);assert.ok(Math.abs(pcm.reduce((s,x)=>s+x,0)/pcm.length)<5);assert.equal(v.getUint32(4,true),wav.length-8);assert.equal(v.getUint32(40,true),pcm.length*2);assert.equal(v.getUint32(24,true),CUE_RATE);}assert.equal(completionWav('transition'),null);assert.ok(completionPCM('victory').length>completionPCM('stage').length);console.log('Original completion cues verified');

@@ -1,6 +1,6 @@
 // R02.3 — scoped presentation. Only Host-confirmed completion generates a celebration.
 import {iconNode} from './icons.js';
-import {noteSequence} from '../../02_CORE/tone.js';
+import {completionMedia} from './polish-sound.js';
 export function syncStageControls(mount,info){
  if(!mount||!info)return;const shadow=mount.querySelector('.puzzle-runtime')?.shadowRoot;if(!shadow)return;
  const open=new Set(info.available),done=new Set(info.completed),idx=info.order.indexOf(info.active);
@@ -18,7 +18,7 @@ export function syncStageControls(mount,info){
  const selector=info.id==='pz_pvalve'?'.ab-stage-btn':info.id==='pz_pipe'?'.living-stages button':null;
  if(selector){const bs=[...shadow.querySelectorAll(selector)];if(bs.length===info.order.length)bs.forEach((b,i)=>{const id=info.order[i];const disabled=!open.has(id),state=done.has(id)?'done':open.has(id)?'open':'locked';if(b.disabled!==disabled)b.disabled=disabled;if(b.dataset.crStageState!==state)b.dataset.crStageState=state;});}
 }
-export function completionSound(audio,event){if(audio.muted||document.hidden)return;try{void audio.play(noteSequence(event==='victory'?[0,4,7,12]:event==='stage'?[4,7,12]:[7,12]));}catch{}}
+export function completionSound(audio,event){if(audio.muted||document.hidden||!['stage','victory'].includes(event))return;try{const media=completionMedia(event);if(media)void audio.play(media);}catch{}}
 export function showCompletion(screen,{title,event,stage,onNext,onLibrary}){
  if(screen.querySelector('.cr-victory[open]'))return;
  const doc=screen.ownerDocument,dialog=doc.createElement('dialog');dialog.className='cr-victory';dialog.setAttribute('aria-label',event==='victory'?'اكتمل اللغز':'اكتملت المرحلة');
