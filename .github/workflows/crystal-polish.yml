@@ -1,0 +1,63 @@
+name: Crystal II polish QA
+on:
+  push:
+    branches: ['integration/mindlab-vi-crystal-ii-r01']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  engines:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify package bytes and SHA-256
+        run: node 09_QA/crystal-polish-integrity.mjs
+      - name: Verify regenerated manifest
+        run: node TITAN/tools/build-engine-packages.mjs && git diff --exit-code -- 04_PUZZLES/PACKAGE_MANIFESTS.json
+      - name: Crystal regressions
+        shell: bash
+        run: |
+          failed=0
+          for f in 09_QA/crystal-*.mjs; do
+            echo "::group::$f"
+            node "$f" || failed=1
+            echo "::endgroup::"
+          done
+          exit "$failed"
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright==1.57.0
+      - run: playwright install --with-deps ${{ matrix.engine }}
+      - name: Navigation, lobby and session cleanup
+        run: python 09_QA/combined_navigation.py ${{ matrix.engine }} --report navigation.json
+      - name: Visual audit and screenshots
+        if: always()
+        shell: bash
+        run: |
+          python -m http.server 8765 --bind 127.0.0.1 >/tmp/crystal-http.log 2>&1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          for i in {1..20}; do curl -fsS http://127.0.0.1:8765/ >/dev/null && break; sleep 1; done
+          python 09_PREVIEW_QA/visual_audit.py ${{ matrix.engine }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: crystal-polish-${{ matrix.engine }}
+          path: |
+            navigation.json
+            preview-qa/
+          if-no-files-found: warn
