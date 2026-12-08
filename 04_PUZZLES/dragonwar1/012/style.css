@@ -22,3 +22,6 @@ header p { font-size: 14px; }
 
 .dial{isolation:isolate}.dial::before{content:'';position:absolute;inset:-10px;background:url(assets/metal-rim-r04.png) center/contain no-repeat;pointer-events:none;z-index:0}.dial .lens{z-index:0}.dialcenter{z-index:1}.shutter{z-index:2}.shutter[data-fixed="1"]{border-style:double;border-width:4px}.toolbar button{min-height:48px}
 .toolbar button{min-width:48px;min-height:48px;padding-inline:5px;font-size:14px}.toolbar .primary{flex:1.5}
+
+/* R03.9: optional expert choice before playing. */
+.expert-choices{display:flex;gap:6px;width:100%;flex-shrink:0;justify-content:center}.expert-choices[hidden]{display:none!important}.expert-choices button{flex:1;min-height:44px;padding:3px 6px;border:1px solid #a39170;border-radius:9px;background:#f9f5e8}.expert-choices button[aria-pressed=true]{background:#174d49;color:#fff;border-color:#174d49}

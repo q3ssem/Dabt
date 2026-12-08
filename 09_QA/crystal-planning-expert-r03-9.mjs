@@ -1,0 +1,26 @@
+import assert from 'node:assert/strict';
+import {createEngine as herd,solve,EXPERT_LIMIT} from '../04_PUZZLES/dragonwar1/010/engine.mjs';
+import light from '../04_PUZZLES/dragonwar1/012/definition.mjs';
+import {createEngine as lamp} from '../04_PUZZLES/dragonwar1/012/engine.js';
+import {model as lm} from '../04_PUZZLES/dragonwar1/012/driver.mjs';
+const ch={type:'challenge',mode:'expert'};
+const path=solve().path;
+assert.equal(path.length,25);assert.equal(EXPERT_LIMIT,path.length);
+let h=herd();assert.ok(h.dispatch(ch).ok);assert.equal(h.snapshot().budget,25);assert.equal(h.serialize().mode,'expert');
+for(const to of path)assert.ok(h.dispatch({type:'move',to}).ok);
+assert.ok(h.isSolved());const copy=herd();assert.ok(copy.restore(h.serialize()));assert.deepEqual(copy.serialize(),h.serialize());assert.deepEqual(copy.snapshot(),h.snapshot());
+const original=herd();assert.ok(original.dispatch({type:'move',to:path[0]}).ok);assert.ok(!original.dispatch(ch).ok);assert.equal(original.serialize().mode,undefined);assert.ok(copy.restore(original.serialize()));assert.deepEqual(copy.serialize(),original.serialize());
+let miss=herd();assert.ok(miss.dispatch(ch).ok);let spent=0;
+while(miss.snapshot().turn<EXPERT_LIMIT){const s=miss.snapshot();const moves=[s.pos,s.pos-8,s.pos+8,s.pos-1,s.pos+1].filter(to=>to!==7);const m=moves.find(to=>{const trial=herd();return trial.restore(miss.serialize())&&trial.dispatch({type:'move',to}).ok});assert.notEqual(m,undefined);assert.ok(miss.dispatch({type:'move',to:m}).ok);assert.ok(++spent<=EXPERT_LIMIT)}
+assert.equal(miss.isSolved(),false);assert.equal(miss.dispatch({type:'move',to:miss.snapshot().pos}).ok,false);assert.ok(miss.dispatch({type:'undo'}).ok);assert.equal(miss.snapshot().turn,24);
+const hard={...light,...light.expert},c=lamp(light),e=lamp(hard);
+assert.equal(c.solutions().length,1);assert.equal(e.solutions().length,1);
+assert.equal(Object.keys(light.fixed).length,4);assert.equal(Object.keys(hard.fixed).length,3);
+const distance=(a,b)=>a.filter((x,i)=>x!==b[i]).length;
+assert.equal(distance(c.solutions()[0],light.initial),10);assert.equal(distance(e.solutions()[0],hard.initial),13);
+const move=(r,a)=>{const x=lm.transition(r,a);assert.equal(x.error,undefined);assert.deepEqual(lm.restore(x.state),x.state);return x.state};
+let raw=move(lm.initial(),ch);assert.equal(lm.snapshot(raw).mode,'expert');assert.equal(lm.snapshot(raw).started,false);
+for(let i=0;i<hard.n;i++)if(raw.bits[i]!==e.solutions()[0][i])raw=move(raw,{type:'toggle',index:i});
+assert.ok(lm.transition(raw,{type:'challenge',mode:'classic'}).error);raw=move(raw,{type:'check'});assert.ok(lm.won(raw));
+const legacy=c.serialize(c.apply(c.initial(),{type:'toggle',index:0}).state);assert.deepEqual(lm.restore(legacy),legacy);assert.equal(lm.snapshot(legacy).mode,'classic');assert.ok(lm.transition(legacy,ch).error);
+console.log(JSON.stringify({herd:{minimum:25,expertLimit:25,legacyReplay:true},lighthouse:{fixed:[4,3],minimum:[10,13],unique:true,legacySave:true}}));
