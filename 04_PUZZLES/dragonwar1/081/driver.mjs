@@ -1,7 +1,7 @@
-import {frequencySequence} from '../../../02_CORE/tone.js';
+import {pluckTone} from '../../../02_CORE/tone.js';
 export const HARP_FREQUENCIES=Object.freeze([261.63,293.66,329.63,392,440]);
 export function harpActionAudio(action){
- if(action.type==='pluck'&&Number.isInteger(action.note)&&action.note>=1&&action.note<=5)return frequencySequence([HARP_FREQUENCIES[action.note-1]]);
+ if(action.type==='pluck'&&Number.isInteger(action.note)&&action.note>=1&&action.note<=5)return pluckTone(HARP_FREQUENCIES[action.note-1]);
 }
 import level from './definition.mjs';
 import {factoryModel} from '../factory-model.mjs';

@@ -17,6 +17,7 @@ export class AudioService {
  async play(audio){
   this.stop();if(this.muted||this.#hidden)return false;
   const epoch=this.#epoch;this.#current=audio;
+  try{audio.playsInline=true}catch{}
   try{await audio.play();if(epoch!==this.#epoch){if(this.#current!==audio)try{audio.pause()}catch{}return false}return true}
   catch{if(epoch===this.#epoch)this.stop();return false}
  }

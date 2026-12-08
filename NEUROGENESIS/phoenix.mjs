@@ -1,7 +1,7 @@
 // PHOENIX III presentation layer for the 16 brain games (cover screen, shared sound effects).
 // Presentation only: never touches a round's rules, scoring, timing, save data or results.
 // - Cover: shown once when a game is opened, before its first round, never during a round.
-// - Sound: muted by default (player toggle, remembered on this device); effects fire only on a
+// - Sound: enabled by default (player toggle, remembered on this device); effects fire only on a
 //   live engine transition caused by the player, never on render/restore, never during
 //   encoding or timed display phases, never before the result in timed modes. NG13 keeps its
 //   own research tones; shared effects are silent there in audio-visual mode until the result.
@@ -41,7 +41,8 @@ const KEY = 'mindlab6:ng-sfx';
 
 export function createSfx() {
   const doc = document;
-  let on = storage()?.getItem(KEY) === 'on', current = null;
+  let on = true, current = null;
+  try { on = storage()?.getItem(KEY) !== 'off'; } catch {}
   const fmt = (() => { const a = doc.createElement('audio'); return a.canPlayType('audio/ogg; codecs="vorbis"') ? 'ogg' : 'm4a'; })();
   const cache = new Map();
   const src = ev => PHOENIX.sfx?.[ev]?.[fmt] ? new URL(PHOENIX.sfx[ev][fmt], base).href : null;
@@ -95,7 +96,7 @@ export function createSfx() {
     },
     stop,
     toggle(button) {
-      on = !on; storage()?.setItem(KEY, on ? 'on' : 'off'); if (!on) stop();
+      on = !on; try { storage()?.setItem(KEY, on ? 'on' : 'off'); } catch {} if (!on) stop();
       if (button) { button.setAttribute('aria-pressed', String(on)); button.textContent = on ? 'المؤثرات: تعمل' : 'المؤثرات: مكتومة'; }
       if (on) for (const ev of Object.keys(PHOENIX.sfx ?? {})) el(ev);
     },

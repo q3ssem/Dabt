@@ -7,7 +7,7 @@ import {normalizeText} from './text-settings.js';
 import {LANGS} from './i18n.js';
 export const SETTINGS_KEY='mindlab6:settings';
 export const SETTINGS_VERSION=2;
-export const DEFAULT_SETTINGS=Object.freeze({sound:false,music:false,effects:true,lang:'ar',text:normalizeText(),motion:'system',hints:'on',contrast:'normal',haptics:true});
+export const DEFAULT_SETTINGS=Object.freeze({sound:true,music:false,effects:true,lang:'ar',text:normalizeText(),motion:'system',hints:'on',contrast:'normal',haptics:true});
 const keys=Object.keys(DEFAULT_SETTINGS);
 export function validSettings(x){
  return !!x&&keys.every(k=>Object.hasOwn(x,k))&&Object.keys(x).length===keys.length&&typeof x.sound==='boolean'&&typeof x.music==='boolean'&&typeof x.effects==='boolean'&&!!LANGS[x.lang]
