@@ -1,23 +1,28 @@
 import stages from './stages.mjs';
+import masterStages from './master-stages.mjs';
 import {conflicts as originalConflicts, act as originalAct} from './original-engine.mjs';
 export {stages};
 export const copy=x=>structuredClone(x), defs=new Map(stages.map(s=>[s.stageId,s.definition])), ids=stages.map(s=>s.stageId);
+const masterDefs=new Map(masterStages.map(s=>[s.stageId,s.definition]));
+export const definition=(s,id)=>s.schema===3&&!s.classicIds.includes(id)?masterDefs.get(id):defs.get(id);
 const init=d=>({grid:d.givens.slice(),undo:[],redo:[],checked:false});
-export const initial=()=>({schema:2,stageId:ids[0],records:Object.fromEntries(ids.map(id=>[id,init(defs.get(id))]))});
+export const initial=()=>({schema:3,bank:'binary-master-v1',classicIds:[],stageId:ids[0],records:Object.fromEntries(ids.map(id=>[id,init(masterDefs.get(id))]))});
 export const current=s=>s.records[s.stageId];
 export const conflicts=(d,g)=>originalConflicts({definition:d,grid:g});
 export const legal=(d,g)=>Array.isArray(g)&&g.length===d.size*d.size&&g.every((v,i)=>[-1,0,1].includes(v)&&(d.givens[i]===-1||d.givens[i]===v));
 export const solved=(d,g)=>legal(d,g)&&!g.includes(-1)&&conflicts(d,g).length===0;
-export const isSolved=s=>ids.every(id=>s.records[id].checked&&solved(defs.get(id),s.records[id].grid));
+export const isSolved=s=>ids.every(id=>s.records[id].checked&&solved(definition(s,id),s.records[id].grid));
 const editOk=(d,h)=>Array.isArray(h)&&h.length===3&&Number.isInteger(h[0])&&h[0]>=0&&h[0]<d.givens.length&&d.givens[h[0]]===-1&&[-1,0,1].includes(h[1])&&h[2]===(h[1]+2)%3-1;
 export function validateState(s){
- if(!s||s.schema!==2||!defs.has(s.stageId)||!s.records||Object.keys(s.records).length!==ids.length)return false;
- return ids.every(id=>{const r=s.records[id],d=defs.get(id);if(!r||!legal(d,r.grid)||typeof r.checked!=='boolean'||(r.checked&&!solved(d,r.grid))||!Array.isArray(r.undo)||!Array.isArray(r.redo)||r.undo.length+r.redo.length>2048||![...r.undo,...r.redo].every(h=>editOk(d,h)))return false;
+ if(!s||![2,3].includes(s.schema)||!defs.has(s.stageId)||!s.records||Object.keys(s.records).length!==ids.length)return false;
+ if(s.schema===3&&(s.bank!=='binary-master-v1'||!Array.isArray(s.classicIds)||new Set(s.classicIds).size!==s.classicIds.length||s.classicIds.some(id=>!defs.has(id))))return false;
+ return ids.every(id=>{const r=s.records[id],d=definition(s,id);if(!r||!legal(d,r.grid)||typeof r.checked!=='boolean'||(r.checked&&!solved(d,r.grid))||!Array.isArray(r.undo)||!Array.isArray(r.redo)||r.undo.length+r.redo.length>2048||![...r.undo,...r.redo].every(h=>editOk(d,h)))return false;
  const b=r.grid.slice();for(let i=r.undo.length-1;i>=0;i--){const [k,a,z]=r.undo[i];if(b[k]!==z)return false;b[k]=a}if(!b.every((v,i)=>v===d.givens[i]))return false;
  const c=r.grid.slice();for(let i=r.redo.length-1;i>=0;i--){const [k,a,z]=r.redo[i];if(c[k]!==a)return false;c[k]=z}return true;});
 }
+export function normalize(s){if(!validateState(s))return null;if(s.schema===3)return copy(s);const classicIds=ids.filter(id=>id===s.stageId||s.records[id].checked||s.records[id].undo.length||s.records[id].redo.length);const out=initial();out.stageId=s.stageId;out.classicIds=classicIds;for(const id of classicIds)out.records[id]=copy(s.records[id]);return validateState(out)?out:null;}
 export function transition(s,a){
- const r=current(s),d=defs.get(s.stageId),bad=()=>({accepted:false,message:'الحركة غير متاحة.'}); if(!a||typeof a.type!=='string')return bad();
+ const r=current(s),d=definition(s,s.stageId),bad=()=>({accepted:false,message:'الحركة غير متاحة.'}); if(!a||typeof a.type!=='string')return bad();
  if(a.type==='stage'){const id=a.stageId;if(!defs.has(id))return bad();s.stageId=id;return {accepted:true,message:'تم اختيار المرحلة.'}}
  if(a.type==='hint')return {accepted:true,message:hint(d,r.grid,a.level)};
  if(a.type==='reset'){s.records[s.stageId]=init(d);return {accepted:true,message:'أعيدت المرحلة إلى بدايتها.'}}
