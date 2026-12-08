@@ -201,7 +201,33 @@ with sync_playwright() as p:
    tide.locator('[data-cell="34"]').tap()
    expect(tide.locator('[data-cell="26"] img').first).to_be_hidden()
    expect(tide.locator('[data-cell="26"] img').nth(1)).to_be_visible()
-   motion_results.append({'reducedMotion':reduced,'river':'PASS','valve':'PASS','reef':'PASS','hold':'PASS','tide':'PASS'})
+   enter_water('pz_aflow')
+   flow=play.locator('.puzzle-runtime .river-scene')
+   expect(flow.locator('#river-map')).to_be_visible()
+   gate=play.locator('.puzzle-runtime #gate-editor .opts button').first
+   gate.tap()
+   expect(gate).to_have_attribute('aria-pressed','true')
+   if not reduced:
+    layer=flow.locator('.water-transition')
+    expect(layer).to_have_count(1,timeout=900)
+    assert layer.evaluate("e=>getComputedStyle(e).pointerEvents==='none'")
+    expect(layer).to_have_count(0,timeout=2000)
+   else:
+    expect(flow.locator('.water-transition')).to_have_count(0)
+   enter_water('pz_zcur')
+   coral=play.locator('.puzzle-runtime .oceangrid')
+   expect(coral).to_be_visible()
+   play.locator('.puzzle-runtime #launch').tap()
+   expect(coral.locator('.visited')).to_have_count(2)
+   expect(play.locator('.puzzle-runtime .small').last).to_contain_text('2')
+   traveller=coral.locator('.coral-traveller')
+   if not reduced:
+    expect(traveller).to_be_visible()
+    assert traveller.evaluate("e=>e.getAnimations().some(a=>a.effect.getKeyframes().length===2)")
+    expect(traveller).to_be_hidden(timeout=2000)
+   else:
+    expect(traveller).to_be_hidden()
+   motion_results.append({'reducedMotion':reduced,'river':'PASS','valve':'PASS','reef':'PASS','hold':'PASS','tide':'PASS','flow':'PASS','coral':'PASS'})
   finally:
    live.close()
  (out/'motion-audit.json').write_text(json.dumps(motion_results,indent=2))

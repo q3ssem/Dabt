@@ -12,3 +12,8 @@ html{color-scheme:light}body{width:430px;min-width:430px;height:932px;margin:aut
 .river-node{line-height:1.05;font-size:17px;padding:3px}.river-node small{display:block;font-size:12px;direction:ltr;margin-top:3px}
 
 .river-node:first-child{width:70px;border-radius:24px;font-size:14px}
+
+/* R04.0: blend two committed raster frames, no continuous canvas repaint. */
+.water-transition{position:absolute;inset:0;width:100%;height:100%;border:1px solid transparent;border-radius:16px;pointer-events:none;z-index:1;will-change:opacity}
+@media(prefers-reduced-motion:reduce){.water-transition{display:none!important}}
+:host-context(html[data-motion=reduce]) .water-transition{display:none!important}

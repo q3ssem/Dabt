@@ -7,3 +7,8 @@ html,body{background:#f5f1e7;color:#382c25}h1{color:#174d49;font-size:24px}butto
 
 /* Optional expert selection before play. */
 .expert-choices{display:flex;gap:6px;width:100%;justify-content:center;flex-shrink:0}.expert-choices[hidden]{display:none!important}.expert-choices button{flex:1;min-height:44px;padding:3px 6px}.expert-choices button[aria-pressed=true]{background:#174d49;color:#fff;border-color:#174d49}
+
+/* R04.0: original jellyfish raster follows the exact committed path. */
+.coral-traveller{position:absolute;width:14%;height:12%;object-fit:contain;pointer-events:none;z-index:5;left:10%;top:91.6667%;transform:translate(-50%,-50%);filter:drop-shadow(0 2px 2px #123e4a66)}.coral-traveller[hidden]{display:none!important}.flow-trace polyline{animation:none}
+@media(prefers-reduced-motion:reduce){.coral-traveller{display:none!important}}
+:host-context(html[data-motion=reduce]) .coral-traveller{display:none!important}

@@ -1,0 +1,5 @@
+# R04.0 WATER MASTER R03
+Base 3360bbb4969c75f2ae18e698ad2517aef9401dde. R02 CI 48099752153 passed all three jobs.
+008 Current Junctions: blend previous and newly committed hand-painted canal frame over 360 ms, no continuous canvas repaint, no new assets. At most one pointer-transparent overlay; cancel on reset, restore, visibility loss, dispose. Water division and 64-unit conservation unchanged.
+080 Coral Gates: original jellyfish raster follows exact engine-approved path, including failure path; 460–2800ms bounded visual duration; grid trace remains authoritative and visible; static trace replaces indefinite dash animation. No change to attempt limits, expert difficulty, journal or rules. Cancellation on subsequent state, disposal, hidden page; reduced motion skips travel.
+Added solver/trajectory test and browser interactions for both games. Engine rules, definitions and art bytes unchanged. Final CI and aesthetic/physical-device review pending. No main or official publication. Six water-oriented games now have R04.0 view changes; this is not comprehensive certification of every water-related game.
