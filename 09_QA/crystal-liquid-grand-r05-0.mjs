@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import {rankWarmCandidates,adaptivePolicy,createRouteMemory,createMotionSession} from '../03_APPLICATION/ui/efficiency.js';
+import {completionPCM} from '../03_APPLICATION/ui/polish-sound.js';
+const packages=[{id:'a',active:true,visibility:'normal'},{id:'b',active:true,visibility:'normal'},{id:'hidden',active:true,visibility:'owner-hidden'},{id:'c',active:false,visibility:'normal'}];
+assert.deepEqual(rankWarmCandidates(packages,{intent:'hidden',last:'b',section:['b','c','a']}),['b','a']);
+assert.deepEqual(rankWarmCandidates(packages,{last:'b',next:['a']},1),['b']);
+assert.equal(adaptivePolicy({onLine:false}).limit,0);assert.equal(adaptivePolicy({connection:{saveData:true}}).limit,0);assert.equal(adaptivePolicy({connection:{effectiveType:'3g'}}).limit,1);assert.equal(adaptivePolicy({onLine:true}).limit,2);
+const memory=createRouteMemory(2);memory.remember('a',40);memory.remember('b',80);memory.remember('c',100);assert.equal(memory.read('a'),0);assert.equal(memory.read('b'),80);
+let now=0,callback=null,animations=0,cancelled=0;
+const motion=createMotionSession({now:()=>now,request:cb=>{callback=cb;return 1},cancel:()=>{callback=null},limit:4});
+const node={animate(){animations++;return {cancel(){cancelled++}}}};
+motion.transition(node,{reduce:true});assert.equal(animations,0);motion.transition(node);motion.transition(node);assert.equal(cancelled,1);
+for(let i=0;i<8;i++){motion.measure('route',now);now+=60;callback()}assert.equal(motion.samples().length,4);assert.equal(motion.slow(),true);
+motion.measure('route',now);motion.cancel();assert.equal(callback,null);
+const pcm=completionPCM('navigate');assert.ok(pcm.length<4000);assert.ok(Math.max(...pcm)<2000);
+console.log(JSON.stringify({rank:'PASS',adaptive:'PASS',boundedRouteMemory:'PASS',motionCancellation:'PASS',boundedSamples:4,shortNavigationCue:'PASS'}));

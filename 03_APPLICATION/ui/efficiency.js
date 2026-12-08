@@ -27,3 +27,33 @@ export function planSmartPackages(packages,id,order){
 export function smartNetworkAllowed(nav){
  return nav.onLine!==false&&!nav.connection?.saveData&&!/2g/.test(nav.connection?.effectiveType??'');
 }
+
+
+// LIQUID GRAND — deterministic, bounded prediction. No hidden engine or speculative execution.
+export function rankWarmCandidates(packages,{last=null,section=[],next=[],intent=null}={},limit=2){
+ const allowed=new Set(packages.filter(p=>p.active&&p.visibility==='normal').map(p=>p.id));
+ return [...new Set([intent,last,...next,...section])].filter(id=>allowed.has(id)).slice(0,Math.max(0,Math.min(2,limit)));
+}
+export function adaptivePolicy(nav,{slowFrames=false,hidden=false}={}){
+ if(hidden||!smartNetworkAllowed(nav))return {limit:0,delay:0,mode:'paused'};
+ const constrained=slowFrames||(Number.isFinite(nav.deviceMemory)&&nav.deviceMemory<=2)||/3g/.test(nav.connection?.effectiveType??'');
+ return constrained?{limit:1,delay:1800,mode:'eco'}:{limit:2,delay:850,mode:'balanced'};
+}
+export function createRouteMemory(limit=32){
+ const positions=new Map();
+ return Object.freeze({remember(key,top){if(!key||!Number.isFinite(top))return;positions.delete(key);positions.set(key,Math.max(0,top));while(positions.size>limit)positions.delete(positions.keys().next().value)},read:key=>positions.get(key)??0,size:()=>positions.size});
+}
+export function createMotionSession({request,cancel,now,limit=64}){
+ let pending=null,epoch=0,animation=null;const samples=[];
+ const clear=()=>{epoch++;if(pending!==null)cancel(pending);pending=null;animation?.cancel?.();animation=null;};
+ return Object.freeze({
+  cancel:clear,
+  transition(node,{reduce=false,back=false,initial=false}={}){
+   clear();if(reduce||initial||typeof node?.animate!=='function')return;
+   animation=node.animate([{opacity:.86,transform:'translate3d('+(back?-7:7)+'px,0,0)'},{opacity:1,transform:'none'}],{duration:165,easing:'cubic-bezier(.22,.72,.25,1)'});
+  },
+  measure(kind,start){const token=epoch;if(pending!==null)cancel(pending);pending=request(()=>{pending=null;if(token!==epoch)return;appendBounded(samples,{kind,ms:Math.max(0,now()-start)},limit)})},
+  samples:()=>samples.map(x=>({...x})),
+  slow:()=>samples.slice(-6).filter(x=>x.kind==='route'&&x.ms>50).length>=3
+ });
+}

@@ -7,7 +7,7 @@
 // R02: verify or refresh cached runtime resources before activation; preserve the old worker on failure.
 const SCOPE=new URL(self.registration.scope);
 const CACHE_PREFIX='mindlab6-sw-scope:'+encodeURIComponent(SCOPE.pathname)+':';
-const VERSION=CACHE_PREFIX+'crystal-iii-smart-preload-r03-5-storage-r04-2';
+const VERSION=CACHE_PREFIX+'crystal-iii-smart-preload-r03-5-storage-r04-2-liquid-r05-0';
 const SHELL=["./03_APPLICATION/ui/offline-library.js","./03_APPLICATION/ui/stage-gate.js","./03_APPLICATION/ui/choice-controls.js","./03_APPLICATION/ui/stage-policy.js","./03_APPLICATION/ui/completion.js","./03_APPLICATION/ui/polish-sound.js","./02_CORE/tone.js","./manifest.webmanifest","./03_APPLICATION/ui/app-icon.svg","./03_APPLICATION/ui/runtime-fit.js","./","./index.html","./03_APPLICATION/index.html","./03_APPLICATION/app.js","./03_APPLICATION/style.css","./03_APPLICATION/shell-polish.css","./03_APPLICATION/ui/tokens.css","./03_APPLICATION/ui/components.css","./03_APPLICATION/ui/crystal.css","./03_APPLICATION/ui/components.js","./03_APPLICATION/ui/icons.js","./03_APPLICATION/ui/efficiency.js","./03_APPLICATION/titan-integration.js","./03_APPLICATION/library-sound.js","./03_APPLICATION/world-display.js","./03_APPLICATION/restore-transaction.js","./03_APPLICATION/restore-gate.js","./03_APPLICATION/navigation.js","./03_APPLICATION/presentation.js","./03_APPLICATION/i18n-catalog.js","./03_APPLICATION/content/routes.json","./03_APPLICATION/content/presentation.json","./02_CORE/settings.js","./02_CORE/text-settings.js","./02_CORE/i18n.js","./02_CORE/player-experience.js","./02_CORE/self-check.js","./02_CORE/backup.js","./02_CORE/save-guard.js","./02_CORE/verified-import.js","./02_CORE/registry.js","./02_CORE/host.js","./02_CORE/scope.js","./02_CORE/audio.js","./02_CORE/save.js","./02_CORE/station-context.js","./02_CORE/progress.js","./04_PUZZLES/PUZZLE_REGISTRY.json","./04_PUZZLES/PACKAGE_MANIFESTS.json","./04_PUZZLES/dragonwar1/register.mjs","./NEUROGENESIS/results.mjs","./NEUROGENESIS/index.html","./ATHRAN/regenesis/index.html","./ATHRAN/regenesis/app.mjs","./SEVEN_SEAS/07_LAB/seven-seas-host/index.html","./SEVEN_SEAS/07_LAB/seven-seas-host/lab.js","./03_APPLICATION/ui/stage-strip.js"];
 // Upgrade must not carry stale code or art into a new manifest generation.
 
@@ -137,15 +137,17 @@ async function smartPrefetch(ids){
  const plan=buildSmartPlan(await inventory(),ids);
  const normal=await caches.open(VERSION),verified=await caches.open(PRELOAD);
  const reuse=await createReuseIndex(verified);
- let cursor=0,cached=0,downloaded=0,downloadedBytes=0,reusedBytes=0,failed=0;
+ const keys=new Set((await verified.keys()).map(r=>r.url)),needed=new Map();for(const f of plan.files){const key=contentURL(f)??new URL(f.path,SCOPE).href;if(!keys.has(key))needed.set(key,f.bytes);}
+ if(!await availableFor([...needed.values()].reduce((n,b)=>n+b,0)))return {status:'quota',packages:plan.packages,planned:plan.files.length,downloaded:0,downloadedBytes:0,failed:0};
+ let cursor=0,cached=0,downloaded=0,downloadedBytes=0,reusedBytes=0,failed=0,quota=false;
  // Three concurrent tasks maximum; one automatic job across all clients.
- await Promise.all(Array.from({length:Math.min(3,plan.files.length)},async()=>{
-  for(;;){const i=cursor++;if(i>=plan.files.length)return;
+ await Promise.all(Array.from({length:Math.min(2,plan.files.length)},async()=>{
+  for(;;){if(quota)return;const i=cursor++;if(i>=plan.files.length)return;
    try{const r=await fetchVerified(plan.files[i],normal,verified,reuse);if(r.reused)reusedBytes+=r.bytes;if(r.status==='cached')cached++;else{downloaded++;downloadedBytes+=r.bytes}}
-   catch{failed++}
+   catch(error){failed++;if(error?.name==='QuotaExceededError')quota=true;}
   }
  }));
- return {status:failed?'partial':'ok',packages:plan.packages,planned:plan.files.length,plannedBytes:plan.bytes,cached,downloaded,downloadedBytes,reusedBytes,failed};
+ return {status:quota?'quota':failed?'partial':'ok',packages:plan.packages,planned:plan.files.length,plannedBytes:plan.bytes,cached,downloaded,downloadedBytes,reusedBytes,failed};
 }
 
 const MANUAL_LIMIT=Object.freeze({files:24,bytes:12*1024*1024});

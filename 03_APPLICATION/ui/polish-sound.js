@@ -1,6 +1,6 @@
 // CRYSTAL II — original short, soft completion cues. No copyrighted recordings.
 export const CUE_RATE=22050;
-const motifs=Object.freeze({stage:[[0,0,.29],[4,.105,.31],[7,.205,.38]],victory:[[0,0,.45],[4,.13,.44],[7,.26,.5],[12,.42,.59]]});
+const motifs=Object.freeze({navigate:[[0,0,.085],[7,.025,.09]],stage:[[0,0,.29],[4,.105,.31],[7,.205,.38]],victory:[[0,0,.45],[4,.13,.44],[7,.26,.5],[12,.42,.59]]});
 export function completionPCM(kind){
  const notes=motifs[kind];if(!notes)return null;
  const length=Math.ceil((Math.max(...notes.map(([_,s,d])=>s+d))+.025)*CUE_RATE);
@@ -13,7 +13,7 @@ export function completionPCM(kind){
    const f=293.6648*2**(note/12),phase=2*Math.PI*f*t;
    sum+=envelope*(.74*Math.sin(phase)+.18*Math.sin(2*phase)*Math.exp(-8*t)+.08*Math.sin(3*phase)*Math.exp(-13*t));
   }
-  samples[i]=Math.round(Math.max(-1,Math.min(1,sum*.105))*32767);
+  samples[i]=Math.round(Math.max(-1,Math.min(1,sum*(kind==='navigate'?.042:.105)))*32767);
  }
  return samples;
 }
