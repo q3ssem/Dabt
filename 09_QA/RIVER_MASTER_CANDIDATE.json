@@ -1,0 +1,1851 @@
+{
+  "schema": 1,
+  "family": "pz_river",
+  "seed": 742390,
+  "generated": 20000,
+  "eligible": 197,
+  "method": "exact finite-state BFS; existing narrative shore conflicts, new declared boat incompatibilities, color-preserving graph isomorphism filtering; no unreachable-goal states; score weights loaded returns and decision pressure, not trips alone",
+  "stages": [
+    {
+      "id": "RIVER-01",
+      "layoutId": "RIVER-MASTER-01",
+      "definition": {
+        "id": "RIVER-01",
+        "title": "رحلة المحترفين 01",
+        "items": [
+          "wolf",
+          "sheep",
+          "grass",
+          "dog",
+          "hen",
+          "fox"
+        ],
+        "labels": [
+          "ذئب",
+          "خروف",
+          "عشب",
+          "كلب",
+          "دجاجة",
+          "ثعلب"
+        ],
+        "capacity": 2,
+        "conflicts": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            4,
+            5
+          ]
+        ],
+        "legacyOriginal": false,
+        "shortestTrips": 9,
+        "displayOrder": 1,
+        "boatConflicts": [
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            3,
+            4
+          ]
+        ]
+      },
+      "metrics": {
+        "trips": 9,
+        "ways": 128,
+        "states": 50,
+        "dead": 0,
+        "returnLoaded": 3,
+        "forced": 5,
+        "branches": 8,
+        "wrong": 25,
+        "isolated": 0,
+        "score": 36.4
+      },
+      "classic": {
+        "trips": 7,
+        "ways": 2,
+        "states": 10,
+        "dead": 0,
+        "returnLoaded": 1,
+        "forced": 6,
+        "branches": 2,
+        "wrong": 7,
+        "isolated": 0,
+        "score": 27.7
+      }
+    },
+    {
+      "id": "RIVER-02",
+      "layoutId": "RIVER-MASTER-02",
+      "definition": {
+        "id": "RIVER-02",
+        "title": "رحلة المحترفين 02",
+        "items": [
+          "wolf",
+          "sheep",
+          "grass",
+          "dog",
+          "fox"
+        ],
+        "labels": [
+          "ذئب",
+          "خروف",
+          "عشب",
+          "كلب",
+          "ثعلب"
+        ],
+        "capacity": 2,
+        "conflicts": [
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            0,
+            3
+          ]
+        ],
+        "legacyOriginal": false,
+        "shortestTrips": 9,
+        "displayOrder": 2,
+        "boatConflicts": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ]
+        ]
+      },
+      "metrics": {
+        "trips": 9,
+        "ways": 108,
+        "states": 30,
+        "dead": 0,
+        "returnLoaded": 4,
+        "forced": 4,
+        "branches": 7,
+        "wrong": 19,
+        "isolated": 0,
+        "score": 36.6
+      },
+      "classic": {
+        "trips": 7,
+        "ways": 40,
+        "states": 26,
+        "dead": 0,
+        "returnLoaded": 2,
+        "forced": 4,
+        "branches": 6,
+        "wrong": 16,
+        "isolated": 0,
+        "score": 30.5
+      }
+    },
+    {
+      "id": "RIVER-03",
+      "layoutId": "RIVER-MASTER-03",
+      "definition": {
+        "id": "RIVER-03",
+        "title": "رحلة المحترفين 03",
+        "items": [
+          "wolf",
+          "sheep",
+          "grass",
+          "dog",
+          "hen",
+          "corn",
+          "fox"
+        ],
+        "labels": [
+          "ذئب",
+          "خروف",
+          "عشب",
+          "كلب",
+          "دجاجة",
+          "ذرة",
+          "ثعلب"
+        ],
+        "capacity": 2,
+        "conflicts": [
+          [
+            1,
+            2
+          ],
+          [
+            0,
+            6
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ]
+        ],
+        "legacyOriginal": false,
+        "shortestTrips": 9,
+        "displayOrder": 3,
+        "boatConflicts": [
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            6
+          ],
+          [
+            3,
+            5
+          ]
+        ]
+      },
+      "metrics": {
+        "trips": 9,
+        "ways": 152,
+        "states": 90,
+        "dead": 0,
+        "returnLoaded": 3,
+        "forced": 5,
+        "branches": 8,
+        "wrong": 35,
+        "isolated": 0,
+        "score": 37.1
+      },
+      "classic": {
+        "trips": 7,
+        "ways": 294,
+        "states": 34,
+        "dead": 0,
+        "returnLoaded": 3,
+        "forced": 3,
+        "branches": 7,
+        "wrong": 15,
+        "isolated": 0,
+        "score": 26.7
+      }
+    },
+    {
+      "id": "RIVER-04",
+      "layoutId": "RIVER-MASTER-04",
+      "definition": {
+        "id": "RIVER-04",
+        "title": "رحلة المحترفين 04",
+        "items": [
+          "wolf",
+          "sheep",
+          "grass",
+          "hen",
+          "corn",
+          "fox"
+        ],
+        "labels": [
+          "ذئب",
+          "خروف",
+          "عشب",
+          "دجاجة",
+          "ذرة",
+          "ثعلب"
+        ],
+        "capacity": 2,
+        "conflicts": [
+          [
+            1,
+            2
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            3,
+            5
+          ]
+        ],
+        "legacyOriginal": false,
+        "shortestTrips": 9,
+        "displayOrder": 4,
+        "boatConflicts": [
+          [
+            0,
+            1
+          ],
+          [
+            2,
+            4
+          ]
+        ]
+      },
+      "metrics": {
+        "trips": 9,
+        "ways": 64,
+        "states": 48,
+        "dead": 0,
+        "returnLoaded": 3,
+        "forced": 6,
+        "branches": 7,
+        "wrong": 22,
+        "isolated": 0,
+        "score": 37.8
+      },
+      "classic": {
+        "trips": 7,
+        "ways": 10,
+        "states": 24,
+        "dead": 0,
+        "returnLoaded": 3,
+        "forced": 5,
+        "branches": 6,
+        "wrong": 16,
+        "isolated": 0,
+        "score": 36.2
+      }
+    },
+    {
+      "id": "RIVER-05",
+      "layoutId": "RIVER-MASTER-05",
+      "definition": {
+        "id": "RIVER-05",
+        "title": "رحلة المحترفين 05",
+        "items": [
+          "sheep",
+          "grass",
+          "dog",
+          "hen",
+          "corn",
+          "fox"
+        ],
+        "labels": [
+          "خروف",
+          "عشب",
+          "كلب",
+          "دجاجة",
+          "ذرة",
+          "ثعلب"
+        ],
+        "capacity": 2,
+        "conflicts": [
+          [
+            0,
+            1
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            3,
+            5
+          ]
+        ],
+        "legacyOriginal": false,
+        "shortestTrips": 9,
+        "displayOrder": 5,
+        "boatConflicts": [
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            4,
+            5
+          ]
+        ]
+      },
+      "metrics": {
+        "trips": 9,
+        "ways": 56,
+        "states": 48,
+        "dead": 0,
+        "returnLoaded": 3,
+        "forced": 6,
+        "branches": 7,
+        "wrong": 22,
+        "isolated": 0,
+        "score": 38
+      },
+      "classic": {
+        "trips": 7,
+        "ways": 28,
+        "states": 24,
+        "dead": 0,
+        "returnLoaded": 2,
+        "forced": 5,
+        "branches": 6,
+        "wrong": 16,
+        "isolated": 0,
+        "score": 33.3
+      }
+    },
+    {
+      "id": "RIVER-06",
+      "layoutId": "RIVER-MASTER-06",
+      "definition": {
+        "id": "RIVER-06",
+        "title": "رحلة المحترفين 06",
+        "items": [
+          "wolf",
+          "sheep",
+          "grass",
+          "dog",
+          "hen",
+          "corn",
+          "fox"
+        ],
+        "labels": [
+          "ذئب",
+          "خروف",
+          "عشب",
+          "كلب",
+          "دجاجة",
+          "ذرة",
+          "ثعلب"
+        ],
+        "capacity": 2,
+        "conflicts": [
+          [
+            1,
+            2
+          ],
+          [
+            0,
+            6
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ]
+        ],
+        "legacyOriginal": false,
+        "shortestTrips": 9,
+        "displayOrder": 6,
+        "boatConflicts": [
+          [
+            2,
+            5
+          ]
+        ]
+      },
+      "metrics": {
+        "trips": 9,
+        "ways": 84,
+        "states": 90,
+        "dead": 0,
+        "returnLoaded": 3,
+        "forced": 6,
+        "branches": 8,
+        "wrong": 42,
+        "isolated": 0,
+        "score": 39.2
+      },
+      "classic": {
+        "trips": 7,
+        "ways": 36,
+        "states": 26,
+        "dead": 0,
+        "returnLoaded": 3,
+        "forced": 3,
+        "branches": 6,
+        "wrong": 14,
+        "isolated": 0,
+        "score": 32.5
+      }
+    },
+    {
+      "id": "RIVER-07",
+      "layoutId": "RIVER-MASTER-07",
+      "definition": {
+        "id": "RIVER-07",
+        "title": "رحلة المحترفين 07",
+        "items": [
+          "wolf",
+          "sheep",
+          "grass",
+          "dog",
+          "corn",
+          "fox"
+        ],
+        "labels": [
+          "ذئب",
+          "خروف",
+          "عشب",
+          "كلب",
+          "ذرة",
+          "ثعلب"
+        ],
+        "capacity": 2,
+        "conflicts": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            0,
+            3
+          ]
+        ],
+        "legacyOriginal": false,
+        "shortestTrips": 9,
+        "displayOrder": 7,
+        "boatConflicts": [
+          [
+            0,
+            4
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            3,
+            5
+          ]
+        ]
+      },
+      "metrics": {
+        "trips": 9,
+        "ways": 36,
+        "states": 48,
+        "dead": 0,
+        "returnLoaded": 4,
+        "forced": 4,
+        "branches": 8,
+        "wrong": 20,
+        "isolated": 0,
+        "score": 39.8
+      },
+      "classic": {
+        "trips": 7,
+        "ways": 4,
+        "states": 22,
+        "dead": 0,
+        "returnLoaded": 3,
+        "forced": 6,
+        "branches": 6,
+        "wrong": 16,
+        "isolated": 0,
+        "score": 39.7
+      }
+    },
+    {
+      "id": "RIVER-08",
+      "layoutId": "RIVER-MASTER-08",
+      "definition": {
+        "id": "RIVER-08",
+        "title": "رحلة المحترفين 08",
+        "items": [
+          "wolf",
+          "sheep",
+          "grass",
+          "dog",
+          "hen",
+          "corn"
+        ],
+        "labels": [
+          "ذئب",
+          "خروف",
+          "عشب",
+          "كلب",
+          "دجاجة",
+          "ذرة"
+        ],
+        "capacity": 2,
+        "conflicts": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ]
+        ],
+        "legacyOriginal": false,
+        "shortestTrips": 9,
+        "displayOrder": 8,
+        "boatConflicts": [
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            3,
+            4
+          ]
+        ]
+      },
+      "metrics": {
+        "trips": 9,
+        "ways": 32,
+        "states": 48,
+        "dead": 0,
+        "returnLoaded": 4,
+        "forced": 5,
+        "branches": 8,
+        "wrong": 22,
+        "isolated": 0,
+        "score": 41
+      },
+      "classic": {
+        "trips": 7,
+        "ways": 18,
+        "states": 22,
+        "dead": 0,
+        "returnLoaded": 2,
+        "forced": 5,
+        "branches": 5,
+        "wrong": 15,
+        "isolated": 0,
+        "score": 35.3
+      }
+    },
+    {
+      "id": "RIVER-09",
+      "layoutId": "RIVER-MASTER-09",
+      "definition": {
+        "id": "RIVER-09",
+        "title": "رحلة المحترفين 09",
+        "items": [
+          "wolf",
+          "sheep",
+          "grass",
+          "dog",
+          "hen",
+          "corn",
+          "fox"
+        ],
+        "labels": [
+          "ذئب",
+          "خروف",
+          "عشب",
+          "كلب",
+          "دجاجة",
+          "ذرة",
+          "ثعلب"
+        ],
+        "capacity": 2,
+        "conflicts": [
+          [
+            1,
+            2
+          ],
+          [
+            0,
+            6
+          ],
+          [
+            1,
+            6
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ]
+        ],
+        "legacyOriginal": false,
+        "shortestTrips": 9,
+        "displayOrder": 9,
+        "boatConflicts": [
+          [
+            5,
+            6
+          ]
+        ]
+      },
+      "metrics": {
+        "trips": 9,
+        "ways": 52,
+        "states": 82,
+        "dead": 0,
+        "returnLoaded": 3,
+        "forced": 7,
+        "branches": 8,
+        "wrong": 39,
+        "isolated": 0,
+        "score": 42
+      },
+      "classic": {
+        "trips": 7,
+        "ways": 12,
+        "states": 50,
+        "dead": 0,
+        "returnLoaded": 2,
+        "forced": 5,
+        "branches": 6,
+        "wrong": 28,
+        "isolated": 0,
+        "score": 33
+      }
+    },
+    {
+      "id": "RIVER-10",
+      "layoutId": "RIVER-MASTER-10",
+      "definition": {
+        "id": "RIVER-10",
+        "title": "رحلة المحترفين 10",
+        "items": [
+          "wolf",
+          "sheep",
+          "grass",
+          "dog",
+          "corn",
+          "fox"
+        ],
+        "labels": [
+          "ذئب",
+          "خروف",
+          "عشب",
+          "كلب",
+          "ذرة",
+          "ثعلب"
+        ],
+        "capacity": 2,
+        "conflicts": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            0,
+            3
+          ]
+        ],
+        "legacyOriginal": false,
+        "shortestTrips": 9,
+        "displayOrder": 10,
+        "boatConflicts": [
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            3
+          ]
+        ]
+      },
+      "metrics": {
+        "trips": 9,
+        "ways": 24,
+        "states": 44,
+        "dead": 0,
+        "returnLoaded": 4,
+        "forced": 5,
+        "branches": 8,
+        "wrong": 23,
+        "isolated": 0,
+        "score": 43
+      },
+      "classic": {
+        "trips": 7,
+        "ways": 84,
+        "states": 54,
+        "dead": 0,
+        "returnLoaded": 2,
+        "forced": 4,
+        "branches": 6,
+        "wrong": 24,
+        "isolated": 0,
+        "score": 27.6
+      }
+    },
+    {
+      "id": "RIVER-11",
+      "layoutId": "RIVER-MASTER-11",
+      "definition": {
+        "id": "RIVER-11",
+        "title": "رحلة المحترفين 11",
+        "items": [
+          "wolf",
+          "sheep",
+          "grass",
+          "dog",
+          "hen",
+          "corn",
+          "fox"
+        ],
+        "labels": [
+          "ذئب",
+          "خروف",
+          "عشب",
+          "كلب",
+          "دجاجة",
+          "ذرة",
+          "ثعلب"
+        ],
+        "capacity": 2,
+        "conflicts": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            1,
+            6
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            4,
+            6
+          ]
+        ],
+        "legacyOriginal": false,
+        "shortestTrips": 9,
+        "displayOrder": 11,
+        "boatConflicts": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            4
+          ]
+        ]
+      },
+      "metrics": {
+        "trips": 9,
+        "ways": 4,
+        "states": 88,
+        "dead": 0,
+        "returnLoaded": 3,
+        "forced": 7,
+        "branches": 8,
+        "wrong": 34,
+        "isolated": 0,
+        "score": 43.5
+      },
+      "classic": {
+        "trips": 7,
+        "ways": 8,
+        "states": 46,
+        "dead": 0,
+        "returnLoaded": 2,
+        "forced": 6,
+        "branches": 6,
+        "wrong": 28,
+        "isolated": 0,
+        "score": 35.8
+      }
+    },
+    {
+      "id": "RIVER-12",
+      "layoutId": "RIVER-MASTER-12",
+      "definition": {
+        "id": "RIVER-12",
+        "title": "رحلة المحترفين 12",
+        "items": [
+          "wolf",
+          "dog",
+          "hen",
+          "corn",
+          "fox"
+        ],
+        "labels": [
+          "ذئب",
+          "كلب",
+          "دجاجة",
+          "ذرة",
+          "ثعلب"
+        ],
+        "capacity": 2,
+        "conflicts": [
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "legacyOriginal": false,
+        "shortestTrips": 9,
+        "displayOrder": 12,
+        "boatConflicts": [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            3,
+            4
+          ]
+        ]
+      },
+      "metrics": {
+        "trips": 9,
+        "ways": 16,
+        "states": 24,
+        "dead": 0,
+        "returnLoaded": 4,
+        "forced": 7,
+        "branches": 7,
+        "wrong": 15,
+        "isolated": 0,
+        "score": 44
+      },
+      "classic": {
+        "trips": 7,
+        "ways": 24,
+        "states": 52,
+        "dead": 0,
+        "returnLoaded": 2,
+        "forced": 4,
+        "branches": 6,
+        "wrong": 28,
+        "isolated": 0,
+        "score": 31.3
+      }
+    },
+    {
+      "id": "RIVER-13",
+      "layoutId": "RIVER-MASTER-13",
+      "definition": {
+        "id": "RIVER-13",
+        "title": "رحلة المحترفين 13",
+        "items": [
+          "wolf",
+          "sheep",
+          "grass",
+          "dog",
+          "hen",
+          "corn",
+          "fox"
+        ],
+        "labels": [
+          "ذئب",
+          "خروف",
+          "عشب",
+          "كلب",
+          "دجاجة",
+          "ذرة",
+          "ثعلب"
+        ],
+        "capacity": 2,
+        "conflicts": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            6
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ]
+        ],
+        "legacyOriginal": false,
+        "shortestTrips": 9,
+        "displayOrder": 13,
+        "boatConflicts": [
+          [
+            0,
+            5
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            5,
+            6
+          ]
+        ]
+      },
+      "metrics": {
+        "trips": 9,
+        "ways": 2,
+        "states": 88,
+        "dead": 0,
+        "returnLoaded": 3,
+        "forced": 8,
+        "branches": 8,
+        "wrong": 33,
+        "isolated": 0,
+        "score": 45
+      },
+      "classic": {
+        "trips": 7,
+        "ways": 8,
+        "states": 44,
+        "dead": 0,
+        "returnLoaded": 2,
+        "forced": 6,
+        "branches": 6,
+        "wrong": 27,
+        "isolated": 0,
+        "score": 37.2
+      }
+    },
+    {
+      "id": "RIVER-14",
+      "layoutId": "RIVER-MASTER-14",
+      "definition": {
+        "id": "RIVER-14",
+        "title": "رحلة المحترفين 14",
+        "items": [
+          "wolf",
+          "sheep",
+          "grass",
+          "dog",
+          "hen",
+          "fox"
+        ],
+        "labels": [
+          "ذئب",
+          "خروف",
+          "عشب",
+          "كلب",
+          "دجاجة",
+          "ثعلب"
+        ],
+        "capacity": 2,
+        "conflicts": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            4,
+            5
+          ]
+        ],
+        "legacyOriginal": false,
+        "shortestTrips": 9,
+        "displayOrder": 14,
+        "boatConflicts": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            1,
+            4
+          ]
+        ]
+      },
+      "metrics": {
+        "trips": 9,
+        "ways": 4,
+        "states": 44,
+        "dead": 0,
+        "returnLoaded": 4,
+        "forced": 6,
+        "branches": 8,
+        "wrong": 22,
+        "isolated": 0,
+        "score": 46
+      },
+      "classic": {
+        "trips": 7,
+        "ways": 6,
+        "states": 42,
+        "dead": 0,
+        "returnLoaded": 1,
+        "forced": 6,
+        "branches": 6,
+        "wrong": 25,
+        "isolated": 0,
+        "score": 34.4
+      }
+    },
+    {
+      "id": "RIVER-15",
+      "layoutId": "RIVER-MASTER-15",
+      "definition": {
+        "id": "RIVER-15",
+        "title": "رحلة المحترفين 15",
+        "items": [
+          "wolf",
+          "sheep",
+          "grass",
+          "dog",
+          "corn",
+          "fox"
+        ],
+        "labels": [
+          "ذئب",
+          "خروف",
+          "عشب",
+          "كلب",
+          "ذرة",
+          "ثعلب"
+        ],
+        "capacity": 2,
+        "conflicts": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            0,
+            3
+          ]
+        ],
+        "legacyOriginal": false,
+        "shortestTrips": 9,
+        "displayOrder": 15,
+        "boatConflicts": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            3,
+            5
+          ]
+        ]
+      },
+      "metrics": {
+        "trips": 9,
+        "ways": 4,
+        "states": 44,
+        "dead": 0,
+        "returnLoaded": 4,
+        "forced": 7,
+        "branches": 8,
+        "wrong": 22,
+        "isolated": 0,
+        "score": 46.8
+      },
+      "classic": {
+        "trips": 7,
+        "ways": 6,
+        "states": 40,
+        "dead": 0,
+        "returnLoaded": 1,
+        "forced": 6,
+        "branches": 5,
+        "wrong": 24,
+        "isolated": 0,
+        "score": 35.8
+      }
+    },
+    {
+      "id": "RIVER-16",
+      "layoutId": "RIVER-MASTER-16",
+      "definition": {
+        "id": "RIVER-16",
+        "title": "رحلة المحترفين 16",
+        "items": [
+          "wolf",
+          "sheep",
+          "grass",
+          "dog",
+          "hen",
+          "corn",
+          "fox"
+        ],
+        "labels": [
+          "ذئب",
+          "خروف",
+          "عشب",
+          "كلب",
+          "دجاجة",
+          "ذرة",
+          "ثعلب"
+        ],
+        "capacity": 2,
+        "conflicts": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            6
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ]
+        ],
+        "legacyOriginal": false,
+        "shortestTrips": 11,
+        "displayOrder": 16,
+        "boatConflicts": [
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            5,
+            6
+          ]
+        ]
+      },
+      "metrics": {
+        "trips": 11,
+        "ways": 192,
+        "states": 88,
+        "dead": 0,
+        "returnLoaded": 5,
+        "forced": 5,
+        "branches": 10,
+        "wrong": 36,
+        "isolated": 0,
+        "score": 46.8
+      },
+      "classic": {
+        "trips": 9,
+        "ways": 32,
+        "states": 44,
+        "dead": 0,
+        "returnLoaded": 4,
+        "forced": 6,
+        "branches": 8,
+        "wrong": 23,
+        "isolated": 0,
+        "score": 43.4
+      }
+    },
+    {
+      "id": "RIVER-17",
+      "layoutId": "RIVER-MASTER-17",
+      "definition": {
+        "id": "RIVER-17",
+        "title": "رحلة المحترفين 17",
+        "items": [
+          "wolf",
+          "sheep",
+          "grass",
+          "dog",
+          "hen",
+          "corn",
+          "fox"
+        ],
+        "labels": [
+          "ذئب",
+          "خروف",
+          "عشب",
+          "كلب",
+          "دجاجة",
+          "ذرة",
+          "ثعلب"
+        ],
+        "capacity": 2,
+        "conflicts": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            0,
+            6
+          ],
+          [
+            1,
+            6
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ]
+        ],
+        "legacyOriginal": false,
+        "shortestTrips": 11,
+        "displayOrder": 17,
+        "boatConflicts": [
+          [
+            4,
+            5
+          ]
+        ]
+      },
+      "metrics": {
+        "trips": 11,
+        "ways": 96,
+        "states": 80,
+        "dead": 0,
+        "returnLoaded": 5,
+        "forced": 5,
+        "branches": 10,
+        "wrong": 34,
+        "isolated": 0,
+        "score": 49.2
+      },
+      "classic": {
+        "trips": 9,
+        "ways": 228,
+        "states": 90,
+        "dead": 0,
+        "returnLoaded": 3,
+        "forced": 6,
+        "branches": 8,
+        "wrong": 42,
+        "isolated": 0,
+        "score": 37.8
+      }
+    },
+    {
+      "id": "RIVER-18",
+      "layoutId": "RIVER-MASTER-18",
+      "definition": {
+        "id": "RIVER-18",
+        "title": "رحلة المحترفين 18",
+        "items": [
+          "wolf",
+          "sheep",
+          "grass",
+          "dog",
+          "hen",
+          "corn",
+          "fox"
+        ],
+        "labels": [
+          "ذئب",
+          "خروف",
+          "عشب",
+          "كلب",
+          "دجاجة",
+          "ذرة",
+          "ثعلب"
+        ],
+        "capacity": 2,
+        "conflicts": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            0,
+            6
+          ],
+          [
+            1,
+            6
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            4,
+            6
+          ]
+        ],
+        "legacyOriginal": false,
+        "shortestTrips": 11,
+        "displayOrder": 18,
+        "boatConflicts": [
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            4,
+            5
+          ]
+        ]
+      },
+      "metrics": {
+        "trips": 11,
+        "ways": 72,
+        "states": 80,
+        "dead": 0,
+        "returnLoaded": 5,
+        "forced": 6,
+        "branches": 10,
+        "wrong": 30,
+        "isolated": 0,
+        "score": 50
+      },
+      "classic": {
+        "trips": 9,
+        "ways": 12,
+        "states": 88,
+        "dead": 0,
+        "returnLoaded": 3,
+        "forced": 7,
+        "branches": 8,
+        "wrong": 36,
+        "isolated": 0,
+        "score": 42.3
+      }
+    },
+    {
+      "id": "RIVER-19",
+      "layoutId": "RIVER-MASTER-19",
+      "definition": {
+        "id": "RIVER-19",
+        "title": "رحلة المحترفين 19",
+        "items": [
+          "wolf",
+          "sheep",
+          "grass",
+          "dog",
+          "hen",
+          "corn",
+          "fox"
+        ],
+        "labels": [
+          "ذئب",
+          "خروف",
+          "عشب",
+          "كلب",
+          "دجاجة",
+          "ذرة",
+          "ثعلب"
+        ],
+        "capacity": 2,
+        "conflicts": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            0,
+            6
+          ],
+          [
+            1,
+            6
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            4,
+            6
+          ]
+        ],
+        "legacyOriginal": false,
+        "shortestTrips": 11,
+        "displayOrder": 19,
+        "boatConflicts": [
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            3
+          ]
+        ]
+      },
+      "metrics": {
+        "trips": 11,
+        "ways": 56,
+        "states": 80,
+        "dead": 0,
+        "returnLoaded": 5,
+        "forced": 7,
+        "branches": 10,
+        "wrong": 30,
+        "isolated": 0,
+        "score": 51.2
+      },
+      "classic": {
+        "trips": 9,
+        "ways": 70,
+        "states": 82,
+        "dead": 0,
+        "returnLoaded": 3,
+        "forced": 7,
+        "branches": 8,
+        "wrong": 40,
+        "isolated": 0,
+        "score": 41.7
+      }
+    },
+    {
+      "id": "RIVER-20",
+      "layoutId": "RIVER-MASTER-20",
+      "definition": {
+        "id": "RIVER-20",
+        "title": "رحلة المحترفين 20",
+        "items": [
+          "wolf",
+          "sheep",
+          "grass",
+          "dog",
+          "hen",
+          "corn",
+          "fox"
+        ],
+        "labels": [
+          "ذئب",
+          "خروف",
+          "عشب",
+          "كلب",
+          "دجاجة",
+          "ذرة",
+          "ثعلب"
+        ],
+        "capacity": 2,
+        "conflicts": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            0,
+            6
+          ],
+          [
+            1,
+            6
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            4,
+            6
+          ]
+        ],
+        "legacyOriginal": false,
+        "shortestTrips": 11,
+        "displayOrder": 20,
+        "boatConflicts": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            4
+          ]
+        ]
+      },
+      "metrics": {
+        "trips": 11,
+        "ways": 24,
+        "states": 80,
+        "dead": 0,
+        "returnLoaded": 5,
+        "forced": 9,
+        "branches": 10,
+        "wrong": 30,
+        "isolated": 0,
+        "score": 54
+      },
+      "classic": {
+        "trips": 11,
+        "ways": 96,
+        "states": 80,
+        "dead": 0,
+        "returnLoaded": 5,
+        "forced": 6,
+        "branches": 10,
+        "wrong": 32,
+        "isolated": 0,
+        "score": 49.8
+      }
+    }
+  ],
+  "engineAssertions": 586
+}
