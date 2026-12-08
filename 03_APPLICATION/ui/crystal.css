@@ -163,3 +163,25 @@ html[data-motion=reduce] .cr-shell[data-cr-view=sea] #catalog *,html[data-motion
 .cr-shell[data-cr-view=brain] .game:not(.classic) .cr-icon{margin-block-end:3px}
 .cr-shell[data-cr-view=brain] .game{min-width:0;overflow-wrap:anywhere}
 html[data-contrast=high] .cr-puzzle-row :is(.cr-icon,.cr-row-status){color:#161616}
+
+/* CRYSTAL II R02.2: icon-first public puzzle grid; no raster or engine dependencies. */
+.cr-shell:not(.playing-puzzle) #screen>.cr-puzzle-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:stretch}
+.cr-shell:not(.playing-puzzle) .cr-puzzle-card{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-height:126px;min-width:0;width:100%;padding:15px 8px 12px;background:var(--cr-surface);border:1px solid var(--cr-line);border-radius:var(--cr-card-radius);color:var(--cr-ink);text-align:center;touch-action:manipulation}
+.cr-puzzle-card>.cr-puzzle-icon{width:46px;height:46px;color:var(--cr-bronze);background:transparent;stroke-width:1.55}
+.cr-puzzle-grid[data-section=movement] .cr-puzzle-icon,.cr-puzzle-grid[data-section=pirate] .cr-puzzle-icon{color:var(--cr-sea)}
+.cr-puzzle-grid[data-section=palace] .cr-puzzle-icon{color:var(--cr-brain)}
+.cr-puzzle-grid[data-section=atheran] .cr-puzzle-icon{color:var(--cr-progress)}
+.cr-card-order{position:absolute;inset-block-start:6px;inset-inline-end:9px;font-size:11px;color:var(--cr-muted);font-variant-numeric:tabular-nums}
+.cr-puzzle-title{font-size:calc(15px * var(--ml-text-scale,1));line-height:1.45;overflow-wrap:anywhere;max-width:100%}
+.cr-card-state{display:inline-flex;align-items:center;gap:3px;font-size:calc(12px * var(--ml-text-scale,1));color:var(--cr-sea)}
+.cr-card-state .cr-icon{width:15px;height:15px}
+.cr-puzzle-card[data-state=done] .cr-card-state{color:var(--cr-progress)}
+.cr-puzzle-card[data-state=recent]{border-color:var(--cr-sea)}
+.cr-puzzle-card:active{background:var(--cr-selected);border-color:var(--cr-active)}
+.cr-puzzle-card:focus-visible{outline:3px solid var(--ml-color-focus);outline-offset:2px}
+.cr-puzzle-grid>.notice{grid-column:1/-1}
+.cr-shell[data-cr-view=landing] a.puzzle{flex-direction:column;justify-content:center;text-align:center;gap:5px;min-height:94px;overflow-wrap:anywhere}
+.cr-shell[data-cr-view=landing] a.puzzle>.cr-icon{width:34px;height:34px;color:var(--cr-bronze);background:transparent}
+html[data-contrast=high] .cr-puzzle-card{border-color:#333}
+html[data-contrast=high] .cr-puzzle-card :is(.cr-icon,.cr-card-state),html[data-contrast=high] .cr-shell[data-cr-view=landing] a.puzzle>.cr-icon{color:#161616}
+@media(min-width:600px){.cr-shell:not(.playing-puzzle) #screen>.cr-puzzle-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}

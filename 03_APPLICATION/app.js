@@ -85,8 +85,8 @@ function render(page,id){titan.stats.stop();screen.dataset.crPage=page;screen.re
   const heading=head(s.title,ar(items.length)+' لغز'+(known?' · '+ar(items.filter(p=>won.has(p.id)).length)+' مكتملة':''));
   heading.classList.add('cr-section-head');heading.prepend(iconNode(document,sectionIcon));
   const back=button('الأقسام','back cr-section-back',()=>go('library'));back.prepend(iconNode(document,'chevron-right'));screen.append(back,heading);
-  const list=el('div','station-list cr-section-list');list.setAttribute('aria-label','ألغاز '+s.title);
-  items.forEach((p,i)=>{const complete=won.has(p.id),recent=last?.id===p.id&&!complete;const row=button('','station cr-puzzle-row',()=>go('puzzle',p.id));row.dataset.state=complete?'done':recent?'recent':'ready';const num=el('span','number cr-row-number',ar(i+1));const label=el('span','cr-row-label');label.append(el('strong','',p.title));if(complete||recent)label.append(el('small','cr-row-status',complete?'مكتمل':'آخر لغز لعبته'));row.append(num,label,iconNode(document,complete?'check':'chevron-left'));list.append(row)});
+  const list=el('div','cr-puzzle-grid');list.dataset.section=s.id;list.setAttribute('aria-label','ألغاز '+s.title);
+  items.forEach((p,i)=>{const complete=won.has(p.id),recent=last?.id===p.id&&!complete;const row=button('','cr-puzzle-card',()=>go('puzzle',p.id));row.dataset.state=complete?'done':recent?'recent':'ready';const num=el('span','cr-card-order',ar(i+1));num.setAttribute('aria-hidden','true');const art=iconNode(document,p.id);art.classList.add('cr-puzzle-icon');const label=el('strong','cr-puzzle-title',p.title);row.append(num,art,label);if(complete||recent){const state=el('span','cr-card-state');if(complete)state.append(iconNode(document,'check'));state.append(el('span','',complete?'مكتمل':'آخر لغز'));row.append(state)}list.append(row)});
   if(!items.length)list.append(notice('لا توجد ألغاز متاحة في هذا القسم الآن.'));screen.append(list);return;
  }
  if(page==='brain'){location.replace('../NEUROGENESIS/index.html');return}
