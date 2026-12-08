@@ -13,7 +13,7 @@ const safe=p=>/^[a-zA-Z0-9_.\/-]+$/.test(p)&&p.split('/').every(s=>s&&s!=='.'&&s
 const runtime=p=>ext.test(p)&&!ignored.test(p)&&!testName.test(p);
 const shared=p=>/^(02_CORE\/|03_APPLICATION\/(?:ui\/|assets\/|[^/]+\.(?:m?js|css)))/.test(p)&&runtime(p);
 const sea=p=>p.startsWith('SEVEN_SEAS/07_LAB/seven-seas-host/')&&runtime(p);
-const brain=p=>((/^NEUROGENESIS\/(?:R04\/|WAVE_2\/|WAVE_3\/|CHALLENGERS\/|art\/|audio\/|[^/]+\.(?:html|m?js|css|json)$)/.test(p)&&runtime(p))||(/^LEGACY_NEURO\/(?:fonts\/|ui\/|upgrade\/|[^/]+\.(?:html|m?js|css|json)$)/.test(p)&&runtime(p))||p==='LEGACY_NEURO/qa/assessment-engine/Dabt_Assessment_Engine_v1.3.js');
+const brain=p=>p==='NEUROGENESIS/R02/models.mjs'||p==='NEUROGENESIS/R03/lab.css'||((/^NEUROGENESIS\/(?:R04\/|WAVE_2\/|WAVE_3\/|CHALLENGERS\/|art\/|audio\/|[^/]+\.(?:html|m?js|css|json)$)/.test(p)&&runtime(p))||(/^LEGACY_NEURO\/(?:fonts\/|ui\/|upgrade\/|[^/]+\.(?:html|m?js|css|json)$)/.test(p)&&runtime(p))||p==='LEGACY_NEURO/qa/assessment-engine/Dabt_Assessment_Engine_v1.3.js');
 const athran=p=>(p.startsWith('ATHRAN/regenesis/')||/^ATHRAN_LOCK\/workshops\/B0[1-8]\//.test(p))&&runtime(p);
 const plans=[
  {id:'seas',entry:'SEVEN_SEAS/07_LAB/seven-seas-host/index.html',select:sea,required:['SEVEN_SEAS/07_LAB/seven-seas-host/stations.js','SEVEN_SEAS/07_LAB/seven-seas-host/workshop/B04/story.json']},
