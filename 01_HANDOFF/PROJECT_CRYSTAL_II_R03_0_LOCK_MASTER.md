@@ -1,0 +1,3 @@
+# R03.0 — Lock Master
+
+19 four-digit unique-code stages integrated; 95,760 exact engine code tests, 114 candidate replay checks, 274 integration assertions with real model and stage-policy, save migration v1/v2, classic records, undo/redo/reset and proof retention. All 4–6 clues necessary. Preserve original four-digit lock art. Clarify clue labels, disable check until 4 digits entered. Preserve active and all recorded classic stages; untouched stages use Master. Difficulty is a declared computational proxy, not human playtest. Old readers reject schema 3, preserve backups for rollback. Node regression committed but not run separately; browser and device tests pending. No main/production changes.
