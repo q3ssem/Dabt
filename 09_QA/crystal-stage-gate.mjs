@@ -1,0 +1,4 @@
+import assert from 'node:assert/strict';
+import {STAGE_CONFIG} from '../03_APPLICATION/ui/stage-policy.js';
+import {stageMenu,stageAction} from '../03_APPLICATION/ui/stage-gate.js';
+let count=0;for(const c of Object.values(STAGE_CONFIG)){const info={order:c.order,active:c.order[0],completed:[],available:[c.order[0]]};const m=stageMenu(info);assert.equal(m.length,c.order.length);assert.equal(m.filter(x=>!x.locked).length,1);assert.equal(m[0].active,true);const a=stageAction(c,c.order[0]);assert.equal(a.type,c.action);assert.equal(a.id??a.stageId,c.order[0]);const n=stageMenu({...info,active:c.order[1],completed:[c.order[0]],available:c.order.slice(0,2)});assert.ok(n[0].done);assert.ok(n[1].active);assert.equal(n.filter(x=>!x.locked).length,2);count+=8;}console.log(count+' stage lobby checks');
