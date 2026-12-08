@@ -47,11 +47,14 @@ jobs:
       - name: Deploy canary (preview), test without sign-in, delete canary
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        shell: bash
         run: |
           set -uo pipefail
           cd /tmp/canary
-          url=$(npx --yes $VERCEL_CLI deploy . --yes --token "$VERCEL_TOKEN" 2>/tmp/v.log | tail -1)
-          case "$url" in https://*.vercel.app) ;; *) cat /tmp/v.log; exit 1;; esac
+          set +e
+          npx --yes $VERCEL_CLI deploy . --yes --token "$VERCEL_TOKEN" >/tmp/v.out 2>/tmp/v.log; rc=$?
+          url=$(grep -Eo 'https://[a-z0-9.-]+\.vercel\.app' /tmp/v.out | tail -1)
+          case "$url" in https://*.vercel.app) ;; *) echo "deploy rc=$rc"; grep -v -i token /tmp/v.log | tail -20; exit 1;; esac
           echo "canary deployed (preview)"
           open=0
           for p in / /index.html /canary.txt /dir/file.mjs /does-not-exist.txt; do
@@ -98,11 +101,14 @@ jobs:
       - name: Deploy R03 as preview; refuse-or-delete
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        shell: bash
         run: |
           set -uo pipefail
           cd /tmp/deploy/site
-          url=$(npx --yes $VERCEL_CLI deploy . --yes --token "$VERCEL_TOKEN" 2>/tmp/v.log | tail -1)
-          case "$url" in https://*.vercel.app) ;; *) cat /tmp/v.log; exit 1;; esac
+          set +e
+          npx --yes $VERCEL_CLI deploy . --yes --token "$VERCEL_TOKEN" >/tmp/v.out 2>/tmp/v.log; rc=$?
+          url=$(grep -Eo 'https://[a-z0-9.-]+\.vercel\.app' /tmp/v.out | tail -1)
+          case "$url" in https://*.vercel.app) ;; *) echo "deploy rc=$rc"; grep -v -i token /tmp/v.log | tail -20; exit 1;; esac
           open=0
           for p in / /index.html /BUILD_COMMIT.txt /03_APPLICATION/index.html /03_APPLICATION/app.js /04_PUZZLES/PACKAGE_MANIFESTS.json /LEGACY_NEURO/index.html /LEGACY_NEURO/ui/art/games/crash.webp /NEUROGENESIS/index.html /sw.js; do
             code=$(curl -s -o /tmp/b -w '%{http_code}' "$url$p")
