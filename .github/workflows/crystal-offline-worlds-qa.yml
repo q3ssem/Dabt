@@ -1,0 +1,34 @@
+name: Crystal offline worlds QA
+on:
+  push:
+    branches:
+      - integration/mindlab-vi-crystal-ii-r01
+    paths:
+      - sw.js
+      - 03_APPLICATION/content/WORLD_OFFLINE_MANIFEST.json
+      - 09_PREVIEW_QA/world_offline_audit.py
+      - .github/workflows/crystal-offline-worlds-qa.yml
+permissions:
+  contents: read
+jobs:
+  offline-worlds:
+    if: github.ref == 'refs/heads/integration/mindlab-vi-crystal-ii-r01'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright
+      - run: python -m playwright install --with-deps ${{ matrix.browser }}
+      - run: python 09_PREVIEW_QA/world_offline_audit.py ${{ matrix.browser }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: offline-worlds-${{ matrix.browser }}
+          path: preview-qa/
