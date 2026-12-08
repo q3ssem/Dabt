@@ -10,9 +10,11 @@ export function transition(s,a,l){
   if(!Number.isInteger(a.i)||a.i<0||a.i>=l.items.length||((s.mask>>a.i)&1)!==s.side)return no('القارب على الضفة الأخرى');
   const selected=s.selected.includes(a.i)?s.selected.filter(i=>i!==a.i):[...s.selected,a.i];
   if(selected.length>l.capacity)return no(`سعة القارب ${l.capacity}`);
+  const pair=(l.boatConflicts??[]).find(([x,y])=>selected.includes(x)&&selected.includes(y));if(pair)return no('لا يمكن أن يتشارك '+pair.map(i=>l.labels[i]).join(' و')+' القارب.');
   return {ok:true,state:{...s,selected}};
  }
  if(a.type==='sail'){
+  const pair=(l.boatConflicts??[]).find(([x,y])=>s.selected.includes(x)&&s.selected.includes(y));if(pair)return no('حمولة القارب غير آمنة.');
   const group=s.selected.reduce((m,i)=>m|(1<<i),0),mask=s.mask^group,side=1-s.side,alone=side?((1<<l.items.length)-1)^mask:mask;
   const bad=l.conflicts.find(([a,b])=>(alone>>a&1)&&(alone>>b&1));
   if(bad)return no('لا تترك '+bad.map(i=>l.labels[i]).join(' و')+' دون ورد');
