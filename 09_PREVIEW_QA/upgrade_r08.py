@@ -1,0 +1,75 @@
+"""Upgrade the actual previously published tree to the current tree at the same URL.
+All player records are created in a disposable browser context, never in the owner's device."""
+import http.server,json,os,sys,tempfile,threading
+from pathlib import Path
+from playwright.sync_api import sync_playwright,expect
+engine=sys.argv[1]
+old=Path(sys.argv[2]).resolve()
+new=Path(__file__).resolve().parents[1]
+out=new/'preview-qa'/engine/'upgrade-r08'
+out.mkdir(parents=True,exist_ok=True)
+with tempfile.TemporaryDirectory() as directory:
+ root=Path(directory)
+ (root/'Dabt').symlink_to(old,target_is_directory=True)
+ class Handler(http.server.SimpleHTTPRequestHandler):
+  def __init__(self,*a,**kw):super().__init__(*a,directory=directory,**kw)
+  def end_headers(self):
+   self.send_header('Cache-Control','no-store')
+   super().end_headers()
+  def do_GET(self):
+   if 'If-Modified-Since' in self.headers:del self.headers['If-Modified-Since']
+   super().do_GET()
+  def log_message(self,*a):pass
+ server=http.server.ThreadingHTTPServer(('127.0.0.1',0),Handler)
+ thread=threading.Thread(target=server.serve_forever,daemon=True);thread.start()
+ url=f'http://127.0.0.1:{server.server_port}/Dabt/'
+ try:
+  with sync_playwright() as p:
+   browser=getattr(p,engine).launch()
+   ctx=browser.new_context(viewport={'width':430,'height':932},device_scale_factor=1,has_touch=True,is_mobile=True)
+   page=ctx.new_page();errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
+   try:
+    page.goto(url)
+    page.wait_for_function("!!navigator.serviceWorker.controller",timeout=60000)
+    page.goto(url+'03_APPLICATION/index.html#settings')
+    page.locator('input[name="performance-mode"][value="off"]').check()
+    page.locator('input[name="effects"][value="false"]').check()
+    page.evaluate("location.hash='#puzzle/pz_xloot'")
+    bags=page.locator('.puzzle-runtime .bag')
+    expect(bags).to_have_count(12,timeout=45000)
+    bags.first.tap()
+    expect(bags.first).to_have_class('bag captain')
+    page.wait_for_function("!!localStorage.getItem('mindlab6:pz_xloot')")
+    page.evaluate("location.hash='#library'")
+    expect(page.locator('.puzzle-runtime')).to_have_count(0)
+    before=page.evaluate("()=>Object.fromEntries(['mindlab6:pz_xloot','mindlab6:settings'].map(k=>[k,localStorage.getItem(k)]))")
+    assert all(before.values()),before
+    pre=page.evaluate("""()=>new Promise((resolve,reject)=>{const c=new MessageChannel(),t=setTimeout(()=>reject(Error('preload timeout')),90000);c.port1.onmessage=e=>{clearTimeout(t);c.port1.close();resolve(e.data)};navigator.serviceWorker.controller.postMessage({type:'smart-prefetch',ids:['pz_xloot']},[c.port2])})""")
+    assert pre['status']=='ok' and pre['failed']==0,pre
+    old_names=page.evaluate("caches.keys()")
+    assert any('liquid-r07-0' in n and n.endswith('-verified') for n in old_names),old_names
+    # Atomically switch the static site behind the SAME origin and scope.
+    (root/'next').symlink_to(new,target_is_directory=True);os.replace(root/'next',root/'Dabt')
+    page.evaluate("""()=>{window.__upgradeChanged=false;navigator.serviceWorker.addEventListener('controllerchange',()=>window.__upgradeChanged=true,{once:true})}""")
+    page.evaluate("async()=>{const r=await navigator.serviceWorker.getRegistration();await r.update()}")
+    page.wait_for_function("""async()=>window.__upgradeChanged && (await caches.keys()).some(n=>n.includes('liquid-r08-1')&&n.endsWith('-verified')) && !(await caches.keys()).some(n=>n.includes('liquid-r07-0'))""",timeout=180000)
+    page.reload();expect(page.locator('#screen')).to_have_attribute('data-cr-page','library')
+    after=page.evaluate("()=>Object.fromEntries(['mindlab6:pz_xloot','mindlab6:settings'].map(k=>[k,localStorage.getItem(k)]))")
+    assert before==after,'Saved puzzle/settings bytes changed during upgrade'
+    page.evaluate("location.hash='#puzzle/pz_xloot'")
+    expect(page.locator('.puzzle-runtime .bag').first).to_have_class('bag captain',timeout=45000)
+    page.wait_for_function("""()=>{const r=document.querySelector('.puzzle-runtime')?.shadowRoot;return r&&r.querySelectorAll('.sack').length===12&&[...r.querySelectorAll('.sack')].every(x=>x.complete&&x.naturalWidth>0)}""",timeout=45000)
+    page.screenshot(path=str(out/'after-upgrade.png'))
+    page.evaluate("location.hash='#library'")
+    expect(page.locator('.puzzle-runtime')).to_have_count(0)
+    ctx.set_offline(True)
+    page.goto(url+'03_APPLICATION/index.html#puzzle/pz_xloot')
+    expect(page.locator('.puzzle-runtime .bag').first).to_have_class('bag captain',timeout=60000)
+    page.wait_for_function("""()=>{const r=document.querySelector('.puzzle-runtime')?.shadowRoot;return r&&r.querySelectorAll('.sack').length===12&&[...r.querySelectorAll('.sack')].every(x=>x.complete&&x.naturalWidth>0)}""",timeout=60000)
+    page.screenshot(path=str(out/'after-upgrade-offline.png'))
+    assert not errors,errors
+    report={'old':'4483686930c80893f79a7af5241aa07823ff5d6f','controllerChanged':True,'sameOrigin':True,'saveBytesPreserved':True,'settingsBytesPreserved':True,'restoredSelection':True,'offlineImagesDecoded':12,'pageErrors':errors,'physicalDevice':False}
+    (out/'report.json').write_text(json.dumps(report,indent=2))
+    print('R08_REAL_UPGRADE '+json.dumps(report),flush=True)
+   finally:ctx.close();browser.close()
+ finally:server.shutdown();server.server_close()
