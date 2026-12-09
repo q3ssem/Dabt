@@ -203,3 +203,32 @@ html[data-motion=reduce] :is(.cr-enter,.cr-stage-gate,.cr-stage-tile),html[data-
 
 /* MASTERPIECE POLISH R03.4: stage lobby stays readable on narrow phones. */
 .cr-stage-tile:focus-visible{outline:3px solid #34796a;outline-offset:2px}.cr-stage-name,.cr-stage-meta,.cr-stage-legend{overflow-wrap:anywhere}@media(max-width:350px){.cr-stage-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.cr-stage-gate{padding-inline:12px}}
+
+
+/* LIQUID GRAND: lightweight chrome, no full-screen blur or engine geometry changes. */
+.cr-shell[data-cr-view=library]:not(.playing-puzzle) nav[aria-label="التنقل الرئيسي"]{isolation:isolate;position:sticky;bottom:0;--liquid-inset:8px;--liquid-gap:4px;--liquid-slot:calc((100% - 2 * var(--liquid-inset) - 4 * var(--liquid-gap))/5);padding-inline:var(--liquid-inset);border-radius:20px 20px 0 0;background:var(--cr-paper);box-shadow:0 -4px 16px #342b2210}
+.cr-shell[data-cr-view=library]:not(.playing-puzzle) nav[aria-label="التنقل الرئيسي"]::before{content:'';position:absolute;z-index:-1;inset-block-start:8px;block-size:58px;inline-size:var(--liquid-slot);inset-inline-start:var(--liquid-inset);border-radius:14px;background:var(--cr-active);transform:translateX(calc(var(--liquid-index,0) * -1 * (100% + var(--liquid-gap))));transition:transform 175ms cubic-bezier(.22,.72,.25,1);pointer-events:none}
+.cr-shell[data-cr-view=library]:not(.playing-puzzle) nav[dir=ltr]::before{transform:translateX(calc(var(--liquid-index,0) * (100% + var(--liquid-gap))))}
+.cr-shell[data-cr-view=library]:not(.playing-puzzle) nav[data-liquid-active=false]::before{opacity:0}
+.cr-shell[data-cr-view=library]:not(.playing-puzzle) nav[aria-label="التنقل الرئيسي"]>button{background:transparent;border-color:transparent;min-height:58px;position:relative}
+.cr-shell[data-cr-view=library]:not(.playing-puzzle) nav[aria-label="التنقل الرئيسي"]>button[aria-current=page]{background:transparent;border-color:transparent;color:#fff}
+.cr-shell[data-cr-view=library]:not(.playing-puzzle) nav>button .cr-icon{width:25px;height:25px}
+.cr-shell[data-cr-view=library]:not(.playing-puzzle) :is(.cr-card,.cr-puzzle-card,.cr-resume,.chapter,.search-item){transition:transform 110ms cubic-bezier(.2,.7,.25,1),background-color 120ms,border-color 120ms}
+.cr-shell[data-cr-view=library]:not(.playing-puzzle) :is(.cr-card,.cr-puzzle-card,.cr-resume,.chapter,.search-item):active{transform:scale(.98)}
+.cr-liquid-loading{padding:18px;text-align:center;color:#62584b;font-size:15px;margin:0}
+@media(max-height:500px){.cr-shell[data-cr-view=library]:not(.playing-puzzle) nav[aria-label="التنقل الرئيسي"]{position:static}}
+html[data-contrast=high] .cr-shell[data-cr-view=library]:not(.playing-puzzle) nav[aria-label="التنقل الرئيسي"]::before{display:none}
+html[data-contrast=high] .cr-shell[data-cr-view=library]:not(.playing-puzzle) nav[aria-label="التنقل الرئيسي"]>button[aria-current=page]{background:var(--cr-active);color:#fff}
+html[data-motion=reduce] .cr-shell nav::before{transition:none!important}
+@media(prefers-reduced-motion:reduce){.cr-shell nav::before{transition:none!important}.cr-shell[data-cr-view=library]:not(.playing-puzzle) :is(.cr-card,.cr-puzzle-card,.cr-resume,.chapter,.search-item):active{transform:none}}
+
+
+/* R05.1 shared visual language across catalogues, never transform active boards. */
+.cr-card-bridge{position:fixed;z-index:1000;display:grid;place-items:center;text-align:center;pointer-events:none;overflow:hidden;border-radius:18px;background:var(--cr-surface,#fff9ed);color:var(--cr-ink,#40382e);border:1px solid var(--cr-line,#d8c9ae);font:700 16px system-ui;transform-origin:center;box-shadow:0 6px 18px #35291d16}
+.cr-shell[data-cr-view=landing] .tile,.cr-shell[data-cr-view=brain] .game,.cr-shell[data-cr-view=sea] #catalog details,.cr-shell[data-cr-view=athran] #list .stations button{border-radius:17px;box-shadow:0 2px 6px #49372708}
+.cr-shell[data-cr-view=brain] .game,.cr-shell[data-cr-view=landing] :is(.tile,.puzzle),.cr-shell[data-cr-view=sea] #catalog button,.cr-shell[data-cr-view=athran] #list .stations button:not(:disabled){transition:transform 120ms cubic-bezier(.22,.72,.25,1),background-color 140ms,border-color 140ms;touch-action:manipulation}
+.cr-shell[data-cr-view=brain] .game:active,.cr-shell[data-cr-view=landing] :is(.tile,.puzzle):active,.cr-shell[data-cr-view=sea] #catalog button:active,.cr-shell[data-cr-view=athran] #list .stations button:not(:disabled):active{transform:scale(.985)}
+.cr-shell[data-cr-view=brain] main>header,.cr-shell[data-cr-view=landing] main>header{border-radius:20px}
+html[data-motion=reduce] .cr-card-bridge{display:none!important}
+html[data-motion=reduce] .cr-shell :is(.tile,.puzzle,.game,#catalog button,#list .stations button){transform:none!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){.cr-card-bridge{display:none!important}.cr-shell :is(.tile,.puzzle,.game,#catalog button,#list .stations button){transform:none!important;transition:none!important}}

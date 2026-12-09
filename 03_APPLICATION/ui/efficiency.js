@@ -27,3 +27,85 @@ export function planSmartPackages(packages,id,order){
 export function smartNetworkAllowed(nav){
  return nav.onLine!==false&&!nav.connection?.saveData&&!/2g/.test(nav.connection?.effectiveType??'');
 }
+
+
+// LIQUID GRAND — deterministic, bounded prediction. No hidden engine or speculative execution.
+export function rankWarmCandidates(packages,{last=null,section=[],next=[],intent=null}={},limit=2){
+ const allowed=new Set(packages.filter(p=>p.active&&p.visibility==='normal').map(p=>p.id));
+ return [...new Set([intent,last,...next,...section])].filter(id=>allowed.has(id)).slice(0,Math.max(0,Math.min(2,limit)));
+}
+export function adaptivePolicy(nav,{slowFrames=false,hidden=false,mode='smart'}={}){
+ if(mode==='off'||hidden||!smartNetworkAllowed(nav))return {limit:0,delay:0,mode:'paused'};
+ const constrained=mode==='eco'||slowFrames||(Number.isFinite(nav.deviceMemory)&&nav.deviceMemory<=2)||/3g/.test(nav.connection?.effectiveType??'');
+ return constrained?{limit:1,delay:1800,mode:'eco'}:{limit:2,delay:850,mode:'balanced'};
+}
+export function createRouteMemory(limit=32){
+ const positions=new Map();
+ return Object.freeze({remember(key,top){if(!key||!Number.isFinite(top))return;positions.delete(key);positions.set(key,Math.max(0,top));while(positions.size>limit)positions.delete(positions.keys().next().value)},read:key=>positions.get(key)??0,size:()=>positions.size});
+}
+export function createMotionSession({request,cancel,now,limit=64}){
+ let pending=null,epoch=0,animation=null;const samples=[];
+ const clear=()=>{epoch++;if(pending!==null)cancel(pending);pending=null;animation?.cancel?.();animation=null;};
+ return Object.freeze({
+  cancel:clear,
+  transition(node,{reduce=false,back=false,initial=false}={}){
+   clear();if(reduce||initial||typeof node?.animate!=='function')return;
+   animation=node.animate([{opacity:.86,transform:'translate3d('+(back?-7:7)+'px,0,0)'},{opacity:1,transform:'none'}],{duration:165,easing:'cubic-bezier(.22,.72,.25,1)'});
+  },
+  measure(kind,start){const token=epoch;if(pending!==null)cancel(pending);pending=request(()=>{pending=null;if(token!==epoch)return;appendBounded(samples,{kind,ms:Math.max(0,now()-start)},limit)})},
+  samples:()=>samples.map(x=>({...x})),
+  slow:()=>samples.slice(-6).filter(x=>x.kind==='route'&&x.ms>50).length>=3
+ });
+}
+
+
+// R05.1: a bounded, interruptible presentation layer; never animate board geometry.
+export function bridgeGeometry(from,to){
+ if(!from||!to||![from.left,from.top,from.width,from.height,to.left,to.top,to.width,to.height].every(Number.isFinite)||Math.min(from.width,from.height,to.width,to.height)<=0)return null;
+ return {x:to.left+to.width/2-from.left-from.width/2,y:to.top+to.height/2-from.top-from.height/2,scale:Math.max(.35,Math.min(1.25,to.height/from.height))};
+}
+export function createSurfaceMotion({reduced=()=>false}={}){
+ let active=null;
+ const cancel=()=>{active?.cancel?.();active=null};
+ return Object.freeze({cancel,enter(node){cancel();if(!node?.isConnected||node.hidden||reduced()||typeof node.animate!=='function')return;try{active=node.animate([{opacity:.78},{opacity:1}],{duration:145,easing:'cubic-bezier(.22,.72,.25,1)'})}catch{}}});
+}
+export function createCardBridge(doc,{reduced=()=>false}={}){
+ let overlay=null,animation=null;
+ const cancel=()=>{const a=animation,n=overlay;animation=null;overlay=null;a?.cancel?.();n?.remove()};
+ return Object.freeze({cancel,capture(source){
+  if(reduced()||!source?.isConnected||typeof source.getBoundingClientRect!=='function')return null;
+  const rect=source.getBoundingClientRect();
+  if(rect.width<=0||rect.height<=0)return null;
+  return {rect:{left:rect.left,top:rect.top,width:rect.width,height:rect.height},label:(source.querySelector('.cr-puzzle-title,strong')?.textContent??source.textContent??'').trim().slice(0,96)};
+ },play(snapshot,target){
+  cancel();if(reduced()||!snapshot||!target?.isConnected)return false;
+  const dest=target.getBoundingClientRect(),delta=bridgeGeometry(snapshot.rect,dest);if(!delta)return false;
+  const n=doc.createElement('div');n.className='cr-card-bridge';n.setAttribute('aria-hidden','true');n.inert=true;n.textContent=snapshot.label;
+  const r=snapshot.rect;Object.assign(n.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});
+  doc.body.append(n);overlay=n;
+  if(typeof n.animate!=='function'){cancel();return false;}
+  try{const a=n.animate([{transform:'translate3d(0,0,0) scale(1)',opacity:.94},{transform:'translate3d('+delta.x+'px,'+delta.y+'px,0) scale('+delta.scale+')',opacity:0}],{duration:185,easing:'cubic-bezier(.22,.72,.25,1)'});animation=a;a.onfinish=()=>{if(animation===a)cancel()};a.oncancel=()=>{if(overlay===n){overlay=null;animation=null;n.remove()}};return true;}catch{cancel();return false;}
+ }});
+}
+export function motionSummary(samples){
+ const out={};
+ for(const kind of ['route','puzzle','stage']){
+  const v=samples.filter(x=>x.kind===kind&&Number.isFinite(x.ms)&&x.ms>=0).map(x=>x.ms).sort((a,b)=>a-b);
+  if(v.length)out[kind]={count:v.length,p50:Math.round(v[Math.ceil(v.length*.5)-1]),p95:Math.round(v[Math.ceil(v.length*.95)-1])};
+ }
+ return out;
+}
+
+ 
+// Suppress duplicate scheduled and successful speculative batches. No persistent
+// history, and no suppression for failed/cancelled work.
+export function createWarmGate({now=()=>Date.now(),ttl=30000,limit=16}={}){
+ const completed=new Map();let pendingKey='';
+ return Object.freeze({
+  allow(ids){const key=ids.join('|');return !!key&&key!==pendingKey&&(!completed.has(key)||now()-completed.get(key)>=ttl)},
+  start(ids){pendingKey=ids.join('|')},
+  finish(ids,success){const key=ids.join('|');if(key!==pendingKey)return false;pendingKey='';if(success){completed.delete(key);completed.set(key,now());while(completed.size>limit)completed.delete(completed.keys().next().value)}return true},
+  cancel(){pendingKey=''},
+  clear(){pendingKey='';completed.clear()}
+ });
+}

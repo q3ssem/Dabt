@@ -454,7 +454,7 @@ with sync_playwright() as p:
   })""")
   assert result['status']=='ok' and result['planned']>5 and result['failed']==0,result
   assert result['cached']+result['downloaded']==result['planned'],result
-  cached=preload_page.evaluate("""async()=>{const m=await (await fetch('../04_PUZZLES/PACKAGE_MANIFESTS.json')).json(),p=m.packages.find(p=>p.id==='pz_aheart');const names=await caches.keys(),name=names.find(k=>k.includes('smart-preload-r03')&&k.endsWith('-verified'));const c=await caches.open(name);let n=0;for(const f of [...p.code,...p.assets])if(await c.match(new URL('../'+f.path,location.href).href))n++;return {n,total:p.code.length+p.assets.length}}""")
+  cached=preload_page.evaluate("""async()=>{const m=await (await fetch('../04_PUZZLES/PACKAGE_MANIFESTS.json')).json(),p=m.packages.find(p=>p.id==='pz_aheart');const names=await caches.keys(),name=names.find(k=>k.includes('smart-preload-r03')&&k.endsWith('-verified'));const c=await caches.open(name);let n=0;for(const f of [...p.code,...p.assets]){const hit=await c.match(new URL('../'+f.path,location.href).href);if(!hit)continue;const alias=hit.headers.get('x-mindlab-media-key');if(alias){const key=f.path.split('.').pop().toLowerCase()+':'+f.bytes+':'+f.sha256;if(alias!==key||!await c.match(new URL('../__mindlab_internal__/media/'+key,location.href).href))continue;}n++;}return {n,total:p.code.length+p.assets.length}}""")
   assert cached['n']==cached['total'],cached
   # Manual library inventory is calculated from verified entries, and a single
   # explicit batch adds only missing files. Do not download all 137 MB in each QA job.
@@ -481,6 +481,31 @@ with sync_playwright() as p:
   for group in ['seas','brain','athran']:
    expect(preload_page.locator('[data-offline-world="'+group+'"]').get_by_role('button',name='فحص الملفات')).to_be_visible()
   print('OFFLINE_LIBRARY_AUDIT '+json.dumps({'before':before,'batch':batch,'after':after}))
+  center=preload_page.locator('[data-storage-center]')
+  expect(center).to_be_visible()
+  center.get_by_role('button',name='فحص المساحة').click()
+  expect(center.locator('[data-storage-summary]')).to_contain_text('بيانات الحزم:',timeout=90000)
+  expect(center.locator('[data-storage-remove]')).to_have_count(4)
+  # A cancelled confirmation must not send a deletion command.
+  remove=center.locator('[data-storage-remove="library"]')
+  if remove.is_enabled():
+   preload_page.once('dialog',lambda d:d.dismiss())
+   prior=worker_call('library-offline-status')
+   remove.click()
+   assert worker_call('library-offline-status')['readyFiles']==prior['readyFiles']
+  # Liquid shell: interrupt route transitions repeatedly, keep one active tab,
+  # verify a route round trip and ensure no puzzle runtime leaks into catalog.
+  preload_page.evaluate("""()=>{for(const page of ['home','library','campaign','settings','library']){
+   document.querySelector('nav [data-page="'+page+'"]').click();
+  }}""")
+  expect(preload_page.locator('nav [aria-current=page]')).to_have_count(1)
+  expect(preload_page.locator('nav [data-page=library]')).to_have_attribute('aria-current','page')
+  expect(preload_page.locator('.puzzle-runtime')).to_have_count(0)
+  assert preload_page.evaluate("document.querySelector('nav').style.getPropertyValue('--liquid-index')")=='2'
+  preload_page.wait_for_function("window.mindlabLiquidDiagnostics?.summary().route?.count>=1")
+  print('LIQUID_ROUTE_TIMING '+json.dumps(preload_page.evaluate('window.mindlabLiquidDiagnostics.summary()')))
+  # Return to the expected screen for the offline mount test.
+  preload_page.goto(url+'03_APPLICATION/index.html#settings')
   # Keep the native WebKit offline test; capture diagnostics instead of treating
   # successful cache population as proof of offline runtime readiness.
   offline_errors=[]
@@ -507,6 +532,75 @@ with sync_playwright() as p:
   print('SMART_PRELOAD_AUDIT '+json.dumps({'result':result,'cached':cached,'offlineMount':True}))
  finally:
   preload_ctx.close()
+ # R06: independent first-open/repeat-open sample, same document and same engine.
+ # Timing is diagnostic only, not an iPhone performance certification.
+ speed_ctx=browser.new_context(viewport={'width':430,'height':932},device_scale_factor=1,has_touch=True,is_mobile=True)
+ speed_page=speed_ctx.new_page()
+ try:
+  speed_page.goto(url+'03_APPLICATION/index.html#library')
+  speed_page.wait_for_function("!!navigator.serviceWorker.controller && !!window.mindlabLiquidDiagnostics",timeout=45000)
+  speed_page.wait_for_function("document.querySelector('#screen')?.dataset.crPage==='library'")
+  speed_page.evaluate("location.hash='#puzzle/pz_aheart'")
+  speed_page.wait_for_function("window.mindlabLiquidDiagnostics.summary().puzzle?.count===1",timeout=45000)
+  first=speed_page.evaluate("window.mindlabLiquidDiagnostics.summary().puzzle")
+  speed_page.evaluate("location.hash='#library'")
+  expect(speed_page.locator('.puzzle-runtime')).to_have_count(0)
+  speed_page.evaluate("location.hash='#puzzle/pz_aheart'")
+  speed_page.wait_for_function("window.mindlabLiquidDiagnostics.summary().puzzle?.count===2",timeout=45000)
+  both=speed_page.evaluate("window.mindlabLiquidDiagnostics.summary().puzzle")
+  timing={'firstOpenMs':first['p50'],'twoOpenSample':both,'repeatOpenApproxMs':max(0,both['p50']+both['p95']-first['p50']),'physicalDevice':False}
+  (out/'r06-open-timing.json').write_text(json.dumps(timing,indent=2))
+  print('R06_OPEN_TIMING '+json.dumps(timing),flush=True)
+ finally:
+  speed_ctx.close()
+ # R07: separate clean owner-flow context, real UI settings, rapid route changes,
+ # repeated mount/dispose, and reload of session-only mode.
+ cert=browser.new_context(viewport={'width':430,'height':932},device_scale_factor=1,has_touch=True,is_mobile=True)
+ cp=cert.new_page()
+ cert_errors=[];cp.on('pageerror',lambda e:cert_errors.append(str(e)))
+ try:
+  cp.goto(url+'03_APPLICATION/index.html#settings')
+  cp.wait_for_function("!!navigator.serviceWorker.controller && !!window.mindlabLiquidDiagnostics",timeout=45000)
+  off=cp.locator('input[name="performance-mode"][value="off"]')
+  expect(off).to_be_attached()
+  off.check()
+  expect(off).to_be_checked()
+  effects=cp.locator('input[name="effects"][value="false"]')
+  effects.check();expect(effects).to_be_checked()
+  cp.reload();expect(cp.locator('input[name="performance-mode"][value="off"]')).to_be_checked()
+  expect(cp.locator('input[name="effects"][value="false"]')).to_be_checked()
+  cp.evaluate("""()=>{window.__certAuto=[];const original=ServiceWorker.prototype.postMessage;
+   ServiceWorker.prototype.postMessage=function(message,...args){if(message?.type==='smart-prefetch')window.__certAuto.push(message.ids);return original.call(this,message,...args)};
+  }""")
+  cp.evaluate("location.hash='#library'")
+  expect(cp.locator('#screen')).to_have_attribute('data-cr-page','library')
+  for i in range(8):
+   cp.evaluate("location.hash='#puzzle/pz_aheart'")
+   expect(cp.locator('.puzzle-runtime')).to_have_count(1,timeout=45000)
+   cp.wait_for_function("document.querySelector('.puzzle-runtime')?.shadowRoot?.children.length>1",timeout=45000)
+   cp.evaluate("location.hash='#library'")
+   expect(cp.locator('#screen')).to_have_attribute('data-cr-page','library')
+   expect(cp.locator('.puzzle-runtime')).to_have_count(0)
+   expect(cp.locator('.cr-card-bridge')).to_have_count(0)
+  # Allow the normal speculation delay to elapse; off mode must emit no automatic request.
+  cp.wait_for_timeout(1900)
+  assert cp.evaluate("window.__certAuto.length")==0
+  cp.evaluate("location.hash='#settings'")
+  expect(cp.locator('input[name="performance-mode"][value="off"]')).to_be_checked()
+  cp.locator('input[name="performance-mode"][value="eco"]').check()
+  expect(cp.locator('input[name="performance-mode"][value="eco"]')).to_be_checked()
+  cp.locator('input[name="effects"][value="true"]').check()
+  expect(cp.locator('input[name="effects"][value="true"]')).to_be_checked()
+  cp.screenshot(path=str(out/'r07-settings.png'),full_page=True)
+  cp.evaluate("location.hash='#library'")
+  expect(cp.locator('#screen')).to_have_attribute('data-cr-page','library')
+  cp.screenshot(path=str(out/'r07-library.png'),full_page=True)
+  assert not cert_errors,cert_errors
+  evidence={'mountCloseCycles':8,'noRuntimeLeak':True,'noBridgeLeak':True,'offModeNoSpeculation':True,'sessionModeReload':True,'effectsReload':True,'pageErrors':cert_errors,'physicalDevice':False}
+  (out/'r07-owner-flow.json').write_text(json.dumps(evidence,indent=2))
+  print('R07_OWNER_FLOW '+json.dumps(evidence),flush=True)
+ finally:
+  cert.close()
  (out/'motion-audit.json').write_text(json.dumps(motion_results,indent=2))
  print('MOTION_AUDIT '+json.dumps(motion_results))
  (out/'performance-audit.json').write_text(json.dumps(performance_results,indent=2))

@@ -13,7 +13,7 @@ export function registerDragonWar(registry,ledger,{packages=null,importer=null}=
   if(!active.has(puzzle.id))continue;
   if(puzzle.integrationStatus!=='ADAPTER_IMPLEMENTED')throw Error('unintegrated active puzzle');
   if(pkgs){const pkg=pkgs.get(puzzle.id);if(!pkg||pkg.version!==puzzle.runtimeVersion||pkg.number!==puzzle.historicalNumber||pkg.visibility!==puzzle.catalogVisibility)throw Error('package manifest mismatch: '+puzzle.id);
-   registry.register({id:puzzle.id,version:puzzle.runtimeVersion},()=>importer.load(pkg));}
+   registry.register({id:puzzle.id,version:puzzle.runtimeVersion},options=>importer.load(pkg,options));}
   else registry.register({id:puzzle.id,version:puzzle.runtimeVersion},()=>import('./'+puzzle.historicalNumber+'/driver.mjs'));
  }
  if([...active].some(id=>!seen.has(id)))throw Error('unknown active puzzle');

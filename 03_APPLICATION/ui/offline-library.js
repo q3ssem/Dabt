@@ -7,7 +7,7 @@ export function storageEnough(estimate,remaining){
  return estimate.quota-estimate.usage>=Math.max(0,remaining)+8*MiB;
 }
 export function offlinePercent(s){return s?.totalFiles>0?Math.floor(100*s.readyFiles/s.totalFiles):0}
-function ask(win,type,group='library'){
+function ask(win,type,group='library',extra={}){
  return new Promise((resolve,reject)=>{
   const worker=win.navigator.serviceWorker?.controller;
   if(!worker){reject(Error('worker unavailable'));return;}
@@ -15,7 +15,7 @@ function ask(win,type,group='library'){
   const close=()=>{win.clearTimeout(timer);channel.port1.close()};
   timer=win.setTimeout(()=>{close();reject(Error('worker timeout'))},90000);
   channel.port1.onmessage=e=>{close();resolve(e.data)};
-  try{worker.postMessage({type,group},[channel.port2])}catch(error){close();reject(error)}
+  try{worker.postMessage({type,group,...extra},[channel.port2])}catch(error){close();reject(error)}
  });
 }
 export function mountOfflineLibrary({doc,win,ui,group='library'}){
@@ -23,7 +23,7 @@ export function mountOfflineLibrary({doc,win,ui,group='library'}){
  const label=labels[group];if(!label)throw Error('unknown download group');
  const panel=doc.createElement('section');panel.className='cr-settings-group';if(group==='library')panel.dataset.offlineLibrary='1';else panel.dataset.offlineWorld=group;
  const h=doc.createElement('h3');h.textContent='تحميل '+label+' دون إنترنت';
- const description=ui.status({text:group==='library'?'77 لغزًا ظاهرًا، نحو 137 MB. التنزيل اختياري ويعمل أثناء بقاء هذه الصفحة مفتوحة. يُستكمل من الملفات السليمة الموجودة.':'حزمة مستقلة؛ يظهر حجمها الفعلي بعد الفحص. يُستكمل التنزيل من الملفات المحققة سابقًا.'});
+ const description=ui.status({text:group==='library'?'77 لغزًا ظاهرًا. التنزيل اختياري ويعمل أثناء بقاء هذه الصفحة مفتوحة. يظهر الحجم الفعلي بعد الفحص.':'حزمة مستقلة؛ يظهر حجمها الفعلي بعد الفحص. يُستكمل التنزيل من الملفات المحققة سابقًا.'});
  const status=ui.status({text:'افحص الملفات المخزنة أولًا.'});status.dataset.offlineStatus='1';
  const progress=ui.progress({value:0,max:100,label:'تقدم تنزيل '+label});progress.dataset.offlineProgress='1';
  const meter=doc.createElement('p');meter.textContent='لم يُفحص التخزين بعد.';
@@ -43,7 +43,7 @@ export function mountOfflineLibrary({doc,win,ui,group='library'}){
  async function download(){
   if(running||!state||state.complete)return;
   if(win.navigator.onLine===false){status.textContent='اتصل بالإنترنت لاستكمال التنزيل.';return;}
-  const remaining=state.totalBytes-state.readyBytes;
+  const remaining=state.remainingStorageBytes??(state.totalBytes-state.readyBytes);
   if(!win.confirm('تنزيل الملفات المتبقية ('+mb(remaining)+')؟ يفضّل استخدام Wi-Fi.'))return;
   running=true;paused=false;setControls();
   try{
@@ -67,4 +67,47 @@ export function mountOfflineLibrary({doc,win,ui,group='library'}){
  }
  panel.append(h,description,progress,meter,status,ui.toolbar([scan,start,stop],'إدارة تنزيل '+label));
  return panel;
+}
+
+const GROUP_LABELS={library:'المكتبة',seas:'البحار السبعة',brain:'ألعاب العقل',athran:'أسرار أثران'};
+export function mountStorageCenter({doc,win,ui}){
+ const panel=doc.createElement('section');panel.className='cr-settings-group';panel.dataset.storageCenter='1';
+ const h=doc.createElement('h3');h.textContent='مركز إدارة التخزين';
+ const note=ui.status({text:'إدارة الحزم المخزنة دون المساس بالحفظ أو التقدم. المساحة المعروضة لبيانات الجيل الحالي؛ قد يحتفظ المتصفح بنسخ أخرى.'});
+ const summary=ui.status({text:'اضغط فحص المساحة لعرض التفاصيل.'});summary.dataset.storageSummary='1';
+ const status=ui.status({text:''});status.dataset.storageStatus='1';
+ const rows=doc.createElement('div');rows.className='cr-settings-group';
+ let busy=false,last=null;
+ const scan=ui.button({label:'فحص المساحة',variant:'quiet',onPress:()=>refresh()});
+ function controls(){scan.disabled=busy;for(const b of rows.querySelectorAll('button'))b.disabled=busy||b.dataset.empty==='1';}
+ function render(data){
+  last=data;
+  summary.textContent='بيانات الحزم: '+mb(data.physicalBytes)+' · وفر التوحيد: '+mb(data.savedBytes)+(data.estimate?' · استخدام النطاق المقدر: '+mb(data.estimate.usage)+' من '+mb(data.estimate.quota):' · تقدير مساحة النطاق غير متاح.');
+  rows.replaceChildren();
+  for(const group of data.groups){
+   const box=doc.createElement('section');box.className='cr-settings-group';
+   const title=doc.createElement('h4');title.textContent=GROUP_LABELS[group.group];
+   const line=doc.createElement('p');line.textContent=offlinePercent(group)+'% جاهز · '+mb(group.readyBytes)+' حجم منطقي · '+mb(group.releasableBytes)+' بيانات قابلة للتحرير';
+   const del=ui.button({label:'إزالة تنزيلات '+GROUP_LABELS[group.group],variant:'quiet',onPress:()=>remove(group.group)});
+   del.dataset.empty=group.releasablePaths?'0':'1';del.dataset.storageRemove=group.group;
+   box.append(title,line,del);rows.append(box);
+  }
+  controls();
+ }
+ async function refresh(){
+  if(busy)return;busy=true;controls();status.textContent='جارٍ فحص بيانات التخزين…';
+  try{const result=await ask(win,'storage-overview');if(result.status==='busy'){status.textContent='هناك عملية تنزيل أو فحص جارية. أعد المحاولة.';return;}if(result.status!=='ok')throw Error('storage unavailable');render(result);status.textContent='تم الفحص. الملفات المشتركة محمية.';}
+  catch{status.textContent='تعذر فحص التخزين. أعد المحاولة.';}
+  finally{busy=false;controls();}
+ }
+ async function remove(group){
+  if(busy||!panel.isConnected||doc.hidden)return;
+  const data=last?.groups.find(x=>x.group===group);if(!data?.releasablePaths)return;
+  if(!win.confirm('إزالة تنزيلات '+GROUP_LABELS[group]+'؟ سيتم الحفاظ على الملفات المشتركة والحفظ والتقدم. يمكن التنزيل مجددًا.'))return;
+  busy=true;controls();status.textContent='جارٍ تحرير تنزيلات الحزمة المحددة…';
+  try{const result=await ask(win,'storage-remove-group',group,{confirmed:true});if(result.status==='busy'){status.textContent='هناك تنزيل أو فحص جارٍ؛ لم يتم الحذف.';return;}if(result.status!=='ok')throw Error('remove incomplete');render(result.overview);status.textContent='تمت إزالة الملفات الخاصة بالحزمة. أعد فحص تنزيلاتها لتحديث حالة التنزيل.';}
+  catch{last=null;rows.replaceChildren();status.textContent='تعذر تأكيد اكتمال الحذف؛ افحص المساحة مرة أخرى.';}
+  finally{busy=false;controls();}
+ }
+ panel.append(h,note,summary,scan,status,rows);return panel;
 }
