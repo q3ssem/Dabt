@@ -7,7 +7,7 @@ const id=x=>document.getElementById(x);
 const slider=id('move'), log=id('log'), plot=id('sample-plot'), live=id('status');
 const btns=[...document.querySelectorAll('[data-sample]')];
 const digits=v=>String(v).replace(/[0-9]/g,x=>'٠١٢٣٤٥٦٧٨٩'[Number(x)]);
-let st;
+let st, paintedTrunkPosition=null;
 const done=()=>st.confirmed.filter(x=>x!==null).length;
 const instruction=()=>E.won(st)?'أحسنت! طابقت العينتين مع سجلّ الشجرة.':done()?'ثبتت عينة واحدة. بقيت عينة.':'قارن شكل الحلقات بالترتيب، ثم ثبّت موقع العينة.';
 function say(t,k='normal'){live.textContent=t;live.dataset.kind=k;}
@@ -30,7 +30,7 @@ function paint(){
   id('check').disabled=locked;id('check').textContent=locked?'تم تثبيت العينة':'ثبّت المطابقة';
   id('earlier').disabled=locked||pos===0;id('later').disabled=locked||pos===E.last;
   id('hint').disabled=locked;
-  tracks(log,E.rings,pos);tracks(plot,E.samples[st.sample]);drawTrunk(pos);
+  tracks(log,E.rings,pos);tracks(plot,E.samples[st.sample]);if(paintedTrunkPosition!==pos){drawTrunk(pos);paintedTrunkPosition=pos;}
   btns.forEach((b,i)=>{b.setAttribute('aria-pressed',String(i===st.sample));b.setAttribute('aria-label','العينة '+(i?'ب':'أ')+(st.confirmed[i]!==null?'، طابقت':''));
     b.textContent=(i?'ب':'أ')+(st.confirmed[i]!==null?' ✓':'');});
   document.querySelector('.hero').style.backgroundPosition=E.won(st)?'0 100%':'0 0';
