@@ -553,6 +553,54 @@ with sync_playwright() as p:
   print('R06_OPEN_TIMING '+json.dumps(timing),flush=True)
  finally:
   speed_ctx.close()
+ # R07: separate clean owner-flow context, real UI settings, rapid route changes,
+ # repeated mount/dispose, and reload of session-only mode.
+ cert=browser.new_context(viewport={'width':430,'height':932},device_scale_factor=1,has_touch=True,is_mobile=True)
+ cp=cert.new_page()
+ cert_errors=[];cp.on('pageerror',lambda e:cert_errors.append(str(e)))
+ try:
+  cp.goto(url+'03_APPLICATION/index.html#settings')
+  cp.wait_for_function("!!navigator.serviceWorker.controller && !!window.mindlabLiquidDiagnostics",timeout=45000)
+  off=cp.locator('input[name="performance-mode"][value="off"]')
+  expect(off).to_be_attached()
+  off.check()
+  expect(off).to_be_checked()
+  effects=cp.locator('input[name="effects"][value="false"]')
+  effects.check();expect(effects).to_be_checked()
+  cp.reload();expect(cp.locator('input[name="performance-mode"][value="off"]')).to_be_checked()
+  expect(cp.locator('input[name="effects"][value="false"]')).to_be_checked()
+  cp.evaluate("""()=>{window.__certAuto=[];const original=ServiceWorker.prototype.postMessage;
+   ServiceWorker.prototype.postMessage=function(message,...args){if(message?.type==='smart-prefetch')window.__certAuto.push(message.ids);return original.call(this,message,...args)};
+  }""")
+  cp.evaluate("location.hash='#library'")
+  expect(cp.locator('#screen')).to_have_attribute('data-cr-page','library')
+  for i in range(8):
+   cp.evaluate("location.hash='#puzzle/pz_aheart'")
+   expect(cp.locator('.puzzle-runtime')).to_have_count(1,timeout=45000)
+   cp.wait_for_function("document.querySelector('.puzzle-runtime')?.shadowRoot?.children.length>1",timeout=45000)
+   cp.evaluate("location.hash='#library'")
+   expect(cp.locator('#screen')).to_have_attribute('data-cr-page','library')
+   expect(cp.locator('.puzzle-runtime')).to_have_count(0)
+   expect(cp.locator('.cr-card-bridge')).to_have_count(0)
+  # Allow the normal speculation delay to elapse; off mode must emit no automatic request.
+  cp.wait_for_timeout(1900)
+  assert cp.evaluate("window.__certAuto.length")==0
+  cp.evaluate("location.hash='#settings'")
+  expect(cp.locator('input[name="performance-mode"][value="off"]')).to_be_checked()
+  cp.locator('input[name="performance-mode"][value="eco"]').check()
+  expect(cp.locator('input[name="performance-mode"][value="eco"]')).to_be_checked()
+  cp.locator('input[name="effects"][value="true"]').check()
+  expect(cp.locator('input[name="effects"][value="true"]')).to_be_checked()
+  cp.screenshot(path=str(out/'r07-settings.png'),full_page=True)
+  cp.evaluate("location.hash='#library'")
+  expect(cp.locator('#screen')).to_have_attribute('data-cr-page','library')
+  cp.screenshot(path=str(out/'r07-library.png'),full_page=True)
+  assert not cert_errors,cert_errors
+  evidence={'mountCloseCycles':8,'noRuntimeLeak':True,'noBridgeLeak':True,'offModeNoSpeculation':True,'sessionModeReload':True,'effectsReload':True,'pageErrors':cert_errors,'physicalDevice':False}
+  (out/'r07-owner-flow.json').write_text(json.dumps(evidence,indent=2))
+  print('R07_OWNER_FLOW '+json.dumps(evidence),flush=True)
+ finally:
+  cert.close()
  (out/'motion-audit.json').write_text(json.dumps(motion_results,indent=2))
  print('MOTION_AUDIT '+json.dumps(motion_results))
  (out/'performance-audit.json').write_text(json.dumps(performance_results,indent=2))

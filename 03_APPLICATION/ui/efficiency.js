@@ -99,13 +99,13 @@ export function motionSummary(samples){
  
 // Suppress duplicate scheduled and successful speculative batches. No persistent
 // history, and no suppression for failed/cancelled work.
-export function createWarmGate({now=()=>Date.now(),ttl=30000}={}){
- let completedKey='',completedAt=-Infinity,pendingKey='';
+export function createWarmGate({now=()=>Date.now(),ttl=30000,limit=16}={}){
+ const completed=new Map();let pendingKey='';
  return Object.freeze({
-  allow(ids){const key=ids.join('|');return !!key&&key!==pendingKey&&(key!==completedKey||now()-completedAt>=ttl)},
+  allow(ids){const key=ids.join('|');return !!key&&key!==pendingKey&&(!completed.has(key)||now()-completed.get(key)>=ttl)},
   start(ids){pendingKey=ids.join('|')},
-  finish(ids,success){const key=ids.join('|');if(key!==pendingKey)return false;pendingKey='';if(success){completedKey=key;completedAt=now()}return true},
+  finish(ids,success){const key=ids.join('|');if(key!==pendingKey)return false;pendingKey='';if(success){completed.delete(key);completed.set(key,now());while(completed.size>limit)completed.delete(completed.keys().next().value)}return true},
   cancel(){pendingKey=''},
-  clear(){pendingKey='';completedKey='';completedAt=-Infinity}
+  clear(){pendingKey='';completed.clear()}
  });
 }

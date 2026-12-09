@@ -37,5 +37,5 @@ export function completionMedia(kind){const url=prepareCue(kind);return url?new 
 // Precompute short UI cues only. Never pre-play an audio clue or unlock audio by bypassing a gesture.
 export function createShellSonic({audio,enabled,now=()=>performance.now(),makeMedia=completionMedia}){
  let last=-Infinity;
- return Object.freeze({play(kind){if(!['navigate','back','select'].includes(kind)||!enabled())return false;const at=now();if(at-last<90)return false;try{const media=makeMedia(kind);if(!media)return false;last=at;void audio.play(media);return true}catch{return false}},stop(){audio.stop();last=-Infinity}});
+ return Object.freeze({play(kind){if(!['navigate','back','select'].includes(kind)||!enabled())return false;const at=now();if(at-last<90)return false;try{const media=makeMedia(kind);if(!media)return false;last=at;void audio.play(media);return true}catch{return false}},stop(){audio.stop()},reset(){audio.stop();last=-Infinity}});
 }

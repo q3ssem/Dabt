@@ -34,7 +34,7 @@ export function initTitan({storage,doc=document,win=window}){
  function renderSettings(screen,{head,notice,go,soundBinding}){
   const s=settings.get();
   screen.append(head('الإعدادات','تفضيلات العرض والبيانات المحفوظة على هذا الجهاز.'));
-  const feedback=ui.status({text:''});const set=(patch)=>{const r=Object.hasOwn(patch,'sound')&&soundBinding?.migrationPending?{status:'migration-pending'}:settings.update(patch);feedback.textContent=r.status==='ok'?'تم حفظ الإعداد.':'تعذر حفظ الإعداد.';if(r.status!=='ok'){const actual=settings.get();for(const input of screen.querySelectorAll('input[type=radio]')){const value=input.name==='text'?actual.text.scale:actual[input.name];input.checked=input.value===String(value)}}};
+  const feedback=ui.status({text:''});const set=(patch)=>{const r=Object.hasOwn(patch,'sound')&&soundBinding?.migrationPending?{status:'migration-pending'}:settings.update(patch);feedback.textContent=r.status==='ok'?'تم حفظ الإعداد.':'تعذر حفظ الإعداد.';if(r.status!=='ok'){const actual=settings.get();for(const input of screen.querySelectorAll('input[type=radio]')){const value=input.name==='performance-mode'?performanceMode:input.name==='text'?actual.text.scale:actual[input.name];input.checked=input.value===String(value)}}};
   const display=doc.createElement('section');display.className='cr-settings-group';display.append(Object.assign(doc.createElement('h3'),{textContent:'العرض والقراءة'}));const previewText=doc.createElement('p');previewText.className='cr-type-preview';previewText.textContent='لكل لغز حكاية — مثال لحجم النص';display.append(previewText);screen.append(display);display.append(ui.choices({name:'text',label:'حجم النص',value:String(s.text.scale),options:[{value:'1',label:'عادي'},{value:'1.15',label:'كبير'},{value:'1.3',label:'أكبر'}],onChange:v=>set({text:{scale:+v}})}));
   const soundOptions=ui.choices({name:'sound',label:'صوت الألغاز في المكتبة',value:String(s.sound),options:[{value:'true',label:'تشغيل'},{value:'false',label:'كتم'}],onChange:v=>set({sound:v==='true'})});soundOptions.disabled=!!soundBinding?.migrationPending;const soundGroup=doc.createElement('section');soundGroup.className='cr-settings-group';soundGroup.append(Object.assign(doc.createElement('h3'),{textContent:'الصوت'}),soundOptions);if(soundOptions.disabled)soundGroup.append(ui.error('تعذر ترحيل تفضيل الصوت. أعد فتح التطبيق بعد التحقق من البيانات المحلية.'));
   display.append(ui.choices({name:'motion',label:'الحركة',value:s.motion,options:[{value:'system',label:'حسب إعداد الجهاز'},{value:'reduce',label:'تقليل الحركة'},{value:'full',label:'كاملة'}],onChange:v=>set({motion:v})}));
@@ -73,7 +73,8 @@ export function initTitan({storage,doc=document,win=window}){
  if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('../sw.js',{scope:'../'}).then(r=>navigator.onLine&&r.update()).catch(()=>{});// explicit update check each load (register() alone does not re-check)
  let preloadTimer=null,replyTimer=null,channel=null,epoch=0;const warmGate=createWarmGate({now:()=>win.performance.now()});
  const cancelPreload=()=>{epoch++;if(preloadTimer!==null)win.clearTimeout(preloadTimer);if(replyTimer!==null)win.clearTimeout(replyTimer);preloadTimer=replyTimer=null;channel?.port1.close();channel=null;warmGate.cancel();try{win.navigator.serviceWorker?.controller?.postMessage({type:'smart-cancel'})}catch{}};
- doc.addEventListener('visibilitychange',()=>{if(doc.hidden)cancelPreload()});win.addEventListener('pagehide',cancelPreload);
+ doc.addEventListener('visibilitychange',()=>{if(doc.hidden)cancelPreload()});win.addEventListener('pagehide',cancelPreload);win.addEventListener('offline',cancelPreload);navConnectionListener();
+ function navConnectionListener(){win.navigator.connection?.addEventListener?.('change',()=>{if(!smartNetworkAllowed(win.navigator))cancelPreload()})}
  function prefetchCandidates(packages,candidates,{slowFrames=false}={}){
   const nav=win.navigator,policy=adaptivePolicy(nav,{slowFrames,hidden:doc.hidden,mode:performanceMode});
   const ids=rankWarmCandidates(packages,candidates,policy.limit);
@@ -89,7 +90,7 @@ export function initTitan({storage,doc=document,win=window}){
     const c=new win.MessageChannel();channel=c;
     const finish=success=>{if(token!==epoch)return;if(replyTimer!==null)win.clearTimeout(replyTimer);replyTimer=null;c.port1.close();channel=null;warmGate.finish(selected,success)};
     c.port1.onmessage=event=>finish(event.data?.status==='ok');
-    replyTimer=win.setTimeout(()=>finish(false),90000);
+    replyTimer=win.setTimeout(()=>{finish(false);try{nav.serviceWorker.controller?.postMessage({type:'smart-cancel'})}catch{}},90000);
     nav.serviceWorker.controller.postMessage({type:'smart-prefetch',ids:selected},[c.port2]);
    }catch{cancelPreload();}
   },policy.delay);
