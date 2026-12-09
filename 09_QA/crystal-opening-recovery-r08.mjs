@@ -15,6 +15,7 @@ console.log('R08 checked recovery PASS: stale response retried, corrupt response
 // A migrated pinned response must carry decoded bytes independently of network metadata.
 import vm from 'node:vm';
 import {readFileSync} from 'node:fs';
+const baseURL='https://fixture.example/Dabt/';
 const ctx=vm.createContext({URL,Response,Headers,self:{registration:{scope:baseURL},addEventListener(){}}});
 vm.runInContext(readFileSync(new URL('../sw.js',import.meta.url),'utf8')+'\nthis.independent=independentPinnedResponse;this.store=storeVerified;',ctx);
 const oldResponse=new Response(src,{headers:{'content-type':'text/javascript','content-encoding':'gzip','content-length':'999'}});
