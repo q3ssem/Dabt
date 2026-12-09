@@ -34,9 +34,9 @@ export function rankWarmCandidates(packages,{last=null,section=[],next=[],intent
  const allowed=new Set(packages.filter(p=>p.active&&p.visibility==='normal').map(p=>p.id));
  return [...new Set([intent,last,...next,...section])].filter(id=>allowed.has(id)).slice(0,Math.max(0,Math.min(2,limit)));
 }
-export function adaptivePolicy(nav,{slowFrames=false,hidden=false}={}){
- if(hidden||!smartNetworkAllowed(nav))return {limit:0,delay:0,mode:'paused'};
- const constrained=slowFrames||(Number.isFinite(nav.deviceMemory)&&nav.deviceMemory<=2)||/3g/.test(nav.connection?.effectiveType??'');
+export function adaptivePolicy(nav,{slowFrames=false,hidden=false,mode='smart'}={}){
+ if(mode==='off'||hidden||!smartNetworkAllowed(nav))return {limit:0,delay:0,mode:'paused'};
+ const constrained=mode==='eco'||slowFrames||(Number.isFinite(nav.deviceMemory)&&nav.deviceMemory<=2)||/3g/.test(nav.connection?.effectiveType??'');
  return constrained?{limit:1,delay:1800,mode:'eco'}:{limit:2,delay:850,mode:'balanced'};
 }
 export function createRouteMemory(limit=32){
@@ -94,4 +94,18 @@ export function motionSummary(samples){
   if(v.length)out[kind]={count:v.length,p50:Math.round(v[Math.ceil(v.length*.5)-1]),p95:Math.round(v[Math.ceil(v.length*.95)-1])};
  }
  return out;
+}
+
+ 
+// Suppress duplicate scheduled and successful speculative batches. No persistent
+// history, and no suppression for failed/cancelled work.
+export function createWarmGate({now=()=>Date.now(),ttl=30000}={}){
+ let completedKey='',completedAt=-Infinity,pendingKey='';
+ return Object.freeze({
+  allow(ids){const key=ids.join('|');return !!key&&key!==pendingKey&&(key!==completedKey||now()-completedAt>=ttl)},
+  start(ids){pendingKey=ids.join('|')},
+  finish(ids,success){const key=ids.join('|');if(key!==pendingKey)return false;pendingKey='';if(success){completedKey=key;completedAt=now()}return true},
+  cancel(){pendingKey=''},
+  clear(){pendingKey='';completedKey='';completedAt=-Infinity}
+ });
 }

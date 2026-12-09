@@ -8,7 +8,7 @@ import {iconNode,decorateNavigation,polishTreeChrome} from './ui/icons.js';
 import {bindLibrarySound} from './library-sound.js';
 import {createStageGate,hideEmbeddedStages} from './ui/stage-gate.js';
 import {enhanceStages,STAGE_STRIP_CSS} from './ui/stage-strip.js';
-import {completionMedia} from './ui/polish-sound.js';
+import {prepareCue,createShellSonic} from './ui/polish-sound.js';
 import {createVerifiedImporter} from '../02_CORE/verified-import.js';
 import {registerDragonWar} from '../04_PUZZLES/dragonwar1/register.mjs';
 import {Registry} from '../02_CORE/registry.js';
@@ -57,7 +57,12 @@ scope.add(()=>{motion.cancel();bridge.cancel();surfaceMotion.cancel();titan.canc
 scope.listen(document,'visibilitychange',()=>{if(document.hidden){motion.cancel();bridge.cancel();surfaceMotion.cancel();titan.cancelPreload()}});
 scope.listen(screen,'pointerover',e=>{if(e.pointerType!=='mouse')return;const id=e.target.closest?.('[data-warm-puzzle]')?.dataset.warmPuzzle;if(id)warm({intent:id})});
 scope.listen(screen,'focusin',e=>{const id=e.target.closest?.('[data-warm-puzzle]')?.dataset.warmPuzzle;if(id)warm({intent:id})});
-function navigationSound(){if(audio.muted||document.hidden||!titan.settings.get().effects)return;try{const cue=completionMedia('navigate');if(cue)void audio.play(cue)}catch{}}
+const shellAudio=new AudioService();shellAudio.setMuted(audio.muted);shellAudio.bindVisibility(document,scope);
+const sonic=createShellSonic({audio:shellAudio,enabled:()=>!audio.muted&&!document.hidden&&titan.settings.get().effects});
+scope.add(titan.settings.subscribe(()=>{shellAudio.setMuted(audio.muted);if(!titan.settings.get().effects)sonic.stop()}));
+scope.add(()=>sonic.stop());
+scope.timeout(()=>{if(!document.hidden)for(const cue of ['navigate','back','select'])prepareCue(cue)},600);
+function navigationSound(kind='navigate'){sonic.play(kind)}
 function fitRuntime(){if(current!=='puzzle')return;const mount=screen.querySelector('.runtime-mount');if(!mount||mount.classList.contains('cr-preparing'))return;const bar=screen.querySelector('.runtime-bar'),root=mount.querySelector('.puzzle-runtime');const chrome=[...screen.children].filter(e=>e!==mount&&!e.hidden).reduce((n,e)=>{const r=e.getBoundingClientRect();const s=getComputedStyle(e);return n+r.height+(parseFloat(s.marginTop)||0)+(parseFloat(s.marginBottom)||0)},0);const height=Math.min(screen.clientHeight,window.visualViewport?.height||screen.clientHeight);const natural=Math.max(932,root?.scrollHeight||0);const f=runtimeFit(screen.clientWidth,height,chrome,natural);if(!f)return;for(const [key,value] of [['--runtime-scale',String(f.scale)],['--runtime-touch',f.touch+'px'],['--runtime-stage-height',f.stageHeight+'px']])if(screen.style.getPropertyValue(key)!==value)screen.style.setProperty(key,value);const mode=f.scroll?'scroll':'fit';if(screen.dataset.fit!==mode)screen.dataset.fit=mode;}
 const fitQueue=frameCoalescer(()=>{if(!suspended&&!document.hidden)fitRuntime()},cb=>requestAnimationFrame(cb),id=>cancelAnimationFrame(id));
 const scheduleFit=()=>{if(!suspended&&!document.hidden)fitQueue.schedule()};
@@ -74,7 +79,7 @@ function showRoute(){
  const {page,id}=resolveRoute(location.hash,routes),key=routeHash({page,id});if(key===renderedRoute)return;
  const start=performance.now(),prior=renderedRoute,back=navIntent?.back??false,snapshot=navIntent?.snapshot;navIntent=null;
  if(prior&&current!=='puzzle')positions.remember(prior,window.scrollY);
- motion.cancel();bridge.cancel();surfaceMotion.cancel();titan.cancelPreload();
+ motion.cancel();bridge.cancel();surfaceMotion.cancel();titan.cancelPreload();sonic.stop();
  try{host.close()}catch(error){console.error('library cleanup failed',error)}
  document.body.classList.toggle('playing-puzzle',page==='puzzle');current=page;render(page,id);renderedRoute=key;
  const nav=document.querySelector('nav');let index=0;
@@ -100,7 +105,7 @@ function presentCheckpoint(update){
  if(failure){failure.remove();fitRuntime();}
  if(!update.event||mount.classList.contains('cr-preparing'))return;
  if(update.event==='transition')return;
- completionSound(audio,update.event);
+ if(titan.settings.get().effects)completionSound(audio,update.event);
  const id=resolveRoute(location.hash,routes).id,item=routes.puzzles.find(p=>p.id===id&&p.visibility==='normal');if(!item)return;
  showCompletion(screen,{title:item.title,event:update.event,stage:update.stage,onNext:()=>{if(mount.isConnected){const next=host.stageInfo()?.next;if(next)stageGate?.show(next.id??next.stageId)}},onLibrary:()=>go('library')});
 }
@@ -146,5 +151,5 @@ function render(page,id){fitQueue.cancel();disposeStageGate();disposeStageGate=(
  if(page==='journal'){screen.append(button('رجوع إلى الرحلة','back',()=>go('campaign')),head('دفتر الرحلة والأدلة','سجل الاكتشافات، مستقل عن إنجازات مكتبة الألغاز.'));const shelves=el('div','journal-shelves');for(const [title,description] of [['المشاهد','تظهر المشاهد التي اكتشفها اللاعب.'],['القرائن','تظهر الأدلة بعد تحقق شروط اكتشافها.'],['المقتنيات','تظهر مقتنياتك بعد اكتشافها.']]){const shelf=el('section','journal-shelf');shelf.append(el('h3','',title),el('p','muted',description),el('p','empty-state','لا توجد اكتشافات هنا بعد.'));shelves.append(shelf)}screen.append(shelves,notice('هذا الدفتر مستقل عن إنجازات المكتبة.'));return}
  if(page==='progress'){const p=visibleProgress();screen.append(head('دفتر التقدم','إنجازات مكتبة الألغاز العامة المسجلة على هذا الجهاز.'));if(progress.status!=='ok'){screen.append(notice('تعذر قراءة سجل التقدم.'));return}const summary=el('section','progress-summary cr-progress-hero');const stat=el('div','cr-stack');stat.append(el('strong','cr-metric',ar(p.completed.length)),el('span','','إنجاز مسجل'));summary.append(iconNode(document,'progress'),stat,el('p','muted',ar(p.total)+' لغزًا في فهرس المكتبة.'));screen.append(summary);const stats=titan.stats.summary();const activity=el('section','progress-summary');activity.append(el('h3','','نشاط المكتبة المحلي'));const metrics=el('div','cr-metrics');for(const [value,label] of [[stats.attempts,'محاولة مسجلة'],[Math.floor(stats.playMs/60000),'دقيقة تقديرية'],[stats.hints,'ضغطة تلميح']]){const m=el('div','cr-stack');m.append(el('strong','cr-metric',ar(value)),el('small','',label));metrics.append(m)}activity.append(metrics,el('p','muted','نشاطك على هذا الجهاز. الوقت تقديري، وعدد ضغطات التلميح لا يعني عرضه.'));screen.append(activity);if(p.completed.length){const list=el('ul','achievement-list');for(const item of p.completed)list.append(el('li','',item.title));screen.append(list)}else screen.append(notice('ابدأ أول لغز لتظهر إنجازاتك هنا.'));screen.append(el('h3','section-heading','تقدم المحطات'),notice('تقدم الرحلات مستقل عن المكتبة. ستظهر إنجازات المحطات عند توفر سجلها هنا.'));return}
 }
-scope.listen(document.querySelector('nav'),'click',e=>{const b=e.target.closest('[data-page]');if(b){const before=renderedRoute;go(b.dataset.page);if(before!==renderedRoute)navigationSound()}});
+scope.listen(document.querySelector('nav'),'click',e=>{const b=e.target.closest('[data-page]');if(b){const before=renderedRoute;go(b.dataset.page);if(before!==renderedRoute&&current!=='puzzle')navigationSound()}});
 try{const getJSON=async(url)=>{const response=await fetch(url);if(!response.ok)throw Error('unavailable: '+url);return response.json()};const [ledger,packages,catalog,presentationData]=await Promise.all([getJSON('../04_PUZZLES/PUZZLE_REGISTRY.json'),getJSON('../04_PUZZLES/PACKAGE_MANIFESTS.json'),getJSON('./content/routes.json'),getJSON('./content/presentation.json').catch(()=>null)]);enginePackages=packages;registerDragonWar(registry,ledger,{packages:enginePackages,importer:createVerifiedImporter({baseURL:'../'})});routes=validateCatalog(catalog);if(presentationData)try{presentation=validatePresentation(presentationData,routes)}catch(e){console.warn('G03 presentation fallback',e)}showRoute()}catch{screen.replaceChildren(head('تعذر تحميل الفهرس','تحقق من الاتصال وأعد فتح التطبيق.'))}

@@ -3,7 +3,7 @@
 // startup self-check (R04.33), local backup/restore with preview (R04.32), shared components
 // (R04.22/23). Player progress keys are never written here except through explicit restore.
 import {createSettings} from '../02_CORE/settings.js';
-import {singleFlight,planSmartPackages,smartNetworkAllowed,rankWarmCandidates,adaptivePolicy,cachedDisplay} from './ui/efficiency.js';
+import {singleFlight,planSmartPackages,smartNetworkAllowed,rankWarmCandidates,adaptivePolicy,cachedDisplay,createWarmGate} from './ui/efficiency.js';
 import {mountOfflineLibrary,mountStorageCenter} from './ui/offline-library.js';
 import {applyText} from '../02_CORE/text-settings.js';
 import {createLocalStats,createResume} from '../02_CORE/player-experience.js';
@@ -20,6 +20,7 @@ export function initTitan({storage,doc=document,win=window}){
  const safe=storage??{getItem:()=>null,setItem(){},removeItem(){},key:()=>null,length:0};
  const settings=createSettings({storage:safe}),restoreGate=createRestoreGate(createLocalStats({storage:safe})),stats=restoreGate.stats,resume=createResume({storage:safe});
  const ui=createComponents(doc);
+ let performanceMode='smart';try{const saved=win.sessionStorage.getItem('mindlab6:session-performance');if(['smart','eco','off'].includes(saved))performanceMode=saved}catch{}
  const media=win.matchMedia?.('(prefers-reduced-motion: reduce)');
  // A catalogue problem must never stop the app: fall back to Arabic-only chrome.
  let i18n;try{i18n=createI18n({catalogs:CATALOGS,lang:settings.get().lang})}catch(e){console.warn('i18n disabled',e?.message);i18n={t:k=>CATALOGS.ar[k]??k,dir:'rtl',lang:'ar',setLang(){return 'rtl'}}}
@@ -38,7 +39,7 @@ export function initTitan({storage,doc=document,win=window}){
   const soundOptions=ui.choices({name:'sound',label:'صوت الألغاز في المكتبة',value:String(s.sound),options:[{value:'true',label:'تشغيل'},{value:'false',label:'كتم'}],onChange:v=>set({sound:v==='true'})});soundOptions.disabled=!!soundBinding?.migrationPending;const soundGroup=doc.createElement('section');soundGroup.className='cr-settings-group';soundGroup.append(Object.assign(doc.createElement('h3'),{textContent:'الصوت'}),soundOptions);if(soundOptions.disabled)soundGroup.append(ui.error('تعذر ترحيل تفضيل الصوت. أعد فتح التطبيق بعد التحقق من البيانات المحلية.'));
   display.append(ui.choices({name:'motion',label:'الحركة',value:s.motion,options:[{value:'system',label:'حسب إعداد الجهاز'},{value:'reduce',label:'تقليل الحركة'},{value:'full',label:'كاملة'}],onChange:v=>set({motion:v})}));
   display.append(ui.choices({name:'lang',label:i18n.t('settings.lang'),value:s.lang,options:[{value:'ar',label:'العربية'},{value:'en',label:'English'}],onChange:v=>set({lang:v})}),ui.status({text:i18n.t('settings.lang_note')}));
-  display.append(ui.choices({name:'contrast',label:'التباين',value:s.contrast,options:[{value:'normal',label:'عادي'},{value:'high',label:'مرتفع'}],onChange:v=>set({contrast:v})}));screen.append(soundGroup);soundGroup.append(ui.status({text:'الموسيقى والمؤثرات والاهتزاز وسياسة التلميح ليست إعدادات عامة موحدة بعد؛ لا توجد مفاتيح تحكم غير مرتبطة.'}));screen.append(ui.status({text:'تفضيلات العرض تخص فهارس المكتبة والبحار وأثران وألعاب العقل، وحجم النص في التجربة الشاملة. لا تغيّر هندسة لوحات اللعب. لكل عالم تفضيل صوت مستقل.'}));screen.append(feedback);
+  display.append(ui.choices({name:'contrast',label:'التباين',value:s.contrast,options:[{value:'normal',label:'عادي'},{value:'high',label:'مرتفع'}],onChange:v=>set({contrast:v})}));screen.append(soundGroup);soundGroup.append(ui.choices({name:'effects',label:'مؤثرات التنقل والاحتفال في المكتبة',value:String(s.effects),options:[{value:'true',label:'تشغيل'},{value:'false',label:'إيقاف'}],onChange:v=>set({effects:v==='true'})}));soundGroup.append(ui.status({text:'الموسيقى والاهتزاز وسياسة التلميح ليست إعدادات عامة موحدة. مؤثرات الواجهة مستقلة عن الأصوات اللازمة لحل اللغز.'}));screen.append(ui.status({text:'تفضيلات العرض تخص فهارس المكتبة والبحار وأثران وألعاب العقل، وحجم النص في التجربة الشاملة. لا تغيّر هندسة لوحات اللعب. لكل عالم تفضيل صوت مستقل.'}));screen.append(feedback);
   const data=doc.createElement('section');data.className='titan-data cr-settings-group';data.append(Object.assign(doc.createElement('h3'),{textContent:'البيانات المحلية'}));
   const local=settings.localData();data.append(ui.status({text:`${local.length} سجلًا محفوظًا لهذا التطبيق على هذا الجهاز.`}));
   data.append(ui.button({label:'تنزيل نسخة احتياطية',variant:'quiet',onPress:()=>{try{const blob=new Blob([exportBackup({storage:safe})],{type:'application/json'});const a=doc.createElement('a');a.href=URL.createObjectURL(blob);a.download='mindlab6-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}catch{feedback.textContent='تعذر إنشاء النسخة الاحتياطية. تحقق من توفر التخزين المحلي.'}}}));
@@ -60,7 +61,7 @@ export function initTitan({storage,doc=document,win=window}){
    restoreButton=ui.button({label:'استعادة (تُحفظ نسخة من بياناتك الحالية أولًا)',onPress:()=>{if(ticket!==selection)return;if(restoreGate.isLocked())return;const r=restoreSafely(text,{storage:safe,inspect:inspectBackup});if(r.status==='restored'||r.status==='rollback-incomplete')restoreGate.lock();preview.textContent=r.status==='restored'?`تمت الاستعادة: ${r.written.length} سجلًا. أعد تحميل التطبيق قبل متابعة اللعب.`:r.status==='rollback-incomplete'?'تعذر التحقق من التراجع الكامل. احتفظ بسجل الحماية ولا تتابع اللعب قبل المراجعة.':'لم تتم الاستعادة: '+(r.reason??r.status);if(r.status==='restored'||r.status==='rollback-incomplete'){restoreButton?.remove();restoreButton=null;selection++;file.disabled=true;for(const b of doc.querySelectorAll('button,input,select,textarea'))b.disabled=true;for(const a of doc.querySelectorAll('a[href]')){a.removeAttribute('href');a.setAttribute('aria-disabled','true')}if(r.status==='restored')win.location.reload();else showRecovery(r)}}});preview.after(restoreButton);});
   data.append(Object.assign(doc.createElement('label'),{className:'ml-choice',htmlFor:'cr-restore-file',textContent:'استعادة من ملف '}),file,preview);
   screen.append(data);
-  const preload=doc.createElement('section');preload.className='cr-settings-group';preload.append(Object.assign(doc.createElement('h3'),{textContent:'التحميل الذكي'}),ui.status({text:'تجهيز آخر لغز والاختيارات القريبة واللغز التالي حسب الاستخدام، بحد أقصى 8 ميبيبايت للدفعة. يخفّ الحمل تلقائيًا عند ضعف الاتصال أو بطء الاستجابة، ويتوقف عند توفير البيانات.'}));screen.append(preload,mountStorageCenter({doc,win,ui}),mountOfflineLibrary({doc,win,ui}),...['seas','brain','athran'].map(group=>mountOfflineLibrary({doc,win,ui,group})));
+  const preload=doc.createElement('section');preload.className='cr-settings-group';preload.append(Object.assign(doc.createElement('h3'),{textContent:'التحميل الذكي'}),ui.status({text:'تجهيز آخر لغز والاختيارات القريبة واللغز التالي حسب الاستخدام، بحد أقصى 8 ميبيبايت للدفعة. يخفّ الحمل تلقائيًا عند ضعف الاتصال أو بطء الاستجابة، ويتوقف عند توفير البيانات.'}));preload.append(ui.choices({name:'performance-mode',label:'وضع التحميل لهذه الجلسة',value:performanceMode,options:[{value:'smart',label:'ذكي'},{value:'eco',label:'اقتصادي'},{value:'off',label:'إيقاف التحميل الاستباقي'}],onChange:v=>{if(!['smart','eco','off'].includes(v))return;performanceMode=v;cancelPreload();warmGate.clear();try{win.sessionStorage.setItem('mindlab6:session-performance',v)}catch{}}}),ui.status({text:'لا تؤثر هذه الأوضاع في التنزيل اليدوي أو اللعب دون اتصال. تفضيل الجلسة لا يغير سجلات الحفظ.'}));screen.append(preload,mountStorageCenter({doc,win,ui}),mountOfflineLibrary({doc,win,ui}),...['seas','brain','athran'].map(group=>mountOfflineLibrary({doc,win,ui,group})));
   const report=doc.createElement('details');report.className='cr-settings-group cr-diagnostics';report.append(Object.assign(doc.createElement('summary'),{textContent:'الفحص الذاتي والصيانة'}));
   const out=ui.status({text:'افتح هذا القسم لإجراء الفحص.'});report.append(out);screen.append(report);
   let inspected=false;report.addEventListener('toggle',()=>{if(!report.open||inspected)return;inspected=true;out.textContent='جارٍ الفحص…';checkNow().then(check=>{if(!report.isConnected||restoreGate.isLocked())return;out.textContent=check.status==='ok'?'كل شيء سليم.':check.status==='attention'?`يحتاج انتباهًا: ${check.findings.filter(f=>f.status!=='ok').length} ملاحظة. لم يُحذف أي تقدم.`:'تعذر الفحص على هذا الجهاز.';
@@ -70,14 +71,28 @@ export function initTitan({storage,doc=document,win=window}){
  }
  // R04.14 offline + R04.09 bounded prefetch (not on save-data / 2g, at most 2 next puzzles).
  if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('../sw.js',{scope:'../'}).then(r=>navigator.onLine&&r.update()).catch(()=>{});// explicit update check each load (register() alone does not re-check)
- let preloadTimer=null;
- const cancelPreload=()=>{if(preloadTimer!==null)win.clearTimeout(preloadTimer);preloadTimer=null;try{win.navigator.serviceWorker?.controller?.postMessage({type:'smart-cancel'})}catch{}};
+ let preloadTimer=null,replyTimer=null,channel=null,epoch=0;const warmGate=createWarmGate({now:()=>win.performance.now()});
+ const cancelPreload=()=>{epoch++;if(preloadTimer!==null)win.clearTimeout(preloadTimer);if(replyTimer!==null)win.clearTimeout(replyTimer);preloadTimer=replyTimer=null;channel?.port1.close();channel=null;warmGate.cancel();try{win.navigator.serviceWorker?.controller?.postMessage({type:'smart-cancel'})}catch{}};
  doc.addEventListener('visibilitychange',()=>{if(doc.hidden)cancelPreload()});win.addEventListener('pagehide',cancelPreload);
  function prefetchCandidates(packages,candidates,{slowFrames=false}={}){
-  cancelPreload();const nav=win.navigator,policy=adaptivePolicy(nav,{slowFrames,hidden:doc.hidden});
+  const nav=win.navigator,policy=adaptivePolicy(nav,{slowFrames,hidden:doc.hidden,mode:performanceMode});
   const ids=rankWarmCandidates(packages,candidates,policy.limit);
-  if(!ids.length||!nav.serviceWorker?.controller)return 0;
-  preloadTimer=win.setTimeout(()=>{preloadTimer=null;const next=adaptivePolicy(nav,{slowFrames,hidden:doc.hidden});if(!next.limit||!nav.serviceWorker?.controller)return;nav.serviceWorker.controller.postMessage({type:'smart-prefetch',ids:ids.slice(0,next.limit)});},policy.delay);
+  if(!ids.length||!nav.serviceWorker?.controller){cancelPreload();return 0;}
+  if(!warmGate.allow(ids))return 0;
+  cancelPreload();warmGate.start(ids);const token=epoch;
+  preloadTimer=win.setTimeout(()=>{
+   preloadTimer=null;const next=adaptivePolicy(nav,{slowFrames,hidden:doc.hidden,mode:performanceMode});
+   if(token!==epoch)return;
+   if(!next.limit||!nav.serviceWorker?.controller){warmGate.cancel();return;}
+   const selected=ids.slice(0,next.limit);warmGate.start(selected);
+   try{
+    const c=new win.MessageChannel();channel=c;
+    const finish=success=>{if(token!==epoch)return;if(replyTimer!==null)win.clearTimeout(replyTimer);replyTimer=null;c.port1.close();channel=null;warmGate.finish(selected,success)};
+    c.port1.onmessage=event=>finish(event.data?.status==='ok');
+    replyTimer=win.setTimeout(()=>finish(false),90000);
+    nav.serviceWorker.controller.postMessage({type:'smart-prefetch',ids:selected},[c.port2]);
+   }catch{cancelPreload();}
+  },policy.delay);
   return ids.length;
  }
  function prefetchNext(packages,id,order,options){return prefetchCandidates(packages,{next:planSmartPackages(packages,id,order)},options)}
