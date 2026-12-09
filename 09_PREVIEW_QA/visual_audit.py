@@ -595,6 +595,13 @@ with sync_playwright() as p:
   cp.evaluate("location.hash='#library'")
   expect(cp.locator('#screen')).to_have_attribute('data-cr-page','library')
   cp.screenshot(path=str(out/'r07-library.png'),full_page=True)
+  cards=cp.locator('#screen>.grid>.cr-card')
+  expect(cards.first).to_be_visible()
+  assert cards.first.evaluate("e=>{const c=getComputedStyle(e);return c.flexDirection==='row'&&c.borderTopWidth==='0px'}")
+  cp.locator('#screen>.grid>.cr-card').first.click()
+  expect(cp.locator('.cr-puzzle-card').first).to_be_visible()
+  assert cp.locator('.cr-puzzle-card').first.evaluate("e=>{const c=getComputedStyle(e);return c.flexDirection==='row'&&c.borderTopWidth==='0px'}")
+  cp.screenshot(path=str(out/'r08-flat-list.png'),full_page=True)
   assert not cert_errors,cert_errors
   evidence={'mountCloseCycles':8,'noRuntimeLeak':True,'noBridgeLeak':True,'offModeNoSpeculation':True,'sessionModeReload':True,'effectsReload':True,'pageErrors':cert_errors,'physicalDevice':False}
   (out/'r07-owner-flow.json').write_text(json.dumps(evidence,indent=2))

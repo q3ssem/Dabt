@@ -45,11 +45,12 @@ export function createVerifiedImporter({baseURL,fetcher=globalThis.fetch.bind(gl
     try{let r=await cacheStorage.match(url,{cacheName:name});const alias=r?.headers.get('x-mindlab-media-key');if(alias){if(!mediaKey||alias!==mediaKey)continue;r=await cacheStorage.match(new URL('__mindlab_internal__/media/'+mediaKey,base).href,{cacheName:name});}const b=await checked(r);if(b)return b}catch(e){if(signal?.aborted)throw e;}
    }
   }
-  const r=await fetcher(url,{signal,cache:offline?'default':'no-cache',credentials:'same-origin'});
-  if(!r.ok)throw Error('package file unavailable: '+f.path);
-  const b=await checked(r);
-  if(!b)throw Error('package integrity failure: '+f.path);
-  return b;
+  const options={signal,cache:offline?'default':'no-cache',credentials:'same-origin'};
+  let failure;
+  try{const r=await fetcher(url,options);if(!r.ok)throw Error('package file unavailable: '+f.path);const b=await checked(r);if(b)return b;failure=Error('package integrity failure: '+f.path)}catch(e){if(signal?.aborted)throw e;failure=e}
+  // One fresh network retry, only online. A stale worker/CDN response never bypasses the pinned digest.
+  if(!offline){signal?.throwIfAborted();const fresh=new URL(url);fresh.searchParams.set('__ml_recover',f.sha256);try{const r=await fetcher(fresh.href,{...options,cache:'reload'});const b=await checked(r);if(b)return b}catch(e){if(signal?.aborted)throw e}}
+  throw failure;
  }
  async function load(pkg,{signal}={}){
   signal?.throwIfAborted();
