@@ -50,7 +50,7 @@ try:
   # Inspect actual cache response bodies: a shared digest has one body, every path
   # marker has zero bytes. The world test must still mount all original paths.
   report['physicalCache']=page.evaluate("""async()=>{
-   const name=(await caches.keys()).find(n=>n.includes('storage-r04-2')&&n.endsWith('-verified'));
+   const reg=await navigator.serviceWorker.getRegistration();if(!reg)throw Error('missing worker registration');const response=await fetch(new URL('__mindlab_internal__/generation',reg.scope),{cache:'no-store'});if(!response.ok)throw Error('generation handshake failed');const generation=await response.json();if(!/^[a-f0-9]{64}$/.test(generation.worker)||generation.client!==generation.worker)throw Error('audit window not bound to active generation');const name='mindlab6-sw-scope:'+encodeURIComponent(new URL(reg.scope).pathname)+':g1-gen-'+generation.worker+'-verified';if(!(await caches.keys()).includes(name))throw Error('active verified cache missing');
    const c=await caches.open(name),keys=await c.keys(),aliases=new Map();let logicalBytes=0,bodyBytes=0,aliasPaths=0;
    for(const req of keys){const hit=await c.match(req),alias=hit.headers.get('x-mindlab-media-key');if(!alias)continue;
     if((await hit.arrayBuffer()).byteLength!==0)throw Error('alias has body');
