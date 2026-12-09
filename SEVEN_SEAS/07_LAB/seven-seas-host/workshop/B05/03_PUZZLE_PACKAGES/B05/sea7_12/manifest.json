@@ -16,8 +16,8 @@
     "leader": "assets/leader.webp",
     "audio": [
       "audio/move.wav",
-      "audio/reject.wav",
-      "audio/success.wav"
+      "../shared/audio/reject.wav",
+      "../shared/audio/success.wav"
     ],
     "pieces": [
       "assets/boat.webp",
