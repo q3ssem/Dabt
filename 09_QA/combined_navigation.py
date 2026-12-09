@@ -90,7 +90,15 @@ def run(engine):
                     expect(page.locator('#game')).to_have_value(href.split('game=')[1])
                     expect(page.locator('#round')).not_to_be_empty()
                 else:
-                    expect(page.locator('#app')).to_be_attached()
+                    assert '/NEUROGENESIS/classic-play.html?game=' in page.url
+                    expect(page.locator('#play')).to_be_visible(timeout=30000)
+                    expect(page.locator('#go')).to_be_visible()
+                    expect(page.locator('html')).to_have_attribute('data-classic-ready',href.split('game=')[1])
+                    expect(page.locator('#app>.shell')).to_be_hidden()
+                    expect(page.locator('#app>nav.tabs')).to_be_hidden()
+                    assert page.evaluate("!window.__mlPlayReady")
+                    page.locator('#quit').click()
+                    expect(page.locator('a.game.classic')).to_have_count(40)
                 assert not errors, (index, href, errors)
             page.goto(catalog_url)
             expect(brain_links).to_have_count(19)

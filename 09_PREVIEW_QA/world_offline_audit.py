@@ -121,7 +121,10 @@ try:
    assert classic_links,'no classic routes'
    for link in classic_links:
     page.goto(link);gid=link.split('game=')[1]
-    expect(page.locator('#play')).to_be_visible(timeout=15000)
+    assert '/NEUROGENESIS/classic-play.html?game=' in page.url
+    expect(page.locator('#play')).to_be_visible(timeout=30000)
+    expect(page.locator('html')).to_have_attribute('data-classic-ready',gid)
+    expect(page.locator('#app>.shell')).to_be_hidden()
     page.wait_for_function("""()=>[...document.querySelectorAll('#play img')].filter(i=>i.getClientRects().length&&i.getAttribute('src')).every(i=>i.complete&&i.naturalWidth>0)""",timeout=15000)
     report['routes'].append({'world':'classic','id':gid})
   except Exception as e:

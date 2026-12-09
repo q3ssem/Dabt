@@ -178,12 +178,12 @@ try {
 
 /* 5.4.1 — additive release layer; keeps the original application engine source intact. */
 (function(){
-  if(document.querySelector('script[data-release="5.4.0"]'))return;
+  if(window.__ML_CLASSIC_DIRECT||document.querySelector('script[data-release="5.4.0"]'))return;
   const s=document.createElement('script');s.src=new URL('release54.js',document.baseURI).href;s.dataset.release='5.4.0';document.body.append(s);
 })();
 /* 5.5.2 — ألعاب القراصنة المصغّرة (طبقة عرض فوق مكتبة الألغاز). */
 (function(){
-  if(document.querySelector('script[data-release="5.5.2-mini"]'))return;
+  if(window.__ML_CLASSIC_DIRECT||document.querySelector('script[data-release="5.5.2-mini"]'))return;
   const s=document.createElement('script');s.src=new URL('ui/mini.js',document.baseURI).href;s.dataset.release='5.5.2-mini';document.body.append(s);
 })();
 /* 5.5.28 — غلاف حملة أَثْرَان وقصتها (بعد طبقة المكتبة، لأن الحملة تلتف حول renderPuz).
@@ -259,7 +259,7 @@ try {
   if (typeof startRun === 'function') {
     const startRun0 = startRun;
     startRun = function () {
-      if (window.__mlPlayReady) return startRun0.apply(this, arguments);
+      if (window.__mlPlayReady||window.__ML_CLASSIC_DIRECT&&Array.isArray(arguments[0])&&arguments[0].every(id=>window.__ML_CLASSIC_IDS?.includes(id))) return startRun0.apply(this, arguments);
       const self = this, args = arguments;
       return start().then(() => startRun.apply(self, args));
     };

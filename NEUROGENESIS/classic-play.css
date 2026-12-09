@@ -1,0 +1,10 @@
+/* Direct classic runner only. Keep authored play cells, colors and task geometry. */
+html[data-ml-classic-direct] #app>.shell,html[data-ml-classic-direct] #app>nav.tabs,html[data-ml-classic-direct] #modepick{display:none!important}
+html[data-ml-classic-direct] #classic-loading{max-width:480px;margin:auto;padding:24px 18px;color:#174d49;display:grid;gap:24px;background:#f5f1e7}
+html[data-ml-classic-direct] #classic-loading[hidden]{display:none!important}
+html[data-ml-classic-direct] #classic-loading a{min-height:44px;display:inline-flex;align-items:center;color:inherit}
+html[data-ml-classic-direct] #play .pbar{border:0!important;border-bottom:1px solid var(--line)!important;box-shadow:none!important;background:var(--bg)!important}
+html[data-ml-classic-direct] #play .pbar :is(#quit,.dx-pausebtn){background:transparent!important;border:0!important;box-shadow:none!important;min-height:44px;min-width:44px}
+html[data-ml-classic-direct] #stage>.intro :is(.why,.bestline,.how li),html[data-ml-classic-direct] #stage>.res :is(.rline,.rank,.rdetail){background:transparent!important;border:0!important;border-bottom:1px solid var(--line)!important;box-shadow:none!important;border-radius:0!important}
+html[data-ml-classic-direct] #stage>.intro .hero{box-shadow:none!important;background:transparent!important;border:0!important}
+html[data-ml-classic-direct] #stage>.res .rbtns .ghost{background:transparent!important;box-shadow:none!important;border:0!important;text-decoration:underline;text-underline-offset:4px}
