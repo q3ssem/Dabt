@@ -75,7 +75,7 @@ function showUpdateNotice(){if(!updateReady||screen.querySelector('[data-cr-upda
 window.mindlabLiquidDiagnostics=Object.freeze({summary:()=>motionSummary(motion.samples()),openFailures:()=>openFailures.map(x=>({...x}))});
 // G1: background downloads only through a worker of the generation model (never through the previous
 // release's worker while this window finishes the upgrade: that would hold its activation).
-const prefetchAllowed=()=>generation.status().mode==='generation';
+const prefetchAllowed=()=>['generation','unreachable'].includes(generation.status().mode);
 function warm(candidates){if(enginePackages&&!suspended&&prefetchAllowed())titan.prefetchCandidates(enginePackages.packages,candidates,{slowFrames:motion.slow()})}
 scope.add(()=>{motion.cancel();bridge.cancel();surfaceMotion.cancel();titan.cancelPreload()});
 scope.listen(document,'visibilitychange',()=>{if(document.hidden){motion.cancel();bridge.cancel();surfaceMotion.cancel();titan.cancelPreload()}});

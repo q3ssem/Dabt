@@ -92,111 +92,133 @@ with tempfile.TemporaryDirectory() as directory:
                 pg.locator('input[name="performance-mode"][value="off"]').check(); pg.locator('input[name="effects"][value="false"]').check()
                 bags = open_xloot(pg, captain=False); bags.first.tap(); expect(bags.first).to_have_class('bag captain')
                 pg.wait_for_function("!!localStorage.getItem('mindlab6:pz_xloot')"); to_library(pg)
-                hs = pg.evaluate(HANDSHAKE); step('old generation running', handshake=hs, expected=(gen_id(tree) or 'pre-G1')[:12])
+                pre = pg.evaluate("""()=>new Promise((res,rej)=>{const c=new MessageChannel(),t=setTimeout(()=>rej(Error('preload timeout')),90000);c.port1.onmessage=e=>{clearTimeout(t);res(e.data)};navigator.serviceWorker.controller.postMessage({type:'smart-prefetch',ids:['pz_xloot']},[c.port2])})""")
+                assert pre.get('status') == 'ok', pre  # the puzzle is downloaded for offline play, as in upgrade_r08.py
+                hs = pg.evaluate(HANDSHAKE); step('old generation running', handshake=hs, expected=(gen_id(tree) or 'pre-G1')[:12], prefetch=pre.get('status'))
                 return pg.evaluate(SAVE)
             OLD_ID, NEW_ID = gen_id(OLD), gen_id(NEW)
-            page = new_page()
+            page = new_page(); CONSOLE = []
+            page.on('console', lambda m: CONSOLE.append(m.text[:200]) if m.type in ('error', 'warning') else None)
 
-            if scenario in ('midplay', 'rollback'):
-                save = prepare(page, OLD)
-                open_xloot(page); page.evaluate("()=>{window.__changed=false;navigator.serviceWorker.addEventListener('controllerchange',()=>window.__changed=true)}")
-                switch(NEW); page.evaluate("async()=>{(await navigator.serviceWorker.getRegistration()).update()}")
-                w = poll(page, WAITING, lambda v: bool(v) and v['waiting'], 180); assert w and w['waiting'], 'new generation not installed'
-                page.wait_for_timeout(2000)
-                assert page.evaluate('window.__changed') is False, 'update took over a play session'
-                bags = page.locator('.puzzle-runtime .bag'); bags.nth(1).tap(); page.wait_for_timeout(300)
-                step('play session continued on the old generation while the new one waited', handshake=page.evaluate(HANDSHAKE))
-                to_library(page); save = page.evaluate(SAVE)
-                update_now(page)
-                hs = bound(page, NEW_ID); assert hs and hs.get('client') == NEW_ID, ('window not on new generation', hs)
-                assert page.evaluate(SAVE) == save, 'save bytes changed by the update'
-                open_xloot(page, captain=False); step('new generation applied from settings; save preserved; puzzle opens', handshake=hs)
+            try:
+                if scenario in ('midplay', 'rollback'):
+                    save = prepare(page, OLD)
+                    open_xloot(page); page.evaluate("()=>{window.__changed=false;navigator.serviceWorker.addEventListener('controllerchange',()=>window.__changed=true)}")
+                    switch(NEW); page.evaluate("async()=>{(await navigator.serviceWorker.getRegistration()).update()}")
+                    w = poll(page, WAITING, lambda v: bool(v) and v['waiting'], 180); assert w and w['waiting'], 'new generation not installed'
+                    page.wait_for_timeout(2000)
+                    assert page.evaluate('window.__changed') is False, 'update took over a play session'
+                    bags = page.locator('.puzzle-runtime .bag'); bags.nth(1).tap(); page.wait_for_timeout(300)
+                    step('play session continued on the old generation while the new one waited', handshake=page.evaluate(HANDSHAKE))
+                    to_library(page); save = page.evaluate(SAVE)
+                    update_now(page)
+                    hs = bound(page, NEW_ID); assert hs and hs.get('client') == NEW_ID, ('window not on new generation', hs)
+                    assert page.evaluate(SAVE) == save, 'save bytes changed by the update'
+                    open_xloot(page, captain=False); step('new generation applied from settings; save preserved; puzzle opens', handshake=hs)
 
-            elif scenario == 'multiclient':
-                prepare(page, OLD); other = new_page(); other.goto(url + '03_APPLICATION/index.html#library')
-                assert bound(other, OLD_ID, 30), 'second window not on old generation'
-                open_xloot(page)  # window A plays
-                switch(NEW); other.evaluate("async()=>{(await navigator.serviceWorker.getRegistration()).update()}")
-                w = poll(other, WAITING, lambda v: bool(v) and v['waiting'], 180); assert w and w['waiting'], 'new generation not installed'
-                update_now(other); other.wait_for_timeout(2500)
-                blocked = other.locator('[data-cr-generation] [role=status]').inner_text()
-                assert 'نافذة أخرى' in blocked, ('activation not refused while another window plays', blocked)
-                assert poll(other, WAITING, lambda v: bool(v) and v['waiting'], 5)['waiting'], 'activated despite a play session'
-                step('activation refused while the other window plays', message=blocked)
-                to_library(page); page.wait_for_timeout(500)
-                other.get_by_role('button', name='تحديث الآن').click()
-                assert bound(other, NEW_ID), 'requesting window not on new generation'
-                hsA = page.evaluate(HANDSHAKE); assert hsA.get('client') == OLD_ID, ('other window lost its generation', hsA)
-                open_xloot(page); step('after activation: window B on new generation, window A still served its own generation', a=hsA)
-                to_library(page); page.reload(); assert bound(page, NEW_ID), 'window A not on new generation after reload'
-                step('window A on new generation after its own reload')
+                elif scenario == 'multiclient':
+                    prepare(page, OLD); other = new_page(); other.goto(url + '03_APPLICATION/index.html#library')
+                    assert bound(other, OLD_ID, 30), 'second window not on old generation'
+                    open_xloot(page)  # window A plays
+                    switch(NEW); other.evaluate("async()=>{(await navigator.serviceWorker.getRegistration()).update()}")
+                    w = poll(other, WAITING, lambda v: bool(v) and v['waiting'], 180); assert w and w['waiting'], 'new generation not installed'
+                    update_now(other); other.wait_for_timeout(2500)
+                    blocked = other.locator('[data-cr-generation] [role=status]').inner_text()
+                    assert 'نافذة أخرى' in blocked, ('activation not refused while another window plays', blocked)
+                    assert poll(other, WAITING, lambda v: bool(v) and v['waiting'], 5)['waiting'], 'activated despite a play session'
+                    step('activation refused while the other window plays', message=blocked)
+                    to_library(page); page.wait_for_timeout(500)
+                    other.get_by_role('button', name='تحديث الآن').click()
+                    assert bound(other, NEW_ID), 'requesting window not on new generation'
+                    hsA = page.evaluate(HANDSHAKE); assert hsA.get('client') == OLD_ID, ('other window lost its generation', hsA)
+                    open_xloot(page); step('after activation: window B on new generation, window A still served its own generation', a=hsA)
+                    to_library(page); page.reload(); assert bound(page, NEW_ID), 'window A not on new generation after reload'
+                    step('window A on new generation after its own reload')
 
-            elif scenario == 'download-fail':
-                prepare(page, OLD); FAIL.add('03_APPLICATION/style.css'); switch(NEW)
-                page.evaluate("async()=>{try{await (await navigator.serviceWorker.getRegistration()).update()}catch{}}")
-                page.wait_for_timeout(8000); w = page.evaluate(WAITING)
-                assert not w['waiting'], 'generation with a failed file was installed'
-                hs = page.evaluate(HANDSHAKE); assert hs.get('client') == OLD_ID, hs
-                open_xloot(page); to_library(page); step('install failed closed; running generation intact', waiting=w)
-                FAIL.clear(); page.evaluate("async()=>{(await navigator.serviceWorker.getRegistration()).update()}")
-                w = poll(page, WAITING, lambda v: bool(v) and v['waiting'], 180); assert w['waiting'], 'update did not install after the server was fixed'
-                update_now(page); assert bound(page, NEW_ID); step('update installed after recovery and applied')
+                elif scenario == 'download-fail':
+                    prepare(page, OLD); FAIL.add('03_APPLICATION/style.css'); switch(NEW)
+                    page.evaluate("async()=>{try{await (await navigator.serviceWorker.getRegistration()).update()}catch{}}")
+                    page.wait_for_timeout(8000); w = page.evaluate(WAITING)
+                    assert not w['waiting'], 'generation with a failed file was installed'
+                    hs = page.evaluate(HANDSHAKE); assert hs.get('client') == OLD_ID, hs
+                    open_xloot(page); to_library(page); step('install failed closed; running generation intact', waiting=w)
+                    FAIL.clear(); page.evaluate("async()=>{(await navigator.serviceWorker.getRegistration()).update()}")
+                    w = poll(page, WAITING, lambda v: bool(v) and v['waiting'], 180); assert w['waiting'], 'update did not install after the server was fixed'
+                    update_now(page); assert bound(page, NEW_ID); step('update installed after recovery and applied')
 
-            elif scenario == 'offline-install':
-                prepare(page, OLD); switch(NEW)
-                page.evaluate("()=>{navigator.serviceWorker.getRegistration().then(r=>r.update()).catch(()=>{})}")
-                page.wait_for_timeout(60); ctx.set_offline(True); page.wait_for_timeout(6000)
-                w = page.evaluate(WAITING); step('connection lost during install', state=w)
-                page.goto(url + '03_APPLICATION/index.html#library'); hs = page.evaluate(HANDSHAKE)
-                assert hs.get('client') == OLD_ID, ('offline window not on old generation', hs)
-                open_xloot(page); to_library(page); step('old generation works offline after the interrupted install')
-                ctx.set_offline(False); page.evaluate("async()=>{(await navigator.serviceWorker.getRegistration()).update()}")
-                w = poll(page, WAITING, lambda v: bool(v) and v['waiting'], 180); assert w['waiting'], 'update did not install once online'
-                update_now(page); assert bound(page, NEW_ID); step('update installed and applied once online')
+                elif scenario == 'offline-install':
+                    prepare(page, OLD)
+                    if not os.environ.get('G1_CONTROL_NO_UPDATE'):
+                        switch(NEW); page.evaluate("()=>{navigator.serviceWorker.getRegistration().then(r=>r.update()).catch(()=>{})}")
+                        page.wait_for_timeout(int(os.environ.get('G1_OFFLINE_AFTER_MS', '60')))
+                    ctx.set_offline(True); page.wait_for_timeout(6000)
+                    w = page.evaluate(WAITING); step('connection lost during install', state=w)
+                    # Playwright WebKit cannot navigate offline even when the worker could serve the page
+                    # (known limitation, see R03 classic_offline): WebKit checks offline service in-document;
+                    # a real offline navigation is part of the iPhone acceptance.
+                    if engine != 'webkit':
+                        page.goto(url + '03_APPLICATION/index.html#library')
+                        hs = page.evaluate(HANDSHAKE); assert hs.get('client') == OLD_ID, ('offline window not on old generation', hs)
+                    else:
+                        st = page.evaluate("window.mindlabGeneration.status()"); assert st['client'] == OLD_ID, ('window not on old generation', st)
+                    open_xloot(page); to_library(page); step('old generation works offline after the interrupted install')
+                    ctx.set_offline(False); page.evaluate("async()=>{(await navigator.serviceWorker.getRegistration()).update()}")
+                    w = poll(page, WAITING, lambda v: bool(v) and v['waiting'], 180); assert w['waiting'], 'update did not install once online'
+                    update_now(page); assert bound(page, NEW_ID); step('update installed and applied once online')
 
-            elif scenario == 'restart':
-                assert engine == 'chromium', 'worker termination is driven through Chromium CDP'
-                prepare(page, OLD); switch(NEW); page.evaluate("async()=>{(await navigator.serviceWorker.getRegistration()).update()}")
-                w = poll(page, WAITING, lambda v: bool(v) and v['waiting'], 180); assert w['waiting']
-                cdp = ctx.new_cdp_session(page); cdp.send('ServiceWorker.enable'); cdp.send('ServiceWorker.stopAllWorkers'); page.wait_for_timeout(1500)
-                hs = page.evaluate(HANDSHAKE); assert hs.get('client') == OLD_ID, ('ownership lost after worker termination', hs)
-                open_xloot(page); to_library(page); step('workers terminated: window still bound to its generation and served it', handshake=hs)
-                update_now(page); assert bound(page, NEW_ID); step('update applied after restart')
+                elif scenario == 'restart':
+                    assert engine == 'chromium', 'worker termination is driven through Chromium CDP'
+                    prepare(page, OLD); switch(NEW); page.evaluate("async()=>{(await navigator.serviceWorker.getRegistration()).update()}")
+                    w = poll(page, WAITING, lambda v: bool(v) and v['waiting'], 180); assert w['waiting']
+                    cdp = ctx.new_cdp_session(page); cdp.send('ServiceWorker.enable'); cdp.send('ServiceWorker.stopAllWorkers'); page.wait_for_timeout(1500)
+                    hs = page.evaluate(HANDSHAKE); assert hs.get('client') == OLD_ID, ('ownership lost after worker termination', hs)
+                    open_xloot(page); to_library(page); step('workers terminated: window still bound to its generation and served it', handshake=hs)
+                    update_now(page); assert bound(page, NEW_ID); step('update applied after restart')
 
-            elif scenario == 'quota':
-                assert engine == 'chromium', 'quota override is driven through Chromium CDP'
-                prepare(page, OLD); usage = page.evaluate("async()=>(await navigator.storage.estimate()).usage")
-                cdp = ctx.new_cdp_session(page); origin = url.split('/Dabt/')[0]
-                cdp.send('Storage.overrideQuotaForOrigin', {'origin': origin, 'quotaSize': usage + 64 * 1024})
-                switch(NEW); page.evaluate("async()=>{try{await (await navigator.serviceWorker.getRegistration()).update()}catch{}}")
-                page.wait_for_timeout(10000); w = page.evaluate(WAITING)
-                hs = page.evaluate(HANDSHAKE); assert hs.get('client') == OLD_ID, hs
-                open_xloot(page); to_library(page); step('storage full during install: running generation intact', waiting=w)
-                cdp.send('Storage.overrideQuotaForOrigin', {'origin': origin})
-                page.evaluate("async()=>{(await navigator.serviceWorker.getRegistration()).update()}")
-                w = poll(page, WAITING, lambda v: bool(v) and v['waiting'], 180); assert w['waiting'], 'update did not install after space was freed'
-                update_now(page); assert bound(page, NEW_ID); step('update installed once storage allowed it')
+                elif scenario == 'quota':
+                    assert engine == 'chromium', 'quota override is driven through Chromium CDP'
+                    prepare(page, OLD); usage = page.evaluate("async()=>(await navigator.storage.estimate()).usage")
+                    cdp = ctx.new_cdp_session(page); origin = url.split('/Dabt/')[0]
+                    cdp.send('Storage.overrideQuotaForOrigin', {'origin': origin, 'quotaSize': usage + 64 * 1024})
+                    switch(NEW); page.evaluate("async()=>{try{await (await navigator.serviceWorker.getRegistration()).update()}catch{}}")
+                    page.wait_for_timeout(10000); w = page.evaluate(WAITING)
+                    hs = page.evaluate(HANDSHAKE); assert hs.get('client') == OLD_ID, hs
+                    open_xloot(page); to_library(page); step('storage full during install: running generation intact', waiting=w)
+                    cdp.send('Storage.overrideQuotaForOrigin', {'origin': origin})
+                    page.evaluate("async()=>{(await navigator.serviceWorker.getRegistration()).update()}")
+                    w = poll(page, WAITING, lambda v: bool(v) and v['waiting'], 180); assert w['waiting'], 'update did not install after space was freed'
+                    update_now(page); assert bound(page, NEW_ID); step('update installed once storage allowed it')
 
-            elif scenario == 'collect':
-                prepare(page, OLD)
-                pre = page.evaluate("""()=>new Promise((res,rej)=>{const c=new MessageChannel(),t=setTimeout(()=>rej(Error('preload timeout')),90000);c.port1.onmessage=e=>{clearTimeout(t);res(e.data)};navigator.serviceWorker.controller.postMessage({type:'smart-prefetch',ids:['pz_xloot']},[c.port2])})""")
-                switch(NEW); page.evaluate("async()=>{(await navigator.serviceWorker.getRegistration()).update()}")
-                w = poll(page, WAITING, lambda v: bool(v) and v['waiting'], 180); assert w['waiting']
-                page.reload(); assert bound(page, NEW_ID, 180), 'not upgraded'
-                legacy = lambda: [n for n in page.evaluate('caches.keys()') if ':g1-' not in n]
-                step('upgraded from the previous release', legacyCaches=len(legacy()))
-                page.wait_for_timeout(125000)  # records of windows that are gone expire after 120 s
-                page.goto(url + '03_APPLICATION/index.html#library'); page.wait_for_timeout(3000)
-                left = poll(page, 'caches.keys()', lambda v: v is not None and not [n for n in v if ':g1-' not in n], 30)
-                assert not [n for n in left if ':g1-' not in n], ('previous release caches not collected', left)
-                step('previous release caches deleted once no window depended on them')
-                open_xloot(page); to_library(page)
-                ctx.set_offline(True); page.goto(url + '03_APPLICATION/index.html#library'); open_xloot(page, timeout=60000)
-                step('after the deletion: puzzle opens online and offline')
-            else:
-                raise SystemExit('unknown scenario ' + scenario)
-            assert not errors, errors
-            report['status'] = 'PASS'
+                elif scenario == 'collect':
+                    prepare(page, OLD)
+                    pre = page.evaluate("""()=>new Promise((res,rej)=>{const c=new MessageChannel(),t=setTimeout(()=>rej(Error('preload timeout')),90000);c.port1.onmessage=e=>{clearTimeout(t);res(e.data)};navigator.serviceWorker.controller.postMessage({type:'smart-prefetch',ids:['pz_xloot']},[c.port2])})""")
+                    switch(NEW); page.evaluate("async()=>{(await navigator.serviceWorker.getRegistration()).update()}")
+                    w = poll(page, WAITING, lambda v: bool(v) and v['waiting'], 180); assert w['waiting']
+                    page.reload(); assert bound(page, NEW_ID, 180), 'not upgraded'
+                    legacy = lambda: [n for n in page.evaluate('caches.keys()') if ':g1-' not in n]
+                    step('upgraded from the previous release', legacyCaches=len(legacy()))
+                    page.wait_for_timeout(125000)  # records of windows that are gone expire after 120 s
+                    page.goto(url + '03_APPLICATION/index.html#library'); page.wait_for_timeout(3000)
+                    left = poll(page, 'caches.keys()', lambda v: v is not None and not [n for n in v if ':g1-' not in n], 30)
+                    assert not [n for n in left if ':g1-' not in n], ('previous release caches not collected', left)
+                    step('previous release caches deleted once no window depended on them')
+                    open_xloot(page); to_library(page)
+                    ctx.set_offline(True)
+                    if engine != 'webkit': page.goto(url + '03_APPLICATION/index.html#library')
+                    open_xloot(page, timeout=60000)
+                    step('after the deletion: puzzle opens online and offline')
+                else:
+                    raise SystemExit('unknown scenario ' + scenario)
+                assert not errors, errors
+                report['status'] = 'PASS'
+            except Exception as e:
+                try:
+                    report['diagnostics'] = {'openFailures': page.evaluate("window.mindlabLiquidDiagnostics?.openFailures?.()??[]"),
+                                             'generation': page.evaluate("window.mindlabGeneration?.status?.()??null"),
+                                             'screen': page.locator('#screen').inner_text(timeout=2000)[:300], 'errors': errors[-5:], 'console': CONSOLE[-8:]}
+                    print('DIAG', json.dumps(report['diagnostics'], ensure_ascii=False)[:1500], flush=True)
+                except Exception as d: report['diagnostics'] = str(d)[:200]
+                raise
             ctx.close(); browser.close()
     except Exception as e:
         report['error'] = str(e)[:800]; print('FAIL', report['error'], flush=True)

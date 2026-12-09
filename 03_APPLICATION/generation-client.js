@@ -32,8 +32,12 @@ export function createGenerationClient({win=window,isSafe=()=>true,onChange=()=>
    const r=await win.fetch(new URL(HANDSHAKE,reg?.scope??new URL('../',win.location.href)).href,{cache:'no-store',credentials:'same-origin',signal:ac.signal}).finally(()=>win.clearTimeout(t));
    const j=r.ok?await r.json():null;
    if(j?.schemaVersion===1&&typeof j.worker==='string')return {mode:'generation',worker:j.worker,client:j.client};
+   // Only the previous release's worker answers this address with 404.
+   if(r.status===404)return {mode:'legacy'};
   }catch{}
-  return {mode:'legacy'};
+  // No answer (WebKit offline requests can fail before reaching the worker): never start a migration
+  // on a guess; the window keeps running on the generation that served it.
+  return {mode:'unreachable'};
  }
  function waitInstalled(timeout){
   return new Promise(resolve=>{
