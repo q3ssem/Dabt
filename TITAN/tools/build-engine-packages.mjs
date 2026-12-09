@@ -12,13 +12,26 @@ function deps(path){const text=readFileSync(root+path,'utf8'),out=[];for(const r
  if(/\bimport\(\s*(?!['"])/.test(text))throw Error('computed import in '+path);return [...new Set(out)];}
 function file(path){const b=readFileSync(root+path);return {path,sha256:sha(b),bytes:b.byteLength};}
 function walkAssets(dir){const out=[];for(const n of readdirSync(root+dir).sort()){const p=dir+'/'+n;if(statSync(root+p).isDirectory())out.push(...walkAssets(p));else if(!/\.(m?js)$/.test(n))out.push(file(p));}return out;}
+// Shared files are explicit dependencies, not extra copies in each puzzle directory.
+const sharedWardNumbers=new Set(['026','028','032','058']);
+function packageAssets(number){
+ const dir=`04_PUZZLES/dragonwar1/${number}`,items=walkAssets(dir);
+ if(!sharedWardNumbers.has(number))return items;
+ const local=dir+'/assets/ward_full.png',shared='04_PUZZLES/dragonwar1/shared-assets/ward_full.png';
+ if(existsSync(root+local))throw Error('duplicate Ward portrait: '+local);
+ const member=file(shared);
+ // Preserve directory traversal ordering at the original asset's virtual position.
+ const at=items.findIndex(f=>f.path>local);
+ items.splice(at<0?items.length:at,0,member);
+ return items;
+}
 const ledger=JSON.parse(readFileSync(root+'04_PUZZLES/PUZZLE_REGISTRY.json','utf8'));
 const packages=[];
 for(const p of ledger.puzzles){
  const entry=`04_PUZZLES/dragonwar1/${p.historicalNumber}/driver.mjs`;if(!existsSync(root+entry))throw Error('missing '+entry);
  const seen=new Map(),order=[];
  (function visit(f,stack){if(stack.includes(f))throw Error('import cycle '+[...stack,f].join(' > '));if(seen.has(f))return;for(const d of deps(f))visit(d,[...stack,f]);seen.set(f,file(f));order.push(f);})(entry,[]);
- packages.push({id:p.id,number:p.historicalNumber,version:p.runtimeVersion,visibility:p.catalogVisibility,active:ledger.active.includes(p.id),entry,code:order.map(f=>seen.get(f)),assets:walkAssets(`04_PUZZLES/dragonwar1/${p.historicalNumber}`)});
+ packages.push({id:p.id,number:p.historicalNumber,version:p.runtimeVersion,visibility:p.catalogVisibility,active:ledger.active.includes(p.id),entry,code:order.map(f=>seen.get(f)),assets:packageAssets(p.historicalNumber)});
 }
 const out={schemaVersion:1,kind:'mindlab6-engine-packages',generatedFrom:'04_PUZZLES/PUZZLE_REGISTRY.json',count:packages.length,packages};
 writeFileSync(root+'04_PUZZLES/PACKAGE_MANIFESTS.json',JSON.stringify(out)+'\n');
