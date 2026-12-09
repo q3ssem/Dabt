@@ -1,0 +1,96 @@
+name: CARBON G1 rehearsal (no deploy)
+on:
+  push:
+    branches: ['integration/mindlab-vi-carbon-g1-rehearsal-r01']
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Generate identity from merged tree, verify all pinned bytes
+        run: |
+          node TITAN/tools/build-engine-packages.mjs
+          git diff --exit-code -- 04_PUZZLES/PACKAGE_MANIFESTS.json
+          node TITAN/tools/build-world-offline-manifest.mjs
+          node TITAN/tools/build-generation.mjs
+          node TITAN/tools/build-generation.mjs --check
+      - name: Preserve generated manifests for exact commit finalization
+        uses: actions/upload-artifact@v4
+        with:
+          name: carbon-g1-generated-identity
+          path: |
+            sw.js
+            GENERATION_MANIFEST.json
+            03_APPLICATION/content/WORLD_OFFLINE_MANIFEST.json
+      - name: G1 and Crystal regressions
+        shell: bash
+        run: |
+          failed=0
+          node tools/g1-generation.test.mjs || failed=1
+          for f in 09_QA/crystal-*.mjs; do
+            echo "::group::$f"
+            node "$f" || failed=1
+            echo "::endgroup::"
+          done
+          exit "$failed"
+      - name: Build and release gate (no deploy)
+        if: always()
+        run: |
+          node TITAN/tools/build-rc2.mjs "$RUNNER_TEMP/carbon-build"
+          node TITAN/tools/release-gate.mjs "$RUNNER_TEMP/carbon-build"
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright==1.57.0
+      - run: playwright install --with-deps ${{ matrix.engine }}
+      - name: Generate exact identity in checkout
+        run: |
+          node TITAN/tools/build-world-offline-manifest.mjs
+          node TITAN/tools/build-generation.mjs
+          node TITAN/tools/build-generation.mjs --check
+      - name: Combined navigation
+        run: python 09_QA/combined_navigation.py ${{ matrix.engine }} --report navigation.json
+      - name: Real same-origin R07 to atomic update and offline reopen
+        if: always()
+        run: |
+          git worktree add --detach "$RUNNER_TEMP/r07" 4483686930c80893f79a7af5241aa07823ff5d6f
+          python 09_PREVIEW_QA/upgrade_r08.py ${{ matrix.engine }} "$RUNNER_TEMP/r07"
+      - name: Visual audit
+        if: always()
+        run: |
+          python -m http.server 8765 --bind 127.0.0.1 >/tmp/carbon-http.log 2>&1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          for i in {1..20}; do curl -fsS http://127.0.0.1:8765/ >/dev/null && break; sleep 1; done
+          python 09_PREVIEW_QA/visual_audit.py ${{ matrix.engine }}
+      - name: Offline worlds (existing acceptance, not relaxed)
+        if: always()
+        run: python 09_PREVIEW_QA/world_offline_audit.py ${{ matrix.engine }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: carbon-g1-${{ matrix.engine }}
+          path: |
+            navigation.json
+            preview-qa/
+          if-no-files-found: warn

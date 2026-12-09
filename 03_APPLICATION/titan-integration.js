@@ -70,7 +70,7 @@ export function initTitan({storage,doc=document,win=window}){
   screen.append(ui.status({text:games?`نتائج ألعاب العقل: ${games} لعبة مسجلة محليًا، منفصلة عن تقدم القصة.`:'لا نتائج لألعاب العقل بعد.'}));
  }
  // R04.14 offline + R04.09 bounded prefetch (not on save-data / 2g, at most 2 next puzzles).
- if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('../sw.js',{scope:'../'}).then(r=>navigator.onLine&&r.update()).catch(()=>{});// explicit update check each load (register() alone does not re-check)
+ // G1: registration and update policy live in ./generation-client.js (started by app.js).
  let preloadTimer=null,replyTimer=null,channel=null,epoch=0;const warmGate=createWarmGate({now:()=>win.performance.now()});
  const cancelPreload=()=>{epoch++;if(preloadTimer!==null)win.clearTimeout(preloadTimer);if(replyTimer!==null)win.clearTimeout(replyTimer);preloadTimer=replyTimer=null;channel?.port1.close();channel=null;warmGate.cancel();try{win.navigator.serviceWorker?.controller?.postMessage({type:'smart-cancel'})}catch{}};
  doc.addEventListener('visibilitychange',()=>{if(doc.hidden)cancelPreload()});win.addEventListener('pagehide',cancelPreload);win.addEventListener('offline',cancelPreload);navConnectionListener();

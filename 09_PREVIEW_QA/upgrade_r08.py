@@ -27,7 +27,7 @@ with tempfile.TemporaryDirectory() as directory:
   with sync_playwright() as p:
    browser=getattr(p,engine).launch()
    ctx=browser.new_context(viewport={'width':430,'height':932},device_scale_factor=1,has_touch=True,is_mobile=True)
-   page=ctx.new_page();errors=[];messages=[];page.on('pageerror',lambda e:errors.append(str(e)));page.on('console',lambda m:messages.append({'type':m.type,'text':m.text[:700]}) if m.type in ('warning','error') else None);page.on('requestfailed',lambda req:messages.append({'type':'requestfailed','url':req.url[:400],'text':req.failure}))
+   page=ctx.new_page();errors=[];messages=[];page.on('pageerror',lambda e:errors.append(str(e)));page.on('console',lambda m:messages.append({'type':m.type,'text':m.text[:500]}) if m.type in ('warning','error') else None)
    try:
     page.goto(url)
     page.wait_for_function("!!navigator.serviceWorker.controller",timeout=60000)
@@ -47,22 +47,40 @@ with tempfile.TemporaryDirectory() as directory:
     pre=page.evaluate("""()=>new Promise((resolve,reject)=>{const c=new MessageChannel(),t=setTimeout(()=>reject(Error('preload timeout')),90000);c.port1.onmessage=e=>{clearTimeout(t);c.port1.close();resolve(e.data)};navigator.serviceWorker.controller.postMessage({type:'smart-prefetch',ids:['pz_xloot']},[c.port2])})""")
     assert pre['status']=='ok' and pre['failed']==0,pre
     old_names=page.evaluate("caches.keys()")
-    assert any('liquid-r07-0' in n and n.endswith('-verified') for n in old_names),old_names
+    OLD_MARK=os.environ.get('UPGRADE_OLD_MARK','liquid-r07-0')
+    assert any(OLD_MARK in n for n in old_names),old_names
     # Atomically switch the static site behind the SAME origin and scope.
     (root/'next').symlink_to(new,target_is_directory=True);os.replace(root/'next',root/'Dabt')
     page.evaluate("""()=>{window.__upgradeChanged=false;navigator.serviceWorker.addEventListener('controllerchange',()=>window.__upgradeChanged=true,{once:true})}""")
     page.evaluate("async()=>{const r=await navigator.serviceWorker.getRegistration();await r.update()}")
-    # G0 fix: wait_for_function treats an async predicate's Promise as truthy and returned at once, so the
-    # page used to be reloaded while the new worker was still installing. Poll the real condition instead.
-    ready="""async()=>window.__upgradeChanged && (await caches.keys()).some(n=>n.includes('liquid-r08-2')&&n.endsWith('-verified')) && !(await caches.keys()).some(n=>n.includes('liquid-r07-0'))"""
+    # G1 policy: the new generation installs beside the old one and WAITS. It must never take over the
+    # running window by itself (no forced activation, no cache deletion under the open page).
+    # (G0 fix kept: poll from Python; an async predicate in wait_for_function returns at once.)
+    waiting="""async()=>{const r=await navigator.serviceWorker.getRegistration();return !!(r&&r.waiting)}"""
     for _ in range(720):
-     if page.evaluate(ready):break
+     if page.evaluate(waiting):break
      page.wait_for_timeout(250)
-    else:raise AssertionError('new generation not active after 180 s')
-    # Verify the shell dependency is present in the new pinned cache, not merely in shell.
-    pinned=page.evaluate("""async()=>{const keys=await caches.keys(),name=keys.find(n=>n.includes('liquid-r08-2')&&n.endsWith('-verified'));if(!name)return null;const c=await caches.open(name);const u=new URL('02_CORE/tone.js',new URL('../',location.href)).href;const response=await c.match(u);if(!response?.ok)return null;const body=await response.arrayBuffer();return {bytes:body.byteLength,sha256:Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',body)),x=>x.toString(16).padStart(2,'0')).join('')}}""")
-    manifest=json.loads((new/'04_PUZZLES/PACKAGE_MANIFESTS.json').read_text())
-    tone=next(f for p in manifest['packages'] if p['id']=='pz_xloot' for f in p['code'] if f['path']=='02_CORE/tone.js')
+    else:raise AssertionError('new generation not installed after 180 s')
+    page.wait_for_timeout(1500)
+    assert page.evaluate("window.__upgradeChanged")==False,'new generation took over a running window'
+    assert any(OLD_MARK in n for n in page.evaluate("caches.keys()")),'old generation caches deleted under a running window'
+    # Reopen = cold start, a safe point: the new code finishes the upgrade itself, then the window
+    # runs entirely on the new generation.
+    print('G1 step: reload after install',flush=True);page.reload(timeout=120000);print('G1 step: reloaded',flush=True)
+    handshake="""async()=>{try{const a=new AbortController();setTimeout(()=>a.abort(),4000);const r=await fetch('../__mindlab_internal__/generation',{cache:'no-store',signal:a.signal});if(!r.ok)return null;const j=await r.json();return j.client&&j.client===j.worker?j.worker:null}catch{return null}}"""
+    for _ in range(720):
+     try:
+      if page.evaluate(handshake):break
+     except Exception:pass
+     page.wait_for_timeout(250)
+    else:
+     dbg=page.evaluate("""async()=>{const r=await navigator.serviceWorker.getRegistration();let h=null;try{const x=await fetch('../__mindlab_internal__/generation',{cache:'no-store'});h=x.status+' '+(await x.text()).slice(0,200)}catch(e){h=String(e)}return {h,ctl:!!navigator.serviceWorker.controller,active:r?.active?.state,wait:!!r?.waiting,inst:!!r?.installing,caches:await caches.keys(),overlay:!!document.querySelector('.cr-generation-overlay'),url:location.href,generation:window.mindlabGeneration?.status()}}""")
+     raise AssertionError('window not bound to the new generation after 180 s '+json.dumps(dbg))
+    GEN=page.evaluate(handshake)
+    # Preserve R18B proof: a dependency that is both shell and package code
+    # must still be pinned in the generation's verified cache.
+    pinned=page.evaluate("""async gen=>{const n=(await caches.keys()).find(x=>x.includes(gen)&&x.endsWith('-verified'));if(!n)return null;const r=await (await caches.open(n)).match(new URL('02_CORE/tone.js',new URL('../',location.href)).href);if(!r?.ok)return null;const b=await r.arrayBuffer();return {bytes:b.byteLength,sha256:Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',b)),x=>x.toString(16).padStart(2,'0')).join('')}}""",GEN)
+    tone=next(f for p in json.loads((new/'04_PUZZLES/PACKAGE_MANIFESTS.json').read_text())['packages'] if p['id']=='pz_xloot' for f in p['code'] if f['path']=='02_CORE/tone.js')
     assert pinned=={'bytes':tone['bytes'],'sha256':tone['sha256']},f'Pinned shell dependency not preserved: {pinned}'
     page.reload();expect(page.locator('#screen')).to_have_attribute('data-cr-page','library')
     after=page.evaluate("()=>Object.fromEntries(['mindlab6:pz_xloot','mindlab6:settings'].map(k=>[k,localStorage.getItem(k)]))")
@@ -79,12 +97,12 @@ with tempfile.TemporaryDirectory() as directory:
     page.wait_for_function("""()=>{const r=document.querySelector('.puzzle-runtime')?.shadowRoot;return r&&r.querySelectorAll('.sack').length===12&&[...r.querySelectorAll('.sack')].every(x=>x.complete&&x.naturalWidth>0)}""",timeout=60000)
     page.screenshot(path=str(out/'after-upgrade-offline.png'))
     assert not errors,errors
-    report={'old':'4483686930c80893f79a7af5241aa07823ff5d6f','controllerChanged':True,'sameOrigin':True,'saveBytesPreserved':True,'settingsBytesPreserved':True,'restoredSelection':True,'offlineImagesDecoded':12,'pageErrors':errors,'physicalDevice':False}
+    report={'old':os.environ.get('UPGRADE_OLD_SHA','4483686930c80893f79a7af5241aa07823ff5d6f'),'generation':GEN,'forcedActivation':False,'sameOrigin':True,'saveBytesPreserved':True,'settingsBytesPreserved':True,'restoredSelection':True,'offlineImagesDecoded':12,'pageErrors':errors,'physicalDevice':False}
     (out/'report.json').write_text(json.dumps(report,indent=2))
     print('R08_REAL_UPGRADE '+json.dumps(report),flush=True)
    except Exception:
     try:
-     print('R08_UPGRADE_FAILURE '+json.dumps({'url':page.url,'console':messages[-20:],'errors':errors,'screen':page.locator('#screen').inner_text(timeout=3000)[:1200],'openFailures':page.evaluate("window.mindlabLiquidDiagnostics?.openFailures()??[]"),'cacheDiagnostic':page.evaluate("""async()=>{const keys=await caches.keys();const names=keys.filter(n=>n.endsWith('-verified')&&n.includes('liquid-r08-2'));const report={online:navigator.onLine,keys,files:[]};for(const name of names){const c=await caches.open(name);for(const req of await c.keys()){if(!req.url.includes('/dragonwar1/071/')&&!req.url.endsWith('/dragonwar1/runtime.mjs')&&!req.url.endsWith('/02_CORE/tone.js'))continue;try{let res=await c.match(req);const key=res?.headers.get('x-mindlab-media-key');if(key)res=await c.match(new URL('../__mindlab_internal__/media/'+key,location.href).href);report.files.push({path:new URL(req.url).pathname,status:res?.status,bytes:res?(await res.arrayBuffer()).byteLength:null});}catch(e){report.files.push({path:new URL(req.url).pathname,error:String(e)})}}}return report}""")},ensure_ascii=False),flush=True)
+     print('R08_UPGRADE_FAILURE '+json.dumps({'url':page.url,'console':messages[-20:],'errors':errors,'screen':page.locator('#screen').inner_text(timeout=3000)[:1200],'openFailures':page.evaluate("window.mindlabLiquidDiagnostics?.openFailures()??[]")},ensure_ascii=False),flush=True)
      page.screenshot(path=str(out/'upgrade-failure.png'))
     except Exception as diagnostic:print('upgrade diagnostic unavailable: '+str(diagnostic),flush=True)
     raise

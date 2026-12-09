@@ -14,6 +14,7 @@ function dataURL(bytes,mime,limit){
  let binary='';for(let i=0;i<bytes.length;i+=8192)binary+=String.fromCharCode(...bytes.subarray(i,i+8192));
  return 'data:'+mime+';base64,'+btoa(binary);
 }
+function classified(error,response){const code=response?.headers?.get?.('x-mindlab-error');if(code)error.code=code;else if(response&&!error.code)error.code='http-'+response.status;return error}
 function offlineModuleURL(text,mime,original){return dataURL(new TextEncoder().encode(text),mime,2*1024*1024)+'#'+encodeURIComponent(original)}
 const ASSET_MIME=Object.freeze({png:'image/png',webp:'image/webp',jpg:'image/jpeg',jpeg:'image/jpeg',gif:'image/gif',svg:'image/svg+xml',avif:'image/avif',woff:'font/woff',woff2:'font/woff2',ttf:'font/ttf',otf:'font/otf',wav:'audio/wav',ogg:'audio/ogg',mp3:'audio/mpeg',m4a:'audio/mp4'});
 export function createVerifiedImporter({baseURL,fetcher=globalThis.fetch.bind(globalThis),crypto=globalThis.crypto,cacheStorage=globalThis.caches,isOffline=()=>globalThis.navigator?.onLine===false}){
@@ -47,9 +48,9 @@ export function createVerifiedImporter({baseURL,fetcher=globalThis.fetch.bind(gl
   }
   const options={signal,cache:offline?'default':'no-cache',credentials:'same-origin'};
   let failure;
-  try{const r=await fetcher(url,options);if(!r.ok)throw Error('package file unavailable: '+f.path);const b=await checked(r);if(b)return b;failure=Error('package integrity failure: '+f.path)}catch(e){if(signal?.aborted)throw e;failure=e}
+  try{const r=await fetcher(url,options);if(!r.ok)throw classified(Error('package file unavailable: '+f.path),r);const b=await checked(r);if(b)return b;failure=Error('package integrity failure: '+f.path)}catch(e){if(signal?.aborted)throw e;failure=e}
   // One fresh network retry, only online. A stale worker/CDN response never bypasses the pinned digest.
-  if(!offline){signal?.throwIfAborted();const fresh=new URL(url);fresh.searchParams.set('__ml_recover',f.sha256);try{const r=await fetcher(fresh.href,{...options,cache:'reload'});const b=await checked(r);if(b)return b}catch(e){if(signal?.aborted)throw e}}
+  if(!offline){signal?.throwIfAborted();const fresh=new URL(url);fresh.searchParams.set('__ml_recover',f.sha256);try{const r=await fetcher(fresh.href,{...options,cache:'reload'});if(!r.ok&&r.headers?.get?.('x-mindlab-error'))failure=classified(failure??Error('package file unavailable: '+f.path),r);const b=await checked(r);if(b)return b}catch(e){if(signal?.aborted)throw e}}
   if(offline)throw Error('verified offline bytes unavailable: '+f.path+'; '+String(failure?.message??failure)+(cachedFailure?'; cache: '+String(cachedFailure.message??cachedFailure):''),{cause:failure});
   throw failure;
  }
