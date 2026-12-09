@@ -39,14 +39,15 @@ const network=async(req)=>{const u=new URL(typeof req==='string'?req:req.url);ca
  const p=u.pathname.slice(new URL(scope).pathname.length);const body=served.bodies.get(p);if(body===undefined)return new Response('missing',{status:404});
  return new Response(corrupt.has(p)?body+' (tampered)':body,{status:200,headers:{'content-type':/\.json$/.test(p)?'application/json':'text/plain'}})};
 const windows=[];let claimed=0;
-function realm(){
+function realm(ua=''){
  // A new realm = a freshly started worker: no memory carried over, only Cache Storage.
  const handlers={},state={skip:0,sw:{state:'installing'}},registration={scope,installing:null,waiting:null};
  const self={registration,serviceWorker:state.sw,addEventListener:(k,fn)=>handlers[k]=fn,skipWaiting:async()=>{state.skip++},
-  clients:{matchAll:async()=>windows.slice(),claim:async()=>{claimed++}},navigator:{}};
- vm.runInNewContext(source.replace(/const BUILD_ID='[a-f0-9]{64}';/,`const BUILD_ID='${served.id}';`),{self,caches,location:new URL(scope),fetch:network,Request,Response,Headers,URL,crypto:webcrypto,TextDecoder,Uint8Array,ArrayBuffer,AbortController,setTimeout,clearTimeout,console,Date,Promise,JSON,Map,Set,Array,Object,Number,String,Error,TypeError,RegExp,Math,encodeURIComponent,decodeURIComponent});
+  clients:{matchAll:async()=>windows.slice(),claim:async()=>{claimed++}},navigator:{userAgent:ua}};
+ const sandbox={self,caches,location:new URL(scope),fetch:network,Request,Response,Headers,URL,crypto:webcrypto,TextDecoder,Uint8Array,ArrayBuffer,AbortController,setTimeout,clearTimeout,console,Date,Promise,JSON,Map,Set,Array,Object,Number,String,Error,TypeError,RegExp,Math,encodeURIComponent,decodeURIComponent};
+ vm.runInNewContext(source.replace(/const BUILD_ID='[a-f0-9]{64}';/,`const BUILD_ID='${served.id}';`),sandbox);
  const extendable=()=>{const pending=[];return {pending,waitUntil:p=>pending.push(p)}};
- return {handlers,state,registration,
+ return {handlers,state,registration,sandbox,
   async lifecycle(name){const e=extendable();handlers[name](e);await Promise.all(e.pending)},
   async fetch(path,{client=null,navigate=false,resulting=null}={}){const e=extendable();let response;
    handlers.fetch({...e,request:{url:url(path),method:'GET',mode:navigate?'navigate':'cors',headers:new Headers()},clientId:client??'',resultingClientId:resulting??'',respondWith:p=>response=p});
@@ -132,4 +133,15 @@ for(const id of ['w1','w2']){const k=url('__mindlab_internal__/client/'+id),v=aw
 await wB2.lifecycle('activate');
 assert(!genNames().includes(A.id.slice(0,8))&&genNames().includes(B.id.slice(0,8)));assert(Storage.names.has('other-app'));
 pass('previous generation deleted only after its last window is gone; unrelated caches kept');
+// ── WebKit: a collected cache keeps only records whose bytes a living generation still uses ──
+{const ua='Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1';
+ const wk=realm(ua),name='mindlab6-sw-scope:%2Fapp%2F:crystal-legacy-r07',legacy=await caches.open(name);
+ await legacy.put(url('app.js'),new Response('app B'));await legacy.put(url('old-only.js'),new Response('unique legacy bytes'));
+ await wk.sandbox.release(name,new Set([B.id]));
+ assert(Storage.names.has(name));assert.equal(await text(await legacy.match(url('app.js'))),'app B');assert.equal(await legacy.match(url('old-only.js')),undefined);
+ assert.equal(await text(await wB2.fetch('app.js',{client:'w3'})),'app B');
+ pass('WebKit: collection keeps records shared with a living generation, deletes unique ones');
+ const other=realm('Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Mobile Safari/537.36'),name2=name+'-2';
+ await (await caches.open(name2)).put(url('app.js'),new Response('app B'));await other.sandbox.release(name2,new Set([B.id]));
+ assert(!Storage.names.has(name2));pass('Chromium: a collected cache is deleted whole');}
 console.log(`G1 GENERATION UNIT: ${results.length} PASS`);

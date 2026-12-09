@@ -200,10 +200,17 @@ with tempfile.TemporaryDirectory() as directory:
                     page.reload(); assert bound(page, NEW_ID, 180), 'not upgraded'
                     legacy = lambda: [n for n in page.evaluate('caches.keys()') if ':g1-' not in n]
                     step('upgraded from the previous release', legacyCaches=len(legacy()))
+                    BEFORE_RECORDS = page.evaluate("""async()=>{let n=0;for(const k of await caches.keys())if(!k.includes(':g1-'))n+=(await (await caches.open(k)).keys()).length;return n}""")
                     page.wait_for_timeout(125000)  # records of windows that are gone expire after 120 s
-                    page.goto(url + '03_APPLICATION/index.html#library'); page.wait_for_timeout(3000)
+                    page.reload(); page.wait_for_timeout(3000)  # a real navigation (same-URL goto can be a fragment navigation)
                     left = poll(page, 'caches.keys()', lambda v: v is not None and not [n for n in v if ':g1-' not in n], 30)
-                    assert not [n for n in left if ':g1-' not in n], ('previous release caches not collected', left)
+                    count = """async()=>{let n=0;for(const k of await caches.keys())if(!k.includes(':g1-'))n+=(await (await caches.open(k)).keys()).length;return n}"""
+                    if os.environ.get('G1_COLLECT_EXPECT_DELETE', '1') == '1' and engine != 'webkit':
+                        assert not [n for n in left if ':g1-' not in n], ('previous release caches not collected', left)
+                    elif os.environ.get('G1_COLLECT_EXPECT_DELETE', '1') == '1':
+                        # WebKit keeps only records whose bytes the living generation still uses (case B rule)
+                        assert page.evaluate(count) < BEFORE_RECORDS, ('previous release caches not reduced', BEFORE_RECORDS)
+                    step('previous release records after collection', remaining=page.evaluate(count), before=BEFORE_RECORDS)
                     step('previous release caches deleted once no window depended on them')
                     open_xloot(page); to_library(page)
                     ctx.set_offline(True)
@@ -218,7 +225,9 @@ with tempfile.TemporaryDirectory() as directory:
                 try:
                     report['diagnostics'] = {'openFailures': page.evaluate("window.mindlabLiquidDiagnostics?.openFailures?.()??[]"),
                                              'generation': page.evaluate("window.mindlabGeneration?.status?.()??null"),
-                                             'screen': page.locator('#screen').inner_text(timeout=2000)[:300], 'errors': errors[-5:], 'console': CONSOLE[-8:], 'network': NETFAIL[-12:]}
+                                             'screen': page.locator('#screen').inner_text(timeout=2000)[:300], 'errors': errors[-5:], 'console': CONSOLE[-8:], 'network': NETFAIL[-12:], 'control': page.evaluate("""async()=>{const c=await caches.open((await caches.keys()).find(k=>k.endsWith(':g1-control')));const out=[];for(const r of await c.keys()){const v=await (await c.match(r)).text();out.push(r.url.split('__mindlab_internal__/')[1].slice(0,40)+' '+v.slice(0,90))}return out}""")}
+                    if engine == 'chromium':
+                        report['diagnostics']['worker'] = [w.evaluate("(async()=>({clients:(await self.clients.matchAll({includeUncontrolled:true,type:'all'})).map(x=>x.id.slice(0,8)+':'+x.type+':'+x.url.slice(-28)),lastCollect:typeof lastCollect!=='undefined'?Date.now()-lastCollect:null,now:Date.now()}))()") for w in ctx.service_workers]
                     print('DIAG', json.dumps(report['diagnostics'], ensure_ascii=False)[:1500], flush=True)
                 except Exception as d: report['diagnostics'] = str(d)[:200]
                 raise

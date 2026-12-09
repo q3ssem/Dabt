@@ -18,7 +18,7 @@
 // Ownership. Which window uses which generation is kept in Cache Storage (not in worker memory), so a
 // suspended app or a terminated worker never loses it. A generation's caches are deleted only when no
 // living window depends on them. Player data (localStorage) is never touched.
-const BUILD_ID='360ab365e0c4b43e6948c0be9990e34e9ad036f9ae94baf8b6aaddcad2e532cf';
+const BUILD_ID='2c6ecb384aab2a851499a6d91fa5d98e304abd55ec6012cd06ddab89964f69ad';
 const LAYOUT='g1';
 const SCOPE=new URL(self.registration.scope);
 const CACHE_PREFIX='mindlab6-sw-scope:'+encodeURIComponent(SCOPE.pathname)+':';
@@ -398,6 +398,34 @@ async function generationFor(e){
  await bindClient(e.clientId,gen);
  return gen;
 }
+// WebKit case B (G0/G1 forensics): in WebKit, deleting a Cache Storage record whose bytes are identical
+// to a record of a living generation breaks that living record ("WebKit encountered an internal error"
+// on read, then every fetch of the window fails). Reproduced 3/3 with full deletion and 1/1 with
+// per-record deletion; 3/3 clean when records with shared bytes are kept and only unique bytes are
+// deleted; 1/1 clean with no deletion (09_PREVIEW_QA/g1_scenarios.py collect). Consistent with
+// WebKit's content-shared body storage; the WebKit-internal cause is not observable from scripts.
+// So in WebKit a collected cache keeps the records whose bytes a living generation still uses, and is
+// removed once it holds none. Other engines delete the whole cache.
+const SHARED_BODIES=/AppleWebKit/.test(self.navigator?.userAgent??'')&&!/(Chrome|Chromium|Edg|Firefox)\//.test(self.navigator?.userAgent??'');
+const RETAINED=INTERNAL+'retained/';
+async function release(name,keep){
+ if(!SHARED_BODIES){await caches.delete(name);return}
+ const marker=RETAINED+encodeURIComponent(name),seen=await readJSON(marker),live=[...keep].sort().join(',');
+ if(seen?.live===live)return; // already reduced against these same living generations
+ const shas=new Set();
+ for(const id of keep){try{for(const f of (await context(id)).entries.values())shas.add(f.sha256)}catch{}}
+ const c=await caches.open(name);let kept=0;
+ for(const req of await c.keys()){
+  let shared=false;
+  const media=/\/media\/[a-z0-9]+:\d+:([a-f0-9]{64})$/.exec(req.url);
+  if(media)shared=shas.has(media[1]);
+  else{const r=await c.match(req);const alias=r?.headers.get(MEDIA_ALIAS);
+   if(alias)shared=shas.has(alias.split(':').pop());else if(r?.ok)shared=shas.has((await hash(r)).sha256);}
+  if(shared)kept++;else await c.delete(req);
+ }
+ if(kept)await writeJSON(marker,{live,kept,t:Date.now()});
+ else{await caches.delete(name);await (await control()).delete(marker)}
+}
 let collecting=null,lastCollect=0;
 // Delete a generation only when no living window depends on it. Generations that another worker is
 // installing, or that are installed and waiting, are never touched.
@@ -420,8 +448,8 @@ function collect(){
    if(pending||now-(rec?.t??0)<3600000)keep.add(id);else await ctl.delete(req);
   }
   for(const name of await caches.keys()){
-   if(isGenerationCache(name)){const id=GEN_RE.exec(name)[1];if(!keep.has(id)){await caches.delete(name);contexts.delete(id)}continue}
-   if(isLegacyScoped(name)&&!legacyNeeded)await caches.delete(name);
+   if(isGenerationCache(name)){const id=GEN_RE.exec(name)[1];if(!keep.has(id)){await release(name,keep);contexts.delete(id)}continue}
+   if(isLegacyScoped(name)&&!legacyNeeded)await release(name,keep);
   }
   if(!legacyNeeded)await ctl.delete(INTERNAL+'legacy');
  })().catch(()=>{}).finally(()=>{collecting=null});
@@ -612,7 +640,10 @@ self.addEventListener('message',e=>{
  const data=e.data,port=e.ports?.[0],reply=value=>{try{port?.postMessage(value)}catch{}};
  if(data?.type==='client-state'){
   if(!fromOwnWindow(e)||!['play','safe'].includes(data.state))return;
-  e.waitUntil(setClientState(e.source.id,data.state).then(()=>reply({status:'ok'}),()=>reply({status:'unavailable'})));return;
+  e.waitUntil(setClientState(e.source.id,data.state).then(()=>reply({status:'ok'}),()=>reply({status:'unavailable'})));
+  // Screen changes are also collection points, so a long-lived window does not delay clean-up.
+  if(data.state==='safe'&&Date.now()-lastCollect>30000)e.waitUntil(collect());
+  return;
  }
  if(data?.type==='generation-activate'){
   if(!port)return;
