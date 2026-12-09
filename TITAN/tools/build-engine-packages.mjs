@@ -12,19 +12,17 @@ function deps(path){const text=readFileSync(root+path,'utf8'),out=[];for(const r
  if(/\bimport\(\s*(?!['"])/.test(text))throw Error('computed import in '+path);return [...new Set(out)];}
 function file(path){const b=readFileSync(root+path);return {path,sha256:sha(b),bytes:b.byteLength};}
 function walkAssets(dir){const out=[];for(const n of readdirSync(root+dir).sort()){const p=dir+'/'+n;if(statSync(root+p).isDirectory())out.push(...walkAssets(p));else if(!/\.(m?js)$/.test(n))out.push(file(p));}return out;}
-// Shared files are explicit dependencies, not extra copies in each puzzle directory.
-const sharedWardNumbers=new Set(['026','028','032','058']);
+// Shared assets are explicit dependencies with their original virtual ordering.
+const sharedAssetAliases={"026":{"ward_full.png":"ward_full.png"},"028":{"ward_full.png":"ward_full.png"},"032":{"ward_full.png":"ward_full.png"},"058":{"ward_full.png":"ward_full.png"},"059":{"dug_sand_pit.png":"dug_sand_pit.png"},"061":{"dug_pit.png":"dug_sand_pit.png"},"004":{"tajawal-arabic-400-normal.woff2":"tajawal-arabic-400-normal.woff2","tajawal-arabic-700-normal.woff2":"tajawal-arabic-700-normal.woff2"},"006":{"tajawal-arabic-400-normal.woff2":"tajawal-arabic-400-normal.woff2","tajawal-arabic-700-normal.woff2":"tajawal-arabic-700-normal.woff2"},"008":{"tajawal-arabic-400-normal.woff2":"tajawal-arabic-400-normal.woff2"},"009":{"tajawal-arabic-400-normal.woff2":"tajawal-arabic-400-normal.woff2","tajawal-arabic-700-normal.woff2":"tajawal-arabic-700-normal.woff2"},"010":{"tajawal-arabic-400-normal.woff2":"tajawal-arabic-400-normal.woff2","tajawal-arabic-700-normal.woff2":"tajawal-arabic-700-normal.woff2"},"011":{"tajawal-arabic-400-normal.woff2":"tajawal-arabic-400-normal.woff2","tajawal-arabic-700-normal.woff2":"tajawal-arabic-700-normal.woff2"},"012":{"tajawal-arabic-400-normal.woff2":"tajawal-arabic-400-normal.woff2","tajawal-arabic-700-normal.woff2":"tajawal-arabic-700-normal.woff2"},"015":{"tajawal-arabic-400-normal.woff2":"tajawal-arabic-400-normal.woff2","tajawal-arabic-700-normal.woff2":"tajawal-arabic-700-normal.woff2"}};
+function compareAssetPath(a,b){const x=a.split('/'),y=b.split('/');for(let i=0;i<Math.min(x.length,y.length);i++){if(x[i]!==y[i])return x[i]<y[i]?-1:1;}return x.length-y.length;}
 function packageAssets(number){
- const dir=`04_PUZZLES/dragonwar1/${number}`,items=walkAssets(dir);
- const name=sharedWardNumbers.has(number)?'ward_full.png':number==='059'?'dug_sand_pit.png':number==='061'?'dug_pit.png':null;
- if(!name)return items;
- const local=dir+'/assets/'+name,shared='04_PUZZLES/dragonwar1/shared-assets/'+(number==='061'?'dug_sand_pit.png':name);
- if(existsSync(root+local))throw Error('duplicate shared asset: '+local);
- const member=file(shared);
- // Preserve directory traversal ordering at the original asset's virtual position.
- const at=items.findIndex(f=>f.path>local);
- items.splice(at<0?items.length:at,0,member);
- return items;
+ const dir=`04_PUZZLES/dragonwar1/${number}`,items=walkAssets(dir),virtual=new Map();
+ for(const [name,dest] of Object.entries(sharedAssetAliases[number]??{})){
+  const local=dir+'/assets/'+name,shared='04_PUZZLES/dragonwar1/shared-assets/'+dest;
+  if(existsSync(root+local))throw Error('duplicate shared asset: '+local);
+  virtual.set(shared,local);items.push(file(shared));
+ }
+ return items.sort((a,b)=>compareAssetPath(virtual.get(a.path)??a.path,virtual.get(b.path)??b.path));
 }
 const ledger=JSON.parse(readFileSync(root+'04_PUZZLES/PUZZLE_REGISTRY.json','utf8'));
 const packages=[];
