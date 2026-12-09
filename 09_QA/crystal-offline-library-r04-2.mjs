@@ -5,10 +5,10 @@ import {storageEnough,offlinePercent} from '../03_APPLICATION/ui/offline-library
 const root=new URL('../',import.meta.url),inventory=JSON.parse(readFileSync(new URL('04_PUZZLES/PACKAGE_MANIFESTS.json',root),'utf8'));
 const ctx=vm.createContext({URL,Set,self:{registration:{scope:'https://q3ssem.github.io/Dabt/'},addEventListener(){}}});
 vm.runInContext(readFileSync(new URL('sw.js',root),'utf8')+'\nthis.lib=libraryPlan;this.snap=librarySnapshot;this.batch=selectLibraryBatch;this.content=contentURL;',ctx);
-const plan=ctx.lib(inventory);assert.equal(plan.packages,77);assert.equal(plan.files.length,1593);// Exact size is derived independently from pinned members and verified by crystal-polish-integrity.
+const plan=ctx.lib(inventory);assert.equal(plan.packages,77);assert.equal(plan.files.length,1592);// Exact size is derived independently from pinned members and verified by crystal-polish-integrity.
 const unique=new Map();for(const p of inventory.packages.filter(p=>p.active&&p.visibility==='normal'))for(const f of [...p.code,...p.assets]){const old=unique.get(f.path);if(old)assert.deepEqual(old,f);else unique.set(f.path,f);}
 assert.equal(plan.bytes,[...unique.values()].reduce((s,f)=>s+f.bytes,0));
-assert.equal(plan.bytes,127080575); // Fusion R10: three verified in-place art replacements; exact offline inventory.
+assert.equal(plan.bytes,126946739); // Fusion R11: exact inventory after journal replacement and shared excavation sprite.
 assert.equal(new Set(plan.files.map(f=>f.path)).size,plan.files.length);
 const keys=new Set(),scope='https://q3ssem.github.io/Dabt/';let n=0,ready=0;
 for(;;){const s=ctx.snap(plan,keys);assert.equal(s.readyFiles,ready);if(!s.missing.length){assert.equal(s.readyBytes,plan.bytes);break}

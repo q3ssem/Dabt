@@ -16,9 +16,10 @@ function walkAssets(dir){const out=[];for(const n of readdirSync(root+dir).sort(
 const sharedWardNumbers=new Set(['026','028','032','058']);
 function packageAssets(number){
  const dir=`04_PUZZLES/dragonwar1/${number}`,items=walkAssets(dir);
- if(!sharedWardNumbers.has(number))return items;
- const local=dir+'/assets/ward_full.png',shared='04_PUZZLES/dragonwar1/shared-assets/ward_full.png';
- if(existsSync(root+local))throw Error('duplicate Ward portrait: '+local);
+ const name=sharedWardNumbers.has(number)?'ward_full.png':number==='059'?'dug_sand_pit.png':number==='061'?'dug_pit.png':null;
+ if(!name)return items;
+ const local=dir+'/assets/'+name,shared='04_PUZZLES/dragonwar1/shared-assets/'+(number==='061'?'dug_sand_pit.png':name);
+ if(existsSync(root+local))throw Error('duplicate shared asset: '+local);
  const member=file(shared);
  // Preserve directory traversal ordering at the original asset's virtual position.
  const at=items.findIndex(f=>f.path>local);
