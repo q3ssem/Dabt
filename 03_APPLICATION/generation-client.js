@@ -131,5 +131,12 @@ export function createGenerationClient({win=window,isSafe=()=>true,onChange=()=>
  }
  // Read-only view for diagnostics and automated acceptance (no player data).
  try{Object.defineProperty(win,'mindlabGeneration',{value:Object.freeze({status:()=>({...status,trace:trace.slice()})}),configurable:true})}catch{}
- return {start,apply:reason=>apply(reason??'user'),setPlaying,diagnostics,status:()=>({...status}),hideOverlay};
+ // G1.7: scoped emergency recovery — re-verify and refill this generation's files, then reload.
+ async function repair(){
+  const w=sw?.controller;if(!w)return {status:'uncontrolled'};
+  const res=await request(w,{type:'generation-repair'},180000);mark('repair:'+res.status);
+  if(res.status==='ok')win.location.reload();
+  return res;
+ }
+ return {start,apply:reason=>apply(reason??'user'),setPlaying,diagnostics,repair,status:()=>({...status}),hideOverlay};
 }

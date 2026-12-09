@@ -18,7 +18,7 @@
 // Ownership. Which window uses which generation is kept in Cache Storage (not in worker memory), so a
 // suspended app or a terminated worker never loses it. A generation's caches are deleted only when no
 // living window depends on them. Player data (localStorage) is never touched.
-const BUILD_ID='b9bf5eaccb5786bd7f11757e29a1cc244aebc4f1a9dacb6d3321294778c71c02';
+const BUILD_ID='a142c1eb12ad1aa2c375feb4d31bdf9d5b227cf42687d3b5c48d9ace81fb5eca';
 const LAYOUT='g1';
 const SCOPE=new URL(self.registration.scope);
 const CACHE_PREFIX='mindlab6-sw-scope:'+encodeURIComponent(SCOPE.pathname)+':';
@@ -627,6 +627,16 @@ self.addEventListener('message',e=>{
    // still handling an event from a window of the previous worker.
    setTimeout(()=>{self.skipWaiting()},50);
   })().catch(()=>reply({status:'unavailable'})));return;
+ }
+ // G1.7 Emergency recovery, scoped: re-verify and refill this worker's own generation (idempotent
+ // install). Never touches player data, other generations in use, or unrelated caches.
+ if(data?.type==='generation-repair'){
+  if(!port)return;
+  if(!fromOwnWindow(e)||e.source.visibilityState!=='visible'){reply({status:'refused'});return}
+  if(storageJob||autoJob||manualJob){reply({status:'busy'});return}
+  storageJob=(async()=>{const n=await caches.open(VERSION);await n.delete(COMPLETE);contexts.delete(BUILD_ID);await install();return {status:'ok',worker:BUILD_ID}})()
+   .then(reply,err=>reply({status:'failed',reason:String(err?.message??err).slice(0,120)})).finally(()=>{storageJob=null});
+  e.waitUntil(storageJob);return;
  }
  if(data?.type==='generation-diagnostics'){if(!port)return;e.waitUntil(diagnostics().then(reply,()=>reply({status:'unavailable'})));return}
  // Explicit owner download is paged by the visible app. A closed/suspended page

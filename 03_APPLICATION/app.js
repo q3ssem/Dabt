@@ -65,10 +65,11 @@ function renderUpdateSettings(){
  const title=el('h3','','التحديثات'),state=el('p','notice','');state.setAttribute('role','status');
  const now=button('تحديث الآن','cr-text-action',async()=>{now.disabled=true;state.textContent='جارٍ تطبيق التحديث…';const r=await generation.apply('user');if(r.status!=='activating'){now.disabled=false;paint()}});
  const exportDiag=button('تصدير بيانات التشخيص','cr-text-action',async()=>{exportDiag.disabled=true;try{const d=await generation.diagnostics();const blob=new Blob([JSON.stringify(d,null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='mindlab-diagnostics-'+new Date().toISOString().slice(0,19).replace(/[:T]/g,'-')+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);state.textContent='صُدّر ملف التشخيص. لا يحتوي تقدمك أو إعداداتك أو أي بيانات شخصية.'}catch{state.textContent='تعذر تصدير التشخيص.'}exportDiag.disabled=false});
+ const repair=button('إصلاح ملفات التطبيق','cr-text-action',async()=>{repair.disabled=true;state.textContent='جارٍ التحقق من ملفات التطبيق وإعادة تنزيل التالف منها… تقدمك محفوظ ولن يُمس.';const r=await generation.repair();if(r.status!=='ok'){repair.disabled=false;state.textContent=r.status==='busy'?'يوجد تنزيل جارٍ. أعد المحاولة بعد انتهائه.':'تعذر الإصلاح الآن. تحقق من الاتصال ثم أعد المحاولة.'}});
  const version=el('p','notice','');
  const paint=()=>{const st=generation.status();now.hidden=!st.updateReady;version.textContent=st.worker?'رقم النسخة: '+st.worker.slice(0,8):'';state.textContent=st.blocked?'التحديث جاهز، لكن توجد نافذة أخرى في جلسة لعب. أنهِ اللعب فيها ثم أعد المحاولة.':st.updateReady?'تحديث جاهز. سيُطبّق تلقائيًا عند الخروج من التطبيق، أو الآن.':st.mode==='legacy'?'يكتمل التحديث عند إعادة فتح التطبيق.':'التطبيق محدّث.'};
  box.addEventListener('cr-generation',paint);paint();
- box.append(title,state,now,version,exportDiag);screen.append(box);
+ box.append(title,state,now,version,exportDiag,repair);screen.append(box);
 }
 function showUpdateNotice(){if(!updateReady||screen.querySelector('[data-cr-update]'))return;const n=el('div','cr-update-notice');n.dataset.crUpdate='1';n.append(el('span','','تحديث جاهز للتطبيق.'),button('تحديث الآن','cr-text-action',()=>location.reload()));screen.prepend(n)}
 window.mindlabLiquidDiagnostics=Object.freeze({summary:()=>motionSummary(motion.samples()),openFailures:()=>openFailures.map(x=>({...x}))});
