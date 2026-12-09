@@ -1,0 +1,873 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-09",
+  "title": "CARBON I DEEP RECONCILIATION R02",
+  "baseline": "7d53eeea683ce64b8b6c87b760238ff3b7edd685",
+  "sources": {
+    "rebirth": "a1fc170b804361f1ac84f02a0c9660857a271b73",
+    "neurogenesis": "61c2fcd5e9705365b4fab2ef7aba2b82ea7a421a",
+    "neurogenesisMergeBase": "6b8da0f37a112cbd2465b21972be2c7dab74a489"
+  },
+  "status": "RECONCILIATION_ONLY_NO_RUNTIME_CHANGES",
+  "counts": {
+    "rebirth": {
+      "KEEP_CURRENT_CANDIDATE": 19,
+      "EXACT_BYTES_ALREADY_PRESENT": 27,
+      "SEMANTIC_REVIEW_REQUIRED": 13
+    },
+    "ng": {
+      "DIVERGED": 11,
+      "NEW_SOURCE_FILE": 5,
+      "CLEAN_SOURCE_DELTA": 1
+    }
+  },
+  "rebirth": [
+    {
+      "n": "033",
+      "source": "legacy-rebirth/overlays/r13-1/033/view.mjs",
+      "sourceBlob": "9ada013fd529eaed54861668f812931eae64bbae",
+      "target": "04_PUZZLES/dragonwar1/033/view.mjs",
+      "targetBlob": "85aa75ac63213f6b772a5bea599d803ad2d5035f",
+      "status": "KEEP_CURRENT_CANDIDATE",
+      "reason": "primary pointer and placement motion cleanup",
+      "gate": "G4/G5_PROTECT",
+      "runtimeAdopted": false
+    },
+    {
+      "n": "034",
+      "source": "legacy-rebirth/overlays/r13-1/034/view.mjs",
+      "sourceBlob": "c0b602cac4eb95c5b1bfe4896a0d1ad131c22fa7",
+      "target": "04_PUZZLES/dragonwar1/034/view.mjs",
+      "targetBlob": "c0b602cac4eb95c5b1bfe4896a0d1ad131c22fa7",
+      "status": "EXACT_BYTES_ALREADY_PRESENT",
+      "reason": "Exact Git blob; do not import duplicate.",
+      "gate": "NO_CHANGE",
+      "runtimeAdopted": true
+    },
+    {
+      "n": "035",
+      "source": "legacy-rebirth/overlays/r13-1/035/view.mjs",
+      "sourceBlob": "977dad659c84651fde274e82d62b68d8aeba98b6",
+      "target": "04_PUZZLES/dragonwar1/035/view.mjs",
+      "targetBlob": "289acc84214812ae7b9c690b8c5213c8cf00f92b",
+      "status": "KEEP_CURRENT_CANDIDATE",
+      "reason": "continuous signed clock angles and reset/restore",
+      "gate": "G4/G5_PROTECT",
+      "runtimeAdopted": false
+    },
+    {
+      "n": "036",
+      "source": "legacy-rebirth/overlays/r13-1/036/authored-view.js",
+      "sourceBlob": "02630434c20307f37988ac3881fa768d6f0c7a4b",
+      "target": "04_PUZZLES/dragonwar1/036/authored-view.js",
+      "targetBlob": "02630434c20307f37988ac3881fa768d6f0c7a4b",
+      "status": "EXACT_BYTES_ALREADY_PRESENT",
+      "reason": "Exact Git blob; do not import duplicate.",
+      "gate": "NO_CHANGE",
+      "runtimeAdopted": true
+    },
+    {
+      "n": "036",
+      "source": "legacy-rebirth/overlays/r13-1/036/view.mjs",
+      "sourceBlob": "6b45e19229fa50ecd190989e8c7b3ed27de1ca50",
+      "target": "04_PUZZLES/dragonwar1/036/view.mjs",
+      "targetBlob": "6b45e19229fa50ecd190989e8c7b3ed27de1ca50",
+      "status": "EXACT_BYTES_ALREADY_PRESENT",
+      "reason": "Exact Git blob; do not import duplicate.",
+      "gate": "NO_CHANGE",
+      "runtimeAdopted": true
+    },
+    {
+      "n": "037",
+      "source": "legacy-rebirth/overlays/r13-1/037/authored-view.js",
+      "sourceBlob": "957401356eac89f4b11773225e94db9f063b7ace",
+      "target": "04_PUZZLES/dragonwar1/037/authored-view.js",
+      "targetBlob": "957401356eac89f4b11773225e94db9f063b7ace",
+      "status": "EXACT_BYTES_ALREADY_PRESENT",
+      "reason": "Exact Git blob; do not import duplicate.",
+      "gate": "NO_CHANGE",
+      "runtimeAdopted": true
+    },
+    {
+      "n": "039",
+      "source": "legacy-rebirth/overlays/r13-2/039/style.css",
+      "sourceBlob": "8e75119d99e985e329d6411d6f754497516a29a5",
+      "target": "04_PUZZLES/dragonwar1/039/style.css",
+      "targetBlob": "229aafc151774ee977825574c1a7f51a414b57b3",
+      "status": "KEEP_CURRENT_CANDIDATE",
+      "reason": "shared Tajawal fonts; old overlay references removed duplicates",
+      "gate": "G4/G5_PROTECT",
+      "runtimeAdopted": false
+    },
+    {
+      "n": "039",
+      "source": "legacy-rebirth/overlays/r13-2/039/view.mjs",
+      "sourceBlob": "e828dcc4a2dcaa8794e06eafc6cfae8706864743",
+      "target": "04_PUZZLES/dragonwar1/039/view.mjs",
+      "targetBlob": "e828dcc4a2dcaa8794e06eafc6cfae8706864743",
+      "status": "EXACT_BYTES_ALREADY_PRESENT",
+      "reason": "Exact Git blob; do not import duplicate.",
+      "gate": "NO_CHANGE",
+      "runtimeAdopted": true
+    },
+    {
+      "n": "040",
+      "source": "legacy-rebirth/overlays/r13-2/040/view.mjs",
+      "sourceBlob": "ccc97b4646985942c297dcd980b742d136ae322b",
+      "target": "04_PUZZLES/dragonwar1/040/view.mjs",
+      "targetBlob": "ccc97b4646985942c297dcd980b742d136ae322b",
+      "status": "EXACT_BYTES_ALREADY_PRESENT",
+      "reason": "Exact Git blob; do not import duplicate.",
+      "gate": "NO_CHANGE",
+      "runtimeAdopted": true
+    },
+    {
+      "n": "041",
+      "source": "legacy-rebirth/overlays/r13-2/041/authored-view.js",
+      "sourceBlob": "3cf608f4819d4ac75e08649343bad82c380fc47e",
+      "target": "04_PUZZLES/dragonwar1/041/authored-view.js",
+      "targetBlob": "3cf608f4819d4ac75e08649343bad82c380fc47e",
+      "status": "EXACT_BYTES_ALREADY_PRESENT",
+      "reason": "Exact Git blob; do not import duplicate.",
+      "gate": "NO_CHANGE",
+      "runtimeAdopted": true
+    },
+    {
+      "n": "041",
+      "source": "legacy-rebirth/overlays/r13-2/041/driver.mjs",
+      "sourceBlob": "7946f512cff90c3032b8016ca3e687589f50d577",
+      "target": "04_PUZZLES/dragonwar1/041/driver.mjs",
+      "targetBlob": "7946f512cff90c3032b8016ca3e687589f50d577",
+      "status": "EXACT_BYTES_ALREADY_PRESENT",
+      "reason": "Exact Git blob; do not import duplicate.",
+      "gate": "NO_CHANGE",
+      "runtimeAdopted": true
+    },
+    {
+      "n": "043",
+      "source": "legacy-rebirth/overlays/r13-2/043/authored-view.js",
+      "sourceBlob": "e5d6f087bfa83f2d9e8690f5da3c6cf5dd41cd98",
+      "target": "04_PUZZLES/dragonwar1/043/authored-view.js",
+      "targetBlob": "e5d6f087bfa83f2d9e8690f5da3c6cf5dd41cd98",
+      "status": "EXACT_BYTES_ALREADY_PRESENT",
+      "reason": "Exact Git blob; do not import duplicate.",
+      "gate": "NO_CHANGE",
+      "runtimeAdopted": true
+    },
+    {
+      "n": "043",
+      "source": "legacy-rebirth/overlays/r13-2/043/driver.mjs",
+      "sourceBlob": "2b8f985b422a6f44880ef38801f17862679c305e",
+      "target": "04_PUZZLES/dragonwar1/043/driver.mjs",
+      "targetBlob": "2b8f985b422a6f44880ef38801f17862679c305e",
+      "status": "EXACT_BYTES_ALREADY_PRESENT",
+      "reason": "Exact Git blob; do not import duplicate.",
+      "gate": "NO_CHANGE",
+      "runtimeAdopted": true
+    },
+    {
+      "n": "044",
+      "source": "legacy-rebirth/overlays/r13-2/044/authored-view.js",
+      "sourceBlob": "09d9bf937431c66da82edfc5cb02ae35f2acc979",
+      "target": "04_PUZZLES/dragonwar1/044/authored-view.js",
+      "targetBlob": "09d9bf937431c66da82edfc5cb02ae35f2acc979",
+      "status": "EXACT_BYTES_ALREADY_PRESENT",
+      "reason": "Exact Git blob; do not import duplicate.",
+      "gate": "NO_CHANGE",
+      "runtimeAdopted": true
+    },
+    {
+      "n": "044",
+      "source": "legacy-rebirth/overlays/r13-2/044/driver.mjs",
+      "sourceBlob": "fcc923cdde3fabe3a0e12c3cb39b37fa4c8a4e5b",
+      "target": "04_PUZZLES/dragonwar1/044/driver.mjs",
+      "targetBlob": "fcc923cdde3fabe3a0e12c3cb39b37fa4c8a4e5b",
+      "status": "EXACT_BYTES_ALREADY_PRESENT",
+      "reason": "Exact Git blob; do not import duplicate.",
+      "gate": "NO_CHANGE",
+      "runtimeAdopted": true
+    },
+    {
+      "n": "038",
+      "source": "legacy-rebirth/overlays/r14/038/view.mjs",
+      "sourceBlob": "21185d9841b895e98867e1f1bc165290f07722fb",
+      "target": "04_PUZZLES/dragonwar1/038/view.mjs",
+      "targetBlob": "cc640373ad1c0a4b30b070d012d4272266142246",
+      "status": "SEMANTIC_REVIEW_REQUIRED",
+      "reason": "source guarded style writes absent in current; check optimization without changing rules",
+      "gate": "G4/G6_REVIEW",
+      "runtimeAdopted": false
+    },
+    {
+      "n": "045",
+      "source": "legacy-rebirth/overlays/r14/045/authored-view.js",
+      "sourceBlob": "d50bdf85415e416e09f76bf52cb859d551848ce3",
+      "target": "04_PUZZLES/dragonwar1/045/authored-view.js",
+      "targetBlob": "d50bdf85415e416e09f76bf52cb859d551848ce3",
+      "status": "EXACT_BYTES_ALREADY_PRESENT",
+      "reason": "Exact Git blob; do not import duplicate.",
+      "gate": "NO_CHANGE",
+      "runtimeAdopted": true
+    },
+    {
+      "n": "045",
+      "source": "legacy-rebirth/overlays/r14/045/driver.mjs",
+      "sourceBlob": "189ad63ee8d88a2f7244c7819c7f1589fe0fd184",
+      "target": "04_PUZZLES/dragonwar1/045/driver.mjs",
+      "targetBlob": "189ad63ee8d88a2f7244c7819c7f1589fe0fd184",
+      "status": "EXACT_BYTES_ALREADY_PRESENT",
+      "reason": "Exact Git blob; do not import duplicate.",
+      "gate": "NO_CHANGE",
+      "runtimeAdopted": true
+    },
+    {
+      "n": "046",
+      "source": "legacy-rebirth/overlays/r14/046/authored-view.js",
+      "sourceBlob": "3e225f624865608ce62a7e1b433eb0633c6492f0",
+      "target": "04_PUZZLES/dragonwar1/046/authored-view.js",
+      "targetBlob": "3e225f624865608ce62a7e1b433eb0633c6492f0",
+      "status": "EXACT_BYTES_ALREADY_PRESENT",
+      "reason": "Exact Git blob; do not import duplicate.",
+      "gate": "NO_CHANGE",
+      "runtimeAdopted": true
+    },
+    {
+      "n": "046",
+      "source": "legacy-rebirth/overlays/r14/046/driver.mjs",
+      "sourceBlob": "01edf0697fc6afe6ce86628f4e2cbeaf31e5e7c3",
+      "target": "04_PUZZLES/dragonwar1/046/driver.mjs",
+      "targetBlob": "01edf0697fc6afe6ce86628f4e2cbeaf31e5e7c3",
+      "status": "EXACT_BYTES_ALREADY_PRESENT",
+      "reason": "Exact Git blob; do not import duplicate.",
+      "gate": "NO_CHANGE",
+      "runtimeAdopted": true
+    },
+    {
+      "n": "047",
+      "source": "legacy-rebirth/overlays/r14/047/view.mjs",
+      "sourceBlob": "9db48cafa9d0c616cd4ad77cab054136a65de5ac",
+      "target": "04_PUZZLES/dragonwar1/047/view.mjs",
+      "targetBlob": "c3da9ea4c852bee1cd4fae4613ff989a9ecd9ea8",
+      "status": "KEEP_CURRENT_CANDIDATE",
+      "reason": "scoped source movement animation",
+      "gate": "G4/G5_PROTECT",
+      "runtimeAdopted": false
+    },
+    {
+      "n": "048",
+      "source": "legacy-rebirth/overlays/r14/048/view.mjs",
+      "sourceBlob": "5a768a6bf398929a8f36b30e88dc2fded42902ab",
+      "target": "04_PUZZLES/dragonwar1/048/view.mjs",
+      "targetBlob": "5b8937608a6719fc8f25c029cb7ea31ac61dfa3f",
+      "status": "KEEP_CURRENT_CANDIDATE",
+      "reason": "expert mode, scoped motion",
+      "gate": "G4/G5_PROTECT",
+      "runtimeAdopted": false
+    },
+    {
+      "n": "049",
+      "source": "legacy-rebirth/overlays/r14/049/view.mjs",
+      "sourceBlob": "b4d85e9cadcdc91762ddc95154f770acbfbb5889",
+      "target": "04_PUZZLES/dragonwar1/049/view.mjs",
+      "targetBlob": "74eb14f54dc58f0eea340f92fccc8bc823c65802",
+      "status": "KEEP_CURRENT_CANDIDATE",
+      "reason": "expert mode and active laser layout",
+      "gate": "G4/G5_PROTECT",
+      "runtimeAdopted": false
+    },
+    {
+      "n": "050",
+      "source": "legacy-rebirth/overlays/r14/050/view.mjs",
+      "sourceBlob": "bcb1a52c4c481a1db9551b0f4656d2d27643d009",
+      "target": "04_PUZZLES/dragonwar1/050/view.mjs",
+      "targetBlob": "f5a828dbecce0971e26078ae6fe83e5359f97149",
+      "status": "KEEP_CURRENT_CANDIDATE",
+      "reason": "pointer cancellation, keyboard access and rotation handling",
+      "gate": "G4/G5_PROTECT",
+      "runtimeAdopted": false
+    },
+    {
+      "n": "051",
+      "source": "legacy-rebirth/overlays/r14/051/view.mjs",
+      "sourceBlob": "b7439eb43a184bccbe59f2fd5aa6f32f03f0e64a",
+      "target": "04_PUZZLES/dragonwar1/051/view.mjs",
+      "targetBlob": "b7439eb43a184bccbe59f2fd5aa6f32f03f0e64a",
+      "status": "EXACT_BYTES_ALREADY_PRESENT",
+      "reason": "Exact Git blob; do not import duplicate.",
+      "gate": "NO_CHANGE",
+      "runtimeAdopted": true
+    },
+    {
+      "n": "052",
+      "source": "legacy-rebirth/overlays/r14/052/view.mjs",
+      "sourceBlob": "e1ef9538cf996662f94e105265a46f94f75f7d63",
+      "target": "04_PUZZLES/dragonwar1/052/view.mjs",
+      "targetBlob": "2114619c7c80acbecbe76ef5fbdda5ea8be3e09c",
+      "status": "SEMANTIC_REVIEW_REQUIRED",
+      "reason": "source sail animation absent; check whether current CSS or motion system replaces it before port",
+      "gate": "G4/G6_REVIEW",
+      "runtimeAdopted": false
+    },
+    {
+      "n": "054",
+      "source": "legacy-rebirth/overlays/r14/054/view.mjs",
+      "sourceBlob": "0110b7b01bd1a3be68e185a0d338948c60583641",
+      "target": "04_PUZZLES/dragonwar1/054/view.mjs",
+      "targetBlob": "0110b7b01bd1a3be68e185a0d338948c60583641",
+      "status": "EXACT_BYTES_ALREADY_PRESENT",
+      "reason": "Exact Git blob; do not import duplicate.",
+      "gate": "NO_CHANGE",
+      "runtimeAdopted": true
+    },
+    {
+      "n": "057",
+      "source": "legacy-rebirth/overlays/r14/057/view.mjs",
+      "sourceBlob": "08d6a79aaea241b8279ac0dedf151ad2e7c3ba86",
+      "target": "04_PUZZLES/dragonwar1/057/view.mjs",
+      "targetBlob": "fc1d7016145f75a9efe5073ee76707a9fb35d983",
+      "status": "KEEP_CURRENT_CANDIDATE",
+      "reason": "expert mode and scoped rebuild",
+      "gate": "G4/G5_PROTECT",
+      "runtimeAdopted": false
+    },
+    {
+      "n": "059",
+      "source": "legacy-rebirth/overlays/r15/059/view.mjs",
+      "sourceBlob": "f79ee05c1d6962a00a1c9d4e09b647bb25f837ce",
+      "target": "04_PUZZLES/dragonwar1/059/view.mjs",
+      "targetBlob": "3d24fc22a42d9d664bde126d15a3c8dfd6883415",
+      "status": "KEEP_CURRENT_CANDIDATE",
+      "reason": "shared sand raster and later art/UI changes; keep until detailed acceptance",
+      "gate": "G4/G5_PROTECT",
+      "runtimeAdopted": false
+    },
+    {
+      "n": "060",
+      "source": "legacy-rebirth/overlays/r15/060/view.mjs",
+      "sourceBlob": "c2fdab51bd64d3389dc8953adf2ee73491e338fa",
+      "target": "04_PUZZLES/dragonwar1/060/view.mjs",
+      "targetBlob": "c2fdab51bd64d3389dc8953adf2ee73491e338fa",
+      "status": "EXACT_BYTES_ALREADY_PRESENT",
+      "reason": "Exact Git blob; do not import duplicate.",
+      "gate": "NO_CHANGE",
+      "runtimeAdopted": true
+    },
+    {
+      "n": "061",
+      "source": "legacy-rebirth/overlays/r15/061/view.mjs",
+      "sourceBlob": "0bcde5719872bc5e5b6d1ab7189dd3c127ad23ff",
+      "target": "04_PUZZLES/dragonwar1/061/view.mjs",
+      "targetBlob": "a706667f6ea9cfc50b4216eade8f7717d9613646",
+      "status": "SEMANTIC_REVIEW_REQUIRED",
+      "reason": "one-line presentation delta; exact semantic reconciliation still needed",
+      "gate": "G4/G6_REVIEW",
+      "runtimeAdopted": false
+    },
+    {
+      "n": "068",
+      "source": "legacy-rebirth/overlays/r15/068/authored-view.js",
+      "sourceBlob": "c60b5a0bda2f585f0a17469fc618aea2c3748332",
+      "target": "04_PUZZLES/dragonwar1/068/authored-view.js",
+      "targetBlob": "c60b5a0bda2f585f0a17469fc618aea2c3748332",
+      "status": "EXACT_BYTES_ALREADY_PRESENT",
+      "reason": "Exact Git blob; do not import duplicate.",
+      "gate": "NO_CHANGE",
+      "runtimeAdopted": true
+    },
+    {
+      "n": "068",
+      "source": "legacy-rebirth/overlays/r15/068/driver.mjs",
+      "sourceBlob": "920488c9358e5afd0567bab0924e596d95638679",
+      "target": "04_PUZZLES/dragonwar1/068/driver.mjs",
+      "targetBlob": "920488c9358e5afd0567bab0924e596d95638679",
+      "status": "EXACT_BYTES_ALREADY_PRESENT",
+      "reason": "Exact Git blob; do not import duplicate.",
+      "gate": "NO_CHANGE",
+      "runtimeAdopted": true
+    },
+    {
+      "n": "069",
+      "source": "legacy-rebirth/overlays/r15/069/authored-view.js",
+      "sourceBlob": "facbaec89fe31afc3dc916f209c24e493d60b487",
+      "target": "04_PUZZLES/dragonwar1/069/authored-view.js",
+      "targetBlob": "facbaec89fe31afc3dc916f209c24e493d60b487",
+      "status": "EXACT_BYTES_ALREADY_PRESENT",
+      "reason": "Exact Git blob; do not import duplicate.",
+      "gate": "NO_CHANGE",
+      "runtimeAdopted": true
+    },
+    {
+      "n": "069",
+      "source": "legacy-rebirth/overlays/r15/069/driver.mjs",
+      "sourceBlob": "7b08809f51df39364f5f25955b63b78fcaf2019c",
+      "target": "04_PUZZLES/dragonwar1/069/driver.mjs",
+      "targetBlob": "7b08809f51df39364f5f25955b63b78fcaf2019c",
+      "status": "EXACT_BYTES_ALREADY_PRESENT",
+      "reason": "Exact Git blob; do not import duplicate.",
+      "gate": "NO_CHANGE",
+      "runtimeAdopted": true
+    },
+    {
+      "n": "070",
+      "source": "legacy-rebirth/overlays/r15/070/authored-view.js",
+      "sourceBlob": "e17cef7f16c8565cab5c792be153e823af912b9b",
+      "target": "04_PUZZLES/dragonwar1/070/authored-view.js",
+      "targetBlob": "e17cef7f16c8565cab5c792be153e823af912b9b",
+      "status": "EXACT_BYTES_ALREADY_PRESENT",
+      "reason": "Exact Git blob; do not import duplicate.",
+      "gate": "NO_CHANGE",
+      "runtimeAdopted": true
+    },
+    {
+      "n": "070",
+      "source": "legacy-rebirth/overlays/r15/070/driver.mjs",
+      "sourceBlob": "2a1b6fffb6b6b1c1ba0c42650f994fd159414117",
+      "target": "04_PUZZLES/dragonwar1/070/driver.mjs",
+      "targetBlob": "2a1b6fffb6b6b1c1ba0c42650f994fd159414117",
+      "status": "EXACT_BYTES_ALREADY_PRESENT",
+      "reason": "Exact Git blob; do not import duplicate.",
+      "gate": "NO_CHANGE",
+      "runtimeAdopted": true
+    },
+    {
+      "n": "071",
+      "source": "legacy-rebirth/overlays/r15/071/authored-view.js",
+      "sourceBlob": "07d61832c52bc8abfc3d4f2febf07f7861b9cb6e",
+      "target": "04_PUZZLES/dragonwar1/071/authored-view.js",
+      "targetBlob": "1f466c2ba02b9c1bff158ea95028a7c4c41ece75",
+      "status": "KEEP_CURRENT_CANDIDATE",
+      "reason": "verified offline asset resolver, failed image recovery, pressed accessibility",
+      "gate": "G4/G5_PROTECT",
+      "runtimeAdopted": false
+    },
+    {
+      "n": "071",
+      "source": "legacy-rebirth/overlays/r15/071/driver.mjs",
+      "sourceBlob": "0303de18b7f6bd2ce5c8f99fda9b4fb25bb5284e",
+      "target": "04_PUZZLES/dragonwar1/071/driver.mjs",
+      "targetBlob": "6bbdfed4f8c9cd3441e9bc197b16f5f3bdc974b6",
+      "status": "KEEP_CURRENT_CANDIDATE",
+      "reason": "verified offline asset resolver, failed image recovery, pressed accessibility",
+      "gate": "G4/G5_PROTECT",
+      "runtimeAdopted": false
+    },
+    {
+      "n": "072",
+      "source": "legacy-rebirth/overlays/r15/072/view.mjs",
+      "sourceBlob": "4d7f43c5de03ef707fc453b206977abf94b83b5c",
+      "target": "04_PUZZLES/dragonwar1/072/view.mjs",
+      "targetBlob": "9d75e274bf64ba95f90585bc9dd85d28de66900d",
+      "status": "KEEP_CURRENT_CANDIDATE",
+      "reason": "dynamic grid and distance-based visual glide",
+      "gate": "G4/G5_PROTECT",
+      "runtimeAdopted": false
+    },
+    {
+      "n": "074",
+      "source": "legacy-rebirth/overlays/r15/074/view.mjs",
+      "sourceBlob": "94f50672338b917c3eb88293dd08a01376835327",
+      "target": "04_PUZZLES/dragonwar1/074/view.mjs",
+      "targetBlob": "75fd0f66aafa82d8d2457c9198998664db1d33a6",
+      "status": "KEEP_CURRENT_CANDIDATE",
+      "reason": "continuous ring pull/undo angles",
+      "gate": "G4/G5_PROTECT",
+      "runtimeAdopted": false
+    },
+    {
+      "n": "078",
+      "source": "legacy-rebirth/overlays/r15/078/view.mjs",
+      "sourceBlob": "06b6d12dfdfb00a60c56e2693db3b01b3a484f98",
+      "target": "04_PUZZLES/dragonwar1/078/view.mjs",
+      "targetBlob": "85947de088e7bff9ac99c435e851425c2b4d8187",
+      "status": "KEEP_CURRENT_CANDIDATE",
+      "reason": "expert mode and active level mapping",
+      "gate": "G4/G5_PROTECT",
+      "runtimeAdopted": false
+    },
+    {
+      "n": "063",
+      "source": "legacy-rebirth/overlays/r16/063/view.mjs",
+      "sourceBlob": "ba8b55c8d90db7400c09b2ebbf33c1f0252d5439",
+      "target": "04_PUZZLES/dragonwar1/063/view.mjs",
+      "targetBlob": "f797456ab0c4e9530a079fcb3687e46561d01b59",
+      "status": "SEMANTIC_REVIEW_REQUIRED",
+      "reason": "source incremental DOM assembly vs current full redraw; assess G6",
+      "gate": "G4/G6_REVIEW",
+      "runtimeAdopted": false
+    },
+    {
+      "n": "064",
+      "source": "legacy-rebirth/overlays/r16/064/view.mjs",
+      "sourceBlob": "890fc7b8265c2556ce28a60bde1e2d5ebc81dfad",
+      "target": "04_PUZZLES/dragonwar1/064/view.mjs",
+      "targetBlob": "3f4f97b2ed57858aabae695a439905e822b601e4",
+      "status": "SEMANTIC_REVIEW_REQUIRED",
+      "reason": "source stable rotors, focus and won-state accessibility vs current redraw; assess G6/G4",
+      "gate": "G4/G6_REVIEW",
+      "runtimeAdopted": false
+    },
+    {
+      "n": "065",
+      "source": "legacy-rebirth/overlays/r16/065/view.mjs",
+      "sourceBlob": "f8895cb1d28db13b8d3af7253b1c6facbd6928f4",
+      "target": "04_PUZZLES/dragonwar1/065/view.mjs",
+      "targetBlob": "91527d0f5af9d2a57263533d80fd2e54a638a6a0",
+      "status": "SEMANTIC_REVIEW_REQUIRED",
+      "reason": "source incremental DOM and aria state vs current redraw; assess G6",
+      "gate": "G4/G6_REVIEW",
+      "runtimeAdopted": false
+    },
+    {
+      "n": "079",
+      "source": "legacy-rebirth/overlays/r16/079/view.mjs",
+      "sourceBlob": "1c242d946f8abe4ada4dfb0f550e2912d2f5db4e",
+      "target": "04_PUZZLES/dragonwar1/079/view.mjs",
+      "targetBlob": "1c242d946f8abe4ada4dfb0f550e2912d2f5db4e",
+      "status": "EXACT_BYTES_ALREADY_PRESENT",
+      "reason": "Exact Git blob; do not import duplicate.",
+      "gate": "NO_CHANGE",
+      "runtimeAdopted": true
+    },
+    {
+      "n": "080",
+      "source": "legacy-rebirth/overlays/r16/080/view.mjs",
+      "sourceBlob": "e523c3354ec8f9939ff8b22f71419e55911dd549",
+      "target": "04_PUZZLES/dragonwar1/080/view.mjs",
+      "targetBlob": "38e6dae6163addfd3107ed1b39494ed9c5733291",
+      "status": "KEEP_CURRENT_CANDIDATE",
+      "reason": "committed engine-trace trajectory, cancellation",
+      "gate": "G4/G5_PROTECT",
+      "runtimeAdopted": false
+    },
+    {
+      "n": "081",
+      "source": "legacy-rebirth/overlays/r16/081/view.mjs",
+      "sourceBlob": "5286a9b9818bf290230a9925d2f8d59284bd243c",
+      "target": "04_PUZZLES/dragonwar1/081/view.mjs",
+      "targetBlob": "09f41507baacd65536e959b44ff75d701fbce870",
+      "status": "KEEP_CURRENT_CANDIDATE",
+      "reason": "one canonical string raster, motion-safe pluck feedback",
+      "gate": "G4/G5_PROTECT",
+      "runtimeAdopted": false
+    },
+    {
+      "n": "082",
+      "source": "legacy-rebirth/overlays/r16/082/view.mjs",
+      "sourceBlob": "b38de1abed361711e79a64bbd40ca647607470ea",
+      "target": "04_PUZZLES/dragonwar1/082/view.mjs",
+      "targetBlob": "c9f95489a643f836b88f2e9dabc0b453ed19dca7",
+      "status": "KEEP_CURRENT_CANDIDATE",
+      "reason": "expert mode and accessible challenge selection",
+      "gate": "G4/G5_PROTECT",
+      "runtimeAdopted": false
+    },
+    {
+      "n": "083",
+      "source": "legacy-rebirth/overlays/r16/083/view.mjs",
+      "sourceBlob": "c37c6f70f51cf00c29ffa49b9ef3f81ca99a72f3",
+      "target": "04_PUZZLES/dragonwar1/083/view.mjs",
+      "targetBlob": "8044dbacd4657da931e1c6d707a77f3631329d67",
+      "status": "KEEP_CURRENT_CANDIDATE",
+      "reason": "expert mode and current level mapping",
+      "gate": "G4/G5_PROTECT",
+      "runtimeAdopted": false
+    },
+    {
+      "n": "084",
+      "source": "legacy-rebirth/overlays/r16/084/view.mjs",
+      "sourceBlob": "b132cb0f111d3635dc9f51471e7dad4032c9ca43",
+      "target": "04_PUZZLES/dragonwar1/084/view.mjs",
+      "targetBlob": "b132cb0f111d3635dc9f51471e7dad4032c9ca43",
+      "status": "EXACT_BYTES_ALREADY_PRESENT",
+      "reason": "Exact Git blob; do not import duplicate.",
+      "gate": "NO_CHANGE",
+      "runtimeAdopted": true
+    },
+    {
+      "n": "086",
+      "source": "legacy-rebirth/overlays/r16/086/view.mjs",
+      "sourceBlob": "14064e587526bddea5a4a35d06b4d428f35eb5d8",
+      "target": "04_PUZZLES/dragonwar1/086/view.mjs",
+      "targetBlob": "f28b6ac8eac097b3643631462ea1d1e1904de6c7",
+      "status": "KEEP_CURRENT_CANDIDATE",
+      "reason": "expert mode and dynamic clue labels",
+      "gate": "G4/G5_PROTECT",
+      "runtimeAdopted": false
+    },
+    {
+      "n": "066",
+      "source": "legacy-rebirth/overlays/r17/066/authored-view.js",
+      "sourceBlob": "5651fc9f57829d3c2801fe69db02e5d35be38c84",
+      "target": "04_PUZZLES/dragonwar1/066/authored-view.js",
+      "targetBlob": "b365b6a8eefed1c196662637250d92479651d262",
+      "status": "SEMANTIC_REVIEW_REQUIRED",
+      "reason": "current shared notice-board driver; source incremental render candidate; preserve secret/archive policy",
+      "gate": "G4/G6_REVIEW",
+      "runtimeAdopted": false
+    },
+    {
+      "n": "066",
+      "source": "legacy-rebirth/overlays/r17/066/driver.mjs",
+      "sourceBlob": "71bdadd9db6e4dd6e2db5e3cbd2ca1b758dc23a8",
+      "target": "04_PUZZLES/dragonwar1/066/driver.mjs",
+      "targetBlob": "518fee6ff45472734ba59e4cd182f57b316ef143",
+      "status": "SEMANTIC_REVIEW_REQUIRED",
+      "reason": "current shared notice-board driver; source incremental render candidate; preserve secret/archive policy",
+      "gate": "G4/G6_REVIEW",
+      "runtimeAdopted": false
+    },
+    {
+      "n": "067",
+      "source": "legacy-rebirth/overlays/r17/067/authored-view.js",
+      "sourceBlob": "e832fae91c8786c6375542080ebaf886c6cf9332",
+      "target": "04_PUZZLES/dragonwar1/067/authored-view.js",
+      "targetBlob": "adabefa6417d55b58e9410d4196625b0c6fbf643",
+      "status": "SEMANTIC_REVIEW_REQUIRED",
+      "reason": "current shared notice-board driver; source incremental render candidate; preserve secret/archive policy",
+      "gate": "G4/G6_REVIEW",
+      "runtimeAdopted": false
+    },
+    {
+      "n": "067",
+      "source": "legacy-rebirth/overlays/r17/067/driver.mjs",
+      "sourceBlob": "445c7d44c166dab09f47a773f582e70abbee1770",
+      "target": "04_PUZZLES/dragonwar1/067/driver.mjs",
+      "targetBlob": "a9cf4b0f13049fef1a4afebb71de631755b1577b",
+      "status": "SEMANTIC_REVIEW_REQUIRED",
+      "reason": "current shared notice-board driver; source incremental render candidate; preserve secret/archive policy",
+      "gate": "G4/G6_REVIEW",
+      "runtimeAdopted": false
+    },
+    {
+      "n": "073",
+      "source": "legacy-rebirth/overlays/r17/073/view.mjs",
+      "sourceBlob": "b41c1376f7c84575ff414397e849c2e67701435a",
+      "target": "04_PUZZLES/dragonwar1/073/view.mjs",
+      "targetBlob": "8ba69eb0fc6abb8b7d279409eee4c059e4a03a4d",
+      "status": "SEMANTIC_REVIEW_REQUIRED",
+      "reason": "source scoped listeners, active playback cleanup and reset cancellation; verify behavior and PHOENIX/sound contracts",
+      "gate": "G4/G6_REVIEW",
+      "runtimeAdopted": false
+    },
+    {
+      "n": "076",
+      "source": "legacy-rebirth/overlays/r17/076/view.mjs",
+      "sourceBlob": "4f26837e7135c430e60bb482b64acd381149612f",
+      "target": "04_PUZZLES/dragonwar1/076/view.mjs",
+      "targetBlob": "475861b0ff0c3862c567e7533a23a24d3a1f8b3b",
+      "status": "SEMANTIC_REVIEW_REQUIRED",
+      "reason": "source stable tile nodes vs current redraw; assess G6",
+      "gate": "G4/G6_REVIEW",
+      "runtimeAdopted": false
+    },
+    {
+      "n": "085",
+      "source": "legacy-rebirth/overlays/r17/085/view.mjs",
+      "sourceBlob": "a2af83d093bf648f02191555962e18f25ee20ad8",
+      "target": "04_PUZZLES/dragonwar1/085/view.mjs",
+      "targetBlob": "fbbf7417c12c21a44fdefa2f97f6b1861607640a",
+      "status": "SEMANTIC_REVIEW_REQUIRED",
+      "reason": "source stable line nodes and reset gesture cleanup; assess G4/G6",
+      "gate": "G4/G6_REVIEW",
+      "runtimeAdopted": false
+    }
+  ],
+  "neurogenesis": [
+    {
+      "path": ".github/workflows/combined-preview.yml",
+      "baseBlob": "267b92d7ec1069091bb524ea79d37bab59b363e3",
+      "sourceBlob": "c473732f1b4afa86bf6d3f97d81478f77c963d67",
+      "currentBlob": "d8d02e480fdb9d3685a83130c9c6b90b0202dafc",
+      "status": "DIVERGED",
+      "reason": "Adapt test to current PHOENIX explicit Start and generation worker; no automatic workflow import.",
+      "gate": "G3/G4; visual G5",
+      "approval": "PENDING"
+    },
+    {
+      "path": "09_PREVIEW_QA/brain_resume.py",
+      "baseBlob": "bbaf6af3c72d420180991ae446ee9b1249320600",
+      "sourceBlob": "7c769ef22a212dba38182d8fd7733773eb212f15",
+      "currentBlob": "7c2204ed1bdcc5a14bc1eb3ae923fec54cd39d04",
+      "status": "DIVERGED",
+      "reason": "Adapt test to current PHOENIX explicit Start and generation worker; no automatic workflow import.",
+      "gate": "G3/G4; visual G5",
+      "approval": "PENDING"
+    },
+    {
+      "path": "09_PREVIEW_QA/browser.py",
+      "baseBlob": "aa82fbc4b2c54a765725942435aa283eb4581ffa",
+      "sourceBlob": "4e1e331c9bb135584dad1481a0895a89e1ded27f",
+      "currentBlob": "97b2d55f1274459a63777b6e26bfcb1043fe23e5",
+      "status": "DIVERGED",
+      "reason": "Adapt test to current PHOENIX explicit Start and generation worker; no automatic workflow import.",
+      "gate": "G3/G4; visual G5",
+      "approval": "PENDING"
+    },
+    {
+      "path": "09_PREVIEW_QA/ng_sacred.py",
+      "baseBlob": null,
+      "sourceBlob": "324dc07e57285d6bf498dadc05aa9618101f0058",
+      "currentBlob": null,
+      "status": "NEW_SOURCE_FILE",
+      "reason": "Adapt test to current PHOENIX explicit Start and generation worker; no automatic workflow import.",
+      "gate": "G3/G4; visual G5",
+      "approval": "PENDING"
+    },
+    {
+      "path": "NEUROGENESIS/R04/index.html",
+      "baseBlob": "7244a0a1bdd081f3f1b94f3f16e716e2ea41b580",
+      "sourceBlob": "5961edbe844c6bfdaf45b5d4649047b8fc80ee79",
+      "currentBlob": "f750a1102ecd554737d35797ae5f53c1cf63423e",
+      "status": "DIVERGED",
+      "reason": "Visual candidate only; compare to OMEGA W06 and existing RTL/contrast/token contract; HOLD G5.",
+      "gate": "G3/G4; visual G5",
+      "approval": "PENDING"
+    },
+    {
+      "path": "NEUROGENESIS/R04/lab.mjs",
+      "baseBlob": "890f045c60138cab3b95c8e9189d04221f9fc969",
+      "sourceBlob": "359ad8dd668ea69d7065764045224959e347d4ca",
+      "currentBlob": "0ac74c57923d7972fc991e29710776c57b1d23a4",
+      "status": "DIVERGED",
+      "reason": "RC6 initial-art/lifecycle fix overlaps PHOENIX covers, audio, NG17 labels, NG21 motion or NG15 steering. Adapt gate to explicit Start; never create a round behind cover.",
+      "gate": "G3/G4; visual G5",
+      "approval": "PENDING"
+    },
+    {
+      "path": "NEUROGENESIS/WAVE_2/index.html",
+      "baseBlob": "2e24b410bd507c7c7ba848a5e776c1665ee11b48",
+      "sourceBlob": "87226cc485a66c70c86e2d32b7444a7865cf2a5a",
+      "currentBlob": "28781d03be4b5eac9d28bdfdbbbf70f2b39ca990",
+      "status": "DIVERGED",
+      "reason": "Visual candidate only; compare to OMEGA W06 and existing RTL/contrast/token contract; HOLD G5.",
+      "gate": "G3/G4; visual G5",
+      "approval": "PENDING"
+    },
+    {
+      "path": "NEUROGENESIS/WAVE_2/lab.mjs",
+      "baseBlob": "af55ba4e535bebff6e1af06411b0e936c012356a",
+      "sourceBlob": "85c5e89743b9fa1507a3b0b3745eb9cec2ec967d",
+      "currentBlob": "54f6f2913288fcecf05e027e6b02ca87e02643ca",
+      "status": "DIVERGED",
+      "reason": "RC6 initial-art/lifecycle fix overlaps PHOENIX covers, audio, NG17 labels, NG21 motion or NG15 steering. Adapt gate to explicit Start; never create a round behind cover.",
+      "gate": "G3/G4; visual G5",
+      "approval": "PENDING"
+    },
+    {
+      "path": "NEUROGENESIS/WAVE_3/index.html",
+      "baseBlob": "3cdc7d476b70f0a1da56a46535ba1efff280828f",
+      "sourceBlob": "f1f13d5fdbaa327a53c648537054b129ddb91a92",
+      "currentBlob": "eee6b98fffdfe1d8dbb67d1620c9b0680cc23c34",
+      "status": "DIVERGED",
+      "reason": "Visual candidate only; compare to OMEGA W06 and existing RTL/contrast/token contract; HOLD G5.",
+      "gate": "G3/G4; visual G5",
+      "approval": "PENDING"
+    },
+    {
+      "path": "NEUROGENESIS/WAVE_3/lab.mjs",
+      "baseBlob": "3de2c8d3e6b332473a733a992e51ca701092037f",
+      "sourceBlob": "9f618865242ed8a25abdab9ec89329ab97fd7448",
+      "currentBlob": "93782123d47227b3816c5ba021da14ac30080b04",
+      "status": "DIVERGED",
+      "reason": "RC6 initial-art/lifecycle fix overlaps PHOENIX covers, audio, NG17 labels, NG21 motion or NG15 steering. Adapt gate to explicit Start; never create a round behind cover.",
+      "gate": "G3/G4; visual G5",
+      "approval": "PENDING"
+    },
+    {
+      "path": "NEUROGENESIS/art.mjs",
+      "baseBlob": "f019b43b062c89517398f6c9895eabc4073250c0",
+      "sourceBlob": "4267f7f3a84797f886465d82265142be7a9b84f3",
+      "currentBlob": "cccec16842b1465f5048b25d8f90c1f9988fc8eb",
+      "status": "DIVERGED",
+      "reason": "Bound manifest fetch and validate assets; preserve newer flap lifecycle and reduced motion.",
+      "gate": "G3/G4; visual G5",
+      "approval": "PENDING"
+    },
+    {
+      "path": "NEUROGENESIS/fair-resume.mjs",
+      "baseBlob": "ad2bcccc3b7f709001a66e18fe3cb53c20712a8c",
+      "sourceBlob": "c6d2b885712d93b038e62f134606bcbb77f8d826",
+      "currentBlob": "ad2bcccc3b7f709001a66e18fe3cb53c20712a8c",
+      "status": "CLEAN_SOURCE_DELTA",
+      "reason": "Source adds sync() of existing visibility policy; exact base still present, review caller integration.",
+      "gate": "G3/G4; visual G5",
+      "approval": "PENDING"
+    },
+    {
+      "path": "NEUROGENESIS/index.html",
+      "baseBlob": "73b10de6f237c08aeb7707d85c77919b9e0106b4",
+      "sourceBlob": "3f9ba1ba5a13546ba72d41cc1bf64c1a480371c6",
+      "currentBlob": "faa48fdd1e4c27e0151e552afbb3985a7f58ef73",
+      "status": "DIVERGED",
+      "reason": "Visual candidate only; compare to OMEGA W06 and existing RTL/contrast/token contract; HOLD G5.",
+      "gate": "G3/G4; visual G5",
+      "approval": "PENDING"
+    },
+    {
+      "path": "NEUROGENESIS/sacred-index.css",
+      "baseBlob": null,
+      "sourceBlob": "c37c7df06e3628956b0b130146649ce3b4641f3f",
+      "currentBlob": null,
+      "status": "NEW_SOURCE_FILE",
+      "reason": "Visual candidate only; compare to OMEGA W06 and existing RTL/contrast/token contract; HOLD G5.",
+      "gate": "G3/G4; visual G5",
+      "approval": "PENDING"
+    },
+    {
+      "path": "NEUROGENESIS/sacred-lab.css",
+      "baseBlob": null,
+      "sourceBlob": "5fee28ce93759b0ca65f5b91ffb254efd985033e",
+      "currentBlob": null,
+      "status": "NEW_SOURCE_FILE",
+      "reason": "Visual candidate only; compare to OMEGA W06 and existing RTL/contrast/token contract; HOLD G5.",
+      "gate": "G3/G4; visual G5",
+      "approval": "PENDING"
+    },
+    {
+      "path": "NEUROGENESIS_FINAL/SACRED_DIAMOND_R03.md",
+      "baseBlob": null,
+      "sourceBlob": "47909a844c7a0ec936b5cc9e97fe15d0a0102acf",
+      "currentBlob": null,
+      "status": "NEW_SOURCE_FILE",
+      "reason": "Compare evidence; not imported.",
+      "gate": "G3/G4; visual G5",
+      "approval": "PENDING"
+    },
+    {
+      "path": "NEUROGENESIS_FINAL/SACRED_POLISH_R02.json",
+      "baseBlob": null,
+      "sourceBlob": "5d5cda0977ab4d2eab1fb41270a714d08f29ee0d",
+      "currentBlob": null,
+      "status": "NEW_SOURCE_FILE",
+      "reason": "Compare evidence; not imported.",
+      "gate": "G3/G4; visual G5",
+      "approval": "PENDING"
+    }
+  ],
+  "protected": [
+    "CORE VI",
+    "CLEAN MODE",
+    "SaveStore",
+    "055 archive",
+    "Athran 25 lock",
+    "123 Athran assets",
+    "NEUROGENESIS research",
+    "PHOENIX III",
+    "atomic generations",
+    "cloud sync reserved",
+    "main",
+    "G2-G8 locked"
+  ],
+  "evidence": {
+    "g1Run": 48372842192,
+    "g1Head": "7d53eeea683ce64b8b6c87b760238ff3b7edd685",
+    "priorMatrix": "be0ca38b2889d16eba50fcafc4c115775797eedb"
+  },
+  "limitations": [
+    "Git blob equality proves bytes present at proposed path, not that every file is used in runtime or visually certified.",
+    "Different source and current files were reviewed for candidate disposition, not approved as patches. Specific long-line diffs may require deeper review.",
+    "No new runtime tests or iPhone proof in this documentation-only round.",
+    "NEUROGENESIS visual changes remain G5 hold; no import of old lab files or workflow.",
+    "146 REBIRTH branch file changes include tooling/workflows; these are not 146 engine replacements. Overlay matrix covers 46 groups only."
+  ]
+}
