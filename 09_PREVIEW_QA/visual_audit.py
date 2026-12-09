@@ -532,6 +532,27 @@ with sync_playwright() as p:
   print('SMART_PRELOAD_AUDIT '+json.dumps({'result':result,'cached':cached,'offlineMount':True}))
  finally:
   preload_ctx.close()
+ # R06: independent first-open/repeat-open sample, same document and same engine.
+ # Timing is diagnostic only, not an iPhone performance certification.
+ speed_ctx=browser.new_context(viewport={'width':430,'height':932},device_scale_factor=1,has_touch=True,is_mobile=True)
+ speed_page=speed_ctx.new_page()
+ try:
+  speed_page.goto(url+'03_APPLICATION/index.html#library')
+  speed_page.wait_for_function("!!navigator.serviceWorker.controller && !!window.mindlabLiquidDiagnostics",timeout=45000)
+  speed_page.wait_for_function("document.querySelector('#screen')?.dataset.crPage==='library'")
+  speed_page.evaluate("location.hash='#puzzle/pz_aheart'")
+  speed_page.wait_for_function("window.mindlabLiquidDiagnostics.summary().puzzle?.count===1",timeout=45000)
+  first=speed_page.evaluate("window.mindlabLiquidDiagnostics.summary().puzzle")
+  speed_page.evaluate("location.hash='#library'")
+  expect(speed_page.locator('.puzzle-runtime')).to_have_count(0)
+  speed_page.evaluate("location.hash='#puzzle/pz_aheart'")
+  speed_page.wait_for_function("window.mindlabLiquidDiagnostics.summary().puzzle?.count===2",timeout=45000)
+  both=speed_page.evaluate("window.mindlabLiquidDiagnostics.summary().puzzle")
+  timing={'firstOpenMs':first['p50'],'twoOpenSample':both,'repeatOpenApproxMs':max(0,both['p50']+both['p95']-first['p50']),'physicalDevice':False}
+  (out/'r06-open-timing.json').write_text(json.dumps(timing,indent=2))
+  print('R06_OPEN_TIMING '+json.dumps(timing),flush=True)
+ finally:
+  speed_ctx.close()
  (out/'motion-audit.json').write_text(json.dumps(motion_results,indent=2))
  print('MOTION_AUDIT '+json.dumps(motion_results))
  (out/'performance-audit.json').write_text(json.dumps(performance_results,indent=2))
