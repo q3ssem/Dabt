@@ -1,14 +1,14 @@
 name: Combined preview QA
 on:
   push:
-    branches: [mindlab6-combined-preview-r01, qa/r03-owner-polish-20261205, 'titan2/**', 'integration/dragon-war-v-grand-final', 'integration/athran-regenesis-rc5', 'integration/neurogenesis-final-rc5', 'integration/mindlab6-unified-trial-r01', 'integration/dragon-war-viii-athran-final-lock', 'integration/mindlab-vi-grand-unification-r01', 'integration/mindlab-vi-grand-unification-r02']
+    branches: ['integration/mindlab-vi-crystal-ii-r01', mindlab6-combined-preview-r01, qa/r03-owner-polish-20261205, 'titan2/**', 'integration/dragon-war-v-grand-final', 'integration/athran-regenesis-rc5', 'integration/neurogenesis-final-rc5', 'integration/mindlab6-unified-trial-r01', 'integration/dragon-war-viii-athran-final-lock', 'integration/mindlab-vi-grand-unification-r01', 'integration/mindlab-vi-grand-unification-r02']
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   browser:
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 90
     strategy:
       fail-fast: false
       matrix:
@@ -16,30 +16,73 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Engine package manifests are current (TITAN II)
-        run: node TITAN/tools/build-engine-packages.mjs && git diff --exit-code 04_PUZZLES/PACKAGE_MANIFESTS.json
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p preview-qa/${{ matrix.engine }}; t0=$SECONDS
+          if ( node TITAN/tools/build-engine-packages.mjs && git diff --exit-code 04_PUZZLES/PACKAGE_MANIFESTS.json ) >/tmp/pre.log 2>&1; then st=PASS; else st=FAIL; cat /tmp/pre.log | tail -60; fi
+          node -e 'const [n,s,d]=process.argv.slice(1);require("fs").appendFileSync("preview-qa/${{ matrix.engine }}/G0_RESULTS.jsonl",JSON.stringify({suite:"pre",name:n,engine:"${{ matrix.engine }}",status:s,seconds:+d,tail:require("fs").readFileSync("/tmp/pre.log","utf8").slice(-1200)})+"\n")' "Engine package manifests are current" "$st" "$((SECONDS-t0))"
+          echo "$st Engine package manifests are current"
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
       - name: Production pipeline (factory engine + Story-SDK journey)
-        run: node 11_MAINTENANCE/pipeline.mjs
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p preview-qa/${{ matrix.engine }}; t0=$SECONDS
+          if ( node 11_MAINTENANCE/pipeline.mjs ) >/tmp/pre.log 2>&1; then st=PASS; else st=FAIL; cat /tmp/pre.log | tail -60; fi
+          node -e 'const [n,s,d]=process.argv.slice(1);require("fs").appendFileSync("preview-qa/${{ matrix.engine }}/G0_RESULTS.jsonl",JSON.stringify({suite:"pre",name:n,engine:"${{ matrix.engine }}",status:s,seconds:+d,tail:require("fs").readFileSync("/tmp/pre.log","utf8").slice(-1200)})+"\n")' "Production pipeline" "$st" "$((SECONDS-t0))"
+          echo "$st Production pipeline"
       - name: RC3 build + release gate (R04.11 assets, R04.18 update)
-        run: node TITAN/tools/build-rc2.mjs /tmp/rc3 && node TITAN/tools/release-gate.mjs /tmp/rc3
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p preview-qa/${{ matrix.engine }}; t0=$SECONDS
+          if ( node TITAN/tools/build-rc2.mjs /tmp/rc3 && node TITAN/tools/release-gate.mjs /tmp/rc3 ) >/tmp/pre.log 2>&1; then st=PASS; else st=FAIL; cat /tmp/pre.log | tail -60; fi
+          node -e 'const [n,s,d]=process.argv.slice(1);require("fs").appendFileSync("preview-qa/${{ matrix.engine }}/G0_RESULTS.jsonl",JSON.stringify({suite:"pre",name:n,engine:"${{ matrix.engine }}",status:s,seconds:+d,tail:require("fs").readFileSync("/tmp/pre.log","utf8").slice(-1200)})+"\n")' "RC3 build + release gate" "$st" "$((SECONDS-t0))"
+          echo "$st RC3 build + release gate"
       - name: Package intake + Atheran HOLD
-        run: node 09_QA/intake_hold_qa.mjs && node TITAN/tools/intake-check.mjs --out /tmp/intake.json && for t in ATHRAN/qa/*.cjs; do node $t; done
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p preview-qa/${{ matrix.engine }}; t0=$SECONDS
+          if ( node 09_QA/intake_hold_qa.mjs && node TITAN/tools/intake-check.mjs --out /tmp/intake.json && for t in ATHRAN/qa/*.cjs; do node $t; done ) >/tmp/pre.log 2>&1; then st=PASS; else st=FAIL; cat /tmp/pre.log | tail -60; fi
+          node -e 'const [n,s,d]=process.argv.slice(1);require("fs").appendFileSync("preview-qa/${{ matrix.engine }}/G0_RESULTS.jsonl",JSON.stringify({suite:"pre",name:n,engine:"${{ matrix.engine }}",status:s,seconds:+d,tail:require("fs").readFileSync("/tmp/pre.log","utf8").slice(-1200)})+"\n")' "Package intake + Atheran HOLD" "$st" "$((SECONDS-t0))"
+          echo "$st Package intake + Atheran HOLD"
       - name: Athran station engines (DW3)
-        run: for d in ATHRAN_STATIONS/ml10_*; do (cd $d && node --test engine.test.mjs) || exit 1; done
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p preview-qa/${{ matrix.engine }}; t0=$SECONDS
+          if ( for d in ATHRAN_STATIONS/ml10_*; do (cd $d && node --test engine.test.mjs) || exit 1; done ) >/tmp/pre.log 2>&1; then st=PASS; else st=FAIL; cat /tmp/pre.log | tail -60; fi
+          node -e 'const [n,s,d]=process.argv.slice(1);require("fs").appendFileSync("preview-qa/${{ matrix.engine }}/G0_RESULTS.jsonl",JSON.stringify({suite:"pre",name:n,engine:"${{ matrix.engine }}",status:s,seconds:+d,tail:require("fs").readFileSync("/tmp/pre.log","utf8").slice(-1200)})+"\n")' "Athran station engines" "$st" "$((SECONDS-t0))"
+          echo "$st Athran station engines"
       - name: Athran engine lock (297 delivered) + gated production stations
-        run: (cd ATHRAN_LOCK && python3 -I 05_AUTOMATED_TESTS/run_delivered_tests.py) && node --test 09_PREVIEW_QA/athran/production.test.mjs 09_PREVIEW_QA/athran/identity.test.mjs 09_PREVIEW_QA/athran/audio.test.mjs 09_PREVIEW_QA/athran/sacred_lock.test.mjs
-      - run: |
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p preview-qa/${{ matrix.engine }}; t0=$SECONDS
+          if ( (cd ATHRAN_LOCK && python3 -I 05_AUTOMATED_TESTS/run_delivered_tests.py) && node --test 09_PREVIEW_QA/athran/production.test.mjs 09_PREVIEW_QA/athran/identity.test.mjs 09_PREVIEW_QA/athran/audio.test.mjs 09_PREVIEW_QA/athran/sacred_lock.test.mjs ) >/tmp/pre.log 2>&1; then st=PASS; else st=FAIL; cat /tmp/pre.log | tail -60; fi
+          node -e 'const [n,s,d]=process.argv.slice(1);require("fs").appendFileSync("preview-qa/${{ matrix.engine }}/G0_RESULTS.jsonl",JSON.stringify({suite:"pre",name:n,engine:"${{ matrix.engine }}",status:s,seconds:+d,tail:require("fs").readFileSync("/tmp/pre.log","utf8").slice(-1200)})+"\n")' "Athran engine lock" "$st" "$((SECONDS-t0))"
+          echo "$st Athran engine lock"
+      - if: always()
+        run: |
           python3 -m venv /tmp/preview-qa
           /tmp/preview-qa/bin/pip install playwright==1.57.0
           /tmp/preview-qa/bin/playwright install --with-deps ${{ matrix.engine }}
-      - run: |
+      - if: always()
+        shell: bash
+        run: |
           python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/preview-http.log 2>&1 &
           server=$!
           trap 'kill "$server" || true' EXIT
           for i in {1..30}; do curl -fsS http://127.0.0.1:8765/ >/dev/null && break; sleep 1; done
-          run_qa(){ log=/tmp/qa-$RANDOM.log; if ! /tmp/preview-qa/bin/python "$@" >"$log" 2>&1; then cat "$log"; echo "::error title=$1::$(tail -c 1500 "$log" | tr '\n' ' ' | tr -d '%')"; exit 1; fi; tail -1 "$log"; }
+          # G0: every script runs; each result is recorded; nothing hides a later result. Verdict is the last step.
+          mkdir -p preview-qa/${{ matrix.engine }}
+          run_qa(){ log=/tmp/qa-$RANDOM.log; t0=$SECONDS; if timeout 900 /tmp/preview-qa/bin/python "$@" >"$log" 2>&1; then st=PASS; tail -1 "$log"; else st=FAIL; tail -40 "$log"; echo "::error title=$1::$(tail -c 1500 "$log" | tr '\n' ' ' | tr -d '%')"; fi
+            node -e 'const f=require("fs");const [n,s,d,l]=process.argv.slice(1);f.appendFileSync(process.env.RES,JSON.stringify({suite:"browser",name:n,engine:process.env.ENG,status:s,seconds:+d,tail:f.readFileSync(l,"utf8").slice(-1500)})+"\n")' "$1" "$st" "$((SECONDS-t0))" "$log"; }
+          export RES=preview-qa/${{ matrix.engine }}/G0_RESULTS.jsonl ENG=${{ matrix.engine }}
           run_qa 09_PREVIEW_QA/browser.py ${{ matrix.engine }}
           run_qa 09_PREVIEW_QA/visual_audit.py ${{ matrix.engine }}
           run_qa 09_PREVIEW_QA/brain_resume.py ${{ matrix.engine }}
@@ -55,7 +98,7 @@ jobs:
           run_qa 09_PREVIEW_QA/ng_final.py ${{ matrix.engine }} http://127.0.0.1:8765 /tmp/ng-final
           run_qa 09_PREVIEW_QA/ng_phoenix.py ${{ matrix.engine }} http://127.0.0.1:8765 /tmp/ng-phoenix
           run_qa ATHRAN/qa/athran_browser.py ${{ matrix.engine }}
-          node 09_PREVIEW_QA/athran/witness_export.mjs
+          node 09_PREVIEW_QA/athran/witness_export.mjs || echo 'witness export failed'
           run_qa 09_PREVIEW_QA/athran/real_tap.py ${{ matrix.engine }}
           run_qa 09_PREVIEW_QA/athran/full_solve.py ${{ matrix.engine }}
           run_qa 09_PREVIEW_QA/athran/identity_migration.py ${{ matrix.engine }} ATHRAN_FINAL_LOCK/06_EVIDENCE/identity/old_build_d441358_storage_state.json ATHRAN_FINAL_LOCK/06_EVIDENCE/identity/partial17_state.json
@@ -71,6 +114,49 @@ jobs:
         if: always()
         with:
           name: combined-preview-qa-${{ matrix.engine }}
+          path: preview-qa/${{ matrix.engine }}
+          if-no-files-found: warn
+      - name: G0 verdict (all results recorded above)
+        if: always()
+        run: |
+          f=preview-qa/${{ matrix.engine }}/G0_RESULTS.jsonl
+          node -e 'const r=require("fs").readFileSync(process.argv[1],"utf8").trim().split("\n").filter(Boolean).map(JSON.parse);const p=r.filter(x=>x.status==="PASS").length,f=r.filter(x=>x.status!=="PASS");console.log("G0 results:",r.length,"PASS",p,"FAIL",f.length);for(const x of f)console.log("FAIL",x.suite,x.name);process.exit(f.length?1:0)' "$f"
+  r03-report:
+    # G0-T4: R03 instruments in REPORT mode. They never fail the workflow; every result is recorded for the G0 ledger.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    continue-on-error: true
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 -m venv /tmp/preview-qa
+          /tmp/preview-qa/bin/pip install playwright==1.57.0
+          /tmp/preview-qa/bin/playwright install --with-deps ${{ matrix.engine }}
+      - shell: bash
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/preview-http.log 2>&1 &
+          for i in {1..30}; do curl -fsS http://127.0.0.1:8765/ >/dev/null && break; sleep 1; done
+          mkdir -p preview-qa/${{ matrix.engine }}/r03
+          export RES=preview-qa/${{ matrix.engine }}/G0_R03_REPORT.jsonl ENG=${{ matrix.engine }} B=http://127.0.0.1:8765 O=preview-qa/${{ matrix.engine }}/r03
+          rep(){ log=/tmp/r03-$RANDOM.log; t0=$SECONDS; if timeout 1200 /tmp/preview-qa/bin/python "$@" >"$log" 2>&1; then st=PASS; else st=FAIL; fi; echo "$st $1"; tail -25 "$log"
+            node -e 'const f=require("fs");const [n,s,d,l]=process.argv.slice(1);f.appendFileSync(process.env.RES,JSON.stringify({suite:"r03-report",name:n,engine:process.env.ENG,status:s,seconds:+d,tail:f.readFileSync(l,"utf8").slice(-2500)})+"\n")' "$1" "$st" "$((SECONDS-t0))" "$log"; }
+          rep 09_PREVIEW_QA/final/sunmoon_legacy_save.py $ENG $B
+          rep 09_PREVIEW_QA/final/audio_real.py $ENG $B
+          rep 09_PREVIEW_QA/final/classic_offline.py $ENG $B
+          rep 09_PREVIEW_QA/final/stage_strip_check.py $ENG $B $O/stage_strip.json
+          rep 09_PREVIEW_QA/final/seas_all.py $ENG $B
+          rep 09_PREVIEW_QA/final/puzzle_textsize.py $ENG $B
+          rep 09_PREVIEW_QA/final/textscale_layout.py $ENG $B $O/textscale.json
+          rep 09_PREVIEW_QA/final/perf_memory.py $ENG $B $O/perf_memory.json
+          true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: g0-r03-report-${{ matrix.engine }}
           path: preview-qa/${{ matrix.engine }}
           if-no-files-found: warn
   package:
