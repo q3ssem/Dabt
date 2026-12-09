@@ -99,6 +99,9 @@ with tempfile.TemporaryDirectory() as directory:
             OLD_ID, NEW_ID = gen_id(OLD), gen_id(NEW)
             page = new_page(); CONSOLE = []
             page.on('console', lambda m: CONSOLE.append(m.text[:200]) if m.type in ('error', 'warning') else None)
+            NETFAIL = []
+            page.on('requestfailed', lambda r: NETFAIL.append([round(time.time()-T0,1), r.url.split('/Dabt/')[-1][:80], r.failure]))
+            page.on('response', lambda r: NETFAIL.append([round(time.time()-T0,1), r.url.split('/Dabt/')[-1][:80], r.status]) if r.status >= 400 else None)
 
             try:
                 if scenario in ('midplay', 'rollback'):
@@ -215,7 +218,7 @@ with tempfile.TemporaryDirectory() as directory:
                 try:
                     report['diagnostics'] = {'openFailures': page.evaluate("window.mindlabLiquidDiagnostics?.openFailures?.()??[]"),
                                              'generation': page.evaluate("window.mindlabGeneration?.status?.()??null"),
-                                             'screen': page.locator('#screen').inner_text(timeout=2000)[:300], 'errors': errors[-5:], 'console': CONSOLE[-8:]}
+                                             'screen': page.locator('#screen').inner_text(timeout=2000)[:300], 'errors': errors[-5:], 'console': CONSOLE[-8:], 'network': NETFAIL[-12:]}
                     print('DIAG', json.dumps(report['diagnostics'], ensure_ascii=False)[:1500], flush=True)
                 except Exception as d: report['diagnostics'] = str(d)[:200]
                 raise

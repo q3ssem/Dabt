@@ -1,0 +1,77 @@
+name: G1 upgrade acceptance matrix
+# G1.8 — automated acceptance of the atomic update. 20 upgrade cycles per engine with the harness that
+# reproduced WebKit case B (upgrade_r08.py: published R07 -> current, same origin and scope), plus the
+# G1 scenarios, each reported separately. Playwright WebKit is evidence, not a substitute for the iPhone.
+on:
+  push:
+    branches: ['integration/mindlab-vi-crystal-ii-r01']
+    paths: ['sw.js','GENERATION_MANIFEST.json','03_APPLICATION/**','02_CORE/**','09_PREVIEW_QA/upgrade_r08.py','09_PREVIEW_QA/g1_*','.github/workflows/g1-upgrade-matrix.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  upgrade:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+        shard: [1, 2, 3, 4, 5]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright==1.57.0
+      - run: playwright install --with-deps ${{ matrix.engine }}
+      - name: Trees (published R07, next generation G1')
+        shell: bash
+        run: |
+          git worktree add --detach "$RUNNER_TEMP/r07" 4483686930c80893f79a7af5241aa07823ff5d6f
+          bash 09_PREVIEW_QA/g1_make_next.sh "$RUNNER_TEMP/g1next"
+      - name: Upgrade cycles R07 -> G1 (case B harness), 4 per shard
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p g1-results
+          for c in 1 2 3 4; do
+            n=$(( (${{ matrix.shard }}-1)*4 + c )); t0=$SECONDS
+            if timeout 600 python 09_PREVIEW_QA/upgrade_r08.py ${{ matrix.engine }} "$RUNNER_TEMP/r07" > "g1-results/upgrade_r08_$n.log" 2>&1; then st=PASS; else st=FAIL; tail -30 "g1-results/upgrade_r08_$n.log"; fi
+            echo "{\"scenario\":\"r07-to-g1 (upgrade_r08)\",\"engine\":\"${{ matrix.engine }}\",\"cycle\":$n,\"status\":\"$st\",\"seconds\":$((SECONDS-t0))}" >> g1-results/results.jsonl
+            echo "$st cycle $n"
+          done
+      - name: G1 scenarios
+        if: always()
+        shell: bash
+        run: |
+          case ${{ matrix.shard }} in
+            1) list="midplay multiclient";; 2) list="download-fail offline-install";; 3) list="restart quota midplay";;
+            4) list="collect";; 5) list="rollback multiclient";;
+          esac
+          for s in $list; do
+            [ "${{ matrix.engine }}" = webkit ] && { [ $s = restart ] || [ $s = quota ]; } && { echo "{\"scenario\":\"$s\",\"engine\":\"webkit\",\"status\":\"NOT_RUN\",\"reason\":\"Chromium CDP only\"}" >> g1-results/results.jsonl; continue; }
+            old="$GITHUB_WORKSPACE"; new="$RUNNER_TEMP/g1next"
+            [ $s = collect ] && { old="$RUNNER_TEMP/r07"; new="$GITHUB_WORKSPACE"; }
+            [ $s = rollback ] && { old="$RUNNER_TEMP/g1next"; new="$GITHUB_WORKSPACE"; }
+            t0=$SECONDS
+            if timeout 600 python 09_PREVIEW_QA/g1_scenarios.py ${{ matrix.engine }} $s "$old" "$new" "g1-results/$s-${{ matrix.shard }}.json" > "g1-results/$s-${{ matrix.shard }}.log" 2>&1; then st=PASS; else st=FAIL; tail -20 "g1-results/$s-${{ matrix.shard }}.log"; fi
+            echo "{\"scenario\":\"$s\",\"engine\":\"${{ matrix.engine }}\",\"shard\":${{ matrix.shard }},\"status\":\"$st\",\"seconds\":$((SECONDS-t0))}" >> g1-results/results.jsonl
+            echo "$st $s"
+          done
+      - name: Summary
+        if: always()
+        run: cat g1-results/results.jsonl
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: g1-upgrade-${{ matrix.engine }}-${{ matrix.shard }}
+          path: |
+            g1-results/
+            preview-qa/
+          if-no-files-found: warn
