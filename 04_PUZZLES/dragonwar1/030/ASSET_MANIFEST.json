@@ -160,14 +160,14 @@
       "width": 280,
       "height": 208,
       "mode": "RGBA",
-      "bytes": 97307,
+      "bytes": 82755,
       "corners_alpha": [
         0,
         0,
         0,
         0
       ],
-      "sha256": "f6abf707e1835440186608788892c08f2300f57ea3dac7251456609a959b5f24"
+      "sha256": "75ddd2131e94684fd4af47eb5616f5be6ef017fe715fc196fbb02d6214a3b331"
     },
     {
       "path": "lakes/A01_crystal_lake/ice_cracks_overlay.webp",
