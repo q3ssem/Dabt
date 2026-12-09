@@ -91,12 +91,13 @@ export function createVerifiedImporter({baseURL,fetcher=globalThis.fetch.bind(gl
   signal?.throwIfAborted();
   const module=await import(urlOf.get(pkg.entry));
   signal?.throwIfAborted();
-  if(!offline||typeof module.createDriver!=='function')return module;
+  if((!offline&&pkg.id!=='pz_xloot')||typeof module.createDriver!=='function')return module;
   // The adapter receives only this package's pinned resources. No global fetch or
   // DOM monkey-patch; every read is re-verified and bound to the host session signal.
   const assets=new Map(pkg.assets.map(a=>[new URL(a.path,base).href,a]));
   const resource=url=>{const f=assets.get(new URL(url,base).href);if(!f)throw Error('resource outside verified package');return f};
   const verifiedResources=Object.freeze({
+   nativeOffline:offline,
    has:url=>assets.has(new URL(url,base).href),
    async text(url,signal){return new TextDecoder().decode(await bytesOf(resource(url),signal))},
    async url(url,signal){const f=resource(url),mime=ASSET_MIME[f.path.split('.').pop().toLowerCase()];if(!mime)throw Error('unsupported offline asset type');return dataURL(await bytesOf(f,signal),mime,12*1024*1024)}

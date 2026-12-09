@@ -608,6 +608,27 @@ with sync_playwright() as p:
   print('R07_OWNER_FLOW '+json.dumps(evidence),flush=True)
  finally:
   cert.close()
+ # R08.1: deliberately fail normal sack image requests, then require verified
+ # recovery through fetch and actual bitmap decoding, not merely img existence.
+ artctx=browser.new_context(viewport={'width':430,'height':932},device_scale_factor=1,has_touch=True,is_mobile=True,service_workers='block')
+ ap=artctx.new_page()
+ failed_sacks=[]
+ def block_image(route):
+  if route.request.resource_type=='image' and '/071/assets/sack_' in route.request.url and not route.request.url.startswith('data:'):
+   failed_sacks.append(route.request.url);route.abort()
+  else:route.continue_()
+ artctx.route('**/071/assets/sack_*.png',block_image)
+ try:
+  ap.goto(url+'03_APPLICATION/index.html#puzzle/pz_xloot')
+  expect(ap.locator('.puzzle-runtime .bag')).to_have_count(12,timeout=45000)
+  ap.wait_for_function("""()=>{const r=document.querySelector('.puzzle-runtime')?.shadowRoot;return r&&r.querySelectorAll('.sack').length===12&&[...r.querySelectorAll('.sack')].every(x=>x.src.startsWith('data:image/png')&&x.complete&&x.naturalWidth>0)}""",timeout=45000)
+  assert len(failed_sacks)>=6,failed_sacks
+  ap.locator('.puzzle-runtime .bag').first.tap()
+  expect(ap.locator('.puzzle-runtime .bag').first).to_have_attribute('aria-pressed','true')
+  assert ap.locator('.puzzle-runtime .sack').evaluate_all("els=>els.every(e=>e.complete&&e.naturalWidth>0)")
+  ap.screenshot(path=str(out/'r08-071-recovered.png'))
+  print('R08_ART_RECOVERY '+json.dumps({'imagesDecoded':12,'originalFailures':len(failed_sacks),'selectedState':True}),flush=True)
+ finally:artctx.close()
  (out/'motion-audit.json').write_text(json.dumps(motion_results,indent=2))
  print('MOTION_AUDIT '+json.dumps(motion_results))
  (out/'performance-audit.json').write_text(json.dumps(performance_results,indent=2))

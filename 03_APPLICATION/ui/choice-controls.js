@@ -12,10 +12,10 @@ button.ml-choice-chip:focus-visible,.ml-choice-dialog button:focus-visible{outli
 .ml-choice-heading{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-block-end:12px}
 .ml-choice-heading h2{margin:0;font-size:18px;overflow-wrap:anywhere}
 .ml-choice-heading button{min-inline-size:44px;min-block-size:44px;border:1px solid #b9aa91;border-radius:10px;background:transparent;color:inherit;font:inherit}
-.ml-choice-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(120px,100%),1fr));gap:8px}
-.ml-choice-grid button{min-inline-size:44px;min-block-size:48px;padding:8px;border:1px solid #cfc0a7;border-radius:10px;background:transparent;color:inherit;overflow-wrap:anywhere;font:inherit}
-.ml-choice-grid button[aria-pressed=true]{background:#344b41;color:#fff;border-color:#344b41}
-.ml-choice-grid button:disabled{opacity:.48;border-style:dashed}
+.ml-choice-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+.ml-choice-grid button{min-inline-size:44px;min-block-size:48px;padding:10px 8px;border:0;border-bottom:1px solid #cfc0a7;border-radius:0;background:transparent;color:inherit;overflow-wrap:anywhere;font:inherit;text-align:start}
+.ml-choice-grid button[aria-pressed=true]{background:transparent;color:#344b41;font-weight:700;border-color:#344b41}.ml-choice-grid button[aria-pressed=true]::after{content:'✓';float:left}
+.ml-choice-grid button:disabled{opacity:.48}
 `;
 export function optionRows(select){return Array.from(select.options,(o,index)=>({index,label:o.label||o.textContent||o.value,value:o.value,selected:select.selectedIndex===index,disabled:!!(o.disabled||o.parentElement?.tagName==='OPTGROUP'&&o.parentElement.disabled)}));}
 export function chooseOption(select,index){
