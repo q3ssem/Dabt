@@ -47,7 +47,6 @@ const fruitIcon=i=>`<i class=fruit-icon style="background-position:${[0,50,100][
   let lastHint='';scope.listen(feedback,'click',()=>{if(feedback.dataset.kind==='hint'){lastHint='';feedback.textContent='';feedback.dataset.kind=feedback.dataset.phase='interact'}});
   return {
     setState(raw,action,error) {
-      const prior=current?.state;
       current=model.snapshot(raw);
       if(action.type==='reset')chosen=-1;
       for(const animation of game.getAnimations({subtree:true}))animation.cancel();
@@ -56,10 +55,6 @@ const fruitIcon=i=>`<i class=fruit-icon style="background-position:${[0,50,100][
       if(action.type==='hint')lastHint=model.hint(raw);if(action.type==='reset'||current.won)lastHint='';/* ISS-010: a hint stays until the player dismisses it (tap) or resets */
       feedback.textContent=current.won?'أحسنت! اكتمل التحدي.':error||(invalid?'راجع: '+review(current.state,level).join('، '):lastHint);
       feedback.dataset.phase=feedback.dataset.kind=current.won?'success':error||invalid?'error':lastHint?'hint':'interact';
-      if(action.type==='sail'&&prior?.side!==current.state.side&&!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        const boat=game.querySelector('.raft');
-        boat?.animate([{transform:`translateX(${current.state.side ? -42 : 42}px)`},{transform:'translateX(0)'}],{duration:280,easing:'ease-out'});
-      }
     },
     dispose(){for(const animation of game.getAnimations({subtree:true}))animation.cancel();game.replaceChildren();}
   };

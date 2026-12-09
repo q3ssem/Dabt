@@ -171,6 +171,7 @@ export function createAbyssalView({
     machineEl.appendChild(frag);
   }
 
+  const write=(node,key,value)=>{if(node[key]!==value)node[key]=value;};
   function update(snap) {
     if (!built) build();
 
@@ -178,18 +179,18 @@ export function createAbyssalView({
       const lvl = snap.forecast[i];
       const pct = Math.max(0, Math.min(100, (lvl / snap.tankCapacity) * 100));
       const tr = tankRefs[i];
-      tr.fill.style.height = `${pct.toFixed(1)}%`;
-      tr.valEl.textContent = String(lvl);
-      tr.startEl.textContent = `قبل: ${snap.start[i]}`;
+      write(tr.fill.style,'height',`${pct.toFixed(1)}%`);
+      write(tr.valEl,'textContent',String(lvl));
+      write(tr.startEl,'textContent',`قبل: ${snap.start[i]}`);
       tr.root.classList.toggle('is-overflow', lvl < 0 || lvl > snap.tankCapacity);
 
       const vr = valveRefs[i];
-      vr.wheel.style.transform = `rotate(${snap.wheelAngles[i].toFixed(2)}deg)`;
-      vr.btn.dataset.flow=String(snap.rates[i]);
-      vr.btn.style.setProperty('--flow-glow',String(snap.rates[i]/Math.max(1,snap.maxRate??6)));
+      write(vr.wheel.style,'transform',`rotate(${snap.wheelAngles[i].toFixed(2)}deg)`);
+      write(vr.btn.dataset,'flow',String(snap.rates[i]));
+      const glow=String(snap.rates[i]/Math.max(1,snap.maxRate??6));if(vr.btn.style.getPropertyValue('--flow-glow')!==glow)vr.btn.style.setProperty('--flow-glow',glow);
       if(lastAngles&&lastAngles[i]!==snap.wheelAngles[i]&&!snap.isSolved){for(const a of vr.rateEl.getAnimations())a.cancel();if(!doc.hidden&&!doc.defaultView.matchMedia('(prefers-reduced-motion: reduce)').matches&&doc.documentElement.dataset.motion!=='reduce'&&typeof vr.rateEl.animate==='function')vr.rateEl.animate([{opacity:.68},{opacity:1}],{duration:360,easing:'ease-out'});}
-      vr.rateEl.textContent = String(snap.rates[i]);
-      vr.btn.setAttribute('aria-label', `صمام ${VALVE_LABELS_AR[i]}: تدفق ${snap.rates[i]}`);
+      write(vr.rateEl,'textContent',String(snap.rates[i]));
+      const label=`صمام ${VALVE_LABELS_AR[i]}: تدفق ${snap.rates[i]}`;if(vr.btn.getAttribute('aria-label')!==label)vr.btn.setAttribute('aria-label',label);
 
       const pr = pipeRefs[i];
       const flowing = snap.rates[i] > 0;

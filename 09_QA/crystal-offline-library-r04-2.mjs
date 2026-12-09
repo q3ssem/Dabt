@@ -8,7 +8,7 @@ vm.runInContext(readFileSync(new URL('sw.js',root),'utf8')+'\nthis.lib=libraryPl
 const plan=ctx.lib(inventory);assert.equal(plan.packages,77);assert.equal(plan.files.length,1602);// Exact size is derived independently from pinned members and verified by crystal-polish-integrity.
 const unique=new Map();for(const p of inventory.packages.filter(p=>p.active&&p.visibility==='normal'))for(const f of [...p.code,...p.assets]){const old=unique.get(f.path);if(old)assert.deepEqual(old,f);else unique.set(f.path,f);}
 assert.equal(plan.bytes,[...unique.values()].reduce((s,f)=>s+f.bytes,0));
-assert.equal(plan.bytes,136900026); // R03.5 explicit byte baseline; update only for evidenced inventory changes.
+assert.equal(plan.bytes,136798769); // Fusion R04: pinned inventory reflects verified R01-R04 in-place asset and code changes; integrity independently checked.
 assert.equal(new Set(plan.files.map(f=>f.path)).size,plan.files.length);
 const keys=new Set(),scope='https://q3ssem.github.io/Dabt/';let n=0,ready=0;
 for(;;){const s=ctx.snap(plan,keys);assert.equal(s.readyFiles,ready);if(!s.missing.length){assert.equal(s.readyBytes,plan.bytes);break}
