@@ -465,7 +465,14 @@ with sync_playwright() as p:
      navigator.serviceWorker.controller.postMessage({type:kind},[ch.port2]);
    })""",kind)
   before=worker_call('library-offline-status')
-  assert before['status']=='ok' and before['packages']==77 and before['totalFiles']>=1602,before
+  inventory=json.loads((Path(__file__).resolve().parents[1]/'04_PUZZLES/PACKAGE_MANIFESTS.json').read_text(encoding='utf-8'))
+  visible=[p for p in inventory['packages'] if p['active'] and p['visibility']=='normal']
+  members={}
+  for package in visible:
+   for member in package['code']+package['assets']:
+    assert member['path'] not in members or members[member['path']]==member,member
+    members[member['path']]=member
+  assert before['status']=='ok' and before['packages']==len(visible)==77 and before['totalFiles']==len(members) and before['totalBytes']==sum(f['bytes'] for f in members.values()),before
   assert before['readyFiles']>=cached['total'] and not before['complete'],before
   batch=worker_call('library-offline-batch')
   assert batch['status']=='ok' and batch['readyFiles']>before['readyFiles'],batch

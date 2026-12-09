@@ -2,7 +2,7 @@ import level from './definition.mjs';
 
 export function createView({window, document, send, assetBase}) {
 const el=(tag,cls='',text='')=>{let e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e};
-function img(src,cls='',alt=''){let e=el('img',cls);e.src=assetBase+'assets/'+src;e.alt=alt;e.draggable=false;return e}
+function img(src,cls='',alt=''){let e=el('img',cls);e.src=new URL(src==='ward_full.png'?'../shared-assets/ward_full.png':'assets/'+src,assetBase).href;e.alt=alt;e.draggable=false;return e}
 function btn(label,id,action,ctx,cls=''){let e=el('button',cls,label);e.type='button';e.dataset.test=id;e.addEventListener('click',()=>ctx.dispatch(action));return e}
 function section(root,cls){let e=el('section',cls);root.append(e);return e}
 function header(root,L,c,rule){let h=section(root,'head');let info=el('div','intro');info.append(el('div','eyebrow','مختبر العقل · المستوى العميق'),el('h1','',L.title),el('p','rule',rule));h.append(info,img(L.leader+'_full.png','hero','الشخصية القائدة'));let tools=section(root,'tools');tools.append(btn('تلميح','hint',{type:'hint'},c),btn('إعادة','reset',{type:'reset'},c),btn(c.muted?'صامت':'صوت','mute',{type:'mute'},c));}
