@@ -1,28 +1,54 @@
-// R04.14/R04.09 — MindLab 6 service worker (Grand Final RC3).
-// Network-first for every same-origin GET: online players always get current files (the
-// verified importer still checks every engine byte). Each successful response is kept in a
-// versioned cache so content already opened works offline. Nothing is claimed offline that was
-// never fetched; player data (localStorage) is never touched. Only this app's own caches are
-// removed on upgrade.
-// R02: verify or refresh cached runtime resources before activation; preserve the old worker on failure.
+// MINDLAB VI — G1 ATOMIC UPDATE service worker.
+//
+// Generation identity. BUILD_ID is the sha256 of GENERATION_MANIFEST.json, written by
+// TITAN/tools/build-generation.mjs. The manifest covers every shipped file (directly, or through the
+// package and world manifests it pins by hash) and this worker's own code. One generation = one exact
+// set of bytes.
+//
+// Version boundary. Every window is bound to the generation it was loaded from, and receives only that
+// generation's bytes: cached bytes, or network bytes that match that generation's manifest. A file from
+// another generation is never used to fill a gap; such a request gets a classified 409
+// (x-mindlab-error: generation-mismatch) instead.
+//
+// Lifecycle. A new generation installs beside the current one and never forces itself on running
+// windows: no skipWaiting during install, no claim over another generation's windows. A window
+// activates it at a safe point (cold start, app in background on a non-play screen, or the settings
+// button «تحديث الآن»), and only when no other window is in a play session.
+//
+// Ownership. Which window uses which generation is kept in Cache Storage (not in worker memory), so a
+// suspended app or a terminated worker never loses it. A generation's caches are deleted only when no
+// living window depends on them. Player data (localStorage) is never touched.
+const BUILD_ID='b9bf5eaccb5786bd7f11757e29a1cc244aebc4f1a9dacb6d3321294778c71c02';
+const LAYOUT='g1';
 const SCOPE=new URL(self.registration.scope);
 const CACHE_PREFIX='mindlab6-sw-scope:'+encodeURIComponent(SCOPE.pathname)+':';
-const VERSION=CACHE_PREFIX+'crystal-iii-smart-preload-r03-5-storage-r04-2-liquid-r08-2';
-const SHELL=["./03_APPLICATION/ui/offline-library.js","./03_APPLICATION/ui/stage-gate.js","./03_APPLICATION/ui/choice-controls.js","./03_APPLICATION/ui/stage-policy.js","./03_APPLICATION/ui/completion.js","./03_APPLICATION/ui/polish-sound.js","./02_CORE/tone.js","./manifest.webmanifest","./03_APPLICATION/ui/app-icon.svg","./03_APPLICATION/ui/runtime-fit.js","./","./index.html","./03_APPLICATION/index.html","./03_APPLICATION/app.js","./03_APPLICATION/style.css","./03_APPLICATION/shell-polish.css","./03_APPLICATION/ui/tokens.css","./03_APPLICATION/ui/components.css","./03_APPLICATION/ui/crystal.css","./03_APPLICATION/ui/components.js","./03_APPLICATION/ui/icons.js","./03_APPLICATION/ui/efficiency.js","./03_APPLICATION/titan-integration.js","./03_APPLICATION/library-sound.js","./03_APPLICATION/world-display.js","./03_APPLICATION/restore-transaction.js","./03_APPLICATION/restore-gate.js","./03_APPLICATION/navigation.js","./03_APPLICATION/presentation.js","./03_APPLICATION/i18n-catalog.js","./03_APPLICATION/content/routes.json","./03_APPLICATION/content/presentation.json","./02_CORE/settings.js","./02_CORE/text-settings.js","./02_CORE/i18n.js","./02_CORE/player-experience.js","./02_CORE/self-check.js","./02_CORE/backup.js","./02_CORE/save-guard.js","./02_CORE/verified-import.js","./02_CORE/registry.js","./02_CORE/host.js","./02_CORE/scope.js","./02_CORE/audio.js","./02_CORE/save.js","./02_CORE/station-context.js","./02_CORE/progress.js","./04_PUZZLES/PUZZLE_REGISTRY.json","./04_PUZZLES/PACKAGE_MANIFESTS.json","./04_PUZZLES/dragonwar1/register.mjs","./NEUROGENESIS/results.mjs","./NEUROGENESIS/index.html","./ATHRAN/regenesis/index.html","./ATHRAN/regenesis/app.mjs","./SEVEN_SEAS/07_LAB/seven-seas-host/index.html","./SEVEN_SEAS/07_LAB/seven-seas-host/lab.js","./03_APPLICATION/ui/stage-strip.js"];
-// Upgrade must not carry stale code or art into a new manifest generation.
-
+const GEN_PREFIX=CACHE_PREFIX+LAYOUT+'-gen-';
+const genCache=id=>GEN_PREFIX+id;
+const genVerified=id=>GEN_PREFIX+id+'-verified';
+const VERSION=genCache(BUILD_ID);
 // Only verified members are stored here; normal browsing never writes to this cache.
-const PRELOAD=VERSION+'-verified';
+const PRELOAD=genVerified(BUILD_ID);
+const CONTROL=CACHE_PREFIX+LAYOUT+'-control';
+const GEN_RE=/-gen-([a-f0-9]{64})(-verified)?$/;
+const isGenerationCache=n=>n.startsWith(GEN_PREFIX)&&GEN_RE.test(n);
+// Caches of the pre-G1 layout for this exact scope (R08.2 and earlier). Unscoped legacy names are
+// shared across scopes on the origin and are never deleted here.
+const isLegacyScoped=n=>n.startsWith(CACHE_PREFIX)&&!n.startsWith(CACHE_PREFIX+LAYOUT+'-');
 const MANIFEST_URL=new URL('04_PUZZLES/PACKAGE_MANIFESTS.json',SCOPE).href;
-const PIN=new URL('__mindlab_internal__/preload-inventory',SCOPE).href;
 const WORLD_URL=new URL('03_APPLICATION/content/WORLD_OFFLINE_MANIFEST.json',SCOPE).href;
-const WORLD_PIN=new URL('__mindlab_internal__/world-inventory',SCOPE).href;
+const GEN_URL=new URL('GENERATION_MANIFEST.json',SCOPE).href;
 const INTERNAL=new URL('__mindlab_internal__/',SCOPE).href;
+const PIN=INTERNAL+'preload-inventory';
+const WORLD_PIN=INTERNAL+'world-inventory';
+const GEN_PIN=INTERNAL+'generation-manifest';
+const COMPLETE=INTERNAL+'generation-complete';
+const HANDSHAKE=INTERNAL+'generation';
 const MEDIA_PREFIX=INTERNAL+'media/';
 const MEDIA_ALIAS='x-mindlab-media-key';
+
 const WORLD_IDS=new Set(['seas','brain','athran']);
 function validWorldPath(p){return typeof p==='string'&&/^(02_CORE|03_APPLICATION|NEUROGENESIS|LEGACY_NEURO|ATHRAN\/regenesis|ATHRAN_LOCK\/workshops|SEVEN_SEAS\/07_LAB\/seven-seas-host)\/[a-zA-Z0-9_.\/-]+$/.test(p)&&p.split('/').every(x=>x&&x!=='.'&&x!=='..')&&new URL(p,SCOPE).href!==WORLD_URL;}
-function validateWorldManifest(m){if(m?.schemaVersion!==1||m.kind!=='mindlab6-offline-worlds'||!Array.isArray(m.worlds)||m.worlds.length!==3||new Set(m.worlds.map(w=>w.id)).size!==3)throw Error('invalid world inventory');for(const w of m.worlds){if(!WORLD_IDS.has(w.id)||!validWorldPath(w.entry)||!Array.isArray(w.files)||!w.files.length||!w.files.some(f=>f.path===w.entry))throw Error('invalid world');const seen=new Set();let n=0;for(const f of w.files){if(!validWorldPath(f.path)||seen.has(f.path)||!Number.isSafeInteger(f.bytes)||f.bytes<0||f.bytes>12*1024*1024||!/^[a-f0-9]{64}$/.test(f.sha256))throw Error('invalid world member');seen.add(f.path);n+=f.bytes;}if(n!==w.totalBytes)throw Error('invalid world total');}return m;}
+function validateWorldManifest(m){if(m?.schemaVersion!==1||m.kind!=='mindlab6-offline-worlds'||!Array.isArray(m.worlds)||m.worlds.length!==WORLD_IDS.size||new Set(m.worlds.map(w=>w.id)).size!==WORLD_IDS.size)throw Error('invalid world inventory');for(const w of m.worlds){if(!WORLD_IDS.has(w.id)||!validWorldPath(w.entry)||!Array.isArray(w.files)||!w.files.length||!w.files.some(f=>f.path===w.entry))throw Error('invalid world');const seen=new Set();let n=0;for(const f of w.files){if(!validWorldPath(f.path)||seen.has(f.path)||!Number.isSafeInteger(f.bytes)||f.bytes<0||f.bytes>12*1024*1024||!/^[a-f0-9]{64}$/.test(f.sha256))throw Error('invalid world member');seen.add(f.path);n+=f.bytes;}if(n!==w.totalBytes)throw Error('invalid world total');}return m;}
 
 // Worker-only authoritative planner: input contains package IDs, never URLs.
 // Select code and presentation resources first; cap automatic work across both puzzles.
@@ -48,7 +74,7 @@ function buildSmartPlan(inventory,ids,limit=AUTO_LIMIT){
 
 let inventoryPromise=null,autoJob=null,manualJob=null,storageJob=null,autoOwner=null,autoAbort=null;
 function inventory(){
- if(!inventoryPromise)inventoryPromise=caches.open(PRELOAD).then(c=>c.match(PIN)).then(r=>{if(!r)throw Error('inventory missing');return r.json()}).then(m=>{if(m.count!==85||m.packages?.length!==85)throw Error('inventory invalid');return m}).catch(e=>{inventoryPromise=null;throw e});
+ if(!inventoryPromise)inventoryPromise=caches.open(PRELOAD).then(c=>c.match(PIN)).then(r=>{if(!r)throw Error('inventory missing');return r.json()}).then(m=>{if(!Number.isSafeInteger(m.count)||!Array.isArray(m.packages)||m.packages.length!==m.count)throw Error('inventory invalid');return m}).catch(e=>{inventoryPromise=null;throw e});
  return inventoryPromise;
 }
 // R04.0: conservative transfer deduplication. Exact media bytes and extension
@@ -229,10 +255,11 @@ function knownMembers(plans){
  const known=new Map();for(const plan of plans.values())for(const f of plan.files)known.set(new URL(f.path,SCOPE).href,f);
  return known;
 }
-const shellPaths=()=>new Set(SHELL.map(u=>new URL(u,SCOPE).href));
+// Boot code of the active generation is never released by a storage action.
+const shellPaths=async()=>new Set((await context(BUILD_ID)).gen.precache.map(p=>new URL(p,SCOPE).href));
 async function storageOverview(){
  const plans=await allPlans(),verified=await caches.open(PRELOAD),known=knownMembers(plans);
- const records=await cacheRecords(verified,known),keys=new Set(records.map(r=>r.url)),shell=shellPaths();
+ const records=await cacheRecords(verified,known),keys=new Set(records.map(r=>r.url)),shell=await shellPaths();
  let logical=0,physical=0;const counted=new Set();
  for(const [url,f] of known){if(!readyMember(f,keys))continue;logical+=f.bytes;const body=contentURL(f)??url;if(!counted.has(body)){counted.add(body);physical+=f.bytes;}}
  let estimate=null;try{const s=await self.navigator?.storage?.estimate?.();if(Number.isFinite(s?.usage)&&Number.isFinite(s?.quota))estimate={usage:s.usage,quota:s.quota};}catch{}
@@ -243,7 +270,7 @@ async function storageOverview(){
 }
 async function removeGroup(group){
  const plans=await allPlans(),verified=await caches.open(PRELOAD),normal=await caches.open(VERSION);
- const exclusive=exclusivePaths(plans,group,shellPaths()),known=knownMembers(plans);
+ const exclusive=exclusivePaths(plans,group,await shellPaths()),known=knownMembers(plans);
  const plan=removalPlan(exclusive,await cacheRecords(verified,known));let removedPaths=0,removedBodies=0;
  // Remove only requested paths, then re-read remaining references before freeing a body.
  // An interrupted deletion leaves an orphan, never a broken surviving reference.
@@ -293,99 +320,315 @@ const ownURL=u=>new URL(u,location).href.startsWith(SCOPE.href);
 const hash=async response=>{const bytes=await response.clone().arrayBuffer();return {bytes:bytes.byteLength,sha256:Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),x=>x.toString(16).padStart(2,'0')).join('')}};
 async function matches(response,expected){if(!response?.ok||!expected)return false;const actual=await hash(response);return actual.bytes===expected.bytes&&actual.sha256===expected.sha256}
 async function limited(items,fn){let i=0;await Promise.all(Array.from({length:Math.min(4,items.length)},async()=>{for(;;){const n=i++;if(n>=items.length)return;await fn(items[n])}}))}
-// Legacy unscoped cache names were shared across app scopes on an origin.
-// Only migrate pinned, exact-scope legacy generations. Do not delete them automatically.
-function isScopedGeneration(name){return name.startsWith(CACHE_PREFIX)}
-async function previousGenerations(){
- const names=await caches.keys(),legacyVerified=new Set();
- const scoped=names.filter(name=>isScopedGeneration(name)&&name!==VERSION&&name!==PRELOAD);
- if(scoped.length)return scoped; // do not resurrect content removed after migration
- for(const name of names){
-  if(!name.startsWith('mindlab6-sw-')||name.startsWith('mindlab6-sw-scope:')||!name.endsWith('-verified'))continue;
-  const c=await caches.open(name);if(await c.match(PIN))legacyVerified.add(name);
- }
- return names.filter(name=>name!==VERSION&&name!==PRELOAD&&(isScopedGeneration(name)||legacyVerified.has(name)||legacyVerified.has(name+'-verified')));
+
+// ───────────────────────── G1.1 generation identity ─────────────────────────
+const hex=buf=>Array.from(new Uint8Array(buf),x=>x.toString(16).padStart(2,'0')).join('');
+const json=(value,init={})=>new Response(JSON.stringify(value),{...init,headers:{'content-type':'application/json',...(init.headers??{})}});
+// A classified refusal. The page treats 409 as "this window must reload into the current generation".
+const problem=(status,code,navigate=false)=>navigate
+ ?new Response('<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>مختبر العقل</title><body style="font-family:system-ui;padding:2rem;text-align:center"><p>يجري إكمال تحديث التطبيق.</p><button onclick="location.reload()">إعادة التحميل</button></body></html>',{status,headers:{'content-type':'text/html; charset=utf-8','x-mindlab-error':code,'cache-control':'no-store'}})
+ :json({error:code},{status,headers:{'x-mindlab-error':code,'cache-control':'no-store'}});
+const canonical=href=>{const u=new URL(href);u.search='';u.hash='';if(u.pathname.endsWith('/'))u.pathname+='index.html';return u.href};
+function validateGeneration(g){
+ const member=f=>f&&typeof f.path==='string'&&Number.isSafeInteger(f.bytes)&&f.bytes>=0&&/^[a-f0-9]{64}$/.test(f.sha256);
+ if(g?.schemaVersion!==1||g.kind!=='mindlab6-generation'||!member(g.manifests?.packages)||typeof g.worker?.path!=='string'||!/^[a-f0-9]{64}$/.test(g.worker?.sha256??'')||!Array.isArray(g.precache)||!Array.isArray(g.files))throw Error('invalid generation manifest');
+ if(g.manifests.worlds!=null&&!member(g.manifests.worlds))throw Error('invalid generation manifest');
+ for(const f of g.files)if(!Array.isArray(f)||!member({path:f[0],bytes:f[1],sha256:f[2]}))throw Error('invalid generation member');
+ return g;
 }
-self.addEventListener('install',e=>{e.waitUntil((async()=>{
- const c=await caches.open(VERSION),verified=await caches.open(PRELOAD),required=new Set(SHELL.map(u=>new URL(u,location).href));
- // Reinstall from a clean target cache; never touch the previous active generation on failure.
- try{
-  for(const req of await c.keys())await c.delete(req);
-  for(const req of await verified.keys())await verified.delete(req);
-  await limited([...required],u=>c.add(new Request(u,{cache:'reload'})));
-  const manifestURL=new URL('./04_PUZZLES/PACKAGE_MANIFESTS.json',location).href;
-  const snapshot=await c.match(manifestURL);const registry=await snapshot.clone().json();
-  if(!Array.isArray(registry.packages)||registry.packages.length!==registry.count||registry.count!==85)throw Error('invalid package inventory');
-  const expected=new Map();
-  for(const p of registry.packages)for(const f of [...(p.code??[]),...(p.assets??[])]){
-   if(typeof f.path!=='string'||!Number.isSafeInteger(f.bytes)||!(/^[a-f0-9]{64}$/.test(f.sha256)))throw Error('invalid manifest member');
-   const url=new URL('./'+f.path,location).href,prev=expected.get(url);
-   if(prev&&(prev.sha256!==f.sha256||prev.bytes!==f.bytes))throw Error('conflicting package manifest');
-   expected.set(url,f);
+// path → exact bytes of one generation: package members, world members and every other shipped file.
+function generationEntries(gen,registry,worlds){
+ const map=new Map(),add=f=>{const u=new URL(f.path,SCOPE).href,prev=map.get(u);if(prev&&(prev.bytes!==f.bytes||prev.sha256!==f.sha256))throw Error('conflicting generation member '+f.path);map.set(u,{path:f.path,bytes:f.bytes,sha256:f.sha256})};
+ for(const p of registry.packages)for(const f of [...(p.code??[]),...(p.assets??[])]){
+  if(typeof f.path!=='string'||!Number.isSafeInteger(f.bytes)||!(/^[a-f0-9]{64}$/.test(f.sha256)))throw Error('invalid manifest member');add(f);
+ }
+ for(const w of worlds?.worlds??[])for(const f of w.files)add(f);
+ for(const [path,bytes,sha256] of gen.files)add({path,bytes,sha256});
+ return map;
+}
+// Generation contexts are rebuilt from Cache Storage on demand, so a restarted worker serves the
+// same bytes it served before it was terminated.
+const contexts=new Map();
+function context(id){
+ if(!contexts.has(id))contexts.set(id,(async()=>{
+  const normal=await caches.open(genCache(id)),verified=await caches.open(genVerified(id));
+  const [complete,g,p,w]=await Promise.all([normal.match(COMPLETE),normal.match(GEN_PIN),verified.match(PIN),verified.match(WORLD_PIN)]);
+  if(!complete||!g||!p)throw Error('generation '+id.slice(0,12)+' unavailable');
+  const gen=validateGeneration(await g.json()),registry=await p.json(),worlds=w?await w.json():null;
+  return {id,normal,verified,gen,entries:generationEntries(gen,registry,worlds)};
+ })().catch(e=>{contexts.delete(id);throw e}));
+ return contexts.get(id);
+}
+
+// ───────────────────────── G1.4 ownership (durable) ─────────────────────────
+let controlPromise=null;
+const control=()=>controlPromise??=caches.open(CONTROL);
+const CLIENT_KEY=INTERNAL+'client/';
+const memo=new Map();
+async function readJSON(key){try{const r=await (await control()).match(key);return r?await r.json():null}catch{return null}}
+async function writeJSON(key,value){await (await control()).put(key,json(value))}
+async function clientRecord(id){
+ if(!id)return null;if(memo.has(id))return memo.get(id);
+ const rec=await readJSON(CLIENT_KEY+encodeURIComponent(id));if(rec)memo.set(id,rec);return rec;
+}
+async function bindClient(id,gen,state='unknown'){
+ if(!id)return;const prev=await clientRecord(id),now=Date.now();
+ const rec={gen:prev?.gen??gen,state:prev?.state??state,born:prev?.born??now,t:now};
+ memo.set(id,rec);await writeJSON(CLIENT_KEY+encodeURIComponent(id),rec);
+}
+async function setClientState(id,state){
+ const prev=await clientRecord(id);if(!prev)return bindClient(id,BUILD_ID,state);
+ const rec={...prev,state,t:Date.now()};memo.set(id,rec);await writeJSON(CLIENT_KEY+encodeURIComponent(id),rec);
+}
+let lastNavigation=0;
+async function generationFor(e){
+ const r=e.request;
+ if(r.mode==='navigate'){
+  // A navigation always starts a window on the newest complete generation this worker owns.
+  lastNavigation=Date.now();
+  const id=e.resultingClientId||'';
+  if(id)await bindClient(id,BUILD_ID,'safe');
+  return BUILD_ID;
+ }
+ const rec=await clientRecord(e.clientId);if(rec)return rec.gen;
+ // A window whose navigation could not be attributed (resultingClientId unsupported): its first
+ // subresource request follows the navigation this worker just served.
+ const legacy=await readJSON(INTERNAL+'legacy');
+ const gen=(Date.now()-lastNavigation<30000||!legacy)?BUILD_ID:'legacy';
+ await bindClient(e.clientId,gen);
+ return gen;
+}
+let collecting=null,lastCollect=0;
+// Delete a generation only when no living window depends on it. Generations that another worker is
+// installing, or that are installed and waiting, are never touched.
+function collect(){
+ if(collecting)return collecting;
+ lastCollect=Date.now();
+ return collecting=(async()=>{
+  const ctl=await control(),now=Date.now(),keep=new Set([BUILD_ID]);let legacyNeeded=false;
+  const live=new Set((await self.clients.matchAll({includeUncontrolled:true,type:'all'})).map(c=>c.id));
+  for(const req of await ctl.keys()){
+   if(!req.url.startsWith(CLIENT_KEY))continue;
+   const id=decodeURIComponent(req.url.slice(CLIENT_KEY.length)),rec=await readJSON(req.url);
+   if(!live.has(id)&&(!rec||now-(rec.born??0)>120000)){await ctl.delete(req);memo.delete(id);continue}
+   if(rec?.gen==='legacy')legacyNeeded=true;else if(rec?.gen)keep.add(rec.gen);
   }
-  await verified.put(PIN,snapshot);
-  // Optional while R03 inventory is being certified. Missing inventory disables world download only.
-  const worldResponse=await fetch(new Request(WORLD_URL,{cache:'reload'}));
-  if(worldResponse.status!==404){if(!worldResponse.ok)throw Error('world inventory unavailable');const worlds=validateWorldManifest(await worldResponse.clone().json());for(const w of worlds.worlds)for(const f of w.files){const u=new URL(f.path,SCOPE).href,prev=expected.get(u);if(prev&&(prev.bytes!==f.bytes||prev.sha256!==f.sha256))throw Error('world manifest conflicts with package');expected.set(u,f);}await verified.put(WORLD_PIN,worldResponse);}
+  const pending=!!(self.registration.installing||self.registration.waiting);
+  for(const req of await ctl.keys()){
+   if(!req.url.startsWith(INTERNAL+'installing/'))continue;
+   const id=req.url.slice((INTERNAL+'installing/').length),rec=await readJSON(req.url);
+   if(pending||now-(rec?.t??0)<3600000)keep.add(id);else await ctl.delete(req);
+  }
+  for(const name of await caches.keys()){
+   if(isGenerationCache(name)){const id=GEN_RE.exec(name)[1];if(!keep.has(id)){await caches.delete(name);contexts.delete(id)}continue}
+   if(isLegacyScoped(name)&&!legacyNeeded)await caches.delete(name);
+  }
+  if(!legacyNeeded)await ctl.delete(INTERNAL+'legacy');
+ })().catch(()=>{}).finally(()=>{collecting=null});
+}
+
+// ───────────────────────── install (G1.2 atomic boundary) ─────────────────────────
+// Reuse of content from earlier generations: only bytes identical to this generation's manifest.
+async function previousGenerations(){
+ const names=await caches.keys(),out=new Set();
+ for(const n of names){
+  if(n===VERSION||n===PRELOAD||n===CONTROL)continue;
+  if(isGenerationCache(n)||isLegacyScoped(n)){out.add(n);continue}
+  if(n.startsWith('mindlab6-sw-')&&!n.startsWith('mindlab6-sw-scope:')&&n.endsWith('-verified')){
+   const c=await caches.open(n);if(await c.match(PIN)){out.add(n);if(names.includes(n.slice(0,-9)))out.add(n.slice(0,-9))}
+  }
+ }
+ return [...out];
+}
+async function fetchExact(url,f){
+ const r=await fetch(new Request(url,{cache:'reload',credentials:'same-origin'}));
+ if(!await matches(r,f))throw Error('generation member mismatch: '+f.path);
+ return r;
+}
+async function install(){
+ const ctl=await control();await writeJSON(INTERNAL+'installing/'+BUILD_ID,{t:Date.now()});
+ try{
+  // Idempotent: a reinstall or a concurrent install of the same generation never clears entries a
+  // running window may be reading; it only adds or replaces entries that fail verification.
+  const normal=await caches.open(VERSION),verified=await caches.open(PRELOAD);
+  const g=await fetch(new Request(GEN_URL,{cache:'reload',credentials:'same-origin'}));
+  if(!g.ok)throw Error('generation manifest unavailable');
+  const genBytes=await g.arrayBuffer();
+  if(hex(await crypto.subtle.digest('SHA-256',genBytes))!==BUILD_ID)throw Error('generation manifest does not belong to this worker');
+  const gen=validateGeneration(JSON.parse(new TextDecoder().decode(genBytes)));
+  const pkg=await fetchExact(MANIFEST_URL,gen.manifests.packages),registry=await pkg.clone().json();
+  if(!Number.isSafeInteger(registry.count)||!Array.isArray(registry.packages)||registry.packages.length!==registry.count)throw Error('invalid package inventory');
+  let worldResponse=null,worlds=null;
+  if(gen.manifests.worlds){worldResponse=await fetchExact(WORLD_URL,gen.manifests.worlds);worlds=validateWorldManifest(await worldResponse.clone().json())}
+  const expected=generationEntries(gen,registry,worlds);
   const previous=new Map();
   for(const k of await previousGenerations()){
-   const cache=await caches.open(k);
-   for(const req of await cache.keys())if(ownURL(req.url)&&req.method==='GET'&&!required.has(req.url)&&!req.url.startsWith(INTERNAL)&&(isScopedGeneration(k)||expected.has(req.url))){const wasVerified=k.endsWith('-verified');if(wasVerified||!previous.has(req.url))previous.set(req.url,{cache,req,wasVerified});}
+   const cache=await caches.open(k),wasVerified=k.endsWith('-verified');
+   for(const req of await cache.keys()){
+    if(!ownURL(req.url)||req.method!=='GET'||req.url.startsWith(INTERNAL))continue;
+    const url=canonical(req.url);if(!expected.has(url))continue; // retired or unlisted: never carried
+    if(wasVerified||!previous.has(url))previous.set(url,{cache,req,wasVerified});
+   }
   }
-  // Migration writes of identical content serialize as well. Old generation remains
-  // untouched until activation, including when quota or integrity aborts installation.
   const migrationPending=new Map();
-  const migrate=async(req,entry,response,target)=>{
-   if(target!==verified||!mediaKey(entry)){await target.put(req,response);return;}
+  const put=async(url,entry,response,target)=>{
+   if(target!==verified||!mediaKey(entry)){await target.put(url,response);return}
    const key=mediaKey(entry),prior=migrationPending.get(key)??Promise.resolve();
-   const task=prior.catch(()=>{}).then(()=>storeVerified(verified,req.url,entry,response));
+   const task=prior.catch(()=>{}).then(()=>storeVerified(verified,url,entry,response));
    migrationPending.set(key,task);
-   try{await task}finally{if(migrationPending.get(key)===task)migrationPending.delete(key);}
+   try{await task}finally{if(migrationPending.get(key)===task)migrationPending.delete(key)}
   };
-  await limited([...previous.values()],async({cache,req,wasVerified})=>{
-   const u=new URL(req.url),entry=expected.get(u.origin+u.pathname);
-   const cached=entry?(wasVerified?await readVerified(cache,req.url):await cache.match(req)):null;
-   // Reuse only bytes that match the new authoritative manifest.
-   const target=entry&&wasVerified?verified:c;
-   if(entry&&await matches(cached,entry)){await migrate(req,entry,cached,target);return}
-   if(u.pathname.includes('/04_PUZZLES/dragonwar1/055/'))return;
-   const fresh=await fetch(new Request(req,{cache:'reload'}));
-   // Retired, unlisted resources must not be carried; known package paths are mandatory.
-   if(!fresh.ok){if(!entry&&[404,410].includes(fresh.status))return;throw Error('cached runtime refresh failed')}
-   if(entry&&!await matches(fresh,entry))throw Error('updated package integrity failed');
-   await migrate(req,entry,fresh,target);
+  // Copies are detached into fresh bytes: a stored entry never streams from another cache that a
+  // later collection may delete.
+  const reuse=async url=>{const p=previous.get(url);if(!p)return null;try{const hit=p.wasVerified?await readVerified(p.cache,p.req.url):await p.cache.match(p.req);if(!hit?.ok)return null;const headers=new Headers(),type=hit.headers.get('content-type');if(type)headers.set('content-type',type);return new Response(await hit.arrayBuffer(),{status:200,headers})}catch{return null}};
+  // 1) Boot code: every precache member, exact bytes, before the generation may activate.
+  const required=gen.precache.map(p=>new URL(p,SCOPE).href);
+  await limited(required,async url=>{
+   const f=expected.get(url);if(!f)throw Error('precache member outside generation: '+url);
+   if(await matches(await normal.match(url),f))return;
+   const cached=await reuse(url);if(await matches(cached,f)){await normal.put(url,cached);return}
+   await normal.put(url,await fetchExact(url,f));
   });
-  await self.skipWaiting();
- }catch(error){await caches.delete(VERSION);await caches.delete(PRELOAD);throw error}
-})())});
+  // 2) Content the player already had offline: carry identical bytes, refresh changed ones.
+  const requiredSet=new Set(required);
+  await limited([...previous.keys()].filter(u=>!requiredSet.has(u)),async url=>{
+   const f=expected.get(url),p=previous.get(url),target=p.wasVerified?verified:normal;
+   if(target===normal&&await matches(await normal.match(url),f))return;
+   if(target===verified&&await matches(await readVerified(verified,url),f))return;
+   const cached=await reuse(url);
+   await put(url,f,await matches(cached,f)?cached:await fetchExact(url,f),target);
+  });
+  // 3) Pins last, completion marker very last: a generation without the marker is never served.
+  await normal.put(GEN_PIN,new Response(genBytes,{headers:{'content-type':'application/json'}}));
+  await verified.put(PIN,pkg);
+  if(worldResponse)await verified.put(WORLD_PIN,worldResponse);else await verified.delete(WORLD_PIN);
+  await normal.put(COMPLETE,new Response(BUILD_ID));
+  contexts.delete(BUILD_ID);
+ }catch(error){
+  // The current generation is never touched by a failed install (network, integrity, quota).
+  await ctl.delete(INTERNAL+'installing/'+BUILD_ID).catch(()=>{});
+  throw error;
+ }
+}
+self.addEventListener('install',e=>{e.waitUntil(install())});
+
+// ───────────────────────── G1.3 safe lifecycle ─────────────────────────
 self.addEventListener('activate',e=>{e.waitUntil((async()=>{
- // New generation has already refreshed or verified prior content. Never copy stale bytes here.
- for(const k of await caches.keys())if(isScopedGeneration(k)&&k!==VERSION&&k!==PRELOAD)await caches.delete(k);
- await self.clients.claim();
+ const ctl=await control(),names=await caches.keys(),prev=await readJSON(INTERNAL+'current');
+ const legacyNames=names.filter(isLegacyScoped);
+ if(legacyNames.length){const known=await readJSON(INTERNAL+'legacy');await writeJSON(INTERNAL+'legacy',{caches:[...new Set([...(known?.caches??[]),...legacyNames])].filter(n=>names.includes(n))})}
+ // Windows that were running before this activation keep the generation they were loaded from.
+ const before=prev?.id&&prev.id!==BUILD_ID?prev.id:legacyNames.length?'legacy':null;
+ for(const c of await self.clients.matchAll({includeUncontrolled:true,type:'all'}))if(!await clientRecord(c.id))await bindClient(c.id,before??BUILD_ID);
+ await writeJSON(INTERNAL+'current',{id:BUILD_ID,t:Date.now()});
+ await ctl.delete(INTERNAL+'installing/'+BUILD_ID);
+ // First generation on this device only: no other generation exists, so taking control of the
+ // windows that loaded these same files cannot mix versions.
+ if(!before&&!prev)await self.clients.claim();
+ await collect();
 })())});
+
+// Multi-client safety: activation is refused while another window is in a play session, or while a
+// visible window of unknown state (a pre-G1 window) is open.
+async function blockers(requester){
+ const out=[];
+ for(const c of await self.clients.matchAll({includeUncontrolled:true,type:'window'})){
+  if(c.id===requester)continue;
+  // Read fresh from Cache Storage: states are written by the active worker, not by this one.
+  const rec=await readJSON(CLIENT_KEY+encodeURIComponent(c.id)),state=rec?.state??'unknown';
+  if(state==='play'||(state==='unknown'&&c.visibilityState==='visible'))out.push(state);
+ }
+ return out;
+}
+
+// ───────────────────────── fetch (G1.2 / G1.6) ─────────────────────────
+async function serveGeneration(e,id){
+ const r=e.request,u=new URL(r.url),url=canonical(r.url);
+ let ctx;
+ try{ctx=await context(id)}catch{
+  // The generation this window was loaded from is gone (e.g. storage evicted by the system).
+  // Never substitute another generation's bytes into it.
+  if(id!==BUILD_ID)return problem(409,'generation-mismatch');
+  return fetch(r); // this worker's own generation is not installed: plain network, never cached
+ }
+ if(url===MANIFEST_URL)return (await ctx.verified.match(PIN))??problem(409,'generation-mismatch');
+ if(url===WORLD_URL)return (await ctx.verified.match(WORLD_PIN))??new Response(null,{status:404});
+ if(url===GEN_URL)return (await ctx.normal.match(GEN_PIN))??problem(409,'generation-mismatch');
+ const entry=ctx.entries.get(url);
+ if(!entry)return fetch(r); // not shipped by any generation (developer or QA files)
+ const recover=u.searchParams.get('__ml_recover')===entry.sha256;
+ if(!recover){
+  const hit=(await readVerified(ctx.verified,url))??(await ctx.normal.match(url));
+  if(hit){const ranged=await rangeResponse(r,hit);if(ranged)return ranged}
+ }
+ let fresh;
+ try{fresh=await fetch(new Request(url,{cache:recover?'reload':'no-cache',credentials:'same-origin'}))}
+ catch{return problem(504,'offline-missing',r.mode==='navigate')}
+ if(!fresh.ok)return fresh;
+ if(!await matches(fresh,entry))return problem(409,'generation-mismatch',r.mode==='navigate');
+ e.waitUntil(ctx.normal.put(url,fresh.clone()).catch(()=>{}));
+ return (await rangeResponse(r,fresh))??fresh;
+}
+// Windows of the pre-G1 layout are served only from the caches they were using.
+async function serveLegacy(e){
+ const r=e.request,u=new URL(r.url),html=u.pathname.endsWith('.html');
+ const names=(await readJSON(INTERNAL+'legacy'))?.caches??[],all=await caches.keys();
+ for(const n of names.filter(n=>n.endsWith('-verified')&&all.includes(n))){
+  const c=await caches.open(n);
+  if(canonical(r.url)===MANIFEST_URL){const pin=await c.match(PIN);if(pin)return pin}
+  const hit=await readVerified(c,u.href,{ignoreSearch:html});
+  if(hit){const ranged=await rangeResponse(r,hit);if(ranged)return ranged}
+ }
+ for(const n of names.filter(n=>!n.endsWith('-verified')&&all.includes(n))){
+  const hit=await (await caches.open(n)).match(r,{ignoreSearch:html});
+  if(hit){const ranged=await rangeResponse(r,hit);if(ranged)return ranged}
+ }
+ return problem(409,'generation-mismatch');
+}
 self.addEventListener('fetch',e=>{
  const r=e.request,u=new URL(r.url);
  if(r.method!=='GET'||!ownURL(u.href))return;
- if(/^[a-f0-9]{64}$/.test(u.searchParams.get('__ml_recover')??'')&&u.pathname.includes('/04_PUZZLES/')){e.respondWith(fetch(new Request(r,{cache:'reload'})));return;}
- if(u.href.startsWith(INTERNAL)){e.respondWith(Promise.resolve(new Response(null,{status:404})));return;}
+ if(u.href===HANDSHAKE){e.respondWith((async()=>{const rec=await clientRecord(e.clientId);return json({schemaVersion:1,worker:BUILD_ID,client:rec?.gen??null},{headers:{'cache-control':'no-store'}})})());return}
+ if(u.href.startsWith(INTERNAL)){e.respondWith(Promise.resolve(new Response(null,{status:404})));return}
  e.respondWith((async()=>{
-  const cache=await caches.open(VERSION);
-  // Explicitly verified package bytes are safe to use immediately. Shell and
-  // manifests still refresh online, so normal updates are not blocked.
-  if(u.href===MANIFEST_URL){const verified=await caches.open(PRELOAD),snapshot=await verified.match(PIN);if(snapshot)return snapshot;}
-  if(u.href===WORLD_URL){const verified=await caches.open(PRELOAD),snapshot=await verified.match(WORLD_PIN);if(snapshot)return snapshot;}
-  if(u.href!==MANIFEST_URL&&u.href!==WORLD_URL){
-   const verified=await caches.open(PRELOAD),hit=await readVerified(verified,u.href,{ignoreSearch:u.pathname.endsWith('.html')});
-   if(hit){const ranged=await rangeResponse(r,hit);if(ranged)return ranged;}
-  }
-  // Offline-aware shell fallback avoids waiting on a known disconnected network.
-  if(self.navigator?.onLine===false){const hit=await cache.match(r,{ignoreSearch:u.pathname.endsWith('.html')});if(hit){const ranged=await rangeResponse(r,hit);if(ranged)return ranged}}
-  try{const res=await fetch(r);if(res.status===200&&res.type==='basic'&&!r.headers.has('range'))await cache.put(r,res.clone()).catch(()=>{});return res}
-  catch(err){const hit=await cache.match(r,{ignoreSearch:u.pathname.endsWith('.html')});if(hit){const ranged=await rangeResponse(r,hit);if(ranged)return ranged}throw err}
+  const id=await generationFor(e);
+  if(r.mode==='navigate'&&Date.now()-lastCollect>30000)e.waitUntil(collect());
+  return id==='legacy'?serveLegacy(e):serveGeneration(e,id);
  })());
 });
+
+// ───────────────────────── messages ─────────────────────────
+const fromOwnWindow=e=>e.source&&e.source.type==='window'&&ownURL(e.source.url);
+async function diagnostics(){
+ // Engineering data only: generations, cache sizes in entries, window counts per generation/state.
+ // No URLs of the player's pages, no storage contents, no identifiers.
+ const names=await caches.keys(),gens={};
+ for(const n of names)if(isGenerationCache(n)){const id=GEN_RE.exec(n)[1].slice(0,12);gens[id]??={};gens[id][n.endsWith('-verified')?'verified':'normal']=(await (await caches.open(n)).keys()).length}
+ const windows={};
+ for(const c of await self.clients.matchAll({includeUncontrolled:true,type:'window'})){const rec=await clientRecord(c.id),k=(rec?.gen==='legacy'?'legacy':rec?.gen?.slice(0,12)??'unbound')+':'+(rec?.state??'unknown');windows[k]=(windows[k]??0)+1}
+ return {schemaVersion:1,worker:BUILD_ID.slice(0,12),layout:LAYOUT,state:self.serviceWorker?.state??null,generations:gens,legacyCaches:names.filter(isLegacyScoped).length,windows,pending:{installing:!!self.registration.installing,waiting:!!self.registration.waiting}};
+}
 self.addEventListener('message',e=>{
  const data=e.data,port=e.ports?.[0],reply=value=>{try{port?.postMessage(value)}catch{}};
+ if(data?.type==='client-state'){
+  if(!fromOwnWindow(e)||!['play','safe'].includes(data.state))return;
+  e.waitUntil(setClientState(e.source.id,data.state).then(()=>reply({status:'ok'}),()=>reply({status:'unavailable'})));return;
+ }
+ if(data?.type==='generation-activate'){
+  if(!port)return;
+  if(!fromOwnWindow(e)){reply({status:'refused'});return}
+  e.waitUntil((async()=>{
+   if(self.serviceWorker&&self.serviceWorker.state!=='installed'){reply({status:'not-waiting',worker:BUILD_ID});return}
+   const b=await blockers(e.source.id);
+   if(b.length){reply({status:'blocked',windows:b.length});return}
+   // The window repeats this request until it is controlled by this worker (see generation-client.js).
+   reply({status:'activating',worker:BUILD_ID});
+   // Requested outside the message event: Chromium does not activate a worker that asked while it was
+   // still handling an event from a window of the previous worker.
+   setTimeout(()=>{self.skipWaiting()},50);
+  })().catch(()=>reply({status:'unavailable'})));return;
+ }
+ if(data?.type==='generation-diagnostics'){if(!port)return;e.waitUntil(diagnostics().then(reply,()=>reply({status:'unavailable'})));return}
  // Explicit owner download is paged by the visible app. A closed/suspended page
  // cannot trigger a second batch; previously verified files survive reopening.
  if(data?.type==='smart-cancel'){if(e.source?.id&&e.source.id===autoOwner)autoAbort?.abort();reply({status:'ok'});return;}

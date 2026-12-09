@@ -42,6 +42,14 @@ jobs:
           if ( node TITAN/tools/build-rc2.mjs /tmp/rc3 && node TITAN/tools/release-gate.mjs /tmp/rc3 ) >/tmp/pre.log 2>&1; then st=PASS; else st=FAIL; cat /tmp/pre.log | tail -60; fi
           node -e 'const [n,s,d]=process.argv.slice(1);require("fs").appendFileSync("preview-qa/${{ matrix.engine }}/G0_RESULTS.jsonl",JSON.stringify({suite:"pre",name:n,engine:"${{ matrix.engine }}",status:s,seconds:+d,tail:require("fs").readFileSync("/tmp/pre.log","utf8").slice(-1200)})+"\n")' "RC3 build + release gate" "$st" "$((SECONDS-t0))"
           echo "$st RC3 build + release gate"
+      - name: G1 generation identity fresh + worker unit (atomic update)
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p preview-qa/${{ matrix.engine }}; t0=$SECONDS
+          if ( node TITAN/tools/build-world-offline-manifest.mjs --check && node TITAN/tools/build-generation.mjs --check && node tools/g1-generation.test.mjs ) >/tmp/pre.log 2>&1; then st=PASS; else st=FAIL; cat /tmp/pre.log | tail -60; fi
+          node -e 'const [n,s,d]=process.argv.slice(1);require("fs").appendFileSync("preview-qa/${{ matrix.engine }}/G0_RESULTS.jsonl",JSON.stringify({suite:"pre",name:n,engine:"${{ matrix.engine }}",status:s,seconds:+d,tail:require("fs").readFileSync("/tmp/pre.log","utf8").slice(-1200)})+"\n")' "G1 generation identity + worker unit" "$st" "$((SECONDS-t0))"
+          echo "$st G1 generation identity + worker unit"
       - name: Package intake + Atheran HOLD
         if: always()
         shell: bash

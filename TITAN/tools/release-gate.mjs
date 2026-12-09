@@ -8,12 +8,13 @@
 //  3 references   — the build introduces no missing reference that the source tree did not already have
 //                   (rewrite sources count as present: Vercel serves them)
 //  4 packages     — every code file in PACKAGE_MANIFESTS.json exists in the build with the same SHA-256
-//  5 offline      — sw.js ships and every SHELL entry it precaches exists
+//  5 offline      — sw.js and GENERATION_MANIFEST.json ship; BUILD_ID = sha256(manifest); every member byte-identical
 //  6 update       — with --previous <build>: files removed since the previous build are not referenced
 //                   by the new build; the post-update cleanup plan is produced in dry-run only
 //                   (destructive:false, requiresOwnerApproval:true)
 import {readFileSync,writeFileSync,existsSync} from 'node:fs';
 import {join,posix} from 'node:path';
+import {createHash} from 'node:crypto';
 import {scanDirectory} from '../../11_MAINTENANCE/package-output.mjs';
 import {trackAssets} from '../../11_MAINTENANCE/asset-tracker.mjs';
 import {planPostUpdateCleanup} from '../../11_MAINTENANCE/post-update-cleanup.js';
@@ -62,12 +63,19 @@ const pkgBad=[];let pkgFiles=0;
 for(const p of pm.packages)for(const f of p.files??p.code??[]){pkgFiles++;const path=f.path??f.url;const s=bySha.get(path);if(s!==f.sha256)pkgBad.push({id:p.id,path,expected:f.sha256,actual:s??null})}
 pkgFiles===0?fail('4-packages',{reason:'manifest file list not recognised'}):pkgBad.length?fail('4-packages',{pkgBad:pkgBad.slice(0,20),count:pkgBad.length}):ok('4-packages',{packages:pm.packages.length,files:pkgFiles});
 
-// 5 offline shell
-if(!have.has('sw.js'))fail('5-offline',{reason:'sw.js not shipped'});
-else{const sw=readFileSync(join(build,'sw.js'),'utf8'),shell=JSON.parse(sw.match(/const SHELL=(\[[^\]]*\])/)[1].replace(/'/g,'"'));
- const absent=shell.map(s=>posix.normalize(s.replace(/^\.\//,''))).filter(s=>s!=='.'&&!have.has(s));
- const version=sw.match(/const VERSION='([^']+)'/)?.[1];
- absent.length?fail('5-offline',{absent}):ok('5-offline',{version,shell:shell.length,cachePrefixOnly:/startsWith\('mindlab6-sw-'\)/.test(sw)});}
+// 5 offline generation (G1): the shipped GENERATION_MANIFEST.json is the worker's identity, every boot
+// member is shipped, and every listed member is byte-identical to what ships.
+if(!have.has('sw.js')||!have.has('GENERATION_MANIFEST.json'))fail('5-offline',{reason:'sw.js or GENERATION_MANIFEST.json not shipped'});
+else{const sw=readFileSync(join(build,'sw.js'),'utf8'),genBytes=readFileSync(join(build,'GENERATION_MANIFEST.json'));
+ const buildId=sw.match(/const BUILD_ID='([a-f0-9]{64})'/)?.[1],actual=createHash('sha256').update(genBytes).digest('hex'),gen=JSON.parse(genBytes);
+ const shipped=p=>have.has(p)||rwSources.has(p);
+ const absent=gen.precache.filter(p=>!shipped(p));
+ const differs=gen.files.filter(([p,,h])=>have.has(p)&&bySha.get(p)!==h).map(([p])=>p);
+ const missingFiles=gen.files.filter(([p])=>!shipped(p)).map(([p])=>p);
+ const pinned=['packages','worlds'].filter(k=>gen.manifests[k]&&bySha.get(gen.manifests[k].path)!==gen.manifests[k].sha256);
+ (!buildId||buildId!==actual||absent.length||differs.length||missingFiles.length||pinned.length)
+  ?fail('5-offline',{buildId,actual,absent,differs:differs.slice(0,20),missingFiles:missingFiles.slice(0,20),pinned})
+  :ok('5-offline',{buildId,precache:gen.precache.length,files:gen.files.length,cachePrefixOnly:/startsWith\('mindlab6-sw-'\)/.test(sw)||/CACHE_PREFIX='mindlab6-sw-scope:'/.test(sw)});}
 
 // 6 update
 let update=null;

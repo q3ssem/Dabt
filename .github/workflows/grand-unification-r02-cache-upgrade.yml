@@ -1,8 +1,8 @@
-name: Grand Unification R02 cache upgrade
+name: G1 atomic update — worker unit (replaces R02 cache upgrade)
 on:
   push:
-    branches: [integration/mindlab-vi-grand-unification-r02]
-    paths: ['sw.js','tools/grand-unification-r02-cache-upgrade.test.mjs','.github/workflows/grand-unification-r02-cache-upgrade.yml']
+    branches: [integration/mindlab-vi-grand-unification-r02, integration/mindlab-vi-crystal-ii-r01]
+    paths: ['sw.js','GENERATION_MANIFEST.json','TITAN/tools/build-generation.mjs','tools/g1-generation.test.mjs','.github/workflows/grand-unification-r02-cache-upgrade.yml']
 permissions:
   contents: read
 jobs:
@@ -13,4 +13,5 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: node tools/grand-unification-r02-cache-upgrade.test.mjs
+      - run: node TITAN/tools/build-generation.mjs --check
+      - run: node tools/g1-generation.test.mjs
