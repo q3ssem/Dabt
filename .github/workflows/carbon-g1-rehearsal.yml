@@ -17,9 +17,8 @@ jobs:
         run: |
           node TITAN/tools/build-engine-packages.mjs
           git diff --exit-code -- 04_PUZZLES/PACKAGE_MANIFESTS.json
-          node TITAN/tools/build-world-offline-manifest.mjs
-          node TITAN/tools/build-generation.mjs
-          node TITAN/tools/build-generation.mjs --check
+          node TITAN/tools/build-world-offline-manifest.mjs --check
+                    node TITAN/tools/build-generation.mjs --check
       - name: Preserve generated manifests for exact commit finalization
         uses: actions/upload-artifact@v4
         with:
@@ -65,9 +64,8 @@ jobs:
       - run: playwright install --with-deps ${{ matrix.engine }}
       - name: Generate exact identity in checkout
         run: |
-          node TITAN/tools/build-world-offline-manifest.mjs
-          node TITAN/tools/build-generation.mjs
-          node TITAN/tools/build-generation.mjs --check
+          node TITAN/tools/build-world-offline-manifest.mjs --check
+                    node TITAN/tools/build-generation.mjs --check
       - name: Combined navigation
         run: python 09_QA/combined_navigation.py ${{ matrix.engine }} --report navigation.json
       - name: Real same-origin R07 to atomic update and offline reopen
