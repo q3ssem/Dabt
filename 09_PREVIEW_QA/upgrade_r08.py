@@ -59,6 +59,11 @@ with tempfile.TemporaryDirectory() as directory:
      if page.evaluate(ready):break
      page.wait_for_timeout(250)
     else:raise AssertionError('new generation not active after 180 s')
+    # Verify the shell dependency is present in the new pinned cache, not merely in shell.
+    pinned=page.evaluate("""async()=>{const keys=await caches.keys(),name=keys.find(n=>n.includes('liquid-r08-2')&&n.endsWith('-verified'));if(!name)return null;const c=await caches.open(name);const u=new URL('02_CORE/tone.js',new URL('../',location.href)).href;const response=await c.match(u);if(!response?.ok)return null;const body=await response.arrayBuffer();return {bytes:body.byteLength,sha256:Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',body)),x=>x.toString(16).padStart(2,'0')).join('')}}""")
+    manifest=json.loads((new/'04_PUZZLES/PACKAGE_MANIFESTS.json').read_text())
+    tone=next(f for p in manifest['packages'] if p['id']=='pz_xloot' for f in p['code'] if f['path']=='02_CORE/tone.js')
+    assert pinned=={'bytes':tone['bytes'],'sha256':tone['sha256']},f'Pinned shell dependency not preserved: {pinned}'
     page.reload();expect(page.locator('#screen')).to_have_attribute('data-cr-page','library')
     after=page.evaluate("()=>Object.fromEntries(['mindlab6:pz_xloot','mindlab6:settings'].map(k=>[k,localStorage.getItem(k)]))")
     assert before==after,'Saved puzzle/settings bytes changed during upgrade'
@@ -79,7 +84,7 @@ with tempfile.TemporaryDirectory() as directory:
     print('R08_REAL_UPGRADE '+json.dumps(report),flush=True)
    except Exception:
     try:
-     print('R08_UPGRADE_FAILURE '+json.dumps({'url':page.url,'console':messages[-20:],'errors':errors,'screen':page.locator('#screen').inner_text(timeout=3000)[:1200],'openFailures':page.evaluate("window.mindlabLiquidDiagnostics?.openFailures()??[]"),'cacheDiagnostic':page.evaluate("""async()=>{const keys=await caches.keys();const names=keys.filter(n=>n.endsWith('-verified')&&n.includes('liquid-r08-2'));const report={online:navigator.onLine,keys,files:[]};for(const name of names){const c=await caches.open(name);for(const req of await c.keys()){if(!req.url.includes('/dragonwar1/071/')&&!req.url.endsWith('/dragonwar1/runtime.mjs'))continue;try{let res=await c.match(req);const key=res?.headers.get('x-mindlab-media-key');if(key)res=await c.match(new URL('../__mindlab_internal__/media/'+key,location.href).href);report.files.push({path:new URL(req.url).pathname,status:res?.status,bytes:res?(await res.arrayBuffer()).byteLength:null});}catch(e){report.files.push({path:new URL(req.url).pathname,error:String(e)})}}}return report}""")},ensure_ascii=False),flush=True)
+     print('R08_UPGRADE_FAILURE '+json.dumps({'url':page.url,'console':messages[-20:],'errors':errors,'screen':page.locator('#screen').inner_text(timeout=3000)[:1200],'openFailures':page.evaluate("window.mindlabLiquidDiagnostics?.openFailures()??[]"),'cacheDiagnostic':page.evaluate("""async()=>{const keys=await caches.keys();const names=keys.filter(n=>n.endsWith('-verified')&&n.includes('liquid-r08-2'));const report={online:navigator.onLine,keys,files:[]};for(const name of names){const c=await caches.open(name);for(const req of await c.keys()){if(!req.url.includes('/dragonwar1/071/')&&!req.url.endsWith('/dragonwar1/runtime.mjs')&&!req.url.endsWith('/02_CORE/tone.js'))continue;try{let res=await c.match(req);const key=res?.headers.get('x-mindlab-media-key');if(key)res=await c.match(new URL('../__mindlab_internal__/media/'+key,location.href).href);report.files.push({path:new URL(req.url).pathname,status:res?.status,bytes:res?(await res.arrayBuffer()).byteLength:null});}catch(e){report.files.push({path:new URL(req.url).pathname,error:String(e)})}}}return report}""")},ensure_ascii=False),flush=True)
      page.screenshot(path=str(out/'upgrade-failure.png'))
     except Exception as diagnostic:print('upgrade diagnostic unavailable: '+str(diagnostic),flush=True)
     raise

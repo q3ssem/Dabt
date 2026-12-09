@@ -7,7 +7,7 @@
 // R02: verify or refresh cached runtime resources before activation; preserve the old worker on failure.
 const SCOPE=new URL(self.registration.scope);
 const CACHE_PREFIX='mindlab6-sw-scope:'+encodeURIComponent(SCOPE.pathname)+':';
-const VERSION=CACHE_PREFIX+'crystal-iii-smart-preload-r03-5-storage-r04-2-liquid-r08-2-fusion-r18a';
+const VERSION=CACHE_PREFIX+'crystal-iii-smart-preload-r03-5-storage-r04-2-liquid-r08-2-fusion-r18b';
 const SHELL=["./03_APPLICATION/ui/offline-library.js","./03_APPLICATION/ui/stage-gate.js","./03_APPLICATION/ui/choice-controls.js","./03_APPLICATION/ui/stage-policy.js","./03_APPLICATION/ui/completion.js","./03_APPLICATION/ui/polish-sound.js","./02_CORE/tone.js","./manifest.webmanifest","./03_APPLICATION/ui/app-icon.svg","./03_APPLICATION/ui/runtime-fit.js","./","./index.html","./03_APPLICATION/index.html","./03_APPLICATION/app.js","./03_APPLICATION/style.css","./03_APPLICATION/shell-polish.css","./03_APPLICATION/ui/tokens.css","./03_APPLICATION/ui/components.css","./03_APPLICATION/ui/crystal.css","./03_APPLICATION/ui/components.js","./03_APPLICATION/ui/icons.js","./03_APPLICATION/ui/efficiency.js","./03_APPLICATION/titan-integration.js","./03_APPLICATION/library-sound.js","./03_APPLICATION/world-display.js","./03_APPLICATION/restore-transaction.js","./03_APPLICATION/restore-gate.js","./03_APPLICATION/navigation.js","./03_APPLICATION/presentation.js","./03_APPLICATION/i18n-catalog.js","./03_APPLICATION/content/routes.json","./03_APPLICATION/content/presentation.json","./02_CORE/settings.js","./02_CORE/text-settings.js","./02_CORE/i18n.js","./02_CORE/player-experience.js","./02_CORE/self-check.js","./02_CORE/backup.js","./02_CORE/save-guard.js","./02_CORE/verified-import.js","./02_CORE/registry.js","./02_CORE/host.js","./02_CORE/scope.js","./02_CORE/audio.js","./02_CORE/save.js","./02_CORE/station-context.js","./02_CORE/progress.js","./04_PUZZLES/PUZZLE_REGISTRY.json","./04_PUZZLES/PACKAGE_MANIFESTS.json","./04_PUZZLES/dragonwar1/register.mjs","./NEUROGENESIS/results.mjs","./NEUROGENESIS/index.html","./ATHRAN/regenesis/index.html","./ATHRAN/regenesis/app.mjs","./SEVEN_SEAS/07_LAB/seven-seas-host/index.html","./SEVEN_SEAS/07_LAB/seven-seas-host/lab.js","./03_APPLICATION/ui/stage-strip.js"];
 // Upgrade must not carry stale code or art into a new manifest generation.
 
@@ -302,6 +302,13 @@ async function limited(items,fn){let i=0;await Promise.all(Array.from({length:Ma
 // Legacy unscoped cache names were shared across app scopes on an origin.
 // Only migrate pinned, exact-scope legacy generations. Do not delete them automatically.
 function isScopedGeneration(name){return name.startsWith(CACHE_PREFIX)}
+// Shell members can also be pinned package dependencies (e.g. tone.js).
+// Retain verified-cache membership on upgrade for native offline import.
+function eligibleMigrationRequest(req,{required,expected,wasVerified,scoped}){
+ return ownURL(req.url)&&req.method==='GET'&&!req.url.startsWith(INTERNAL)&&
+  (!required.has(req.url)||(wasVerified&&expected.has(req.url)))&&
+  (scoped||expected.has(req.url));
+}
 async function previousGenerations(){
  const names=await caches.keys(),legacyVerified=new Set();
  const scoped=names.filter(name=>isScopedGeneration(name)&&name!==VERSION&&name!==PRELOAD);
@@ -336,7 +343,8 @@ self.addEventListener('install',e=>{e.waitUntil((async()=>{
   const previous=new Map();
   for(const k of await previousGenerations()){
    const cache=await caches.open(k);
-   for(const req of await cache.keys())if(ownURL(req.url)&&req.method==='GET'&&!required.has(req.url)&&!req.url.startsWith(INTERNAL)&&(isScopedGeneration(k)||expected.has(req.url))){const wasVerified=k.endsWith('-verified');if(wasVerified||!previous.has(req.url))previous.set(req.url,{cache,req,wasVerified});}
+   const wasVerified=k.endsWith('-verified');
+   for(const req of await cache.keys())if(eligibleMigrationRequest(req,{required,expected,wasVerified,scoped:isScopedGeneration(k)})){if(wasVerified||!previous.has(req.url))previous.set(req.url,{cache,req,wasVerified});}
   }
   // Migration writes of identical content serialize as well. Old generation remains
   // untouched until activation, including when quota or integrity aborts installation.

@@ -1,7 +1,7 @@
 name: Crystal II polish QA
 on:
   push:
-    branches: ['integration/mindlab-vi-crystal-ii-r01', 'integration/mindlab-vi-artistic-fusion-r01']
+    branches: ['integration/mindlab-vi-crystal-ii-r01', 'integration/mindlab-vi-artistic-fusion-r01', 'integration/mindlab-vi-grand-unification-omega-r01']
   workflow_dispatch:
 permissions:
   contents: read

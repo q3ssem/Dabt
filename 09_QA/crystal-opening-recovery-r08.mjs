@@ -23,3 +23,18 @@ const detached=await ctx.independent(oldResponse);
 assert.equal(await detached.text(),src);assert.equal(detached.url,'');assert.equal(detached.headers.get('content-type'),'text/javascript');assert.equal(detached.headers.get('content-encoding'),null);assert.equal(detached.headers.get('content-length'),null);
 let stored;await ctx.store({put:async(url,response)=>{stored=response}},baseURL+path,entry,new Response(src));assert.equal(await stored.text(),src);
 console.log('R18 independently materialized verified response PASS');
+
+// R18B: preserve digest-pinned shell dependencies across cache generations.
+vm.runInContext('this.eligible=eligibleMigrationRequest;',ctx);
+const overlapURL=baseURL+'02_CORE/tone.js',shellOnlyURL=baseURL+'03_APPLICATION/app.js';
+const ordinaryURL=baseURL+'04_PUZZLES/dragonwar1/071/driver.mjs';
+const required=new Set([overlapURL,shellOnlyURL]),expected=new Map([[overlapURL,{}],[ordinaryURL,{}]]);
+const request=url=>({url,method:'GET'});
+const eligible=(url,wasVerified,scoped=true)=>ctx.eligible(request(url),{required,expected,wasVerified,scoped});
+assert.equal(eligible(overlapURL,true),true);assert.equal(eligible(overlapURL,false),false);
+assert.equal(eligible(shellOnlyURL,true),false);assert.equal(eligible(ordinaryURL,true),true);
+assert.equal(eligible('https://foreign.example/02_CORE/tone.js',true),false);
+assert.equal(eligible(baseURL+'__mindlab_internal__/media/test',true),false);
+assert.equal(eligible(overlapURL,true,false),true);
+assert.equal(ctx.eligible({url:overlapURL,method:'POST'},{required,expected,wasVerified:true,scoped:true}),false);
+console.log('R18B shell/verified overlap migration eligibility PASS');
