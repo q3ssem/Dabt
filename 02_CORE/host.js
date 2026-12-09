@@ -5,9 +5,9 @@ export class Host {
  constructor(registry,services={}){this.#registry=registry;this.#services=services;}
  close(){this.#epoch++;const scope=this.#scope,controller=this.#controller;this.#scope=undefined;this.#controller=undefined;this.#driver=undefined;this.#manifest=undefined;this.#ready=false;this.#pendingWin=false;this.#stage=null;this.#reportedFinal=false;try{controller?.abort()}finally{scope?.dispose()}}
  async open(id,target){
-  this.close();const epoch=this.#epoch;const entry=this.#registry.get(id);if(!entry)throw new Error('unknown puzzle');let module;
-  try{module=await entry.loader()}catch(e){if(epoch!==this.#epoch)return false;throw e}if(epoch!==this.#epoch)return false;
-  const scope=new Scope(),controller=new AbortController();this.#scope=scope;this.#controller=controller;this.#status={restore:'not-configured',save:'not-configured',reward:false};
+  this.close();const epoch=this.#epoch;const entry=this.#registry.get(id);if(!entry)throw new Error('unknown puzzle');let module;const controller=new AbortController();this.#controller=controller;
+  try{module=await entry.loader({signal:controller.signal})}catch(e){if(epoch!==this.#epoch)return false;this.close();throw e}if(epoch!==this.#epoch)return false;
+  const scope=new Scope();this.#scope=scope;this.#status={restore:'not-configured',save:'not-configured',reward:false};
   try{
    const root=target.ownerDocument.createElement('div');root.className='puzzle-runtime';target.appendChild(root);scope.add(()=>root.remove());
    const audio=this.#services.audio,lease={};const active=()=>!scope.closed&&epoch===this.#epoch;

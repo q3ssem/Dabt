@@ -18,7 +18,12 @@ function offlineModuleURL(text,mime,original){return dataURL(new TextEncoder().e
 const ASSET_MIME=Object.freeze({png:'image/png',webp:'image/webp',jpg:'image/jpeg',jpeg:'image/jpeg',gif:'image/gif',svg:'image/svg+xml',avif:'image/avif',woff:'font/woff',woff2:'font/woff2',ttf:'font/ttf',otf:'font/otf',wav:'audio/wav',ogg:'audio/ogg',mp3:'audio/mpeg',m4a:'audio/mp4'});
 export function createVerifiedImporter({baseURL,fetcher=globalThis.fetch.bind(globalThis),crypto=globalThis.crypto,cacheStorage=globalThis.caches,isOffline=()=>globalThis.navigator?.onLine===false}){
  const base=new URL(baseURL,location.href);
- async function bytesOf(f,signal){
+ async function cacheCandidates(){
+  const prefix='mindlab6-sw-scope:'+encodeURIComponent(base.pathname)+':';let names=[];try{names=await cacheStorage?.keys()??[]}catch{}
+  const scoped=names.filter(n=>n.startsWith(prefix)&&n.endsWith('-verified'));
+  return scoped.length?scoped:names.filter(n=>n.startsWith('mindlab6-sw-')&&!n.startsWith('mindlab6-sw-scope:')&&n.endsWith('-verified'));
+ }
+ async function bytesOf(f,signal,candidates){
   const url=new URL(f.path,base).href;
   const checked=async r=>{
    signal?.throwIfAborted();
@@ -35,11 +40,7 @@ export function createVerifiedImporter({baseURL,fetcher=globalThis.fetch.bind(gl
   if(offline&&cacheStorage){
    const ext=f.path.split('.').pop().toLowerCase();
    const mediaKey=Object.hasOwn(ASSET_MIME,ext)?ext+':'+f.bytes+':'+f.sha256:null;
-   const prefix='mindlab6-sw-scope:'+encodeURIComponent(base.pathname)+':';
-   let names=[];try{names=await cacheStorage.keys()}catch{}
-   const scoped=names.filter(n=>n.startsWith(prefix)&&n.endsWith('-verified'));
-   const candidates=scoped.length?scoped:names.filter(n=>n.startsWith('mindlab6-sw-')&&!n.startsWith('mindlab6-sw-scope:')&&n.endsWith('-verified'));
-   for(const name of candidates){
+   for(const name of candidates??await cacheCandidates()){
     signal?.throwIfAborted();
     try{let r=await cacheStorage.match(url,{cacheName:name});const alias=r?.headers.get('x-mindlab-media-key');if(alias){if(!mediaKey||alias!==mediaKey)continue;r=await cacheStorage.match(new URL('__mindlab_internal__/media/'+mediaKey,base).href,{cacheName:name});}const b=await checked(r);if(b)return b}catch(e){if(signal?.aborted)throw e;}
    }
@@ -54,24 +55,41 @@ export function createVerifiedImporter({baseURL,fetcher=globalThis.fetch.bind(gl
   signal?.throwIfAborted();
   const offline=isOffline();
   const moduleURL=(text,mime,path)=>offline?offlineModuleURL(text,mime,new URL(path,base).href):URL.createObjectURL(new Blob([text],{type:mime}));
-  const byPath=new Map(pkg.code.map(f=>[f.path,f]));
-  const urlOf=new Map();
-  for(const f of pkg.code){// manifest order: dependencies before dependants
-   const key=base.href+'|'+(offline?'data':'blob')+'|'+f.path+'@'+f.sha256;
-   if(!moduleCache.has(key))moduleCache.set(key,(async()=>{
-    const text=new TextDecoder().decode(await bytesOf(f,signal));
+  const byPath=new Map(pkg.code.map(f=>[f.path,f])),urlOf=new Map();
+  const keyOf=f=>base.href+'|'+(offline?'data':'blob')+'|'+f.path+'@'+f.sha256;
+  // Read/hash independent sources in groups of three. Preserve manifest dependency order
+  // when rewriting and evaluating. No shared pending promise tied to another session's abort.
+  const candidates=offline&&cacheStorage?await cacheCandidates():undefined;
+  const missing=pkg.code.filter(f=>!moduleCache.has(keyOf(f))),sources=new Map();
+  for(let i=0;i<missing.length;i+=3){
+   signal?.throwIfAborted();
+   const batch=missing.slice(i,i+3);
+   const results=await Promise.allSettled(batch.map(async f=>[f.path,new TextDecoder().decode(await bytesOf(f,signal,candidates))]));
+   const failed=results.find(r=>r.status==='rejected');if(failed)throw failed.reason;
+   for(const r of results)sources.set(...r.value);
+  }
+  signal?.throwIfAborted();
+  for(const f of pkg.code){
+   const key=keyOf(f);
+   if(!moduleCache.has(key)){
+    const text=sources.get(f.path);if(text===undefined)throw Error('verified source missing: '+f.path);let url;
     // JSON modules (import x from './a.json' with {type:'json'}) must keep a JSON MIME type and are not rewritten.
-    if(/\.json$/i.test(f.path))return moduleURL(text,'application/json',f.path);
+    if(/\.json$/i.test(f.path))url=moduleURL(text,'application/json',f.path);
+    else{
     const dir=f.path.slice(0,f.path.lastIndexOf('/')+1);
     const resolve=spec=>{if(!/^\.{1,2}\//.test(spec))throw Error('non-relative import in package: '+spec);const p=new URL(spec,'https://pkg/'+dir).pathname.slice(1);const dep=byPath.get(p);if(!dep)throw Error('import outside manifest: '+p);const u=urlOf.get(p);if(!u)throw Error('dependency order violated: '+p);return u;};
     const rewritten=text.replace(SPEC,(m,a,q1,s1,b,q2,s2,c,q3,s3,d)=>a!==undefined?a+q1+resolve(s1)+q1:b!==undefined?b+q2+resolve(s2)+q2:c+q3+resolve(s3)+q3+d)
      .replace(/\bimport\.meta\.url\b/g,JSON.stringify(new URL(f.path,base).href));
-    return moduleURL(rewritten,'text/javascript',f.path);
-   })().catch(e=>{moduleCache.delete(key);throw e}));
-   urlOf.set(f.path,await moduleCache.get(key));
+    url=moduleURL(rewritten,'text/javascript',f.path);
+    }
+
+    moduleCache.set(key,url);
+   }
+   urlOf.set(f.path,moduleCache.get(key));
   }
   signal?.throwIfAborted();
   const module=await import(urlOf.get(pkg.entry));
+  signal?.throwIfAborted();
   if(!offline||typeof module.createDriver!=='function')return module;
   // The adapter receives only this package's pinned resources. No global fetch or
   // DOM monkey-patch; every read is re-verified and bound to the host session signal.

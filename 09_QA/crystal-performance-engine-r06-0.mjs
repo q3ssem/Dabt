@@ -1,0 +1,30 @@
+import assert from 'node:assert/strict';
+import {createHash,webcrypto} from 'node:crypto';
+import {createVerifiedImporter} from '../02_CORE/verified-import.js';
+import {Host} from '../02_CORE/host.js';
+import {Registry} from '../02_CORE/registry.js';
+globalThis.location={href:'https://fixture.example/r06/03_APPLICATION/index.html'};
+const baseURL='https://fixture.example/r06/';
+const rows=new Map(Array.from({length:6},(_,i)=>['04_PUZZLES/r06/d'+i+'.mjs','export const x='+i+';']));
+const entry='04_PUZZLES/r06/entry.mjs';rows.set(entry,"import {x} from './d5.mjs';export const answer=x+1;");
+const code=[...rows].map(([path,src])=>({path,bytes:Buffer.byteLength(src),sha256:createHash('sha256').update(src).digest('hex')}));
+const pkg={entry,code,assets:[]};
+let active=0,peak=0,reads=0,keys=0;
+const cache={keys:async()=>{keys++;return []}};
+const importer=createVerifiedImporter({baseURL,crypto:webcrypto,cacheStorage:cache,isOffline:()=>true,fetcher:async url=>{
+ reads++;active++;peak=Math.max(peak,active);
+ try{await new Promise(r=>setTimeout(r,5));return new Response(rows.get(new URL(url).pathname.slice('/r06/'.length)))}finally{active--}
+}});
+assert.equal((await importer.load(pkg)).answer,6);assert.equal(peak,3);assert.equal(reads,7);assert.equal(keys,1);
+assert.equal((await importer.load(pkg)).answer,6);assert.equal(reads,7);
+const registry=new Registry();let received=null,aborts=0;
+registry.register({id:'pz_abort',version:'1'},({signal})=>new Promise((resolve,reject)=>{received=signal;signal.addEventListener('abort',()=>{aborts++;reject(signal.reason)},{once:true})}));
+const host=new Host(registry);const opening=host.open('pz_abort',null);assert.ok(received);host.close();assert.equal(await opening,false);assert.equal(aborts,1);assert.equal(host.diagnostics().mounted,false);
+const abortEntry='04_PUZZLES/r06/abort.mjs',src='export const answer=19;';
+const abortedPkg={entry:abortEntry,code:[{path:abortEntry,bytes:Buffer.byteLength(src),sha256:createHash('sha256').update(src).digest('hex')}],assets:[]};
+const controller=new AbortController();let started;
+const ready=new Promise(r=>started=r);
+const abortImporter=createVerifiedImporter({baseURL,crypto:webcrypto,cacheStorage:null,isOffline:()=>true,fetcher:async(url,{signal})=>{if(signal) return new Promise((resolve,reject)=>{started();signal.addEventListener('abort',()=>reject(signal.reason),{once:true})});return new Response(src)}});
+const pending=abortImporter.load(abortedPkg,{signal:controller.signal});await ready;controller.abort();await assert.rejects(pending,{name:'AbortError'});
+assert.equal((await abortImporter.load(abortedPkg)).answer,19);
+console.log(JSON.stringify({parallelReads:peak,verifiedReads:reads,cacheEnumerationPerColdLoad:1,warmReuse:true,hostAbort:true,abortedRetry:true}));
