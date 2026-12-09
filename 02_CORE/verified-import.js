@@ -36,13 +36,13 @@ export function createVerifiedImporter({baseURL,fetcher=globalThis.fetch.bind(gl
   };
   // Native offline fetch may fail before reaching the controlling worker.
   // Existing verified caches are only candidates: check pinned digest again.
-  const offline=isOffline();
+  const offline=isOffline();let cachedFailure;
   if(offline&&cacheStorage){
    const ext=f.path.split('.').pop().toLowerCase();
    const mediaKey=Object.hasOwn(ASSET_MIME,ext)?ext+':'+f.bytes+':'+f.sha256:null;
    for(const name of candidates??await cacheCandidates()){
     signal?.throwIfAborted();
-    try{let r=await cacheStorage.match(url,{cacheName:name});const alias=r?.headers.get('x-mindlab-media-key');if(alias){if(!mediaKey||alias!==mediaKey)continue;r=await cacheStorage.match(new URL('__mindlab_internal__/media/'+mediaKey,base).href,{cacheName:name});}const b=await checked(r);if(b)return b}catch(e){if(signal?.aborted)throw e;}
+    try{let r=await cacheStorage.match(url,{cacheName:name});const alias=r?.headers.get('x-mindlab-media-key');if(alias){if(!mediaKey||alias!==mediaKey)continue;r=await cacheStorage.match(new URL('__mindlab_internal__/media/'+mediaKey,base).href,{cacheName:name});}const b=await checked(r);if(b)return b}catch(e){if(signal?.aborted)throw e;cachedFailure=e;}
    }
   }
   const options={signal,cache:offline?'default':'no-cache',credentials:'same-origin'};
@@ -50,6 +50,7 @@ export function createVerifiedImporter({baseURL,fetcher=globalThis.fetch.bind(gl
   try{const r=await fetcher(url,options);if(!r.ok)throw Error('package file unavailable: '+f.path);const b=await checked(r);if(b)return b;failure=Error('package integrity failure: '+f.path)}catch(e){if(signal?.aborted)throw e;failure=e}
   // One fresh network retry, only online. A stale worker/CDN response never bypasses the pinned digest.
   if(!offline){signal?.throwIfAborted();const fresh=new URL(url);fresh.searchParams.set('__ml_recover',f.sha256);try{const r=await fetcher(fresh.href,{...options,cache:'reload'});const b=await checked(r);if(b)return b}catch(e){if(signal?.aborted)throw e}}
+  if(offline)throw Error('verified offline bytes unavailable: '+f.path+'; '+String(failure?.message??failure)+(cachedFailure?'; cache: '+String(cachedFailure.message??cachedFailure):''),{cause:failure});
   throw failure;
  }
  async function load(pkg,{signal}={}){
@@ -89,7 +90,7 @@ export function createVerifiedImporter({baseURL,fetcher=globalThis.fetch.bind(gl
    urlOf.set(f.path,moduleCache.get(key));
   }
   signal?.throwIfAborted();
-  const module=await import(urlOf.get(pkg.entry));
+  let module;try{module=await import(urlOf.get(pkg.entry));}catch(error){if(signal?.aborted)throw error;throw Error('verified module import failed ('+(offline?'data':'blob')+'): '+pkg.entry+'; '+String(error?.message??error),{cause:error});}
   signal?.throwIfAborted();
   if((!offline&&pkg.id!=='pz_xloot')||typeof module.createDriver!=='function')return module;
   // The adapter receives only this package's pinned resources. No global fetch or

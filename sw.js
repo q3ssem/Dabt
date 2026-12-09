@@ -7,7 +7,7 @@
 // R02: verify or refresh cached runtime resources before activation; preserve the old worker on failure.
 const SCOPE=new URL(self.registration.scope);
 const CACHE_PREFIX='mindlab6-sw-scope:'+encodeURIComponent(SCOPE.pathname)+':';
-const VERSION=CACHE_PREFIX+'crystal-iii-smart-preload-r03-5-storage-r04-2-liquid-r08-2';
+const VERSION=CACHE_PREFIX+'crystal-iii-smart-preload-r03-5-storage-r04-2-liquid-r08-2-fusion-r18a';
 const SHELL=["./03_APPLICATION/ui/offline-library.js","./03_APPLICATION/ui/stage-gate.js","./03_APPLICATION/ui/choice-controls.js","./03_APPLICATION/ui/stage-policy.js","./03_APPLICATION/ui/completion.js","./03_APPLICATION/ui/polish-sound.js","./02_CORE/tone.js","./manifest.webmanifest","./03_APPLICATION/ui/app-icon.svg","./03_APPLICATION/ui/runtime-fit.js","./","./index.html","./03_APPLICATION/index.html","./03_APPLICATION/app.js","./03_APPLICATION/style.css","./03_APPLICATION/shell-polish.css","./03_APPLICATION/ui/tokens.css","./03_APPLICATION/ui/components.css","./03_APPLICATION/ui/crystal.css","./03_APPLICATION/ui/components.js","./03_APPLICATION/ui/icons.js","./03_APPLICATION/ui/efficiency.js","./03_APPLICATION/titan-integration.js","./03_APPLICATION/library-sound.js","./03_APPLICATION/world-display.js","./03_APPLICATION/restore-transaction.js","./03_APPLICATION/restore-gate.js","./03_APPLICATION/navigation.js","./03_APPLICATION/presentation.js","./03_APPLICATION/i18n-catalog.js","./03_APPLICATION/content/routes.json","./03_APPLICATION/content/presentation.json","./02_CORE/settings.js","./02_CORE/text-settings.js","./02_CORE/i18n.js","./02_CORE/player-experience.js","./02_CORE/self-check.js","./02_CORE/backup.js","./02_CORE/save-guard.js","./02_CORE/verified-import.js","./02_CORE/registry.js","./02_CORE/host.js","./02_CORE/scope.js","./02_CORE/audio.js","./02_CORE/save.js","./02_CORE/station-context.js","./02_CORE/progress.js","./04_PUZZLES/PUZZLE_REGISTRY.json","./04_PUZZLES/PACKAGE_MANIFESTS.json","./04_PUZZLES/dragonwar1/register.mjs","./NEUROGENESIS/results.mjs","./NEUROGENESIS/index.html","./ATHRAN/regenesis/index.html","./ATHRAN/regenesis/app.mjs","./SEVEN_SEAS/07_LAB/seven-seas-host/index.html","./SEVEN_SEAS/07_LAB/seven-seas-host/lab.js","./03_APPLICATION/ui/stage-strip.js"];
 // Upgrade must not carry stale code or art into a new manifest generation.
 
@@ -65,8 +65,14 @@ async function readVerified(cache,url,options){
  if(!validMediaKey(key))return null;
  return (await cache.match(MEDIA_PREFIX+key))??null;
 }
+// Materialize pinned decoded bytes into an independent response, never retain an old
+// generation's network-backed response body or its original URL/encoding metadata.
+async function independentPinnedResponse(response){
+ const headers=new Headers(),type=response.headers.get('content-type');if(type)headers.set('content-type',type);
+ return new Response(await response.arrayBuffer(),{status:200,headers});
+}
 async function storeVerified(cache,url,f,response){
- const key=mediaKey(f);if(!key){await cache.put(url,response);return false}
+ const key=mediaKey(f);if(!key){await cache.put(url,await independentPinnedResponse(response));return false}
  const canonical=contentURL(f),existing=await cache.match(canonical);
  const reused=!!existing&&await matches(existing,f);
  if(!reused){
@@ -336,7 +342,7 @@ self.addEventListener('install',e=>{e.waitUntil((async()=>{
   // untouched until activation, including when quota or integrity aborts installation.
   const migrationPending=new Map();
   const migrate=async(req,entry,response,target)=>{
-   if(target!==verified||!mediaKey(entry)){await target.put(req,response);return;}
+   if(target!==verified||!mediaKey(entry)){await target.put(req,entry?await independentPinnedResponse(response):response);return;}
    const key=mediaKey(entry),prior=migrationPending.get(key)??Promise.resolve();
    const task=prior.catch(()=>{}).then(()=>storeVerified(verified,req.url,entry,response));
    migrationPending.set(key,task);

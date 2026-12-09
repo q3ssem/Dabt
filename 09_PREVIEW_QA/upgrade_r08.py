@@ -27,7 +27,7 @@ with tempfile.TemporaryDirectory() as directory:
   with sync_playwright() as p:
    browser=getattr(p,engine).launch()
    ctx=browser.new_context(viewport={'width':430,'height':932},device_scale_factor=1,has_touch=True,is_mobile=True)
-   page=ctx.new_page();errors=[];messages=[];page.on('pageerror',lambda e:errors.append(str(e)));page.on('console',lambda m:messages.append({'type':m.type,'text':m.text[:500]}) if m.type in ('warning','error') else None)
+   page=ctx.new_page();errors=[];messages=[];page.on('pageerror',lambda e:errors.append(str(e)));page.on('console',lambda m:messages.append({'type':m.type,'text':m.text[:700]}) if m.type in ('warning','error') else None);page.on('requestfailed',lambda req:messages.append({'type':'requestfailed','url':req.url[:400],'text':req.failure}))
    try:
     page.goto(url)
     page.wait_for_function("!!navigator.serviceWorker.controller",timeout=60000)
@@ -79,7 +79,7 @@ with tempfile.TemporaryDirectory() as directory:
     print('R08_REAL_UPGRADE '+json.dumps(report),flush=True)
    except Exception:
     try:
-     print('R08_UPGRADE_FAILURE '+json.dumps({'url':page.url,'console':messages[-20:],'errors':errors,'screen':page.locator('#screen').inner_text(timeout=3000)[:1200],'openFailures':page.evaluate("window.mindlabLiquidDiagnostics?.openFailures()??[]")},ensure_ascii=False),flush=True)
+     print('R08_UPGRADE_FAILURE '+json.dumps({'url':page.url,'console':messages[-20:],'errors':errors,'screen':page.locator('#screen').inner_text(timeout=3000)[:1200],'openFailures':page.evaluate("window.mindlabLiquidDiagnostics?.openFailures()??[]"),'cacheDiagnostic':page.evaluate("""async()=>{const keys=await caches.keys();const names=keys.filter(n=>n.endsWith('-verified')&&n.includes('liquid-r08-2'));const report={online:navigator.onLine,keys,files:[]};for(const name of names){const c=await caches.open(name);for(const req of await c.keys()){if(!req.url.includes('/dragonwar1/071/')&&!req.url.endsWith('/dragonwar1/runtime.mjs'))continue;try{let res=await c.match(req);const key=res?.headers.get('x-mindlab-media-key');if(key)res=await c.match(new URL('../__mindlab_internal__/media/'+key,location.href).href);report.files.push({path:new URL(req.url).pathname,status:res?.status,bytes:res?(await res.arrayBuffer()).byteLength:null});}catch(e){report.files.push({path:new URL(req.url).pathname,error:String(e)})}}}return report}""")},ensure_ascii=False),flush=True)
      page.screenshot(path=str(out/'upgrade-failure.png'))
     except Exception as diagnostic:print('upgrade diagnostic unavailable: '+str(diagnostic),flush=True)
     raise
