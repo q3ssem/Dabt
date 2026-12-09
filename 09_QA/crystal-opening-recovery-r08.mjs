@@ -16,7 +16,7 @@ console.log('R08 checked recovery PASS: stale response retried, corrupt response
 import vm from 'node:vm';
 import {readFileSync} from 'node:fs';
 const ctx=vm.createContext({URL,Response,Headers,self:{registration:{scope:baseURL},addEventListener(){}}});
-vm.runInContext(readFileSync(new URL('../sw.js',import.meta.url),'utf8')+'\\nthis.independent=independentPinnedResponse;this.store=storeVerified;',ctx);
+vm.runInContext(readFileSync(new URL('../sw.js',import.meta.url),'utf8')+'\nthis.independent=independentPinnedResponse;this.store=storeVerified;',ctx);
 const oldResponse=new Response(src,{headers:{'content-type':'text/javascript','content-encoding':'gzip','content-length':'999'}});
 const detached=await ctx.independent(oldResponse);
 assert.equal(await detached.text(),src);assert.equal(detached.url,'');assert.equal(detached.headers.get('content-type'),'text/javascript');assert.equal(detached.headers.get('content-encoding'),null);assert.equal(detached.headers.get('content-length'),null);
