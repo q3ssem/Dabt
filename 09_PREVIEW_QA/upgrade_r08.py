@@ -52,7 +52,13 @@ with tempfile.TemporaryDirectory() as directory:
     (root/'next').symlink_to(new,target_is_directory=True);os.replace(root/'next',root/'Dabt')
     page.evaluate("""()=>{window.__upgradeChanged=false;navigator.serviceWorker.addEventListener('controllerchange',()=>window.__upgradeChanged=true,{once:true})}""")
     page.evaluate("async()=>{const r=await navigator.serviceWorker.getRegistration();await r.update()}")
-    page.wait_for_function("""async()=>window.__upgradeChanged && (await caches.keys()).some(n=>n.includes('liquid-r08-2')&&n.endsWith('-verified')) && !(await caches.keys()).some(n=>n.includes('liquid-r07-0'))""",timeout=180000)
+    # G0 fix: wait_for_function treats an async predicate's Promise as truthy and returned at once, so the
+    # page used to be reloaded while the new worker was still installing. Poll the real condition instead.
+    ready="""async()=>window.__upgradeChanged && (await caches.keys()).some(n=>n.includes('liquid-r08-2')&&n.endsWith('-verified')) && !(await caches.keys()).some(n=>n.includes('liquid-r07-0'))"""
+    for _ in range(720):
+     if page.evaluate(ready):break
+     page.wait_for_timeout(250)
+    else:raise AssertionError('new generation not active after 180 s')
     page.reload();expect(page.locator('#screen')).to_have_attribute('data-cr-page','library')
     after=page.evaluate("()=>Object.fromEntries(['mindlab6:pz_xloot','mindlab6:settings'].map(k=>[k,localStorage.getItem(k)]))")
     assert before==after,'Saved puzzle/settings bytes changed during upgrade'
