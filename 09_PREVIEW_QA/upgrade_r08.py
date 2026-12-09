@@ -27,7 +27,7 @@ with tempfile.TemporaryDirectory() as directory:
   with sync_playwright() as p:
    browser=getattr(p,engine).launch()
    ctx=browser.new_context(viewport={'width':430,'height':932},device_scale_factor=1,has_touch=True,is_mobile=True)
-   page=ctx.new_page();errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
+   page=ctx.new_page();errors=[];messages=[];page.on('pageerror',lambda e:errors.append(str(e)));page.on('console',lambda m:messages.append({'type':m.type,'text':m.text[:500]}) if m.type in ('warning','error') else None)
    try:
     page.goto(url)
     page.wait_for_function("!!navigator.serviceWorker.controller",timeout=60000)
@@ -71,5 +71,11 @@ with tempfile.TemporaryDirectory() as directory:
     report={'old':'4483686930c80893f79a7af5241aa07823ff5d6f','controllerChanged':True,'sameOrigin':True,'saveBytesPreserved':True,'settingsBytesPreserved':True,'restoredSelection':True,'offlineImagesDecoded':12,'pageErrors':errors,'physicalDevice':False}
     (out/'report.json').write_text(json.dumps(report,indent=2))
     print('R08_REAL_UPGRADE '+json.dumps(report),flush=True)
+   except Exception:
+    try:
+     print('R08_UPGRADE_FAILURE '+json.dumps({'url':page.url,'console':messages[-20:],'errors':errors,'screen':page.locator('#screen').inner_text(timeout=3000)[:1200],'openFailures':page.evaluate("window.mindlabLiquidDiagnostics?.openFailures()??[]")},ensure_ascii=False),flush=True)
+     page.screenshot(path=str(out/'upgrade-failure.png'))
+    except Exception as diagnostic:print('upgrade diagnostic unavailable: '+str(diagnostic),flush=True)
+    raise
    finally:ctx.close();browser.close()
  finally:server.shutdown();server.server_close()
