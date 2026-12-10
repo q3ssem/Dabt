@@ -274,3 +274,33 @@ html[data-motion=reduce] .cr-shell :is(.tile,.puzzle,.game,#catalog button,#list
 .cr-update-notice{display:flex;align-items:center;gap:8px;justify-content:space-between;border-bottom:1px solid var(--cr-line);padding:4px 0}
 html[data-contrast=high] .cr-shell[data-cr-view=library]:not(.playing-puzzle) nav[aria-label="التنقل الرئيسي"]>button[aria-current=page]{background:#fff;color:#111;text-decoration:underline}
 html[data-contrast=high] .cr-shell[data-cr-view=library] .cr-stage-tile[data-resume=true]{background:#111;color:#fff}
+
+/* G1 R08: compact public catalog grids; no runtime geometry changes. */
+.cr-shell[data-cr-view=library]:not(.playing-puzzle) #screen>:is(.grid,.cr-puzzle-grid,.station-grid,.search-results),
+.cr-shell[data-cr-view=landing] :is(.tiles,.list),
+.cr-shell[data-cr-view=brain] .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:stretch}
+.cr-shell[data-cr-view=library]:not(.playing-puzzle) #screen>[hidden],
+.cr-shell[data-cr-view=landing] [hidden],.cr-shell[data-cr-view=brain] [hidden]{display:none!important}
+.cr-shell[data-cr-view=library]:not(.playing-puzzle) #screen>.grid>.cr-card,
+.cr-shell[data-cr-view=library]:not(.playing-puzzle) .cr-puzzle-card,
+.cr-shell[data-cr-view=landing] :is(.tile,.puzzle),
+.cr-shell[data-cr-view=brain] .game,.cr-shell[data-cr-view=brain] .game.classic{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px;text-align:center;min-height:112px;min-width:0;padding:12px 8px;border:1px solid var(--cr-line);border-radius:14px;background:var(--cr-surface);box-shadow:none;overflow-wrap:anywhere}
+.cr-shell[data-cr-view=library]:not(.playing-puzzle) :is(.cr-card,.cr-puzzle-card) .cr-row-copy{flex:0 1 auto;align-items:center;text-align:center}
+.cr-shell[data-cr-view=library]:not(.playing-puzzle) :is(.cr-card,.cr-puzzle-card) .cr-row-chevron{display:none}
+.cr-shell[data-cr-view=library]:not(.playing-puzzle) #screen>.grid>.cr-card>.cr-count{position:absolute;inset-block-start:8px;inset-inline-end:8px;font-size:12px}
+.cr-shell[data-cr-view=library]:not(.playing-puzzle) .cr-puzzle-card .cr-card-state{position:static;align-self:center}
+.cr-shell[data-cr-view=brain] .game:not(.classic) img{width:100%;height:92px;object-fit:contain}
+.cr-shell[data-cr-view=brain] .game.classic img.classic-art{width:54px;height:54px}
+.cr-shell:not(.playing-puzzle) .cr-download-advanced>summary{min-height:48px;display:flex;align-items:center;font-weight:700;cursor:pointer}
+@media(min-width:600px){.cr-shell[data-cr-view=library]:not(.playing-puzzle) #screen>:is(.grid,.cr-puzzle-grid,.station-grid,.search-results),.cr-shell[data-cr-view=landing] :is(.tiles,.list),.cr-shell[data-cr-view=brain] .grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:350px){.cr-shell[data-cr-view=library]:not(.playing-puzzle) #screen>:is(.grid,.cr-puzzle-grid,.station-grid,.search-results),.cr-shell[data-cr-view=landing] :is(.tiles,.list),.cr-shell[data-cr-view=brain] .grid{grid-template-columns:minmax(0,1fr)}}
+html[data-text-size=large] .cr-shell[data-cr-view=library]:not(.playing-puzzle) #screen>:is(.grid,.cr-puzzle-grid,.station-grid,.search-results),html[data-text-size=large] .cr-shell[data-cr-view=landing] :is(.tiles,.list),html[data-text-size=large] .cr-shell[data-cr-view=brain] .grid{grid-template-columns:minmax(0,1fr)}
+
+.cr-shell[data-cr-view=sea] #catalog details[open]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.cr-shell[data-cr-view=sea] #catalog details[open]>summary{grid-column:1/-1}
+.cr-shell[data-cr-view=sea] #catalog details[open]>button,.cr-shell[data-cr-view=athran] #list .stations button{width:100%;height:100%;min-height:76px;padding:10px 8px;border:1px solid var(--cr-line);border-radius:12px;background:var(--cr-surface);text-align:center;overflow-wrap:anywhere}
+.cr-shell[data-cr-view=athran] #list .stations{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.cr-shell[data-cr-view=athran] #list .stations>li{min-width:0}
+@media(min-width:600px){.cr-shell[data-cr-view=sea] #catalog details[open],.cr-shell[data-cr-view=athran] #list .stations{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:350px){.cr-shell[data-cr-view=sea] #catalog details[open],.cr-shell[data-cr-view=athran] #list .stations{grid-template-columns:minmax(0,1fr)}}
+html[data-text-size=large] .cr-shell[data-cr-view=sea] #catalog details[open],html[data-text-size=large] .cr-shell[data-cr-view=athran] #list .stations{grid-template-columns:minmax(0,1fr)}
