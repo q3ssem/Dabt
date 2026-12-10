@@ -31,16 +31,15 @@ W.decorate=function(){const p=$('#play');if(!p||p.hidden)return;const g=W.curren
 new MutationObserver(W.decorate).observe($('#stage'),{childList:true,subtree:true});
 /* 5.1: one cropped file per library icon (the shared atlas let neighbouring cells show at the edges). */
 W.icon=i=>'<svg class="wc-icon" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><image href="watercolor/art/icon-'+i+'.webp" width="100" height="100"/></svg>';
-W.iconById={pz_lock:0,pz_stat:1,pz_scale:2,pz_pipe:3,pz_river:4,pz_rush:5,pz_grid:6,tol:7};
+W.iconById={pz_stat:1,pz_pipe:3,pz_river:4,pz_rush:5,pz_grid:6};
 /* 5.4: hand-painted 2D icons in the same maritime storybook direction as the island crew. */
 W.iconArtById={
  pz_xlock:'lock',pz_plock:'key',
  pz_pvalve:'lever',pz_parm:'gear',pz_zcomp:'compass',
  pz_zroute:'boat',pz_yhold:'boat',pz_abridge:'bridge',
- pz_stroke:'map',pz_tmap:'map',pz_ymap:'map',
- pz_pmirror:'mirror',pz_zshadow:'mirror',pz_wlake:'mirror',
+ pz_tmap:'map',pz_pmirror:'mirror',pz_zshadow:'mirror',pz_wlake:'mirror',
  pz_zstars:'crystal',pz_tdig:'pearlstand',pz_xloot:'chest',
- pz_ybell:'bell',pz_ashell:'shell',pz_alight:'lantern'
+ pz_ashell:'shell',pz_alight:'lantern'
 };
 W.iconArtUrl=name=>W.abs('watercolor/art/icons54/'+name+'.webp');
 /* 4.2.3: library icons — show the sprite itself as a square, framed by its own content (some cards reused an

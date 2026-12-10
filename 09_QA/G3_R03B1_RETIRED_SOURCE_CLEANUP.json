@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-10",
+  "gate": "G3",
+  "batch": "R03B1",
+  "base": "0aad00301b770838cccd90cd4599048f3c25b67f",
+  "ownerDirective": "احذف الالعاب المخفية والتي تم حذفها سابقا ونظف كودها تماما",
+  "status": "NINE_CONFIRMED_RETIRED_RUNNERS_REMOVED_REMAINING_LEGACY_AUDIT_OPEN",
+  "retiredSource": "LEGACY_NEURO/legacy/art.js RETIRED before this change",
+  "removed": [
+    "tol",
+    "pz_scale",
+    "pz_lights",
+    "pz_soko",
+    "pz_stroke",
+    "pz_laser",
+    "pz_lock",
+    "pz_ymap",
+    "pz_ybell"
+  ],
+  "changes": "Physically remove nine legacy runner functions, registry registrations, relevant icon and board mappings and retired entries in legacy art manifests/inventory; no migration or deletion of player records. No changes to independently implemented modern puzzle packages. Source history provides restoration.",
+  "results": {
+    "registryBefore": 154,
+    "registryAfter": 145,
+    "classic": 40,
+    "dailyOnly": [
+      "delay"
+    ],
+    "remainingLegacyPuzzle": 78,
+    "remainingLegacyChild": 26,
+    "chromium": {
+      "openClose": 40,
+      "exactSave": 40,
+      "medianReadyMs": 490,
+      "errors": 0
+    },
+    "webkit": {
+      "openClose": 40,
+      "exactSave": 40,
+      "medianReadyMs": 1078.5,
+      "errors": 0
+    },
+    "blockedChecks": 48,
+    "nodeSuites": "3/3",
+    "releaseGates": "6/6",
+    "offlineManifest": "fresh",
+    "brainFiles": 798,
+    "brainBytes": 36796064,
+    "reductionBytes": 49560
+  },
+  "limits": "Nine confirmed retired identities removed; 104 further hidden legacy identities still present. Shared helpers and any residual CSS/assets not independently proven orphaned are retained. Full scored rounds, legacy retired story shell, physical device and offline browser play not verified in this batch. G3 remains OPEN. main untouched."
+}

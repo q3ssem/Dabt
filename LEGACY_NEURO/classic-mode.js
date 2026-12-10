@@ -9,7 +9,7 @@
   'use strict';
   try { if (!localStorage.getItem('dabt:mode')) localStorage.setItem('dabt:mode', 'main'); } catch (e) {}
   // The 42 classic games restored by R03 (32 classic + 10 DX). Historically hidden games keep their rule.
-  var CLASSIC = ['dual','juggle','crash','loci','faces','cards','mylist','pm','mmap','compass','nav','delay','fold','matrix','tol','series','xw','hawk','piano','scene','symspan','glance','dd','racer','steps','radar','mot','conf','sw','brake','revspan','deduce',
+  var CLASSIC = ['dual','juggle','crash','loci','faces','cards','mylist','pm','mmap','compass','nav','delay','fold','matrix','series','xw','hawk','piano','scene','symspan','glance','dd','racer','steps','radar','mot','conf','sw','brake','revspan','deduce',
     'dx_cargo','dx_pack','dx_sort','dx_route','dx_memory','dx_balance','dx_turn','dx_order','dx_signal','dx_search'];
   window.MINDLAB_CLASSIC_IDS = CLASSIC.slice();
   var css = '.tab[data-tab="puz"]{display:none!important}' +

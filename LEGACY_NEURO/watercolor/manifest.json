@@ -121,10 +121,6 @@
       "file": "tracking",
       "family": "tracking"
     },
-    "tol": {
-      "file": "tower",
-      "family": "tower"
-    },
     "racer": {
       "file": "racer",
       "family": "racer"
@@ -144,11 +140,6 @@
       "family": "puzzle",
       "icon": "car"
     },
-    "pz_lock": {
-      "file": "pack-puzzle-craft-0",
-      "family": "puzzle",
-      "icon": "oldkey"
-    },
     "pz_pipe": {
       "file": "pipes",
       "family": "puzzle",
@@ -158,21 +149,6 @@
       "file": "pack-puzzle-worlds-2",
       "family": "puzzle",
       "icon": "tablet"
-    },
-    "pz_scale": {
-      "file": "pack-puzzle-craft-2",
-      "family": "puzzle",
-      "icon": "balance"
-    },
-    "pz_laser": {
-      "file": "pack-puzzle-craft-3",
-      "family": "puzzle",
-      "icon": "prism"
-    },
-    "pz_soko": {
-      "file": "pack-puzzle-worlds-2",
-      "family": "puzzle",
-      "icon": "crate"
     },
     "pz_sudo": {
       "file": "pack-puzzle-worlds-2",
@@ -199,20 +175,10 @@
       "family": "puzzle",
       "icon": "door"
     },
-    "pz_lights": {
-      "file": "pack-puzzle-worlds-2",
-      "family": "puzzle",
-      "icon": "lampOn"
-    },
     "pz_untangle": {
       "file": "pack-puzzle-worlds-2",
       "family": "puzzle",
       "icon": "chain"
-    },
-    "pz_stroke": {
-      "file": "pack-puzzle-worlds-2",
-      "family": "puzzle",
-      "icon": "mapp"
     },
     "pz_binary": {
       "file": "pack-puzzle-worlds-2",
@@ -263,16 +229,6 @@
       "file": "pack-puzzle-craft-0",
       "family": "puzzle",
       "icon": "skullk"
-    },
-    "pz_ybell": {
-      "file": "pack-puzzle-worlds-0",
-      "family": "puzzle",
-      "icon": "bell"
-    },
-    "pz_ymap": {
-      "file": "pack-puzzle-worlds-0",
-      "family": "puzzle",
-      "icon": "mapp"
     },
     "pz_yhold": {
       "file": "pack-puzzle-worlds-0",

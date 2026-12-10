@@ -146,7 +146,6 @@ const G=[
  {id:'delay',cat:'mem',hidden:1,ev:1,col:['#7AF0D2','#3FD0E8'],name:'التذكر المؤجل',lab:'Delayed Recall',why:'التذكر بعد فاصل زمني كان أقوى مؤشر عصبي نفسي لتحول ضعف الذاكرة البسيط إلى زهايمر.',how:[],norm:pct},
  {id:'fold',cat:'spa',ev:1,col:['#FFD9A0','#FF8FB1'],name:'طيّ الورق',lab:'Paper Folding',why:'تمرين «التصوّر المكاني»: في دراسة Wright 2008 تمرّن المشاركون 21 يومًا على طيّ الورق ذهنيًا، فتحسّن أيضًا الدوران الذهني الذي لم يتدربوا عليه، ومع أشكال جديدة لم يروها.',how:['تُطوى الورقة خطوة خطوة ثم تُثقب.','تخيّل فتحها، واختر شكلها بعد الفتح.','من المستوى 4 تظهر أسئلة المكعب: أي شكل يقابل الشكل المحاط بعد طيّ الشبكة؟'],norm:up(14),quiz:{dur:120,gen:genFold,max:6}},
  {id:'matrix',cat:'log',col:['#A6F05A','#2FD6A0'],name:'المصفوفات',lab:'Matrix Reasoning',why:'مصفوفات رافن أشهر مقياس للذكاء السائل، أي حل مشكلات لم ترها من قبل.',how:['شبكة 3×3 تتغير وفق قواعد.','حلّل الصفوف والأعمدة.','اختر الخانة الناقصة.'],norm:up(14),quiz:{dur:90,gen:genMatrix,max:5}},
- {id:'tol',cat:'log',col:['#FFD45A','#FF8A3D'],name:'برج لندن',lab:'Tower of London',why:'اختبار سريري يستخدمه أطباء الأعصاب لقياس التخطيط المسبق.',how:['انقل الكرات لتطابق شكل الهدف.','الأعمدة تتسع لـ3 ثم 2 ثم 1.','خطط قبل أن تتحرك: الحل المثالي بأقل حركات.'],norm:m=>m,run:runTOL},
  {id:'series',cat:'log',ev:1,col:['#C6F36B','#2FD6A0'],name:'سلاسل الأنماط',lab:'Letter & Shape Series',why:'هذا نوع تدريب الاستدلال في دراسة ACTIVE: بقي أثره 10 سنوات، وقلّت معه صعوبة المهام اليومية.',how:['تظهر سلسلة حروف أو أشكال بينها نمط.','اكتشف القاعدة: تكرار، أو قفز في الحروف الهجائية، أو تناوب.','اختر التالي. لا حساب، منطق فقط.'],norm:up(18),quiz:{dur:75,make:makeSeries,max:6}},
  {id:'xw',cat:'log',ev:1,manual:1,col:['#F7E27A','#9BE36A'],name:'الكلمات المتقاطعة',lab:'Daily Arabic Crossword',why:'في تجربة على مصابين بضعف إدراكي بسيط تفوّقت الكلمات المتقاطعة على ألعاب Lumosity في الذاكرة والوظائف اليومية بعد 78 أسبوعًا، مع ضمور أقل في الدماغ.',how:['المس خانة لتختار كلمتها، والمسها مرة ثانية لتبديل الاتجاه.','اكتب بلوحة الحروف؛ الأفقي يُقرأ من اليمين.','«كشف حرف» يساعدك لكنه يخصم من نتيجتك.'],norm:pct,run:runXW,nocd:1},
  {id:'hawk',cat:'spd',ev:1,col:['#FFB86B','#FF5E7E'],name:'عين الصقر',lab:'Hawk Eye · Visual Speed',why:'من عائلة تدريب السرعة الإدراكية التي خفّضت خطر الخرف في ACTIVE: يدرّب دقة الرؤية في أجزاء من الثانية.',how:['قبل كل سرب نعرض لك الطائر المختلف وشبيهه.','تومض الطيور حول المنتصف لحظة: المس مكان المختلف.','العرض يقصر كلما أصبت، ويطول إذا أخطأت.'],norm:m=>Math.round(clamp(1000*(1200-m)/1100,0,1000)),run:runHawk},
@@ -373,7 +372,6 @@ function showIntro(){stopAll();const g=curGame();header(g);if(g.kid){kidIntro(g)
   const L=S.st.lv,LV={loci:()=>L.loci&&`عدد الأشياء: <b class="num">${L.loci}</b>`,racer:()=>L.racer&&`مستوى الطريق: <b class="num">${L.racer}</b>`,
     dual:()=>`مستواك الحالي: <b class="ltr">${L.dual||1}-Back</b>`,dd:()=>L.dd&&`سرعة العرض الحالية: <b class="ltr num">${L.dd} ms</b>`,hawk:()=>`سرعة العرض: <b class="ltr num">${clamp(L.hawkMs||1000,250,1500)} ms</b>`,
     symspan:()=>`طول المجموعة: <b class="num">${clamp((L.symspan||3)-1,2,7)}</b>`,xw:()=>`المستوى <b class="num">${clamp(L.xw||1,1,5)}</b> من 5`,
-    tol:()=>`مستوى الألغاز: <b class="num">${clamp(L.tol||1,1,5)}</b> من 5`,
     mot:()=>L.motK>3&&`تبدأ بتتبع <b class="num">${clamp(L.motK-1,3,6)}</b> كرات`};
   const rk=gameRank(g.id),lt=LV[g.id]?LV[g.id]():'',lvl=(rk?`<div class="bestline">مستواك: <b class="num">${rk[0]}</b>${rk[1]?` من ${rk[1]}`:''} · يصعد مع الفوز وينزل مع الخسارة</div>`:'')+(lt?`<div class="bestline">${lt}</div>`:'');
   $('#stage').innerHTML=`<div class="intro">${g.puz?`<div class="arthero">${artImg(g.id)}</div>`:icoBox(g,'hero')}<div><div class="skill">${CATS[g.cat].n}</div><h2>${g.name}</h2></div>
@@ -382,9 +380,9 @@ function showIntro(){stopAll();const g=curGame();header(g);if(g.kid){kidIntro(g)
    <button class="go-btn" id="go">ابدأ</button>`;
   const go=()=>{if(g.prime)g.prime();countdown()};$('#go').onclick=go;if(g.puz)artFill($('#stage'));$('#go').focus();keyH=e=>{if(e.key==='Enter')go()}}
 function gameRank(id){const L=S.st.lv,q=GM[id]&&GM[id].quiz,b=(v,lo,hi,st,mx)=>clamp(Math.round((hi-clamp(v,lo,hi))/st)+1,1,mx);const gg=GM[id];
-  if(gg&&gg.kid)return[pzLv(id),pzMax(id)];if(id==='pz_rid')return null;if(gg&&gg.puz&&id!=='tol')return[pzLv(id),pzMax(id)];
+  if(gg&&gg.kid)return[pzLv(id),pzMax(id)];if(id==='pz_rid')return null;if(gg&&gg.puz)return[pzLv(id),pzMax(id)];
   switch(id){case 'dual':return[L.dual||1,0];case 'loci':return[(L.loci||5)-4,5];case 'faces':return[(L.faces||4)-3,5];
-   case 'pm':return[L.pm||1,0];case 'symspan':return[clamp((L.symspan||3)-1,2,7)-1,6];case 'nav':return[L.nav||1,0];case 'tol':return[L.tol||1,5];case 'xw':return[L.xw||1,5];
+   case 'pm':return[L.pm||1,0];case 'symspan':return[clamp((L.symspan||3)-1,2,7)-1,6];case 'nav':return[L.nav||1,0];case 'xw':return[L.xw||1,5];
    case 'hawk':return[((L.hawkLv||1)-1)*11+b(L.hawkMs||1000,250,1500,125,11),44];case 'dd':return[b(L.dd||400,60,400,30,12),12];case 'sweep':return[((L.sweepLv||1)-1)*12+b(L.sweepMs||400,40,600,50,12),36];
    case 'racer':return[L.racer||1,0];case 'mot':return[((L.motK||3)-3)*4+Math.min(3,L.motS||0)+1,16];case 'conf':return[b(L.confD||10,2,16,1.5,10),10];
    case 'piano':return[clamp(L.pianoLen||3,3,12)-2,10];case 'scene':return[L.scene||1,6];case 'radar':return[L.radar||1,10];case 'glance':return[((L.glanceLv||1)-1)*10+b(L.glanceMs||450,80,700,62,10),40];case 'juggle':return[L.juggle||1,10];case 'crash':return[clamp(L.crash||4,3,14)-2,12];case 'mmap':return[L.mmap||1,8];case 'compass':return[L.compass||1,8];case 'cards':return[(S.st.cards||[]).filter(c=>c.box>=4).length,0];case 'steps':return[b(L.stepsMs||1800,700,2400,170,10),10];case 'mylist':return[(S.st.mylist&&S.st.mylist.reviews||0)+1,0]}
@@ -485,8 +483,7 @@ const symSVG=i=>`<svg viewBox="0 0 40 40">${SYM[i]}</svg>`;
 /* ================= v5: research-driven games ================= */
 Object.assign(I,{
  dd:'<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" fill="none" stroke="#0A0E1C" stroke-width="2.5" opacity=".35"/><rect x="16" y="20" width="16" height="8" rx="2" fill="#0A0E1C"/><path d="M38 6l5 5-5 5-5-5z" fill="#0A0E1C"/><path d="M24 24L38 11" stroke="#0A0E1C" stroke-width="2" stroke-dasharray="2 3"/></svg>',
- mot:'<svg viewBox="0 0 48 48" fill="#0A0E1C"><circle cx="12" cy="14" r="6"/><circle cx="34" cy="10" r="6" opacity=".35"/><circle cx="26" cy="28" r="6"/><circle cx="10" cy="36" r="6" opacity=".35"/><circle cx="40" cy="36" r="6"/><path d="M18 14c6 0 4 10 8 12" fill="none" stroke="#0A0E1C" stroke-width="2" stroke-dasharray="2 3"/></svg>',
- tol:'<svg viewBox="0 0 48 48" fill="#0A0E1C"><rect x="3" y="42" width="42" height="3" rx="1.5"/><path d="M10 14v28M24 24v18M38 33v9" stroke="#0A0E1C" stroke-width="2.5" opacity=".4"/><circle cx="10" cy="36" r="5.5"/><circle cx="10" cy="25" r="5.5" opacity=".6"/><circle cx="24" cy="36" r="5.5" opacity=".35"/></svg>'
+ mot:'<svg viewBox="0 0 48 48" fill="#0A0E1C"><circle cx="12" cy="14" r="6"/><circle cx="34" cy="10" r="6" opacity=".35"/><circle cx="26" cy="28" r="6"/><circle cx="10" cy="36" r="6" opacity=".35"/><circle cx="40" cy="36" r="6"/><path d="M18 14c6 0 4 10 8 12" fill="none" stroke="#0A0E1C" stroke-width="2" stroke-dasharray="2 3"/></svg>'
 });
 
 /* ---------- Double Decision (useful field of view, ACTIVE study) ---------- */
@@ -554,25 +551,7 @@ function runMOT(){return done=>{
 }}
 
 /* ---------- Tower of London (planning) ---------- */
-function runTOL(){return done=>{
-  const st=$('#stage');st.innerHTML=hudHTML(true)+'<div class="msg" id="m"></div><div class="tolgoal"><span class="eyebrow">الهدف</span><div class="tol mini" id="tg"></div></div><div class="tol" id="tolb"></div>';
-  const CAP=[3,2,1],BC=['#FF5F7A','#3FD0E8','#8BE36A'],key=s=>s.map(p=>p.join('')).join('|');
-  const nb=s=>{const o=[];for(let a=0;a<3;a++)if(s[a].length)for(let b=0;b<3;b++)if(a!==b&&s[b].length<CAP[b]){const t=s.map(p=>p.slice());t[b].push(t[a].pop());o.push(t)}return o};
-  const dist=(a,b)=>{const kb=key(b),seen=new Map([[key(a),0]]),q=[a];while(q.length){const s=q.shift(),d=seen.get(key(s));if(key(s)===kb)return d;for(const t of nb(s)){const kt=key(t);if(!seen.has(kt)){seen.set(kt,d+1);q.push(t)}}}return 99};
-  const rand=()=>{const s=[[],[],[]];for(const b of shuffle([0,1,2])){s[pick([0,1,2].filter(p=>s[p].length<CAP[p]))].push(b)}return s};
-  const tlv=clamp(S.st.lv.tol||1,1,5),targets=[[2,3,4,4,5,6],[3,4,5,5,6,6],[4,5,5,6,6,7],[5,5,6,7,7,8],[5,6,7,7,8,8]][tlv-1],tot=targets.reduce((a,b)=>a+b);let pi=0,cur,goal,min,moves,sel=null,sum=0,pts=0,live=false;
-  function setup(){const want=targets[pi];let t=0;do{cur=rand();goal=rand();min=dist(cur,goal)}while(min!==want&&t++<600);moves=0;sel=null;live=true;
-    $('#tl').textContent;$('#ml').innerHTML=`<span class="num ltr" style="font-size:18px">0 / ${min}</span>`;$('#m').innerHTML=`لغز ${pi+1} من 6 · طابق الهدف في <b class="num">${min}</b> حركات`;draw()}
-  const pegs=(s,mini)=>s.map((p,k)=>`<div class="tpeg${!mini&&sel===k?' sel':''}" data-k="${k}" style="--cap:${CAP[k]}">${p.map(b=>`<i style="background:${BC[b]}"></i>`).join('')}</div>`).join('');
-  function draw(){$('#tg').innerHTML=pegs(goal,1);$('#tolb').innerHTML=pegs(cur,0);$('#tolb').querySelectorAll('.tpeg').forEach(e=>e.onclick=()=>tap(+e.dataset.k))}
-  function tap(k){if(!live)return;if(sel==null){if(cur[k].length){sel=k;tone(600,.05);draw()}return}if(sel===k){sel=null;draw();return}
-    if(cur[k].length>=CAP[k]){sfx.bad();sel=null;draw();$('#tolb').children[k].classList.add('shake');return}
-    cur[k].push(cur[sel].pop());moves++;sel=null;tone(480,.07,'triangle');$('#ml').innerHTML=`<span class="num ltr" style="font-size:18px">${moves} / ${min}</span>`;draw();
-    if(key(cur)===key(goal)){live=false;const eff=min/moves;sum+=eff*min;const g=Math.round(60*min*eff);pts+=g;$('#sc').textContent=pts;sfx.lvl();floatAt(st,...relPos($('#tolb'),st),'+'+g);pi++;
-      $('#m').textContent=moves===min?'حل مثالي!':`حللته في ${moves} حركات، والأقل ${min}`;if(pi<targets.length)later(setup,1200);else later(end,900)}}
-  function end(){stopAll();const e=sum/tot;let nl=tlv;if(pi>=targets.length&&e>=.85)nl=Math.min(5,tlv+1);else if(pi<4||e<.55)nl=Math.max(1,tlv-1);S.st.lv.tol=nl;done({pts,metric:Math.round(clamp(1000*e*(1+.08*(tlv-1)),0,1000)),detail:`حللت ${pi} من 6 ألغاز في المستوى ${tlv}.${nl>tlv?' المرة الجاية: ألغاز أطول.':nl<tlv?' رجعنا مستوى لتثبيت التخطيط.':''} الحل المثالي يعني أنك خططت قبل أن تحرك أي كرة.`})}
-  setup();timeBar(180+30*(tlv-1),end);
-}}
+
 
 /* ================= v6: anti-rust games from the research ================= */
 Object.assign(I,{
@@ -1729,19 +1708,7 @@ function lkMake(lv){const D=lv<=3?3:4,all=lkAll(D),noZero=lv>=3;
     if(clues.length<3)continue;return{D,sec,clues:shuffle(clues)}}
   return lkMake(Math.max(1,lv-1))}
 function lkText([b,c]){if(!b&&!c)return'لا يوجد أي رقم صحيح';const B=['','رقم واحد صحيح وفي مكانه','رقمان صحيحان وفي مكانهما','ثلاثة أرقام صحيحة وفي أماكنها'][b],C=['','رقم واحد صحيح لكن في غير مكانه','رقمان صحيحان لكن في غير مكانهما','ثلاثة أرقام صحيحة لكن في غير أماكنها','أربعة أرقام صحيحة لكن في غير أماكنها'][c];return[B,C].filter(Boolean).join('، و')}
-function runLock(){return pzPlay('pz_lock',api=>{
-  const P=lkMake(api.lv),val=Array(P.D).fill(null),fixed=Array(P.D).fill(false);let cur=0;
-  api.body.innerHTML=`<div class="lkclues">${P.clues.map(c=>`<div class="lkc"><span class="lkg ltr">${c.g.map(d=>`<i>${d}</i>`).join('')}</span><span>${lkText(c.fb)}</span></div>`).join('')}</div>
-   <div class="lkdials ltr" id="lkd"></div><div class="lkpad ltr" id="lkp">${[1,2,3,4,5,6,7,8,9,'⌫',0,'🔓'].map(k=>`<button class="${k==='🔓'?'open':''}" data-k="${k}">${k==='🔓'?'افتح':k}</button>`).join('')}</div>`;
-  api.msg(`القفل من ${P.D} أرقام مختلفة. استنتجها من الأدلة.`);
-  function draw(){$('#lkd').innerHTML=val.map((v,i)=>`<button class="lkdial${i===cur?' on':''}${fixed[i]?' fix':''}" data-i="${i}">${v==null?'':v}</button>`).join('');$('#lkd').querySelectorAll('.lkdial').forEach(b=>b.onclick=()=>{cur=+b.dataset.i;draw()})}
-  function key(k){if(api.ended)return;if(k==='🔓')return tryOpen();if(k==='⌫'){let i=cur;if(val[i]==null||fixed[i])i=Math.max(0,cur-1);while(i>0&&fixed[i])i--;if(!fixed[i]){val[i]=null;cur=i}draw();return}
-    if(fixed[cur]){const n=val.findIndex((v,i)=>!fixed[i]&&v==null);if(n<0)return;cur=n}val[cur]=+k;tone(700+(+k)*30,.04);let n=cur+1;while(n<P.D&&fixed[n])n++;if(n<P.D)cur=n;draw()}
-  function tryOpen(){if(val.some(v=>v==null)){api.msg('أكمل كل الأرقام أولًا');return}if(val.join()===P.sec.join()){$('#lkd').classList.add('open');api.win(`فتحت القفل: <b class="ltr num">${P.sec.join('')}</b>.`)}else{$('#lkd').classList.add('shake');setTimeout(()=>{const d=$('#lkd');if(d)d.classList.remove('shake')},400);api.wrong();api.msg('القفل لم يفتح. راجع الأدلة واحدًا واحدًا.')}}
-  $('#lkp').querySelectorAll('button').forEach(b=>b.onclick=()=>key(b.dataset.k));draw();pzHook({P,key});
-  keyH=e=>{if(/^[0-9]$/.test(e.key))key(e.key);else if(e.key==='Backspace')key('⌫')};
-  return{hint:k=>{if(k===1)return'ابدأ بالدليل الذي يقول إن الأرقام الصحيحة قليلة، واشطب الأرقام المستحيلة من البقية.';const i=val.findIndex((v,j)=>!fixed[j]&&v!==P.sec[j]),j=i<0?fixed.indexOf(false):i;if(j<0)return null;val[j]=P.sec[j];fixed[j]=true;draw();return`الخانة ${j+1} من اليسار رقمها <b class="num">${P.sec[j]}</b>.`},
-   reveal:()=>`الرمز كان <b class="ltr num">${P.sec.join('')}</b>.`}})}
+
 
 /* ---------- 6. pipes (water to every house) ---------- */
 const PP_SZ=[[4,4],[4,5],[5,5],[5,6],[6,6],[6,7],[7,7],[7,8]];
@@ -1797,78 +1764,27 @@ function runGrid(){return pzPlay('pz_grid',api=>{
 
 /* ---------- 9. balance scale (fake coin; the scale answers adversarially, so only real logic wins) ---------- */
 const SC_LV=[[3,'h',1],[9,'h',2],[4,'u',2],[27,'h',3],[9,'u',3],[12,'u',3],[13,'u',4]];
-function runScale(){return pzPlay('pz_scale',api=>{
-  const[n,mode,W]=SC_LV[api.lv-1];let cand=[];for(let c=0;c<n;c++){cand.push([c,1]);if(mode==='u')cand.push([c,-1])}
-  const pos=Array(n).fill(0);let used=0,accuse=false,showSafe=false,log=[],last=-1,T=0,A=0,V=0,raf=0,res0=null,dragged=false;
-  const HUE=[48,8,200,140,280,330,24,170,230,95,310,190];const sm=n>13?' sm':'';
-  api.body.innerHTML=`<div class="scl3${sm}" id="sclw"><div class="scsky"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-   <img class="scstand" src="ui/designs_art/priority7/prop_scale_tri.png" alt="" draggable="false">
-   <div class="sclbeam" id="sbm"><i class="scbar" aria-hidden="true"></i>
-    <i class="scndl" aria-hidden="true"></i>
-    <div class="sclpan l" data-z="1"><span class="sclstr"></span><div class="sclplate" id="spl"></div><b class="scglow"></b></div>
-    <div class="sclpan r" data-z="2"><span class="sclstr"></span><div class="sclplate" id="spr"></div><b class="scglow"></b></div><b class="sclpin"></b></div>
-   <div class="scres" id="scres"></div></div>
-   <div class="scoins2 ltr${sm}" id="sco" data-z="0"></div><div class="sbtns"><button class="go-btn" id="sgo">زِن</button><button class="cta ghost" id="sac">أعرف المزيفة!</button></div><ol class="slog" id="slg"></ol>`;
-  api.msg(`بين ${n} قطع واحدة مزيفة ${mode==='h'?'<b>أثقل</b> من الباقي':'<b>تختلف في الوزن</b> (لا نعرف أثقل أم أخف)'}. عندك ${arN(W,AN.weigh)}. اسحب القطعة إلى الكفة، أو اضغطها لتنتقل: الصينية ← اليسرى ← اليمنى.`);
-  const sus=()=>new Set(cand.map(x=>x[0]));const wrap=$('#sclw');
-  const setA=a=>{T=a;if(!raf)raf=requestAnimationFrame(step)};
-  function step(){const k=.075,d=.82;V=(V+(T-A)*k)*d;A+=V;const bm=$('#sbm');if(!bm){raf=0;return}bm.style.setProperty('--a',A.toFixed(2)+'deg');bm.style.setProperty('--sw',(-V*2.2).toFixed(2)+'deg');
-    if(Math.abs(V)<.01&&Math.abs(T-A)<.02){A=T;V=0;bm.style.setProperty('--a',A+'deg');bm.style.setProperty('--sw','0deg');raf=0;return}raf=requestAnimationFrame(step)}
-  const lean=()=>{const L=pos.filter(p=>p===1).length,R=pos.filter(p=>p===2).length;return Math.max(-9,Math.min(9,(R-L)*2.2))};
-  const coin=c=>{const h=HUE[c%HUE.length];return`<button class="coin2${showSafe&&!sus().has(c)?' safe':''}${accuse?' acc':''}${c===last?' drop':''}" data-c="${c}" style="--h:${h}" aria-label="قطعة ${c+1}"><span>${c+1}</span></button>`};
-  function draw(){const ks=[...Array(n).keys()];$('#sco').innerHTML=ks.filter(c=>!pos[c]).map(coin).join('');$('#spl').innerHTML=ks.filter(c=>pos[c]===1).map(coin).join('');$('#spr').innerHTML=ks.filter(c=>pos[c]===2).map(coin).join('');
-    api.body.querySelectorAll('.coin2').forEach(b=>{b.onclick=()=>{if(dragged){dragged=false;return}tap(+b.dataset.c)};b.onpointerdown=e=>grab(e,b)});last=-1;
-    $('#sgo').textContent=used>=W?'انتهت الوزنات':`زِن (باقي ${W-used})`;$('#sgo').disabled=used>=W;$('#sac').classList.toggle('on',accuse);$('#sac').textContent=accuse?'اختر القطعة المزيفة…':'أعرف المزيفة!'}
-  function moved(){res0=null;wrap.dataset.r='';$('#scres').innerHTML='';setA(lean())}
-  function tap(c){if(api.ended)return;if(accuse){judge(c);return}pos[c]=(pos[c]+1)%3;last=c;tone(900-pos[c]*120,.05,'triangle');moved();draw();kick(pos[c])}
-  function kick(z){if(z){V+=z===1?-1.6:1.6;if(!raf)raf=requestAnimationFrame(step)}}
-  function grab(e,b){if(api.ended||accuse||e.button>0)return;const c=+b.dataset.c,x0=e.clientX,y0=e.clientY;let gh=null,zone=null;
-    const mv=ev=>{const dx=ev.clientX-x0,dy=ev.clientY-y0;if(!gh&&Math.hypot(dx,dy)<8)return;if(!gh){gh=b.cloneNode(true);gh.className='coin2 scghost';gh.style.setProperty('--h',b.style.getPropertyValue('--h'));document.body.appendChild(gh);b.classList.add('scaway')}
-      gh.style.left=ev.clientX+'px';gh.style.top=ev.clientY+'px';const t=document.elementFromPoint(ev.clientX,ev.clientY),z=t&&t.closest('[data-z]');if(zone!==z){zone&&zone.classList.remove('over');zone=z;zone&&zone.classList.add('over')}};
-    const up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);if(!gh)return;dragged=true;setTimeout(()=>dragged=false,60);gh.remove();b.classList.remove('scaway');zone&&zone.classList.remove('over');
-      if(zone){const z=+zone.dataset.z;if(z!==pos[c]){pos[c]=z;last=c;tone(900-z*120,.06,'triangle');moved();draw();kick(z);return}}draw()};
-    addEventListener('pointermove',mv);addEventListener('pointerup',up);addEventListener('pointercancel',up)}
-  function burst(side){const r=wrap.getBoundingClientRect();for(let i=0;i<14;i++){const p=document.createElement('i');p.className='scspark';p.style.left=(side==='L'?24:side==='R'?76:50)+'%';p.style.top=side==='E'?'22%':'62%';p.style.setProperty('--dx',(Math.random()*120-60)+'px');p.style.setProperty('--dy',(-Math.random()*90-20)+'px');p.style.setProperty('--h',HUE[i%HUE.length]);wrap.appendChild(p);setTimeout(()=>p.remove(),900)}}
-  function weigh(){if(api.ended||used>=W)return;const L=pos.filter(p=>p===1).length,Rn=pos.filter(p=>p===2).length;if(!L||L!==Rn){api.msg('ضع عددًا متساويًا من القطع في الكفتين.');sfx.bad();V+=3;setA(lean());$('#sbm').classList.remove('nudge');void $('#sbm').offsetWidth;$('#sbm').classList.add('nudge');return}
-    const out=([c,d])=>pos[c]===1?(d>0?'L':'R'):pos[c]===2?(d>0?'R':'L'):'E';const grp={L:[],R:[],E:[]};cand.forEach(x=>grp[out(x)].push(x));
-    const mx=Math.max(grp.L.length,grp.R.length,grp.E.length),res=shuffle(['L','R','E']).find(k=>grp[k].length===mx);cand=grp[res];used++;res0=res;
-    tone(140,.35,'triangle',.08);$('#sgo').disabled=true;wrap.dataset.r='go';
-    T=0;V=res==='E'?2.4:0;A=res==='E'?A:A;if(!raf)raf=requestAnimationFrame(step);
-    later(()=>{setA(res==='L'?-14:res==='R'?14:0);if(res==='E'){V+=3.2}},140);
-    later(()=>{wrap.dataset.r=res;$('#scres').innerHTML=`<b>${res==='E'?'متعادلتان':res==='L'?'اليسرى أثقل':'اليمنى أثقل'}</b>`;burst(res);tone(res==='E'?660:520,.18,'sine',.06)},720);
-    const l=[...Array(n).keys()].filter(c=>pos[c]===1).map(c=>c+1).join('،'),r=[...Array(n).keys()].filter(c=>pos[c]===2).map(c=>c+1).join('،');
-    later(()=>{log.push(`<li><i class="sldot ${res}"></i><span class="ltr">${l}</span> مقابل <span class="ltr">${r}</span>: ${res==='E'?'متعادلتان':res==='L'?'اليسرى أثقل':'اليمنى أثقل'}</li>`);$('#slg').innerHTML=log.join('');if(used>=W){accuse=true;api.msg('انتهت الوزنات. اختر القطعة المزيفة.')}draw();sfx.tick()},800)}
-  function judge(c){const cs=sus();api.body.querySelectorAll(`.coin2[data-c="${c}"]`).forEach(b=>b.classList.add('pick'));if(cs.size===1&&cs.has(c)){burst('E');api.win(`وجدت القطعة المزيفة (${c+1}) في ${arN(used,AN.weigh)}.`);return}
-    const alt=[...cs].filter(x=>x!==c);api.over(cs.has(c)?`${alt.length>3?`كان فيه ${alt.length} قطع أخرى ممكنة`:`كانت ممكن تكون القطعة ${alt.map(x=>x+1).join(' أو ')} أيضًا`}، فاختيارك كان تخمينًا لا استنتاجًا.`:`القطعة ${c+1} مستحيل تكون المزيفة حسب الوزنات. المشكوك فيها كانت: ${[...cs].map(x=>x+1).join('، ')}.`)}
-  $('#sgo').onclick=weigh;$('#sac').onclick=()=>{if(api.ended)return;accuse=!accuse;draw()};setA(0);draw();pzHook({P:{n,mode,W},tap,weigh,pos,sus});
-  return{hint:k=>{if(k===1)return mode==='h'?'الميزان له 3 نتائج: يسار، يمين، تعادل. قسّم المشكوك فيها إلى 3 مجموعات متساوية وزن مجموعتين.':'استخدم القطع التي ثبت أنها سليمة كمرجع. وفي الوزنة التالية بدّل بعض القطع بين الكفتين وأخرج بعضها.';
-    if(k===2){showSafe=true;draw();return'القطع الباهتة ثبت أنها سليمة. ركّز على البقية فقط.'}
-    const s=[...sus()],m=Math.ceil(s.length/3);return mode==='h'?`ضع ${m} من المشكوك فيها في كل كفة واترك ${s.length-2*m} خارجًا.`:n>=12&&used===0?'ابدأ بوزن 4 مقابل 4.':n===9&&used===0?'ابدأ بوزن 3 مقابل 3.':n===4&&used===0?'ابدأ بوزن قطعة مقابل قطعة.':`المشكوك فيها الآن: ${s.map(x=>x+1).join('، ')}. وزّعها بحيث تبقى كل نتيجة ممكنة بنفس الحجم تقريبًا.`},
-   reveal:()=>`المشكوك فيها كانت: ${[...sus()].map(x=>x+1).join('، ')}.`}})}
+
 
 /* ---------- registry, icons ---------- */
 const PZ_GAMES=[
  {id:'pz_rid',maxLv:1,col:['#FFD45A','#FF8A3D'],name:'ألغاز القصة',lab:'Story riddles',why:'ألغاز منطقية قصيرة على طريقة البروفيسور لايتون: تدرّب الاستدلال وكسر الافتراضات الخاطئة.',how:['اقرأ اللغز بتمعّن: الفخ غالبًا في افتراض لم يقله اللغز.','عندك 3 تلميحات، وكل تلميح أو خطأ ينقص العملات.','كل فصل يُفتح بعد حل 5 ألغاز من الفصل السابق.'],run:runRiddle},
  {id:'pz_river',maxLv:7,col:['#3FD0E8','#2A7BFF'],name:'عبور النهر',lab:'River crossing',why:'لغز تخطيط كلاسيكي: يجبرك أن تفكر خطوات للأمام وأحيانًا ترجع للخلف لتتقدم.',how:['اختر من يركب القارب مع المزارع ثم اعبر.','لا تترك اثنين يأكل أحدهما الآخر بدون المزارع.','المستويات تزيد الركاب وتغيّر سعة القارب.'],run:runRiver},
  {id:'pz_rush',maxLv:8,col:['#FF4D6D','#FF8A3D'],name:'موقف السيارات',lab:'Rush Hour',why:'لغز التخطيط التسلسلي الشهير: كل حركة تفتح أو تسد طريقًا، فتدرب التفكير المتسلسل.',how:['أخرج السيارة الحمراء من الفتحة اليمنى.','اسحب كل سيارة في اتجاهها فقط.','الصعوبة = عدد حركات الحل الأمثل.'],run:runRush},
- {id:'pz_lock',maxLv:7,col:['#B48CFF','#6A5CFF'],name:'القفل السري',lab:'Code lock',why:'استنتاج على طريقة ألغاز ريزدنت إيفل: تجمع أدلة جزئية وتشطب الاحتمالات حتى يبقى رمز واحد.',how:['كل دليل يقول كم رقمًا صحيحًا وهل هو في مكانه.','الرمز وحيد ويمكن استنتاجه دائمًا.','أدخل الرمز واضغط افتح.'],run:runLock},
  {id:'pz_pipe',maxLv:8,col:['#5EE6C0','#3FD0E8'],name:'الأنابيب',lab:'Pipes',why:'لغز مكاني: تدوير القطع ذهنيًا وتتبع المسارات يدرّب التصور المكاني.',how:['اضغط القطعة لتدورها ربع لفة.','أوصل الماء من النبع إلى كل البيوت.','بدون أطراف مفتوحة.'],run:runPipes},
- {id:'pz_grid',maxLv:7,col:['#8BE36A','#3FBF6A'],name:'شبكة المنطق',lab:'Logic grid',why:'لغز «أينشتاين» المصغر: استنتاج متعدد الخطوات من أدلة «لا» و«نعم».',how:['اقرأ الأدلة كلها.','لكل شخص شيء واحد من كل عمود.','اضغط الخانة لتغيّرها ثم تحقق.'],run:runGrid},
- {id:'pz_scale',maxLv:7,col:['#F2A65A','#FFD45A'],name:'الميزان والقطعة المزيفة',lab:'Balance puzzle',why:'لغز معلومات شهير: كل وزنة لها 3 نتائج، والحل يحتاج أن تستخرج أقصى معلومة من كل وزنة.',how:['ضع عددًا متساويًا من القطع في الكفتين وزن.','الميزان ذكي: لا يسمح بالحظ، فقط الاستنتاج الكامل يفوز.','حدد المزيفة قبل أن تنتهي الوزنات.'],run:runScale}];
+ {id:'pz_grid',maxLv:7,col:['#8BE36A','#3FBF6A'],name:'شبكة المنطق',lab:'Logic grid',why:'لغز «أينشتاين» المصغر: استنتاج متعدد الخطوات من أدلة «لا» و«نعم».',how:['اقرأ الأدلة كلها.','لكل شخص شيء واحد من كل عمود.','اضغط الخانة لتغيّرها ثم تحقق.'],run:runGrid}];
 PZ_GAMES.forEach(g=>{Object.assign(g,{cat:'log',puz:1,hidden:1,noIndex:1,nocd:1,norm:m=>m});G.push(g);GM[g.id]=g});
-Object.assign(GM.tol,{puz:1,hidden:1,maxLv:5});
+
 Object.assign(I,{
  pz_rid:'<svg viewBox="0 0 48 48" fill="#0A0E1C"><path d="M17 17a7 7 0 1 1 10 6.3c-2 1-3 2.4-3 4.7v2" fill="none" stroke="#0A0E1C" stroke-width="4.5" stroke-linecap="round"/><circle cx="24" cy="38" r="3"/><path d="M6 8h8M34 8h8M6 40h6M38 40h4" stroke="#0A0E1C" stroke-width="2.5" opacity=".4"/></svg>',
  pz_river:'<svg viewBox="0 0 48 48" fill="#0A0E1C"><path d="M4 30q5-4 10 0t10 0 10 0 10 0" fill="none" stroke="#0A0E1C" stroke-width="3" opacity=".45"/><path d="M10 26h28l-5 8H15z"/><path d="M24 26V10l9 9h-9" opacity=".7"/></svg>',
  pz_rush:'<svg viewBox="0 0 48 48" fill="#0A0E1C"><rect x="6" y="6" width="36" height="36" rx="5" fill="none" stroke="#0A0E1C" stroke-width="3" opacity=".35"/><rect x="10" y="20" width="18" height="8" rx="3"/><rect x="32" y="10" width="7" height="18" rx="3" opacity=".55"/><path d="M42 24h4" stroke="#0A0E1C" stroke-width="3"/></svg>',
- pz_lock:'<svg viewBox="0 0 48 48" fill="#0A0E1C"><path d="M15 21v-6a9 9 0 0 1 18 0v6" fill="none" stroke="#0A0E1C" stroke-width="4"/><rect x="9" y="21" width="30" height="21" rx="5"/><circle cx="18" cy="31.5" r="2.5" fill="#fff" opacity=".8"/><circle cx="24" cy="31.5" r="2.5" fill="#fff" opacity=".8"/><circle cx="30" cy="31.5" r="2.5" fill="#fff" opacity=".8"/></svg>',
  pz_pipe:'<svg viewBox="0 0 48 48" fill="none" stroke="#0A0E1C" stroke-width="6" stroke-linecap="round"><path d="M6 14h14v20h22"/><path d="M34 34V8" opacity=".5"/><circle cx="6" cy="14" r="2" fill="#0A0E1C"/></svg>',
- pz_grid:'<svg viewBox="0 0 48 48" fill="none" stroke="#0A0E1C" stroke-width="3"><rect x="6" y="6" width="36" height="36" rx="4"/><path d="M18 6v36M30 6v36M6 18h36M6 30h36" opacity=".45"/><path d="M9 12l3 3 4-6M21 24l3 3 4-6" stroke-width="3.5" stroke-linecap="round"/><path d="M33 33l6 6M39 33l-6 6" stroke-linecap="round"/></svg>',
- pz_scale:'<svg viewBox="0 0 48 48" fill="none" stroke="#0A0E1C" stroke-width="3.5" stroke-linecap="round"><path d="M24 6v34M14 42h20M8 14l32-4"/><path d="M8 14l-5 12h10zM40 10l-5 12h10z" fill="#0A0E1C" stroke-linejoin="round"/></svg>'});
+ pz_grid:'<svg viewBox="0 0 48 48" fill="none" stroke="#0A0E1C" stroke-width="3"><rect x="6" y="6" width="36" height="36" rx="4"/><path d="M18 6v36M30 6v36M6 18h36M6 30h36" opacity=".45"/><path d="M9 12l3 3 4-6M21 24l3 3 4-6" stroke-width="3.5" stroke-linecap="round"/><path d="M33 33l6 6M39 33l-6 6" stroke-linecap="round"/></svg>'});
 
 /* ---------- puzzle city tab ---------- */
-const PZ_TYPES=['pz_river','pz_rush','pz_lock','pz_pipe','pz_grid','pz_scale','tol'];
-function pzDailyType(){const r=seeded(+dayKey().replace(/-/g,'')+7);const all=['pz_rid',...PZ_TYPES.filter(t=>t!=='tol')];return all[Math.floor(r()*all.length)]}
+const PZ_TYPES=['pz_river','pz_rush','pz_pipe','pz_grid'];
+function pzDailyType(){const r=seeded(+dayKey().replace(/-/g,'')+7);const all=['pz_rid',...PZ_TYPES];return all[Math.floor(r()*all.length)]}
 function renderPuz(){const p=pzState(),solvedR=Object.keys(p.rid).length,dt=pzDailyType(),dDone=p.daily===dayKey();
   $('#v-puz').innerHTML=`<div class="top"><div class="hello"><span class="eyebrow">مدينة الألغاز</span><h1>الألغاز</h1></div><div class="pzwallet">${COIN}<b class="num">${p.pts}</b><small>${pzRank(p.pts)}</small></div></div>
   <section class="card pzstory"><p>وصلت إلى مدينة غريبة كل أبوابها مقفلة بألغاز. كل لغز تحله يعطيك عملات، وكل 5 ألغاز تفتح لك حيًّا جديدًا من القصة.</p></section>
@@ -1876,7 +1792,7 @@ function renderPuz(){const p=pzState(),solvedR=Object.keys(p.rid).length,dt=pzDa
   ${zHubHTML()}
   ${pHubHTML()}
   ${pzMapHTML()}
-  <section class="gsec"><div class="sec-h"><h2>ألغاز لا تنتهي</h2><span>تتولد من جديد كل مرة، وتصعب مع الفوز</span></div><div class="pzgrid">${PZ_TYPES.map(id=>{const g=GM[id],lv=id==='tol'?clamp(S.st.lv.tol||1,1,5):pzLv(id);return`<button class="pzcard" data-g="${id}" style="--c:${g.col[0]}">${icoBox(g)}<b>${g.name}</b><small>المستوى ${lv} من ${pzMax(id)}${p.n[id]?` · حللت ${p.n[id]}`:''}</small></button>`}).join('')}</div></section>`;
+  <section class="gsec"><div class="sec-h"><h2>ألغاز لا تنتهي</h2><span>تتولد من جديد كل مرة، وتصعب مع الفوز</span></div><div class="pzgrid">${PZ_TYPES.map(id=>{const g=GM[id],lv=pzLv(id);return`<button class="pzcard" data-g="${id}" style="--c:${g.col[0]}">${icoBox(g)}<b>${g.name}</b><small>المستوى ${lv} من ${pzMax(id)}${p.n[id]?` · حللت ${p.n[id]}`:''}</small></button>`}).join('')}</div></section>`;
   $('#v-puz').querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>startRun([b.dataset.g]));
   $('#v-puz').querySelectorAll('[data-rid]').forEach(b=>b.onclick=()=>startRun(['pz_rid'],null,{rid:+b.dataset.rid}));
   pzMapBind();artFill($('#v-puz'));
@@ -2202,55 +2118,11 @@ function api0Pad(step){document.querySelectorAll('.pzpad button').forEach(b=>b.o
 
 /* ---------- الملكات ---------- */
 /* ---------- الليزر والمرايا ---------- */
-function runLaser(){return pzPlay('pz_laser',api=>{
-  const P=lzMake(api.lv),{w,h}=P,ori=P.ori.slice(),lock=new Set(),W=w+2,H=h+2,mang=ori.map(o=>o?45:-45);
-  let cells='';for(let y=-1;y<=h;y++)for(let x=-1;x<=w;x++){const mi=P.mir.findIndex(m=>m.x===x&&m.y===y),gi=P.gems.findIndex(g=>g.x===x&&g.y===y),src=x===-1&&y===P.sy,tgt=x===P.out[0]&&y===P.out[1],edge=!inb(x,y,w,h);
-    cells+=mi>=0?`<button class="lzc mir" data-m="${mi}" aria-label="مرآة"><i style="transform:rotate(${mang[mi]}deg)"></i></button>`:`<span class="lzc${edge?' edge':''}${gi>=0?' gem':''}" ${gi>=0?`data-g="${gi}"`:''}>${src?`<b class="lzspr lzsrc">${paintedProp('motion/shared-raster/laser-lamp.webp','raster-piece')}</b>`:tgt?`<b class="lzspr tgt">${paintedProp('motion/shared-raster/laser-target.webp','raster-piece')}</b>`:gi>=0?`<b class="lzspr">${paintedProp('motion/art/treasure_gem.webp','raster-piece')}</b>`:''}</span>`}
-  api.body.innerHTML=`<div class="lzb ltr" id="lzb" style="--w:${W};--h:${H}">${cells}<canvas class="lzbeam2" id="lzcanvas" width="${W*42}" height="${H*42}" aria-hidden="true"></canvas></div>`;
-  api.msg(`دوّر المرايا ليصل الشعاع إلى الهدف ويمر على ${P.gems.length>1?'كل الجواهر':'الجوهرة'}.`);
-  function draw(){
-    const r=lzTrace(P,ori),hit=new Set(r.path.map(([a,b])=>a+','+b));
-    const canvas=$('#lzcanvas'),ctx=canvas.getContext('2d');
-    if(ctx){
-      ctx.setTransform(42,0,0,42,0,0);
-      ctx.clearRect(0,0,W,H);
-      ctx.beginPath();
-      r.path.forEach(([x,y],i)=>i?ctx.lineTo(x+1.5,y+1.5):ctx.moveTo(x+1.5,y+1.5));
-      ctx.lineCap='round'; ctx.lineJoin='round';
-      ctx.strokeStyle='#ff5a7258'; ctx.lineWidth=.43; ctx.stroke();
-      ctx.strokeStyle='#ff6b6b'; ctx.lineWidth=.19; ctx.stroke();
-      ctx.strokeStyle='#fff0d8'; ctx.lineWidth=.06; ctx.stroke();
-      const [x,y]=r.path.at(-1);
-      ctx.beginPath(); ctx.arc(x+1.5,y+1.5,.22,0,2*Math.PI);
-      ctx.fillStyle='#ffdbca'; ctx.fill();
-    }
-    $('#lzb').querySelectorAll('.lzc.mir').forEach(e=>{const i=+e.dataset.m;e.firstChild.style.transform=`rotate(${mang[i]}deg)`;e.classList.toggle('lock',lock.has(i))});
-    $('#lzb').querySelectorAll('.lzc.gem').forEach(e=>{const g=P.gems[+e.dataset.g];e.classList.toggle('on',hit.has(g.x+','+g.y))});const t=$('#lzb .tgt'),on=!!r.out&&r.out[0]===P.out[0]&&r.out[1]===P.out[1];if(t)t.classList.toggle('on',on);$('#lzb').classList.toggle('reach',on)}
-  function flip(i){if(api.ended||lock.has(i))return;ori[i]^=1;mang[i]+=90;tone(620,.05,'triangle');draw();if(lzWin(P,ori)){$('#lzb').classList.add('won');api.win('وصل الشعاع للهدف ومرّ على كل الجواهر.')}}
-  $('#lzb').querySelectorAll('.lzc.mir').forEach(e=>e.onclick=()=>flip(+e.dataset.m));draw();pzHook({P,ori,flip});
-  return{hint:k=>{if(k===1)return'تتبّع الشعاع من المصباح خطوة خطوة، وبعض المرايا خدعة لا يمر عليها الحل أبدًا.';const c=P.mir.map((m,i)=>i).filter(i=>!P.mir[i].decoy&&ori[i]!==P.sol[i]&&!lock.has(i));if(!c.length)return null;const i=c[0];ori[i]=P.sol[i];mang[i]+=90;lock.add(i);draw();if(lzWin(P,ori))api.win('وصل الشعاع.');return k===2?`صححت المرآة رقم ${XAR(i+1)} من مسار الشعاع. راقب كيف تغيّر اتجاهه بعد هذه الخطوة.`:`ثبّتُّ اتجاه المرآة رقم ${XAR(i+1)}، وهي أقرب إلى الهدف. قارن المسار المضيء بما بقي من مرايا.`},
-   reveal:()=>{P.sol.forEach((v,i)=>{if(ori[i]!==v){ori[i]=v;mang[i]+=90}});draw();return'هذا هو الطريق الصحيح.'}}})}
+
 
 /* ---------- المفتاح والأبواب ---------- */
 /* ---------- صناديق المخزن ---------- */
-function runSoko(){return pzPlay('pz_soko',api=>{
-  const P=skMake(api.lv),{w,h}=P;let bx=P.boxes.slice(),pl=P.player,pushes=0,steps=0,hist=[],hl=-1,face=2;const G=new Set(P.goals);
-  api.body.innerHTML=`<div class="skw2 ltr" id="skw"><div class="skb2" id="skb" style="--w:${w};--h:${h}">${gridBtns(w,h,i=>P.wall[i]?`<span class="skc2 wall${P.wall[i-w]===false||i<w?'':' top'}"></span>`:`<span class="skc2${G.has(i)?' goal':''}" data-i="${i}">${G.has(i)?'<i class="pad"></i>':''}</span>`)}</div>${bx.map((_,k)=>`<div class="sksp2 skbox2" id="skx${k}">${paintedProp('motion/shared-raster/crate.webp','raster-piece')}<i class="raster-crate-check" aria-hidden="true">✓</i></div>`).join('')}<div class="sksp2 skme2" id="skme">${paintedProp('treasure/art/story5/crew_full_shibl.webp','wbody raster-piece')}</div></div>${rasterBoardPad()}<div class="row skbtns"><button class="pzgive" id="skun">↶ تراجع</button><button class="pzgive" id="skre">↺ من جديد</button></div>`;
-  api.msg(`ادفع كل الصناديق إلى الدوائر المضيئة. لا تستطيع سحب الصندوق. أقل حل: <b class="num">${P.min}</b> دفعات.`);
-  const put=(e,c)=>{e.style.left=(c%w)*100/w+'%';e.style.top=(c/w|0)*100/h+'%';e.style.width=100/w+'%';e.style.height=100/h+'%'};
-  function dust(c,d){const e=document.createElement('i');e.className='skdust d'+d;put(e,c);$('#skw').appendChild(e);setTimeout(()=>e.remove(),520)}
-  function draw(){bx.forEach((b,k)=>{const e=$('#skx'+k),was=e.classList.contains('ok');put(e,b);e.classList.toggle('ok',G.has(b));if(G.has(b)&&!was&&steps){e.classList.remove('lock2');void e.offsetWidth;e.classList.add('lock2');sfx.ok(3)}e.classList.toggle('hint',b===hl)});const me=$('#skme');put(me,pl);me.dataset.f=face;
-    $('#skb').querySelectorAll('.skc2.goal').forEach(g=>g.classList.toggle('full',bx.includes(+g.dataset.i)))}
-  function step(d){if(api.ended)return;const[dx,dy]=D4[d],x=pl%w,y=pl/w|0,m=(y+dy)*w+x+dx;face=d;const me=$('#skme');if(P.wall[m]){sfx.bad();me.classList.remove('bump');void me.offsetWidth;me.classList.add('bump');draw();return}const bi=bx.indexOf(m);
-    if(bi>=0){const m2=(y+2*dy)*w+x+2*dx;if(!inb(x+2*dx,y+2*dy,w,h)||P.wall[m2]||bx.includes(m2)){sfx.bad();const e=$('#skx'+bi);e.classList.remove('stuck');void e.offsetWidth;e.classList.add('stuck');return}hist.push([bx.slice(),pl,pushes,steps]);bx[bi]=m2;pushes++;tone(150,.12,'triangle',.07);dust(m,d);me.classList.remove('push');void me.offsetWidth;me.classList.add('push')}
-    else{hist.push([bx.slice(),pl,pushes,steps]);tone(520,.03)}
-    pl=m;steps++;hl=-1;me.classList.remove('walk');void me.offsetWidth;me.classList.add('walk');draw();api.msg(`الدفعات: <b class="num">${pushes}</b> · أقل حل: <b class="num">${P.min}</b>`);if(bx.every(b=>G.has(b))){$('#skw').classList.add('done');api.win(`رتّبت المخزن بـ ${arN(pushes,['دفعة واحدة','دفعتين','دفعات','دفعة'])}، والأقل ${P.min}.`)}}
-  $('#skb').querySelectorAll('.skc2[data-i]').forEach(e=>e.onclick=()=>{const t=+e.dataset.i,x=pl%w,y=pl/w|0,tx=t%w,ty=t/w|0;const d=D4.findIndex(([dx,dy])=>x+dx===tx&&y+dy===ty);if(d>=0)step(d)});
-  let sw=null;$('#skw').addEventListener('pointerdown',e=>{sw=[e.clientX,e.clientY]});$('#skw').addEventListener('pointerup',e=>{if(!sw)return;const dx=e.clientX-sw[0],dy=e.clientY-sw[1];sw=null;if(Math.max(Math.abs(dx),Math.abs(dy))<24)return;step(Math.abs(dx)>Math.abs(dy)?(dx>0?1:3):(dy>0?2:0))});
-  $('#skun').onclick=()=>{if(!hist.length||api.ended)return;[bx,pl,pushes,steps]=hist.pop();draw()};$('#skre').onclick=()=>{if(api.ended)return;bx=P.boxes.slice();pl=P.player;pushes=steps=0;hist=[];draw()};
-  draw();bindArrows(step);pzHook({P,step,bx:()=>bx,pl:()=>pl});
-  return{hint:k=>{if(k===1)return'لا تدفع صندوقًا إلى زاوية ليست دائرة: لن يخرج منها أبدًا. فكّر من أين يجب أن تقف لتدفعه.';const s=skSolve(P,bx,pl,80000);if(!s||!s.length)return'هذا الوضع مسدود. اضغط «تراجع» أو «من جديد».';const[b,d]=s[0];hl=b;draw();return`ادفع الصندوق المضيء ${['للأعلى','لليمين','للأسفل','لليسار'][d]}.`},
-   reveal:()=>`كان أقل حل ${P.min} دفعات.`}})}
+
 
 /* ---------- سودوكو الأشكال ---------- */
 const SDS=[['c','#FF5F7A'],['s','#3FD0E8'],['t','#8BE36A'],['d','#FFD45A'],['h','#B48CFF'],['x','#FF8A3D']];
@@ -2329,18 +2201,14 @@ function runTents(){return pzPlay('pz_tent',api=>{
 /* ---------- أنوار القصر ---------- */
 /* ---------- registry ---------- */
 const PZ_NEW=[
- {id:'pz_laser',maxLv:8,col:['#FF8A8A','#FF4D6D'],name:'الليزر والمرايا',lab:'Laser mirrors',why:'تتبّع مسار الشعاع ذهنيًا قبل كل تدوير: تخطيط مكاني على طريقة غرف ريزدنت إيفل.',how:['اضغط المرآة لتقلبها.','أوصل الشعاع للهدف 🎯.','لازم يمر على كل الجواهر 💎.'],run:runLaser},
- {id:'pz_soko',maxLv:8,col:['#D9A066','#8A5A33'],name:'صناديق المخزن',lab:'Sokoban',why:'من أشهر ألغاز التخطيط: الدفع لا رجعة فيه، فلازم تفكر خطوات للأمام.',how:['ادفع الصناديق للعلامات ✕.','لا تستطيع سحب صندوق.','عندك زر تراجع.'],run:runSoko},
  {id:'pz_sudo',maxLv:8,col:['#9EC5F0','#3F7CC0'],name:'سودوكو الأشكال',lab:'Shape sudoku',why:'استنتاج السودوكو كاملًا لكن بأشكال وألوان بدل الأرقام.',how:['اختر شكلًا من الأسفل.','اضغط الخانة لتضعه.','لا يتكرر شكل في صف أو عمود أو مربع.'],run:runSudo},
  {id:'pz_flow',maxLv:8,col:['#5EE6C0','#3FD0E8'],name:'وصّل الألوان',lab:'Flow',why:'تخطيط مسارات متعددة تتنافس على نفس المساحة.',how:['وصّل كل نقطتين بنفس اللون.','الخطوط لا تتقاطع.','املأ اللوحة كلها.'],run:runFlow},
  {id:'pz_tan',maxLv:8,col:['#B5DE9B','#5E9550'],name:'تانغرام المربعات',lab:'Block tangram',why:'تدوير القطع وقلبها ذهنيًا لتملأ شكلًا: تصوّر مكاني مباشر.',how:['اختر قطعة ودوّرها أو اقلبها.','اضغط الخانة التي تبدأ عندها النقطة.','غطِّ الشكل كله.'],run:runTangram},
  {id:'pz_tent',maxLv:8,col:['#97D9CF','#5E9550'],name:'الخيام والأشجار',lab:'Tents',why:'منطق شبكي بقواعد بسيطة واستنتاجات متسلسلة.',how:['خيمة بجانب كل شجرة.','الخيام لا تتلامس.','الأرقام عدد الخيام في الصف والعمود.'],run:runTents}];
 PZ_NEW.forEach(g=>{Object.assign(g,{cat:'log',puz:1,hidden:1,noIndex:1,nocd:1,norm:m=>m});G.push(g);GM[g.id]=g});
-PZ_TYPES.splice(PZ_TYPES.indexOf('tol'),0,...PZ_NEW.map(g=>g.id));
+PZ_TYPES.splice(PZ_TYPES.length,0,...PZ_NEW.map(g=>g.id));
 
 Object.assign(I,{
- pz_laser:'<svg viewBox="0 0 48 48" fill="none" stroke="#0A0E1C" stroke-width="4" stroke-linecap="round"><path d="M4 30h18l12-18"/><path d="M28 8l12 8" stroke-width="5"/><circle cx="40" cy="38" r="5" fill="#0A0E1C"/></svg>',
- pz_soko:'<svg viewBox="0 0 48 48" fill="#0A0E1C"><rect x="16" y="14" width="24" height="24" rx="3"/><path d="M16 14l24 24M40 14L16 38" stroke="#fff" stroke-width="2.5" opacity=".5"/><circle cx="9" cy="26" r="5"/></svg>',
  pz_sudo:'<svg viewBox="0 0 48 48" fill="#0A0E1C"><path d="M6 6h36v36H6z" fill="none" stroke="#0A0E1C" stroke-width="3"/><path d="M24 6v36M6 24h36" stroke="#0A0E1C" stroke-width="2.5"/><circle cx="15" cy="15" r="5"/><rect x="28" y="28" width="10" height="10"/><path d="M33 10l5 9h-10z"/></svg>',
  pz_flow:'<svg viewBox="0 0 48 48" fill="none" stroke="#0A0E1C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 38V18h20v-8"/><circle cx="10" cy="38" r="4" fill="#0A0E1C"/><circle cx="30" cy="10" r="4" fill="#0A0E1C"/><path d="M38 38V26" opacity=".5"/></svg>',
  pz_tan:'<svg viewBox="0 0 48 48" fill="#0A0E1C"><path d="M6 6h24v12H18v12H6z"/><path d="M32 6h10v24H32z" opacity=".55"/><path d="M6 32h36v10H6z" opacity=".8"/></svg>',
@@ -2428,10 +2296,6 @@ const ART_FN={
  pz_rush:B=>{B.bg(ARTC.stone,.18);for(let i=1;i<6;i++)B.ink([[i*70,10],[i*70,290]],{w:1,a:.3});B.ink([[10,150],[410,150]],{w:1.4,a:.35});
    [[20,120,110,46,ARTC.red],[150,30,46,110,ARTC.sky],[220,170,46,110,ARTC.ochre],[290,40,110,46,ARTC.sage],[300,200,46,80,ARTC.plum],[80,200,110,46,ARTC.teal],[230,95,110,46,ARTC.rose]].forEach(c=>B.car(...c));
    B.wc(B.rect(400,118,20,50),ARTC.red,{a:.25,amp:2});B.frame()},
- pz_lock:B=>{B.bg('#B9A68A',.2);for(let y=0;y<300;y+=40)B.ink([[0,y],[420,y]],{w:.8,a:.2});
-   B.wc(B.ell(210,150,105,105),ARTC.stone,{a:.3});B.wc(B.ell(210,150,80,80),'#C9C3B4',{a:.35});B.ink(B.ell(210,150,105,105,30),{close:true,w:2});B.ink(B.ell(210,150,80,80,28),{close:true,w:1.4});
-   for(let k=0;k<12;k++){const a=k/12*6.283;B.ink([[210+Math.cos(a)*66,150+Math.sin(a)*66],[210+Math.cos(a)*76,150+Math.sin(a)*76]],{w:1.2,a:.6})}
-   B.wc(B.ell(210,150,24,24),ARTC.gold,{a:.35});B.ink(B.ell(210,150,24,24,16),{close:true,w:1.5});B.ink([[210,150],[226,134]],{w:3});for(let k=0;k<4;k++)B.ink([[320+k*6,60],[320+k*6,240]],{w:4,a:.55});B.frame()},
  pz_pipe:B=>{B.sky('#CFE3EC','#F2EAD6');B.hills(210,ARTC.sage,18);B.wc(B.rect(50,60,40,60),ARTC.stone,{a:.3});B.wc(B.ell(70,58,30,14),ARTC.teal,{a:.3});B.ink([[40,120],[40,60],[100,60],[100,120]],{w:1.3});
    const p=[[70,120],[70,170],[200,170],[200,230],[330,230]],q=[[200,170],[330,170],[330,140]];B.ink(p,{w:9,a:.45});B.ink(q,{w:9,a:.45});B.ctx.save();B.ctx.globalAlpha=.6;B.ctx.strokeStyle=ARTC.sky;B.ctx.lineWidth=5;B.ctx.beginPath();p.forEach(([x,y],i)=>i?B.ctx.lineTo(x,y):B.ctx.moveTo(x,y));B.ctx.stroke();B.ctx.beginPath();q.forEach(([x,y],i)=>i?B.ctx.lineTo(x,y):B.ctx.moveTo(x,y));B.ctx.stroke();B.ctx.restore();
    B.house(330,138,.9);B.house(355,262,.9,ARTC.ochre);B.frame()},
@@ -2439,18 +2303,6 @@ const ART_FN={
    for(let i=1;i<5;i++){B.ink([[60+i*58,32+i*2],[70+i*56,270+i*2]],{w:.9,a:.4});B.ink([[62+i*2,30+i*48],[358-i*2,40+i*48]],{w:.9,a:.4})}
    [[100,85],[215,135],[270,190]].forEach(([x,y])=>B.ink([[x-8,y],[x-2,y+8],[x+10,y-8]],{w:2.4,a:.8}));[[160,80],[150,195],[300,90]].forEach(([x,y])=>{B.ink([[x-7,y-7],[x+7,y+7]],{w:2,a:.7});B.ink([[x+7,y-7],[x-7,y+7]],{w:2,a:.7})});
    B.wc([[300,250],[400,200],[408,210],[310,262]],ARTC.ochre,{amp:1.5,a:.4});B.ink([[300,250],[400,200],[408,210],[310,262],[300,250]],{w:1.2});B.frame()},
- pz_scale:B=>{B.sky('#E3D3B6','#F3E9D4');B.wc(B.rect(-10,240,440,70),ARTC.wood,{a:.25});B.ink([[210,60],[210,240]],{w:4});B.ink([[160,240],[260,240]],{w:5});B.ink([[90,92],[330,74]],{w:4});
-   B.ink([[90,92],[65,150],[115,150],[90,92]],{w:1});B.ink([[330,74],[305,132],[355,132],[330,74]],{w:1});B.wc(B.ell(90,152,32,8),ARTC.gold,{a:.3});B.wc(B.ell(330,134,32,8),ARTC.gold,{a:.3});
-   B.coin(80,144,8);B.coin(98,145,8);B.coin(90,137,8);B.coin(330,126,8);[[150,262],[176,266],[240,262],[268,265],[300,262]].forEach(([x,y])=>B.coin(x,y,9));B.wc(B.ell(210,58,8,8),ARTC.gold,{a:.4});B.frame()},
- tol:B=>{B.sky('#D6E2E8','#F1EADB');B.wc(B.rect(40,230,340,24),ARTC.wood,{a:.32});B.ink([[40,230],[380,230],[380,254],[40,254]],{close:true,w:1.3});
-   [[110,120],[210,80],[310,40]].forEach(([x,h],k)=>{B.ink([[x,230],[x,230-h-60+k*20]],{w:5,a:.7})});
-   [[110,212,ARTC.red],[110,180,ARTC.sky],[110,148,ARTC.sage],[210,212,ARTC.ochre]].forEach(([x,y,c])=>{B.wc(B.ell(x,y,20,16),c,{a:.35});B.ink(B.ell(x,y,20,16,16),{close:true,w:1.2,a:.7})});B.frame()},
- pz_laser:B=>{B.bg(ARTC.night,.55);B.bg(ARTC.indigo,.2);B.stars(25,300);
-   const pts=[[0,80],[150,80],[150,220],[300,220],[300,60],[420,60]];B.ctx.save();B.ctx.strokeStyle='#FF6B6B';B.ctx.lineCap='round';[[14,.08],[7,.18],[3,.9]].forEach(([w,a])=>{B.ctx.globalAlpha=a;B.ctx.lineWidth=w;B.ctx.beginPath();pts.forEach(([x,y],i)=>i?B.ctx.lineTo(x,y):B.ctx.moveTo(x,y));B.ctx.stroke()});B.ctx.restore();
-   [[150,80,1],[150,220,-1],[300,220,1],[300,60,-1]].forEach(([x,y,d])=>{B.wc([[x-18,y+18*d],[x-14,y+22*d],[x+18,y-14*d],[x+14,y-18*d]],'#DDE6F5',{amp:1,a:.5})});B.wc(B.ell(230,220,10,12),'#7FE3F0',{a:.45});B.frame()},
- pz_soko:B=>{B.bg('#C9B48F',.25);for(let x=0;x<420;x+=52)B.ink([[x,0],[x,300]],{w:.7,a:.18});
-   B.crate(60,170,80,80);B.crate(150,190,60,60,'#B07C4A');B.crate(90,100,60,62,'#A87244');B.crate(300,190,62,62);B.figure(250,252,1.3,ARTC.teal);
-   [[330,90],[360,60]].forEach(([x,y])=>{B.ink([[x-10,y-10],[x+10,y+10]],{w:3,a:.6});B.ink([[x+10,y-10],[x-10,y+10]],{w:3,a:.6})});B.frame()},
  pz_sudo:B=>{B.sky('#E6DCC6','#F5EEDF');const s=42,ox=84,oy=24;for(let r=0;r<6;r++)for(let c=0;c<6;c++){B.wc(B.rect(ox+c*s,oy+r*s,s-3,s-3),ARTC.white,{amp:1.2,layers:2,a:.35});const k=(r*2+c*3+(r>>1))%6;if((r+c*2)%3===0)continue;const cx=ox+c*s+s/2-1,cy=oy+r*s+s/2-1,cl=[ARTC.red,ARTC.sky,ARTC.sage,ARTC.ochre,ARTC.plum,ARTC.terra][k];
    if(k%3===0)B.wc(B.ell(cx,cy,11,11),cl,{amp:1.5,a:.35});else if(k%3===1)B.wc(B.rect(cx-10,cy-10,20,20),cl,{amp:1.5,a:.35});else B.wc([[cx,cy-12],[cx+12,cy+10],[cx-12,cy+10]],cl,{amp:1.5,a:.35})}
    B.ink([[ox,oy],[ox+6*s,oy],[ox+6*s,oy+6*s],[ox,oy+6*s]],{close:true,w:2.2});B.ink([[ox+3*s,oy],[ox+3*s,oy+6*s]],{w:1.8});[2,4].forEach(r=>B.ink([[ox,oy+r*s],[ox+6*s,oy+r*s]],{w:1.8}));B.frame()},
@@ -2652,16 +2504,7 @@ function runDoors(){return pzPlay('pz_door',api=>{
    reveal:()=>`الكنز كان خلف الباب ${DRN[P.t]}.`}})}
 
 /* ---------- أطفئ الأنوار ---------- */
-function runLights(){return pzPlay('pz_lights',api=>{
-  const P=loMake(api.lv),n=P.n,on=P.on.slice();let presses=0;
-  api.body.innerHTML=`<div class="log ltr" id="log" style="--n:${n}">${on.map((_,i)=>`<button class="loc" data-i="${i}" aria-label="مصباح">${paintedProp('motion/shared-raster/lamp-off.webp','raster-lamp-off')}${paintedProp('motion/shared-raster/lamp-on.webp','raster-lamp-on')}</button>`).join('')}</div>`;
-  api.msg(`أطفئ كل المصابيح. الضغط يقلب المصباح وجيرانه الأربعة. أقل حل: <b class="num">${P.min}</b>`);const cells=[...$('#log').children];
-  function draw(){cells.forEach((b,i)=>{b.classList.toggle('on',!!on[i]); b.setAttribute('aria-pressed',String(!!on[i]))})}
-  function press(i){if(api.ended)return;const x=i%n,y=i/n|0;[[0,0],[1,0],[-1,0],[0,1],[0,-1]].forEach(([dx,dy],k)=>{if(!inb(x+dx,y+dy,n,n))return;const j=(y+dy)*n+x+dx;on[j]^=1;const c=cells[j];c.classList.remove('flip');void c.offsetWidth;c.classList.add('flip')});presses++;tone(on[i]?700:420,.05);cells.forEach(c=>c.classList.remove('hint'));draw();
-    if(!on.some(Boolean))api.win(`أطفأت كل المصابيح في ${arN(presses,AN.press)}، والأقل ${arN(P.min,AN.press)}.`);else api.msg(`الضغطات: <b class="num">${presses}</b> · أقل حل: <b class="num">${P.min}</b>`)}
-  cells.forEach((b,i)=>b.onclick=()=>press(i));draw();pzHook({P,press,on});
-  return{hint:k=>{if(k===1)return'ترتيب الضغطات لا يهم، وضغط نفس المصباح مرتين يلغي نفسه. جرّب «مطاردة الأنوار»: أطفئ كل صف بضغط الصف الذي تحته.';const s=loSolve(n,on);if(!s)return null;const i=s.x.findIndex(Boolean);if(i<0)return null;cells[i].classList.add('hint');return`اضغط المصباح المضيء. باقي ${arN(s.w,AN.press)} في أقصر حل.`},
-   reveal:()=>`كان أقل حل ${arN(P.min,AN.press)}.`}})}
+
 
 /* ---------- فك التشابك ---------- */
 function runUntangle(){return pzPlay('pz_untangle',api=>{
@@ -2747,23 +2590,7 @@ function runUntangle(){return pzPlay('pz_untangle',api=>{
 /* ---------- القفز ---------- */
 /* ---------- رحلة الحصان ---------- */
 /* ---------- بخط واحد ---------- */
-function runStroke(){return pzPlay('pz_stroke',api=>{
-  const P=osMake(api.lv),{c,r}=P,used=new Set(),X=i=>8+(i%c)*84/(c-1),Y=i=>8+(i/c|0)*84/(r-1),K=([a,b])=>a+'-'+b;let cur=null,trail=[];
-  api.body.innerHTML=`<div class="osb"><div id="ose" aria-hidden="true">${P.edges.map(([a,b],k)=>{
-    const dx=X(b)-X(a),dy=Y(b)-Y(a),length=Math.hypot(dx,dy),angle=Math.atan2(dy,dx);
-    return `<i class="ose" data-k="${k}" style="left:${X(a)}%;top:${Y(a)}%;--length:${length}%;--angle:${angle}rad"></i>`;
-  }).join('')}</div>${[...new Set(P.edges.flat())].map(v=>`<button class="osn" data-v="${v}" style="left:${X(v)}%;top:${Y(v)}%" aria-label="نقطة"></button>`).join('')}</div><div class="row skbtns"><button class="pzgive" id="osre">↺ من جديد</button></div>`;
-  api.msg('ارسم الشكل كله بخط واحد بدون أن ترفع القلم أو تمر على خط مرتين. اضغط نقطة البداية ثم النقاط واحدة واحدة.');
-  function draw(){$('#ose').querySelectorAll('.ose').forEach(l=>{const e=P.edges[+l.dataset.k];l.classList.toggle('on',used.has(K(e)))});document.querySelectorAll('.osn').forEach(b=>{const v=+b.dataset.v;b.classList.toggle('cur',v===cur);b.classList.remove('hint')});api.msg(`الخطوط: <b class="num">${used.size}</b> من <b class="num">${P.edges.length}</b>`)}
-  function tap(v){if(api.ended)return;if(cur==null){cur=v;sfx.pop();draw();return}const e=P.edges.find(([a,b])=>!used.has(a+'-'+b)&&((a===cur&&b===v)||(b===cur&&a===v)));if(!e){if(!used.size){cur=v;draw();return}sfx.bad();return}
-    used.add(K(e));trail.push(v);const ln=$(`#ose [data-k="${P.edges.indexOf(e)}"]`);ln.classList.add('anim');cur=v;tone(380+used.size*20,.05);draw();
-    if(used.size===P.edges.length)api.win(`رسمت الشكل كاملًا بخط واحد (${arN(P.edges.length,['خط واحد','خطين','خطوط','خطًا'])}).`);else if(!P.edges.some(([a,b])=>!used.has(a+'-'+b)&&(a===cur||b===cur)))api.msg('توقف القلم! اضغط «من جديد» وجرّب نقطة بداية أخرى.')}
-  document.querySelectorAll('.osn').forEach(b=>b.onclick=()=>tap(+b.dataset.v));$('#osre').onclick=()=>{if(api.ended)return;used.clear();cur=null;trail=[];$('#ose').querySelectorAll('.anim').forEach(l=>l.classList.remove('anim'));draw()};
-  const odd=()=>{const d={};P.edges.forEach(([a,b])=>{d[a]=(d[a]||0)+1;d[b]=(d[b]||0)+1});return Object.keys(d).filter(v=>d[v]%2).map(Number)};
-  draw();pzHook({P,tap,used});
-  return{hint:k=>{if(k===1)return'عدّ الخطوط الخارجة من كل نقطة: إذا وُجدت نقطتان بعدد فردي، فابدأ من إحداهما وانتهِ عند الأخرى.';if(k===2||cur==null){const o=odd(),s=o.length?o[0]:P.start;$('#osre').click();document.querySelector(`.osn[data-v="${s}"]`).classList.add('hint');return'ابدأ من النقطة المضيئة.'}
-    const nx=osNext(P,used,cur);if(nx==null)return null;document.querySelector(`.osn[data-v="${nx}"]`).classList.add('hint');return'اذهب إلى النقطة المضيئة.'},
-   reveal:()=>'السر في نقاط البداية والنهاية: النقاط ذات الخطوط الفردية.'}})}
+
 
 /* ---------- شمس وقمر (Takuzu) ---------- */
 function runBinary(){return pzPlay('pz_binary',api=>{
@@ -2831,28 +2658,22 @@ function runIce(){return pzPlay('pz_ice',api=>{
 /* ---------- registry ---------- */
 const PZ_NEW2=[
  {id:'pz_door',maxLv:8,col:['#C9A06A','#8A5A33'],name:'أبواب القصر',lab:'Door signs',why:'ألغاز الأبواب واللافتات على طريقة سمولين ولايتون: استدلال بالافتراض والتناقض.',how:['اقرأ القاعدة: كم لافتة صادقة.','افترض الكنز خلف كل باب واختبر اللافتات.','افتح بابًا واحدًا فقط.'],run:runDoors},
- {id:'pz_lights',maxLv:8,col:['#FFD45A','#F2A65A'],name:'أطفئ الأنوار',lab:'Lights Out',why:'لغز كلاسيكي: كل ضغطة تقلب الجيران، فتتعلم التفكير في الأثر المتسلسل.',how:['الضغط يقلب المصباح وجيرانه.','أطفئ كل المصابيح.','بأقل عدد ضغطات.'],run:runLights},
  {id:'pz_untangle',maxLv:8,col:['#7FE3F0','#3F7CC0'],name:'فك التشابك',lab:'Untangle',why:'تصوّر مكاني: تعيد ترتيب الشبكة ذهنيًا حتى تختفي التقاطعات.',how:['اسحب النقاط.','الخطوط الحمراء متقاطعة.','اجعلها كلها خضراء.'],run:runUntangle},
- {id:'pz_stroke',maxLv:8,col:['#8BE36A','#3FBF6A'],name:'بخط واحد',lab:'One stroke',why:'من أشهر ألغاز لايتون: ارسم الشكل دون رفع القلم، وسره في نقاط البداية.',how:['اضغط نقطة البداية.','ثم النقاط المتصلة واحدة واحدة.','لا تمر على خط مرتين.'],run:runStroke},
  {id:'pz_binary',maxLv:8,col:['#F2B03C','#5B6FB8'],name:'شمس وقمر',lab:'Takuzu',why:'لغز منطق ثنائي: استنتاجات صغيرة متتالية حتى تمتلئ اللوحة.',how:['شموس وأقمار بالتساوي في كل صف وعمود.','لا ثلاثة متشابهة متجاورة.','اضغط للتبديل.'],run:runBinary},
  {id:'pz_ice',maxLv:8,col:['#BFE3F2','#3F7CC0'],name:'الجليد المنزلق',lab:'Ice slide',why:'لغز الانزلاق على الجليد: تخطط بالعكس من الهدف لأنك لا تستطيع التوقف أينما تريد.',how:['اسحب أو استخدم الأسهم.','البطريق ينزلق حتى يصطدم بصخرة أو بالحافة، ويتوقف عند الكوخ إذا مرّ به.','أوصله إلى الكوخ.'],run:runIce}];
 PZ_NEW2.forEach(g=>{Object.assign(g,{cat:'log',puz:1,hidden:1,noIndex:1,nocd:1,norm:m=>m});G.push(g);GM[g.id]=g});
-PZ_TYPES.splice(PZ_TYPES.indexOf('tol'),0,...PZ_NEW2.map(g=>g.id));
+PZ_TYPES.splice(PZ_TYPES.length,0,...PZ_NEW2.map(g=>g.id));
 
 Object.assign(I,{
  pz_door:'<svg viewBox="0 0 48 48" fill="#0A0E1C"><path d="M10 44V12q14-12 28 0v32z" opacity=".35"/><path d="M15 44V15q9-8 18 0v29z"/><circle cx="29" cy="30" r="2.2" fill="#fff"/></svg>',
- pz_lights:'<svg viewBox="0 0 48 48" fill="#0A0E1C"><circle cx="14" cy="14" r="7"/><circle cx="34" cy="14" r="7" opacity=".3"/><circle cx="14" cy="34" r="7" opacity=".3"/><circle cx="34" cy="34" r="7"/></svg>',
  pz_untangle:'<svg viewBox="0 0 48 48" fill="none" stroke="#0A0E1C" stroke-width="3"><path d="M8 10L40 38M8 38L40 10M24 6v36" opacity=".55"/><circle cx="8" cy="10" r="4" fill="#0A0E1C"/><circle cx="40" cy="38" r="4" fill="#0A0E1C"/><circle cx="24" cy="6" r="4" fill="#0A0E1C"/><circle cx="8" cy="38" r="4" fill="#0A0E1C"/></svg>',
- pz_stroke:'<svg viewBox="0 0 48 48" fill="none" stroke="#0A0E1C" stroke-width="3.5" stroke-linejoin="round"><path d="M8 40L24 8l16 32H8l16-14 16 14"/><circle cx="8" cy="40" r="3.5" fill="#0A0E1C"/></svg>',
  pz_binary:'<svg viewBox="0 0 48 48" fill="#0A0E1C"><circle cx="14" cy="14" r="7"/><path d="M38 8a8 8 0 1 0 4 12a6 6 0 0 1-4-12z"/><path d="M14 30a8 8 0 1 0 4 12a6 6 0 0 1-4-12z"/><circle cx="34" cy="34" r="7"/></svg>',
  pz_ice:'<svg viewBox="0 0 48 48" fill="#0A0E1C"><path d="M6 36h36" stroke="#0A0E1C" stroke-width="3" opacity=".4"/><ellipse cx="18" cy="26" rx="8" ry="10"/><path d="M28 26h14M32 20h10" stroke="#0A0E1C" stroke-width="3" stroke-linecap="round" opacity=".5"/></svg>'});
 
 /* ---------- v26: paintings for the new puzzles and chapters ---------- */
 Object.assign(ART_FN,{
  pz_door:B=>{B.bg('#BFA581',.25);[[80,ARTC.red],[210,ARTC.indigo],[340,ARTC.sage]].forEach(([x,c],k)=>{B.wc([[x-45,270],[x-45,110],[x,70],[x+45,110],[x+45,270]],c,{a:.3});B.ink([[x-45,270],[x-45,110],[x,70],[x+45,110],[x+45,270]],{w:1.8});B.wc(B.ell(x+28,190,5,5),ARTC.gold,{a:.5});B.wc(B.rect(x-30,35,60,22),ARTC.cream,{a:.6,amp:1.5});B.ink([[x-30,35],[x+30,35],[x+30,57],[x-30,57]],{close:true,w:1});B.ink([[x-20,46],[x+20,46]],{w:1,a:.4})});B.wc(B.rect(-10,270,440,40),ARTC.stone,{a:.3});B.frame()},
- pz_lights:B=>{B.bg(ARTC.night,.5);const s=56;for(let r=0;r<4;r++)for(let c=0;c<5;c++){const x=70+c*s,y=50+r*s,on=(r*5+c*3)%4<2;if(on)B.wc(B.ell(x,y,24,24),ARTC.gold,{a:.12,layers:4,edge:0});B.wc(B.ell(x,y,13,15),on?ARTC.gold:'#5D6694',{a:on?.45:.3});B.ink(B.ell(x,y,13,15,14),{close:true,w:1.2,a:.6})}B.frame()},
  pz_untangle:B=>{B.bg('#E9E1CF',.22);const p=[[80,70],[210,40],[340,80],[360,210],[220,260],[70,220],[200,150]];[[0,3],[1,4],[2,5],[0,6],[6,3],[1,6],[5,4]].forEach(([a,b],k)=>{B.ctx.save();B.ctx.globalAlpha=.75;B.ctx.strokeStyle=k<3?ARTC.red:ARTC.moss;B.ctx.lineWidth=4;B.ctx.beginPath();B.ctx.moveTo(...p[a]);B.ctx.lineTo(...p[b]);B.ctx.stroke();B.ctx.restore()});p.forEach(([x,y])=>{B.wc(B.ell(x,y,14,14),ARTC.gold,{a:.5});B.ink(B.ell(x,y,14,14,14),{close:true,w:1.4})});B.frame()},
- pz_stroke:B=>{B.bg('#EFE6D2',.2);const p=[[90,230],[210,60],[330,230],[90,120],[330,120]];const path=[3,0,2,4,3,1,4];B.ctx.save();B.ctx.strokeStyle=ARTC.teal;B.ctx.lineCap=B.ctx.lineJoin='round';B.ctx.globalAlpha=.6;B.ctx.lineWidth=9;B.ctx.beginPath();path.forEach((k,i)=>i?B.ctx.lineTo(...p[k]):B.ctx.moveTo(...p[k]));B.ctx.stroke();B.ctx.restore();p.forEach(([x,y])=>{B.wc(B.ell(x,y,11,11),ARTC.cream,{a:.8});B.ink(B.ell(x,y,11,11,12),{close:true,w:1.6})});B.wc([[300,280],[380,250],[386,258],[306,288]],ARTC.ochre,{amp:1,a:.5});B.frame()},
  pz_binary:B=>{B.bg('#EFE3CC',.2);const s=46;for(let r=0;r<5;r++)for(let c=0;c<7;c++){const x=50+c*s,y=40+r*s,k=(r*3+c*2+(c>>1))%3;B.wc(B.rect(x-20,y-20,40,40),ARTC.white,{amp:1,layers:2,a:.4});if(k===0)B.wc(B.ell(x,y,12,12),ARTC.gold,{a:.5});else if(k===1)B.wc([[x+6,y-14],[x-12,y-6],[x-6,y+14],[x+10,y+8]],ARTC.indigo,{a:.45})}B.frame()},
  pz_ice:B=>{B.sky('#CFE6F2','#EEF6FA');B.wc(B.rect(-10,150,440,160),'#B5DCEF',{a:.45});B.ctx.save();B.ctx.globalAlpha=.6;B.ctx.strokeStyle='#fff';B.ctx.lineWidth=3;for(let i=0;i<8;i++){B.ctx.beginPath();B.ctx.moveTo(30+i*50,180+i%3*30);B.ctx.lineTo(70+i*50,170+i%3*30);B.ctx.stroke()}B.ctx.restore();
    B.wc(B.ell(140,220,22,28),'#2F3A56',{a:.6});B.wc(B.ell(140,226,14,20),ARTC.white,{a:.8});B.wc([[134,206],[146,206],[140,214]],ARTC.ochre,{a:.7});[[300,200],[80,270],[360,270]].forEach(([x,y])=>B.wc(B.ell(x,y,24,16),ARTC.stone,{a:.45}));B.ink([[330,140],[330,190]],{w:2});B.wc([[330,140],[360,150],[330,160]],ARTC.red,{a:.6});B.frame()}});
@@ -3717,7 +3538,7 @@ Object.assign(I,{
  pz_tmap:'<svg viewBox="0 0 48 48" fill="#0A0E1C"><path d="M4 10l12-4 16 6 12-4v30l-12 4-16-6-12 4z" opacity=".35"/><path d="M16 6v30M32 12v30" stroke="#0A0E1C" stroke-width="2" opacity=".5"/><path d="M20 20l8 8M28 20l-8 8" stroke="#0A0E1C" stroke-width="4" stroke-linecap="round"/></svg>',
  pz_tdig:'<svg viewBox="0 0 48 48" fill="#0A0E1C"><path d="M34 4L22 28" stroke="#0A0E1C" stroke-width="4.5" stroke-linecap="round"/><path d="M18 26l8 4-5 13q-4 3-7 0l-1-9z"/><ellipse cx="34" cy="40" rx="10" ry="4" opacity=".4"/></svg>',
  pz_xlock:'<svg viewBox="0 0 48 48" fill="#0A0E1C"><path d="M6 22q0-14 18-14t18 14v4H6z" opacity=".55"/><rect x="6" y="26" width="36" height="16" rx="2"/><path d="M20 22h8v10q0 4-4 6q-4-2-4-6z" fill="#fff" opacity=".7"/></svg>'});
-pzDailyType=function(){const r=seeded(+dayKey().replace(/-/g,'')+7);const all=['pz_rid',...PZ_TYPES.filter(t=>t!=='tol'),...TX_IDS];return all[Math.floor(r()*all.length)]};
+pzDailyType=function(){const r=seeded(+dayKey().replace(/-/g,'')+7);const all=['pz_rid',...PZ_TYPES,...TX_IDS];return all[Math.floor(r()*all.length)]};
 Object.assign(ART_FN,{
  pz_tmap:B=>{B.bg(ARTC.sky,.45);B.wc(B.ell(210,160,160,95),ARTC.sand,{a:.55,amp:14});B.wc(B.ell(205,150,110,62),ARTC.sage,{a:.32,amp:10});B.palm(140,160,1);B.palm(300,150,.9);B.house(225,128,.8);B.ink([[120,215],[170,200],[215,214],[262,192]],{w:2,a:.55,j:1.5});B.ink([[262,182],[282,202]],{w:4});B.ink([[282,182],[262,202]],{w:4});B.frame()},
  pz_tpath:B=>{B.bg('#E9D7B0',.3);B.wc(B.rect(40,30,340,240),'#F3E2BC',{a:.6,amp:6});B.ink([[40,30],[380,30],[380,270],[40,270]],{close:true,w:1.6,a:.5});B.wc(B.ell(210,150,120,80),ARTC.sage,{a:.25,amp:12});
@@ -3733,8 +3554,6 @@ Object.assign(ART_FN,{
 /* ================= v31: جزيرة الجمجمة — the second voyage; every station hands you what opens the next ================= */
 const XITEM={bell:{n:'جرس السفينة'},mapp:{n:'الخريطة الكاملة'},oldkey:{n:'المفتاح العتيق'},lantern:{n:'فانوس المدّ'}};
 const XSTB=[
- {id:'pz_ybell',n:'أجراس الحطام',x:96,y:344,item:'bell'},
- {id:'pz_ymap',n:'الخريطة الممزقة',x:136,y:266,item:'mapp'},
  {id:'pz_yhold',n:'السفينة الغارقة',x:58,y:196,item:'oldkey'},
  {id:'pz_ytide',n:'صخور المدّ',x:276,y:150,item:'lantern'},
  {id:'pz_ydoor',n:'باب المعبد',x:226,y:306}];
@@ -3778,25 +3597,7 @@ const txRunesNow=()=>{const t=txState();return txIsle(t).st===XSTB?txRunes(t.voy
 
 /* ---------- 1) أجراس الحطام: listen, then ring the bells back (forwards, then backwards) ---------- */
 const YB_LV=[[3,4,0],[4,5,0],[4,6,0],[4,6,1],[5,6,1],[5,7,1],[6,7,1],[6,8,1]],YB_F=[523,587,659,784,880,1047],YB_C=['#E2B04B','#C98A4A','#B9B2A0','#D27A4E','#9FB38A','#C9962E'];
-function runYBell(){return pzPlay('pz_ybell',api=>{
-  const[nb,tgt,rev]=YB_LV[api.lv-1],all=[...Array(tgt)].map(()=>rnd(nb));let len=2,inp=[],busy=true,miss=0;
-  const back=()=>rev&&len%2===1,want=()=>{const s=all.slice(0,len);return back()?s.reverse():s};
-  api.body.innerHTML=xSheet(`${xHead(paintedProp('motion/shared-raster/bell.webp'),'أجراس الحطام')}<ol class="xnote"><li>الأجراس ترن بلحن، وأنت تعيده.</li><li>كل مرة يطول اللحن جرسًا واحدًا حتى ${arN(tgt,['جرس','جرسين','أجراس','جرسًا'])}.</li>${rev?'<li>في الجولات الفردية الطويلة: أعد اللحن <b>بالمقلوب</b> من آخر جرس لأوله.</li>':''}<li>غلطة واحدة نسامحك عليها، والثانية تغرق الحطام.</li></ol>
-   <div class="ybw" id="ybw"><div class="ybbeam" aria-hidden="true"></div>
-   <div class="ybrow" style="--n:${nb}">${[...Array(nb)].map((_,i)=>`<button class="ybb" data-b="${i}" aria-label="جرس ${XAR(i+1)}" style="--bc:${YB_C[i]};--bell-hue:${i*23}deg"><span class="ybrope"></span><i>${paintedProp('motion/shared-raster/bell.webp','raster-bell')}</i><em class="ybwave"></em></button>`).join('')}</div></div>
-   <div class="ybdots" id="ybd"></div>`,640,111);
-  const dots=()=>{$('#ybd').innerHTML=[...Array(tgt-1)].map((_,k)=>`<i class="${k<len-2?'ok':k===len-2?'cur':''}"></i>`).join('')};
-  const ring=b=>{const e=api.body.querySelector(`.ybb[data-b="${b}"]`);if(!e)return;e.classList.remove('ring');void e.offsetWidth;e.classList.add('ring');tone(YB_F[b],.45,'sine',.09);tone(YB_F[b]*2,.25,'sine',.025)};
-  function play(){busy=true;inp=[];dots();api.msg('اسمع جيدًا…');all.slice(0,len).forEach((b,k)=>later(()=>ring(b),500+k*620));
-    later(()=>{busy=false;api.msg(back()?'أعده <b>بالمقلوب</b>: من آخر جرس لأوله.':'أعده بنفس الترتيب.')},500+len*620)}
-  function tap(b){if(api.ended||busy)return;ring(b);inp.push(b);const w=want();
-    if(w[inp.length-1]!==b){miss++;api.wrong();busy=true;if(miss>=2){later(()=>api.over(`اللحن كان: ${w.map(x=>XAR(x+1)).join(' ← ')}.`),500);return}api.msg('نشاز! اسمعه مرة ثانية.');later(play,1100);return}
-    if(inp.length<w.length)return;busy=true;if(len>=tgt){sfx.ok(3);later(()=>xWin(api,'pz_ybell',`أعدت لحنًا من ${arN(tgt,['جرس','جرسين','أجراس','جرسًا'])}${miss?'':' بدون نشاز'}.`),500);return}
-    len++;sfx.ok(1);later(play,800)}
-  api.body.querySelectorAll('.ybb').forEach(b=>b.onclick=()=>tap(+b.dataset.b));later(play,300);
-  pzHook({P:{all,tgt,nb,rev},tap,want,busy:()=>busy});
-  return{hint:k=>{if(k===1)return'قسّم اللحن في ذهنك لمجموعات من جرسين أو ثلاثة، وسمِّ كل جرس برقمه.';if(k===2){if(!busy)play();return'أعدت لك اللحن.'}const w=want();return`أول جرس الآن: رقم ${XAR(w[inp.length]+1)} من اليمين.`},
-   reveal:()=>`اللحن الكامل: ${all.map(x=>XAR(x+1)).join(' ← ')}.`}})}
+
 
 /* ---------- 2) الخريطة الممزقة: put the pieces back so every road, river and cliff joins ---------- */
 const YM_LV=[[3,0,3],[3,0,4],[3,1,3],[3,1,4],[4,0,4],[4,1,4],[4,1,5],[4,1,5]];
@@ -3837,21 +3638,7 @@ function ymTile(canvas,T){
   ctx.setLineDash([]);ctx.beginPath();ctx.arc(20,20,3.4,0,Math.PI*2);ctx.fillStyle='#eed8a4';ctx.fill();
   ctx.lineWidth=.7;ctx.strokeStyle='#604528';ctx.stroke();
 }
-function runYMap(){return pzPlay('pz_ymap',api=>{
-  const P=ymMake(api.lv),n=P.n,lim=n*n*(P.rot?4:2)+6;let cur=P.cur.map(x=>({...x})),sel=-1,moves=0,busy=false;
-  api.body.innerHTML=xSheet(`${xHead(paintedProp('motion/shared-raster/map.webp'),'الخريطة الممزقة')}<ol class="xnote"><li>رجّع القطع لمكانها: كل طريق ونهر وجرف لازم يكمل في القطعة اللي جنبه.</li><li>الإطار الأسود حافة الخريطة: لازم يكون على الطرف.</li><li>اضغط قطعتين لتبدّلهما${P.rot?'، واضغط القطعة المختارة مرة ثانية لتدويرها':''}.</li></ol>
-   <div class="ymleg">${[1,2,3,4,5].slice(0,P.K).map(k=>`<span><i class="map-legend-stroke" style="--path-color:${YM_STY[k][0]};--path-stroke:${YM_STY[k][1]}px;border-block-start-style:${YM_STY[k][2]?'dashed':'solid'}"></i>${['طريق','نهر','جرف','درب الغابة','أثر القرصان'][k-1]}</span>`).join('')}</div>
-   <div class="ymg ltr" id="ymg" style="--n:${n}"></div><div class="xtools"><span>الحركات: <b id="ymv"></b> من ${XAR(lim)}</span><span id="ymok"></span></div>`,700,121);
-  const draw=()=>{$('#ymg').innerHTML=cur.map((x,i)=>`<button class="ymt${sel===i?' sel':''}" data-i="${i}"><i style="transform:rotate(${x.r*90}deg)"><canvas width="120" height="120" aria-hidden="true"></canvas></i></button>`).join('');$('#ymg').querySelectorAll('canvas').forEach((canvas,i)=>ymTile(canvas,P.tiles[cur[i].t]));$('#ymv').textContent=XAR(moves);
-    const b=ymOk(P,cur);$('#ymok').textContent=b?`وصلات ناقصة: ${XAR(b)}`:'';api.body.querySelectorAll('.ymt').forEach(e=>e.onclick=()=>tap(+e.dataset.i))};
-  function tap(i){if(api.ended||busy)return;if(sel<0){sel=i;sfx.pop();draw();return}
-    if(sel===i){if(!P.rot){sel=-1;draw();return}cur[i].r=(cur[i].r+1)%4;moves++;tone(500,.04)}else{[cur[sel],cur[i]]=[cur[i],cur[sel]];sel=-1;moves++;tone(380,.05,'triangle')}
-    draw();if(!ymOk(P,cur)){busy=true;$('#ymg').classList.add('done');sfx.ok(3);later(()=>xWin(api,'pz_ymap',`رجعت الخريطة كاملة في ${arN(moves,AN.mv)}.`),900);return}
-    if(moves>=lim){busy=true;api.over('خلصت الحركات قبل ما تكتمل الخريطة.')}}
-  draw();api.msg('رتّب قطع الخريطة.');pzHook({P,set:c=>{cur=c;sel=-1;draw();if(!ymOk(P,cur)){busy=true;xWin(api,'pz_ymap','رجعت الخريطة كاملة.')}},cur:()=>cur});
-  return{hint:k=>{if(k===1)return'ابدأ بالزوايا: القطعة اللي فيها إطاران متجاوران مكانها زاوية. بعدها الأطراف.';
-    const w=cur.findIndex((x,i)=>x.t!==i);if(w<0)return null;const j=cur.findIndex(x=>x.t===w);[cur[w],cur[j]]=[cur[j],cur[w]];cur[w].r=0;moves++;draw();return k===2?'رجعت لك قطعة واحدة لمكانها الصحيح.':'رجعت لك قطعة ثانية.'},
-   reveal:()=>{cur=P.tiles.map((_,i)=>({t:i,r:0}));draw();return'هذه الخريطة كاملة.'}}})}
+
 
 /* ---------- 3) السفينة الغارقة: get the key and climb out before the water reaches you ---------- */
 const YH_LV=[[5,7,5,1,8],[6,7,5,1,9],[6,8,4,1,10],[6,8,4,2,11],[7,8,4,2,12],[7,9,4,2,13],[7,9,3,3,14],[8,9,3,3,15]];
@@ -3949,23 +3736,17 @@ function runYDoor(){return pzPlay('pz_ydoor',api=>{
 
 /* ---------- registry ---------- */
 const PZ_Y=[
- {id:'pz_ybell',maxLv:8,col:['#E2B04B','#8A5A12'],name:'أجراس الحطام',lab:'Bell melody',cat:'mem',why:'ذاكرة عاملة سمعية وبصرية: تحفظ لحنًا يطول، وفي المستويات العالية تعيده بالمقلوب.',how:['اسمع الأجراس.','أعد اللحن بالترتيب.','وأحيانًا بالمقلوب!'],run:runYBell},
- {id:'pz_ymap',maxLv:8,col:['#EFDDB0','#7A4A22'],name:'الخريطة الممزقة',lab:'Edge matching',cat:'spa',why:'تركيب قطع بحيث تتطابق الأطراف: تفكير مكاني وتدوير ذهني وتجربة منظمة.',how:['بدّل القطع.','دوّرها لو لزم.','كل خط لازم يكمل.'],run:runYMap},
  {id:'pz_yhold',maxLv:8,col:['#5F8E86','#2F5E6E'],name:'السفينة الغارقة',lab:'Rising water',cat:'log',why:'تخطيط طريق كامل تحت ضغط الوقت: أذرع تفتح أبوابًا وماء يرتفع مع كل خطوة.',how:['خذ المفتاح.','استعمل الأذرع لتفتح الأبواب.','اطلع قبل ما يغمرك الماء.'],run:runYHold},
  {id:'pz_ytide',maxLv:8,col:['#7E9C8E','#3A2616'],name:'صخور المدّ',lab:'Tide timing',cat:'spa',why:'تخطيط في الزمان والمكان معًا: كل صخرة لها إيقاع، والانتظار جزء من الحل.',how:['راقب إيقاع الصخور.','تحرك أو انتظر.','اعبر بدون ما تغرق.'],run:runYTide},
  {id:'pz_ydoor',maxLv:8,col:['#C9B48E','#9B2B1F'],name:'باب المعبد',lab:'Geared rings',cat:'log',why:'حلقات مربوطة بتروس: كل حركة تؤثر على أكثر من شيء، فتحتاج تفكيرًا عكسيًا وترتيبًا ذكيًا للخطوات.',how:['اسحب الأذرع.','كل ذراع يدوّر أكثر من حلقة.','رتّب الرونات تحت السهم.'],run:runYDoor}];
 PZ_Y.forEach(g=>{Object.assign(g,{puz:1,hidden:1,noIndex:1,nocd:1,norm:m=>m});G.push(g);GM[g.id]=g});
 
 Object.assign(I,{
- pz_ybell:'<svg viewBox="0 0 48 48" fill="#0A0E1C"><path d="M12 34q0-20 12-22q12 2 12 22l3 3H9z"/><circle cx="24" cy="40" r="3"/><path d="M24 6v6" stroke="#0A0E1C" stroke-width="3"/></svg>',
- pz_ymap:'<svg viewBox="0 0 48 48" fill="#0A0E1C"><path d="M6 8h16v16H6z" opacity=".55"/><path d="M26 8h16v16H26zM6 28h16v16H6z"/><path d="M26 28h16v16H26z" opacity=".55"/></svg>',
  pz_yhold:'<svg viewBox="0 0 48 48" fill="#0A0E1C"><path d="M6 30h36l-6 10H12z"/><path d="M4 36q5-3 10 0t10 0 10 0 10 0v8H4z" opacity=".5"/><path d="M22 30V8l12 16H22z" opacity=".6"/></svg>',
  pz_ytide:'<svg viewBox="0 0 48 48" fill="#0A0E1C"><ellipse cx="12" cy="30" rx="8" ry="5"/><ellipse cx="26" cy="22" rx="7" ry="4" opacity=".5"/><ellipse cx="38" cy="32" rx="7" ry="4"/><path d="M2 40q6-4 11 0t11 0 11 0 11 0" stroke="#0A0E1C" stroke-width="2.4" fill="none"/></svg>',
  pz_ydoor:'<svg viewBox="0 0 48 48" fill="none" stroke="#0A0E1C" stroke-width="3"><circle cx="24" cy="24" r="19"/><circle cx="24" cy="24" r="12"/><circle cx="24" cy="24" r="5" fill="#0A0E1C"/><path d="M24 2v8"/></svg>'});
-pzDailyType=function(){const r=seeded(+dayKey().replace(/-/g,'')+7);const all=['pz_rid',...PZ_TYPES.filter(t=>t!=='tol'),...TX_IDS,...XSTB.map(s=>s.id)];return all[Math.floor(r()*all.length)]};
+pzDailyType=function(){const r=seeded(+dayKey().replace(/-/g,'')+7);const all=['pz_rid',...PZ_TYPES,...TX_IDS,...XSTB.map(s=>s.id)];return all[Math.floor(r()*all.length)]};
 Object.assign(ART_FN,{
- pz_ybell:B=>{B.bg('#E9DDBE',.3);B.wc(B.rect(40,60,340,18),ARTC.wood,{a:.7});[[110,140],[210,150],[310,140]].forEach(([x,y])=>{B.ink([[x,78],[x,y-40]],{w:1.4});B.wc(B.ell(x,y,30,40),ARTC.gold,{a:.7,amp:4})});B.frame()},
- pz_ymap:B=>{B.bg('#E9DDBE',.3);[[60,40],[220,50],[70,170],[230,160]].forEach(([x,y],k)=>{B.wc(B.rect(x,y,130,110),'#F3E2BC',{a:.75,amp:4});B.ink([[x,y],[x+130,y],[x+130,y+110],[x,y+110]],{close:true,w:1.4,a:.6})});B.ink([[125,95],[285,105],[135,225],[295,215]],{w:2.4,a:.6});B.frame()},
  pz_yhold:B=>{B.bg('#8A5A33',.35);B.wc(B.rect(-10,190,440,120),'#5F8E86',{a:.6});[[90,120],[180,150],[300,110]].forEach(([x,y])=>B.wc(B.ell(x,y,30,36),ARTC.wood,{a:.7}));B.wc(B.rect(180,20,60,40),'#6E4320',{a:.8});B.frame()},
  pz_ytide:B=>{B.bg(ARTC.sky,.5);B.wc(B.rect(-10,0,440,50),ARTC.sand,{a:.6});B.wc(B.rect(-10,250,440,60),ARTC.sand,{a:.6});[[90,110],[200,160],[310,100],[150,210],[280,200]].forEach(([x,y],k)=>B.wc(B.ell(x,y,34,16),'#BFB49B',{a:k%2?.35:.75,amp:5}));B.frame()},
  pz_ydoor:B=>{B.bg('#3A2E28',.4);[110,80,50].forEach((r,k)=>B.wc(B.ell(210,150,r,r),k%2?'#D8C49A':'#C9B48E',{a:.75,amp:2}));B.wc(B.ell(210,150,18,18),ARTC.gold,{a:.8});B.frame()}});
@@ -4206,7 +3987,7 @@ Object.assign(I,{
  pz_zcomp:'<svg viewBox="0 0 48 48" fill="#0A0E1C"><circle cx="24" cy="24" r="19" opacity=".35"/><path d="M24 6l5 18-5 18-5-18z"/><path d="M6 8l3 2M40 6l2 3" stroke="#0A0E1C" stroke-width="2"/></svg>',
  pz_zroute:'<svg viewBox="0 0 48 48" fill="#0A0E1C"><path d="M6 40q10-30 36-32" fill="none" stroke="#0A0E1C" stroke-width="3" stroke-dasharray="4 3"/><path d="M8 20q6-6 10 0t10 0" fill="none" stroke="#0A0E1C" stroke-width="3.4"/></svg>',
  pz_zcur:'<svg viewBox="0 0 48 48" fill="none" stroke="#0A0E1C" stroke-width="3.4" stroke-linecap="round"><path d="M10 40V24h14V10h14"/><circle cx="24" cy="24" r="6" fill="#0A0E1C"/></svg>'});
-pzDailyType=function(){const r=seeded(+dayKey().replace(/-/g,'')+7);const all=['pz_rid',...PZ_TYPES.filter(t=>t!=='tol'),...TX_IDS,...XSTB.map(s=>s.id),...PZ_Z.map(g=>g.id)];return all[Math.floor(r()*all.length)]};
+pzDailyType=function(){const r=seeded(+dayKey().replace(/-/g,'')+7);const all=['pz_rid',...PZ_TYPES,...TX_IDS,...XSTB.map(s=>s.id),...PZ_Z.map(g=>g.id)];return all[Math.floor(r()*all.length)]};
 Object.assign(ART_FN,{
  pz_zcomp:B=>{B.bg('#1E2A44',.5);B.wc(B.ell(210,170,110,40),'#6F9AA8',{a:.7,amp:6});[[80,60],[150,40],[260,50],[330,80],[200,90]].forEach(([x,y])=>B.wc(B.ell(x,y,4,4),ARTC.gold,{a:.9}));B.frame()},
  pz_zroute:B=>{B.bg(ARTC.sky,.5);[[100,120],[220,180],[320,110]].forEach(([x,y])=>B.wc(B.ell(x,y,40,12),'#7FA86E',{a:.7,amp:6}));B.ink([[60,260],[150,200],[250,230],[360,60]],{w:2,a:.6,j:1.5});B.frame()},
@@ -7092,7 +6873,7 @@ const aAllSecrets=a=>ASW.every(w=>(a.swd||{})[w.k]);
 pzMapHTML=()=>'';pzMapBind=()=>{};
 
 if(GM.pz_rid){GM.pz_rid.hidden=1;GM.pz_rid.noIndex=1}
-{const _d=pzDailyType;pzDailyType=function(){let t=_d();if(t==='pz_rid'){const r=seeded(+dayKey().replace(/-/g,'')+11),a=PZ_TYPES.filter(x=>x!=='tol');t=a[Math.floor(r()*a.length)]}return t}}
+{const _d=pzDailyType;pzDailyType=function(){let t=_d();if(t==='pz_rid'){const r=seeded(+dayKey().replace(/-/g,'')+11),a=PZ_TYPES;t=a[Math.floor(r()*a.length)]}return t}}
 /* old games moved onto the drawn map paper */
 const XOLD=new Set(['pz_pipe']);
 function xWrapOld(body){if(body.querySelector('.xsheet'))return;const d=document.createElement('div');d.innerHTML=xSheet('',520);const sh=d.firstElementChild,pin=sh.querySelector('.xpin');while(body.firstChild)pin.appendChild(body.firstChild);body.appendChild(sh)}
@@ -7127,17 +6908,7 @@ const XBG={};
 function xBgFrame(inner,bg='#ead6ae'){return`<svg class="xcity" viewBox="0 0 600 900" preserveAspectRatio="xMidYMid slice"><rect width="600" height="900" fill="${bg}"/>${inner}<rect x="6" y="6" width="588" height="888" fill="none" stroke="#4a3523" stroke-width="3" rx="6"/></svg>`}
 const xIk='#4a3523';
 function xTree(x,y,s=1,c='#7f9a5c'){return`<g transform="translate(${x},${y}) scale(${s})"><path d="M0 0V18" stroke="${xIk}" stroke-width="2"/><path d="M0-30L16 2H-16Z" fill="${c}" opacity=".75" stroke="${xIk}" stroke-width="1.3" stroke-linejoin="round"/><path d="M0-42L12-14H-12Z" fill="${c}" opacity=".85" stroke="${xIk}" stroke-width="1.3" stroke-linejoin="round"/></g>`}
-XBG.tol=()=>{const R=seeded(7101);let g='';
-  g+=`<path d="M0 760C150 730 260 800 420 770S560 740 600 750V900H0Z" fill="#8fb1bd" opacity=".6" stroke="${xIk}" stroke-width="1.5"/>`;
-  for(let i=0;i<10;i++){const x=R()*560,y=800+R()*80;g+=`<path d="M${x} ${y}q10-6 20 0" stroke="#3d7fa6" fill="none" stroke-width="1.3"/>`}
-  /* castle walls plan */
-  g+=`<path d="M80 140H520V680H80Z" fill="#d8c29a" stroke="${xIk}" stroke-width="3"/><path d="M110 170H490V650H110Z" fill="#e6d3ab" stroke="${xIk}" stroke-width="1.5" stroke-dasharray="6 4"/>`;
-  [[80,140],[520,140],[80,680],[520,680],[300,140],[80,410],[520,410],[300,680]].forEach(([x,y])=>g+=`<circle cx="${x}" cy="${y}" r="26" fill="#c9ad7c" stroke="${xIk}" stroke-width="2.4"/><circle cx="${x}" cy="${y}" r="12" fill="none" stroke="${xIk}" stroke-width="1.2"/>`);
-  for(let x=90;x<520;x+=18){g+=`<rect x="${x}" y="128" width="9" height="8" fill="${xIk}" opacity=".5"/>`}
-  g+=`<rect x="230" y="330" width="140" height="150" fill="#cdb489" stroke="${xIk}" stroke-width="2.5"/>`;[[230,330],[370,330],[230,480],[370,480]].forEach(([x,y])=>g+=`<rect x="${x-12}" y="${y-12}" width="24" height="24" fill="#b99b6a" stroke="${xIk}" stroke-width="1.6"/>`);
-  g+=`<path d="M300 680V760" stroke="${xIk}" stroke-width="10" opacity=".25"/>`;
-  [[40,60],[560,60],[40,860],[560,300]].forEach(([x,y])=>g+=xTree(x,y,.9));
-  g+=`<text x="300" y="118" text-anchor="middle" font-size="22" fill="${xIk}" font-family="Aref Ruqaa,serif">قلعة الأبراج</text>`;return xBgFrame(g)};
+
 XBG.piano=()=>{const R=seeded(7202);let g='';
   g+=`<rect width="600" height="900" fill="#e8d3b0"/>`;
   for(let k=0;k<6;k++){const y0=70+k*140;for(let l=0;l<5;l++)g+=`<path d="M20 ${y0+l*12}Q300 ${y0+l*12+(k%2?8:-8)} 580 ${y0+l*12}" stroke="${xIk}" stroke-width="1.1" fill="none" opacity=".45"/>`;
@@ -7145,24 +6916,19 @@ XBG.piano=()=>{const R=seeded(7202);let g='';
   g+=`<g transform="translate(470,760)" stroke="${xIk}" stroke-width="2" fill="none"><path d="M0 0L60-70Q80-40 70-10Z" fill="#c9963e" opacity=".75"/><rect x="-30" y="0" width="60" height="40" fill="#8a5a2b" opacity=".7"/><circle cx="0" cy="-2" r="4" fill="${xIk}"/></g>`;
   g+=`<g transform="translate(60,800)" stroke="${xIk}" stroke-width="2" fill="#a8653f" opacity=".8"><path d="M0 0C-20-40 20-60 30-30C40-60 70-40 50 0Z"/><path d="M28-30V-90M28-90l20 6" fill="none"/></g>`;
   g+=`<path d="M0 0H600V40C500 70 420 30 300 50S100 70 0 40Z" fill="#8b2e2e" opacity=".55" stroke="${xIk}" stroke-width="1.5"/>`;return xBgFrame(g,'#e8d3b0')};
-XBG.pz_lock=()=>{const R=seeded(7303);let g='';
-  for(let y=0;y<900;y+=36)for(let x=(y/36%2)*40-40;x<600;x+=80)g+=`<rect x="${x+2}" y="${y+2}" width="76" height="32" rx="3" fill="${['#c9a77a','#bf9a6b','#d2b38a'][R()*3|0]}" stroke="${xIk}" stroke-width="1.2" opacity=".8"/>`;
-  const gear=(x,y,r,t)=>{let d='';for(let i=0;i<t*2;i++){const a=i*Math.PI/t,rr=i%2?r:r*1.22;d+=(i?'L':'M')+(x+rr*Math.cos(a)).toFixed(1)+' '+(y+rr*Math.sin(a)).toFixed(1)}return`<path d="${d}Z" fill="#9c7b4a" stroke="${xIk}" stroke-width="2"/><circle cx="${x}" cy="${y}" r="${r*.35}" fill="#e3cfa6" stroke="${xIk}" stroke-width="2"/>`};
-  g+=gear(80,120,50,10)+gear(155,195,32,8)+gear(520,800,60,12)+gear(430,860,30,8);
-  const key=(x,y,a)=>`<g transform="translate(${x},${y}) rotate(${a})" stroke="${xIk}" stroke-width="2" fill="#c49a3f"><circle r="16"/><circle r="6" fill="#e3cfa6"/><path d="M16-4H70V4H16Z"/><path d="M56 4V16M66 4V12" fill="none"/></g>`;
-  g+=key(480,110,25)+key(70,780,-35);return xBgFrame(g,'#b38f60')};
+
 XBG.pz_tent=()=>{const R=seeded(7404);let g='';
   g+=`<ellipse cx="420" cy="700" rx="150" ry="90" fill="#8fb1bd" opacity=".65" stroke="${xIk}" stroke-width="2"/>`;
   for(let i=0;i<70;i++){const x=R()*600,y=R()*900;if(Math.hypot((x-420)/170,(y-700)/110)<1)continue;g+=xTree(x,y,.6+R()*.5,['#7f9a5c','#6f8a4c','#93a866'][R()*3|0])}
   g+=`<g transform="translate(150,760)"><path d="M-20 0L0-36L20 0Z" fill="#c9963e" stroke="${xIk}" stroke-width="2"/><path d="M0-36V0" stroke="${xIk}"/></g><g transform="translate(220,800)"><path d="M-10 0l10-20 10 20z" fill="#e0a64a" stroke="${xIk}" stroke-width="1.6"/><path d="M-14 4h28" stroke="${xIk}" stroke-width="3"/></g>`;
   g+=`<path d="M0 450C120 430 200 520 300 500S460 400 600 430" stroke="#c4a777" stroke-width="16" fill="none" opacity=".7"/>`;return xBgFrame(g,'#dcc79a')};
 XBG.pz_pipe=xCitySVG;
-['tol','piano','pz_lock'].forEach(k=>XOLD.add(k));
+['piano'].forEach(k=>XOLD.add(k));
 xWrapOld=function(body,id){if(body.querySelector('.xsheet'))return;const d=document.createElement('div');d.innerHTML=xSheet('',520);const sh=d.firstElementChild,pin=sh.querySelector('.xpin');while(body.firstChild)pin.appendChild(body.firstChild);body.appendChild(sh);const bg=sh.querySelector('.xm3bg'),f=XBG[id];if(bg&&f){bg.dataset.k='city';if(!f.c)f.c=f();bg.innerHTML=f.c}};
 {const _pp=pzPlay;pzPlay=function(id,build){if(!XOLD.has(id)||id==='pz_pipe')return _pp(id,build);return _pp(id,api=>{const r=build(api);try{xWrapOld(api.body,id)}catch(e){}return r})}}
-/* tol and piano draw straight into #stage: wrap everything under the hud */
+/* piano draws straight into #stage: wrap everything under the hud */
 function xWrapStage(id){const st=$('#stage');if(!st||st.querySelector(':scope>.xsheet'))return;const d=document.createElement('div');d.innerHTML=xSheet('',520);const sh=d.firstElementChild,pin=sh.querySelector('.xpin');[...st.children].forEach(c=>{if(!c.classList.contains('hud')&&!c.classList.contains('qlv'))pin.appendChild(c)});st.appendChild(sh);const bg=sh.querySelector('.xm3bg'),f=XBG[id];if(bg&&f){bg.dataset.k='city';if(!f.c)f.c=f();bg.innerHTML=f.c}st.classList.add('xoldst')}
-['tol','piano'].forEach(id=>{const g=GM[id];if(!g||typeof g.run!=='function')return;const o=g.run;g.run=function(...a){const r=o.apply(this,a);return done=>{const x=r(done);try{xWrapStage(id)}catch(e){}return x}}});
+['piano'].forEach(id=>{const g=GM[id];if(!g||typeof g.run!=='function')return;const o=g.run;g.run=function(...a){const r=o.apply(this,a);return done=>{const x=r(done);try{xWrapStage(id)}catch(e){}return x}}});
 const XART={"char_layan": "legacy/art/embedded-char_layan.webp", "char_badr": "legacy/art/embedded-char_badr.webp", "char_nawwar": "legacy/art/embedded-char_nawwar.webp", "char_keeper": "legacy/art/embedded-char_keeper.webp", "char_queen": "legacy/art/embedded-char_queen.webp", "char_engineer": "legacy/art/embedded-char_engineer.webp", "char_prisoner": "legacy/art/embedded-char_prisoner.webp", "char_librarian": "legacy/art/embedded-char_librarian.webp", "char_ghost": "legacy/art/embedded-char_ghost.webp", "char_pirate": "legacy/art/embedded-char_pirate.webp", "cr_twaf": "legacy/art/embedded-cr_twaf.webp", "cr_oldtwaf": "legacy/art/embedded-cr_oldtwaf.webp", "cr_shellcrab": "legacy/art/embedded-cr_shellcrab.webp", "cr_saltbirds": "legacy/art/embedded-cr_saltbirds.webp", "cr_lanterns": "legacy/art/embedded-cr_lanterns.webp", "cr_herder": "legacy/art/embedded-cr_herder.webp", "cr_whiteswarm": "legacy/art/embedded-cr_whiteswarm.webp", "cr_glassbeetle": "legacy/art/embedded-cr_glassbeetle.webp", "cr_echobird": "legacy/art/embedded-cr_echobird.webp", "cr_firstecho": "legacy/art/embedded-cr_firstecho.webp", "cr_giant": "legacy/art/embedded-cr_giant.webp", "cr_backbirds": "legacy/art/embedded-cr_backbirds.webp", "cr_fogwhale": "legacy/art/embedded-cr_fogwhale.webp", "cr_condmoth": "legacy/art/embedded-cr_condmoth.webp", "cr_returnrain": "legacy/art/embedded-cr_returnrain.webp", "cr_hollow": "legacy/art/embedded-cr_hollow.webp", "cr_lightfungus": "legacy/art/embedded-cr_lightfungus.webp", "cr_livingcity": "legacy/art/embedded-cr_livingcity.webp", "cr_glowwhale": "legacy/art/embedded-cr_glowwhale.webp", "cr_mirrorswarm": "legacy/art/embedded-cr_mirrorswarm.webp"};
 /* ================= v51: الرسومات المولّدة (عينة: الشخصيات والموسوعة) ================= */
 const XCHAR={mapgirl:'char_layan',shipwright:'char_badr',navigator:'char_nawwar'};
