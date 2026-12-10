@@ -1,0 +1,136 @@
+name: MindLab VI G3 R04B2-D cleanup and expanded acceptance
+on:
+  push:
+    branches: [integration/mindlab-vi-g3-r04]
+    paths: ['.github/workflows/mindlab-g3-r04bd.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    if: github.ref == 'refs/heads/integration/mindlab-vi-g3-r04'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build baseline and apply bounded removal
+        run: |
+          node TITAN/tools/build-rc2.mjs /tmp/r04-before
+          python 09_PREVIEW_QA/g3_r04d_empty_registries.py
+          node TITAN/tools/build-world-offline-manifest.mjs
+          node TITAN/tools/build-generation.mjs
+          node TITAN/tools/build-world-offline-manifest.mjs --check
+          node TITAN/tools/build-generation.mjs --check
+          node tools/g1-generation.test.mjs
+          git diff --check
+          git diff --binary > /tmp/r04d.patch
+      - name: Verify release gates
+        run: |
+          node TITAN/tools/build-rc2.mjs /tmp/r04-after
+          node TITAN/tools/release-gate.mjs /tmp/r04-after --previous /tmp/r04-before
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r04d-verified-build
+          path: |
+            /tmp/r04d.patch
+            /tmp/g3-r04d.json
+            /tmp/r04-after.release-gate.json
+          if-no-files-found: error
+  browser:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: r04d-verified-build
+          path: /tmp/r04d
+      - name: Install browser and capture historical save baseline
+        run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps ${{ matrix.browser }}
+          python 09_PREVIEW_QA/g3_r03b3_save_equivalence.py ${{ matrix.browser }} /tmp/baseline-save.json
+      - name: Apply exact candidate and verify generation
+        run: |
+          git apply --check /tmp/r04d/r04d.patch
+          git apply /tmp/r04d/r04d.patch
+          node TITAN/tools/build-world-offline-manifest.mjs --check
+          node TITAN/tools/build-generation.mjs --check
+      - name: Registry and save regression
+        run: |
+          python 09_PREVIEW_QA/g3_r03b3_save_equivalence.py ${{ matrix.browser }} /tmp/candidate-save.json
+          diff -u /tmp/baseline-save.json /tmp/candidate-save.json
+          python 09_PREVIEW_QA/g3_r03b2_puzzle_prune.py ${{ matrix.browser }}
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          r=json.loads(Path('/tmp/g3r03b2-${{ matrix.browser }}.json').read_text())
+          assert len(r)==40 and all(x['pass'] and x.get('exact') for x in r),r
+          PY
+      - name: Verify corrected memory gameplay and expanded rounds
+        run: |
+          python 09_PREVIEW_QA/g3_r04b_scored.py ${{ matrix.browser }} dx_memory
+          python 09_PREVIEW_QA/g3_r04b2_scored.py ${{ matrix.browser }}
+      - name: Verify offline and lifecycle after generation change
+        run: python 09_PREVIEW_QA/g3_r04c_offline_lifecycle.py ${{ matrix.browser }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r04d-${{ matrix.browser }}
+          path: |
+            /tmp/baseline-save.json
+            /tmp/candidate-save.json
+            /tmp/g3r03b2-${{ matrix.browser }}.json
+            /tmp/g3r03b2-registry-${{ matrix.browser }}.json
+            /tmp/g3-r04b-${{ matrix.browser }}.json
+            /tmp/g3-r04b2-${{ matrix.browser }}.json
+            /tmp/g3-r04c-${{ matrix.browser }}.json
+          if-no-files-found: warn
+  promote:
+    needs: [build,browser]
+    if: github.ref == 'refs/heads/integration/mindlab-vi-g3-r04'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: r04d-verified-build
+          path: /tmp/r04d
+      - name: Commit only exact verified patch on experimental branch
+        env:
+          TARGET: integration/mindlab-vi-g3-r04
+          EXPECTED_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = "refs/heads/$TARGET"
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          git fetch origin "$TARGET"
+          test "$(git rev-parse FETCH_HEAD)" = "$EXPECTED_SHA"
+          git apply --check /tmp/r04d/r04d.patch
+          git apply --index /tmp/r04d/r04d.patch
+          python - <<'PY'
+          import subprocess
+          paths=set(subprocess.check_output(['git','diff','--cached','--name-only'],text=True).splitlines())
+          assert paths=={'LEGACY_NEURO/engine-core.js','03_APPLICATION/content/WORLD_OFFLINE_MANIFEST.json','GENERATION_MANIFEST.json','sw.js'},paths
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "refactor(g3): remove seventeen proven empty retired registries"
+          git push origin "HEAD:refs/heads/$TARGET"
+          git rev-parse HEAD
