@@ -54,12 +54,13 @@ for (const [i,name] of seas.entries()){
   const group=make('details');
   const summary=make('summary');const seaIcons=['sea-coral','sea-mist','sea-sand','sea-ice','sea-storm','sea-shadow','sea-final'];const arrow=iconNode(document,'chevron-left');arrow.classList.add('cr-sea-arrow');summary.append(iconNode(document,seaIcons[i]),make('span','',name.startsWith('البحر')?name:'بحر '+name),arrow);group.append(summary);
   group.open=i===0;
+  const grid=make('div','cr-sea-stations');group.append(grid);
   for(const station of stations.filter(s=>s.sea===i)){
     const button=make('button','',station.title);
     button.type='button';
     button.dataset.station=station.legacyId;
     page.listen(button,'click',()=>void open(station));
-    group.append(button);
+    grid.append(button);
     buttons.set(station.id,button);
   }
   catalog.append(group);
@@ -83,7 +84,9 @@ function close({restore=true}={}){
 function refreshProgress(){
   const wins=new Set(progress.list());
   for(const station of stations){
-    buttons.get(station.id).textContent=station.title+(wins.has(station.id)?' · حُفظ الأثر':'');
+    const button=buttons.get(station.id),done=wins.has(station.id);
+    button.replaceChildren(iconNode(document,['sea-coral','sea-mist','sea-sand','sea-ice','sea-storm','sea-shadow','sea-final'][station.sea]),make('strong','',station.title));
+    if(done)button.append(make('small','cr-sea-complete','حُفظ الأثر'));
   }
 }
 refreshProgress();

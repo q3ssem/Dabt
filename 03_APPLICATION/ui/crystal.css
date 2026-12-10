@@ -296,11 +296,22 @@ html[data-contrast=high] .cr-shell[data-cr-view=library] .cr-stage-tile[data-res
 @media(max-width:350px){.cr-shell[data-cr-view=library]:not(.playing-puzzle) #screen>:is(.grid,.cr-puzzle-grid,.station-grid,.search-results),.cr-shell[data-cr-view=landing] :is(.tiles,.list),.cr-shell[data-cr-view=brain] .grid{grid-template-columns:minmax(0,1fr)}}
 html[data-text-size=large] .cr-shell[data-cr-view=library]:not(.playing-puzzle) #screen>:is(.grid,.cr-puzzle-grid,.station-grid,.search-results),html[data-text-size=large] .cr-shell[data-cr-view=landing] :is(.tiles,.list),html[data-text-size=large] .cr-shell[data-cr-view=brain] .grid{grid-template-columns:minmax(0,1fr)}
 
-.cr-shell[data-cr-view=sea] #catalog details[open]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.cr-shell[data-cr-view=sea] #catalog details[open]>summary{grid-column:1/-1}
-.cr-shell[data-cr-view=sea] #catalog details[open]>button,.cr-shell[data-cr-view=athran] #list .stations button{width:100%;height:100%;min-height:76px;padding:10px 8px;border:1px solid var(--cr-line);border-radius:12px;background:var(--cr-surface);text-align:center;overflow-wrap:anywhere}
-.cr-shell[data-cr-view=athran] #list .stations{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+/* R10: native details remains block; grid is an inner element (Safari-safe). */
+.cr-shell[data-cr-view=sea] #catalog details{display:block;min-width:0;padding:0;border:0;border-bottom:1px solid var(--cr-line);border-radius:0;box-shadow:none;background:transparent}
+.cr-shell[data-cr-view=sea] #catalog details>summary{display:flex;align-items:center;gap:10px;min-height:56px;list-style:none;padding:10px 6px}
+.cr-shell[data-cr-view=sea] #catalog details>summary::-webkit-details-marker{display:none}
+.cr-shell[data-cr-view=sea] #catalog details>summary>span{flex:1;min-width:0;overflow-wrap:anywhere}
+.cr-shell[data-cr-view=sea] #catalog details:not([open])>.cr-sea-stations{display:none!important}
+.cr-shell[data-cr-view=sea] #catalog details[open]>.cr-sea-stations,.cr-shell[data-cr-view=athran] #list .stations{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:stretch}
+.cr-shell[data-cr-view=sea] #catalog .cr-sea-stations>button,.cr-shell[data-cr-view=athran] #list .stations button{position:static;width:100%;height:auto;min-height:76px;margin:0;padding:12px 8px;border:0;border-bottom:1px solid var(--cr-line);border-radius:0;background:transparent;box-shadow:none;text-align:center;overflow-wrap:anywhere}
+.cr-shell[data-cr-view=sea] #catalog .cr-sea-stations{padding:0 0 12px}
 .cr-shell[data-cr-view=athran] #list .stations>li{min-width:0}
-@media(min-width:600px){.cr-shell[data-cr-view=sea] #catalog details[open],.cr-shell[data-cr-view=athran] #list .stations{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:350px){.cr-shell[data-cr-view=sea] #catalog details[open],.cr-shell[data-cr-view=athran] #list .stations{grid-template-columns:minmax(0,1fr)}}
-html[data-text-size=large] .cr-shell[data-cr-view=sea] #catalog details[open],html[data-text-size=large] .cr-shell[data-cr-view=athran] #list .stations{grid-template-columns:minmax(0,1fr)}
+.cr-shell[data-cr-view=library]:not(.playing-puzzle) #screen>.grid>.cr-card,.cr-shell[data-cr-view=library]:not(.playing-puzzle) .cr-puzzle-card,.cr-shell[data-cr-view=landing] .tile{background:transparent;border:0;border-bottom:1px solid var(--cr-line);border-radius:0;box-shadow:none}
+@media(min-width:600px){.cr-shell[data-cr-view=sea] #catalog details[open]>.cr-sea-stations,.cr-shell[data-cr-view=athran] #list .stations{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:350px){.cr-shell[data-cr-view=sea] #catalog details[open]>.cr-sea-stations,.cr-shell[data-cr-view=athran] #list .stations{grid-template-columns:minmax(0,1fr)}}
+html[data-text-size=large] .cr-shell[data-cr-view=sea] #catalog details[open]>.cr-sea-stations,html[data-text-size=large] .cr-shell[data-cr-view=athran] #list .stations{grid-template-columns:minmax(0,1fr)}
+
+.cr-shell[data-cr-view=sea] #catalog .cr-sea-stations>button{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px;min-height:108px}
+.cr-shell[data-cr-view=sea] #catalog .cr-sea-stations>button>.cr-icon{width:36px;height:36px;color:var(--cr-sea);flex-shrink:0}
+.cr-shell[data-cr-view=sea] #catalog .cr-sea-stations>button>strong{font-size:calc(16px * var(--ml-text-scale,1));line-height:1.45}
+.cr-shell[data-cr-view=sea] #catalog .cr-sea-complete{font-size:calc(12px * var(--ml-text-scale,1));color:var(--cr-sea)}
