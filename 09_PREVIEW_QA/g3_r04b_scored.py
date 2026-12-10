@@ -37,14 +37,13 @@ def heading(f):
     board.locator("button.dx-tile").nth(ans).click()
 def memory(f):
     board=f.locator(".dx-board");lamps=board.locator("button.dx-lampb")
-    seq=[]
-    for _ in range(3):
-        lit=board.locator("button.dx-lampb.lit")
-        expect(lit).to_have_count(1,timeout=5000)
-        seq.append(lit.evaluate("(e)=>[...e.parentElement.children].indexOf(e)"))
-        expect(lit).to_have_count(0,timeout=3000)
-    expect(board.get_by_text("دورك: أعدها بالترتيب",exact=True)).to_be_visible(timeout=5000)
+    # Observer installed before clicking Start; captures actual visible class transitions
+    # even when Playwright polling backs off beyond a 420ms flash.
+    expect(board.get_by_text("دورك: أعدها بالترتيب",exact=True)).to_be_visible(timeout=9000)
+    seq=board.evaluate("""b=>window.__r04FlashLog.filter(x=>x.board===b).map(x=>x.index)""")
+    assert len(seq)==3,(seq,"expected three observed visual flashes")
     for i in seq:lamps.nth(i).click()
+
 try:
     time.sleep(.6)
     with sync_playwright() as p:
@@ -54,10 +53,29 @@ try:
         pg.on("pageerror",lambda e:errors.append(str(e)))
         pg.goto(base+"NEUROGENESIS/index.html#family-classic")
         pg.evaluate("""()=>localStorage.setItem('miran:v2',JSON.stringify({hist:[],best:{},lv:{},days:{},sentinel:'R04B',mute:true,discoveryPrefs:{rounds:6,speech:false}}))""")
-        for id,driver in [("dx_turn",heading),("dx_cargo",cargo),("dx_memory",memory)]:
+        cases=[("dx_turn",heading),("dx_cargo",cargo),("dx_memory",memory)]
+        if len(sys.argv)>2:cases=[x for x in cases if x[0] in sys.argv[2:]]
+        assert cases
+        for id,driver in cases:
             pg.goto(base+"NEUROGENESIS/classic-play.html?game="+id)
             expect(pg.locator("html")).to_have_attribute("data-classic-ready",id,timeout=22000)
             f=pg.frame_locator("#capsule")
+            if id=="dx_memory":
+                f.locator("html").evaluate("""()=>{
+                  window.__r04FlashLog=[];
+                  const o=new MutationObserver(records=>{
+                    for(const r of records){
+                      const e=r.target;
+                      if(!(e instanceof Element)||!e.matches('button.dx-lampb'))continue;
+                      const was=(r.oldValue||'').split(/\\s+/).includes('lit');
+                      if(!was&&e.classList.contains('lit')){
+                        const board=e.closest('.dx-board');
+                        if(board&&e.isConnected)window.__r04FlashLog.push({board,index:[...e.parentElement.children].indexOf(e)});
+                      }
+                    }
+                  });
+                  o.observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:['class'],attributeOldValue:true});
+                }""")
             f.locator("#go").click()
             for i in range(6):
                 expect(f.locator(".dx-meta")).to_contain_text(f"{'٠١٢٣٤٥٦٧٨٩'[i+1]} من ٦",timeout=18000)
