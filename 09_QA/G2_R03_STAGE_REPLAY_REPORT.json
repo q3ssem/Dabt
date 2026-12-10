@@ -1,0 +1,169 @@
+{
+  "date": "2026-12-10",
+  "base": "560eeea3c0385b009a18d873516d2e46ce003d80",
+  "gate": "G2",
+  "batch": "R03",
+  "status": "OPEN_BLOCKER_WEBKIT_PIPE",
+  "scope": "198 stages in 13 families. Original QA solver tests produce exact action journals. Browser audit exercises actual Host dispatch, reset, stage gate, durable save, reopen every 5 stages and final stage replay; direct action dispatch, not a human touch-by-touch solve.",
+  "node": {
+    "testFilesPassed": 17,
+    "testFilesFailed": 0,
+    "stagePolicyChecks": 1214,
+    "stageGateChecks": 104,
+    "journals": 198
+  },
+  "results": {
+    "chromium": {
+      "initial": {
+        "familiesPassed": 11,
+        "stagesPassed": 158
+      },
+      "retryReducedMotion": {
+        "families": [
+          "pz_ice",
+          "pz_river"
+        ],
+        "stagesPassed": 40
+      },
+      "verifiedStages": 198,
+      "completeFamilies": 13
+    },
+    "webkit": {
+      "initial": {
+        "familiesPassed": 9,
+        "stagesPassed": 143
+      },
+      "retryReducedMotion": {
+        "ice": 20,
+        "river": 20,
+        "valve": 5
+      },
+      "pipeRetry2": {
+        "stagesPassed": 10,
+        "result": "mount timeout after stage 10"
+      },
+      "pipeRetry3": {
+        "stagesPassed": 15,
+        "result": "mount timeout after stage 15",
+        "diagnostic": {
+          "restore": "ok",
+          "save": "not-configured",
+          "mounted": false,
+          "resources": {
+            "closed": false,
+            "total": 3,
+            "byKind": {
+              "custom": 3
+            }
+          },
+          "visibleText": "جارٍ استعادة تقدمك…",
+          "hash": "#puzzle/pz_pipe"
+        }
+      },
+      "distinctStagesSolved": 193,
+      "completeFamilies": 12,
+      "remainingStages": 5
+    }
+  },
+  "families": [
+    {
+      "id": "pz_laser",
+      "total": 20,
+      "chromium": 20,
+      "webkit": 20,
+      "status": "PASS_AFTER_RETRIES"
+    },
+    {
+      "id": "pz_rush",
+      "total": 20,
+      "chromium": 20,
+      "webkit": 20,
+      "status": "PASS_AFTER_RETRIES"
+    },
+    {
+      "id": "pz_pvalve",
+      "total": 5,
+      "chromium": 5,
+      "webkit": 5,
+      "status": "PASS_AFTER_RETRIES"
+    },
+    {
+      "id": "pz_binary",
+      "total": 19,
+      "chromium": 19,
+      "webkit": 19,
+      "status": "PASS_AFTER_RETRIES"
+    },
+    {
+      "id": "pz_door",
+      "total": 7,
+      "chromium": 7,
+      "webkit": 7,
+      "status": "PASS_AFTER_RETRIES"
+    },
+    {
+      "id": "pz_flow",
+      "total": 9,
+      "chromium": 9,
+      "webkit": 9,
+      "status": "PASS_AFTER_RETRIES"
+    },
+    {
+      "id": "pz_ice",
+      "total": 20,
+      "chromium": 20,
+      "webkit": 20,
+      "status": "PASS_AFTER_RETRIES"
+    },
+    {
+      "id": "pz_lock",
+      "total": 19,
+      "chromium": 19,
+      "webkit": 19,
+      "status": "PASS_AFTER_RETRIES"
+    },
+    {
+      "id": "pz_pipe",
+      "total": 20,
+      "chromium": 20,
+      "webkit": 15,
+      "status": "OPEN_RESTORE_TIMEOUT"
+    },
+    {
+      "id": "pz_river",
+      "total": 20,
+      "chromium": 20,
+      "webkit": 20,
+      "status": "PASS_AFTER_RETRIES"
+    },
+    {
+      "id": "pz_stroke",
+      "total": 13,
+      "chromium": 13,
+      "webkit": 13,
+      "status": "PASS_AFTER_RETRIES"
+    },
+    {
+      "id": "pz_tan",
+      "total": 6,
+      "chromium": 6,
+      "webkit": 6,
+      "status": "PASS_AFTER_RETRIES"
+    },
+    {
+      "id": "pz_untangle",
+      "total": 20,
+      "chromium": 20,
+      "webkit": 20,
+      "status": "PASS_AFTER_RETRIES"
+    }
+  ],
+  "observations": [
+    "Initial synchronous replay rejected slide and sail while view animation was busy; both families pass under reduced motion. No claim of exhaustive motion-enabled playback.",
+    "Initial WebKit valve open timeout passed isolated retry; intermittent open latency remains for stress testing.",
+    "WebKit pipe solved 10 stages twice and 15 in third diagnostic attempt. Host reports restore ok but not mounted; exact root cause not proven. No production patch yet.",
+    "Retry output filenames improved to avoid overwriting separate family evidence; initial aggregate results captured from command logs."
+  ],
+  "limits": "Emulated browser viewport, localhost, no physical iPhone, no exhaustive touch gesture audit or heap profiling. Existing G1/R02 preserved.",
+  "next": "R03B isolate and repair pipe asynchronous mount/reopen stall, finish five stages and replay, then recheck intermittent valve latency. Do not close R03 or advance G3."
+}
