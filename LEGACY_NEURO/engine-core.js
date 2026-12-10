@@ -2350,10 +2350,6 @@ Object.assign(SPR,{
 
 
 /* ---------- registry ---------- */
-const PZ_NEW2=[
- ];
-PZ_NEW2.forEach(g=>{Object.assign(g,{cat:'log',puz:1,hidden:1,noIndex:1,nocd:1,norm:m=>m});G.push(g);GM[g.id]=g});
-PZ_TYPES.splice(PZ_TYPES.length,0,...PZ_NEW2.map(g=>g.id));
 
 Object.assign(I,{
  });
@@ -3049,9 +3045,6 @@ function xkMake(lv){const[L,S,T,rep]=XK_LV[lv-1];const syms=shuffle(XK_SYM.slice
 
 /* ---------- registry ---------- */
 const TX_IDS=XST.map(s=>s.id);
-const PZ_X=[
- ];
-PZ_X.forEach(g=>{Object.assign(g,{puz:1,hidden:1,noIndex:1,nocd:1,norm:m=>m});G.push(g);GM[g.id]=g});
 
 Object.assign(I,{
  });
@@ -3192,9 +3185,6 @@ function ydMake(lv,want){const[R,kind,minM]=YD_LV[lv-1],lev=ydLevers(R,kind);let
 
 
 /* ---------- registry ---------- */
-const PZ_Y=[
- ];
-PZ_Y.forEach(g=>{Object.assign(g,{puz:1,hidden:1,noIndex:1,nocd:1,norm:m=>m});G.push(g);GM[g.id]=g});
 
 Object.assign(I,{
  });
@@ -3353,13 +3343,10 @@ const ZGL=['أ','ب','ج'];
 
 
 /* ---------- registry ---------- */
-const PZ_Z=[
- ];
-PZ_Z.forEach(g=>{Object.assign(g,{puz:1,hidden:1,noIndex:1,nocd:1,norm:m=>m});G.push(g);GM[g.id]=g});
 
 Object.assign(I,{
  });
-pzDailyType=function(){const r=seeded(+dayKey().replace(/-/g,'')+7);const all=['pz_rid',...PZ_TYPES,...TX_IDS,...XSTB.map(s=>s.id),...PZ_Z.map(g=>g.id)];return all[Math.floor(r()*all.length)]};
+pzDailyType=function(){const r=seeded(+dayKey().replace(/-/g,'')+7);const all=['pz_rid',...PZ_TYPES,...TX_IDS,...XSTB.map(s=>s.id)];return all[Math.floor(r()*all.length)]};
 Object.assign(ART_FN,{
  });
 /* ================= v33: البحار السبعة — المحطات ٤ إلى ٦ ================= */
@@ -3406,9 +3393,6 @@ function zsMake(lv){const[n,k,np]=ZS_LV[lv-1],offs=[[0,0],[1,0],[-1,0],[0,1],[0,
     const start=st.map(()=>rnd(np));const S0=zsShadow(P,start);if(all.length!==1||(S0.size===T.size&&[...S0].every(c=>T.has(c))))continue;return{...P,T,sol,start}}return zsMake(Math.max(1,lv-1))}
 
 
-const PZ_Z2=[
- ];
-PZ_Z2.forEach(g=>{Object.assign(g,{puz:1,hidden:1,noIndex:1,nocd:1,norm:m=>m});G.push(g);GM[g.id]=g;PZ_Z.push(g)});
 Object.assign(I,{});
 Object.assign(ART_FN,{});
 /* ================= v34: البحار السبعة — المحطات ٧ إلى ٩ والنهاية ================= */
@@ -3465,9 +3449,6 @@ function zoMake(lv){const n=6,target=ZO_CLUE_COUNTS[lv-1],perms=xcPerms(n).map(p
 function zoText(c){const N=i=>`«${XTOOL[ZO_T[i]].n}»`;switch(c.t){case'at':return`${N(c.a)} في الفتحة العليا فوق العرش.`;case'opp':return`${N(c.a)} يقابل ${N(c.b)} عبر العرش.`;case'adj':return`${N(c.a)} و${N(c.b)} متجاوران.`;case'nadj':return`${N(c.a)} لا يجاور ${N(c.b)}.`;case'cw':return`${N(c.b)} يلي ${N(c.a)} مباشرة باتجاه عقارب الساعة.`}}
 
 
-const PZ_Z3=[
- ];
-PZ_Z3.forEach(g=>{Object.assign(g,{puz:1,hidden:1,noIndex:1,nocd:1,norm:m=>m});G.push(g);GM[g.id]=g;PZ_Z.push(g)});
 Object.assign(I,{});
 Object.assign(ART_FN,{});
 /* ================= v35: القوس الرابع — قصر الملوك السبعة (الدفعة الأولى) ================= */
@@ -3592,11 +3573,7 @@ function pcMake(lv){const[k,sp]=PC_LV[lv-1];for(let t=0;t<300;t++){const s=shuff
 /* ---------- the gatekeeper's test: three trials in a row ---------- */
 
 
-const PZ_P=[
- ];
-PZ_P.forEach(g=>{Object.assign(g,{puz:1,hidden:1,noIndex:1,nocd:1,norm:m=>m});G.push(g);GM[g.id]=g});
 Object.assign(I,{});
-Object.assign(ART_FN,Object.fromEntries(PZ_P.map((g,k)=>[g.id,B=>{B.bg('#E6E9EE',.4);B.wc(B.rect(90,60,240,200),'#2D4A7A',{a:.25});B.wc(B.ell(210,150,50+k*10,50+k*10),'#B8902E',{a:.5});B.frame()}])));
 /* ================= v37: القصر — الدفعة الثانية: المكتبة، المرايا، الحديقة، ملكة المرايا ================= */
 {const at=PW.findIndex(w=>w.n==='الحديقة المسحورة');PW.splice(at+1,0,{id:'pz_pqueen',n:'تحدي ملكة المرايا',x:180,y:206,boss:1,art:'mirrorq'})}
 Object.assign(PW.find(w=>w.n==='المكتبة المنسية'),{id:'pz_plib',art:'page1',story:'أمينة المكتبة تبكي على يوميات القبطان: مزّقها أحدهم صفحات. رتّبها بحيث تكمل كل صفحة جملة التي قبلها.'});
@@ -3642,11 +3619,7 @@ function pgMake(lv){const[dep,br]=PGD_LV[lv-1];for(let t=0;t<300;t++){let g=0,f=
 /* ---------- the Queen of Mirrors: three stages ---------- */
 
 
-const PZ_P3=[
- ];
-PZ_P3.forEach(g=>{Object.assign(g,{puz:1,hidden:1,noIndex:1,nocd:1,norm:m=>m});G.push(g);GM[g.id]=g});
 Object.assign(I,{});
-Object.assign(ART_FN,Object.fromEntries(PZ_P3.map((g,k)=>[g.id,B=>{B.bg('#E9DDBE',.35);B.wc(B.rect(70+k*20,60,280-k*40,180),g.col[0],{a:.5});B.wc(B.ell(210,150,40,40),g.col[1],{a:.7});B.frame()}])));
 /* ================= v38: القصر — الدفعة الثالثة: المخزن، السجن، المرصد، مهندس الساعات ================= */
 {const at=PW.findIndex(w=>w.n==='المرصد الفلكي');PW.splice(at+1,0,{id:'pz_peng',n:'اختبار مهندس الساعات',x:180,y:128,boss:1,art:'gear2'})}
 Object.assign(PW.find(w=>w.n==='مخزن أسلحة الملوك'),{id:'pz_parm',art:'shield',story:'أدوات الملوك محطمة قطعًا. ركّب القطع داخل ظل الأداة المرسوم على الجدار، بلا فراغ ولا تداخل.'});
@@ -3691,11 +3664,7 @@ function poMake(lv){const[n,k,rot]=PO_LV[lv-1];for(let t=0;t<200;t++){const bot=
 /* ---------- the clock engineer's test ---------- */
 
 
-const PZ_P4=[
- ];
-PZ_P4.forEach(g=>{Object.assign(g,{puz:1,hidden:1,noIndex:1,nocd:1,norm:m=>m});G.push(g);GM[g.id]=g});
 Object.assign(I,{});
-Object.assign(ART_FN,Object.fromEntries(PZ_P4.map((g,k)=>[g.id,B=>{B.bg('#E9DDBE',.35);B.wc(B.rect(60+k*15,50,300-k*30,200),g.col[0],{a:.5});B.wc(B.ell(210,150,46,46),g.col[1],{a:.7});B.frame()}])));
 /* ================= v39: القصر — الدفعة الرابعة: المتاهة، السراديب، الأساسات، السجين الأخير ================= */
 {const at=PW.findIndex(w=>w.n==='الأساسات الغارقة');PW.splice(at+1,0,{id:'pz_plast',n:'تحدي السجين الأخير',x:180,y:112,boss:1,art:'skullk'})}
 Object.assign(PW.find(w=>w.n==='متاهة الملوك'),{id:'pz_pmaze',art:'mkey',story:'غرف المتاهة تدور كلما خطوت خطوة. الغرف ذات النقش الذهبي تدور ربع دورة مع كل خطوة… خطط قبل أن تتحرك.'});
@@ -3742,11 +3711,7 @@ function pvMake(lv){const[k,mx,minM]=PV_LV[lv-1];let best=null;for(let t=0;t<300
 /* ---------- the last prisoner ---------- */
 
 
-const PZ_P5=[
- ];
-PZ_P5.forEach(g=>{Object.assign(g,{puz:1,hidden:1,noIndex:1,nocd:1,norm:m=>m});G.push(g);GM[g.id]=g});
 Object.assign(I,{});
-Object.assign(ART_FN,Object.fromEntries(PZ_P5.map((g,k)=>[g.id,B=>{B.bg('#E6E9EE',.35);B.wc(B.rect(70+k*10,50,280-k*20,200),g.col[0],{a:.45});B.wc(B.ell(210,150,44,44),g.col[1],{a:.7});B.frame()}])));
 /* ================= v36: القصر — الدفعة الخامسة: التنانين، قاعة الملوك، القلب الأخير ================= */
 Object.assign(XS_,{
  ghost:`<svg viewBox="0 0 70 90"><defs><radialGradient id="xGh" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#E8F6FF" stop-opacity=".95"/><stop offset="1" stop-color="#8FB8D6" stop-opacity=".35"/></radialGradient></defs><path d="M12 88q0-40 6-56q6-18 17-18t17 18q6 16 6 56q-6-6-11 0q-5-6-12 0q-7-6-12 0q-5-6-11 0z" fill="url(#xGh)" ${XI2}/><path d="M18 22q17-20 34 0q-17-6-34 0z" fill="#2B1C12" opacity=".8"/><circle cx="29" cy="34" r="2" fill="#2D4A7A"/><circle cx="41" cy="34" r="2" fill="#2D4A7A"/><path d="M29 46q6 4 12 0" fill="none" stroke="#2D4A7A" stroke-width="1.2"/><path d="M14 56q-8 6-6 14M56 56q8 6 6 14" fill="none" stroke="#8FB8D6" stroke-width="2"/></svg>`,
@@ -3788,11 +3753,7 @@ function phMake(lv){const[k,D]=PH_LV[lv-1],pos=[];for(let d=1;d<=D;d++){pos.push
     let cnt=0;const used=new Set(),rec=(i,s)=>{if(cnt>3)return;if(i===k){if(s===0)cnt++;return}for(const p of slots){if(used.has(p))continue;used.add(p);rec(i+1,s+w[i]*p);used.delete(p)}};rec(0,0);if(cnt<1||cnt>(lv<4?3:1)*2)continue;return{k,w,slots,sol:pick6}}return phMake(Math.max(1,lv-1))}
 const PH_ART=['ring1','seal1','cog1','key1','amulet','crown7'];
 
-const PZ_P2=[
- ];
-PZ_P2.forEach(g=>{Object.assign(g,{puz:1,hidden:1,noIndex:1,nocd:1,norm:m=>m});G.push(g);GM[g.id]=g});
 Object.assign(I,{});
-Object.assign(ART_FN,Object.fromEntries(PZ_P2.map((g,k)=>[g.id,B=>{B.bg(['#3A2E28','#2D2244','#1E2A44'][k],.5);B.wc(B.ell(210,150,90,60),g.col[0],{a:.6});B.wc(B.ell(210,150,40,30),g.col[1],{a:.7});B.frame()}])));
 /* ================= v40: إضافات القصر — صوت الأجنحة، الأسرار، النجوم ================= */
 [[180,450],[70,404],[290,404],[180,358],[60,312],[180,312],[300,312],[180,266],[60,220],[180,220],[300,220],[180,174],[60,128],[180,128],[300,128],[180,82],[60,82],[300,82],[180,36]].forEach(([x,y],i)=>{if(PW[i])Object.assign(PW[i],{x,y})});
 const pIdx=id=>PW.findIndex(w=>w.id===id);
@@ -4011,11 +3972,7 @@ function altMake(lv){const[S_,st]=ALT_LV[lv-1];for(let t=0;t<1600;t++){const p=[
 const altDesc=runs=>runs.map(([v,c])=>`${v?'ضوء':'ظلام'} ${XAR(c)}`).join('، ثم ');
 
 
-const PZ_A1=[
- ];
-PZ_A1.forEach(g=>{Object.assign(g,{puz:1,hidden:1,noIndex:1,nocd:1,norm:m=>m});G.push(g);GM[g.id]=g});
 Object.assign(I,{});
-Object.assign(ART_FN,Object.fromEntries(PZ_A1.map((g,k)=>[g.id,B=>{B.bg('#EFE2C2',.35);B.wc(B.ell(210,150,120-k*10,70),g.col[0],{a:.4});B.wc(B.rect(150,90,120,120),g.col[1],{a:.35});B.frame()}])));
 /* ================= v42: أثران — الدفعة الثانية: الساحل، غابة الجذور، صحراء الزجاج ================= */
 /* ---------- the previous expedition (بعثة الجذر): four people we never meet, known only by what they left ---------- */
 const ATRM=[
@@ -4166,11 +4123,7 @@ function aswAudit(P,rp,cp){let revealed=0,gold=0,broken=0,mission=0;for(let k=0;
 
 Object.assign(AN,{pass:['مرورًا واحدًا','مرورين','مرات','مرة']});
 
-const PZ_A2=[
- ];
-PZ_A2.forEach(g=>{Object.assign(g,{puz:1,hidden:1,noIndex:1,nocd:1,norm:m=>m});G.push(g);GM[g.id]=g});
 Object.assign(I,{});
-Object.assign(ART_FN,Object.fromEntries(PZ_A2.map((g,k)=>[g.id,B=>{B.bg('#EFE2C2',.35);B.wc(B.ell(200,160,110,70),g.col[0],{a:.42});B.wc(B.ell(230,130,50,40),g.col[1],{a:.5});B.frame()}])));
 const XMAPS={"drag":{"top":"legacy/art/embedded-drag-top.webp","mid":"legacy/art/embedded-drag-mid.webp","bot":"legacy/art/embedded-drag-bot.webp","dims":[720,244,587,391]},"skull":{"top":"legacy/art/embedded-skull-top.webp","mid":"legacy/art/embedded-skull-mid.webp","bot":"legacy/art/embedded-skull-bot.webp","dims":[720,253,833,402]},"sheet":{"top":"legacy/art/embedded-sheet-top.webp","mid":"legacy/art/embedded-sheet-mid.webp","bot":"legacy/art/embedded-sheet-bot.webp","dims":[640,111,1003,124]}};
 /* ================= v43: الورقة الجديدة — خريطة مرسومة خلفية + لفافة أو ورقة عريضة فوقها ================= */
 const xm3Bg=k=>{const m=XMAPS[k];return`<img class="t" alt="" src="${m.top}"><img class="m" alt="" src="${m.mid}"><img class="b" alt="" src="${m.bot}">`};
@@ -4366,11 +4319,7 @@ function asiMake(lv){const[E,nq,ms]=ASI_LV[lv-1];for(let t=0;t<200;t++){const ev
     if(q)qs.push(q)}if(qs.length<nq)continue;return{ev,qs,ms}}return asiMake(Math.max(1,lv-1))}
 
 
-const PZ_A3=[
- ];
-PZ_A3.forEach(g=>{Object.assign(g,{puz:1,hidden:1,noIndex:1,nocd:1,norm:m=>m});G.push(g);GM[g.id]=g});
 Object.assign(I,{});
-Object.assign(ART_FN,Object.fromEntries(PZ_A3.map((g,k)=>[g.id,B=>{B.bg('#EFE2C2',.35);B.wc(B.ell(200,160,110,70),g.col[0],{a:.42});B.wc(B.ell(150,120,50,40),g.col[1],{a:.5});B.frame()}])));
 /* ================= v46: أثران — الدفعة الرابعة: الغابة المتحجرة، المدينة الحية، بحر المخلوقات، الموارد والقرارات ================= */
 ATR.push(
  {m:0,t:'دفتر يعقوب في جذع متحجر: «عددت ٤١٢٠٣ شجرة… ثم توقفت. هنا شعرت لأول مرة أن الأشجار هي التي تعدّني».'},
@@ -4451,11 +4400,7 @@ function aflMake(lv){const[depth,bays,hid]=AFL_LV[lv-1];for(let t=0;t<400;t++){c
 
 Object.assign(AN,{jelly:['قنديل واحد','قنديلان','قناديل','قنديلًا']});
 
-const PZ_A4=[
- ];
-PZ_A4.forEach(g=>{Object.assign(g,{puz:1,hidden:1,noIndex:1,nocd:1,norm:m=>m});G.push(g);GM[g.id]=g});
 Object.assign(I,{});
-Object.assign(ART_FN,Object.fromEntries(PZ_A4.map((g,k)=>[g.id,B=>{B.bg('#EFE2C2',.35);B.wc(B.ell(200,160,110,70),g.col[0],{a:.42});B.wc(B.ell(150,120,50,40),g.col[1],{a:.5});B.frame()}])));
 /* ================= v47: أثران — الدفعة الخامسة: أرشيف الآثار الأولى، قلب أثران، النهاية ================= */
 ATR.push({m:0,t:'في الأرشيف الأول، ورقة بخط يعقوب وهو شيخ: «لم نضِع. اخترنا. سلمى ترسم، وحمدان يطبخ للفوانيس، وأنا ما زلت أعدّ. أخبروا عيسى أننا بخير».'},
  {m:3,t:'في سجل الميناء القديم تحت القصر، سطر بخط مرتجف: «عاد صبي اسمه عيسى في قارب صغير، وقال: هم بخير، وهم سعداء. ثم مشى إلى بيت أمه».'});
@@ -4511,11 +4456,7 @@ function aTheme(){const m=AMOTIF.concat([4,5,7,5,4,2,1,2]);m.forEach((v,i)=>{ton
 {const _ah=aHubHTML;aHubHTML=function(){const a=aState();let h=_ah();if(a.done&&a.done.pz_aheart)h=h.replace('<div class="abtns">','<div class="abtns"><button class="xvault" id="afinb">شاهد النهاية</button>');return h}}
 {const e=AENC.find(x=>x.k==='twaf');const d0=e.d;Object.defineProperty(e,'d',{get(){const a=aState();return d0+(a.done&&a.done.pz_aheart?' — في القلب عرفنا سره: هو الذي يحرك الساحل في هجرته، موسمًا بعد موسم. لم تكن الخرائط القديمة خاطئة؛ كانت متأخرة.':'')}})}
 
-const PZ_A5=[
- ];
-PZ_A5.forEach(g=>{Object.assign(g,{puz:1,hidden:1,noIndex:1,nocd:1,norm:m=>m});G.push(g);GM[g.id]=g});
 Object.assign(I,{});
-Object.assign(ART_FN,Object.fromEntries(PZ_A5.map((g,k)=>[g.id,B=>{B.bg('#EFE2C2',.35);B.wc(B.ell(200,160,110,70),g.col[0],{a:.42});B.wc(B.ell(150,120,50,40),g.col[1],{a:.5});B.frame()}])));
 /* ================= v48: أثران — الدفعة السادسة: العوالم الخمسة السرية ================= */
 let aHour=()=>new Date().getHours();
 const ASW=[
@@ -4606,11 +4547,7 @@ function wfiMake(lv){const[nr,ns]=WFI_LV[lv-1];const rings=[...Array(nr)].map(()
 
 Object.assign(AN,{ring:['حلقة واحدة','حلقتان','حلقات','حلقة']});
 
-const PZ_W=[
- ];
-PZ_W.forEach(g=>{Object.assign(g,{puz:1,hidden:1,noIndex:1,nocd:1,norm:m=>m});G.push(g);GM[g.id]=g});
 Object.assign(I,{});
-Object.assign(ART_FN,Object.fromEntries(PZ_W.map((g,k)=>[g.id,B=>{B.bg('#EFE2C2',.35);B.wc(B.ell(200,160,110,70),g.col[0],{a:.42});B.wc(B.ell(150,120,50,40),g.col[1],{a:.5});B.frame()}])));
 /* ================= v49: أثران — الدفعة السابعة: ألحان الأقاليم، العلامات السرية، ما بعد النهاية ================= */
 /* ---------- each region has its own music; the journey's theme (Salma's song) returns in the heart ---------- */
 const AREGM=[
