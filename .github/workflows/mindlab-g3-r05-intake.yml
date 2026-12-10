@@ -1,0 +1,81 @@
+name: MindLab VI G3 R05 verified handoff
+on:
+  push:
+    branches: [integration/mindlab-vi-g3-r05-intake]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  integrity:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify only QA and workflows changed
+        run: |
+          python - <<'PY'
+          import subprocess
+          base = '8ded655899fd092cab16836de5405f60114c3578'
+          expected = {'.github/workflows/mindlab-g3-r04b2-additional.yml', '.github/workflows/mindlab-g3-r05-intake.yml', '09_PREVIEW_QA/g3_r04b2_additional.py', '09_PREVIEW_QA/g3_r04b2_additional_drivers.py', '09_PREVIEW_QA/g3_r05_recovery.py'}
+          changed = set(subprocess.check_output(['git','diff','--name-only',base,'HEAD'],text=True).splitlines())
+          assert changed == expected, changed
+          assert not subprocess.check_output(['git','diff','--diff-filter=D','--name-only',base,'HEAD']).strip()
+          PY
+          python -m py_compile 09_PREVIEW_QA/g3_r04b2_additional*.py 09_PREVIEW_QA/g3_r05_recovery.py
+          node TITAN/tools/build-world-offline-manifest.mjs --check
+          node TITAN/tools/build-generation.mjs --check
+          node --test tools/g1-generation.test.mjs
+      - name: Verify all release gates against previous runtime
+        run: |
+          git worktree add --detach /tmp/g3-previous c3087370fafebb1af4d6c11a76730cb100ad0617
+          (cd /tmp/g3-previous && node TITAN/tools/build-rc2.mjs /tmp/g3-previous-build)
+          node TITAN/tools/build-rc2.mjs /tmp/g3-r05-build
+          node TITAN/tools/release-gate.mjs /tmp/g3-r05-build --previous /tmp/g3-previous-build
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+        suite: [additional, recovery, storage]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install browser
+        run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps ${{ matrix.browser }}
+      - name: Run real visible gameplay or storage
+        env:
+          ENGINE: ${{ matrix.browser }}
+          SUITE: ${{ matrix.suite }}
+        run: |
+          mkdir -p /tmp/g3-r05-evidence
+          case "$SUITE" in
+            additional)
+              python 09_PREVIEW_QA/g3_r04b2_additional.py "$ENGINE"
+              cp "/tmp/g3-r04b2-additional-$ENGINE.json" /tmp/g3-r05-evidence/results.json
+              ;;
+            recovery)
+              python 09_PREVIEW_QA/g3_r05_recovery.py "$ENGINE" --games crash loci faces cards nav steps conf --out /tmp/g3-r05-evidence/results.json --screenshots /tmp/g3-r05-evidence/screenshots
+              ;;
+            storage)
+              python 09_PREVIEW_QA/g3_r05_recovery.py "$ENGINE" --storage --out /tmp/g3-r05-evidence/results.json --screenshots /tmp/g3-r05-evidence/screenshots
+              ;;
+          esac
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: g3-r05-${{ matrix.browser }}-${{ matrix.suite }}
+          path: |
+            /tmp/g3-r05-evidence/
+            /tmp/g3-r04b2-additional-*.json
+          if-no-files-found: error

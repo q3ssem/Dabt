@@ -1,0 +1,37 @@
+name: MindLab VI G3 additional classic sessions
+on:
+  push:
+    branches: [integration/mindlab-vi-g3-r04]
+    paths:
+      - '09_PREVIEW_QA/g3_r04b2_additional.py'
+      - '09_PREVIEW_QA/g3_r04b2_additional_drivers.py'
+      - '.github/workflows/mindlab-g3-r04b2-additional.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  classic-sessions:
+    if: github.ref == 'refs/heads/integration/mindlab-vi-g3-r04'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install browser
+        run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps ${{ matrix.browser }}
+      - name: Exercise six additional classic sessions at normal speed
+        run: python 09_PREVIEW_QA/g3_r04b2_additional.py ${{ matrix.browser }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: g3-additional-classic-${{ matrix.browser }}
+          path: /tmp/g3-r04b2-additional-${{ matrix.browser }}.json
+          if-no-files-found: error
