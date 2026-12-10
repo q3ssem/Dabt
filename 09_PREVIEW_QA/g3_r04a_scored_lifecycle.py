@@ -63,7 +63,7 @@ try:
                 expect(f.locator(".dx-meta")).to_contain_text(f"{'٠١٢٣٤٥٦٧٨٩'[k+1]} من ٦",timeout=18000)
                 board=f.locator(".dx-board")
                 weights=board.locator("button.dx-tile")
-                target=arabic_number(board.locator("svg text:not(#dxSum)").first.inner_text())
+                target=arabic_number(board.locator("svg text:not(#dxSum)").first.text_content())
                 nums=[arabic_number(v) for v in weights.all_inner_texts()]
                 solution=next(c for n in range(1,len(nums)+1) for c in itertools.combinations(range(len(nums)),n) if sum(nums[i] for i in c)==target)
                 for i in solution: weights.nth(i).click()
