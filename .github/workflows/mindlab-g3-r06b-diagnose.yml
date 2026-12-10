@@ -1,0 +1,31 @@
+name: MindLab VI G3 R06B historical entry baseline diagnostic
+on:
+  push:
+    branches: [integration/mindlab-vi-g3-r06b]
+    paths: ['.github/workflows/mindlab-g3-r06b-diagnose.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  diagnosis:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps ${{ matrix.browser }}
+          python 09_PREVIEW_QA/g3_r06b_entry_diagnose.py ${{ matrix.browser }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r06b-baseline-diagnose-${{ matrix.browser }}
+          path: /tmp/r06b-diagnose/
+          if-no-files-found: error
