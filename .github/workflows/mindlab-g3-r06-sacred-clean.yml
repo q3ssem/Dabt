@@ -1,0 +1,185 @@
+name: MindLab VI G3 R06 sacred cleanup
+on:
+  push:
+    branches: [integration/mindlab-vi-g3-r06-sacred-clean]
+    paths: ['.github/workflows/mindlab-g3-r06-sacred-clean.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    if: github.ref == 'refs/heads/integration/mindlab-vi-g3-r06-sacred-clean'
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Audit and build untouched runtime
+        run: |
+          node TITAN/tools/build-rc2.mjs /tmp/r06-before
+          node 09_PREVIEW_QA/g3_r06_reference_triage.mjs "$PWD" /tmp/r06-before /tmp/r06-before-references.json
+      - name: Apply bounded retirement and icon repair
+        run: |
+          python 09_PREVIEW_QA/g3_r06a_sacred_clean.py
+          node TITAN/tools/build-world-offline-manifest.mjs
+          node TITAN/tools/build-generation.mjs
+          node TITAN/tools/build-world-offline-manifest.mjs --check
+          node TITAN/tools/build-generation.mjs --check
+          node tools/g1-generation.test.mjs
+          git diff HEAD --check
+          git diff HEAD --binary > /tmp/r06.patch
+      - name: Build and verify against previous generation
+        run: |
+          node TITAN/tools/build-rc2.mjs /tmp/r06-after
+          node TITAN/tools/release-gate.mjs /tmp/r06-after --previous /tmp/r06-before
+          node 09_PREVIEW_QA/g3_r06_reference_triage.mjs "$PWD" /tmp/r06-after /tmp/r06-after-references.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          before=json.loads(Path('/tmp/r06-before-references.json').read_text())
+          after=json.loads(Path('/tmp/r06-after-references.json').read_text())
+          report=json.loads(Path('/tmp/g3-r06a-cleanup.json').read_text())
+          assert after['sourceGateUnique']<=before['sourceGateUnique']
+          print('R06_SUMMARY',json.dumps({'beforeGate':before['sourceGateUnique'],'afterGate':after['sourceGateUnique'],'removed':report['deleted'],'bytes':report['reclaimableBytes'],'blocked':report['blocked'],'beforeClasses':before['sourceCounts'],'afterClasses':after['sourceCounts']},ensure_ascii=False))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r06-audit
+          path: |
+            /tmp/r06.patch
+            /tmp/g3-r06a-cleanup.json
+            /tmp/r06-before-references.json
+            /tmp/r06-after-references.json
+            /tmp/r06-after.release-gate.json
+          if-no-files-found: error
+  browser:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: r06-audit
+          path: /tmp/r06
+      - name: Install and capture historical save baseline
+        run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps ${{ matrix.browser }}
+          python 09_PREVIEW_QA/g3_r03b3_save_equivalence.py ${{ matrix.browser }} /tmp/baseline-save.json
+      - name: Apply exact tested patch
+        run: |
+          git apply --check /tmp/r06/r06.patch
+          git apply --index /tmp/r06/r06.patch
+          node TITAN/tools/build-world-offline-manifest.mjs --check
+          node TITAN/tools/build-generation.mjs --check
+      - name: Test legacy icon and assessment base paths
+        env:
+          ENGINE: ${{ matrix.browser }}
+        run: |
+          python - <<'PY'
+          import sys,os,json
+          from pathlib import Path
+          sys.path.insert(0,'09_PREVIEW_QA')
+          from g3_r05_recovery import origin
+          from playwright.sync_api import sync_playwright
+          from urllib.parse import urlsplit
+          with origin(Path.cwd()) as (_,base),sync_playwright() as pw:
+            browser=getattr(pw,os.environ['ENGINE']).launch()
+            ctx=browser.new_context(viewport={'width':430,'height':932},device_scale_factor=3,is_mobile=True,has_touch=True)
+            page=ctx.new_page()
+            report={}
+            for route in ['LEGACY_NEURO/index.html','LEGACY_NEURO/assessment/dashboard.html','LEGACY_NEURO/assessment/rule-switch.html']:
+              response=page.goto(base+'/'+route)
+              assert response.status==200
+              links=page.locator('link[href],script[src]').evaluate_all("(els)=>els.map(e=>e.href||e.src)")
+              outcomes=[]
+              for url in links:
+                if urlsplit(url).netloc!=urlsplit(base).netloc:continue
+                response=ctx.request.get(url)
+                outcomes.append([urlsplit(url).path,response.status])
+                assert response.ok,(route,url,response.status)
+              report[route]=outcomes
+            assert ['/03_APPLICATION/ui/app-icon.svg',200] in report['LEGACY_NEURO/index.html']
+            Path('/tmp/r06-legacy-links.json').write_text(json.dumps(report,indent=2))
+            browser.close()
+          PY
+      - name: Registry, save equivalence and offline regression
+        run: |
+          python 09_PREVIEW_QA/g3_r03b3_save_equivalence.py ${{ matrix.browser }} /tmp/candidate-save.json
+          diff -u /tmp/baseline-save.json /tmp/candidate-save.json
+          python 09_PREVIEW_QA/g3_r03b2_puzzle_prune.py ${{ matrix.browser }}
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          r=json.loads(Path('/tmp/g3r03b2-${{ matrix.browser }}.json').read_text())
+          assert len(r)==40 and all(x['pass'] and x.get('exact') for x in r),r
+          PY
+          python 09_PREVIEW_QA/g3_r04c_offline_lifecycle.py ${{ matrix.browser }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r06-${{ matrix.browser }}
+          path: |
+            /tmp/r06-legacy-links.json
+            /tmp/baseline-save.json
+            /tmp/candidate-save.json
+            /tmp/g3r03b2-*.json
+            /tmp/g3-r04c-*.json
+          if-no-files-found: warn
+  promote:
+    needs: [build,browser]
+    if: github.ref == 'refs/heads/integration/mindlab-vi-g3-r06-sacred-clean'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: r06-audit
+          path: /tmp/r06
+      - name: Promote only tested changes to isolated R06 branch
+        env:
+          TARGET: integration/mindlab-vi-g3-r06-sacred-clean
+          EXPECTED_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = "refs/heads/$TARGET"
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          git fetch origin "$TARGET"
+          test "$(git rev-parse FETCH_HEAD)" = "$EXPECTED_SHA"
+          git apply --check /tmp/r06/r06.patch
+          git apply --index /tmp/r06/r06.patch
+          python - <<'PY'
+          import json,subprocess
+          from pathlib import Path
+          report=json.loads(Path('/tmp/r06/g3-r06a-cleanup.json').read_text())
+          paths=set(subprocess.check_output(['git','diff','--cached','--name-only'],text=True).splitlines())
+          expected={'LEGACY_NEURO/index.html','03_APPLICATION/content/WORLD_OFFLINE_MANIFEST.json','GENERATION_MANIFEST.json','sw.js'}|{f['path'] for f in report['deleted']}
+          assert paths==expected,(paths,expected)
+          deleted=set(subprocess.check_output(['git','diff','--cached','--diff-filter=D','--name-only'],text=True).splitlines())
+          assert deleted=={f['path'] for f in report['deleted']}
+          assert all(p.startswith('LEGACY_NEURO/motion/') and p.endswith('.css') for p in deleted)
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "refactor(g3): promote verified R06A sacred cleanup"
+          git push origin "HEAD:refs/heads/$TARGET"
+          git rev-parse HEAD
