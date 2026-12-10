@@ -56,6 +56,7 @@
     return { ...phases[index], index, first, second };
   }
   function gameContext() {
+    if (window.__ML_CLASSIC_DIRECT) return null;
     try {
       if (typeof curGame !== 'function') return null;
       const game = curGame();

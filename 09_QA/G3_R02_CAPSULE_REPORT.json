@@ -1,0 +1,57 @@
+{
+  "date": "2026-12-10",
+  "gate": "G3",
+  "batch": "R02",
+  "base": "cc1587f58507c0f81cddebd0216c011a18a80917",
+  "status": "CAPSULE_ROUTE_LAB_PASS",
+  "changes": [
+    "Split classic-play into minimal outer adapter and same-origin classic-capsule iframe; validate message origin, frame identity and game ID; bound startup at 20s; dispose frame on exit/pagehide; restore on persisted pageshow.",
+    "Remove legacy navigation buttons and nav markup from capsule; replace shell with hidden inert compatibility mount points.",
+    "Allow tol direct without changing the 40-card menu or allowing daily-only delay.",
+    "Suppress old release54 puzzle phase decoration inside classic direct mode, preventing incidental treasure state write when opening tol.",
+    "Add capsule and adapter to offline manifest required members and regenerate generation."
+  ],
+  "diagnostic": {
+    "initialFailure": "Opening tol invoked release54 gameContext -> txStageOf -> txState -> S.save; exact synthetic save fixture changed without scored play.",
+    "fix": "Skip legacy phase decoration in classic direct mode. Both engines pass final exact fixture checks."
+  },
+  "results": {
+    "chromium": {
+      "routes": 41,
+      "passed": 41,
+      "exactSave": 41,
+      "medianReadyMs": 424,
+      "baselineMedianMs": 291,
+      "scriptRequests": 36,
+      "pageErrors": 0
+    },
+    "webkit": {
+      "routes": 41,
+      "passed": 41,
+      "exactSave": 41,
+      "medianReadyMs": 997,
+      "baselineMedianMs": 670,
+      "scriptRequests": 36,
+      "pageErrors": 0
+    },
+    "node": {
+      "filesPassed": 3,
+      "failed": 0,
+      "generationCases": 22
+    },
+    "build": {
+      "gates": "6/6",
+      "generation": "9e91dd80aca3996a5dc115259d101acf8521f9cfffea15fa6932ac245bdaba99",
+      "brainFiles": 798
+    }
+  },
+  "limitations": [
+    "Same-origin iframe is lifecycle/document isolation, not an untrusted-code security sandbox.",
+    "The old navigation markup is removed from the active runner; empty compatibility mount points and legacy scripts remain until dependency proof in R03. No repository-wide destructive deletion.",
+    "41/41 intro/quit checks, not completed rounds within iframe, offline playback, 40-cycle heap acceptance or physical device. Delay excluded by allowlist; invalid route regression not separately run in final matrix.",
+    "Isolation introduces an extra script request and slower observed opening versus R01; optimize before G3 acceptance."
+  ],
+  "next": "R03 dependency reduction and R04 scored rounds, offline and memory acceptance; G4–G8 HOLD, G5 Work, Infinity HOLD.",
+  "main": "unchanged",
+  "deployment": "none"
+}
