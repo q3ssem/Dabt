@@ -1,6 +1,6 @@
 /* G3 capsule lifecycle: same-origin storage, separate document, bounded startup. */
 (()=>{'use strict';
- const id=new URLSearchParams(location.search).get('game'), allowed=new Set([...window.__ML_CLASSIC_IDS,'tol']);
+ const id=new URLSearchParams(location.search).get('game'), allowed=new Set(window.__ML_CLASSIC_IDS);
  const host=document.getElementById('capsule-host'),loading=document.getElementById('classic-loading'),retry=document.getElementById('classic-retry');
  const back=new URL('./index.html#family-classic',location.href);let frame=null,timer=null;
  const clear=()=>{clearTimeout(timer);timer=null;if(frame){try{frame.contentWindow?.mindlabClassicDispose?.()}catch{}frame.remove();frame=null}delete document.documentElement.dataset.classicReady};

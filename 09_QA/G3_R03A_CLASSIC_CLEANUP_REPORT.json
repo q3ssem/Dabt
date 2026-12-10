@@ -1,0 +1,78 @@
+{
+  "date": "2026-12-10",
+  "gate": "G3",
+  "batch": "R03A",
+  "base": "d261007db2dd7d24d9d699d896e6121c4ef6825f",
+  "status": "OWNER_SCOPE_CORRECTED_DEPENDENCY_REDUCTION_PARTIAL",
+  "ownerDecision": "برج لندن وكم لعبة حذفناهم من زمان شيك اذا مخفي يمكن محذوف",
+  "reference": "Central memory sections 14–16 previously listed 40 cards, tol without card, delay daily-only. Latest owner direction supersedes direct route reactivation.",
+  "registry": {
+    "totalInitializedLegacyIdentities": 154,
+    "visibleClassic": 40,
+    "hiddenDaily": [
+      "delay"
+    ],
+    "retiredFromDirect": [
+      "tol"
+    ],
+    "legacyPuzzleIdentitiesIncludingTol": 87,
+    "legacyChildIdentities": 26,
+    "additionalVisibleClassicOutsideAllowlist": 0,
+    "classification": "Registry membership is not proof of approval or deletion. Other hidden puzzle and child identities are not individually authorized for deletion."
+  },
+  "changes": [
+    "Remove tol from capsule and outer adapter allowlists; require not hidden, not puzzle, not child in direct player. Preserve historical save identity and source.",
+    "Update acceptance matrix target to 40 visible/direct routes, 42 historical identities, delay daily-only.",
+    "Remove legacy castle-ink and atheran-ink script loading from classic capsule; retain shared art and treasure dependencies because trial removal caused LA/T7/landmarkOriginal errors.",
+    "Regenerate world and generation manifests."
+  ],
+  "results": {
+    "chromium": {
+      "routes": 40,
+      "passed": 40,
+      "medianReadyMs": 561.5,
+      "scriptRequests": 34,
+      "pageErrors": 0
+    },
+    "webkit": {
+      "routes": 40,
+      "passed": 40,
+      "medianReadyMs": 1302,
+      "scriptRequests": 34,
+      "pageErrors": 0
+    },
+    "blockedCases": {
+      "perEngine": 8,
+      "acrossBoth": 16,
+      "ids": [
+        "tol",
+        "delay",
+        "pz_pipe",
+        "unknown"
+      ],
+      "entrypoints": [
+        "outer adapter",
+        "capsule direct URL"
+      ],
+      "saveExact": true
+    },
+    "routeSaveExact": 80,
+    "nodeTests": "3/3",
+    "releaseGates": "6/6"
+  },
+  "comparison": {
+    "R02ScriptRequests": 36,
+    "R03AScriptRequests": 34,
+    "R02MedianMs": {
+      "chromium": 424,
+      "webkit": 997
+    },
+    "R03AMedianMs": {
+      "chromium": 561.5,
+      "webkit": 1302
+    },
+    "conclusion": "Two obsolete script requests removed; no measured startup speed improvement in these runs."
+  },
+  "limits": "Not full scored rounds or physical iPhone, no offline playback or heap acceptance in this batch. Remaining legacy dependencies and files preserved, not physically deleted. No other past deletion IDs independently established. No main or deployment changes.",
+  "next": "R03B trace per-game dependencies and optimize without changing gameplay; R04 scored rounds, offline and memory acceptance. G4–G8 HOLD; PROJECT INFINITY HOLD."
+}
