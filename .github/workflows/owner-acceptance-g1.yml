@@ -1,0 +1,79 @@
+name: MINDLAB VI G1 atomic update — physical acceptance origin (G3 -> G4)
+# One fixed, protected acceptance address on the existing project mindlab-vi-owner-preview. It is an ALIAS that
+# points at one of two existing, already-verified PREVIEW deployments; nothing is built or uploaded here.
+#   ACCEPTANCE_TARGET = g3 -> accepted G3   4909266 (deployment h95m3zbpz, BUILD_ID d57ae9bc…)
+#   ACCEPTANCE_TARGET = g4 -> G4 PURE CORE  151c375 (deployment qe4jgemyu, BUILD_ID 6e7d19b9…)
+# Moving the alias changes what the SAME origin and scope serve, so Safari and the installed web app (PWA) on the
+# owner's iPhone receive a real G3 -> G4 update with their saves and downloaded packages in place.
+# Preview only: never --prod, never a production domain, never main. Protection is checked before the alias moves;
+# the served generation of the target deployment is checked from its own files; afterwards every probed path must
+# refuse unauthenticated requests, otherwise the alias is removed at once.
+on:
+  push:
+    branches: ['deploy/mindlab-vi-g1-atomic-acceptance']
+    paths: ['ACCEPTANCE_TARGET', '.github/workflows/owner-acceptance-g1.yml']
+permissions:
+  contents: read
+concurrency:
+  group: mindlab-vi-owner-preview
+  cancel-in-progress: false
+env:
+  TEAM: team_eApSKQqnKjRSYQ0tzsg9YJtl
+  PROJECT: prj_BOFqG48lulMJeywOlSW5Os7g3plQ
+  ALIAS: mindlab-vi-g1-atomic-q3ssem-3208.vercel.app
+jobs:
+  alias:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Move the acceptance alias (protected, preview only)
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        shell: bash
+        run: |
+          set -uo pipefail
+          test -n "$VERCEL_TOKEN" || { echo "::error::VERCEL_TOKEN unavailable"; exit 1; }
+          target=$(tr -d '[:space:]' < ACCEPTANCE_TARGET)
+          case "$target" in
+            g3) host=mindlab-vi-owner-preview-h95m3zbpz-q3ssem-3208.vercel.app; want=d57ae9bcaf96f8f59b1e653c4f4c975abe22b3d2224a57baa74a08431e4cafb1; commit=4909266506f134e6154cdac053e0738fcea00482 ;;
+            g4) host=mindlab-vi-owner-preview-qe4jgemyu-q3ssem-3208.vercel.app; want=6e7d19b9a9280e34921e278f29e614d8494f13d81907a137cb97af151bb5ea9c; commit=151c3754c94e865e68bc78768bc158eff7cfde34 ;;
+            *) echo "::error::ACCEPTANCE_TARGET must be g3 or g4"; exit 1 ;;
+          esac
+          api(){ curl -s -H "Authorization: Bearer $VERCEL_TOKEN" "$@"; }
+          # 1) protection of the project, before anything moves
+          api "https://api.vercel.com/v9/projects/$PROJECT?teamId=$TEAM" -o /tmp/p.json
+          node -e 'const p=require("/tmp/p.json");console.log("project",p.name,"| protection:",p.ssoProtection?.deploymentType??null);if(p.name!=="mindlab-vi-owner-preview"||p.ssoProtection?.deploymentType!=="all")process.exit(1)' || { echo "::error::protection is not 'all'; alias not moved"; exit 1; }
+          # 2) the target is an existing READY preview deployment of this project
+          api "https://api.vercel.com/v13/deployments/$host?teamId=$TEAM" -o /tmp/d.json
+          id=$(node -e 'const j=require("/tmp/d.json");console.error("target",j.url,"| state:",j.readyState,"| target:",j.target??"preview","| project:",j.projectId);if(j.readyState!=="READY"||(j.target??null)==="production"||j.projectId!==process.env.PROJECT)process.exit(1);console.log(j.id)') || { echo "::error::target deployment not a READY preview of the project"; exit 1; }
+          # 3) the generation it serves, read from its own sw.js
+          api "https://api.vercel.com/v6/deployments/$id/files?teamId=$TEAM" -o /tmp/files.json
+          uid=$(node -e '
+            const t=require("/tmp/files.json");const tree=Array.isArray(t)?t:(t.files??t.children??[]);
+            const out=[];(function walk(n,path){for(const x of n){const p=path+"/"+x.name;if(x.type==="file"&&x.name==="sw.js")out.push([p,x.uid]);if(x.children)walk(x.children,p)}})(tree,"");
+            out.sort((a,b)=>a[0].split("/").length-b[0].split("/").length);console.error("sw.js candidates:",JSON.stringify(out.slice(0,4)));if(!out.length)process.exit(1);console.log(out[0][1])') || { echo "::error::sw.js not found in the deployment file tree"; head -c 600 /tmp/files.json; exit 1; }
+          api "https://api.vercel.com/v7/deployments/$id/files/$uid?teamId=$TEAM" -o /tmp/sw.raw
+          node -e '
+            const fs=require("fs");let s=fs.readFileSync("/tmp/sw.raw","utf8");try{const j=JSON.parse(s);if(typeof j.data==="string")s=Buffer.from(j.data,"base64").toString("utf8")}catch{}
+            const m=s.match(/const BUILD_ID=\x27([a-f0-9]{64})\x27/);console.log("served BUILD_ID:",m?m[1]:null);if(!m||m[1]!==process.argv[1])process.exit(1)' "$want" || { echo "::error::served generation does not match $target"; exit 1; }
+          # 4) move the alias
+          api -X POST -H 'Content-Type: application/json' -d "{\"alias\":\"$ALIAS\"}" "https://api.vercel.com/v2/deployments/$id/aliases?teamId=$TEAM" -o /tmp/a.json
+          node -e 'const j=require("/tmp/a.json");console.log("alias:",j.alias??null,"->",j.uid??j.deploymentId??null,j.error?JSON.stringify(j.error):"");if(j.error)process.exit(1)' || exit 1
+          api "https://api.vercel.com/v4/aliases/$ALIAS?teamId=$TEAM" -o /tmp/al.json
+          node -e 'const j=require("/tmp/al.json");const d=j.deploymentId??j.deployment?.id;console.log("alias now points at",d);if(d!==process.argv[1])process.exit(1)' "$id" || { echo "::error::alias does not point at the target"; exit 1; }
+          # 5) the alias must refuse unauthenticated requests; otherwise it is removed at once
+          sleep 5; open=0
+          for p in / /index.html /sw.js /GENERATION_MANIFEST.json /manifest.webmanifest /03_APPLICATION/index.html /04_PUZZLES/PACKAGE_MANIFESTS.json /LEGACY_NEURO/index.html /NEUROGENESIS/index.html /does-not-exist.txt; do
+            code=$(curl -s -o /tmp/b -w '%{http_code}' "https://$ALIAS$p")
+            leak=$(grep -c "MINDLAB\|BUILD_ID\|mindlab6\|data-la-game\|$commit" /tmp/b || true)
+            echo "GET https://$ALIAS$p without sign-in -> HTTP $code, app content in body: $leak"
+            case "$code" in 401|403|302|307) [ "$leak" = 0 ] || open=1 ;; *) open=1 ;; esac
+          done
+          if [ "$open" != 0 ]; then
+            curl -s -o /dev/null -w "remove alias: HTTP %{http_code}\n" -X DELETE -H "Authorization: Bearer $VERCEL_TOKEN" "https://api.vercel.com/v2/aliases/$ALIAS?teamId=$TEAM"
+            echo "::error::acceptance address reachable without sign-in; alias removed"; exit 1
+          fi
+          { echo "### G1 acceptance origin"; echo "https://$ALIAS -> $target ($commit), BUILD_ID $want"; echo "Unauthenticated: refused"; } >> "$GITHUB_STEP_SUMMARY"
+          echo "G1 ACCEPTANCE https://$ALIAS -> $target BUILD_ID=$want"
