@@ -1,0 +1,70 @@
+{
+  "date": "2026-12-10",
+  "gate": "G2",
+  "batch": "R03B",
+  "base": "78c5da044bea42b8acd5628b1b415f05f2f8ad61",
+  "productionCandidate": "88ea2b5ba76f0063a5a2d191e267358000ea046d",
+  "generation": "8e072b271e042420117b55cd0c444cf2bb82c89895dd83c74fb6d03c27f11627",
+  "status": "R03_LAB_PASS_WITH_R06_FOLLOWUP",
+  "changes": [
+    "Pin exact original styles as verified static modules for 042 and 005; remove separate mount-time CSS request.",
+    "Use per-session audio pools with lazy creation, preload none, and explicit media release on dispose.",
+    "Avoid reassigning unchanged pipe character URL.",
+    "Regenerate package and generation manifests; retain existing assets and save formats."
+  ],
+  "diagnosis": {
+    "prior": "WebKit repeatedly failed to reopen pipe after stages 10 or 15, despite restore ok.",
+    "styleOnlyTrial": "Chromium 25/25; WebKit valves 5/5 and pipe 14/20, timeout returning to stage lobby. Style-only change did not resolve stress issue.",
+    "combinedTrial": "Both engines valves 5/5 and pipe 20/20, complete replay and restore, zero captured page errors. Root-cause isolation of each individual optimization not established."
+  },
+  "results": {
+    "chromium": {
+      "stages": 25,
+      "total": 25,
+      "finalReplays": 2,
+      "passed": true
+    },
+    "webkit": {
+      "stages": 25,
+      "total": 25,
+      "finalReplays": 2,
+      "passed": true
+    },
+    "combinedR03": {
+      "chromium": 198,
+      "webkit": 198,
+      "total": 396,
+      "qualification": "Cumulative evidence from R03 and focused R03B regression. Only changed engines rerun on R03B, not a fresh full 198-stage audit."
+    },
+    "offline": {
+      "chromium": {
+        "downloaded": 1500,
+        "total": 1500,
+        "opened": 2,
+        "visualFailures": 0
+      },
+      "webkit": {
+        "downloaded": 1500,
+        "total": 1500,
+        "opened": 2,
+        "visualFailures": 0
+      },
+      "scope": "Existing R06 visual script restricted to changed engines; first stage only, localhost server terminated and browser network disabled."
+    },
+    "node": {
+      "testsPassed": 11,
+      "failed": 0,
+      "generationCases": 22,
+      "exactStylesheetParity": 2,
+      "libraryFiles": 1500,
+      "libraryBytes": 124747270,
+      "releaseGates": "6/6"
+    }
+  },
+  "limitations": [
+    "R03 replay uses reduced motion on targeted retries and actual Host action dispatch, not touch-by-touch physical device gameplay.",
+    "No physical iPhone benchmark or proof of memory-pressure immunity; repeat long-running WebKit sessions in R06.",
+    "No main changes or production deployment."
+  ],
+  "next": "G2 R04 — Seven Seas and Athran stability; retain R06 long-session stress follow-up."
+}
