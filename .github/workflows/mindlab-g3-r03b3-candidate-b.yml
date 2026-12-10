@@ -1,0 +1,69 @@
+name: MindLab VI G3 R03B3 candidate B
+on:
+  push:
+    branches: [integration/mindlab-vi-g3-r03b3]
+    paths:
+      - '09_PREVIEW_QA/g3_r03b3_candidate_b.py'
+      - '09_PREVIEW_QA/g3_r03b3_save_equivalence.py'
+      - '.github/workflows/mindlab-g3-r03b3-candidate-b.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  candidate:
+    if: github.ref == 'refs/heads/integration/mindlab-vi-g3-r03b3'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browser
+        run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps ${{ matrix.browser }}
+      - name: Baseline historical save behavior
+        run: python 09_PREVIEW_QA/g3_r03b3_save_equivalence.py ${{ matrix.browser }} /tmp/baseline-save.json
+      - name: Apply A and B in isolated checkout
+        run: |
+          python 09_PREVIEW_QA/g3_r03b3_candidate_a.py --apply
+          python 09_PREVIEW_QA/g3_r03b3_candidate_b.py
+          git add -N LEGACY_NEURO/treasure/save-compat.js
+          git diff --binary > /tmp/g3-r03b3-ab.patch
+      - name: Verify equivalent migration, merge and backup validation
+        run: |
+          python 09_PREVIEW_QA/g3_r03b3_save_equivalence.py ${{ matrix.browser }} /tmp/candidate-save.json
+          diff -u /tmp/baseline-save.json /tmp/candidate-save.json
+      - name: Verify 40 classic routes and exact save fixture
+        run: |
+          python 09_PREVIEW_QA/g3_r03b2_puzzle_prune.py ${{ matrix.browser }}
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          r=json.loads(Path('/tmp/g3r03b2-${{ matrix.browser }}.json').read_text())
+          assert len(r)==40 and all(x['pass'] and x.get('exact') for x in r),r
+          PY
+      - name: Inventory manifest regeneration tooling
+        if: always()
+        run: |
+          git ls-files | grep -Ei '(generation|manifest|offline|release.gate)' | grep -E '\.(py|mjs|js|sh)$' | tee /tmp/manifest-tools.txt || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r03b3-ab-${{ matrix.browser }}
+          path: |
+            /tmp/baseline-save.json
+            /tmp/candidate-save.json
+            /tmp/g3-r03b3-ab.patch
+            /tmp/manifest-tools.txt
+            /tmp/g3r03b2-${{ matrix.browser }}.json
+            /tmp/g3r03b2-registry-${{ matrix.browser }}.json
+          if-no-files-found: warn
