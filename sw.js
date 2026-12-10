@@ -18,7 +18,7 @@
 // Ownership. Which window uses which generation is kept in Cache Storage (not in worker memory), so a
 // suspended app or a terminated worker never loses it. A generation's caches are deleted only when no
 // living window depends on them. Player data (localStorage) is never touched.
-const BUILD_ID='90fd9c3cfdcad3836d02dce31a131a15500dcdea998df4ad4950e72304c863d0';
+const BUILD_ID='859f5fc3196ddd34845a5a65a6cebef278a8d199d46f29ba96c32a7160eced12';
 const LAYOUT='g1';
 const SCOPE=new URL(self.registration.scope);
 const CACHE_PREFIX='mindlab6-sw-scope:'+encodeURIComponent(SCOPE.pathname)+':';
@@ -213,8 +213,19 @@ function selectLibraryBatch(missing,limit=MANUAL_LIMIT){
 async function worldPlan(id){
  if(!WORLD_IDS.has(id))throw Error('unknown world');const c=await caches.open(PRELOAD),r=await c.match(WORLD_PIN);if(!r)throw storageError('world-index-missing');let w;try{w=validateWorldManifest(await r.json()).worlds.find(w=>w.id===id)}catch{throw storageError('world-index-invalid')}return {packages:1,files:w.files,bytes:w.totalBytes};
 }
+// R07: a single verified union of the four player-facing download groups.
+function fullInstallPlan(plans){
+ const map=new Map();
+ for(const plan of plans.values())for(const f of plan.files){
+  const prev=map.get(f.path);
+  if(prev&&(prev.sha256!==f.sha256||prev.bytes!==f.bytes))throw Error('conflicting full install member '+f.path);
+  if(!prev)map.set(f.path,f);
+ }
+ const files=[...map.values()];
+ return {packages:[...plans.values()].reduce((n,p)=>n+p.packages,0),files,bytes:files.reduce((n,f)=>n+f.bytes,0)};
+}
 async function libraryStatus(id='library'){
- const plan=id==='library'?libraryPlan(await inventory()):await worldPlan(id),verified=await caches.open(PRELOAD);
+ const plan=id==='full'?fullInstallPlan(await allPlans()):id==='library'?libraryPlan(await inventory()):await worldPlan(id),verified=await caches.open(PRELOAD);
  const keys=new Set((await verified.keys()).map(r=>r.url));
  return librarySnapshot(plan,keys);
 }
@@ -727,7 +738,7 @@ self.addEventListener('message',e=>{
  // Explicit owner download is paged by the visible app. A closed/suspended page
  // cannot trigger a second batch; previously verified files survive reopening.
  if(data?.type==='smart-cancel'){if(e.source?.id&&e.source.id===autoOwner)autoAbort?.abort();reply({status:'ok'});return;}
- const group=data?.group??'library';if(group!=='library'&&!WORLD_IDS.has(group))return;
+ const group=data?.group??'library';if(group!=='library'&&group!=='full'&&!WORLD_IDS.has(group))return;
  if(data?.type==='storage-diagnostics'){
   if(!port||!fromOwnWindow(e))return;
   e.waitUntil(storageDiagnostics(e.source.id).then(reply,error=>reply(storageFailure(error,'diagnostics-failed'))));return;
@@ -754,6 +765,7 @@ self.addEventListener('message',e=>{
  }
  if(data?.type==='library-offline-batch'){
   if(!port)return;
+  if(group==='full'&&(!fromOwnWindow(e)||e.source.visibilityState!=='visible')){reply({status:'refused'});return;}
   if(autoJob||manualJob||storageJob){reply({status:'busy'});return}
   manualJob=libraryBatch(group).then(reply,error=>reply(storageFailure(error,'download-failed'))).finally(()=>{manualJob=null});
   e.waitUntil(manualJob);return;

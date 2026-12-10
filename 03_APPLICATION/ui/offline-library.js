@@ -43,19 +43,19 @@ function ask(win,type,group='library',extra={},timeout=12000){
  });
 }
 export function mountOfflineLibrary({doc,win,ui,group='library'}){
- const labels={library:'المكتبة',seas:'البحار السبعة',brain:'ألعاب العقل',athran:'أسرار أثران'};
+ const labels={full:'التطبيق بالكامل',library:'المكتبة',seas:'البحار السبعة',brain:'ألعاب العقل',athran:'أسرار أثران'};
  const label=labels[group];if(!label)throw Error('unknown download group');
- const panel=doc.createElement('section');panel.className='cr-settings-group';if(group==='library')panel.dataset.offlineLibrary='1';else panel.dataset.offlineWorld=group;
+ const panel=doc.createElement('section');panel.className='cr-settings-group';if(group==='full')panel.dataset.fullOffline='1';else if(group==='library')panel.dataset.offlineLibrary='1';else panel.dataset.offlineWorld=group;
  const h=doc.createElement('h3');h.textContent='تحميل '+label+' دون إنترنت';
- const description=ui.status({text:group==='library'?'77 لغزًا ظاهرًا. التنزيل اختياري ويعمل أثناء بقاء هذه الصفحة مفتوحة. يظهر الحجم الفعلي بعد الفحص.':'حزمة مستقلة؛ يظهر حجمها الفعلي بعد الفحص. يُستكمل التنزيل من الملفات المحققة سابقًا.'});
+ const description=ui.status({text:group==='full'?'تنزيل المكتبة والبحار السبعة وألعاب العقل وأسرار أثران بزر واحد. يُستكمل من الملفات المحققة سابقًا دون تكرار الأصول المشتركة. أبقِ التطبيق مفتوحًا حتى انتهاء التنزيل.':group==='library'?'77 لغزًا ظاهرًا. التنزيل اختياري ويعمل أثناء بقاء هذه الصفحة مفتوحة. يظهر الحجم الفعلي بعد الفحص.':'حزمة مستقلة؛ يظهر حجمها الفعلي بعد الفحص. يُستكمل التنزيل من الملفات المحققة سابقًا.'});
  const status=ui.status({text:'افحص الملفات المخزنة أولًا.'});status.dataset.offlineStatus='1';
  const progress=ui.progress({value:0,max:100,label:'تقدم تنزيل '+label});progress.dataset.offlineProgress='1';
  const meter=doc.createElement('p');meter.textContent='لم يُفحص التخزين بعد.';
  let state=null,running=false,paused=false;
  const scan=ui.button({label:'فحص الملفات',variant:'quiet',onPress:()=>refresh()});
- const start=ui.button({label:'تنزيل / استكمال '+label,disabled:true,onPress:()=>download()});
+ const start=ui.button({label:'تنزيل / استكمال '+label,disabled:group!=='full',onPress:()=>download()});
  const stop=ui.button({label:'إيقاف بعد الدفعة الحالية',variant:'quiet',disabled:true,onPress:()=>{paused=true;status.textContent='جارٍ إيقاف التنزيل بعد انتهاء الدفعة الحالية…';stop.disabled=true;}});
- function setControls(){scan.disabled=running;start.disabled=running||!state||state.complete;stop.disabled=!running||paused;}
+ function setControls(){scan.disabled=running;start.disabled=running||(!state&&group!=='full')||!!state?.complete;stop.disabled=!running||paused;}
  function render(s){state=s;const pct=offlinePercent(s);meter.textContent=mb(s.readyBytes)+' من '+mb(s.totalBytes)+' · '+s.readyFiles+' / '+s.totalFiles+' ملف · '+pct+'%';progress.setAttribute('aria-valuenow',String(pct));progress.firstElementChild.style.inlineSize=pct+'%';setControls();}
  async function refresh(){
   if(running)return;
@@ -65,13 +65,15 @@ export function mountOfflineLibrary({doc,win,ui,group='library'}){
   finally{setControls()}
  }
  async function download(){
+  if(running||state?.complete)return;
+  if(group==='full'){await refresh();}
   if(running||!state||state.complete)return;
   if(win.navigator.onLine===false){status.textContent='اتصل بالإنترنت لاستكمال التنزيل.';return;}
   const remaining=state.remainingStorageBytes??(state.totalBytes-state.readyBytes);
   if(!win.confirm('تنزيل الملفات المتبقية ('+mb(remaining)+')؟ يفضّل استخدام Wi-Fi.'))return;
   running=true;paused=false;setControls();
   try{
-   let estimate=null;try{estimate=await win.navigator.storage?.estimate?.()}catch{}
+   let estimate=null;try{if(group==='full')await win.navigator.storage?.persist?.();estimate=await win.navigator.storage?.estimate?.()}catch{}
    if(storageEnough(estimate,remaining)===false){status.textContent='المساحة المقدرة غير كافية. حرر مساحة على الجهاز ثم أعد المحاولة.';return;}
    while(panel.isConnected&&!doc.hidden&&!paused&&win.navigator.onLine!==false&&!state.complete){
     status.textContent='جارٍ تنزيل والتحقق من الدفعة التالية…';
@@ -90,6 +92,7 @@ export function mountOfflineLibrary({doc,win,ui,group='library'}){
   finally{running=false;paused=false;setControls()}
  }
  panel.append(h,description,progress,meter,status,ui.toolbar([scan,start,stop],'إدارة تنزيل '+label));
+ if(group==='full'){const note=ui.status({text:'على الآيفون: أضف التطبيق إلى الشاشة الرئيسية من Safari ثم افتحه من الأيقونة وأكمل التنزيل داخل التطبيق. قد يحذف النظام التخزين عند ضغط المساحة.'});panel.append(note);}
  return panel;
 }
 
