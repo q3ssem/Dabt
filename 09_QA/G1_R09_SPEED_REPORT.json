@@ -1,0 +1,54 @@
+{
+  "baseline": "af79a85467b2cce96abffd83d92b0872ce7910d9",
+  "candidate": "ff57113548250783f0d04ccca618d11a9310eb03",
+  "method": "Fresh browser storage; loopback HTTP; full offline worker message batches; reload after first batch; offline reload and completeness verification. Engines run concurrently within each version.",
+  "results": [
+    {
+      "engine": "chromium",
+      "version": "R08",
+      "seconds": 83.55,
+      "batches": 139,
+      "initial": 0,
+      "maxBatch": 24,
+      "files": 3314,
+      "bytes": 274535263,
+      "offlineResume": true
+    },
+    {
+      "engine": "chromium",
+      "version": "R09",
+      "seconds": 32.19,
+      "batches": 36,
+      "initial": 0,
+      "maxBatch": 96,
+      "files": 3314,
+      "bytes": 274535653,
+      "offlineResume": true
+    },
+    {
+      "engine": "webkit",
+      "version": "R08",
+      "seconds": 64.57,
+      "batches": 139,
+      "initial": 0,
+      "maxBatch": 24,
+      "files": 3314,
+      "bytes": 274535263,
+      "offlineResume": true
+    },
+    {
+      "engine": "webkit",
+      "version": "R09",
+      "seconds": 25.26,
+      "batches": 36,
+      "initial": 0,
+      "maxBatch": 96,
+      "files": 3314,
+      "bytes": 274535653,
+      "offlineResume": true
+    }
+  ],
+  "limitations": "Not physical iOS; no real cellular network; not an all-puzzle playthrough.",
+  "releaseGate": "6/6 PASS",
+  "generationUnitCases": "22 PASS"
+}
