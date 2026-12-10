@@ -76,6 +76,7 @@ const close0=closePlay;closePlay=function(){launchToken++;close0();const p=$('#p
 function decorate(){const stage=$('#stage');if(!stage||!$('#play').classList.contains('la-play'))return;stage.querySelectorAll('.lroom').forEach((room,i)=>{room.style.setProperty('--la-room-x',(i%3)*50+'%');room.style.setProperty('--la-room-y',Math.floor(i/3)*50+'%');room.classList.add('la-room');});stage.querySelectorAll('.lkdial').forEach(n=>n.classList.add('la-lock-dial'));stage.querySelectorAll('.coin2').forEach(n=>n.classList.add('la-coin'));stage.querySelectorAll('.tpeg i').forEach(n=>n.classList.add('la-marble'));}
 const observer=new MutationObserver(decorate);observer.observe($('#stage'),{childList:true,subtree:true});
 
+if(!window.__ML_CLASSIC_DIRECT){
 /* 5.1: the puzzles tab opens on a hub (Treasure Island card + this library in sections); the map no longer adds a library button. */
 function addLibraryLink(){}
 const puz0=renderPuz;renderPuz=function(){if(LA.view==='library')library();else puz0();};
@@ -110,6 +111,7 @@ function library(){const v=$('#v-puz');v.classList.remove('trip');v.classList.ad
 LA.library=()=>{LA.view='library';if(curTab!=='puz')tab('puz');else library();};
 // Prevent a previous library screen from overriding an explicit new-story entry.
 const open0=T7.open;T7.open=function(...args){LA.view=null;return open0.apply(this,args);};
+}
 LA.config=config;LA.puzzleConfig=puzzleConfig;LA.decorate=decorate;LA.renderers={guardian0,car0,face0,makePerson0,landmarkOriginal};
 renderAll();
 })();

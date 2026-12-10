@@ -1711,9 +1711,6 @@ const SC_LV=[[3,'h',1],[9,'h',2],[4,'u',2],[27,'h',3],[9,'u',3],[12,'u',3],[13,'
 
 
 /* ---------- registry, icons ---------- */
-const PZ_GAMES=[
- ];
-PZ_GAMES.forEach(g=>{Object.assign(g,{cat:'log',puz:1,hidden:1,noIndex:1,nocd:1,norm:m=>m});G.push(g);GM[g.id]=g});
 
 Object.assign(I,{
  });
@@ -2078,10 +2075,6 @@ const FCOL=['#FF5F7A','#3FD0E8','#8BE36A','#FFD45A','#B48CFF','#FF8A3D','#5EE6C0
 
 /* ---------- أنوار القصر ---------- */
 /* ---------- registry ---------- */
-const PZ_NEW=[
- ];
-PZ_NEW.forEach(g=>{Object.assign(g,{cat:'log',puz:1,hidden:1,noIndex:1,nocd:1,norm:m=>m});G.push(g);GM[g.id]=g});
-PZ_TYPES.splice(PZ_TYPES.length,0,...PZ_NEW.map(g=>g.id));
 
 Object.assign(I,{
  });
