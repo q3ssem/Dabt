@@ -1,0 +1,54 @@
+name: MindLab VI G3 R03B3 candidate A
+on:
+  push:
+    branches: [integration/mindlab-vi-g3-r03b3]
+    paths:
+      - '09_PREVIEW_QA/g3_r03b3_candidate_a.py'
+      - '.github/workflows/mindlab-g3-r03b3-candidate.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  candidate:
+    if: github.ref == 'refs/heads/integration/mindlab-vi-g3-r03b3'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify and apply isolated candidate
+        run: |
+          python 09_PREVIEW_QA/g3_r03b3_candidate_a.py --apply
+          git diff --binary > /tmp/g3-r03b3-candidate.patch
+      - name: Install browser
+        run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps ${{ matrix.browser }}
+      - name: Reuse R03B2 acceptance for affected classic routes
+        run: |
+          python 09_PREVIEW_QA/g3_r03b2_puzzle_prune.py ${{ matrix.browser }}
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path('/tmp/g3r03b2-${{ matrix.browser }}.json')
+          r=json.loads(p.read_text())
+          assert len(r)==40 and all(x['pass'] and x.get('exact') for x in r), r
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r03b3-candidate-${{ matrix.browser }}
+          path: |
+            /tmp/g3-r03b3-candidate.patch
+            /tmp/g3r03b2-${{ matrix.browser }}.json
+            /tmp/g3r03b2-registry-${{ matrix.browser }}.json
+          if-no-files-found: warn
