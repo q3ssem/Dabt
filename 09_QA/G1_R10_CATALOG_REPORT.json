@@ -1,0 +1,32 @@
+{
+  "commit": "f130aca170224e33a58ca725f73ef9256a3f9dcc",
+  "generation": "b3cb20594967af7f65314cd3b069a332d7832499ea9536b83cbcf11bc3282bb4",
+  "viewport": [
+    430,
+    932
+  ],
+  "results": [
+    {
+      "engine": "chromium",
+      "landing": "PASS",
+      "seasGroups": 7,
+      "stations": 21,
+      "stationOpenClose": "PASS",
+      "library": "PASS",
+      "brain": "PASS"
+    },
+    {
+      "engine": "webkit",
+      "landing": "PASS",
+      "seasGroups": 7,
+      "stations": 21,
+      "stationOpenClose": "PASS",
+      "library": "PASS",
+      "brain": "PASS"
+    }
+  ],
+  "scope": "Landing catalog removal; expand/collapse each of seven sea groups; inspect 21 station bounding boxes; open and return from one station; library and brain grids.",
+  "limits": "Browser emulation only; not physical iPhone or full playthrough.",
+  "releaseGate": "6/6 PASS",
+  "generationUnitCases": "22 PASS"
+}
