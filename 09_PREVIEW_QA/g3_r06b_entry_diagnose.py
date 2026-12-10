@@ -19,7 +19,7 @@ with origin(Path.cwd()) as (_,base),sync_playwright() as pw:
    p.on('requestfailed',lambda req:failed.append([urlsplit(req.url).path,req.failure]))
    p.on('request',lambda req:requests.add(urlsplit(req.url).path))
    p.on('console',lambda msg:console.append([msg.type,msg.text[:500]]) if msg.type in ('warning','error') else None)
-   p.add_init_script("""()=>{if(!sessionStorage.getItem('r06b-init')){localStorage.setItem('dabt:mode','main');localStorage.setItem('miran:v2',JSON.stringify({hist:[],best:{},lv:{},days:{},mute:true,sentinel:'R06B'}));sessionStorage.setItem('r06b-init','1')}window.r06Events=[];for(const type of ['pointerdown','pointerup','touchstart','touchend','click'])document.addEventListener(type,e=>{if(window.r06Events.length<100)window.r06Events.push({type,id:e.target.id,cls:String(e.target.className),prevented:e.defaultPrevented})},true)}""")
+   p.add_init_script("""(()=>{if(!sessionStorage.getItem('r06b-init')){localStorage.setItem('dabt:mode','main');localStorage.setItem('miran:v2',JSON.stringify({hist:[],best:{},lv:{},days:{},mute:true,sentinel:'R06B'}));sessionStorage.setItem('r06b-init','1')}window.r06Events=[];for(const type of ['pointerdown','pointerup','touchstart','touchend','click'])document.addEventListener(type,e=>{if(window.r06Events.length<100)window.r06Events.push({type,id:e.target.id,cls:String(e.target.className),prevented:e.defaultPrevented})},true)})()""")
    tag=route+'-'+game
    row={'errors':errors,'failedRequests':failed,'console':console}
    try:
