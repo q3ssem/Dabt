@@ -1,0 +1,68 @@
+{
+ "engine": "webkit",
+ "scenario": "collect",
+ "steps": [
+  {
+   "t": 2.7,
+   "step": "old generation running",
+   "handshake": {
+    "worker": "d57ae9bcaf96f8f59b1e653c4f4c975abe22b3d2224a57baa74a08431e4cafb1",
+    "client": "d57ae9bcaf96f8f59b1e653c4f4c975abe22b3d2224a57baa74a08431e4cafb1",
+    "via": "message"
+   },
+   "expected": "d57ae9bcaf96",
+   "prefetch": "ok"
+  },
+  {
+   "t": 183.3,
+   "step": "upgraded from the previous release",
+   "legacyCaches": 2
+  }
+ ],
+ "status": "FAIL",
+ "physicalDevice": false,
+ "diagnostics": {
+  "openFailures": [],
+  "generation": {
+   "mode": "generation",
+   "worker": "6e7d19b9a9280e34921e278f29e614d8494f13d81907a137cb97af151bb5ea9c",
+   "client": "6e7d19b9a9280e34921e278f29e614d8494f13d81907a137cb97af151bb5ea9c",
+   "updateReady": false,
+   "blocked": 0,
+   "lastError": null,
+   "trace": [
+    [
+     112,
+     "registered"
+    ],
+    [
+     117,
+     "handshake:generation"
+    ]
+   ]
+  },
+  "screen": "مكتبة الألغاز\n\nاختر نوع التحدي أو ابحث عن لغز مباشرة.\n\n3\nتحديات المنطق\nألغاز متعددة المراحل\n3\nتحديات الحركة\nألغاز متعددة المراحل\n4\nتحديات التوصيل والهندسة\nألغاز متعددة المراحل\n3\nتحديات الأشكال والمسارات\nألغاز متعددة المراحل\n6\nمنطق وأرقام\nألغاز\n8\nمغامرة القرصان\nألغاز\n11\nالحطام والمعبد\nألغاز\n18\nقصر ال",
+  "errors": [],
+  "console": [],
+  "network": [],
+  "control": [
+   "current {\"id\":\"6e7d19b9a9280e34921e278f29e614d8494f13d81907a137cb97af151bb5ea9c\",\"t\":1796945609117",
+   "client/3f02bbfa-3694-4313-9688-2becfd518 {\"gen\":\"d57ae9bcaf96f8f59b1e653c4f4c975abe22b3d2224a57baa74a08431e4cafb1\",\"state\":\"safe\",\"",
+   "client/dfe35abd-7aaa-4e52-bfca-acfbb1e77 {\"gen\":\"6e7d19b9a9280e34921e278f29e614d8494f13d81907a137cb97af151bb5ea9c\",\"state\":\"safe\",\""
+  ],
+  "registration": {
+   "active": "activated",
+   "waiting": false,
+   "installing": false
+  },
+  "caches": {
+   "mindlab6-sw-scope:%2FDabt%2F:g1-control": 3,
+   "4f4c975abe22b3d2224a57baa74a08431e4cafb1": 78,
+   "e22b3d2224a57baa74a08431e4cafb1-verified": 37,
+   "29e614d8494f13d81907a137cb97af151bb5ea9c": 79,
+   "94f13d81907a137cb97af151bb5ea9c-verified": 37
+  }
+ },
+ "error": "('previous release caches not reduced', 115)",
+ "seconds": 342.0
+}

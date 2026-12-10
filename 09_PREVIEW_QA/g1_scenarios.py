@@ -26,14 +26,28 @@ from playwright.sync_api import sync_playwright, expect
 
 engine, scenario, OLD, NEW, OUT = sys.argv[1], sys.argv[2], Path(sys.argv[3]).resolve(), Path(sys.argv[4]).resolve(), Path(sys.argv[5])
 FAIL = set()
+DOWN = [False]  # server unreachable: connections are dropped without a reply
+SLOW = {}       # path suffix -> seconds the server waits before answering (keeps an install in flight)
 T0 = time.time()
 report = {'engine': engine, 'scenario': scenario, 'steps': [], 'status': 'FAIL', 'physicalDevice': False}
 def step(name, **kw):
     report['steps'].append({'t': round(time.time() - T0, 1), 'step': name, **kw}); print('STEP', name, json.dumps(kw, ensure_ascii=False)[:300], flush=True)
 
-HANDSHAKE = """async()=>{try{const a=new AbortController();setTimeout(()=>a.abort(),4000);const r=await fetch('../__mindlab_internal__/generation',{cache:'no-store',signal:a.signal});if(!r.ok)return {status:r.status};const j=await r.json();return {worker:j.worker,client:j.client}}catch(e){return {error:String(e)}}}"""
+HANDSHAKE = """async()=>{try{const c=navigator.serviceWorker.controller;if(c){const d=await new Promise(res=>{const m=new MessageChannel(),t=setTimeout(()=>res(null),1500);m.port1.onmessage=e=>{clearTimeout(t);res(e.data)};c.postMessage({type:'generation-status'},[m.port2])});if(d&&d.schemaVersion===1&&typeof d.worker==='string')return {worker:d.worker,client:d.client,via:'message'}}}catch(e){}try{const a=new AbortController();setTimeout(()=>a.abort(),4000);const r=await fetch('../__mindlab_internal__/generation',{cache:'no-store',signal:a.signal});if(!r.ok)return {status:r.status};const j=await r.json();return {worker:j.worker,client:j.client}}catch(e){return {error:String(e)}}}"""
 WAITING = "async()=>{const r=await navigator.serviceWorker.getRegistration();return {waiting:!!(r&&r.waiting),installing:!!(r&&r.installing)}}"
 SAVE = "()=>Object.fromEntries(['mindlab6:pz_xloot','mindlab6:settings'].map(k=>[k,localStorage.getItem(k)]))"
+
+def changed_boot_file(old, new):
+    """First precache member of the new generation whose bytes differ from the old tree, else its generation
+    index. Identical bytes are reused from the running generation's cache, so failing an unchanged file
+    (03_APPLICATION/style.css between G3 and G4) injects no fault at all."""
+    import hashlib
+    g = json.loads((new / 'GENERATION_MANIFEST.json').read_text())
+    for rel in g['precache']:
+        a, b = old / rel, new / rel
+        if not a.exists() or hashlib.sha256(a.read_bytes()).digest() != hashlib.sha256(b.read_bytes()).digest():
+            return rel
+    return 'GENERATION_MANIFEST.json'
 
 def gen_id(tree):
     import re
@@ -48,6 +62,10 @@ with tempfile.TemporaryDirectory() as directory:
             self.send_header('Cache-Control', 'no-store'); super().end_headers()
         def do_GET(self):
             if 'If-Modified-Since' in self.headers: del self.headers['If-Modified-Since']
+            for f, sec in SLOW.items():
+                if self.path.split('?')[0].endswith(f): time.sleep(sec)
+            if DOWN[0]:
+                self.close_connection = True; return
             if any(self.path.split('?')[0].endswith(f) for f in FAIL):
                 self.send_response(500); self.end_headers(); return
             super().do_GET()
@@ -61,6 +79,7 @@ with tempfile.TemporaryDirectory() as directory:
         with sync_playwright() as p:
             browser = getattr(p, engine).launch()
             ctx = browser.new_context(viewport={'width': 430, 'height': 932}, device_scale_factor=1, has_touch=True, is_mobile=True)
+            ctx.add_init_script("(()=>{try{sessionStorage.setItem('mindlab6:session-performance','off')}catch(e){}})()")
             errors = []
             def new_page():
                 pg = ctx.new_page(); pg.on('pageerror', lambda e: errors.append(str(e)[:300])); return pg
@@ -89,7 +108,10 @@ with tempfile.TemporaryDirectory() as directory:
             def prepare(pg, tree):
                 pg.goto(url); pg.wait_for_function('!!navigator.serviceWorker.controller', timeout=60000)
                 pg.goto(url + '03_APPLICATION/index.html#settings')
-                pg.locator('input[name="performance-mode"][value="off"]').check(); pg.locator('input[name="effects"][value="false"]').check()
+                # The session preload mode (titan-integration.js, sessionStorage 'mindlab6:session-performance') is no
+                # longer rendered in the settings screen; it is set to 'off' by the context init script instead (same
+                # effect: no speculative preloading during the scenario). The effects choice is still on screen.
+                pg.locator('input[name="effects"][value="false"]').check()
                 bags = open_xloot(pg, captain=False); bags.first.tap(); expect(bags.first).to_have_class('bag captain')
                 pg.wait_for_function("!!localStorage.getItem('mindlab6:pz_xloot')"); to_library(pg)
                 pre = pg.evaluate("""()=>new Promise((res,rej)=>{const c=new MessageChannel(),t=setTimeout(()=>rej(Error('preload timeout')),90000);c.port1.onmessage=e=>{clearTimeout(t);res(e.data)};navigator.serviceWorker.controller.postMessage({type:'smart-prefetch',ids:['pz_xloot']},[c.port2])})""")
@@ -139,7 +161,7 @@ with tempfile.TemporaryDirectory() as directory:
                     step('window A on new generation after its own reload')
 
                 elif scenario == 'download-fail':
-                    prepare(page, OLD); FAIL.add('03_APPLICATION/style.css'); switch(NEW)
+                    prepare(page, OLD); victim = changed_boot_file(OLD, NEW); FAIL.add(victim); step('fault injected', file=victim); switch(NEW)
                     page.evaluate("async()=>{try{await (await navigator.serviceWorker.getRegistration()).update()}catch{}}")
                     page.wait_for_timeout(8000); w = page.evaluate(WAITING)
                     assert not w['waiting'], 'generation with a failed file was installed'
@@ -152,20 +174,29 @@ with tempfile.TemporaryDirectory() as directory:
                 elif scenario == 'offline-install':
                     prepare(page, OLD)
                     if not os.environ.get('G1_CONTROL_NO_UPDATE'):
+                        # Between two G1 generations most boot bytes are reused from the running cache and the
+                        # install can finish in a few milliseconds; the generation index is held for 4 s so the
+                        # connection is really lost while the install is in flight.
+                        SLOW['GENERATION_MANIFEST.json'] = 4
                         switch(NEW); page.evaluate("()=>{navigator.serviceWorker.getRegistration().then(r=>r.update()).catch(()=>{})}")
-                        page.wait_for_timeout(int(os.environ.get('G1_OFFLINE_AFTER_MS', '60')))
-                    ctx.set_offline(True); page.wait_for_timeout(6000)
-                    w = page.evaluate(WAITING); step('connection lost during install', state=w)
+                        page.wait_for_timeout(int(os.environ.get('G1_OFFLINE_AFTER_MS', '1500')))
+                        st = page.evaluate(WAITING); step('install in flight when the connection drops', state=st)
+                        assert st['installing'] and not st['waiting'], ('install not in flight at the connection loss', st)
+                    # WebKit (Playwright) refuses requests before the worker under set_offline, so there the
+                    # connection loss is the server going away; Chromium keeps the stricter browser offline mode.
+                    if engine == 'webkit': DOWN[0] = True
+                    else: ctx.set_offline(True)
+                    page.wait_for_timeout(6000)
+                    w = page.evaluate(WAITING); step('connection lost during install', state=w, mode='server-down' if engine == 'webkit' else 'browser-offline')
+                    assert not w['waiting'], ('a generation installed without its network files', w)
                     # Playwright WebKit cannot navigate offline even when the worker could serve the page
                     # (known limitation, see R03 classic_offline): WebKit checks offline service in-document;
                     # a real offline navigation is part of the iPhone acceptance.
-                    if engine != 'webkit':
-                        page.goto(url + '03_APPLICATION/index.html#library')
-                        hs = page.evaluate(HANDSHAKE); assert hs.get('client') == OLD_ID, ('offline window not on old generation', hs)
-                    else:
-                        st = page.evaluate("window.mindlabGeneration.status()"); assert st['client'] == OLD_ID, ('window not on old generation', st)
+                    page.goto(url + '03_APPLICATION/index.html#library')
+                    hs = poll(page, HANDSHAKE, lambda v: bool(v) and v.get('client') == OLD_ID, 20)
+                    assert hs and hs.get('client') == OLD_ID, ('offline window not on old generation', hs)
                     open_xloot(page); to_library(page); step('old generation works offline after the interrupted install')
-                    ctx.set_offline(False); page.evaluate("async()=>{(await navigator.serviceWorker.getRegistration()).update()}")
+                    SLOW.clear(); DOWN[0] = False; ctx.set_offline(False); page.evaluate("async()=>{(await navigator.serviceWorker.getRegistration()).update()}")
                     w = poll(page, WAITING, lambda v: bool(v) and v['waiting'], 180); assert w['waiting'], 'update did not install once online'
                     update_now(page); assert bound(page, NEW_ID); step('update installed and applied once online')
 
@@ -193,28 +224,32 @@ with tempfile.TemporaryDirectory() as directory:
                     update_now(page); assert bound(page, NEW_ID); step('update installed once storage allowed it')
 
                 elif scenario == 'collect':
-                    prepare(page, OLD)
-                    pre = page.evaluate("""()=>new Promise((res,rej)=>{const c=new MessageChannel(),t=setTimeout(()=>rej(Error('preload timeout')),90000);c.port1.onmessage=e=>{clearTimeout(t);res(e.data)};navigator.serviceWorker.controller.postMessage({type:'smart-prefetch',ids:['pz_xloot']},[c.port2])})""")
+                    prepare(page, OLD)  # prepare() already downloads pz_xloot for offline play and asserts it
                     switch(NEW); page.evaluate("async()=>{(await navigator.serviceWorker.getRegistration()).update()}")
                     w = poll(page, WAITING, lambda v: bool(v) and v['waiting'], 180); assert w['waiting']
                     page.reload(); assert bound(page, NEW_ID, 180), 'not upgraded'
-                    legacy = lambda: [n for n in page.evaluate('caches.keys()') if ':g1-' not in n]
+                    # previous release = the old tree's generation caches when it is a G1 generation, else pre-G1 caches
+                    PREV = (lambda n: OLD_ID in n) if OLD_ID else (lambda n: ':g1-' not in n)
+                    legacy = lambda: [n for n in page.evaluate('caches.keys()') if PREV(n)]
                     step('upgraded from the previous release', legacyCaches=len(legacy()))
-                    BEFORE_RECORDS = page.evaluate("""async()=>{let n=0;for(const k of await caches.keys())if(!k.includes(':g1-'))n+=(await (await caches.open(k)).keys()).length;return n}""")
-                    page.wait_for_timeout(125000)  # records of windows that are gone expire after 120 s
+                    SEL = "k.includes('%s')" % OLD_ID if OLD_ID else "!k.includes(':g1-')"
+                    count = "async()=>{let n=0;for(const k of await caches.keys())if(" + SEL + ")n+=(await (await caches.open(k)).keys()).length;return n}"
+                    BEFORE_RECORDS = page.evaluate(count)
+                    assert BEFORE_RECORDS > 0, "no previous-release records to collect"
+                    page.wait_for_timeout(int(os.environ.get('G1_COLLECT_WAIT_MS', '125000')))  # records of windows that are gone expire after 120 s
                     page.reload(); page.wait_for_timeout(3000)  # a real navigation (same-URL goto can be a fragment navigation)
-                    left = poll(page, 'caches.keys()', lambda v: v is not None and not [n for n in v if ':g1-' not in n], 30)
-                    count = """async()=>{let n=0;for(const k of await caches.keys())if(!k.includes(':g1-'))n+=(await (await caches.open(k)).keys()).length;return n}"""
+                    left = poll(page, 'caches.keys()', lambda v: v is not None and not [n for n in v if PREV(n)], 30)
                     if os.environ.get('G1_COLLECT_EXPECT_DELETE', '1') == '1' and engine != 'webkit':
-                        assert not [n for n in left if ':g1-' not in n], ('previous release caches not collected', left)
+                        assert not [n for n in left if PREV(n)], ('previous release caches not collected', left)
                     elif os.environ.get('G1_COLLECT_EXPECT_DELETE', '1') == '1':
                         # WebKit keeps only records whose bytes the living generation still uses (case B rule)
                         assert page.evaluate(count) < BEFORE_RECORDS, ('previous release caches not reduced', BEFORE_RECORDS)
                     step('previous release records after collection', remaining=page.evaluate(count), before=BEFORE_RECORDS)
                     step('previous release caches deleted once no window depended on them')
                     open_xloot(page); to_library(page)
-                    ctx.set_offline(True)
-                    if engine != 'webkit': page.goto(url + '03_APPLICATION/index.html#library')
+                    if engine == 'webkit': DOWN[0] = True
+                    else: ctx.set_offline(True)
+                    page.goto(url + '03_APPLICATION/index.html#library')
                     open_xloot(page, timeout=60000)
                     step('after the deletion: puzzle opens online and offline')
                 else:
@@ -226,8 +261,10 @@ with tempfile.TemporaryDirectory() as directory:
                     report['diagnostics'] = {'openFailures': page.evaluate("window.mindlabLiquidDiagnostics?.openFailures?.()??[]"),
                                              'generation': page.evaluate("window.mindlabGeneration?.status?.()??null"),
                                              'screen': page.locator('#screen').inner_text(timeout=2000)[:300], 'errors': errors[-5:], 'console': CONSOLE[-8:], 'network': NETFAIL[-12:], 'control': page.evaluate("""async()=>{const c=await caches.open((await caches.keys()).find(k=>k.endsWith(':g1-control')));const out=[];for(const r of await c.keys()){const v=await (await c.match(r)).text();out.push(r.url.split('__mindlab_internal__/')[1].slice(0,40)+' '+v.slice(0,90))}return out}""")}
-                    if engine == 'chromium':
-                        report['diagnostics']['worker'] = [w.evaluate("(async()=>({clients:(await self.clients.matchAll({includeUncontrolled:true,type:'all'})).map(x=>x.id.slice(0,8)+':'+x.type+':'+x.url.slice(-28)),lastCollect:typeof lastCollect!=='undefined'?Date.now()-lastCollect:null,now:Date.now()}))()") for w in ctx.service_workers]
+                    # (Chromium worker evaluation removed from the diagnostics: with a waiting generation it can block
+                    # forever and turn a failing scenario into a hung job.)
+                    report['diagnostics']['registration'] = page.evaluate("async()=>{const r=await navigator.serviceWorker.getRegistration();return {active:r?.active?.state??null,waiting:!!r?.waiting,installing:!!r?.installing}}")
+                    report['diagnostics']['caches'] = page.evaluate("async()=>{const o={};for(const k of await caches.keys())o[k.slice(-40)]=(await (await caches.open(k)).keys()).length;return o}")
                     print('DIAG', json.dumps(report['diagnostics'], ensure_ascii=False)[:1500], flush=True)
                 except Exception as d: report['diagnostics'] = str(d)[:200]
                 raise

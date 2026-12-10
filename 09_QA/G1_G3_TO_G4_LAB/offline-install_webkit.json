@@ -1,0 +1,45 @@
+{
+ "engine": "webkit",
+ "scenario": "offline-install",
+ "steps": [
+  {
+   "t": 2.1,
+   "step": "old generation running",
+   "handshake": {
+    "worker": "d57ae9bcaf96f8f59b1e653c4f4c975abe22b3d2224a57baa74a08431e4cafb1",
+    "client": "d57ae9bcaf96f8f59b1e653c4f4c975abe22b3d2224a57baa74a08431e4cafb1",
+    "via": "message"
+   },
+   "expected": "d57ae9bcaf96",
+   "prefetch": "ok"
+  },
+  {
+   "t": 3.6,
+   "step": "install in flight when the connection drops",
+   "state": {
+    "waiting": false,
+    "installing": true
+   }
+  },
+  {
+   "t": 9.6,
+   "step": "connection lost during install",
+   "state": {
+    "waiting": false,
+    "installing": false
+   },
+   "mode": "server-down"
+  },
+  {
+   "t": 9.9,
+   "step": "old generation works offline after the interrupted install"
+  },
+  {
+   "t": 10.7,
+   "step": "update installed and applied once online"
+  }
+ ],
+ "status": "PASS",
+ "physicalDevice": false,
+ "seconds": 11.2
+}

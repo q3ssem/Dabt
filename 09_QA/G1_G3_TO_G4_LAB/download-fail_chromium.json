@@ -1,0 +1,37 @@
+{
+ "engine": "chromium",
+ "scenario": "download-fail",
+ "steps": [
+  {
+   "t": 2.3,
+   "step": "old generation running",
+   "handshake": {
+    "worker": "d57ae9bcaf96f8f59b1e653c4f4c975abe22b3d2224a57baa74a08431e4cafb1",
+    "client": "d57ae9bcaf96f8f59b1e653c4f4c975abe22b3d2224a57baa74a08431e4cafb1",
+    "via": "message"
+   },
+   "expected": "d57ae9bcaf96",
+   "prefetch": "ok"
+  },
+  {
+   "t": 2.3,
+   "step": "fault injected",
+   "file": "GENERATION_MANIFEST.json"
+  },
+  {
+   "t": 10.4,
+   "step": "install failed closed; running generation intact",
+   "waiting": {
+    "waiting": false,
+    "installing": false
+   }
+  },
+  {
+   "t": 12.6,
+   "step": "update installed after recovery and applied"
+  }
+ ],
+ "status": "PASS",
+ "physicalDevice": false,
+ "seconds": 13.0
+}

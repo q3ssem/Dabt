@@ -1,0 +1,38 @@
+{
+ "engine": "chromium",
+ "scenario": "midplay",
+ "steps": [
+  {
+   "t": 1.6,
+   "step": "old generation running",
+   "handshake": {
+    "worker": "d57ae9bcaf96f8f59b1e653c4f4c975abe22b3d2224a57baa74a08431e4cafb1",
+    "client": "d57ae9bcaf96f8f59b1e653c4f4c975abe22b3d2224a57baa74a08431e4cafb1",
+    "via": "message"
+   },
+   "expected": "d57ae9bcaf96",
+   "prefetch": "ok"
+  },
+  {
+   "t": 4.3,
+   "step": "play session continued on the old generation while the new one waited",
+   "handshake": {
+    "worker": "d57ae9bcaf96f8f59b1e653c4f4c975abe22b3d2224a57baa74a08431e4cafb1",
+    "client": "d57ae9bcaf96f8f59b1e653c4f4c975abe22b3d2224a57baa74a08431e4cafb1",
+    "via": "message"
+   }
+  },
+  {
+   "t": 5.9,
+   "step": "new generation applied from settings; save preserved; puzzle opens",
+   "handshake": {
+    "worker": "6e7d19b9a9280e34921e278f29e614d8494f13d81907a137cb97af151bb5ea9c",
+    "client": "6e7d19b9a9280e34921e278f29e614d8494f13d81907a137cb97af151bb5ea9c",
+    "via": "message"
+   }
+  }
+ ],
+ "status": "PASS",
+ "physicalDevice": false,
+ "seconds": 6.2
+}

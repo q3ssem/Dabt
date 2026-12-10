@@ -1,0 +1,33 @@
+{
+ "engine": "chromium",
+ "scenario": "restart",
+ "steps": [
+  {
+   "t": 5.8,
+   "step": "old generation running",
+   "handshake": {
+    "worker": "d57ae9bcaf96f8f59b1e653c4f4c975abe22b3d2224a57baa74a08431e4cafb1",
+    "client": "d57ae9bcaf96f8f59b1e653c4f4c975abe22b3d2224a57baa74a08431e4cafb1",
+    "via": "message"
+   },
+   "expected": "d57ae9bcaf96",
+   "prefetch": "ok"
+  },
+  {
+   "t": 8.2,
+   "step": "workers terminated: window still bound to its generation and served it",
+   "handshake": {
+    "worker": "d57ae9bcaf96f8f59b1e653c4f4c975abe22b3d2224a57baa74a08431e4cafb1",
+    "client": "d57ae9bcaf96f8f59b1e653c4f4c975abe22b3d2224a57baa74a08431e4cafb1",
+    "via": "message"
+   }
+  },
+  {
+   "t": 9.8,
+   "step": "update applied after restart"
+  }
+ ],
+ "status": "PASS",
+ "physicalDevice": false,
+ "seconds": 10.2
+}
