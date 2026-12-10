@@ -1,0 +1,72 @@
+{
+  "commit": "3041930a8f754032cf9ee0c273cfe52ff843e91c",
+  "scope": "R13 public catalog arrival and local navigation",
+  "viewport": [
+    430,
+    932
+  ],
+  "environment": "Linux browser emulation, static deploy output with materialized aliases; full verified install followed by server shutdown and offline navigation.",
+  "precache": 77,
+  "fullFiles": 3096,
+  "engines": [
+    {
+      "engine": "webkit",
+      "quotaOverride": false,
+      "download": 3096,
+      "offlineWorlds": [
+        {
+          "world": "library",
+          "localNavigationMs": 391,
+          "motionEvents": 1
+        },
+        {
+          "world": "sea",
+          "localNavigationMs": 356,
+          "motionEvents": 1
+        },
+        {
+          "world": "brain",
+          "localNavigationMs": 355,
+          "motionEvents": 1
+        },
+        {
+          "world": "athran",
+          "localNavigationMs": 375,
+          "motionEvents": 1
+        }
+      ],
+      "reducedMotion": true
+    },
+    {
+      "engine": "chromium",
+      "quotaOverride": true,
+      "download": 3096,
+      "offlineWorlds": [
+        {
+          "world": "library",
+          "localNavigationMs": 332,
+          "motionEvents": 1
+        },
+        {
+          "world": "sea",
+          "localNavigationMs": 332,
+          "motionEvents": 1
+        },
+        {
+          "world": "brain",
+          "localNavigationMs": 367,
+          "motionEvents": 1
+        },
+        {
+          "world": "athran",
+          "localNavigationMs": 321,
+          "motionEvents": 1
+        }
+      ],
+      "reducedMotion": true
+    }
+  ],
+  "limits": "Click-to-visible catalog timings, not engine launch time, physical iPhone benchmark or measured GPU acceleration; no comparative baseline.",
+  "releaseGate": "6/6 PASS",
+  "generationUnitCases": "22 PASS"
+}
