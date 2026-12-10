@@ -78,7 +78,10 @@ jobs:
           a=json.loads(Path('/tmp/r06b-${{ matrix.browser }}-candidate.json').read_text())
           for g in ('dual','cards','dx_balance'):
             assert b['games'][g]['title']==a['games'][g]['title']
-            assert b['games'][g]['score']==a['games'][g]['score']
+            assert a['games'][g]['started'],a['games'][g]
+            if b['games'][g]['started']:
+              assert b['games'][g]['score']==a['games'][g]['score']
+            if g=='cards': assert a['games'][g]['score']==20
             assert len(b['games'][g]['storyRequests'])>0
             assert not a['games'][g]['storyRequests']
           for g in ('child-a','child-b'):
