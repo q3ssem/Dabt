@@ -1580,13 +1580,7 @@ const RID_PER=8;
 const pzHook=o=>{if(window.__test)window.__test.pz=o};
 function ridUnlocked(ch){if(ch===0)return true;const p=pzState();let n=0;for(let i=(ch-1)*RID_PER;i<ch*RID_PER;i++)if(p.rid[i])n++;return n>=5}
 function ridNext(){const p=pzState();for(let i=0;i<RIDDLES.length;i++)if(!p.rid[i]&&ridUnlocked(Math.floor(i/RID_PER)))return i;return rnd(RIDDLES.length)}
-function runRiddle(){return pzPlay('pz_rid',api=>{
-  const i=RUN&&RUN.rid!=null?RUN.rid:RUN&&RUN.daily?seeded(+dayKey().replace(/-/g,''))()*RIDDLES.length|0:ridNext(),[q,a,wr,hs,ex]=RIDDLES[i],ch=Math.floor(i/RID_PER);
-  const opts=shuffle([a,...wr]);later(()=>artFill($('#stage')),0);
-  api.body.innerHTML=`<div class="ridhead"><span class="badge">الفصل ${ch+1}: ${RID_CH[ch]}</span><span class="eyebrow">لغز رقم <b class="num">${i+1}</b></span></div><div class="ridbanner">${artImg('ch'+ch)}</div><div class="ridq page">${q}</div><div class="ridopts">${opts.map((o,k)=>`<button class="opt ridopt" data-k="${k}">${o}</button>`).join('')}</div>`;
-  api.body.querySelectorAll('.ridopt').forEach(b=>b.onclick=()=>{if(api.ended||b.disabled)return;const o=opts[+b.dataset.k];
-    if(o===a){b.classList.add('ok');pzState().rid[i]=1;api.win(`<b>الحل:</b> ${ex}`)}else{b.classList.add('no');b.disabled=true;api.wrong();api.msg('ليس هذا… فكّر مرة ثانية')}});
-  return{hint:n=>hs[n-1],reveal:()=>`<b>الجواب:</b> ${a}. ${ex}`}})}
+
 
 /* ---------- 2. river crossing (state-space search, solved by BFS) ---------- */
 const RV={wolf:'🐺',sheep:'🐑',grass:'🌿',cat:'🐱',mouse:'🐭',cheese:'🧀',dog:'🐕',hen:'🐔',corn:'🌽',fox:'🦊'};
@@ -1601,37 +1595,7 @@ function rvMake(lv){const n=[3,4,4,5,5,6,6][lv-1],cap=[1,2,1,2,2,2,3][lv-1];
   let best=null;for(let t=0;t<80;t++){const it=shuffle(Object.keys(RV)).slice(0,n),conf=RV_EAT.filter(([a,b])=>it.includes(a)&&it.includes(b)).map(([a,b])=>[it.indexOf(a),it.indexOf(b)]);
     if(conf.length<Math.min(n-1,2+lv/3|0))continue;const p=rvPath(n,cap,conf,0);if(!p)continue;const d=p.length-1;if(d<=2*n-1&&cap>1&&t<60)continue;if(!best||d>best.min)best={it,cap,conf,min:d}}
   return best||rvMake(1)}
-function runRiver(){return pzPlay('pz_river',api=>{
-  const P=rvMake(api.lv),n=P.it.length,F=1<<n,goal=(1<<(n+1))-1;let s=0,boat=new Set(),moves=0,busy=false;const D=RV_DECOR;
-  api.body.innerHTML=`<div class="rvrules">${P.conf.map(([a,b])=>`<span><i class="mini">${BEAST[P.it[a]]}</i> يأكل <i class="mini">${BEAST[P.it[b]]}</i></span>`).join('')}<span>القارب: المزارع + ${P.cap===1?'واحد':P.cap===2?'اثنان':'ثلاثة'}</span></div>
-   <div class="rv3 ltr" id="rv3"><div class="rvsky"><i class="rvsun">${D.sun}</i><i class="rvcl c1">${D.cloud}</i><i class="rvcl c2">${D.cloud}</i><i class="rvbird b1">${D.bird}</i><i class="rvbird b2">${D.bird}</i></div>
-    <div class="rvland"><div class="rvbk dry"><i class="rvdec house">${D.house}</i><i class="rvdec cactus">${D.cactus}</i><i class="rvdec fence">${D.fence}</i><i class="rvpier l"></i><div class="rvslots" id="rvL"></div></div>
-     <div class="rvwater"><div class="rvflow"></div><i class="rvdec reeds rl">${D.reeds}</i><i class="rvdec reeds rr">${D.reeds}</i><i class="rvlily l1">${D.lily}</i><i class="rvlily l2">${D.lily}</i><i class="rvfish">${D.fish}</i>
-      <div class="rvboat3" id="rvB"><i class="rvwake"></i><div class="rvload" id="rvLd"></div><i class="rvoar o1">${D.oar}</i><div class="rvhullw">${D.hull}</div></div></div>
-     <div class="rvbk meadow"><i class="rvdec tree">${D.tree}</i><i class="rvbf f1">${D.bfly}</i><i class="rvbf f2">${D.bfly}</i><i class="rvpier r"></i><div class="rvslots" id="rvR"></div></div></div><div class="rvfx" id="rvfx"></div></div>
-   <button class="go-btn" id="rvgo">${D.boatI} اعبر النهر</button>`;
-  api.msg(`انقل الجميع إلى المرج الأخضر. لا تترك من يأكل الآخر بدون المزارع. أقل حل: <b class="num">${P.min}</b>`);
-  const fs=()=>s&F?1:0;
-  const snap=()=>{const m=new Map();api.body.querySelectorAll('.rvit[data-i]').forEach(e=>m.set(e.dataset.i,e.getBoundingClientRect()));return m};
-  const flip=prev=>api.body.querySelectorAll('.rvit[data-i]').forEach(e=>{const a=prev.get(e.dataset.i);if(!a)return;const b=e.getBoundingClientRect(),dx=a.left-b.left,dy=a.top-b.top;if(Math.abs(dx)+Math.abs(dy)<3)return;
-    e.classList.add('walk');e.animate([{transform:`translate(${dx}px,${dy}px)`},{transform:`translate(${dx*.45}px,${dy*.45-16}px)`,offset:.55},{transform:'translate(0,0)'}],{duration:560,easing:'ease-in-out'});setTimeout(()=>e.classList.remove('walk'),580)});
-  function draw(){const f=fs();['rvL','rvR'].forEach((idb,side)=>{$('#'+idb).innerHTML=P.it.map((k,i)=>(s>>i&1)===side&&!boat.has(i)?`<button class="rvit k-${k}" style="--d:-${(i*.53).toFixed(2)}s" data-i="${i}" ${side!==f?'disabled':''} aria-label="${RVN[k]}">${BEAST[k]}</button>`:'').join('')});
-    $('#rvB').classList.toggle('r',!!f);$('#rvLd').innerHTML=`<span class="rvf">${BEAST.farmer}</span>${[...boat].map(i=>`<button class="rvit inb k-${P.it[i]}" data-i="${i}" aria-label="${RVN[P.it[i]]}">${BEAST[P.it[i]]}</button>`).join('')}`;
-    $('#rvB').style.setProperty('--tilt',(boat.size*1.4)+'deg');api.body.querySelectorAll('.rvit').forEach(e=>e.onclick=()=>tap(+e.dataset.i))}
-  function tap(i){if(busy||api.ended)return;if(boat.has(i))boat.delete(i);else{if((s>>i&1)!==fs())return;if(boat.size>=P.cap){api.msg(`القارب يتسع للمزارع و${P.cap===1?'واحد فقط':P.cap===2?'اثنين فقط':'ثلاثة فقط'}`);sfx.bad();const b=$('#rvB');b.classList.remove('full');void b.offsetWidth;b.classList.add('full');return}boat.add(i)}
-    sfx.pop();const pr=snap();draw();flip(pr)}
-  function puff(x,y){const fx=$('#rvfx'),r=fx.getBoundingClientRect(),p=document.createElement('i');p.className='rvpuff';p.style.left=(x-r.left)+'px';p.style.top=(y-r.top)+'px';fx.appendChild(p);setTimeout(()=>p.remove(),900)}
-  function cross(){if(busy||api.ended)return;let m=0;boat.forEach(i=>m|=1<<i);const t=s^F^m;moves++;busy=true;const b=$('#rvB');b.classList.toggle('r');b.classList.add('sail');sfx.tick();tone(220,.5,'sine',.03);
-    later(()=>{const pr=snap();s=t;boat.clear();busy=false;b.classList.remove('sail');const f=fs(),eat=P.conf.find(([a,c])=>(s>>a&1)===(s>>c&1)&&(s>>a&1)!==f);draw();flip(pr);
-      if(eat){busy=true;later(()=>{const bank=$((s>>eat[0]&1)?'#rvR':'#rvL'),pa=bank.querySelector(`[data-i="${eat[0]}"]`),pb=bank.querySelector(`[data-i="${eat[1]}"]`);
-          if(pa&&pb){const A=pa.getBoundingClientRect(),B=pb.getBoundingClientRect();pa.animate([{transform:'none'},{transform:`translate(${(B.left-A.left)*.55}px,${B.top-A.top-26}px) rotate(-12deg)`,offset:.45},{transform:`translate(${B.left-A.left}px,${B.top-A.top}px) scale(1.15)`}],{duration:520,easing:'ease-in',fill:'forwards'});
-            later(()=>{pb.classList.add('eaten');puff(B.left+B.width/2,B.top+B.height/2)},480)}
-          api.msg(`${RVN[P.it[eat[0]]]} ${P.it[eat[0]]==='hen'?'أكلت':'أكل'} ${RVN[P.it[eat[1]]]}! نبدأ من جديد`);api.wrong();later(()=>{s=0;moves=0;busy=false;draw();api.msg(`حاول مرة ثانية. أقل حل: <b class="num">${P.min}</b>`)},1700)},600);return}
-      if(s===goal){$('#rv3').classList.add('party');api.win(`عبرت الجميع في ${arN(moves,AN.trip)}، وأقل حل ممكن ${arN(P.min,AN.trip)}.`)}else api.msg(`الرحلات: <b class="num">${moves}</b>`)},950)}
-  $('#rvgo').onclick=cross;draw();pzHook({P,tap,cross,s:()=>s});
-  return{hint:k=>{if(k===1)return`أقل عدد رحلات للحل ${arN(P.min,AN.trip)}، والرجوع يُحسب رحلة. أحيانًا لازم ترجع بأحدهم معك.`;const p=rvPath(n,P.cap,P.conf,s);if(!p||p.length<2)return'أنت قريب جدًا!';
-    const d=(p[0]^p[1])&(F-1),names=P.it.filter((_,i)=>d>>i&1).map(k=>RVN[k]);return`الخطوة التالية من وضعك الحالي: ${names.length?'اعبر ومعك '+names.join(' و'):'اعبر وحدك بدون أحد'}.`},
-   reveal:()=>`أقل حل كان ${arN(P.min,AN.trip)}.`}})}
+
 
 /* ---------- 3. rush hour (موقف السيارات) ---------- */
 function rhDecode(b){const m={};[...b].forEach((ch,i)=>{if(ch==='o'||ch==='x')return;(m[ch]=m[ch]||[]).push(i)});const ks=Object.keys(m).sort((a,b)=>a==='A'?-1:b==='A'?1:a<b?-1:1);
@@ -1694,7 +1658,7 @@ function rushEngine(api,P,onWin,presentation){const vs=P.vs.map(v=>({...v}));let
   api.msg(`أخرج السيارة الحمراء من البوابة اليمنى. اسحب السيارات (كل سيارة في اتجاهها فقط). أقل حل: <b class="num">${P.min}</b>`);
   return{hint:k=>{const p=rhSolve(vs,200000);if(k===1)return`الحل الأمثل يحتاج ${arN(P.min,AN.mv)}. ابدأ بالسيارات التي تسد طريق الحمراء، ثم اسأل: ما الذي يسد طريقها هي؟`;if(!p||!p.length)return'السيارة الحمراء طريقها مفتوح!';
     const[i,np]=p[0],v=vs[i],e=carEl(i);clearHint();e.classList.add('hint');return`حرّك السيارة المضيئة ${v.h?(np>v.c?'لليمين':'لليسار'):(np>v.r?'للأسفل':'للأعلى')}.`},moves:()=>moves}}
-function runRush(){return pzPlay('pz_rush',api=>{const P=rhMake(api.lv);return rushEngine(api,P,m=>api.win(`أخرجت السيارة في ${arN(m,AN.mv)}، والحل الأمثل ${arN(P.min,AN.mv)}.`))})}
+
 
 /* ---------- 4. code lock (Bulls & Cows clues, unique solution) ---------- */
 function lkFb(g,s){let b=0,c=0;for(let i=0;i<g.length;i++){if(g[i]===s[i])b++;else if(s.includes(g[i]))c++}return[b,c]}
@@ -1719,18 +1683,7 @@ function ppMake(lv){const[w,h]=PP_SZ[lv-1],N=w*h,sol=new Array(N).fill(0),src=Ma
   const cur=sol.map(m=>{let r=m;for(let k=rnd(4);k--;)r=ppRot(r);return r});if(cur.every((m,i)=>m===sol[i]))cur[0]=ppRot(cur[0])===sol[0]?ppRot(ppRot(cur[0])):ppRot(cur[0]);return{w,h,sol,cur,src}}
 function ppPowered(P){const{w,h,cur}=P,on=new Set([P.src]),q=[P.src],D=[[0,-1,1,4],[1,0,2,8],[0,1,4,1],[-1,0,8,2]];while(q.length){const c=q.shift(),x=c%w,y=c/w|0;for(const[dx,dy,a,b]of D){if(!(cur[c]&a))continue;const nx=x+dx,ny=y+dy;if(nx<0||ny<0||nx>=w||ny>=h)continue;const n=ny*w+nx;if(cur[n]&b&&!on.has(n)){on.add(n);q.push(n)}}}return on}
 function ppSolved(P){const{w,h,cur}=P;if(ppPowered(P).size!==w*h)return false;for(let c=0;c<w*h;c++){const x=c%w,y=c/w|0;for(const[dx,dy,a,b]of[[0,-1,1,4],[1,0,2,8],[0,1,4,1],[-1,0,8,2]]){if(!(cur[c]&a))continue;const nx=x+dx,ny=y+dy;if(nx<0||ny<0||nx>=w||ny>=h||!(cur[ny*w+nx]&b))return false}}return true}
-function runPipes(){return pzPlay('pz_pipe',api=>{
-  const P=ppMake(api.lv),lock=new Set(),deg=m=>[1,2,4,8].filter(b=>m&b).length,base=P.cur.slice(),turn=P.cur.map(()=>0);let taps=0;
-  const L={1:'M20 20V0',2:'M20 20H40',4:'M20 20V40',8:'M20 20H0'};
-  api.body.innerHTML=`<div class="ppg ltr" id="ppg" style="grid-template-columns:repeat(${P.w},1fr)">${base.map((m,i)=>{const p=[1,2,4,8].filter(b=>m&b).map(b=>L[b]).join(''),kind=i===P.src?'src':deg(P.sol[i])===1?'house':'';
-    return`<button class="ppc" data-i="${i}" aria-label="أنبوب"><svg viewBox="0 0 40 40"><g class="pprot"><path class="pp1" d="${p}"/><path class="pp2" d="${p}"/></g>${kind==='src'?'<circle cx="20" cy="20" r="11" fill="#3FD0E8" stroke="#2F2A24" stroke-width="2"/><path d="M20 13c4 5 5 7 5 9a5 5 0 0 1-10 0c0-2 1-4 5-9z" fill="#fff"/>':kind==='house'?'<g class="pphouse"><path d="M11 22l9-8 9 8v9H11z" stroke="#2F2A24" stroke-width="2" stroke-linejoin="round"/><rect x="17" y="24" width="6" height="7" fill="#2F2A24" opacity=".35"/></g>':''}</svg></button>`}).join('')}</div>`;
-  api.msg('اضغط القطع لتدويرها حتى يصل الماء إلى كل البيوت.');const cells=[...$('#ppg').children];
-  function draw(){const on=ppPowered(P);cells.forEach((b,i)=>{b.querySelector('.pprot').style.transform=`rotate(${turn[i]*90}deg)`;b.classList.toggle('on',on.has(i));b.classList.toggle('lock',lock.has(i))});
-    const homes=P.sol.filter((m,i)=>deg(m)===1&&i!==P.src).length,lit=P.sol.filter((m,i)=>deg(m)===1&&i!==P.src&&on.has(i)).length;api.msg(`البيوت التي وصلها الماء: <b class="num">${lit}</b> من <b class="num">${homes}</b>`)}
-  function rot(i){if(api.ended||lock.has(i))return;P.cur[i]=ppRot(P.cur[i]);turn[i]++;taps++;tone(500,.04);draw();if(ppSolved(P))api.win(`وصل الماء لكل البيوت بعد ${arN(taps,AN.press)}.`)}  cells.forEach((b,i)=>b.onclick=()=>rot(i));draw();pzHook({P,rot});
-  return{hint:k=>{if(k===1)return'ابدأ من الأطراف والزوايا: القطعة في الزاوية لها اتجاهات قليلة ممكنة، والبيت دائمًا نهاية طريق.';const bad=P.cur.map((m,i)=>i).filter(i=>!lock.has(i)&&P.cur[i]!==P.sol[i]),c=bad.length?pick(bad):-1;if(c<0)return null;
-    while(P.cur[c]!==P.sol[c]){P.cur[c]=ppRot(P.cur[c]);turn[c]++}lock.add(c);draw();if(ppSolved(P))api.win('اكتمل الماء.');return'ثبّتُّ لك قطعة في مكانها الصحيح (عليها إطار ذهبي).'},
-   reveal:()=>'المرة الجاية ابدأ من البيوت في الأطراف.'}})}
+
 
 /* ---------- 7. picross / nonogram (unique by line logic) ---------- */
 /* ---------- 8. logic grid (Einstein mini, brute-force unique) ---------- */
@@ -1751,16 +1704,7 @@ function lgText(c,P){const C=k=>LG_C[P.cats[k]];
   if(c.t==='pos')return`${LG_P[c.p]} ${C(c.k).v} ${C(c.k).it[c.v]}.`;const nv=k=>C(k).v==='من'?'ليس من':'لا '+C(k).v;if(c.t==='neg')return`${LG_P[c.p]} ${nv(c.k)} ${C(c.k).it[c.v]}.`;
   const who=(k,v)=>P.cats[k]===3?`الذي من ${C(k).it[v]}`:`الذي ${C(k).v} ${C(k).it[v]}`;
   return c.t==='lnk'?`${who(c.k1,c.v1)} ${C(c.k2).v} ${C(c.k2).it[c.v2]}.`:`${who(c.k1,c.v1)} ${nv(c.k2)} ${C(c.k2).it[c.v2]}.`}
-function runGrid(){return pzPlay('pz_grid',api=>{
-  const P=lgMake(api.lv),ans=[...Array(P.a)].map(()=>Array(P.n).fill(-1)),fixed=new Set();
-  api.body.innerHTML=`<ol class="lgclues">${P.clues.map(c=>`<li>${lgText(c,P)}</li>`).join('')}</ol><table class="lgt" id="lgt"></table><button class="go-btn" id="lgok">تحقق من الحل</button>`;
-  api.msg(`لكل شخص ${P.a>1?'شيء واحد من كل عمود':'شيء واحد'}، ولا يتكرر شيء. اضغط الخانة لتغيّرها.`);
-  function draw(){$('#lgt').innerHTML=`<tr><th></th>${P.cats.map(k=>`<th>${LG_C[k].n}</th>`).join('')}</tr>`+LG_P.slice(0,P.n).map((nm,p)=>`<tr><th>${nm}</th>${P.cats.map((k,ci)=>{const v=ans[ci][p];return`<td><button class="lgc${fixed.has(ci+'.'+p)?' fix':''}${v>=0?' set':''}" data-c="${ci}" data-p="${p}">${v>=0?`<span>${LG_C[k].ic[v]}</span>${LG_C[k].it[v]}`:'؟'}</button></td>`}).join('')}</tr>`).join('');
-    $('#lgt').querySelectorAll('.lgc').forEach(b=>b.onclick=()=>{const c=+b.dataset.c,p=+b.dataset.p;if(api.ended||fixed.has(c+'.'+p))return;ans[c][p]=ans[c][p]+1>=P.n?-1:ans[c][p]+1;tone(520,.04);draw()})}
-  $('#lgok').onclick=()=>{if(api.ended)return;if(ans.some(r=>r.includes(-1))){api.msg('أكمل كل الخانات أولًا');return}if(ans.every((r,c)=>r.every((v,p)=>v===P.sol[c][p])))api.win('حللت شبكة المنطق كاملة.');else{api.wrong();api.msg('فيه خطأ. ارجع للأدلة: كل دليل يجب أن يكون صحيحًا.')}};
-  draw();pzHook({P,ans,draw});
-  return{hint:k=>{if(k===1)return'ارسم في ذهنك جدول «نعم/لا»: كل دليل «لا» يشطب خانة، وإذا بقي خيار واحد في الصف فهو الجواب.';const c=[];ans.forEach((r,ci)=>r.forEach((v,p)=>{if(!fixed.has(ci+'.'+p)&&v!==P.sol[ci][p])c.push([ci,p])}));if(!c.length)return null;const[ci,p]=pick(c);ans[ci][p]=P.sol[ci][p];fixed.add(ci+'.'+p);draw();const C=LG_C[P.cats[ci]];return`${LG_P[p]} ${C.v} ${C.it[P.sol[ci][p]]} (ثبّتُّها لك).`},
-   reveal:()=>{P.sol.forEach((r,c)=>r.forEach((v,p)=>ans[c][p]=v));draw();return'هذا هو الحل الصحيح.'}}})}
+
 
 /* ---------- 9. balance scale (fake coin; the scale answers adversarially, so only real logic wins) ---------- */
 const SC_LV=[[3,'h',1],[9,'h',2],[4,'u',2],[27,'h',3],[9,'u',3],[12,'u',3],[13,'u',4]];
@@ -1768,19 +1712,11 @@ const SC_LV=[[3,'h',1],[9,'h',2],[4,'u',2],[27,'h',3],[9,'u',3],[12,'u',3],[13,'
 
 /* ---------- registry, icons ---------- */
 const PZ_GAMES=[
- {id:'pz_rid',maxLv:1,col:['#FFD45A','#FF8A3D'],name:'ألغاز القصة',lab:'Story riddles',why:'ألغاز منطقية قصيرة على طريقة البروفيسور لايتون: تدرّب الاستدلال وكسر الافتراضات الخاطئة.',how:['اقرأ اللغز بتمعّن: الفخ غالبًا في افتراض لم يقله اللغز.','عندك 3 تلميحات، وكل تلميح أو خطأ ينقص العملات.','كل فصل يُفتح بعد حل 5 ألغاز من الفصل السابق.'],run:runRiddle},
- {id:'pz_river',maxLv:7,col:['#3FD0E8','#2A7BFF'],name:'عبور النهر',lab:'River crossing',why:'لغز تخطيط كلاسيكي: يجبرك أن تفكر خطوات للأمام وأحيانًا ترجع للخلف لتتقدم.',how:['اختر من يركب القارب مع المزارع ثم اعبر.','لا تترك اثنين يأكل أحدهما الآخر بدون المزارع.','المستويات تزيد الركاب وتغيّر سعة القارب.'],run:runRiver},
- {id:'pz_rush',maxLv:8,col:['#FF4D6D','#FF8A3D'],name:'موقف السيارات',lab:'Rush Hour',why:'لغز التخطيط التسلسلي الشهير: كل حركة تفتح أو تسد طريقًا، فتدرب التفكير المتسلسل.',how:['أخرج السيارة الحمراء من الفتحة اليمنى.','اسحب كل سيارة في اتجاهها فقط.','الصعوبة = عدد حركات الحل الأمثل.'],run:runRush},
- {id:'pz_pipe',maxLv:8,col:['#5EE6C0','#3FD0E8'],name:'الأنابيب',lab:'Pipes',why:'لغز مكاني: تدوير القطع ذهنيًا وتتبع المسارات يدرّب التصور المكاني.',how:['اضغط القطعة لتدورها ربع لفة.','أوصل الماء من النبع إلى كل البيوت.','بدون أطراف مفتوحة.'],run:runPipes},
- {id:'pz_grid',maxLv:7,col:['#8BE36A','#3FBF6A'],name:'شبكة المنطق',lab:'Logic grid',why:'لغز «أينشتاين» المصغر: استنتاج متعدد الخطوات من أدلة «لا» و«نعم».',how:['اقرأ الأدلة كلها.','لكل شخص شيء واحد من كل عمود.','اضغط الخانة لتغيّرها ثم تحقق.'],run:runGrid}];
+ ];
 PZ_GAMES.forEach(g=>{Object.assign(g,{cat:'log',puz:1,hidden:1,noIndex:1,nocd:1,norm:m=>m});G.push(g);GM[g.id]=g});
 
 Object.assign(I,{
- pz_rid:'<svg viewBox="0 0 48 48" fill="#0A0E1C"><path d="M17 17a7 7 0 1 1 10 6.3c-2 1-3 2.4-3 4.7v2" fill="none" stroke="#0A0E1C" stroke-width="4.5" stroke-linecap="round"/><circle cx="24" cy="38" r="3"/><path d="M6 8h8M34 8h8M6 40h6M38 40h4" stroke="#0A0E1C" stroke-width="2.5" opacity=".4"/></svg>',
- pz_river:'<svg viewBox="0 0 48 48" fill="#0A0E1C"><path d="M4 30q5-4 10 0t10 0 10 0 10 0" fill="none" stroke="#0A0E1C" stroke-width="3" opacity=".45"/><path d="M10 26h28l-5 8H15z"/><path d="M24 26V10l9 9h-9" opacity=".7"/></svg>',
- pz_rush:'<svg viewBox="0 0 48 48" fill="#0A0E1C"><rect x="6" y="6" width="36" height="36" rx="5" fill="none" stroke="#0A0E1C" stroke-width="3" opacity=".35"/><rect x="10" y="20" width="18" height="8" rx="3"/><rect x="32" y="10" width="7" height="18" rx="3" opacity=".55"/><path d="M42 24h4" stroke="#0A0E1C" stroke-width="3"/></svg>',
- pz_pipe:'<svg viewBox="0 0 48 48" fill="none" stroke="#0A0E1C" stroke-width="6" stroke-linecap="round"><path d="M6 14h14v20h22"/><path d="M34 34V8" opacity=".5"/><circle cx="6" cy="14" r="2" fill="#0A0E1C"/></svg>',
- pz_grid:'<svg viewBox="0 0 48 48" fill="none" stroke="#0A0E1C" stroke-width="3"><rect x="6" y="6" width="36" height="36" rx="4"/><path d="M18 6v36M30 6v36M6 18h36M6 30h36" opacity=".45"/><path d="M9 12l3 3 4-6M21 24l3 3 4-6" stroke-width="3.5" stroke-linecap="round"/><path d="M33 33l6 6M39 33l-6 6" stroke-linecap="round"/></svg>'});
+ });
 
 /* ---------- puzzle city tab ---------- */
 const PZ_TYPES=['pz_river','pz_rush','pz_pipe','pz_grid'];
@@ -2127,92 +2063,28 @@ function api0Pad(step){document.querySelectorAll('.pzpad button').forEach(b=>b.o
 /* ---------- سودوكو الأشكال ---------- */
 const SDS=[['c','#FF5F7A'],['s','#3FD0E8'],['t','#8BE36A'],['d','#FFD45A'],['h','#B48CFF'],['x','#FF8A3D']];
 const sdIco=(v,sz=26)=>v<0?'':`<svg viewBox="-20 -20 40 40" width="${sz}" height="${sz}">${SHP[SDS[v][0]](0,0,14,SDS[v][1])}</svg>`;
-function runSudo(){return pzPlay('pz_sudo',api=>{
-  const P=sdMake(api.lv),n=P.n,[bh,bw]=sdBox(n),g=P.puz.slice(),giv=new Set(P.puz.map((v,i)=>v>=0?i:-1).filter(i=>i>=0)),lock=new Set();let sel=0;
-  api.body.innerHTML=`<div class="sdg ltr n${n}" id="sdg" style="--n:${n}"></div><div class="sdpal ltr" id="sdp"></div>`;api.msg(`كل شكل مرة واحدة في كل صف وعمود ومربع ${bh}×${bw}. اختر شكلًا ثم اضغط الخانة.`);
-  function dup(){const b=new Set();for(let i=0;i<n*n;i++){if(g[i]<0)continue;const r=i/n|0,c=i%n;for(let j=0;j<n*n;j++){if(j===i||g[j]!==g[i])continue;const r2=j/n|0,c2=j%n;if(r===r2||c===c2||(Math.floor(r/bh)===Math.floor(r2/bh)&&Math.floor(c/bw)===Math.floor(c2/bw)))b.add(i)}}return b}
-  function draw(){const d=dup();$('#sdg').innerHTML=gridBtns(n,n,i=>{const r=i/n|0,c=i%n;return`<button class="sdc${giv.has(i)?' giv':''}${lock.has(i)?' lock':''}${d.has(i)?' bad':''}${c%bw===bw-1&&c<n-1?' br':''}${r%bh===bh-1&&r<n-1?' bb':''}" data-i="${i}" aria-label="خانة">${sdIco(g[i])}</button>`});
-    $('#sdp').innerHTML=[...Array(n).keys()].map(v=>`<button class="sdpb${v===sel?' on':''}" data-v="${v}" aria-label="شكل">${sdIco(v,30)}</button>`).join('');
-    $('#sdg').querySelectorAll('.sdc').forEach(e=>e.onclick=()=>put(+e.dataset.i));$('#sdp').querySelectorAll('.sdpb').forEach(e=>e.onclick=()=>{sel=+e.dataset.v;draw()})}
-  function put(i,v=sel){if(api.ended||giv.has(i)||lock.has(i))return;g[i]=g[i]===v?-1:v;tone(560,.04);draw();if(g.every((x,k)=>x===P.sol[k]))api.win(`أكملت سودوكو ${n}×${n}.`)}
-  draw();pzHook({P,put});
-  return{hint:k=>{if(k===1)return'ابحث عن صف أو عمود أو مربع ينقصه شكل واحد أو اثنان، فهناك الجواب أسهل.';const c=[...Array(n*n).keys()].filter(i=>!giv.has(i)&&!lock.has(i)&&g[i]!==P.sol[i]);if(!c.length)return null;const i=pick(c);g[i]=P.sol[i];lock.add(i);draw();if(g.every((x,k)=>x===P.sol[k]))api.win('اكتمل السودوكو.');return'وضعت لك شكلًا صحيحًا (بإطار ذهبي).'},
-   reveal:()=>{P.sol.forEach((v,i)=>g[i]=v);draw();return'هذا هو الحل.'}}})}
+
 
 /* ---------- وصّل الألوان ---------- */
 const FCOL=['#FF5F7A','#3FD0E8','#8BE36A','#FFD45A','#B48CFF','#FF8A3D','#5EE6C0','#FF8FD1','#7DA2FF'];
-function runFlow(){return pzPlay('pz_flow',api=>{
-  const P=flMake(api.lv),n=P.n,K=P.ends.length,paths=P.ends.map(e=>[]),endOf=new Map();P.ends.forEach(([a,b],k)=>{endOf.set(a,k);endOf.set(b,k)});let cur=-1,drag=false;const lockK=new Set();
-  api.body.innerHTML=`<div class="flg ltr" id="flg" style="--n:${n}"></div>`;api.msg('وصّل كل نقطتين من نفس اللون، واملأ اللوحة كلها. اسحب بإصبعك أو اضغط خانة بعد خانة.');
-  const owner=c=>paths.findIndex(p=>p.includes(c));const adj=(a,b)=>Math.abs(a%n-b%n)+Math.abs((a/n|0)-(b/n|0))===1;
-  const done=k=>{const p=paths[k];return p.length>1&&endOf.get(p[0])===k&&endOf.get(p[p.length-1])===k&&p[0]!==p[p.length-1]};
-  function start(c){const e=endOf.get(c),o=owner(c);if(e!=null){if(lockK.has(e))return false;cur=e;paths[e]=[c];return true}if(o>=0&&!lockK.has(o)){cur=o;paths[o]=paths[o].slice(0,paths[o].indexOf(c)+1);return true}return false}
-  function touch(c){if(cur<0)return;const p=paths[cur],last=p[p.length-1];if(c===last)return;const at=p.indexOf(c);if(at>=0){paths[cur]=p.slice(0,at+1);return draw()}if(!adj(last,c)||done(cur))return;const e=endOf.get(c);if(e!=null&&e!==cur)return;const o=owner(c);if(o>=0&&o!==cur){if(lockK.has(o))return;paths[o]=paths[o].slice(0,paths[o].indexOf(c))}p.push(c);tone(400+cur*40,.03);draw()}
-  function draw(){const cellCol=new Map();paths.forEach((p,k)=>p.forEach(c=>cellCol.set(c,k)));
-    $('#flg').innerHTML=gridBtns(n,n,i=>{const k=cellCol.get(i),e=endOf.get(i);return`<button class="flc${e!=null?' end':''}" data-i="${i}" style="${k!=null?`--fc:${FCOL[k]}`:''}" aria-label="خانة">${e!=null?`<b style="background:${FCOL[e]}"></b>`:k!=null?'<i></i>':''}</button>`});
-    const lines=paths.map((p,k)=>p.length>1?`<polyline points="${p.map(c=>`${(c%n+.5)*100/n},${((c/n|0)+.5)*100/n}`).join(' ')}" stroke="${FCOL[k]}" fill="none" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:${Math.round(260/n)/10}px" vector-effect="non-scaling-stroke"/>`:'').join('');
-    $('#flg').insertAdjacentHTML('beforeend',`<svg class="flsvg" viewBox="0 0 100 100" preserveAspectRatio="none">${lines}</svg>`);check()}
-  function check(){if(api.ended)return;const all=paths.reduce((a,p)=>a+p.length,0);if(all===n*n&&paths.every((_,k)=>done(k)))api.win(`وصّلت ${K} ألوان وملأت اللوحة.`)}
-  const G=$('#flg');const cellAt=e=>{const el=document.elementFromPoint(e.clientX,e.clientY),b=el&&el.closest&&el.closest('.flc');return b&&G.contains(b)?+b.dataset.i:null};
-  G.addEventListener('pointerdown',e=>{const c=cellAt(e);if(c==null||api.ended)return;e.preventDefault();if(start(c)){drag=true;draw()}else if(cur>=0)touch(c)});
-  G.addEventListener('pointermove',e=>{if(!drag)return;const c=cellAt(e);if(c!=null)touch(c)});
-  const up=()=>{drag=false};document.addEventListener('pointerup',up);cleanup.push(()=>document.removeEventListener('pointerup',up));
-  G.addEventListener('click',e=>{if(e.detail!==0)return;const b=e.target.closest('.flc');if(!b)return;const c=+b.dataset.i;if(endOf.has(c)||owner(c)>=0&&owner(c)!==cur){start(c);draw()}else touch(c)});
-  draw();pzHook({P,paths,start,touch,draw});
-  return{hint:k=>{if(k===1)return'ابدأ بالألوان التي نقاطها على الحواف أو قريبة من بعض، والأطول اتركه للأخير.';const c=[...Array(K).keys()].filter(k=>!done(k)||paths[k].join()!==P.segs[k].join()).filter(k=>!lockK.has(k));if(!c.length)return null;const kk=pick(c);paths.forEach((p,j)=>{if(j!==kk)paths[j]=p.filter(x=>!P.segs[kk].includes(x))});paths[kk]=P.segs[kk].slice();lockK.add(kk);draw();return'رسمت لك لونًا كاملًا في مكانه الصحيح.'},
-   reveal:()=>{P.segs.forEach((s,k)=>paths[k]=s.slice());draw();return'هذا أحد الحلول.'}}})}
+
 
 /* ---------- الصورة المنزلقة ---------- */
 /* ---------- تانغرام المربعات ---------- */
-function runTangram(){return pzPlay('pz_tan',api=>{
-  const P=tgMake(api.lv),n=P.n,R=new Set(P.reg),pcs=P.pieces.map((p,i)=>({i,shape:shuffle([p.shape,tgRot(p.shape),tgRot(tgRot(p.shape)),tgFlip(p.shape)])[0],at:null,lock:false}));let sel=0;
-  api.body.innerHTML=`<div class="tgb ltr" id="tgb" style="--n:${n}"></div><div class="row tgctl"><button class="pzgive" id="tgr">↻ تدوير</button><button class="pzgive" id="tgf">⇋ قلب</button></div><div class="tgtray ltr" id="tgt"></div>`;
-  api.msg('غطِّ الشكل المنقّط كله بالقطع. اختر قطعة، دوّرها، ثم اضغط الخانة التي تبدأ عندها النقطة.');
-  const cellsOf=p=>p.at==null?[]:p.shape.map(([x,y])=>[x+p.at[0]-p.shape[0][0],y+p.at[1]-p.shape[0][1]]);
-  const occ=()=>{const m=new Map();pcs.forEach(p=>cellsOf(p).forEach(([x,y])=>m.set(y*n+x,p.i)));return m};
-  function draw(){const o=occ();$('#tgb').innerHTML=gridBtns(n,n,i=>{const k=o.get(i);return`<button class="tgc${R.has(i)?' reg':''}${k!=null?' on':''}${k!=null&&pcs[k].lock?' lock':''}" data-i="${i}" style="${k!=null?`--pc:${QCOL[k%QCOL.length]}`:''}" aria-label="خانة"></button>`});
-    $('#tgt').innerHTML=pcs.map(p=>{if(p.at!=null)return'';const w=Math.max(...p.shape.map(c=>c[0]))+1,h=Math.max(...p.shape.map(c=>c[1]))+1,S=new Set(p.shape.map(([x,y])=>y*w+x));return`<button class="tgp${p.i===sel?' on':''}" data-p="${p.i}" style="--w:${w};--pc:${QCOL[p.i%QCOL.length]}" aria-label="قطعة">${[...Array(w*h)].map((_,k)=>`<i class="${S.has(k)?'f':''}${k===p.shape[0][1]*w+p.shape[0][0]?' a':''}"></i>`).join('')}</button>`}).join('');
-    $('#tgb').querySelectorAll('.tgc').forEach(e=>e.onclick=()=>tap(+e.dataset.i));$('#tgt').querySelectorAll('.tgp').forEach(e=>e.onclick=()=>{sel=+e.dataset.p;tone(600,.03);draw()})}
-  function tap(i){if(api.ended)return;const o=occ();if(o.has(i)){const p=pcs[o.get(i)];if(p.lock)return;p.at=null;sel=p.i;draw();return}const p=pcs[sel];if(!p||p.at!=null)return;p.at=[i%n,i/n|0];const cs=cellsOf(p);if(cs.some(([x,y])=>!inb(x,y,n,n)||!R.has(y*n+x)||o.has(y*n+x))){p.at=null;sfx.bad();api.msg('القطعة لا تدخل هنا. جرّب تدويرها أو مكانًا آخر.');return}
-    tone(480,.06,'triangle');const nx=pcs.find(q=>q.at==null);if(nx)sel=nx.i;draw();if(pcs.every(q=>q.at!=null))api.win(`ركّبت الشكل بـ ${pcs.length} قطع.`)}
-  $('#tgr').onclick=()=>{const p=pcs[sel];if(p&&p.at==null){p.shape=tgRot(p.shape);draw()}};$('#tgf').onclick=()=>{const p=pcs[sel];if(p&&p.at==null){p.shape=tgFlip(p.shape);draw()}};
-  draw();pzHook({P,pcs,tap,draw});
-  return{hint:k=>{if(k===1)return'ابدأ بالأطراف الضيقة من الشكل: قطع قليلة فقط تدخلها.';const c=pcs.filter(p=>!p.lock);if(!c.length)return null;const p=pick(c),o=occ();pcs.forEach(q=>{if(q!==p&&!q.lock&&cellsOf(q).some(([x,y])=>P.pieces[p.i].sol.includes(y*n+x)))q.at=null});const sol=P.pieces[p.i].sol.map(c=>[c%n,c/n|0]);p.shape=tgNorm(sol);p.at=[p.shape[0][0]+Math.min(...sol.map(c=>c[0])),p.shape[0][1]+Math.min(...sol.map(c=>c[1]))];p.lock=true;draw();if(pcs.every(q=>q.at!=null))api.win('اكتمل الشكل.');return'ثبّتُّ لك قطعة في مكانها الصحيح.'},
-   reveal:()=>'جرّب المرة الجاية البدء من الزوايا.'}})}
+
 
 /* ---------- الخيام والأشجار ---------- */
-function runTents(){return pzPlay('pz_tent',api=>{
-  const P=tnMake(api.lv),n=P.n,T=new Set(P.trees),S=new Set(P.sol),st=Array(n*n).fill(0),lock=new Set();
-  api.body.innerHTML=`<div class="tnw ltr" id="tnw" style="--n:${n}"><div class="tnclue top">${P.cols.map((v,j)=>`<b data-c="${j}">${v}</b>`).join('')}</div><div class="tnmid"><div class="tnclue side">${P.rows.map((v,r)=>`<b data-r="${r}">${v}</b>`).join('')}</div><div class="tng2" id="tng" style="--n:${n}">${[...Array(n*n).keys()].map(i=>T.has(i)?`<span class="tnc2 tree" style="--d:-${(i*.53)%3}s">${SPR.tree2}</span>`:`<button class="tnc2" data-i="${i}" aria-label="خانة"></button>`).join('')}</div></div><div class="tnfx" id="tnfx"></div></div>`;
-  api.msg('ضع خيمة بجانب كل شجرة (فوق أو تحت أو جانب). الخيام لا تتلامس ولو قطريًا، والأرقام عدد الخيام في كل صف وعمود. اضغط مرة للعشب ومرتين للخيمة.');
-  const cnt=(a,i)=>[...Array(n).keys()].filter(j=>st[a?j*n+i:i*n+j]===2).length;
-  function cell(i,anim){const b=$(`#tng [data-i="${i}"]`);if(!b)return;b.className='tnc2'+(st[i]===2?' tent':st[i]===1?' grass':'')+(lock.has(i)?' lock':'')+(anim?' anim':'');b.innerHTML=st[i]===2?SPR.tent2:st[i]===1?SPR.tuft:''}
-  function marks(){const tent=new Set(st.map((v,i)=>v===2?i:-1).filter(i=>i>=0));$('#tng').querySelectorAll('button.tnc2').forEach(b=>{const c=+b.dataset.i,x=c%n,y=c/n|0;let bad=false;if(tent.has(c))for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++)if((dx||dy)&&inb(x+dx,y+dy,n,n)&&tent.has((y+dy)*n+x+dx))bad=true;b.classList.toggle('bad',bad)});
-    $('#tnw').querySelectorAll('.tnclue.top b').forEach(e=>{const j=+e.dataset.c,k=cnt(1,j),was=e.classList.contains('done');e.classList.toggle('done',k===P.cols[j]);e.classList.toggle('over',k>P.cols[j]);if(!was&&k===P.cols[j]&&P.cols[j])pop(e)});
-    $('#tnw').querySelectorAll('.tnclue.side b').forEach(e=>{const r=+e.dataset.r,k=cnt(0,r),was=e.classList.contains('done');e.classList.toggle('done',k===P.rows[r]);e.classList.toggle('over',k>P.rows[r]);if(!was&&k===P.rows[r]&&P.rows[r])pop(e)})}
-  const pop=e=>{e.classList.remove('pop');void e.offsetWidth;e.classList.add('pop')};
-  const won=()=>{const tent=st.map((v,k)=>v===2?k:-1).filter(k=>k>=0);return tent.length===S.size&&tent.every(k=>S.has(k))};
-  function finish(){const fx=$('#tnfx');fx.innerHTML=[...Array(18)].map((_,k)=>`<i style="left:${Math.random()*100}%;top:${Math.random()*100}%;animation-delay:${(k*.13).toFixed(2)}s"></i>`).join('');$('#tnw').classList.add('night');api.win(`نصبت ${S.size} خيمة في أماكنها.`)}
-  function tap(i){if(api.ended||lock.has(i))return;st[i]=(st[i]+1)%3;tone(st[i]===2?520:340,.06,st[i]===2?'triangle':'sine');cell(i,true);marks();if(won())finish()}
-  $('#tng').querySelectorAll('button.tnc2').forEach(b=>b.onclick=()=>tap(+b.dataset.i));marks();pzHook({P,tap,st});
-  return{hint:k=>{if(k===1)return'الصف أو العمود الذي رقمه 0 كله عشب. والشجرة التي لها جار واحد فاضي فقط، خيمتها هناك.';const c=P.sol.filter(i=>st[i]!==2);if(!c.length)return null;const i=pick(c);st[i]=2;lock.add(i);cell(i,true);marks();if(won())finish();return'نصبت لك خيمة صحيحة (بإطار ذهبي).'},
-   reveal:()=>{st.fill(0);P.sol.forEach(i=>st[i]=2);for(let i=0;i<n*n;i++)if(!T.has(i))cell(i);marks();return'هذا هو الحل.'}}})}
+
 
 /* ---------- أنوار القصر ---------- */
 /* ---------- registry ---------- */
 const PZ_NEW=[
- {id:'pz_sudo',maxLv:8,col:['#9EC5F0','#3F7CC0'],name:'سودوكو الأشكال',lab:'Shape sudoku',why:'استنتاج السودوكو كاملًا لكن بأشكال وألوان بدل الأرقام.',how:['اختر شكلًا من الأسفل.','اضغط الخانة لتضعه.','لا يتكرر شكل في صف أو عمود أو مربع.'],run:runSudo},
- {id:'pz_flow',maxLv:8,col:['#5EE6C0','#3FD0E8'],name:'وصّل الألوان',lab:'Flow',why:'تخطيط مسارات متعددة تتنافس على نفس المساحة.',how:['وصّل كل نقطتين بنفس اللون.','الخطوط لا تتقاطع.','املأ اللوحة كلها.'],run:runFlow},
- {id:'pz_tan',maxLv:8,col:['#B5DE9B','#5E9550'],name:'تانغرام المربعات',lab:'Block tangram',why:'تدوير القطع وقلبها ذهنيًا لتملأ شكلًا: تصوّر مكاني مباشر.',how:['اختر قطعة ودوّرها أو اقلبها.','اضغط الخانة التي تبدأ عندها النقطة.','غطِّ الشكل كله.'],run:runTangram},
- {id:'pz_tent',maxLv:8,col:['#97D9CF','#5E9550'],name:'الخيام والأشجار',lab:'Tents',why:'منطق شبكي بقواعد بسيطة واستنتاجات متسلسلة.',how:['خيمة بجانب كل شجرة.','الخيام لا تتلامس.','الأرقام عدد الخيام في الصف والعمود.'],run:runTents}];
+ ];
 PZ_NEW.forEach(g=>{Object.assign(g,{cat:'log',puz:1,hidden:1,noIndex:1,nocd:1,norm:m=>m});G.push(g);GM[g.id]=g});
 PZ_TYPES.splice(PZ_TYPES.length,0,...PZ_NEW.map(g=>g.id));
 
 Object.assign(I,{
- pz_sudo:'<svg viewBox="0 0 48 48" fill="#0A0E1C"><path d="M6 6h36v36H6z" fill="none" stroke="#0A0E1C" stroke-width="3"/><path d="M24 6v36M6 24h36" stroke="#0A0E1C" stroke-width="2.5"/><circle cx="15" cy="15" r="5"/><rect x="28" y="28" width="10" height="10"/><path d="M33 10l5 9h-10z"/></svg>',
- pz_flow:'<svg viewBox="0 0 48 48" fill="none" stroke="#0A0E1C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 38V18h20v-8"/><circle cx="10" cy="38" r="4" fill="#0A0E1C"/><circle cx="30" cy="10" r="4" fill="#0A0E1C"/><path d="M38 38V26" opacity=".5"/></svg>',
- pz_tan:'<svg viewBox="0 0 48 48" fill="#0A0E1C"><path d="M6 6h24v12H18v12H6z"/><path d="M32 6h10v24H32z" opacity=".55"/><path d="M6 32h36v10H6z" opacity=".8"/></svg>',
- pz_tent:'<svg viewBox="0 0 48 48" fill="#0A0E1C"><path d="M4 40L18 14l14 26z"/><circle cx="38" cy="18" r="7" opacity=".6"/><rect x="36" y="24" width="4" height="16" opacity=".6"/></svg>'});
+ });
 
 /* ================= v23: hand-drawn look + drawn chapter maps ================= */
 const applyLook=()=>{const l=S.st.look||'classic',r=document.documentElement;if(S.st.skbg)r.dataset.skbg=S.st.skbg;else delete r.dataset.skbg;if(l!=='sketch'){delete r.dataset.look;return}r.dataset.look='sketch';if(!document.getElementById('skfonts')){const k=document.createElement('link');k.id='skfonts';k.rel='stylesheet';k.href='https://fonts.googleapis.com/css2?family=Lemonada:wght@400;600;700&family=Reem+Kufi+Fun:wght@500;700&display=swap';document.head.appendChild(k)}};
@@ -2285,34 +2157,7 @@ function artBrush(ctx,R){
   return B}
 
 const ART_FN={
- pz_rid:B=>{B.sky('#E9D3A8','#F4E6C8');B.wc(B.rect(-10,190,440,120),ARTC.wood,{a:.22});B.lamp(330,70,1.3);B.ink([[330,0],[330,44]],{w:1});
-   B.wc([[80,200],[210,185],[210,262],[80,270]],ARTC.white,{a:.5});B.wc([[210,185],[340,200],[340,270],[210,262]],ARTC.white,{a:.45});B.ink([[80,200],[210,185],[340,200],[340,270],[210,262],[80,270],[80,200]],{w:1.4});B.ink([[210,185],[210,262]],{w:1.1});
-   for(let i=0;i<5;i++){B.ink([[95,212+i*11],[195,200+i*11]],{w:.8,a:.35});B.ink([[225,200+i*11],[325,212+i*11]],{w:.8,a:.35})}
-   B.wc(B.ell(150,120,34,34),ARTC.sky,{a:.15});B.ink(B.ell(150,120,34,34,24),{close:true,w:3});B.ink([[175,145],[215,180]],{w:6,a:.8});B.ctx.save();B.ctx.globalAlpha=.75;B.ctx.fillStyle=ARTC.red;B.ctx.font='bold 46px serif';B.ctx.fillText('؟',138,136);B.ctx.restore()},
- pz_river:B=>{B.sky('#BFD9EE','#F3E7CF');B.sun(330,55,22);B.hills(150,ARTC.sage,24);B.water(165,250);B.wc(B.rect(-10,240,440,70),ARTC.sand,{a:.25});
-   B.wc([[150,215],[270,215],[255,238],[165,238]],ARTC.wood,{a:.3});B.ink([[150,215],[270,215],[255,238],[165,238],[150,215]],{w:1.5});B.figure(185,214,1.1,ARTC.indigo);B.ink([[205,200],[245,245]],{w:2,a:.7});
-   B.wc(B.ell(230,205,14,10),ARTC.white,{a:.5});B.wc(B.ell(244,199,5,5),'#5A4A40',{a:.4});B.ink(B.ell(230,205,14,10,14),{close:true,w:1,a:.5});
-   B.wc([[40,262],[70,250],[95,262]],ARTC.stone,{a:.3});B.tree(370,262,1.1);B.wc(B.ell(60,265,26,8),ARTC.moss,{a:.15});B.frame()},
- pz_rush:B=>{B.bg(ARTC.stone,.18);for(let i=1;i<6;i++)B.ink([[i*70,10],[i*70,290]],{w:1,a:.3});B.ink([[10,150],[410,150]],{w:1.4,a:.35});
-   [[20,120,110,46,ARTC.red],[150,30,46,110,ARTC.sky],[220,170,46,110,ARTC.ochre],[290,40,110,46,ARTC.sage],[300,200,46,80,ARTC.plum],[80,200,110,46,ARTC.teal],[230,95,110,46,ARTC.rose]].forEach(c=>B.car(...c));
-   B.wc(B.rect(400,118,20,50),ARTC.red,{a:.25,amp:2});B.frame()},
- pz_pipe:B=>{B.sky('#CFE3EC','#F2EAD6');B.hills(210,ARTC.sage,18);B.wc(B.rect(50,60,40,60),ARTC.stone,{a:.3});B.wc(B.ell(70,58,30,14),ARTC.teal,{a:.3});B.ink([[40,120],[40,60],[100,60],[100,120]],{w:1.3});
-   const p=[[70,120],[70,170],[200,170],[200,230],[330,230]],q=[[200,170],[330,170],[330,140]];B.ink(p,{w:9,a:.45});B.ink(q,{w:9,a:.45});B.ctx.save();B.ctx.globalAlpha=.6;B.ctx.strokeStyle=ARTC.sky;B.ctx.lineWidth=5;B.ctx.beginPath();p.forEach(([x,y],i)=>i?B.ctx.lineTo(x,y):B.ctx.moveTo(x,y));B.ctx.stroke();B.ctx.beginPath();q.forEach(([x,y],i)=>i?B.ctx.lineTo(x,y):B.ctx.moveTo(x,y));B.ctx.stroke();B.ctx.restore();
-   B.house(330,138,.9);B.house(355,262,.9,ARTC.ochre);B.frame()},
- pz_grid:B=>{B.bg(ARTC.wood,.2);B.wc([[60,30],[360,40],[350,280],[70,270]],ARTC.white,{a:.55});B.ink([[60,30],[360,40],[350,280],[70,270]],{close:true,w:1.5});
-   for(let i=1;i<5;i++){B.ink([[60+i*58,32+i*2],[70+i*56,270+i*2]],{w:.9,a:.4});B.ink([[62+i*2,30+i*48],[358-i*2,40+i*48]],{w:.9,a:.4})}
-   [[100,85],[215,135],[270,190]].forEach(([x,y])=>B.ink([[x-8,y],[x-2,y+8],[x+10,y-8]],{w:2.4,a:.8}));[[160,80],[150,195],[300,90]].forEach(([x,y])=>{B.ink([[x-7,y-7],[x+7,y+7]],{w:2,a:.7});B.ink([[x+7,y-7],[x-7,y+7]],{w:2,a:.7})});
-   B.wc([[300,250],[400,200],[408,210],[310,262]],ARTC.ochre,{amp:1.5,a:.4});B.ink([[300,250],[400,200],[408,210],[310,262],[300,250]],{w:1.2});B.frame()},
- pz_sudo:B=>{B.sky('#E6DCC6','#F5EEDF');const s=42,ox=84,oy=24;for(let r=0;r<6;r++)for(let c=0;c<6;c++){B.wc(B.rect(ox+c*s,oy+r*s,s-3,s-3),ARTC.white,{amp:1.2,layers:2,a:.35});const k=(r*2+c*3+(r>>1))%6;if((r+c*2)%3===0)continue;const cx=ox+c*s+s/2-1,cy=oy+r*s+s/2-1,cl=[ARTC.red,ARTC.sky,ARTC.sage,ARTC.ochre,ARTC.plum,ARTC.terra][k];
-   if(k%3===0)B.wc(B.ell(cx,cy,11,11),cl,{amp:1.5,a:.35});else if(k%3===1)B.wc(B.rect(cx-10,cy-10,20,20),cl,{amp:1.5,a:.35});else B.wc([[cx,cy-12],[cx+12,cy+10],[cx-12,cy+10]],cl,{amp:1.5,a:.35})}
-   B.ink([[ox,oy],[ox+6*s,oy],[ox+6*s,oy+6*s],[ox,oy+6*s]],{close:true,w:2.2});B.ink([[ox+3*s,oy],[ox+3*s,oy+6*s]],{w:1.8});[2,4].forEach(r=>B.ink([[ox,oy+r*s],[ox+6*s,oy+r*s]],{w:1.8}));B.frame()},
- pz_flow:B=>{B.sky('#EFE3CC','#F7F0E2');const lines=[[[30,60],[150,60],[150,160],[60,160],[60,250]],[[380,40],[260,40],[260,130],[340,130],[340,260]],[[200,280],[200,200],[110,200],[110,110],[220,110]]],cols=[ARTC.red,ARTC.teal,ARTC.ochre];
-   lines.forEach((p,k)=>{B.ctx.save();B.ctx.strokeStyle=cols[k];B.ctx.lineCap=B.ctx.lineJoin='round';[[18,.18],[11,.4]].forEach(([w,a])=>{B.ctx.globalAlpha=a;B.ctx.lineWidth=w;B.ctx.beginPath();p.forEach(([x,y],i)=>i?B.ctx.lineTo(x,y):B.ctx.moveTo(x,y));B.ctx.stroke()});B.ctx.restore();[p[0],p[p.length-1]].forEach(([x,y])=>{B.wc(B.ell(x,y,13,13),cols[k],{a:.45});B.ink(B.ell(x,y,13,13,14),{close:true,w:1.3})})});B.frame()},
- pz_tan:B=>{B.sky('#E9DDC4','#F5EDDD');const s=34,cells=[[0,0,ARTC.red],[1,0,ARTC.red],[1,1,ARTC.red],[2,0,ARTC.sky],[3,0,ARTC.sky],[3,1,ARTC.sky],[0,1,ARTC.ochre],[0,2,ARTC.ochre],[1,2,ARTC.ochre],[2,1,ARTC.sage],[2,2,ARTC.sage],[3,2,ARTC.sage],[2,3,ARTC.plum],[3,3,ARTC.plum],[1,3,ARTC.plum]];
-   cells.forEach(([c,r,col])=>B.wc(B.rect(120+c*s,60+r*s,s-2,s-2),col,{amp:1.5,layers:3,a:.33}));cells.forEach(([c,r])=>B.ink([[120+c*s,60+r*s],[120+c*s+s-2,60+r*s],[120+c*s+s-2,60+r*s+s-2],[120+c*s,60+r*s+s-2]],{close:true,w:1,a:.55}));
-   [[300,200,ARTC.teal],[334,200,ARTC.teal],[334,234,ARTC.teal]].forEach(([x,y,c])=>{B.wc(B.rect(x,y,s-2,s-2),c,{amp:1.5,layers:3,a:.33});B.ink([[x,y],[x+s-2,y],[x+s-2,y+s-2],[x,y+s-2]],{close:true,w:1,a:.55})});B.ink([[250,230],[290,222]],{w:1.4,a:.5});B.frame()},
- pz_tent:B=>{B.sky(ARTC.night,'#6B6F95');B.stars(60,170);B.moon(340,60,22);B.hills(200,'#3E5A44',26);B.wc(B.rect(-10,240,440,70),'#4B6A48',{a:.35});
-   B.tree(70,250,1.3,'#4F7A4A');B.tree(380,245,1.1,'#4F7A4A');B.tent(180,262,1.4,ARTC.ochre);B.tent(300,258,1,ARTC.terra);B.wc(B.ell(240,272,16,8),ARTC.gold,{a:.12,layers:6});B.wc([[232,272],[240,250],[248,272]],ARTC.gold,{amp:2,a:.4});B.frame()}};
+ };
 /* chapter landscapes: painted maps for the story */
 const CH_SCENE=[
  B=>{B.bg(ARTC.sage,.22);for(let r=0;r<4;r++)B.wc(B.rect(150+r*8,170+r*22,120,14),r%2?ARTC.ochre:ARTC.moss,{a:.18,amp:3});B.wc(B.ell(90,230,90,50),ARTC.moss,{a:.15});B.house(250,60,.6,ARTC.sand);B.house(330,90,.8);B.house(70,70,.7,ARTC.ochre);B.palm(360,250,1);B.palm(30,200,.9);B.tree(250,30,.6)},
@@ -2492,100 +2337,13 @@ Object.assign(SPR,{
  moon:`<svg viewBox="0 0 64 64"><path d="M40 10a22 22 0 1 0 14 34A18 18 0 0 1 40 10z" fill="#5B6FB8" ${SK}/><circle cx="30" cy="40" r="3" fill="#8FA0E0"/></svg>`});
 
 /* ---------- أبواب القصر ---------- */
-function runDoors(){return pzPlay('pz_door',api=>{
-  const P=drMake(api.lv),n=P.n,elim=new Set(),DC=['#C9493B','#3F7CC0','#5E9550','#D99A1E','#8E5F8E'];
-  api.body.innerHTML=`<div class="drrule"><b>القاعدة:</b> ${P.rule.t}<br><small>خلف باب واحد كنز، والباقي فخاخ.</small></div><ol class="drsigns">${P.st.map((s,i)=>`<li><b>لافتة الباب ${DRN[i]}:</b> «${drText(s)}»</li>`).join('')}</ol><div class="drs">${P.st.map((_,i)=>`<button class="drd" data-d="${i}" aria-label="الباب ${DRN[i]}"><span class="drin"></span><span class="drdoor">${SPR.door(DC[i])}</span><small>${DRN[i]}</small></button>`).join('')}</div>`;
-  api.msg('فكّر في كل احتمال: لو كان الكنز خلف هذا الباب، كم لافتة تصير صادقة؟ ثم افتح بابًا واحدًا.');
-  const why=t=>{const v=drVals(P,t);return P.st.map((_,i)=>`لافتة ${DRN[i]} ${v[i]?'صادقة':'كاذبة'}`).join('، ')};
-  api.body.querySelectorAll('.drd').forEach(b=>b.onclick=()=>{if(api.ended)return;const d=+b.dataset.d;b.querySelector('.drin').innerHTML=d===P.t?SPR.chest:SPR.ghost;b.classList.add('open',d===P.t?'win':'trap');sfx[d===P.t?'lvl':'bad']();
-    later(()=>d===P.t?api.win(`الكنز خلف الباب ${DRN[d]}. لو كان هناك: ${why(d)}، وهذا يطابق القاعدة.`):api.over(`خلف الباب ${DRN[d]} فخ! الكنز كان خلف الباب ${DRN[P.t]}: ${why(P.t)}.`),650)});
-  pzHook({P});
-  return{hint:k=>{if(k===1)return'جرّب الأبواب واحدًا واحدًا: افترض أن الكنز خلفه، ثم حدد كل لافتة صادقة أو كاذبة، وقارن بالقاعدة.';const c=[...Array(n).keys()].filter(i=>i!==P.t&&!elim.has(i));if(!c.length)return null;const i=pick(c);elim.add(i);api.body.querySelector(`.drd[data-d="${i}"]`).classList.add('no');return`الكنز ليس خلف الباب ${DRN[i]}: لو كان هناك تصير اللافتات (${why(i)}) وهذا لا يطابق القاعدة.`},
-   reveal:()=>`الكنز كان خلف الباب ${DRN[P.t]}.`}})}
+
 
 /* ---------- أطفئ الأنوار ---------- */
 
 
 /* ---------- فك التشابك ---------- */
-function runUntangle(){return pzPlay('pz_untangle',api=>{
-  const P=api.authored?.board||unMake(api.lv), pos=P.pos.map(p=>p.slice()), lock=new Set(P.fixed);
-  let drag=null, moves=0;
-  api.body.innerHTML=`<div class="unb" id="unsv" role="group" aria-label="لوحة فك التشابك">
-    <div class="un-edges" aria-hidden="true">${P.e.map(()=>'<i class="un-edge"></i>').join('')}</div>
-    ${pos.map((_,i)=>`<button type="button" class="unode" data-i="${i}" aria-label="نقطة ${i+1}"><img class="un-knot" src="motion/revised/node.webp" alt="" draggable="false"></button>`).join('')}
-  </div>`;
-  const board=$('#unsv'), nodes=[...board.querySelectorAll('.unode')], edges=[...board.querySelectorAll('.un-edge')];
-  function draw(){
-    const {c,bad}=unCross(P,pos);
-    P.e.forEach(([a,b],k)=>{
-      const [x,y]=pos[a], dx=pos[b][0]-x, dy=pos[b][1]-y, edge=edges[k];
-      edge.style.left=x+'%';
-      edge.style.top=y+'%';
-      edge.style.width=Math.hypot(dx,dy)+'%';
-      edge.style.transform=`translateY(-50%) rotate(${Math.atan2(dy,dx)}rad)`;
-      edge.classList.toggle('bad',bad.has(k));
-    });
-    nodes.forEach((node,i)=>{
-      node.style.left=pos[i][0]+'%';
-      node.style.top=pos[i][1]+'%';
-      node.classList.toggle('lock',lock.has(i));
-      node.setAttribute('aria-disabled',String(lock.has(i)));
-    });
-    api.msg(c?`تقاطعات باقية: <b class="num">${c}</b>`:'لا يوجد أي تقاطع!');
-    return c;
-  }
-  const point=e=>{
-    const r=board.getBoundingClientRect();
-    return [(e.clientX-r.left)/r.width*100,(e.clientY-r.top)/r.height*100];
-  };
-  function move(i,x,y){
-    const next=[clamp(x,4,96),clamp(y,4,96)];
-    if(next[0]===pos[i][0]&&next[1]===pos[i][1]) return false;
-    pos[i]=next;
-    return true;
-  }
-  board.addEventListener('pointerdown',e=>{
-    const node=e.target.closest('.unode');
-    if(!node||drag||api.ended||e.button!==0) return;
-    const i=+node.dataset.i;
-    if(lock.has(i)) return;
-    e.preventDefault();
-    node.focus({preventScroll:true});
-    const [x,y]=point(e), start=pos[i];
-    drag={i,id:e.pointerId,start,dx:start[0]-x,dy:start[1]-y};
-    board.setPointerCapture(e.pointerId);
-    node.classList.add('drag');
-  });
-  board.addEventListener('pointermove',e=>{
-    if(!drag||drag.id!==e.pointerId) return;
-    const [x,y]=point(e);
-    if(move(drag.i,x+drag.dx,y+drag.dy)) draw();
-  });
-  function finishDrag(e){
-    if(!drag||drag.id!==e.pointerId) return;
-    const {i,start}=drag;
-    drag=null;
-    nodes[i].classList.remove('drag');
-    if(e.type!=='pointerup'){pos[i]=start;draw();return}
-    if(pos[i][0]===start[0]&&pos[i][1]===start[1]) return;
-    moves++;
-    tone(500,.04);
-    if(!draw())win();
-  }
-  ['pointerup','pointercancel','lostpointercapture'].forEach(type=>board.addEventListener(type,finishDrag));
-  board.addEventListener('keydown',e=>{
-    const node=e.target.closest('.unode'), d=DK[e.key];
-    if(!node||d==null||drag||api.ended||lock.has(+node.dataset.i)) return;
-    e.preventDefault();
-    const i=+node.dataset.i, [x,y]=pos[i], [dx,dy]=D4[d], pace=e.shiftKey?5:2;
-    if(!move(i,x+dx*pace,y+dy*pace)) return;
-    moves++;
-    if(!draw())win();
-  });
-  function win(){board.classList.add('done');api.win(moves?`فككت التشابك بعد ${arN(moves,AN.mv)}.`:'فككت التشابك.')}
-  draw();pzHook({P,pos,draw,win});
-  return{hint:k=>{if(k===1)return'ابدأ بالنقاط التي تتصل بخطوط كثيرة، وضع النقاط التي تتصل بنقطتين فقط في الأطراف.';const c=[...Array(P.n).keys()].filter(i=>!lock.has(i));if(!c.length)return null;const{bad}=unCross(P,pos),inBad=c.filter(i=>P.e.some(([a,b],k)=>bad.has(k)&&(a===i||b===i)));const i=pick(inBad.length?inBad:c);pos[i]=P.sol[i].slice();lock.add(i);if(!draw())win();return'ثبّتُّ لك نقطة في مكانها الصحيح (بإطار ذهبي).'},
-   reveal:()=>{P.sol.forEach((p,i)=>pos[i]=p.slice());draw();return'هذا شكل بلا تقاطعات.'}}})}
+
 
 /* ---------- القفز ---------- */
 /* ---------- رحلة الحصان ---------- */
@@ -2593,90 +2351,23 @@ function runUntangle(){return pzPlay('pz_untangle',api=>{
 
 
 /* ---------- شمس وقمر (Takuzu) ---------- */
-function runBinary(){return pzPlay('pz_binary',api=>{
-  const P=biMake(api.lv),n=P.n,g=P.puz.slice(),giv=new Set(P.puz.map((v,i)=>v>=0?i:-1).filter(i=>i>=0)),lock=new Set();
-  api.body.innerHTML=`<div class="big2 ltr" id="big" style="--n:${n}">${g.map((_,i)=>`<button class="bic${giv.has(i)?' giv':''}" data-i="${i}" aria-label="خانة"></button>`).join('')}</div>`;
-  api.msg(`في كل صف وعمود: عدد الشموس = عدد الأقمار، ولا يتجاور ثلاثة متشابهة. اضغط لتبدّل: شمس ← قمر ← فارغ.`);const cells=[...$('#big').children];
-  function bad(){const b=new Set();for(let i=0;i<n*n;i++)if(g[i]>=0&&!biOK(g,n,i))b.add(i);return b}
-  const art=['sun','moon'], names=['شمس','قمر'];
-  function cell(i,anim){
-    const tile=cells[i], value=g[i], fixed=giv.has(i)||lock.has(i);
-    tile.innerHTML=value<0?'':`<b><img src="motion/logic-revised/binary/${art[value]}.webp" alt="" draggable="false"></b>`;
-    tile.setAttribute('aria-label',`${names[value]||'فارغة'}، صف ${XAR(Math.floor(i/n)+1)}، عمود ${XAR(i%n+1)}${fixed?'، ثابتة':''}`);
-    tile.setAttribute('aria-disabled',String(fixed));
-    tile.classList.toggle('lock',lock.has(i));
-    if(anim){tile.classList.remove('flip');void tile.offsetWidth;tile.classList.add('flip')}
-  }
-  function marks(){const b=bad();cells.forEach((e,i)=>e.classList.toggle('bad',b.has(i)))}
-  function tap(i){if(api.ended||giv.has(i)||lock.has(i))return;g[i]=g[i]===-1?0:g[i]===0?1:-1;tone(g[i]===0?680:g[i]===1?460:320,.04);cell(i,true);marks();if(g.every((v,k)=>v===P.sol[k]))api.win(`أكملت لوحة ${n}×${n}.`)}
-  cells.forEach((e,i)=>{cell(i);e.onclick=()=>tap(i)});marks();pzHook({P,tap,g});
-  return{hint:k=>{if(k===1)return'إذا رأيت شيئين متجاورين متشابهين، فالخانتان على طرفيهما من النوع الآخر. وإذا اكتمل نصف الصف من نوع، فالباقي من النوع الآخر.';const c=[...Array(n*n).keys()].filter(i=>!giv.has(i)&&!lock.has(i)&&g[i]!==P.sol[i]);if(!c.length)return null;const i=pick(c);g[i]=P.sol[i];lock.add(i);cell(i,true);marks();if(g.every((v,k)=>v===P.sol[k]))api.win('اكتملت اللوحة.');return'وضعت لك خانة صحيحة (بإطار ذهبي).'},
-   reveal:()=>{P.sol.forEach((v,i)=>{g[i]=v;cell(i)});marks();return'هذا هو الحل.'}}})}
+
 
 /* ---------- الجليد المنزلق ---------- */
-function runIce(){return pzPlay('pz_ice',api=>{
-  const P=api.authored?window.mlAuthoredStages.ice(api.authored.board):icMake(api.lv),{w,h}=P;let pos=P.start,moves=0,busy=false;
-  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
-  const art=(name,alt)=>`<img src="motion/revised/ice-${name}.webp" alt="${alt}" draggable="false">`;
-  const directions=[['Up','أعلى','↑'],['Left','يسار','←'],['Down','أسفل','↓'],['Right','يمين','→']];
-  const pad=`<div class="mzpad ltr pzpad icpad">${directions.map(([key,label,arrow])=>`<button type="button" data-d="Arrow${key}" aria-label="${label}"><span aria-hidden="true">${arrow}</span></button>`).join('')}</div>`;
-  api.body.innerHTML=`<div class="icw2 ltr" id="icw" style="--ice-columns:${w};--ice-rows:${h}"><div class="icb2" id="icb" style="--w:${w};--h:${h}">${gridBtns(w,h,i=>P.rock[i]?`<span class="icc2 rock">${art('rock','صخرة')}</span>`:i===P.goal?`<span class="icc2 goal">${art('igloo','الكوخ الجليدي')}</span>`:`<span class="icc2${(i*7)%11===0?' glint':''}"></span>`)}</div><div class="ictok2" id="ict">${art('penguin','البطريق')}</div></div>${pad}<div class="row skbtns"><button class="pzgive" id="icre">↺ من جديد</button></div>`;
-  api.msg(`البطريق ينزلق حتى يصطدم بصخرة أو بالحافة، ويتوقف أيضًا عند الكوخ إذا مرّ به في طريقه. أوصله إلى الكوخ الجليدي. أقل حل: <b class="num">${P.min}</b>`);
-  const board=$('#icb'), wrap=$('#icw'), token=$('#ict');
-  const put=(p,ms)=>{const t=token;t.style.transitionDuration=(ms||0)+'ms';t.style.left=(p%w)*100/w+'%';t.style.top=(p/w|0)*100/h+'%';t.style.width=100/w+'%';t.style.height=100/h+'%'};
-  function spray(from,to,d,ms){const n=Math.abs(to%w-from%w)+Math.abs((to/w|0)-(from/w|0));for(let k=1;k<=n;k++){const c=from+k*(D4[d][1]*w+D4[d][0]);later(()=>{const e=document.createElement('i');e.className='icspray';e.style.left=(c%w+.5)*100/w+'%';e.style.top=(((c/w|0)+.8))*100/h+'%';wrap.appendChild(e);later(()=>e.remove(),600)},k*ms/n)}}
-  function step(d){if(api.ended||busy)return;const m=icSlide(P,pos,d);const t=token;if(m===pos){sfx.bad();t.classList.remove('bump');void t.offsetWidth;t.classList.add('bump');return}const dist=Math.abs(m%w-pos%w)+Math.abs((m/w|0)-(pos/w|0)),ms=reduce.matches?0:75*dist+80;busy=true;moves++;
-    t.dataset.d=d;t.classList.add('slide');if(ms)spray(pos,m,d,ms);put(m,ms);tone(240,Math.max(.05,ms/1000),'sine',.04);pos=m;
-    later(()=>{put(pos,0);busy=false;t.classList.remove('slide');t.classList.remove('stop');void t.offsetWidth;t.classList.add('stop');tone(520,.05,'triangle');if(pos===P.goal){wrap.classList.add('done');api.win(`وصل البطريق في ${arN(moves,AN.mv)}، والأقل ${arN(P.min,AN.mv)}.`)}else api.msg(`الحركات: <b class="num">${moves}</b> · أقل حل: <b class="num">${P.min}</b>`)},ms)}
-  $('#icre').onclick=()=>{
-    if(api.ended||busy)return;
-    pos=P.start;moves=0;
-    token.classList.remove('stop','bump');
-    put(pos,0);
-    api.msg(`الحركات: <b class="num">0</b> · أقل حل: <b class="num">${P.min}</b>`);
-  };
-  let swipe=null;
-  board.addEventListener('pointerdown',e=>{
-    if(swipe||busy||api.ended||e.button!==0)return;
-    swipe={id:e.pointerId,x:e.clientX,y:e.clientY};
-    board.setPointerCapture(e.pointerId);
-  });
-  board.addEventListener('pointerup',e=>{
-    if(swipe?.id!==e.pointerId)return;
-    const dx=e.clientX-swipe.x,dy=e.clientY-swipe.y;
-    swipe=null;
-    if(Math.max(Math.abs(dx),Math.abs(dy))<24)return;
-    step(Math.abs(dx)>Math.abs(dy)?(dx>0?1:3):(dy>0?2:0));
-  });
-  ['pointercancel','lostpointercapture'].forEach(type=>board.addEventListener(type,e=>{
-    if(swipe?.id===e.pointerId)swipe=null;
-  }));
-  put(pos);bindArrows(step);pzHook({P,step,pos:()=>pos});
-  return{hint:k=>{if(k===1)return'فكّر بالعكس: من أي اتجاه يمكن أن تصل إلى الكوخ وتتوقف عنده؟ وما الصخرة التي توقفك هناك؟';const s=icSolve(P,pos);if(!s||!s.length)return null;return`الحركة التالية: ${['للأعلى','لليمين','للأسفل','لليسار'][s[0]]}. باقي ${arN(s.length,AN.mv)}.`},
-   reveal:()=>`أقل حل كان ${arN(P.min,AN.mv)}.`}})}
+
 
 /* ---------- registry ---------- */
 const PZ_NEW2=[
- {id:'pz_door',maxLv:8,col:['#C9A06A','#8A5A33'],name:'أبواب القصر',lab:'Door signs',why:'ألغاز الأبواب واللافتات على طريقة سمولين ولايتون: استدلال بالافتراض والتناقض.',how:['اقرأ القاعدة: كم لافتة صادقة.','افترض الكنز خلف كل باب واختبر اللافتات.','افتح بابًا واحدًا فقط.'],run:runDoors},
- {id:'pz_untangle',maxLv:8,col:['#7FE3F0','#3F7CC0'],name:'فك التشابك',lab:'Untangle',why:'تصوّر مكاني: تعيد ترتيب الشبكة ذهنيًا حتى تختفي التقاطعات.',how:['اسحب النقاط.','الخطوط الحمراء متقاطعة.','اجعلها كلها خضراء.'],run:runUntangle},
- {id:'pz_binary',maxLv:8,col:['#F2B03C','#5B6FB8'],name:'شمس وقمر',lab:'Takuzu',why:'لغز منطق ثنائي: استنتاجات صغيرة متتالية حتى تمتلئ اللوحة.',how:['شموس وأقمار بالتساوي في كل صف وعمود.','لا ثلاثة متشابهة متجاورة.','اضغط للتبديل.'],run:runBinary},
- {id:'pz_ice',maxLv:8,col:['#BFE3F2','#3F7CC0'],name:'الجليد المنزلق',lab:'Ice slide',why:'لغز الانزلاق على الجليد: تخطط بالعكس من الهدف لأنك لا تستطيع التوقف أينما تريد.',how:['اسحب أو استخدم الأسهم.','البطريق ينزلق حتى يصطدم بصخرة أو بالحافة، ويتوقف عند الكوخ إذا مرّ به.','أوصله إلى الكوخ.'],run:runIce}];
+ ];
 PZ_NEW2.forEach(g=>{Object.assign(g,{cat:'log',puz:1,hidden:1,noIndex:1,nocd:1,norm:m=>m});G.push(g);GM[g.id]=g});
 PZ_TYPES.splice(PZ_TYPES.length,0,...PZ_NEW2.map(g=>g.id));
 
 Object.assign(I,{
- pz_door:'<svg viewBox="0 0 48 48" fill="#0A0E1C"><path d="M10 44V12q14-12 28 0v32z" opacity=".35"/><path d="M15 44V15q9-8 18 0v29z"/><circle cx="29" cy="30" r="2.2" fill="#fff"/></svg>',
- pz_untangle:'<svg viewBox="0 0 48 48" fill="none" stroke="#0A0E1C" stroke-width="3"><path d="M8 10L40 38M8 38L40 10M24 6v36" opacity=".55"/><circle cx="8" cy="10" r="4" fill="#0A0E1C"/><circle cx="40" cy="38" r="4" fill="#0A0E1C"/><circle cx="24" cy="6" r="4" fill="#0A0E1C"/><circle cx="8" cy="38" r="4" fill="#0A0E1C"/></svg>',
- pz_binary:'<svg viewBox="0 0 48 48" fill="#0A0E1C"><circle cx="14" cy="14" r="7"/><path d="M38 8a8 8 0 1 0 4 12a6 6 0 0 1-4-12z"/><path d="M14 30a8 8 0 1 0 4 12a6 6 0 0 1-4-12z"/><circle cx="34" cy="34" r="7"/></svg>',
- pz_ice:'<svg viewBox="0 0 48 48" fill="#0A0E1C"><path d="M6 36h36" stroke="#0A0E1C" stroke-width="3" opacity=".4"/><ellipse cx="18" cy="26" rx="8" ry="10"/><path d="M28 26h14M32 20h10" stroke="#0A0E1C" stroke-width="3" stroke-linecap="round" opacity=".5"/></svg>'});
+ });
 
 /* ---------- v26: paintings for the new puzzles and chapters ---------- */
 Object.assign(ART_FN,{
- pz_door:B=>{B.bg('#BFA581',.25);[[80,ARTC.red],[210,ARTC.indigo],[340,ARTC.sage]].forEach(([x,c],k)=>{B.wc([[x-45,270],[x-45,110],[x,70],[x+45,110],[x+45,270]],c,{a:.3});B.ink([[x-45,270],[x-45,110],[x,70],[x+45,110],[x+45,270]],{w:1.8});B.wc(B.ell(x+28,190,5,5),ARTC.gold,{a:.5});B.wc(B.rect(x-30,35,60,22),ARTC.cream,{a:.6,amp:1.5});B.ink([[x-30,35],[x+30,35],[x+30,57],[x-30,57]],{close:true,w:1});B.ink([[x-20,46],[x+20,46]],{w:1,a:.4})});B.wc(B.rect(-10,270,440,40),ARTC.stone,{a:.3});B.frame()},
- pz_untangle:B=>{B.bg('#E9E1CF',.22);const p=[[80,70],[210,40],[340,80],[360,210],[220,260],[70,220],[200,150]];[[0,3],[1,4],[2,5],[0,6],[6,3],[1,6],[5,4]].forEach(([a,b],k)=>{B.ctx.save();B.ctx.globalAlpha=.75;B.ctx.strokeStyle=k<3?ARTC.red:ARTC.moss;B.ctx.lineWidth=4;B.ctx.beginPath();B.ctx.moveTo(...p[a]);B.ctx.lineTo(...p[b]);B.ctx.stroke();B.ctx.restore()});p.forEach(([x,y])=>{B.wc(B.ell(x,y,14,14),ARTC.gold,{a:.5});B.ink(B.ell(x,y,14,14,14),{close:true,w:1.4})});B.frame()},
- pz_binary:B=>{B.bg('#EFE3CC',.2);const s=46;for(let r=0;r<5;r++)for(let c=0;c<7;c++){const x=50+c*s,y=40+r*s,k=(r*3+c*2+(c>>1))%3;B.wc(B.rect(x-20,y-20,40,40),ARTC.white,{amp:1,layers:2,a:.4});if(k===0)B.wc(B.ell(x,y,12,12),ARTC.gold,{a:.5});else if(k===1)B.wc([[x+6,y-14],[x-12,y-6],[x-6,y+14],[x+10,y+8]],ARTC.indigo,{a:.45})}B.frame()},
- pz_ice:B=>{B.sky('#CFE6F2','#EEF6FA');B.wc(B.rect(-10,150,440,160),'#B5DCEF',{a:.45});B.ctx.save();B.ctx.globalAlpha=.6;B.ctx.strokeStyle='#fff';B.ctx.lineWidth=3;for(let i=0;i<8;i++){B.ctx.beginPath();B.ctx.moveTo(30+i*50,180+i%3*30);B.ctx.lineTo(70+i*50,170+i%3*30);B.ctx.stroke()}B.ctx.restore();
-   B.wc(B.ell(140,220,22,28),'#2F3A56',{a:.6});B.wc(B.ell(140,226,14,20),ARTC.white,{a:.8});B.wc([[134,206],[146,206],[140,214]],ARTC.ochre,{a:.7});[[300,200],[80,270],[360,270]].forEach(([x,y])=>B.wc(B.ell(x,y,24,16),ARTC.stone,{a:.45}));B.ink([[330,140],[330,190]],{w:2});B.wc([[330,140],[360,150],[330,160]],ARTC.red,{a:.6});B.frame()}});
+ });
 CH_SCENE.push(
  B=>{B.bg('#BFA581',.25);[90,210,330].forEach((x,k)=>{B.wc([[x-35,240],[x-35,110],[x,80],[x+35,110],[x+35,240]],[ARTC.red,ARTC.indigo,ARTC.sage][k],{a:.25});B.ink([[x-35,240],[x-35,110],[x,80],[x+35,110],[x+35,240]],{w:1.2,a:.5})})},
  B=>{B.bg('#F3E4C8',.2);B.wc([[60,240],[210,40],[360,240]],ARTC.red,{a:.25});B.wc([[110,240],[210,40],[310,240]],ARTC.white,{a:.35});B.ink([[60,240],[210,40],[360,240]],{w:1.5,a:.6});B.wc(B.ell(210,30,8,8),ARTC.gold,{a:.5})},
@@ -3237,29 +2928,7 @@ function tpLines(P){const cd=sd=>(sd-P.rot+4)%4,L=[],st=P.unk?'من معلم ل�
   if(P.rel){L.push(`ابدأ ${st} ووجهك نحو ${TI_DIRT[cd(P.segs[0].sd)]}.`);P.segs.forEach((s,i)=>{if(!i)L.push(`امشِ ${tiSteps(s.k)} للأمام.`);else{const tr=(s.sd-P.segs[i-1].sd+4)%4;L.push(`${tr===1?'استدر يمينًا':'استدر يسارًا'} ثم امشِ ${tiSteps(s.k)}.`)}})}
   else{L.push(`ابدأ ${st}.`);P.segs.forEach(s=>L.push(`امشِ ${tiSteps(s.k)} نحو ${TI_DIRT[cd(s.sd)]}.`))}
   if(P.unk)L.push('المسار كله على اليابسة، ولا يمر فوق أي معلم آخر.');return L}
-function runTPath(){return pzPlay('pz_tpath',api=>{
-  const P=tpMake(api.lv),n=P.n;let tries=2,active=!P.mem,busy=false;const lines=tpLines(P);
-  api.body.innerHTML=paintedSheet('chart',`<div class="xnote xscroll" id="tsc">${xHead(paintedProp('expedition10/art/props/08-island-compass.webp'),'تعليمات القرصان')}<ol>${lines.map(l=>`<li>${l}</li>`).join('')}</ol>${P.rot?'<small>الشمال حسب زهرة البوصلة المرسومة على الخريطة، وليس أعلى الشاشة.</small>':'<small>الشمال للأعلى · الخطوة = مربع واحد</small>'}${P.mem?'<div class="xtimer"><i id="tti"></i></div>':''}</div>
-   <div class="xrolled" id="trl" hidden>${paintedProp('expedition10/art/props/08-island-compass.webp')}<span>حفظت التعليمات؟ اضغط مكان الكنز</span></div>${paintedIsland(P)}<div class="xtools"><span class="xtries" id="ttr"></span></div>`);
-  const map=$('#xb'), cell=i=>map.querySelector(`.xc[data-i="${i}"]`);
-  map.insertAdjacentHTML('beforeend', `<div class="painted-map-rose" style="--north:${(P.rot||0)*90}deg" aria-label="اتجاه الشمال"><b>ش</b><span>↑</span></div>`);
-  const walkArt={pirate:pirateProp('loot/captain'),foot:'<i class="painted-footprint"></i>'};
-  const prize={chest:pirateProp('lock/chest-open'),coin:pirateProp('lock/coin'),gem:paintedProp('motion/art/treasure_gem.webp')};
-  const walk=(count,delay,done)=>xWalk(P,count,delay,done,walkArt);
-  const found=i=>xFoundFx(n,i,prize);
-  const tr=()=>{$('#ttr').innerHTML=`محاولات: ${[0,1].map(k=>`<i class="${k<tries?'on':''}"></i>`).join('')}`};tr();
-  if(!P.unk) map.querySelector(`.xspr[data-cell="${P.S.cell}"]`)?.classList.add('xstart');
-  if(P.mem){const T=4000+lines.length*1700;api.msg('احفظ التعليمات قبل ما تنطوي الورقة!');$('#tti').style.animationDuration=T+'ms';
-    later(()=>{$('#tsc').classList.add('rolled');$('#trl').hidden=false;active=true;api.msg('وين الكنز؟ اضغط المربع.');sfx.flip()},T)}else api.msg(P.unk?'جرّب كل معلم كنقطة بداية: واحد فقط يعطي مسارًا سليمًا.':'اتبع التعليمات في ذهنك واضغط المربع الذي فيه الكنز.');
-  function tap(i){if(api.ended||busy||!active)return;if(P.marks.some(m=>m.cell===i))return;const e=cell(i);
-    if(i===P.E){busy=true;walk(P.path.length,230,()=>xDigFx(n,i,()=>{found(i);xWin(api,'pz_tpath',`مشيت ${arN(P.segs.length,['مرحلة واحدة','مرحلتين','مراحل','مرحلة'])} من الخريطة ووصلت للكنز.`)},pirateProp('map/shovel')));return}
-    tries--;tr();e.classList.add('xo');api.wrong();if(tries<=0){busy=true;$('#tsc').classList.remove('rolled');walk(P.path.length,200,()=>{found(P.E);api.over(`هذا هو المسار الصحيح${P.unk?` من ${P.S.n}`:''}. تابع آثار الأقدام.`)});return}api.msg('ليس هنا! باقي محاولة واحدة.')}
-  api.body.querySelectorAll('#xb .xc[data-i]').forEach(b=>b.onclick=()=>tap(+b.dataset.i));pzHook({P,tap,active:()=>active});
-  return{hint:k=>{if(k===1)return P.unk?'لكل معلم: امشِ المسار في ذهنك. إذا وقعت في البحر أو مررت على معلم آخر فهذه ليست البداية.':'ضع إصبعك على نقطة البداية، وحرّكه مربعًا مربعًا مع كل أمر. وفي الأوامر النسبية: يمينك يتغير حسب اتجاه وجهك.';
-    if(k===2){if(P.mem&&$('#tsc').classList.contains('rolled')){$('#tsc').classList.remove('rolled');later(()=>{const e=$('#tsc');if(e)e.classList.add('rolled')},3500);return'فتحت لك التعليمات ثلاث ثوانٍ ونصف.'}
-      const r=xRect(n,P.S.cell),h=document.createElement('div');h.className='xring';h.style.cssText=`left:${r.l}%;top:${r.t}%;width:${r.s}%;height:${r.s}%`;$('#xfx').appendChild(h);return`نقطة البداية هي ${P.S.n} (عليها الدائرة).`}
-    const half=1+P.segs.slice(0,Math.ceil(P.segs.length/2)).reduce((a,s)=>a+s.k,0);walk(half,200);return'القرصان مشى لك نصف الطريق. أكمل الباقي.'},
-   reveal:()=>{walk(P.path.length,160,()=>found(P.E));return'هذا هو المسار الصحيح.'}}})}
+
 
 /* ---------- 3) ممر الشعاب: the boat slides until it hits a reef; currents turn it ---------- */
 const XR_LV=[[6,7,.12,0,3],[6,8,.13,0,4],[7,8,.12,1,4],[7,9,.12,2,5],[8,9,.12,2,6],[8,10,.12,3,7],[8,10,.11,4,8],[9,10,.11,5,9]];
@@ -3277,23 +2946,7 @@ function xrMake(lv){const[w,h,rp,nc,minM]=XR_LV[lv-1];let best=null;
     if(nc&&!s.some((d,i)=>{let p=start;for(let j=0;j<i;j++){const pa=xrSlide(P,p,s[j]);p=pa[pa.length-1]}return xrSlide(P,p,d).some(c=>cur[c]>=0)}))continue;
     if(P.min>=minM)return P;if(!best||P.min>best.min)best=P}return best}
 const XARW=['M20 30V10M13 17l7-7 7 7','M10 20h20M23 13l7 7-7 7','M20 10v20M13 23l7 7 7-7','M30 20H10M17 13l-7 7 7 7'];
-function runXReef(){return pzPlay('pz_xreef',api=>{
-  const P=xrMake(api.lv),{w,h}=P,lim=P.min+2;let pos=P.start,moves=0,busy=false;
-  const pc=c=>`left:${(c%w)*100/w}%;top:${((c/w)|0)*100/h}%;width:${100/w}%;height:${100/h}%`;
-  let cells='';for(let i=0;i<w*h;i++){if(P.rock[i])cells+=`<div class="xrs" style="${pc(i)}">${XS_.reefc}</div>`;else if(P.cur[i]>=0)cells+=`<div class="xrs xcur" style="${pc(i)}"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="15" fill="#9DB9A9" fill-opacity=".35" stroke="${XS}" stroke-width="1.2" stroke-dasharray="3 2.4"/><path d="${XARW[P.cur[i]]}" fill="none" stroke="#3E6F62" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>`;else if(Math.random()<.3)cells+=`<div class="xrs xw" style="${pc(i)}">${XS_.wave}</div>`}
-  api.body.innerHTML=xSheet(`${xHead(XS_.boat,'ممر الشعاب')}<ol class="xnote"><li>القارب ينزلق في الاتجاه الذي تختاره ولا يقف إلا عند شعاب أو حافة الخريطة.</li><li>${P.cur.some(c=>c>=0)?'الدوّامات بالأسهم تغيّر اتجاه القارب وتكمل دفعه.':'أوصل القارب إلى الخليج المخفي.'}</li><li>معك ${arN(lim,AN.mv)} على الأكثر.</li></ol>
-   <div class="xrw ltr" id="xrw" style="aspect-ratio:${w}/${h}"><div class="xrsea"></div>${cells}<div class="xrs xgoal" style="${pc(P.goal)}">${XS_.cove}</div><div class="xboat" id="xboat" style="${pc(pos)}">${XS_.boat}</div><div class="xfx" id="xfx"></div></div>
-   <div class="xpad ltr">${[0,3,1,2].map(d=>`<button data-d="${d}" aria-label="${TI_DIR[d]}"><svg viewBox="0 0 40 40"><path d="${XARW[d]}" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`).join('')}<span class="xmv" id="xmv"></span></div>`,700+Math.max(0,h-w)*40,31);
-  const mv=()=>{$('#xmv').innerHTML=`<b>${XAR(moves)}</b>/${XAR(lim)}`};mv();api.msg('وجّه القارب إلى الخليج المخفي.');
-  function go(d){if(api.ended||busy)return;const pa=xrSlide(P,pos,d);if(pa.length<2){$('#xboat').classList.remove('bump');void $('#xboat').offsetWidth;$('#xboat').classList.add('bump');tone(140,.08);return}
-    busy=true;moves++;mv();const b=$('#xboat');b.classList.toggle('flip',d===3);pa.slice(1).forEach((c,k)=>later(()=>{b.style.cssText=pc(c);if(P.cur[c]>=0)tone(500,.05,'sine',.04)},k*110));
-    later(()=>{busy=false;pos=pa[pa.length-1];sfx.tick();if(pos===P.goal){b.classList.add('arrive');xWin(api,'pz_xreef',`وصلت للخليج في ${arN(moves,AN.mv)}${moves===P.min?'، وهو أقل عدد ممكن!':'.'}`);return}
-      if(moves>=lim){api.over(`خلصت الحركات. أقل حل كان ${arN(P.min,AN.mv)}.`);return}},pa.length*110)}
-  api.body.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>go(+b.dataset.d));keyH=e=>{const m={ArrowUp:0,ArrowRight:1,ArrowDown:2,ArrowLeft:3}[e.key];if(m!=null)go(m)};
-  let sx=0,sy=0;const W2=$('#xrw');W2.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});W2.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.max(Math.abs(dx),Math.abs(dy))<24)return;go(Math.abs(dx)>Math.abs(dy)?(dx>0?1:3):(dy>0?2:0))});
-  pzHook({P,go,pos:()=>pos});
-  return{hint:k=>{if(k===1)return'فكّر من الخليج للخلف: من أي مكان ينزلق القارب ويقف بالضبط عند الخليج؟';const s=xrSolve(P,pos);if(!s)return null;
-    if(k===2)return`من مكانك الحالي، أقصر طريق ${arN(s.length,AN.mv)}.`;return`حرّك القارب نحو ${TI_DIRT[s[0]]}.`},reveal:()=>`أقصر طريق من البداية: ${P.sol.map(d=>TI_DIRT[d]).join('، ')}.`}})}
+
 
 /* ---------- 4) جسر الوادي: lay planks from pillar to pillar ---------- */
 const XG_LV=[[8,2,1],[9,3,1],[10,3,2],[11,4,2],[12,4,3],[13,5,3],[14,5,4],[15,6,4]];
@@ -3304,25 +2957,7 @@ function xgMake(lv){const[W,ex,dec]=XG_LV[lv-1];
     const planks=sol.slice();for(let k=0;k<dec;k++)planks.push(1+rnd(4));shuffle(planks);const P={W,pil,planks,sol};
     if(xgSolve(P,0,0,1)<1)continue;let dead=0;planks.forEach((l,i)=>{if(pil.has(l)&&!xgSolve(P,l,1<<i,1))dead++});if(lv>=2&&dead<1)continue;if(xgSolve(P,0,0,9)>Math.max(2,6-lv))continue;return P}
   return xgMake(Math.max(1,lv-1))}
-function runXBridge(){return pzPlay('pz_xbridge',api=>{
-  const P=xgMake(api.lv),W=P.W;let pos=0,placed=[],falls=0,busy=false,sel=-1;const lim=3,X=x=>4+x*92/W;
-  const pils=[...P.pil].filter(x=>x>0&&x<W).map(x=>`<div class="xgp" style="left:${X(x)}%">${pirateProp('bridge/pier')}</div>`).join('');
-  api.body.innerHTML=paintedSheet('bridge',`${xHead(paintedProp('ui/art/library-painted/pz_xbridge.webp'),'جسر الوادي')}<ol class="xnote"><li>ابنِ جسرًا من الحافة اليسرى إلى الحافة اليمنى.</li><li>كل لوح يبدأ من نهاية الجسر، ولازم يقع طرفه الآخر على عمود صخري أو على الحافة.</li><li>كل لوح يُستعمل مرة واحدة، وبعض الألواح فخ. ${arN(lim,['سقطة واحدة','سقطتان','سقطات','سقطة'])} وتخسر.</li></ol>
-   <div class="xgw ltr" id="xgw"><div class="xgcl l"></div><div class="xgcl r"></div><div class="xgriver"></div>${pils}<div id="xgpl"></div><div class="xgruler">${[...Array(W+1).keys()].map(x=>`<i style="left:${X(x)}%">${x%2===0||W<=10?XAR(x):''}</i>`).join('')}</div><div class="xpirate xgpir" id="xgpir" style="left:${X(0)}%">${paintedProp('treasure/art/story5/crew_full_nawfal.webp')}</div><div class="xfx" id="xfx"></div></div>
-   <div class="xgtray" id="xgtray" style="--W:${W}"></div><div class="xgbtns"><button class="cta ghost" id="xgun">شيل آخر لوح</button></div>`);
-  const tray=()=>{$('#xgtray').innerHTML=P.planks.map((l,i)=>placed.includes(i)?'':`<button class="xgplank${sel===i?' sel':''}" data-i="${i}" style="--l:${l}"><span>${[...Array(l)].map(()=>'<i></i>').join('')}</span><b>${XAR(l)}</b></button>`).join('');$('#xgtray').querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>lay(+b.dataset.i))};
-  const deck=()=>{let x=0;$('#xgpl').innerHTML=placed.map(i=>{const l=P.planks[i],s=`<div class="xgboard" style="left:${X(x)}%;width:${X(x+l)-X(x)}%"></div>`;x+=l;return s}).join('');$('#xgpir').style.left=X(pos)+'%'};tray();deck();
-  api.msg('اختر لوحًا لتمدّه من نهاية الجسر.');
-  function lay(i){if(api.ended||busy||placed.includes(i))return;const l=P.planks[i],q=pos+l;
-    if(q<=W&&P.pil.has(q)){placed.push(i);pos=q;tray();deck();tone(300,.06,'triangle');if(pos===W){busy=true;$('#xgpir').classList.add('walk');later(()=>xWin(api,'pz_xbridge',`عبرت الوادي على ${arN(placed.length,['لوح واحد','لوحين','ألواح','لوحًا'])}${falls?'':' بدون أي سقطة'}.`),600)}return}
-    busy=true;falls++;api.wrong();const f=document.createElement('div');f.className='xgboard fall';f.style.cssText=`left:${X(pos)}%;width:${X(Math.min(W,q))-X(pos)}%`;$('#xgpl').appendChild(f);tone(120,.25,'sawtooth',.05);
-    later(()=>{f.remove();busy=false;if(falls>=lim){api.over('سقطت الألواح في الوادي. ابحث عن ألواح تقع أطرافها على الأعمدة بالضبط.');return}api.msg(q>W?'اللوح أطول من المسافة الباقية!':`اللوح سقط: طرفه عند ${XAR(q)} وما فيه عمود. باقي ${arN(lim-falls,['سقطة واحدة','سقطتان','سقطات','سقطة'])}.`)},700)}
-  $('#xgun').onclick=()=>{if(api.ended||busy||!placed.length)return;const i=placed.pop();pos-=P.planks[i];tray();deck();sfx.flip()};
-  pzHook({P,lay,pos:()=>pos});
-  return{hint:k=>{if(k===1)return'لا تبدأ بأي لوح يصل لعمود: اسأل نفسك أولًا هل الألواح الباقية تكمل من هناك إلى الحافة.';
-    const nxt=P.planks.findIndex((l,i)=>!placed.includes(i)&&P.pil.has(pos+l)&&pos+l<=W&&xgSolve(P,pos+l,placed.reduce((a,j)=>a|(1<<j),1<<i),1)>0);
-    if(nxt<0)return'الجسر الحالي ما يكمل: شيل آخر لوح وجرّب طريقًا آخر.';if(k===2){const b=$('#xgtray').querySelector(`[data-i="${nxt}"]`);if(b)b.classList.add('hl');return'هذا اللوح يوصلك لعمود ويكمل منه.'}return`الأعمدة التي يمر عليها الحل: ${(()=>{let a=0;return P.sol.map(l=>XAR(a+=l)).join('، ')})()}.`},
-   reveal:()=>{let a=0;return`حل ممكن: ألواح ${P.sol.map(l=>XAR(l)).join(' ثم ')}، تقف على ${P.sol.map(l=>XAR(a+=l)).join('، ')}.`}}})}
+
 
 /* ---------- 5) مشاعل الكهف: light the torches in the order the carvings say ---------- */
 const XC_SYM=[{k:'sun',n:'الشمس',c:'#E8A33A',d:'<circle cx="12" cy="12" r="4.4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M5 19l2-2"/>'},{k:'moon',n:'القمر',c:'#8FA6C9',d:'<path d="M15 3a9 9 0 1 0 6 13a7 7 0 1 1-6-13z"/>'},{k:'star',n:'النجمة',c:'#D9C24A',d:'<path d="M12 2l2.8 6.4 6.9.6-5.2 4.6 1.6 6.8L12 16.8 5.9 20.4l1.6-6.8L2.3 9l6.9-.6z"/>'},{k:'anchor',n:'المرساة',c:'#5E8FA0',d:'<circle cx="12" cy="5" r="2.4"/><path d="M12 7.4V21M7 11h10M4 15q1 6 8 6q7 0 8-6"/>'},{k:'skull',n:'الجمجمة',c:'#B9B2A0',d:'<path d="M5 13q-1-9 7-9t7 9v3h-3v3H8v-3H5z"/><circle cx="9.4" cy="11" r="1.6"/><circle cx="14.6" cy="11" r="1.6"/>'},{k:'sword',n:'السيف',c:'#C25A4A',d:'<path d="M12 2v14M8 16h8M12 16v5M10 21h4"/>'}];
@@ -3344,23 +2979,7 @@ const XORD=['الأول','الثاني','الثالث','الرابع','الخا�
 function xcText(c,S,n){const N=i=>`«${S[i].n}»`;switch(c.t){case'bef':return`مشعل ${N(c.a)} يُشعل قبل ${N(c.b)}.`;case'adj':return`${N(c.a)} و${N(c.b)} يُشعلان واحدًا بعد الآخر مباشرة.`;case'nadj':return`${N(c.a)} و${N(c.b)} ليسا متتاليين.`;
   case'at':return`${N(c.a)} هو ${c.k===n-1?'الأخير':XORD[c.k]}.`;case'nat':return`${N(c.a)} ليس ${c.k===n-1?'الأخير':XORD[c.k]}.`;case'btw':return`${N(c.b)} يُشعل في وقت ما بين ${N(c.a)} و${N(c.c)}.`;case'gap':return`بين ${N(c.a)} و${N(c.b)} مشعل واحد بالضبط.`}return''}
 const xcIcon=(s,cls='')=>`<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="${XK}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${s.d}</svg>`;
-function runXCave(){return pzPlay('pz_xcave',api=>{
-  const P=xcMake(api.lv),n=P.n;let seq=[],tries=P.tries,busy=false;
-  const tor=P.syms.map((s,i)=>`<button class="xct" data-i="${i}" style="--fc:${s.c}"><span class="xcfl"><svg viewBox="0 0 30 40"><path d="M15 38q-11-6-7-18q2 5 5 6q-2-9 4-18q1 8 6 11q4 7-1 13q-2 4-7 6z" fill="var(--fc)" stroke="${XK}" stroke-width="1"/><path d="M15 36q-5-3-3-9q2 3 3 3q0-4 2-6q2 4 2 7q0 3-4 5z" fill="#FFF3C4"/></svg></span><svg class="xcst" viewBox="0 0 30 50"><path d="M9 10h12l-3 10h-6z" fill="#8A5A33" ${XI2}/><path d="M13 20h4v26h-4z" fill="#6E4320" ${XI2}/><path d="M6 46h18" ${XI}/></svg><span class="xcsym">${xcIcon(s)}</span><b class="xcn"></b></button>`).join('');
-  api.body.innerHTML=xSheet(`${xHead(XS_.cave,'مشاعل الكهف')}<div class="xnote"><b class="xcarv">نقوش على باب الكهف</b><ol>${P.clues.map(c=>`<li>${xcText(c,P.syms,n)}</li>`).join('')}</ol></div>
-   <div class="xcw" id="xcw"><svg class="xcdoor" viewBox="0 0 200 120" preserveAspectRatio="xMidYMax meet"><path d="M10 120V60q0-50 90-52q90 2 90 52v60z" fill="#BDB49E" ${XI}/><path d="M60 120V70q0-32 40-32t40 32v50z" fill="#2A1C12" ${XI}/><g class="xcslab"><path d="M62 120V71q0-30 38-30t38 30v49z" fill="#8E8576" ${XI2}/><path d="M100 42v78M80 50v70M120 50v70" stroke="${XK}" stroke-width=".7" opacity=".5"/><circle cx="100" cy="86" r="9" fill="none" ${XI2}/></g><path d="M20 70q20-40 80-44M180 70q-20-40-80-44" fill="none" stroke="url(#xHatch)" stroke-width="10"/></svg><div class="xctr">${tor}</div></div>
-   <div class="xtools"><span class="xtries" id="xctry"></span><button class="cta ghost xsm" id="xcre">أطفئ وابدأ من جديد</button></div>`,720,51);
-  const tr=()=>{$('#xctry').innerHTML=`محاولات: ${[...Array(P.tries)].map((_,k)=>`<i class="${k<tries?'on':''}"></i>`).join('')}`};tr();api.msg('أشعل المشاعل بالترتيب الصحيح ليتحرك الباب.');
-  const paint=()=>api.body.querySelectorAll('.xct').forEach(b=>{const k=seq.indexOf(+b.dataset.i);b.classList.toggle('lit',k>=0);b.querySelector('.xcn').textContent=k>=0?XAR(k+1):''});
-  function light(i){if(api.ended||busy||seq.includes(i))return;seq.push(i);paint();tone(380+seq.length*70,.09,'triangle',.05);
-    if(seq.length<n)return;busy=true;const ok=seq.every((s,k)=>P.ord[k]===s);
-    if(ok){later(()=>{$('#xcw').classList.add('open');sfx.lvl();later(()=>xWin(api,'pz_xcave',`الباب انفتح! الترتيب: ${P.ord.map(s=>P.syms[s].n).join(' ← ')}.`),900)},350);return}
-    tries--;tr();api.wrong();later(()=>{$('#xcw').classList.add('puff');later(()=>{$('#xcw').classList.remove('puff');seq=[];paint();busy=false;
-      if(tries<=0){seq=P.ord.slice();paint();api.over(`الترتيب الصحيح: ${P.ord.map(s=>P.syms[s].n).join(' ← ')}.`);return}api.msg(`انطفأت المشاعل. ${tries===1?'باقي محاولة واحدة.':'جرّب مرة ثانية.'}`)},700)},400)}
-  api.body.querySelectorAll('.xct').forEach(b=>b.onclick=()=>light(+b.dataset.i));$('#xcre').onclick=()=>{if(busy||api.ended)return;seq=[];paint();sfx.flip()};
-  pzHook({P,light,reset:()=>{seq=[];paint()}});
-  return{hint:k=>{if(k===1)return'رتّب في ذهنك: ابدأ بالنقوش التي تحدد مكانًا (الأول، الأخير)، ثم استعمل «قبل» و«بين» لتضيّق الباقي.';
-    if(k===2)return`المشعل الأول: «${P.syms[P.ord[0]].n}».`;return`الأخير: «${P.syms[P.ord[n-1]].n}»، والثاني: «${P.syms[P.ord[1]].n}».`},reveal:()=>`الترتيب: ${P.ord.map(s=>P.syms[s].n).join(' ← ')}.`}})}
+
 
 /* ---------- 6) قسمة الغنيمة: split the sacks so every share is fair ---------- */
 const XL_CREW=[{n:'القبطان',h:'cap'},{n:'البحّار',h:'band'},{n:'الطبّاخ',h:'cook'},{n:'المدفعي',h:'gun'}];
@@ -3380,28 +2999,7 @@ function xlMake(lv){const o=XL_LV[lv-1],crew=XL_CREW.slice(0,o.k),w=crew.map((_,
 const XL_HAT={cap:`<path d="M6 16q14-14 28 0q-14-4-28 0z" fill="#2B1C12" ${XI2}/><path d="M17 9.6h6M20 8v3.4" stroke="#F1E6CC" stroke-width=".9"/>`,band:`<path d="M9 15q11-8 22 0v3H9z" fill="${XR}" ${XI2}/><path d="M31 16l4 3-3 1" fill="${XR}" ${XI2}/>`,cook:`<path d="M12 16q-4-8 3-9q2-4 5-2q3-3 6 0q6 1 3 9z" fill="#F6F1E6" ${XI2}/>`,gun:`<path d="M9 16q11-9 22 0" fill="#3E6F62" ${XI2}/><path d="M9 16h22" ${XI2}/>`};
 const xlFace=h=>`<svg viewBox="0 0 40 40"><path d="M10 40q0-12 10-12t10 12z" fill="#F1E6CC" ${XI2}/><circle cx="20" cy="21" r="8" fill="#E9C9A0" ${XI}/><path d="M14 24q6 7 12 0q-1 6-6 6t-6-6z" fill="#5A3A22" ${XI2}/><circle cx="17" cy="20" r="1" fill="${XK}"/><circle cx="23" cy="20" r="1" fill="${XK}"/>${XL_HAT[h]}</svg>`;
 const XSACK=`<svg viewBox="0 0 40 40"><path d="M14 10q6 3 12 0l-2 5q10 6 9 15q-1 8-13 8T7 30q-1-9 9-15z" fill="#C9A36A" ${XI}/><path d="M15 15h10" ${XI2}/><path d="M12 30q8 3 16 0" fill="none" stroke="${XK}" stroke-width=".6" opacity=".6"/></svg>`;
-function runXLoot(){return pzPlay('pz_xloot',api=>{
-  const P=xlMake(api.lv),K=P.crew.length;const asg=P.bags.map(()=>-1);let sel=-1,miss=0,busy=false;const lim=3;
-  const rules=[`قسّم الأكياس على ${arN(K,['قرصان واحد','قرصانين','قراصنة','قرصانًا'])} بالعدل.`];if(P.ratio)rules.push('القبطان يأخذ ضعف نصيب كل واحد من الباقين.');if(P.same)rules.push(`كل قرصان يأخذ ${arN(P.per,['كيسًا واحدًا','كيسين','أكياس','كيسًا'])} بالضبط.`);if(P.gem)rules.push('الكيس الذي فيه الجوهرة للقبطان.');
-  api.body.innerHTML=paintedSheet('loot',`${xHead(pirateProp('loot/sack'),'قسمة الغنيمة')}<ol class="xnote">${rules.map(r=>`<li>${r}</li>`).join('')}<li>اضغط كيسًا ثم اضغط القرصان. والرقم على الكيس = عدد العملات.</li></ol>
-   <div class="xlcrew" style="--k:${K}">${P.crew.map((c,p)=>`<section class="xlp"><button type="button" class="loot-recipient" data-p="${p}"><i>${pirateProp('loot/'+({cap:'captain',band:'sailor',cook:'cook',gun:'gunner'})[c.h])}</i><b>${c.n}${P.ratio&&p===0?' <small>×٢</small>':''}</b><span class="xlsum" id="xls${p}"></span></button><div class="xlbags" id="xlb${p}"></div></section>`).join('')}</div>
-   <div class="xltray" id="xltray"></div><div class="xtools"><span class="xtries" id="xltry"></span><span class="xltot">المجموع: <b>${XAR(P.total)}</b> عملة</span></div>`);
-  const bag=i=>`<button class="xlbag${sel===i?' sel':''}${P.gem&&i===P.gemBag?' gem':''}" data-b="${i}">${pirateProp('loot/sack')}<b>${XAR(P.bags[i])}</b>${P.gem&&i===P.gemBag?`<em>${paintedProp('motion/art/treasure_gem.webp')}</em>`:''}</button>`;
-  const tr=()=>{$('#xltry').innerHTML=`محاولات: ${[...Array(lim)].map((_,k)=>`<i class="${k<lim-miss?'on':''}"></i>`).join('')}`};
-  const draw=()=>{$('#xltray').innerHTML=P.bags.map((_,i)=>asg[i]<0?bag(i):'').join('')||'<small>كل الأكياس وُزّعت</small>';const f=xlFair(P,asg);
-    P.crew.forEach((_,p)=>{$('#xlb'+p).innerHTML=P.bags.map((_,i)=>asg[i]===p?bag(i):'').join('');$('#xls'+p).textContent=XAR(f.sums[p])});
-    api.body.querySelectorAll('[data-b]').forEach(b=>b.onclick=e=>{e.stopPropagation();if(api.ended||busy)return;const i=+b.dataset.b;if(asg[i]>=0){asg[i]=-1;sel=-1;sfx.flip();draw();return}sel=sel===i?-1:i;sfx.pop();draw()})};
-  tr();draw();api.msg('وزّع الأكياس حتى يتساوى النصيب.');
-  function give(i,p){if(api.ended||busy||asg[i]>=0)return;asg[i]=p;sel=-1;tone(520+p*60,.05);draw();if(asg.every(x=>x>=0))check()}
-  function check(){const f=xlFair(P,asg);if(!f.bad.length&&f.gemOk){busy=true;api.body.querySelectorAll('.xlp').forEach(b=>b.classList.add('happy'));sfx.ok(3);later(()=>xWin(api,'pz_xloot',`قسمة عادلة: لكل واحد ${XAR(f.unit)} عملة${P.ratio?` وللقبطان ${XAR(f.unit*2)}`:''}.`),700);return}
-    miss++;tr();api.wrong();f.bad.forEach(p=>{const b=api.body.querySelector(`.loot-recipient[data-p="${p}"]`).closest('.xlp');b.classList.remove('angry');void b.offsetWidth;b.classList.add('angry')});
-    if(miss>=lim){busy=true;P.own.forEach((p,i)=>asg[i]=p);draw();api.over(`القسمة الصحيحة ظاهرة الآن: لكل واحد ${XAR(f.unit)} عملة${P.ratio?' وللقبطان الضعف':''}.`);return}
-    api.msg(!f.gemOk?'الجوهرة لازم تكون عند القبطان!':`القسمة مو عادلة: النصيب الصحيح ${XAR(f.unit)} لكل واحد${P.ratio?` و${XAR(f.unit*2)} للقبطان`:''}${P.same?` و${arN(P.per,['كيس واحد','كيسان','أكياس','كيسًا'])} لكل قرصان`:''}.`)}
-  api.body.querySelectorAll('.loot-recipient').forEach(b=>b.onclick=()=>{if(sel>=0)give(sel,+b.dataset.p)});pzHook({P,give,asg});
-  return{hint:k=>{const unit=P.total/P.wsum;if(k===1)return`احسب أولًا: المجموع ${XAR(P.total)} ÷ ${XAR(P.wsum)} = ${XAR(unit)} لكل نصيب. ابدأ بأكبر كيس وشوف إيش يكمله.`;
-    const i=P.bags.map((_,j)=>j).sort((a,b)=>P.bags[b]-P.bags[a])[0];if(k===2){for(let j=0;j<asg.length;j++)if(asg[j]>=0&&asg[j]!==P.own[j])asg[j]=-1;draw();return'شلت لك الأكياس اللي في المكان الغلط.'}
-    const p=P.own[i];return`أكبر كيس (${XAR(P.bags[i])}) يروح إلى ${P.crew[p].n}، ومعه: ${P.bags.map((v,j)=>j!==i&&P.own[j]===p?XAR(v):null).filter(Boolean).join(' و')}.`},
-   reveal:()=>`القسمة: ${P.crew.map((c,p)=>`${c.n}: ${P.bags.filter((_,i)=>P.own[i]===p).map(XAR).join('+')}`).join(' · ')}.`}})}
+
 
 /* ---------- 7) أين دُفن الكنز؟ (clues, and at the top levels one of them is a lie) ---------- */
 const TM_LV=[[6,.8,3,2,3,3,['beach','dir','touch']],[7,.75,3,2,3,3,['beach','dir','touch','row','col']],[7,.75,4,3,4,2,['beach','dir','touch','row','col','dist']],[8,.7,4,3,4,2,['beach','dir','touch','row','col','dist','far']],
@@ -3429,25 +3027,7 @@ function tmText(c,P){const nm=i=>P.marks[i].n;switch(c.t){
   case'row':return`الكنز في نفس الصف مع ${nm(c.L)}.`;case'col':return`الكنز في نفس العمود مع ${nm(c.L)}.`;case'touch':return`الكنز ملاصق ${tiLi(nm(c.L))} (ولو قطريًا).`;
   case'far':return`الكنز لا يلمس ${nm(c.L)}، ولا حتى قطريًا.`;case'dist':return`بين الكنز و${nm(c.L)} ${c.k===2?'خطوتان':c.k+' خطوات'} بالضبط.`;
   case'le':return`الكنز على بعد ${c.k===2?'خطوتين':c.k+' خطوات'} أو أقل من ${nm(c.L)}.`;case'closer':return`الكنز أقرب إلى ${nm(c.A)} منه إلى ${nm(c.B)}.`}return''}
-function runTMap(){return pzPlay('pz_tmap',api=>{
-  const P=tmMake(api.lv),n=P.n;let left=P.shovels,tool='dig',busy=false;const xs=new Set(),dug=new Set();
-  const cell=xIslandPuzzle(api,P,{seed:71,h:720,top:`<div class="xnote">${xHead(XS_.rose,'وصيّة القبطان')}<ol>${P.clues.map((c,i)=>`<li data-c="${i}">${tmText(c,P)}</li>`).join('')}</ol>${P.lie?'<p class="xlie">القبطان كذّاب في دليل واحد فقط! الباقي صحيح.</p>':''}<small>الخطوة = مربع للأعلى أو الأسفل أو الجانب. «شمال» = أعلى منه في الخريطة ولو في عمود آخر.</small></div>`,
-   tools:`<div class="xtools"><span class="xshov" id="xsh"></span><div class="seg xseg"><button class="on" data-tool="dig">${XS_.shovel}<span>احفر</span></button><button data-tool="x"><b class="xxi">✕</b><span>استبعد</span></button></div></div>`});
-  api.msg(`مربع واحد فقط يطابق${P.lie?' كل الأدلة ما عدا الكذبة':' كل الأدلة'}. معك ${arN(left,['مجرفة واحدة','مجرفتان','مجارف','مجرفة'])}.`);xShovels($('#xsh'),P.shovels,left);
-  api.body.querySelectorAll('.xnote li[data-c]').forEach(li=>li.onclick=()=>{li.classList.toggle('ok');sfx.flip()});
-  api.body.querySelectorAll('[data-tool]').forEach(b=>b.onclick=()=>{tool=b.dataset.tool;api.body.querySelectorAll('[data-tool]').forEach(x=>x.classList.toggle('on',x===b));sfx.pop()});
-  function tap(i){if(api.ended||busy||dug.has(i)||P.marks.some(m=>m.cell===i))return;const e=cell(i);
-    if(tool==='x'){xs.has(i)?xs.delete(i):xs.add(i);e.classList.toggle('xo',xs.has(i));tone(500,.03);return}
-    busy=true;e.classList.remove('xo');xs.delete(i);xDigFx(n,i,()=>{busy=false;dug.add(i);
-      if(i===P.T){e.classList.add('found');xFoundFx(n,i);xWin(api,'pz_tmap',`وجدت الكنز باستخدام ${arN(P.shovels-left+1,['مجرفة واحدة','مجرفتين','مجارف','مجرفة'])}${P.lie?`، والكذبة كانت: «${tmText(P.lie,P)}»`:''}.`);return}
-      e.classList.add('hole');left--;xShovels($('#xsh'),P.shovels,left);api.wrong();
-      if(left<=0){xFoundFx(n,P.T);api.over(`انتهت المجارف. الكنز ظهر في مكانه${P.lie?`، والكذبة كانت: «${tmText(P.lie,P)}»`:''}.`);return}
-      api.msg(`ليس هنا! باقي ${arN(left,['مجرفة واحدة','مجرفتان','مجارف','مجرفة'])}.`)})}
-  api.body.querySelectorAll('#xb .xc[data-i]').forEach(b=>b.onclick=()=>tap(+b.dataset.i));pzHook({P,tap,setTool:t=>tool=t});
-  return{hint:k=>{if(k===1)return P.lie?'جرّب افتراض أن كل دليل هو الكذبة واحدًا واحدًا: الافتراض الصحيح يترك مربعًا واحدًا.':'خذ الأدلة واحدًا واحدًا، واستعمل «استبعد» لتشطب كل مربع يكسر الدليل.';
-    if(k===2){if(P.lie)return`الكذبة هي: «${tmText(P.lie,P)}».`;const best=P.clues.map(c=>({c,bad:P.cand0.filter(x=>!tmSat(c,x,P))})).sort((a,b)=>b.bad.length-a.bad.length)[0];best.bad.forEach(x=>{xs.add(x);const e=cell(x);if(e)e.classList.add('xo')});return`طبّقت لك الدليل: «${tmText(best.c,P)}» وشطبت المربعات التي تكسره.`}
-    const r=(P.T/n)|0;for(let c=0;c<n;c++){const e=cell(r*n+c);if(e)e.classList.add('hl')}return'الكنز في الصف المضيء.'},
-   reveal:()=>{xFoundFx(n,P.T);return'الكنز كان في المربع الذي ظهر فيه الصندوق.'}}})}
+
 
 /* ---------- 8) احفر بذكاء ---------- */
 const TD_LV=[[5,0,2],[6,1,1],[6,2,1],[7,3,1],[7,3,0],[8,4,0],[8,5,0],[9,6,0]];
@@ -3464,26 +3044,7 @@ function tdBest(P,cand,left,dug){const memo=new Map(),opts=P.dig.filter(c=>!dug.
   for(const c of opts){const parts=new Map();for(const t of cand){if(t===c)continue;const d=tiMd(c,t,P.n);(parts.get(d)||parts.set(d,[]).get(d)).push(t)}
     const ok=[...parts.values()].every(a=>tdCan(a,left-1,P.dig,P.n,memo));if(ok)return c;if(parts.size>bp){bp=parts.size;best=c}}return best}
 const TDF=['حفرة واحدة','حفرتان','حفرات','حفرة'];
-function runTDig(){return pzPlay('pz_tdig',api=>{
-  const P=tdMake(api.lv),n=P.n;let left=P.digs,cand=P.dig.slice(),busy=false;const dug=new Set();
-  const cell=xIslandPuzzle(api,P,{seed:81,h:680,dig:1,top:`<div class="xnote">${xHead(XS_.shovel,'الرقم = خطواتك إلى الكنز')}<small>احفر في أي مربع فيظهر رقم: كم خطوة (أفقيًا وعموديًا، بدون قطري) بينه وبين الكنز. الأشجار والصخور ما تنحفر. معك ${arN(P.digs,TDF)}، وأقل عدد يضمن الفوز ${arN(P.K,TDF)}.</small></div>`,
-   tools:`<div class="xtools"><span class="xshov" id="xsh"></span><span class="xheat"><i></i>قريب · بعيد</span></div>`});
-  xShovels($('#xsh'),P.digs,left);api.msg('ابدأ الحفر!');
-  function tap(i){if(api.ended||busy||dug.has(i)||P.obst.has(i))return;busy=true;const e=cell(i);api.body.querySelectorAll('#xb .xc.cand,#xb .xc.hl').forEach(x=>x.classList.remove('cand','hl'));
-    xDigFx(n,i,()=>{busy=false;dug.add(i);left--;xShovels($('#xsh'),P.digs,left);const d=tiMd(i,P.T,n);
-      if(d===0){e.classList.add('found');xFoundFx(n,i);xWin(api,'pz_tdig',`وجدت الكنز في ${arN(P.digs-left,['حفرة واحدة','حفرتين','حفرات','حفرة'])}، وأقل عدد مضمون ${arN(P.K,['حفرة واحدة','حفرتين','حفرات','حفرة'])}.`);return}
-      cand=cand.filter(t=>t!==i&&tiMd(i,t,n)===d);const hue=Math.round(8+Math.min(1,(d-1)/(n-1))*200);e.classList.add('dnum');e.innerHTML=`<span class="xdn" style="--h:${hue}">${XAR(d)}</span>`;tone(900-d*60,.08,'sine',.06);
-      if(left<=0){xFoundFx(n,P.T);api.over('انتهت الحفر. الكنز ظهر في مكانه: قارن الأرقام بالمسافة إليه.');return}
-      api.msg(`على بعد ${tiSteps(d)} من الكنز. باقي ${arN(left,TDF)}.`)})}
-  api.body.querySelectorAll('#xb .xc[data-i]').forEach(b=>b.onclick=()=>tap(+b.dataset.i));pzHook({P,tap,cand:()=>cand,left:()=>left,dug});
-  return{hint:k=>{if(k===1)return'كل رقم يرسم حول الحفرة «ماسة» من المربعات على نفس البعد. حفرتان في زاويتين متباعدتين تتقاطع ماستاهما في مكان واحد أو مكانين.';
-    if(k===2){cand.forEach(c=>{const e=cell(c);if(e)e.classList.add('cand')});return`الكنز في واحد من المربعات المضيئة (${XAR(cand.length)}).`}
-    const c=tdBest(P,cand,left,dug);if(c==null)return null;cell(c).classList.add('hl');
-    /* claim a guarantee only when it is proven for the digs left; otherwise say it is the most informative dig */
-    const parts=new Map();for(const t of cand){if(t===c)continue;const d=tiMd(c,t,n);(parts.get(d)||parts.set(d,[]).get(d)).push(t)}
-    const sure=[...parts.values()].every(a=>tdCan(a,left-1,P.dig,n,new Map()));
-    return sure?'احفر في المربع المضيء: يضمن لك الوصول بالحفر الباقية.':'احفر في المربع المضيء: هو الأكثر كشفًا الآن، لكنه لا يضمن الفوز بالحفر الباقية. قد تحتاج قليلًا من الحظ.'},
-   reveal:()=>{xFoundFx(n,P.T);return'هنا كان الكنز.'}}})}
+
 
 /* ---------- 9) قفل الصندوق: crack the symbol lock, open the chest ---------- */
 const XK_SYM=[{k:'skull',n:'جمجمة'},{k:'anchor',n:'مرساة'},{k:'sun',n:'شمس'},{k:'moon',n:'قمر'},{k:'star',n:'نجمة'},{k:'sword',n:'سيف'},{k:'coin',n:'عملة'}];
@@ -3492,64 +3053,18 @@ const xkIcon=k=>k==='coin'?XS_.coin.replace('viewBox="0 0 20 20"','viewBox="-2 -
 function xkScore(code,g){let gold=0,silver=0;const a=[],b=[];code.forEach((c,i)=>{if(g[i]===c)gold++;else{a.push(c);b.push(g[i])}});b.forEach(x=>{const j=a.indexOf(x);if(j>=0){silver++;a.splice(j,1)}});return[gold,silver]}
 function xkAll(L,S,rep){const out=[];const rec=a=>{if(a.length===L){out.push(a.slice());return}for(let s=0;s<S;s++){if(!rep&&a.includes(s))continue;a.push(s);rec(a);a.pop()}};rec([]);return out}
 function xkMake(lv){const[L,S,T,rep]=XK_LV[lv-1];const syms=shuffle(XK_SYM.slice()).slice(0,S);let code;do{code=[...Array(L)].map(()=>rnd(S))}while(!rep&&new Set(code).size<L||rep&&new Set(code).size===L&&Math.random()<.5);return{L,S,T,rep:!!rep,syms,code}}
-function runXLock(){return pzPlay('pz_xlock',api=>{
-  const P=xkMake(api.lv);const dial=[...Array(P.L)].map(()=>-1),hist=[];let busy=false,slot=0;
-  api.body.innerHTML=xSheet(`${xHead(XS_.key,'قفل الصندوق')}<ol class="xnote"><li>القفل له ${arN(P.L,['رمز واحد','رمزان','رموز','رمزًا'])}${P.rep?'، وقد يتكرر الرمز':' مختلفة'}.</li><li>بعد كل محاولة: كل <b class="xkg">عملة ذهبية</b> = رمز صحيح في مكانه، وكل <b class="xks">عملة فضية</b> = رمز صحيح في مكان خطأ.</li><li>معك ${arN(P.T,['محاولة واحدة','محاولتان','محاولات','محاولة'])}.</li></ol>
-   <div class="xchestw xkchest" id="xkc">${xChestSVG()}<div class="xprize" id="xkprize"></div></div>
-   <div class="xkdials ltr" id="xkd"></div><div class="xkpal ltr">${P.syms.map((s,i)=>`<button data-s="${i}" aria-label="${s.n}">${xkIcon(s.k)}</button>`).join('')}</div>
-   <div class="xkbtns"><button class="cta ghost xsm" id="xkclr">امسح</button><button class="go-btn xsm" id="xkgo">جرّب المفتاح</button></div><div class="xkhist ltr" id="xkh"></div>`,860,91);
-  const draw=()=>{$('#xkd').innerHTML=dial.map((s,i)=>`<button class="xkdial${i===slot?' on':''}" data-d="${i}">${s>=0?xkIcon(P.syms[s].k):''}</button>`).join('');$('#xkd').querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{slot=+b.dataset.d;draw()});
-    $('#xkh').innerHTML=hist.map(([g,[a,b]],k)=>`<div class="xkrow"><span class="xkn">${XAR(k+1)}</span>${g.map(s=>`<i>${xkIcon(P.syms[s].k)}</i>`).join('')}<span class="xkfb">${'<em class="g"></em>'.repeat(a)}${'<em class="s"></em>'.repeat(b)}${a+b===0?'<em class="z"></em>':''}</span></div>`).reverse().join('');$('#xkgo').disabled=dial.some(s=>s<0)};
-  draw();api.msg(`اكسر القفل. باقي ${arN(P.T,['محاولة واحدة','محاولتان','محاولات','محاولة'])}.`);
-  api.body.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{if(api.ended||busy)return;dial[slot]=+b.dataset.s;slot=(slot+1)%P.L;tone(600+ +b.dataset.s*50,.04);draw()});
-  $('#xkclr').onclick=()=>{if(busy)return;dial.fill(-1);slot=0;draw()};
-  function open(){const c=$('#xkc'),tr=txStep('pz_xlock'),T=tr&&typeof tr==='object'?tr:null;$('#xkprize').innerHTML=(T||XT[0]).s;
-    [[50,'s1'],[900,'s2'],[1350,'s3'],[1950,'s4']].forEach(([t,s])=>later(()=>{c.classList.add(s);if(s==='s2')tone(220,.15,'square',.05);if(s==='s3'){sfx.lvl();for(let k=0;k<16;k++){const q=document.createElement('i');q.className='xcoin';q.innerHTML=XS_[k%4?'coin':'gem'];c.appendChild(q);const a=-Math.PI*(.12+.76*Math.random()),v=60+Math.random()*80;
-      q.animate([{transform:'translate(-50%,-50%) scale(.4)',opacity:1},{transform:`translate(calc(-50% + ${Math.cos(a)*v*.6}px),calc(-50% + ${Math.sin(a)*v}px)) rotate(${200*Math.random()}deg)`,opacity:1,offset:.55},{transform:`translate(calc(-50% + ${Math.cos(a)*v}px),calc(-50% + ${Math.sin(a)*v*.3+60}px))`,opacity:0}],{duration:1300+Math.random()*300,easing:'ease-out',fill:'forwards'})}}},t));
-    later(()=>api.win(T?`فتحت الصندوق في ${arN(hist.length,['محاولة واحدة','محاولتين','محاولات','محاولة'])} ووجدت «${T.n}»! انضم لخزانة الكنوز، وبدأت رحلة جديدة.`:`فتحت القفل في ${arN(hist.length,['محاولة واحدة','محاولتين','محاولات','محاولة'])}.`),2900)}
-  function guess(g){if(api.ended||busy||g.some(s=>s<0))return;const sc=xkScore(P.code,g);hist.push([g.slice(),sc]);dial.fill(-1);slot=0;draw();
-    if(sc[0]===P.L){busy=true;sfx.ok(3);api.msg('طق! القفل انفتح.');open();return}tone(240,.08,'triangle');
-    if(hist.length>=P.T){busy=true;dial.splice(0,P.L,...P.code);draw();api.over(`انتهت المحاولات. الرمز كان: ${P.code.map(s=>P.syms[s].n).join(' · ')}.`);return}
-    api.msg(`${sc[0]?`${XAR(sc[0])} ذهبية`:'ولا ذهبية'}${sc[1]?` و${XAR(sc[1])} فضية`:''}. باقي ${arN(P.T-hist.length,['محاولة واحدة','محاولتان','محاولات','محاولة'])}.`)}
-  $('#xkgo').onclick=()=>guess(dial);pzHook({P,guess,hist});
-  const consistent=()=>xkAll(P.L,P.S,P.rep).filter(c=>hist.every(([g,s])=>{const t=xkScore(c,g);return t[0]===s[0]&&t[1]===s[1]}));
-  return{hint:k=>{if(k===1)return'ابدأ بمحاولات تكشف أي الرموز موجودة، ثم غيّر مكان رمز واحد كل مرة لتعرف مكانه.';const c=consistent();
-    if(k===2)return`الرموز الممكنة الآن: ${XAR(c.length)}. الرمز الأول في القفل «${P.syms[P.code[0]].n}».`;const g=c.find(x=>x[0]===P.code[0])||c[0];dial.splice(0,P.L,...g);draw();return'وضعت لك محاولة تتفق مع كل النتائج السابقة.'},
-   reveal:()=>`الرمز: ${P.code.map(s=>P.syms[s].n).join(' · ')}.`}})}
+
 /* ---------- registry ---------- */
 const TX_IDS=XST.map(s=>s.id);
 const PZ_X=[
- {id:'pz_tpath',maxLv:8,col:['#9ED27A','#3FA0E0'],name:'خريطة القرصان',lab:'Pirate directions',cat:'spa',why:'تتبّع المسار ذهنيًا بالاتجاهات والخطوات، مع أوامر نسبية وبوصلة مقلوبة وتعليمات تختفي: ذاكرة عاملة مكانية.',how:['ابدأ من المعلم المذكور.','امشِ في ذهنك حسب كل أمر.','اضغط المربع الذي ينتهي عنده المسار.'],run:runTPath},
- {id:'pz_xreef',maxLv:8,col:['#7E9C8E','#2F5E6E'],name:'ممر الشعاب',lab:'Sliding reef',cat:'spa',why:'القارب ينزلق حتى يصطدم، والدوّامات تغيّر اتجاهه: تخطيط عدة حركات للأمام والتفكير من الهدف للخلف.',how:['اختر اتجاهًا فينزلق القارب.','استعمل الشعاب والدوّامات لتوقفه.','أوصله للخليج قبل ما تخلص الحركات.'],run:runXReef},
- {id:'pz_xbridge',maxLv:8,col:['#C99A62','#7A4A22'],name:'جسر الوادي',lab:'Plank bridge',cat:'log',why:'اختيار مجموعة ألواح تقع أطرافها على الأعمدة بالضبط، مع ألواح فخ: تخطيط وحساب وتجنّب الطرق المسدودة.',how:['اختر لوحًا فيمتد من نهاية الجسر.','طرفه لازم يقع على عمود.','اعبر للحافة الثانية.'],run:runXBridge},
- {id:'pz_xcave',maxLv:8,col:['#E8A33A','#7A3A1E'],name:'مشاعل الكهف',lab:'Torch order',cat:'log',why:'استنتاج ترتيب كامل من نقوش جزئية (قبل، بين، متتاليان): منطق ترتيبي على طريقة ألغاز أينشتاين.',how:['اقرأ النقوش على الباب.','أشعل المشاعل بالترتيب.','لو أخطأت تنطفئ كلها.'],run:runXCave},
- {id:'pz_xloot',maxLv:8,col:['#E9C46A','#9B2B1F'],name:'قسمة الغنيمة',lab:'Fair split',cat:'log',why:'تقسيم الأرقام إلى مجموعات متساوية بشروط: حساب ذهني وتجربة منظمة.',how:['احسب نصيب كل قرصان.','وزّع الأكياس عليهم.','الكل لازم ياخذ حقه بالضبط.'],run:runXLoot},
- {id:'pz_tmap',maxLv:8,col:['#F2D69A','#E2A93B'],name:'أين دُفن الكنز؟',lab:'Treasure deduction',cat:'log',why:'استنتاج منطقي على خريطة، وفي المستويات العالية دليل كاذب لازم تكشفه: مثل ألغاز البروفيسور لايتون.',how:['اقرأ وصيّة القبطان.','استبعد المربعات التي تكسر الأدلة.','احفر في المربع الوحيد الباقي.'],run:runTMap},
- {id:'pz_tdig',maxLv:8,col:['#FFD45A','#E05A47'],name:'احفر بذكاء',lab:'Smart dig',cat:'log',why:'كل حفرة تعطيك بُعدًا عن الكنز، وتقاطع الأبعاد يكشف مكانه: تفكير استنتاجي بأقل عدد محاولات.',how:['احفر فيظهر بُعدك عن الكنز.','قاطع الأرقام لتحدد مكانه.','لا تخلص الحفر قبل ما تلقاه.'],run:runTDig},
- {id:'pz_xlock',maxLv:8,col:['#C9962E','#5E3519'],name:'قفل الصندوق',lab:'Symbol lock',cat:'log',why:'كسر رمز بالمحاولة والتغذية الراجعة (لعبة العقل المدبّر): كل محاولة لازم تختبر فرضية.',how:['ركّب رموز القفل وجرّب.','الذهبية = صحيح في مكانه، والفضية = صحيح في مكان آخر.','افتح الصندوق قبل ما تخلص المحاولات.'],run:runXLock}];
+ ];
 PZ_X.forEach(g=>{Object.assign(g,{puz:1,hidden:1,noIndex:1,nocd:1,norm:m=>m});G.push(g);GM[g.id]=g});
 
 Object.assign(I,{
- pz_tpath:'<svg viewBox="0 0 48 48" fill="#0A0E1C"><ellipse cx="12" cy="36" rx="3.5" ry="5"/><ellipse cx="20" cy="30" rx="3.5" ry="5" opacity=".75"/><ellipse cx="26" cy="22" rx="3.5" ry="5" opacity=".6"/><path d="M34 8l8 8M42 8l-8 8" stroke="#0A0E1C" stroke-width="4" stroke-linecap="round"/></svg>',
- pz_xreef:'<svg viewBox="0 0 48 48" fill="#0A0E1C"><path d="M8 30h32l-6 8H14z"/><path d="M24 30V8l12 18H24z" opacity=".6"/><path d="M4 42q5-3 10 0t10 0 10 0 10 0" stroke="#0A0E1C" stroke-width="2.4" fill="none"/></svg>',
- pz_xbridge:'<svg viewBox="0 0 48 48" fill="#0A0E1C"><path d="M2 40V24h8v16zM38 40V24h8v16z"/><path d="M10 22h28v4H10z"/><path d="M22 26h4v14h-4z" opacity=".5"/></svg>',
- pz_xcave:'<svg viewBox="0 0 48 48" fill="#0A0E1C"><path d="M4 44q0-30 20-32q20 2 20 32z" opacity=".45"/><path d="M16 44q0-14 8-14t8 14z"/><path d="M10 20q-4-4 0-10q1 4 3 4q1 4-3 6z"/><path d="M38 20q-4-4 0-10q1 4 3 4q1 4-3 6z"/></svg>',
- pz_xloot:'<svg viewBox="0 0 48 48" fill="#0A0E1C"><path d="M10 14q5 3 10 0l-2 4q8 5 7 13q-1 7-10 7T5 31q-1-8 7-13z"/><path d="M30 18q4 2 8 0l-1 3q6 4 5 10q-1 6-8 6t-8-6q-1-6 5-10z" opacity=".55"/></svg>',
- pz_tmap:'<svg viewBox="0 0 48 48" fill="#0A0E1C"><path d="M4 10l12-4 16 6 12-4v30l-12 4-16-6-12 4z" opacity=".35"/><path d="M16 6v30M32 12v30" stroke="#0A0E1C" stroke-width="2" opacity=".5"/><path d="M20 20l8 8M28 20l-8 8" stroke="#0A0E1C" stroke-width="4" stroke-linecap="round"/></svg>',
- pz_tdig:'<svg viewBox="0 0 48 48" fill="#0A0E1C"><path d="M34 4L22 28" stroke="#0A0E1C" stroke-width="4.5" stroke-linecap="round"/><path d="M18 26l8 4-5 13q-4 3-7 0l-1-9z"/><ellipse cx="34" cy="40" rx="10" ry="4" opacity=".4"/></svg>',
- pz_xlock:'<svg viewBox="0 0 48 48" fill="#0A0E1C"><path d="M6 22q0-14 18-14t18 14v4H6z" opacity=".55"/><rect x="6" y="26" width="36" height="16" rx="2"/><path d="M20 22h8v10q0 4-4 6q-4-2-4-6z" fill="#fff" opacity=".7"/></svg>'});
+ });
 pzDailyType=function(){const r=seeded(+dayKey().replace(/-/g,'')+7);const all=['pz_rid',...PZ_TYPES,...TX_IDS];return all[Math.floor(r()*all.length)]};
 Object.assign(ART_FN,{
- pz_tmap:B=>{B.bg(ARTC.sky,.45);B.wc(B.ell(210,160,160,95),ARTC.sand,{a:.55,amp:14});B.wc(B.ell(205,150,110,62),ARTC.sage,{a:.32,amp:10});B.palm(140,160,1);B.palm(300,150,.9);B.house(225,128,.8);B.ink([[120,215],[170,200],[215,214],[262,192]],{w:2,a:.55,j:1.5});B.ink([[262,182],[282,202]],{w:4});B.ink([[282,182],[262,202]],{w:4});B.frame()},
- pz_tpath:B=>{B.bg('#E9D7B0',.3);B.wc(B.rect(40,30,340,240),'#F3E2BC',{a:.6,amp:6});B.ink([[40,30],[380,30],[380,270],[40,270]],{close:true,w:1.6,a:.5});B.wc(B.ell(210,150,120,80),ARTC.sage,{a:.25,amp:12});
-   [[90,220],[120,200],[150,190],[185,170],[210,140],[240,120],[270,110]].forEach(([x,y])=>B.wc(B.ell(x,y,5,7),ARTC.wood,{a:.5,amp:1}));B.ink([[300,95],[320,115]],{w:4});B.ink([[320,95],[300,115]],{w:4});B.frame()},
- pz_xreef:B=>{B.bg(ARTC.sky,.5);[[90,200],[300,120],[200,240],[330,230]].forEach(([x,y])=>B.wc(B.ell(x,y,30,14),'#BFB49B',{a:.6,amp:5}));B.wc(B.rect(150,120,90,30),ARTC.wood,{a:.6});B.ink([[195,120],[195,50]],{w:2});B.wc([[198,55],[240,110],[198,112]],'#F3E2BC',{a:.7});B.frame()},
- pz_xbridge:B=>{B.bg('#E9DDBE',.3);B.wc(B.rect(0,140,80,160),'#C9BFA6',{a:.6});B.wc(B.rect(340,140,80,160),'#C9BFA6',{a:.6});[[160,150],[250,150]].forEach(([x,y])=>B.wc(B.rect(x,y,22,150),'#BDB49E',{a:.6}));B.wc(B.rect(80,130,260,12),ARTC.wood,{a:.75});B.wc(B.rect(0,270,420,40),ARTC.sky,{a:.5});B.frame()},
- pz_xcave:B=>{B.bg('#3A2E28',.5);B.wc(B.ell(210,240,150,170),'#8E8576',{a:.6,amp:10});B.wc(B.ell(210,250,60,80),'#1E1A16',{a:.85});[[110,150],[310,150]].forEach(([x,y])=>{B.wc(B.ell(x,y,14,24),ARTC.gold,{a:.7});B.wc(B.rect(x-4,y+20,8,40),ARTC.wood,{a:.7})});B.frame()},
- pz_xloot:B=>{B.bg('#EFE3CC',.3);[[120,190],[210,175],[300,195]].forEach(([x,y])=>{B.wc(B.ell(x,y,40,44),'#C9A36A',{a:.65,amp:5});B.wc(B.ell(x,y-50,14,8),'#8A5A33',{a:.6})});[[160,240],[250,250],[200,230]].forEach(([x,y])=>B.wc(B.ell(x,y,14,6),ARTC.gold,{a:.7}));B.frame()},
- pz_tdig:B=>{B.bg(ARTC.sand,.4);B.wc(B.rect(-10,180,440,130),'#D9B36C',{a:.4});[[140,200],[220,230],[300,205]].forEach(([x,y])=>{B.wc(B.ell(x,y,24,10),'#5A3A22',{a:.5});B.wc(B.ell(x,y-12,30,10),ARTC.sand,{a:.4})});B.palm(70,190,1.1);
-   B.wc(B.rect(250,150,70,44),ARTC.wood,{a:.5});B.wc(B.ell(285,150,38,16),ARTC.gold,{a:.35});B.ink([[250,150],[320,150],[320,194],[250,194]],{close:true,w:1.6});B.frame()},
- pz_xlock:B=>{B.bg('#E9DDBE',.3);B.wc(B.rect(110,140,200,110),ARTC.wood,{a:.7});B.wc(B.ell(210,140,100,50),'#9A6230',{a:.7});B.wc(B.rect(190,160,40,50),ARTC.gold,{a:.8});B.ink([[110,140],[310,140],[310,250],[110,250]],{close:true,w:1.8});B.frame()}});
+ });
 {const _rp=renderPuz;renderPuz=function(){_rp();txBind()}}
 /* ================= v31: جزيرة الجمجمة — the second voyage; every station hands you what opens the next ================= */
 const XITEM={bell:{n:'جرس السفينة'},mapp:{n:'الخريطة الكاملة'},oldkey:{n:'المفتاح العتيق'},lantern:{n:'فانوس المدّ'}};
@@ -3656,25 +3171,7 @@ function yhMake(lv){const[w,h,k,nc,minM]=YH_LV[lv-1];let best=null;
     const P={w,h,k,nc,cell,start,hatch,keyAt};const s=yhSolve(P);if(!s)continue;if(nc&&yhSolve({...P,cell:cell.map(c=>c.t==='lever'?{t:'floor'}:c)}))continue;P.min=s.length;P.sol=s;
     if(P.min>=minM)return P;if(!best||P.min>best.min)best=P}return best||yhMake(Math.max(1,lv-1))}
 const YH_COL=['#C2452A','#3E6FC2','#2E9A6A'];
-function runYHold(){return pzPlay('pz_yhold',api=>{
-  const P=yhMake(api.lv),{w,h}=P;let s={pos:P.start,key:0,mask:0},t=0,busy=false;
-  const pc=i=>`left:${(i%w)*100/w}%;top:${((i/w)|0)*100/h}%;width:${100/w}%;height:${100/h}%`;
-  const cells=P.cell.map((c,i)=>c.t==='wall'?`<div class="yhc" style="${pc(i)}">${Math.random()<.5?XS_.barrel:XS_.crate}</div>`:c.t==='door'?`<div class="yhc yhdoor" data-c="${c.c}" style="${pc(i)};--dc:${YH_COL[c.c]}"><svg viewBox="0 0 40 40"><rect x="3" y="3" width="34" height="34" fill="none" stroke="${XK}" stroke-width="2"/>${[9,16,24,31].map(x=>`<path d="M${x} 3v34" stroke="#3B3836" stroke-width="3"/>`).join('')}<circle cx="20" cy="20" r="5" fill="var(--dc)" ${XI2}/></svg></div>`:c.t==='lever'?`<div class="yhc yhlev" data-c="${c.c}" style="${pc(i)};--dc:${YH_COL[c.c]}"><svg viewBox="0 0 40 40"><rect x="10" y="28" width="20" height="7" rx="2" fill="#5E5754" ${XI2}/><g class="yhh"><path d="M20 30L12 10" stroke="${XK}" stroke-width="2.6" stroke-linecap="round"/><circle cx="12" cy="10" r="4.4" fill="var(--dc)" ${XI2}/></g></svg></div>`:'').join('');
-  api.body.innerHTML=xSheet(`${xHead(XS_.wreck,'السفينة الغارقة')}<ol class="xnote"><li>خذ المفتاح العتيق واطلع من الفتحة فوق.</li><li>الماء يرتفع صفًا كل ${arN(P.k,AN.mv)}. لا تخلّيه يوصلك!</li>${P.nc?'<li>كل ذراع يفتح ويقفل الأبواب اللي بلونه.</li>':''}</ol>
-   <div class="yhw ltr" id="yhw" style="aspect-ratio:${w}/${h}">${cells}<div class="yhc yhkey" id="yhk" style="${pc(P.keyAt)}">${XS_.oldkey}</div><div class="yhc" style="${pc(P.hatch)}">${XS_.hatch}</div><div class="yhwater" id="yhwa"><svg viewBox="0 0 80 8" preserveAspectRatio="none"><path d="M0 4q5-4 10 0t10 0 10 0 10 0 10 0 10 0 10 0 10 0V8H0z" fill="#5F8E86"/></svg></div><div class="xpirate yhp" id="yhp" style="${pc(P.start)}">${XS_.pirate}</div></div>
-   <div class="xpad ltr">${[0,3,1,2].map(d=>`<button data-d="${d}" aria-label="${TI_DIR[d]}"><svg viewBox="0 0 40 40"><path d="${XARW[d]}" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`).join('')}<span class="xmv" id="yhm"></span></div>`,760,131);
-  const paint=()=>{const lvl=Math.floor(t/P.k);$('#yhwa').style.height=`${lvl*100/h}%`;api.body.querySelectorAll('.yhdoor').forEach(e=>e.classList.toggle('open',!!((s.mask>>+e.dataset.c)&1)));api.body.querySelectorAll('.yhlev').forEach(e=>e.classList.toggle('on',!!((s.mask>>+e.dataset.c)&1)));
-    $('#yhk').classList.toggle('got',!!s.key);$('#yhp').style.cssText=pc(s.pos);const nx=P.k-(t%P.k);$('#yhm').innerHTML=`الحركات <b>${XAR(t)}</b> · الماء يرتفع بعد ${arN(nx,AN.mv)}${s.key?' · <b>معك المفتاح</b>':''}`};
-  paint();api.msg('اجمع المفتاح واطلع قبل ما يغمرك الماء.');
-  function go(d){if(api.ended||busy)return;const r=yhMove(P,s,d);if(!r){tone(140,.07);return}const hadK=s.key;s=r;t++;paint();tone(330+((t*37)%200),.04);
-    if(s.key&&!hadK){sfx.ok(2);api.msg('حصلت المفتاح! الحين للفتحة.')}if(P.cell[s.pos].t==='lever')tone(220,.12,'square',.04);
-    const lvl=Math.floor(t/P.k);if(((s.pos/w)|0)>=h-lvl){busy=true;$('#yhp').classList.add('sink');later(()=>api.over(`الماء غمرك. أقصر طريق كان ${arN(P.min,AN.mv)}.`),600);return}
-    if(s.pos===P.hatch&&s.key){busy=true;$('#yhp').classList.add('climb');later(()=>xWin(api,'pz_yhold',`طلعت من السفينة في ${arN(t,AN.mv)}${t===P.min?'، أقصر طريق ممكن!':'.'}`),700);return}
-    if(s.pos===P.hatch)api.msg('الفتحة مقفلة: تحتاج المفتاح العتيق.');if(!yhSolve(P,s,t))api.msg('انتبه: ما عاد فيه طريق ينجّيك من هنا. جرّب «إعادة».')}
-  api.body.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>go(+b.dataset.d));keyH=e=>{const m={ArrowUp:0,ArrowRight:1,ArrowDown:2,ArrowLeft:3}[e.key];if(m!=null)go(m)};
-  let sx=0,sy=0;const W2=$('#yhw');W2.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});W2.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.max(Math.abs(dx),Math.abs(dy))<24)return;go(Math.abs(dx)>Math.abs(dy)?(dx>0?1:3):(dy>0?2:0))});
-  pzHook({P,go,st:()=>({...s,t})});  return{hint:k=>{if(k===1)return'خطط الطريق كله قبل أول خطوة: المفتاح، ثم الأذرع اللي تفتح طريقك، ثم الفتحة. كل خطوة زايدة ترفع الماء.';const sol=yhSolve(P,s,t);if(!sol)return'ما فيه طريق من هنا: اضغط «إعادة».';
-    if(k===2)return`من مكانك يكفيك ${arN(sol.length,AN.mv)}.`;return`الخطوات الثلاث الجاية: ${sol.slice(0,3).map(d=>TI_DIRT[d]).join('، ')}.`},reveal:()=>`أقصر طريق: ${P.sol.map(d=>TI_DIRT[d]).join('، ')}.`}})}
+
 
 /* ---------- 4) صخور المدّ: rocks rise and sink in rhythm; cross without getting wet ---------- */
 const YT_LV=[[5,3,5],[5,4,6],[6,4,7],[6,5,8],[6,5,9],[7,5,10],[7,6,11],[7,6,12]];
@@ -3687,25 +3184,7 @@ function ytSolve(P,pos,t){const L=12,key=(p,tt)=>p*L+tt%L,seen=new Map([[key(pos
 function ytMake(lv){const[w,h,minM]=YT_LV[lv-1];let best=null;
   for(let t=0;t<500;t++){const rock=[];for(let y=1;y<=h;y++)for(let x=0;x<w;x++)if(Math.random()<.5){const ty=lv<=2?pick(YT_TY.slice(0,4)):pick(YT_TY.slice(lv>=6?1:0));rock[y*w+x]={...ty,ph:rnd(ty.p)}}
     const start=(h+1)*w+rnd(w),P={w,h,rock,start};const s=ytSolve(P,start,0);if(!s)continue;P.min=s.length;P.sol=s;if(P.min>=minM)return P;if(!best||P.min>best.min)best=P}return best}
-function runYTide(){return pzPlay('pz_ytide',api=>{
-  const P=ytMake(api.lv),{w,h}=P,H=h+2,lim=P.min+3;let pos=P.start,t=0,busy=false;
-  const pc=i=>`left:${(i%w)*100/w}%;top:${((i/w)|0)*100/H}%;width:${100/w}%;height:${100/H}%`;
-  const rocks=P.rock.map((r,i)=>r?`<div class="ytr" data-i="${i}" style="${pc(i)}"><i>${XS_.reefc}</i><b></b></div>`:'').join('');
-  api.body.innerHTML=xSheet(`${xHead(XS_.lantern,'صخور المدّ')}<ol class="xnote"><li>اعبر من الشاطئ تحت للشاطئ فوق.</li><li>الصخور تطلع وتغطس بإيقاع ثابت، وكل حركة أو انتظار = دقة من الإيقاع.</li><li>الرقم على الصخرة: بعد كم دقة يتغير حالها. لا تقف على صخرة بتغطس!</li><li>معك ${arN(lim,AN.mv)} على الأكثر.</li></ol>
-   <div class="ytw ltr" id="ytw" style="aspect-ratio:${w}/${H};--H:${H}"><div class="ytsea"><svg viewBox="0 0 80 8" preserveAspectRatio="none"><path d="M0 4q5-4 10 0t10 0 10 0 10 0 10 0 10 0 10 0 10 0" fill="none" stroke="#fff" stroke-opacity=".5"/></svg></div><div class="ytbank top"></div><div class="ytbank bot"></div>${rocks}<div class="xpirate ytp" id="ytp" style="${pc(pos)}">${XS_.pirate}</div></div>
-   <div class="xpad ltr ytpad">${[0,3,1,2].map(d=>`<button data-a="${d}" aria-label="${TI_DIR[d]}"><svg viewBox="0 0 40 40"><path d="${XARW[d]}" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`).join('')}<button data-a="4" class="ytwait">انتظر</button><span class="xmv" id="ytm"></span></div>`,780,141);
-  const paint=()=>{api.body.querySelectorAll('.ytr').forEach(e=>{const r=P.rock[+e.dataset.i],up=ytUp(r,t);e.classList.toggle('up',up);let k=1;while(k<12&&ytUp(r,t+k)===up)k++;e.querySelector('b').textContent=r.p===1?'':XAR(k)});
-    $('#ytp').style.cssText=pc(pos);$('#ytm').innerHTML=`<b>${XAR(t)}</b>/${XAR(lim)}`};
-  paint();api.msg('راقب الإيقاع واعبر.');
-  function act(a){if(api.ended||busy)return;let np=pos;if(a<4){const x=pos%w+D4[a][0],y=((pos/w)|0)+D4[a][1];if(!inb(x,y,w,H)){tone(140,.07);return}np=y*w+x}
-    t++;pos=np;paint();tone(a===4?260:420,.05);
-    if(!ytSafe(P,pos,t)){busy=true;$('#ytp').classList.add('sink');later(()=>api.over(`غرقت! أقصر عبور كان ${arN(P.min,AN.mv)}.`),600);return}
-    if(((pos/w)|0)===0){busy=true;xWin(api,'pz_ytide',`عبرت في ${arN(t,AN.mv)}${t===P.min?'، بأقل عدد ممكن!':'.'}`);return}
-    if(t>=lim){busy=true;api.over(`المدّ رجع وسدّ الطريق. أقصر عبور كان ${arN(P.min,AN.mv)}.`)}}
-  api.body.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>act(+b.dataset.a));keyH=e=>{const m={ArrowUp:0,ArrowRight:1,ArrowDown:2,ArrowLeft:3,' ':4}[e.key];if(m!=null)act(m)};
-  pzHook({P,act,st:()=>({pos,t})});
-  return{hint:k=>{if(k===1)return'الانتظار سلاحك: أحيانًا أسرع طريق يبدأ بوقفة حتى تطلع الصخرة اللي قدامك.';const s=ytSolve(P,pos,t);if(!s)return'ما فيه طريق آمن من هنا: اضغط «إعادة».';
-    if(k===2)return`من مكانك يكفيك ${arN(s.length,AN.mv)}.`;return`الحركات الثلاث الجاية: ${s.slice(0,3).map(a=>a===4?'انتظر':TI_DIRT[a]).join('، ')}.`},reveal:()=>`أقصر عبور: ${P.sol.map(a=>a===4?'انتظر':TI_DIRT[a]).join('، ')}.`}})}
+
 
 /* ---------- 5) باب المعبد: geared rune rings; line up the runes you earned ---------- */
 const YD_LV=[[3,'a',3],[3,'b',4],[4,'a',4],[4,'b',5],[4,'b',6],[4,'c',6],[4,'c',7],[4,'d',8]];
@@ -3717,39 +3196,18 @@ function ydMake(lv,want){const[R,kind,minM]=YD_LV[lv-1],lev=ydLevers(R,kind);let
   for(let t=0;t<200;t++){const rings=[...Array(R)].map(()=>shuffle([0,1,2,3,4,5])),runes=want&&want.length>=R?want.slice(0,R):shuffle([0,1,2,3,4,5]).slice(0,R);
     const goal=runes.map((r,i)=>(6-rings[i].indexOf(r))%6),start=goal.map(()=>rnd(6)),P={R,lev,rings,runes,goal,start};const s=ydBFS(P,start);if(!s)continue;P.min=s.length;P.sol=s;
     if(P.min>=minM)return P;if(!best||P.min>best.min)best=P}return best}
-function runYDoor(){return pzPlay('pz_ydoor',api=>{
-  const P=ydMake(api.lv,txRunesNow()),R=P.R,lim=P.min+2;let st=P.start.slice(),pulls=0,busy=false;const RN=R===3?['الخارجية','الوسطى','الداخلية']:['الخارجية','الثانية','الثالثة','الداخلية'];
-  const ringSvg=P.rings.map((ring,i)=>{const r=[94,74,54,34][i];return`<g class="ydr" id="ydr${i}" style="transform:rotate(${st[i]*60}deg)"><circle r="${r}" fill="${i%2?'#D8C49A':'#C9B48E'}" ${XI}/>${ring.map((k,j)=>`<g transform="rotate(${j*60}) translate(0 ${-(r-10)})"><g transform="rotate(${-j*60}) translate(-7 -7) scale(.58)">${xRune(k).replace('<svg viewBox="0 0 24 24">','').replace('</svg>','')}</g></g>`).join('')}${[...Array(24)].map((_,k)=>`<path transform="rotate(${k*15})" d="M0 ${-r}v4" stroke="${XK}" stroke-width=".7"/>`).join('')}</g>`}).join('');
-  api.body.innerHTML=xSheet(`${xHead(XS_.temple.replace('viewBox="0 0 60 50"','viewBox="0 0 60 50" width="34"'),'باب المعبد')}<ol class="xnote"><li>الحلقات مربوطة بتروس: كل ذراع يدوّر أكثر من حلقة.</li><li>رتّب الحلقات بحيث يظهر تحت السهم الرون المطلوب لكل حلقة (من الخارج للداخل).</li><li>معك ${arN(lim,['سحبة واحدة','سحبتان','سحبات','سحبة'])}.</li></ol>
-   <div class="ydwant">${P.runes.map((k,i)=>`<span><small>${RN[i]}</small><i>${xRune(k,XR)}</i></span>`).join('')}</div>
-   <div class="ydw" id="ydw"><svg viewBox="-110 -118 220 228"><path d="M0-114l-7-10h14z" fill="${XR}" ${XI2}/><path d="M0-104v14" stroke="${XR}" stroke-width="2" opacity=".6"/>${ringSvg}<circle r="14" fill="url(#xGold)" ${XI}/><path d="M-6 0h12M0-6v12" stroke="${XK}" stroke-width="1.4"/></svg><div class="yddoor"><i></i><i></i></div></div>
-   <div class="ydlev">${P.lev.map((v,j)=>`<button data-j="${j}"><svg viewBox="0 0 40 40"><rect x="14" y="26" width="12" height="10" rx="2" fill="#5E5754" ${XI2}/><g class="ydh"><path d="M20 28V8" stroke="${XK}" stroke-width="3" stroke-linecap="round"/><circle cx="20" cy="8" r="5" fill="url(#xGold)" ${XI2}/></g></svg><svg class="ydmini" viewBox="-16 -16 32 32">${v.map((x,i)=>`<circle r="${14-i*3.4}" fill="none" stroke="${x===0?'rgba(58,38,22,.25)':x===5?XR:'#B8860B'}" stroke-width="${x?2.2:.8}" ${x===2?'stroke-dasharray="3 1.6"':''}/>`).join('')}</svg></button>`).join('')}</div>
-   <div class="xtools"><span>السحبات: <b id="ydp"></b> من ${XAR(lim)}</span></div>`,800,151);
-  const paint=()=>{st.forEach((x,i)=>{$('#ydr'+i).style.transform=`rotate(${x*60}deg)`});$('#ydp').textContent=XAR(pulls)};paint();api.msg('اسحب الأذرع لتدوير الحلقات.');
-  function pull(j){if(api.ended||busy)return;const v=P.lev[j];st=st.map((x,i)=>(x+v[i])%6);pulls++;const b=api.body.querySelector(`[data-j="${j}"]`);b.classList.remove('pull');void b.offsetWidth;b.classList.add('pull');paint();tone(200+j*40,.12,'triangle',.05);
-    if(st.every((x,i)=>x===P.goal[i])){busy=true;later(()=>{$('#ydw').classList.add('open');sfx.lvl();const tr=txStep('pz_ydoor'),T=tr&&typeof tr==='object'?tr:null;
-        later(()=>api.win(T?`انفتح باب المعبد! وجدت «${T.n}» وانضم لخزانة الكنوز، وبدأت رحلة جديدة.`:`انفتح باب المعبد في ${arN(pulls,['سحبة واحدة','سحبتين','سحبات','سحبة'])}.`),1400)},400);return}
-    if(pulls>=lim){busy=true;api.over('علقت التروس. فكّر: أي ذراع يغيّر حلقة واحدة فقط؟ ابدأ منه.')}}
-  api.body.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>pull(+b.dataset.j));pzHook({P,pull,st:()=>st});
-  return{hint:k=>{if(k===1)return'ابدأ بالذراع اللي يحرك أقل عدد حلقات، واضبط الحلقة اللي ما يحركها غيره، ثم تقدّم للباقي.';const s=ydBFS(P,st);if(!s)return null;
-    if(k===2)return`يكفيك ${arN(s.length,['سحبة واحدة','سحبتين','سحبات','سحبة'])} من هنا.`;return`اسحب الذراع رقم ${XAR(s[0]+1)} من اليمين.`},reveal:()=>`الحل: ${P.sol.map(j=>XAR(j+1)).join(' ← ')}.`}})}
+
 
 /* ---------- registry ---------- */
 const PZ_Y=[
- {id:'pz_yhold',maxLv:8,col:['#5F8E86','#2F5E6E'],name:'السفينة الغارقة',lab:'Rising water',cat:'log',why:'تخطيط طريق كامل تحت ضغط الوقت: أذرع تفتح أبوابًا وماء يرتفع مع كل خطوة.',how:['خذ المفتاح.','استعمل الأذرع لتفتح الأبواب.','اطلع قبل ما يغمرك الماء.'],run:runYHold},
- {id:'pz_ytide',maxLv:8,col:['#7E9C8E','#3A2616'],name:'صخور المدّ',lab:'Tide timing',cat:'spa',why:'تخطيط في الزمان والمكان معًا: كل صخرة لها إيقاع، والانتظار جزء من الحل.',how:['راقب إيقاع الصخور.','تحرك أو انتظر.','اعبر بدون ما تغرق.'],run:runYTide},
- {id:'pz_ydoor',maxLv:8,col:['#C9B48E','#9B2B1F'],name:'باب المعبد',lab:'Geared rings',cat:'log',why:'حلقات مربوطة بتروس: كل حركة تؤثر على أكثر من شيء، فتحتاج تفكيرًا عكسيًا وترتيبًا ذكيًا للخطوات.',how:['اسحب الأذرع.','كل ذراع يدوّر أكثر من حلقة.','رتّب الرونات تحت السهم.'],run:runYDoor}];
+ ];
 PZ_Y.forEach(g=>{Object.assign(g,{puz:1,hidden:1,noIndex:1,nocd:1,norm:m=>m});G.push(g);GM[g.id]=g});
 
 Object.assign(I,{
- pz_yhold:'<svg viewBox="0 0 48 48" fill="#0A0E1C"><path d="M6 30h36l-6 10H12z"/><path d="M4 36q5-3 10 0t10 0 10 0 10 0v8H4z" opacity=".5"/><path d="M22 30V8l12 16H22z" opacity=".6"/></svg>',
- pz_ytide:'<svg viewBox="0 0 48 48" fill="#0A0E1C"><ellipse cx="12" cy="30" rx="8" ry="5"/><ellipse cx="26" cy="22" rx="7" ry="4" opacity=".5"/><ellipse cx="38" cy="32" rx="7" ry="4"/><path d="M2 40q6-4 11 0t11 0 11 0 11 0" stroke="#0A0E1C" stroke-width="2.4" fill="none"/></svg>',
- pz_ydoor:'<svg viewBox="0 0 48 48" fill="none" stroke="#0A0E1C" stroke-width="3"><circle cx="24" cy="24" r="19"/><circle cx="24" cy="24" r="12"/><circle cx="24" cy="24" r="5" fill="#0A0E1C"/><path d="M24 2v8"/></svg>'});
+ });
 pzDailyType=function(){const r=seeded(+dayKey().replace(/-/g,'')+7);const all=['pz_rid',...PZ_TYPES,...TX_IDS,...XSTB.map(s=>s.id)];return all[Math.floor(r()*all.length)]};
 Object.assign(ART_FN,{
- pz_yhold:B=>{B.bg('#8A5A33',.35);B.wc(B.rect(-10,190,440,120),'#5F8E86',{a:.6});[[90,120],[180,150],[300,110]].forEach(([x,y])=>B.wc(B.ell(x,y,30,36),ARTC.wood,{a:.7}));B.wc(B.rect(180,20,60,40),'#6E4320',{a:.8});B.frame()},
- pz_ytide:B=>{B.bg(ARTC.sky,.5);B.wc(B.rect(-10,0,440,50),ARTC.sand,{a:.6});B.wc(B.rect(-10,250,440,60),ARTC.sand,{a:.6});[[90,110],[200,160],[310,100],[150,210],[280,200]].forEach(([x,y],k)=>B.wc(B.ell(x,y,34,16),'#BFB49B',{a:k%2?.35:.75,amp:5}));B.frame()},
- pz_ydoor:B=>{B.bg('#3A2E28',.4);[110,80,50].forEach((r,k)=>B.wc(B.ell(210,150,r,r),k%2?'#D8C49A':'#C9B48E',{a:.75,amp:2}));B.wc(B.ell(210,150,18,18),ARTC.gold,{a:.8});B.frame()}});
+ });
 /* ================= v32: القوس الثالث — مملكة البحار السبعة المنسية ================= */
 /* ---------- creatures, tools and the nine regions ---------- */
 Object.assign(XS_,{
@@ -3862,42 +3320,7 @@ function zcMake(lv){const[n,k,rot,digs]=ZC_LV[lv-1];
     const R=rot?1+rnd(7):0,sym=shuffle([1,2,3,4,5,6,7]);const starAt=[0,...sym];/* star index for each true direction (0 = polar star at north) */
     return{...I,marks:[...marks,...decoy],clues,T,R,starAt,digs}}
   return zcMake(Math.max(1,lv-1))}
-function runZComp(){return pzPlay('pz_zcomp',api=>{
-  const P=zcMake(api.lv),n=P.n;let left=P.digs,tool='comp',sel=-1,busy=false,miss=0;const rays={};
-  const shovel=seaArt('map/shovel');
-  const reward={chest:seaArt('lock/chest-open'),coin:seaArt('lock/coin'),gem:'<img class="sea-sprite" src="motion/art/treasure_gem.webp" alt="">'};
-  const drawnIsland=P=>{
-    const marks=P.marks.map(m=>{const r=xRect(n,m.cell);return `<div class="xspr" style="left:${r.l}%;top:${r.t}%;width:${r.s}%;height:${r.s}%">${seaArt('compass/'+m.k)}</div>`}).join('');
-    const cells=Array.from({length:n*n},(_,i)=>P.isl[i]
-      ? `<button class="xc" data-i="${i}" aria-label="${P.marks.find(m=>m.cell===i)?.n || 'صف '+XAR(Math.floor(i/n)+1)+'، عمود '+XAR(i%n+1)}"></button>`
-      : '<span class="xc sea"></span>').join('');
-    return `<div id="xb" class="xb ltr sea-island" style="--n:${n}"><div class="xbin"><div class="xbg">${cells}</div><div class="xsprs">${marks}</div><div id="xfx" class="xfx"></div></div></div>`;
-  };
-  const dial=[...Array(8)].map((_,pos)=>{const d=(pos-P.R+8)%8,a=pos*45;return`<div class="zsd" style="transform:rotate(${a}deg) translateY(-42px) rotate(${-a}deg)">${zStar(P.starAt[d])}</div>`}).join('');
-  const cell=xIslandPuzzle(api,P,{seed:201,h:780,board:drawnIsland,top:`<div class="xnote">${xHead(seaArt('compass/bezel'),'خريطة النجوم على ظهر الحوت')}<ol>${P.clues.map(c=>`<li>من ${P.marks[c.L].n}: الكنز تحت النجم <i class="zsi">${zStar(P.starAt[c.d])}</i></li>`).join('')}</ol>
-    <div class="zsky"><div class="zdial">${dial}<b class="zpole">${P.R?'':'ش'}</b></div><small>${P.R?'قرص النجوم مقلوب حسب الموسم: النجم القطبي <i class="zsi">'+zStar(0)+'</i> يشير دائمًا للشمال (أعلى الخريطة). كل نجم يبقى في مكانه بالنسبة للقطبي.':'النجم القطبي <i class="zsi">'+zStar(0)+'</i> فوق = الشمال. كل نجم في القرص يدلّ على اتجاه.'}</small></div>${P.marks.length>P.clues.length?'<p class="xlie">أحد المعالم على الخريطة لا علاقة له بالأدلة.</p>':''}</div>`,
-   tools:`<div class="xtools"><span class="xshov" id="xsh"></span><div class="seg xseg"><button class="on" data-tool="comp">${seaArt('compass/bezel')}<span>البوصلة</span></button><button data-tool="dig">${shovel}<span>احفر</span></button></div><span class="zcrot"><button id="zl" aria-label="أدر البوصلة يسارًا">↺</button><button id="zr" aria-label="أدر البوصلة يمينًا">↻</button></span></div>`});
-  $('#xb .xbin').insertAdjacentHTML('beforeend',seaPath('zrays',n,n));
-  const drawRays=()=>{
-    const canvas=$('#zrays');
-    seaTrace(canvas,[]);
-    for(const [key,d] of Object.entries(rays)){
-      const i=Number(key),x=i%n+.5,y=Math.floor(i/n)+.5;
-      const ctx=canvas.getContext('2d'),dx=D8[d][0]*n,dy=D8[d][1]*n;
-      ctx.save();ctx.scale(48,48);ctx.strokeStyle='#9d4625';ctx.lineWidth=.08;
-      ctx.setLineDash([.23,.15]);ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+dx,y+dy);ctx.stroke();
-      ctx.setLineDash([]);ctx.beginPath();ctx.arc(x,y,.31,0,Math.PI*2);ctx.stroke();ctx.restore();
-    }
-  };
-  xShovels($('#xsh'),P.digs,left,shovel);api.msg('ضع البوصلة على معلم، ودوّرها نحو النجم المذكور. حيث تتقاطع الخطوط… احفر.');
-  api.body.querySelectorAll('[data-tool]').forEach(b=>b.onclick=()=>{tool=b.dataset.tool;api.body.querySelectorAll('[data-tool]').forEach(x=>x.classList.toggle('on',x===b));sfx.pop()});
-  const turn=s=>{if(sel<0)return;rays[sel]=((rays[sel]||0)+s+8)%8;drawRays();tone(600,.03)};$('#zl').onclick=()=>turn(-1);$('#zr').onclick=()=>turn(1);
-  function tap(i){if(api.ended||busy)return;const mk=P.marks.find(m=>m.cell===i);if(mk){sel=i;if(rays[sel]==null)rays[sel]=0;drawRays();sfx.pop();api.msg(`البوصلة على ${mk.n}: دوّرها بالأزرار ↺ ↻.`);return}if(tool==='comp'){api.msg('اضغط على معلم لتضع البوصلة عليه، أو اختر «احفر».');return}busy=true;
-    xDigFx(n,i,()=>{busy=false;if(i===P.T){cell(i).classList.add('found');xFoundFx(n,i,reward);zWin(api,'pz_zcomp','قرأت النجوم ووجدت ما خبّأه الحوت.',!miss);return}
-      cell(i).classList.add('hole');left--;miss++;xShovels($('#xsh'),P.digs,left,shovel);api.wrong();if(left<=0){xFoundFx(n,P.T,reward);P.clues.forEach(c=>rays[P.marks[c.L].cell]=c.d);drawRays();api.over('هذي خطوط النجوم الصحيحة، وتقاطعها مكان الكنز.');return}api.msg('ليس هنا. باقي حفرة واحدة.')},shovel)}
-  api.body.querySelectorAll('#xb .xc[data-i]').forEach(b=>b.onclick=()=>tap(+b.dataset.i));pzHook({P,tap,setTool:t=>tool=t});
-  return{hint:k=>{if(k===1)return P.R?'ابحث عن النجم القطبي في القرص: مكانه يعني الشمال. عدّ منه باتجاه الساعة لتعرف اتجاه كل نجم.':'كل نجم في القرص = اتجاه. ارسم خطًا من كل معلم بهذا الاتجاه.';
-    const c=P.clues[k-2]||P.clues[0];rays[P.marks[c.L].cell]=c.d;drawRays();return`رسمت لك خط ${P.marks[c.L].n}: باتجاه ${D8N[c.d]}.`},reveal:()=>{xFoundFx(n,P.T,reward);return'الكنز عند تقاطع الخطوط.'}}})}
+
 
 /* ---------- station 2: الطريق الآمن — plan the whole voyage, then sail past patrolling serpents ---------- */
 const ZR_LV=[[6,8,1,1,6],[7,8,2,1,7],[7,9,2,2,8],[7,9,3,2,9],[8,9,3,2,10],[8,10,4,3,11],[8,10,4,3,12],[9,10,5,3,13]];
@@ -3913,30 +3336,7 @@ function zrMake(lv){const[w,h,ns,nw,minM]=ZR_LV[lv-1];let best=null;
     for(let k=0;k<ns;k++){const c0=pick(free());if(c0==null)break;const d=pick([1,2]),len=3+rnd(3),c=[c0];for(let j=1;j<len;j++){const x=c[j-1]%w+D4[d][0],y=((c[j-1]/w)|0)+D4[d][1];if(!inb(x,y,w,h-1)||y<1)break;const ni=y*w+x;if(rock[ni]||whirl[ni])break;c.push(ni)}if(c.length<2)continue;snakes.push({c,ph:0})}
     const gcd=(a,b)=>b?gcd(b,a%b):a;let L=1;snakes.forEach(s=>{const p=2*(s.c.length-1);L=L*p/gcd(L,p)});if(L>60)continue;const P={w,h,rock,whirl,snakes,start,goal,L};
     const s=zrSolve(P);if(!s)continue;P.min=s.length;P.sol=s;if(P.min>=minM)return P;if(!best||P.min>best.min)best=P}return best}
-function runZRoute(){return pzPlay('pz_zroute',api=>{
-  const P=zrMake(api.lv),{w,h}=P;let plan=[],pt=0,busy=false,tries=3,miss=0;const pc=i=>`left:${(i%w)*100/w}%;top:${((i/w)|0)*100/h}%;width:${100/w}%;height:${100/h}%`;
-  const posAt=k=>{let p=P.start;for(let j=0;j<k&&j<plan.length;j++){const a=plan[j];if(a<4)p=(((p/w)|0)+D4[a][1])*w+p%w+D4[a][0]}return p};
-  let cells='';for(let i=0;i<w*h;i++){if(P.rock[i])cells+=`<div class="xrs" style="${pc(i)}">${seaArt('route/rock')}</div>`;else if(P.whirl[i])cells+=`<div class="xrs xcur" style="${pc(i)}">${seaArt('route/whirlpool')}</div>`}
-  api.body.innerHTML=xSheet(`${xHead(seaArt('route/ship'),'الطريق الآمن')}<ol class="xnote"><li>ارسم طريق السفينة كاملًا قبل الإبحار: اضغط المربعات المتجاورة، أو «انتظر» لتبقى مكانك دقة.</li><li>الأفاعي تتحرك ذهابًا وإيابًا مع كل دقة. الدوّامات والصخور ممنوعة.</li><li>حرّك شريط المنظار لترى أين ستكون الأفاعي وسفينتك في أي لحظة. معك ${arN(3,['محاولة','محاولتان','محاولات','محاولة'])}.</li></ol>
-   <div class="xrw zrw ltr" id="zrw" style="aspect-ratio:${w}/${h};--sea-w:${w};--sea-h:${h}"><div class="xrsea"></div>${cells}<div class="xrs xgoal" style="${pc(P.goal)}">${seaArt('route/port')}</div>${seaPath('zrp',w,h)}<div id="zrs"></div><div class="xboat" id="zrb" style="${pc(P.start)}">${seaArt('route/ship')}</div><div class="zrc" id="zrc"></div><div class="xfx" id="xfx"></div></div>
-   <div class="zrscope"><i>${seaArt('route/ship')}</i><input type="range" id="zrt" min="0" max="0" value="0" aria-label="المنظار"><b id="zrtl"></b></div>
-   <div class="xkbtns"><button class="cta ghost xsm" id="zrw8">انتظر</button><button class="cta ghost xsm" id="zrun">تراجع</button><button class="cta ghost xsm" id="zrclr">امسح</button><button class="go-btn xsm" id="zrgo">أبحر</button></div><div class="xtools"><span class="xtries" id="zrtr"></span><span>الخطة: <b id="zrlen"></b></span></div>`,860,211);
-  const snakesAt=t=>{$('#zrs').innerHTML=P.snakes.map(s=>{const c=zrAt(s,t),n=zrAt(s,t+1),dx=(n%w)-(c%w),dy=((n/w)|0)-((c/w)|0);return`<div class="zsn" style="${pc(c)}"><i style="transform:rotate(${Math.atan2(dy,dx)*180/Math.PI}deg)">${seaArt('route/serpent')}</i></div>`}).join('')};
-  const draw=()=>{
-    const pts=Array.from({length:plan.length+1},(_,i)=>{const p=posAt(i);return [p%w+.5,Math.floor(p/w)+.5]});
-    seaTrace($('#zrp'),pts,{dots:pts.filter((_,i)=>plan[i]===4)});
-    const T=$('#zrt');T.max=plan.length;if(+T.value>plan.length)T.value=plan.length;pt=+T.value;snakesAt(pt);$('#zrb').style.cssText=pc(posAt(pt));$('#zrtl').textContent=`الدقة ${XAR(pt)}`;$('#zrlen').textContent=arN(plan.length,AN.mv);
-    $('#zrtr').innerHTML=`محاولات: ${[0,1,2].map(k=>`<i class="${k<tries?'on':''}"></i>`).join('')}`};
-  const add=a=>{if(api.ended||busy)return;const p=posAt(plan.length);if(a<4){const x=p%w+D4[a][0],y=((p/w)|0)+D4[a][1];if(!inb(x,y,w,h))return;const np=y*w+x;if(P.rock[np]){tone(140,.07);return}}plan.push(a);$('#zrt').value=plan.length;draw();tone(520,.03)};
-  $('#zrw').addEventListener('click',e=>{const r=$('#zrw').getBoundingClientRect(),x=Math.floor((e.clientX-r.left)/r.width*w),y=Math.floor((e.clientY-r.top)/r.height*h),p=posAt(plan.length),dx=x-p%w,dy=y-((p/w)|0);if(Math.abs(dx)+Math.abs(dy)!==1)return;add(D4.findIndex(([a,b])=>a===dx&&b===dy))});
-  $('#zrt').oninput=draw;$('#zrw8').onclick=()=>add(4);$('#zrun').onclick=()=>{if(busy)return;plan.pop();draw()};$('#zrclr').onclick=()=>{if(busy)return;plan=[];$('#zrt').value=0;draw()};
-  function sail(){if(api.ended||busy||!plan.length)return;busy=true;let p=P.start,t=0;const b=$('#zrb');
-    const step=()=>{if(t>=plan.length){busy=false;if(p===P.goal){zWin(api,'pz_zroute',`عبرت بين الأفاعي في ${arN(plan.length,AN.mv)}${plan.length===P.min?'، أقصر طريق ممكن!':'.'}`,!miss);return}api.msg('الخطة انتهت قبل الوصول للميناء. أكملها.');return}
-      const a=plan[t],np=a<4?(((p/w)|0)+D4[a][1])*w+p%w+D4[a][0]:p;const safe=zrSafe(P,p,np,t);p=np;t++;$('#zrt').value=t;snakesAt(t);b.style.cssText=pc(p);tone(a===4?260:420,.04);
-      if(!safe){miss++;tries--;api.wrong();b.classList.add('bump');later(()=>{b.classList.remove('bump');busy=false;$('#zrt').value=0;draw();if(tries<=0){api.over(`اصطدمت. أقصر طريق آمن كان ${arN(P.min,AN.mv)}.`);return}api.msg(`اصطدمت عند الدقة ${XAR(t)}! عدّل خطتك واستعمل المنظار.`)},700);return}if(p===P.goal){t=plan.length}later(step,330)};step()}
-  $('#zrgo').onclick=sail;draw();api.msg('ارسم الطريق، ثم أبحر.');pzHook({P,add,sail,plan:()=>plan,busy:()=>busy});
-  return{hint:k=>{if(k===1)return'حرّك شريط المنظار خطوة خطوة مع خطتك: إذا شفت أفعى بتدخل مربعك، أضف «انتظر» قبلها.';const s=zrSolve(P);if(!s)return null;
-    if(k===2)return`أقصر طريق آمن فيه ${arN(s.length,AN.mv)}.`;plan=s.slice(0,Math.ceil(s.length/2));$('#zrt').value=0;draw();return'رسمت لك نصف الطريق الآمن.'},reveal:()=>{plan=P.sol.slice();draw();return'هذا طريق آمن.'}}})}
+
 
 /* ---------- station 3: بوابات المرجان — turn the current gates so the glowing jellies reach the heart ---------- */
 const ZG_LV=[[5,6,6,2,0],[5,6,7,3,0],[6,7,8,3,0],[6,7,9,4,0],[6,8,10,4,1],[7,8,11,5,1],[7,8,12,5,1],[7,9,13,6,1]];
@@ -3957,41 +3357,18 @@ function zgMake(lv){const[w,h,len,ng,link]=ZG_LV[lv-1];
     let rot;for(let k=0;k<20;k++){rot=groups.map(()=>rnd(4));if(!zgFlow(P,rot).ok)break}if(zgFlow(P,rot).ok)continue;P.rot0=rot;return P}
   return zgMake(Math.max(1,lv-1))}
 const ZGL=['أ','ب','ج'];
-function runZCur(){return pzPlay('pz_zcur',api=>{
-  const P=zgMake(api.lv),{w,h}=P;let rot=P.rot0.slice(),tries=3,busy=false,miss=0;const pc=i=>`left:${(i%w)*100/w}%;top:${((i/w)|0)*100/h}%;width:${100/w}%;height:${100/h}%`;
-  const cells=P.cell.map((c,i)=>c.t==='rock'?`<div class="xrs" style="${pc(i)}">${seaArt('current/rock')}</div>`:c.t==='trap'?`<div class="xrs zg-trap" style="${pc(i)}">${seaArt('current/whirlpool')}</div>`:c.t==='arrow'?`<div class="xrs zg-arr" style="${pc(i)}"><span class="sea-arrow">${seaArrow(c.d)}</span></div>`:'').join('');
-  const gates=P.cell.map((c,i)=>c.t==='gate'?`<button class="zgate" data-i="${i}" style="${pc(i)}"><i data-g="${c.g}">${seaArt('current/gate')}<span class="sea-arrow">↑</span>${P.groups[c.g].length>1?`<em>${ZGL[c.g%3]}</em>`:''}</i></button>`:'').join('');
-  api.body.innerHTML=xSheet(`${xHead(seaArt('current/goal-shell'),'بوابات المرجان')}<ol class="xnote"><li>القنديل يطلع من الصدفة تحت ويسبح مع التيار.</li><li>الأسهم الخضراء ثابتة. البوابات الذهبية تدور إذا ضغطتها.</li><li>${P.groups.some(g=>g.length>1)?'البوابات اللي تحمل نفس الرمز تدور مع بعض!':'وجّه التيار للقلب المرجاني فوق، بعيدًا عن الصخور والدوّامات.'}</li></ol>
-   <div class="xrw zgw ltr" id="zgw" style="aspect-ratio:${w}/${h};--sea-w:${w};--sea-h:${h}"><div class="xrsea zgsea"></div>${cells}<div class="xrs zg-goal" style="${pc(P.goal)}">${seaArt('current/goal-shell')}</div><div class="xrs zg-src" style="${pc(P.start)}">${seaArt('current/source-shell')}</div>${gates}${seaPath('zgp',w,h)}<div class="zjelly" id="zgj" style="${pc(P.start)}">${seaArt('current/jelly')}</div></div>
-   <div class="xkbtns"><button class="go-btn xsm" id="zggo" aria-label="أطلق القنديل">${seaArt('current/jelly')}</button></div><div class="xtools"><span class="xtries" id="zgt"></span></div>`,820,221);
-  const paint=()=>{api.body.querySelectorAll('.zgate').forEach(b=>{const c=P.cell[+b.dataset.i];const direction=(c.d+rot[c.g])%4;b.querySelector('i').style.transform=`rotate(${direction*90}deg)`;b.setAttribute('aria-label',`بوابة الصف ${XAR(Math.floor(+b.dataset.i/w)+1)}، العمود ${XAR(+b.dataset.i%w+1)}، ${D8N[direction*2]}${P.groups[c.g].length>1?'، مجموعة '+ZGL[c.g%3]:''}`)});$('#zgt').innerHTML=`محاولات: ${[0,1,2].map(k=>`<i class="${k<tries?'on':''}"></i>`).join('')}`};
-  const turnG=g=>{if(api.ended||busy)return;rot[g]=(rot[g]+1)%4;paint();tone(420,.05,'triangle');seaTrace($('#zgp'),[])};
-  api.body.querySelectorAll('.zgate').forEach(b=>b.onclick=()=>turnG(P.cell[+b.dataset.i].g));
-  function release(){if(api.ended||busy)return;busy=true;const f=zgFlow(P,rot),j=$('#zgj');let k=0;seaTrace($('#zgp'),f.path.map(p=>[p%w+.5,Math.floor(p/w)+.5]),{color:'#d7f9ff'});
-    const step=()=>{k++;if(k<f.path.length){j.style.cssText=pc(f.path[k]);tone(700+(k%5)*50,.03,'sine',.03);later(step,170);return}
-      if(f.ok){j.classList.add('home');sfx.ok(3);later(()=>zWin(api,'pz_zcur','القنديل وصل لقلب المرجان، والغابة كلها أضاءت.',!miss),700);return}
-      miss++;tries--;api.wrong();j.classList.add('lost');later(()=>{j.classList.remove('lost');j.style.cssText=pc(P.start);busy=false;paint();if(tries<=0){rot=P.groups.map(()=>0);paint();api.over('هذا اتجاه البوابات الصحيح.');return}
-        api.msg(f.why==='loop'?'التيار يدور في حلقة! غيّر بوابة.':f.why==='out'?'التيار طلع من الخريطة.':f.why==='rock'?'القنديل اصطدم بالصخور.':'الدوّامة ابتلعت القنديل!')},800)};step()}
-  $('#zggo').onclick=release;paint();api.msg('دوّر البوابات، ثم أطلق القنديل.');pzHook({P,turnG,release,rot:()=>rot});
-  return{hint:k=>{if(k===1)return'تتبّع الطريق من الصدفة للأعلى بإصبعك: عند كل بوابة اسأل نفسك وين لازم يروح التيار بعدها.';
-    const g=rot.findIndex(r=>r!==0);if(g<0)return'البوابات صحيحة: أطلق القنديل.';rot[g]=0;paint();return k===2?'ضبطت لك بوابة واحدة.':'ضبطت لك بوابة ثانية.'},reveal:()=>{rot=P.groups.map(()=>0);paint();return'هذا اتجاه البوابات الصحيح.'}}})}
+
 
 /* ---------- registry ---------- */
 const PZ_Z=[
- {id:'pz_zcomp',maxLv:8,col:['#A6D8E8','#2F5E6E'],name:'بوصلة النجوم',lab:'Star bearings',cat:'spa',why:'تحديد موقع بتقاطع اتجاهات من معالم مختلفة، مع قرص نجوم مقلوب: تدوير ذهني واستنتاج مكاني.',how:['ضع البوصلة على معلم.','دوّرها نحو النجم المذكور.','احفر حيث تتقاطع الخطوط.'],run:runZComp},
- {id:'pz_zroute',maxLv:8,col:['#7FA86E','#2F5E6E'],name:'الطريق الآمن',lab:'Plan the voyage',cat:'log',why:'تخطيط كامل للمستقبل قبل التنفيذ: تتوقع حركة الأفاعي وتبني خطة بلا أخطاء.',how:['ارسم الطريق كاملًا.','استعمل المنظار لترى المستقبل.','أبحر.'],run:runZRoute},
- {id:'pz_zcur',maxLv:8,col:['#D9826E','#3E6F62'],name:'بوابات المرجان',lab:'Current gates',cat:'spa',why:'توجيه تيار عبر بوابات مترابطة: تفكير مكاني وتتبع مسار وتجنب الحلقات.',how:['دوّر البوابات الذهبية.','أطلق القنديل.','أوصله لقلب المرجان.'],run:runZCur}];
+ ];
 PZ_Z.forEach(g=>{Object.assign(g,{puz:1,hidden:1,noIndex:1,nocd:1,norm:m=>m});G.push(g);GM[g.id]=g});
 
 Object.assign(I,{
- pz_zcomp:'<svg viewBox="0 0 48 48" fill="#0A0E1C"><circle cx="24" cy="24" r="19" opacity=".35"/><path d="M24 6l5 18-5 18-5-18z"/><path d="M6 8l3 2M40 6l2 3" stroke="#0A0E1C" stroke-width="2"/></svg>',
- pz_zroute:'<svg viewBox="0 0 48 48" fill="#0A0E1C"><path d="M6 40q10-30 36-32" fill="none" stroke="#0A0E1C" stroke-width="3" stroke-dasharray="4 3"/><path d="M8 20q6-6 10 0t10 0" fill="none" stroke="#0A0E1C" stroke-width="3.4"/></svg>',
- pz_zcur:'<svg viewBox="0 0 48 48" fill="none" stroke="#0A0E1C" stroke-width="3.4" stroke-linecap="round"><path d="M10 40V24h14V10h14"/><circle cx="24" cy="24" r="6" fill="#0A0E1C"/></svg>'});
+ });
 pzDailyType=function(){const r=seeded(+dayKey().replace(/-/g,'')+7);const all=['pz_rid',...PZ_TYPES,...TX_IDS,...XSTB.map(s=>s.id),...PZ_Z.map(g=>g.id)];return all[Math.floor(r()*all.length)]};
 Object.assign(ART_FN,{
- pz_zcomp:B=>{B.bg('#1E2A44',.5);B.wc(B.ell(210,170,110,40),'#6F9AA8',{a:.7,amp:6});[[80,60],[150,40],[260,50],[330,80],[200,90]].forEach(([x,y])=>B.wc(B.ell(x,y,4,4),ARTC.gold,{a:.9}));B.frame()},
- pz_zroute:B=>{B.bg(ARTC.sky,.5);[[100,120],[220,180],[320,110]].forEach(([x,y])=>B.wc(B.ell(x,y,40,12),'#7FA86E',{a:.7,amp:6}));B.ink([[60,260],[150,200],[250,230],[360,60]],{w:2,a:.6,j:1.5});B.frame()},
- pz_zcur:B=>{B.bg('#3E6F62',.4);[[90,200],[180,230],[300,210],[240,120]].forEach(([x,y])=>B.wc(B.ell(x,y,26,30),'#D9826E',{a:.7,amp:6}));B.wc(B.ell(200,120,18,22),'#A6D8E8',{a:.8});B.frame()}});
+ });
 /* ================= v33: البحار السبعة — المحطات ٤ إلى ٦ ================= */
 Object.assign(XTOOL,{lens:{n:'عدسة الرموز',d:'تكشف رمزًا مخفيًا في الشيفرات القديمة.'},deepkey:{n:'مفتاح الأعماق',d:'يفتح بوابات المدن الغارقة.'},glowstone:{n:'الحجر المضيء',d:'ينير الخنادق المظلمة ويصنع الظلال.'}});
 Object.assign(Z3[3],{id:'pz_zcode',tool:'lens',story:'في مقبرة السفن، سجلات قبطان مكتوبة برموز غريبة. الكراكن العجوز يحرسها، لكنه يترك لك بعض الحروف في كل سجل.',log:'سجل القبطان السابع: «القطع السبع للتاج خُبّئت في سبع ممالك، وآخرها في قاع الخندق».'});
@@ -4020,35 +3397,11 @@ function zkMake(lv){const[give,extra]=ZK_LV[lv-1];
     const letters=[...new Set(words.join(''))];if(letters.some(c=>!XAL.includes(c))||letters.length>16)continue;const perm=shuffle([...Array(28).keys()]),key={};letters.forEach((c,i)=>key[c]=perm[i]);
     const freq={};words.join('').split('').forEach(c=>freq[c]=(freq[c]||0)+1);const known=shuffle(letters.filter(c=>c!=='ا'&&c!=='ل')).slice(0,give+Math.floor(letters.length/4));
     return{words,place,letters,key,known,opts:shuffle([place,...shuffle(ZK_PL.filter(p=>p!==place)).slice(0,3)])}}return zkMake(1)}
-function runZCode(){return pzPlay('pz_zcode',api=>{
-  const P=zkMake(api.lv),inv={};P.letters.forEach(c=>inv[P.key[c]]=c);const guess={};P.known.forEach(c=>guess[P.key[c]]=c);let sel=null,miss=0,busy=false;
-  api.body.innerHTML=xSheet(`${xHead(seaArt('captain/book'),'سجلات القبطان')}<ol class="xnote"><li>كل رمز = حرف واحد، ونفس الرمز = نفس الحرف دائمًا.</li><li>الكراكن كشف لك بعض الحروف. اضغط رمزًا ثم اختر حرفه من اللوحة.</li><li>الرسائل تحتوي كلمات مثل «الكنز» و«احفر» وأسماء أماكن الجزيرة.</li></ol>
-   <div class="zkmsg" id="zkm"></div><div class="xkb zkkb" id="zkb">${[...XAL].map(c=>`<button data-c="${c}">${c}</button>`).join('')}<button data-c="" class="zkdel">مسح</button></div>
-   <div class="xbq" id="zkq" hidden><b>وين تحفر حسب السجل؟</b><div class="xbopts">${P.opts.map(p=>`<button class="xbo2" data-p="${p}">${p}</button>`).join('')}</div></div>`,820,231);
-  const draw=()=>{$('#zkm').innerHTML=P.words.map(w=>`<span class="zkw">${[...w].map(c=>{const s=P.key[c],g=guess[s];return`<button class="zkc${sel===s?' sel':''}${P.known.includes(c)?' kn':''}" data-s="${s}" aria-label="الرمز ${XAR(s+1)}${g?'، '+g:''}" aria-pressed="${sel===s}"${P.known.includes(c)?' disabled':''}><i>${zkSym(s)}</i><b>${g||''}</b></button>`}).join('')}</span>`).join('');
-    $('#zkm').querySelectorAll('.zkc').forEach(b=>b.onclick=()=>{const s=+b.dataset.s;if(Object.entries(P.key).some(([c,v])=>v===s&&P.known.includes(c)))return;sel=s;sfx.pop();draw()});
-    const done=P.letters.every(c=>guess[P.key[c]]===c);$('#zkq').hidden=!done;if(done&&!busy){api.msg('السجل صار مقروءًا! اختر المكان.')}};
-  api.body.querySelectorAll('#zkb [data-c]').forEach(b=>b.onclick=()=>{if(api.ended||sel==null)return;const c=b.dataset.c;if(P.known.includes(c)){api.msg('هذا الحرف مكشوف أصلًا لرمز آخر. اختر حرفًا مختلفًا.');return}Object.keys(guess).forEach(s=>{if(guess[s]===c&&c)delete guess[s]});if(c)guess[sel]=c;else delete guess[sel];tone(520,.03);draw()});
-  function answer(p,b){if(api.ended)return;if(p===P.place){busy=true;b.classList.add('ok');sfx.ok(2);later(()=>zWin(api,'pz_zcode',`فككت السجل: «${P.words.join(' ')}».`,!miss),600);return}miss++;b.classList.add('no');b.disabled=true;api.wrong();if(miss>=2)api.over(`السجل يقول: «${P.words.join(' ')}».`)}
-  api.body.querySelectorAll('.xbo2').forEach(b=>b.onclick=()=>answer(b.dataset.p,b));draw();api.msg('فك رموز السجل.');
-  pzHook({P,solve:()=>{P.letters.forEach(c=>guess[P.key[c]]=c);draw()},answer:p=>answer(p,api.body.querySelector(`.xbo2[data-p="${p}"]`))});
-  return{hint:k=>{if(k===1)return'ابدأ بالكلمات القصيرة والأحرف المتكررة: «ال» تتكرر في أول كلمات كثيرة.';const c=P.letters.find(c=>guess[P.key[c]]!==c);if(!c)return null;guess[P.key[c]]=c;draw();return`العدسة كشفت لك حرف «${c}».`},
-   reveal:()=>{P.letters.forEach(c=>guess[P.key[c]]=c);draw();return`السجل: «${P.words.join(' ')}».`}}})}
+
 
 /* ---------- station 5: قيثارة الحورية — the shell repeats the melody shifted; play the original ---------- */
 const ZH_LV=[[5,4,1,0],[5,5,1,0],[6,5,2,0],[6,6,-1,0],[7,6,2,1],[7,7,-2,1],[7,7,3,1],[7,8,-3,1]],ZH_F=[392,440,494,523,587,659,698,784,880,988];
-function runZHarp(){return pzPlay('pz_zharp',api=>{
-  const[ns,len,sh,rev]=ZH_LV[api.lv-1],lo=Math.max(0,-sh),hi=ns-1-Math.max(0,sh),mel=[...Array(len)].map(()=>lo+rnd(hi-lo+1)),heard=mel.map(m=>m+sh),want=rev?mel.slice().reverse():mel;let inp=[],busy=true,miss=0;
-  api.body.innerHTML=xSheet(`${xHead(seaArt('harp/shell'),'قيثارة الحورية')}<ol class="xnote"><li>الصدفة تعيد لحن الحورية لكن <b>${sh>0?'أعلى':'أخفض'} بـ${arN(Math.abs(sh),['وتر واحد','وترين','أوتار','وترًا'])}</b>.</li><li>اعزف اللحن الأصلي على القيثارة${rev?'، <b>بالمقلوب</b> من آخر نغمة':''}.</li><li>الصدفة تعرض اللحن بالضوء والصوت، فما تحتاج تسمع إذا الصوت مغلق.</li></ol>
-   <div class="zhinstrument"><div class="zhshell" id="zhs" aria-label="عرض النغمات">${heard.map(()=>'<i></i>').join('')}</div><div class="zhharp ltr" id="zhh" style="--n:${ns}">${[...Array(ns)].map((_,i)=>`<button data-s="${i}" aria-label="الوتر ${XAR(i+1)}"><span></span><b>${XAR(i+1)}</b></button>`).join('')}</div></div>
-   <div class="xkbtns"><button class="cta ghost xsm" id="zhre" aria-label="أعد سماع الصدفة">${seaArt('harp/shell')}</button></div>`,760,241);
-  const pluck=s=>{const b=api.body.querySelector(`#zhh [data-s="${s}"]`);if(b){b.classList.remove('pl');void b.offsetWidth;b.classList.add('pl')}tone(ZH_F[s],.5,'triangle',.07)};
-  function play(){busy=true;inp=[];const dots=[...$('#zhs').children];dots.forEach(d=>{d.className='';d.textContent=''});heard.forEach((s,k)=>later(()=>{dots[k].className='on';dots[k].textContent=XAR(s+1);pluck(s)},400+k*700));later(()=>{dots.forEach(d=>{d.className='';d.textContent=''});busy=false;api.msg(`اعزف الأصل${rev?' بالمقلوب':''}.`)},600+heard.length*700+900)}
-  function tap(s){if(api.ended||busy)return;pluck(s);inp.push(s);if(want[inp.length-1]!==s){miss++;api.wrong();busy=true;if(miss>=2){later(()=>api.over(`اللحن الأصلي: ${want.map(x=>XAR(x+1)).join(' ← ')}.`),400);return}api.msg('نغمة خاطئة! اسمع الصدفة مرة ثانية.');later(play,900);return}
-    $('#zhs').children[inp.length-1].className='ok';if(inp.length===want.length){busy=true;sfx.ok(3);later(()=>zWin(api,'pz_zharp','انفتحت بوابة المدينة الغارقة على لحن الحورية.',!miss),600)}}
-  api.body.querySelectorAll('#zhh [data-s]').forEach(b=>b.onclick=()=>tap(+b.dataset.s));$('#zhre').onclick=()=>{if(!busy)play()};later(play,300);
-  pzHook({want,tap,busy:()=>busy});
-  return{hint:k=>{if(k===1)return`${sh>0?'اطرح':'أضف'} ${XAR(Math.abs(sh))} ${sh>0?'من':'إلى'} كل رقم يظهر في الصدفة${rev?'، ثم اقلب الترتيب':''}.`;return`أول نغمة تعزفها: الوتر ${XAR(want[inp.length]+1)}.`},reveal:()=>`اللحن الأصلي: ${want.map(x=>XAR(x+1)).join(' ← ')}.`}})}
+
 
 /* ---------- station 6: ظلال الخندق — move the lamps so the statues' shadows draw the carved sign ---------- */
 const ZS_LV=[[5,2,3],[5,2,4],[6,3,3],[6,3,4],[6,3,5],[7,4,4],[7,4,5],[7,4,5]];
@@ -4058,26 +3411,13 @@ function zsMake(lv){const[n,k,np]=ZS_LV[lv-1],offs=[[0,0],[1,0],[-1,0],[0,1],[0,
   for(let t=0;t<300;t++){const st=[...Array(k)].map(()=>({cells:pick(ZS_SH),x:1+rnd(n-3),y:1+rnd(n-3)}));const sol=st.map(()=>rnd(np)),P={n,st,offs};const T=zsShadow(P,sol);
     const all=[];const rec=(i,a)=>{if(all.length>5)return;if(i===k){const s=zsShadow(P,a);if(s.size===T.size&&[...s].every(c=>T.has(c)))all.push(a.slice());return}for(let p=0;p<np;p++){a.push(p);rec(i+1,a);a.pop()}};rec(0,[]);
     const start=st.map(()=>rnd(np));const S0=zsShadow(P,start);if(all.length!==1||(S0.size===T.size&&[...S0].every(c=>T.has(c))))continue;return{...P,T,sol,start}}return zsMake(Math.max(1,lv-1))}
-function runZShadow(){return pzPlay('pz_zshadow',api=>{
-  const P=zsMake(api.lv),n=P.n;let pos=P.start.slice(),moves=0,solvingByHint=false;const lim=P.st.length*3+4;
-  const lampPos=d=>{const[dx,dy]=P.offs[d];return`left:${50-dx*36}%;top:${50-dy*36}%`};
-  api.body.innerHTML=xSheet(`${xHead(seaArt('shadow/statue'),'ظلال الخندق')}<ol class="xnote"><li>كل تمثال له مصباح. المصباح يرمي ظل التمثال على الجدار في الاتجاه المعاكس له.</li><li>حرّك المصابيح حتى يطابق الظل الرمز المنقوش (الإطار الأحمر).</li><li>معك ${arN(lim,AN.mv)}.</li></ol>
-   <div class="zswall ltr" id="zsw" style="--n:${n}">${[...Array(n*n)].map((_,i)=>`<i class="${P.T.has(i)?'t':''}"></i>`).join('')}</div>
-   <div class="zsst">${P.st.map((s,i)=>`<div class="zss" data-i="${i}"><div class="zsmini">${s.cells.map(([x,y])=>`<i style="left:${x*33}%;top:${y*33}%"></i>`).join('')}<b class="zslamp" style="${lampPos(pos[i])}">${seaArt('shadow/lamp')}</b></div><button data-i="${i}" aria-label="حرّك مصباح التمثال ${XAR(i+1)}">حرّك المصباح ${XAR(i+1)}</button></div>`).join('')}</div>
-   <div class="xtools"><span>الحركات: <b id="zsm"></b> من ${XAR(lim)}</span></div>`,820,251);
-  const draw=()=>{const S=zsShadow(P,pos);[...$('#zsw').children].forEach((e,i)=>e.classList.toggle('s',S.has(i)));api.body.querySelectorAll('.zss').forEach(e=>{e.querySelector('.zslamp').style.cssText=lampPos(pos[+e.dataset.i])});$('#zsm').textContent=XAR(moves);return S.size===P.T.size&&[...S].every(c=>P.T.has(c))};
-  function move(i){if(api.ended||solvingByHint)return;pos[i]=(pos[i]+1)%P.offs.length;moves++;tone(330+i*60,.05);if(draw()){$('#zsw').classList.add('done');sfx.ok(3);later(()=>zWin(api,'pz_zshadow','الظلال رسمت الرمز، وظهر ساكن الخندق على الجدار.',moves<=P.st.length*2),800);return}
-    if(moves>=lim)api.over('انتهت الحركات. فكّر بكل تمثال على حدة: أي جزء من الرمز يقدر يغطيه؟')}
-  api.body.querySelectorAll('.zss button').forEach(b=>b.onclick=()=>move(+b.dataset.i));draw();api.msg('حرّك المصابيح.');pzHook({P,move,pos:()=>pos});
-  return{hint:k=>{if(k===1)return'كل تمثال يترك ظلًا بنفس شكله. ابحث في الرمز عن شكل كل تمثال، وحرّك مصباحه حتى ينطبق.';const i=pos.findIndex((p,j)=>p!==P.sol[j]);if(i<0)return null;pos[i]=P.sol[i];moves++;const complete=draw();if(complete&&!solvingByHint){solvingByHint=true;$('#zsw').classList.add('done');later(()=>{if(!api.ended&&api.body.isConnected)zWin(api,'pz_zshadow','بمساعدة التلميحات اكتمل رمز الظلال.',false)},450)}return`ضبطت لك مصباح التمثال رقم ${XAR(i+1)}.`},reveal:()=>{pos=P.sol.slice();draw();return'هذا وضع المصابيح الصحيح.'}}})}
+
 
 const PZ_Z2=[
- {id:'pz_zcode',maxLv:8,col:['#9C5A6A','#3A2616'],name:'سجلات القبطان',lab:'Cryptogram',cat:'flx',why:'فك شيفرة استبدال بالرموز: استنتاج لغوي من تكرار الحروف وشكل الكلمات.',how:['اضغط رمزًا.','اختر حرفه.','اقرأ السجل واختر المكان.'],run:runZCode},
- {id:'pz_zharp',maxLv:8,col:['#5FA89A','#7B4A8C'],name:'قيثارة الحورية',lab:'Transposed melody',cat:'mem',why:'ذاكرة عاملة مع تحويل ذهني: تحفظ اللحن وتنقله لأعلى أو أسفل، وأحيانًا تقلبه.',how:['شاهد الصدفة واسمع.','انقل كل نغمة.','اعزف الأصل.'],run:runZHarp},
- {id:'pz_zshadow',maxLv:8,col:['#2E3B40','#8FD6E6'],name:'ظلال الخندق',lab:'Shadow casting',cat:'spa',why:'تخيل الإسقاط المكاني: كيف يتحرك الظل حين يتحرك الضوء، وتركيب أشكال لتكوين رمز.',how:['حرّك المصابيح.','راقب الظل على الجدار.','طابق الرمز.'],run:runZShadow}];
+ ];
 PZ_Z2.forEach(g=>{Object.assign(g,{puz:1,hidden:1,noIndex:1,nocd:1,norm:m=>m});G.push(g);GM[g.id]=g;PZ_Z.push(g)});
-Object.assign(I,{pz_zcode:'<svg viewBox="0 0 48 48" fill="none" stroke="#0A0E1C" stroke-width="3"><path d="M8 10h32v28H8z"/><path d="M14 18l6 6-6 6M24 30h10"/></svg>',pz_zharp:'<svg viewBox="0 0 48 48" fill="none" stroke="#0A0E1C" stroke-width="3"><path d="M10 40Q8 10 38 8"/><path d="M16 38V20M22 38V15M28 38V12M34 38V10M10 40h28"/></svg>',pz_zshadow:'<svg viewBox="0 0 48 48" fill="#0A0E1C"><circle cx="10" cy="12" r="5"/><path d="M18 20h8v18h-8z"/><path d="M26 22l16 6v16H26z" opacity=".4"/></svg>'});
-Object.assign(ART_FN,{pz_zcode:B=>{B.bg('#E9DDBE',.3);B.wc(B.rect(80,60,260,180),'#F3E2BC',{a:.8});B.wc(B.ell(330,250,60,30),'#9C5A6A',{a:.6});B.frame()},pz_zharp:B=>{B.bg('#3E6F62',.4);B.wc(B.ell(210,170,90,100),'#5FA89A',{a:.6});B.wc(B.ell(210,120,24,24),'#F3D6C4',{a:.8});B.frame()},pz_zshadow:B=>{B.bg('#1E2A30',.6);B.wc(B.rect(150,90,60,140),'#8E8576',{a:.7});B.wc(B.rect(210,110,120,120),'#000',{a:.4});B.wc(B.ell(90,80,20,20),'#8FD6E6',{a:.8});B.frame()}});
+Object.assign(I,{});
+Object.assign(ART_FN,{});
 /* ================= v34: البحار السبعة — المحطات ٧ إلى ٩ والنهاية ================= */
 Object.assign(XTOOL,{dragonkey:{n:'مفتاح التنين',d:'حراشف تنين البركان: تفتح أقفال العروش.'},astroclock:{n:'الساعة الفلكية',d:'تقرأ الكوكبات وتحسب مواقع النجوم.'},palacemap:{n:'خريطة القصر',d:'آخر سر في البحار السبعة: الطريق إلى قصر الملوك.'}});
 Object.assign(Z3[6],{id:'pz_znim',tool:'dragonkey',story:'تنين البركان العجوز لا يقاتل أحدًا. يتحداك في لعبة الحراشف: من يأخذ الحرشفة الأخيرة يفوز. والتنين لا يخطئ أبدًا.',log:'التنين قال: «القبطان الأول هزمني مرة واحدة… ثم بنى قصرًا من حراشفي».'});
@@ -4098,20 +3438,7 @@ const ZN_LV=[[2,[3,5],2],[2,[4,7],2],[3,[3,6],2],[3,[4,7],3],[3,[5,8],3],[4,[3,7
 const znG=(h,m)=>h.reduce((x,v)=>x^(v%(m+1)),0);
 function znMake(lv){const[k,[a,b],m]=ZN_LV[lv-1];for(let t=0;t<200;t++){const h=[...Array(k)].map(()=>a+rnd(b-a+1));if(znG(h,m)!==0)return{h,m}}return{h:[2,3],m:2}}
 function znBest(h,m){for(let i=0;i<h.length;i++)for(let c=1;c<=Math.min(m,h[i]);c++){const n=h.slice();n[i]-=c;if(znG(n,m)===0)return[i,c]}const i=h.findIndex(v=>v>0);return i<0?null:[i,1]}
-function runZNim(){return pzPlay('pz_znim',api=>{
-  const P=znMake(api.lv),m=P.m;let h=P.h.slice(),sel=-1,cnt=1,busy=false,first=true,perfect=true;
-  api.body.innerHTML=xSheet(`${xHead(seaArt('dragon/dragon'),'لعبة التنين')}<ol class="xnote"><li>في كل دور: اختر كومة وخذ منها من ١ إلى ${XAR(m)} حراشف.</li><li>بعدك يلعب التنين. <b>من يأخذ آخر حرشفة يفوز.</b></li><li>التنين لا يخطئ أبدًا: لازم تكتشف الاستراتيجية.</li></ol>
-   <div class="znpiles" id="znp"></div><div class="zntake"><button id="znm">−</button><b id="znc"></b><button id="znpl">+</button><button class="go-btn xsm" id="zngo">خذ</button></div><p class="zndr" id="znd"></p>`,720,261);
-  const draw=()=>{$('#znp').innerHTML=h.map((v,i)=>`<button class="znpile${sel===i?' sel':''}" data-i="${i}" aria-label="الكومة ${XAR(i+1)}، ${XAR(v)} حرشفة" aria-pressed="${sel===i}"${v?'':' disabled'}><span>${[...Array(v)].map((_,j)=>`<i class="${sel===i&&j>=v-cnt?'take':''}">${seaArt('dragon/scale')}</i>`).join('')}</span><b>${XAR(v)}</b></button>`).join('');$('#znc').textContent=XAR(cnt);
-    $('#znp').querySelectorAll('.znpile').forEach(b=>b.onclick=()=>{if(busy||api.ended||!h[+b.dataset.i])return;sel=+b.dataset.i;cnt=Math.min(cnt,h[sel]);draw()})};
-  const setC=d=>{if(sel<0)return;cnt=Math.max(1,Math.min(m,h[sel],cnt+d));draw()};$('#znm').onclick=()=>setC(-1);$('#znpl').onclick=()=>setC(1);
-  function take(i,c){if(api.ended||busy||i<0||c<1||c>m||c>h[i])return;const before=h.slice();h[i]-=c;sel=-1;cnt=1;tone(500,.05);if(znG(h,m)!==0)perfect=false;draw();
-    if(h.every(v=>!v)){busy=true;sfx.ok(3);later(()=>zWin(api,'pz_znim','أخذت آخر حرشفة! التنين انحنى وأعطاك مفتاحه.',perfect),500);return}
-    busy=true;$('#znd').textContent='التنين يفكر…';later(()=>{const[j,d]=znBest(h,m);h[j]-=d;$('#znd').textContent=`التنين أخذ ${XAR(d)} من الكومة ${XAR(j+1)}.`;tone(200,.1,'sawtooth',.04);draw();busy=false;
-      if(h.every(v=>!v)){busy=true;api.over('التنين أخذ آخر حرشفة. السر: اترك للتنين دائمًا وضعًا «متوازنًا».')}},800)}
-  $('#zngo').onclick=()=>take(sel,cnt);draw();api.msg('أنت تبدأ.');pzHook({P,take,h:()=>h,best:()=>znBest(h,m)});
-  return{hint:k=>{if(k===1)return`في كومة واحدة: إذا تركت للتنين عددًا يقبل القسمة على ${XAR(m+1)} لا يقدر يفوز. ومع أكثر من كومة: احسب باقي كل كومة على ${XAR(m+1)}.`;
-    if(k===2)return'الوضع المتوازن: بواقي القسمة إذا كتبتها بالثنائي وجمعتها بدون حمل تعطي صفرًا.';const b=znBest(h,m);return b?`خذ ${XAR(b[1])} من الكومة ${XAR(b[0]+1)}.`:null},reveal:()=>'السر: اجعل مجموع بواقي الكومات «متوازنًا» بعد كل حركة.'}})}
+
 
 /* ---------- 8) كوكبة المعبد: draw the carved constellation among the ceiling stars ---------- */
 const ZT_LV=[[7,4,0,0],[8,5,0,0],[8,5,1,0],[9,6,1,0],[10,6,1,1],[10,7,1,1],[11,7,1,1],[12,8,1,1]];
@@ -4121,38 +3448,7 @@ function ztMake(lv){const[ns,k,rot,mir]=ZT_LV[lv-1];
     const key=e=>e[0]<e[1]?e[0]+'-'+e[1]:e[1]+'-'+e[0];if(new Set(edges.map(key)).size<edges.length)continue;
     const R=rot?pick([1,2,3]):0,M=mir&&Math.random()<.6;const tr=([x,y])=>{let a=[x-55,y-55];if(M)a=[-a[0],a[1]];for(let r=0;r<R;r++)a=[-a[1],a[0]];return[a[0]+55,a[1]+55]};
     return{pts,sub,edges:edges.map(key),tab:pts.map(tr),R,M,eKey:key}}return ztMake(Math.max(1,lv-1))}
-function runZStars(){return pzPlay('pz_zstars',api=>{
-  const P=ztMake(api.lv);let drawn=new Set(),sel=-1,miss=0,busy=false;const tabEdges=P.edges.map(e=>e.split('-').map(Number));
-  api.body.innerHTML=xSheet(`${xHead(seaArt('constellation/tablet'),'كوكبة المعبد')}<ol class="xnote"><li>اللوح الحجري يرسم كوكبة. ارسم نفس الكوكبة بين نجوم السقف: اضغط نجمتين لتصل بينهما.</li>${P.R?'<li>انتبه: اللوح مدوَّر'+(P.M?' ومقلوب كالمرآة':'')+'، والسقف بوضعه الصحيح.</li>':''}<li>بعض نجوم السقف ليست من الكوكبة.</li></ol>
-   <div class="ztw"><div class="zttab"><small>اللوح الحجري</small><div class="zt-board zt-tablet"><canvas id="zt-ref" width="330" height="330" aria-label="رسم الكوكبة المرجعي"></canvas></div></div>
-   <div class="ztsky" id="zts"><canvas id="zt-lines" width="330" height="330" aria-hidden="true"></canvas><div class="zt-stars"></div></div></div><div class="xkbtns"><button class="cta ghost xsm" id="ztclr">امسح الخطوط</button><button class="go-btn xsm" id="ztgo">طابق</button></div>`,780,271);
-  function paintLines(canvas,points,edges,color,markers=[]){
-    const ctx=canvas.getContext('2d');
-    ctx.clearRect(0,0,330,330);
-    ctx.save();ctx.scale(3,3);
-    ctx.strokeStyle=color;ctx.lineWidth=1.8;ctx.lineCap='round';
-    ctx.beginPath();
-    for(const [a,b] of edges){ctx.moveTo(...points[a]);ctx.lineTo(...points[b])}
-    ctx.stroke();
-    for(const i of markers){
-      ctx.beginPath();ctx.arc(...points[i],3.1,0,Math.PI*2);
-      ctx.fillStyle='#ffd76c';ctx.fill();ctx.stroke();
-    }
-    ctx.restore();
-  }
-  paintLines($('#zt-ref'),P.tab,tabEdges,'#57361d',P.sub);
-  const buttons=$('#zts .zt-stars');
-  buttons.innerHTML=P.pts.map(([x,y],i)=>`<button type="button" class="ztst" data-i="${i}" aria-label="النجمة ${XAR(i+1)}" style="left:${x/1.1}%;top:${y/1.1}%">${seaArt('constellation/star')}</button>`).join('');
-  buttons.querySelectorAll('.ztst').forEach(b=>b.onclick=()=>tap(+b.dataset.i));
-  const draw=()=>{
-    paintLines($('#zt-lines'),P.pts,[...drawn].map(k=>k.split('-').map(Number)),'#ffd76c');
-    buttons.querySelectorAll('.ztst').forEach(b=>b.setAttribute('aria-pressed',String(sel===+b.dataset.i)));
-  };
-  function tap(i){if(api.ended||busy)return;if(sel<0){sel=i;draw();return}if(sel===i){sel=-1;draw();return}const k=P.eKey([sel,i]);drawn.has(k)?drawn.delete(k):drawn.add(k);sel=-1;tone(700,.04);draw()}
-  function check(){if(api.ended||busy)return;const ok=drawn.size===P.edges.length&&P.edges.every(e=>drawn.has(e));if(ok){busy=true;sfx.ok(3);$('#zts').classList.add('done');later(()=>zWin(api,'pz_zstars','الكوكبة اكتملت، والسقف أضاء فوق التماثيل.',!miss),700);return}
-    miss++;api.wrong();if(miss>=3){busy=true;drawn=new Set(P.edges);draw();api.over('هذي الكوكبة الصحيحة.');return}api.msg(`ليست مطابقة. ${miss===2?'باقي محاولة واحدة.':''}`)}
-  $('#ztgo').onclick=check;$('#ztclr').onclick=()=>{if(api.ended||busy)return;drawn=new Set();sel=-1;draw()};draw();api.msg('ارسم الكوكبة.');pzHook({P,set:e=>{drawn=new Set(e);draw()},check});
-  return{hint:k=>{if(k===1)return'ابدأ بالنجمة اللي يخرج منها أكثر خطوط في اللوح، ثم طابق أطوال الخطوط وزواياها.';const e=P.edges.find(e=>!drawn.has(e));if(!e)return null;drawn.add(e);draw();return'رسمت لك خطًا من الكوكبة.'},reveal:()=>{drawn=new Set(P.edges);draw();return'هذي الكوكبة.'}}})}
+
 
 /* ---------- 9) عرش المحيط: seat the six tools around the throne by its carvings ---------- */
 const ZO_T=['compass','spyglass','shell','lens','deepkey','glowstone'];
@@ -4174,28 +3470,13 @@ function zoMake(lv){const n=6,target=ZO_CLUE_COUNTS[lv-1],perms=xcPerms(n).map(p
   return null;
 }
 function zoText(c){const N=i=>`«${XTOOL[ZO_T[i]].n}»`;switch(c.t){case'at':return`${N(c.a)} في الفتحة العليا فوق العرش.`;case'opp':return`${N(c.a)} يقابل ${N(c.b)} عبر العرش.`;case'adj':return`${N(c.a)} و${N(c.b)} متجاوران.`;case'nadj':return`${N(c.a)} لا يجاور ${N(c.b)}.`;case'cw':return`${N(c.b)} يلي ${N(c.a)} مباشرة باتجاه عقارب الساعة.`}}
-function runZThrone(){return pzPlay('pz_zthrone',api=>{
-  const P=zoMake(api.lv),n=6;let seat=Array(n).fill(-1),sel=-1,miss=0,busy=false;const ang=i=>i*60-90;
-  api.body.innerHTML=xSheet(`${xHead(seaArt('throne/throne'),'عرش المحيط')}<div class="xnote"><b class="xcarv">نقوش العرش</b><ol>${P.clues.map(c=>`<li>${zoText(c)}</li>`).join('')}</ol></div>
-   <div class="zow" id="zow"><div class="zothr">${seaArt('throne/throne')}</div>${[...Array(n)].map((_,i)=>`<button class="zoslot" data-s="${i}" style="left:${50+Math.cos(ang(i)*Math.PI/180)*40}%;top:${50+Math.sin(ang(i)*Math.PI/180)*40}%"></button>`).join('')}<div class="zoend" id="zoe"><img class="sea-sprite" src="expedition10/art/props/03-torn-map.webp" alt="خريطة قصر الملوك السبعة" draggable="false"></div></div>
-   <div class="zotools" id="zot"></div><div class="xkbtns"><button class="go-btn xsm" id="zogo">افتح العرش</button></div>`,820,281);
-  const draw=()=>{api.body.querySelectorAll('.zoslot').forEach(b=>{const s=+b.dataset.s;b.innerHTML=seat[s]>=0?seaArt('throne/'+ZO_T[seat[s]]):seaArt('throne/socket');b.setAttribute('aria-label','الفتحة '+XAR(s+1)+(seat[s]>=0?'، '+XTOOL[ZO_T[seat[s]]].n:'، فارغة'));b.classList.toggle('full',seat[s]>=0)});
-    $('#zot').innerHTML=ZO_T.map((k,i)=>seat.includes(i)?'':`<button class="zotool${sel===i?' sel':''}" data-t="${i}"><i>${seaArt('throne/'+k)}</i><small>${XTOOL[k].n}</small></button>`).join('');
-    $('#zot').querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{sel=+b.dataset.t;sfx.pop();draw()})};
-  api.body.querySelectorAll('.zoslot').forEach(b=>b.onclick=()=>{if(api.ended||busy)return;const s=+b.dataset.s;if(seat[s]>=0){seat[s]=-1;draw();return}if(sel<0)return;seat[s]=sel;sel=-1;tone(440,.05);draw()});
-  function open(){if(api.ended||busy||seat.includes(-1))return;const ok=seat.every((t,s)=>P.ord[s]===t);if(ok){busy=true;$('#zow').classList.add('open');sfx.lvl();
-      later(()=>zWin(api,'pz_zthrone','انفتح عرش المحيط! تحته خريطة قديمة لقصر بسبعة أبراج… قصر الملوك السبعة. أكملت مملكة البحار السبعة.',!miss),1600);return}
-    miss++;api.wrong();$('#zow').classList.remove('nope');void $('#zow').offsetWidth;$('#zow').classList.add('nope');if(miss>=3){busy=true;seat=P.ord.slice();draw();api.over('هذا ترتيب الأدوات الصحيح حول العرش.');return}api.msg(`العرش ما تحرك. ${miss===2?'باقي محاولة واحدة.':'راجع النقوش.'}`)}
-  $('#zogo').onclick=open;draw();api.msg('ضع كل أداة في فتحتها.');pzHook({P,set:a=>{seat=a.slice();draw()},open});
-  return{hint:k=>{if(k===1)return'ابدأ بالأداة اللي مكانها محدد (الفتحة العليا)، ثم «يقابل» لأنها تحدد مكانًا واحدًا بالضبط.';const s=seat.findIndex((t,i)=>t!==P.ord[i]);if(s<0)return null;const j=seat.indexOf(P.ord[s]);if(j>=0)seat[j]=-1;seat[s]=P.ord[s];draw();return`وضعت لك «${XTOOL[ZO_T[P.ord[s]]].n}» في فتحته.`},reveal:()=>{seat=P.ord.slice();draw();return'هذا الترتيب الصحيح.'}}})}
+
 
 const PZ_Z3=[
- {id:'pz_znim',maxLv:8,col:['#C2703E','#5E3519'],name:'لعبة التنين',lab:'Take-away game',cat:'log',why:'لعبة استراتيجية ضد خصم مثالي: تكتشف القاعدة الرياضية الخفية (الأوضاع المتوازنة).',how:['اختر كومة.','خذ حراشف.','اترك للتنين وضعًا خاسرًا.'],run:runZNim},
- {id:'pz_zstars',maxLv:8,col:['#1E2A44','#F2C553'],name:'كوكبة المعبد',lab:'Constellation',cat:'spa',why:'مطابقة شكل مدوّر أو مقلوب بين نجوم كثيرة: تدوير ذهني وإدراك بصري.',how:['اقرأ اللوح.','صِل النجوم.','طابق الكوكبة.'],run:runZStars},
- {id:'pz_zthrone',maxLv:8,col:['#3E6F62','#C9962E'],name:'عرش المحيط',lab:'Circular seating',cat:'log',why:'ترتيب دائري بأدلة (يقابل، يجاور، يلي): استنتاج منطقي في الحلقة.',how:['اقرأ نقوش العرش.','ضع الأدوات في الفتحات.','افتح العرش.'],run:runZThrone}];
+ ];
 PZ_Z3.forEach(g=>{Object.assign(g,{puz:1,hidden:1,noIndex:1,nocd:1,norm:m=>m});G.push(g);GM[g.id]=g;PZ_Z.push(g)});
-Object.assign(I,{pz_znim:'<svg viewBox="0 0 48 48" fill="#0A0E1C"><path d="M8 40h8V24H8zM20 40h8V14h-8zM32 40h8V30h-8z"/></svg>',pz_zstars:'<svg viewBox="0 0 48 48" fill="#0A0E1C"><path d="M8 34L20 14l14 10 8-14" fill="none" stroke="#0A0E1C" stroke-width="2.4"/><circle cx="8" cy="34" r="3.4"/><circle cx="20" cy="14" r="3.4"/><circle cx="34" cy="24" r="3.4"/><circle cx="42" cy="10" r="3.4"/></svg>',pz_zthrone:'<svg viewBox="0 0 48 48" fill="#0A0E1C"><path d="M16 40V20q0-10 8-10t8 10v20z"/><circle cx="24" cy="24" r="20" fill="none" stroke="#0A0E1C" stroke-width="2.4" stroke-dasharray="4 5"/></svg>'});
-Object.assign(ART_FN,{pz_znim:B=>{B.bg('#3A2E28',.4);[[120,200],[210,190],[300,205]].forEach(([x,y])=>B.wc(B.ell(x,y,34,20),'#C2703E',{a:.7}));B.wc(B.ell(210,90,70,30),'#A9563E',{a:.6});B.frame()},pz_zstars:B=>{B.bg('#1E2A44',.6);[[80,80],[150,60],[230,110],[300,70],[200,200]].forEach(([x,y])=>B.wc(B.ell(x,y,5,5),ARTC.gold,{a:.9}));B.ink([[80,80],[150,60],[230,110],[300,70]],{w:1.4,a:.6});B.frame()},pz_zthrone:B=>{B.bg('#3E6F62',.4);B.wc(B.rect(170,90,80,140),ARTC.gold,{a:.7});B.wc(B.ell(210,160,140,120),'#5FA89A',{a:.25});B.frame()}});
+Object.assign(I,{});
+Object.assign(ART_FN,{});
 /* ================= v35: القوس الرابع — قصر الملوك السبعة (الدفعة الأولى) ================= */
 const PBL='#2D4A7A',PG2='#B8902E';
 Object.assign(XS_,{
@@ -4298,59 +3579,7 @@ function board70Layers(P,canvas,W,Hh,H){
   });
 }
 
-function runPLock(){return pzPlay('pz_plock',api=>{
-  const P=plMake(api.lv);let v=Array(P.n).fill(0),miss=0,busy=false;
-  const disk=i=>`<span class="gate-mini m${i}" aria-label="القرص ${PLN[i]}">${XAR(i+1)}</span>`;
-  function engraving(c){
-    const a=c.a==null?'':disk(c.a), b=c.b==null?'':disk(c.b);
-    switch(c.t){
-      case 'sum':return `${a} + ${b} = ${disk(c.c)}`;
-      case 'gt':return `${a} = ${b} + ${XAR(c.k)}`;
-      case 'eq':return `${a} = ${XAR(c.k)}`;
-      case 'odd':return `${a} <span class="gate-pairs" aria-hidden="true">● ● <b>●</b></span><small>فردي</small>`;
-      case 'even':return `${a} <span class="gate-pairs" aria-hidden="true">● ●</span><small>زوجي</small>`;
-      case 'tot':return `${v.map((_,i)=>disk(i)).join(' + ')} = ${XAR(c.k)}`;
-      case 'dbl':return `${a} = ${b} + ${b}`;
-      case 'lt':return `${a} &lt; ${b}`;
-    }
-  }
-  api.body.innerHTML=board70Sheet('plock',`${xHead(board70Image('plock','latch'),'أقفال البوابة')}
-    <div class="gate-face">
-      <div class="pldials" id="pld">${v.map((_,i)=>`<div class="pldial m${i}">
-        <button type="button" data-u="${i}" aria-label="أدر القرص ${PLN[i]} للأمام">↻</button>
-        <button type="button" class="gate-dial" data-turn="${i}" aria-label="القرص ${PLN[i]}">
-          ${board70Image('plock','disk')}<b id="pv${i}">٠</b>
-        </button>
-        <button type="button" data-d="${i}" aria-label="أدر القرص ${PLN[i]} للخلف">↺</button>${disk(i)}
-      </div>`).join('')}</div>
-    </div>
-    <ul class="gate-engraving" aria-label="نقوش الأقفال">${P.clues.map(c=>`<li><span class="gate-equation" dir="ltr" aria-hidden="true">${engraving(c)}</span><span class="board70-sr">${plText(c)}</span></li>`).join('')}</ul>
-    <div class="xkbtns"><button class="go-btn xsm" id="plgo">افتح البوابة</button></div>`);
-  const dials=[...api.body.querySelectorAll('[data-turn]')], turnAngles=v.slice();
-  const draw=()=>v.forEach((x,i)=>{
-    $('#pv'+i).textContent=XAR(x);
-    dials[i].style.setProperty('--angle',`${turnAngles[i]*360/(P.mx+1)}deg`);
-    dials[i].setAttribute('aria-label',`القرص ${PLN[i]}: ${XAR(x)}`);
-  });
-  function turn(i,delta){
-    if(api.ended||busy)return;
-    v[i]=(v[i]+delta+P.mx+1)%(P.mx+1);turnAngles[i]+=delta;
-    tone(delta>0?600:560,.03);draw();
-  }
-  api.body.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>turn(+b.dataset.u,1));
-  api.body.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>turn(+b.dataset.d,-1));
-  dials.forEach((b,i)=>{
-    b.onclick=()=>turn(i,1);
-    b.onkeydown=e=>{
-      if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key))return;
-      e.preventDefault();turn(i,['ArrowLeft','ArrowDown'].includes(e.key)?-1:1);
-    };
-  });
-  draw();
-  function open(){if(api.ended||busy)return;if(v.every((x,i)=>x===P.v[i])){busy=true;$('#pld').classList.add('open');sfx.lvl();later(()=>pWin(api,'pz_plock','الأقفال السبعة انفتحت واحدًا بعد الآخر.'),800);return}
-    miss++;api.wrong();const bad=P.clues.filter(c=>!plSat(c,v)).length;if(miss>=3){busy=true;v=P.v.slice();draw();api.over('هذا الرقم الصحيح.');return}api.msg(`القفل رفض. نقوش غير محققة: ${XAR(bad)}.`)}
-  $('#plgo').onclick=open;pzHook({P,set:a=>{v=a.slice();a.forEach((value,i)=>turnAngles[i]=value);draw()},open});
-  return{hint:k=>{if(k===1)return'ابدأ بالنقش اللي يحدد قرصًا واحدًا بالضبط، أو بالجمع والطرح بين قرصين.';if(k===2)return'جرّب كل قيمة ممكنة للقرص الأكثر ذكرًا في النقوش، واشطب اللي يكسر نقشًا.';v[0]=P.v[0];draw();return`ضبطت لك القرص الأول على ${XAR(P.v[0])}.`},reveal:()=>{v=P.v.slice();draw();return'هذا الرقم.'}}})}
+
 
 /* ---------- wing 2: التماثيل المتكلمة — truth-tellers and liars ---------- */
 const PQ_LV=[[3,3],[3,3],[4,3],[4,4],[4,4],[5,4],[5,4],[5,5]];
@@ -4360,94 +3589,20 @@ function pqMake(lv){const[k,D]=PQ_LV[lv-1],worlds=[];for(let d=0;d<D;d++)for(let
     const ok=worlds.filter(w=>sts.every((s,i)=>pqEval(s,w)===w.tr[i]));if(ok.length!==1||ok[0].tr.every(x=>x)||ok[0].tr.every(x=>!x))continue;return{k,D,sts,sol:ok[0]}}return pqMake(Math.max(1,lv-1))}
 const PQN=['الأسد','النسر','الحوت','التنين','الحصان'],PQD=['الباب الأيمن','الباب الأوسط','الباب الأيسر','الباب البعيد'];
 function pqText(s){switch(s.t){case'door':return`الطريق من ${PQD[s.k]}.`;case'ndoor':return`لا تدخل ${PQD[s.k]}.`;case'liar':return`تمثال ${PQN[s.a]} كاذب.`;case'truth':return`تمثال ${PQN[s.a]} صادق.`;case'cnt':return`بيننا ${s.k===1?'كاذب واحد':XAR(s.k)+' كذابين'} بالضبط.`;case'same':return`${PQN[s.a]} و${PQN[s.b]} من نفس النوع: كلاهما صادق أو كلاهما كاذب.`}}
-function runPLiar(){return pzPlay('pz_pliar',api=>{
-  const P=pqMake(api.lv),D=Math.min(P.D,4);let liar=Array(P.k).fill(false),door=-1,miss=0,busy=false;
-  api.body.innerHTML=xSheet(`${xHead(XS_.giant.replace('viewBox="0 0 60 70"','viewBox="0 0 60 70" width="30"'),'التماثيل المتكلمة')}<ol class="xnote"><li>كل تمثال إما صادق دائمًا أو كاذب دائمًا.</li><li>علّم الكذابين، واختر الباب الصحيح، ثم ادخل.</li></ol>
-   <div class="pqst">${P.sts.map((s,i)=>`<button class="pqs" data-i="${i}"><i>${XS_.giant}</i><b>${PQN[i]}</b><q>${pqText(s)}</q><em></em></button>`).join('')}</div>
-   <div class="pqdoors">${[...Array(P.D)].map((_,d)=>`<button class="pqd" data-d="${d}"><svg viewBox="0 0 40 50"><path d="M4 48V18q0-14 16-14t16 14v30z" fill="#5E3519" ${XI}/><path d="M20 4v44" ${XI2}/><circle cx="16" cy="28" r="1.6" fill="#F2C553"/><circle cx="24" cy="28" r="1.6" fill="#F2C553"/></svg><small>${PQD[d]}</small></button>`).join('')}</div><div class="xkbtns"><button class="go-btn xsm" id="pqgo">ادخل</button></div>`,820,311);
-  const draw=()=>{api.body.querySelectorAll('.pqs').forEach(b=>{const i=+b.dataset.i;b.classList.toggle('liar',liar[i]);b.querySelector('em').textContent=liar[i]?'كاذب':'صادق'});api.body.querySelectorAll('.pqd').forEach(b=>b.classList.toggle('sel',+b.dataset.d===door))};
-  api.body.querySelectorAll('.pqs').forEach(b=>b.onclick=()=>{liar[+b.dataset.i]=!liar[+b.dataset.i];sfx.pop();draw()});api.body.querySelectorAll('.pqd').forEach(b=>b.onclick=()=>{door=+b.dataset.d;sfx.pop();draw()});
-  function enter(){if(api.ended||busy||door<0)return;const ok=door===P.sol.door&&liar.every((l,i)=>l===!P.sol.tr[i]);if(ok){busy=true;sfx.ok(3);later(()=>pWin(api,'pz_pliar','عرفت الكذابين، وفتحت الباب الصحيح.'),500);return}
-    miss++;api.wrong();if(miss>=3){busy=true;liar=P.sol.tr.map(x=>!x);door=P.sol.door;draw();api.over('هذا هو الحل الصحيح.');return}api.msg(door!==P.sol.door?'الباب غلط!':'الباب صحيح، لكن حكمك على التماثيل فيه خطأ.')}
-  $('#pqgo').onclick=enter;draw();api.msg('من الصادق؟ ومن الكاذب؟');pzHook({P,set:(l,d)=>{liar=l.slice();door=d;draw()},enter});
-  return{hint:k=>{if(k===1)return'افترض أن تمثالًا صادق، وتابع ما يلزم من كلامه. إذا وصلت لتناقض، فهو كاذب.';if(k===2){const i=P.sol.tr.findIndex(x=>!x);return`تمثال ${PQN[i]} كاذب.`}return`الباب: ${PQD[P.sol.door]}.`},reveal:()=>{liar=P.sol.tr.map(x=>!x);door=P.sol.door;draw();return'هذا الحل.'}}})}
+
 
 /* ---------- wing 3: الساعات السبع — when will every clock strike twelve? ---------- */
 const PC_LV=[[2,[1,2]],[2,[1,3]],[3,[1,2,3]],[3,[1,2,5]],[3,[2,3,5]],[4,[1,2,3,5]],[4,[1,3,5,7]],[4,[2,3,5,7]]];
 function pcMake(lv){const[k,sp]=PC_LV[lv-1];for(let t=0;t<300;t++){const s=shuffle(sp.slice()).slice(0,k),h=s.map(()=>rnd(12));if(h.every(x=>x===0))continue;let T=-1;for(let x=1;x<=200;x++)if(s.every((v,i)=>(h[i]+v*x)%12===0)){T=x;break}if(T>=2+lv)return{k,s,h,T}}return lv>1?pcMake(lv-1):{k:2,s:[1,2],h:[3,6],T:9}}
-function runPClock(){return pzPlay('pz_pclock',api=>{
-  const P=pcMake(api.lv),art=name=>`<img src="motion/revised/clock/${name}.webp" alt="" draggable="false">`;
-  let x=0,peek=0,miss=0,busy=false;
-  const controls=[[-10,'−١٠'],[-1,'−١'],[1,'+١'],[10,'+١٠']];
-  api.body.innerHTML=`<section class="xsheet adventure-board clock-board" aria-label="برج الساعات">
-    <header class="clock-head"><h3>برج الساعات</h3>${art('bell')}</header>
-    <p>اضبط عدد الدقات حتى تشير كل الساعات إلى ١٢ معًا.</p>
-    <div class="clock-faces">${P.s.map((speed,i)=>`<div class="clock-card">
-      <div class="clock-dial" data-clock="${i}" role="img">${art('face')}<b aria-hidden="true">١٢</b><span class="clock-hand">${art('hand')}</span></div>
-      <small>+${XAR(speed)} كل دقة</small>
-    </div>`).join('')}</div>
-    <div class="clock-counter"><span>الدقات</span><b id="pcx" aria-live="polite">٠</b></div>
-    <div class="clock-step ltr">${controls.map(([delta,label])=>`<button type="button" data-clock-step="${delta}">${label}</button>`).join('')}</div>
-    <div class="clock-step clock-actions"><button type="button" id="pcone">جرّب دقة</button><button type="button" id="pcgo">اقرع الجرس</button></div>
-  </section>`;
-  const board=api.body.querySelector('.clock-board'), dials=[...board.querySelectorAll('[data-clock]')];
-  function show(t){
-    dials.forEach((dial,i)=>{
-      const hours=(P.h[i]+P.s[i]*t)%12;
-      dial.querySelector('.clock-hand').style.transform=`rotate(${(P.h[i]+P.s[i]*t)*30}deg)`;
-      dial.classList.toggle('twelve',hours===0);
-      dial.setAttribute('aria-label',`الساعة ${XAR(i+1)} تشير إلى ${XAR(hours||12)}، وتتقدم ${XAR(P.s[i])} كل دقة`);
-    });
-  }
-  function select(value){x=clamp(value,0,200);$('#pcx').textContent=XAR(x)}
-  board.querySelectorAll('[data-clock-step]').forEach(button=>button.onclick=()=>{
-    if(!api.ended&&!busy)select(x+ +button.dataset.clockStep);
-  });
-  $('#pcone').onclick=()=>{
-    if(api.ended||busy)return;
-    peek++;show(peek);tone(700,.1,'triangle');
-    api.msg(`معاينة بعد ${XAR(peek)} دقة.`);
-  };
-  function ring(){
-    if(api.ended||busy)return;
-    show(x);
-    if(x>0&&P.s.every((speed,i)=>(P.h[i]+speed*x)%12===0)){
-      busy=true;board.classList.add('in-sync');sfx.lvl();
-      later(()=>pWin(api,'pz_pclock',`الساعات كلها أشارت إلى ١٢ بعد ${XAR(x)} دقة، والبرج اشتغل.`),900);
-      return;
-    }
-    miss++;api.wrong();
-    if(miss>=3){busy=true;select(P.T);show(x);api.over(`الجواب: ${XAR(P.T)} دقة.`);return}
-    busy=true;
-    later(()=>{busy=false;show(peek);api.msg('ليست كلها على ١٢.')},900);
-  }
-  $('#pcgo').onclick=ring;show(0);api.msg('احسب متى تتفق الساعات.');
-  pzHook({P,set:select,ring});
-  return{hint:k=>{if(k===1)return'لكل ساعة لوحدها: كم دقة تحتاج لتصل ١٢ أول مرة؟ وكل كم دقة ترجع لها بعد ذلك؟';if(k===2){let first=1;while(first<=12&&(P.h[0]+P.s[0]*first)%12!==0)first++;return`الساعة الأولى تحتاج ${XAR(first)} دقة لتصل إلى ١٢ أول مرة؛ احسب أوقات عودتها ثم ابحث عن أول وقت مشترك.`}return`اكتب أوقات وصول كل ساعة إلى ١٢، وابحث عن أول وقت يظهر في جميع القوائم. أول اتفاق عند ${XAR(P.T)} دقة.`},reveal:()=>`الجواب: ${XAR(P.T)}.`}})}
+
 
 /* ---------- the gatekeeper's test: three trials in a row ---------- */
-function runPBoss1(){return pzPlay('pz_pboss1',api=>{
-  const lv=Math.min(8,api.lv+2),A=plMake(lv),Bq=pqMake(Math.min(8,lv)),C=pcMake(Math.min(8,lv));let stage=0,miss=0,busy=false;const say=t=>{$('#pbq').textContent=t};
-  api.body.innerHTML=xSheet(`<div class="pbk"><i>${paintedProp('motion/shared-raster/gatekeeper.webp','full-palace-person')}</i><div><b>حارس البوابة</b><p id="pbq">«ثلاثة اختبارات. أجب عن الأول».</p></div></div><div class="pbstages">${[0,1,2].map(i=>`<span class="${i===0?'cur':''}" id="pbs${i}">${['الرقم','الكذاب','الوقت'][i]}</span>`).join('')}</div><div id="pbb"></div>`,780,331);
-  function next(){$('#pbs'+stage).className='ok';stage++;if(stage>2){busy=true;say('«عبرت. خذ مفتاحي، فالقصر ينتظرك».');sfx.lvl();later(()=>pWin(api,'pz_pboss1','اجتزت اختبار حارس البوابة.'),900);return}$('#pbs'+stage).className='cur';sfx.ok(2);render()}
-  function fail(t){miss++;api.wrong();say(t);if(miss>=3){busy=true;api.over('«عد حين تكون مستعدًا»، قالها الحارس وأغلق البوابة.')}}
-  function render(){const b=$('#pbb');if(stage===0){say('«سبعة وجوه، وأقراص تحفظ رقمي. اقرأ النقوش».');b.innerHTML=`<ol class="xnote">${A.clues.map(c=>`<li>${plText(c)}</li>`).join('')}</ol><div class="pldials">${A.v.map((_,i)=>`<div class="pldial"><button data-u="${i}">▲</button><b id="bv${i}">٠</b><button data-d="${i}">▼</button></div>`).join('')}</div><div class="xkbtns"><button class="go-btn xsm" id="bgo">أجب</button></div>`;
-      const v=A.v.map(()=>0),d=()=>v.forEach((x,i)=>$('#bv'+i).textContent=XAR(x));b.querySelectorAll('[data-u]').forEach(e=>e.onclick=()=>{v[+e.dataset.u]=(v[+e.dataset.u]+1)%(A.mx+1);d()});b.querySelectorAll('[data-d]').forEach(e=>e.onclick=()=>{v[+e.dataset.d]=(v[+e.dataset.d]+A.mx)%(A.mx+1);d()});
-      $('#bgo').onclick=()=>{if(api.ended||busy)return;v.every((x,i)=>x===A.v[i])?next():fail('«ليس هذا رقمي»')};B_.a=v=>{A.v.forEach((x,i)=>v[i]=x)};B_.v=v}
-    else if(stage===1){say('«تماثيلي بعضها يكذب. أي باب تختار؟»');b.innerHTML=`<ol class="xnote">${Bq.sts.map((s,i)=>`<li><b>${PQN[i]}:</b> ${pqText(s)}</li>`).join('')}</ol><div class="pqdoors">${[...Array(Bq.D)].map((_,d)=>`<button class="pqd" data-d="${d}"><small>${PQD[d]}</small></button>`).join('')}</div>`;
-      b.querySelectorAll('.pqd').forEach(e=>e.onclick=()=>{if(api.ended||busy)return;+e.dataset.d===Bq.sol.door?next():fail('«باب خاطئ… من الذي صدّقته؟»')})}
-    else{say('«آخر سؤال: متى تتفق ساعاتي؟»');b.innerHTML=`<p class="zstory">${C.s.map((v,i)=>`ساعة على ${XAR(C.h[i]||12)} تتقدم ${XAR(v)} كل دقة`).join('، و')}.</p><div class="pldials"><div class="pldial"><button id="bu">▲</button><b id="bx">٠</b><button id="bd">▼</button></div><div class="pldial"><button id="bu10">+١٠</button><button id="bd10">−١٠</button></div></div><div class="xkbtns"><button class="go-btn xsm" id="bgo">أجب</button></div>`;
-      let x=0;const s=d=>{x=Math.max(0,x+d);$('#bx').textContent=XAR(x)};$('#bu').onclick=()=>s(1);$('#bd').onclick=()=>s(-1);$('#bu10').onclick=()=>s(10);$('#bd10').onclick=()=>s(-10);$('#bgo').onclick=()=>{if(api.ended||busy)return;x===C.T?next():fail('«لا… ليس في هذه الدقة»')};B_.x=()=>x=C.T}}
-  const B_={};render();api.msg('اختبار الحارس.');pzHook({A,Bq,C,stage:()=>stage,answer:()=>{if(stage===0){B_.a(B_.v);$('#bgo').click()}else if(stage===1)api.body.querySelector(`.pqd[data-d="${Bq.sol.door}"]`).click();else{B_.x();$('#bgo').click()}}});
-  return{hint:k=>stage===0?`القرص الأول = ${XAR(A.v[0])}.`:stage===1?`الكاذب الأول: ${PQN[Bq.sol.tr.findIndex(x=>!x)]}.`:`الجواب قريب من ${XAR(C.T+(k%2?2:-2))}.`,reveal:()=>'الحارس لا يكشف أسراره.'}})}
+
 
 const PZ_P=[
- {id:'pz_plock',maxLv:8,col:['#2D4A7A','#B8902E'],name:'أقفال البوابة',lab:'Equation dials',cat:'log',why:'استنتاج رقمي من معادلات وعلاقات بين أقراص: منطق وحساب.',how:['اقرأ النقوش.','اضبط الأقراص.','افتح البوابة.'],run:runPLock},
- {id:'pz_pliar',maxLv:8,col:['#B3A88E','#4A3A6A'],name:'التماثيل المتكلمة',lab:'Knights & knaves',cat:'log',why:'منطق الصادق والكاذب: تفترض وتتابع النتائج حتى التناقض.',how:['اقرأ كلام التماثيل.','علّم الكذابين.','اختر الباب.'],run:runPLiar},
- {id:'pz_pclock',maxLv:8,col:['#F4ECD8','#2D4A7A'],name:'برج الساعات',lab:'Clock sync',cat:'log',why:'تزامن دورات مختلفة: تفكير في الأنماط المتكررة والقواسم المشتركة.',how:['راقب سرعة كل ساعة.','احسب متى تتفق.','اقرع الجرس.'],run:runPClock},
- {id:'pz_pboss1',maxLv:8,col:['#4A3A6A','#B8902E'],name:'اختبار حارس البوابة',lab:'Gatekeeper',cat:'log',why:'مواجهة بثلاث مراحل تجمع الأقفال والكذابين والساعات.',how:['أجب عن الرقم.','اكشف الكذاب.','احسب الوقت.'],run:runPBoss1}];
+ ];
 PZ_P.forEach(g=>{Object.assign(g,{puz:1,hidden:1,noIndex:1,nocd:1,norm:m=>m});G.push(g);GM[g.id]=g});
-Object.assign(I,{pz_plock:'<svg viewBox="0 0 48 48" fill="#0A0E1C"><rect x="6" y="14" width="10" height="20" rx="3"/><rect x="19" y="14" width="10" height="20" rx="3" opacity=".6"/><rect x="32" y="14" width="10" height="20" rx="3"/></svg>',pz_pliar:'<svg viewBox="0 0 48 48" fill="#0A0E1C"><path d="M10 44V22h10v22zM28 44V22h10v22z"/><circle cx="15" cy="15" r="5"/><circle cx="33" cy="15" r="5" opacity=".5"/></svg>',pz_pclock:'<svg viewBox="0 0 48 48" fill="none" stroke="#0A0E1C" stroke-width="3"><circle cx="24" cy="24" r="18"/><path d="M24 12v12l8 5"/></svg>',pz_pboss1:'<svg viewBox="0 0 48 48" fill="#0A0E1C"><circle cx="24" cy="14" r="8"/><path d="M10 44q0-20 14-20t14 20z"/></svg>'});
+Object.assign(I,{});
 Object.assign(ART_FN,Object.fromEntries(PZ_P.map((g,k)=>[g.id,B=>{B.bg('#E6E9EE',.4);B.wc(B.rect(90,60,240,200),'#2D4A7A',{a:.25});B.wc(B.ell(210,150,50+k*10,50+k*10),'#B8902E',{a:.5});B.frame()}])));
 /* ================= v37: القصر — الدفعة الثانية: المكتبة، المرايا، الحديقة، ملكة المرايا ================= */
 {const at=PW.findIndex(w=>w.n==='الحديقة المسحورة');PW.splice(at+1,0,{id:'pz_pqueen',n:'تحدي ملكة المرايا',x:180,y:206,boss:1,art:'mirrorq'})}
@@ -4467,82 +3622,7 @@ const PLB_S=['بنيت هذا القصر لأحرس سرًا أثمن من كل 
 const PLB_LV=[[4,1],[5,1],[5,1],[6,1],[6,2],[7,1],[7,2],[8,2]];
 function plbMake(lv){const[k,ov]=PLB_LV[lv-1];for(let t=0;t<100;t++){const w=pick(PLB_S).split(' ');const step=Math.max(2,Math.floor((w.length-ov)/k));if(step*k+ov>w.length+step)continue;const pages=[];
   for(let i=0;i<k;i++){const a=i*step,b=Math.min(w.length,a+step+ov);if(a>=w.length)break;pages.push(w.slice(a,b).join(' '))}if(pages.length<3)continue;const order=shuffle(pages.map((_,i)=>i));if(order.every((p,i)=>p===i))continue;return{pages,order,ov,full:w.join(' ')}}return plbMake(1)}
-function runPLib(){return pzPlay('pz_plib',api=>{
-  const P=plbMake(api.lv), cur=P.order.slice(), lim=P.pages.length*3;
-  let sel=-1, moves=0, busy=false;
-  api.body.innerHTML=`<section class="xsheet adventure-board diary-board" aria-label="طاولة تجليد اليوميات">
-    <header class="diary-desk">
-      <div class="diary-title"><h3>صفحات اليوميات</h3><p>صِل نهاية كل قصاصة ببداية التي تليها.</p></div>
-      <img src="motion/revised/diary/book.webp" alt="" draggable="false">
-    </header>
-    <ol class="diary-shelf" id="plbp">${cur.map((_,i)=>`<li><button type="button" class="diary-page mk-tok" data-tok="${i}" data-slot="${i}" aria-pressed="false"><small>${XAR(i+1)}</small><span></span></button></li>`).join('')}</ol>
-    <p class="diary-count">التبديلات <b id="plbm"></b> / ${XAR(lim)}</p>
-  </section>`;
-  const shelf=$('#plbp'), cards=[...shelf.querySelectorAll('.diary-page')], count=$('#plbm');
-  function draw(){
-    cur.forEach((page,i)=>{
-      cards[i].lastElementChild.textContent=P.pages[page];
-      cards[i].setAttribute('aria-pressed',String(sel===i));
-    });
-    count.textContent=XAR(moves);
-  }
-  function finish(){
-    if(cur.every((page,i)=>page===i)){
-      busy=true;
-      shelf.classList.add('done');
-      sfx.ok(3);
-      later(()=>pWin(api,'pz_plib',`رجعت اليوميات: «${P.full}».`),600);
-    }else if(moves>=lim)api.over(`اليوميات كانت: «${P.full}».`);
-  }
-  function swap(a,b){
-    if(api.ended||busy||a===b) return;
-    cards.forEach(card=>card.getAnimations().forEach(anim=>anim.cancel()));
-    const ra=cards[a].getBoundingClientRect(), rb=cards[b].getBoundingClientRect();
-    [cur[a],cur[b]]=[cur[b],cur[a]];
-    moves++;sel=-1;sfx.flip();draw();
-    if(!XRM()){
-      [[a,rb],[b,ra]].forEach(([i,from])=>{
-        const card=cards[i];
-        const to=card.getBoundingClientRect();
-        card.animate([{transform:`translate(${from.left-to.left}px,${from.top-to.top}px)`},{transform:'none'}],{duration:170,easing:'ease-out'});
-      });
-    }
-    finish();
-  }
-  function tap(i){
-    if(api.ended||busy)return;
-    if(sel>=0&&sel!==i){swap(sel,i);return}
-    sel=sel===i?-1:i;
-    sfx.pop();draw();
-  }
-  const drag=MK.attach(shelf,{
-    canDrag:()=>!api.ended&&!busy,
-    onPick:id=>{drag.clear();tap(+id)},
-    drop:(id,slot)=>{if(slot!=null)swap(+id,+slot)}
-  });
-  shelf.addEventListener('keydown',e=>{
-    if(e.key==='Enter'||e.key===' ')e.stopImmediatePropagation();
-  },true);
-  shelf.addEventListener('click',e=>{
-    const card=e.target.closest('.diary-page');
-    if(card&&e.detail===0)tap(+card.dataset.tok);
-  });
-  draw();
-  api.msg(`طابق ${P.ov===1?'الكلمة المشتركة':'الكلمتين المشتركتين'}. اسحب قصاصة إلى أخرى، أو اضغط القصاصتين.`);
-  pzHook({P,order:()=>cur.slice(),set:()=>{cur.sort((a,b)=>a-b);sel=-1;draw();finish()}});
-  return{
-    hint:k=>{
-      if(k===1)return'ابحث عن القصاصة التي لا تتكرر بدايتها في نهاية أي قصاصة ثانية.';
-      const i=cur.findIndex((page,j)=>page!==j);
-      if(i<0)return null;
-      const j=cur.indexOf(i);
-      [cur[i],cur[j]]=[cur[j],cur[i]];
-      sel=-1;draw();finish();
-      return'رجّعت لك قصاصة لمكانها.';
-    },
-    reveal:()=>`النص: «${P.full}».`
-  };
-})}
+
 
 /* ---------- wing 6: مرايا الألوان — mirrors and stained glass colour the beam ---------- */
 const PM_LV=[[5,2,1],[5,3,1],[6,3,2],[6,4,2],[7,4,2],[7,5,3],[8,5,3],[8,6,3]],PM_COL=['#F2C553','#C23A4A','#3E6FC2','#2E9A6A'],PM_CN=['ذهبي','أحمر','أزرق','أخضر'];
@@ -4556,81 +3636,7 @@ function pmMake(lv){const[n,nm,nx]=PM_LV[lv-1];
       if(crys.length<nx&&steps>2&&Math.random()<.3){if(Math.random()<.6){const c=1+rnd(3);if(cell[i].t==='.'){cell[i]={t:'f',c};col=c;continue}}cell[i]={t:'x',c:col};crys.push(i)}}
     if(turns<Math.min(nm,2)||crys.length<nx)continue;for(let i=0;i<n*n;i++)if(cell[i].t==='.'&&!used.has(i)&&Math.random()<.12)cell[i]={t:'wall'};
     const P={n,sy,cell,sol:st,crys};if(pmTrace(P,st).lit.size!==crys.length)continue;if(pmCountSolutions(P).count!==1)continue;const s0=st.map(s=>Math.random()<.5?1-s:s);if(s0.every((s,i)=>s===st[i]))s0[0]=1-s0[0];if(pmTrace(P,s0).lit.size===crys.length)continue;P.s0=s0;return P}return pmMake(Math.max(1,lv-1))}
-function runPMirror(){return pzPlay('pz_pmirror',api=>{
-  const P=pmMake(api.lv), n=P.n;
-  let st=P.s0.slice(),busy=false;
-  const art=name=>`<img src="motion/revised/mirrors/${name}.webp" alt="" draggable="false">`;
-  const filters=['','red','blue','green'];
-  api.body.innerHTML=`<section class="xsheet adventure-board mirror-board" aria-label="قاعة مرايا الألوان">
-    <header class="mirror-head"><h3>مرايا الألوان</h3><b id="pmcounter" aria-live="polite"></b></header>
-    <p class="mirror-instruction">دوّر المرايا. مرِّر الشعاع عبر الزجاج ليضيء البلّورات بلونها.</p>
-    <div class="mirror-field ltr" id="pmb" role="group" aria-label="شبكة الضوء" style="--n:${n}">
-      ${P.cell.map((c,i)=>{
-        if(c.t==='m')return `<button class="mirror-tile mirror-turn" type="button" data-m="${c.m}">${art('mirror')}<span aria-hidden="true"></span></button>`;
-        if(c.t==='f')return `<div class="mirror-tile mirror-filter" style="--light:${PM_COL[c.c]}" role="img" aria-label="زجاج ${PM_CN[c.c]}">${art(filters[c.c])}</div>`;
-        if(c.t==='x')return `<div class="mirror-tile mirror-crystal" data-i="${i}" style="--light:${PM_COL[c.c]}" role="img">${art('gem')}</div>`;
-        return `<span class="mirror-tile${c.t==='wall'?' mirror-wall':''}" aria-hidden="true"></span>`;
-      }).join('')}
-      <canvas class="mirror-ray" id="pmr" width="${n*80}" height="${n*80}" aria-hidden="true"></canvas>
-      <div class="mirror-source" style="--row:${P.sy};--offset:${(P.sy+.5)*100/n}%" aria-hidden="true">${art('emitter')}</div>
-    </div>
-  </section>`;
-  const board=$('#pmb'), canvas=$('#pmr'), ctx=canvas.getContext('2d');
-  const mirrors=[...board.querySelectorAll('[data-m]')], crystals=[...board.querySelectorAll('[data-i]')];
-  function draw(){
-    const trace=pmTrace(P,st);
-    mirrors.forEach(b=>{
-      const i=+b.dataset.m, inverted=Boolean(st[i]);
-      b.classList.toggle('reverse',inverted);
-      b.setAttribute('aria-label',`مرآة ${XAR(i+1)}، الميل ${inverted?'إلى اليسار':'إلى اليمين'}`);
-    });
-    crystals.forEach(tile=>{
-      const i=+tile.dataset.i, lit=trace.lit.has(i);
-      tile.classList.toggle('lit',lit);
-      tile.setAttribute('aria-label',`بلّورة ${PM_CN[P.cell[i].c]}، ${lit?'مضيئة':'مطفأة'}`);
-    });
-    $('#pmcounter').textContent=`${XAR(trace.lit.size)} / ${XAR(P.crys.length)}`;
-    if(ctx){
-      ctx.clearRect(0,0,canvas.width,canvas.height);
-      let x=0,y=(P.sy+.5)*80,color=0;
-      ctx.lineCap='round';
-      trace.path.forEach(i=>{
-        const nextX=(i%n+.5)*80,nextY=(Math.floor(i/n)+.5)*80,c=P.cell[i];
-        ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(nextX,nextY);
-        ctx.strokeStyle=PM_COL[color];ctx.lineWidth=17;ctx.globalAlpha=.32;ctx.stroke();
-        ctx.lineWidth=6;ctx.globalAlpha=1;ctx.stroke();
-        x=nextX;y=nextY;
-        if(c.t==='f')color=c.c;
-      });
-    }
-    const solved=trace.lit.size===P.crys.length;
-    board.classList.toggle('complete',solved);
-    return solved;
-  }
-  function finish(message){
-    busy=true;const hintButton=$('#pzh');if(hintButton)hintButton.disabled=true;sfx.lvl();
-    later(()=>pWin(api,'pz_pmirror',message),600);
-  }
-  mirrors.forEach(b=>b.onclick=()=>{
-    if(api.ended||busy)return;
-    st[+b.dataset.m]^=1;tone(600,.04);
-    if(draw())finish('كل البلّورات أضاءت بألوانها، وانفتح الممر السري.');
-  });
-  draw();api.msg('وجّه الشعاع إلى البلّورات.');
-  pzHook({P,state:()=>st.slice(),set:()=>{st=P.sol.slice();if(draw()){busy=true;pWin(api,'pz_pmirror','كل البلّورات أضاءت.')}}});
-  return{
-    hint:k=>{
-      if(k===1)return'تتبّع الشعاع من اليسار ومرّره عبر الزجاج قبل البلّورة.';
-      const i=st.findIndex((v,j)=>v!==P.sol[j]);
-      if(i<0)return null;
-      st[i]=P.sol[i];if(draw())finish('كل البلّورات أضاءت.');
-      return k===2
-        ? `عدلت المرآة رقم ${XAR(i+1)} لتقود الشعاع نحو البلورات. راقب مسار الضوء قبل المحاولة التالية.`
-        : `قلبت المرآة رقم ${XAR(i+1)}، فاقترب الشعاع من إضاءة البلورات. راجع ما بقي من المرايا.`;
-    },
-    reveal:()=>{st=P.sol.slice();draw();return'هذا الوضع الصحيح.'}
-  };
-})}
+
 
 /* ---------- wing 7: قنوات الحديقة — the fountain splits water evenly among open channels ---------- */
 const PGD_LV=[[2,2],[2,3],[3,2],[3,2],[3,3],[3,3],[4,2],[4,3]];
@@ -4638,101 +3644,15 @@ function pgFlow(T,open,w){const out={};const rec=(node,q)=>{if(!node.ch){out[nod
 function pgMake(lv){const[dep,br]=PGD_LV[lv-1];for(let t=0;t<300;t++){let g=0,f=0;const mk=dd=>{if(dd===0)return{id:f++};const k=2+rnd(br-1);return{ch:[...Array(k)].map(()=>{const c=mk(dd-1-(Math.random()<.3&&dd>1?1:0));c.g=g++;return c})}};const T=mk(dep);
   if(g>11)continue;const W=pick([12,24,36,48,60]),open=[...Array(g)].map(()=>Math.random()<.65),need=pgFlow(T,open,W);if(Object.keys(need).length!==f||Object.values(need).some(v=>v%1))continue;const dry=Object.values(need).filter(v=>v===0).length;if(dry<1||dry===f)continue;
   let cnt=0;for(let m=0;m<1<<g&&cnt<3;m++){const o=[...Array(g)].map((_,i)=>!!(m>>i&1)),q=pgFlow(T,o,W);if(Object.keys(need).every(k=>q[k]===need[k]))cnt++}if(cnt!==1)continue;const s0=open.map(()=>Math.random()<.5);if(s0.every((v,i)=>v===open[i]))s0[0]=!s0[0];return{T,g,f,W,need,sol:open,s0}}return pgMake(Math.max(1,lv-1))}
-function runPGarden(){return pzPlay('pz_pgarden',api=>{
-  const P=pgMake(api.lv);
-  let open=P.s0.slice(),busy=false;
-  const art=name=>`<img src="motion/revised/garden/${name}.webp" alt="" draggable="false">`;
-  const tree=node=>node.ch?`<ul class="garden-channels">${node.ch.map(child=>`<li class="garden-branch" data-branch="${child.g}">
-    <button class="garden-gate" data-g="${child.g}" type="button">${art('gate')}<span></span></button>${tree(child)}
-  </li>`).join('')}</ul>`:`<div class="garden-flower${P.need[node.id]===0?' dry':''}" data-flower="${node.id}">${art('flower')}<b></b></div>`;
-  api.body.innerHTML=`<section class="xsheet adventure-board garden-board" aria-label="قنوات الحديقة">
-    <header class="garden-head"><div><h3>قنوات الحديقة</h3><p>الماء ينقسم بالتساوي عند كل تفرّع مفتوح.</p></div><b id="garden-progress"></b></header>
-    <div id="pgw"><div class="garden-fountain">${art('fountain')}<b>${XAR(P.W)} وحدة</b></div>${tree(P.T)}</div>
-  </section>`;
-  const board=api.body.querySelector('.garden-board'), gates=[...board.querySelectorAll('[data-g]')];
-  const branches=new Map([...board.querySelectorAll('[data-branch]')].map(el=>[+el.dataset.branch,el]));
-  const flowers=[...board.querySelectorAll('[data-flower]')];
-  const amount=v=>XAR(Math.round(v*100)/100);
-  function draw(){
-    const water=pgFlow(P.T,open,P.W);
-    function paint(node,volume){
-      if(!node.ch)return;
-      const active=node.ch.filter(child=>open[child.g]).length;
-      node.ch.forEach(child=>{
-        const incoming=open[child.g]?volume/active:0;
-        branches.get(child.g).classList.toggle('wet',incoming>0);
-        paint(child,incoming);
-      });
-    }
-    paint(P.T,P.W);
-    gates.forEach(button=>{
-      const g=+button.dataset.g;
-      button.setAttribute('aria-pressed',String(open[g]));
-      button.setAttribute('aria-label',`بوابة ${XAR(g+1)}، ${open[g]?'مفتوحة':'مغلقة'}`);
-      button.lastElementChild.textContent=open[g]?'مفتوحة':'مغلقة';
-    });
-    let watered=0;
-    flowers.forEach(tile=>{
-      const i=+tile.dataset.flower, value=water[i]??0, need=P.need[i], ok=water[i]===need;
-      tile.classList.toggle('ready',ok);
-      tile.lastElementChild.textContent=`${amount(value)} / ${amount(need)}`;
-      tile.setAttribute('aria-label',`الزهرة ${XAR(i+1)}، وصلت ${amount(value)} من ${amount(need)}`);
-      if(ok)watered++;
-    });
-    $('#garden-progress').textContent=`${XAR(watered)} / ${XAR(P.f)}`;
-    board.classList.toggle('bloom',watered===P.f);
-    return watered===P.f;
-  }
-  function finish(){
-    busy=true;sfx.lvl();
-    later(()=>pWin(api,'pz_pgarden','كل زهرة شربت حاجتها، والزهرة البيضاء بقيت جافة. الحديقة أزهرت.'),600);
-  }
-  gates.forEach(button=>button.onclick=()=>{
-    if(api.ended||busy)return;
-    const g=+button.dataset.g;
-    open[g]=!open[g];tone(open[g]?520:300,.05);
-    if(draw())finish();
-  });
-  draw();api.msg('افتح البوابات لتوصل لكل زهرة حاجتها، واترك البيضاء جافة.');
-  pzHook({P,state:()=>open.slice(),set:()=>{open=P.sol.slice();if(draw()){busy=true;pWin(api,'pz_pgarden','الحديقة أزهرت.')}}});
-  return{
-    hint:k=>{
-      if(k===1)return'ابدأ بإغلاق القنوات المؤدية إلى الأزهار البيضاء.';
-      const i=open.findIndex((value,g)=>value!==P.sol[g]);
-      if(i<0)return null;
-      open[i]=P.sol[i];if(draw())finish();
-      return'ضبطت لك بوابة.';
-    },
-    reveal:()=>{open=P.sol.slice();draw();return'هذا الوضع الصحيح.'}
-  };
-})}
+
 
 /* ---------- the Queen of Mirrors: three stages ---------- */
-function runPQueen(){return pzPlay('pz_pqueen',api=>{
-  const lv=Math.min(8,api.lv+2),n=4,pat=[...Array(n*n)].map(()=>Math.random()<.45),mir=p=>p.map((_,i)=>p[(i/n|0)*n+(n-1-i%n)]),flipV=p=>p.map((_,i)=>p[(n-1-(i/n|0))*n+i%n]),rot=p=>p.map((_,i)=>p[(n-1-i%n)*n+(i/n|0)]);
-  if(mir(pat).join()===pat.join())pat[0]=!pat[0];const opts=shuffle([{p:mir(pat),ok:1},{p:flipV(pat),ok:0},{p:rot(pat),ok:0},{p:mir(rot(pat)),ok:0}].filter((o,i,a)=>a.findIndex(x=>x.p.join()===o.p.join())===i));
-  const B=pmMake(Math.min(5,lv)),C=pqMake(Math.min(6,lv));let st=0,miss=0,busy=false;const say=t=>{$('#pqq').textContent=t};
-  const grid=p=>`<div class="pqg">${p.map(v=>`<i class="${v?'on':''}"></i>`).join('')}</div>`;
-  api.body.innerHTML=xSheet(`<div class="pbk"><i>${paintedProp('motion/shared-raster/mirror-queen.webp','full-palace-person')}</i><div><b>ملكة المرايا</b><p id="pqq"></p></div></div><div class="pbstages">${['الانعكاس','الشعاع','الصدق'].map((s,i)=>`<span id="pqs${i}" class="${i?'':'cur'}">${s}</span>`).join('')}</div><div id="pqb"></div>`,820,531);
-  function next(){$('#pqs'+st).className='ok';st++;sfx.ok(2);if(st>2){busy=true;say('«مرآتي لك. لم يرَ أحد وجهي الحقيقي قبلك».');later(()=>pWin(api,'pz_pqueen','تغلبت على ملكة المرايا.'),900);return}$('#pqs'+st).className='cur';render()}
-  function fail(t){miss++;api.wrong();say(t);if(miss>=3){busy=true;api.over('«المرايا خدعتك»، ضحكت الملكة واختفت.')}}
-  const H={};function render(){const b=$('#pqb');if(st===0){say('«أي هذه هي انعكاسي في المرآة؟»');b.innerHTML=`<div class="pqsrc">${grid(pat)}<span>│</span></div><div class="pqopts">${opts.map((o,i)=>`<button data-o="${i}">${grid(o.p)}</button>`).join('')}</div>`;b.querySelectorAll('[data-o]').forEach(e=>e.onclick=()=>{if(api.ended||busy)return;opts[+e.dataset.o].ok?next():fail('«هذا ليس انعكاسي… انظر جيدًا».')});H.a=()=>b.querySelector(`[data-o="${opts.findIndex(o=>o.ok)}"]`).click()}
-    else if(st===1){say('«أضئ بلّوراتي».');const s=B.s0.slice();const nn=B.n,pc=i=>`left:${(i%nn)*100/nn}%;top:${((i/nn)|0)*100/nn}%;width:${100/nn}%;height:${100/nn}%`;
-      b.innerHTML=`<div class="pmb ltr" style="--n:${nn}"><div class="pmsrc" style="top:${(B.sy+.5)*100/nn}%"></div>${B.cell.map((c,i)=>c.t==='m'?`<button class="pmm" data-m="${c.m}" style="${pc(i)}"><i></i></button>`:c.t==='f'?`<div class="pmf" style="${pc(i)};--fc:${PM_COL[c.c]}"></div>`:c.t==='x'?`<div class="pmx" data-i="${i}" style="${pc(i)};--fc:${PM_COL[c.c]}"><i class="raster-queen-gem">${paintedProp('motion/revised/mirrors/gem.webp')}</i></div>`:c.t==='wall'?`<div class="pmw" style="${pc(i)}"></div>`:'').join('')}</div>`;
-      const d=()=>{const r=pmTrace(B,s);b.querySelectorAll('.pmm').forEach(e=>e.classList.toggle('b',!!s[+e.dataset.m]));b.querySelectorAll('.pmx').forEach(e=>e.classList.toggle('on',r.lit.has(+e.dataset.i)));return r.lit.size===B.crys.length};d();
-      b.querySelectorAll('.pmm').forEach(e=>e.onclick=()=>{if(api.ended||busy)return;s[+e.dataset.m]^=1;if(d())next()});H.a=()=>{B.sol.forEach((v,i)=>s[i]=v);if(d())next()}}
-    else{say('«انعكاساتي الثلاثة تتكلم… أي باب أصدق؟»');b.innerHTML=`<ol class="xnote">${C.sts.map((s,i)=>`<li><b>الانعكاس ${XAR(i+1)}:</b> ${pqText(s).replace(/تمثال (\S+)/g,'انعكاس $1')}</li>`).join('')}</ol><div class="pqdoors">${[...Array(C.D)].map((_,d)=>`<button class="pqd" data-d="${d}"><small>${PQD[d]}</small></button>`).join('')}</div>`;
-      b.querySelectorAll('.pqd').forEach(e=>e.onclick=()=>{if(api.ended||busy)return;+e.dataset.d===C.sol.door?next():fail('«صدّقت الانعكاس الخطأ»')});H.a=()=>b.querySelector(`.pqd[data-d="${C.sol.door}"]`).click()}}
-  render();api.msg('تحدي الملكة.');pzHook({st:()=>st,answer:()=>H.a(),witness:()=>({stage:st,correctOption:opts.findIndex(o=>o.ok),mirrorStart:B.s0.slice(),mirrorGoal:B.sol.slice(),door:C.sol.door})});
-  return{hint:()=>st===0?'المرآة تقلب اليمين واليسار فقط، ولا تقلب الأعلى والأسفل.':st===1?'تتبّع الشعاع وغيّر المرآة اللي قبل كل بلّورة مطفية.':'افترض أن أحد الانعكاسات صادق وتابع.',reveal:()=>'الملكة لا تكشف أسرارها.'}})}
+
 
 const PZ_P3=[
- {id:'pz_plib',maxLv:8,col:['#2E6A5A','#9B2B1F'],name:'صفحات اليوميات',lab:'Torn pages',cat:'flx',why:'إعادة بناء نص من قطع متداخلة: انتباه لغوي وربط النهايات بالبدايات.',how:['اقرأ الصفحات.','طابق آخر الكلمات بأولها.','رتّب اليوميات.'],run:runPLib},
- {id:'pz_pmirror',maxLv:8,col:['#3E5A8C','#C23A4A'],name:'مرايا الألوان',lab:'Colour beams',cat:'spa',why:'مسار ضوء تعكسه المرايا ويغيّر لونه الزجاج: تخطيط مكاني بخطوتين معًا.',how:['اقلب المرايا.','مرّر الشعاع على الزجاج.','أضئ البلّورات.'],run:runPMirror},
- {id:'pz_pgarden',maxLv:8,col:['#7FA86E','#D9826E'],name:'قنوات الحديقة',lab:'Even split',cat:'log',why:'تقسيم الكميات على شجرة قنوات: حساب الكسور والتفكير العكسي من الهدف.',how:['افتح وسكّر البوابات.','الماء ينقسم بالتساوي.','اسقِ كل زهرة بحاجتها.'],run:runPGarden},
- {id:'pz_pqueen',maxLv:8,col:['#7B57C2','#CFE8EE'],name:'تحدي ملكة المرايا',lab:'Queen of mirrors',cat:'spa',why:'مواجهة بثلاث مراحل: الانعكاس، والشعاع، والانعكاس الصادق.',how:['اختر الانعكاس الصحيح.','أضئ البلّورات.','اكشف الصادق.'],run:runPQueen}];
+ ];
 PZ_P3.forEach(g=>{Object.assign(g,{puz:1,hidden:1,noIndex:1,nocd:1,norm:m=>m});G.push(g);GM[g.id]=g});
-Object.assign(I,{pz_plib:'<svg viewBox="0 0 48 48" fill="#0A0E1C"><path d="M6 10h10v30H6zM19 8h10v32H19zM32 12h10v28H32z"/></svg>',pz_pmirror:'<svg viewBox="0 0 48 48" fill="none" stroke="#0A0E1C" stroke-width="3"><path d="M4 24h20l12-14M30 6l12 12"/></svg>',pz_pgarden:'<svg viewBox="0 0 48 48" fill="none" stroke="#0A0E1C" stroke-width="3"><path d="M24 6v12M24 18L10 30v12M24 18l14 12v12"/></svg>',pz_pqueen:'<svg viewBox="0 0 48 48" fill="#0A0E1C"><ellipse cx="24" cy="22" rx="12" ry="16" opacity=".5"/><path d="M14 10l4-6 6 4 6-4 4 6z"/></svg>'});
+Object.assign(I,{});
 Object.assign(ART_FN,Object.fromEntries(PZ_P3.map((g,k)=>[g.id,B=>{B.bg('#E9DDBE',.35);B.wc(B.rect(70+k*20,60,280-k*40,180),g.col[0],{a:.5});B.wc(B.ell(210,150,40,40),g.col[1],{a:.7});B.frame()}])));
 /* ================= v38: القصر — الدفعة الثالثة: المخزن، السجن، المرصد، مهندس الساعات ================= */
 {const at=PW.findIndex(w=>w.n==='المرصد الفلكي');PW.splice(at+1,0,{id:'pz_peng',n:'اختبار مهندس الساعات',x:180,y:128,boss:1,art:'gear2'})}
@@ -4755,25 +3675,7 @@ function poCountSolutions(P,cap=2){const dots=new Set(P.bot);let count=0;for(let
 function paMake(lv){const[n,k]=PA_LV[lv-1];for(let t=0;t<400;t++){const occ=new Array(n*n).fill(-1),pcs=[];for(let j=0;j<k;j++){let ok=false;for(let g=0;g<60&&!ok;g++){const s=paRot(pick(PA_SH),rnd(4)),x=rnd(n),y=rnd(n),cells=s.map(([a,b])=>[a+x,b+y]);
       if(cells.some(([a,b])=>!inb(a,b,n,n)||occ[b*n+a]>=0))continue;if(j&&!cells.some(([a,b])=>D4.some(([dx,dy])=>inb(a+dx,b+dy,n,n)&&occ[(b+dy)*n+a+dx]>=0)))continue;cells.forEach(([a,b])=>occ[b*n+a]=j);pcs.push({s,at:[x,y],r0:rnd(4)});ok=true}if(!ok)break}
     if(pcs.length<k)continue;return{n,occ,pcs:pcs.map(p=>({base:p.s,r:p.r0,sol:p.at}))}}return paMake(Math.max(1,lv-1))}
-function runPArm(){return pzPlay('pz_parm',api=>{
-  const P=paMake(api.lv),n=P.n;const place=P.pcs.map(()=>null);let sel=-1,busy=false,moves=0;const lim=P.pcs.length*6+6;
-  const cells=(p,i)=>paRot(p.base,p.r).map(([a,b])=>[a+place[i][0],b+place[i][1]]);
-  const grid=()=>{const g=new Array(n*n).fill(-1);place.forEach((pl,i)=>{if(pl)cells(P.pcs[i],i).forEach(([a,b])=>{if(inb(a,b,n,n))g[b*n+a]=g[b*n+a]===-1?i:-2})});return g};
-  const done=()=>{const g=grid();return place.every(Boolean)&&P.occ.every((o,i)=>(o>=0)===(g[i]>=0))&&!g.includes(-2)&&place.every((pl,i)=>cells(P.pcs[i],i).every(([a,b])=>inb(a,b,n,n)&&P.occ[b*n+a]>=0))};
-  api.body.innerHTML=xSheet(`<div class="pbk"><i>${paintedProp('ui/art/library-painted/pz_parm.webp','raster-piece')}</i><div><b>مخزن أدوات الملوك</b><p>«ركّب القطع داخل الظل. اختر قطعة، دوّرها، ثم اضغط مكانها».</p></div></div>
-   <div class="pab ltr" id="pab" style="--n:${n}"></div><div class="patray ltr" id="pat"></div><div class="xkbtns"><button class="cta ghost xsm" id="parot">دوّر القطعة</button><button class="cta ghost xsm" id="paout">أخرج القطعة</button></div><div class="xtools"><span>الحركات: <b id="pam"></b> من ${XAR(lim)}</span></div>`,820,541);
-  const mini=(p,i)=>{
-    const cells=paRot(p.base,p.r),w=Math.max(...cells.map(a=>a[0]))+1,h=Math.max(...cells.map(a=>a[1]))+1;
-    return `<span class="raster-arm-mini" style="--columns:${w};--rows:${h};--piece-color:${PA_C[i%6]}">${cells.map(([x,y])=>`<i style="grid-column:${x+1};grid-row:${y+1}"></i>`).join('')}</span>`;
-  };
-  const draw=()=>{const g=grid();$('#pab').innerHTML=[...Array(n*n)].map((_,i)=>`<button class="pac ${P.occ[i]>=0?'sh':''}" data-i="${i}" style="${g[i]>=0?`background:${PA_C[g[i]%6]}`:g[i]===-2?'background:#E8A89C':''}"></button>`).join('');
-    $('#pat').innerHTML=P.pcs.map((p,i)=>`<button class="pap${sel===i?' sel':''}${place[i]?' used':''}" data-p="${i}">${mini(p,i)}</button>`).join('');$('#pam').textContent=XAR(moves);
-    $('#pab').querySelectorAll('.pac').forEach(b=>b.onclick=()=>drop(+b.dataset.i));$('#pat').querySelectorAll('.pap').forEach(b=>b.onclick=()=>{sel=+b.dataset.p;sfx.pop();draw()})};
-  function drop(i){if(api.ended||busy)return;const g=grid();if(g[i]>=0&&sel<0){sel=g[i];draw();return}if(sel<0)return;place[sel]=[i%n,(i/n)|0];moves++;tone(420,.05);draw();
-    if(done()){busy=true;$('#pab').classList.add('done');sfx.lvl();later(()=>pWin(api,'pz_parm','القطع اكتملت، والدرع رجع كما كان.'),800);return}if(moves>=lim)api.over('خلصت الحركات. ابدأ بالقطع الكبيرة في الزوايا.')}
-  $('#parot').onclick=()=>{if(sel<0)return;P.pcs[sel].r=(P.pcs[sel].r+1)%4;moves++;draw()};$('#paout').onclick=()=>{if(sel<0)return;place[sel]=null;draw()};draw();api.msg('ركّب القطع.');
-  pzHook({P,solve:()=>{P.pcs.forEach((p,i)=>{p.r=0;const c=paRot(p.base,0);place[i]=[p.sol[0],p.sol[1]]});draw();if(done()){busy=true;pWin(api,'pz_parm','القطع اكتملت.')}}});
-  return{hint:k=>{if(k===1)return'ابدأ بالزوايا والأطراف الضيقة في الظل: ما تدخلها إلا قطعة واحدة.';const i=place.findIndex((pl,j)=>!pl||pl[0]!==P.pcs[j].sol[0]||pl[1]!==P.pcs[j].sol[1]||P.pcs[j].r!==0);if(i<0)return null;P.pcs[i].r=0;place[i]=P.pcs[i].sol.slice();draw();if(done()){busy=true;later(()=>pWin(api,'pz_parm','القطع اكتملت.'),600)}return'ركّبت لك قطعة.'},reveal:()=>{P.pcs.forEach((p,i)=>{p.r=0;place[i]=p.sol.slice()});draw();return'هذا التركيب.'}}})}
+
 
 /* ---------- wing 9: شهادات السجناء — one prisoner lies about the order of events ---------- */
 const PJ_EV=['انطفأت المنارة','غرقت السفينة السوداء','دقّ جرس القصر','اختفى القبطان','انكسر التاج','هبّت العاصفة'],PJ_N=['السجين العجوز','البحّار الأعور','الطباخ','حارس المنارة','الكاتب','القرصان الصغير'];
@@ -4784,86 +3686,22 @@ function pjMake(lv){const[ne,np]=PJ_LV[lv-1],perms=xcPerms(ne).map(p=>{const q=[
     const tr=shuffle(pool.filter(s=>pjSat(s,pos))),fl=shuffle(pool.filter(s=>!pjSat(s,pos)));const liar=rnd(np),sts=[...Array(np)].map((_,i)=>i===liar?fl[0]:tr[i]);
     let cnt=0,sol=null;for(let L=0;L<np&&cnt<2;L++)for(const q of perms){if(sts.every((s,i)=>i===L?!pjSat(s,q):pjSat(s,q))){cnt++;sol={L,q};if(cnt>1)break}}if(cnt===1&&sol.L===liar)return{ne,np,sts,liar,pos,ord}}return pjMake(Math.max(1,lv-1))}
 function pjText(s){const E=i=>`«${PJ_EV[i]}»`;switch(s.t){case'bef':return`${E(s.a)} حدث قبل ${E(s.b)}.`;case'first':return`أول ما حدث: ${E(s.a)}.`;case'last':return`آخر ما حدث: ${E(s.a)}.`;case'adj':return`${E(s.a)} و${E(s.b)} حدثا واحدًا بعد الآخر مباشرة.`;case'nadj':return`بين ${E(s.a)} و${E(s.b)} حدث آخر على الأقل.`}}
-function runPJail(){return pzPlay('pz_pjail',api=>{
-  const P=pjMake(api.lv);let liar=-1,seq=[],miss=0,busy=false;
-  const events=['lighthouse','wreck','bell','key','crown','wave'];
-  const event=e=>`<button type="button" class="jail-event" data-tok="${e}" data-e="${e}">${board70Image('pjail',events[e])}<small>${PJ_EV[e]}</small></button>`;
-  api.body.innerHTML=board70Sheet('pjail',`${xHead(board70Image('pjail','shackle'),'شهادات السجناء')}
-    <div class="jail-cards">${P.sts.map((s,i)=>`<article class="jail-card" data-witness="${i}">
-      <details><summary>${board70Image('pjail','prisoner')}<b>${PJ_N[i]}</b></summary><q>${pjText(s)}</q></details>
-      <button type="button" data-liar="${i}" aria-pressed="false">علّم كمشتبه</button></article>`).join('')}</div>
-    <p class="jail-help">استمع للشهادات، علّم الكاذب، ثم رتّب قطع الأحداث.</p>
-    <ol class="jail-timeline">${Array.from({length:P.ne},(_,i)=>`<li data-slot="${i}" tabindex="0" aria-label="الموضع ${XAR(i+1)}"></li>`).join('')}</ol>
-    <div class="jail-tray" id="pjtray" data-tray="events" tabindex="0" aria-label="أعد الحدث إلى اللوح"></div>
-    <div class="xkbtns"><button type="button" class="go-btn xsm alt2" id="pjclr">أعد القطع</button><button class="go-btn xsm" id="pjgo">ثبّت الأدلة</button></div>`);
-  const draw=()=>{
-    api.body.querySelectorAll('[data-liar]').forEach(b=>{
-      const on=+b.dataset.liar===liar;
-      b.setAttribute('aria-pressed',String(on));b.closest('.jail-card').classList.toggle('suspect',on);
-    });
-    api.body.querySelectorAll('[data-slot]').forEach(b=>{
-      const i=+b.dataset.slot;b.innerHTML=seq[i]==null?`<b>${XAR(i+1)}</b>`:event(seq[i]);
-    });
-    $('#pjtray').innerHTML=Array.from({length:P.ne},(_,e)=>seq.includes(e)?'':event(e)).join('');
-  };
-  api.body.querySelectorAll('[data-liar]').forEach(b=>b.onclick=()=>{
-    if(api.ended||busy)return;
-    const i=+b.dataset.liar;liar=liar===i?-1:i;sfx.pop();draw();
-  });
-  const drag=MK.attach(api.body,{
-    canDrag:()=>!api.ended&&!busy,
-    drop(token,slot){
-      if(api.ended||busy)return;
-      const e=+token;seq=seq.filter(v=>v!==e);
-      if(slot!=null)seq.splice(Math.min(+slot,seq.length),0,e);
-      tone(500,.04);draw();
-    }
-  });
-  $('#pjclr').onclick=()=>{if(!api.ended&&!busy){seq=[];drag.clear();draw()}};
-  function judge(){if(api.ended||busy||liar<0||seq.length<P.ne)return;const ok=liar===P.liar&&seq.every((e,i)=>P.ord[i]===e);if(ok){busy=true;sfx.lvl();later(()=>pWin(api,'pz_pjail',`كشفت الكاذب (${PJ_N[P.liar]}) وعرفت ما حدث تلك الليلة.`),600);return}
-    miss++;api.wrong();if(miss>=3){busy=true;liar=P.liar;seq=P.ord.slice();draw();api.over('هذا هو الكاذب والترتيب الصحيح.');return}api.msg(liar!==P.liar?'اتهمت سجينًا بريئًا!':'الكاذب صحيح، لكن ترتيب الأحداث فيه خطأ.')}
-  $('#pjgo').onclick=judge;draw();api.msg('من يكذب؟');pzHook({P,set:()=>{liar=P.liar;seq=P.ord.slice();draw()},judge});
-  return{hint:k=>{if(k===1)return'افترض أن كل سجين هو الكاذب واحدًا واحدًا: الافتراض الصحيح يترك ترتيبًا واحدًا يناسب الباقين.';if(k===2)return`الكاذب هو ${PJ_N[P.liar]}.`;return`أول حدث: «${PJ_EV[P.ord[0]]}».`},reveal:()=>{liar=P.liar;seq=P.ord.slice();draw();return'هذا الحل.'}}})}
+
 
 /* ---------- wing 10: الخريطتان الشفافتان — rotate and slide the top chart onto the bottom one ---------- */
 const PO_LV=[[6,4,0],[6,5,0],[7,5,1],[7,6,1],[8,6,1],[8,7,1],[9,7,1],[9,8,1]];
 function poMake(lv){const[n,k,rot]=PO_LV[lv-1];for(let t=0;t<200;t++){const bot=new Set();while(bot.size<k+4)bot.add(rnd(n*n));const sub=shuffle([...bot]).slice(0,k).map(i=>[i%n,(i/n)|0]);
   const mx=Math.min(...sub.map(a=>a[0])),my=Math.min(...sub.map(a=>a[1])),shape=sub.map(([x,y])=>[x-mx,y-my]);const R=rot?rnd(4):0;const top=paRot(shape,(4-R)%4);
   const w=Math.max(...top.map(a=>a[0]))+1,h=Math.max(...top.map(a=>a[1]))+1;if(w>n||h>n)continue;const P={n,bot:[...bot],top,R,ans:[mx,my],shape};if(poCountSolutions(P)!==1)continue;if(top.every(([x,y])=>bot.has(y*n+x)))continue;return P}return poMake(Math.max(1,lv-1))}
-function runPObs(){return pzPlay('pz_pobs',api=>{
-  const P=poMake(api.lv),n=P.n;let r=0,dx=0,dy=0,moves=0,busy=false;const lim=24;
-  const cur=()=>paRot(P.top,r).map(([x,y])=>[x+dx,y+dy]);const bset=new Set(P.bot);
-  const ok=()=>cur().every(([x,y])=>inb(x,y,n,n)&&bset.has(y*n+x));
-  api.body.innerHTML=xSheet(`${xHead(XS_.lensx,'الخريطتان الشفافتان')}<ol class="xnote"><li>الخريطة الذهبية فوق الخريطة الزرقاء. دوّرها وحرّكها حتى تنطبق كل نجومها على نجوم زرقاء.</li><li>كل نجمة ذهبية لازم تقع على نجمة زرقاء.</li></ol>
-   <div class="pob" id="pob"><svg viewBox="-.5 -.5 ${n} ${n}" id="pos"></svg></div>
-   <div class="xpad ltr ytpad">${[['u',0],['l',3],['r',1],['d',2]].map(([m,d])=>`<button data-m="${m}"><svg viewBox="0 0 40 40"><path d="${XARW[d]}" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`).join('')}<button data-m="t" class="ytwait">دوّر</button><span class="xmv" id="pom"></span></div>`,800,561);
-  const draw=()=>{$('#pos').innerHTML=`<rect x="-.5" y="-.5" width="${n}" height="${n}" fill="#1E2A44"/>${P.bot.map(i=>`<circle cx="${i%n}" cy="${(i/n)|0}" r=".18" fill="#7FB8D6"/>`).join('')}<g>${cur().map(([x,y])=>`<circle cx="${x}" cy="${y}" r=".26" fill="none" stroke="#F2C553" stroke-width=".08"/><circle cx="${x}" cy="${y}" r=".08" fill="#F2C553"/>`).join('')}</g>`;$('#pom').innerHTML=`الحركات <b>${XAR(moves)}</b>/${XAR(lim)}`};
-  function mv(m){if(api.ended||busy)return;if(m==='t')r=(r+1)%4;else if(m==='u')dy--;else if(m==='d')dy++;else if(m==='l')dx--;else dx++;moves++;tone(500,.03);draw();
-    if(ok()){busy=true;$('#pob').classList.add('done');sfx.lvl();later(()=>pWin(api,'pz_pobs','الخريطتان انطبقتا، وظهر رمز القصر بين النجوم.'),800);return}if(moves>=lim)api.over('خلصت الحركات. ابحث عن شكل مميز (زاوية أو خط) في الذهبية وطابقه أولًا.')}
-  api.body.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>mv(b.dataset.m));draw();api.msg('طابق الخريطتين.');pzHook({P,solve:()=>{r=P.R;const c=paRot(P.top,r);dx=P.ans[0];dy=P.ans[1];draw();if(ok()){busy=true;pWin(api,'pz_pobs','الخريطتان انطبقتا.')}}});
-  return{hint:k=>{if(k===1)return'ابدأ بالدوران: قارن شكل النجوم الذهبية بمجموعات النجوم الزرقاء، أيها يشبهها؟';if(k===2){r=P.R;draw();return'دوّرت لك الخريطة الذهبية للاتجاه الصحيح.'}r=P.R;dx=P.ans[0];dy=P.ans[1]-1;draw();return'قرّبت لك الخريطة: باقي خطوة واحدة.'},reveal:()=>{r=P.R;dx=P.ans[0];dy=P.ans[1];draw();return'هذا الانطباق.'}}})}
+
 
 /* ---------- the clock engineer's test ---------- */
-function runPEng(){return pzPlay('pz_peng',api=>{
-  const lv=Math.min(8,api.lv+2),A=pjMake(Math.min(6,lv)),C=pcMake(lv),O=poMake(Math.min(6,lv));let st=0,miss=0,busy=false;const say=t=>{$('#peq').textContent=t};const H={};
-  api.body.innerHTML=xSheet(`<div class="pbk"><i>${paintedProp('motion/shared-raster/clock-engineer.webp','full-palace-person')}</i><div><b>مهندس الساعات</b><p id="peq"></p></div></div><div class="pbstages">${['الشهادة','الساعات','النجوم'].map((s,i)=>`<span id="pes${i}" class="${i?'':'cur'}">${s}</span>`).join('')}</div><div id="peb"></div>`,800,571);
-  function next(){$('#pes'+st).className='ok';st++;sfx.ok(2);if(st>2){busy=true;say('«آليتي تعمل من جديد. خذ ترسي المزدوج».');later(()=>pWin(api,'pz_peng','أصلحت آلية مهندس الساعات.'),900);return}$('#pes'+st).className='cur';render()}
-  function fail(t){miss++;api.wrong();say(t);if(miss>=3){busy=true;api.over('«التروس لا تكذب… لكنك أخطأت»، قالها المهندس.')}}
-  const chart=(points,gold)=>`<div class="engineer-chart${gold?' gold':''}" style="--n:${O.n}">${points.map(([x,y])=>`<i style="--col:${x};--row:${y}"></i>`).join('')}</div>`;
-  function render(){const b=$('#peb');if(st===0){say('«سجنائي اختلفوا. من الكاذب؟»');b.innerHTML=`<ol class="xnote">${A.sts.map((s,i)=>`<li><b>${PJ_N[i]}:</b> ${pjText(s)}</li>`).join('')}</ol><div class="pqdoors">${A.sts.map((_,i)=>`<button class="pqd" data-i="${i}"><small>${PJ_N[i]}</small></button>`).join('')}</div>`;b.querySelectorAll('[data-i]').forEach(e=>e.onclick=()=>{if(api.ended||busy)return;+e.dataset.i===A.liar?next():fail('«اتهمت بريئًا»')});H.a=()=>b.querySelector(`[data-i="${A.liar}"]`).click()}
-    else if(st===1){say('«بعد كم دقة تتفق ساعاتي؟»');b.innerHTML=`<p class="zstory">${C.s.map((v,i)=>`ساعة على ${XAR(C.h[i]||12)} تتقدم ${XAR(v)} كل دقة`).join('، و')}.</p><div class="pldials"><div class="pldial"><button id="eu">▲</button><b id="ex">٠</b><button id="ed">▼</button></div><div class="pldial"><button id="eu10">+١٠</button><button id="ed10">−١٠</button></div></div><div class="xkbtns"><button class="go-btn xsm" id="ego">أجب</button></div>`;
-      let x=0;const s=d=>{x=Math.max(0,x+d);$('#ex').textContent=XAR(x)};$('#eu').onclick=()=>s(1);$('#ed').onclick=()=>s(-1);$('#eu10').onclick=()=>s(10);$('#ed10').onclick=()=>s(-10);$('#ego').onclick=()=>{if(api.ended||busy)return;x>0&&C.s.every((v,i)=>(C.h[i]+v*x)%12===0)?next():fail('«ليس بعد…»')};H.a=()=>{x=C.T;$('#ego').click()}}
-    else{say('«كم مرة تدوّر الخريطة الذهبية (ربع دورة) لتطابق الزرقاء؟»');b.innerHTML=`<div class="ztw" style="grid-template-columns:1fr 1fr">${chart(O.shape,false)}${chart(O.top,true)}</div><div class="pqdoors">${[0,1,2,3].map(k=>`<button class="pqd" data-k="${k}"><small>${XAR(k)}</small></button>`).join('')}</div>`;
-      const good=[0,1,2,3].filter(k=>paRot(O.top,k).map(a=>a.join()).sort().join()===O.shape.map(a=>a.join()).sort().join());b.querySelectorAll('[data-k]').forEach(e=>e.onclick=()=>{if(api.ended||busy)return;good.includes(+e.dataset.k)?next():fail('«الخريطة ما زالت مائلة»')});H.a=()=>b.querySelector(`[data-k="${good[0]}"]`).click()}}
-  render();api.msg('اختبار المهندس.');pzHook({st:()=>st,answer:()=>H.a(),witness:()=>({stage:st,liar:A.liar,ticks:C.T,rotations:[0,1,2,3].filter(k=>paRot(O.top,k).map(a=>a.join()).sort().join()===O.shape.map(a=>a.join()).sort().join())})});return{hint:()=>['افترض كل سجين كاذبًا وتابع.','لكل ساعة: متى تصل ١٢ أول مرة، وكل كم دقة تعود؟','دوّر في ذهنك الشكل الذهبي ربع دورة باتجاه الساعة.'][st],reveal:()=>'المهندس لا يكشف أسراره.'}})}
+
 
 const PZ_P4=[
- {id:'pz_parm',maxLv:8,col:['#3E5A8C','#C9962E'],name:'تركيب الأدوات',lab:'Shape fitting',cat:'spa',why:'تركيب قطع مدوّرة داخل شكل: تدوير ذهني وتخطيط مكاني.',how:['اختر قطعة.','دوّرها.','ضعها في الظل.'],run:runPArm},
- {id:'pz_pjail',maxLv:8,col:['#8E8576','#3A2616'],name:'شهادات السجناء',lab:'Liar timeline',cat:'log',why:'ترتيب زمني من شهادات فيها كاذب واحد: افتراض واختبار التناقض.',how:['اقرأ الشهادات.','اكشف الكاذب.','رتّب الأحداث.'],run:runPJail},
- {id:'pz_pobs',maxLv:8,col:['#1E2A44','#F2C553'],name:'الخريطتان الشفافتان',lab:'Chart overlay',cat:'spa',why:'مطابقة نمطين بالتدوير والإزاحة: إدراك مكاني وتعرّف على الأشكال.',how:['دوّر الخريطة الذهبية.','حرّكها.','طابق النجوم.'],run:runPObs},
- {id:'pz_peng',maxLv:8,col:['#6E4320','#B8902E'],name:'اختبار مهندس الساعات',lab:'Engineer',cat:'log',why:'مواجهة بثلاث مراحل: الشهادة، والساعات، والنجوم.',how:['اكشف الكاذب.','احسب الوقت.','دوّر الخريطة.'],run:runPEng}];
+ ];
 PZ_P4.forEach(g=>{Object.assign(g,{puz:1,hidden:1,noIndex:1,nocd:1,norm:m=>m});G.push(g);GM[g.id]=g});
-Object.assign(I,{pz_parm:'<svg viewBox="0 0 48 48" fill="#0A0E1C"><path d="M6 6h14v14H6zM22 6h20v8H22zM6 22h8v20H6zM16 22h26v20H16z" opacity=".8"/></svg>',pz_pjail:'<svg viewBox="0 0 48 48" fill="none" stroke="#0A0E1C" stroke-width="3"><path d="M8 6v36M18 6v36M28 6v36M38 6v36M4 6h40M4 42h40"/></svg>',pz_pobs:'<svg viewBox="0 0 48 48" fill="#0A0E1C"><circle cx="12" cy="14" r="3"/><circle cx="30" cy="10" r="3"/><circle cx="22" cy="28" r="3"/><circle cx="38" cy="34" r="3"/><circle cx="24" cy="24" r="20" fill="none" stroke="#0A0E1C" stroke-width="2.4"/></svg>',pz_peng:'<svg viewBox="0 0 48 48" fill="#0A0E1C"><circle cx="18" cy="20" r="12" opacity=".6"/><circle cx="34" cy="32" r="9"/></svg>'});
+Object.assign(I,{});
 Object.assign(ART_FN,Object.fromEntries(PZ_P4.map((g,k)=>[g.id,B=>{B.bg('#E9DDBE',.35);B.wc(B.rect(60+k*15,50,300-k*30,200),g.col[0],{a:.5});B.wc(B.ell(210,150,46,46),g.col[1],{a:.7});B.frame()}])));
 /* ================= v39: القصر — الدفعة الرابعة: المتاهة، السراديب، الأساسات، السجين الأخير ================= */
 {const at=PW.findIndex(w=>w.n==='الأساسات الغارقة');PW.splice(at+1,0,{id:'pz_plast',n:'تحدي السجين الأخير',x:180,y:112,boss:1,art:'skullk'})}
@@ -4885,27 +3723,7 @@ function pzmSolve(P,from=P.start,t0=0){const key=(p,t)=>p*4+t%4,seen=new Map([[k
       for(let d=0;d<4;d++){const x=p%P.n+D4[d][0],y=((p/P.n)|0)+D4[d][1];if(!inb(x,y,P.n,P.n))continue;const np=y*P.n+x;if(!(pzmOpen(P,p,t)&(1<<d))||!(pzmOpen(P,np,t)&(1<<((d+2)%4))))continue;const k=key(np,t+1);if(seen.has(k))continue;seen.set(k,[key(p,t),d]);nq.push([np,t+1])}}q=nq}return null}
 function pzmMake(lv){const[n,nr,minM]=PZM_LV[lv-1];let best=null;for(let t=0;t<400;t++){const mask=[...Array(n*n)].map(()=>pick([3,5,6,9,10,12,7,11,13,14])),rot=Array(n*n).fill(0);shuffle([...Array(n*n).keys()]).slice(0,nr).forEach(i=>rot[i]=1);
   const P={n,mask,rot,start:(n-1)*n,goal:n-1};const s=pzmSolve(P);if(!s)continue;P.min=s.length;P.sol=s;if(P.min>=minM)return P;if(!best||P.min>best.min)best=P}return best||pzmMake(Math.max(1,lv-1))}
-function runPMaze(){return pzPlay('pz_pmaze',api=>{
-  const P=pzmMake(api.lv),n=P.n,lim=P.min+4;let pos=P.start,t=0,busy=false;const pc=i=>`left:${(i%n)*100/n}%;top:${((i/n)|0)*100/n}%;width:${100/n}%;height:${100/n}%`;
-  const room=m=>`<div class="maze-rotor"><i></i>${[0,1,2,3].map(d=>m&(1<<d)?`<span class="maze-arm d${d}"></span>`:'').join('')}</div>`;
-  api.body.innerHTML=`<section class="xsheet adventure-board maze-board" aria-label="المتاهة الدوّارة">
-    <header><h3>المتاهة الدوّارة</h3><p>اعبر حيث يتصل ممران. الغرف الذهبية تدور ربع دورة مع كل خطوة ناجحة.</p></header>
-    <div class="pzmw ltr" id="pzmw" style="--n:${n}">${P.mask.map((m,i)=>`<div class="pzmr ${P.rot[i]?'rot':''}" id="pzr${i}" style="${pc(i)}">${room(m)}</div>`).join('')}
-      <img class="pzmexit maze-exit" src="motion/revised/maze/exit.webp" style="${pc(P.goal)}" alt="باب الخروج">
-      <img class="pzmp maze-player" id="pzmp" src="motion/revised/maze/player.webp" style="${pc(pos)}" alt="موقع اللاعب">
-    </div>
-    <div class="xpad ltr">${[0,3,1,2].map(d=>`<button type="button" data-d="${d}" aria-label="${TI_DIRT[d]}">${['↑','→','↓','←'][d]}</button>`).join('')}<span class="xmv" id="pzmm"></span></div>
-  </section>`;
-  const draw=()=>{
-    P.mask.forEach((_,i)=>{if(P.rot[i])$('#pzr'+i).firstElementChild.style.transform=`rotate(${t*90}deg)`});
-    const player=$('#pzmp');player.style.cssText=pc(pos);
-    player.setAttribute('aria-label',`اللاعب، صف ${XAR(Math.floor(pos/n)+1)}، عمود ${XAR(pos%n+1)}`);
-    $('#pzmm').innerHTML=`<b>${XAR(t)}</b>/${XAR(lim)}`;
-  };
-  function go(d){if(api.ended||busy)return;const x=pos%n+D4[d][0],y=((pos/n)|0)+D4[d][1];if(!inb(x,y,n,n))return;const np=y*n+x;if(!(pzmOpen(P,pos,t)&(1<<d))||!(pzmOpen(P,np,t)&(1<<((d+2)%4)))){tone(140,.07);$('#pzmp').classList.remove('bump');void $('#pzmp').offsetWidth;$('#pzmp').classList.add('bump');return}
-    pos=np;t++;tone(330,.05);draw();if(pos===P.goal){busy=true;sfx.lvl();later(()=>pWin(api,'pz_pmaze',`خرجت من المتاهة في ${arN(t,AN.mv)}${t===P.min?'، أقصر طريق!':'.'}`),500);return}if(t>=lim)api.over(`المتاهة ابتلعتك. أقصر طريق كان ${arN(P.min,AN.mv)}.`)}
-  api.body.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>go(+b.dataset.d));keyH=e=>{const m={ArrowUp:0,ArrowRight:1,ArrowDown:2,ArrowLeft:3}[e.key];if(m!=null)go(m)};draw();api.msg('اخرج من المتاهة.');
-  pzHook({P,go});return{hint:k=>{if(k===1)return'قبل كل خطوة: كيف بتصير الغرف الذهبية بعد ما تخطو؟ أحيانًا الممر ينفتح بعد خطوة جانبية.';const s=pzmSolve(P,pos,t);if(!s)return'ما فيه طريق من هنا: اضغط «إعادة».';return k===2?`يكفيك ${arN(s.length,AN.mv)}.`:`الخطوة الجاية: ${TI_DIRT[s[0]]}.`},reveal:()=>`الطريق: ${P.sol.map(d=>TI_DIRT[d]).join('، ')}.`}})}
+
 
 /* ---------- wing 12: النقش المخفي — a logic picture (row and column runs) ---------- */
 const PCR_LV=[[5,.55],[5,.6],[6,.55],[6,.6],[7,.55],[7,.6],[8,.55],[8,.6]];
@@ -4917,49 +3735,7 @@ function pcrSolve(R,C,n){const g=Array(n*n).fill(-1);let ch=true;while(ch){ch=fa
 function pcrCountSolutions(R,C,n,cap=2){const bits=a=>a.reduce((v,x,i)=>v|(x<<i),0),rows=R.map(cl=>pcrLine(cl,Array(n).fill(-1)).map(bits)),cols=C.map(cl=>{const masks=pcrLine(cl,Array(n).fill(-1)).map(bits),can=Array.from({length:n+1},()=>[]);for(let d=0;d<=n;d++){const mask=(1<<d)-1;can[d]=Array.from({length:1<<d},(_,p)=>masks.some(m=>(m&mask)===p))}return can}),pref=Array(n).fill(0);let found=0;function visit(r){if(found>=cap)return;if(r===n){found++;return}for(const row of rows[r]){let valid=true;for(let c=0;c<n;c++){const part=pref[c]|(((row>>c)&1)<<r);if(!cols[c][r+1][part]){valid=false;break}}if(!valid)continue;for(let c=0;c<n;c++)pref[c]|=((row>>c)&1)<<r;visit(r+1);for(let c=0;c<n;c++)pref[c]&=((1<<r)-1);if(found>=cap)return}}visit(0);return found}
 function pcrMake(lv){const[n,d]=PCR_LV[lv-1];for(let t=0;t<300;t++){const a=[...Array(n*n)].map(()=>Math.random()<d?1:0),R=[...Array(n)].map((_,r)=>pcrRuns(a.slice(r*n,r*n+n))),C=[...Array(n)].map((_,c)=>pcrRuns([...Array(n)].map((_,i)=>a[i*n+c])));
   const s=pcrSolve(R,C,n);if(s&&s.every((v,i)=>v===a[i])&&pcrCountSolutions(R,C,n)===1)return{n,a,R,C}}return pcrMake(Math.max(1,lv-1))}
-function runPCrypt(){return pzPlay('pz_pcrypt',api=>{
-  const P=pcrMake(api.lv),n=P.n;const g=Array(n*n).fill(0);let mode=1,miss=0,busy=false;
-  api.body.innerHTML=`<section class="xsheet adventure-board engraving-board" aria-label="النقش المخفي">
-    <header class="clock-head"><h3>النقش المخفي</h3><img src="motion/revised/engraving/chisel.webp" alt="" draggable="false"></header>
-    <p>الأرقام تبيّن أطوال مجموعات النقش بالترتيب. اترك خانة فارغة على الأقل بين كل مجموعتين.</p>
-    <div class="pcrw ltr" style="--n:${n}">
-      <div class="pcrc"></div>
-      <div class="pcrtop">${P.C.map(c=>`<span aria-label="قرينة العمود ${c.map(XAR).join('، ')}">${c.map(XAR).join('<br>')}</span>`).join('')}</div>
-      <div class="pcrleft">${P.R.map(r=>`<span aria-label="قرينة الصف ${r.map(XAR).join('، ')}">${r.map(v=>`<i>${XAR(v)}</i>`).join('')}</span>`).join('')}</div>
-      <div class="pcrg" id="pcrg">${g.map((_,i)=>`<button type="button" data-i="${i}"></button>`).join('')}</div>
-    </div>
-    <div class="xkbtns engraving-controls">
-      <div class="seg xseg" aria-label="أداة النقش"><button class="on" data-m="1" aria-pressed="true">انقش</button><button data-m="2" aria-pressed="false">علّم فراغًا</button></div>
-      <button class="go-btn xsm" id="pcrgo">اكشف النقش</button>
-    </div>
-  </section>`;
-  const cells=[...api.body.querySelectorAll('#pcrg button')];
-  const columnClues=[...api.body.querySelectorAll('.pcrtop span')];
-  const rowClues=[...api.body.querySelectorAll('.pcrleft span')];
-  let active=-1;
-  function draw(){
-    cells.forEach((b,i)=>{
-      const v=g[i], row=Math.floor(i/n),col=i%n;
-      b.className=v===1?'f':v===2?'x':'';
-      b.classList.toggle('last',i===active);
-      b.setAttribute('aria-label',`صف ${XAR(row+1)}، عمود ${XAR(col+1)}، ${['غير محدد','منقوش','فراغ'][v]}`);
-    });
-    rowClues.forEach((clue,i)=>clue.classList.toggle('marked',i===Math.floor(active/n)));
-    columnClues.forEach((clue,i)=>clue.classList.toggle('marked',i===active%n));
-  }
-  cells.forEach((b,i)=>b.onclick=()=>{
-    if(api.ended||busy)return;
-    active=i;g[i]=g[i]===mode?0:mode;tone(500,.02);draw();
-  });
-  const modes=[...api.body.querySelectorAll('[data-m]')];
-  modes.forEach(b=>b.onclick=()=>{
-    mode=+b.dataset.m;
-    modes.forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',String(x===b))});
-  });
-  draw();
-  function check(){if(api.ended||busy)return;const ok=P.a.every((v,i)=>v===(g[i]===1?1:0));if(ok){busy=true;$('#pcrg').classList.add('done');sfx.lvl();later(()=>pWin(api,'pz_pcrypt','انكشف النقش على جدار السرداب.'),800);return}miss++;api.wrong();if(miss>=3){busy=true;P.a.forEach((v,i)=>g[i]=v);draw();api.over('هذا هو النقش.');return}api.msg('النقش غير مكتمل أو فيه خطأ.')}
-  $('#pcrgo').onclick=check;pzHook({P,set:()=>{P.a.forEach((v,i)=>g[i]=v);draw()},check});
-  return{hint:k=>{if(k===1)return'ابدأ بالصفوف التي مجموع أرقامها كبير؛ فهي تترك فراغات قليلة وتكشف معظم الخانات مبكرًا.';const i=P.a.findIndex((v,j)=>v!==(g[j]===1?1:0));if(i<0)return null;g[i]=P.a[i]?1:2;draw();return'كشفت لك مربعًا.'},reveal:()=>{P.a.forEach((v,i)=>g[i]=v);draw();return'هذا النقش.'}}})}
+
 
 /* ---------- wing 13: صمامات الأعماق — equalise water between linked chambers ---------- */
 const PV_LV=[[3,6,3],[3,8,4],[4,8,4],[4,8,5],[4,10,6],[5,10,6],[5,12,7],[5,12,8]];
@@ -4968,57 +3744,15 @@ function pvRoute(start,goal){const target=goal.join(','),seen=new Set([start.joi
 function pvMake(lv){const[k,mx,minM]=PV_LV[lv-1];let best=null;for(let t=0;t<300;t++){const s=[...Array(k)].map(()=>rnd(mx+1)),seen=new Map([[s.join(),0]]);let q=[s],d=0;const far=[];
   while(q.length&&d<12){const nq=[];for(const a of q)for(let i=0;i<k-1;i++){const b=pvOp(a,i),key=b.join();if(!seen.has(key)){seen.set(key,d+1);nq.push(b);far.push([b,d+1])}}q=nq;d++}
   const pool=far.filter(([b,dd])=>dd>=minM);const c=(pool.length?pick(pool):far.sort((x,y)=>y[1]-x[1])[0]);if(!c)continue;const P={k,mx,start:s,goal:c[0],min:c[1]};if(P.min>=minM)return P;if(!best||P.min>best.min)best=P}return best}
-function runPValve(){return pzPlay('pz_pvalve',api=>{
-  const P=pvMake(api.lv),lim=P.min+3;let s=P.start.slice(),moves=0,busy=false;
-  const art=name=>`<img src="motion/revised/valves/${name}.webp" alt="" draggable="false">`;
-  api.body.innerHTML=`<section class="xsheet adventure-board valve-board" aria-label="صمامات الأعماق">
-    <header class="clock-head"><h3>صمامات الأعماق</h3><b><span id="pvm"></span> / ${XAR(lim)}</b></header>
-    <p>وازن الماء بين الغرفتين. عند المجموع الفردي، وحدة زائدة تذهب إلى الغرفة اليمنى.</p>
-    <div class="valve-reservoir ltr" id="pvw" style="--valves:${P.k-1}">
-      ${P.goal.map((goal,i)=>`<div class="valve-room" data-room="${i}" style="--goal:${goal*100/P.mx}%">
-        <div class="valve-tank">${art('tank')}<span class="valve-water"></span><i></i><b></b></div>
-        <small>الهدف ${XAR(goal)}</small>
-      </div>${i<P.k-1?`<button type="button" class="valve-wheel" data-i="${i}" aria-label="افتح الصمام بين الغرفة ${XAR(i+1)} و${XAR(i+2)}">${art('valve')}</button>`:''}`).join('')}
-    </div>
-  </section>`;
-  const board=$('#pvw'), rooms=[...board.querySelectorAll('[data-room]')];
-  function draw(){
-    rooms.forEach((room,i)=>{
-      room.style.setProperty('--level',`${s[i]*100/P.mx}%`);
-      room.classList.toggle('ok',s[i]===P.goal[i]);
-      room.querySelector('b').textContent=XAR(s[i]);
-      room.setAttribute('aria-label',`الغرفة ${XAR(i+1)}، الماء ${XAR(s[i])} من الهدف ${XAR(P.goal[i])}`);
-    });
-    $('#pvm').textContent=XAR(moves);
-  }
-  board.querySelectorAll('button').forEach(b=>b.onclick=()=>{
-    if(api.ended||busy)return;
-    b.classList.remove('turned');void b.offsetWidth;b.classList.add('turned');
-    op(+b.dataset.i);
-  });
-  function op(i){if(api.ended||busy)return;s=pvOp(s,i);moves++;tone(260,.12,'sine',.05);draw();if(s.every((v,j)=>v===P.goal[j])){busy=true;sfx.lvl();later(()=>pWin(api,'pz_pvalve',`باب الأعماق انفتح بعد ${arN(moves,AN.mv)}.`),600);return}if(moves>=lim)api.over(`أقل عدد كان ${arN(P.min,AN.mv)}.`)}
-  draw();api.msg('افتح الصمامات بالترتيب الصحيح.');pzHook({P,op,st:()=>s});
-  return{hint:k=>{if(k===1)return'كل صمام يحافظ على مجموع الماء في الغرفتين اللتين يصلهما. استخدم هذه القاعدة لتستنتج أي صمام يمكن أن يكون آخر خطوة قبل الوصول إلى الأهداف.';const route=pvRoute(s,P.goal);if(!route)return'لم يبقَ مسار من هذه الحالة. أعد المحاولة من بداية الغرف.';if(k===2){if(!route.length)return'وصلت إلى التوازن بالفعل.';const i=route[0];return`أفضل خطوة الآن: افتح الصمام بين الغرفة ${XAR(i+1)} والغرفة ${XAR(i+2)}. يتبقى ${arN(route.length,AN.mv)} في أقصر مسار.`}return`المسار الأقصر من وضعك الحالي: ${route.map(i=>`الصمام ${XAR(i+1)}–${XAR(i+2)}`).join('، ثم ')}.`},reveal:()=>`الهدف: ${P.goal.map(XAR).join('، ')}.`}})}
+
 
 /* ---------- the last prisoner ---------- */
-function runPLast(){return pzPlay('pz_plast',api=>{
-  const lv=Math.min(8,api.lv+2),A=pjMake(Math.min(6,lv)),V=pvMake(Math.min(5,lv)),M=pcrMake(Math.min(3,lv));let st=0,miss=0,busy=false;const say=t=>{$('#plq').textContent=t};const H={};
-  api.body.innerHTML=xSheet(`<div class="pbk"><i>${paintedProp('legacy/art/embedded-char_prisoner.webp','full-palace-person')}</i><div><b>السجين الأخير</b><p id="plq"></p></div></div><div class="pbstages">${['الشهادة','الماء','النقش'].map((s,i)=>`<span id="pls${i}" class="${i?'':'cur'}">${s}</span>`).join('')}</div><div id="plb"></div>`,820,611);
-  function next(){$('#pls'+st).className='ok';st++;sfx.ok(2);if(st>2){busy=true;say('«أنت تستحق الحقيقة: القبطان الأول لم يختفِ… لقد بقي في القلب الأخير ينتظر وريثه».');later(()=>pWin(api,'pz_plast','حررت السجين الأخير، وعرفت أين ينتظر القبطان.'),1200);return}$('#pls'+st).className='cur';render()}
-  function fail(t){miss++;api.wrong();say(t);if(miss>=3){busy=true;api.over('«ليس بعد…»، وعاد السجين إلى صمته.')}}
-  function render(){const b=$('#plb');if(st===0){say('«قصتي مع رفاقي… من منا الكاذب؟»');b.innerHTML=`<ol class="xnote">${A.sts.map((s,i)=>`<li><b>${PJ_N[i]}:</b> ${pjText(s)}</li>`).join('')}</ol><div class="pqdoors">${A.sts.map((_,i)=>`<button class="pqd" data-i="${i}"><small>${PJ_N[i]}</small></button>`).join('')}</div>`;b.querySelectorAll('[data-i]').forEach(e=>e.onclick=()=>{if(api.ended||busy)return;+e.dataset.i===A.liar?next():fail('«بريء…»')});H.a=()=>b.querySelector(`[data-i="${A.liar}"]`).click()}
-    else if(st===1){say(`«كم صمامًا على الأقل تفتح لتصل إلى ${V.goal.map(XAR).join('، ')} من ${V.start.map(XAR).join('، ')}؟»`);const opts=shuffle([V.min,V.min+1,Math.max(1,V.min-1),V.min+2].filter((v,i,a)=>a.indexOf(v)===i));b.innerHTML=`<div class="pqdoors">${opts.map(o=>`<button class="pqd" data-o="${o}"><small>${XAR(o)}</small></button>`).join('')}</div>`;b.querySelectorAll('[data-o]').forEach(e=>e.onclick=()=>{if(api.ended||busy)return;+e.dataset.o===V.min?next():fail('«احسبها مرة ثانية»')});H.a=()=>b.querySelector(`[data-o="${V.min}"]`).click()}
-    else{say('«اكشف نقش زنزانتي».');const g=Array(M.n*M.n).fill(0);b.innerHTML=`<div class="pcrw ltr" style="--n:${M.n}"><div class="pcrc"></div><div class="pcrtop">${M.C.map(c=>`<span>${c.map(XAR).join('<br>')}</span>`).join('')}</div><div class="pcrleft">${M.R.map(r=>`<span>${r.map(v=>`<i>${XAR(v)}</i>`).join('')}</span>`).join('')}</div><div class="pcrg">${g.map((_,i)=>`<button data-i="${i}"></button>`).join('')}</div></div><div class="xkbtns"><button class="go-btn xsm" id="plgo">اكشف</button></div>`;
-      b.querySelectorAll('.pcrg button').forEach(e=>e.onclick=()=>{const i=+e.dataset.i;g[i]=g[i]?0:1;e.className=g[i]?'f':''});$('#plgo').onclick=()=>{if(api.ended||busy)return;M.a.every((v,i)=>v===g[i])?next():fail('«النقش ناقص»')};H.a=()=>{M.a.forEach((v,i)=>g[i]=v);$('#plgo').click()}}}
-  render();api.msg('تحدي السجين.');pzHook({st:()=>st,answer:()=>H.a(),witness:()=>({stage:st,liar:A.liar,minimum:V.min,etching:M.a.slice()})});return{hint:()=>['افترض كل شاهد كاذبًا وتابع.','جرّب في ذهنك أي صمام يقرّبك من الهدف.','ابدأ بالصفوف ذات الأرقام الكبيرة.'][st],reveal:()=>'السجين يحفظ أسراره.'}})}
+
 
 const PZ_P5=[
- {id:'pz_pmaze',maxLv:8,col:['#2D4A7A','#D8C49A'],name:'المتاهة الدوّارة',lab:'Rotating maze',cat:'spa',why:'متاهة تتغير مع كل خطوة: تخطيط في الزمان والمكان وتوقّع شكل الغرف.',how:['امشِ بين الغرف.','الغرف الذهبية تدور.','اخرج من الزاوية.'],run:runPMaze},
- {id:'pz_pcrypt',maxLv:8,col:['#B3A88E','#2D4A7A'],name:'النقش المخفي',lab:'Logic picture',cat:'log',why:'لغز الصورة المخفية: استنتاج خلية بخلية من أطوال المجموعات في الصفوف والأعمدة.',how:['اقرأ أرقام الصفوف والأعمدة.','انقش أو علّم فراغًا.','اكشف النقش.'],run:runPCrypt},
- {id:'pz_pvalve',maxLv:8,col:['#5F8E86','#5E5754'],name:'صمامات الأعماق',lab:'Equalising chambers',cat:'log',why:'تحويلات تحافظ على المجموع: تخطيط تسلسل عمليات للوصول لهدف دقيق.',how:['افتح صمامًا.','الماء يتساوى.','طابق المستويات.'],run:runPValve},
- {id:'pz_plast',maxLv:8,col:['#8E8576','#9B2B1F'],name:'تحدي السجين الأخير',lab:'Last prisoner',cat:'log',why:'مواجهة بثلاث مراحل: الشهادة، والماء، والنقش.',how:['اكشف الكاذب.','احسب الصمامات.','اكشف النقش.'],run:runPLast}];
+ ];
 PZ_P5.forEach(g=>{Object.assign(g,{puz:1,hidden:1,noIndex:1,nocd:1,norm:m=>m});G.push(g);GM[g.id]=g});
-Object.assign(I,{pz_pmaze:'<svg viewBox="0 0 48 48" fill="none" stroke="#0A0E1C" stroke-width="3"><path d="M6 6h36v36H6zM6 18h24M18 30h24M18 18v12"/></svg>',pz_pcrypt:'<svg viewBox="0 0 48 48" fill="#0A0E1C"><path d="M8 8h8v8H8zM24 8h8v8h-8zM16 16h8v8h-8zM8 24h8v8H8zM32 24h8v8h-8zM16 32h16v8H16z"/></svg>',pz_pvalve:'<svg viewBox="0 0 48 48" fill="#0A0E1C"><rect x="6" y="20" width="10" height="20"/><rect x="20" y="12" width="10" height="28" opacity=".6"/><rect x="34" y="26" width="10" height="14"/></svg>',pz_plast:'<svg viewBox="0 0 48 48" fill="#0A0E1C"><circle cx="24" cy="16" r="9"/><path d="M10 44q0-18 14-18t14 18z"/><path d="M6 10v34M42 10v34" stroke="#0A0E1C" stroke-width="2.4"/></svg>'});
+Object.assign(I,{});
 Object.assign(ART_FN,Object.fromEntries(PZ_P5.map((g,k)=>[g.id,B=>{B.bg('#E6E9EE',.35);B.wc(B.rect(70+k*10,50,280-k*20,200),g.col[0],{a:.45});B.wc(B.ell(210,150,44,44),g.col[1],{a:.7});B.frame()}])));
 /* ================= v36: القصر — الدفعة الخامسة: التنانين، قاعة الملوك، القلب الأخير ================= */
 Object.assign(XS_,{
@@ -5049,105 +3783,10 @@ function pdMake(lv){const[k,ex]=PD_LV[lv-1];for(let attempt=0;attempt<700;attemp
     return{k,ex,dr,level:lv};}
   return null;
 }
-function runPDragon(){return pzPlay('pz_pdragon',api=>{
-  const P=pdMake(api.lv);const ans=P.dr.map(()=>-1),mark=P.dr.map(()=>-1);let sel=-1,miss=0,busy=false;
-  const rune=r=>`<img class="dragon-rune" src="motion/revised/dragons/rune-${r}.webp" alt="الرمز ${XAR(r+1)}" draggable="false">`;
-  api.body.innerHTML=`<section class="xsheet adventure-board dragon-board" aria-label="لغة التنانين">
-    <header class="clock-head"><h3>لغة التنانين</h3><img src="motion/revised/dragons/dragon.webp" alt="" draggable="false"></header>
-    <p>اختر الخانة الأخيرة لكل تنين ثم الرمز الذي يكمل نمطه. ${P.dr.some(x=>x.bad>=0)?'اضغط أيضًا الرمز المخالف إن وجد.':''}</p>
-    <div class="pdl">${P.dr.map((x,j)=>`<div class="pdrow" style="--dc:${PD_C[x.d]}"><b>${PD_N[x.d]}</b><small class="pdrule">${PD_RULE_NAME[x.rule]}</small><div class="pdseq ltr">${x.seq.map((r,i)=>`<button class="pdr" data-j="${j}" data-i="${i}">${rune(r)}</button>`).join('')}<button class="pdnx" aria-label="الرمز التالي للتنين ${PD_N[x.d]}" data-j="${j}">؟</button></div></div>`).join('')}</div>
-   <div class="pdpick ltr" id="pdp">${[0,1,2,3,4,5].map(r=>`<button data-r="${r}">${rune(r)}</button>`).join('')}</div><div class="xkbtns"><button class="go-btn xsm" id="pdgo">كلّم التنانين</button></div></section>`;
-  const draw=()=>{api.body.querySelectorAll('.pdnx').forEach(b=>{const j=+b.dataset.j;b.innerHTML=ans[j]>=0?rune(ans[j]):'؟';b.classList.toggle('sel',sel===j);b.setAttribute('aria-pressed',String(sel===j))});api.body.querySelectorAll('.pdr').forEach(b=>{const bad=mark[+b.dataset.j]===+b.dataset.i;b.classList.toggle('bad',bad);b.setAttribute('aria-pressed',String(bad))})};
-  api.body.querySelectorAll('.pdnx').forEach(b=>b.onclick=()=>{if(api.ended||busy)return;sel=+b.dataset.j;sfx.pop();draw()});api.body.querySelectorAll('.pdr').forEach(b=>b.onclick=()=>{if(api.ended||busy)return;const j=+b.dataset.j,i=+b.dataset.i;mark[j]=mark[j]===i?-1:i;tone(300,.05);draw()});
-  api.body.querySelectorAll('#pdp [data-r]').forEach(b=>b.onclick=()=>{if(api.ended||busy||sel<0)return;ans[sel]=+b.dataset.r;tone(600,.04);draw()});
-  function check(){if(api.ended||busy||ans.includes(-1))return;const ok=P.dr.every((x,j)=>ans[j]===x.next&&mark[j]===x.bad);if(ok){busy=true;sfx.lvl();later(()=>pWin(api,'pz_pdragon','التنانين انحنت لك: فهمت لغتها كلها.'),700);return}
-    miss++;api.wrong();if(miss>=3){busy=true;P.dr.forEach((x,j)=>{ans[j]=x.next;mark[j]=x.bad});draw();api.over('هذي أنماط التنانين الصحيحة.');return}const w=P.dr.filter((x,j)=>ans[j]!==x.next||mark[j]!==x.bad).length;api.msg(`${XAR(w)} من التنانين ما فهمتك.`)}
-  $('#pdgo').onclick=check;draw();api.msg('افهم نمط كل تنين.');pzHook({P,set:()=>{P.dr.forEach((x,j)=>{ans[j]=x.next;mark[j]=x.bad});draw()},check});
-  return{hint:k=>{if(k===1)return'اكتب أرقام الرموز في ذهنك (حسب ترتيبها في اللوحة تحت): هل تتكرر كل ٢ أو ٣؟ أو تزيد بنفس المقدار؟ أو تتناوب؟';const j=P.dr.findIndex((x,i)=>ans[i]!==x.next);if(j<0)return null;ans[j]=P.dr[j].next;draw();return`ضبطت لك رمز التنين ${PD_N[P.dr[j].d]}.`},reveal:()=>{P.dr.forEach((x,j)=>{ans[j]=x.next;mark[j]=x.bad});draw();return'هذي الأنماط.'}}})}
+
 
 /* ---------- wing 15: قاعة الملوك السبعة — seven thrones, one trial from every arc ---------- */
-function runPHall(){return pzPlay('pz_phall',api=>{
-  const lv=Math.min(8,api.lv+2),T=[{n:'ملك الأقفال',g:()=>plMake(lv)},{n:'ملك التماثيل',g:()=>pqMake(lv)},{n:'ملك الساعات',g:()=>pcMake(lv)},{n:'ملك التنانين',g:()=>znMake(Math.min(5,lv))},{n:'ملك الشيفرات',g:()=>zkMake(Math.min(8,lv))},{n:'ملك الأنماط',g:()=>pdMake(Math.min(5,lv))},{n:'ملك البحار',g:()=>zoMake(lv)}].map(x=>({...x,P:x.g()}));
-  let st=0,miss=0,busy=false;const say=t=>{$('#phq').textContent=t};
-  const hallRune=r=>`<img class="board70-icon" src="motion/revised/dragons/rune-${r}.webp" alt="رمز ${XAR(r+1)}">`;
-  const tool=k=>`<img class="board70-icon" src="motion/pirate-revised/throne/${k}.webp" alt="${XTOOL[k].n}">`;
-  api.body.innerHTML=board70Sheet('phall',`${xHead(board70Image('phall','throne'),'قاعة الملوك السبعة')}
-    <ol class="hall-thrones" aria-label="تقدم العروش">${T.map((t,i)=>`<li id="pht${i}" class="${i===0?'current':''}" aria-label="${t.n}">${board70Image('phall','throne')}<small>${XAR(i+1)}</small></li>`).join('')}</ol>
-    <section class="hall-station">
-      <h4 id="phn"></h4><p id="phq" aria-live="polite"></p><div id="phb"></div>
-    </section>`);
-  const dial=(n,mx,id)=>`<div class="pldials">${[...Array(n)].map((_,i)=>`<div class="pldial hall-wheel"><button type="button" data-u="${i}" aria-label="دوّر للأمام">↻</button><b id="${id}${i}">٠</b><button type="button" data-d="${i}" aria-label="دوّر للخلف">↺</button></div>`).join('')}</div>`;
-  const bindDial=(v,mx,id)=>{api.body.querySelectorAll('#phb [data-u]').forEach(e=>e.onclick=()=>{const i=+e.dataset.u;v[i]=(v[i]+1)%(mx+1);$('#'+id+i).textContent=XAR(v[i])});api.body.querySelectorAll('#phb [data-d]').forEach(e=>e.onclick=()=>{const i=+e.dataset.d;v[i]=(v[i]+mx)%(mx+1);$('#'+id+i).textContent=XAR(v[i])})};
-  const go=(f)=>{const b=$('#phgo');if(b)b.onclick=()=>{if(api.ended||busy)return;f()?next():fail()}};
-  function next(){const seal=$('#pht'+st);seal.className='earned';seal.innerHTML=board70Image('phall','seal')+`<small>${XAR(st+1)}</small>`;st++;sfx.ok(2);if(st>=7){busy=true;say('«الملوك السبعة يحيّونك. التاج اكتمل».');sfx.lvl();later(()=>pWin(api,'pz_phall','اجتزت العروش السبعة، واكتمل تاج الملوك.'),900);return}$('#pht'+st).className='current';render()}
-  function fail(){miss++;api.wrong();say('«ليس هذا ما ينتظره الملك… فكّر مرة أخرى».');if(miss>=3){busy=true;api.over('سقطت أمام العروش. عد حين تجمع حكمة الأقواس كلها.')}}
-  function render(){const t=T[st],P=t.P,b=$('#phb');$('#phn').textContent=t.n;b.closest('.hall-station').dataset.throne=st;
-    if(st===0){say('«أقراصي تحفظ رقمي».');b.innerHTML=`<div class="hall-plaques">${P.clues.map(c=>`<span>${plText(c)}</span>`).join('')}</div>${dial(P.n,P.mx,'hv')}<div class="xkbtns"><button class="go-btn xsm" id="phgo">أجب</button></div>`;const v=P.v.map(()=>0);bindDial(v,P.mx,'hv');go(()=>v.every((x,i)=>x===P.v[i]));H.a=()=>{P.v.forEach((x,i)=>v[i]=x)}}
-    else if(st===1){say('«أي باب يقود للداخل؟»');b.innerHTML=`<div class="hall-plaques">${P.sts.map((s,i)=>`<details><summary>${board70Image('phall','seal')}${PQN[i]}</summary><p>${pqText(s)}</p></details>`).join('')}</div><div class="pqdoors">${[...Array(P.D)].map((_,d)=>`<button class="pqd hall-door" data-d="${d}">${board70Image('pjail','shackle')}<small>${PQD[d]??XAR(d+1)}</small></button>`).join('')}</div>`;b.querySelectorAll('.pqd').forEach(e=>e.onclick=()=>{if(api.ended||busy)return;+e.dataset.d===P.sol.door?next():fail()});H.a=()=>b.querySelector(`.pqd[data-d="${P.sol.door}"]`).click()}
-    else if(st===2){say('«متى تتفق ساعاتي على الثانية عشرة؟»');b.innerHTML=`<div class="hall-clocks">${P.s.map((v,i)=>`<div><div class="hall-clock">${board70Image('phall','clock-face')}<img class="clock-hand" src="motion/revised/clock/hand.webp" alt="" style="transform:rotate(${P.h[i]*30}deg)"></div><small>${XAR(v)} / دقة</small></div>`).join('')}</div>${dial(3,9,'hc')}<small class="phsm">الأقراص: المئات · العشرات · الآحاد</small><div class="xkbtns"><button class="go-btn xsm" id="phgo">أجب</button></div>`;const v=[0,0,0];bindDial(v,9,'hc');b.querySelector('.pldials').addEventListener('click',()=>{
-        const ticks=v[0]*100+v[1]*10+v[2];
-        b.querySelectorAll('.hall-clock .clock-hand').forEach((el,i)=>el.style.transform=`rotate(${(P.h[i]+P.s[i]*ticks)*30}deg)`);
-      });go(()=>{const x=v[0]*100+v[1]*10+v[2];return x>0&&P.s.every((s,i)=>(P.h[i]+s*x)%12===0)});H.a=()=>{const x=P.T;v[0]=Math.floor(x/100);v[1]=Math.floor(x/10)%10;v[2]=x%10}}
-    else if(st===3){const h=P.h.slice(),m=P.m;say(`«خذ من ١ إلى ${XAR(m)} حراشف. من يأخذ الأخيرة يفوز».`);const dr=()=>{b.innerHTML=`<div class="znpiles">${h.map((x,i)=>`<div class="znpile"><div class="hall-scales" aria-hidden="true">${Array.from({length:x},()=>board70Image('phall','dragon-scale')).join('')}</div><b>${XAR(x)}</b>${[...Array(m)].map((_,c)=>c<x?`<button class="phtk" data-i="${i}" data-c="${c+1}">خذ ${XAR(c+1)}</button>`:'').join('')}</div>`).join('')}</div>`;
-        b.querySelectorAll('.phtk').forEach(e=>e.onclick=()=>{if(api.ended||busy)return;h[+e.dataset.i]-=+e.dataset.c;if(h.every(x=>!x)){next();return}const bb=znBest(h,m);h[bb[0]]-=bb[1];if(h.every(x=>!x)){fail();if(!api.ended){h.splice(0,h.length,...P.h);dr()}return}dr()})};dr();H.a=()=>{for(let g=0;g<40&&h.some(x=>x);g++){const bb=znBest(h,m);h[bb[0]]-=bb[1];if(h.every(x=>!x)){next();return}const cc=znBest(h,m);h[cc[0]]-=cc[1]}}}
-    else if(st===4){
-      say('«فك رموز سجل القبطان حتى تعرف المرسى الصحيح»');
-      const guess={};P.known.forEach(c=>guess[P.key[c]]=c);
-      let chosen=null;
-      b.innerHTML='<p class="phsm">اختر رمزًا ثم حرفه، واقرأ السجل قبل تحديد وجهة الحفر.</p>'+
-        '<div class="zkmsg" id="phcipher"></div><div class="xkb zkkb" id="phletters"></div>'+
-        '<div class="xbq" id="phplace" hidden><b>أين يشير سجل القبطان؟</b><div class="xbopts"></div></div>';
-      const alphabet=b.querySelector('#phletters');
-      for(const letter of [...XAL,'مسح']){
-        const button=document.createElement('button');
-        button.type='button';button.textContent=letter;
-        button.dataset.letter=letter==='مسح'?'':letter;
-        button.onclick=()=>{
-          if(chosen===null||api.ended||busy)return;
-          const value=button.dataset.letter;
-          if(P.known.includes(value))return;
-          for(const code of Object.keys(guess))if(guess[code]===value&&value)delete guess[code];
-          if(value)guess[chosen]=value;else delete guess[chosen];
-          tone(510,.03);draw();
-        };
-        alphabet.append(button);
-      }
-      const destination=b.querySelector('#phplace');
-      for(const place of P.opts){
-        const button=document.createElement('button');
-        button.type='button';button.textContent=place;button.dataset.place=place;
-        button.onclick=()=>{if(api.ended||busy)return;place===P.place?next():fail()};
-        destination.querySelector('.xbopts').append(button);
-      }
-      function draw(){
-        b.querySelector('#phcipher').innerHTML=P.words.map(word=>
-          '<span class="zkw">'+[...word].map(c=>{
-            const code=P.key[c],locked=P.known.includes(c);
-            return '<button type="button" class="zkc" data-code="'+code+'" '+
-              (locked?'disabled':'')+' aria-pressed="'+String(chosen===code)+'">'+
-              '<i>'+zkSym(code)+'</i><b>'+(guess[code]||'؟')+'</b></button>';
-          }).join('')+'</span>').join(' ');
-        b.querySelectorAll('#phcipher [data-code]').forEach(button=>button.onclick=()=>{
-          chosen=+button.dataset.code;draw();
-        });
-        const solved=P.letters.every(c=>guess[P.key[c]]===c);
-        destination.hidden=!solved;
-        if(solved)say('«فُك السجل. اختر الوجهة التي يذكرها النص»');
-      }
-      draw();
-      H.a=()=>{
-        P.letters.forEach(c=>guess[P.key[c]]=c);
-        draw();
-        destination.querySelectorAll('button').forEach(button=>{
-          if(button.dataset.place===P.place)button.click();
-        });
-      };
-    }
-    else if(st===5){const x=P.dr[0];say(`«ما الرمز التالي في نمطي؟»`);b.innerHTML=`<div class="pdseq ltr" style="justify-content:center">${x.seq.map(r=>`<span class="pdr">${hallRune(r)}</span>`).join('')}</div><div class="pdpick ltr">${[0,1,2,3,4,5].map(r=>`<button data-r="${r}">${hallRune(r)}</button>`).join('')}</div>${x.bad>=0?'<small class="phsm">في النمط رمز خاطئ واحد، تجاهله.</small>':''}`;b.querySelectorAll('[data-r]').forEach(e=>e.onclick=()=>{if(api.ended||busy)return;+e.dataset.r===x.next?next():fail()});H.a=()=>b.querySelector(`[data-r="${x.next}"]`).click()}
-    else{say('«ضع الأدوات حول العرش كما تقول النقوش».');const seat=Array(6).fill(-1);let sel=-1;const dr=()=>{b.innerHTML=`<ol class="xnote">${P.clues.map(c=>`<li>${zoText(c)}</li>`).join('')}</ol><div class="phseats hall-seats" dir="ltr">${seat.map((t,s)=>`<button class="zoslot full" data-s="${s}" style="--sx:${50+36*Math.sin(s*Math.PI/3)}%;--sy:${50-36*Math.cos(s*Math.PI/3)}%">${t>=0?tool(ZO_T[t]):XAR(s+1)}</button>`).join('')}</div><small class="phsm">الفتحة ١ هي العليا، والترقيم مع عقارب الساعة.</small><div class="zotools">${ZO_T.map((k,i)=>seat.includes(i)?'':`<button class="zotool${sel===i?' sel':''}" data-t="${i}"><i>${tool(k)}</i><small>${XTOOL[k].n}</small></button>`).join('')}</div><div class="xkbtns"><button class="go-btn xsm" id="phgo">أجب</button></div>`;
-        b.querySelectorAll('[data-t]').forEach(e=>e.onclick=()=>{sel=+e.dataset.t;dr()});b.querySelectorAll('[data-s]').forEach(e=>e.onclick=()=>{const s=+e.dataset.s;if(seat[s]>=0)seat[s]=-1;else if(sel>=0){seat[s]=sel;sel=-1}dr()});go(()=>seat.every((t,s)=>P.ord[s]===t))};dr();H.a=()=>{P.ord.forEach((t,s)=>seat[s]=t);$('#phgo').click()}}}
-  const H={};render();api.msg('العروش السبعة.');pzHook({st:()=>st,answer:()=>{const s=st;H.a();if(st===s&&$('#phgo'))$('#phgo').click()},witness:()=>T.map(t=>t.P)});
-  return{hint:()=>`العرش ${XAR(st+1)}: فكّر كما فكرت في ${['أقفال البوابة','التماثيل المتكلمة','برج الساعات','لعبة التنين','سجل القبطان','لغة التنانين','عرش المحيط'][st]}.`,reveal:()=>'الملوك لا يكشفون أسرارهم.'}})}
+
 
 /* ---------- the last heart: balance the sea scale with the pieces you gathered ---------- */
 const PH_LV=[[4,3],[4,3],[5,3],[5,4],[6,3],[6,4],[6,4],[6,4]];
@@ -5155,63 +3794,11 @@ function phMake(lv){const[k,D]=PH_LV[lv-1],pos=[];for(let d=1;d<=D;d++){pos.push
   for(let t=0;t<400;t++){const w=[...Array(k)].map(()=>1+rnd(6)),pick6=shuffle(slots.slice()).slice(0,k),tq=w.reduce((s,x,i)=>s+x*pick6[i],0);if(tq!==0)continue;
     let cnt=0;const used=new Set(),rec=(i,s)=>{if(cnt>3)return;if(i===k){if(s===0)cnt++;return}for(const p of slots){if(used.has(p))continue;used.add(p);rec(i+1,s+w[i]*p);used.delete(p)}};rec(0,0);if(cnt<1||cnt>(lv<4?3:1)*2)continue;return{k,w,slots,sol:pick6}}return phMake(Math.max(1,lv-1))}
 const PH_ART=['ring1','seal1','cog1','key1','amulet','crown7'];
-function runPHeart(){return pzPlay('pz_pheart',api=>{
-  const P=phMake(api.lv),place=Array(P.k).fill(null);let miss=0,busy=false;
-  const parts=['ring','seal','cog','key','amulet','crown'];
-  const piece=i=>`<button class="sea-weight" type="button" data-tok="${i}" data-i="${i}" aria-label="${PART[PH_ART[i]].n}، الوزن ${XAR(P.w[i])}">
-    ${board70Image('pheart',parts[i])}<b>${XAR(P.w[i])}</b>
-  </button>`;
-  api.body.innerHTML=board70Sheet('pheart',`${xHead(board70Image('pheart','fulcrum'),'القلب الأخير')}
-    <p id="phq">ضع القطع على ذراع الميزان. الرقم على القطعة وزنها، والرقم على موضعها بُعدها عن المحور.</p>
-    <div class="sea-balance" dir="ltr" id="phbm">
-      <div class="sea-arm" id="phbar" style="--reach:${Math.max(...P.slots)}">
-        ${P.slots.map(pos=>`<div tabindex="0" role="button" class="sea-hook" data-slot="${pos}" data-p="${pos}" style="--pos:${pos}" aria-label="${pos<0?'يسار':'يمين'}، البعد ${XAR(Math.abs(pos))}"></div>`).join('')}
-      </div>
-      ${board70Image('pheart','fulcrum','','sea-pivot')}
-    </div>
-    <div class="sea-torque" id="phmom" aria-live="polite"></div>
-    <div class="sea-tray" id="phtr" data-tray="weights" tabindex="0" aria-label="أعد القطعة إلى الصندوق"></div>
-    <div class="xkbtns"><button class="go-btn xsm" id="phgo">اختبر التوازن</button></div><div class="phend" id="phend" hidden></div>`);
-  const tq=()=>place.reduce((s,p,i)=>s+(p==null?0:P.w[i]*p),0);
-  const draw=()=>{
-    api.body.querySelectorAll('[data-p]').forEach(b=>{
-      const pos=+b.dataset.p,i=place.indexOf(pos);
-      b.innerHTML=`<small>${XAR(Math.abs(pos))}</small>${i>=0?piece(i):''}`;
-      b.classList.toggle('full',i>=0);
-    });
-    $('#phtr').innerHTML=P.w.map((_,i)=>place[i]==null?piece(i):'').join('');
-    const t=tq(),left=place.reduce((sum,pos,i)=>pos<0?sum-pos*P.w[i]:sum,0);
-    $('#phbar').style.transform=`rotate(${Math.max(-14,Math.min(14,t*1.2))}deg)`;
-    $('#phmom').textContent=`يسار ${XAR(left)} · يمين ${XAR(left+t)}`;
-    $('#phgo').disabled=busy||place.includes(null);
-  };
-  MK.attach(api.body,{
-    canDrag:()=>!api.ended&&!busy,
-    drop(token,slot){
-      if(api.ended||busy)return;
-      const i=+token,pos=slot==null?null:+slot,from=place[i];
-      if(from===pos)return;
-      if(pos!=null){
-        const occupant=place.indexOf(pos);
-        if(occupant>=0)place[occupant]=from;
-      }
-      place[i]=pos;tone(400,.06);draw();
-    }
-  });
-  function release(){if(api.ended||busy||place.includes(null))return;if(tq()===0){busy=true;sfx.lvl();finale();return}miss++;api.wrong();$('#phq').textContent=`«الميزان يميل… ${tq()>0?'إلى اليمين':'إلى اليسار'}»`;if(miss>=3){busy=true;P.sol.forEach((p,i)=>place[i]=p);draw();api.over('هذا التوازن الصحيح. حاول مرة أخرى لتشهد النهاية.')}}
-  function finale(){const e=$('#phend');e.hidden=false;const lines=['الميزان توازن… والقاعة امتلأت بالضوء.','الشبح ابتسم: «لم أخبّئ ذهبًا. خبّأت التوازن».','«حين اختلف الملوك السبعة على التاج، قسمته سبع قطع ونثرتها في الجزر والبحار، وبنيت هذا القصر ميزانًا يحرسها».','«كل جزيرة عبرتها، وكل بحر، وكل باب… كان جزءًا من الميزان. والآن صار لهذا العالم حارس جديد».','«أنت».'];
-    $('#phbm').classList.add('balanced');$('#phgo').disabled=true;
-    e.innerHTML=`<div class="phscene sea-finale">${board70Image('pheart','crown')}${lines.map((l,k)=>`<p style="animation-delay:${k*1.4}s">${l}</p>`).join('')}
-      <div class="phjour" style="animation-delay:${lines.length*1.4}s">${parts.map(name=>board70Image('pheart',name)).join('')}</div></div>`;
-    e.scrollIntoView({behavior:'smooth',block:'center'});later(()=>pWin(api,'pz_pheart','أكملت قصر الملوك السبعة وعرفت سر القبطان الأول: صرت حارس ميزان البحار.'),lines.length*1400+1600)}
-  $('#phgo').onclick=release;draw();api.msg('وازن الميزان.');pzHook({P,set:a=>{a.forEach((p,i)=>place[i]=p);draw()},release});
-  return{hint:k=>{if(k===1)return'احسب مجموع الأوزان × الأبعاد لكل جهة. ابدأ بالقطع الثقيلة قرب المركز.';const i=place.findIndex((p,j)=>p!==P.sol[j]);if(i<0)return null;const j=place.indexOf(P.sol[i]);if(j>=0)place[j]=null;place[i]=P.sol[i];draw();return`وضعت لك «${PART[PH_ART[i]].n}» في مكانه.`},reveal:()=>{P.sol.forEach((p,i)=>place[i]=p);draw();return'هذا التوازن.'}}})}
+
 const PZ_P2=[
- {id:'pz_pdragon',maxLv:8,col:['#C2452A','#3E6FC2'],name:'لغة التنانين',lab:'Dragon patterns',cat:'flx',why:'أنماط متكررة مع استثناءات خفية: استنتاج القاعدة واكتشاف الخطأ فيها.',how:['اقرأ نمط كل تنين.','اختر الرمز التالي.','اكشف الرمز الخاطئ.'],run:runPDragon},
- {id:'pz_phall',maxLv:8,col:['#C9962E','#7B57C2'],name:'قاعة الملوك السبعة',lab:'Seven thrones',cat:'log',why:'مواجهة كبرى من سبع مراحل تجمع مهارات الأقواس الأربعة.',how:['اجتز كل عرش.','كل ملك يختبر مهارة.','اجمع التاج.'],run:runPHall},
- {id:'pz_pheart',maxLv:8,col:['#8FB8D6','#B8902E'],name:'القلب الأخير',lab:'Sea balance',cat:'log',why:'توازن العزوم: توزيع أوزان على أبعاد حتى يتساوى الطرفان، ثم النهاية الكبرى.',how:['ضع القطع على الذراع.','وازن العزوم.','أطلق الميزان.'],run:runPHeart}];
+ ];
 PZ_P2.forEach(g=>{Object.assign(g,{puz:1,hidden:1,noIndex:1,nocd:1,norm:m=>m});G.push(g);GM[g.id]=g});
-Object.assign(I,{pz_pdragon:'<svg viewBox="0 0 48 48" fill="#0A0E1C"><path d="M6 30q14-20 36-10q-10 2-12 10q10-2 14 6q-18-6-38-6z"/></svg>',pz_phall:'<svg viewBox="0 0 48 48" fill="#0A0E1C"><path d="M6 36l-2-22 8 7 6-12 6 12 6-12 6 12 8-7-2 22z"/></svg>',pz_pheart:'<svg viewBox="0 0 48 48" fill="none" stroke="#0A0E1C" stroke-width="3"><path d="M24 6v34M10 40h28M6 16h36M6 16l-4 10h8zM42 16l-4 10h8z"/></svg>'});
+Object.assign(I,{});
 Object.assign(ART_FN,Object.fromEntries(PZ_P2.map((g,k)=>[g.id,B=>{B.bg(['#3A2E28','#2D2244','#1E2A44'][k],.5);B.wc(B.ell(210,150,90,60),g.col[0],{a:.6});B.wc(B.ell(210,150,40,30),g.col[1],{a:.7});B.frame()}])));
 /* ================= v40: إضافات القصر — صوت الأجنحة، الأسرار، النجوم ================= */
 [[180,450],[70,404],[290,404],[180,358],[60,312],[180,312],[300,312],[180,266],[60,220],[180,220],[300,220],[180,174],[60,128],[180,128],[300,128],[180,82],[60,82],[300,82],[180,36]].forEach(([x,y],i)=>{if(PW[i])Object.assign(PW[i],{x,y})});
@@ -5389,23 +3976,7 @@ function aarMake(lv){const[n,easy]=AAR_LV[lv-1],PM=aPerms(n);for(let t=0;t<60;t+
   for(const c of shuffle(pool)){if(Math.random()>weigh(c))continue;const nc=cand.filter(([cp,fp])=>aarSat(c,cp,fp));if(nc.length<cand.length){cl.push(c);cand=nc}if(cand.length===1)break}
   if(cand.length!==1)continue;for(let k=cl.length-1;k>=0;k--){const rest=cl.filter((_,j)=>j!==k);let cnt=0;for(const cp of PM){for(const fp of PM)if(rest.every(c=>aarSat(c,cp,fp))&&++cnt>1)break;if(cnt>1)break}if(cnt===1)cl.splice(k,1)}
   return{n,ships,caps,fates,years,cap,fat,clues:shuffle(cl)}}return aarMake(Math.max(1,lv-1))}
-function runAArch(){return pzPlay('pz_aarch',api=>{
-  const P=aarMake(api.lv),n=P.n,uc=Array(n).fill(-1),uf=Array(n).fill(-1);let miss=0,busy=false;
-  api.body.innerHTML=board70Sheet('aarch',`${xHead(board70Image('aarch','seal'),'أرشيف الرحلات')}<ol class="xnote"><li>لكل سفينة قائد واحد ومصير واحد، ولا يتكرر قائد أو مصير.</li><li>اضغط خانة القائد أو المصير لتبدّلها، ثم «رتّب الأرشيف».</li></ol>
-   <div class="aclues"><b>ملاحظات أمين الأرشيف</b><ol>${P.clues.map(c=>`<li>${aarText(c,P)}</li>`).join('')}</ol></div>
-   <div class="aar-audit" id="aaraudit" aria-live="polite"></div><div class="aarg">${P.ships.map((s,r)=>`<div class="aarr"><span class="aars">${board70Image('aarch','ship')}<b>«${s}»</b><small>سنة ${XAR(P.years[r])}</small></span><button class="aarb" data-c="${r}"></button><button class="aarb f" data-f="${r}"></button></div>`).join('')}</div>
-   <div class="xkbtns"><button class="go-btn xsm" id="aargo">رتّب الأرشيف</button></div>`);
-  const draw=()=>{api.body.querySelectorAll('[data-c]').forEach(b=>{const v=uc[+b.dataset.c];b.textContent=v<0?'القائد؟':P.caps[v];b.classList.toggle('set',v>=0)});api.body.querySelectorAll('[data-f]').forEach(b=>{const v=uf[+b.dataset.f];b.textContent=v<0?'المصير؟':P.fates[v];b.classList.toggle('set',v>=0)});const a=aarAudit(P,uc,uf);$('#aaraudit').innerHTML=`تعيينات: ${XAR(a.captains)} قادة و${XAR(a.fates)} مصائر · ملاحظات أمكن اختبارها: ${XAR(a.checked)} من ${XAR(a.total)} · متعارضة: <b class="${a.bad?'bad':'good'}">${XAR(a.bad)}</b> · تكرار القادة/المصائر: ${XAR(a.dupCap)}/${XAR(a.dupFat)}`};
-  const cyc=(arr,r)=>{arr[r]=arr[r]+1>=n?-1:arr[r]+1;tone(520,.03);draw()};
-  api.body.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{if(!api.ended&&!busy)cyc(uc,+b.dataset.c)});api.body.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{if(!api.ended&&!busy)cyc(uf,+b.dataset.f)});
-  function check(){if(api.ended||busy)return;if(uc.includes(-1)||uf.includes(-1)){api.msg('أكمل كل الخانات أولًا.');return}
-    if(uc.every((v,r)=>v===P.cap[r])&&uf.every((v,r)=>v===P.fat[r])){busy=true;sfx.lvl();later(()=>aWin(api,'pz_aarch','عاد الأرشيف إلى ترتيبه.'),600);return}
-    miss++;api.wrong();const bad=P.clues.filter(c=>!aarSat(c,uc,uf)).length;if(miss>=3){busy=true;P.cap.forEach((v,r)=>{uc[r]=v;uf[r]=P.fat[r]});draw();api.over('هذا هو الترتيب الصحيح.');return}
-    api.msg(bad?`ترتيبك يخالف ${arN(bad,AN.clue)}.`:'ترتيبك يوافق الملاحظات، لكن فيه تكرار أو خطأ: راجع.')}
-  $('#aargo').onclick=check;draw();api.msg('رتّب بطاقات الأرشيف.');
-  pzHook({P,set:()=>{P.cap.forEach((v,r)=>{uc[r]=v;uf[r]=P.fat[r]});draw()},check});
-  return{hint:k=>{if(k===1)return'ابدأ بالملاحظات التي تربط سفينة بمصير مباشرة، ثم استخدم «قبل» و«بعد» لترتيب القادة حسب السنين.';const r=uc.findIndex((v,j)=>v!==P.cap[j]);if(r>=0){uc[r]=P.cap[r];draw();return`ثبّت لك قائد «${P.ships[r]}».`}const q=uf.findIndex((v,j)=>v!==P.fat[j]);if(q>=0){uf[q]=P.fat[q];draw();return`ثبّت لك مصير «${P.ships[q]}».`}return null},
-    reveal:()=>{P.cap.forEach((v,r)=>{uc[r]=v;uf[r]=P.fat[r]});draw();return'هذا الترتيب.'}}})}
+
 
 /* ================= station 2: ميناء ما وراء المد — pick the hour when every shallow is deep enough in turn ================= */
 const APT_LV=[[3,12,0,0],[3,12,0,0],[3,12,0,1],[4,12,0,1],[4,12,1,1],[4,8,1,1],[5,8,1,1],[5,6,1,1]];
@@ -5431,21 +4002,7 @@ function aptMake(lv){
 }
 /* Convert a selected departure into a per-passage forecast. Torn chart values are recovered only through the stated repeating tide cycle. */
 function aptForecast(P,start){if(!Number.isInteger(start)||start<P.w0||start>=P.w0+P.Pd)return[];return P.need.map((need,i)=>{const hour=start+i,sourceHour=P.hide<24&&hour>=P.hide?hour%P.Pd:hour,tide=P.h[sourceHour];return{i,hour,sourceHour,tide,need,ok:tide>=need,repeated:sourceHour!==hour}})}
-function runAPort(){return pzPlay('pz_aport',api=>{
-  const P=aptMake(api.lv),K=P.K;let sel=-1,miss=0,busy=false;const mx=Math.max(...P.h,...P.need)+1;
-  api.body.innerHTML=board70Sheet('aport',`${xHead(board70Image('aport','gauge'),'ميناء ما وراء المد')}<ol class="xnote"><li>السفينة تقطع كل ممر ضحل في ساعة، بالترتيب.</li><li>كل ممر يحتاج أن يكون ارتفاع المد عنده لا يقل عن الرقم المكتوب، في الساعة التي تمر فيها.</li>${P.hide<24?`<li>جدول المد تمزق بعد الساعة ${XAR(P.hide-1)}. المد يعيد نفسه كل ${arN(P.Pd,AN.hr)}.</li>`:''}<li>بوابة الميناء تُفتح من الساعة ${XAR(P.w0)} إلى الساعة ${XAR(P.w0+P.Pd-1)} فقط. مرّر جدول المد أفقيًا، ثم اختر ساعة الإبحار.</li></ol>
-   <div class="aptc ltr" id="aptc" role="group" aria-label="ساعات المد، مرر أفقيًا لاختيار ساعة الإبحار">${P.h.map((v,x)=>`<button class="aptb ${x>=P.hide?'hid':''} ${x<P.w0||x>=P.w0+P.Pd?'shut':''}" data-h="${x}"><i style="height:${x>=P.hide?100:v*100/mx}%">${x>=P.hide?'؟':XAR(v)}</i><small>${XAR(x)}</small></button>`).join('')}</div>
-   <div class="aptr">${P.need.map((v,i)=>`<span>${board70Image('aport','wave')}<b>الممر ${XAR(i+1)}</b><small>يحتاج ${XAR(v)}</small></span>`).join('')}</div>
-   <div class="aptf" id="aptf" aria-live="polite">اختر ساعة الإبحار لمعاينة مرور السفينة ممرًا بعد ممر.</div>
-   <div class="xkbtns"><button class="go-btn xsm" id="aptgo">أبحر</button></div>`);
-  const draw=()=>{api.body.querySelectorAll('[data-h]').forEach(b=>{const x=+b.dataset.h;b.classList.toggle('sel',sel>=0&&x>=sel&&x<sel+K)});$('#aptgo').textContent=sel<0?'اختر ساعة':`أبحر الساعة ${XAR(sel)}`;const box=$('#aptf');if(!box)return;if(sel<0){box.textContent='اختر ساعة الإبحار لمعاينة مرور السفينة ممرًا بعد ممر.';return}const f=aptForecast(P,sel);box.innerHTML=f.map(q=>`<div class="aptfs ${q.ok?'ok':'no'}"><b>الممر ${XAR(q.i+1)}</b><span>الساعة ${XAR(q.hour)}</span><small>المد ${XAR(q.tide)} / المطلوب ${XAR(q.need)}${q.repeated?' · من الدورة المتكررة':''}</small><strong>${q.ok?'يمر':'يتعثر'}</strong></div>`).join('')};
-  api.body.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>{if(api.ended||busy)return;const x=+b.dataset.h;if(x<P.w0||x>=P.w0+P.Pd){api.msg('البوابة مغلقة في هذه الساعة.');return}sel=x;tone(300+x*12,.05);draw()});
-  function go(){if(api.ended||busy||sel<0)return;const bad=P.need.findIndex((v,i)=>P.h[sel+i]<v);
-    if(bad<0){busy=true;sfx.lvl();api.body.querySelectorAll('.aptr span').forEach((e,i)=>later(()=>e.classList.add('ok'),i*250));later(()=>aWin(api,'pz_aport',`عبرت السفينة كل الممرات الساعة ${XAR(sel)}.`),K*250+400);return}
-    miss++;api.wrong();api.body.querySelectorAll('.aptr span')[bad].classList.add('no');later(()=>api.body.querySelectorAll('.aptr span').forEach(e=>e.classList.remove('no')),900);
-    if(miss>=3){busy=true;sel=P.t0;draw();api.over(`الساعة الصحيحة كانت ${XAR(P.t0)}.`);return}api.msg(`علقت السفينة في الممر ${XAR(bad+1)}: المد كان ${XAR(P.h[sel+bad])} فقط.`)}
-  $('#aptgo').onclick=go;draw();api.msg('اختر ساعة الإبحار.');pzHook({P,pick:x=>{sel=x;draw()},go});
-  return{hint:k=>{const i=P.need.indexOf(Math.max(...P.need));if(k===1)return`ابدأ بالممر ${XAR(i+1)}؛ هو الأكثر طلبًا للعمق ويحتاج ارتفاعًا لا يقل عن ${XAR(P.need[i])}.`;if(k===2)return`عند مرور السفينة في الممر ${XAR(i+1)}، يجب أن يكون المد ${XAR(P.h[P.t0+i])} على الأقل. ${i?`ابحث عن ساعة تسبق هذه القراءة بـ${i===1?'خطوة واحدة':i===2?'خطوتين':XAR(i)+(i<=10?' خطوات':' خطوة')}.`:'الساعة التي يبلغ فيها المد هذه القراءة هي نفسها ساعة الإبحار.'}`;return`ساعة الإبحار الصحيحة هي ${XAR(P.t0)}.`},reveal:()=>`أبحر الساعة ${XAR(P.t0)}.`}})}
+
 
 /* ================= station 3: المنارة الأخيرة — set the lens slots so the flashes match the keeper's log ================= */
 const ALT_LV=[[8,0],[8,0],[10,0],[10,2],[12,2],[12,3],[14,3],[16,4]];
@@ -5459,65 +4016,12 @@ function altMake(lv){const[S_,st]=ALT_LV[lv-1];for(let t=0;t<1600;t++){const p=[
   const disk=p.slice(),stuck=shuffle([...Array(S_).keys()]).slice(0,st);
   return{S:S_,target:p,runs:altRuns(p),disk,stuck,_requested:lv,_fallback:true}}
 const altDesc=runs=>runs.map(([v,c])=>`${v?'ضوء':'ظلام'} ${XAR(c)}`).join('، ثم ');
-function runALight(){return pzPlay('pz_alight',api=>{
-  const P=altMake(api.lv),S_=P.S,d=Array(S_).fill(0);P.stuck.forEach(i=>d[i]=P.disk[i]);let miss=0,busy=false,spin=null;
-  const art=(name,cls='')=>`<img class="${cls}" src="motion/revised/lighthouse/${name}.webp" alt="" draggable="false">`;
-  const pulse=value=>`<i class="${value?'on':''}" aria-hidden="true"></i>`;
-  api.body.innerHTML=`<section class="xsheet adventure-board lantern-board" aria-label="المنارة الأخيرة">
-    <header class="clock-head"><h3>المنارة الأخيرة</h3></header>
-    <p>طابق الوميض مع السجل. نقطة بداية الدوران حرة.</p>
-    <div class="lantern-pattern"><b>السجل</b><span class="lantern-pulses" role="img" aria-label="${altDesc(P.runs)}">${P.target.map(pulse).join('')}</span></div>
-    <div class="lantern-dial" id="altd" >
-      ${art('rim','lantern-rim')}${art('glass','lantern-glass')}<img id="altbeam" class="lantern-beam" src="motion/revised/lighthouse/light-ray.webp" alt="" draggable="false">
-      ${d.map((_,i)=>`<button type="button" data-i="${i}" style="--angle:${i*360/S_}deg" ${P.stuck.includes(i)?'disabled':''}>${art('shutter')}<span>${XAR(i+1)}</span></button>`).join('')}
-    </div>
-    <div class="lantern-pattern"><b>القرص</b><span class="lantern-pulses" id="altp"></span></div>
-    <div class="clock-step clock-actions"><button type="button" id="alttry">جرّب الدوران</button><button type="button" id="altgo">أشعل المنارة</button></div>
-  </section>`;
-  const dial=$('#altd'), buttons=[...dial.querySelectorAll('[data-i]')], track=$('#altp');
-  function draw(){
-    buttons.forEach((button,i)=>{
-      button.setAttribute('aria-pressed',String(Boolean(d[i])));
-      button.setAttribute('aria-label',`الفتحة ${XAR(i+1)}، ${d[i]?'مفتوحة':'مغلقة'}${button.disabled?'، ثابتة':''}`);
-    });
-    track.innerHTML=d.map(pulse).join('');
-    const runs=altRuns(d);
-    track.setAttribute('role','img');
-    track.setAttribute('aria-label',runs?altDesc(runs):d.every(Boolean)?'ضوء دائم':'ظلام دائم');
-  }
-  buttons.forEach((button,i)=>button.onclick=()=>{
-    if(api.ended||busy||spin||button.disabled)return;
-    d[i]^=1;tone(d[i]?700:350,.04);draw();
-  });
-  function play(){
-    if(spin)return;
-    let k=0;
-    spin=every(()=>{
-      buttons.forEach(button=>button.classList.remove('cur'));
-      if(k>=S_){
-        clearInterval(spin);spin=null;
-        dial.classList.remove('spinning','lit');
-        return;
-      }
-      dial.classList.add('spinning');
-      dial.classList.toggle('lit',Boolean(d[k]));
-      dial.style.setProperty('--scan',`${k*360/S_}deg`);
-      buttons[k].classList.add('cur');
-      if(d[k])tone(880,.12,'sine',.04);
-      k++;
-    },260);
-  }
-  function go(){if(api.ended||busy||spin)return;if(altEq(d,P.target)){busy=true;sfx.lvl();play();later(()=>aWin(api,'pz_alight','ومضت المنارة كما في السجل… وبعد لحظة، ومض شيء من خلف الأفق ردًّا عليها.'),S_*260+500);return}
-    miss++;api.wrong();if(miss>=3){busy=true;P.disk.forEach((v,i)=>d[i]=v);draw();api.over('هذا ترتيب الفتحات الصحيح.');return}api.msg('الوميض لا يطابق السجل.')}
-  $('#alttry').onclick=()=>{if(!api.ended&&!busy)play()};$('#altgo').onclick=go;draw();api.msg('افتح وأغلق فتحات القرص.');pzHook({P,state:()=>d.slice(),set:()=>{P.disk.forEach((v,i)=>d[i]=v);draw()},go});
-  return{hint:k=>{const runs=P.runs.slice().sort((a,b)=>b[1]-a[1]);if(k===1)return`عدد الفتحات المفتوحة في الحل ${XAR(P.target.reduce((s,v)=>s+v,0))}، والبداية الدائرية لا تهم.`;if(k===2)return`أطول مقطع متصل في سجل نجلاء هو ${runs[0][0]?'ضوء':'ظلام'} بطول ${XAR(runs[0][1])} فتحات.`;return runs[1]?`المقطع التالي: ${runs[1][0]?'ضوء':'ظلام'} بطول ${XAR(runs[1][1])} فتحات.`:'طابق أطول مقطع أولًا؛ يمكن تدوير القرص دون تغيير النمط.'},reveal:()=>{P.disk.forEach((v,i)=>d[i]=v);draw();return'هذا الترتيب.'}}})}
+
 
 const PZ_A1=[
- {id:'pz_aarch',maxLv:8,col:['#2D4A7A','#C8A24A'],name:'أرشيف الرحلات',lab:'Expedition archive',cat:'log',why:'شبكة استنتاج: تربط السفن بالقادة والمصائر من ملاحظات جزئية، وتستبعد الاحتمالات حتى يبقى واحد.',how:['اقرأ الملاحظات.','عيّن القائد والمصير.','رتّب الأرشيف.'],run:runAArch},
- {id:'pz_aport',maxLv:8,col:['#5F8E86','#2D4A7A'],name:'ميناء ما وراء المد',lab:'Tide window',cat:'log',why:'قراءة دورة زمنية واستكمال الجزء الناقص منها، ثم إيجاد النافذة الوحيدة التي تتحقق فيها كل الشروط بالترتيب.',how:['اقرأ جدول المد.','اختر الساعة.','أبحر.'],run:runAPort},
- {id:'pz_alight',maxLv:8,col:['#F2C553','#3A2616'],name:'المنارة الأخيرة',lab:'Lighthouse code',cat:'spa',why:'تحويل وصف نصي لنمط دوري إلى ترتيب في دائرة، مع مراعاة أن البداية غير مهمة والقيود ثابتة.',how:['اقرأ السجل.','افتح الفتحات.','أشعل المنارة.'],run:runALight}];
+ ];
 PZ_A1.forEach(g=>{Object.assign(g,{puz:1,hidden:1,noIndex:1,nocd:1,norm:m=>m});G.push(g);GM[g.id]=g});
-Object.assign(I,{pz_aarch:'<svg viewBox="0 0 48 48" fill="none" stroke="#0A0E1C" stroke-width="3"><rect x="8" y="8" width="32" height="10"/><rect x="8" y="22" width="32" height="10"/><path d="M8 38h32"/></svg>',pz_aport:'<svg viewBox="0 0 48 48" fill="none" stroke="#0A0E1C" stroke-width="3"><path d="M4 30q10-12 20 0t20 0"/><path d="M16 22l8-14 8 14z"/></svg>',pz_alight:'<svg viewBox="0 0 48 48" fill="#0A0E1C"><path d="M18 44l3-30h6l3 30z"/><path d="M14 12l10-6 10 6z"/><path d="M34 14l10-4M34 18l10 4" stroke="#0A0E1C" stroke-width="2.4"/></svg>'});
+Object.assign(I,{});
 Object.assign(ART_FN,Object.fromEntries(PZ_A1.map((g,k)=>[g.id,B=>{B.bg('#EFE2C2',.35);B.wc(B.ell(210,150,120-k*10,70),g.col[0],{a:.4});B.wc(B.rect(150,90,120,120),g.col[1],{a:.35});B.frame()}])));
 /* ================= v42: أثران — الدفعة الثانية: الساحل، غابة الجذور، صحراء الزجاج ================= */
 /* ---------- the previous expedition (بعثة الجذر): four people we never meet, known only by what they left ---------- */
@@ -5606,31 +4110,7 @@ function acuMake(lv){const[W,H,ns,lost]=ACU_LV[lv-1];for(let t=0;t<500;t++){cons
   const lands=paths.filter(q=>q.land>=0).map(q=>q.land),objs=shuffle([...Array(ACU_OBJ.length).keys()]).slice(0,lands.length),ships=shuffle(AAR_SHIP.slice()).slice(0,ns),ans=paths.map(q=>q.land<0?-2:lands.indexOf(q.land));
   return{W,H,g,rows,paths,wh,lost:!!lost,ships,objs,lands,ans,_fallback:true,_requested:lv,_layout:'straight-currents'};
 }
-function runACur(){return pzPlay('pz_acur',api=>{
-  const P=acuMake(api.lv),W=P.W,H=P.H,u=P.rows.map(()=>-1);let miss=0,busy=false;const opts=[...P.objs.keys(),...(P.lost?[-2]:[])];
-  const arrow=d=>`<span class="board70-arrow" aria-label="${['يسار','أعلى','أسفل'][d]}">${['←','↑','↓'][d]}</span>`;
-  const cargo=k=>`<span class="board70-cargo" aria-label="${ACU_OBJ[P.objs[k]][0]}">${['◒','▣','⊥','♧','♙'][P.objs[k]]}</span>`;
-  const eddy=board70Image('acur','eddy','دوامة');
-  const wreck=board70Image('acur','wreck','سفينة غارقة');
-  api.body.innerHTML=board70Sheet('acur',`${xHead(board70Image('acur','compass'),'حيث تعود الأشياء')}<p class="cargo-help">اتبع التيار، ثم اسحب الحطام من الشاطئ إلى سفينته. يمكنك اختيار القطعة ثم السفينة.</p>
-   <div class="acug ltr" style="--w:${W}">${[...Array(H)].map((_,y)=>{const li=P.lands.indexOf(y),si=P.rows.indexOf(y);return`<div class="acus">${li>=0?`<button type="button" class="cargo-piece" data-tok="${li}" aria-label="${ACU_OBJ[P.objs[li]][0]}">${cargo(li)}</button>`:''}</div>${P.g[y].map((d,x)=>`<div class="acuc">${y*W+x===P.wh?eddy:arrow(d)}</div>`).join('')}<div class="acuw">${si>=0?`<button type="button" data-s="${si}" data-slot="${si}" aria-label="${P.ships[si]}">${wreck}<em></em></button>`:''}</div>`}).join('')}</div>
-   <div class="cargo-tool">${P.lost?`<button type="button" class="cargo-piece" data-tok="-2" aria-label="لم يعد شيء">${eddy}</button>`:''}<button type="button" class="cargo-clear" id="acuClear">أفرغ السفن</button></div><div class="xkbtns"><button class="go-btn xsm" id="acugo">طابق</button></div>`);
-  const draw=()=>P.rows.forEach((_,i)=>{const v=u[i],e=api.body.querySelector(`[data-s="${i}"] em`);e.innerHTML=v===-1?'؟':v===-2?eddy:cargo(v);e.parentElement.setAttribute('aria-label',`${P.ships[i]}: ${v===-1?'فارغة':v===-2?'لم يعد شيء':ACU_OBJ[P.objs[v]][0]}`)});
-  const kit=MK.attach(api.body,{
-    canDrag:()=>!api.ended&&!busy,
-    drop(token,slot){
-      if(api.ended||busy||slot==null||!opts.includes(+token))return;
-      u[+slot]=+token;tone(440,.04);draw();
-    }
-  });
-  $('#acuClear').onclick=()=>{
-    if(api.ended||busy)return;
-    u.fill(-1);kit.clear();draw();
-  };
-  function check(){if(api.ended||busy)return;if(u.includes(-1)){api.msg('اختر لكل سفينة.');return}if(u.every((v,i)=>v===P.ans[i])){busy=true;sfx.lvl();later(()=>aWin(api,'pz_acur','عرفت من أي سفينة عاد كل شيء.'),500);return}
-    miss++;api.wrong();const n=u.filter((v,i)=>v!==P.ans[i]).length;if(miss>=3){busy=true;P.ans.forEach((v,i)=>u[i]=v);draw();api.over('هذه المطابقة الصحيحة.');return}api.msg(`${arN(n,AN.ship||['سفينة واحدة','سفينتان','سفن','سفينة'])} غير صحيحة.`)}
-  $('#acugo').onclick=check;draw();api.msg('تتبع التيارات.');pzHook({P,set:()=>{P.ans.forEach((v,i)=>u[i]=v);draw()},check});
-  return{hint:k=>{if(k===1)return'ابدأ من كل سفينة واتبع الأسهم بإصبعك خانة خانة حتى تصل إلى الشاطئ.';const i=u.findIndex((v,j)=>v!==P.ans[j]);if(i<0)return null;u[i]=P.ans[i];draw();return`ثبّت لك سفينة «${P.ships[i]}».`},reveal:()=>{P.ans.forEach((v,i)=>u[i]=v);draw();return'هذه المطابقة.'}}})}
+
 Object.assign(AN,{ship:['سفينة واحدة','سفينتان','سفن','سفينة']});
 
 /* ================= coast 2: أغنية الأصداف — assemble overlapping fragments of a song that reads the same both ways ================= */
@@ -5650,29 +4130,7 @@ function ashMake(lv){const[L,miss]=ASH_LV[lv-1],F=(L-1)/2;for(let t=0;t<600;t++)
   const mel=witness.concat(witness.slice(0,-1).reverse()),fr=[...Array(F)].map((_,j)=>mel.slice(2*j,2*j+3)),mi=miss?1:-1,pres=[...Array(F).keys()].filter(j=>j!==mi);
   return{L,F,mel,fr,mi,order:shuffle(pres.slice()),_fallback:true,_requested:lv,_layout:'unique-palindrome-witness'};
 }
-function runAShell(){return pzPlay('pz_ashell',api=>{
-  const P=ashMake(api.lv),F=P.F,slot=Array(F).fill(-1);let sel=-1,note=-1,miss=0,busy=false;
-  const staff=ns=>board70Staff(ns,{width:ns.length*20,height:40,lines:[8,16,24,32],notes:ns.map((v,i)=>[i*20+10,v<0?25:36-v*4.5,v]),kind:'shell-staff'});
-  const playN=ns=>ns.forEach((v,i)=>v>=0&&tone(ashF(v),.3,'sine',.05,i*.32));
-  api.body.innerHTML=board70Sheet('ashell',`${xHead(board70Image('ashell','shell'),'أغنية الأصداف')}<ol class="xnote"><li>كل صدفة تحفظ ثلاث نغمات. رتّبها بحيث تبدأ كل صدفة بآخر نغمة في التي قبلها.</li><li>الأغنية القديمة تُقرأ من أولها ومن آخرها بالشكل نفسه.</li>${P.mi>=0?'<li>صدفة واحدة مكسورة ضاعت؛ استنتج نغمتها الوسطى.</li>':''}<li>اضغط الصدفة لتسمعها وتختارها، ثم اضغط مكانها.</li></ol>
-   <div class="ashs" id="ashs">${[...Array(F)].map((_,j)=>`<button class="ashsl ${j===P.mi?'miss':''}" data-sl="${j}"></button>`).join('')}</div>
-   ${P.mi>=0?`<div class="ashn">النغمة الوسطى للصدفة المكسورة: ${[...Array(7)].map((_,v)=>`<button data-n="${v}">${staff([v],22)}</button>`).join('')}</div>`:''}
-   <div class="asht" id="asht">${P.order.map(j=>`<button class="ashc" data-f="${j}">${staff(P.fr[j])}</button>`).join('')}</div>
-   <div class="xkbtns"><button class="go-btn xsm alt2" id="ashpl">اسمع ترتيبك</button><button class="go-btn xsm" id="ashgo">أكمل الأغنية</button></div>`);
-  const draw=()=>{api.body.querySelectorAll('[data-sl]').forEach(b=>{const j=+b.dataset.sl;if(j===P.mi){b.innerHTML=staff([P.fr[j-1]?-1:-1,note,-1],60);return}b.innerHTML=slot[j]<0?'<small>فارغ</small>':staff(P.fr[slot[j]])});
-    api.body.querySelectorAll('[data-f]').forEach(b=>{const j=+b.dataset.f;b.classList.toggle('used',slot.includes(j));b.classList.toggle('sel',sel===j)});api.body.querySelectorAll('[data-n]').forEach(b=>b.classList.toggle('on',+b.dataset.n===note))};
-  api.body.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{if(api.ended||busy)return;const j=+b.dataset.f;playN(P.fr[j]);if(slot.includes(j)){slot[slot.indexOf(j)]=-1;sel=-1}else sel=sel===j?-1:j;draw()});
-  api.body.querySelectorAll('[data-sl]').forEach(b=>b.onclick=()=>{if(api.ended||busy)return;const s=+b.dataset.sl;if(s===P.mi)return;if(sel>=0){slot[s]=sel;sel=-1}else if(slot[s]>=0){playN(P.fr[slot[s]]);slot[s]=-1}draw()});
-  api.body.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{if(api.ended||busy)return;note=+b.dataset.n;tone(ashF(note),.3);draw()});
-  const built=()=>{const m=Array(P.L).fill(-1);slot.forEach((f,j)=>{if(f>=0)P.fr[f].forEach((v,q)=>m[2*j+q]=v)});if(P.mi>=0&&note>=0)m[2*P.mi+1]=note;return m};
-  $('#ashpl').onclick=()=>playN(built());
-  function check(){if(api.ended||busy)return;if(slot.some((v,j)=>j!==P.mi&&v<0)||(P.mi>=0&&note<0)){api.msg('أكمل كل الأماكن.');return}const m=built();if(P.mi>=0){m[2*P.mi]=P.fr[slot[P.mi-1]][2];m[2*P.mi+2]=P.fr[slot[P.mi+1]][0]}
-    if(m.every((v,i)=>v===P.mel[i])){busy=true;sfx.lvl();playN(P.mel);later(()=>aWin(api,'pz_ashell','اكتملت الأغنية، وعزفتها الأصداف كلها معًا.'),P.L*320+300);return}
-    miss++;api.wrong();if(miss>=3){busy=true;[...Array(F).keys()].forEach(j=>{if(j!==P.mi)slot[j]=j});note=P.mi>=0?P.mel[2*P.mi+1]:-1;draw();api.over('هذه الأغنية كاملة.');return}api.msg('اللحن ما يتصل أو ما يُقرأ من الجهتين بالشكل نفسه.')}
-  $('#ashgo').onclick=check;draw();api.msg('رتّب الأصداف.');
-  pzHook({P,set:()=>{[...Array(F).keys()].forEach(j=>{if(j!==P.mi)slot[j]=j});if(P.mi>=0)note=P.mel[2*P.mi+1];draw()},check});
-  return{hint:k=>{if(k===1)return'أول نغمة في الأغنية هي آخر نغمة فيها. ابحث عن صدفتين: واحدة تبدأ بنغمة وأخرى تنتهي بها.';const j=[...Array(F).keys()].find(q=>q!==P.mi&&slot[q]!==q);if(j==null)return P.mi>=0?`النغمة الضائعة تساوي النغمة رقم ${XAR(P.L-2*P.mi-1)} في الأغنية.`:null;slot.forEach((v,q)=>{if(v===j)slot[q]=-1});slot[j]=j;draw();return'وضعت لك صدفة في مكانها.'},
-    reveal:()=>{[...Array(F).keys()].forEach(j=>{if(j!==P.mi)slot[j]=j});if(P.mi>=0)note=P.mel[2*P.mi+1];draw();return'هذه الأغنية.'}}})}
+
 
 /* ================= forest 1: ممرات راعي الجذور — cross rows of roots that shift by fixed amounts ================= */
 const ARO_LV=[[6,3,[1,-1]],[6,4,[1,-1]],[7,4,[1,-1,0]],[7,5,[1,-1,0,2]],[8,5,[1,-1,2,-2]],[8,6,[1,-1,2,-2,0]],[8,6,[1,-1,2,-2]],[9,7,[1,-1,2,-2,0]]];
@@ -5684,60 +4142,7 @@ function artSolve(P,r0=P.H,c0=P.c0,t0=0){const W=P.W,key=(r,c,t)=>(r*W+c)*W+t%W,
 function artPreview(P,r,c,t,a){const d={u:[-1,0],l:[0,-1],r:[0,1],w:[0,0]}[a];if(!d)return{valid:false,reason:'unknown'};const nr=r+d[0],nc0=c+d[1];if(nc0<0||nc0>=P.W)return{valid:false,reason:'edge',from:[r,c],action:a};if(nr<0)return{valid:true,complete:true,from:[r,c],to:[nr,nc0],turns:t+1,carried:0};if(!artPass(P,nr,nc0,t))return{valid:false,reason:'no-root',from:[r,c],to:[nr,nc0],turns:t};const carried=nr<P.H?P.sp[nr]:0,nc=nc0+carried;if(nc<0||nc>=P.W)return{valid:true,complete:false,safe:false,reason:'carried-off',from:[r,c],before:[nr,nc0],to:[nr,nc],carried,turns:t+1};return{valid:true,complete:false,safe:true,reason:'safe',from:[r,c],before:[nr,nc0],to:[nr,nc],carried,turns:t+1}}
 function artMake(lv){const[W,H,sps]=ARO_LV[lv-1];let best=null;for(let t=0;t<400;t++){const pat=[...Array(H)].map(()=>{let p;do p=[...Array(W)].map(()=>Math.random()<.45?1:0);while(p.reduce((s,v)=>s+v,0)<2||p.every(v=>v));return p});
   const sp=[...Array(H)].map(()=>pick(sps));const P={W,H,pat,sp,c0:Math.floor(W/2)};const s=artSolve(P);if(!s)continue;P.sol=s;P.min=s.length;const need=H+1+(lv>=3?1:0)+(lv>=6?1:0);if(P.min>=need)return P;if(!best||P.min>best.min)best=P}return best||artMake(Math.max(1,lv-1))}
-function runARoot(){return pzPlay('pz_aroot',api=>{
-  const P=artMake(api.lv),W=P.W,H=P.H,lim=P.min+4;let r=H,c=P.c0,t=0,mv=0,falls=0,busy=false;
-  const art=(name,cls='')=>`<img class="${cls}" src="motion/revised/roots/${name}.webp" alt="" draggable="false">`;
-  const actions=[['l','يسار','←'],['u','أعلى','↑'],['w','انتظار','•'],['r','يمين','→']];
-  const field=(y,x)=>`<span class="roots-cell" data-cell="${y}:${x}">${y>=0&&y<H?art('root','roots-wood'):''}</span>`;
-  api.body.innerHTML=`<section class="xsheet adventure-board roots-board" aria-label="ممرات راعي الجذور">
-    <header class="clock-head"><h3>ممرات راعي الجذور</h3><b id="artm"></b></header>
-    <p>الجذور تتحرك بعد كل خطوة. عاين أين ستحملك.</p>
-    <div class="roots-field ltr" id="artw" style="--cols:${W};--rows:${H+2}">
-      ${Array.from({length:H+2},(_,row)=>{
-        const y=row-1;
-        return `<div class="roots-row${y===-1||y===H?' bank':''}"><span class="roots-flow">${y<0?'★':y===H?'•':P.sp[y]===0?'—':(P.sp[y]>0?'→':'←').repeat(Math.abs(P.sp[y]))}</span>
-          ${Array.from({length:W},(_,x)=>field(y,x)).join('')}</div>`;
-      }).join('')}
-      ${art('player','roots-player')}${art('player','roots-player roots-preview-player')}
-    </div>
-    <div class="clock-step ltr roots-actions" id="artpeek" role="group" aria-label="عاين اتجاه الحركة">${actions.map(([a,name,arrow])=>`<button data-a="${a}" type="button" aria-label="${name}" aria-pressed="false">${arrow}</button>`).join('')}</div>
-    <button type="button" id="artexec" class="roots-exec" disabled>نفّذ الخطوة</button>
-    <p id="artpreview" role="status">اختر اتجاهًا لمعاينة الخطوة.</p>
-  </section>`;
-  const map=$('#artw'), cells=[...map.querySelectorAll('.roots-cell')], commit=$('#artexec');
-  const [player,ghost]=map.querySelectorAll('.roots-player');
-  const keys=[...api.body.querySelectorAll('[data-a]')], status=$('#artpreview');
-  let planned=null;
-  function place(piece,y,x){
-    piece.style.setProperty('--y',y+1);
-    piece.style.setProperty('--x',x+1);
-  }
-  function draw(){
-    place(player,r,c);
-    const q=planned==null?null:artPreview(P,r,c,t,planned);
-    const shown=q?.valid&&q.reason!=='carried-off';
-    map.classList.toggle('preview',!!shown);
-    if(shown)place(ghost,...q.to);
-    cells.forEach(cell=>{
-      const [y,x]=cell.dataset.cell.split(':').map(Number);
-      cell.classList.toggle('on',y<0||y===H||artPass(P,y,x,t));
-      cell.classList.toggle('destination',!!shown&&y===q.to[0]&&x===q.to[1]);
-      cell.classList.toggle('danger',q?.reason==='carried-off'&&y===q.before[0]&&x===q.before[1]);
-    });
-    keys.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.a===planned)));
-    commit.disabled=busy||!q?.valid;
-    status.textContent=!q?'اختر اتجاهًا لمعاينة الخطوة.':q.complete?'تصل إلى الضفة العليا.':q.reason==='no-root'?'لا يوجد جذر في الخانة التالية.':q.reason==='edge'?'خارج الحافة.':q.reason==='carried-off'?'سيحملك الجذر خارج الحافة.':q.carried?'سيحملك الجذر إلى الخانة المضيئة.':'تصل إلى الخانة المضيئة.';
-    $('#artm').textContent=`${XAR(mv)} / ${XAR(lim)}`;
-  }
-  function preview(a){if(!api.ended&&!busy){planned=a;draw()}}
-  commit.onclick=()=>{if(!commit.disabled)act(planned)};
-  function act(a){if(api.ended||busy)return;planned=null;const d={u:[-1,0],l:[0,-1],r:[0,1],w:[0,0]}[a];let nr=r+d[0],nc=c+d[1];if(nc<0||nc>=W){tone(140,.06);return}
-    if(nr<0){r=nr;c=nc;mv++;busy=true;sfx.lvl();draw();later(()=>aWin(api,'pz_aroot',`عبرت الغابة في ${arN(mv,AN.mv)}${mv===P.min?'، أقصر طريق!':'.'}`),400);return}
-    if(!artPass(P,nr,nc,t)){tone(140,.06);api.msg('ما فيه جذر هناك الآن.');return}mv++;t++;if(nr<H)nc+=P.sp[nr];r=nr;
-    if(nc<0||nc>=W){falls++;api.wrong();tone(120,.3);r=H;c=P.c0;draw();if(falls>=3){busy=true;api.over('سقطت من حافة الجذور ثلاث مرات.');return}api.msg('حملك الجذر خارج الحافة! رجعت إلى الضفة.')}else{c=nc;tone(300+(H-r)*40,.05);draw()}
-    if(!busy&&mv>=lim)api.over(`انتهت الخطوات. أقصر طريق كان ${arN(P.min,AN.mv)}.`)}
-  api.body.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>preview(b.dataset.a));keyH=e=>{const m={ArrowUp:'u',ArrowLeft:'l',ArrowRight:'r',' ':'w'}[e.key];if(m&&e.key!==' '){e.preventDefault();preview(m)}};draw();api.msg('اعبر الجذور.');
-  pzHook({P,act,state:()=>({r,c,t,mv})});return{hint:k=>{if(k===1)return'الانتظار خطوة مفيدة أحيانًا: الصف الذي فوقك سيأتي بجذر إليك.';const s=artSolve(P,r,c,t);if(!s)return'ما فيه طريق من هنا.';return k===2?`يكفيك ${arN(s.length,AN.mv)} من مكانك.`:`الخطوة الجاية: ${{u:'للأعلى',l:'لليسار',r:'لليمين',w:'انتظر'}[s[0]]}.`},reveal:()=>`الطريق: ${P.sol.map(a=>({u:'أعلى',l:'يسار',r:'يمين',w:'انتظر'})[a]).join('، ')}.`}})}
+
 
 /* ================= forest 2: شجرة الأسماء — cross-date camp beams against the great tree's rings ================= */
 const ARG_LV=[[24,2,7,0],[24,2,6,0],[30,3,6,0],[30,3,6,0],[36,3,6,1],[36,4,5,1],[40,4,5,1],[40,4,5,1]];
@@ -5747,60 +4152,7 @@ function argMake(lv){const[N,K,Ls,dmg]=ARG_LV[lv-1],y0=400-N;for(let t=0;t<400;t
   if(fail)continue;return{N,K,Ls,y0,m,S}}return argMake(Math.max(1,lv-1))}
 function argScore(P,k,end){const s=P.S[k].s,start=end-P.Ls+1;if(start<0||end>=P.N)return{matched:0,total:s.filter(v=>v!==0).length,valid:false};let matched=0,total=0;for(let i=0;i<s.length;i++){if(!s[i])continue;total++;if(s[i]===P.m[start+i])matched++}return{matched,total,valid:matched===total}}
 function argCandidates(P,k){const out=[];for(let end=P.Ls-1;end<P.N;end++)if(argScore(P,k,end).valid)out.push(end);return out}
-function runARing(){return pzPlay('pz_aring',api=>{
-  const P=argMake(api.lv),u=P.S.map(()=>P.Ls-1+Math.floor((P.N-P.Ls)/2));
-  let sel=0,miss=0,busy=false;
-  const nm=['كوخ يعقوب','كوخ سلمى','كوخ حمدان','كوخ عيسى'];
-  const art=name=>`<img src="motion/revised/rings/${name}.webp" alt="" draggable="false">`;
-  const bar=v=>`<i class="ring-bar${v?'':' damaged'}" style="--height:${v*22}%"></i>`;
-  api.body.innerHTML=`<section class="xsheet adventure-board ring-board" aria-label="ورشة شجرة الأسماء">
-    <header class="ring-head"><div><h3>شجرة الأسماء</h3><p>حرّك الخشبة حتى تتطابق حلقاتها مع الشجرة.</p></div>${art('log')}</header>
-    <div class="ring-bench" style="--years:${P.N}">
-      <div class="ring-ruler"><span>${XAR(P.y0)}</span><b>حلقات الشجرة</b><span>${XAR(P.y0+P.N-1)}</span></div>
-      <div class="ring-track ring-reference" id="argmb" aria-hidden="true">${P.m.map(bar).join('')}<span class="ring-window"></span></div>
-      <div class="ring-track ring-sample" id="argsample" aria-hidden="true"></div>
-      <div class="ring-position">
-        <button type="button" data-step="-1" aria-label="سنة أقدم">←</button>
-        <input type="range" id="argslide" min="${P.Ls-1}" max="${P.N-1}" step="1" aria-label="حرّك الخشبة بين السنوات">
-        <button type="button" data-step="1" aria-label="سنة أحدث">→</button>
-      </div>
-    </div>
-    ${P.S.some(x=>x.s.includes(0))?'<p class="ring-note">العلامة المتقطعة حلقة تالفة. تطابق أي سنة.</p>':''}
-    <div class="ring-woodpile">${P.S.map((s,k)=>`<button class="ring-wood" type="button" data-wood="${k}" aria-pressed="false">${art('beam')}<span><b>${nm[k]}</b><small id="argscore${k}"></small></span></button>`).join('')}</div>
-    <button type="button" class="ring-check" id="arggo">ثبّت التواريخ</button>
-  </section>`;
-  const board=api.body.querySelector('.ring-board'), track=$('#argmb'), sample=$('#argsample'), slider=$('#argslide');
-  const windowMarker=track.querySelector('.ring-window'), wood=[...board.querySelectorAll('[data-wood]')];
-  const [older,newer]=board.querySelectorAll('[data-step]');
-  const shift=(value)=>{
-    if(api.ended||busy)return;
-    u[sel]=clamp(value,P.Ls-1,P.N-1);
-    draw();
-  };
-  function draw(){
-    const start=u[sel]-P.Ls+1;
-    windowMarker.style.left=`${start*100/P.N}%`;
-    windowMarker.style.width=`${P.Ls*100/P.N}%`;
-    sample.innerHTML=P.S[sel].s.map((v,i)=>`<span class="${!v?'unknown':v===P.m[start+i]?'match':'mismatch'}" style="grid-column:${start+i+1}">${bar(v)}</span>`).join('');
-    slider.value=u[sel];
-    slider.setAttribute('aria-valuetext',`سنة ${XAR(P.y0+u[sel])}`);
-    older.disabled=u[sel]===P.Ls-1;
-    newer.disabled=u[sel]===P.N-1;
-    wood.forEach((button,k)=>{
-      const score=argScore(P,k,u[k]);
-      button.setAttribute('aria-pressed',String(k===sel));
-      button.classList.toggle('aligned',score.valid);
-      $('#argscore'+k).textContent=`${XAR(P.y0+u[k])} · ${XAR(score.matched)}/${XAR(score.total)}`;
-    });
-  }
-  wood.forEach((b,k)=>b.onclick=()=>{if(!api.ended&&!busy){sel=k;draw()}});
-  slider.oninput=()=>shift(Number(slider.value));
-  older.onclick=()=>shift(u[sel]-1);
-  newer.onclick=()=>shift(u[sel]+1);
-  function check(){if(api.ended||busy)return;if(P.S.every((s,k)=>u[k]===s.end)){busy=true;sfx.lvl();const o=P.S.map((s,k)=>[s.end,k]).sort((a,b)=>a[0]-b[0]);later(()=>aWin(api,'pz_aring',`أقدم خشبة: ${nm[o[0][1]]} سنة ${XAR(P.y0+o[0][0])}، وآخرها ${nm[o[o.length-1][1]]} سنة ${XAR(P.y0+o[o.length-1][0])}.`),500);return}
-    miss++;api.wrong();const n=P.S.filter((s,k)=>u[k]!==s.end).length;if(miss>=3){busy=true;P.S.forEach((s,k)=>u[k]=s.end);draw();api.over('هذه التواريخ الصحيحة.');return}api.msg(`${arN(n,AN.beam)} في غير مكانها.`)}
-  $('#arggo').onclick=check;draw();api.msg('طابق حلقات الأخشاب.');pzHook({P,positions:()=>u.slice(),set:()=>{P.S.forEach((s,k)=>u[k]=s.end);draw()},check});
-  return{hint:k=>{if(k===1)return'ابحث في الشريط الطويل عن أبرز ما في الخشبة: سنتان ممطرتان متتاليتان، أو سنة جافة جدًا بين ممطرتين.';const q=P.S.findIndex((s,j)=>u[j]!==s.end);if(q<0)return'اكتملت محاذاة الأخشاب. اضغط «ثبّت التواريخ» للتحقق من النتيجة.';u[q]=P.S[q].end;sel=q;draw();return`ثبّت لك ${nm[q]}.`},reveal:()=>{P.S.forEach((s,k)=>u[k]=s.end);draw();return'هذه التواريخ.'}}})}
+
 Object.assign(AN,{beam:['خشبة واحدة','خشبتان','أخشاب','خشبة']});
 
 /* ================= desert 1: ساعة الظل — find the one cell the shadows agree on ================= */
@@ -5811,70 +4163,20 @@ function asdMake(lv){const[n,np,nh,prev]=ASD_LV[lv-1];for(let t=0;t<600;t++){con
   const hs=shuffle([0,1,2,3,4]).slice(0,nh).sort((a,b)=>a-b),want=hs.map((_,i)=>nh===3&&i===1?0:1);const sh=hs.map(h=>asdShade(P,h));const isP=k=>pil.some(p=>p[1]*n+p[0]===k);
   const cells=[...Array(n*n).keys()].filter(k=>!isP(k)&&hs.every((_,i)=>sh[i].has(k)===!!want[i]));if(cells.length!==1)continue;Object.assign(P,{hs,want,ans:cells[0]});return P}return asdMake(Math.max(1,lv-1))}
 function asdCandidateCells(P,hours){if(!hours.length)return[];const shadows=hours.map(h=>asdShade(P,h));return[...Array(P.n*P.n).keys()].filter(k=>!P.pil.some(([x,y])=>y*P.n+x===k)&&hours.every(h=>{const i=P.hs.indexOf(h);if(i<0)return true;return shadows[hours.indexOf(h)].has(k)===!!P.want[i]}))}
-function runAShade(){return pzPlay('pz_ashade',api=>{
-  const P=asdMake(api.lv),n=P.n;let sel=-1,miss=0,busy=false;const chosen=new Set();
-  const art=name=>`<img src="motion/revised/shade/${name}.webp" alt="" draggable="false">`;
-  const directions=['←','←','↑','→','→'];
-  const hourChip=(h,i)=>{
-    const label=`${XAR(ASD_H[h].h)} · ${P.want[i]?'ظل':'شمس'}`;
-    return P.prev?`<button type="button" data-h="${h}" aria-pressed="false">${label} <i aria-hidden="true">${directions[h]}</i></button>`:
-      `<span>${label} <i aria-hidden="true">${directions[h]}</i></span>`;
-  };
-  api.body.innerHTML=`<section class="xsheet adventure-board shade-board" aria-label="مرصد ساعة الظل">
-    <header class="shade-head"><div><h3>ساعة الظل</h3><p>اختر الخانة التي تحقق شروط الساعات.</p></div>${art('sun')}</header>
-    <div class="shade-hours" role="group" aria-label="ساعات اللغز">${P.hs.map(hourChip).join('')}</div>
-    <div class="shade-field ltr" id="asdg" style="--n:${n}" role="group" aria-label="خريطة الأعمدة">
-      ${Array.from({length:n*n},(_,k)=>{
-        const p=P.pil.find(q=>q[1]*n+q[0]===k);
-        const label=`صف ${XAR(Math.floor(k/n)+1)}، عمود ${XAR(k%n+1)}`;
-        return `<button type="button" data-k="${k}" class="${p?'pil':''}" aria-label="${label}${p?'، ارتفاع العمود '+XAR(p[2]):''}" ${p?'disabled':'aria-pressed="false"'}>${p?art('pillar')+`<b>${XAR(p[2])}</b>`:'<i aria-hidden="true"></i>'}</button>`;
-      }).join('')}
-    </div>
-    <div class="shade-controls">${P.prev?'<button id="asdclear" type="button">امسح التراكب</button>':''}<small id="asdc" role="status"></small></div>
-    <button type="button" class="shade-dig" id="asdgo" disabled>احفر هنا</button>
-    <details><summary>كيف يتحرك الظل؟</summary><p>الساعة ٨ يسارًا بطول ضعف العمود، ١٠ يسارًا بطوله، ١٢ للأعلى بنصفه تقريبًا (خانـة واحدة على الأقل)، ١٤ يمينًا بطوله، ١٦ يمينًا بضعفه.</p></details>
-  </section>`;
-  const draw=()=>{const shadowUnion=new Set();chosen.forEach(h=>asdShade(P,h).forEach(k=>shadowUnion.add(k)));const candidates=asdCandidateCells(P,[...chosen]);$('#asdgo').disabled=sel<0||busy;api.body.querySelectorAll('[data-k]').forEach(b=>{const k=+b.dataset.k;b.classList.toggle('sh',shadowUnion.has(k));b.classList.toggle('candidate',chosen.size>0&&candidates.includes(k));b.classList.toggle('excluded',chosen.size>0&&!candidates.includes(k));b.classList.toggle('sel',k===sel);if(!b.disabled)b.setAttribute('aria-pressed',String(k===sel))});api.body.querySelectorAll('[data-h]').forEach(b=>{const on=chosen.has(+b.dataset.h);b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))});$('#asdc').textContent=!P.prev?'في هذا المستوى احسب الظلال ذهنيًا؛ أدوات عرض الساعات غير متاحة.':chosen.size?`بعد ${XAR(chosen.size)} ساعة، بقي ${XAR(candidates.length)} مرشحًا.`:'اختر ساعة أو أكثر لبدء تقاطع الظلال.'};
-  api.body.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{if(api.ended||busy||b.classList.contains('pil'))return;sel=+b.dataset.k;tone(500,.03);draw()});
-  api.body.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>{if(api.ended||busy)return;const h=+b.dataset.h;chosen.has(h)?chosen.delete(h):chosen.add(h);tone(300+h*60,.05);draw()});
-  const clearHours=$('#asdclear');if(clearHours)clearHours.onclick=()=>{if(api.ended||busy)return;chosen.clear();sel=-1;draw()};
-  function check(){if(api.ended||busy||sel<0)return;if(sel===P.ans){busy=true;$('#asdgo').disabled=true;$('#asdg').classList.add('found');sfx.lvl();later(()=>aWin(api,'pz_ashade','انفتح الرمل عن درج قديم ينزل تحت الزجاج.'),500);return}
-    miss++;api.wrong();if(miss>=3){busy=true;sel=P.ans;draw();api.over('المدخل كان هنا.');return}api.msg(chosen.size?`هذه الخانة لا تحقق كل الساعات المختارة. بقي ${XAR(asdCandidateCells(P,[...chosen]).length)} مرشحًا.`:'رمل فقط. اختر ساعات وقارن الظلال.');}
-  $('#asdgo').onclick=check;draw();api.msg('اختر ساعات متعددة ثم حدّد الخانة.');pzHook({P,selected:()=>sel,pick:k=>{sel=k;draw()},toggleHour:h=>{chosen.has(h)?chosen.delete(h):chosen.add(h);draw()},check});
-  return{hint:k=>{if(k===1)return'ارسم ظل الساعة الأولى، ثم احذف منها كل خانة لا توافق الساعات الأخرى.';const x=P.ans%n,y=(P.ans/n)|0;if(k===2)return`المدخل في ${y<n/2?'النصف العلوي':'النصف السفلي'} من الخريطة.`;return`المدخل في الصف ${XAR(y+1)} والعمود ${XAR(x+1)}.`},reveal:()=>{sel=P.ans;draw();return'هنا المدخل.'}}})}
+
 const ASW_LV=[[4,4,1],[4,4,1],[4,5,2],[5,5,2],[5,5,2],[5,6,2],[6,6,2],[6,6,3]];
 function aswMake(lv){const[R,C,mp]=ASW_LV[lv-1];for(let t=0;t<400;t++){const rp=[...Array(R)].map(()=>rnd(mp+1)),cp=[...Array(C)].map(()=>rnd(mp+1)),v=[],ty=[];
   for(let i=0;i<R;i++)for(let j=0;j<C;j++){const s=rp[i]+cp[j],r=Math.random();if(s>=1&&r<.3){ty.push(1);v.push(Math.max(1,s-(Math.random()<.4?1:0)))}else if(r<.52){ty.push(2);v.push(s+1+(Math.random()<.3?1:0))}else{ty.push(0);v.push(rnd(2*mp+2))}}
   if(ty.filter(x=>x===1).length<2||ty.filter(x=>x===2).length<2)continue;const ok=(a,b)=>v.every((x,k)=>{const s=x-a[(k/C)|0]-b[k%C];return ty[k]===1?s<=0:ty[k]===2?s>=1:true});
   if(ok(rp.map(()=>mp),cp.map(()=>mp))||ok(rp.map(()=>0),cp.map(()=>0)))continue;return{R,C,mp,v,ty,rp,cp}}return aswMake(Math.max(1,lv-1))}
 function aswAudit(P,rp,cp){let revealed=0,gold=0,broken=0,mission=0;for(let k=0;k<P.v.length;k++){const row=(k/P.C)|0,col=k%P.C,left=Math.max(0,P.v[k]-rp[row]-cp[col]);if(P.ty[k]===1){gold++;if(left===0)revealed++}else if(P.ty[k]===2){mission++;if(left<1)broken++}}const rowOver=rp.filter(v=>v>P.mp).length,colOver=cp.filter(v=>v>P.mp).length;return{revealed,gold,broken,mission,rowOver,colOver,ok:revealed===gold&&broken===0&&rowOver===0&&colOver===0}}
-function runASwarm(){return pzPlay('pz_aswarm',api=>{
-  const P=aswMake(api.lv),R=P.R,C=P.C,rp=Array(R).fill(0),cp=Array(C).fill(0);let miss=0,busy=false;
-  const ok=()=>P.v.every((x,k)=>{const s=x-rp[(k/C)|0]-cp[k%C];return P.ty[k]===1?s<=0:P.ty[k]===2?s>=1:true});
-  const dots=n=>[...Array(n)].map(()=>'<i></i>').join('');
-  api.body.innerHTML=board70Sheet('aswarm',`${xHead(board70Image('aswarm','moth'),'سرب البياض')}<ol class="xnote"><li>كل مرور للسرب على صف أو عمود يمحو طبقة واحدة من كل خانة فيه.</li><li>اكشف كل النقوش الذهبية القديمة (أوصلها إلى صفر طبقات)، ولا تمحُ علامات البعثة الحمراء كلها (أبقِ لها طبقة واحدة على الأقل).</li><li>كل صف أو عمود يتحمل ${arN(P.mp,AN.pass)} على الأكثر.</li></ol>
-   <div id="aswdiag" aria-live="polite" style="margin:8px 0;padding:10px;border:1px solid #9B2B1F55;border-radius:12px;font-size:.9em">اختر مرات المرور لمعاينة أثرها على النقوش والآثار.</div><div class="aswg ltr" style="--c:${C}" id="aswg"></div><div class="xkbtns"><button class="go-btn xsm alt2" id="aswz">صفّر</button><button class="go-btn xsm" id="aswgo">أطلق السرب</button></div>`);
-  const draw=()=>{let h='<span></span>'+cp.map((p,j)=>`<button class="aswh" data-c="${j}">${dots(p)}<small>${XAR(p)}</small></button>`).join('');
-    for(let i=0;i<R;i++){h+=`<button class="aswh" data-r="${i}">${dots(rp[i])}<small>${XAR(rp[i])}</small></button>`;for(let j=0;j<C;j++){const k=i*C+j,s=Math.max(0,P.v[k]-rp[i]-cp[j]),ty=P.ty[k];h+=`<div class="aswc t${ty} ${ty===1&&s===0?'rev':''} ${ty===2&&s===0?'gone':''}"><em>${'<b></b>'.repeat(s)}</em>${ty===1?`<u>${board70Image('aswarm','gold-stamp','نقش ذهبي')}</u>`:ty===2?`<u>${board70Image('aswarm','red-stamp','علامة البعثة')}</u>`:''}</div>`}}
-    $('#aswg').innerHTML=h;api.body.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>cyc(rp,+b.dataset.r));api.body.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>cyc(cp,+b.dataset.c));const a=aswAudit(P,rp,cp),diag=$('#aswdiag');diag.innerHTML=`النقوش المكشوفة: <b>${XAR(a.revealed)}/${XAR(a.gold)}</b> · علامات البعثة المحفوظة: <b>${XAR(a.mission-a.broken)}/${XAR(a.mission)}</b><br>${a.broken?`علامات ستُمحى: ${XAR(a.broken)}. `:''}${a.rowOver||a.colOver?`تجاوزات حد المرور: ${XAR(a.rowOver+a.colOver)}. `:''}${a.ok?'كل الشروط متحققة؛ يمكنك إطلاق السرب.':'عدّل التوزيع قبل إطلاق السرب.'}`};
-  function cyc(a,i){if(api.ended||busy)return;a[i]=a[i]>=P.mp?0:a[i]+1;tone(600-a[i]*100,.05);draw()}
-  function check(){if(api.ended||busy)return;if(aswAudit(P,rp,cp).ok){busy=true;sfx.lvl();later(()=>aWin(api,'pz_aswarm','ظهرت النقوش القديمة، وبقيت آثار البعثة.'),500);return}
-    miss++;api.wrong();if(miss>=3){busy=true;P.rp.forEach((v,i)=>rp[i]=v);P.cp.forEach((v,j)=>cp[j]=v);draw();api.over('هذا توزيع صحيح للمرور.');return}
-    const g=P.v.filter((x,k)=>P.ty[k]===1&&x-rp[(k/C)|0]-cp[k%C]>0).length,m=P.v.filter((x,k)=>P.ty[k]===2&&x-rp[(k/C)|0]-cp[k%C]<1).length;api.msg(`${g?`نقوش لم تنكشف: ${XAR(g)}. `:''}${m?`علامات امّحت: ${XAR(m)}.`:''}`)}
-  $('#aswgo').onclick=check;$('#aswz').onclick=()=>{if(api.ended||busy)return;rp.fill(0);cp.fill(0);draw()};draw();api.msg('وجّه السرب.');
-  pzHook({P,set:()=>{P.rp.forEach((v,i)=>rp[i]=v);P.cp.forEach((v,j)=>cp[j]=v);draw()},check});
-  return{hint:k=>{if(k===1)return'علامة البعثة الحمراء تحدد أقصى مرور على صفها وعمودها معًا: مجموعهما أقل من طبقاتها.';if(k===2){const rows=[...Array(R).keys()].filter(i=>rp[i]!==P.rp[i]).sort((a,b)=>P.ty.slice(b*C,(b+1)*C).filter(v=>v!==0).length-P.ty.slice(a*C,(a+1)*C).filter(v=>v!==0).length);const i=rows[0]??[...Array(R).keys()].sort((a,b)=>P.ty.slice(b*C,(b+1)*C).filter(v=>v!==0).length-P.ty.slice(a*C,(a+1)*C).filter(v=>v!==0).length)[0];rp[i]=P.rp[i];draw();return`ضبطت الصف الأكثر تقييدًا: الصف ${XAR(i+1)}.`}const cols=[...Array(C).keys()].filter(j=>cp[j]!==P.cp[j]).sort((a,b)=>P.ty.filter((v,k)=>k%C===b&&v!==0).length-P.ty.filter((v,k)=>k%C===a&&v!==0).length);const j=cols[0]??[...Array(C).keys()].sort((a,b)=>P.ty.filter((v,k)=>k%C===b&&v!==0).length-P.ty.filter((v,k)=>k%C===a&&v!==0).length)[0];cp[j]=P.cp[j];draw();return`ضبطت العمود الأكثر تقييدًا: العمود ${XAR(j+1)}.`},reveal:()=>{P.rp.forEach((v,i)=>rp[i]=v);P.cp.forEach((v,j)=>cp[j]=v);draw();return'هذا الحل.'}}})}
+
 Object.assign(AN,{pass:['مرورًا واحدًا','مرورين','مرات','مرة']});
 
 const PZ_A2=[
- {id:'pz_acur',maxLv:8,col:['#2D4A7A','#D9C08A'],name:'حيث تعود الأشياء',lab:'Drift currents',cat:'spa',why:'تتبع مسارات في حقل اتجاهات، والاستدلال بالغياب: السفينة التي لم يعد منها شيء.',how:['تتبع الأسهم.','طابق الأشياء بالسفن.','اكتشف المفقود.'],run:runACur},
- {id:'pz_ashell',maxLv:8,col:['#D98C6A','#2D4A7A'],name:'أغنية الأصداف',lab:'Shell song',cat:'mem',why:'تجميع تسلسل من مقاطع متداخلة، واستنتاج الجزء الغائب من قاعدة التناظر.',how:['اسمع الأصداف.','رتّبها.','استنتج الضائعة.'],run:runAShell},
- {id:'pz_aroot',maxLv:8,col:['#6E4320','#5E8A4E'],name:'ممرات راعي الجذور',lab:'Shifting roots',cat:'spa',why:'تخطيط حركة في عالم يتغير بقانون ثابت: توقّع مكان كل صف بعد كل خطوة.',how:['اقرأ سرعة كل صف.','تقدّم أو انتظر.','اعبر.'],run:runARoot},
- {id:'pz_aring',maxLv:8,col:['#9B6A2A','#5E8A4E'],name:'شجرة الأسماء',lab:'Tree-ring dating',cat:'log',why:'مطابقة الأنماط في تسلسل طويل لتأريخ الأحداث، كما يفعل علماء حلقات الأشجار.',how:['قارن الحلقات.','حرّك الخشبة.','ثبّت السنة.'],run:runARing},
- {id:'pz_ashade',maxLv:8,col:['#2B2B33','#F2C553'],name:'ساعة الظل',lab:'Shadow hours',cat:'spa',why:'تخيّل الظلال في أوقات مختلفة وتقاطع الشروط حتى تبقى خانة واحدة.',how:['اقرأ الملاحظة.','تخيّل الظلال.','احفر.'],run:runAShade},
- {id:'pz_aswarm',maxLv:8,col:['#F4F1E8','#9B2B1F'],name:'سرب البياض',lab:'Erasing swarm',cat:'log',why:'موازنة قيود متعارضة في شبكة: كشف ما يجب كشفه دون إتلاف ما يجب حفظه.',how:['اختر عدد المرور.','راقب الطبقات.','أطلق السرب.'],run:runASwarm}];
+ ];
 PZ_A2.forEach(g=>{Object.assign(g,{puz:1,hidden:1,noIndex:1,nocd:1,norm:m=>m});G.push(g);GM[g.id]=g});
-Object.assign(I,{pz_acur:'<svg viewBox="0 0 48 48" fill="none" stroke="#0A0E1C" stroke-width="3"><path d="M40 12H20v12h-8v12H6"/><path d="M10 32l-4 4 4 4"/></svg>',pz_ashell:'<svg viewBox="0 0 48 48" fill="#0A0E1C"><path d="M24 8q16 6 16 22q-8 10-16 10t-16-10q0-16 16-22z"/></svg>',pz_aroot:'<svg viewBox="0 0 48 48" fill="none" stroke="#0A0E1C" stroke-width="4"><path d="M4 14h12M24 14h20M4 26h20M32 26h12M4 38h8M20 38h24"/></svg>',pz_aring:'<svg viewBox="0 0 48 48" fill="none" stroke="#0A0E1C" stroke-width="2.4"><circle cx="24" cy="24" r="18"/><circle cx="24" cy="24" r="12"/><circle cx="24" cy="24" r="6"/></svg>',pz_ashade:'<svg viewBox="0 0 48 48" fill="#0A0E1C"><rect x="20" y="8" width="8" height="30"/><path d="M28 38l16-6v6z" opacity=".5"/></svg>',pz_aswarm:'<svg viewBox="0 0 48 48" fill="#0A0E1C">'+[[10,12],[22,8],[34,14],[16,24],[30,26],[40,30],[12,36],[26,40]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3"/>`).join('')+'</svg>'});
+Object.assign(I,{});
 Object.assign(ART_FN,Object.fromEntries(PZ_A2.map((g,k)=>[g.id,B=>{B.bg('#EFE2C2',.35);B.wc(B.ell(200,160,110,70),g.col[0],{a:.42});B.wc(B.ell(230,130,50,40),g.col[1],{a:.5});B.frame()}])));
 const XMAPS={"drag":{"top":"legacy/art/embedded-drag-top.webp","mid":"legacy/art/embedded-drag-mid.webp","bot":"legacy/art/embedded-drag-bot.webp","dims":[720,244,587,391]},"skull":{"top":"legacy/art/embedded-skull-top.webp","mid":"legacy/art/embedded-skull-mid.webp","bot":"legacy/art/embedded-skull-bot.webp","dims":[720,253,833,402]},"sheet":{"top":"legacy/art/embedded-sheet-top.webp","mid":"legacy/art/embedded-sheet-mid.webp","bot":"legacy/art/embedded-sheet-bot.webp","dims":[640,111,1003,124]}};
 /* ================= v43: الورقة الجديدة — خريطة مرسومة خلفية + لفافة أو ورقة عريضة فوقها ================= */
@@ -5981,64 +4283,7 @@ function aecMake(lv){const[n,np,nr]=AEC_LV[lv-1];for(let t=0;t<400;t++){const ro
   const posts=shuffle(edge).slice(0,np),ds=posts.map(p=>aecDist(n,rock,p));if(ds.some(d=>d.filter(v=>v<0).length>rock.size))continue;const cells=[...Array(n*n).keys()].filter(k=>!rock.has(k)&&!posts.includes(k));const src=pick(cells),del=ds.map(d=>d[src]);
   const hit=cells.filter(k=>ds.every((d,i)=>d[k]===del[i]));if(hit.length===1&&del.every(v=>v>=2))return{n,rock,posts,del,src,ds}}return aecMake(Math.max(1,lv-1))}
 function aecCandidateCells(P,posts){const cells=[...Array(P.n*P.n).keys()].filter(k=>!P.rock.has(k)&&!P.posts.includes(k));return cells.filter(k=>posts.every(i=>P.ds[i][k]===P.del[i]))}
-function runAEcho(){return pzPlay('pz_aecho',api=>{
-  const P=aecMake(api.lv),n=P.n;let sel=-1,miss=0,busy=false,lastShown=-1;const show=new Set();
-  const art=name=>`<img src="motion/revised/echo/${name}.webp" alt="" draggable="false">`;
-  api.body.innerHTML=`<section class="xsheet adventure-board echo-board" aria-label="مصدر الصوت">
-    <header><h3>مصدر الصوت</h3><p>كل نبضة تعبر خانة أفقيًا أو عموديًا. الصخور تقطع الطريق. المس قرون المستمعين لتقاطع المسافات.</p></header>
-    <div class="aecg ltr" style="--n:${n}" id="aecgrid">
-      ${Array.from({length:n*n},(_,k)=>{
-        const pi=P.posts.indexOf(k), rock=P.rock.has(k);
-        return `<button type="button" data-k="${k}" class="${rock?'rock':pi>=0?'post':''}" ${rock?'disabled':''}>${rock?art('boulder'):pi>=0?`${art('horn')}<b>${XAR(P.del[pi])}</b>`:''}</button>`;
-      }).join('')}
-    </div>
-    <div class="aecstatus" id="aecstatus" aria-live="polite"></div>
-    <div class="xkbtns"><button class="go-btn xsm alt2" id="aecclear">امسح المستمعين</button><button class="go-btn xsm" id="aecgo">أطلق صوتًا من هنا</button></div>
-  </section>`;
-  const grid=$('#aecgrid'), cells=[...grid.querySelectorAll('button')];
-  function draw(){
-    const active=[...show],cand=new Set(aecCandidateCells(P,active));
-    cells.forEach((b,k)=>{
-      const pi=P.posts.indexOf(k),rock=P.rock.has(k),watching=pi>=0&&show.has(pi);
-      const d=lastShown>=0&&!rock&&P.ds[lastShown][k]>=0?XAR(P.ds[lastShown][k]):'';
-      b.classList.remove('echo-pulse');b.classList.toggle('sel',k===sel);b.classList.toggle('watching',watching);
-      b.classList.toggle('ec-cand',active.length>0&&cand.has(k));
-      b.classList.toggle('ec-out',active.length>0&&!rock&&pi<0&&!cand.has(k)&&k!==sel);
-      b.dataset.d=d;
-      b.setAttribute('aria-pressed',String(pi>=0?watching:k===sel));
-      const label=rock?'صخرة':pi>=0?`مستمع ${XAR(pi+1)}، ${XAR(P.del[pi])} نبضات`:d?`مسافة ${d} نبضات`:'أرض مفتوحة';
-      b.setAttribute('aria-label',`صف ${XAR(Math.floor(k/n)+1)}، عمود ${XAR(k%n+1)}، ${label}`);
-    });
-    $('#aecgo').disabled=sel<0;
-    $('#aecstatus').textContent=active.length?`قياسات مفعلة: ${XAR(active.length)} · الخانات التي توافقها جميعًا: ${XAR(cand.size)}.`:'اختر مستمعًا أو أكثر لعرض تقاطع المسافات.';
-  }
-  function pulse(source){
-    const distance=aecDist(n,P.rock,source), reached=new Set();
-    P.posts.forEach((post,i)=>{
-      const route=P.ds[i];let k=source;
-      while(route[k]>0){
-        reached.add(k);
-        const x=k%n,y=Math.floor(k/n);
-        const next=D4.map(([dx,dy])=>[x+dx,y+dy]).find(([nx,ny])=>inb(nx,ny,n,n)&&route[ny*n+nx]===route[k]-1);
-        if(!next)break;
-        k=next[1]*n+next[0];
-      }
-      reached.add(post);
-    });
-    reached.forEach(k=>cells[k].classList.remove('echo-pulse'));
-    void grid.offsetWidth;
-    const final=Math.max(1,...P.posts.map(p=>distance[p]));
-    reached.forEach(k=>{
-      cells[k].style.setProperty('--echo-delay',`${distance[k]*530/final}ms`);
-      cells[k].classList.add('echo-pulse');
-    });
-  }
-  api.body.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{if(api.ended||busy)return;const k=+b.dataset.k;if(P.rock.has(k))return;const pi=P.posts.indexOf(k);if(pi>=0){if(show.has(pi)){show.delete(pi);lastShown=(()=>{const a=[...show];return a.length?a[a.length-1]:-1})()}else{show.add(pi);lastShown=pi}draw();return}sel=k;tone(300,.04);draw()});
-  $('#aecclear').onclick=()=>{if(api.ended||busy)return;show.clear();lastShown=-1;sel=-1;draw()};
-  function check(){if(api.ended||busy||sel<0)return;pulse(sel);if(sel===P.src){busy=true;sfx.lvl();P.posts.forEach((_,i)=>later(()=>tone(500+i*120,.25),i*300));later(()=>aWin(api,'pz_aecho','رجع الصدى إلى كل مستمع في وقته تمامًا.'),900);return}
-    miss++;api.wrong();const got=P.ds.map(d=>d[sel]);if(miss>=3){busy=true;sel=P.src;draw();api.over('الصوت خرج من هنا.');return}api.msg(`من هنا كان الصدى سيصل بعد: ${got.map(XAR).join('، ')}.`)}
-  $('#aecgo').onclick=check;draw();api.msg('اختر عدة مستمعين لتقاطع القياسات ثم حدد المصدر.');pzHook({P,pick:k=>{sel=k;draw()},watch:i=>{show.add(i);lastShown=i;draw()},clear:()=>{show.clear();lastShown=-1;draw()},check});
-  return{hint:k=>{if(k===1)return'اضغط مستمعين أو أكثر: كل قياس يستبعد الخانات التي لا تطابق عدد نبضاته، وتقاطعهم يضيّق المصدر.';const counts=P.posts.map((_,i)=>({i,c:aecCandidateCells(P,[i]).length})).sort((a,b)=>a.c-b.c);const best=counts[0];if(k===2){show.add(best.i);lastShown=best.i;draw();return`المستمع عند الحافة رقم ${XAR(best.i+1)} هو الأكثر تمييزًا؛ بعد شرطه ${best.c===1?'تبقى خانة واحدة مرشحة':best.c===2?'تبقى خانتان مرشحتان':'تبقى '+XAR(best.c)+(best.c<=10?' خانات مرشحة':' خانة مرشحة')}. أضف مستمعًا ثانيًا لتقاطع القياسات.`}const x=P.src%n,y=(P.src/n)|0;return`المصدر في الصف ${XAR(y+1)} والعمود ${XAR(x+1)}.`},reveal:()=>{sel=P.src;draw();return'هنا.'}}})}
+
 
 /* ================= valley 2: الوادي يغني — infer the echo's rule from Salma's song, then undo it ================= */
 const AMOTIF=[2,4,5,4,2,1,2];
@@ -6054,28 +4299,7 @@ function avsMake(lv){const[ops,L]=AVS_LV[lv-1];const ex=AMOTIF.concat(AMOTIF.len
   /* every consistent rule must invert the challenge to the same melody */
   const inv=new Set(cons.map(x=>avsInv(e,x)).filter(Boolean).map(a=>a.join()));if(inv.size!==1||[...inv][0]!==m.join())continue;return{L,R,ex,exE,m,e,ops}}return avsMake(Math.max(1,lv-1))}
 function avsInv(e,R){let a=e.slice();if(R.o)a=a.map((_,j)=>a[(j-R.o+a.length*2)%a.length]);if(R.r)a=a.reverse();a=a.map(v=>v-R.t).map(v=>R.i?9-v:v);return avsOk(a)?a:null}
-function runAVsong(){return pzPlay('pz_avsong',api=>{
-  const P=avsMake(api.lv),u=[];let miss=0,busy=false;
-  const staff=ns=>{
-    const visible=ns.map((v,i)=>[i*18+11,50-v*4.6,v]).filter(note=>note[2]>=0);
-    return board70Staff(ns,{width:ns.length*18+4,lines:[10,20,30,40,50],notes:visible});
-  };
-  const playN=ns=>ns.forEach((v,i)=>tone(avsF(v),.3,'sine',.05,i*.3));
-  api.body.innerHTML=board70Sheet('avsong',`${xHead(board70Image('avsong','bird'),'الوادي يغني')}<ol class="xnote"><li>طائر الصدى يغيّر كل أغنية بالقاعدة نفسها دائمًا: قد يقلبها من آخرها، أو يرفعها أو يخفضها درجات، أو يعكس ارتفاعاتها، أو يبدأ من وسطها.</li><li>اعرف القاعدة من أغنية سلمى، ثم أعد بناء الأغنية الأصلية التي صارت الصدى الثاني.</li></ol>
-   <div class="avsr"><b>أغنية سلمى</b><button data-p="ex">${staff(P.ex)}</button><b>صداها</b><button data-p="exE">${staff(P.exE)}</button><b>الصدى الثاني</b><button data-p="e">${staff(P.e)}</button><b>الأغنية الأصلية</b><div id="avsu" class="avsu"></div></div>
-   <div style="margin:10px 0;padding:10px;border:1px solid #8E7BA866;border-radius:12px"><b>مختبر فرضية القاعدة</b><p style="font-size:.86em;margin:5px 0">جرّب قاعدة على أغنية سلمى، ثم قارن النتيجة بالصدى المعروض. هذا الاختبار لا يملأ الأغنية الأصلية بدلًا عنك.</p><div class="xkbtns" style="margin:8px 0">${P.ops.includes('r')?'<button class="go-btn xsm alt2" data-avsr>قلب الترتيب</button>':''}${P.ops.includes('i')?'<button class="go-btn xsm alt2" data-avsi>عكس الارتفاعات</button>':''}${P.ops.includes('t')?'<button class="go-btn xsm alt2" data-avst="-1">خفض درجة</button><button class="go-btn xsm alt2" data-avst="1">رفع درجة</button>':''}${P.ops.includes('o')?'<button class="go-btn xsm alt2" data-avso="-1">حرّك البداية للخلف</button><button class="go-btn xsm alt2" data-avso="1">حرّك البداية للأمام</button>':''}<button class="go-btn xsm alt2" id="avsreset">إعادة الفرضية</button></div><div id="avsprobe" aria-live="polite"></div><button class="go-btn xsm" id="avsplayprobe">اسمع فرضيتي</button></div>
-   <div class="avsk ltr">${[...Array(10)].map((_,v)=>`<button data-v="${v}" style="--h:${v}">${XAR(v+1)}</button>`).join('')}</div>
-   <div class="xkbtns"><button class="go-btn xsm alt2" id="avsdel">امسح نغمة</button><button class="go-btn xsm" id="avsgo">غنِّها</button></div>`);
-  const hypothesis={r:false,i:false,t:0,o:0};
-  const draw=()=>{$('#avsu').innerHTML=staff(u.concat(Array(Math.max(0,P.L-u.length)).fill(-9)).map(v=>v<0?-9:v))+`<small>${XAR(u.length)} من ${XAR(P.L)}</small>`;const q=avsRuleProbe(P,hypothesis),box=$('#avsprobe');if(box)box.innerHTML=`<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap"><span>تطابق فرضيتك مع صدى سلمى</span><b>${q.valid?`${XAR(q.matched)}/${XAR(q.total)} نغمة`:'النغمات خرجت عن المجال'}</b></div>${q.valid?staff(q.proposal):''}<small>${q.exact?'القاعدة تطابق المثال كاملًا. اختبرها ذهنيًا على الصدى الثاني ثم اكتب الأصل.':'عدّل القاعدة؛ بعض النغمات لا تطابق المثال بعد.'}</small>`};
-  api.body.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>playN(P[b.dataset.p]));
-  api.body.querySelectorAll('[data-avsr]').forEach(b=>b.onclick=()=>{hypothesis.r=!hypothesis.r;draw()});api.body.querySelectorAll('[data-avsi]').forEach(b=>b.onclick=()=>{hypothesis.i=!hypothesis.i;draw()});api.body.querySelectorAll('[data-avst]').forEach(b=>b.onclick=()=>{hypothesis.t=clamp(hypothesis.t+(+b.dataset.avst),-3,3);draw()});api.body.querySelectorAll('[data-avso]').forEach(b=>b.onclick=()=>{hypothesis.o=(hypothesis.o+(+b.dataset.avso)+P.L)%P.L;draw()});$('#avsreset').onclick=()=>{hypothesis.r=false;hypothesis.i=false;hypothesis.t=0;hypothesis.o=0;draw()};$('#avsplayprobe').onclick=()=>{const q=avsRuleProbe(P,hypothesis);if(q.valid)playN(q.proposal);else api.msg('هذه الفرضية تخرج بعض النغمات عن مجال الوادي.')};
-  api.body.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{if(api.ended||busy||u.length>=P.L)return;const v=+b.dataset.v;u.push(v);tone(avsF(v),.25);draw()});
-  $('#avsdel').onclick=()=>{if(api.ended||busy)return;u.pop();draw()};
-  function check(){if(api.ended||busy)return;if(u.length<P.L){api.msg('أكمل الأغنية.');return}if(u.every((v,j)=>v===P.m[j])){busy=true;playN(P.m);later(()=>aWin(api,'pz_avsong','غنّيت الأغنية الأصلية، وردّ الطائر بالصدى نفسه.'),P.L*300+400);return}
-    miss++;api.wrong();const y=avsApply(u,P.R);if(miss>=3){busy=true;u.length=0;u.push(...P.m);draw();api.over('هذه الأغنية الأصلية.');return}api.msg('صدى أغنيتك ما طابق. اسمع الفرق.');later(()=>playN(y),300)}
-  $('#avsgo').onclick=check;draw();api.msg('اسمع، واعرف القاعدة.');pzHook({P,set:()=>{u.length=0;u.push(...P.m);draw()},check});
-  return{hint:k=>{if(k===1)return'قارن أول نغمة بآخر نغمة، ثم لاحظ هل تغيّر الارتفاع أو اتجاه اللحن أو نقطة بدايته.';const ops=[P.R.i?'عكس الارتفاعات':null,P.R.t?`${P.R.t>0?'رفع':'خفض'} النغمات ${XAR(Math.abs(P.R.t))} درجات`:null,P.R.r?'قلب ترتيب الأغنية':null,P.R.o?`تدوير البداية إلى النغمة ${XAR(P.R.o+1)}`:null].filter(Boolean);if(k===2)return`أول تحويل في الصدى: ${ops[0]||'لا يوجد تحويل أول واضح؛ ابدأ بمقارنة ترتيب النغمات'}.`;if(ops.length>1)return`التحويل التالي: ${ops[1]}.`;u.length=0;u.push(P.m[0]);draw();return`لم يبق تحويل ثانٍ. وضعت أول نغمة من الأصل: ${XAR(P.m[0]+1)}.`},reveal:()=>{u.length=0;u.push(...P.m);draw();return'هذه الأغنية.'}}})}
+
 
 /* ================= meadows 1: عادات العمالقة — learn a giant's habit from three steps, predict where it will be ================= */
 const AGI_LV=[[6,2,1],[6,2,1],[7,3,1],[7,3,2],[7,4,2],[8,4,2],[8,4,3],[8,5,3]];
@@ -6099,40 +4323,7 @@ function agiMake(lv){const[n,ahead,ng]=AGI_LV[lv-1];for(let t=0;t<500;t++){const
     if(!ok)continue;let g=a.t==='line'?{t:'line',x:H[2].x,y:H[2].y,dx:H[2].x-H[1].x,dy:H[2].y-H[1].y}:a.t==='pond'?{t:'pond',x:H[2].x,y:H[2].y}:a;for(let s=0;s<ahead;s++)g=agiStep(P,g);preds.add(g.x+','+g.y)}
   if(preds.size!==1||[...preds][0]!==f.x+','+f.y)continue;if(f.x===cur.x&&f.y===cur.y&&lv>2)continue;
   return{...P,gs,hist,ahead,ans:f.y*n+f.x}}return agiMake(Math.max(1,lv-1))}
-function runAGiant(){return pzPlay('pz_agiant',api=>{
-  const P=agiMake(api.lv),n=P.n;let sel=-1,miss=0,busy=false;
-  const history=P.hist.flatMap((h,gi)=>h.map((q,t)=>({cell:q.y*n+q.x,gi,t})));
-  const nextLabel=arN(P.ahead,AN.stp||['خطوة واحدة','خطوتين','خطوات','خطوة']);
-  const habits=[['line','↔','يرتد عند الحواف'],['orbit','◌','يدور حول صخرة'],['pond','≈','يتجه إلى الماء']];
-  api.body.innerHTML=board70Sheet('agiant',`${xHead(board70Image('agiant','wide-foot'),'عادات العمالقة')}
-    <div class="giant-legend"><span>${board70Image('agiant','wide-foot')} العملاق الأحمر</span><span>١ ← ٢ ← ٣</span><strong>+ ${nextLabel}</strong></div>
-    <div class="agig ltr giant-ground" style="--n:${n}">${Array.from({length:n*n},(_,k)=>{
-      const x=k%n,y=Math.floor(k/n),pond=P.ponds.some(([a,b])=>x===a&&y===b);
-      return `<button type="button" data-k="${k}" class="${pond?'pond':''}" aria-label="الصف ${XAR(y+1)}، العمود ${XAR(x+1)}${pond?'، ماء':''}">
-        ${history.filter(p=>p.cell===k).map(({gi,t})=>`<span class="giant-print g${gi} s${t}">${board70Image('agiant',gi?'narrow-foot':'wide-foot')}<b>${XAR(t+1)}</b></span>`).join('')}
-      </button>`;
-    }).join('')}</div>
-    <div class="giant-habits">${habits.map(([v,mark,label])=>`<button type="button" data-habit="${v}" aria-pressed="false"><span aria-hidden="true">${mark}</span><small>${label}</small></button>`).join('')}</div>
-    <p id="agihyp" aria-live="polite">اتبع آثار الأقدام على الخريطة.</p>
-    <div class="xkbtns"><button class="go-btn xsm" id="agigo">ثبّت الموقع</button></div>`);
-  const draw=()=>api.body.querySelectorAll('[data-k]').forEach(b=>{
-    const selected=+b.dataset.k===sel;b.classList.toggle('sel',selected);b.setAttribute('aria-pressed',String(selected));
-  });
-  api.body.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{
-    if(api.ended||busy)return;sel=+b.dataset.k;tone(260,.05);draw();
-  });
-  api.body.querySelectorAll('[data-habit]').forEach(b=>b.onclick=()=>{
-    if(api.ended||busy)return;
-    const q=agiHabitAudit(P,0,b.dataset.habit);
-    $('#agihyp').textContent=q.fits?'الفرضية توافق الآثار الثلاثة.':'هذه الحركة لا توافق الآثار.';
-    api.body.querySelectorAll('[data-habit]').forEach(x=>{
-      x.classList.toggle('fits',x===b&&q.fits);x.classList.toggle('miss',x===b&&!q.fits);
-      x.setAttribute('aria-pressed',String(x===b));
-    });
-  });
-  function check(){if(api.ended||busy||sel<0)return;if(sel===P.ans){busy=true;sfx.lvl();later(()=>aWin(api,'pz_agiant','وصل العملاق إلى حيث توقعت تمامًا، ولم يلتفت إليك.'),600);return}miss++;api.wrong();if(miss>=3){busy=true;sel=P.ans;draw();api.over('سيكون هنا.');return}api.msg('العملاق لن يكون هناك. راجع عادته.')}
-  $('#agigo').onclick=check;draw();api.msg('توقّع.');pzHook({P,pick:k=>{sel=k;draw()},check});
-  return{hint:k=>{const t=P.hist[0][0].t;if(k===1)return'قارن الخطوة ١→٢ بالخطوة ٢→٣: تكرار الاتجاه يعني خطًا يرتد، والدوران حول مركز يعني مدارًا، والاقتراب من الماء يعني عادة عطش.';if(k===2)return`عادة العملاق الأحمر: ${{line:'يمشي في خط ويرتد',orbit:'يدور حول صخرة',pond:'يتجه إلى أقرب ماء'}[t]}.`;const x=P.ans%n,y=(P.ans/n)|0;return`سيكون في الصف ${XAR(y+1)} من الأعلى، والعمود ${XAR(x+1)} من اليسار.`},reveal:()=>{sel=P.ans;draw();return'هنا.'}}})}
+
 Object.assign(AN,{stp:['خطوة واحدة','خطوتين','خطوات','خطوة']});
 
 /* ================= meadows 2: عبور القطيع — cross while giants keep their habits ================= */
@@ -6145,88 +4336,7 @@ function aheSolve(P,s0=P.start,t0=0){const n=P.n,seen=new Set([s0+','+t0]);let q
   const o0=aheOcc(P,t),o1=aheOcc(P,t+1);if(o1.has(ns))continue;if(aheSim(P,t).some((g,i)=>g.y*n+g.x===ns&&aheSim(P,t+1)[i].y*n+aheSim(P,t+1)[i].x===s))continue;if(ns===P.goal)return path.concat(a);const k=ns+','+(t+1);if(seen.has(k))continue;seen.add(k);nq.push([ns,t+1,path.concat(a)])}}q=nq}return null}
 function aheMake(lv){const[n,ng]=AHE_LV[lv-1];for(let t=0;t<300;t++){const P={n,ponds:[]};P.gs=[...Array(ng)].map(()=>agiMakeG(P,pick(['line','orbit','line'])));P.start=(n-1)*n;P.goal=n-1;
   if(aheOcc(P,0).has(P.start)||aheOcc(P,0).has(P.goal))continue;const s=aheSolve(P);if(!s)continue;P.sol=s;P.min=s.length;if(P.min>=2*(n-1)+(lv>=3?1:0))return P}return aheMake(Math.max(1,lv-1))}
-function runAHerd(){return pzPlay('pz_aherd',api=>{
-  const P=aheMake(api.lv), n=P.n, lim=P.min+4;
-  let pos=P.start, t=0, busy=false, hits=0, planned=null;
-  const moves=[['l','يسار','←'],['u','أعلى','↑'],['w','انتظار','•'],['d','أسفل','↓'],['r','يمين','→']];
-  const art=(name,cls='')=>`<img class="${cls}" src="motion/revised/herd/${name}.webp" alt="" draggable="false">`;
-  api.body.innerHTML=`<section class="xsheet adventure-board herd-board" aria-label="مرعى العمالقة">
-    <header class="herd-title"><h3>عبور القطيع</h3><span id="ahem"></span></header>
-    <div class="herd-map ltr" id="ahew" role="group" aria-label="خريطة المرعى" style="--n:${n}">
-      ${Array.from({length:n*n},(_,k)=>`<span class="herd-cell${k===P.goal?' goal':''}" data-cell="${k}"></span>`).join('')}
-      ${art('warning','herd-exit')}
-      ${art('player','herd-piece herd-player')}
-      ${P.gs.map(()=>art('giant','herd-piece herd-giant')).join('')}
-      ${art('player','herd-piece herd-ghost herd-player-ghost')}
-      ${P.gs.map(()=>art('giant','herd-piece herd-ghost herd-giant-ghost')).join('')}
-    </div>
-    <div class="herd-tools">
-      <div class="herd-pad ltr" id="ahepreview" role="group" aria-label="عاين الحركة التالية">${moves.map(([a,label,icon])=>`<button type="button" data-a="${a}" aria-label="${label}" aria-pressed="false">${icon}</button>`).join('')}</div>
-      <button type="button" class="herd-apply" id="ahecommit" disabled>نفّذ الخطوة</button>
-      <p id="aheforecast" role="status"></p>
-    </div>
-  </section>`;
-  const map=$('#ahew'), cells=[...map.querySelectorAll('.herd-cell')];
-  const player=map.querySelector('.herd-player'), giants=[...map.querySelectorAll('.herd-giant')];
-  const ghostPlayer=map.querySelector('.herd-player-ghost'), ghosts=[...map.querySelectorAll('.herd-giant-ghost')];
-  const status=$('#aheforecast'), commit=$('#ahecommit'), keys=[...api.body.querySelectorAll('[data-a]')];
-  function place(piece, cell){
-    piece.style.setProperty('--x',cell%n);
-    piece.style.setProperty('--y',Math.floor(cell/n));
-  }
-  const giantCell=g=>g.y*n+g.x;
-  place(map.querySelector('.herd-exit'),P.goal);
-  function draw(){
-    place(player,pos);
-    const now=aheSim(P,t), q=planned==null?null:ahePreview(P,pos,t,planned);
-    giants.forEach((piece,i)=>place(piece,giantCell(now[i])));
-    cells.forEach((cell,k)=>{
-      cell.classList.toggle('danger',!!(q?.valid&&q.collision&&q.to===k));
-      cell.classList.toggle('destination',!!(q?.valid&&q.to===k));
-    });
-    map.classList.toggle('forecast',!!q?.valid);
-    if(q?.valid){
-      place(ghostPlayer,q.to);
-      ghosts.forEach((piece,i)=>place(piece,giantCell(q.giants[i])));
-    }
-    keys.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.a===planned)));
-    commit.disabled=busy||!q?.valid;
-    status.textContent=!q?'اختر اتجاهًا لترى الخطوة القادمة.':!q.valid?'خارج المرعى.':q.collision?'انتبه: مسار متقاطع.':'المسار آمن في هذه الخطوة.';
-    $('#ahem').textContent=`${XAR(t)} / ${XAR(lim)}`;
-  }
-  function preview(a){
-    if(api.ended||busy)return;
-    planned=a;
-    draw();
-  }
-  function act(a){
-    if(api.ended||busy)return;
-    const q=ahePreview(P,pos,t,a);
-    if(!q.valid)return;
-    t++;
-    planned=null;
-    if(q.collision){
-      hits++;api.wrong();tone(110,.35);
-      pos=P.start;t=0;draw();
-      status.textContent='تقاطع المسار مع عملاق. رجعت إلى البداية.';
-      if(hits>=3){busy=true;api.over('اقتربت من العمالقة كثيرًا. لم يؤذوك، لكن رعاة الظهور طاروا خوفًا.');}
-      return;
-    }
-    pos=q.to;
-    draw();tone(330,.04);
-    if(pos===P.goal){busy=true;sfx.lvl();later(()=>aWin(api,'pz_aherd',`عبرت المرعى في ${arN(t,AN.mv)} دون أن تزعج أحدًا.`),400);return}
-    if(t>=lim)api.over(`انتهت الخطوات. أقصر طريق ${arN(P.min,AN.mv)}.`);
-  }
-  keys.forEach(b=>b.onclick=()=>preview(b.dataset.a));
-  commit.onclick=()=>act(planned);
-  keyH=e=>{
-    const a={ArrowUp:'u',ArrowDown:'d',ArrowLeft:'l',ArrowRight:'r'}[e.key];
-    if(a){e.preventDefault();preview(a)}
-  };
-  draw();
-  api.msg('خطّط، راقب العمالقة، ثم اعبر إلى الراية.');
-  pzHook({P,act,preview,state:()=>({pos,t,planned})});
-return{hint:k=>{if(k===1)return'قبل كل خطوة، حرّك كل عملاق في ذهنك خطوة واحدة. الانتظار ينفع حين يمر عملاق أمامك.';const s=aheSolve(P,pos,t);if(!s)return'ما فيه طريق آمن من هنا.';return k===2?`يكفيك ${arN(s.length,AN.mv)}.`:`الخطوة الجاية: ${{u:'للأعلى',d:'للأسفل',l:'لليسار',r:'لليمين',w:'انتظر'}[s[0]]}.`},reveal:()=>`الطريق: ${P.sol.map(a=>({u:'أعلى',d:'أسفل',l:'يسار',r:'يمين',w:'انتظر'})[a]).join('، ')}.`}})}
+
 
 /* ================= sky sea 1: جسور الضباب — the top view lies about heights; the side view tells them ================= */
 const ABR_LV=[[5,7,0],[5,8,0],[5,9,0],[6,10,0],[6,11,1],[6,12,1],[7,13,1],[7,14,1]];
@@ -6247,46 +4357,7 @@ function abrMake(lv){const[g,np,stairs]=ABR_LV[lv-1];for(let t=0;t<600;t++){cons
   const usable=([i,j])=>stairs?Math.abs(h[i]-h[j])<=1:h[i]===h[j];
   return{g,np,pos,h,E,stairs,s:0,goal:min,min,usable,_fallback:true,_requested:lv,_layout:'scaled-route-witness'};
 }
-function runABridge(){return pzPlay('pz_abridge',api=>{
-  const P=abrMake(api.lv),g=P.g,path=[P.s];const solveP=()=>{const d=Array(P.np).fill(-1),pr=Array(P.np).fill(-1);d[P.s]=0;const q=[P.s];while(q.length){const k=q.shift();for(const e of P.E){if(!P.usable(e))continue;const o=e[0]===k?e[1]:e[1]===k?e[0]:-1;if(o<0||d[o]>=0)continue;d[o]=d[k]+1;pr[o]=k;q.push(o)}}const r=[];let k=P.goal;while(k>=0){r.unshift(k);k=pr[k]}return r};let miss=0,busy=false;const C=i=>[(P.pos[i][0]+.5)*40,(P.pos[i][1]+.5)*40];
-  const side=[...Array(P.np).keys()].sort((a,b)=>P.pos[a][0]-P.pos[b][0]||P.pos[a][1]-P.pos[b][1]);
-  const art=name=>`<img src="motion/revised/fogbridge/${name}.webp" alt="" draggable="false">`;
-  api.body.innerHTML=`<section class="xsheet adventure-board fogbridge-board" aria-label="جسور الضباب">
-    <header><h3>جسور الضباب</h3><p>كوّن طريقًا من «${ABR_L[P.s]}» إلى «${ABR_L[P.goal]}». يعبر الجسر إذا كان ${P.stairs?'فرق الارتفاع درجة واحدة أو أقل':'العمودان بالارتفاع نفسه'}.</p></header>
-    <div class="fogbridge-views">
-      <div><b class="abrt">خريطة الجسور من الأعلى</b><div class="abrtop ltr" id="abrtop" style="--g:${g}">
-        ${P.E.map(([i,j],k)=>{
-          const [x,y]=C(i),[a,b]=C(j), scale=100/(g*40);
-          return `<span class="fogbridge-span" data-edge="${k}" style="--x:${x*scale}%;--y:${y*scale}%;--length:${Math.hypot(a-x,b-y)*scale}%;--angle:${Math.atan2(b-y,a-x)}rad"></span>`;
-        }).join('')}
-        ${P.pos.map(([x,y],i)=>`<button type="button" class="fogbridge-node${i===P.goal?' goal':''}${i===P.s?' start':''}" data-i="${i}" style="--x:${(x+.5)*100/g}%;--y:${(y+.5)*100/g}%" aria-label="العمود ${ABR_L[i]}">${art(i===P.goal?'goal':'cap')}<b>${ABR_L[i]}</b></button>`).join('')}
-      </div></div>
-      <div><b class="abrt">ارتفاع الأعمدة من الجانب</b><div class="fogbridge-side ltr">
-      ${side.map(i=>`<div class="fogbridge-level" data-height="${i}" style="--level:${P.h[i]}" aria-label="العمود ${ABR_L[i]}، الارتفاع ${XAR(P.h[i])}"><small>${XAR(P.h[i])}</small>${art('column')}<b>${ABR_L[i]}</b></div>`).join('')}
-      </div></div>
-    </div>
-    <div class="xkbtns"><button class="go-btn xsm alt2" id="abrz">ابدأ من جديد</button><button class="go-btn xsm" id="abrgo">اعبر</button></div>
-  </section>`;
-  const nodes=[...api.body.querySelectorAll('#abrtop button')];
-  const edges=[...api.body.querySelectorAll('[data-edge]')];
-  const levels=side.map(i=>api.body.querySelector(`[data-height="${i}"]`));
-  const draw=()=>{
-    const last=path[path.length-1];
-    edges.forEach((el,k)=>{
-      const [i,j]=P.E[k];
-      el.classList.toggle('chosen',path.some((p,n)=>n&&((p===j&&path[n-1]===i)||(p===i&&path[n-1]===j))));
-    });
-    nodes.forEach((el,i)=>{el.classList.toggle('current',i===last);el.setAttribute('aria-pressed',String(path.includes(i)))});
-    levels.forEach((el,j)=>el.classList.toggle('current',side[j]===last));
-  };
-  nodes.forEach((el,i)=>el.onclick=()=>tap(i));
-  function tap(i){if(api.ended||busy)return;const last=path[path.length-1];if(i===last)return;if(path.length>1&&i===path[path.length-2]){path.pop();draw();return}if(!P.E.some(([a,b])=>(a===last&&b===i)||(a===i&&b===last))){tone(140,.06);api.msg('ما فيه جسر بين العمودين.');return}path.push(i);tone(300+P.h[i]*80,.06);draw()}
-  function check(){if(api.ended||busy)return;if(path[path.length-1]!==P.goal){api.msg('ما وصلت للعمود الذهبي بعد.');return}const bad=path.findIndex((p,k)=>k&&!P.usable([path[k-1],p]));
-    if(bad<0){busy=true;sfx.lvl();later(()=>aWin(api,'pz_abridge','عبرت فوق الضباب على جسور لا تُرى من فوق إلا كما هي.'),500);return}
-    miss++;api.wrong();const a=path[bad-1],b=path[bad];path.length=bad;draw();if(miss>=3){busy=true;api.over(`الجسر بين «${ABR_L[a]}» و«${ABR_L[b]}» كان مقطوعًا: الارتفاعان ${XAR(P.h[a])} و${XAR(P.h[b])}.`);return}api.msg(`الجسر بين «${ABR_L[a]}» و«${ABR_L[b]}» لا يصلح: الارتفاعان مختلفان. رجعتك إلى ما قبله.`)}
-  $('#abrz').onclick=()=>{if(api.ended||busy)return;path.length=1;draw()};$('#abrgo').onclick=check;draw();api.msg('اختر طريقك.');
-  pzHook({P,tap,check,solve:solveP});
-  return{hint:k=>{if(k===1)return'قبل أن تمشي، اكتب ارتفاع كل عمود من المنظر الجانبي فوقه في ذهنك.';const r=solveP();return k===2?`أقصر طريق صالح فيه ${arN(r.length-1,AN.br||['جسر واحد','جسران','جسور','جسرًا'])}.`:`الطريق يمر بـ«${ABR_L[r[1]]}».`},reveal:()=>`الطريق: ${solveP().map(i=>ABR_L[i]).join(' ← ')}.`}})}
+
 Object.assign(AN,{br:['جسر واحد','جسران','جسور','جسرًا']});
 
 /* ================= sky sea 2: الماء الصافي — the silent chapter: watch, then remember ================= */
@@ -6300,27 +4371,12 @@ function asiMake(lv){const[E,nq,ms]=ASI_LV[lv-1];for(let t=0;t<200;t++){const ev
     if(kd==='after'&&lv>=4){const i=ev.findIndex((e,j)=>e.t===0&&j<E-1&&ev.filter(x=>x.t===0).length===1);if(i>=0)q={q:'ماذا ظهر بعد حوت الضباب مباشرة؟',o:ASI_T.map(x=>x.n),a:ev[i+1].t}}
     if(kd==='where'){const w=ev.filter(e=>e.t===0);if(w.length===1)q={q:'من أي جهة مرّ حوت الضباب؟',o:ASI_P,a:w[0].p}}
     if(q)qs.push(q)}if(qs.length<nq)continue;return{ev,qs,ms}}return asiMake(Math.max(1,lv-1))}
-function runASilent(){return pzPlay('pz_asilent',api=>{
-  const P=asiMake(api.lv);let qi=0,miss=0,busy=true;const S_=AENC;
-  const art=Object.fromEntries(ASI_T.map(({k,n})=>[k,board70Image('asilent',k,n,'board70-event')]));
-  api.body.innerHTML=board70Sheet('asilent',`${xHead(board70Image('asilent','bird'),'الماء الصافي')}<div class="asis" id="asis">${board70Image('asilent','scene','','board70-sky')}<div class="asie" id="asie"></div></div><div id="asiTrack" aria-label="تقدم المشهد" style="display:flex;gap:6px;justify-content:center;margin:10px 0;flex-wrap:wrap">${P.ev.map((_,i)=>`<span data-asi-step="${i}" style="display:inline-block;width:13px;height:13px;border-radius:50%;background:#A8AAA5;border:1px solid #6E7773" title="الحدث ${XAR(i+1)}"></span>`).join('')}</div><div class="xkbtns"><button class="go-btn xsm alt2" id="asireplay">أعد مشاهدة المشهد</button></div><div id="asiq" class="asiq"></div>`);
-  const box=$('#asie');
-  function playScene(replay=false){if(api.ended)return;busy=true;box.innerHTML='';api.body.querySelectorAll('[data-asi-step]').forEach(e=>{e.style.background='#A8AAA5';e.style.transform='scale(1)'});$('#asiq').innerHTML=replay?'<p>أعد المشهد بهدوء، وانتبه للنوع والترتيب والجهة.</p>':'';P.ev.forEach((e,i)=>later(()=>{const d=document.createElement('div');d.className='asiev a'+ASI_T[e.t].k+' p'+e.p;d.innerHTML=art[ASI_T[e.t].k];box.appendChild(d);const mark=api.body.querySelector(`[data-asi-step="${i}"]`);if(mark){mark.style.background='#C8A24A';mark.style.transform='scale(1.25)'}later(()=>d.classList.add('out'),P.ms*.7);later(()=>d.remove(),P.ms)},600+i*P.ms));later(()=>{busy=false;api.body.querySelectorAll('[data-asi-step]').forEach(e=>{e.style.background='#7FA34F';e.style.transform='scale(1)'});ask()},700+P.ev.length*P.ms)}
-  $('#asireplay').onclick=()=>{if(!busy)playScene(true)};playScene(false);
-  function ask(){const q=P.qs[qi];$('#asiq').innerHTML=`<p>${q.q}</p><div class="asio">${q.o.map((o,i)=>`<button data-o="${i}">${o}</button>`).join('')}</div>`;$('#asiq').querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>pickO(+b.dataset.o))}
-  function pickO(o){if(api.ended||busy)return;const q=P.qs[qi];if(o===q.a){sfx.ok(1);qi++;if(qi>=P.qs.length){busy=true;later(()=>aWin(api,'pz_asilent','رأيت كل شيء. وتحت حجر قرب الماء، كانت هناك رسالة مطوية.'),500);return}ask();return}
-    miss++;api.wrong();if(miss>=2){busy=true;api.over(`الجواب كان: ${q.o[q.a]}.`);return}api.msg('ليس هذا. تذكّر جيدًا.')}
-  api.msg('');pzHook({P,answer:()=>pickO(P.qs[qi].a),ready:()=>!busy});return{hint:k=>{if(k===1)return'راقب ثلاثة أشياء: نوع ما ظهر، موقعه (يسار/وسط/يمين)، وترتيب ظهوره. لا تركز على الضوء وحده.';if(k===2){playScene(true);return'أعدت المشهد. راقب السؤال الحالي تحديدًا، ولاحظ ما يظهر قبله وبعده.'}const q=P.qs[qi];return`للسؤال الحالي: الإجابة الصحيحة هي «${q.o[q.a]}».`},reveal:()=>P.qs.map(q=>q.o[q.a]).join('، ')}})}
+
 
 const PZ_A3=[
- {id:'pz_aecho',maxLv:8,col:['#8E7BA8','#3A2616'],name:'مصدر الصوت',lab:'Echo source',cat:'spa',why:'تحديد موقع من مسافات ممشى حول عوائق: تقاطع شروط متعددة في فضاء غير مستقيم.',how:['اقرأ الأصداء.','قِس المسافات.','حدد المصدر.'],run:runAEcho},
- {id:'pz_avsong',maxLv:8,col:['#8E7BA8','#F2C553'],name:'الوادي يغني',lab:'Echo rule',cat:'log',why:'استنتاج قاعدة تحويل من مثال واحد، ثم تطبيق عكسها: تفكير استقرائي وتذكّر نغمي.',how:['اسمع أغنية سلمى وصداها.','اعرف القاعدة.','أعد الأصل.'],run:runAVsong},
- {id:'pz_agiant',maxLv:8,col:['#7FA34F','#9B2B1F'],name:'عادات العمالقة',lab:'Giant habits',cat:'log',why:'فهم سلوك من ملاحظات قليلة والتنبؤ به: تمييز الأنماط الحركية.',how:['راقب ثلاث خطوات.','اعرف العادة.','توقع المكان.'],run:runAGiant},
- {id:'pz_aherd',maxLv:8,col:['#7FA34F','#3A2616'],name:'عبور القطيع',lab:'Herd crossing',cat:'spa',why:'تخطيط حركة بين أجسام متحركة بقواعد معروفة: محاكاة ذهنية لعدة خطوات قادمة.',how:['اعرف عادة كل عملاق.','خطط.','اعبر.'],run:runAHerd},
- {id:'pz_abridge',maxLv:8,col:['#9CC8DC','#6E4320'],name:'جسور الضباب',lab:'Two views',cat:'spa',why:'دمج منظورين لمكان واحد: ما يبدو متصلًا من فوق قد يكون منفصلًا من الجنب.',how:['اقرأ المنظرين.','اختر الجسور الصالحة.','اعبر.'],run:runABridge},
- {id:'pz_asilent',maxLv:8,col:['#E8EEF0','#5E7F8E'],name:'الماء الصافي',lab:'Silent watch',cat:'mem',why:'ملاحظة صامتة: مشهد بلا تعليمات، ثم أسئلة عما حدث. انتباه مستمر وذاكرة أحداث.',how:['راقب بصمت.','تذكّر الترتيب.','أجب.'],run:runASilent}];
+ ];
 PZ_A3.forEach(g=>{Object.assign(g,{puz:1,hidden:1,noIndex:1,nocd:1,norm:m=>m});G.push(g);GM[g.id]=g});
-Object.assign(I,{pz_aecho:'<svg viewBox="0 0 48 48" fill="none" stroke="#0A0E1C" stroke-width="3"><path d="M8 40l10-20 8 12 6-16 10 24"/><path d="M24 8a8 8 0 0 1 8 8M24 2a14 14 0 0 1 14 14"/></svg>',pz_avsong:'<svg viewBox="0 0 48 48" fill="#0A0E1C"><ellipse cx="14" cy="34" rx="6" ry="4.5"/><ellipse cx="34" cy="28" rx="6" ry="4.5"/><path d="M19 34V10l21-6v24" fill="none" stroke="#0A0E1C" stroke-width="3"/></svg>',pz_agiant:'<svg viewBox="0 0 48 48" fill="#0A0E1C"><path d="M4 36q8-24 20-24t20 24z"/><path d="M10 36v6M38 36v6" stroke="#0A0E1C" stroke-width="3"/></svg>',pz_aherd:'<svg viewBox="0 0 48 48" fill="none" stroke="#0A0E1C" stroke-width="3"><path d="M6 42L42 6" stroke-dasharray="4 4"/><circle cx="18" cy="18" r="6" fill="#0A0E1C"/><circle cx="32" cy="34" r="6" fill="#0A0E1C"/></svg>',pz_abridge:'<svg viewBox="0 0 48 48" fill="#0A0E1C"><rect x="6" y="20" width="8" height="22"/><rect x="34" y="12" width="8" height="30"/><path d="M14 22h20" stroke="#0A0E1C" stroke-width="3"/></svg>',pz_asilent:'<svg viewBox="0 0 48 48" fill="none" stroke="#0A0E1C" stroke-width="3"><path d="M4 30q10-8 20 0t20 0"/><path d="M4 38q10-8 20 0t20 0" opacity=".5"/></svg>'});
+Object.assign(I,{});
 Object.assign(ART_FN,Object.fromEntries(PZ_A3.map((g,k)=>[g.id,B=>{B.bg('#EFE2C2',.35);B.wc(B.ell(200,160,110,70),g.col[0],{a:.42});B.wc(B.ell(150,120,50,40),g.col[1],{a:.5});B.frame()}])));
 /* ================= v46: أثران — الدفعة الرابعة: الغابة المتحجرة، المدينة الحية، بحر المخلوقات، الموارد والقرارات ================= */
 ATR.push(
@@ -6368,22 +4424,7 @@ function alyMake(lv){const[k,nv,nf]=ALY_LV[lv-1];const tops=shuffle([...Array(k)
   return{k,ev,items:shuffle(ev.slice())}}
 const alyName=e=>e.t==='L'?`الطبقة ${'أبجدهوز'[e.i]}`:e.t==='V'?`العرق ${XAR(e.i+1)}`:`الشق ${XAR(e.i+1)}`;
 function alyRelation(P,a,b){if(a===b||!P.items[a]||!P.items[b])return null;const ia=P.ev.indexOf(P.items[a]),ib=P.ev.indexOf(P.items[b]);if(ia<0||ib<0||ia===ib)return null;return{older:ia<ib?a:b,younger:ia<ib?b:a,distance:Math.abs(ia-ib)}}
-function runALayer(){return pzPlay('pz_alayer',api=>{
-  const P=alyMake(api.lv),u=[];let miss=0,busy=false;
-  const W=300,Hh=40,H=P.k*Hh,fs=P.ev.filter(e=>e.t==='F');
-  api.body.innerHTML=board70Sheet('alayer',`${xHead(board70Image('alayer','slate'),'طبقات الزمن')}<ol class="xnote"><li>الطبقة السفلى ترسبت قبل التي فوقها.</li><li>العرق أحدث من كل طبقة يشقها، وأقدم من أول طبقة لم يصلها.</li>${fs.length?'<li>الشق يزيح ما تحته من طبقات، فهو أحدث منها، وأقدم من الطبقة التي فوقه ولم تُزَح.</li>':''}<li>اضغط الأحداث من الأقدم إلى الأحدث. ويمكنك اختبار علاقة عينتين قبل بناء الترتيب.</li></ol><canvas id="alyCanvas" class="alys" role="img" aria-label="مقطع الصخور والطبقات والعروق والشقوق"></canvas>
-   <div class="alybench"><b>دفتر مقارنة العينات</b><div><label>العينة الأولى <select id="alya">${P.items.map((e,j)=>`<option value="${j}">${alyName(e)}</option>`).join('')}</select></label><label>العينة الثانية <select id="alyb">${P.items.map((e,j)=>`<option value="${j}" ${j===1?'selected':''}>${alyName(e)}</option>`).join('')}</select></label></div><label>فرضيتك <select id="alyrel"><option value="a">العينة الأولى أقدم</option><option value="b">العينة الثانية أقدم</option></select></label><button class="go-btn xsm alt2" id="alycompare">اختبر العلاقة</button><p id="alyresult" aria-live="polite">قارن بين أثرين، ثم سجل ما تستنتجه من الطبقات والقطوع.</p><small id="alyproof">العلاقات المؤكدة: لا شيء بعد.</small></div>
-   <div class="alyt" id="alyt">${P.items.map((e,j)=>`<button data-j="${j}">${alyName(e)}</button>`).join('')}</div><div class="alyo" id="alyo"></div>
-   <div class="xkbtns"><button class="go-btn xsm alt2" id="alyz">امسح</button><button class="go-btn xsm" id="alygo">ثبّت الترتيب</button></div>`);
-  board70Layers(P,$('#alyCanvas'),W,Hh,H);
-  const draw=()=>{api.body.querySelectorAll('[data-j]').forEach(b=>b.classList.toggle('used',u.includes(+b.dataset.j)));$('#alyo').innerHTML=u.length?u.map((j,q)=>`<span>${XAR(q+1)}. ${alyName(P.items[j])}</span>`).join(''):'<small>الأقدم أولًا…</small>'};
-  api.body.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>{if(api.ended||busy)return;const j=+b.dataset.j;if(u.includes(j))u.splice(u.indexOf(j),1);else u.push(j);tone(360+u.length*30,.04);draw()});
-  $('#alyz').onclick=()=>{if(api.ended||busy)return;u.length=0;draw()};
-  function check(){if(api.ended||busy)return;if(u.length<P.items.length){api.msg('رتّب كل الأحداث.');return}const ok=u.every((j,q)=>P.items[j]===P.ev[q]);if(ok){busy=true;sfx.lvl();later(()=>aWin(api,'pz_alayer','قرأت تاريخ الجذع من أوله.'),500);return}
-    miss++;api.wrong();const f=u.findIndex((j,q)=>P.items[j]!==P.ev[q]);if(miss>=3){busy=true;u.length=0;P.ev.forEach(e=>u.push(P.items.indexOf(e)));draw();api.over('هذا الترتيب الصحيح.');return}api.msg(`أول خطأ عند الحدث رقم ${XAR(f+1)}.`)}
-  const proof=[];function compareSamples(){if(api.ended||busy)return;const a=+$('#alya').value,b=+$('#alyb').value;if(a===b){$('#alyresult').textContent='اختر عينتين مختلفتين.';return}const r=alyRelation(P,a,b),claimed=$('#alyrel').value==='a'?a:b,correct=claimed===r.older;if(correct){const key=`${r.older}:${r.younger}`;if(!proof.includes(key))proof.push(key);$('#alyresult').innerHTML=`<b>علاقة صحيحة:</b> ${alyName(P.items[r.older])} أقدم من ${alyName(P.items[r.younger])}. أُضيفت إلى دفتر الأدلة.`}else $('#alyresult').textContent='العلاقة المقترحة لا تتفق مع أثر التلامس بين العينتين. راجع أيهما يقطع الآخر.';$('#alyproof').textContent=`العلاقات المؤكدة: ${proof.length} — ${proof.map(k=>{const[a,b]=k.split(':').map(Number);return alyName(P.items[a])+' أقدم من '+alyName(P.items[b])}).join(' · ')||'لا شيء بعد.'}`}
-  $('#alycompare').onclick=compareSamples;$('#alygo').onclick=check;draw();api.msg('رتّب الأحداث.');pzHook({P,set:()=>{u.length=0;P.ev.forEach(e=>u.push(P.items.indexOf(e)));draw()},check,compareSamples});
-  return{hint:k=>{if(k===1)return'ابدأ بالطبقات من الأسفل إلى الأعلى، ثم أدخل كل عرق أو شق بعد آخر طبقة وصل إليها.';const q=u.findIndex((j,i)=>P.items[j]!==P.ev[i]);const n=q<0?u.length:q;if(n>=P.ev.length)return null;u.length=n;u.push(P.items.indexOf(P.ev[n]));draw();return'وضعت لك الحدث التالي.'},reveal:()=>{u.length=0;P.ev.forEach(e=>u.push(P.items.indexOf(e)));draw();return'هذا الترتيب.'}}})}
+
 
 /* ================= petrified 2: المدينة الحية — which species vanished first, given who went dark ================= */
 const ACT_SP=[['نسغ الجذور','#6E4320'],['الماء الحي','#5F8E86'],['فطر النور','#C9E28E'],['خنافس الحجر','#2B2B33'],['فوانيس الجذور','#F2C553'],['سكان التجاويف','#8A6F5A'],['طحلب الندى','#7FA34F'],['نحل الضباب','#DCE8EC']];
@@ -6393,21 +4434,7 @@ function actAudit(P,gone){const predicted=actAlive(P,gone),observed=P.al,extra=[
 function actMake(lv){const[n,or]=ACT_LV[lv-1];for(let t=0;t<400;t++){const ord=shuffle([...Array(8).keys()]).slice(0,n);const req=ord.map((_,i)=>{if(i<2)return[];const c=shuffle([...Array(i).keys()]).slice(0,1+rnd(Math.min(2,i)));if(or&&c.length===2&&Math.random()<.5)c.or=1;return c});
   const P={n,ord,req};const gone=rnd(n),al=actAlive(P,gone);const dark=al.map((v,i)=>!v?i:-1).filter(i=>i>=0);if(dark.length<2||dark.length>n-2)continue;
   const cands=dark.filter(x=>{const a2=actAlive(P,x);return a2.every((v,i)=>v===al[i])});if(cands.length!==1)continue;return{...P,gone,al}}return actMake(Math.max(1,lv-1))}
-function runACity(){return pzPlay('pz_acity',api=>{
-  const P=actMake(api.lv),n=P.n,nm=i=>ACT_SP[P.ord[i]][0],col=i=>ACT_SP[P.ord[i]][1];let sel=-1,miss=0,busy=false;
-  const rule=i=>{const R=P.req[i];if(!R.length)return`<b>${nm(i)}</b> لا يحتاج أحدًا.`;return`<b>${nm(i)}</b> يعيش على ${R.map(nm).join(R.or?' أو ':' و')}.`};
-  api.body.innerHTML=board70Sheet('acity',`${xHead(board70Image('acity','mushroom'),'المدينة الحية')}<ol class="xnote"><li>كل نوع يبقى مضيئًا ما دام ما يعيش عليه موجودًا.</li><li>نوع واحد اختفى أولًا، وانطفأ بسببه غيره. الأنواع المنطفئة لا تُرى، فلا تعرف أيها اختفى وأيها انطفأ فقط.</li><li>اضغط النوع الذي اختفى أولًا.</li></ol>
-   <div class="aclues"><b>ملاحظات ليان عن المدينة</b><ol>${[...Array(n).keys()].map(i=>`<li>${rule(i)}</li>`).join('')}</ol></div>
-   <div class="actg">${[...Array(n).keys()].map(i=>`<button data-i="${i}" class="${P.al[i]?'lit':'dark'}" style="--c:${col(i)}"><i>${board70Image('acity',P.al[i]?'lit':'dim')}</i><span>${nm(i)}</span></button>`).join('')}</div>
-   <div class="actaudit" id="actaudit" aria-live="polite">اختر نوعًا منطفئًا، ثم اختبر فرضية اختفائه قبل تثبيتها.</div>
-   <div class="xkbtns"><button class="go-btn xsm alt2" id="acttest">حاكِ الفرضية</button><button class="go-btn xsm" id="actgo">هذا اختفى أولًا</button></div>`);
-  const draw=()=>api.body.querySelectorAll('[data-i]').forEach(b=>b.classList.toggle('sel',+b.dataset.i===sel));
-  function simulate(){if(api.ended||busy||sel<0)return;const a=actAudit(P,sel),box=$('#actaudit');if(a.exact){box.innerHTML=`<b>تطابق كامل:</b> لو اختفى «${nm(sel)}» أولًا، فستحدث سلسلة الانطفاء نفسها تمامًا. تستطيع الآن تثبيت الفرضية.`;return}const details=[];a.extra.slice(0,2).forEach(i=>details.push(`سيطفئ «${nm(i)}» رغم أنه مضيء في المشهد`));a.missing.slice(0,2).forEach(i=>details.push(`سيبقي «${nm(i)}» مضيئًا رغم أنه منطفئ`));box.innerHTML=`<b>الفرضية لا تطابق المشهد (${XAR(a.mismatch)} اختلافات).</b><br>${details.join('، ')}${a.mismatch>details.length?'، وهناك اختلافات أخرى':''}. جرّب نوعًا آخر.`}
-  api.body.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{if(api.ended||busy)return;const i=+b.dataset.i;if(P.al[i]){api.msg(`${nm(i)} ما زال مضيئًا.`);return}sel=i;tone(240,.05);draw();$('#actaudit').textContent=`اخترت «${nm(i)}». حاكِ اختفاءه لترى هل يعيد إنتاج المشهد.`});
-  function check(){if(api.ended||busy||sel<0)return;const audit=actAudit(P,sel);if(audit.exact){busy=true;sfx.lvl();api.body.querySelectorAll('.dark').forEach((b,q)=>later(()=>{if(+b.dataset.i!==P.gone)b.classList.add('relit')},300+q*250));later(()=>aWin(api,'pz_acity','عرفت ما اختفى. وحين أعادت الفوانيس توزيع الضوء، فهمت: هذه ليست غابة… هذه مدينة.'),1200);return}
-    miss++;api.wrong();if(miss>=3){busy=true;sel=P.gone;draw();api.over(`اختفى أولًا: ${nm(P.gone)}.`);return}simulate();api.msg('الفرضية لا تعيد إنتاج سلسلة الانطفاء كاملة.')}
-  $('#acttest').onclick=simulate;$('#actgo').onclick=check;draw();api.msg('من اختفى أولًا؟');pzHook({P,pick:i=>{sel=i;draw()},check,simulate});
-  return{hint:k=>{if(k===1)return'افترض أن نوعًا منطفئًا اختفى أولًا، ثم أعد تشغيل سلسلة الاعتماد. الفرض الصحيح وحده يعيد إنتاج مجموعة الانطفاءات نفسها.';if(k>=3)return`الفرض الصحيح: ${nm(P.gone)} اختفى أولًا. اختره ثم اضغط «هذا اختفى أولًا».`;const ex=[...Array(n).keys()].filter(i=>!P.al[i]&&i!==P.gone).map(i=>{const a=actAlive(P,i);return{i,d:a.reduce((s,v,j)=>s+(v!==P.al[j]?1:0),0)}}).sort((a,b)=>b.d-a.d);const x=ex[0];if(!x)return null;return`اختبار استبعاد: لو اختفى ${nm(x.i)} أولًا، لاختلفت النتيجة في ${XAR(x.d)} أنواع عن المشهد. لا يكفي أن يكون منطفئًا؛ يجب أن تتطابق السلسلة كلها.`},reveal:()=>{sel=P.gone;draw();return`اختفى ${nm(P.gone)}.`}}})}
+
 
 /* ================= migrating sea 1: أغاني الأعماق — recognise songs by shape, whatever the depth (transposition) ================= */
 const ASO_N=['قطيع الشمال','قطيع الملح','قطيع الضوء','قطيع العمق','قطيع الصدى','قطيع الغروب'];
@@ -6418,33 +4445,7 @@ function asoMake(lv){const[ns,len,tr,abs]=ASO_LV[lv-1];for(let t=0;t<300;t++){co
   const old=shuffle([...Array(ns).keys()]).slice(0,Math.max(3,ns-1));const gone=pick(old);const now=old.filter(i=>i!==gone);return{ns,sp,abs,gone,old,recO:shuffle(old.slice()).map(i=>tp(sp[i])),recN:shuffle(now.slice()).map(i=>tp(sp[i]))}}return asoMake(Math.max(1,lv-1))}
 function asoFingerprint(song){return song.slice(1).map((v,i)=>v-song[i])}
 function asoFormatFingerprint(song){return asoFingerprint(song).map(v=>v>0?`+${v}`:String(v)).join(' · ')}
-function runASong(){return pzPlay('pz_asong',api=>{
-  const P=asoMake(api.lv);const sel=new Set();let miss=0,busy=false;
-  const staff=ms=>{
-    let x=4;
-    const notes=[],separators=[];
-    ms.forEach((m,i)=>{
-      if(i){separators.push(x+2);x+=8}
-      m.forEach(v=>{notes.push([x+6,46-v*4.4,v]);x+=13});
-    });
-    return board70Staff(ms.flat(),{width:x+6,height:52,lines:[10,19,28,37,46],notes,separators,kind:'sea-staff'});
-  };
-  const playR=ms=>{let t=0;ms.forEach(m=>{m.forEach(v=>{tone(110*2**([0,2,3,5,7,8,10,12,14,15][v]/12),.35,'sine',.05,t);t+=.28});t+=.35})};
-  api.body.innerHTML=board70Sheet('asong',`${xHead(board70Image('asong','whale'),'أغاني الأعماق')}<ol class="xnote"><li>لكل قطيع أغنية بشكل ثابت. في الأعماق قد يغنيها أعلى أو أخفض، لكن المسافات بين نغماتها لا تتغير.</li><li>${P.abs?'قارن تسجيل الصدفة القديمة بتسجيل اليوم. أي قطيع سكت هذا العام؟':'أي القطعان تغني في هذا التسجيل؟ اختر كل الموجود.'}</li></ol>
-   <div class="asol">${P.sp.map((m,i)=>`<button data-i="${i}"><b>${ASO_N[i]}</b>${staff([m])}</button>`).join('')}</div>
-   ${P.abs?`<b class="abrt">تسجيل الصدفة القديمة</b><button class="asor" data-r="o">${staff(P.recO)}</button><b class="abrt">تسجيل اليوم</b><button class="asor" data-r="n">${staff(P.recN)}</button>`:`<b class="abrt">التسجيل</b><button class="asor" data-r="r">${staff(P.rec)}</button>`}
-   <div style="margin:10px 0;padding:10px;border:1px solid #14303E66;border-radius:12px"><b>دفتر بصمات الفواصل</b><p style="font-size:.86em;margin:5px 0">اختر قطيعًا، ثم شغّل تسجيلًا. قارن تغير النغمات لا ارتفاعها المطلق.</p><div id="asoproof" aria-live="polite">اختر قطيعًا لعرض بصمته.</div></div>
-   <div class="xkbtns"><button class="go-btn xsm" id="asogo">${P.abs?'هذا الذي سكت':'هذه القطعان'}</button></div>`);
-  let inspect=-1,proofGroup=P.abs?'o':'r';
-  const drawProof=()=>{const box=$('#asoproof');if(!box)return;if(inspect<0){box.textContent='اختر قطيعًا لعرض بصمته.';return}const rec=P.abs?(proofGroup==='o'?P.recO:P.recN):P.rec;const groups=P.abs?`${proofGroup==='o'?'القديم':'اليوم'}`:'التسجيل';box.innerHTML=`<div><b>${ASO_N[inspect]}</b> · بصمتها: <strong>${asoFormatFingerprint(P.sp[inspect])}</strong></div><small>بصمات ${groups}: ${rec.map((song,i)=>`<span style="display:inline-block;padding:3px 6px;margin:3px;border-radius:8px;background:#14303E12">${i+1}: ${asoFormatFingerprint(song)}</span>`).join('')}</small><small>تذكّر: نقل الأغنية إلى طبقة صوت أخرى لا يغيّر هذه الفواصل.</small>`};
-  const draw=()=>{api.body.querySelectorAll('[data-i]').forEach(b=>{b.classList.toggle('sel',sel.has(+b.dataset.i));b.classList.toggle('focus',inspect===+b.dataset.i)});drawProof()};
-  api.body.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{if(api.ended||busy)return;const i=+b.dataset.i;inspect=i;playR([P.sp[i]]);if(P.abs){sel.clear();sel.add(i)}else sel.has(i)?sel.delete(i):sel.add(i);draw()});
-  api.body.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{proofGroup=b.dataset.r;playR({o:P.recO,n:P.recN,r:P.rec}[b.dataset.r]);drawProof()});
-  function check(){if(api.ended||busy||!sel.size)return;const ok=P.abs?sel.has(P.gone)&&sel.size===1:P.pres.length===sel.size&&P.pres.every(i=>sel.has(i));
-    if(ok){busy=true;sfx.lvl();later(()=>aWin(api,'pz_asong',P.abs?`سكت ${ASO_N[P.gone]} هذا العام.`:'عرفت كل قطيع من شكل أغنيته.'),500);return}
-    miss++;api.wrong();if(miss>=3){busy=true;sel.clear();(P.abs?[P.gone]:P.pres).forEach(i=>sel.add(i));draw();api.over('هذا هو الجواب.');return}api.msg('ليس بالضبط. قارن المسافات بين النغمات، لا ارتفاعها.')}
-  $('#asogo').onclick=check;draw();api.msg('اسمع وقارن.');pzHook({P,set:()=>{sel.clear();(P.abs?[P.gone]:P.pres).forEach(i=>sel.add(i));draw()},check});
-  return{hint:k=>{if(k===1)return'لكل أغنية بصمة من الفواصل: احسب مقدار صعود أو نزول كل نغمة عن التي قبلها، وتجاهل طبقة الصوت المطلقة.';const i=P.abs?P.gone:pick(P.pres),sig=P.sp[i].slice(1).map((v,j)=>{const d=v-P.sp[i][j];return d>0?`تصعد ${XAR(d)}`:d<0?`تنخفض ${XAR(-d)}`:'تثبت'}).join('، ثم ');return P.abs?`القطيع الذي سكت بصمته: ${sig}. ابحث عن هذا التسلسل في التسجيل القديم ولا تجده في تسجيل اليوم.`:`بصمة ${ASO_N[i]} هي: ${sig}. طابقها مع التسجيل بعد تجاهل اختلاف طبقة الصوت.`},reveal:()=>{sel.clear();(P.abs?[P.gone]:P.pres).forEach(i=>sel.add(i));draw();return'هذا الجواب.'}}})}
+
 
 /* ================= migrating sea 2: مفترقات التيار — swarms halve at every fork; find the calmest bay ================= */
 const AFL_LV=[[2,3,0],[2,3,0],[3,4,0],[3,4,0],[3,4,1],[4,5,1],[4,5,1],[4,6,1]];
@@ -6454,41 +4455,13 @@ function aflMake(lv){const[depth,bays,hid]=AFL_LV[lv-1];for(let t=0;t<400;t++){c
   const f=flow(src);const bv=levels[levels.length-1].map(b=>f[b.id]);const mn=Math.min(...bv);if(bv.filter(v=>v===mn).length!==1)continue;if(nodes.some(n=>!n.bay&&!(out[n.id]||[]).length))continue;
   let obs=-1;if(hid){obs=levels[levels.length-1].findIndex(b=>f[b.id]!==mn);const cands=[...Array(200).keys()].map(a=>a+1).filter(a=>flow(a)[levels[levels.length-1][obs].id]===bv[obs]);const mins=new Set(cands.map(a=>{const g=flow(a),v=levels[levels.length-1].map(b=>g[b.id]),m=Math.min(...v);return v.filter(x=>x===m).length===1?v.indexOf(m):-1}));if(mins.size!==1||[...mins][0]<0)continue}
   return{levels,out,src,hid,obs,bv,ans:bv.indexOf(mn)}}return aflMake(Math.max(1,lv-1))}
-function runAFlow(){return pzPlay('pz_aflow',api=>{
-  const P=aflMake(api.lv),L=P.levels,W=300,Hh=60*(L.length-1)+40;let sel=-1,miss=0,busy=false;const pos={};L.forEach((lv,d)=>lv.forEach((nd,j)=>pos[nd.id]=[(j+.5)*W/lv.length,20+d*60]));
-  function paintChannels(){
-    const ctx=board70Canvas($('#aflChannels'),W,Hh);
-    ctx.strokeStyle='#78b4b1';ctx.lineWidth=3;
-    Object.entries(P.out).forEach(([a,next])=>next.forEach(c=>{
-      const [x1,y1]=pos[a],[x2,y2]=pos[c],mid=(y1+y2)/2;
-      ctx.beginPath();ctx.moveTo(x1,y1);ctx.bezierCurveTo(x1,mid,x2,mid,x2,y2);ctx.stroke();
-    }));
-  }
-  const nodes=L.flatMap((level,depth)=>level.filter(nd=>!nd.bay).map(nd=>{
-    const [x,y]=pos[nd.id],start=nd.id===0;
-    return `<i class="board70-flow-node${start?' source':''}" data-afl-node="${nd.id}" data-afl-depth="${depth}" style="left:${x/W*100}%;top:${y/Hh*100}%">${start?(P.hid?'؟':XAR(P.src)):''}</i>`;
-  })).join('');
-  api.body.innerHTML=board70Sheet('aflow',`${xHead(board70Image('aflow','jelly'),'مفترقات التيار')}<ol class="xnote"><li>السرب يبدأ من الأعلى. عند كل مفترق ينقسم بالتساوي على الفروع، والزيادة تذهب للفروع من اليسار أولًا.</li><li>اختر الخليج الذي سيصله أقل عدد من القناديل.</li>${P.hid?`<li>عدد السرب في البداية مجهول، لكن ليان عدّت ${XAR(P.bv[P.obs])} قنديلًا في الخليج المعلَّم.</li>`:''}</ol>
-   <div class="aflw ltr"><div class="board70-flow-map" style="aspect-ratio:${W}/${Hh}"><canvas id="aflChannels" class="aflg" aria-hidden="true"></canvas>${nodes}</div><div class="aflb">${L[L.length-1].map((b,j)=>`<button data-b="${j}" class="${j===P.obs?'obs':''}">${j===P.obs?XAR(P.bv[j]):'⌒'.replace('⌒','')}<i></i></button>`).join('')}</div></div><div id="afltrace" aria-live="polite" style="text-align:center;padding:8px;color:#D7E7DF">شغّل التيار لمشاهدة انتقال السرب بين المفترقات.</div>
-   <div class="xkbtns"><button class="go-btn xsm alt2" id="afltracego">شغّل التيار</button><button class="go-btn xsm" id="aflgo">نعبر من هنا</button></div>`);
-  paintChannels();
-  let tracing=false;const draw=()=>api.body.querySelectorAll('[data-b]').forEach(b=>b.classList.toggle('sel',+b.dataset.b===sel));
-  function trace(){if(tracing||api.ended)return;tracing=true;let depth=0;const nodes=[...api.body.querySelectorAll('[data-afl-node]')];const step=()=>{if(api.ended){tracing=false;return}nodes.forEach(e=>{e.classList.toggle('live',+e.dataset.aflDepth===depth)});$('#afltrace').textContent=depth===0?'بدأ السرب من المنبع.':`وصلت الموجة إلى طبقة المفترقات ${XAR(depth)}؛ لاحظ انقسام كل مجموعة.`;depth++;if(depth<L.length){later(step,520)}else{later(()=>{nodes.forEach(e=>{e.classList.remove('live')});$('#afltrace').textContent='وصل السرب إلى الخلجان. احسب الأعداد ثم اختر الأهدأ.';tracing=false},520)}};step()}
-  $('#afltracego').onclick=trace;
-  api.body.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>{if(api.ended||busy)return;sel=+b.dataset.b;tone(300,.05);draw()});
-  function check(){if(api.ended||busy||sel<0)return;if(sel===P.ans){busy=true;sfx.lvl();later(()=>aWin(api,'pz_aflow',`الخليج الأهدأ وصله ${arN(P.bv[P.ans],AN.jelly||['قنديل واحد','قنديلان','قناديل','قنديلًا'])}${P.bv[P.ans]?'':' (لا شيء)'}.`),500);return}
-    miss++;api.wrong();if(miss>=3){busy=true;sel=P.ans;draw();api.over(`الأهدأ هنا. الأعداد كانت: ${P.bv.map(XAR).join('، ')}.`);return}api.msg(`هذا الخليج يصله ${XAR(P.bv[sel])}. يوجد أهدأ منه.`)}
-  $('#aflgo').onclick=check;draw();api.msg('احسب الانقسامات.');pzHook({P,pick:j=>{sel=j;draw()},check});
-  return{hint:k=>{if(k===1)return P.hid?'عند كل مفترق اقسم العدد بالتساوي، وأعطِ الباقي للفروع من اليسار أولًا. استخدم الخليج المعلّم للتحقق من فرضيتك.':'ابدأ من العدد الظاهر أعلى الشبكة، ثم اتبع كل تفرع: القسمة متساوية والباقي يذهب يسارًا أولًا.';const flow=a=>{const f={};L.flat().forEach(nd=>f[nd.id]=0);f[0]=a;L.forEach(level=>level.forEach(nd=>{const out=P.out[nd.id]||[];if(!out.length)return;const base=Math.floor(f[nd.id]/out.length),rem=f[nd.id]-base*out.length;out.forEach((to,j)=>f[to]+=base+(j<rem?1:0))}));return f};if(k===2){const f=flow(P.src),lv=L[Math.min(1,L.length-2)];const sample=lv[0];return`في أول تفرع، الفرع الأيسر يحمل ${(q=>q===0?'لا شيء':q===1?'قنديلًا واحدًا':q===2?'قنديلين':XAR(q)+(q<=10?' قناديل':' قنديلًا'))(f[sample.id])}. تذكّر أن الباقي يذهب لليسار.`}const j=P.bv.map((v,i)=>({v,i})).filter(q=>q.i!==P.ans).sort((a,b)=>b.v-a.v)[0];return`الخليج ${XAR(j.i+1)} ليس الأهدأ؛ وصله ${(q=>q===0?'لا شيء':q===1?'قنديل واحد':q===2?'قنديلان':XAR(q)+(q<=10?' قناديل':' قنديلًا'))(j.v)}. ابحث عن خليج أقل منه.`},reveal:()=>{sel=P.ans;draw();return'هنا.'}}})}
+
 Object.assign(AN,{jelly:['قنديل واحد','قنديلان','قناديل','قنديلًا']});
 
 const PZ_A4=[
- {id:'pz_alayer',maxLv:8,col:['#8A6F5A','#E8B04A'],name:'طبقات الزمن',lab:'Rock strata',cat:'log',why:'استنتاج تاريخي من آثار مادية: الأسفل أقدم، وما يشق شيئًا أحدث منه.',how:['اقرأ المقطع.','رتّب الأحداث.','ثبّت.'],run:runALayer},
- {id:'pz_acity',maxLv:8,col:['#2A2420','#F2C553'],name:'المدينة الحية',lab:'Living city',cat:'log',why:'لغز نظام بيئي وغياب: تتبع الاعتمادات بين الأنواع لمعرفة السبب الأول لانطفاء حي كامل.',how:['اقرأ من يعيش على من.','لاحظ المنطفئ.','اكتشف المختفي.'],run:runACity},
- {id:'pz_asong',maxLv:8,col:['#14303E','#BFF0F0'],name:'أغاني الأعماق',lab:'Deep songs',cat:'mem',why:'التعرف على نمط بعد تحويله: الشكل ثابت والارتفاع يتغير. وفي المستويات العليا: اكتشاف الغائب.',how:['اسمع البصمات.','قارن التسجيلات.','حدد القطعان.'],run:runASong},
- {id:'pz_aflow',maxLv:8,col:['#14303E','#8A6AA0'],name:'مفترقات التيار',lab:'Current forks',cat:'log',why:'انتشار كميات في شبكة متفرعة، وحساب عكسي للمجهول من ملاحظة واحدة.',how:['تتبع التيار.','قسّم.','اختر الأهدأ.'],run:runAFlow}];
+ ];
 PZ_A4.forEach(g=>{Object.assign(g,{puz:1,hidden:1,noIndex:1,nocd:1,norm:m=>m});G.push(g);GM[g.id]=g});
-Object.assign(I,{pz_alayer:'<svg viewBox="0 0 48 48" fill="#0A0E1C"><rect x="4" y="8" width="40" height="8" opacity=".4"/><rect x="4" y="20" width="40" height="8" opacity=".7"/><rect x="4" y="32" width="40" height="8"/><path d="M22 40V8" stroke="#0A0E1C" stroke-width="3"/></svg>',pz_acity:'<svg viewBox="0 0 48 48" fill="#0A0E1C"><rect x="6" y="18" width="8" height="26"/><rect x="20" y="8" width="8" height="36"/><rect x="34" y="14" width="8" height="30"/></svg>',pz_asong:'<svg viewBox="0 0 48 48" fill="none" stroke="#0A0E1C" stroke-width="3"><path d="M4 30q8-14 16 0t16 0 8-6"/><circle cx="12" cy="18" r="3" fill="#0A0E1C"/></svg>',pz_aflow:'<svg viewBox="0 0 48 48" fill="none" stroke="#0A0E1C" stroke-width="3"><path d="M24 4v12M24 16L12 30M24 16l12 14M12 30l-6 14M12 30l8 14M36 30l6 14"/></svg>'});
+Object.assign(I,{});
 Object.assign(ART_FN,Object.fromEntries(PZ_A4.map((g,k)=>[g.id,B=>{B.bg('#EFE2C2',.35);B.wc(B.ell(200,160,110,70),g.col[0],{a:.42});B.wc(B.ell(150,120,50,40),g.col[1],{a:.5});B.frame()}])));
 /* ================= v47: أثران — الدفعة الخامسة: أرشيف الآثار الأولى، قلب أثران، النهاية ================= */
 ATR.push({m:0,t:'في الأرشيف الأول، ورقة بخط يعقوب وهو شيخ: «لم نضِع. اخترنا. سلمى ترسم، وحمدان يطبخ للفوانيس، وأنا ما زلت أعدّ. أخبروا عيسى أننا بخير».'},
@@ -6509,21 +4482,7 @@ function arlHypotheses(S,ev){return S.map((row,i)=>i).filter(i=>ev.every(e=>S[i]
 function arlMake(lv){const[ns,na,nev]=ARL_LV[lv-1],A=ARL_AT.slice(0,na);for(let t=0;t<500;t++){const T=A.map(a=>rnd(a.v.length));const tr=rnd(ns);const S=[...Array(ns)].map((_,i)=>{if(i===tr)return T.slice();const s=T.slice(),k=rnd(na);let v;do v=rnd(A[k].v.length);while(v===T[k]);s[k]=v;return s});
   const ev=shuffle([...Array(na).keys()]).slice(0,nev).map(k=>({k,v:T[k]}));const hypotheses=arlHypotheses(S,ev);if(hypotheses.length!==1||hypotheses[0]!==tr)continue;const all=[];const rec=(a)=>{if(a.length===na){all.push(a.slice());return}for(let v=0;v<A[a.length].v.length;v++){a.push(v);rec(a);a.pop()}};rec([]);
   const ok=X=>ev.every(e=>X[e.k]===e.v)&&S.filter(s=>s.every((v,j)=>v===X[j])).length===1&&S.every(s=>{const d=s.filter((v,j)=>v!==X[j]).length;return d===0||d===1});const sols=all.filter(ok);if(sols.length!==1)continue;return{ns,na,A,T,S,tr,ev}}return arlMake(Math.max(1,lv-1))}
-function runARelic(){return pzPlay('pz_arelic',api=>{
-  const P=arlMake(api.lv),u=Array(P.na).fill(-1);let miss=0,busy=false,hyp=-1;
-  api.body.innerHTML=board70Sheet('arelic',`${xHead(board70Image('arelic','seal'),'أرشيف الآثار الأولى')}<ol class="xnote"><li>مصدر واحد صادق في كل ما يقول. كل مصدر غيره أخطأ في شيء واحد فقط.</li><li>اختبر فرضية المصدر: يجب أن تطابق الدليل المباشر، وأن يختلف كل مصدر آخر عنها في أمر واحد بالضبط. بعد نجاح الفرضية استخدمها لملء صف الحقيقة.</li></ol>
-   ${P.ev.length?`<div class="aclues"><b>دليل لا يُجادَل</b><ol>${P.ev.map(e=>`<li>${P.A[e.k].n}: ${P.A[e.k].v[e.v]}.</li>`).join('')}</ol></div>`:''}
-   <div class="arlt"><table><thead><tr><th>المصدر</th>${P.A.map(a=>`<th>${a.n}</th>`).join('')}<th>اختبار</th></tr></thead><tbody>${P.S.map((s,i)=>`<tr data-source-row="${i}"><th>${board70Image('arelic','paper')}${ARL_SRC[i]}</th>${s.map((v,j)=>`<td data-source-cell="${i}-${j}">${P.A[j].v[v]}</td>`).join('')}<td><button class="arlhyp" data-hyp="${i}" aria-pressed="false">اختبر</button></td></tr>`).join('')}<tr class="arlu"><th>الحقيقة</th>${P.A.map((a,j)=>`<td><button data-j="${j}"></button></td>`).join('')}<td>—</td></tr></tbody></table></div>
-   <div class="arl-hyp-status" id="arlhypstatus" aria-live="polite">اختبر مصدرًا لترى هل تتسق روايته مع الأدلة وبقية المصادر.</div><div class="xkbtns"><button class="go-btn xsm alt2" id="arluse" disabled>استخدم الرواية المتسقة</button><button class="go-btn xsm" id="arlgo">هذه الحقيقة</button></div>`);
-  const draw=()=>api.body.querySelectorAll('[data-j]').forEach(b=>{const j=+b.dataset.j;b.textContent=u[j]<0?'؟':P.A[j].v[u[j]];b.classList.toggle('set',u[j]>=0)});
-  const testHyp=i=>{hyp=i;const evBad=P.ev.filter(e=>P.S[i][e.k]!==e.v),diffs=P.S.map((row,j)=>({j,d:row.filter((v,k)=>v!==P.S[i][k]).length})).filter(x=>x.j!==i),badDiff=diffs.filter(x=>x.d!==1);const valid=!evBad.length&&!badDiff.length;api.body.querySelectorAll('[data-hyp]').forEach(b=>{const on=+b.dataset.hyp===i;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))});api.body.querySelectorAll('[data-source-row]').forEach(b=>b.classList.toggle('hyp-row',+b.dataset.sourceRow===i));$('#arluse').disabled=!valid;$('#arlhypstatus').textContent=valid?`فرضية متسقة: ${ARL_SRC[i]}. الدليل المباشر متحقق، وكل مصدر آخر يختلف في أمر واحد بالضبط.`:`فرضية غير متسقة: ${evBad.length?`تخالف ${XAR(evBad.length)} من الأدلة المباشرة. `:''}${badDiff.length?`عدد الاختلافات عن المصادر الأخرى ليس واحدًا في ${XAR(badDiff.length)} مصادر.`:'الدليل المباشر لا يطابقها.'}`;return valid};
-  api.body.querySelectorAll('[data-hyp]').forEach(b=>b.onclick=()=>{if(api.ended||busy)return;testHyp(+b.dataset.hyp)});
-  $('#arluse').onclick=()=>{if(api.ended||busy||hyp<0||!testHyp(hyp))return;P.S[hyp].forEach((v,j)=>u[j]=v);draw();api.msg('نقلت الرواية المتسقة إلى صف الحقيقة. راجعها ثم ثبّت.');};
-  api.body.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>{if(api.ended||busy)return;const j=+b.dataset.j;u[j]=u[j]+1>=P.A[j].v.length?-1:u[j]+1;tone(420,.03);draw()});
-  function check(){if(api.ended||busy)return;if(u.includes(-1)){api.msg('اختر في كل عمود.');return}if(u.every((v,j)=>v===P.T[j])){busy=true;sfx.lvl();later(()=>aWin(api,'pz_arelic',`الصادق كان: ${ARL_SRC[P.tr]}.`),500);return}
-    miss++;api.wrong();if(miss>=3){busy=true;P.T.forEach((v,j)=>u[j]=v);draw();api.over(`الصادق كان: ${ARL_SRC[P.tr]}.`);return}api.msg(`${arN(u.filter((v,j)=>v!==P.T[j]).length,AN.thing||['أمر واحد','أمران','أمور','أمرًا'])} غير صحيح.`)}
-  $('#arlgo').onclick=check;draw();api.msg('اختبر الروايات.');pzHook({P,set:()=>{P.T.forEach((v,j)=>u[j]=v);draw()},testHyp,check});
-  return{hint:k=>{if(k===1)return'افترض أن مصدرًا ما هو الصادق: يجب أن يطابق الدليل المباشر، وأن يختلف كل مصدر آخر عنه في أمر واحد فقط.';if(k===2)return`${ARL_SRC[(P.tr+1)%P.ns]} ليس هو الصادق.`;const j=u.findIndex((v,q)=>v!==P.T[q]);if(j<0)return null;u[j]=P.T[j];draw();return'ثبّت لك عمودًا.'},reveal:()=>{P.T.forEach((v,j)=>u[j]=v);draw();return'هذه الحقيقة.'}}})}
+
 Object.assign(AN,{thing:['أمر واحد','أمران','أمور','أمرًا']});
 
 /* ================= the heart: reverse discovery — undo the wanderer's seasons to find the original map ================= */
@@ -6537,68 +4496,7 @@ function ahtMake(lv){const[n,no,nc]=AHT_LV[lv-1];for(let t=0;t<200;t++){const o=
   for(let k=0;k<no&&fake.length<nc*2;k++){let h=g;ops.slice().reverse().forEach((op,i)=>{if(no-1-i!==k)h=ahtApply(h,n,inv(op))});fake.push(h)}
   const uniq=[o.join()];const cands=[o];for(const f of shuffle(fake)){if(!uniq.includes(f.join())){uniq.push(f.join());cands.push(f)}if(cands.length>=nc)break}if(cands.length<nc)continue;
   const order=shuffle([...Array(nc).keys()]);return{n,ops,o,g,cands:order.map(i=>cands[i]),ans:order.indexOf(0)}}return ahtMake(Math.max(1,lv-1))}
-function runAHeart(){return pzPlay('pz_aheart',api=>{
-  const P=ahtMake(api.lv),n=P.n;let sel=-1,miss=0,busy=false,step=0,work=P.g.slice();
-  const map=g=>`<div class="ahtm heart-tiles" dir="ltr" style="--n:${n}">${g.map(v=>`<i class="${v?'l':''}"></i>`).join('')}</div>`;
-  const opTxt=op=>`${op.r!=null?'الصف':'العمود'} ${XAR((op.r??op.c)+1)} ${op.r!=null?(op.k>0?'→':'←'):(op.k>0?'↓':'↑')} ${XAR(Math.abs(op.k))}`;
-  const nextOp=()=>P.ops[P.ops.length-1-step];
-  const track=(axis,index,dir)=>{
-    const arrow=axis==='r'?(dir<0?'←':'→'):(dir<0?'↑':'↓');
-    const row=axis==='r'?index+2:dir<0?1:n+2;
-    const col=axis==='c'?index+2:dir<0?1:n+2;
-    const label=`${axis==='r'?'الصف':'العمود'} ${XAR(index+1)} ${arrow}`;
-    return `<button type="button" class="heart-shift" data-axis="${axis}" data-index="${index}" data-dir="${dir}" style="grid-area:${row}/${col}" aria-label="${label}">${arrow}</button>`;
-  };
-  const tracks=Array.from({length:n},(_,k)=>['r','c'].map(axis=>track(axis,k,-1)+track(axis,k,1)).join('')).join('');
-  const opCard=(op,k)=>{
-    const row=op.r!=null,idx=row?op.r:op.c,arrow=row?(op.k>0?'→':'←'):(op.k>0?'↓':'↑');
-    return `<span class="heart-op" data-step="${k}" aria-label="${row?'الصف':'العمود'} ${XAR(idx+1)}، ${arrow} ${XAR(Math.abs(op.k))}">
-      <i aria-hidden="true">${row?'☰':'Ⅲ'}</i><b>${XAR(idx+1)}</b><strong>${arrow}</strong><small>${XAR(Math.abs(op.k))}</small>
-    </span>`;
-  };
-  const renderWork=()=>{
-    $('#ahtwork').innerHTML=map(work);
-    api.body.querySelectorAll('[data-step]').forEach(b=>{
-      const i=+b.dataset.step,active=P.ops.length-1-step;
-      b.classList.toggle('current',i===active);
-      b.classList.toggle('undone',i>active);
-    });
-    api.body.querySelectorAll('.heart-shift').forEach(b=>b.disabled=step===P.ops.length);
-    $('#ahtback').disabled=step===0;
-    $('#ahtcount').textContent=`${XAR(step)} / ${XAR(P.ops.length)}`;
-  };
-  api.body.innerHTML=board70Sheet('aheart',`${xHead(board70Image('aheart','signal'),'قلب أَثْرَان')}
-    <p class="heart-instruction">ابدأ من الحركة المضيئة، وأزح مسارها بالاتجاه المعاكس.</p>
-    <div class="heart-timeline" dir="ltr" aria-label="حركات الطوّاف">${P.ops.map(opCard).join('')}</div>
-    <div class="heart-board" dir="ltr" style="--n:${n}">${tracks}<div id="ahtwork" style="grid-area:2/2/span ${n}/span ${n}"></div></div>
-    <div class="heart-tools"><span id="ahtcount" aria-live="polite"></span><button type="button" id="ahtback">تراجع</button><button type="button" id="ahtreset">أعد الخريطة</button></div>
-    <b class="abrt">طابق الساحل القديم</b><div class="ahtc">${P.cands.map((c,i)=>`<button type="button" data-i="${i}" aria-label="خريطة ${XAR(i+1)}">${map(c)}</button>`).join('')}</div>
-    <div class="xkbtns"><button class="go-btn xsm" id="ahtgo">ثبّت الخريطة</button></div>`);
-  const draw=()=>api.body.querySelectorAll('[data-i]').forEach(b=>b.classList.toggle('sel',+b.dataset.i===sel));
-  const compareWork=()=>{api.body.querySelectorAll('[data-i]').forEach(b=>b.classList.toggle('work-match',step===P.ops.length&&P.cands[+b.dataset.i].join()===work.join()));};
-  const update=()=>{renderWork();draw();compareWork()};
-  function reverse(axis,index,direction){
-    if(api.ended||busy||step>=P.ops.length)return;
-    const op=nextOp(),row=op.r!=null;
-    if(axis!==(row?'r':'c')||index!==(row?op.r:op.c)||direction!==-Math.sign(op.k)){
-      api.msg('اقرأ رقم المسار في القطعة المضيئة، واختر اتجاهها المعاكس.');return;
-    }
-    work=ahtApply(work,n,{...op,k:-op.k});step++;update();tone(360+step*24,.07);
-    api.msg(step===P.ops.length?'طابق الساحل الذي بنيته مع إحدى القطع.':'عكست الحركة. انتقل للقطعة المضيئة.');
-  }
-  const reverseCurrent=()=>{
-    if(step>=P.ops.length)return;
-    const op=nextOp(),axis=op.r!=null?'r':'c';
-    api.body.querySelector(`[data-axis="${axis}"][data-index="${op[axis]}"][data-dir="${-Math.sign(op.k)}"]`)?.click();
-  };
-  api.body.querySelectorAll('.heart-shift').forEach(b=>b.onclick=()=>reverse(b.dataset.axis,+b.dataset.index,+b.dataset.dir));
-  $('#ahtback').onclick=()=>{if(api.ended||busy||step<=0)return;const op=P.ops[P.ops.length-step];work=ahtApply(work,n,op);step--;update();api.msg('أعدت الحركة السابقة إلى الخريطة.')};
-  $('#ahtreset').onclick=()=>{if(api.ended||busy)return;work=P.g.slice();step=0;sel=-1;update();api.msg('بدأت من خريطة اليوم.')};
-  api.body.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{if(api.ended||busy)return;sel=+b.dataset.i;draw()});
-  function check(){if(api.ended||busy||sel<0)return;if(step<P.ops.length){api.msg(`اعكس الحركات أولًا. بقي ${XAR(P.ops.length-step)}.`);return}const reconstructed=P.cands.findIndex(c=>c.join()===work.join());if(reconstructed!==P.ans){api.msg('راجع ترتيب العكس؛ الخريطة الناتجة لا تطابق الخريطة القديمة المعروضة.');return}if(sel===reconstructed){busy=true;sfx.lvl();later(()=>aWin(api,'pz_aheart','عرفت الخريطة القديمة. لم تكن خاطئة؛ كانت الأرض هي التي مشت.'),600);return}
-    miss++;api.wrong();if(miss>=2){busy=true;sel=reconstructed;draw();api.over('هذه الخريطة القديمة.');return}api.msg('خريطتك المعاد بناؤها صحيحة، لكن اختر الصورة المطابقة لها.')}
-  $('#ahtgo').onclick=check;update();api.msg('اعكس حركات الطوّاف من الأخيرة إلى الأولى.');pzHook({P,pick:i=>{sel=i;draw()},reverse:reverseCurrent,reset:()=>$('#ahtreset').click(),check});
-  return{hint:k=>{if(k===1)return'ارجع من الخطوة الأخيرة إلى الأولى، وفي كل خطوة أزح عكس الاتجاه؛ الصف يعكس يمين/يسار والعمود يعكس أعلى/أسفل.';const last=nextOp();if(step<P.ops.length&&k===2)return`حرّك ${opTxt({...last,k:-last.k})} لعكس القطعة المضيئة.`;if(step<P.ops.length){reverseCurrent();return'عكست لك حركة واحدة فقط؛ أكمل من الحركة السابقة.'}const w=P.cands.findIndex((c,i)=>c.join()===work.join());return`الخريطة الناتجة تطابق الخيار ${XAR(w+1)}.`},reveal:()=>{work=P.o.slice();step=P.ops.length;sel=P.ans;update();return'هذه الخريطة القديمة بعد عكس كل الحركات.'}}})}
+
 Object.assign(AN,{cell:['خانة','خانتين','خانات','خانة']});
 
 /* ================= the finale: five quiet panels ================= */
@@ -6621,10 +4519,9 @@ function aTheme(){const m=AMOTIF.concat([4,5,7,5,4,2,1,2]);m.forEach((v,i)=>{ton
 {const e=AENC.find(x=>x.k==='twaf');const d0=e.d;Object.defineProperty(e,'d',{get(){const a=aState();return d0+(a.done&&a.done.pz_aheart?' — في القلب عرفنا سره: هو الذي يحرك الساحل في هجرته، موسمًا بعد موسم. لم تكن الخرائط القديمة خاطئة؛ كانت متأخرة.':'')}})}
 
 const PZ_A5=[
- {id:'pz_arelic',maxLv:8,col:['#C8A24A','#3A2616'],name:'أرشيف الآثار الأولى',lab:'Conflicting sources',cat:'log',why:'روايات متعارضة لحدث واحد: تفترض صدق مصدر وتختبر اتساق الباقين، كما يفعل المؤرخون.',how:['اقرأ المصادر.','افترض واختبر.','ثبّت الحقيقة.'],run:runARelic},
- {id:'pz_aheart',maxLv:8,col:['#F2C553','#5E8A4E'],name:'قلب أَثْرَان',lab:'Reverse discovery',cat:'spa',why:'اكتشاف عكسي: تبدأ من النتيجة وتلغي الخطوات بالعكس حتى تصل إلى البداية.',how:['اقرأ خطوات الطوّاف.','ارجع بالزمن.','اختر الخريطة القديمة.'],run:runAHeart}];
+ ];
 PZ_A5.forEach(g=>{Object.assign(g,{puz:1,hidden:1,noIndex:1,nocd:1,norm:m=>m});G.push(g);GM[g.id]=g});
-Object.assign(I,{pz_arelic:'<svg viewBox="0 0 48 48" fill="none" stroke="#0A0E1C" stroke-width="3"><rect x="6" y="6" width="36" height="36"/><path d="M6 18h36M6 30h36M18 6v36"/></svg>',pz_aheart:'<svg viewBox="0 0 48 48" fill="#0A0E1C"><path d="M24 44L6 22l8-12h20l8 12z"/></svg>'});
+Object.assign(I,{});
 Object.assign(ART_FN,Object.fromEntries(PZ_A5.map((g,k)=>[g.id,B=>{B.bg('#EFE2C2',.35);B.wc(B.ell(200,160,110,70),g.col[0],{a:.42});B.wc(B.ell(150,120,50,40),g.col[1],{a:.5});B.frame()}])));
 /* ================= v48: أثران — الدفعة السادسة: العوالم الخمسة السرية ================= */
 let aHour=()=>new Date().getHours();
@@ -6673,23 +4570,7 @@ function wboMake(lv){const[nb,extra]=WBO_LV[lv-1];for(let t=0;t<400;t++){const J
   if(extra)all.push([J[Math.floor(nb/2)],nb+1]);
   return{nb,J,all,order:shuffle([...Array(all.length).keys()]),extra:extra?nb:-1,_fallback:true,_requested:lv,_layout:'unique-open-chain'};
 }
-function runWBone(){return pzPlay('pz_wbone',api=>{
-  const P=wboMake(api.lv),u=[];let miss=0,busy=false;const jg=k=>`<span class="board70-joint" aria-label="مفصل ${XAR(k+1)}">${['○','□','△','☆','◇','+','⬡','⋈','⊡','≈','×'][k]}</span>`;
-  const bone=(i,fl)=>{const b=P.all[i],[l,r]=fl?[b[1],b[0]]:b;return`<span class="wbb"><i>${jg(l)}</i><em></em><i>${jg(r)}</i></span>`};
-  api.body.innerHTML=board70Sheet('wbone',`${xHead(board70Image('wbone','skull'),'وادي الهياكل')}<ol class="xnote"><li>كل عظمة لها مفصلان. العظمة التالية تبدأ بالمفصل الذي انتهت به السابقة.</li><li>ابدأ من الجمجمة وانتهِ بالذيل، واستعمل كل العظام${P.extra>=0?'، إلا عظمة واحدة غريبة ليست من هذا الهيكل':''}.</li></ol>
-   <div class="wbch ltr"><span class="wbend">${board70Image('wbone','skull')}الجمجمة ${jg(P.J[0])}</span><div id="wbc" class="wbc"></div><span class="wbend">${board70Image('wbone','tail')}${jg(P.J[P.nb])} الذيل</span></div>
-   <div class="wbt" id="wbt">${P.order.map(i=>`<button data-i="${i}">${bone(i)}</button>`).join('')}</div>
-   <div class="xkbtns"><button class="go-btn xsm alt2" id="wbz">فك الهيكل</button><button class="go-btn xsm" id="wbgo">ركّب</button></div>`);
-  const chain=()=>{let j=P.J[0];return u.map(i=>{const b=P.all[i],fl=b[0]!==j&&b[1]===j;j=fl?b[0]:b[1];return[i,fl]})};
-  const draw=()=>{$('#wbc').innerHTML=chain().map(([i,fl])=>bone(i,fl)).join('')||'<small>اضغط العظام بالترتيب…</small>';api.body.querySelectorAll('[data-i]').forEach(b=>b.classList.toggle('used',u.includes(+b.dataset.i)))};
-  api.body.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{if(api.ended||busy)return;const i=+b.dataset.i;if(u.includes(i)){u.splice(u.indexOf(i));draw();return}let j=P.J[0];chain().forEach(([q,fl])=>{const bb=P.all[q];j=fl?bb[0]:bb[1]});const bb=P.all[i];if(bb[0]!==j&&bb[1]!==j){tone(140,.06);api.msg('هذا المفصل لا يدخل في السابق.');return}u.push(i);tone(260+u.length*30,.06);draw()});
-  $('#wbz').onclick=()=>{if(api.ended||busy)return;u.length=0;draw()};
-  function check(){if(api.ended||busy)return;let j=P.J[0];chain().forEach(([q,fl])=>{const bb=P.all[q];j=fl?bb[0]:bb[1]});if(u.length===P.nb&&j===P.J[P.nb]){busy=true;sfx.lvl();later(()=>aSwWin(api,'bones','اكتمل الهيكل.'),600);return}
-    miss++;api.wrong();if(miss>=3){busy=true;api.over('الهيكل بقي ناقصًا.');return}api.msg(u.length<P.nb?'الهيكل ناقص.':'الذيل لا يدخل في آخر مفصل.')}
-  $('#wbgo').onclick=check;draw();api.msg('ركّب الهيكل.');
-  const solve=()=>{const used=Array(P.all.length).fill(0),out=[];const rec=(j,d)=>{if(d===P.nb)return j===P.J[P.nb];for(let i=0;i<P.all.length;i++){if(used[i])continue;const b=P.all[i];const nx=b[0]===j?b[1]:b[1]===j?b[0]:-1;if(nx<0)continue;used[i]=1;out.push(i);if(rec(nx,d+1))return true;out.pop();used[i]=0}return false};rec(P.J[0],0);return out};
-  pzHook({P,set:()=>{u.length=0;u.push(...solve());draw()},check});
-  return{hint:k=>{if(k===1)return'ابحث عن المفاصل التي تظهر مرة واحدة فقط: هي غالبًا عند الطرفين أو في العظمة الغريبة.';const s=solve();if(u.length<s.length&&u.every((v,q)=>v===s[q])){u.push(s[u.length]);draw();return'أضفت لك العظمة التالية.'}u.length=0;u.push(s[0]);draw();return'بدأت لك من الجمجمة.'},reveal:()=>{u.length=0;u.push(...solve());draw();return'هذا الهيكل.'}}})}
+
 
 /* ================= secret 2: حديقة الأبواغ — light spreads by a one-neighbour rule; which spores to touch? ================= */
 const WSP_LV=[[7,1,1],[7,2,1],[9,2,1],[9,2,2],[9,3,2],[11,3,2],[11,3,2],[13,3,2]];
@@ -6697,32 +4578,7 @@ const wspStep=a=>a.map((_,i)=>((a[i-1]||0)^(a[i+1]||0)));
 const wspRun=(a,s)=>{const rows=[a];for(let k=0;k<s;k++)rows.push(wspStep(rows[rows.length-1]));return rows};
 function wspMake(lv){const[n,s,nt]=WSP_LV[lv-1];for(let t=0;t<300;t++){const pick_=shuffle([...Array(n).keys()]).slice(0,nt);const a0=Array(n).fill(0);pick_.forEach(i=>a0[i]=1);const tg=wspRun(a0,s)[s];if(tg.every(v=>!v))continue;
   let cnt=0;const combos=[];const rec=(st,arr)=>{if(arr.length===nt){const b=Array(n).fill(0);arr.forEach(i=>b[i]=1);if(wspRun(b,s)[s].join()===tg.join())cnt++;return}for(let i=st;i<n;i++){arr.push(i);rec(i+1,arr);arr.pop()}};rec(0,[]);if(cnt!==1)continue;return{n,s,nt,a0,tg}}return wspMake(Math.max(1,lv-1))}
-function runWSpore(){return pzPlay('pz_wspore',api=>{
-  const P=wspMake(api.lv),n=P.n,u=Array(n).fill(0);let miss=0,busy=false;
-  const row=(a,cls='')=>`<div class="wspr spore-bed ${cls}" style="--n:${n}">${a.map((v,i)=>`<i class="${v?'on':''}" aria-label="بوغة ${XAR(i+1)} ${v?'مضيئة':'خافتة'}"></i>`).join('')}</div>`;
-  api.body.innerHTML=board70Sheet('wspore',`${xHead(board70Image('wspore','active'),'حديقة الأبواغ')}
-    <div class="spore-legend"><span>${board70Image('wspore','active')}${XAR(P.nt)} بذور</span><span>← ${XAR(P.s)} نبضات</span></div>
-    <b class="abrt">النمط المطلوب</b>${row(P.tg,'tg')}
-    <b class="abrt">ازرع الضوء</b><div class="wspr spore-bed ltr in" style="--n:${n}">${u.map((_,i)=>`<button type="button" data-i="${i}" aria-label="بوغة ${XAR(i+1)}"></button>`).join('')}</div>
-    <p class="spore-rule">تضيء البوغة إذا أضاء جار واحد فقط من جاريها.</p><div id="wspo" aria-live="polite"></div>
-    <div class="xkbtns"><button class="go-btn xsm alt2" id="wspPeek">عاين النبضات</button><button class="go-btn xsm" id="wspgo">أرسل الضوء</button></div>`);
-  const draw=()=>api.body.querySelectorAll('[data-i]').forEach(b=>{
-    const on=Boolean(u[+b.dataset.i]);b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));
-  });
-  api.body.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{
-    if(api.ended||busy)return;
-    const i=+b.dataset.i;
-    if(!u[i]&&u.filter(Boolean).length>=P.nt){api.msg(`الحد ${XAR(P.nt)} بذور.`);return}
-    u[i]^=1;tone(u[i]?660:330,.05);$('#wspo').replaceChildren();draw();
-  });
-  function showRows(rows){
-    $('#wspo').innerHTML=rows.slice(1).map((r,k)=>`<div class="spore-pulse" style="--delay:${k*90}ms"><b>${XAR(k+1)}</b>${row(r,k===rows.length-2?'last':'')}</div>`).join('');
-  }
-  function preview(){if(api.ended||busy)return;if(u.filter(Boolean).length!==P.nt){api.msg(`المس ${arN(P.nt,AN.spore||['بوغة واحدة','بوغتين','بوغات','بوغة'])} بالضبط قبل المعاينة.`);return}showRows(wspRun(u.slice(),P.s));api.msg('هذه معاينة فقط؛ اختياراتك ما زالت قابلة للتعديل.')}
-  function go(){if(api.ended||busy)return;if(u.filter(Boolean).length!==P.nt){api.msg(`المس ${arN(P.nt,AN.spore||['بوغة واحدة','بوغتين','بوغات','بوغة'])} بالضبط.`);return}const rows=wspRun(u.slice(),P.s);showRows(rows);
-    if(rows[P.s].join()===P.tg.join()){busy=true;sfx.lvl();later(()=>aSwWin(api,'spores','ردّت الحديقة.'),700);return}miss++;api.wrong();if(miss>=3){busy=true;api.over('سكتت الحديقة.');return}api.msg('هذه ليست رسالتهم. انظر كيف انتشر ضوؤك.')}
-  $('#wspPeek').onclick=preview;$('#wspgo').onclick=go;draw();api.msg('المس الأبواغ.');pzHook({P,set:()=>{P.a0.forEach((v,i)=>u[i]=v);draw()},go});
-  return{hint:k=>{if(k===1)return'ارجع خطوة: البوغة المضيئة في الرسالة يكون أحد جاريها فقط مضيئًا قبلها بنبضة.';const i=P.a0.findIndex((v,j)=>v&&!u[j]);if(i<0)return'كل البذور الصحيحة التي كشفها التلميح مختارة بالفعل؛ احتفظ بها وأكمل مقارنة الجيران.';const wrong=u.findIndex((v,j)=>v&&!P.a0[j]);if(u.filter(Boolean).length>=P.nt&&wrong>=0)u[wrong]=0;else if(u.filter(Boolean).length>=P.nt)return'اختياراتك الحالية لا تتسع لبذرة أخرى؛ أزل اختيارًا تشك فيه ثم اطلب التلميح.';u[i]=1;draw();return`أضفت البوغة الصحيحة رقم ${XAR(i+1)} مع الحفاظ على اختياراتك الصحيحة السابقة.`},reveal:()=>{P.a0.forEach((v,i)=>u[i]=v);draw();return'هذه.'}}})}
+
 Object.assign(AN,{spore:['بوغة واحدة','بوغتين','بوغات','بوغة'],pulse:['نبضة واحدة','نبضتين','نبضات','نبضة']});
 
 /* ================= secret 3: السفينة التي لم تُبحر — order log pages dated in four different calendars ================= */
@@ -6733,28 +4589,7 @@ function wlgMake(lv){const[k,nf]=WLG_LV[lv-1];const Y0=388,M0=5+rnd(4),MIG=4,SPR
     if(f===2){const r=Math.floor((abs-(Y0*12+MIG))/12)+(M0<=MIG?1:0);return{abs,kind:'whale',txt:`في الهجرة رقم ${XAR(r)} للحيتان المضيئة منذ وصلنا.`}}const s=Math.floor((abs-(Y0*12+SPR))/12)+(M0<=SPR?1:0);return{abs,kind:'spring',txt:`في الربيع رقم ${XAR(s)} منذ وصلنا.`}});
   if(new Set(pages.map(p=>p.txt)).size<k)continue;return{k,Y0,M0,MIG,SPR,pages,order:shuffle([...Array(k).keys()])}}return wlgMake(Math.max(1,lv-1))}
 const WLG_LINE=['حمدان: «الهيكل اكتمل. يعقوب يقول إنه سيعدّ ألواحه أولًا».','سلمى: «رسمت الشراع اليوم. لونته بلون الأبواغ في الليل».','عيسى: «أمي ستعرفني من بعيد. ما زلت أذكر نافذتها».','يعقوب: «كل شيء جاهز… إلا نحن».','سلمى: «جلسنا حول السفينة حتى الفجر. لم يقل أحد: لنبحر».','حمدان: «طبخت للفوانيس الليلة. صاروا يعرفون رائحة قدري».','عيسى: «سأبحر وحدي بالقارب الصغير. هم سيبقون، وأنا سأخبر أمي».'];
-function runWLog(){return pzPlay('pz_wlog',api=>{
-  const P=wlgMake(api.lv),u=[];let miss=0,busy=false;
-  api.body.innerHTML=board70Sheet('wlog',`${xHead(board70Image('wlog','journal'),'السفينة التي لم تُبحر')}<ol class="xnote"><li>اسحب صفحات السجل إلى المسار الزمني، أو اختر صفحة ثم موضعها.</li></ol>
-   <div class="aclues"><b>ما نعرفه</b><ol><li>وصلت البعثة في الشهر ${XAR(P.M0+1)} من سنة ${XAR(P.Y0)} من تقويم الملوك. «القمر الأول» = الشهر الذي بعده.</li><li>الحيتان المضيئة تهاجر كل سنة في الشهر ${XAR(P.MIG+1)}، والربيع يبدأ في الشهر ${XAR(P.SPR+1)}.</li><li>السنة اثنا عشر شهرًا.</li></ol></div>
-   <div class="wlgp">${P.order.map(i=>{const g=P.pages[i],labels={kings:'تقويم الملوك',moon:'عدّ الأقمار',whale:'هجرة الحيتان',spring:'مواسم الربيع'};return`<button type="button" data-i="${i}" data-tok="${i}"><span class="wlg-cal" style="display:flex;align-items:center;gap:7px;color:#8D693A;font-weight:800">${board70Image('wlog','clock')}<small>${labels[g.kind]}</small></span><p>${g.txt}</p><small>${WLG_LINE[i%WLG_LINE.length]}</small><b></b></button>`}).join('')}</div><div id="wlgTimeline" class="journal-timeline" style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:10px 0" aria-live="polite">${P.pages.map((_,i)=>`<span tabindex="0" data-wlg-slot="${i}" data-slot="${i}" aria-label="الموضع ${XAR(i+1)}" style="min-width:28px;padding:5px 8px;border:1px dashed #9A896E;border-radius:8px;color:#7B6548">${XAR(i+1)}</span>`).join('')}</div>
-   <div class="xkbtns"><button class="go-btn xsm alt2" id="wlgz">امسح</button><button class="go-btn xsm" id="wlggo">ثبّت الترتيب</button></div>`);
-  const draw=()=>{api.body.querySelectorAll('[data-i]').forEach(b=>{const q=u.indexOf(+b.dataset.i);b.querySelector('b').textContent=q>=0?XAR(q+1):'';b.classList.toggle('set',q>=0)});api.body.querySelectorAll('[data-wlg-slot]').forEach(e=>{const q=+e.dataset.wlgSlot;e.innerHTML=u[q]===undefined?XAR(q+1):`${board70Image('wlog','page')}<b>${XAR(q+1)}</b>`;e.style.background=u[q]===undefined?'transparent':'#E6D8B9';e.style.borderStyle=u[q]===undefined?'dashed':'solid'})};
-  const drag=MK.attach(api.body,{
-    canDrag:()=>!api.ended&&!busy,
-    drop(token,slot){
-      if(api.ended||busy||slot==null)return;
-      const value=+token,from=u.indexOf(value);
-      if(from>=0)u.splice(from,1);
-      u.splice(Math.min(+slot,u.length),0,value);
-      tone(400+u.length*30,.04);draw();
-    }
-  });
-  $('#wlgz').onclick=()=>{if(api.ended||busy)return;u.length=0;drag.clear();draw()};
-  function check(){if(api.ended||busy)return;if(u.length<P.k){api.msg('رتّب كل الصفحات.');return}if(u.every((v,q)=>v===q)){busy=true;sfx.lvl();later(()=>aSwWin(api,'ship','عاد السجل إلى ترتيبه.'),500);return}
-    miss++;api.wrong();if(miss>=3){busy=true;u.length=0;P.pages.forEach((_,i)=>u.push(i));draw();api.over('هذا الترتيب.');return}api.msg(`أول خطأ عند الصفحة رقم ${XAR(u.findIndex((v,q)=>v!==q)+1)}.`)}
-  $('#wlggo').onclick=check;draw();api.msg('حوّل كل تاريخ إلى شهر وسنة.');pzHook({P,set:()=>{u.length=0;P.pages.forEach((_,i)=>u.push(i));draw()},check});
-  return{hint:k=>{if(k===1)return'حوّل كل صفحة إلى سنة وشهر: القمر الأول يأتي بعد شهر الوصول، وهجرة الحيتان والربيع يتكرران كل سنة.';const q=u.findIndex((v,i)=>v!==i),n=q<0?u.length:q;if(n>=P.k)return null;const abs=P.pages[n].abs,year=Math.floor(abs/12),month=abs%12+1;if(k===2)return`الصفحة التي يجب أن تأتي في الموضع ${XAR(n+1)} مؤرخة في الشهر ${XAR(month)} من سنة ${XAR(year)}. ابحث عن الصفحة المطابقة دون نقلها بعد.`;u.length=n;u.push(n);draw();return`وضعت الصفحة الصحيحة في الموضع ${XAR(n+1)}.`},reveal:()=>{u.length=0;P.pages.forEach((_,i)=>u.push(i));draw();return'هذا الترتيب.'}}})}
+
 
 /* ================= secret 4: بحيرة السماء — which constellation is this upside-down, wind-shifted reflection? ================= */
 const WLK_LV=[[3,5,0,0],[3,5,1,0],[4,6,1,0],[4,6,1,1],[4,7,1,1],[5,7,1,1],[5,7,1,1],[5,8,1,1]];
@@ -6765,17 +4600,7 @@ function wlkMake(lv){const[no,ns,shift,miss]=WLK_LV[lv-1];for(let t=0;t<300;t++)
   let refl=truth.map(([x,y])=>[x,4-y]);const dx=shift?pick([-1,1]):0;refl=refl.map(([x,y])=>[x+dx,y]);let hide=-1;if(miss){hide=rnd(ns)}const shown=refl.filter((_,i)=>i!==hide);
   const matches=opts.filter(o=>{const r=o.map(([x,y])=>[x,4-y]);const rk=r.map(p=>p.join());const sh=shown;for(let ox=-6;ox<=6;ox++)for(let oy=-5;oy<=5;oy++){const S2=new Set(r.map(([x,y])=>(x+ox)+','+(y+oy)));if(sh.every(([x,y])=>S2.has(x+','+y))&&sh.length>=r.length-(miss?1:0))return true}return false});
   if(matches.length!==1||matches[0]!==truth)continue;const order=shuffle([...Array(no).keys()]);return{opts:order.map(i=>opts[i]),ans:order.indexOf(0),shown,miss,shift:!!shift}}return wlkMake(Math.max(1,lv-1))}
-function runWLake(){return pzPlay('pz_wlake',api=>{
-  const P=wlkMake(api.lv);let sel=-1,miss=0,busy=false;
-  const sky=(pts,cls)=>`<span class="${cls} board70-stars" role="img" aria-label="كوكبة من ${XAR(pts.length)} نجوم">${pts.map(([x,y])=>`<i style="left:${(x+1.5)/8*100}%;top:${(y+1.5)/7*100}%"></i>`).join('')}</span>`;
-  api.body.innerHTML=board70Sheet('wlake',`${xHead(board70Image('wlake','lens'),'بحيرة السماء الصافية')}<ol class="xnote"><li>الماء يقلب النجوم من فوق إلى تحت.</li>${P.shift?'<li>الريح تزيح الصورة كلها قليلًا يمينًا أو يسارًا.</li>':''}${P.miss?'<li>نجمة واحدة لا تنعكس.</li>':''}<li>أي كوكبة في السماء هي التي في الماء؟</li></ol>
-   <b class="abrt">في الماء</b><div class="wlkw">${sky(P.shown,'wlkr')}</div><b class="abrt">في السماء</b><div class="wlkc">${P.opts.map((o,i)=>`<button data-i="${i}">${sky(o,'wlks')}</button>`).join('')}</div>
-   <div class="wlk-lab" style="margin:12px 0;padding:10px;border:1px solid #9DB0B3;border-radius:12px;background:#E8EEE9"><b>مختبر الانعكاس</b><p style="margin:5px 0">اختر كوكبة، ثم اقلبها وحركها لتقارنها بالماء. يمكنك إخفاء نجمة واحدة لاختبار أثر النقص.</p><div id="wlkPreview" style="display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap"><span>اختر كوكبة للمعاينة.</span></div><div class="xkbtns"><button class="go-btn xsm alt2" id="wlkLeft">حرّك يسارًا</button><button class="go-btn xsm alt2" id="wlkCenter">إعادة الضبط</button><button class="go-btn xsm alt2" id="wlkRight">حرّك يمينًا</button><button class="go-btn xsm alt2" id="wlkHide">اختبر النجمة الناقصة</button><button class="go-btn xsm" id="wlkgo">هذه</button></div></div>`);  let previewShift=0,previewHide=-1;const drawPreview=()=>{const box=$('#wlkPreview');if(!box)return;if(sel<0){box.innerHTML='<span>اختر كوكبة للمعاينة.</span>';return}const pts=P.opts[sel].map(([x,y])=>[x+previewShift,4-y]).filter((_,i)=>i!==previewHide);box.innerHTML=`<div><small>الماء</small>${sky(P.shown,'wlkr')}</div><div style="font-size:22px;color:#5E7F8E">⇄</div><div><small>انعكاس الخيار ${XAR(sel+1)}</small>${sky(pts,'wlks')}</div><small style="width:100%;text-align:center">الإزاحة: ${XAR(previewShift)} · ${previewHide<0?'كل النجوم ظاهرة':`نجمة ${XAR(previewHide+1)} مخفية`}</small>`};const draw=()=>{api.body.querySelectorAll('[data-i]').forEach(b=>b.classList.toggle('sel',+b.dataset.i===sel));drawPreview()};
-  api.body.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{if(api.ended||busy)return;sel=+b.dataset.i;previewShift=0;previewHide=-1;tone(520,.05);draw()});
-  $('#wlkLeft').onclick=()=>{if(sel<0)return;previewShift=Math.max(-1,previewShift-1);drawPreview()};$('#wlkRight').onclick=()=>{if(sel<0)return;previewShift=Math.min(1,previewShift+1);drawPreview()};$('#wlkCenter').onclick=()=>{previewShift=0;previewHide=-1;drawPreview()};$('#wlkHide').onclick=()=>{if(sel<0)return;previewHide=(previewHide+1)%P.opts[sel].length;drawPreview()};
-  function check(){if(api.ended||busy||sel<0)return;if(sel===P.ans){busy=true;sfx.lvl();later(()=>aSwWin(api,'lake','عرفت الكوكبة.'),500);return}miss++;api.wrong();if(miss>=2){busy=true;sel=P.ans;draw();api.over('كانت هذه.');return}api.msg('انعكاس هذه لا يطابق. تذكّر: الماء يقلب من فوق لتحت فقط.')}
-  $('#wlkgo').onclick=check;draw();api.msg('قارن.');pzHook({P,pick:i=>{sel=i;draw()},check});
-  return{hint:k=>{if(k===1)return'اقلب صورة الماء من فوق لتحت فقط، ثم قارن شكل المسافات بين النجوم. لا تبدأ بمكان الكوكبة على الشاشة.';if(k===2)return`استبعد الكوكبة رقم ${XAR(((P.ans+1)%P.opts.length)+1)}؛ انعكاسها الجانبي لا يطابق الماء.`;sel=P.ans;draw();return`حددت الكوكبة المطابقة: الخيار ${XAR(P.ans+1)}.`},reveal:()=>{sel=P.ans;draw();return'هذه.'}}})}
+
 
 /* ================= secret 5: موطن الأثر الأول — turn the rings of the cycle wheel ================= */
 const WFI_S=['bones','spores','ship','lake','sun','moon','wave','root'];
@@ -6785,44 +4610,13 @@ const WFI_LV=[[2,6],[3,6],[3,6],[3,8],[4,6],[4,8],[4,8],[4,8]];
 function wfiMake(lv){const[nr,ns]=WFI_LV[lv-1];const rings=[...Array(nr)].map(()=>shuffle(WFI_S.slice()).slice(0,ns));const rot=rings.map(()=>rnd(ns));const at=(r,p)=>rings[r][(p+rot[r])%ns];
   const proof=[{type:'outer',ring:0,slot:0,symbol:at(0,0)}],clues=[`في الأعلى، في الحلقة الخارجية: ${WFI_N[at(0,0)]}.`];for(let r=1;r<nr;r++){const p=rnd(ns),inner=at(r,p),outer=at(r-1,p);proof.push({type:'match',ring:r,slot:p,inner,outer});clues.push(`${WFI_N[inner]} من الحلقة ${XAR(r+1)} يقع عند ${WFI_N[outer]} من الحلقة ${XAR(r)}.`)}
   return{nr,ns,rings,rot,clues,proof}}
-function runWFirst(){return pzPlay('pz_wfirst',api=>{
-  const P=wfiMake(api.lv),u=P.rings.map(()=>0);let miss=0,busy=false;const R0=118;
-  const draw=()=>{
-    const canvas=$('#wfiCanvas'),ctx=board70Canvas(canvas,260,260);
-    const circle=(r,fill)=>{
-      ctx.beginPath();ctx.arc(130,130,r,0,Math.PI*2);
-      ctx.fillStyle=fill;ctx.fill();ctx.stroke();
-    };
-    ctx.strokeStyle='#39271d';ctx.lineJoin='round';circle(126,'#65574e');
-    P.rings.forEach((rg,r)=>{
-      const ro=R0-r*26, rr=ro-12;
-      circle(ro,r%2?'#c5ab8b':'#e3c9a0');
-      rg.forEach((sy,p)=>{
-        const a=((p-u[r]+P.ns)%P.ns)/P.ns*Math.PI*2-Math.PI/2;
-        ctx.save();ctx.translate(121+Math.cos(a)*rr,121+Math.sin(a)*rr);ctx.scale(.9,.9);
-        ctx.lineWidth=1.8;ctx.lineCap='round';ctx.stroke(new Path2D(WFI_G[sy]));ctx.restore();
-      });
-    });
-    circle(R0-P.nr*26,'#c8a24a');
-    canvas.setAttribute('aria-label',P.rings.map((rg,r)=>`الحلقة ${XAR(r+1)} من الأعلى: ${rg.map((_,q)=>WFI_N[rg[(q+u[r])%P.ns]]).join('، ')}`).join('. '));
-    const proof=P.proof.map((q,i)=>{const ok=q.type==='outer'?P.rings[0][(q.slot+u[0])%P.ns]===q.symbol:(P.rings[q.ring][(q.slot+u[q.ring])%P.ns]===q.inner&&P.rings[q.ring-1][(q.slot+u[q.ring-1])%P.ns]===q.outer);return{q,i,ok}});$('#wfiProof').innerHTML=`<b>فحص النقوش: ${XAR(proof.filter(x=>x.ok).length)} من ${XAR(proof.length)} صحيحة</b><ol>${proof.map(x=>`<li style="color:${x.ok?'#47784E':'#8A5A37'}">${x.ok?'✓':'○'} ${P.clues[x.i]}</li>`).join('')}</ol>`};
-  api.body.innerHTML=board70Sheet('wfirst',`${xHead(board70Image('wfirst','hub'),'موطن الأثر الأول')}<ol class="xnote"><li>أدر الحلقات حتى تتحقق كل النقوش. «عند» = في الاتجاه نفسه من المركز.</li></ol><div class="aclues"><b>النقوش</b><ol>${P.clues.map(c=>`<li>${c}</li>`).join('')}</ol></div>
-   <div id="wfiw" class="wfiwrap"><canvas id="wfiCanvas" class="wfiw" role="img"></canvas>${board70Image('wfirst','hub','','board70-hub')}${board70Image('wfirst','pointer','','board70-pointer')}</div><div class="wfib">${P.rings.map((_,r)=>`<span>الحلقة ${XAR(r+1)} <button data-r="${r}" data-d="-1" aria-label="أدر الحلقة ${XAR(r+1)} عكس عقارب الساعة">‹</button><button data-r="${r}" data-d="1" aria-label="أدر الحلقة ${XAR(r+1)} مع عقارب الساعة">›</button></span>`).join('')}</div><div id="wfiProof" class="aclues" aria-live="polite"><b>فحص النقوش</b></div>
-   <div class="xkbtns"><button class="go-btn xsm" id="wfigo">ثبّت العجلة</button></div>`);
-  api.body.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{if(api.ended||busy)return;const r=+b.dataset.r;u[r]=(u[r]+ +b.dataset.d+P.ns)%P.ns;tone(200+r*80,.06);draw()});
-  function check(){if(api.ended||busy)return;if(u.every((v,r)=>v===P.rot[r])){busy=true;sfx.lvl();later(()=>aSwWin(api,'first','استقرت العجلة.'),700);return}miss++;api.wrong();if(miss>=3){busy=true;P.rot.forEach((v,r)=>u[r]=v);draw();api.over('هكذا تستقر.');return}api.msg(`${arN(u.filter((v,r)=>v!==P.rot[r]).length,AN.ring||['حلقة واحدة','حلقتان','حلقات','حلقة'])} في غير مكانها.`)}
-  $('#wfigo').onclick=check;draw();api.msg('أدر الحلقات.');pzHook({P,set:()=>{P.rot.forEach((v,r)=>u[r]=v);draw()},check});
-  return{hint:k=>{if(k===1)return'ابدأ بالحلقة الخارجية: النقش الأول يحدد مكانها وحدها. ثم كل حلقة تُضبط على التي قبلها.';const r=u.findIndex((v,q)=>v!==P.rot[q]);if(r<0)return'كل الحلقات في مكانها الآن. اضغط «ثبّت العجلة».';u[r]=P.rot[r];draw();return`ضبطت لك الحلقة ${XAR(r+1)}.`},reveal:()=>{P.rot.forEach((v,r)=>u[r]=v);draw();return'هكذا.'}}})}
+
 Object.assign(AN,{ring:['حلقة واحدة','حلقتان','حلقات','حلقة']});
 
 const PZ_W=[
- {id:'pz_wbone',maxLv:8,col:['#EDE6D6','#3A2616'],name:'وادي الهياكل',lab:'Bone chain',cat:'log',why:'بناء سلسلة من قطع لكل منها طرفان، مع استبعاد القطعة الغريبة: تخطيط مسار يستعمل كل الحواف.',how:['طابق المفاصل.','ابدأ من الجمجمة.','انتهِ بالذيل.'],run:runWBone},
- {id:'pz_wspore',maxLv:8,col:['#1E2A20','#C9E28E'],name:'حديقة الأبواغ',lab:'Spore rule',cat:'log',why:'قاعدة محلية بسيطة تصنع أنماطًا معقدة: تتنبأ بالانتشار وتعمل بالعكس لمعرفة البداية.',how:['افهم القاعدة.','المس الأبواغ.','أرسل الضوء.'],run:runWSpore},
- {id:'pz_wlog',maxLv:8,col:['#6E4320','#EBD7A9'],name:'السفينة التي لم تُبحر',lab:'Calendars',cat:'log',why:'تحويل تواريخ بأنظمة مختلفة إلى نظام واحد ثم الترتيب: مرونة ذهنية وحساب دقيق.',how:['حوّل كل تاريخ.','رتّب.','ثبّت.'],run:runWLog},
- {id:'pz_wlake',maxLv:8,col:['#1E2A44','#F2E7B8'],name:'بحيرة السماء',lab:'Reflections',cat:'spa',why:'تعرّف على شكل بعد انعكاس وإزاحة ونقص: تمييز الانعكاس الصحيح من الخاطئ.',how:['اقلب الصورة.','قارن المسافات.','اختر.'],run:runWLake},
- {id:'pz_wfirst',maxLv:8,col:['#5E5754','#C8A24A'],name:'موطن الأثر الأول',lab:'Cycle wheel',cat:'spa',why:'ضبط حلقات متداخلة بقيود نسبية: كل حلقة تُفهم من التي قبلها.',how:['اقرأ النقوش.','أدر الحلقات.','ثبّت العجلة.'],run:runWFirst}];
+ ];
 PZ_W.forEach(g=>{Object.assign(g,{puz:1,hidden:1,noIndex:1,nocd:1,norm:m=>m});G.push(g);GM[g.id]=g});
-Object.assign(I,{pz_wbone:'<svg viewBox="0 0 48 48" fill="none" stroke="#0A0E1C" stroke-width="3"><path d="M8 24h32M10 18l-4 6 4 6M38 18l4 6-4 6"/></svg>',pz_wspore:'<svg viewBox="0 0 48 48" fill="#0A0E1C"><circle cx="10" cy="24" r="4"/><circle cx="24" cy="16" r="4"/><circle cx="38" cy="24" r="4"/><circle cx="24" cy="34" r="4"/></svg>',pz_wlog:'<svg viewBox="0 0 48 48" fill="none" stroke="#0A0E1C" stroke-width="3"><path d="M10 6h22l6 6v30H10z"/><path d="M16 18h16M16 26h16M16 34h10"/></svg>',pz_wlake:'<svg viewBox="0 0 48 48" fill="#0A0E1C"><circle cx="14" cy="10" r="3"/><circle cx="30" cy="14" r="3"/><path d="M4 24h40" stroke="#0A0E1C" stroke-width="2"/><circle cx="14" cy="38" r="3" opacity=".5"/><circle cx="30" cy="34" r="3" opacity=".5"/></svg>',pz_wfirst:'<svg viewBox="0 0 48 48" fill="none" stroke="#0A0E1C" stroke-width="3"><circle cx="24" cy="24" r="20"/><circle cx="24" cy="24" r="12"/><circle cx="24" cy="24" r="4" fill="#0A0E1C"/></svg>'});
+Object.assign(I,{});
 Object.assign(ART_FN,Object.fromEntries(PZ_W.map((g,k)=>[g.id,B=>{B.bg('#EFE2C2',.35);B.wc(B.ell(200,160,110,70),g.col[0],{a:.42});B.wc(B.ell(150,120,50,40),g.col[1],{a:.5});B.frame()}])));
 /* ================= v49: أثران — الدفعة السابعة: ألحان الأقاليم، العلامات السرية، ما بعد النهاية ================= */
 /* ---------- each region has its own music; the journey's theme (Salma's song) returns in the heart ---------- */
@@ -6872,7 +4666,7 @@ const aAllSecrets=a=>ASW.every(w=>(a.swd||{})[w.k]);
 /* ================= v50: حذف القصة + بداية إعادة تصميم الألعاب القديمة ================= */
 pzMapHTML=()=>'';pzMapBind=()=>{};
 
-if(GM.pz_rid){GM.pz_rid.hidden=1;GM.pz_rid.noIndex=1}
+
 {const _d=pzDailyType;pzDailyType=function(){let t=_d();if(t==='pz_rid'){const r=seeded(+dayKey().replace(/-/g,'')+11),a=PZ_TYPES;t=a[Math.floor(r()*a.length)]}return t}}
 /* old games moved onto the drawn map paper */
 const XOLD=new Set(['pz_pipe']);
@@ -6917,12 +4711,8 @@ XBG.piano=()=>{const R=seeded(7202);let g='';
   g+=`<g transform="translate(60,800)" stroke="${xIk}" stroke-width="2" fill="#a8653f" opacity=".8"><path d="M0 0C-20-40 20-60 30-30C40-60 70-40 50 0Z"/><path d="M28-30V-90M28-90l20 6" fill="none"/></g>`;
   g+=`<path d="M0 0H600V40C500 70 420 30 300 50S100 70 0 40Z" fill="#8b2e2e" opacity=".55" stroke="${xIk}" stroke-width="1.5"/>`;return xBgFrame(g,'#e8d3b0')};
 
-XBG.pz_tent=()=>{const R=seeded(7404);let g='';
-  g+=`<ellipse cx="420" cy="700" rx="150" ry="90" fill="#8fb1bd" opacity=".65" stroke="${xIk}" stroke-width="2"/>`;
-  for(let i=0;i<70;i++){const x=R()*600,y=R()*900;if(Math.hypot((x-420)/170,(y-700)/110)<1)continue;g+=xTree(x,y,.6+R()*.5,['#7f9a5c','#6f8a4c','#93a866'][R()*3|0])}
-  g+=`<g transform="translate(150,760)"><path d="M-20 0L0-36L20 0Z" fill="#c9963e" stroke="${xIk}" stroke-width="2"/><path d="M0-36V0" stroke="${xIk}"/></g><g transform="translate(220,800)"><path d="M-10 0l10-20 10 20z" fill="#e0a64a" stroke="${xIk}" stroke-width="1.6"/><path d="M-14 4h28" stroke="${xIk}" stroke-width="3"/></g>`;
-  g+=`<path d="M0 450C120 430 200 520 300 500S460 400 600 430" stroke="#c4a777" stroke-width="16" fill="none" opacity=".7"/>`;return xBgFrame(g,'#dcc79a')};
-XBG.pz_pipe=xCitySVG;
+
+
 ['piano'].forEach(k=>XOLD.add(k));
 xWrapOld=function(body,id){if(body.querySelector('.xsheet'))return;const d=document.createElement('div');d.innerHTML=xSheet('',520);const sh=d.firstElementChild,pin=sh.querySelector('.xpin');while(body.firstChild)pin.appendChild(body.firstChild);body.appendChild(sh);const bg=sh.querySelector('.xm3bg'),f=XBG[id];if(bg&&f){bg.dataset.k='city';if(!f.c)f.c=f();bg.innerHTML=f.c}};
 {const _pp=pzPlay;pzPlay=function(id,build){if(!XOLD.has(id)||id==='pz_pipe')return _pp(id,build);return _pp(id,api=>{const r=build(api);try{xWrapOld(api.body,id)}catch(e){}return r})}}
@@ -6967,12 +4757,10 @@ xHubHTML=(o=>function(){let s=o();const t=txState(),I=txIsle(t);return s.replace
 document.addEventListener('click',e=>{const p=e.target.closest&&e.target.closest('.xparrot');if(!p)return;p.classList.remove('hop');void p.offsetWidth;p.classList.add('hop');tone(1400,.05,'square',.03);tone(1100,.06,'square',.03,.07)});
 
 /* ---------- 1) خريطة القرصان: لوحة أكبر، بوصلة حيّة، وشطب الأوامر ---------- */
-runTPath=(o=>function(...a){const r=o.apply(this,a);return done=>{const x=r(done);try{const sh=document.querySelector('#stage .xsheet');if(sh){sh.classList.add('tpbig');
-    const ol=sh.querySelector('#tsc ol');if(ol)ol.querySelectorAll('li').forEach(li=>li.onclick=()=>{li.classList.toggle('done');tone(li.classList.contains('done')?700:420,.04)});
-    const hd=sh.querySelector('#tsc h3 svg');if(hd)hd.classList.add('xspin');requestAnimationFrame(()=>requestAnimationFrame(()=>xTpZoom(sh)))}}catch(e){}return x}})(runTPath);
+
 /* zoom the board onto the island itself, keeping it square */
 function xTpZoom(sh){const w=sh.querySelector('.xbw'),b=sh.querySelector('#xb');if(!w||!b)return;const cs=[...b.querySelectorAll('.xc[data-i]')];if(!cs.length)return;const B=b.getBoundingClientRect();if(!B.width)return;let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;cs.forEach(c=>{const r=c.getBoundingClientRect();x0=Math.min(x0,r.left-B.left);y0=Math.min(y0,r.top-B.top);x1=Math.max(x1,r.right-B.left);y1=Math.max(y1,r.bottom-B.top)});const cell=cs[0].getBoundingClientRect().width,m=cell*.55,side=Math.max(x1-x0,y1-y0)+2*m,cx=(x0+x1)/2,cy=(y0+y1)/2,k=Math.min(2.2,B.width/side);if(k<1.05)return;w.classList.add('xzoom');b.style.transformOrigin='0 0';b.style.transform=`translate(${B.width/2-cx*k}px,${B.height/2-cy*k}px) scale(${k})`}
-if(GM.pz_tpath)GM.pz_tpath.run=runTPath;
+
 
 /* ---------- 2) ممر الشعاب: منطق حركة واحد، القارب يتجه حيث يتحرك ---------- */
 const XBOAT_TOP='<svg viewBox="0 0 40 40"><g class="xbhull"><path d="M20 3q9 8 9 20v10q0 4-9 4t-9-4V23q0-12 9-20z" fill="#9A6230" stroke="#3A2616" stroke-width="1.6"/><path d="M20 7q6 7 6 16v8q0 2-6 2t-6-2v-8q0-9 6-16z" fill="#C9935A" stroke="#3A2616" stroke-width=".8"/><path d="M14 18h12M14 25h12" stroke="#3A2616" stroke-width=".8"/><circle cx="20" cy="21" r="2.2" fill="#3A2616"/><path d="M20 21L31 14" stroke="#3A2616" stroke-width="1.4"/><path d="M20 21q8-8 11-7q-2 6-11 7z" fill="#F4ECD8" stroke="#3A2616" stroke-width="1" class="xbsail"/><path d="M20 3l-3-3h6z" fill="#9B2B1F"/></g></svg>';
@@ -6980,31 +4768,8 @@ const XCORAL=(r,k)=>{const c=['#D9826A','#C96A7A','#E0A15A','#B97AA0'][k%4];let 
 const XWHIRL=d=>`<svg viewBox="0 0 40 40"><g class="xwsp"><path d="M20 20m-14 0a14 14 0 1 1 6 11.5M20 20m-9 0a9 9 0 1 1 4 7.4M20 20m-4 0a4 4 0 1 1 2 3.3" fill="none" stroke="#3E6F62" stroke-width="1.4" stroke-linecap="round" opacity=".75"/></g><g transform="rotate(${d*90} 20 20)"><path d="M20 30V9M13 16l7-7 7 7" fill="none" stroke="#F4ECD8" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 30V9M13 16l7-7 7 7" fill="none" stroke="#1F4E5A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g></svg>`;
 const XDV=[[0,-1],[1,0],[0,1],[-1,0]];
 function xrPathDirs(P,path,d0){/* heading for each step, derived from the actual cells so arrow and motion can never disagree */const w=P.w,out=[];let d=d0;for(let k=1;k<path.length;k++){const a=path[k-1],b=path[k],dx=(b%w)-(a%w),dy=((b/w)|0)-((a/w)|0);d=XDV.findIndex(v=>v[0]===dx&&v[1]===dy);out.push(d)}return out}
-function runXReef(){return pzPlay('pz_xreef',api=>{
-  const P=xrMake(api.lv),{w,h}=P,lim=P.min+2;let pos=P.start,head=0,moves=0,busy=false;
-  const pc=c=>`left:${(c%w)*100/w}%;top:${((c/w)|0)*100/h}%;width:${100/w}%;height:${100/h}%`;
-  let cells='';for(let i=0;i<w*h;i++){if(P.rock[i])cells+=`<div class="xrs xrock" style="${pc(i)}">${pirateProp('reef/coral')}</div>`;else if(P.cur[i]>=0)cells+=`<div class="xrs xcur2" data-c="${i}" style="${pc(i)}">${pirateProp('current/whirlpool')}<b aria-label="${TI_DIR[P.cur[i]]}">${['↑','→','↓','←'][P.cur[i]]}</b></div>`}
-  api.body.innerHTML=paintedSheet('reef',`${xHead(pirateProp('reef/boat'),'ممر الشعاب')}<ol class="xnote"><li>القارب ينزلق في الاتجاه الذي تختاره، ولا يقف إلا عند شعاب أو حافة الخريطة.</li><li>${P.cur.some(c=>c>=0)?'الدوّامة تدير القارب إلى جهة سهمها وتكمل دفعه.':'أوصل القارب إلى الخليج المخفي.'}</li><li>معك ${arN(lim,AN.mv)} على الأكثر.</li></ol>
-   <div class="xrw xrw2 ltr" id="xrw" style="aspect-ratio:${w}/${h}"><div class="xrsea"></div><div class="xrsea2"></div>${cells}<div class="xrs xgoal" style="${pc(P.goal)}">${pirateProp('reef/inlet')}</div><div class="xboat2" id="xboat" style="${pc(pos)}"><span class="xbrot" id="xbrot">${pirateProp('reef/boat')}</span></div><div class="xfx" id="xfx"></div></div>
-   <div class="xpad ltr">${[0,3,1,2].map(d=>`<button data-d="${d}" aria-label="${TI_DIR[d]}">${['↑','→','↓','←'][d]}</button>`).join('')}<span class="xmv" id="xmv"></span></div>`);
-  const boat=$('#xboat'),rot=$('#xbrot'),T=150;let ang=0;
-  const face=d=>{let target=d*90;while(target-ang>180)target-=360;while(target-ang<-180)target+=360;ang=target;rot.style.transform=`rotate(${ang}deg)`;head=d};face(0);
-  const mv=()=>{$('#xmv').innerHTML=`<b>${XAR(moves)}</b>/${XAR(lim)}`};mv();api.msg('وجّه القارب إلى الخليج المخفي.');
-  const fx=(cls,c,dx=0,dy=0)=>{const e=document.createElement('i');e.className=cls;const x=((c%w)+.5+dx*.5)*100/w,y=(((c/w)|0)+.5+dy*.5)*100/h;e.style.left=x+'%';e.style.top=y+'%';$('#xfx').appendChild(e);later(()=>e.remove(),900)};
-  function bump(d,c){boat.style.setProperty('--bx',XDV[d][0]*6+'px');boat.style.setProperty('--by',XDV[d][1]*6+'px');boat.classList.remove('bump2');void boat.offsetWidth;boat.classList.add('bump2');fx('xsplash',c,XDV[d][0],XDV[d][1]);tone(140,.08,'triangle',.05)}
-  function go(d){if(api.ended||busy)return;const pa=xrSlide(P,pos,d);face(d);
-    if(pa.length<2){bump(d,pos);return}
-    busy=true;moves++;mv();const dirs=xrPathDirs(P,pa,d);boat.classList.add('sail');boat.style.transitionDuration=T+'ms';
-    pa.slice(1).forEach((c,k)=>later(()=>{face(dirs[k]);boat.style.left=(c%w)*100/w+'%';boat.style.top=((c/w)|0)*100/h+'%';if(k%2===0)fx('xwake',pa[k]);if(P.cur[c]>=0){tone(500,.05,'sine',.04);const e=api.body.querySelector(`.xcur2[data-c="${c}"]`);if(e){e.classList.remove('hit');void e.offsetWidth;e.classList.add('hit')}}},k*T));
-    later(()=>{busy=false;boat.classList.remove('sail');pos=pa[pa.length-1];const fd=dirs[dirs.length-1];
-      if(pos===P.goal){boat.classList.add('arrive');fx('xsplash',pos);sfx.lvl&&sfx.lvl();xWin(api,'pz_xreef',`وصلت للخليج في ${arN(moves,AN.mv)}${moves===P.min?'، وهو أقل عدد ممكن!':'.'}`);return}
-      bump(fd,pos);if(moves>=lim){api.over(`خلصت الحركات. أقل حل كان ${arN(P.min,AN.mv)}.`);return}},pa.length*T-T+40)}
-  api.body.querySelectorAll('.xpad [data-d]').forEach(b=>b.onclick=()=>go(+b.dataset.d));keyH=e=>{const m={ArrowUp:0,ArrowRight:1,ArrowDown:2,ArrowLeft:3}[e.key];if(m!=null)go(m)};
-  let sx=0,sy=0;const W2=$('#xrw');W2.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});W2.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.max(Math.abs(dx),Math.abs(dy))<24)return;go(Math.abs(dx)>Math.abs(dy)?(dx>0?1:3):(dy>0?2:0))});
-  pzHook({P,go,pos:()=>pos,head:()=>head,busy:()=>busy});
-  return{hint:k=>{if(k===1)return'فكّر من الخليج للخلف: من أي مكان ينزلق القارب ويقف بالضبط عند الخليج؟';const s=xrSolve(P,pos);if(!s)return null;
-    if(k===2)return`من مكانك الحالي، أقصر طريق ${arN(s.length,AN.mv)}.`;return`حرّك القارب نحو ${TI_DIRT[s[0]]}.`},reveal:()=>`أقصر طريق من البداية: ${P.sol.map(d=>TI_DIRT[d]).join('، ')}.`}})}
-if(GM.pz_xreef)GM.pz_xreef.run=runXReef;
+
+
 
 /* ---------- 3) مشاعل الكهف: كهف مظلم، لهب حي، ضوء على الجدران، وباب سري ---------- */
 function xcCaveWall(seed){const r=seeded(seed);let g='<rect width="320" height="210" fill="#1E1611"/>';
@@ -7014,34 +4779,8 @@ function xcCaveWall(seed){const r=seeded(seed);let g='<rect width="320" height="
   /* glowing old stones */
   g+=[[70,180],[150,196],[250,186]].map(([x,y],k)=>`<ellipse class="xcgem" style="animation-delay:-${k}s" cx="${x}" cy="${y}" rx="6" ry="3.4" fill="#7FB7A8"/>`).join('');
   return`<svg class="xcwall" viewBox="0 0 320 210" preserveAspectRatio="xMidYMid slice">${g}</svg>`}
-function runXCave(){return pzPlay('pz_xcave',api=>{
-  const P=xcMake(api.lv),n=P.n;let seq=[],tries=P.tries,busy=false;
-  const tor=P.syms.map((s,i)=>`<button class="xct2" data-i="${i}" style="--fc:${s.c}" aria-label="مشعل ${s.n}"><span class="xcglow"></span><span class="xcfl2"><i class="painted-flame"></i></span><span class="xcsmk"></span>${pirateProp('cave/torch','xcst2')}<span class="xcsym2">${pirateProp('lock/'+s.k)}</span><b class="xcn"></b></button>`).join('');
-  api.body.innerHTML=paintedSheet('cave',`${xHead(paintedProp('ui/art/library-painted/pz_xcave.webp'),'مشاعل الكهف')}<div class="xnote xtablet"><b class="xcarv">نقوش على باب الكهف</b><ol>${P.clues.map(c=>`<li>${xcText(c,P.syms,n)}</li>`).join('')}</ol></div>
-   <div class="xcave" id="xcw"><div class="xclight" id="xclight"></div>
-    <div class="xcdoor2"><div class="xcdark"><span class="xcsecret">${pirateProp('lock/chest-open')}</span></div><div class="xcslab2">${pirateProp('cave/slab')}</div></div>
-    <div class="xcbraz l"><span class="xcglow big"></span><span class="xcfl2 big"><i class="painted-flame"></i></span>${pirateProp('cave/torch')}</div><div class="xcbraz r"><span class="xcglow big"></span><span class="xcfl2 big"><i class="painted-flame"></i></span>${pirateProp('cave/torch')}</div>
-    <div class="xctr2">${tor}</div><div class="xfx" id="xfx"></div></div>
-   <div class="xtools"><span class="xtries" id="xctry"></span><button class="cta ghost xsm" id="xcre">أطفئ وابدأ من جديد</button></div>`);
-  const cave=$('#xcw'),tr=()=>{$('#xctry').innerHTML=`محاولات: ${[...Array(P.tries)].map((_,k)=>`<i class="${k<tries?'on':''}"></i>`).join('')}`};tr();api.msg('أشعل المشاعل بالترتيب الصحيح ليتحرك الباب.');
-  const btns=[...api.body.querySelectorAll('.xct2')];
-  const lightLvl=()=>{const lit=btns.filter(b=>b.classList.contains('lit')).length;cave.style.setProperty('--lit',(lit/n).toFixed(2));/* the glowing stones answer how much of the prefix is right, without naming which torch */};
-  const paint=()=>{btns.forEach(b=>{const k=seq.indexOf(+b.dataset.i);b.classList.toggle('lit',k>=0);b.querySelector('.xcn').textContent=k>=0?XAR(k+1):''});lightLvl()};
-  function smoke(b){const s=b.querySelector('.xcsmk');for(let j=0;j<5;j++){const p=document.createElement('i');p.style.left=(40+Math.random()*20)+'%';p.style.animationDelay=(j*.12)+'s';s.appendChild(p);later(()=>p.remove(),1600)}}
-  function light(i){if(api.ended||busy||seq.includes(i))return;seq.push(i);paint();const b=btns[i];b.classList.remove('ign');void b.offsetWidth;b.classList.add('ign');tone(220,.12,'sawtooth',.025);tone(380+seq.length*70,.09,'triangle',.05,.05);
-    if(seq.length<n)return;busy=true;const ok=seq.every((s,k)=>P.ord[k]===s);
-    if(ok){/* relight in order, brazier, then the slab rises */btns.forEach(b=>b.classList.remove('lit'));P.ord.forEach((s,k)=>later(()=>{btns[s].classList.add('lit','ign');tone(440+k*90,.12,'triangle',.06)},200+k*260));
-      later(()=>{cave.classList.add('blaze');tone(160,.5,'sawtooth',.03)},260+n*260);later(()=>{cave.classList.add('open');sfx.lvl();later(()=>xWin(api,'pz_xcave',`الباب انفتح! الترتيب: ${P.ord.map(s=>P.syms[s].n).join(' ← ')}.`),1100)},700+n*260);return}
-    tries--;tr();api.wrong();
-    /* wind blows from the door: torches die one after another, smoke rises */
-    later(()=>{cave.classList.add('gust');seq.slice().reverse().forEach((s,k)=>later(()=>{btns[s].classList.remove('lit');smoke(btns[s]);tone(300-k*20,.08,'sine',.03)},k*140));
-      later(()=>{cave.classList.remove('gust');seq=[];paint();busy=false;
-        if(tries<=0){seq=P.ord.slice();paint();api.over(`الترتيب الصحيح: ${P.ord.map(s=>P.syms[s].n).join(' ← ')}.`);return}api.msg(`هبّت ريح من الباب وانطفأت المشاعل. ${tries===1?'باقي محاولة واحدة.':'جرّب مرة ثانية.'}`)},n*140+500)},350)}
-  btns.forEach(b=>b.onclick=()=>light(+b.dataset.i));$('#xcre').onclick=()=>{if(busy||api.ended)return;seq.forEach(s=>smoke(btns[s]));seq=[];paint();sfx.flip()};
-  pzHook({P,light,reset:()=>{seq=[];paint()}});
-  return{hint:k=>{if(k===1)return'رتّب في ذهنك: ابدأ بالنقوش التي تحدد مكانًا (الأول، الأخير)، ثم استعمل «قبل» و«بين» لتضيّق الباقي.';
-    if(k===2)return`المشعل الأول: «${P.syms[P.ord[0]].n}».`;return`الأخير: «${P.syms[P.ord[n-1]].n}»، والثاني: «${P.syms[P.ord[1]].n}».`},reveal:()=>`الترتيب: ${P.ord.map(s=>P.syms[s].n).join(' ← ')}.`}})}
-if(GM.pz_xcave)GM.pz_xcave.run=runXCave;
+
+
 /* ================= v29: kids — exit to main profile, owl mascot, richer animation, 4 new games ================= */
 const KSTAR='<svg viewBox="0 0 24 24" class="kst"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z" stroke="#2B2520" stroke-width="1.4" stroke-linejoin="round"/></svg>';
 const OWL=`<svg viewBox="0 0 64 64" class="owl"><g class="owlb"><g class="owlw l"><path d="M14 34q-9 10-3 22q6-3 9-13z" fill="#7A5A3E" ${RK}/></g><g class="owlw r"><path d="M50 34q9 10 3 22q-6-3-9-13z" fill="#7A5A3E" ${RK}/></g>

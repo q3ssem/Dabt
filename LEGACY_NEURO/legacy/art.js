@@ -56,7 +56,7 @@ LA.portraits=portraits;
 const config={
  dual:['blue','📚','قارن الحرف والموقع'],juggle:['blue','🏀','احفظ الأرقام وتابع الحركة'],crash:['wood','🎁','لاحظ الشيء الجديد'],loci:['wood','🏡','اربط الأشياء بأماكن البيت'],faces:['paper','🕶','اربط الوجه بالاسم'],cards:['paper','📓','استدعِ ثم اكشف الجواب'],mylist:['paper','📚','ضع قائمتك في قصر الذاكرة'],pm:['blue','⏰','تذكر المهمة أثناء التصنيف'],mmap:['blue','🧭','أعد بناء مواقع الأشياء'],compass:['wood','🧭','احفظ المسار وأعد توجيه نفسك'],nav:['stone','🗺','تذكر طريق النقاط'],delay:['paper','🎁','استدعِ الأشياء بعد فاصل'],fold:['paper','📓','تخيل فتح الورقة'],matrix:['blue','📘','اكتشف قاعدة الخانة الناقصة'],series:['paper','📗','استنتج العنصر التالي'],xw:['paper','📓','أكمل شبكة الكلمات'],hawk:['blue','🐦','ميّز الطائر المختلف'],piano:['wood','🎻','اسمع اللحن ثم أعده'],scene:['wood','☂','احفظ تفاصيل المشهد'],symspan:['blue','📘','احكم ثم احفظ الموقع'],glance:['blue','👁','لاحظ الومضات المتطابقة'],dd:['blue','🚗','ميّز المركبة وموقع الإشارة'],racer:['blue','🚗','حافظ على الطريق وراقب الإشارة'],steps:['blue','⌚','اخطُ واستجب للقاعدة'],radar:['blue','🧭','تتبع الهدف وسط المشتتات'],mot:['blue','🏀','تابع الكرات المطلوبة'],conf:['blue','📗','قارن ثم قدّر ثقتك'],sw:['blue','📗','اتبع القاعدة الحالية'],brake:['blue','📘','اختر لون الحبر'],revspan:['paper','📚','استدعِ الأرقام بالعكس'],deduce:['paper','📓','استنتج مما ورد فقط']
 };
-const puzzleConfig={pz_stat:['stone','🧭','دوّر الحراس المرتبطين'],pz_rush:['stone','🚗','افتح الطريق للسيارة الحمراء'],pz_river:['wood','🛶','انقل الجميع بأمان'],pz_pipe:['stone','🧭','أوصل الماء لكل بيت'],pz_grid:['paper','📓','اربط الأدلة دون تخمين']};
+const puzzleConfig={pz_stat:['stone','🧭','دوّر الحراس المرتبطين']};
 function settings(g){if(config[g.id])return config[g.id];if(puzzleConfig[g.id])return puzzleConfig[g.id];if(g.puz)return ['stone','🔑','اقرأ الدليل وحل الآلية'];return ['blue','📚','تدريب مهارتك خطوة بخطوة'];}
 function apply(g){const play=$('#play');if(!play||g.kid)return;const c=settings(g);play.classList.add('la-play');play.dataset.laGame=g.id;play.dataset.laSurface=c[0];play.dataset.laPuzzle=!!g.puz;play.style.setProperty('--la-accent',g.col?.[0]||'#60d5c7');}
 const header0=header;header=function(g){header0(g);apply(g);};
@@ -68,7 +68,7 @@ let launchToken=0;const imageCache=new Map();
 LA.load=function(file){if(imageCache.has(file))return imageCache.get(file);const promise=new Promise(resolve=>{const im=new Image();let finished=false;const finish=ok=>{if(finished)return;finished=true;clearTimeout(timer);(ok?LA.loaded:LA.failed).add(file);if(!ok)LA.fallback(file);resolve(ok);};const timer=setTimeout(()=>finish(false),8000);im.onload=()=>{if(im.decode)im.decode().then(()=>finish(true),()=>finish(true));else finish(true);};im.onerror=()=>finish(false);im.src='legacy/art/'+file+'.webp';if(im.complete&&im.naturalWidth)finish(true);});imageCache.set(file,promise);return promise;};
 LA.assets=function(g){const list=['surfaces'];if(g.id==='faces')list.push('portraits');if(['loci','crash','mmap','mylist','delay','scene'].includes(g.id)||g.puz)list.push('objects-a','objects-b','objects-c','objects-d','objects-e');if(g.puz)list.push('puzzle-parts');if(g.id==='loci'||g.id==='mylist')list.push('rooms');return [...new Set(list)];};
 // Load each puzzle's initial atlas on entry. Fetch later artwork when the board renders it.
-const PUZ_ATLAS={pz_rush:['surfaces'],pz_xreef:['objects-c'],pz_zroute:['objects-c']};
+const PUZ_ATLAS={};
 LA.needed=function(g){if(!g)return[];if(g.puz)return PUZ_ATLAS[g.id]||[];return LA.assets(g);};
 const countdown0=countdown;countdown=async function(){const g=curGame();if(g.kid)return countdown0();const token=++launchToken,run=RUN,b=$('#go');const need=LA.needed(g);if(b&&need.length){b.disabled=true;b.textContent='جارٍ تجهيز الرسوم…';}await Promise.all(need.map(LA.load));if(token!==launchToken||RUN!==run||!RUN)return;countdown0();};
 const close0=closePlay;closePlay=function(){launchToken++;close0();const p=$('#play');p.classList.remove('la-play');delete p.dataset.laGame;delete p.dataset.laSurface;};$('#quit').onclick=closePlay;
@@ -92,10 +92,7 @@ const SECTIONS=[['منطق وأرقام',['pz_rid','pz_grid','pz_sudo','pz_tent'
 LA.librarySections=()=>{const puzzles=G.filter(g=>g.puz&&!g.kid&&!RETIRED.has(g.id)),used=new Set();return SECTIONS.map(([name,m])=>{const list=puzzles.filter(g=>!used.has(g.id)&&(typeof m==='function'?m(g.id):m.includes(g.id)));list.forEach(g=>used.add(g.id));return[name,list];}).concat([['ألغاز أخرى',puzzles.filter(g=>!used.has(g.id))]]).filter(x=>x[1].length);};
 const PAINTED_LIBRARY = new Set('pz_binary pz_door pz_grid pz_rid pz_sudo pz_tent pz_flow pz_ice pz_tan pz_untangle pz_tpath pz_xreef pz_xbridge pz_xcave pz_xloot pz_tmap pz_tdig pz_xlock pz_yhold pz_ytide pz_ydoor pz_zcomp pz_zroute pz_zcur pz_zcode pz_zharp pz_zshadow pz_znim pz_zthrone pz_zstars pz_aarch pz_abridge pz_acity pz_acur pz_aecho pz_aflow pz_agiant pz_aheart pz_aherd pz_alayer pz_alight pz_aport pz_arelic pz_aring pz_aroot pz_ashade pz_ashell pz_asilent pz_asong pz_aswarm pz_avsong pz_wbone pz_wfirst pz_wlake pz_wlog pz_wspore pz_parm pz_pboss1 pz_pclock pz_pcrypt pz_pdragon pz_peng pz_pgarden pz_phall pz_pheart pz_pjail pz_plast pz_pliar pz_plib pz_plock pz_pmaze pz_pmirror pz_pobs pz_pqueen pz_pvalve'.split(' '));
 const DESIGN_ICONS = {
-  pz_rid: 'ui/designs_art/four_puzzles/pz_rid/icon_pz_rid.png',
-  pz_rush: 'ui/designs_art/four_puzzles/pz_rush/icon_pz_rush.png',
-  pz_pipe: 'ui/designs_art/four_puzzles/pz_pipe/icon_pz_pipe.png',
-  pz_river: 'ui/designs_art/river_stage1/05_opening_and_icon/06_puzzle_icon.png'
+  
 };
 function tileFor(g) {
  const image = DESIGN_ICONS[g.id] || (PAINTED_LIBRARY.has(g.id) ? 'ui/art/library-painted/' + g.id + '.webp' : 'ui/art/lib_logic.webp');

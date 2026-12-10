@@ -1,0 +1,64 @@
+{
+  "date": "2026-12-10",
+  "gate": "G3",
+  "batch": "R03B2",
+  "base": "c56d3e72f9d8cd8d4e13691dff6154e964082b26",
+  "ownerDecision": "خل العاب الاطفال نطورها كستقبلا اما القديمه احذفهم تماما المخلفات والمحركات القديمه",
+  "status": "OLD_PUZZLE_RUNNERS_REMOVED_LAB_PASS_RESIDUAL_AUDIT_OPEN",
+  "policy": {
+    "classic": 40,
+    "children": 26,
+    "childrenStatus": "PRESERVE_SOURCE_FUTURE_DEVELOPMENT_HOLD",
+    "dailyOnly": [
+      "delay"
+    ],
+    "permanentlyRetiredGames": [
+      "tol",
+      "pz_soko"
+    ],
+    "modernIndependentPuzzles": "preserve; deletion concerns legacy duplicates only"
+  },
+  "removedLegacyRunnerCount": 78,
+  "priorRemovedCount": 9,
+  "totalRemovedLegacyIdentities": 87,
+  "registry": {
+    "before": 145,
+    "after": 67,
+    "oldPuzzle": 0,
+    "classic": 40,
+    "children": 26,
+    "daily": 1
+  },
+  "changes": [
+    "Remove 78 old registry entries and their runner declarations, including later overrides; remove corresponding legacy art mappings and inventory entries.",
+    "Keep child registrations and their original runner source. Preserve all independently implemented modern puzzle packages and historical player data.",
+    "Regenerate offline and generation manifests."
+  ],
+  "regression": {
+    "chromium": {
+      "routesPassed": 40,
+      "exactFixtureChecks": 40,
+      "childRegistry": 26,
+      "oldPuzzleRegistry": 0
+    },
+    "webkit": {
+      "routesPassed": 40,
+      "exactFixtureChecks": 40,
+      "childRegistry": 26,
+      "oldPuzzleRegistry": 0
+    },
+    "nodeSuites": "3/3",
+    "releaseGates": "6/6",
+    "generation": "dff2416ffd2fd9cd0f169b7b4a8548b5435ff006a3abba2be8d7fb90cb2af60d",
+    "brainBytesBefore": 36796064,
+    "brainBytesAfter": 36392235,
+    "brainBytesReduced": 403829
+  },
+  "initialRegression": "Overbroad removal of indexed story metadata interrupted initialization of 4 children. Revised pruning to remove only actual runner registrations; final registry contains all 26 and no init errors.",
+  "limitations": [
+    "Legacy story metadata, unused helper functions, CSS and asset files may still remain; do not claim complete removal of all residual code or files. Need dependency audit before deleting them because children and classic still share source.",
+    "No full child gameplay acceptance or scored rounds inside iframe; no physical iPhone or offline browser acceptance in this batch.",
+    "No main changes, no official deployment, no new child development."
+  ],
+  "next": "R03B3 remove demonstrably orphaned helpers, story shell and assets while preserving children; then R04 scored rounds, offline and memory acceptance."
+}
