@@ -1,0 +1,48 @@
+{
+  "date": "2026-12-10",
+  "ownerDecision": "معتمد حاليا",
+  "interpretation": "Owner accepts G2 now with documented exceptions; G2 closed for current progression, not unconditional exhaustive certification.",
+  "certificationRef": "f74ac948290d90e4b636eda1f0825a86e21c054d",
+  "certificationFile": "09_QA/G2_R07_FINAL_CERTIFICATION.json",
+  "acceptedExceptions": [
+    {
+      "id": "G2-E01",
+      "scope": "64 public library engines outside the 13 multistage families",
+      "evidence": "First accessible stage, bounded gameplay touch, open/close/reopen on both engines; complete solution/reset for every one not demonstrated in G2 evidence."
+    },
+    {
+      "id": "G2-E02",
+      "scope": "NG12, NG02, NG20",
+      "evidence": "Lifecycle/background-return coverage; not included in the 16 primary full-round tests."
+    },
+    {
+      "id": "G2-E03",
+      "scope": "8 hidden library items, one held Athran registry station, daily-only Classic route",
+      "evidence": "Preserve visibility and hold policy; not counted in public matrix. Daily-only Classic distinct route not part of 40-card full-round audit."
+    },
+    {
+      "id": "G2-E04",
+      "scope": "Physical iPhone, all seeds/difficulties, hours-long soak and WebKit heap",
+      "evidence": "Not established by lab tests; no assertion of zero memory leaks or universal performance."
+    }
+  ],
+  "referenceCandidate": "40b683c2b10a26c4ef8a0b04bae5a1626e63a092",
+  "generation": "8e072b271e042420117b55cd0c444cf2bb82c89895dd83c74fb6d03c27f11627",
+  "preview": {
+    "id": "dpl_HYPTwRadZ7ZG1ZAmHrFXnRnXqoi2",
+    "url": "https://mindlab-vi-owner-preview-aac2acbf8-q3ssem-3208.vercel.app/",
+    "status": "READY",
+    "target": "Preview only",
+    "originWarning": "Preview origin differs from G1 R14; prior cached files and saves do not automatically transfer."
+  },
+  "g2": "CLOSED_WITH_OWNER_ACCEPTED_EXCEPTIONS",
+  "g3": "READY_FOR_EXECUTION",
+  "g3Scope": "Classic Capsule: adapter + iframe, necessary scripts only, no visible legacy shell; 41/41 direct routes; preserve miran:v2; memory regression across 40 cycles.",
+  "g4ThroughG8": "HOLD",
+  "artIntegration": "HOLD UNTIL G5",
+  "projectInfinity": "HOLD",
+  "main": "unchanged",
+  "runtime": "unchanged",
+  "physicalDevice": "Not independently verified in G2; accepted as documented limitation.",
+  "next": "G3 R01 inventory and baseline before any runtime changes."
+}
