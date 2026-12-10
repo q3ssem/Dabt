@@ -1,0 +1,116 @@
+name: MindLab VI G3 R03B3 combined C-F
+on:
+  push:
+    branches: [integration/mindlab-vi-g3-r03b3]
+    paths:
+      - '09_PREVIEW_QA/g3_r03b3_candidate_cd.py'
+      - '.github/workflows/mindlab-g3-r03b3-combined.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    if: github.ref == 'refs/heads/integration/mindlab-vi-g3-r03b3'
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Apply A through D candidate
+        run: |
+          cp 03_APPLICATION/content/WORLD_OFFLINE_MANIFEST.json /tmp/world-before.json
+          python 09_PREVIEW_QA/g3_r03b3_candidate_a.py --apply
+          python 09_PREVIEW_QA/g3_r03b3_candidate_b.py
+          python 09_PREVIEW_QA/g3_r03b3_candidate_cd.py
+          git add -N LEGACY_NEURO/treasure/save-compat.js
+      - name: Regenerate offline manifests and worker generation
+        run: |
+          node TITAN/tools/build-world-offline-manifest.mjs
+          node TITAN/tools/build-generation.mjs
+          node TITAN/tools/build-world-offline-manifest.mjs --check
+          node TITAN/tools/build-generation.mjs --check
+          node tools/g1-generation.test.mjs
+          git diff --check
+          git diff --binary > /tmp/g3-r03b3-candidate.patch
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          before=json.loads(Path('/tmp/world-before.json').read_text())
+          after=json.loads(Path('03_APPLICATION/content/WORLD_OFFLINE_MANIFEST.json').read_text())
+          worlds=lambda m:{w['id']:{'files':len(w['files']),'bytes':w['totalBytes']} for w in m['worlds']}
+          print('WORLD_DELTA',json.dumps({'before':worlds(before),'after':worlds(after)}))
+          PY
+      - name: Build and verify six release gates
+        run: |
+          node TITAN/tools/build-rc2.mjs /tmp/g3-release
+          node TITAN/tools/release-gate.mjs /tmp/g3-release
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: g3-r03b3-combined-build-evidence
+          path: |
+            /tmp/g3-r03b3-candidate.patch
+            /tmp/g3-r03b3-cd-audit.json
+            /tmp/g3-release.release-gate.json
+            /tmp/g3-release.dedupe-report.json
+          if-no-files-found: warn
+  browser:
+    if: github.ref == 'refs/heads/integration/mindlab-vi-g3-r03b3'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browser
+        run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps ${{ matrix.browser }}
+      - name: Historical save baseline
+        run: python 09_PREVIEW_QA/g3_r03b3_save_equivalence.py ${{ matrix.browser }} /tmp/baseline-save.json
+      - name: Apply combined candidate and regenerate
+        run: |
+          python 09_PREVIEW_QA/g3_r03b3_candidate_a.py --apply
+          python 09_PREVIEW_QA/g3_r03b3_candidate_b.py
+          python 09_PREVIEW_QA/g3_r03b3_candidate_cd.py
+          git add -N LEGACY_NEURO/treasure/save-compat.js
+          node TITAN/tools/build-world-offline-manifest.mjs
+          node TITAN/tools/build-generation.mjs
+      - name: Compare saves and classic routes
+        run: |
+          python 09_PREVIEW_QA/g3_r03b3_save_equivalence.py ${{ matrix.browser }} /tmp/candidate-save.json
+          diff -u /tmp/baseline-save.json /tmp/candidate-save.json
+          python 09_PREVIEW_QA/g3_r03b2_puzzle_prune.py ${{ matrix.browser }}
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          r=json.loads(Path('/tmp/g3r03b2-${{ matrix.browser }}.json').read_text())
+          assert len(r)==40 and all(x['pass'] and x.get('exact') for x in r),r
+          PY
+      - name: Recheck full offline library after generation change
+        run: python 09_PREVIEW_QA/g2_r07_final_offline.py ${{ matrix.browser }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: g3-r03b3-combined-${{ matrix.browser }}
+          path: |
+            /tmp/baseline-save.json
+            /tmp/candidate-save.json
+            /tmp/g3-r03b3-cd-audit.json
+            /tmp/g3r03b2-${{ matrix.browser }}.json
+            /tmp/g3r03b2-registry-${{ matrix.browser }}.json
+            /tmp/g2final-offline-${{ matrix.browser }}.json
+          if-no-files-found: warn
