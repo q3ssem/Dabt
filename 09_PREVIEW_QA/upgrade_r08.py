@@ -67,7 +67,18 @@ with tempfile.TemporaryDirectory() as directory:
     # Reopen = cold start, a safe point: the new code finishes the upgrade itself, then the window
     # runs entirely on the new generation.
     print('G1 step: reload after install',flush=True);page.reload(timeout=120000);print('G1 step: reloaded',flush=True)
-    handshake="""async()=>{try{const a=new AbortController();setTimeout(()=>a.abort(),4000);const r=await fetch('../__mindlab_internal__/generation',{cache:'no-store',signal:a.signal});if(!r.ok)return null;const j=await r.json();return j.client&&j.client===j.worker?j.worker:null}catch{return null}}"""
+    handshake="""()=>new Promise(resolve=>{
+     const worker=navigator.serviceWorker.controller;
+     if(!worker){resolve(null);return}
+     const channel=new MessageChannel();
+     const timer=setTimeout(()=>{channel.port1.close();resolve(null)},4000);
+     channel.port1.onmessage=event=>{
+      clearTimeout(timer);channel.port1.close();
+      const reply=event.data;
+      resolve(reply?.schemaVersion===1&&reply.client===reply.worker?reply.worker:null);
+     };
+     worker.postMessage({type:'generation-status'},[channel.port2]);
+    })"""
     for _ in range(720):
      try:
       if page.evaluate(handshake):break

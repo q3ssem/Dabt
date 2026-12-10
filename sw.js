@@ -18,7 +18,7 @@
 // Ownership. Which window uses which generation is kept in Cache Storage (not in worker memory), so a
 // suspended app or a terminated worker never loses it. A generation's caches are deleted only when no
 // living window depends on them. Player data (localStorage) is never touched.
-const BUILD_ID='4db6050d94e2c736afdd6e628d9ed9ee8d58fea0daa935fa9da31f36825a7e06';
+const BUILD_ID='34c426f96f0fa1274933ac72489ee666b77c250686a2a2263d2d905185bd7b75';
 const LAYOUT='g1';
 const SCOPE=new URL(self.registration.scope);
 const CACHE_PREFIX='mindlab6-sw-scope:'+encodeURIComponent(SCOPE.pathname)+':';
@@ -651,6 +651,13 @@ async function diagnostics(){
 }
 self.addEventListener('message',e=>{
  const data=e.data,port=e.ports?.[0],reply=value=>{try{port?.postMessage(value)}catch{}};
+ if(data?.type==='generation-status'){
+  if(!port||!fromOwnWindow(e))return;
+  e.waitUntil(clientRecord(e.source.id)
+   .then(rec=>reply({schemaVersion:1,worker:BUILD_ID,client:rec?.gen??null}),
+    ()=>reply({status:'unavailable'})));
+  return;
+ }
  if(data?.type==='client-state'){
   if(!fromOwnWindow(e)||!['play','safe'].includes(data.state))return;
   e.waitUntil(setClientState(e.source.id,data.state).then(()=>reply({status:'ok'}),()=>reply({status:'unavailable'})));

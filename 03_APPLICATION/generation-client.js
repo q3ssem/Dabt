@@ -27,6 +27,13 @@ export function createGenerationClient({win=window,isSafe=()=>true,onChange=()=>
  }
  async function handshake(){
   if(!sw?.controller)return {mode:'uncontrolled'};
+  const controller=sw.controller;
+  const direct=await request(controller,{type:'generation-status'},1500);
+  if(controller!==sw.controller)return {mode:'unreachable'};
+  if(direct.schemaVersion===1&&typeof direct.worker==='string')
+   return {mode:'generation',worker:direct.worker,client:direct.client};
+  // Workers published before generation-status still use the HTTP probe.
+  if(win.navigator.onLine===false)return {mode:'unreachable'};
   try{
    const ac=new AbortController(),t=win.setTimeout(()=>ac.abort(),5000);
    const r=await win.fetch(new URL(HANDSHAKE,reg?.scope??new URL('../',win.location.href)).href,{cache:'no-store',credentials:'same-origin',signal:ac.signal}).finally(()=>win.clearTimeout(t));

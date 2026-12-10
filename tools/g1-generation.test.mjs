@@ -115,6 +115,14 @@ pass('strict boundary: old window still served its own generation by the new wor
 assert.equal(await text(await wB.fetch('index.html',{navigate:true,resulting:'w3'})),'<b>');
 windows.push({id:'w3',type:'window',url:url('index.html'),visibilityState:'visible'});
 assert.equal(await text(await wB.fetch('app.js',{client:'w3'})),'app B');pass('a new window starts on the new generation');
+const stateOf=async(id,windowURL=url('index.html'))=>wB.message(
+ {type:'generation-status'},{id,type:'window',url:windowURL,visibilityState:'visible'});
+assert.equal((await stateOf('w1')).worker,(await stateOf('w3')).worker);
+assert.notEqual((await stateOf('w1')).client,(await stateOf('w3')).client);
+assert.equal((await stateOf('w3')).worker,(await stateOf('w3')).client);
+assert.equal(await stateOf('w3','https://fixture.test/other/'),undefined);
+pass('message handshake reports the requesting window generation and refuses an out-of-scope window');
+
 
 // ── a file of A not cached and changed on the server: refused, never filled with B ──
 {const nA=await caches.open('mindlab6-sw-scope:%2Fapp%2F:g1-gen-'+A.id);await nA.delete(url('04_PUZZLES/pz_a/driver.mjs'));
