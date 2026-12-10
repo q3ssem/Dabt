@@ -24,6 +24,7 @@ const model = {
   won: raw => engine.win(replay.snapshot(raw))
 };
 
+const offlineAssets=definition.labels.flatMap((group,column)=>group.map((_,index)=>`assets/sprite-${column}-${index}.png`));
 export const createDriver = options => createLegacyDriver(options, {
-  E: model, createView, number: '029', base: new URL('./', import.meta.url)
+  E: model, createView, offlineAssets, number: '029', base: new URL('./', import.meta.url)
 });

@@ -1,8 +1,8 @@
-export function createView({window,document,scope,initialState,send,tone,D8Audio,assetBase}){
+export function createView({window,document,scope,initialState,send,tone,D8Audio,assetURL}){
 
 const E=window.Engine,$=id=>document.getElementById(id),root=$('board'),key='mindlab/D8_R01/'+document.title,ar=n=>String(n).replace(/[0-9]/g,x=>'٠١٢٣٤٥٦٧٨٩'[+x]);
 let s=initialState;function sound(win=false){tone(win?'success':'tap')}
-function say(msg,kind='normal'){ $('status').textContent=msg;$('status').dataset.kind=kind; const guide=$('guide'),src=assetBase+'assets/'+prefix+({error:'concerned',hint:'thinking',success:'success'}[kind]||'welcome')+'.png';if(guide.getAttribute('src')!==src)guide.src=src;}
+function say(msg,kind='normal'){ $('status').textContent=msg;$('status').dataset.kind=kind; const guide=$('guide'),src=assetURL('assets/'+prefix+({error:'concerned',hint:'thinking',success:'success'}[kind]||'welcome')+'.png');if(guide.getAttribute('src')!==src)guide.src=src;}
 function update(res,a={type:'restore'}){s=res.state;render();if(res.error)say(res.error,'error');else if(won())say(success,'success');else if(a.type==='hint')say(hint(),'hint');else if(full())say(failure,'error');else say(opening);}
 const dispatch=send;
 for(const a of ['undo','hint','reset'])$(a).addEventListener('click',()=>dispatch({type:a}));
@@ -10,8 +10,8 @@ const prefix='nuha_',won=()=>E.win(s.ends),full=()=>s.ends.length===5,opening='�
 function hint(){const e=s.ends,n=e.length;if(n>=5)return ['قارن أطوال المقطعين الأول والثالث، ثم الصف والعمود.','تأكد من أن المنعطفين الثاني والثالث يطابقان موضعي الصخرة والبئر.','احسب من نهاية المسار عدد الخطوات الأفقية والعمودية إلى كل معلم.'][s.hint-1];return ['رتب الأطوال أولًا؛ لا يلزم أن تبدأ بالأقصر.','المقطع الثاني ينتهي على صف الجمجمة، والثالث على عمود البئر. جرّب التفكير من هذين الشرطين.','الكنز يجب أن يقع على خط تساوي المسافتين؛ اختبر نهايات محتملة قبل اختيار المقاطع.'][s.hint-1];}
 const cells=Array.from({length:36},(_,i)=>{let b=document.createElement('button');b.className='cell';b.dataset.cell=i;b.setAttribute('aria-label','صف '+ar(Math.floor(i/6)+1)+'، عمود '+ar(i%6+1));b.addEventListener('click',()=>dispatch({type:'pick',cell:i}));root.append(b);return b});
 function render(){let a=E.analyze(s.ends),visited=new Set(a.cells),left=E.lengths.slice();a.steps.forEach(n=>left.splice(left.indexOf(n),1));$('lengths').textContent='الأطوال المتبقية: '+(left.map(ar).join(' · ')||'—');$('progress').textContent=ar(s.ends.length)+' / ٥';cells.forEach((b,i)=>{b.className='cell'+(visited.has(i)?' path':'')+(s.ends.includes(i)?' end':'')+(i===E.START?' start':'');b.disabled=won();const landmark=({[E.START]:'moss_cave.png',[E.SKULL]:'skull_rock.png',[E.WELL]:'stone_well.png'}[i]);let staticArt=b.querySelector('.landmark'),treasure=b.querySelector('.treasure'),label=b.querySelector('.num');
-if(landmark&&!staticArt){staticArt=document.createElement('img');staticArt.className='landmark';staticArt.src=assetBase+'assets/'+landmark;staticArt.alt='';b.append(staticArt);}
-if(!treasure){treasure=document.createElement('img');treasure.className='treasure';treasure.src=assetBase+'assets/treasure_chest.png';treasure.alt='';b.append(treasure);}
+if(landmark&&!staticArt){staticArt=document.createElement('img');staticArt.className='landmark';staticArt.src=assetURL('assets/'+landmark);staticArt.alt='';b.append(staticArt);}
+if(!treasure){treasure=document.createElement('img');treasure.className='treasure';treasure.src=assetURL('assets/treasure_chest.png');treasure.alt='';b.append(treasure);}
 const found=won()&&i===s.ends.at(-1);if(staticArt)staticArt.style.display=found?'none':'';treasure.style.display=found?'':'none';
 if(!label){label=document.createElement('span');label.className='num';b.append(label);}
 const index=s.ends.indexOf(i);label.style.display=index>=0&&!found?'':'none';label.textContent=index>=0?ar(index+1):'';});$('undo').disabled=won()||!s.ends.length;$('hint').disabled=won();}
@@ -37,7 +37,7 @@ b.addEventListener('click',()=>{window.MindlabSound.muted=!window.MindlabSound.m
 window.D8Audio?.setMuted(true);
 const mute=main.querySelector('#mute');if(mute&&!['009','010'].includes(number)){mute.textContent='صامت';mute.setAttribute('aria-pressed','true')}
 if(number==='001'){
-const image=document.createElement('img');image.src=assetBase+'assets/coastal-lighthouse-r03.png';image.alt='منارة ساحلية للاتجاه';image.className='coastal-landmark';main.querySelector('.island').append(image);
+const image=document.createElement('img');image.src=assetURL('assets/coastal-lighthouse-r03.png');image.alt='منارة ساحلية للاتجاه';image.className='coastal-landmark';main.querySelector('.island').append(image);
 }
 });
 

@@ -388,7 +388,9 @@ with sync_playwright() as p:
    light_state=lamps.evaluate_all("els=>els.map(e=>e.getAttribute('aria-pressed'))")
    reload_game()
    expect(expert_choice()).to_be_hidden()
-   assert lamps.evaluate_all("els=>els.map(e=>e.getAttribute('aria-pressed'))")==light_state
+   expect(lamps).to_have_count(len(light_state))
+   for index, pressed in enumerate(light_state):
+    expect(lamps.nth(index)).to_have_attribute('aria-pressed',pressed)
    play.locator('.puzzle-runtime #reset').tap()
    expect(expert_choice()).to_be_visible()
    expect(expert_choice()).to_have_attribute('aria-pressed','false')

@@ -4,7 +4,7 @@ import level from './definition.mjs';
 function makeChoices(doc,send,listen){const group=doc.createElement('div');group.className='expert-choices';group.setAttribute('role','group');group.setAttribute('aria-label','اختر التحدي قبل اللعب');for(const [id,label] of [['classic','التحدي الأصلي'],['expert','المحترفون']]){const b=doc.createElement('button');b.type='button';b.dataset.challenge=id;b.textContent=label;listen(b,'click',()=>send({type:'challenge',mode:id}));group.append(b)}return group}
 function paintChoices(group,state){group.hidden=!!state.started||!!state.won;for(const b of group.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.challenge===(state.mode??'classic')))}
 
-export function createView({window,document,scope,send,assetBase}) {
+export function createView({window,document,scope,send,assetURL}) {
 function render(l,s,host,act,button){let board=document.createElement('section');board.className='journal';for(const line of l.lines){let row=document.createElement('div');row.className='cipherrow'+(line.includes(s.selected)?' active':'');for(const id of line){let fixed=Object.hasOwn(l.givens,id);let b=button(`${l.glyphs[id]} ${s.mapping[id]||'؟'}`,()=>act({type:'select',id}),`sym-${id}`);b.className='cipher '+(s.selected===id?'selected ':'')+(fixed?'fixed':'');b.innerHTML=`<span>${l.glyphs[id]}</span><strong>${s.mapping[id]||'؟'}</strong>`;b.disabled=fixed;row.append(b)}board.append(row)}host.append(board);let bank=document.createElement('div');bank.className='bank';bank.textContent=l.options.map(g=>g.join(' / ')).join('  •  ');host.append(bank);let keyboard=document.createElement('div');keyboard.className='keyboard';for(const letter of l.alphabet){let b=button(letter,()=>act({type:'letter',letter}),`letter-${letter}`);keyboard.append(b)}keyboard.append(button('مسح',()=>act({type:'clear'}),'clear'));host.append(keyboard)}
   const model=window.Engine;
   const root=document.getElementById('app');
@@ -34,7 +34,7 @@ function render(l,s,host,act,button){let board=document.createElement('section')
         refs={portrait,board,status,choices,rows:[...board.querySelectorAll('.cipherrow')],cells:[...board.querySelectorAll('.cipher')].map(el=>({el,id:Number(el.id.slice(4))}))};
       }
       paintChoices(refs.choices,{...state,won});
-      const src=assetBase+'assets/'+level.character+'_'+pose+'.png';if(refs.portrait.getAttribute('src')!==src)refs.portrait.src=src;
+      const src=assetURL('assets/'+level.character+'_'+pose+'.png');if(refs.portrait.getAttribute('src')!==src)refs.portrait.src=src;
       refs.rows.forEach((row,i)=>row.classList.toggle('active',level.lines[i].includes(state.selected)));
       refs.cells.forEach(({el,id})=>{el.classList.toggle('selected',state.selected===id);el.classList.toggle('fixed',Object.hasOwn(active.givens,id));el.disabled=won||Object.hasOwn(active.givens,id);const t=state.mapping[id]||'؟';if(el.querySelector('strong').textContent!==t)el.querySelector('strong').textContent=t});
       refs.board.querySelectorAll('.keyboard button').forEach(el=>el.disabled=won);
