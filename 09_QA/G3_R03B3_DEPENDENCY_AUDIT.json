@@ -1,0 +1,89 @@
+{
+  "date": "2026-12-10",
+  "gate": "G3",
+  "batch": "R03B3",
+  "base": "38a8affff6e1fe1655923b71ffca6043c6da76e8",
+  "status": "DEPENDENCY_AUDIT_PARTIAL_RUNTIME_UNCHANGED",
+  "ownerPolicy": {
+    "preserveClassic": 40,
+    "preserveChildren": 26,
+    "childrenDevelopment": "HOLD",
+    "artIntegration": "HOLD",
+    "main": "NO_CHANGE",
+    "preservePlayerData": true,
+    "modernIndependentPuzzles": "PRESERVE"
+  },
+  "evidence": {
+    "brainOfflineLegacyFiles": 325,
+    "brainOfflineLegacyBytes": 18994458,
+    "source": "03_APPLICATION/content/WORLD_OFFLINE_MANIFEST.json at base",
+    "engineCoreLines": 4969,
+    "engineCoreManifestBytes": 881078
+  },
+  "findings": [
+    {
+      "file": "LEGACY_NEURO/engine-core.js",
+      "lines": [
+        1714,
+        1716,
+        2081,
+        2084
+      ],
+      "finding": "Empty PZ_GAMES/PZ_NEW registries; their registration loops and empty splice remain. Audit global consumers before removal."
+    },
+    {
+      "file": "NEUROGENESIS/classic-capsule.html",
+      "finding": "Directly imports treasure/data.js, treasure/logic.js, treasure/boards.js, treasure/app.js, treasure/style.css and upgrade/river-difficulty.js. Remove only after downstream globals and save compatibility are proven."
+    },
+    {
+      "file": "LEGACY_NEURO/legacy/art.js",
+      "lines": [
+        31,
+        34,
+        81
+      ],
+      "finding": "Wraps stGuardian, carSVG, renderPuz at initialization; deleting original definitions first can cause startup ReferenceError."
+    },
+    {
+      "file": "LEGACY_NEURO/watercolor/app.js",
+      "lines": [
+        5,
+        12
+      ],
+      "finding": "Wraps carSVG; removal must be coordinated with legacy/art.js."
+    },
+    {
+      "file": "LEGACY_NEURO/ui/app.js",
+      "lines": [
+        150,
+        288,
+        336
+      ],
+      "finding": "Uses pzLv and wraps pzPlay with child handling; preserve shared child semantics, including pzMax and pzState."
+    },
+    {
+      "file": "LEGACY_NEURO/treasure/app.js",
+      "lines": [
+        35,
+        252
+      ],
+      "finding": "References and overrides renderPuz; old save key miran:v2 must not be altered."
+    },
+    {
+      "file": "LEGACY_NEURO/upgrade/river-difficulty.js",
+      "finding": "Wraps rvMake immediately; remove corresponding import before deleting obsolete river helper."
+    }
+  ],
+  "next": [
+    "Complete cross-entrypoint and dynamic dependency inventory for all legacy source files; identify shared child/classic functions and assets.",
+    "On isolated branch, remove obsolete consumers before providers; remove only proven orphaned CSS, art, and story metadata, retaining historic save data and modern standalone puzzle packages.",
+    "Regenerate world and generation manifests; verify integrity and worker generation.",
+    "Run node/release gates and Chromium/WebKit startup, all 40 classic routes, 26 child registrations, save fixture byte equality, denied retired IDs and offline validation before accepting R03B3."
+  ],
+  "limitations": [
+    "Static inspection of selected source files and offline manifest only, not exhaustive repository dependency closure.",
+    "No runtime source changes or file deletions in this audit commit.",
+    "No new browser or build execution; container GitHub DNS resolution failed, connector read/write available.",
+    "325 files and 18.99 MB are inventory totals, not safe deletion targets."
+  ]
+}
