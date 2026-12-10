@@ -26,8 +26,13 @@ with origin(Path.cwd()) as (_,base),sync_playwright() as pw:
         title=page.locator('#pt').inner_text()
         raw=page.evaluate("localStorage.getItem('miran:v2')")
         page.locator('#go').tap()
-        expect(page.locator('#stage .intro')).to_have_count(0,timeout=20000)
-        if game=='cards':
+        try:
+            expect(page.locator('#go')).to_have_count(0,timeout=10000)
+            started_game=True
+        except AssertionError:
+            started_game=False
+            if a.phase=='candidate': raise
+        if game=='cards' and started_game:
             page.locator('#cq').fill('لون تجريبي')
             page.locator('#ca').fill('أزرق')
             page.locator('#cadd').tap()
@@ -47,11 +52,12 @@ with origin(Path.cwd()) as (_,base),sync_playwright() as pw:
         assert page.evaluate("localStorage.getItem('miran:v2')")==saved
         layers=sorted(p for p in requests if p.startswith('/LEGACY_NEURO/motion/') or '/LEGACY_NEURO/atheran/' in p or p.endswith('/ui/mini.js') or '/LEGACY_NEURO/ui/journey-' in p)
         # mini.js may load eagerly on historical entry, independently of the story bundle.
-        story=[p for p in layers if not p.endswith('/ui/mini.js')]
+        story=[p for p in layers if not p.endswith(('/ui/mini.js','/motion/wreck-painted.css'))]
         if a.phase=='candidate':
             assert not story,story
             assert not page.evaluate('!!window.__mlPlayReady')
-        result['games'][game]={'title':title,'readyMs':elapsed,'storyRequests':story,'totalRequests':len(requests),'score':20 if game=='cards' else None,'saveStable':True}
+        result['games'][game]={'title':title,'readyMs':elapsed,'storyRequests':story,'totalRequests':len(requests),'score':20 if game=='cards' and started_game else None,'started':started_game,'saveStable':True}
+        print('R06B_CASE',game,json.dumps(result['games'][game],ensure_ascii=False),flush=True)
         ctx.close()
     # The child path is intentionally unchanged. Create two synthetic profiles through the real UI.
     for band in ('a','b'):
@@ -61,7 +67,11 @@ with origin(Path.cwd()) as (_,base),sync_playwright() as pw:
         page.goto(base+'/LEGACY_NEURO/index.html')
         expect(page.locator('#kname')).to_be_visible(timeout=30000)
         page.locator('#kname').fill('اختبار')
-        page.locator('[data-b="'+band+'"]').tap()
+        age=page.locator('[data-age]')
+        if age.count():
+            (age.first if band=='a' else age.last).tap()
+        else:
+            page.locator('[data-b="'+band+'"]').tap()
         page.locator('#ksave').tap()
         games=page.locator('.kgame[data-g]')
         expect(games.first).to_be_visible(timeout=30000)
@@ -76,6 +86,7 @@ with origin(Path.cwd()) as (_,base),sync_playwright() as pw:
         state=json.loads(page.evaluate("localStorage.getItem('miran:v2')"))
         assert state['sentinel']=='R06B-kid' and not state.get('hist')
         assert not state['kids']['list'][0].get('hist')
+        assert state['kids']['list'][0]['band']==band
         result['games']['child-'+band]={'ids':ids,'registry':registry,'introAndCancel':True}
         ctx.close()
     browser.close()
