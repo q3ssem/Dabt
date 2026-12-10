@@ -326,3 +326,9 @@ html[data-text-size=large] .cr-shell[data-cr-view=sea] #catalog details[open]>.c
  .cr-shell[data-cr-view=landing] :is(.tile,.crystal-settings):active,.cr-shell[data-cr-view=sea] #catalog summary:active{transform:scale(.985);opacity:.82}
 }
 html[data-motion=reduce] .cr-shell[data-cr-view=landing] :is(.tile,.crystal-settings):active,html[data-motion=reduce] .cr-shell[data-cr-view=sea] #catalog summary:active{transform:none;opacity:1}
+
+/* R14: responsive touch feedback on the true home shell. */
+.cr-shell[data-cr-view=library]:not(.playing-puzzle) :is(.cr-hero>button,.journey-entry,.preview-home,nav>button){touch-action:manipulation}
+.cr-shell[data-cr-view=library]:not(.playing-puzzle) .cr-hero-mark>.cr-icon{color:var(--cr-active,#344b41)}
+@media(prefers-reduced-motion:no-preference){.cr-shell[data-cr-view=library]:not(.playing-puzzle) :is(.cr-hero>button,.journey-entry):active{transform:scale(.985);opacity:.88}}
+html[data-motion=reduce] .cr-shell[data-cr-view=library]:not(.playing-puzzle) :is(.cr-hero>button,.journey-entry):active{transform:none;opacity:1}

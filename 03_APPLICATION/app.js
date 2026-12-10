@@ -51,7 +51,12 @@ const numberFormat=new Intl.NumberFormat('ar-SA-u-nu-latn',{useGrouping:false});
 const button=(label,cls,fn)=>{const b=el('button',cls,label);b.type='button';b.onclick=fn;return b};
 let routes,presentation=null,current='home',renderedRoute=null,suspended=false,settingsAtHide=null;
 const positions=createRouteMemory(),motion=createMotionSession({request:cb=>requestAnimationFrame(cb),cancel:id=>cancelAnimationFrame(id),now:()=>performance.now()});
-let navIntent=null;
+let navIntent=null,renderedIndex=null;
+const nav=document.querySelector('nav'),navButtons=[...nav.querySelectorAll('[data-page]')];
+const sectionIndex=new Map();
+function routeIndex(){return Number.isSafeInteger(history.state?.mlRouteIndex)?history.state.mlRouteIndex:0}
+function rememberRouteIndex(){if(!Number.isSafeInteger(history.state?.mlRouteIndex))history.replaceState({...history.state,mlRouteIndex:0},'',location.href)}
+rememberRouteIndex();
 const reduceMotion=()=>document.documentElement.dataset.motion==='reduce'||window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 const bridge=createCardBridge(document,{reduced:reduceMotion}),surfaceMotion=createSurfaceMotion({reduced:reduceMotion});
 function openCard(event,id){const snapshot=bridge.capture(event.currentTarget);const before=renderedRoute;go('puzzle',id,snapshot);if(before!==renderedRoute&&current==='puzzle'&&STAGE_CONFIG[id])navigationSound('select');}
@@ -94,24 +99,24 @@ const viewportObserver=new ResizeObserver(scheduleFit);viewportObserver.observe(
 const visibleProgress=()=>libraryProgress(routes,progress.list());
 function head(title,desc){const h=el('section','page-head cr-page-head');h.append(el('h2','',title),el('p','muted',desc));return h}
 function card(title,detail,number,action,icon='library',tone='neutral'){const c=button('','card cr-card',action);c.dataset.crTone=tone;c.append(iconNode(document,icon));if(number!==null)c.append(el('span','number cr-count',ar(number)));const label=el('span','cr-stack cr-row-copy');label.append(el('strong','',title),el('small','',detail));c.append(label);const arrow=iconNode(document,'chevron-left');arrow.classList.add('cr-row-chevron');c.append(arrow);return c}
-function sectionItems(section){return publicItems(routes,section).filter(p=>registry.get(p.id))}
+function sectionItems(section){if(!sectionIndex.has(section.id))sectionIndex.set(section.id,publicItems(routes,section).filter(p=>registry.get(p.id)));return sectionIndex.get(section.id)}
 function notice(text){return el('p','notice',text)}
 function chapterButton(c,i,side=false){const b=button('','chapter',()=>go('chapter',c.id));const meta=chapterPresentation(presentation,c.id);b.dataset.tone=meta.tone;const cover=el('span','chapter-cover');cover.setAttribute('aria-hidden','true');cover.append(iconNode(document,side?'athran':meta.tone==='sea'?'sea':'chapter'));cover.append(el('span','number',ar(i+1)));const text=el('div');text.append(el('strong','',c.title),el('small','',ar(c.stations.length)+' محطة · '+(side?'مسار مستقل':'فصل من الرحلة')));const arrow=iconNode(document,'chevron-left');arrow.classList.add('cr-chapter-arrow');b.append(cover,text,arrow);return b}
-function go(page='home',id,snapshot=null){if(!routes||titan.restoreLocked())return;if(page==='brain'){location.href='../NEUROGENESIS/index.html';return;}const hash=routeHash(resolveRoute(routeHash({page,id}),routes));if(location.hash!==hash){navIntent={back:page==='library'||page==='campaign'&&current==='chapter',snapshot};history.pushState(null,'',hash);}showRoute();}
+function go(page='home',id,snapshot=null){if(!routes||titan.restoreLocked())return;if(page==='brain'){location.href='../NEUROGENESIS/index.html';return;}const hash=routeHash(resolveRoute(routeHash({page,id}),routes));if(location.hash!==hash){navIntent={back:page==='home'||page==='library'&&current==='section'||page==='campaign'&&current==='chapter',snapshot};history.pushState({mlRouteIndex:routeIndex()+1},'',hash);}showRoute();}
 function showRoute(){
  if(!routes||suspended||titan.restoreLocked())return;
  const {page,id}=resolveRoute(location.hash,routes),key=routeHash({page,id});if(key===renderedRoute)return;
- const start=performance.now(),prior=renderedRoute,back=navIntent?.back??false,snapshot=navIntent?.snapshot;navIntent=null;
+ const start=performance.now(),prior=renderedRoute,nextIndex=routeIndex(),back=navIntent?.back??(renderedIndex!==null&&nextIndex<renderedIndex),snapshot=navIntent?.snapshot;navIntent=null;
  if(prior&&current!=='puzzle')positions.remember(prior,window.scrollY);
  motion.cancel();bridge.cancel();surfaceMotion.cancel();titan.cancelPreload();sonic.stop();
- try{host.close()}catch(error){console.error('library cleanup failed',error)}
- document.body.classList.toggle('playing-puzzle',page==='puzzle');current=page;generation.setPlaying(page==='puzzle');render(page,id);renderedRoute=key;if(page!=='puzzle')showUpdateNotice();
- const nav=document.querySelector('nav');let index=0;
+ if(current==='puzzle')try{host.close()}catch(error){console.error('library cleanup failed',error)}
+ document.body.classList.toggle('playing-puzzle',page==='puzzle');current=page;generation.setPlaying(page==='puzzle');render(page,id);renderedRoute=key;renderedIndex=nextIndex;if(page!=='puzzle')showUpdateNotice();
+ let index=0;
  const active=page==='chapter'||page==='side'||page==='journal'?'campaign':page==='section'?'library':page==='progress'?'home':page==='downloads'?'settings':page;
- for(const [i,b] of [...nav.querySelectorAll('[data-page]')].entries()){if(b.dataset.page===active){b.setAttribute('aria-current','page');index=i}else b.removeAttribute('aria-current')}
+ for(const [i,b] of navButtons.entries()){if(b.dataset.page===active){b.setAttribute('aria-current','page');index=i}else b.removeAttribute('aria-current')}
  nav.style.setProperty('--liquid-index',String(index));nav.dataset.liquidActive=String(active!=='puzzle');
  screen.focus({preventScroll:true});window.scrollTo(0,page==='puzzle'?0:positions.read(key));
- if(page!=='puzzle'){motion.transition(screen,{reduce:reduceMotion(),back,initial:!prior&&!document.referrer.startsWith(location.origin+'/'),constrained:motion.slow()});motion.measure('route',start);}else if(snapshot){bridge.play(snapshot,screen.querySelector('.cr-stage-name')??screen.querySelector('.cr-liquid-loading'));}
+ if(page!=='puzzle'){motion.transition(screen,{reduce:reduceMotion(),back,initial:!prior&&!document.referrer.startsWith(location.origin+'/'),constrained:motion.slow(),quick:true});motion.measure('route',start);}else if(snapshot){bridge.play(snapshot,screen.querySelector('.cr-stage-name')??screen.querySelector('.cr-liquid-loading'));}
 }
 scope.listen(window,'popstate',showRoute);
 scope.listen(window,'hashchange',showRoute);
