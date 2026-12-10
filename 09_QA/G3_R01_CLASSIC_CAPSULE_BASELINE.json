@@ -1,0 +1,65 @@
+{
+  "date": "2026-12-10",
+  "gate": "G3",
+  "batch": "R01",
+  "base": "34c43d8d77b0a9f3e61006eccc9bb53af95923c1",
+  "authorization": "نعم g3",
+  "status": "BASELINE_VERIFIED_G3_OPEN",
+  "contract": {
+    "source": "https://docs.google.com/document/d/1i7VWw1gGkPmirLPGriOBjAc4P-wDKECw/edit",
+    "scope": "Adapter + iframe + necessary scripts only; no visible legacy shell",
+    "criteria": "41/41 direct routes; miran:v2 exact before/after; no memory increase after 40 cycles"
+  },
+  "inventory": {
+    "visibleCards": 40,
+    "standaloneRequired": 41,
+    "runnableWithoutCard": "tol",
+    "dailyOnly": "delay",
+    "htmlScriptTags": 28,
+    "linkedStylesheets": 10,
+    "legacyShell": "present but hidden/inert",
+    "iframeCount": 0,
+    "observedScriptRequestsPerEntry": 35
+  },
+  "results": {
+    "chromium": {
+      "visibleOpened": 40,
+      "standaloneOpened": 40,
+      "standaloneTarget": 41,
+      "delayBlocked": true,
+      "tolBlocked": true,
+      "exactFixtureChecks": 42,
+      "medianReadyMs": 291,
+      "minReadyMs": 248,
+      "maxReadyMs": 427,
+      "pageErrors": 0
+    },
+    "webkit": {
+      "visibleOpened": 40,
+      "standaloneOpened": 40,
+      "standaloneTarget": 41,
+      "delayBlocked": true,
+      "tolBlocked": true,
+      "exactFixtureChecks": 42,
+      "medianReadyMs": 670,
+      "minReadyMs": 547,
+      "maxReadyMs": 2987,
+      "pageErrors": 0
+    }
+  },
+  "findings": [
+    "tol omitted from direct allowlist and marked puz/hidden in legacy registry. Preserve hidden card policy while granting only the required standalone route; do not expose delay.",
+    "Current runner loads legacy document scripts despite hiding shell. No iframe isolation.",
+    "World offline manifest explicitly requires legacy modules; pruning download dependencies belongs to verified change, not speculative removal."
+  ],
+  "limits": "Local browser emulation 430x932. Synthetic exact miran:v2 record, entry and quit before scored play; not actual owner record, not an iframe heap test. No runtime code edited.",
+  "next": [
+    "R02 implement isolated capsule adapter with lifecycle disposal and explicit 41-route allowlist; preserve origin and storage contract",
+    "R03 prove dependency reduction, retain assets and required scripts",
+    "R04 verify all routes, full save/reward compatibility, offline and 40-cycle memory acceptance",
+    "R05 owner acceptance"
+  ],
+  "g4ThroughG8": "HOLD",
+  "artIntegration": "HOLD UNTIL G5",
+  "projectInfinity": "HOLD"
+}
