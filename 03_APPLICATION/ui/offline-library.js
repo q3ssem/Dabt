@@ -7,15 +7,39 @@ export function storageEnough(estimate,remaining){
  return estimate.quota-estimate.usage>=Math.max(0,remaining)+8*MiB;
 }
 export function offlinePercent(s){return s?.totalFiles>0?Math.floor(100*s.readyFiles/s.totalFiles):0}
-function ask(win,type,group='library',extra={}){
+const REASONS={
+ 'no-controller':'عامل الخدمة لا يتحكم بهذه الصفحة بعد.',
+ 'worker-timeout':'انتهت مهلة انتظار رد عامل الخدمة.',
+ 'worker-message-failed':'تعذر إرسال الطلب إلى عامل الخدمة.',
+ 'package-index-missing':'فهرس حزم المكتبة غائب من تخزين هذا الجيل.',
+ 'package-index-invalid':'فهرس حزم المكتبة غير صالح.',
+ 'world-index-missing':'فهرس العوالم غائب من تخزين هذا الجيل.',
+ 'world-index-invalid':'فهرس العوالم غير صالح.',
+ 'cache-access-denied':'رفض المتصفح الوصول إلى التخزين المؤقت.',
+ 'cache-read-failed':'تعذرت قراءة قائمة الملفات من التخزين المؤقت.',
+ 'inventory-read-failed':'تعذرت قراءة فهرس الحزمة أو قائمة ملفاتها.',
+ 'overview-read-failed':'تعذر جمع بيانات التخزين.',
+ 'download-failed':'تعذرت قراءة الحزمة أو كتابة دفعة التنزيل.',
+ 'member-integrity':'الملف المستلم لا يطابق بصمة الجيل.',
+ 'network-request-failed':'تعذر جلب ملف مطلوب من الخادم.',
+ quota:'بلغ التخزين الحد المتاح.',
+ busy:'هناك عملية تنزيل أو فحص جارية.'
+};
+function explain(code,fallback){
+ if(REASONS[code])return REASONS[code];
+ if(/^http-\d{3}$/.test(code??''))return 'رد الخادم بالحالة '+code.slice(5)+'.';
+ return fallback;
+}
+function checked(result){if(result?.status!=='ok')throw Error(result?.reason??result?.status??'invalid-reply');return result;}
+function ask(win,type,group='library',extra={},timeout=12000){
  return new Promise((resolve,reject)=>{
   const worker=win.navigator.serviceWorker?.controller;
-  if(!worker){reject(Error('worker unavailable'));return;}
+  if(!worker){reject(Error('no-controller'));return;}
   const channel=new win.MessageChannel();let timer;
   const close=()=>{win.clearTimeout(timer);channel.port1.close()};
-  timer=win.setTimeout(()=>{close();reject(Error('worker timeout'))},90000);
+  timer=win.setTimeout(()=>{close();reject(Error('worker-timeout'))},timeout);
   channel.port1.onmessage=e=>{close();resolve(e.data)};
-  try{worker.postMessage({type,group,...extra},[channel.port2])}catch(error){close();reject(error)}
+  try{worker.postMessage({type,group,...extra},[channel.port2])}catch(error){close();reject(Error('worker-message-failed',{cause:error}))}
  });
 }
 export function mountOfflineLibrary({doc,win,ui,group='library'}){
@@ -36,8 +60,8 @@ export function mountOfflineLibrary({doc,win,ui,group='library'}){
  async function refresh(){
   if(running)return;
   scan.disabled=start.disabled=true;status.textContent='جارٍ فحص الملفات المحققة…';
-  try{const s=await ask(win,'library-offline-status',group);if(s.status!=='ok')throw Error('inventory unavailable');render(s);status.textContent=s.complete?'كل ملفات الحزمة المحددة مخزنة ومحققة.':'يمكن تنزيل الملفات المتبقية. حافظ على اتصال مستقر.';}
-  catch{state=null;status.textContent=group==='library'?'تعذر فحص التخزين. افتح التطبيق بالإنترنت وأعد المحاولة.':'فهرس العالم غير متاح أو لم يُثبت بعد. لا يمكن اعتماد التنزيل.';}
+  try{const s=checked(await ask(win,'library-offline-status',group));render(s);status.textContent=s.complete?'كل ملفات الحزمة المحددة مخزنة ومحققة.':'يمكن تنزيل الملفات المتبقية. حافظ على اتصال مستقر.';}
+  catch(error){state=null;meter.textContent='حالة الملفات غير معروفة.';status.textContent=explain(error.message,'تعذر فحص الحزمة. شغّل تشخيص التخزين في الإعدادات.');}
   finally{setControls()}
  }
  async function download(){
@@ -51,9 +75,9 @@ export function mountOfflineLibrary({doc,win,ui,group='library'}){
    if(storageEnough(estimate,remaining)===false){status.textContent='المساحة المقدرة غير كافية. حرر مساحة على الجهاز ثم أعد المحاولة.';return;}
    while(panel.isConnected&&!doc.hidden&&!paused&&win.navigator.onLine!==false&&!state.complete){
     status.textContent='جارٍ تنزيل والتحقق من الدفعة التالية…';
-    const result=await ask(win,'library-offline-batch',group);
+    const result=await ask(win,'library-offline-batch',group,{},90000);
     if(result.status==='busy'){status.textContent='هناك دفعة تحميل أخرى جارية. أعد الاستكمال بعد انتهائها.';break;}
-    if(!Number.isFinite(result.readyFiles))throw Error('download unavailable');
+    if(!Number.isFinite(result.readyFiles))throw Error(result.reason??'download-failed');
     const prior=state.readyFiles;render(result);
     if(result.complete){status.textContent='اكتمل تنزيل ملفات الحزمة المحددة. قد يحذف النظام التخزين المؤقت عند ضغط المساحة.';break;}
     if(result.status==='quota'){status.textContent='وصل التخزين إلى الحد المتاح. تم الاحتفاظ بالملفات السليمة.';break;}
@@ -62,7 +86,7 @@ export function mountOfflineLibrary({doc,win,ui,group='library'}){
     await new Promise(resolve=>win.setTimeout(resolve,100));
    }
    if(paused||doc.hidden||!panel.isConnected||win.navigator.onLine===false){if(!state.complete)status.textContent='التنزيل متوقف؛ الملفات المكتملة محفوظة للاستكمال.';}
-  }catch{status.textContent='انقطع التنزيل. أعد الفحص ثم استكمل؛ الملفات السليمة محفوظة.';}
+  }catch(error){status.textContent=explain(error.message,'انقطع التنزيل.')+' أعد الفحص ثم استكمل؛ الملفات السليمة محفوظة.';}
   finally{running=false;paused=false;setControls()}
  }
  panel.append(h,description,progress,meter,status,ui.toolbar([scan,start,stop],'إدارة تنزيل '+label));
@@ -96,8 +120,8 @@ export function mountStorageCenter({doc,win,ui}){
  }
  async function refresh(){
   if(busy)return;busy=true;controls();status.textContent='جارٍ فحص بيانات التخزين…';
-  try{const result=await ask(win,'storage-overview');if(result.status==='busy'){status.textContent='هناك عملية تنزيل أو فحص جارية. أعد المحاولة.';return;}if(result.status!=='ok')throw Error('storage unavailable');render(result);status.textContent='تم الفحص. الملفات المشتركة محمية.';}
-  catch{status.textContent='تعذر فحص التخزين. أعد المحاولة.';}
+  try{const result=await ask(win,'storage-overview');if(result.status==='busy'){status.textContent='هناك عملية تنزيل أو فحص جارية. أعد المحاولة.';return;}render(checked(result));status.textContent='تم الفحص. الملفات المشتركة محمية.';}
+  catch(error){status.textContent=explain(error.message,'تعذر فحص التخزين. شغّل التشخيص لعرض حالة العامل.');}
   finally{busy=false;controls();}
  }
  async function remove(group){
@@ -105,9 +129,83 @@ export function mountStorageCenter({doc,win,ui}){
   const data=last?.groups.find(x=>x.group===group);if(!data?.releasablePaths)return;
   if(!win.confirm('إزالة تنزيلات '+GROUP_LABELS[group]+'؟ سيتم الحفاظ على الملفات المشتركة والحفظ والتقدم. يمكن التنزيل مجددًا.'))return;
   busy=true;controls();status.textContent='جارٍ تحرير تنزيلات الحزمة المحددة…';
-  try{const result=await ask(win,'storage-remove-group',group,{confirmed:true});if(result.status==='busy'){status.textContent='هناك تنزيل أو فحص جارٍ؛ لم يتم الحذف.';return;}if(result.status!=='ok')throw Error('remove incomplete');render(result.overview);status.textContent='تمت إزالة الملفات الخاصة بالحزمة. أعد فحص تنزيلاتها لتحديث حالة التنزيل.';}
+  try{const result=await ask(win,'storage-remove-group',group,{confirmed:true},90000);if(result.status==='busy'){status.textContent='هناك تنزيل أو فحص جارٍ؛ لم يتم الحذف.';return;}if(result.status!=='ok')throw Error('remove incomplete');render(result.overview);status.textContent='تمت إزالة الملفات الخاصة بالحزمة. أعد فحص تنزيلاتها لتحديث حالة التنزيل.';}
   catch{last=null;rows.replaceChildren();status.textContent='تعذر تأكيد اكتمال الحذف؛ افحص المساحة مرة أخرى.';}
   finally{busy=false;controls();}
  }
- panel.append(h,note,summary,scan,status,rows);return panel;
+ panel.append(h,note,summary,scan,status,rows,mountStorageDiagnostics({doc,win,ui}));return panel;
+}
+
+async function probeInstallation(win,scope){
+ const paths=['sw.js','GENERATION_MANIFEST.json','04_PUZZLES/PACKAGE_MANIFESTS.json','03_APPLICATION/content/WORLD_OFFLINE_MANIFEST.json'];
+ const controller=new win.AbortController(),timer=win.setTimeout(()=>controller.abort(),4500);
+ try{return await Promise.all(paths.map(async path=>{
+  try{
+   const response=await win.fetch(new URL(path,scope),{method:'HEAD',cache:'no-store',
+    credentials:'same-origin',redirect:'error',signal:controller.signal});
+   if(!response.ok)return {path,reason:'http-'+response.status};
+   const type=response.headers.get('content-type')??'';
+   if(path.endsWith('.js')?!/(javascript|ecmascript)/i.test(type):!/json/i.test(type))return {path,reason:'unexpected-content-type'};
+   return {path};
+  }catch{return {path,reason:'network-request-failed'}}
+ }));}finally{win.clearTimeout(timer)}
+}
+function mountStorageDiagnostics({doc,win,ui}){
+ const panel=doc.createElement('section');panel.dataset.storageDiagnostics='1';
+ const output=doc.createElement('div');output.setAttribute('aria-live','polite');
+ const label={installing:'قيد التثبيت',installed:'بانتظار التفعيل',activating:'قيد التفعيل',activated:'نشط',redundant:'توقف'};
+ const short=id=>id?.slice(0,12)??'غير معروف';
+ const line=text=>{const p=doc.createElement('p');p.textContent=text;output.append(p)};
+ const resource=path=>{const code=doc.createElement('code');code.dir='ltr';code.textContent=path;output.append(code)};
+ const scan=ui.button({label:'تشخيص التخزين',variant:'quiet',onPress:async()=>{
+  scan.disabled=true;output.replaceChildren();line('جارٍ قراءة حالة العامل والحزم…');
+  const sw=win.navigator.serviceWorker,scope=new URL('../../',import.meta.url);
+  let reg,installation,errorReading;
+  try{reg=await sw?.getRegistration(scope.href)}catch{errorReading=true}
+  let data;
+  try{data=await ask(win,'storage-diagnostics')}catch(error){data={status:'unavailable',reason:error.message};}
+  const url=new URL('__mindlab_internal__/storage-install-error',scope);
+  const cache='mindlab6-sw-scope:'+encodeURIComponent(scope.pathname)+':g1-control';
+  try{
+   if((await win.caches?.keys())?.includes(cache)){
+    const control=await win.caches.open(cache),hit=await control.match(url.href);
+    if(hit)installation=await hit.json();
+   }
+  }
+  catch{errorReading=true}
+  const probes=!sw?.controller&&win.navigator.onLine!==false?await probeInstallation(win,scope):[];
+  output.replaceChildren();
+  line(sw?'عامل الخدمة: '+(sw.controller?'يتحكم في الصفحة':'الصفحة بلا عامل متحكم')+
+   ' · التسجيل: '+(reg?[reg.installing,reg.waiting,reg.active].filter(Boolean).map(w=>label[w.state]??w.state).join('، ')||'لا عامل مسجل حاليًا':'غير متاح'):'عامل الخدمة غير متاح في المتصفح.');
+  if(data.worker)line('جيل العامل: '+short(data.worker)+' · جيل الصفحة: '+short(data.client)+
+   ' · تثبيت العامل: '+(data.complete===undefined?'غير معروف':data.complete?'مكتمل':'غائب أو غير مكتمل'));
+  if(data.status!=='ok')line(explain(data.reason,'تعذر الحصول على تشخيص من العامل. قد تكون الصفحة تحت إصدار أقدم.'));
+  const registrationError=win.mindlabGeneration?.status().lastError;
+  if(/^registration-[A-Za-z]+$/.test(registrationError??''))line('رفض بدء تسجيل العامل · '+registrationError);
+  if(errorReading)line('تعذرت قراءة حالة التسجيل أو سجل التثبيت المحلي.');
+  if(installation?.phase){
+   line('آخر تثبيت فاشل · الجيل '+short(installation.generation)+' · '+installation.phase+' · '+
+    explain(installation.reason,installation.reason));
+   if(installation.member)resource(installation.member);
+  }
+  for(const probe of probes.filter(item=>item.reason)){
+   line(explain(probe.reason,'نوع المحتوى المستلم لا يطابق الملف المطلوب.'));resource(probe.path);
+  }
+  if(probes.length&&probes.every(item=>!item.reason)&&!installation)
+   line('استجابت عناوين التثبيت للفحص، لكن سبب غياب العامل غير مؤكد. أعد تحميل الصفحة بالإنترنت ثم شغّل التشخيص.');
+  for(const group of data.groups??[]){
+   const name=GROUP_LABELS[group.group];
+   if(group.status!=='ok'){line(name+' · '+explain(group.reason,'تعذر فحص هذه الحزمة.'));continue;}
+   line(name+' · حزم مكتملة '+group.readyPackages+'/'+group.packages+
+    ' · ملفات جاهزة '+group.readyFiles+'/'+group.totalFiles+' · ملفات مفقودة '+group.missingCount);
+   if(group.missingSample?.length){
+    const details=doc.createElement('details'),title=doc.createElement('summary');
+    title.textContent='أمثلة للملفات المفقودة في '+name;details.append(title);
+    for(const path of group.missingSample){const p=doc.createElement('p'),code=doc.createElement('code');code.dir='ltr';code.textContent=path;p.append(code);details.append(p);}
+    output.append(details);
+   }
+  }
+  scan.disabled=false;
+ }});
+ panel.append(scan,output);return panel;
 }

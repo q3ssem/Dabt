@@ -105,7 +105,7 @@ export function createGenerationClient({win=window,isSafe=()=>true,onChange=()=>
  async function start(){
   if(!sw||win.location.protocol==='file:'){status.mode='unsupported';emit();return status}
   try{reg=await sw.register(new URL('../sw.js',win.location.href).href,{scope:new URL('../',win.location.href).href})}
-  catch{status.mode='unregistered';emit();return status}
+  catch(error){status.mode='unregistered';status.lastError='registration-'+(error?.name??'unavailable');emit();return status}
   mark('registered');Object.assign(status,await handshake());mark('handshake:'+status.mode);emit();
   if(status.mode==='legacy'){
    // This window runs new code under the previous release's worker: finish the upgrade first.

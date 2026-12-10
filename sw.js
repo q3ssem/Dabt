@@ -18,7 +18,7 @@
 // Ownership. Which window uses which generation is kept in Cache Storage (not in worker memory), so a
 // suspended app or a terminated worker never loses it. A generation's caches are deleted only when no
 // living window depends on them. Player data (localStorage) is never touched.
-const BUILD_ID='34c426f96f0fa1274933ac72489ee666b77c250686a2a2263d2d905185bd7b75';
+const BUILD_ID='5c850ef3fa82778af56bbd6489f2985b5d38bf23f36a434f7af9d1b427c7f6bb';
 const LAYOUT='g1';
 const SCOPE=new URL(self.registration.scope);
 const CACHE_PREFIX='mindlab6-sw-scope:'+encodeURIComponent(SCOPE.pathname)+':';
@@ -74,8 +74,11 @@ function buildSmartPlan(inventory,ids,limit=AUTO_LIMIT){
 }
 
 let inventoryPromise=null,autoJob=null,manualJob=null,storageJob=null,autoOwner=null,autoAbort=null;
+const storageError=(code,message=code)=>Object.assign(Error(message),{storageCode:code});
+const storageFailure=(error,fallback)=>({status:'unavailable',reason:error?.storageCode??
+ ({QuotaExceededError:'quota',SecurityError:'cache-access-denied',InvalidStateError:'cache-access-denied',NotAllowedError:'cache-access-denied'}[error?.name]??fallback)});
 function inventory(){
- if(!inventoryPromise)inventoryPromise=caches.open(PRELOAD).then(c=>c.match(PIN)).then(r=>{if(!r)throw Error('inventory missing');return r.json()}).then(m=>{if(!Number.isSafeInteger(m.count)||!Array.isArray(m.packages)||m.packages.length!==m.count)throw Error('inventory invalid');return m}).catch(e=>{inventoryPromise=null;throw e});
+ if(!inventoryPromise)inventoryPromise=caches.open(PRELOAD).then(c=>c.match(PIN)).then(r=>{if(!r)throw storageError('package-index-missing');return r.json()}).then(m=>{if(!Number.isSafeInteger(m.count)||!Array.isArray(m.packages)||m.packages.length!==m.count)throw storageError('package-index-invalid');return m}).catch(e=>{inventoryPromise=null;throw e});
  return inventoryPromise;
 }
 // R04.0: conservative transfer deduplication. Exact media bytes and extension
@@ -208,7 +211,7 @@ function selectLibraryBatch(missing,limit=MANUAL_LIMIT){
  return selected;
 }
 async function worldPlan(id){
- if(!WORLD_IDS.has(id))throw Error('unknown world');const c=await caches.open(PRELOAD),r=await c.match(WORLD_PIN);if(!r)throw Error('world inventory not installed');const w=validateWorldManifest(await r.json()).worlds.find(w=>w.id===id);return {packages:1,files:w.files,bytes:w.totalBytes};
+ if(!WORLD_IDS.has(id))throw Error('unknown world');const c=await caches.open(PRELOAD),r=await c.match(WORLD_PIN);if(!r)throw storageError('world-index-missing');let w;try{w=validateWorldManifest(await r.json()).worlds.find(w=>w.id===id)}catch{throw storageError('world-index-invalid')}return {packages:1,files:w.files,bytes:w.totalBytes};
 }
 async function libraryStatus(id='library'){
  const plan=id==='library'?libraryPlan(await inventory()):await worldPlan(id),verified=await caches.open(PRELOAD);
@@ -482,25 +485,31 @@ async function previousGenerations(){
  return [...out];
 }
 async function fetchExact(url,f){
- const r=await fetch(new Request(url,{cache:'reload',credentials:'same-origin'}));
- if(!await matches(r,f))throw Error('generation member mismatch: '+f.path);
+ let r;
+ try{r=await fetch(new Request(url,{cache:'reload',credentials:'same-origin'}))}
+ catch{throw Object.assign(storageError('network-request-failed'),{storagePath:f.path})}
+ if(!r.ok)throw Object.assign(storageError('http-'+r.status),{storagePath:f.path});
+ if(!await matches(r,f))throw Object.assign(storageError('member-integrity','generation member mismatch: '+f.path),{storagePath:f.path});
  return r;
 }
 async function install(){
- const ctl=await control();await writeJSON(INTERNAL+'installing/'+BUILD_ID,{t:Date.now()});
+ const ctl=await control();
+ let phase='cache-open',member=null;await writeJSON(INTERNAL+'installing/'+BUILD_ID,{t:Date.now()});
  try{
   // Idempotent: a reinstall or a concurrent install of the same generation never clears entries a
   // running window may be reading; it only adds or replaces entries that fail verification.
   const normal=await caches.open(VERSION),verified=await caches.open(PRELOAD);
+  phase='generation-index';member='GENERATION_MANIFEST.json';
   const g=await fetch(new Request(GEN_URL,{cache:'reload',credentials:'same-origin'}));
-  if(!g.ok)throw Error('generation manifest unavailable');
+  if(!g.ok)throw storageError('http-'+g.status);
   const genBytes=await g.arrayBuffer();
-  if(hex(await crypto.subtle.digest('SHA-256',genBytes))!==BUILD_ID)throw Error('generation manifest does not belong to this worker');
+  if(hex(await crypto.subtle.digest('SHA-256',genBytes))!==BUILD_ID)throw storageError('member-integrity','generation manifest does not belong to this worker');
   const gen=validateGeneration(JSON.parse(new TextDecoder().decode(genBytes)));
+  phase='package-index';member=gen.manifests.packages.path;
   const pkg=await fetchExact(MANIFEST_URL,gen.manifests.packages),registry=await pkg.clone().json();
   if(!Number.isSafeInteger(registry.count)||!Array.isArray(registry.packages)||registry.packages.length!==registry.count)throw Error('invalid package inventory');
   let worldResponse=null,worlds=null;
-  if(gen.manifests.worlds){worldResponse=await fetchExact(WORLD_URL,gen.manifests.worlds);worlds=validateWorldManifest(await worldResponse.clone().json())}
+  if(gen.manifests.worlds){phase='world-index';member=gen.manifests.worlds.path;worldResponse=await fetchExact(WORLD_URL,gen.manifests.worlds);worlds=validateWorldManifest(await worldResponse.clone().json())}
   const expected=generationEntries(gen,registry,worlds);
   const previous=new Map();
   for(const k of await previousGenerations()){
@@ -524,6 +533,7 @@ async function install(){
   const reuse=async url=>{const p=previous.get(url);if(!p)return null;try{const hit=p.wasVerified?await readVerified(p.cache,p.req.url):await p.cache.match(p.req);if(!hit?.ok)return null;const headers=new Headers(),type=hit.headers.get('content-type');if(type)headers.set('content-type',type);return new Response(await hit.arrayBuffer(),{status:200,headers})}catch{return null}};
   // 1) Boot code: every precache member, exact bytes, before the generation may activate.
   const required=gen.precache.map(p=>new URL(p,SCOPE).href);
+  phase='boot-files';member=null;
   await limited(required,async url=>{
    const f=expected.get(url);if(!f)throw Error('precache member outside generation: '+url);
    if(await matches(await normal.match(url),f))return;
@@ -532,6 +542,7 @@ async function install(){
   });
   // 2) Content the player already had offline: carry identical bytes, refresh changed ones.
   const requiredSet=new Set(required);
+  phase='restore-files';
   await limited([...previous.keys()].filter(u=>eligibleMigrationRequest({url:u,method:'GET'},{required:requiredSet,expected,wasVerified:previous.get(u).wasVerified,scoped:true})),async url=>{
    const f=expected.get(url),p=previous.get(url),target=p.wasVerified?verified:normal;
    if(target===normal&&await matches(await normal.match(url),f))return;
@@ -540,13 +551,16 @@ async function install(){
    await put(url,f,await matches(cached,f)?cached:await fetchExact(url,f),target);
   });
   // 3) Pins last, completion marker very last: a generation without the marker is never served.
+  phase='write-indexes';
   await normal.put(GEN_PIN,new Response(genBytes,{headers:{'content-type':'application/json'}}));
   await verified.put(PIN,pkg);
   if(worldResponse)await verified.put(WORLD_PIN,worldResponse);else await verified.delete(WORLD_PIN);
   await normal.put(COMPLETE,new Response(BUILD_ID));
   contexts.delete(BUILD_ID);
+  await ctl.delete(INTERNAL+'storage-install-error').catch(()=>{});
  }catch(error){
   // The current generation is never touched by a failed install (network, integrity, quota).
+  await writeJSON(INTERNAL+'storage-install-error',{generation:BUILD_ID,phase,member:error?.storagePath??member,reason:storageFailure(error,phase).reason,at:Date.now()}).catch(()=>{});
   await ctl.delete(INTERNAL+'installing/'+BUILD_ID).catch(()=>{});
   throw error;
  }
@@ -649,6 +663,26 @@ async function diagnostics(){
  for(const c of await self.clients.matchAll({includeUncontrolled:true,type:'window'})){const rec=await clientRecord(c.id),k=(rec?.gen==='legacy'?'legacy':rec?.gen?.slice(0,12)??'unbound')+':'+(rec?.state??'unknown');windows[k]=(windows[k]??0)+1}
  return {schemaVersion:1,worker:BUILD_ID.slice(0,12),layout:LAYOUT,state:self.serviceWorker?.state??null,generations:gens,legacyCaches:names.filter(isLegacyScoped).length,windows,pending:{installing:!!self.registration.installing,waiting:!!self.registration.waiting}};
 }
+async function storageDiagnostics(clientId){
+ const rec=await clientRecord(clientId);
+ const result={status:'ok',worker:BUILD_ID,client:rec?.gen??null,groups:[]};
+ try{
+  const verified=await caches.open(PRELOAD),keys=new Set((await verified.keys()).map(r=>r.url));
+  result.complete=!!(await (await caches.open(VERSION)).match(COMPLETE));
+  for(const group of GROUPS){
+   try{
+    const library=group==='library'?await inventory():null;
+    const plan=library?libraryPlan(library):await worldPlan(group);
+    const state=librarySnapshot(plan,keys);
+    const readyPackages=library?library.packages.filter(p=>p.active&&p.visibility==='normal'&&
+     [...p.code,...p.assets].every(f=>readyMember(f,keys))).length:Number(state.missing.length===0);
+    result.groups.push({group,...publicLibraryState(state),readyPackages,missingCount:state.missing.length,
+     missingSample:state.missing.slice(0,8).map(f=>f.path)});
+   }catch(error){result.groups.push({group,...storageFailure(error,'inventory-read-failed')});}
+  }
+ }catch(error){Object.assign(result,storageFailure(error,'cache-read-failed'));}
+ return result;
+}
 self.addEventListener('message',e=>{
  const data=e.data,port=e.ports?.[0],reply=value=>{try{port?.postMessage(value)}catch{}};
  if(data?.type==='generation-status'){
@@ -694,10 +728,14 @@ self.addEventListener('message',e=>{
  // cannot trigger a second batch; previously verified files survive reopening.
  if(data?.type==='smart-cancel'){if(e.source?.id&&e.source.id===autoOwner)autoAbort?.abort();reply({status:'ok'});return;}
  const group=data?.group??'library';if(group!=='library'&&!WORLD_IDS.has(group))return;
+ if(data?.type==='storage-diagnostics'){
+  if(!port||!fromOwnWindow(e))return;
+  e.waitUntil(storageDiagnostics(e.source.id).then(reply,error=>reply(storageFailure(error,'diagnostics-failed'))));return;
+ }
  if(data?.type==='storage-overview'){
   if(!port)return;
   if(storageJob||autoJob||manualJob){reply({status:'busy'});return;}
-  storageJob=storageOverview().then(reply,()=>reply({status:'unavailable'})).finally(()=>{storageJob=null});
+  storageJob=storageOverview().then(reply,error=>reply(storageFailure(error,'overview-read-failed'))).finally(()=>{storageJob=null});
   e.waitUntil(storageJob);return;
  }
  if(data?.type==='storage-remove-group'){
@@ -711,13 +749,13 @@ self.addEventListener('message',e=>{
  }
  if(data?.type==='library-offline-status'){
   if(!port)return;
-  e.waitUntil(libraryStatus(group).then(s=>reply(publicLibraryState(s)),()=>reply({status:'unavailable'})));
+  e.waitUntil(libraryStatus(group).then(s=>reply(publicLibraryState(s)),error=>reply(storageFailure(error,'inventory-read-failed'))));
   return;
  }
  if(data?.type==='library-offline-batch'){
   if(!port)return;
   if(autoJob||manualJob||storageJob){reply({status:'busy'});return}
-  manualJob=libraryBatch(group).then(reply,()=>reply({status:'unavailable'})).finally(()=>{manualJob=null});
+  manualJob=libraryBatch(group).then(reply,error=>reply(storageFailure(error,'download-failed'))).finally(()=>{manualJob=null});
   e.waitUntil(manualJob);return;
  }
  if(data?.type!=='smart-prefetch'||!Array.isArray(data.ids)||data.ids.length>2||!data.ids.every(x=>typeof x==='string'&&/^pz_[a-z0-9_]+$/.test(x)))return;
