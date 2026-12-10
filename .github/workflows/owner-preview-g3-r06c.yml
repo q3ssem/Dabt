@@ -74,7 +74,9 @@ jobs:
           test -n "$VERCEL_TOKEN" || { echo "::error::VERCEL_TOKEN unavailable"; exit 1; }
           curl --fail -s -H "Authorization: Bearer $VERCEL_TOKEN" 'https://api.vercel.com/v9/projects/prj_BOFqG48lulMJeywOlSW5Os7g3plQ?teamId=team_eApSKQqnKjRSYQ0tzsg9YJtl' -o /tmp/p.json || exit 1
           node -e 'const p=require("/tmp/p.json");console.log("project",p.name,"| protection:",p.ssoProtection?.deploymentType??null);if(p.name!=="mindlab-vi-owner-preview"||!p.ssoProtection)process.exit(1)' || { echo "::error::protection not active; nothing deployed"; exit 1; }
+          set +e
           vercel deploy --prebuilt --yes --scope q3ssem-3208 --token "$VERCEL_TOKEN" >/tmp/v.out 2>/tmp/v.log; rc=$?
+          echo "vercel rc=$rc"; grep -vi token /tmp/v.log | tail -15; grep -vi token /tmp/v.out | tail -3
           url=$(grep -Eo 'https://[a-z0-9.-]+\.vercel\.app' /tmp/v.out | tail -1)
           case "$url" in https://*.vercel.app) ;; *) echo "deploy rc=$rc"; grep -vi token /tmp/v.log | tail -20; exit 1;; esac
           open=0
