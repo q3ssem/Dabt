@@ -1,0 +1,44 @@
+{
+  "commit": "9fc6592e153abca0c1b95026c3f5bd492f118f24",
+  "scope": "Root and PWA start destination, secondary worlds gateway, offline tab navigation, history back, world return and reduced motion",
+  "viewport": [
+    430,
+    932
+  ],
+  "environment": "Browser emulation, release output with materialized aliases; full verified install, then server shutdown and offline navigation",
+  "engines": [
+    {
+      "engine": "webkit",
+      "homeLaunch": true,
+      "secondaryWorlds": true,
+      "offlineFiles": 3096,
+      "routes": 24,
+      "medianMs": 78,
+      "maxMs": 123,
+      "motionEvents": 25,
+      "historyBack": true,
+      "worldReturns": true,
+      "reducedMotion": true,
+      "pageErrors": 0,
+      "quotaOverride": false
+    },
+    {
+      "engine": "chromium",
+      "homeLaunch": true,
+      "secondaryWorlds": true,
+      "offlineFiles": 3096,
+      "routes": 24,
+      "medianMs": 51,
+      "maxMs": 79,
+      "motionEvents": 25,
+      "historyBack": true,
+      "worldReturns": true,
+      "reducedMotion": true,
+      "pageErrors": 0,
+      "quotaOverride": true
+    }
+  ],
+  "limits": "Not physical iPhone, no baseline for tab timings or hardware resource measurements. Tests verify catalog routes, not exhaustive gameplay.",
+  "releaseGate": "6/6 PASS",
+  "generationUnitCases": "22 PASS"
+}
