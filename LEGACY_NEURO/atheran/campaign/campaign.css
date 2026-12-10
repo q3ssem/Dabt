@@ -35,17 +35,15 @@
 /* صور البطلات في مشاهد الحوار ونوافذ المحطات */
 .ascl i .ah-face{width:100%;height:100%;object-fit:contain;object-position:center top}
 
-/* ---------- مفترقات التيار: لوحة فاتحة بنفس الرسم والحل ---------- */
-#play[data-la-game="pz_aflow"] svg.aflg rect[fill="#14303E"]{fill:#E4F0EE}
-#play[data-la-game="pz_aflow"] svg.aflg path[stroke="#5F8E86"]{stroke:#2F6A62}
-#play[data-la-game="pz_aflow"] svg.aflg circle[fill="#BFF0F0"]{fill:#6FC3C3}
-#play[data-la-game="pz_aflow"] svg.aflg circle[stroke="#F4E9CC"]{stroke:#1F4F4A}
 
-/* ---------- الخريطتان الشفافتان (المحطة ١١ في قصر الملوك، وهي شرط فتح أَثْرَان) ---------- */
-#play[data-la-game="pz_pobs"] svg#pos rect[fill="#1E2A44"]{fill:#EEF3F8}
-#play[data-la-game="pz_pobs"] svg#pos circle[fill="#7FB8D6"]{fill:#2F78A3}
-#play[data-la-game="pz_pobs"] svg#pos circle[fill="#F2C553"]{fill:#B57A06}
-#play[data-la-game="pz_pobs"] svg#pos circle[stroke="#F2C553"]{stroke:#B57A06}
+
+
+
+
+
+
+
+
 
 /* ---------- ارتفاع لوحة اللعب: قصة المحطة سطران، وتُفتح باللمس ---------- */
 #stage .atheran-story{padding:9px 12px;gap:4px;cursor:pointer}
@@ -62,8 +60,7 @@
 #v-puz .ahub .amst.done{z-index:4}
 /* الخاتمة: النص كان يلامس الحافة الممزقة للورقة على شاشة ٣٩٠ */
 #afin{padding-inline:14px}
-/* اسم المحطة مكتوب في شريط اللعب أعلى الشاشة؛ تكراره فوق اللوحة كان يدفعها للأسفل */
-#play[data-la-game^="pz_a"] #stage .xpin>h3,#play[data-la-game^="pz_w"] #stage .xpin>h3{display:none}
+
 
 /* ===== مكتبة الألغاز: الفصل الرسمي أولاً بحجم أكبر، والرحلة الجانبية تحته أصغر كمحتوى فرعي ===== */
 #v-puz > .ah-launch{margin-top:6px;padding:18px 18px 16px;border-width:3px}

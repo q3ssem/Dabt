@@ -691,7 +691,7 @@ html[data-skin="light"] .la-section-title.has-cover .la-section-ico{filter:drop-
 html[data-skin="light"] .la-library-card{background:linear-gradient(160deg,#e1e8ed,#dce4ea)!important;border:1px solid #eaeff1!important;color:#21362e!important}
 html[data-skin="light"] .la-library-card b{color:#493a15!important}
 html[data-skin="light"] .la-library-card small{color:#3f5451!important}
-html[data-skin="light"] .la-play[data-la-game="dual"] .board,html[data-skin="light"] .la-play[data-la-game="xw"] .xgrid,html[data-skin="light"] .la-play[data-la-game="pz_tan"] .tgb{background-color:#dee6eb!important}
+html[data-skin="light"] .la-play[data-la-game="dual"] .board,html[data-skin="light"] .la-play[data-la-game="xw"] .xgrid{background-color:#dee6eb!important}
 html[data-skin="light"] #play[data-ml-puzzle="logic"] #lgok,html[data-skin="light"] #play[data-ml-puzzle="river"] #rvgo{color:#3b3411}
 html[data-skin="light"] .ui-look{background:var(--surface,rgba(226,228,238,0.05));border:1px solid var(--line,rgba(226,228,238,0.14))}
 html[data-skin="light"] .ui-look-chip{border:1px solid var(--line,rgba(226,228,238,0.14))}
@@ -1388,7 +1388,7 @@ html[data-skin="auto"] .la-section-title.has-cover .la-section-ico{filter:drop-s
 html[data-skin="auto"] .la-library-card{background:linear-gradient(160deg,#e1e8ed,#dce4ea)!important;border:1px solid #eaeff1!important;color:#21362e!important}
 html[data-skin="auto"] .la-library-card b{color:#493a15!important}
 html[data-skin="auto"] .la-library-card small{color:#3f5451!important}
-html[data-skin="auto"] .la-play[data-la-game="dual"] .board,html[data-skin="auto"] .la-play[data-la-game="xw"] .xgrid,html[data-skin="auto"] .la-play[data-la-game="pz_tan"] .tgb{background-color:#dee6eb!important}
+html[data-skin="auto"] .la-play[data-la-game="dual"] .board,html[data-skin="auto"] .la-play[data-la-game="xw"] .xgrid{background-color:#dee6eb!important}
 html[data-skin="auto"] #play[data-ml-puzzle="logic"] #lgok,html[data-skin="auto"] #play[data-ml-puzzle="river"] #rvgo{color:#3b3411}
 html[data-skin="auto"] .ui-look{background:var(--surface,rgba(226,228,238,0.05));border:1px solid var(--line,rgba(226,228,238,0.14))}
 html[data-skin="auto"] .ui-look-chip{border:1px solid var(--line,rgba(226,228,238,0.14))}

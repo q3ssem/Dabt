@@ -59,9 +59,13 @@ html[data-skin="dark"] #v-puz {
   html[data-skin="auto"] #v-puz {--bp-ink:#f5f0e6;--bp-muted:#d3d8d5;--bp-faint:#b4c2c3;--bp-stroke:#57666b;--bp-glass:rgba(21,32,42,.94);--bp-paper:#22323b;--bp-paper-alt:#273b42;--bp-teal:#78e1d5;--bp-teal-soft:#1c4848;--bp-gold:#f5d58a;--bp-gold-soft:#514126;--bp-azure:#91d6fa;--bp-azure-soft:#234760;--bp-violet:#d1b2f4;--bp-violet-soft:#443753;--bp-red:#ffb2ac;--bp-red-soft:#583535;--bp-green:#9fe3b6;--bp-green-soft:#214937;--bp-focus:#a3e4fb;--bp-shadow:0 2px 11px rgba(0,0,0,.25);}
 }
 
-/* Consistent Arabic typography and hierarchy, without erasing individual artwork. */
-html #play,html #play button,html #play input,
-html #play select,html #play textarea,
+/* Consistent Arabic typography and hierarchy,
+without erasing individual artwork. */
+html #play,
+html #play button,
+html #play input,
+html #play select,
+html #play textarea,
 html #v-puz :is(.t7-puzzle-layout,.ex10-game-shell,.ex10-game-content),
 html #v-puz :is(.t7-puzzle-layout,.ex10-game-shell) button {
   font-family:'Tajawal',system-ui,sans-serif;
@@ -103,7 +107,8 @@ html #play #stage :is(.mlp-rules-label,.mlp-clues-title,.lb-intro) {
 }
 html #play #stage :is(.res,.res .msg,.res p) {color:var(--bp-ink)!important;}
 
-/* Calligraphic type is reserved for story headings, not action or puzzle labels. */
+/* Calligraphic type is reserved for story headings,
+not action or puzzle labels. */
 html #v-puz .t7 :is(.t7-story-title,.v5-intro h2,.v546-memory h2),
 html #v-puz .ex10 :is(.ex10-title,.ex10-chapter-title) {
   font-family:'Aref Ruqaa',Georgia,serif;
@@ -112,7 +117,8 @@ html #v-puz .ex10 :is(.ex10-title,.ex10-chapter-title) {
   text-wrap:balance;
 }
 /* Short objectives over painted game backgrounds must remain legible in
-   both themes; they are text, not another opaque information panel. */
+   both themes; they are text,
+not another opaque information panel. */
 html[data-skin="light"] #play.fit #m {
   color:var(--bp-ink)!important;
   font-weight:800;
@@ -122,7 +128,8 @@ html[data-skin="dark"] #play.fit #m {
   font-weight:800;
   text-shadow:0 1px 2px rgba(0,0,0,.6);
 }
-/* Top bar: quiet parchment surface, strongly differentiated circular tool icons. */
+/* Top bar: quiet parchment surface,
+strongly differentiated circular tool icons. */
 html #play .pbar {
   border-color:var(--bp-stroke)!important;
   color:var(--bp-ink)!important;
@@ -415,7 +422,8 @@ html #play #stage .ml-authored-levels button span {
   text-wrap:balance;
 }
 
-/* Compact information sheets: text remains the focus, no nested heavy panels. */
+/* Compact information sheets: text remains the focus,
+no nested heavy panels. */
 html #play .fit-sheet-card {
   background:var(--bp-paper)!important;
   color:var(--bp-ink)!important;
@@ -435,7 +443,8 @@ html #play .fit-sheet-card .fit-sh-rule {border-bottom:1px solid var(--bp-stroke
 html #play .fit-sheet-card .fit-sh-rule b {color:var(--bp-teal)!important;}
 html #play .fit-sheet-card :is(.fit-sh-rule,.fit-sh-story) p {line-height:1.75;}
 
-/* Treasure campaign and side-journey control typography: stay scoped to UI, not scene art. */
+/* Treasure campaign and side-journey control typography: stay scoped to UI,
+not scene art. */
 html #v-puz .t7 :is(.t7-compact-top,.v5-head,.v5-challenge-note,.v5-counter) {
   font-family:'Tajawal',system-ui,sans-serif!important;
 }
@@ -542,7 +551,8 @@ html #v-puz.t7 .t7-tools .t7-tool-icon:focus-visible {
   outline-offset:3px!important;
 }
 /* Dynamic rules buttons are injected after page render by ui/fit.js.
-   They must match the three painted top tools, not its legacy 12px rectangle. */
+   They must match the three painted top tools,
+not its legacy 12px rectangle. */
 html.fit-page #v-puz :is(.t7-tools,.ex10-top-right) .fit-pinfo {
   display:inline-grid!important;
   place-items:center!important;
@@ -579,10 +589,12 @@ html.fit-page #v-puz :is(.t7-tools,.ex10-top-right) .fit-pinfo:focus-visible {
   outline-offset:3px!important;
 }
 /* 5.5.29 refinement: balanced N-Back layout. Unlike authored motion
-   puzzles, legacy brain games have NO #pzb and therefore never get .fit.
+   puzzles,
+legacy brain games have NO #pzb and therefore never get .fit.
    Match the #bd + .duo pair directly so both engines style correctly.
    This is the exact two-answer
-   3×3 board, not a global rule for puzzle tiles or drag-and-drop canvases. */
+   3×3 board,
+not a global rule for puzzle tiles or drag-and-drop canvases. */
 html #play #stage:has(> #bd.board + .duo) {
   gap:clamp(8px,1.7dvh,16px);
 }
@@ -692,7 +704,8 @@ html[data-skin="dark"] #v-puz .ex10 .ex10-outcome :is(p,.ex10-outcome-story p,.e
 html[data-skin="dark"] #v-puz .ex10 .ex10-outcome .ex10-outcome-story span {
   color:var(--bp-gold)!important;
 }
-/* Result navigation: the app's painted icons remain intact, with one
+/* Result navigation: the app's painted icons remain intact,
+with one
    circular touch surface per action and a distinct functional color. */
 html #v-puz .ex10 .ex10-outcome .ex10-actions-row button {
   display:inline-grid!important;
@@ -738,7 +751,8 @@ html #v-puz .ex10 .ex10-outcome .ex10-actions-row button:focus-visible {
     line-height:1.46!important;
   }
 }
-/* Short 320px portrait viewports: reclaim vertical gaps, never shrink the
+/* Short 320px portrait viewports: reclaim vertical gaps,
+never shrink the
    12px evidence text or 44px controls. Other stations are unaffected. */
 @media (max-width:360px) and (orientation:portrait) {
   html.fit-ex10 #v-puz .ex10-game-shell[data-stage-id="ml10_01"] .ex10-game-content .ex10-clues {
@@ -795,21 +809,16 @@ html #play button,html #v-puz :is(.t7-puzzle-layout,.ex10-game-shell) button {
 
 /* Jaziran batch 3: four audited art dimensions (86-puzzle Chrome/WebKit sweep).
    Do not stretch painted sprites to fill a tile with a different aspect ratio.
-   Tall structural supports keep their full tile via cropping, not skewing;
-   delicate clues (clock needle / cave slab) are kept entirely in view. */
-#play[data-la-game="pz_xbridge"] img[src$="/bridge/pier.webp"],
-#play[data-la-game="pz_abridge"] img[src$="/fogbridge/column.webp"] {
+   Tall structural supports keep their full tile via cropping {
   object-fit:cover!important;
   object-position:center center;
 }
-#play[data-la-game="pz_xcave"] img[src$="/cave/slab.webp"],
-#play[data-la-game="pz_pclock"] img[src$="/clock/hand.webp"] {
-  object-fit:contain!important;
-  object-position:center center;
-}
+
 
 /* Brain-game phone touch polish — measured on WebKit at 320/390/430.
-   These are independent, labelled controls, not coordinate-dependent board
+   These are independent,
+labelled controls,
+not coordinate-dependent board
    cells. Keep their visible hit rectangles at least 44px on both themes. */
 #play #stage #pk.peek {
   box-sizing: border-box;
@@ -823,11 +832,15 @@ html #play button,html #v-puz :is(.t7-puzzle-layout,.ex10-game-shell) button {
   display: inline-grid;
   place-items: center;
 }
-/* Do not apply the rule to crossword cells, piano keys, or balance pieces:
+/* Do not apply the rule to crossword cells,
+piano keys,
+or balance pieces:
    their dense geometry requires a separate alternative-input design. */
 
 /* The balance engine scales its play surface on narrow phones. Give each
-   weight a separate, perceivable target after that transform, without
+   weight a separate,
+perceivable target after that transform,
+without
    changing the underlying weight-selection / scoring logic. */
 html #play #stage .dx-board:has(#dxSum) .dx-row .dx-tile {
   box-sizing: border-box;
@@ -844,7 +857,8 @@ html #play #stage .dx-board:has(#dxSum) .dx-row .dx-tile.selected {
 /* Accessible small-screen alternatives for dense brain-game inputs.
    Crossword letters remain in the same RTL order; six columns give each
    letter a realistic tap area. Cell selection stays via the existing clue
-   navigation, rather than stretching an unscrollable crossword grid. */
+   navigation,
+rather than stretching an unscrollable crossword grid. */
 @media (max-width: 430px) {
   html #play #stage .xkb {
     grid-template-columns: repeat(6, minmax(0, 1fr));
@@ -858,8 +872,11 @@ html #play #stage .dx-board:has(#dxSum) .dx-row .dx-tile.selected {
     font-size: 19px;
   }
   /* The compact seven-column piano measured only 25-37px per key.
-     Split the seven existing, correctly-labelled notes across two rows.
-     No sound, sequence, scoring or note order is changed. */
+     Split the seven existing,
+correctly-labelled notes across two rows.
+     No sound,
+sequence,
+scoring or note order is changed. */
   html #play #stage .pkeys {
     /* Four notes on the first row, three centered below them. */
     grid-template-columns: repeat(8, minmax(0, 1fr));

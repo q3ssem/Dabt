@@ -24,7 +24,9 @@ html,body{overflow-x:hidden}
 .la-sections .la-library-image{width:52px!important;height:52px!important}
 .la-sections .la-library-card b{font-size:12px!important;line-height:1.35;min-height:2.7em;display:flex;align-items:center}
 .la-sections .la-library-card small{font-size:10px!important}
-/* الطفل: three per row, smaller icons, fits the phone */
+/* الطفل: three per row,
+smaller icons,
+fits the phone */
 .kgrid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
 .kgame{padding:10px 4px!important;border-radius:18px!important;gap:5px!important;min-width:0}
 .kge{width:54px!important;height:54px!important;font-size:30px!important;border-radius:14px!important}
@@ -88,7 +90,8 @@ html,body{overflow-x:hidden}
 .ui-h-badge{display:flex;align-items:center;gap:6px}.ui-h-badge img{width:26px;height:26px}
 /* puzzles hub: the island cover */
 .v5-hubart{background:url('art/hub_treasure.webp') center/cover!important}
-/* library: one dark style, section icon + series cover strip */
+/* library: one dark style,
+section icon + series cover strip */
 .la-section-title{display:flex;align-items:center;gap:8px}
 .la-section-title .la-section-ico{width:30px;height:30px;object-fit:contain;flex:none}
 .la-section-title.has-cover{min-height:64px;padding:10px 12px!important;border-radius:16px;background-size:cover!important;background-position:center!important;border:1px solid #c9a96a44;color:#fff5dc}
@@ -97,7 +100,7 @@ html,body{overflow-x:hidden}
 .la-library-card{background:linear-gradient(160deg,#173244,#0f2231)!important;border:1px solid #2f5566!important;color:#eaf2ef!important}
 .la-library-card b{color:#f4ecd8!important}.la-library-card small{color:#9fb7b4!important}
 /* faded art behind three boards removed: plain calm surface */
-.la-play[data-la-game="dual"] .board,.la-play[data-la-game="xw"] .xgrid,.la-play[data-la-game="pz_tan"] .tgb{background-image:none!important;background-color:#122a3b!important}
+.la-play[data-la-game="dual"] .board,.la-play[data-la-game="xw"] .xgrid{background-image:none!important;background-color:#122a3b!important}
 .la-play[data-la-game="dual"] .board>*{background-image:none!important}
 /* compact puzzle header: title bar + HUD tighter */
 #play .pbar{padding-top:6px!important;padding-bottom:6px!important;min-height:0!important}
@@ -115,7 +118,8 @@ html,body{overflow-x:hidden}
 .ui-rules>ol{margin:0 4px 8px!important}
 /* بطاقاتي sample */
 .ui-sample{display:block;margin:10px auto 0}
-/* puzzles: one slim title row (the English subtitle is dropped there), smaller round buttons */
+/* puzzles: one slim title row (the English subtitle is dropped there),
+smaller round buttons */
 #play:has(.pzhud) .pbar #ps{display:none}
 #play:has(.pzhud) .pbar .x{width:36px!important;height:36px!important;min-height:0!important}
 #play:has(.pzhud) .pbar #pt{font-size:17px}

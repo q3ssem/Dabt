@@ -35,7 +35,9 @@ html[data-skin="dark"] #play.fit .fit-tools .pzgive{background:#253538;border-co
 #play.fit:not(.xframe) #pzt{position:fixed;left:10px;right:10px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:40;max-width:460px;margin:0 auto!important;box-shadow:0 8px 24px rgba(60,40,10,.25);background:#FFF6DC!important;color:#3a2614;cursor:pointer;padding-inline-end:28px!important}
 #play.fit:not(.xframe) #pzt::after{content:'×';position:absolute;top:4px;inset-inline-end:9px;font-size:18px;color:#8a6a3a}
 
-/* story, lore, lead sentences and duplicate titles leave the board (ⓘ shows them) */
+/* story,
+lore,
+lead sentences and duplicate titles leave the board (ⓘ shows them) */
 #play.fit :is(.mla-adventure-intro,.castle-lore,.atheran-story,.lb-intro,.lb-lead,.lb-rule,.fit-dup){display:none!important}
 #play.fit #pzb :is(.mk-lead,.pl-lead){display:none!important}
 #play.fit details.ui-rules>summary{display:none!important}
@@ -183,14 +185,13 @@ html.fit-t7 #v-puz.t7 .v5-dsvg,html.fit-t7 #v-puz.t7 .v5-dsvg svg{overflow:hidde
 #play.fit #pzb .pqd small{font-size:12px}
 #play.fit #pzb .pab{width:min(100%,360px)}
 #play.fit #pzb .pgfl>b{display:grid;gap:2px;font-size:12px;white-space:nowrap;text-align:center}
-#play.fit[data-la-game="pz_avsong"] #pzb .xnote{display:none!important}
-#play.fit[data-la-game="pz_avsong"] .avsk{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
-#play.fit[data-la-game="pz_avsong"] .avsk button{min-height:44px;min-width:44px;font-size:14px}
-/* Shadow-clock actions and cells keep their hit areas after phone scaling. */
-#play.fit[data-la-game="pz_ashade"] #pzb .asdh button{min-width:44px;min-height:44px}
-#play.fit[data-la-game="pz_ashade"] .asdg{width:100%;max-width:360px;min-width:calc(var(--n) * 34px + 4px)}
-#play.fit[data-la-game="pz_ashade"] .asdg button{min-height:32px;min-width:32px}
-#play.fit[data-la-game="pz_ashade"] #pzb{overflow-x:auto}
+
+
+
+
+
+
+
 
 /* Parchment presentation and a single readable clue at a time. */
 #play .pbar #quit {
@@ -199,7 +200,7 @@ html.fit-t7 #v-puz.t7 .v5-dsvg,html.fit-t7 #v-puz.t7 .v5-dsvg svg{overflow:hidde
   border: 1px solid #9a7c53; background: #fff8e7; color: #483526;
 }
 #play .pbar #quit svg { width: 21px; height: 21px; }
-#play .pbar #quit:focus-visible, .fit-clue-controls button:focus-visible { outline: 3px solid #267771; outline-offset: 2px; }
+#play .pbar #quit:focus-visible,.fit-clue-controls button:focus-visible { outline: 3px solid #267771; outline-offset: 2px; }
 #play .pbar { align-items: center; }
 html[data-skin="dark"] #play .pbar #quit { background: #253538; color: #fff5d7; border-color: #9a7953; }
 #play.fit #pzb :is(.fit-clue-list) { display: block; margin-block: 0 6px; padding-inline-start: 0; list-style: none; }
@@ -219,27 +220,27 @@ html[data-skin="dark"] #play .pbar #quit { background: #253538; color: #fff5d7; 
 html[data-skin="dark"] .fit-clue-controls { color: #fff6e3; }
 html[data-skin="dark"] .fit-clue-controls button { background: #193837; color: #f6e9c7; }
 #play[data-la-game="pz_grid"].fit #pzb :is(.lg10-tw,.lg10-t) { width: 100%; }
-#play[data-la-game="pz_grid"].fit #pzb .lg10-c { min-height: 43px; }
-#play[data-la-game="pz_tpath"].fit #pzb .tpbig .xpin { padding-inline: 2px !important; }
-#play[data-la-game="pz_tpath"].fit #pzb .tpbig .xbw { margin-inline: 0; }
-#play[data-la-game="pz_tpath"].fit #pzb .tpbig #tsc { max-width: 100%; }
-#play[data-la-game="pz_door"].fit #pzb .pl-turn { height: clamp(66px, 12dvh, 110px) !important; min-width: 0; }
-#play[data-la-game="pz_door"].fit #pzb .pl-pose { display: block; width: 100%; height: 100%; min-width: 0; min-height: 0; }
-#play[data-la-game="pz_door"] .pl-strow { display: grid; grid-template-columns: 44px minmax(0,1fr) 44px; gap: 4px; }
-#play[data-la-game="pz_door"] .pl-st { overflow: hidden; }
+
+
+
+
+
+
+
+
 @media (max-width: 420px) {
   #play[data-la-game="pz_door"] .pl-turn { grid-column: 1 / -1; grid-row: 1; }
-  #play[data-la-game="pz_door"] .pl-rot:first-child { grid-column: 1; }
-  #play[data-la-game="pz_door"] .pl-rot:last-child { grid-column: 3; }
+
+
 }
-#play .res, #v-puz .v5-done, #v-puz .v5-reward {
+#play .res,#v-puz .v5-done,#v-puz .v5-reward {
   border: 1px solid #b4884a; border-radius: 18px 12px 20px 14px;
   background: radial-gradient(ellipse at 50% 8%, #f9e6a4, #fff7dc 65%);
   color: #503523; box-shadow: 0 4px 18px #42261124;
 }
 #play .res { padding: clamp(12px,4vw,22px); }
 #play .res .bigstars { filter: drop-shadow(0 2px 3px #9e670f64); }
-#play .solved .pzstamp, #v-puz .v5-done { animation: polish-earned .37s cubic-bezier(.18,.8,.22,1); }
+#play .solved .pzstamp,#v-puz .v5-done { animation: polish-earned .37s cubic-bezier(.18,.8,.22,1); }
 @keyframes polish-earned { from { opacity: .15; transform: translateY(6px) scale(.94); } to { opacity: 1; transform: none; } }
 html[data-skin="dark"] :is(#play .res, #v-puz .v5-done, #v-puz .v5-reward) {
   background: radial-gradient(ellipse at 50% 8%, #594327, #202e31 67%); color: #fff1cb;
@@ -254,22 +255,19 @@ html:not([data-skin="dark"]) #v-puz :is(.t7-puzzle-pane,.la-section-title) {
   background-image: linear-gradient(#fff9e975,#fff9e975), url('../motion/art-polish/parchment.webp');
   background-size: 100% 100%;
 }
-#play[data-la-game="pz_xreef"] .xrw { background: #3d6867 url('../motion/art-polish/reef.webp') center / cover; }
-#play[data-la-game="pz_xreef"] .xrsea { opacity: .36; }
-#play[data-la-game="pz_xreef"] .xrsea2 { opacity: .22; }
-#play[data-la-game="pz_xbridge"] .xgw { background: #426d6a url('../motion/art-polish/bridge.webp') center / cover; }
+
+
+
+
 #play[data-la-game="pz_xbridge"] :is(.xgcl,.xgriver) { opacity: .38; }
-#play[data-la-game="pz_xcave"] .xcave { background: #231e23 url('../motion/art-polish/cave.webp') center / cover; }
-#play[data-la-game="pz_xcave"] .xcwall { opacity: .28; }
 
-#play[data-la-game^="pz_a"] #pzb .xpaper.xsheet {
-  background: linear-gradient(#fff6e9c9, #f1e6dede), url('../motion/art-polish/atheran.webp') center / cover;
-}
-html[data-skin="dark"] #play[data-la-game^="pz_a"] #pzb .xpaper.xsheet {
-  background: linear-gradient(#203237bb, #172b2dd9), url('../motion/art-polish/atheran.webp') center / cover;
-}
 
-/* Use the real wheel diameter, not a stretched flex box reserved for it. */
+
+
+
+
+/* Use the real wheel diameter,
+not a stretched flex box reserved for it. */
 
 /* perf-cleanup D: one-row HUD — give up / sound move into the ⓘ sheet only when the row would wrap (ui/fit.js compactHud) */
 #play.fit .fit-tools .fit-in-sheet{display:none!important}
@@ -282,10 +280,12 @@ html[data-skin="dark"] #play[data-la-game^="pz_a"] #pzb .xpaper.xsheet {
 #play.fit .fit-sh-sound[aria-pressed="false"]{opacity:.75;text-decoration:line-through}
 html[data-skin="dark"] #play.fit .fit-sh-give{border-color:#FF8A7A;color:#FFB4A8}
 html[data-skin="dark"] #play.fit .fit-sh-sound{border-color:#7f9599;color:#EEF1FF}
-/* Intro screens: the start button stays on screen (sticky in the scrolling play surface), so starting never needs a scroll. */
+/* Intro screens: the start button stays on screen (sticky in the scrolling play surface),
+so starting never needs a scroll. */
 #play #stage:has(>.intro)>#go.go-btn{position:sticky;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:6;box-shadow:0 8px 22px rgba(0,0,0,.22)}
 
-/* Keep the complete river composition in a compact, responsive play area. */
+/* Keep the complete river composition in a compact,
+responsive play area. */
 #play.fit #pzb .lb[data-lb="river"] .rv10 {
   height: min(var(--fit-room, 350px), clamp(242px, 91vw, 393px));
 }
@@ -301,8 +301,10 @@ html[data-skin="dark"] #play.fit .fit-sh-sound{border-color:#7f9599;color:#EEF1F
 
 
 /* Batch 3: user-initiated large-touch mode. Default one-screen fit is unchanged.
-   Enlarged puzzles scroll *within* the board, not the surrounding page.
-   Avoid stretching images, changing puzzle coordinates or altering win/save logic. */
+   Enlarged puzzles scroll *within* the board,
+not the surrounding page.
+   Avoid stretching images,
+changing puzzle coordinates or altering win/save logic. */
 #play.fit:not(.xframe) #pzb.fit-large {
   overflow: auto !important;
   overscroll-behavior: contain;
@@ -379,8 +381,7 @@ html[data-skin="dark"] .fit-sh-magnify[aria-pressed="true"] {
 
 /* MindLab 7: the four densest puzzle boards start in 1:1 scrollable mode on
    narrow portrait phones. Keep the ring controls tappable without enlarging
-   absolute-positioned clues, changing their sequence or altering win rules. */
-#play[data-la-game="pz_wfirst"].fit #pzb.fit-large button[aria-label^="أدر الحلقة"] {
+   absolute-positioned clues {
   box-sizing:border-box;
   min-width:44px!important;
   min-height:44px!important;
@@ -388,15 +389,10 @@ html[data-skin="dark"] .fit-sh-magnify[aria-pressed="true"] {
 }
 
 /* Batch 3: eight-column dig grid needs a larger touch surface at 320px.
-   This is opt-in only: the natural-size board scrolls within #pzb, so the
-   interactive square is never shrunk or obscured by global page overflow. */
-#play[data-la-game="pz_tdig"].fit #pzb.fit-large .xbg {
+   This is opt-in only: the natural-size board scrolls within #pzb {
   min-width:352px!important;
 }
-#play[data-la-game="pz_tdig"].fit #pzb.fit-large .xbg button.xc {
-  min-width:44px!important;
-  min-height:44px!important;
-}
+
 
 /* WebKit 320px: recorded intermittent stale-fit clipping in the six
    named puzzle boards. Keep their controls reachable by scrolling *inside*
@@ -418,8 +414,10 @@ html[data-skin="dark"] .fit-sh-magnify[aria-pressed="true"] {
 }
 
 /* Mobile WebKit sometimes keeps a previous 844px board height after the
-   viewport shrinks in-place to 640px. For the tall bone-chain panel, cap
-   the native-size (1.00 zoom) surface to the visible play space, and allow
+   viewport shrinks in-place to 640px. For the tall bone-chain panel,
+cap
+   the native-size (1.00 zoom) surface to the visible play space,
+and allow
    scrolling *inside the board* instead of clipping puzzle controls.
    A correctly recomputed smaller zoom remains owned by fit.js. */
 @media (max-width:360px) and (max-height:700px) {
