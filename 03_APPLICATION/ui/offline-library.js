@@ -71,19 +71,22 @@ export function mountOfflineLibrary({doc,win,ui,group='library'}){
   if(win.navigator.onLine===false){status.textContent='اتصل بالإنترنت لاستكمال التنزيل.';return;}
   const remaining=state.remainingStorageBytes??(state.totalBytes-state.readyBytes);
   if(!win.confirm('تنزيل الملفات المتبقية ('+mb(remaining)+')؟ يفضّل استخدام Wi-Fi.'))return;
-  running=true;paused=false;setControls();
+  running=true;paused=false;let conservative=false;setControls();
   try{
    let estimate=null;try{if(group==='full')await win.navigator.storage?.persist?.();estimate=await win.navigator.storage?.estimate?.()}catch{}
    if(storageEnough(estimate,remaining)===false){status.textContent='المساحة المقدرة غير كافية. حرر مساحة على الجهاز ثم أعد المحاولة.';return;}
    while(panel.isConnected&&!doc.hidden&&!paused&&win.navigator.onLine!==false&&!state.complete){
     status.textContent='جارٍ تنزيل والتحقق من الدفعة التالية…';
-    const result=await ask(win,'library-offline-batch',group,{},90000);
+    const connection=win.navigator.connection;
+    const fast=group==='full'&&!connection?.saveData&&!['slow-2g','2g','3g'].includes(connection?.effectiveType)&&!(win.navigator.deviceMemory>0&&win.navigator.deviceMemory<4)&&!conservative;
+    const result=await ask(win,'library-offline-batch',group,{mode:fast?'fast':'safe'},90000);
+    if(result.status==='partial'||result.status==='busy')conservative=true;
     if(result.status==='busy'){status.textContent='هناك دفعة تحميل أخرى جارية. أعد الاستكمال بعد انتهائها.';break;}
     if(!Number.isFinite(result.readyFiles))throw Error(result.reason??'download-failed');
     const prior=state.readyFiles;render(result);
     if(result.complete){status.textContent='اكتمل تنزيل ملفات الحزمة المحددة. قد يحذف النظام التخزين المؤقت عند ضغط المساحة.';break;}
     if(result.status==='quota'){status.textContent='وصل التخزين إلى الحد المتاح. تم الاحتفاظ بالملفات السليمة.';break;}
-    if(result.status!=='ok'||result.readyFiles<=prior){status.textContent='توقفت الدفعة بسبب تعذر بعض الملفات. أعد الاستكمال عند استقرار الاتصال.';break;}
+    if((result.status!=='ok'&&result.status!=='partial')||result.readyFiles<=prior){status.textContent='توقفت الدفعة بسبب تعذر بعض الملفات. أعد الاستكمال عند استقرار الاتصال.';break;}
     // Give the user interface a chance to paint and accept pause before another batch.
     await new Promise(resolve=>win.setTimeout(resolve,100));
    }

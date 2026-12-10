@@ -18,7 +18,7 @@
 // Ownership. Which window uses which generation is kept in Cache Storage (not in worker memory), so a
 // suspended app or a terminated worker never loses it. A generation's caches are deleted only when no
 // living window depends on them. Player data (localStorage) is never touched.
-const BUILD_ID='57a64b25592973c947191e7505f698a1c18cd66ed37daba41d23b25d9b02edcd';
+const BUILD_ID='540ef5264d0cf68cf7e3844f1d54cd2a1116e9d45653eafe5252421903569d0d';
 const LAYOUT='g1';
 const SCOPE=new URL(self.registration.scope);
 const CACHE_PREFIX='mindlab6-sw-scope:'+encodeURIComponent(SCOPE.pathname)+':';
@@ -188,6 +188,10 @@ async function smartPrefetch(ids,signal){
 }
 
 const MANUAL_LIMIT=Object.freeze({files:24,bytes:12*1024*1024});
+const FULL_FAST_LIMIT=Object.freeze({files:96,bytes:24*1024*1024});
+function manualProfile(id,mode){
+ return id==='full'&&mode==='fast'?{limit:FULL_FAST_LIMIT,workers:6}: {limit:MANUAL_LIMIT,workers:3};
+}
 function libraryPlan(m){
  const packages=m.packages.filter(p=>p.active&&p.visibility==='normal'),map=new Map();
  for(const p of packages)for(const f of [...p.code,...p.assets]){
@@ -305,21 +309,25 @@ async function availableFor(bytes){
  try{const s=await self.navigator?.storage?.estimate?.();if(Number.isFinite(s?.usage)&&Number.isFinite(s?.quota))return s.quota-s.usage>=bytes+8*1024*1024;}catch{}
  return true;
 }
-async function libraryBatch(id='library'){
- const before=await libraryStatus(id),selected=selectLibraryBatch(before.missing);
+async function libraryBatch(id='library',mode='safe'){
+ const profile=manualProfile(id,mode);
  const normal=await caches.open(VERSION),verified=await caches.open(PRELOAD);
- const reuse=await createReuseIndex(verified);
+ const plans=await allPlans();
+ const plan=id==='full'?fullInstallPlan(plans):plans.get(id);
+ if(!plan)throw Error('unknown storage group');
  const keys=new Set((await verified.keys()).map(r=>r.url)),needed=new Map();
+ const before=librarySnapshot(plan,keys),selected=selectLibraryBatch(before.missing,profile.limit);
+ const reuse=reuseIndex(fullInstallPlan(plans).files,keys);
  for(const f of selected){const key=contentURL(f)??new URL(f.path,SCOPE).href;if(!keys.has(key))needed.set(key,f.bytes);}
  if(!await availableFor([...needed.values()].reduce((n,b)=>n+b,0)))return publicLibraryState(before,'quota',{failed:0,downloadedBytes:0,reusedBytes:0});
  let cursor=0,failed=0,downloadedBytes=0,reusedBytes=0,quota=false;
- await Promise.all(Array.from({length:Math.min(3,selected.length)},async()=>{
+ await Promise.all(Array.from({length:Math.min(profile.workers,selected.length)},async()=>{
   for(;;){if(quota)return;const i=cursor++;if(i>=selected.length)return;
    try{const r=await fetchVerified(selected[i],normal,verified,reuse);if(r.reused)reusedBytes+=r.bytes;if(r.status==='downloaded')downloadedBytes+=r.bytes}
    catch(e){failed++;if(e?.name==='QuotaExceededError')quota=true;}
   }
  }));
- const after=await libraryStatus(id);
+ const after=librarySnapshot(plan,new Set((await verified.keys()).map(r=>r.url)));
  return publicLibraryState(after,quota?'quota':failed?'partial':'ok',{failed,downloadedBytes,reusedBytes});
 }
 
@@ -767,7 +775,7 @@ self.addEventListener('message',e=>{
   if(!port)return;
   if(group==='full'&&(!fromOwnWindow(e)||e.source.visibilityState!=='visible')){reply({status:'refused'});return;}
   if(autoJob||manualJob||storageJob){reply({status:'busy'});return}
-  manualJob=libraryBatch(group).then(reply,error=>reply(storageFailure(error,'download-failed'))).finally(()=>{manualJob=null});
+  manualJob=libraryBatch(group,data?.mode).then(reply,error=>reply(storageFailure(error,'download-failed'))).finally(()=>{manualJob=null});
   e.waitUntil(manualJob);return;
  }
  if(data?.type!=='smart-prefetch'||!Array.isArray(data.ids)||data.ids.length>2||!data.ids.every(x=>typeof x==='string'&&/^pz_[a-z0-9_]+$/.test(x)))return;
