@@ -135,7 +135,6 @@ try {
   const cl0 = closePlay; closePlay = function () { const d = $('#play .ui-decor'); if (d) d.remove(); return cl0.apply(this, arguments); }; if ($('#quit')) $('#quit').onclick = closePlay;
 
   /* ---------- 5.3 art: game, kids and badge icons ---------- */
-  if (typeof I === 'object') [['brake', 'brain_brake'], ['revspan', 'brain_backward'], ['deduce', 'brain_rules']].filter(([id]) => !ML_GAME_ART.includes(id)).forEach(([id, f]) => { I[id] = `<img class="ui-ico-art" src="${ART}${f}.webp" alt="" loading="lazy">`; });
   const KID_ART = ['بطاقات الذاكرة', 'وش تغيّر؟', 'كمّل النمط', 'اتبع الضوء', 'ظل الشكل', 'موقف السيارات', 'نفس الحيوان؟', 'الصورة الناقصة', 'الرسم بالمربعات', 'خريطة الكنز', 'فقاعات الألوان', 'وين الكرة؟', 'المرآة السحرية', 'لا تلمس الذئب!', 'حديقة الحروف', 'ورشة الكلمات', 'متجري الصغير', 'قطار الأرقام', 'قصة النبتة', 'البنّاء الصغير', 'جسر الأصدقاء', 'بيت الحيوان', 'رحلة قطرة', 'قلبي يفهم', 'ميزان الفريق', 'بوصلة الأصدقاء'];
   const kidArt = g => { const i = KID_ART.indexOf(g.name); return i < 0 ? null : `${ART}kid_${String(i + 1).padStart(2, '0')}.webp`; };
   function kidIcons() { const v = $('#v-kid'); if (!v || typeof KID_GAMES === 'undefined') return;
@@ -259,7 +258,13 @@ try {
   if (typeof startRun === 'function') {
     const startRun0 = startRun;
     startRun = function () {
-      if (window.__mlPlayReady||window.__ML_CLASSIC_DIRECT&&Array.isArray(arguments[0])&&arguments[0].every(id=>window.__ML_CLASSIC_IDS?.includes(id))) return startRun0.apply(this, arguments);
+      const queue = arguments[0];
+      const classicOnly = Array.isArray(queue) && queue.length > 0 && queue.every(id => {
+        const game = GM[id];
+        const allowed = window.__ML_CLASSIC_DIRECT ? window.__ML_CLASSIC_IDS : window.MINDLAB_CLASSIC_IDS;
+        return allowed?.includes(id) && game && !game.puz && !game.kid && (typeof game.run === 'function' || !!game.quiz);
+      });
+      if (window.__mlPlayReady || classicOnly) return startRun0.apply(this, arguments);
       const self = this, args = arguments;
       return start().then(() => startRun.apply(self, args));
     };
@@ -337,15 +342,7 @@ return done=>{
 })();
 
 
-/* 5.5.8 — unified logic-grid and river-crossing presentation layer. */
-(function loadPuzzleDesign558() {
-  // perf-cleanup: loaded with the play-layer bundle above (window.mindlabPlayLayers).
-})();
 
-/* 5.5.9 — additive pirate, wreck and temple puzzle presentation/audio layer. */
-(function loadAdventureDesign559() {
-  // perf-cleanup: loaded with the play-layer bundle above (window.mindlabPlayLayers).
-})();
 
 /* Show the authored track first when opening these puzzles from the catalogue. */
 (function () {
