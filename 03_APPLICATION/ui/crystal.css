@@ -315,3 +315,7 @@ html[data-text-size=large] .cr-shell[data-cr-view=sea] #catalog details[open]>.c
 .cr-shell[data-cr-view=sea] #catalog .cr-sea-stations>button>.cr-icon{width:36px;height:36px;color:var(--cr-sea);flex-shrink:0}
 .cr-shell[data-cr-view=sea] #catalog .cr-sea-stations>button>strong{font-size:calc(16px * var(--ml-text-scale,1));line-height:1.45}
 .cr-shell[data-cr-view=sea] #catalog .cr-sea-complete{font-size:calc(12px * var(--ml-text-scale,1));color:var(--cr-sea)}
+
+.cr-download-live{display:flex;flex-direction:column;gap:4px;max-width:640px;margin:6px auto;padding:8px 12px;color:var(--cr-ink,#51483b);background:var(--cr-surface,#fff9ed);border:1px solid var(--cr-line,#d8c9ae);border-radius:12px;text-decoration:none;font-size:13px;min-height:44px}
+.cr-download-live[hidden],body.playing-puzzle .cr-download-live,body:has(#runtime:not([hidden])) .cr-download-live{display:none!important}
+.cr-download-track{display:block;height:4px;background:#ddd2bc;border-radius:8px;overflow:hidden}.cr-download-track>span{display:block;height:100%;background:#34796a;inline-size:0}

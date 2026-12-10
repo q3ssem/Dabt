@@ -18,7 +18,7 @@
 // Ownership. Which window uses which generation is kept in Cache Storage (not in worker memory), so a
 // suspended app or a terminated worker never loses it. A generation's caches are deleted only when no
 // living window depends on them. Player data (localStorage) is never touched.
-const BUILD_ID='b3cb20594967af7f65314cd3b069a332d7832499ea9536b83cbcf11bc3282bb4';
+const BUILD_ID='973656adc987f586eebd9d993482916abe088be86e55f4ea57c3986ec4944e5e';
 const LAYOUT='g1';
 const SCOPE=new URL(self.registration.scope);
 const CACHE_PREFIX='mindlab6-sw-scope:'+encodeURIComponent(SCOPE.pathname)+':';
@@ -309,7 +309,7 @@ async function availableFor(bytes){
  try{const s=await self.navigator?.storage?.estimate?.();if(Number.isFinite(s?.usage)&&Number.isFinite(s?.quota))return s.quota-s.usage>=bytes+8*1024*1024;}catch{}
  return true;
 }
-async function libraryBatch(id='library',mode='safe'){
+async function libraryBatch(id='library',mode='safe',onProgress){
  const profile=manualProfile(id,mode);
  const normal=await caches.open(VERSION),verified=await caches.open(PRELOAD);
  const plans=await allPlans();
@@ -320,10 +320,10 @@ async function libraryBatch(id='library',mode='safe'){
  const reuse=reuseIndex(fullInstallPlan(plans).files,keys);
  for(const f of selected){const key=contentURL(f)??new URL(f.path,SCOPE).href;if(!keys.has(key))needed.set(key,f.bytes);}
  if(!await availableFor([...needed.values()].reduce((n,b)=>n+b,0)))return publicLibraryState(before,'quota',{failed:0,downloadedBytes:0,reusedBytes:0});
- let cursor=0,failed=0,downloadedBytes=0,reusedBytes=0,quota=false;
+ let cursor=0,failed=0,downloadedBytes=0,reusedBytes=0,quota=false,doneFiles=0,doneBytes=0,lastProgress=0;
  await Promise.all(Array.from({length:Math.min(profile.workers,selected.length)},async()=>{
   for(;;){if(quota)return;const i=cursor++;if(i>=selected.length)return;
-   try{const r=await fetchVerified(selected[i],normal,verified,reuse);if(r.reused)reusedBytes+=r.bytes;if(r.status==='downloaded')downloadedBytes+=r.bytes}
+   try{const r=await fetchVerified(selected[i],normal,verified,reuse);if(r.reused)reusedBytes+=r.bytes;if(r.status==='downloaded')downloadedBytes+=r.bytes;doneFiles++;doneBytes+=selected[i].bytes;if(onProgress&&Date.now()-lastProgress>=250){lastProgress=Date.now();onProgress({...publicLibraryState(before),readyFiles:before.readyFiles+doneFiles,readyBytes:before.readyBytes+doneBytes,complete:false})}}
    catch(e){failed++;if(e?.name==='QuotaExceededError')quota=true;}
   }
  }));
@@ -775,7 +775,7 @@ self.addEventListener('message',e=>{
   if(!port)return;
   if(group==='full'&&(!fromOwnWindow(e)||e.source.visibilityState!=='visible')){reply({status:'refused'});return;}
   if(autoJob||manualJob||storageJob){reply({status:'busy'});return}
-  manualJob=libraryBatch(group,data?.mode).then(reply,error=>reply(storageFailure(error,'download-failed'))).finally(()=>{manualJob=null});
+  manualJob=libraryBatch(group,data?.mode,data?.progress===true?s=>{try{port.postMessage({event:'progress',state:s})}catch{}}:undefined).then(reply,error=>reply(storageFailure(error,'download-failed'))).finally(()=>{manualJob=null});
   e.waitUntil(manualJob);return;
  }
  if(data?.type!=='smart-prefetch'||!Array.isArray(data.ids)||data.ids.length>2||!data.ids.every(x=>typeof x==='string'&&/^pz_[a-z0-9_]+$/.test(x)))return;

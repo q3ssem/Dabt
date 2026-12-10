@@ -4,7 +4,7 @@
 // (R04.22/23). Player progress keys are never written here except through explicit restore.
 import {createSettings} from '../02_CORE/settings.js';
 import {singleFlight,planSmartPackages,smartNetworkAllowed,rankWarmCandidates,adaptivePolicy,cachedDisplay,createWarmGate} from './ui/efficiency.js';
-import {mountOfflineLibrary,mountStorageCenter} from './ui/offline-library.js';
+import {mountOfflineLibrary,mountStorageCenter,initFullDownload} from './ui/offline-library.js';
 import {applyText} from '../02_CORE/text-settings.js';
 import {createLocalStats,createResume} from '../02_CORE/player-experience.js';
 import {runSelfCheck,createRepairer} from '../02_CORE/self-check.js';
@@ -20,6 +20,7 @@ export function initTitan({storage,doc=document,win=window}){
  const safe=storage??{getItem:()=>null,setItem(){},removeItem(){},key:()=>null,length:0};
  const settings=createSettings({storage:safe}),restoreGate=createRestoreGate(createLocalStats({storage:safe})),stats=restoreGate.stats,resume=createResume({storage:safe});
  const ui=createComponents(doc);
+ initFullDownload({doc,win});
  let performanceMode='smart';try{const saved=win.sessionStorage.getItem('mindlab6:session-performance');if(['smart','eco','off'].includes(saved))performanceMode=saved}catch{}
  const media=win.matchMedia?.('(prefers-reduced-motion: reduce)');
  // A catalogue problem must never stop the app: fall back to Arabic-only chrome.

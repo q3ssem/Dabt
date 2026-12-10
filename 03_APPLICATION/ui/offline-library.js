@@ -31,18 +31,107 @@ function explain(code,fallback){
  return fallback;
 }
 function checked(result){if(result?.status!=='ok')throw Error(result?.reason??result?.status??'invalid-reply');return result;}
-function ask(win,type,group='library',extra={},timeout=12000){
+function ask(win,type,group='library',extra={},timeout=12000,onProgress){
  return new Promise((resolve,reject)=>{
   const worker=win.navigator.serviceWorker?.controller;
   if(!worker){reject(Error('no-controller'));return;}
   const channel=new win.MessageChannel();let timer;
   const close=()=>{win.clearTimeout(timer);channel.port1.close()};
   timer=win.setTimeout(()=>{close();reject(Error('worker-timeout'))},timeout);
-  channel.port1.onmessage=e=>{close();resolve(e.data)};
+  channel.port1.onmessage=e=>{if(e.data?.event==='progress'){onProgress?.(e.data.state);return}close();resolve(e.data)};
   try{worker.postMessage({type,group,...extra},[channel.port2])}catch(error){close();reject(Error('worker-message-failed',{cause:error}))}
  });
 }
+
+// R11: full installation belongs to the document session, not a settings panel.
+const FULL_INTENT='mindlab-download-intent:r11';
+const fullControllers=new WeakMap();
+export function initFullDownload({doc=document,win=window}={}){
+ if(fullControllers.has(win))return fullControllers.get(win);
+ let state=null,running=false,desired=false,reading=false,notice='',panel=null,drawPanel=null,retry=null;
+ function readIntent(){try{return win.localStorage.getItem(FULL_INTENT)==='1'}catch{return desired}}
+ function setIntent(value){desired=value;try{if(value)win.localStorage.setItem(FULL_INTENT,'1');else win.localStorage.removeItem(FULL_INTENT)}catch{}}
+ desired=readIntent();
+ const badge=doc.createElement('a');badge.className='cr-download-live';badge.href=new URL('../index.html#downloads',import.meta.url).href;badge.hidden=true;
+ badge.setAttribute('aria-label','مركز التحميل — تقدم التنزيل');const caption=doc.createElement('span'),track=doc.createElement('span'),fill=doc.createElement('span');
+ track.className='cr-download-track';track.append(fill);badge.append(caption,track);
+ (doc.querySelector('main')??doc.body.firstElementChild)?.before(badge);
+ function draw(){
+  const pct=offlinePercent(state);
+  badge.hidden=!(desired||running);caption.textContent=(running?'جارٍ التنزيل':'التنزيل محفوظ')+' · '+pct+'%'+(state?' · '+mb(state.readyBytes)+' / '+mb(state.totalBytes):'');fill.style.inlineSize=pct+'%';
+  if(panel?.isConnected)drawPanel?.({state,running,desired,reading,notice});
+ }
+ function clearRetry(){if(retry!==null){win.clearTimeout(retry);retry=null}}
+ function schedule(ms=0){clearRetry();if(desired&&!doc.hidden&&win.navigator.onLine!==false)retry=win.setTimeout(()=>{retry=null;void run()},ms)}
+ async function scan(){
+  if(running||reading)return state;
+  reading=true;notice='جارٍ فحص الملفات المحققة…';draw();
+  try{state=checked(await ask(win,'library-offline-status','full'));if(state.complete){setIntent(false);notice='اكتمل تنزيل التطبيق بالكامل.'}else notice='يمكن استكمال الملفات المتبقية.'}
+  catch(e){state=null;notice=explain(e.message,'تعذر فحص الملفات المحققة.')}
+  finally{reading=false;draw();if(desired&&!running)schedule()}
+  return state;
+ }
+ async function start(){
+  if(running||reading)return;
+  await scan();
+  if(!state||state.complete||win.navigator.onLine===false)return;
+  if(!win.confirm('تنزيل الملفات المتبقية ('+mb(state.remainingStorageBytes??state.totalBytes-state.readyBytes)+')؟'))return;
+  try{await win.navigator.storage?.persist?.()}catch{}
+  setIntent(true);draw();void run();
+ }
+ function pause(){setIntent(false);clearRetry();notice=running?'سيُوقف التنزيل بعد الدفعة الحالية.':'التنزيل متوقف؛ الملفات محفوظة.';draw()}
+ async function run(){
+  if(running||reading||!desired||doc.hidden||win.navigator.onLine===false)return;
+  if(!win.navigator.serviceWorker?.controller){notice='بانتظار عامل الخدمة…';draw();schedule(1500);return}
+  running=true;let conservative=false,busyCount=0;draw();
+  try{
+   state=checked(await ask(win,'library-offline-status','full'));draw();
+   let estimate=null;try{estimate=await win.navigator.storage?.estimate?.()}catch{}
+   if(storageEnough(estimate,state.remainingStorageBytes??state.totalBytes-state.readyBytes)===false){setIntent(false);notice='المساحة المتاحة غير كافية.';return}
+   while(desired&&!doc.hidden&&win.navigator.onLine!==false&&!state.complete){
+    const connection=win.navigator.connection,fast=doc.querySelector('[data-full-offline]')&&!doc.body.classList.contains('playing-puzzle')&&!connection?.saveData&&!['slow-2g','2g','3g'].includes(connection?.effectiveType)&&!(win.navigator.deviceMemory>0&&win.navigator.deviceMemory<4)&&!conservative;
+    const prior=state.readyFiles;notice='جارٍ تنزيل الملفات والتحقق منها…';draw();
+    const result=await ask(win,'library-offline-batch','full',{mode:fast?'fast':'safe',progress:true},90000,p=>{state=p;draw()});
+    if(result.status==='busy'){if(++busyCount>120){notice='هناك عملية أخرى. أعد المحاولة.';setIntent(false);break}await new Promise(r=>win.setTimeout(r,750));continue}
+    busyCount=0;
+    if(result.status==='refused'&&doc.hidden)break;
+    if(!Number.isFinite(result.readyFiles))throw Error(result.reason??result.status);
+    state=result;draw();
+    if(state.complete)break;
+    if(result.status==='quota'){setIntent(false);notice='بلغ التخزين الحد المتاح.';break}
+    if(result.status==='partial')conservative=true;
+    if(!['ok','partial'].includes(result.status)||state.readyFiles<=prior){setIntent(false);notice='تعذر إكمال بعض الملفات؛ استكمل عند استقرار الاتصال.';break}
+    await new Promise(r=>win.setTimeout(r,100));
+   }
+   if(state?.complete){setIntent(false);notice='اكتمل تنزيل التطبيق بالكامل.'}
+   else if(!desired&&notice.startsWith('جارٍ'))notice='التنزيل متوقف؛ الملفات محفوظة.';
+   else if(doc.hidden||win.navigator.onLine===false)notice='التنزيل محفوظ؛ يُستكمل تلقائيًا عند العودة.';
+  }catch(e){notice=explain(e.message,'انقطع التنزيل؛ الملفات المكتملة محفوظة.');if(!doc.hidden&&win.navigator.onLine!==false)setIntent(false)}
+  finally{running=false;draw()}
+ }
+ function wake(){desired=readIntent();draw();if(desired)schedule()}
+ doc.addEventListener('visibilitychange',wake);win.addEventListener('pageshow',wake);win.addEventListener('online',wake);
+ win.addEventListener('storage',e=>{if(e.key===FULL_INTENT||e.key===null)wake()});
+ win.navigator.serviceWorker?.addEventListener('controllerchange',wake);
+ const controller={attach(p,render){panel=p;drawPanel=render;draw();if(!running)void scan()},scan,start,pause};
+ fullControllers.set(win,controller);wake();return controller;
+}
+function mountFullDownload({doc,win,ui}){
+ const ctrl=initFullDownload({doc,win}),panel=doc.createElement('section');panel.className='cr-settings-group';panel.dataset.fullOffline='1';
+ const h=doc.createElement('h3');h.textContent='تحميل التطبيق بالكامل دون إنترنت';
+ const meter=doc.createElement('p'),status=ui.status({text:''});status.dataset.offlineStatus='1';
+ const progress=ui.progress({value:0,max:100,label:'تقدم تنزيل التطبيق بالكامل'});progress.dataset.offlineProgress='1';
+ const scan=ui.button({label:'فحص الملفات',variant:'quiet',onPress:()=>ctrl.scan()});
+ const start=ui.button({label:'تنزيل / استكمال التطبيق بالكامل',onPress:()=>ctrl.start()});
+ const stop=ui.button({label:'إيقاف بعد الدفعة الحالية',variant:'quiet',onPress:()=>ctrl.pause()});
+ panel.append(h,ui.status({text:'يمكنك مغادرة مركز التحميل. يستمر التنزيل في التطبيق المفتوح ويُستكمل عند العودة إذا علّقه النظام.'}),progress,meter,status,ui.toolbar([scan,start,stop],'إدارة تنزيل التطبيق بالكامل'));
+ const paint=({state,running,desired,reading,notice})=>{const pct=offlinePercent(state);meter.textContent=state?mb(state.readyBytes)+' من '+mb(state.totalBytes)+' · '+state.readyFiles+' / '+state.totalFiles+' ملف · '+pct+'%':'بانتظار الفحص…';progress.setAttribute('aria-valuenow',String(pct));progress.firstElementChild.style.inlineSize=pct+'%';status.textContent=notice;scan.disabled=running||reading;start.disabled=running||reading||desired||!!state?.complete;stop.disabled=!desired;};
+ win.queueMicrotask(()=>{if(panel.isConnected)ctrl.attach(panel,paint)});
+ return panel;
+}
+
 export function mountOfflineLibrary({doc,win,ui,group='library'}){
+ if(group==='full')return mountFullDownload({doc,win,ui});
  const labels={full:'التطبيق بالكامل',library:'المكتبة',seas:'البحار السبعة',brain:'ألعاب العقل',athran:'أسرار أثران'};
  const label=labels[group];if(!label)throw Error('unknown download group');
  const panel=doc.createElement('section');panel.className='cr-settings-group';if(group==='full')panel.dataset.fullOffline='1';else if(group==='library')panel.dataset.offlineLibrary='1';else panel.dataset.offlineWorld=group;
