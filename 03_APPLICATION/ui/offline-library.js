@@ -83,7 +83,7 @@ export function initFullDownload({doc=document,win=window}={}){
  async function run(){
   if(running||reading||!desired||doc.hidden||win.navigator.onLine===false)return;
   if(!win.navigator.serviceWorker?.controller){notice='بانتظار عامل الخدمة…';draw();schedule(1500);return}
-  running=true;let conservative=false,busyCount=0;draw();
+  running=true;let conservative=false,busyCount=0,stalls=0;draw();
   try{
    state=checked(await ask(win,'library-offline-status','full'));draw();
    let estimate=null;try{estimate=await win.navigator.storage?.estimate?.()}catch{}
@@ -100,7 +100,11 @@ export function initFullDownload({doc=document,win=window}={}){
     if(state.complete)break;
     if(result.status==='quota'){setIntent(false);notice='بلغ التخزين الحد المتاح.';break}
     if(result.status==='partial')conservative=true;
-    if(!['ok','partial'].includes(result.status)||state.readyFiles<=prior){setIntent(false);notice='تعذر إكمال بعض الملفات؛ استكمل عند استقرار الاتصال.';break}
+    if(!['ok','partial'].includes(result.status)||state.readyFiles<=prior){
+     if(result.status==='partial'&&++stalls<=3&&desired&&!doc.hidden){conservative=true;notice='إعادة محاولة الملفات المتعثرة ('+stalls+'/3)…';draw();await new Promise(r=>win.setTimeout(r,stalls*1000));continue}
+     setIntent(false);const f=result.failures?.[0];notice='تعذر إكمال بعض الملفات. '+(f?explain(f.reason,f.reason)+' — '+f.path:'استكمل عند استقرار الاتصال.');break
+    }
+    stalls=0;
     await new Promise(r=>win.setTimeout(r,100));
    }
    if(state?.complete){setIntent(false);notice='اكتمل تنزيل التطبيق بالكامل.'}

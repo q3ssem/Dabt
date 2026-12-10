@@ -18,7 +18,7 @@
 // Ownership. Which window uses which generation is kept in Cache Storage (not in worker memory), so a
 // suspended app or a terminated worker never loses it. A generation's caches are deleted only when no
 // living window depends on them. Player data (localStorage) is never touched.
-const BUILD_ID='973656adc987f586eebd9d993482916abe088be86e55f4ea57c3986ec4944e5e';
+const BUILD_ID='2ed237d84c1626985e606e04e94e75d3620d57e2ac0a27cd0b348820c6d8069a';
 const LAYOUT='g1';
 const SCOPE=new URL(self.registration.scope);
 const CACHE_PREFIX='mindlab6-sw-scope:'+encodeURIComponent(SCOPE.pathname)+':';
@@ -166,7 +166,8 @@ async function fetchVerifiedOne(f,normal,verified,reuse,signal){
  }
  signal?.throwIfAborted();
  const res=await fetch(new Request(url,{cache:'no-cache',credentials:'same-origin',signal}));
- if(res.status!==200||!await matches(res,f))throw Error('asset integrity failure: '+f.path);
+ if(res.status!==200)throw Error('http-'+res.status);
+ if(!await matches(res,f))throw Error('member-integrity');
  await storeVerified(verified,url,f,res);await normal.delete(url);reuse?.remember(f);
  return {status:'downloaded',bytes:f.bytes};
 }
@@ -320,15 +321,15 @@ async function libraryBatch(id='library',mode='safe',onProgress){
  const reuse=reuseIndex(fullInstallPlan(plans).files,keys);
  for(const f of selected){const key=contentURL(f)??new URL(f.path,SCOPE).href;if(!keys.has(key))needed.set(key,f.bytes);}
  if(!await availableFor([...needed.values()].reduce((n,b)=>n+b,0)))return publicLibraryState(before,'quota',{failed:0,downloadedBytes:0,reusedBytes:0});
- let cursor=0,failed=0,downloadedBytes=0,reusedBytes=0,quota=false,doneFiles=0,doneBytes=0,lastProgress=0;
+ let cursor=0,failed=0,downloadedBytes=0,reusedBytes=0,quota=false,doneFiles=0,doneBytes=0,lastProgress=0,failures=[];
  await Promise.all(Array.from({length:Math.min(profile.workers,selected.length)},async()=>{
   for(;;){if(quota)return;const i=cursor++;if(i>=selected.length)return;
    try{const r=await fetchVerified(selected[i],normal,verified,reuse);if(r.reused)reusedBytes+=r.bytes;if(r.status==='downloaded')downloadedBytes+=r.bytes;doneFiles++;doneBytes+=selected[i].bytes;if(onProgress&&Date.now()-lastProgress>=250){lastProgress=Date.now();onProgress({...publicLibraryState(before),readyFiles:before.readyFiles+doneFiles,readyBytes:before.readyBytes+doneBytes,complete:false})}}
-   catch(e){failed++;if(e?.name==='QuotaExceededError')quota=true;}
+   catch(e){failed++;if(e?.name==='QuotaExceededError')quota=true;else if(failures.length<5)failures.push({path:selected[i].path,reason:/^http-\d{3}$|^member-integrity$/.test(e?.message)?e.message:'network-or-storage'});}
   }
  }));
  const after=librarySnapshot(plan,new Set((await verified.keys()).map(r=>r.url)));
- return publicLibraryState(after,quota?'quota':failed?'partial':'ok',{failed,downloadedBytes,reusedBytes});
+ return publicLibraryState(after,quota?'quota':failed?'partial':'ok',{failed,downloadedBytes,reusedBytes,failures});
 }
 
 // Safari sometimes requests byte ranges for WAV files. Serve a valid single range

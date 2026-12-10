@@ -73,9 +73,15 @@ else{const sw=readFileSync(join(build,'sw.js'),'utf8'),genBytes=readFileSync(joi
  const differs=gen.files.filter(([p,,h])=>have.has(p)&&bySha.get(p)!==h).map(([p])=>p);
  const missingFiles=gen.files.filter(([p])=>!shipped(p)).map(([p])=>p);
  const pinned=['packages','worlds'].filter(k=>gen.manifests[k]&&bySha.get(gen.manifests[k].path)!==gen.manifests[k].sha256);
- (!buildId||buildId!==actual||absent.length||differs.length||missingFiles.length||pinned.length)
-  ?fail('5-offline',{buildId,actual,absent,differs:differs.slice(0,20),missingFiles:missingFiles.slice(0,20),pinned})
-  :ok('5-offline',{buildId,precache:gen.precache.length,files:gen.files.length,cachePrefixOnly:/startsWith\('mindlab6-sw-'\)/.test(sw)||/CACHE_PREFIX='mindlab6-sw-scope:'/.test(sw)});}
+ const wm=JSON.parse(readFileSync(join(build,gen.manifests.worlds.path),'utf8'));
+ const aliases=new Map(rw.map(r=>[r.source.slice(1),r.destination.slice(1)]));
+ const requested=new Map();
+ for(const w of wm.worlds)for(const f of w.files)requested.set(f.path,f.sha256);
+ for(const p of pm.packages.filter(p=>p.active&&p.visibility==='normal'))for(const f of [...p.code,...p.assets])requested.set(f.path,f.sha256);
+ const badDownload=[...requested].filter(([path,sha])=>bySha.get(aliases.get(path)??path)!==sha).map(([path])=>path);
+ (!buildId||buildId!==actual||absent.length||differs.length||missingFiles.length||pinned.length||badDownload.length)
+  ?fail('5-offline',{buildId,actual,absent,differs:differs.slice(0,20),missingFiles:missingFiles.slice(0,20),pinned,badDownload:badDownload.slice(0,20),badDownloadCount:badDownload.length})
+  :ok('5-offline',{buildId,precache:gen.precache.length,files:gen.files.length,downloadMembers:requested.size,cachePrefixOnly:/startsWith\('mindlab6-sw-'\)/.test(sw)||/CACHE_PREFIX='mindlab6-sw-scope:'/.test(sw)});}
 
 // 6 update
 let update=null;

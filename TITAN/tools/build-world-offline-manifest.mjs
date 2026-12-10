@@ -4,7 +4,9 @@ import {execFileSync} from 'node:child_process';
 import {readFileSync,writeFileSync,statSync,existsSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
+import {shippedFiles} from './shipped-files.mjs';
 const root=fileURLToPath(new URL('../../',import.meta.url));
+const shipped=new Set(shippedFiles(root));
 const files=execFileSync('git',['ls-files','-z'],{cwd:root,encoding:'utf8',maxBuffer:64*1024*1024}).split('\0').filter(Boolean).sort();
 const ext=/\.(?:html|m?js|json|css|webp|png|jpe?g|avif|gif|svg|woff2?|ttf|otf|wav|ogg|m4a|mp3|aac|webm|mp4)$/i;
 const ignored=/(?:^|\/)(?:node_modules|\.git|__pycache__|tests?|__tests__|fixtures|screenshots?|reports?|archives?|backups?|reference|references|source_art|raw_art|originals|dist|coverage|[0-9]+_QA(?:_[^/]+)?|[0-9]+_DOCS?|[0-9]+_REPORTS?|[0-9]+_ARCHIVE)(?:\/|$)/i;
@@ -37,7 +39,7 @@ function member(path){
  const f={path,bytes:b.byteLength,sha256:createHash('sha256').update(b).digest('hex')};meta.set(path,f);return f;
 }
 const worlds=plans.map(p=>{
- const chosen=files.filter(f=>shared(f)||p.select(f));
+ const chosen=files.filter(f=>shipped.has(f)&&(shared(f)||p.select(f)));
  const set=new Set(chosen);
  for(const f of [p.entry,...p.required])if(!set.has(f))throw Error('required runtime path not selected: '+f);
  const members=chosen.map(member);
