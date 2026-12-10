@@ -1,0 +1,2253 @@
+{
+ "schemaVersion": 1,
+ "gate": "G4 R06",
+ "purpose": "Art references deferred to G5: live CSS rules pointing to art that was never shipped. Do not delete (removing a url() in a live rule changes the cascade). G5 supplies the asset at expectedAsset or retires the rule with a visual review.",
+ "count": 311,
+ "byExpectedFolder": {
+  "LEGACY_NEURO/ui/designs_art/work_review/shared_controls": {
+   "count": 40,
+   "refs": [
+    {
+     "from": "LEGACY_NEURO/motion/expedition-art.css",
+     "spec": "../ui/designs_art/work_review/shared_controls/close--active.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/work_review/shared_controls/close--active.png"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/expedition-art.css",
+     "spec": "../ui/designs_art/work_review/shared_controls/close--disabled.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/work_review/shared_controls/close--disabled.png"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/expedition-art.css",
+     "spec": "../ui/designs_art/work_review/shared_controls/close--normal.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/work_review/shared_controls/close--normal.png"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/expedition-art.css",
+     "spec": "../ui/designs_art/work_review/shared_controls/close--pressed.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/work_review/shared_controls/close--pressed.png"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/expedition-art.css",
+     "spec": "../ui/designs_art/work_review/shared_controls/cross--active.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/work_review/shared_controls/cross--active.png"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/expedition-art.css",
+     "spec": "../ui/designs_art/work_review/shared_controls/cross--disabled.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/work_review/shared_controls/cross--disabled.png"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/expedition-art.css",
+     "spec": "../ui/designs_art/work_review/shared_controls/cross--normal.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/work_review/shared_controls/cross--normal.png"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/expedition-art.css",
+     "spec": "../ui/designs_art/work_review/shared_controls/cross--pressed.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/work_review/shared_controls/cross--pressed.png"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/expedition-art.css",
+     "spec": "../ui/designs_art/work_review/shared_controls/help--active.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/work_review/shared_controls/help--active.png"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/expedition-art.css",
+     "spec": "../ui/designs_art/work_review/shared_controls/help--disabled.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/work_review/shared_controls/help--disabled.png"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/expedition-art.css",
+     "spec": "../ui/designs_art/work_review/shared_controls/help--normal.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/work_review/shared_controls/help--normal.png"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/expedition-art.css",
+     "spec": "../ui/designs_art/work_review/shared_controls/help--pressed.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/work_review/shared_controls/help--pressed.png"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/expedition-art.css",
+     "spec": "../ui/designs_art/work_review/shared_controls/hint--active.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/work_review/shared_controls/hint--active.png"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/expedition-art.css",
+     "spec": "../ui/designs_art/work_review/shared_controls/hint--disabled.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/work_review/shared_controls/hint--disabled.png"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/expedition-art.css",
+     "spec": "../ui/designs_art/work_review/shared_controls/hint--normal.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/work_review/shared_controls/hint--normal.png"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/expedition-art.css",
+     "spec": "../ui/designs_art/work_review/shared_controls/hint--pressed.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/work_review/shared_controls/hint--pressed.png"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/expedition-art.css",
+     "spec": "../ui/designs_art/work_review/shared_controls/next--active.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/work_review/shared_controls/next--active.png"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/expedition-art.css",
+     "spec": "../ui/designs_art/work_review/shared_controls/next--disabled.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/work_review/shared_controls/next--disabled.png"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/expedition-art.css",
+     "spec": "../ui/designs_art/work_review/shared_controls/next--normal.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/work_review/shared_controls/next--normal.png"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/expedition-art.css",
+     "spec": "../ui/designs_art/work_review/shared_controls/next--pressed.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/work_review/shared_controls/next--pressed.png"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/expedition-art.css",
+     "spec": "../ui/designs_art/work_review/shared_controls/previous--active.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/work_review/shared_controls/previous--active.png"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/expedition-art.css",
+     "spec": "../ui/designs_art/work_review/shared_controls/previous--disabled.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/work_review/shared_controls/previous--disabled.png"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/expedition-art.css",
+     "spec": "../ui/designs_art/work_review/shared_controls/previous--normal.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/work_review/shared_controls/previous--normal.png"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/expedition-art.css",
+     "spec": "../ui/designs_art/work_review/shared_controls/previous--pressed.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/work_review/shared_controls/previous--pressed.png"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/expedition-art.css",
+     "spec": "../ui/designs_art/work_review/shared_controls/restart--active.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/work_review/shared_controls/restart--active.png"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/expedition-art.css",
+     "spec": "../ui/designs_art/work_review/shared_controls/restart--disabled.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/work_review/shared_controls/restart--disabled.png"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/expedition-art.css",
+     "spec": "../ui/designs_art/work_review/shared_controls/restart--normal.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/work_review/shared_controls/restart--normal.png"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/expedition-art.css",
+     "spec": "../ui/designs_art/work_review/shared_controls/restart--pressed.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/work_review/shared_controls/restart--pressed.png"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/expedition-art.css",
+     "spec": "../ui/designs_art/work_review/shared_controls/sound--active.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/work_review/shared_controls/sound--active.png"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/expedition-art.css",
+     "spec": "../ui/designs_art/work_review/shared_controls/sound--disabled.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/work_review/shared_controls/sound--disabled.png"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/expedition-art.css",
+     "spec": "../ui/designs_art/work_review/shared_controls/sound--normal.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/work_review/shared_controls/sound--normal.png"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/expedition-art.css",
+     "spec": "../ui/designs_art/work_review/shared_controls/sound--pressed.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/work_review/shared_controls/sound--pressed.png"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/expedition-art.css",
+     "spec": "../ui/designs_art/work_review/shared_controls/undo--active.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/work_review/shared_controls/undo--active.png"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/expedition-art.css",
+     "spec": "../ui/designs_art/work_review/shared_controls/undo--disabled.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/work_review/shared_controls/undo--disabled.png"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/expedition-art.css",
+     "spec": "../ui/designs_art/work_review/shared_controls/undo--normal.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/work_review/shared_controls/undo--normal.png"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/expedition-art.css",
+     "spec": "../ui/designs_art/work_review/shared_controls/undo--pressed.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/work_review/shared_controls/undo--pressed.png"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/expedition-art.css",
+     "spec": "../ui/designs_art/work_review/shared_controls/verify--active.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/work_review/shared_controls/verify--active.png"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/expedition-art.css",
+     "spec": "../ui/designs_art/work_review/shared_controls/verify--disabled.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/work_review/shared_controls/verify--disabled.png"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/expedition-art.css",
+     "spec": "../ui/designs_art/work_review/shared_controls/verify--normal.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/work_review/shared_controls/verify--normal.png"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/expedition-art.css",
+     "spec": "../ui/designs_art/work_review/shared_controls/verify--pressed.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/work_review/shared_controls/verify--pressed.png"
+    }
+   ]
+  },
+  "LEGACY_NEURO/motion/pirate-revised/map": {
+   "count": 9,
+   "refs": [
+    {
+     "from": "LEGACY_NEURO/motion/pirate-painted.css",
+     "spec": "pirate-revised/map/hole.webp",
+     "expectedAsset": "LEGACY_NEURO/motion/pirate-revised/map/hole.webp"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/adventure35.css",
+     "spec": "pirate-revised/map/land.webp",
+     "expectedAsset": "LEGACY_NEURO/motion/pirate-revised/map/land.webp"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/pirate-painted.css",
+     "spec": "pirate-revised/map/land.webp",
+     "expectedAsset": "LEGACY_NEURO/motion/pirate-revised/map/land.webp"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/sea-painted.css",
+     "spec": "pirate-revised/map/land.webp",
+     "expectedAsset": "LEGACY_NEURO/motion/pirate-revised/map/land.webp"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/adventure35.css",
+     "spec": "pirate-revised/map/scene.webp",
+     "expectedAsset": "LEGACY_NEURO/motion/pirate-revised/map/scene.webp"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/pirate-painted.css",
+     "spec": "pirate-revised/map/scene.webp",
+     "expectedAsset": "LEGACY_NEURO/motion/pirate-revised/map/scene.webp"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/adventure35.css",
+     "spec": "pirate-revised/map/water.webp",
+     "expectedAsset": "LEGACY_NEURO/motion/pirate-revised/map/water.webp"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/pirate-painted.css",
+     "spec": "pirate-revised/map/water.webp",
+     "expectedAsset": "LEGACY_NEURO/motion/pirate-revised/map/water.webp"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/sea-painted.css",
+     "spec": "pirate-revised/map/water.webp",
+     "expectedAsset": "LEGACY_NEURO/motion/pirate-revised/map/water.webp"
+    }
+   ]
+  },
+  "LEGACY_NEURO/motion/pirate-revised/loot": {
+   "count": 7,
+   "refs": [
+    {
+     "from": "LEGACY_NEURO/motion/motion.css",
+     "spec": "pirate-revised/loot/captain.webp",
+     "expectedAsset": "LEGACY_NEURO/motion/pirate-revised/loot/captain.webp"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/motion.css",
+     "spec": "pirate-revised/loot/cook.webp",
+     "expectedAsset": "LEGACY_NEURO/motion/pirate-revised/loot/cook.webp"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/motion.css",
+     "spec": "pirate-revised/loot/gunner.webp",
+     "expectedAsset": "LEGACY_NEURO/motion/pirate-revised/loot/gunner.webp"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/motion.css",
+     "spec": "pirate-revised/loot/sack.webp",
+     "expectedAsset": "LEGACY_NEURO/motion/pirate-revised/loot/sack.webp"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/motion.css",
+     "spec": "pirate-revised/loot/sailor.webp",
+     "expectedAsset": "LEGACY_NEURO/motion/pirate-revised/loot/sailor.webp"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/adventure35.css",
+     "spec": "pirate-revised/loot/scene.webp",
+     "expectedAsset": "LEGACY_NEURO/motion/pirate-revised/loot/scene.webp"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/motion.css",
+     "spec": "pirate-revised/loot/scene.webp",
+     "expectedAsset": "LEGACY_NEURO/motion/pirate-revised/loot/scene.webp"
+    }
+   ]
+  },
+  "LEGACY_NEURO/motion/logic-revised/door": {
+   "count": 6,
+   "refs": [
+    {
+     "from": "LEGACY_NEURO/motion/logic-revised/board.css",
+     "spec": "door/door-blue.webp",
+     "expectedAsset": "LEGACY_NEURO/motion/logic-revised/door/door-blue.webp"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/logic-revised/board.css",
+     "spec": "door/door-jade.webp",
+     "expectedAsset": "LEGACY_NEURO/motion/logic-revised/door/door-jade.webp"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/logic-revised/board.css",
+     "spec": "door/door-ochre.webp",
+     "expectedAsset": "LEGACY_NEURO/motion/logic-revised/door/door-ochre.webp"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/logic-revised/board.css",
+     "spec": "door/door-plum.webp",
+     "expectedAsset": "LEGACY_NEURO/motion/logic-revised/door/door-plum.webp"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/logic-revised/board.css",
+     "spec": "door/door-red.webp",
+     "expectedAsset": "LEGACY_NEURO/motion/logic-revised/door/door-red.webp"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/logic-revised/board.css",
+     "spec": "door/scene.webp",
+     "expectedAsset": "LEGACY_NEURO/motion/logic-revised/door/scene.webp"
+    }
+   ]
+  },
+  "LEGACY_NEURO/ui/designs_art/work_review/pz_peng": {
+   "count": 6,
+   "refs": [
+    {
+     "from": "LEGACY_NEURO/motion/expedition-art.css",
+     "spec": "../ui/designs_art/work_review/pz_peng/clock-hand--active.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/work_review/pz_peng/clock-hand--active.png"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/expedition-art.css",
+     "spec": "../ui/designs_art/work_review/pz_peng/clock-hand--blocked.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/work_review/pz_peng/clock-hand--blocked.png"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/expedition-art.css",
+     "spec": "../ui/designs_art/work_review/pz_peng/lever--active.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/work_review/pz_peng/lever--active.png"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/expedition-art.css",
+     "spec": "../ui/designs_art/work_review/pz_peng/lever--blocked.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/work_review/pz_peng/lever--blocked.png"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/expedition-art.css",
+     "spec": "../ui/designs_art/work_review/pz_peng/mechanism-gear--active.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/work_review/pz_peng/mechanism-gear--active.png"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/expedition-art.css",
+     "spec": "../ui/designs_art/work_review/pz_peng/mechanism-gear--blocked.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/work_review/pz_peng/mechanism-gear--blocked.png"
+    }
+   ]
+  },
+  "LEGACY_NEURO/ui/designs_art/work_review/pz_rush": {
+   "count": 6,
+   "refs": [
+    {
+     "from": "LEGACY_NEURO/motion/lab10.css",
+     "spec": "../ui/designs_art/work_review/pz_rush/exit-gate--closed.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/work_review/pz_rush/exit-gate--closed.png"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/lab10.css",
+     "spec": "../ui/designs_art/work_review/pz_rush/exit-gate--open.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/work_review/pz_rush/exit-gate--open.png"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/lab10.css",
+     "spec": "../ui/designs_art/work_review/pz_rush/lot-surface-gridless-860--dark-supported.webp",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/work_review/pz_rush/lot-surface-gridless-860--dark-supported.webp"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/lab10.css",
+     "spec": "../ui/designs_art/work_review/pz_rush/lot-surface-gridless-860--light.webp",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/work_review/pz_rush/lot-surface-gridless-860--light.webp"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/expedition-art.css",
+     "spec": "../ui/designs_art/work_review/pz_rush/parking-cue--available.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/work_review/pz_rush/parking-cue--available.png"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/expedition-art.css",
+     "spec": "../ui/designs_art/work_review/pz_rush/parking-cue--blocked.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/work_review/pz_rush/parking-cue--blocked.png"
+    }
+   ]
+  },
+  "LEGACY_NEURO/ui/designs_art/work_review/pz_xreef": {
+   "count": 6,
+   "refs": [
+    {
+     "from": "LEGACY_NEURO/motion/expedition-art.css",
+     "spec": "../ui/designs_art/work_review/pz_xreef/boat--active.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/work_review/pz_xreef/boat--active.png"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/expedition-art.css",
+     "spec": "../ui/designs_art/work_review/pz_xreef/boat--blocked.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/work_review/pz_xreef/boat--blocked.png"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/expedition-art.css",
+     "spec": "../ui/designs_art/work_review/pz_xreef/reef-tile--active.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/work_review/pz_xreef/reef-tile--active.png"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/expedition-art.css",
+     "spec": "../ui/designs_art/work_review/pz_xreef/reef-tile--blocked.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/work_review/pz_xreef/reef-tile--blocked.png"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/expedition-art.css",
+     "spec": "../ui/designs_art/work_review/pz_xreef/wake--active.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/work_review/pz_xreef/wake--active.png"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/expedition-art.css",
+     "spec": "../ui/designs_art/work_review/pz_xreef/wake--blocked.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/work_review/pz_xreef/wake--blocked.png"
+    }
+   ]
+  },
+  "LEGACY_NEURO/motion/pirate-revised/bridge": {
+   "count": 5,
+   "refs": [
+    {
+     "from": "LEGACY_NEURO/motion/motion.css",
+     "spec": "pirate-revised/bridge/pier.webp",
+     "expectedAsset": "LEGACY_NEURO/motion/pirate-revised/bridge/pier.webp"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/adventure35.css",
+     "spec": "pirate-revised/bridge/plank.webp",
+     "expectedAsset": "LEGACY_NEURO/motion/pirate-revised/bridge/plank.webp"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/motion.css",
+     "spec": "pirate-revised/bridge/plank.webp",
+     "expectedAsset": "LEGACY_NEURO/motion/pirate-revised/bridge/plank.webp"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/adventure35.css",
+     "spec": "pirate-revised/bridge/scene.webp",
+     "expectedAsset": "LEGACY_NEURO/motion/pirate-revised/bridge/scene.webp"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/motion.css",
+     "spec": "pirate-revised/bridge/scene.webp",
+     "expectedAsset": "LEGACY_NEURO/motion/pirate-revised/bridge/scene.webp"
+    }
+   ]
+  },
+  "LEGACY_NEURO/motion/revised": {
+   "count": 5,
+   "refs": [
+    {
+     "from": "LEGACY_NEURO/motion/lab10.css",
+     "spec": "revised/flow-scene.webp",
+     "expectedAsset": "LEGACY_NEURO/motion/revised/flow-scene.webp"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/adventure35.css",
+     "spec": "revised/ice-scene.webp",
+     "expectedAsset": "LEGACY_NEURO/motion/revised/ice-scene.webp"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/lab10.css",
+     "spec": "revised/ice-scene.webp",
+     "expectedAsset": "LEGACY_NEURO/motion/revised/ice-scene.webp"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/lab10.css",
+     "spec": "revised/tan-scene.webp",
+     "expectedAsset": "LEGACY_NEURO/motion/revised/tan-scene.webp"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/lab10.css",
+     "spec": "revised/untangle-scene.webp",
+     "expectedAsset": "LEGACY_NEURO/motion/revised/untangle-scene.webp"
+    }
+   ]
+  },
+  "LEGACY_NEURO/ui/designs_art/four_puzzles/pz_rid/sprites": {
+   "count": 5,
+   "refs": [
+    {
+     "from": "LEGACY_NEURO/motion/lab10.css",
+     "spec": "../ui/designs_art/four_puzzles/pz_rid/sprites/clue_shelf.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/four_puzzles/pz_rid/sprites/clue_shelf.png"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/lab10.css",
+     "spec": "../ui/designs_art/four_puzzles/pz_rid/sprites/fx_error_x.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/four_puzzles/pz_rid/sprites/fx_error_x.png"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/lab10.css",
+     "spec": "../ui/designs_art/four_puzzles/pz_rid/sprites/fx_selection_glow.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/four_puzzles/pz_rid/sprites/fx_selection_glow.png"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/lab10.css",
+     "spec": "../ui/designs_art/four_puzzles/pz_rid/sprites/fx_success_seal.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/four_puzzles/pz_rid/sprites/fx_success_seal.png"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/lab10.css",
+     "spec": "../ui/designs_art/four_puzzles/pz_rid/sprites/label_card_blank.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/four_puzzles/pz_rid/sprites/label_card_blank.png"
+    }
+   ]
+  },
+  "04_PUZZLES/dragonwar1/054/assets": {
+   "count": 4,
+   "refs": [
+    {
+     "from": "04_PUZZLES/dragonwar1/054/style.css",
+     "spec": "assets/oak_a.webp",
+     "expectedAsset": "04_PUZZLES/dragonwar1/054/assets/oak_a.webp"
+    },
+    {
+     "from": "04_PUZZLES/dragonwar1/054/style.css",
+     "spec": "assets/sandstone_0.webp",
+     "expectedAsset": "04_PUZZLES/dragonwar1/054/assets/sandstone_0.webp"
+    },
+    {
+     "from": "04_PUZZLES/dragonwar1/054/style.css",
+     "spec": "assets/wax_copper.png",
+     "expectedAsset": "04_PUZZLES/dragonwar1/054/assets/wax_copper.png"
+    },
+    {
+     "from": "04_PUZZLES/dragonwar1/054/style.css",
+     "spec": "assets/wax_seal.png",
+     "expectedAsset": "04_PUZZLES/dragonwar1/054/assets/wax_seal.png"
+    }
+   ]
+  },
+  "04_PUZZLES/dragonwar1/056/assets": {
+   "count": 4,
+   "refs": [
+    {
+     "from": "04_PUZZLES/dragonwar1/056/style.css",
+     "spec": "assets/coin.svg",
+     "expectedAsset": "04_PUZZLES/dragonwar1/056/assets/coin.svg"
+    },
+    {
+     "from": "04_PUZZLES/dragonwar1/056/style.css",
+     "spec": "assets/oak_a.webp",
+     "expectedAsset": "04_PUZZLES/dragonwar1/056/assets/oak_a.webp"
+    },
+    {
+     "from": "04_PUZZLES/dragonwar1/056/style.css",
+     "spec": "assets/pan.png",
+     "expectedAsset": "04_PUZZLES/dragonwar1/056/assets/pan.png"
+    },
+    {
+     "from": "04_PUZZLES/dragonwar1/056/style.css",
+     "spec": "assets/sandstone_0.webp",
+     "expectedAsset": "04_PUZZLES/dragonwar1/056/assets/sandstone_0.webp"
+    }
+   ]
+  },
+  "LEGACY_NEURO/motion/logic-revised/tent": {
+   "count": 4,
+   "refs": [
+    {
+     "from": "LEGACY_NEURO/motion/logic-revised/board.css",
+     "spec": "tent/grass.webp",
+     "expectedAsset": "LEGACY_NEURO/motion/logic-revised/tent/grass.webp"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/logic-revised/board.css",
+     "spec": "tent/scene.webp",
+     "expectedAsset": "LEGACY_NEURO/motion/logic-revised/tent/scene.webp"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/logic-revised/board.css",
+     "spec": "tent/tent.webp",
+     "expectedAsset": "LEGACY_NEURO/motion/logic-revised/tent/tent.webp"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/logic-revised/board.css",
+     "spec": "tent/tree.webp",
+     "expectedAsset": "LEGACY_NEURO/motion/logic-revised/tent/tree.webp"
+    }
+   ]
+  },
+  "LEGACY_NEURO/motion/pirate-revised/cave": {
+   "count": 4,
+   "refs": [
+    {
+     "from": "LEGACY_NEURO/motion/adventure35.css",
+     "spec": "pirate-revised/cave/scene.webp",
+     "expectedAsset": "LEGACY_NEURO/motion/pirate-revised/cave/scene.webp"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/motion.css",
+     "spec": "pirate-revised/cave/scene.webp",
+     "expectedAsset": "LEGACY_NEURO/motion/pirate-revised/cave/scene.webp"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/motion.css",
+     "spec": "pirate-revised/cave/slab.webp",
+     "expectedAsset": "LEGACY_NEURO/motion/pirate-revised/cave/slab.webp"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/motion.css",
+     "spec": "pirate-revised/cave/torch.webp",
+     "expectedAsset": "LEGACY_NEURO/motion/pirate-revised/cave/torch.webp"
+    }
+   ]
+  },
+  "LEGACY_NEURO/ui/designs_art/work_review/pz_abridge": {
+   "count": 4,
+   "refs": [
+    {
+     "from": "LEGACY_NEURO/motion/expedition-art.css",
+     "spec": "../ui/designs_art/work_review/pz_abridge/fog-overlay--active.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/work_review/pz_abridge/fog-overlay--active.png"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/expedition-art.css",
+     "spec": "../ui/designs_art/work_review/pz_abridge/fog-overlay--blocked.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/work_review/pz_abridge/fog-overlay--blocked.png"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/expedition-art.css",
+     "spec": "../ui/designs_art/work_review/pz_abridge/rope-segment--active.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/work_review/pz_abridge/rope-segment--active.png"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/expedition-art.css",
+     "spec": "../ui/designs_art/work_review/pz_abridge/rope-segment--blocked.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/work_review/pz_abridge/rope-segment--blocked.png"
+    }
+   ]
+  },
+  "LEGACY_NEURO/ui/designs_art/work_review/pz_acur": {
+   "count": 4,
+   "refs": [
+    {
+     "from": "LEGACY_NEURO/motion/expedition-art.css",
+     "spec": "../ui/designs_art/work_review/pz_acur/current-marker--active.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/work_review/pz_acur/current-marker--active.png"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/expedition-art.css",
+     "spec": "../ui/designs_art/work_review/pz_acur/current-marker--blocked.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/work_review/pz_acur/current-marker--blocked.png"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/expedition-art.css",
+     "spec": "../ui/designs_art/work_review/pz_acur/drift-token--active.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/work_review/pz_acur/drift-token--active.png"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/expedition-art.css",
+     "spec": "../ui/designs_art/work_review/pz_acur/drift-token--blocked.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/work_review/pz_acur/drift-token--blocked.png"
+    }
+   ]
+  },
+  "LEGACY_NEURO/ui/designs_art/work_review/pz_aheart": {
+   "count": 4,
+   "refs": [
+    {
+     "from": "LEGACY_NEURO/motion/expedition-art.css",
+     "spec": "../ui/designs_art/work_review/pz_aheart/goal-beacon--active.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/work_review/pz_aheart/goal-beacon--active.png"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/expedition-art.css",
+     "spec": "../ui/designs_art/work_review/pz_aheart/goal-beacon--blocked.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/work_review/pz_aheart/goal-beacon--blocked.png"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/expedition-art.css",
+     "spec": "../ui/designs_art/work_review/pz_aheart/map-tile--active.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/work_review/pz_aheart/map-tile--active.png"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/expedition-art.css",
+     "spec": "../ui/designs_art/work_review/pz_aheart/map-tile--blocked.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/work_review/pz_aheart/map-tile--blocked.png"
+    }
+   ]
+  },
+  "LEGACY_NEURO/ui/designs_art/work_review/pz_ashade": {
+   "count": 4,
+   "refs": [
+    {
+     "from": "LEGACY_NEURO/motion/expedition-art.css",
+     "spec": "../ui/designs_art/work_review/pz_ashade/dial--active.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/work_review/pz_ashade/dial--active.png"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/expedition-art.css",
+     "spec": "../ui/designs_art/work_review/pz_ashade/dial--blocked.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/work_review/pz_ashade/dial--blocked.png"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/expedition-art.css",
+     "spec": "../ui/designs_art/work_review/pz_ashade/pointer--active.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/work_review/pz_ashade/pointer--active.png"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/expedition-art.css",
+     "spec": "../ui/designs_art/work_review/pz_ashade/pointer--blocked.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/work_review/pz_ashade/pointer--blocked.png"
+    }
+   ]
+  },
+  "LEGACY_NEURO/ui/designs_art/work_review/pz_asilent": {
+   "count": 4,
+   "refs": [
+    {
+     "from": "LEGACY_NEURO/motion/expedition-art.css",
+     "spec": "../ui/designs_art/work_review/pz_asilent/event-prop--active.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/work_review/pz_asilent/event-prop--active.png"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/expedition-art.css",
+     "spec": "../ui/designs_art/work_review/pz_asilent/event-prop--blocked.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/work_review/pz_asilent/event-prop--blocked.png"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/expedition-art.css",
+     "spec": "../ui/designs_art/work_review/pz_asilent/observation-marker--active.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/work_review/pz_asilent/observation-marker--active.png"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/expedition-art.css",
+     "spec": "../ui/designs_art/work_review/pz_asilent/observation-marker--blocked.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/work_review/pz_asilent/observation-marker--blocked.png"
+    }
+   ]
+  },
+  "LEGACY_NEURO/ui/designs_art/work_review/pz_pgarden": {
+   "count": 4,
+   "refs": [
+    {
+     "from": "LEGACY_NEURO/motion/expedition-art.css",
+     "spec": "../ui/designs_art/work_review/pz_pgarden/fountain--active.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/work_review/pz_pgarden/fountain--active.png"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/expedition-art.css",
+     "spec": "../ui/designs_art/work_review/pz_pgarden/fountain--blocked.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/work_review/pz_pgarden/fountain--blocked.png"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/expedition-art.css",
+     "spec": "../ui/designs_art/work_review/pz_pgarden/irrigation-valve--active.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/work_review/pz_pgarden/irrigation-valve--active.png"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/expedition-art.css",
+     "spec": "../ui/designs_art/work_review/pz_pgarden/irrigation-valve--blocked.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/work_review/pz_pgarden/irrigation-valve--blocked.png"
+    }
+   ]
+  },
+  "LEGACY_NEURO/ui/designs_art/work_review/pz_xlock": {
+   "count": 4,
+   "refs": [
+    {
+     "from": "LEGACY_NEURO/motion/expedition-art.css",
+     "spec": "../ui/designs_art/work_review/pz_xlock/chest--active.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/work_review/pz_xlock/chest--active.png"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/expedition-art.css",
+     "spec": "../ui/designs_art/work_review/pz_xlock/chest--blocked.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/work_review/pz_xlock/chest--blocked.png"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/expedition-art.css",
+     "spec": "../ui/designs_art/work_review/pz_xlock/lock-dial--active.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/work_review/pz_xlock/lock-dial--active.png"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/expedition-art.css",
+     "spec": "../ui/designs_art/work_review/pz_xlock/lock-dial--blocked.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/work_review/pz_xlock/lock-dial--blocked.png"
+    }
+   ]
+  },
+  "LEGACY_NEURO/ui/designs_art/work_review/pz_yhold": {
+   "count": 4,
+   "refs": [
+    {
+     "from": "LEGACY_NEURO/motion/expedition-art.css",
+     "spec": "../ui/designs_art/work_review/pz_yhold/barrel--active.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/work_review/pz_yhold/barrel--active.png"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/expedition-art.css",
+     "spec": "../ui/designs_art/work_review/pz_yhold/barrel--blocked.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/work_review/pz_yhold/barrel--blocked.png"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/expedition-art.css",
+     "spec": "../ui/designs_art/work_review/pz_yhold/crate--active.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/work_review/pz_yhold/crate--active.png"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/expedition-art.css",
+     "spec": "../ui/designs_art/work_review/pz_yhold/crate--blocked.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/work_review/pz_yhold/crate--blocked.png"
+    }
+   ]
+  },
+  "LEGACY_NEURO/ui/designs_art/work_review/shared_ui": {
+   "count": 4,
+   "refs": [
+    {
+     "from": "LEGACY_NEURO/motion/expedition-art.css",
+     "spec": "../ui/designs_art/work_review/shared_ui/hero-frame--light.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/work_review/shared_ui/hero-frame--light.png"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/expedition-art.css",
+     "spec": "../ui/designs_art/work_review/shared_ui/parchment--dark.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/work_review/shared_ui/parchment--dark.png"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/expedition-art.css",
+     "spec": "../ui/designs_art/work_review/shared_ui/parchment--light.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/work_review/shared_ui/parchment--light.png"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/expedition-art.css",
+     "spec": "../ui/designs_art/work_review/shared_ui/reward--light.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/work_review/shared_ui/reward--light.png"
+    }
+   ]
+  },
+  "04_PUZZLES/dragonwar1/086/assets": {
+   "count": 3,
+   "refs": [
+    {
+     "from": "04_PUZZLES/dragonwar1/086/style.css",
+     "spec": "assets/indigo_dome.jpg",
+     "expectedAsset": "04_PUZZLES/dragonwar1/086/assets/indigo_dome.jpg"
+    },
+    {
+     "from": "04_PUZZLES/dragonwar1/086/style.css",
+     "spec": "assets/stone_tablet.png",
+     "expectedAsset": "04_PUZZLES/dragonwar1/086/assets/stone_tablet.png"
+    },
+    {
+     "from": "04_PUZZLES/dragonwar1/086/style.css",
+     "spec": "assets/stone_wall_5x5.jpg",
+     "expectedAsset": "04_PUZZLES/dragonwar1/086/assets/stone_wall_5x5.jpg"
+    }
+   ]
+  },
+  "LEGACY_NEURO/motion/pirate-revised/constellation": {
+   "count": 3,
+   "refs": [
+    {
+     "from": "LEGACY_NEURO/motion/sea-painted.css",
+     "spec": "pirate-revised/constellation/scene.webp",
+     "expectedAsset": "LEGACY_NEURO/motion/pirate-revised/constellation/scene.webp"
+    },
+    {
+     "from": "LEGACY_NEURO/ui/fullscreen-puzzles.css",
+     "spec": "../motion/pirate-revised/constellation/star.webp",
+     "expectedAsset": "LEGACY_NEURO/motion/pirate-revised/constellation/star.webp"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/sea-painted.css",
+     "spec": "pirate-revised/constellation/tablet.webp",
+     "expectedAsset": "LEGACY_NEURO/motion/pirate-revised/constellation/tablet.webp"
+    }
+   ]
+  },
+  "LEGACY_NEURO/motion/revised/boards-70/plock": {
+   "count": 3,
+   "refs": [
+    {
+     "from": "LEGACY_NEURO/motion/lab10.css",
+     "spec": "revised/boards-70/plock/disk.webp",
+     "expectedAsset": "LEGACY_NEURO/motion/revised/boards-70/plock/disk.webp"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/lab10.css",
+     "spec": "revised/boards-70/plock/rim.webp",
+     "expectedAsset": "LEGACY_NEURO/motion/revised/boards-70/plock/rim.webp"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/lab10.css",
+     "spec": "revised/boards-70/plock/scene.webp",
+     "expectedAsset": "LEGACY_NEURO/motion/revised/boards-70/plock/scene.webp"
+    }
+   ]
+  },
+  "LEGACY_NEURO/motion/revised/boards-70/wspore": {
+   "count": 3,
+   "refs": [
+    {
+     "from": "LEGACY_NEURO/motion/lab10.css",
+     "spec": "revised/boards-70/wspore/active.webp",
+     "expectedAsset": "LEGACY_NEURO/motion/revised/boards-70/wspore/active.webp"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/lab10.css",
+     "spec": "revised/boards-70/wspore/dormant.webp",
+     "expectedAsset": "LEGACY_NEURO/motion/revised/boards-70/wspore/dormant.webp"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/lab10.css",
+     "spec": "revised/boards-70/wspore/soil.webp",
+     "expectedAsset": "LEGACY_NEURO/motion/revised/boards-70/wspore/soil.webp"
+    }
+   ]
+  },
+  "LEGACY_NEURO/motion/revised/engraving": {
+   "count": 3,
+   "refs": [
+    {
+     "from": "LEGACY_NEURO/motion/lab10.css",
+     "spec": "revised/engraving/chip.webp",
+     "expectedAsset": "LEGACY_NEURO/motion/revised/engraving/chip.webp"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/lab10.css",
+     "spec": "revised/engraving/engraved.webp",
+     "expectedAsset": "LEGACY_NEURO/motion/revised/engraving/engraved.webp"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/lab10.css",
+     "spec": "revised/engraving/scene.webp",
+     "expectedAsset": "LEGACY_NEURO/motion/revised/engraving/scene.webp"
+    }
+   ]
+  },
+  "LEGACY_NEURO/ui/designs_art/four_puzzles/pz_pipe/sprites": {
+   "count": 3,
+   "refs": [
+    {
+     "from": "LEGACY_NEURO/motion/lab10.css",
+     "spec": "../ui/designs_art/four_puzzles/pz_pipe/sprites/fx_leak_badge.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/four_puzzles/pz_pipe/sprites/fx_leak_badge.png"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/lab10.css",
+     "spec": "../ui/designs_art/four_puzzles/pz_pipe/sprites/fx_leak_bubbles.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/four_puzzles/pz_pipe/sprites/fx_leak_bubbles.png"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/lab10.css",
+     "spec": "../ui/designs_art/four_puzzles/pz_pipe/sprites/fx_water_shimmer.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/four_puzzles/pz_pipe/sprites/fx_water_shimmer.png"
+    }
+   ]
+  },
+  "LEGACY_NEURO/ui/designs_art/work_review/pz_acity": {
+   "count": 3,
+   "refs": [
+    {
+     "from": "LEGACY_NEURO/motion/expedition-art.css",
+     "spec": "../ui/designs_art/work_review/pz_acity/building--active.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/work_review/pz_acity/building--active.png"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/expedition-art.css",
+     "spec": "../ui/designs_art/work_review/pz_acity/building--blocked.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/work_review/pz_acity/building--blocked.png"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/expedition-art.css",
+     "spec": "../ui/designs_art/work_review/pz_acity/light-window--active.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/work_review/pz_acity/light-window--active.png"
+    }
+   ]
+  },
+  "04_PUZZLES/dragonwar1/001/assets": {
+   "count": 2,
+   "refs": [
+    {
+     "from": "04_PUZZLES/dragonwar1/001/style.css",
+     "spec": "assets/land.webp",
+     "expectedAsset": "04_PUZZLES/dragonwar1/001/assets/land.webp"
+    },
+    {
+     "from": "04_PUZZLES/dragonwar1/001/style.css",
+     "spec": "assets/sea.webp",
+     "expectedAsset": "04_PUZZLES/dragonwar1/001/assets/sea.webp"
+    }
+   ]
+  },
+  "04_PUZZLES/dragonwar1/007/assets": {
+   "count": 2,
+   "refs": [
+    {
+     "from": "04_PUZZLES/dragonwar1/007/style.css",
+     "spec": "assets/tidal-bay.png",
+     "expectedAsset": "04_PUZZLES/dragonwar1/007/assets/tidal-bay.png"
+    },
+    {
+     "from": "04_PUZZLES/dragonwar1/007/style.css",
+     "spec": "assets/tidal-water.png",
+     "expectedAsset": "04_PUZZLES/dragonwar1/007/assets/tidal-water.png"
+    }
+   ]
+  },
+  "04_PUZZLES/dragonwar1/063/assets": {
+   "count": 2,
+   "refs": [
+    {
+     "from": "04_PUZZLES/dragonwar1/063/style.css",
+     "spec": "assets/lake_water_empty.jpg",
+     "expectedAsset": "04_PUZZLES/dragonwar1/063/assets/lake_water_empty.jpg"
+    },
+    {
+     "from": "04_PUZZLES/dragonwar1/063/style.css",
+     "spec": "assets/night_sky_strip.jpg",
+     "expectedAsset": "04_PUZZLES/dragonwar1/063/assets/night_sky_strip.jpg"
+    }
+   ]
+  },
+  "04_PUZZLES/dragonwar1/064/assets": {
+   "count": 2,
+   "refs": [
+    {
+     "from": "04_PUZZLES/dragonwar1/064/style.css",
+     "spec": "assets/lake_water_empty.jpg",
+     "expectedAsset": "04_PUZZLES/dragonwar1/064/assets/lake_water_empty.jpg"
+    },
+    {
+     "from": "04_PUZZLES/dragonwar1/064/style.css",
+     "spec": "assets/night_sky_strip.jpg",
+     "expectedAsset": "04_PUZZLES/dragonwar1/064/assets/night_sky_strip.jpg"
+    }
+   ]
+  },
+  "04_PUZZLES/dragonwar1/067/assets": {
+   "count": 2,
+   "refs": [
+    {
+     "from": "04_PUZZLES/dragonwar1/067/style.css",
+     "spec": "assets/canyon_valley.png",
+     "expectedAsset": "04_PUZZLES/dragonwar1/067/assets/canyon_valley.png"
+    },
+    {
+     "from": "04_PUZZLES/dragonwar1/067/style.css",
+     "spec": "assets/open_logbook.png",
+     "expectedAsset": "04_PUZZLES/dragonwar1/067/assets/open_logbook.png"
+    }
+   ]
+  },
+  "04_PUZZLES/dragonwar1/078/assets": {
+   "count": 2,
+   "refs": [
+    {
+     "from": "04_PUZZLES/dragonwar1/078/style.css",
+     "spec": "assets/island_map.jpg",
+     "expectedAsset": "04_PUZZLES/dragonwar1/078/assets/island_map.jpg"
+    },
+    {
+     "from": "04_PUZZLES/dragonwar1/078/style.css",
+     "spec": "assets/ocean_board.jpg",
+     "expectedAsset": "04_PUZZLES/dragonwar1/078/assets/ocean_board.jpg"
+    }
+   ]
+  },
+  "04_PUZZLES/dragonwar1/079/assets": {
+   "count": 2,
+   "refs": [
+    {
+     "from": "04_PUZZLES/dragonwar1/079/style.css",
+     "spec": "assets/captain_journal_open.png",
+     "expectedAsset": "04_PUZZLES/dragonwar1/079/assets/captain_journal_open.png"
+    },
+    {
+     "from": "04_PUZZLES/dragonwar1/079/style.css",
+     "spec": "assets/ocean_board.jpg",
+     "expectedAsset": "04_PUZZLES/dragonwar1/079/assets/ocean_board.jpg"
+    }
+   ]
+  },
+  "04_PUZZLES/dragonwar1/080/assets": {
+   "count": 2,
+   "refs": [
+    {
+     "from": "04_PUZZLES/dragonwar1/080/style.css",
+     "spec": "assets/captain_journal_open.png",
+     "expectedAsset": "04_PUZZLES/dragonwar1/080/assets/captain_journal_open.png"
+    },
+    {
+     "from": "04_PUZZLES/dragonwar1/080/style.css",
+     "spec": "assets/island_map.jpg",
+     "expectedAsset": "04_PUZZLES/dragonwar1/080/assets/island_map.jpg"
+    }
+   ]
+  },
+  "04_PUZZLES/dragonwar1/081/assets": {
+   "count": 2,
+   "refs": [
+    {
+     "from": "04_PUZZLES/dragonwar1/081/style.css",
+     "spec": "assets/ocean_watercolor.jpg",
+     "expectedAsset": "04_PUZZLES/dragonwar1/081/assets/ocean_watercolor.jpg"
+    },
+    {
+     "from": "04_PUZZLES/dragonwar1/081/style.css",
+     "spec": "assets/stone_tray.png",
+     "expectedAsset": "04_PUZZLES/dragonwar1/081/assets/stone_tray.png"
+    }
+   ]
+  },
+  "04_PUZZLES/dragonwar1/084/assets": {
+   "count": 2,
+   "refs": [
+    {
+     "from": "04_PUZZLES/dragonwar1/084/style.css",
+     "spec": "assets/indigo_dome.jpg",
+     "expectedAsset": "04_PUZZLES/dragonwar1/084/assets/indigo_dome.jpg"
+    },
+    {
+     "from": "04_PUZZLES/dragonwar1/084/style.css",
+     "spec": "assets/stone_tablet.png",
+     "expectedAsset": "04_PUZZLES/dragonwar1/084/assets/stone_tablet.png"
+    }
+   ]
+  },
+  "LEGACY_NEURO/motion/art10": {
+   "count": 2,
+   "refs": [
+    {
+     "from": "LEGACY_NEURO/motion/lab10.css",
+     "spec": "art10/grid_check.webp",
+     "expectedAsset": "LEGACY_NEURO/motion/art10/grid_check.webp"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/lab10.css",
+     "spec": "art10/grid_cross.webp",
+     "expectedAsset": "LEGACY_NEURO/motion/art10/grid_cross.webp"
+    }
+   ]
+  },
+  "LEGACY_NEURO/motion/pirate-revised/compass": {
+   "count": 2,
+   "refs": [
+    {
+     "from": "LEGACY_NEURO/ui/fullscreen-puzzles.css",
+     "spec": "../motion/pirate-revised/compass/bezel.webp",
+     "expectedAsset": "LEGACY_NEURO/motion/pirate-revised/compass/bezel.webp"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/sea-painted.css",
+     "spec": "pirate-revised/compass/scene.webp",
+     "expectedAsset": "LEGACY_NEURO/motion/pirate-revised/compass/scene.webp"
+    }
+   ]
+  },
+  "LEGACY_NEURO/motion/pirate-revised/dig": {
+   "count": 2,
+   "refs": [
+    {
+     "from": "LEGACY_NEURO/motion/pirate-painted.css",
+     "spec": "pirate-revised/dig/hole.webp",
+     "expectedAsset": "LEGACY_NEURO/motion/pirate-revised/dig/hole.webp"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/pirate-painted.css",
+     "spec": "pirate-revised/dig/scene.webp",
+     "expectedAsset": "LEGACY_NEURO/motion/pirate-revised/dig/scene.webp"
+    }
+   ]
+  },
+  "LEGACY_NEURO/motion/pirate-revised/dragon": {
+   "count": 2,
+   "refs": [
+    {
+     "from": "LEGACY_NEURO/motion/sea-painted.css",
+     "spec": "pirate-revised/dragon/plinth.webp",
+     "expectedAsset": "LEGACY_NEURO/motion/pirate-revised/dragon/plinth.webp"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/sea-painted.css",
+     "spec": "pirate-revised/dragon/scene.webp",
+     "expectedAsset": "LEGACY_NEURO/motion/pirate-revised/dragon/scene.webp"
+    }
+   ]
+  },
+  "LEGACY_NEURO/motion/pirate-revised/harp": {
+   "count": 2,
+   "refs": [
+    {
+     "from": "LEGACY_NEURO/motion/sea-painted.css",
+     "spec": "pirate-revised/harp/harp.webp",
+     "expectedAsset": "LEGACY_NEURO/motion/pirate-revised/harp/harp.webp"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/sea-painted.css",
+     "spec": "pirate-revised/harp/scene.webp",
+     "expectedAsset": "LEGACY_NEURO/motion/pirate-revised/harp/scene.webp"
+    }
+   ]
+  },
+  "LEGACY_NEURO/motion/pirate-revised/shadow": {
+   "count": 2,
+   "refs": [
+    {
+     "from": "LEGACY_NEURO/motion/sea-painted.css",
+     "spec": "pirate-revised/shadow/rock.webp",
+     "expectedAsset": "LEGACY_NEURO/motion/pirate-revised/shadow/rock.webp"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/sea-painted.css",
+     "spec": "pirate-revised/shadow/scene.webp",
+     "expectedAsset": "LEGACY_NEURO/motion/pirate-revised/shadow/scene.webp"
+    }
+   ]
+  },
+  "LEGACY_NEURO/motion/pirate-revised/tide": {
+   "count": 2,
+   "refs": [
+    {
+     "from": "LEGACY_NEURO/motion/wreck-painted.css",
+     "spec": "pirate-revised/tide/bank.webp",
+     "expectedAsset": "LEGACY_NEURO/motion/pirate-revised/tide/bank.webp"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/wreck-painted.css",
+     "spec": "pirate-revised/tide/scene.webp",
+     "expectedAsset": "LEGACY_NEURO/motion/pirate-revised/tide/scene.webp"
+    }
+   ]
+  },
+  "LEGACY_NEURO/motion/revised/boards-70/acur": {
+   "count": 2,
+   "refs": [
+    {
+     "from": "LEGACY_NEURO/motion/lab10.css",
+     "spec": "revised/boards-70/acur/cargo.webp",
+     "expectedAsset": "LEGACY_NEURO/motion/revised/boards-70/acur/cargo.webp"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/lab10.css",
+     "spec": "revised/boards-70/acur/scene.webp",
+     "expectedAsset": "LEGACY_NEURO/motion/revised/boards-70/acur/scene.webp"
+    }
+   ]
+  },
+  "LEGACY_NEURO/motion/revised/boards-70/aheart": {
+   "count": 2,
+   "refs": [
+    {
+     "from": "LEGACY_NEURO/motion/lab10.css",
+     "spec": "revised/boards-70/aheart/land.webp",
+     "expectedAsset": "LEGACY_NEURO/motion/revised/boards-70/aheart/land.webp"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/lab10.css",
+     "spec": "revised/boards-70/aheart/water.webp",
+     "expectedAsset": "LEGACY_NEURO/motion/revised/boards-70/aheart/water.webp"
+    }
+   ]
+  },
+  "LEGACY_NEURO/motion/revised/diary": {
+   "count": 2,
+   "refs": [
+    {
+     "from": "LEGACY_NEURO/motion/lab10.css",
+     "spec": "revised/diary/page.webp",
+     "expectedAsset": "LEGACY_NEURO/motion/revised/diary/page.webp"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/lab10.css",
+     "spec": "revised/diary/scene.webp",
+     "expectedAsset": "LEGACY_NEURO/motion/revised/diary/scene.webp"
+    }
+   ]
+  },
+  "LEGACY_NEURO/motion/revised/dragons": {
+   "count": 2,
+   "refs": [
+    {
+     "from": "LEGACY_NEURO/motion/lab10.css",
+     "spec": "revised/dragons/scene.webp",
+     "expectedAsset": "LEGACY_NEURO/motion/revised/dragons/scene.webp"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/lab10.css",
+     "spec": "revised/dragons/token.webp",
+     "expectedAsset": "LEGACY_NEURO/motion/revised/dragons/token.webp"
+    }
+   ]
+  },
+  "LEGACY_NEURO/motion/revised/echo": {
+   "count": 2,
+   "refs": [
+    {
+     "from": "LEGACY_NEURO/motion/lab10.css",
+     "spec": "revised/echo/ripple.webp",
+     "expectedAsset": "LEGACY_NEURO/motion/revised/echo/ripple.webp"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/lab10.css",
+     "spec": "revised/echo/scene.webp",
+     "expectedAsset": "LEGACY_NEURO/motion/revised/echo/scene.webp"
+    }
+   ]
+  },
+  "LEGACY_NEURO/motion/revised/fogbridge": {
+   "count": 2,
+   "refs": [
+    {
+     "from": "LEGACY_NEURO/motion/lab10.css",
+     "spec": "revised/fogbridge/scene.webp",
+     "expectedAsset": "LEGACY_NEURO/motion/revised/fogbridge/scene.webp"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/lab10.css",
+     "spec": "revised/fogbridge/span.webp",
+     "expectedAsset": "LEGACY_NEURO/motion/revised/fogbridge/span.webp"
+    }
+   ]
+  },
+  "LEGACY_NEURO/motion/revised/maze": {
+   "count": 2,
+   "refs": [
+    {
+     "from": "LEGACY_NEURO/motion/lab10.css",
+     "spec": "revised/maze/room.webp",
+     "expectedAsset": "LEGACY_NEURO/motion/revised/maze/room.webp"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/lab10.css",
+     "spec": "revised/maze/scene.webp",
+     "expectedAsset": "LEGACY_NEURO/motion/revised/maze/scene.webp"
+    }
+   ]
+  },
+  "LEGACY_NEURO/motion/revised/valves": {
+   "count": 2,
+   "refs": [
+    {
+     "from": "LEGACY_NEURO/motion/lab10.css",
+     "spec": "revised/valves/scene.webp",
+     "expectedAsset": "LEGACY_NEURO/motion/revised/valves/scene.webp"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/lab10.css",
+     "spec": "revised/valves/water.webp",
+     "expectedAsset": "LEGACY_NEURO/motion/revised/valves/water.webp"
+    }
+   ]
+  },
+  "LEGACY_NEURO/treasure/art": {
+   "count": 2,
+   "refs": [
+    {
+     "from": "LEGACY_NEURO/treasure/style.css",
+     "spec": "art/cover.webp",
+     "expectedAsset": "LEGACY_NEURO/treasure/art/cover.webp"
+    },
+    {
+     "from": "LEGACY_NEURO/treasure/style.css",
+     "spec": "art/puzzle-sprites.webp",
+     "expectedAsset": "LEGACY_NEURO/treasure/art/puzzle-sprites.webp"
+    }
+   ]
+  },
+  "LEGACY_NEURO/ui/designs_art/four_puzzles/pz_rid": {
+   "count": 2,
+   "refs": [
+    {
+     "from": "LEGACY_NEURO/motion/adventure35.css",
+     "spec": "../ui/designs_art/four_puzzles/pz_rid/bg_warehouse.webp",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/four_puzzles/pz_rid/bg_warehouse.webp"
+    },
+    {
+     "from": "LEGACY_NEURO/ui/journey-hub.css",
+     "spec": "designs_art/four_puzzles/pz_rid/bg_warehouse.webp",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/four_puzzles/pz_rid/bg_warehouse.webp"
+    }
+   ]
+  },
+  "LEGACY_NEURO/ui/designs_art/four_puzzles/pz_rush/sprites": {
+   "count": 2,
+   "refs": [
+    {
+     "from": "LEGACY_NEURO/motion/lab10.css",
+     "spec": "../ui/designs_art/four_puzzles/pz_rush/sprites/fx_selection_tile.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/four_puzzles/pz_rush/sprites/fx_selection_tile.png"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/lab10.css",
+     "spec": "../ui/designs_art/four_puzzles/pz_rush/sprites/fx_target_tile.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/four_puzzles/pz_rush/sprites/fx_target_tile.png"
+    }
+   ]
+  },
+  "LEGACY_NEURO/ui/designs_art/work_review/pz_aarch": {
+   "count": 2,
+   "refs": [
+    {
+     "from": "LEGACY_NEURO/motion/expedition-art.css",
+     "spec": "../ui/designs_art/work_review/pz_aarch/archive-crate--active.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/work_review/pz_aarch/archive-crate--active.png"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/expedition-art.css",
+     "spec": "../ui/designs_art/work_review/pz_aarch/archive-crate--blocked.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/work_review/pz_aarch/archive-crate--blocked.png"
+    }
+   ]
+  },
+  "LEGACY_NEURO/ui/designs_art/work_review/pz_aflow": {
+   "count": 2,
+   "refs": [
+    {
+     "from": "LEGACY_NEURO/motion/expedition-art.css",
+     "spec": "../ui/designs_art/work_review/pz_aflow/flow-node--active.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/work_review/pz_aflow/flow-node--active.png"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/expedition-art.css",
+     "spec": "../ui/designs_art/work_review/pz_aflow/flow-node--blocked.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/work_review/pz_aflow/flow-node--blocked.png"
+    }
+   ]
+  },
+  "LEGACY_NEURO/ui/designs_art/work_review/pz_alayer": {
+   "count": 2,
+   "refs": [
+    {
+     "from": "LEGACY_NEURO/motion/expedition-art.css",
+     "spec": "../ui/designs_art/work_review/pz_alayer/stratumsample--active.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/work_review/pz_alayer/stratumsample--active.png"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/expedition-art.css",
+     "spec": "../ui/designs_art/work_review/pz_alayer/stratumsample--blocked.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/work_review/pz_alayer/stratumsample--blocked.png"
+    }
+   ]
+  },
+  "LEGACY_NEURO/ui/designs_art/work_review/pz_aport": {
+   "count": 2,
+   "refs": [
+    {
+     "from": "LEGACY_NEURO/motion/expedition-art.css",
+     "spec": "../ui/designs_art/work_review/pz_aport/ship--active.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/work_review/pz_aport/ship--active.png"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/expedition-art.css",
+     "spec": "../ui/designs_art/work_review/pz_aport/ship--blocked.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/work_review/pz_aport/ship--blocked.png"
+    }
+   ]
+  },
+  "LEGACY_NEURO/ui/designs_art/work_review/pz_arelic": {
+   "count": 2,
+   "refs": [
+    {
+     "from": "LEGACY_NEURO/motion/expedition-art.css",
+     "spec": "../ui/designs_art/work_review/pz_arelic/relic--active.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/work_review/pz_arelic/relic--active.png"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/expedition-art.css",
+     "spec": "../ui/designs_art/work_review/pz_arelic/relic--blocked.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/work_review/pz_arelic/relic--blocked.png"
+    }
+   ]
+  },
+  "LEGACY_NEURO/ui/designs_art/work_review/pz_pclock": {
+   "count": 2,
+   "refs": [
+    {
+     "from": "LEGACY_NEURO/motion/expedition-art.css",
+     "spec": "../ui/designs_art/work_review/pz_pclock/clock-face--active.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/work_review/pz_pclock/clock-face--active.png"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/expedition-art.css",
+     "spec": "../ui/designs_art/work_review/pz_pclock/clock-face--blocked.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/work_review/pz_pclock/clock-face--blocked.png"
+    }
+   ]
+  },
+  "LEGACY_NEURO/ui/designs_art/work_review/pz_pdragon": {
+   "count": 2,
+   "refs": [
+    {
+     "from": "LEGACY_NEURO/motion/expedition-art.css",
+     "spec": "../ui/designs_art/work_review/pz_pdragon/rune-tile--active.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/work_review/pz_pdragon/rune-tile--active.png"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/expedition-art.css",
+     "spec": "../ui/designs_art/work_review/pz_pdragon/rune-tile--blocked.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/work_review/pz_pdragon/rune-tile--blocked.png"
+    }
+   ]
+  },
+  "LEGACY_NEURO/ui/designs_art/work_review/pz_pjail": {
+   "count": 2,
+   "refs": [
+    {
+     "from": "LEGACY_NEURO/motion/expedition-art.css",
+     "spec": "../ui/designs_art/work_review/pz_pjail/cell-door--active.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/work_review/pz_pjail/cell-door--active.png"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/expedition-art.css",
+     "spec": "../ui/designs_art/work_review/pz_pjail/cell-door--blocked.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/work_review/pz_pjail/cell-door--blocked.png"
+    }
+   ]
+  },
+  "LEGACY_NEURO/ui/designs_art/work_review/pz_plast": {
+   "count": 2,
+   "refs": [
+    {
+     "from": "LEGACY_NEURO/motion/expedition-art.css",
+     "spec": "../ui/designs_art/work_review/pz_plast/chain-piece--active.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/work_review/pz_plast/chain-piece--active.png"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/expedition-art.css",
+     "spec": "../ui/designs_art/work_review/pz_plast/chain-piece--blocked.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/work_review/pz_plast/chain-piece--blocked.png"
+    }
+   ]
+  },
+  "LEGACY_NEURO/ui/designs_art/work_review/pz_plib": {
+   "count": 2,
+   "refs": [
+    {
+     "from": "LEGACY_NEURO/motion/expedition-art.css",
+     "spec": "../ui/designs_art/work_review/pz_plib/journal-page--active.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/work_review/pz_plib/journal-page--active.png"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/expedition-art.css",
+     "spec": "../ui/designs_art/work_review/pz_plib/journal-page--blocked.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/work_review/pz_plib/journal-page--blocked.png"
+    }
+   ]
+  },
+  "LEGACY_NEURO/ui/designs_art/work_review/pz_pmirror": {
+   "count": 2,
+   "refs": [
+    {
+     "from": "LEGACY_NEURO/motion/expedition-art.css",
+     "spec": "../ui/designs_art/work_review/pz_pmirror/mirror-window--active.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/work_review/pz_pmirror/mirror-window--active.png"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/expedition-art.css",
+     "spec": "../ui/designs_art/work_review/pz_pmirror/mirror-window--blocked.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/work_review/pz_pmirror/mirror-window--blocked.png"
+    }
+   ]
+  },
+  "LEGACY_NEURO/ui/designs_art/work_review/pz_pvalve": {
+   "count": 2,
+   "refs": [
+    {
+     "from": "LEGACY_NEURO/motion/expedition-art.css",
+     "spec": "../ui/designs_art/work_review/pz_pvalve/pipe-segment--active.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/work_review/pz_pvalve/pipe-segment--active.png"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/expedition-art.css",
+     "spec": "../ui/designs_art/work_review/pz_pvalve/pipe-segment--blocked.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/work_review/pz_pvalve/pipe-segment--blocked.png"
+    }
+   ]
+  },
+  "LEGACY_NEURO/ui/designs_art/work_review/pz_tmap": {
+   "count": 2,
+   "refs": [
+    {
+     "from": "LEGACY_NEURO/motion/expedition-art.css",
+     "spec": "../ui/designs_art/work_review/pz_tmap/compass--active.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/work_review/pz_tmap/compass--active.png"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/expedition-art.css",
+     "spec": "../ui/designs_art/work_review/pz_tmap/compass--blocked.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/work_review/pz_tmap/compass--blocked.png"
+    }
+   ]
+  },
+  "LEGACY_NEURO/ui/designs_art/work_review/pz_tpath": {
+   "count": 2,
+   "refs": [
+    {
+     "from": "LEGACY_NEURO/motion/correction-art.css",
+     "spec": "../ui/designs_art/work_review/pz_tpath/environment--light.webp",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/work_review/pz_tpath/environment--light.webp"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/correction-art.css",
+     "spec": "../ui/designs_art/work_review/pz_tpath/map-cell--normal.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/work_review/pz_tpath/map-cell--normal.png"
+    }
+   ]
+  },
+  "LEGACY_NEURO/ui/designs_art/work_review/pz_xbridge": {
+   "count": 2,
+   "refs": [
+    {
+     "from": "LEGACY_NEURO/motion/expedition-art.css",
+     "spec": "../ui/designs_art/work_review/pz_xbridge/bridge-plank--active.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/work_review/pz_xbridge/bridge-plank--active.png"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/expedition-art.css",
+     "spec": "../ui/designs_art/work_review/pz_xbridge/bridge-plank--blocked.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/work_review/pz_xbridge/bridge-plank--blocked.png"
+    }
+   ]
+  },
+  "LEGACY_NEURO/ui/designs_art/work_review/pz_zcode": {
+   "count": 2,
+   "refs": [
+    {
+     "from": "LEGACY_NEURO/motion/expedition-art.css",
+     "spec": "../ui/designs_art/work_review/pz_zcode/parchment--active.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/work_review/pz_zcode/parchment--active.png"
+    },
+    {
+     "from": "LEGACY_NEURO/motion/expedition-art.css",
+     "spec": "../ui/designs_art/work_review/pz_zcode/parchment--blocked.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/work_review/pz_zcode/parchment--blocked.png"
+    }
+   ]
+  },
+  "04_PUZZLES/dragonwar1/002/assets": {
+   "count": 1,
+   "refs": [
+    {
+     "from": "04_PUZZLES/dragonwar1/002/style.css",
+     "spec": "assets/island_map_continuous.jpg",
+     "expectedAsset": "04_PUZZLES/dragonwar1/002/assets/island_map_continuous.jpg"
+    }
+   ]
+  },
+  "04_PUZZLES/dragonwar1/008/assets": {
+   "count": 1,
+   "refs": [
+    {
+     "from": "04_PUZZLES/dragonwar1/008/style.css",
+     "spec": "assets/harbor-water.png",
+     "expectedAsset": "04_PUZZLES/dragonwar1/008/assets/harbor-water.png"
+    }
+   ]
+  },
+  "04_PUZZLES/dragonwar1/029/assets": {
+   "count": 1,
+   "refs": [
+    {
+     "from": "04_PUZZLES/dragonwar1/029/style.css",
+     "spec": "assets/ice_lake_continuous.jpg",
+     "expectedAsset": "04_PUZZLES/dragonwar1/029/assets/ice_lake_continuous.jpg"
+    }
+   ]
+  },
+  "04_PUZZLES/dragonwar1/031/assets": {
+   "count": 1,
+   "refs": [
+    {
+     "from": "04_PUZZLES/dragonwar1/031/style.css",
+     "spec": "assets/ice_lake_continuous.jpg",
+     "expectedAsset": "04_PUZZLES/dragonwar1/031/assets/ice_lake_continuous.jpg"
+    }
+   ]
+  },
+  "04_PUZZLES/dragonwar1/047/assets": {
+   "count": 1,
+   "refs": [
+    {
+     "from": "04_PUZZLES/dragonwar1/047/style.css",
+     "spec": "assets/star_chart_indigo.png",
+     "expectedAsset": "04_PUZZLES/dragonwar1/047/assets/star_chart_indigo.png"
+    }
+   ]
+  },
+  "04_PUZZLES/dragonwar1/048/assets": {
+   "count": 1,
+   "refs": [
+    {
+     "from": "04_PUZZLES/dragonwar1/048/style.css",
+     "spec": "assets/star_chart_indigo.png",
+     "expectedAsset": "04_PUZZLES/dragonwar1/048/assets/star_chart_indigo.png"
+    }
+   ]
+  },
+  "04_PUZZLES/dragonwar1/049/assets": {
+   "count": 1,
+   "refs": [
+    {
+     "from": "04_PUZZLES/dragonwar1/049/style.css",
+     "spec": "assets/star_chart_indigo.png",
+     "expectedAsset": "04_PUZZLES/dragonwar1/049/assets/star_chart_indigo.png"
+    }
+   ]
+  },
+  "04_PUZZLES/dragonwar1/051/assets": {
+   "count": 1,
+   "refs": [
+    {
+     "from": "04_PUZZLES/dragonwar1/051/style.css",
+     "spec": "assets/river.webp",
+     "expectedAsset": "04_PUZZLES/dragonwar1/051/assets/river.webp"
+    }
+   ]
+  },
+  "04_PUZZLES/dragonwar1/053/assets": {
+   "count": 1,
+   "refs": [
+    {
+     "from": "04_PUZZLES/dragonwar1/053/style.css",
+     "spec": "assets/mirror_axis_divider.png",
+     "expectedAsset": "04_PUZZLES/dragonwar1/053/assets/mirror_axis_divider.png"
+    }
+   ]
+  },
+  "04_PUZZLES/dragonwar1/066/assets": {
+   "count": 1,
+   "refs": [
+    {
+     "from": "04_PUZZLES/dragonwar1/066/style.css",
+     "spec": "assets/canyon_valley.png",
+     "expectedAsset": "04_PUZZLES/dragonwar1/066/assets/canyon_valley.png"
+    }
+   ]
+  },
+  "04_PUZZLES/dragonwar1/068/assets": {
+   "count": 1,
+   "refs": [
+    {
+     "from": "04_PUZZLES/dragonwar1/068/style.css",
+     "spec": "assets/open_logbook.png",
+     "expectedAsset": "04_PUZZLES/dragonwar1/068/assets/open_logbook.png"
+    }
+   ]
+  },
+  "04_PUZZLES/dragonwar1/076/assets": {
+   "count": 1,
+   "refs": [
+    {
+     "from": "04_PUZZLES/dragonwar1/076/style.css",
+     "spec": "assets/sea_waves_watercolor.png",
+     "expectedAsset": "04_PUZZLES/dragonwar1/076/assets/sea_waves_watercolor.png"
+    }
+   ]
+  },
+  "04_PUZZLES/dragonwar1/077/assets": {
+   "count": 1,
+   "refs": [
+    {
+     "from": "04_PUZZLES/dragonwar1/077/style.css",
+     "spec": "assets/sea_waves_watercolor.png",
+     "expectedAsset": "04_PUZZLES/dragonwar1/077/assets/sea_waves_watercolor.png"
+    }
+   ]
+  },
+  "04_PUZZLES/dragonwar1/082/assets": {
+   "count": 1,
+   "refs": [
+    {
+     "from": "04_PUZZLES/dragonwar1/082/style.css",
+     "spec": "assets/ocean_watercolor.jpg",
+     "expectedAsset": "04_PUZZLES/dragonwar1/082/assets/ocean_watercolor.jpg"
+    }
+   ]
+  },
+  "04_PUZZLES/dragonwar1/083/assets": {
+   "count": 1,
+   "refs": [
+    {
+     "from": "04_PUZZLES/dragonwar1/083/style.css",
+     "spec": "assets/stone_tray.png",
+     "expectedAsset": "04_PUZZLES/dragonwar1/083/assets/stone_tray.png"
+    }
+   ]
+  },
+  "04_PUZZLES/dragonwar1/085/assets": {
+   "count": 1,
+   "refs": [
+    {
+     "from": "04_PUZZLES/dragonwar1/085/style.css",
+     "spec": "assets/stone_wall_5x5.jpg",
+     "expectedAsset": "04_PUZZLES/dragonwar1/085/assets/stone_wall_5x5.jpg"
+    }
+   ]
+  },
+  "LEGACY_NEURO/motion/adventure35": {
+   "count": 1,
+   "refs": [
+    {
+     "from": "LEGACY_NEURO/motion/adventure35.css",
+     "spec": "adventure35/river-day.webp",
+     "expectedAsset": "LEGACY_NEURO/motion/adventure35/river-day.webp"
+    }
+   ]
+  },
+  "LEGACY_NEURO/motion/art-polish": {
+   "count": 1,
+   "refs": [
+    {
+     "from": "LEGACY_NEURO/ui/fit.css",
+     "spec": "../motion/art-polish/parchment.webp",
+     "expectedAsset": "LEGACY_NEURO/motion/art-polish/parchment.webp"
+    }
+   ]
+  },
+  "LEGACY_NEURO/motion/logic-revised/binary": {
+   "count": 1,
+   "refs": [
+    {
+     "from": "LEGACY_NEURO/motion/logic-revised/board.css",
+     "spec": "binary/scene.webp",
+     "expectedAsset": "LEGACY_NEURO/motion/logic-revised/binary/scene.webp"
+    }
+   ]
+  },
+  "LEGACY_NEURO/motion/logic-revised/grid": {
+   "count": 1,
+   "refs": [
+    {
+     "from": "LEGACY_NEURO/motion/logic-revised/board.css",
+     "spec": "grid/scene.webp",
+     "expectedAsset": "LEGACY_NEURO/motion/logic-revised/grid/scene.webp"
+    }
+   ]
+  },
+  "LEGACY_NEURO/motion/logic-revised/rid": {
+   "count": 1,
+   "refs": [
+    {
+     "from": "LEGACY_NEURO/motion/logic-revised/board.css",
+     "spec": "rid/scene.webp",
+     "expectedAsset": "LEGACY_NEURO/motion/logic-revised/rid/scene.webp"
+    }
+   ]
+  },
+  "LEGACY_NEURO/motion/logic-revised/sudo": {
+   "count": 1,
+   "refs": [
+    {
+     "from": "LEGACY_NEURO/motion/logic-revised/board.css",
+     "spec": "sudo/scene.webp",
+     "expectedAsset": "LEGACY_NEURO/motion/logic-revised/sudo/scene.webp"
+    }
+   ]
+  },
+  "LEGACY_NEURO/motion/pirate-revised/captain": {
+   "count": 1,
+   "refs": [
+    {
+     "from": "LEGACY_NEURO/motion/sea-painted.css",
+     "spec": "pirate-revised/captain/scene.webp",
+     "expectedAsset": "LEGACY_NEURO/motion/pirate-revised/captain/scene.webp"
+    }
+   ]
+  },
+  "LEGACY_NEURO/motion/pirate-revised/current": {
+   "count": 1,
+   "refs": [
+    {
+     "from": "LEGACY_NEURO/motion/sea-painted.css",
+     "spec": "pirate-revised/current/scene.webp",
+     "expectedAsset": "LEGACY_NEURO/motion/pirate-revised/current/scene.webp"
+    }
+   ]
+  },
+  "LEGACY_NEURO/motion/pirate-revised/hold": {
+   "count": 1,
+   "refs": [
+    {
+     "from": "LEGACY_NEURO/motion/wreck-painted.css",
+     "spec": "pirate-revised/hold/scene.webp",
+     "expectedAsset": "LEGACY_NEURO/motion/pirate-revised/hold/scene.webp"
+    }
+   ]
+  },
+  "LEGACY_NEURO/motion/pirate-revised/lock": {
+   "count": 1,
+   "refs": [
+    {
+     "from": "LEGACY_NEURO/motion/pirate-painted.css",
+     "spec": "pirate-revised/lock/scene.webp",
+     "expectedAsset": "LEGACY_NEURO/motion/pirate-revised/lock/scene.webp"
+    }
+   ]
+  },
+  "LEGACY_NEURO/motion/pirate-revised/reef": {
+   "count": 1,
+   "refs": [
+    {
+     "from": "LEGACY_NEURO/motion/adventure35.css",
+     "spec": "pirate-revised/reef/scene.webp",
+     "expectedAsset": "LEGACY_NEURO/motion/pirate-revised/reef/scene.webp"
+    }
+   ]
+  },
+  "LEGACY_NEURO/motion/pirate-revised/route": {
+   "count": 1,
+   "refs": [
+    {
+     "from": "LEGACY_NEURO/motion/sea-painted.css",
+     "spec": "pirate-revised/route/scene.webp",
+     "expectedAsset": "LEGACY_NEURO/motion/pirate-revised/route/scene.webp"
+    }
+   ]
+  },
+  "LEGACY_NEURO/motion/pirate-revised/temple": {
+   "count": 1,
+   "refs": [
+    {
+     "from": "LEGACY_NEURO/motion/wreck-painted.css",
+     "spec": "pirate-revised/temple/scene.webp",
+     "expectedAsset": "LEGACY_NEURO/motion/pirate-revised/temple/scene.webp"
+    }
+   ]
+  },
+  "LEGACY_NEURO/motion/pirate-revised/throne": {
+   "count": 1,
+   "refs": [
+    {
+     "from": "LEGACY_NEURO/motion/sea-painted.css",
+     "spec": "pirate-revised/throne/scene.webp",
+     "expectedAsset": "LEGACY_NEURO/motion/pirate-revised/throne/scene.webp"
+    }
+   ]
+  },
+  "LEGACY_NEURO/motion/revised/boards-70/aflow": {
+   "count": 1,
+   "refs": [
+    {
+     "from": "LEGACY_NEURO/motion/lab10.css",
+     "spec": "revised/boards-70/aflow/inlet.webp",
+     "expectedAsset": "LEGACY_NEURO/motion/revised/boards-70/aflow/inlet.webp"
+    }
+   ]
+  },
+  "LEGACY_NEURO/motion/revised/boards-70/agiant": {
+   "count": 1,
+   "refs": [
+    {
+     "from": "LEGACY_NEURO/motion/lab10.css",
+     "spec": "revised/boards-70/agiant/scene.webp",
+     "expectedAsset": "LEGACY_NEURO/motion/revised/boards-70/agiant/scene.webp"
+    }
+   ]
+  },
+  "LEGACY_NEURO/motion/revised/boards-70/alayer": {
+   "count": 1,
+   "refs": [
+    {
+     "from": "LEGACY_NEURO/motion/lab10.css",
+     "spec": "revised/boards-70/alayer/sediment.webp",
+     "expectedAsset": "LEGACY_NEURO/motion/revised/boards-70/alayer/sediment.webp"
+    }
+   ]
+  },
+  "LEGACY_NEURO/motion/revised/boards-70/aport": {
+   "count": 1,
+   "refs": [
+    {
+     "from": "LEGACY_NEURO/motion/lab10.css",
+     "spec": "revised/boards-70/aport/boat.webp",
+     "expectedAsset": "LEGACY_NEURO/motion/revised/boards-70/aport/boat.webp"
+    }
+   ]
+  },
+  "LEGACY_NEURO/motion/revised/boards-70/phall": {
+   "count": 1,
+   "refs": [
+    {
+     "from": "LEGACY_NEURO/motion/lab10.css",
+     "spec": "revised/boards-70/phall/bench.webp",
+     "expectedAsset": "LEGACY_NEURO/motion/revised/boards-70/phall/bench.webp"
+    }
+   ]
+  },
+  "LEGACY_NEURO/motion/revised/boards-70/pheart": {
+   "count": 1,
+   "refs": [
+    {
+     "from": "LEGACY_NEURO/motion/lab10.css",
+     "spec": "revised/boards-70/pheart/beam.webp",
+     "expectedAsset": "LEGACY_NEURO/motion/revised/boards-70/pheart/beam.webp"
+    }
+   ]
+  },
+  "LEGACY_NEURO/motion/revised/boards-70/wbone": {
+   "count": 1,
+   "refs": [
+    {
+     "from": "LEGACY_NEURO/motion/lab10.css",
+     "spec": "revised/boards-70/wbone/bone.webp",
+     "expectedAsset": "LEGACY_NEURO/motion/revised/boards-70/wbone/bone.webp"
+    }
+   ]
+  },
+  "LEGACY_NEURO/motion/revised/boards-70/wlog": {
+   "count": 1,
+   "refs": [
+    {
+     "from": "LEGACY_NEURO/motion/lab10.css",
+     "spec": "revised/boards-70/wlog/page.webp",
+     "expectedAsset": "LEGACY_NEURO/motion/revised/boards-70/wlog/page.webp"
+    }
+   ]
+  },
+  "LEGACY_NEURO/motion/revised/clock": {
+   "count": 1,
+   "refs": [
+    {
+     "from": "LEGACY_NEURO/motion/lab10.css",
+     "spec": "revised/clock/scene.webp",
+     "expectedAsset": "LEGACY_NEURO/motion/revised/clock/scene.webp"
+    }
+   ]
+  },
+  "LEGACY_NEURO/motion/revised/garden": {
+   "count": 1,
+   "refs": [
+    {
+     "from": "LEGACY_NEURO/motion/lab10.css",
+     "spec": "revised/garden/scene.webp",
+     "expectedAsset": "LEGACY_NEURO/motion/revised/garden/scene.webp"
+    }
+   ]
+  },
+  "LEGACY_NEURO/motion/revised/herd": {
+   "count": 1,
+   "refs": [
+    {
+     "from": "LEGACY_NEURO/motion/lab10.css",
+     "spec": "revised/herd/scene.webp",
+     "expectedAsset": "LEGACY_NEURO/motion/revised/herd/scene.webp"
+    }
+   ]
+  },
+  "LEGACY_NEURO/motion/revised/lighthouse": {
+   "count": 1,
+   "refs": [
+    {
+     "from": "LEGACY_NEURO/motion/lab10.css",
+     "spec": "revised/lighthouse/scene.webp",
+     "expectedAsset": "LEGACY_NEURO/motion/revised/lighthouse/scene.webp"
+    }
+   ]
+  },
+  "LEGACY_NEURO/motion/revised/mirrors": {
+   "count": 1,
+   "refs": [
+    {
+     "from": "LEGACY_NEURO/motion/lab10.css",
+     "spec": "revised/mirrors/scene.webp",
+     "expectedAsset": "LEGACY_NEURO/motion/revised/mirrors/scene.webp"
+    }
+   ]
+  },
+  "LEGACY_NEURO/motion/revised/rings": {
+   "count": 1,
+   "refs": [
+    {
+     "from": "LEGACY_NEURO/motion/lab10.css",
+     "spec": "revised/rings/scene.webp",
+     "expectedAsset": "LEGACY_NEURO/motion/revised/rings/scene.webp"
+    }
+   ]
+  },
+  "LEGACY_NEURO/motion/revised/roots": {
+   "count": 1,
+   "refs": [
+    {
+     "from": "LEGACY_NEURO/motion/lab10.css",
+     "spec": "revised/roots/scene.webp",
+     "expectedAsset": "LEGACY_NEURO/motion/revised/roots/scene.webp"
+    }
+   ]
+  },
+  "LEGACY_NEURO/motion/revised/shade": {
+   "count": 1,
+   "refs": [
+    {
+     "from": "LEGACY_NEURO/motion/lab10.css",
+     "spec": "revised/shade/scene.webp",
+     "expectedAsset": "LEGACY_NEURO/motion/revised/shade/scene.webp"
+    }
+   ]
+  },
+  "LEGACY_NEURO/treasure/art/story5": {
+   "count": 1,
+   "refs": [
+    {
+     "from": "LEGACY_NEURO/treasure/style.css",
+     "spec": "art/story5/ch7_s3_scene.webp",
+     "expectedAsset": "LEGACY_NEURO/treasure/art/story5/ch7_s3_scene.webp"
+    }
+   ]
+  },
+  "LEGACY_NEURO/ui/designs_art/four_puzzles/pz_pipe": {
+   "count": 1,
+   "refs": [
+    {
+     "from": "LEGACY_NEURO/ui/journey-hub.css",
+     "spec": "designs_art/four_puzzles/pz_pipe/bg_village_hillside.webp",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/four_puzzles/pz_pipe/bg_village_hillside.webp"
+    }
+   ]
+  },
+  "LEGACY_NEURO/ui/designs_art/river_stage1/04_effects": {
+   "count": 1,
+   "refs": [
+    {
+     "from": "LEGACY_NEURO/motion/lab10.css",
+     "spec": "../ui/designs_art/river_stage1/04_effects/fx_danger_bank.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/river_stage1/04_effects/fx_danger_bank.png"
+    }
+   ]
+  },
+  "LEGACY_NEURO/ui/designs_art/work_review/pz_tdig": {
+   "count": 1,
+   "refs": [
+    {
+     "from": "LEGACY_NEURO/motion/correction-art.css",
+     "spec": "../ui/designs_art/work_review/pz_tdig/sand-tile--normal.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/work_review/pz_tdig/sand-tile--normal.png"
+    }
+   ]
+  },
+  "LEGACY_NEURO/ui/designs_art/work_review/pz_xcave": {
+   "count": 1,
+   "refs": [
+    {
+     "from": "LEGACY_NEURO/motion/adventure35.css",
+     "spec": "../ui/designs_art/work_review/pz_xcave/torch-glow--active.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/work_review/pz_xcave/torch-glow--active.png"
+    }
+   ]
+  },
+  "LEGACY_NEURO/ui/designs_art/work_review/pz_ytide": {
+   "count": 1,
+   "refs": [
+    {
+     "from": "LEGACY_NEURO/motion/correction-art.css",
+     "spec": "../ui/designs_art/work_review/pz_ytide/rock--blocked.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/work_review/pz_ytide/rock--blocked.png"
+    }
+   ]
+  },
+  "LEGACY_NEURO/ui/designs_art/work_review/pz_zroute": {
+   "count": 1,
+   "refs": [
+    {
+     "from": "LEGACY_NEURO/motion/correction-art.css",
+     "spec": "../ui/designs_art/work_review/pz_zroute/reef-rock--normal.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/work_review/pz_zroute/reef-rock--normal.png"
+    }
+   ]
+  },
+  "LEGACY_NEURO/ui/designs_art/work_review/pz_zshadow": {
+   "count": 1,
+   "refs": [
+    {
+     "from": "LEGACY_NEURO/motion/correction-art.css",
+     "spec": "../ui/designs_art/work_review/pz_zshadow/trench-tile--normal.png",
+     "expectedAsset": "LEGACY_NEURO/ui/designs_art/work_review/pz_zshadow/trench-tile--normal.png"
+    }
+   ]
+  },
+  "SEVEN_SEAS/07_LAB/seven-seas-host/workshop/B03/09_LAB/B03": {
+   "count": 1,
+   "refs": [
+    {
+     "from": "SEVEN_SEAS/07_LAB/seven-seas-host/workshop/B03/09_LAB/B03/style.css",
+     "spec": "__SEA__",
+     "expectedAsset": "SEVEN_SEAS/07_LAB/seven-seas-host/workshop/B03/09_LAB/B03/__SEA__"
+    }
+   ]
+  }
+ },
+ "stylesheets": {
+  "LEGACY_NEURO/motion/expedition-art.css": 123,
+  "LEGACY_NEURO/motion/lab10.css": 62,
+  "LEGACY_NEURO/motion/sea-painted.css": 15,
+  "LEGACY_NEURO/motion/logic-revised/board.css": 14,
+  "LEGACY_NEURO/motion/adventure35.css": 12,
+  "LEGACY_NEURO/motion/motion.css": 12,
+  "LEGACY_NEURO/motion/pirate-painted.css": 7,
+  "LEGACY_NEURO/motion/correction-art.css": 6,
+  "04_PUZZLES/dragonwar1/054/style.css": 4,
+  "04_PUZZLES/dragonwar1/056/style.css": 4,
+  "LEGACY_NEURO/motion/wreck-painted.css": 4,
+  "04_PUZZLES/dragonwar1/086/style.css": 3,
+  "LEGACY_NEURO/treasure/style.css": 3,
+  "04_PUZZLES/dragonwar1/001/style.css": 2,
+  "04_PUZZLES/dragonwar1/007/style.css": 2,
+  "04_PUZZLES/dragonwar1/063/style.css": 2,
+  "04_PUZZLES/dragonwar1/064/style.css": 2,
+  "04_PUZZLES/dragonwar1/067/style.css": 2,
+  "04_PUZZLES/dragonwar1/078/style.css": 2,
+  "04_PUZZLES/dragonwar1/079/style.css": 2,
+  "04_PUZZLES/dragonwar1/080/style.css": 2,
+  "04_PUZZLES/dragonwar1/081/style.css": 2,
+  "04_PUZZLES/dragonwar1/084/style.css": 2,
+  "LEGACY_NEURO/ui/fullscreen-puzzles.css": 2,
+  "LEGACY_NEURO/ui/journey-hub.css": 2,
+  "04_PUZZLES/dragonwar1/002/style.css": 1,
+  "04_PUZZLES/dragonwar1/008/style.css": 1,
+  "04_PUZZLES/dragonwar1/029/style.css": 1,
+  "04_PUZZLES/dragonwar1/031/style.css": 1,
+  "04_PUZZLES/dragonwar1/047/style.css": 1,
+  "04_PUZZLES/dragonwar1/048/style.css": 1,
+  "04_PUZZLES/dragonwar1/049/style.css": 1,
+  "04_PUZZLES/dragonwar1/051/style.css": 1,
+  "04_PUZZLES/dragonwar1/053/style.css": 1,
+  "04_PUZZLES/dragonwar1/066/style.css": 1,
+  "04_PUZZLES/dragonwar1/068/style.css": 1,
+  "04_PUZZLES/dragonwar1/076/style.css": 1,
+  "04_PUZZLES/dragonwar1/077/style.css": 1,
+  "04_PUZZLES/dragonwar1/082/style.css": 1,
+  "04_PUZZLES/dragonwar1/083/style.css": 1,
+  "04_PUZZLES/dragonwar1/085/style.css": 1,
+  "LEGACY_NEURO/ui/fit.css": 1,
+  "SEVEN_SEAS/07_LAB/seven-seas-host/workshop/B03/09_LAB/B03/style.css": 1
+ }
+}

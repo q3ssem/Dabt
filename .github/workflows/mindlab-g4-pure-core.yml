@@ -1,0 +1,89 @@
+name: MindLab VI G4 PURE CORE total validation
+# R07: CORE VI lifecycle conformance (77 package engines, 40 classics), atomic upgrade from the G3-accepted
+# generation (4909266) and real offline, saves, children, six release gates, performance before/after.
+on:
+  push:
+    branches: [integration/mindlab-vi-g4-pure-core]
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  G3: 4909266506f134e6154cdac053e0738fcea00482
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Identity, units, gates against the G3 build
+        run: |
+          git worktree add --detach /tmp/g3 "$G3"
+          (cd /tmp/g3 && node TITAN/tools/build-rc2.mjs /tmp/g4-before)
+          node TITAN/tools/build-world-offline-manifest.mjs --check
+          node TITAN/tools/build-generation.mjs --check
+          node tools/g1-generation.test.mjs
+          node TITAN/tools/build-rc2.mjs /tmp/g4-after
+          node TITAN/tools/release-gate.mjs /tmp/g4-after --previous /tmp/g4-before
+          python3 - <<'PY'
+          import json,os
+          for t,r in (('G3','/tmp/g3'),('G4','.')):
+            g=json.load(open(r+'/GENERATION_MANIFEST.json'));pre=g['precache']
+            print(t,'boot precache',len(pre),'files',sum(os.path.getsize(os.path.join(r,p)) for p in pre),'bytes; CORE',len([p for p in pre if p.startswith('02_CORE/')]))
+          PY
+  browser:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Install
+        run: |
+          python -m pip install playwright pillow
+          python -m playwright install --with-deps ${{ matrix.browser }}
+          git worktree add --detach /tmp/g3 "$G3"
+      - name: R03 lifecycle — 77 package engines under CORE VI Host
+        run: |
+          python 09_PREVIEW_QA/g4_lifecycle_conformance.py ${{ matrix.browser }} . /tmp/g4-lc-${{ matrix.browser }}.json
+          python -c "import json;d=json.load(open('/tmp/g4-lc-${{ matrix.browser }}.json'));assert d['engines']==77 and d['pass']==77 and all(r['attributedCalls']>0 for r in d['rows']),d['fail']"
+      - name: R03 lifecycle — 40 classics in one page
+        run: |
+          python 09_PREVIEW_QA/g4_classic_lifecycle.py ${{ matrix.browser }} . /tmp/g4-cl-${{ matrix.browser }}.json
+          python -c "import json;d=json.load(open('/tmp/g4-cl-${{ matrix.browser }}.json'));assert d['classics']==40 and d['pass']==40,d['fail']"
+      - name: R04 atomic upgrade G3 -> G4, then real offline
+        run: python 09_PREVIEW_QA/g4_upgrade_offline.py ${{ matrix.browser }} /tmp/g3 . /tmp/g4-upgrade-${{ matrix.browser }}.json
+      - name: R04 fresh install offline lifecycle (G4 alone)
+        run: python 09_PREVIEW_QA/g3_r04c_offline_lifecycle.py ${{ matrix.browser }}
+      - name: R04 saves identical to G3
+        run: |
+          (cd /tmp/g3 && python $GITHUB_WORKSPACE/09_PREVIEW_QA/g3_r03b3_save_equivalence.py ${{ matrix.browser }} /tmp/g3-save.json)
+          python 09_PREVIEW_QA/g3_r03b3_save_equivalence.py ${{ matrix.browser }} /tmp/g4-save.json
+          diff -u /tmp/g3-save.json /tmp/g4-save.json
+      - name: R05 40 classics open and save exactly; retired engines absent; children 26
+        run: |
+          python 09_PREVIEW_QA/g3_r03b2_puzzle_prune.py ${{ matrix.browser }}
+          python -c "import json;r=json.load(open('/tmp/g3r03b2-${{ matrix.browser }}.json'));assert len(r)==40 and all(x['pass'] and x.get('exact') for x in r)"
+          python 09_PREVIEW_QA/g3_r06b_historical_entry.py ${{ matrix.browser }} candidate
+      - name: R07 screenshots (children pixel-identical to G3) and performance before/after
+        run: |
+          python 09_PREVIEW_QA/g3_r06f_screens.py ${{ matrix.browser }} /tmp/g3 g3 /tmp/screens
+          python 09_PREVIEW_QA/g3_r06f_screens.py ${{ matrix.browser }} . g4 /tmp/screens
+          python - <<'PY'
+          from PIL import Image, ImageChops
+          for n in ('1_classic_intro','3_children_hub','4_children_game'):
+            a=Image.open(f'/tmp/screens/g3_${{ matrix.browser }}_{n}.png').convert('RGB');b=Image.open(f'/tmp/screens/g4_${{ matrix.browser }}_{n}.png').convert('RGB')
+            print(n,'identical' if ImageChops.difference(a,b).getbbox() is None else 'DIFFERS')
+          PY
+          python 09_PREVIEW_QA/g3_r06e_perf.py ${{ matrix.browser }} /tmp/g3 g3 /tmp/perf-g3-${{ matrix.browser }}.json
+          python 09_PREVIEW_QA/g3_r06e_perf.py ${{ matrix.browser }} . g4 /tmp/perf-g4-${{ matrix.browser }}.json
