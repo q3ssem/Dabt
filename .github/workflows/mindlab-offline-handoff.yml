@@ -1,0 +1,36 @@
+name: MINDLAB VI source-only offline handoff
+on:
+  push:
+    branches: [handoff/mindlab-vi-g3-r05-offline]
+    paths: ['.github/workflows/mindlab-offline-handoff.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  archive:
+    if: github.ref == 'refs/heads/handoff/mindlab-vi-g3-r05-offline'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 8ded655899fd092cab16836de5405f60114c3578
+          persist-credentials: false
+      - name: Export pinned tracked source without Git credentials
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "8ded655899fd092cab16836de5405f60114c3578"
+          mkdir -p /tmp/mindlab-handoff
+          git archive --format=zip --prefix=MINDLAB_VI_SOURCE/ -o /tmp/mindlab-handoff/MINDLAB_VI_SOURCE_8ded655.zip HEAD
+          git rev-parse HEAD > /tmp/mindlab-handoff/BASE_COMMIT.txt
+          git rev-parse HEAD^{tree} > /tmp/mindlab-handoff/BASE_TREE.txt
+          cd /tmp/mindlab-handoff
+          sha256sum MINDLAB_VI_SOURCE_8ded655.zip > SHA256SUMS.txt
+          ls -lh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MINDLAB_VI_SOURCE_8ded655_OFFLINE_HANDOFF
+          path: /tmp/mindlab-handoff/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
