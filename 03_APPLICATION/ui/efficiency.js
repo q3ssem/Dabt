@@ -48,9 +48,9 @@ export function createMotionSession({request,cancel,now,limit=64}){
  const clear=()=>{epoch++;if(pending!==null)cancel(pending);pending=null;animation?.cancel?.();animation=null;};
  return Object.freeze({
   cancel:clear,
-  transition(node,{reduce=false,back=false,initial=false}={}){
+  transition(node,{reduce=false,back=false,initial=false,constrained=false}={}){
    clear();if(reduce||initial||typeof node?.animate!=='function')return;
-   animation=node.animate([{opacity:.86,transform:'translate3d('+(back?-7:7)+'px,0,0)'},{opacity:1,transform:'none'}],{duration:165,easing:'cubic-bezier(.22,.72,.25,1)'});
+   animation=node.animate(constrained?[{opacity:.94},{opacity:1}]:[{opacity:.90,transform:'translate3d('+(back?-10:10)+'px,0,0)'},{opacity:1,transform:'none'}],{duration:constrained?110:185,easing:'cubic-bezier(.22,.72,.25,1)'});
   },
   measure(kind,start){const token=epoch;if(pending!==null)cancel(pending);pending=request(()=>{pending=null;if(token!==epoch)return;appendBounded(samples,{kind,ms:Math.max(0,now()-start)},limit)})},
   samples:()=>samples.map(x=>({...x})),
@@ -108,4 +108,20 @@ export function createWarmGate({now=()=>Date.now(),ttl=30000,limit=16}={}){
   cancel(){pendingKey=''},
   clear(){pendingKey='';completed.clear()}
  });
+}
+
+
+// R13: independent document catalogs animate only their own chrome, never a board.
+// No navigation interception or delayed click; return and entry motions are interruptible.
+export function createCatalogArrival({reduced=()=>false,constrained=()=>false}={}){
+ let active=null;
+ const cancel=()=>{active?.cancel?.();active=null};
+ return Object.freeze({cancel,enter(node,{back=false}={}){
+  cancel();if(!node?.isConnected||node.hidden||reduced()||typeof node.animate!=='function')return false;
+  const eco=constrained(),offset=back?-8:8;
+  try{
+   const a=node.animate(eco?[{opacity:.94},{opacity:1}]:[{opacity:.90,transform:'translate3d('+offset+'px,0,0)'},{opacity:1,transform:'none'}],{duration:eco?110:185,easing:'cubic-bezier(.22,.72,.25,1)'});
+   active=a;a.onfinish=()=>{if(active===a)active=null};a.oncancel=()=>{if(active===a)active=null};return true;
+  }catch{return false}
+ }});
 }

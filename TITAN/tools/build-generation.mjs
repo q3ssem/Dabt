@@ -54,7 +54,9 @@ if(!BUILD_RE.test(swText))throw Error('sw.js has no BUILD_ID literal');
 const precache=[...new Set([
  'index.html','manifest.webmanifest','04_PUZZLES/PUZZLE_REGISTRY.json','04_PUZZLES/dragonwar1/register.mjs',
  ...shipped.filter(p=>/^(02_CORE|03_APPLICATION)\//.test(p)&&p!==WORLD),
- 'NEUROGENESIS/results.mjs'
+ // R13: the entry HTML and lightweight entry controllers are local from the first boot.
+ ...world.worlds.map(w=>w.entry),
+ 'SEVEN_SEAS/07_LAB/seven-seas-host/lab.js','ATHRAN/regenesis/app.mjs','NEUROGENESIS/results.mjs'
 ])].filter(p=>shippedSet.has(p)).sort();
 
 const fileEntry=p=>{const b=read(p);return {path:p,bytes:b.byteLength,sha256:sha(b)}};

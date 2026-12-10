@@ -111,7 +111,7 @@ function showRoute(){
  for(const [i,b] of [...nav.querySelectorAll('[data-page]')].entries()){if(b.dataset.page===active){b.setAttribute('aria-current','page');index=i}else b.removeAttribute('aria-current')}
  nav.style.setProperty('--liquid-index',String(index));nav.dataset.liquidActive=String(active!=='puzzle');
  screen.focus({preventScroll:true});window.scrollTo(0,page==='puzzle'?0:positions.read(key));
- if(page!=='puzzle'){motion.transition(screen,{reduce:reduceMotion(),back,initial:!prior});motion.measure('route',start);}else if(snapshot){bridge.play(snapshot,screen.querySelector('.cr-stage-name')??screen.querySelector('.cr-liquid-loading'));}
+ if(page!=='puzzle'){motion.transition(screen,{reduce:reduceMotion(),back,initial:!prior&&!document.referrer.startsWith(location.origin+'/'),constrained:motion.slow()});motion.measure('route',start);}else if(snapshot){bridge.play(snapshot,screen.querySelector('.cr-stage-name')??screen.querySelector('.cr-liquid-loading'));}
 }
 scope.listen(window,'popstate',showRoute);
 scope.listen(window,'hashchange',showRoute);
