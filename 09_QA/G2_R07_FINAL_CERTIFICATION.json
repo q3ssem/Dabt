@@ -1,0 +1,106 @@
+{
+  "date": "2026-12-10",
+  "gate": "G2",
+  "batch": "R07_FINAL_CERTIFICATION",
+  "candidateCommit": "40b683c2b10a26c4ef8a0b04bae5a1626e63a092",
+  "candidateTree": "f075dc21e75db317838f52d3feac7196058047c2",
+  "generation": "8e072b271e042420117b55cd0c444cf2bb82c89895dd83c74fb6d03c27f11627",
+  "status": "LAB_CERTIFICATION_CANDIDATE_PENDING_EXCEPTION_APPROVAL",
+  "contract": {
+    "source": "https://docs.google.com/document/d/1i7VWw1gGkPmirLPGriOBjAc4P-wDKECw/edit",
+    "requirement": "G2: full stability; open, solve, reset and close each puzzle, game and stage; rapid switching and exit while loading; 100% matrix with approved exceptions; zero critical JavaScript errors."
+  },
+  "finalRegression": {
+    "releaseGates": "6/6",
+    "nodeTests": "12/12",
+    "generationCases": "22/22",
+    "worldManifest": "fresh",
+    "offline": {
+      "chromium": {
+        "status": "PASS",
+        "pauseFiles": 96,
+        "fullFiles": 3098,
+        "bytes": 267087429,
+        "allFourGroups": true,
+        "entries": 5,
+        "tangram": true,
+        "quotaOverrideBytes": 1073741824
+      },
+      "webkit": {
+        "status": "PASS",
+        "pauseFiles": 192,
+        "fullFiles": 3098,
+        "bytes": 267087429,
+        "allFourGroups": true,
+        "entries": 5,
+        "tangram": true
+      }
+    },
+    "environment": "Local source HTTP, mobile viewport 430x932, browser emulation; service worker full download, pause and resume, server shutdown and offline."
+  },
+  "cumulative": {
+    "hostSyntheticCycles": 200,
+    "libraryLifecycle": {
+      "enginesPerBrowser": 77,
+      "cyclesAcrossBoth": 308
+    },
+    "multiStage": {
+      "stagesPerBrowser": 198,
+      "passesAcrossBoth": 396
+    },
+    "sevenSeas": {
+      "stationsPerBrowser": 21,
+      "passesAcrossBoth": 42
+    },
+    "athran": {
+      "availablePerBrowser": 23,
+      "passesAcrossBoth": 46
+    },
+    "neurogenesis": {
+      "fullRoundPerBrowser": 16,
+      "passesAcrossBoth": 32,
+      "lifecyclePerBrowser": 19
+    },
+    "classic": {
+      "visibleCardsPerBrowser": 40,
+      "roundPassesAcrossBoth": 80,
+      "scope": "Cumulative sample rounds; not every seed or difficulty"
+    },
+    "extendedStress": {
+      "cyclesPerBrowser": 200,
+      "passesAcrossBoth": 400,
+      "earlyExitAttempts": 80,
+      "criticalErrorsObserved": 0
+    }
+  },
+  "exceptionsPendingOwnerApproval": [
+    {
+      "id": "G2-E01",
+      "scope": "64 public library engines outside the 13 multistage families",
+      "evidence": "First accessible stage, bounded gameplay touch, open/close/reopen on both engines; complete solution/reset for every one not demonstrated in G2 evidence."
+    },
+    {
+      "id": "G2-E02",
+      "scope": "NG12, NG02, NG20",
+      "evidence": "Lifecycle/background-return coverage; not included in the 16 primary full-round tests."
+    },
+    {
+      "id": "G2-E03",
+      "scope": "8 hidden library items, one held Athran registry station, daily-only Classic route",
+      "evidence": "Preserve visibility and hold policy; not counted in public matrix. Daily-only Classic distinct route not part of 40-card full-round audit."
+    },
+    {
+      "id": "G2-E04",
+      "scope": "Physical iPhone, all seeds/difficulties, hours-long soak and WebKit heap",
+      "evidence": "Not established by lab tests; no assertion of zero memory leaks or universal performance."
+    }
+  ],
+  "preview": {
+    "id": "dpl_HYPTwRadZ7ZG1ZAmHrFXnRnXqoi2",
+    "url": "https://mindlab-vi-owner-preview-aac2acbf8-q3ssem-3208.vercel.app/",
+    "status": "READY",
+    "target": "Preview only",
+    "originWarning": "Preview origin differs from G1 R14; prior cached files and saves do not automatically transfer."
+  },
+  "decision": "G2 remains OPEN until owner explicitly approves documented exceptions or further evidence closes them; G3-G8 HOLD; artistic integration HOLD until G5; Project Infinity HOLD. No main or production modification."
+}
