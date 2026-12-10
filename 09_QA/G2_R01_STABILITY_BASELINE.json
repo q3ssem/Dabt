@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-10",
+  "base": "9130373dd3459a556fad039ede63831e17e12fa2",
+  "g1": {
+    "status": "OWNER_ACCEPTED",
+    "ownerDecision": "تم ننتقل لg2",
+    "referencePreview": "https://mindlab-vi-owner-preview-d480i5o2m-q3ssem-3208.vercel.app/",
+    "qualification": "Owner authorized progression from R14; no additional physical benchmark or formal N-1/N-2 same-origin matrix asserted by this report."
+  },
+  "g2": {
+    "status": "OPEN",
+    "scope": "Full stability: open, solve, reset and close all puzzles, games and stages; rapid switching; leave while loading; approved exceptions; zero critical JS errors",
+    "source": "https://docs.google.com/document/d/1i7VWw1gGkPmirLPGriOBjAc4P-wDKECw/edit",
+    "inventory": {
+      "publicLibrary": 77,
+      "hiddenLibrary": 8,
+      "stageFamilies": 13,
+      "stages": 198,
+      "classicCards": 40,
+      "classicStandalone": 41,
+      "classicDailyOnly": 1,
+      "neurogenesis": 16,
+      "sevenSeas": 21,
+      "athranRegistry": 24,
+      "athranRule": "respect HOLD and locks; registry count is not visible playable count"
+    },
+    "baseline": {
+      "filesPassed": 6,
+      "filesFailed": 0,
+      "stagePolicyChecks": 1214
+    },
+    "newHostRaceTests": {
+      "casesPassed": 4,
+      "casesFailed": 0,
+      "openCloseCycles": 100,
+      "interruptedLoaderRaces": 50,
+      "interruptedMountRaces": 50,
+      "cleanupFaultRecovery": "PASS",
+      "scope": "Actual Host and Scope with synthetic drivers and EventTarget. Counts owned resources, not browser heap or full real-engine tests."
+    },
+    "pending": "Full real-engine solve/reset/close and stage matrix, browser rapid-switch/leave tests, physical device and approved exceptions."
+  },
+  "g3ThroughG8": "HOLD",
+  "projectInfinity": "HOLD",
+  "artIntegration": "HOLD UNTIL G5",
+  "main": "unchanged",
+  "runtime": "unchanged",
+  "deployment": "none; evidence-only branch"
+}
