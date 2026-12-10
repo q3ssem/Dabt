@@ -1,0 +1,141 @@
+name: MindLab VI G3 R03B3 D2 verified promotion
+on:
+  push:
+    branches: [integration/mindlab-vi-g3-r03b3]
+    paths:
+      - '.github/workflows/mindlab-g3-r03b3-promote.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    if: github.ref == 'refs/heads/integration/mindlab-vi-g3-r03b3'
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build unchanged baseline
+        run: node TITAN/tools/build-rc2.mjs /tmp/g3-before
+      - name: Apply tested isolation and bounded atlas deletion
+        run: |
+          python 09_PREVIEW_QA/g3_r03b3_candidate_a.py --apply
+          python 09_PREVIEW_QA/g3_r03b3_candidate_b.py
+          python 09_PREVIEW_QA/g3_r03b3_candidate_cd.py
+          git add -N LEGACY_NEURO/treasure/save-compat.js
+          python 09_PREVIEW_QA/g3_r03b3_candidate_d2.py
+          node TITAN/tools/build-world-offline-manifest.mjs
+          node TITAN/tools/build-generation.mjs
+          node TITAN/tools/build-world-offline-manifest.mjs --check
+          node TITAN/tools/build-generation.mjs --check
+          node tools/g1-generation.test.mjs
+          git diff HEAD --check
+          git diff HEAD --binary > /tmp/r03b3-verified.patch
+      - name: Build and verify all release gates against previous build
+        run: |
+          node TITAN/tools/build-rc2.mjs /tmp/g3-after
+          node TITAN/tools/release-gate.mjs /tmp/g3-after --previous /tmp/g3-before
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verified-candidate
+          path: |
+            /tmp/r03b3-verified.patch
+            /tmp/g3-r03b3-d2.json
+            /tmp/g3-after.release-gate.json
+          if-no-files-found: error
+  browser:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: verified-candidate
+          path: /tmp/verified
+      - name: Install browser and capture baseline
+        run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps ${{ matrix.browser }}
+          python 09_PREVIEW_QA/g3_r03b3_save_equivalence.py ${{ matrix.browser }} /tmp/baseline-save.json
+      - name: Apply exact build-tested patch
+        run: |
+          git apply --check /tmp/verified/r03b3-verified.patch
+          git apply /tmp/verified/r03b3-verified.patch
+          git add -N LEGACY_NEURO/treasure/save-compat.js
+          node TITAN/tools/build-world-offline-manifest.mjs --check
+          node TITAN/tools/build-generation.mjs --check
+      - name: Verify save equivalence and classic acceptance
+        run: |
+          python 09_PREVIEW_QA/g3_r03b3_save_equivalence.py ${{ matrix.browser }} /tmp/candidate-save.json
+          diff -u /tmp/baseline-save.json /tmp/candidate-save.json
+          python 09_PREVIEW_QA/g3_r03b2_puzzle_prune.py ${{ matrix.browser }}
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          r=json.loads(Path('/tmp/g3r03b2-${{ matrix.browser }}.json').read_text())
+          assert len(r)==40 and all(x['pass'] and x.get('exact') for x in r),r
+          PY
+      - name: Full offline library acceptance
+        run: python 09_PREVIEW_QA/g2_r07_final_offline.py ${{ matrix.browser }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verified-${{ matrix.browser }}
+          path: |
+            /tmp/baseline-save.json
+            /tmp/candidate-save.json
+            /tmp/g3r03b2-${{ matrix.browser }}.json
+            /tmp/g3r03b2-registry-${{ matrix.browser }}.json
+            /tmp/g2final-offline-${{ matrix.browser }}.json
+          if-no-files-found: error
+  promote:
+    needs: [build, browser]
+    if: github.ref == 'refs/heads/integration/mindlab-vi-g3-r03b3'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: verified-candidate
+          path: /tmp/verified
+      - name: Commit tested patch only to experimental branch
+        env:
+          TARGET: integration/mindlab-vi-g3-r03b3
+          EXPECTED_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = "refs/heads/$TARGET"
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          git fetch origin "$TARGET"
+          test "$(git rev-parse FETCH_HEAD)" = "$EXPECTED_SHA"
+          git apply --check /tmp/verified/r03b3-verified.patch
+          git apply --index /tmp/verified/r03b3-verified.patch
+          python - <<'PY'
+          import subprocess
+          paths=set(subprocess.check_output(['git','diff','--cached','--name-only'],text=True).splitlines())
+          expected={'LEGACY_NEURO/engine-core.js','LEGACY_NEURO/legacy/art.js','LEGACY_NEURO/treasure/save-compat.js','NEUROGENESIS/classic-capsule.html','03_APPLICATION/content/WORLD_OFFLINE_MANIFEST.json','GENERATION_MANIFEST.json','sw.js'}
+          expected|={f'LEGACY_NEURO/watercolor/art/pack-puzzle-{f}-{i}.webp' for f in ('craft','worlds') for i in range(4)}
+          assert paths==expected,(paths,expected)
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "refactor(g3): promote verified R03B3 story isolation and eight retired atlas deletions"
+          git push origin "HEAD:refs/heads/$TARGET"
+          git rev-parse HEAD
