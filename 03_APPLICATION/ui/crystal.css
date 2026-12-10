@@ -190,7 +190,7 @@ html[data-contrast=high] .cr-puzzle-card :is(.cr-icon,.cr-card-state),html[data-
 .cr-catalog-group{margin-block:18px}.cr-catalog-group h3{display:flex;justify-content:space-between;align-items:center;font-size:calc(16px * var(--ml-text-scale,1));margin:0 0 8px;color:inherit}.cr-puzzle-grid[data-section=stage_movement] .cr-puzzle-icon{color:var(--cr-sea)}.cr-puzzle-grid[data-section=stage_engineering] .cr-puzzle-icon{color:var(--cr-brain)}.cr-puzzle-grid[data-section=stage_spatial] .cr-puzzle-icon{color:var(--cr-progress)}
 
 /* CRYSTAL R02.4 — stage lobby and low-cost navigation motion. */
-.cr-preparing{position:absolute!important;visibility:hidden!important;pointer-events:none!important;inset-inline-start:0;inset-block-start:56px;z-index:-1;}
+.cr-preparing{position:absolute!important;visibility:hidden!important;pointer-events:none!important;inset-inline-start:0;inset-block-start:56px;z-index:-1;opacity:0!important;}
 .cr-stage-gate{box-sizing:border-box;max-width:430px;margin:0 auto;padding:24px 18px max(24px,env(safe-area-inset-bottom));color:#292621;display:grid;gap:12px;}
 .cr-stage-gate[hidden],.runtime-bar button[hidden]{display:none!important}
 .cr-stage-gate h1{font-size:clamp(23px,6vw,30px);margin:0;line-height:1.35}.cr-stage-name,.cr-stage-meta,.cr-stage-legend,.cr-stage-status{margin:0;color:#62584b;font-size:14px}.cr-stage-status:empty{display:none}.cr-stage-status{color:#8d3930}
