@@ -1,0 +1,142 @@
+name: MindLab VI G3 R06B historical startup purification
+on:
+  push:
+    branches: [integration/mindlab-vi-g3-r06b]
+    paths: ['.github/workflows/mindlab-g3-r06b.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build baseline and candidate
+        run: |
+          node TITAN/tools/build-rc2.mjs /tmp/r06b-before
+          python 09_PREVIEW_QA/g3_r06b_classic_isolation.py
+          node TITAN/tools/build-world-offline-manifest.mjs
+          node TITAN/tools/build-generation.mjs
+          node TITAN/tools/build-world-offline-manifest.mjs --check
+          node TITAN/tools/build-generation.mjs --check
+          node tools/g1-generation.test.mjs
+          git diff HEAD --check
+          git diff HEAD --binary > /tmp/r06b.patch
+          node TITAN/tools/build-rc2.mjs /tmp/r06b-after
+          node TITAN/tools/release-gate.mjs /tmp/r06b-after --previous /tmp/r06b-before
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r06b-candidate
+          path: |
+            /tmp/r06b.patch
+            /tmp/r06b-change.json
+            /tmp/r06b-after.release-gate.json
+          if-no-files-found: error
+  browser:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: r06b-candidate
+          path: /tmp/r06b
+      - name: Install and measure untouched historical path
+        run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps ${{ matrix.browser }}
+          python 09_PREVIEW_QA/g3_r06b_historical_entry.py ${{ matrix.browser }} baseline
+          python 09_PREVIEW_QA/g3_r03b3_save_equivalence.py ${{ matrix.browser }} /tmp/baseline-save.json
+      - name: Apply exact patch and verify manifests
+        run: |
+          git apply --check /tmp/r06b/r06b.patch
+          git apply /tmp/r06b/r06b.patch
+          node TITAN/tools/build-world-offline-manifest.mjs --check
+          node TITAN/tools/build-generation.mjs --check
+      - name: Historical and child routes plus classic acceptance
+        run: |
+          python 09_PREVIEW_QA/g3_r06b_historical_entry.py ${{ matrix.browser }} candidate
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          b=json.loads(Path('/tmp/r06b-${{ matrix.browser }}-baseline.json').read_text())
+          a=json.loads(Path('/tmp/r06b-${{ matrix.browser }}-candidate.json').read_text())
+          for g in ('dual','cards','dx_balance'):
+            assert b['games'][g]['title']==a['games'][g]['title']
+            assert b['games'][g]['score']==a['games'][g]['score']
+            assert len(b['games'][g]['storyRequests'])>0
+            assert not a['games'][g]['storyRequests']
+          for g in ('child-a','child-b'):
+            assert b['games'][g]==a['games'][g]
+          print('R06B_COMPARE',json.dumps({'baseline':b,'candidate':a},ensure_ascii=False))
+          PY
+          python 09_PREVIEW_QA/g3_r03b3_save_equivalence.py ${{ matrix.browser }} /tmp/candidate-save.json
+          diff -u /tmp/baseline-save.json /tmp/candidate-save.json
+          python 09_PREVIEW_QA/g3_r03b2_puzzle_prune.py ${{ matrix.browser }}
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          r=json.loads(Path('/tmp/g3r03b2-${{ matrix.browser }}.json').read_text())
+          assert len(r)==40 and all(x['pass'] and x.get('exact') for x in r)
+          PY
+          python 09_PREVIEW_QA/g3_r04c_offline_lifecycle.py ${{ matrix.browser }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r06b-${{ matrix.browser }}
+          path: |
+            /tmp/r06b-*.json
+            /tmp/*-save.json
+            /tmp/g3r03b2-*.json
+            /tmp/g3-r04c-*.json
+          if-no-files-found: warn
+  promote:
+    needs: [build,browser]
+    if: github.ref == 'refs/heads/integration/mindlab-vi-g3-r06b'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: r06b-candidate
+          path: /tmp/r06b
+      - name: Promote exact validated candidate only
+        env:
+          TARGET: integration/mindlab-vi-g3-r06b
+          EXPECTED_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = "refs/heads/$TARGET"
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          git fetch origin "$TARGET"
+          test "$(git rev-parse FETCH_HEAD)" = "$EXPECTED_SHA"
+          git apply --check /tmp/r06b/r06b.patch
+          git apply --index /tmp/r06b/r06b.patch
+          python - <<'PY'
+          import subprocess
+          paths=set(subprocess.check_output(['git','diff','--cached','--name-only'],text=True).splitlines())
+          assert paths=={'LEGACY_NEURO/ui/app.js','03_APPLICATION/content/WORLD_OFFLINE_MANIFEST.json','GENERATION_MANIFEST.json','sw.js'},paths
+          assert not subprocess.check_output(['git','diff','--cached','--diff-filter=D','--name-only'])
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "refactor(g3): bypass retired story layers for verified classic startup"
+          git push origin "HEAD:refs/heads/$TARGET"
+          git rev-parse HEAD
