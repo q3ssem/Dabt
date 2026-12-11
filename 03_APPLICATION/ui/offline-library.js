@@ -9,6 +9,15 @@ const mb=n=>(n/1e6).toFixed(1)+' MB';
 const LTR=v=>({ltr:String(v)});
 function measure(el,parts){const doc=el.ownerDocument;el.replaceChildren(...parts.map(p=>{if(typeof p==='string')return p;const b=doc.createElement('bdi');b.dir='ltr';b.textContent=p.ltr;return b}))}
 const iso=t=>'\u2066'+t+'\u2069';
+/* G5 · W03.08: while the device is offline no download action is offered; a calm offline cloud and a
+   non-actionable notice take its place, and the action returns by itself when the connection does. */
+const OFFLINE_CLOUD=new URL('./art/g5/W03_STATE_OFFLINE_CLOUD.webp',import.meta.url).href;
+function offlineNote(doc,win,onChange){
+ const n=doc.createElement('p');n.className='g5-offline-note';n.setAttribute('role','status');n.dataset.offlineNote='1';
+ const i=doc.createElement('img');i.src=OFFLINE_CLOUD;i.alt='';i.width=40;i.height=40;n.append(i,doc.createTextNode('لا يوجد اتصال الآن. يتاح التنزيل عند عودة الاتصال، والملفات المنزّلة تبقى متاحة.'));
+ const sync=()=>{if(!n.isConnected&&n.dataset.mounted){win.removeEventListener('online',sync);win.removeEventListener('offline',sync);return}n.hidden=win.navigator.onLine!==false;onChange()};
+ win.addEventListener('online',sync);win.addEventListener('offline',sync);win.queueMicrotask(()=>{n.dataset.mounted='1';sync()});n.hidden=win.navigator.onLine!==false;return n;
+}
 export function storageEnough(estimate,remaining){
  if(!Number.isFinite(estimate?.quota)||!Number.isFinite(estimate?.usage))return null;
  return estimate.quota-estimate.usage>=Math.max(0,remaining)+8*MiB;
@@ -135,8 +144,9 @@ function mountFullDownload({doc,win,ui}){
  const scan=ui.button({label:'فحص الملفات',variant:'quiet',onPress:()=>ctrl.scan()});
  const start=ui.button({label:'تنزيل / استكمال التطبيق بالكامل',onPress:()=>ctrl.start()});
  const stop=ui.button({label:'إيقاف بعد الدفعة الحالية',variant:'quiet',onPress:()=>ctrl.pause()});
- panel.append(h,ui.status({text:'يمكنك مغادرة مركز التحميل. يستمر التنزيل في التطبيق المفتوح ويُستكمل عند العودة إذا علّقه النظام.'}),progress,meter,status,ui.toolbar([scan,start,stop],'إدارة تنزيل التطبيق بالكامل'));
- const paint=({state,running,desired,reading,notice})=>{const pct=offlinePercent(state);if(state)measure(meter,[LTR(mb(state.readyBytes)),' من ',LTR(mb(state.totalBytes)),' · ',LTR(state.readyFiles+' / '+state.totalFiles),' ملف · ',LTR(pct+'%')]);else meter.textContent='بانتظار الفحص…';progress.setAttribute('aria-valuenow',String(pct));progress.firstElementChild.style.inlineSize=pct+'%';status.textContent=notice;scan.disabled=running||reading;start.disabled=running||reading||desired||!!state?.complete;stop.disabled=!desired;};
+ const offline=offlineNote(doc,win,()=>{if(panel.isConnected&&lastPaint)paint(lastPaint)});
+ panel.append(h,offline,ui.status({text:'يمكنك مغادرة مركز التحميل. يستمر التنزيل في التطبيق المفتوح ويُستكمل عند العودة إذا علّقه النظام.'}),progress,meter,status,ui.toolbar([scan,start,stop],'إدارة تنزيل التطبيق بالكامل'));
+ const paint=args=>{const {state,running,desired,reading,notice}=args;lastPaint=args;const pct=offlinePercent(state);if(state)measure(meter,[LTR(mb(state.readyBytes)),' من ',LTR(mb(state.totalBytes)),' · ',LTR(state.readyFiles+' / '+state.totalFiles),' ملف · ',LTR(pct+'%')]);else meter.textContent='بانتظار الفحص…';progress.setAttribute('aria-valuenow',String(pct));progress.firstElementChild.style.inlineSize=pct+'%';status.textContent=notice;scan.disabled=running||reading;start.disabled=running||reading||desired||!!state?.complete||win.navigator.onLine===false;stop.disabled=!desired;};let lastPaint=null;
  win.queueMicrotask(()=>{if(panel.isConnected)ctrl.attach(panel,paint)});
  return panel;
 }
@@ -155,7 +165,7 @@ export function mountOfflineLibrary({doc,win,ui,group='library'}){
  const scan=ui.button({label:'فحص الملفات',variant:'quiet',onPress:()=>refresh()});
  const start=ui.button({label:'تنزيل / استكمال '+label,disabled:group!=='full',onPress:()=>download()});
  const stop=ui.button({label:'إيقاف بعد الدفعة الحالية',variant:'quiet',disabled:true,onPress:()=>{paused=true;status.textContent='جارٍ إيقاف التنزيل بعد انتهاء الدفعة الحالية…';stop.disabled=true;}});
- function setControls(){scan.disabled=running;start.disabled=running||(!state&&group!=='full')||!!state?.complete;stop.disabled=!running||paused;}
+ function setControls(){scan.disabled=running;start.disabled=running||(!state&&group!=='full')||!!state?.complete||win.navigator.onLine===false;stop.disabled=!running||paused;}
  function render(s){state=s;const pct=offlinePercent(s);measure(meter,[LTR(mb(s.readyBytes)),' من ',LTR(mb(s.totalBytes)),' · ',LTR(s.readyFiles+' / '+s.totalFiles),' ملف · ',LTR(pct+'%')]);progress.setAttribute('aria-valuenow',String(pct));progress.firstElementChild.style.inlineSize=pct+'%';setControls();}
  async function refresh(){
   if(running)return;
@@ -194,7 +204,7 @@ export function mountOfflineLibrary({doc,win,ui,group='library'}){
   }catch(error){status.textContent=explain(error.message,'انقطع التنزيل.')+' أعد الفحص ثم استكمل؛ الملفات السليمة محفوظة.';}
   finally{running=false;paused=false;setControls()}
  }
- panel.append(h,description,progress,meter,status,ui.toolbar([scan,start,stop],'إدارة تنزيل '+label));
+ panel.append(h,description,progress,meter,status,offlineNote(doc,win,()=>{if(panel.isConnected)setControls()}),ui.toolbar([scan,start,stop],'إدارة تنزيل '+label));
  if(group==='full'){const note=ui.status({text:'على الآيفون: أضف التطبيق إلى الشاشة الرئيسية من Safari ثم افتحه من الأيقونة وأكمل التنزيل داخل التطبيق. قد يحذف النظام التخزين عند ضغط المساحة.'});panel.append(note);}
  return panel;
 }

@@ -1,0 +1,82 @@
+/* MINDLAB VI — G5 LIQUID EXPERIENCE (MASTER DESIGN SYSTEM R05 · W01 R03 · W02–W05).
+   Approved art only, assembled at runtime; live Arabic RTL text; opacity/transform motion 180–240 ms on
+   cubic-bezier(.22,1,.36,1); crossfade only under reduced motion; no background video, no continuous blur. */
+:root{--g5-ivory:#F7F1E3;--g5-ink:#3A2A1A;--g5-ink-2:#5C4A36;--g5-gold:#D6B87A;--g5-gold-line:#9E7C44;--g5-ease:cubic-bezier(.22,1,.36,1)}
+html{background:var(--g5-ivory)}
+/* Watercolor page layer (fixed, behind content; never the full composition). */
+body.cr-shell:not(.playing-puzzle){background:transparent}
+body.cr-shell:not(.playing-puzzle)::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background:var(--g5-ivory) url(art/g5/W01_PURE_BACKGROUND_R03.webp) center top/cover no-repeat}
+body.cr-shell:not(.playing-puzzle):has(#screen:is([data-cr-page=library],[data-cr-page=section]))::before{background-image:url(art/g5/W03_LIBRARY_CLEAN_BACKGROUND.webp)}
+html[data-contrast=high] body.cr-shell::before{background-image:none!important}
+
+/* W01 — home: transparent cognitive symbol above three live RTL pills. */
+.g5-home{display:grid;justify-items:center;text-align:center;gap:10px;padding-block:4px 6px}
+.g5-hero-symbol{inline-size:min(248px,62vw);block-size:auto;aspect-ratio:1;user-select:none;-webkit-user-drag:none}
+.g5-home .g5-title{margin:0;color:var(--g5-ink);font-size:calc(26px * var(--ml-text-scale,1));line-height:1.3}
+.g5-home .g5-lede{margin:0 0 4px;color:var(--g5-ink-2);font-size:calc(15px * var(--ml-text-scale,1))}
+.g5-pills{display:grid;gap:6px;inline-size:100%;justify-items:center}
+.g5-pill{inline-size:min(100%,330px);aspect-ratio:900/185;min-block-size:48px;display:flex;align-items:center;justify-content:center;padding:0 30px;border:0;border-radius:999px;background:url(art/g5/W01_UI_PILL_BUTTON_NORMAL.webp) center/100% 100% no-repeat;color:var(--g5-ink);font:inherit;font-weight:700;font-size:calc(17px * var(--ml-text-scale,1));line-height:1.2;touch-action:manipulation;cursor:pointer;transition:transform 180ms var(--g5-ease),opacity 180ms var(--g5-ease)}
+.g5-pill[data-selected=true]{background-image:url(art/g5/W01_UI_PILL_BUTTON_SELECTED.webp)}
+.g5-pill:active{background-image:url(art/g5/W01_UI_PILL_BUTTON_PRESSED.webp);transform:scale(.96)}
+.g5-pill:disabled{background-image:url(art/g5/W01_UI_PILL_BUTTON_DISABLED.webp);color:#8b7e6b;cursor:default}
+.g5-pill:focus-visible,.g5-world:focus-visible{outline:3px solid var(--g5-gold-line);outline-offset:3px}
+
+/* W02 — atlas of worlds: illustration + emblem + live title and registry counts. */
+.g5-atlas-head{margin:22px 0 10px;color:var(--g5-ink);font-size:calc(19px * var(--ml-text-scale,1))}
+.g5-atlas{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.g5-world{position:relative;display:grid;align-content:start;gap:6px;min-inline-size:0;padding:8px 8px 12px;border:1px solid rgba(158,124,68,.28);border-radius:18px;background:rgba(247,241,227,.78);color:var(--g5-ink);font:inherit;text-align:start;touch-action:manipulation;cursor:pointer;transition:transform 200ms var(--g5-ease)}
+.g5-world:first-child{grid-column:1/-1}
+.g5-world:active{transform:scale(.97)}
+.g5-world-illus{inline-size:100%;block-size:auto;aspect-ratio:600/338;user-select:none;-webkit-user-drag:none}
+.g5-world-emblem{position:absolute;inset-block-start:6px;inset-inline-start:6px;inline-size:44px;block-size:44px;border-radius:50%;background:rgba(247,241,227,.9) url(art/g5/W02_PROGRESS_RING_BASE.webp) center/100% 100% no-repeat;display:grid;place-items:center}
+.g5-world-emblem img{inline-size:32px;block-size:32px}
+.g5-world-copy{display:grid;gap:2px;padding-inline:4px}
+.g5-world-copy strong{font-size:calc(16px * var(--ml-text-scale,1));line-height:1.3}
+.g5-world-copy small{color:var(--g5-ink-2);font-size:calc(13px * var(--ml-text-scale,1))}
+.g5-world[data-held=true] .g5-world-copy small::after{content:''}
+
+/* W03 — library: state seals instead of text-only markers. (The W03 search-bar art is not used: its
+   drawn bar is a thin band inside a tall transparent canvas and cannot carry a 48 CSS px field unscaled.) */
+.g5-state{inline-size:28px;block-size:28px;flex:none}
+.cr-card-state:has(.g5-state)>svg{display:none}
+
+/* W03.08 — offline: no active download action; calm offline cloud with a non-actionable notice. */
+.g5-offline-note{display:flex;align-items:center;gap:10px;margin:8px 0;padding:10px 12px;border-radius:14px;background:rgba(247,241,227,.9);border:1px solid rgba(158,124,68,.3);color:var(--g5-ink-2)}
+.g5-offline-note[hidden]{display:none}
+.g5-offline-note img{inline-size:40px;block-size:40px;flex:none}
+
+/* W04 — stage path medallions: shape + icon + numeral + ring for every state (never color alone). */
+#screen .cr-stage-gate .cr-stage-tile{max-width:64px;border:0!important;border-radius:50%;background:center/100% 100% no-repeat url(art/g5/W04_NODE_AVAILABLE.webp);color:var(--g5-ink);text-shadow:0 0 3px #fffaf0,0 0 6px #fffaf0;opacity:1}
+#screen .cr-stage-gate .cr-stage-tile::after{content:none!important}
+#screen .cr-stage-gate .cr-stage-tile[data-resume=true]{outline:0}
+#screen .cr-stage-gate .cr-stage-tile[data-g5-progress=true]{background-image:url(art/g5/W04_NODE_IN_PROGRESS.webp)}
+#screen .cr-stage-gate .cr-stage-tile[data-state=done]{background-image:url(art/g5/W04_STATE_COMPLETED.webp);color:transparent;text-shadow:none}
+#screen .cr-stage-gate .cr-stage-tile:disabled{background-image:url(art/g5/W04_STATE_LOCKED.webp);color:transparent;text-shadow:none;border-style:none;opacity:1}
+#screen .cr-stage-gate .cr-stage-tile:not(:disabled):is(:active,:focus-visible){background-image:url(art/g5/W04_NODE_SELECTED.webp);color:#fffaf0;text-shadow:0 0 4px #1f4d2e,0 0 8px #1f4d2e;outline:0;transform:scale(1.04)}
+#screen .cr-stage-gate .cr-stage-tile:is([data-state=done],:disabled)::before{content:attr(data-num);position:absolute;inset-block-end:-18px;inset-inline:0;text-align:center;font-size:calc(12px * var(--ml-text-scale,1));font-weight:700;color:var(--g5-ink-2);text-shadow:none}
+#screen .cr-stage-gate .cr-stage-grid{row-gap:22px}
+.g5-stage-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;margin:14px 0 0;color:var(--g5-ink-2);font-size:calc(13px * var(--ml-text-scale,1))}
+.g5-stage-legend span{display:inline-flex;align-items:center;gap:4px}
+.g5-stage-legend img{inline-size:22px;block-size:22px}
+.g5-resume{display:flex;align-items:center;justify-content:center;gap:8px;margin:16px auto 0;inline-size:min(100%,320px);min-block-size:56px;border:0;background:url(art/g5/W01_UI_PILL_BUTTON_SELECTED.webp) center/100% 100% no-repeat;color:var(--g5-ink);font:inherit;font-weight:700;font-size:calc(16px * var(--ml-text-scale,1));cursor:pointer;touch-action:manipulation;transition:transform 180ms var(--g5-ease)}
+.g5-resume img{inline-size:34px;block-size:34px}
+.g5-resume:active{transform:scale(.96)}
+.g5-resume:focus-visible{outline:3px solid var(--g5-gold-line);outline-offset:3px}
+
+/* W05 — immersive play shell: edge-to-edge ambient wash (the approved washes carry a thin paper margin,
+   scaled past the viewport edge instead of edited), concise RTL bar with approved control art. */
+.playing-puzzle #screen{background:var(--g5-ivory) center/108% 104% no-repeat url(art/g5/W05_BG_IVORY_PARCHMENT.webp)}
+.playing-puzzle #screen[data-g5-ambient=W05_BG_TEAL_WATER_WASH]{background-image:url(art/g5/W05_BG_TEAL_WATER_WASH.webp)}
+.playing-puzzle #screen[data-g5-ambient=W05_BG_SAGE_MIST]{background-image:url(art/g5/W05_BG_SAGE_MIST.webp)}
+.playing-puzzle #screen[data-g5-ambient=W05_BG_CRYSTAL_CREAM]{background-image:url(art/g5/W05_BG_CRYSTAL_CREAM.webp)}
+.playing-puzzle .runtime-bar{background:rgba(247,241,227,.86)}
+.runtime-bar>button{display:inline-flex;align-items:center;gap:4px;min-block-size:48px}
+.runtime-bar>button:first-child::before,.runtime-bar>.runtime-stages-back::before,.runtime-bar>.runtime-sound::before{content:'';inline-size:30px;block-size:30px;flex:none;background:center/contain no-repeat}
+.runtime-bar>button:first-child::before{background-image:url(art/g5/W02_NAV_BACK_ARROW_RTL.webp)}
+/* the stage-selector coin sits at the left of its 144 px canvas: show only the coin */
+.runtime-bar>.runtime-stages-back::before{background-size:auto 100%;background-position:0 50%;background-image:url(art/g5/W05_CTRL_STAGE_SELECTOR.webp);inline-size:28px}
+.runtime-bar>.runtime-sound[aria-pressed=true]::before{background-image:url(art/g5/W01_ICON_SOUND_ON.webp)}
+.runtime-bar>.runtime-sound[aria-pressed=false]::before{background-image:url(art/g5/W01_ICON_SOUND_OFF.webp)}
+
+@media (prefers-reduced-motion:reduce){.g5-pill,.g5-world,.g5-resume,#screen .cr-stage-gate .cr-stage-tile{transition:opacity 150ms linear!important;transform:none!important}}
+html[data-motion=reduce] :is(.g5-pill,.g5-world,.g5-resume){transition:opacity 150ms linear!important;transform:none!important}

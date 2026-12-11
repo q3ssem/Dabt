@@ -3,7 +3,7 @@
 // so the generation identity always describes exactly what ships.
 import {readdirSync,statSync} from 'node:fs';
 import {join} from 'node:path';
-export const ALLOW=['index.html','sw.js','GENERATION_MANIFEST.json','manifest.webmanifest','preview-manifest.json','vercel.json','02_CORE/','03_APPLICATION/','04_PUZZLES/','NEUROGENESIS/','LEGACY_NEURO/','SEVEN_SEAS/','ATHRAN/','ATHRAN_LOCK/workshops/'];
+export const ALLOW=['index.html','sw.js','GENERATION_MANIFEST.json','manifest.webmanifest','preview-manifest.json','vercel.json','02_CORE/','03_APPLICATION/','04_PUZZLES/','NEUROGENESIS/','LEGACY_NEURO/','SEVEN_SEAS/','ATHRAN/','ATHRAN_LOCK/workshops/','05_G5_ART/'];
 export const BLOCK=/(^|\/)(09_QA|09_PREVIEW_QA|preview-qa|TITAN|\.github)(\/|$)|^ATHRAN\/qa\/|(^|\/)\.[^/]+$/;
 // MINDLAB VI: developer notes and tooling scripts never ship (README/notes *.md, *.py helpers)
 export const DEV_ONLY=/\.(md|py)$/i;
