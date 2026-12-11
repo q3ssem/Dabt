@@ -80,3 +80,63 @@ html[data-contrast=high] body.cr-shell::before{background-image:none!important}
 
 @media (prefers-reduced-motion:reduce){.g5-pill,.g5-world,.g5-resume,#screen .cr-stage-gate .cr-stage-tile{transition:opacity 150ms linear!important;transform:none!important}}
 html[data-motion=reduce] :is(.g5-pill,.g5-world,.g5-resume){transition:opacity 150ms linear!important;transform:none!important}
+
+/* ---- G5 continuation · W01 icons (restored originals), W08–W14 ---- */
+/* Crystal emblem (W01 R01 original, sha-verified) before the live MINDLAB VI wordmark. */
+.mast h1{display:flex;align-items:center;gap:8px}
+.mast h1::before{content:'';inline-size:34px;block-size:34px;flex:none;background:center/contain no-repeat url(art/g5/W01_UI_LOGO_CRYSTAL_EMBLEM_G5.webp)}
+.g5-pill{gap:10px}
+.g5-pill-icon{inline-size:34px;block-size:34px;flex:none;user-select:none}
+/* Main navigation: approved art per destination (W13 home sanctuary, W01 compass + gear, W02 puzzle star,
+   W13 NEUROGENESIS); the live label stays; active state keeps shape + label, not color alone. */
+nav[aria-label="التنقل الرئيسي"]>button>.cr-icon{display:none}
+nav[aria-label="التنقل الرئيسي"]>button::before{content:'';inline-size:28px;block-size:28px;flex:none;background:center/contain no-repeat}
+nav[aria-label="التنقل الرئيسي"]>button[data-page=home]::before{background-image:url(art/g5/W13_ICON_NAV_HOME_SANCTUARY.webp)}
+nav[aria-label="التنقل الرئيسي"]>button[data-page=campaign]::before{background-image:url(art/g5/W01_ICON_COMPASS_WORLDS_G5.webp)}
+nav[aria-label="التنقل الرئيسي"]>button[data-page=library]::before{background-image:url(art/g5/W02_EMBLEM_PUZZLE_STAR.webp)}
+nav[aria-label="التنقل الرئيسي"]>button[data-page=brain]::before{background-image:url(art/g5/W02_EMBLEM_NEURO_BUTTERFLY.webp)}
+nav[aria-label="التنقل الرئيسي"]>button[data-page=settings]::before{background-image:url(art/g5/W01_ICON_SETTINGS_GEAR_G5.webp)}
+nav[aria-label="التنقل الرئيسي"]>button[aria-current=page]{background:#F3EDE0;color:#261E16;border-color:#C59B38;box-shadow:inset 0 -3px 0 #C59B38}
+
+/* W08–W11 page washes (on demand; ivory until loaded). */
+/* an ivory veil over the decorated upper part keeps headings and controls at their contrast (art unchanged) */
+body.cr-shell:not(.playing-puzzle)[data-g5-bg]::before{background-image:linear-gradient(180deg,rgba(247,241,227,.86) 0,rgba(247,241,227,.62) 34%,rgba(247,241,227,.28) 62%,rgba(247,241,227,.18) 100%),var(--g5-page-bg)}
+
+/* W09 / W12 — record & achievements. */
+.g5-crown{inline-size:64px;block-size:64px;flex:none}
+.g5-laurels{list-style:none;padding:0;display:grid;gap:6px}
+.g5-laurels li{display:flex;align-items:center;gap:10px;min-block-size:48px;padding:4px 8px;border-radius:12px;background:rgba(250,247,240,.82)}
+.g5-laurel{inline-size:36px;block-size:36px;flex:none}
+
+/* W10 — owner settings: segmented choice art for the selected option, section dividers, reduced-motion icon. */
+.cr-settings-group+.cr-settings-group::before{content:'';display:block;block-size:18px;margin-block:4px 10px;background:center/min(100%,420px) 100% no-repeat url(art/g5/W10_UI_SECTION_DIVIDER.webp)}
+.ml-choice:has(input:checked){background:center/100% 100% no-repeat url(art/g5/W10_CTRL_SEGMENT_ACTIVE.webp);border-color:transparent;font-weight:700}
+.ml-choices:has(input[name=motion])>.ml-choices__legend::before{content:'';display:inline-block;inline-size:28px;block-size:28px;vertical-align:middle;margin-inline-end:6px;background:center/contain no-repeat url(art/g5/W13_ICON_SETTINGS_REDUCED_MOTION.webp)}
+
+/* W11 — seamless access: update notice star, safe-point anchor on «تحديث الآن», retry emblem, download arrow. */
+.cr-update-notice{display:flex;align-items:center;gap:8px}
+.cr-update-notice::before{content:'';inline-size:32px;block-size:32px;flex:none;background:center/contain no-repeat url(art/g5/W11_UI_UPDATE_STAR_BADGE.webp)}
+.cr-update-notice button::before,[data-g5-icon]::before{content:'';display:inline-block;inline-size:26px;block-size:26px;vertical-align:middle;margin-inline-end:6px;background:center/contain no-repeat url(art/g5/W11_UI_SAFE_ANCHOR_MEDALLION.webp)}
+[data-g5-icon=retry]::before{background-image:url(art/g5/W11_UI_RETRY_EMBLEM.webp)}
+[data-g5-icon=download]::before{background-image:url(art/g5/W13_ICON_OFFLINE_DOWNLOAD_ARROW.webp)}
+
+/* W13 — library search lens and empty state. */
+.cr-search-box>svg{display:none}
+.cr-search-box{position:relative}
+.cr-search-box::before{content:'';position:absolute;inset-inline-start:12px;inset-block-start:50%;inline-size:28px;block-size:28px;transform:translateY(-50%);background:center/contain no-repeat url(art/g5/W13_ICON_LIB_SEARCH_LENS.webp);pointer-events:none}
+.g5-empty{inline-size:100%;box-sizing:border-box;grid-column:1/-1;display:flex;align-items:center;gap:12px;padding:12px;border-radius:14px;background:rgba(250,247,240,.9)}
+.g5-empty-icon{inline-size:56px;block-size:56px;flex:none}
+
+/* W12 — moments of triumph (the completion dialog itself is unchanged in behaviour). */
+.g5-win-seal{inline-size:96px;block-size:96px;display:block;margin-inline:auto}
+.g5-next-stage{display:inline-flex;align-items:center;justify-content:center;gap:8px}
+/* W14 — M14.11 victory reveal and M14.02–06 page entry: opacity + transform, 220 ms, R05 curve. */
+.cr-victory[open]{animation:g5-reveal 220ms cubic-bezier(.22,1,.36,1) both}
+@keyframes g5-reveal{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+#screen.cr-enter{animation:g5-enter 220ms cubic-bezier(.22,1,.36,1) both}
+@keyframes g5-enter{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
+[dir=ltr] #screen.cr-enter,#screen.cr-enter:dir(ltr){animation-name:g5-enter-ltr}
+@keyframes g5-enter-ltr{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){#screen.cr-enter,.cr-victory[open]{animation:g5-fade 150ms linear both!important}}
+html[data-motion=reduce] :is(#screen.cr-enter,.cr-victory[open]){animation:g5-fade 150ms linear both!important}
+@keyframes g5-fade{from{opacity:0}to{opacity:1}}

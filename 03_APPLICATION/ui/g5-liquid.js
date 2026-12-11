@@ -20,10 +20,19 @@ export function heroSymbol(doc){
  return img;
 }
 // W01 pill frame (Normal / Pressed / Selected / Disabled art) with a live Arabic label.
-export function pill(doc,label,onPress,{selected=false}={}){
- const b=doc.createElement('button');b.type='button';b.className='g5-pill';b.textContent=label;
+export function pill(doc,label,onPress,{selected=false,icon=null}={}){
+ const b=doc.createElement('button');b.type='button';b.className='g5-pill';
+ // W01 home icons (restored original PNGs, sha-verified, WebP derivatives) beside the live label.
+ if(icon){const i=doc.createElement('img');i.className='g5-pill-icon';i.alt='';i.width=34;i.height=34;i.decoding='async';i.draggable=false;i.src=art(icon);b.append(i)}
+ b.append(doc.createTextNode(label));
  if(selected)b.dataset.selected='true';b.addEventListener('click',onPress);return b;
 }
+// Page washes (W08 Athran chronicle, W09 living legacy, W10 owner settings, W11 seamless access): fetched on
+// demand from 05_G5_ART (not in the boot generation); the ivory canvas shows until they arrive or offline.
+const BG=new URL('../../05_G5_ART/bg/',import.meta.url).href;
+export const PAGE_BG={settings:'W10_BG_CLEAN_CONCEPT_C',downloads:'W11_BG_CLEAN_CONCEPT_C',progress:'W09_BG_LIVING_LEGACY_CLEAN',journal:'W08_BG_CHRONICLE_PARCHMENT_CLEAN',athran:'W08_BG_SACRED_CHAMBERS_CLEAN'};
+export function pageWash(doc,key){const b=doc.body;const name=PAGE_BG[key];if(!name){delete b.dataset.g5Bg;b.style.removeProperty('--g5-page-bg');return}b.dataset.g5Bg=key;b.style.setProperty('--g5-page-bg','url("'+BG+name+'.webp")')}
+
 // W02 world atlas. Counts are passed in by the caller from the registries.
 export const WORLDS=[
  {id:'library',title:'مكتبة الألغاز',emblem:'W02_EMBLEM_PUZZLE_STAR',illus:'W02_WORLD_ILLUS_PUZZLE_LIBRARY'},

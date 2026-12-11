@@ -31,7 +31,7 @@ export function renderUnavailable(doc,group,scope){
  p.textContent='لم تُنزَّل حزمة «'+name+'» على هذا الجهاز بعد، ولا يوجد اتصال بالإنترنت الآن. اتصل بالإنترنت لتلعب الآن، أو نزّل الحزمة من مركز التحميل لتعمل دون اتصال لاحقًا.';
  const actions=doc.createElement('div');actions.style.cssText='display:grid;gap:10px';
  const link=(text,href,primary)=>{const a=doc.createElement('a');a.href=href;a.textContent=text;a.style.cssText='display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:12px;text-decoration:none;font-size:16px;font-weight:700;'+(primary?'background:#285e59;color:#fff9e6':'border:1px solid #b9a986;color:#174d49;background:#faf7ee');return a};
- const retry=doc.createElement('button');retry.type='button';retry.textContent='إعادة المحاولة';
+ const retry=doc.createElement('button');retry.dataset.g5Icon='retry';retry.type='button';retry.textContent='إعادة المحاولة';{const i=doc.createElement('img');i.src=new URL('./art/g5/W11_UI_RETRY_EMBLEM.webp',import.meta.url).href;i.alt='';i.width=28;i.height=28;i.style.cssText='vertical-align:middle;margin-inline-end:6px';retry.prepend(i)}
  retry.style.cssText='min-height:48px;border-radius:12px;border:1px solid #b9a986;background:#faf7ee;color:#174d49;font:inherit;font-size:16px';
  retry.addEventListener('click',()=>location.reload());
  actions.append(link('مركز التحميل',app+'#downloads',true),retry,link('العودة إلى MINDLAB VI',app+'#home',false));

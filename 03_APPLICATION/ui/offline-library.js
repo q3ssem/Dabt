@@ -142,7 +142,7 @@ function mountFullDownload({doc,win,ui}){
  const meter=doc.createElement('p'),status=ui.status({text:''});status.dataset.offlineStatus='1';
  const progress=ui.progress({value:0,max:100,label:'تقدم تنزيل التطبيق بالكامل'});progress.dataset.offlineProgress='1';
  const scan=ui.button({label:'فحص الملفات',variant:'quiet',onPress:()=>ctrl.scan()});
- const start=ui.button({label:'تنزيل / استكمال التطبيق بالكامل',onPress:()=>ctrl.start()});
+ const start=ui.button({label:'تنزيل / استكمال التطبيق بالكامل',onPress:()=>ctrl.start()});start.dataset.g5Icon='download';
  const stop=ui.button({label:'إيقاف بعد الدفعة الحالية',variant:'quiet',onPress:()=>ctrl.pause()});
  const offline=offlineNote(doc,win,()=>{if(panel.isConnected&&lastPaint)paint(lastPaint)});
  panel.append(h,offline,ui.status({text:'يمكنك مغادرة مركز التحميل. يستمر التنزيل في التطبيق المفتوح ويُستكمل عند العودة إذا علّقه النظام.'}),progress,meter,status,ui.toolbar([scan,start,stop],'إدارة تنزيل التطبيق بالكامل'));
@@ -163,7 +163,7 @@ export function mountOfflineLibrary({doc,win,ui,group='library'}){
  const meter=doc.createElement('p');meter.textContent='لم يُفحص التخزين بعد.';
  let state=null,running=false,paused=false;
  const scan=ui.button({label:'فحص الملفات',variant:'quiet',onPress:()=>refresh()});
- const start=ui.button({label:'تنزيل / استكمال '+label,disabled:group!=='full',onPress:()=>download()});
+ const start=ui.button({label:'تنزيل / استكمال '+label,disabled:group!=='full',onPress:()=>download()});start.dataset.g5Icon='download';
  const stop=ui.button({label:'إيقاف بعد الدفعة الحالية',variant:'quiet',disabled:true,onPress:()=>{paused=true;status.textContent='جارٍ إيقاف التنزيل بعد انتهاء الدفعة الحالية…';stop.disabled=true;}});
  function setControls(){scan.disabled=running;start.disabled=running||(!state&&group!=='full')||!!state?.complete||win.navigator.onLine===false;stop.disabled=!running||paused;}
  function render(s){state=s;const pct=offlinePercent(s);measure(meter,[LTR(mb(s.readyBytes)),' من ',LTR(mb(s.totalBytes)),' · ',LTR(s.readyFiles+' / '+s.totalFiles),' ملف · ',LTR(pct+'%')]);progress.setAttribute('aria-valuenow',String(pct));progress.firstElementChild.style.inlineSize=pct+'%';setControls();}

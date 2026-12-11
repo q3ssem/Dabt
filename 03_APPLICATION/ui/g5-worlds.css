@@ -1,0 +1,9 @@
+/* MINDLAB VI — G5 · shared world styling (W06 NEUROGENESIS card art, W14 transitions between worlds).
+   Linked from the app shell and from the world pages (brain games, Seven Seas, Athran). */
+/* W14 M14.03 WORLD_TRANSITION: a crossfade between same-origin world pages where the browser supports
+   cross-document view transitions; skipped under reduced motion; never blocks input. */
+@view-transition{navigation:auto}
+::view-transition-old(root),::view-transition-new(root){animation-duration:220ms;animation-timing-function:cubic-bezier(.22,1,.36,1)}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}
+/* W06: approved M6_NG art on the sixteen NEUROGENESIS cards (shape and live title unchanged). */
+.cr-world-card .g5-ng-art{inline-size:72px;block-size:72px;object-fit:contain;display:block;margin-inline:auto;user-select:none;-webkit-user-drag:none}
