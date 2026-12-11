@@ -1,0 +1,137 @@
+name: MindLab VI final engineering acceptance (on the audit corrections 7f5b791)
+# What remained after the audit corrections: shell chrome hidden under the playing surface but still in the
+# accessibility tree / Tab order; «قصر ذاكرتك» round completion and saving; the «جارٍ تجهيز اللعبة» state
+# (normal start, offline after download, offline with a missing file); the direct upgrade from the accepted G3
+# to this build (G1 scenarios + real offline), saves, offline and generation isolation; regression of the
+# audit corrections, the CORE VI lifecycle and the G1 fixes.
+on:
+  push:
+    branches: [fix/mindlab-vi-final-acceptance]
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  BASE: 7f5b7914ff32dbc96bdff9e8f5f362506b8dce6a
+  G3: 4909266506f134e6154cdac053e0738fcea00482
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Identity, units, gates against the audit corrections and against G3
+        run: |
+          git worktree add --detach /tmp/base "$BASE"; git worktree add --detach /tmp/g3 "$G3"
+          (cd /tmp/base && node TITAN/tools/build-rc2.mjs /tmp/rel-base)
+          node TITAN/tools/build-engine-packages.mjs >/dev/null && git diff --exit-code 04_PUZZLES/PACKAGE_MANIFESTS.json
+          node TITAN/tools/build-world-offline-manifest.mjs --check
+          node TITAN/tools/build-generation.mjs --check
+          node tools/g1-generation.test.mjs
+          node TITAN/tools/build-rc2.mjs /tmp/rel-new
+          node TITAN/tools/release-gate.mjs /tmp/rel-new --previous /tmp/rel-base
+  browser:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Install; trees base (7f5b791), G3 and the next generation
+        run: |
+          python -m pip install playwright pillow
+          python -m playwright install --with-deps ${{ matrix.browser }}
+          if [ "${{ matrix.browser }}" = chromium ]; then python -m playwright install chromium --only-shell || true; fi
+          git worktree add --detach /tmp/base "$BASE"; git worktree add --detach /tmp/g3 "$G3"
+          git worktree add --detach /tmp/next HEAD
+          cd /tmp/next && printf '\n/* final-next marker */\n' >> 03_APPLICATION/style.css && node TITAN/tools/build-world-offline-manifest.mjs >/dev/null && node TITAN/tools/build-generation.mjs
+      - name: Remaining items — before (7f5b791) and after
+        run: |
+          mkdir -p /tmp/fa; B=${{ matrix.browser }}
+          python 09_PREVIEW_QA/final_acceptance_probe.py /tmp/base $B /tmp/fa/before_$B.json || true
+          python 09_PREVIEW_QA/final_acceptance_probe.py . $B /tmp/fa/after_$B.json
+          python - <<'PY'
+          import json
+          b='${{ matrix.browser }}'; d=json.load(open(f'/tmp/fa/after_{b}.json')); A,B,C=d['A'],d['B'],d['C']
+          for pid in ('pz_aring','pz_tmap'):
+            a=A[pid]
+            assert all(v is None or v['hiddenFromAT'] for v in a['chrome'].values()), a
+            assert not a['ariaHasNav'] and not a['tabReachesHidden'] and a['tabReachesScreen'], a
+          l=A['after-leave']; assert l['ariaHasNav'] and l['tabReachesNav'] and not any(v['hiddenFromAT'] for v in l['chrome'].values()), l
+          assert B['loadingHiddenWhenReady'] and B['hist']==[{'g':'mylist','pts':225}] and B['listSaved'] and B['reviewsAfterTour']==0 and B['nextDays']==1.0 and B['sentinelKept'], B
+          assert 'تذكرت 9 من 9' in B['resultText'] and B['summaryText'].startswith('الجولات المسجلة 1'), B
+          assert B['savedListOffered'] and B['reviewsAfterReview']==1 and B['histAfterReview']==2 and B['nextDaysAfterReview']==3.0 and B['persistsReload'], B
+          assert 'غير محمّلة للعمل دون اتصال' in C['offlineNotDownloaded']['final']['body'], C['offlineNotDownloaded']
+          assert C['onlineReady'] and C['brainDownloaded'] and C['offlineRoundSaved'], C
+          p=C['partialPack']; assert C['evicted']>=1 and p['secondsInPreparing']<=3 and 'مركز التحميل' in p['final']['links'] and 'غير مكتملة' in p['final']['h1'], p
+          assert not d['errors'] and not C['pageErrors'] and not C['pageErrors3'], (d['errors'],C)
+          print('FINAL_REMAINING PASS', json.dumps({'A':A['pz_tmap'],'partial':p},ensure_ascii=False))
+          PY
+      - name: Shell accessibility audit and language switch
+        run: |
+          python -m http.server 8765 --bind 127.0.0.1 >/dev/null 2>&1 & sleep 1
+          python 09_PREVIEW_QA/a11y.py ${{ matrix.browser }}
+      - name: Audit corrections intact (geometry, offline worlds, touch)
+        run: |
+          mkdir -p /tmp/aud/after; B=${{ matrix.browser }}
+          python 09_PREVIEW_QA/audit_g4_capture.py . $B /tmp/aud/after after
+          python 09_PREVIEW_QA/audit_g4_offline_worlds.py . $B /tmp/aud/after after
+          python 09_PREVIEW_QA/audit_g4_interact.py . $B /tmp/aud/interact.json
+          python - <<'PY'
+          import json
+          b='${{ matrix.browser }}';d=json.load(open(f'/tmp/aud/after/after_{b}_geometry.json'))
+          assert d['pz_tmap']['overlapPx']==0 and d['pz_lock']['overlapPx']==0 and d['pz_laser']['emitterMinLeft']>=0 and d['pz_laser']['emitterOverConditionsPx']==0, d
+          assert d['pz_acity']['visibleWithoutScroll'] and d['downloads']['isolated'] and d['downloads']['readingOrder'], d
+          o=json.load(open(f'/tmp/aud/after/after_{b}_offline_worlds.json'))
+          for w in ('athran','brain','seas'): assert o[w+' A-offline-missing']['guard']=='unavailable' and o[w+' B-online-missing']['guard']=='online', (w,o)
+          i=json.load(open('/tmp/aud/interact.json')); assert i['pz_laser']['solved'] and i['pz_laser']['metaAfterReload'].startswith('1 / 20') and not i['pageErrors'], i
+          print('AUDIT_REGRESSION PASS')
+          PY
+      - name: CORE VI lifecycle — 77 package engines
+        run: |
+          python 09_PREVIEW_QA/g4_lifecycle_conformance.py ${{ matrix.browser }} . /tmp/lc.json
+          python -c "import json;d=json.load(open('/tmp/lc.json'));assert d['engines']==77 and d['pass']==77 and all(r['attributedCalls']>0 for r in d['rows']),d['fail']"
+      - name: Direct upgrade G3 -> final (G1 scenarios, generation isolation)
+        run: |
+          set -e; S=09_PREVIEW_QA/g1_scenarios.py; B=${{ matrix.browser }}
+          for i in 1 2 3 4 5; do python $S $B midplay /tmp/g3 . /tmp/g3-midplay-$B-$i.json; done
+          for s in multiclient download-fail offline-install collect; do python $S $B $s /tmp/g3 . /tmp/g3-$s-$B.json; done
+          if [ "$B" = chromium ]; then python $S $B restart /tmp/g3 . /tmp/g3-restart.json; python $S $B quota /tmp/g3 . /tmp/g3-quota.json; fi
+      - name: Direct upgrade G3 -> final and 7f5b791 -> final, then real offline
+        run: |
+          python 09_PREVIEW_QA/g4_upgrade_offline.py ${{ matrix.browser }} /tmp/g3 . /tmp/up-g3-${{ matrix.browser }}.json
+          python 09_PREVIEW_QA/g4_upgrade_offline.py ${{ matrix.browser }} /tmp/base . /tmp/up-base-${{ matrix.browser }}.json
+      - name: G1 fixes intact on the final build (reload upgrade x5, mid-play x3, rollback)
+        run: |
+          set -e; for i in 1 2 3 4 5; do G1_COLLECT_WAIT_MS=1000 python 09_PREVIEW_QA/g1_scenarios.py ${{ matrix.browser }} collect . /tmp/next /tmp/c$i.json; done
+          for i in 1 2 3; do python 09_PREVIEW_QA/g1_scenarios.py ${{ matrix.browser }} midplay . /tmp/next /tmp/m$i.json; done
+          python 09_PREVIEW_QA/g1_scenarios.py ${{ matrix.browser }} rollback /tmp/next . /tmp/rb.json
+      - name: Fresh offline lifecycle; saves identical to G3 and to 7f5b791
+        run: |
+          python 09_PREVIEW_QA/g3_r04c_offline_lifecycle.py ${{ matrix.browser }}
+          (cd /tmp/g3 && python $GITHUB_WORKSPACE/09_PREVIEW_QA/g3_r03b3_save_equivalence.py ${{ matrix.browser }} /tmp/g3-save.json)
+          (cd /tmp/base && python $GITHUB_WORKSPACE/09_PREVIEW_QA/g3_r03b3_save_equivalence.py ${{ matrix.browser }} /tmp/base-save.json)
+          python 09_PREVIEW_QA/g3_r03b3_save_equivalence.py ${{ matrix.browser }} /tmp/new-save.json
+          diff -u /tmp/base-save.json /tmp/new-save.json && diff -u /tmp/g3-save.json /tmp/new-save.json && echo SAVES_IDENTICAL
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: final-acceptance-${{ matrix.browser }}
+          path: |
+            /tmp/fa
+            /tmp/aud
+            /tmp/g3-*.json
+            /tmp/up-*.json
+            /tmp/lc.json
+            /tmp/*-save.json
+            09_PREVIEW_QA/titan2/A11Y_*.json
