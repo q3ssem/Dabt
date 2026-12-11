@@ -11,13 +11,14 @@ export const POLISH_CSS=`
 [data-g5-ctrl=undo]::before{background-image:url(${ART('W05_CTRL_UNDO')})}
 [data-g5-ctrl=restart]::before{background-image:url(${ART('W05_CTRL_RESTART')})}
 [data-g5-ctrl=check]::before{background-image:url(${ART('W05_CTRL_CHECK')})}
-:is(button,[role=button]):not(:disabled){transition:transform 120ms cubic-bezier(.22,1,.36,1),box-shadow 120ms;-webkit-tap-highlight-color:transparent}
-:is(button,[role=button]):not(:disabled):active{transform:scale(.96)}
+:is(button,[role=button]):not(:disabled){transition:scale 120ms cubic-bezier(.22,1,.36,1),box-shadow 120ms;-webkit-tap-highlight-color:transparent}
+:is(button,[role=button]):not(:disabled):active{scale:.96}
 :is(button,[role=button],[tabindex]):focus-visible{outline:3px solid #C59B38;outline-offset:2px}
 :is([aria-pressed=true],[aria-selected=true]):not([role=tab]){box-shadow:0 0 0 3px #C59B38}
 :is([draggable=true],[data-drag],[data-draggable]){cursor:grab}
 :is([draggable=true],[data-drag],[data-draggable]):active{cursor:grabbing}
-@media (prefers-reduced-motion:reduce){:is(button,[role=button]){transition:none!important}:is(button,[role=button]):active{transform:none!important}}
+/* Keep absolute board controls centered while they are pressed. */
+@media (prefers-reduced-motion:reduce){:is(button,[role=button]){transition:none!important}:is(button,[role=button]):active{scale:none!important}}
 `;
 function tag(root){
  for(const b of root.querySelectorAll('button,[role=button]')){

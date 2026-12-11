@@ -58,6 +58,8 @@ jobs:
         run: |
           git worktree add --detach /tmp/g5-central-before 2737eab597cc1e1c572e82fa9d8f45f9852efd63
           python 09_PREVIEW_QA/g5_asset_batch01.py /tmp/g5-central-before . ${{ matrix.browser }} /tmp/g5-asset-batch01
+          python 09_PREVIEW_QA/g5_asset_batch02.py /tmp/g5-central-before . ${{ matrix.browser }} /tmp/g5-asset-batch02
+          python 09_PREVIEW_QA/g5_touch_cases.py . ${{ matrix.browser }} /tmp/g5-touch.json
       - name: G5 screens and behaviours (W01–W05)
         run: |
           B=${{ matrix.browser }}
@@ -145,6 +147,8 @@ jobs:
             /tmp/g5r.json
             /tmp/g5shots
             /tmp/g5-asset-batch01
+            /tmp/g5-asset-batch02
+            /tmp/g5-touch.json
             /tmp/fa.json
             /tmp/lc.json
             /tmp/*-save.json

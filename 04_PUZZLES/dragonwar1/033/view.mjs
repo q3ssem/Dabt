@@ -9,8 +9,39 @@ function section(root,cls){let e=el('section',cls);root.append(e);return e}
 function header(root,L,c,rule){let h=section(root,'head');let info=el('div','intro');info.append(el('div','eyebrow','مختبر العقل · المستوى العميق'),el('h1','',L.title),el('p','rule',rule));h.append(info,img(L.leader+'_full.png','hero','الشخصية القائدة'));let tools=section(root,'tools');tools.append(btn('تلميح','hint',{type:'hint'},c),btn('إعادة','reset',{type:'reset'},c),btn(c.muted?'الصوت مغلق':'الصوت يعمل','mute',{type:'mute'},c));}
 function footer(root,c){let e=section(root,'feedback');e.setAttribute('role','status');e.dataset.test='feedback';e.textContent=c.solved?'نجحت!':c.error||c.notice||' ';e.classList.toggle('success',c.solved);e.classList.toggle('error',!!c.error);}
 const k=p=>p.join(',');
-function tile(p,j){let e=el('span','tile ceramic');const col={ochre:0,cobalt:1,crimson:2}[p.color];e.style.backgroundImage=`url(${assetBase}assets/ceramic-astra2.png)`;e.style.backgroundPosition=(col*50)+'% '+(j===0?0:100)+'%';return e}
-function preview(p,r){let sh=shape(p,r);let e=el('div','piecepreview');e.style.gridTemplateColumns=`repeat(${1+Math.max(...sh.map(p=>p[0]))},1fr)`;e.style.gridTemplateRows=`repeat(${1+Math.max(...sh.map(p=>p[1]))},1fr)`;sh.forEach(([x,y],j)=>{let im=tile(p,j);im.style.gridColumn=x+1;im.style.gridRow=y+1;e.append(im)});return e}
+function paintTile(node, piece, pieceIndex, cellIndex, rotation=0) {
+  if (pieceIndex !== 0) {
+    const column = {ochre: 0, cobalt: 1, crimson: 2}[piece.color];
+    node.style.backgroundImage = `url(${assetBase}assets/ceramic-astra2.png)`;
+    node.style.backgroundSize = '300% 200%';
+    node.style.backgroundPosition = `${column * 50}% ${cellIndex === 0 ? 0 : 100}%`;
+    node.style.rotate = '';
+    return;
+  }
+  const bounds = [[3, 2], [2, 3], [3, 2], [2, 3]];
+  let [x, y] = shape(piece, rotation)[cellIndex];
+  for (let turn = rotation; turn > 0; turn--) {
+    [x, y] = [y, bounds[turn - 1][1] - 1 - x];
+  }
+  node.style.backgroundImage = `url(${assetBase}assets/g5/relic_piece_T.webp)`;
+  node.style.backgroundSize = '300% 200%';
+  node.style.backgroundPosition = `${x * 50}% ${y * 100}%`;
+  node.style.rotate = `${rotation * 90}deg`;
+}
+function preview(piece, rotation, index) {
+  const cells = shape(piece, rotation);
+  const preview = el('div', 'piecepreview');
+  preview.style.gridTemplateColumns = `repeat(${1 + Math.max(...cells.map(cell => cell[0]))},1fr)`;
+  preview.style.gridTemplateRows = `repeat(${1 + Math.max(...cells.map(cell => cell[1]))},1fr)`;
+  cells.forEach(([x, y], cellIndex) => {
+    const tile = el('span', 'tile ceramic');
+    paintTile(tile, piece, index, cellIndex, rotation);
+    tile.style.gridColumn = x + 1;
+    tile.style.gridRow = y + 1;
+    preview.append(tile);
+  });
+  return preview;
+}
 // Stable board, tray and ceramic tiles: no per-action subtree replacement.
   const main=document.querySelector('main'),model=window.Engine,L=level;
   let state,ctx,dead=false;
@@ -27,7 +58,7 @@ function preview(p,r){let sh=shape(p,r);let e=el('div','piecepreview');e.style.g
     const id=k([x,y]),open=openSet.has(id),b=el('button','cell');
     b.type='button';b.dataset.test=`cell-${x}-${y}`;
     const art=img(open?'cell_recess_slot.png':'cell_blocked_stone.png');
-    const ceramic=tile(L.pieces[0],0);ceramic.style.display='none';
+    const ceramic=el('span','tile ceramic');ceramic.style.display='none';
     b.append(art,ceramic);
     if(id===k(L.anchor))b.append(el('span','anchor','✦'));
     const cell={x,y,id,open,b,ceramic,occupant:null};
@@ -37,7 +68,7 @@ function preview(p,r){let sh=shape(p,r);let e=el('div','piecepreview');e.style.g
   const tray=section(main,'tray');tray.dir='ltr';
   const pieces=L.pieces.map((p,i)=>{
     const b=el('button','piece');b.type='button';b.dataset.test='piece'+i;b.style.touchAction='none';b.setAttribute('aria-label',`قطعة ${i+1}`);
-    const previewNode=preview(p,0),tiles=Array.from(previewNode.children);
+    const previewNode=preview(p,0,i),tiles=Array.from(previewNode.children);
     b.append(previewNode,el('span','',String(i+1)));tray.append(b);
     let start=null,suppress=false;
     scope.listen(b,'pointerdown',e=>{if(dead||!ctx||ctx.solved||start||!e.isPrimary||e.button!==0)return;suppress=false;start={id:e.pointerId,x:e.clientX,y:e.clientY};try{b.setPointerCapture(e.pointerId)}catch{start=null}});
@@ -71,7 +102,11 @@ function preview(p,r){let sh=shape(p,r);let e=el('div','piecepreview');e.style.g
       set(b,'disabled',(!open&&!helper)||c.solved);toggle(b,'helper-anchor',helper);
       attr(b,'aria-label',`خانة ${x+1}، ${y+1}${helper?'، موضع ارتكاز مساعد':''}`);
       if(o?.join(',')!==cell.occupant?.join(',')){
-        if(o){const col={ochre:0,cobalt:1,crimson:2}[L.pieces[o[0]].color];ceramic.style.backgroundPosition=(col*50)+'% '+(o[1]===0?0:100)+'%';ceramic.style.display='block'}
+        if(o){
+          const [piece, part] = o;
+          paintTile(ceramic, L.pieces[piece], piece, part, s.placed[piece].r);
+          ceramic.style.display = 'block';
+        }
         else ceramic.style.display='none';
         cell.occupant=o;
       }
@@ -82,7 +117,7 @@ function preview(p,r){let sh=shape(p,r);let e=el('div','piecepreview');e.style.g
         const sh=shape(L.pieces[i],s.rot[i]);
         node.previewNode.style.gridTemplateColumns=`repeat(${1+Math.max(...sh.map(p=>p[0]))},1fr)`;
         node.previewNode.style.gridTemplateRows=`repeat(${1+Math.max(...sh.map(p=>p[1]))},1fr)`;
-        sh.forEach(([x,y],j)=>{node.tiles[j].style.gridColumn=x+1;node.tiles[j].style.gridRow=y+1});node.rotation=s.rot[i];
+        sh.forEach(([x,y],j)=>{node.tiles[j].style.gridColumn=x+1;node.tiles[j].style.gridRow=y+1;paintTile(node.tiles[j],L.pieces[i],i,j,s.rot[i]);});node.rotation=s.rot[i];
       }
     });
     set(rotateButton,'disabled',s.selected===null||c.solved);

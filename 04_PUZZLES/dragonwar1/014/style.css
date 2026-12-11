@@ -26,3 +26,7 @@ footer #check { background: #285e59; color: #fff9e6; }
 footer button{min-width:48px;min-height:48px;padding-inline:6px;font-size:14px}
 /* Audit fix: the actions follow the scene instead of the stage bottom (they were below the fold under the host bar). */
 main{flex:0 1 auto}
+
+.city-node.alive > img {
+  background: url('assets/g5/active_state_aura_ring.webp') center / contain no-repeat;
+}

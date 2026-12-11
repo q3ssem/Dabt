@@ -22,3 +22,7 @@ main>.tools .progress,main>.actions .meta{font-size:13px;flex:0 0 auto;min-width
 
 /* Compact viewport touch compensation; keep board geometry unchanged. */
 main>.actions,main>.tools,main>footer,main>.target-tools{height:auto;min-height:max(48px,var(--runtime-touch,44px))}#hint,#reset{min-height:max(48px,var(--runtime-touch,44px));min-width:max(48px,var(--runtime-touch,44px))}
+
+.map .node { background-image: url('assets/g5/limestone_rock_pillar.webp'); }
+.map .beam { opacity: .79; }
+.map .beam.selected { opacity: 1; filter: drop-shadow(0 0 3px #c18425); }

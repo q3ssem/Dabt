@@ -9,6 +9,24 @@
  "applicationNotes": null,
  "assets": [
   {
+   "path": "art/g5/lotus_pond_surface_wash.webp",
+   "role": "board",
+   "size": [
+    362,
+    291
+   ],
+   "sha256": "4fd8801628418f93807b45c72c8e474027eb8813a20af3963a6f2af54f8b9f3d",
+   "bytes": 24766,
+   "source": {
+    "path": "09_NG21/PNG_RGBA/lotus_pond_surface_wash.png",
+    "sha256": "3d7559fd3941c6da9fb1e1df7bf6e813a91bb911913b746bf710f9765543632b",
+    "pixels": [
+     362,
+     291
+    ]
+   }
+  },
+  {
    "path": "art/board.webp",
    "role": "board",
    "size": [

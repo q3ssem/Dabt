@@ -144,7 +144,7 @@ export function createAbyssalView({
 
       const wheel = document.createElement('img');
       wheel.className = 'ab-valve-wheel';
-      wheel.src = `${assetBase}/valves/valve_wheel_front.webp`;
+      wheel.src = `${assetBase}/../g5/valve_disc_wheel_pierced.webp`;
       wheel.alt = '';
       wheel.draggable = false;
 

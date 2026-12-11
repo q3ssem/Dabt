@@ -8,3 +8,9 @@ html,body{background:#f5f1e7;color:#382c25}h1{color:#174d49;font-size:24px}butto
 
 /* TITAN II: landmark names may not fit a single line with some system fonts (CI WebKit); wrap inside the tile instead of overflowing. */
 .landmark{overflow-wrap:anywhere;line-height:1.15}
+
+.compass { background: url('assets/g5/astrolabe_compass_dial.webp') center / min(78%, 154px) auto no-repeat; }
+.compass > img {
+  position: absolute; inset: 34%; width: 32%; height: 32%;
+  object-fit: contain; pointer-events: none; rotate: -45deg;
+}

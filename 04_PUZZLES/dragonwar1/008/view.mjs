@@ -6,7 +6,7 @@ function ScopedImage(){const image=new Image();scope.add(()=>{image.onload=null;
   const names = ['منبع · ٦٤','س','ص','ع','ف','ق','أ','ب','ج'];
   // Each pair follows the first/second branch order in Engine.evaluate.
   const routes = [[0,1,0,1],[0,2,0,2],[1,3,1,1],[1,4,1,2],[2,4,2,1],[2,5,2,2],[3,6,3,1],[3,7,3,2],[4,7,4,1],[4,8,4,2],[5,8,5,1],[5,6,5,2]];
-  const water=new ScopedImage(),shore=new ScopedImage(),strip=new ScopedImage();let latest=[];strip.src=assetBase+'assets/river-strip-ink-watercolor-r03.png';strip.onload=()=>{if(latest.length)drawFlow(latest)};water.src=assetBase+'assets/tidal-water.png';shore.src=assetBase+'assets/tidal-bay.png';water.onload=shore.onload=()=>{if(latest.length)drawFlow(latest)};
+  const water=new ScopedImage(),shore=new ScopedImage(),spring=new ScopedImage(),strip=new ScopedImage();let latest=[];strip.src=assetBase+'assets/river-strip-ink-watercolor-r03.png';strip.onload=()=>{if(latest.length)drawFlow(latest)};water.src=assetBase+'assets/tidal-water.png';shore.src=assetBase+'assets/g5/turquoise_delta_bay.webp';spring.src=assetBase+'assets/g5/carved_stone_spring.webp';water.onload=shore.onload=spring.onload=()=>{if(latest.length)drawFlow(latest)};
   function drawFlow(gates) {
     latest=gates;
     const canvas = document.getElementById('river-map');
@@ -66,6 +66,7 @@ function ScopedImage(){const image=new Image();scope.add(()=>{image.onload=null;
       ctx.beginPath();
       ctx.ellipse(x,y,index === 0 ? 53 : 24,21,0,0,Math.PI*2);
       ctx.fill();ctx.stroke();
+      if(index===0&&spring.complete&&spring.naturalWidth)ctx.drawImage(spring,x-44,y-39,88,78);
       if(index>5&&shore.complete&&shore.naturalWidth)ctx.drawImage(shore,x-45,y-35,90,70);
       ctx.fillStyle = '#243f39';
       ctx.font = 'bold 24px sans-serif';

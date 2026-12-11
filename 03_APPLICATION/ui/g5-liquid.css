@@ -177,3 +177,44 @@ nav[aria-label="التنقل الرئيسي"]>button[data-page=brain]::before{ba
 .g5-brief>summary::before{inline-size:32px;block-size:32px}
 .g5-brief[open]>p{position:absolute;inset-inline:8px;inset-block-start:calc(100% + 4px);z-index:5;margin:0;padding:10px 14px;border-radius:14px;background:#FAF7F0;border:1px solid #C59B38;color:#261E16;line-height:1.6;box-shadow:0 8px 24px rgba(38,30,22,.16);animation:g5-fade 150ms linear both}
 .g5-brief>summary:focus-visible{outline:3px solid #C59B38;outline-offset:2px}
+
+/* Keep live labels separated from decorative artwork and let panels grow with Arabic text. */
+.g5-home { gap: clamp(7px, 2vw, 12px); }
+.g5-pill { padding-block: 8px; line-height: 1.35; }
+.g5-world-illus { display: block; border-radius: 12px; object-fit: cover; }
+.g5-world-copy small { line-height: 1.45; }
+.g5-world:focus-visible { outline-offset: 2px; }
+
+.cr-shell:not(.playing-puzzle) .cr-search-box::before { pointer-events: none; }
+.cr-shell:not(.playing-puzzle) .cr-search-box .search { min-block-size: 48px; }
+.cr-shell:not(.playing-puzzle) .cr-puzzle-card .cr-puzzle-title { line-height: 1.4; }
+.cr-shell:not(.playing-puzzle) .cr-progress-hero {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: 14px;
+}
+.cr-progress-hero > p { grid-column: 2; margin: 0; line-height: 1.45; }
+.g5-laurels li { line-height: 1.45; overflow-wrap: anywhere; }
+
+#screen .cr-stage-gate .cr-stage-tile { min-inline-size: 48px; min-block-size: 48px; }
+#screen .cr-stage-gate .cr-stage-tile:focus-visible {
+  outline: 2px solid #174d49;
+  outline-offset: 3px;
+}
+.cr-shell:not(.playing-puzzle) :is(.cr-download-advanced, .cr-diagnostics) > summary {
+  align-content: center;
+  min-block-size: 48px;
+  line-height: 1.45;
+}
+.cr-shell:not(.playing-puzzle) :is(.cr-download-advanced, .cr-diagnostics) > summary:focus-visible {
+  outline: 2px solid #174d49;
+  outline-offset: 2px;
+}
+.cr-victory { max-inline-size: min(370px, calc(100% - 32px)); padding-block: 20px; }
+.cr-victory .g5-win-seal { object-fit: contain; max-inline-size: 24vw; }
+.cr-victory .g5-next-stage { display: flex; line-height: 1.45; }
+
+@media (max-width: 350px) {
+  .g5-atlas { grid-template-columns: minmax(0, 1fr); }
+}

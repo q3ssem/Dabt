@@ -23,3 +23,5 @@ header h1 { font-size: 25px; }
 
 /* R03.9: optional expert choice before play. */
 .expert-choices{display:flex;gap:6px;width:100%;flex-shrink:0;justify-content:center}.expert-choices[hidden]{display:none!important}.expert-choices button{flex:1;min-height:44px;padding:3px 6px;border:1px solid #a39170;border-radius:9px;background:#f9f5e8}.expert-choices button[aria-pressed=true]{background:#174d49;color:#fff;border-color:#174d49}
+
+.roots .bank { background-image: url('assets/g5/sandy_bank_tuft.webp'); }

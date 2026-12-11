@@ -12,7 +12,7 @@ function rootGroups(d,s){
    runs.push([start,x-start]);}
   const ones=d.patterns[y].filter(Boolean).length,cap=Math.min(ones,W-ones+1);
   for(let i=0;i<cap;i++){const run=runs[i],start=run?.[0]??0,length=run?.[1]??1;
-   out+=`<div class="root-band" style="left:${start/W*100}%;top:${(y+1)/(H+2)*100}%;width:${length/W*100}%;height:${100/(H+2)}%;${run?'':'display:none;'}"><img class="rootart" src="${assetBase}assets/living-root-long.png" alt="" style="scale:${y%2?-1:1} 1;${length>1?'':'display:none;'}"><img class="rootart" src="${assetBase}assets/living-root-short.png" alt="" style="scale:${y%2?-1:1} 1;${length===1?'':'display:none;'}"></div>`;
+   out+=`<div class="root-band" style="left:${start/W*100}%;top:${(y+1)/(H+2)*100}%;width:${length/W*100}%;height:${100/(H+2)}%;${run?'':'display:none;'}"><img class="rootart" src="${assetBase}assets/g5/mangrove_root_straight.webp" alt="" style="scale:${y%2?-1:1} 1;${length>1?'':'display:none;'}"><img class="rootart" src="${assetBase}assets/g5/mangrove_root_curved.webp" alt="" style="scale:${y%2?-1:1} 1;${length===1?'':'display:none;'}"></div>`;
   }
  }return out;
 }
