@@ -225,17 +225,18 @@ with tempfile.TemporaryDirectory() as directory:
 
                 elif scenario == 'collect':
                     prepare(page, OLD)  # prepare() already downloads pz_xloot for offline play and asserts it
-                    switch(NEW); page.evaluate("async()=>{(await navigator.serviceWorker.getRegistration()).update()}")
-                    w = poll(page, WAITING, lambda v: bool(v) and v['waiting'], 180); assert w['waiting']
-                    page.reload(); assert bound(page, NEW_ID, 180), 'not upgraded'
                     # previous release = the old tree's generation caches when it is a G1 generation, else pre-G1 caches
                     PREV = (lambda n: OLD_ID in n) if OLD_ID else (lambda n: ':g1-' not in n)
                     legacy = lambda: [n for n in page.evaluate('caches.keys()') if PREV(n)]
-                    step('upgraded from the previous release', legacyCaches=len(legacy()))
                     SEL = "k.includes('%s')" % OLD_ID if OLD_ID else "!k.includes(':g1-')"
                     count = "async()=>{let n=0;for(const k of await caches.keys())if(" + SEL + ")n+=(await (await caches.open(k)).keys()).length;return n}"
-                    BEFORE_RECORDS = page.evaluate(count)
+                    BEFORE_RECORDS = page.evaluate(count)  # measured while the old generation runs
                     assert BEFORE_RECORDS > 0, "no previous-release records to collect"
+                    switch(NEW); page.evaluate("async()=>{(await navigator.serviceWorker.getRegistration()).update()}")
+                    w = poll(page, WAITING, lambda v: bool(v) and v['waiting'], 180); assert w['waiting']
+                    assert page.evaluate(count) == BEFORE_RECORDS, 'previous generation touched while its window runs'
+                    t_reload = time.time(); page.reload(); assert bound(page, NEW_ID, 180), 'not upgraded'
+                    step('upgraded from the previous release', legacyCaches=len(legacy()), seconds=round(time.time() - t_reload, 1))
                     page.wait_for_timeout(int(os.environ.get('G1_COLLECT_WAIT_MS', '125000')))  # records of windows that are gone expire after 120 s
                     page.reload(); page.wait_for_timeout(3000)  # a real navigation (same-URL goto can be a fragment navigation)
                     left = poll(page, 'caches.keys()', lambda v: v is not None and not [n for n in v if PREV(n)], 30)

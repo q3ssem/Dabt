@@ -1,0 +1,77 @@
+name: MindLab VI G1 fix — activation after reload (Chromium) and previous-generation collection (WebKit)
+# Owner-approved G1 fix on top of G4 PURE CORE (151c375). Verifies: identity and units (24), six release gates
+# against the G4 build, the G1 scenarios between two fixed generations (fix -> fix+marker) including the
+# reload upgrade repeated, the upgrade from the accepted G3 and from G4 with real offline, fresh offline
+# lifecycle and saves identical to G4.
+on:
+  push:
+    branches: [fix/mindlab-vi-g1-activation-collection]
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  G3: 4909266506f134e6154cdac053e0738fcea00482
+  G4: 151c3754c94e865e68bc78768bc158eff7cfde34
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Identity, units, gates against the G4 build
+        run: |
+          git worktree add --detach /tmp/g4 "$G4"
+          (cd /tmp/g4 && node TITAN/tools/build-rc2.mjs /tmp/rel-g4)
+          node TITAN/tools/build-world-offline-manifest.mjs --check
+          node TITAN/tools/build-generation.mjs --check
+          node tools/g1-generation.test.mjs
+          node TITAN/tools/build-rc2.mjs /tmp/rel-fix
+          node TITAN/tools/release-gate.mjs /tmp/rel-fix --previous /tmp/rel-g4
+  browser:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Install; trees G3, G4 and the next generation after the fix
+        run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps ${{ matrix.browser }}
+          git worktree add --detach /tmp/g3 "$G3"
+          git worktree add --detach /tmp/g4 "$G4"
+          git worktree add --detach /tmp/fixnext HEAD
+          cd /tmp/fixnext && printf '\n/* g1-fix-next marker */\n' >> 03_APPLICATION/style.css
+          node TITAN/tools/build-world-offline-manifest.mjs >/dev/null && node TITAN/tools/build-generation.mjs
+      - name: G1 scenarios between two fixed generations
+        run: |
+          set -e; S=09_PREVIEW_QA/g1_scenarios.py; B=${{ matrix.browser }}
+          for s in multiclient download-fail offline-install; do python $S $B $s . /tmp/fixnext /tmp/$s-$B.json; done
+          python $S $B rollback /tmp/fixnext . /tmp/rollback-$B.json
+          for i in 1 2 3 4 5; do python $S $B midplay . /tmp/fixnext /tmp/midplay-$B-$i.json; done
+          python $S $B collect . /tmp/fixnext /tmp/collect-$B.json
+          if [ "$B" = chromium ]; then python $S $B restart . /tmp/fixnext /tmp/restart.json; python $S $B quota . /tmp/fixnext /tmp/quota.json; fi
+      - name: Reload upgrade repeated (the Chromium activation path) with collection
+        run: |
+          set -e; for i in $(seq 1 10); do G1_COLLECT_WAIT_MS=1000 python 09_PREVIEW_QA/g1_scenarios.py ${{ matrix.browser }} collect . /tmp/fixnext /tmp/reload-${{ matrix.browser }}-$i.json; done
+      - name: Atomic upgrade G3 -> fix and G4 -> fix, then real offline
+        run: |
+          python 09_PREVIEW_QA/g4_upgrade_offline.py ${{ matrix.browser }} /tmp/g3 . /tmp/up-g3-${{ matrix.browser }}.json
+          python 09_PREVIEW_QA/g4_upgrade_offline.py ${{ matrix.browser }} /tmp/g4 . /tmp/up-g4-${{ matrix.browser }}.json
+      - name: Fresh install offline lifecycle; saves identical to G4
+        run: |
+          python 09_PREVIEW_QA/g3_r04c_offline_lifecycle.py ${{ matrix.browser }}
+          (cd /tmp/g4 && python $GITHUB_WORKSPACE/09_PREVIEW_QA/g3_r03b3_save_equivalence.py ${{ matrix.browser }} /tmp/g4-save.json)
+          python 09_PREVIEW_QA/g3_r03b3_save_equivalence.py ${{ matrix.browser }} /tmp/fix-save.json
+          diff -u /tmp/g4-save.json /tmp/fix-save.json
