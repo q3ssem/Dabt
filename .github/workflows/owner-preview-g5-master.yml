@@ -1,0 +1,98 @@
+name: MINDLAB VI G5 MASTER INTEGRATION protected owner preview
+# Preview only, existing project mindlab-vi-owner-preview (scope q3ssem-3208). Never --prod, never main.
+# Build from the pinned, CI-verified G5 integration commit with the tested build path and the six release gates,
+# materialize verified aliases (tool pinned from 800c511), check protection BEFORE upload, then verify that
+# the page and direct files refuse unauthenticated requests; otherwise the deployment is deleted at once.
+on:
+  push:
+    branches: ['deploy/mindlab-vi-g5-master-motion-111220262341']
+    paths: ['.github/workflows/owner-preview-g5-master.yml']
+permissions:
+  contents: read
+concurrency:
+  group: mindlab-vi-owner-preview
+  cancel-in-progress: false
+env:
+  COMMIT: '51645600a956173986790b5fd41e9d560900fcc4'
+  TOOL_COMMIT: '800c511267c35349ea9db652b5fe60aba90457db'
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: '51645600a956173986790b5fd41e9d560900fcc4'
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build and verify
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$COMMIT"
+          git show "$TOOL_COMMIT:tools/owner-preview-static.mjs" > /tmp/owner-preview-static.mjs
+          node TITAN/tools/build-world-offline-manifest.mjs --check
+          node TITAN/tools/build-generation.mjs --check
+          node TITAN/tools/build-rc2.mjs /tmp/owner-g3
+          node TITAN/tools/release-gate.mjs /tmp/owner-g3
+          mkdir -p /tmp/owner-payload
+          node /tmp/owner-preview-static.mjs /tmp/owner-g3 /tmp/owner-payload/static
+          printf 'G5 MASTER INTEGRATION %s\nProtected owner preview. Not Gold Master. Not production.\n' "$COMMIT" > /tmp/owner-payload/static/BUILD_COMMIT.txt
+          node --input-type=module -e 'import {writeFileSync} from "node:fs"; writeFileSync("/tmp/owner-payload/config.json",JSON.stringify({version:3,routes:[{src:"/(.*)",headers:{"X-Robots-Tag":"noindex, nofollow"},continue:true},{src:"/(.*)\\.mjs",headers:{"Content-Type":"text/javascript; charset=utf-8"},continue:true},{handle:"filesystem"}]}))'
+          test -f /tmp/owner-payload/static/index.html
+          for d in .git 09_QA 09_PREVIEW_QA TITAN .github 11_MAINTENANCE 01_HANDOFF; do test ! -e "/tmp/owner-payload/static/$d"; done
+          grep -o "const BUILD_ID='[a-f0-9]*'" /tmp/owner-payload/static/sw.js
+      - uses: actions/upload-artifact@v4
+        with:
+          name: protected-owner-preview-output
+          path: /tmp/owner-payload/
+          retention-days: 1
+  preview:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --global vercel@48.12.0
+      - uses: actions/download-artifact@v4
+        with:
+          name: protected-owner-preview-output
+          path: .vercel/output
+      - name: Link existing project
+        run: |
+          set -euo pipefail
+          test -f .vercel/output/config.json && test -f .vercel/output/static/index.html
+          printf '%s\n' '{"projectId":"prj_BOFqG48lulMJeywOlSW5Os7g3plQ","orgId":"team_eApSKQqnKjRSYQ0tzsg9YJtl","projectName":"mindlab-vi-owner-preview"}' > .vercel/project.json
+      - name: Check protection, deploy preview, refuse-or-delete
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        shell: bash
+        run: |
+          set -uo pipefail
+          test -n "$VERCEL_TOKEN" || { echo "::error::VERCEL_TOKEN unavailable"; exit 1; }
+          curl --fail -s -H "Authorization: Bearer $VERCEL_TOKEN" 'https://api.vercel.com/v9/projects/prj_BOFqG48lulMJeywOlSW5Os7g3plQ?teamId=team_eApSKQqnKjRSYQ0tzsg9YJtl' -o /tmp/p.json || exit 1
+          node -e 'const p=require("/tmp/p.json");console.log("project",p.name,"| protection:",p.ssoProtection?.deploymentType??null);if(p.name!=="mindlab-vi-owner-preview"||!["all","preview"].includes(p.ssoProtection?.deploymentType))process.exit(1)' || { echo "::error::protection not active; nothing deployed"; exit 1; }
+          set +e
+          vercel deploy --prebuilt --yes --token "$VERCEL_TOKEN" >/tmp/v.out 2>/tmp/v.log; rc=$?
+          echo "vercel rc=$rc"; grep -vi token /tmp/v.log | tail -15; grep -vi token /tmp/v.out | tail -3
+          url=$(grep -Eo 'https://[a-z0-9.-]+\.vercel\.app' /tmp/v.out | tail -1)
+          case "$url" in https://*.vercel.app) ;; *) echo "deploy rc=$rc"; grep -vi token /tmp/v.log | tail -20; exit 1;; esac
+          open=0
+          for p in / /index.html /BUILD_COMMIT.txt /sw.js /GENERATION_MANIFEST.json /03_APPLICATION/index.html /LEGACY_NEURO/index.html /LEGACY_NEURO/motion/expedition-art.css /NEUROGENESIS/index.html /does-not-exist.txt; do
+            code=$(curl -s -o /tmp/b -w '%{http_code}' "$url$p")
+            leak=$(grep -c "MINDLAB\|5164560\|BUILD_ID\|mindlab6\|data-la-game" /tmp/b || true)
+            echo "GET $p without sign-in -> HTTP $code, app content in body: $leak"
+            case "$code" in 401|403|302|307) [ "$leak" = 0 ] || open=1 ;; *) open=1 ;; esac
+          done
+          host=${url#https://}
+          curl -s -H "Authorization: Bearer $VERCEL_TOKEN" "https://api.vercel.com/v13/deployments/$host?teamId=team_eApSKQqnKjRSYQ0tzsg9YJtl" -o /tmp/d.json
+          id=$(node -e 'const j=require("/tmp/d.json");console.error("state:",j.readyState,"| target:",j.target??"preview");console.log(j.id||"")')
+          if [ "$open" != 0 ]; then
+            curl -s -o /dev/null -w "delete deployment: HTTP %{http_code}\n" -X DELETE -H "Authorization: Bearer $VERCEL_TOKEN" "https://api.vercel.com/v13/deployments/$id?teamId=team_eApSKQqnKjRSYQ0tzsg9YJtl"
+            echo "::error::preview reachable without sign-in; deleted"; exit 1
+          fi
+          node -e 'const j=require("/tmp/d.json");if((j.target??null)==="production")process.exit(1)'
+          { echo "### G5 LIQUID EXPERIENCE protected owner preview"; echo "Commit: $COMMIT"; echo "URL: $url"; echo "Unauthenticated: refused (page, direct files, missing path)"; } >> "$GITHUB_STEP_SUMMARY"
+          echo "G5 preview: $url"
