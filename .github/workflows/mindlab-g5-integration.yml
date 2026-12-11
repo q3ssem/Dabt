@@ -1,0 +1,143 @@
+name: MindLab VI G5 liquid experience — integration (on the final engineering acceptance d2cd9b6)
+# Regression of what the G5 integration touches: units, six gates against d2cd9b6, the G5 screens and
+# behaviours (W01–W05), before/after screens, accessibility of the shell, audit corrections and remaining
+# items intact, CORE VI 77 engines, G1 upgrades (d2cd9b6 -> G5 and G3 -> G5) with real offline, saves.
+on:
+  push:
+    branches: ['g5/liquid-experience-111220261449']
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  BASE: d2cd9b60081d86d0a32085c9ace9eaa846d5b0a3
+  G3: 4909266506f134e6154cdac053e0738fcea00482
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Identity, units, gates against d2cd9b6
+        run: |
+          git worktree add --detach /tmp/base "$BASE"
+          (cd /tmp/base && node TITAN/tools/build-rc2.mjs /tmp/rel-base)
+          node TITAN/tools/build-engine-packages.mjs >/dev/null && git diff --exit-code 04_PUZZLES/PACKAGE_MANIFESTS.json
+          node TITAN/tools/build-world-offline-manifest.mjs --check
+          node TITAN/tools/build-generation.mjs --check
+          node tools/g1-generation.test.mjs
+          node TITAN/tools/build-rc2.mjs /tmp/rel-new
+          node TITAN/tools/release-gate.mjs /tmp/rel-new --previous /tmp/rel-base
+          test -f /tmp/rel-new/05_G5_ART/w01/W01_HERO_C_RUNTIME_1024_R03.webp
+  browser:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Install; trees base (d2cd9b6), G3 and the next generation
+        run: |
+          python -m pip install playwright pillow
+          python -m playwright install --with-deps ${{ matrix.browser }}
+          if [ "${{ matrix.browser }}" = chromium ]; then python -m playwright install chromium --only-shell || true; fi
+          git worktree add --detach /tmp/base "$BASE"; git worktree add --detach /tmp/g3 "$G3"
+          git worktree add --detach /tmp/next HEAD
+          cd /tmp/next && printf '\n/* g5-next marker */\n' >> 03_APPLICATION/style.css && node TITAN/tools/build-world-offline-manifest.mjs >/dev/null && node TITAN/tools/build-generation.mjs
+      - name: G5 screens and behaviours (W01–W05)
+        run: |
+          B=${{ matrix.browser }}
+          python 09_PREVIEW_QA/g5_regression.py . $B /tmp/g5r.json
+          python - <<'PY'
+          import json
+          d=json.load(open('/tmp/g5r.json'));h=d['home'];L=d['libraryPlay'];G=d['stageGate'];O=d['downloads']
+          assert h['loaded'] and h['src']=='W01_HERO_C_RUNTIME_768_R03.webp' and h['heroRequestsDpr3']==['W01_HERO_C_RUNTIME_768_R03.webp'], h
+          assert [p[0] for p in h['pills']]==['مواصلة الرحلة','عوالم العقل','السجل والإنجازات'] and all(p[1]>=48 for p in h['pills']), h['pills']
+          assert h['worldsFinal']==[['library','77 لغزًا · 9 أقسام'],['neuro','16 لعبة في أربعة مجالات'],['classic','40 لعبة كلاسيكية'],['seas','21 محطة في الرحلة'],['athran','24 محطة · مسار مستقل']], h['worldsFinal']
+          assert h['atlasInView'] and h['recordRoute']=='#progress' and h['continueNoHistory']=='#campaign', h
+          t=h['worldTargets'];assert t['library'].endswith('#library') and t['athran'].endswith('#side') and t['neuro'].endswith('NEUROGENESIS/index.html') and t['classic'].endswith('#family-classic') and 'seven-seas-host' in t['seas'], t
+          assert h['scale130']=={'pillsClipped':0,'docOverflowX':False,'worldsClipped':0}, h['scale130']
+          assert L['ambient']=='W05_BG_TEAL_WATER_WASH' and 'W05_BG_TEAL_WATER_WASH' in L['screenBg'] and all(b[2]>=48 for b in L['barArt']), L
+          assert L['recentState']==[['W03_STATE_IN_PROGRESS_RING.webp',True]] and L['continueRoute']=='#puzzle/pz_xloot', L
+          assert G['tiles'][0][2].startswith('W04_NODE_AVAILABLE') and G['tiles'][1][2].startswith('W04_STATE_LOCKED') and all(G['legend']) and G['solvedStage1'], G
+          assert G['afterReload'][0][2].startswith('W04_STATE_COMPLETED') and G['afterStage2'][1][2].startswith('W04_NODE_IN_PROGRESS'), G
+          assert G['resumeCta'] and G['resumeCta'][0]=='استئناف المرحلة 2' and G['resumeCta'][1]>=48 and G['resumeStarted'], G
+          assert O['offline']['activeDownload']==0 and all(O['offline']['notes']) and O['offline']['cloud'] and O['backOnline']['activeDownload']>=1 and not any(O['backOnline']['notes']) and not O['pageErrors'], O
+          assert d['heroDpr1']['src']=='W01_HERO_C_RUNTIME_512_R03.webp' and d['heroDpr1']['loaded'] and 'W01_HERO_C_RUNTIME_1024_R03.webp' not in d['heroDpr1']['requests'] and 'W01_HERO_C_RUNTIME_1536_R03.webp' not in d['heroDpr1']['requests'], d['heroDpr1']
+          assert not d['pageErrors'], d['pageErrors']
+          print('G5_REGRESSION PASS')
+          PY
+      - name: Before (d2cd9b6) / after screens
+        run: |
+          B=${{ matrix.browser }}
+          (cd /tmp/base && python $GITHUB_WORKSPACE/09_PREVIEW_QA/g5_capture.py . $B /tmp/g5shots before)
+          python 09_PREVIEW_QA/g5_capture.py . $B /tmp/g5shots after
+          python -c "import json;d=json.load(open('/tmp/g5shots/after_${{ matrix.browser }}.json'));assert not d['pageErrors'],d['pageErrors'];print('G5_SCREENS PASS')"
+      - name: Shell accessibility audit and language switch
+        run: |
+          python -m http.server 8765 --bind 127.0.0.1 >/dev/null 2>&1 & sleep 1
+          python 09_PREVIEW_QA/a11y.py ${{ matrix.browser }}
+      - name: Final acceptance items and audit corrections intact
+        run: |
+          B=${{ matrix.browser }}; mkdir -p /tmp/aud/after
+          python 09_PREVIEW_QA/final_acceptance_probe.py . $B /tmp/fa.json
+          python 09_PREVIEW_QA/audit_g4_capture.py . $B /tmp/aud/after after
+          python 09_PREVIEW_QA/audit_g4_offline_worlds.py . $B /tmp/aud/after after
+          python 09_PREVIEW_QA/audit_g4_interact.py . $B /tmp/aud/interact.json
+          python - <<'PY'
+          import json
+          b='${{ matrix.browser }}';f=json.load(open('/tmp/fa.json'))
+          assert not f['A']['pz_tmap']['ariaHasNav'] and not f['A']['pz_tmap']['tabReachesHidden'] and f['A']['after-leave']['tabReachesNav'], f['A']
+          assert f['B']['hist']==[{'g':'mylist','pts':225}] and f['B']['persistsReload'] and f['C']['offlineRoundSaved'] and f['C']['partialPack']['secondsInPreparing']<=3, (f['B'],f['C'])
+          d=json.load(open(f'/tmp/aud/after/after_{b}_geometry.json'))
+          assert d['pz_tmap']['overlapPx']==0 and d['pz_lock']['overlapPx']==0 and d['pz_laser']['emitterOverConditionsPx']==0 and d['pz_acity']['visibleWithoutScroll'] and d['downloads']['readingOrder'], d
+          o=json.load(open(f'/tmp/aud/after/after_{b}_offline_worlds.json'))
+          for w in ('athran','brain','seas'): assert o[w+' A-offline-missing']['guard']=='unavailable' and o[w+' B-online-missing']['guard']=='online', (w,o)
+          i=json.load(open('/tmp/aud/interact.json'));assert i['pz_laser']['solved'] and not i['pageErrors'], i
+          print('PRIOR_FIXES PASS')
+          PY
+      - name: CORE VI lifecycle — 77 package engines
+        run: |
+          python 09_PREVIEW_QA/g4_lifecycle_conformance.py ${{ matrix.browser }} . /tmp/lc.json
+          python -c "import json;d=json.load(open('/tmp/lc.json'));assert d['engines']==77 and d['pass']==77 and all(r['attributedCalls']>0 for r in d['rows']),d['fail']"
+      - name: Upgrades d2cd9b6 -> G5 and G3 -> G5 (G1 scenarios, real offline)
+        run: |
+          set -e; S=09_PREVIEW_QA/g1_scenarios.py; B=${{ matrix.browser }}
+          for i in 1 2 3; do python $S $B midplay /tmp/base . /tmp/base-midplay-$i.json; done
+          python $S $B collect /tmp/base . /tmp/base-collect.json
+          for i in 1 2 3; do python $S $B midplay /tmp/g3 . /tmp/g3-midplay-$i.json; done
+          python $S $B collect /tmp/g3 . /tmp/g3-collect.json
+          python 09_PREVIEW_QA/g4_upgrade_offline.py $B /tmp/base . /tmp/up-base.json
+          python 09_PREVIEW_QA/g4_upgrade_offline.py $B /tmp/g3 . /tmp/up-g3.json
+      - name: G1 fixes on G5 (reload upgrade x3, mid-play x3, rollback)
+        run: |
+          set -e; for i in 1 2 3; do G1_COLLECT_WAIT_MS=1000 python 09_PREVIEW_QA/g1_scenarios.py ${{ matrix.browser }} collect . /tmp/next /tmp/c$i.json; done
+          for i in 1 2 3; do python 09_PREVIEW_QA/g1_scenarios.py ${{ matrix.browser }} midplay . /tmp/next /tmp/m$i.json; done
+          python 09_PREVIEW_QA/g1_scenarios.py ${{ matrix.browser }} rollback /tmp/next . /tmp/rb.json
+      - name: Fresh offline lifecycle; saves identical to d2cd9b6
+        run: |
+          python 09_PREVIEW_QA/g3_r04c_offline_lifecycle.py ${{ matrix.browser }}
+          (cd /tmp/base && python $GITHUB_WORKSPACE/09_PREVIEW_QA/g3_r03b3_save_equivalence.py ${{ matrix.browser }} /tmp/base-save.json)
+          python 09_PREVIEW_QA/g3_r03b3_save_equivalence.py ${{ matrix.browser }} /tmp/new-save.json
+          diff -u /tmp/base-save.json /tmp/new-save.json && echo SAVES_IDENTICAL
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: g5-integration-${{ matrix.browser }}
+          path: |
+            /tmp/g5r.json
+            /tmp/g5shots
+            /tmp/fa.json
+            /tmp/lc.json
+            /tmp/*-save.json
+            /tmp/up-*.json
