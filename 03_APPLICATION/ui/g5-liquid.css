@@ -145,3 +145,35 @@ html[data-motion=reduce] :is(#screen.cr-enter,.cr-victory[open]){animation:g5-fa
    ivory card (opacity .84) so pieces and text keep their contrast; the art is not altered. */
 #screen[data-g5-ambient] .puzzle-runtime{background:rgba(250,247,240,.84);border-radius:18px;box-shadow:0 1px 0 rgba(122,90,26,.18),0 8px 24px rgba(38,30,22,.08)}
 html[data-contrast=high] #screen[data-g5-ambient] .puzzle-runtime{background:#FAF7F0}
+
+/* ---- G5 deep polish · W10–W13 bound to real functions ---- */
+/* W10 toggle: the global sound switch (aria-pressed is the real mute state). */
+.mast #sound{display:inline-flex;align-items:center;gap:8px}
+.mast #sound::after{content:'';inline-size:44px;block-size:26px;flex:none;background:center/contain no-repeat url(art/g5/W10_CTRL_TOGGLE_OFF.webp)}
+.mast #sound[aria-pressed=true]::after{background-image:url(art/g5/W10_CTRL_TOGGLE_ON.webp)}
+/* W10 warning badge: the save-failure notice (a real error state). */
+.g5-warning{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.g5-warning::before{content:'';inline-size:34px;block-size:34px;flex:none;background:center/contain no-repeat url(art/g5/W10_UI_WARNING_BADGE.webp)}
+/* W11 crystal gateway: a download pack whose files are all stored and verified on this device. */
+[data-g5-ready="1"]>h3{display:flex;align-items:center;gap:8px}
+[data-g5-ready="1"]>h3::after{content:'';inline-size:32px;block-size:32px;flex:none;background:center/contain no-repeat url(art/g5/W11_UI_CRYSTAL_GATEWAY_SEAL.webp)}
+/* W13 world icon for the brain-games world in the main navigation (WORLD_ATLAS binding). */
+nav[aria-label="التنقل الرئيسي"]>button[data-page=brain]::before{background-image:url(art/g5/W13_ICON_WORLD_NEUROGENESIS.webp)}
+/* W07 sprites in the Seven Seas station list. */
+/* station card: number + full-width title on the first line; the W07 sprite and the status on the second */
+.station:has(.g5-station-sprite){flex-wrap:wrap;align-items:center;row-gap:4px}
+.station:has(.g5-station-sprite)>.number{order:0}
+.station:has(.g5-station-sprite)>div{order:1;flex:1 1 0;min-inline-size:0}
+.station .g5-station-sprite{order:2;inline-size:44px;block-size:44px;object-fit:contain;flex:none;margin-inline-start:auto}
+.station:has(.g5-station-sprite)>.station-status{order:3;flex:0 0 auto}
+.station:has(.g5-station-sprite)::after{content:'';order:1;flex-basis:100%}
+/* G5 deep polish · per-puzzle goal line in the runtime bar (popover; no layout shift for the board). */
+.runtime-bar{position:relative}
+.g5-brief{position:static}
+.g5-sr{position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.g5-brief>summary{display:inline-flex;align-items:center;justify-content:center;min-block-size:48px;min-inline-size:48px;padding:0;border-radius:14px;border:1px solid #C59B38;background:#FAF7F0;color:#261E16;font-weight:700;cursor:pointer;list-style:none}
+.g5-brief>summary::-webkit-details-marker{display:none}
+.g5-brief>summary::before{content:'';inline-size:24px;block-size:24px;background:center/contain no-repeat url(art/g5/W05_CTRL_HELP.webp)}
+.g5-brief>summary::before{inline-size:32px;block-size:32px}
+.g5-brief[open]>p{position:absolute;inset-inline:8px;inset-block-start:calc(100% + 4px);z-index:5;margin:0;padding:10px 14px;border-radius:14px;background:#FAF7F0;border:1px solid #C59B38;color:#261E16;line-height:1.6;box-shadow:0 8px 24px rgba(38,30,22,.16);animation:g5-fade 150ms linear both}
+.g5-brief>summary:focus-visible{outline:3px solid #C59B38;outline-offset:2px}

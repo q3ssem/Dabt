@@ -59,6 +59,7 @@ jobs:
           B=${{ matrix.browser }}
           python 09_PREVIEW_QA/g5_regression.py . $B /tmp/g5r.json
           python 09_PREVIEW_QA/g5c_integration.py . $B /tmp/g5c.json
+          python 09_PREVIEW_QA/g5d_integration.py . $B /tmp/g5d.json
           python 09_PREVIEW_QA/g5_polish_check.py . $B /tmp/g5polish && python -c "import json;d=json.load(open('/tmp/g5polish/polish.json'));u=sum((v or {}).get('untagged',0) for v in d['puzzles'].values());assert len(d['puzzles'])==77 and not d['pageerrors'] and u==0,(u,d['pageerrors']);print('G5_POLISH_PASS')"
           python - <<'PY'
           import json

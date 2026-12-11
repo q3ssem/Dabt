@@ -1,0 +1,695 @@
+{
+ "pz_rid": {
+  "mech": "assign",
+  "accent": "#7A5A1A",
+  "section": "logic",
+  "pieces": ".crate,.fruit-pair",
+  "selected": null,
+  "brief": "حدّد المحتوى الحقيقي لكل صندوق؛ كل الملصقات خاطئة.",
+  "motion": "press scale 0.95, 140 ms cubic-bezier(.22,1,.36,1); selection ring 3px accent; reduced motion: none"
+ },
+ "pz_river": {
+  "mech": "ferry",
+  "accent": "#7A5A1A",
+  "section": "stage_movement",
+  "pieces": ".animal,.ring",
+  "selected": null,
+  "brief": "انقل الجميع إلى الضفة الأخرى دون ترك زوج محظور بلا ورد.",
+  "motion": "press scale 0.95, 140 ms cubic-bezier(.22,1,.36,1); selection ring 3px accent; reduced motion: none"
+ },
+ "pz_rush": {
+  "mech": "slide",
+  "accent": "#7A5A1A",
+  "section": "stage_movement",
+  "pieces": ".car",
+  "selected": null,
+  "brief": "حرّك السيارات على مساراتها حتى تخرج الحمراء من البوابة.",
+  "motion": "press scale .96, 140 ms; travel stays the engine's (no added transform)"
+ },
+ "pz_lock": {
+  "mech": "dial",
+  "accent": "#7A5A1A",
+  "section": "stage_logic",
+  "pieces": ".digit,.lockbutton",
+  "selected": null,
+  "brief": "استنتج الرقم السري من قرائن النقوش، ثم تحقّق.",
+  "motion": "press scale 0.93, 140 ms cubic-bezier(.22,1,.36,1); selection ring 3px accent; reduced motion: none"
+ },
+ "pz_pipe": {
+  "mech": "rotate",
+  "accent": "#7A5A1A",
+  "section": "stage_engineering",
+  "pieces": ".af-cell,.af-rotor",
+  "selected": null,
+  "brief": "دوّر القطع حتى تتصل الأنابيب كلها بلا تسريب.",
+  "motion": "quarter-turn press: scale .92 + brightness 1.08, 140 ms; the engine's own rotation is untouched"
+ },
+ "pz_grid": {
+  "mech": "assign",
+  "accent": "#7A5A1A",
+  "section": "logic",
+  "pieces": ".cell,.person",
+  "selected": null,
+  "brief": "وزّع الخصائص بحيث يختلف كل رحّالة في كل عمود.",
+  "motion": "press scale 0.95, 140 ms cubic-bezier(.22,1,.36,1); selection ring 3px accent; reduced motion: none"
+ },
+ "pz_scale": {
+  "mech": "weigh",
+  "accent": "#7A5A1A",
+  "section": "logic",
+  "pieces": ".coin",
+  "selected": null,
+  "brief": "اكشف القطعة المختلفة ونوعها بثلاث وزنات فقط.",
+  "motion": "press scale 0.95, 140 ms cubic-bezier(.22,1,.36,1); selection ring 3px accent; reduced motion: none"
+ },
+ "pz_laser": {
+  "mech": "rotate",
+  "accent": "#7A5A1A",
+  "section": "stage_engineering",
+  "pieces": ".piece,.chip,.classic-mirror",
+  "selected": null,
+  "brief": "دوّر المرايا ليضيء الشعاعان كل البلورات بشروطها.",
+  "motion": "quarter-turn press: scale .92 + brightness 1.08, 140 ms; the engine's own rotation is untouched"
+ },
+ "pz_sudo": {
+  "mech": "fill",
+  "accent": "#7A5A1A",
+  "section": "logic",
+  "pieces": "#board>*:not(.fixed)",
+  "selected": null,
+  "brief": "ستة أشكال بلا تكرار في الصف والعمود والمجموعة.",
+  "motion": "press scale 0.94, 140 ms cubic-bezier(.22,1,.36,1); selection ring 3px accent; reduced motion: none"
+ },
+ "pz_flow": {
+  "mech": "path",
+  "accent": "#7A5A1A",
+  "section": "stage_engineering",
+  "pieces": ".tile",
+  "selected": null,
+  "brief": "صِل كل ختم بتوأمه واملأ اللوحة بلا تقاطع.",
+  "motion": "trace: touch-action none on the cells so a finger stroke never scrolls; press scale .97"
+ },
+ "pz_tan": {
+  "mech": "place",
+  "accent": "#7A5A1A",
+  "section": "stage_spatial",
+  "pieces": ".piece,.region",
+  "selected": ".chosen",
+  "brief": "غطِّ التجويف بالقطع الثماني دون تداخل.",
+  "motion": "press scale 0.95, 140 ms cubic-bezier(.22,1,.36,1); selection ring 3px accent; reduced motion: none"
+ },
+ "pz_tent": {
+  "mech": "cycle",
+  "accent": "#7A5A1A",
+  "section": "logic",
+  "pieces": ".cell",
+  "selected": null,
+  "brief": "ضع خيمة بجوار كل شجرة، ولا تتلامس الخيام.",
+  "motion": "press scale 0.94, 140 ms cubic-bezier(.22,1,.36,1); selection ring 3px accent; reduced motion: none"
+ },
+ "pz_door": {
+  "mech": "judge",
+  "accent": "#7A5A1A",
+  "section": "stage_logic",
+  "pieces": ".pose,.guards>*",
+  "selected": null,
+  "brief": "نقش واحد صادق؛ وجّه الحراس ثم انقل المفتاح للباب الصحيح.",
+  "motion": "press scale 0.95, 140 ms cubic-bezier(.22,1,.36,1); selection ring 3px accent; reduced motion: none"
+ },
+ "pz_lights": {
+  "mech": "toggle",
+  "accent": "#7A5A1A",
+  "section": "logic",
+  "pieces": ".lamp,.stone",
+  "selected": null,
+  "brief": "أطفئ كل المصابيح؛ اللمسة تعكس المصباح وجيرانه.",
+  "motion": "press scale 0.93, 140 ms cubic-bezier(.22,1,.36,1); selection ring 3px accent; reduced motion: none"
+ },
+ "pz_untangle": {
+  "mech": "drag",
+  "accent": "#7A5A1A",
+  "section": "stage_spatial",
+  "pieces": ".ring",
+  "selected": null,
+  "brief": "اسحب الحلقات حتى لا يتقاطع أي حبلين.",
+  "motion": "grab lift: scale 1.06 + soft shadow while held; touch-action none on the pieces only"
+ },
+ "pz_stroke": {
+  "mech": "path",
+  "accent": "#7A5A1A",
+  "section": "stage_spatial",
+  "pieces": ".node",
+  "selected": null,
+  "brief": "ارسم الشكل كاملًا بخط واحد دون تكرار أي ضلع.",
+  "motion": "trace: touch-action none on the cells so a finger stroke never scrolls; press scale .97"
+ },
+ "pz_binary": {
+  "mech": "cycle",
+  "accent": "#7A5A1A",
+  "section": "stage_logic",
+  "pieces": ".tile,.cell",
+  "selected": null,
+  "brief": "ثلاث شموس وثلاثة أقمار في كل صف وعمود، بلا ثلاثة متتالية.",
+  "motion": "press scale 0.94, 140 ms cubic-bezier(.22,1,.36,1); selection ring 3px accent; reduced motion: none"
+ },
+ "pz_ice": {
+  "mech": "slide",
+  "accent": "#7A5A1A",
+  "section": "stage_movement",
+  "pieces": ".cell",
+  "selected": null,
+  "brief": "انزلق على الجليد حتى تتوقف عند البيت الدافئ.",
+  "motion": "press scale .96, 140 ms; travel stays the engine's (no added transform)"
+ },
+ "pz_tpath": {
+  "mech": "path",
+  "accent": "#8A4B1F",
+  "section": "pirate",
+  "pieces": ".cell",
+  "selected": null,
+  "brief": "ارسم الرحلة: خمسة مقاطع مستقيمة لا تعبر خانة مرتين.",
+  "motion": "trace: touch-action none on the cells so a finger stroke never scrolls; press scale .97"
+ },
+ "pz_xreef": {
+  "mech": "slide",
+  "accent": "#8A4B1F",
+  "section": "pirate",
+  "pieces": ".cell",
+  "selected": null,
+  "brief": "اسحب القارب؛ ينزلق حتى الشعاب. بلغ الخليج في الحركات المتاحة.",
+  "motion": "press scale .96, 140 ms; travel stays the engine's (no added transform)"
+ },
+ "pz_xbridge": {
+  "mech": "place",
+  "accent": "#8A4B1F",
+  "section": "pirate",
+  "pieces": ".span,.pillar,.foundation",
+  "selected": null,
+  "brief": "ابنِ الجسر بألواح ينتهي كل منها فوق عمود أو الضفة.",
+  "motion": "press scale 0.95, 140 ms cubic-bezier(.22,1,.36,1); selection ring 3px accent; reduced motion: none"
+ },
+ "pz_xcave": {
+  "mech": "sequence",
+  "accent": "#8A4B1F",
+  "section": "pirate",
+  "pieces": ".torch,.torch-btn,.slot",
+  "selected": null,
+  "brief": "أشعل كل مشعل مرتين متبعًا النقوش.",
+  "motion": "press scale 0.94, 140 ms cubic-bezier(.22,1,.36,1); selection ring 3px accent; reduced motion: none"
+ },
+ "pz_xloot": {
+  "mech": "assign",
+  "accent": "#8A4B1F",
+  "section": "pirate",
+  "pieces": ".bag,.sack",
+  "selected": null,
+  "brief": "قسّم الأكياس بين القبطان والبحّار وفق الشروط.",
+  "motion": "press scale 0.95, 140 ms cubic-bezier(.22,1,.36,1); selection ring 3px accent; reduced motion: none"
+ },
+ "pz_tmap": {
+  "mech": "judge",
+  "accent": "#8A4B1F",
+  "section": "pirate",
+  "pieces": ".cell,.landmark",
+  "selected": null,
+  "brief": "حدّد القرينة الكاذبة، ثم المس موضع الكنز.",
+  "motion": "press scale 0.95, 140 ms cubic-bezier(.22,1,.36,1); selection ring 3px accent; reduced motion: none"
+ },
+ "pz_tdig": {
+  "mech": "probe",
+  "accent": "#8A4B1F",
+  "section": "pirate",
+  "pieces": ".dig,.land",
+  "selected": null,
+  "brief": "اقرأ المسافات واحفر بأقل عدد ممكن حتى تجد الكنز.",
+  "motion": "press scale 0.95, 140 ms cubic-bezier(.22,1,.36,1); selection ring 3px accent; reduced motion: none"
+ },
+ "pz_xlock": {
+  "mech": "dial",
+  "accent": "#8A4B1F",
+  "section": "pirate",
+  "pieces": ".med,.lock-row button",
+  "selected": null,
+  "brief": "استنتج الرموز الثلاثة من سجلات القفل.",
+  "motion": "press scale 0.93, 140 ms cubic-bezier(.22,1,.36,1); selection ring 3px accent; reduced motion: none"
+ },
+ "pz_yhold": {
+  "mech": "step",
+  "accent": "#2F5E57",
+  "section": "wreck",
+  "pieces": ".cell,.prop",
+  "selected": null,
+  "brief": "اجمع المفتاح وافتح الأبواب قبل أن يرتفع الماء.",
+  "motion": "press scale .95, 140 ms; the engine owns the move"
+ },
+ "pz_ytide": {
+  "mech": "step",
+  "accent": "#2F5E57",
+  "section": "wreck",
+  "pieces": ".cell,.prop,.marker",
+  "selected": null,
+  "brief": "اعبر الصخور إلى الشاطئ قبل أن يغمرها المد.",
+  "motion": "press scale .95, 140 ms; the engine owns the move"
+ },
+ "pz_ydoor": {
+  "mech": "rotate",
+  "accent": "#2F5E57",
+  "section": "wreck",
+  "pieces": ".face button,.face>*",
+  "selected": null,
+  "brief": "حرّك الأذرع حتى تطابق الرموز في الأعلى.",
+  "motion": "quarter-turn press: scale .92 + brightness 1.08, 140 ms; the engine's own rotation is untouched"
+ },
+ "pz_zcomp": {
+  "mech": "aim",
+  "accent": "#2F5E57",
+  "section": "wreck",
+  "pieces": ".raydot,.land,.water",
+  "selected": ".selected",
+  "brief": "اضبط اتجاه المعالم، ثم احفر عند تقاطع الأشعة.",
+  "motion": "press scale 0.95, 140 ms cubic-bezier(.22,1,.36,1); selection ring 3px accent; reduced motion: none"
+ },
+ "pz_zroute": {
+  "mech": "step",
+  "accent": "#2F5E57",
+  "section": "wreck",
+  "pieces": ".cell",
+  "selected": null,
+  "brief": "تقدّم خانة خانة دون أن تلتقي الأفاعي المتحركة.",
+  "motion": "press scale .95, 140 ms; the engine owns the move"
+ },
+ "pz_zcur": {
+  "mech": "rotate",
+  "accent": "#2F5E57",
+  "section": "wreck",
+  "pieces": ".current,.gate",
+  "selected": null,
+  "brief": "دوّر البوابات ومرّ بالمحطات بالترتيب حتى الصدفة.",
+  "motion": "quarter-turn press: scale .92 + brightness 1.08, 140 ms; the engine's own rotation is untouched"
+ },
+ "pz_zcode": {
+  "mech": "assign",
+  "accent": "#2F5E57",
+  "section": "wreck",
+  "pieces": ".cipher,.keyboard button",
+  "selected": null,
+  "brief": "فك الرموز: كل رمز حرف واحد في كل السجلات.",
+  "motion": "press scale 0.95, 140 ms cubic-bezier(.22,1,.36,1); selection ring 3px accent; reduced motion: none"
+ },
+ "pz_zharp": {
+  "mech": "sequence",
+  "accent": "#2F5E57",
+  "section": "wreck",
+  "pieces": ".string",
+  "selected": null,
+  "brief": "اعزف النغمات بالترتيب الذي تكشفه الأوتار.",
+  "motion": "press scale 0.94, 140 ms cubic-bezier(.22,1,.36,1); selection ring 3px accent; reduced motion: none"
+ },
+ "pz_zshadow": {
+  "mech": "place",
+  "accent": "#2F5E57",
+  "section": "wreck",
+  "pieces": ".cell,.lamp,.socket-mark",
+  "selected": null,
+  "brief": "ضع ثلاثة مصابيح لتطابق الظلال النقوش.",
+  "motion": "press scale 0.95, 140 ms cubic-bezier(.22,1,.36,1); selection ring 3px accent; reduced motion: none"
+ },
+ "pz_znim": {
+  "mech": "turn",
+  "accent": "#2F5E57",
+  "section": "wreck",
+  "pieces": ".scale-action,.dragon",
+  "selected": null,
+  "brief": "خذ الحراشف بدورك واترك التنين أمام الخسارة.",
+  "motion": "press scale 0.95, 140 ms cubic-bezier(.22,1,.36,1); selection ring 3px accent; reduced motion: none"
+ },
+ "pz_zthrone": {
+  "mech": "place",
+  "accent": "#2F5E57",
+  "section": "wreck",
+  "pieces": ".throne-slot,.socketpos",
+  "selected": null,
+  "brief": "ضع الأدوات الثلاث وفق النقوش؛ واحد منها كاذب.",
+  "motion": "press scale 0.95, 140 ms cubic-bezier(.22,1,.36,1); selection ring 3px accent; reduced motion: none"
+ },
+ "pz_plock": {
+  "mech": "dial",
+  "accent": "#2E73B5",
+  "section": "palace",
+  "pieces": ".hanging-lock",
+  "selected": null,
+  "brief": "اضبط أرقام الأقفال لتتحقق العلاقات كلها.",
+  "motion": "press scale 0.93, 140 ms cubic-bezier(.22,1,.36,1); selection ring 3px accent; reduced motion: none"
+ },
+ "pz_pliar": {
+  "mech": "judge",
+  "accent": "#2E73B5",
+  "section": "palace",
+  "pieces": ".statue,.door",
+  "selected": null,
+  "brief": "باب واحد صحيح؛ حدّد الصادق والكاذب بلا تناقض.",
+  "motion": "press scale 0.95, 140 ms cubic-bezier(.22,1,.36,1); selection ring 3px accent; reduced motion: none"
+ },
+ "pz_pclock": {
+  "mech": "dial",
+  "accent": "#2E73B5",
+  "section": "palace",
+  "pieces": ".clocks button,.clock",
+  "selected": null,
+  "brief": "أعد الساعات الثلاث إلى ١٢ بالتروس ثم اقرع الجرس.",
+  "motion": "press scale 0.93, 140 ms cubic-bezier(.22,1,.36,1); selection ring 3px accent; reduced motion: none"
+ },
+ "pz_pboss1": {
+  "mech": "judge",
+  "accent": "#2E73B5",
+  "section": "palace",
+  "pieces": ".door,.statement,.clock",
+  "selected": ".selected-key",
+  "brief": "نقشان صادقان؛ اختر الباب ودقة الفتح الموافقة لها.",
+  "motion": "press scale 0.95, 140 ms cubic-bezier(.22,1,.36,1); selection ring 3px accent; reduced motion: none"
+ },
+ "pz_plib": {
+  "mech": "order",
+  "accent": "#2E73B5",
+  "section": "palace",
+  "pieces": ".strip",
+  "selected": null,
+  "brief": "رتّب القصاصات لتتصل نهاية كل واحدة ببداية التالية.",
+  "motion": "press scale 0.95, 140 ms cubic-bezier(.22,1,.36,1); selection ring 3px accent; reduced motion: none"
+ },
+ "pz_pmirror": {
+  "mech": "rotate",
+  "accent": "#2E73B5",
+  "section": "palace",
+  "pieces": ".cell,.label",
+  "selected": null,
+  "brief": "دوّر المرايا لتضيء كل بلورة بلونها.",
+  "motion": "quarter-turn press: scale .92 + brightness 1.08, 140 ms; the engine's own rotation is untouched"
+ },
+ "pz_pgarden": {
+  "mech": "toggle",
+  "accent": "#2E73B5",
+  "section": "palace",
+  "pieces": ".garden-node,.garden-channel",
+  "selected": null,
+  "brief": "افتح البوابات لتسقي كل زهرة بحاجتها.",
+  "motion": "press scale 0.93, 140 ms cubic-bezier(.22,1,.36,1); selection ring 3px accent; reduced motion: none"
+ },
+ "pz_pqueen": {
+  "mech": "cycle",
+  "accent": "#2E73B5",
+  "section": "palace",
+  "pieces": ".tile,.unknown",
+  "selected": null,
+  "brief": "أكمل انعكاس اللوحة وفق أعداد الجواهر.",
+  "motion": "press scale 0.94, 140 ms cubic-bezier(.22,1,.36,1); selection ring 3px accent; reduced motion: none"
+ },
+ "pz_parm": {
+  "mech": "place",
+  "accent": "#2E73B5",
+  "section": "palace",
+  "pieces": ".tile,.ceramic,.cell",
+  "selected": null,
+  "brief": "املأ التجاويف بكل القطع؛ اختر ودوّر ثم ضع.",
+  "motion": "press scale 0.95, 140 ms cubic-bezier(.22,1,.36,1); selection ring 3px accent; reduced motion: none"
+ },
+ "pz_pjail": {
+  "mech": "order",
+  "accent": "#2E73B5",
+  "section": "palace",
+  "pieces": ".tile,.slot",
+  "selected": null,
+  "brief": "حدّد الشاهد الكاذب ورتّب الوقائع زمنيًا.",
+  "motion": "press scale 0.95, 140 ms cubic-bezier(.22,1,.36,1); selection ring 3px accent; reduced motion: none"
+ },
+ "pz_pobs": {
+  "mech": "drag",
+  "accent": "#2E73B5",
+  "section": "palace",
+  "pieces": ".cell,.blue",
+  "selected": null,
+  "brief": "حرّك الشفافة ودوّرها حتى تتطابق النجوم.",
+  "motion": "grab lift: scale 1.06 + soft shadow while held; touch-action none on the pieces only"
+ },
+ "pz_peng": {
+  "mech": "dial",
+  "accent": "#2E73B5",
+  "section": "palace",
+  "pieces": ".clock,.dialFace,.star",
+  "selected": null,
+  "brief": "اضبط الدقات لتشير الساعات إلى ١٢ وتطابق الكوكبة.",
+  "motion": "press scale 0.93, 140 ms cubic-bezier(.22,1,.36,1); selection ring 3px accent; reduced motion: none"
+ },
+ "pz_pmaze": {
+  "mech": "step",
+  "accent": "#2E73B5",
+  "section": "palace",
+  "pieces": ".cell,.room-art,.traveler",
+  "selected": null,
+  "brief": "قد الرحالة عبر غرف تدور بعد كل خطوة.",
+  "motion": "press scale .95, 140 ms; the engine owns the move"
+ },
+ "pz_pcrypt": {
+  "mech": "cycle",
+  "accent": "#2E73B5",
+  "section": "palace",
+  "pieces": ".cell",
+  "selected": null,
+  "brief": "لوّن الخانات وفق أطوال المجموعات في الصفوف والأعمدة.",
+  "motion": "press scale 0.94, 140 ms cubic-bezier(.22,1,.36,1); selection ring 3px accent; reduced motion: none"
+ },
+ "pz_pvalve": {
+  "mech": "dial",
+  "accent": "#7A5A1A",
+  "section": "stage_engineering",
+  "pieces": ".ab-stage-btn,.ab-pipe,.ab-tank",
+  "selected": null,
+  "brief": "اضبط التدفق في الصمامات حتى تمتلئ الخزانات.",
+  "motion": "press scale 0.93, 140 ms cubic-bezier(.22,1,.36,1); selection ring 3px accent; reduced motion: none"
+ },
+ "pz_plast": {
+  "mech": "order",
+  "accent": "#2E73B5",
+  "section": "palace",
+  "pieces": ".witness,.tile",
+  "selected": null,
+  "brief": "رتّب الأحداث ثم حدّد الشاهد الكاذب الوحيد.",
+  "motion": "press scale 0.95, 140 ms cubic-bezier(.22,1,.36,1); selection ring 3px accent; reduced motion: none"
+ },
+ "pz_pdragon": {
+  "mech": "assign",
+  "accent": "#2E73B5",
+  "section": "palace",
+  "pieces": ".num,.dragons button",
+  "selected": ".selected",
+  "brief": "اكتشف الرمز الدخيل وصحّحه ثم اختر التالي.",
+  "motion": "press scale 0.95, 140 ms cubic-bezier(.22,1,.36,1); selection ring 3px accent; reduced motion: none"
+ },
+ "pz_phall": {
+  "mech": "dial",
+  "accent": "#2E73B5",
+  "section": "palace",
+  "pieces": ".royal,.dial-art",
+  "selected": null,
+  "brief": "اضبط الأقراص بأرقام مختلفة توافق كل القرائن.",
+  "motion": "press scale 0.93, 140 ms cubic-bezier(.22,1,.36,1); selection ring 3px accent; reduced motion: none"
+ },
+ "pz_pheart": {
+  "mech": "place",
+  "accent": "#2E73B5",
+  "section": "palace",
+  "pieces": ".balance-hook,.weight-art",
+  "selected": null,
+  "brief": "علّق القطع ليتساوى العزم في الجهتين.",
+  "motion": "press scale 0.95, 140 ms cubic-bezier(.22,1,.36,1); selection ring 3px accent; reduced motion: none"
+ },
+ "pz_aarch": {
+  "mech": "assign",
+  "accent": "#5E7A3A",
+  "section": "atheran",
+  "pieces": ".ml-choice-chip,.ledger-row",
+  "selected": null,
+  "brief": "استعد أسماء القادة ومصائر رحلاتهم من القرائن.",
+  "motion": "press scale 0.95, 140 ms cubic-bezier(.22,1,.36,1); selection ring 3px accent; reduced motion: none"
+ },
+ "pz_aport": {
+  "mech": "route",
+  "accent": "#5E7A3A",
+  "section": "atheran",
+  "pieces": ".route",
+  "selected": null,
+  "brief": "اختر مسارًا يصل في الموعد ضمن الوقود ومنارة واحدة.",
+  "motion": "press scale 0.96, 140 ms cubic-bezier(.22,1,.36,1); selection ring 3px accent; reduced motion: none"
+ },
+ "pz_alight": {
+  "mech": "sequence",
+  "accent": "#5E7A3A",
+  "section": "atheran",
+  "pieces": ".shutter",
+  "selected": null,
+  "brief": "أعد إشارة المنارة كما وردت في السجل.",
+  "motion": "press scale 0.94, 140 ms cubic-bezier(.22,1,.36,1); selection ring 3px accent; reduced motion: none"
+ },
+ "pz_acur": {
+  "mech": "place",
+  "accent": "#5E7A3A",
+  "section": "atheran",
+  "pieces": ".current,.dock,.cargo",
+  "selected": null,
+  "brief": "حمّل المراسي ليصل كل غرض إلى أثره على الشاطئ.",
+  "motion": "press scale 0.95, 140 ms cubic-bezier(.22,1,.36,1); selection ring 3px accent; reduced motion: none"
+ },
+ "pz_ashell": {
+  "mech": "dial",
+  "accent": "#5E7A3A",
+  "section": "atheran",
+  "pieces": ".shell-slot,.pitch",
+  "selected": null,
+  "brief": "استنتج النغمة الناقصة لتُقرأ الأغنية من الجهتين.",
+  "motion": "press scale 0.93, 140 ms cubic-bezier(.22,1,.36,1); selection ring 3px accent; reduced motion: none"
+ },
+ "pz_aroot": {
+  "mech": "step",
+  "accent": "#5E7A3A",
+  "section": "atheran",
+  "pieces": ".rootcell,.rootart",
+  "selected": null,
+  "brief": "اصعد عبر الجذور المتحركة إلى الضفة العليا.",
+  "motion": "press scale .95, 140 ms; the engine owns the move"
+ },
+ "pz_aring": {
+  "mech": "aim",
+  "accent": "#5E7A3A",
+  "section": "atheran",
+  "pieces": ".ring,.mark",
+  "selected": null,
+  "brief": "طابق إطار العينة مع سجل الحلقات.",
+  "motion": "press scale 0.95, 140 ms cubic-bezier(.22,1,.36,1); selection ring 3px accent; reduced motion: none"
+ },
+ "pz_ashade": {
+  "mech": "probe",
+  "accent": "#5E7A3A",
+  "section": "atheran",
+  "pieces": ".tile",
+  "selected": null,
+  "brief": "ارسم ظلال الساعات ثم اختر موضع المدخل.",
+  "motion": "press scale 0.95, 140 ms cubic-bezier(.22,1,.36,1); selection ring 3px accent; reduced motion: none"
+ },
+ "pz_aswarm": {
+  "mech": "dial",
+  "accent": "#5E7A3A",
+  "section": "atheran",
+  "pieces": ".digcell,.sand",
+  "selected": null,
+  "brief": "اضبط الرياح لتكشف الذهب وتبقي طبقة على الريش.",
+  "motion": "press scale 0.93, 140 ms cubic-bezier(.22,1,.36,1); selection ring 3px accent; reduced motion: none"
+ },
+ "pz_aecho": {
+  "mech": "probe",
+  "accent": "#5E7A3A",
+  "section": "atheran",
+  "pieces": ".echo-cell",
+  "selected": null,
+  "brief": "حدّد المصدر الذي يوافق أزمنة وصول الأصداء.",
+  "motion": "press scale 0.95, 140 ms cubic-bezier(.22,1,.36,1); selection ring 3px accent; reduced motion: none"
+ },
+ "pz_avsong": {
+  "mech": "dial",
+  "accent": "#5E7A3A",
+  "section": "atheran",
+  "pieces": ".melody,.pitch",
+  "selected": null,
+  "brief": "استنتج قانون الوادي وأعد الأغنية من صداها.",
+  "motion": "press scale 0.93, 140 ms cubic-bezier(.22,1,.36,1); selection ring 3px accent; reduced motion: none"
+ },
+ "pz_agiant": {
+  "mech": "probe",
+  "accent": "#5E7A3A",
+  "section": "atheran",
+  "pieces": ".cell,.foot,.tag",
+  "selected": null,
+  "brief": "توقّع موضع كل عملاق بعد حركتين.",
+  "motion": "press scale 0.95, 140 ms cubic-bezier(.22,1,.36,1); selection ring 3px accent; reduced motion: none"
+ },
+ "pz_aherd": {
+  "mech": "step",
+  "accent": "#5E7A3A",
+  "section": "atheran",
+  "pieces": ".cell,.token",
+  "selected": null,
+  "brief": "اجمع الإشارتين واخرج في النبضة الصحيحة.",
+  "motion": "press scale .95, 140 ms; the engine owns the move"
+ },
+ "pz_abridge": {
+  "mech": "path",
+  "accent": "#5E7A3A",
+  "section": "atheran",
+  "pieces": ".node,.beam",
+  "selected": null,
+  "brief": "ارسم طريق نهى عبر المنصات المتصلة إلى المنارة.",
+  "motion": "trace: touch-action none on the cells so a finger stroke never scrolls; press scale .97"
+ },
+ "pz_asilent": {
+  "mech": "observe",
+  "accent": "#5E7A3A",
+  "section": "atheran",
+  "pieces": ".scene>*",
+  "selected": null,
+  "brief": "شاهد الأثر في الماء ثم اربط كل كائن بمكانه.",
+  "motion": "press scale 0.97, 140 ms cubic-bezier(.22,1,.36,1); selection ring 3px accent; reduced motion: none"
+ },
+ "pz_alayer": {
+  "mech": "order",
+  "accent": "#5E7A3A",
+  "section": "atheran",
+  "pieces": ".slot,.event",
+  "selected": null,
+  "brief": "رتّب الأحداث من الأقدم إلى الأحدث.",
+  "motion": "press scale 0.95, 140 ms cubic-bezier(.22,1,.36,1); selection ring 3px accent; reduced motion: none"
+ },
+ "pz_acity": {
+  "mech": "probe",
+  "accent": "#5E7A3A",
+  "section": "atheran",
+  "pieces": ".city-node",
+  "selected": null,
+  "brief": "تتبّع الاعتماد لتعرف أي نوع انطفأ أولًا.",
+  "motion": "press scale 0.95, 140 ms cubic-bezier(.22,1,.36,1); selection ring 3px accent; reduced motion: none"
+ },
+ "pz_asong": {
+  "mech": "assign",
+  "accent": "#5E7A3A",
+  "section": "atheran",
+  "pieces": ".music-card",
+  "selected": ".chosen-herd",
+  "brief": "قارن التسجيلين لتعرف أي قطيع غاب.",
+  "motion": "press scale 0.95, 140 ms cubic-bezier(.22,1,.36,1); selection ring 3px accent; reduced motion: none"
+ },
+ "pz_aflow": {
+  "mech": "dial",
+  "accent": "#5E7A3A",
+  "section": "atheran",
+  "pieces": ".river-node",
+  "selected": null,
+  "brief": "اضبط المفترقات لتصل الكميات المطلوبة.",
+  "motion": "press scale 0.93, 140 ms cubic-bezier(.22,1,.36,1); selection ring 3px accent; reduced motion: none"
+ },
+ "pz_arelic": {
+  "mech": "judge",
+  "accent": "#5E7A3A",
+  "section": "atheran",
+  "pieces": ".fact,.record-icon",
+  "selected": null,
+  "brief": "اختر السجل السليم وعلّم الحقيقة المتغيّرة في البقية.",
+  "motion": "press scale 0.95, 140 ms cubic-bezier(.22,1,.36,1); selection ring 3px accent; reduced motion: none"
+ },
+ "pz_aheart": {
+  "mech": "slide",
+  "accent": "#5E7A3A",
+  "section": "atheran",
+  "pieces": ".tile,.goal",
+  "selected": null,
+  "brief": "حرّك الصفوف والأعمدة لتعيد الساحل من سجله.",
+  "motion": "press scale .96, 140 ms; travel stays the engine's (no added transform)"
+ }
+}

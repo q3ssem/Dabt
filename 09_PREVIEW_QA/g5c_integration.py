@@ -20,7 +20,7 @@ with sync_playwright() as p:
             r['home_pill_icons'] = pg.evaluate(IMG_OK, '.g5-pill-icon')
             r['nav_art'] = [pg.evaluate(BG, [f'nav button[data-page={k}]', '::before']).count('url(') for k in ['home','campaign','library','brain','settings']]
             r['mast_emblem'] = 'W01_UI_LOGO_CRYSTAL_EMBLEM_G5' in pg.evaluate(BG, ['.mast h1', '::before'])
-            for page, key in [('settings', 'W10_BG'), ('downloads', 'W11_BG'), ('progress', 'W09_BG'), ('journal', 'W08_BG_CHRONICLE'), ('side', 'W08_BG_SACRED')]:
+            for page, key in [('settings', 'W10_BG'), ('downloads', 'W11_BG'), ('progress', 'W09_BG_HALL'), ('journal', 'W08_BG_CHRONICLE'), ('side', 'W08_BG_WORLD_ATLAS')]:
                 pg.goto(base + '03_APPLICATION/index.html#' + page); pg.wait_for_timeout(900)
                 r['wash_' + page] = key in pg.evaluate(BG, ['body', '::before'])
                 if page == 'settings': r['settings_divider'] = 'W10_UI_SECTION_DIVIDER' in pg.evaluate(BG, ['.cr-settings-group+.cr-settings-group', '::before'])

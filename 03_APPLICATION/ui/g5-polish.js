@@ -1,13 +1,13 @@
 // MINDLAB VI — G5 polish, applied to every puzzle engine from the shell (Work register, 177 recommendations,
 // common layer). It never touches engine logic, rules, timers or saves: it only names the engine's own controls
-// (data-g5-ctrl) so the approved W05 control art and the shared press / selection / drag feedback can reach them.
+// (data-g5-ctrl) so the approved control art (W05 undo/restart/check; W12 hint lantern per the W13 binding map, GAMEPLAY) and the shared press / selection / drag feedback can reach them.
 const ART=name=>new URL('./art/g5/'+name+'.webp',import.meta.url).href;
 const KIND=[[/^(تلميح|التلميح|hint)$/i,'hint'],[/^(تراجع|تراجع خطوة|undo)$/i,'undo'],[/^(إعادة|إعادة البدء|من جديد|ابدأ من جديد|إعادة المحاولة|reset|restart|again)$/i,'restart'],[/^(تحقّق|تحقق|تحقق من الحل|check)$/i,'check']];
 const IDS={hint:'hint',undo:'undo',reset:'restart',restart:'restart',again:'restart',check:'check'};
 export const POLISH_CSS=`
 [data-g5-ctrl]{display:inline-flex;align-items:center;justify-content:center;gap:6px}
 [data-g5-ctrl]::before{content:'';inline-size:22px;block-size:22px;flex:none;background:center/118% no-repeat;-webkit-mask:radial-gradient(circle,#000 62%,transparent 64%);mask:radial-gradient(circle,#000 62%,transparent 64%)}
-[data-g5-ctrl=hint]::before{background-image:url(${ART('W05_CTRL_HINT')})}
+[data-g5-ctrl=hint]::before{background-image:url(${ART('W12_UI_HINT_LANTERN_EMBLEM')});background-size:contain;-webkit-mask:none;mask:none}
 [data-g5-ctrl=undo]::before{background-image:url(${ART('W05_CTRL_UNDO')})}
 [data-g5-ctrl=restart]::before{background-image:url(${ART('W05_CTRL_RESTART')})}
 [data-g5-ctrl=check]::before{background-image:url(${ART('W05_CTRL_CHECK')})}

@@ -1,0 +1,5559 @@
+{
+ "generated": "111220262117",
+ "scope": "G5 deep polish — per-puzzle motion & sound contracts (sound executes in G7)",
+ "count": 177,
+ "contracts": [
+  {
+   "id": "pz_lock",
+   "game": "القفل السري",
+   "group": "تحديات المنطق",
+   "motion": {
+    "implemented_G5": "press scale 0.93, 140 ms cubic-bezier(.22,1,.36,1); selection ring 3px accent; reduced motion: none",
+    "planned": "حافظ على ثبات الصفوف عند إدخال رقم أو التراجع. أضئ الخانة النشطة بإشارة قصيرة بلا اهتزاز للوحة.",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "value-change",
+     "check",
+     "solve"
+    ],
+    "identity": "نقرة ميكانيكية خافتة عند إدخال الرقم، ونقرة عكسية للتراجع، وصوت تحرر المزلاج عند الحل فقط. أبقِ حالة التحقق ظاهرة عند الكتم.",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "pz_binary",
+   "game": "شمس وقمر",
+   "group": "تحديات المنطق",
+   "motion": {
+    "implemented_G5": "press scale 0.94, 140 ms cubic-bezier(.22,1,.36,1); selection ring 3px accent; reduced motion: none",
+    "planned": "بدّل الرمز داخل المربع، وأظهر حدود التعارض في الصف المعني.",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "cycle",
+     "solve"
+    ],
+    "identity": "نقرات خفيفة متمايزة للحالات الثلاث في لحظة ظهورها.",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "pz_door",
+   "game": "أبواب القصر",
+   "group": "تحديات المنطق",
+   "motion": {
+    "implemented_G5": "press scale 0.95, 140 ms cubic-bezier(.22,1,.36,1); selection ring 3px accent; reduced motion: none",
+    "planned": "حرّك المفتاح بين الأبواب وأدر الحارس في مكانه بوضوح.",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "select",
+     "mark-true",
+     "mark-false",
+     "solve"
+    ],
+    "identity": "طَقّة مفصل للحارس ورنة معدن عند استقرار المفتاح.",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "pz_rush",
+   "game": "موقف السيارات",
+   "group": "تحديات الحركة",
+   "motion": {
+    "implemented_G5": "press scale .96, 140 ms; travel stays the engine's (no added transform)",
+    "planned": "تتبّع المؤشر أثناء الحركة ثم ثبّت السيارة على الخانة بلا قفزة.",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "slide",
+     "blocked",
+     "solve"
+    ],
+    "identity": "احتكاك مطاط يبدأ بعد تجاوز عتبة الحركة وينتهي عند استقرارها.",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "pz_river",
+   "game": "عبور النهر",
+   "group": "تحديات الحركة",
+   "motion": {
+    "implemented_G5": "press scale 0.95, 140 ms cubic-bezier(.22,1,.36,1); selection ring 3px accent; reduced motion: none",
+    "planned": "أظهر ركوب كل كائن وانتقال القارب بعد قبول الحركة.",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "progress",
+     "solve"
+    ],
+    "identity": "طرق على الخشب عند الركوب ورشّة ماء وقت الرسو.",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "pz_ice",
+   "game": "الجليد المنزلق",
+   "group": "تحديات الحركة",
+   "motion": {
+    "implemented_G5": "press scale .96, 140 ms; travel stays the engine's (no added transform)",
+    "planned": "أظهر مسافة الانزلاق ثم التوقف عند العائق مع ثبات الكاميرا.",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "slide",
+     "blocked",
+     "solve"
+    ],
+    "identity": "يزداد احتكاك الجليد خلال الانزلاق وينقطع عند التوقف، مع طرقة عند الصخر.",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "pz_pipe",
+   "game": "الأنابيب",
+   "group": "تحديات التوصيل والهندسة",
+   "motion": {
+    "implemented_G5": "quarter-turn press: scale .92 + brightness 1.08, 140 ms; the engine's own rotation is untouched",
+    "planned": "حدّث جبهة الماء من الوصلة التي دارت وثبّت بقية اللوحة.",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "rotate-step",
+     "connect",
+     "solve"
+    ],
+    "identity": "طَقّة صمام لحظة الدوران وقطرة قصيرة عند اكتشاف تسرّب جديد.",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "pz_laser",
+   "game": "الليزر والمرايا",
+   "group": "تحديات التوصيل والهندسة",
+   "motion": {
+    "implemented_G5": "quarter-turn press: scale .92 + brightness 1.08, 140 ms; the engine's own rotation is untouched",
+    "planned": "حرّك الميل قليلًا وأعد رسم الشعاع من المرآة المتأثرة فورًا.",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "rotate-step",
+     "connect",
+     "solve"
+    ],
+    "identity": "نقرة زجاج لحظة الدوران ورنة عند إضاءة البلورة، بلا صوت مستمر للشعاع.",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "pz_flow",
+   "game": "وصّل الألوان",
+   "group": "تحديات التوصيل والهندسة",
+   "motion": {
+    "implemented_G5": "trace: touch-action none on the cells so a finger stroke never scrolls; press scale .97",
+    "planned": "مدّ الخط إلى الخانات المجاورة دون انقطاع بصري، وأظهر نقطة التقاطع المرفوضة.",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "trace-start",
+     "trace-step",
+     "trace-undo",
+     "solve"
+    ],
+    "identity": "حفيف خفيف يتبع نمو الخط ثم نغمة عند اتصال الختمين.",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "pz_pvalve",
+   "game": "صمامات الأعماق",
+   "group": "تحديات التوصيل والهندسة",
+   "motion": {
+    "implemented_G5": "press scale 0.93, 140 ms cubic-bezier(.22,1,.36,1); selection ring 3px accent; reduced motion: none",
+    "planned": "حرّك المؤشر مع كل عتبة واعرض تغيّر المسار الملحوظ فقط.",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "value-change",
+     "check",
+     "solve"
+    ],
+    "identity": "طَقّة عند كل زيادة أو نقص، وصفير ضغط وجيز بعد الاختبار.",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "pz_tan",
+   "game": "تانغرام المربعات",
+   "group": "تحديات الأشكال والمسارات",
+   "motion": {
+    "implemented_G5": "press scale 0.95, 140 ms cubic-bezier(.22,1,.36,1); selection ring 3px accent; reduced motion: none",
+    "planned": "أدر حول الارتكاز، وثبّت الوضعية في مكانها أو أعدها مع توضيح الرفض.",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "select",
+     "place",
+     "rotate",
+     "remove",
+     "solve"
+    ],
+    "identity": "احتكاك خزفي خلال السحب وطَقّة للدوران وصوت استقرار للإفلات المقبول.",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "pz_untangle",
+   "game": "فك التشابك",
+   "group": "تحديات الأشكال والمسارات",
+   "motion": {
+    "implemented_G5": "grab lift: scale 1.06 + soft shadow while held; touch-action none on the pieces only",
+    "planned": "حدّث تقاطعات الحبال لحظيًا، مع تليين النهاية فقط دون تأخير الاستجابة.",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "grab",
+     "drag",
+     "drop",
+     "solve"
+    ],
+    "identity": "احتكاك ليفي مرتبط بسرعة السحب ونقرة عند زوال آخر تقاطع.",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "pz_stroke",
+   "game": "بخط واحد",
+   "group": "تحديات الأشكال والمسارات",
+   "motion": {
+    "implemented_G5": "trace: touch-action none on the cells so a finger stroke never scrolls; press scale .97",
+    "planned": "اعرض امتداد الحبر للضلع المقبول فقط وأظهر سبب رفض الخط.",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "trace-start",
+     "trace-step",
+     "trace-undo",
+     "solve"
+    ],
+    "identity": "صوت قلم قصير عند رسم ضلع، وصمت عند التحويم.",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "pz_rid",
+   "game": "ألغاز القصة",
+   "group": "منطق وأرقام",
+   "motion": {
+    "implemented_G5": "press scale 0.95, 140 ms cubic-bezier(.22,1,.36,1); selection ring 3px accent; reduced motion: none",
+    "planned": "اكشف العينة داخل موقع الصندوق مع بقاء ترتيب الصناديق ثابتًا.",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "select",
+     "assign",
+     "clear",
+     "solve"
+    ],
+    "identity": "حفيف غطاء عند الفحص ونقرة ملصق عند تثبيت التعيين.",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "pz_grid",
+   "game": "شبكة المنطق",
+   "group": "منطق وأرقام",
+   "motion": {
+    "implemented_G5": "press scale 0.95, 140 ms cubic-bezier(.22,1,.36,1); selection ring 3px accent; reduced motion: none",
+    "planned": "بدّل محتوى الخانة في مكانه، وأبرز التعارض في العمود المعني فقط.",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "select",
+     "assign",
+     "clear",
+     "solve"
+    ],
+    "identity": "طَقّة بطاقة خفيفة عند التعيين، دون تمييز صوتي للقيمة الصحيحة.",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "pz_sudo",
+   "game": "سودوكو الأشكال",
+   "group": "منطق وأرقام",
+   "motion": {
+    "implemented_G5": "press scale 0.94, 140 ms cubic-bezier(.22,1,.36,1); selection ring 3px accent; reduced motion: none",
+    "planned": "أبرز الصف والعمود والمجموعة عند اختيار الخانة من دون حجب الرموز.",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "select",
+     "fill",
+     "conflict",
+     "solve"
+    ],
+    "identity": "نقرة بلاطة بسيطة عند إدخال رمز وإشارة هادئة بعد التحقق.",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "pz_tent",
+   "game": "الخيام والأشجار",
+   "group": "منطق وأرقام",
+   "motion": {
+    "implemented_G5": "press scale 0.94, 140 ms cubic-bezier(.22,1,.36,1); selection ring 3px accent; reduced motion: none",
+    "planned": "حدّث عدادات الصف والعمود عند اعتماد الوضع، وأبرز التلاصق القطري.",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "cycle",
+     "solve"
+    ],
+    "identity": "صوت وتد عند الوضع وحفيف قماش خفيف عند الإزالة.",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "pz_lights",
+   "game": "أطفئ الأنوار",
+   "group": "منطق وأرقام",
+   "motion": {
+    "implemented_G5": "press scale 0.93, 140 ms cubic-bezier(.22,1,.36,1); selection ring 3px accent; reduced motion: none",
+    "planned": "حدّث المصباح وجيرانه في نبضة واحدة دون وميض قوي.",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "toggle",
+     "solve"
+    ],
+    "identity": "نقرة كهربائية واحدة لكل حركة، حتى إذا تغيّرت خمس لمبات.",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "pz_scale",
+   "game": "الميزان والقطعة المزيفة",
+   "group": "منطق وأرقام",
+   "motion": {
+    "implemented_G5": "press scale 0.95, 140 ms cubic-bezier(.22,1,.36,1); selection ring 3px accent; reduced motion: none",
+    "planned": "اعرض ميل الكفة خلال انتقال قصير من دون تغيير ترتيب البطاقات.",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "progress",
+     "solve"
+    ],
+    "identity": "طَقّة معدن عند تماس الكفة وصوت اتزان عند بلوغ الوضع النهائي.",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "pz_tpath",
+   "game": "خريطة القرصان",
+   "group": "مغامرة القرصان",
+   "motion": {
+    "implemented_G5": "trace: touch-action none on the cells so a finger stroke never scrolls; press scale .97",
+    "planned": "ارسم الحبر عند تثبيت المقاطع واعرض نقطة الانعطاف التالية بوضوح.",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "trace-start",
+     "trace-step",
+     "trace-undo",
+     "solve"
+    ],
+    "identity": "حفيف خريطة عند البدء ونقرة بوصلة عند تثبيت كل مقطع.",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "pz_xreef",
+   "game": "ممر الشعاب",
+   "group": "مغامرة القرصان",
+   "motion": {
+    "implemented_G5": "press scale .96, 140 ms; travel stays the engine's (no added transform)",
+    "planned": "أظهر خط اندفاع قصير ثم الرسو وثبّت عداد الحركات.",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "slide",
+     "blocked",
+     "solve"
+    ],
+    "identity": "صوت انزلاق ماء يتبع الحركة وينقطع عند رسو القارب.",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "pz_xbridge",
+   "game": "جسر الوادي",
+   "group": "مغامرة القرصان",
+   "motion": {
+    "implemented_G5": "press scale 0.95, 140 ms cubic-bezier(.22,1,.36,1); selection ring 3px accent; reduced motion: none",
+    "planned": "مدّ اللوح حتى العمود الصالح وأظهر آخر لوح بوصفه القابل للإزالة.",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "select",
+     "place",
+     "rotate",
+     "remove",
+     "solve"
+    ],
+    "identity": "صرير خشب متزامن مع مد اللوح وطرقة عند ملامسة العمود.",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "pz_xcave",
+   "game": "مشاعل الكهف",
+   "group": "مغامرة القرصان",
+   "motion": {
+    "implemented_G5": "press scale 0.94, 140 ms cubic-bezier(.22,1,.36,1); selection ring 3px accent; reduced motion: none",
+    "planned": "أظهر الاشتعال في موضع الخطوة مع إبقاء ترتيب النقوش مرئيًا.",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "note",
+     "solve"
+    ],
+    "identity": "طَقّة إشعال لمرة واحدة، مع جرس حجري بعد النجاح.",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "pz_xloot",
+   "game": "قسمة الغنيمة",
+   "group": "مغامرة القرصان",
+   "motion": {
+    "implemented_G5": "press scale 0.95, 140 ms cubic-bezier(.22,1,.36,1); selection ring 3px accent; reduced motion: none",
+    "planned": "حرّك الكيس لحظة إعادة القسمة وحدّث المجاميع دون قفزها.",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "select",
+     "assign",
+     "clear",
+     "solve"
+    ],
+    "identity": "خشخشة نقدية قصيرة عند تثبيت الاختيار، لا مع كل تحويم.",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "pz_tmap",
+   "game": "أين دُفن الكنز؟",
+   "group": "مغامرة القرصان",
+   "motion": {
+    "implemented_G5": "press scale 0.95, 140 ms cubic-bezier(.22,1,.36,1); selection ring 3px accent; reduced motion: none",
+    "planned": "أظهر انتقال اللوحة من اختيار القرينة إلى اختيار الموضع من دون تغيير الأبعاد.",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "select",
+     "mark-true",
+     "mark-false",
+     "solve"
+    ],
+    "identity": "حفيف ورقة للقرينة وصوت رمل عند حفر الموضع المختار.",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "pz_tdig",
+   "game": "احفر بذكاء",
+   "group": "مغامرة القرصان",
+   "motion": {
+    "implemented_G5": "press scale 0.95, 140 ms cubic-bezier(.22,1,.36,1); selection ring 3px accent; reduced motion: none",
+    "planned": "أظهر أثر المجرفة بنتيجة المسافة في موضعها بلا إخفاء الحفر السابقة.",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "probe",
+     "reveal",
+     "solve"
+    ],
+    "identity": "صوت مجرفة عند اختراق الرمل وحفيف خافت لخروج الأثر.",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "pz_xlock",
+   "game": "قفل الصندوق",
+   "group": "مغامرة القرصان",
+   "motion": {
+    "implemented_G5": "press scale 0.93, 140 ms cubic-bezier(.22,1,.36,1); selection ring 3px accent; reduced motion: none",
+    "planned": "حدّث فتحة واحدة وأظهر مقارنة السجل في مكان ثابت.",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "value-change",
+     "check",
+     "solve"
+    ],
+    "identity": "طَقّة مزلاج لكل إدخال ورنّة حديد قصيرة عند الفتح.",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "pz_yhold",
+   "game": "السفينة الغارقة",
+   "group": "الحطام والمعبد",
+   "motion": {
+    "implemented_G5": "press scale .95, 140 ms; the engine owns the move",
+    "planned": "حرّك الشخصية أولًا ثم حدّث الماء في الحركة الرابعة بإشارة واضحة.",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "step",
+     "wait",
+     "hazard",
+     "solve"
+    ],
+    "identity": "خطوة خشب، وصوت ماء يظهر فقط عند زيادة المنسوب، ونقرة ذراع عند تفعيله.",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "pz_ytide",
+   "game": "صخور المدّ",
+   "group": "الحطام والمعبد",
+   "motion": {
+    "implemented_G5": "press scale .95, 140 ms; the engine owns the move",
+    "planned": "أظهر طور المد التالي بعد الخطوة وحافظ على مقياس الرقعة.",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "step",
+     "wait",
+     "hazard",
+     "solve"
+    ],
+    "identity": "وقعة قدم صخرية ودَفقة عند انكشاف أو غمر جزء من الصخر.",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "pz_ydoor",
+   "game": "باب المعبد",
+   "group": "الحطام والمعبد",
+   "motion": {
+    "implemented_G5": "quarter-turn press: scale .92 + brightness 1.08, 140 ms; the engine's own rotation is untouched",
+    "planned": "حرّك الحلقات المترابطة معًا وبيّن ما توقف عند العلامة.",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "rotate-step",
+     "connect",
+     "solve"
+    ],
+    "identity": "صرير مفصل قصير مع الحركة وتكة حجر حين تتوقف الحلقة.",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "pz_zcomp",
+   "game": "بوصلة النجوم",
+   "group": "الحطام والمعبد",
+   "motion": {
+    "implemented_G5": "press scale 0.95, 140 ms cubic-bezier(.22,1,.36,1); selection ring 3px accent; reduced motion: none",
+    "planned": "أعد رسم الشعاع المتأثر لحظة استقرار الاتجاه وأظهر تقاطع الخطوط بصريًا.",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "progress",
+     "solve"
+    ],
+    "identity": "نقرة بوصلة عند تغيير الاتجاه ومجرفة عند الحفر.",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "pz_zroute",
+   "game": "الطريق الآمن",
+   "group": "الحطام والمعبد",
+   "motion": {
+    "implemented_G5": "press scale .95, 140 ms; the engine owns the move",
+    "planned": "حرّك السفينة ثم الأفاعي بإيقاع منفصل يحافظ على قراءة السبب.",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "step",
+     "wait",
+     "hazard",
+     "solve"
+    ],
+    "identity": "صوت خطوة للسفينة وحفيف منخفض عند حركة الأفعى لا يسبقها بقرينة.",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "pz_zcur",
+   "game": "بوابات المرجان",
+   "group": "الحطام والمعبد",
+   "motion": {
+    "implemented_G5": "quarter-turn press: scale .92 + brightness 1.08, 140 ms; the engine's own rotation is untouched",
+    "planned": "أدر البوابات المرتبطة معًا، ثم تتبع القنديل عند الإطلاق.",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "rotate-step",
+     "connect",
+     "solve"
+    ],
+    "identity": "طَقّة مرجان عند الدوران ورنة قصيرة عند المرور بكل محطة.",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "pz_zcode",
+   "game": "سجلات القبطان",
+   "group": "الحطام والمعبد",
+   "motion": {
+    "implemented_G5": "press scale 0.95, 140 ms cubic-bezier(.22,1,.36,1); selection ring 3px accent; reduced motion: none",
+    "planned": "استبدل الرمز في كل مواضعه بإبراز قصير من دون إعادة تدفق النص.",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "select",
+     "assign",
+     "clear",
+     "solve"
+    ],
+    "identity": "نقرة لوحة حروف خفيفة عند الاعتماد وحفيف صفحة عند فتح المعجم.",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "pz_zharp",
+   "game": "قيثارة الحورية",
+   "group": "الحطام والمعبد",
+   "motion": {
+    "implemented_G5": "press scale 0.94, 140 ms cubic-bezier(.22,1,.36,1); selection ring 3px accent; reduced motion: none",
+    "planned": "أظهر نبضة كل وتر وموضعها في السلسلة بالتوقيت نفسه.",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "note",
+     "solve"
+    ],
+    "identity": "نغمة فعلية مميزة لكل وتر تبدأ مع النقر، وثبّت فواصل الصدى ووفّر تدوينًا مرئيًا.",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "pz_zshadow",
+   "game": "ظلال الخندق",
+   "group": "الحطام والمعبد",
+   "motion": {
+    "implemented_G5": "press scale 0.95, 140 ms cubic-bezier(.22,1,.36,1); selection ring 3px accent; reduced motion: none",
+    "planned": "اعرض الظل الجديد بعد تثبيت المصباح مع بقاء النقش المرجعي في مكانه.",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "select",
+     "place",
+     "rotate",
+     "remove",
+     "solve"
+    ],
+    "identity": "صوت قاعدة معدنية وقت الاستقرار ونفَس ضوء خفيف إذا أضيء المصباح.",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "pz_znim",
+   "game": "لعبة التنين",
+   "group": "الحطام والمعبد",
+   "motion": {
+    "implemented_G5": "press scale 0.95, 140 ms cubic-bezier(.22,1,.36,1); selection ring 3px accent; reduced motion: none",
+    "planned": "أظهر خروج البيض من كومة اللاعب ثم رد التنين بتتابع مفهوم.",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "progress",
+     "solve"
+    ],
+    "identity": "صوت قشرة خفيف عند الأخذ مع طابع مختلف لدور التنين.",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "pz_zthrone",
+   "game": "عرش المحيط",
+   "group": "الحطام والمعبد",
+   "motion": {
+    "implemented_G5": "press scale 0.95, 140 ms cubic-bezier(.22,1,.36,1); selection ring 3px accent; reduced motion: none",
+    "planned": "ثبّت الأداة في موضعها وأبقِ الفتحات الفارغة ظاهرة بحدود محايدة.",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "select",
+     "place",
+     "rotate",
+     "remove",
+     "solve"
+    ],
+    "identity": "طَقّة عرش حجرية عند الإفلات ونقرة مخطوطة عند اختيار النقش.",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "pz_plock",
+   "game": "أقفال البوابة",
+   "group": "قصر المرايا",
+   "motion": {
+    "implemented_G5": "press scale 0.93, 140 ms cubic-bezier(.22,1,.36,1); selection ring 3px accent; reduced motion: none",
+    "planned": "أدر وجه القفل خطوة واحدة وأبقِ قيمة كل قفل في مكانها.",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "value-change",
+     "check",
+     "solve"
+    ],
+    "identity": "طَقّة قرص لكل رقم ورنّة مزلاج بعد نجاح العلاقات.",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "pz_pliar",
+   "game": "التماثيل المتكلمة",
+   "group": "قصر المرايا",
+   "motion": {
+    "implemented_G5": "press scale 0.95, 140 ms cubic-bezier(.22,1,.36,1); selection ring 3px accent; reduced motion: none",
+    "planned": "أظهر الحالة عند التمثال دون إعادة ترتيب الأقوال.",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "select",
+     "mark-true",
+     "mark-false",
+     "solve"
+    ],
+    "identity": "نقرة حجر للتمثال وصوت مفتاح لاختيار الباب، بلا قرينة سمعية على صدقه.",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "pz_pclock",
+   "game": "برج الساعات",
+   "group": "قصر المرايا",
+   "motion": {
+    "implemented_G5": "press scale 0.93, 140 ms cubic-bezier(.22,1,.36,1); selection ring 3px accent; reduced motion: none",
+    "planned": "حرّك عقربي الساعتين المرتبطتين معًا وأظهر موضع 12 بوضوح.",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "value-change",
+     "check",
+     "solve"
+    ],
+    "identity": "طَقّة مسنّن وقت كل دقة، وجرس مستقل عند التحقق.",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "pz_pboss1",
+   "game": "اختبار حارس البوابة",
+   "group": "قصر المرايا",
+   "motion": {
+    "implemented_G5": "press scale 0.95, 140 ms cubic-bezier(.22,1,.36,1); selection ring 3px accent; reduced motion: none",
+    "planned": "أبرز النقش بعد كل تبديل حالة، وابقِ مجموع الصادقين ظاهرًا.",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "select",
+     "mark-true",
+     "mark-false",
+     "solve"
+    ],
+    "identity": "نقرة حجر للتصنيف ودقّة باب عند التحقق الفعلي.",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "pz_plib",
+   "game": "صفحات اليوميات",
+   "group": "قصر المرايا",
+   "motion": {
+    "implemented_G5": "press scale 0.95, 140 ms cubic-bezier(.22,1,.36,1); selection ring 3px accent; reduced motion: none",
+    "planned": "أعد ترتيب القصاصة وحدها مع علامة اتصال عند الطرفين.",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "select",
+     "swap",
+     "solve"
+    ],
+    "identity": "حفيف ورق يتبع حركة القصاصة وطَقّة عند الإدراج.",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "pz_pmirror",
+   "game": "مرايا الألوان",
+   "group": "قصر المرايا",
+   "motion": {
+    "implemented_G5": "quarter-turn press: scale .92 + brightness 1.08, 140 ms; the engine's own rotation is untouched",
+    "planned": "أظهر التغيّر اللوني عند عبور الزجاج وحدّث البلورة المتأثرة.",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "rotate-step",
+     "connect",
+     "solve"
+    ],
+    "identity": "نقرة مرآة ورنّة بلورية متدرجة عند الإضاءة الصحيحة.",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "pz_pgarden",
+   "game": "قنوات الحديقة",
+   "group": "قصر المرايا",
+   "motion": {
+    "implemented_G5": "press scale 0.93, 140 ms cubic-bezier(.22,1,.36,1); selection ring 3px accent; reduced motion: none",
+    "planned": "أظهر انقسام الماء في الفروع المفتوحة ثم حدّث الأرقام في مواضعها.",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "toggle",
+     "solve"
+    ],
+    "identity": "نقرة بوابة وصوت ماء قصير يرافق تحديث التدفق فقط.",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "pz_pqueen",
+   "game": "تحدي ملكة المرايا",
+   "group": "قصر المرايا",
+   "motion": {
+    "implemented_G5": "press scale 0.94, 140 ms cubic-bezier(.22,1,.36,1); selection ring 3px accent; reduced motion: none",
+    "planned": "أبرز الخانة المقابلة عند الاختيار دون تلوينها على أنها محلولة.",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "cycle",
+     "solve"
+    ],
+    "identity": "نقرة جوهرة ناعمة مع كل تبديل ونغمة عند اكتمال الانعكاس.",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "pz_parm",
+   "game": "تركيب الأثر",
+   "group": "قصر المرايا",
+   "motion": {
+    "implemented_G5": "press scale 0.95, 140 ms cubic-bezier(.22,1,.36,1); selection ring 3px accent; reduced motion: none",
+    "planned": "اعرض ظل القطعة في الخانة قبل الإفلات، وميّز التموضع الصالح، وأعد القطعة المرفوضة بهدوء إلى موضعها.",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "select",
+     "place",
+     "rotate",
+     "remove",
+     "solve"
+    ],
+    "identity": "صوت احتكاك حجري خفيف عند التقاط القطعة، وطَقّة صغيرة للدوران، وصوت استقرار للموضع الصالح. يكفي تنبيه بصري عند الرفض لتفادي التكرار.",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "pz_pjail",
+   "game": "شهادات السجناء",
+   "group": "قصر المرايا",
+   "motion": {
+    "implemented_G5": "press scale 0.95, 140 ms cubic-bezier(.22,1,.36,1); selection ring 3px accent; reduced motion: none",
+    "planned": "أظهر موضع إسقاط الواقعة ثم ثبّتها مع ثبات قائمة الأقوال.",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "select",
+     "swap",
+     "solve"
+    ],
+    "identity": "سحب ورق أثناء ترتيب الوقائع، ونقرة ختم عند تحديد الشاهد.",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "pz_pobs",
+   "game": "الخريطتان الشفافتان",
+   "group": "قصر المرايا",
+   "motion": {
+    "implemented_G5": "grab lift: scale 1.06 + soft shadow while held; touch-action none on the pieces only",
+    "planned": "حرّك الطبقة الشفافة وحدها وعرض النجوم المتطابقة دون قفز.",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "grab",
+     "drag",
+     "drop",
+     "solve"
+    ],
+    "identity": "احتكاك زجاجي يبدأ مع الإزاحة وتكة نحاس لربع الدورة.",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "pz_peng",
+   "game": "اختبار مهندس الساعات",
+   "group": "قصر المرايا",
+   "motion": {
+    "implemented_G5": "press scale 0.93, 140 ms cubic-bezier(.22,1,.36,1); selection ring 3px accent; reduced motion: none",
+    "planned": "حدّث الساعة والكوكبة في حركة متزامنة مع إبقاء 12 مرجعًا.",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "value-change",
+     "check",
+     "solve"
+    ],
+    "identity": "تكة مستقلة بنبرة خافتة لكل ساعة، متزامنة مع تغيّر موضع العقرب.",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "pz_pmaze",
+   "game": "المتاهة الدوّارة",
+   "group": "قصر المرايا",
+   "motion": {
+    "implemented_G5": "press scale .95, 140 ms; the engine owns the move",
+    "planned": "نفّذ حركة الرحّالة ثم ربع دورة الغرف بتتابع مقروء.",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "step",
+     "wait",
+     "hazard",
+     "solve"
+    ],
+    "identity": "خطوة حجرية ثم احتكاك باب للغرف الدائرة عند استقرارها.",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "pz_pcrypt",
+   "game": "النقش المخفي",
+   "group": "قصر المرايا",
+   "motion": {
+    "implemented_G5": "press scale 0.94, 140 ms cubic-bezier(.22,1,.36,1); selection ring 3px accent; reduced motion: none",
+    "planned": "غيّر حبر الخانة في محلها وأبرز القرينة المرتبطة دون إخفاء غيرها.",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "cycle",
+     "solve"
+    ],
+    "identity": "خدش نقش قصير وفرشاة خافتة لإثبات الفراغ.",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "pz_plast",
+   "game": "تحدي السجين الأخير",
+   "group": "قصر المرايا",
+   "motion": {
+    "implemented_G5": "press scale 0.95, 140 ms cubic-bezier(.22,1,.36,1); selection ring 3px accent; reduced motion: none",
+    "planned": "حرّك البطاقة المختارة حتى موضعها الجديد وأبقِ سهم الزمن ثابتًا.",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "select",
+     "swap",
+     "solve"
+    ],
+    "identity": "صوت ورقة للترتيب ونقرة ختم لتثبيت الشاهد.",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "pz_pdragon",
+   "game": "لغة التنانين",
+   "group": "قصر المرايا",
+   "motion": {
+    "implemented_G5": "press scale 0.95, 140 ms cubic-bezier(.22,1,.36,1); selection ring 3px accent; reduced motion: none",
+    "planned": "أبرز موضع التصحيح أولًا ثم خانة التنبؤ دون تغيير اتجاه القراءة.",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "select",
+     "assign",
+     "clear",
+     "solve"
+    ],
+    "identity": "نقرة فخار لكل تعديل ونغمة متوازنة بعد التحقق من الرسالة.",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "pz_phall",
+   "game": "قاعة الملوك السبعة",
+   "group": "قصر المرايا",
+   "motion": {
+    "implemented_G5": "press scale 0.93, 140 ms cubic-bezier(.22,1,.36,1); selection ring 3px accent; reduced motion: none",
+    "planned": "اربط دوران وجه القرص بالرقم الظاهر دون تغيير موقع الرقم.",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "value-change",
+     "check",
+     "solve"
+    ],
+    "identity": "تكة قرص مع كل عتبة رقمية، وتوقف الصوت عند رفع الإصبع.",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "pz_pheart",
+   "game": "القلب الأخير",
+   "group": "قصر المرايا",
+   "motion": {
+    "implemented_G5": "press scale 0.95, 140 ms cubic-bezier(.22,1,.36,1); selection ring 3px accent; reduced motion: none",
+    "planned": "أظهر ظل الثقل قبل الإفلات وحرّك العارضة بعد قبوله.",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "select",
+     "place",
+     "rotate",
+     "remove",
+     "solve"
+    ],
+    "identity": "صوت حلقة معدنية وقت تماس الخطاف وصرير قصير مع ميل العارضة.",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "pz_aarch",
+   "game": "أرشيف الرحلات",
+   "group": "أرض أَثْرَان",
+   "motion": {
+    "implemented_G5": "press scale 0.95, 140 ms cubic-bezier(.22,1,.36,1); selection ring 3px accent; reduced motion: none",
+    "planned": "حدث الحقل المحدد في مكانه وأظهر ترتيب الرحلات دون قفز.",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "select",
+     "assign",
+     "clear",
+     "solve"
+    ],
+    "identity": "حفيف فهرس عند الاختيار ونقرة قلم عند تثبيت الحقل.",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "pz_aport",
+   "game": "ميناء ما وراء المد",
+   "group": "أرض أَثْرَان",
+   "motion": {
+    "implemented_G5": "press scale 0.96, 140 ms cubic-bezier(.22,1,.36,1); selection ring 3px accent; reduced motion: none",
+    "planned": "مدّ شريط الرحلة حتى ساعة الوصول وأظهر موضع مخالفة العمق.",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "progress",
+     "solve"
+    ],
+    "identity": "صوت موجة هادئة عند معاينة الرحلة وطرقة رصيف عند اعتماد العبور.",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "pz_alight",
+   "game": "المنارة الأخيرة",
+   "group": "أرض أَثْرَان",
+   "motion": {
+    "implemented_G5": "press scale 0.94, 140 ms cubic-bezier(.22,1,.36,1); selection ring 3px accent; reduced motion: none",
+    "planned": "أظهر ضوء الفتحة دون وميض متكرر وأبقِ حلقة القراءة واضحة.",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "note",
+     "solve"
+    ],
+    "identity": "نقرة نحاس عند تبديل الفتحة وطنين ضوء قصير عند تطابق الإشارة.",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "pz_acur",
+   "game": "حيث تعود الأشياء",
+   "group": "أرض أَثْرَان",
+   "motion": {
+    "implemented_G5": "press scale 0.95, 140 ms cubic-bezier(.22,1,.36,1); selection ring 3px accent; reduced motion: none",
+    "planned": "اعرض رحلة الحمولة باتجاه التيار وأبرز آخر موضع قبل الدوامة.",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "select",
+     "place",
+     "rotate",
+     "remove",
+     "solve"
+    ],
+    "identity": "صوت ماء يتبع حركة الحمولة ويتوقف عند الرسو؛ خفقة عند فقدها.",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "pz_ashell",
+   "game": "أغنية الأصداف",
+   "group": "أرض أَثْرَان",
+   "motion": {
+    "implemented_G5": "press scale 0.93, 140 ms cubic-bezier(.22,1,.36,1); selection ring 3px accent; reduced motion: none",
+    "planned": "أظهر اتصال الطرفين وأبرز القراءة بالاتجاهين بإشارة قصيرة.",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "value-change",
+     "check",
+     "solve"
+    ],
+    "identity": "اجعل النغمات متزامنة مع إضاءة رموزها، وطَقّة صدفة لتثبيت الموضع.",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "pz_aroot",
+   "game": "ممرات راعي الجذور",
+   "group": "أرض أَثْرَان",
+   "motion": {
+    "implemented_G5": "press scale .95, 140 ms; the engine owns the move",
+    "planned": "حرّك ورد أولًا ثم صفوف الجذور مع الحفاظ على قراءة الاتجاه.",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "step",
+     "wait",
+     "hazard",
+     "solve"
+    ],
+    "identity": "صوت خشب وماء خافت يتبع حركة الصف ويتوقف عند استقراره.",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "pz_aring",
+   "game": "شجرة الأسماء",
+   "group": "أرض أَثْرَان",
+   "motion": {
+    "implemented_G5": "press scale 0.95, 140 ms cubic-bezier(.22,1,.36,1); selection ring 3px accent; reduced motion: none",
+    "planned": "زحزح الإطار فوق السجل دون تغيير مقياس العينة أو موضعها.",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "progress",
+     "solve"
+    ],
+    "identity": "احتكاك خشبي أثناء انتقال الإطار وطَقّة خافتة عند تثبيت المطابقة.",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "pz_ashade",
+   "game": "ساعة الظل",
+   "group": "أرض أَثْرَان",
+   "motion": {
+    "implemented_G5": "press scale 0.95, 140 ms cubic-bezier(.22,1,.36,1); selection ring 3px accent; reduced motion: none",
+    "planned": "أظهر الظل المختار داخل رقعة ثابتة وأبقِ القرائن الأخرى مرئية.",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "probe",
+     "reveal",
+     "solve"
+    ],
+    "identity": "حفيف رمل عند الحفر ونقرة خافتة عند اختيار ساعة.",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "pz_aswarm",
+   "game": "سرب البياض",
+   "group": "أرض أَثْرَان",
+   "motion": {
+    "implemented_G5": "press scale 0.93, 140 ms cubic-bezier(.22,1,.36,1); selection ring 3px accent; reduced motion: none",
+    "planned": "حرّك الرمل في الصف والعمود الفعليين ثم أبرز المستوى المتبقي.",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "value-change",
+     "check",
+     "solve"
+    ],
+    "identity": "صوت هواء قصير متزامن مع حركة الرمل ويتوقف عند ثباته.",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "pz_aecho",
+   "game": "مصدر الصوت",
+   "group": "أرض أَثْرَان",
+   "motion": {
+    "implemented_G5": "press scale 0.95, 140 ms cubic-bezier(.22,1,.36,1); selection ring 3px accent; reduced motion: none",
+    "planned": "أظهر مسافات المستمع المختار بالتدرج مع ثبات أرقام الخانات.",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "probe",
+     "reveal",
+     "solve"
+    ],
+    "identity": "أصداء قصيرة بعدد نبضات يتبع المسافة المعروضة، مع بديل مرئي مكافئ.",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "pz_avsong",
+   "game": "الوادي يغني",
+   "group": "أرض أَثْرَان",
+   "motion": {
+    "implemented_G5": "press scale 0.93, 140 ms cubic-bezier(.22,1,.36,1); selection ring 3px accent; reduced motion: none",
+    "planned": "أبرز النغمة الحالية بالرسم، واعرض التحويلات بالترتيب من دون طمس الأصل.",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "value-change",
+     "check",
+     "solve"
+    ],
+    "identity": "زامن الارتفاع والتوقيت مع مؤشر التشغيل، وأوقف المسار السابق قبل بدء آخر.",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "pz_agiant",
+   "game": "عادات العمالقة",
+   "group": "أرض أَثْرَان",
+   "motion": {
+    "implemented_G5": "press scale 0.95, 140 ms cubic-bezier(.22,1,.36,1); selection ring 3px accent; reduced motion: none",
+    "planned": "اعرض المعاينة على طبقة شفافة دون كشف صحة التوقع.",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "probe",
+     "reveal",
+     "solve"
+    ],
+    "identity": "خطوتان منخفضتان عند معاينة الحركة دون صوت يدل على المسار الصحيح.",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "pz_aherd",
+   "game": "عبور القطيع",
+   "group": "أرض أَثْرَان",
+   "motion": {
+    "implemented_G5": "press scale .95, 140 ms; the engine owns the move",
+    "planned": "حرّك رواء والعمالقة في نفس دورة العرض وأبرز تضارب التبادل.",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "step",
+     "wait",
+     "hazard",
+     "solve"
+    ],
+    "identity": "صوت خطى عميق يواكب خطوة العمالقة لا يسبقها، وجرس للإشارة.",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "pz_abridge",
+   "game": "جسور الضباب",
+   "group": "أرض أَثْرَان",
+   "motion": {
+    "implemented_G5": "trace: touch-action none on the cells so a finger stroke never scrolls; press scale .97",
+    "planned": "مدّ المسار فوق الجسر وحدث التكلفة مرة واحدة لكل عبور.",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "trace-start",
+     "trace-step",
+     "trace-undo",
+     "solve"
+    ],
+    "identity": "احتكاك لوح مع عبور الوصلة وطَقّة وصول، ورنة منارة عند التأكيد.",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "pz_asilent",
+   "game": "الماء الصافي",
+   "group": "أرض أَثْرَان",
+   "motion": {
+    "implemented_G5": "press scale 0.97, 140 ms cubic-bezier(.22,1,.36,1); selection ring 3px accent; reduced motion: none",
+    "planned": "اعرض انتقالًا هادئًا بين المشاهد دون مهلة إجبارية ووفّر إعادة المشاهدة.",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "progress",
+     "solve"
+    ],
+    "identity": "صوت سطح ماء خافت عند الانتقال، دون صوت يكشف هوية الكائن أو موضعه.",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "pz_alayer",
+   "game": "طبقات الزمن",
+   "group": "أرض أَثْرَان",
+   "motion": {
+    "implemented_G5": "press scale 0.95, 140 ms cubic-bezier(.22,1,.36,1); selection ring 3px accent; reduced motion: none",
+    "planned": "أبرز موضع العرق أو الطبقة المقابلة عند تحريك البطاقة.",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "select",
+     "swap",
+     "solve"
+    ],
+    "identity": "حكّة صخرية قصيرة عند الإدراج وطَقّة هادئة عند تثبيت الترتيب.",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "pz_acity",
+   "game": "المدينة الحية",
+   "group": "أرض أَثْرَان",
+   "motion": {
+    "implemented_G5": "press scale 0.95, 140 ms cubic-bezier(.22,1,.36,1); selection ring 3px accent; reduced motion: none",
+    "planned": "أبرز حافتي الموردين وأظهر انتشار الانطفاء على المسار عند التحقق.",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "probe",
+     "reveal",
+     "solve"
+    ],
+    "identity": "خفوت رنين عند انتشار الأثر وصوت محايد عند فحص أي عقدة.",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "pz_asong",
+   "game": "أغاني الأعماق",
+   "group": "أرض أَثْرَان",
+   "motion": {
+    "implemented_G5": "press scale 0.95, 140 ms cubic-bezier(.22,1,.36,1); selection ring 3px accent; reduced motion: none",
+    "planned": "زامن تمييز النغمة مع التشغيل، وحافظ على تطابق المقياس بين التسجيلين.",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "select",
+     "assign",
+     "clear",
+     "solve"
+    ],
+    "identity": "شغّل تمثيلًا موحدًا لمسافات النغمات، بلا فرق صوتي زائد يفضح القطيع.",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "pz_aflow",
+   "game": "مفترقات التيار",
+   "group": "أرض أَثْرَان",
+   "motion": {
+    "implemented_G5": "press scale 0.93, 140 ms cubic-bezier(.22,1,.36,1); selection ring 3px accent; reduced motion: none",
+    "planned": "أعد رسم التدفقات المتأثرة بعد تثبيت النسبة وأظهر مجموع الالتقاء.",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "value-change",
+     "check",
+     "solve"
+    ],
+    "identity": "طَقّة بوابة مع كل تثبيت وصوت ماء قصير متزامن مع الانتشار.",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "pz_arelic",
+   "game": "أرشيف الآثار الأولى",
+   "group": "أرض أَثْرَان",
+   "motion": {
+    "implemented_G5": "press scale 0.95, 140 ms cubic-bezier(.22,1,.36,1); selection ring 3px accent; reduced motion: none",
+    "planned": "ثبّت موضع الأعمدة عند تحديد سجل، وأبرز خانة واحدة في كل بديل.",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "select",
+     "mark-true",
+     "mark-false",
+     "solve"
+    ],
+    "identity": "حفيف رقيم عند تغيير المصدر ونقرة قلم عند تعليم الحقيقة.",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "pz_aheart",
+   "game": "قلب أَثْرَان",
+   "group": "أرض أَثْرَان",
+   "motion": {
+    "implemented_G5": "press scale .96, 140 ms; travel stays the engine's (no added transform)",
+    "planned": "أظهر الالتفاف من الطرف المقابل مع ثبات العدادات وتسجيل المسار المستخدم.",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "slide",
+     "blocked",
+     "solve"
+    ],
+    "identity": "صوت انزلاق حصى يبدأ مع الحركة وينتهي بنقرة عند التفاف الخانة.",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "NG03",
+   "game": "متحف الذاكرة",
+   "group": "مختبر الدماغ — حديثة",
+   "motion": {
+    "implemented_G5": "world entry 220ms + press feedback (g5-worlds.css)",
+    "planned": "أخفِ المقتنيات بتلاشي قصير يحافظ على أماكن البطاقات، مع إخفاء فوري في وضع تقليل الحركة.",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "progress",
+     "solve"
+    ],
+    "identity": "نغمة محايدة واحدة عند الانتقال للاسترجاع، ونقرة موحدة لكل اختيار حتى لا يلمّح الصوت إلى هوية أي مقتنى.",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "NG04",
+   "game": "قصر الذاكرة",
+   "group": "مختبر الدماغ — حديثة",
+   "motion": {
+    "implemented_G5": "world entry 220ms + press feedback (g5-worlds.css)",
+    "planned": "اخفِ المقتنيات مع إبقاء مواقعها ثابتة",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "progress",
+     "solve"
+    ],
+    "identity": "نقرة محايدة لكل استرجاع وصوت بداية واحد دون إعطاء قرائن مكانية",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "NG07",
+   "game": "الخريطة المقلوبة",
+   "group": "مختبر الدماغ — حديثة",
+   "motion": {
+    "implemented_G5": "world entry 220ms + press feedback (g5-worlds.css)",
+    "planned": "أبرز اتجاه التحويل بحركة قصيرة لا تحيد عن القاعدة",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "progress",
+     "solve"
+    ],
+    "identity": "موجة قصيرة موحّدة لبدء التحويل ونقر محايد للاختيار",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "NG08",
+   "game": "المدينة الدوارة",
+   "group": "مختبر الدماغ — حديثة",
+   "motion": {
+    "implemented_G5": "world entry 220ms + press feedback (g5-worlds.css)",
+    "planned": "أظهر تصحيح المسار بعد الخطأ دون تحريك عناصر المقارنة",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "progress",
+     "solve"
+    ],
+    "identity": "نقرات ملاحة خافتة مع انتقال خطوة واحد",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "NG09",
+   "game": "طي الورق",
+   "group": "مختبر الدماغ — حديثة",
+   "motion": {
+    "implemented_G5": "world entry 220ms + press feedback (g5-worlds.css)",
+    "planned": "مثّل فتح الورقة بانتقال قصير مع بقاء محورها واضحًا",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "progress",
+     "solve"
+    ],
+    "identity": "حفيف ورق للفتح ونقرة ثقب محايدة قبل التصحيح",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "NG10",
+   "game": "محقق الأنماط",
+   "group": "مختبر الدماغ — حديثة",
+   "motion": {
+    "implemented_G5": "world entry 220ms + press feedback (g5-worlds.css)",
+    "planned": "أبرز القاعدة المحددة دون تحريك سلسلة الأرقام",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "progress",
+     "solve"
+    ],
+    "identity": "نقرة اختيار واحدة بلا أصوات تكشف صحة النمط قبل التحقق",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "NG22",
+   "game": "مختبر السببية",
+   "group": "مختبر الدماغ — حديثة",
+   "motion": {
+    "implemented_G5": "world entry 220ms + press feedback (g5-worlds.css)",
+    "planned": "أظهر تغيّر المصباح وحدث عداد التجارب مرة واحدة لكل إجراء",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "progress",
+     "solve"
+    ],
+    "identity": "نقرة مرحّل للمفتاح وصوت محايد منفصل عند تسجيل التجربة",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "NG23",
+   "game": "ثمن المعلومة",
+   "group": "مختبر الدماغ — حديثة",
+   "motion": {
+    "implemented_G5": "world entry 220ms + press feedback (g5-worlds.css)",
+    "planned": "أظهر بطاقة الدليل مكانها وحدث الرصيد دون حركة خلفية",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "progress",
+     "solve"
+    ],
+    "identity": "حفيف ورق للدليل ونقرة واحدة للخصم",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "NG15",
+   "game": "السائق اليقظ",
+   "group": "مختبر الدماغ — حديثة",
+   "motion": {
+    "implemented_G5": "world entry 220ms + press feedback (g5-worlds.css)",
+    "planned": "أظهر تبديل الحارة بإزاحة مستقرة وحافظ على مكان عناصر الاستجابة",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "progress",
+     "solve"
+    ],
+    "identity": "صوت إشارة مقتضب لا يفضح توقيت القرار، مع فصل صوت الخلفية عن التنبيه",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "NG16",
+   "game": "الرادار",
+   "group": "مختبر الدماغ — حديثة",
+   "motion": {
+    "implemented_G5": "world entry 220ms + press feedback (g5-worlds.css)",
+    "planned": "أبرز الحافة الخارجية للقطعة المحددة من دون تغيير حجمها",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "progress",
+     "solve"
+    ],
+    "identity": "نقرة رادار محايدة لكل اختيار ولا تطلق تغذية عن المطابقة قبل التحقق",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "NG17",
+   "game": "ساحة التحويل",
+   "group": "مختبر الدماغ — حديثة",
+   "motion": {
+    "implemented_G5": "world entry 220ms + press feedback (g5-worlds.css)",
+    "planned": "أظهر القاعدة الجديدة بإبراز قصير دون وميض كامل",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "progress",
+     "solve"
+    ],
+    "identity": "نغمة فصل قصيرة عند تبدل القاعدة إذا سمحت قواعد الاختبار وصوت موحد للاختيار",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "NG21",
+   "game": "سرب الفراشات",
+   "group": "مختبر الدماغ — حديثة",
+   "motion": {
+    "implemented_G5": "world entry 220ms + press feedback (g5-worlds.css)",
+    "planned": "أبقِ مسارات الفراشات سلسة ومتمايزة عند التقاطع",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "progress",
+     "solve"
+    ],
+    "identity": "إشارة بداية حركة محايدة واحدة؛ تجنب الأصوات المكانية التي تكشف الأهداف",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "NG06",
+   "game": "لا تنسَ!",
+   "group": "مختبر الدماغ — حديثة",
+   "motion": {
+    "implemented_G5": "world entry 220ms + press feedback (g5-worlds.css)",
+    "planned": "ثبّت موضع الأزرار بينما يتغير الرقم أو الرمز",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "progress",
+     "solve"
+    ],
+    "identity": "نقرة موحّدة لجميع الإجابات لتفادي كشف الحدث المستهدف سمعيًا",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "NG13",
+   "game": "أوركسترا الذاكرة",
+   "group": "مختبر الدماغ — حديثة",
+   "motion": {
+    "implemented_G5": "world entry 220ms + press feedback (g5-worlds.css)",
+    "planned": "اعرض وميض المفتاح بإيقاع ثابت دون تغيير موقعه",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "progress",
+     "solve"
+    ],
+    "identity": "خصص نغمة لكل مفتاح في الوضع السمعي المسموح، والتزم الصمت في وضع المرئي فقط",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "NG24",
+   "game": "عين التقدير",
+   "group": "مختبر الدماغ — حديثة",
+   "motion": {
+    "implemented_G5": "world entry 220ms + press feedback (g5-worlds.css)",
+    "planned": "انتقل من لوحة النقاط إلى التقدير دون قفز الترويسة، مع بديل تقليل الحركة",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "progress",
+     "solve"
+    ],
+    "identity": "نقرة محايدة للإخفاء ونغمة واحدة بعد الإرسال؛ لا تربط عدد النقرات بعدد النقاط",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "NG25",
+   "game": "محطة الأولويات",
+   "group": "مختبر الدماغ — حديثة",
+   "motion": {
+    "implemented_G5": "world entry 220ms + press feedback (g5-worlds.css)",
+    "planned": "حرّك المؤشر الزمني بعد الالتزام بالمهمة مع إبقاء المواعيد مرئية",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "progress",
+     "solve"
+    ],
+    "identity": "نقرة ساعة واحدة عند التقدم وإشارة مختلفة عند إكمال مهمة قبل موعدها",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "dual",
+   "game": "الثنائي N-Back النسخة الكلاسيكية",
+   "group": "مختبر الدماغ — كلاسيكية",
+   "motion": {
+    "implemented_G5": "world entry 220ms + press feedback (g5-worlds.css)",
+    "planned": "خفّف حركة العد التنازلي، وحافظ على نفس أبعاد اللوحة أثناء اللعب والتوقف والاستئناف.",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "progress",
+     "solve"
+    ],
+    "identity": "استخدم إشارة بدء قصيرة ومحايدة، وتحقق قبل إضافة أي نقرات من أنها لا تحجب مادة الذاكرة السمعية. إذا كانت الإشارات الصوتية جزءًا من قواعد الجولة، افصل مستوى صوتها عن المؤثرات.",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "juggle",
+   "game": "الأرقام الطائرة",
+   "group": "مختبر الدماغ — كلاسيكية",
+   "motion": {
+    "implemented_G5": "world entry 220ms + press feedback (g5-worlds.css)",
+    "planned": "اعرض كل رقم بإيقاع ثابت من دون اهتزاز موضعه",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "progress",
+     "solve"
+    ],
+    "identity": "إشارة بدء محايدة بلا نغمة مميزة لكل رقم",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "crash",
+   "game": "الدخيل",
+   "group": "مختبر الدماغ — كلاسيكية",
+   "motion": {
+    "implemented_G5": "world entry 220ms + press feedback (g5-worlds.css)",
+    "planned": "اضبط التشويش بحيث يعود المشهد بإحداثياته الأصلية",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "progress",
+     "solve"
+    ],
+    "identity": "نبضة موحدة قبل العودة إلى المشهد، بلا قرينة صوتية للعنصر الجديد",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "loci",
+   "game": "قصر الذاكرة النسخة الكلاسيكية",
+   "group": "مختبر الدماغ — كلاسيكية",
+   "motion": {
+    "implemented_G5": "world entry 220ms + press feedback (g5-worlds.css)",
+    "planned": "أبرز الغرفة الحالية على المسار بدل نقل الخريطة كلها",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "progress",
+     "solve"
+    ],
+    "identity": "صوت خطوة خفيف عند الانتقال، بلا إشارات خاصة تكشف الغرض",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "faces",
+   "game": "الأسماء والوجوه",
+   "group": "مختبر الدماغ — كلاسيكية",
+   "motion": {
+    "implemented_G5": "world entry 220ms + press feedback (g5-worlds.css)",
+    "planned": "بدّل الوجوه باستخدام مساحات ثابتة",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "progress",
+     "solve"
+    ],
+    "identity": "نقرة موحّدة للاختيار دون قرينة سمعية مرتبطة بالوجه",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "cards",
+   "game": "بطاقاتي",
+   "group": "مختبر الدماغ — كلاسيكية",
+   "motion": {
+    "implemented_G5": "world entry 220ms + press feedback (g5-worlds.css)",
+    "planned": "اقلب البطاقة حول محور ثابت مع دعم تقليل الحركة",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "progress",
+     "solve"
+    ],
+    "identity": "حفيف بطاقة اختياري عند الكشف، دون موسيقى أثناء الاسترجاع",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "mylist",
+   "game": "قصر ذاكرتك",
+   "group": "مختبر الدماغ — كلاسيكية",
+   "motion": {
+    "implemented_G5": "world entry 220ms + press feedback (g5-worlds.css)",
+    "planned": "أبرز الانتقال بين أماكن البيت من دون إخفاء سياق الجولة",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "progress",
+     "solve"
+    ],
+    "identity": "نقرة مكان محايدة دون ربط خاص يكشف العنصر",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "pm",
+   "game": "لا تنسَ! النسخة الكلاسيكية",
+   "group": "مختبر الدماغ — كلاسيكية",
+   "motion": {
+    "implemented_G5": "world entry 220ms + press feedback (g5-worlds.css)",
+    "planned": "حافظ على عرض الإطار في توقيت ثابت بلا وميض زائد",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "progress",
+     "solve"
+    ],
+    "identity": "إشارة محايدة للاختيار لتجنب كشف الحدث المستقبلي",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "piano",
+   "game": "العازف",
+   "group": "مختبر الدماغ — كلاسيكية",
+   "motion": {
+    "implemented_G5": "world entry 220ms + press feedback (g5-worlds.css)",
+    "planned": "أظهر هبوط المفتاح موضعيًا وبنفس زمن الاستجابة",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "progress",
+     "solve"
+    ],
+    "identity": "نغمة مستقلة لكل مفتاح مع تحكم في مستوى التشغيل",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "scene",
+   "game": "التفاصيل الدقيقة",
+   "group": "مختبر الدماغ — كلاسيكية",
+   "motion": {
+    "implemented_G5": "world entry 220ms + press feedback (g5-worlds.css)",
+    "planned": "حافظ على حجم المشهد وأظهر بداية الأسئلة بانتقال خفيف",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "progress",
+     "solve"
+    ],
+    "identity": "إشارة قصيرة لنهاية المشاهدة؛ لا تميّز غرضًا بعينه صوتيًا",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "symspan",
+   "game": "المرآة والمواقع",
+   "group": "مختبر الدماغ — كلاسيكية",
+   "motion": {
+    "implemented_G5": "world entry 220ms + press feedback (g5-worlds.css)",
+    "planned": "ثبّت الشبكة عند التبديل بين المهمتين",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "progress",
+     "solve"
+    ],
+    "identity": "نقرة موحّدة وإشارة انتقال قصيرة لا تعطي قرينة",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "revspan",
+   "game": "الذاكرة العكسية",
+   "group": "مختبر الدماغ — كلاسيكية",
+   "motion": {
+    "implemented_G5": "world entry 220ms + press feedback (g5-worlds.css)",
+    "planned": "حرّك شارة الدور دون تغيير مواقع التسلسلات",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "progress",
+     "solve"
+    ],
+    "identity": "صوت واحد لبدء الاسترجاع، وصمت أثناء عرض الأرقام",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "mmap",
+   "game": "الخريطة المقلوبة النسخة الكلاسيكية",
+   "group": "مختبر الدماغ — كلاسيكية",
+   "motion": {
+    "implemented_G5": "world entry 220ms + press feedback (g5-worlds.css)",
+    "planned": "اظهر تحول الخريطة دون إخفاء مرجع الاتجاه",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "progress",
+     "solve"
+    ],
+    "identity": "نقر محايد لا يرتبط بموقع أي عنصر",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "compass",
+   "game": "البوصلة",
+   "group": "مختبر الدماغ — كلاسيكية",
+   "motion": {
+    "implemented_G5": "world entry 220ms + press feedback (g5-worlds.css)",
+    "planned": "أدر السهم حول مركز ثابت بحركة قصيرة",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "progress",
+     "solve"
+    ],
+    "identity": "نقرة ترس لكل خطوة اختيار، دون نغمة اتجاهية كقرينة",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "nav",
+   "game": "الملّاح",
+   "group": "مختبر الدماغ — كلاسيكية",
+   "motion": {
+    "implemented_G5": "world entry 220ms + press feedback (g5-worlds.css)",
+    "planned": "حافظ على مربع البداية عند الانتقال إلى الملاحة",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "progress",
+     "solve"
+    ],
+    "identity": "نقرة خافتة لتسجيل خطوة لا تكشف اتجاه النقطة التالية",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "fold",
+   "game": "طيّ الورق النسخة الكلاسيكية",
+   "group": "مختبر الدماغ — كلاسيكية",
+   "motion": {
+    "implemented_G5": "world entry 220ms + press feedback (g5-worlds.css)",
+    "planned": "أظهر الطية حول محور ثابت مع خيار حركة مخففة",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "progress",
+     "solve"
+    ],
+    "identity": "حفيف ورقة للطي ونقرة محايدة لاختيار الثقب",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "matrix",
+   "game": "المصفوفات",
+   "group": "مختبر الدماغ — كلاسيكية",
+   "motion": {
+    "implemented_G5": "world entry 220ms + press feedback (g5-worlds.css)",
+    "planned": "أبرز الخيار في موضعه دون توسّع البطاقة",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "progress",
+     "solve"
+    ],
+    "identity": "نقر مكتوم واستخدم إشارة نتيجة موحدة",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "series",
+   "game": "سلاسل الأنماط",
+   "group": "مختبر الدماغ — كلاسيكية",
+   "motion": {
+    "implemented_G5": "world entry 220ms + press feedback (g5-worlds.css)",
+    "planned": "ثبّت سلسلة النمط عند تبديل الخيارات",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "progress",
+     "solve"
+    ],
+    "identity": "نقرة محايدة لا تعطي إشارات إلى نوع القاعدة",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "xw",
+   "game": "الكلمات المتقاطعة",
+   "group": "مختبر الدماغ — كلاسيكية",
+   "motion": {
+    "implemented_G5": "world entry 220ms + press feedback (g5-worlds.css)",
+    "planned": "انقل التركيز إلى الخانة التالية دون تمرير مفاجئ",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "progress",
+     "solve"
+    ],
+    "identity": "صوت قلم محايد للحرف ونبرة خافتة بعد إكمال الكلمة",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "deduce",
+   "game": "محقق القواعد",
+   "group": "مختبر الدماغ — كلاسيكية",
+   "motion": {
+    "implemented_G5": "world entry 220ms + press feedback (g5-worlds.css)",
+    "planned": "أبرز الاستنتاج المحدد بلا إعادة ترتيبه",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "progress",
+     "solve"
+    ],
+    "identity": "نقرة اختيار واحدة وتأخير إشارة الصحة إلى التحقق",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "hawk",
+   "game": "عين الصقر النسخة الكلاسيكية",
+   "group": "مختبر الدماغ — كلاسيكية",
+   "motion": {
+    "implemented_G5": "world entry 220ms + press feedback (g5-worlds.css)",
+    "planned": "أظهر المحفز بنفس المدة لكل محاولة دون انتقالات مشتتة",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "progress",
+     "solve"
+    ],
+    "identity": "إشارة بدء قصيرة لا ترتبط بوقت ظهور الهدف الدقيق",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "glance",
+   "game": "لمحة العين",
+   "group": "مختبر الدماغ — كلاسيكية",
+   "motion": {
+    "implemented_G5": "world entry 220ms + press feedback (g5-worlds.css)",
+    "planned": "حافظ على توقيت اللمحة واستبدل حركات الخلفية بانتقال محايد",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "progress",
+     "solve"
+    ],
+    "identity": "تجنب الإشارات التي يمكن أن تطيل إدراك زمن اللمحة",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "dd",
+   "game": "القرار المزدوج",
+   "group": "مختبر الدماغ — كلاسيكية",
+   "motion": {
+    "implemented_G5": "world entry 220ms + press feedback (g5-worlds.css)",
+    "planned": "ثبّت مواضع القرار وعطّل الضغط أثناء عرض المحفز بوضوح",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "progress",
+     "solve"
+    ],
+    "identity": "نقر متساوٍ لكل قرار؛ افصل أي إشارات مسموعة عن الخلفية",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "racer",
+   "game": "السائق اليقظ النسخة الكلاسيكية",
+   "group": "مختبر الدماغ — كلاسيكية",
+   "motion": {
+    "implemented_G5": "world entry 220ms + press feedback (g5-worlds.css)",
+    "planned": "حافظ على حركة المنظور عند تغيير الحارة دون قفز الشريط",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "progress",
+     "solve"
+    ],
+    "identity": "تنبيه طريق قصير ضمن القواعد وإشارة محايدة لتغيير الحارة",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "steps",
+   "game": "الخطوات الذكية",
+   "group": "مختبر الدماغ — كلاسيكية",
+   "motion": {
+    "implemented_G5": "world entry 220ms + press feedback (g5-worlds.css)",
+    "planned": "أشر إلى كل خطوة بتحريك العنصر وحده",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "progress",
+     "solve"
+    ],
+    "identity": "صوت قدم واحد عند اعتماد الخطوة",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "radar",
+   "game": "الرادار النسخة الكلاسيكية",
+   "group": "مختبر الدماغ — كلاسيكية",
+   "motion": {
+    "implemented_G5": "world entry 220ms + press feedback (g5-worlds.css)",
+    "planned": "أبرز تحديد الهدف داخل موضعه بدل إزاحة النتائج",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "progress",
+     "solve"
+    ],
+    "identity": "نبضة رادار عامة لا تكشف مكان الهدف",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "mot",
+   "game": "تتبع الكرات",
+   "group": "مختبر الدماغ — كلاسيكية",
+   "motion": {
+    "implemented_G5": "world entry 220ms + press feedback (g5-worlds.css)",
+    "planned": "اضبط تقاطع المسارات دون صدمات بصرية أو اختفاء",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "progress",
+     "solve"
+    ],
+    "identity": "إشارة موحدة لبداية التتبع، وتجنب أي تلميح صوتي لموضع الكرة",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "brake",
+   "game": "مكبح الاستجابة",
+   "group": "مختبر الدماغ — كلاسيكية",
+   "motion": {
+    "implemented_G5": "world entry 220ms + press feedback (g5-worlds.css)",
+    "planned": "أبقِ جميع الأزرار ثابتة عند تغير المحفز",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "progress",
+     "solve"
+    ],
+    "identity": "نقرة موحدة، وأضف تأكيد التوقف بعد توقيت التقييم",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "conf",
+   "game": "متأكد؟",
+   "group": "مختبر الدماغ — كلاسيكية",
+   "motion": {
+    "implemented_G5": "world entry 220ms + press feedback (g5-worlds.css)",
+    "planned": "انتقل إلى تقدير الثقة دون عرض صحة القرار قبل تسجيلها",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "progress",
+     "solve"
+    ],
+    "identity": "نقر محايد لكل قرار وثقة",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "sw",
+   "game": "القاعدة المتغيرة",
+   "group": "مختبر الدماغ — كلاسيكية",
+   "motion": {
+    "implemented_G5": "world entry 220ms + press feedback (g5-worlds.css)",
+    "planned": "أبرز تبدل القاعدة مع ثبات موضع زري القرار",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "progress",
+     "solve"
+    ],
+    "identity": "إشارة تبدل محايدة إن كانت مصرحًا بها في القواعد",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "dx_cargo",
+   "game": "حمولة القبطان",
+   "group": "مختبر الدماغ — كلاسيكية",
+   "motion": {
+    "implemented_G5": "world entry 220ms + press feedback (g5-worlds.css)",
+    "planned": "حرّك الصناديق في اتجاه التحميل الصحيح دون تغيير مركز السفينة",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "progress",
+     "solve"
+    ],
+    "identity": "طَقّة تحميل وطَقّة تنزيل منفصلتان إذا كانت العملية معلنة أصلًا",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "dx_pack",
+   "game": "ألواح الجسر",
+   "group": "مختبر الدماغ — كلاسيكية",
+   "motion": {
+    "implemented_G5": "world entry 220ms + press feedback (g5-worlds.css)",
+    "planned": "حرّك اللوح نحو الفجوة مع بقاء طولها ثابتًا وأبرز اكتمالها قبل زر المهمة التالية",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "progress",
+     "solve"
+    ],
+    "identity": "صوت لوح خشبي عند الاستقرار وصوت مختلف للإرجاع، وجرس قصير عند اكتمال الجسر",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "dx_sort",
+   "game": "مصنع القواعد",
+   "group": "مختبر الدماغ — كلاسيكية",
+   "motion": {
+    "implemented_G5": "world entry 220ms + press feedback (g5-worlds.css)",
+    "planned": "يسمح بانتقال قصير للقطعة مع تثبيت أماكن الأزرار",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "progress",
+     "solve"
+    ],
+    "identity": "احتكاك فرز خافت لا يكشف التصنيف الصحيح مسبقًا",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "dx_route",
+   "game": "طريق الإنقاذ",
+   "group": "مختبر الدماغ — كلاسيكية",
+   "motion": {
+    "implemented_G5": "world entry 220ms + press feedback (g5-worlds.css)",
+    "planned": "أبرز خطوات المستكشف دون تحريك الشبكة",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "progress",
+     "solve"
+    ],
+    "identity": "خطوة خافتة للحركة ونبرة مستقلة عند الوصول",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "dx_memory",
+   "game": "شفرة المنارة",
+   "group": "مختبر الدماغ — كلاسيكية",
+   "motion": {
+    "implemented_G5": "world entry 220ms + press feedback (g5-worlds.css)",
+    "planned": "اعرض الومضات بإيقاع ثابت وضمن نطاق لا يجهد العين",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "progress",
+     "solve"
+    ],
+    "identity": "نقر محايد لكل مصباح في الوضع المرئي، ولا تضف ألحانًا كقرائن دون قرار تصميمي",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "dx_balance",
+   "game": "ميزان الميناء",
+   "group": "مختبر الدماغ — كلاسيكية",
+   "motion": {
+    "implemented_G5": "world entry 220ms + press feedback (g5-worlds.css)",
+    "planned": "حرّك ميل الكفة باقتضاب مع ثبات ملصقات الوزن",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "progress",
+     "solve"
+    ],
+    "identity": "طَقّة ثقل هادئة عند الإضافة وصوت اتزان عند بلوغ المطلوب",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "dx_turn",
+   "game": "بوصلة المستكشف",
+   "group": "مختبر الدماغ — كلاسيكية",
+   "motion": {
+    "implemented_G5": "world entry 220ms + press feedback (g5-worlds.css)",
+    "planned": "حرّك مؤشر التحقق بعد الإجابة دون كشف الاتجاه أثناء التفكير",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "progress",
+     "solve"
+    ],
+    "identity": "صوت ترس خفيف للانتقال ونقر محايد للإجابة",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "dx_order",
+   "game": "خطة الإقلاع",
+   "group": "مختبر الدماغ — كلاسيكية",
+   "motion": {
+    "implemented_G5": "world entry 220ms + press feedback (g5-worlds.css)",
+    "planned": "نفّذ الأوامر تباعًا وأبرز الأمر الجاري",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "progress",
+     "solve"
+    ],
+    "identity": "صوت عجلة للحركة ونقرة مختلفة للدوران، مع إشارة توقف عند العائق",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "dx_signal",
+   "game": "نافذة الإشارة النسخة الكلاسيكية",
+   "group": "مختبر الدماغ — كلاسيكية",
+   "motion": {
+    "implemented_G5": "world entry 220ms + press feedback (g5-worlds.css)",
+    "planned": "حافظ على إيقاع دوران ثابت واستجابة فورية للعبور",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "progress",
+     "solve"
+    ],
+    "identity": "نبضة قصيرة لتأكيد العبور فقط، بلا نبضة تكشف توقيته",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "dx_search",
+   "game": "الرسالة المشوشة",
+   "group": "مختبر الدماغ — كلاسيكية",
+   "motion": {
+    "implemented_G5": "world entry 220ms + press feedback (g5-worlds.css)",
+    "planned": "أبرز الاختيار من دون تحريك الشبكة أو حجب المؤقت",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "progress",
+     "solve"
+    ],
+    "identity": "نقرة محايدة للاختيار وصوت واحد عند انتهاء المهلة",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": null,
+   "game": "أمانات السفينة الغارقة",
+   "group": "البحار السبعة — بحر المرجان",
+   "motion": {
+    "implemented_G5": "world entry 220ms + press feedback (g5-worlds.css)",
+    "planned": "حافظ على مواضع الضفتين عند انتقال القارب وأظهر الشحنات المنقولة أثناء الحركة",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "progress",
+     "solve"
+    ],
+    "identity": "صوت سحب حبل عند الإبحار ورشة ماء عند الرسو، وجرس قصير عند حفظ الأثر",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": null,
+   "game": "سجل من خمس رقاع",
+   "group": "البحار السبعة — بحر المرجان",
+   "motion": {
+    "implemented_G5": "world entry 220ms + press feedback (g5-worlds.css)",
+    "planned": "أبرز الرقعتين المعنيتين عند التبديل وأبقِ أرقام الترتيب ثابتة",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "progress",
+     "solve"
+    ],
+    "identity": "حفيف رقعة للتبديل وطَقّة ختم للإسناد",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": null,
+   "game": "الممر المضيء",
+   "group": "البحار السبعة — بحر المرجان",
+   "motion": {
+    "implemented_G5": "world entry 220ms + press feedback (g5-worlds.css)",
+    "planned": "أدر المرآة بين أوضاعها الثلاثة ثم أعد رسم الشعاع فورًا",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "progress",
+     "solve"
+    ],
+    "identity": "نقرة زجاجية عند الدوران وصوت معدني للحاجز، ونبرة قصيرة عند وصول الشعاع",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": null,
+   "game": "مرافئ لا تظهر معًا",
+   "group": "البحار السبعة — بحر الضباب",
+   "motion": {
+    "implemented_G5": "world entry 220ms + press feedback (g5-worlds.css)",
+    "planned": "حافظ على ثبات الخريطة عند تبديل الطور وأظهر فقط ما تغير",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "progress",
+     "solve"
+    ],
+    "identity": "صفارة ضباب خافتة عند تبدل الطور وصوت جرس لالتقاط العلامة",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": null,
+   "game": "ثلاث درجات للرنين",
+   "group": "البحار السبعة — بحر الضباب",
+   "motion": {
+    "implemented_G5": "world entry 220ms + press feedback (g5-worlds.css)",
+    "planned": "أظهر موضع الإدراج أثناء التحريك مع بقاء الفواصل مرئية",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "progress",
+     "solve"
+    ],
+    "identity": "جرس بثلاث طبقات وفواصل مطابقة للترميز المرئي دون تسريب ترتيب الحل",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": null,
+   "game": "قالب المخطوطة المحروق",
+   "group": "البحار السبعة — بحر الضباب",
+   "motion": {
+    "implemented_G5": "world entry 220ms + press feedback (g5-worlds.css)",
+    "planned": "اجعل الحبر يظهر في الخانة بلا تغيير حجم اللوحة",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "progress",
+     "solve"
+    ],
+    "identity": "خدش قلم خافت للحبر ونقرة محايدة لإثبات الفراغ",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": null,
+   "game": "ماء فوق ظهر المركب",
+   "group": "البحار السبعة — بحر الرمال",
+   "motion": {
+    "implemented_G5": "world entry 220ms + press feedback (g5-worlds.css)",
+    "planned": "حرّك المنسوب الداخلي مع بقاء الأرقام ثابتة الموضع",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "progress",
+     "solve"
+    ],
+    "identity": "رشة قصيرة للسكب تختلف مدتها عن تأكيد الاختيار",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": null,
+   "game": "ميزان شهود القافلة",
+   "group": "البحار السبعة — بحر الرمال",
+   "motion": {
+    "implemented_G5": "world entry 220ms + press feedback (g5-worlds.css)",
+    "planned": "انقل بطاقة الشاهد إلى مظلتها مع تمييز المجموع المتغير",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "progress",
+     "solve"
+    ],
+    "identity": "صوت حجر صغير على الميزان عند الإسناد",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": null,
+   "game": "حدّ الماء عند النخلة",
+   "group": "البحار السبعة — بحر الرمال",
+   "motion": {
+    "implemented_G5": "world entry 220ms + press feedback (g5-worlds.css)",
+    "planned": "حدّث تدفق البوابة عند تغير الربع من دون تغيير موضع القراءات",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "progress",
+     "solve"
+    ],
+    "identity": "طَقّة صمام مع كل ربع وصوت ماء قصير عند الاستقرار",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": null,
+   "game": "نوافذ الجليد",
+   "group": "البحار السبعة — بحر الجليد",
+   "motion": {
+    "implemented_G5": "world entry 220ms + press feedback (g5-worlds.css)",
+    "planned": "أظهر تغير النافذة مع بقاء محور الصفائح ثابتًا",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "progress",
+     "solve"
+    ],
+    "identity": "صوت نقرة جليدية خافتة للصفيحة وتجنب مؤثر كسر مرتفع",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": null,
+   "game": "بلور الذاكرة",
+   "group": "البحار السبعة — بحر الجليد",
+   "motion": {
+    "implemented_G5": "world entry 220ms + press feedback (g5-worlds.css)",
+    "planned": "أبرز البلورات التي تتغير مع البلورة المختارة في نبضة واحدة",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "progress",
+     "solve"
+    ],
+    "identity": "طنين زجاجي قصير للنبضة مع عدم تخصيص لحن يدل على الحل",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": null,
+   "game": "قياسات قبل انطفاء الساعة",
+   "group": "البحار السبعة — بحر الجليد",
+   "motion": {
+    "implemented_G5": "world entry 220ms + press feedback (g5-worlds.css)",
+    "planned": "اعرض تبديل الرقعتين بمسار واضح بدل إعادة رسم القائمة كلها",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "progress",
+     "solve"
+    ],
+    "identity": "طَقّة آلية قصيرة للتبديل وتكة واحدة عند تصديق الشهادة",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": null,
+   "game": "عبور عيون العاصفة",
+   "group": "البحار السبعة — بحر العواصف",
+   "motion": {
+    "implemented_G5": "world entry 220ms + press feedback (g5-worlds.css)",
+    "planned": "حدّث طور الموجة بعد الحركة وأظهر العلم في موضعه فورًا",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "progress",
+     "solve"
+    ],
+    "identity": "هبة قصيرة عند تغيير الموجة ورنة خافتة لرفع العلم",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": null,
+   "game": "الصبّة الباردة",
+   "group": "البحار السبعة — بحر العواصف",
+   "motion": {
+    "implemented_G5": "world entry 220ms + press feedback (g5-worlds.css)",
+    "planned": "أبرز المناطق الثلاث المتأثرة في نبضة واحدة ولا تحرك الحلقة",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "progress",
+     "solve"
+    ],
+    "identity": "صوت تبريد نحاس قصير؛ لا تربطه بدرجة تدل على الحركة الصحيحة",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": null,
+   "game": "فسحة في قالب الريح",
+   "group": "البحار السبعة — بحر العواصف",
+   "motion": {
+    "implemented_G5": "world entry 220ms + press feedback (g5-worlds.css)",
+    "planned": "بدّل العلامة داخل الخانة بلا زيادة حجمها",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "progress",
+     "solve"
+    ],
+    "identity": "نقرة مطرقة خافتة للنحاس وحفيف للفراغ",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": null,
+   "game": "حراسة الأمانات في الظل",
+   "group": "البحار السبعة — بحر الظلال",
+   "motion": {
+    "implemented_G5": "world entry 220ms + press feedback (g5-worlds.css)",
+    "planned": "حافظ على خلفية الظل ثابتة وأبرز القارب النشط",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "progress",
+     "solve"
+    ],
+    "identity": "رشة حركة للقارب ونقرة ورق للتحقق من النسخة",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": null,
+   "game": "مدار ضوء القمر",
+   "group": "البحار السبعة — بحر الظلال",
+   "motion": {
+    "implemented_G5": "world entry 220ms + press feedback (g5-worlds.css)",
+    "planned": "أظهر تغيير الوضع والامتداد المتأثر من مسار ضوء القمر",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "progress",
+     "solve"
+    ],
+    "identity": "نقرة زجاجية خافتة ونبرة واحدة عند اتصال المدار",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": null,
+   "game": "شهادة الحارس تحت القمر",
+   "group": "البحار السبعة — بحر الظلال",
+   "motion": {
+    "implemented_G5": "world entry 220ms + press feedback (g5-worlds.css)",
+    "planned": "أبرز البند وحده عند تغيير الحالة وحافظ على موضع القائمة",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "progress",
+     "solve"
+    ],
+    "identity": "نقرة سجل محايدة لكل حالة، دون نغمة تكشف صدقها",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": null,
+   "game": "جرعات الفجر",
+   "group": "البحار السبعة — البحر الأخير",
+   "motion": {
+    "implemented_G5": "world entry 220ms + press feedback (g5-worlds.css)",
+    "planned": "حرّك المنسوب خلال السكب مع إبقاء المقادير ظاهرة",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "progress",
+     "solve"
+    ],
+    "identity": "صوت سكب بنبرة منخفضة، وإشارة قصيرة عند بلوغ الكمية المطلوبة",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": null,
+   "game": "بكرات نداء العودة",
+   "group": "البحار السبعة — البحر الأخير",
+   "motion": {
+    "implemented_G5": "world entry 220ms + press feedback (g5-worlds.css)",
+    "planned": "أظهر خطوة دوران واحدة ومقدارها بدل إبهام قفزة الرقم",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "progress",
+     "solve"
+    ],
+    "identity": "طَقّة بكرة متمايزة لكل نقلة، ونبرة اتساق عند اكتمال النمط",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": null,
+   "game": "باب الطريق الثامن",
+   "group": "البحار السبعة — البحر الأخير",
+   "motion": {
+    "implemented_G5": "world entry 220ms + press feedback (g5-worlds.css)",
+    "planned": "حافظ على موضع عناصر الشاشة من التحميل إلى ظهور اللوحة، وأبرز الخانة النشطة بحركة قصيرة ثابتة الموضع.",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "progress",
+     "solve"
+    ],
+    "identity": "اقترح صوت انطباق خشبي خافت لتأكيد حالة الأداة أو الخانة، ونغمة واحدة لفتح الطريق عند النجاح؛ راجع ملاءمتهما بعد تجربة قواعد المحطة.",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "ml10_01",
+   "game": "1. مرصد الرسائل المطفأة",
+   "group": "أَثْرَان",
+   "motion": {
+    "implemented_G5": "world entry 220ms + press feedback (g5-worlds.css)",
+    "planned": "رتّب النبضات داخل خانات ثابتة وأظهر علامة الإسناد فورًا",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "progress",
+     "solve"
+    ],
+    "identity": "موجة راديوية قصيرة للإسناد وجرس نحاسي خافت عند بث الرسالة الصحيحة",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "ml10_02",
+   "game": "2. عبور الشهادة",
+   "group": "أَثْرَان",
+   "motion": {
+    "implemented_G5": "world entry 220ms + press feedback (g5-worlds.css)",
+    "planned": "حرّك القارب من الضفة الحالية بعد قبول الحركة، وأظهر إلغاء الحمولة فورًا",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "progress",
+     "solve"
+    ],
+    "identity": "رشة ماء عند الإبحار وطرقة رسو، بلا إشارة عند إلغاء التحديد",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "ml10_03",
+   "game": "3. أطلس الحذف",
+   "group": "أَثْرَان",
+   "motion": {
+    "implemented_G5": "world entry 220ms + press feedback (g5-worlds.css)",
+    "planned": "أبرز الخانة المستهدفة من دون إزاحة الشبكة",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "progress",
+     "solve"
+    ],
+    "identity": "حفيف ورق عند تبديل طبقة الخريطة ونقرة قلم للتحديد",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "ml10_04",
+   "game": "4. أثقال البراءة",
+   "group": "أَثْرَان",
+   "motion": {
+    "implemented_G5": "world entry 220ms + press feedback (g5-worlds.css)",
+    "planned": "حرّك مؤشر الميزان مع تغيّر العزم من دون إعادة ترتيب السجلات",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "progress",
+     "solve"
+    ],
+    "identity": "صوت ثقل معدني هادئ عند التثبيت ونقرة ورق عند تبديل السجل",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "ml10_05",
+   "game": "5. أصوات من أزمنة مختلفة",
+   "group": "أَثْرَان",
+   "motion": {
+    "implemented_G5": "world entry 220ms + press feedback (g5-worlds.css)",
+    "planned": "أظهر انتقال الإسناد بين الحرف والوقت والقناة مع بقاء السجل ثابتًا",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "progress",
+     "solve"
+    ],
+    "identity": "صدى مقترح بطبقتين محايدتين؛ حافظ على الإشارات الصوتية التي تحمل قرينة وأضف بديلًا مرئيًا مكافئًا عند الحاجة",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "ml10_06",
+   "game": "6. عينا الشاهد",
+   "group": "أَثْرَان",
+   "motion": {
+    "implemented_G5": "world entry 220ms + press feedback (g5-worlds.css)",
+    "planned": "اعرض أثر وضع القطعة على اتجاه الانعكاس من دون قفز اللوحة",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "progress",
+     "solve"
+    ],
+    "identity": "رنين زجاجي خفيف عند الالتقاط وصوت مختلف قصير عند تثبيت الموضع",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "ml10_07",
+   "game": "7. سجل الساعات المبدلة",
+   "group": "أَثْرَان",
+   "motion": {
+    "implemented_G5": "world entry 220ms + press feedback (g5-worlds.css)",
+    "planned": "أظهر شريط مدة العمل بدءًا من الوقت المختار",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "progress",
+     "solve"
+    ],
+    "identity": "نقرة ساعة واحدة لتثبيت الوقت، من دون دقات مستمرة تزاحم التفكير",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "ml10_08",
+   "game": "8. طرق النجاة",
+   "group": "أَثْرَان",
+   "motion": {
+    "implemented_G5": "world entry 220ms + press feedback (g5-worlds.css)",
+    "planned": "أنر الحافة المضافة عند اعتماد الانتقال وأبقِ المسار السابق مرئيًا",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "progress",
+     "solve"
+    ],
+    "identity": "إشارة طريق قصيرة عند تسجيل المقطع، ونغمة هادئة عند بلوغ المأوى",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "ml10_09",
+   "game": "9. فهرس الشهادات",
+   "group": "أَثْرَان",
+   "motion": {
+    "implemented_G5": "world entry 220ms + press feedback (g5-worlds.css)",
+    "planned": "ثبّت موضع الفرضيات عند تحديث العداد",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "progress",
+     "solve"
+    ],
+    "identity": "حفيف بطاقة عند الإسناد ونبرة فهرسة عند اكتمال فرضية",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "ml10_10",
+   "game": "10. بوابة القراءة المنفصلة",
+   "group": "أَثْرَان",
+   "motion": {
+    "implemented_G5": "world entry 220ms + press feedback (g5-worlds.css)",
+    "planned": "أظهر تغيير المسار بعد تبديل المفتاح بخط ثابت قبل التحقق",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "progress",
+     "solve"
+    ],
+    "identity": "طَقّة مرحّل خافتة للتبديل ونبرة مستقلة عند قطع المسار",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "ml10_11",
+   "game": "11. قنوات الورشتين",
+   "group": "أَثْرَان",
+   "motion": {
+    "implemented_G5": "world entry 220ms + press feedback (g5-worlds.css)",
+    "planned": "حرّك التدفق الظاهر بعد الضبط من دون إخفاء القيم",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "progress",
+     "solve"
+    ],
+    "identity": "صوت ماء قصير يتغيّر فقط مع فعل اللاعب، ونقرة لصمام التحويل",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "ml10_12",
+   "game": "12. طريق السجل الهش",
+   "group": "أَثْرَان",
+   "motion": {
+    "implemented_G5": "world entry 220ms + press feedback (g5-worlds.css)",
+    "planned": "اعرض تثبيت الدعامة دون تحريك شبكة الطريق",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "progress",
+     "solve"
+    ],
+    "identity": "طرقة خشبية للدعامة وخطوة خافتة لحركة السجل",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "ml10_13",
+   "game": "13. درس الحارس المستقل",
+   "group": "أَثْرَان",
+   "motion": {
+    "implemented_G5": "world entry 220ms + press feedback (g5-worlds.css)",
+    "planned": "اعرض رد الحارس بعد تحديث حركة اللاعب بإشارة قصيرة",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "progress",
+     "solve"
+    ],
+    "identity": "صوت حصاة يختلف في مكانه أو طبقته بين دوري اللاعب والحارس",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "ml10_14",
+   "game": "14. محاكاة الشاهد الغائب",
+   "group": "أَثْرَان",
+   "motion": {
+    "implemented_G5": "world entry 220ms + press feedback (g5-worlds.css)",
+    "planned": "أبرز أي مسقط تغيّر بعد وضع المكعب أو إزالته",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "progress",
+     "solve"
+    ],
+    "identity": "استقرار مكعب خشبي عند الوضع ونبرة خافتة للإزالة",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "ml10_16",
+   "game": "15. إذن الرحلة الأخيرة",
+   "group": "أَثْرَان",
+   "motion": {
+    "implemented_G5": "world entry 220ms + press feedback (g5-worlds.css)",
+    "planned": "حدّث بطاقة الشحنة في مكانها بعد كل تعيين",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "progress",
+     "solve"
+    ],
+    "identity": "نقرة سجل للتعيين وصوت ورقة مستقل لاختيار الوثيقة",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "ml10_17",
+   "game": "16. ساعتان لرواية واحدة",
+   "group": "أَثْرَان",
+   "motion": {
+    "implemented_G5": "world entry 220ms + press feedback (g5-worlds.css)",
+    "planned": "ثبّت مركز القرص واعرض قيمة القراءة بعد كل نبضة",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "progress",
+     "solve"
+    ],
+    "identity": "صوت ترس خافت لكل تثبيت من دون تشغيل دقات مستمرة",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "ml10_18",
+   "game": "17. الرقيم المتعدد",
+   "group": "أَثْرَان",
+   "motion": {
+    "implemented_G5": "world entry 220ms + press feedback (g5-worlds.css)",
+    "planned": "اعرض ظل الرقعة والصف النشط قبل الإفلات",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "progress",
+     "solve"
+    ],
+    "identity": "طَقّة رقيم خزفي عند الرسو، وحفيف عند رفعه من الطبقة",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "ml10_19",
+   "game": "18. رافعة الأصل المفقود",
+   "group": "أَثْرَان",
+   "motion": {
+    "implemented_G5": "world entry 220ms + press feedback (g5-worlds.css)",
+    "planned": "اعرض بوضوح انتقال الرافعة إلى وضع التثبيت وما يُقفل عند التحميل",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "progress",
+     "solve"
+    ],
+    "identity": "صوت حبل لحركة الرافعة وطَقّة مزلاج عند تثبيت الحمل",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "ml10_20",
+   "game": "19. ممر الإذن",
+   "group": "أَثْرَان",
+   "motion": {
+    "implemented_G5": "world entry 220ms + press feedback (g5-worlds.css)",
+    "planned": "اعرض الانطباع البصري للختم من دون هز الشبكة",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "progress",
+     "solve"
+    ],
+    "identity": "نقرة ختم ورقي واضحة عند تثبيت الخانة",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "ml10_21",
+   "game": "20. حديقة الإشارات المتبادلة",
+   "group": "أَثْرَان",
+   "motion": {
+    "implemented_G5": "world entry 220ms + press feedback (g5-worlds.css)",
+    "planned": "اعرض التبديل فوق البلاطة نفسها مع إبراز الفانوس المرتبط",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "progress",
+     "solve"
+    ],
+    "identity": "صوت فتيل قصير عند تبديل حالة البلاطة، بلا أصوات دورية للخلفية",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "ml10_22",
+   "game": "21. مياه المكتبات",
+   "group": "أَثْرَان",
+   "motion": {
+    "implemented_G5": "world entry 220ms + press feedback (g5-worlds.css)",
+    "planned": "اعرض مستوى السائل بعد كل مكيال دون انزلاق اللوحة",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "progress",
+     "solve"
+    ],
+    "identity": "صوت سكب واحد متناسب مع جرعة الحركة",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "ml10_23",
+   "game": "22. شبكة المكتبات الخمس",
+   "group": "أَثْرَان",
+   "motion": {
+    "implemented_G5": "world entry 220ms + press feedback (g5-worlds.css)",
+    "planned": "أظهر مواضع النسخ المستخدمة وأثر تعطل برج عند المعاينة",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "progress",
+     "solve"
+    ],
+    "identity": "صوت رقيم على رف؛ نبرة مختلفة عند محاكاة صمت برج",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  },
+  {
+   "id": "ml10_24",
+   "game": "23. فصل سلطة الكتابة",
+   "group": "أَثْرَان",
+   "motion": {
+    "implemented_G5": "world entry 220ms + press feedback (g5-worlds.css)",
+    "planned": "أبرز النقطة المتأثرة قبل فصل الطوق، وثبّت شبكة الدعم أثناء التحديث",
+    "rules": [
+     "opacity/transform/scale only",
+     "180–240 ms, cubic-bezier(.22,1,.36,1)",
+     "reduced motion: no displacement, ≤150 ms fade",
+     "never re-triggers a completion or a SaveStore write",
+     "timers untouched"
+    ]
+   },
+   "sound": {
+    "status": "contract — implemented in G7, not in G5",
+    "events": [
+     "press",
+     "progress",
+     "solve"
+    ],
+    "identity": "صوت معدني خافت للفصل وصوت تعشيق لتركيب الوصلة",
+    "rules": [
+     "every cue has a visible state equivalent (mute-safe)",
+     "global mute and auto-mute on hide win",
+     "no cue reveals a hidden answer",
+     "Phoenix III silence respected"
+    ]
+   }
+  }
+ ]
+}

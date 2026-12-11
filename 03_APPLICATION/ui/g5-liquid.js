@@ -30,7 +30,9 @@ export function pill(doc,label,onPress,{selected=false,icon=null}={}){
 // Page washes (W08 Athran chronicle, W09 living legacy, W10 owner settings, W11 seamless access): fetched on
 // demand from 05_G5_ART (not in the boot generation); the ivory canvas shows until they arrive or offline.
 const BG=new URL('../../05_G5_ART/bg/',import.meta.url).href;
-export const PAGE_BG={settings:'W10_BG_CLEAN_CONCEPT_C',downloads:'W11_BG_CLEAN_CONCEPT_C',progress:'W09_BG_LIVING_LEGACY_CLEAN',journal:'W08_BG_CHRONICLE_PARCHMENT_CLEAN',athran:'W08_BG_SACRED_CHAMBERS_CLEAN'};
+// W09 Concept A (Hall of Mastery) is the approved record identity; W08 World Atlas is the Athran journey map,
+// Sacred Chambers its station list. Atlas/Hall: approved PNG sources, sha-verified, WebP at full resolution.
+export const PAGE_BG={settings:'W10_BG_CLEAN_CONCEPT_C',downloads:'W11_BG_CLEAN_CONCEPT_C',progress:'W09_BG_HALL_OF_MASTERY_CLEAN_G5',journal:'W08_BG_CHRONICLE_PARCHMENT_CLEAN',atlas:'W08_BG_WORLD_ATLAS_CLEAN_G5',athran:'W08_BG_SACRED_CHAMBERS_CLEAN'};
 export function pageWash(doc,key){const b=doc.body;const name=PAGE_BG[key];if(!name){delete b.dataset.g5Bg;b.style.removeProperty('--g5-page-bg');return}b.dataset.g5Bg=key;b.style.setProperty('--g5-page-bg','url("'+BG+name+'.webp")')}
 
 // W02 world atlas. Counts are passed in by the caller from the registries.

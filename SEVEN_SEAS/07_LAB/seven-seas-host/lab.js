@@ -103,6 +103,12 @@ const isolatedStyles=`
 .lab-heading{font-size:1.3rem;margin:.1rem 0 .4rem}
 .lab-leader{display:flex;gap:.45rem;align-items:center;line-height:1.48;margin:.1rem 0 .45rem;font-size:.91rem}
 .lab-leader img{width:43px;height:43px;border-radius:50%;object-fit:cover}
+.lab-heading{display:flex;align-items:center;gap:.6rem}
+button:not(:disabled){transition:scale 140ms cubic-bezier(.22,1,.36,1);touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:not(:disabled):active{scale:.95}
+button:focus-visible{outline:3px solid #C59B38;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){button{transition:none!important}button:active{scale:none!important}}
+.g5-station-sprite{inline-size:72px;block-size:72px;object-fit:contain;flex:none;filter:drop-shadow(0 2px 3px rgba(38,30,22,.18))}
 .integrated-board{background:#f3e7d2;color:#282b25;max-inline-size:100%;box-sizing:border-box}
 .integrated-tools{display:flex;gap:.32rem;flex-wrap:wrap;margin-block:.35rem}
 button{min-height:44px;min-width:44px;font:inherit}
@@ -136,7 +142,9 @@ async function open(station){
   const app=make('main');
   app.id='app';
   const target=make('div');
-  app.append(make('h1','lab-heading',station.title),target);
+  const heading=make('h1','lab-heading',station.title);
+  {const sprite=make('img','g5-station-sprite');sprite.src=station.sprite;sprite.alt='';sprite.width=72;sprite.height=72;sprite.decoding='async';sprite.draggable=false;heading.prepend(sprite)}
+  app.append(heading,target);
   shadow.append(stylesheet,style,edge,app);
   try{
     const loaded=await (loaders.get(station.id)??remember(station));

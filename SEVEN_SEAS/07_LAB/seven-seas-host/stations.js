@@ -12,6 +12,10 @@ const names = [
   'حراسة الأمانات في الظل','مدار ضوء القمر','شهادة الحارس تحت القمر',
   'جرعات الفجر','بكرات نداء العودة','باب الطريق الثامن',
 ];
+// G5 · W07 R02 stations_registry_21: the approved M6_SEA7 sprite of each station, keyed by station id (sea7_N =
+// station index N in every catalogue), NOT by the sprite files' numbering (sea7_3 = 01_FOG_BRIDGE_ARCH,
+// sea7_14 = 17_WIND_TOWER …). Sources sha-verified against the manifest; WebP 384 derivatives, alpha kept.
+export const SPRITES = {sea7_0:'M6_SEA7_02_REEF_LANTERN_R01_384.webp',sea7_1:'M6_SEA7_03_CORAL_GATE_R01_384.webp',sea7_2:'M6_SEA7_04_TIDE_LOCK_R01_384.webp',sea7_3:'M6_SEA7_01_FOG_BRIDGE_ARCH_R01_384.webp',sea7_4:'M6_SEA7_05_KELP_ANCHOR_R01_384.webp',sea7_5:'M6_SEA7_06_COMPASS_BUOY_R01_384.webp',sea7_6:'M6_SEA7_07_WHIRLPOOL_CAIRN_R01_384.webp',sea7_7:'M6_SEA7_08_PEARL_SEXTANT_R01_384.webp',sea7_8:'M6_SEA7_09_DRIFTWOOD_BELL_R01_384.webp',sea7_9:'M6_SEA7_10_SALT_CRYSTAL_SPIRE_R01_384.webp',sea7_10:'M6_SEA7_11_MONSOON_SAIL_R01_384.webp',sea7_11:'M6_SEA7_12_TIDAL_HOURGLASS_R01_384.webp',sea7_12:'M6_SEA7_13_LIGHTHOUSE_BEACON_R01_384.webp',sea7_13:'M6_SEA7_14_SHIP_RUDDER_R01_384.webp',sea7_14:'M6_SEA7_17_WIND_TOWER_R01_384.webp',sea7_15:'M6_SEA7_15_NAUTILUS_SHELL_R01_384.webp',sea7_16:'M6_SEA7_16_CHART_CHEST_R01_384.webp',sea7_17:'M6_SEA7_18_SUSPENSION_BRIDGE_R01_384.webp',sea7_18:'M6_SEA7_19_ROOT_GATE_ARCH_R01_384.webp',sea7_19:'M6_SEA7_20_PEARL_PORTAL_R01_384.webp',sea7_20:'M6_SEA7_21_ASTROLABE_CROWN_R01_384.webp'};
 const styles = ['style.css','09_LAB/B02/style.css','09_LAB/B03/style.css','style.css','09_LAB/B05/style.css','style.css','style.css'];
 
 export const stations = names.map((title,index) => {
@@ -21,6 +25,7 @@ export const stations = names.map((title,index) => {
   return Object.freeze({index, title, sea, batch, legacyId,
     id:'pz_regenesis_'+legacyId, version:'r03-host.1',
     style:asset(batch+'/'+styles[sea]), edge:asset('art/'+artKeys[sea]+'.webp'),
+    sprite:asset('art/w07/'+SPRITES[legacyId]),
   });
 });
 

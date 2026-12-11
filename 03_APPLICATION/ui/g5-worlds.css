@@ -9,3 +9,10 @@ body{animation:g5-world-in 220ms cubic-bezier(.22,1,.36,1) both}
 html[data-motion=reduce] body{animation:g5-world-fade 150ms linear both}
 /* W06: approved M6_NG art on the sixteen NEUROGENESIS cards (shape and live title unchanged). */
 .cr-world-card .g5-ng-art{inline-size:72px;block-size:72px;object-fit:contain;display:block;margin-inline:auto;user-select:none;-webkit-user-drag:none}
+/* G5 deep polish · world pages (brain games, Seven Seas, Athran): shared press / focus feedback for the
+   pages' own controls. No sizes, layouts, rules or saves change; each game keeps its own look. */
+:where(button,[role=button],a.game,.cr-world-card):not(:disabled){transition:scale 140ms cubic-bezier(.22,1,.36,1),filter 160ms linear;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+:where(button,[role=button],a.game,.cr-world-card):not(:disabled):active{scale:.96}
+:where(button,[role=button],a,[tabindex]):focus-visible{outline:3px solid #C59B38;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){:where(button,[role=button],a.game,.cr-world-card){transition:none!important}:where(button,[role=button],a.game,.cr-world-card):active{scale:none!important}}
+html[data-motion=reduce] :where(button,[role=button],a.game,.cr-world-card){transition:none!important}

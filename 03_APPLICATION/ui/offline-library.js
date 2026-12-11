@@ -1,3 +1,4 @@
+import {confirmAction} from './g5-dialog.js';
 // SMART PRELOAD R02 — explicit foreground library download.
 // All progress is derived from verified cache membership, not optimistic counters.
 const MiB=1024*1024;
@@ -91,7 +92,7 @@ export function initFullDownload({doc=document,win=window}={}){
   if(running||reading)return;
   await scan();
   if(!state||state.complete||win.navigator.onLine===false)return;
-  if(!win.confirm('تنزيل الملفات المتبقية ('+iso(mb(state.remainingStorageBytes??state.totalBytes-state.readyBytes))+')؟'))return;
+  if(!await confirmAction({doc,win,title:'تنزيل الملفات المتبقية',body:'الحجم: '+iso(mb(state.remainingStorageBytes??state.totalBytes-state.readyBytes))+'. أبقِ التطبيق مفتوحًا حتى انتهاء التنزيل.',confirmLabel:'تنزيل'}))return;
   try{await win.navigator.storage?.persist?.()}catch{}
   setIntent(true);draw();void run();
  }
@@ -166,7 +167,7 @@ export function mountOfflineLibrary({doc,win,ui,group='library'}){
  const start=ui.button({label:'تنزيل / استكمال '+label,disabled:group!=='full',onPress:()=>download()});start.dataset.g5Icon='download';
  const stop=ui.button({label:'إيقاف بعد الدفعة الحالية',variant:'quiet',disabled:true,onPress:()=>{paused=true;status.textContent='جارٍ إيقاف التنزيل بعد انتهاء الدفعة الحالية…';stop.disabled=true;}});
  function setControls(){scan.disabled=running;start.disabled=running||(!state&&group!=='full')||!!state?.complete||win.navigator.onLine===false;stop.disabled=!running||paused;}
- function render(s){state=s;const pct=offlinePercent(s);measure(meter,[LTR(mb(s.readyBytes)),' من ',LTR(mb(s.totalBytes)),' · ',LTR(s.readyFiles+' / '+s.totalFiles),' ملف · ',LTR(pct+'%')]);progress.setAttribute('aria-valuenow',String(pct));progress.firstElementChild.style.inlineSize=pct+'%';setControls();}
+ function render(s){state=s;panel.dataset.g5Ready=s?.complete?'1':'';const pct=offlinePercent(s);measure(meter,[LTR(mb(s.readyBytes)),' من ',LTR(mb(s.totalBytes)),' · ',LTR(s.readyFiles+' / '+s.totalFiles),' ملف · ',LTR(pct+'%')]);progress.setAttribute('aria-valuenow',String(pct));progress.firstElementChild.style.inlineSize=pct+'%';setControls();}
  async function refresh(){
   if(running)return;
   scan.disabled=start.disabled=true;status.textContent='جارٍ فحص الملفات المحققة…';
@@ -180,7 +181,7 @@ export function mountOfflineLibrary({doc,win,ui,group='library'}){
   if(running||!state||state.complete)return;
   if(win.navigator.onLine===false){status.textContent='اتصل بالإنترنت لاستكمال التنزيل.';return;}
   const remaining=state.remainingStorageBytes??(state.totalBytes-state.readyBytes);
-  if(!win.confirm('تنزيل الملفات المتبقية ('+iso(mb(remaining))+')؟ يفضّل استخدام '+iso('Wi-Fi')+'.'))return;
+  if(!await confirmAction({doc,win,title:'تنزيل الملفات المتبقية',body:'الحجم: '+iso(mb(remaining))+'. يفضّل استخدام '+iso('Wi-Fi')+'.',confirmLabel:'تنزيل'}))return;
   running=true;paused=false;let conservative=false;setControls();
   try{
    let estimate=null;try{if(group==='full')await win.navigator.storage?.persist?.();estimate=await win.navigator.storage?.estimate?.()}catch{}
@@ -243,7 +244,7 @@ export function mountStorageCenter({doc,win,ui}){
  async function remove(group){
   if(busy||!panel.isConnected||doc.hidden)return;
   const data=last?.groups.find(x=>x.group===group);if(!data?.releasablePaths)return;
-  if(!win.confirm('إزالة تنزيلات '+GROUP_LABELS[group]+'؟ سيتم الحفاظ على الملفات المشتركة والحفظ والتقدم. يمكن التنزيل مجددًا.'))return;
+  if(!await confirmAction({doc,win,tone:'warning',title:'إزالة تنزيلات '+GROUP_LABELS[group]+'؟',body:'ستُحذف ملفات هذه الحزمة من الجهاز. يبقى الحفظ والتقدم والملفات المشتركة، ويمكن التنزيل مجددًا.',confirmLabel:'إزالة التنزيلات'}))return;
   busy=true;controls();status.textContent='جارٍ تحرير تنزيلات الحزمة المحددة…';
   try{const result=await ask(win,'storage-remove-group',group,{confirmed:true},90000);if(result.status==='busy'){status.textContent='هناك تنزيل أو فحص جارٍ؛ لم يتم الحذف.';return;}if(result.status!=='ok')throw Error('remove incomplete');render(result.overview);status.textContent='تمت إزالة الملفات الخاصة بالحزمة. أعد فحص تنزيلاتها لتحديث حالة التنزيل.';}
   catch{last=null;rows.replaceChildren();status.textContent='تعذر تأكيد اكتمال الحذف؛ افحص المساحة مرة أخرى.';}
