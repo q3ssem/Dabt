@@ -19,6 +19,8 @@ export const POLISH_CSS=`
 :is([draggable=true],[data-drag],[data-draggable]):active{cursor:grabbing}
 /* Keep absolute board controls centered while they are pressed. */
 @media (prefers-reduced-motion:reduce){:is(button,[role=button]){transition:none!important}:is(button,[role=button]):active{scale:none!important}}
+:host-context(html[data-motion=reduce]) :is(button,[role=button]){transition:none!important}
+:host-context(html[data-motion=reduce]) :is(button,[role=button]):active{scale:none!important}
 `;
 function tag(root){
  for(const b of root.querySelectorAll('button,[role=button]')){

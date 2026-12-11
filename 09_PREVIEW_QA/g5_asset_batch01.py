@@ -110,6 +110,24 @@ def exercise(page, puzzle, board):
     return ["five distinct sprite bindings", "adjacent independent controls", "reduced motion"]
 
 
+
+def verify_in_app_motion(browser, base):
+    context = browser.new_context(viewport={"width": 430, "height": 932},
+                                  device_scale_factor=3, has_touch=True,
+                                  reduced_motion="no-preference")
+    page = context.new_page()
+    page.goto(base + "#settings")
+    page.get_by_label("تقليل الحركة").check()
+    page.wait_for_function("document.documentElement.dataset.motion === 'reduce'")
+    count = {}
+    for puzzle, control in (("pz_pobs", "#rotate"), ("pz_zharp", "[data-note='2']")):
+        board = open_puzzle(page, base, puzzle)
+        board.locator(control).tap()
+        count[puzzle] = board.evaluate("e => e.getAnimations({subtree:true}).length")
+    context.close()
+    return count
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("before", type=Path)
@@ -144,12 +162,14 @@ def main():
                     row["error"] = traceback.format_exc()
                 finally:
                     ctx.close()
+        in_app_motion = verify_in_app_motion(browser, urls["after"])
         browser.close()
-    output = {"browser": args.browser, "viewport": [430, 932], "dpr": 3, "results": results}
+    output = {"browser": args.browser, "viewport": [430, 932], "dpr": 3, "results": results, "inAppReducedMotionAnimationCount": in_app_motion}
     (args.out / "results.json").write_text(json.dumps(output, ensure_ascii=False, indent=2))
     failed = {key: value for key, value in results.items()
               if value.get("error") or value["missingAssets"] or value["pageerrors"]}
     assert not failed, json.dumps(failed, ensure_ascii=False)
+    assert not any(in_app_motion.values()), in_app_motion
     print(f"G5_ASSET_BATCH01_PASS {args.browser} {len(results)} board runs")
 
 
