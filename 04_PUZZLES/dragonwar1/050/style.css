@@ -9,3 +9,19 @@ html{background:#f2e7d4 url('assets/calm_beige_paper.jpg') center/cover fixed}
 
 /* Optional expert challenge before the first accepted action. */
 .expert-choices{display:flex;gap:6px;width:100%;justify-content:center;flex-shrink:0}.expert-choices[hidden]{display:none!important}.expert-choices button{flex:1;min-height:44px;padding:3px 6px}.expert-choices button[aria-pressed=true]{background:#174d49;color:#fff;border-color:#174d49}
+
+/* Vellum moves with the golden coordinates. Keep its painted chart below both sets of live stars. */
+.gold-layer, .gold-rotation { transition: none; }
+.gold-rotation::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: .20;
+  background: url('assets/g5/translucent_vellum_overlay.webp') center / 100% 100% no-repeat;
+  pointer-events: none;
+}
+.gold-rotation img { z-index: 1; }
+.starboard .rotation-grip { border-radius: 6px; touch-action: manipulation; }
+
+.starboard { user-select: none; -webkit-user-select: none; }
+.starboard img { -webkit-user-drag: none; }

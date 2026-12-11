@@ -54,6 +54,10 @@ jobs:
           git worktree add --detach /tmp/base "$BASE"; git worktree add --detach /tmp/g3 "$G3"
           git worktree add --detach /tmp/next HEAD
           cd /tmp/next && printf '\n/* g5-next marker */\n' >> 03_APPLICATION/style.css && node TITAN/tools/build-world-offline-manifest.mjs >/dev/null && node TITAN/tools/build-generation.mjs
+      - name: Asset batch 01 — before, after, and play evidence
+        run: |
+          git worktree add --detach /tmp/g5-central-before 2737eab597cc1e1c572e82fa9d8f45f9852efd63
+          python 09_PREVIEW_QA/g5_asset_batch01.py /tmp/g5-central-before . ${{ matrix.browser }} /tmp/g5-asset-batch01
       - name: G5 screens and behaviours (W01–W05)
         run: |
           B=${{ matrix.browser }}
@@ -140,6 +144,7 @@ jobs:
           path: |
             /tmp/g5r.json
             /tmp/g5shots
+            /tmp/g5-asset-batch01
             /tmp/fa.json
             /tmp/lc.json
             /tmp/*-save.json

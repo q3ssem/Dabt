@@ -5,3 +5,17 @@
 .landmark{display:inline-block;width:43px;height:43px;background-image:url(assets/landmarks-astra2.png);background-size:200% 200%;background-position:var(--lx) var(--ly);pointer-events:none;flex-shrink:0}.map-grid .cell{border-color:#735e4566;background:#fff4d520}.map-grid .cell:disabled{background:#d6e4dd44}.map-grid .cell img{position:absolute}.anchor{width:20px;height:20px;font-size:14px;top:0;left:0;background:#fff9e9ed}.clues{margin-top:0;gap:5px}.clues button{display:flex;align-items:center;justify-content:flex-start;gap:6px;padding:3px 8px;font-size:15px;min-height:60px;text-align:right}.clues button[aria-pressed=true]{text-decoration:none}.clues button[aria-pressed=true] span:last-child{text-decoration:line-through}.map-grid{border:1px solid #a28c60;border-radius:5px}
 /* Audit fix: the header takes the height of its instructions; the tool bar follows in the flow. */
 header{height:auto}
+
+/* Art stays behind the engine grid. Water shading follows the region accepted by the engine. */
+.map-grid {
+  background: #ddc49a url('assets/g5/L01_terrain_parchment_clean.webp') center / 100% 100%;
+}
+.map-grid .cell { background: #f7f1e31f; border-color: #56452988; }
+.map-grid .cell.water { background: #24667585; }
+.map-grid .cell:disabled:not(.water) { background: #f7f1e31f; }
+.landmark { width: 43px; height: 43px; background: none; object-fit: contain; }
+.map-grid .cell .landmark { width: 82%; height: 82%; }
+.map-grid .cell .dig-marker { z-index: 2; width: 84%; height: 84%; }
+.anchor { z-index: 1; }
+.clues button[aria-pressed=true] { background: #f1debf url('assets/g5/selection_ring.webp') right 5px center / 49px 49px no-repeat; }
+:host-context(html[data-motion=reduce]) .cell img { animation: none; }
