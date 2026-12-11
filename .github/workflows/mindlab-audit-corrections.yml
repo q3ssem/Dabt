@@ -1,0 +1,114 @@
+name: MindLab VI independent audit corrections (on the G1 fix c782f87)
+# Verifies the corrections of the independent audit: layout geometry of pz_tmap / pz_lock / pz_laser /
+# pz_acity, the download meter bidi isolation, page icons, world shells offline before and after download,
+# touch / select / move in the affected puzzles with stage completion saved; plus regression of what the
+# change touches: units, six gates against c782f87, CORE VI lifecycle of the 77 engines, the G1 reload and
+# mid-play upgrades, upgrade c782f87 -> corrections with real offline, fresh offline lifecycle, saves.
+on:
+  push:
+    branches: [fix/mindlab-vi-audit-corrections]
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  BASE: c782f87f315d2c3d726a49a27d15d7bd77609fcb
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Identity, units, gates against the G1 fix build
+        run: |
+          git worktree add --detach /tmp/base "$BASE"
+          (cd /tmp/base && node TITAN/tools/build-rc2.mjs /tmp/rel-base)
+          node TITAN/tools/build-engine-packages.mjs >/dev/null && git diff --exit-code 04_PUZZLES/PACKAGE_MANIFESTS.json
+          node TITAN/tools/build-world-offline-manifest.mjs --check
+          node TITAN/tools/build-generation.mjs --check
+          node tools/g1-generation.test.mjs
+          node TITAN/tools/build-rc2.mjs /tmp/rel-new
+          node TITAN/tools/release-gate.mjs /tmp/rel-new --previous /tmp/rel-base
+  browser:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Install
+        run: |
+          python -m pip install playwright pillow
+          python -m playwright install --with-deps ${{ matrix.browser }}
+          if [ "${{ matrix.browser }}" = chromium ]; then python -m playwright install chromium --only-shell || true; fi
+          git worktree add --detach /tmp/base "$BASE"
+          git worktree add --detach /tmp/next HEAD
+          cd /tmp/next && printf '\n/* audit-next marker */\n' >> 03_APPLICATION/style.css && node TITAN/tools/build-world-offline-manifest.mjs >/dev/null && node TITAN/tools/build-generation.mjs
+      - name: Audit defects — geometry before (c782f87) and after
+        run: |
+          mkdir -p /tmp/aud/before /tmp/aud/after; B=${{ matrix.browser }}
+          (cd /tmp/base && python $GITHUB_WORKSPACE/09_PREVIEW_QA/audit_g4_capture.py . $B /tmp/aud/before before)
+          python 09_PREVIEW_QA/audit_g4_capture.py . $B /tmp/aud/after after
+          python - <<'PY'
+          import json,os
+          b=os.environ.get('B','${{ matrix.browser }}');d=json.load(open(f'/tmp/aud/after/after_{b}_geometry.json'))
+          assert d['pz_tmap']['overlapPx']==0 and d['pz_lock']['overlapPx']==0, d
+          assert d['pz_laser']['emitterMinLeft']>=0 and d['pz_laser']['emitterOverConditionsPx']==0 and d['pz_laser']['minMirrorTouch']>=44, d['pz_laser']
+          assert d['pz_acity']['visibleWithoutScroll'] and d['pz_acity']['minTouch']>=44, d['pz_acity']
+          assert d['downloads']['found'] and d['downloads']['isolated'] and d['downloads']['readingOrder'], d['downloads']
+          assert all(v['icon'] for k,v in d.items() if k.startswith('favicon')), d
+          assert not any(v.get('pageErrors') for v in d.values() if isinstance(v,dict) and 'pageErrors' in v)
+          print('AUDIT_GEOMETRY PASS', json.dumps({k:d[k] for k in ('pz_tmap','pz_lock','pz_laser','pz_acity')},ensure_ascii=False))
+          PY
+      - name: Audit defect 6 — world shells offline before and after download
+        run: |
+          python 09_PREVIEW_QA/audit_g4_offline_worlds.py . ${{ matrix.browser }} /tmp/aud/after after
+          python - <<'PY'
+          import json
+          d=json.load(open('/tmp/aud/after/after_${{ matrix.browser }}_offline_worlds.json'))
+          for w in ('athran','brain','seas'):
+            assert d[w+' A-offline-missing']['guard']=='unavailable' and d[w+' A-offline-missing']['panel'], (w,d[w+' A-offline-missing'])
+            assert d[w+' B-online-missing']['guard']=='online' and not d[w+' B-online-missing']['panel'], (w,d[w+' B-online-missing'])
+          c=d['seas C-offline-downloaded'];assert c['guard']=='ready' and not c['panel'] and c['downloadComplete'] and c['stations']>=21, c
+          assert 'غير محمّلة للعمل دون اتصال' in d['D classic-play offline']['text'], d['D classic-play offline']
+          print('AUDIT_OFFLINE PASS')
+          PY
+      - name: Touch, select and move in the affected puzzles; stage completion saved
+        run: |
+          python 09_PREVIEW_QA/audit_g4_interact.py . ${{ matrix.browser }} /tmp/aud/interact.json
+          python - <<'PY'
+          import json
+          d=json.load(open('/tmp/aud/interact.json'))
+          t,l,z,c=d['pz_tmap'],d['pz_lock'],d['pz_laser'],d['pz_acity']
+          assert t['clueHit'] and t['clueSelected']=='true' and t['cellHit'] and t['boardChanged'] and t['hintHit'] and t['resetHit'] and t['afterReset']=='false', t
+          assert l['digitHit'] and l['codeChanged'] and l['eraseHit'] and all(l['toolsHit']), l
+          assert z['solved'] and z['allTapsReachedMirror'] and z['metaAfterReload'].startswith('1 / 20'), z
+          assert c['nodeHit'] and c['detailChanged'] and c['hintHit'] and c['resetHit'] and c['checkHit'], c
+          assert not d['pageErrors'], d['pageErrors']
+          print('AUDIT_INTERACT PASS')
+          PY
+      - name: CORE VI lifecycle — 77 package engines
+        run: |
+          python 09_PREVIEW_QA/g4_lifecycle_conformance.py ${{ matrix.browser }} . /tmp/lc.json
+          python -c "import json;d=json.load(open('/tmp/lc.json'));assert d['engines']==77 and d['pass']==77 and all(r['attributedCalls']>0 for r in d['rows']),d['fail']"
+      - name: G1 fixes intact (reload upgrade x5, mid-play upgrade x3)
+        run: |
+          set -e; for i in 1 2 3 4 5; do G1_COLLECT_WAIT_MS=1000 python 09_PREVIEW_QA/g1_scenarios.py ${{ matrix.browser }} collect . /tmp/next /tmp/c$i.json; done
+          for i in 1 2 3; do python 09_PREVIEW_QA/g1_scenarios.py ${{ matrix.browser }} midplay . /tmp/next /tmp/m$i.json; done
+      - name: Upgrade c782f87 -> corrections, real offline; fresh offline lifecycle; saves identical
+        run: |
+          python 09_PREVIEW_QA/g4_upgrade_offline.py ${{ matrix.browser }} /tmp/base . /tmp/up.json
+          python 09_PREVIEW_QA/g3_r04c_offline_lifecycle.py ${{ matrix.browser }}
+          (cd /tmp/base && python $GITHUB_WORKSPACE/09_PREVIEW_QA/g3_r03b3_save_equivalence.py ${{ matrix.browser }} /tmp/base-save.json)
+          python 09_PREVIEW_QA/g3_r03b3_save_equivalence.py ${{ matrix.browser }} /tmp/new-save.json
+          diff -u /tmp/base-save.json /tmp/new-save.json

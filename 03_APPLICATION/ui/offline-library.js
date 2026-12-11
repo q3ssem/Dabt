@@ -2,6 +2,13 @@
 // All progress is derived from verified cache membership, not optimistic counters.
 const MiB=1024*1024;
 const mb=n=>(n/1e6).toFixed(1)+' MB';
+// Sizes, counts and percentages are left-to-right runs inside right-to-left Arabic sentences. Each one is
+// isolated (<bdi dir="ltr">) so the bidi algorithm cannot reorder "266.2 MB" or "0 / 3093" across the
+// sentence. textContent stays exactly the same string as before. Plain strings (dialogs) use the
+// Unicode isolates LRI…PDI for the same reason.
+const LTR=v=>({ltr:String(v)});
+function measure(el,parts){const doc=el.ownerDocument;el.replaceChildren(...parts.map(p=>{if(typeof p==='string')return p;const b=doc.createElement('bdi');b.dir='ltr';b.textContent=p.ltr;return b}))}
+const iso=t=>'\u2066'+t+'\u2069';
 export function storageEnough(estimate,remaining){
  if(!Number.isFinite(estimate?.quota)||!Number.isFinite(estimate?.usage))return null;
  return estimate.quota-estimate.usage>=Math.max(0,remaining)+8*MiB;
@@ -58,7 +65,7 @@ export function initFullDownload({doc=document,win=window}={}){
  (doc.querySelector('main')??doc.body.firstElementChild)?.before(badge);
  function draw(){
   const pct=offlinePercent(state);
-  badge.hidden=!(desired||running);caption.textContent=(running?'جارٍ التنزيل':'التنزيل محفوظ')+' · '+pct+'%'+(state?' · '+mb(state.readyBytes)+' / '+mb(state.totalBytes):'');fill.style.inlineSize=pct+'%';
+  badge.hidden=!(desired||running);measure(caption,[(running?'جارٍ التنزيل':'التنزيل محفوظ')+' · ',LTR(pct+'%'),...(state?[' · ',LTR(mb(state.readyBytes)+' / '+mb(state.totalBytes))]:[])]);fill.style.inlineSize=pct+'%';
   if(panel?.isConnected)drawPanel?.({state,running,desired,reading,notice});
  }
  function clearRetry(){if(retry!==null){win.clearTimeout(retry);retry=null}}
@@ -75,7 +82,7 @@ export function initFullDownload({doc=document,win=window}={}){
   if(running||reading)return;
   await scan();
   if(!state||state.complete||win.navigator.onLine===false)return;
-  if(!win.confirm('تنزيل الملفات المتبقية ('+mb(state.remainingStorageBytes??state.totalBytes-state.readyBytes)+')؟'))return;
+  if(!win.confirm('تنزيل الملفات المتبقية ('+iso(mb(state.remainingStorageBytes??state.totalBytes-state.readyBytes))+')؟'))return;
   try{await win.navigator.storage?.persist?.()}catch{}
   setIntent(true);draw();void run();
  }
@@ -129,7 +136,7 @@ function mountFullDownload({doc,win,ui}){
  const start=ui.button({label:'تنزيل / استكمال التطبيق بالكامل',onPress:()=>ctrl.start()});
  const stop=ui.button({label:'إيقاف بعد الدفعة الحالية',variant:'quiet',onPress:()=>ctrl.pause()});
  panel.append(h,ui.status({text:'يمكنك مغادرة مركز التحميل. يستمر التنزيل في التطبيق المفتوح ويُستكمل عند العودة إذا علّقه النظام.'}),progress,meter,status,ui.toolbar([scan,start,stop],'إدارة تنزيل التطبيق بالكامل'));
- const paint=({state,running,desired,reading,notice})=>{const pct=offlinePercent(state);meter.textContent=state?mb(state.readyBytes)+' من '+mb(state.totalBytes)+' · '+state.readyFiles+' / '+state.totalFiles+' ملف · '+pct+'%':'بانتظار الفحص…';progress.setAttribute('aria-valuenow',String(pct));progress.firstElementChild.style.inlineSize=pct+'%';status.textContent=notice;scan.disabled=running||reading;start.disabled=running||reading||desired||!!state?.complete;stop.disabled=!desired;};
+ const paint=({state,running,desired,reading,notice})=>{const pct=offlinePercent(state);if(state)measure(meter,[LTR(mb(state.readyBytes)),' من ',LTR(mb(state.totalBytes)),' · ',LTR(state.readyFiles+' / '+state.totalFiles),' ملف · ',LTR(pct+'%')]);else meter.textContent='بانتظار الفحص…';progress.setAttribute('aria-valuenow',String(pct));progress.firstElementChild.style.inlineSize=pct+'%';status.textContent=notice;scan.disabled=running||reading;start.disabled=running||reading||desired||!!state?.complete;stop.disabled=!desired;};
  win.queueMicrotask(()=>{if(panel.isConnected)ctrl.attach(panel,paint)});
  return panel;
 }
@@ -149,7 +156,7 @@ export function mountOfflineLibrary({doc,win,ui,group='library'}){
  const start=ui.button({label:'تنزيل / استكمال '+label,disabled:group!=='full',onPress:()=>download()});
  const stop=ui.button({label:'إيقاف بعد الدفعة الحالية',variant:'quiet',disabled:true,onPress:()=>{paused=true;status.textContent='جارٍ إيقاف التنزيل بعد انتهاء الدفعة الحالية…';stop.disabled=true;}});
  function setControls(){scan.disabled=running;start.disabled=running||(!state&&group!=='full')||!!state?.complete;stop.disabled=!running||paused;}
- function render(s){state=s;const pct=offlinePercent(s);meter.textContent=mb(s.readyBytes)+' من '+mb(s.totalBytes)+' · '+s.readyFiles+' / '+s.totalFiles+' ملف · '+pct+'%';progress.setAttribute('aria-valuenow',String(pct));progress.firstElementChild.style.inlineSize=pct+'%';setControls();}
+ function render(s){state=s;const pct=offlinePercent(s);measure(meter,[LTR(mb(s.readyBytes)),' من ',LTR(mb(s.totalBytes)),' · ',LTR(s.readyFiles+' / '+s.totalFiles),' ملف · ',LTR(pct+'%')]);progress.setAttribute('aria-valuenow',String(pct));progress.firstElementChild.style.inlineSize=pct+'%';setControls();}
  async function refresh(){
   if(running)return;
   scan.disabled=start.disabled=true;status.textContent='جارٍ فحص الملفات المحققة…';
@@ -163,7 +170,7 @@ export function mountOfflineLibrary({doc,win,ui,group='library'}){
   if(running||!state||state.complete)return;
   if(win.navigator.onLine===false){status.textContent='اتصل بالإنترنت لاستكمال التنزيل.';return;}
   const remaining=state.remainingStorageBytes??(state.totalBytes-state.readyBytes);
-  if(!win.confirm('تنزيل الملفات المتبقية ('+mb(remaining)+')؟ يفضّل استخدام Wi-Fi.'))return;
+  if(!win.confirm('تنزيل الملفات المتبقية ('+iso(mb(remaining))+')؟ يفضّل استخدام '+iso('Wi-Fi')+'.'))return;
   running=true;paused=false;let conservative=false;setControls();
   try{
    let estimate=null;try{if(group==='full')await win.navigator.storage?.persist?.();estimate=await win.navigator.storage?.estimate?.()}catch{}
@@ -205,12 +212,12 @@ export function mountStorageCenter({doc,win,ui}){
  function controls(){scan.disabled=busy;for(const b of rows.querySelectorAll('button'))b.disabled=busy||b.dataset.empty==='1';}
  function render(data){
   last=data;
-  summary.textContent='بيانات الحزم: '+mb(data.physicalBytes)+' · وفر التوحيد: '+mb(data.savedBytes)+(data.estimate?' · استخدام النطاق المقدر: '+mb(data.estimate.usage)+' من '+mb(data.estimate.quota):' · تقدير مساحة النطاق غير متاح.');
+  measure(summary,['بيانات الحزم: ',LTR(mb(data.physicalBytes)),' · وفر التوحيد: ',LTR(mb(data.savedBytes)),...(data.estimate?[' · استخدام النطاق المقدر: ',LTR(mb(data.estimate.usage)),' من ',LTR(mb(data.estimate.quota))]:[' · تقدير مساحة النطاق غير متاح.'])]);
   rows.replaceChildren();
   for(const group of data.groups){
    const box=doc.createElement('section');box.className='cr-settings-group';
    const title=doc.createElement('h4');title.textContent=GROUP_LABELS[group.group];
-   const line=doc.createElement('p');line.textContent=offlinePercent(group)+'% جاهز · '+mb(group.readyBytes)+' حجم منطقي · '+mb(group.releasableBytes)+' بيانات قابلة للتحرير';
+   const line=doc.createElement('p');measure(line,[LTR(offlinePercent(group)+'%'),' جاهز · ',LTR(mb(group.readyBytes)),' حجم منطقي · ',LTR(mb(group.releasableBytes)),' بيانات قابلة للتحرير']);
    const del=ui.button({label:'إزالة تنزيلات '+GROUP_LABELS[group.group],variant:'quiet',onPress:()=>remove(group.group)});
    del.dataset.empty=group.releasablePaths?'0':'1';del.dataset.storageRemove=group.group;
    box.append(title,line,del);rows.append(box);

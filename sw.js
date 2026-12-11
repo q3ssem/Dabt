@@ -18,7 +18,7 @@
 // Ownership. Which window uses which generation is kept in Cache Storage (not in worker memory), so a
 // suspended app or a terminated worker never loses it. A generation's caches are deleted only when no
 // living window depends on them. Player data (localStorage) is never touched.
-const BUILD_ID='dc71fc2ab2bc4b9ca01dba09b09f740c1d5a6c021d3a5821aef255f53e8888a3';
+const BUILD_ID='1e2d6934bcfc165682107dc954d69e30303c14dea84763031625055ac7259476';
 const LAYOUT='g1';
 const SCOPE=new URL(self.registration.scope);
 const CACHE_PREFIX='mindlab6-sw-scope:'+encodeURIComponent(SCOPE.pathname)+':';
@@ -353,8 +353,13 @@ async function limited(items,fn){let i=0;await Promise.all(Array.from({length:Ma
 const hex=buf=>Array.from(new Uint8Array(buf),x=>x.toString(16).padStart(2,'0')).join('');
 const json=(value,init={})=>new Response(JSON.stringify(value),{...init,headers:{'content-type':'application/json',...(init.headers??{})}});
 // A classified refusal. The page treats 409 as "this window must reload into the current generation".
+// A page opened offline that this device never downloaded says so plainly (it is not an update in progress).
+const PROBLEM_PAGE={
+ 'offline-missing':'<h1 style="font-size:1.3rem">هذه الصفحة غير محمّلة للعمل دون اتصال</h1><p>لا يوجد اتصال بالإنترنت الآن، ولم تُنزَّل ملفات هذه الصفحة على هذا الجهاز بعد. اتصل بالإنترنت، أو نزّل الحزم من مركز التحميل لتعمل دون اتصال لاحقًا.</p>',
+ default:'<p>يجري إكمال تحديث التطبيق.</p>'};
+const problemPage=code=>'<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="'+new URL('03_APPLICATION/ui/app-icon.svg',SCOPE).href+'" type="image/svg+xml"><title>MINDLAB VI</title><body style="font-family:Tajawal,system-ui,sans-serif;padding:2rem 1.25rem;text-align:center;background:#f5f1e7;color:#2f2a22;line-height:1.7">'+(PROBLEM_PAGE[code]??PROBLEM_PAGE.default)+'<p style="display:flex;flex-wrap:wrap;gap:.75rem;justify-content:center"><button onclick="location.reload()" style="min-height:44px;padding:0 1rem">إعادة المحاولة</button>'+(code==='offline-missing'?'<a href="'+new URL('03_APPLICATION/index.html#downloads',SCOPE).href+'" style="min-height:44px;display:inline-flex;align-items:center;padding:0 1rem">مركز التحميل</a><a href="'+new URL('03_APPLICATION/index.html#home',SCOPE).href+'" style="min-height:44px;display:inline-flex;align-items:center;padding:0 1rem">العودة إلى MINDLAB VI</a>':'')+'</p></body></html>';
 const problem=(status,code,navigate=false)=>navigate
- ?new Response('<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>مختبر العقل</title><body style="font-family:system-ui;padding:2rem;text-align:center"><p>يجري إكمال تحديث التطبيق.</p><button onclick="location.reload()">إعادة التحميل</button></body></html>',{status,headers:{'content-type':'text/html; charset=utf-8','x-mindlab-error':code,'cache-control':'no-store'}})
+ ?new Response(problemPage(code),{status,headers:{'content-type':'text/html; charset=utf-8','x-mindlab-error':code,'cache-control':'no-store'}})
  :json({error:code},{status,headers:{'x-mindlab-error':code,'cache-control':'no-store'}});
 const canonical=href=>{const u=new URL(href);u.search='';u.hash='';if(u.pathname.endsWith('/'))u.pathname+='index.html';return u.href};
 function validateGeneration(g){
@@ -752,6 +757,17 @@ self.addEventListener('message',e=>{
  // cannot trigger a second batch; previously verified files survive reopening.
  if(data?.type==='smart-cancel'){if(e.source?.id&&e.source.id===autoOwner)autoAbort?.abort();reply({status:'ok'});return;}
  const group=data?.group??'library';if(group!=='library'&&group!=='full'&&!WORLD_IDS.has(group))return;
+ // A world shell (precached) asks whether its own pack is complete on this device, so it can tell the player
+ // plainly when the world cannot be played offline yet instead of rendering a half-loaded page.
+ if(data?.type==='world-status'){
+  if(!port)return;
+  if(!fromOwnWindow(e)||!WORLD_IDS.has(group)){reply({status:'refused'});return}
+  e.waitUntil((async()=>{
+   const keys=new Set((await (await caches.open(PRELOAD)).keys()).map(r=>r.url));
+   const s=librarySnapshot(await worldPlan(group),keys);
+   reply({status:'ok',group,complete:s.missing.length===0,missingCount:s.missing.length,probe:s.missing[0]?.path??null});
+  })().catch(()=>reply({status:'unavailable'})));return;
+ }
  if(data?.type==='storage-diagnostics'){
   if(!port||!fromOwnWindow(e))return;
   e.waitUntil(storageDiagnostics(e.source.id).then(reply,error=>reply(storageFailure(error,'diagnostics-failed'))));return;
