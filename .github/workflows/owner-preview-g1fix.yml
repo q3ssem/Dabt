@@ -1,11 +1,11 @@
-name: MINDLAB VI G4 PURE CORE protected owner preview
+name: MINDLAB VI G1 FIX (on G4) protected owner preview
 # Preview only, existing project mindlab-vi-owner-preview (scope q3ssem-3208). Never --prod, never main.
 # Build from the pinned, CI-verified G4 PURE CORE commit with the tested build path and the six release gates,
 # materialize verified aliases (tool pinned from 800c511), check protection BEFORE upload, then verify that
 # the page and direct files refuse unauthenticated requests; otherwise the deployment is deleted at once.
 on:
   push:
-    branches: ['deploy/mindlab-vi-g4-pure-core']
+    branches: ['deploy/mindlab-vi-g1-fix']
     paths: ['.github/workflows/owner-preview-g4.yml']
 permissions:
   contents: read
@@ -13,7 +13,7 @@ concurrency:
   group: mindlab-vi-owner-preview
   cancel-in-progress: false
 env:
-  COMMIT: '151c3754c94e865e68bc78768bc158eff7cfde34'
+  COMMIT: 'c782f87f315d2c3d726a49a27d15d7bd77609fcb'
   TOOL_COMMIT: '800c511267c35349ea9db652b5fe60aba90457db'
 jobs:
   build:
@@ -21,7 +21,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: '151c3754c94e865e68bc78768bc158eff7cfde34'
+          ref: 'c782f87f315d2c3d726a49a27d15d7bd77609fcb'
           fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-node@v4
@@ -38,7 +38,7 @@ jobs:
           node TITAN/tools/release-gate.mjs /tmp/owner-g3
           mkdir -p /tmp/owner-payload
           node /tmp/owner-preview-static.mjs /tmp/owner-g3 /tmp/owner-payload/static
-          printf 'G4 PURE CORE %s\nProtected owner preview. Not Gold Master. Not production.\n' "$COMMIT" > /tmp/owner-payload/static/BUILD_COMMIT.txt
+          printf 'G1 FIX on G4 PURE CORE %s\nProtected owner preview. Not Gold Master. Not production.\n' "$COMMIT" > /tmp/owner-payload/static/BUILD_COMMIT.txt
           node --input-type=module -e 'import {writeFileSync} from "node:fs"; writeFileSync("/tmp/owner-payload/config.json",JSON.stringify({version:3,routes:[{src:"/(.*)",headers:{"X-Robots-Tag":"noindex, nofollow"},continue:true},{src:"/(.*)\\.mjs",headers:{"Content-Type":"text/javascript; charset=utf-8"},continue:true},{handle:"filesystem"}]}))'
           test -f /tmp/owner-payload/static/index.html
           for d in .git 09_QA 09_PREVIEW_QA TITAN .github 11_MAINTENANCE 01_HANDOFF; do test ! -e "/tmp/owner-payload/static/$d"; done
@@ -82,7 +82,7 @@ jobs:
           open=0
           for p in / /index.html /BUILD_COMMIT.txt /sw.js /GENERATION_MANIFEST.json /03_APPLICATION/index.html /LEGACY_NEURO/index.html /LEGACY_NEURO/motion/expedition-art.css /NEUROGENESIS/index.html /does-not-exist.txt; do
             code=$(curl -s -o /tmp/b -w '%{http_code}' "$url$p")
-            leak=$(grep -c "MINDLAB\|151c375\|BUILD_ID\|mindlab6\|data-la-game" /tmp/b || true)
+            leak=$(grep -c "MINDLAB\|c782f87\|BUILD_ID\|mindlab6\|data-la-game" /tmp/b || true)
             echo "GET $p without sign-in -> HTTP $code, app content in body: $leak"
             case "$code" in 401|403|302|307) [ "$leak" = 0 ] || open=1 ;; *) open=1 ;; esac
           done
@@ -94,5 +94,5 @@ jobs:
             echo "::error::preview reachable without sign-in; deleted"; exit 1
           fi
           node -e 'const j=require("/tmp/d.json");if((j.target??null)==="production")process.exit(1)'
-          { echo "### G4 PURE CORE protected owner preview"; echo "Commit: $COMMIT"; echo "URL: $url"; echo "Unauthenticated: refused (page, direct files, missing path)"; } >> "$GITHUB_STEP_SUMMARY"
+          { echo "### G1 FIX (on G4) protected owner preview"; echo "Commit: $COMMIT"; echo "URL: $url"; echo "Unauthenticated: refused (page, direct files, missing path)"; } >> "$GITHUB_STEP_SUMMARY"
           echo "G4 PURE CORE preview: $url"
