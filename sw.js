@@ -18,7 +18,7 @@
 // Ownership. Which window uses which generation is kept in Cache Storage (not in worker memory), so a
 // suspended app or a terminated worker never loses it. A generation's caches are deleted only when no
 // living window depends on them. Player data (localStorage) is never touched.
-const BUILD_ID='6e7d19b9a9280e34921e278f29e614d8494f13d81907a137cb97af151bb5ea9c';
+const BUILD_ID='dc71fc2ab2bc4b9ca01dba09b09f740c1d5a6c021d3a5821aef255f53e8888a3';
 const LAYOUT='g1';
 const SCOPE=new URL(self.registration.scope);
 const CACHE_PREFIX='mindlab6-sw-scope:'+encodeURIComponent(SCOPE.pathname)+':';
@@ -399,9 +399,9 @@ async function clientRecord(id){
  if(!id)return null;if(memo.has(id))return memo.get(id);
  const rec=await readJSON(CLIENT_KEY+encodeURIComponent(id));if(rec)memo.set(id,rec);return rec;
 }
-async function bindClient(id,gen,state='unknown'){
+async function bindClient(id,gen,state='unknown',seen=false){
  if(!id)return;const prev=await clientRecord(id),now=Date.now();
- const rec={gen:prev?.gen??gen,state:prev?.state??state,born:prev?.born??now,t:now};
+ const rec={gen:prev?.gen??gen,state:prev?.state??state,born:prev?.born??now,t:now,seen:!!(prev?.seen||seen)};
  memo.set(id,rec);await writeJSON(CLIENT_KEY+encodeURIComponent(id),rec);
 }
 async function setClientState(id,state){
@@ -423,7 +423,7 @@ async function generationFor(e){
  // subresource request follows the navigation this worker just served.
  const legacy=await readJSON(INTERNAL+'legacy');
  const gen=(Date.now()-lastNavigation<30000||!legacy)?BUILD_ID:'legacy';
- await bindClient(e.clientId,gen);
+ await bindClient(e.clientId,gen,'unknown',true);
  return gen;
 }
 // WebKit case B (G0/G1 forensics): in WebKit, deleting a Cache Storage record whose bytes are identical
@@ -454,7 +454,7 @@ async function release(name,keep){
  if(kept)await writeJSON(marker,{live,kept,t:Date.now()});
  else{await caches.delete(name);await (await control()).delete(marker)}
 }
-let collecting=null,lastCollect=0;
+let collecting=null,lastCollect=0,collectAgain=false;
 // Delete a generation only when no living window depends on it. Generations that another worker is
 // installing, or that are installed and waiting, are never touched.
 function collect(){
@@ -466,9 +466,13 @@ function collect(){
   for(const req of await ctl.keys()){
    if(!req.url.startsWith(CLIENT_KEY))continue;
    const id=decodeURIComponent(req.url.slice(CLIENT_KEY.length)),rec=await readJSON(req.url);
-   if(!live.has(id)&&(!rec||now-(rec.born??0)>120000)){await ctl.delete(req);memo.delete(id);continue}
+   if(!live.has(id)&&(!rec||rec.seen||now-(rec.born??0)>120000)){await ctl.delete(req);memo.delete(id);continue}
+   if(live.has(id)&&rec&&!rec.seen){const next={...rec,seen:true};memo.set(id,next);await writeJSON(req.url,next)}
    if(rec?.gen==='legacy')legacyNeeded=true;else if(rec?.gen)keep.add(rec.gen);
   }
+  // A previous generation kept only for windows: the next window report collects again without waiting for
+  // the throttle (at a navigation the previous document of the navigating tab is still listed alive).
+  collectAgain=legacyNeeded||keep.size>1;
   const pending=!!(self.registration.installing||self.registration.waiting);
   for(const req of await ctl.keys()){
    if(!req.url.startsWith(INTERNAL+'installing/'))continue;
@@ -594,7 +598,7 @@ self.addEventListener('activate',e=>{e.waitUntil((async()=>{
  if(legacyNames.length){const known=await readJSON(INTERNAL+'legacy');await writeJSON(INTERNAL+'legacy',{caches:[...new Set([...(known?.caches??[]),...legacyNames])].filter(n=>names.includes(n))})}
  // Windows that were running before this activation keep the generation they were loaded from.
  const before=prev?.id&&prev.id!==BUILD_ID?prev.id:legacyNames.length?'legacy':null;
- for(const c of await self.clients.matchAll({includeUncontrolled:true,type:'all'}))if(!await clientRecord(c.id))await bindClient(c.id,before??BUILD_ID);
+ for(const c of await self.clients.matchAll({includeUncontrolled:true,type:'all'}))if(!await clientRecord(c.id))await bindClient(c.id,before??BUILD_ID,'unknown',true);
  await writeJSON(INTERNAL+'current',{id:BUILD_ID,t:Date.now()});
  await ctl.delete(INTERNAL+'installing/'+BUILD_ID);
  // First generation on this device only: no other generation exists, so taking control of the
@@ -716,7 +720,7 @@ self.addEventListener('message',e=>{
   if(!fromOwnWindow(e)||!['play','safe'].includes(data.state))return;
   e.waitUntil(setClientState(e.source.id,data.state).then(()=>reply({status:'ok'}),()=>reply({status:'unavailable'})));
   // Screen changes are also collection points, so a long-lived window does not delay clean-up.
-  if(data.state==='safe'&&Date.now()-lastCollect>30000)e.waitUntil(collect());
+  if(data.state==='safe'&&(collectAgain||Date.now()-lastCollect>30000))e.waitUntil(collect());
   return;
  }
  if(data?.type==='generation-activate'){

@@ -12,7 +12,7 @@ const HANDSHAKE='__mindlab_internal__/generation';
 
 export function createGenerationClient({win=window,isSafe=()=>true,onChange=()=>{}}={}){
  const doc=win.document,sw=win.navigator.serviceWorker;
- const status={mode:'starting',worker:null,client:null,updateReady:false,blocked:0,lastError:null};
+ const status={mode:'starting',worker:null,client:null,updateReady:false,stale:false,pending:false,blocked:0,lastError:null};
  let reg=null,applying=null,overlay=null;
  const trace=[];const mark=s=>{trace.push([Math.round(win.performance.now()),s]);if(trace.length>40)trace.shift()};
  const emit=()=>{try{onChange({...status})}catch{}};
@@ -64,26 +64,57 @@ export function createGenerationClient({win=window,isSafe=()=>true,onChange=()=>
  function waitController(timeout){
   return new Promise(resolve=>{const t=win.setTimeout(()=>resolve(false),timeout);sw.addEventListener('controllerchange',()=>{win.clearTimeout(t);resolve(true)},{once:true})});
  }
+ // Has this window's own loading settled? The document is complete and no resource finished in the last
+ // 600 ms (resource timing includes responses served by the worker). Gives up after `max` ms.
+ function settled(max=8000){
+  return new Promise(resolve=>{
+   const start=win.performance.now();let last=start,po=null;
+   try{po=new win.PerformanceObserver(()=>{last=win.performance.now()});po.observe({type:'resource'})}catch{}
+   const tick=()=>{
+    const now=win.performance.now();
+    if(doc.readyState==='complete'&&now-last>=600){po?.disconnect();resolve(true);return}
+    if(now-start>=max){po?.disconnect();resolve(false);return}
+    win.setTimeout(tick,150);
+   };
+   tick();
+  });
+ }
+ // A window loaded while the worker changed runs an older generation than the active worker. There is
+ // nothing to activate: a reload at a safe point moves it to the current generation (once a minute at most).
+ function reloadIntoCurrent(){
+  try{const k='mindlab6:generation-stale-reload',t=Number(win.sessionStorage.getItem(k)??0);if(Date.now()-t<60000)return false;win.sessionStorage.setItem(k,String(Date.now()))}catch{return false}
+  mark('reload:stale');win.location.reload();return true;
+ }
  // Ask the waiting generation to take over, then reload this window into it.
+ //
+ // Chromium (verified in the G1 lab, content/browser/service_worker): only the FIRST skipWaiting() of a
+ // waiting worker starts its activation; later calls are queued and start nothing. If the previous worker
+ // still has work when that first request arrives (this window's own boot loads), the activation stays
+ // pending until a later navigation in scope, and that navigation can stall. Repeating the request cannot
+ // help. So the request is sent once, only after this window's loads have settled, and the window reloads
+ // only after the controller has really changed. If the activation is still pending, the window keeps its
+ // generation (it stays correct) and never navigates for it; the activation completes when the windows close.
  function apply(reason){
   if(applying)return applying;
   return applying=(async()=>{
-   const w=reg?.waiting;mark('apply:'+reason+':'+(w?w.state:'none'));if(!w)return {status:'none'};
-   // Chromium defers an activation requested while the previous worker is still busy (for example with
-   // this page's own loads) and does not always retry once it becomes idle. The request is therefore
-   // repeated until the new worker takes control; the window reloads only after that, so no navigation
-   // ever waits on a pending activation.
-   const changed=waitController(120000);let res={status:'timeout'},tries=0,done=false;changed.then(()=>{done=true});
-   while(!done&&tries<48&&reg.waiting===w){
-    res=await request(w,{type:'generation-activate',reason});tries++;if(tries<=3||tries%10===0)mark('try'+tries+':'+res.status);
-    if(res.status!=='activating')break;
-    await Promise.race([changed,new Promise(r=>win.setTimeout(r,2500))]);
+   const w=reg?.waiting;mark('apply:'+reason+':'+(w?w.state:'none'));
+   if(!w){
+    if(status.stale&&reloadIntoCurrent())return {status:'activating'};
+    return {status:status.pending?'pending':'none'};
    }
-   mark('reply:'+res.status+':'+tries);
-   if(done||(res.status==='activating'&&await Promise.race([changed,new Promise(r=>win.setTimeout(()=>r(false),2500))]))){
-    mark('changed');
-    mark('activated:'+await activated(sw.controller??reg.active,15000));
-    win.location.reload();return {status:'activating'};
+   if(status.pending){mark('pending');return {status:'pending'}}
+   mark('settled:'+await settled());
+   if(reg.waiting!==w)return {status:'none'};
+   if(!isSafe(reason)){mark('unsafe');return {status:'none'}}
+   const changed=waitController(10000);
+   const res=await request(w,{type:'generation-activate',reason});mark('request:'+res.status);
+   if(res.status==='activating'){
+    if(await changed){
+     mark('changed');
+     mark('activated:'+await activated(sw.controller??reg.active,15000));
+     win.location.reload();return {status:'activating'};
+    }
+    status.pending=true;status.lastError='activation-pending';emit();return {status:'pending'};
    }
    status.blocked=res.status==='blocked'?res.windows??1:0;status.lastError=res.status==='blocked'?null:res.status;emit();
    return res;
@@ -106,7 +137,12 @@ export function createGenerationClient({win=window,isSafe=()=>true,onChange=()=>
   if(!sw||win.location.protocol==='file:'){status.mode='unsupported';emit();return status}
   try{reg=await sw.register(new URL('../sw.js',win.location.href).href,{scope:new URL('../',win.location.href).href})}
   catch(error){status.mode='unregistered';status.lastError='registration-'+(error?.name??'unavailable');emit();return status}
-  mark('registered');Object.assign(status,await handshake());mark('handshake:'+status.mode);emit();
+  mark('registered');Object.assign(status,await handshake());mark('handshake:'+status.mode);
+  // This window was loaded from a generation older than the active worker's (the worker changed while it
+  // was loading). It is consistent, but out of date: it moves at the next safe point.
+  status.stale=status.mode==='generation'&&!!status.client&&!!status.worker&&status.client!==status.worker;
+  if(status.stale){status.updateReady=true;mark('stale')}
+  emit();
   if(status.mode==='legacy'){
    // This window runs new code under the previous release's worker: finish the upgrade first.
    showOverlay();
@@ -120,10 +156,19 @@ export function createGenerationClient({win=window,isSafe=()=>true,onChange=()=>
   }
   reg.addEventListener('updatefound',()=>{const w=reg.installing;w?.addEventListener('statechange',()=>{if(w.state==='installed')onWaiting()})});
   // Cold start is a safe point: an already-installed generation is applied before anything opens.
-  if(reg.waiting&&isSafe('boot')){status.updateReady=true;emit();const res=await apply('boot');if(res.status==='activating')return status}
+  if((reg.waiting||status.stale)&&isSafe('boot')){status.updateReady=true;emit();const res=await apply('boot');if(res.status==='activating')return status}
   else if(reg.waiting)onWaiting();
+  // A page restored from the back-forward cache may have missed a generation change; its window record can
+  // be gone by then (a window the worker no longer lists is forgotten). It reloads before using the worker.
+  win.addEventListener('pageshow',async e=>{
+   if(!e.persisted||!status.client)return;
+   const h=await handshake();
+   if(h.mode==='generation'&&h.worker!==status.client){status.stale=true;status.updateReady=true;mark('restored:stale');emit();if(isSafe('boot'))reloadIntoCurrent()}
+  });
+  // Another window completed an activation: this window now runs an older generation than its controller.
+  sw.addEventListener('controllerchange',()=>{status.pending=false;status.stale=true;status.updateReady=true;mark('controllerchange');emit()});
   if(win.navigator.onLine!==false)reg.update().catch(()=>{});
-  doc.addEventListener('visibilitychange',()=>{if(doc.hidden&&reg?.waiting&&isSafe('background'))apply('background')});
+  doc.addEventListener('visibilitychange',()=>{if(doc.hidden&&(reg?.waiting||status.stale)&&isSafe('background'))apply('background')});
   return status;
  }
  function setPlaying(playing){

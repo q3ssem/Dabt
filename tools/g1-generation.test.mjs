@@ -152,4 +152,24 @@ pass('previous generation deleted only after its last window is gone; unrelated 
  const other=realm('Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Mobile Safari/537.36'),name2=name+'-2';
  await (await caches.open(name2)).put(url('app.js'),new Response('app B'));await other.sandbox.release(name2,new Set([B.id]));
  assert(!Storage.names.has(name2));pass('Chromium: a collected cache is deleted whole');}
+// ── G1 fix (window liveness): a window seen alive and now gone is forgotten at once; a window bound at its
+//    navigation and not listed yet keeps its grace period ──
+{const C=await caches.open('mindlab6-sw-scope:%2Fapp%2F:g1-control'),key=id=>url('__mindlab_internal__/client/'+id);
+ await wB2.fetch('index.html',{navigate:true,resulting:'w4'});
+ const w5={id:'w5',type:'window',url:url('index.html'),visibilityState:'visible'};windows.push(w5);
+ await wB2.fetch('app.js',{client:'w5'});assert.equal((await (await C.match(key('w5'))).json()).seen,true);
+ windows.splice(windows.indexOf(w5),1);await wB2.lifecycle('activate');
+ assert.equal(await C.match(key('w5')),undefined);assert(await C.match(key('w4')));
+ pass('a window seen alive and gone is forgotten at once; a navigation not yet listed keeps its grace');}
+// ── G1 fix (follow-up collection): a generation kept only for a window is collected at the next window
+//    report after that window is gone, without waiting for the 30 s throttle ──
+{const fake='f'.repeat(64),name='mindlab6-sw-scope:%2Fapp%2F:g1-gen-'+fake,C=await caches.open('mindlab6-sw-scope:%2Fapp%2F:g1-control');
+ await (await caches.open(name)).put(url('app.js'),new Response('app F'));
+ await C.put(url('__mindlab_internal__/client/w6'),new Response(JSON.stringify({gen:fake,state:'safe',born:Date.now(),t:Date.now(),seen:true})));
+ const w6={id:'w6',type:'window',url:url('index.html'),visibilityState:'visible'};windows.push(w6);
+ await wB2.lifecycle('activate');assert(Storage.names.has(name));
+ windows.splice(windows.indexOf(w6),1);
+ await wB2.message({type:'client-state',state:'safe'},{id:'w3',type:'window',url:url('index.html'),visibilityState:'visible'});
+ assert(!Storage.names.has(name));assert(genNames().includes(B.id.slice(0,8)));
+ pass('a generation kept only for a window is collected at the next report once that window is gone');}
 console.log(`G1 GENERATION UNIT: ${results.length} PASS`);
