@@ -18,7 +18,7 @@
 // Ownership. Which window uses which generation is kept in Cache Storage (not in worker memory), so a
 // suspended app or a terminated worker never loses it. A generation's caches are deleted only when no
 // living window depends on them. Player data (localStorage) is never touched.
-const BUILD_ID='f2c5910c4a36b5372e9a62d0769b88ec10e1e79a264ef6b1cc481e2f98492a76';
+const BUILD_ID='42079043476ac34bcf1cccd33be304b47ae47c068968fcdaef7fe83f53d65ed0';
 const LAYOUT='g1';
 const SCOPE=new URL(self.registration.scope);
 const CACHE_PREFIX='mindlab6-sw-scope:'+encodeURIComponent(SCOPE.pathname)+':';
@@ -357,7 +357,7 @@ const json=(value,init={})=>new Response(JSON.stringify(value),{...init,headers:
 const PROBLEM_PAGE={
  'offline-missing':'<h1 style="font-size:1.3rem">هذه الصفحة غير محمّلة للعمل دون اتصال</h1><p>لا يوجد اتصال بالإنترنت الآن، ولم تُنزَّل ملفات هذه الصفحة على هذا الجهاز بعد. اتصل بالإنترنت، أو نزّل الحزم من مركز التحميل لتعمل دون اتصال لاحقًا.</p>',
  default:'<p>يجري إكمال تحديث التطبيق.</p>'};
-const problemPage=code=>'<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="'+new URL('03_APPLICATION/ui/app-icon.svg',SCOPE).href+'" type="image/svg+xml"><title>MINDLAB VI</title><body style="font-family:Tajawal,system-ui,sans-serif;padding:2rem 1.25rem;text-align:center;background:#f5f1e7;color:#2f2a22;line-height:1.7">'+(PROBLEM_PAGE[code]??PROBLEM_PAGE.default)+'<p style="display:flex;flex-wrap:wrap;gap:.75rem;justify-content:center"><button onclick="location.reload()" style="min-height:44px;padding:0 1rem">إعادة المحاولة</button>'+(code==='offline-missing'?'<a href="'+new URL('03_APPLICATION/index.html#downloads',SCOPE).href+'" style="min-height:44px;display:inline-flex;align-items:center;padding:0 1rem">مركز التحميل</a><a href="'+new URL('03_APPLICATION/index.html#home',SCOPE).href+'" style="min-height:44px;display:inline-flex;align-items:center;padding:0 1rem">العودة إلى MINDLAB VI</a>':'')+'</p></body></html>';
+const problemPage=code=>'<!doctype html><html lang="ar" dir="rtl" data-mindlab-problem="'+(PROBLEM_PAGE[code]?code:'default')+'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="'+new URL('03_APPLICATION/ui/app-icon.svg',SCOPE).href+'" type="image/svg+xml"><title>MINDLAB VI</title><body style="font-family:Tajawal,system-ui,sans-serif;padding:2rem 1.25rem;text-align:center;background:#f5f1e7;color:#2f2a22;line-height:1.7">'+(PROBLEM_PAGE[code]??PROBLEM_PAGE.default)+'<p style="display:flex;flex-wrap:wrap;gap:.75rem;justify-content:center"><button onclick="location.reload()" style="min-height:44px;padding:0 1rem">إعادة المحاولة</button>'+(code==='offline-missing'?'<a href="'+new URL('03_APPLICATION/index.html#downloads',SCOPE).href+'" style="min-height:44px;display:inline-flex;align-items:center;padding:0 1rem">مركز التحميل</a><a href="'+new URL('03_APPLICATION/index.html#home',SCOPE).href+'" style="min-height:44px;display:inline-flex;align-items:center;padding:0 1rem">العودة إلى MINDLAB VI</a>':'')+'</p></body></html>';
 const problem=(status,code,navigate=false)=>navigate
  ?new Response(problemPage(code),{status,headers:{'content-type':'text/html; charset=utf-8','x-mindlab-error':code,'cache-control':'no-store'}})
  :json({error:code},{status,headers:{'x-mindlab-error':code,'cache-control':'no-store'}});

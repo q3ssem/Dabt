@@ -103,6 +103,8 @@ function sectionItems(section){if(!sectionIndex.has(section.id))sectionIndex.set
 function notice(text){return el('p','notice',text)}
 function chapterButton(c,i,side=false){const b=button('','chapter',()=>go('chapter',c.id));const meta=chapterPresentation(presentation,c.id);b.dataset.tone=meta.tone;const cover=el('span','chapter-cover');cover.setAttribute('aria-hidden','true');cover.append(iconNode(document,side?'athran':meta.tone==='sea'?'sea':'chapter'));cover.append(el('span','number',ar(i+1)));const text=el('div');text.append(el('strong','',c.title),el('small','',ar(c.stations.length)+' محطة · '+(side?'مسار مستقل':'فصل من الرحلة')));const arrow=iconNode(document,'chevron-left');arrow.classList.add('cr-chapter-arrow');b.append(cover,text,arrow);return b}
 function go(page='home',id,snapshot=null){if(!routes||titan.restoreLocked())return;if(page==='brain'){location.href='../NEUROGENESIS/index.html';return;}const hash=routeHash(resolveRoute(routeHash({page,id}),routes));if(location.hash!==hash){navIntent={back:page==='home'||page==='library'&&current==='section'||page==='campaign'&&current==='chapter',snapshot};history.pushState({mlRouteIndex:routeIndex()+1},'',hash);}showRoute();}
+/* Final acceptance: while a puzzle plays, #screen covers the whole viewport, so the shell chrome under it (world link, masthead, main navigation) is out of reach by touch and sight; take it out of the accessibility tree and the Tab order too, and give it back on leaving. */
+function shellChrome(on){for(const n of document.querySelectorAll('body>a.preview-home,body>header.mast,body>nav')){n.inert=!on;if(on)n.removeAttribute('aria-hidden');else n.setAttribute('aria-hidden','true')}}
 function showRoute(){
  if(!routes||suspended||titan.restoreLocked())return;
  const {page,id}=resolveRoute(location.hash,routes),key=routeHash({page,id});if(key===renderedRoute)return;
@@ -110,7 +112,7 @@ function showRoute(){
  if(prior&&current!=='puzzle')positions.remember(prior,window.scrollY);
  motion.cancel();bridge.cancel();surfaceMotion.cancel();titan.cancelPreload();sonic.stop();
  if(current==='puzzle')try{host.close()}catch(error){console.error('library cleanup failed',error)}
- document.body.classList.toggle('playing-puzzle',page==='puzzle');current=page;generation.setPlaying(page==='puzzle');render(page,id);renderedRoute=key;renderedIndex=nextIndex;if(page!=='puzzle')showUpdateNotice();
+ document.body.classList.toggle('playing-puzzle',page==='puzzle');shellChrome(page!=='puzzle');current=page;generation.setPlaying(page==='puzzle');render(page,id);renderedRoute=key;renderedIndex=nextIndex;if(page!=='puzzle')showUpdateNotice();
  let index=0;
  const active=page==='chapter'||page==='side'||page==='journal'?'campaign':page==='section'?'library':page==='progress'?'home':page==='downloads'?'settings':page;
  for(const [i,b] of navButtons.entries()){if(b.dataset.page===active){b.setAttribute('aria-current','page');index=i}else b.removeAttribute('aria-current')}
