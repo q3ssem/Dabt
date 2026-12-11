@@ -140,3 +140,8 @@ body.cr-shell:not(.playing-puzzle)[data-g5-bg]::before{background-image:linear-g
 @media (prefers-reduced-motion:reduce){#screen.cr-enter,.cr-victory[open]{animation:g5-fade 150ms linear both!important}}
 html[data-motion=reduce] :is(#screen.cr-enter,.cr-victory[open]){animation:g5-fade 150ms linear both!important}
 @keyframes g5-fade{from{opacity:0}to{opacity:1}}
+
+/* G5 polish · wash ↔ board reconciliation: the W05 wash stays around the board, while the board itself sits on an
+   ivory card (opacity .84) so pieces and text keep their contrast; the art is not altered. */
+#screen[data-g5-ambient] .puzzle-runtime{background:rgba(250,247,240,.84);border-radius:18px;box-shadow:0 1px 0 rgba(122,90,26,.18),0 8px 24px rgba(38,30,22,.08)}
+html[data-contrast=high] #screen[data-g5-ambient] .puzzle-runtime{background:#FAF7F0}
