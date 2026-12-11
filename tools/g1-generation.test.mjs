@@ -43,7 +43,7 @@ function realm(ua=''){
  // A new realm = a freshly started worker: no memory carried over, only Cache Storage.
  const handlers={},state={skip:0,sw:{state:'installing'}},registration={scope,installing:null,waiting:null};
  const self={registration,serviceWorker:state.sw,addEventListener:(k,fn)=>handlers[k]=fn,skipWaiting:async()=>{state.skip++},
-  clients:{matchAll:async()=>windows.slice(),claim:async()=>{claimed++}},navigator:{userAgent:ua}};
+  clients:{matchAll:async()=>windows.slice(),get:async id=>windows.find(w=>w.id===id),claim:async()=>{claimed++}},navigator:{userAgent:ua}};
  const sandbox={self,caches,location:new URL(scope),fetch:network,Request,Response,Headers,URL,crypto:webcrypto,TextDecoder,Uint8Array,ArrayBuffer,AbortController,setTimeout,clearTimeout,console,Date,Promise,JSON,Map,Set,Array,Object,Number,String,Error,TypeError,RegExp,Math,encodeURIComponent,decodeURIComponent};
  vm.runInNewContext(source.replace(/const BUILD_ID='[a-f0-9]{64}';/,`const BUILD_ID='${served.id}';`),sandbox);
  const extendable=()=>{const pending=[];return {pending,waitUntil:p=>pending.push(p)}};
@@ -105,14 +105,13 @@ assert.equal(r.status,'blocked');assert.equal(wB.state.skip,0);pass('activation 
 await wA.message({type:'client-state',state:'safe'},{id:'w2',type:'window',url:url('index.html'),visibilityState:'visible'});
 r=await wB.message({type:'generation-activate',reason:'user',settled:true},{id:'w1',type:'window',url:url('index.html'),visibilityState:'visible'});
 assert.equal(r.status,'activating');assert.equal(wB.state.skip,1);pass('activation granted at a safe point');
-// Windows of earlier generations (G3, G4) ask at boot and repeat every 2.5 s: activation starts only at a repeat 4 s or more after the first.
-{const real=Date.now;let t=real();Date.now=()=>t;try{
- const src={id:'w9',type:'window',url:url('index.html'),visibilityState:'visible'};
- r=await wB.message({type:'generation-activate',reason:'boot'},src);assert.equal(r.status,'activating');assert.equal(wB.state.skip,1);
- t+=2500;r=await wB.message({type:'generation-activate',reason:'boot'},src);assert.equal(r.status,'activating');assert.equal(wB.state.skip,1);
- t+=2500;r=await wB.message({type:'generation-activate',reason:'boot'},src);assert.equal(r.status,'activating');assert.equal(wB.state.skip,2);
-}finally{Date.now=real}}
-pass('an earlier generation window asking at boot: the activation starts only after its boot loads (4 s), never at its first request');
+// Windows of earlier generations (G3, G4) ask at boot and repeat: activation starts 1.5 s after the first request, if that window is still open.
+{const src={id:'w1',type:'window',url:url('index.html'),visibilityState:'visible'},t0=Date.now();
+ r=await wB.message({type:'generation-activate',reason:'boot'},src);assert.equal(r.status,'activating');
+ assert.equal(wB.state.skip,2);assert(Date.now()-t0>=1450,'activation must wait for the window boot loads');
+ const gone={id:'w-gone',type:'window',url:url('index.html'),visibilityState:'visible'};
+ r=await wB.message({type:'generation-activate',reason:'boot'},gone);assert.equal(r.status,'activating');assert.equal(wB.state.skip,2);}
+pass('an earlier generation window asking at boot: activation starts 1.5 s later (after its boot loads) and only while that window is open');
 
 // ── activation: windows of A keep A; A's caches survive while they live ──
 await wB.lifecycle('activate');assert.equal(claimed,1);

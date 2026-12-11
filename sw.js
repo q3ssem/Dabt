@@ -18,7 +18,7 @@
 // Ownership. Which window uses which generation is kept in Cache Storage (not in worker memory), so a
 // suspended app or a terminated worker never loses it. A generation's caches are deleted only when no
 // living window depends on them. Player data (localStorage) is never touched.
-const BUILD_ID='49eef3750b161e8dedc183e167ab1514ace4cf2779b66e090372499ba35a2a88';
+const BUILD_ID='a4187ec65b89faacbd9936300961e5a1da56b834bac7ea354acccda04e42b212';
 const LAYOUT='g1';
 const SCOPE=new URL(self.registration.scope);
 const CACHE_PREFIX='mindlab6-sw-scope:'+encodeURIComponent(SCOPE.pathname)+':';
@@ -461,7 +461,7 @@ async function release(name,keep){
 }
 let collecting=null,lastCollect=0,collectAgain=false;
 // First activation request of each window of an earlier generation (see 'generation-activate').
-const earlyActivation=new Map();
+const earlyActivation=new Set();
 // Delete a generation only when no living window depends on it. Generations that another worker is
 // installing, or that are installed and waiting, are never touched.
 function collect(){
@@ -741,13 +741,15 @@ self.addEventListener('message',e=>{
    // worker starts its activation, and one requested while the previous worker is still serving the window's
    // boot loads stays pending until a later navigation, which can stall. Windows of this generation ask once,
    // after their loads have settled (settled:true). Windows of earlier generations (G3, G4) ask at boot and
-   // repeat every 2.5 s while the answer is 'activating': for them the activation itself starts only at a
-   // repeat that arrives 4 s or more after the window's first request, when its boot loads are over.
+   // repeat while the answer is 'activating': for them the activation starts 1.5 s after the window's first
+   // request, once its boot loads are over, and only if that window is still open and nothing blocks it.
    if(data.settled!==true){
-    const id=e.source.id,now=Date.now(),first=earlyActivation.get(id);
-    if(!first||now-first>180000){earlyActivation.set(id,now);reply({status:'activating',worker:BUILD_ID});return}
-    if(now-first<4000){reply({status:'activating',worker:BUILD_ID});return}
-    earlyActivation.delete(id);
+    const id=e.source.id;reply({status:'activating',worker:BUILD_ID});
+    if(earlyActivation.has(id))return;earlyActivation.add(id);
+    await new Promise(r=>setTimeout(r,1500));earlyActivation.delete(id);
+    if(self.serviceWorker&&self.serviceWorker.state!=='installed')return;
+    if(!await self.clients.get(id)||(await blockers(id)).length)return;
+    self.skipWaiting();return;
    }
    // The window waits until it is controlled by this worker (see generation-client.js).
    reply({status:'activating',worker:BUILD_ID});
