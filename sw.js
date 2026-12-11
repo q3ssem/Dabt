@@ -18,7 +18,7 @@
 // Ownership. Which window uses which generation is kept in Cache Storage (not in worker memory), so a
 // suspended app or a terminated worker never loses it. A generation's caches are deleted only when no
 // living window depends on them. Player data (localStorage) is never touched.
-const BUILD_ID='42079043476ac34bcf1cccd33be304b47ae47c068968fcdaef7fe83f53d65ed0';
+const BUILD_ID='49eef3750b161e8dedc183e167ab1514ace4cf2779b66e090372499ba35a2a88';
 const LAYOUT='g1';
 const SCOPE=new URL(self.registration.scope);
 const CACHE_PREFIX='mindlab6-sw-scope:'+encodeURIComponent(SCOPE.pathname)+':';
@@ -460,6 +460,8 @@ async function release(name,keep){
  else{await caches.delete(name);await (await control()).delete(marker)}
 }
 let collecting=null,lastCollect=0,collectAgain=false;
+// First activation request of each window of an earlier generation (see 'generation-activate').
+const earlyActivation=new Map();
 // Delete a generation only when no living window depends on it. Generations that another worker is
 // installing, or that are installed and waiting, are never touched.
 function collect(){
@@ -735,7 +737,19 @@ self.addEventListener('message',e=>{
    if(self.serviceWorker&&self.serviceWorker.state!=='installed'){reply({status:'not-waiting',worker:BUILD_ID});return}
    const b=await blockers(e.source.id);
    if(b.length){reply({status:'blocked',windows:b.length});return}
-   // The window repeats this request until it is controlled by this worker (see generation-client.js).
+   // Final acceptance (direct upgrade G3 -> this build, Chromium): only the FIRST skipWaiting() of a waiting
+   // worker starts its activation, and one requested while the previous worker is still serving the window's
+   // boot loads stays pending until a later navigation, which can stall. Windows of this generation ask once,
+   // after their loads have settled (settled:true). Windows of earlier generations (G3, G4) ask at boot and
+   // repeat every 2.5 s while the answer is 'activating': for them the activation itself starts only at a
+   // repeat that arrives 4 s or more after the window's first request, when its boot loads are over.
+   if(data.settled!==true){
+    const id=e.source.id,now=Date.now(),first=earlyActivation.get(id);
+    if(!first||now-first>180000){earlyActivation.set(id,now);reply({status:'activating',worker:BUILD_ID});return}
+    if(now-first<4000){reply({status:'activating',worker:BUILD_ID});return}
+    earlyActivation.delete(id);
+   }
+   // The window waits until it is controlled by this worker (see generation-client.js).
    reply({status:'activating',worker:BUILD_ID});
    // Requested outside the message event: Chromium does not activate a worker that asked while it was
    // still handling an event from a window of the previous worker.

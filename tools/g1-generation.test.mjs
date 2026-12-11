@@ -103,8 +103,16 @@ wB.state.sw.state='installed';
 let r=await wB.message({type:'generation-activate',reason:'user'},{id:'w1',type:'window',url:url('index.html'),visibilityState:'visible'});
 assert.equal(r.status,'blocked');assert.equal(wB.state.skip,0);pass('activation refused while another window is in a play session');
 await wA.message({type:'client-state',state:'safe'},{id:'w2',type:'window',url:url('index.html'),visibilityState:'visible'});
-r=await wB.message({type:'generation-activate',reason:'user'},{id:'w1',type:'window',url:url('index.html'),visibilityState:'visible'});
+r=await wB.message({type:'generation-activate',reason:'user',settled:true},{id:'w1',type:'window',url:url('index.html'),visibilityState:'visible'});
 assert.equal(r.status,'activating');assert.equal(wB.state.skip,1);pass('activation granted at a safe point');
+// Windows of earlier generations (G3, G4) ask at boot and repeat every 2.5 s: activation starts only at a repeat 4 s or more after the first.
+{const real=Date.now;let t=real();Date.now=()=>t;try{
+ const src={id:'w9',type:'window',url:url('index.html'),visibilityState:'visible'};
+ r=await wB.message({type:'generation-activate',reason:'boot'},src);assert.equal(r.status,'activating');assert.equal(wB.state.skip,1);
+ t+=2500;r=await wB.message({type:'generation-activate',reason:'boot'},src);assert.equal(r.status,'activating');assert.equal(wB.state.skip,1);
+ t+=2500;r=await wB.message({type:'generation-activate',reason:'boot'},src);assert.equal(r.status,'activating');assert.equal(wB.state.skip,2);
+}finally{Date.now=real}}
+pass('an earlier generation window asking at boot: the activation starts only after its boot loads (4 s), never at its first request');
 
 // ── activation: windows of A keep A; A's caches survive while they live ──
 await wB.lifecycle('activate');assert.equal(claimed,1);

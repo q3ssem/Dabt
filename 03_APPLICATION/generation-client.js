@@ -107,7 +107,7 @@ export function createGenerationClient({win=window,isSafe=()=>true,onChange=()=>
    if(reg.waiting!==w)return {status:'none'};
    if(!isSafe(reason)){mark('unsafe');return {status:'none'}}
    const changed=waitController(10000);
-   const res=await request(w,{type:'generation-activate',reason});mark('request:'+res.status);
+   const res=await request(w,{type:'generation-activate',reason,settled:true});mark('request:'+res.status);
    if(res.status==='activating'){
     if(await changed){
      mark('changed');
