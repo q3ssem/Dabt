@@ -4,6 +4,8 @@ name: MINDLAB VI G1 atomic update — physical acceptance origin (G3 -> G4)
 #   ACCEPTANCE_TARGET = g3 -> accepted G3   4909266 (deployment h95m3zbpz, BUILD_ID d57ae9bc…)
 #   ACCEPTANCE_TARGET = g4 -> G4 PURE CORE  151c375 (deployment qe4jgemyu, BUILD_ID 6e7d19b9…)
 #   ACCEPTANCE_TARGET = fix -> G4 + owner-approved G1 fix c782f87 (deployment ko1y0ku4j, BUILD_ID dc71fc2a…)
+#   ACCEPTANCE_TARGET = final -> final engineering acceptance d2cd9b6 (deployment fag8bqxc5, BUILD_ID a4187ec6…)
+#   (prepared only; the alias moves to it only when the owner changes ACCEPTANCE_TARGET)
 # Moving the alias changes what the SAME origin and scope serve, so Safari and the installed web app (PWA) on the
 # owner's iPhone receive a real G3 -> G4 update with their saves and downloaded packages in place.
 # Preview only: never --prod, never a production domain, never main. Protection is checked before the alias moves;
@@ -41,7 +43,8 @@ jobs:
             g3) host=mindlab-vi-owner-preview-h95m3zbpz-q3ssem-3208.vercel.app; want=d57ae9bcaf96f8f59b1e653c4f4c975abe22b3d2224a57baa74a08431e4cafb1; commit=4909266506f134e6154cdac053e0738fcea00482 ;;
             g4) host=mindlab-vi-owner-preview-qe4jgemyu-q3ssem-3208.vercel.app; want=6e7d19b9a9280e34921e278f29e614d8494f13d81907a137cb97af151bb5ea9c; commit=151c3754c94e865e68bc78768bc158eff7cfde34 ;;
             fix) host=mindlab-vi-owner-preview-ko1y0ku4j-q3ssem-3208.vercel.app; want=dc71fc2ab2bc4b9ca01dba09b09f740c1d5a6c021d3a5821aef255f53e8888a3; commit=c782f87f315d2c3d726a49a27d15d7bd77609fcb ;;
-            *) echo "::error::ACCEPTANCE_TARGET must be g3, g4 or fix"; exit 1 ;;
+            final) host=mindlab-vi-owner-preview-fag8bqxc5-q3ssem-3208.vercel.app; want=a4187ec65b89faacbd9936300961e5a1da56b834bac7ea354acccda04e42b212; commit=d2cd9b60081d86d0a32085c9ace9eaa846d5b0a3 ;;
+            *) echo "::error::ACCEPTANCE_TARGET must be g3, g4, fix or final"; exit 1 ;;
           esac
           api(){ curl -s -H "Authorization: Bearer $VERCEL_TOKEN" "$@"; }
           # 1) protection of the project, before anything moves
