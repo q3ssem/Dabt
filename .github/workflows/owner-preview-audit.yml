@@ -6,7 +6,7 @@ name: MINDLAB VI AUDIT CORRECTIONS (on G1 fix) protected owner preview
 on:
   push:
     branches: ['deploy/mindlab-vi-audit-corrections']
-    paths: ['.github/workflows/owner-preview-g4.yml']
+    paths: ['.github/workflows/owner-preview-audit.yml']
 permissions:
   contents: read
 concurrency:
