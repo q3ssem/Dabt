@@ -7,3 +7,17 @@
 .expert-choices{display:flex;gap:6px;width:100%;justify-content:center;flex-shrink:0}.expert-choices[hidden]{display:none!important}.expert-choices button{flex:1;min-width:0;min-height:44px;padding:3px 6px}.expert-choices button[aria-pressed=true]{background:#174d49;color:#fff;border-color:#174d49}
 
 .cell .maze-goal { position: absolute; inset: 19%; width: 62%; height: 62%; pointer-events: none; }
+
+main#app{height:878px;padding:14px 12px;gap:10px}
+main#app #play{flex:none;justify-content:start}
+#play .board{box-shadow:0 3px 13px #6b462534;overflow:hidden;border-radius:9px}
+#play .cell{scale:none!important}
+#play .cell.rotating .room-art{filter:sepia(1) saturate(2.2) brightness(.96)}
+#play .cell.rotating{outline:3px solid #a26318;outline-offset:-4px}
+#play .cell.neighbor::after{content:'';position:absolute;inset:5px;border:3px solid #12685b;pointer-events:none;border-radius:7px}
+#play .cell.current{overflow:visible;z-index:5}
+#play .cell.current .room-art{overflow:hidden}
+#play .cell.current .traveler{filter:drop-shadow(0 2px 1px #412e1c88)}
+#play .counter{min-height:54px;display:flex;gap:9px;align-items:center;justify-content:center;font:700 16px Tajawal,sans-serif;color:#194b48}
+#play .counter::before{content:'';width:50px;height:50px;transform:rotate(var(--turn));background:url(assets/g5/compass_joint_ring.webp) center/contain no-repeat}
+#app .expert-choices{min-height:48px}

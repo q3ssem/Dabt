@@ -2,13 +2,16 @@ import {ports,destination} from './engine.js';
 import level from './definition.mjs';
 
 function makeChoices(doc,send,listen){const group=doc.createElement('div');group.className='expert-choices';group.setAttribute('role','group');group.setAttribute('aria-label','اختر التحدي قبل اللعب');for(const [id,label] of [['classic','التحدي الأصلي'],['expert','المحترفون']]){const b=doc.createElement('button');b.type='button';b.dataset.challenge=id;b.textContent=label;listen(b,'click',()=>send({type:'challenge',mode:id}));group.append(b)}return group}
-function paintChoices(group,state){group.hidden=!!state.started||!!state.won;for(const b of group.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.challenge===(state.mode??'classic')))}
+function paintChoices(group,state){group.style.visibility=state.started||state.won?'hidden':'visible';group.inert=state.started||state.won;for(const b of group.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.challenge===(state.mode??'classic')))}
 
 export function createView({window, document, scope, signal, send, assetBase}) {
-function setup(){document.querySelector('#guide').textContent='ورد • راقبي الممرات';document.querySelector('#instructions').textContent='المسي غرفة مجاورة للرحالة. يجب اتصال الممرين. الغرف ذات الحواف الذهبية تدور ربع دورة بعد كل خطوة ناجحة.'}function mount(l,s,send){let play=document.querySelector('#play');play.replaceChildren();let board=document.createElement('div');board.className='board';board.style.gridTemplateColumns=`repeat(${l.n},1fr)`;for(let i=0;i<l.n*l.n;i++){let b=document.createElement('button');b.className='cell'+(l.rot[i]?' rotating':'')+(s.p===i?' current':'');b.dataset.cell=i;b.setAttribute('aria-label',`غرفة ${i+1}`);let m=ports(l,s,i),base=0,turns=0;for(let candidate of [3,5,7]){let x=candidate;for(let r=0;r<4;r++){if(x===m){base=candidate;turns=r}x=((x<<1)&15)|(x>>3)}}let tile=document.createElement('span');tile.className='room-art';tile.style.backgroundPosition=({3:'50% 0%',5:'0% 0%',7:'100% 0%'})[base];tile.style.transform=`rotate(${turns*90}deg)`;b.append(tile);b.disabled=s.p===l.goal;{let a=document.createElement('img');a.className='traveler';a.src=assetBase+'assets/g5/explorer_token.webp';a.alt='الرحالة';a.style.display=i===s.p?'':'none';b.append(a)}if(i===l.goal){let d=document.createElement('span');d.className='label';d.textContent='خروج';const goal=document.createElement('img');goal.className='maze-goal';goal.src=assetBase+'assets/g5/treasure_chest_goal.webp';goal.alt='';b.append(goal,d)}scope.listen(b,'click',()=>{let d=[0,1,2,3].find(d=>destination(l,current.p,d)===i);send(d??-1)});board.append(b)}let counter=document.createElement('p');counter.className='counter';counter.textContent=`الحركات المتبقية: ${l.limit-s.t} · طور الغرف: ${s.t%4+1} من 4`;play.append(board,counter)}
+function setup(){document.querySelector('#guide').textContent='ورد · اتبع الممرات';document.querySelector('#instructions').textContent='اختر غرفة متصلة بالرحّالة. بعد كل خطوة تدور الغرف الذهبية ربع دورة مع عقارب الساعة.'}function mount(l,s,send){let play=document.querySelector('#play');play.replaceChildren();let board=document.createElement('div');board.className='board';board.style.gridTemplateColumns=`repeat(${l.n},1fr)`;for(let i=0;i<l.n*l.n;i++){let b=document.createElement('button');b.className='cell'+(l.rot[i]?' rotating':'')+(s.p===i?' current':'');b.dataset.cell=i;b.setAttribute('aria-label',`غرفة ${i+1}`);let m=ports(l,s,i),base=0,turns=0;for(let candidate of [3,5,7]){let x=candidate;for(let r=0;r<4;r++){if(x===m){base=candidate;turns=r}x=((x<<1)&15)|(x>>3)}}let tile=document.createElement('span');tile.className='room-art';tile.style.backgroundPosition=({3:'50% 0%',5:'0% 0%',7:'100% 0%'})[base];tile.style.transform=`rotate(${turns*90}deg)`;b.append(tile);b.disabled=s.p===l.goal;{let a=document.createElement('img');a.className='traveler';a.src=assetBase+'assets/g5/explorer_token.webp';a.alt='الرحالة';a.style.display=i===s.p?'':'none';b.append(a)}if(i===l.goal){let d=document.createElement('span');d.className='label';d.textContent='خروج';const goal=document.createElement('img');goal.className='maze-goal';goal.src=assetBase+'assets/g5/treasure_chest_goal.webp';goal.alt='';b.append(goal,d)}scope.listen(b,'click',()=>{let d=[0,1,2,3].find(d=>destination(l,current.p,d)===i);send(d??-1)});board.append(b)}let counter=document.createElement('p');counter.className='counter';counter.textContent=`الحركات المتبقية: ${l.limit-s.t} · طور الغرف: ${s.t%4+1} من 4`;play.append(board,counter)}
 
  const prop=(e,k,v)=>{if(e[k]!==v)e[k]=v};const attr=(e,k,v)=>{if(e.getAttribute(k)!==v)e.setAttribute(k,v)};let refs,current;
- function render(l,s,send){current=s;if(!refs){mount(l,s,send);refs=[...document.querySelectorAll('[data-cell]')]};refs.forEach((b,i)=>{const m=ports(l,s,i);let base=0,turns=0;for(const candidate of [3,5,7]){let x=candidate;for(let j=0;j<4;j++){if(x===m){base=candidate;turns=j}x=((x<<1)&15)|(x>>3)}}const tile=b.querySelector('.room-art');prop(tile.style,'backgroundPosition',({3:'50% 0%',5:'0% 0%',7:'100% 0%'})[base]);prop(tile.style,'transform',`rotate(${turns*90}deg)`);b.classList.toggle('current',s.p===i);prop(b,'disabled',s.p===l.goal);prop(b.querySelector('.traveler').style,'display',s.p===i?'':'none')});prop(document.querySelector('.counter'),'textContent',`الحركات المتبقية: ${l.limit-s.t} · طور الغرف: ${s.t%4+1} من 4`)}
+ function render(l,s,send){current=s;if(!refs){mount(l,s,send);refs=[...document.querySelectorAll('[data-cell]')]};refs.forEach((b,i)=>{const m=ports(l,s,i);let base=0,turns=0;for(const candidate of [3,5,7]){let x=candidate;for(let j=0;j<4;j++){if(x===m){base=candidate;turns=j}x=((x<<1)&15)|(x>>3)}}b.dataset.ports=String(m);
+   b.classList.toggle('neighbor',[0,1,2,3].some(d=>destination(l,s.p,d)===i&&(ports(l,s,s.p)&(1<<d))&&(m&(1<<((d+2)%4)))));
+   b.setAttribute('aria-label','غرفة '+(i+1)+(l.rot[i]?' دوارة':'')+(s.p===i?'، موقعك':'')+(l.goal===i?'، الخروج':'')+'، فتحاتها '+['شمال','شرق','جنوب','غرب'].filter((_,k)=>m&(1<<k)).join('، '));
+   const tile=b.querySelector('.room-art');prop(tile.style,'backgroundPosition',({3:'50% 0%',5:'0% 0%',7:'100% 0%'})[base]);prop(tile.style,'transform',`rotate(${turns*90}deg)`);b.classList.toggle('current',s.p===i);prop(b,'disabled',s.p===l.goal);prop(b.querySelector('.traveler').style,'display',s.p===i?'':'none')});document.querySelector('.counter').style.setProperty('--turn',90*s.t+'deg');prop(document.querySelector('.counter'),'textContent',`الحركات المتبقية: ${l.limit-s.t} · طور الغرف: ${s.t%4+1} من 4`)}
   const model=window.Engine;
   const play=document.getElementById('play');
   const feedback=document.getElementById('feedback');
@@ -27,13 +30,24 @@ function setup(){document.querySelector('#guide').textContent='ورد • راق
       for (const animation of play.getAnimations({subtree:true})) animation.cancel();
       paintChoices(choices,{...snapshot.value,won:snapshot.won});
       const active=snapshot.value.mode==='expert'?{...level,...level.expert}:level;
+      const prior=current;
       render(active,snapshot.value,command=>send({type:'source',command}),signal);
-      if(previousTurn!==null&&action.type==='source'&&snapshot.value.t===previousTurn+1&&allowMotion())refs.forEach((b,i)=>{const art=b.querySelector('.room-art');if(active.rot[i]&&typeof art.animate==='function')art.animate([{rotate:'-90deg'},{rotate:'0deg'}],{duration:300,easing:'cubic-bezier(.28,.08,.22,1)'});});previousTurn=snapshot.value.t;
+      if(prior&&action.type==='source'&&snapshot.value.t===prior.t+1&&allowMotion()){
+        const start=refs[prior.p],end=refs[snapshot.value.p];
+        const token=end.querySelector('.traveler');
+        const dx=start.offsetLeft-end.offsetLeft,dy=start.offsetTop-end.offsetTop;
+        token.animate([{translate:dx+'px '+dy+'px'},{translate:'0px 0px'}],{duration:175,easing:'ease-out'});
+        refs.forEach((b,i)=>{
+          if(!active.rot[i])return;
+          const art=b.querySelector('.room-art');
+          art.animate([{rotate:'-90deg'},{rotate:'0deg'}],{delay:175,fill:'backwards',duration:270,easing:'cubic-bezier(.28,.08,.22,1)'});
+        });
+      }
       const message=action.type==='hint'?model.hint(raw):'';
       const wrong=level.number===47&&snapshot.value.every(x=>x>0)||
         level.number===49&&!snapshot.won&&beam(level,snapshot.value).lit.length===0;
       feedback.textContent=snapshot.won?'أحسنت! اجتزت التحدي.':error||message||
-        (wrong?'راجع اختيارك مع القرائن.':action.type==='restore'?'ابدأ من عناصر اللعب.':'تابع الاستدلال.');
+        (wrong?'راجع اختيارك مع القرائن.':'الحواف الخضراء تدل على الممرات المتصلة الآن.');
       feedback.dataset.state=feedback.dataset.phase=snapshot.won?'success':error||wrong&&!message?'error':message?'hint':'interact';
     },
     dispose(){for (const animation of play.getAnimations({subtree:true})) animation.cancel();play.replaceChildren();choices.remove();}
