@@ -25,3 +25,23 @@ header h1 { font-size: 25px; }
 .expert-choices{display:flex;gap:6px;width:100%;flex-shrink:0;justify-content:center}.expert-choices[hidden]{display:none!important}.expert-choices button{flex:1;min-height:44px;padding:3px 6px;border:1px solid #a39170;border-radius:9px;background:#f9f5e8}.expert-choices button[aria-pressed=true]{background:#174d49;color:#fff;border-color:#174d49}
 
 .roots .bank { background-image: url('assets/g5/sandy_bank_tuft.webp'); }
+
+/* Fixed banks and motion lane. Directions sit outside all 7 touch columns. */
+#app{padding:18px 14px 30px;grid-template-rows:68px minmax(0,1fr) 54px 50px}
+main .intro{margin:2px 0}
+.expert-choices{height:48px;align-items:center;justify-content:space-evenly;color:#144c43;background:#eee5ce;border-radius:12px}
+.channel{position:relative;margin-left:38px;flex:none;direction:ltr}
+.channel .roots{height:444px;border-radius:15px;overflow:hidden}
+.channel .current{left:-38px;transform:translateY(-50%);display:grid;place-items:center;width:34px;height:34px;background:#1a5049;font:700 16px/1 Tajawal,sans-serif;border-radius:10px}
+.channel .bank{height:calc(100% / var(--h));background:url('assets/g5/soil_canal_tile_seamless.webp') center top/26% 310% repeat-x;pointer-events:none}
+.channel .bank.bottom{background-position:center bottom}
+.channel .bank::after{background:url('assets/g5/sandy_bank_tuft.webp') left center/24% 132% no-repeat;inset:0}
+.channel .bank.top::after{transform:none;background:url('assets/g5/lotus_goal_blossom.webp') 50% 50%/auto 95% no-repeat}
+.bank strong{position:absolute;right:4%;top:28%;color:#fffce6;background:#143f36de;padding:2px 7px;border-radius:8px}
+.channel .rootcell{scale:none!important}
+.channel .root-touch{border-radius:12px;width:94%;height:92%;min-width:44px;min-height:44px;align-items:center;justify-content:center;padding:0;font:800 23px/1 system-ui;touch-action:manipulation}
+.channel .safe{background:#65471991;color:#fff7cf;box-shadow:inset 0 0 0 2px #ffdb80}
+.channel .risk{color:#ffe1dc;background:#3d201e7d;box-shadow:inset 0 0 0 1px #cb7968}
+.channel .root-touch[data-action="move:w"]{background:transparent;color:transparent;text-shadow:none;border-radius:50%}
+.channel .traveller{width:44px;height:55px;transform:translate(-50%,-60%);z-index:6;background:url('assets/g5/glowing_sap_seed.webp') center bottom/72% auto no-repeat}
+.legend{font-size:14px;text-align:center;color:#174c42;line-height:1.5}

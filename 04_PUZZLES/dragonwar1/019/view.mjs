@@ -10,15 +10,65 @@ function rootGroups(d,s){
   while(x<W){if(!occupied(d,y,x,s.turn)){x++;continue}
    const start=x;while(x<W&&occupied(d,y,x,s.turn))x++;
    runs.push([start,x-start]);}
+  // Keep a seam copy on each side so a rotating row never pops in at the edge.
+  const visible=runs.slice();
+  for(const [x,n] of visible){
+    if(x<Math.abs(d.speeds[y]))runs.push([x+W,n]);
+    if(x+n>W-Math.abs(d.speeds[y]))runs.push([x-W,n]);
+  }
   const ones=d.patterns[y].filter(Boolean).length,cap=Math.min(ones,W-ones+1);
-  for(let i=0;i<cap;i++){const run=runs[i],start=run?.[0]??0,length=run?.[1]??1;
+  for(let i=0;i<cap+4;i++){const run=runs[i],start=run?.[0]??0,length=run?.[1]??1;
    out+=`<div class="root-band" style="left:${start/W*100}%;top:${(y+1)/(H+2)*100}%;width:${length/W*100}%;height:${100/(H+2)}%;${run?'':'display:none;'}"><img class="rootart" src="${assetBase}assets/g5/mangrove_root_straight.webp" alt="" style="scale:${y%2?-1:1} 1;${length>1?'':'display:none;'}"><img class="rootart" src="${assetBase}assets/g5/mangrove_root_curved.webp" alt="" style="scale:${y%2?-1:1} 1;${length===1?'':'display:none;'}"></div>`;
   }
  }return out;
 }
 
-function render(main,s){const d=s.definition,W=d.width,H=d.height;const html=`<p class="intro">اصعد عبر الجذور إلى الضفة العليا. المس موضعًا ملاصقًا يسارًا أو يمينًا أو فوقك؛ المس ورد للانتظار. اتجاه كل صف يبيّن انتقاله بعد الخطوة.</p>${s.turn===0&&!s.won?`<div class="expert-choices" role="group" aria-label="اختر التحدي قبل اللعب">${button('challenge:classic','التحدي الأصلي','',`aria-pressed="${s.mode==='classic'}"`)}${button('challenge:expert','المحترفون','',`aria-pressed="${s.mode==='expert'}"`)}</div>`:''}<div class="scene roots" style="--w:${W};--h:${H+2}"><div class="bank top"></div><div class="bank bottom"></div>${rootGroups(d,s)}${Array.from({length:H},(_,y)=>`<span class="current" style="top:${(y+1.25)/(H+2)*100}%">${d.speeds[y]>0?'→':'←'}${ar(Math.abs(d.speeds[y]))}</span>`).join('')}${Array.from({length:(H+2)*W},(_,k)=>{const y=Math.floor(k/W)-1,x=k%W,root=y>=0&&y<H&&occupied(d,y,x,s.turn);let action=y===s.row&&x===s.col?'w':y===s.row-1&&x===s.col?'u':y===s.row&&x===s.col-1?'l':y===s.row&&x===s.col+1?'r':null;return`<div class="rootcell" style="left:${x/W*100}%;top:${(y+1)/(H+2)*100}%;width:${100/W}%;height:${100/(H+2)}%">${action?button('move:'+action,action==='w'?'انتظر':action==='u'?'↑':action==='l'?'←':'→','root-touch '+(preview(s,action).ok?'safe':'risk'),`aria-label="${action==='u'?'اصعد':action==='l'?'يسار':action==='r'?'يمين':'انتظر'}"`):''}</div>`}).join('')}<img class="traveller" src="${assetBase}assets/ward_full.png" alt="موضع ورد" style="left:${(s.col+.5)/W*100}%;top:${(s.row+1.5)/(H+2)*100}%"></div><div class="row spread small"><span>↑ الضفة المقصودة</span><span>الخطوات: ${ar(s.turn)}</span><span>الجذور تتحرك فعلًا</span></div>`;renderStable(main,stage=>{stage.innerHTML=html});if(previous&&s.turn===previous.turn+1&&!main.ownerDocument.hidden&&!main.ownerDocument.defaultView.matchMedia('(prefers-reduced-motion: reduce)').matches&&main.ownerDocument.documentElement.dataset.motion!=='reduce'){const x=(previous.col-s.col)*main.querySelector('.roots').clientWidth/W,y=(previous.row-s.row)*main.querySelector('.roots').clientHeight/(H+2);main.querySelector('.traveller').animate([{translate:x+'px '+y+'px'},{translate:(x*.45)+'px '+(y*.45-4)+'px',offset:.55},{translate:'0px 0px'}],{duration:340,easing:'cubic-bezier(.25,.55,.3,1)'});main.querySelectorAll('.rootart').forEach(el=>{if(el.style.display==='none'||el.parentElement.style.display==='none')return;const row=Math.round(parseFloat(el.parentElement.style.top)*(H+2)/100)-1;el.animate([{translate:(-d.speeds[row]*main.querySelector('.roots').clientWidth/W)+'px 0'},{translate:'0px 0px'}],{duration:340,easing:'cubic-bezier(.25,.55,.3,1)'})})}previous={row:s.row,col:s.col,turn:s.turn};}
-
+function render(main,s){
+ const d=s.definition,W=d.width,H=d.height,rows=H+2;
+ const moves={w:'انتظر',u:'اصعد',l:'يسار',r:'يمين'};
+ const symbols={w:'انتظر',u:'↑',l:'←',r:'→'};
+ const modes=['classic','expert'];
+ const toolbar=s.turn===0&&!s.won
+   ? modes.map((mode,i)=>button('challenge:'+mode,i?'المحترفون':'التحدي الأصلي','',`aria-pressed="${s.mode===mode}"`)).join('')
+   : `<span>${s.mode==='expert'?'المحترفون':'التحدي الأصلي'}</span><strong>الخطوة ${ar(s.turn)}</strong><span>${s.row<0?'تم العبور':s.row===H?'ضفة البداية':'الصف '+ar(s.row+1)}</span>`;
+ const cells=Array.from({length:rows*W},(_,k)=>{
+   const y=Math.floor(k/W)-1,x=k%W;
+   const action=s.won?null:y===s.row&&x===s.col?'w':y===s.row-1&&x===s.col?'u':y===s.row&&x===s.col-1?'l':y===s.row&&x===s.col+1?'r':null;
+   const safe=action&&preview(s,action).ok;
+   return `<div class="rootcell" style="left:${x/W*100}%;top:${(y+1)/rows*100}%;width:${100/W}%;height:${100/rows}%">${action?button('move:'+action,symbols[action],'root-touch '+(safe?'safe':'risk'),`aria-label="${moves[action]}، ${safe?'خطوة متاحة':'خطوة غير آمنة'}"`):''}</div>`;
+ }).join('');
+ const currents=d.speeds.map((speed,y)=>`<span class="current" dir="ltr" style="top:${(y+1.5)/rows*100}%" aria-label="الصف ${ar(y+1)} يتحرك ${speed>0?'يمينًا':'يسارًا'} ${ar(Math.abs(speed))}">${speed>0?'→':'←'}${ar(Math.abs(speed))}</span>`).join('');
+ const html=`<p class="intro">اعبر إلى زهرة اللوتس. المس سهمًا لتخطو ثم يحملك الجذر باتجاه الصف. المس ورد للانتظار، فالجذور تتحرك أيضًا.</p>
+ <div class="expert-choices" role="group" aria-label="التحدي والتقدم">${toolbar}</div>
+ <div class="channel">${currents}
+ <div class="scene roots" style="--w:${W};--h:${rows}">
+ <div class="bank top"><strong>ضفة الوصول</strong></div><div class="bank bottom"></div>
+ ${rootGroups(d,s)}${cells}
+ <img class="traveller" src="${assetBase}assets/ward_full.png" alt="موضع ورد" style="left:${(s.col+.5)/W*100}%;top:${(s.row+1.5)/rows*100}%">
+ </div></div>
+ <div class="legend">الذهبي خطوة متاحة · الرقم بجانب السهم عدد الخانات</div>`;
+ renderStable(main,stage=>{stage.innerHTML=html});
+ const doc=main.ownerDocument;
+ if(previous&&s.turn===previous.turn+1&&!doc.hidden&&!doc.defaultView.matchMedia('(prefers-reduced-motion: reduce)').matches&&doc.documentElement.dataset.motion!=='reduce'){
+  const scene=main.querySelector('.roots'),unit=scene.clientWidth/W;
+  const dx=(previous.col-s.col)*unit,dy=(previous.row-s.row)*scene.clientHeight/rows;
+  const carry=-(d.speeds[s.row]??0)*unit;
+  // The engine first steps onto the destination, then advects the traveller.
+  main.querySelector('.traveller').animate([
+   {translate:dx+'px '+dy+'px'},
+   {translate:(dx+carry)/2+'px '+(dy/2-7)+'px',offset:.19},
+   {translate:carry+'px 0',offset:.39},
+   {translate:'0px 0px'}
+  ],{duration:460,easing:'linear'});
+  main.querySelectorAll('.root-band').forEach(band=>{
+   if(band.style.display==='none')return;
+   const row=Math.round(parseFloat(band.style.top)*rows/100)-1;
+   const start=-d.speeds[row]*unit+'px 0';
+   band.animate([{translate:start},{translate:start,offset:.39},{translate:'0px 0px'}],{duration:460});
+  });
+ }
+ previous={row:s.row,col:s.col,turn:s.turn};
+}
 const model = window.Engine;
 const area = document.querySelector('main');
 const feedback = document.querySelector('#feedback');
