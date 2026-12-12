@@ -1,4 +1,4 @@
-import {shape,cells} from './engine.js';
+import {shape,cells,step} from './engine.js';
 import level from './definition.mjs';
 
 export function createView({window, document, send, assetBase, scope}) {
@@ -66,17 +66,36 @@ function preview(piece, rotation, index) {
     board.append(b);boardCells.push(cell);
   }
   const tray=section(main,'tray');tray.dir='ltr';
+  const clearFit=()=>{for(const c of boardCells){c.b.classList.remove('fit-preview','bad-preview','drop-origin');c.b.querySelector('.ghost-tile')?.remove()}};
   const pieces=L.pieces.map((p,i)=>{
     const b=el('button','piece');b.type='button';b.dataset.test='piece'+i;b.style.touchAction='none';b.setAttribute('aria-label',`قطعة ${i+1}`);
     const previewNode=preview(p,0,i),tiles=Array.from(previewNode.children);
     b.append(previewNode,el('span','',String(i+1)));tray.append(b);
     let start=null,suppress=false;
     scope.listen(b,'pointerdown',e=>{if(dead||!ctx||ctx.solved||start||!e.isPrimary||e.button!==0)return;suppress=false;start={id:e.pointerId,x:e.clientX,y:e.clientY};try{b.setPointerCapture(e.pointerId)}catch{start=null}});
-    const cancel=e=>{if(start&&start.id===e.pointerId)start=null};
+    scope.listen(b,'pointermove',e=>{
+      if(!start||start.id!==e.pointerId||dead)return;
+      clearFit();
+      const target=document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-test^=cell-]');
+      if(!target||target.disabled)return;
+      const [,x,y]=target.dataset.test.split('-').map(Number);
+      const selected=step(state,{type:'select',i},L);
+      if(!selected)return;
+      const trial=step(selected,{type:'place',x,y},L);
+      const r=selected.rot[i];
+      target.classList.add('drop-origin');
+      cells(L,i,{x,y,r}).forEach(([a,z],j)=>{
+        const c=boardCells.find(t=>t.x===a&&t.y===z);
+        if(!c)return;
+        c.b.classList.add(trial&&!trial.error?'fit-preview':'bad-preview');
+        const tile=el('span','ghost-tile');paintTile(tile,L.pieces[i],i,j,r);c.b.append(tile);
+      });
+    });
+    const cancel=e=>{if(start&&start.id===e.pointerId){start=null;suppress=true;clearFit()}};
     scope.listen(b,'pointercancel',cancel);scope.listen(b,'lostpointercapture',cancel);
     scope.listen(b,'pointerup',e=>{
       if(!start||start.id!==e.pointerId)return;
-      const moved=Math.hypot(e.clientX-start.x,e.clientY-start.y)>12;start=null;
+      clearFit();const moved=Math.hypot(e.clientX-start.x,e.clientY-start.y)>12;start=null;
       if(!moved||dead||ctx.solved)return;
       suppress=true;
       const target=document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-test^=cell-]');
@@ -84,12 +103,12 @@ function preview(piece, rotation, index) {
     });
     scope.listen(b,'click',e=>{if(suppress){suppress=false;if(e.detail!==0)return}if(!dead&&!ctx.solved)send({type:'select',i})});
     scope.listen(b,'dblclick',()=>{if(!dead&&!ctx.solved){if(state.selected!==i)send({type:'select',i});send({type:'rotate'})}});
-    return {b,previewNode,tiles,rotation:0,clear:()=>{start=null;suppress=false}};
+    return {b,previewNode,tiles,rotation:0,clear:()=>{clearFit();start=null;suppress=false}};
   });
   const rotate=section(main,'rotate'),rotateButton=btn('↻ تدوير القطعة','rotate',{type:'rotate'},proxy);rotate.append(rotateButton);
   footer(main,{solved:false,error:'',notice:''});
   const feedback=main.querySelector('[data-test=feedback]');
-  const doc=main.ownerDocument;let previousPlaced=null;
+  board.after(feedback);const doc=main.ownerDocument;let previousPlaced=null;
   const allowMotion=()=>!doc.hidden&&!doc.defaultView.matchMedia('(prefers-reduced-motion: reduce)').matches&&doc.documentElement.dataset.motion!=='reduce';
   const cancelMotion=()=>{for(const a of main.getAnimations({subtree:true}))a.cancel()};
   scope.listen(doc,'visibilitychange',()=>{if(doc.hidden){pieces.forEach(p=>p.clear());cancelMotion()}});
