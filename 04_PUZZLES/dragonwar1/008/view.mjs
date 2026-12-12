@@ -60,19 +60,13 @@ function ScopedImage(){const image=new Image();scope.add(()=>{image.onload=null;
       ctx.fill();
     }
     positions.forEach(([x,y],index) => {
-      ctx.fillStyle = '#d4bd85';
-      ctx.strokeStyle = '#8d7954';
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.ellipse(x,y,index === 0 ? 53 : 24,21,0,0,Math.PI*2);
-      ctx.fill();ctx.stroke();
       if(index===0&&spring.complete&&spring.naturalWidth)ctx.drawImage(spring,x-44,y-39,88,78);
       if(index>5&&shore.complete&&shore.naturalWidth)ctx.drawImage(shore,x-45,y-35,90,70);
       ctx.fillStyle = '#243f39';
       ctx.font = 'bold 24px sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      if(index>5)ctx.fillText('خليج '+names[index],x,y);
+      
     });
   }
   window.drawFlow = drawFlow;
@@ -85,19 +79,71 @@ let fadeLayer=null,fadeEffect=null;
 const stopFade=()=>{fadeEffect?.cancel();fadeEffect=null;fadeLayer?.remove();fadeLayer=null};
 const allowMotion=()=>!doc.hidden&&!win.matchMedia('(prefers-reduced-motion: reduce)').matches&&doc.documentElement.dataset.motion!=='reduce';
 function captureWater(){if(!allowMotion())return;stopFade();const layer=doc.createElement('canvas');layer.width=riverCanvas.width;layer.height=riverCanvas.height;layer.className='water-transition';layer.setAttribute('aria-hidden','true');layer.getContext('2d').drawImage(riverCanvas,0,0);riverCanvas.after(layer);fadeLayer=layer;}
-function fadeWater(){if(!fadeLayer)return;const layer=fadeLayer;if(typeof layer.animate!=='function'){stopFade();return}const effect=layer.animate([{opacity:1},{opacity:0}],{duration:360,easing:'ease-in-out'});fadeEffect=effect;effect.finished.then(()=>{if(fadeEffect===effect)stopFade()}).catch(()=>{});}
+function fadeWater(){if(!fadeLayer)return;
+ const blade=root.querySelector('.river-node[aria-pressed=true] img');
+ if(blade)blade.animate([{rotate:'-28deg'},{rotate:'5deg'},{rotate:'0deg'}],{duration:330});
+ for(const badge of root.querySelectorAll('.flow-order')){
+  badge.animate([{backgroundPosition:'50% 100%'},{backgroundPosition:'50% 0%'}],{duration:420});
+ }
+ const layer=fadeLayer;if(typeof layer.animate!=='function'){stopFade();return}const effect=layer.animate([{opacity:1},{opacity:0}],{duration:360,easing:'ease-in-out'});fadeEffect=effect;effect.finished.then(()=>{if(fadeEffect===effect)stopFade()}).catch(()=>{});}
 scope.listen(doc,'visibilitychange',()=>{if(doc.hidden)stopFade()});
 const num=n=>String(n).replace(/\d/g,c=>'٠١٢٣٤٥٦٧٨٩'[c]);const dispatch=send;
 function button(label,action,pressed=false){const b=document.createElement('button');b.type='button';b.innerHTML=label;b.setAttribute('aria-pressed',String(pressed));b.onclick=()=>dispatch(action);return b}function put(id,node){document.getElementById(id).append(node)}function clear(id){document.getElementById(id).replaceChildren()}document.getElementById('submit').onclick=()=>dispatch({type:'submit'});document.getElementById('hint').onclick=()=>dispatch({type:'hint'});document.getElementById('reset').onclick=()=>dispatch({type:'reset'});function setStatus(message){document.getElementById('status').dataset.phase=E.result(state)?.won?'success':lastAction==='hint'?'hint':E.result(state)?'error':lastAction?'interact':'start';document.getElementById('status').textContent=message+(storageOK?'':' · تعذّر الحفظ المحلي')}
 const branches=[['س','ص'],['ع','ف'],['ف','ق'],['أ','ب'],['ب','ج'],['ج','أ']];function render(){drawFlow(state.gates);clear('clues');E.clues.forEach(([i,j,t])=>{const p=document.createElement('p');p.textContent=`${E.nodeNames[i]} + ${E.nodeNames[j]} = ${num(t)}`;put('clues',p)});clear('river-controls');
-const positions=[[300,40],[150,140],[450,140],[90,260],[300,260],[510,260]];
-positions.forEach(([x,y],i)=>{const node=button((i===0?'منبع ٦٤':E.labels[i])+`<small>${state.gates[i]?num(state.gates[i])+':'+num(4-state.gates[i]):'—'}</small>`,{type:'gate',index:i,value:state.gates[i]||1},activeGate===i);node.className='river-node';node.style.left=(x/6)+'%';node.style.top=(y/5)+'%';node.setAttribute('aria-label','ضبط مفترق '+E.labels[i]);node.onclick=()=>{activeGate=i;render()};put('river-controls',node)});
+const positions=[[300,40],[150,140],[450,140],[90,260],[300,260],[510,260],[90,400],[300,400],[510,400]];
+// Only show a volume once every upstream gate is known. Unset downstream
+// gates can be completed arbitrarily without changing that reading.
+const upstream=[[0],[0],[0,1],[0,1,2],[0,2],[0,1,2,3,5],[0,1,2,3,4],[0,1,2,4,5]];
+const forecast=E.evaluate(state.gates.map(v=>v??2)).values;
+const water=forecast.map((v,i)=>upstream[i].every(j=>state.gates[j]!=null)?v:null);
+positions.forEach(([x,y],i)=>{
+ const volume=i===0?64:water[i-1];
+ const amount=volume==null?'؟':num(volume);
+ const title=i===0?'المنبع':E.nodeNames[i-1];
+ const node=i<6?button('',{type:'gate',index:i,value:state.gates[i]||1},activeGate===i):document.createElement('span');
+ node.className=i<6?'river-node':'bay-reading';
+ node.style.left=x/6+'%';
+ node.style.top=y/5+'%';
+ node.textContent=title+' '+amount;
+ if(i>0 && volume!=null)node.dataset.volume=String(volume);
+ if(i<6){
+   const value=state.gates[i];
+   const ratio=document.createElement('small');
+   ratio.textContent=value?num(value)+' : '+num(4-value):'—';
+   node.append(ratio);
+   node.setAttribute('aria-label','ضبط مفترق '+title+'، الوارد '+(volume??'غير معلوم')+'، النسبة '+ratio.textContent);
+   node.onclick=()=>{activeGate=i;render()};
+   if(value){
+    const blade=document.createElement('img');
+    blade.alt='';blade.src=assetBase+'assets/g5/diverter_blade_gate_teak.webp';
+    blade.style.transform='rotate('+(-45+(value-2)*35)+'deg)';
+    node.append(blade);
+   }
+ }
+ put('river-controls',node);
+ if(i===activeGate){
+   branches[i].forEach((name,k)=>{
+     const target=E.nodeNames.indexOf(name)+1;
+     const badge=document.createElement('span');
+     badge.className='flow-order';
+     badge.textContent=num(k+1);
+     const [tx,ty]=positions[target];
+     const loop=i===5&&k===1;
+     badge.style.left=(loop?562:(x+tx)/2)/6+'%';
+     badge.style.top=(loop?317:(y+ty)/2)/5+'%';
+     put('river-controls',badge);
+   });
+ }
+});
 const editor=document.getElementById('gate-editor');editor.replaceChildren();
-const [a,b]=branches[activeGate];const label=document.createElement('p');label.innerHTML=`<strong>مفترق ${E.labels[activeGate]}</strong> · الأول إلى ${a}، والثاني إلى ${b}`;editor.append(label);
+const [a,b]=branches[activeGate];
+const incoming=activeGate===0?64:water[activeGate-1];
+const part=state.gates[activeGate];
+const amount=incoming!=null&&part?[num(incoming*part/4),num(incoming*(4-part)/4)]:['؟','؟'];const label=document.createElement('p');label.innerHTML=`<strong>مفترق ${E.labels[activeGate]}</strong> · ١ إلى ${a} (${amount[0]}) · ٢ إلى ${b} (${amount[1]})`;editor.append(label);
 const opts=document.createElement('div');opts.className='opts';for(let v=1;v<=3;v++){const option=button(`${num(v)} : ${num(4-v)}`,{type:'gate',index:activeGate,value:v},state.gates[activeGate]===v);option.setAttribute('aria-label',`حصة ${a} ${v} وحصة ${b} ${4-v}`);opts.append(option)}editor.append(opts);
 const r=E.result(state);
 document.getElementById('submit').disabled=!E.evaluate(state.gates)||!!r?.won;const failed='القرائن لا تتفق مع هذا التوزيع. حاول من جديد.';
-const opening='تتبّع الكميات من المنبع أو اعمل عكسياً من القرائن.';
+const opening=state.gates.every(Boolean)?'اكتملت المسارات. قارن الكميات بالقرائن ثم اختبر الخطة.':'علامة ؟ تعني أن كمية الماء الواردة لم تتحدد بعد.';
 setStatus(r?.won?'توازنت شبكة المد وفتحت الخلجان.':
   lastAction==='hint'?E.hint(state)||opening:r?failed:opening);}render();
 window.MindlabSound={muted:true};

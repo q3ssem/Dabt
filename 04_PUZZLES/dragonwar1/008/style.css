@@ -17,3 +17,17 @@ html{color-scheme:light}body{width:430px;min-width:430px;height:932px;margin:aut
 .water-transition{position:absolute;inset:0;width:100%;height:100%;border:1px solid transparent;border-radius:16px;pointer-events:none;z-index:1;will-change:opacity}
 @media(prefers-reduced-motion:reduce){.water-transition{display:none!important}}
 :host-context(html[data-motion=reduce]) .water-transition{display:none!important}
+
+/* Live measurements remain separate from the four target equations. */
+main{padding-top:18px;height:876px;gap:7px}
+main .play-content{display:flex;flex-direction:column;gap:8px;min-height:0;overflow:auto}
+.river-scene #river-map{background:#f3ead2 url(assets/g5/sandy_bank_palm_tuft.webp) left top/24% auto no-repeat}
+.river-scene .river-node{border-radius:15px;background:#fff9e7;width:62px;height:50px;direction:rtl;font-size:15px;font-weight:700}
+.river-scene .river-node[aria-pressed=true]{background:#154d48}
+.river-node img{width:27px;height:27px;position:absolute;right:-17px;top:12px;object-fit:contain;pointer-events:none}
+.bay-reading,.flow-order{position:absolute;transform:translate(-50%,-50%);pointer-events:none;z-index:2;display:grid;place-items:center;font-weight:bold;border-radius:10px;color:#133d3b;background:#fff7e7ee;border:1px solid #ac8452;padding:3px 9px}
+.flow-order{background:#0d504d url(assets/g5/water_flow_animated_overlay.webp) center/100% 195% no-repeat;background-blend-mode:multiply;color:white;border:1px solid white;width:24px;height:24px;border-radius:50%;padding:0;font-size:16px}
+.gate-editor{text-align:center}
+.gate-editor button{min-height:48px;direction:ltr}
+main .actions{margin-top:0}
+.river-scene .river-node:first-child{width:82px;font-size:14px;white-space:nowrap}.river-node small{line-height:1.1}.river-node img{right:-13px;width:24px;height:24px}.river-scene .river-node{padding:1px;line-height:1.1}.gate-editor .opts button{white-space:nowrap}
