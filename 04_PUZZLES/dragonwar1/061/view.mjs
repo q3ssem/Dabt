@@ -5,7 +5,7 @@ export function createView({window,document,scope,signal,send,assetBase}) {
   function mount(level, act, signal) {
     document.querySelector('#title').textContent = level.title;
     document.querySelector('#instructions').textContent =
-      'أربع قرائن مسافة، واحدة كاذبة. حدّد الكاذبة ثم المس موقع الكنز. احسب الخطوات أفقيًا ورأسيًا فقط.';
+      'قرينة واحدة كاذبة. استبعدها ثم احفر حيث تصدق الثلاث الباقية. خطوتان يمينًا وخطوة لأعلى تعني ٣ خطوات.';
     const art = name => assetBase + 'assets/g5/' + name + '.webp';
     document.querySelector('#leader').src = assetBase + 'assets/rawaa_display.webp';
     const board = document.querySelector('#board');
@@ -51,13 +51,28 @@ export function createView({window,document,scope,signal,send,assetBase}) {
 
     const extra = document.querySelector('#extra');
     extra.className = 'clues';
+    const hypothesis=document.createElement('div');
+    hypothesis.className='hypothesis';
+    hypothesis.setAttribute('role','status');
+    const action=document.createElement('strong');
+    const choice=document.createElement('span');
+    hypothesis.append(action,choice);
+    board.before(extra,hypothesis);
+    const compass=document.createElement('img');
+    compass.alt='';
+    compass.className='compass';
+    compass.src=art('compass_rose');
+    board.append(compass);
+    const distanceLabel = n => n===1?'خطوة واحدة':n===2?'خطوتان':n+' خطوات';
+    let previous;
+
     const clues = level.anchors.map((_, index) => {
       const button = document.createElement('button');
       button.type = 'button';
       button.dataset.clue = index;
       const label = document.createElement('span');
       label.append(`${letters[index]} · ${names[index]}`, document.createElement('br'),
-        `${level.distances[index]} خطوات`);
+        distanceLabel(level.distances[index]));
       button.append(landmark(index), label);
       button.addEventListener('click', () => act({type: 'clue', index}), {signal});
       extra.append(button);
@@ -66,16 +81,28 @@ export function createView({window,document,scope,signal,send,assetBase}) {
 
     return {
       render(state) {
+        const chosen=state.lie!==null;
+        action.textContent=state.solved?'ظهر الكنز':chosen?'٢ · اختر موقع الحفر':'١ · اختر القرينة الكاذبة';
+        choice.textContent=chosen?'المستبعدة · '+names[state.lie]:'قارن المسافات';
+        hypothesis.dataset.step=chosen?'dig':'clue';
+        if(previous!==state.lie){
+          previous=state.lie;
+          choice.getAnimations().forEach(a=>a.cancel());
+          if(!board.ownerDocument.defaultView.matchMedia('(prefers-reduced-motion: reduce)').matches &&
+            board.ownerDocument.documentElement.dataset.motion!=='reduce')
+            choice.animate([{opacity:.3,transform:'translateX(-8px)'},{opacity:1,transform:'none'}],{duration:220});
+        }
         cells.forEach(({button, marker}, index) => {
-          button.disabled = state.solved || button.classList.contains('water');
+          button.disabled = !chosen || state.solved || button.classList.contains('water');
           const solved = state.solved && state.cell === index;
           const dug = state.dug.includes(index);
+          button.classList.toggle('old-dig',dug && state.cell!==index && !solved);
           marker.hidden = !solved && !dug;
           if (marker.hidden) {
             marker.removeAttribute('src');
             marker.alt = '';
           } else {
-            const src = art(solved ? 'treasure_chest_reward' : 'dig_pin_marker');
+            const src = art(solved ? 'treasure_chest_reward' : state.cell===index?'dig_pin_marker':'ink_x_stamp');
             if (marker.getAttribute('src') !== src) marker.src = src;
             marker.alt = solved ? 'الكنز' : 'موقع حفر';
           }
@@ -101,7 +128,7 @@ export function createView({window,document,scope,signal,send,assetBase}) {
         (action.type==='hint'?model.hint(raw):noFind?'لا يتوافق الحفر مع القرائن. راجع الفرضية.':'');
       feedback.dataset.phase=state.solved?'success':error||noFind?'error':action.type==='hint'?'hint':'interact';
     },
-    dispose(){view.dispose?.();document.getElementById('board').replaceChildren();}
+    dispose(){view.dispose?.();document.querySelector('.hypothesis')?.remove();document.getElementById('board').replaceChildren();}
   };
 
 }

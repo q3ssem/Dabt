@@ -19,3 +19,28 @@ header{height:auto}
 .anchor { z-index: 1; }
 .clues button[aria-pressed=true] { background: #f1debf url('assets/g5/selection_ring.webp') right 5px center / 49px 49px no-repeat; }
 :host-context(html[data-motion=reduce]) .cell img { animation: none; }
+
+/* G5: the four clues and current hypothesis precede the untouched land mask. */
+main#app{padding:22px 12px 12px;gap:8px;font-family:Tajawal,sans-serif}
+header small{display:none}
+header img{height:88px}
+header h1{margin:0 0 2px}
+header #instructions{font-size:15px;line-height:1.4}
+main#app nav{order:4;justify-content:center}
+main#app nav button{flex:1;background:#f4ead4;color:#254842;font-weight:bold}
+main#app #board{margin:0 auto}
+main#app #extra{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.clues button{height:60px;padding:3px 10px;border-radius:13px;border:1px solid #af9569;color:#433223;font:700 16px/1.35 Tajawal,sans-serif}
+.clues button[aria-pressed=true]{background-color:#f4dfc8;border:2px solid #944025;color:#722710}
+.clues button[aria-pressed=true] span:last-child{text-decoration:none}
+.clues button[aria-pressed=true]::after{content:"";width:24px;height:24px;background:url('assets/g5/ink_x_stamp.webp') center/contain no-repeat;margin-inline-start:auto;pointer-events:none}
+.hypothesis{height:46px;display:flex;align-items:center;justify-content:space-between;padding:0 42px 0 12px;background:#eddcbd url('assets/g5/magnifying_glass.webp') right 7px center/29px 29px no-repeat;color:#573922;border-radius:12px;font-size:15px}
+.hypothesis[data-step=dig]{background-color:#164b4b;color:#fff6e1}
+.hypothesis span{font-size:14px}
+.map-grid .compass{position:absolute;pointer-events:none;top:1%;left:1%;width:22%;height:22%;object-fit:contain}
+.map-grid button.water{background:#22576577}
+.map-grid button.cell{scale:none!important}
+.map-grid .cell.old-dig .dig-marker{width:38%;height:38%;bottom:2%;right:3%}
+.map-grid .cell:enabled:active{background:#fff7e0a8;box-shadow:inset 0 0 0 2px #67431c}
+main#app #status{min-height:42px;padding:6px 10px;border-radius:9px}
+main#app #status:empty{visibility:hidden;min-height:0;height:0;padding:0}
