@@ -14,3 +14,4 @@ html,body{background:#f5f1e7;color:#382c25}h1{color:#174d49;font-size:24px}butto
   position: absolute; inset: 34%; width: 32%; height: 32%;
   object-fit: contain; pointer-events: none; rotate: -45deg;
 }
+.bearing-plot{position:absolute;width:100%;height:100%;inset:0;pointer-events:none}.mapgrid .land.crossing{box-shadow:inset 0 0 0 3px #754419;background:#ffe393ab}.navigation-scene .compass{touch-action:none}.compass:before,.bearing-readout{position:absolute;text-align:center;width:100%;font-weight:700;color:#184d45;left:0;pointer-events:none}.compass:before{content:'↑ شمال';top:-40px}.bearing-readout{bottom:-42px;font-size:18px;direction:rtl}.landmark .direction-icon{width:29px;height:29px}
