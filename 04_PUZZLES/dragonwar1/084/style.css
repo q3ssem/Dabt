@@ -5,3 +5,9 @@ html,body{background:#f5f1e7;color:#382c25}h1{color:#174d49}button:focus-visible
 
 .shadow-grid .lamp img { pointer-events: none; }
 .shadow-grid .lamp:not(.active) img { opacity: .55; }
+.shadow-grid{grid-template-rows:repeat(7,1fr);margin-inline:auto}
+.shadow-grid .lamp{position:relative;touch-action:none;overflow:hidden;min-height:0;min-width:0;border-radius:10px;border:1px dashed #ac9263;background:#f5ead2}
+.shadow-grid .lamp.active{background:#fff2bd;border:2px solid #99641f}
+.shadow-grid .lamp img{position:absolute;inset:4%;width:92%;height:92%;animation:none}
+.shadow-grid .lamp .socket-mark{position:absolute;bottom:1px;right:1px;z-index:1;width:18px;height:18px;color:#40331b;font:bold 16px/1 sans-serif;pointer-events:none}
+.shadow-grid .cell.target{background-image:url(assets/g5/trench_glyph_plaque.webp);background-size:contain;background-position:center;background-repeat:no-repeat;text-shadow:0 0 3px #fff;pointer-events:none}.shadow-grid .cell.shadow.target{color:#fff5bc;text-shadow:0 0 3px #000}

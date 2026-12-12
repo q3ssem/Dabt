@@ -65,6 +65,12 @@ function render(l,s,root){if(!refs){mount(l,{...s,lamps:[],shadows:[]},root);con
     setState(raw,action,error){
       if(action.type==='reset'){drag=null;suppress=false;}state=model.snapshot(raw);
       render(level,state,board);
+      const doc=board.ownerDocument;
+      if(action.type==='slot'&&state.lamps.includes(action.i)&&!doc.defaultView.matchMedia('(prefers-reduced-motion: reduce)').matches&&doc.documentElement.dataset.motion!=='reduce'){
+        for(const [i,part] of [...refs.rays[action.i].children].entries()){
+          part.animate([{opacity:0},{opacity:1}],{duration:170,delay:i*145,fill:'backwards'});
+        }
+      }
       if(state.won)for(const b of board.querySelectorAll('button'))b.disabled=true;
       const kind=state.won?'success':error||action.type==='check'?'error':action.type==='hint'?'hint':'interact';
       message.dataset.state=message.dataset.phase=kind;
