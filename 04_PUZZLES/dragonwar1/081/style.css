@@ -4,3 +4,6 @@ html,body{background:#f5f1e7;color:#382c25}h1{color:#174d49}button:focus-visible
 
 /* Pluck vibration is driven once per accepted note, including repeated notes. */
 .harp[data-last] .raster-strings img.active{animation:none}
+.echo img{width:20%}.echo>div{flex:1}.notes{display:grid;grid-template-columns:repeat(8,1fr);gap:3px}.notes span{background:#fffbf1;border-radius:6px;line-height:1.5}.notes .reading{box-shadow:inset 0 0 0 2px #986429;background:#ffedb7}.notes .sounded{color:white;background:#175550}.played{margin-inline:5%}.echo bdi{font-weight:bold;color:#175550}.strings{width:min(100%,250px);top:19%;height:71%}.string{transform:none!important}.string span{pointer-events:none}.strings{width:46%;display:grid;grid-template-columns:repeat(5,1fr);left:52%}.strings .string{min-width:0}.strings .string span{padding:0;line-height:40px;width:100%}
+.strings .string span{pointer-events:auto;position:absolute;width:48px;line-height:48px;left:calc(50% - 24px + var(--offset,0px));bottom:0}.string:nth-child(1){--offset:-24px}.string:nth-child(2){--offset:-12px}.string:nth-child(4){--offset:12px}.string:nth-child(5){--offset:24px}
+@media(max-width:419px){.strings{width:184px}}
