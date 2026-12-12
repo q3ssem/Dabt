@@ -17,3 +17,8 @@ html,body{height:100%;background:#f5f1e7;font-family:Tajawal,Arial,sans-serif}ma
 #app .statues .statue small{display:grid;justify-items:center;align-content:center;line-height:1.2;font-size:14px;height:57px;width:68px;color:#422d19}
 .statue small:before{content:'';width:33px;height:33px;background:center/contain no-repeat}.statue[data-value="1"] small:before{background-image:url(assets/g5/seal_truth_jade.webp)}.statue[data-value="2"] small:before{background-image:url(assets/g5/seal_lie_terracotta.webp)}.statue[data-value="0"] small:before{display:none}
 .doors .door[aria-pressed=true]{background:#ffeab9;outline:2px solid #77431b;outline-offset:-3px}
+
+#app .statues .guardian-row{display:grid;grid-template-columns:62px 1fr 72px;gap:8px;align-items:center;padding:3px 6px;border:1px solid #bdac88;border-radius:12px;background:#fff8e982}
+#app .guardian-row>img{width:60px;height:60px;object-fit:contain}
+#app .guardian-row>span{font-size:15px;line-height:1.45}
+#app .statues .guardian-row .statue{grid-column:auto;display:grid;place-items:center;grid-template-columns:1fr;padding:0;min-height:58px;width:72px}

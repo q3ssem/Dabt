@@ -23,6 +23,7 @@ with sync_playwright() as p:
   for i in range(5):
    pad=board.locator("button span").nth(i);rect=pad.bounding_box();assert rect["width"]>=48 and rect["height"]>=48
    pad.tap();assert board.get_attribute("data-last")==str(i+1);q("[data-undo]").tap()
+   r=board.bounding_box();page.touchscreen.tap(r["x"]+r["width"]*(.34+.09*i),r["y"]+r["height"]*.50);assert board.get_attribute("data-last")==str(i+1);q("[data-undo]").tap()
  for i,n in enumerate(notes):
   board.locator(f'[data-note="{n}"]').tap()
   assert board.get_attribute('data-last')==str(n)

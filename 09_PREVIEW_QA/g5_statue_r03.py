@@ -20,6 +20,8 @@ with sync_playwright() as p:
  snap('start')
 
  q('.door').nth(data['door']).tap()
+ if mode=="after":
+  board.locator(".guardian-row>span").first.tap();assert board.locator("[data-truth]").first.get_attribute("data-value")=="0"
  for i,v in enumerate(data['truth']):
   btn=board.locator('[data-truth]').nth(i)
   for _ in range(v):btn.tap()
