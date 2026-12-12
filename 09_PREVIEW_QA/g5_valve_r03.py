@@ -1,7 +1,7 @@
 from g5_asset_batch01 import *
 import sys,subprocess
 PUZZLES['pz_pvalve']='.ab-machine'
-browser,mode=sys.argv[1:]
+browser,mode=sys.argv[1:3]
 out=Path(sys.argv[3])
 out.mkdir(parents=True,exist_ok=True)
 def snap(name):
