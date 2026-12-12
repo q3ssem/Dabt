@@ -12,3 +12,17 @@ html,body{background:#f5f1e7;color:#382c25}h1{color:#174d49;font-size:24px}butto
   background-size: cover;
 }
 .board[data-puzzle=pz_yhold] .cell.open .prop { opacity: .24; }
+
+main{padding-top:17px}
+.board[data-puzzle=pz_yhold]{gap:4px;isolation:isolate}
+.board[data-puzzle=pz_yhold] .cell{touch-action:manipulation}
+.board[data-puzzle=pz_yhold] .cell.current{touch-action:none}
+.board[data-puzzle=pz_yhold] .adjacent{outline:2px solid #fff5d2ae;outline-offset:-3px}
+.board[data-puzzle=pz_yhold] .cell.flood::after{animation:none}
+.board[data-puzzle=pz_yhold] .cell.rising.flood::after{animation:water-rise-r04 340ms ease-out 220ms both}
+.board[data-puzzle=pz_yhold] .marker{font:700 12px/1.1 Tajawal,system-ui;color:#fff8dc;background:#10474aea;bottom:0;right:0;z-index:3}
+.board[data-puzzle=pz_yhold] .current .marker{display:none}
+.tide{display:flex;gap:5px;align-items:center;justify-content:space-between;background:#174947;color:#fff9e0;padding:8px 12px;border-radius:10px;margin-bottom:7px;font:700 15px Tajawal,system-ui}
+.tide i{height:9px;width:7%;border-radius:4px;background:#698f88}
+.tide .passed{background:#ffda86}
+.tide.soon{background:#824722}
