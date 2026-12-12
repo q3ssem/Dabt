@@ -58,22 +58,35 @@ function createView({ window, document, scope, send, assetBase }, { render, leve
       send({type:'place',i:ui.selected,p:Number(data.slot)});
     }
   });
+  const clearPreview=()=>board.querySelectorAll('.drop-preview').forEach(el=>el.remove());
+  scope.listen(board,'pointermove',event=>{
+    if(!drag||drag.id!==event.pointerId)return;
+    const hook=document.elementFromPoint(event.clientX,event.clientY)?.closest('[data-slot]');
+    if(hook?.querySelector('.drop-preview'))return;
+    clearPreview();
+    if(!hook||hook.disabled)return;
+    const ghost=board.ownerDocument.createElement('img');ghost.className='drop-preview';ghost.alt='';
+    ghost.src=board.querySelector('[data-piece="'+drag.i+'"] img').src;
+    hook.append(ghost);
+  });
   scope.listen(board,'pointerdown',event=>{
     suppress=false;
     const button=event.target.closest('[data-piece]');
-    if (button && !state.solved) drag={i:Number(button.dataset.piece),x:event.clientX,y:event.clientY,id:event.pointerId};
+    if(button&&event.isPrimary&&!state.solved){
+      button.setPointerCapture(event.pointerId);
+      drag={i:Number(button.dataset.piece),x:event.clientX,y:event.clientY,id:event.pointerId};}
   });
   window.addEventListener('pointerup',event=>{
     if (!drag || drag.id!==event.pointerId) return;
-    const start=drag;
+    clearPreview();const start=drag;
     drag=null;
     if (Math.hypot(event.clientX-start.x,event.clientY-start.y)<12) return;
     const slot=document.elementFromPoint(event.clientX,event.clientY)?.closest('[data-slot]');
-    if (!slot) return;
+    if (!slot||slot.disabled) return;
     suppress=true;
     send({type:'place',i:start.i,p:Number(slot.dataset.slot)});
   });
-  window.addEventListener('pointercancel',()=>{drag=null;suppress=false;});
+  window.addEventListener('pointercancel',()=>{clearPreview();drag=null;suppress=false;});
   for (const type of ['hint','reset']) scope.listen(document.getElementById(type),'click',()=>send({type}));
 
   return {
@@ -89,6 +102,6 @@ function createView({ window, document, scope, send, assetBase }, { render, leve
         (kind==='hint'?model.hint(raw):kind==='error'?'أكملي الشروط والتوزيع ثم تحققي.':action.type==='reset'?'أعيدت البداية.':'');
       feedback.dataset.kind=feedback.dataset.phase=kind;
     },
-    dispose(){drag=null;board.replaceChildren();}
+    dispose(){clearPreview();drag=null;board.replaceChildren();}
   };
 }

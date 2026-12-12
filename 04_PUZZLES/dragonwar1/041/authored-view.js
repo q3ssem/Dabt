@@ -20,6 +20,6 @@ export function render(board,L,s,ui){
  }
  txt(r.stats[0],'يمين: '+s.right);txt(r.stats[2],'يسار: '+s.left);
  prop(r.moving.style,'transform',`rotate(${Math.max(-7,Math.min(7,(s.right-s.left)*.25))}deg)`);
- r.slots.forEach(({b,image,text,p})=>{const i=s.placement.indexOf(p),empty=L.clues.some(c=>c.type==='empty'&&c.p===p);prop(b,'disabled',empty||s.solved);attr(b,'aria-label',`${p<0?'يسار':'يمين'} ${Math.abs(p)}${i>=0?' '+L.labels[i]:''}`);if(i>=0)attr(image,'src',asset(L.pieces[i]+'.png'));prop(image.style,'display',i<0?'none':'');txt(text,i>=0?L.weights[i]:empty?'فارغ':'—')});
+ r.slots.forEach(({b,image,text,p})=>{const i=s.placement.indexOf(p),empty=L.clues.some(c=>c.type==='empty'&&c.p===p);prop(b,'disabled',empty||s.solved);attr(b,'aria-label',`${p<0?'يسار':'يمين'} ${Math.abs(p)}${i>=0?' '+L.labels[i]:''}`);if(i>=0)attr(image,'src',asset(L.pieces[i]+'.png'));prop(image.style,'display',i<0?'none':'');txt(text,i>=0?L.weights[i]+'×'+Math.abs(p)+'='+Math.abs(p)*L.weights[i]:empty?'فارغ':'—');b.classList.toggle('occupied',i>=0);b.classList.toggle('available',ui.selected!==null&&!empty&&!s.solved)});
  r.pieces.forEach((b,i)=>{prop(b,'disabled',s.solved);attr(b,'aria-pressed',String(ui.selected===i));txt(b.lastElementChild,s.placement[i]===null?'غير معلّقة':'معلّقة')});
 }
