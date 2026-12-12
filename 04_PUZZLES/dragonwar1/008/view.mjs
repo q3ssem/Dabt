@@ -89,7 +89,7 @@ function fadeWater(){if(!fadeLayer)return;
 scope.listen(doc,'visibilitychange',()=>{if(doc.hidden)stopFade()});
 const num=n=>String(n).replace(/\d/g,c=>'٠١٢٣٤٥٦٧٨٩'[c]);const dispatch=send;
 function button(label,action,pressed=false){const b=document.createElement('button');b.type='button';b.innerHTML=label;b.setAttribute('aria-pressed',String(pressed));b.onclick=()=>dispatch(action);return b}function put(id,node){document.getElementById(id).append(node)}function clear(id){document.getElementById(id).replaceChildren()}document.getElementById('submit').onclick=()=>dispatch({type:'submit'});document.getElementById('hint').onclick=()=>dispatch({type:'hint'});document.getElementById('reset').onclick=()=>dispatch({type:'reset'});function setStatus(message){document.getElementById('status').dataset.phase=E.result(state)?.won?'success':lastAction==='hint'?'hint':E.result(state)?'error':lastAction?'interact':'start';document.getElementById('status').textContent=message+(storageOK?'':' · تعذّر الحفظ المحلي')}
-const branches=[['س','ص'],['ع','ف'],['ف','ق'],['أ','ب'],['ب','ج'],['ج','أ']];function render(){drawFlow(state.gates);clear('clues');E.clues.forEach(([i,j,t])=>{const p=document.createElement('p');p.textContent=`${E.nodeNames[i]} + ${E.nodeNames[j]} = ${num(t)}`;put('clues',p)});clear('river-controls');
+let lastVolumes=[];const branches=[['س','ص'],['ع','ف'],['ف','ق'],['أ','ب'],['ب','ج'],['ج','أ']];function render(){drawFlow(state.gates);clear('clues');E.clues.forEach(([i,j,t])=>{const p=document.createElement('p');p.textContent=`${E.nodeNames[i]} + ${E.nodeNames[j]} = ${num(t)}`;put('clues',p)});clear('river-controls');
 const positions=[[300,40],[150,140],[450,140],[90,260],[300,260],[510,260],[90,400],[300,400],[510,400]];
 // Only show a volume once every upstream gate is known. Unset downstream
 // gates can be completed arbitrarily without changing that reading.
@@ -106,6 +106,8 @@ positions.forEach(([x,y],i)=>{
  node.style.top=y/5+'%';
  node.textContent=title+' '+amount;
  if(i>0 && volume!=null)node.dataset.volume=String(volume);
+ if(lastVolumes.length&&lastVolumes[i]!==volume&&volume!=null&&allowMotion())
+  node.animate([{outline:'3px solid #ad6316',scale:1.12},{outline:'0px solid transparent',scale:1}],{delay:i<3?0:i<6?85:165,duration:410,easing:'ease-out'});
  if(i<6){
    const value=state.gates[i];
    const ratio=document.createElement('small');
@@ -135,11 +137,15 @@ positions.forEach(([x,y],i)=>{
    });
  }
 });
-const editor=document.getElementById('gate-editor');editor.replaceChildren();
+lastVolumes=[64,...water];const editor=document.getElementById('gate-editor');editor.replaceChildren();
 const [a,b]=branches[activeGate];
 const incoming=activeGate===0?64:water[activeGate-1];
 const part=state.gates[activeGate];
-const amount=incoming!=null&&part?[num(incoming*part/4),num(incoming*(4-part)/4)]:['؟','؟'];const label=document.createElement('p');label.innerHTML=`<strong>مفترق ${E.labels[activeGate]}</strong> · ١ إلى ${a} (${amount[0]}) · ٢ إلى ${b} (${amount[1]})`;editor.append(label);
+const amount=incoming!=null&&part?[num(incoming*part/4),num(incoming*(4-part)/4)]:['؟','؟'];const label=document.createElement('p');label.innerHTML=`<strong>مفترق ${E.labels[activeGate]}</strong> · ١ إلى ${a} (${amount[0]}) · ٢ إلى ${b} (${amount[1]})`;const meter=document.createElement('output');
+meter.className='inflow-meter';meter.textContent=incoming==null?'؟':num(incoming);
+meter.setAttribute('aria-label','الوارد '+(incoming??'لم يحدد'));
+label.innerHTML='<strong>الوارد إلى '+E.labels[activeGate]+'</strong><br>١ · '+a+' '+amount[0]+'　 ٢ · '+b+' '+amount[1];
+editor.append(meter,label);
 const opts=document.createElement('div');opts.className='opts';for(let v=1;v<=3;v++){const option=button(`${num(v)} : ${num(4-v)}`,{type:'gate',index:activeGate,value:v},state.gates[activeGate]===v);option.setAttribute('aria-label',`حصة ${a} ${v} وحصة ${b} ${4-v}`);opts.append(option)}editor.append(opts);
 const r=E.result(state);
 document.getElementById('submit').disabled=!E.evaluate(state.gates)||!!r?.won;const failed='القرائن لا تتفق مع هذا التوزيع. حاول من جديد.';

@@ -40,3 +40,12 @@ main#puzzle .map{width:94%;align-self:center}
 .toll{position:absolute;z-index:4;transform:translate(-50%,-50%);pointer-events:none;color:#fff5cf;background:#143f3c;border:1px solid #ebd29a;border-radius:9px;font:700 14px/19px Tajawal,sans-serif;min-width:26px;direction:ltr;text-align:center}
 .toll.refund{background:#78431f}
 main#puzzle .meter{margin:0;font:700 14px/1.3 Tajawal,sans-serif}
+
+/* G5 R04 */
+
+.map .beam:not(.selected){filter:drop-shadow(1px 4px 2px #2c261e80) contrast(1.15)}
+.map .node{box-shadow:0 5px 4px #2f2e2280}
+.map .route-light{width:27px;height:32px;filter:drop-shadow(0 2px 2px #312218)}
+.map:after{content:'';position:absolute;inset:0;background:url(assets/g5/watercolor_mist_cloud.webp) right bottom/52% 38% no-repeat;opacity:.24;pointer-events:none;z-index:0}
+.map .toll{z-index:8}.map .toll.refund{color:#fff;background:#215544}
+

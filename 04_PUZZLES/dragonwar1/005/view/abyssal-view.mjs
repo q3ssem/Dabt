@@ -189,6 +189,8 @@ export function createAbyssalView({
     const consoleEl = document.createElement('section');
     consoleEl.className='ab-readout';
     reading=document.createElement('strong');
+    reading.className='ab-live-dial';
+    reading.innerHTML='<i aria-hidden="true"></i><b></b><small>تدفق</small>';
     pressure=document.createElement('span');
     minus=document.createElement('button');
     minus.type='button';
@@ -205,7 +207,13 @@ export function createAbyssalView({
     if (!built) build();
     if(snap.reset){cancel();select(0);}
     minus.disabled = snap.isSolved;
-    reading.textContent='التدفق الحالي ' + snap.rates.reduce((a,b)=>a+b,0);
+    const total=snap.rates.reduce((a,b)=>a+b,0);
+    const max=4*snap.maxRate;
+    reading.querySelector('b').textContent=String(total);
+    reading.style.setProperty('--bearing',(-110+220*total/max)+'deg');
+    reading.setAttribute('aria-label','مجموع التدفق الحالي '+total+' من '+max);
+    reading.dataset.total=String(total);
+    reading.dataset.limit=String(max);
     if (snap.tested || snap.reset || !lastAngles || lastAngles.some((angle,i)=>angle!==snap.wheelAngles[i])) {
       pressure.textContent=snap.isSolved?'ضغط متوازن':snap.tested?'ضغط غير متوازن':'لم يُختبر الضغط';
       pressure.dataset.result=snap.isSolved?'ok':snap.tested?'retry':'idle';
@@ -238,6 +246,10 @@ export function createAbyssalView({
         }
       }
       const flowing = snap.rates[i] > 0;
+      if(pr.el.dataset.rate!==String(snap.rates[i])){
+        pr.el.dataset.rate=String(snap.rates[i]);
+        pr.el.style.setProperty('--period',(3/Math.max(1,snap.rates[i]))+'s');
+      }
       if (pr.lastFlowing !== flowing) {
         for(const segment of pr.el.children)
           segment.src = assetBase+'/../g5/'+(flowing?'pipe_water_fill_segment':'pipe_straight')+'.webp';

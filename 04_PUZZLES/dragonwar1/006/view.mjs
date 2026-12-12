@@ -25,7 +25,13 @@ function follow(path){
    const from=E.nodes[priorPath.at(-1)];
    const map=$('nodes');
    traveller.getAnimations().forEach(a=>a.cancel());
-   traveller.animate([{translate:(from.x-at.x)*map.clientWidth/400+'px '+(from.y-at.y)*map.clientHeight/480+'px'},{translate:'0px 0px'}],{duration:320,easing:'ease-out'});
+   const dx=(from.x-at.x)*map.clientWidth/400,dy=(from.y-at.y)*map.clientHeight/480;
+   const reverse=path.length<priorPath.length;
+   if(Math.abs(path.length-priorPath.length)===1)traveller.animate([
+    {translate:dx+'px '+dy+'px',rotate:'0deg'},
+    {translate:dx*.53+'px '+(dy*.53+3)+'px',rotate:(reverse?-8:8)+'deg',offset:.47},
+    {translate:'0 0',rotate:(reverse?3:-3)+'deg',offset:.86},{translate:'0 0',rotate:'0deg'}
+   ],{duration:Math.min(480,210+Math.hypot(dx,dy)*1.65),easing:'ease-in-out'});
  }
  lamps.forEach((el,i)=>{
    const [a,b]=E.edges[i],other=here===a?b:a;

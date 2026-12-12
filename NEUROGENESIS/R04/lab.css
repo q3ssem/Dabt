@@ -56,3 +56,8 @@ body>header .muted{font-size:12px;line-height:1.5}
 #round[data-game=NG21] .token:focus-visible{outline:3px solid #173c60}
 #round[data-game=NG21] .action{min-height:50px}
 #round[data-game=NG21] .swarm+button{margin-top:8px}
+
+#round[data-game=NG21] .swarm{max-width:384px;background-color:#f7f1e315}
+#round[data-game=NG21] .token .ng-fly{width:88%;height:88%;position:absolute;inset:6%;object-fit:contain}
+#round[data-game=NG21] .token{touch-action:manipulation}
+#round[data-game=NG21] button.token.selected{outline-offset:1px}

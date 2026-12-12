@@ -80,3 +80,12 @@ main .actions{margin-top:8px}
 #samples button[aria-pressed=true]{color:#154f40!important;outline:3px solid #295b4c;background-color:#fae4b3}
 #move{appearance:none;height:48px}
 #move::-webkit-slider-thumb{appearance:none;width:28px;height:28px;background:#174c41;border:3px solid #fff5d7;border-radius:50%;box-shadow:0 1px 4px #66473388}
+
+/* G5 R04 */
+
+.grain-age{display:flex;justify-content:space-between;font-weight:bold;color:#6b4722;font-size:14px;padding-inline:4px}
+main .intro .hero{width:48%;max-width:200px}
+main .compare .sample{min-height:62px;overflow:hidden;box-shadow:inset 0 1px 4px #6b381b40}
+main .compare .ring{border-inline-end:1px solid #6c481f50}
+main .compare .ring b{width:14px}
+

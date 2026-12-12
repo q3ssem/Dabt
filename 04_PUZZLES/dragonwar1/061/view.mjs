@@ -102,6 +102,9 @@ export function createView({window,document,scope,signal,send,assetBase}) {
         cells.forEach(({button, marker}, index) => {
           button.disabled = state.solved || button.classList.contains('water');
           const solved = state.solved && state.cell === index;
+          const excluded=chosen&&level.anchors[state.lie]===index;
+          button.classList.toggle('excluded-landmark',excluded);
+          if(!state.solved&&marker.getAnimations().length)marker.getAnimations().forEach(a=>a.cancel());
           const dug = state.dug.includes(index);
           button.classList.toggle('old-dig',dug && state.cell!==index && !solved);
           marker.hidden = !solved && !dug;
@@ -110,7 +113,12 @@ export function createView({window,document,scope,signal,send,assetBase}) {
             marker.alt = '';
           } else {
             const src = art(solved ? 'treasure_chest_reward' : state.cell===index?'dig_pin_marker':'ink_x_stamp');
-            if (marker.getAttribute('src') !== src) marker.src = src;
+            if (marker.getAttribute('src') !== src) {
+              marker.src = src;
+              const doc=board.ownerDocument;
+              if((solved||state.cell===index)&&!doc.hidden&&!doc.defaultView.matchMedia('(prefers-reduced-motion: reduce)').matches&&doc.documentElement.dataset.motion!=='reduce')
+                marker.animate(solved?[{scale:.42,opacity:0,translate:'0 12px'},{scale:1.15,opacity:1,translate:'0 -5px',offset:.72},{scale:1,translate:'0 0'}]:[{translate:'0 -12px',opacity:.25},{translate:'0 0',opacity:1}],{duration:solved?530:210,easing:'ease-out'});
+            }
             marker.alt = solved ? 'الكنز' : 'موقع حفر';
           }
         });

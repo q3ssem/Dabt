@@ -39,3 +39,12 @@ main#app{position:relative;padding:18px 14px 12px;overflow:auto;height:878px}
 #earlier:disabled{opacity:.5}
 .caption{font-weight:bold;color:#614326}
 main #status{background:#eee5d1 url(assets/g5/archaeology_loupe.webp) right 8px center/32px 32px no-repeat;padding:8px 50px 8px 8px;min-height:48px;border-radius:12px;margin:0}
+
+/* G5 R04 */
+
+#strata .cut{width:clamp(16px,4vw,20px);background-size:100% auto;box-shadow:0 0 2px #42291680}
+#strata .rock{border-block-width:0;background-position:center;background-size:cover}
+#strata .cut span{border-radius:6px;font-weight:bold}
+#strata .examined{outline:3px solid #145d52;outline-offset:-2px;filter:contrast(1.08)}
+#timeline button{border:2px solid #80562d;border-radius:7px}
+

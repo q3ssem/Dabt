@@ -44,7 +44,7 @@ const seals=['أ','ب','ج'];
 function stateText(s,bits){return Array.from({length:bits},(_,i)=>seals[i]+': '+(((s>>i)&1)?'نجمة':'هلال')).join(' · ')}
 function clueText(mask,bits){const letters=seals.slice(0,bits).filter((_,i)=>mask&(1<<i));return letters.length===1?'افحص الختم '+letters[0]:'هل الختمان '+letters.join(' و')+' مختلفان؟'}
 function clueResult(mask,y){return (mask&(mask-1))===0?(y?'نجمة':'هلال'):(y?'مختلفان':'متطابقان')}
-function coords(i){return {left:(i%3+.5)*100/3,top:(Math.floor(i/3)+.5)*100/3}}
+function coords(i){return {left:21+i%3*29,top:21+Math.floor(i/3)*29}}
 function locate(node,i){const p=coords(i);node.style.left=p.left+'%';node.style.top=p.top+'%'}
 function swarmBoard(v,interactive=false){const b=add('div','','swarm'),nodes=[];for(let i=0;i<9;i++){let n;if(interactive){n=btn(b,hasArt('NG21')?'':'◆',()=>act('choose',{index:i}),'token'+(v.selected.includes(i)?' selected':''),false,'cell-'+i);fly(n,v.selected.includes(i)?'selection':null);n.setAttribute('aria-label','فراشة '+ar(i+1));n.setAttribute('aria-pressed',String(v.selected.includes(i)))}else {n=el('div',hasArt('NG21')?'':v.marked.includes(i)?'★':'◆','token'+(v.marked.includes(i)?' marked':''));fly(n,v.phase==='study'&&v.marked.includes(i)?'study-marker':null);
  if(v.phase==='study'&&v.marked.includes(i)){
@@ -62,8 +62,8 @@ async function moveSwarm(v){
   const horizontal=Math.floor(a/3)===Math.floor(c/3),width=b.clientWidth,height=b.clientHeight;
   const dx=(w.left-u.left)*width/100,dy=(w.top-u.top)*height/100;
   // A pair passes with a full wing span of clearance at the midpoint.
-  const arc=Math.min(width,height)*.112;
-  const animate=(node,x,y,sign)=>node.animate(swarmTrajectory(x,y,arc,horizontal,sign),{duration,easing:'cubic-bezier(.32,.15,.68,.85)',fill:'forwards'});
+  const arc=Math.min(width,height)*.107;
+  const animate=(node,x,y,sign)=>node.animate(swarmTrajectory(x,y,arc,horizontal,sign),{duration,easing:'cubic-bezier(.36,0,.64,1)',fill:'forwards'});
   const aa=animate(p,dx,dy,1),bb=animate(q,-dx,-dy,-1);activeAnimations=[aa,bb];
   try{await Promise.all([aa.finished,bb.finished])}catch{return}
   if(ticket!==epoch)return;

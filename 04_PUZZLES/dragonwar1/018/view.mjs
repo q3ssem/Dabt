@@ -4,6 +4,8 @@ export function createView({window, document, scope, send, assetBase, signal}) {
 const model = window.Engine;
 const E = model.rules;
 const id=x=>document.getElementById(x);
+const age=document.createElement('div');age.className='grain-age';
+age.innerHTML='<span>الأقدم</span><span>الأحدث</span>';id('log').before(age);
 const slider=id('move'), log=id('log'), plot=id('sample-plot'), live=id('status');
 const btns=[...document.querySelectorAll('[data-sample]')];
 const digits=v=>String(v).replace(/[0-9]/g,x=>'٠١٢٣٤٥٦٧٨٩'[Number(x)]);
@@ -32,6 +34,11 @@ function paint(){
   id('hint').disabled=locked;
   if(paintedSample!==st.sample){
     tracks(plot,E.samples[st.sample]);
+    const doc=plot.ownerDocument;
+    if(paintedSample!=null&&!doc.hidden&&!doc.defaultView.matchMedia('(prefers-reduced-motion: reduce)').matches&&doc.documentElement.dataset.motion!=='reduce'){
+      plot.getAnimations().forEach(a=>a.cancel());
+      plot.animate([{translate:(st.sample?'-17px':'17px')+' 0',opacity:.4},{translate:'0 0',opacity:1}],{duration:300,easing:'ease-out'});
+    }
     paintedSample=st.sample;
   }
   if(paintedTrunkPosition!==pos){

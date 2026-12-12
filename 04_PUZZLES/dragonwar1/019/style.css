@@ -45,3 +45,12 @@ main .intro{margin:2px 0}
 .channel .root-touch[data-action="move:w"]{background:transparent;color:transparent;text-shadow:none;border-radius:50%}
 .channel .traveller{width:44px;height:55px;transform:translate(-50%,-60%);z-index:6;background:url('assets/g5/glowing_sap_seed.webp') center bottom/72% auto no-repeat}
 .legend{font-size:14px;text-align:center;color:#174c42;line-height:1.5}
+
+/* G5 R04 */
+
+.roots .root-band .rootart{height:96%;filter:drop-shadow(0 3px 2px #163d39a6);pointer-events:none}
+.root-band .rootart:first-child{object-fit:fill;width:100%}
+.roots .bank.bottom:before{content:'ضفة البداية';z-index:2;color:#fffbe4;position:absolute;left:8px;bottom:6px;padding:2px 7px;background:#234735dc;border-radius:8px;font-weight:bold;pointer-events:none}
+.roots .traveller{height:60px;width:47px;filter:drop-shadow(0 2px 1px #2b211a66);pointer-events:none}
+.roots .root-touch.safe:not([data-action="move:w"]){background:#513a20b0;color:#fff7dc;box-shadow:inset 0 0 0 2px #efd393}
+
