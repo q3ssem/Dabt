@@ -20,3 +20,22 @@ header h1 { font-size: 25px; }
 
 /* ASTRA R04: material contacts, never gaps between layers. */
 .rock{box-shadow:inset 0 -1px #65564499}.strata{isolation:isolate}.rock span{background:#faf0d8de;padding:1px 5px;border-radius:4px}.cut span{font-size:14px}
+
+main#app{position:relative;padding:18px 14px 12px;overflow:auto;height:878px}
+#strata{height:256px;border:1px solid #906d40}
+#strata>*{pointer-events:none}
+#strata .fracture{width:28px;background: url(assets/g5/crystal_fault_fissure_crack.webp) center/100% 100% no-repeat;box-shadow:none;border:none}
+#strata .examined{outline:3px solid #12605b;outline-offset:-2px;filter:brightness(1.14)}
+#strata .examined span{background:#134d4b;color:white;z-index:4}
+#strata .examined span::before{content:'';position:absolute;right:96%;width:30px;height:32px;top:-7px;background:url(assets/g5/brass_dating_pin.webp) center/contain no-repeat;pointer-events:none}
+#timeline,#bank{gap:6px}
+#timeline .slot{height:48px;font-weight:700}
+#timeline button.slot{background:#efe2c2;border:1px solid #9c7545;color:#463120}
+#timeline.receiving{outline:3px solid #236259;border-radius:8px}
+#bank .event{height:54px;touch-action:none}
+#bank .event img{pointer-events:none}
+.floating-card{position:absolute;z-index:10;transform:translate(-50%,-110%);pointer-events:none;width:84px;height:60px;display:grid;place-items:center;font-weight:700;background:url(assets/g5/geological_event_plaque.webp) center/100% 100% no-repeat;color:#352716;text-shadow:0 0 3px white}
+#earlier{min-height:48px;background:#194f4b;color:#fff9df;border-radius:12px;font:700 16px Tajawal,sans-serif}
+#earlier:disabled{opacity:.5}
+.caption{font-weight:bold;color:#614326}
+main #status{background:#eee5d1 url(assets/g5/archaeology_loupe.webp) right 8px center/32px 32px no-repeat;padding:8px 50px 8px 8px;min-height:48px;border-radius:12px;margin:0}
