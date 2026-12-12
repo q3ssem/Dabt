@@ -4,13 +4,16 @@
     <div class="heading"><p class="eyebrow">مختبر العقل ٦ <span>·</span> تجربة ٠١</p><h1>شجرة الأسماء</h1><p>لكل حلقة أثر.</p></div>
     <div class="hero" aria-hidden="true"></div>
   </header>
-  <div class="lead"><strong>طابق عينتي الخشب مع الجذع.</strong><br>حرّك الإطار فوق الحلقات حتى يطابق ترتيب العينة، من اليمين إلى اليسار.</div>
+  <div class="lead"><strong>طابق عينتي الخشب مع الجذع.</strong><br>اقرأ من اليمين إلى اليسار. حرّك الإطار حتى يتطابق الصفّان.</div>
   <section class="board" aria-label="طاولة المطابقة">
     <div class="rowtitle"><h2>سجلّ الجذع</h2><span id="range-text" class="tag"></span></div>
     <div id="trunk-location" class="trunk-location" aria-label="موضع نطاق العينة على الجذع"></div><div id="log" class="tracks" role="img"></div>
     <div class="rowtitle sampler"><h2>عيّنة الخشب</h2><div id="samples" class="tabs" aria-label="العينات"><button data-sample="0" type="button">أ</button><button data-sample="1" type="button">ب</button></div></div>
-    <div id="sample-plot" class="tracks sample" role="img"></div>
-    <div class="move"><button id="earlier" type="button" aria-label="حلقة أسبق">›</button><input id="move" type="range" min="0" max="15" step="1" value="0" aria-label="تحريك إطار الحلقات"><button id="later" type="button" aria-label="حلقة أحدث">‹</button></div>
+    <div class="compare">
+      <span>العينة</span><div id="sample-plot" class="tracks sample" role="img"></div>
+      <span>الإطار</span><div id="observed" class="tracks sample" role="img"></div>
+    </div>
+    <div class="move"><button id="earlier" type="button" aria-label="حلقة أسبق">أسبق</button><input id="move" type="range" min="0" max="15" step="1" value="0" aria-label="تحريك إطار الحلقات"><button id="later" type="button" aria-label="حلقة أحدث">أحدث</button></div>
     <div class="actions"><button id="check" class="check" type="button">ثبّت المطابقة</button><button id="hint" class="outline" type="button">تلميح</button></div>
   </section>
   <p id="status" class="status" role="status" aria-live="polite"></p>

@@ -53,3 +53,30 @@ footer { margin-top: auto; flex-shrink: 0; }
 
 /* Compact viewport touch compensation; keep board geometry unchanged. */
 .tabs button,.move button{min-width:var(--runtime-touch,44px);min-height:var(--runtime-touch,44px)}.move input{min-height:var(--runtime-touch,44px)}.actions button{min-height:max(48px,var(--runtime-touch,44px))}footer button{min-height:var(--runtime-touch,44px)}.page{overflow-y:auto;overflow-x:hidden}
+
+main.page{height:876px;padding:12px 16px 10px;gap:5px}
+main .board{padding:8px 11px}
+main .trunk-location{margin:1px 0 3px}
+main .trunk-location svg{width:125px;height:91px}
+main .trunk-location p{font-size:14px}
+#log{position:relative;padding:5px 0;height:92px;min-height:92px}
+#log .ring{border:none}
+#log::after{content:"";position:absolute;pointer-events:none;inset-block:0;width:var(--frame);right:var(--position);box-sizing:border-box;border:3px solid #15483c;border-radius:9px;transition:right 180ms ease-out}
+#log.still::after{transition:none}
+@media(prefers-reduced-motion:reduce){#log::after{transition:none}}
+main .sampler{margin:5px 0;min-height:48px;background:url(assets/g5/olive_branch_frame.webp) 53% center/53px auto no-repeat}
+#samples button{height:48px;min-width:52px;border-radius:50%;background:#f5e5bc url(assets/g5/brass_medallion_slot.webp) center/100% 100% no-repeat;color:#47361c}
+#samples button[aria-pressed=true]{background-color:#164e42;color:white}
+.compare{display:grid;grid-template-columns:63px 1fr;gap:3px;align-items:center;text-align:center;font-weight:bold;font-size:14px}
+.compare .tracks{width:100%;min-height:58px;height:58px;max-width:none;padding:3px 4px;align-items:stretch}
+.compare .ring{border-inline-end:1px solid #99683544}
+.compare .ring b,#log .ring b{width:10px;margin:0;height:calc(6px + var(--val)*11px)}
+.compare #observed b{background:#774628}
+main .move{margin:7px 0;direction:rtl}
+main .move input{width:100%;min-width:0;min-height:48px;accent-color:#135847;background:url(assets/g5/sliding_wood_core_rails.webp) center/100% 14px no-repeat;direction:rtl}
+main .move button,main .actions button{min-width:66px;min-height:48px;font:700 16px Tajawal,sans-serif}
+main .actions{margin-top:8px}
+#earlier,#later,#check,#samples button{min-height:50px!important;min-width:54px!important}
+#samples button[aria-pressed=true]{color:#154f40!important;outline:3px solid #295b4c;background-color:#fae4b3}
+#move{appearance:none;height:48px}
+#move::-webkit-slider-thumb{appearance:none;width:28px;height:28px;background:#174c41;border:3px solid #fff5d7;border-radius:50%;box-shadow:0 1px 4px #66473388}
