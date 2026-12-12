@@ -27,3 +27,4 @@ main>.tools .progress,main>.actions .meta{font-size:13px;flex:0 0 auto;min-width
 .shift-controls > div { grid-template-columns: minmax(0, 1fr) 48px 48px; }
 .shift-controls button { --runtime-touch: 48px; }
 :host-context(html[data-motion=reduce]) .tile.changed { animation: none; }
+.coast{overflow:hidden;touch-action:none}.goal[data-lane=free]{color:#164e43;background:#dce9d8;border-radius:9px}.goal[data-lane=used]{text-decoration:line-through;color:#6a5946}.shift-controls>div{direction:ltr;background:#f4e9d5;border-radius:9px;gap:5px}.shift-controls>div span{direction:rtl;line-height:1.15}.shift-controls>div span:before{content:'';display:block;height:20px;background:center/contain no-repeat url(assets/g5/brass_row_slide_lever.webp)}.shift-controls>div[data-axis=c] span:before{background-image:url(assets/g5/brass_col_slide_lever.webp)}.shift-controls button{height:48px;color:#194d44}.shift-controls>div:has(button:disabled){opacity:.62}

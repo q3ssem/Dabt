@@ -3,7 +3,19 @@ export function createView({window,document,scope,initialState,send,tone,D8Audio
 const E=window.Engine,$=id=>document.getElementById(id),root=$('board'),key='mindlab/D8_R01/'+document.title,ar=n=>String(n).replace(/[0-9]/g,x=>'٠١٢٣٤٥٦٧٨٩'[+x]);
 let s=initialState;function sound(win=false){tone(win?'success':'tap')}
 function say(msg,kind='normal'){ $('status').textContent=msg;$('status').dataset.kind=kind; const guide=$('guide'),src=assetURL('assets/'+prefix+({error:'concerned',hint:'thinking',success:'success'}[kind]||'welcome')+'.png');if(guide.getAttribute('src')!==src)guide.src=src;}
-function update(res,a={type:'restore'}){s=res.state;render();if(res.error)say(res.error,'error');else if(won())say(success,'success');else if(a.type==='hint')say(hint(),'hint');else if(full())say(failure,'error');else say(opening);}
+function update(res,a={type:'restore'}){const advanced=res.state.moves.length===s.moves.length+1;
+ s=res.state;render();
+ for(const tile of cells)for(const effect of tile.getAnimations())effect.cancel();
+ const move=s.moves.at(-1);
+ if(advanced&&move&&!root.ownerDocument.defaultView.matchMedia('(prefers-reduced-motion: reduce)').matches&&root.ownerDocument.documentElement.dataset.motion!=='reduce'){
+  const horizontal=move.line[0]==='r',n=Number(move.line[1]);
+  const lane=cells.filter((_,i)=>(horizontal?Math.floor(i/4):i%4)===n);
+  const delta=-move.sign*(horizontal?lane[1].offsetLeft-lane[0].offsetLeft:lane[1].offsetTop-lane[0].offsetTop);
+  const offset=d=>horizontal?d+'px 0':'0 '+d+'px';
+  lane.forEach((el,i)=>el.animate(i===(move.sign>0?0:3)?
+   [{translate:offset(-3*delta)},{translate:offset(-3.5*delta),opacity:0,offset:.38},{translate:offset(delta*.5),opacity:0,offset:.39},{translate:offset(0),opacity:1}]:
+   [{translate:offset(delta)},{translate:offset(0)}],{duration:320,easing:'ease-out'}));
+ }if(res.error)say(res.error,'error');else if(won())say(success,'success');else if(a.type==='hint')say(hint(),'hint');else if(full())say(failure,'error');else say(opening);}
 const dispatch=send;
 for(const a of ['undo','hint','reset'])$(a).addEventListener('click',()=>dispatch({type:a}));
 const prefix='leader_',won=()=>E.win(s.moves),full=()=>s.moves.length===5,opening='اسحب داخل الساحل أفقيًا أو عموديًا لتحريك مسار متاح.',success='عاد قلب أثران إلى صورته القديمة.',failure='اكتملت الحركات لكن السجل لا يطابق كل القرائن. تراجع وجرّب ترتيبًا آخر.';
@@ -18,7 +30,7 @@ for (const line of E.LINES) {
   const row = document.createElement('div');
   const title = document.createElement('span');
   title.textContent = (line[0] === 'r' ? 'صف ' : 'عمود ') + ar(Number(line[1]) + 1);
-  row.append(title);
+  row.dataset.axis=line[0];row.append(title);
   for (const sign of [-1, 1]) {
     const control = document.createElement('button');
     control.type = 'button';
@@ -34,7 +46,14 @@ for (const line of E.LINES) {
 }
 root.closest('.coastwrap').after(shiftControls);
 let lastMoveLog=null;
-function render(){let b=E.board(s.moves);shiftButtons.forEach(control => {control.disabled = won() || s.moves.some(move => move.line === control.dataset.line);});cells.forEach((el,i)=>{const klass='tile '+(b[i]?'land':'sea');if(el.className!==klass){el.className=klass+' changed';scope.timeout(()=>el.classList.remove('changed'),220)}el.setAttribute('aria-label',b[i]?'يابسة':'ماء')});$('progress').textContent=ar(s.moves.length)+' / ٥';const moveLog=JSON.stringify(s.moves);if(lastMoveLog!==moveLog){lastMoveLog=moveLog;$('log').replaceChildren(...s.moves.map(m=>{let el=document.createElement('span');el.textContent=(m.line[0]==='r'?'صف ':'عمود ')+ar(+m.line[1]+1)+' '+(m.line[0]==='r'?(m.sign>0?'→':'←'):(m.sign>0?'↓':'↑'));return el}));}$('undo').disabled=won()||!s.moves.length;$('hint').disabled=won();}
+function render(){
+ for(const [id,axis] of [['rowlabels','r'],['colgoals','c']]){
+  [...$(id).children].forEach((goal,i)=>{
+   const line=axis+i;
+   goal.dataset.lane=!E.LINES.includes(line)?'fixed':s.moves.some(m=>m.line===line)?'used':'free';
+  });
+ }
+ let b=E.board(s.moves);shiftButtons.forEach(control => {control.disabled = won() || s.moves.some(move => move.line === control.dataset.line);});cells.forEach((el,i)=>{const klass='tile '+(b[i]?'land':'sea');if(el.className!==klass){el.className=klass+' changed';scope.timeout(()=>el.classList.remove('changed'),220)}el.setAttribute('aria-label',b[i]?'يابسة':'ماء')});$('progress').textContent=ar(s.moves.length)+' / ٥';const moveLog=JSON.stringify(s.moves);if(lastMoveLog!==moveLog){lastMoveLog=moveLog;$('log').replaceChildren(...s.moves.map(m=>{let el=document.createElement('span');el.textContent=(m.line[0]==='r'?'صف ':'عمود ')+ar(+m.line[1]+1)+' '+(m.line[0]==='r'?(m.sign>0?'→':'←'):(m.sign>0?'↓':'↑'));return el}));}$('undo').disabled=won()||!s.moves.length;$('hint').disabled=won();}
 let gesture=null;root.addEventListener('pointerdown',ev=>{if(won()||!ev.isPrimary)return;const el=ev.target.closest('[data-tile]');if(!el)return;gesture={id:ev.pointerId,x:ev.clientX,y:ev.clientY,i:+el.dataset.tile};root.setPointerCapture(ev.pointerId)});root.addEventListener('pointercancel',()=>gesture=null);root.addEventListener('lostpointercapture',()=>gesture=null);root.addEventListener('pointerup',ev=>{if(!gesture||gesture.id!==ev.pointerId)return;let g=gesture;gesture=null;let dx=ev.clientX-g.x,dy=ev.clientY-g.y;if(Math.max(Math.abs(dx),Math.abs(dy))<24)return;let h=Math.abs(dx)>Math.abs(dy);dispatch({type:'shift',line:h?'r'+Math.floor(g.i/4):'c'+g.i%4,sign:Math.sign(h?dx:dy)})});
 render();say(won()?success:full()?failure:opening,won()?'success':full()?'error':'normal');
 window.MindlabSound={muted:true};
@@ -62,6 +81,6 @@ const image=document.createElement('img');image.src=assetBase+'assets/coastal-li
 }
 });
 
-return {setState:(v,a,error)=>update({state:v,error},a),getState:()=>s,dispose(){}};
+return {setState:(v,a,error)=>update({state:v,error},a),getState:()=>s,dispose(){for(const effect of root.getAnimations({subtree:true}))effect.cancel()}};
 
 }
