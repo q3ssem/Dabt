@@ -20,7 +20,9 @@ function setup(){document.querySelector('#guide').textContent='نهى · طاب�
  for(const [index,im] of [...refs.turn.children].entries()){
    const [y,x]=positions[index];
    const aligned=l.target.some(([r,c])=>r===y && c===x);
+   const newlyAligned=aligned&&!im.classList.contains('aligned-star');
    im.classList.toggle('aligned-star',aligned);
+   if(newlyAligned&&im.dataset.ready&&allowMotion())im.animate([{filter:'brightness(1.8)',scale:'1.16'},{filter:'brightness(1)',scale:'1'}],{duration:235});im.dataset.ready='1';
    im.alt=aligned?'نجمة متطابقة':'نجمة ذهبية';
  }
  for(const btn of play.querySelectorAll('[data-step]'))btn.disabled=count===l.points.length;

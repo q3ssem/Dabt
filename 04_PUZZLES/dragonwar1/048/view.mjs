@@ -9,8 +9,10 @@ function setup(){document.querySelector('#guide').textContent='ورد · اتب�
 
  const prop=(e,k,v)=>{if(e[k]!==v)e[k]=v};const attr=(e,k,v)=>{if(e.getAttribute(k)!==v)e.setAttribute(k,v)};let refs,current;
  function render(l,s,send){current=s;if(!refs){mount(l,s,send);refs=[...document.querySelectorAll('[data-cell]')]};refs.forEach((b,i)=>{const m=ports(l,s,i);let base=0,turns=0;for(const candidate of [3,5,7]){let x=candidate;for(let j=0;j<4;j++){if(x===m){base=candidate;turns=j}x=((x<<1)&15)|(x>>3)}}b.dataset.ports=String(m);
-   b.classList.toggle('neighbor',[0,1,2,3].some(d=>destination(l,s.p,d)===i&&(ports(l,s,s.p)&(1<<d))&&(m&(1<<((d+2)%4)))));
    b.setAttribute('aria-label','غرفة '+(i+1)+(l.rot[i]?' دوارة':'')+(s.p===i?'، موقعك':'')+(l.goal===i?'، الخروج':'')+'، فتحاتها '+['شمال','شرق','جنوب','غرب'].filter((_,k)=>m&(1<<k)).join('، '));
+   const direction=[0,1,2,3].find(d=>destination(l,s.p,d)===i&&(ports(l,s,s.p)&(1<<d))&&(m&(1<<((d+2)%4))));
+   b.classList.toggle('neighbor',direction!==undefined);
+   b.style.setProperty('--entry',(direction??0)*90+'deg');
    const tile=b.querySelector('.room-art');prop(tile.style,'backgroundPosition',({3:'50% 0%',5:'0% 0%',7:'100% 0%'})[base]);prop(tile.style,'transform',`rotate(${turns*90}deg)`);b.classList.toggle('current',s.p===i);prop(b,'disabled',s.p===l.goal);prop(b.querySelector('.traveler').style,'display',s.p===i?'':'none')});document.querySelector('.counter').style.setProperty('--turn',90*s.t+'deg');prop(document.querySelector('.counter'),'textContent',`الحركات المتبقية: ${l.limit-s.t} · طور الغرف: ${s.t%4+1} من 4`)}
   const model=window.Engine;
   const play=document.getElementById('play');

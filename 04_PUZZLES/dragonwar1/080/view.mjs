@@ -25,7 +25,8 @@ const arrows=['↑','→','↓','←'];const ar=['١','٢','٣','٤','٥'];funct
   const prop=(e,k,v)=>{if(e[k]!==v)e[k]=v};const attr=(e,k,v)=>{if(e.getAttribute(k)!==v)e.setAttribute(k,v)};
   let refs,travelEffect=null,priorAttempts=0;
   const doc=root.ownerDocument,win=doc.defaultView;
-  const stopTravel=()=>{travelEffect?.cancel();travelEffect=null;if(refs)refs.traveller.hidden=true};
+  const arrivals=[];
+  const stopTravel=()=>{for(const a of arrivals.splice(0))a.cancel();travelEffect?.cancel();travelEffect=null;if(refs)refs.traveller.hidden=true};
   const allowMotion=()=>!doc.hidden&&!win.matchMedia('(prefers-reduced-motion: reduce)').matches&&doc.documentElement.dataset.motion!=='reduce';
   scope.listen(doc,'visibilitychange',()=>{if(doc.hidden)stopTravel()});
   return {
@@ -50,7 +51,14 @@ const arrows=['↑','→','↓','←'];const ar=['١','٢','٣','٤','٥'];funct
   wheel.animate([{rotate:'-90deg',scale:.84},{rotate:'0deg',scale:1}],{duration:260,easing:'ease-out'});
  }
  const text=ar[g[0]]+' '+arrows[(state.groups[g[0]]+g[1])%4];prop(b.querySelector('span'),'textContent',text);attr(b,'aria-label','بوابة '+text+(b.querySelector('.checkpoint')?'، محطة '+b.querySelector('.checkpoint').textContent:''));attr(b.querySelector('img'),'src',assetBase+'assets/g5/'+(visited.has(key)?'coral_gate_open':'coral_gate_closed')+'.webp')}});attr(refs.line,'points',last.map(([r,c])=>[(c+.5)*10,(r+.5)*10].join(',')).join(' '));prop(refs.svg.style,'display',last.length>1?'':'none');
-      if(action.type==='launch'&&state.attempts>priorAttempts&&last.length>1&&allowMotion()&&typeof refs.traveller.animate==='function'){const motion=coralTravel(last,active.cols,active.rows);refs.traveller.hidden=false;const effect=refs.traveller.animate(motion.frames,{duration:motion.duration,easing:'linear'});travelEffect=effect;effect.finished.then(()=>{if(travelEffect===effect)stopTravel()}).catch(()=>{});}priorAttempts=state.attempts;prop(refs.small,'textContent',`المحاولات المتبقية: ${(active.maxAttempts??3)-state.attempts} • المحطات: ١ ← ٢ ← ٣`);
+      if(action.type==='launch'&&state.attempts>priorAttempts&&last.length>1&&allowMotion()&&typeof refs.traveller.animate==='function'){const motion=coralTravel(last,active.cols,active.rows);refs.traveller.hidden=false;
+        for(const cell of refs.cells){
+          const badge=cell.querySelector('.checkpoint');
+          if(!badge)continue;
+          const step=last.findIndex(pos=>pos.join(',')===cell.dataset.cell);
+          if(step>=0)arrivals.push(badge.animate([{scale:1},{scale:1.35,filter:'brightness(1.45)'},{scale:1}],{delay:Math.max(0,motion.duration*step/(last.length-1)-110),duration:220}));
+        }
+        const effect=refs.traveller.animate(motion.frames,{duration:motion.duration,easing:'linear'});travelEffect=effect;effect.finished.then(()=>{if(travelEffect===effect)stopTravel()}).catch(()=>{});}priorAttempts=state.attempts;prop(refs.small,'textContent',`المحاولات المتبقية: ${(active.maxAttempts??3)-state.attempts} • المحطات: ١ ← ٢ ← ٣`);
       attr(refs.portrait,'src',assetBase+'assets/'+level.character+'_'+pose+'.png');refs.board.querySelectorAll('button').forEach(b=>prop(b,'disabled',won||state.attempts>=(active.maxAttempts??3)));prop(refs.status,'textContent',won?'أحسنت!':note||state.feedback||'تأمل القرائن قبل الاختيار.');root.dataset.state=won?'success':state.kind;refs.status.dataset.phase=won?'success':hint?'hint':error||state.kind==='error'?'error':'interact';
     },
     dispose(){stopTravel();for(const animation of root.getAnimations({subtree:true}))animation.cancel();root.replaceChildren();}

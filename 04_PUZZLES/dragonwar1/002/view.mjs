@@ -12,9 +12,10 @@ function update(res,a={type:'restore'}){const advanced=res.state.moves.length===
   const lane=cells.filter((_,i)=>(horizontal?Math.floor(i/4):i%4)===n);
   const delta=-move.sign*(horizontal?lane[1].offsetLeft-lane[0].offsetLeft:lane[1].offsetTop-lane[0].offsetTop);
   const offset=d=>horizontal?d+'px 0':'0 '+d+'px';
+  lane.forEach(el=>el.getAnimations().forEach(a=>a.cancel()));
   lane.forEach((el,i)=>el.animate(i===(move.sign>0?0:3)?
    [{translate:offset(-3*delta)},{translate:offset(-3.5*delta),opacity:0,offset:.38},{translate:offset(delta*.5),opacity:0,offset:.39},{translate:offset(0),opacity:1}]:
-   [{translate:offset(delta)},{translate:offset(0)}],{duration:320,easing:'ease-out'}));
+   [{translate:offset(delta)},{translate:offset(-delta*.025),offset:.86},{translate:offset(0)}],{duration:355,easing:'cubic-bezier(.32,.08,.28,1)'}));
  }if(res.error)say(res.error,'error');else if(won())say(success,'success');else if(a.type==='hint')say(hint(),'hint');else if(full())say(failure,'error');else say(opening);}
 const dispatch=send;
 for(const a of ['undo','hint','reset'])$(a).addEventListener('click',()=>dispatch({type:a}));

@@ -16,7 +16,12 @@ export function render(root,l,s,ui){
   const doors=[...root.querySelectorAll('[data-door]')].map(b=>{const image=b.querySelector('img'),key=b.ownerDocument.createElement('img');key.className='key-marker';key.src=asset('key.png');key.alt='اختيارك';key.style.display='none';b.append(key);return {b,image,key}});
   r={doors,statues:[...root.querySelectorAll('[data-truth]')],hint:root.querySelector('[data-action=hint]'),sound:root.querySelector('[data-action=sound]'),seal:root.querySelector('.seal'),feedback:root.querySelector('.feedback')};mounts.set(root,r)
  }
- r.doors.forEach(({b,image,key},i)=>{const active=s.door===i;attr(b,'aria-pressed',String(active));prop(b,'disabled',s.solved);attr(image,'src',asset(s.solved&&active?'door_open.webp':'door_closed.webp'));prop(key.style,'display',active&&!s.solved?'':'none')});
+ r.doors.forEach(({b,image,key},i)=>{const active=s.door===i,doc=b.ownerDocument;
+ if(active&&b.getAttribute('aria-pressed')==='false'&&!s.solved&&!doc.hidden&&doc.documentElement.dataset.motion!=='reduce'&&!doc.defaultView.matchMedia('(prefers-reduced-motion:reduce)').matches){
+   key.getAnimations().forEach(a=>a.cancel());
+   key.animate([{translate:'0 -10px',opacity:.3},{translate:'0 1px',offset:.78},{translate:'0 0',opacity:1}],{duration:220});
+ }
+ attr(b,'aria-pressed',String(active));prop(b,'disabled',s.solved);attr(image,'src',asset(s.solved&&active?'door_open.webp':'door_closed.webp'));prop(key.style,'display',active&&!s.solved?'':'none')});
  r.statues.forEach((b,i)=>{const v=s.truth[i];const doc=b.ownerDocument,stamp=b.querySelector('small');if(b.dataset.value!==String(v)&&!doc.defaultView.matchMedia('(prefers-reduced-motion: reduce)').matches&&doc.documentElement.dataset.motion!=='reduce'){for(const fx of stamp.getAnimations())fx.cancel();stamp.animate([{scale:1.15,opacity:0.5},{scale:1}],{duration:210})}attr(b,'data-value',String(v));attr(b,'aria-label',`التمثال ${ar(i+1)}، ${statement(l.claims[i])}، ${['غير محدد','صادق','كاذب'][v]}`);txt(b.querySelector('small'),['؟','صادق','كاذب'][v]);prop(b,'disabled',s.solved)});
  prop(r.hint,'disabled',s.solved);attr(r.sound,'aria-pressed',String(ui.sound));txt(r.sound,ui.sound?'صوت':'صامت');prop(r.seal.style,'display',s.solved?'none':'');attr(r.feedback,'data-status',ui.status);txt(r.feedback,ui.message)
 }

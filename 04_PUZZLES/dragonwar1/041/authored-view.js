@@ -19,7 +19,17 @@ export function render(board,L,s,ui){
   r={stats:[...board.querySelectorAll('.stats span')],moving:board.querySelector('.balance-moving'),slots,pieces:[...board.querySelectorAll('[data-piece]')]};mounts.set(board,r);
  }
  txt(r.stats[0],'يمين: '+s.right);txt(r.stats[2],'يسار: '+s.left);
- prop(r.moving.style,'transform',`rotate(${Math.max(-7,Math.min(7,(s.right-s.left)*.25))}deg)`);
- r.slots.forEach(({b,image,text,p})=>{const i=s.placement.indexOf(p),empty=L.clues.some(c=>c.type==='empty'&&c.p===p);prop(b,'disabled',empty||s.solved);attr(b,'aria-label',`${p<0?'يسار':'يمين'} ${Math.abs(p)}${i>=0?' '+L.labels[i]:''}`);if(i>=0)attr(image,'src',asset(L.pieces[i]+'.png'));prop(image.style,'display',i<0?'none':'');txt(text,i>=0?L.weights[i]+'×'+Math.abs(p)+'='+Math.abs(p)*L.weights[i]:empty?'فارغ':'—');b.classList.toggle('occupied',i>=0);b.classList.toggle('available',ui.selected!==null&&!empty&&!s.solved)});
+ const doc=board.ownerDocument;
+ const settle=!doc.hidden&&doc.documentElement.dataset.motion!=='reduce'&&!doc.defaultView.matchMedia('(prefers-reduced-motion:reduce)').matches;
+ const tilt=Math.max(-7,Math.min(7,(s.right-s.left)*.25));
+ r.moving.style.transition=settle?'transform '+(330+Math.abs(tilt)*14)+'ms cubic-bezier(.35,.14,.37,1.14)':'none';
+ prop(r.moving.style,'transform',`rotate(${tilt}deg)`);
+ r.slots.forEach(({b,image,text,p})=>{const i=s.placement.indexOf(p),empty=L.clues.some(c=>c.type==='empty'&&c.p===p);prop(b,'disabled',empty||s.solved);attr(b,'aria-label',`${p<0?'يسار':'يمين'} ${Math.abs(p)}${i>=0?' '+L.labels[i]:''}`);if(i>=0)attr(image,'src',asset(L.pieces[i]+'.png'));
+ if(image.dataset.slotPiece!==String(i)){
+   image.getAnimations().forEach(a=>a.cancel());
+   if(settle&&i>=0&&image.hasAttribute('data-slot-piece'))image.animate([{rotate:'-8deg'},{rotate:'5deg',offset:.38},{rotate:'-2deg',offset:.7},{rotate:'0deg'}],{duration:390+Math.min(180,L.weights[i]*15),easing:'ease-out'});
+   image.dataset.slotPiece=String(i);
+ }
+ prop(image.style,'display',i<0?'none':'');txt(text,i>=0?L.weights[i]+'×'+Math.abs(p)+'='+Math.abs(p)*L.weights[i]:empty?'فارغ':'—');b.classList.toggle('occupied',i>=0);b.classList.toggle('available',ui.selected!==null&&!empty&&!s.solved)});
  r.pieces.forEach((b,i)=>{prop(b,'disabled',s.solved);attr(b,'aria-pressed',String(ui.selected===i));txt(b.lastElementChild,s.placement[i]===null?'غير معلّقة':'معلّقة')});
 }

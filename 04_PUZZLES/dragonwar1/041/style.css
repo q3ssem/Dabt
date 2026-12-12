@@ -9,3 +9,10 @@ html,body{height:100%;background:#f5f1e7;font-family:Tajawal,Arial,sans-serif}ma
 .balance-hook{background:transparent!important;border:0!important;border-radius:0!important}.balance-hook:disabled{opacity:1}.balance-hook img{pointer-events:none}
 #board .balance-hook, .balance-moving button.balance-hook{background:#fff6d65c!important;box-shadow:inset 0 0 0 1px #8c693b75;border-radius:11px!important;height:113px}.balance-moving button.balance-hook.available{background:#e4f0d8bc!important;box-shadow:inset 0 0 0 2px #396959}.balance-hook.occupied span{background:#fff4d6;font:bold 12px/22px Tajawal,sans-serif;direction:ltr;border-radius:5px}.balance-hook img.drop-preview{position:absolute;top:22px;width:40px;height:56px;object-fit:contain;opacity:.8;filter:drop-shadow(0 1px 4px #266052);pointer-events:none}.balance-hook:has(.drop-preview) .weight-art{opacity:.16}[data-piece]{touch-action:none}[data-piece] img{pointer-events:none}
 @media(prefers-reduced-motion:reduce){.balance-moving{transition:none}}html[data-motion=reduce] .balance-moving{transition:none}
+
+/* G5 R04 */
+
+.balance-hook .weight-art{transform-origin:50% 0;filter:drop-shadow(0 2px 1px #39220d66)}
+.balance-hook.occupied{box-shadow:inset 0 0 0 2px #8d612d!important}
+.balance-hook.occupied span{font-weight:700;color:#194b47;background:#fff4dc}
+

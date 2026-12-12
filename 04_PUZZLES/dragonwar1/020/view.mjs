@@ -22,7 +22,9 @@ return {
     const doc=area.ownerDocument;
     if(action.type==='hour'&&state.hour!==null&&!doc.defaultView.matchMedia('(prefers-reduced-motion: reduce)').matches&&doc.documentElement.dataset.motion!=='reduce'){
       const overlay=area.querySelector('.shadow-overlay');
-      overlay.animate([{opacity:.3,translate:(-5*state.definition.clues[state.hour].dx)+'px 0'},{opacity:1,translate:'0 0'}],{duration:210});
+      overlay.getAnimations().forEach(a=>a.cancel());
+      const {scale,dx}=state.definition.clues[state.hour];
+      overlay.animate([{opacity:.3,translate:(-4*scale*dx)+'px 0'},{opacity:1,translate:'0 0'}],{duration:210});
     }
     feedback.textContent = action.type === 'hint' ? model.hint(raw) : error || state.message;
     feedback.dataset.phase = error ? 'error' : action.type === 'hint' ? 'hint' : state.phase;

@@ -8,3 +8,11 @@
 /* Optional expert challenge before the first accepted action. */
 .expert-choices{display:flex;gap:6px;width:100%;justify-content:center;flex-shrink:0}.expert-choices[hidden]{display:none!important}.expert-choices button{flex:1;min-height:44px;padding:3px 6px}.expert-choices button[aria-pressed=true]{background:#174d49;color:#fff;border-color:#174d49}
 .optic-key{display:flex;align-items:center;justify-content:center;gap:5px;font-size:14px;color:#214944}.optic-key img{width:32px;height:34px;object-fit:contain}.cell[data-optic]{position:relative}.spectrum-tag{position:absolute;bottom:0;right:0;line-height:16px;font-size:12px;background:#fff6dc;color:#322516;padding-inline:2px;border-radius:4px;pointer-events:none}.cell[data-optic=f]{box-shadow:inset 0 0 0 1.5px #775b38;border-radius:50%}.cell.passing{background:#fff0bc}.cell:has(.lit) .spectrum-tag{color:white;background:#195248}
+
+/* G5 R04 */
+
+.cell[data-optic=f].passing{outline:2px double #80571a;outline-offset:-4px}
+.cell[data-optic=f].passing .spectrum-tag{border-bottom:3px solid #8e5917}
+.cell:has(.lit) .spectrum-tag:before{content:'✓ ';font-weight:bold}
+.cell[data-optic] img{filter:drop-shadow(0 2px 1px #51341b44)}
+

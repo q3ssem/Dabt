@@ -42,6 +42,10 @@ function highlight(index){
   return [a.x-rect.x+a.width/2,a.y-rect.y+a.height/2,a.width*.39];
  });
  const a=Math.atan2(v-y,u-x),dx=Math.cos(a),dy=Math.sin(a);
+ if(!panel.ownerDocument.hidden&&panel.ownerDocument.documentElement.dataset.motion!=='reduce'&&!panel.ownerDocument.defaultView.matchMedia('(prefers-reduced-motion:reduce)').matches){
+   link.getAnimations().forEach(a=>a.cancel());
+   link.animate([{strokeDasharray:'3 7',strokeDashoffset:'20'},{strokeDasharray:'3 0',strokeDashoffset:'0'}],{duration:290});
+ }
  link.setAttribute('d',`M ${x+r*dx} ${y+r*dy} Q ${(x+u)/2+dy*38} ${(y+v)/2-dx*38} ${u-t*dx} ${v-t*dy}`);
 }
 let refs,handAngles=null,gearAngles=null;

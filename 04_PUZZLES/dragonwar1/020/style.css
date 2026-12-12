@@ -31,3 +31,10 @@ header h1 { font-size: 25px; }
 .shade-board .tile.shadow span{color:#172f36;background:#f8f0ddbd;border-radius:3px;padding:0 2px}
 footer button{font-size:13px;min-height:48px;padding:3px;min-width:48px}footer{gap:5px}.small{font-size:13px}
 .tabs button{min-height:60px;padding:3px 1px;line-height:1.3}.tabs button small{display:block;font-size:16px;font-weight:bold}.tabs button.active{box-shadow:inset 0 0 0 2px #235f54}.tabs button.active:before{content:'';display:inline-block;background:url(assets/g5/sun_emblem_gold.webp) center/contain no-repeat;width:21px;height:21px;vertical-align:middle;margin-left:5px}.tabs{margin-bottom:10px}.shade-board .tile.selected:after{content:"";position:absolute;inset:3px;border:3px dashed #8b341c;box-shadow:0 0 0 2px #fff5d9;border-radius:50%;z-index:4;pointer-events:none}.shade-board .tile{position:relative}
+
+/* G5 R04 */
+
+.shade-board .tile.shadow span{color:#fff9e8;background:#3a342dd9;border-radius:3px;padding:1px 3px;position:relative;z-index:3}
+.tabs button.active{background:#f9e4ac;color:#392e20}
+.shade-board .tile.selected:after{border-width:3px;inset:4px}
+

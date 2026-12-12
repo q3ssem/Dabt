@@ -64,7 +64,16 @@ const arrows=['↑','↗','→','↘','↓','↙','←','↖'];const colors=['#8
  refs.readout.textContent=level.landmarks[state.active].name+' · '+(angle==null?'حدّد الاتجاه':(angle*45)+'°');
  refs.landmarks.forEach(({b,id,text,svg})=>{const d=state.bearings[id];b.classList.toggle('selected',state.active===id);prop(text,'nodeValue',level.landmarks[id].name+(d===null?'؟':''));prop(svg.style,'display',d===null?'none':'');if(d!==null)attr(svg.querySelector('g'),'transform',`rotate(${d*45} 20 20)`)});
  refs.lands.forEach(({b,r,c,text,dots})=>{const k=r+','+c;b.classList.toggle('crossing',rays.every(ray=>ray.has(k)));prop(text,'nodeValue',state.hit===k?'✓':state.dug.includes(k)?'×':'·');dots.forEach((dot,j)=>prop(dot.style,'display',rays[j].has(k)?'':'none'))});
- prop(refs.compass.style,'transform',`rotate(${(state.bearings[state.active]||0)*45}deg)`);refs.bearings.forEach((b,d)=>b.classList.toggle('selected',state.bearings[state.active]===d));prop(refs.small,'textContent',`المعلم: ${level.landmarks[state.active].name} • الحفر المتبقي: ${2-state.dug.length}`);
+ const doc=refs.compass.ownerDocument,css=refs.compass.style;
+ const start=Number(refs.compass.dataset.degrees||0);
+ const target=(angle??0)*45;
+ const spin=angle!=null&&refs.compass.dataset.landmark===String(state.active)&&action.type==='bearing'&&!error&&!doc.hidden&&doc.documentElement.dataset.motion!=='reduce'&&!doc.defaultView.matchMedia('(prefers-reduced-motion:reduce)').matches;
+ const heading=spin?start+((target-start+540)%360+360)%360-180:target;
+ refs.compass.dataset.degrees=String(heading);
+ refs.compass.dataset.landmark=String(state.active);
+ css.transition=spin?'transform 260ms cubic-bezier(.23,.67,.36,1.1)':'none';
+ css.opacity=angle==null?'.35':'1';
+ prop(css,'transform',`rotate(${heading}deg)`);refs.bearings.forEach((b,d)=>b.classList.toggle('selected',state.bearings[state.active]===d));prop(refs.small,'textContent',`المعلم: ${level.landmarks[state.active].name} • الحفر المتبقي: ${2-state.dug.length}`);
       attr(refs.portrait,'src',assetBase+'assets/'+level.character+'_'+pose+'.png');refs.board.querySelectorAll('button').forEach(b=>prop(b,'disabled',won));prop(refs.status,'textContent',won?'أحسنت!':note||state.feedback||'تأمل القرائن قبل الاختيار.');root.dataset.state=won?'success':state.kind;refs.status.dataset.phase=won?'success':hint?'hint':error||state.kind==='error'?'error':'interact';
     },
     dispose(){for(const animation of root.getAnimations({subtree:true}))animation.cancel();root.replaceChildren();}

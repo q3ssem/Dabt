@@ -151,7 +151,15 @@ function preview(piece, rotation, index) {
       cancelMotion();paint(state,ctx);
       if(previousPlaced&&action.type==='place'&&!snapshot.error&&!error&&allowMotion()){
         const placed=state.placed.findIndex((p,i)=>p&&!previousPlaced[i]);
-        if(placed>=0)for(const cell of boardCells)if(cell.occupant?.[0]===placed&&typeof cell.ceramic.animate==='function')cell.ceramic.animate([{scale:'1.08',opacity:.78},{scale:'.98',opacity:1,offset:.68},{scale:'1',opacity:1}],{duration:220,easing:'ease-out'});
+        if(placed>=0){
+          const tiles=boardCells.filter(c=>c.occupant?.[0]===placed);
+          const mid=k=>tiles.reduce((total,c)=>total+c[k],0)/tiles.length;
+          const x=mid('x'),y=mid('y');
+          for(const tile of tiles){
+            const pivot=(50+(x-tile.x)*100)+'% '+(50+(y-tile.y)*100)+'%';
+            tile.ceramic.animate([{transformOrigin:pivot,scale:'1.05',translate:'0 -5px',opacity:.8},{transformOrigin:pivot,scale:'.99',translate:'0 1px',opacity:1,offset:.78},{transformOrigin:pivot,scale:'1',translate:'0 0',opacity:1}],{duration:245,easing:'ease-out'});
+          }
+        }
       }previousPlaced=state.placed.map(p=>p&&{...p});
       main.dataset.solved=String(snapshot.won);
       feedback.dataset.phase=snapshot.won?'success':error||snapshot.error?'error':action.type==='hint'?'hint':'interact';

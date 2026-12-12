@@ -11,3 +11,11 @@ html,body{background:#f5f1e7;color:#382c25}h1{color:#174d49}button:focus-visible
 .harp .strings .string span{display:grid;place-items:center;width:48px;height:48px;padding:0;pointer-events:auto}
 .harp .strings .string:before{content:'';position:absolute;bottom:100%;width:9cqw;height:190px;left:calc(50% - 4.5cqw + var(--i) * (48px - 9cqw))}
 .string:nth-child(1){--i:2}.string:nth-child(2){--i:1}.string:nth-child(3){--i:0}.string:nth-child(4){--i:-1}.string:nth-child(5){--i:-2}
+
+/* G5 R04 */
+
+.harp .strings .string:before{height:50cqw}
+.harp .strings .string span{border:1px solid #ac7b42;color:#463422;background:#fff3d9ed;font:700 19px Tajawal,system-ui}
+.harp .strings .string.last-note span{background:#155953;color:white;border:2px solid #ffe4a8}
+.harp .raster-strings img{width:4px;filter:drop-shadow(1px 1px 1px #75472255)}
+

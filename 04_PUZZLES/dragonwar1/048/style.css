@@ -21,3 +21,12 @@ main#app #play{flex:none;justify-content:start}
 #play .counter{min-height:54px;display:flex;gap:9px;align-items:center;justify-content:center;font:700 16px Tajawal,sans-serif;color:#194b48}
 #play .counter::before{content:'';width:50px;height:50px;transform:rotate(var(--turn));background:url(assets/g5/compass_joint_ring.webp) center/contain no-repeat}
 #app .expert-choices{min-height:48px}
+
+/* G5 R04 */
+
+#play .cell.rotating .room-art{filter:sepia(.6) saturate(1.55) contrast(1.09)}
+#play .cell.rotating{outline:2px dashed #976127;outline-offset:-4px}
+#play .cell.neighbor::after{inset:0;border:0;border-bottom:5px solid #096457;border-radius:26%;transform:rotate(var(--entry));background:linear-gradient(transparent 46%,#2e988433)}
+#play .cell.current{background:#bbd8bf}
+#play .board{gap:0}
+

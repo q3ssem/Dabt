@@ -42,3 +42,10 @@ main#app #play{justify-content:start;gap:6px;flex:none}
 .astro-pad button{width:72px;min-height:50px;color:#fff7d9;background:#174d49;border:1px solid #ba924e;border-radius:14px;font:700 24px/1 system-ui;touch-action:manipulation}
 .astro-pad button:active{background:#25665b}
 #app #feedback{margin-top:0;min-height:46px}
+
+/* G5 R04 */
+
+#chart .gold-rotation{background:linear-gradient(120deg,#fce5a932,transparent 44%,#ffe29419);box-shadow:inset 0 0 0 2px #b7772c,inset 0 0 14px #ffdc806b}
+#chart .gold-rotation .aligned-star{outline:2px solid #153f46;box-shadow:0 0 9px #ffec8d}
+#chart #rotate{border-radius:50%;box-shadow:0 2px 6px #24160570;border:2px solid #a67a3b}
+
