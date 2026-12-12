@@ -46,7 +46,13 @@ function clueText(mask,bits){const letters=seals.slice(0,bits).filter((_,i)=>mas
 function clueResult(mask,y){return (mask&(mask-1))===0?(y?'نجمة':'هلال'):(y?'مختلفان':'متطابقان')}
 function coords(i){return {left:(i%3+.5)*100/3,top:(Math.floor(i/3)+.5)*100/3}}
 function locate(node,i){const p=coords(i);node.style.left=p.left+'%';node.style.top=p.top+'%'}
-function swarmBoard(v,interactive=false){const b=add('div','','swarm'),nodes=[];for(let i=0;i<9;i++){let n;if(interactive){n=btn(b,hasArt('NG21')?'':'◆',()=>act('choose',{index:i}),'token'+(v.selected.includes(i)?' selected':''),false,'cell-'+i);fly(n,v.selected.includes(i)?'selection':null);n.setAttribute('aria-label','هدف '+ar(i+1));n.setAttribute('aria-pressed',String(v.selected.includes(i)))}else {n=el('div',hasArt('NG21')?'':v.marked.includes(i)?'★':'◆','token'+(v.marked.includes(i)?' marked':''));fly(n,v.marked.includes(i)?'study-marker':null);b.append(n)}locate(n,i);nodes.push(n)}flapCycle('NG21');return {b,nodes}}
+function swarmBoard(v,interactive=false){const b=add('div','','swarm'),nodes=[];for(let i=0;i<9;i++){let n;if(interactive){n=btn(b,hasArt('NG21')?'':'◆',()=>act('choose',{index:i}),'token'+(v.selected.includes(i)?' selected':''),false,'cell-'+i);fly(n,v.selected.includes(i)?'selection':null);n.setAttribute('aria-label','فراشة '+ar(i+1));n.setAttribute('aria-pressed',String(v.selected.includes(i)))}else {n=el('div',hasArt('NG21')?'':v.marked.includes(i)?'★':'◆','token'+(v.marked.includes(i)?' marked':''));fly(n,v.phase==='study'&&v.marked.includes(i)?'study-marker':null);
+ if(v.phase==='study'&&v.marked.includes(i)){
+   const star=el('span','★','study-star');
+   star.setAttribute('aria-label','هدف للدراسة');
+   n.append(star);
+ }
+ b.append(n)}locate(n,i);nodes.push(n)}flapCycle('NG21');return {b,nodes}}
 async function moveSwarm(v){
  const {b,nodes}=swarmBoard(v),ticket=epoch;
  const duration=SWARM_SWAP_MS;
@@ -55,8 +61,9 @@ async function moveSwarm(v){
   const p=nodes[a],q=nodes[c],u=coords(a),w=coords(c);
   const horizontal=Math.floor(a/3)===Math.floor(c/3),width=b.clientWidth,height=b.clientHeight;
   const dx=(w.left-u.left)*width/100,dy=(w.top-u.top)*height/100;
-  const arc=Math.min(width,height)*.105;
-  const animate=(node,x,y,sign)=>node.animate(swarmTrajectory(x,y,arc,horizontal,sign),{duration,easing:'linear',fill:'forwards'});
+  // A pair passes with a full wing span of clearance at the midpoint.
+  const arc=Math.min(width,height)*.112;
+  const animate=(node,x,y,sign)=>node.animate(swarmTrajectory(x,y,arc,horizontal,sign),{duration,easing:'cubic-bezier(.32,.15,.68,.85)',fill:'forwards'});
   const aa=animate(p,dx,dy,1),bb=animate(q,-dx,-dy,-1);activeAnimations=[aa,bb];
   try{await Promise.all([aa.finished,bb.finished])}catch{return}
   if(ticket!==epoch)return;
@@ -82,7 +89,7 @@ function render(){
   else {withArt(add('p',v.selected.length<v.count?'ضع الحرف '+String.fromCharCode(65+v.selected.length)+' في موضعه الجديد.':'اكتملت القطع.','next-piece'),v.selected.length<v.count?landmark(v.selected.length):null);btn(root,'تراجع',()=>act('undo'),'',!v.selected.length,'undo');btn(root,'تحقق',()=>act('submit'),'action',v.selected.length!==v.count,'submit')}return
  }
  if(v.id==='NG21'){
-  add('p',v.phase==='study'?'تتبّع الأهداف ذات النجمة وعددها '+ar(v.count)+'.':v.phase==='motion'?'تابع الأهداف أثناء تبديل المواقع.':'اختر '+ar(v.count)+' أهداف.');
+  add('p',v.phase==='study'?'تتبّع الأهداف ذات النجمة وعددها '+ar(v.count)+'.':v.phase==='motion'?'تتبّع الفراشات حتى تتوقف.':'حدّد الفراشات التي تتبّعتها · '+ar(v.selected.length)+' من '+ar(v.count));
   if(v.phase==='motion'){const ticket=epoch;moveSwarm(v).catch(()=>{if(ticket===epoch&&round.view().phase==='motion'){cancelMotion();act('cancel')}});return}
   swarmBoard(v,v.phase==='play');
   if(v.phase==='study')btn(root,'ابدأ الحركة',()=>act('begin'),'action',false,'begin');

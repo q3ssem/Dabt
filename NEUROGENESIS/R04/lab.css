@@ -45,3 +45,14 @@ body>header .muted{font-size:12px;line-height:1.5}
 #round[data-game="NG25"] .task{min-height:54px;gap:2px}
 #round[data-game="NG25"] .task small{line-height:1.4}
 @media(max-width:350px){.setup{grid-template-columns:minmax(0,1fr) 58px 62px}#round{padding:9px}#round[data-game="NG23"] .shop,#round[data-game="NG23"] .archive,#round[data-game="NG22"] .choice-list{grid-template-columns:1fr}}
+
+/* NG21: every insect has the same silhouette, footprint and wing cycle. */
+#round[data-game=NG21] .swarm{width:100%;max-width:356px;isolation:isolate;border:1px solid #95764688;background:#f8f6e93d;border-radius:22px}
+#round[data-game=NG21] .swarm .token{width:20%;height:20%;min-width:48px;min-height:48px;border:0;background:none;box-shadow:none;touch-action:manipulation;overflow:visible;padding:0}
+#round[data-game=NG21] .token .ng-fly{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none;filter:drop-shadow(0 2px 2px #59421955)}
+#round[data-game=NG21] .token .ng-overlay{pointer-events:none;inset:-7%;width:114%;height:114%}
+#round[data-game=NG21] .study-star{position:absolute;top:-15%;right:-6%;color:#ffdf83;border:2px solid #f7efdb;background:#12493f;border-radius:50%;display:grid;place-items:center;width:28px;height:28px;font:700 19px/1 sans-serif;pointer-events:none}
+#round[data-game=NG21] .token.selected{outline:3px solid #175846;outline-offset:3px;background:#fff8df9e}
+#round[data-game=NG21] .token:focus-visible{outline:3px solid #173c60}
+#round[data-game=NG21] .action{min-height:50px}
+#round[data-game=NG21] .swarm+button{margin-top:8px}
