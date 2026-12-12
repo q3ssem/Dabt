@@ -43,7 +43,14 @@ export function createView({window,document,scope,signal,send,assetBase}) {
         button.append(landmark(anchor), label);
       }
       button.append(marker);
-      button.addEventListener('click', () => act({type: 'dig', cell: index}), {signal});
+      button.addEventListener('click', () => {
+        if(previous===null){
+          feedback.textContent='اختر القرينة التي تظنها كاذبة أولًا، ثم المس موضع الحفر.';
+          feedback.dataset.phase='hint';
+          return;
+        }
+        act({type:'dig',cell:index});
+      }, {signal});
       button.classList.toggle('water', !level.land.includes(index));
       board.append(button);
       return {button, marker};
@@ -93,7 +100,7 @@ export function createView({window,document,scope,signal,send,assetBase}) {
             choice.animate([{opacity:.3,transform:'translateX(-8px)'},{opacity:1,transform:'none'}],{duration:220});
         }
         cells.forEach(({button, marker}, index) => {
-          button.disabled = !chosen || state.solved || button.classList.contains('water');
+          button.disabled = state.solved || button.classList.contains('water');
           const solved = state.solved && state.cell === index;
           const dug = state.dug.includes(index);
           button.classList.toggle('old-dig',dug && state.cell!==index && !solved);

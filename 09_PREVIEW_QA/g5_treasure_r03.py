@@ -40,7 +40,10 @@ with sync_playwright() as p:
    for c in cards.all():
     assert c.evaluate('c=>c.offsetHeight>=48&&c.scrollHeight<=c.clientHeight+1')
     assert c.bounding_box()['y']+c.bounding_box()['height'] <= board.bounding_box()['y']
-   assert board.locator('button:enabled').count()==0
+   assert board.locator('button:enabled').count()==21
+   board.locator('button:enabled').first.tap()
+   assert not board.locator('.dig-marker:not([hidden])').count()
+   assert page.locator('.puzzle-runtime #status').get_attribute('data-phase')=='hint'
   for i in [0,1,2,3,3,clue]:
    cards.nth(i).tap()
    if mode=='after':assert box()==original,(original,box())
