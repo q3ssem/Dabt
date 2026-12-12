@@ -21,6 +21,19 @@ export function createAbyssalView({
   const { signal } = controller;
 
   let built = false;
+  let active = 0, minus, reading, pressure;
+  const arrows = ['←','↓','→','↑'];
+  function select(i) {
+    active = i;
+    valveRefs.forEach(({btn}, j) => btn.classList.toggle('is-current', j === i));
+    minus.textContent = '−  ' + VALVE_LABELS_AR[i];
+    minus.setAttribute('aria-label', 'أنقص تدفق صمام ' + VALVE_LABELS_AR[i]);
+  }
+  function turn(i, delta) {
+    if (valveRefs[i].btn.disabled) return;
+    select(i);
+    onValveTurn?.(i,delta);
+  }
   const tankRefs = [];
   const valveRefs = [];
   const pipeRefs = [];
@@ -74,19 +87,24 @@ export function createAbyssalView({
       { cls: 'ab-pipe-right', orient: 'vertical' },
     ];
     pipeDefs.forEach((pd, i) => {
-      const p = document.createElement('img');
-      p.className = `ab-pipe ${pd.cls}`;
-      p.src = `${assetBase}/pipes/pipe_link_${pd.orient}_dry.webp`;
-      p.alt = '';
-      p.draggable = false;
-      frag.appendChild(p);
-      pipeRefs[i] = { el: p, orient: pd.orient, lastFlowing: null };
+      const p = document.createElement('div');
+      p.className = 'ab-pipe ' + pd.cls;
+      p.setAttribute('aria-hidden','true');
+      for (let end=0; end<2; end++) {
+        const segment = document.createElement('img');
+        segment.alt = '';
+        segment.draggable = false;
+        p.append(segment);
+      }
+      frag.append(p);
+      pipeRefs[i] = {el:p,lastFlowing:null};
     });
 
     // 4 multi-layer glass & bronze tanks
     for (let i = 0; i < 4; i++) {
       const t = document.createElement('div');
       t.className = 'ab-tank';
+      t.dataset.tank = String(i);
       t.style.gridRow = String(TANK_GRID[i].row);
       t.style.gridColumn = String(TANK_GRID[i].col);
 
@@ -98,15 +116,9 @@ export function createAbyssalView({
 
       const shell = document.createElement('img');
       shell.className = 'ab-tank-shell';
-      shell.src = `${assetBase}/tank/tank_body_shell.webp`;
+      shell.src = `${assetBase}/../g5/tank_body_shell.webp`;
       shell.alt = '';
       shell.draggable = false;
-
-      const spec = document.createElement('img');
-      spec.className = 'ab-tank-spec';
-      spec.src = `${assetBase}/tank/tank_glass_specular.webp`;
-      spec.alt = '';
-      spec.draggable = false;
 
       const nameEl = document.createElement('span');
       nameEl.className = 'ab-tank-name';
@@ -118,7 +130,7 @@ export function createAbyssalView({
       const startEl = document.createElement('span');
       startEl.className = 'ab-tank-start';
 
-      t.append(win, shell, spec, nameEl, valEl, startEl);
+      t.append(win, shell, nameEl, valEl, startEl);
       frag.appendChild(t);
       tankRefs[i] = { root: t, fill, valEl, startEl };
     }
@@ -155,25 +167,50 @@ export function createAbyssalView({
       const rateEl = document.createElement('span');
       rateEl.className = 'ab-valve-rate';
 
-      btn.append(body, wheel, dirEl, rateEl);
+      const arrow = document.createElement('b');
+      arrow.className='ab-direction';
+      arrow.textContent=arrows[i];
+      btn.append(body, wheel, dirEl, rateEl, arrow);
 
       // Tap (+1) and horizontal swipe (left = -1, right = +1)
-      btn.addEventListener('pointerdown', ev => { if (drag || !ev.isPrimary || ev.button!==0 || btn.disabled) return; drag={id:ev.pointerId,x:ev.clientX,btn}; try{btn.setPointerCapture(ev.pointerId)}catch{} }, {signal});
-      btn.addEventListener('pointerup', ev => { if (!drag || drag.id!==ev.pointerId || drag.btn!==btn) return; const dx=ev.clientX-drag.x;cancel();if(!btn.disabled)onValveTurn?.(i,dx < -22 ? -1 : 1); }, {signal});
+      btn.addEventListener('pointerdown', ev => { if (drag || !ev.isPrimary || ev.button!==0 || btn.disabled) return; drag={id:ev.pointerId,x:ev.clientX,y:ev.clientY,btn}; try{btn.setPointerCapture(ev.pointerId)}catch{} }, {signal});
+      btn.addEventListener('pointerup', ev => { if (!drag || drag.id!==ev.pointerId || drag.btn!==btn) return; const dx=ev.clientX-drag.x, dy=ev.clientY-drag.y;
+        cancel();
+        if(Math.abs(dy)>12 && Math.abs(dy)>=Math.abs(dx))return;
+        if(dx < -22 || dx > 22 || Math.hypot(dx,dy)<=12) turn(i,dx < -22 ? -1 : 1); }, {signal});
       for(const event of ['pointercancel','lostpointercapture'])btn.addEventListener(event,ev=>{if(drag?.id===ev.pointerId)cancel()},{signal});
-      btn.addEventListener('click',ev=>{if(ev.detail===0&&!btn.disabled)onValveTurn?.(i,1)},{signal});
-      btn.addEventListener('keydown',ev=>{if(btn.disabled)return;if(['ArrowLeft','ArrowRight',' ','Enter'].includes(ev.key)){ev.preventDefault();onValveTurn?.(i,ev.key==='ArrowLeft'?-1:1)}},{signal});
+      btn.addEventListener('click',ev=>{if(ev.detail===0&&!btn.disabled)turn(i,1)},{signal});
+      btn.addEventListener('keydown',ev=>{if(btn.disabled)return;if(['ArrowLeft','ArrowRight',' ','Enter'].includes(ev.key)){ev.preventDefault();turn(i,ev.key==='ArrowLeft'?-1:1)}},{signal});
 
       frag.appendChild(btn);
       valveRefs[i] = { btn, wheel, rateEl };
     }
 
+    const consoleEl = document.createElement('section');
+    consoleEl.className='ab-readout';
+    reading=document.createElement('strong');
+    pressure=document.createElement('span');
+    minus=document.createElement('button');
+    minus.type='button';
+    minus.className='ab-minus';
+    minus.addEventListener('click',()=>turn(active,-1),{signal});
+    consoleEl.append(reading,pressure,minus);
+    frag.append(consoleEl);
     machineEl.appendChild(frag);
+    select(0);
   }
 
   const write=(node,key,value)=>{if(node[key]!==value)node[key]=value;};
   function update(snap) {
     if (!built) build();
+    if(snap.reset){cancel();select(0);}
+    minus.disabled = snap.isSolved;
+    reading.textContent='التدفق الحالي ' + snap.rates.reduce((a,b)=>a+b,0);
+    if (snap.tested || snap.reset || !lastAngles || lastAngles.some((angle,i)=>angle!==snap.wheelAngles[i])) {
+      pressure.textContent=snap.isSolved?'ضغط متوازن':snap.tested?'ضغط غير متوازن':'لم يُختبر الضغط';
+      pressure.dataset.result=snap.isSolved?'ok':snap.tested?'retry':'idle';
+    }
+    stageRootEl.classList.toggle('ab-still',doc.documentElement.dataset.motion==='reduce');
 
     for (let i = 0; i < 4; i++) {
       const lvl = snap.forecast[i];
@@ -193,9 +230,17 @@ export function createAbyssalView({
       const label=`صمام ${VALVE_LABELS_AR[i]}: تدفق ${snap.rates[i]}`;if(vr.btn.getAttribute('aria-label')!==label)vr.btn.setAttribute('aria-label',label);
 
       const pr = pipeRefs[i];
+      if(lastAngles && lastAngles[i]!==snap.wheelAngles[i] && !snap.reset && !doc.hidden &&
+          !doc.defaultView.matchMedia('(prefers-reduced-motion: reduce)').matches && doc.documentElement.dataset.motion!=='reduce'){
+        for(const segment of pr.el.children){
+          segment.getAnimations().forEach(a=>a.cancel());
+          segment.animate([{filter:'brightness(1)'},{filter:'brightness(1.45)'},{filter:'brightness(1)'}],{duration:380});
+        }
+      }
       const flowing = snap.rates[i] > 0;
       if (pr.lastFlowing !== flowing) {
-        pr.el.src = `${assetBase}/pipes/pipe_link_${pr.orient}_${flowing ? 'wet' : 'dry'}.webp`;
+        for(const segment of pr.el.children)
+          segment.src = assetBase+'/../g5/'+(flowing?'pipe_water_fill_segment':'pipe_straight')+'.webp';
         pr.el.classList.toggle('is-flowing', flowing);
         pr.lastFlowing = flowing;
       }
