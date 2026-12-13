@@ -1,0 +1,2974 @@
+{
+ "schema": 1,
+ "summary": {
+  "total": 133,
+  "byStatus": {
+   "PASS": 22,
+   "HOLD": 111
+  },
+  "byGroup": {
+   "puzzle77": {
+    "PASS": 22,
+    "HOLD": 55
+   },
+   "brain16": {
+    "HOLD": 16
+   },
+   "classic40": {
+    "HOLD": 40
+   }
+  },
+  "holdReasons": {
+   "layeredArt": 111,
+   "audioDelta": 4,
+   "heroCandidate": 9,
+   "protection": 5
+  }
+ },
+ "games": [
+  {
+   "id": "pz_rid",
+   "title": "ألغاز القصة",
+   "group": "puzzle77",
+   "status": "PASS",
+   "fail": [],
+   "hold": [],
+   "bound": {
+    "scene": true,
+    "icon": true,
+    "audioCues": [
+     "engage",
+     "finish",
+     "settle"
+    ],
+    "policy": "play"
+   },
+   "layeredArt": "KEEP — current runtime art (FIRST40 R01 delivered no new pairs; MASTERS decision «حفظ»)",
+   "background": "ACTIVE",
+   "menuIcon": "ACTIVE"
+  },
+  {
+   "id": "pz_river",
+   "title": "عبور النهر",
+   "group": "puzzle77",
+   "status": "HOLD",
+   "fail": [],
+   "hold": [
+    "layeredArt: HOLD — per-role binding to the engine view not yet integrated (see report)"
+   ],
+   "bound": {
+    "scene": true,
+    "icon": true,
+    "audioCues": [
+     "engage",
+     "finish",
+     "oar",
+     "settle"
+    ],
+    "policy": "play"
+   },
+   "layeredArt": "HOLD — per-role binding to the engine view not yet integrated (see report)",
+   "background": "ACTIVE",
+   "menuIcon": "ACTIVE"
+  },
+  {
+   "id": "pz_rush",
+   "title": "موقف السيارات",
+   "group": "puzzle77",
+   "status": "HOLD",
+   "fail": [],
+   "hold": [
+    "layeredArt: HOLD — per-role binding to the engine view not yet integrated (see report)"
+   ],
+   "bound": {
+    "scene": true,
+    "icon": true,
+    "audioCues": [
+     "engage",
+     "finish",
+     "settle"
+    ],
+    "policy": "play"
+   },
+   "layeredArt": "HOLD — per-role binding to the engine view not yet integrated (see report)",
+   "background": "ACTIVE",
+   "menuIcon": "ACTIVE"
+  },
+  {
+   "id": "pz_lock",
+   "title": "القفل السري",
+   "group": "puzzle77",
+   "status": "PASS",
+   "fail": [],
+   "hold": [],
+   "bound": {
+    "scene": true,
+    "icon": true,
+    "audioCues": [
+     "engage",
+     "finish",
+     "settle"
+    ],
+    "policy": "play"
+   },
+   "layeredArt": "KEEP — current runtime art (FIRST40 R01 delivered no new pairs; MASTERS decision «حفظ»)",
+   "background": "ACTIVE",
+   "menuIcon": "ACTIVE"
+  },
+  {
+   "id": "pz_pipe",
+   "title": "الأنابيب",
+   "group": "puzzle77",
+   "status": "HOLD",
+   "fail": [],
+   "hold": [
+    "layeredArt: HOLD — per-role binding to the engine view not yet integrated (see report)"
+   ],
+   "bound": {
+    "scene": true,
+    "icon": true,
+    "audioCues": [
+     "engage",
+     "finish",
+     "settle"
+    ],
+    "policy": "play"
+   },
+   "layeredArt": "HOLD — per-role binding to the engine view not yet integrated (see report)",
+   "background": "ACTIVE",
+   "menuIcon": "ACTIVE"
+  },
+  {
+   "id": "pz_grid",
+   "title": "شبكة المنطق",
+   "group": "puzzle77",
+   "status": "HOLD",
+   "fail": [],
+   "hold": [
+    "layeredArt: HOLD — per-role binding to the engine view not yet integrated (see report)"
+   ],
+   "bound": {
+    "scene": true,
+    "icon": true,
+    "audioCues": [
+     "engage",
+     "finish",
+     "settle"
+    ],
+    "policy": "play"
+   },
+   "layeredArt": "HOLD — per-role binding to the engine view not yet integrated (see report)",
+   "background": "ACTIVE",
+   "menuIcon": "ACTIVE"
+  },
+  {
+   "id": "pz_scale",
+   "title": "الميزان والقطعة المزيفة",
+   "group": "puzzle77",
+   "status": "PASS",
+   "fail": [],
+   "hold": [],
+   "bound": {
+    "scene": true,
+    "icon": true,
+    "audioCues": [
+     "engage",
+     "finish",
+     "hinge",
+     "settle"
+    ],
+    "policy": "play"
+   },
+   "layeredArt": "KEEP — current runtime art (FIRST40 R01 delivered no new pairs; MASTERS decision «حفظ»)",
+   "background": "ACTIVE",
+   "menuIcon": "ACTIVE"
+  },
+  {
+   "id": "pz_laser",
+   "title": "الليزر والمرايا",
+   "group": "puzzle77",
+   "status": "HOLD",
+   "fail": [],
+   "hold": [
+    "layeredArt: HOLD — per-role binding to the engine view not yet integrated (see report)"
+   ],
+   "bound": {
+    "scene": true,
+    "icon": true,
+    "audioCues": [
+     "engage",
+     "finish",
+     "settle"
+    ],
+    "policy": "play"
+   },
+   "layeredArt": "HOLD — per-role binding to the engine view not yet integrated (see report)",
+   "background": "ACTIVE",
+   "menuIcon": "ACTIVE"
+  },
+  {
+   "id": "pz_sudo",
+   "title": "سودوكو الأشكال",
+   "group": "puzzle77",
+   "status": "PASS",
+   "fail": [],
+   "hold": [],
+   "bound": {
+    "scene": true,
+    "icon": true,
+    "audioCues": [
+     "engage",
+     "finish",
+     "settle"
+    ],
+    "policy": "play"
+   },
+   "layeredArt": "KEEP — current runtime art (FIRST40 R01 delivered no new pairs; MASTERS decision «حفظ»)",
+   "background": "ACTIVE",
+   "menuIcon": "ACTIVE"
+  },
+  {
+   "id": "pz_flow",
+   "title": "وصّل الألوان",
+   "group": "puzzle77",
+   "status": "HOLD",
+   "fail": [],
+   "hold": [
+    "layeredArt: HOLD — per-role binding to the engine view not yet integrated (see report)"
+   ],
+   "bound": {
+    "scene": true,
+    "icon": true,
+    "audioCues": [
+     "engage",
+     "finish",
+     "settle"
+    ],
+    "policy": "play"
+   },
+   "layeredArt": "HOLD — per-role binding to the engine view not yet integrated (see report)",
+   "background": "ACTIVE",
+   "menuIcon": "ACTIVE"
+  },
+  {
+   "id": "pz_tan",
+   "title": "تانغرام المربعات",
+   "group": "puzzle77",
+   "status": "PASS",
+   "fail": [],
+   "hold": [],
+   "bound": {
+    "scene": true,
+    "icon": true,
+    "audioCues": [
+     "engage",
+     "finish",
+     "settle"
+    ],
+    "policy": "play"
+   },
+   "layeredArt": "KEEP — current runtime art (FIRST40 R01 delivered no new pairs; MASTERS decision «حفظ»)",
+   "background": "ACTIVE",
+   "menuIcon": "ACTIVE"
+  },
+  {
+   "id": "pz_tent",
+   "title": "الخيام والأشجار",
+   "group": "puzzle77",
+   "status": "PASS",
+   "fail": [],
+   "hold": [],
+   "bound": {
+    "scene": true,
+    "icon": true,
+    "audioCues": [
+     "engage",
+     "finish",
+     "settle"
+    ],
+    "policy": "play"
+   },
+   "layeredArt": "KEEP — current runtime art (FIRST40 R01 delivered no new pairs; MASTERS decision «حفظ»)",
+   "background": "ACTIVE",
+   "menuIcon": "ACTIVE"
+  },
+  {
+   "id": "pz_door",
+   "title": "أبواب القصر",
+   "group": "puzzle77",
+   "status": "PASS",
+   "fail": [],
+   "hold": [],
+   "bound": {
+    "scene": true,
+    "icon": true,
+    "audioCues": [
+     "engage",
+     "finish",
+     "settle"
+    ],
+    "policy": "play"
+   },
+   "layeredArt": "KEEP — current runtime art (FIRST40 R01 delivered no new pairs; MASTERS decision «حفظ»)",
+   "background": "ACTIVE",
+   "menuIcon": "ACTIVE"
+  },
+  {
+   "id": "pz_lights",
+   "title": "أطفئ الأنوار",
+   "group": "puzzle77",
+   "status": "PASS",
+   "fail": [],
+   "hold": [],
+   "bound": {
+    "scene": true,
+    "icon": true,
+    "audioCues": [
+     "engage",
+     "finish",
+     "settle"
+    ],
+    "policy": "play"
+   },
+   "layeredArt": "KEEP — current runtime art (FIRST40 R01 delivered no new pairs; MASTERS decision «حفظ»)",
+   "background": "ACTIVE",
+   "menuIcon": "ACTIVE"
+  },
+  {
+   "id": "pz_untangle",
+   "title": "فك التشابك",
+   "group": "puzzle77",
+   "status": "PASS",
+   "fail": [],
+   "hold": [],
+   "bound": {
+    "scene": true,
+    "icon": true,
+    "audioCues": [
+     "engage",
+     "finish",
+     "settle"
+    ],
+    "policy": "play"
+   },
+   "layeredArt": "KEEP — current runtime art (FIRST40 R01 delivered no new pairs; MASTERS decision «حفظ»)",
+   "background": "ACTIVE",
+   "menuIcon": "ACTIVE"
+  },
+  {
+   "id": "pz_stroke",
+   "title": "بخط واحد",
+   "group": "puzzle77",
+   "status": "PASS",
+   "fail": [],
+   "hold": [],
+   "bound": {
+    "scene": true,
+    "icon": true,
+    "audioCues": [
+     "engage",
+     "finish",
+     "settle"
+    ],
+    "policy": "play"
+   },
+   "layeredArt": "KEEP — current runtime art (FIRST40 R01 delivered no new pairs; MASTERS decision «حفظ»)",
+   "background": "ACTIVE",
+   "menuIcon": "ACTIVE"
+  },
+  {
+   "id": "pz_binary",
+   "title": "شمس وقمر",
+   "group": "puzzle77",
+   "status": "PASS",
+   "fail": [],
+   "hold": [],
+   "bound": {
+    "scene": true,
+    "icon": true,
+    "audioCues": [
+     "engage",
+     "finish",
+     "settle"
+    ],
+    "policy": "play"
+   },
+   "layeredArt": "KEEP — current runtime art (FIRST40 R01 delivered no new pairs; MASTERS decision «حفظ»)",
+   "background": "ACTIVE",
+   "menuIcon": "ACTIVE"
+  },
+  {
+   "id": "pz_ice",
+   "title": "الجليد المنزلق",
+   "group": "puzzle77",
+   "status": "HOLD",
+   "fail": [],
+   "hold": [
+    "layeredArt: HOLD — per-role binding to the engine view not yet integrated (see report)"
+   ],
+   "bound": {
+    "scene": true,
+    "icon": true,
+    "audioCues": [
+     "engage",
+     "finish",
+     "settle"
+    ],
+    "policy": "play"
+   },
+   "layeredArt": "HOLD — per-role binding to the engine view not yet integrated (see report)",
+   "background": "ACTIVE",
+   "menuIcon": "ACTIVE"
+  },
+  {
+   "id": "pz_tpath",
+   "title": "خريطة القرصان",
+   "group": "puzzle77",
+   "status": "PASS",
+   "fail": [],
+   "hold": [],
+   "bound": {
+    "scene": true,
+    "icon": true,
+    "audioCues": [
+     "engage",
+     "finish",
+     "settle"
+    ],
+    "policy": "play"
+   },
+   "layeredArt": "KEEP — current runtime art (FIRST40 R01 delivered no new pairs; MASTERS decision «حفظ»)",
+   "background": "ACTIVE",
+   "menuIcon": "ACTIVE"
+  },
+  {
+   "id": "pz_xreef",
+   "title": "ممر الشعاب",
+   "group": "puzzle77",
+   "status": "PASS",
+   "fail": [],
+   "hold": [],
+   "bound": {
+    "scene": true,
+    "icon": true,
+    "audioCues": [
+     "engage",
+     "finish",
+     "settle"
+    ],
+    "policy": "play"
+   },
+   "layeredArt": "KEEP — current runtime art (FIRST40 R01 delivered no new pairs; MASTERS decision «حفظ»)",
+   "background": "ACTIVE",
+   "menuIcon": "ACTIVE"
+  },
+  {
+   "id": "pz_xbridge",
+   "title": "جسر الوادي",
+   "group": "puzzle77",
+   "status": "HOLD",
+   "fail": [],
+   "hold": [
+    "layeredArt: HOLD — per-role binding to the engine view not yet integrated (see report)"
+   ],
+   "bound": {
+    "scene": true,
+    "icon": true,
+    "audioCues": [
+     "engage",
+     "finish",
+     "settle"
+    ],
+    "policy": "play"
+   },
+   "layeredArt": "HOLD — per-role binding to the engine view not yet integrated (see report)",
+   "background": "ACTIVE",
+   "menuIcon": "ACTIVE"
+  },
+  {
+   "id": "pz_xcave",
+   "title": "مشاعل الكهف",
+   "group": "puzzle77",
+   "status": "PASS",
+   "fail": [],
+   "hold": [],
+   "bound": {
+    "scene": true,
+    "icon": true,
+    "audioCues": [
+     "engage",
+     "finish",
+     "settle"
+    ],
+    "policy": "play"
+   },
+   "layeredArt": "KEEP — current runtime art (FIRST40 R01 delivered no new pairs; MASTERS decision «حفظ»)",
+   "background": "ACTIVE",
+   "menuIcon": "ACTIVE"
+  },
+  {
+   "id": "pz_xloot",
+   "title": "قسمة الغنيمة",
+   "group": "puzzle77",
+   "status": "HOLD",
+   "fail": [],
+   "hold": [
+    "layeredArt: HOLD — per-role binding to the engine view not yet integrated (see report)"
+   ],
+   "bound": {
+    "scene": true,
+    "icon": true,
+    "audioCues": [
+     "engage",
+     "finish",
+     "settle"
+    ],
+    "policy": "play"
+   },
+   "layeredArt": "HOLD — per-role binding to the engine view not yet integrated (see report)",
+   "background": "ACTIVE",
+   "menuIcon": "ACTIVE"
+  },
+  {
+   "id": "pz_tmap",
+   "title": "أين دُفن الكنز؟",
+   "group": "puzzle77",
+   "status": "HOLD",
+   "fail": [],
+   "hold": [
+    "layeredArt: HOLD — per-role binding to the engine view not yet integrated (see report)"
+   ],
+   "bound": {
+    "scene": true,
+    "icon": true,
+    "audioCues": [
+     "entry",
+     "exit"
+    ],
+    "policy": "menu-only"
+   },
+   "layeredArt": "HOLD — per-role binding to the engine view not yet integrated (see report)",
+   "background": "ACTIVE",
+   "menuIcon": "ACTIVE"
+  },
+  {
+   "id": "pz_tdig",
+   "title": "احفر بذكاء",
+   "group": "puzzle77",
+   "status": "PASS",
+   "fail": [],
+   "hold": [],
+   "bound": {
+    "scene": true,
+    "icon": true,
+    "audioCues": [
+     "engage",
+     "finish",
+     "settle"
+    ],
+    "policy": "play"
+   },
+   "layeredArt": "KEEP — current runtime art (FIRST40 R01 delivered no new pairs; MASTERS decision «حفظ»)",
+   "background": "ACTIVE",
+   "menuIcon": "ACTIVE"
+  },
+  {
+   "id": "pz_xlock",
+   "title": "قفل الصندوق",
+   "group": "puzzle77",
+   "status": "PASS",
+   "fail": [],
+   "hold": [],
+   "bound": {
+    "scene": true,
+    "icon": true,
+    "audioCues": [
+     "engage",
+     "finish",
+     "settle"
+    ],
+    "policy": "play"
+   },
+   "layeredArt": "KEEP — current runtime art (FIRST40 R01 delivered no new pairs; MASTERS decision «حفظ»)",
+   "background": "ACTIVE",
+   "menuIcon": "ACTIVE"
+  },
+  {
+   "id": "pz_yhold",
+   "title": "السفينة الغارقة",
+   "group": "puzzle77",
+   "status": "HOLD",
+   "fail": [],
+   "hold": [
+    "layeredArt: HOLD — per-role binding to the engine view not yet integrated (see report)"
+   ],
+   "bound": {
+    "scene": true,
+    "icon": true,
+    "audioCues": [
+     "engage",
+     "finish",
+     "settle"
+    ],
+    "policy": "play"
+   },
+   "layeredArt": "HOLD — per-role binding to the engine view not yet integrated (see report)",
+   "background": "ACTIVE",
+   "menuIcon": "ACTIVE"
+  },
+  {
+   "id": "pz_ytide",
+   "title": "صخور المدّ",
+   "group": "puzzle77",
+   "status": "HOLD",
+   "fail": [],
+   "hold": [
+    "layeredArt: HOLD — per-role binding to the engine view not yet integrated (see report)"
+   ],
+   "bound": {
+    "scene": true,
+    "icon": true,
+    "audioCues": [
+     "engage",
+     "finish",
+     "settle"
+    ],
+    "policy": "play"
+   },
+   "layeredArt": "HOLD — per-role binding to the engine view not yet integrated (see report)",
+   "background": "ACTIVE",
+   "menuIcon": "ACTIVE"
+  },
+  {
+   "id": "pz_ydoor",
+   "title": "باب المعبد",
+   "group": "puzzle77",
+   "status": "HOLD",
+   "fail": [],
+   "hold": [
+    "layeredArt: HOLD — per-role binding to the engine view not yet integrated (see report)"
+   ],
+   "bound": {
+    "scene": true,
+    "icon": true,
+    "audioCues": [
+     "engage",
+     "finish",
+     "settle"
+    ],
+    "policy": "play"
+   },
+   "layeredArt": "HOLD — per-role binding to the engine view not yet integrated (see report)",
+   "background": "ACTIVE",
+   "menuIcon": "ACTIVE"
+  },
+  {
+   "id": "pz_zcomp",
+   "title": "بوصلة النجوم",
+   "group": "puzzle77",
+   "status": "HOLD",
+   "fail": [],
+   "hold": [
+    "layeredArt: HOLD — per-role binding to the engine view not yet integrated (see report)"
+   ],
+   "bound": {
+    "scene": true,
+    "icon": true,
+    "audioCues": [
+     "entry",
+     "exit"
+    ],
+    "policy": "menu-only"
+   },
+   "layeredArt": "HOLD — per-role binding to the engine view not yet integrated (see report)",
+   "background": "ACTIVE",
+   "menuIcon": "ACTIVE"
+  },
+  {
+   "id": "pz_zroute",
+   "title": "الطريق الآمن",
+   "group": "puzzle77",
+   "status": "HOLD",
+   "fail": [],
+   "hold": [
+    "layeredArt: HOLD — per-role binding to the engine view not yet integrated (see report)"
+   ],
+   "bound": {
+    "scene": true,
+    "icon": true,
+    "audioCues": [
+     "entry",
+     "exit"
+    ],
+    "policy": "menu-only"
+   },
+   "layeredArt": "HOLD — per-role binding to the engine view not yet integrated (see report)",
+   "background": "ACTIVE",
+   "menuIcon": "ACTIVE"
+  },
+  {
+   "id": "pz_zcur",
+   "title": "بوابات المرجان",
+   "group": "puzzle77",
+   "status": "HOLD",
+   "fail": [],
+   "hold": [
+    "layeredArt: HOLD — per-role binding to the engine view not yet integrated (see report)"
+   ],
+   "bound": {
+    "scene": true,
+    "icon": true,
+    "audioCues": [
+     "entry",
+     "exit"
+    ],
+    "policy": "menu-only"
+   },
+   "layeredArt": "HOLD — per-role binding to the engine view not yet integrated (see report)",
+   "background": "ACTIVE",
+   "menuIcon": "ACTIVE"
+  },
+  {
+   "id": "pz_zcode",
+   "title": "سجلات القبطان",
+   "group": "puzzle77",
+   "status": "HOLD",
+   "fail": [],
+   "hold": [
+    "audioDelta: HOLD — listening on iPhone required",
+    "layeredArt: HOLD — per-role binding to the engine view not yet integrated (see report)"
+   ],
+   "bound": {
+    "scene": true,
+    "icon": true,
+    "audioCues": [
+     "entry",
+     "exit"
+    ],
+    "policy": "menu-only"
+   },
+   "layeredArt": "HOLD — per-role binding to the engine view not yet integrated (see report)",
+   "background": "ACTIVE",
+   "menuIcon": "ACTIVE"
+  },
+  {
+   "id": "pz_zharp",
+   "title": "قيثارة الحورية",
+   "group": "puzzle77",
+   "status": "HOLD",
+   "fail": [],
+   "hold": [
+    "layeredArt: HOLD — per-role binding to the engine view not yet integrated (see report)"
+   ],
+   "bound": {
+    "scene": true,
+    "icon": true,
+    "audioCues": [
+     "entry",
+     "exit"
+    ],
+    "policy": "menu-only"
+   },
+   "layeredArt": "HOLD — per-role binding to the engine view not yet integrated (see report)",
+   "background": "ACTIVE",
+   "menuIcon": "ACTIVE"
+  },
+  {
+   "id": "pz_zshadow",
+   "title": "ظلال الخندق",
+   "group": "puzzle77",
+   "status": "HOLD",
+   "fail": [],
+   "hold": [
+    "layeredArt: HOLD — per-role binding to the engine view not yet integrated (see report)"
+   ],
+   "bound": {
+    "scene": true,
+    "icon": true,
+    "audioCues": [
+     "entry",
+     "exit"
+    ],
+    "policy": "menu-only"
+   },
+   "layeredArt": "HOLD — per-role binding to the engine view not yet integrated (see report)",
+   "background": "ACTIVE",
+   "menuIcon": "ACTIVE"
+  },
+  {
+   "id": "pz_znim",
+   "title": "لعبة التنين",
+   "group": "puzzle77",
+   "status": "HOLD",
+   "fail": [],
+   "hold": [
+    "layeredArt: HOLD — per-role binding to the engine view not yet integrated (see report)"
+   ],
+   "bound": {
+    "scene": true,
+    "icon": true,
+    "audioCues": [
+     "entry",
+     "exit"
+    ],
+    "policy": "menu-only"
+   },
+   "layeredArt": "HOLD — per-role binding to the engine view not yet integrated (see report)",
+   "background": "ACTIVE",
+   "menuIcon": "ACTIVE"
+  },
+  {
+   "id": "pz_zthrone",
+   "title": "عرش المحيط",
+   "group": "puzzle77",
+   "status": "HOLD",
+   "fail": [],
+   "hold": [
+    "layeredArt: HOLD — per-role binding to the engine view not yet integrated (see report)"
+   ],
+   "bound": {
+    "scene": true,
+    "icon": true,
+    "audioCues": [
+     "entry",
+     "exit"
+    ],
+    "policy": "menu-only"
+   },
+   "layeredArt": "HOLD — per-role binding to the engine view not yet integrated (see report)",
+   "background": "ACTIVE",
+   "menuIcon": "ACTIVE"
+  },
+  {
+   "id": "pz_plock",
+   "title": "أقفال البوابة",
+   "group": "puzzle77",
+   "status": "PASS",
+   "fail": [],
+   "hold": [],
+   "bound": {
+    "scene": true,
+    "icon": true,
+    "audioCues": [
+     "engage",
+     "finish",
+     "settle"
+    ],
+    "policy": "play"
+   },
+   "layeredArt": "KEEP — current runtime art (FIRST40 R01 delivered no new pairs; MASTERS decision «حفظ»)",
+   "background": "ACTIVE",
+   "menuIcon": "ACTIVE"
+  },
+  {
+   "id": "pz_pliar",
+   "title": "التماثيل المتكلمة",
+   "group": "puzzle77",
+   "status": "HOLD",
+   "fail": [],
+   "hold": [
+    "layeredArt: HOLD — per-role binding to the engine view not yet integrated (see report)"
+   ],
+   "bound": {
+    "scene": true,
+    "icon": true,
+    "audioCues": [
+     "entry",
+     "exit"
+    ],
+    "policy": "menu-only"
+   },
+   "layeredArt": "HOLD — per-role binding to the engine view not yet integrated (see report)",
+   "background": "ACTIVE",
+   "menuIcon": "ACTIVE"
+  },
+  {
+   "id": "pz_pclock",
+   "title": "برج الساعات",
+   "group": "puzzle77",
+   "status": "HOLD",
+   "fail": [],
+   "hold": [
+    "layeredArt: HOLD — per-role binding to the engine view not yet integrated (see report)"
+   ],
+   "bound": {
+    "scene": true,
+    "icon": true,
+    "audioCues": [
+     "bell",
+     "engage",
+     "escapement",
+     "finish",
+     "settle"
+    ],
+    "policy": "play"
+   },
+   "layeredArt": "HOLD — per-role binding to the engine view not yet integrated (see report)",
+   "background": "ACTIVE",
+   "menuIcon": "ACTIVE"
+  },
+  {
+   "id": "pz_pboss1",
+   "title": "اختبار حارس البوابة",
+   "group": "puzzle77",
+   "status": "HOLD",
+   "fail": [],
+   "hold": [
+    "layeredArt: HOLD — per-role binding to the engine view not yet integrated (see report)"
+   ],
+   "bound": {
+    "scene": true,
+    "icon": true,
+    "audioCues": [
+     "engage",
+     "finish",
+     "settle"
+    ],
+    "policy": "play"
+   },
+   "layeredArt": "HOLD — per-role binding to the engine view not yet integrated (see report)",
+   "background": "ACTIVE",
+   "menuIcon": "ACTIVE"
+  },
+  {
+   "id": "pz_plib",
+   "title": "صفحات اليوميات",
+   "group": "puzzle77",
+   "status": "PASS",
+   "fail": [],
+   "hold": [],
+   "bound": {
+    "scene": true,
+    "icon": true,
+    "audioCues": [
+     "engage",
+     "finish",
+     "settle"
+    ],
+    "policy": "play"
+   },
+   "layeredArt": "KEEP — current runtime art (FIRST40 R01 delivered no new pairs; MASTERS decision «حفظ»)",
+   "background": "ACTIVE",
+   "menuIcon": "ACTIVE"
+  },
+  {
+   "id": "pz_pmirror",
+   "title": "مرايا الألوان",
+   "group": "puzzle77",
+   "status": "HOLD",
+   "fail": [],
+   "hold": [
+    "layeredArt: HOLD — per-role binding to the engine view not yet integrated (see report)"
+   ],
+   "bound": {
+    "scene": true,
+    "icon": true,
+    "audioCues": [
+     "entry",
+     "exit"
+    ],
+    "policy": "menu-only"
+   },
+   "layeredArt": "HOLD — per-role binding to the engine view not yet integrated (see report)",
+   "background": "ACTIVE",
+   "menuIcon": "ACTIVE"
+  },
+  {
+   "id": "pz_pgarden",
+   "title": "قنوات الحديقة",
+   "group": "puzzle77",
+   "status": "PASS",
+   "fail": [],
+   "hold": [],
+   "bound": {
+    "scene": true,
+    "icon": true,
+    "audioCues": [
+     "engage",
+     "finish",
+     "settle"
+    ],
+    "policy": "play"
+   },
+   "layeredArt": "KEEP — current runtime art (FIRST40 R01 delivered no new pairs; MASTERS decision «حفظ»)",
+   "background": "ACTIVE",
+   "menuIcon": "ACTIVE"
+  },
+  {
+   "id": "pz_pqueen",
+   "title": "تحدي ملكة المرايا",
+   "group": "puzzle77",
+   "status": "HOLD",
+   "fail": [],
+   "hold": [
+    "layeredArt: HOLD — per-role binding to the engine view not yet integrated (see report)"
+   ],
+   "bound": {
+    "scene": true,
+    "icon": true,
+    "audioCues": [
+     "entry",
+     "exit"
+    ],
+    "policy": "menu-only"
+   },
+   "layeredArt": "HOLD — per-role binding to the engine view not yet integrated (see report)",
+   "background": "ACTIVE",
+   "menuIcon": "ACTIVE"
+  },
+  {
+   "id": "pz_parm",
+   "title": "تركيب الأدوات",
+   "group": "puzzle77",
+   "status": "HOLD",
+   "fail": [],
+   "hold": [
+    "layeredArt: HOLD — per-role binding to the engine view not yet integrated (see report)"
+   ],
+   "bound": {
+    "scene": true,
+    "icon": true,
+    "audioCues": [
+     "entry",
+     "exit"
+    ],
+    "policy": "menu-only"
+   },
+   "layeredArt": "HOLD — per-role binding to the engine view not yet integrated (see report)",
+   "background": "ACTIVE",
+   "menuIcon": "ACTIVE"
+  },
+  {
+   "id": "pz_pjail",
+   "title": "شهادات السجناء",
+   "group": "puzzle77",
+   "status": "HOLD",
+   "fail": [],
+   "hold": [
+    "layeredArt: HOLD — per-role binding to the engine view not yet integrated (see report)",
+    "heroCandidate: rawaa rawaa_journal — HOLD / approved pose per state required / Claude"
+   ],
+   "bound": {
+    "scene": true,
+    "icon": true,
+    "audioCues": [
+     "entry",
+     "exit"
+    ],
+    "policy": "menu-only"
+   },
+   "layeredArt": "HOLD — per-role binding to the engine view not yet integrated (see report)",
+   "background": "ACTIVE",
+   "menuIcon": "ACTIVE"
+  },
+  {
+   "id": "pz_pobs",
+   "title": "الخريطتان الشفافتان",
+   "group": "puzzle77",
+   "status": "HOLD",
+   "fail": [],
+   "hold": [
+    "audioDelta: HOLD — listening on iPhone required",
+    "layeredArt: HOLD — per-role binding to the engine view not yet integrated (see report)"
+   ],
+   "bound": {
+    "scene": true,
+    "icon": true,
+    "audioCues": [
+     "entry",
+     "exit"
+    ],
+    "policy": "menu-only"
+   },
+   "layeredArt": "HOLD — per-role binding to the engine view not yet integrated (see report)",
+   "background": "ACTIVE",
+   "menuIcon": "ACTIVE"
+  },
+  {
+   "id": "pz_peng",
+   "title": "اختبار مهندس الساعات",
+   "group": "puzzle77",
+   "status": "HOLD",
+   "fail": [],
+   "hold": [
+    "layeredArt: HOLD — per-role binding to the engine view not yet integrated (see report)",
+    "heroCandidate: nuha nuha_gear_discovery — HOLD / approved pose per state required / Claude"
+   ],
+   "bound": {
+    "scene": true,
+    "icon": true,
+    "audioCues": [
+     "entry",
+     "exit"
+    ],
+    "policy": "menu-only"
+   },
+   "layeredArt": "HOLD — per-role binding to the engine view not yet integrated (see report)",
+   "background": "ACTIVE",
+   "menuIcon": "ACTIVE"
+  },
+  {
+   "id": "pz_pmaze",
+   "title": "المتاهة الدوّارة",
+   "group": "puzzle77",
+   "status": "HOLD",
+   "fail": [],
+   "hold": [
+    "layeredArt: HOLD — per-role binding to the engine view not yet integrated (see report)"
+   ],
+   "bound": {
+    "scene": true,
+    "icon": true,
+    "audioCues": [
+     "engage",
+     "finish",
+     "settle"
+    ],
+    "policy": "play"
+   },
+   "layeredArt": "HOLD — per-role binding to the engine view not yet integrated (see report)",
+   "background": "ACTIVE",
+   "menuIcon": "ACTIVE"
+  },
+  {
+   "id": "pz_pcrypt",
+   "title": "النقش المخفي",
+   "group": "puzzle77",
+   "status": "HOLD",
+   "fail": [],
+   "hold": [
+    "layeredArt: HOLD — per-role binding to the engine view not yet integrated (see report)"
+   ],
+   "bound": {
+    "scene": true,
+    "icon": true,
+    "audioCues": [
+     "entry",
+     "exit"
+    ],
+    "policy": "menu-only"
+   },
+   "layeredArt": "HOLD — per-role binding to the engine view not yet integrated (see report)",
+   "background": "ACTIVE",
+   "menuIcon": "ACTIVE"
+  },
+  {
+   "id": "pz_pvalve",
+   "title": "صمامات الأعماق",
+   "group": "puzzle77",
+   "status": "HOLD",
+   "fail": [],
+   "hold": [
+    "layeredArt: HOLD — per-role binding to the engine view not yet integrated (see report)"
+   ],
+   "bound": {
+    "scene": true,
+    "icon": true,
+    "audioCues": [
+     "entry",
+     "exit"
+    ],
+    "policy": "menu-only"
+   },
+   "layeredArt": "HOLD — per-role binding to the engine view not yet integrated (see report)",
+   "background": "ACTIVE",
+   "menuIcon": "ACTIVE"
+  },
+  {
+   "id": "pz_plast",
+   "title": "تحدي السجين الأخير",
+   "group": "puzzle77",
+   "status": "HOLD",
+   "fail": [],
+   "hold": [
+    "audioDelta: HOLD — listening on iPhone required",
+    "layeredArt: HOLD — per-role binding to the engine view not yet integrated (see report)"
+   ],
+   "bound": {
+    "scene": true,
+    "icon": true,
+    "audioCues": [
+     "entry",
+     "exit"
+    ],
+    "policy": "menu-only"
+   },
+   "layeredArt": "HOLD — per-role binding to the engine view not yet integrated (see report)",
+   "background": "ACTIVE",
+   "menuIcon": "ACTIVE"
+  },
+  {
+   "id": "pz_pdragon",
+   "title": "لغة التنانين",
+   "group": "puzzle77",
+   "status": "HOLD",
+   "fail": [],
+   "hold": [
+    "layeredArt: HOLD — per-role binding to the engine view not yet integrated (see report)"
+   ],
+   "bound": {
+    "scene": true,
+    "icon": true,
+    "audioCues": [
+     "entry",
+     "exit"
+    ],
+    "policy": "menu-only"
+   },
+   "layeredArt": "HOLD — per-role binding to the engine view not yet integrated (see report)",
+   "background": "ACTIVE",
+   "menuIcon": "ACTIVE"
+  },
+  {
+   "id": "pz_phall",
+   "title": "قاعة الملوك السبعة",
+   "group": "puzzle77",
+   "status": "HOLD",
+   "fail": [],
+   "hold": [
+    "layeredArt: HOLD — per-role binding to the engine view not yet integrated (see report)",
+    "heroCandidate: ward ward_expedition_ready — HOLD / approved pose per state required / Claude"
+   ],
+   "bound": {
+    "scene": true,
+    "icon": true,
+    "audioCues": [
+     "entry",
+     "exit"
+    ],
+    "policy": "menu-only"
+   },
+   "layeredArt": "HOLD — per-role binding to the engine view not yet integrated (see report)",
+   "background": "ACTIVE",
+   "menuIcon": "ACTIVE"
+  },
+  {
+   "id": "pz_pheart",
+   "title": "القلب الأخير",
+   "group": "puzzle77",
+   "status": "HOLD",
+   "fail": [],
+   "hold": [
+    "layeredArt: HOLD — per-role binding to the engine view not yet integrated (see report)",
+    "heroCandidate: nuha nuha_precision — HOLD / approved pose per state required / Claude"
+   ],
+   "bound": {
+    "scene": true,
+    "icon": true,
+    "audioCues": [
+     "entry",
+     "exit"
+    ],
+    "policy": "menu-only"
+   },
+   "layeredArt": "HOLD — per-role binding to the engine view not yet integrated (see report)",
+   "background": "ACTIVE",
+   "menuIcon": "ACTIVE"
+  },
+  {
+   "id": "pz_aarch",
+   "title": "أرشيف الرحلات",
+   "group": "puzzle77",
+   "status": "PASS",
+   "fail": [],
+   "hold": [],
+   "bound": {
+    "scene": true,
+    "icon": true,
+    "audioCues": [
+     "engage",
+     "finish",
+     "settle"
+    ],
+    "policy": "play"
+   },
+   "layeredArt": "KEEP — current runtime art (FIRST40 R01 delivered no new pairs; MASTERS decision «حفظ»)",
+   "background": "ACTIVE",
+   "menuIcon": "ACTIVE"
+  },
+  {
+   "id": "pz_aport",
+   "title": "ميناء ما وراء المد",
+   "group": "puzzle77",
+   "status": "PASS",
+   "fail": [],
+   "hold": [],
+   "bound": {
+    "scene": true,
+    "icon": true,
+    "audioCues": [
+     "engage",
+     "finish",
+     "settle"
+    ],
+    "policy": "play"
+   },
+   "layeredArt": "KEEP — current runtime art (FIRST40 R01 delivered no new pairs; MASTERS decision «حفظ»)",
+   "background": "ACTIVE",
+   "menuIcon": "ACTIVE"
+  },
+  {
+   "id": "pz_alight",
+   "title": "المنارة الأخيرة",
+   "group": "puzzle77",
+   "status": "HOLD",
+   "fail": [],
+   "hold": [
+    "layeredArt: HOLD — per-role binding to the engine view not yet integrated (see report)"
+   ],
+   "bound": {
+    "scene": true,
+    "icon": true,
+    "audioCues": [
+     "engage",
+     "finish",
+     "settle"
+    ],
+    "policy": "play"
+   },
+   "layeredArt": "HOLD — per-role binding to the engine view not yet integrated (see report)",
+   "background": "ACTIVE",
+   "menuIcon": "ACTIVE"
+  },
+  {
+   "id": "pz_acur",
+   "title": "حيث تعود الأشياء",
+   "group": "puzzle77",
+   "status": "HOLD",
+   "fail": [],
+   "hold": [
+    "layeredArt: HOLD — per-role binding to the engine view not yet integrated (see report)"
+   ],
+   "bound": {
+    "scene": true,
+    "icon": true,
+    "audioCues": [
+     "engage",
+     "finish",
+     "settle"
+    ],
+    "policy": "play"
+   },
+   "layeredArt": "HOLD — per-role binding to the engine view not yet integrated (see report)",
+   "background": "ACTIVE",
+   "menuIcon": "ACTIVE"
+  },
+  {
+   "id": "pz_ashell",
+   "title": "أغنية الأصداف",
+   "group": "puzzle77",
+   "status": "PASS",
+   "fail": [],
+   "hold": [],
+   "bound": {
+    "scene": true,
+    "icon": true,
+    "audioCues": [
+     "engage",
+     "finish",
+     "settle"
+    ],
+    "policy": "play"
+   },
+   "layeredArt": "KEEP — current runtime art (FIRST40 R01 delivered no new pairs; MASTERS decision «حفظ»)",
+   "background": "ACTIVE",
+   "menuIcon": "ACTIVE"
+  },
+  {
+   "id": "pz_aroot",
+   "title": "ممرات راعي الجذور",
+   "group": "puzzle77",
+   "status": "HOLD",
+   "fail": [],
+   "hold": [
+    "layeredArt: HOLD — per-role binding to the engine view not yet integrated (see report)"
+   ],
+   "bound": {
+    "scene": true,
+    "icon": true,
+    "audioCues": [
+     "entry",
+     "exit"
+    ],
+    "policy": "menu-only"
+   },
+   "layeredArt": "HOLD — per-role binding to the engine view not yet integrated (see report)",
+   "background": "ACTIVE",
+   "menuIcon": "ACTIVE"
+  },
+  {
+   "id": "pz_aring",
+   "title": "شجرة الأسماء",
+   "group": "puzzle77",
+   "status": "HOLD",
+   "fail": [],
+   "hold": [
+    "layeredArt: HOLD — per-role binding to the engine view not yet integrated (see report)"
+   ],
+   "bound": {
+    "scene": true,
+    "icon": true,
+    "audioCues": [
+     "entry",
+     "exit"
+    ],
+    "policy": "menu-only"
+   },
+   "layeredArt": "HOLD — per-role binding to the engine view not yet integrated (see report)",
+   "background": "ACTIVE",
+   "menuIcon": "ACTIVE"
+  },
+  {
+   "id": "pz_ashade",
+   "title": "ساعة الظل",
+   "group": "puzzle77",
+   "status": "HOLD",
+   "fail": [],
+   "hold": [
+    "layeredArt: HOLD — per-role binding to the engine view not yet integrated (see report)"
+   ],
+   "bound": {
+    "scene": true,
+    "icon": true,
+    "audioCues": [
+     "entry",
+     "exit"
+    ],
+    "policy": "menu-only"
+   },
+   "layeredArt": "HOLD — per-role binding to the engine view not yet integrated (see report)",
+   "background": "ACTIVE",
+   "menuIcon": "ACTIVE"
+  },
+  {
+   "id": "pz_aswarm",
+   "title": "سرب البياض",
+   "group": "puzzle77",
+   "status": "HOLD",
+   "fail": [],
+   "hold": [
+    "audioDelta: HOLD — listening on iPhone required",
+    "layeredArt: HOLD — per-role binding to the engine view not yet integrated (see report)"
+   ],
+   "bound": {
+    "scene": true,
+    "icon": true,
+    "audioCues": [
+     "entry",
+     "exit"
+    ],
+    "policy": "menu-only"
+   },
+   "layeredArt": "HOLD — per-role binding to the engine view not yet integrated (see report)",
+   "background": "ACTIVE",
+   "menuIcon": "ACTIVE"
+  },
+  {
+   "id": "pz_aecho",
+   "title": "مصدر الصوت",
+   "group": "puzzle77",
+   "status": "HOLD",
+   "fail": [],
+   "hold": [
+    "layeredArt: HOLD — per-role binding to the engine view not yet integrated (see report)"
+   ],
+   "bound": {
+    "scene": true,
+    "icon": true,
+    "audioCues": [
+     "entry",
+     "exit"
+    ],
+    "policy": "menu-only"
+   },
+   "layeredArt": "HOLD — per-role binding to the engine view not yet integrated (see report)",
+   "background": "ACTIVE",
+   "menuIcon": "ACTIVE"
+  },
+  {
+   "id": "pz_avsong",
+   "title": "الوادي يغني",
+   "group": "puzzle77",
+   "status": "HOLD",
+   "fail": [],
+   "hold": [
+    "layeredArt: HOLD — per-role binding to the engine view not yet integrated (see report)"
+   ],
+   "bound": {
+    "scene": true,
+    "icon": true,
+    "audioCues": [
+     "entry",
+     "exit"
+    ],
+    "policy": "menu-only"
+   },
+   "layeredArt": "HOLD — per-role binding to the engine view not yet integrated (see report)",
+   "background": "ACTIVE",
+   "menuIcon": "ACTIVE"
+  },
+  {
+   "id": "pz_agiant",
+   "title": "عادات العمالقة",
+   "group": "puzzle77",
+   "status": "HOLD",
+   "fail": [],
+   "hold": [
+    "layeredArt: HOLD — per-role binding to the engine view not yet integrated (see report)",
+    "heroCandidate: ward ward_secret_trace — HOLD / approved pose per state required / Claude"
+   ],
+   "bound": {
+    "scene": true,
+    "icon": true,
+    "audioCues": [
+     "entry",
+     "exit"
+    ],
+    "policy": "menu-only"
+   },
+   "layeredArt": "HOLD — per-role binding to the engine view not yet integrated (see report)",
+   "background": "ACTIVE",
+   "menuIcon": "ACTIVE"
+  },
+  {
+   "id": "pz_aherd",
+   "title": "عبور القطيع",
+   "group": "puzzle77",
+   "status": "HOLD",
+   "fail": [],
+   "hold": [
+    "layeredArt: HOLD — per-role binding to the engine view not yet integrated (see report)",
+    "heroCandidate: rawaa rawaa_spyglass — HOLD / approved pose per state required / Claude"
+   ],
+   "bound": {
+    "scene": true,
+    "icon": true,
+    "audioCues": [
+     "entry",
+     "exit"
+    ],
+    "policy": "menu-only"
+   },
+   "layeredArt": "HOLD — per-role binding to the engine view not yet integrated (see report)",
+   "background": "ACTIVE",
+   "menuIcon": "ACTIVE"
+  },
+  {
+   "id": "pz_abridge",
+   "title": "جسور الضباب",
+   "group": "puzzle77",
+   "status": "HOLD",
+   "fail": [],
+   "hold": [
+    "layeredArt: HOLD — per-role binding to the engine view not yet integrated (see report)",
+    "heroCandidate: nuha nuha_guide — HOLD / approved pose per state required / Claude"
+   ],
+   "bound": {
+    "scene": true,
+    "icon": true,
+    "audioCues": [
+     "entry",
+     "exit"
+    ],
+    "policy": "menu-only"
+   },
+   "layeredArt": "HOLD — per-role binding to the engine view not yet integrated (see report)",
+   "background": "ACTIVE",
+   "menuIcon": "ACTIVE"
+  },
+  {
+   "id": "pz_asilent",
+   "title": "الماء الصافي",
+   "group": "puzzle77",
+   "status": "HOLD",
+   "fail": [],
+   "hold": [
+    "layeredArt: HOLD — per-role binding to the engine view not yet integrated (see report)"
+   ],
+   "bound": {
+    "scene": true,
+    "icon": true,
+    "audioCues": [
+     "entry",
+     "exit"
+    ],
+    "policy": "menu-only"
+   },
+   "layeredArt": "HOLD — per-role binding to the engine view not yet integrated (see report)",
+   "background": "ACTIVE",
+   "menuIcon": "ACTIVE"
+  },
+  {
+   "id": "pz_alayer",
+   "title": "طبقات الزمن",
+   "group": "puzzle77",
+   "status": "HOLD",
+   "fail": [],
+   "hold": [
+    "layeredArt: HOLD — per-role binding to the engine view not yet integrated (see report)"
+   ],
+   "bound": {
+    "scene": true,
+    "icon": true,
+    "audioCues": [
+     "entry",
+     "exit"
+    ],
+    "policy": "menu-only"
+   },
+   "layeredArt": "HOLD — per-role binding to the engine view not yet integrated (see report)",
+   "background": "ACTIVE",
+   "menuIcon": "ACTIVE"
+  },
+  {
+   "id": "pz_acity",
+   "title": "المدينة الحية",
+   "group": "puzzle77",
+   "status": "HOLD",
+   "fail": [],
+   "hold": [
+    "layeredArt: HOLD — per-role binding to the engine view not yet integrated (see report)"
+   ],
+   "bound": {
+    "scene": true,
+    "icon": true,
+    "audioCues": [
+     "engage",
+     "finish",
+     "settle"
+    ],
+    "policy": "play"
+   },
+   "layeredArt": "HOLD — per-role binding to the engine view not yet integrated (see report)",
+   "background": "ACTIVE",
+   "menuIcon": "ACTIVE"
+  },
+  {
+   "id": "pz_asong",
+   "title": "أغاني الأعماق",
+   "group": "puzzle77",
+   "status": "HOLD",
+   "fail": [],
+   "hold": [
+    "layeredArt: HOLD — per-role binding to the engine view not yet integrated (see report)"
+   ],
+   "bound": {
+    "scene": true,
+    "icon": true,
+    "audioCues": [
+     "entry",
+     "exit"
+    ],
+    "policy": "menu-only"
+   },
+   "layeredArt": "HOLD — per-role binding to the engine view not yet integrated (see report)",
+   "background": "ACTIVE",
+   "menuIcon": "ACTIVE"
+  },
+  {
+   "id": "pz_aflow",
+   "title": "مفترقات التيار",
+   "group": "puzzle77",
+   "status": "HOLD",
+   "fail": [],
+   "hold": [
+    "layeredArt: HOLD — per-role binding to the engine view not yet integrated (see report)",
+    "heroCandidate: nuha nuha_precision — HOLD / approved pose per state required / Claude"
+   ],
+   "bound": {
+    "scene": true,
+    "icon": true,
+    "audioCues": [
+     "entry",
+     "exit"
+    ],
+    "policy": "menu-only"
+   },
+   "layeredArt": "HOLD — per-role binding to the engine view not yet integrated (see report)",
+   "background": "ACTIVE",
+   "menuIcon": "ACTIVE"
+  },
+  {
+   "id": "pz_arelic",
+   "title": "أرشيف الآثار الأولى",
+   "group": "puzzle77",
+   "status": "HOLD",
+   "fail": [],
+   "hold": [
+    "layeredArt: HOLD — per-role binding to the engine view not yet integrated (see report)"
+   ],
+   "bound": {
+    "scene": true,
+    "icon": true,
+    "audioCues": [
+     "entry",
+     "exit"
+    ],
+    "policy": "menu-only"
+   },
+   "layeredArt": "HOLD — per-role binding to the engine view not yet integrated (see report)",
+   "background": "ACTIVE",
+   "menuIcon": "ACTIVE"
+  },
+  {
+   "id": "pz_aheart",
+   "title": "قلب أَثْرَان",
+   "group": "puzzle77",
+   "status": "HOLD",
+   "fail": [],
+   "hold": [
+    "layeredArt: HOLD — per-role binding to the engine view not yet integrated (see report)",
+    "heroCandidate: ward ward_expedition_ready — HOLD / approved pose per state required / Claude"
+   ],
+   "bound": {
+    "scene": true,
+    "icon": true,
+    "audioCues": [
+     "entry",
+     "exit"
+    ],
+    "policy": "menu-only"
+   },
+   "layeredArt": "HOLD — per-role binding to the engine view not yet integrated (see report)",
+   "background": "ACTIVE",
+   "menuIcon": "ACTIVE"
+  },
+  {
+   "id": "NG03",
+   "title": "متحف الذاكرة",
+   "group": "brain16",
+   "status": "HOLD",
+   "fail": [],
+   "hold": [
+    "layeredArt: HOLD — per-role binding to the engine view not yet integrated (see report)",
+    "protection: immediate masking, no fade"
+   ],
+   "bound": {
+    "scene": null,
+    "icon": null,
+    "audioCues": [
+     "entry",
+     "finish"
+    ],
+    "policy": "phoenix"
+   },
+   "layeredArt": "HOLD — per-role binding to the engine view not yet integrated (see report)",
+   "background": "n/a",
+   "menuIcon": "ACTIVE"
+  },
+  {
+   "id": "NG04",
+   "title": "قصر الذاكرة",
+   "group": "brain16",
+   "status": "HOLD",
+   "fail": [],
+   "hold": [
+    "layeredArt: HOLD — per-role binding to the engine view not yet integrated (see report)"
+   ],
+   "bound": {
+    "scene": null,
+    "icon": null,
+    "audioCues": [
+     "entry",
+     "finish"
+    ],
+    "policy": "phoenix"
+   },
+   "layeredArt": "HOLD — per-role binding to the engine view not yet integrated (see report)",
+   "background": "n/a",
+   "menuIcon": "ACTIVE"
+  },
+  {
+   "id": "NG07",
+   "title": "الخريطة المقلوبة",
+   "group": "brain16",
+   "status": "HOLD",
+   "fail": [],
+   "hold": [
+    "layeredArt: HOLD — per-role binding to the engine view not yet integrated (see report)"
+   ],
+   "bound": {
+    "scene": null,
+    "icon": null,
+    "audioCues": [
+     "entry",
+     "finish"
+    ],
+    "policy": "phoenix"
+   },
+   "layeredArt": "HOLD — per-role binding to the engine view not yet integrated (see report)",
+   "background": "n/a",
+   "menuIcon": "ACTIVE"
+  },
+  {
+   "id": "NG08",
+   "title": "المدينة الدوارة",
+   "group": "brain16",
+   "status": "HOLD",
+   "fail": [],
+   "hold": [
+    "layeredArt: HOLD — per-role binding to the engine view not yet integrated (see report)"
+   ],
+   "bound": {
+    "scene": null,
+    "icon": null,
+    "audioCues": [
+     "entry",
+     "finish"
+    ],
+    "policy": "phoenix"
+   },
+   "layeredArt": "HOLD — per-role binding to the engine view not yet integrated (see report)",
+   "background": "n/a",
+   "menuIcon": "ACTIVE"
+  },
+  {
+   "id": "NG09",
+   "title": "طي الورق",
+   "group": "brain16",
+   "status": "HOLD",
+   "fail": [],
+   "hold": [
+    "layeredArt: HOLD — per-role binding to the engine view not yet integrated (see report)"
+   ],
+   "bound": {
+    "scene": null,
+    "icon": null,
+    "audioCues": [
+     "entry",
+     "finish"
+    ],
+    "policy": "phoenix"
+   },
+   "layeredArt": "HOLD — per-role binding to the engine view not yet integrated (see report)",
+   "background": "n/a",
+   "menuIcon": "ACTIVE"
+  },
+  {
+   "id": "NG10",
+   "title": "محقق الأنماط",
+   "group": "brain16",
+   "status": "HOLD",
+   "fail": [],
+   "hold": [
+    "layeredArt: HOLD — per-role binding to the engine view not yet integrated (see report)"
+   ],
+   "bound": {
+    "scene": null,
+    "icon": null,
+    "audioCues": [
+     "entry",
+     "finish"
+    ],
+    "policy": "phoenix"
+   },
+   "layeredArt": "HOLD — per-role binding to the engine view not yet integrated (see report)",
+   "background": "n/a",
+   "menuIcon": "ACTIVE"
+  },
+  {
+   "id": "NG22",
+   "title": "مختبر السببية",
+   "group": "brain16",
+   "status": "HOLD",
+   "fail": [],
+   "hold": [
+    "layeredArt: HOLD — per-role binding to the engine view not yet integrated (see report)"
+   ],
+   "bound": {
+    "scene": null,
+    "icon": null,
+    "audioCues": [
+     "entry",
+     "finish"
+    ],
+    "policy": "phoenix"
+   },
+   "layeredArt": "HOLD — per-role binding to the engine view not yet integrated (see report)",
+   "background": "n/a",
+   "menuIcon": "ACTIVE"
+  },
+  {
+   "id": "NG23",
+   "title": "ثمن المعلومة",
+   "group": "brain16",
+   "status": "HOLD",
+   "fail": [],
+   "hold": [
+    "layeredArt: HOLD — per-role binding to the engine view not yet integrated (see report)",
+    "protection: research HOLD until availability is settled"
+   ],
+   "bound": {
+    "scene": null,
+    "icon": null,
+    "audioCues": [
+     "entry",
+     "finish"
+    ],
+    "policy": "phoenix"
+   },
+   "layeredArt": "HOLD — per-role binding to the engine view not yet integrated (see report)",
+   "background": "n/a",
+   "menuIcon": "ACTIVE"
+  },
+  {
+   "id": "NG15",
+   "title": "السائق اليقظ",
+   "group": "brain16",
+   "status": "HOLD",
+   "fail": [],
+   "hold": [
+    "layeredArt: HOLD — per-role binding to the engine view not yet integrated (see report)",
+    "protection: measurement silence"
+   ],
+   "bound": {
+    "scene": null,
+    "icon": null,
+    "audioCues": [
+     "entry",
+     "finish"
+    ],
+    "policy": "phoenix"
+   },
+   "layeredArt": "HOLD — per-role binding to the engine view not yet integrated (see report)",
+   "background": "n/a",
+   "menuIcon": "ACTIVE"
+  },
+  {
+   "id": "NG16",
+   "title": "الرادار",
+   "group": "brain16",
+   "status": "HOLD",
+   "fail": [],
+   "hold": [
+    "layeredArt: HOLD — per-role binding to the engine view not yet integrated (see report)"
+   ],
+   "bound": {
+    "scene": null,
+    "icon": null,
+    "audioCues": [
+     "entry",
+     "finish"
+    ],
+    "policy": "phoenix"
+   },
+   "layeredArt": "HOLD — per-role binding to the engine view not yet integrated (see report)",
+   "background": "n/a",
+   "menuIcon": "ACTIVE"
+  },
+  {
+   "id": "NG17",
+   "title": "ساحة التحويل",
+   "group": "brain16",
+   "status": "HOLD",
+   "fail": [],
+   "hold": [
+    "layeredArt: HOLD — per-role binding to the engine view not yet integrated (see report)"
+   ],
+   "bound": {
+    "scene": null,
+    "icon": null,
+    "audioCues": [
+     "entry",
+     "finish"
+    ],
+    "policy": "phoenix"
+   },
+   "layeredArt": "HOLD — per-role binding to the engine view not yet integrated (see report)",
+   "background": "n/a",
+   "menuIcon": "ACTIVE"
+  },
+  {
+   "id": "NG21",
+   "title": "سرب الفراشات",
+   "group": "brain16",
+   "status": "HOLD",
+   "fail": [],
+   "hold": [
+    "layeredArt: HOLD — per-role binding to the engine view not yet integrated (see report)",
+    "protection: F01–F04 only; no W3 or substitute"
+   ],
+   "bound": {
+    "scene": null,
+    "icon": null,
+    "audioCues": [
+     "entry",
+     "finish"
+    ],
+    "policy": "phoenix"
+   },
+   "layeredArt": "HOLD — per-role binding to the engine view not yet integrated (see report)",
+   "background": "n/a",
+   "menuIcon": "ACTIVE"
+  },
+  {
+   "id": "NG06",
+   "title": "لا تنسَ!",
+   "group": "brain16",
+   "status": "HOLD",
+   "fail": [],
+   "hold": [
+    "layeredArt: HOLD — per-role binding to the engine view not yet integrated (see report)"
+   ],
+   "bound": {
+    "scene": null,
+    "icon": null,
+    "audioCues": [
+     "entry",
+     "finish"
+    ],
+    "policy": "phoenix"
+   },
+   "layeredArt": "HOLD — per-role binding to the engine view not yet integrated (see report)",
+   "background": "n/a",
+   "menuIcon": "ACTIVE"
+  },
+  {
+   "id": "NG13",
+   "title": "أوركسترا الذاكرة",
+   "group": "brain16",
+   "status": "HOLD",
+   "fail": [],
+   "hold": [
+    "layeredArt: HOLD — per-role binding to the engine view not yet integrated (see report)"
+   ],
+   "bound": {
+    "scene": null,
+    "icon": null,
+    "audioCues": [
+     "entry",
+     "finish"
+    ],
+    "policy": "phoenix"
+   },
+   "layeredArt": "HOLD — per-role binding to the engine view not yet integrated (see report)",
+   "background": "n/a",
+   "menuIcon": "ACTIVE"
+  },
+  {
+   "id": "NG24",
+   "title": "عين التقدير",
+   "group": "brain16",
+   "status": "HOLD",
+   "fail": [],
+   "hold": [
+    "layeredArt: HOLD — per-role binding to the engine view not yet integrated (see report)",
+    "protection: measurement silence"
+   ],
+   "bound": {
+    "scene": null,
+    "icon": null,
+    "audioCues": [
+     "entry",
+     "finish"
+    ],
+    "policy": "phoenix"
+   },
+   "layeredArt": "HOLD — per-role binding to the engine view not yet integrated (see report)",
+   "background": "n/a",
+   "menuIcon": "ACTIVE"
+  },
+  {
+   "id": "NG25",
+   "title": "محطة الأولويات",
+   "group": "brain16",
+   "status": "HOLD",
+   "fail": [],
+   "hold": [
+    "layeredArt: HOLD — per-role binding to the engine view not yet integrated (see report)"
+   ],
+   "bound": {
+    "scene": null,
+    "icon": null,
+    "audioCues": [
+     "entry",
+     "finish"
+    ],
+    "policy": "phoenix"
+   },
+   "layeredArt": "HOLD — per-role binding to the engine view not yet integrated (see report)",
+   "background": "n/a",
+   "menuIcon": "ACTIVE"
+  },
+  {
+   "id": "dual",
+   "title": "الثنائي N-Back",
+   "group": "classic40",
+   "status": "HOLD",
+   "fail": [],
+   "hold": [
+    "layeredArt: HOLD — per-role binding to the engine view not yet integrated (see report)"
+   ],
+   "bound": {
+    "scene": null,
+    "icon": null,
+    "audioCues": [
+     "entry",
+     "finish"
+    ],
+    "policy": "classic-hooks"
+   },
+   "layeredArt": "HOLD — per-role binding to the engine view not yet integrated (see report)",
+   "background": "n/a",
+   "menuIcon": "ACTIVE"
+  },
+  {
+   "id": "juggle",
+   "title": "الأرقام الطائرة",
+   "group": "classic40",
+   "status": "HOLD",
+   "fail": [],
+   "hold": [
+    "layeredArt: HOLD — per-role binding to the engine view not yet integrated (see report)"
+   ],
+   "bound": {
+    "scene": null,
+    "icon": null,
+    "audioCues": [
+     "entry",
+     "finish"
+    ],
+    "policy": "classic-hooks"
+   },
+   "layeredArt": "HOLD — per-role binding to the engine view not yet integrated (see report)",
+   "background": "n/a",
+   "menuIcon": "ACTIVE"
+  },
+  {
+   "id": "crash",
+   "title": "الدخيل",
+   "group": "classic40",
+   "status": "HOLD",
+   "fail": [],
+   "hold": [
+    "layeredArt: HOLD — per-role binding to the engine view not yet integrated (see report)"
+   ],
+   "bound": {
+    "scene": null,
+    "icon": null,
+    "audioCues": [
+     "entry",
+     "finish"
+    ],
+    "policy": "classic-hooks"
+   },
+   "layeredArt": "HOLD — per-role binding to the engine view not yet integrated (see report)",
+   "background": "n/a",
+   "menuIcon": "ACTIVE"
+  },
+  {
+   "id": "loci",
+   "title": "قصر الذاكرة",
+   "group": "classic40",
+   "status": "HOLD",
+   "fail": [],
+   "hold": [
+    "layeredArt: HOLD — per-role binding to the engine view not yet integrated (see report)"
+   ],
+   "bound": {
+    "scene": null,
+    "icon": null,
+    "audioCues": [
+     "entry",
+     "finish"
+    ],
+    "policy": "classic-hooks"
+   },
+   "layeredArt": "HOLD — per-role binding to the engine view not yet integrated (see report)",
+   "background": "n/a",
+   "menuIcon": "ACTIVE"
+  },
+  {
+   "id": "faces",
+   "title": "الأسماء والوجوه",
+   "group": "classic40",
+   "status": "HOLD",
+   "fail": [],
+   "hold": [
+    "layeredArt: HOLD — per-role binding to the engine view not yet integrated (see report)"
+   ],
+   "bound": {
+    "scene": null,
+    "icon": null,
+    "audioCues": [
+     "entry",
+     "finish"
+    ],
+    "policy": "classic-hooks"
+   },
+   "layeredArt": "HOLD — per-role binding to the engine view not yet integrated (see report)",
+   "background": "n/a",
+   "menuIcon": "ACTIVE"
+  },
+  {
+   "id": "cards",
+   "title": "بطاقاتي",
+   "group": "classic40",
+   "status": "HOLD",
+   "fail": [],
+   "hold": [
+    "layeredArt: HOLD — per-role binding to the engine view not yet integrated (see report)"
+   ],
+   "bound": {
+    "scene": null,
+    "icon": null,
+    "audioCues": [
+     "entry",
+     "finish"
+    ],
+    "policy": "classic-hooks"
+   },
+   "layeredArt": "HOLD — per-role binding to the engine view not yet integrated (see report)",
+   "background": "n/a",
+   "menuIcon": "ACTIVE"
+  },
+  {
+   "id": "mylist",
+   "title": "قصر ذاكرتك",
+   "group": "classic40",
+   "status": "HOLD",
+   "fail": [],
+   "hold": [
+    "layeredArt: HOLD — per-role binding to the engine view not yet integrated (see report)"
+   ],
+   "bound": {
+    "scene": null,
+    "icon": null,
+    "audioCues": [
+     "entry",
+     "finish"
+    ],
+    "policy": "classic-hooks"
+   },
+   "layeredArt": "HOLD — per-role binding to the engine view not yet integrated (see report)",
+   "background": "n/a",
+   "menuIcon": "ACTIVE"
+  },
+  {
+   "id": "pm",
+   "title": "لا تنسَ!",
+   "group": "classic40",
+   "status": "HOLD",
+   "fail": [],
+   "hold": [
+    "layeredArt: HOLD — per-role binding to the engine view not yet integrated (see report)"
+   ],
+   "bound": {
+    "scene": null,
+    "icon": null,
+    "audioCues": [
+     "entry",
+     "finish"
+    ],
+    "policy": "classic-hooks"
+   },
+   "layeredArt": "HOLD — per-role binding to the engine view not yet integrated (see report)",
+   "background": "n/a",
+   "menuIcon": "ACTIVE"
+  },
+  {
+   "id": "piano",
+   "title": "العازف",
+   "group": "classic40",
+   "status": "HOLD",
+   "fail": [],
+   "hold": [
+    "layeredArt: HOLD — per-role binding to the engine view not yet integrated (see report)"
+   ],
+   "bound": {
+    "scene": null,
+    "icon": null,
+    "audioCues": [
+     "entry",
+     "finish"
+    ],
+    "policy": "classic-hooks"
+   },
+   "layeredArt": "HOLD — per-role binding to the engine view not yet integrated (see report)",
+   "background": "n/a",
+   "menuIcon": "ACTIVE"
+  },
+  {
+   "id": "scene",
+   "title": "التفاصيل الدقيقة",
+   "group": "classic40",
+   "status": "HOLD",
+   "fail": [],
+   "hold": [
+    "layeredArt: HOLD — per-role binding to the engine view not yet integrated (see report)"
+   ],
+   "bound": {
+    "scene": null,
+    "icon": null,
+    "audioCues": [
+     "entry",
+     "finish"
+    ],
+    "policy": "classic-hooks"
+   },
+   "layeredArt": "HOLD — per-role binding to the engine view not yet integrated (see report)",
+   "background": "n/a",
+   "menuIcon": "ACTIVE"
+  },
+  {
+   "id": "symspan",
+   "title": "المرآة والمواقع",
+   "group": "classic40",
+   "status": "HOLD",
+   "fail": [],
+   "hold": [
+    "layeredArt: HOLD — per-role binding to the engine view not yet integrated (see report)"
+   ],
+   "bound": {
+    "scene": null,
+    "icon": null,
+    "audioCues": [
+     "entry",
+     "finish"
+    ],
+    "policy": "classic-hooks"
+   },
+   "layeredArt": "HOLD — per-role binding to the engine view not yet integrated (see report)",
+   "background": "n/a",
+   "menuIcon": "ACTIVE"
+  },
+  {
+   "id": "revspan",
+   "title": "الذاكرة العكسية",
+   "group": "classic40",
+   "status": "HOLD",
+   "fail": [],
+   "hold": [
+    "layeredArt: HOLD — per-role binding to the engine view not yet integrated (see report)"
+   ],
+   "bound": {
+    "scene": null,
+    "icon": null,
+    "audioCues": [
+     "entry",
+     "finish"
+    ],
+    "policy": "classic-hooks"
+   },
+   "layeredArt": "HOLD — per-role binding to the engine view not yet integrated (see report)",
+   "background": "n/a",
+   "menuIcon": "ACTIVE"
+  },
+  {
+   "id": "mmap",
+   "title": "الخريطة المقلوبة",
+   "group": "classic40",
+   "status": "HOLD",
+   "fail": [],
+   "hold": [
+    "layeredArt: HOLD — per-role binding to the engine view not yet integrated (see report)"
+   ],
+   "bound": {
+    "scene": null,
+    "icon": null,
+    "audioCues": [
+     "entry",
+     "finish"
+    ],
+    "policy": "classic-hooks"
+   },
+   "layeredArt": "HOLD — per-role binding to the engine view not yet integrated (see report)",
+   "background": "n/a",
+   "menuIcon": "ACTIVE"
+  },
+  {
+   "id": "compass",
+   "title": "البوصلة",
+   "group": "classic40",
+   "status": "HOLD",
+   "fail": [],
+   "hold": [
+    "layeredArt: HOLD — per-role binding to the engine view not yet integrated (see report)"
+   ],
+   "bound": {
+    "scene": null,
+    "icon": null,
+    "audioCues": [
+     "entry",
+     "finish"
+    ],
+    "policy": "classic-hooks"
+   },
+   "layeredArt": "HOLD — per-role binding to the engine view not yet integrated (see report)",
+   "background": "n/a",
+   "menuIcon": "ACTIVE"
+  },
+  {
+   "id": "nav",
+   "title": "الملّاح",
+   "group": "classic40",
+   "status": "HOLD",
+   "fail": [],
+   "hold": [
+    "layeredArt: HOLD — per-role binding to the engine view not yet integrated (see report)"
+   ],
+   "bound": {
+    "scene": null,
+    "icon": null,
+    "audioCues": [
+     "entry",
+     "finish"
+    ],
+    "policy": "classic-hooks"
+   },
+   "layeredArt": "HOLD — per-role binding to the engine view not yet integrated (see report)",
+   "background": "n/a",
+   "menuIcon": "ACTIVE"
+  },
+  {
+   "id": "fold",
+   "title": "طيّ الورق",
+   "group": "classic40",
+   "status": "HOLD",
+   "fail": [],
+   "hold": [
+    "layeredArt: HOLD — per-role binding to the engine view not yet integrated (see report)"
+   ],
+   "bound": {
+    "scene": null,
+    "icon": null,
+    "audioCues": [
+     "entry",
+     "finish"
+    ],
+    "policy": "classic-hooks"
+   },
+   "layeredArt": "HOLD — per-role binding to the engine view not yet integrated (see report)",
+   "background": "n/a",
+   "menuIcon": "ACTIVE"
+  },
+  {
+   "id": "matrix",
+   "title": "المصفوفات",
+   "group": "classic40",
+   "status": "HOLD",
+   "fail": [],
+   "hold": [
+    "layeredArt: HOLD — per-role binding to the engine view not yet integrated (see report)"
+   ],
+   "bound": {
+    "scene": null,
+    "icon": null,
+    "audioCues": [
+     "entry",
+     "finish"
+    ],
+    "policy": "classic-hooks"
+   },
+   "layeredArt": "HOLD — per-role binding to the engine view not yet integrated (see report)",
+   "background": "n/a",
+   "menuIcon": "ACTIVE"
+  },
+  {
+   "id": "series",
+   "title": "سلاسل الأنماط",
+   "group": "classic40",
+   "status": "HOLD",
+   "fail": [],
+   "hold": [
+    "layeredArt: HOLD — per-role binding to the engine view not yet integrated (see report)"
+   ],
+   "bound": {
+    "scene": null,
+    "icon": null,
+    "audioCues": [
+     "entry",
+     "finish"
+    ],
+    "policy": "classic-hooks"
+   },
+   "layeredArt": "HOLD — per-role binding to the engine view not yet integrated (see report)",
+   "background": "n/a",
+   "menuIcon": "ACTIVE"
+  },
+  {
+   "id": "xw",
+   "title": "الكلمات المتقاطعة",
+   "group": "classic40",
+   "status": "HOLD",
+   "fail": [],
+   "hold": [
+    "layeredArt: HOLD — per-role binding to the engine view not yet integrated (see report)"
+   ],
+   "bound": {
+    "scene": null,
+    "icon": null,
+    "audioCues": [
+     "entry",
+     "finish"
+    ],
+    "policy": "classic-hooks"
+   },
+   "layeredArt": "HOLD — per-role binding to the engine view not yet integrated (see report)",
+   "background": "n/a",
+   "menuIcon": "ACTIVE"
+  },
+  {
+   "id": "deduce",
+   "title": "محقق القواعد",
+   "group": "classic40",
+   "status": "HOLD",
+   "fail": [],
+   "hold": [
+    "layeredArt: HOLD — per-role binding to the engine view not yet integrated (see report)"
+   ],
+   "bound": {
+    "scene": null,
+    "icon": null,
+    "audioCues": [
+     "entry",
+     "finish"
+    ],
+    "policy": "classic-hooks"
+   },
+   "layeredArt": "HOLD — per-role binding to the engine view not yet integrated (see report)",
+   "background": "n/a",
+   "menuIcon": "ACTIVE"
+  },
+  {
+   "id": "hawk",
+   "title": "عين الصقر",
+   "group": "classic40",
+   "status": "HOLD",
+   "fail": [],
+   "hold": [
+    "layeredArt: HOLD — per-role binding to the engine view not yet integrated (see report)"
+   ],
+   "bound": {
+    "scene": null,
+    "icon": null,
+    "audioCues": [
+     "entry",
+     "finish"
+    ],
+    "policy": "classic-hooks"
+   },
+   "layeredArt": "HOLD — per-role binding to the engine view not yet integrated (see report)",
+   "background": "n/a",
+   "menuIcon": "ACTIVE"
+  },
+  {
+   "id": "glance",
+   "title": "لمحة العين",
+   "group": "classic40",
+   "status": "HOLD",
+   "fail": [],
+   "hold": [
+    "layeredArt: HOLD — per-role binding to the engine view not yet integrated (see report)"
+   ],
+   "bound": {
+    "scene": null,
+    "icon": null,
+    "audioCues": [
+     "entry",
+     "finish"
+    ],
+    "policy": "classic-hooks"
+   },
+   "layeredArt": "HOLD — per-role binding to the engine view not yet integrated (see report)",
+   "background": "n/a",
+   "menuIcon": "ACTIVE"
+  },
+  {
+   "id": "dd",
+   "title": "القرار المزدوج",
+   "group": "classic40",
+   "status": "HOLD",
+   "fail": [],
+   "hold": [
+    "layeredArt: HOLD — per-role binding to the engine view not yet integrated (see report)"
+   ],
+   "bound": {
+    "scene": null,
+    "icon": null,
+    "audioCues": [
+     "entry",
+     "finish"
+    ],
+    "policy": "classic-hooks"
+   },
+   "layeredArt": "HOLD — per-role binding to the engine view not yet integrated (see report)",
+   "background": "n/a",
+   "menuIcon": "ACTIVE"
+  },
+  {
+   "id": "racer",
+   "title": "السائق اليقظ",
+   "group": "classic40",
+   "status": "HOLD",
+   "fail": [],
+   "hold": [
+    "layeredArt: HOLD — per-role binding to the engine view not yet integrated (see report)"
+   ],
+   "bound": {
+    "scene": null,
+    "icon": null,
+    "audioCues": [
+     "entry",
+     "finish"
+    ],
+    "policy": "classic-hooks"
+   },
+   "layeredArt": "HOLD — per-role binding to the engine view not yet integrated (see report)",
+   "background": "n/a",
+   "menuIcon": "ACTIVE"
+  },
+  {
+   "id": "steps",
+   "title": "الخطوات الذكية",
+   "group": "classic40",
+   "status": "HOLD",
+   "fail": [],
+   "hold": [
+    "layeredArt: HOLD — per-role binding to the engine view not yet integrated (see report)"
+   ],
+   "bound": {
+    "scene": null,
+    "icon": null,
+    "audioCues": [
+     "entry",
+     "finish"
+    ],
+    "policy": "classic-hooks"
+   },
+   "layeredArt": "HOLD — per-role binding to the engine view not yet integrated (see report)",
+   "background": "n/a",
+   "menuIcon": "ACTIVE"
+  },
+  {
+   "id": "radar",
+   "title": "الرادار",
+   "group": "classic40",
+   "status": "HOLD",
+   "fail": [],
+   "hold": [
+    "layeredArt: HOLD — per-role binding to the engine view not yet integrated (see report)"
+   ],
+   "bound": {
+    "scene": null,
+    "icon": null,
+    "audioCues": [
+     "entry",
+     "finish"
+    ],
+    "policy": "classic-hooks"
+   },
+   "layeredArt": "HOLD — per-role binding to the engine view not yet integrated (see report)",
+   "background": "n/a",
+   "menuIcon": "ACTIVE"
+  },
+  {
+   "id": "mot",
+   "title": "تتبع الكرات",
+   "group": "classic40",
+   "status": "HOLD",
+   "fail": [],
+   "hold": [
+    "layeredArt: HOLD — per-role binding to the engine view not yet integrated (see report)"
+   ],
+   "bound": {
+    "scene": null,
+    "icon": null,
+    "audioCues": [
+     "entry",
+     "finish"
+    ],
+    "policy": "classic-hooks"
+   },
+   "layeredArt": "HOLD — per-role binding to the engine view not yet integrated (see report)",
+   "background": "n/a",
+   "menuIcon": "ACTIVE"
+  },
+  {
+   "id": "brake",
+   "title": "مكبح الاستجابة",
+   "group": "classic40",
+   "status": "HOLD",
+   "fail": [],
+   "hold": [
+    "layeredArt: HOLD — per-role binding to the engine view not yet integrated (see report)"
+   ],
+   "bound": {
+    "scene": null,
+    "icon": null,
+    "audioCues": [
+     "entry",
+     "finish"
+    ],
+    "policy": "classic-hooks"
+   },
+   "layeredArt": "HOLD — per-role binding to the engine view not yet integrated (see report)",
+   "background": "n/a",
+   "menuIcon": "ACTIVE"
+  },
+  {
+   "id": "conf",
+   "title": "متأكد؟",
+   "group": "classic40",
+   "status": "HOLD",
+   "fail": [],
+   "hold": [
+    "layeredArt: HOLD — per-role binding to the engine view not yet integrated (see report)"
+   ],
+   "bound": {
+    "scene": null,
+    "icon": null,
+    "audioCues": [
+     "entry",
+     "finish"
+    ],
+    "policy": "classic-hooks"
+   },
+   "layeredArt": "HOLD — per-role binding to the engine view not yet integrated (see report)",
+   "background": "n/a",
+   "menuIcon": "ACTIVE"
+  },
+  {
+   "id": "sw",
+   "title": "القاعدة المتغيرة",
+   "group": "classic40",
+   "status": "HOLD",
+   "fail": [],
+   "hold": [
+    "layeredArt: HOLD — per-role binding to the engine view not yet integrated (see report)"
+   ],
+   "bound": {
+    "scene": null,
+    "icon": null,
+    "audioCues": [
+     "entry",
+     "finish"
+    ],
+    "policy": "classic-hooks"
+   },
+   "layeredArt": "HOLD — per-role binding to the engine view not yet integrated (see report)",
+   "background": "n/a",
+   "menuIcon": "ACTIVE"
+  },
+  {
+   "id": "dx_cargo",
+   "title": "حمولة القبطان",
+   "group": "classic40",
+   "status": "HOLD",
+   "fail": [],
+   "hold": [
+    "layeredArt: HOLD — per-role binding to the engine view not yet integrated (see report)"
+   ],
+   "bound": {
+    "scene": null,
+    "icon": null,
+    "audioCues": [
+     "entry",
+     "finish"
+    ],
+    "policy": "classic-hooks"
+   },
+   "layeredArt": "HOLD — per-role binding to the engine view not yet integrated (see report)",
+   "background": "n/a",
+   "menuIcon": "ACTIVE"
+  },
+  {
+   "id": "dx_pack",
+   "title": "ألواح الجسر",
+   "group": "classic40",
+   "status": "HOLD",
+   "fail": [],
+   "hold": [
+    "layeredArt: HOLD — per-role binding to the engine view not yet integrated (see report)"
+   ],
+   "bound": {
+    "scene": null,
+    "icon": null,
+    "audioCues": [
+     "entry",
+     "finish"
+    ],
+    "policy": "classic-hooks"
+   },
+   "layeredArt": "HOLD — per-role binding to the engine view not yet integrated (see report)",
+   "background": "n/a",
+   "menuIcon": "ACTIVE"
+  },
+  {
+   "id": "dx_sort",
+   "title": "مصنع القواعد",
+   "group": "classic40",
+   "status": "HOLD",
+   "fail": [],
+   "hold": [
+    "layeredArt: HOLD — per-role binding to the engine view not yet integrated (see report)"
+   ],
+   "bound": {
+    "scene": null,
+    "icon": null,
+    "audioCues": [
+     "entry",
+     "finish"
+    ],
+    "policy": "classic-hooks"
+   },
+   "layeredArt": "HOLD — per-role binding to the engine view not yet integrated (see report)",
+   "background": "n/a",
+   "menuIcon": "ACTIVE"
+  },
+  {
+   "id": "dx_route",
+   "title": "طريق الإنقاذ",
+   "group": "classic40",
+   "status": "HOLD",
+   "fail": [],
+   "hold": [
+    "layeredArt: HOLD — per-role binding to the engine view not yet integrated (see report)"
+   ],
+   "bound": {
+    "scene": null,
+    "icon": null,
+    "audioCues": [
+     "entry",
+     "finish"
+    ],
+    "policy": "classic-hooks"
+   },
+   "layeredArt": "HOLD — per-role binding to the engine view not yet integrated (see report)",
+   "background": "n/a",
+   "menuIcon": "ACTIVE"
+  },
+  {
+   "id": "dx_memory",
+   "title": "شفرة المنارة",
+   "group": "classic40",
+   "status": "HOLD",
+   "fail": [],
+   "hold": [
+    "layeredArt: HOLD — per-role binding to the engine view not yet integrated (see report)"
+   ],
+   "bound": {
+    "scene": null,
+    "icon": null,
+    "audioCues": [
+     "entry",
+     "finish"
+    ],
+    "policy": "classic-hooks"
+   },
+   "layeredArt": "HOLD — per-role binding to the engine view not yet integrated (see report)",
+   "background": "n/a",
+   "menuIcon": "ACTIVE"
+  },
+  {
+   "id": "dx_balance",
+   "title": "ميزان الميناء",
+   "group": "classic40",
+   "status": "HOLD",
+   "fail": [],
+   "hold": [
+    "layeredArt: HOLD — per-role binding to the engine view not yet integrated (see report)"
+   ],
+   "bound": {
+    "scene": null,
+    "icon": null,
+    "audioCues": [
+     "entry",
+     "finish"
+    ],
+    "policy": "classic-hooks"
+   },
+   "layeredArt": "HOLD — per-role binding to the engine view not yet integrated (see report)",
+   "background": "n/a",
+   "menuIcon": "ACTIVE"
+  },
+  {
+   "id": "dx_turn",
+   "title": "بوصلة المستكشف",
+   "group": "classic40",
+   "status": "HOLD",
+   "fail": [],
+   "hold": [
+    "layeredArt: HOLD — per-role binding to the engine view not yet integrated (see report)"
+   ],
+   "bound": {
+    "scene": null,
+    "icon": null,
+    "audioCues": [
+     "entry",
+     "finish"
+    ],
+    "policy": "classic-hooks"
+   },
+   "layeredArt": "HOLD — per-role binding to the engine view not yet integrated (see report)",
+   "background": "n/a",
+   "menuIcon": "ACTIVE"
+  },
+  {
+   "id": "dx_order",
+   "title": "خطة الإقلاع",
+   "group": "classic40",
+   "status": "HOLD",
+   "fail": [],
+   "hold": [
+    "layeredArt: HOLD — per-role binding to the engine view not yet integrated (see report)"
+   ],
+   "bound": {
+    "scene": null,
+    "icon": null,
+    "audioCues": [
+     "entry",
+     "finish"
+    ],
+    "policy": "classic-hooks"
+   },
+   "layeredArt": "HOLD — per-role binding to the engine view not yet integrated (see report)",
+   "background": "n/a",
+   "menuIcon": "ACTIVE"
+  },
+  {
+   "id": "dx_signal",
+   "title": "نافذة الإشارة",
+   "group": "classic40",
+   "status": "HOLD",
+   "fail": [],
+   "hold": [
+    "layeredArt: HOLD — per-role binding to the engine view not yet integrated (see report)"
+   ],
+   "bound": {
+    "scene": null,
+    "icon": null,
+    "audioCues": [
+     "entry",
+     "finish"
+    ],
+    "policy": "classic-hooks"
+   },
+   "layeredArt": "HOLD — per-role binding to the engine view not yet integrated (see report)",
+   "background": "n/a",
+   "menuIcon": "ACTIVE"
+  },
+  {
+   "id": "dx_search",
+   "title": "الرسالة المشوشة",
+   "group": "classic40",
+   "status": "HOLD",
+   "fail": [],
+   "hold": [
+    "layeredArt: HOLD — per-role binding to the engine view not yet integrated (see report)"
+   ],
+   "bound": {
+    "scene": null,
+    "icon": null,
+    "audioCues": [
+     "entry",
+     "finish"
+    ],
+    "policy": "classic-hooks"
+   },
+   "layeredArt": "HOLD — per-role binding to the engine view not yet integrated (see report)",
+   "background": "n/a",
+   "menuIcon": "ACTIVE"
+  }
+ ]
+}

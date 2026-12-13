@@ -1,0 +1,46 @@
+{
+ "engine": "chromium",
+ "errors": [],
+ "home": {
+  "royal": true,
+  "nav": [
+   "home.webp",
+   "journey.webp",
+   "worlds.webp",
+   "mind.webp",
+   "gear.webp"
+  ]
+ },
+ "startScreen": true,
+ "gameIcons": {
+  "shown": 77,
+  "loaded": 77,
+  "missing": []
+ },
+ "gridColumns": {
+  "375": 3,
+  "390": 3,
+  "430": 3,
+  "500": 4
+ },
+ "scenes": {
+  "bound": 77,
+  "of": 77,
+  "missing": []
+ },
+ "sceneClearedOffPuzzle": true,
+ "brainIcons": {
+  "scene": true,
+  "deduce": true,
+  "legacyOthers": 38
+ },
+ "swipe": {
+  "commit": "#library",
+  "short": "#section/palace",
+  "vertical": "#section/palace",
+  "outerEdge": "#section/palace",
+  "inPuzzle": "#puzzle/pz_lock",
+  "noBackControl": "#home"
+ },
+ "PASS": true
+}
