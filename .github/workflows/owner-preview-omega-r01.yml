@@ -6,7 +6,7 @@ name: MINDLAB VI OMEGA FINAL INTEGRATION R01 protected owner preview
 on:
   push:
     branches: ['deploy/mindlab-vi-omega-r01-131220262316']
-    paths: ['.github/workflows/owner-preview-uxe.yml']
+    paths: ['.github/workflows/owner-preview-omega-r01.yml']
 permissions:
   contents: read
 concurrency:
