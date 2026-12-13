@@ -27,7 +27,8 @@ with sync_playwright() as p:
     moved = pg.evaluate("""()=>{const r=document.querySelector('.puzzle-runtime')?.shadowRoot;const lamps=r?[...r.querySelectorAll('.lamp,button.cell,[data-cell]')]:[];lamps.slice(0,3).forEach(l=>l.click());return lamps.length}""")
     pg.wait_for_timeout(400)
     r['app_puzzle_controls'] = moved
-    r['wrapper_unapproved'] = pg.evaluate("async()=>{const m=await import('./experience/experience.mjs');const x=await m.loadExperience();return x.history.length}")
+    # OMEGA: the committed runtime.json binds all 133; the app's own instance records the real cues of the moves above.
+    r['real_binding'] = pg.evaluate("async()=>{const m=await import('./experience/experience.mjs');const x=await m.loadExperience();return {bound:x.bound('pz_lights'),played:x.history.filter(h=>h.game==='pz_lights'&&h.played).map(h=>h.played)}}")
     # 1b. Real wrapper path: same app, runtime.json answered (test-only route) with pz_lights bound to CURRENT repo
     #     sounds; real moves through the engine's own controls → accepted (legacy driver: state changed) → one cue each.
     ctx2 = b.new_context(viewport={'width': 430, 'height': 932}, has_touch=True)  # fresh context: first load is not yet SW-controlled, so the route sees runtime.json
@@ -66,7 +67,7 @@ with sync_playwright() as p:
     cf = next((f for f in pg.frames if f.evaluate("()=>!!document.getElementById('go')")), pg.main_frame)
     cf.evaluate("()=>{window.__rounds=[];addEventListener('mindlab:classic-round',e=>__rounds.push(e.detail.phase))}")
     cf.click('#go'); pg.wait_for_timeout(2600)
-    r['classic_hooks'] = cf.evaluate("async()=>{const m=await import(new URL('../03_APPLICATION/experience/experience.mjs',document.baseURI).href);const x=await m.loadExperience();return {events:__rounds,history:x.history.filter(h=>h.route==='classic').map(h=>h.phase),stagePlaying:!document.getElementById('go')}}")
+    r['classic_hooks'] = cf.evaluate("async()=>{const m=await import(new URL('../03_APPLICATION/experience/experience.mjs',document.baseURI).href);const x=await m.loadExperience();return {events:__rounds,history:x.history.filter(h=>h.game==='dual'&&(h.route==='classic'||h.cue==='entry')).map(h=>h.phase??(h.cue==='entry'?'start':h.cue)),stagePlaying:!document.getElementById('go')}}")
     r['classic_play_errors'] = errs[n0:]
     for name, u in [('ng', 'NEUROGENESIS/R04/index.html?game=NG03'), ('classic', 'NEUROGENESIS/classic-play.html?game=dual')]:
         n0 = len(errs); pg.goto(base + u); pg.wait_for_timeout(2200)
@@ -75,8 +76,11 @@ with sync_playwright() as p:
     ctx.close(); b.close()
 r['pageErrors'] = errs
 o = r['overlay']
-ok = (r['experience_requests'] == ['03_APPLICATION/experience/runtime.json'] and r['uxe_props_on_host'] == [] and r['app_puzzle_controls'] > 0
+# OMEGA (all 133 bound): only runtime.json and the OPENED game's own approved files are fetched (pz_lights = package
+# 031), never another game's; the host carries exactly the roles approved for it (scene).
+ok = (r['experience_requests'][0] == '03_APPLICATION/experience/runtime.json' and all(x.startswith('04_PUZZLES/dragonwar1/031/assets/experience/') for x in r['experience_requests'][1:])
+      and r['uxe_props_on_host'] == ['--uxe-scene'] and r['app_puzzle_controls'] > 0
       and o['format'] in ('opus', 'wav') and o['engage'] == 'engage' and o['rejected'] is None and o['loaded'] and o['src'] == 'assets/tap.wav' and o['playing']
-      and o['mutedCue'] is None and o['boundRoles'] == 1 and r['wrapper_unapproved'] == 0 and sum(1 for h in r['wrapper'] if h['cue'] == 'engage' and h['played']) >= 2 and all(h['cue'] != 'finish' for h in r['wrapper']) and r['classic_hooks']['events'] == ['start'] and r['classic_hooks']['history'] == ['start'] and r['classic_hooks']['stagePlaying'] and o['inheritedInShadow'] and o['cleared'] and r['ng_phoenix_sfx'] and not errs)
+      and o['mutedCue'] is None and o['boundRoles'] == 1 and r['real_binding']['bound'] and 'engage' in r['real_binding']['played'] and sum(1 for h in r['wrapper'] if h['cue'] == 'engage' and h['played']) >= 2 and all(h['cue'] != 'finish' for h in r['wrapper']) and r['classic_hooks']['events'] == ['start'] and r['classic_hooks']['history'] == ['start'] and r['classic_hooks']['stagePlaying'] and o['inheritedInShadow'] and o['cleared'] and r['ng_phoenix_sfx'] and not errs)
 r['PASS'] = ok
 json.dump(r, open(outp, 'w'), ensure_ascii=False, indent=1); print(json.dumps(r, ensure_ascii=False)); sys.exit(0 if ok else 1)

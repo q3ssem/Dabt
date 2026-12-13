@@ -5,7 +5,7 @@ import {syncStageControls,showCompletion,completionSound} from './ui/completion.
 import {runtimeFit,polishRuntimeFit} from './ui/runtime-fit.js';
 import {initTitan} from './titan-integration.js';
 import {createGenerationClient} from './generation-client.js';
-import {iconNode,decorateNavigation,polishTreeChrome,gameArt} from './ui/icons.js';
+import {iconNode,decorateNavigation,polishTreeChrome,gameArt} from './ui/icons.js';import {installEdgeBack} from './ui/omega-swipe.js';
 import {bindLibrarySound} from './library-sound.js';
 import {createStageGate,hideEmbeddedStages} from './ui/stage-gate.js';
 import {heroSymbol,pill,WORLDS,worldCard,ambientFor,icon as g5Icon,pageWash} from './ui/g5-liquid.js';
@@ -27,7 +27,7 @@ import {resolveRoute,routeHash,publicItems,searchPublic,validateCatalog} from '.
 import {validatePresentation,chapterPresentation,chapterParent,libraryProgress} from './presentation.js';
 const screen=document.querySelector('#screen'),scope=new Scope(),audio=new AudioService();
 let storage;try{storage=window.localStorage}catch{}
-decorateNavigation(document);
+decorateNavigation(document);installEdgeBack(document,{screen,isProtected:()=>document.body.classList.contains('playing-puzzle')||screen.dataset.crPage==='puzzle',reduceMotion:()=>reduceMotion()});
 const titan=initTitan({storage});
 // G1: one generation per window; updates only at safe points (never during play).
 const generation=createGenerationClient({win:window,isSafe:()=>current!=='puzzle'&&!document.body.classList.contains('playing-puzzle'),onChange:()=>{if(current==='settings')document.querySelector('[data-cr-generation]')?.dispatchEvent(new Event('cr-generation'))}});
