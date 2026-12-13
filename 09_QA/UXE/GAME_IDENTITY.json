@@ -1,0 +1,1602 @@
+{
+ "schema": 1,
+ "count": 133,
+ "games": [
+  {
+   "id": "pz_rid",
+   "kind": "puzzle",
+   "title": "ألغاز القصة",
+   "world": "logic",
+   "offlineUnit": {
+    "type": "engine-package",
+    "package": "04_PUZZLES/dragonwar1/052",
+    "experienceDir": "04_PUZZLES/dragonwar1/052/assets/experience",
+    "builder": "TITAN/tools/build-engine-packages.mjs"
+   }
+  },
+  {
+   "id": "pz_river",
+   "kind": "puzzle",
+   "title": "عبور النهر",
+   "world": "stage_movement",
+   "offlineUnit": {
+    "type": "engine-package",
+    "package": "04_PUZZLES/dragonwar1/053",
+    "experienceDir": "04_PUZZLES/dragonwar1/053/assets/experience",
+    "builder": "TITAN/tools/build-engine-packages.mjs"
+   }
+  },
+  {
+   "id": "pz_rush",
+   "kind": "puzzle",
+   "title": "موقف السيارات",
+   "world": "stage_movement",
+   "offlineUnit": {
+    "type": "engine-package",
+    "package": "04_PUZZLES/dragonwar1/004",
+    "experienceDir": "04_PUZZLES/dragonwar1/004/assets/experience",
+    "builder": "TITAN/tools/build-engine-packages.mjs"
+   }
+  },
+  {
+   "id": "pz_lock",
+   "kind": "puzzle",
+   "title": "القفل السري",
+   "world": "stage_logic",
+   "offlineUnit": {
+    "type": "engine-package",
+    "package": "04_PUZZLES/dragonwar1/032",
+    "experienceDir": "04_PUZZLES/dragonwar1/032/assets/experience",
+    "builder": "TITAN/tools/build-engine-packages.mjs"
+   }
+  },
+  {
+   "id": "pz_pipe",
+   "kind": "puzzle",
+   "title": "الأنابيب",
+   "world": "stage_engineering",
+   "offlineUnit": {
+    "type": "engine-package",
+    "package": "04_PUZZLES/dragonwar1/042",
+    "experienceDir": "04_PUZZLES/dragonwar1/042/assets/experience",
+    "builder": "TITAN/tools/build-engine-packages.mjs"
+   }
+  },
+  {
+   "id": "pz_grid",
+   "kind": "puzzle",
+   "title": "شبكة المنطق",
+   "world": "logic",
+   "offlineUnit": {
+    "type": "engine-package",
+    "package": "04_PUZZLES/dragonwar1/029",
+    "experienceDir": "04_PUZZLES/dragonwar1/029/assets/experience",
+    "builder": "TITAN/tools/build-engine-packages.mjs"
+   }
+  },
+  {
+   "id": "pz_scale",
+   "kind": "puzzle",
+   "title": "الميزان والقطعة المزيفة",
+   "world": "logic",
+   "offlineUnit": {
+    "type": "engine-package",
+    "package": "04_PUZZLES/dragonwar1/054",
+    "experienceDir": "04_PUZZLES/dragonwar1/054/assets/experience",
+    "builder": "TITAN/tools/build-engine-packages.mjs"
+   }
+  },
+  {
+   "id": "pz_laser",
+   "kind": "puzzle",
+   "title": "الليزر والمرايا",
+   "world": "stage_engineering",
+   "offlineUnit": {
+    "type": "engine-package",
+    "package": "04_PUZZLES/dragonwar1/003",
+    "experienceDir": "04_PUZZLES/dragonwar1/003/assets/experience",
+    "builder": "TITAN/tools/build-engine-packages.mjs"
+   }
+  },
+  {
+   "id": "pz_sudo",
+   "kind": "puzzle",
+   "title": "سودوكو الأشكال",
+   "world": "logic",
+   "offlineUnit": {
+    "type": "engine-package",
+    "package": "04_PUZZLES/dragonwar1/057",
+    "experienceDir": "04_PUZZLES/dragonwar1/057/assets/experience",
+    "builder": "TITAN/tools/build-engine-packages.mjs"
+   }
+  },
+  {
+   "id": "pz_flow",
+   "kind": "puzzle",
+   "title": "وصّل الألوان",
+   "world": "stage_engineering",
+   "offlineUnit": {
+    "type": "engine-package",
+    "package": "04_PUZZLES/dragonwar1/028",
+    "experienceDir": "04_PUZZLES/dragonwar1/028/assets/experience",
+    "builder": "TITAN/tools/build-engine-packages.mjs"
+   }
+  },
+  {
+   "id": "pz_tan",
+   "kind": "puzzle",
+   "title": "تانغرام المربعات",
+   "world": "stage_spatial",
+   "offlineUnit": {
+    "type": "engine-package",
+    "package": "04_PUZZLES/dragonwar1/058",
+    "experienceDir": "04_PUZZLES/dragonwar1/058/assets/experience",
+    "builder": "TITAN/tools/build-engine-packages.mjs"
+   }
+  },
+  {
+   "id": "pz_tent",
+   "kind": "puzzle",
+   "title": "الخيام والأشجار",
+   "world": "logic",
+   "offlineUnit": {
+    "type": "engine-package",
+    "package": "04_PUZZLES/dragonwar1/060",
+    "experienceDir": "04_PUZZLES/dragonwar1/060/assets/experience",
+    "builder": "TITAN/tools/build-engine-packages.mjs"
+   }
+  },
+  {
+   "id": "pz_door",
+   "kind": "puzzle",
+   "title": "أبواب القصر",
+   "world": "stage_logic",
+   "offlineUnit": {
+    "type": "engine-package",
+    "package": "04_PUZZLES/dragonwar1/027",
+    "experienceDir": "04_PUZZLES/dragonwar1/027/assets/experience",
+    "builder": "TITAN/tools/build-engine-packages.mjs"
+   }
+  },
+  {
+   "id": "pz_lights",
+   "kind": "puzzle",
+   "title": "أطفئ الأنوار",
+   "world": "logic",
+   "offlineUnit": {
+    "type": "engine-package",
+    "package": "04_PUZZLES/dragonwar1/031",
+    "experienceDir": "04_PUZZLES/dragonwar1/031/assets/experience",
+    "builder": "TITAN/tools/build-engine-packages.mjs"
+   }
+  },
+  {
+   "id": "pz_untangle",
+   "kind": "puzzle",
+   "title": "فك التشابك",
+   "world": "stage_spatial",
+   "offlineUnit": {
+    "type": "engine-package",
+    "package": "04_PUZZLES/dragonwar1/062",
+    "experienceDir": "04_PUZZLES/dragonwar1/062/assets/experience",
+    "builder": "TITAN/tools/build-engine-packages.mjs"
+   }
+  },
+  {
+   "id": "pz_stroke",
+   "kind": "puzzle",
+   "title": "بخط واحد",
+   "world": "stage_spatial",
+   "offlineUnit": {
+    "type": "engine-package",
+    "package": "04_PUZZLES/dragonwar1/056",
+    "experienceDir": "04_PUZZLES/dragonwar1/056/assets/experience",
+    "builder": "TITAN/tools/build-engine-packages.mjs"
+   }
+  },
+  {
+   "id": "pz_binary",
+   "kind": "puzzle",
+   "title": "شمس وقمر",
+   "world": "stage_logic",
+   "offlineUnit": {
+    "type": "engine-package",
+    "package": "04_PUZZLES/dragonwar1/026",
+    "experienceDir": "04_PUZZLES/dragonwar1/026/assets/experience",
+    "builder": "TITAN/tools/build-engine-packages.mjs"
+   }
+  },
+  {
+   "id": "pz_ice",
+   "kind": "puzzle",
+   "title": "الجليد المنزلق",
+   "world": "stage_movement",
+   "offlineUnit": {
+    "type": "engine-package",
+    "package": "04_PUZZLES/dragonwar1/030",
+    "experienceDir": "04_PUZZLES/dragonwar1/030/assets/experience",
+    "builder": "TITAN/tools/build-engine-packages.mjs"
+   }
+  },
+  {
+   "id": "pz_tpath",
+   "kind": "puzzle",
+   "title": "خريطة القرصان",
+   "world": "pirate",
+   "offlineUnit": {
+    "type": "engine-package",
+    "package": "04_PUZZLES/dragonwar1/001",
+    "experienceDir": "04_PUZZLES/dragonwar1/001/assets/experience",
+    "builder": "TITAN/tools/build-engine-packages.mjs"
+   }
+  },
+  {
+   "id": "pz_xreef",
+   "kind": "puzzle",
+   "title": "ممر الشعاب",
+   "world": "pirate",
+   "offlineUnit": {
+    "type": "engine-package",
+    "package": "04_PUZZLES/dragonwar1/072",
+    "experienceDir": "04_PUZZLES/dragonwar1/072/assets/experience",
+    "builder": "TITAN/tools/build-engine-packages.mjs"
+   }
+  },
+  {
+   "id": "pz_xbridge",
+   "kind": "puzzle",
+   "title": "جسر الوادي",
+   "world": "pirate",
+   "offlineUnit": {
+    "type": "engine-package",
+    "package": "04_PUZZLES/dragonwar1/068",
+    "experienceDir": "04_PUZZLES/dragonwar1/068/assets/experience",
+    "builder": "TITAN/tools/build-engine-packages.mjs"
+   }
+  },
+  {
+   "id": "pz_xcave",
+   "kind": "puzzle",
+   "title": "مشاعل الكهف",
+   "world": "pirate",
+   "offlineUnit": {
+    "type": "engine-package",
+    "package": "04_PUZZLES/dragonwar1/069",
+    "experienceDir": "04_PUZZLES/dragonwar1/069/assets/experience",
+    "builder": "TITAN/tools/build-engine-packages.mjs"
+   }
+  },
+  {
+   "id": "pz_xloot",
+   "kind": "puzzle",
+   "title": "قسمة الغنيمة",
+   "world": "pirate",
+   "offlineUnit": {
+    "type": "engine-package",
+    "package": "04_PUZZLES/dragonwar1/071",
+    "experienceDir": "04_PUZZLES/dragonwar1/071/assets/experience",
+    "builder": "TITAN/tools/build-engine-packages.mjs"
+   }
+  },
+  {
+   "id": "pz_tmap",
+   "kind": "puzzle",
+   "title": "أين دُفن الكنز؟",
+   "world": "pirate",
+   "offlineUnit": {
+    "type": "engine-package",
+    "package": "04_PUZZLES/dragonwar1/061",
+    "experienceDir": "04_PUZZLES/dragonwar1/061/assets/experience",
+    "builder": "TITAN/tools/build-engine-packages.mjs"
+   }
+  },
+  {
+   "id": "pz_tdig",
+   "kind": "puzzle",
+   "title": "احفر بذكاء",
+   "world": "pirate",
+   "offlineUnit": {
+    "type": "engine-package",
+    "package": "04_PUZZLES/dragonwar1/059",
+    "experienceDir": "04_PUZZLES/dragonwar1/059/assets/experience",
+    "builder": "TITAN/tools/build-engine-packages.mjs"
+   }
+  },
+  {
+   "id": "pz_xlock",
+   "kind": "puzzle",
+   "title": "قفل الصندوق",
+   "world": "pirate",
+   "offlineUnit": {
+    "type": "engine-package",
+    "package": "04_PUZZLES/dragonwar1/070",
+    "experienceDir": "04_PUZZLES/dragonwar1/070/assets/experience",
+    "builder": "TITAN/tools/build-engine-packages.mjs"
+   }
+  },
+  {
+   "id": "pz_yhold",
+   "kind": "puzzle",
+   "title": "السفينة الغارقة",
+   "world": "wreck",
+   "offlineUnit": {
+    "type": "engine-package",
+    "package": "04_PUZZLES/dragonwar1/075",
+    "experienceDir": "04_PUZZLES/dragonwar1/075/assets/experience",
+    "builder": "TITAN/tools/build-engine-packages.mjs"
+   }
+  },
+  {
+   "id": "pz_ytide",
+   "kind": "puzzle",
+   "title": "صخور المدّ",
+   "world": "wreck",
+   "offlineUnit": {
+    "type": "engine-package",
+    "package": "04_PUZZLES/dragonwar1/077",
+    "experienceDir": "04_PUZZLES/dragonwar1/077/assets/experience",
+    "builder": "TITAN/tools/build-engine-packages.mjs"
+   }
+  },
+  {
+   "id": "pz_ydoor",
+   "kind": "puzzle",
+   "title": "باب المعبد",
+   "world": "wreck",
+   "offlineUnit": {
+    "type": "engine-package",
+    "package": "04_PUZZLES/dragonwar1/074",
+    "experienceDir": "04_PUZZLES/dragonwar1/074/assets/experience",
+    "builder": "TITAN/tools/build-engine-packages.mjs"
+   }
+  },
+  {
+   "id": "pz_zcomp",
+   "kind": "puzzle",
+   "title": "بوصلة النجوم",
+   "world": "wreck",
+   "offlineUnit": {
+    "type": "engine-package",
+    "package": "04_PUZZLES/dragonwar1/079",
+    "experienceDir": "04_PUZZLES/dragonwar1/079/assets/experience",
+    "builder": "TITAN/tools/build-engine-packages.mjs"
+   }
+  },
+  {
+   "id": "pz_zroute",
+   "kind": "puzzle",
+   "title": "الطريق الآمن",
+   "world": "wreck",
+   "offlineUnit": {
+    "type": "engine-package",
+    "package": "04_PUZZLES/dragonwar1/083",
+    "experienceDir": "04_PUZZLES/dragonwar1/083/assets/experience",
+    "builder": "TITAN/tools/build-engine-packages.mjs"
+   }
+  },
+  {
+   "id": "pz_zcur",
+   "kind": "puzzle",
+   "title": "بوابات المرجان",
+   "world": "wreck",
+   "offlineUnit": {
+    "type": "engine-package",
+    "package": "04_PUZZLES/dragonwar1/080",
+    "experienceDir": "04_PUZZLES/dragonwar1/080/assets/experience",
+    "builder": "TITAN/tools/build-engine-packages.mjs"
+   }
+  },
+  {
+   "id": "pz_zcode",
+   "kind": "puzzle",
+   "title": "سجلات القبطان",
+   "world": "wreck",
+   "offlineUnit": {
+    "type": "engine-package",
+    "package": "04_PUZZLES/dragonwar1/078",
+    "experienceDir": "04_PUZZLES/dragonwar1/078/assets/experience",
+    "builder": "TITAN/tools/build-engine-packages.mjs"
+   }
+  },
+  {
+   "id": "pz_zharp",
+   "kind": "puzzle",
+   "title": "قيثارة الحورية",
+   "world": "wreck",
+   "offlineUnit": {
+    "type": "engine-package",
+    "package": "04_PUZZLES/dragonwar1/081",
+    "experienceDir": "04_PUZZLES/dragonwar1/081/assets/experience",
+    "builder": "TITAN/tools/build-engine-packages.mjs"
+   }
+  },
+  {
+   "id": "pz_zshadow",
+   "kind": "puzzle",
+   "title": "ظلال الخندق",
+   "world": "wreck",
+   "offlineUnit": {
+    "type": "engine-package",
+    "package": "04_PUZZLES/dragonwar1/084",
+    "experienceDir": "04_PUZZLES/dragonwar1/084/assets/experience",
+    "builder": "TITAN/tools/build-engine-packages.mjs"
+   }
+  },
+  {
+   "id": "pz_znim",
+   "kind": "puzzle",
+   "title": "لعبة التنين",
+   "world": "wreck",
+   "offlineUnit": {
+    "type": "engine-package",
+    "package": "04_PUZZLES/dragonwar1/082",
+    "experienceDir": "04_PUZZLES/dragonwar1/082/assets/experience",
+    "builder": "TITAN/tools/build-engine-packages.mjs"
+   }
+  },
+  {
+   "id": "pz_zthrone",
+   "kind": "puzzle",
+   "title": "عرش المحيط",
+   "world": "wreck",
+   "offlineUnit": {
+    "type": "engine-package",
+    "package": "04_PUZZLES/dragonwar1/086",
+    "experienceDir": "04_PUZZLES/dragonwar1/086/assets/experience",
+    "builder": "TITAN/tools/build-engine-packages.mjs"
+   }
+  },
+  {
+   "id": "pz_plock",
+   "kind": "puzzle",
+   "title": "أقفال البوابة",
+   "world": "palace",
+   "offlineUnit": {
+    "type": "engine-package",
+    "package": "04_PUZZLES/dragonwar1/047",
+    "experienceDir": "04_PUZZLES/dragonwar1/047/assets/experience",
+    "builder": "TITAN/tools/build-engine-packages.mjs"
+   }
+  },
+  {
+   "id": "pz_pliar",
+   "kind": "puzzle",
+   "title": "التماثيل المتكلمة",
+   "world": "palace",
+   "offlineUnit": {
+    "type": "engine-package",
+    "package": "04_PUZZLES/dragonwar1/045",
+    "experienceDir": "04_PUZZLES/dragonwar1/045/assets/experience",
+    "builder": "TITAN/tools/build-engine-packages.mjs"
+   }
+  },
+  {
+   "id": "pz_pclock",
+   "kind": "puzzle",
+   "title": "برج الساعات",
+   "world": "palace",
+   "offlineUnit": {
+    "type": "engine-package",
+    "package": "04_PUZZLES/dragonwar1/035",
+    "experienceDir": "04_PUZZLES/dragonwar1/035/assets/experience",
+    "builder": "TITAN/tools/build-engine-packages.mjs"
+   }
+  },
+  {
+   "id": "pz_pboss1",
+   "kind": "puzzle",
+   "title": "اختبار حارس البوابة",
+   "world": "palace",
+   "offlineUnit": {
+    "type": "engine-package",
+    "package": "04_PUZZLES/dragonwar1/034",
+    "experienceDir": "04_PUZZLES/dragonwar1/034/assets/experience",
+    "builder": "TITAN/tools/build-engine-packages.mjs"
+   }
+  },
+  {
+   "id": "pz_plib",
+   "kind": "puzzle",
+   "title": "صفحات اليوميات",
+   "world": "palace",
+   "offlineUnit": {
+    "type": "engine-package",
+    "package": "04_PUZZLES/dragonwar1/046",
+    "experienceDir": "04_PUZZLES/dragonwar1/046/assets/experience",
+    "builder": "TITAN/tools/build-engine-packages.mjs"
+   }
+  },
+  {
+   "id": "pz_pmirror",
+   "kind": "puzzle",
+   "title": "مرايا الألوان",
+   "world": "palace",
+   "offlineUnit": {
+    "type": "engine-package",
+    "package": "04_PUZZLES/dragonwar1/049",
+    "experienceDir": "04_PUZZLES/dragonwar1/049/assets/experience",
+    "builder": "TITAN/tools/build-engine-packages.mjs"
+   }
+  },
+  {
+   "id": "pz_pgarden",
+   "kind": "puzzle",
+   "title": "قنوات الحديقة",
+   "world": "palace",
+   "offlineUnit": {
+    "type": "engine-package",
+    "package": "04_PUZZLES/dragonwar1/039",
+    "experienceDir": "04_PUZZLES/dragonwar1/039/assets/experience",
+    "builder": "TITAN/tools/build-engine-packages.mjs"
+   }
+  },
+  {
+   "id": "pz_pqueen",
+   "kind": "puzzle",
+   "title": "تحدي ملكة المرايا",
+   "world": "palace",
+   "offlineUnit": {
+    "type": "engine-package",
+    "package": "04_PUZZLES/dragonwar1/051",
+    "experienceDir": "04_PUZZLES/dragonwar1/051/assets/experience",
+    "builder": "TITAN/tools/build-engine-packages.mjs"
+   }
+  },
+  {
+   "id": "pz_parm",
+   "kind": "puzzle",
+   "title": "تركيب الأدوات",
+   "world": "palace",
+   "offlineUnit": {
+    "type": "engine-package",
+    "package": "04_PUZZLES/dragonwar1/033",
+    "experienceDir": "04_PUZZLES/dragonwar1/033/assets/experience",
+    "builder": "TITAN/tools/build-engine-packages.mjs"
+   }
+  },
+  {
+   "id": "pz_pjail",
+   "kind": "puzzle",
+   "title": "شهادات السجناء",
+   "world": "palace",
+   "offlineUnit": {
+    "type": "engine-package",
+    "package": "04_PUZZLES/dragonwar1/043",
+    "experienceDir": "04_PUZZLES/dragonwar1/043/assets/experience",
+    "builder": "TITAN/tools/build-engine-packages.mjs"
+   }
+  },
+  {
+   "id": "pz_pobs",
+   "kind": "puzzle",
+   "title": "الخريطتان الشفافتان",
+   "world": "palace",
+   "offlineUnit": {
+    "type": "engine-package",
+    "package": "04_PUZZLES/dragonwar1/050",
+    "experienceDir": "04_PUZZLES/dragonwar1/050/assets/experience",
+    "builder": "TITAN/tools/build-engine-packages.mjs"
+   }
+  },
+  {
+   "id": "pz_peng",
+   "kind": "puzzle",
+   "title": "اختبار مهندس الساعات",
+   "world": "palace",
+   "offlineUnit": {
+    "type": "engine-package",
+    "package": "04_PUZZLES/dragonwar1/038",
+    "experienceDir": "04_PUZZLES/dragonwar1/038/assets/experience",
+    "builder": "TITAN/tools/build-engine-packages.mjs"
+   }
+  },
+  {
+   "id": "pz_pmaze",
+   "kind": "puzzle",
+   "title": "المتاهة الدوّارة",
+   "world": "palace",
+   "offlineUnit": {
+    "type": "engine-package",
+    "package": "04_PUZZLES/dragonwar1/048",
+    "experienceDir": "04_PUZZLES/dragonwar1/048/assets/experience",
+    "builder": "TITAN/tools/build-engine-packages.mjs"
+   }
+  },
+  {
+   "id": "pz_pcrypt",
+   "kind": "puzzle",
+   "title": "النقش المخفي",
+   "world": "palace",
+   "offlineUnit": {
+    "type": "engine-package",
+    "package": "04_PUZZLES/dragonwar1/036",
+    "experienceDir": "04_PUZZLES/dragonwar1/036/assets/experience",
+    "builder": "TITAN/tools/build-engine-packages.mjs"
+   }
+  },
+  {
+   "id": "pz_pvalve",
+   "kind": "puzzle",
+   "title": "صمامات الأعماق",
+   "world": "stage_engineering",
+   "offlineUnit": {
+    "type": "engine-package",
+    "package": "04_PUZZLES/dragonwar1/005",
+    "experienceDir": "04_PUZZLES/dragonwar1/005/assets/experience",
+    "builder": "TITAN/tools/build-engine-packages.mjs"
+   }
+  },
+  {
+   "id": "pz_plast",
+   "kind": "puzzle",
+   "title": "تحدي السجين الأخير",
+   "world": "palace",
+   "offlineUnit": {
+    "type": "engine-package",
+    "package": "04_PUZZLES/dragonwar1/044",
+    "experienceDir": "04_PUZZLES/dragonwar1/044/assets/experience",
+    "builder": "TITAN/tools/build-engine-packages.mjs"
+   }
+  },
+  {
+   "id": "pz_pdragon",
+   "kind": "puzzle",
+   "title": "لغة التنانين",
+   "world": "palace",
+   "offlineUnit": {
+    "type": "engine-package",
+    "package": "04_PUZZLES/dragonwar1/037",
+    "experienceDir": "04_PUZZLES/dragonwar1/037/assets/experience",
+    "builder": "TITAN/tools/build-engine-packages.mjs"
+   }
+  },
+  {
+   "id": "pz_phall",
+   "kind": "puzzle",
+   "title": "قاعة الملوك السبعة",
+   "world": "palace",
+   "offlineUnit": {
+    "type": "engine-package",
+    "package": "04_PUZZLES/dragonwar1/040",
+    "experienceDir": "04_PUZZLES/dragonwar1/040/assets/experience",
+    "builder": "TITAN/tools/build-engine-packages.mjs"
+   }
+  },
+  {
+   "id": "pz_pheart",
+   "kind": "puzzle",
+   "title": "القلب الأخير",
+   "world": "palace",
+   "offlineUnit": {
+    "type": "engine-package",
+    "package": "04_PUZZLES/dragonwar1/041",
+    "experienceDir": "04_PUZZLES/dragonwar1/041/assets/experience",
+    "builder": "TITAN/tools/build-engine-packages.mjs"
+   }
+  },
+  {
+   "id": "pz_aarch",
+   "kind": "puzzle",
+   "title": "أرشيف الرحلات",
+   "world": "atheran",
+   "offlineUnit": {
+    "type": "engine-package",
+    "package": "04_PUZZLES/dragonwar1/013",
+    "experienceDir": "04_PUZZLES/dragonwar1/013/assets/experience",
+    "builder": "TITAN/tools/build-engine-packages.mjs"
+   }
+  },
+  {
+   "id": "pz_aport",
+   "kind": "puzzle",
+   "title": "ميناء ما وراء المد",
+   "world": "atheran",
+   "offlineUnit": {
+    "type": "engine-package",
+    "package": "04_PUZZLES/dragonwar1/007",
+    "experienceDir": "04_PUZZLES/dragonwar1/007/assets/experience",
+    "builder": "TITAN/tools/build-engine-packages.mjs"
+   }
+  },
+  {
+   "id": "pz_alight",
+   "kind": "puzzle",
+   "title": "المنارة الأخيرة",
+   "world": "atheran",
+   "offlineUnit": {
+    "type": "engine-package",
+    "package": "04_PUZZLES/dragonwar1/012",
+    "experienceDir": "04_PUZZLES/dragonwar1/012/assets/experience",
+    "builder": "TITAN/tools/build-engine-packages.mjs"
+   }
+  },
+  {
+   "id": "pz_acur",
+   "kind": "puzzle",
+   "title": "حيث تعود الأشياء",
+   "world": "atheran",
+   "offlineUnit": {
+    "type": "engine-package",
+    "package": "04_PUZZLES/dragonwar1/015",
+    "experienceDir": "04_PUZZLES/dragonwar1/015/assets/experience",
+    "builder": "TITAN/tools/build-engine-packages.mjs"
+   }
+  },
+  {
+   "id": "pz_ashell",
+   "kind": "puzzle",
+   "title": "أغنية الأصداف",
+   "world": "atheran",
+   "offlineUnit": {
+    "type": "engine-package",
+    "package": "04_PUZZLES/dragonwar1/021",
+    "experienceDir": "04_PUZZLES/dragonwar1/021/assets/experience",
+    "builder": "TITAN/tools/build-engine-packages.mjs"
+   }
+  },
+  {
+   "id": "pz_aroot",
+   "kind": "puzzle",
+   "title": "ممرات راعي الجذور",
+   "world": "atheran",
+   "offlineUnit": {
+    "type": "engine-package",
+    "package": "04_PUZZLES/dragonwar1/019",
+    "experienceDir": "04_PUZZLES/dragonwar1/019/assets/experience",
+    "builder": "TITAN/tools/build-engine-packages.mjs"
+   }
+  },
+  {
+   "id": "pz_aring",
+   "kind": "puzzle",
+   "title": "شجرة الأسماء",
+   "world": "atheran",
+   "offlineUnit": {
+    "type": "engine-package",
+    "package": "04_PUZZLES/dragonwar1/018",
+    "experienceDir": "04_PUZZLES/dragonwar1/018/assets/experience",
+    "builder": "TITAN/tools/build-engine-packages.mjs"
+   }
+  },
+  {
+   "id": "pz_ashade",
+   "kind": "puzzle",
+   "title": "ساعة الظل",
+   "world": "atheran",
+   "offlineUnit": {
+    "type": "engine-package",
+    "package": "04_PUZZLES/dragonwar1/020",
+    "experienceDir": "04_PUZZLES/dragonwar1/020/assets/experience",
+    "builder": "TITAN/tools/build-engine-packages.mjs"
+   }
+  },
+  {
+   "id": "pz_aswarm",
+   "kind": "puzzle",
+   "title": "سرب البياض",
+   "world": "atheran",
+   "offlineUnit": {
+    "type": "engine-package",
+    "package": "04_PUZZLES/dragonwar1/024",
+    "experienceDir": "04_PUZZLES/dragonwar1/024/assets/experience",
+    "builder": "TITAN/tools/build-engine-packages.mjs"
+   }
+  },
+  {
+   "id": "pz_aecho",
+   "kind": "puzzle",
+   "title": "مصدر الصوت",
+   "world": "atheran",
+   "offlineUnit": {
+    "type": "engine-package",
+    "package": "04_PUZZLES/dragonwar1/016",
+    "experienceDir": "04_PUZZLES/dragonwar1/016/assets/experience",
+    "builder": "TITAN/tools/build-engine-packages.mjs"
+   }
+  },
+  {
+   "id": "pz_avsong",
+   "kind": "puzzle",
+   "title": "الوادي يغني",
+   "world": "atheran",
+   "offlineUnit": {
+    "type": "engine-package",
+    "package": "04_PUZZLES/dragonwar1/025",
+    "experienceDir": "04_PUZZLES/dragonwar1/025/assets/experience",
+    "builder": "TITAN/tools/build-engine-packages.mjs"
+   }
+  },
+  {
+   "id": "pz_agiant",
+   "kind": "puzzle",
+   "title": "عادات العمالقة",
+   "world": "atheran",
+   "offlineUnit": {
+    "type": "engine-package",
+    "package": "04_PUZZLES/dragonwar1/009",
+    "experienceDir": "04_PUZZLES/dragonwar1/009/assets/experience",
+    "builder": "TITAN/tools/build-engine-packages.mjs"
+   }
+  },
+  {
+   "id": "pz_aherd",
+   "kind": "puzzle",
+   "title": "عبور القطيع",
+   "world": "atheran",
+   "offlineUnit": {
+    "type": "engine-package",
+    "package": "04_PUZZLES/dragonwar1/010",
+    "experienceDir": "04_PUZZLES/dragonwar1/010/assets/experience",
+    "builder": "TITAN/tools/build-engine-packages.mjs"
+   }
+  },
+  {
+   "id": "pz_abridge",
+   "kind": "puzzle",
+   "title": "جسور الضباب",
+   "world": "atheran",
+   "offlineUnit": {
+    "type": "engine-package",
+    "package": "04_PUZZLES/dragonwar1/006",
+    "experienceDir": "04_PUZZLES/dragonwar1/006/assets/experience",
+    "builder": "TITAN/tools/build-engine-packages.mjs"
+   }
+  },
+  {
+   "id": "pz_asilent",
+   "kind": "puzzle",
+   "title": "الماء الصافي",
+   "world": "atheran",
+   "offlineUnit": {
+    "type": "engine-package",
+    "package": "04_PUZZLES/dragonwar1/022",
+    "experienceDir": "04_PUZZLES/dragonwar1/022/assets/experience",
+    "builder": "TITAN/tools/build-engine-packages.mjs"
+   }
+  },
+  {
+   "id": "pz_alayer",
+   "kind": "puzzle",
+   "title": "طبقات الزمن",
+   "world": "atheran",
+   "offlineUnit": {
+    "type": "engine-package",
+    "package": "04_PUZZLES/dragonwar1/011",
+    "experienceDir": "04_PUZZLES/dragonwar1/011/assets/experience",
+    "builder": "TITAN/tools/build-engine-packages.mjs"
+   }
+  },
+  {
+   "id": "pz_acity",
+   "kind": "puzzle",
+   "title": "المدينة الحية",
+   "world": "atheran",
+   "offlineUnit": {
+    "type": "engine-package",
+    "package": "04_PUZZLES/dragonwar1/014",
+    "experienceDir": "04_PUZZLES/dragonwar1/014/assets/experience",
+    "builder": "TITAN/tools/build-engine-packages.mjs"
+   }
+  },
+  {
+   "id": "pz_asong",
+   "kind": "puzzle",
+   "title": "أغاني الأعماق",
+   "world": "atheran",
+   "offlineUnit": {
+    "type": "engine-package",
+    "package": "04_PUZZLES/dragonwar1/023",
+    "experienceDir": "04_PUZZLES/dragonwar1/023/assets/experience",
+    "builder": "TITAN/tools/build-engine-packages.mjs"
+   }
+  },
+  {
+   "id": "pz_aflow",
+   "kind": "puzzle",
+   "title": "مفترقات التيار",
+   "world": "atheran",
+   "offlineUnit": {
+    "type": "engine-package",
+    "package": "04_PUZZLES/dragonwar1/008",
+    "experienceDir": "04_PUZZLES/dragonwar1/008/assets/experience",
+    "builder": "TITAN/tools/build-engine-packages.mjs"
+   }
+  },
+  {
+   "id": "pz_arelic",
+   "kind": "puzzle",
+   "title": "أرشيف الآثار الأولى",
+   "world": "atheran",
+   "offlineUnit": {
+    "type": "engine-package",
+    "package": "04_PUZZLES/dragonwar1/017",
+    "experienceDir": "04_PUZZLES/dragonwar1/017/assets/experience",
+    "builder": "TITAN/tools/build-engine-packages.mjs"
+   }
+  },
+  {
+   "id": "pz_aheart",
+   "kind": "puzzle",
+   "title": "قلب أَثْرَان",
+   "world": "atheran",
+   "offlineUnit": {
+    "type": "engine-package",
+    "package": "04_PUZZLES/dragonwar1/002",
+    "experienceDir": "04_PUZZLES/dragonwar1/002/assets/experience",
+    "builder": "TITAN/tools/build-engine-packages.mjs"
+   }
+  },
+  {
+   "id": "NG03",
+   "kind": "neurogenesis",
+   "title": "متحف الذاكرة",
+   "world": "brain",
+   "offlineUnit": {
+    "type": "world-pack",
+    "world": "brain",
+    "experienceDir": "NEUROGENESIS/experience/NG03",
+    "builder": "TITAN/tools/build-world-offline-manifest.mjs"
+   }
+  },
+  {
+   "id": "NG04",
+   "kind": "neurogenesis",
+   "title": "قصر الذاكرة",
+   "world": "brain",
+   "offlineUnit": {
+    "type": "world-pack",
+    "world": "brain",
+    "experienceDir": "NEUROGENESIS/experience/NG04",
+    "builder": "TITAN/tools/build-world-offline-manifest.mjs"
+   }
+  },
+  {
+   "id": "NG07",
+   "kind": "neurogenesis",
+   "title": "الخريطة المقلوبة",
+   "world": "brain",
+   "offlineUnit": {
+    "type": "world-pack",
+    "world": "brain",
+    "experienceDir": "NEUROGENESIS/experience/NG07",
+    "builder": "TITAN/tools/build-world-offline-manifest.mjs"
+   }
+  },
+  {
+   "id": "NG08",
+   "kind": "neurogenesis",
+   "title": "المدينة الدوارة",
+   "world": "brain",
+   "offlineUnit": {
+    "type": "world-pack",
+    "world": "brain",
+    "experienceDir": "NEUROGENESIS/experience/NG08",
+    "builder": "TITAN/tools/build-world-offline-manifest.mjs"
+   }
+  },
+  {
+   "id": "NG09",
+   "kind": "neurogenesis",
+   "title": "طي الورق",
+   "world": "brain",
+   "offlineUnit": {
+    "type": "world-pack",
+    "world": "brain",
+    "experienceDir": "NEUROGENESIS/experience/NG09",
+    "builder": "TITAN/tools/build-world-offline-manifest.mjs"
+   }
+  },
+  {
+   "id": "NG10",
+   "kind": "neurogenesis",
+   "title": "محقق الأنماط",
+   "world": "brain",
+   "offlineUnit": {
+    "type": "world-pack",
+    "world": "brain",
+    "experienceDir": "NEUROGENESIS/experience/NG10",
+    "builder": "TITAN/tools/build-world-offline-manifest.mjs"
+   }
+  },
+  {
+   "id": "NG22",
+   "kind": "neurogenesis",
+   "title": "مختبر السببية",
+   "world": "brain",
+   "offlineUnit": {
+    "type": "world-pack",
+    "world": "brain",
+    "experienceDir": "NEUROGENESIS/experience/NG22",
+    "builder": "TITAN/tools/build-world-offline-manifest.mjs"
+   }
+  },
+  {
+   "id": "NG23",
+   "kind": "neurogenesis",
+   "title": "ثمن المعلومة",
+   "world": "brain",
+   "offlineUnit": {
+    "type": "world-pack",
+    "world": "brain",
+    "experienceDir": "NEUROGENESIS/experience/NG23",
+    "builder": "TITAN/tools/build-world-offline-manifest.mjs"
+   }
+  },
+  {
+   "id": "NG15",
+   "kind": "neurogenesis",
+   "title": "السائق اليقظ",
+   "world": "brain",
+   "offlineUnit": {
+    "type": "world-pack",
+    "world": "brain",
+    "experienceDir": "NEUROGENESIS/experience/NG15",
+    "builder": "TITAN/tools/build-world-offline-manifest.mjs"
+   }
+  },
+  {
+   "id": "NG16",
+   "kind": "neurogenesis",
+   "title": "الرادار",
+   "world": "brain",
+   "offlineUnit": {
+    "type": "world-pack",
+    "world": "brain",
+    "experienceDir": "NEUROGENESIS/experience/NG16",
+    "builder": "TITAN/tools/build-world-offline-manifest.mjs"
+   }
+  },
+  {
+   "id": "NG17",
+   "kind": "neurogenesis",
+   "title": "ساحة التحويل",
+   "world": "brain",
+   "offlineUnit": {
+    "type": "world-pack",
+    "world": "brain",
+    "experienceDir": "NEUROGENESIS/experience/NG17",
+    "builder": "TITAN/tools/build-world-offline-manifest.mjs"
+   }
+  },
+  {
+   "id": "NG21",
+   "kind": "neurogenesis",
+   "title": "سرب الفراشات",
+   "world": "brain",
+   "offlineUnit": {
+    "type": "world-pack",
+    "world": "brain",
+    "experienceDir": "NEUROGENESIS/experience/NG21",
+    "builder": "TITAN/tools/build-world-offline-manifest.mjs"
+   }
+  },
+  {
+   "id": "NG06",
+   "kind": "neurogenesis",
+   "title": "لا تنسَ!",
+   "world": "brain",
+   "offlineUnit": {
+    "type": "world-pack",
+    "world": "brain",
+    "experienceDir": "NEUROGENESIS/experience/NG06",
+    "builder": "TITAN/tools/build-world-offline-manifest.mjs"
+   }
+  },
+  {
+   "id": "NG13",
+   "kind": "neurogenesis",
+   "title": "أوركسترا الذاكرة",
+   "world": "brain",
+   "offlineUnit": {
+    "type": "world-pack",
+    "world": "brain",
+    "experienceDir": "NEUROGENESIS/experience/NG13",
+    "builder": "TITAN/tools/build-world-offline-manifest.mjs"
+   }
+  },
+  {
+   "id": "NG24",
+   "kind": "neurogenesis",
+   "title": "عين التقدير",
+   "world": "brain",
+   "offlineUnit": {
+    "type": "world-pack",
+    "world": "brain",
+    "experienceDir": "NEUROGENESIS/experience/NG24",
+    "builder": "TITAN/tools/build-world-offline-manifest.mjs"
+   }
+  },
+  {
+   "id": "NG25",
+   "kind": "neurogenesis",
+   "title": "محطة الأولويات",
+   "world": "brain",
+   "offlineUnit": {
+    "type": "world-pack",
+    "world": "brain",
+    "experienceDir": "NEUROGENESIS/experience/NG25",
+    "builder": "TITAN/tools/build-world-offline-manifest.mjs"
+   }
+  },
+  {
+   "id": "dual",
+   "kind": "classic",
+   "title": "الثنائي N-Back",
+   "world": "brain",
+   "offlineUnit": {
+    "type": "world-pack",
+    "world": "brain",
+    "experienceDir": "NEUROGENESIS/experience/dual",
+    "builder": "TITAN/tools/build-world-offline-manifest.mjs"
+   }
+  },
+  {
+   "id": "juggle",
+   "kind": "classic",
+   "title": "الأرقام الطائرة",
+   "world": "brain",
+   "offlineUnit": {
+    "type": "world-pack",
+    "world": "brain",
+    "experienceDir": "NEUROGENESIS/experience/juggle",
+    "builder": "TITAN/tools/build-world-offline-manifest.mjs"
+   }
+  },
+  {
+   "id": "crash",
+   "kind": "classic",
+   "title": "الدخيل",
+   "world": "brain",
+   "offlineUnit": {
+    "type": "world-pack",
+    "world": "brain",
+    "experienceDir": "NEUROGENESIS/experience/crash",
+    "builder": "TITAN/tools/build-world-offline-manifest.mjs"
+   }
+  },
+  {
+   "id": "loci",
+   "kind": "classic",
+   "title": "قصر الذاكرة",
+   "world": "brain",
+   "offlineUnit": {
+    "type": "world-pack",
+    "world": "brain",
+    "experienceDir": "NEUROGENESIS/experience/loci",
+    "builder": "TITAN/tools/build-world-offline-manifest.mjs"
+   }
+  },
+  {
+   "id": "faces",
+   "kind": "classic",
+   "title": "الأسماء والوجوه",
+   "world": "brain",
+   "offlineUnit": {
+    "type": "world-pack",
+    "world": "brain",
+    "experienceDir": "NEUROGENESIS/experience/faces",
+    "builder": "TITAN/tools/build-world-offline-manifest.mjs"
+   }
+  },
+  {
+   "id": "cards",
+   "kind": "classic",
+   "title": "بطاقاتي",
+   "world": "brain",
+   "offlineUnit": {
+    "type": "world-pack",
+    "world": "brain",
+    "experienceDir": "NEUROGENESIS/experience/cards",
+    "builder": "TITAN/tools/build-world-offline-manifest.mjs"
+   }
+  },
+  {
+   "id": "mylist",
+   "kind": "classic",
+   "title": "قصر ذاكرتك",
+   "world": "brain",
+   "offlineUnit": {
+    "type": "world-pack",
+    "world": "brain",
+    "experienceDir": "NEUROGENESIS/experience/mylist",
+    "builder": "TITAN/tools/build-world-offline-manifest.mjs"
+   }
+  },
+  {
+   "id": "pm",
+   "kind": "classic",
+   "title": "لا تنسَ!",
+   "world": "brain",
+   "offlineUnit": {
+    "type": "world-pack",
+    "world": "brain",
+    "experienceDir": "NEUROGENESIS/experience/pm",
+    "builder": "TITAN/tools/build-world-offline-manifest.mjs"
+   }
+  },
+  {
+   "id": "piano",
+   "kind": "classic",
+   "title": "العازف",
+   "world": "brain",
+   "offlineUnit": {
+    "type": "world-pack",
+    "world": "brain",
+    "experienceDir": "NEUROGENESIS/experience/piano",
+    "builder": "TITAN/tools/build-world-offline-manifest.mjs"
+   }
+  },
+  {
+   "id": "scene",
+   "kind": "classic",
+   "title": "التفاصيل الدقيقة",
+   "world": "brain",
+   "offlineUnit": {
+    "type": "world-pack",
+    "world": "brain",
+    "experienceDir": "NEUROGENESIS/experience/scene",
+    "builder": "TITAN/tools/build-world-offline-manifest.mjs"
+   }
+  },
+  {
+   "id": "symspan",
+   "kind": "classic",
+   "title": "المرآة والمواقع",
+   "world": "brain",
+   "offlineUnit": {
+    "type": "world-pack",
+    "world": "brain",
+    "experienceDir": "NEUROGENESIS/experience/symspan",
+    "builder": "TITAN/tools/build-world-offline-manifest.mjs"
+   }
+  },
+  {
+   "id": "revspan",
+   "kind": "classic",
+   "title": "الذاكرة العكسية",
+   "world": "brain",
+   "offlineUnit": {
+    "type": "world-pack",
+    "world": "brain",
+    "experienceDir": "NEUROGENESIS/experience/revspan",
+    "builder": "TITAN/tools/build-world-offline-manifest.mjs"
+   }
+  },
+  {
+   "id": "mmap",
+   "kind": "classic",
+   "title": "الخريطة المقلوبة",
+   "world": "brain",
+   "offlineUnit": {
+    "type": "world-pack",
+    "world": "brain",
+    "experienceDir": "NEUROGENESIS/experience/mmap",
+    "builder": "TITAN/tools/build-world-offline-manifest.mjs"
+   }
+  },
+  {
+   "id": "compass",
+   "kind": "classic",
+   "title": "البوصلة",
+   "world": "brain",
+   "offlineUnit": {
+    "type": "world-pack",
+    "world": "brain",
+    "experienceDir": "NEUROGENESIS/experience/compass",
+    "builder": "TITAN/tools/build-world-offline-manifest.mjs"
+   }
+  },
+  {
+   "id": "nav",
+   "kind": "classic",
+   "title": "الملّاح",
+   "world": "brain",
+   "offlineUnit": {
+    "type": "world-pack",
+    "world": "brain",
+    "experienceDir": "NEUROGENESIS/experience/nav",
+    "builder": "TITAN/tools/build-world-offline-manifest.mjs"
+   }
+  },
+  {
+   "id": "fold",
+   "kind": "classic",
+   "title": "طيّ الورق",
+   "world": "brain",
+   "offlineUnit": {
+    "type": "world-pack",
+    "world": "brain",
+    "experienceDir": "NEUROGENESIS/experience/fold",
+    "builder": "TITAN/tools/build-world-offline-manifest.mjs"
+   }
+  },
+  {
+   "id": "matrix",
+   "kind": "classic",
+   "title": "المصفوفات",
+   "world": "brain",
+   "offlineUnit": {
+    "type": "world-pack",
+    "world": "brain",
+    "experienceDir": "NEUROGENESIS/experience/matrix",
+    "builder": "TITAN/tools/build-world-offline-manifest.mjs"
+   }
+  },
+  {
+   "id": "series",
+   "kind": "classic",
+   "title": "سلاسل الأنماط",
+   "world": "brain",
+   "offlineUnit": {
+    "type": "world-pack",
+    "world": "brain",
+    "experienceDir": "NEUROGENESIS/experience/series",
+    "builder": "TITAN/tools/build-world-offline-manifest.mjs"
+   }
+  },
+  {
+   "id": "xw",
+   "kind": "classic",
+   "title": "الكلمات المتقاطعة",
+   "world": "brain",
+   "offlineUnit": {
+    "type": "world-pack",
+    "world": "brain",
+    "experienceDir": "NEUROGENESIS/experience/xw",
+    "builder": "TITAN/tools/build-world-offline-manifest.mjs"
+   }
+  },
+  {
+   "id": "deduce",
+   "kind": "classic",
+   "title": "محقق القواعد",
+   "world": "brain",
+   "offlineUnit": {
+    "type": "world-pack",
+    "world": "brain",
+    "experienceDir": "NEUROGENESIS/experience/deduce",
+    "builder": "TITAN/tools/build-world-offline-manifest.mjs"
+   }
+  },
+  {
+   "id": "hawk",
+   "kind": "classic",
+   "title": "عين الصقر",
+   "world": "brain",
+   "offlineUnit": {
+    "type": "world-pack",
+    "world": "brain",
+    "experienceDir": "NEUROGENESIS/experience/hawk",
+    "builder": "TITAN/tools/build-world-offline-manifest.mjs"
+   }
+  },
+  {
+   "id": "glance",
+   "kind": "classic",
+   "title": "لمحة العين",
+   "world": "brain",
+   "offlineUnit": {
+    "type": "world-pack",
+    "world": "brain",
+    "experienceDir": "NEUROGENESIS/experience/glance",
+    "builder": "TITAN/tools/build-world-offline-manifest.mjs"
+   }
+  },
+  {
+   "id": "dd",
+   "kind": "classic",
+   "title": "القرار المزدوج",
+   "world": "brain",
+   "offlineUnit": {
+    "type": "world-pack",
+    "world": "brain",
+    "experienceDir": "NEUROGENESIS/experience/dd",
+    "builder": "TITAN/tools/build-world-offline-manifest.mjs"
+   }
+  },
+  {
+   "id": "racer",
+   "kind": "classic",
+   "title": "السائق اليقظ",
+   "world": "brain",
+   "offlineUnit": {
+    "type": "world-pack",
+    "world": "brain",
+    "experienceDir": "NEUROGENESIS/experience/racer",
+    "builder": "TITAN/tools/build-world-offline-manifest.mjs"
+   }
+  },
+  {
+   "id": "steps",
+   "kind": "classic",
+   "title": "الخطوات الذكية",
+   "world": "brain",
+   "offlineUnit": {
+    "type": "world-pack",
+    "world": "brain",
+    "experienceDir": "NEUROGENESIS/experience/steps",
+    "builder": "TITAN/tools/build-world-offline-manifest.mjs"
+   }
+  },
+  {
+   "id": "radar",
+   "kind": "classic",
+   "title": "الرادار",
+   "world": "brain",
+   "offlineUnit": {
+    "type": "world-pack",
+    "world": "brain",
+    "experienceDir": "NEUROGENESIS/experience/radar",
+    "builder": "TITAN/tools/build-world-offline-manifest.mjs"
+   }
+  },
+  {
+   "id": "mot",
+   "kind": "classic",
+   "title": "تتبع الكرات",
+   "world": "brain",
+   "offlineUnit": {
+    "type": "world-pack",
+    "world": "brain",
+    "experienceDir": "NEUROGENESIS/experience/mot",
+    "builder": "TITAN/tools/build-world-offline-manifest.mjs"
+   }
+  },
+  {
+   "id": "brake",
+   "kind": "classic",
+   "title": "مكبح الاستجابة",
+   "world": "brain",
+   "offlineUnit": {
+    "type": "world-pack",
+    "world": "brain",
+    "experienceDir": "NEUROGENESIS/experience/brake",
+    "builder": "TITAN/tools/build-world-offline-manifest.mjs"
+   }
+  },
+  {
+   "id": "conf",
+   "kind": "classic",
+   "title": "متأكد؟",
+   "world": "brain",
+   "offlineUnit": {
+    "type": "world-pack",
+    "world": "brain",
+    "experienceDir": "NEUROGENESIS/experience/conf",
+    "builder": "TITAN/tools/build-world-offline-manifest.mjs"
+   }
+  },
+  {
+   "id": "sw",
+   "kind": "classic",
+   "title": "القاعدة المتغيرة",
+   "world": "brain",
+   "offlineUnit": {
+    "type": "world-pack",
+    "world": "brain",
+    "experienceDir": "NEUROGENESIS/experience/sw",
+    "builder": "TITAN/tools/build-world-offline-manifest.mjs"
+   }
+  },
+  {
+   "id": "dx_cargo",
+   "kind": "classic",
+   "title": "حمولة القبطان",
+   "world": "brain",
+   "offlineUnit": {
+    "type": "world-pack",
+    "world": "brain",
+    "experienceDir": "NEUROGENESIS/experience/dx_cargo",
+    "builder": "TITAN/tools/build-world-offline-manifest.mjs"
+   }
+  },
+  {
+   "id": "dx_pack",
+   "kind": "classic",
+   "title": "ألواح الجسر",
+   "world": "brain",
+   "offlineUnit": {
+    "type": "world-pack",
+    "world": "brain",
+    "experienceDir": "NEUROGENESIS/experience/dx_pack",
+    "builder": "TITAN/tools/build-world-offline-manifest.mjs"
+   }
+  },
+  {
+   "id": "dx_sort",
+   "kind": "classic",
+   "title": "مصنع القواعد",
+   "world": "brain",
+   "offlineUnit": {
+    "type": "world-pack",
+    "world": "brain",
+    "experienceDir": "NEUROGENESIS/experience/dx_sort",
+    "builder": "TITAN/tools/build-world-offline-manifest.mjs"
+   }
+  },
+  {
+   "id": "dx_route",
+   "kind": "classic",
+   "title": "طريق الإنقاذ",
+   "world": "brain",
+   "offlineUnit": {
+    "type": "world-pack",
+    "world": "brain",
+    "experienceDir": "NEUROGENESIS/experience/dx_route",
+    "builder": "TITAN/tools/build-world-offline-manifest.mjs"
+   }
+  },
+  {
+   "id": "dx_memory",
+   "kind": "classic",
+   "title": "شفرة المنارة",
+   "world": "brain",
+   "offlineUnit": {
+    "type": "world-pack",
+    "world": "brain",
+    "experienceDir": "NEUROGENESIS/experience/dx_memory",
+    "builder": "TITAN/tools/build-world-offline-manifest.mjs"
+   }
+  },
+  {
+   "id": "dx_balance",
+   "kind": "classic",
+   "title": "ميزان الميناء",
+   "world": "brain",
+   "offlineUnit": {
+    "type": "world-pack",
+    "world": "brain",
+    "experienceDir": "NEUROGENESIS/experience/dx_balance",
+    "builder": "TITAN/tools/build-world-offline-manifest.mjs"
+   }
+  },
+  {
+   "id": "dx_turn",
+   "kind": "classic",
+   "title": "بوصلة المستكشف",
+   "world": "brain",
+   "offlineUnit": {
+    "type": "world-pack",
+    "world": "brain",
+    "experienceDir": "NEUROGENESIS/experience/dx_turn",
+    "builder": "TITAN/tools/build-world-offline-manifest.mjs"
+   }
+  },
+  {
+   "id": "dx_order",
+   "kind": "classic",
+   "title": "خطة الإقلاع",
+   "world": "brain",
+   "offlineUnit": {
+    "type": "world-pack",
+    "world": "brain",
+    "experienceDir": "NEUROGENESIS/experience/dx_order",
+    "builder": "TITAN/tools/build-world-offline-manifest.mjs"
+   }
+  },
+  {
+   "id": "dx_signal",
+   "kind": "classic",
+   "title": "نافذة الإشارة",
+   "world": "brain",
+   "offlineUnit": {
+    "type": "world-pack",
+    "world": "brain",
+    "experienceDir": "NEUROGENESIS/experience/dx_signal",
+    "builder": "TITAN/tools/build-world-offline-manifest.mjs"
+   }
+  },
+  {
+   "id": "dx_search",
+   "kind": "classic",
+   "title": "الرسالة المشوشة",
+   "world": "brain",
+   "offlineUnit": {
+    "type": "world-pack",
+    "world": "brain",
+    "experienceDir": "NEUROGENESIS/experience/dx_search",
+    "builder": "TITAN/tools/build-world-offline-manifest.mjs"
+   }
+  }
+ ]
+}

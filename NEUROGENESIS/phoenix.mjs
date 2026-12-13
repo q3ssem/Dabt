@@ -7,6 +7,11 @@
 //   own research tones; shared effects are silent there in audio-visual mode until the result.
 import {PHOENIX} from './phoenix-manifest.mjs';
 import {appendBounded} from '../03_APPLICATION/ui/efficiency.js';
+import {loadExperience} from '../03_APPLICATION/experience/experience.mjs';
+// UXE: a game whose Work cue set is owner-approved uses it for round start (entry) and result (finish); PHOENIX's
+// own decisions below still decide WHEN, so encoding/exposure/timed phases stay silent. Others keep PHOENIX sfx.
+let uxe=null;
+const appSettings=()=>{try{const s=JSON.parse(localStorage.getItem('mindlab6:settings')||'{}');return {sound:s.sound!==false,effects:s.effects!==false}}catch{return {sound:true,effects:true}}};
 
 const base = new URL('./', import.meta.url);
 const SENSITIVE = new Set(['study', 'exposure', 'sequence', 'mask', 'motion', 'warmup']);
@@ -51,8 +56,9 @@ export function createSfx() {
     return cache.get(ev);
   }
   function stop() { if (current) { try { current.pause(); current.currentTime = 0; } catch {} current = null; } }
-  function play(ev) {
+  function play(ev, id = null, round = null) {
     if (!on || !ev || doc.hidden) return null;
+    if (id && uxe?.fromPhoenix(id, ev, round)) { stop(); return ev; }
     const a = el(ev); if (!a) return null;
     stop(); current = a;
     try { a.currentTime = 0; const p = a.play(); if (p?.catch) p.catch(() => {}); } catch {}
@@ -87,12 +93,12 @@ export function createSfx() {
     after(type, before, after) {
       const ev = decide(after?.id, after?.mode, type, before, after);
       if (ev) appendBounded(history,{ev, id: after.id, mode: after.mode ?? null, type, from: before.phase, to: after.phase, audible: on});
-      return play(ev);
+      return play(ev, after?.id, after?.round ?? after?.roundIndex ?? null);
     },
     roundStart(view) {
       const ev = roundStartFor(view);
       if (ev) appendBounded(history,{ev, id: view.id, mode: view.mode ?? null, type: 'new-round', from: null, to: view.phase, audible: on});
-      return play(ev);
+      return play(ev, view?.id, view?.round ?? view?.roundIndex ?? null);
     },
     stop,
     toggle(button) {
@@ -112,3 +118,4 @@ export function createSfx() {
   return api;
 }
 export const sfx = createSfx();
+if (typeof window !== 'undefined') loadExperience({settings: () => { const a = appSettings(); return {sound: a.sound && sfx.on, effects: a.effects}; }}).then(x => { uxe = x; }).catch(() => {});

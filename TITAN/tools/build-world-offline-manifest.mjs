@@ -22,7 +22,7 @@ for(const indexPath of files.filter(p=>/^NEUROGENESIS\/art\/NG\d{2}\/index\.json
  for(const a of idx.assets){const p=dir+a.path;if(!safe(p)||!ext.test(p))throw Error('invalid indexed NG art path: '+p);ngIndexed.add(p);}
 }
 const sea=p=>p.startsWith('SEVEN_SEAS/07_LAB/seven-seas-host/')&&runtime(p);
-const brain=p=>ngIndexed.has(p)||p==='NEUROGENESIS/R02/models.mjs'||p==='NEUROGENESIS/R03/lab.css'||((/^NEUROGENESIS\/(?:R04\/|WAVE_2\/|WAVE_3\/|CHALLENGERS\/|art\/|audio\/|[^/]+\.(?:html|m?js|css|json)$)/.test(p)&&runtime(p))||(/^LEGACY_NEURO\/(?:fonts\/|ui\/|upgrade\/|audio\/|treasure\/|legacy\/|watercolor\/|assessment\/|ds\/|motion\/|atheran\/|[^/]+\.(?:html|m?js|css|json)$)/.test(p)&&runtime(p))||p==='LEGACY_NEURO/qa/assessment-engine/Dabt_Assessment_Engine_v1.3.js');
+const brain=p=>ngIndexed.has(p)||p==='NEUROGENESIS/R02/models.mjs'||p==='NEUROGENESIS/R03/lab.css'||((/^NEUROGENESIS\/(?:R04\/|WAVE_2\/|WAVE_3\/|CHALLENGERS\/|art\/|audio\/|experience\/|[^/]+\.(?:html|m?js|css|json)$)/.test(p)&&runtime(p))||(/^LEGACY_NEURO\/(?:fonts\/|ui\/|upgrade\/|audio\/|treasure\/|legacy\/|watercolor\/|assessment\/|ds\/|motion\/|atheran\/|[^/]+\.(?:html|m?js|css|json)$)/.test(p)&&runtime(p))||p==='LEGACY_NEURO/qa/assessment-engine/Dabt_Assessment_Engine_v1.3.js');
 const athranRequiredRuntime=new Set(['ATHRAN/regenesis/art/sacred_alpha/ml10_20/verify_stamp.webp','ATHRAN_LOCK/workshops/B08/reference/station-character.json']);
 const athran=p=>athranRequiredRuntime.has(p)||(p.startsWith('ATHRAN/regenesis/')||/^ATHRAN_LOCK\/workshops\/B0[1-8]\//.test(p))&&runtime(p);
 const plans=[

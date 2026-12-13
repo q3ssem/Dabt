@@ -4,7 +4,7 @@ name: MindLab VI G5 liquid experience — integration (on the final engineering 
 # items intact, CORE VI 77 engines, G1 upgrades (d2cd9b6 -> G5 and G3 -> G5) with real offline, saves.
 on:
   push:
-    branches: ['g5/liquid-experience-111220261449']
+    branches: ['g5/liquid-experience-111220261449','uxe/**']
   workflow_dispatch:
 permissions:
   contents: read
@@ -28,6 +28,8 @@ jobs:
           node TITAN/tools/build-world-offline-manifest.mjs --check
           node TITAN/tools/build-generation.mjs --check
           node tools/g1-generation.test.mjs
+          node tools/experience.test.mjs
+          node TITAN/tools/experience-registry.mjs --check
           node TITAN/tools/build-rc2.mjs /tmp/rel-new
           node TITAN/tools/release-gate.mjs /tmp/rel-new --previous /tmp/rel-base
           test -f /tmp/rel-new/05_G5_ART/w01/W01_HERO_C_RUNTIME_1024_R03.webp
@@ -64,6 +66,7 @@ jobs:
         run: |
           B=${{ matrix.browser }}
           python 09_PREVIEW_QA/g5_regression.py . $B /tmp/g5r.json
+          python 09_PREVIEW_QA/uxe_runtime.py . $B /tmp/uxe.json
           python 09_PREVIEW_QA/g5c_integration.py . $B /tmp/g5c.json
           python 09_PREVIEW_QA/g5d_integration.py . $B /tmp/g5d.json
           python 09_PREVIEW_QA/g5_polish_check.py . $B /tmp/g5polish && python -c "import json;d=json.load(open('/tmp/g5polish/polish.json'));u=sum((v or {}).get('untagged',0) for v in d['puzzles'].values());assert len(d['puzzles'])==77 and not d['pageerrors'] and u==0,(u,d['pageerrors']);print('G5_POLISH_PASS')"
