@@ -1,11 +1,11 @@
-name: MINDLAB VI UXE UNIFIED EXPERIENCE ENGINE R02 protected owner preview
+name: MINDLAB VI OMEGA FINAL INTEGRATION R01 protected owner preview
 # Preview only, existing project mindlab-vi-owner-preview (scope q3ssem-3208). Never --prod, never main.
 # Build from the pinned, CI-verified G5 integration commit with the tested build path and the six release gates,
 # materialize verified aliases (tool pinned from 800c511), check protection BEFORE upload, then verify that
 # the page and direct files refuse unauthenticated requests; otherwise the deployment is deleted at once.
 on:
   push:
-    branches: ['deploy/mindlab-vi-uxe-r02-131220261319']
+    branches: ['deploy/mindlab-vi-omega-r01-131220262316']
     paths: ['.github/workflows/owner-preview-uxe.yml']
 permissions:
   contents: read
@@ -13,7 +13,7 @@ concurrency:
   group: mindlab-vi-owner-preview
   cancel-in-progress: false
 env:
-  COMMIT: 'aaea53e2bf8334f004ea7b3430d2e5305e73eb84'
+  COMMIT: '4a2426d474a33345dc3146c40730252663295baa'
   TOOL_COMMIT: '800c511267c35349ea9db652b5fe60aba90457db'
 jobs:
   build:
@@ -21,7 +21,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 'aaea53e2bf8334f004ea7b3430d2e5305e73eb84'
+          ref: '4a2426d474a33345dc3146c40730252663295baa'
           fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-node@v4
@@ -38,7 +38,7 @@ jobs:
           node TITAN/tools/release-gate.mjs /tmp/owner-g3
           mkdir -p /tmp/owner-payload
           node /tmp/owner-preview-static.mjs /tmp/owner-g3 /tmp/owner-payload/static
-          printf 'UXE UNIFIED EXPERIENCE ENGINE %s\nProtected owner preview. Not Gold Master. Not production.\n' "$COMMIT" > /tmp/owner-payload/static/BUILD_COMMIT.txt
+          printf 'OMEGA FINAL INTEGRATION CANDIDATE R01 %s\nProtected owner preview. Not Gold Master. Not production.\n' "$COMMIT" > /tmp/owner-payload/static/BUILD_COMMIT.txt
           node --input-type=module -e 'import {writeFileSync} from "node:fs"; writeFileSync("/tmp/owner-payload/config.json",JSON.stringify({version:3,routes:[{src:"/(.*)",headers:{"X-Robots-Tag":"noindex, nofollow"},continue:true},{src:"/(.*)\\.mjs",headers:{"Content-Type":"text/javascript; charset=utf-8"},continue:true},{handle:"filesystem"}]}))'
           test -f /tmp/owner-payload/static/index.html
           for d in .git 09_QA 09_PREVIEW_QA TITAN .github 11_MAINTENANCE 01_HANDOFF; do test ! -e "/tmp/owner-payload/static/$d"; done
@@ -82,7 +82,7 @@ jobs:
           open=0
           for p in / /index.html /BUILD_COMMIT.txt /sw.js /GENERATION_MANIFEST.json /03_APPLICATION/index.html /LEGACY_NEURO/index.html /LEGACY_NEURO/motion/expedition-art.css /NEUROGENESIS/index.html /does-not-exist.txt; do
             code=$(curl -s -o /tmp/b -w '%{http_code}' "$url$p")
-            leak=$(grep -c "MINDLAB\|aaea53e\|BUILD_ID\|mindlab6\|data-la-game" /tmp/b || true)
+            leak=$(grep -c "MINDLAB\|4a2426d\|BUILD_ID\|mindlab6\|data-la-game" /tmp/b || true)
             echo "GET $p without sign-in -> HTTP $code, app content in body: $leak"
             case "$code" in 401|403|302|307) [ "$leak" = 0 ] || open=1 ;; *) open=1 ;; esac
           done
