@@ -1,11 +1,11 @@
-name: MINDLAB VI UXE UNIFIED EXPERIENCE ENGINE protected owner preview
+name: MINDLAB VI UXE UNIFIED EXPERIENCE ENGINE R02 protected owner preview
 # Preview only, existing project mindlab-vi-owner-preview (scope q3ssem-3208). Never --prod, never main.
 # Build from the pinned, CI-verified G5 integration commit with the tested build path and the six release gates,
 # materialize verified aliases (tool pinned from 800c511), check protection BEFORE upload, then verify that
 # the page and direct files refuse unauthenticated requests; otherwise the deployment is deleted at once.
 on:
   push:
-    branches: ['deploy/mindlab-vi-uxe-131220261138']
+    branches: ['deploy/mindlab-vi-uxe-r02-131220261319']
     paths: ['.github/workflows/owner-preview-uxe.yml']
 permissions:
   contents: read
@@ -13,7 +13,7 @@ concurrency:
   group: mindlab-vi-owner-preview
   cancel-in-progress: false
 env:
-  COMMIT: '3601593d0892a1ff5309d7cde23e8d53c429b4e0'
+  COMMIT: 'aaea53e2bf8334f004ea7b3430d2e5305e73eb84'
   TOOL_COMMIT: '800c511267c35349ea9db652b5fe60aba90457db'
 jobs:
   build:
@@ -21,7 +21,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: '3601593d0892a1ff5309d7cde23e8d53c429b4e0'
+          ref: 'aaea53e2bf8334f004ea7b3430d2e5305e73eb84'
           fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-node@v4
@@ -82,7 +82,7 @@ jobs:
           open=0
           for p in / /index.html /BUILD_COMMIT.txt /sw.js /GENERATION_MANIFEST.json /03_APPLICATION/index.html /LEGACY_NEURO/index.html /LEGACY_NEURO/motion/expedition-art.css /NEUROGENESIS/index.html /does-not-exist.txt; do
             code=$(curl -s -o /tmp/b -w '%{http_code}' "$url$p")
-            leak=$(grep -c "MINDLAB\|3601593\|BUILD_ID\|mindlab6\|data-la-game" /tmp/b || true)
+            leak=$(grep -c "MINDLAB\|aaea53e\|BUILD_ID\|mindlab6\|data-la-game" /tmp/b || true)
             echo "GET $p without sign-in -> HTTP $code, app content in body: $leak"
             case "$code" in 401|403|302|307) [ "$leak" = 0 ] || open=1 ;; *) open=1 ;; esac
           done
@@ -94,5 +94,5 @@ jobs:
             echo "::error::preview reachable without sign-in; deleted"; exit 1
           fi
           node -e 'const j=require("/tmp/d.json");if((j.target??null)==="production")process.exit(1)'
-          { echo "### G5 LIQUID EXPERIENCE protected owner preview"; echo "Commit: $COMMIT"; echo "URL: $url"; echo "Unauthenticated: refused (page, direct files, missing path)"; } >> "$GITHUB_STEP_SUMMARY"
+          { echo "### G5 LIQUID EXPERIENCE R02 protected owner preview"; echo "Commit: $COMMIT"; echo "URL: $url"; echo "Unauthenticated: refused (page, direct files, missing path)"; } >> "$GITHUB_STEP_SUMMARY"
           echo "G5 preview: $url"
