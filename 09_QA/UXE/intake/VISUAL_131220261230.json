@@ -1,0 +1,5399 @@
+{
+ "kind": "visual-batch",
+ "source": "lib37",
+ "records": [
+  {
+   "kind": "visual",
+   "shape": "single-zip",
+   "game": "pz_tmap",
+   "revision": "R01",
+   "order": 41,
+   "parts": {
+    "ZIP": {
+     "file": "41_pz_tmap.zip",
+     "bytes": 3887152,
+     "sha256": "938b9ba7cfdb52fb4d57495e2350b4cd46085d65835fcc083a75951e78a272a5"
+    }
+   },
+   "status": "VERIFIED",
+   "reason": "every present entry matches SHA256.txt; runtime WebP size/alpha match ASSET_MANIFEST",
+   "approvalField": "CENTRAL_REVIEW_REQUIRED",
+   "counts": {
+    "listed": 45,
+    "checked": 16,
+    "listedNotInArchive": 29,
+    "runtime": 14
+   },
+   "listedNotInArchive": {
+    "HANDOFF": 5,
+    "MOTION_ASSETS": 7,
+    "PNG_RGBA": 14,
+    "PREVIEWS": 3
+   },
+   "runtimeBytes": 3882634,
+   "files": [
+    {
+     "asset": "anchor",
+     "purpose": "مرساة",
+     "path": "WEBP_RUNTIME/anchor.webp",
+     "bytes": 65180,
+     "sha256": "eacde95929c2b547bb91cc2f240ce9803b066b23ae2f7580382ae5bc37fa79c8",
+     "size": [
+      286,
+      361
+     ],
+     "alpha": true,
+     "pngSha256": "2a43145863801257a23e939373f686ad08b6d2399a5a28c64f0726ec57c69fca",
+     "placements": 6,
+     "pivot": null
+    },
+    {
+     "asset": "chest",
+     "purpose": "كشف الفوز حصراً",
+     "path": "WEBP_RUNTIME/chest.webp",
+     "bytes": 234886,
+     "sha256": "908195d6aefcfecbcb3bfc1a2bf03570de96301b79d8282b048720d105bf60e2",
+     "size": [
+      387,
+      384
+     ],
+     "alpha": true,
+     "pngSha256": "f7d809a786e53911f5472001e5f8094abacc7fc5f135970fc3550c2ed17aeb8b",
+     "placements": 6,
+     "pivot": null
+    },
+    {
+     "asset": "clue",
+     "purpose": "رق القرينة",
+     "path": "WEBP_RUNTIME/clue.webp",
+     "bytes": 103066,
+     "sha256": "8e08e79ae5738a3800acbf5facc5e0cda69fdc366de39d778b1d19d2f62e89fa",
+     "size": [
+      417,
+      167
+     ],
+     "alpha": true,
+     "pngSha256": "07dc190cf9c4ab734a7f6827e0793c2cae8938ecf9740d771307d5c868a8ee12",
+     "placements": 4,
+     "pivot": null
+    },
+    {
+     "asset": "coast",
+     "purpose": "أرضية",
+     "path": "WEBP_RUNTIME/coast.webp",
+     "bytes": 2320928,
+     "sha256": "fd891fb6ad12d8c71b3c5c06f706a36797ede5eb5dfbededeb9474dd719cc44e",
+     "size": [
+      1233,
+      1232
+     ],
+     "alpha": true,
+     "pngSha256": "6c4425b558fd45271f993abef07b31b0d6ae902dcd020da07aa4dab914ceea4c",
+     "placements": 6,
+     "pivot": null
+    },
+    {
+     "asset": "gate",
+     "purpose": "بوابة",
+     "path": "WEBP_RUNTIME/gate.webp",
+     "bytes": 148834,
+     "sha256": "3afc04fb6a015b7fcb1e91759997d4d2024e48ca480e1aaeff776c3934e61c5e",
+     "size": [
+      406,
+      391
+     ],
+     "alpha": true,
+     "pngSha256": "61b55742d73c024418727c14609358262c7aeafdf4949df865b9340a49663991",
+     "placements": 6,
+     "pivot": null
+    },
+    {
+     "asset": "hole",
+     "purpose": "موضع الحفر بعد الإذن",
+     "path": "WEBP_RUNTIME/hole.webp",
+     "bytes": 158904,
+     "sha256": "3d1f287628cc96ee3a098529e536fa806b4a80f72b896c38c42b82a2ad7e38e4",
+     "size": [
+      407,
+      261
+     ],
+     "alpha": true,
+     "pngSha256": "d606ea49e7e389a72f1bf6f00efa47535eed5fc4fa7d9574d24460ede79e6b68",
+     "placements": 6,
+     "pivot": null
+    },
+    {
+     "asset": "icon",
+     "purpose": "أيقونة المكتبة",
+     "path": "WEBP_RUNTIME/icon.webp",
+     "bytes": 109188,
+     "sha256": "21151752b9c12d6e78a9a6b7d5cca3433d41a7b38e70224a16e6cf47702d8f6f",
+     "size": [
+      256,
+      256
+     ],
+     "alpha": true,
+     "pngSha256": "9d84746d091801c5bbb41991cfe24f5688632ce4e211854c28b8b096f3c11a12",
+     "placements": 6,
+     "pivot": null
+    },
+    {
+     "asset": "palm",
+     "purpose": "نخلة",
+     "path": "WEBP_RUNTIME/palm.webp",
+     "bytes": 99154,
+     "sha256": "f56e0b9292322b84250d920824b5a74e7db5328ea027b1aa41f19515b46f8691",
+     "size": [
+      318,
+      415
+     ],
+     "alpha": true,
+     "pngSha256": "89406d45d3de1dfc72c41fbe775fa2e3fe50cda16041778232404c5af394fea5",
+     "placements": 6,
+     "pivot": null
+    },
+    {
+     "asset": "pin",
+     "purpose": "دبوس الموضع",
+     "path": "WEBP_RUNTIME/pin.webp",
+     "bytes": 99448,
+     "sha256": "d10c9ee131fe6a46d1ca4aaf677a2cc9bbf55a9d2a2bdac466aa524012174873",
+     "size": [
+      221,
+      357
+     ],
+     "alpha": true,
+     "pngSha256": "3c158d2d888b6877b1c1d47062dedc50b98ac1485d1074e21329dc587a5e4137",
+     "placements": 6,
+     "pivot": null
+    },
+    {
+     "asset": "ring",
+     "purpose": "محيط تحديد الخانة",
+     "path": "WEBP_RUNTIME/ring.webp",
+     "bytes": 97300,
+     "sha256": "4128b325991cddef0e5d8a214449ccb87d2a1d27a0fbbe8e5fd26ef05876cacf",
+     "size": [
+      357,
+      371
+     ],
+     "alpha": true,
+     "pngSha256": "98496c62af1fdfcbd7b8e0c561c3a2281ab2c8ac55030c036b2b4e0de09a6738",
+     "placements": 6,
+     "pivot": null
+    },
+    {
+     "asset": "sand",
+     "purpose": "تناثر الرمل",
+     "path": "WEBP_RUNTIME/sand.webp",
+     "bytes": 115720,
+     "sha256": "5d37f30817a9157539b97c79a035665084c74e5f2033646e7b5216bcb96dece7",
+     "size": [
+      361,
+      350
+     ],
+     "alpha": true,
+     "pngSha256": "6eb411beac5d810f0de37b65483fa98e11f9e06bf63f77e98b18032144187932",
+     "placements": 6,
+     "pivot": null
+    },
+    {
+     "asset": "seal",
+     "purpose": "ختم الفرضية القابلة للإلغاء",
+     "path": "WEBP_RUNTIME/seal.webp",
+     "bytes": 154378,
+     "sha256": "7dc6d0a590cb33f2c75876f09d72de1349caed521a4a7c05c0cc282042f27c14",
+     "size": [
+      273,
+      385
+     ],
+     "alpha": true,
+     "pngSha256": "0d3689e4716bccfd034da970d7cd0fc7b7806bc1088907c348a67dfa5c9490c3",
+     "placements": 6,
+     "pivot": null
+    },
+    {
+     "asset": "spade",
+     "purpose": "مجرفة الحفر",
+     "path": "WEBP_RUNTIME/spade.webp",
+     "bytes": 80234,
+     "sha256": "fd9cde52490941be54b3c0ffc73c8d0823785012f16f9a3951cda4e121bb2186",
+     "size": [
+      339,
+      401
+     ],
+     "alpha": true,
+     "pngSha256": "ab6678d5b72c0a71c591c7c1dfdbc45594884276c00450146a6a465b8b5d7814",
+     "placements": 6,
+     "pivot": null
+    },
+    {
+     "asset": "spring",
+     "purpose": "نبع",
+     "path": "WEBP_RUNTIME/spring.webp",
+     "bytes": 95414,
+     "sha256": "1d5e97bd7eb0b443298744ff4bce0bdbb28760d85b77e0dca90e590eae99d122",
+     "size": [
+      441,
+      218
+     ],
+     "alpha": true,
+     "pngSha256": "615ceec3bc3272e618c8d40064715fc1f3633e30ac92a38faedff1b06e06ca09",
+     "placements": 6,
+     "pivot": null
+    }
+   ],
+   "screen": null,
+   "staged": true
+  },
+  {
+   "kind": "visual",
+   "shape": "single-zip",
+   "game": "pz_zcomp",
+   "revision": "R01",
+   "order": 42,
+   "parts": {
+    "ZIP": {
+     "file": "42_pz_zcomp.zip",
+     "bytes": 10176796,
+     "sha256": "db58ae7bf3e17d64d673d2428bf3a608840c440cab65c4b8a4bc127b02afe6d5"
+    }
+   },
+   "status": "VERIFIED",
+   "reason": "every present entry matches SHA256.txt; runtime WebP size/alpha match ASSET_MANIFEST",
+   "approvalField": "CENTRAL_REVIEW_REQUIRED",
+   "counts": {
+    "listed": 40,
+    "checked": 40,
+    "listedNotInArchive": 0,
+    "runtime": 12
+   },
+   "listedNotInArchive": {},
+   "runtimeBytes": 2582370,
+   "files": [
+    {
+     "asset": "chart",
+     "purpose": "طبق الخريطة",
+     "path": "WEBP_RUNTIME/chart.webp",
+     "bytes": 1814684,
+     "sha256": "9a02b0e3af65b8f807abad15b51fc7d5c3894b2aaec326563787f8af433c7451",
+     "size": [
+      1225,
+      1238
+     ],
+     "alpha": true,
+     "pngSha256": "6b5e869fd790ddbd91c8edbaa7b9525e8de16a5358f29b2161b93bade68740a9",
+     "placements": 6,
+     "pivot": null
+    },
+    {
+     "asset": "dash",
+     "purpose": "نسيج متقطع",
+     "path": "WEBP_RUNTIME/dash.webp",
+     "bytes": 5892,
+     "sha256": "27fd95a0991e7277256b99e98a4356cc9ef5c107f25f119e345f83ac3adf0668",
+     "size": [
+      318,
+      13
+     ],
+     "alpha": true,
+     "pngSha256": "028eb9a7d299f8112ec7604cc9590f2400c276a6184014af51b12160c303b095",
+     "placements": 6,
+     "pivot": null
+    },
+    {
+     "asset": "dig",
+     "purpose": "حفر منفصل",
+     "path": "WEBP_RUNTIME/dig.webp",
+     "bytes": 80234,
+     "sha256": "fd9cde52490941be54b3c0ffc73c8d0823785012f16f9a3951cda4e121bb2186",
+     "size": [
+      339,
+      401
+     ],
+     "alpha": true,
+     "pngSha256": "ab6678d5b72c0a71c591c7c1dfdbc45594884276c00450146a6a465b8b5d7814",
+     "placements": 6,
+     "pivot": null
+    },
+    {
+     "asset": "dot",
+     "purpose": "نسيج منقط",
+     "path": "WEBP_RUNTIME/dot.webp",
+     "bytes": 5240,
+     "sha256": "e52c5ac725047a42de88804bca4d391ae4cbde1a2a8fc9e0d3f748ddffb7ad5b",
+     "size": [
+      319,
+      15
+     ],
+     "alpha": true,
+     "pngSha256": "6929bed2c01159e1e460141993b10e1b28a8a32968be0d8b54292aba1d91ba7b",
+     "placements": 6,
+     "pivot": null
+    },
+    {
+     "asset": "icon",
+     "purpose": "رمز المكتبة",
+     "path": "WEBP_RUNTIME/icon.webp",
+     "bytes": 57218,
+     "sha256": "1d1be2a3900462d86af133c41c11be7e58c709fa3bd4bf84423635632fdead3d",
+     "size": [
+      256,
+      256
+     ],
+     "alpha": true,
+     "pngSha256": "89aa30a54546e5de3912d018e34c9c7dd96ef194cae705e0fa94b5e12ba670a5",
+     "placements": 6,
+     "pivot": null
+    },
+    {
+     "asset": "moon",
+     "purpose": "هلال",
+     "path": "WEBP_RUNTIME/moon.webp",
+     "bytes": 141866,
+     "sha256": "eda352c4aec6065b102b1588e572fc4bb9ef759bf094a10de8634a8d84d78461",
+     "size": [
+      297,
+      298
+     ],
+     "alpha": true,
+     "pngSha256": "8d8296d5beba818575e8fc5036d729d689bae4fadf373cb081d09b50e2c7081b",
+     "placements": 6,
+     "pivot": null
+    },
+    {
+     "asset": "needle",
+     "purpose": "إبرة الاتجاه",
+     "path": "WEBP_RUNTIME/needle.webp",
+     "bytes": 30108,
+     "sha256": "97f041770ad2dc4ad0293ec41eb49188674fe65cfe4851813e3aebe3bbc23089",
+     "size": [
+      80,
+      380
+     ],
+     "alpha": true,
+     "pngSha256": "176b9063c416c394ecca8d43221508d7b398167cfa5697b83d9661b3508fe002",
+     "placements": 6,
+     "pivot": null
+    },
+    {
+     "asset": "plaque",
+     "purpose": "نافذة القراءة",
+     "path": "WEBP_RUNTIME/plaque.webp",
+     "bytes": 64654,
+     "sha256": "0d0ecb994e658f2af02b97dfc5e43af537ee4a3f0f546b8a4fefa5630ebd2d2f",
+     "size": [
+      359,
+      116
+     ],
+     "alpha": true,
+     "pngSha256": "b7f812595a29e18f2134a4e389c1d7115a126025894d1f8b6dac77855b428755",
+     "placements": 3,
+     "pivot": null
+    },
+    {
+     "asset": "ring",
+     "purpose": "طوق التحديد",
+     "path": "WEBP_RUNTIME/ring.webp",
+     "bytes": 81758,
+     "sha256": "7e116f4e6dff6383fbe674009d1131c70373f137017d4d2c1c7f540dfb164b60",
+     "size": [
+      315,
+      317
+     ],
+     "alpha": true,
+     "pngSha256": "8a77ae797392b906be1111c56ee5a7d9b0dec66194f2291f105569a875528938",
+     "placements": 6,
+     "pivot": null
+    },
+    {
+     "asset": "solid",
+     "purpose": "نسيج متصل",
+     "path": "WEBP_RUNTIME/solid.webp",
+     "bytes": 7856,
+     "sha256": "9b3c00878d40b2682f0862dd0249af3a5afcd9d75817063995d5c015e699f765",
+     "size": [
+      320,
+      16
+     ],
+     "alpha": true,
+     "pngSha256": "6c4d5c725118b375636ec2fc5e9415dd04f5a5877b0569fc59bcaaa8bc5399b4",
+     "placements": 6,
+     "pivot": null
+    },
+    {
+     "asset": "star",
+     "purpose": "نجمة",
+     "path": "WEBP_RUNTIME/star.webp",
+     "bytes": 147868,
+     "sha256": "720a523d96714c47402536ec8741a71cf736643498a04c97582b3177deab77d7",
+     "size": [
+      299,
+      298
+     ],
+     "alpha": true,
+     "pngSha256": "d9c1be6b5ad61a5747f62523a645ee5f56214327b79aa8049b15aa2c962d649a",
+     "placements": 6,
+     "pivot": null
+    },
+    {
+     "asset": "sun",
+     "purpose": "شمس",
+     "path": "WEBP_RUNTIME/sun.webp",
+     "bytes": 144992,
+     "sha256": "96ce7bfaa2b1a30121ed2c7fe0d705289ad99c98993e3fd6bc0c8df50b6d8516",
+     "size": [
+      298,
+      298
+     ],
+     "alpha": true,
+     "pngSha256": "5f528addfa681ffb6e6b09c8024df12546e939e8bf5913d144b5d34c6b378a68",
+     "placements": 6,
+     "pivot": null
+    }
+   ],
+   "screen": null,
+   "staged": true
+  },
+  {
+   "kind": "visual",
+   "shape": "single-zip",
+   "game": "pz_zroute",
+   "revision": "R01",
+   "order": 43,
+   "parts": {
+    "ZIP": {
+     "file": "43_pz_zroute.zip",
+     "bytes": 3145376,
+     "sha256": "376350d361e5cb1f1a569ae71e41b7fa91448a04c1e1ee8dd342559e19c50a80"
+    }
+   },
+   "status": "VERIFIED",
+   "reason": "every present entry matches SHA256.txt; runtime WebP size/alpha match ASSET_MANIFEST",
+   "approvalField": "CENTRAL_REVIEW_REQUIRED",
+   "counts": {
+    "listed": 39,
+    "checked": 13,
+    "listedNotInArchive": 26,
+    "runtime": 11
+   },
+   "listedNotInArchive": {
+    "HANDOFF": 5,
+    "MOTION_ASSETS": 7,
+    "PNG_RGBA": 11,
+    "PREVIEWS": 3
+   },
+   "runtimeBytes": 3139440,
+   "files": [
+    {
+     "asset": "boat",
+     "purpose": "سفينة اللاعب والانتظار",
+     "path": "WEBP_RUNTIME/boat.webp",
+     "bytes": 106640,
+     "sha256": "6d1362312a735128a8091fa3542746b050ab4b1415b352383db08643feda723d",
+     "size": [
+      310,
+      351
+     ],
+     "alpha": true,
+     "pngSha256": "39b52a5acad926658df49812cbcd8fdad60c123f6a236de6ea4315c01d2b9d5e",
+     "placements": 6,
+     "pivot": null
+    },
+    {
+     "asset": "icon",
+     "purpose": "رمز المكتبة",
+     "path": "WEBP_RUNTIME/icon.webp",
+     "bytes": 65696,
+     "sha256": "ffd01cdb8c0762d19bf5cf07ca4803c7577ad77dc419a437e271039eaed52720",
+     "size": [
+      256,
+      256
+     ],
+     "alpha": true,
+     "pngSha256": "b8dd183b5f22629a409980bb8a4f6f9d4a4adeb06489a165ab67c691822f2a22",
+     "placements": 6,
+     "pivot": null
+    },
+    {
+     "asset": "orange",
+     "purpose": "الأفعى النحاسية",
+     "path": "WEBP_RUNTIME/orange.webp",
+     "bytes": 79454,
+     "sha256": "49280dbc222352abcb249ecae490038f4422846a096e89e78441b61acb31c863",
+     "size": [
+      249,
+      328
+     ],
+     "alpha": true,
+     "pngSha256": "944454008be124141f36127f693a0a792f4e23321c57bbbafad934cb34933986",
+     "placements": 6,
+     "pivot": null
+    },
+    {
+     "asset": "orange_swim",
+     "purpose": "تمدد النحاسية",
+     "path": "WEBP_RUNTIME/orange_swim.webp",
+     "bytes": 34152,
+     "sha256": "583beb5a5b1adbe729ed5180a2b9f5e5b816704796e2ce7809fd862c0d8d9ef9",
+     "size": [
+      404,
+      92
+     ],
+     "alpha": true,
+     "pngSha256": "1b42b2c0fa94077e9361e5243c7d0f58383b9b62a7d9334732826698b16f0bc6",
+     "placements": 6,
+     "pivot": null
+    },
+    {
+     "asset": "port",
+     "purpose": "الميناء",
+     "path": "WEBP_RUNTIME/port.webp",
+     "bytes": 126172,
+     "sha256": "10ea971ab7f722028cb0f7ea67351e1493fc8b6b37a758aeac8c85b46f54eee3",
+     "size": [
+      338,
+      374
+     ],
+     "alpha": true,
+     "pngSha256": "39b6d1e1560b3cd0eaf91a5c35ae4609fc6e1ce486d452003408ce5c65d9511d",
+     "placements": 6,
+     "pivot": null
+    },
+    {
+     "asset": "reef",
+     "purpose": "صخرة",
+     "path": "WEBP_RUNTIME/reef.webp",
+     "bytes": 99832,
+     "sha256": "91b8b5ce70f75738ff8f20733ebfb0fc686802b4b9ac803c104fff7c7ef2085e",
+     "size": [
+      352,
+      240
+     ],
+     "alpha": true,
+     "pngSha256": "cd55f56f2c61eb464827db58efabd60ed0300bf28bc9427900bd99fba560bce9",
+     "placements": 5,
+     "pivot": null
+    },
+    {
+     "asset": "ripple",
+     "purpose": "تموج الانتظار",
+     "path": "WEBP_RUNTIME/ripple.webp",
+     "bytes": 72682,
+     "sha256": "58375abd20941b817ebc8e97986c8405a4e5657851f36d4c6121dd95047af085",
+     "size": [
+      336,
+      313
+     ],
+     "alpha": true,
+     "pngSha256": "8c8c334307cb5342a0b3040fe7a263ba7fbbeee09195ef226b2b4c94aa61dfb0",
+     "placements": 6,
+     "pivot": null
+    },
+    {
+     "asset": "strait",
+     "purpose": "الممر البحري",
+     "path": "WEBP_RUNTIME/strait.webp",
+     "bytes": 2386142,
+     "sha256": "1e47606a0b07cd9ec44f57616b60ce80bc557c3ceceda414023fdb88bf147917",
+     "size": [
+      1122,
+      1402
+     ],
+     "alpha": true,
+     "pngSha256": "ac1bc7ca038bc4edef0607c5b375caa4e1998fd2adc309bdac25fcd04f986269",
+     "placements": 6,
+     "pivot": null
+    },
+    {
+     "asset": "violet",
+     "purpose": "الأفعى المخططة",
+     "path": "WEBP_RUNTIME/violet.webp",
+     "bytes": 79838,
+     "sha256": "6ac238a644df8f5f2e75778b413aa2b284831cba52a304ee5c21001fa8a218ab",
+     "size": [
+      273,
+      329
+     ],
+     "alpha": true,
+     "pngSha256": "f340a8f490be0ab50bd8846297c76861dbce3b1e33867b393e6211d565ef91b4",
+     "placements": 6,
+     "pivot": null
+    },
+    {
+     "asset": "violet_swim",
+     "purpose": "تمدد المخططة",
+     "path": "WEBP_RUNTIME/violet_swim.webp",
+     "bytes": 35408,
+     "sha256": "c21b6ef744b0187952225fbc98a59263b367461ae50860ac48e13d111b9e7325",
+     "size": [
+      407,
+      96
+     ],
+     "alpha": true,
+     "pngSha256": "4e4891bd6d25a81a8034a379853e191b3ea80fc1fa24d24cf7c1a0860f7b428a",
+     "placements": 6,
+     "pivot": null
+    },
+    {
+     "asset": "wake",
+     "purpose": "أثر الإبحار",
+     "path": "WEBP_RUNTIME/wake.webp",
+     "bytes": 53424,
+     "sha256": "dbe743dc797e833ae175b4510e36775a165aaadee7a98483f26f9576e5273cbb",
+     "size": [
+      330,
+      252
+     ],
+     "alpha": true,
+     "pngSha256": "661de27fcd0797e8b507984b79eef88d67af1b48351532168bd97a603f592d91",
+     "placements": 6,
+     "pivot": null
+    }
+   ],
+   "screen": null,
+   "staged": true
+  },
+  {
+   "kind": "visual",
+   "shape": "single-zip",
+   "game": "pz_zcur",
+   "revision": "R01",
+   "order": 44,
+   "parts": {
+    "ZIP": {
+     "file": "44_pz_zcur.zip",
+     "bytes": 8973641,
+     "sha256": "024a45afa9b2382734b0e5127a2b2f42e77a3b70a5faab5f05c3f10103871cc2"
+    }
+   },
+   "status": "VERIFIED",
+   "reason": "every present entry matches SHA256.txt; runtime WebP size/alpha match ASSET_MANIFEST",
+   "approvalField": "CENTRAL_REVIEW_REQUIRED",
+   "counts": {
+    "listed": 40,
+    "checked": 40,
+    "listedNotInArchive": 0,
+    "runtime": 12
+   },
+   "listedNotInArchive": {},
+   "runtimeBytes": 1749682,
+   "files": [
+    {
+     "asset": "arrow",
+     "purpose": "مؤشر الاتجاه",
+     "path": "WEBP_RUNTIME/arrow.webp",
+     "bytes": 36972,
+     "sha256": "541ce61c3d2ea90084ccb3917dd65e5d0e22e18e7199597c9ff59fcba829b268",
+     "size": [
+      165,
+      234
+     ],
+     "alpha": true,
+     "pngSha256": "4f1d767b1f84f393a867798454852feab05ae9dc1107e61031bb5f79ef833a7c",
+     "placements": 6,
+     "pivot": null
+    },
+    {
+     "asset": "bubbles",
+     "purpose": "فقاعات الإطلاق",
+     "path": "WEBP_RUNTIME/bubbles.webp",
+     "bytes": 13252,
+     "sha256": "6056effaeeeee9515cd0ac2e19d2a23e3bcd89b2645fa8ee4f609e309678f267",
+     "size": [
+      103,
+      169
+     ],
+     "alpha": true,
+     "pngSha256": "30acedc712ea0d01a211a171e05de3b2f358dadcbdf2250ba71fc4e4875de4f3",
+     "placements": 6,
+     "pivot": null
+    },
+    {
+     "asset": "gate",
+     "purpose": "طوق البوابة",
+     "path": "WEBP_RUNTIME/gate.webp",
+     "bytes": 81048,
+     "sha256": "51dc71f6ab3d12d0e720e40c0acc8fa81089e7c4e2aec978e7a4416a4bc8df9f",
+     "size": [
+      310,
+      258
+     ],
+     "alpha": true,
+     "pngSha256": "a26199c798ca2e8cc03beabcbe10b62e597d3740a2f1113fa0c3b0ede75a4b34",
+     "placements": 3,
+     "pivot": null
+    },
+    {
+     "asset": "halo",
+     "purpose": "إطار الربط",
+     "path": "WEBP_RUNTIME/halo.webp",
+     "bytes": 45708,
+     "sha256": "a15fff4f7f18e90f8419fb43f405a474cf15ea5a50377cfae927d2d219ff2e41",
+     "size": [
+      272,
+      257
+     ],
+     "alpha": true,
+     "pngSha256": "57d9dadf87769f037e6dae2bc50a97f240e0c0d4fee8533f905219e2d0024c9e",
+     "placements": 6,
+     "pivot": null
+    },
+    {
+     "asset": "icon",
+     "purpose": "أيقونة المكتبة",
+     "path": "WEBP_RUNTIME/icon.webp",
+     "bytes": 94022,
+     "sha256": "72467bc1705081b7526099aa55425b29ce9e3fc40394c6592d81506ba3d34ff7",
+     "size": [
+      256,
+      256
+     ],
+     "alpha": true,
+     "pngSha256": "f3e6a266d62b0b09092d5606eb7b6b58d0b1640448ec3ccbcc4e175cf258a44b",
+     "placements": 6,
+     "pivot": null
+    },
+    {
+     "asset": "jelly",
+     "purpose": "القنديل",
+     "path": "WEBP_RUNTIME/jelly.webp",
+     "bytes": 74090,
+     "sha256": "637bb3137f23ae729c6269c9e723a2805820abdc4ce2c8eebe7ffd40f575265d",
+     "size": [
+      251,
+      249
+     ],
+     "alpha": true,
+     "pngSha256": "8f7716473d4217c5550f7c032eea2ba359e20088969665a42b268202d7a7f5a3",
+     "placements": 6,
+     "pivot": null
+    },
+    {
+     "asset": "reef",
+     "purpose": "قاع المرجان",
+     "path": "WEBP_RUNTIME/reef.webp",
+     "bytes": 946882,
+     "sha256": "b3a43982285d5d6e38b4bc4307b4812a5f1e589cda5c54a97d00f8bbe7ad1f27",
+     "size": [
+      800,
+      995
+     ],
+     "alpha": true,
+     "pngSha256": "f7de01a01d051cc6fe9402e56dbfbc578558f47aead0e95993ebfc529f11ceac",
+     "placements": 6,
+     "pivot": null
+    },
+    {
+     "asset": "rock",
+     "purpose": "عائق صخري",
+     "path": "WEBP_RUNTIME/rock.webp",
+     "bytes": 99832,
+     "sha256": "91b8b5ce70f75738ff8f20733ebfb0fc686802b4b9ac803c104fff7c7ef2085e",
+     "size": [
+      352,
+      240
+     ],
+     "alpha": true,
+     "pngSha256": "cd55f56f2c61eb464827db58efabd60ed0300bf28bc9427900bd99fba560bce9",
+     "placements": 6,
+     "pivot": null
+    },
+    {
+     "asset": "shell",
+     "purpose": "الصدفة",
+     "path": "WEBP_RUNTIME/shell.webp",
+     "bytes": 105712,
+     "sha256": "99b08ba30472c73064c9405a1e5a0efa2b1138ab62ba52c405b2f531908d759b",
+     "size": [
+      333,
+      330
+     ],
+     "alpha": true,
+     "pngSha256": "3c8c1aaa270f4c1f6e683aca84ea3deba5b429224fdc8d3c4c93fa3ead728410",
+     "placements": 6,
+     "pivot": null
+    },
+    {
+     "asset": "station",
+     "purpose": "موضع رقم المحطة",
+     "path": "WEBP_RUNTIME/station.webp",
+     "bytes": 70674,
+     "sha256": "7d9f57a1ae406facf1c9dfb3e041a3e6a6e9edc097c4d271165cc477b42ea0bc",
+     "size": [
+      253,
+      252
+     ],
+     "alpha": true,
+     "pngSha256": "3b624a57a878a7c69bab8c6cbb8df69bdb945188e591ebb4dd1cecdea8b4fef0",
+     "placements": 3,
+     "pivot": null
+    },
+    {
+     "asset": "stream",
+     "purpose": "جزء التيار",
+     "path": "WEBP_RUNTIME/stream.webp",
+     "bytes": 62504,
+     "sha256": "7dde412cd28e189c009cfcae29224384680f4f1c59165ad9af3a4cddd1817797",
+     "size": [
+      477,
+      103
+     ],
+     "alpha": true,
+     "pngSha256": "10244825973b15fe3855e36f60bbd9575886ea812a4678714d51e610ff6a8d2f",
+     "placements": 6,
+     "pivot": null
+    },
+    {
+     "asset": "whirl",
+     "purpose": "دوامة",
+     "path": "WEBP_RUNTIME/whirl.webp",
+     "bytes": 118986,
+     "sha256": "b19f46eff9977b84b1d49470bf63a607ecde17dd51224ff91ca5b26881105278",
+     "size": [
+      289,
+      271
+     ],
+     "alpha": true,
+     "pngSha256": "d5760ac934ba07707899e4412fc1f5adac45a782f8149ae3f82511520ccbcd50",
+     "placements": 3,
+     "pivot": null
+    }
+   ],
+   "screen": null,
+   "staged": true
+  },
+  {
+   "kind": "visual",
+   "shape": "single-zip",
+   "game": "pz_zcode",
+   "revision": "R01",
+   "order": 45,
+   "parts": {
+    "ZIP": {
+     "file": "45_pz_zcode.zip",
+     "bytes": 6197209,
+     "sha256": "20b60042e1850ec9745070456fe16da002d74e94dcf34b3fb8de9c1456760868"
+    }
+   },
+   "status": "VERIFIED",
+   "reason": "every present entry matches SHA256.txt; runtime WebP size/alpha match ASSET_MANIFEST",
+   "approvalField": "CENTRAL_REVIEW_REQUIRED",
+   "counts": {
+    "listed": 42,
+    "checked": 42,
+    "listedNotInArchive": 0,
+    "runtime": 14
+   },
+   "listedNotInArchive": {},
+   "runtimeBytes": 1617172,
+   "files": [
+    {
+     "asset": "anchor",
+     "purpose": "مرساة",
+     "path": "WEBP_RUNTIME/anchor.webp",
+     "bytes": 19966,
+     "sha256": "267804a082425f2136db95b19370d90b712b76ba479c5ffba5d1316cd249a81d",
+     "size": [
+      165,
+      199
+     ],
+     "alpha": true,
+     "pngSha256": "49cdd6d292f9c99088b6afeacbe75993bf612c07be1292ca77568f3bd7b25aac",
+     "placements": 3,
+     "pivot": null
+    },
+    {
+     "asset": "book",
+     "purpose": "دفتر مفتوح",
+     "path": "WEBP_RUNTIME/book.webp",
+     "bytes": 1091200,
+     "sha256": "32cd48297ad6d24b511ba9845af3c03cd20f29f5f037d0a6c388894d4b8cfbbc",
+     "size": [
+      1222,
+      712
+     ],
+     "alpha": true,
+     "pngSha256": "aef0d0c128cf5673f3f196c5738bbd9629fdbf044ada032535801c722544e19f",
+     "placements": 1,
+     "pivot": null
+    },
+    {
+     "asset": "fish",
+     "purpose": "سمكة",
+     "path": "WEBP_RUNTIME/fish.webp",
+     "bytes": 31552,
+     "sha256": "e191d982021728ca154d2fd039de561cb6241db3c057d6c8cebadd77a1c3c1aa",
+     "size": [
+      212,
+      123
+     ],
+     "alpha": true,
+     "pngSha256": "678edbbdfb9bd9e887add049771b000184183f6dd9808474e9c89f9dbd97b909",
+     "placements": 3,
+     "pivot": null
+    },
+    {
+     "asset": "focus",
+     "purpose": "إطار التركيز",
+     "path": "WEBP_RUNTIME/focus.webp",
+     "bytes": 18544,
+     "sha256": "d84bb7153ed13879b49c86fca5e5e504dc8cdd08aa136393d0a31c156c151e14",
+     "size": [
+      171,
+      175
+     ],
+     "alpha": true,
+     "pngSha256": "3055d98de37bd202b15421c271357d9e388d5e2df0ab7ee8e4c6e33204812654",
+     "placements": 1,
+     "pivot": null
+    },
+    {
+     "asset": "icon",
+     "purpose": "رمز المكتبة",
+     "path": "WEBP_RUNTIME/icon.webp",
+     "bytes": 87482,
+     "sha256": "63f411edfaa55d58f19ecc8adbdcc181ee5d7a76b74954de34b70e1b239eaf6c",
+     "size": [
+      256,
+      256
+     ],
+     "alpha": true,
+     "pngSha256": "e0eb61a0410c0dc53328c56a3647dca2880c74d7c925b10b21e61d139bcdc6da",
+     "placements": 1,
+     "pivot": null
+    },
+    {
+     "asset": "key",
+     "purpose": "مفتاح حرف",
+     "path": "WEBP_RUNTIME/key.webp",
+     "bytes": 39836,
+     "sha256": "83c689a0a9fc351161f8c725a24179f5b4e1d119ebbb55df1a2dad7af5d67fc6",
+     "size": [
+      157,
+      160
+     ],
+     "alpha": true,
+     "pngSha256": "ac0b5885dd29433e4b79cf45efa5a5556b76a787b752a38852932f2c0dd97956",
+     "placements": 28,
+     "pivot": null
+    },
+    {
+     "asset": "lexicon",
+     "purpose": "المعجم",
+     "path": "WEBP_RUNTIME/lexicon.webp",
+     "bytes": 72712,
+     "sha256": "f3894eb28e7d03c2433f0da59169491fdcf6fec6568b4a6afafa8de262e95f5a",
+     "size": [
+      200,
+      221
+     ],
+     "alpha": true,
+     "pngSha256": "32fe351e47ae3f8f3c12facf352aec9097dd9e735335c18613b62dcba2a4ec36",
+     "placements": 1,
+     "pivot": null
+    },
+    {
+     "asset": "moon",
+     "purpose": "هلال",
+     "path": "WEBP_RUNTIME/moon.webp",
+     "bytes": 19786,
+     "sha256": "4ff66b9b543668aa73ecfe7c9f8555a87fe0536c77669ca40f668c18143a5e00",
+     "size": [
+      158,
+      166
+     ],
+     "alpha": true,
+     "pngSha256": "b5ec3a0d395f95e65d37986ea4cc3755183eb460c3f7584bd6cbb97fc104351d",
+     "placements": 3,
+     "pivot": null
+    },
+    {
+     "asset": "pen",
+     "purpose": "ريشة الإسناد",
+     "path": "WEBP_RUNTIME/pen.webp",
+     "bytes": 30214,
+     "sha256": "9574b57d6c5ae8c569c5e33f161f545e776f9c915d61294cd811471c66fd0bcb",
+     "size": [
+      159,
+      253
+     ],
+     "alpha": true,
+     "pngSha256": "2229e49104178fe3c4938bc5e9241eb3875144a4c8f2e53310de0d926a2bfbea",
+     "placements": 6,
+     "pivot": null
+    },
+    {
+     "asset": "shell",
+     "purpose": "صدفة",
+     "path": "WEBP_RUNTIME/shell.webp",
+     "bytes": 38356,
+     "sha256": "2e058761b93aa70be9b0760378b938f6135d6f7e8d34f839acc5560e2831083d",
+     "size": [
+      175,
+      157
+     ],
+     "alpha": true,
+     "pngSha256": "03c81448be96f65a2c45ca485350789536323a24cedc58a170131069bf0c435e",
+     "placements": 3,
+     "pivot": null
+    },
+    {
+     "asset": "slip",
+     "purpose": "حقل المطابقة",
+     "path": "WEBP_RUNTIME/slip.webp",
+     "bytes": 53390,
+     "sha256": "d5e8b437c376212e4ad54a36b5e27e31ed8b3d96601b4f4679606c767692ca35",
+     "size": [
+      255,
+      152
+     ],
+     "alpha": true,
+     "pngSha256": "57b403c397f3025de712b0ff07bbce708e007babef6411a6668e460ed5043910",
+     "placements": 1,
+     "pivot": null
+    },
+    {
+     "asset": "star",
+     "purpose": "نجمة",
+     "path": "WEBP_RUNTIME/star.webp",
+     "bytes": 21434,
+     "sha256": "8beee2b76dd879f32b3c7d85e55f771487319171a149c278befd48cbca388011",
+     "size": [
+      173,
+      167
+     ],
+     "alpha": true,
+     "pngSha256": "3b583cd616ac1780a48a23d33ae0746e82022842d508ee81fd468b9a6818beb5",
+     "placements": 3,
+     "pivot": null
+    },
+    {
+     "asset": "wax",
+     "purpose": "ختم",
+     "path": "WEBP_RUNTIME/wax.webp",
+     "bytes": 60308,
+     "sha256": "234a19911be2d610dd2e8ad7e4813aba770f2cc44329bd76266585835fe91f2d",
+     "size": [
+      201,
+      208
+     ],
+     "alpha": true,
+     "pngSha256": "28045fcfa52e5b6a1288aafbccf56cc90dbb4599f73f68d95598a1c6a9f43dbe",
+     "placements": 1,
+     "pivot": null
+    },
+    {
+     "asset": "wheel",
+     "purpose": "دفة",
+     "path": "WEBP_RUNTIME/wheel.webp",
+     "bytes": 32392,
+     "sha256": "b672cd32247455aaadab5e4df8b3456520d1fea26e35d9484373d88f0ca020b2",
+     "size": [
+      204,
+      205
+     ],
+     "alpha": true,
+     "pngSha256": "0956138fa035c3844c296056697a47538c6059b1f1321521e939cd6212cf40e3",
+     "placements": 3,
+     "pivot": null
+    }
+   ],
+   "screen": null,
+   "staged": true
+  },
+  {
+   "kind": "visual",
+   "shape": "single-zip",
+   "game": "pz_zharp",
+   "revision": "R01",
+   "order": 46,
+   "parts": {
+    "ZIP": {
+     "file": "46_pz_zharp.zip",
+     "bytes": 7724299,
+     "sha256": "7b101b7335a6c0101c9df4f9b21e407728239fd786a63d59ab01615345b5a8f4"
+    }
+   },
+   "status": "VERIFIED",
+   "reason": "every present entry matches SHA256.txt; runtime WebP size/alpha match ASSET_MANIFEST",
+   "approvalField": "CENTRAL_REVIEW_REQUIRED",
+   "counts": {
+    "listed": 41,
+    "checked": 41,
+    "listedNotInArchive": 0,
+    "runtime": 12
+   },
+   "listedNotInArchive": {},
+   "runtimeBytes": 1814102,
+   "files": [
+    {
+     "asset": "clam",
+     "purpose": "صدفة العرض",
+     "path": "WEBP_RUNTIME/clam.webp",
+     "bytes": 99898,
+     "sha256": "7b6f769366c530a366a27f5df1e16d0dcc1f719dec7264ab06e2fcc697edb622",
+     "size": [
+      336,
+      318
+     ],
+     "alpha": true,
+     "pngSha256": "43f97a7ac0ccb65bdf723c40ce1b87c30b3dc90143f5b6d2edb9e4498c6baefb",
+     "placements": 1,
+     "pivot": null
+    },
+    {
+     "asset": "forward",
+     "purpose": "اتجاه الصدى الأصلي",
+     "path": "WEBP_RUNTIME/forward.webp",
+     "bytes": 36972,
+     "sha256": "541ce61c3d2ea90084ccb3917dd65e5d0e22e18e7199597c9ff59fcba829b268",
+     "size": [
+      165,
+      234
+     ],
+     "alpha": true,
+     "pngSha256": "4f1d767b1f84f393a867798454852feab05ae9dc1107e61031bb5f79ef833a7c",
+     "placements": 1,
+     "pivot": null
+    },
+    {
+     "asset": "frame",
+     "purpose": "هيكل فرسي البحر",
+     "path": "WEBP_RUNTIME/frame.webp",
+     "bytes": 1345040,
+     "sha256": "5a7d97c95e2a5db271c68e47a6e90551523c3d1c31c1df3d90d4c864c1ab35de",
+     "size": [
+      1245,
+      1218
+     ],
+     "alpha": true,
+     "pngSha256": "dbc51264c876a95905e3f44f3f2f22598239ff8155b903121bb0c878ad92dca6",
+     "placements": 1,
+     "pivot": null
+    },
+    {
+     "asset": "icon",
+     "purpose": "رمز المكتبة",
+     "path": "WEBP_RUNTIME/icon.webp",
+     "bytes": 84434,
+     "sha256": "073282224a71d819c25c69ef764f8bc25b17b9d9e7d32c117226052e9e1ed730",
+     "size": [
+      256,
+      256
+     ],
+     "alpha": true,
+     "pngSha256": "1707a1eb3811874cfeb9e41fbbe9a9467c8a9286db3d122d396fd3063a39f367",
+     "placements": 1,
+     "pivot": null
+    },
+    {
+     "asset": "pulse",
+     "purpose": "تموج لمس الوتر",
+     "path": "WEBP_RUNTIME/pulse.webp",
+     "bytes": 103420,
+     "sha256": "704953ae9ef9b7ef7c4113d1600c4ce2f0082b7ab89a36ac1ce7daf3db0b2ffb",
+     "size": [
+      341,
+      335
+     ],
+     "alpha": true,
+     "pngSha256": "7fd5e2e99a2aa2e75874b05287b80250ff3b914d9eeb9abc7a2ce570798fb414",
+     "placements": 6,
+     "pivot": null
+    },
+    {
+     "asset": "reverse",
+     "purpose": "اتجاه الصدى المعكوس",
+     "path": "WEBP_RUNTIME/reverse.webp",
+     "bytes": 36944,
+     "sha256": "0f95ddf867c33ef567097f690bc11c6b09108a7e17280a812c5050a0ff90391a",
+     "size": [
+      165,
+      234
+     ],
+     "alpha": true,
+     "pngSha256": "69d26ddd642bdaf50383dda5974af01b0ce01bc85df3e1bc5be06f09c001919c",
+     "placements": 1,
+     "pivot": null
+    },
+    {
+     "asset": "slot",
+     "purpose": "موضع التسلسل",
+     "path": "WEBP_RUNTIME/slot.webp",
+     "bytes": 70674,
+     "sha256": "7d9f57a1ae406facf1c9dfb3e041a3e6a6e9edc097c4d271165cc477b42ea0bc",
+     "size": [
+      253,
+      252
+     ],
+     "alpha": true,
+     "pngSha256": "3b624a57a878a7c69bab8c6cbb8df69bdb945188e591ebb4dd1cecdea8b4fef0",
+     "placements": 5,
+     "pivot": null
+    },
+    {
+     "asset": "string_1",
+     "purpose": "وتر مستقل",
+     "path": "WEBP_RUNTIME/string_1.webp",
+     "bytes": 11148,
+     "sha256": "abefcaa9c22b332a6dde6cc66c24b06ae9097c91372cf534bc943b9f62333a1f",
+     "size": [
+      28,
+      310
+     ],
+     "alpha": true,
+     "pngSha256": "83bcf7bbb508ecc88365cdc3398622ebbba803687b8d44b7924ea97de4679fb6",
+     "placements": 1,
+     "pivot": null
+    },
+    {
+     "asset": "string_2",
+     "purpose": "وتر مستقل",
+     "path": "WEBP_RUNTIME/string_2.webp",
+     "bytes": 8836,
+     "sha256": "70b96382b629bf94b934ebe6f0743f54df15a201461f3b3a9900fd52fb84f73a",
+     "size": [
+      21,
+      309
+     ],
+     "alpha": true,
+     "pngSha256": "68a164b5af1f2a450f7d23228ae64db45dd4742b68c0f4106c4b5cc61e113e51",
+     "placements": 1,
+     "pivot": null
+    },
+    {
+     "asset": "string_3",
+     "purpose": "وتر مستقل",
+     "path": "WEBP_RUNTIME/string_3.webp",
+     "bytes": 7088,
+     "sha256": "c2f98ec61d961659d001f1c5b1fc058cb5be571090ef9f27db2a8f578096e79b",
+     "size": [
+      20,
+      308
+     ],
+     "alpha": true,
+     "pngSha256": "3ffb9483cc69b660d50bebe2ee8ad931803e7ae9798a2221bfa5949a8e855a0e",
+     "placements": 1,
+     "pivot": null
+    },
+    {
+     "asset": "string_4",
+     "purpose": "وتر مستقل",
+     "path": "WEBP_RUNTIME/string_4.webp",
+     "bytes": 4904,
+     "sha256": "25025b64a05aebf242f3529204181ecfc8ee686134285f38772d1045f3bffa6c",
+     "size": [
+      18,
+      308
+     ],
+     "alpha": true,
+     "pngSha256": "3bd09147dba5e2053ca3a7edcfd286c13bf04739174e8e464f844d400ae99b99",
+     "placements": 1,
+     "pivot": null
+    },
+    {
+     "asset": "string_5",
+     "purpose": "وتر مستقل",
+     "path": "WEBP_RUNTIME/string_5.webp",
+     "bytes": 4744,
+     "sha256": "085df0d8419b4ef15249a03e8604a7b7b9b62ecb028606744f49633d8812c77e",
+     "size": [
+      16,
+      308
+     ],
+     "alpha": true,
+     "pngSha256": "80f2c7a708b1bc2c2c70c1f2d4647aa73ec69581368a41cb3006c8d0f4538446",
+     "placements": 1,
+     "pivot": null
+    }
+   ],
+   "screen": null,
+   "staged": true
+  },
+  {
+   "kind": "visual",
+   "shape": "single-zip",
+   "game": "pz_zshadow",
+   "revision": "R01",
+   "order": 47,
+   "parts": {
+    "ZIP": {
+     "file": "47_pz_zshadow.zip",
+     "bytes": 10131888,
+     "sha256": "ef4b42750d7ad537b052c7541197fe3cf941421603f2bdacb0747389656257f0"
+    }
+   },
+   "status": "VERIFIED",
+   "reason": "every present entry matches SHA256.txt; runtime WebP size/alpha match ASSET_MANIFEST",
+   "approvalField": "CENTRAL_REVIEW_REQUIRED",
+   "counts": {
+    "listed": 33,
+    "checked": 33,
+    "listedNotInArchive": 0,
+    "runtime": 9
+   },
+   "listedNotInArchive": {},
+   "runtimeBytes": 2286082,
+   "files": [
+    {
+     "asset": "focus",
+     "purpose": "طوق التحديد",
+     "path": "WEBP_RUNTIME/focus.webp",
+     "bytes": 49122,
+     "sha256": "e13baa1c66d64339f55db795a0c7b4c80be7c7f95e89accb04f76aea08514570",
+     "size": [
+      259,
+      249
+     ],
+     "alpha": true,
+     "pngSha256": "b3e4e1073012b5e7f7476105141682d3b23c1cdfef9139da737135ae2999b98c",
+     "placements": 6,
+     "pivot": null
+    },
+    {
+     "asset": "glow",
+     "purpose": "وهج موضعي",
+     "path": "WEBP_RUNTIME/glow.webp",
+     "bytes": 70356,
+     "sha256": "8e1a83b04d98f00bf00beba5a406a0d6f4bd031a98f5c6b1368ecc9c6ea31df5",
+     "size": [
+      301,
+      243
+     ],
+     "alpha": true,
+     "pngSha256": "f8af566cd477ba51a3f56160930e0c47ef056d13ec884f0bfb4e15ff61599621",
+     "placements": 6,
+     "pivot": null
+    },
+    {
+     "asset": "icon",
+     "purpose": "رمز المكتبة",
+     "path": "WEBP_RUNTIME/icon.webp",
+     "bytes": 57380,
+     "sha256": "4e958e9f1185ff122dfcee526391f28983b2cbb2fbaff11b32d5d73672b94fe1",
+     "size": [
+      256,
+      256
+     ],
+     "alpha": true,
+     "pngSha256": "74b4d575c1f9e9c074c7581080b3fd52a5e952876e4d7a4bc0dade268fbd9ffb",
+     "placements": 1,
+     "pivot": null
+    },
+    {
+     "asset": "off",
+     "purpose": "خمود",
+     "path": "WEBP_RUNTIME/off.webp",
+     "bytes": 78926,
+     "sha256": "2cc75c275479ad3ba595f069ef69d0f9d8de25f639c88cbb8242cb5aa5f2dcd6",
+     "size": [
+      195,
+      428
+     ],
+     "alpha": true,
+     "pngSha256": "bbbbef1974d226476d46556056268d89adaed07d6131bbeba5b0c6935704f995",
+     "placements": 3,
+     "pivot": null
+    },
+    {
+     "asset": "on",
+     "purpose": "إضاءة",
+     "path": "WEBP_RUNTIME/on.webp",
+     "bytes": 98958,
+     "sha256": "f21fe6522afe2884a3e5ec20bb24a6b6552d643ff76d8cb1215f532eebbda643",
+     "size": [
+      286,
+      428
+     ],
+     "alpha": true,
+     "pngSha256": "4ea20831c72a4b0849edba6e05b9e7a91c5889a272b4d6496d3c61904cb28bd4",
+     "placements": 6,
+     "pivot": null
+    },
+    {
+     "asset": "rock",
+     "purpose": "حاجز",
+     "path": "WEBP_RUNTIME/rock.webp",
+     "bytes": 170450,
+     "sha256": "690d85ef3d562e1544ebaec27643db29692c53824e8a982165a035393f6d605f",
+     "size": [
+      452,
+      395
+     ],
+     "alpha": true,
+     "pngSha256": "b173044da470e98e7f6ffde8378fbffdc089efe70aed4fd09e1efff775ab80b8",
+     "placements": 1,
+     "pivot": null
+    },
+    {
+     "asset": "socket",
+     "purpose": "مقبس",
+     "path": "WEBP_RUNTIME/socket.webp",
+     "bytes": 67786,
+     "sha256": "ddaf19a9d11c7761777417fa6e169285c33b35cf686d9785d4e579dd24b5743c",
+     "size": [
+      223,
+      222
+     ],
+     "alpha": true,
+     "pngSha256": "342c279a3c87a1b6bac7bf9b5bbfba09aeb80898fe869a91909da7cd998744f9",
+     "placements": 4,
+     "pivot": null
+    },
+    {
+     "asset": "tablet",
+     "purpose": "حامل النقش",
+     "path": "WEBP_RUNTIME/tablet.webp",
+     "bytes": 111450,
+     "sha256": "4780dbb2cb4a0469f4a181958726f477212d963abece181dd91cdf473f5cb8bd",
+     "size": [
+      345,
+      201
+     ],
+     "alpha": true,
+     "pngSha256": "833f9d030899eab61e42db389029b2cf697bc71fda9d4447f4837f1ed5fc7f6d",
+     "placements": 1,
+     "pivot": null
+    },
+    {
+     "asset": "trench",
+     "purpose": "أرضية الخندق",
+     "path": "WEBP_RUNTIME/trench.webp",
+     "bytes": 1581654,
+     "sha256": "d56c4e606c094b12af78eac4c92504863027558ea9a011efc85d706b75428483",
+     "size": [
+      1030,
+      1059
+     ],
+     "alpha": true,
+     "pngSha256": "254a4bdf266353a67e829374f2b1cf8889c42b8f40bd2dda2b973c6c2d009707",
+     "placements": 1,
+     "pivot": null
+    }
+   ],
+   "screen": null,
+   "staged": true
+  },
+  {
+   "kind": "visual",
+   "shape": "single-zip",
+   "game": "pz_znim",
+   "revision": "R01",
+   "order": 48,
+   "parts": {
+    "ZIP": {
+     "file": "48_pz_znim.zip",
+     "bytes": 8065154,
+     "sha256": "cc509338771a6aed55cd49e65ed3ad2b4a28a85a3cd9517d1744f259709f3c56"
+    }
+   },
+   "status": "VERIFIED",
+   "reason": "every present entry matches SHA256.txt; runtime WebP size/alpha match ASSET_MANIFEST",
+   "approvalField": "CENTRAL_REVIEW_REQUIRED",
+   "counts": {
+    "listed": 34,
+    "checked": 34,
+    "listedNotInArchive": 0,
+    "runtime": 10
+   },
+   "listedNotInArchive": {},
+   "runtimeBytes": 1842002,
+   "files": [
+    {
+     "asset": "count",
+     "purpose": "مساحة العدد",
+     "path": "WEBP_RUNTIME/count.webp",
+     "bytes": 72626,
+     "sha256": "0c79123de5ada05d60925eab4e4d32497f483039310e44430ee44058565e13af",
+     "size": [
+      229,
+      234
+     ],
+     "alpha": true,
+     "pngSha256": "91d484611291d6fd214ec8b77c99df1323fbe3f91bf475d5b96ed62eaf380556",
+     "placements": 4,
+     "pivot": null
+    },
+    {
+     "asset": "diamond",
+     "purpose": "حوض معينات",
+     "path": "WEBP_RUNTIME/diamond.webp",
+     "bytes": 83840,
+     "sha256": "f91d603a44848ae45f884e9d5e2156644dde8d7e741d1b123b7d4ec75db86a08",
+     "size": [
+      320,
+      146
+     ],
+     "alpha": true,
+     "pngSha256": "60114301400dbbda7f18e0de5083605c51de33d7417011a3ea1b400fbc83af7d",
+     "placements": 1,
+     "pivot": null
+    },
+    {
+     "asset": "dragon",
+     "purpose": "التنين",
+     "path": "WEBP_RUNTIME/dragon.webp",
+     "bytes": 1013062,
+     "sha256": "5747623ce208a62ef56c234da80ca6ac2fa679d8bfbd016b711682626239aa1c",
+     "size": [
+      1223,
+      573
+     ],
+     "alpha": true,
+     "pngSha256": "46835fc9867b90ff19b97c67b4d4e24e536fcefc2b9d4f87690d1bf0071c2e54",
+     "placements": 1,
+     "pivot": null
+    },
+    {
+     "asset": "dust",
+     "purpose": "أثر المغادرة",
+     "path": "WEBP_RUNTIME/dust.webp",
+     "bytes": 50922,
+     "sha256": "29dfa8f1744a55c102670e4feb98f55c1d01a092cd4b4e0420fd8b8d07747060",
+     "size": [
+      271,
+      206
+     ],
+     "alpha": true,
+     "pngSha256": "dfbac64f6ef4ffac9b640db150a3f15d1bbf19d18bb6432b4bfd49255f9342c9",
+     "placements": 6,
+     "pivot": null
+    },
+    {
+     "asset": "egg",
+     "purpose": "بيضة بديلة",
+     "path": "WEBP_RUNTIME/egg.webp",
+     "bytes": 126038,
+     "sha256": "fa8f8f6e620e4af3b95e8cf4ec209740eafad73c12cc8f235d2e13fede26b9a5",
+     "size": [
+      252,
+      329
+     ],
+     "alpha": true,
+     "pngSha256": "b5e394c90d2ce1d2fa68ed863e4d2adf0024de240f6ebf196717d07a401d1ef9",
+     "placements": 6,
+     "pivot": null
+    },
+    {
+     "asset": "focus",
+     "purpose": "تحديد",
+     "path": "WEBP_RUNTIME/focus.webp",
+     "bytes": 80912,
+     "sha256": "016135ade5b539ced3879af71e2ac7a264955e6da7c58a6d0752f1780ad26e12",
+     "size": [
+      313,
+      315
+     ],
+     "alpha": true,
+     "pngSha256": "271a8b0221db63b4f3839ec013b033087259dfffcc0770f69c960a6a4473409b",
+     "placements": 6,
+     "pivot": null
+    },
+    {
+     "asset": "icon",
+     "purpose": "رمز المكتبة",
+     "path": "WEBP_RUNTIME/icon.webp",
+     "bytes": 104530,
+     "sha256": "ef3543f59ec499c4ef92c3dc6be1552b719372f3f8a08ab5ef770d113be3d200",
+     "size": [
+      256,
+      256
+     ],
+     "alpha": true,
+     "pngSha256": "a4ee582d3f239164b29e2369b2449eabb5860d2165e7b5a05c71442408035aa0",
+     "placements": 1,
+     "pivot": null
+    },
+    {
+     "asset": "result",
+     "purpose": "ختم النتيجة",
+     "path": "WEBP_RUNTIME/result.webp",
+     "bytes": 121052,
+     "sha256": "4b5548d392ab425973fb7e4e40685553e4a54a711144a66c91061f259e3b0b49",
+     "size": [
+      266,
+      270
+     ],
+     "alpha": true,
+     "pngSha256": "eb52a49142e4d7f40e66252699fa5c3f2bc5fbc34ccc18bfd5e9f4ccb5b3e4d5",
+     "placements": 6,
+     "pivot": null
+    },
+    {
+     "asset": "scale",
+     "purpose": "حرشفة",
+     "path": "WEBP_RUNTIME/scale.webp",
+     "bytes": 111296,
+     "sha256": "57b3b4d34434ffff36db9a5261973107753a9bce18503865627690343d8391c4",
+     "size": [
+      237,
+      355
+     ],
+     "alpha": true,
+     "pngSha256": "a575c54cb07391b5effa63f5252058e7f156d519b4020c488cf5edda09a16fa2",
+     "placements": 12,
+     "pivot": null
+    },
+    {
+     "asset": "wave",
+     "purpose": "حوض موجي",
+     "path": "WEBP_RUNTIME/wave.webp",
+     "bytes": 77724,
+     "sha256": "42c51f6cb627890626bb59166410cb2024265979c0bfd3cb75e5a9fb3f2c9c39",
+     "size": [
+      306,
+      147
+     ],
+     "alpha": true,
+     "pngSha256": "a0a0feab8eb8c6a104f16008fa9027417eb93f8d23a7471be2352df2cdbec78d",
+     "placements": 1,
+     "pivot": null
+    }
+   ],
+   "screen": null,
+   "staged": true
+  },
+  {
+   "kind": "visual",
+   "shape": "single-zip",
+   "game": "pz_zthrone",
+   "revision": "R01",
+   "order": 49,
+   "parts": {
+    "ZIP": {
+     "file": "49_pz_zthrone.zip",
+     "bytes": 8041329,
+     "sha256": "72a8f39e4904466db4437bffe1cc72146f1abf53bb3d513002502e2361c0f224"
+    }
+   },
+   "status": "VERIFIED",
+   "reason": "every present entry matches SHA256.txt; runtime WebP size/alpha match ASSET_MANIFEST",
+   "approvalField": "CENTRAL_REVIEW_REQUIRED",
+   "counts": {
+    "listed": 32,
+    "checked": 32,
+    "listedNotInArchive": 0,
+    "runtime": 9
+   },
+   "listedNotInArchive": {},
+   "runtimeBytes": 2207450,
+   "files": [
+    {
+     "asset": "clam",
+     "purpose": "صدفة",
+     "path": "WEBP_RUNTIME/clam.webp",
+     "bytes": 87624,
+     "sha256": "49b7884620b2add23aeb04eddce89cb2f3f1cd0231e31d1c4420262d4fa5f6a6",
+     "size": [
+      274,
+      214
+     ],
+     "alpha": true,
+     "pngSha256": "ae60c49cb2e6704207077b546623d2dff46315c8004d3d77f0d08afdb4826037",
+     "placements": 1,
+     "pivot": null
+    },
+    {
+     "asset": "compass",
+     "purpose": "بوصلة",
+     "path": "WEBP_RUNTIME/compass.webp",
+     "bytes": 96370,
+     "sha256": "449363c5a739c8e0337441494ae3f4d905117304195ac2e16d2e9cff48b53373",
+     "size": [
+      229,
+      290
+     ],
+     "alpha": true,
+     "pngSha256": "2dca57f60acb95dca27f7849c943034ef447873d0208e0d51af4fdc0c5c4c132",
+     "placements": 1,
+     "pivot": null
+    },
+    {
+     "asset": "icon",
+     "purpose": "رمز المكتبة",
+     "path": "WEBP_RUNTIME/icon.webp",
+     "bytes": 79778,
+     "sha256": "fa8055e343d10b51e485939b97fa86535896e0ed95f50e861b4b06c959c31ee8",
+     "size": [
+      256,
+      256
+     ],
+     "alpha": true,
+     "pngSha256": "e7db556172cdb1f26416b1d39a488f0022b6ab2394b00556fbf2916511362b22",
+     "placements": 1,
+     "pivot": null
+    },
+    {
+     "asset": "ring",
+     "purpose": "طوق التحديد",
+     "path": "WEBP_RUNTIME/ring.webp",
+     "bytes": 28218,
+     "sha256": "90e8acf6137e177183af86f6091bc68d939860120d1089220c964dd5f68ff5c2",
+     "size": [
+      230,
+      233
+     ],
+     "alpha": true,
+     "pngSha256": "bb5d1247ef55f6b65805cb5e6beb0151715aa139f4b29602619320afaa6a51de",
+     "placements": 6,
+     "pivot": null
+    },
+    {
+     "asset": "scope",
+     "purpose": "منظار",
+     "path": "WEBP_RUNTIME/scope.webp",
+     "bytes": 62468,
+     "sha256": "43feb4a862044a770c111d56fa96dec88edabefac6364ac31db46df2f2dceb48",
+     "size": [
+      262,
+      301
+     ],
+     "alpha": true,
+     "pngSha256": "2cbbbb9db7ccdaa7f473fcfd55e5a294d1a25967eb7eae12b491398d9b1147a4",
+     "placements": 1,
+     "pivot": null
+    },
+    {
+     "asset": "scroll",
+     "purpose": "موضع النقش",
+     "path": "WEBP_RUNTIME/scroll.webp",
+     "bytes": 103066,
+     "sha256": "8e08e79ae5738a3800acbf5facc5e0cda69fdc366de39d778b1d19d2f62e89fa",
+     "size": [
+      417,
+      167
+     ],
+     "alpha": true,
+     "pngSha256": "07dc190cf9c4ab734a7f6827e0793c2cae8938ecf9740d771307d5c868a8ee12",
+     "placements": 1,
+     "pivot": null
+    },
+    {
+     "asset": "seal",
+     "purpose": "تحديد النقش",
+     "path": "WEBP_RUNTIME/seal.webp",
+     "bytes": 154378,
+     "sha256": "7dc6d0a590cb33f2c75876f09d72de1349caed521a4a7c05c0cc282042f27c14",
+     "size": [
+      273,
+      385
+     ],
+     "alpha": true,
+     "pngSha256": "0d3689e4716bccfd034da970d7cd0fc7b7806bc1088907c348a67dfa5c9490c3",
+     "placements": 6,
+     "pivot": null
+    },
+    {
+     "asset": "socket",
+     "purpose": "فتحة",
+     "path": "WEBP_RUNTIME/socket.webp",
+     "bytes": 86830,
+     "sha256": "509372565be7b8cfadef09d32fb168f15a2d4f16b40d5f3778ea6fecb12f47c7",
+     "size": [
+      232,
+      241
+     ],
+     "alpha": true,
+     "pngSha256": "4aaa296808d46eb4dcc637b2c9144ed751580d5970212941b388de1bdde2d1be",
+     "placements": 6,
+     "pivot": null
+    },
+    {
+     "asset": "throne",
+     "purpose": "عرش",
+     "path": "WEBP_RUNTIME/throne.webp",
+     "bytes": 1508718,
+     "sha256": "c0e7749b9410777fdffdb7254cc97d296515cfa6361df6a6ee97c3deb931e0af",
+     "size": [
+      1192,
+      867
+     ],
+     "alpha": true,
+     "pngSha256": "e2b2842c2b5c5b8c18aa8c3b5179625acbc75b56705d17e269e662213207cd28",
+     "placements": 1,
+     "pivot": null
+    }
+   ],
+   "screen": null,
+   "staged": true
+  },
+  {
+   "kind": "visual",
+   "shape": "single-zip",
+   "game": "pz_pliar",
+   "revision": "R01",
+   "order": 50,
+   "parts": {
+    "ZIP": {
+     "file": "50_pz_pliar.zip",
+     "bytes": 8782387,
+     "sha256": "85cdd8f6858b2ff0c7c5e21d5c3e776e79cf6d93a9796a327e6019a00daeb66f"
+    }
+   },
+   "status": "VERIFIED",
+   "reason": "every present entry matches SHA256.txt; runtime WebP size/alpha match ASSET_MANIFEST",
+   "approvalField": "CENTRAL_REVIEW_REQUIRED",
+   "counts": {
+    "listed": 36,
+    "checked": 36,
+    "listedNotInArchive": 0,
+    "runtime": 11
+   },
+   "listedNotInArchive": {},
+   "runtimeBytes": 2035356,
+   "files": [
+    {
+     "asset": "bustA",
+     "purpose": "تمثال أ",
+     "path": "WEBP_RUNTIME/bustA.webp",
+     "bytes": 153510,
+     "sha256": "307eae64e1e1b0732eea6649c66c2b9016cbb9767d8d79008b1eff0e28f2bc23",
+     "size": [
+      346,
+      460
+     ],
+     "alpha": true,
+     "pngSha256": "a057b85667959aec29dd3f73196756b2f93073896f966e6c897d74fb21b7ef3e",
+     "placements": 1,
+     "pivot": null
+    },
+    {
+     "asset": "bustB",
+     "purpose": "تمثال ب",
+     "path": "WEBP_RUNTIME/bustB.webp",
+     "bytes": 147620,
+     "sha256": "86367e4ad9c5adc8c092d650da80820a96e2de89bb2912ba9226de2d68ccfbd5",
+     "size": [
+      336,
+      455
+     ],
+     "alpha": true,
+     "pngSha256": "9ee7213dec8298b0ecb859bef08494c634226d7d3759b54df9fb60003d8008a4",
+     "placements": 1,
+     "pivot": null
+    },
+    {
+     "asset": "bustC",
+     "purpose": "تمثال ج",
+     "path": "WEBP_RUNTIME/bustC.webp",
+     "bytes": 141622,
+     "sha256": "078df88b8a3c8c0a3021bdc47a1b3626bbf3e701af02363cd3448297006d5e4a",
+     "size": [
+      349,
+      446
+     ],
+     "alpha": true,
+     "pngSha256": "53c351998ff3b98f36a5feef1eb55cd47c444dba204679f154a44362a70d12d6",
+     "placements": 1,
+     "pivot": null
+    },
+    {
+     "asset": "door",
+     "purpose": "باب",
+     "path": "WEBP_RUNTIME/door.webp",
+     "bytes": 146612,
+     "sha256": "152598416ba5bc7308cbcb07905ba5ce4a61369742c218bd444107b4c458e57a",
+     "size": [
+      357,
+      368
+     ],
+     "alpha": true,
+     "pngSha256": "fbe0b1bfd248d53dee2a8a3d18b9f47ea042e6aefa5577ecae432ff962b6d6a5",
+     "placements": 3,
+     "pivot": null
+    },
+    {
+     "asset": "empty",
+     "purpose": "ختم محايد",
+     "path": "WEBP_RUNTIME/empty.webp",
+     "bytes": 55468,
+     "sha256": "a4a877be2e7f541f7e2e121816f58033028425efcb96e624a5cccfe4e5f7ccd1",
+     "size": [
+      224,
+      210
+     ],
+     "alpha": true,
+     "pngSha256": "5258adecab99b38ef150e9b2aea66a162125303ab23fb02a9438fb2151952945",
+     "placements": 3,
+     "pivot": null
+    },
+    {
+     "asset": "hall",
+     "purpose": "رواق",
+     "path": "WEBP_RUNTIME/hall.webp",
+     "bytes": 987880,
+     "sha256": "7a71d7fad4276d6dfc4f8abb4aa5214738e060ecf9bd5fc6ea7ba4f61192542e",
+     "size": [
+      1217,
+      515
+     ],
+     "alpha": true,
+     "pngSha256": "c4d667de32a922c1e0acda415447558cb9bb81c28c769338f796519fcd0330d5",
+     "placements": 1,
+     "pivot": null
+    },
+    {
+     "asset": "icon",
+     "purpose": "رمز المكتبة",
+     "path": "WEBP_RUNTIME/icon.webp",
+     "bytes": 55598,
+     "sha256": "00be5943f7abf4cda62787a373b79f48577764af6a3902f300b1324017ca6086",
+     "size": [
+      256,
+      256
+     ],
+     "alpha": true,
+     "pngSha256": "9e1d1879ad866ac514c2ac4679ddedecb1e3209a666eeece0a906600739bc479",
+     "placements": 1,
+     "pivot": null
+    },
+    {
+     "asset": "key",
+     "purpose": "اختيار الباب",
+     "path": "WEBP_RUNTIME/key.webp",
+     "bytes": 55776,
+     "sha256": "f2d2d6bfc6e57f0334ccda308e33b328ff84fdf58900b536ca6bfb7629e4f93a",
+     "size": [
+      396,
+      164
+     ],
+     "alpha": true,
+     "pngSha256": "f265b5343dc6f6fd9b6b56d1394e3a37a681cc5a7d964e380b29d5f54945e5da",
+     "placements": 6,
+     "pivot": null
+    },
+    {
+     "asset": "lie",
+     "purpose": "اختيار كاذب",
+     "path": "WEBP_RUNTIME/lie.webp",
+     "bytes": 100136,
+     "sha256": "2d7f05babb2fa8becb22268eda93878d00de9753fff7b12eb9fb4eca15e1b0e6",
+     "size": [
+      304,
+      304
+     ],
+     "alpha": true,
+     "pngSha256": "6900667f2b4783aa38034eeb81510b1b6fe301197e6f41e01fa2b9a42008f554",
+     "placements": 6,
+     "pivot": null
+    },
+    {
+     "asset": "tablet",
+     "purpose": "موضع القول",
+     "path": "WEBP_RUNTIME/tablet.webp",
+     "bytes": 89356,
+     "sha256": "ee5df6bf7c95c38fb63082d5907def20010cfe1b01575c421f1536e3a043a090",
+     "size": [
+      478,
+      129
+     ],
+     "alpha": true,
+     "pngSha256": "1c24e32f1763ad3e1bdb2e3fa3cb953e2489bf10807efa73245c7e2c0320999d",
+     "placements": 3,
+     "pivot": null
+    },
+    {
+     "asset": "truth",
+     "purpose": "اختيار صادق",
+     "path": "WEBP_RUNTIME/truth.webp",
+     "bytes": 101778,
+     "sha256": "400a8c8825408945d36b13438a55681ebec7348236c13735aa64ad603fd9b910",
+     "size": [
+      304,
+      304
+     ],
+     "alpha": true,
+     "pngSha256": "47017f90baef7d8ff771243eab73e07c47c96380d24caba37e6399173ca31a42",
+     "placements": 6,
+     "pivot": null
+    }
+   ],
+   "screen": null,
+   "staged": true
+  },
+  {
+   "kind": "visual",
+   "shape": "single-zip",
+   "game": "pz_pmirror",
+   "revision": "R01",
+   "order": 51,
+   "parts": {
+    "ZIP": {
+     "file": "51_pz_pmirror.zip",
+     "bytes": 3439276,
+     "sha256": "57b9a2e48b13bc16386b0f8c738e781e882f87174e90ac2a8df1af46660308af"
+    }
+   },
+   "status": "VERIFIED",
+   "reason": "every present entry matches SHA256.txt; runtime WebP size/alpha match ASSET_MANIFEST",
+   "approvalField": "CENTRAL_REVIEW_REQUIRED",
+   "counts": {
+    "listed": 39,
+    "checked": 14,
+    "listedNotInArchive": 25,
+    "runtime": 12
+   },
+   "listedNotInArchive": {
+    "HANDOFF": 5,
+    "MOTION_ASSETS": 5,
+    "PNG_RGBA": 12,
+    "PREVIEWS": 3
+   },
+   "runtimeBytes": 3443416,
+   "files": [
+    {
+     "asset": "block",
+     "purpose": "حاجز رخامي",
+     "path": "WEBP_RUNTIME/block.webp",
+     "bytes": 208502,
+     "sha256": "06df78eeedbaa6cb0af7e18ab1c22224298690403ed6ec331dc87517121608f7",
+     "size": [
+      369,
+      385
+     ],
+     "alpha": true,
+     "pngSha256": "68f396a1b56801e1a55f96eab9890c67ade986bbc47cfcdd1db5f7acee2f1bd6",
+     "placements": 2,
+     "pivot": null
+    },
+    {
+     "asset": "blue",
+     "purpose": "مستقبل دائري",
+     "path": "WEBP_RUNTIME/blue.webp",
+     "bytes": 224500,
+     "sha256": "dfc2bea2f96c20cc4835ce65c05c6db0cd660a95f185283d0fd5cf1be6592eb0",
+     "size": [
+      309,
+      500
+     ],
+     "alpha": true,
+     "pngSha256": "07d86a7c11f102857c483cb1f6e14885e057afe5992f57dadd05dcbaf6f29aa5",
+     "placements": 2,
+     "pivot": null
+    },
+    {
+     "asset": "filter_circle_sapphire",
+     "purpose": "مرشح",
+     "path": "WEBP_RUNTIME/filter_circle_sapphire.webp",
+     "bytes": 123316,
+     "sha256": "ef5d178a5fc2df957ae3b9614d79e6f904526f869435b60fa30948982d9482d9",
+     "size": [
+      355,
+      355
+     ],
+     "alpha": true,
+     "pngSha256": "57e4fac197fa08347cbaca1f5f50f4ceb27fd0b1ebccd50614802b4b90f77179",
+     "placements": 2,
+     "pivot": null
+    },
+    {
+     "asset": "filter_diamond_emerald",
+     "purpose": "مرشح",
+     "path": "WEBP_RUNTIME/filter_diamond_emerald.webp",
+     "bytes": 91694,
+     "sha256": "d124403205b39911861ce695027bbe467cfe550e2de69c74e956b348a9eff859",
+     "size": [
+      282,
+      357
+     ],
+     "alpha": true,
+     "pngSha256": "b85d26ff59146de5d79c2e5dfdea809d4f9988be9878c1904b4f0930f1c91fe7",
+     "placements": 1,
+     "pivot": null
+    },
+    {
+     "asset": "filter_triangle_ruby",
+     "purpose": "مرشح",
+     "path": "WEBP_RUNTIME/filter_triangle_ruby.webp",
+     "bytes": 91626,
+     "sha256": "88d13c8dc5d48936fa079a12e055b56cdf9f4afd12f5fb0eecae0b5ee586af05",
+     "size": [
+      334,
+      329
+     ],
+     "alpha": true,
+     "pngSha256": "401f9fd95b0ea2fa4cb903d7164e3790b0a7327d03c125e8c60094f7aeef44b8",
+     "placements": 1,
+     "pivot": null
+    },
+    {
+     "asset": "floor",
+     "purpose": "قاعدة رخامية",
+     "path": "WEBP_RUNTIME/floor.webp",
+     "bytes": 1961870,
+     "sha256": "5cb2d05f1c6dbad3f2b1b4262edfb5ced7a840154c6ad2a212f9dd1faeb993b9",
+     "size": [
+      1254,
+      1254
+     ],
+     "alpha": true,
+     "pngSha256": "63b1f07e5ce8734a933ff956783252396a07cfa6063c7610dc19b4c9ac93c89e",
+     "placements": 1,
+     "pivot": null
+    },
+    {
+     "asset": "glint",
+     "purpose": "استجابة البلورة",
+     "path": "WEBP_RUNTIME/glint.webp",
+     "bytes": 126094,
+     "sha256": "1a2bbf6931a1b7f392a2335f86db960bd0baf2fa93c90f53566f4816c04dd10c",
+     "size": [
+      396,
+      437
+     ],
+     "alpha": true,
+     "pngSha256": "c208e6577cfd3244635decd85fb707a656b042a3f4d0015f9b6298479faae453",
+     "placements": 6,
+     "pivot": null
+    },
+    {
+     "asset": "green",
+     "purpose": "مستقبل معيّن",
+     "path": "WEBP_RUNTIME/green.webp",
+     "bytes": 196782,
+     "sha256": "0bee0322cebd4dc2b1e6ff1fe32cca4f6f577e0268f9d98089f98cfaa8adc2c1",
+     "size": [
+      282,
+      548
+     ],
+     "alpha": true,
+     "pngSha256": "8814e82e98776a1dae0e0e430739d165f222d9dd04920fc3eae8f139ff1464fc",
+     "placements": 1,
+     "pivot": null
+    },
+    {
+     "asset": "icon",
+     "purpose": "رمز المكتبة",
+     "path": "WEBP_RUNTIME/icon.webp",
+     "bytes": 65122,
+     "sha256": "85a12c341a89d3059e959b75c0aad93fb3ebaf5619c1642772b87fbc0e13ebec",
+     "size": [
+      256,
+      256
+     ],
+     "alpha": true,
+     "pngSha256": "ff98926e4ef6039ffcf7cbeefc80d670162b9d021b3f2834dbab8edbad92ef0d",
+     "placements": 1,
+     "pivot": null
+    },
+    {
+     "asset": "light_emitter_sconce",
+     "purpose": "منبع",
+     "path": "WEBP_RUNTIME/light_emitter_sconce.webp",
+     "bytes": 70724,
+     "sha256": "8cbecb09bdf89fb3dd00186e3d1aa845750bcc107b168204655877be6342edab",
+     "size": [
+      273,
+      352
+     ],
+     "alpha": true,
+     "pngSha256": "2bd1bf2602a9ac1ee6a41c1afc8662a9d0de272a1dce5ba8e4ec23f91e9a8f53",
+     "placements": 1,
+     "pivot": null
+    },
+    {
+     "asset": "mirror",
+     "purpose": "مرآة",
+     "path": "WEBP_RUNTIME/mirror.webp",
+     "bytes": 93630,
+     "sha256": "432b909539b7e2ec7cae4411a1f768d27c82d01ffd119e1e6892d83131dd488b",
+     "size": [
+      138,
+      624
+     ],
+     "alpha": true,
+     "pngSha256": "2c816aca200c6f37acaf7fcd3c0b4767bf7e29c39fc47b3db0b0c96027a05bad",
+     "placements": 2,
+     "pivot": null
+    },
+    {
+     "asset": "red",
+     "purpose": "مستقبل مثلث",
+     "path": "WEBP_RUNTIME/red.webp",
+     "bytes": 189556,
+     "sha256": "27bad1580a3ccc90ba489b2d1d342b67266feff85b799c2f45abf464383d12af",
+     "size": [
+      335,
+      520
+     ],
+     "alpha": true,
+     "pngSha256": "01b94a301a2c970122c24cbe49b589a71906dc20539b87def0036b3f3a903792",
+     "placements": 1,
+     "pivot": null
+    }
+   ],
+   "screen": null,
+   "staged": true
+  },
+  {
+   "kind": "visual",
+   "shape": "single-zip",
+   "game": "pz_pqueen",
+   "revision": "R01",
+   "order": 52,
+   "parts": {
+    "ZIP": {
+     "file": "52_pz_pqueen.zip",
+     "bytes": 4245527,
+     "sha256": "723da4675fa8bb8aae0a0e94f72cc2de42314db290d6d3e34e5c79652a51e597"
+    }
+   },
+   "status": "VERIFIED",
+   "reason": "every present entry matches SHA256.txt; runtime WebP size/alpha match ASSET_MANIFEST",
+   "approvalField": "CENTRAL_REVIEW_REQUIRED",
+   "counts": {
+    "listed": 28,
+    "checked": 28,
+    "listedNotInArchive": 0,
+    "runtime": 8
+   },
+   "listedNotInArchive": {},
+   "runtimeBytes": 1101048,
+   "files": [
+    {
+     "asset": "axis",
+     "purpose": "محور",
+     "path": "WEBP_RUNTIME/axis.webp",
+     "bytes": 12970,
+     "sha256": "cb0994451515ddbafdf333e527adca46b0c02c6560424a0dbd399a97eae36651",
+     "size": [
+      32,
+      405
+     ],
+     "alpha": true,
+     "pngSha256": "14001a778bb0b375ed1501c9411759402681866a8a336911ab564b972920f0d0",
+     "placements": 1,
+     "pivot": null
+    },
+    {
+     "asset": "crown",
+     "purpose": "تاج",
+     "path": "WEBP_RUNTIME/crown.webp",
+     "bytes": 86560,
+     "sha256": "f11d228a960cc643406a448cabca96581d9e68505fd50387edfd7a0513fab85f",
+     "size": [
+      373,
+      250
+     ],
+     "alpha": true,
+     "pngSha256": "a7a58f76c06a569dbbcf89df2a724d70f3679d1b034e123760666d88829227b1",
+     "placements": 1,
+     "pivot": null
+    },
+    {
+     "asset": "focus",
+     "purpose": "تركيز",
+     "path": "WEBP_RUNTIME/focus.webp",
+     "bytes": 45016,
+     "sha256": "accff4b9b7df2867dda28e1cd3d6c32744e7ee2729d0852c705559675542f27c",
+     "size": [
+      337,
+      334
+     ],
+     "alpha": true,
+     "pngSha256": "4374682a069815d0a5d8b13600e3830197f892b14d95faff8e4142cd257c7ddf",
+     "placements": 1,
+     "pivot": null
+    },
+    {
+     "asset": "gem",
+     "purpose": "جوهرة",
+     "path": "WEBP_RUNTIME/gem.webp",
+     "bytes": 81666,
+     "sha256": "8f9572f02ba37dfa675634978436c168b4dd2b85d9a32bade8b6970af7ae6220",
+     "size": [
+      298,
+      323
+     ],
+     "alpha": true,
+     "pngSha256": "cb41fe4c53831e6d24a99e28cf0a1690979ce117093b3360c80ee15b38f3abdd",
+     "placements": 1,
+     "pivot": null
+    },
+    {
+     "asset": "glass",
+     "purpose": "زجاج",
+     "path": "WEBP_RUNTIME/glass.webp",
+     "bytes": 580802,
+     "sha256": "4661d6c21eeeefd457e4650703d7e37c591e19a9a8bb86e7d1f0b5c48927b52b",
+     "size": [
+      1228,
+      835
+     ],
+     "alpha": true,
+     "pngSha256": "fcfaf82fb9cf2ff7bcb9dd42fe07855c29975dec474b4119cb32558158199db5",
+     "placements": 1,
+     "pivot": null
+    },
+    {
+     "asset": "hidden",
+     "purpose": "مجهول",
+     "path": "WEBP_RUNTIME/hidden.webp",
+     "bytes": 129458,
+     "sha256": "807be919162d9d8a6d5f7d43ae203e14714290444d1732de508aeaeaf286c5d8",
+     "size": [
+      335,
+      316
+     ],
+     "alpha": true,
+     "pngSha256": "3351efac8b0a0f0f9b5e6cce451de082cc898a1104edb302b2f74c86e40f14a4",
+     "placements": 1,
+     "pivot": null
+    },
+    {
+     "asset": "icon",
+     "purpose": "رمز المكتبة",
+     "path": "WEBP_RUNTIME/icon.webp",
+     "bytes": 53108,
+     "sha256": "6f83eeb6514858ee5e1a348a36c3312258fb479ac0c46f810443950545aeee78",
+     "size": [
+      256,
+      256
+     ],
+     "alpha": true,
+     "pngSha256": "fd531f95092fd5071a931cf5a2f12078b760ab8126edf194ae97bfaca5d87073",
+     "placements": 1,
+     "pivot": null
+    },
+    {
+     "asset": "tile",
+     "purpose": "خلية",
+     "path": "WEBP_RUNTIME/tile.webp",
+     "bytes": 111468,
+     "sha256": "18a3430d7ba7cd7d393b3027f4ada4408b819909800dce1d8da58bf99d06ae84",
+     "size": [
+      335,
+      326
+     ],
+     "alpha": true,
+     "pngSha256": "bbf7e1df615c3a4aa9454d34d3248e5854dc1635c8396ea4fc3ccd5ca8fc079a",
+     "placements": 32,
+     "pivot": null
+    }
+   ],
+   "screen": null,
+   "staged": true
+  },
+  {
+   "kind": "visual",
+   "shape": "single-zip",
+   "game": "pz_parm",
+   "revision": "R01",
+   "order": 53,
+   "parts": {
+    "ZIP": {
+     "file": "53_pz_parm.zip",
+     "bytes": 7501875,
+     "sha256": "9cd08589a7d41c2e37fccad4d478b89e9f587762e44805a49ea3678d34b63d02"
+    }
+   },
+   "status": "VERIFIED",
+   "reason": "every present entry matches SHA256.txt; runtime WebP size/alpha match ASSET_MANIFEST",
+   "approvalField": "CENTRAL_REVIEW_REQUIRED",
+   "counts": {
+    "listed": 41,
+    "checked": 41,
+    "listedNotInArchive": 0,
+    "runtime": 13
+   },
+   "listedNotInArchive": {},
+   "runtimeBytes": 2044788,
+   "files": [
+    {
+     "asset": "amber",
+     "purpose": "وحدة ذهب",
+     "path": "WEBP_RUNTIME/amber.webp",
+     "bytes": 241532,
+     "sha256": "8eeb869de36b724ada78fdc46534583f4bd199cdcb12331c89e8f510c3c51ab5",
+     "size": [
+      352,
+      335
+     ],
+     "alpha": true,
+     "pngSha256": "6fe1e91bb140827afa1e65fa357384f91a22f943bed176f74655bbb03afb5c7a",
+     "placements": 6,
+     "pivot": null
+    },
+    {
+     "asset": "blocked",
+     "purpose": "خارج اللوحة",
+     "path": "WEBP_RUNTIME/blocked.webp",
+     "bytes": 199914,
+     "sha256": "0e36636180ed099d96de0fa01f9f22a16c0f6c18efc7208a0345141b9eb78a89",
+     "size": [
+      344,
+      335
+     ],
+     "alpha": true,
+     "pngSha256": "d7037458aa884ab16651ab6e8318b4a448bd0db1f9356914bd0b77c5b99d58ba",
+     "placements": 5,
+     "pivot": null
+    },
+    {
+     "asset": "blue",
+     "purpose": "وحدة مينا",
+     "path": "WEBP_RUNTIME/blue.webp",
+     "bytes": 256726,
+     "sha256": "1dc1ecf1974885579d2058113404ea872916fec75727b21c11a8fbf21fb92e0d",
+     "size": [
+      351,
+      335
+     ],
+     "alpha": true,
+     "pngSha256": "d716b854b0396d93edc35ce2ded17d3dd9221d12ca83cd33e518e47f8cac6fdb",
+     "placements": 6,
+     "pivot": null
+    },
+    {
+     "asset": "icon",
+     "purpose": "رمز المكتبة",
+     "path": "WEBP_RUNTIME/icon.webp",
+     "bytes": 104062,
+     "sha256": "cd004a6fd4f23f201df7b987fb8ebcf9a1498c73a27497860b1f672369f6c103",
+     "size": [
+      256,
+      256
+     ],
+     "alpha": true,
+     "pngSha256": "d95df95591e44527f65591618eb9beb5cd8e9e6ea8822242c195b4c6f18cadbf",
+     "placements": 1,
+     "pivot": null
+    },
+    {
+     "asset": "join",
+     "purpose": "وصلة",
+     "path": "WEBP_RUNTIME/join.webp",
+     "bytes": 47254,
+     "sha256": "ec55e7d7c1c7ec534a15a1f8c7dfa27eb22407cce334392792ec46dcabe8fe37",
+     "size": [
+      361,
+      108
+     ],
+     "alpha": true,
+     "pngSha256": "8eb12e27f4b353bf1c63dd3d0c2a16c502997b809c0fece312114a3a0220e20e",
+     "placements": 6,
+     "pivot": null
+    },
+    {
+     "asset": "piece1",
+     "purpose": "قطعة 1",
+     "path": "WEBP_RUNTIME/piece1.webp",
+     "bytes": 112836,
+     "sha256": "273c9d5ebb5591887ab765c76f6b33e986debca403d10314161cc9abff8cbe4c",
+     "size": [
+      384,
+      576
+     ],
+     "alpha": true,
+     "pngSha256": "a69f41aaac7f29bb254ae15ea0bf9e3e5e4610184ad585b42da300d2e3b89339",
+     "placements": 1,
+     "pivot": null
+    },
+    {
+     "asset": "piece2",
+     "purpose": "قطعة 2",
+     "path": "WEBP_RUNTIME/piece2.webp",
+     "bytes": 92588,
+     "sha256": "0adb8af562c31d61f9bbe57959af93efd3537050fd56e2f5b05eae0b705ceaaf",
+     "size": [
+      576,
+      192
+     ],
+     "alpha": true,
+     "pngSha256": "603ebbf1bdd705665aa822457a0d537ecc649ff557ff181ccb6305b1bea63967",
+     "placements": 1,
+     "pivot": null
+    },
+    {
+     "asset": "piece3",
+     "purpose": "قطعة 3",
+     "path": "WEBP_RUNTIME/piece3.webp",
+     "bytes": 113494,
+     "sha256": "21fa69b4d8a751e9316813b9a44014824a33430548d005e2a99b487060f9750b",
+     "size": [
+      576,
+      384
+     ],
+     "alpha": true,
+     "pngSha256": "99fd9d57e0514e242780d5e0ff575f71741394eb0031d7aebf4af89f9ed1372c",
+     "placements": 1,
+     "pivot": null
+    },
+    {
+     "asset": "red",
+     "purpose": "وحدة نحاس",
+     "path": "WEBP_RUNTIME/red.webp",
+     "bytes": 244632,
+     "sha256": "8b4c9d6af507260a9896229a7ce1994cb1026d38967d191c20a6a52f46443e77",
+     "size": [
+      353,
+      336
+     ],
+     "alpha": true,
+     "pngSha256": "6a5b56cfd530b9c0036b7deeb9d568deb53be729daff271834489d8c2a8ae710",
+     "placements": 6,
+     "pivot": null
+    },
+    {
+     "asset": "rotate",
+     "purpose": "تدوير",
+     "path": "WEBP_RUNTIME/rotate.webp",
+     "bytes": 117340,
+     "sha256": "54f7a3e6320c61fa33b98710630817d4c8448a1e304c7775da2612a5f252c092",
+     "size": [
+      323,
+      334
+     ],
+     "alpha": true,
+     "pngSha256": "4ff9ce83463fe9f887e720ac67a70f9628bb85bcb0715e665a24c8556830ef81",
+     "placements": 1,
+     "pivot": null
+    },
+    {
+     "asset": "socket",
+     "purpose": "تجويف",
+     "path": "WEBP_RUNTIME/socket.webp",
+     "bytes": 193000,
+     "sha256": "98f9e803eb97582cb7c1cdbbd27013e76f393cce81461bbfb51d67051d3b4765",
+     "size": [
+      350,
+      340
+     ],
+     "alpha": true,
+     "pngSha256": "b15454ad24ff0c19f7517ffe288ca595461bd808563f1d524f1abd5710f848d3",
+     "placements": 11,
+     "pivot": null
+    },
+    {
+     "asset": "sun",
+     "purpose": "قرص الأيقونة",
+     "path": "WEBP_RUNTIME/sun.webp",
+     "bytes": 243690,
+     "sha256": "a7c1e3c019889041bb3e59d74ec6819f9f7615c105e9fdf5ed31eb1ba2d7d770",
+     "size": [
+      353,
+      340
+     ],
+     "alpha": true,
+     "pngSha256": "09f555fdf6f92fca4409a0e714a165fce8c30b036dd4295584f1c0859b6a36b3",
+     "placements": 6,
+     "pivot": null
+    },
+    {
+     "asset": "valid",
+     "purpose": "هدف صالح",
+     "path": "WEBP_RUNTIME/valid.webp",
+     "bytes": 77720,
+     "sha256": "cdf745a1a11f775158f8e00f78697d9bd7d2b50929823c508db10be40fde636b",
+     "size": [
+      344,
+      334
+     ],
+     "alpha": true,
+     "pngSha256": "3fb71b2f67e6fb9bccd0f38724a0ec60d8a03791529fcb49a93edae2051109f5",
+     "placements": 6,
+     "pivot": null
+    }
+   ],
+   "screen": null,
+   "staged": true
+  },
+  {
+   "kind": "visual",
+   "shape": "single-zip",
+   "game": "pz_pjail",
+   "revision": "R01",
+   "order": 54,
+   "parts": {
+    "ZIP": {
+     "file": "54_pz_pjail.zip",
+     "bytes": 6432096,
+     "sha256": "3ac06353c3b992dc048ba4a5b6db266977b62e4a90da614bf8308d7033d972e0"
+    }
+   },
+   "status": "VERIFIED",
+   "reason": "every present entry matches SHA256.txt; runtime WebP size/alpha match ASSET_MANIFEST",
+   "approvalField": "CENTRAL_REVIEW_REQUIRED",
+   "counts": {
+    "listed": 33,
+    "checked": 33,
+    "listedNotInArchive": 0,
+    "runtime": 10
+   },
+   "listedNotInArchive": {},
+   "runtimeBytes": 1670614,
+   "files": [
+    {
+     "asset": "bell",
+     "purpose": "الجرس",
+     "path": "WEBP_RUNTIME/bell.webp",
+     "bytes": 71148,
+     "sha256": "f29b9aaa1ecfd7845941e44ee536c7a9aa545e732192cf5d7cc2e27fc91b859f",
+     "size": [
+      230,
+      286
+     ],
+     "alpha": true,
+     "pngSha256": "4ef71c16ef4060e54104825abc9c0ded48efa8c531e4d676908b07d870dcf441",
+     "placements": 1,
+     "pivot": null
+    },
+    {
+     "asset": "cook",
+     "purpose": "الطباخ",
+     "path": "WEBP_RUNTIME/cook.webp",
+     "bytes": 160660,
+     "sha256": "c37bf57d5d498a523641c7365863485ee95318aad83bfd0d66182a78edcc24c5",
+     "size": [
+      306,
+      410
+     ],
+     "alpha": true,
+     "pngSha256": "426c3185cccebecddbb9b23df2579a2ad094668e456bc19e73a584994b554ab4",
+     "placements": 1,
+     "pivot": null
+    },
+    {
+     "asset": "elder",
+     "purpose": "السجين العجوز",
+     "path": "WEBP_RUNTIME/elder.webp",
+     "bytes": 169678,
+     "sha256": "5d4c00e66c135d340273a351664493f28a60637da094a366c7add87abfab1afb",
+     "size": [
+      308,
+      402
+     ],
+     "alpha": true,
+     "pngSha256": "5a1d02a36a4a99ff1c1607aacea8873571ec001c574000e4c60ee485d70cd1b8",
+     "placements": 1,
+     "pivot": null
+    },
+    {
+     "asset": "event",
+     "purpose": "رقعة واقعة",
+     "path": "WEBP_RUNTIME/event.webp",
+     "bytes": 108600,
+     "sha256": "0d03c267d3d852d6313bb5193fdd5e4ef0dc525b15d263ad3edd2f5a76ccb300",
+     "size": [
+      309,
+      242
+     ],
+     "alpha": true,
+     "pngSha256": "41b4787a928b5d68aa2fe8a29d6769907531d79ab58e5f71c02da1b075adddad",
+     "placements": 6,
+     "pivot": null
+    },
+    {
+     "asset": "focus",
+     "purpose": "المشتبه",
+     "path": "WEBP_RUNTIME/focus.webp",
+     "bytes": 35276,
+     "sha256": "e6ebe5548ecca6c8e45c0d86d9d08d2b4e2a078622707e56140838e5dedffb53",
+     "size": [
+      260,
+      262
+     ],
+     "alpha": true,
+     "pngSha256": "6d8178d83efab5832f149939cb618a86ad03d4f9c05693b12ec8999c8fe1a09e",
+     "placements": 6,
+     "pivot": null
+    },
+    {
+     "asset": "icon",
+     "purpose": "رمز المكتبة",
+     "path": "WEBP_RUNTIME/icon.webp",
+     "bytes": 54410,
+     "sha256": "872b1ab17d92aa44f1028f96f5c905b436efe05ec0cd893abcee81929e02475e",
+     "size": [
+      256,
+      256
+     ],
+     "alpha": true,
+     "pngSha256": "984c338fdf8e3d588b7f0b0dc0a59d7b4f90ca449d0914c99fbe12c8ca101a16",
+     "placements": 1,
+     "pivot": null
+    },
+    {
+     "asset": "keeper",
+     "purpose": "حارس المنارة",
+     "path": "WEBP_RUNTIME/keeper.webp",
+     "bytes": 149604,
+     "sha256": "79c371fc616a9669e9ac86506499d061d187780bac4b625948399d156650071f",
+     "size": [
+      300,
+      409
+     ],
+     "alpha": true,
+     "pngSha256": "63b895b67786e691bddc538b58c740ddc625f1e259d355a7254625da8dabb5fa",
+     "placements": 1,
+     "pivot": null
+    },
+    {
+     "asset": "sailor",
+     "purpose": "البحار",
+     "path": "WEBP_RUNTIME/sailor.webp",
+     "bytes": 162666,
+     "sha256": "4ca7ace1c9fa2a86a4fa95e46e23f37c2ce296e9303ff8078e37eb01925943e9",
+     "size": [
+      301,
+      401
+     ],
+     "alpha": true,
+     "pngSha256": "5932ba0994540907df112f384e151353d95ebc770727f3b8a1f8ccdd3bd1fc8f",
+     "placements": 1,
+     "pivot": null
+    },
+    {
+     "asset": "scroll",
+     "purpose": "رق الشهادة",
+     "path": "WEBP_RUNTIME/scroll.webp",
+     "bytes": 629078,
+     "sha256": "849d6e68498ff49f29c820d1d0d7d74509cd8562284a9b154d9dfae4b7832ecf",
+     "size": [
+      1219,
+      467
+     ],
+     "alpha": true,
+     "pngSha256": "491350a25e302a0dce6500db2e808eff2e1015d85ebee4f29b5c6fd034f969f9",
+     "placements": 1,
+     "pivot": null
+    },
+    {
+     "asset": "ship",
+     "purpose": "الغرق",
+     "path": "WEBP_RUNTIME/ship.webp",
+     "bytes": 129494,
+     "sha256": "9b459235d7fafeb0931df3f6d55a81411800b5bd60bdd2fd43a055b5739ad6c9",
+     "size": [
+      371,
+      295
+     ],
+     "alpha": true,
+     "pngSha256": "48a01eaf995872df7a9c5c76249471df9d748bf19526f76a837a8cc20c3529c5",
+     "placements": 1,
+     "pivot": null
+    }
+   ],
+   "screen": null,
+   "staged": true
+  },
+  {
+   "kind": "visual",
+   "shape": "single-zip",
+   "game": "pz_pobs",
+   "revision": "R01",
+   "order": 55,
+   "parts": {
+    "ZIP": {
+     "file": "55_pz_pobs.zip",
+     "bytes": 5129840,
+     "sha256": "25fd09b1bf17d940d51a623142d87ce67934d277a5dd6601b5709b82d62cbd02"
+    }
+   },
+   "status": "VERIFIED",
+   "reason": "every present entry matches SHA256.txt; runtime WebP size/alpha match ASSET_MANIFEST",
+   "approvalField": "CENTRAL_REVIEW_REQUIRED",
+   "counts": {
+    "listed": 31,
+    "checked": 31,
+    "listedNotInArchive": 0,
+    "runtime": 7
+   },
+   "listedNotInArchive": {},
+   "runtimeBytes": 519560,
+   "files": [
+    {
+     "asset": "parchment_watercolor_wash",
+     "purpose": "رق",
+     "path": "WEBP_RUNTIME/parchment_watercolor_wash.webp",
+     "bytes": 93130,
+     "sha256": "3e41cfb72b114b6f2aa2ac93229806f478f11fbcb94752a0b47c954278bfa310",
+     "size": [
+      317,
+      314
+     ],
+     "alpha": true,
+     "pngSha256": "5af2c08c136c59c70154fd82c8de6d4e200a6a5a7713077681df40aa4aaafcb4",
+     "placements": 1,
+     "pivot": null
+    },
+    {
+     "asset": "indigo_star_chart_base",
+     "purpose": "نجوم",
+     "path": "WEBP_RUNTIME/indigo_star_chart_base.webp",
+     "bytes": 108650,
+     "sha256": "7cb657fa2cdec0388573ffff5d5244bded3835294fffa95c6903e1789196b59f",
+     "size": [
+      299,
+      300
+     ],
+     "alpha": true,
+     "pngSha256": "7b523dc50ea9528365792e928a91f7404affc4e60f2cf2fb428d45407df22f57",
+     "placements": 1,
+     "pivot": null
+    },
+    {
+     "asset": "translucent_vellum_overlay",
+     "purpose": "شفافة",
+     "path": "WEBP_RUNTIME/translucent_vellum_overlay.webp",
+     "bytes": 54266,
+     "sha256": "f98f829045f52596a49838851739d5b018d5824275492dfdfbed90f6f32482f9",
+     "size": [
+      307,
+      300
+     ],
+     "alpha": true,
+     "pngSha256": "67141c444a3eac3111602c0579ca9bd6e2b7f1e9fa4055a8a4a14895cc8de916",
+     "placements": 1,
+     "pivot": null
+    },
+    {
+     "asset": "copper_corner_grip",
+     "purpose": "مقبض",
+     "path": "WEBP_RUNTIME/copper_corner_grip.webp",
+     "bytes": 52202,
+     "sha256": "b90f368cd73143186d3dc8f175d25cce838c2b73072759a46f22a8e552a1db74",
+     "size": [
+      305,
+      301
+     ],
+     "alpha": true,
+     "pngSha256": "3f4fba83888fa8cf4b1d411964463c944d575859d92b4c7f5744d81786a637f3",
+     "placements": 4,
+     "pivot": null
+    },
+    {
+     "asset": "golden_star_burst",
+     "purpose": "تطابق",
+     "path": "WEBP_RUNTIME/golden_star_burst.webp",
+     "bytes": 56458,
+     "sha256": "8446fb6f04600f3926f6eca5443af22b459c81acce34377dc29b728b151ec723",
+     "size": [
+      314,
+      339
+     ],
+     "alpha": true,
+     "pngSha256": "855d48ed61c59d2f164c5cbd01b255ef8530b7f84c26d3d87b9e670098191969",
+     "placements": 1,
+     "pivot": null
+    },
+    {
+     "asset": "navigation_compass_dial",
+     "purpose": "بوصلة",
+     "path": "WEBP_RUNTIME/navigation_compass_dial.webp",
+     "bytes": 79972,
+     "sha256": "aca0c379b151116925eb193d23c70cfe959dd810f648a29030dc936e6e32da2d",
+     "size": [
+      388,
+      270
+     ],
+     "alpha": true,
+     "pngSha256": "c7c21981e69416db72e66db3f4b383d5837a682f18d506c30844463c8e6acaea",
+     "placements": 1,
+     "pivot": null
+    },
+    {
+     "asset": "icon",
+     "purpose": "رمز المكتبة",
+     "path": "WEBP_RUNTIME/icon.webp",
+     "bytes": 74882,
+     "sha256": "e233d56b7eee6c315b5b84437384d047c1d27500d127a5f43e9be35a111a4904",
+     "size": [
+      256,
+      256
+     ],
+     "alpha": true,
+     "pngSha256": "309fbc1e2b3536950966384e707d68c6c0f8b1dcfd3f153c03288fdd7c223cdd",
+     "placements": 1,
+     "pivot": null
+    }
+   ],
+   "screen": null,
+   "staged": true
+  },
+  {
+   "kind": "visual",
+   "shape": "single-zip",
+   "game": "pz_peng",
+   "revision": "R01",
+   "order": 56,
+   "parts": {
+    "ZIP": {
+     "file": "56_pz_peng.zip",
+     "bytes": 3207767,
+     "sha256": "5363114b435a44bb7f68710bd1fa92fe610e21ce7e455c10878acf476a001239"
+    }
+   },
+   "status": "VERIFIED",
+   "reason": "every present entry matches SHA256.txt; runtime WebP size/alpha match ASSET_MANIFEST",
+   "approvalField": "CENTRAL_REVIEW_REQUIRED",
+   "counts": {
+    "listed": 27,
+    "checked": 27,
+    "listedNotInArchive": 0,
+    "runtime": 6
+   },
+   "listedNotInArchive": {},
+   "runtimeBytes": 551624,
+   "files": [
+    {
+     "asset": "book",
+     "purpose": "دفتر",
+     "path": "WEBP_RUNTIME/book.webp",
+     "bytes": 119238,
+     "sha256": "3f9c5f4cd56cf2cb1375c5881c26ecc69f4fb3a9abeb8894e76a124692f92e88",
+     "size": [
+      263,
+      264
+     ],
+     "alpha": true,
+     "pngSha256": "6001a1572a8044d136c75139e36e3bae8184c098d8018c4a8641b448d6287853",
+     "placements": 2,
+     "pivot": null
+    },
+    {
+     "asset": "wax",
+     "purpose": "ختم",
+     "path": "WEBP_RUNTIME/wax.webp",
+     "bytes": 107752,
+     "sha256": "3b77aec0877abee6fd75226e6a36372eff00234a90fe5c89381a044f02bb8ed7",
+     "size": [
+      273,
+      268
+     ],
+     "alpha": true,
+     "pngSha256": "2562af80a3de08f569dd0a43db5ef9f957fff8b0401b208976224995fa8f5e6d",
+     "placements": 5,
+     "pivot": null
+    },
+    {
+     "asset": "clock",
+     "purpose": "ساعة",
+     "path": "WEBP_RUNTIME/clock.webp",
+     "bytes": 98048,
+     "sha256": "9a52572f20ee780f657eeddfb165f84f6d5576e77af92e2b0a04ac66a3276503",
+     "size": [
+      243,
+      293
+     ],
+     "alpha": true,
+     "pngSha256": "979ab1fe74f403c505a6cc8ff6e52914f3c7386636b72d0c4406ce9a103f4322",
+     "placements": 1,
+     "pivot": null
+    },
+    {
+     "asset": "arrow",
+     "purpose": "اتجاه",
+     "path": "WEBP_RUNTIME/arrow.webp",
+     "bytes": 47506,
+     "sha256": "47dfc535d832d55982c3d6daed3a4a8d50d83057fbd337e843c8b7f2087b592f",
+     "size": [
+      204,
+      253
+     ],
+     "alpha": true,
+     "pngSha256": "c2527ff75ce82bc00cc3d658c13a870278322badb2a29537e5d7ee1f41107749",
+     "placements": 2,
+     "pivot": null
+    },
+    {
+     "asset": "indigo_star_chart_base",
+     "purpose": "نجوم",
+     "path": "WEBP_RUNTIME/indigo_star_chart_base.webp",
+     "bytes": 108650,
+     "sha256": "7cb657fa2cdec0388573ffff5d5244bded3835294fffa95c6903e1789196b59f",
+     "size": [
+      299,
+      300
+     ],
+     "alpha": true,
+     "pngSha256": "7b523dc50ea9528365792e928a91f7404affc4e60f2cf2fb428d45407df22f57",
+     "placements": 1,
+     "pivot": null
+    },
+    {
+     "asset": "icon",
+     "purpose": "رمز المكتبة",
+     "path": "WEBP_RUNTIME/icon.webp",
+     "bytes": 70430,
+     "sha256": "f9b42b4c6d654827112dc459e4affc5bd2a0100a05b4d31815f7e0338e1062fe",
+     "size": [
+      256,
+      256
+     ],
+     "alpha": true,
+     "pngSha256": "2e77175e1182e0624b5d521d689c93d3525a8179395a8385130eff44d8505d42",
+     "placements": 1,
+     "pivot": null
+    }
+   ],
+   "screen": null,
+   "staged": true
+  },
+  {
+   "kind": "visual",
+   "shape": "single-zip",
+   "game": "pz_pcrypt",
+   "revision": "R01",
+   "order": 57,
+   "parts": {
+    "ZIP": {
+     "file": "57_pz_pcrypt.zip",
+     "bytes": 2726284,
+     "sha256": "88a113a66d04c115855c5ef36ae88a3b41ea9c93973244e7ad38c66615df3b0e"
+    }
+   },
+   "status": "VERIFIED",
+   "reason": "every present entry matches SHA256.txt; runtime WebP size/alpha match ASSET_MANIFEST",
+   "approvalField": "CENTRAL_REVIEW_REQUIRED",
+   "counts": {
+    "listed": 27,
+    "checked": 27,
+    "listedNotInArchive": 0,
+    "runtime": 6
+   },
+   "listedNotInArchive": {},
+   "runtimeBytes": 636190,
+   "files": [
+    {
+     "asset": "sand",
+     "purpose": "رمل",
+     "path": "WEBP_RUNTIME/sand.webp",
+     "bytes": 126852,
+     "sha256": "1e6849807847af30b0db78c431caf5b84c7a812be2b7644579567f57650c1fe2",
+     "size": [
+      262,
+      261
+     ],
+     "alpha": true,
+     "pngSha256": "afd8a546f10137b0f2079cb5badb8b1ae973f0fe6e38a0f291bf508d299f735d",
+     "placements": 25,
+     "pivot": null
+    },
+    {
+     "asset": "inlay",
+     "purpose": "نقش",
+     "path": "WEBP_RUNTIME/inlay.webp",
+     "bytes": 161144,
+     "sha256": "8fda8f60346aabbc633e86a879e375bbb0176bcf82c403b95a6d85ca4ea0d370",
+     "size": [
+      271,
+      265
+     ],
+     "alpha": true,
+     "pngSha256": "7d534823ea6ba8667408b6f00df83bfb2437abc22040f5ed2fd7428b70059736",
+     "placements": 1,
+     "pivot": null
+    },
+    {
+     "asset": "cross",
+     "purpose": "استبعاد",
+     "path": "WEBP_RUNTIME/cross.webp",
+     "bytes": 56642,
+     "sha256": "34fcb79836725ec29c6572ed753f2e41cc2b5aa968424a87aa191edc0e7f75a9",
+     "size": [
+      251,
+      241
+     ],
+     "alpha": true,
+     "pngSha256": "583d99c088425eb94e3dcb448301ccf83e3441ea111c36ddf5a5a0408eb6b171",
+     "placements": 1,
+     "pivot": null
+    },
+    {
+     "asset": "chisel",
+     "purpose": "إزميل",
+     "path": "WEBP_RUNTIME/chisel.webp",
+     "bytes": 36144,
+     "sha256": "c2d37ecad7833dc26283526d33847f38422a5a04b952140d6e1ad21e376554ad",
+     "size": [
+      86,
+      279
+     ],
+     "alpha": true,
+     "pngSha256": "82a447e0cd4552dd29dbdd6ad2b01832c9297dacbc8062dc7c0bc577ea34e910",
+     "placements": 1,
+     "pivot": null
+    },
+    {
+     "asset": "cap",
+     "purpose": "قمة",
+     "path": "WEBP_RUNTIME/cap.webp",
+     "bytes": 130518,
+     "sha256": "63210afb0b1e71a58a2eb02cbad88ba3f68aca5268067cded456817d626c7dea",
+     "size": [
+      281,
+      288
+     ],
+     "alpha": true,
+     "pngSha256": "a1105411243428efdfdc125449086ef952570aa97d28e64c37916c25a04963c9",
+     "placements": 10,
+     "pivot": null
+    },
+    {
+     "asset": "icon",
+     "purpose": "رمز المكتبة",
+     "path": "WEBP_RUNTIME/icon.webp",
+     "bytes": 124890,
+     "sha256": "a365f159d670d3fd19dda3246954d8333685aa01fb031eca666dca686e0e6197",
+     "size": [
+      256,
+      256
+     ],
+     "alpha": true,
+     "pngSha256": "757c2ba4b7c4c471e6aa94c2ca14f1f72185ec7e10c3dcf5aa181ee1572623e9",
+     "placements": 1,
+     "pivot": null
+    }
+   ],
+   "screen": null,
+   "staged": true
+  },
+  {
+   "kind": "visual",
+   "shape": "single-zip",
+   "game": "pz_pvalve",
+   "revision": "R01",
+   "order": 58,
+   "parts": {
+    "ZIP": {
+     "file": "58_pz_pvalve.zip",
+     "bytes": 1909654,
+     "sha256": "e2b2db5a85eee2b3cf72dc314a108ba1c0c167a899c9e2c089f4984c9d5dca39"
+    }
+   },
+   "status": "VERIFIED",
+   "reason": "every present entry matches SHA256.txt; runtime WebP size/alpha match ASSET_MANIFEST",
+   "approvalField": "CENTRAL_REVIEW_REQUIRED",
+   "counts": {
+    "listed": 25,
+    "checked": 25,
+    "listedNotInArchive": 0,
+    "runtime": 5
+   },
+   "listedNotInArchive": {},
+   "runtimeBytes": 431802,
+   "files": [
+    {
+     "asset": "glass",
+     "purpose": "خزان",
+     "path": "WEBP_RUNTIME/glass.webp",
+     "bytes": 64654,
+     "sha256": "f9f9fbca79049fe368c28f00f943d7bf79bfaebab08253f5b8650ea637881ec7",
+     "size": [
+      167,
+      286
+     ],
+     "alpha": true,
+     "pngSha256": "8a2b079af509cc526a6570891e17a6e39f4e0c077dc8b1b4f5c338cf38014be4",
+     "placements": 4,
+     "pivot": null
+    },
+    {
+     "asset": "wheel",
+     "purpose": "صمام",
+     "path": "WEBP_RUNTIME/wheel.webp",
+     "bytes": 94270,
+     "sha256": "ac87de00e6ca6cbda86fa8cee7f22b1aa50004122c0dbfadc84319db98c1b4a5",
+     "size": [
+      264,
+      264
+     ],
+     "alpha": true,
+     "pngSha256": "c5b4d05845f93cf978be2eb08f723f31bd97e7731644e4c9b7c1c805a22d4918",
+     "placements": 3,
+     "pivot": null
+    },
+    {
+     "asset": "drop",
+     "purpose": "قطرة",
+     "path": "WEBP_RUNTIME/drop.webp",
+     "bytes": 58970,
+     "sha256": "87cddccab806d6b218e35fa36616b3d7e92aea6df32ce1d74e718fa28e64ce6c",
+     "size": [
+      175,
+      266
+     ],
+     "alpha": true,
+     "pngSha256": "ad1f1f6ef453f02499390e9d6f8c4522792e68b96e91be8c1eac4846dc9be6e6",
+     "placements": 4,
+     "pivot": null
+    },
+    {
+     "asset": "cap",
+     "purpose": "قمة",
+     "path": "WEBP_RUNTIME/cap.webp",
+     "bytes": 130518,
+     "sha256": "63210afb0b1e71a58a2eb02cbad88ba3f68aca5268067cded456817d626c7dea",
+     "size": [
+      281,
+      288
+     ],
+     "alpha": true,
+     "pngSha256": "a1105411243428efdfdc125449086ef952570aa97d28e64c37916c25a04963c9",
+     "placements": 4,
+     "pivot": null
+    },
+    {
+     "asset": "icon",
+     "purpose": "رمز المكتبة",
+     "path": "WEBP_RUNTIME/icon.webp",
+     "bytes": 83390,
+     "sha256": "3d75025401f198b89def1f81d04c96562489a735c854a3cf637889538026896a",
+     "size": [
+      256,
+      256
+     ],
+     "alpha": true,
+     "pngSha256": "af283b1b491bd69a2331a14b6a9900152b9e5abcd35adef3e5bd657f3d71e6c3",
+     "placements": 1,
+     "pivot": null
+    }
+   ],
+   "screen": null,
+   "staged": true
+  },
+  {
+   "kind": "visual",
+   "shape": "single-zip",
+   "game": "pz_plast",
+   "revision": "R01",
+   "order": 59,
+   "parts": {
+    "ZIP": {
+     "file": "59_pz_plast.zip",
+     "bytes": 2835449,
+     "sha256": "877879c8832387d073f21758cdc8c911b21d18d095dc6041bb7ebb23c9ca272e"
+    }
+   },
+   "status": "VERIFIED",
+   "reason": "every present entry matches SHA256.txt; runtime WebP size/alpha match ASSET_MANIFEST",
+   "approvalField": "CENTRAL_REVIEW_REQUIRED",
+   "counts": {
+    "listed": 27,
+    "checked": 27,
+    "listedNotInArchive": 0,
+    "runtime": 6
+   },
+   "listedNotInArchive": {},
+   "runtimeBytes": 522026,
+   "files": [
+    {
+     "asset": "page",
+     "purpose": "رقعة",
+     "path": "WEBP_RUNTIME/page.webp",
+     "bytes": 98998,
+     "sha256": "697d629d309440461dcf665ea709ccec20e27532ffe0ea2427e828e84c6c5ce4",
+     "size": [
+      267,
+      255
+     ],
+     "alpha": true,
+     "pngSha256": "d7d0a65025c5a3182f66995f40f35e16edfa079377dc4c427c62292c16b666a1",
+     "placements": 6,
+     "pivot": null
+    },
+    {
+     "asset": "inlay",
+     "purpose": "نقش",
+     "path": "WEBP_RUNTIME/inlay.webp",
+     "bytes": 161144,
+     "sha256": "8fda8f60346aabbc633e86a879e375bbb0176bcf82c403b95a6d85ca4ea0d370",
+     "size": [
+      271,
+      265
+     ],
+     "alpha": true,
+     "pngSha256": "7d534823ea6ba8667408b6f00df83bfb2437abc22040f5ed2fd7428b70059736",
+     "placements": 1,
+     "pivot": null
+    },
+    {
+     "asset": "drop",
+     "purpose": "قطرة",
+     "path": "WEBP_RUNTIME/drop.webp",
+     "bytes": 58970,
+     "sha256": "87cddccab806d6b218e35fa36616b3d7e92aea6df32ce1d74e718fa28e64ce6c",
+     "size": [
+      175,
+      266
+     ],
+     "alpha": true,
+     "pngSha256": "ad1f1f6ef453f02499390e9d6f8c4522792e68b96e91be8c1eac4846dc9be6e6",
+     "placements": 1,
+     "pivot": null
+    },
+    {
+     "asset": "arrow",
+     "purpose": "اتجاه",
+     "path": "WEBP_RUNTIME/arrow.webp",
+     "bytes": 47506,
+     "sha256": "47dfc535d832d55982c3d6daed3a4a8d50d83057fbd337e843c8b7f2087b592f",
+     "size": [
+      204,
+      253
+     ],
+     "alpha": true,
+     "pngSha256": "c2527ff75ce82bc00cc3d658c13a870278322badb2a29537e5d7ee1f41107749",
+     "placements": 2,
+     "pivot": null
+    },
+    {
+     "asset": "stamp",
+     "purpose": "شمع",
+     "path": "WEBP_RUNTIME/stamp.webp",
+     "bytes": 74656,
+     "sha256": "a39d29b4f95570f155f72ac882d98dba277c2257a68cd61521d66f8a0b8f1ff8",
+     "size": [
+      231,
+      220
+     ],
+     "alpha": true,
+     "pngSha256": "e964814ddef935e7e46e99e79a609335c146db4afc73f60a5470eef84ff671e1",
+     "placements": 5,
+     "pivot": null
+    },
+    {
+     "asset": "icon",
+     "purpose": "رمز المكتبة",
+     "path": "WEBP_RUNTIME/icon.webp",
+     "bytes": 80752,
+     "sha256": "b2b483d534ac4a8c67f5045d29d46364cd6733027bcf5faf4a33623d8820106f",
+     "size": [
+      256,
+      256
+     ],
+     "alpha": true,
+     "pngSha256": "21858b597cef83b13c43fa91719c6316f6c71013e02d02732dbc0078f93cae5a",
+     "placements": 1,
+     "pivot": null
+    }
+   ],
+   "screen": null,
+   "staged": true
+  },
+  {
+   "kind": "visual",
+   "shape": "single-zip",
+   "game": "pz_pdragon",
+   "revision": "R01",
+   "order": 60,
+   "parts": {
+    "ZIP": {
+     "file": "60_pz_pdragon.zip",
+     "bytes": 2646757,
+     "sha256": "d451e61d190bb8b21dcc237b8650b3b1e52a3f49ab4f0fc616a7fcad9ccd2120"
+    }
+   },
+   "status": "VERIFIED",
+   "reason": "every present entry matches SHA256.txt; runtime WebP size/alpha match ASSET_MANIFEST",
+   "approvalField": "CENTRAL_REVIEW_REQUIRED",
+   "counts": {
+    "listed": 23,
+    "checked": 23,
+    "listedNotInArchive": 0,
+    "runtime": 4
+   },
+   "listedNotInArchive": {},
+   "runtimeBytes": 449728,
+   "files": [
+    {
+     "asset": "dragon",
+     "purpose": "تنين",
+     "path": "WEBP_RUNTIME/dragon.webp",
+     "bytes": 122424,
+     "sha256": "1166d2f57eb4254b1bc5a44b3bce2fa65cad1a931993c3196c60332a0dd8e2ed",
+     "size": [
+      257,
+      295
+     ],
+     "alpha": true,
+     "pngSha256": "adfeb4541e2a601d39089730904ab50c4401550631596373fbe03861d16c3553",
+     "placements": 1,
+     "pivot": null
+    },
+    {
+     "asset": "jewel",
+     "purpose": "جوهرة",
+     "path": "WEBP_RUNTIME/jewel.webp",
+     "bytes": 103642,
+     "sha256": "b2684c44b2d94fe128586a87cc3170b56b157fe1b226ec647ebd213e6ad585db",
+     "size": [
+      253,
+      300
+     ],
+     "alpha": true,
+     "pngSha256": "6a9b87fb80c96aa2a3e956912338881beb5cd557ad1b867f82ae5a0ea81a385f",
+     "placements": 9,
+     "pivot": null
+    },
+    {
+     "asset": "cap",
+     "purpose": "قمة",
+     "path": "WEBP_RUNTIME/cap.webp",
+     "bytes": 130518,
+     "sha256": "63210afb0b1e71a58a2eb02cbad88ba3f68aca5268067cded456817d626c7dea",
+     "size": [
+      281,
+      288
+     ],
+     "alpha": true,
+     "pngSha256": "a1105411243428efdfdc125449086ef952570aa97d28e64c37916c25a04963c9",
+     "placements": 7,
+     "pivot": null
+    },
+    {
+     "asset": "icon",
+     "purpose": "رمز المكتبة",
+     "path": "WEBP_RUNTIME/icon.webp",
+     "bytes": 93144,
+     "sha256": "54f2150423a6f718203e9eff20be12e384d0d6033bd9025de5984255ec8f0f1e",
+     "size": [
+      256,
+      256
+     ],
+     "alpha": true,
+     "pngSha256": "522ed1a36c636d8141a7d14da51a9d1c655cf9a7ae86da8c912bdeadde651740",
+     "placements": 1,
+     "pivot": null
+    }
+   ],
+   "screen": null,
+   "staged": true
+  },
+  {
+   "kind": "visual",
+   "shape": "single-zip",
+   "game": "pz_phall",
+   "revision": "R01",
+   "order": 61,
+   "parts": {
+    "ZIP": {
+     "file": "61_pz_phall.zip",
+     "bytes": 1506329,
+     "sha256": "f5963bd1770eb7a844aa043f0d51aa3b2b2c3d3aa3b82ec82e97ff1e09d368a0"
+    }
+   },
+   "status": "VERIFIED",
+   "reason": "every present entry matches SHA256.txt; runtime WebP size/alpha match ASSET_MANIFEST",
+   "approvalField": "CENTRAL_REVIEW_REQUIRED",
+   "counts": {
+    "listed": 23,
+    "checked": 23,
+    "listedNotInArchive": 0,
+    "runtime": 4
+   },
+   "listedNotInArchive": {},
+   "runtimeBytes": 314396,
+   "files": [
+    {
+     "asset": "throne",
+     "purpose": "عرش",
+     "path": "WEBP_RUNTIME/throne.webp",
+     "bytes": 102176,
+     "sha256": "981c1bcd94c650a9d475a37e403752ec670776b8a73b0f57ed04ae06aad335dc",
+     "size": [
+      214,
+      303
+     ],
+     "alpha": true,
+     "pngSha256": "c3f534a18dcf3cae1a81ecb2b1604346eb0cc1936ff1b9beb589f5af4ab71b7b",
+     "placements": 7,
+     "pivot": null
+    },
+    {
+     "asset": "dial",
+     "purpose": "قرص",
+     "path": "WEBP_RUNTIME/dial.webp",
+     "bytes": 123546,
+     "sha256": "9ac838256961e18c7ee7eae9e40c7e69b138ceb24c7ac30ae50037bf0927d8f5",
+     "size": [
+      299,
+      300
+     ],
+     "alpha": true,
+     "pngSha256": "273da598658635d65799b81ea2bb5514983078d24b509466c33cbafc780d4c0b",
+     "placements": 4,
+     "pivot": null
+    },
+    {
+     "asset": "loop",
+     "purpose": "حلقة",
+     "path": "WEBP_RUNTIME/loop.webp",
+     "bytes": 19494,
+     "sha256": "a2bcffbe1baee1a085ac9b299dab181516756e4e39114f2d8a83bf136d79a645",
+     "size": [
+      128,
+      164
+     ],
+     "alpha": true,
+     "pngSha256": "386e08778e7b7859c71a58618898cb4eb15b2644805c2a355b370df78ba4b42f",
+     "placements": 4,
+     "pivot": null
+    },
+    {
+     "asset": "icon",
+     "purpose": "رمز المكتبة",
+     "path": "WEBP_RUNTIME/icon.webp",
+     "bytes": 69180,
+     "sha256": "7d5cbd4aa6af4b29368adde8c56eba0eda87455e911d5410e9aab83aaa54e8a5",
+     "size": [
+      256,
+      256
+     ],
+     "alpha": true,
+     "pngSha256": "98dbf33999cb3a1a67ca0842f41005e0ee9f4e578204d22967f562ed1023c5cf",
+     "placements": 1,
+     "pivot": null
+    }
+   ],
+   "screen": null,
+   "staged": true
+  },
+  {
+   "kind": "visual",
+   "shape": "single-zip",
+   "game": "pz_pheart",
+   "revision": "R01",
+   "order": 62,
+   "parts": {
+    "ZIP": {
+     "file": "62_pz_pheart.zip",
+     "bytes": 1785221,
+     "sha256": "a6d0a182882db2f90857f655f365f450b3c59ee05b3f8fb2b5113b486a355770"
+    }
+   },
+   "status": "VERIFIED",
+   "reason": "every present entry matches SHA256.txt; runtime WebP size/alpha match ASSET_MANIFEST",
+   "approvalField": "CENTRAL_REVIEW_REQUIRED",
+   "counts": {
+    "listed": 34,
+    "checked": 34,
+    "listedNotInArchive": 0,
+    "runtime": 8
+   },
+   "listedNotInArchive": {},
+   "runtimeBytes": 320652,
+   "files": [
+    {
+     "asset": "key",
+     "purpose": "مفتاح",
+     "path": "WEBP_RUNTIME/key.webp",
+     "bytes": 33494,
+     "sha256": "8153dbcfaa9de19db3cc6082f01f4d075139856d2fcbd1a1ad107a421183721f",
+     "size": [
+      257,
+      113
+     ],
+     "alpha": true,
+     "pngSha256": "d4c777accccfd692d9da980cbbf715b417e866ffd2eb0f10c0752b4aa8fb17ef",
+     "placements": 1,
+     "pivot": null
+    },
+    {
+     "asset": "gear",
+     "purpose": "ترس",
+     "path": "WEBP_RUNTIME/gear.webp",
+     "bytes": 65088,
+     "sha256": "ba02229b601b637093a2f3937ecc963ffc1493fb2c485c4992f2c1d67e1f1078",
+     "size": [
+      230,
+      226
+     ],
+     "alpha": true,
+     "pngSha256": "020de38f99a7383ad2297d78ed55754925788494e2b22c5adb0977d7b6163652",
+     "placements": 1,
+     "pivot": null
+    },
+    {
+     "asset": "stamp",
+     "purpose": "شمع",
+     "path": "WEBP_RUNTIME/stamp.webp",
+     "bytes": 74656,
+     "sha256": "a39d29b4f95570f155f72ac882d98dba277c2257a68cd61521d66f8a0b8f1ff8",
+     "size": [
+      231,
+      220
+     ],
+     "alpha": true,
+     "pngSha256": "e964814ddef935e7e46e99e79a609335c146db4afc73f60a5470eef84ff671e1",
+     "placements": 1,
+     "pivot": null
+    },
+    {
+     "asset": "crown",
+     "purpose": "تاج",
+     "path": "WEBP_RUNTIME/crown.webp",
+     "bytes": 46284,
+     "sha256": "367b40f768e267370ed9d227c13d4d671879ddcd0fd3a377661ac0024322c6ff",
+     "size": [
+      258,
+      147
+     ],
+     "alpha": true,
+     "pngSha256": "1fb4cf4f6864a40a4ab22b7c994fd3b459c2c0408dcac3d3d5ef6b4144097f31",
+     "placements": 1,
+     "pivot": null
+    },
+    {
+     "asset": "beam",
+     "purpose": "عارضة",
+     "path": "WEBP_RUNTIME/beam.webp",
+     "bytes": 11198,
+     "sha256": "db80db19b08b658554d83377e1d68b1b259f1d4cdb9256369cae5e481a6c7cc4",
+     "size": [
+      255,
+      38
+     ],
+     "alpha": true,
+     "pngSha256": "27a7f6e477a51efec0561a0f4f9533da1060d4f9daadec72140a70e4432f3f90",
+     "placements": 1,
+     "pivot": null
+    },
+    {
+     "asset": "pivot",
+     "purpose": "مرتكز",
+     "path": "WEBP_RUNTIME/pivot.webp",
+     "bytes": 28078,
+     "sha256": "4b76571550ffd91e2c4dafb75b483bcdc7de89f77f8fbc6f66d0eca66e1f1f7d",
+     "size": [
+      163,
+      149
+     ],
+     "alpha": true,
+     "pngSha256": "45e568df248ea2741946700b247d21f995a95422c1779c33ab019d60afb9384e",
+     "placements": 1,
+     "pivot": null
+    },
+    {
+     "asset": "loop",
+     "purpose": "حلقة",
+     "path": "WEBP_RUNTIME/loop.webp",
+     "bytes": 19494,
+     "sha256": "a2bcffbe1baee1a085ac9b299dab181516756e4e39114f2d8a83bf136d79a645",
+     "size": [
+      128,
+      164
+     ],
+     "alpha": true,
+     "pngSha256": "386e08778e7b7859c71a58618898cb4eb15b2644805c2a355b370df78ba4b42f",
+     "placements": 6,
+     "pivot": null
+    },
+    {
+     "asset": "icon",
+     "purpose": "رمز المكتبة",
+     "path": "WEBP_RUNTIME/icon.webp",
+     "bytes": 42360,
+     "sha256": "b53ed394dd14d34c6ee7dbccfd2ec6062ef53805b7e3ef80c9d16d2504119e91",
+     "size": [
+      256,
+      256
+     ],
+     "alpha": true,
+     "pngSha256": "35927c9322bfd324c23436ebd53322f15073f06618e46de131be98b6439f6f2a",
+     "placements": 1,
+     "pivot": null
+    }
+   ],
+   "screen": null,
+   "staged": true
+  },
+  {
+   "kind": "visual",
+   "shape": "single-zip",
+   "game": "pz_aroot",
+   "revision": "R01",
+   "order": 63,
+   "parts": {
+    "ZIP": {
+     "file": "63_pz_aroot.zip",
+     "bytes": 2887428,
+     "sha256": "1db1bf452a2cf2dbff2ea605e925cb266ee0d494d84f24c2ab19c216ed905699"
+    }
+   },
+   "status": "VERIFIED",
+   "reason": "every present entry matches SHA256.txt; runtime WebP size/alpha match ASSET_MANIFEST",
+   "approvalField": "CENTRAL_REVIEW_REQUIRED",
+   "counts": {
+    "listed": 29,
+    "checked": 29,
+    "listedNotInArchive": 0,
+    "runtime": 7
+   },
+   "listedNotInArchive": {},
+   "runtimeBytes": 682046,
+   "files": [
+    {
+     "asset": "arrow",
+     "purpose": "اتجاه",
+     "path": "WEBP_RUNTIME/arrow.webp",
+     "bytes": 47506,
+     "sha256": "47dfc535d832d55982c3d6daed3a4a8d50d83057fbd337e843c8b7f2087b592f",
+     "size": [
+      204,
+      253
+     ],
+     "alpha": true,
+     "pngSha256": "c2527ff75ce82bc00cc3d658c13a870278322badb2a29537e5d7ee1f41107749",
+     "placements": 4,
+     "pivot": null
+    },
+    {
+     "asset": "raft",
+     "purpose": "طوف",
+     "path": "WEBP_RUNTIME/raft.webp",
+     "bytes": 113768,
+     "sha256": "aae9ddd370555dc9cb0e67699e303fe3330096c2be2d0656935b043da3b8646e",
+     "size": [
+      273,
+      261
+     ],
+     "alpha": true,
+     "pngSha256": "d8ac53baa1e36a57b505c3ad55bd39ff93963c0c9fc3c1bc4c3f51c5b5a222c3",
+     "placements": 13,
+     "pivot": null
+    },
+    {
+     "asset": "traveler",
+     "purpose": "مسافر",
+     "path": "WEBP_RUNTIME/traveler.webp",
+     "bytes": 63858,
+     "sha256": "179fe4ddfd3dc2e4166bb3980beb61d90b087cf29cf7a144c7e27995f333b2d6",
+     "size": [
+      149,
+      292
+     ],
+     "alpha": true,
+     "pngSha256": "a540e8e0c93eaf57a698a075d7e1f6b88de22d5cb8823a0bf2d1fd82bdaf1fee",
+     "placements": 1,
+     "pivot": null
+    },
+    {
+     "asset": "water",
+     "purpose": "ماء",
+     "path": "WEBP_RUNTIME/water.webp",
+     "bytes": 143022,
+     "sha256": "a71a00378f424aa23e5fb5a933d716ac6f12adc9bdcb4c6d574168840b6e32fb",
+     "size": [
+      271,
+      270
+     ],
+     "alpha": true,
+     "pngSha256": "6d67ffa49a7c168671dca5c40f4ba4c0329536fdb0d51594375925a2a3f22bb4",
+     "placements": 24,
+     "pivot": null
+    },
+    {
+     "asset": "field",
+     "purpose": "مرعى",
+     "path": "WEBP_RUNTIME/field.webp",
+     "bytes": 166060,
+     "sha256": "0495cc43308c532d0c16f6a53ca00460d868d7215b342434e52aeb8349761af4",
+     "size": [
+      285,
+      281
+     ],
+     "alpha": true,
+     "pngSha256": "30a29cc98b730350aee36e4f206650bc445e03914096e57fb2a39d6a968906a5",
+     "placements": 12,
+     "pivot": null
+    },
+    {
+     "asset": "golden_star_burst",
+     "purpose": "تطابق",
+     "path": "WEBP_RUNTIME/golden_star_burst.webp",
+     "bytes": 56458,
+     "sha256": "8446fb6f04600f3926f6eca5443af22b459c81acce34377dc29b728b151ec723",
+     "size": [
+      314,
+      339
+     ],
+     "alpha": true,
+     "pngSha256": "855d48ed61c59d2f164c5cbd01b255ef8530b7f84c26d3d87b9e670098191969",
+     "placements": 1,
+     "pivot": null
+    },
+    {
+     "asset": "icon",
+     "purpose": "رمز المكتبة",
+     "path": "WEBP_RUNTIME/icon.webp",
+     "bytes": 91374,
+     "sha256": "d25bfb89c4676a64e1a97107318a8cd446ba25b7240a6f010117288f7ad38d4b",
+     "size": [
+      256,
+      256
+     ],
+     "alpha": true,
+     "pngSha256": "190a4c804a06f32833d840e3d2d299ff90e6a8100f28e4efc88d77b326c9eae3",
+     "placements": 1,
+     "pivot": null
+    }
+   ],
+   "screen": null,
+   "staged": true
+  },
+  {
+   "kind": "visual",
+   "shape": "single-zip",
+   "game": "pz_aring",
+   "revision": "R01",
+   "order": 64,
+   "parts": {
+    "ZIP": {
+     "file": "64_pz_aring.zip",
+     "bytes": 2025365,
+     "sha256": "894846984845a8c41bd964d562775b9edd2a1153f4fe839487973c5c2a808dc1"
+    }
+   },
+   "status": "VERIFIED",
+   "reason": "every present entry matches SHA256.txt; runtime WebP size/alpha match ASSET_MANIFEST",
+   "approvalField": "CENTRAL_REVIEW_REQUIRED",
+   "counts": {
+    "listed": 23,
+    "checked": 23,
+    "listedNotInArchive": 0,
+    "runtime": 4
+   },
+   "listedNotInArchive": {},
+   "runtimeBytes": 312754,
+   "files": [
+    {
+     "asset": "arrow",
+     "purpose": "اتجاه",
+     "path": "WEBP_RUNTIME/arrow.webp",
+     "bytes": 47506,
+     "sha256": "47dfc535d832d55982c3d6daed3a4a8d50d83057fbd337e843c8b7f2087b592f",
+     "size": [
+      204,
+      253
+     ],
+     "alpha": true,
+     "pngSha256": "c2527ff75ce82bc00cc3d658c13a870278322badb2a29537e5d7ee1f41107749",
+     "placements": 4,
+     "pivot": null
+    },
+    {
+     "asset": "trunk",
+     "purpose": "جذع",
+     "path": "WEBP_RUNTIME/trunk.webp",
+     "bytes": 127734,
+     "sha256": "e4c63fe2d1a4a626a62358a97eb6728ffab32669582b485cc28630413fa80840",
+     "size": [
+      279,
+      270
+     ],
+     "alpha": true,
+     "pngSha256": "b5da5031a3e00f946250d90298248e1c9fad3dddf72274884fc38d04a08ef925",
+     "placements": 2,
+     "pivot": null
+    },
+    {
+     "asset": "plank",
+     "purpose": "خشبة",
+     "path": "WEBP_RUNTIME/plank.webp",
+     "bytes": 41326,
+     "sha256": "642542c2bd6a5a620bf6800d23ee37b7743a49f22e46f15ac28e92a5ca4f7533",
+     "size": [
+      261,
+      88
+     ],
+     "alpha": true,
+     "pngSha256": "281c9b9912b71bf37529bccdc0364db57d9ce78bc4c59a4adf21a50414466719",
+     "placements": 5,
+     "pivot": null
+    },
+    {
+     "asset": "icon",
+     "purpose": "رمز المكتبة",
+     "path": "WEBP_RUNTIME/icon.webp",
+     "bytes": 96188,
+     "sha256": "72894abccf245e9b5990488e551fb7dfcb87a6e1bb06ac133b0e4b75a70ccac3",
+     "size": [
+      256,
+      256
+     ],
+     "alpha": true,
+     "pngSha256": "e4f8baac2b1fd6cd3c2fb30ce808114c7ebd086705bb4e0aae22b0a6d352f341",
+     "placements": 1,
+     "pivot": null
+    }
+   ],
+   "screen": null,
+   "staged": true
+  },
+  {
+   "kind": "visual",
+   "shape": "single-zip",
+   "game": "pz_ashade",
+   "revision": "R01",
+   "order": 65,
+   "parts": {
+    "ZIP": {
+     "file": "65_pz_ashade.zip",
+     "bytes": 1791690,
+     "sha256": "84ad71ca4a6a6a7829dddc88a703be2f9512a723d6d522dd231267f02b85face"
+    }
+   },
+   "status": "VERIFIED",
+   "reason": "every present entry matches SHA256.txt; runtime WebP size/alpha match ASSET_MANIFEST",
+   "approvalField": "CENTRAL_REVIEW_REQUIRED",
+   "counts": {
+    "listed": 25,
+    "checked": 25,
+    "listedNotInArchive": 0,
+    "runtime": 5
+   },
+   "listedNotInArchive": {},
+   "runtimeBytes": 320782,
+   "files": [
+    {
+     "asset": "sand",
+     "purpose": "رمل",
+     "path": "WEBP_RUNTIME/sand.webp",
+     "bytes": 126852,
+     "sha256": "1e6849807847af30b0db78c431caf5b84c7a812be2b7644579567f57650c1fe2",
+     "size": [
+      262,
+      261
+     ],
+     "alpha": true,
+     "pngSha256": "afd8a546f10137b0f2079cb5badb8b1ae973f0fe6e38a0f291bf508d299f735d",
+     "placements": 25,
+     "pivot": null
+    },
+    {
+     "asset": "column",
+     "purpose": "عمود",
+     "path": "WEBP_RUNTIME/column.webp",
+     "bytes": 49940,
+     "sha256": "f77494b8f9e24d61cb1613dfe614f32002cd16ea31f13157aed3e79271e9f7ed",
+     "size": [
+      129,
+      277
+     ],
+     "alpha": true,
+     "pngSha256": "3bf151d517cbbe65fefc7d2a9d5ac518263e0a6decd703d966df0f12e506a30d",
+     "placements": 2,
+     "pivot": null
+    },
+    {
+     "asset": "sun",
+     "purpose": "شمس",
+     "path": "WEBP_RUNTIME/sun.webp",
+     "bytes": 58252,
+     "sha256": "9dac2e3234c11d6e398fd062f89e19dc399c161f2ea293c379f181db005f58be",
+     "size": [
+      245,
+      236
+     ],
+     "alpha": true,
+     "pngSha256": "179a0a068c555f83500ea0006c65f7ed2889511dd22d5c404f94491d0a522590",
+     "placements": 2,
+     "pivot": null
+    },
+    {
+     "asset": "pick",
+     "purpose": "معول",
+     "path": "WEBP_RUNTIME/pick.webp",
+     "bytes": 23982,
+     "sha256": "ba7b1bc857d2c1f348bd48e5461689738ed52006a6355dc713c517ab76f69696",
+     "size": [
+      240,
+      233
+     ],
+     "alpha": true,
+     "pngSha256": "3e3f5069b8793c82bf88c373c66242eeb0566fe7a487048ad07647c8afffa989",
+     "placements": 1,
+     "pivot": null
+    },
+    {
+     "asset": "icon",
+     "purpose": "رمز المكتبة",
+     "path": "WEBP_RUNTIME/icon.webp",
+     "bytes": 61756,
+     "sha256": "6133e139edf8d9455feb5b4fa7d077bfc1698cb90e4c6afe12beabf7196481bd",
+     "size": [
+      256,
+      256
+     ],
+     "alpha": true,
+     "pngSha256": "6194233b31e5c28095cc78e828af9c00019e4ff6184734a551ad6fa3273d8d3d",
+     "placements": 1,
+     "pivot": null
+    }
+   ],
+   "screen": null,
+   "staged": true
+  },
+  {
+   "kind": "visual",
+   "shape": "single-zip",
+   "game": "pz_aswarm",
+   "revision": "R01",
+   "order": 66,
+   "parts": {
+    "ZIP": {
+     "file": "66_pz_aswarm.zip",
+     "bytes": 2925668,
+     "sha256": "8815baaf7e07f350ea8bed7b11e6f7e70f2f5caabee1e3041c2b948151ea4fa9"
+    }
+   },
+   "status": "VERIFIED",
+   "reason": "every present entry matches SHA256.txt; runtime WebP size/alpha match ASSET_MANIFEST",
+   "approvalField": "CENTRAL_REVIEW_REQUIRED",
+   "counts": {
+    "listed": 27,
+    "checked": 27,
+    "listedNotInArchive": 0,
+    "runtime": 6
+   },
+   "listedNotInArchive": {},
+   "runtimeBytes": 561028,
+   "files": [
+    {
+     "asset": "sand",
+     "purpose": "رمل",
+     "path": "WEBP_RUNTIME/sand.webp",
+     "bytes": 126852,
+     "sha256": "1e6849807847af30b0db78c431caf5b84c7a812be2b7644579567f57650c1fe2",
+     "size": [
+      262,
+      261
+     ],
+     "alpha": true,
+     "pngSha256": "afd8a546f10137b0f2079cb5badb8b1ae973f0fe6e38a0f291bf508d299f735d",
+     "placements": 16,
+     "pivot": null
+    },
+    {
+     "asset": "moth",
+     "purpose": "سرب",
+     "path": "WEBP_RUNTIME/moth.webp",
+     "bytes": 66346,
+     "sha256": "802eaaec910adc2e7e3382c6c81a36d84c52b15d66ad997521340cedf0544815",
+     "size": [
+      300,
+      269
+     ],
+     "alpha": true,
+     "pngSha256": "ffd1c56741d0451fa2a312e45acbf8c58576d1ffb33467f7b9f1710bbb339d1c",
+     "placements": 1,
+     "pivot": null
+    },
+    {
+     "asset": "fossil",
+     "purpose": "أحفورة",
+     "path": "WEBP_RUNTIME/fossil.webp",
+     "bytes": 131328,
+     "sha256": "d4e733255984feef86b1ae02ac1ce4791a9f034546958c0b7472352241b7d8b5",
+     "size": [
+      283,
+      283
+     ],
+     "alpha": true,
+     "pngSha256": "49bdaa97e5a28d7293a23f8aba9c8685b5a0dc31d214c811b77bcf806f3ca3b8",
+     "placements": 6,
+     "pivot": null
+    },
+    {
+     "asset": "flag",
+     "purpose": "راية",
+     "path": "WEBP_RUNTIME/flag.webp",
+     "bytes": 57038,
+     "sha256": "49747d05e19d5a1164f7451028a27655807a885e23cd6d8d94def7d0b7e14fa1",
+     "size": [
+      289,
+      290
+     ],
+     "alpha": true,
+     "pngSha256": "967d99382b93162117ca72a7f0e857267905782886b8acca759e687e3cd6d7aa",
+     "placements": 2,
+     "pivot": null
+    },
+    {
+     "asset": "cap",
+     "purpose": "قمة",
+     "path": "WEBP_RUNTIME/cap.webp",
+     "bytes": 130518,
+     "sha256": "63210afb0b1e71a58a2eb02cbad88ba3f68aca5268067cded456817d626c7dea",
+     "size": [
+      281,
+      288
+     ],
+     "alpha": true,
+     "pngSha256": "a1105411243428efdfdc125449086ef952570aa97d28e64c37916c25a04963c9",
+     "placements": 8,
+     "pivot": null
+    },
+    {
+     "asset": "icon",
+     "purpose": "رمز المكتبة",
+     "path": "WEBP_RUNTIME/icon.webp",
+     "bytes": 48946,
+     "sha256": "a9fb2d857afd5960c6e37e2ec9b1e19e4e61aa60a46e13954f09a2fc26ed58a4",
+     "size": [
+      256,
+      256
+     ],
+     "alpha": true,
+     "pngSha256": "9e1a6cf06ec5531a54b6285401f3e2244ac04b076460655b2132eef34337c8a5",
+     "placements": 1,
+     "pivot": null
+    }
+   ],
+   "screen": null,
+   "staged": true
+  },
+  {
+   "kind": "visual",
+   "shape": "single-zip",
+   "game": "pz_aecho",
+   "revision": "R01",
+   "order": 67,
+   "parts": {
+    "ZIP": {
+     "file": "67_pz_aecho.zip",
+     "bytes": 2614108,
+     "sha256": "8d0b6b43aae6d0a7565b4bf699fae1f42083180882210adf4ee2eb93515b9364"
+    }
+   },
+   "status": "VERIFIED",
+   "reason": "every present entry matches SHA256.txt; runtime WebP size/alpha match ASSET_MANIFEST",
+   "approvalField": "CENTRAL_REVIEW_REQUIRED",
+   "counts": {
+    "listed": 25,
+    "checked": 25,
+    "listedNotInArchive": 0,
+    "runtime": 5
+   },
+   "listedNotInArchive": {},
+   "runtimeBytes": 470426,
+   "files": [
+    {
+     "asset": "sand",
+     "purpose": "رمل",
+     "path": "WEBP_RUNTIME/sand.webp",
+     "bytes": 126852,
+     "sha256": "1e6849807847af30b0db78c431caf5b84c7a812be2b7644579567f57650c1fe2",
+     "size": [
+      262,
+      261
+     ],
+     "alpha": true,
+     "pngSha256": "afd8a546f10137b0f2079cb5badb8b1ae973f0fe6e38a0f291bf508d299f735d",
+     "placements": 25,
+     "pivot": null
+    },
+    {
+     "asset": "dial",
+     "purpose": "قرص",
+     "path": "WEBP_RUNTIME/dial.webp",
+     "bytes": 123546,
+     "sha256": "9ac838256961e18c7ee7eae9e40c7e69b138ceb24c7ac30ae50037bf0927d8f5",
+     "size": [
+      299,
+      300
+     ],
+     "alpha": true,
+     "pngSha256": "273da598658635d65799b81ea2bb5514983078d24b509466c33cbafc780d4c0b",
+     "placements": 2,
+     "pivot": null
+    },
+    {
+     "asset": "horn",
+     "purpose": "بوق",
+     "path": "WEBP_RUNTIME/horn.webp",
+     "bytes": 60090,
+     "sha256": "4d0de95d4c7fcd0231a6070500737885b2b7295d1da79720c0efab54fc6ea56e",
+     "size": [
+      288,
+      262
+     ],
+     "alpha": true,
+     "pngSha256": "3a5747abb37bdf534caccfd6499ed5ce58ed1b03e89a3d64a11167946c079db2",
+     "placements": 2,
+     "pivot": null
+    },
+    {
+     "asset": "rock",
+     "purpose": "صخرة",
+     "path": "WEBP_RUNTIME/rock.webp",
+     "bytes": 114030,
+     "sha256": "229203603069030234859585236c81af6cfe295e01d08ed1011fe8188e48c707",
+     "size": [
+      286,
+      258
+     ],
+     "alpha": true,
+     "pngSha256": "60f313e94f272937067035faa0fc5f88e2a666eb0d8e4da3e11895dfcdb45793",
+     "placements": 3,
+     "pivot": null
+    },
+    {
+     "asset": "icon",
+     "purpose": "رمز المكتبة",
+     "path": "WEBP_RUNTIME/icon.webp",
+     "bytes": 45908,
+     "sha256": "9146cbee13d08726eb447e68ff1e8e8026a2217cb7ade37686f605d0ffe979bd",
+     "size": [
+      256,
+      256
+     ],
+     "alpha": true,
+     "pngSha256": "455c5a47e71a73073c088e6e1a2d9279bfcfd2372229d46e18b8f46ee2082b40",
+     "placements": 1,
+     "pivot": null
+    }
+   ],
+   "screen": null,
+   "staged": true
+  },
+  {
+   "kind": "visual",
+   "shape": "single-zip",
+   "game": "pz_avsong",
+   "revision": "R01",
+   "order": 68,
+   "parts": {
+    "ZIP": {
+     "file": "68_pz_avsong.zip",
+     "bytes": 1234078,
+     "sha256": "325692c802c7170c5a6b536a0241ae840fa4781354fed22df759c8be68e7bca6"
+    }
+   },
+   "status": "VERIFIED",
+   "reason": "every present entry matches SHA256.txt; runtime WebP size/alpha match ASSET_MANIFEST",
+   "approvalField": "CENTRAL_REVIEW_REQUIRED",
+   "counts": {
+    "listed": 20,
+    "checked": 20,
+    "listedNotInArchive": 0,
+    "runtime": 3
+   },
+   "listedNotInArchive": {},
+   "runtimeBytes": 240106,
+   "files": [
+    {
+     "asset": "cap",
+     "purpose": "قمة",
+     "path": "WEBP_RUNTIME/cap.webp",
+     "bytes": 130518,
+     "sha256": "63210afb0b1e71a58a2eb02cbad88ba3f68aca5268067cded456817d626c7dea",
+     "size": [
+      281,
+      288
+     ],
+     "alpha": true,
+     "pngSha256": "a1105411243428efdfdc125449086ef952570aa97d28e64c37916c25a04963c9",
+     "placements": 28,
+     "pivot": null
+    },
+    {
+     "asset": "keycap",
+     "purpose": "مفتاح",
+     "path": "WEBP_RUNTIME/keycap.webp",
+     "bytes": 63564,
+     "sha256": "95afad844264dd8b695244fa9719c7c7117255264b01d462616bd2c692601b49",
+     "size": [
+      111,
+      283
+     ],
+     "alpha": true,
+     "pngSha256": "6f2b1c7446ee29a4678300386f16bc6a8c3cf59d659c34f82d146dd525914d41",
+     "placements": 10,
+     "pivot": null
+    },
+    {
+     "asset": "icon",
+     "purpose": "رمز المكتبة",
+     "path": "WEBP_RUNTIME/icon.webp",
+     "bytes": 46024,
+     "sha256": "c01435a1b3ffcb8107b5e1720452b7f40ff6aa7462e7160b57fa4ec653464910",
+     "size": [
+      256,
+      256
+     ],
+     "alpha": true,
+     "pngSha256": "4d7fc6aeaa96ce06a9878d4ea32e7fadd97ee2351f3edcb03529cb9a965585a0",
+     "placements": 1,
+     "pivot": null
+    }
+   ],
+   "screen": null,
+   "staged": true
+  },
+  {
+   "kind": "visual",
+   "shape": "single-zip",
+   "game": "pz_agiant",
+   "revision": "R01",
+   "order": 69,
+   "parts": {
+    "ZIP": {
+     "file": "69_pz_agiant.zip",
+     "bytes": 3196931,
+     "sha256": "b5b0ef76bbf13a7b00c66994b705fffb051d4cfc0332af2af7f40aaa65e7d342"
+    }
+   },
+   "status": "VERIFIED",
+   "reason": "every present entry matches SHA256.txt; runtime WebP size/alpha match ASSET_MANIFEST",
+   "approvalField": "CENTRAL_REVIEW_REQUIRED",
+   "counts": {
+    "listed": 25,
+    "checked": 25,
+    "listedNotInArchive": 0,
+    "runtime": 5
+   },
+   "listedNotInArchive": {},
+   "runtimeBytes": 676696,
+   "files": [
+    {
+     "asset": "track",
+     "purpose": "أثر",
+     "path": "WEBP_RUNTIME/track.webp",
+     "bytes": 131320,
+     "sha256": "ef7368cae698f72a7ea65b2fb3a6dae73dc4c880fe73aa83d2ad1a83324429b6",
+     "size": [
+      273,
+      284
+     ],
+     "alpha": true,
+     "pngSha256": "09f8530f1e122c24568e9d248d46a15d212fb7f11e5cf55e4320e02459685ce6",
+     "placements": 3,
+     "pivot": null
+    },
+    {
+     "asset": "cap",
+     "purpose": "قمة",
+     "path": "WEBP_RUNTIME/cap.webp",
+     "bytes": 130518,
+     "sha256": "63210afb0b1e71a58a2eb02cbad88ba3f68aca5268067cded456817d626c7dea",
+     "size": [
+      281,
+      288
+     ],
+     "alpha": true,
+     "pngSha256": "a1105411243428efdfdc125449086ef952570aa97d28e64c37916c25a04963c9",
+     "placements": 3,
+     "pivot": null
+    },
+    {
+     "asset": "field",
+     "purpose": "مرعى",
+     "path": "WEBP_RUNTIME/field.webp",
+     "bytes": 166060,
+     "sha256": "0495cc43308c532d0c16f6a53ca00460d868d7215b342434e52aeb8349761af4",
+     "size": [
+      285,
+      281
+     ],
+     "alpha": true,
+     "pngSha256": "30a29cc98b730350aee36e4f206650bc445e03914096e57fb2a39d6a968906a5",
+     "placements": 36,
+     "pivot": null
+    },
+    {
+     "asset": "pool",
+     "purpose": "بركة",
+     "path": "WEBP_RUNTIME/pool.webp",
+     "bytes": 150880,
+     "sha256": "a30bceb23729aeb87af5df2391a85aeefcccc95d2dfb7c8b3b3f33c03a4c9cf2",
+     "size": [
+      318,
+      275
+     ],
+     "alpha": true,
+     "pngSha256": "191265846db9875a43265ddcc507f361f404a86f8599a31efd6a0bab943139be",
+     "placements": 1,
+     "pivot": null
+    },
+    {
+     "asset": "icon",
+     "purpose": "رمز المكتبة",
+     "path": "WEBP_RUNTIME/icon.webp",
+     "bytes": 97918,
+     "sha256": "c4be2ceade75b4e2b0dff88a6247a22dbce4d9bf12a20d7039659783338b9b26",
+     "size": [
+      256,
+      256
+     ],
+     "alpha": true,
+     "pngSha256": "4a506b8907cab8b5322331041c28fed7ebe45a43a678231486787a226397a34d",
+     "placements": 1,
+     "pivot": null
+    }
+   ],
+   "screen": null,
+   "staged": true
+  },
+  {
+   "kind": "visual",
+   "shape": "single-zip",
+   "game": "pz_aherd",
+   "revision": "R01",
+   "order": 70,
+   "parts": {
+    "ZIP": {
+     "file": "70_pz_aherd.zip",
+     "bytes": 2951518,
+     "sha256": "266b8f14776c3003f8fdc09e22648ff435cdc64503b1b9bd67339cb5ea9ad282"
+    }
+   },
+   "status": "VERIFIED",
+   "reason": "every present entry matches SHA256.txt; runtime WebP size/alpha match ASSET_MANIFEST",
+   "approvalField": "CENTRAL_REVIEW_REQUIRED",
+   "counts": {
+    "listed": 30,
+    "checked": 30,
+    "listedNotInArchive": 0,
+    "runtime": 7
+   },
+   "listedNotInArchive": {},
+   "runtimeBytes": 614006,
+   "files": [
+    {
+     "asset": "arrow",
+     "purpose": "اتجاه",
+     "path": "WEBP_RUNTIME/arrow.webp",
+     "bytes": 47506,
+     "sha256": "47dfc535d832d55982c3d6daed3a4a8d50d83057fbd337e843c8b7f2087b592f",
+     "size": [
+      204,
+      253
+     ],
+     "alpha": true,
+     "pngSha256": "c2527ff75ce82bc00cc3d658c13a870278322badb2a29537e5d7ee1f41107749",
+     "placements": 4,
+     "pivot": null
+    },
+    {
+     "asset": "traveler",
+     "purpose": "مسافر",
+     "path": "WEBP_RUNTIME/traveler.webp",
+     "bytes": 63858,
+     "sha256": "179fe4ddfd3dc2e4166bb3980beb61d90b087cf29cf7a144c7e27995f333b2d6",
+     "size": [
+      149,
+      292
+     ],
+     "alpha": true,
+     "pngSha256": "a540e8e0c93eaf57a698a075d7e1f6b88de22d5cb8823a0bf2d1fd82bdaf1fee",
+     "placements": 1,
+     "pivot": null
+    },
+    {
+     "asset": "giant",
+     "purpose": "عملاق",
+     "path": "WEBP_RUNTIME/giant.webp",
+     "bytes": 142370,
+     "sha256": "1ced611dbb62a8981894addad8aab68d5b326a8eaad1bca2796f158ca166d541",
+     "size": [
+      287,
+      294
+     ],
+     "alpha": true,
+     "pngSha256": "0ab6778beed3b0f7b2c67f0d4c12cbaa05e188bf28a5e7432ce5ad3a4aa17a10",
+     "placements": 3,
+     "pivot": null
+    },
+    {
+     "asset": "flag",
+     "purpose": "راية",
+     "path": "WEBP_RUNTIME/flag.webp",
+     "bytes": 57038,
+     "sha256": "49747d05e19d5a1164f7451028a27655807a885e23cd6d8d94def7d0b7e14fa1",
+     "size": [
+      289,
+      290
+     ],
+     "alpha": true,
+     "pngSha256": "967d99382b93162117ca72a7f0e857267905782886b8acca759e687e3cd6d7aa",
+     "placements": 1,
+     "pivot": null
+    },
+    {
+     "asset": "field",
+     "purpose": "مرعى",
+     "path": "WEBP_RUNTIME/field.webp",
+     "bytes": 166060,
+     "sha256": "0495cc43308c532d0c16f6a53ca00460d868d7215b342434e52aeb8349761af4",
+     "size": [
+      285,
+      281
+     ],
+     "alpha": true,
+     "pngSha256": "30a29cc98b730350aee36e4f206650bc445e03914096e57fb2a39d6a968906a5",
+     "placements": 36,
+     "pivot": null
+    },
+    {
+     "asset": "timer",
+     "purpose": "مؤقت",
+     "path": "WEBP_RUNTIME/timer.webp",
+     "bytes": 37974,
+     "sha256": "4db2fb25f1fafc31939a880d1b291963c017e09234cb8f657e7339dc8ec28ed1",
+     "size": [
+      118,
+      190
+     ],
+     "alpha": true,
+     "pngSha256": "3f01b008096bac17da34d9eef16d763f40fbb5aeccadd0050d529076c14629ed",
+     "placements": 1,
+     "pivot": null
+    },
+    {
+     "asset": "icon",
+     "purpose": "رمز المكتبة",
+     "path": "WEBP_RUNTIME/icon.webp",
+     "bytes": 99200,
+     "sha256": "bf150f302da39c9eaa7636d856d2fb09c3bc320c1c6593554038caf4a887a0c0",
+     "size": [
+      256,
+      256
+     ],
+     "alpha": true,
+     "pngSha256": "603a29fffcfbc8f2664edac9f75b0403dd78e8b605bd205676a210b02b3411a8",
+     "placements": 1,
+     "pivot": null
+    }
+   ],
+   "screen": null,
+   "staged": true
+  },
+  {
+   "kind": "visual",
+   "shape": "single-zip",
+   "game": "pz_abridge",
+   "revision": "R01",
+   "order": 71,
+   "parts": {
+    "ZIP": {
+     "file": "71_pz_abridge.zip",
+     "bytes": 1566253,
+     "sha256": "32539f2d1420aa163b4562ff3e15bca8fda1217879935d804f8a4f19a36feeab"
+    }
+   },
+   "status": "VERIFIED",
+   "reason": "every present entry matches SHA256.txt; runtime WebP size/alpha match ASSET_MANIFEST",
+   "approvalField": "CENTRAL_REVIEW_REQUIRED",
+   "counts": {
+    "listed": 25,
+    "checked": 25,
+    "listedNotInArchive": 0,
+    "runtime": 5
+   },
+   "listedNotInArchive": {},
+   "runtimeBytes": 283588,
+   "files": [
+    {
+     "asset": "traveler",
+     "purpose": "مسافر",
+     "path": "WEBP_RUNTIME/traveler.webp",
+     "bytes": 63858,
+     "sha256": "179fe4ddfd3dc2e4166bb3980beb61d90b087cf29cf7a144c7e27995f333b2d6",
+     "size": [
+      149,
+      292
+     ],
+     "alpha": true,
+     "pngSha256": "a540e8e0c93eaf57a698a075d7e1f6b88de22d5cb8823a0bf2d1fd82bdaf1fee",
+     "placements": 1,
+     "pivot": null
+    },
+    {
+     "asset": "column",
+     "purpose": "عمود",
+     "path": "WEBP_RUNTIME/column.webp",
+     "bytes": 49940,
+     "sha256": "f77494b8f9e24d61cb1613dfe614f32002cd16ea31f13157aed3e79271e9f7ed",
+     "size": [
+      129,
+      277
+     ],
+     "alpha": true,
+     "pngSha256": "3bf151d517cbbe65fefc7d2a9d5ac518263e0a6decd703d966df0f12e506a30d",
+     "placements": 13,
+     "pivot": null
+    },
+    {
+     "asset": "cap",
+     "purpose": "قمة",
+     "path": "WEBP_RUNTIME/cap.webp",
+     "bytes": 130518,
+     "sha256": "63210afb0b1e71a58a2eb02cbad88ba3f68aca5268067cded456817d626c7dea",
+     "size": [
+      281,
+      288
+     ],
+     "alpha": true,
+     "pngSha256": "a1105411243428efdfdc125449086ef952570aa97d28e64c37916c25a04963c9",
+     "placements": 8,
+     "pivot": null
+    },
+    {
+     "asset": "links71",
+     "purpose": "مسارات",
+     "path": "WEBP_RUNTIME/links71.webp",
+     "bytes": 448,
+     "sha256": "b4a8eaeb5f757dc2adc6bf340746cba27b39029fa7a71c67403de81e51c706f7",
+     "size": [
+      1290,
+      2796
+     ],
+     "alpha": true,
+     "pngSha256": "c717c8e43c9213a5711559a3cf81eac01fafd35716875558a1d5b7eb80967da4",
+     "placements": 1,
+     "pivot": null
+    },
+    {
+     "asset": "icon",
+     "purpose": "رمز المكتبة",
+     "path": "WEBP_RUNTIME/icon.webp",
+     "bytes": 38824,
+     "sha256": "8263d1c12cdc45ddc0269c4b65fae6eae773321ca5d071dd571236aabaefa656",
+     "size": [
+      256,
+      256
+     ],
+     "alpha": true,
+     "pngSha256": "04156360a1971c71122d1e4548335160d58081e6476ea2f927abacf4e6fb6ff2",
+     "placements": 1,
+     "pivot": null
+    }
+   ],
+   "screen": null,
+   "staged": true
+  },
+  {
+   "kind": "visual",
+   "shape": "single-zip",
+   "game": "pz_asilent",
+   "revision": "R01",
+   "order": 72,
+   "parts": {
+    "ZIP": {
+     "file": "72_pz_asilent.zip",
+     "bytes": 2357908,
+     "sha256": "d36b4e8d81d61fafdb610d98f7bd0aeafb83187ca3e42319bf6574d51f90d323"
+    }
+   },
+   "status": "VERIFIED",
+   "reason": "every present entry matches SHA256.txt; runtime WebP size/alpha match ASSET_MANIFEST",
+   "approvalField": "CENTRAL_REVIEW_REQUIRED",
+   "counts": {
+    "listed": 25,
+    "checked": 25,
+    "listedNotInArchive": 0,
+    "runtime": 5
+   },
+   "listedNotInArchive": {},
+   "runtimeBytes": 282816,
+   "files": [
+    {
+     "asset": "lake",
+     "purpose": "بحيرة",
+     "path": "WEBP_RUNTIME/lake.webp",
+     "bytes": 114896,
+     "sha256": "75dcd0687624e42358a2c442ac3998a2a39ed5311407006ace508f44024924bd",
+     "size": [
+      290,
+      244
+     ],
+     "alpha": true,
+     "pngSha256": "91d5cd9e17f22b59655787a265866ae12ae593f3166eca8ef44598a9de1a5274",
+     "placements": 1,
+     "pivot": null
+    },
+    {
+     "asset": "bird",
+     "purpose": "طائر",
+     "path": "WEBP_RUNTIME/bird.webp",
+     "bytes": 57424,
+     "sha256": "50d5b97c36bbb679ce7edcddcf714652529aae7c336670b832d3112dd09eacc8",
+     "size": [
+      279,
+      265
+     ],
+     "alpha": true,
+     "pngSha256": "608c1f1d9758510e1080f0522e19e5444beabd59d64109e49b87aa5472224dc6",
+     "placements": 1,
+     "pivot": null
+    },
+    {
+     "asset": "fish",
+     "purpose": "سمكة",
+     "path": "WEBP_RUNTIME/fish.webp",
+     "bytes": 46242,
+     "sha256": "87ca4d52aec00a3270e450c7736b39addc1319adc80650d600037cbd893972c2",
+     "size": [
+      268,
+      141
+     ],
+     "alpha": true,
+     "pngSha256": "96abf45fd6717207340b4816b7a9b11d9319e622c55638d1d20e5212eac672a2",
+     "placements": 1,
+     "pivot": null
+    },
+    {
+     "asset": "loop",
+     "purpose": "حلقة",
+     "path": "WEBP_RUNTIME/loop.webp",
+     "bytes": 19494,
+     "sha256": "a2bcffbe1baee1a085ac9b299dab181516756e4e39114f2d8a83bf136d79a645",
+     "size": [
+      128,
+      164
+     ],
+     "alpha": true,
+     "pngSha256": "386e08778e7b7859c71a58618898cb4eb15b2644805c2a355b370df78ba4b42f",
+     "placements": 5,
+     "pivot": null
+    },
+    {
+     "asset": "icon",
+     "purpose": "رمز المكتبة",
+     "path": "WEBP_RUNTIME/icon.webp",
+     "bytes": 44760,
+     "sha256": "307d8f089ca514554c3cb4ba7cafdbecc067af87bc094ffd4ff8e4931a2c8b6b",
+     "size": [
+      256,
+      256
+     ],
+     "alpha": true,
+     "pngSha256": "b006417f17cb7323d6e1704e9e201564f36f5ed30012e96f2ffc5b6f7a28a055",
+     "placements": 1,
+     "pivot": null
+    }
+   ],
+   "screen": null,
+   "staged": true
+  },
+  {
+   "kind": "visual",
+   "shape": "single-zip",
+   "game": "pz_alayer",
+   "revision": "R01",
+   "order": 73,
+   "parts": {
+    "ZIP": {
+     "file": "73_pz_alayer.zip",
+     "bytes": 3245746,
+     "sha256": "d1829fdb6a4ea69b59f47ec90c43a12c52f2e720499ac0384d3c6d202d413070"
+    }
+   },
+   "status": "VERIFIED",
+   "reason": "every present entry matches SHA256.txt; runtime WebP size/alpha match ASSET_MANIFEST",
+   "approvalField": "CENTRAL_REVIEW_REQUIRED",
+   "counts": {
+    "listed": 33,
+    "checked": 33,
+    "listedNotInArchive": 0,
+    "runtime": 8
+   },
+   "listedNotInArchive": {},
+   "runtimeBytes": 612956,
+   "files": [
+    {
+     "asset": "cap",
+     "purpose": "قمة",
+     "path": "WEBP_RUNTIME/cap.webp",
+     "bytes": 130518,
+     "sha256": "63210afb0b1e71a58a2eb02cbad88ba3f68aca5268067cded456817d626c7dea",
+     "size": [
+      281,
+      288
+     ],
+     "alpha": true,
+     "pngSha256": "a1105411243428efdfdc125449086ef952570aa97d28e64c37916c25a04963c9",
+     "placements": 5,
+     "pivot": null
+    },
+    {
+     "asset": "strata",
+     "purpose": "طبقات",
+     "path": "WEBP_RUNTIME/strata.webp",
+     "bytes": 113000,
+     "sha256": "6fa12208dbe9f2a69c1e135e503a1785089c5d95a90111bcb76f906ef9dfe0ff",
+     "size": [
+      288,
+      227
+     ],
+     "alpha": true,
+     "pngSha256": "4c12243c658ebad2ea7a3ca3dea62d6a38d018ee5dbe3820b882894166807208",
+     "placements": 1,
+     "pivot": null
+    },
+    {
+     "asset": "red",
+     "purpose": "صخر",
+     "path": "WEBP_RUNTIME/red.webp",
+     "bytes": 70400,
+     "sha256": "ad9e3cbd78c3ccc7c8e5c55652c824f504a0bed68ed4a919db53f99e7b6d07b8",
+     "size": [
+      261,
+      150
+     ],
+     "alpha": true,
+     "pngSha256": "96d12fbc3b6621c57cfa64b941a322933541c1aeaa3f1d7dfc66c3db1e04e380",
+     "placements": 4,
+     "pivot": null
+    },
+    {
+     "asset": "grey",
+     "purpose": "طين",
+     "path": "WEBP_RUNTIME/grey.webp",
+     "bytes": 68702,
+     "sha256": "afb97523355b588d58020b41a38a9f9323c2d315931397b95b17c4e2c8aa8426",
+     "size": [
+      261,
+      151
+     ],
+     "alpha": true,
+     "pngSha256": "2af7e155c3f2ad778eb52f38b252967b3ef81de6f97686af27732ab19e28148a",
+     "placements": 4,
+     "pivot": null
+    },
+    {
+     "asset": "yellow",
+     "purpose": "رمل",
+     "path": "WEBP_RUNTIME/yellow.webp",
+     "bytes": 73202,
+     "sha256": "e3ab13666c604083d1de2a1accc65cf6289c04b9bbeb048dcda972d1e1b589f4",
+     "size": [
+      263,
+      151
+     ],
+     "alpha": true,
+     "pngSha256": "30ab35f27c2d76a077fc5b9979e75a1c3c865f3027c9ecf11f9b40b7e8d30e8e",
+     "placements": 4,
+     "pivot": null
+    },
+    {
+     "asset": "brown",
+     "purpose": "تربة",
+     "path": "WEBP_RUNTIME/brown.webp",
+     "bytes": 73706,
+     "sha256": "12c84f3847e206249e61e8ce8cd7173dcf7a64d316f91511a274d936d0666a77",
+     "size": [
+      262,
+      153
+     ],
+     "alpha": true,
+     "pngSha256": "db948055d80b1b8ee8ef8839696dc60662e4443e038ed128a666bc942fc3c920",
+     "placements": 4,
+     "pivot": null
+    },
+    {
+     "asset": "links73",
+     "purpose": "مسارات",
+     "path": "WEBP_RUNTIME/links73.webp",
+     "bytes": 2440,
+     "sha256": "024f44468847dbdeed389cdd633cd170af49bfe86424c6922cc8a6dc15aa7002",
+     "size": [
+      1290,
+      2796
+     ],
+     "alpha": true,
+     "pngSha256": "a15eb92735b535c07deeaaa6506c1afc52f1a5e4149e625459bac597f3e41171",
+     "placements": 1,
+     "pivot": null
+    },
+    {
+     "asset": "icon",
+     "purpose": "رمز المكتبة",
+     "path": "WEBP_RUNTIME/icon.webp",
+     "bytes": 80988,
+     "sha256": "d55b383a387f2635d7927ea2f56bbf65274f441e3324e09e32c201f5b6bd635c",
+     "size": [
+      256,
+      256
+     ],
+     "alpha": true,
+     "pngSha256": "7ce7d3d4e536c20d32b1ea138d82835808591a78ab53cfda68129c0302bbe4be",
+     "placements": 1,
+     "pivot": null
+    }
+   ],
+   "screen": null,
+   "staged": true
+  },
+  {
+   "kind": "visual",
+   "shape": "single-zip",
+   "game": "pz_asong",
+   "revision": "R01",
+   "order": 74,
+   "parts": {
+    "ZIP": {
+     "file": "74_pz_asong.zip",
+     "bytes": 2014724,
+     "sha256": "8889d1f408e65e4a2195b3c9ec47fe1030a850e0299b1dd58b11a5e13d135cf7"
+    }
+   },
+   "status": "VERIFIED",
+   "reason": "every present entry matches SHA256.txt; runtime WebP size/alpha match ASSET_MANIFEST",
+   "approvalField": "CENTRAL_REVIEW_REQUIRED",
+   "counts": {
+    "listed": 28,
+    "checked": 28,
+    "listedNotInArchive": 0,
+    "runtime": 6
+   },
+   "listedNotInArchive": {},
+   "runtimeBytes": 373124,
+   "files": [
+    {
+     "asset": "cap",
+     "purpose": "قمة",
+     "path": "WEBP_RUNTIME/cap.webp",
+     "bytes": 130518,
+     "sha256": "63210afb0b1e71a58a2eb02cbad88ba3f68aca5268067cded456817d626c7dea",
+     "size": [
+      281,
+      288
+     ],
+     "alpha": true,
+     "pngSha256": "a1105411243428efdfdc125449086ef952570aa97d28e64c37916c25a04963c9",
+     "placements": 14,
+     "pivot": null
+    },
+    {
+     "asset": "blue",
+     "purpose": "أحدب",
+     "path": "WEBP_RUNTIME/blue.webp",
+     "bytes": 58930,
+     "sha256": "18f98609e40eba78ef5285cbb2ad3cd3fb208631ac0ebbdb5706982ab295a521",
+     "size": [
+      304,
+      180
+     ],
+     "alpha": true,
+     "pngSha256": "c7c3348ca2daec1606305901f3de6ded0ff924008b2d07e6156b47b4291bd1bd",
+     "placements": 1,
+     "pivot": null
+    },
+    {
+     "asset": "beluga",
+     "purpose": "أبيض",
+     "path": "WEBP_RUNTIME/beluga.webp",
+     "bytes": 43972,
+     "sha256": "72d6f27a2c23efadd684a23ee08c183f83978f2d3da4c506ee2020b7963ac7c2",
+     "size": [
+      301,
+      138
+     ],
+     "alpha": true,
+     "pngSha256": "e870671e01ec58f9a5da8096ebeb751976ed495448aab7aa1435613c028d6cb3",
+     "placements": 1,
+     "pivot": null
+    },
+    {
+     "asset": "spotted",
+     "purpose": "مرقط",
+     "path": "WEBP_RUNTIME/spotted.webp",
+     "bytes": 53946,
+     "sha256": "a789af90f1ee91473398b7e90d3b27c659ab618f7e9b88951ea2ee3c60d2feec",
+     "size": [
+      299,
+      151
+     ],
+     "alpha": true,
+     "pngSha256": "f20c955af946fc0462f9bc2819f131786be69222b6d30decd717795cf499c2d3",
+     "placements": 1,
+     "pivot": null
+    },
+    {
+     "asset": "orca",
+     "purpose": "أوركا",
+     "path": "WEBP_RUNTIME/orca.webp",
+     "bytes": 46916,
+     "sha256": "aacd828f3a3bd9b9793cafabd40d1fca0278385c3bfd55a3f9cc709562cbfec7",
+     "size": [
+      297,
+      201
+     ],
+     "alpha": true,
+     "pngSha256": "a2e90896a59cfa8e19556b09a58d0db7bb8a0b6e0780e3040332dcc6c7fd1058",
+     "placements": 1,
+     "pivot": null
+    },
+    {
+     "asset": "icon",
+     "purpose": "رمز المكتبة",
+     "path": "WEBP_RUNTIME/icon.webp",
+     "bytes": 38842,
+     "sha256": "3e3f586dfd8e7bdf7626e2262c699c7989bd7ce32e76f9d2321987b18a26d0c3",
+     "size": [
+      256,
+      256
+     ],
+     "alpha": true,
+     "pngSha256": "131889211645912670c5765895f901d92401f084437af0c94ada9ff29065e491",
+     "placements": 1,
+     "pivot": null
+    }
+   ],
+   "screen": null,
+   "staged": true
+  },
+  {
+   "kind": "visual",
+   "shape": "single-zip",
+   "game": "pz_aflow",
+   "revision": "R01",
+   "order": 75,
+   "parts": {
+    "ZIP": {
+     "file": "75_pz_aflow.zip",
+     "bytes": 2041032,
+     "sha256": "e9d4e9a0b12c64f38e7d7c86c45c28a96a98c452c304d8cefe4c947c96696d3c"
+    }
+   },
+   "status": "VERIFIED",
+   "reason": "every present entry matches SHA256.txt; runtime WebP size/alpha match ASSET_MANIFEST",
+   "approvalField": "CENTRAL_REVIEW_REQUIRED",
+   "counts": {
+    "listed": 22,
+    "checked": 22,
+    "listedNotInArchive": 0,
+    "runtime": 4
+   },
+   "listedNotInArchive": {},
+   "runtimeBytes": 336462,
+   "files": [
+    {
+     "asset": "pool",
+     "purpose": "بركة",
+     "path": "WEBP_RUNTIME/pool.webp",
+     "bytes": 150880,
+     "sha256": "a30bceb23729aeb87af5df2391a85aeefcccc95d2dfb7c8b3b3f33c03a4c9cf2",
+     "size": [
+      318,
+      275
+     ],
+     "alpha": true,
+     "pngSha256": "191265846db9875a43265ddcc507f361f404a86f8599a31efd6a0bab943139be",
+     "placements": 7,
+     "pivot": null
+    },
+    {
+     "asset": "jelly",
+     "purpose": "قنديل",
+     "path": "WEBP_RUNTIME/jelly.webp",
+     "bytes": 97524,
+     "sha256": "6ee899b06dbadec3ac16d45d1261abaf39c2837ade6a77aa2abf42a71dae2247",
+     "size": [
+      222,
+      281
+     ],
+     "alpha": true,
+     "pngSha256": "25207692a627773332d136840cd7c4b7fef6fca4c2aa7b5386523d71d130e245",
+     "placements": 3,
+     "pivot": null
+    },
+    {
+     "asset": "links75",
+     "purpose": "مسارات",
+     "path": "WEBP_RUNTIME/links75.webp",
+     "bytes": 11754,
+     "sha256": "330f95b8e0a1bb904ae5d1141fc26166e6f0323222f0f1ac3eab0736f588e6be",
+     "size": [
+      1290,
+      2796
+     ],
+     "alpha": true,
+     "pngSha256": "83a3bf4c36014ed37951687e956286ef9b358caf6eb134efabf546d016150d96",
+     "placements": 1,
+     "pivot": null
+    },
+    {
+     "asset": "icon",
+     "purpose": "رمز المكتبة",
+     "path": "WEBP_RUNTIME/icon.webp",
+     "bytes": 76304,
+     "sha256": "3219207bce0787dea93b681013e61060a23e451041e2da9d87bdbce21ea6f24a",
+     "size": [
+      256,
+      256
+     ],
+     "alpha": true,
+     "pngSha256": "2f88bf63cac171a3aa769676d574ceb8bdc62ffe57047e50df6ec9b7d5d7df84",
+     "placements": 1,
+     "pivot": null
+    }
+   ],
+   "screen": null,
+   "staged": true
+  },
+  {
+   "kind": "visual",
+   "shape": "single-zip",
+   "game": "pz_arelic",
+   "revision": "R01",
+   "order": 76,
+   "parts": {
+    "ZIP": {
+     "file": "76_pz_arelic.zip",
+     "bytes": 3903861,
+     "sha256": "5ea543acb0a0f73068fb87a46c598f4025b1a2fc61bfab20918bf02e30135a8a"
+    }
+   },
+   "status": "VERIFIED",
+   "reason": "every present entry matches SHA256.txt; runtime WebP size/alpha match ASSET_MANIFEST",
+   "approvalField": "CENTRAL_REVIEW_REQUIRED",
+   "counts": {
+    "listed": 34,
+    "checked": 34,
+    "listedNotInArchive": 0,
+    "runtime": 8
+   },
+   "listedNotInArchive": {},
+   "runtimeBytes": 680116,
+   "files": [
+    {
+     "asset": "cap",
+     "purpose": "قمة",
+     "path": "WEBP_RUNTIME/cap.webp",
+     "bytes": 130518,
+     "sha256": "63210afb0b1e71a58a2eb02cbad88ba3f68aca5268067cded456817d626c7dea",
+     "size": [
+      281,
+      288
+     ],
+     "alpha": true,
+     "pngSha256": "a1105411243428efdfdc125449086ef952570aa97d28e64c37916c25a04963c9",
+     "placements": 2,
+     "pivot": null
+    },
+    {
+     "asset": "shard",
+     "purpose": "شظية",
+     "path": "WEBP_RUNTIME/shard.webp",
+     "bytes": 92588,
+     "sha256": "2ba532ad20648a6f1ffbe8c0181c44f1e2799826303dddc7af1303afaa3c66f6",
+     "size": [
+      274,
+      250
+     ],
+     "alpha": true,
+     "pngSha256": "b9987ff51d82c49735111819514a1b591a80b0d74555a601b1bde926bea7318a",
+     "placements": 3,
+     "pivot": null
+    },
+    {
+     "asset": "deer",
+     "purpose": "أيل",
+     "path": "WEBP_RUNTIME/deer.webp",
+     "bytes": 110530,
+     "sha256": "aebf8c3e11f962af098c41150be4e0716830f279e2045bf2e3784913764e17d3",
+     "size": [
+      266,
+      267
+     ],
+     "alpha": true,
+     "pngSha256": "1d7123e8e36f96898ce78f2c2f68e469e6cc2444919cecc768b09ed4d079fdf1",
+     "placements": 3,
+     "pivot": null
+    },
+    {
+     "asset": "solar",
+     "purpose": "شمس",
+     "path": "WEBP_RUNTIME/solar.webp",
+     "bytes": 93480,
+     "sha256": "2f2280f1c5919b250f2dab4345c70033509279f7aec1561ab32592e2a70f5180",
+     "size": [
+      238,
+      281
+     ],
+     "alpha": true,
+     "pngSha256": "8d71a5b68eaea64584a7b03995cf7981b83b845a6a4686bbeaabb968747005f8",
+     "placements": 2,
+     "pivot": null
+    },
+    {
+     "asset": "flower",
+     "purpose": "زهرة",
+     "path": "WEBP_RUNTIME/flower.webp",
+     "bytes": 95998,
+     "sha256": "624c2fbbaf0950b7898f2281454775b3c117abb28a4797d392aac43318bd4f0a",
+     "size": [
+      239,
+      280
+     ],
+     "alpha": true,
+     "pngSha256": "e995d17daf488476173e561b13c1b9907bff19f8d86a059799085835b82c8b4f",
+     "placements": 1,
+     "pivot": null
+    },
+    {
+     "asset": "zigzag",
+     "purpose": "متعرج",
+     "path": "WEBP_RUNTIME/zigzag.webp",
+     "bytes": 34152,
+     "sha256": "4e3e3c7065f96f2a7361fb8ad0fdd4ac2c4d6c0341a30a0c390b889fd8c32b76",
+     "size": [
+      294,
+      122
+     ],
+     "alpha": true,
+     "pngSha256": "e66a1367dd95fe2844e94a027d9427b1ae181afbd9096a045d4410cd8320ad3b",
+     "placements": 2,
+     "pivot": null
+    },
+    {
+     "asset": "dots",
+     "purpose": "دوائر",
+     "path": "WEBP_RUNTIME/dots.webp",
+     "bytes": 33238,
+     "sha256": "9a65bf3046d5e4b86acee5709cbecd90d357e64ff63d0c7bbad21cfd04cb7d13",
+     "size": [
+      294,
+      122
+     ],
+     "alpha": true,
+     "pngSha256": "704fe27506ece5eedc833db402e3359e8d6aac54fa0d44cc3a14fd86b20e21e6",
+     "placements": 1,
+     "pivot": null
+    },
+    {
+     "asset": "icon",
+     "purpose": "رمز المكتبة",
+     "path": "WEBP_RUNTIME/icon.webp",
+     "bytes": 89612,
+     "sha256": "a42fbbc24217c7c604005793bfe4225c7757afb04c2b841345b56cf7a7992e95",
+     "size": [
+      256,
+      256
+     ],
+     "alpha": true,
+     "pngSha256": "9fde06bc2c288da9be90f33ab13460d692d85703af2ad60bf929b497a626c7df",
+     "placements": 1,
+     "pivot": null
+    }
+   ],
+   "screen": null,
+   "staged": true
+  },
+  {
+   "kind": "visual",
+   "shape": "single-zip",
+   "game": "pz_aheart",
+   "revision": "R01",
+   "order": 77,
+   "parts": {
+    "ZIP": {
+     "file": "77_pz_aheart.zip",
+     "bytes": 4278907,
+     "sha256": "ed40e92d8b5214c993cb01a98710e20b9ac37960f61a8ecb497ca61887553415"
+    }
+   },
+   "status": "VERIFIED",
+   "reason": "every present entry matches SHA256.txt; runtime WebP size/alpha match ASSET_MANIFEST",
+   "approvalField": "CENTRAL_REVIEW_REQUIRED",
+   "counts": {
+    "listed": 28,
+    "checked": 28,
+    "listedNotInArchive": 0,
+    "runtime": 6
+   },
+   "listedNotInArchive": {},
+   "runtimeBytes": 703872,
+   "files": [
+    {
+     "asset": "page",
+     "purpose": "رقعة",
+     "path": "WEBP_RUNTIME/page.webp",
+     "bytes": 98998,
+     "sha256": "697d629d309440461dcf665ea709ccec20e27532ffe0ea2427e828e84c6c5ce4",
+     "size": [
+      267,
+      255
+     ],
+     "alpha": true,
+     "pngSha256": "d7d0a65025c5a3182f66995f40f35e16edfa079377dc4c427c62292c16b666a1",
+     "placements": 3,
+     "pivot": null
+    },
+    {
+     "asset": "arrow",
+     "purpose": "اتجاه",
+     "path": "WEBP_RUNTIME/arrow.webp",
+     "bytes": 47506,
+     "sha256": "47dfc535d832d55982c3d6daed3a4a8d50d83057fbd337e843c8b7f2087b592f",
+     "size": [
+      204,
+      253
+     ],
+     "alpha": true,
+     "pngSha256": "c2527ff75ce82bc00cc3d658c13a870278322badb2a29537e5d7ee1f41107749",
+     "placements": 2,
+     "pivot": null
+    },
+    {
+     "asset": "water",
+     "purpose": "ماء",
+     "path": "WEBP_RUNTIME/water.webp",
+     "bytes": 143022,
+     "sha256": "a71a00378f424aa23e5fb5a933d716ac6f12adc9bdcb4c6d574168840b6e32fb",
+     "size": [
+      271,
+      270
+     ],
+     "alpha": true,
+     "pngSha256": "6d67ffa49a7c168671dca5c40f4ba4c0329536fdb0d51594375925a2a3f22bb4",
+     "placements": 6,
+     "pivot": null
+    },
+    {
+     "asset": "field",
+     "purpose": "مرعى",
+     "path": "WEBP_RUNTIME/field.webp",
+     "bytes": 166060,
+     "sha256": "0495cc43308c532d0c16f6a53ca00460d868d7215b342434e52aeb8349761af4",
+     "size": [
+      285,
+      281
+     ],
+     "alpha": true,
+     "pngSha256": "30a29cc98b730350aee36e4f206650bc445e03914096e57fb2a39d6a968906a5",
+     "placements": 4,
+     "pivot": null
+    },
+    {
+     "asset": "coast",
+     "purpose": "ساحل",
+     "path": "WEBP_RUNTIME/coast.webp",
+     "bytes": 139670,
+     "sha256": "8acb7219417f5ef37d8592c5308513846b989d0d889c25fe61d6167f3bac9d7f",
+     "size": [
+      272,
+      271
+     ],
+     "alpha": true,
+     "pngSha256": "f2fca85edd283a59d6c5349fc62d6278f41cc35551ade9e75181f29c5e3a8e03",
+     "placements": 6,
+     "pivot": null
+    },
+    {
+     "asset": "icon",
+     "purpose": "رمز المكتبة",
+     "path": "WEBP_RUNTIME/icon.webp",
+     "bytes": 108616,
+     "sha256": "2fb8c63fc318e88aed0d55900eee721751f16a7992b8d30e161d458755b627ef",
+     "size": [
+      256,
+      256
+     ],
+     "alpha": true,
+     "pngSha256": "f5ee5869fe7abd8cdc740de7530246a1dd003de353d115ffacd2f1b6a112fdd4",
+     "placements": 1,
+     "pivot": null
+    }
+   ],
+   "screen": null,
+   "staged": true
+  }
+ ]
+}

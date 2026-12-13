@@ -1,0 +1,1871 @@
+{
+ "kind": "scope",
+ "source": "WORK69_133.xlsx",
+ "sourceSha256": "10cc9a514e93a3dadb3bcee8a37cec3812e731fe232e3519575e26c14fe29fd4",
+ "games": 133,
+ "cues": 310,
+ "items": [
+  {
+   "game": "pz_acity",
+   "title": "المدينة الحية",
+   "group": "الأربعون",
+   "cues": 3,
+   "material": "wood+water",
+   "note": "راجع ربط الحدث",
+   "policy": "bind-event",
+   "listeningReview": false,
+   "package": {
+    "sha256": "552da0493e02b4593893500670caf470e39c7ada2f9e4310a7df923d638bac3e",
+    "bytes": 46225613
+   }
+  },
+  {
+   "game": "pz_pmaze",
+   "title": "المتاهة الدوّارة",
+   "group": "الأربعون",
+   "cues": 3,
+   "material": "stone+wood",
+   "note": "راجع ربط الحدث",
+   "policy": "bind-event",
+   "listeningReview": false,
+   "package": {
+    "sha256": "091080f92c13d35d894c6ec703f6e25262936eef7a58d8f938e72c69b5db0629",
+    "bytes": 49992236
+   }
+  },
+  {
+   "game": "pz_yhold",
+   "title": "السفينة الغارقة",
+   "group": "الأربعون",
+   "cues": 3,
+   "material": "wood+water",
+   "note": "راجع ربط الحدث",
+   "policy": "bind-event",
+   "listeningReview": false,
+   "package": {
+    "sha256": "d2c95074d767134087a1f5ef6c93c994bde3868daca64fda952ce3a8671671d4",
+    "bytes": 42977620
+   }
+  },
+  {
+   "game": "pz_pclock",
+   "title": "برج الساعات",
+   "group": "الأربعون",
+   "cues": 5,
+   "material": "gear+bell",
+   "note": "راجع ربط الحدث",
+   "policy": "bind-event",
+   "listeningReview": false,
+   "package": {
+    "sha256": "da5564566bc2d72850c49df023b7f1a11571a89b7c1924e0c9860489ab9a85d3",
+    "bytes": 40774590
+   }
+  },
+  {
+   "game": "pz_ydoor",
+   "title": "باب المعبد",
+   "group": "الأربعون",
+   "cues": 3,
+   "material": "gear+stone",
+   "note": "راجع ربط الحدث",
+   "policy": "bind-event",
+   "listeningReview": false,
+   "package": {
+    "sha256": "f0a7da9f1c131a34be91dcd94195586d518242c56bcd98dc5d6ee6b796b88b17",
+    "bytes": 43195180
+   }
+  },
+  {
+   "game": "pz_alight",
+   "title": "المنارة الأخيرة",
+   "group": "الأربعون",
+   "cues": 3,
+   "material": "glass",
+   "note": "راجع ربط الحدث",
+   "policy": "bind-event",
+   "listeningReview": false,
+   "package": {
+    "sha256": "1c1d94621e4d82546a1e9407ebbbbe88eeae47a63719236ef1fcb362b84ef29f",
+    "bytes": 39592187
+   }
+  },
+  {
+   "game": "pz_rid",
+   "title": "ألغاز القصة",
+   "group": "الأربعون",
+   "cues": 3,
+   "material": "paper+wood",
+   "note": "راجع ربط الحدث • تشابه موجي ٠٫٨٢",
+   "policy": "bind-event",
+   "listeningReview": true,
+   "package": {
+    "sha256": "b910ef02b26cc39cb4b67ed9e3befef8bb4579666a0ae2edceb67f3623fb7d6c",
+    "bytes": 41530112
+   }
+  },
+  {
+   "game": "pz_river",
+   "title": "عبور النهر",
+   "group": "الأربعون",
+   "cues": 4,
+   "material": "wood+water",
+   "note": "راجع ربط الحدث",
+   "policy": "bind-event",
+   "listeningReview": false,
+   "package": {
+    "sha256": "d1fe00d5f0d597501023b9327e72742275d3c107c970a94c56c23f9827dbc357",
+    "bytes": 45115495
+   }
+  },
+  {
+   "game": "pz_rush",
+   "title": "موقف السيارات",
+   "group": "الأربعون",
+   "cues": 3,
+   "material": "wood+stone",
+   "note": "راجع ربط الحدث",
+   "policy": "bind-event",
+   "listeningReview": false,
+   "package": {
+    "sha256": "e77a8bfa97cb8699f6759fcde43d6cc116d4c0c60cdc53d0a8527be1e06645d1",
+    "bytes": 42989866
+   }
+  },
+  {
+   "game": "pz_lock",
+   "title": "القفل السري",
+   "group": "الأربعون",
+   "cues": 3,
+   "material": "gear+wood",
+   "note": "راجع ربط الحدث",
+   "policy": "bind-event",
+   "listeningReview": false,
+   "package": {
+    "sha256": "2f4542d616b02cdfcb1357743f433137b6d99e45843d7e47b5f2ab67461e2431",
+    "bytes": 38551275
+   }
+  },
+  {
+   "game": "pz_pipe",
+   "title": "الأنابيب",
+   "group": "الأربعون",
+   "cues": 3,
+   "material": "metal+water",
+   "note": "راجع ربط الحدث",
+   "policy": "bind-event",
+   "listeningReview": false,
+   "package": {
+    "sha256": "c646e1024acd0884db4d1ced19595463e769dc2a85ad1d0c528bb452243d80b2",
+    "bytes": 38701777
+   }
+  },
+  {
+   "game": "pz_grid",
+   "title": "شبكة المنطق",
+   "group": "الأربعون",
+   "cues": 3,
+   "material": "paper+stone",
+   "note": "راجع ربط الحدث",
+   "policy": "bind-event",
+   "listeningReview": false,
+   "package": {
+    "sha256": "3f589459fb6754f195d661102a3f0f3c66aad06b4ce76669045134039a23e7c4",
+    "bytes": 41551760
+   }
+  },
+  {
+   "game": "pz_scale",
+   "title": "الميزان والقطعة المزيفة",
+   "group": "الأربعون",
+   "cues": 4,
+   "material": "metal+wood",
+   "note": "راجع ربط الحدث",
+   "policy": "bind-event",
+   "listeningReview": false,
+   "package": {
+    "sha256": "8e28ee0ce6aae82eb58cdd4b790badffd4b563786a6f445c88f122376afa3152",
+    "bytes": 40335732
+   }
+  },
+  {
+   "game": "pz_laser",
+   "title": "الليزر والمرايا",
+   "group": "الأربعون",
+   "cues": 3,
+   "material": "glass+metal",
+   "note": "راجع ربط الحدث",
+   "policy": "bind-event",
+   "listeningReview": false,
+   "package": {
+    "sha256": "d8b5c4ab59f64d4d8ff615e2c74727ff558734a54a52d541f3a1ccf9d51da7af",
+    "bytes": 33619647
+   }
+  },
+  {
+   "game": "pz_sudo",
+   "title": "سودوكو الأشكال",
+   "group": "الأربعون",
+   "cues": 3,
+   "material": "stone+glass",
+   "note": "راجع ربط الحدث",
+   "policy": "bind-event",
+   "listeningReview": false,
+   "package": {
+    "sha256": "4c701d0029446481434143319f4d27b16e7f5754e29548366ca8da39408190c8",
+    "bytes": 34324024
+   }
+  },
+  {
+   "game": "pz_flow",
+   "title": "وصّل الألوان",
+   "group": "الأربعون",
+   "cues": 3,
+   "material": "glass+water",
+   "note": "راجع ربط الحدث",
+   "policy": "bind-event",
+   "listeningReview": false,
+   "package": {
+    "sha256": "4c109b3cfb9481f124d0c78c15979685e282ed4ad3b166db1054a7bca40fab50",
+    "bytes": 44146636
+   }
+  },
+  {
+   "game": "pz_tan",
+   "title": "تانغرام المربعات",
+   "group": "الأربعون",
+   "cues": 3,
+   "material": "wood",
+   "note": "راجع ربط الحدث",
+   "policy": "bind-event",
+   "listeningReview": false,
+   "package": {
+    "sha256": "c1ddb6ecbeafdc45038fdd53fc947168de255ee81cdf577c37091395fbcaedb8",
+    "bytes": 55672528
+   }
+  },
+  {
+   "game": "pz_tent",
+   "title": "الخيام والأشجار",
+   "group": "الأربعون",
+   "cues": 3,
+   "material": "cloth+wood",
+   "note": "راجع ربط الحدث",
+   "policy": "bind-event",
+   "listeningReview": false,
+   "package": {
+    "sha256": "edf46a13d7b8017d211a7cd441714c979f092021e24e96e60d950e3e0d8571d5",
+    "bytes": 41084713
+   }
+  },
+  {
+   "game": "pz_door",
+   "title": "أبواب القصر",
+   "group": "الأربعون",
+   "cues": 3,
+   "material": "stone+metal",
+   "note": "راجع ربط الحدث",
+   "policy": "bind-event",
+   "listeningReview": false,
+   "package": {
+    "sha256": "222eb355cfb05290591d84454a3f2574ed4c378fe2780c127c770ec7b3b11d11",
+    "bytes": 37592993
+   }
+  },
+  {
+   "game": "pz_lights",
+   "title": "أطفئ الأنوار",
+   "group": "الأربعون",
+   "cues": 3,
+   "material": "glass+cloth",
+   "note": "راجع ربط الحدث",
+   "policy": "bind-event",
+   "listeningReview": false,
+   "package": {
+    "sha256": "12d3036a7e29498ddaa9a27e12f6a0da16cbab494e9a25d0e0dd72889290ff00",
+    "bytes": 38263852
+   }
+  },
+  {
+   "game": "pz_untangle",
+   "title": "فك التشابك",
+   "group": "الأربعون",
+   "cues": 3,
+   "material": "cloth+metal",
+   "note": "راجع ربط الحدث",
+   "policy": "bind-event",
+   "listeningReview": false,
+   "package": {
+    "sha256": "47358d5ea04857b0cf8040c38e374dc2f73cb84ab38b23e5e1376502b36b65ee",
+    "bytes": 43272673
+   }
+  },
+  {
+   "game": "pz_stroke",
+   "title": "بخط واحد",
+   "group": "الأربعون",
+   "cues": 3,
+   "material": "paper+glass",
+   "note": "راجع ربط الحدث",
+   "policy": "bind-event",
+   "listeningReview": false,
+   "package": {
+    "sha256": "7057570380988cc1f4d0518b67739843bc998b3d412693abd67e5a4afc2a0313",
+    "bytes": 40240031
+   }
+  },
+  {
+   "game": "pz_binary",
+   "title": "شمس وقمر",
+   "group": "الأربعون",
+   "cues": 3,
+   "material": "wood+glass",
+   "note": "راجع ربط الحدث",
+   "policy": "bind-event",
+   "listeningReview": false,
+   "package": {
+    "sha256": "92ac570541bc1b2efea14dedd9a601aef22e9c7abd9ec122492c04aaf8ab8623",
+    "bytes": 37957719
+   }
+  },
+  {
+   "game": "pz_ice",
+   "title": "الجليد المنزلق",
+   "group": "الأربعون",
+   "cues": 3,
+   "material": "glass+stone",
+   "note": "راجع ربط الحدث",
+   "policy": "bind-event",
+   "listeningReview": false,
+   "package": {
+    "sha256": "93b6e1199d911264bd05306de17cd31e8c974c6506ef089470d048d2fff603de",
+    "bytes": 41168417
+   }
+  },
+  {
+   "game": "pz_tpath",
+   "title": "خريطة القرصان",
+   "group": "الأربعون",
+   "cues": 3,
+   "material": "paper+water",
+   "note": "راجع ربط الحدث",
+   "policy": "bind-event",
+   "listeningReview": false,
+   "package": {
+    "sha256": "5ead748f7df533b2e45f291809cabf0573dbd7ad10812273d86e12f93bbb2d0a",
+    "bytes": 47533443
+   }
+  },
+  {
+   "game": "pz_xreef",
+   "title": "ممر الشعاب",
+   "group": "الأربعون",
+   "cues": 3,
+   "material": "water+glass",
+   "note": "راجع ربط الحدث",
+   "policy": "bind-event",
+   "listeningReview": false,
+   "package": {
+    "sha256": "ad3e700bccdc5c55119c919df40fdc3545eccb95dd1aa4cbde2da2753e7d8006",
+    "bytes": 40314786
+   }
+  },
+  {
+   "game": "pz_xbridge",
+   "title": "جسر الوادي",
+   "group": "الأربعون",
+   "cues": 3,
+   "material": "wood+cloth",
+   "note": "راجع ربط الحدث",
+   "policy": "bind-event",
+   "listeningReview": false,
+   "package": {
+    "sha256": "650c1061ea581d9d47d0362b9f5f7f02823134f56f46a2c771705e8e483da958",
+    "bytes": 39518107
+   }
+  },
+  {
+   "game": "pz_xcave",
+   "title": "مشاعل الكهف",
+   "group": "الأربعون",
+   "cues": 3,
+   "material": "cloth+stone",
+   "note": "راجع ربط الحدث",
+   "policy": "bind-event",
+   "listeningReview": false,
+   "package": {
+    "sha256": "425236ecb473f0ff2496fe784184f22387318702f1343563b286dfea30ff7904",
+    "bytes": 39921480
+   }
+  },
+  {
+   "game": "pz_xloot",
+   "title": "قسمة الغنيمة",
+   "group": "الأربعون",
+   "cues": 3,
+   "material": "metal+wood",
+   "note": "راجع ربط الحدث",
+   "policy": "bind-event",
+   "listeningReview": false,
+   "package": {
+    "sha256": "b5839e96ebdb6cd2a58e6d0859788a6f76771e41d56897036e84c0ee0d66f566",
+    "bytes": 40349967
+   }
+  },
+  {
+   "game": "pz_tdig",
+   "title": "احفر بذكاء",
+   "group": "الأربعون",
+   "cues": 3,
+   "material": "stone+paper",
+   "note": "راجع ربط الحدث",
+   "policy": "bind-event",
+   "listeningReview": false,
+   "package": {
+    "sha256": "1d25a37ed1feb17f9ed4bbc485cea1c41c4e7b056681186f77f6978149129026",
+    "bytes": 38492435
+   }
+  },
+  {
+   "game": "pz_xlock",
+   "title": "قفل الصندوق",
+   "group": "الأربعون",
+   "cues": 3,
+   "material": "gear+wood",
+   "note": "راجع ربط الحدث",
+   "policy": "bind-event",
+   "listeningReview": false,
+   "package": {
+    "sha256": "44a4a52890b96b1e02aab5892e339335e88d8b9f755d02f5d2fc86f1d6f7bbc5",
+    "bytes": 38625664
+   }
+  },
+  {
+   "game": "pz_ytide",
+   "title": "صخور المدّ",
+   "group": "الأربعون",
+   "cues": 3,
+   "material": "water+stone",
+   "note": "راجع ربط الحدث",
+   "policy": "bind-event",
+   "listeningReview": false,
+   "package": {
+    "sha256": "93e8e5e46ad32c2d337164fc8931043cf6b036c1a13b8b42c9037d3d144942af",
+    "bytes": 40624196
+   }
+  },
+  {
+   "game": "pz_plock",
+   "title": "أقفال البوابة",
+   "group": "الأربعون",
+   "cues": 3,
+   "material": "gear+stone",
+   "note": "راجع ربط الحدث",
+   "policy": "bind-event",
+   "listeningReview": false,
+   "package": {
+    "sha256": "f1eb1b0fbfea489bfec0788f2e20c55579f73019e4bb635a7cb29e289dd0c592",
+    "bytes": 41851360
+   }
+  },
+  {
+   "game": "pz_pboss1",
+   "title": "اختبار حارس البوابة",
+   "group": "الأربعون",
+   "cues": 3,
+   "material": "stone+metal",
+   "note": "راجع ربط الحدث",
+   "policy": "bind-event",
+   "listeningReview": false,
+   "package": {
+    "sha256": "a6555d40d991fe7d689916125f218a0baacf944f2cb1a4bdd4f240540a609691",
+    "bytes": 39425685
+   }
+  },
+  {
+   "game": "pz_plib",
+   "title": "صفحات اليوميات",
+   "group": "الأربعون",
+   "cues": 3,
+   "material": "paper",
+   "note": "راجع ربط الحدث",
+   "policy": "bind-event",
+   "listeningReview": false,
+   "package": {
+    "sha256": "9d01e959b259dd190c96a576b15adf7c182e155f57f1d6d42f4d68432baba8f4",
+    "bytes": 39792585
+   }
+  },
+  {
+   "game": "pz_pgarden",
+   "title": "قنوات الحديقة",
+   "group": "الأربعون",
+   "cues": 3,
+   "material": "water+wood",
+   "note": "راجع ربط الحدث",
+   "policy": "bind-event",
+   "listeningReview": false,
+   "package": {
+    "sha256": "cb22c2966bb32c4f46da5291303a53075f4163fd13d627f2fa4315908c40edf6",
+    "bytes": 44709078
+   }
+  },
+  {
+   "game": "pz_aarch",
+   "title": "أرشيف الرحلات",
+   "group": "الأربعون",
+   "cues": 3,
+   "material": "paper+metal",
+   "note": "راجع ربط الحدث",
+   "policy": "bind-event",
+   "listeningReview": false,
+   "package": {
+    "sha256": "db8f7c4217e975bb02493e87411742e7939faf3ca51d0a9c22427eda21f21d65",
+    "bytes": 41592220
+   }
+  },
+  {
+   "game": "pz_aport",
+   "title": "ميناء ما وراء المد",
+   "group": "الأربعون",
+   "cues": 3,
+   "material": "wood+water",
+   "note": "راجع ربط الحدث",
+   "policy": "bind-event",
+   "listeningReview": false,
+   "package": {
+    "sha256": "ba191f17d8c1cbf570d3ae557ddc07c38741715b7ccc361de94ff4476a56f44e",
+    "bytes": 35488177
+   }
+  },
+  {
+   "game": "pz_acur",
+   "title": "حيث تعود الأشياء",
+   "group": "الأربعون",
+   "cues": 3,
+   "material": "cloth+glass",
+   "note": "راجع ربط الحدث",
+   "policy": "bind-event",
+   "listeningReview": false,
+   "package": {
+    "sha256": "94601cd24b62d678ffc1a59d8fff289e814a720def9ad24805e02a309eebec1c",
+    "bytes": 43327827
+   }
+  },
+  {
+   "game": "pz_ashell",
+   "title": "أغنية الأصداف",
+   "group": "الأربعون",
+   "cues": 3,
+   "material": "water+glass",
+   "note": "راجع ربط الحدث",
+   "policy": "bind-event",
+   "listeningReview": false,
+   "package": {
+    "sha256": "0647bf70ff1be504b9aa2fda1556919aa77cafb725ea650a5d10d803793c5207",
+    "bytes": 36352131
+   }
+  },
+  {
+   "game": "pz_tmap",
+   "title": "أين دُفن الكنز؟",
+   "group": "البحار السبعة",
+   "cues": 2,
+   "material": "رمل وختم خشبي",
+   "note": "قائمة فقط",
+   "policy": "menu-only",
+   "listeningReview": false,
+   "package": {
+    "sha256": "350e4f053223b40c8c7244a9f688ffbf2887394361ca52173fc9b2ca684148f9",
+    "bytes": 16064433
+   }
+  },
+  {
+   "game": "pz_zcomp",
+   "title": "بوصلة النجوم",
+   "group": "البحار السبعة",
+   "cues": 2,
+   "material": "حلقة نحاس وإبرة",
+   "note": "قائمة فقط",
+   "policy": "menu-only",
+   "listeningReview": false,
+   "package": {
+    "sha256": "db58ae7bf3e17d64d673d2428bf3a608840c440cab65c4b8a4bc127b02afe6d5",
+    "bytes": 10176796
+   }
+  },
+  {
+   "game": "pz_zroute",
+   "title": "الطريق الآمن",
+   "group": "البحار السبعة",
+   "cues": 2,
+   "material": "مجداف وقارب",
+   "note": "قائمة فقط",
+   "policy": "menu-only",
+   "listeningReview": false,
+   "package": {
+    "sha256": "347e27dad4ed19ea85a6d73ebde82ecb2a4bdf6435a28420638dc4c58f27393e",
+    "bytes": 13237337
+   }
+  },
+  {
+   "game": "pz_zcur",
+   "title": "بوابات المرجان",
+   "group": "البحار السبعة",
+   "cues": 2,
+   "material": "تيار ومرجان",
+   "note": "قائمة فقط",
+   "policy": "menu-only",
+   "listeningReview": false,
+   "package": {
+    "sha256": "024a45afa9b2382734b0e5127a2b2f42e77a3b70a5faab5f05c3f10103871cc2",
+    "bytes": 8973641
+   }
+  },
+  {
+   "game": "pz_zcode",
+   "title": "سجلات القبطان",
+   "group": "البحار السبعة",
+   "cues": 2,
+   "material": "سجل ورقي وريشة",
+   "note": "قائمة فقط",
+   "policy": "menu-only",
+   "listeningReview": false,
+   "package": {
+    "sha256": "20b60042e1850ec9745070456fe16da002d74e94dcf34b3fb8de9c1456760868",
+    "bytes": 6197209
+   }
+  },
+  {
+   "game": "pz_zharp",
+   "title": "قيثارة الحورية",
+   "group": "البحار السبعة",
+   "cues": 2,
+   "material": "إطار القيثارة ومحارة",
+   "note": "قائمة فقط",
+   "policy": "menu-only",
+   "listeningReview": false,
+   "package": {
+    "sha256": "7b101b7335a6c0101c9df4f9b21e407728239fd786a63d59ab01615345b5a8f4",
+    "bytes": 7724299
+   }
+  },
+  {
+   "game": "pz_zshadow",
+   "title": "ظلال الخندق",
+   "group": "البحار السبعة",
+   "cues": 2,
+   "material": "حجر الخندق وفانوس",
+   "note": "قائمة فقط",
+   "policy": "menu-only",
+   "listeningReview": false,
+   "package": {
+    "sha256": "ef4b42750d7ad537b052c7541197fe3cf941421603f2bdacb0747389656257f0",
+    "bytes": 10131888
+   }
+  },
+  {
+   "game": "pz_znim",
+   "title": "لعبة التنين",
+   "group": "البحار السبعة",
+   "cues": 2,
+   "material": "بيض خزفي وسلة",
+   "note": "قائمة فقط",
+   "policy": "menu-only",
+   "listeningReview": false,
+   "package": {
+    "sha256": "cc509338771a6aed55cd49e65ed3ad2b4a28a85a3cd9517d1744f259709f3c56",
+    "bytes": 8065154
+   }
+  },
+  {
+   "game": "pz_zthrone",
+   "title": "عرش المحيط",
+   "group": "البحار السبعة",
+   "cues": 2,
+   "material": "عرش صدفي وختم",
+   "note": "قائمة فقط",
+   "policy": "menu-only",
+   "listeningReview": false,
+   "package": {
+    "sha256": "72a8f39e4904466db4437bffe1cc72146f1abf53bb3d513002502e2361c0f224",
+    "bytes": 8041329
+   }
+  },
+  {
+   "game": "pz_pliar",
+   "title": "التماثيل المتكلمة",
+   "group": "القصر",
+   "cues": 2,
+   "material": "رخام وقاعدة التمثال",
+   "note": "قائمة فقط",
+   "policy": "menu-only",
+   "listeningReview": false,
+   "package": {
+    "sha256": "85cdd8f6858b2ff0c7c5e21d5c3e776e79cf6d93a9796a327e6019a00daeb66f",
+    "bytes": 8782387
+   }
+  },
+  {
+   "game": "pz_pmirror",
+   "title": "مرايا الألوان",
+   "group": "القصر",
+   "cues": 2,
+   "material": "زجاج مطعّم ومسمار",
+   "note": "قائمة فقط",
+   "policy": "menu-only",
+   "listeningReview": false,
+   "package": {
+    "sha256": "0fc3f23a828fb9a4739aa068b482d616467471dde7b8eb36cb828c63f4de96de",
+    "bytes": 13215381
+   }
+  },
+  {
+   "game": "pz_pqueen",
+   "title": "تحدي ملكة المرايا",
+   "group": "القصر",
+   "cues": 2,
+   "material": "تاج وبلورة",
+   "note": "قائمة فقط",
+   "policy": "menu-only",
+   "listeningReview": false,
+   "package": {
+    "sha256": "723da4675fa8bb8aae0a0e94f72cc2de42314db290d6d3e34e5c79652a51e597",
+    "bytes": 4245527
+   }
+  },
+  {
+   "game": "pz_parm",
+   "title": "تركيب الأثر",
+   "group": "القصر",
+   "cues": 2,
+   "material": "تعشيق حجر الأثر",
+   "note": "قائمة فقط",
+   "policy": "menu-only",
+   "listeningReview": false,
+   "package": {
+    "sha256": "9cd08589a7d41c2e37fccad4d478b89e9f587762e44805a49ea3678d34b63d02",
+    "bytes": 7501875
+   }
+  },
+  {
+   "game": "pz_pjail",
+   "title": "شهادات السجناء",
+   "group": "القصر",
+   "cues": 2,
+   "material": "لفافة وخيط",
+   "note": "قائمة فقط",
+   "policy": "menu-only",
+   "listeningReview": false,
+   "package": {
+    "sha256": "3ac06353c3b992dc048ba4a5b6db266977b62e4a90da614bf8308d7033d972e0",
+    "bytes": 6432096
+   }
+  },
+  {
+   "game": "pz_pobs",
+   "title": "الخريطتان الشفافتان",
+   "group": "القصر",
+   "cues": 2,
+   "material": "رق شفاف ومقبض نحاس",
+   "note": "قائمة فقط",
+   "policy": "menu-only",
+   "listeningReview": false,
+   "package": {
+    "sha256": "25fd09b1bf17d940d51a623142d87ce67934d277a5dd6601b5709b82d62cbd02",
+    "bytes": 5129840
+   }
+  },
+  {
+   "game": "pz_peng",
+   "title": "اختبار مهندس الساعات",
+   "group": "القصر",
+   "cues": 2,
+   "material": "جلد مجلد وترس",
+   "note": "قائمة فقط",
+   "policy": "menu-only",
+   "listeningReview": false,
+   "package": {
+    "sha256": "5363114b435a44bb7f68710bd1fa92fe610e21ce7e455c10878acf476a001239",
+    "bytes": 3207767
+   }
+  },
+  {
+   "game": "pz_pcrypt",
+   "title": "النقش المخفي",
+   "group": "القصر",
+   "cues": 2,
+   "material": "حجر وإزميل",
+   "note": "قائمة فقط",
+   "policy": "menu-only",
+   "listeningReview": false,
+   "package": {
+    "sha256": "88a113a66d04c115855c5ef36ae88a3b41ea9c93973244e7ad38c66615df3b0e",
+    "bytes": 2726284
+   }
+  },
+  {
+   "game": "pz_pvalve",
+   "title": "صمامات الأعماق",
+   "group": "القصر",
+   "cues": 2,
+   "material": "مقبض صمام وخزان",
+   "note": "قائمة فقط",
+   "policy": "menu-only",
+   "listeningReview": false,
+   "package": {
+    "sha256": "e2b2db5a85eee2b3cf72dc314a108ba1c0c167a899c9e2c089f4984c9d5dca39",
+    "bytes": 1909654
+   }
+  },
+  {
+   "game": "pz_plast",
+   "title": "تحدي السجين الأخير",
+   "group": "القصر",
+   "cues": 2,
+   "material": "ورقة وختم شمع",
+   "note": "قائمة فقط",
+   "policy": "menu-only",
+   "listeningReview": false,
+   "package": {
+    "sha256": "877879c8832387d073f21758cdc8c911b21d18d095dc6041bb7ebb23c9ca272e",
+    "bytes": 2835449
+   }
+  },
+  {
+   "game": "pz_pdragon",
+   "title": "لغة التنانين",
+   "group": "القصر",
+   "cues": 2,
+   "material": "جوهرة وإطار تنين",
+   "note": "قائمة فقط",
+   "policy": "menu-only",
+   "listeningReview": false,
+   "package": {
+    "sha256": "d451e61d190bb8b21dcc237b8650b3b1e52a3f49ab4f0fc616a7fcad9ccd2120",
+    "bytes": 2646757
+   }
+  },
+  {
+   "game": "pz_phall",
+   "title": "قاعة الملوك السبعة",
+   "group": "القصر",
+   "cues": 2,
+   "material": "قرص عرش مسنن",
+   "note": "قائمة فقط",
+   "policy": "menu-only",
+   "listeningReview": false,
+   "package": {
+    "sha256": "f5963bd1770eb7a844aa043f0d51aa3b2b2c3d3aa3b82ec82e97ff1e09d368a0",
+    "bytes": 1506329
+   }
+  },
+  {
+   "game": "pz_pheart",
+   "title": "القلب الأخير",
+   "group": "القصر",
+   "cues": 2,
+   "material": "عارضة نحاسية وحلقة",
+   "note": "قائمة فقط",
+   "policy": "menu-only",
+   "listeningReview": false,
+   "package": {
+    "sha256": "a6d0a182882db2f90857f655f365f450b3c59ee05b3f8fb2b5113b486a355770",
+    "bytes": 1785221
+   }
+  },
+  {
+   "game": "pz_aroot",
+   "title": "ممرات راعي الجذور",
+   "group": "أثران",
+   "cues": 2,
+   "material": "طوف وجذور وماء",
+   "note": "قائمة فقط",
+   "policy": "menu-only",
+   "listeningReview": false,
+   "package": {
+    "sha256": "1db1bf452a2cf2dbff2ea605e925cb266ee0d494d84f24c2ab19c216ed905699",
+    "bytes": 2887428
+   }
+  },
+  {
+   "game": "pz_aring",
+   "title": "شجرة الأسماء",
+   "group": "أثران",
+   "cues": 2,
+   "material": "لحاء وشريحة خشب",
+   "note": "قائمة فقط",
+   "policy": "menu-only",
+   "listeningReview": false,
+   "package": {
+    "sha256": "894846984845a8c41bd964d562775b9edd2a1153f4fe839487973c5c2a808dc1",
+    "bytes": 2025365
+   }
+  },
+  {
+   "game": "pz_ashade",
+   "title": "ساعة الظل",
+   "group": "أثران",
+   "cues": 2,
+   "material": "عمود ورمل",
+   "note": "قائمة فقط",
+   "policy": "menu-only",
+   "listeningReview": false,
+   "package": {
+    "sha256": "84ad71ca4a6a6a7829dddc88a703be2f9512a723d6d522dd231267f02b85face",
+    "bytes": 1791690
+   }
+  },
+  {
+   "game": "pz_aswarm",
+   "title": "سرب البياض",
+   "group": "أثران",
+   "cues": 2,
+   "material": "جناح رقيق وحفرية",
+   "note": "قائمة فقط",
+   "policy": "menu-only",
+   "listeningReview": false,
+   "package": {
+    "sha256": "8815baaf7e07f350ea8bed7b11e6f7e70f2f5caabee1e3041c2b948151ea4fa9",
+    "bytes": 2925668
+   }
+  },
+  {
+   "game": "pz_aecho",
+   "title": "مصدر الصوت",
+   "group": "أثران",
+   "cues": 2,
+   "material": "بوق حجري ساكن",
+   "note": "قائمة فقط",
+   "policy": "menu-only",
+   "listeningReview": false,
+   "package": {
+    "sha256": "8d0b6b43aae6d0a7565b4bf699fae1f42083180882210adf4ee2eb93515b9364",
+    "bytes": 2614108
+   }
+  },
+  {
+   "game": "pz_avsong",
+   "title": "الوادي يغني",
+   "group": "أثران",
+   "cues": 2,
+   "material": "حافة مفتاح حجري",
+   "note": "قائمة فقط",
+   "policy": "menu-only",
+   "listeningReview": false,
+   "package": {
+    "sha256": "325692c802c7170c5a6b536a0241ae840fa4781354fed22df759c8be68e7bca6",
+    "bytes": 1234078
+   }
+  },
+  {
+   "game": "pz_agiant",
+   "title": "عادات العمالقة",
+   "group": "أثران",
+   "cues": 2,
+   "material": "أثر ثقيل وتربة",
+   "note": "قائمة فقط",
+   "policy": "menu-only",
+   "listeningReview": false,
+   "package": {
+    "sha256": "b5b0ef76bbf13a7b00c66994b705fffb051d4cfc0332af2af7f40aaa65e7d342",
+    "bytes": 3196931
+   }
+  },
+  {
+   "game": "pz_aherd",
+   "title": "عبور القطيع",
+   "group": "أثران",
+   "cues": 2,
+   "material": "عبور القطيع والعشب",
+   "note": "قائمة فقط",
+   "policy": "menu-only",
+   "listeningReview": false,
+   "package": {
+    "sha256": "266b8f14776c3003f8fdc09e22648ff435cdc64503b1b9bd67339cb5ea9ad282",
+    "bytes": 2951518
+   }
+  },
+  {
+   "game": "pz_abridge",
+   "title": "جسور الضباب",
+   "group": "أثران",
+   "cues": 2,
+   "material": "دعامة وحبل الجسر",
+   "note": "قائمة فقط",
+   "policy": "menu-only",
+   "listeningReview": false,
+   "package": {
+    "sha256": "32539f2d1420aa163b4562ff3e15bca8fda1217879935d804f8a4f19a36feeab",
+    "bytes": 1566253
+   }
+  },
+  {
+   "game": "pz_asilent",
+   "title": "الماء الصافي",
+   "group": "أثران",
+   "cues": 2,
+   "material": "شاطئ بحيرة",
+   "note": "قائمة فقط",
+   "policy": "menu-only",
+   "listeningReview": false,
+   "package": {
+    "sha256": "d36b4e8d81d61fafdb610d98f7bd0aeafb83187ca3e42319bf6574d51f90d323",
+    "bytes": 2357908
+   }
+  },
+  {
+   "game": "pz_alayer",
+   "title": "طبقات الزمن",
+   "group": "أثران",
+   "cues": 2,
+   "material": "حجر طبقي وتربة",
+   "note": "قائمة فقط",
+   "policy": "menu-only",
+   "listeningReview": false,
+   "package": {
+    "sha256": "d1829fdb6a4ea69b59f47ec90c43a12c52f2e720499ac0384d3c6d202d413070",
+    "bytes": 3245746
+   }
+  },
+  {
+   "game": "pz_asong",
+   "title": "أغاني الأعماق",
+   "group": "أثران",
+   "cues": 2,
+   "material": "سطح ماء بعيد",
+   "note": "قائمة فقط",
+   "policy": "menu-only",
+   "listeningReview": false,
+   "package": {
+    "sha256": "8889d1f408e65e4a2195b3c9ec47fe1030a850e0299b1dd58b11a5e13d135cf7",
+    "bytes": 2014724
+   }
+  },
+  {
+   "game": "pz_aflow",
+   "title": "مفترقات التيار",
+   "group": "أثران",
+   "cues": 2,
+   "material": "حوض وشعب مائية",
+   "note": "قائمة فقط",
+   "policy": "menu-only",
+   "listeningReview": false,
+   "package": {
+    "sha256": "e9d4e9a0b12c64f38e7d7c86c45c28a96a98c452c304d8cefe4c947c96696d3c",
+    "bytes": 2041032
+   }
+  },
+  {
+   "game": "pz_arelic",
+   "title": "أرشيف الآثار الأولى",
+   "group": "أثران",
+   "cues": 2,
+   "material": "شظايا خزفية",
+   "note": "قائمة فقط",
+   "policy": "menu-only",
+   "listeningReview": false,
+   "package": {
+    "sha256": "5ea543acb0a0f73068fb87a46c598f4025b1a2fc61bfab20918bf02e30135a8a",
+    "bytes": 3903861
+   }
+  },
+  {
+   "game": "pz_aheart",
+   "title": "قلب أَثْرَان",
+   "group": "أثران",
+   "cues": 2,
+   "material": "رق وشاطئ ومفتاح",
+   "note": "قائمة فقط",
+   "policy": "menu-only",
+   "listeningReview": false,
+   "package": {
+    "sha256": "ed40e92d8b5214c993cb01a98710e20b9ac37960f61a8ecb497ca61887553415",
+    "bytes": 4278907
+   }
+  },
+  {
+   "game": "NG04",
+   "title": "قصر الذاكرة",
+   "group": "ألعاب العقل",
+   "cues": 2,
+   "material": "stone+paper",
+   "note": "خارج القياس",
+   "policy": "measurement-silence",
+   "listeningReview": false,
+   "package": {
+    "sha256": "47ed324240e9aeff346cde85fe6c32bcc2ebfaabae776364243fd95db79c4156",
+    "bytes": 17059591
+   }
+  },
+  {
+   "game": "NG07",
+   "title": "الخريطة المقلوبة",
+   "group": "ألعاب العقل",
+   "cues": 2,
+   "material": "paper+wood",
+   "note": "خارج القياس",
+   "policy": "measurement-silence",
+   "listeningReview": false,
+   "package": {
+    "sha256": "33b56139a5971a21a4f886439000f7186540d762db40540bcd607cbfcb7cb008",
+    "bytes": 5744765
+   }
+  },
+  {
+   "game": "NG08",
+   "title": "المدينة الدوارة",
+   "group": "ألعاب العقل",
+   "cues": 2,
+   "material": "stone+gear",
+   "note": "خارج القياس",
+   "policy": "measurement-silence",
+   "listeningReview": false,
+   "package": {
+    "sha256": "dc3e0e10f32c7233040a43cecc02b64cc60680b91cc4af672942d195b41e03a9",
+    "bytes": 5686241
+   }
+  },
+  {
+   "game": "NG09",
+   "title": "طي الورق",
+   "group": "ألعاب العقل",
+   "cues": 2,
+   "material": "paper+cloth",
+   "note": "خارج القياس",
+   "policy": "measurement-silence",
+   "listeningReview": false,
+   "package": {
+    "sha256": "7381a85c9688ee33664a3c5eea96e09342947cdeaa6a6c45d7ddf407beff33ca",
+    "bytes": 6095626
+   }
+  },
+  {
+   "game": "NG15",
+   "title": "السائق اليقظ",
+   "group": "ألعاب العقل",
+   "cues": 2,
+   "material": "cloth+wood",
+   "note": "خارج القياس",
+   "policy": "measurement-silence",
+   "listeningReview": false,
+   "package": {
+    "sha256": "ddccc2d493d2ff507d7694709ccc176f399160cbacb8e90de4ee025165733401",
+    "bytes": 5590838
+   }
+  },
+  {
+   "game": "NG16",
+   "title": "الرادار",
+   "group": "ألعاب العقل",
+   "cues": 2,
+   "material": "glass+cloth",
+   "note": "خارج القياس",
+   "policy": "measurement-silence",
+   "listeningReview": false,
+   "package": {
+    "sha256": "3809654c0a971fd354560e9d3cba60e6ff7f2f2e2381801eadb7b210d4f23baf",
+    "bytes": 7341750
+   }
+  },
+  {
+   "game": "NG17",
+   "title": "ساحة التحويل",
+   "group": "ألعاب العقل",
+   "cues": 2,
+   "material": "wood+gear",
+   "note": "خارج القياس",
+   "policy": "measurement-silence",
+   "listeningReview": false,
+   "package": {
+    "sha256": "a1198dfa8291d0aad1c35ce5f3a7b2bab99f24bfef4e740d2f8194c0a15493e3",
+    "bytes": 6187496
+   }
+  },
+  {
+   "game": "NG21",
+   "title": "سرب الفراشات",
+   "group": "ألعاب العقل",
+   "cues": 2,
+   "material": "cloth+paper",
+   "note": "خارج القياس",
+   "policy": "measurement-silence",
+   "listeningReview": false,
+   "package": {
+    "sha256": "8dd5042e2b59edef0227c1d493c5575353a53b67e6fd7794a9119bbee8126d09",
+    "bytes": 5528633
+   }
+  },
+  {
+   "game": "NG24",
+   "title": "عين التقدير",
+   "group": "ألعاب العقل",
+   "cues": 2,
+   "material": "glass+paper",
+   "note": "خارج القياس",
+   "policy": "measurement-silence",
+   "listeningReview": false,
+   "package": {
+    "sha256": "d4148d782777ab906ba4eedc36970d5d954741de4093021351676024c9237ed5",
+    "bytes": 4955192
+   }
+  },
+  {
+   "game": "dual",
+   "title": "الثنائي N-Back النسخة الكلاسيكية",
+   "group": "ألعاب العقل",
+   "cues": 2,
+   "material": "wood+cloth",
+   "note": "خارج القياس",
+   "policy": "measurement-silence",
+   "listeningReview": false,
+   "package": {
+    "sha256": "346eee4038fb41f06cb61d4addbf04e7b1fbb2abd2a89c803d394e1b792e8998",
+    "bytes": 4516568
+   }
+  },
+  {
+   "game": "crash",
+   "title": "الدخيل",
+   "group": "ألعاب العقل",
+   "cues": 2,
+   "material": "glass+wood",
+   "note": "خارج القياس",
+   "policy": "measurement-silence",
+   "listeningReview": false,
+   "package": {
+    "sha256": "27365c6cb9c988c5fd901484ad2ee62c96114c15c1ffe33bb64dcfa3186177c9",
+    "bytes": 4952898
+   }
+  },
+  {
+   "game": "loci",
+   "title": "قصر الذاكرة النسخة الكلاسيكية",
+   "group": "ألعاب العقل",
+   "cues": 2,
+   "material": "stone+wood",
+   "note": "خارج القياس",
+   "policy": "measurement-silence",
+   "listeningReview": false,
+   "package": {
+    "sha256": "3f0e0efa123da143e8bc7cfe863ca08008972393bb272b2e8a84c17f4b29a91c",
+    "bytes": 4592617
+   }
+  },
+  {
+   "game": "faces",
+   "title": "الأسماء والوجوه",
+   "group": "ألعاب العقل",
+   "cues": 2,
+   "material": "paper+cloth",
+   "note": "خارج القياس",
+   "policy": "measurement-silence",
+   "listeningReview": false,
+   "package": {
+    "sha256": "21c9d775b24a239dd93783d1e8c3e92e763500519b07f26c070e84ea49c59ee7",
+    "bytes": 9227888
+   }
+  },
+  {
+   "game": "scene",
+   "title": "التفاصيل الدقيقة",
+   "group": "ألعاب العقل",
+   "cues": 2,
+   "material": "glass+paper",
+   "note": "خارج القياس",
+   "policy": "measurement-silence",
+   "listeningReview": false,
+   "package": {
+    "sha256": "a8adb5ef09f73e017239c2994547c6d258bd04a76ca84ba9a904edfa680951f2",
+    "bytes": 4822326
+   }
+  },
+  {
+   "game": "symspan",
+   "title": "المرآة والمواقع",
+   "group": "ألعاب العقل",
+   "cues": 2,
+   "material": "glass+cloth",
+   "note": "خارج القياس",
+   "policy": "measurement-silence",
+   "listeningReview": false,
+   "package": {
+    "sha256": "3b6f0cbb4fcde2bec33e580a0253f60e8d68a8468b67392f5d46c88646eac02b",
+    "bytes": 4646540
+   }
+  },
+  {
+   "game": "fold",
+   "title": "طيّ الورق النسخة الكلاسيكية",
+   "group": "ألعاب العقل",
+   "cues": 2,
+   "material": "paper",
+   "note": "خارج القياس",
+   "policy": "measurement-silence",
+   "listeningReview": false,
+   "package": {
+    "sha256": "02c260da8d74425f880d1d9676fdd83c83504e19cb1f2f8b1dcd0f4b92114df6",
+    "bytes": 5283571
+   }
+  },
+  {
+   "game": "matrix",
+   "title": "المصفوفات",
+   "group": "ألعاب العقل",
+   "cues": 2,
+   "material": "stone+glass",
+   "note": "خارج القياس",
+   "policy": "measurement-silence",
+   "listeningReview": false,
+   "package": {
+    "sha256": "ca8e67ffb39c42251ce85f27d27cd286f5953a8a43f1cf04d4c298d5638ff2ca",
+    "bytes": 5345954
+   }
+  },
+  {
+   "game": "hawk",
+   "title": "عين الصقر النسخة الكلاسيكية",
+   "group": "ألعاب العقل",
+   "cues": 2,
+   "material": "cloth+stone",
+   "note": "خارج القياس",
+   "policy": "measurement-silence",
+   "listeningReview": false,
+   "package": {
+    "sha256": "63d0700e26d54aee3a3e1b5e6460b4cab16728ad5c76c9183393a5220de0cfc0",
+    "bytes": 4633640
+   }
+  },
+  {
+   "game": "glance",
+   "title": "لمحة العين",
+   "group": "ألعاب العقل",
+   "cues": 2,
+   "material": "glass",
+   "note": "خارج القياس",
+   "policy": "measurement-silence",
+   "listeningReview": false,
+   "package": {
+    "sha256": "b936428104090f3f80421d75b6afa1cf212cbc75e7f58bf461f4dc6ab390e50b",
+    "bytes": 4556577
+   }
+  },
+  {
+   "game": "dd",
+   "title": "القرار المزدوج",
+   "group": "ألعاب العقل",
+   "cues": 2,
+   "material": "wood+cloth",
+   "note": "خارج القياس",
+   "policy": "measurement-silence",
+   "listeningReview": false,
+   "package": {
+    "sha256": "fc1335dbfca9fc599461765786fce83c0037707bb7bcdfb46dc61539e8da4641",
+    "bytes": 5126198
+   }
+  },
+  {
+   "game": "racer",
+   "title": "السائق اليقظ النسخة الكلاسيكية",
+   "group": "ألعاب العقل",
+   "cues": 2,
+   "material": "cloth+gear",
+   "note": "خارج القياس",
+   "policy": "measurement-silence",
+   "listeningReview": false,
+   "package": {
+    "sha256": "790af5a8a0fd62f78b1f45c5f7560e68eed5b13cd0a39144c722294e646fd314",
+    "bytes": 4601436
+   }
+  },
+  {
+   "game": "radar",
+   "title": "الرادار النسخة الكلاسيكية",
+   "group": "ألعاب العقل",
+   "cues": 2,
+   "material": "metal+glass",
+   "note": "خارج القياس",
+   "policy": "measurement-silence",
+   "listeningReview": false,
+   "package": {
+    "sha256": "8e63ea7cd7de4f868f4a584453410f59852fcda8d22d995a252d70365170c297",
+    "bytes": 4354197
+   }
+  },
+  {
+   "game": "mot",
+   "title": "تتبع الكرات",
+   "group": "ألعاب العقل",
+   "cues": 2,
+   "material": "cloth+glass",
+   "note": "خارج القياس",
+   "policy": "measurement-silence",
+   "listeningReview": false,
+   "package": {
+    "sha256": "4a9742e90ec5c1f720b1ba33cc31c1f669f4b834f74f4f4208b4bcdec7126a07",
+    "bytes": 4623720
+   }
+  },
+  {
+   "game": "brake",
+   "title": "مكبح الاستجابة",
+   "group": "ألعاب العقل",
+   "cues": 2,
+   "material": "wood+stone",
+   "note": "خارج القياس",
+   "policy": "measurement-silence",
+   "listeningReview": false,
+   "package": {
+    "sha256": "cc4982297d4d9cf86634623bff9cee080fbedca620501b078e0d4c819953c263",
+    "bytes": 4743573
+   }
+  },
+  {
+   "game": "conf",
+   "title": "متأكد؟",
+   "group": "ألعاب العقل",
+   "cues": 2,
+   "material": "paper+glass",
+   "note": "خارج القياس",
+   "policy": "measurement-silence",
+   "listeningReview": false,
+   "package": {
+    "sha256": "05e84e719a828164d040fcaf88683e220d60a68c08187ea3a848cdbb7ccf4a38",
+    "bytes": 4754130
+   }
+  },
+  {
+   "game": "dx_pack",
+   "title": "ألواح الجسر",
+   "group": "ألعاب العقل",
+   "cues": 2,
+   "material": "wood",
+   "note": "خارج القياس",
+   "policy": "measurement-silence",
+   "listeningReview": false,
+   "package": {
+    "sha256": "ef966c3637ca0e345217f918fc35e031764802ffe95cc9fc1aac77ca3e94395a",
+    "bytes": 4638746
+   }
+  },
+  {
+   "game": "dx_signal",
+   "title": "نافذة الإشارة النسخة الكلاسيكية",
+   "group": "ألعاب العقل",
+   "cues": 2,
+   "material": "cloth+bell",
+   "note": "خارج القياس",
+   "policy": "measurement-silence",
+   "listeningReview": false,
+   "package": {
+    "sha256": "56b814f2e59c67d10859a1eab0743f87af664018e204aad3eda7f582ef47ed47",
+    "bytes": 5218377
+   }
+  },
+  {
+   "game": "dx_search",
+   "title": "الرسالة المشوشة",
+   "group": "ألعاب العقل",
+   "cues": 2,
+   "material": "paper+cloth",
+   "note": "خارج القياس",
+   "policy": "measurement-silence",
+   "listeningReview": false,
+   "package": {
+    "sha256": "b9480aa031e5b28874656bb8ad4f48ccb92b227c2e57bcd5959c25626aeae034",
+    "bytes": 6665651
+   }
+  },
+  {
+   "game": "NG03",
+   "title": "متحف الذاكرة",
+   "group": "ألعاب العقل",
+   "cues": 2,
+   "material": "glass+wood",
+   "note": "خارج القياس",
+   "policy": "measurement-silence",
+   "listeningReview": false,
+   "package": {
+    "sha256": "96131e61b9b25db91ec2049fe2ce8bf756f05fb9a8e17931c16d21041d4331c2",
+    "bytes": 23452444
+   }
+  },
+  {
+   "game": "NG10",
+   "title": "محقق الأنماط",
+   "group": "ألعاب العقل",
+   "cues": 2,
+   "material": "wood+glass",
+   "note": "خارج القياس",
+   "policy": "measurement-silence",
+   "listeningReview": false,
+   "package": {
+    "sha256": "579d6ff8a95bb0a7ae15c7bc93b458858df3fd7bb5aedcec479c94fc8065d01f",
+    "bytes": 6672143
+   }
+  },
+  {
+   "game": "NG22",
+   "title": "مختبر السببية",
+   "group": "ألعاب العقل",
+   "cues": 2,
+   "material": "gear+glass",
+   "note": "خارج القياس",
+   "policy": "measurement-silence",
+   "listeningReview": false,
+   "package": {
+    "sha256": "08d52d900417159637d958025d49572e11ab08f3d846805b106aa9819364fce8",
+    "bytes": 6260689
+   }
+  },
+  {
+   "game": "NG23",
+   "title": "ثمن المعلومة",
+   "group": "ألعاب العقل",
+   "cues": 2,
+   "material": "metal+paper",
+   "note": "خارج القياس",
+   "policy": "measurement-silence",
+   "listeningReview": false,
+   "package": {
+    "sha256": "b10a1184b1ef02ec54ba65b160c7d7794a3016d77f1c48e691d2545ebac8d0e8",
+    "bytes": 6842017
+   }
+  },
+  {
+   "game": "NG06",
+   "title": "لا تنسَ!",
+   "group": "ألعاب العقل",
+   "cues": 2,
+   "material": "paper+bell",
+   "note": "خارج القياس",
+   "policy": "measurement-silence",
+   "listeningReview": false,
+   "package": {
+    "sha256": "c557d5262af720cb7fb25c45acad7b050f4517493bc81a00e1ecad182801244b",
+    "bytes": 5902949
+   }
+  },
+  {
+   "game": "NG13",
+   "title": "أوركسترا الذاكرة",
+   "group": "ألعاب العقل",
+   "cues": 2,
+   "material": "cloth+wood",
+   "note": "خارج القياس",
+   "policy": "measurement-silence",
+   "listeningReview": false,
+   "package": {
+    "sha256": "82e1d29fbb450ccba875dff3720ae6be476a43f45534ba21e5df827c44eb512e",
+    "bytes": 5471387
+   }
+  },
+  {
+   "game": "NG25",
+   "title": "محطة الأولويات",
+   "group": "ألعاب العقل",
+   "cues": 2,
+   "material": "wood+metal",
+   "note": "خارج القياس",
+   "policy": "measurement-silence",
+   "listeningReview": false,
+   "package": {
+    "sha256": "a4351267711c107ef5ac6404df0e66322f2b5f3eba4d677e8cdda526b4a5d6aa",
+    "bytes": 6161661
+   }
+  },
+  {
+   "game": "juggle",
+   "title": "الأرقام الطائرة",
+   "group": "ألعاب العقل",
+   "cues": 2,
+   "material": "cloth+glass",
+   "note": "خارج القياس",
+   "policy": "measurement-silence",
+   "listeningReview": false,
+   "package": {
+    "sha256": "b9bd41d938a1b0c1e5c4b480a598f697ff4de506846e963e929af09cfacc17bf",
+    "bytes": 4290211
+   }
+  },
+  {
+   "game": "cards",
+   "title": "بطاقاتي",
+   "group": "ألعاب العقل",
+   "cues": 2,
+   "material": "paper+wood",
+   "note": "خارج القياس",
+   "policy": "measurement-silence",
+   "listeningReview": false,
+   "package": {
+    "sha256": "d980975973c0491d21eee418c4e35366363c53ddf488a1b3af4eddbe50e41841",
+    "bytes": 5219749
+   }
+  },
+  {
+   "game": "mylist",
+   "title": "قصر ذاكرتك",
+   "group": "ألعاب العقل",
+   "cues": 2,
+   "material": "wood+paper",
+   "note": "خارج القياس • تشابه موجي ٠٫٨٢",
+   "policy": "measurement-silence",
+   "listeningReview": true,
+   "package": {
+    "sha256": "9579b868f3f4c68e09690fdea5fe8f7a55832836e229775d69ab4685ac9d1bab",
+    "bytes": 5341164
+   }
+  },
+  {
+   "game": "pm",
+   "title": "لا تنسَ! النسخة الكلاسيكية",
+   "group": "ألعاب العقل",
+   "cues": 2,
+   "material": "metal+cloth",
+   "note": "خارج القياس",
+   "policy": "measurement-silence",
+   "listeningReview": false,
+   "package": {
+    "sha256": "c22420a156353bd004c93019c7c7274c4d5b095b548500d76365ac8df2528d56",
+    "bytes": 4832801
+   }
+  },
+  {
+   "game": "piano",
+   "title": "العازف",
+   "group": "ألعاب العقل",
+   "cues": 2,
+   "material": "cloth+stone",
+   "note": "خارج القياس",
+   "policy": "measurement-silence",
+   "listeningReview": false,
+   "package": {
+    "sha256": "f40aaa3dcb91767ffedb8f52e192b956d23970339ad83c3e3f2a5332411a26ba",
+    "bytes": 4462644
+   }
+  },
+  {
+   "game": "revspan",
+   "title": "الذاكرة العكسية",
+   "group": "ألعاب العقل",
+   "cues": 2,
+   "material": "wood+glass",
+   "note": "خارج القياس",
+   "policy": "measurement-silence",
+   "listeningReview": false,
+   "package": {
+    "sha256": "be43fd15ad163556bf826ff30cbaff0a640beb7eaad7fb2adac25c7f631d1dce",
+    "bytes": 4726444
+   }
+  },
+  {
+   "game": "mmap",
+   "title": "الخريطة المقلوبة النسخة الكلاسيكية",
+   "group": "ألعاب العقل",
+   "cues": 2,
+   "material": "paper+metal",
+   "note": "خارج القياس",
+   "policy": "measurement-silence",
+   "listeningReview": false,
+   "package": {
+    "sha256": "ddf0e37172d7d1b5d065c73ceaa460f165af10217f5f7aa9a951776cbdd9e6ae",
+    "bytes": 5288916
+   }
+  },
+  {
+   "game": "compass",
+   "title": "البوصلة",
+   "group": "ألعاب العقل",
+   "cues": 2,
+   "material": "metal+wood",
+   "note": "خارج القياس",
+   "policy": "measurement-silence",
+   "listeningReview": false,
+   "package": {
+    "sha256": "491e4a41fdabf7510445e21e09f4fc3788b68ada7f819c7b0314372f2a00f808",
+    "bytes": 4926992
+   }
+  },
+  {
+   "game": "nav",
+   "title": "الملّاح",
+   "group": "ألعاب العقل",
+   "cues": 2,
+   "material": "water+wood",
+   "note": "خارج القياس",
+   "policy": "measurement-silence",
+   "listeningReview": false,
+   "package": {
+    "sha256": "f75271b66d90930ecb522e96aab4ee8badea1d6d95251c61daf5ef3ead68128f",
+    "bytes": 4574903
+   }
+  },
+  {
+   "game": "series",
+   "title": "سلاسل الأنماط",
+   "group": "ألعاب العقل",
+   "cues": 2,
+   "material": "wood+metal",
+   "note": "خارج القياس",
+   "policy": "measurement-silence",
+   "listeningReview": false,
+   "package": {
+    "sha256": "e986d18778140bbac87034544e297c12bad4539bd04be6ce12cc808d773dee03",
+    "bytes": 4776714
+   }
+  },
+  {
+   "game": "xw",
+   "title": "الكلمات المتقاطعة",
+   "group": "ألعاب العقل",
+   "cues": 2,
+   "material": "paper+gear",
+   "note": "خارج القياس",
+   "policy": "measurement-silence",
+   "listeningReview": false,
+   "package": {
+    "sha256": "06ce84406d4278dd24575808d0ff7727411a436afafa0d32ff9c01a9b63f40f5",
+    "bytes": 4823432
+   }
+  },
+  {
+   "game": "deduce",
+   "title": "محقق القواعد",
+   "group": "ألعاب العقل",
+   "cues": 2,
+   "material": "gear+wood",
+   "note": "خارج القياس",
+   "policy": "measurement-silence",
+   "listeningReview": false,
+   "package": {
+    "sha256": "f6db06cec7f838297d476b00d614276962dc104d88a0f1e458df09e1011e6384",
+    "bytes": 5152431
+   }
+  },
+  {
+   "game": "steps",
+   "title": "الخطوات الذكية",
+   "group": "ألعاب العقل",
+   "cues": 2,
+   "material": "stone+wood",
+   "note": "خارج القياس",
+   "policy": "measurement-silence",
+   "listeningReview": false,
+   "package": {
+    "sha256": "b46ea4eeb17a0fbcf02448006750b7878b05b5ea64b3cc4ad136b1fbcea5b4dc",
+    "bytes": 4879731
+   }
+  },
+  {
+   "game": "sw",
+   "title": "القاعدة المتغيرة",
+   "group": "ألعاب العقل",
+   "cues": 2,
+   "material": "gear+paper",
+   "note": "خارج القياس",
+   "policy": "measurement-silence",
+   "listeningReview": false,
+   "package": {
+    "sha256": "fd1ef86e089d43e9f36b35d96559eb626015719c3a66a0dcbbd35b62464f2676",
+    "bytes": 4639049
+   }
+  },
+  {
+   "game": "dx_cargo",
+   "title": "حمولة القبطان",
+   "group": "ألعاب العقل",
+   "cues": 2,
+   "material": "wood+water",
+   "note": "خارج القياس",
+   "policy": "measurement-silence",
+   "listeningReview": false,
+   "package": {
+    "sha256": "1abd4d9c031616cfe2e38d5ed0def32b7ecdb25214997f22d69390b33ba3adf0",
+    "bytes": 5156971
+   }
+  },
+  {
+   "game": "dx_sort",
+   "title": "مصنع القواعد",
+   "group": "ألعاب العقل",
+   "cues": 2,
+   "material": "gear+metal",
+   "note": "خارج القياس",
+   "policy": "measurement-silence",
+   "listeningReview": false,
+   "package": {
+    "sha256": "0f1e1e43bf111471570dce7dbebecda721246efa5289893dbe4f50f1f85834b1",
+    "bytes": 6743304
+   }
+  },
+  {
+   "game": "dx_route",
+   "title": "طريق الإنقاذ",
+   "group": "ألعاب العقل",
+   "cues": 2,
+   "material": "water+stone",
+   "note": "خارج القياس",
+   "policy": "measurement-silence",
+   "listeningReview": false,
+   "package": {
+    "sha256": "f0b0c966a1620bb3e38c0a3090a3b1947cd0148b69b6abea9493b96b4365ea54",
+    "bytes": 6367588
+   }
+  },
+  {
+   "game": "dx_memory",
+   "title": "شفرة المنارة",
+   "group": "ألعاب العقل",
+   "cues": 2,
+   "material": "glass+metal",
+   "note": "خارج القياس",
+   "policy": "measurement-silence",
+   "listeningReview": false,
+   "package": {
+    "sha256": "3c095389c61dbfd94f3c9e406c655ac768a528fcf79320b6c3ffbb7bcafb56b3",
+    "bytes": 5700014
+   }
+  },
+  {
+   "game": "dx_balance",
+   "title": "ميزان الميناء",
+   "group": "ألعاب العقل",
+   "cues": 2,
+   "material": "metal+wood",
+   "note": "خارج القياس",
+   "policy": "measurement-silence",
+   "listeningReview": false,
+   "package": {
+    "sha256": "76d3f38fd7610c7e7a7addb26bd27124863329aed586f54a639dbfbad347adb9",
+    "bytes": 5663216
+   }
+  },
+  {
+   "game": "dx_turn",
+   "title": "بوصلة المستكشف",
+   "group": "ألعاب العقل",
+   "cues": 2,
+   "material": "metal+glass",
+   "note": "خارج القياس",
+   "policy": "measurement-silence",
+   "listeningReview": false,
+   "package": {
+    "sha256": "993a893b6dd4e9d2d3d56432eb686cd10a93fdc4c1eec616795c22d95c911607",
+    "bytes": 5253552
+   }
+  },
+  {
+   "game": "dx_order",
+   "title": "خطة الإقلاع",
+   "group": "ألعاب العقل",
+   "cues": 2,
+   "material": "paper+wood",
+   "note": "خارج القياس",
+   "policy": "measurement-silence",
+   "listeningReview": false,
+   "package": {
+    "sha256": "f5850653361c5be0acbba22952fbaf5b2440ebded249c830cc27b4c7f7828afc",
+    "bytes": 5345103
+   }
+  }
+ ]
+}

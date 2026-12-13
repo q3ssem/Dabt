@@ -16,6 +16,15 @@ export const CUES=Object.freeze(['entry','engage','settle','finish']);
 export const ENGAGE_GAP_MS=100;          // register guard: «فاصلة 100ms»
 export const SETTLE_WINDOW_MS=100;       // «استبدل engage في الحركات القصيرة ولا تجمعهما»
 export const MAX_GAMES_WARM=2;           // resource budget: cue media kept for the current and the previous game
+export const SETTLE_MAX_MS=1500;         // longest visual settle watched after an accepted action
+// Was the action accepted? Engines answer true / {accepted} / {ok}; anything else (false, undefined, a denied
+// stage, a rejected move) counts as not accepted, so an unclear answer stays silent instead of misleading.
+// Acceptance of a move. Drivers that report it (true / {accepted|ok:true}) decide; drivers that return nothing
+// (legacy runtime) are judged by the host's public snapshot: accepted = the game state changed. false / {accepted:false}
+// / {ok:false} are always rejections. 'hint' is a help request, not a move: never a cue.
+export const accepted=(r,before,after,action)=>{if(action?.type==='hint')return false;if(r===true)return true;if(r===false)return false;
+ if(r&&typeof r==='object'&&('accepted' in r||'ok' in r))return r.accepted===true||r.ok===true;
+ if(before===undefined||after===undefined)return false;try{return JSON.stringify(before)!==JSON.stringify(after)}catch{return false}};
 
 // Pure decision. Every guard of the acoustic register that can be checked from the shell lives here, so it is
 // unit-tested without a browser. Returns {cue, reason} or {cue:null, reason}.
@@ -27,7 +36,7 @@ export function decide(state,req){
  if(state.hidden)return {cue:null,reason:'hidden'};
  if(state.measuring?.has(req.game))return {cue:null,reason:'measurement-silence'};
  let cue=req.cue;
- if(cue==='engage'&&g.replace?.engage)cue=g.replace.engage;             // e.g. pz_pclock escapement, pz_scale hinge
+ if(g.replace?.[cue])cue=g.replace[cue];                                // e.g. pz_pclock engage→escapement, pz_scale settle→hinge
  if(!g.cues?.[cue])return {cue:null,reason:'cue-not-approved'};
  const last=state.last?.get(req.game)??{};
  if(req.cue==='engage'&&req.at-(last.engage??-Infinity)<ENGAGE_GAP_MS)return {cue:null,reason:'engage-gap'};
@@ -49,7 +58,7 @@ export function createExperience({runtime,doc=globalThis.document,base,now=()=>p
  const fmt=doc?pickFormat(t=>doc.createElement('audio').canPlayType(t)):null;
  const warm=new Map();                    // game -> Map(cue -> media); LRU by insertion order
  let current=null;
- const rounds=new Map();
+ const rounds=new Map(),menuVisits=new Map();
  const history=[];
  const url=p=>new URL(p,base).href;
  function mediaFor(game,cue){
@@ -83,16 +92,44 @@ export function createExperience({runtime,doc=globalThis.document,base,now=()=>p
   return n;
  }
  const api={
-  history,state,format:fmt,
+  history,state,format:fmt,bound:game=>!!bindings[game],
   approved:game=>!!bindings[game],
   cue,stop,release,applyVisual,
-  // Library puzzles: called from the host's onCheckpoint. Every accepted action may produce engage (never tied
-  // to whether it was right); the single 'victory' produces finish once. Denied actions and stage notices: none.
+  // Library puzzles. onAction: after host.dispatch returned (the shell wraps the call; engines untouched).
+  //  • not accepted → nothing (register guard «بعد قبول الفعل فقط»); cue never depends on whether the move was right;
+  //  • a named action (pz_river sail → oar, pz_pclock bell → bell) plays its own cue instead of engage;
+  //  • settle (if approved): once the engine's own animations have finished; a short move (nothing animating)
+  //    plays settle INSTEAD of engage, a long one plays engage now and settle at rest — never both at once;
+  //  • policy 'menu-only' (the 37 games whose contract is audio=false in play): nothing during play.
+  onAction(game,action,ok,root){
+   const b=bindings[game];
+   if(!b||!ok||b.policy==='menu-only'){history.push({game,route:'action',type:action?.type??null,accepted:!!ok,played:null,reason:!b?'not-approved':!ok?'not-accepted':'menu-only'});if(history.length>256)history.shift();return null}
+   const named=b.actions?.[action?.type];
+   if(named&&named!=='engage'&&named!=='settle')return cue(game,named);
+   const wantsSettle=named==='settle'||!!(b.cues?.settle||b.replace?.settle);
+   if(!wantsSettle)return cue(game,'engage');
+   const running=()=>{try{return (root?.getAnimations?.()??[]).some(a=>a.playState==='running')}catch{return false}};
+   const t0=now();
+   const wait=()=>{if(running()&&now()-t0<SETTLE_MAX_MS){(globalThis.requestAnimationFrame??(f=>setTimeout(f,16)))(wait);return}cue(game,'settle')};
+   if(!running()&&named!=='settle'){cue(game,'settle');return 'settle'}
+   const first=named==='settle'?null:cue(game,'engage');(globalThis.requestAnimationFrame??(f=>setTimeout(f,16)))(wait);return first;
+  },
+  // host.onCheckpoint: only the completion. 'victory' produces finish once per completion; stage notices: none.
   onCheckpoint(game,info){
    if(!info||info.denied)return null;
-   if(info.event==='victory')return cue(game,'finish',{completion:info.completion??'victory'});
-   if(info.event==='stage')return null;
-   return cue(game,'engage');
+   const b=bindings[game];if(info.event==='victory'&&b?.policy!=='menu-only')return cue(game,'finish',{completion:info.completion??'victory'});
+   return null;
+  },
+  // Menu-only contract: entry when the puzzle is opened from the menu, finish when the player returns to it.
+  openPuzzle(game){const b=bindings[game];if(b?.policy==='menu-only')return cue(game,'entry');return null},
+  closePuzzle(game){const b=bindings[game];stop();let r=null;if(b?.policy==='menu-only')r=cue(game,'finish',{completion:'menu-'+(menuVisits.get(game)??0)});menuVisits.set(game,(menuVisits.get(game)??0)+1);state.last.delete(game);rounds.delete(game);return r},
+  // Classic brain games (legacy engine): neutral hooks from classic-play.js — 'start' when the player starts the
+  // round (before the countdown and the first stimulus), 'end' when finish(r) records ANY result.
+  fromClassic(game,phase){
+   if(!bindings[game]){history.push({game,route:'classic',phase,played:null,reason:'not-approved'});if(history.length>256)history.shift();return false}
+   if(phase==='start'){rounds.set(game,(rounds.get(game)??0)+1);cue(game,'entry');return true}
+   if(phase==='end'){cue(game,'finish',{completion:'r'+(rounds.get(game)??0)});return true}
+   return false;
   },
   // NEUROGENESIS: mapped from PHOENIX III decisions, which already exclude encoding, exposure and timed phases.
   // A game with approved Work cues uses them; any other keeps PHOENIX's shared effects (return false).

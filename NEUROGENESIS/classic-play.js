@@ -11,6 +11,16 @@
  const oldClose=closePlay;let leaving=false;
  closePlay=function(){if(leaving)return;leaving=true;try{oldClose.apply(this,arguments)}finally{if(parent!==window)send('mindlab-classic-close');else location.replace(back)}};
  document.getElementById('quit').onclick=closePlay;
+ /* UXE R02 neutral hooks (legacy engine untouched): 'start' when the player starts a round — before countdown() and
+    the first stimulus; 'end' when finish(r) records ANY result. Same signal for every grade; carries no score. */
+ let uxe=null;import('../03_APPLICATION/experience/experience.mjs').then(m=>m.loadExperience({settings:()=>{try{const x=JSON.parse(localStorage.getItem('mindlab6:settings')||'{}');return {sound:x.sound!==false,effects:x.effects!==false}}catch{return {sound:true,effects:true}}}})).then(x=>{uxe=x}).catch(()=>{});
+ const round=phase=>{try{dispatchEvent(new CustomEvent('mindlab:classic-round',{detail:{game:id,phase}}));uxe?.fromClassic(id,phase)}catch{}};
+ // Silence during measurement: no entry when a game has no countdown (its stimulus starts at once), and any cue
+ // is stopped when the stimulus starts (countdown = 3 × 700 ms; entry ≤ 0.35 s), i.e. when the round's run() begins.
+ if(typeof countdown==='function'){const oldCountdown=countdown;countdown=function(){const g=GM[id];if(!g?.nocd)round('start');const r=oldCountdown.apply(this,arguments);return r}}
+ if(typeof runQuiz==='function'){const oldQuiz=runQuiz;runQuiz=function(){try{uxe?.beginMeasurement(id)}catch{}return oldQuiz.apply(this,arguments)}}
+ {const g=GM[id];if(g&&typeof g.run==='function'){const oldRun=g.run;g.run=function(){try{uxe?.beginMeasurement(id)}catch{}return oldRun.apply(this,arguments)}}}
+ if(typeof finish==='function'){const oldFinish=finish;finish=function(){try{uxe?.endMeasurement(id)}catch{}round('end');return oldFinish.apply(this,arguments)}}
  try{
   const result=startRun([id]);
   Promise.resolve(result).then(()=>{

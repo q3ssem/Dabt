@@ -29,6 +29,7 @@ jobs:
           node TITAN/tools/build-generation.mjs --check
           node tools/g1-generation.test.mjs
           node tools/experience.test.mjs
+          git config user.email ci@local && git config user.name ci && node tools/experience-rollback.test.mjs
           node TITAN/tools/experience-registry.mjs --check
           node TITAN/tools/build-rc2.mjs /tmp/rel-new
           node TITAN/tools/release-gate.mjs /tmp/rel-new --previous /tmp/rel-base

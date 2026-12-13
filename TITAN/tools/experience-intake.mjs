@@ -5,14 +5,18 @@
 //
 //   node TITAN/tools/experience-intake.mjs visual  --dir <folder of NN_<game>_Rxx_{WEBP_RUNTIME,PNG_RGBA,SHA256,HANDOFF,MOTION_ASSETS}.zip>
 //                                                   [--stage <dir>] [--out 09_QA/UXE/intake]
+//   node TITAN/tools/experience-intake.mjs visual  --kind background|character --dir <folder of NN_<id>.zip> [--stage <dir>]
 //   node TITAN/tools/experience-intake.mjs audio   --register ACOUSTIC_REGISTER.csv [--pack <folder|zip>] [--stage <dir>]
 //   node TITAN/tools/experience-intake.mjs approve --record <approval.json> --stage <dir>
+//   node TITAN/tools/experience-intake.mjs unapprove --game <id>        (rollback, then rebuild as usual)
+// Rebuild order after approve/unapprove: build-engine-packages → experience-registry → build-world-offline-manifest
+// (after git add) → build-generation.
 //
 // Statuses (per game): VERIFIED · INCOMPLETE (a part missing) · REJECTED_HASH · REJECTED_PATHS · REJECTED_GAME
 // (not one of the 133) · REJECTED_SUPERSEDED (older than an approved revision) · REJECTED_MANIFEST ·
 // REJECTED_FORMAT (dimensions/alpha/header disagree with the manifest) · REGISTER_ONLY (sound metadata verified,
 // binaries not received).
-import {readFileSync,writeFileSync,existsSync,mkdirSync,readdirSync,statSync,copyFileSync} from 'node:fs';
+import {readFileSync,writeFileSync,existsSync,mkdirSync,readdirSync,statSync,copyFileSync,rmSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import {join,basename,dirname} from 'node:path';
@@ -100,6 +104,51 @@ export function verifyVisual(dir,{stage=null}={}){
  return out;
 }
 
+// Shape B (library 41–77 delivery): one ZIP per puzzle, NN_<game>.zip, with folders SHA256/ HANDOFF/ WEBP_RUNTIME/
+// (+ PNG_RGBA/ MOTION_ASSETS/ PREVIEWS/). ASSET_MANIFEST {stage, assets:[{id,png,webp,px,sha256(of PNG),alpha}],
+// approval}. Every entry present must match SHA256/SHA256.txt; listed-but-absent entries are recorded, not invented.
+const SINGLE=/^(\d+)_(pz_[a-z0-9_]+)\.zip$/,LIB=/^(\d+)_([a-z][a-z0-9_]{1,40})\.zip$/;
+// kind: 'puzzle' (default: art for one of the 133 games) · 'background' (the scene of one puzzle, from the background
+// workshop) · 'character' (the shared library; id = character id, destination 05_G5_ART/characters/<id>/).
+export function verifySingle(dir,{stage=null,kind='puzzle'}={}){
+ const out=[];
+ for(const n of readdirSync(dir).sort()){
+  const m=(kind==='character'?LIB:SINGLE).exec(n);if(!m)continue;const f=join(dir,n),game=m[2];
+  const rec={kind:kind==='character'?'character':'visual',library:kind,shape:'single-zip',game,revision:'R01',order:+m[1],parts:{ZIP:{file:n,bytes:statSync(f).size,sha256:sha(readFileSync(f))}}};
+  const done=(status,reason,extra={})=>out.push({...rec,status,reason,...extra});
+  if(kind!=='character'&&!known.has(game)){done('REJECTED_GAME','not one of the 133 game ids');continue}
+  let entries;try{entries=zipList(f)}catch{done('REJECTED_ZIP','unreadable ZIP');continue}
+  if(entries.some(unsafe)){done('REJECTED_PATHS','unsafe entry paths',{unsafe:entries.filter(unsafe).slice(0,10)});continue}
+  const shaEntry=entries.find(e=>/^SHA256\/SHA256\.txt$/.test(e));if(!shaEntry){done('INCOMPLETE','SHA256/SHA256.txt missing');continue}
+  const listed=new Map();for(const line of zipRead(f,shaEntry).toString('utf8').split('\n')){const x=/^([a-f0-9]{64})\s+\*?(.+)$/.exec(line.trim());if(x)listed.set(x[2].trim(),x[1])}
+  const mismatch=[],checked=[];
+  for(const e of entries){if(e===shaEntry)continue;const want=listed.get(e);const b=zipRead(f,e);if(!want){mismatch.push({entry:e,why:'not listed in SHA256.txt'});continue}if(sha(b)!==want)mismatch.push({entry:e,why:'sha256 differs'});else checked.push(e)}
+  if(mismatch.length){done('REJECTED_HASH',mismatch.length+' entries do not match SHA256.txt',{mismatch:mismatch.slice(0,20)});continue}
+  if(!entries.includes('HANDOFF/ASSET_MANIFEST.json')){done('INCOMPLETE','HANDOFF/ASSET_MANIFEST.json missing');continue}
+  let man;try{man=JSON.parse(zipRead(f,'HANDOFF/ASSET_MANIFEST.json').toString('utf8'))}catch{done('REJECTED_MANIFEST','ASSET_MANIFEST.json unreadable');continue}
+  if((man.stage??man.character??man.id)!==game){done('REJECTED_MANIFEST',`manifest id ${man.stage??man.character??man.id} != ${game}`);continue}
+  let geometry=null;try{geometry=JSON.parse(zipRead(f,'HANDOFF/GEOMETRY_AND_PIVOTS.json').toString('utf8'))}catch{}
+  const files=[],format=[];
+  for(const a of man.assets??[]){
+   if(!entries.includes(a.webp)){format.push({asset:a.id,why:'runtime WebP missing'});continue}
+   const b=zipRead(f,a.webp),info=imageInfo(b);
+   if(!info||info.type!=='webp')format.push({asset:a.id,why:'not a WebP'});
+   else if(a.px&&(info.w!==a.px[0]||info.h!==a.px[1]))format.push({asset:a.id,why:`size ${info.w}x${info.h} != manifest ${a.px.join('x')}`});
+   else if(a.alpha&&a.alpha[0]<255&&!info.alpha)format.push({asset:a.id,why:'manifest says transparent; WebP has no alpha'});
+   if(entries.includes(a.png)&&sha(zipRead(f,a.png))!==a.sha256)format.push({asset:a.id,why:'PNG master sha256 differs from manifest'});
+   files.push({asset:a.id,purpose:a.purpose??null,path:a.webp,bytes:b.length,sha256:sha(b),size:info?[info.w,info.h]:null,alpha:info?.alpha??null,pngSha256:a.sha256??null,placements:a.placement?.length??0,pivot:geometry?.assets?.[a.id]?.pivot??null});
+   if(stage&&info){const d=join(stage,game,'R01');mkdirSync(d,{recursive:true});writeFileSync(join(d,basename(a.webp)),b)}
+  }
+  if(format.length){done('REJECTED_FORMAT',format.length+' assets disagree with the manifest',{format});continue}
+  const notDelivered=[...listed.keys()].filter(k=>!entries.includes(k));
+  out.push({...rec,status:'VERIFIED',reason:'every present entry matches SHA256.txt; runtime WebP size/alpha match ASSET_MANIFEST',
+   approvalField:man.approval??null,counts:{listed:listed.size,checked:checked.length,listedNotInArchive:notDelivered.length,runtime:files.length},
+   listedNotInArchive:notDelivered.map(k=>k.split('/')[0]).reduce((a,k)=>(a[k]=(a[k]??0)+1,a),{}),
+   runtimeBytes:files.reduce((s,x)=>s+x.bytes,0),files,screen:geometry?.screen??null,staged:!!stage});
+ }
+ return out;
+}
+
 // ---------------------------------------------------------------- sound register (+ optional pack)
 const CUE_SET=new Set(['entry','engage','settle','finish','escapement','bell','oar','hinge']);
 function parseCsv(t){const rows=[];let row=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'&&t[i+1]==='"'){f+='"';i++}else if(c==='"')q=false;else f+=c}else if(c==='"')q=true;else if(c===','){row.push(f);f=''}else if(c==='\n'){row.push(f.replace(/\r$/,''));rows.push(row);row=[];f=''}else f+=c}if(f||row.length){row.push(f);rows.push(row)}const [h,...r]=rows;return r.filter(x=>x.length>1).map(x=>Object.fromEntries(h.map((k,i)=>[k.replace(/^\uFEFF/,''),x[i]??''])))}
@@ -145,11 +194,11 @@ export function approve(recordPath,stage,{repo=root}={}){
  const fail=why=>{throw new Error('APPROVAL REFUSED: '+why)};
  if(rec.approvedBy!=='owner')fail('approvedBy must be "owner"');
  if(!rec.approvedAt||!/^\d{4}-\d\d-\d\dT/.test(rec.approvedAt))fail('approvedAt (ISO time) required');
- const game=IDENTITY.games.find(g=>g.id===rec.game);if(!game)fail('unknown game '+rec.game);
+ const isChar=rec.library==='character';const game=isChar?{id:rec.game,offlineUnit:{experienceDir:'05_G5_ART/characters/'+rec.game}}:IDENTITY.games.find(g=>g.id===rec.game);if(!game)fail('unknown game '+rec.game);if(isChar&&!/^[a-z][a-z0-9_]{1,40}$/.test(rec.game))fail('bad character id');
  const intake=readdirSync(join(repo,'09_QA/UXE/intake')).filter(f=>f.endsWith('.json')).map(f=>JSON.parse(readFileSync(join(repo,'09_QA/UXE/intake',f),'utf8')));
  const verified=new Set();
  for(const r of intake.flatMap(x=>Array.isArray(x)?x:x.records??[x])){
-  if(r.kind==='visual'&&r.status==='VERIFIED'&&r.game===rec.game)for(const f of r.files)verified.add(f.sha256);
+  if((r.kind==='visual'||r.kind==='character')&&r.status==='VERIFIED'&&r.game===rec.game)for(const f of r.files)verified.add(f.sha256);
   if(r.kind==='audio'&&r.status==='VERIFIED')for(const c of r.items)if(c.game===rec.game){verified.add(c.files.wav.sha256);verified.add(c.files.opus.sha256)}
  }
  const unit=game.offlineUnit.experienceDir;const placed={visual:{},cues:{}};
@@ -157,15 +206,28 @@ export function approve(recordPath,stage,{repo=root}={}){
  for(const v of rec.visual?.roles??[])placed.visual[v.role]=put(join(stage,rec.game,rec.visual.revision,v.asset+'.webp'),v.sha256,'art/'+v.asset+'.webp');
  for(const c of rec.sound?.cues??[]){placed.cues[c.cue]={};for(const fmt of ['opus','wav'])if(c[fmt])placed.cues[c.cue][fmt]=put(join(stage,'audio',rec.game,c.cue+(fmt==='opus'?'.opus':'.wav')),c[fmt],'audio/'+c.cue+(fmt==='opus'?'.opus':'.wav'))}
  const out={game:rec.game,approvedBy:rec.approvedBy,approvedAt:rec.approvedAt,reference:rec.reference??null,visual:rec.visual?{revision:rec.visual.revision,roles:placed.visual}:null,sound:rec.sound?{set:rec.sound.set??null,cues:placed.cues,replace:rec.sound.replace??null}:null};
- mkdirSync(join(repo,'09_QA/UXE/approvals'),{recursive:true});writeFileSync(join(repo,'09_QA/UXE/approvals',rec.game+'.json'),JSON.stringify(out,null,1)+'\n');
+ if(isChar)out.library='character';const dir=join(repo,'09_QA/UXE/approvals',isChar?'characters':'');mkdirSync(dir,{recursive:true});writeFileSync(join(dir,rec.game+'.json'),JSON.stringify(out,null,1)+'\n');
  return out;
+}
+
+// Rollback: removes exactly the files an approval placed (each checked against its recorded sha256 first) and the
+// approval record. After the normal rebuild (experience-registry, build-engine-packages, world offline manifest,
+// generation) every output is byte-identical to the state before the approval (tools/experience-rollback.test.mjs).
+export function unapprove(game,{repo=root}={}){
+ const p=join(repo,'09_QA/UXE/approvals',game+'.json');if(!existsSync(p))throw new Error('no approval for '+game);
+ const a=JSON.parse(readFileSync(p,'utf8'));const files=[...Object.values(a.visual?.roles??{}),...Object.values(a.sound?.cues??{}).flatMap(c=>Object.values(c))];
+ for(const f of files){const fp=join(repo,f.path);if(!existsSync(fp))continue;if(sha(readFileSync(fp))!==f.sha256)throw new Error('ROLLBACK REFUSED: '+f.path+' changed since approval');}
+ for(const f of files){const fp=join(repo,f.path);if(existsSync(fp))rmSync(fp)}
+ for(const d of new Set(files.map(f=>dirname(join(repo,f.path)))))for(let x=d;x.includes('/experience');x=dirname(x)){try{if(readdirSync(x).length)break;rmSync(x,{recursive:true})}catch{break}}
+ rmSync(p);return {game,removed:files.length};
 }
 
 if(import.meta.url===`file://${process.argv[1]}`){
  mkdirSync(outDir,{recursive:true});
  const stamp=arg('--stamp',new Date().toISOString().slice(0,16).replace(/\D/g,''));
- if(cmd==='visual'){const r=verifyVisual(arg('--dir'),{stage:arg('--stage',null)});writeFileSync(join(outDir,`VISUAL_${stamp}.json`),JSON.stringify({kind:'visual-batch',source:basename(arg('--dir')),records:r},null,1)+'\n');for(const x of r)console.log(x.game,x.revision,x.status,x.reason);process.exit(r.some(x=>x.status!=='VERIFIED')&&argv.includes('--strict')?1:0)}
+ if(cmd==='visual'){const kind=arg('--kind','puzzle');const r=kind==='puzzle'?[...verifyVisual(arg('--dir'),{stage:arg('--stage',null)}),...verifySingle(arg('--dir'),{stage:arg('--stage',null)})]:verifySingle(arg('--dir'),{stage:arg('--stage',null),kind});writeFileSync(join(outDir,`VISUAL_${stamp}.json`),JSON.stringify({kind:'visual-batch',source:basename(arg('--dir')),records:r},null,1)+'\n');for(const x of r)console.log(x.game,x.revision,x.status,x.reason);process.exit(r.some(x=>x.status!=='VERIFIED')&&argv.includes('--strict')?1:0)}
  else if(cmd==='audio'){const r=verifyAudio(arg('--register'),{pack:arg('--pack',null),stage:arg('--stage',null)});writeFileSync(join(outDir,`AUDIO_${stamp}.json`),JSON.stringify(r,null,1)+'\n');console.log(JSON.stringify({status:r.status,games:r.games,cues:r.cues,byCue:r.byCue,problems:r.problemCount}))}
  else if(cmd==='approve'){console.log(JSON.stringify(approve(arg('--record'),arg('--stage'))))}
+ else if(cmd==='unapprove'){console.log(JSON.stringify(unapprove(arg('--game'))))}
  else{console.error('usage: visual|audio|approve (see header)');process.exit(2)}
 }

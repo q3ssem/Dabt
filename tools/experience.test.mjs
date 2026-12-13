@@ -8,12 +8,12 @@ import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {join} from 'node:path';
 import {tmpdir} from 'node:os';
-import {decide,pickFormat,createExperience,ENGAGE_GAP_MS,MAX_GAMES_WARM} from '../03_APPLICATION/experience/experience.mjs';
-import {verifyVisual,verifyAudio,approve,imageInfo,audioInfo} from '../TITAN/tools/experience-intake.mjs';
+import {decide,pickFormat,createExperience,ENGAGE_GAP_MS,MAX_GAMES_WARM,accepted} from '../03_APPLICATION/experience/experience.mjs';
+import {verifyVisual,verifySingle,verifyAudio,approve,imageInfo,audioInfo} from '../TITAN/tools/experience-intake.mjs';
 
 const root=new URL('../',import.meta.url).pathname;
 const sha=b=>createHash('sha256').update(b).digest('hex');
-let n=0;const t=(name,fn)=>{fn();n++;console.log('ok',n,name)};
+let n=0;const pending=[];const t=(name,fn)=>{const r=fn();if(r?.then)pending.push(r.then(()=>console.log('ok',name)));else console.log('ok',++n,name);if(r?.then)n++};
 
 // ---------------------------------------------------------------- runtime
 const files=(cue)=>({wav:{path:`fixture/${cue}.wav`,sha256:'0'.repeat(64),bytes:1},opus:{path:`fixture/${cue}.opus`,sha256:'0'.repeat(64),bytes:1}});
@@ -21,7 +21,11 @@ const runtime={enabled:true,games:[
  {game:'pz_tan',kind:'puzzle',cues:{engage:files('engage'),settle:files('settle'),finish:files('finish')},visual:{board:{path:'fixture/board.webp'}}},
  {game:'pz_pclock',kind:'puzzle',cues:{engage:files('engage'),escapement:files('esc'),finish:files('finish')},replace:{engage:'escapement'},visual:{}},
  {game:'NG03',kind:'neurogenesis',cues:{entry:files('entry'),finish:files('finish')},visual:{}},
- {game:'pz_lock',kind:'puzzle',cues:{engage:files('engage')},visual:{}},{game:'pz_sudo',kind:'puzzle',cues:{engage:files('engage')},visual:{}}]};
+ {game:'pz_lock',kind:'puzzle',cues:{engage:files('engage')},visual:{}},{game:'pz_sudo',kind:'puzzle',cues:{engage:files('engage')},visual:{}},
+ {game:'pz_river',kind:'puzzle',policy:'play',actions:{sail:'oar'},cues:{engage:files('engage'),settle:files('settle'),oar:files('oar'),finish:files('finish')},visual:{}},
+ {game:'pz_scale',kind:'puzzle',policy:'play',actions:{weigh:'settle'},replace:{settle:'hinge'},cues:{engage:files('engage'),hinge:files('hinge'),finish:files('finish')},visual:{}},
+ {game:'pz_tmap',kind:'puzzle',policy:'menu-only',cues:{entry:files('entry'),finish:files('finish')},visual:{}},
+ {game:'dual',kind:'classic',policy:'classic-hooks',cues:{entry:files('entry'),finish:files('finish')},visual:{}}]};
 function rig({settings={sound:true,effects:true},hidden=false}={}){
  let clock=1000;const played=[],made=[],released=[];
  const doc={hidden,createElement:()=>({canPlayType:t=>/opus/.test(t)?'probably':''}),addEventListener(){},defaultView:null};
@@ -52,26 +56,61 @@ t('pickFormat: Opus when declared, else WAV, else none (Safari without Ogg Opus 
  assert.equal(pickFormat(t=>/wav/.test(t)?'maybe':''),'wav');
  assert.equal(pickFormat(()=>''),null);
 });
-t('puzzle checkpoints: accepted → engage; denied/stage → none; victory → finish once',()=>{
+t('accepted(): explicit report decides; otherwise host snapshot changed; hint never a cue',()=>{
+ for(const r of [true,{accepted:true},{ok:true,error:'x'}])assert.equal(accepted(r),true);
+ for(const r of [false,undefined,null,{accepted:false},{ok:false},{},'yes',1])assert.equal(accepted(r),false);
+ // drivers that do not report acceptance (legacy runtime: undefined; replay model: {state}) → host snapshot changed
+ const a={schema:1,actions:[]},b={schema:1,actions:[{type:'toggle',i:0}]};
+ assert.equal(accepted(undefined,a,b),true);assert.equal(accepted({state:b},a,b),true);
+ assert.equal(accepted(undefined,a,{...a}),false);assert.equal(accepted({state:a},a,a),false);
+ assert.equal(accepted({accepted:false},a,b),false);assert.equal(accepted(false,a,b),false);
+ assert.equal(accepted(true,a,b,{type:'hint'}),false);assert.equal(accepted(undefined,a,b,{type:'hint'}),false);
+});
+t('puzzle: accepted action → engage, rejected → nothing; checkpoint only gives finish once',()=>{
  const r=rig();
- assert.equal(r.x.onCheckpoint('pz_tan',{event:undefined}),'engage');
+ assert.equal(r.x.onAction('pz_tan',{type:'place'},true,null),'settle');          // nothing animating: settle INSTEAD of engage
+ r.tick(200);assert.equal(r.x.onAction('pz_tan',{type:'place'},false,null),null);  // rejected: silent
+ assert.equal(r.x.onCheckpoint('pz_tan',{event:undefined}),null);                  // checkpoints no longer play engage
  assert.equal(r.x.onCheckpoint('pz_tan',{denied:true}),null);
- r.tick(200);assert.equal(r.x.onCheckpoint('pz_tan',{event:'stage'}),null);
+ assert.equal(r.x.onCheckpoint('pz_tan',{event:'stage'}),null);
  assert.equal(r.x.onCheckpoint('pz_tan',{event:'victory'}),'finish');
  assert.equal(r.x.onCheckpoint('pz_tan',{event:'victory'}),null);
- r.x.leave('pz_tan');assert.equal(r.x.onCheckpoint('pz_tan',{event:'victory'}),'finish');   // a new play after leaving
- assert.deepEqual(r.played,['engage.opus','finish.opus','finish.opus']);
- assert.equal(r.x.onCheckpoint('pz_rid',{event:'victory'}),null);                          // not approved: silent
+ r.x.closePuzzle('pz_tan');assert.equal(r.x.onCheckpoint('pz_tan',{event:'victory'}),'finish');
+ assert.equal(r.x.onAction('pz_rid',{type:'x'},true,null),null);                  // not approved: silent
+});
+t('named actions: pz_river sail → oar (any boat load), pz_scale weigh → hinge at rest (same for every tilt)',()=>{
+ const r=rig();
+ assert.equal(r.x.onAction('pz_river',{type:'sail',load:['a','b']},true,null),'oar');
+ r.tick(200);assert.equal(r.x.onAction('pz_river',{type:'sail',load:[]},true,null),'oar');
+ r.tick(200);assert.equal(r.x.onAction('pz_river',{type:'sail'},false,null),null);
+ r.tick(200);assert.equal(r.x.onAction('pz_scale',{type:'weigh',left:[1],right:[2]},true,null),null);   // hinge plays at rest (next frame)
+ return new Promise(res=>setTimeout(()=>{assert.ok(r.played.includes('hinge.opus'),'hinge at rest');assert.ok(!r.played.includes('engage.opus'));res()},60));
+});
+t('menu-only contract (37 games, audio=false in play): entry on open, finish on return; nothing during play',()=>{
+ const r=rig();
+ assert.equal(r.x.openPuzzle('pz_tmap'),'entry');
+ assert.equal(r.x.onAction('pz_tmap',{type:'dig'},true,null),null);
+ assert.equal(r.x.onCheckpoint('pz_tmap',{event:'victory'}),null);
+ assert.equal(r.x.closePuzzle('pz_tmap'),'finish');
+ assert.equal(r.x.openPuzzle('pz_tan'),null);                                       // 'play' policy: no menu cue
+});
+t('classic hooks: start → entry, end → finish once per round, same for every result; measurement silences',()=>{
+ const r=rig();
+ assert.equal(r.x.fromClassic('juggle','start'),false);                             // not approved: legacy sounds only
+ assert.equal(r.x.fromClassic('dual','start'),true);r.x.beginMeasurement('dual');
+ r.x.fromClassic('dual','start');                                                   // stray start during measurement: silent
+ r.x.endMeasurement('dual');assert.equal(r.x.fromClassic('dual','end'),true);
+ assert.deepEqual(r.played,['entry.opus','finish.opus']);
 });
 t('engage spacing and replacement (pz_pclock escapement)',()=>{
  const r=rig();
- assert.equal(r.x.onCheckpoint('pz_pclock',{}),'escapement');r.tick(50);
- assert.equal(r.x.onCheckpoint('pz_pclock',{}),null);r.tick(60);
- assert.equal(r.x.onCheckpoint('pz_pclock',{}),'escapement');
+ assert.equal(r.x.onAction('pz_pclock',{type:'turn'},true,null),'escapement');r.tick(50);
+ assert.equal(r.x.onAction('pz_pclock',{type:'turn'},true,null),null);r.tick(60);
+ assert.equal(r.x.onAction('pz_pclock',{type:'turn'},true,null),'escapement');
 });
 t('mute, effects off and hidden page silence every cue',()=>{
- for(const s of [{sound:false,effects:true},{sound:true,effects:false}]){const r=rig({settings:s});assert.equal(r.x.onCheckpoint('pz_tan',{}),null);assert.equal(r.played.length,0)}
- const r=rig({hidden:true});assert.equal(r.x.onCheckpoint('pz_tan',{}),null);
+ for(const s of [{sound:false,effects:true},{sound:true,effects:false}]){const r=rig({settings:s});assert.equal(r.x.onAction('pz_lock',{},true,null),null);assert.equal(r.played.length,0)}
+ const r=rig({hidden:true});assert.equal(r.x.onAction('pz_lock',{},true,null),null);
 });
 t('PHOENIX III mapping: unapproved games keep shared sfx; entry per round; one finish per round for every grade',()=>{
  const r=rig();
@@ -85,7 +124,7 @@ t('PHOENIX III mapping: unapproved games keep shared sfx; entry per round; one f
  r.x.beginMeasurement('NG03');r.x.fromPhoenix('NG03','round-start');assert.equal(r.played.length,4);r.x.endMeasurement('NG03');
 });
 t('resource limit: cue media kept for at most MAX_GAMES_WARM games',()=>{
- const r=rig();for(const g of ['pz_tan','pz_lock','pz_sudo']){r.x.onCheckpoint(g,{});r.tick(200)}
+ const r=rig();for(const g of ['pz_lock','pz_sudo','pz_river']){r.x.onAction(g,{type:'x'},true,null);r.tick(200)}
  assert.equal(MAX_GAMES_WARM,2);assert.ok(r.released.some(s=>s.includes('engage')),'oldest game media released');
 });
 t('visual binding: approved roles become --uxe-<role> on the engine host; others are cleared',()=>{
@@ -118,6 +157,29 @@ t('intake visual: size disagreeing with manifest → REJECTED_FORMAT',()=>assert
 t('intake visual: unknown game → REJECTED_GAME',()=>assert.equal(one({game:'pz_nothere'}).status,'REJECTED_GAME'));
 t('intake visual: path traversal → REJECTED_PATHS',()=>assert.equal(one({traversal:true}).status,'REJECTED_PATHS'));
 
+// Shape B (single ZIP with folders) and library kinds, built from current art.
+function single(dir,{id='pz_tan',name=null,kind='stage',tamper=false}={}){
+ mkdirSync(dir,{recursive:true});const b=art[0],i=imageInfo(b);
+ const man={[kind]:id,assets:[{id:'scene',webp:'WEBP_RUNTIME/scene.webp',png:'PNG_RGBA/scene.png',px:[i.w,i.h],alpha:[0,255],sha256:'0'.repeat(64)}],approval:'CENTRAL_REVIEW_REQUIRED'};
+ const py=`import zipfile,hashlib,sys,json
+z=zipfile.ZipFile(sys.argv[1],'w')
+b=open(sys.argv[2],'rb').read();m=sys.argv[3].encode()
+files={'HANDOFF/ASSET_MANIFEST.json':m,'WEBP_RUNTIME/scene.webp':b}
+l=''.join(f"{hashlib.sha256(v).hexdigest() if not ${tamper?'True':'False'} or k!='WEBP_RUNTIME/scene.webp' else 'f'*64}  {k}\\n" for k,v in files.items())+('0'*64+'  PNG_RGBA/scene.png\\n')
+z.writestr('SHA256/SHA256.txt',l)
+[z.writestr(k,v) for k,v in files.items()]
+z.close()`;
+ const src=join(dir,'b.webp');writeFileSync(src,b);execFileSync('python3',['-I','-c',py,join(dir,`41_${name??id}.zip`),src,JSON.stringify(man)]);return dir}
+t('intake shape B: single ZIP verifies; listed-but-absent PNG master recorded, not invented',()=>{const r=verifySingle(single(join(tmp,'s1')))[0];assert.equal(r.status,'VERIFIED',r.reason);assert.deepEqual(r.listedNotInArchive,{PNG_RGBA:1})});
+t('intake shape B: tampered entry → REJECTED_HASH',()=>assert.equal(verifySingle(single(join(tmp,'s2'),{tamper:true}))[0].status,'REJECTED_HASH'));
+t('intake character library: id is a character id, destination 05_G5_ART/characters on approval only',()=>{
+ const d=single(join(tmp,'c1'),{id:'hero_noha',kind:'character'});const st=join(tmp,'cst');const r=verifySingle(d,{kind:'character',stage:st});assert.equal(r[0].status,'VERIFIED',r[0].reason);assert.equal(r[0].kind,'character');
+ assert.equal(verifySingle(d)[0]?.status??'none','none');            // a character zip is never read as puzzle art
+ const repo=join(tmp,'crepo');mkdirSync(join(repo,'09_QA/UXE/intake'),{recursive:true});writeFileSync(join(repo,'09_QA/UXE/intake/C.json'),JSON.stringify({records:r}));
+ const rec=join(tmp,'crec.json');writeFileSync(rec,JSON.stringify({game:'hero_noha',library:'character',approvedBy:'owner',approvedAt:'2026-12-13T12:00:00Z',visual:{revision:'R01',roles:[{role:'portrait',asset:'scene',sha256:r[0].files[0].sha256}]}}));
+ const out=approve(rec,st,{repo});assert.match(out.visual.roles.portrait.path,/^05_G5_ART\/characters\/hero_noha\/art\//);assert.ok(existsSync(join(repo,'09_QA/UXE/approvals/characters/hero_noha.json')));
+});
+t('intake: the real library 41–77 delivery (37 single ZIPs) all VERIFIED',()=>{const r=JSON.parse(readFileSync(join(root,'09_QA/UXE/intake/VISUAL_131220261230.json'),'utf8')).records;assert.equal(r.length,37);assert.ok(r.every(x=>x.status==='VERIFIED'))});
 const wav=readFileSync(join(root,'04_PUZZLES/dragonwar1/004/assets/tap.wav'));const wi=audioInfo(wav);
 const opus=Buffer.concat([Buffer.from('OggS'),Buffer.alloc(24),Buffer.from('OpusHead'),Buffer.from([1,1,0,0,0x80,0xbb,0,0,0,0,0])]);
 function register(dir,{bad=false}={}){mkdirSync(join(dir,'pack','pz_tan'),{recursive:true});writeFileSync(join(dir,'pack','pz_tan','engage.wav'),wav);writeFileSync(join(dir,'pack','pz_tan','engage.opus'),opus);
@@ -143,10 +205,12 @@ t('approve: refuses without owner record; places verified files in the offline u
 });
 
 // ---------------------------------------------------------------- registry and protected scope
-t('registry: 133 unique games, outputs current, nothing approved, runtime has no candidate',()=>{
+t('registry: 133 unique games, 310 scoped cues, contracts, outputs current, nothing approved',()=>{
  execFileSync('node',[join(root,'TITAN/tools/experience-registry.mjs'),'--check']);
  const reg=JSON.parse(readFileSync(join(root,'09_QA/UXE/EXPERIENCE_REGISTRY.json'),'utf8'));
  assert.equal(reg.games.length,133);assert.deepEqual(reg.summary.byKind,{puzzle:77,neurogenesis:16,classic:40});
+ assert.equal(reg.summary.scopeCues,310);assert.deepEqual(reg.summary.policies,{play:40,'menu-only':37,phoenix:16,'classic-hooks':40});assert.equal(reg.summary.soundTriggersNeedHook,0);
+ assert.deepEqual(reg.games.find(g=>g.id==='pz_river').contract.actions,{sail:'oar'});assert.equal(reg.characters.expected,48);
  const routes=JSON.parse(readFileSync(join(root,'03_APPLICATION/content/routes.json'),'utf8')).puzzles.filter(p=>p.visibility==='normal').map(p=>p.id);
  for(const id of routes)assert.ok(reg.games.some(g=>g.id===id),id);
  const rt=JSON.parse(readFileSync(join(root,'03_APPLICATION/experience/runtime.json'),'utf8'));
@@ -157,4 +221,4 @@ t('offline units: brain pack includes NEUROGENESIS/experience/, engine packages 
  assert.match(readFileSync(join(root,'TITAN/tools/build-world-offline-manifest.mjs'),'utf8'),/audio\\\/\|experience\\\/\|/);
  assert.match(readFileSync(join(root,'TITAN/tools/build-engine-packages.mjs'),'utf8'),/walkAssets/);
 });
-console.log(`UXE UNIT: ${n} PASS`);
+await Promise.all(pending);console.log(`UXE UNIT: ${n} PASS`);
