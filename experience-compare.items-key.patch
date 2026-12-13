@@ -1,0 +1,13 @@
+diff --git a/TITAN/tools/experience-compare.py b/TITAN/tools/experience-compare.py
+index 278d78a..cc91c35 100644
+--- a/TITAN/tools/experience-compare.py
++++ b/TITAN/tools/experience-compare.py
+@@ -14,7 +14,7 @@ from PIL import Image, ImageDraw, ImageFont
+ stage, opt, recp, outp = sys.argv[1:5]
+ N = int(sys.argv[sys.argv.index('--pages') + 1]) if '--pages' in sys.argv else 24
+ rec = json.load(open(recp))
+-rows = rec['rows'] if isinstance(rec, dict) else rec
++rows = rec['items'] if isinstance(rec, dict) else rec
+ W, H = 2480, 3508                     # A4 @300 dpi
+ PHONE = (1290, 2796)
+ def font(sz):
