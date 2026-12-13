@@ -22,7 +22,7 @@ base = f'http://127.0.0.1:{s.server_port}/'
 APP = base + '03_APPLICATION/index.html'
 res = {'engine': engine}
 SR = "document.querySelector('.puzzle-runtime').shadowRoot"
-def heroes(): return sorted({p.rsplit('/', 1)[-1] for p in REQ if 'W01_HERO_C_RUNTIME' in p})
+def heroes(): return sorted({p.rsplit('/', 1)[-1] for p in REQ if 'W01_HERO_C_RUNTIME' in p or p.endswith('/art/omega/A_ROYAL.webp')})   # OMEGA: A ROYAL is the Home mark
 with sync_playwright() as p:
     b = getattr(p, engine).launch()
     def ctx(dpr=3, **kw): return b.new_context(viewport={'width': 430, 'height': 932}, device_scale_factor=dpr, has_touch=True, locale='ar', **kw)

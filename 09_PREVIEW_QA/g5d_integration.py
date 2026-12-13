@@ -28,7 +28,7 @@ with sync_playwright() as p:
     r['chapter_sprites'] = pg.evaluate("[...document.querySelectorAll('.station .g5-station-sprite')].filter(i=>i.complete&&i.naturalWidth>0).length")
     r['chapter_sprite_sea7_3'] = pg.evaluate("document.querySelectorAll('.station')[3]?.querySelector('img')?.src.split('/').pop()")
     r['toggle_art'] = 'W10_CTRL_TOGGLE' in pg.evaluate(BG, ['.mast #sound', '::after'])
-    r['nav_world_ng'] = 'W13_ICON_WORLD_NEUROGENESIS' in pg.evaluate(BG, ['nav button[data-page=brain]', '::before'])
+    r['nav_world_ng'] = '/art/omega/nav/mind.webp' in pg.evaluate(BG, ['nav button[data-page=brain]', '::before'])   # OMEGA: UI R01 nav (owner-approved UI); was W13_ICON_WORLD_NEUROGENESIS
     # W10 dialog: module-level behaviour on the real page
     pg.goto(base + '03_APPLICATION/index.html#settings'); pg.wait_for_timeout(1200)
     d = pg.evaluate("""async()=>{const {confirmAction}=await import('./ui/g5-dialog.js');const btn=document.createElement('button');btn.textContent='x';document.body.append(btn);btn.focus();

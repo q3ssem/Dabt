@@ -75,19 +75,19 @@ jobs:
           python - <<'PY'
           import json
           d=json.load(open('/tmp/g5r.json'));h=d['home'];L=d['libraryPlay'];G=d['stageGate'];O=d['downloads']
-          assert h['loaded'] and h['src']=='W01_HERO_C_RUNTIME_768_R03.webp' and h['heroRequestsDpr3']==['W01_HERO_C_RUNTIME_768_R03.webp'], h
+          assert h['loaded'] and h['src']=='A_ROYAL.webp' and h['heroRequestsDpr3'] in (['A_ROYAL.webp'],['A_ROYAL.webp','W01_HERO_C_RUNTIME_768_R03.webp']), h   # OMEGA: owner-approved A ROYAL (appendix 51); the page requests only A_ROYAL — W01 768 (03_APPLICATION) is the service worker's precache of the rollback hero
           assert [p[0] for p in h['pills']]==['مواصلة الرحلة','عوالم العقل','السجل والإنجازات'] and all(p[1]>=48 for p in h['pills']), h['pills']
           assert h['worldsFinal']==[['library','77 لغزًا · 9 أقسام'],['neuro','16 لعبة في أربعة مجالات'],['classic','40 لعبة كلاسيكية'],['seas','21 محطة في الرحلة'],['athran','24 محطة · مسار مستقل']], h['worldsFinal']
           assert h['atlasInView'] and h['recordRoute']=='#progress' and h['continueNoHistory']=='#campaign', h
           t=h['worldTargets'];assert t['library'].endswith('#library') and t['athran'].endswith('#side') and t['neuro'].endswith('NEUROGENESIS/index.html') and t['classic'].endswith('#family-classic') and 'seven-seas-host' in t['seas'], t
           assert h['scale130']=={'pillsClipped':0,'docOverflowX':False,'worldsClipped':0}, h['scale130']
-          assert L['ambient']=='W05_BG_TEAL_WATER_WASH' and 'W05_BG_TEAL_WATER_WASH' in L['screenBg'] and all(b[2]>=48 for b in L['barArt']), L
+          assert L['ambient']=='W05_BG_TEAL_WATER_WASH' and L['screenBg'].startswith('L01_') and all(b[2]>=48 for b in L['barArt']), L   # OMEGA: the approved BG77 scene paints the puzzle screen; the G5 ambient stays as attribute/fallback
           assert L['recentState']==[['W03_STATE_IN_PROGRESS_RING.webp',True]] and L['continueRoute']=='#puzzle/pz_xloot', L
           assert G['tiles'][0][2].startswith('W04_NODE_AVAILABLE') and G['tiles'][1][2].startswith('W04_STATE_LOCKED') and all(G['legend']) and G['solvedStage1'], G
           assert G['afterReload'][0][2].startswith('W04_STATE_COMPLETED') and G['afterStage2'][1][2].startswith('W04_NODE_IN_PROGRESS'), G
           assert G['resumeCta'] and G['resumeCta'][0]=='استئناف المرحلة 2' and G['resumeCta'][1]>=48 and G['resumeStarted'], G
           assert O['offline']['activeDownload']==0 and all(O['offline']['notes']) and O['offline']['cloud'] and O['backOnline']['activeDownload']>=1 and not any(O['backOnline']['notes']) and not O['pageErrors'], O
-          assert d['heroDpr1']['src']=='W01_HERO_C_RUNTIME_512_R03.webp' and d['heroDpr1']['loaded'] and 'W01_HERO_C_RUNTIME_1024_R03.webp' not in d['heroDpr1']['requests'] and 'W01_HERO_C_RUNTIME_1536_R03.webp' not in d['heroDpr1']['requests'], d['heroDpr1']
+          assert d['heroDpr1']['src']=='A_ROYAL.webp' and d['heroDpr1']['loaded'] and 'W01_HERO_C_RUNTIME_1024_R03.webp' not in d['heroDpr1']['requests'] and 'W01_HERO_C_RUNTIME_1536_R03.webp' not in d['heroDpr1']['requests'], d['heroDpr1']
           assert not d['pageErrors'], d['pageErrors']
           print('G5_REGRESSION PASS')
           PY
