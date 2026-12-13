@@ -27,7 +27,9 @@ import {resolveRoute,routeHash,publicItems,searchPublic,validateCatalog} from '.
 import {validatePresentation,chapterPresentation,chapterParent,libraryProgress} from './presentation.js';
 const screen=document.querySelector('#screen'),scope=new Scope(),audio=new AudioService();
 let storage;try{storage=window.localStorage}catch{}
-decorateNavigation(document);installEdgeBack(document,{screen,isProtected:()=>document.body.classList.contains('playing-puzzle')||screen.dataset.crPage==='puzzle',reduceMotion:()=>reduceMotion()});
+decorateNavigation(document);/* OMEGA R02 · royal start screen (A_Royal_Splash): only on a real launch (#launch = manifest start_url and the root
+   redirect), never on a deep link; no forced wait — the plaque enters at once, Escape too. */
+if(location.hash==='#launch'){history.replaceState(null,'',location.pathname+location.search+'#home');const sp=document.createElement('div');sp.className='omega-splash';sp.setAttribute('role','dialog');sp.setAttribute('aria-modal','true');sp.setAttribute('aria-label','MINDLAB VI');const im=document.createElement('img');im.alt='';im.src=new URL('./ui/art/omega/A_ROYAL.webp',import.meta.url).href;im.setAttribute('fetchpriority','high');const h=document.createElement('h1');h.lang='en';h.dir='ltr';h.textContent='MINDLAB VI';const t=document.createElement('p');t.textContent='لكل لغز حكاية';const go2=document.createElement('button');go2.type='button';go2.className='omega-plaque enamel';go2.textContent='دخول المختبر';const leave=()=>{if(sp.dataset.leaving)return;sp.dataset.leaving='1';const done=()=>sp.remove();if(reduceMotion())done();else setTimeout(done,240)};go2.addEventListener('click',leave);sp.addEventListener('keydown',e=>{if(e.key==='Escape')leave()});const tb2=document.createElement('div');tb2.className='omega-title';tb2.append(h,t);sp.append(im,tb2,go2);document.body.append(sp);requestAnimationFrame(()=>go2.focus())}installEdgeBack(document,{screen,isProtected:()=>document.body.classList.contains('playing-puzzle')||screen.dataset.crPage==='puzzle',reduceMotion:()=>reduceMotion()});
 const titan=initTitan({storage});
 // G1: one generation per window; updates only at safe points (never during play).
 const generation=createGenerationClient({win:window,isSafe:()=>current!=='puzzle'&&!document.body.classList.contains('playing-puzzle'),onChange:()=>{if(current==='settings')document.querySelector('[data-cr-generation]')?.dispatchEvent(new Event('cr-generation'))}});
@@ -130,7 +132,7 @@ function showRoute(){
  /* G5: page wash per world (W08–W11) and the W14 entry motion (M14.02–M14.06, CSS, interruptible). */
  pageWash(document,page==='side'?'atlas':page==='chapter'&&chapterParent(routes,id)==='side'?'athran':page);if(page!=='puzzle'&&prior){screen.classList.remove('cr-enter');void screen.offsetWidth;screen.classList.add('cr-enter')}
  let index=0;
- const active=page==='chapter'||page==='side'||page==='journal'?'campaign':page==='section'?'library':page==='progress'?'home':page==='downloads'?'settings':page;
+ const active=page==='chapter'||page==='side'||page==='journal'||page==='campaign'?'home':page==='section'?'library':page==='downloads'?'settings':page;   /* OMEGA R02 strip: home · library · progress · settings; the worlds hub and journeys belong to Home */
  for(const [i,b] of navButtons.entries()){if(b.dataset.page===active){b.setAttribute('aria-current','page');index=i}else b.removeAttribute('aria-current')}
  nav.style.setProperty('--liquid-index',String(index));nav.dataset.liquidActive=String(active!=='puzzle');
  screen.focus({preventScroll:true});window.scrollTo(0,page==='puzzle'?0:positions.read(key));
@@ -159,6 +161,7 @@ function presentCheckpoint(update){
 }
 
 let disposeChoices=()=>{},disposeStageGate=()=>{},stageGate=null,disposePolish=()=>{};
+const OMEGA_RESUME_ART={pz_zthrone:new URL('./ui/art/omega/mat/o_throne.webp',import.meta.url).href};
 function render(page,id){fitQueue.cancel();try{uxe?.applyVisual(null,screen)}catch{}if(uxeGame){try{uxe?.closePuzzle(uxeGame)}catch{}uxeGame=null}disposePolish();disposePolish=()=>{};disposeStageGate();disposeStageGate=()=>{};stageGate=null;disposeChoices();disposeChoices=()=>{};titan.stats.stop();screen.dataset.crPage=page;delete screen.dataset.g5Ambient;if(page==='puzzle'){const sec=routes.sections.find(x=>x.puzzleIds?.includes(id));screen.dataset.g5Ambient=ambientFor(sec?.id)}screen.replaceChildren();screen.classList.remove('cr-enter');
  if(page==='puzzle'){
   const item=routes.puzzles.find(p=>p.id===id&&p.visibility==='normal');if(!item||!registry.get(id)){screen.append(head('اللغز غير متاح','اختر لغزًا آخر من المكتبة.'),button('العودة للمكتبة','back',()=>go('library')));return;}
@@ -171,22 +174,28 @@ function render(page,id){fitQueue.cancel();try{uxe?.applyVisual(null,screen)}cat
  if(page==='downloads'){titan.renderDownloads(screen,{head,go});return;}
  if(page==='settings'){titan.renderSettings(screen,{head,notice,go,soundBinding});renderUpdateSettings();return;}
  if(page==='home'){
-  /* G5 · W01 R03 PURE COGNITIVE IDENTITY + W02 atlas: approved art, live RTL text, registry counts. */
-  const home=el('section','g5-home');const last=titan.resume.last(),lastItem=last&&routes.puzzles.find(x=>x.id===last.id&&x.visibility==='normal'&&registry.get(x.id));
-  const pills=el('div','g5-pills');
-  const resume=pill(document,'مواصلة الرحلة',event=>{if(lastItem)openCard(event,lastItem.id);else go('campaign')},{selected:true,icon:'W01_ICON_PLAY_ORB_G5'});if(lastItem){resume.dataset.warmPuzzle=lastItem.id;resume.setAttribute('aria-label','مواصلة الرحلة: '+(lastItem.title??lastItem.id));warm({last:lastItem.id})}
-  pills.append(resume,pill(document,'عوالم العقل',()=>{const a=screen.querySelector('#g5-atlas');a?.scrollIntoView({behavior:reduceMotion()?'auto':'smooth',block:'start'});a?.focus({preventScroll:true})},{icon:'W01_ICON_COMPASS_WORLDS_G5'}),pill(document,'السجل والإنجازات',()=>go('progress'),{icon:'W01_ICON_BOOK_JOURNAL_G5'}));
-  home.append(heroSymbol(document),el('h2','g5-title','لكل لغز حكاية'),el('p','g5-lede',lastItem?'آخر لغز: '+(lastItem.title??lastItem.id):'اكتشف عوالم المنطق والأسرار.'),pills);screen.append(home);
-  const atlasHead=el('h3','g5-atlas-head','عوالم العقل');atlasHead.id='g5-atlas';atlasHead.tabIndex=-1;const atlas=el('div','g5-atlas');atlas.setAttribute('aria-labelledby','g5-atlas');
+  /* OMEGA R02 · SACRED LUXURY layout B (A_Royal_Home): A ROYAL, live title, the last puzzle with its own approved art
+     above the enamel plaque, two portals (عوالم الألغاز · ألعاب العقل); one screen at the default text size. */
+  const home=el('section','omega-home g5-home');const last=titan.resume.last(),lastItem=last&&routes.puzzles.find(x=>x.id===last.id&&x.visibility==='normal'&&registry.get(x.id));
+  const brand=el('div','omega-brand');const logo=heroSymbol(document);logo.classList.add('omega-logo');const title=el('h1','',' MINDLAB VI');title.setAttribute('lang','en');title.dir='ltr';title.textContent='MINDLAB VI';const tb=el('div','omega-title');tb.append(title,el('p','g5-title','لكل لغز حكاية'));brand.append(logo,tb);
+  const resume=el('div','omega-resume');
+  if(lastItem){const art=document.createElement('img');art.className='omega-art';art.alt='';art.decoding='async';art.draggable=false;art.src=OMEGA_RESUME_ART[lastItem.id]??new URL('./ui/art/omega/menu/'+lastItem.id+'.webp',import.meta.url).href;art.addEventListener('error',()=>art.remove(),{once:true});const line=el('p','omega-last g5-lede','');line.append(el('small','','آخر لغز'),el('strong','',lastItem.title??lastItem.id));resume.append(art,line)}
+  const cont=button('مواصلة الرحلة','omega-plaque enamel g5-pill',event=>{if(lastItem)openCard(event,lastItem.id);else go('campaign')});cont.dataset.selected='true';if(lastItem){cont.dataset.warmPuzzle=lastItem.id;cont.setAttribute('aria-label','مواصلة الرحلة: '+(lastItem.title??lastItem.id));warm({last:lastItem.id})}resume.append(cont);
+  const portals=el('nav','omega-portals');portals.setAttribute('aria-label','العوالم');
+  for(const [label,icon,act] of [['عوالم الألغاز','worlds',()=>go('campaign')],['ألعاب العقل','mind',()=>{location.href='../NEUROGENESIS/index.html'}]]){const pb=button('','omega-portal',act);pb.dataset.portal=icon;const im=document.createElement('img');im.alt='';im.decoding='async';im.draggable=false;im.src=new URL('./ui/art/omega/nav/'+icon+'.webp',import.meta.url).href;pb.append(im,el('span','',label));portals.append(pb)}
+  home.append(brand,resume,portals);screen.append(home);
+  return;
+ }
+ if(page==='campaign'||page==='side'){
+  if(page==='campaign'){const wh=el('section','omega-worlds-head');wh.append(el('h2','','عوالم الألغاز'));screen.append(wh);
+  const atlas=el('div','g5-atlas');atlas.setAttribute('aria-label','عوالم الألغاز');
   const visible=routes.puzzles.filter(p=>p.visibility==='normal'&&registry.get(p.id)).length,seas=routes.campaign.find(c=>c.id==='seven_seas'),side=routes.sideJourneys[0];
   const detail={library:ar(visible)+' لغزًا · '+ar(routes.sections.filter(s=>s.visibility==='normal'&&sectionItems(s).length).length)+' أقسام',neuro:'…',classic:'…',seas:ar(seas?.stations.length??0)+' محطة في الرحلة',athran:ar(side?.stations.length??0)+' محطة · مسار مستقل'};
   const target={library:()=>go('library'),neuro:()=>{location.href='../NEUROGENESIS/index.html'},classic:()=>{location.href='../NEUROGENESIS/index.html#family-classic'},seas:()=>{location.href='../SEVEN_SEAS/07_LAB/seven-seas-host/index.html'},athran:()=>go('side')};
   for(const w of WORLDS)atlas.append(worldCard(document,w,{detail:detail[w.id],onPress:target[w.id],held:w.id==='athran'}));
-  screen.append(atlasHead,atlas);
+  screen.append(atlas);
   brainCounts().then(c=>{if(!atlas.isConnected)return;for(const [id,text] of [['neuro',c?ar(c.neuro)+' لعبة في أربعة مجالات':'ألعاب الدماغ الجديدة'],['classic',c?ar(c.classic)+' لعبة كلاسيكية':'من مختبر العقل']]){const d=atlas.querySelector('[data-world='+id+'] [data-world-detail]');if(d)d.textContent=text}});
-  return;
- }
- if(page==='campaign'||page==='side'){
+  }
   const side=page==='side',list=side?routes.sideJourneys:routes.campaign;screen.append(head(side?'رحلة جانبية':'رحلة الكنز',side?'مغامرة مستقلة عن تقدم القصة الرئيسية.':'تبدأ بالبحار السبعة، ثم قصر المرايا، ثم أرض أَثْرَان.'));const group=el('div','chapter-list');list.forEach((c,i)=>group.append(chapterButton(c,i,side)));screen.append(group);if(!side){screen.append(el('h3','section-heading','رحلات أخرى'),chapterButton(routes.sideJourneys[0],0,true));screen.append(button('دفتر الرحلة والأدلة','journey-entry journal-entry',()=>go('journal')))}screen.append(notice(side?'استكشف رحلة أَثْرَان في المعاينة، بتقدم مستقل عن القصة.':'استكشف الفصول والمحطات هنا، والعب الألغاز المتاحة من المكتبة.'));return;
  }
  if(page==='chapter'){

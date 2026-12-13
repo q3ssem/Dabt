@@ -1,0 +1,118 @@
+/* MINDLAB VI — OMEGA R02 · SACRED LUXURY UI (layout B + integrated strip A + A ROYAL), owner design lock:
+   iPhone 16 Plus reference (430×932 CSS, 1290×2796 @3, portrait), LIGHT THEME ONLY (no dark scheme, no automatic
+   switch), approved art never recoloured. Tokens: LUXURY_UI_R01 tokens.json. Scope: body.omega-lux (remove the class
+   to roll the whole layer back; the G5 layer underneath is untouched). */
+@font-face{font-family:OmegaTajawal;font-weight:500;font-display:swap;src:url(art/omega/fonts/tajawal-t500.woff2) format('woff2')}
+@font-face{font-family:OmegaTajawal;font-weight:700;font-display:swap;src:url(art/omega/fonts/tajawal-t700.woff2) format('woff2')}
+@font-face{font-family:OmegaTajawal;font-weight:800;font-display:swap;src:url(art/omega/fonts/tajawal-t800.woff2) format('woff2')}
+:root{color-scheme:only light;--om-ink:#073c3e;--om-bronze:#885021;--om-selected:#8f481a;--om-paper:#fff9ee;--om-thin:#98704044;
+ --om-top:max(10px,env(safe-area-inset-top));--om-bt:max(8px,env(safe-area-inset-bottom));--om-ease:cubic-bezier(.2,.7,.25,1)}
+body.omega-lux{font-family:OmegaTajawal,Tajawal,system-ui,sans-serif;color:var(--om-ink);-webkit-tap-highlight-color:transparent}
+/* Page layer: the delivered watercolour paper on every shell page; Home gets its garden scene (BG77 L01_olive_city). */
+body.omega-lux:not(.playing-puzzle)::before{background:#fbf5e8 url(art/omega/mat/paper.webp) center top/cover no-repeat!important}
+body.omega-lux:not(.playing-puzzle):has(#screen[data-cr-page=home])::before{background:#fbf5e8 url(art/omega/mat/home_scene.webp) center top/cover no-repeat!important}
+html[data-contrast=high] body.omega-lux::before{background:#fff!important}
+/* Masthead: none on Home (the brand lives in the hero); a quiet line elsewhere. No heavy white containers. */
+body.omega-lux:has(#screen[data-cr-page=home]) .mast{display:none}
+body.omega-lux .mast{border:0;background:linear-gradient(90deg,transparent,#fff9eec9 18% 82%,transparent);padding-block:calc(var(--om-top) + 2px) 6px}
+body.omega-lux .mast .eyebrow{display:none}
+body.omega-lux .mast h1{font:400 20px/1.1 Georgia,'Times New Roman',serif;letter-spacing:1.4px;color:#133d3b}
+body.omega-lux .preview-home{display:none}
+
+/* Integrated strip (A): full width, paper, thin bronze top line, outlined icons; active = bronze label + bar. */
+body.omega-lux nav[aria-label="التنقل الرئيسي"]{margin:0;padding:8px 6px var(--om-bt);background:linear-gradient(#fffaf2f0,#faf1dff5);border-top:1px solid #b98c5180;box-shadow:none;border-radius:0}
+body.omega-lux nav[aria-label="التنقل الرئيسي"]>button{background:transparent!important;border:0!important;box-shadow:none!important;color:var(--om-ink);font-weight:700;font-size:calc(13px * var(--ml-text-scale,1));gap:4px;min-height:56px;white-space:nowrap;flex:1 1 0;min-width:0;padding-inline:2px}
+@media (max-width:400px){body.omega-lux nav[aria-label="التنقل الرئيسي"]>button{font-size:calc(11.5px * var(--ml-text-scale,1))}}
+html[data-text-size=large] body.omega-lux nav[aria-label="التنقل الرئيسي"]>button{white-space:normal}
+body.omega-lux nav[aria-label="التنقل الرئيسي"]>button::before{inline-size:30px;block-size:30px;filter:none;opacity:.9}
+body.omega-lux nav[aria-label="التنقل الرئيسي"]>button[data-page=library]::before{background-image:url(art/omega/nav/book.webp)}
+body.omega-lux nav[aria-label="التنقل الرئيسي"]>button[data-page=progress]::before{background-image:url(art/omega/nav/prize.webp)}
+body.omega-lux nav[aria-label="التنقل الرئيسي"]>button[aria-current=page]{color:var(--om-selected);font-weight:800}
+body.omega-lux nav[aria-label="التنقل الرئيسي"]>button[aria-current=page]::before{opacity:1;transform:scale(1.08)}
+body.omega-lux nav[aria-label="التنقل الرئيسي"]>button[aria-current=page]::after{content:'';display:block;width:22px;border-bottom:3px solid var(--om-selected);border-radius:3px;margin-top:2px}
+
+/* Plaques (organic materials, live text over the approved art). */
+.omega-plaque{position:relative;display:grid;place-items:center;isolation:isolate;inline-size:min(94%,344px);min-block-size:48px;aspect-ratio:5.98;margin:4px auto;padding:0 48px;
+ border:0;background:url(art/omega/mat/royal.webp) center/100% 100% no-repeat;color:var(--om-ink);font:800 calc(18px * var(--ml-text-scale,1))/1.2 OmegaTajawal,Tajawal,sans-serif;
+ cursor:pointer;transition:transform 130ms var(--om-ease),filter 130ms}
+.omega-plaque.enamel{background-image:url(art/omega/mat/enamel.webp);color:#fff;text-shadow:0 1px 2px #0006}
+.omega-plaque.olive{background-image:url(art/omega/mat/olive.webp)}
+.omega-plaque:active{transform:scale(.96);filter:brightness(.92)}
+.omega-plaque:focus-visible{outline:3px solid #197884;outline-offset:3px}
+.omega-plaque:disabled{opacity:.55}
+
+/* HOME — layout B, one screen at the default text size (no vertical scroll at 430×932). */
+body.omega-lux #screen[data-cr-page=home]{padding-block:var(--om-top) 0}
+.omega-home{min-block-size:calc(100dvh - 92px - var(--om-top) - var(--om-bt));display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;text-align:center;gap:4px;
+ background:radial-gradient(ellipse 65% 54% at center,#fff7e88c,#fff9ef2b 76%,transparent)}
+.omega-brand{display:grid;justify-items:center;gap:2px;text-shadow:0 1px 3px #fffbf3,0 0 10px #fffbf3,0 0 16px #fffbf3}
+.omega-brand img{inline-size:clamp(96px,17dvh,156px);block-size:clamp(96px,17dvh,156px);object-fit:contain;filter:drop-shadow(0 6px 7px #73481021)}
+.omega-brand h1{margin:0;font:400 clamp(30px,4.6dvh,44px)/1.1 Georgia,'Times New Roman',serif;letter-spacing:1.6px;color:#133d3b}
+.omega-brand p{margin:0;font-size:calc(18px * var(--ml-text-scale,1));color:#774316;font-weight:700}
+.omega-resume{display:flex;flex-direction:column;align-items:center;gap:2px;inline-size:100%;text-shadow:0 1px 3px #fffbf3,0 0 10px #fffbf3}
+.omega-resume .omega-art{block-size:clamp(86px,16dvh,156px);inline-size:72%;object-fit:contain;filter:drop-shadow(0 5px 4px #65402036)}
+.omega-resume .omega-last{margin:0;font-size:calc(17px * var(--ml-text-scale,1))}
+.omega-resume .omega-last small{font-size:.86em;color:#76532f;font-weight:700;margin-inline-end:6px}
+.omega-resume .omega-last strong{font-weight:800}
+.omega-portals{inline-size:98%;display:flex;justify-content:center;align-items:stretch;background:radial-gradient(ellipse closest-side,#fff7eafc,#fff9efd4 78%,transparent);padding:6px 0}
+.omega-portals button{flex:1;display:grid;justify-items:center;align-content:center;gap:6px;min-block-size:96px;border:0;background:transparent;color:var(--om-ink);
+ font:800 calc(19px * var(--ml-text-scale,1))/1.25 OmegaTajawal,Tajawal,sans-serif;cursor:pointer;transition:transform 130ms var(--om-ease)}
+.omega-portals button+button{border-inline-start:1px solid #98784c55}
+.omega-portals button:active{transform:scale(.96)}
+.omega-portals img{inline-size:clamp(70px,11dvh,104px);block-size:clamp(66px,10dvh,98px);object-fit:contain;filter:drop-shadow(0 3px 3px #6b4c2726)}
+@media (max-height:740px){.omega-resume .omega-art{block-size:clamp(70px,12dvh,110px)}.omega-portals img{block-size:58px}}
+html[data-text-size=large] .omega-home{justify-content:flex-start;gap:10px}
+
+/* SPLASH (royal start screen, no forced wait). */
+.omega-splash{position:fixed;inset:0;z-index:1000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:var(--om-top) 24px var(--om-bt);
+ background:#fbf5e8 url(art/omega/mat/paper.webp) center/cover no-repeat;color:var(--om-ink);text-align:center;transition:opacity 225ms var(--om-ease)}
+.omega-splash img{inline-size:clamp(140px,26dvh,232px);block-size:auto;aspect-ratio:1;object-fit:contain;filter:drop-shadow(0 6px 7px #73481021)}
+.omega-splash h1{margin:6px 0 0;font:400 clamp(34px,5.4dvh,48px)/1.1 Georgia,'Times New Roman',serif;letter-spacing:1.8px;color:#133d3b}
+.omega-splash p{margin:0 0 9dvh;font-size:calc(19px * var(--ml-text-scale,1));color:#774316;font-weight:700}
+.omega-splash[data-leaving]{opacity:0}
+@media(prefers-reduced-motion:reduce){.omega-splash{transition:none}}
+
+/* Inner pages: titles, cards and groups on paper (no heavy white boxes, bronze hairlines). */
+body.omega-lux .cr-page-head h2,body.omega-lux .page-head h2{color:var(--om-ink);font-weight:800}
+body.omega-lux .cr-page-head .muted,body.omega-lux .page-head .muted{color:#76532f}
+body.omega-lux :is(.cr-card,.card,.chapter,.station,.cr-settings-group,.progress-summary,.journal-shelf,.notice,.cr-resume){background:#fff9eec4;border:1px solid #b98c5144;box-shadow:none;border-radius:16px}
+body.omega-lux :is(.cr-card,.card,.chapter):active{background:#fff3dfe6}
+body.omega-lux :is(.cr-settings-group,.progress-summary) h3{color:var(--om-ink)}
+body.omega-lux .notice{color:#5d4026}
+body.omega-lux input.search{background:#fffaf2 url(art/omega/nav/search.webp) left 12px center/22px no-repeat;padding-inline-start:14px;padding-inline-end:14px;padding-left:44px;border:1px solid #b98c5166;border-radius:28px;min-height:48px}
+/* Worlds hub (campaign page): the five world cards above the chapters. */
+.omega-worlds-head{margin:6px 0 10px;text-align:center;color:var(--om-ink)}
+.omega-worlds-head h2{margin:0;font-weight:800}
+
+/* In-game header: approved back / sound marks, quiet paper strip; never over the stimuli. */
+body.omega-lux.playing-puzzle .runtime-bar{background:linear-gradient(90deg,transparent,#fff9eed9 12% 88%,transparent);border:0;box-shadow:none}
+body.omega-lux.playing-puzzle .runtime-bar>button:first-child::before{background-image:url(art/omega/nav/back.webp)!important}
+/* Results: the win card on paper with plaque buttons. */
+body.omega-lux .cr-victory{background:#fff9eef5;border:1px solid #b98c5166;border-radius:22px;box-shadow:0 10px 30px #58320b26}
+body.omega-lux .cr-victory button{border-radius:28px}
+/* Loading and offline states. */
+body.omega-lux .cr-liquid-loading,body.omega-lux .omega-start{color:var(--om-ink);font-weight:700}
+@media(prefers-reduced-motion:reduce){.omega-plaque,.omega-portals button{transition:none}}
+
+/* Title block: the tagline sits under the end (right, RTL start) of MINDLAB VI, as in A_Royal_Splash / A_Royal_Home. */
+.omega-title{display:inline-grid;justify-items:start;gap:0}
+.omega-title h1{justify-self:center}
+/* main#screen takes programmatic focus after each navigation (screen readers); it is not interactive, so no ring.
+   Every interactive control keeps its own focus-visible ring. */
+body.omega-lux main#screen:focus{outline:none}
+/* Integrated strip: four equal slots, full bleed edge to edge, no G5 sliding indicator. */
+body.omega-lux:not(.playing-puzzle) nav[aria-label="التنقل الرئيسي"]{grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-inline:calc(50% - 50vw);inline-size:100vw;padding-inline:max(6px,env(safe-area-inset-left)) max(6px,env(safe-area-inset-right))}
+body.omega-lux nav[aria-label="التنقل الرئيسي"]::before{display:none!important}
+body.omega-lux:not(.playing-puzzle) nav[aria-label="التنقل الرئيسي"]>button{border-radius:0;background:transparent;overflow-wrap:normal}
+/* Home tagline: the small bronze line of the reference (not the G5 title style). */
+.omega-title p{margin:0;font-size:calc(17px * var(--ml-text-scale,1))!important;font-weight:700;color:#774316!important;line-height:1.3}
+/* One screen: the hero fills exactly what the mast-less page leaves above the strip. */
+body.omega-lux #screen[data-cr-page=home]{padding-block-end:0;margin-block-end:0}
+.omega-home{min-block-size:0;block-size:calc(100dvh - 88px - var(--om-bt));box-sizing:border-box}
+html[data-text-size=large] .omega-home{block-size:auto}
+.cr-shell.omega-lux:not(.playing-puzzle) main#screen[data-cr-page=home]{padding-block:var(--om-top) 0}
+.omega-home{block-size:calc(100dvh - 88px - var(--om-top) - (var(--om-bt) - 8px))}
+body.omega-lux:not(.playing-puzzle) nav[aria-label="التنقل الرئيسي"]{grid-template-columns:1fr 1fr 1.55fr 1fr}
+@media (max-width:420px){body.omega-lux nav[aria-label="التنقل الرئيسي"]>button{white-space:normal;line-height:1.15}}
+.omega-brand img{inline-size:clamp(92px,15dvh,136px);block-size:clamp(92px,15dvh,136px)}
+@media (max-width:420px){.omega-home{block-size:calc(100dvh - 99px - var(--om-top) - (var(--om-bt) - 8px))}}
