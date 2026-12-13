@@ -1,0 +1,196 @@
+{
+ "schema": 1,
+ "note": "Path-level replacement of proven Gemini-package runtime files by the named approved candidate (directive §3, §6). Original files restorable from restore/omega-base-131220262154.",
+ "items": [
+  {
+   "id": "pz_acity",
+   "path": "04_PUZZLES/dragonwar1/014/assets/g5/active_state_aura_ring.webp",
+   "role": "selection",
+   "source": "CLAUDE_01_P01/01_pz_acity/WEBP_RUNTIME/selection.webp",
+   "version": "FIRST40_R01",
+   "oldSha256": "0abab2b43872916815d28a78bdb145b575ed6f276b7d30656aed3d506a7275ee",
+   "oldPx": [
+    362,
+    367
+   ],
+   "newSha256": "5acb06acf65c305197bc152ecf8d42cf7ae7169ace56df00286310e750590d97",
+   "newPx": [
+    422,
+    407
+   ],
+   "evidence": "RUNTIME_494_REVIEW: GEMINI_PACKAGE → REPLACE, candidate named; path referenced at runtime; same format (WebP); aspect within 8%; drawn with contain/sized box",
+   "conflict": null
+  },
+  {
+   "id": "pz_acity",
+   "path": "04_PUZZLES/dragonwar1/014/assets/g5/dormant_stone_seal.webp",
+   "role": "dormant",
+   "source": "CLAUDE_01_P01/01_pz_acity/WEBP_RUNTIME/dormant.webp",
+   "version": "FIRST40_R01",
+   "oldSha256": "cdd24517451ac6d396212922c8e02cccbf5ca2aa6fe6d3a52d08cdbc6a35485d",
+   "oldPx": [
+    284,
+    286
+   ],
+   "newSha256": "559659eaaf7a6b5a0279827243a0fcfdbb5c421ffe83882dacb6722614156cde",
+   "newPx": [
+    558,
+    560
+   ],
+   "evidence": "RUNTIME_494_REVIEW: GEMINI_PACKAGE → REPLACE, candidate named; path referenced at runtime; same format (WebP); aspect within 8%; drawn with contain/sized box",
+   "conflict": null
+  },
+  {
+   "id": "pz_pmaze",
+   "path": "04_PUZZLES/dragonwar1/048/assets/g5/treasure_chest_goal.webp",
+   "role": "chest",
+   "source": "CLAUDE_02_P02/02_pz_pmaze/WEBP_RUNTIME/chest.webp",
+   "version": "FIRST40_R01",
+   "oldSha256": "722dbf41a5fe40c672cb12cc1d00d61acc4b71bdcea43e722c0224379694f355",
+   "oldPx": [
+    327,
+    266
+   ],
+   "newSha256": "00bcf2bf0e7c3ae3f896e0571354c2cc53fae9dd2b0ea1c1e9de948acb00ffaf",
+   "newPx": [
+    597,
+    463
+   ],
+   "evidence": "RUNTIME_494_REVIEW: GEMINI_PACKAGE → REPLACE, candidate named; path referenced at runtime; same format (WebP); aspect within 8%; drawn with contain/sized box",
+   "conflict": null
+  },
+  {
+   "id": "pz_yhold",
+   "path": "04_PUZZLES/dragonwar1/075/assets/g5/brass_cabin_key.webp",
+   "role": "key",
+   "source": "CLAUDE_03_P03/03_pz_yhold/WEBP_RUNTIME/key.webp",
+   "version": "FIRST40_R01",
+   "oldSha256": "9bbea3269178b6f557c2f3d33700b87d50b5a7da40c1729a313122bcceec1eb8",
+   "oldPx": [
+    281,
+    291
+   ],
+   "newSha256": "92bac0ab232023a60a6341f78b6ed903339ecde763f5925d68e2d111227b7f31",
+   "newPx": [
+    360,
+    360
+   ],
+   "evidence": "RUNTIME_494_REVIEW: GEMINI_PACKAGE → REPLACE, candidate named; path referenced at runtime; same format (WebP); aspect within 8%; drawn with contain/sized box",
+   "conflict": null
+  },
+  {
+   "id": "pz_ydoor",
+   "path": "04_PUZZLES/dragonwar1/074/assets/g5/ring_inner_turquoise.webp",
+   "role": "L03_inner",
+   "source": "CENTRAL_R02_02/05_pz_ydoor/L03_inner.webp",
+   "version": "FIRST40_CENTRAL_R02",
+   "oldSha256": "6ac47778c26d07f243747e7bce3532bebfb5a766cabba5c206f32d1d81982e55",
+   "oldPx": [
+    283,
+    283
+   ],
+   "newSha256": "5dd623c43d70bfeb9bb1946b4a3da41b5823ad750965a0ab0b0b055e1839e08c",
+   "newPx": [
+    346,
+    346
+   ],
+   "evidence": "RUNTIME_494_REVIEW: GEMINI_PACKAGE → REPLACE, candidate named; path referenced at runtime; same format (WebP); aspect within 8%; drawn with contain/sized box",
+   "conflict": "FIRST40 R01 = CENTRAL R02 (identical); Studio02 older version not used"
+  },
+  {
+   "id": "pz_ydoor",
+   "path": "04_PUZZLES/dragonwar1/074/assets/g5/ring_middle_bronze.webp",
+   "role": "L03_middle",
+   "source": "CENTRAL_R02_02/05_pz_ydoor/L03_middle.webp",
+   "version": "FIRST40_CENTRAL_R02",
+   "oldSha256": "56f7106cc6a3d33b82ca336793be3ce5ab6923c327b6cb66027a65020863c9d7",
+   "oldPx": [
+    309,
+    309
+   ],
+   "newSha256": "2f9a8776ac20657562b2d553169b852417c20eb2442f99839ec6e971536439b6",
+   "newPx": [
+    346,
+    346
+   ],
+   "evidence": "RUNTIME_494_REVIEW: GEMINI_PACKAGE → REPLACE, candidate named; path referenced at runtime; same format (WebP); aspect within 8%; drawn with contain/sized box",
+   "conflict": "FIRST40 R01 = CENTRAL R02 (identical); Studio02 older version not used"
+  },
+  {
+   "id": "pz_ydoor",
+   "path": "04_PUZZLES/dragonwar1/074/assets/g5/ring_outer_stone.webp",
+   "role": "L03_outer",
+   "source": "CENTRAL_R02_02/05_pz_ydoor/L03_outer.webp",
+   "version": "FIRST40_CENTRAL_R02",
+   "oldSha256": "b8884a3b9f1124d38332a8ae17b83cb226cf7d1e2fdf906de836cdad48b61341",
+   "oldPx": [
+    346,
+    353
+   ],
+   "newSha256": "5a6e3100861d780b8e2bc717869c35f319d77259e6015e3958a727e592121e7c",
+   "newPx": [
+    346,
+    346
+   ],
+   "evidence": "RUNTIME_494_REVIEW: GEMINI_PACKAGE → REPLACE, candidate named; path referenced at runtime; same format (WebP); aspect within 8%; drawn with contain/sized box",
+   "conflict": "FIRST40 R01 = CENTRAL R02 (identical); Studio02 older version not used"
+  },
+  {
+   "id": "pz_ice",
+   "path": "04_PUZZLES/dragonwar1/030/assets/fx/fx_victory_frost_ring.webp",
+   "role": "reward",
+   "source": "CLAUDE_16_P24/24_pz_ice/WEBP_RUNTIME/reward.webp",
+   "version": "FIRST40_R01",
+   "oldSha256": "d53a8e6a4bfe1472e61e1c9a3226e13b771ade3b66919bc1eb4ea687d4f193a3",
+   "oldPx": [
+    256,
+    256
+   ],
+   "newSha256": "d3058a46e012972796fd3c57ccf43f082c9b8bdbd8e67637a33de13ee37ee40b",
+   "newPx": [
+    396,
+    418
+   ],
+   "evidence": "RUNTIME_494_REVIEW: GEMINI_PACKAGE → REPLACE, candidate named; path referenced at runtime; same format (WebP); aspect within 8%; drawn with contain/sized box",
+   "conflict": null
+  },
+  {
+   "id": "pz_ice",
+   "path": "04_PUZZLES/dragonwar1/030/assets/rocks/ice_rock_8_frozen_outcrop.webp",
+   "role": "rock_8",
+   "source": "CLAUDE_17_P24/24_pz_ice/WEBP_RUNTIME/rock_8.webp",
+   "version": "FIRST40_R01",
+   "oldSha256": "58140abf37f0f0da1bf5e64e526fc9618704cc09505e7d1817b4058cbb227859",
+   "oldPx": [
+    256,
+    256
+   ],
+   "newSha256": "1a48f59d145ad94bbc41f5a6d617a3e6a1cc1aef4e45ec8abf149c952ad7e75d",
+   "newPx": [
+    409,
+    392
+   ],
+   "evidence": "RUNTIME_494_REVIEW: GEMINI_PACKAGE → REPLACE, candidate named; path referenced at runtime; same format (WebP); aspect within 8%; drawn with contain/sized box",
+   "conflict": null
+  },
+  {
+   "id": "pz_ice",
+   "path": "04_PUZZLES/dragonwar1/030/assets/rocks/ice_rock_9_wind_carved.webp",
+   "role": "rock_9",
+   "source": "CLAUDE_17_P24/24_pz_ice/WEBP_RUNTIME/rock_9.webp",
+   "version": "FIRST40_R01",
+   "oldSha256": "c57ff569c4112ae9aac7a2e77b5cc7806c57005b6f025c84a73a70d050d13b86",
+   "oldPx": [
+    256,
+    256
+   ],
+   "newSha256": "75fb630afaf11f621b0855ef6a0f003025b39f3d81173294e9e6af8cb4187abf",
+   "newPx": [
+    436,
+    409
+   ],
+   "evidence": "RUNTIME_494_REVIEW: GEMINI_PACKAGE → REPLACE, candidate named; path referenced at runtime; same format (WebP); aspect within 8%; drawn with contain/sized box",
+   "conflict": null
+  }
+ ]
+}

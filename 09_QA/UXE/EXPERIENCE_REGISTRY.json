@@ -4456,8 +4456,8 @@
      },
      {
       "path": "04_PUZZLES/dragonwar1/030/assets/fx/fx_victory_frost_ring.webp",
-      "sha256": "d53a8e6a4bfe1472e61e1c9a3226e13b771ade3b66919bc1eb4ea687d4f193a3",
-      "bytes": 12636
+      "sha256": "d3058a46e012972796fd3c57ccf43f082c9b8bdbd8e67637a33de13ee37ee40b",
+      "bytes": 117092
      },
      {
       "path": "04_PUZZLES/dragonwar1/030/assets/goal/igloo_glow.png",
@@ -4611,13 +4611,13 @@
      },
      {
       "path": "04_PUZZLES/dragonwar1/030/assets/rocks/ice_rock_8_frozen_outcrop.webp",
-      "sha256": "58140abf37f0f0da1bf5e64e526fc9618704cc09505e7d1817b4058cbb227859",
-      "bytes": 18706
+      "sha256": "1a48f59d145ad94bbc41f5a6d617a3e6a1cc1aef4e45ec8abf149c952ad7e75d",
+      "bytes": 220018
      },
      {
       "path": "04_PUZZLES/dragonwar1/030/assets/rocks/ice_rock_9_wind_carved.webp",
-      "sha256": "c57ff569c4112ae9aac7a2e77b5cc7806c57005b6f025c84a73a70d050d13b86",
-      "bytes": 14448
+      "sha256": "75fb630afaf11f621b0855ef6a0f003025b39f3d81173294e9e6af8cb4187abf",
+      "bytes": 166848
      }
     ],
     "audio": [
@@ -6537,8 +6537,8 @@
      },
      {
       "path": "04_PUZZLES/dragonwar1/075/assets/g5/brass_cabin_key.webp",
-      "sha256": "9bbea3269178b6f557c2f3d33700b87d50b5a7da40c1729a313122bcceec1eb8",
-      "bytes": 14048
+      "sha256": "92bac0ab232023a60a6341f78b6ed903339ecde763f5925d68e2d111227b7f31",
+      "bytes": 60310
      },
      {
       "path": "04_PUZZLES/dragonwar1/075/assets/g5/bulkhead_door_closed.webp",
@@ -6986,18 +6986,18 @@
      },
      {
       "path": "04_PUZZLES/dragonwar1/074/assets/g5/ring_inner_turquoise.webp",
-      "sha256": "6ac47778c26d07f243747e7bce3532bebfb5a766cabba5c206f32d1d81982e55",
-      "bytes": 26226
+      "sha256": "5dd623c43d70bfeb9bb1946b4a3da41b5823ad750965a0ab0b0b055e1839e08c",
+      "bytes": 143774
      },
      {
       "path": "04_PUZZLES/dragonwar1/074/assets/g5/ring_middle_bronze.webp",
-      "sha256": "56f7106cc6a3d33b82ca336793be3ce5ab6923c327b6cb66027a65020863c9d7",
-      "bytes": 29342
+      "sha256": "2f9a8776ac20657562b2d553169b852417c20eb2442f99839ec6e971536439b6",
+      "bytes": 105414
      },
      {
       "path": "04_PUZZLES/dragonwar1/074/assets/g5/ring_outer_stone.webp",
-      "sha256": "b8884a3b9f1124d38332a8ae17b83cb226cf7d1e2fdf906de836cdad48b61341",
-      "bytes": 33170
+      "sha256": "5a6e3100861d780b8e2bc717869c35f319d77259e6015e3958a727e592121e7c",
+      "bytes": 91474
      },
      {
       "path": "04_PUZZLES/dragonwar1/074/assets/g5/temple_archway_frame.webp",
@@ -10632,8 +10632,8 @@
      },
      {
       "path": "04_PUZZLES/dragonwar1/048/assets/g5/treasure_chest_goal.webp",
-      "sha256": "722dbf41a5fe40c672cb12cc1d00d61acc4b71bdcea43e722c0224379694f355",
-      "bytes": 38346
+      "sha256": "00bcf2bf0e7c3ae3f896e0571354c2cc53fae9dd2b0ea1c1e9de948acb00ffaf",
+      "bytes": 465194
      },
      {
       "path": "04_PUZZLES/dragonwar1/048/assets/player.webp",
@@ -14177,13 +14177,13 @@
      },
      {
       "path": "04_PUZZLES/dragonwar1/014/assets/g5/active_state_aura_ring.webp",
-      "sha256": "0abab2b43872916815d28a78bdb145b575ed6f276b7d30656aed3d506a7275ee",
-      "bytes": 27810
+      "sha256": "5acb06acf65c305197bc152ecf8d42cf7ae7169ace56df00286310e750590d97",
+      "bytes": 142618
      },
      {
       "path": "04_PUZZLES/dragonwar1/014/assets/g5/dormant_stone_seal.webp",
-      "sha256": "cdd24517451ac6d396212922c8e02cccbf5ca2aa6fe6d3a52d08cdbc6a35485d",
-      "bytes": 28856
+      "sha256": "559659eaaf7a6b5a0279827243a0fcfdbb5c421ffe83882dacb6722614156cde",
+      "bytes": 427512
      },
      {
       "path": "04_PUZZLES/dragonwar1/shared-assets/nuha-expressions-r13.png",
