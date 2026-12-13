@@ -1,0 +1,37 @@
+{
+ "game": "NG21",
+ "approvedBy": "owner",
+ "approvedAt": "2026-12-13T21:48:00+03:00",
+ "reference": "OWNER AUTHORIZATION «OMEGA FINAL INTEGRATION — EXECUTE» 13-12-2026 21:48 (Asia/Riyadh); directive OMEGA_FINAL_INTEGRATION_133_DIRECTIVE_AR.md (Drive 120yYytpiFqLO4lSSd2Z-KhJxRxek-9jB) §4 backgrounds, §5 audio; packages verified against PACK_INDEX_WITH_DRIVE.json (39/39 SHA-256)",
+ "visual": null,
+ "sound": {
+  "set": "AUDIO310_BASE",
+  "cues": {
+   "entry": {
+    "opus": {
+     "path": "NEUROGENESIS/experience/NG21/audio/entry.opus",
+     "sha256": "cb47855d6bdca8f6b9c8b415a7efa5be67bac3456746b81789f3ff27f15719a8",
+     "bytes": 3717
+    },
+    "wav": {
+     "path": "NEUROGENESIS/experience/NG21/audio/entry.wav",
+     "sha256": "1444dc6f9aa8ff5f65431a2a6a22d58ffd6258a53c379f4bf82c4ce475fa340c",
+     "bytes": 33644
+    }
+   },
+   "finish": {
+    "opus": {
+     "path": "NEUROGENESIS/experience/NG21/audio/finish.opus",
+     "sha256": "0ca2767df548104476489070dc3774fbb9ef0428621434daf7ce47a61a9851ca",
+     "bytes": 10561
+    },
+    "wav": {
+     "path": "NEUROGENESIS/experience/NG21/audio/finish.wav",
+     "sha256": "2b0e189dda1bed5f1c14a2fcc2f35d1b9c116b7a7c81967ede2f12c65728338a",
+     "bytes": 84524
+    }
+   }
+  },
+  "replace": null
+ }
+}

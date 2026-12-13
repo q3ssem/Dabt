@@ -1,0 +1,1389 @@
+[
+ {
+  "id": "pz_acity",
+  "path": "04_PUZZLES/dragonwar1/014/assets/g5/active_state_aura_ring.webp",
+  "candidate": "selection",
+  "files": [
+   "staging3/CLAUDE_01_P01/01_pz_acity/WEBP_RUNTIME/selection.webp"
+  ],
+  "old": [
+   362,
+   367
+  ],
+  "new": [
+   [
+    422,
+    407
+   ]
+  ],
+  "used": true,
+  "state": "APPLY"
+ },
+ {
+  "id": "pz_acity",
+  "path": "04_PUZZLES/dragonwar1/014/assets/g5/dormant_stone_seal.webp",
+  "candidate": "dormant",
+  "files": [
+   "staging3/CLAUDE_01_P01/01_pz_acity/WEBP_RUNTIME/dormant.webp"
+  ],
+  "old": [
+   284,
+   286
+  ],
+  "new": [
+   [
+    558,
+    560
+   ]
+  ],
+  "used": true,
+  "state": "APPLY"
+ },
+ {
+  "id": "pz_pmaze",
+  "path": "04_PUZZLES/dragonwar1/048/assets/g5/compass_joint_ring.webp",
+  "candidate": "compass",
+  "files": [
+   "staging3/CLAUDE_02_P02/02_pz_pmaze/WEBP_RUNTIME/compass.webp"
+  ],
+  "old": [
+   332,
+   335
+  ],
+  "new": [
+   [
+    494,
+    574
+   ]
+  ],
+  "used": true,
+  "state": "HOLD (geometry differs)"
+ },
+ {
+  "id": "pz_pmaze",
+  "path": "04_PUZZLES/dragonwar1/048/assets/g5/explorer_token.webp",
+  "candidate": "traveler",
+  "files": [
+   "staging3/CLAUDE_02_P02/02_pz_pmaze/WEBP_RUNTIME/traveler.webp"
+  ],
+  "old": [
+   249,
+   268
+  ],
+  "new": [
+   [
+    422,
+    410
+   ]
+  ],
+  "used": true,
+  "state": "HOLD (geometry differs)"
+ },
+ {
+  "id": "pz_pmaze",
+  "path": "04_PUZZLES/dragonwar1/048/assets/g5/treasure_chest_goal.webp",
+  "candidate": "chest",
+  "files": [
+   "staging3/CLAUDE_02_P02/02_pz_pmaze/WEBP_RUNTIME/chest.webp"
+  ],
+  "old": [
+   327,
+   266
+  ],
+  "new": [
+   [
+    597,
+    463
+   ]
+  ],
+  "used": true,
+  "state": "APPLY"
+ },
+ {
+  "id": "pz_yhold",
+  "path": "04_PUZZLES/dragonwar1/075/assets/g5/bilge_gate_lever.webp",
+  "candidate": "lever_on+lever_off",
+  "files": [],
+  "old": [
+   298,
+   293
+  ],
+  "new": [],
+  "used": true,
+  "state": "HOLD (candidate file not found)"
+ },
+ {
+  "id": "pz_yhold",
+  "path": "04_PUZZLES/dragonwar1/075/assets/g5/brass_cabin_key.webp",
+  "candidate": "key",
+  "files": [
+   "staging3/CLAUDE_03_P03/03_pz_yhold/WEBP_RUNTIME/key.webp"
+  ],
+  "old": [
+   281,
+   291
+  ],
+  "new": [
+   [
+    360,
+    360
+   ]
+  ],
+  "used": true,
+  "state": "APPLY"
+ },
+ {
+  "id": "pz_yhold",
+  "path": "04_PUZZLES/dragonwar1/075/assets/g5/bulkhead_door_closed.webp",
+  "candidate": "closed+open",
+  "files": [],
+  "old": [
+   257,
+   326
+  ],
+  "new": [],
+  "used": true,
+  "state": "HOLD (candidate file not found)"
+ },
+ {
+  "id": "pz_yhold",
+  "path": "04_PUZZLES/dragonwar1/075/assets/g5/cargo_barrel_crate.webp",
+  "candidate": "cargo",
+  "files": [
+   "staging3/CLAUDE_03_P03/03_pz_yhold/WEBP_RUNTIME/cargo.webp"
+  ],
+  "old": [
+   325,
+   245
+  ],
+  "new": [
+   [
+    626,
+    521
+   ]
+  ],
+  "used": true,
+  "state": "HOLD (geometry differs)"
+ },
+ {
+  "id": "pz_yhold",
+  "path": "04_PUZZLES/dragonwar1/075/assets/g5/rising_water_wave_layer.webp",
+  "candidate": "wave",
+  "files": [
+   "staging3/CLAUDE_03_P03/03_pz_yhold/WEBP_RUNTIME/wave.webp"
+  ],
+  "old": [
+   367,
+   169
+  ],
+  "new": [
+   [
+    360,
+    360
+   ]
+  ],
+  "used": true,
+  "state": "HOLD (geometry differs)"
+ },
+ {
+  "id": "pz_yhold",
+  "path": "04_PUZZLES/dragonwar1/075/assets/g5/ship_hull_cutaway_hd.webp",
+  "candidate": "hull",
+  "files": [
+   "staging3/CLAUDE_03_P03/03_pz_yhold/WEBP_RUNTIME/hull.webp"
+  ],
+  "old": [
+   478,
+   1074
+  ],
+  "new": [
+   [
+    570,
+    1544
+   ]
+  ],
+  "used": true,
+  "state": "HOLD (geometry differs)"
+ },
+ {
+  "id": "pz_pclock",
+  "path": "04_PUZZLES/dragonwar1/035/assets/g5/chime_bell_glow.webp",
+  "candidate": "bell+vibration",
+  "files": [],
+  "old": [
+   270,
+   362
+  ],
+  "new": [],
+  "used": true,
+  "state": "HOLD (candidate file not found)"
+ },
+ {
+  "id": "pz_ydoor",
+  "path": "04_PUZZLES/dragonwar1/074/assets/g5/alignment_keystone_seal.webp",
+  "candidate": "seal",
+  "files": [
+   "staging3/CLAUDE_05_P05/05_pz_ydoor/WEBP_RUNTIME/seal.webp"
+  ],
+  "old": [
+   303,
+   354
+  ],
+  "new": [
+   [
+    405,
+    404
+   ]
+  ],
+  "used": true,
+  "state": "HOLD (geometry differs)"
+ },
+ {
+  "id": "pz_ydoor",
+  "path": "04_PUZZLES/dragonwar1/074/assets/g5/ring_inner_turquoise.webp",
+  "candidate": "L03_inner",
+  "files": [
+   "staging3/CLAUDE_05_P05/05_pz_ydoor/WEBP_RUNTIME/L03_inner.webp",
+   "staging/CENTRAL_R02_02/05_pz_ydoor/L03_inner.webp",
+   "staging/STUDIO02_SEVEN_02/05_pz_ydoor/WEBP_RUNTIME/L03_inner.webp"
+  ],
+  "old": [
+   283,
+   283
+  ],
+  "new": [
+   [
+    346,
+    346
+   ],
+   [
+    346,
+    346
+   ],
+   [
+    346,
+    346
+   ]
+  ],
+  "used": true,
+  "state": "CONFLICT (several candidates)"
+ },
+ {
+  "id": "pz_ydoor",
+  "path": "04_PUZZLES/dragonwar1/074/assets/g5/ring_middle_bronze.webp",
+  "candidate": "L03_middle",
+  "files": [
+   "staging3/CLAUDE_05_P05/05_pz_ydoor/WEBP_RUNTIME/L03_middle.webp",
+   "staging/CENTRAL_R02_02/05_pz_ydoor/L03_middle.webp",
+   "staging/STUDIO02_SEVEN_02/05_pz_ydoor/WEBP_RUNTIME/L03_middle.webp"
+  ],
+  "old": [
+   309,
+   309
+  ],
+  "new": [
+   [
+    346,
+    346
+   ],
+   [
+    346,
+    346
+   ],
+   [
+    346,
+    346
+   ]
+  ],
+  "used": true,
+  "state": "CONFLICT (several candidates)"
+ },
+ {
+  "id": "pz_ydoor",
+  "path": "04_PUZZLES/dragonwar1/074/assets/g5/ring_outer_stone.webp",
+  "candidate": "L03_outer",
+  "files": [
+   "staging3/CLAUDE_05_P05/05_pz_ydoor/WEBP_RUNTIME/L03_outer.webp",
+   "staging/CENTRAL_R02_02/05_pz_ydoor/L03_outer.webp",
+   "staging/STUDIO02_SEVEN_02/05_pz_ydoor/WEBP_RUNTIME/L03_outer.webp"
+  ],
+  "old": [
+   346,
+   353
+  ],
+  "new": [
+   [
+    346,
+    346
+   ],
+   [
+    346,
+    346
+   ],
+   [
+    346,
+    346
+   ]
+  ],
+  "used": true,
+  "state": "CONFLICT (several candidates)"
+ },
+ {
+  "id": "pz_ydoor",
+  "path": "04_PUZZLES/dragonwar1/074/assets/g5/temple_archway_frame.webp",
+  "candidate": "door",
+  "files": [
+   "staging3/CLAUDE_05_P05/05_pz_ydoor/WEBP_RUNTIME/door.webp"
+  ],
+  "old": [
+   319,
+   363
+  ],
+  "new": [
+   [
+    366,
+    354
+   ]
+  ],
+  "used": true,
+  "state": "HOLD (geometry differs)"
+ },
+ {
+  "id": "pz_ydoor",
+  "path": "04_PUZZLES/dragonwar1/074/assets/g5/temple_control_lever.webp",
+  "candidate": "raised+lowered+base",
+  "files": [],
+  "old": [
+   277,
+   353
+  ],
+  "new": [],
+  "used": true,
+  "state": "HOLD (candidate file not found)"
+ },
+ {
+  "id": "pz_alight",
+  "path": "04_PUZZLES/dragonwar1/012/assets/g5/aperture_shutter_closed.webp",
+  "candidate": "dark+shutter",
+  "files": [],
+  "old": [
+   326,
+   327
+  ],
+  "new": [],
+  "used": true,
+  "state": "HOLD (candidate file not found)"
+ },
+ {
+  "id": "pz_alight",
+  "path": "04_PUZZLES/dragonwar1/012/assets/g5/aperture_shutter_open.webp",
+  "candidate": "lit+shutter",
+  "files": [],
+  "old": [
+   321,
+   326
+  ],
+  "new": [],
+  "used": true,
+  "state": "HOLD (candidate file not found)"
+ },
+ {
+  "id": "pz_alight",
+  "path": "04_PUZZLES/dragonwar1/012/assets/g5/fresnel_crystal_lens.webp",
+  "candidate": "glass",
+  "files": [
+   "staging3/CLAUDE_06_P06_07/06_pz_alight/WEBP_RUNTIME/glass.webp"
+  ],
+  "old": [
+   340,
+   333
+  ],
+  "new": [
+   [
+    308,
+    340
+   ]
+  ],
+  "used": true,
+  "state": "HOLD (geometry differs)"
+ },
+ {
+  "id": "pz_alight",
+  "path": "04_PUZZLES/dragonwar1/012/assets/g5/watercolor_light_beam.webp",
+  "candidate": "beam",
+  "files": [
+   "staging3/CLAUDE_06_P06_07/06_pz_alight/WEBP_RUNTIME/beam.webp"
+  ],
+  "old": [
+   348,
+   298
+  ],
+  "new": [
+   [
+    292,
+    297
+   ]
+  ],
+  "used": true,
+  "state": "HOLD (geometry differs)"
+ },
+ {
+  "id": "pz_laser",
+  "path": "04_PUZZLES/dragonwar1/003/runtime_webp/board/prism_sanctuary_bg.webp",
+  "candidate": "Studio02/L01_scene",
+  "files": [],
+  "old": [
+   1290,
+   2796
+  ],
+  "new": [],
+  "used": false,
+  "state": "HOLD (Studio02 scene layer)"
+ },
+ {
+  "id": "pz_laser",
+  "path": "04_PUZZLES/dragonwar1/003/runtime_webp/crystals/crystal_blue_dormant.webp",
+  "candidate": "blue_dormant",
+  "files": [
+   "staging3/CLAUDE_10_P14_15/14_pz_laser/WEBP_RUNTIME/blue_dormant.webp"
+  ],
+  "old": [
+   512,
+   512
+  ],
+  "new": [
+   [
+    192,
+    420
+   ]
+  ],
+  "used": false,
+  "state": "HOLD (path not referenced at runtime)"
+ },
+ {
+  "id": "pz_laser",
+  "path": "04_PUZZLES/dragonwar1/003/runtime_webp/crystals/crystal_blue_glow.webp",
+  "candidate": "glint",
+  "files": [
+   "staging3/CLAUDE_10_P14_15/14_pz_laser/WEBP_RUNTIME/glint.webp"
+  ],
+  "old": [
+   512,
+   512
+  ],
+  "new": [
+   [
+    324,
+    228
+   ]
+  ],
+  "used": false,
+  "state": "HOLD (path not referenced at runtime)"
+ },
+ {
+  "id": "pz_laser",
+  "path": "04_PUZZLES/dragonwar1/003/runtime_webp/crystals/crystal_blue_lit.webp",
+  "candidate": "blue_lit",
+  "files": [
+   "staging3/CLAUDE_10_P14_15/14_pz_laser/WEBP_RUNTIME/blue_lit.webp"
+  ],
+  "old": [
+   512,
+   512
+  ],
+  "new": [
+   [
+    192,
+    419
+   ]
+  ],
+  "used": false,
+  "state": "HOLD (path not referenced at runtime)"
+ },
+ {
+  "id": "pz_laser",
+  "path": "04_PUZZLES/dragonwar1/003/runtime_webp/crystals/crystal_blue_mismatch.webp",
+  "candidate": "blue_mismatch",
+  "files": [
+   "staging3/CLAUDE_10_P14_15/14_pz_laser/WEBP_RUNTIME/blue_mismatch.webp"
+  ],
+  "old": [
+   512,
+   512
+  ],
+  "new": [
+   [
+    193,
+    420
+   ]
+  ],
+  "used": false,
+  "state": "HOLD (path not referenced at runtime)"
+ },
+ {
+  "id": "pz_laser",
+  "path": "04_PUZZLES/dragonwar1/003/runtime_webp/crystals/crystal_gold_dormant.webp",
+  "candidate": "gold_dormant",
+  "files": [
+   "staging3/CLAUDE_10_P14_15/14_pz_laser/WEBP_RUNTIME/gold_dormant.webp"
+  ],
+  "old": [
+   512,
+   512
+  ],
+  "new": [
+   [
+    284,
+    353
+   ]
+  ],
+  "used": false,
+  "state": "HOLD (path not referenced at runtime)"
+ },
+ {
+  "id": "pz_laser",
+  "path": "04_PUZZLES/dragonwar1/003/runtime_webp/crystals/crystal_gold_glow.webp",
+  "candidate": "glint",
+  "files": [
+   "staging3/CLAUDE_10_P14_15/14_pz_laser/WEBP_RUNTIME/glint.webp"
+  ],
+  "old": [
+   512,
+   512
+  ],
+  "new": [
+   [
+    324,
+    228
+   ]
+  ],
+  "used": false,
+  "state": "HOLD (path not referenced at runtime)"
+ },
+ {
+  "id": "pz_laser",
+  "path": "04_PUZZLES/dragonwar1/003/runtime_webp/crystals/crystal_gold_lit.webp",
+  "candidate": "gold_lit",
+  "files": [
+   "staging3/CLAUDE_10_P14_15/14_pz_laser/WEBP_RUNTIME/gold_lit.webp"
+  ],
+  "old": [
+   512,
+   512
+  ],
+  "new": [
+   [
+    283,
+    353
+   ]
+  ],
+  "used": false,
+  "state": "HOLD (path not referenced at runtime)"
+ },
+ {
+  "id": "pz_laser",
+  "path": "04_PUZZLES/dragonwar1/003/runtime_webp/crystals/crystal_gold_mismatch.webp",
+  "candidate": "gold_mismatch",
+  "files": [
+   "staging3/CLAUDE_10_P14_15/14_pz_laser/WEBP_RUNTIME/gold_mismatch.webp"
+  ],
+  "old": [
+   512,
+   512
+  ],
+  "new": [
+   [
+    285,
+    352
+   ]
+  ],
+  "used": false,
+  "state": "HOLD (path not referenced at runtime)"
+ },
+ {
+  "id": "pz_laser",
+  "path": "04_PUZZLES/dragonwar1/003/runtime_webp/crystals/crystal_shared_blue_only.webp",
+  "candidate": "shared_blue_only",
+  "files": [
+   "staging3/CLAUDE_10_P14_15/14_pz_laser/WEBP_RUNTIME/shared_blue_only.webp"
+  ],
+  "old": [
+   512,
+   512
+  ],
+  "new": [
+   [
+    306,
+    372
+   ]
+  ],
+  "used": false,
+  "state": "HOLD (path not referenced at runtime)"
+ },
+ {
+  "id": "pz_laser",
+  "path": "04_PUZZLES/dragonwar1/003/runtime_webp/crystals/crystal_shared_dormant.webp",
+  "candidate": "shared_dormant",
+  "files": [
+   "staging3/CLAUDE_10_P14_15/14_pz_laser/WEBP_RUNTIME/shared_dormant.webp"
+  ],
+  "old": [
+   512,
+   512
+  ],
+  "new": [
+   [
+    305,
+    372
+   ]
+  ],
+  "used": false,
+  "state": "HOLD (path not referenced at runtime)"
+ },
+ {
+  "id": "pz_laser",
+  "path": "04_PUZZLES/dragonwar1/003/runtime_webp/crystals/crystal_shared_glow.webp",
+  "candidate": "glint",
+  "files": [
+   "staging3/CLAUDE_10_P14_15/14_pz_laser/WEBP_RUNTIME/glint.webp"
+  ],
+  "old": [
+   512,
+   512
+  ],
+  "new": [
+   [
+    324,
+    228
+   ]
+  ],
+  "used": false,
+  "state": "HOLD (path not referenced at runtime)"
+ },
+ {
+  "id": "pz_laser",
+  "path": "04_PUZZLES/dragonwar1/003/runtime_webp/crystals/crystal_shared_gold_only.webp",
+  "candidate": "shared_gold_only",
+  "files": [
+   "staging3/CLAUDE_10_P14_15/14_pz_laser/WEBP_RUNTIME/shared_gold_only.webp"
+  ],
+  "old": [
+   512,
+   512
+  ],
+  "new": [
+   [
+    307,
+    372
+   ]
+  ],
+  "used": false,
+  "state": "HOLD (path not referenced at runtime)"
+ },
+ {
+  "id": "pz_laser",
+  "path": "04_PUZZLES/dragonwar1/003/runtime_webp/crystals/crystal_shared_lit_both.webp",
+  "candidate": "dual",
+  "files": [
+   "staging3/CLAUDE_10_P14_15/14_pz_laser/WEBP_RUNTIME/dual.webp"
+  ],
+  "old": [
+   512,
+   512
+  ],
+  "new": [
+   [
+    324,
+    319
+   ]
+  ],
+  "used": false,
+  "state": "HOLD (path not referenced at runtime)"
+ },
+ {
+  "id": "pz_laser",
+  "path": "04_PUZZLES/dragonwar1/003/runtime_webp/fx/fx_mirror_reflect_blue.webp",
+  "candidate": "refraction",
+  "files": [
+   "staging3/CLAUDE_10_P14_15/14_pz_laser/WEBP_RUNTIME/refraction.webp"
+  ],
+  "old": [
+   256,
+   256
+  ],
+  "new": [
+   [
+    323,
+    377
+   ]
+  ],
+  "used": false,
+  "state": "HOLD (path not referenced at runtime)"
+ },
+ {
+  "id": "pz_laser",
+  "path": "04_PUZZLES/dragonwar1/003/runtime_webp/fx/fx_mirror_reflect_gold.webp",
+  "candidate": "refraction",
+  "files": [
+   "staging3/CLAUDE_10_P14_15/14_pz_laser/WEBP_RUNTIME/refraction.webp"
+  ],
+  "old": [
+   256,
+   256
+  ],
+  "new": [
+   [
+    323,
+    377
+   ]
+  ],
+  "used": false,
+  "state": "HOLD (path not referenced at runtime)"
+ },
+ {
+  "id": "pz_laser",
+  "path": "04_PUZZLES/dragonwar1/003/runtime_webp/fx/fx_stage_victory_prism.webp",
+  "candidate": "success",
+  "files": [
+   "staging3/CLAUDE_10_P14_15/14_pz_laser/WEBP_RUNTIME/success.webp"
+  ],
+  "old": [
+   512,
+   512
+  ],
+  "new": [
+   [
+    324,
+    377
+   ]
+  ],
+  "used": false,
+  "state": "HOLD (path not referenced at runtime)"
+ },
+ {
+  "id": "pz_laser",
+  "path": "04_PUZZLES/dragonwar1/003/runtime_webp/mirrors/mirror_backslash.webp",
+  "candidate": "mirror",
+  "files": [
+   "staging3/CLAUDE_10_P14_15/14_pz_laser/WEBP_RUNTIME/mirror.webp"
+  ],
+  "old": [
+   512,
+   512
+  ],
+  "new": [
+   [
+    324,
+    344
+   ]
+  ],
+  "used": false,
+  "state": "HOLD (path not referenced at runtime)"
+ },
+ {
+  "id": "pz_laser",
+  "path": "04_PUZZLES/dragonwar1/003/runtime_webp/mirrors/mirror_slash.webp",
+  "candidate": "mirror @90",
+  "files": [],
+  "old": [
+   512,
+   512
+  ],
+  "new": [],
+  "used": false,
+  "state": "HOLD (candidate file not found)"
+ },
+ {
+  "id": "pz_laser",
+  "path": "04_PUZZLES/dragonwar1/003/runtime_webp/receivers/receiver_blue_dormant.webp",
+  "candidate": "target_blue",
+  "files": [
+   "staging3/CLAUDE_10_P14_15/14_pz_laser/WEBP_RUNTIME/target_blue.webp"
+  ],
+  "old": [
+   512,
+   512
+  ],
+  "new": [
+   [
+    324,
+    351
+   ]
+  ],
+  "used": false,
+  "state": "HOLD (path not referenced at runtime)"
+ },
+ {
+  "id": "pz_laser",
+  "path": "04_PUZZLES/dragonwar1/003/runtime_webp/receivers/receiver_blue_glow.webp",
+  "candidate": "glint",
+  "files": [
+   "staging3/CLAUDE_10_P14_15/14_pz_laser/WEBP_RUNTIME/glint.webp"
+  ],
+  "old": [
+   512,
+   512
+  ],
+  "new": [
+   [
+    324,
+    228
+   ]
+  ],
+  "used": false,
+  "state": "HOLD (path not referenced at runtime)"
+ },
+ {
+  "id": "pz_laser",
+  "path": "04_PUZZLES/dragonwar1/003/runtime_webp/receivers/receiver_blue_lit.webp",
+  "candidate": "target_blue+glint",
+  "files": [],
+  "old": [
+   512,
+   512
+  ],
+  "new": [],
+  "used": false,
+  "state": "HOLD (candidate file not found)"
+ },
+ {
+  "id": "pz_laser",
+  "path": "04_PUZZLES/dragonwar1/003/runtime_webp/receivers/receiver_gold_dormant.webp",
+  "candidate": "target_gold",
+  "files": [
+   "staging3/CLAUDE_10_P14_15/14_pz_laser/WEBP_RUNTIME/target_gold.webp"
+  ],
+  "old": [
+   512,
+   512
+  ],
+  "new": [
+   [
+    323,
+    351
+   ]
+  ],
+  "used": false,
+  "state": "HOLD (path not referenced at runtime)"
+ },
+ {
+  "id": "pz_laser",
+  "path": "04_PUZZLES/dragonwar1/003/runtime_webp/receivers/receiver_gold_glow.webp",
+  "candidate": "glint",
+  "files": [
+   "staging3/CLAUDE_10_P14_15/14_pz_laser/WEBP_RUNTIME/glint.webp"
+  ],
+  "old": [
+   512,
+   512
+  ],
+  "new": [
+   [
+    324,
+    228
+   ]
+  ],
+  "used": false,
+  "state": "HOLD (path not referenced at runtime)"
+ },
+ {
+  "id": "pz_laser",
+  "path": "04_PUZZLES/dragonwar1/003/runtime_webp/receivers/receiver_gold_lit.webp",
+  "candidate": "target_gold+glint",
+  "files": [],
+  "old": [
+   512,
+   512
+  ],
+  "new": [],
+  "used": false,
+  "state": "HOLD (candidate file not found)"
+ },
+ {
+  "id": "pz_laser",
+  "path": "04_PUZZLES/dragonwar1/003/runtime_webp/sources/source_blue.webp",
+  "candidate": "source_blue",
+  "files": [
+   "staging3/CLAUDE_10_P14_15/14_pz_laser/WEBP_RUNTIME/source_blue.webp"
+  ],
+  "old": [
+   512,
+   512
+  ],
+  "new": [
+   [
+    323,
+    344
+   ]
+  ],
+  "used": false,
+  "state": "HOLD (path not referenced at runtime)"
+ },
+ {
+  "id": "pz_laser",
+  "path": "04_PUZZLES/dragonwar1/003/runtime_webp/sources/source_gold.webp",
+  "candidate": "source_gold",
+  "files": [
+   "staging3/CLAUDE_10_P14_15/14_pz_laser/WEBP_RUNTIME/source_gold.webp"
+  ],
+  "old": [
+   512,
+   512
+  ],
+  "new": [
+   [
+    324,
+    344
+   ]
+  ],
+  "used": false,
+  "state": "HOLD (path not referenced at runtime)"
+ },
+ {
+  "id": "pz_ice",
+  "path": "04_PUZZLES/dragonwar1/030/assets/characters/penguin_slide_down.webp",
+  "candidate": "CENTRAL_R02_RECOVERY/24_pz_ice/penguin_slide_down.webp",
+  "files": [],
+  "old": [
+   256,
+   256
+  ],
+  "new": [],
+  "used": true,
+  "state": "HOLD (direction source)"
+ },
+ {
+  "id": "pz_ice",
+  "path": "04_PUZZLES/dragonwar1/030/assets/characters/penguin_slide_left.webp",
+  "candidate": "CENTRAL_R02_RECOVERY/24_pz_ice/penguin_slide_left.webp",
+  "files": [],
+  "old": [
+   256,
+   256
+  ],
+  "new": [],
+  "used": true,
+  "state": "HOLD (direction source)"
+ },
+ {
+  "id": "pz_ice",
+  "path": "04_PUZZLES/dragonwar1/030/assets/characters/penguin_slide_right.webp",
+  "candidate": "CENTRAL_R02_RECOVERY/24_pz_ice/penguin_slide_right.webp",
+  "files": [],
+  "old": [
+   256,
+   256
+  ],
+  "new": [],
+  "used": true,
+  "state": "HOLD (direction source)"
+ },
+ {
+  "id": "pz_ice",
+  "path": "04_PUZZLES/dragonwar1/030/assets/characters/penguin_slide_up.webp",
+  "candidate": "CENTRAL_R02_RECOVERY/24_pz_ice/penguin_slide_up.webp",
+  "files": [],
+  "old": [
+   256,
+   256
+  ],
+  "new": [],
+  "used": true,
+  "state": "HOLD (direction source)"
+ },
+ {
+  "id": "pz_ice",
+  "path": "04_PUZZLES/dragonwar1/030/assets/fx/fx_ice_glide_trail.webp",
+  "candidate": "slide",
+  "files": [
+   "staging3/CLAUDE_16_P24/24_pz_ice/WEBP_RUNTIME/slide.webp"
+  ],
+  "old": [
+   256,
+   128
+  ],
+  "new": [
+   [
+    527,
+    418
+   ]
+  ],
+  "used": true,
+  "state": "HOLD (geometry differs)"
+ },
+ {
+  "id": "pz_ice",
+  "path": "04_PUZZLES/dragonwar1/030/assets/fx/fx_igloo_warm_glow.webp",
+  "candidate": "home",
+  "files": [
+   "staging3/CLAUDE_16_P24/24_pz_ice/WEBP_RUNTIME/home.webp"
+  ],
+  "old": [
+   256,
+   256
+  ],
+  "new": [
+   [
+    451,
+    416
+   ]
+  ],
+  "used": true,
+  "state": "HOLD (geometry differs)"
+ },
+ {
+  "id": "pz_ice",
+  "path": "04_PUZZLES/dragonwar1/030/assets/fx/fx_snow_puff_stop.webp",
+  "candidate": "spray",
+  "files": [
+   "staging3/CLAUDE_16_P24/24_pz_ice/WEBP_RUNTIME/spray.webp"
+  ],
+  "old": [
+   128,
+   128
+  ],
+  "new": [
+   [
+    331,
+    418
+   ]
+  ],
+  "used": true,
+  "state": "HOLD (geometry differs)"
+ },
+ {
+  "id": "pz_ice",
+  "path": "04_PUZZLES/dragonwar1/030/assets/fx/fx_victory_frost_ring.webp",
+  "candidate": "reward",
+  "files": [
+   "staging3/CLAUDE_16_P24/24_pz_ice/WEBP_RUNTIME/reward.webp"
+  ],
+  "old": [
+   256,
+   256
+  ],
+  "new": [
+   [
+    396,
+    418
+   ]
+  ],
+  "used": true,
+  "state": "APPLY"
+ },
+ {
+  "id": "pz_ice",
+  "path": "04_PUZZLES/dragonwar1/030/assets/lakes/A01_crystal_lake/ice_cracks_overlay.webp",
+  "candidate": "OMIT decorative overlay",
+  "files": [],
+  "old": [
+   1024,
+   1024
+  ],
+  "new": [],
+  "used": true,
+  "state": "HOLD (omit-decoration suggestion; engine change needed)"
+ },
+ {
+  "id": "pz_ice",
+  "path": "04_PUZZLES/dragonwar1/030/assets/lakes/A01_crystal_lake/outer_backdrop_1290x2796.webp",
+  "candidate": "Studio02/L01_scene",
+  "files": [],
+  "old": [
+   1290,
+   2796
+  ],
+  "new": [],
+  "used": true,
+  "state": "HOLD (Studio02 scene layer)"
+ },
+ {
+  "id": "pz_ice",
+  "path": "04_PUZZLES/dragonwar1/030/assets/lakes/A01_crystal_lake/snow_rim_frame.webp",
+  "candidate": "OMIT decorative overlay",
+  "files": [],
+  "old": [
+   1024,
+   1024
+  ],
+  "new": [],
+  "used": true,
+  "state": "HOLD (omit-decoration suggestion; engine change needed)"
+ },
+ {
+  "id": "pz_ice",
+  "path": "04_PUZZLES/dragonwar1/030/assets/lakes/A01_crystal_lake/surface_continuous.webp",
+  "candidate": "lake1+ice",
+  "files": [],
+  "old": [
+   1024,
+   1024
+  ],
+  "new": [],
+  "used": true,
+  "state": "HOLD (candidate file not found)"
+ },
+ {
+  "id": "pz_ice",
+  "path": "04_PUZZLES/dragonwar1/030/assets/lakes/A01_crystal_lake/watercolor_texture_overlay.webp",
+  "candidate": "OMIT decorative overlay",
+  "files": [],
+  "old": [
+   512,
+   512
+  ],
+  "new": [],
+  "used": true,
+  "state": "HOLD (omit-decoration suggestion; engine change needed)"
+ },
+ {
+  "id": "pz_ice",
+  "path": "04_PUZZLES/dragonwar1/030/assets/lakes/A02_ancient_glacier/ice_cracks_overlay.webp",
+  "candidate": "OMIT decorative overlay",
+  "files": [],
+  "old": [
+   1024,
+   1024
+  ],
+  "new": [],
+  "used": true,
+  "state": "HOLD (omit-decoration suggestion; engine change needed)"
+ },
+ {
+  "id": "pz_ice",
+  "path": "04_PUZZLES/dragonwar1/030/assets/lakes/A02_ancient_glacier/outer_backdrop_1290x2796.webp",
+  "candidate": "Studio02/L01_scene",
+  "files": [],
+  "old": [
+   1290,
+   2796
+  ],
+  "new": [],
+  "used": true,
+  "state": "HOLD (Studio02 scene layer)"
+ },
+ {
+  "id": "pz_ice",
+  "path": "04_PUZZLES/dragonwar1/030/assets/lakes/A02_ancient_glacier/snow_rim_frame.webp",
+  "candidate": "OMIT decorative overlay",
+  "files": [],
+  "old": [
+   1024,
+   1024
+  ],
+  "new": [],
+  "used": true,
+  "state": "HOLD (omit-decoration suggestion; engine change needed)"
+ },
+ {
+  "id": "pz_ice",
+  "path": "04_PUZZLES/dragonwar1/030/assets/lakes/A02_ancient_glacier/surface_continuous.webp",
+  "candidate": "lake2+ice",
+  "files": [],
+  "old": [
+   1024,
+   1024
+  ],
+  "new": [],
+  "used": true,
+  "state": "HOLD (candidate file not found)"
+ },
+ {
+  "id": "pz_ice",
+  "path": "04_PUZZLES/dragonwar1/030/assets/lakes/A02_ancient_glacier/watercolor_texture_overlay.webp",
+  "candidate": "OMIT decorative overlay",
+  "files": [],
+  "old": [
+   512,
+   512
+  ],
+  "new": [],
+  "used": true,
+  "state": "HOLD (omit-decoration suggestion; engine change needed)"
+ },
+ {
+  "id": "pz_ice",
+  "path": "04_PUZZLES/dragonwar1/030/assets/lakes/A03_polar_sanctuary/ice_cracks_overlay.webp",
+  "candidate": "OMIT decorative overlay",
+  "files": [],
+  "old": [
+   1024,
+   1024
+  ],
+  "new": [],
+  "used": true,
+  "state": "HOLD (omit-decoration suggestion; engine change needed)"
+ },
+ {
+  "id": "pz_ice",
+  "path": "04_PUZZLES/dragonwar1/030/assets/lakes/A03_polar_sanctuary/outer_backdrop_1290x2796.webp",
+  "candidate": "Studio02/L01_scene",
+  "files": [],
+  "old": [
+   1290,
+   2796
+  ],
+  "new": [],
+  "used": true,
+  "state": "HOLD (Studio02 scene layer)"
+ },
+ {
+  "id": "pz_ice",
+  "path": "04_PUZZLES/dragonwar1/030/assets/lakes/A03_polar_sanctuary/snow_rim_frame.webp",
+  "candidate": "OMIT decorative overlay",
+  "files": [],
+  "old": [
+   1024,
+   1024
+  ],
+  "new": [],
+  "used": true,
+  "state": "HOLD (omit-decoration suggestion; engine change needed)"
+ },
+ {
+  "id": "pz_ice",
+  "path": "04_PUZZLES/dragonwar1/030/assets/lakes/A03_polar_sanctuary/surface_continuous.webp",
+  "candidate": "lake3+ice",
+  "files": [],
+  "old": [
+   1024,
+   1024
+  ],
+  "new": [],
+  "used": true,
+  "state": "HOLD (candidate file not found)"
+ },
+ {
+  "id": "pz_ice",
+  "path": "04_PUZZLES/dragonwar1/030/assets/lakes/A03_polar_sanctuary/watercolor_texture_overlay.webp",
+  "candidate": "OMIT decorative overlay",
+  "files": [],
+  "old": [
+   512,
+   512
+  ],
+  "new": [],
+  "used": true,
+  "state": "HOLD (omit-decoration suggestion; engine change needed)"
+ },
+ {
+  "id": "pz_ice",
+  "path": "04_PUZZLES/dragonwar1/030/assets/rocks/ice_rock_4_crystalline.webp",
+  "candidate": "rock_4",
+  "files": [
+   "staging3/CLAUDE_17_P24/24_pz_ice/WEBP_RUNTIME/rock_4.webp"
+  ],
+  "old": [
+   256,
+   256
+  ],
+  "new": [
+   [
+    405,
+    370
+   ]
+  ],
+  "used": true,
+  "state": "HOLD (geometry differs)"
+ },
+ {
+  "id": "pz_ice",
+  "path": "04_PUZZLES/dragonwar1/030/assets/rocks/ice_rock_5_translucent_block.webp",
+  "candidate": "rock_5",
+  "files": [
+   "staging3/CLAUDE_17_P24/24_pz_ice/WEBP_RUNTIME/rock_5.webp"
+  ],
+  "old": [
+   256,
+   256
+  ],
+  "new": [
+   [
+    395,
+    339
+   ]
+  ],
+  "used": true,
+  "state": "HOLD (geometry differs)"
+ },
+ {
+  "id": "pz_ice",
+  "path": "04_PUZZLES/dragonwar1/030/assets/rocks/ice_rock_6_snow_capped.webp",
+  "candidate": "rock_6",
+  "files": [
+   "staging3/CLAUDE_17_P24/24_pz_ice/WEBP_RUNTIME/rock_6.webp"
+  ],
+  "old": [
+   256,
+   256
+  ],
+  "new": [
+   [
+    428,
+    325
+   ]
+  ],
+  "used": true,
+  "state": "HOLD (geometry differs)"
+ },
+ {
+  "id": "pz_ice",
+  "path": "04_PUZZLES/dragonwar1/030/assets/rocks/ice_rock_7_ancient_turquoise.webp",
+  "candidate": "rock_7",
+  "files": [
+   "staging3/CLAUDE_17_P24/24_pz_ice/WEBP_RUNTIME/rock_7.webp"
+  ],
+  "old": [
+   256,
+   256
+  ],
+  "new": [
+   [
+    417,
+    380
+   ]
+  ],
+  "used": true,
+  "state": "HOLD (geometry differs)"
+ },
+ {
+  "id": "pz_ice",
+  "path": "04_PUZZLES/dragonwar1/030/assets/rocks/ice_rock_8_frozen_outcrop.webp",
+  "candidate": "rock_8",
+  "files": [
+   "staging3/CLAUDE_17_P24/24_pz_ice/WEBP_RUNTIME/rock_8.webp"
+  ],
+  "old": [
+   256,
+   256
+  ],
+  "new": [
+   [
+    409,
+    392
+   ]
+  ],
+  "used": true,
+  "state": "APPLY"
+ },
+ {
+  "id": "pz_ice",
+  "path": "04_PUZZLES/dragonwar1/030/assets/rocks/ice_rock_9_wind_carved.webp",
+  "candidate": "rock_9",
+  "files": [
+   "staging3/CLAUDE_17_P24/24_pz_ice/WEBP_RUNTIME/rock_9.webp"
+  ],
+  "old": [
+   256,
+   256
+  ],
+  "new": [
+   [
+    436,
+    409
+   ]
+  ],
+  "used": true,
+  "state": "APPLY"
+ }
+]

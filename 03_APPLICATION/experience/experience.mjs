@@ -41,7 +41,7 @@ export function decide(state,req){
  const last=state.last?.get(req.game)??{};
  if(req.cue==='engage'&&req.at-(last.engage??-Infinity)<ENGAGE_GAP_MS)return {cue:null,reason:'engage-gap'};
  if(req.cue==='engage'&&req.at-(last.settle??-Infinity)<SETTLE_WINDOW_MS)return {cue:null,reason:'settle-replaces-engage'};
- if(req.cue==='finish'&&last.finishFor===req.completion)return {cue:null,reason:'finish-once'};
+ if((req.cue==='finish'||req.cue==='exit')&&last.finishFor===req.completion)return {cue:null,reason:'finish-once'};
  return {cue,reason:'ok'};
 }
 
@@ -76,7 +76,7 @@ export function createExperience({runtime,doc=globalThis.document,base,now=()=>p
   history.push({game,cue:name,played:d.cue,reason:d.reason,at:Math.round(at)});if(history.length>256)history.shift();
   if(!d.cue)return null;
   const last=state.last.get(game)??{};
-  if(name==='engage')last.engage=at;if(name==='settle')last.settle=at;if(name==='finish')last.finishFor=completion;state.last.set(game,last);
+  if(name==='engage')last.engage=at;if(name==='settle')last.settle=at;if(name==='finish'||name==='exit')last.finishFor=completion;state.last.set(game,last);
   const a=mediaFor(game,d.cue);if(!a)return null;
   stop();current=a;try{a.currentTime=0;const p=a.play();p?.catch?.(()=>{})}catch{}
   return d.cue;
@@ -122,7 +122,7 @@ export function createExperience({runtime,doc=globalThis.document,base,now=()=>p
   },
   // Menu-only contract: entry when the puzzle is opened from the menu, finish when the player returns to it.
   openPuzzle(game){const b=bindings[game];if(b?.policy==='menu-only')return cue(game,'entry');return null},
-  closePuzzle(game){const b=bindings[game];stop();let r=null;if(b?.policy==='menu-only')r=cue(game,'finish',{completion:'menu-'+(menuVisits.get(game)??0)});menuVisits.set(game,(menuVisits.get(game)??0)+1);state.last.delete(game);rounds.delete(game);return r},
+  closePuzzle(game){const b=bindings[game];stop();let r=null;if(b?.policy==='menu-only')r=cue(game,b.cues?.exit?'exit':'finish',{completion:'menu-'+(menuVisits.get(game)??0)});menuVisits.set(game,(menuVisits.get(game)??0)+1);state.last.delete(game);rounds.delete(game);return r},
   // Classic brain games (legacy engine): neutral hooks from classic-play.js — 'start' when the player starts the
   // round (before the countdown and the first stimulus), 'end' when finish(r) records ANY result.
   fromClassic(game,phase){

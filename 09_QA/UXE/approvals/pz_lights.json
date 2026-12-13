@@ -1,0 +1,58 @@
+{
+ "game": "pz_lights",
+ "approvedBy": "owner",
+ "approvedAt": "2026-12-13T21:48:00+03:00",
+ "reference": "OWNER AUTHORIZATION «OMEGA FINAL INTEGRATION — EXECUTE» 13-12-2026 21:48 (Asia/Riyadh); directive OMEGA_FINAL_INTEGRATION_133_DIRECTIVE_AR.md (Drive 120yYytpiFqLO4lSSd2Z-KhJxRxek-9jB) §4 backgrounds, §5 audio; packages verified against PACK_INDEX_WITH_DRIVE.json (39/39 SHA-256)",
+ "visual": {
+  "revision": "BG77",
+  "roles": {
+   "scene": {
+    "path": "04_PUZZLES/dragonwar1/031/assets/experience/art/L01_scene.webp",
+    "sha256": "a74462e60c2aeae89d3c790a7f5e028df5ff8a8bf83c9b58c9cb1a8dab739802",
+    "bytes": 2061854
+   }
+  }
+ },
+ "sound": {
+  "set": "AUDIO310_BASE",
+  "cues": {
+   "engage": {
+    "opus": {
+     "path": "04_PUZZLES/dragonwar1/031/assets/experience/audio/engage.opus",
+     "sha256": "26742654506819f23b1f6fd6474eb68898fffb6a6801a268b12f09964ceeb472",
+     "bytes": 3348
+    },
+    "wav": {
+     "path": "04_PUZZLES/dragonwar1/031/assets/experience/audio/engage.wav",
+     "sha256": "f5e6270e017cce10408165af9328ce20421bab2de9a2805b183617fd9d07f01f",
+     "bytes": 25004
+    }
+   },
+   "finish": {
+    "opus": {
+     "path": "04_PUZZLES/dragonwar1/031/assets/experience/audio/finish.opus",
+     "sha256": "c09b9556ec320c283b57915a229290ca6c985c0018db42185d299e60251471b6",
+     "bytes": 11363
+    },
+    "wav": {
+     "path": "04_PUZZLES/dragonwar1/031/assets/experience/audio/finish.wav",
+     "sha256": "f916edda890b37704e82e550348bcfb5081cc45180c1c74867759cef97f3b2cc",
+     "bytes": 84524
+    }
+   },
+   "settle": {
+    "opus": {
+     "path": "04_PUZZLES/dragonwar1/031/assets/experience/audio/settle.opus",
+     "sha256": "12a1407b62cb967fbd72e66c4fcd4051a05fd9df7272be587fad4cd90dc7544c",
+     "bytes": 4129
+    },
+    "wav": {
+     "path": "04_PUZZLES/dragonwar1/031/assets/experience/audio/settle.wav",
+     "sha256": "cbca73a7f38f721614e3f2f0306577ee8b368e7ac2555565ffd1e2009ba1e665",
+     "bytes": 37484
+    }
+   }
+  },
+  "replace": null
+ }
+}

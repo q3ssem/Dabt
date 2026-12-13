@@ -1,0 +1,58 @@
+{
+ "game": "pz_ydoor",
+ "approvedBy": "owner",
+ "approvedAt": "2026-12-13T21:48:00+03:00",
+ "reference": "OWNER AUTHORIZATION «OMEGA FINAL INTEGRATION — EXECUTE» 13-12-2026 21:48 (Asia/Riyadh); directive OMEGA_FINAL_INTEGRATION_133_DIRECTIVE_AR.md (Drive 120yYytpiFqLO4lSSd2Z-KhJxRxek-9jB) §4 backgrounds, §5 audio; packages verified against PACK_INDEX_WITH_DRIVE.json (39/39 SHA-256)",
+ "visual": {
+  "revision": "BG77",
+  "roles": {
+   "scene": {
+    "path": "04_PUZZLES/dragonwar1/074/assets/experience/art/L01_open_temple.webp",
+    "sha256": "0b31522d454db9de8301f2e8ae7301222e0cccaed4060df4599819ed4f54fc9d",
+    "bytes": 2152806
+   }
+  }
+ },
+ "sound": {
+  "set": "AUDIO310_BASE",
+  "cues": {
+   "engage": {
+    "opus": {
+     "path": "04_PUZZLES/dragonwar1/074/assets/experience/audio/engage.opus",
+     "sha256": "e0a98e8cf398fa78ff266f8874be218a473f67af8a424b9f3117be80d2512dad",
+     "bytes": 3270
+    },
+    "wav": {
+     "path": "04_PUZZLES/dragonwar1/074/assets/experience/audio/engage.wav",
+     "sha256": "26ef651438606eada93e02c4e5e164b2f8e3933a4f8c752a409336c192727651",
+     "bytes": 25004
+    }
+   },
+   "finish": {
+    "opus": {
+     "path": "04_PUZZLES/dragonwar1/074/assets/experience/audio/finish.opus",
+     "sha256": "5c786bca61c5237e244b8a1bdab28d8e7c12779df45a0b4a34d5222de60a5983",
+     "bytes": 10454
+    },
+    "wav": {
+     "path": "04_PUZZLES/dragonwar1/074/assets/experience/audio/finish.wav",
+     "sha256": "53f108dd0fca38c6752c5d7a48e7c7a5a4f98eb9394b484a40083b382d3d8832",
+     "bytes": 84524
+    }
+   },
+   "settle": {
+    "opus": {
+     "path": "04_PUZZLES/dragonwar1/074/assets/experience/audio/settle.opus",
+     "sha256": "74aa8e0617e11d16c0a7f89358990f8e549654edfa3debc16bba11e3fc6e75fc",
+     "bytes": 4155
+    },
+    "wav": {
+     "path": "04_PUZZLES/dragonwar1/074/assets/experience/audio/settle.wav",
+     "sha256": "f894e9e03b635c1d412d77e7ae440973ff9e29afd2a754eb77b9ffe0d7e07c86",
+     "bytes": 37484
+    }
+   }
+  },
+  "replace": null
+ }
+}

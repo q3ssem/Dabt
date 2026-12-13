@@ -1,0 +1,46 @@
+{
+ "game": "pz_pmirror",
+ "approvedBy": "owner",
+ "approvedAt": "2026-12-13T21:48:00+03:00",
+ "reference": "OWNER AUTHORIZATION «OMEGA FINAL INTEGRATION — EXECUTE» 13-12-2026 21:48 (Asia/Riyadh); directive OMEGA_FINAL_INTEGRATION_133_DIRECTIVE_AR.md (Drive 120yYytpiFqLO4lSSd2Z-KhJxRxek-9jB) §4 backgrounds, §5 audio; packages verified against PACK_INDEX_WITH_DRIVE.json (39/39 SHA-256)",
+ "visual": {
+  "revision": "BG77",
+  "roles": {
+   "scene": {
+    "path": "04_PUZZLES/dragonwar1/049/assets/experience/art/L01_BACKGROUND.webp",
+    "sha256": "f46e39a956e64ef9b70c6a63e597b1d5ff38f55f93f6b00e46b45c9bfa1169db",
+    "bytes": 647228
+   }
+  }
+ },
+ "sound": {
+  "set": "AUDIO310_BASE",
+  "cues": {
+   "entry": {
+    "opus": {
+     "path": "04_PUZZLES/dragonwar1/049/assets/experience/audio/entry.opus",
+     "sha256": "1b6096c2e278d5dc8dbb2c879a1eb50d400739c6aba802b0ac2f9d6a936ac9f2",
+     "bytes": 7960
+    },
+    "wav": {
+     "path": "04_PUZZLES/dragonwar1/049/assets/experience/audio/entry.wav",
+     "sha256": "8d8e15c804e7af9f2189d4386d7a091d64da33e781019ebfb21ead93df501195",
+     "bytes": 59260
+    }
+   },
+   "exit": {
+    "opus": {
+     "path": "04_PUZZLES/dragonwar1/049/assets/experience/audio/exit.opus",
+     "sha256": "ae228305f3db0525ea1a3cae344a16d79b774fbe897679363b6faf7cea6b61af",
+     "bytes": 9344
+    },
+    "wav": {
+     "path": "04_PUZZLES/dragonwar1/049/assets/experience/audio/exit.wav",
+     "sha256": "3bd6315167b1b59a05b4aa06e64dd312cdf50092dac85afa12efdecacd953107",
+     "bytes": 62812
+    }
+   }
+  },
+  "replace": null
+ }
+}

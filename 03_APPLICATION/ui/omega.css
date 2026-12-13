@@ -1,0 +1,11 @@
+/* MINDLAB VI — OMEGA FINAL INTEGRATION (candidate). Approved BG77 scene behind the puzzle (original runtime WebP,
+   bound per game through 09_QA/UXE/approvals → runtime.json → --uxe-scene on #screen). The engine is untouched:
+   the scene paints the screen; the runtime surface keeps a paper veil so text and stimuli stay legible.
+   High contrast and reduced transparency keep the opaque paper surface. */
+.playing-puzzle #screen[data-cr-page=puzzle][data-uxe]{
+ background-color:var(--g5-ivory,#F7F1E3);
+ background-image:linear-gradient(180deg,rgba(255,250,240,0) 0%,rgba(255,250,240,.18) 28%,rgba(255,250,240,.4) 100%),var(--uxe-scene);
+ background-size:cover;background-position:center top;background-repeat:no-repeat}
+#screen[data-cr-page=puzzle][data-uxe] .puzzle-runtime{background:rgba(252,248,240,.5)}
+html[data-contrast=high] #screen[data-cr-page=puzzle][data-uxe] .puzzle-runtime{background:#FAF7F0}
+@media (prefers-reduced-transparency:reduce){#screen[data-cr-page=puzzle][data-uxe] .puzzle-runtime{background:#FAF7F0}}

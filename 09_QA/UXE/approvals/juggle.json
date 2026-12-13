@@ -1,0 +1,37 @@
+{
+ "game": "juggle",
+ "approvedBy": "owner",
+ "approvedAt": "2026-12-13T21:48:00+03:00",
+ "reference": "OWNER AUTHORIZATION «OMEGA FINAL INTEGRATION — EXECUTE» 13-12-2026 21:48 (Asia/Riyadh); directive OMEGA_FINAL_INTEGRATION_133_DIRECTIVE_AR.md (Drive 120yYytpiFqLO4lSSd2Z-KhJxRxek-9jB) §4 backgrounds, §5 audio; packages verified against PACK_INDEX_WITH_DRIVE.json (39/39 SHA-256)",
+ "visual": null,
+ "sound": {
+  "set": "AUDIO310_BASE",
+  "cues": {
+   "entry": {
+    "opus": {
+     "path": "NEUROGENESIS/experience/juggle/audio/entry.opus",
+     "sha256": "45ff66c0b5e8568d6a253be3384a187b503a45481fc9d8d09297b87bace2cdcf",
+     "bytes": 3889
+    },
+    "wav": {
+     "path": "NEUROGENESIS/experience/juggle/audio/entry.wav",
+     "sha256": "b913610e636cc14bd55be97efec4239cf0ecd38e0daf04661add88bf091c528a",
+     "bytes": 33644
+    }
+   },
+   "finish": {
+    "opus": {
+     "path": "NEUROGENESIS/experience/juggle/audio/finish.opus",
+     "sha256": "9e7b534634eb9f5ddc98c8d7a258fbf1cd1e04cdff8bf778a8236169573be480",
+     "bytes": 10552
+    },
+    "wav": {
+     "path": "NEUROGENESIS/experience/juggle/audio/finish.wav",
+     "sha256": "8499247e768c126e46aff34625a343680e6841286560d01bb6f8f955b1d20b31",
+     "bytes": 84524
+    }
+   }
+  },
+  "replace": null
+ }
+}

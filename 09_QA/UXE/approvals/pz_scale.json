@@ -1,0 +1,70 @@
+{
+ "game": "pz_scale",
+ "approvedBy": "owner",
+ "approvedAt": "2026-12-13T21:48:00+03:00",
+ "reference": "OWNER AUTHORIZATION «OMEGA FINAL INTEGRATION — EXECUTE» 13-12-2026 21:48 (Asia/Riyadh); directive OMEGA_FINAL_INTEGRATION_133_DIRECTIVE_AR.md (Drive 120yYytpiFqLO4lSSd2Z-KhJxRxek-9jB) §4 backgrounds, §5 audio; packages verified against PACK_INDEX_WITH_DRIVE.json (39/39 SHA-256)",
+ "visual": {
+  "revision": "BG77",
+  "roles": {
+   "scene": {
+    "path": "04_PUZZLES/dragonwar1/054/assets/experience/art/L01_smith.webp",
+    "sha256": "654433cc811682b404f06c93eae0d1c9088e9675979bfe780fdbf431c24be5b3",
+    "bytes": 2083430
+   }
+  }
+ },
+ "sound": {
+  "set": "AUDIO310_BASE",
+  "cues": {
+   "engage": {
+    "opus": {
+     "path": "04_PUZZLES/dragonwar1/054/assets/experience/audio/engage.opus",
+     "sha256": "b88ea36aa85bd80b886a0fe948ef21f2adbb5eb5aba21bdc0533dc17dfeb5c42",
+     "bytes": 3931
+    },
+    "wav": {
+     "path": "04_PUZZLES/dragonwar1/054/assets/experience/audio/engage.wav",
+     "sha256": "fe34e3b2407d8936073aea282f5ff1e18d5a547d2f42e5e08973d8b5cdbc4b5e",
+     "bytes": 25004
+    }
+   },
+   "finish": {
+    "opus": {
+     "path": "04_PUZZLES/dragonwar1/054/assets/experience/audio/finish.opus",
+     "sha256": "cbd8fdc237d73ee721962ed88af9e205511e2757ecd228431591de68dfea01d4",
+     "bytes": 12054
+    },
+    "wav": {
+     "path": "04_PUZZLES/dragonwar1/054/assets/experience/audio/finish.wav",
+     "sha256": "e694f53b0461da6aab376aff8683574d402312010d0daa3c2a016e14d1d83b21",
+     "bytes": 84524
+    }
+   },
+   "hinge": {
+    "opus": {
+     "path": "04_PUZZLES/dragonwar1/054/assets/experience/audio/hinge.opus",
+     "sha256": "d28d3a847bfbb964df97282336f317a804d775ff233e3d5cb0cfad808ff882a7",
+     "bytes": 6756
+    },
+    "wav": {
+     "path": "04_PUZZLES/dragonwar1/054/assets/experience/audio/hinge.wav",
+     "sha256": "e15c8833843dbbef397b86fe3ef1706234871880080b9da90e10ac9e62563d09",
+     "bytes": 49964
+    }
+   },
+   "settle": {
+    "opus": {
+     "path": "04_PUZZLES/dragonwar1/054/assets/experience/audio/settle.opus",
+     "sha256": "332e71c31344283f9be5798c86808273f50d0c7aad22c0a71de600162d664468",
+     "bytes": 5263
+    },
+    "wav": {
+     "path": "04_PUZZLES/dragonwar1/054/assets/experience/audio/settle.wav",
+     "sha256": "b484154c303e42d2030160d8050c4ea64cb5ef5dc5cd82a452b28e76ebf31ca1",
+     "bytes": 37484
+    }
+   }
+  },
+  "replace": null
+ }
+}

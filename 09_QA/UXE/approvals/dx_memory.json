@@ -1,0 +1,37 @@
+{
+ "game": "dx_memory",
+ "approvedBy": "owner",
+ "approvedAt": "2026-12-13T21:48:00+03:00",
+ "reference": "OWNER AUTHORIZATION «OMEGA FINAL INTEGRATION — EXECUTE» 13-12-2026 21:48 (Asia/Riyadh); directive OMEGA_FINAL_INTEGRATION_133_DIRECTIVE_AR.md (Drive 120yYytpiFqLO4lSSd2Z-KhJxRxek-9jB) §4 backgrounds, §5 audio; packages verified against PACK_INDEX_WITH_DRIVE.json (39/39 SHA-256)",
+ "visual": null,
+ "sound": {
+  "set": "AUDIO310_BASE",
+  "cues": {
+   "entry": {
+    "opus": {
+     "path": "NEUROGENESIS/experience/dx_memory/audio/entry.opus",
+     "sha256": "42ed6688c7c0628e7b090033823dd9067a54bc59d4f734de498e0a67d48fc24f",
+     "bytes": 5267
+    },
+    "wav": {
+     "path": "NEUROGENESIS/experience/dx_memory/audio/entry.wav",
+     "sha256": "7304c8e88862417e341aa5b01366aea050a1927af6d92c4a800ac3ce0a9012e4",
+     "bytes": 33644
+    }
+   },
+   "finish": {
+    "opus": {
+     "path": "NEUROGENESIS/experience/dx_memory/audio/finish.opus",
+     "sha256": "7ad4d2bcfc2d668432641f91a00e5b614a745d40835db7d93ca9f39e992ebb08",
+     "bytes": 11788
+    },
+    "wav": {
+     "path": "NEUROGENESIS/experience/dx_memory/audio/finish.wav",
+     "sha256": "12a3e7668bfd8ac08a40274a94e2b415bc839420fc9371e6af520d34c93fc823",
+     "bytes": 84524
+    }
+   }
+  },
+  "replace": null
+ }
+}

@@ -1,0 +1,58 @@
+{
+ "game": "pz_xloot",
+ "approvedBy": "owner",
+ "approvedAt": "2026-12-13T21:48:00+03:00",
+ "reference": "OWNER AUTHORIZATION «OMEGA FINAL INTEGRATION — EXECUTE» 13-12-2026 21:48 (Asia/Riyadh); directive OMEGA_FINAL_INTEGRATION_133_DIRECTIVE_AR.md (Drive 120yYytpiFqLO4lSSd2Z-KhJxRxek-9jB) §4 backgrounds, §5 audio; packages verified against PACK_INDEX_WITH_DRIVE.json (39/39 SHA-256)",
+ "visual": {
+  "revision": "BG77",
+  "roles": {
+   "scene": {
+    "path": "04_PUZZLES/dragonwar1/071/assets/experience/art/L01_scene.webp",
+    "sha256": "f5819f06afdc1beeb272a7110a01c55849b184f261003d801ee6a0b4a6bbca06",
+    "bytes": 1895678
+   }
+  }
+ },
+ "sound": {
+  "set": "AUDIO310_BASE",
+  "cues": {
+   "engage": {
+    "opus": {
+     "path": "04_PUZZLES/dragonwar1/071/assets/experience/audio/engage.opus",
+     "sha256": "db55d9985fe0707c8a87f338405ea07b3176c5d05455716363884eee420eaadc",
+     "bytes": 3847
+    },
+    "wav": {
+     "path": "04_PUZZLES/dragonwar1/071/assets/experience/audio/engage.wav",
+     "sha256": "b26befe99358a18ea82373baa905faee4e5c25cff71167150eb09ea180fe4f2f",
+     "bytes": 25004
+    }
+   },
+   "finish": {
+    "opus": {
+     "path": "04_PUZZLES/dragonwar1/071/assets/experience/audio/finish.opus",
+     "sha256": "50cef8851ae19757a03126541763c392960d55f10311284c1f10026dee653b4d",
+     "bytes": 11925
+    },
+    "wav": {
+     "path": "04_PUZZLES/dragonwar1/071/assets/experience/audio/finish.wav",
+     "sha256": "bf4c474abd733cd5c043691afbfa478cb50953d15830e251288a09d54118b6f8",
+     "bytes": 84524
+    }
+   },
+   "settle": {
+    "opus": {
+     "path": "04_PUZZLES/dragonwar1/071/assets/experience/audio/settle.opus",
+     "sha256": "aef6ac3717f0971bd40d56741c56850940362619e1931871188483439b1411b5",
+     "bytes": 5200
+    },
+    "wav": {
+     "path": "04_PUZZLES/dragonwar1/071/assets/experience/audio/settle.wav",
+     "sha256": "c90217fc86793f3c682be4574991dae65c5a9931f08d06f09caea5d86777161f",
+     "bytes": 37484
+    }
+   }
+  },
+  "replace": null
+ }
+}

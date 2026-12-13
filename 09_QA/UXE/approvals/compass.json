@@ -1,0 +1,37 @@
+{
+ "game": "compass",
+ "approvedBy": "owner",
+ "approvedAt": "2026-12-13T21:48:00+03:00",
+ "reference": "OWNER AUTHORIZATION «OMEGA FINAL INTEGRATION — EXECUTE» 13-12-2026 21:48 (Asia/Riyadh); directive OMEGA_FINAL_INTEGRATION_133_DIRECTIVE_AR.md (Drive 120yYytpiFqLO4lSSd2Z-KhJxRxek-9jB) §4 backgrounds, §5 audio; packages verified against PACK_INDEX_WITH_DRIVE.json (39/39 SHA-256)",
+ "visual": null,
+ "sound": {
+  "set": "AUDIO310_BASE",
+  "cues": {
+   "entry": {
+    "opus": {
+     "path": "NEUROGENESIS/experience/compass/audio/entry.opus",
+     "sha256": "882a2d7dad0cbdaa805ef31a0d79869e6804fbcb1b8cb6e98aeaaf4f70935a09",
+     "bytes": 4566
+    },
+    "wav": {
+     "path": "NEUROGENESIS/experience/compass/audio/entry.wav",
+     "sha256": "1a23b061886fce0868b87a61993c3c9cd250617e045ba2269afef43af31976be",
+     "bytes": 33644
+    }
+   },
+   "finish": {
+    "opus": {
+     "path": "NEUROGENESIS/experience/compass/audio/finish.opus",
+     "sha256": "1e4b9286098fcb3ab3eb59269e8dfa38282b66a7a2ac7e686fa8a73fc39c111b",
+     "bytes": 10695
+    },
+    "wav": {
+     "path": "NEUROGENESIS/experience/compass/audio/finish.wav",
+     "sha256": "1ac3533d0eb1ebec579963af548f3907ce4a2d7b50306f180f991cb807344430",
+     "bytes": 84524
+    }
+   }
+  },
+  "replace": null
+ }
+}

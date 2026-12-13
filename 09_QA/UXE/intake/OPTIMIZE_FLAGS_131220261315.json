@@ -1,0 +1,1280 @@
+[
+{
+"game": "pz_aarch",
+"revision": "R01",
+"asset": "L07_medal.webp",
+"flag": "WITHIN-FLOORS",
+"pctOver48": 0.0,
+"maxDelta": 11,
+"saving": 109078
+},
+{
+"game": "pz_acur",
+"revision": "R01",
+"asset": "L01_scene.webp",
+"flag": "REVIEW",
+"pctOver48": 0.0,
+"maxDelta": 7,
+"saving": 1400822
+},
+{
+"game": "pz_aflow",
+"revision": "R01",
+"asset": "pool.webp",
+"flag": "WITHIN-FLOORS",
+"pctOver48": 0.0,
+"maxDelta": 10,
+"saving": 99578
+},
+{
+"game": "pz_agiant",
+"revision": "R01",
+"asset": "field.webp",
+"flag": "WITHIN-FLOORS",
+"pctOver48": 0.0,
+"maxDelta": 9,
+"saving": 107938
+},
+{
+"game": "pz_agiant",
+"revision": "R01",
+"asset": "pool.webp",
+"flag": "WITHIN-FLOORS",
+"pctOver48": 0.0,
+"maxDelta": 10,
+"saving": 99578
+},
+{
+"game": "pz_aheart",
+"revision": "R01",
+"asset": "field.webp",
+"flag": "WITHIN-FLOORS",
+"pctOver48": 0.0,
+"maxDelta": 9,
+"saving": 107938
+},
+{
+"game": "pz_aherd",
+"revision": "R01",
+"asset": "field.webp",
+"flag": "WITHIN-FLOORS",
+"pctOver48": 0.0,
+"maxDelta": 9,
+"saving": 107938
+},
+{
+"game": "pz_aport",
+"revision": "R01",
+"asset": "L02_station.webp",
+"flag": "WITHIN-FLOORS",
+"pctOver48": 0.0,
+"maxDelta": 13,
+"saving": 100592
+},
+{
+"game": "pz_aroot",
+"revision": "R01",
+"asset": "field.webp",
+"flag": "WITHIN-FLOORS",
+"pctOver48": 0.0,
+"maxDelta": 9,
+"saving": 107938
+},
+{
+"game": "pz_binary",
+"revision": "R01",
+"asset": "L02_empty.webp",
+"flag": "REVIEW",
+"pctOver48": 0.0,
+"maxDelta": 12,
+"saving": 149246
+},
+{
+"game": "pz_binary",
+"revision": "R01",
+"asset": "L03_moon.webp",
+"flag": "REVIEW",
+"pctOver48": 0.0,
+"maxDelta": 12,
+"saving": 179678
+},
+{
+"game": "pz_binary",
+"revision": "R01",
+"asset": "L03_sun.webp",
+"flag": "WITHIN-FLOORS",
+"pctOver48": 0.0,
+"maxDelta": 14,
+"saving": 193294
+},
+{
+"game": "pz_binary",
+"revision": "R01",
+"asset": "L07_trophy.webp",
+"flag": "WITHIN-FLOORS",
+"pctOver48": 0.0,
+"maxDelta": 14,
+"saving": 209440
+},
+{
+"game": "pz_door",
+"revision": "R01",
+"asset": "L02_clue.webp",
+"flag": "WITHIN-FLOORS",
+"pctOver48": 0.0,
+"maxDelta": 15,
+"saving": 152262
+},
+{
+"game": "pz_door",
+"revision": "R01",
+"asset": "L03_door.webp",
+"flag": "WITHIN-FLOORS",
+"pctOver48": 0.0,
+"maxDelta": 11,
+"saving": 171094
+},
+{
+"game": "pz_door",
+"revision": "R01",
+"asset": "L04_open.webp",
+"flag": "WITHIN-FLOORS",
+"pctOver48": 0.0,
+"maxDelta": 11,
+"saving": 167130
+},
+{
+"game": "pz_door",
+"revision": "R01",
+"asset": "L07_crown.webp",
+"flag": "WITHIN-FLOORS",
+"pctOver48": 0.0,
+"maxDelta": 16,
+"saving": 96478
+},
+{
+"game": "pz_flow",
+"revision": "R03",
+"asset": "L02_cell.webp",
+"flag": "WITHIN-FLOORS",
+"pctOver48": 0.0,
+"maxDelta": 12,
+"saving": 122036
+},
+{
+"game": "pz_flow",
+"revision": "R03",
+"asset": "L03_anchor.webp",
+"flag": "WITHIN-FLOORS",
+"pctOver48": 0.0,
+"maxDelta": 13,
+"saving": 119262
+},
+{
+"game": "pz_flow",
+"revision": "R03",
+"asset": "L03_branch.webp",
+"flag": "WITHIN-FLOORS",
+"pctOver48": 0.0,
+"maxDelta": 13,
+"saving": 123928
+},
+{
+"game": "pz_flow",
+"revision": "R03",
+"asset": "L03_wave.webp",
+"flag": "WITHIN-FLOORS",
+"pctOver48": 0.0,
+"maxDelta": 15,
+"saving": 124178
+},
+{
+"game": "pz_flow",
+"revision": "R03",
+"asset": "L06_pearl_flare.webp",
+"flag": "REVIEW",
+"pctOver48": 0.0,
+"maxDelta": 16,
+"saving": 315142
+},
+{
+"game": "pz_flow",
+"revision": "R03",
+"asset": "L07_trophy.webp",
+"flag": "WITHIN-FLOORS",
+"pctOver48": 0.0,
+"maxDelta": 14,
+"saving": 117344
+},
+{
+"game": "pz_ice",
+"revision": "R01",
+"asset": "L02_ice.webp",
+"flag": "WITHIN-FLOORS",
+"pctOver48": 0.0,
+"maxDelta": 9,
+"saving": 119130
+},
+{
+"game": "pz_ice",
+"revision": "R01",
+"asset": "L02_rock.webp",
+"flag": "WITHIN-FLOORS",
+"pctOver48": 0.0,
+"maxDelta": 11,
+"saving": 118494
+},
+{
+"game": "pz_ice",
+"revision": "R01",
+"asset": "L03_home.webp",
+"flag": "WITHIN-FLOORS",
+"pctOver48": 0.0,
+"maxDelta": 15,
+"saving": 138622
+},
+{
+"game": "pz_lights",
+"revision": "R01",
+"asset": "L02_stone.webp",
+"flag": "WITHIN-FLOORS",
+"pctOver48": 0.0,
+"maxDelta": 10,
+"saving": 125358
+},
+{
+"game": "pz_lock",
+"revision": "R01",
+"asset": "L02_slot.webp",
+"flag": "WITHIN-FLOORS",
+"pctOver48": 0.0,
+"maxDelta": 10,
+"saving": 129090
+},
+{
+"game": "pz_lock",
+"revision": "R01",
+"asset": "L05_bolt.webp",
+"flag": "WITHIN-FLOORS",
+"pctOver48": 0.0,
+"maxDelta": 12,
+"saving": 124588
+},
+{
+"game": "pz_lock",
+"revision": "R01",
+"asset": "L07_unlocked.webp",
+"flag": "WITHIN-FLOORS",
+"pctOver48": 0.0,
+"maxDelta": 14,
+"saving": 175862
+},
+{
+"game": "pz_parm",
+"revision": "R01",
+"asset": "amber.webp",
+"flag": "WITHIN-FLOORS",
+"pctOver48": 0.0,
+"maxDelta": 9,
+"saving": 158964
+},
+{
+"game": "pz_parm",
+"revision": "R01",
+"asset": "blocked.webp",
+"flag": "WITHIN-FLOORS",
+"pctOver48": 0.0,
+"maxDelta": 9,
+"saving": 132720
+},
+{
+"game": "pz_parm",
+"revision": "R01",
+"asset": "blue.webp",
+"flag": "WITHIN-FLOORS",
+"pctOver48": 0.0,
+"maxDelta": 8,
+"saving": 172506
+},
+{
+"game": "pz_parm",
+"revision": "R01",
+"asset": "red.webp",
+"flag": "WITHIN-FLOORS",
+"pctOver48": 0.0,
+"maxDelta": 11,
+"saving": 163766
+},
+{
+"game": "pz_parm",
+"revision": "R01",
+"asset": "socket.webp",
+"flag": "WITHIN-FLOORS",
+"pctOver48": 0.0,
+"maxDelta": 10,
+"saving": 132766
+},
+{
+"game": "pz_parm",
+"revision": "R01",
+"asset": "sun.webp",
+"flag": "WITHIN-FLOORS",
+"pctOver48": 0.0,
+"maxDelta": 9,
+"saving": 161680
+},
+{
+"game": "pz_pboss1",
+"revision": "R01",
+"asset": "L03_beat.webp",
+"flag": "WITHIN-FLOORS",
+"pctOver48": 0.0,
+"maxDelta": 11,
+"saving": 109016
+},
+{
+"game": "pz_pboss1",
+"revision": "R01",
+"asset": "L03_door.webp",
+"flag": "WITHIN-FLOORS",
+"pctOver48": 0.0,
+"maxDelta": 11,
+"saving": 165370
+},
+{
+"game": "pz_pboss1",
+"revision": "R01",
+"asset": "L04_true_seal.webp",
+"flag": "WITHIN-FLOORS",
+"pctOver48": 0.0,
+"maxDelta": 13,
+"saving": 112042
+},
+{
+"game": "pz_pcrypt",
+"revision": "R01",
+"asset": "inlay.webp",
+"flag": "WITHIN-FLOORS",
+"pctOver48": 0.0,
+"maxDelta": 7,
+"saving": 108288
+},
+{
+"game": "pz_pgarden",
+"revision": "R01",
+"asset": "L01_scene.webp",
+"flag": "REVIEW",
+"pctOver48": 0.0,
+"maxDelta": 15,
+"saving": 1461480
+},
+{
+"game": "pz_pipe",
+"revision": "R01",
+"asset": "L02_tank.webp",
+"flag": "WITHIN-FLOORS",
+"pctOver48": 0.0,
+"maxDelta": 11,
+"saving": 139728
+},
+{
+"game": "pz_pipe",
+"revision": "R01",
+"asset": "L07_lily.webp",
+"flag": "WITHIN-FLOORS",
+"pctOver48": 0.0,
+"maxDelta": 14,
+"saving": 136434
+},
+{
+"game": "pz_pjail",
+"revision": "R01",
+"asset": "cook.webp",
+"flag": "WITHIN-FLOORS",
+"pctOver48": 0.0,
+"maxDelta": 10,
+"saving": 109560
+},
+{
+"game": "pz_pjail",
+"revision": "R01",
+"asset": "elder.webp",
+"flag": "WITHIN-FLOORS",
+"pctOver48": 0.0,
+"maxDelta": 10,
+"saving": 113390
+},
+{
+"game": "pz_pjail",
+"revision": "R01",
+"asset": "sailor.webp",
+"flag": "WITHIN-FLOORS",
+"pctOver48": 0.0,
+"maxDelta": 10,
+"saving": 109214
+},
+{
+"game": "pz_pjail",
+"revision": "R01",
+"asset": "scroll.webp",
+"flag": "REVIEW",
+"pctOver48": 0.0,
+"maxDelta": 7,
+"saving": 409396
+},
+{
+"game": "pz_plast",
+"revision": "R01",
+"asset": "inlay.webp",
+"flag": "WITHIN-FLOORS",
+"pctOver48": 0.0,
+"maxDelta": 7,
+"saving": 108288
+},
+{
+"game": "pz_pliar",
+"revision": "R01",
+"asset": "bustA.webp",
+"flag": "WITHIN-FLOORS",
+"pctOver48": 0.0,
+"maxDelta": 11,
+"saving": 109528
+},
+{
+"game": "pz_pliar",
+"revision": "R01",
+"asset": "hall.webp",
+"flag": "REVIEW",
+"pctOver48": 0.0,
+"maxDelta": 11,
+"saving": 700734
+},
+{
+"game": "pz_plib",
+"revision": "R01",
+"asset": "L03_page_a.webp",
+"flag": "WITHIN-FLOORS",
+"pctOver48": 0.0,
+"maxDelta": 8,
+"saving": 108004
+},
+{
+"game": "pz_plib",
+"revision": "R01",
+"asset": "L03_page_b.webp",
+"flag": "WITHIN-FLOORS",
+"pctOver48": 0.0,
+"maxDelta": 6,
+"saving": 103066
+},
+{
+"game": "pz_plib",
+"revision": "R01",
+"asset": "L03_page_c.webp",
+"flag": "REVIEW",
+"pctOver48": 0.0,
+"maxDelta": 5,
+"saving": 97088
+},
+{
+"game": "pz_plib",
+"revision": "R01",
+"asset": "L03_page_d.webp",
+"flag": "WITHIN-FLOORS",
+"pctOver48": 0.0,
+"maxDelta": 5,
+"saving": 95874
+},
+{
+"game": "pz_plib",
+"revision": "R01",
+"asset": "L03_page_e.webp",
+"flag": "WITHIN-FLOORS",
+"pctOver48": 0.0,
+"maxDelta": 7,
+"saving": 94850
+},
+{
+"game": "pz_plock",
+"revision": "R01",
+"asset": "L01_scene.webp",
+"flag": "REVIEW",
+"pctOver48": 0.0,
+"maxDelta": 11,
+"saving": 1673202
+},
+{
+"game": "pz_plock",
+"revision": "R01",
+"asset": "L03_lock.webp",
+"flag": "WITHIN-FLOORS",
+"pctOver48": 0.0,
+"maxDelta": 12,
+"saving": 127442
+},
+{
+"game": "pz_plock",
+"revision": "R01",
+"asset": "L04_set.webp",
+"flag": "WITHIN-FLOORS",
+"pctOver48": 0.0,
+"maxDelta": 12,
+"saving": 127574
+},
+{
+"game": "pz_plock",
+"revision": "R01",
+"asset": "L07_garden.webp",
+"flag": "WITHIN-FLOORS",
+"pctOver48": 0.0,
+"maxDelta": 13,
+"saving": 273136
+},
+{
+"game": "pz_pmirror",
+"revision": "R01",
+"asset": "block.webp",
+"flag": "WITHIN-FLOORS",
+"pctOver48": 0.0,
+"maxDelta": 10,
+"saving": 143170
+},
+{
+"game": "pz_pmirror",
+"revision": "R01",
+"asset": "blue.webp",
+"flag": "WITHIN-FLOORS",
+"pctOver48": 0.0,
+"maxDelta": 10,
+"saving": 147228
+},
+{
+"game": "pz_pmirror",
+"revision": "R01",
+"asset": "floor.webp",
+"flag": "REVIEW",
+"pctOver48": 0.0,
+"maxDelta": 10,
+"saving": 1311726
+},
+{
+"game": "pz_pmirror",
+"revision": "R01",
+"asset": "green.webp",
+"flag": "WITHIN-FLOORS",
+"pctOver48": 0.0,
+"maxDelta": 14,
+"saving": 124940
+},
+{
+"game": "pz_pmirror",
+"revision": "R01",
+"asset": "red.webp",
+"flag": "WITHIN-FLOORS",
+"pctOver48": 0.0,
+"maxDelta": 16,
+"saving": 124648
+},
+{
+"game": "pz_pqueen",
+"revision": "R01",
+"asset": "glass.webp",
+"flag": "REVIEW",
+"pctOver48": 0.0,
+"maxDelta": 10,
+"saving": 455964
+},
+{
+"game": "pz_rid",
+"revision": "R02",
+"asset": "L01_orchard.webp",
+"flag": "REVIEW",
+"pctOver48": 0.0,
+"maxDelta": 9,
+"saving": 1514004
+},
+{
+"game": "pz_rid",
+"revision": "R02",
+"asset": "L03_chest.webp",
+"flag": "WITHIN-FLOORS",
+"pctOver48": 0.0,
+"maxDelta": 15,
+"saving": 122130
+},
+{
+"game": "pz_rid",
+"revision": "R02",
+"asset": "L04_open.webp",
+"flag": "WITHIN-FLOORS",
+"pctOver48": 0.0,
+"maxDelta": 8,
+"saving": 154362
+},
+{
+"game": "pz_rid",
+"revision": "R02",
+"asset": "L07_blossom.webp",
+"flag": "WITHIN-FLOORS",
+"pctOver48": 0.0,
+"maxDelta": 12,
+"saving": 96850
+},
+{
+"game": "pz_rush",
+"revision": "R03",
+"asset": "L02_exit_sill.webp",
+"flag": "WITHIN-FLOORS",
+"pctOver48": 0.0,
+"maxDelta": 13,
+"saving": 139830
+},
+{
+"game": "pz_scale",
+"revision": "R01",
+"asset": "L01_smith.webp",
+"flag": "REVIEW",
+"pctOver48": 0.0,
+"maxDelta": 11,
+"saving": 1474598
+},
+{
+"game": "pz_stroke",
+"revision": "R01",
+"asset": "L01_scene.webp",
+"flag": "REVIEW",
+"pctOver48": 0.0,
+"maxDelta": 10,
+"saving": 1542600
+},
+{
+"game": "pz_stroke",
+"revision": "R01",
+"asset": "L07_reward.webp",
+"flag": "WITHIN-FLOORS",
+"pctOver48": 0.0,
+"maxDelta": 13,
+"saving": 158676
+},
+{
+"game": "pz_sudo",
+"revision": "R03",
+"asset": "L01_scene.webp",
+"flag": "REVIEW",
+"pctOver48": 0.0,
+"maxDelta": 7,
+"saving": 1354468
+},
+{
+"game": "pz_sudo",
+"revision": "R03",
+"asset": "L06_ruby_dust.webp",
+"flag": "REVIEW",
+"pctOver48": 0.0,
+"maxDelta": 16,
+"saving": 112910
+},
+{
+"game": "pz_sudo",
+"revision": "R03",
+"asset": "L07_flower.webp",
+"flag": "WITHIN-FLOORS",
+"pctOver48": 0.0,
+"maxDelta": 16,
+"saving": 112350
+},
+{
+"game": "pz_tan",
+"revision": "R02",
+"asset": "L02_tile0.webp",
+"flag": "WITHIN-FLOORS",
+"pctOver48": 0.0,
+"maxDelta": 8,
+"saving": 128496
+},
+{
+"game": "pz_tan",
+"revision": "R02",
+"asset": "L02_tile1.webp",
+"flag": "WITHIN-FLOORS",
+"pctOver48": 0.0,
+"maxDelta": 13,
+"saving": 110630
+},
+{
+"game": "pz_tan",
+"revision": "R02",
+"asset": "L02_tile11.webp",
+"flag": "WITHIN-FLOORS",
+"pctOver48": 0.0,
+"maxDelta": 11,
+"saving": 116472
+},
+{
+"game": "pz_tan",
+"revision": "R02",
+"asset": "L02_tile12.webp",
+"flag": "WITHIN-FLOORS",
+"pctOver48": 0.0,
+"maxDelta": 8,
+"saving": 122670
+},
+{
+"game": "pz_tan",
+"revision": "R02",
+"asset": "L02_tile13.webp",
+"flag": "WITHIN-FLOORS",
+"pctOver48": 0.0,
+"maxDelta": 10,
+"saving": 123064
+},
+{
+"game": "pz_tan",
+"revision": "R02",
+"asset": "L02_tile14.webp",
+"flag": "WITHIN-FLOORS",
+"pctOver48": 0.0,
+"maxDelta": 9,
+"saving": 123016
+},
+{
+"game": "pz_tan",
+"revision": "R02",
+"asset": "L02_tile2.webp",
+"flag": "WITHIN-FLOORS",
+"pctOver48": 0.0,
+"maxDelta": 10,
+"saving": 113972
+},
+{
+"game": "pz_tan",
+"revision": "R02",
+"asset": "L02_tile3.webp",
+"flag": "WITHIN-FLOORS",
+"pctOver48": 0.0,
+"maxDelta": 8,
+"saving": 133740
+},
+{
+"game": "pz_tan",
+"revision": "R02",
+"asset": "L02_tile4.webp",
+"flag": "WITHIN-FLOORS",
+"pctOver48": 0.0,
+"maxDelta": 10,
+"saving": 115778
+},
+{
+"game": "pz_tan",
+"revision": "R02",
+"asset": "L02_tile5.webp",
+"flag": "WITHIN-FLOORS",
+"pctOver48": 0.0,
+"maxDelta": 8,
+"saving": 113468
+},
+{
+"game": "pz_tan",
+"revision": "R02",
+"asset": "L02_tile6.webp",
+"flag": "WITHIN-FLOORS",
+"pctOver48": 0.0,
+"maxDelta": 8,
+"saving": 142508
+},
+{
+"game": "pz_tan",
+"revision": "R02",
+"asset": "L02_tile7.webp",
+"flag": "WITHIN-FLOORS",
+"pctOver48": 0.0,
+"maxDelta": 10,
+"saving": 116198
+},
+{
+"game": "pz_tan",
+"revision": "R02",
+"asset": "L02_tile8.webp",
+"flag": "WITHIN-FLOORS",
+"pctOver48": 0.0,
+"maxDelta": 9,
+"saving": 107140
+},
+{
+"game": "pz_tan",
+"revision": "R02",
+"asset": "L03_piece1.webp",
+"flag": "WITHIN-FLOORS",
+"pctOver48": 0.0,
+"maxDelta": 12,
+"saving": 543594
+},
+{
+"game": "pz_tan",
+"revision": "R02",
+"asset": "L03_piece2.webp",
+"flag": "WITHIN-FLOORS",
+"pctOver48": 0.0,
+"maxDelta": 17,
+"saving": 306982
+},
+{
+"game": "pz_tan",
+"revision": "R02",
+"asset": "L03_piece3.webp",
+"flag": "REVIEW",
+"pctOver48": 0.0,
+"maxDelta": 14,
+"saving": 412954
+},
+{
+"game": "pz_tan",
+"revision": "R02",
+"asset": "L03_piece4.webp",
+"flag": "WITHIN-FLOORS",
+"pctOver48": 0.0,
+"maxDelta": 11,
+"saving": 582104
+},
+{
+"game": "pz_tan",
+"revision": "R02",
+"asset": "L03_piece5.webp",
+"flag": "WITHIN-FLOORS",
+"pctOver48": 0.0,
+"maxDelta": 14,
+"saving": 347074
+},
+{
+"game": "pz_tan",
+"revision": "R02",
+"asset": "L03_piece6.webp",
+"flag": "WITHIN-FLOORS",
+"pctOver48": 0.0,
+"maxDelta": 12,
+"saving": 346362
+},
+{
+"game": "pz_tan",
+"revision": "R02",
+"asset": "L03_piece7.webp",
+"flag": "WITHIN-FLOORS",
+"pctOver48": 0.0,
+"maxDelta": 14,
+"saving": 397198
+},
+{
+"game": "pz_tan",
+"revision": "R02",
+"asset": "L03_piece8.webp",
+"flag": "WITHIN-FLOORS",
+"pctOver48": 0.0,
+"maxDelta": 15,
+"saving": 259198
+},
+{
+"game": "pz_tan",
+"revision": "R02",
+"asset": "L04_tile10.webp",
+"flag": "WITHIN-FLOORS",
+"pctOver48": 0.0,
+"maxDelta": 12,
+"saving": 103590
+},
+{
+"game": "pz_tan",
+"revision": "R02",
+"asset": "L07_tile15.webp",
+"flag": "WITHIN-FLOORS",
+"pctOver48": 0.0,
+"maxDelta": 10,
+"saving": 122036
+},
+{
+"game": "pz_tdig",
+"revision": "R01",
+"asset": "L02_blue.webp",
+"flag": "WITHIN-FLOORS",
+"pctOver48": 0.0,
+"maxDelta": 12,
+"saving": 112532
+},
+{
+"game": "pz_tdig",
+"revision": "R01",
+"asset": "L03_sand.webp",
+"flag": "WITHIN-FLOORS",
+"pctOver48": 0.0,
+"maxDelta": 11,
+"saving": 145000
+},
+{
+"game": "pz_tdig",
+"revision": "R01",
+"asset": "L04_hole.webp",
+"flag": "WITHIN-FLOORS",
+"pctOver48": 0.0,
+"maxDelta": 12,
+"saving": 123680
+},
+{
+"game": "pz_tdig",
+"revision": "R01",
+"asset": "L07_treasure.webp",
+"flag": "WITHIN-FLOORS",
+"pctOver48": 0.0,
+"maxDelta": 11,
+"saving": 177052
+},
+{
+"game": "pz_tent",
+"revision": "R02",
+"asset": "L02_grass.webp",
+"flag": "WITHIN-FLOORS",
+"pctOver48": 0.0,
+"maxDelta": 9,
+"saving": 133080
+},
+{
+"game": "pz_tent",
+"revision": "R02",
+"asset": "L07_wreath.webp",
+"flag": "WITHIN-FLOORS",
+"pctOver48": 0.0,
+"maxDelta": 13,
+"saving": 107392
+},
+{
+"game": "pz_tmap",
+"revision": "R01",
+"asset": "chest.webp",
+"flag": "WITHIN-FLOORS",
+"pctOver48": 0.0,
+"maxDelta": 12,
+"saving": 158044
+},
+{
+"game": "pz_tmap",
+"revision": "R01",
+"asset": "hole.webp",
+"flag": "WITHIN-FLOORS",
+"pctOver48": 0.0,
+"maxDelta": 10,
+"saving": 101316
+},
+{
+"game": "pz_tmap",
+"revision": "R01",
+"asset": "seal.webp",
+"flag": "WITHIN-FLOORS",
+"pctOver48": 0.0,
+"maxDelta": 11,
+"saving": 103056
+},
+{
+"game": "pz_tpath",
+"revision": "R01",
+"asset": "L02_cave.webp",
+"flag": "WITHIN-FLOORS",
+"pctOver48": 0.0,
+"maxDelta": 11,
+"saving": 196156
+},
+{
+"game": "pz_tpath",
+"revision": "R01",
+"asset": "L02_lighthouse.webp",
+"flag": "REVIEW",
+"pctOver48": 0.0,
+"maxDelta": 11,
+"saving": 214022
+},
+{
+"game": "pz_tpath",
+"revision": "R01",
+"asset": "L02_skull.webp",
+"flag": "WITHIN-FLOORS",
+"pctOver48": 0.0,
+"maxDelta": 11,
+"saving": 187120
+},
+{
+"game": "pz_tpath",
+"revision": "R01",
+"asset": "L02_well.webp",
+"flag": "WITHIN-FLOORS",
+"pctOver48": 0.0,
+"maxDelta": 12,
+"saving": 150110
+},
+{
+"game": "pz_tpath",
+"revision": "R01",
+"asset": "L04_flag.webp",
+"flag": "REVIEW",
+"pctOver48": 0.0,
+"maxDelta": 15,
+"saving": 181858
+},
+{
+"game": "pz_tpath",
+"revision": "R01",
+"asset": "L07_chest.webp",
+"flag": "WITHIN-FLOORS",
+"pctOver48": 0.0,
+"maxDelta": 11,
+"saving": 160224
+},
+{
+"game": "pz_untangle",
+"revision": "R01",
+"asset": "L01_scene.webp",
+"flag": "REVIEW",
+"pctOver48": 0.0,
+"maxDelta": 9,
+"saving": 1501940
+},
+{
+"game": "pz_untangle",
+"revision": "R01",
+"asset": "L07_reward.webp",
+"flag": "WITHIN-FLOORS",
+"pctOver48": 0.0,
+"maxDelta": 11,
+"saving": 170638
+},
+{
+"game": "pz_xbridge",
+"revision": "R01",
+"asset": "L01_scene.webp",
+"flag": "REVIEW",
+"pctOver48": 0.0,
+"maxDelta": 12,
+"saving": 1635456
+},
+{
+"game": "pz_xbridge",
+"revision": "R01",
+"asset": "L03_plank.webp",
+"flag": "WITHIN-FLOORS",
+"pctOver48": 0.0,
+"maxDelta": 12,
+"saving": 116526
+},
+{
+"game": "pz_xbridge",
+"revision": "R01",
+"asset": "L07_eagle.webp",
+"flag": "WITHIN-FLOORS",
+"pctOver48": 0.0,
+"maxDelta": 12,
+"saving": 124674
+},
+{
+"game": "pz_xcave",
+"revision": "R01",
+"asset": "L02_closed.webp",
+"flag": "WITHIN-FLOORS",
+"pctOver48": 0.0,
+"maxDelta": 10,
+"saving": 130668
+},
+{
+"game": "pz_xcave",
+"revision": "R01",
+"asset": "L07_open.webp",
+"flag": "WITHIN-FLOORS",
+"pctOver48": 0.0,
+"maxDelta": 11,
+"saving": 129802
+},
+{
+"game": "pz_xlock",
+"revision": "R01",
+"asset": "L07_opened.webp",
+"flag": "WITHIN-FLOORS",
+"pctOver48": 0.0,
+"maxDelta": 12,
+"saving": 114248
+},
+{
+"game": "pz_xreef",
+"revision": "R01",
+"asset": "L02_bay.webp",
+"flag": "WITHIN-FLOORS",
+"pctOver48": 0.0,
+"maxDelta": 11,
+"saving": 152244
+},
+{
+"game": "pz_xreef",
+"revision": "R01",
+"asset": "L02_purple_reef.webp",
+"flag": "WITHIN-FLOORS",
+"pctOver48": 0.0,
+"maxDelta": 13,
+"saving": 124644
+},
+{
+"game": "pz_xreef",
+"revision": "R01",
+"asset": "L02_red_reef.webp",
+"flag": "WITHIN-FLOORS",
+"pctOver48": 0.0,
+"maxDelta": 19,
+"saving": 121140
+},
+{
+"game": "pz_xreef",
+"revision": "R01",
+"asset": "L07_wreath.webp",
+"flag": "WITHIN-FLOORS",
+"pctOver48": 0.0,
+"maxDelta": 12,
+"saving": 104930
+},
+{
+"game": "pz_ytide",
+"revision": "R01",
+"asset": "L01_scene.webp",
+"flag": "REVIEW",
+"pctOver48": 0.0,
+"maxDelta": 7,
+"saving": 1350610
+},
+{
+"game": "pz_ytide",
+"revision": "R01",
+"asset": "L02_shore.webp",
+"flag": "WITHIN-FLOORS",
+"pctOver48": 0.0,
+"maxDelta": 12,
+"saving": 127444
+},
+{
+"game": "pz_ytide",
+"revision": "R01",
+"asset": "L03_dry.webp",
+"flag": "WITHIN-FLOORS",
+"pctOver48": 0.0,
+"maxDelta": 12,
+"saving": 123524
+},
+{
+"game": "pz_ytide",
+"revision": "R01",
+"asset": "L04_fixed.webp",
+"flag": "WITHIN-FLOORS",
+"pctOver48": 0.0,
+"maxDelta": 11,
+"saving": 129372
+},
+{
+"game": "pz_ytide",
+"revision": "R01",
+"asset": "L04_flooded.webp",
+"flag": "WITHIN-FLOORS",
+"pctOver48": 0.0,
+"maxDelta": 9,
+"saving": 142942
+},
+{
+"game": "pz_ytide",
+"revision": "R01",
+"asset": "L05_ripple.webp",
+"flag": "WITHIN-FLOORS",
+"pctOver48": 0.0,
+"maxDelta": 12,
+"saving": 104008
+},
+{
+"game": "pz_zcode",
+"revision": "R01",
+"asset": "book.webp",
+"flag": "REVIEW",
+"pctOver48": 0.0,
+"maxDelta": 11,
+"saving": 864908
+},
+{
+"game": "pz_zcomp",
+"revision": "R01",
+"asset": "chart.webp",
+"flag": "REVIEW",
+"pctOver48": 0.0,
+"maxDelta": 14,
+"saving": 1387220
+},
+{
+"game": "pz_zcur",
+"revision": "R01",
+"asset": "reef.webp",
+"flag": "REVIEW",
+"pctOver48": 0.0,
+"maxDelta": 15,
+"saving": 736502
+},
+{
+"game": "pz_zharp",
+"revision": "R01",
+"asset": "frame.webp",
+"flag": "REVIEW",
+"pctOver48": 0.0,
+"maxDelta": 16,
+"saving": 943522
+},
+{
+"game": "pz_znim",
+"revision": "R01",
+"asset": "dragon.webp",
+"flag": "WITHIN-FLOORS",
+"pctOver48": 0.0,
+"maxDelta": 17,
+"saving": 702168
+},
+{
+"game": "pz_zroute",
+"revision": "R01",
+"asset": "strait.webp",
+"flag": "REVIEW",
+"pctOver48": 0.0,
+"maxDelta": 13,
+"saving": 1462978
+},
+{
+"game": "pz_zshadow",
+"revision": "R01",
+"asset": "rock.webp",
+"flag": "WITHIN-FLOORS",
+"pctOver48": 0.0,
+"maxDelta": 11,
+"saving": 120036
+},
+{
+"game": "pz_zshadow",
+"revision": "R01",
+"asset": "trench.webp",
+"flag": "REVIEW",
+"pctOver48": 0.0,
+"maxDelta": 8,
+"saving": 1029158
+},
+{
+"game": "pz_zthrone",
+"revision": "R01",
+"asset": "seal.webp",
+"flag": "WITHIN-FLOORS",
+"pctOver48": 0.0,
+"maxDelta": 11,
+"saving": 103056
+},
+{
+"game": "pz_zthrone",
+"revision": "R01",
+"asset": "throne.webp",
+"flag": "REVIEW",
+"pctOver48": 0.0,
+"maxDelta": 15,
+"saving": 1049464
+}
+]

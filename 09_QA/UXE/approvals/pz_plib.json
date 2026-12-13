@@ -1,0 +1,58 @@
+{
+ "game": "pz_plib",
+ "approvedBy": "owner",
+ "approvedAt": "2026-12-13T21:48:00+03:00",
+ "reference": "OWNER AUTHORIZATION «OMEGA FINAL INTEGRATION — EXECUTE» 13-12-2026 21:48 (Asia/Riyadh); directive OMEGA_FINAL_INTEGRATION_133_DIRECTIVE_AR.md (Drive 120yYytpiFqLO4lSSd2Z-KhJxRxek-9jB) §4 backgrounds, §5 audio; packages verified against PACK_INDEX_WITH_DRIVE.json (39/39 SHA-256)",
+ "visual": {
+  "revision": "BG77",
+  "roles": {
+   "scene": {
+    "path": "04_PUZZLES/dragonwar1/046/assets/experience/art/L01_scene.webp",
+    "sha256": "7c151ac509b87924489de70c51d99c97ba82ea02379b2f241beac6731478c4f3",
+    "bytes": 1849128
+   }
+  }
+ },
+ "sound": {
+  "set": "AUDIO310_BASE",
+  "cues": {
+   "engage": {
+    "opus": {
+     "path": "04_PUZZLES/dragonwar1/046/assets/experience/audio/engage.opus",
+     "sha256": "13119b4f6895cd6a191c91c654443aa1063e2e61c42a34ce12733afd3fc96830",
+     "bytes": 2831
+    },
+    "wav": {
+     "path": "04_PUZZLES/dragonwar1/046/assets/experience/audio/engage.wav",
+     "sha256": "ee3f30fd8003bed97c900ddd6f13cf9b3be56902ddb104bc68277df1f7599359",
+     "bytes": 25004
+    }
+   },
+   "finish": {
+    "opus": {
+     "path": "04_PUZZLES/dragonwar1/046/assets/experience/audio/finish.opus",
+     "sha256": "a97e10f88f58b0bd973e9d38d773a5e52ceea542555ee94bf84c4e0d9894ec06",
+     "bytes": 10252
+    },
+    "wav": {
+     "path": "04_PUZZLES/dragonwar1/046/assets/experience/audio/finish.wav",
+     "sha256": "7630646432046422632049cc244148de729ae5295f54a6f1ad89c8eec7f021ca",
+     "bytes": 84524
+    }
+   },
+   "settle": {
+    "opus": {
+     "path": "04_PUZZLES/dragonwar1/046/assets/experience/audio/settle.opus",
+     "sha256": "0250a93d877380358788fbb59ab92bfc8a97e26bd905b7beb189e166f285b529",
+     "bytes": 3694
+    },
+    "wav": {
+     "path": "04_PUZZLES/dragonwar1/046/assets/experience/audio/settle.wav",
+     "sha256": "e75190d486ad599c00a1bf22924b25b8d04c090fba0cb7feb970699fb5cfff8b",
+     "bytes": 37484
+    }
+   }
+  },
+  "replace": null
+ }
+}
