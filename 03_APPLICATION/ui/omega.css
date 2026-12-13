@@ -9,3 +9,28 @@
 #screen[data-cr-page=puzzle][data-uxe] .puzzle-runtime{background:rgba(252,248,240,.5)}
 html[data-contrast=high] #screen[data-cr-page=puzzle][data-uxe] .puzzle-runtime{background:#FAF7F0}
 @media (prefers-reduced-transparency:reduce){#screen[data-cr-page=puzzle][data-uxe] .puzzle-runtime{background:#FAF7F0}}
+
+/* OMEGA · SACRED LUXURY UI (layout B tokens: ink #073c3e, bronze #885021, paper #fff9ee; Tajawal; 44/48px touch).
+   Brand: A ROYAL on Home and on the start screen; native alpha and aspect kept (object-fit:contain). */
+.g5-hero-symbol.omega-royal{object-fit:contain;width:clamp(120px,22dvh,200px);height:clamp(120px,22dvh,200px);filter:drop-shadow(0 6px 7px #73481021)}
+.omega-start{min-height:60dvh;display:grid;place-content:center;justify-items:center;gap:14px;text-align:center;color:#073c3e}
+.omega-start img{width:clamp(120px,24dvh,200px);height:auto;aspect-ratio:1;object-fit:contain}
+/* Navigation: UI R01 icons (08_UI_SELECTED) replace the G5 ::before art; the G5 files stay shipped for rollback. */
+nav[aria-label="التنقل الرئيسي"]>button[data-page=home]::before{background-image:url(art/omega/nav/home.webp)}
+nav[aria-label="التنقل الرئيسي"]>button[data-page=campaign]::before{background-image:url(art/omega/nav/journey.webp)}
+nav[aria-label="التنقل الرئيسي"]>button[data-page=library]::before{background-image:url(art/omega/nav/worlds.webp)}
+nav[aria-label="التنقل الرئيسي"]>button[data-page=brain]::before{background-image:url(art/omega/nav/mind.webp)}
+nav[aria-label="التنقل الرئيسي"]>button[data-page=settings]::before{background-image:url(art/omega/nav/gear.webp)}
+nav[aria-label="التنقل الرئيسي"]>button:not([aria-current=page])::before{filter:saturate(.55);opacity:.82}
+
+/* Game tiles: 3 columns, 4 from 480px; transparent icons, no decorative squares; 2 columns at large text. */
+.cr-shell[data-cr-view=library]:not(.playing-puzzle) #screen>.cr-puzzle-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 6px}
+@media(min-width:480px){.cr-shell[data-cr-view=library]:not(.playing-puzzle) #screen>.cr-puzzle-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+html[data-text-size=large] .cr-shell[data-cr-view=library]:not(.playing-puzzle) #screen>.cr-puzzle-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cr-shell:not(.playing-puzzle) .cr-puzzle-grid .cr-puzzle-card{min-height:44px;padding:8px 4px 10px;gap:6px;background:transparent;border-color:transparent;box-shadow:none}
+.cr-shell:not(.playing-puzzle) .cr-puzzle-grid .cr-puzzle-card:active{background:#fff7e8ce;border-color:#b98c5166}
+.cr-shell[data-cr-view=library]:not(.playing-puzzle) .cr-puzzle-grid .cr-puzzle-card>img.cr-puzzle-icon{width:84%;height:clamp(62px,10.8dvh,107px);flex:0 0 auto;object-fit:contain;filter:drop-shadow(0 3px 3px #6b4c2726)}
+.cr-puzzle-grid .cr-puzzle-card .cr-row-chevron{display:none}
+.cr-puzzle-grid .cr-puzzle-card .cr-row-copy{text-align:center;align-items:center}
+.cr-puzzle-grid .cr-puzzle-card .cr-puzzle-title{font-weight:700;line-height:1.22;min-height:2.44em;display:grid;align-items:center;color:#073c3e}
+html[data-contrast=high] .cr-shell:not(.playing-puzzle) .cr-puzzle-grid .cr-puzzle-card{background:#fff;border-color:#333}

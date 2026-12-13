@@ -5,7 +5,7 @@ import {syncStageControls,showCompletion,completionSound} from './ui/completion.
 import {runtimeFit,polishRuntimeFit} from './ui/runtime-fit.js';
 import {initTitan} from './titan-integration.js';
 import {createGenerationClient} from './generation-client.js';
-import {iconNode,decorateNavigation,polishTreeChrome} from './ui/icons.js';
+import {iconNode,decorateNavigation,polishTreeChrome,gameArt} from './ui/icons.js';
 import {bindLibrarySound} from './library-sound.js';
 import {createStageGate,hideEmbeddedStages} from './ui/stage-gate.js';
 import {heroSymbol,pill,WORLDS,worldCard,ambientFor,icon as g5Icon,pageWash} from './ui/g5-liquid.js';
@@ -207,7 +207,7 @@ function render(page,id){fitQueue.cancel();try{uxe?.applyVisual(null,screen)}cat
   heading.classList.add('cr-section-head');heading.prepend(iconNode(document,sectionIcon));
   const back=button('الأقسام','back cr-section-back',()=>go('library'));back.prepend(iconNode(document,'chevron-right'));screen.append(back,heading);
   const list=el('div','cr-puzzle-grid');list.dataset.section=s.id;list.setAttribute('aria-label','ألغاز '+s.title);
-  items.forEach((p,i)=>{const complete=won.has(p.id),recent=last?.id===p.id&&!complete;const row=button('','cr-puzzle-card',event=>openCard(event,p.id));row.dataset.warmPuzzle=p.id;row.dataset.state=complete?'done':recent?'recent':'ready';const art=iconNode(document,p.id);art.classList.add('cr-puzzle-icon');const label=el('strong','cr-puzzle-title',p.title);const copy=el('span','cr-stack cr-row-copy');copy.append(label);if(STAGE_CONFIG[p.id])copy.append(el('small','cr-stage-count',ar(STAGE_CONFIG[p.id].order.length)+' مرحلة'));row.append(art,copy);if(complete||recent){const state=el('span','cr-card-state');state.append(g5Icon(document,complete?'W03_STATE_COMPLETED_SEAL':'W03_STATE_IN_PROGRESS_RING','g5-state'));state.append(el('span','',complete?'مكتمل':'آخر لغز'));row.append(state)}const arrow=iconNode(document,'chevron-left');arrow.classList.add('cr-row-chevron');row.append(arrow);list.append(row)});
+  items.forEach((p,i)=>{const complete=won.has(p.id),recent=last?.id===p.id&&!complete;const row=button('','cr-puzzle-card',event=>openCard(event,p.id));row.dataset.warmPuzzle=p.id;row.dataset.state=complete?'done':recent?'recent':'ready';const art=gameArt(document,p.id);art.classList.add('cr-puzzle-icon');const label=el('strong','cr-puzzle-title',p.title);const copy=el('span','cr-stack cr-row-copy');copy.append(label);if(STAGE_CONFIG[p.id])copy.append(el('small','cr-stage-count',ar(STAGE_CONFIG[p.id].order.length)+' مرحلة'));row.append(art,copy);if(complete||recent){const state=el('span','cr-card-state');state.append(g5Icon(document,complete?'W03_STATE_COMPLETED_SEAL':'W03_STATE_IN_PROGRESS_RING','g5-state'));state.append(el('span','',complete?'مكتمل':'آخر لغز'));row.append(state)}const arrow=iconNode(document,'chevron-left');arrow.classList.add('cr-row-chevron');row.append(arrow);list.append(row)});
   if(!items.length)list.append(notice('لا توجد ألغاز متاحة في هذا القسم الآن.'));screen.append(list);warm({section:items.map(p=>p.id)});return;
  }
  if(page==='brain'){location.replace('../NEUROGENESIS/index.html');return}
