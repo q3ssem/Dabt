@@ -8,7 +8,7 @@ html,body{background:#f5f1e7;color:#382c25}h1{color:#174d49;font-size:24px}butto
 
 .board[data-puzzle=pz_yhold] { background-color: #dce8e5; }
 .board[data-puzzle=pz_yhold] .cell.flood::after {
-  background-image: url('assets/g5/rising_water_wave_layer.webp');
+  /* OMEGA R02: Gemini wave layer removed; crest uses assets/omega/wave.webp */
   background-size: cover;
 }
 .board[data-puzzle=pz_yhold] .cell.open .prop { opacity: .24; }
@@ -33,3 +33,34 @@ main{padding-top:17px}
 .board[data-puzzle=pz_yhold] .adjacent:not(.flood){outline:2px solid #ffefac;box-shadow:inset 0 0 9px #ffe397a6}
 .board[data-puzzle=pz_yhold] .marker{font-size:14px;padding:2px;border-radius:4px}
 
+
+/* OMEGA R02 · FIRST40 CENTRAL R02 · pz_yhold — REMOVE OLD → INSTALL NEW → CREATIVE FUSION → MOTION.
+   Display adapter only: the engine, level, moves, flood rule and labels are untouched.
+   Hull = the approved BG77 scene (L01_ship 852×1846, same frame as PROOF A 1290×2796). The board shows the
+   scene window x 0–430 · y 200–720 (CSS of the 430×932 reference) and the 5×7 grid sits on the reference
+   grid (60,247)→(370,681): paddings are the reference margins as fractions of the width, so the art never
+   stretches (background 100% wide, auto height). */
+.board[data-puzzle=pz_yhold]{
+ inline-size:min(100%,430px);block-size:auto!important;max-height:none!important;aspect-ratio:430/520;margin-inline:auto;
+ padding:calc(100% * 47 / 430) calc(100% * 60 / 430) calc(100% * 39 / 430)!important;gap:0!important;
+ grid-template-columns:repeat(5,1fr)!important;grid-template-rows:repeat(7,1fr)!important;
+ background-color:transparent!important;background-image:var(--uxe-scene)!important;background-size:100% auto!important;
+ background-position:50% 48.544%!important;background-repeat:no-repeat!important;border:0!important;box-shadow:none!important;border-radius:0!important}
+.board[data-puzzle=pz_yhold] .cell{background:#fff5df1f;border:0;border-radius:0;box-shadow:inset 0 0 0 1px #6a3f1a59,inset 0 0 0 2px #ffe9b81c;min-block-size:0}
+.board[data-puzzle=pz_yhold] .cell img{inset:6%;inline-size:88%;block-size:88%;object-fit:contain}
+.board[data-puzzle=pz_yhold] .cell.flood{background:#4f9cae73}
+.board[data-puzzle=pz_yhold] .cell.flood::after{background-image:none;background-color:#7fc3cc2e}
+.board[data-puzzle=pz_yhold] .cell.crest::after{background:url('assets/omega/wave.webp') center/100% auto no-repeat;opacity:.92}
+/* Multi-state tools bound to engine state: lever_off ↔ lever_on (s.gate), closed ↔ open doors (s.gate). Pivots from BASE_GEOMETRY. */
+.board[data-puzzle=pz_yhold] img.lever.off{transform-origin:56.5% 50%;transform:translateX(-6.5%)}
+.board[data-puzzle=pz_yhold] img.lever.on{transform-origin:44.9% 50%;transform:translateX(5.1%)}
+.board[data-puzzle=pz_yhold] .cell.turned img.lever.on{animation:yhold-lever 230ms cubic-bezier(.2,.8,.3,1) both}
+.board[data-puzzle=pz_yhold] .cell.turned img.door{animation:yhold-door 230ms ease-out both}
+@keyframes yhold-lever{from{transform:translateX(5.1%) rotate(-24deg);opacity:.4}to{transform:translateX(5.1%) rotate(0);opacity:1}}
+@keyframes yhold-door{from{transform:scaleX(.86);opacity:.5}to{transform:none;opacity:1}}
+.board[data-puzzle=pz_yhold] .cell.open .prop,.board[data-puzzle=pz_yhold] .cell.open img{opacity:1}
+.board[data-puzzle=pz_yhold] .cell.open{box-shadow:inset 0 0 0 1px #6a3f1a59}
+.board[data-puzzle=pz_yhold] .marker{font-size:10.5px;padding:1px 4px;border-radius:5px 0 0 0}
+:host-context(html[data-motion=reduce]) .board[data-puzzle=pz_yhold] .cell.turned img{animation:none!important}
+@media(prefers-reduced-motion:reduce){.board[data-puzzle=pz_yhold] .cell.turned img{animation:none!important}}
+html[data-contrast=high] .board[data-puzzle=pz_yhold] .cell{background:#fffaf0d9}

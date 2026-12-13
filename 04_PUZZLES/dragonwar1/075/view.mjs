@@ -10,7 +10,7 @@ function mount(L,E,dispatch){
  const num=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
  board.style.gridTemplateColumns=`repeat(${L.width},1fr)`;board.style.gridTemplateRows=`repeat(${L.height},1fr)`;
  board.style.height=L.number===76?'390px':'490px';
- if(L.number===75)board.style.backgroundImage=`url(${assetBase}assets/g5/ship_hull_cutaway_hd.webp)`;if(L.number===77)board.style.backgroundImage=`url(${assetBase}assets/tidal_crossing_board.jpg)`;
+ /* OMEGA R02: the hull is the approved BG77 scene (L01_ship), framed by style.css; the Gemini cutaway is no longer drawn. */;if(L.number===77)board.style.backgroundImage=`url(${assetBase}assets/tidal_crossing_board.jpg)`;
  const cells=Array.from({length:L.width*L.height},(_,i)=>{const b=document.createElement('button');b.className='cell';b.dataset.cell=i;b.type='button';board.append(b);return b;});
  const player=L.number===75?img('prop_explorer.png','player'):null;if(player){Object.assign(player.style,{position:'absolute',left:'6%',top:'6%',width:'88%',height:'88%',objectFit:'contain',pointerEvents:'none',zIndex:4,filter:'drop-shadow(0 2px 2px #0008)'});board.append(player)}
  const tide=document.createElement('div');
@@ -40,7 +40,7 @@ function mount(L,E,dispatch){
  tide.append(countdown);
  tide.classList.toggle('soon',phase===L.interval-1);
  cells.forEach((live,i)=>{const b=document.createElement('button');b.className='cell';b.disabled=win;b.setAttribute('aria-label',`خانة ${num(Math.floor(i/L.width)+1)}، ${num(i%L.width+1)}`);
- if(L.number===75){if(E.flooded(i,s.t))b.classList.add('flood');if(L.walls.includes(i))b.append(img('g5/cargo_barrel_crate.webp'));if(L.doors.includes(i)){b.append(img('g5/bulkhead_door_closed.webp'));if(s.gate)b.classList.add('open');}if(i===L.key){const key=img('g5/brass_cabin_key.webp');if(s.key)key.style.display='none';b.append(key)}if(i===L.lever)b.append(img('g5/bilge_gate_lever.webp'));if(i===L.exit)b.append(img('prop_exit_hatch.png'));if(i===s.p)b.classList.add('current');
+ if(L.number===75){if(E.flooded(i,s.t))b.classList.add('flood');if(E.flooded(i,s.t)&&!(i>=L.width&&E.flooded(i-L.width,s.t)))b.classList.add('crest');if(L.walls.includes(i))b.append(img('omega/cargo.webp','cargo'));if(L.doors.includes(i)){b.append(img(s.gate?'omega/open.webp':'omega/closed.webp','door'));if(s.gate)b.classList.add('open');if(animate&&s.gate&&!previous.gate)b.classList.add('turned');}if(i===L.key&&!s.key)b.append(img('omega/key.webp','key'));if(i===L.lever){b.append(img(s.gate?'omega/lever_on.webp':'omega/lever_off.webp',s.gate?'lever on':'lever off'));if(animate&&s.gate&&!previous.gate)b.classList.add('turned');}if(i===L.exit)b.append(img('prop_exit_hatch.png'));if(i===s.p)b.classList.add('current');
  const label=i===L.exit?'المخرج':i===L.lever?'الذراع':i===L.key&&!s.key?'المفتاح':L.doors.includes(i)?(s.gate?'مفتوح':'باب'):null;
  if(label)mark(b,label);
  const kind=label||(L.walls.includes(i)?'برميل':'');

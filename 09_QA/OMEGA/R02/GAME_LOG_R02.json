@@ -1,0 +1,48 @@
+{
+ "directive": "OMEGA R02 SACRED RECONSTRUCTION + ABSOLUTE OWNER DESIGN LOCK (iPhone 16 Plus 430×932 @3x, light only)",
+ "order": "REMOVE OLD → INSTALL NEW → CREATIVE FUSION → MOTION & PHYSICS → VALIDATE → LOCK",
+ "games": {
+  "pz_yhold": {
+   "title": "السفينة الغارقة",
+   "package": "04_PUZZLES/dragonwar1/075",
+   "source": "FIRST40 CENTRAL R02 · CLAUDE_03_P03/03_pz_yhold (ART.csv SHA-256 7/7 match)",
+   "remove_old": [
+    "g5/ship_hull_cutaway_hd.webp (GEMINI_PACKAGE; painted cabins and barrels under the grid read as false obstacles)",
+    "g5/cargo_barrel_crate.webp (GEMINI)",
+    "g5/bulkhead_door_closed.webp (GEMINI; open state was an opacity dim)",
+    "g5/bilge_gate_lever.webp (GEMINI; one state only)",
+    "g5/rising_water_wave_layer.webp (GEMINI)",
+    "g5/brass_cabin_key.webp (bytes identical to R02 key.webp → moved, not replaced)"
+   ],
+   "remove_proof": "no static or dynamic reference in 075 view/style/template/driver/definition nor elsewhere in the app; files kept in Git history and restore/omega-r02-base-141220260030",
+   "install_new": {
+    "cargo": "omega/cargo.webp",
+    "door closed / open": "omega/closed.webp ↔ omega/open.webp bound to engine s.gate",
+    "lever off / on": "omega/lever_off.webp ↔ omega/lever_on.webp bound to s.gate, pivots 0.565 / 0.449 from BASE_GEOMETRY",
+    "key": "omega/key.webp, removed when s.key",
+    "wave": "omega/wave.webp on the crest row only (top flooded row from engine flooded())"
+   },
+   "hull": "BG77 L01_ship scene is the hull (same frame as PROOF A); the board shows the scene window y 200–720 with the 5×7 grid on the reference grid (60,247)–(370,681); no stretch (100% width, auto height). Delivered R02 hull.webp (570×1544, aspect 0.37) cannot hold the 5×7 grid without distortion → not bound; ART DECISION recorded.",
+   "kept_unverified": [
+    "prop_exit_hatch.png (no runtime hatch delivered; MASTERS L03_hatch archive only)",
+    "prop_explorer.png (traveler archive only; no current source clearance)"
+   ],
+   "unused_kept": [
+    "prop_barrel.png",
+    "prop_door_red.png",
+    "prop_gold_key.png",
+    "prop_lever_red.png",
+    "hull_cutaway_frame.png — unreferenced, origin unverified; not deleted (no Gemini proof)"
+   ],
+   "fusion": "scene hull + translucent cells with bronze hairlines + state assets + water/crest; page scene keeps mast and rail above the board",
+   "motion": "lever turns about its pivot 230 ms and both doors open together, only on the engine-confirmed s.gate transition; water rise kept (engine-confirmed rows only); reduced motion → final state, no animation",
+   "validate": {
+    "solve": "BFS solution 18 moves played in-app → won, victory 1, 0 page errors",
+    "sizes": "430×932 cell 58.5 px; 375×812 cell 51 px",
+    "engine_equivalence": "engine.js, level.json, driver.mjs, definition.mjs byte-identical; view.mjs changes are image sources/classes only (protected baseline entry changed: display layer, §03)",
+    "units": "UXE 29 PASS · G1 25 PASS · generation fresh · registry fresh"
+   },
+   "status": "ART PASS (pending owner device review) · hull study → ART DECISION"
+  }
+ }
+}

@@ -6531,39 +6531,44 @@
       "bytes": 2015576
      },
      {
-      "path": "04_PUZZLES/dragonwar1/075/assets/g5/bilge_gate_lever.webp",
-      "sha256": "89f10948ba885e1bc01503f2ba617d46dd9e1cfbcb71c0de756f05db3de24674",
-      "bytes": 22602
+      "path": "04_PUZZLES/dragonwar1/075/assets/hull_cutaway_frame.png",
+      "sha256": "832482566a4537ffa223e45b99cd2ffb2bfadc892ddf963ae2541567715130b5",
+      "bytes": 152688
      },
      {
-      "path": "04_PUZZLES/dragonwar1/075/assets/g5/brass_cabin_key.webp",
+      "path": "04_PUZZLES/dragonwar1/075/assets/omega/cargo.webp",
+      "sha256": "f887762a6989bd39d149d83b3f78e2bde7dc1908aa01ae27e88af0a9b1889c9f",
+      "bytes": 490792
+     },
+     {
+      "path": "04_PUZZLES/dragonwar1/075/assets/omega/closed.webp",
+      "sha256": "67a41656cfcbae8a714a0b0f9f0f47a3e516f436dfa6df8d3a77dc7b74aa592e",
+      "bytes": 128864
+     },
+     {
+      "path": "04_PUZZLES/dragonwar1/075/assets/omega/key.webp",
       "sha256": "92bac0ab232023a60a6341f78b6ed903339ecde763f5925d68e2d111227b7f31",
       "bytes": 60310
      },
      {
-      "path": "04_PUZZLES/dragonwar1/075/assets/g5/bulkhead_door_closed.webp",
-      "sha256": "1104345d6f08333f3828dbd27ade40ab45a14d8ab791d631b014fe2378965bfb",
-      "bytes": 29682
+      "path": "04_PUZZLES/dragonwar1/075/assets/omega/lever_off.webp",
+      "sha256": "7dea05dce1702aeff721f78ad3d264f25b352bc2e92bddf04c64d4bb207a90af",
+      "bytes": 78518
      },
      {
-      "path": "04_PUZZLES/dragonwar1/075/assets/g5/cargo_barrel_crate.webp",
-      "sha256": "ec3ddc866ed9f2f91ae9e0b9f72ba212a50e333ab1f6c677908c90e281c8a949",
-      "bytes": 29486
+      "path": "04_PUZZLES/dragonwar1/075/assets/omega/lever_on.webp",
+      "sha256": "3c6b1b2b639df6a176a010df5c3ed61e713670092914b610d8d14e24daf29fda",
+      "bytes": 75714
      },
      {
-      "path": "04_PUZZLES/dragonwar1/075/assets/g5/rising_water_wave_layer.webp",
-      "sha256": "3923436f2e37af4b6856f4380a5c944e866a034d4e09bf43c6c0b6d13dc070f2",
-      "bytes": 17916
+      "path": "04_PUZZLES/dragonwar1/075/assets/omega/open.webp",
+      "sha256": "f9797b2e5db3e87dc000950e61ced7d84ca457386c08d0d01f2dec27d85ccd84",
+      "bytes": 97764
      },
      {
-      "path": "04_PUZZLES/dragonwar1/075/assets/g5/ship_hull_cutaway_hd.webp",
-      "sha256": "87d034cd3bcba0739bbb658ad16bcab2eb9e70d0cefb7cde0255ceb2df9d0575",
-      "bytes": 178758
-     },
-     {
-      "path": "04_PUZZLES/dragonwar1/075/assets/hull_cutaway_frame.png",
-      "sha256": "832482566a4537ffa223e45b99cd2ffb2bfadc892ddf963ae2541567715130b5",
-      "bytes": 152688
+      "path": "04_PUZZLES/dragonwar1/075/assets/omega/wave.webp",
+      "sha256": "dab7ee6e3a1c6cd553940067430d33e27dd9daeac21823e1eaf4ee36758b53e7",
+      "bytes": 96178
      },
      {
       "path": "04_PUZZLES/dragonwar1/075/assets/prop_barrel.png",
