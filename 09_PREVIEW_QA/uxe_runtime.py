@@ -30,7 +30,8 @@ with sync_playwright() as p:
     r['wrapper_unapproved'] = pg.evaluate("async()=>{const m=await import('./experience/experience.mjs');const x=await m.loadExperience();return x.history.length}")
     # 1b. Real wrapper path: same app, runtime.json answered (test-only route) with pz_lights bound to CURRENT repo
     #     sounds; real moves through the engine's own controls → accepted (legacy driver: state changed) → one cue each.
-    p2 = ctx.new_page(); p2.on('pageerror', lambda e: errs.append('wrapper:' + str(e)[:200]))
+    ctx2 = b.new_context(viewport={'width': 430, 'height': 932}, has_touch=True)  # fresh context: first load is not yet SW-controlled, so the route sees runtime.json
+    p2 = ctx2.new_page(); p2.on('pageerror', lambda e: errs.append('wrapper:' + str(e)[:200]))
     fixture = {'enabled': True, 'games': [{'game': 'pz_lights', 'kind': 'puzzle', 'policy': 'play', 'cues': {'engage': {'wav': {'path': '04_PUZZLES/dragonwar1/004/assets/tap.wav'}}, 'finish': {'wav': {'path': '04_PUZZLES/dragonwar1/004/assets/success.wav'}}}}]}
     p2.route('**/experience/runtime.json', lambda route: route.fulfill(status=200, content_type='application/json', body=json.dumps(fixture)))
     p2.goto(base + '03_APPLICATION/index.html#puzzle/pz_lights'); p2.wait_for_timeout(1800)
@@ -39,7 +40,7 @@ with sync_playwright() as p:
     p2.evaluate("()=>{const r=document.querySelector('.puzzle-runtime')?.shadowRoot;const l=r?[...r.querySelectorAll('.lamp,button.cell,[data-cell]')]:[];l.slice(0,3).forEach((x,i)=>setTimeout(()=>x.click(),i*200))}")
     p2.wait_for_timeout(1200)
     r['wrapper'] = p2.evaluate("async()=>{const m=await import('./experience/experience.mjs');const x=await m.loadExperience();return x.history.filter(h=>h.game==='pz_lights').map(h=>({type:h.type??null,cue:h.cue??null,played:h.played,reason:h.reason??null,route:h.route??null}))}")
-    p2.close()
+    ctx2.close()
     r['experience_requests'] = sorted({u.replace(base, '') for u in reqs if '/experience/' in u and not u.endswith('.mjs')})
     r['uxe_props_on_host'] = pg.evaluate("()=>{const h=document.querySelector('.puzzle-runtime');return h?[...h.style].filter(k=>k.startsWith('--uxe-')):null}")
     # 2+3: overlay with current assets
