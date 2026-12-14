@@ -4,7 +4,8 @@
 ## نقاط Git (q3ssem/Dabt)
 - الفرع: `omega/r02-sacred-reconstruction-141220260030` — محفوظ: fbb9180 (الواجهة) و716c983 (السفينة).
 - سلسلة هذه الجلسة: b08d01f → 0aa9f82 → 0581144 → 42cacab → ccb4f0e → f8959a3 → d6ede49 → 9739d23 → 266e87a → e97b3a2 → (commit التسليم).
-- نقطة الاستعادة ورابط المعاينة ونتيجة CI: انظر `OMEGA_R02_CONTINUATION55_REPORT.md` (تُملأ بعد اكتمال CI).
+- CI أخضر (build + chromium + webkit): 266e87a، run 49209941599. نقطة الاستعادة: `restore/omega-r02-ci-green-141220260737`.
+- المعاينة المحمية (266e87a): https://mindlab-vi-owner-preview-n3je1930v-q3ssem-3208.vercel.app — فرع `deploy/mindlab-vi-omega-r02-141220260711`، 10/10 بلا دخول → 302.
 
 ## قرار المالك الجديد (14-12 06:56) — الدمج الفني
 - ممنوع: Board شفافة فوق Background، أو مشهد كورق حائط خلف اللعبة.
