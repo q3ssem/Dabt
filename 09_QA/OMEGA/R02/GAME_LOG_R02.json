@@ -146,6 +146,35 @@
    "package": "003",
    "gemini_cleanup": "runtime_webp/ (31 files of THE_PRISM_SANCTUARY_GEMINI_ART package: crystals, receivers, sources, mirrors, fx, bg, 4 portraits) shipped but never referenced (no static or dynamic path in 003 or the app) → removed from the runtime package",
    "status": "GEMINI CLEANUP done · art activation of the R01 laser set = next batch"
+  },
+  "pz_pboss1": {
+   "title": "حارس البوابة",
+   "package": "034",
+   "source": "CENTRAL R02 34_pz_pboss1 (restored original resolution)",
+   "install_new": {
+    "guardian": "R02 guardian.png 172×330 replaces the 156×300 downscale (same art, same aspect, contain)",
+    "door_5": "runtime already byte-identical to R02"
+   },
+   "validate": "in-app load, 0 broken images",
+   "status": "R02 correction applied"
+  },
+  "pz_xloot": {
+   "title": "قسمة الغنيمة",
+   "package": "071",
+   "central_r02": "captain_portrait / sailor_portrait: runtime already byte-identical to CENTRAL R02 → kept (no replacement for a version number)",
+   "status": "R02 verified identical"
+  },
+  "pz_ytide": {
+   "title": "المدّ",
+   "package": "077",
+   "central_r02": "explorer_top: runtime already byte-identical to CENTRAL R02 → kept",
+   "status": "R02 verified identical"
+  },
+  "pz_pipe": {
+   "title": "الأنابيب",
+   "package": "042",
+   "finding": "runtime draws each piece from 6 layers (body, channel, mask, glass, lighting, water) for the engine-confirmed water fill; FIRST40 R01 delivers one polished body per type (L03_*). Swapping only the body would mix two drawings; replacing the layer stack drops the water reveal.",
+   "status": "ART DECISION: approve L03_* as body + keep the water/glass layers, or deliver matching layers"
   }
  }
 }
