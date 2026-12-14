@@ -35,7 +35,7 @@
     "prop_lever_red.png",
     "hull_cutaway_frame.png — unreferenced, origin unverified; not deleted (no Gemini proof)"
    ],
-   "fusion": "scene hull + translucent cells with bronze hairlines + state assets + water/crest; page scene keeps mast and rail above the board",
+   "fusion": "R02-b: single BG77 ship scene anchored to the grid (60,247,310,434): grid 310 px at 430 (cells 62), the hull, portholes, mast and rails around it are the same painting; no second crop, no veil; very light cell hairlines",
    "motion": "lever turns about its pivot 230 ms and both doors open together, only on the engine-confirmed s.gate transition; water rise kept (engine-confirmed rows only); reduced motion → final state, no animation",
    "validate": {
     "solve": "BFS solution 18 moves played in-app → won, victory 1, 0 page errors",
@@ -157,7 +157,8 @@
     "receivers": "target_gold / target_blue + R01 glint when ev.receiver lights"
    },
    "not_bound": "gold/blue mismatch, refraction and success art: no engine signal for a wrong-colour hit in this view → ART/ENGINE DECISION",
-   "validate": "audit_g4_interact: stage solved in 11 taps, 17 mirror hits, completion persists after reload; audit geometry emitterOverConditions 0, mirror touch 55 px; 0 page errors"
+   "validate": "audit_g4_interact: stage solved in 11 taps, 17 mirror hits, completion persists after reload; audit geometry emitterOverConditions 0, mirror touch 55 px; 0 page errors",
+   "fusion": "scene marble is the play surface: paper-wash square removed, runtime veil removed, grid as faint bronze inlay (opacity .2), pieces sit on the marble; status plate light paper"
   },
   "pz_pboss1": {
    "title": "حارس البوابة",
@@ -188,5 +189,6 @@
    "finding": "runtime draws each piece from 6 layers (body, channel, mask, glass, lighting, water) for the engine-confirmed water fill; FIRST40 R01 delivers one polished body per type (L03_*). Swapping only the body would mix two drawings; replacing the layer stack drops the water reveal.",
    "status": "ART DECISION: approve L03_* as body + keep the water/glass layers, or deliver matching layers"
   }
- }
+ },
+ "fusion_rule": "Owner rule 14-12-2026 06:56: one scene with the play surface inside it; no translucent board over a wallpaper copy. Adapter 03_APPLICATION/ui/omega-scene-anchor.js places the screen's single scene so its play area lands on the live grid (data-scene-anchor in the 430×932 frame); the runtime veil is removed for fused games; text keeps a paper halo for legibility."
 }

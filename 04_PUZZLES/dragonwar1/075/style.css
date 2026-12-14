@@ -34,19 +34,18 @@ main{padding-top:17px}
 .board[data-puzzle=pz_yhold] .marker{font-size:14px;padding:2px;border-radius:4px}
 
 
-/* OMEGA R02 · FIRST40 CENTRAL R02 · pz_yhold — REMOVE OLD → INSTALL NEW → CREATIVE FUSION → MOTION.
+/* OMEGA R02 · FIRST40 · pz_yhold — REMOVE OLD → INSTALL NEW → CREATIVE FUSION → MOTION. Fusion R02-b: the grid carries
+   data-scene-anchor="60,247,310,434"; the screen's single BG77 ship scene is placed so its hold lands on the grid.
    Display adapter only: the engine, level, moves, flood rule and labels are untouched.
    Hull = the approved BG77 scene (L01_ship 852×1846, same frame as PROOF A 1290×2796). The board shows the
    scene window x 0–430 · y 200–720 (CSS of the 430×932 reference) and the 5×7 grid sits on the reference
    grid (60,247)→(370,681): paddings are the reference margins as fractions of the width, so the art never
    stretches (background 100% wide, auto height). */
 .board[data-puzzle=pz_yhold]{
- inline-size:min(100%,430px);block-size:auto!important;max-height:none!important;aspect-ratio:430/520;margin-inline:auto;
- padding:calc(100% * 47 / 430) calc(100% * 60 / 430) calc(100% * 39 / 430)!important;gap:0!important;
- grid-template-columns:repeat(5,1fr)!important;grid-template-rows:repeat(7,1fr)!important;
- background-color:transparent!important;background-image:var(--uxe-scene)!important;background-size:100% auto!important;
- background-position:50% 48.544%!important;background-repeat:no-repeat!important;border:0!important;box-shadow:none!important;border-radius:0!important}
-.board[data-puzzle=pz_yhold] .cell{background:#fff5df1f;border:0;border-radius:0;box-shadow:inset 0 0 0 1px #6a3f1a59,inset 0 0 0 2px #ffe9b81c;min-block-size:0}
+ inline-size:min(calc(100% - 8px),calc(min(430px,100vw) * 310 / 430));block-size:auto!important;max-height:none!important;aspect-ratio:310/434;margin-inline:auto;
+ padding:0!important;gap:0!important;grid-template-columns:repeat(5,1fr)!important;grid-template-rows:repeat(7,1fr)!important;
+ background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important}
+.board[data-puzzle=pz_yhold] .cell{background:#fff5df14;border:0;border-radius:0;box-shadow:inset 0 0 0 1px #6a3f1a59,inset 0 0 0 2px #ffe9b81c;min-block-size:0}
 .board[data-puzzle=pz_yhold] .cell img{inset:6%;inline-size:88%;block-size:88%;object-fit:contain}
 .board[data-puzzle=pz_yhold] .cell.flood{background:#4f9cae73}
 .board[data-puzzle=pz_yhold] .cell.flood::after{background-image:none;background-color:#7fc3cc2e}

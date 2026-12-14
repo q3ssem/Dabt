@@ -174,3 +174,11 @@ body.omega-lux .cr-victory button:active{transform:scale(.97)}
 @keyframes omega-result-in{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){body.omega-lux .cr-victory{animation:none}}
 html[data-motion=reduce] body.omega-lux .cr-victory{animation:none}
+/* ===== OMEGA R02 · CREATIVE FUSION (owner rule 14-12): one scene with the play surface inside it — no translucent board
+   floating over a wallpaper copy of the scene. Anchored games: the screen's scene is scaled/placed so its own play area
+   lands on the live grid (omega-scene-anchor.js); fused games: the runtime veil is removed so pieces sit on the scene. */
+.playing-puzzle #screen[data-cr-page=puzzle][data-scene-anchored]{background-image:linear-gradient(180deg,#f7f1e3 0,#f7f1e3 calc(var(--om-scene-top,0px) - 1px),#f7f1e300 calc(var(--om-scene-top,0px) + 56px)),var(--uxe-scene)!important;background-size:100% 100%,var(--om-scene-size)!important;background-position:0 0,var(--om-scene-pos)!important;background-repeat:no-repeat!important}
+#screen[data-cr-page=puzzle][data-scene-anchored] .puzzle-runtime,#screen[data-cr-page=puzzle][data-uxe=pz_laser] .puzzle-runtime{background:transparent!important}
+.playing-puzzle #screen[data-cr-page=puzzle][data-uxe=pz_laser]{background-image:var(--uxe-scene)!important}
+html[data-contrast=high] #screen[data-cr-page=puzzle] .puzzle-runtime{background:#FAF7F0!important}
+#screen[data-cr-page=puzzle][data-scene-anchored] .puzzle-runtime,#screen[data-cr-page=puzzle][data-uxe=pz_laser] .puzzle-runtime{text-shadow:0 0 3px #fff9ee,0 0 9px #fff9eee6,0 0 16px #fff9ee99}

@@ -86,7 +86,7 @@ function mount(L,E,dispatch){
   document.querySelector('.leader').src=assetBase+'assets/'+level.leader+'_welcome.png';
   document.querySelector('.rules').textContent=level.rules;
   document.querySelector('.legend').textContent=level.legend;
-  main.dataset.puzzle=level.id;
+  main.dataset.puzzle=level.id;if(level.id==='pz_yhold')main.dataset.sceneAnchor='60,247,310,434';
   const display=mount(level,model.rules,index=>send({type:'source',index}));
   for(const type of ['hint','reset'])scope.listen(document.getElementById(type),'click',()=>send({type}));
   return {
