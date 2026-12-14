@@ -1,0 +1,25 @@
+{
+ "note": "OMEGA R02: G5-era candidate assets superseded by owner-approved FIRST40 art (REMOVE OLD \u2192 INSTALL NEW). QA maps each G5 expectation to its successor and still requires it to be requested by gameplay.",
+ "superseded": {
+  "04_PUZZLES/dragonwar1/012/assets/g5/fresnel_crystal_lens.webp": "04_PUZZLES/dragonwar1/012/assets/omega/rim.webp",
+  "04_PUZZLES/dragonwar1/012/assets/g5/aperture_shutter_open.webp": "04_PUZZLES/dragonwar1/012/assets/omega/lit.webp",
+  "04_PUZZLES/dragonwar1/012/assets/g5/aperture_shutter_closed.webp": "04_PUZZLES/dragonwar1/012/assets/omega/dark.webp",
+  "04_PUZZLES/dragonwar1/012/assets/g5/watercolor_light_beam.webp": "04_PUZZLES/dragonwar1/012/assets/omega/beam.webp",
+  "04_PUZZLES/dragonwar1/035/assets/g5/chime_bell_glow.webp": "04_PUZZLES/dragonwar1/035/assets/omega/bell.webp",
+  "04_PUZZLES/dragonwar1/048/assets/g5/explorer_token.webp": "04_PUZZLES/dragonwar1/048/assets/omega/traveler.webp",
+  "04_PUZZLES/dragonwar1/048/assets/g5/treasure_chest_goal.webp": "04_PUZZLES/dragonwar1/048/assets/omega/chest.webp",
+  "04_PUZZLES/dragonwar1/048/assets/g5/compass_joint_ring.webp": "04_PUZZLES/dragonwar1/048/assets/omega/compass.webp",
+  "04_PUZZLES/dragonwar1/074/assets/g5/temple_archway_frame.webp": "04_PUZZLES/dragonwar1/074/assets/omega/door.webp",
+  "04_PUZZLES/dragonwar1/074/assets/g5/ring_outer_stone.webp": "04_PUZZLES/dragonwar1/074/assets/omega/L03_outer.webp",
+  "04_PUZZLES/dragonwar1/074/assets/g5/ring_middle_bronze.webp": "04_PUZZLES/dragonwar1/074/assets/omega/L03_middle.webp",
+  "04_PUZZLES/dragonwar1/074/assets/g5/ring_inner_turquoise.webp": "04_PUZZLES/dragonwar1/074/assets/omega/L03_inner.webp",
+  "04_PUZZLES/dragonwar1/074/assets/g5/temple_control_lever.webp": "04_PUZZLES/dragonwar1/074/assets/omega/raised.webp",
+  "04_PUZZLES/dragonwar1/074/assets/g5/alignment_keystone_seal.webp": "04_PUZZLES/dragonwar1/074/assets/omega/seal.webp",
+  "04_PUZZLES/dragonwar1/075/assets/g5/ship_hull_cutaway_hd.webp": "04_PUZZLES/dragonwar1/075/assets/experience/art/L01_ship.webp",
+  "04_PUZZLES/dragonwar1/075/assets/g5/cargo_barrel_crate.webp": "04_PUZZLES/dragonwar1/075/assets/omega/cargo.webp",
+  "04_PUZZLES/dragonwar1/075/assets/g5/bulkhead_door_closed.webp": "04_PUZZLES/dragonwar1/075/assets/omega/closed.webp",
+  "04_PUZZLES/dragonwar1/075/assets/g5/brass_cabin_key.webp": "04_PUZZLES/dragonwar1/075/assets/omega/key.webp",
+  "04_PUZZLES/dragonwar1/075/assets/g5/bilge_gate_lever.webp": "04_PUZZLES/dragonwar1/075/assets/omega/lever_off.webp",
+  "04_PUZZLES/dragonwar1/075/assets/g5/rising_water_wave_layer.webp": "04_PUZZLES/dragonwar1/075/assets/omega/wave.webp"
+ }
+}

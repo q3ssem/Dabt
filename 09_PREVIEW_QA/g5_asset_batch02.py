@@ -111,7 +111,9 @@ def main():
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
     manifest = json.loads((args.after / "09_QA/G5/G5_ASSET_INTEGRATION_BATCH02.json").read_text())
-    assets = {key: {entry["path"] for entry in manifest["integrated"] if entry["id"] == key} for key in [*TARGETS, "NG21"]}
+    sup_file = args.after / "09_QA/OMEGA/R02/SUPERSEDED_G5.json"   # OMEGA R02: approved successors of G5 candidates
+    sup = json.loads(sup_file.read_text())["superseded"] if sup_file.exists() else {}
+    assets = {key: {sup.get(entry["path"], entry["path"]) for entry in manifest["integrated"] if entry["id"] == key} for key in [*TARGETS, "NG21"]}
     urls = {name: serve(getattr(args, name).resolve()) for name in ("before", "after")}
     results = {}
     with sync_playwright() as p:
@@ -125,7 +127,7 @@ def main():
                 errors, missing, loaded = [], [], set()
                 page.on("pageerror", lambda error: errors.append(str(error)))
                 def response(res):
-                    if "/g5/" in res.url:
+                    if "/g5/" in res.url or "/omega/" in res.url or "/experience/art/" in res.url:
                         path = res.url.split("/", 3)[-1]
                         (missing.append if res.status >= 400 else loaded.add)(path)
                 page.on("response", response)
