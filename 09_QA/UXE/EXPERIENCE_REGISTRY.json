@@ -266,18 +266,18 @@
      },
      {
       "path": "04_PUZZLES/dragonwar1/053/assets/boat/boat_hull_back.webp",
-      "sha256": "aa1c24ab50eda1d2c3a2c87a87abc3ba4382f842da4dbf6ac45b6039f8b427ed",
-      "bytes": 71798
+      "sha256": "292581738c83a0e5a3ea1e72445d3e4f74884d04ab0e24898ab1ff1abedac672",
+      "bytes": 287548
      },
      {
       "path": "04_PUZZLES/dragonwar1/053/assets/boat/boat_hull_front_gunwale.webp",
-      "sha256": "b3af7c70600cb6d56b064e7a3b1709749a0ef777cb277ac38bc88d96d9280d1b",
-      "bytes": 33930
+      "sha256": "1c9a1d35d8a8ae0656db4913ba577157e36ead956836d2165d93e5c88a5c9c5c",
+      "bytes": 129708
      },
      {
       "path": "04_PUZZLES/dragonwar1/053/assets/boat/boat_oar.webp",
-      "sha256": "021f6b53637a32b95b8aee0996ca5037b0085af9889707e3a36511fe999e097d",
-      "bytes": 7908
+      "sha256": "c57d0d74d7a98302c8449ffdf97befb207fa40ef2f28c5058e9d5cd93fc0f3f0",
+      "bytes": 24450
      },
      {
       "path": "04_PUZZLES/dragonwar1/053/assets/characters/corn.webp",
@@ -286,33 +286,33 @@
      },
      {
       "path": "04_PUZZLES/dragonwar1/053/assets/characters/dog.webp",
-      "sha256": "a4a158f61acfe64c70c4db100261f18b0b3bd89650a3bd1ae7d0c399e4dd3e85",
-      "bytes": 38446
+      "sha256": "6f735f6ec04f4ecdf23cc5a287267dbc62c0f004700f46a929a063220644de4a",
+      "bytes": 96130
      },
      {
       "path": "04_PUZZLES/dragonwar1/053/assets/characters/fox.webp",
-      "sha256": "a3ab8625361aad58344aeeefe36a40ea717a97ca142ff773522e11c999650ab2",
-      "bytes": 12256
+      "sha256": "8f4ef293ab893c8a0bd0059f2f3aa90f7254806e7f06b054020333a238071fbc",
+      "bytes": 108166
      },
      {
       "path": "04_PUZZLES/dragonwar1/053/assets/characters/grass.webp",
-      "sha256": "a724942ebb97884165397b158e315a53a841030a02fe0e7b4e744b9eea9ce3b6",
-      "bytes": 76922
+      "sha256": "acd376ea9cf2a1674b93daa057e596aa922003f29cab6f9e28c6ed5ca8200f62",
+      "bytes": 107518
      },
      {
       "path": "04_PUZZLES/dragonwar1/053/assets/characters/hen.webp",
-      "sha256": "230b58c6b1d809b240ca03c5dced407c6b5b68617fc182c758cb41e1ead1753e",
-      "bytes": 15528
+      "sha256": "2d6219d21c6e6d68022d5d7f11a42b7d19505fbac18beca6cde6c27be42b346a",
+      "bytes": 93938
      },
      {
       "path": "04_PUZZLES/dragonwar1/053/assets/characters/sheep.webp",
-      "sha256": "d0f9946e1cc67c6af483e3434f0ab8b991bed932ae186a6c687493c495188e18",
-      "bytes": 36256
+      "sha256": "ff296e04814acddcb675afcfc8567af03e4b4c2f5d194403b2e98e2d3acda368",
+      "bytes": 93198
      },
      {
       "path": "04_PUZZLES/dragonwar1/053/assets/characters/wolf.webp",
-      "sha256": "06be851b456fa3e386356fe29a13c68daa13a6fc209f7ed560c2b5765300105d",
-      "bytes": 51550
+      "sha256": "d919ca964f97c7ec7851b7a295de152dae848476c5f5bf46368cad5d2edad0ee",
+      "bytes": 94504
      },
      {
       "path": "04_PUZZLES/dragonwar1/053/assets/corn.webp",

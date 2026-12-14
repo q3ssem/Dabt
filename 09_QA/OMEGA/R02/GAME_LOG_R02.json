@@ -188,6 +188,19 @@
    "package": "042",
    "finding": "runtime draws each piece from 6 layers (body, channel, mask, glass, lighting, water) for the engine-confirmed water fill; FIRST40 R01 delivers one polished body per type (L03_*). Swapping only the body would mix two drawings; replacing the layer stack drops the water reveal.",
    "status": "ART DECISION: approve L03_* as body + keep the water/glass layers, or deliver matching layers"
+  },
+  "pz_river": {
+   "title": "عبور النهر",
+   "package": "053",
+   "source": "FIRST40 R01 CLAUDE_07_P08 (POLISH of the same named layers)",
+   "install_new": {
+    "animals": "dog, fox, grass, hen, sheep, wolf — R01 polish replaces the same-name runtime files (tighter alpha, contain)",
+    "boat": "hull back, front gunwale, oar — R01 polish, identical geometry"
+   },
+   "kept": "corn (no R01 runtime; corn_candidate is a candidate), env/river_world_main is the play surface itself (the river map), Studio02 archive set not needed",
+   "fusion": "the river world is the board; no veil or separate panel",
+   "validate": "in-app load, 0 broken images, 0 page errors",
+   "status": "ART PASS (polish)"
   }
  },
  "fusion_rule": "Owner rule 14-12-2026 06:56: one scene with the play surface inside it; no translucent board over a wallpaper copy. Adapter 03_APPLICATION/ui/omega-scene-anchor.js places the screen's single scene so its play area lands on the live grid (data-scene-anchor in the 430×932 frame); the runtime veil is removed for fused games; text keeps a paper halo for legibility."
