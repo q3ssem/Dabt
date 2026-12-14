@@ -145,7 +145,19 @@
    "title": "الليزر والمرايا",
    "package": "003",
    "gemini_cleanup": "runtime_webp/ (31 files of THE_PRISM_SANCTUARY_GEMINI_ART package: crystals, receivers, sources, mirrors, fx, bg, 4 portraits) shipped but never referenced (no static or dynamic path in 003 or the app) → removed from the runtime package",
-   "status": "GEMINI CLEANUP done · art activation of the R01 laser set = next batch"
+   "status": "ART PASS (device review) · mismatch states pending",
+   "source": "FIRST40 R01 CLAUDE_10_P14_15 (18 runtime WebP, ART.csv)",
+   "remove_old": [
+    "assets/gem.png, new-mirror.png, emitter_nozzle.png (unverified classic set) — replaced, not referenced anymore"
+   ],
+   "install_new": {
+    "sources": "source_gold / source_blue rotated to the engine's direction about the centre",
+    "mirror": "mirror.webp: o=1 '\\' (0°), o=0 '/' (−90°), quarter turn 155 ms",
+    "crystals": "gold/blue dormant ↔ lit from ev.crystals; shared: dormant / gold only / blue only / dual from the engine's ray points (display-only point-on-polyline test)",
+    "receivers": "target_gold / target_blue + R01 glint when ev.receiver lights"
+   },
+   "not_bound": "gold/blue mismatch, refraction and success art: no engine signal for a wrong-colour hit in this view → ART/ENGINE DECISION",
+   "validate": "audit_g4_interact: stage solved in 11 taps, 17 mirror hits, completion persists after reload; audit geometry emitterOverConditions 0, mirror touch 55 px; 0 page errors"
   },
   "pz_pboss1": {
    "title": "حارس البوابة",
