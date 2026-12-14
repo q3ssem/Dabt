@@ -10526,6 +10526,41 @@
       "bytes": 360012
      },
      {
+      "path": "04_PUZZLES/dragonwar1/048/assets/omega/gold_corner.webp",
+      "sha256": "4be0836c401b589e1771db1dbf3227b45a488adddc64c991c8b848e4f8b8e749",
+      "bytes": 449216
+     },
+     {
+      "path": "04_PUZZLES/dragonwar1/048/assets/omega/gold_straight.webp",
+      "sha256": "1b50745e8a162b29e2b7fd818113f4e0e12498267195befe5b90ff3482fc67a5",
+      "bytes": 449232
+     },
+     {
+      "path": "04_PUZZLES/dragonwar1/048/assets/omega/gold_tee.webp",
+      "sha256": "a8e261af518af64d12a3984c1d249b47296eb071dda3a03531fbd6fd20721da5",
+      "bytes": 436654
+     },
+     {
+      "path": "04_PUZZLES/dragonwar1/048/assets/omega/rim.webp",
+      "sha256": "7685c1c8ac88f51d460fc7acc24b1ddfcafaa2e6127116bdd789c7df23e6ef7a",
+      "bytes": 147446
+     },
+     {
+      "path": "04_PUZZLES/dragonwar1/048/assets/omega/stone_corner.webp",
+      "sha256": "d3f3c4a43c869cea659e00a5bae6a889c2e10f9ebd474a97cb391dd7e31853c1",
+      "bytes": 394686
+     },
+     {
+      "path": "04_PUZZLES/dragonwar1/048/assets/omega/stone_straight.webp",
+      "sha256": "1a8f95ac9412e0f5b16e03e56aab02b4d80a6005efcea60775d53a6e3da543ee",
+      "bytes": 391404
+     },
+     {
+      "path": "04_PUZZLES/dragonwar1/048/assets/omega/stone_tee.webp",
+      "sha256": "d9a6d006c97f3c0250130e542f0f52510aa4dd01a1efcd26a2207cc25e0a1205",
+      "bytes": 387464
+     },
+     {
       "path": "04_PUZZLES/dragonwar1/048/assets/omega/traveler.webp",
       "sha256": "e80f403935f37771f4858236b110d080e2df9d2cd4d03cbedd3598c6f67322f7",
       "bytes": 146366

@@ -30,3 +30,12 @@ main#app #play{flex:none;justify-content:start}
 #play .cell.current{background:#bbd8bf}
 #play .board{gap:0}
 
+
+/* OMEGA R02 · FIRST40 · pz_pmaze — CREATIVE FUSION + INSTALL NEW (Studio02 archive rooms, verified pivots/ports):
+   stone rooms for fixed cells, gold rooms for the engine's rotating cells; straight N–S, corner N–E as painted; the tee is
+   painted W–N–E so it takes +90° to match the engine's N–E–S base. The 6×6 grid is anchored into the oasis scene at
+   (41,292) with 58 px rooms (430 reference) inside the Studio02 stone rim — one painting, no separate board panel. */
+#play .board{inline-size:calc(min(430px,100vw) * 348 / 430);margin-inline:auto;background:transparent!important;box-shadow:none!important;overflow:visible!important;border-radius:0!important}
+#play .board::before{content:'';position:absolute;inset:-7.76%;background:url(assets/omega/rim.webp) center/100% 100% no-repeat;z-index:-1;pointer-events:none}
+#play .room-art.omega-room{background-size:100% 100%!important;background-position:center!important;background-repeat:no-repeat!important;filter:none!important}
+#play .cell{background:transparent!important}

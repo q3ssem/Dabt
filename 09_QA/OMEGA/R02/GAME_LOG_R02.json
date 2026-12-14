@@ -52,17 +52,20 @@
    "remove_old": [
     "g5/explorer_token.webp (GEMINI)",
     "g5/compass_joint_ring.webp (GEMINI)",
-    "g5/treasure_chest_goal.webp (R01 content, renamed)"
+    "g5/treasure_chest_goal.webp (R01 content, renamed)",
+    "room-atlas-astra2.png no longer drawn for the three room types (kept only as fallback for an unexpected mask)"
    ],
    "install_new": {
     "traveler": "omega/traveler.webp (contain; token moves without rotation, engine positions)",
     "compass": "omega/compass.webp (counter emblem, contain)",
-    "chest": "omega/chest.webp"
+    "chest": "omega/chest.webp",
+    "rooms": "Studio02 archive rooms: stone (fixed) / gold (engine rotating) straight·corner·tee; tee painted W–N–E → +90° to the engine's N–E–S base (ports from GEOMETRY_AND_PIVOTS)",
+    "rim": "Studio02 L02_rim around the grid (400/348 of the grid)"
    },
-   "fusion": "BG77 scene + room tiles unchanged; new traveler/compass in the same contain boxes",
+   "fusion": "6×6 grid anchored into the L01 oasis scene at (41,292), 58 px rooms at 430, inside the stone rim — one painting as in PROOF A",
    "motion": "unchanged (room turns are the engine's)",
-   "validate": "BUILD + in-app load at 430×932, 0 broken images, 0 page errors; one real action through the engine where the game has a direct control",
-   "status": "ART PASS (owner device review pending)"
+   "validate": "in-app: a real move (cell 31) accepted by the engine, moves 20→19, 0 page errors",
+   "status": "ART PASS (device review)"
   },
   "pz_ydoor": {
    "title": "باب المعبد",
