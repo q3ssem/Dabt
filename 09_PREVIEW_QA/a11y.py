@@ -13,12 +13,14 @@ with sync_playwright() as p:
     page.on('pageerror', lambda e: errors.append(str(e)))
     shell = {}
     for route in ['home', 'library', 'settings', 'side', 'progress']:
-        page.goto(base + '03_APPLICATION/index.html#' + route); expect(page.locator('main h2')).to_be_visible(); page.wait_for_timeout(300)
+        page.goto(base + '03_APPLICATION/index.html#' + route); expect(page.locator('main :is(h1,h2)').first).to_be_visible()   # R02: Home's page heading is the h1 MINDLAB VI; page.wait_for_timeout(300)
         shell[route] = page.evaluate("async()=>{const m=await import('/02_CORE/a11y.js');return m.auditAccessibility(document.body).findings}")
     for name, url in [('brain-index', 'NEUROGENESIS/index.html'), ('seas-host', 'SEVEN_SEAS/07_LAB/seven-seas-host/index.html')]:
         page.goto(base + url); page.wait_for_timeout(500)
         shell[name] = page.evaluate("async()=>{const m=await import('/02_CORE/a11y.js');return m.auditAccessibility(document.body).findings}")
-    page.goto(base); ids = [h.split('#puzzle/')[-1] for h in page.locator('a.puzzle').evaluate_all('e=>e.map(x=>x.getAttribute("href"))')]
+    # R02: the root page now opens the app (#launch), so the puzzle list comes from the routes registry (77 public puzzles)
+    ids = [p['id'] for p in json.load(open('03_APPLICATION/content/routes.json', encoding='utf-8'))['puzzles'] if p['visibility'] == 'normal']
+    assert len(ids) == 77, len(ids)
     puzzles = {}
     for pid in ids:
         page.goto(base + '03_APPLICATION/index.html#puzzle/' + pid)
