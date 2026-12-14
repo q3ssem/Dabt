@@ -134,15 +134,16 @@
     "rocks/ice_rock_4–9 (GEMINI)"
    ],
    "install_new": {
-    "lakes": "omega/lake1–3.webp by theme",
+    "lakes": "REMOVED again under the fusion rule: the scene's frozen lake is the board (PROOF A); R01 ice tile per cell",
     "rocks": "omega/rock_4–9.webp (1–3 PRESERVE)",
     "fx": "slide / spray / home / reward",
     "keys": "R01 key_up/right/down/left on the R02 cross geometry (84 touch, 78 art, press 72 in 55 ms)",
     "penguin": "R02 master poses (same directions as before, verified side by side)"
    },
    "omitted": "decorative overlays (watercolor, cracks, snow rim) per RUNTIME OMIT; backdrop → BG77 scene",
-   "validate": "BUILD + in-app load at 430×932, 0 broken images, 0 page errors; one real action through the engine where the game has a direct control; 4 key presses → 3 slides (one blocked by a rock)",
-   "status": "ART PASS (device review)"
+   "validate": "BUILD + in-app load at 430×932, 0 broken images, 0 page errors; one real action through the engine where the game has a direct control; 4 key presses → 3 slides (one blocked by a rock); after fusion: 4 key presses → 3 slides, scene anchored",
+   "status": "ART PASS (device review)",
+   "fusion": "grid anchored at (30,264) 370 px in the scene; shell and lake card removed; R01 ice.webp on every cell; rocks / penguin / home on the tiles"
   },
   "pz_laser": {
    "title": "الليزر والمرايا",

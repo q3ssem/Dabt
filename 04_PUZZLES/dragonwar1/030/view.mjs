@@ -3,7 +3,7 @@ import {dirs} from './engine.mjs';
 const themes=['A01_crystal_lake','A02_ancient_glacier','A03_polar_sanctuary'];
 const rockNames=['ice_rock_1.png','ice_rock_2.png','ice_rock_3.png','omega/rock_4.webp','omega/rock_5.webp','omega/rock_6.webp','omega/rock_7.webp','omega/rock_8.webp','omega/rock_9.webp'];
 export const iceArt=[
- ...themes.map((theme,k)=>`omega/lake${k+1}.webp`),
+ 'omega/ice.webp',
  ...rockNames.map(file=>file.startsWith('omega/')?file:`rocks/${file}`),
  ...dirs.map(direction=>`characters/penguin_slide_${direction}.webp`),
  'characters/leader.png','characters/penguin_idle.png','characters/penguin_win.png',
@@ -24,6 +24,15 @@ const css=`:host{display:block;width:100%;max-width:430px;height:100%;min-height
 .controls button[data-direction]:active .keyart{transform:scale(.923)}
 .controls button[data-direction]:disabled .keyart{opacity:.45}
 @media (prefers-reduced-motion:reduce){.keyart{transition:none}}
+
+/* OMEGA R02 · CREATIVE FUSION (PROOF A, R03 stage 01): the frozen lake of the scene IS the board — no lake card, no shell panel.
+   The grid is anchored at (30,264) 370 px in the 430 frame; each cell is an R01 ice tile; rocks, penguin and the warm home stand on it. */
+section.shell{background:transparent!important}
+.head{background:transparent!important;box-shadow:none!important;border:0!important}
+.lake{inline-size:min(100%,calc(min(430px,100vw) * 370 / 430 / .94));margin-inline:auto;background:transparent!important;box-shadow:none!important;border:0!important;border-radius:0!important}
+.lake .grid{inset:3%!important}
+.cell{border:0!important;background:var(--ice-tile) center/92% 92% no-repeat}
+.stats,.feedback,.note{background:#f7fbf8b8!important}
 `;
 export function createView({target,send,get,asset}){
  const doc=target.ownerDocument,win=doc.defaultView,shadow=target.attachShadow({mode:'open'}),abort=new AbortController();let dead=false,stageId=null,grid,piece,trail,puff,ring,lake,activeAnimations=[],busy=false,origin=null,pointerId=null,generation=0;
@@ -37,7 +46,7 @@ export function createView({target,send,get,asset}){
  const controls=el('div','controls');const directions=['↑','→','↓','←'].map((label,i)=>{const b=button(label,()=>({type:'slide',i}));b.dataset.direction=i;b.setAttribute('aria-label',['أعلى','يمين','أسفل','يسار'][i]);b.textContent='';b.append(img('omega/key_'+['up','right','down','left'][i]+'.webp','keyart',''));controls.append(b);return b});root.append(controls);
  const actions=el('div','actions'),undo=button('تراجع',()=>({type:'undo'})),redo=button('إعادة',()=>({type:'redo'})),hint=button('تلميح',()=>({type:'hint'})),reset=button('ابدأ مجددًا',()=>({type:'reset'}));undo.dataset.action='undo';redo.dataset.action='redo';hint.dataset.action='hint';reset.dataset.action='reset';actions.append(undo,redo,hint,reset);root.append(actions);const status=el('div','feedback','اسحب فوق البحيرة أو استخدم الأسهم.');status.setAttribute('role','status');status.setAttribute('aria-live','polite');root.append(status,el('div','note','البيت ليس حاجزًا؛ لا يُحتسب الوصول إلا عند التوقف في خليته.'));
  function stop(){generation++;for(const a of activeAnimations)a.cancel();activeAnimations=[];busy=false;if(pointerId!==null&&lake?.hasPointerCapture?.(pointerId)){try{lake.releasePointerCapture(pointerId)}catch{}}origin=null;pointerId=null;if(trail)trail.style.opacity='0';if(puff)puff.style.opacity='0';}
- function mountBoard(s){stop();boardHost.replaceChildren();const st=s.stageMeta,d=st.definition,theme=themes[Math.min(themes.length-1,d.n-5)],base='lakes/'+theme+'/';root.style.backgroundImage='none';lake=el('div','lake');lake.tabIndex=0;lake.setAttribute('aria-label','بحيرة الجليد، اسحب أو استخدم الأسهم');lake.setAttribute('role','group');lake.append(img(`omega/lake${themes.indexOf(theme)+1}.webp`,'layer lakeart'));grid=el('div','grid');grid.style.setProperty('--n',d.n);for(let i=0;i<d.n*d.n;i++){const cell=el('div','cell');cell.dataset.cell=i;if(d.rocks.includes(i))cell.append(img((r=>r.startsWith('omega/')?r:'rocks/'+r)(rockNames[(i+st.displayOrder)%9]),'','صخرة'));if(i===d.goal){cell.classList.add('goal');cell.append(img('omega/home.webp','warm'),img('goal/igloo_glow.png','house','البيت'));}grid.append(cell)}trail=img('omega/slide.webp','trail');puff=img('omega/spray.webp','puff');piece=img('characters/penguin_idle.png','piece','البطريق');ring=img('omega/reward.webp','ring');grid.append(trail,puff,ring,piece);lake.append(grid);boardHost.append(lake);stageId=s.stageMeta.layoutId??s.stageId;
+ function mountBoard(s){stop();boardHost.replaceChildren();const st=s.stageMeta,d=st.definition,theme=themes[Math.min(themes.length-1,d.n-5)],base='lakes/'+theme+'/';root.style.backgroundImage='none';lake=el('div','lake');lake.style.setProperty('--ice-tile',`url("${asset('omega/ice.webp')}")`);lake.tabIndex=0;lake.setAttribute('aria-label','بحيرة الجليد، اسحب أو استخدم الأسهم');lake.setAttribute('role','group');lake.dataset.theme=String(themes.indexOf(theme)+1);grid=el('div','grid');grid.dataset.sceneAnchor='30,264,370,370';grid.style.setProperty('--n',d.n);for(let i=0;i<d.n*d.n;i++){const cell=el('div','cell');cell.dataset.cell=i;if(d.rocks.includes(i))cell.append(img((r=>r.startsWith('omega/')?r:'rocks/'+r)(rockNames[(i+st.displayOrder)%9]),'','صخرة'));if(i===d.goal){cell.classList.add('goal');cell.append(img('omega/home.webp','warm'),img('goal/igloo_glow.png','house','البيت'));}grid.append(cell)}trail=img('omega/slide.webp','trail');puff=img('omega/spray.webp','puff');piece=img('characters/penguin_idle.png','piece','البطريق');ring=img('omega/reward.webp','ring');grid.append(trail,puff,ring,piece);lake.append(grid);boardHost.append(lake);stageId=s.stageMeta.layoutId??s.stageId;
  // Per-stage listeners use delegated boardHost listeners below, not accumulating on old boards.
  }
  listen(boardHost,'pointerdown',e=>{if(dead||busy||!lake?.contains(e.target)||e.isPrimary===false||e.button!==0)return;origin=[e.clientX,e.clientY];pointerId=e.pointerId;try{lake.setPointerCapture(e.pointerId)}catch{}});listen(boardHost,'pointercancel',()=>{origin=null;pointerId=null});listen(boardHost,'lostpointercapture',()=>{origin=null;pointerId=null});listen(boardHost,'pointerup',e=>{if(!origin||e.pointerId!==pointerId)return;const [x,y]=origin;origin=null;pointerId=null;let dx=e.clientX-x,dy=e.clientY-y;if(Math.max(Math.abs(dx),Math.abs(dy))<18)return;send({type:'slide',i:Math.abs(dx)>Math.abs(dy)?dx>0?1:3:dy>0?2:0})});listen(boardHost,'keydown',e=>{const i=['ArrowUp','ArrowRight','ArrowDown','ArrowLeft'].indexOf(e.key);if(i>=0){e.preventDefault();if(!e.repeat)send({type:'slide',i})}});

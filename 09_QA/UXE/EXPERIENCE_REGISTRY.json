@@ -4390,6 +4390,11 @@
       "bytes": 212408
      },
      {
+      "path": "04_PUZZLES/dragonwar1/030/assets/omega/ice.webp",
+      "sha256": "5dfcfbae61e5f0a489e4b50997104ae3324efa70815111b0e9d385864e0ac26c",
+      "bytes": 174254
+     },
+     {
       "path": "04_PUZZLES/dragonwar1/030/assets/omega/key_down.webp",
       "sha256": "07c01a7a9997a67b9ed767923f6f39fb05b334f40d4d793e7483dfe4904f9564",
       "bytes": 370086
@@ -4408,21 +4413,6 @@
       "path": "04_PUZZLES/dragonwar1/030/assets/omega/key_up.webp",
       "sha256": "341520245d1e86509565ae1018eb21cf118d0ceb34c45952b53706d6c926a849",
       "bytes": 378820
-     },
-     {
-      "path": "04_PUZZLES/dragonwar1/030/assets/omega/lake1.webp",
-      "sha256": "b90c48254ab4d078cb93795a9d71e667d9863306ea59439ea911896e13c66877",
-      "bytes": 407050
-     },
-     {
-      "path": "04_PUZZLES/dragonwar1/030/assets/omega/lake2.webp",
-      "sha256": "eeac53fa3179eef2a28acd50db5f4892beaaa761bb1a7b170d06230cdab614db",
-      "bytes": 398378
-     },
-     {
-      "path": "04_PUZZLES/dragonwar1/030/assets/omega/lake3.webp",
-      "sha256": "e7298b9b939174306e5dff8ad9df0509278f486f41dbf405bb46f6578c17129c",
-      "bytes": 392526
      },
      {
       "path": "04_PUZZLES/dragonwar1/030/assets/omega/reward.webp",
