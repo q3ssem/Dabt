@@ -27,7 +27,7 @@ with sync_playwright() as p:
     pg.evaluate("()=>document.querySelectorAll('.g5-station-sprite').forEach(i=>i.loading='eager')"); pg.wait_for_timeout(1500)
     r['chapter_sprites'] = pg.evaluate("[...document.querySelectorAll('.station .g5-station-sprite')].filter(i=>i.complete&&i.naturalWidth>0).length")
     r['chapter_sprite_sea7_3'] = pg.evaluate("document.querySelectorAll('.station')[3]?.querySelector('img')?.src.split('/').pop()")
-    r['toggle_art'] = 'W10_CTRL_TOGGLE' in pg.evaluate(BG, ['.mast #sound', '::after'])
+    r['toggle_art'] = '/art/omega/nav/sound.webp' in pg.evaluate(BG, ['.mast #sound', '::after'])   # R02: UI R01 sound icon replaces the W10 toggle
     pg.goto(base + '03_APPLICATION/index.html#home'); pg.wait_for_timeout(1200)
     r['nav_world_ng'] = pg.evaluate("(()=>{const i=document.querySelector('.omega-portal[data-portal=mind] img');return !!i&&i.src.endsWith('/art/omega/nav/mind.webp')&&i.complete&&i.naturalWidth>0})()")   # R02: the brain world is the Home portal «ألعاب العقل»   # OMEGA: UI R01 nav (owner-approved UI); was W13_ICON_WORLD_NEUROGENESIS
     # W10 dialog: module-level behaviour on the real page
