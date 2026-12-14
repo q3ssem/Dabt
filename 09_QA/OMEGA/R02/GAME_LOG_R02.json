@@ -5,7 +5,7 @@
   "pz_yhold": {
    "title": "السفينة الغارقة",
    "package": "04_PUZZLES/dragonwar1/075",
-   "source": "FIRST40 CENTRAL R02 · CLAUDE_03_P03/03_pz_yhold (ART.csv SHA-256 7/7 match)",
+   "source": "FIRST40 R01 · CLAUDE_03_P03/03_pz_yhold (ART.csv SHA-256 7/7); no CENTRAL R02 delta for this game",
    "remove_old": [
     "g5/ship_hull_cutaway_hd.webp (GEMINI_PACKAGE; painted cabins and barrels under the grid read as false obstacles)",
     "g5/cargo_barrel_crate.webp (GEMINI)",
@@ -25,7 +25,8 @@
    "hull": "BG77 L01_ship scene is the hull (same frame as PROOF A); the board shows the scene window y 200–720 with the 5×7 grid on the reference grid (60,247)–(370,681); no stretch (100% width, auto height). Delivered R02 hull.webp (570×1544, aspect 0.37) cannot hold the 5×7 grid without distortion → not bound; ART DECISION recorded.",
    "kept_unverified": [
     "prop_exit_hatch.png (no runtime hatch delivered; MASTERS L03_hatch archive only)",
-    "prop_explorer.png (traveler archive only; no current source clearance)"
+    "prop_explorer.png (traveler archive only; no current source clearance)",
+    "Archive search (STUDIO02_SEVEN_*, CENTRAL R02): no runtime hatch/traveler for 03_pz_yhold → ART REQUEST: approved runtime WebP for L03_hatch (exit) and the traveler at 1/5 cell (62 CSS px at 430)"
    ],
    "unused_kept": [
     "prop_barrel.png",
@@ -43,6 +44,108 @@
     "units": "UXE 29 PASS · G1 25 PASS · generation fresh · registry fresh"
    },
    "status": "ART PASS (pending owner device review) · hull study → ART DECISION"
+  },
+  "pz_pmaze": {
+   "title": "المتاهة الدوّارة",
+   "package": "048",
+   "source": "FIRST40 R01 CLAUDE_02_P02 (ART.csv verified)",
+   "remove_old": [
+    "g5/explorer_token.webp (GEMINI)",
+    "g5/compass_joint_ring.webp (GEMINI)",
+    "g5/treasure_chest_goal.webp (R01 content, renamed)"
+   ],
+   "install_new": {
+    "traveler": "omega/traveler.webp (contain; token moves without rotation, engine positions)",
+    "compass": "omega/compass.webp (counter emblem, contain)",
+    "chest": "omega/chest.webp"
+   },
+   "fusion": "BG77 scene + room tiles unchanged; new traveler/compass in the same contain boxes",
+   "motion": "unchanged (room turns are the engine's)",
+   "validate": "BUILD + in-app load at 430×932, 0 broken images, 0 page errors; one real action through the engine where the game has a direct control",
+   "status": "ART PASS (owner device review pending)"
+  },
+  "pz_ydoor": {
+   "title": "باب المعبد",
+   "package": "074",
+   "source": "FIRST40 R01 CLAUDE_05_P05 (rings L03_* calibrated, seal, door, lever raised/lowered/base)",
+   "remove_old": [
+    "g5/alignment_keystone_seal.webp",
+    "g5/temple_archway_frame.webp",
+    "g5/temple_control_lever.webp (GEMINI)",
+    "g5/ring_*.webp (R01 content, renamed to omega/L03_*)"
+   ],
+   "install_new": {
+    "rings": "omega/L03_outer|middle|inner.webp",
+    "seal": "omega/seal.webp",
+    "door": "omega/door.webp",
+    "lever": "base + raised (rest) ↔ lowered for one pull (90 ms response, 420 ms total; pivots from BASE_GEOMETRY)"
+   },
+   "not_bound": "CENTRAL R02 P05_SPLIT (frame + two leaves opening study): marked study, needs carving match → ART DECISION",
+   "motion": "lever swap on the player's pull only; ring rotation stays the engine's",
+   "validate": "BUILD + in-app load at 430×932, 0 broken images, 0 page errors; one real action through the engine where the game has a direct control; pull → السحبات 0→1, lowered shown then raised",
+   "status": "ART PASS (device review) · split-door opening = ART DECISION"
+  },
+  "pz_alight": {
+   "title": "المنارة الأخيرة",
+   "package": "012",
+   "source": "Studio02 archive (rim, mount, fixed lock) + FIRST40 R01 polish (glass, dark, lit, beam)",
+   "remove_old": [
+    "g5/fresnel_crystal_lens.webp",
+    "g5/aperture_shutter_closed.webp",
+    "g5/aperture_shutter_open.webp",
+    "g5/watercolor_light_beam.webp (all GEMINI)"
+   ],
+   "install_new": {
+    "dial": "rim 100 % + mount 62 % + glass 39 % (GEOMETRY 368/228/144 around 215,442)",
+    "apertures": "dark ↔ lit bound to engine bits (data-on)",
+    "fixed": "Studio02 L04_fixed lock replaces the ▣ glyph",
+    "beam": "R01 beam, pivot (0.55,1) on each lit ray, from the glass edge to the aperture, no stretch"
+   },
+   "not_bound": "L04_shutter (iris) — no engine state maps to it",
+   "motion": "existing ray reveal (275/165 ms, reduced motion = none) now draws the R01 beam",
+   "validate": "BUILD + in-app load at 430×932, 0 broken images, 0 page errors; one real action through the engine where the game has a direct control",
+   "status": "ART PASS (device review)"
+  },
+  "pz_pclock": {
+   "title": "برج الساعات",
+   "package": "035",
+   "source": "FIRST40 R01 CLAUDE_04_P04",
+   "remove_old": [
+    "g5/chime_bell_glow.webp (GEMINI)"
+   ],
+   "install_new": {
+    "bell": "omega/bell.webp",
+    "vibration": "omega/vibration.webp only while the bell is pressed; hidden under reduced motion"
+   },
+   "not_bound": "Studio02 tower/dials/hands set exists in the archive; current clock art is not Gemini → kept",
+   "validate": "BUILD + in-app load at 430×932, 0 broken images, 0 page errors; one real action through the engine where the game has a direct control",
+   "status": "ART PASS (Gemini replaced)"
+  },
+  "pz_ice": {
+   "title": "الجليد المنزلق",
+   "package": "030",
+   "source": "FIRST40 R01 CLAUDE_16/17_P24 + CENTRAL R02 (penguin poses from master 24, CONTROL_GEOMETRY)",
+   "remove_old": [
+    "fx/fx_ice_glide_trail|igloo_warm_glow|snow_puff_stop|victory_frost_ring.webp",
+    "lakes/A01–A03/* (surface, watercolor, cracks, rim, backdrop ×3)",
+    "rocks/ice_rock_4–9 (GEMINI)"
+   ],
+   "install_new": {
+    "lakes": "omega/lake1–3.webp by theme",
+    "rocks": "omega/rock_4–9.webp (1–3 PRESERVE)",
+    "fx": "slide / spray / home / reward",
+    "keys": "R01 key_up/right/down/left on the R02 cross geometry (84 touch, 78 art, press 72 in 55 ms)",
+    "penguin": "R02 master poses (same directions as before, verified side by side)"
+   },
+   "omitted": "decorative overlays (watercolor, cracks, snow rim) per RUNTIME OMIT; backdrop → BG77 scene",
+   "validate": "BUILD + in-app load at 430×932, 0 broken images, 0 page errors; one real action through the engine where the game has a direct control; 4 key presses → 3 slides (one blocked by a rock)",
+   "status": "ART PASS (device review)"
+  },
+  "pz_laser": {
+   "title": "الليزر والمرايا",
+   "package": "003",
+   "gemini_cleanup": "runtime_webp/ (31 files of THE_PRISM_SANCTUARY_GEMINI_ART package: crystals, receivers, sources, mirrors, fx, bg, 4 portraits) shipped but never referenced (no static or dynamic path in 003 or the app) → removed from the runtime package",
+   "status": "GEMINI CLEANUP done · art activation of the R01 laser set = next batch"
   }
  }
 }

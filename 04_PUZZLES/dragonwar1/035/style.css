@@ -39,3 +39,12 @@ main{height:874px;padding:16px 14px;gap:6px}
 #board .gears img{filter:drop-shadow(0 3px 2px #42291b61)}
 #board .coupling path{filter:drop-shadow(0 1px 1px #fff8cd)}
 
+
+/* OMEGA R02 · FIRST40 · pz_pclock — Gemini chime bell replaced by the R01 bell; the R01 vibration rings out only while the
+   player presses the bell (the check itself stays the engine's). Reduced motion: no vibration layer. */
+#bell{position:relative}
+#bell img{object-fit:contain}
+#bell::after{content:'';position:absolute;inset:-6px;background:url(assets/omega/vibration.webp) center/contain no-repeat;opacity:0;pointer-events:none;transition:opacity 120ms}
+#bell:active:not(:disabled)::after{opacity:.9}
+@media (prefers-reduced-motion:reduce){#bell::after{display:none}}
+html[data-motion=reduce] #bell::after{display:none}

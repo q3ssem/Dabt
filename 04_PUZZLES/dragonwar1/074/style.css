@@ -15,9 +15,9 @@ html,body{background:#f5f1e7;color:#382c25}h1{color:#174d49;font-size:24px}butto
   background: var(--ring-art) center / contain no-repeat;
   pointer-events: none;
 }
-#ring0 { --ring-inset: 0%; --ring-art: url('assets/g5/ring_outer_stone.webp'); }
-#ring1 { --ring-inset: 13%; --ring-art: url('assets/g5/ring_middle_bronze.webp'); }
-#ring2 { --ring-inset: 27%; --ring-art: url('assets/g5/ring_inner_turquoise.webp'); }
+#ring0 { --ring-inset: 0%; --ring-art: url('assets/omega/L03_outer.webp'); }
+#ring1 { --ring-inset: 13%; --ring-art: url('assets/omega/L03_middle.webp'); }
+#ring2 { --ring-inset: 27%; --ring-art: url('assets/omega/L03_inner.webp'); }
 .door .lever { --runtime-touch: 48px; }
 
 #game{height:878px;min-height:0;padding:14px 16px 12px;overflow:auto;gap:6px}
@@ -41,3 +41,15 @@ html,body{background:#f5f1e7;color:#382c25}h1{color:#174d49;font-size:24px}butto
 #game .lever{background:linear-gradient(#f7ecd2,#d6bb90);border-color:#93714b;box-shadow:inset 0 1px #fff9e2}
 #game .lever img{filter:drop-shadow(1px 3px 2px #4c301d68)}
 
+
+/* OMEGA R02 · FIRST40 · pz_ydoor — lever = base + raised (rest) ↔ lowered (shown for one pull, 90 ms response + 260 ring turn + 70 settle).
+   Pivots from BASE_GEOMETRY (raised 0.51/0.55, lowered 0.49/0.46, base centre); the pull is the player's action, the rings follow the engine. */
+#game .lever .lever-stack{position:relative;display:block;inline-size:64px;block-size:64px;margin-inline:auto;pointer-events:none}
+#game .lever .lever-stack img{position:absolute;inset:0;inline-size:100%!important;block-size:100%!important;object-fit:contain;transform:none!important;filter:drop-shadow(1px 3px 2px #4c301d55)}
+#game .lever .lever-stack .lv-raised{transform:translateY(-4%)!important}
+#game .lever .lever-stack .lv-lowered{opacity:0;transform:translateY(4%)!important}
+#game .lever.pulled .lv-raised{opacity:0;transition:opacity 90ms}
+#game .lever.pulled .lv-lowered{opacity:1;transition:opacity 90ms}
+#game .lever .lv-raised,#game .lever .lv-lowered{transition:opacity 160ms 70ms}
+@media (prefers-reduced-motion:reduce){#game .lever .lever-stack img{transition:none!important}}
+.door .faceart{object-fit:contain}

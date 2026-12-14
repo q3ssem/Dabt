@@ -19,7 +19,7 @@ main#app #play{flex:none;justify-content:start}
 #play .cell.current .room-art{overflow:hidden}
 #play .cell.current .traveler{filter:drop-shadow(0 2px 1px #412e1c88)}
 #play .counter{min-height:54px;display:flex;gap:9px;align-items:center;justify-content:center;font:700 16px Tajawal,sans-serif;color:#194b48}
-#play .counter::before{content:'';width:50px;height:50px;transform:rotate(var(--turn));background:url(assets/g5/compass_joint_ring.webp) center/contain no-repeat}
+#play .counter::before{content:'';width:50px;height:50px;transform:rotate(var(--turn));background:url(assets/omega/compass.webp) center/contain no-repeat}
 #app .expert-choices{min-height:48px}
 
 /* G5 R04 */
