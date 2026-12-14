@@ -21,14 +21,15 @@ with sync_playwright() as p:
     b = getattr(p, engine).launch()
     ctx = b.new_context(viewport={'width': 430, 'height': 932}, has_touch=True); pg = ctx.new_page()
     pg.on('pageerror', lambda e: errs.append(str(e)[:200]))
-    pg.goto(base + '03_APPLICATION/index.html#side'); pg.wait_for_timeout(900); r['atlas'] = 'W08_BG_WORLD_ATLAS' in pg.evaluate(BG, ['body', '::before'])
-    pg.goto(base + '03_APPLICATION/index.html#progress'); pg.wait_for_timeout(900); r['hall'] = 'W09_BG_HALL_OF_MASTERY' in pg.evaluate(BG, ['body', '::before'])
+    pg.goto(base + '03_APPLICATION/index.html#side'); pg.wait_for_timeout(900); r['atlas'] = 'paper.webp' in pg.evaluate(BG, ['body', '::before']) and pg.evaluate("document.querySelectorAll('.station,.cr-card,.card,section').length>0")   # R02 paper material
+    pg.goto(base + '03_APPLICATION/index.html#progress'); pg.wait_for_timeout(900); r['hall'] = 'paper.webp' in pg.evaluate(BG, ['body', '::before'])   # R02 paper material
     pg.goto(base + '03_APPLICATION/index.html#chapter/seven_seas'); pg.wait_for_timeout(1500)
     pg.evaluate("()=>document.querySelectorAll('.g5-station-sprite').forEach(i=>i.loading='eager')"); pg.wait_for_timeout(1500)
     r['chapter_sprites'] = pg.evaluate("[...document.querySelectorAll('.station .g5-station-sprite')].filter(i=>i.complete&&i.naturalWidth>0).length")
     r['chapter_sprite_sea7_3'] = pg.evaluate("document.querySelectorAll('.station')[3]?.querySelector('img')?.src.split('/').pop()")
     r['toggle_art'] = 'W10_CTRL_TOGGLE' in pg.evaluate(BG, ['.mast #sound', '::after'])
-    r['nav_world_ng'] = '/art/omega/nav/mind.webp' in pg.evaluate(BG, ['nav button[data-page=brain]', '::before'])   # OMEGA: UI R01 nav (owner-approved UI); was W13_ICON_WORLD_NEUROGENESIS
+    pg.goto(base + '03_APPLICATION/index.html#home'); pg.wait_for_timeout(1200)
+    r['nav_world_ng'] = pg.evaluate("(()=>{const i=document.querySelector('.omega-portal[data-portal=mind] img');return !!i&&i.src.endsWith('/art/omega/nav/mind.webp')&&i.complete&&i.naturalWidth>0})()")   # R02: the brain world is the Home portal «ألعاب العقل»   # OMEGA: UI R01 nav (owner-approved UI); was W13_ICON_WORLD_NEUROGENESIS
     # W10 dialog: module-level behaviour on the real page
     pg.goto(base + '03_APPLICATION/index.html#settings'); pg.wait_for_timeout(1200)
     d = pg.evaluate("""async()=>{const {confirmAction}=await import('./ui/g5-dialog.js');const btn=document.createElement('button');btn.textContent='x';document.body.append(btn);btn.focus();

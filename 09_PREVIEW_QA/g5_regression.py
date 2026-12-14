@@ -29,33 +29,43 @@ with sync_playwright() as p:
     # ---- home + variants (DPR 3) ----
     c = ctx(); pg = c.new_page(); errs = []; pg.on('pageerror', lambda e: errs.append(str(e)[:160]))
     REQ.clear(); pg.goto(APP + '#home'); pg.wait_for_timeout(2500)
-    H1 = pg.evaluate("""()=>{const i=document.querySelector('.g5-hero-symbol');const pills=[...document.querySelectorAll('.g5-pill')];
+    # OMEGA R02 (owner design lock, layout B / A_Royal_Home): Home = A ROYAL + resume plaque + two portals; the five
+    # world cards live on the «عوالم الألغاز» hub (#campaign); the integrated strip holds four tabs.
+    H1 = pg.evaluate("""()=>{const i=document.querySelector('.g5-hero-symbol');const r=b=>[b.textContent.trim(),Math.round(b.getBoundingClientRect().height),Math.round(b.getBoundingClientRect().width)];
       return {loaded:!!i&&i.complete&&i.naturalWidth>0,src:i?.currentSrc.split('/').pop(),cssW:Math.round(i?.getBoundingClientRect().width||0),
-       pills:pills.map(b=>[b.textContent,Math.round(b.getBoundingClientRect().height),Math.round(b.getBoundingClientRect().width)]),
-       worlds:[...document.querySelectorAll('.g5-world')].map(w=>[w.dataset.world,w.querySelector('[data-world-detail]').textContent,Math.round(w.getBoundingClientRect().height),w.querySelector('.g5-world-illus').naturalWidth>0||w.querySelector('.g5-world-illus').loading==='lazy']),
+       pills:[...document.querySelectorAll('.omega-home .g5-pill,.omega-portal')].map(r),
+       nav:[...document.querySelectorAll('nav[aria-label="التنقل الرئيسي"]>button')].map(b=>[b.dataset.page,...r(b)]),
+       homeScroll:document.scrollingElement.scrollHeight-innerHeight,
        bodyArt:getComputedStyle(document.body,'::before').backgroundImage.split('/').pop().slice(0,40)}}""")
+    H1['heroRequestsDpr3'] = heroes()
+    pg.locator('.omega-portal', has_text='عوالم الألغاز').tap(); pg.wait_for_timeout(900)
+    H1['worldsRoute'] = pg.evaluate('location.hash')
+    H1['atlasInView'] = pg.evaluate("(()=>{const r=document.querySelector('.g5-atlas').getBoundingClientRect();return r.top>=0&&r.top<932})()")
     pg.wait_for_function("[...document.querySelectorAll('[data-world-detail]')].every(d=>!d.textContent.includes('…'))", timeout=10000)
     H1['worldsFinal'] = pg.evaluate("[...document.querySelectorAll('.g5-world')].map(w=>[w.dataset.world,w.querySelector('[data-world-detail]').textContent])")
-    H1['heroRequestsDpr3'] = heroes()
-    # pill routes
-    pg.locator('.g5-pill', has_text='عوالم العقل').tap(); pg.wait_for_timeout(700)
-    H1['atlasInView'] = pg.evaluate("(()=>{const r=document.querySelector('#g5-atlas').getBoundingClientRect();return r.top>=0&&r.top<932})()")
-    pg.locator('.g5-pill', has_text='السجل والإنجازات').tap(); pg.wait_for_timeout(900)
+    H1['worlds'] = pg.evaluate("[...document.querySelectorAll('.g5-world')].map(w=>[w.dataset.world,Math.round(w.getBoundingClientRect().height),w.querySelector('.g5-world-illus').naturalWidth>0||w.querySelector('.g5-world-illus').loading==='lazy'])")
+    pg.locator('nav[aria-label="التنقل الرئيسي"]>button', has_text='السجل والإنجازات').tap(); pg.wait_for_timeout(900)
     H1['recordRoute'] = pg.evaluate('location.hash')
     pg.goto(APP + '#home'); pg.wait_for_timeout(1200)
-    pg.locator('.g5-pill', has_text='مواصلة الرحلة').tap(); pg.wait_for_timeout(900)
+    pg.locator('.omega-home .g5-pill', has_text='مواصلة الرحلة').tap(); pg.wait_for_timeout(900)
     H1['continueNoHistory'] = pg.evaluate('location.hash')
+    pg.goto(APP + '#home'); pg.wait_for_timeout(1200)
+    pg.locator('.omega-portal', has_text='ألعاب العقل').tap(); pg.wait_for_timeout(1500)
+    H1['mindRoute'] = pg.url.split(str(s.server_port))[-1]
     targets = {}
-    for w, sel in [('library', None), ('athran', None), ('neuro', None), ('classic', None), ('seas', None)]:
-        pg.goto(APP + '#home'); pg.wait_for_timeout(1200)
+    for w in ('library', 'athran', 'neuro', 'classic', 'seas'):
+        pg.goto(APP + '#campaign'); pg.wait_for_timeout(1200)
         pg.locator(f'.g5-world[data-world={w}]').scroll_into_view_if_needed(); pg.locator(f'.g5-world[data-world={w}]').tap(); pg.wait_for_timeout(1500)
         targets[w] = pg.url.split(str(s.server_port))[-1]
     H1['worldTargets'] = targets
-    # text scale 130 %: no clipped pill label, no horizontal overflow
+    # text scale 130 %: no clipped Home control, strip tab or world title; no horizontal overflow
     pg.goto(APP + '#home'); pg.wait_for_timeout(1200)
     pg.evaluate("document.documentElement.style.setProperty('--ml-text-scale','1.3')"); pg.wait_for_timeout(300)
-    H1['scale130'] = pg.evaluate("""()=>({pillsClipped:[...document.querySelectorAll('.g5-pill')].filter(b=>b.scrollWidth>b.clientWidth+1||b.scrollHeight>b.clientHeight+2).length,
-       docOverflowX:document.documentElement.scrollWidth>innerWidth+1,worldsClipped:[...document.querySelectorAll('.g5-world strong')].filter(t=>t.scrollWidth>t.clientWidth+1).length})""")
+    clip = "b=>b.scrollWidth>b.clientWidth+1||b.scrollHeight>b.clientHeight+2"
+    H1['scale130'] = pg.evaluate("()=>({pillsClipped:[...document.querySelectorAll('.omega-home .g5-pill,.omega-portal span,nav[aria-label=\"التنقل الرئيسي\"]>button')].filter(" + clip + ").length,docOverflowX:document.documentElement.scrollWidth>innerWidth+1})")
+    pg.goto(APP + '#campaign'); pg.wait_for_timeout(1200)
+    pg.evaluate("document.documentElement.style.setProperty('--ml-text-scale','1.3')"); pg.wait_for_timeout(300)
+    H1['scale130']['worldsClipped'] = pg.evaluate("[...document.querySelectorAll('.g5-world strong')].filter(t=>t.scrollWidth>t.clientWidth+1).length")
     res['home'] = H1
     # ---- library states: play pz_xloot once (recent) ----
     pg.goto(APP + '#puzzle/pz_xloot'); pg.wait_for_timeout(2500)

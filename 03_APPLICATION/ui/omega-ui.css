@@ -116,3 +116,6 @@ body.omega-lux:not(.playing-puzzle) nav[aria-label="التنقل الرئيسي"
 @media (max-width:420px){body.omega-lux nav[aria-label="التنقل الرئيسي"]>button{white-space:normal;line-height:1.15}}
 .omega-brand img{inline-size:clamp(92px,15dvh,136px);block-size:clamp(92px,15dvh,136px)}
 @media (max-width:420px){.omega-home{block-size:calc(100dvh - 99px - var(--om-top) - (var(--om-bt) - 8px))}}
+/* R02 CI: the long «السجل والإنجازات» tab gets a wider column and may wrap to two lines; no label is ever clipped. */
+body.omega-lux:not(.playing-puzzle) nav[aria-label="التنقل الرئيسي"]{grid-template-columns:1fr 1fr 1.45fr 1fr!important}
+body.omega-lux nav[aria-label="التنقل الرئيسي"]>button{white-space:normal!important;overflow-wrap:anywhere;line-height:1.15;text-align:center;min-inline-size:0}

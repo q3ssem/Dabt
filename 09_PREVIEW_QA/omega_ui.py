@@ -25,6 +25,21 @@ with sync_playwright() as p:
     pg.goto(B + '03_APPLICATION/index.html#home'); pg.wait_for_timeout(2200)
     r['home'] = pg.evaluate("""()=>{const i=document.querySelector('.g5-hero-symbol');const nav=[...document.querySelectorAll('nav[aria-label="التنقل الرئيسي"]>button')].map(b=>getComputedStyle(b,'::before').backgroundImage.split('/').pop().replace('")',''));
       return {royal:!!i&&i.src.endsWith('/art/omega/A_ROYAL.webp')&&i.complete&&i.naturalWidth===1254,nav}}""")
+    # OMEGA R02 — layout B Home is one screen at the iPhone 16 Plus reference and at 390/375; royal splash on #launch;
+    # light theme only (also when the system asks for dark).
+    r['homeScroll'] = {}
+    for w, h in [(430, 932), (390, 844), (375, 812)]:
+        q = page(w, h); q.goto(B + '03_APPLICATION/index.html#home'); q.wait_for_timeout(1800)
+        r['homeScroll'][w] = q.evaluate("document.scrollingElement.scrollHeight-innerHeight"); q.close()
+    q = page(430, 932); q.goto(B + 'index.html'); q.wait_for_timeout(2200)
+    sp = q.evaluate("""()=>{const s=document.querySelector('.omega-splash');const i=s?.querySelector('img');const b=s?.querySelector('button');
+      return {shown:!!s,royal:!!i&&i.src.endsWith('/art/omega/A_ROYAL.webp')&&i.naturalWidth>0,enter:b?.textContent.trim(),target:Math.round(b?.getBoundingClientRect().height||0),focus:document.activeElement===b}}""")
+    q.locator('.omega-splash button').click(); q.wait_for_timeout(700)
+    sp['after'] = [q.evaluate('location.hash'), q.evaluate("!!document.querySelector('.omega-splash')"), q.evaluate("!!document.querySelector('.omega-home')")]
+    r['splash'] = sp; q.close()
+    q = b.new_page(viewport={'width': 430, 'height': 932}, color_scheme='dark'); q.goto(B + '03_APPLICATION/index.html#settings'); q.wait_for_timeout(1500)
+    r['lightOnly'] = q.evaluate("""()=>{const c=getComputedStyle(document.documentElement).colorScheme;const bg=getComputedStyle(document.body,'::before').backgroundImage;
+      const t=getComputedStyle(document.querySelector('main')).color.match(/\\d+/g).map(Number);return {scheme:c,paper:bg.includes('paper.webp'),darkText:t[0]+t[1]+t[2]<300}}"""); q.close()
     start = open(root + '/03_APPLICATION/index.html', encoding='utf-8').read()
     r['startScreen'] = 'class="omega-start"' in start and './ui/art/omega/A_ROYAL.webp' in start
     icons = {}
@@ -58,11 +73,13 @@ with sync_playwright() as p:
         pg.goto(B + '03_APPLICATION/index.html' + route); pg.wait_for_timeout(1800); sw[name] = pg.evaluate(SWIPE, pts)
     r['swipe'] = sw
     b.close()
-r['PASS'] = (r['home']['royal'] and r['home']['nav'] == ['home.webp', 'journey.webp', 'worlds.webp', 'mind.webp', 'gear.webp'] and r['startScreen']
+r['PASS'] = (r['home']['royal'] and r['home']['nav'] == ['home.webp', 'book.webp', 'prize.webp', 'gear.webp']   # R02: integrated 4-tab strip (01_Concepts p5 meanings)
+             and all(v <= 0 for v in r['homeScroll'].values()) and r['splash'] == {'shown': True, 'royal': True, 'enter': 'دخول المختبر', 'target': r['splash']['target'], 'focus': True, 'after': ['#home', False, True]} and r['splash']['target'] >= 48
+             and r['lightOnly']['scheme'] in ('only light', 'light only') and r['lightOnly']['paper'] and r['lightOnly']['darkText'] and r['startScreen']
              and not r['gameIcons']['missing'] and r['gridColumns'] == {375: 3, 390: 3, 430: 3, 500: 4}
              and r['scenes']['bound'] == 77 and r['sceneClearedOffPuzzle'] and r['brainIcons']['scene'] and r['brainIcons']['deduce'] and r['brainIcons']['legacyOthers'] >= 38
              and sw == {'commit': '#library', 'short': '#section/palace', 'vertical': '#section/palace', 'outerEdge': '#section/palace', 'inPuzzle': '#puzzle/pz_lock', 'noBackControl': '#home'}
              and not r['errors'])
 json.dump(r, open(out, 'w'), ensure_ascii=False, indent=1)
-print(json.dumps({k: r[k] for k in ('PASS', 'home', 'gameIcons', 'gridColumns', 'scenes', 'sceneClearedOffPuzzle', 'brainIcons', 'swipe', 'errors')}, ensure_ascii=False))
+print(json.dumps({k: r[k] for k in ('PASS', 'home', 'homeScroll', 'splash', 'lightOnly', 'gameIcons', 'gridColumns', 'scenes', 'sceneClearedOffPuzzle', 'brainIcons', 'swipe', 'errors')}, ensure_ascii=False))
 sys.exit(0 if r['PASS'] else 1)
