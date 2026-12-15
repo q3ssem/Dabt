@@ -11,7 +11,27 @@ const {chromium,webkit}=require('playwright-core'),assert=require('node:assert/s
  ctx=await pw.launchPersistentContext(dir,{...options,offline,viewport:{width:390,height:844},hasTouch:true,deviceScaleFactor:3});
  const page=await ctx.newPage();page.on('pageerror',e=>{errors.push(e.message);console.log('ERROR',e.message)});
  await page.goto(app,{waitUntil:'domcontentloaded'});await page.locator('[data-portal=journey]').waitFor();
- await page.waitForFunction(()=>!!navigator.serviceWorker.controller,null,{timeout:90000});
+ try{await page.waitForFunction(()=>!!navigator.serviceWorker.controller,null,{timeout:90000});}
+ catch(error){
+  // Report actual install errors from the synthetic QA profile, not user saves.
+  const diagnostics=await page.evaluate(async()=>{
+   const registrations=(await navigator.serviceWorker.getRegistrations()).map(r=>({scope:r.scope,installing:r.installing?.state,waiting:r.waiting?.state,active:r.active?.state}));
+   const cachesInfo=[];
+   for(const name of await caches.keys()){
+    if(!name.startsWith('mindlab6-sw-scope:'))continue;
+    const cache=await caches.open(name);
+    const keys=await cache.keys(),record={name,count:keys.length};
+    for(const key of keys){
+     if(key.url.endsWith('/storage-install-error')){
+      try{record.installError=await (await cache.match(key)).json()}catch{}
+     }
+    }
+    cachesInfo.push(record);
+   }
+   return {registrations,caches:cachesInfo,controlled:!!navigator.serviceWorker.controller};
+  }).catch(e=>({error:String(e)}));
+  console.log('WORKER_START_TIMEOUT',JSON.stringify(diagnostics));throw error;
+ }
  return page
  }
  const message=(p,group,type)=>p.evaluate(({group,type})=>new Promise((resolve,reject)=>{

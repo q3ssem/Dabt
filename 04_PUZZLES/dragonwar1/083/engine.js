@@ -3,7 +3,7 @@ export function createEngine(level, rules){
  const snapshot=()=>clone(state);
  function dispatch(action){const result=rules.step(level,state,action);if(result.ok){state=result.state;history.push(clone(action));}return {...result,state:snapshot()};}
  function reset(){history=[];state=rules.initial(level);return snapshot();}
- function restore(data){reset();if(!data||data.schema!==1||!Array.isArray(data.actions)||data.actions.length>300)return false;for(const a of data.actions){if(!dispatch(a).ok){reset();return false;}}return true;}
+ function restore(data){const previousState=state,previousHistory=history;let accepted=false;try{if(!data||data.schema!==1||!Array.isArray(data.actions)||data.actions.length>300)return false;reset();for(const a of data.actions){if(!dispatch(a).ok)return false;}accepted=true;return true;}catch{return false;}finally{if(!accepted){state=previousState;history=previousHistory;}}}
  return {dispatch,snapshot,reset,restore,serialize:()=>({schema:1,actions:clone(history)}),isSolved:()=>state.status==='success',hint:()=>rules.hint(level,state)};
 }
 export function allowed(l,p,n,t){if(!Number.isInteger(n)||n<0||n>=l.rows*l.cols)return false;const dist=Math.abs(Math.floor(p/l.cols)-Math.floor(n/l.cols))+Math.abs(p%l.cols-n%l.cols);return dist<=1&&!l.rocks.includes(n)&&!l.patrols.some(s=>n===s[(t+1)%s.length]||(p===s[(t+1)%s.length]&&n===s[t%s.length]));}
