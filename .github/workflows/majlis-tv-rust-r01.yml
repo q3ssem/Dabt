@@ -1,0 +1,43 @@
+name: Majlis TV Rust R01 parity
+on:
+  push:
+    branches: [work/tv-rust-arithmetic-r01]
+permissions:
+  contents: read
+jobs:
+  arithmetic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install pinned Rust and WASM target
+        run: rustup toolchain install 1.85.1 --profile minimal --target wasm32-unknown-unknown
+      - name: Native arithmetic tests
+        run: cargo +1.85.1 test --locked --manifest-path tv/rust/arithmetic/Cargo.toml
+      - name: Build WASM and compare exact baseline
+        run: |
+          cargo +1.85.1 build --locked --release --target wasm32-unknown-unknown --manifest-path tv/rust/arithmetic/Cargo.toml
+          mkdir -p /tmp/majlis-rust-r01
+          git show 190874bc6c1c94d2945f0c417bea0298276fbcfb:tv/shared/core.js > /tmp/majlis-rust-r01/baseline.cjs
+          cp tv/rust/arithmetic/target/wasm32-unknown-unknown/release/majlis_arithmetic.wasm /tmp/majlis-rust-r01/majlis_arithmetic.wasm
+          node tv/tests/rust-arithmetic-parity.js /tmp/majlis-rust-r01/majlis_arithmetic.wasm /tmp/majlis-rust-r01/baseline.cjs | tee /tmp/majlis-rust-r01/parity.json
+      - name: Existing deterministic contracts
+        working-directory: tv
+        run: |
+          for test in personal-bank bank-vault cloud-vault private-channel private-link bank-lifecycle-275 account-session-audit cache-247 clean-shell pulse; do
+            node "tests/$test.js"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: majlis-rust-r01-qa
+          path: |
+            /tmp/majlis-rust-r01/majlis_arithmetic.wasm
+            /tmp/majlis-rust-r01/parity.json
+          if-no-files-found: error
+          retention-days: 7
