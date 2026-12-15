@@ -57,7 +57,18 @@ export function createExperience({runtime,doc=globalThis.document,base,now=()=>p
  const state={enabled:runtime?.enabled!==false,bindings,muted:false,hidden:false,measuring:new Set(),last:new Map()};
  const fmt=doc?pickFormat(t=>doc.createElement('audio').canPlayType(t)):null;
  const warm=new Map();                    // game -> Map(cue -> media); LRU by insertion order
- let current=null;
+ let current=null,pending=null;
+ function cancelSettle(){
+  const old=pending;pending=null;
+  if(old)old.cancel(old.id);
+ }
+ function schedule(run){
+  const raf=typeof globalThis.requestAnimationFrame==='function'&&typeof globalThis.cancelAnimationFrame==='function';
+  const token={cancel:raf?id=>globalThis.cancelAnimationFrame(id):clearTimeout};
+  pending=token;
+  const frame=()=>{if(pending!==token)return;pending=null;run()};
+  token.id=raf?globalThis.requestAnimationFrame(frame):setTimeout(frame,16);
+ }
  const rounds=new Map(),menuVisits=new Map();
  const history=[];
  const url=p=>new URL(p,base).href;
@@ -68,8 +79,8 @@ export function createExperience({runtime,doc=globalThis.document,base,now=()=>p
   if(!m.has(cue)){const a=makeAudio(url(f.path));try{a.preload='auto'}catch{}m.set(cue,a)}
   return m.get(cue);
  }
- function release(game){const m=warm.get(game);if(!m)return;for(const a of m.values()){try{a.pause();a.removeAttribute?.('src');a.load?.()}catch{}}warm.delete(game)}
- function stop(){if(current){try{current.pause();current.currentTime=0}catch{}current=null}}
+ function release(game){const m=warm.get(game);if(!m)return;for(const a of m.values()){if(current===a)stop();try{a.pause();a.removeAttribute?.('src');a.load?.()}catch{}}warm.delete(game)}
+ function stop(){cancelSettle();if(current){try{current.pause();current.currentTime=0}catch{}current=null}}
  function sync(){const s=settings();state.muted=!(s?.sound&&s?.effects);state.hidden=!!doc?.hidden;if(state.muted||state.hidden)stop()}
  function cue(game,name,{completion=null}={}){
   sync();const at=now();const d=decide(state,{game,cue:name,at,completion});
@@ -94,7 +105,7 @@ export function createExperience({runtime,doc=globalThis.document,base,now=()=>p
  const api={
   history,state,format:fmt,bound:game=>!!bindings[game],
   approved:game=>!!bindings[game],
-  cue,stop,release,applyVisual,
+  cue,stop,release,applyVisual,sync,
   // Library puzzles. onAction: after host.dispatch returned (the shell wraps the call; engines untouched).
   //  • not accepted → nothing (register guard «بعد قبول الفعل فقط»); cue never depends on whether the move was right;
   //  • a named action (pz_river sail → oar, pz_pclock bell → bell) plays its own cue instead of engage;
@@ -104,24 +115,27 @@ export function createExperience({runtime,doc=globalThis.document,base,now=()=>p
   onAction(game,action,ok,root){
    const b=bindings[game];
    if(!b||!ok||b.policy==='menu-only'){history.push({game,route:'action',type:action?.type??null,accepted:!!ok,played:null,reason:!b?'not-approved':!ok?'not-accepted':'menu-only'});if(history.length>256)history.shift();return null}
+   cancelSettle();sync();
+   if(state.hidden||state.muted||state.measuring.has(game))return null;
    const named=b.actions?.[action?.type];
    if(named&&named!=='engage'&&named!=='settle')return cue(game,named);
    const wantsSettle=named==='settle'||!!(b.cues?.settle||b.replace?.settle);
    if(!wantsSettle)return cue(game,'engage');
    const running=()=>{try{return (root?.getAnimations?.()??[]).some(a=>a.playState==='running')}catch{return false}};
    const t0=now();
-   const wait=()=>{if(running()&&now()-t0<SETTLE_MAX_MS){(globalThis.requestAnimationFrame??(f=>setTimeout(f,16)))(wait);return}cue(game,'settle')};
+   const wait=()=>{if(running()&&now()-t0<SETTLE_MAX_MS){schedule(wait);return}cue(game,'settle')};
    if(!running()&&named!=='settle'){cue(game,'settle');return 'settle'}
-   const first=named==='settle'?null:cue(game,'engage');(globalThis.requestAnimationFrame??(f=>setTimeout(f,16)))(wait);return first;
+   const first=named==='settle'?null:cue(game,'engage');schedule(wait);return first;
   },
   // host.onCheckpoint: only the completion. 'victory' produces finish once per completion; stage notices: none.
   onCheckpoint(game,info){
    if(!info||info.denied)return null;
+   if(info.event)stop();
    const b=bindings[game];if(info.event==='victory'&&b?.policy!=='menu-only')return cue(game,'finish',{completion:info.completion??'victory'});
    return null;
   },
   // Menu-only contract: entry when the puzzle is opened from the menu, finish when the player returns to it.
-  openPuzzle(game){const b=bindings[game];if(b?.policy==='menu-only')return cue(game,'entry');return null},
+  openPuzzle(game){stop();const b=bindings[game];if(b?.policy==='menu-only')return cue(game,'entry');return null},
   closePuzzle(game){const b=bindings[game];stop();let r=null;if(b?.policy==='menu-only')r=cue(game,b.cues?.exit?'exit':'finish',{completion:'menu-'+(menuVisits.get(game)??0)});menuVisits.set(game,(menuVisits.get(game)??0)+1);state.last.delete(game);rounds.delete(game);return r},
   // Classic brain games (legacy engine): neutral hooks from classic-play.js — 'start' when the player starts the
   // round (before the countdown and the first stimulus), 'end' when finish(r) records ANY result.
@@ -148,11 +162,15 @@ export function createExperience({runtime,doc=globalThis.document,base,now=()=>p
 }
 
 // The app's instance. runtime.json is small (approved bindings only) and part of the boot generation.
-let shared=null;
+let shared=null,loading=null;
 export async function loadExperience(opts={}){
  if(shared)return shared;
+ if(loading)return loading;
+ loading=(async()=>{
  const base=new URL('../../',import.meta.url);
  let runtime={enabled:true,games:[]};
  try{const r=await fetch(new URL('./runtime.json',import.meta.url));if(r.ok)runtime=await r.json()}catch{}
  shared=createExperience({runtime,base,...opts});return shared;
+ })();
+ try{return await loading}finally{loading=null}
 }

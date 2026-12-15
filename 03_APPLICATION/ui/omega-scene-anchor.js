@@ -4,7 +4,7 @@
 // the board is drawn *in* the scene instead of floating on a second copy of it. Display only; no engine access.
 export function installSceneAnchor(doc, screen) {
   const win = doc.defaultView; let raf = 0, ro = null, watched = null;
-  const clear = () => { delete screen.dataset.sceneAnchored; screen.style.removeProperty('--om-scene-size'); screen.style.removeProperty('--om-scene-pos'); screen.style.removeProperty('--om-scene-top'); };
+  const clear = () => { ro?.disconnect();ro=null;watched=null;delete screen.dataset.sceneAnchored; screen.style.removeProperty('--om-scene-size'); screen.style.removeProperty('--om-scene-pos'); screen.style.removeProperty('--om-scene-top'); };
   const place = () => {
     raf = 0;
     const host = screen.querySelector('.puzzle-runtime'); const grid = host?.shadowRoot?.querySelector('[data-scene-anchor]');
@@ -21,8 +21,18 @@ export function installSceneAnchor(doc, screen) {
     const oy = top - sr.top + screen.scrollTop - y * s; screen.style.setProperty('--om-scene-top', `${Math.max(0, oy).toFixed(1)}px`);
     screen.dataset.sceneAnchored = 'true';
   };
-  const schedule = () => { if (!raf) raf = win.requestAnimationFrame(place); };
+  const schedule = () => {
+    if (doc.hidden || screen.dataset.crPage !== 'puzzle') {
+      if (raf) win.cancelAnimationFrame(raf);
+      raf=0;
+      if (watched) clear();
+      return;
+    }
+    if (!raf) raf = win.requestAnimationFrame(place); };
   new win.MutationObserver(schedule).observe(screen, { childList: true, subtree: true, attributes: true, attributeFilter: ['data-cr-page', 'data-uxe'] });
+  doc.addEventListener('visibilitychange',schedule);
+  win.addEventListener('pagehide',()=>{if(raf)win.cancelAnimationFrame(raf);raf=0;clear()});
+  win.addEventListener('pageshow',schedule);
   win.addEventListener('resize', schedule); doc.addEventListener('scroll', schedule, true);
   schedule(); return schedule;
 }
