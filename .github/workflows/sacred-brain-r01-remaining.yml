@@ -3,7 +3,6 @@ on:
   push:
     branches: [integration/mindlab-vi-sacred-brain-r01]
     paths:
-      - '09_PREVIEW_QA/sacred_brain_remaining.py'
       - '.github/workflows/sacred-brain-r01-remaining.yml'
   workflow_dispatch:
 permissions:

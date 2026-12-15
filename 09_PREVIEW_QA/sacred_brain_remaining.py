@@ -12,7 +12,9 @@ GROUPS={
  'quiz':['fold','matrix','series','deduce','brake','sw'],
  'perception':['hawk','glance','dd','scene'],
  'memory':['juggle','mot','piano','symspan','mmap'],
- 'timed':['pm','racer','radar']
+ 'timed':['pm','racer','radar'],
+ 'retry-quiz':['series','sw'],
+ 'retry-balls':['juggle','mot']
 }
 engine,group=sys.argv[1:3]
 out=Path(f'/tmp/brain-remaining-{engine}-{group}.json')
@@ -20,22 +22,28 @@ report={'engine':engine,'group':group,'physicalDevice':False,'normalClock':True,
 def save():out.write_text(json.dumps(report,ensure_ascii=False,indent=2))
 def act(f,sel):
     b=f.locator(sel).first
-    if not b.count() or not b.is_visible() or not b.is_enabled():return False
-    try:b.tap(timeout=800);return True
+    try:
+        if not b.count() or not b.is_visible() or not b.is_enabled(timeout=800):return False
+        b.tap(timeout=800);return True
     except PWTimeout:return False
 
-# Select a visible unmarked blue circle using only canvas pixels. The original
-# renderer paints unselected balls #5B66A0. No access to private ball state.
-CANVAS="""cv=>{
+# Read only the displayed canvas. Deep-art shading changes the interior color,
+# leaving a native colored rim outside its 0.9-radius clip. Detect that rim,
+# rather than demanding a uniform blue cross through the textured interior.
+CANVAS="""(cv,game)=>{
  const c=cv.getContext('2d'),w=cv.width,h=cv.height,a=c.getImageData(0,0,w,h).data;
- const blue=(x,y)=>{if(x<0||x>=w||y<0||y>=h)return false;
- const i=(y*w+x)*4;return a[i]===91&&a[i+1]===102&&a[i+2]===160&&a[i+3]===255};
- const s=Math.max(3,Math.floor(w*.016)),step=Math.max(2,Math.floor(w*.006));
- for(let y=s;y<h-s;y+=step)for(let x=s;x<w-s;x+=step)
- if(blue(x,y)&&blue(x+s,y)&&blue(x-s,y)&&blue(x,y+s)&&blue(x,y-s)){
-  const r=cv.getBoundingClientRect();return {x:x/w*r.width,y:y/h*r.height};
+ const radius=w*(game==='juggle'?.06:.045),r=radius*.95;
+ const blue=(x,y)=>{x=Math.round(x);y=Math.round(y);if(x<0||x>=w||y<0||y>=h)return false;
+ const i=(y*w+x)*4;return Math.abs(a[i]-91)<=9&&Math.abs(a[i+1]-102)<=9&&Math.abs(a[i+2]-160)<=9&&a[i+3]>=240};
+ const step=Math.max(1,Math.floor(radius*.045)),offsets=Array.from({length:12},(_,i)=>[Math.cos(i*Math.PI/6)*r,Math.sin(i*Math.PI/6)*r]);
+ let best=0,point=null;
+ for(let y=radius*.85;y<h-radius*.85;y+=step)for(let x=radius*.85;x<w-radius*.85;x+=step){
+  if(!blue(x+r,y)&&!blue(x-r,y))continue;
+  let n=0;for(const [dx,dy] of offsets)if(blue(x+dx,y+dy))n++;
+  if(n>best){best=n;point={x,y}}if(best===12)break;
  }
- return null;
+ const rect=cv.getBoundingClientRect();
+ return best>=8?{x:point.x/w*rect.width,y:point.y/h*rect.height}:null;
 }"""
 def drive(page,f,id):
     stage=f.locator('#stage')
@@ -67,10 +75,10 @@ def drive(page,f,id):
                 if f.locator('#mmw .mmt.on').count():actions+=int(act(f,'#mmw .mmc:enabled:not(.anc):not(.pl)'))
         elif id in ('juggle','mot'):
             m=f.locator('#m')
-            if m.count() and m.inner_text().startswith('المس'):
+            if m.count() and m.inner_text().strip().startswith('المس'):
                 cv=f.locator('#cv')
                 if cv.count() and cv.is_visible():
-                    pos=cv.evaluate(CANVAS)
+                    pos=cv.evaluate(CANVAS,id)
                     if pos:
                         cv.tap(position=pos,timeout=2000);actions+=1
         elif id=='piano':
@@ -95,7 +103,7 @@ def drive(page,f,id):
         elif id=='radar':
             actions+=int(act(f,'#rf button.rdt:not(.gone):not(.bad):not(.hit)'))
         time.sleep(.12)
-    raise AssertionError(f'{id} no result after 300 seconds; actions={actions}')
+    raise AssertionError(f'{id} no result after 300 seconds; actions={actions}; stage={stage.inner_text()[:350]}')
 with origin(Path.cwd()) as (_,base),sync_playwright() as p:
     b=getattr(p,engine).launch()
     for id in GROUPS[group]:
