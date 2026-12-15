@@ -2,7 +2,7 @@ name: R02 offline reopen and warm routing
 on:
   workflow_dispatch:
   push:
-    branches: [integration/mindlab-vi-sacred-omega-final-r01]
+    branches: [integration/mindlab-vi-sacred-omega-final-r01, integration/mindlab-vi-sacred-titan-r03]
     paths:
       - '09_PREVIEW_QA/omega/*-r02.cjs'
       - '.github/workflows/omega-r02-reopen.yml'
@@ -10,7 +10,7 @@ permissions:
   contents: read
 jobs:
   reopen:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 35
     strategy:
       fail-fast: false
