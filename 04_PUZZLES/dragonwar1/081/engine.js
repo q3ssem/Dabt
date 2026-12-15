@@ -3,7 +3,7 @@ export function createEngine(level, rules){
  const snapshot=()=>clone(state);
  function dispatch(action){const result=rules.step(level,state,action);if(result.ok){state=result.state;history.push(clone(action));}return {...result,state:snapshot()};}
  function reset(){history=[];state=rules.initial(level);return snapshot();}
- function restore(data){reset();if(!data||data.schema!==1||!Array.isArray(data.actions)||data.actions.length>300)return false;for(const a of data.actions){if(!dispatch(a).ok){reset();return false;}}return true;}
+ function restore(data){const oldState=state,oldHistory=history;let accepted=false;try{reset();if(!data||data.schema!==1||!Array.isArray(data.actions)||data.actions.length>300)return false;for(const a of data.actions){if(!dispatch(a).ok){reset();return false;}}accepted=true;return true}catch{return false}finally{if(!accepted){state=oldState;history=oldHistory;}}}
  return {dispatch,snapshot,reset,restore,serialize:()=>({schema:1,actions:clone(history)}),isSolved:()=>state.status==='success',hint:()=>rules.hint(level,state)};
 }
 const wrap=n=>((n-1)%5+5)%5+1;
