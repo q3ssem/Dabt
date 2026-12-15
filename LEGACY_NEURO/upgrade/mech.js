@@ -83,10 +83,10 @@
           const active = fill.findIndex((f, g) => sum(f) < p.gaps[g]);
           p.gaps.forEach((L, g) => {
             const bar = E('div', { class: 'dx-gap' + (g === active ? ' active' : '') + (sum(fill[g]) === L ? ' full' : ''), style: `--n:${L}` });
-            fill[g].forEach(i => bar.append(btn(AR(p.pool[i]), () => { fill[g] = fill[g].filter(x => x !== i); used.delete(i); draw(); }, 'dx-plank', { style: `--w:${p.pool[i]}`, 'aria-label': 'أعد اللوح ' + p.pool[i] })));
+            fill[g].forEach(i => bar.append(btn(AR(p.pool[i]), (button) => { if (o.id === 'dx_pack' && (!api.alive() || !button.isConnected || !fill[g].includes(i))) return; fill[g] = fill[g].filter(x => x !== i); used.delete(i); draw(); }, 'dx-plank', { style: `--w:${p.pool[i]}`, 'aria-label': 'أعد اللوح ' + p.pool[i] })));
             gapsBox.append(E('div', { class: 'dx-gaprow' }, E('span', { class: 'dx-gaplen', text: `فجوة ${AR(L)}` }), bar));
           });
-          p.pool.forEach((v, i) => { if (!used.has(i)) tray.append(btn(AR(v), () => { if (active < 0) return; if (sum(fill[active]) + v > p.gaps[active]) return api.miss('هذا اللوح أطول من الفراغ المتبقي.'); fill[active].push(i); used.add(i); sfx.tick(); draw(); }, 'dx-plank free', { style: `--w:${v}` })); });
+          p.pool.forEach((v, i) => { if (!used.has(i)) tray.append(btn(AR(v), (button) => { if (o.id === 'dx_pack' && (!api.alive() || !button.isConnected || used.has(i))) return; if (active < 0) return; if (sum(fill[active]) + v > p.gaps[active]) return api.miss('هذا اللوح أطول من الفراغ المتبقي.'); fill[active].push(i); used.add(i); sfx.tick(); draw(); }, 'dx-plank free', { style: `--w:${v}` })); });
           if (active < 0) api.win('اكتمل الجسر!');
         }
         draw();
@@ -284,6 +284,7 @@
       mount(board, api) {
         let pos = 0, spent = 0; const info = label(''), grid = E('div', { class: 'dx-grid', style: `--n:${p.n}` }), cells = []; board.append(info, grid);
         const go = i => {
+          if (o.id === 'dx_route' && !api.alive()) return;
           if (p.walls.includes(i) || Math.abs(i % p.n - pos % p.n) + Math.abs(Math.floor(i / p.n) - Math.floor(pos / p.n)) !== 1) return;
           pos = i; spent += p.cost[i]; sfx.tick();
           if (pos === p.goal && spent <= p.budget) { draw(); return api.win(`وصلت بتكلفة ${AR(spent)}. الأفضل ${AR(p.best)}.`); }
@@ -291,7 +292,7 @@
           draw();
         };
         range(p.n * p.n).forEach(i => { const b = E('button', { class: 'dx-cellb', 'aria-label': 'خانة', onclick: () => go(i) }); cells.push(b); grid.append(b); });
-        api.on(document, 'keydown', e => { const d = { ArrowUp: -p.n, ArrowDown: p.n, ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (!d || !board.isConnected) return; const t = pos + d; if (t < 0 || t >= p.n * p.n || (Math.abs(d) === 1 && Math.floor(t / p.n) !== Math.floor(pos / p.n))) return; e.preventDefault(); go(t); });
+        api.on(document, 'keydown', e => { const d = { ArrowUp: -p.n, ArrowDown: p.n, ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (!d || !board.isConnected || (o.id === 'dx_route' && !api.alive())) return; const t = pos + d; if (t < 0 || t >= p.n * p.n || (Math.abs(d) === 1 && Math.floor(t / p.n) !== Math.floor(pos / p.n))) return; e.preventDefault(); go(t); });
         function draw() {
           cells.forEach((b, i) => { b.className = 'dx-cellb' + (i === pos ? ' me' : '') + (p.walls.includes(i) ? ' wall' : '') + (heat && !p.walls.includes(i) ? (p.cost[i] > 1 ? ' sun' : ' shade') : ''); b.textContent = i === pos ? (o.token || '🧭') : i === p.goal ? '★' : p.walls.includes(i) ? '🪨' : heat ? (p.cost[i] > 1 ? '☀' : '') : ''; });
           info.textContent = (heat ? 'رصيد الحماية: ' : 'الخطوات المتبقية: ') + (p.budget > 90 ? '∞' : AR(p.budget - spent));
@@ -364,18 +365,18 @@
     return {
       text: `اكتب برنامج العربة كاملًا ثم أرسله: إشارة الراديو تحتاج دقائق لتصل المريخ، فلا يمكن قيادتها لحظيًا. الحد الأقصى ${AR(p.limit)} أوامر.`, hint: `يمكن الوصول بـ${AR(p.best)} أوامر. تذكّر: الدوران يغيّر الاتجاه فقط ولا يحرّك العربة.`, p,
       mount(board, api) {
-        let prog = [], busy = false, at = [0, p.n - 1, 0]; const grid = E('div', { class: 'dx-grid', style: `--n:${p.n};direction:ltr` }), cells = [], strip = E('div', { class: 'dx-prog', dir: 'ltr' }), ic = { F: '↑', L: '↶', R: '↷' };
+        let lastProgram = null; let prog = [], busy = false, at = [0, p.n - 1, 0]; const grid = E('div', { class: 'dx-grid', style: `--n:${p.n};direction:ltr` }), cells = [], strip = E('div', { class: 'dx-prog', dir: 'ltr' }), ic = { F: '↑', L: '↶', R: '↷' };
         range(p.n * p.n).forEach(() => { const c = E('div', { class: 'dx-cellb' }); cells.push(c); grid.append(c); });
-        const add = c => () => { if (busy) return; if (prog.length >= p.limit) return api.miss('وصلت للحد الأقصى من الأوامر. احذف أمرًا أو أرسل البرنامج.'); prog.push(c); sfx.tick(); draw(); };
+        const add = c => () => { if (busy || (o.id === 'dx_order' && !api.alive())) return; if (prog.length >= p.limit) return api.miss('وصلت للحد الأقصى من الأوامر. احذف أمرًا أو أرسل البرنامج.'); prog.push(c); sfx.tick(); draw(); };
         const send = () => {
-          if (busy || !prog.length) return; busy = true; const res = DX.G.runRover(p, prog);
+          if (busy || !prog.length || (o.id === 'dx_order' && !api.alive())) return; busy = true; const res = DX.G.runRover(p, prog);
           res.trail.forEach((s, i) => api.later(() => { at = s; draw(); }, i * 330));
           api.later(() => { busy = false; if (res.ok) return api.win(`وصلت العربة للعينة بـ${AR(prog.length)} أوامر.`); api.miss(res.crash ? 'اصطدمت العربة! عدّل البرنامج وأعد الإرسال.' : 'انتهت الأوامر قبل الوصول للعينة.'); at = [0, p.n - 1, 0]; draw(); }, res.trail.length * 330 + 150);
         };
-        board.append(grid, strip, row(btn('↶ يسار', add('L'), 'dx-btn sm'), btn('↑ تقدّم', add('F'), 'dx-btn sm'), btn('↷ يمين', add('R'), 'dx-btn sm')), row(btn('⌫ حذف', () => { if (!busy) { prog.pop(); draw(); } }, 'dx-btn sm'), btn('▶ أرسل البرنامج', send, 'dx-btn primary')));
+        board.append(grid, strip, row(btn('↶ يسار', add('L'), 'dx-btn sm'), btn('↑ تقدّم', add('F'), 'dx-btn sm'), btn('↷ يمين', add('R'), 'dx-btn sm')), row(btn('⌫ حذف', () => { if (!busy && (o.id !== 'dx_order' || api.alive())) { prog.pop(); draw(); } }, 'dx-btn sm'), btn('▶ أرسل البرنامج', send, 'dx-btn primary')));
         function draw() {
           cells.forEach((c, i) => { const me = at[1] * p.n + at[0] === i; c.className = 'dx-cellb mars' + (p.rocks.includes(i) ? ' wall' : '') + (me ? ' me' : ''); c.innerHTML = me ? `<b style="display:inline-block;transform:rotate(${at[2] * 90}deg)">▲</b>` : i === p.goal ? '💎' : p.rocks.includes(i) ? '🪨' : ''; });
-          strip.innerHTML = ''; range(p.limit).forEach(i => strip.append(E('span', { class: prog[i] ? 'on' : '', text: prog[i] ? ic[prog[i]] : '' })));
+          const signature = prog.join(''); if (o.id !== 'dx_order' || signature !== lastProgram) { lastProgram = signature; strip.innerHTML = ''; range(p.limit).forEach(i => strip.append(E('span', { class: prog[i] ? 'on' : '', text: prog[i] ? ic[prog[i]] : '' }))); }
         }
         draw();
       }
@@ -413,8 +414,8 @@
         const rings = rad.map((R, i) => { const C = 2 * Math.PI * R, g = gap / 360 * C; return E('circle', { cx, cy, r: R, fill: 'none', stroke: i % 2 ? '#e8cb86' : '#cfae6b', 'stroke-width': 11, 'stroke-dasharray': `${C - g} ${g}`, style: `transform-origin:${cx}px ${cy}px` }); });
         const probe = E('circle', { r: 8, fill: TEAL, stroke: INK, 'stroke-width': 2.5 });
         board.append(svg(300, 262, E('circle', { cx, cy, r: 24, fill: '#e9d29a', stroke: INK, 'stroke-width': 3 }), rings, probe), btn('اعبر ▲', () => {
-          const i = at - 1, a = ((90 - ph[i]) % 360 + 360) % 360;   // موضع المسبار (أسفل) في إحداثيات الحلقة
-          if (a >= 360 - gap) { at--; sfx.ok(1); if (!at) return api.win('عبرت كل الحلقات بسلام!'); } else { api.miss('الفجوة لم تكن أمامك. نعود إلى خارج الحلقات.'); at = k; }
+          if (o.id === 'dx_signal' && (!api.alive() || at <= 0)) return; const i = at - 1, a = ((90 - ph[i]) % 360 + 360) % 360;   // موضع المسبار (أسفل) في إحداثيات الحلقة
+          if (a >= 360 - gap) { at--; sfx.ok(1); if (!at) { if (o.id === 'dx_signal') { probe.setAttribute('cx', cx); probe.setAttribute('cy', cy + 30); rings.forEach(c => c.setAttribute('opacity', .55)); } return api.win('عبرت كل الحلقات بسلام!'); } } else { api.miss('الفجوة لم تكن أمامك. نعود إلى خارج الحلقات.'); at = k; }
         }, 'dx-btn primary'));
         api.loop(dt => { rings.forEach((c, i) => { ph[i] = (ph[i] + sp[i] * dt + 360) % 360; c.style.transform = `rotate(${ph[i]}deg)`; c.setAttribute('opacity', i === at - 1 ? 1 : .55); }); const y = at >= k ? cy + rad[k - 1] + 18 : at === 0 ? cy + 30 : cy + (rad[at] + rad[at - 1]) / 2; probe.setAttribute('cx', cx); probe.setAttribute('cy', y); });
       }
@@ -473,10 +474,10 @@
     return {
       text: o.text || (hidden ? `المستكشف يتجه نحو ${DIR[start]}. احفظ الدورانات التي تظهر واحدة بعد أخرى، ثم اختر اتجاهه الأخير.` : `المستكشف يتجه نحو ${DIR[start]}، ثم يدور كما في القائمة. إلى أين يتجه في النهاية؟`), hint: 'دوران لليمين ثم لليسار يلغي أحدهما الآخر. يمينان متتاليان يساويان دورة للخلف.', p: { ans },
       mount(board, api) {
-        const arrow = E('div', { class: 'dx-arrow', text: '⬆', style: `transform:rotate(${start * 90}deg)` }), list = E('div', { class: 'dx-prog' }), opts = row((o.simple ? ['↑', '→', '↓', '←'] : ['↑ الشمال', '→ الشرق', '↓ الجنوب', '← الغرب']).map((t, i) => btn(t, () => { arrow.style.transform = `rotate(${ans * 90}deg)`; i === ans ? api.win('اتجاه صحيح!') : api.fail(`الاتجاه الأخير: ${DIR[ans]}.`); }, o.simple ? 'dx-tile big' : 'dx-tile wide', { 'aria-label': DIR[i] })));
+        const arrow = E('div', { class: 'dx-arrow', text: '⬆', style: `transform:rotate(${start * 90}deg)` }), list = E('div', { class: 'dx-prog' }), opts = row((o.simple ? ['↑', '→', '↓', '←'] : ['↑ الشمال', '→ الشرق', '↓ الجنوب', '← الغرب']).map((t, i) => btn(t, () => { if (o.id === 'dx_turn' && (opts.hidden || !api.alive())) return; arrow.style.transform = `rotate(${ans * 90}deg)`; i === ans ? api.win('اتجاه صحيح!') : api.fail(`الاتجاه الأخير: ${DIR[ans]}.`); }, o.simple ? 'dx-tile big' : 'dx-tile wide', { 'aria-label': DIR[i] })));
         board.append(arrow, list, opts);
         if (!hidden) seq.forEach(t => list.append(E('span', { class: 'on wide', text: t[2] + ' ' + t[0] })));
-        else { opts.hidden = true; seq.forEach((t, i) => { api.later(() => { list.innerHTML = ''; list.append(E('span', { class: 'on wide cur', text: `${AR(i + 1)}. ${t[2]} ${t[0]}` })); sfx.tick(); }, 500 + i * 1100); }); api.later(() => { list.innerHTML = ''; list.append(E('span', { class: 'wide', text: 'إلى أين يتجه الآن؟' })); opts.hidden = false; }, 500 + k * 1100); }
+        else { opts.hidden = true; if (o.id === 'dx_turn') opts.style.display = 'none'; seq.forEach((t, i) => { api.later(() => { list.innerHTML = ''; list.append(E('span', { class: 'on wide cur', text: `${AR(i + 1)}. ${t[2]} ${t[0]}` })); sfx.tick(); }, 500 + i * 1100); }); api.later(() => { list.innerHTML = ''; list.append(E('span', { class: 'wide', text: 'إلى أين يتجه الآن؟' })); opts.hidden = false; if (o.id === 'dx_turn') opts.style.removeProperty('display'); }, 500 + k * 1100); }
       }
     };
   };
@@ -487,7 +488,7 @@
       mount(board, api) {
         const big = E('div', { class: 'dx-big', text: AR(first) }), note = label('صناديق في السفينة الآن'), ship = E('div', { class: 'dx-ship', text: '⛵' }); board.append(ship, big, note);
         ev.forEach((d, i) => api.later(() => { big.textContent = (d > 0 ? '+' : '−') + AR(Math.abs(d)); big.className = 'dx-big ' + (d > 0 ? 'in' : 'out'); note.textContent = d > 0 ? 'صناديق دخلت' : 'صناديق خرجت'; sfx.tick(); }, 1700 + i * ms));
-        api.later(() => { big.textContent = '؟'; big.className = 'dx-big'; note.textContent = 'كم صندوقًا في السفينة الآن؟'; const opts = shuffle([...new Set([n, n + 1, n - 1, n + 2, n - 2, n + 3].filter(v => v >= 0))].slice(0, 6), r); board.append(row(opts.map(v => btn(AR(v), () => v === n ? api.win('حساب صحيح!') : api.fail(`العدد الصحيح ${AR(n)}.`), 'dx-tile big')))); }, 1700 + k * ms);
+        api.later(() => { big.textContent = '؟'; big.className = 'dx-big'; note.textContent = 'كم صندوقًا في السفينة الآن؟'; const opts = shuffle([...new Set([n, n + 1, n - 1, n + 2, n - 2, n + 3].filter(v => v >= 0))].slice(0, 6), r); board.append(row(opts.map(v => btn(AR(v), () => { if (o.id === 'dx_cargo' && !api.alive()) return; return v === n ? api.win('حساب صحيح!') : api.fail(`العدد الصحيح ${AR(n)}.`); }, 'dx-tile big')))); }, 1700 + k * ms);
       }
     };
   };
@@ -497,7 +498,7 @@
       text: 'صنّف كل قطعة بحسب القاعدة الظاهرة أعلى اللوحة. القاعدة تتبدل فجأة بين «اللون» و«الشكل»، فانتبه لها قبل كل قطعة.', hint: 'اقرأ القاعدة أولًا ثم انظر إلى القطعة. اللون: الذهبي يمين والسماوي يسار. الشكل: الدائرة يمين والمثلث يسار.',
       mount(board, api) {
         let rule = R(2), i = 0, bad = 0, item, timer, open = false; const cue = E('div', { class: 'dx-cue' }), piece = E('div', { class: 'dx-piece' }), bar = E('div', { class: 'dx-timebar' }, E('i')), legend = label('');
-        const ans = d => { if (!open) return; open = false; clearTimeout(timer); const want = (rule ? item.shape : item.color) === 0 ? 'R' : 'L'; if (d !== want) { bad++; sfx.bad(); piece.classList.add('wrong'); } else sfx.ok(1); api.later(next, 380); };
+        const ans = d => { if (!open || (o.id === 'dx_sort' && !api.alive())) return; open = false; clearTimeout(timer); const want = (rule ? item.shape : item.color) === 0 ? 'R' : 'L'; if (d !== want) { bad++; sfx.bad(); piece.classList.add('wrong'); } else sfx.ok(1); api.later(next, 380); };
         function next() {
           if (i >= total) return bad <= 1 ? api.win(`صنّفت ${AR(total - bad)} من ${AR(total)} صحيحًا.`) : api.fail(`${AR(bad)} أخطاء من ${AR(total)}. المطلوب خطأ واحد على الأكثر.`);
           i++; if (i > 1 && R(100) < 30 + lv * 6) rule ^= 1; item = { shape: R(2), color: R(2) };
@@ -520,8 +521,8 @@
         let input = [], open = false, replays = 1; const lamps = range(n).map(i => E('button', { class: 'dx-lampb', style: `--c:${COL[i]}`, 'aria-label': 'مصباح ' + (i + 1), onclick: () => tap(i) })), info = label('راقب…');
         const flash = (i, ms = 420) => { lamps[i].classList.add('lit'); sfx.tick(); api.later(() => lamps[i].classList.remove('lit'), ms); };
         function show() { open = false; input = []; info.textContent = 'راقب…'; seq.forEach((v, i) => api.later(() => flash(v), 600 + i * 720)); api.later(() => { open = true; info.textContent = rev ? 'دورك: أعدها بالعكس' : 'دورك: أعدها بالترتيب'; }, 700 + len * 720); }
-        function tap(i) { if (!open) return; flash(i, 200); input.push(i); if (want[input.length - 1] !== i) { open = false; return api.fail('ترتيب غير صحيح. التسلسل كان من ' + AR(len) + ' ومضات.'); } if (input.length === want.length) { open = false; api.win('أعدت الشفرة كاملة!'); } }
-        board.append(E('div', { class: 'dx-lamps' }, lamps), info, btn('أعد العرض مرة واحدة', b => { if (open && replays) { replays--; api.miss('شاهد العرض مرة أخرى.'); show(); } }, 'dx-btn sm')); show();
+        function tap(i) { if (!open || (o.id === 'dx_memory' && !api.alive())) return; flash(i, 200); input.push(i); if (want[input.length - 1] !== i) { open = false; return api.fail('ترتيب غير صحيح. التسلسل كان من ' + AR(len) + ' ومضات.'); } if (input.length === want.length) { open = false; api.win('أعدت الشفرة كاملة!'); } }
+        board.append(E('div', { class: 'dx-lamps' }, lamps), info, btn('أعد العرض مرة واحدة', b => { if (open && replays && (o.id !== 'dx_memory' || api.alive())) { replays--; api.miss('شاهد العرض مرة أخرى.'); show(); } }, 'dx-btn sm')); show();
       }
     };
   };
@@ -530,11 +531,13 @@
     return {
       text: o.text || `وازن الميزان: اختر أوزانًا مجموعها ${AR(target)} تمامًا.`, hint: `الحل يحتاج ${AR(take)} أوزان. ابدأ بالأكبر الذي لا يتجاوز الهدف.`, p: { ws, target },
       mount(board, api) {
+        let committed = false;
         const on = new Set(), beam = E('g', { style: 'transform-origin:150px 62px;transition:transform .4s' }, E('rect', { x: 40, y: 57, width: 220, height: 10, rx: 5, fill: '#c98a3a', stroke: INK, 'stroke-width': 3 }),
           E('path', { d: 'M62 67v26m-26 0h52l-8 16h-36z', fill: '#e2b458', stroke: INK, 'stroke-width': 3 }), E('path', { d: 'M238 67v26m-26 0h52l-8 16h-36z', fill: '#e2b458', stroke: INK, 'stroke-width': 3 }), E('circle', { cx: 62, cy: 36, r: 19, fill: '#58d6d0', stroke: INK, 'stroke-width': 3 }), E('text', { x: 62, y: 42, 'text-anchor': 'middle', class: 'dx-tx dark', style: 'font-size:18px', text: AR(target) }), E('circle', { cx: 238, cy: 36, r: 19, fill: GOLD, stroke: INK, 'stroke-width': 3 }), E('text', { x: 238, y: 42, 'text-anchor': 'middle', class: 'dx-tx dark', style: 'font-size:18px', id: 'dxSum', text: '٠' }));
         board.append(svg(300, 160, E('path', { d: 'M150 62v80m-34 6h68', stroke: INK, 'stroke-width': 8, 'stroke-linecap': 'round' }), beam, E('circle', { cx: 150, cy: 62, r: 8, fill: GOLD, stroke: INK, 'stroke-width': 3 })), row(ws.map((w, i) => btn(o.dots ? '●'.repeat(w) : AR(w), b => {
+          if (o.id === 'dx_balance' && (committed || !api.alive())) return;
           on.has(i) ? on.delete(i) : on.add(i); b.classList.toggle('selected', on.has(i)); sfx.tick(); const sum = [...on].reduce((s, k) => s + ws[k], 0); beam.querySelector('#dxSum').textContent = AR(sum); beam.style.transform = `rotate(${Math.max(-12, Math.min(12, (sum - target) * 3))}deg)`;
-          if (sum === target) api.later(() => api.win('توازن الميزان!'), 450); else if (sum > target) api.note('الكفة أثقل من المطلوب. أزل وزنًا.');
+          if (sum === target) { if (o.id === 'dx_balance') committed = true; api.later(() => api.win('توازن الميزان!'), 450); } else if (sum > target) api.note('الكفة أثقل من المطلوب. أزل وزنًا.');
         }, 'dx-tile' + (o.dots ? ' wide' : '')))));
         beam.style.transform = 'rotate(-12deg)';
       }
@@ -546,7 +549,7 @@
       text: `جد القطعة الوحيدة المطابقة للنموذج خلال ${AR(limit)} ثانية. بقية القطع تشبهها في اللون أو الشكل فقط.`, hint: 'امسح اللوحة صفًا صفًا وابحث عن اللون أولًا ثم تحقق من الشكل.', p: { target },
       mount(board, api) {
         const grid = E('div', { class: 'dx-field', style: `--n:${N > 24 ? 7 : 6}` }), bar = E('div', { class: 'dx-timebar' }, E('i', { style: `transition:width ${limit}s linear` }));
-        range(N).forEach(i => { const same = i === target, sh = same ? tShape : R(2), col = same ? tCol : (sh === tShape ? 1 - tCol : R(2)), fix = !same && sh === tShape && col === tCol; grid.append(E('button', { class: 'dx-dot', style: `color:${COL[fix ? 1 - tCol : col]}`, text: SH[sh], 'aria-label': 'قطعة', onclick: () => same ? api.win('وجدتها!') : api.miss('ليست المطابقة: انظر للون والشكل معًا.') })); });
+        range(N).forEach(i => { const same = i === target, sh = same ? tShape : R(2), col = same ? tCol : (sh === tShape ? 1 - tCol : R(2)), fix = !same && sh === tShape && col === tCol; grid.append(E('button', { class: 'dx-dot', style: `color:${COL[fix ? 1 - tCol : col]}`, text: SH[sh], 'aria-label': 'قطعة', onclick: () => { if (o.id === 'dx_search' && !api.alive()) return; return same ? api.win('وجدتها!') : api.miss('ليست المطابقة: انظر للون والشكل معًا.'); } })); });
         board.append(E('div', { class: 'dx-ask' }, E('b', { text: SH[tShape], style: `color:${COL[tCol]};font-size:34px` }), E('span', { text: 'النموذج المطلوب' })), bar, grid);
         api.later(() => { bar.firstChild.style.width = '0%'; }, 30); api.later(() => api.fail('انتهى الوقت.'), limit * 1000);
       }

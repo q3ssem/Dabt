@@ -5,6 +5,7 @@ const artReady=preloadArt(["NG04", "NG08", "NG15", "NG16", "NG24"]);
 import {bindFairResume} from '../fair-resume.mjs';
 import {coverGate,sfx} from '../phoenix.mjs';
 import {createRound} from './session.mjs';
+import {mountRoadTraining} from './road-training.mjs';
 const $=s=>document.querySelector(s),root=$('#round'),game=$('#game'),level=$('#level'),mode=$('#mode'),feedback=$('#feedback');
 const titles={NG04:'قصر الذاكرة',NG08:'المدينة الدوارة',NG15:'السائق اليقظ',NG16:'الرادار',NG24:'عين التقدير'};
 const rooms=['المدخل','المجلس','المكتبة','الحديقة','المطبخ','الشرفة','الممر','المخزن','المرسم','النافورة','البرج','الفناء'];
@@ -12,13 +13,15 @@ const objects=['مفتاح','كتاب','جرس','إبريق','ريشة','ساع�
 const arrows=['↑','→','↓','←'],headings=['الشمال','الشرق','الجنوب','الغرب'],turns={0:'تقدم للأمام',1:'انعطف يمينًا ثم تقدم',3:'انعطف يسارًا ثم تقدم'},shapes=['●','◆','▲'],textures=['═','≋','⋮'];
 const ar=n=>new Intl.NumberFormat('ar-SA',{useGrouping:false}).format(n);
 let round,seed=16,epoch=0,frame=0,timer=0,driverStart=null,steerEffect=null;
+let roadTraining=null;
 function stopSteer(){steerEffect?.cancel();steerEffect=null}
 const el=(tag,t='',cls='')=>{const e=document.createElement(tag);e.textContent=t;e.className=cls;return e};
 function add(tag,t,cls){const e=el(tag,t,cls);root.append(e);return e}
 function btn(p,t,f,key,cls='',disabled=false){const b=el('button',t,cls),owner=round,ticket=epoch;b.type='button';b.dataset.action=key;b.disabled=disabled;b.onclick=e=>{if(b.disabled||!b.isConnected||!root.contains(b)||document.hidden||owner!==round||ticket!==epoch)return;return f(e)};p.append(b);return b}
-function stop(){stopSteer();epoch++;cancelAnimationFrame(frame);clearTimeout(timer);driverStart=null}
+function stop(){roadTraining?.dispose();roadTraining=null;stopSteer();epoch++;cancelAnimationFrame(frame);clearTimeout(timer);driverStart=null}
 function act(type,args={},renderNow=true){const before=round.view();if(!round.dispatch({type,...args})){feedback.textContent='الحركة غير متاحة.';return false}feedback.textContent='';if(renderNow)render();sfx.after(type,before,round.view());return true}
 function board(cols,cls=''){const b=add('div','','board '+cls);b.style.setProperty('--columns',String(cols));return b}
+function startRoadTraining(){const owner=round;if(owner?.view().id!=='NG15'||owner.view().phase!=='study'||owner.view().mode!=='practice')return;stop();sfx.stop();root.dataset.phase='road-training';roadTraining=mountRoadTraining(root,{onExit:()=>{roadTraining=null;if(round===owner)render()}})}
 function selectMode(){const opts=['NG15','NG24'].includes(game.value)?[['practice','تدريب ذاتي'],['timed','عرض موقوت تجريبي']]:[['practice','تدريب']];mode.replaceChildren(...opts.map(([v,t])=>{const e=el('option',t);e.value=v;return e}));$('#mode-label').hidden=opts.length===1}
 function newRound(){stop();sfx.stop();seed=(seed+1)>>>0;try{round=createRound(game.value,seed,Number(level.value),mode.value);feedback.textContent='';render();sfx.roundStart(round.view());root.focus({preventScroll:true})}catch{round=null;root.replaceChildren(el('h2','تعذر توليد الجولة'));btn(root,'جرب جولة جديدة',newRound,'next','action')}}
 function result(v){const r=v.result;add('h3',v.id==='NG24'?'نتيجة التقدير':r.correct?'أحسنت':'انتهت الجولة','result'+(r.correct?'':' fail'));
@@ -48,7 +51,7 @@ function render(){stopSteer();const v=round.view();root.replaceChildren();root.d
   if(v.phase==='study')btn(root,'ابدأ الملاحة',()=>act('begin'),'begin','action');return
  }
  if(v.id==='NG15'){
-  if(v.phase==='study'){add('p','اختر المسار المحدد، واضغط الإشارة عند ظهور النجمة فقط. الأولوية تتبدل بين المسار والإشارات. '+(v.mode==='timed'?'تتقدم الخطوات تلقائيًا.':'انتقل يدويًا بعد اختيارك.'));btn(root,'ابدأ',()=>{if(act('begin')&&v.mode==='timed')scheduleDriver()},'begin','action');return}
+  if(v.phase==='study'){add('p','اختر المسار المحدد، واضغط الإشارة عند ظهور النجمة فقط. الأولوية تتبدل بين المسار والإشارات. '+(v.mode==='timed'?'تتقدم الخطوات تلقائيًا.':'انتقل يدويًا بعد اختيارك.'));btn(root,'ابدأ',()=>{if(act('begin')&&v.mode==='timed')scheduleDriver()},'begin','action');if(v.mode==='practice')btn(root,'تدريب القيادة — طريق ومنعطفات',startRoadTraining,'road-training','choice');return}
   withArt(add('p',ar(v.index+1)+' / '+ar(v.total)+' · الأولوية: '+(v.priority==='road'?'المسار':'الإشارات'),'stat'),artImg('NG15',a=>a.path.endsWith((v.priority==='road'?'steering':'signal')+'-priority.webp'),'ng-art ng-icon'));
   const b=add('div','','road');b.setAttribute('aria-label','مسارات القيادة');
   const lanes=Array.from({length:3},(_,i)=>{const e=el('div','','lane'+(i===v.road?' target':''));e.append(el('span',i===v.road?'مسار ✓':'','route'),carNode(i===v.lane));b.append(e);return e});{const t=artUrl('NG15',a=>a.path.endsWith('tarmac.webp'));if(t)b.style.setProperty('--ng-tarmac','url("'+t+'")')}
@@ -88,8 +91,8 @@ function render(){stopSteer();const v=round.view();root.replaceChildren();root.d
  }
 }
 $('#start').onclick=newRound;game.onchange=()=>{selectMode();openGame()};level.onchange=newRound;mode.onchange=newRound;
-bindFairResume({getRound:()=>round,stop,act,restart:newRound,redraw:render,notify:t=>{feedback.textContent=t}});
+bindFairResume({getRound:()=>roadTraining?null:round,stop,act,restart:newRound,redraw:render,notify:t=>{feedback.textContent=t}});
 // PHOENIX III: the game's start screen (cover) before its first round; no round exists meanwhile
 function openGame(){stop();sfx.stop();round=null;feedback.textContent='';coverGate(root,game.value,titles[game.value],newRound)}
-window.addEventListener('pagehide',stop);sfx.mount(document.querySelector('.setup'));selectMode();openGame();
-artReady.then(()=>{const v=round?.view?.();if(v)decorate(root,v.id)});
+window.addEventListener('pagehide',stop);window.addEventListener('pageshow',()=>{if(!root.children.length&&round?.view().id==='NG15'&&round.view().phase==='study')render()});sfx.mount(document.querySelector('.setup'));selectMode();openGame();
+artReady.then(()=>{const v=round?.view?.();if(v&&!roadTraining)decorate(root,v.id)});

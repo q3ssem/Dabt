@@ -402,16 +402,17 @@ function scorer(){const s={pts:0,streak:0,mult:1,ok:0,bad:0,hit(host,el,base=10)
 function lvChip(lv,mx,run,need){return`<span>المستوى <b class="num">${lv}</b><small> / ${mx}</small></span><i class="qdots" aria-hidden="true">${[...Array(need).keys()].map(i=>`<em class="${i<run?'on':''}"></em>`).join('')}</i>`}
 function runQuiz(cfg){return done=>{
   const id=curGame().id,MX=cfg.max||1,ad=MX>1,st=$('#stage');st.innerHTML=hudHTML(true)+(ad?'<div class="qlv" id="qlv"></div>':'')+'<div class="qp" id="qp"></div><div class="qo" id="qo"></div>';
+  const guarded=['fold','matrix','series','sw','brake','revspan','deduce'].includes(id);let closed=false;if(guarded)cleanup.push(()=>{closed=true});
   const s=scorer();let lv=ad?clamp(S.st.lv[id]||1,1,MX):1,run=0,cur,lock=false,t0,rts=[],lvs=[],wsum=0,peak=lv;const gen=cfg.make?cfg.make():cfg.gen;
   const showLv=()=>{if(ad)$('#qlv').innerHTML=lvChip(lv,MX,run,4)};showLv();
-  function next(){cur=gen(lv);$('#qp').innerHTML=cur.prompt;const qo=$('#qo');qo.className='qo c'+(cur.cols||2);qo.innerHTML='';qo.style.direction=cur.dir||'';
+  function next(){if(guarded&&closed)return;cur=gen(lv);$('#qp').innerHTML=cur.prompt;const qo=$('#qo');qo.className='qo c'+(cur.cols||2);qo.innerHTML='';qo.style.direction=cur.dir||'';
     cur.opts.forEach((o,i)=>{const b=document.createElement('button');b.className='opt '+(o.cls||'');b.innerHTML=o.html;b.onclick=()=>ans(i,b);qo.appendChild(b)});if(cur.mount)cur.mount($('#qp'));lock=false;t0=performance.now()}
-  function ans(i,b){if(lock)return;lock=true;const btns=$('#qo').children;if(cur.onAns)cur.onAns(i===cur.ans,i);lvs.push(lv);
+  function ans(i,b){if(lock||guarded&&(closed||!b||!st.contains(b)||b.disabled))return;lock=true;const btns=$('#qo').children;if(cur.onAns)cur.onAns(i===cur.ans,i);lvs.push(lv);
     if(i===cur.ans){rts.push(performance.now()-t0);wsum+=1+.12*(lv-1);s.hit(st,b);b.classList.add('ok');if(ad){if(++run>=4){run=0;if(lv<MX){lv++;peak=Math.max(peak,lv);sfx.lvl()}}showLv()}later(next,160)}
     else{s.miss(st,b);b.classList.add('no');btns[cur.ans].classList.add('ok');if(ad){run=0;if(lv>1)lv--;showLv()}later(next,520)}}
   keyH=e=>{if(!cur)return;let k=cur.keys&&cur.keys[e.key];if(k==null&&/^[1-4]$/.test(e.key)&&cur.opts.length<=4)k=+e.key-1;if(k!=null&&k<cur.opts.length){e.preventDefault();ans(k,$('#qo').children[k])}};
   next();
-  timeBar(cfg.dur,()=>{stopAll();if(ad){const l=lvs.slice(-8).sort((a,b)=>a-b);S.st.lv[id]=l.length?l[Math.floor(l.length/2)]:lv}if(gen.onEnd)gen.onEnd(s.ok,s.bad);
+  timeBar(cfg.dur,()=>{if(guarded&&closed)return;stopAll();if(ad){const l=lvs.slice(-8).sort((a,b)=>a-b);S.st.lv[id]=l.length?l[Math.floor(l.length/2)]:lv}if(gen.onEnd)gen.onEnd(s.ok,s.bad);
     const rt=rts.length?Math.round(rts.reduce((a,b)=>a+b)/rts.length):0;
     done({pts:s.pts,metric:gen.metric?gen.metric(s.ok,s.bad):(ad?wsum:s.ok)-s.bad,detail:`${s.ok} صحيحة · ${s.bad} خاطئة · متوسط الاستجابة ${(rt/1000).toFixed(2)} ث`+(ad?` · أعلى مستوى ${peak} من ${MX}`:'')+(gen.extra?gen.extra():'')})});
 }}
@@ -458,12 +459,12 @@ function runDual(){return done=>{
   const st=$('#stage');st.innerHTML=hudHTML(false)+`<div class="msg">قارن بالخطوة <b class="ltr">${n}</b> الماضية: الموقع؟ الحرف؟ أو كلاهما</div><div class="board" id="bd" style="grid-template-columns:repeat(3,1fr)"></div><div class="duo"><button class="match" id="bp">الموقع</button><button class="match" id="bl">الحرف</button></div>`;
   $('#ml').textContent=n+'-Back';$('#ml').style.fontSize='18px';
   const cells=[...Array(9)].map(()=>{const c=document.createElement('div');c.className='cell';c.style.fontSize='clamp(30px,10vw,46px)';$('#bd').appendChild(c);return c});
-  let i=-1,rp=false,rl=false,hit=0,fa=0,M=0,pts=0;
-  const press=ch=>{if(i<n)return;if(ch==='p'?rp:rl)return;ch==='p'?rp=true:rl=true;const arr=ch==='p'?P:L,b=$(ch==='p'?'#bp':'#bl');
+  let i=-1,rp=false,rl=false,hit=0,fa=0,M=0,pts=0,closed=false;cleanup.push(()=>{closed=true});
+  const press=ch=>{if(closed||i<n||i>=total||!st.contains(cells[0]))return;if(ch==='p'?rp:rl)return;ch==='p'?rp=true:rl=true;const arr=ch==='p'?P:L,b=$(ch==='p'?'#bp':'#bl');
     if(arr[i]===arr[i-n]){hit++;pts+=25*n;$('#sc').textContent=pts;sfx.ok(n);b.className='match hit';floatAt(st,...relPos(b,st),'+'+25*n)}else{fa++;sfx.bad();b.className='match miss'}later(()=>b.className='match',280)};
   $('#bp').onclick=()=>press('p');$('#bl').onclick=()=>press('l');
   keyH=e=>{const k=e.key.toLowerCase();if(k==='a'||e.key==='ArrowRight'){e.preventDefault();press('p')}if(k==='l'||e.key==='ArrowLeft'){e.preventDefault();press('l')}};
-  const step=()=>{if(i>=n){if(P[i]===P[i-n])M++;if(L[i]===L[i-n])M++}
+  const step=()=>{if(closed)return;if(i>=n){if(P[i]===P[i-n])M++;if(L[i]===L[i-n])M++}
     i++;rp=rl=false;if(i>=total){stopAll();end();return}
     $('#tl').textContent=(i+1)+'/'+total;const c=cells[P[i]];c.textContent=Ls[L[i]];c.classList.add('lit');sfx.lit();later(()=>{c.classList.remove('lit');c.textContent=''},1000)};
   every(step,2600);step();
@@ -509,7 +510,7 @@ function runDD(){return done=>{
   function pickC(v){if(phase!==1)return;phase=2;cAns=v;setBtns(false);btns[v].style.opacity=1;tone(560,.05);$('#m').textContent='أين ظهرت اللافتة الصفراء؟';
     f.innerHTML=R.map(([x,y],i)=>`<button class="ddslot" style="left:${x}%;top:${y}%" data-i="${i}" aria-label="موضع ${i+1}"></button>`).join('');
     f.querySelectorAll('.ddslot').forEach(b=>b.onclick=()=>pickP(+b.dataset.i,b))}
-  function pickP(i,b){if(phase!==2)return;phase=3;const good=cAns===center&&i===tpos,tb=f.querySelector(`[data-i="${tpos}"]`);tb.classList.add('right');tb.innerHTML=SIGN;
+  function pickP(i,b){if(phase!==2||!b.isConnected||!f.contains(b))return;phase=3;const good=cAns===center&&i===tpos,tb=f.querySelector(`[data-i="${tpos}"]`);tb.classList.add('right');tb.innerHTML=SIGN;
     if(good){ok++;durs.push(dur);const g=Math.round(clamp(6000/dur,5,150));pts+=g;$('#sc').textContent=pts;sfx.ok(2);floatAt(st,...relPos(b,st),'+'+g);dur=Math.max(17,dur*.82);$('#m').textContent='صحيح! سنسرّع العرض'}
     else{if(i!==tpos)b.classList.add('wrong');sfx.bad();$('#m').textContent=cAns!==center?`كانت ${center?'شاحنة':'سيارة'}`:'الموقع غير صحيح';dur=Math.min(900,dur*1.25)}
     showMs();btns.forEach(x=>x.style.opacity=.35);later(trialStart,good?650:1300)}
@@ -539,7 +540,7 @@ function runMOT(){return done=>{
       for(let i=0;i<balls.length;i++)for(let j=i+1;j<balls.length;j++){const a=balls[i],b=balls[j],dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy);if(d<2*r&&d>0){[a.vx,b.vx]=[b.vx,a.vx];[a.vy,b.vy]=[b.vy,a.vy];const o=(2*r-d)/2,ux=dx/d,uy=dy/d;a.x-=ux*o;a.y-=uy*o;b.x+=ux*o;b.y+=uy*o}}
       draw();if(now-t0<T)raf=requestAnimationFrame(tick);else{phase='pick';$('#m').textContent=`المس الكرات الـ${k} التي تابعتها`;draw()}};
     raf=requestAnimationFrame(tick);cleanup.push(()=>cancelAnimationFrame(raf))}
-  cv.onpointerdown=e=>{if(phase!=='pick')return;e.preventDefault();const rc=cv.getBoundingClientRect(),x=(e.clientX-rc.left)*W/rc.width,y=(e.clientY-rc.top)*W/rc.height;
+  cv.onpointerdown=e=>{if(phase!=='pick'||!cv.isConnected||!e.isPrimary||e.button!==0)return;const rc=cv.getBoundingClientRect();if(!rc.width||!rc.height)return;e.preventDefault();const x=(e.clientX-rc.left)*W/rc.width,y=(e.clientY-rc.top)*W/rc.height;
     let b=null,bd=r*1.6;balls.forEach(o=>{const d=Math.hypot(o.x-x,o.y-y);if(d<bd){bd=d;b=o}});if(!b)return;
     picks.has(b)?picks.delete(b):picks.add(b);tone(600,.05);draw();
     if(picks.size===k){phase='reveal';const hits=[...picks].filter(o=>o.t).length;total+=hits;draw();
@@ -574,7 +575,7 @@ function runLoci(){return done=>{
     const opts=shuffle([items[ti],...shuffle(items.filter(x=>x!==items[ti])).slice(0,2),...shuffle(ITEMS.filter(x=>!items.includes(x))).slice(0,1)]);
     $('#lp').innerHTML=`<div class="lq">ماذا وضعت في <b>${ROOMS[ti]}</b>؟</div><div class="qo c4">${opts.map(o=>`<button class="opt emo">${o}</button>`).join('')}</div>`;
     [...$('#lp').querySelectorAll('.opt')].forEach((b,j)=>b.onclick=()=>pickIt(opts[j],b));live=true}
-  function pickIt(v,b){if(!live)return;live=false;const good=v===items[ti];rooms[ti].querySelector('.lit').textContent=items[ti];
+  function pickIt(v,b){if(!live||!b.isConnected||!st.contains(b))return;live=false;const good=v===items[ti];rooms[ti].querySelector('.lit').textContent=items[ti];
     if(good){ok++;pts+=25;$('#sc').textContent=pts;sfx.ok(2);b.classList.add('ok');rooms[ti].classList.add('rok')}else{sfx.bad();b.classList.add('no');rooms[ti].classList.add('rno');[...$('#lp').querySelectorAll('.opt')].find(x=>x.textContent===items[ti]).classList.add('ok')}
     ti++;later(ask,good?500:1100)}
   function end(){stopAll();let nk=k;if(ok===k)nk=Math.min(9,k+1);else if(ok<k*.6)nk=Math.max(4,k-1);S.st.lv.loci=nk;
@@ -595,10 +596,14 @@ function runRacer(){return done=>{
   const PH=[{w:.5,t:'وازن بين الطريق والإشارات'},...shuffle([{w:.8,t:'الأولوية الآن: الطريق'},{w:.2,t:'الأولوية الآن: الإشارات'}])],ps=PH.map(()=>({i:0,a:0,h:0,t:0,f:0,n:0}));
   const setPh=k=>{ph=k;const e=$('#pr');if(!e)return;e.textContent=PH[k].t;e.className='prio '+(PH[k].w>.6?'road':PH[k].w<.4?'sig':'bal');e.classList.remove('flash');void e.offsetWidth;e.classList.add('flash');sfx.go()};setPh(0);later(()=>setPh(1),20000);later(()=>setPh(2),40000);
   const cx=y=>W/2+W*.22*Math.sin(y*.0055)+W*.08*Math.sin(y*.013+1.3);
-  const hold=(el,d)=>{el.onpointerdown=e=>{e.preventDefault();steer=d};el.onpointerup=el.onpointerleave=el.onpointercancel=()=>{if(steer===d)steer=0}};hold($('#L'),-1);hold($('#R'),1);
+  const hold=(el,d)=>{el.onpointerdown=e=>{e.preventDefault();steer=d};el.onpointerup=el.onpointerleave=el.onpointercancel=el.onlostpointercapture=()=>{if(steer===d)steer=0}};hold($('#L'),-1);hold($('#R'),1);
   cv.onpointerdown=cv.onpointermove=e=>{if(e.type==='pointermove'&&!e.buttons)return;const r=cv.getBoundingClientRect();carX=clamp((e.clientX-r.left)*W/r.width,CW/2,W-CW/2)};
   keyH=e=>{if(e.key==='ArrowLeft'){steer=-1;e.preventDefault()}if(e.key==='ArrowRight'){steer=1;e.preventDefault()}if(e.code==='Space'){e.preventDefault();press()}};
   const ku=e=>{if(e.key==='ArrowLeft'&&steer<0||e.key==='ArrowRight'&&steer>0)steer=0};document.addEventListener('keyup',ku);cleanup.push(()=>document.removeEventListener('keyup',ku));
+  const resetSteer=()=>{steer=0};
+  const hiddenSteer=()=>{if(document.hidden)resetSteer()};
+  window.addEventListener('blur',resetSteer);window.addEventListener('pagehide',resetSteer);document.addEventListener('visibilitychange',hiddenSteer);
+  cleanup.push(()=>{resetSteer();window.removeEventListener('blur',resetSteer);window.removeEventListener('pagehide',resetSteer);document.removeEventListener('visibilitychange',hiddenSteer)});
   $('#go').onclick=press;
   function press(){const b=$('#go');if(sig&&!sig.r){sig.r=1;const wS=1-PH[ph].w;if(sig.t){hits++;ps[ph].h++;pts+=Math.round(80*wS);sfx.ok(2);b.className='match hit'}else{fa++;ps[ph].f++;pts=Math.max(0,pts-Math.round(40*wS));sfx.bad();b.className='match miss'}}else{fa++;ps[ph].f++;sfx.bad();b.className='match miss'}$('#sc').textContent=pts;later(()=>b.className='match',250)}
   function spawn(){const t=Math.random()<.35,g=t?SIGS[0]:SIGS[1+rnd(4)];t?(tg++,ps[ph].t++):(nt++,ps[ph].n++);sig={t,r:0};$('#sl').innerHTML=sigSVG(g);$('#sl').classList.add('on');
@@ -710,7 +715,7 @@ function runFaces(){return done=>{
     const p=people[order[ti]],pool=people.filter(x=>x.f===p.f&&x!==p).map(x=>x.name),extra=shuffle((p.f?FN:MN).filter(x=>x!==p.name&&!pool.includes(x)));
     const opts=shuffle([p.name,...shuffle(pool).slice(0,3),...extra].slice(0,4));$('#tl').textContent=`جولة ${round}/2 · ${ti+1}/${n}`;
     $('#fc').innerHTML=faceSVG(p);$('#fo').innerHTML=opts.map(o=>`<button class="opt">${o}</button>`).join('');[...$('#fo').children].forEach((b,j)=>b.onclick=()=>ans(opts[j]===p.name,b,p));live=true}
-  function ans(ok,b,p){if(!live)return;live=false;if(ok){c[round-1]++;pts+=round===1?20:30;$('#sc').textContent=pts;sfx.ok(2);b.classList.add('ok')}else{sfx.bad();b.classList.add('no');[...$('#fo').children].find(x=>x.textContent===p.name).classList.add('ok')}
+  function ans(ok,b,p){if(!live||!b.isConnected||!st.contains(b))return;live=false;if(ok){c[round-1]++;pts+=round===1?20:30;$('#sc').textContent=pts;sfx.ok(2);b.classList.add('ok')}else{sfx.bad();b.classList.add('no');[...$('#fo').children].find(x=>x.textContent===p.name).classList.add('ok')}
     $('#fc').insertAdjacentHTML('beforeend',`<div class="fname">${p.name}</div><div class="fjob">${p.job}</div>`);ti++;later(ask,ok?650:1300)}
   function end(){stopAll();const acc=(c[0]+c[1])/(2*n);let nn=n;if(acc>=.85)nn=Math.min(8,n+1);else if(acc<.5)nn=Math.max(3,n-1);S.st.lv.faces=nn;
     done({pts,metric:acc*(.55+.45*clamp((n-3)/5,0,1)),detail:`الجولة الأولى ${c[0]}/${n}، والمراجعة ${c[1]}/${n}.${nn>n?' المرة الجاية: '+nn+' أشخاص.':''}`})}
@@ -726,21 +731,21 @@ function runMyList(){return done=>{
   st.innerHTML=`<div class="intro" style="padding-top:0"><h2>قائمتك الحقيقية</h2><p class="rdetail">مقاضي، مهام، نقاط كلمة… اكتب كل شيء في سطر (من 3 إلى 9). سأوزعها على أماكن البيت وأعلّمك تثبيتها.</p></div>
    <label class="lbl-in" for="ml-in">قائمتك</label><textarea id="ml-in" class="ta" rows="7" placeholder="حليب&#10;خبز&#10;موعد الطبيب الساعة 4&#10;أتصل على خالد&#10;شاحن الجوال"></textarea>
    <p class="msg" id="err"></p><button class="go-btn" id="bld">ابنِ قصر الذاكرة</button>${saved&&saved.items?`<button class="cta ghost" id="rev">اختبرني في قائمتي المحفوظة (${saved.items.length})</button>`:''}`;
-  $('#bld').onclick=()=>{const items=$('#ml-in').value.split('\n').map(s=>s.trim()).filter(Boolean).slice(0,9);if(items.length<3){$('#err').textContent='اكتب 3 أشياء على الأقل، كل واحد في سطر.';return}
+  const build=$('#bld');build.onclick=()=>{if(!build.isConnected)return;const items=$('#ml-in').value.split('\n').map(s=>s.trim()).filter(Boolean).slice(0,9);if(items.length<3){$('#err').textContent='اكتب 3 أشياء على الأقل، كل واحد في سطر.';return}
     if(new Set(items).size!==items.length){$('#err').textContent='في القائمة عناصر مكررة، احذف المكرر.';return}encode(items)};
-  const rv=$('#rev');if(rv)rv.onclick=()=>quiz(saved.items,true);
+  const rv=$('#rev');if(rv)rv.onclick=()=>{if(rv.isConnected)quiz(saved.items,true)};
   function encode(items){let i=0;st.innerHTML=hudHTML(false)+`<div class="msg" id="m">تخيّل كل شيء في مكانه بصورة غريبة ومتحركة</div><div class="loci" id="lc">${ROOMS.map((r,j)=>`<div class="lroom${j<items.length?'':' off'}"><span class="ln num">${j+1}</span><span class="lname">${r}</span></div>`).join('')}</div><div class="lpick" id="lp"></div><button class="go-btn" id="nx">التالي</button>`;
     const rooms=[...$('#lc').children];
     const step=()=>{if(i>=items.length){quiz(items,false);return}rooms.forEach(r=>r.classList.remove('cur'));rooms[i].classList.add('cur');$('#tl').textContent=`${i+1}/${items.length}`;
       $('#lp').innerHTML=`<div class="litem">${esc(items[i])}</div><div class="lhint">ضعه في <b>${ROOMS[i]}</b>: كيف يبدو هناك؟ ماذا يفعل؟</div>`;tone(500+i*40,.06);i++};
-    $('#nx').onclick=step;step()}
+    const nextButton=$('#nx');nextButton.onclick=()=>{if(nextButton.isConnected)step()};step()}
   function quiz(items,isReview){let ti=0,ok=0,live=false;const order=items.map((_,j)=>j);
     st.innerHTML=hudHTML(false)+`<div class="msg" id="m">${isReview?'مراجعة متباعدة: امشِ في البيت وتذكّر':'الآن امشِ نفس الطريق وتذكّر'}</div><div class="loci" id="lc">${ROOMS.map((r,j)=>`<div class="lroom${j<items.length?'':' off'}"><span class="ln num">${j+1}</span><span class="lname">${r}</span></div>`).join('')}</div><div class="lpick" id="lp"></div>`;
     const rooms=[...$('#lc').children];
     const ask=()=>{if(ti>=order.length){fin();return}rooms.forEach(r=>r.classList.remove('cur'));rooms[ti].classList.add('cur');$('#tl').textContent=`${ti+1}/${items.length}`;
       const opts=shuffle([items[ti],...shuffle(items.filter((_,j)=>j!==ti)).slice(0,3)]);
       $('#lp').innerHTML=`<div class="lq">ماذا وضعت في <b>${ROOMS[ti]}</b>؟</div><div class="qo c2">${opts.map(o=>`<button class="opt">${esc(o)}</button>`).join('')}</div>`;
-      [...$('#lp').querySelectorAll('.opt')].forEach((b,j)=>b.onclick=()=>{if(!live)return;live=false;const good=opts[j]===items[ti];if(good){ok++;sfx.ok(2);b.classList.add('ok');rooms[ti].classList.add('rok')}else{sfx.bad();b.classList.add('no');rooms[ti].classList.add('rno');[...$('#lp').querySelectorAll('.opt')][opts.indexOf(items[ti])].classList.add('ok')}
+      [...$('#lp').querySelectorAll('.opt')].forEach((b,j)=>b.onclick=()=>{if(!live||!b.isConnected||!st.contains(b))return;live=false;const good=opts[j]===items[ti];if(good){ok++;sfx.ok(2);b.classList.add('ok');rooms[ti].classList.add('rok')}else{sfx.bad();b.classList.add('no');rooms[ti].classList.add('rno');[...$('#lp').querySelectorAll('.opt')][opts.indexOf(items[ti])].classList.add('ok')}
         $('#sc').textContent=ok*25;ti++;later(ask,good?450:1100)});live=true};
     const fin=()=>{const prev=S.st.mylist&&S.st.mylist.items&&S.st.mylist.items.join('\n')===items.join('\n')?S.st.mylist:null,reviews=isReview&&prev?Math.max(0,(prev.reviews||0)+(ok/items.length>=.6?1:-1)):0;
       const gap=REVIEW_DAYS[Math.min(reviews,REVIEW_DAYS.length-1)];S.st.mylist={items,ts:prev?prev.ts:Date.now(),reviews,next:Date.now()+gap*864e5};S.save();
@@ -865,14 +870,14 @@ function runPM(){return done=>{
   function next(){if(el()>=DUR){end();return}trial++;cue=cueTrials.has(trial);if(cue)evTot++;cur=1+rnd(9);
     const pc=$('#pc');pc.className='qp pmcard'+(cue?(lv>=2?' cue2':' cue'):'');$('#dg').textContent=cur;live=true;const my=trial;
     later(()=>{if(live&&trial===my){live=false;tot++;later(next,150)}},2200)}
-  function parity(even){if(!live)return;live=false;tot++;const good=(cur%2===0)===even;if(good){ok++;pts+=5;tone(620,.04,'triangle')}else tone(160,.08,'sawtooth',.04);$('#sc').textContent=pts;stopTimersSoft();later(next,180)}
+  function parity(even){if(fin||!live)return;live=false;tot++;const good=(cur%2===0)===even;if(good){ok++;pts+=5;tone(620,.04,'triangle')}else tone(160,.08,'sawtooth',.04);$('#sc').textContent=pts;stopTimersSoft();later(next,180)}
   function stopTimersSoft(){} // timers are cleared by the next trial guard
   $('#ev').onclick=()=>parity(true);$('#od').onclick=()=>parity(false);
-  $('#star').onclick=()=>{const b=$('#star');if(live&&cue){live=false;evHit++;pts+=40;sfx.ok(3);b.className='match pmb hit';floatAt(st,...relPos(b,st),'+40');later(next,250)}else{evFA++;sfx.bad();b.className='match pmb miss'}setTimeout(()=>b.className='match pmb',260);$('#sc').textContent=pts};
-  $('#clk').onclick=()=>{const t=el(),b=$('#clk');let hit=false;[30,60].forEach((x,i)=>{if(!tHit[i]&&t>=x-4&&t<=x+6){tHit[i]=1;hit=true}});if(hit){pts+=50;sfx.ok(3);b.className='match pmb hit';floatAt(st,...relPos(b,st),'+50')}else{sfx.bad();b.className='match pmb miss'}setTimeout(()=>b.className='match pmb',260);$('#sc').textContent=pts};
-  $('#pk').onclick=()=>{peeks++;const t=Math.floor(el());$('#tl').textContent=`مضى ${t} ث`;later(()=>{const x=$('#tl');if(x)x.textContent='الوقت مخفي'},1200)};
+  $('#star').onclick=()=>{if(fin)return;const b=$('#star');if(live&&cue){live=false;evHit++;pts+=40;sfx.ok(3);b.className='match pmb hit';floatAt(st,...relPos(b,st),'+40');later(next,250)}else{evFA++;sfx.bad();b.className='match pmb miss'}later(()=>b.className='match pmb',260);$('#sc').textContent=pts};
+  $('#clk').onclick=()=>{if(fin)return;const t=el(),b=$('#clk');let hit=false;[30,60].forEach((x,i)=>{if(!tHit[i]&&t>=x-4&&t<=x+6){tHit[i]=1;hit=true}});if(hit){pts+=50;sfx.ok(3);b.className='match pmb hit';floatAt(st,...relPos(b,st),'+50')}else{sfx.bad();b.className='match pmb miss'}later(()=>b.className='match pmb',260);$('#sc').textContent=pts};
+  $('#pk').onclick=()=>{if(fin)return;peeks++;const t=Math.floor(el());$('#tl').textContent=`مضى ${t} ث`;later(()=>{const x=$('#tl');if(x)x.textContent='الوقت مخفي'},1200)};
   keyH=e=>{if(e.key==='ArrowRight')parity(true);if(e.key==='ArrowLeft')parity(false);if(e.key==='s'||e.key==='S')$('#star').click();if(e.key==='t'||e.key==='T')$('#clk').click()};
-  later(next,400);later(end,DUR*1000+50);
+  cleanup.push(()=>{fin=true;live=false});later(next,400);later(end,DUR*1000+50);
   function end(){if(fin)return;fin=true;stopAll();const ev=evTot?Math.max(0,evHit-evFA*.5)/evTot:0,tm=(tHit[0]+tHit[1])/2,og=tot?ok/tot:0,m=clamp(ev*.45+tm*.35+og*.2,0,1);let nl=lv;if(m>.8)nl=lv+1;else if(m<.45&&lv>1)nl=lv-1;S.st.lv.pm=nl;
     done({pts,metric:m,detail:`تذكرت الإطار الذهبي ${evHit} من ${evTot}، ومهمة الوقت ${tHit[0]+tHit[1]} من 2، ودقة التصنيف ${Math.round(og*100)}%. ${peeks?`ألقيت نظرة على الوقت ${arN(peeks,AW.times)}، وهذا جيد: مراقبة الوقت من أسرار من لا ينسون مواعيدهم.`:'لم تنظر للوقت أبدًا؛ جرّب المراقبة المتقطعة.'}`})}
 }}
@@ -910,7 +915,11 @@ function runNav(){return done=>{
   $('#pd').querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>move(b.dataset.d));
   $('#pk').onclick=()=>{if(phase!=='walk'||!peek)return;peek=0;$('#pk').disabled=true;$('#pk').textContent='خريطة (0)';render(true);later(()=>render(false),1800)};
   keyH=e=>{const k={ArrowUp:'N',ArrowDown:'S',ArrowLeft:'W',ArrowRight:'E'}[e.key];if(k){e.preventDefault();move(k)}};
-  let sx=0,sy=0;svg.onpointerdown=e=>{sx=e.clientX;sy=e.clientY};svg.onpointerup=e=>{const dx=e.clientX-sx,dy=e.clientY-sy;if(Math.max(Math.abs(dx),Math.abs(dy))<24)return;move(Math.abs(dx)>Math.abs(dy)?(dx>0?'E':'W'):(dy>0?'S':'N'))};
+  let swipe=null;
+  svg.onpointerdown=e=>{if(!e.isPrimary||e.button!==0)return;swipe={id:e.pointerId,x:e.clientX,y:e.clientY}};
+  const clearSwipe=e=>{if(swipe?.id===e.pointerId)swipe=null};
+  svg.onpointercancel=svg.onpointerleave=svg.onlostpointercapture=clearSwipe;
+  svg.onpointerup=e=>{if(!swipe||swipe.id!==e.pointerId)return;const dx=e.clientX-swipe.x,dy=e.clientY-swipe.y;swipe=null;if(Math.max(Math.abs(dx),Math.abs(dy))<24)return;move(Math.abs(dx)>Math.abs(dy)?(dx>0?'E':'W'):(dy>0?'S':'N'))};
   function end(){if(phase==='done')return;phase='done';stopAll();const eff=steps?Math.min(1,shortest/steps):0,found=next/m,mt=clamp(eff*found-(peek?0:.08),0,1);let nl=lv;if(mt>.75)nl=lv+1;else if(mt<.35&&lv>1)nl=lv-1;S.st.lv.nav=nl;
     done({pts:pts+Math.round(eff*found*200),metric:mt,detail:`وصلت إلى ${next} من ${m} نقاط، في ${arN(steps,AW.step)} (أقصر طريق ${shortest}). كفاءة طريقك ${Math.round(eff*100)}%.${bumps?` اصطدمت بالجدار ${arN(bumps,AW.times)}.`:''}`})}
 }}
@@ -993,7 +1002,7 @@ function runHawk(){return done=>{
       const t0=performance.now();let raf;const tick=()=>{if(performance.now()-t0>=dur){mask();return}raf=requestAnimationFrame(tick)};raf=requestAnimationFrame(tick);cleanup.push(()=>cancelAnimationFrame(raf))},650)}
   function mask(){let s='';for(let i=0;i<90;i++)s+=`<i style="left:${rnd(96)}%;top:${rnd(98)}%;transform:rotate(${rnd(180)}deg)"></i>`;f.innerHTML=`<div class="mask">${s}</div>`;
     later(()=>{$('#m').textContent='أين كان الطائر المختلف؟';f.innerHTML=P.map(([x,y],i)=>`<button class="ddslot" style="left:${x}%;top:${y}%" data-i="${i}" aria-label="موضع ${i+1}"></button>`).join('');f.querySelectorAll('.ddslot').forEach(b=>b.onclick=()=>pickP(+b.dataset.i,b));phase=1},250)}
-  function pickP(i,b){if(phase!==1)return;phase=2;const good=i===odd,t=f.querySelector(`[data-i="${odd}"]`);t.classList.add('right');
+  function pickP(i,b){if(phase!==1||!b.isConnected||!f.contains(b))return;phase=2;const good=i===odd,t=f.querySelector(`[data-i="${odd}"]`);t.classList.add('right');
     if(good){ok++;durs.push(dur);const g=Math.round(clamp(9000/dur,5,120));pts+=g;$('#sc').textContent=pts;sfx.ok(2);floatAt(st,...relPos(b,st),'+'+g);dur=Math.max(80,dur*.9)}else{b.classList.add('wrong');sfx.bad();dur=Math.min(2000,dur*1.25)}
     showMs();later(next,good?500:1100)}
   function end(){stopAll();const l=durs.slice(-6),thr=l.length?l.reduce((a,b)=>a+b)/l.length:dur;S.st.lv.hawkMs=Math.round(clamp(thr*1.25,250,1500));
@@ -1017,13 +1026,13 @@ function runXW(){return done=>{
     for(let r=0;r<R;r++)for(let c=0;c<C;c++){const b=document.createElement('button');if(X.grid[r][c]==null){b.className='xb';b.disabled=true}else{b.className='xcell'+(on.has(r+','+c)?' inw':'')+(r===cr&&c===cc?' cur':'')+(giv.has(r+','+c)?' giv':'');b.innerHTML=(num[r+','+c]?`<i>${num[r+','+c]}</i>`:'')+`<b>${user[r][c]||''}</b>`;b.onclick=()=>tapCell(r,c)}g.appendChild(b)}
     $('#xc').innerHTML=`<button class="xnav" id="xp" aria-label="السابق">›</button><span><b>${cur.n} ${cur.dir==='a'?'أفقي':'عمودي'}:</b> ${cur.clue} <span class="muted">(${cur.w.length} حروف)</span></span><button class="xnav" id="xn" aria-label="التالي">‹</button>`;
     $('#xp').onclick=()=>step(-1);$('#xn').onclick=()=>step(1)}
-  function step(d){const i=X.words.indexOf(cur);cur=X.words[(i+d+X.words.length)%X.words.length];ci=Math.max(0,cellsOf(cur).findIndex(([r,c])=>!user[r][c]));draw()}
+  function step(d){if(solved)return;const i=X.words.indexOf(cur);cur=X.words[(i+d+X.words.length)%X.words.length];ci=Math.max(0,cellsOf(cur).findIndex(([r,c])=>!user[r][c]));draw()}
   ci=Math.max(0,cellsOf(cur).findIndex(([r,c])=>!user[r][c]));
-  function tapCell(r,c){const ws=X.words.filter(w=>cellsOf(w).some(([a,b])=>a===r&&b===c));const[cr,cc]=cellsOf(cur)[ci];let w;
+  function tapCell(r,c){if(solved)return;const ws=X.words.filter(w=>cellsOf(w).some(([a,b])=>a===r&&b===c));const[cr,cc]=cellsOf(cur)[ci];let w;
     if(ws.includes(cur))w=(cr===r&&cc===c&&ws.length>1)?ws.find(x=>x!==cur):cur;else w=ws[0];cur=w;ci=cellsOf(cur).findIndex(([a,b])=>a===r&&b===c);draw()}
   function type(ch){if(solved)return;const cs=cellsOf(cur);while(ci<cs.length-1&&giv.has(cs[ci].join(',')))ci++;const[r,c]=cs[ci];if(giv.has(r+','+c))return;user[r][c]=ch;tone(560,.03);if(ci<cs.length-1)ci++;check(false);draw()}
-  function del(){const cs=cellsOf(cur);let[r,c]=cs[ci];if((!user[r][c]||giv.has(r+','+c))&&ci>0){ci--;[r,c]=cs[ci]}if(!giv.has(r+','+c))user[r][c]='';draw()}
-  function check(manual){let filled=0,right=0;for(let r=0;r<R;r++)for(let c=0;c<C;c++)if(X.grid[r][c]){if(user[r][c])filled++;if(user[r][c]===X.grid[r][c])right++}
+  function del(){if(solved)return;const cs=cellsOf(cur);let[r,c]=cs[ci];if((!user[r][c]||giv.has(r+','+c))&&ci>0){ci--;[r,c]=cs[ci]}if(!giv.has(r+','+c))user[r][c]='';draw()}
+  function check(manual){if(solved)return;let filled=0,right=0;for(let r=0;r<R;r++)for(let c=0;c<C;c++)if(X.grid[r][c]){if(user[r][c])filled++;if(user[r][c]===X.grid[r][c])right++}
     if(right===total){solved=true;fin(true);return}if(manual){checks++;[...$('#xg').children].forEach((b,i)=>{const r=Math.floor(i/C),c=i%C;if(X.grid[r][c]&&user[r][c]&&user[r][c]!==X.grid[r][c])b.classList.add('bad')});sfx.bad()}
     $('#sc').textContent=right*10}
   const kb=$('#xk');[...XW_KEYS,'⌫'].forEach(k=>{const b=document.createElement('button');b.textContent=k;b.onclick=()=>k==='⌫'?del():type(k);kb.appendChild(b)});
@@ -1084,22 +1093,22 @@ function symPattern(sym,lv){const g=[...Array(8)].map(()=>Array(8).fill(0));for(
   if(!sym){const k=lv>=5?1:lv>=3?2:3;for(let i=0;i<k;i++){const r=rnd(8),c=4+rnd(4);g[r][c]^=1}if(g.every(row=>row.every((v,c)=>v===row[7-c])))g[rnd(8)][4+rnd(4)]^=1}return g}
 function symGridSVG(g){let s='';g.forEach((row,r)=>row.forEach((v,c)=>{if(v)s+=`<rect x="${c*10+1}" y="${r*10+1}" width="8.6" height="8.6" rx="1.2"/>`}));return`<svg viewBox="0 0 82 82" class="symg"><rect x=".5" y=".5" width="81" height="81" rx="4" fill="none" stroke="var(--line)"/><g fill="var(--c)">${s}</g></svg>`}
 function runSymSpan(){return done=>{
-  const SETS=6,st=$('#stage');let k=clamp((S.st.lv.symspan||3)-1,2,7),set=0,pos=[],picks=[],judg=0,jok=0,score=0,best=0,pts=0,wrongRun=0,live=false,item=0,jt=null;const k0=k;
+  const SETS=6,st=$('#stage');let k=clamp((S.st.lv.symspan||3)-1,2,7),set=0,pos=[],picks=[],judg=0,jok=0,score=0,best=0,pts=0,wrongRun=0,live=false,item=0,jt=null;const k0=k;let closed=false;cleanup.push(()=>{closed=true});
   st.innerHTML=hudHTML(false)+'<div class="msg" id="m"></div><div class="symst" id="ss"></div><div class="duo" id="jb" hidden><button class="match" id="jy">متماثل</button><button class="match" id="jn">غير متماثل</button></div>';
   $('#ml').innerHTML=`<span class="num" style="font-size:16px">طول ${k}</span>`;
   const grid=(lit,clickable)=>`<div class="sgrid">${[...Array(16).keys()].map(i=>`<button class="sgc${lit===i?' lit':''}${picks.includes(i)?' pk':''}" data-i="${i}" ${clickable?'':'disabled'}>${picks.includes(i)?picks.indexOf(i)+1:''}</button>`).join('')}</div>`;
   function newSet(){if(set>=SETS){end();return}set++;item=0;pos=[];picks=[];$('#tl').textContent=`مجموعة ${set}/${SETS}`;$('#ml').innerHTML=`<span class="num" style="font-size:16px">طول ${k}</span>`;nextItem()}
   function nextItem(){if(item>=k){recall();return}item++;const sym=Math.random()<.5,g=symPattern(sym,k);$('#m').textContent=`هل الشكل متماثل يمينًا ويسارًا؟ (${item}/${k})`;
     $('#ss').innerHTML=symGridSVG(g);$('#jb').hidden=false;live=true;const t0=performance.now(),lim=k>=5?5000:6500;
-    const ans=v=>{if(!live)return;live=false;clearTimeout(jt);judg++;if(v===sym){jok++;tone(640,.05)}else sfx.bad();$('#jb').hidden=true;flash()};
+    const turn=set+':'+item;const ans=v=>{if(closed||!live||turn!==set+':'+item||$('#jb').hidden)return;live=false;clearTimeout(jt);judg++;if(v===sym){jok++;tone(640,.05)}else sfx.bad();$('#jb').hidden=true;flash()};
     $('#jy').onclick=()=>ans(true);$('#jn').onclick=()=>ans(false);keyH=e=>{if(e.key==='ArrowRight')ans(true);else if(e.key==='ArrowLeft')ans(false)};
     jt=setTimeout(()=>{if(live){$('#m').textContent='انتهى الوقت';ans(null)}},lim);cleanup.push(()=>clearTimeout(jt))}
   function flash(){keyH=null;let p;do p=rnd(16);while(pos.includes(p));pos.push(p);$('#m').textContent='احفظ مكان المربع';$('#ss').innerHTML=grid(p,false);sfx.lit();
     later(()=>{$('#ss').innerHTML=grid(-1,false);later(nextItem,300)},900)}
-  function recall(){picks=[];$('#m').textContent=`المس المربعات بنفس الترتيب (${k})`;$('#jb').hidden=true;draw();live=true}
-  function draw(){$('#ss').innerHTML=grid(-1,true)+'<div class="symact"><button class="cta ghost" id="sclr">مسح</button></div>';
-    $('#ss').querySelectorAll('.sgc').forEach(b=>b.onclick=()=>{if(!live)return;const i=+b.dataset.i;if(picks[picks.length-1]===i)picks.pop();else if(!picks.includes(i))picks.push(i);tone(520+picks.length*60,.05);if(picks.length===k)check();else draw()});
-    $('#sclr').onclick=()=>{picks=[];draw()}}
+  function recall(){picks=[];$('#m').textContent=`المس المربعات بنفس الترتيب (${k})`;$('#jb').hidden=true;live=true;draw()}
+  function draw(){$('#ss').innerHTML=grid(-1,live)+'<div class="symact"><button class="cta ghost" id="sclr" '+(live?'':'disabled')+'>مسح</button></div>';
+    $('#ss').querySelectorAll('.sgc').forEach(b=>b.onclick=()=>{if(closed||!live||!st.contains(b)||b.disabled)return;const i=+b.dataset.i;if(picks[picks.length-1]===i)picks.pop();else if(!picks.includes(i))picks.push(i);tone(520+picks.length*60,.05);if(picks.length===k)check();else draw()});
+    const clear=$('#sclr');clear.onclick=()=>{if(closed||!live||!st.contains(clear)||clear.disabled)return;picks=[];draw()}}
   function check(){live=false;draw();const right=picks.filter((p,i)=>p===pos[i]).length;score+=right;const all=right===k;
     $('#ss').querySelectorAll('.sgc').forEach(b=>{const i=+b.dataset.i,j=picks.indexOf(i);if(j>=0)b.classList.add(pos[j]===i?'okc':'noc');else if(pos.includes(i))b.classList.add('miss')});
     if(all){const g=k*30;pts+=g;$('#sc').textContent=pts;sfx.lvl();floatAt(st,...relPos($('#ss'),st),'+'+g);best=Math.max(best,k);wrongRun=0;$('#m').textContent='ممتاز! المجموعة التالية أطول';k=Math.min(7,k+1)}
@@ -1167,7 +1176,7 @@ function genFold(lv){return lv>=4&&Math.random()<.35?genCube():genPaper(lv)}
 /* ================= v12: metacognition — confidence calibration (Carpenter et al. 2019) ================= */
 Object.assign(I,{conf:'<svg viewBox="0 0 48 48" fill="#0A0E1C"><circle cx="10" cy="14" r="3"/><circle cx="17" cy="22" r="3"/><circle cx="9" cy="28" r="3"/><circle cx="31" cy="12" r="3"/><circle cx="38" cy="19" r="3"/><circle cx="32" cy="26" r="3"/><circle cx="40" cy="30" r="3"/><rect x="4" y="38" width="40" height="5" rx="2.5" opacity=".3"/><rect x="4" y="38" width="28" height="5" rx="2.5"/></svg>'});
 function runConf(){return done=>{
-  const N=24,st=$('#stage'),CONF=[50,60,70,80,90,100];let d=clamp(S.st.lv.confD||10,2,16),trial=0,run=0,cur=null,phase=0,pick1=-1,pts=0;const R=[];
+  const N=24,st=$('#stage'),CONF=[50,60,70,80,90,100];let d=clamp(S.st.lv.confD||10,2,16),trial=0,run=0,cur=null,phase=0,pick1=-1,pts=0;const R=[];let closed=false;cleanup.push(()=>{closed=true});
   st.innerHTML=hudHTML(false)+`<div class="msg" id="m"></div><div class="cfield" id="cf"></div><div class="cside ltr" id="cs"><button class="match" id="cl">◀ اليسار</button><button class="match" id="cr">اليمين ▶</button></div><div class="cconf" id="cc" hidden><span>كم أنت متأكد؟</span><div class="ltr">${CONF.map((c,i)=>`<button data-i="${i}">${c}%</button>`).join('')}</div></div>`;
   $('#tl').textContent='0/'+N;
   const box=(inner)=>`<svg viewBox="0 0 100 100" class="cbox"><rect x="1" y="1" width="98" height="98" rx="10" fill="rgba(var(--tint),.06)" stroke="var(--line)"/>${inner}</svg>`;
@@ -1178,9 +1187,9 @@ function runConf(){return done=>{
     let A,B;if(kind==='dots'){const base=24+rnd(10),diff=Math.max(1,Math.round(d*.7));A=base;B=base+diff}else{const base=34+rnd(16);A=base;B=base+Math.max(.6,d*.45)}
     const L=big?A:B,Rr=big?B:A;const mk=v=>kind==='dots'?dots(v):bar(v);
     $('#cf').innerHTML=`<div class="ltr cpair">${box(mk(L))}${box(mk(Rr))}</div>`;cur.ans=big?1:0;
-    later(()=>{if(cur&&phase===0)$('#cf').innerHTML=`<div class="ltr cpair">${box('')}${box('')}</div>`},kind==='dots'?900:700)}
-  function choose(i){if(phase!==0)return;phase=1;pick1=i;$('#cf').innerHTML=`<div class="ltr cpair">${box('')}${box('')}</div>`;tone(600,.04);$('#cs').hidden=true;$('#cc').hidden=false;$('#m').textContent='كم أنت متأكد من إجابتك؟'}
-  function rate(ci){if(phase!==1)return;phase=2;const c=CONF[ci],ok=pick1===cur.ans,p=c/100,sc=Math.round(100*(1-((ok?1:0)-p)**2))-75;pts+=sc;$('#sc').textContent=pts;R.push({ok,c});
+    const ticket=trial;later(()=>{if(!closed&&cur&&phase===0&&ticket===trial)$('#cf').innerHTML=`<div class="ltr cpair">${box('')}${box('')}</div>`},kind==='dots'?900:700)}
+  function choose(i){if(closed||phase!==0)return;phase=1;pick1=i;$('#cf').innerHTML=`<div class="ltr cpair">${box('')}${box('')}</div>`;tone(600,.04);$('#cs').hidden=true;$('#cc').hidden=false;$('#m').textContent='كم أنت متأكد من إجابتك؟'}
+  function rate(ci){if(closed||phase!==1)return;phase=2;const c=CONF[ci],ok=pick1===cur.ans,p=c/100,sc=Math.round(100*(1-((ok?1:0)-p)**2))-75;pts+=sc;$('#sc').textContent=pts;R.push({ok,c});
     if(ok){sfx.ok(1);if(++run>=2){run=0;d=Math.max(1,d*.85)}}else{sfx.bad();run=0;d=Math.min(16,d*1.2)}
     floatAt(st,...relPos($('#cc'),st),(sc>=0?'+':'')+sc,sc<0);$('#m').textContent=ok?`صحيح ✓ · ثقتك ${c}%`:`خطأ ✗ · كانت ثقتك ${c}%`;later(next,ok?700:1100)}
   $('#cl').onclick=()=>choose(0);$('#cr').onclick=()=>choose(1);$('#cc').querySelectorAll('button').forEach(b=>b.onclick=()=>rate(+b.dataset.i));
@@ -1207,7 +1216,7 @@ function runRadar(){return done=>{
     const b=document.createElement('button');b.className='rdt';b.style.left=x+'%';b.style.top=y+'%';b.setAttribute('aria-label',isT?'هدف':'ليس هدفًا');
     b.innerHTML=`<svg viewBox="-12 -12 24 24">${kind==='t'?SHP.d(0,0,9,'#FF4D6D'):kind==='d'?SHP.d(0,0,9,`hsl(${350-hueGap} 80% 60%)`):SHP.c(0,0,8,'#4BE08A')}</svg>`;
     isT?tg++:nt++;const t0=performance.now();let done1=false;
-    b.onpointerdown=e=>{e.preventDefault();if(done1||ended)return;done1=true;const rt=performance.now()-t0;
+    b.onpointerdown=e=>{if(done1||ended||!b.isConnected||!e.isPrimary||e.button!==0)return;e.preventDefault();done1=true;const rt=performance.now()-t0;
       if(isT){hits++;rts.push(rt);const g=Math.round(clamp(20-rt/80,6,18));pts+=g;$('#sc').textContent=pts;sfx.ok(1);b.classList.add('hit');floatAt(st,...relPos(b,st),'+'+g)}
       else{fa++;pts=Math.max(0,pts-10);$('#sc').textContent=pts;sfx.bad();b.classList.add('bad')}later(()=>b.remove(),220)};
     f.appendChild(b);later(()=>{if(!done1){done1=true;if(isT)miss++;b.classList.add('gone');later(()=>b.remove(),200)}},mode==='focus'?life*.8:life);
@@ -1234,15 +1243,16 @@ function runPiano(){return done=>{
   const ear=(L.pianoLen||3)>6,showKeys=()=>!ear;
   st.innerHTML=hudHTML(false)+`<div class="msg" id="m"></div><div class="pkeys" id="pk">${PNOTE.map((_,i)=>`<button type="button" class="pkey" data-i="${i}" style="--k:${PCOL[i]}" aria-label="اعزف نغمة ${PNAME[i]}"><span>${PNAME[i]}</span></button>`).join('')}</div><button class="cta ghost" id="prp">أعد سماع اللحن</button>`;
   const keys=[...$('#pk').children];keys.forEach((b,i)=>{b.onclick=()=>press(i,b)});
-  const flash=(i,ms=300)=>{const b=keys[i];b.classList.add('on');setTimeout(()=>b.classList.remove('on'),ms)};
+  const flashTokens=new Map();cleanup.push(()=>{live=false;flashTokens.clear();keys.forEach(b=>b.classList.remove('on','bad'))});
+  const flash=(i,ms=300)=>{const b=keys[i],token={};flashTokens.set(i,token);b.classList.add('on');later(()=>{if(flashTokens.get(i)!==token)return;flashTokens.delete(i);b.classList.remove('on')},ms)};
   function play(){live=false;$('#m').textContent=showKeys()?'استمع وراقب اللحن…':'استمع جيدًا (بالأذن فقط)…';const gap=Math.max(330,560-len*15);
     seq.forEach((n,j)=>{later(()=>{pianoNote(n);if(showKeys())flash(n,gap*.7)},400+j*gap)});later(()=>{live=true;pos=0;$('#m').textContent=`دورك: اعزف اللحن (${len} نغمات)`},400+seq.length*gap+150)}
   function newRound(){if(round>=R||fails>=3){end();return}round++;$('#tl').textContent=`لحن ${round}/${R}`;$('#ml').innerHTML=`<span class="num" style="font-size:16px">طول ${len}</span>`;
     seq=[];for(let k=0;k<len;k++){let n;do n=rnd(7);while(k&&Math.abs(n-seq[k-1])>4);seq.push(n)}play()}
   $('#prp').onclick=()=>{if(!live)return;replays++;play()};
-  function press(i,b){pianoNote(i,.35);flash(i,180);if(!live)return;
+  function press(i,b){if(!live||!b.isConnected)return;pianoNote(i,.35);flash(i,180);
     if(i===seq[pos]){pos++;if(pos===seq.length){live=false;const g=len*20;pts+=g;$('#sc').textContent=pts;floatAt(st,...relPos($('#pk'),st),'+'+g);best=Math.max(best,len);fails=0;$('#m').textContent='أحسنت! اللحن التالي أطول';len=Math.min(12,len+1);later(newRound,1100)}}
-    else{live=false;b.classList.add('bad');setTimeout(()=>b.classList.remove('bad'),400);fails++;$('#m').textContent=`خطأ في النغمة ${pos+1}. ${fails>=3?'':'نجرب لحنًا آخر بنفس الطول.'}`;if(fails>=2&&len>3){len--;fails=Math.min(fails,1)}later(newRound,1300)}}
+    else{live=false;b.classList.add('bad');later(()=>b.classList.remove('bad'),400);fails++;$('#m').textContent=`خطأ في النغمة ${pos+1}. ${fails>=3?'':'نجرب لحنًا آخر بنفس الطول.'}`;if(fails>=2&&len>3){len--;fails=Math.min(fails,1)}later(newRound,1300)}}
   function end(){stopAll();L.pianoLen=best>len0?best:best===len0?len0:Math.max(3,len0-1);
     done({pts,metric:best,detail:`أطول لحن عزفته من الذاكرة: ${best?arN(best,['نغمة واحدة','نغمتين','نغمات','نغمة']):'—'}.${replays?` أعدت السماع ${arN(replays,['مرة واحدة','مرتين','مرات','مرة'])}.`:''} ${(L.pianoLen||3)>6?'من الآن: الألحان بالأذن فقط بدون إضاءة المفاتيح.':''}`})}
   newRound();
@@ -1279,7 +1289,7 @@ function runScene(){return done=>{
   const qs=[Q[0],...shuffle(Q.slice(1)).slice(0,nq-1)];let qi=0,ok=0,pts=0;
   function ask(){if(qi>=qs.length){end();return}const[q,a,pool]=qs[qi],opts=shuffle([a,...shuffle([...new Set(pool)].filter(x=>x!==a)).slice(0,Math.min(3,new Set(pool).size-1))]);$('#tl').textContent=`${qi+1}/${qs.length}`;
     st.innerHTML=hudHTML(false).replace('id="sc">0','id="sc">'+pts)+`<div class="qp"><div class="sub">${q}</div></div><div class="qo c2" id="qq">${opts.map(o=>`<button class="opt">${o}</button>`).join('')}</div>`;$('#tl').textContent=`${qi+1}/${qs.length}`;
-    [...$('#qq').children].forEach((b,j)=>b.onclick=()=>{const good=opts[j]===a;[...$('#qq').children].forEach(x=>x.disabled=true);if(good){ok++;pts+=25;sfx.ok(2);b.classList.add('ok')}else{sfx.bad();b.classList.add('no');[...$('#qq').children][opts.indexOf(a)].classList.add('ok')}qi++;later(ask,good?550:1200)})}
+    const question=qi; [...$('#qq').children].forEach((b,j)=>b.onclick=()=>{if(b.disabled||!b.isConnected||qi!==question)return;const good=opts[j]===a;[...$('#qq').children].forEach(x=>x.disabled=true);if(good){ok++;pts+=25;sfx.ok(2);b.classList.add('ok')}else{sfx.bad();b.classList.add('no');[...$('#qq').children][opts.indexOf(a)].classList.add('ok')}qi++;later(ask,good?550:1200)})}
   function end(){stopAll();const m=ok/qs.length;let nl=lv;if(m>=.8)nl=Math.min(6,lv+1);else if(m<.5&&lv>1)nl=lv-1;S.st.lv.scene=nl;
     done({pts:Math.round(pts*(1+.12*(lv-1))),metric:m*(1+.06*(lv-1)),detail:`أجبت عن ${ok} من ${qs.length} تفاصيل بشكل صحيح. ${m<.7?'المرة الجاية: سمِّ التفاصيل في رأسك أثناء المشاهدة («قميص أحمر، يحمل تفاحة، دخل من اليمين»).':'ذاكرتك للتفاصيل الدقيقة قوية.'}`})}
 }}
@@ -1309,7 +1319,7 @@ function runGlance(){return done=>{
     const ord=shuffle(objs.map((o,i)=>({o,slot:slots[i]})));pair=ord.filter(x=>x.o===base).map(x=>x.slot);
     let t=700;ord.forEach(x=>{later(()=>{f.innerHTML=`<div class="hb" style="left:${P[x.slot][0]}%;top:${P[x.slot][1]}%">${item(x.o)}</div>`},t);later(()=>{f.innerHTML='<div class="fix">+</div>'},t+dur);t+=dur+120});
     later(()=>{phase=1;$('#m').textContent='أين ظهر الشكلان المتطابقان؟ المس الموضعين';f.innerHTML=P.map(([x,y],i)=>`<button class="ddslot" style="left:${x}%;top:${y}%" data-i="${i}" aria-label="موضع ${i+1}"></button>`).join('');f.querySelectorAll('.ddslot').forEach(b=>b.onclick=()=>tap(+b.dataset.i,b))},t+150)}
-  function tap(i,b){if(phase!==1||picks.includes(i))return;picks.push(i);b.classList.add('pk');tone(600,.04);if(picks.length<2)return;phase=2;
+  function tap(i,b){if(phase!==1||!b.isConnected||!f.contains(b)||picks.includes(i))return;picks.push(i);b.classList.add('pk');tone(600,.04);if(picks.length<2)return;phase=2;
     const good=pair.every(p=>picks.includes(p));pair.forEach(p=>f.querySelector(`[data-i="${p}"]`).classList.add('right'));
     if(good){ok++;durs.push(dur);const g=Math.round(clamp(8000/dur,5,120));pts+=g;$('#sc').textContent=pts;sfx.ok(2);floatAt(st,...relPos(b,st),'+'+g);dur=Math.max(60,dur*.88)}else{picks.filter(p=>!pair.includes(p)).forEach(p=>f.querySelector(`[data-i="${p}"]`).classList.add('wrong'));sfx.bad();dur=Math.min(900,dur*1.22)}
     showMs();later(next,good?600:1200)}
@@ -1338,9 +1348,9 @@ function runJuggle(){return done=>{
     const t0=performance.now();let last=t0,raf;const tick=now=>{const dt=Math.min(40,now-last);last=now;
       if(phase!=='pick'&&phase!=='done'){balls.forEach(b=>{b.x+=b.vx*dt;b.y+=b.vy*dt;if(b.x<r){b.x=r;b.vx=Math.abs(b.vx)}if(b.x>W-r){b.x=W-r;b.vx=-Math.abs(b.vx)}if(b.y<r){b.y=r;b.vy=Math.abs(b.vy)}if(b.y>W-r){b.y=W-r;b.vy=-Math.abs(b.vy)}});
         for(let i=0;i<balls.length;i++)for(let j=i+1;j<balls.length;j++){const a=balls[i],c=balls[j],dx=c.x-a.x,dy=c.y-a.y,d=Math.hypot(dx,dy);if(d<2*r&&d>0){[a.vx,c.vx]=[c.vx,a.vx];[a.vy,c.vy]=[c.vy,a.vy];const o=(2*r-d)/2,ux=dx/d,uy=dy/d;a.x-=ux*o;a.y-=uy*o;c.x+=ux*o;c.y+=uy*o}}}
-      draw();if(phase!=='done')raf=requestAnimationFrame(tick)};raf=requestAnimationFrame(tick);cleanup.push(()=>cancelAnimationFrame(raf))}
-  cv.onpointerdown=e=>{if(phase!=='pick')return;e.preventDefault();const rc=cv.getBoundingClientRect(),x=(e.clientX-rc.left)*W/rc.width,y=(e.clientY-rc.top)*W/rc.height;let b=null,bd=r*1.5;balls.forEach(o=>{const d=Math.hypot(o.x-x,o.y-y);if(d<bd&&!o.hit){bd=d;b=o}});if(!b)return;
-    const want=mode==='b'?balls.length-tapI:tapI+1;if(b.num===want){b.hit=true;b.show=b.num;tapI++;tone(500+tapI*70,.06);
+      draw();if(phase!=='done'&&phase!=='pick')raf=requestAnimationFrame(tick)};raf=requestAnimationFrame(tick);cleanup.push(()=>cancelAnimationFrame(raf))}
+  cv.onpointerdown=e=>{if(phase!=='pick'||!cv.isConnected||!e.isPrimary||e.button!==0)return;const rc=cv.getBoundingClientRect();if(!rc.width||!rc.height)return;e.preventDefault();const x=(e.clientX-rc.left)*W/rc.width,y=(e.clientY-rc.top)*W/rc.height;let b=null,bd=r*1.5;balls.forEach(o=>{const d=Math.hypot(o.x-x,o.y-y);if(d<bd&&!o.hit){bd=d;b=o}});if(!b)return;
+    const want=mode==='b'?balls.length-tapI:tapI+1;if(b.num===want){b.hit=true;b.show=b.num;tapI++;tone(500+tapI*70,.06);if(tapI<balls.length)draw();
       if(tapI===balls.length){phase='done';ok++;const g=balls.length*25+L*5;pts+=g;$('#sc').textContent=pts;sfx.lvl();floatAt(st,...relPos(cv,st),'+'+g);$('#m').textContent='ممتاز!';L=Math.min(10,L+1);peak=Math.max(peak,L);draw();later(setup,1100)}}
     else{phase='done';b.bad=true;balls.forEach(o=>o.show=o.num);lives--;$('#ml').innerHTML=hearts(lives);sfx.bad();$('#m').textContent=`الدائرة الصحيحة كانت رقم ${want}`;L=Math.max(1,L-1);draw();later(setup,1600)}};
   function end(){stopAll();S.st.lv.juggle=L;done({pts,metric:ok*(1+.1*(peak-1)),detail:`أكملت ${ok} من ${round} جولات، وأعلى مستوى وصلته ${peak} من 10.${peak>=5?' في المستويات العالية تختبر الترتيب العكسي والعشوائي.':''}`})}
@@ -1358,7 +1368,7 @@ function runCrash(){return done=>{
     const show=Math.max(1200,2400+k*250-trial*40);later(()=>{cf.innerHTML='<div class="crnoise"></div>';$('#m').textContent='…'},show);
     later(()=>{const all=shuffle([...items,extra]);newIdx=all.indexOf(extra);cf.innerHTML=all.map((o,i)=>`<button class="cri" style="left:${o.p[0]}%;top:${o.p[1]}%" data-i="${i}">${o.e}</button>`).join('');live=true;$('#m').textContent='ما الشيء الجديد الذي ظهر؟';
       cf.querySelectorAll('button').forEach(b=>b.onclick=()=>pickIt(+b.dataset.i,b))},show+900)}
-  function pickIt(i,b){if(!live)return;live=false;const good=i===newIdx;cf.querySelector(`[data-i="${newIdx}"]`).classList.add('right');
+  function pickIt(i,b){if(!live||!b.isConnected||!cf.contains(b))return;live=false;const good=i===newIdx;cf.querySelector(`[data-i="${newIdx}"]`).classList.add('right');
     if(good){ok++;best=Math.max(best,k);const g=k*10;pts+=g;$('#sc').textContent=pts;sfx.ok(2);floatAt(st,...relPos(b,st),'+'+g);k=Math.min(14,k+1)}else{b.classList.add('wrong');sfx.bad();k=Math.max(3,k-1)}later(next,good?700:1300)}
   function end(){stopAll();S.st.lv.crash=best>k0?best:best===k0?k0:Math.max(3,k0-1);done({pts,metric:best,detail:`اكتشفت الدخيل ${ok} من ${N} مرات، وأكبر مشهد أتقنته فيه ${arN(best||0,['شيء واحد','شيئان','أشياء','شيئًا'])}.`})}
   next();
@@ -1376,8 +1386,8 @@ function runMMap(){return done=>{
     later(()=>{const f=TX[tx][1],moved=objs.map(o=>{const[r2,c2]=f(o.r,o.c,n);return{...o,r:r2,c:c2}}),anc=moved.slice(0,anchors),rest=moved.slice(anchors);let placed=[],sel=null;if(window.__test)window.__mm={rest,n};
       $('#m').innerHTML=hideText?'الشبكة تحركت: استدل من الشيء الثابت وأكمل الباقي':`الشبكة <b>${TX[tx][0]}</b>. أعد بناءها`;
       const draw=()=>{$('#mmw').innerHTML=grid((r,c)=>{const a=anc.find(o=>o.r===r&&o.c===c);if(a)return{e:a.e,cls:'anc'};const p=placed.find(o=>o.r===r&&o.c===c);return p?{e:p.e,cls:'pl'}:null},true)+`<div class="mmtray">${rest.filter(o=>!placed.some(p=>p.e===o.e)).map(o=>`<button class="mmt${sel===o.e?' on':''}" data-e="${o.e}">${o.e}</button>`).join('')}</div>`;
-        $('#mmw').querySelectorAll('.mmt').forEach(b=>b.onclick=()=>{sel=b.dataset.e;tone(560,.03);draw()});
-        $('#mmw').querySelectorAll('.mmc').forEach(b=>b.onclick=()=>{const i=+b.dataset.i,r=Math.floor(i/n),c=i%n;if(anc.some(o=>o.r===r&&o.c===c))return;const ex=placed.findIndex(o=>o.r===r&&o.c===c);if(ex>=0){placed.splice(ex,1);draw();return}if(!sel)return;placed.push({e:sel,r,c});sel=null;tone(640,.04);if(placed.length===rest.length)check();else draw()})};
+        $('#mmw').querySelectorAll('.mmt').forEach(b=>b.onclick=()=>{if(!b.isConnected)return;sel=b.dataset.e;tone(560,.03);draw()});
+        $('#mmw').querySelectorAll('.mmc').forEach(b=>b.onclick=()=>{if(!b.isConnected)return;const i=+b.dataset.i,r=Math.floor(i/n),c=i%n;if(anc.some(o=>o.r===r&&o.c===c))return;const ex=placed.findIndex(o=>o.r===r&&o.c===c);if(ex>=0){placed.splice(ex,1);draw();return}if(!sel)return;placed.push({e:sel,r,c});sel=null;tone(640,.04);if(placed.length===rest.length)check();else draw()})};
       const check=()=>{const right=placed.filter(p=>rest.some(o=>o.e===p.e&&o.r===p.r&&o.c===p.c)).length,all=right===rest.length;
         $('#mmw').innerHTML=grid((r,c)=>{const a=anc.find(o=>o.r===r&&o.c===c);if(a)return{e:a.e,cls:'anc'};const t=rest.find(o=>o.r===r&&o.c===c),p=placed.find(o=>o.r===r&&o.c===c);if(t&&p&&p.e===t.e)return{e:t.e,cls:'okc'};if(t)return{e:t.e,cls:'miss'};return p?{e:p.e,cls:'noc'}:null},false);
         if(all){ok++;const g=rest.length*25+L*5;pts+=g;$('#sc').textContent=pts;sfx.lvl();$('#m').textContent='بنيتها بالضبط!';L=Math.min(8,L+1);peak=Math.max(peak,L)}else{sfx.bad();$('#m').textContent=`${right} من ${rest.length} في مكانها الصحيح (الأخضر المحاط هو الصحيح)`;L=Math.max(1,L-1)}later(setup,all?1300:2300)};
@@ -1396,9 +1406,9 @@ function runCompass(){return done=>{
     $('#cw').innerHTML=`<div class="qp"><div class="cins">${route.map((d,i)=>`<span>${i?'ثم ':''}قطار ${CDIR[d]}</span>`).join('')}</div></div><button class="cta" id="cgo">حفظتها</button>`;
     const rt=Math.max(2500,(n*1600)-(L-1)*120);let started=false;const go=()=>{if(started)return;started=true;station(0,route[0])};$('#cgo').onclick=go;later(go,rt+2500);
     function station(i,arrHeading){const head=i===0?0:route[i-1],showN=L<=1||i===0,need=route[i];
-      const rel=d=>(d-head+4)%4;$('#m').innerHTML=i===0?'المحطة الأولى: البوصلة أمامك. اختر القطار':`وصلت المحطة ${i+1}. ${showN?'':'لا توجد بوصلة: اتجاه وصولك هو الأعلى في الشاشة'}`;
+      let answered=false;const rel=d=>(d-head+4)%4;$('#m').innerHTML=i===0?'المحطة الأولى: البوصلة أمامك. اختر القطار':`وصلت المحطة ${i+1}. ${showN?'':'لا توجد بوصلة: اتجاه وصولك هو الأعلى في الشاشة'}`;
       $('#cw').innerHTML=`<div class="cst">${showN?`<div class="cneedle" style="transform:rotate(${-head*90}deg)"><b>ش</b>↑</div>`:`<div class="cneedle off">؟</div>`}${[0,1,2,3].map(sd=>`<button class="ctrain p${sd}" data-sd="${sd}">🚆<i>${CARR[sd]}</i></button>`).join('')}</div><div class="cstep">${route.map((_,j)=>`<i class="${j<i?'on':''}"></i>`).join('')}</div>`;
-      $('#cw').querySelectorAll('.ctrain').forEach(b=>b.onclick=()=>{const sd=+b.dataset.sd,abs=(sd+head)%4;if(abs===need){tone(600+i*60,.06);b.classList.add('okb');if(i+1<route.length)later(()=>station(i+1),450);else{ok++;const g=n*25+L*5;pts+=g;$('#sc').textContent=pts;sfx.lvl();floatAt(st,...relPos(b,st),'+'+g);$('#m').textContent='وصلت إلى وجهتك!';L=Math.min(8,L+1);peak=Math.max(peak,L);later(setup,1100)}}
+      $('#cw').querySelectorAll('.ctrain').forEach(b=>b.onclick=()=>{if(answered||!b.isConnected)return;answered=true;const sd=+b.dataset.sd,abs=(sd+head)%4;if(abs===need){tone(600+i*60,.06);b.classList.add('okb');if(i+1<route.length)later(()=>station(i+1),450);else{ok++;const g=n*25+L*5;pts+=g;$('#sc').textContent=pts;sfx.lvl();floatAt(st,...relPos(b,st),'+'+g);$('#m').textContent='وصلت إلى وجهتك!';L=Math.min(8,L+1);peak=Math.max(peak,L);later(setup,1100)}}
         else{sfx.bad();b.classList.add('nob');const rb=$('#cw').querySelector(`[data-sd="${rel(need)}"]`);if(rb)rb.classList.add('okb');$('#m').textContent=`كان المطلوب قطار ${CDIR[need]}`;L=Math.max(1,L-1);later(setup,1700)}})}
   }
   function end(){stopAll();S.st.lv.compass=L;done({pts,metric:ok*(1+.12*(peak-1)),detail:`وصلت إلى وجهتك في ${ok} من ${R} رحلات، وأعلى مستوى ${peak} من 8.${peak>=2?' بعد المحطة الأولى تختفي البوصلة، فتستدل على الشمال من اتجاه وصولك.':''}`})}
@@ -1419,10 +1429,10 @@ function runCards(){return done=>{
     $('#cadd').onclick=()=>{const q=$('#cq').value.trim(),a=$('#ca').value.trim();if(!q||!a){$('#cerr').textContent='اكتب الوجه والظهر.';return}S.st.cards.push({id:Date.now().toString(36)+rnd(1e5),q,a,box:0,due:Date.now(),ts:Date.now()});S.save();tone(620,.04);home()};
     st.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{S.st.cards=S.st.cards.filter(c=>c.id!==b.dataset.del);S.st.cardsDel=[...(S.st.cardsDel||[]),b.dataset.del].slice(-300);S.save();home()});
     $('#crev').onclick=()=>review(shuffle(due.slice()));$('#cend').onclick=()=>fin()}
-  function review(q){let i=0;const show=()=>{if(i>=q.length){fin();return}const c=q[i];
+  function review(q){let i=0;const show=()=>{if(i>=q.length){fin();return}const c=q[i];let revealed=false,graded=false;
       st.innerHTML=hudHTML(false).replace('id="sc">0','id="sc">'+ok)+`<div class="qp flip"><div class="sub">تذكّر الجواب قبل أن تكشفه</div><div class="cq">${esc(c.q)}</div><div class="cans" id="cans" hidden>${esc(c.a)}</div></div><button class="go-btn" id="crv">اكشف الجواب</button><div class="duo" id="cgr" hidden><button class="match" id="cno" style="--c:#FF8A8A">ما تذكرتها</button><button class="match" id="cyes" style="--c:#4BE08A">تذكرتها ✓</button></div>`;$('#tl').textContent=`${i+1}/${q.length}`;
-      $('#crv').onclick=()=>{$('#cans').hidden=false;$('#crv').remove();$('#cgr').hidden=false};
-      const grade=good=>{seen++;if(good){ok++;c.box=Math.min(CARD_GAP.length-1,c.box+1);sfx.ok(1)}else{c.box=Math.max(0,c.box-2);sfx.bad()}c.due=Date.now()+CARD_GAP[c.box]*864e5-36e5;c.ts=Date.now();S.save();i++;later(show,250)};
+      $('#crv').onclick=()=>{if(revealed||graded)return;revealed=true;$('#cans').hidden=false;$('#crv').remove();$('#cgr').hidden=false};
+      const grade=good=>{if(!revealed||graded)return;graded=true;seen++;if(good){ok++;c.box=Math.min(CARD_GAP.length-1,c.box+1);sfx.ok(1)}else{c.box=Math.max(0,c.box-2);sfx.bad()}c.due=Date.now()+CARD_GAP[c.box]*864e5-36e5;c.ts=Date.now();S.save();i++;later(show,250)};
       $('#cyes').onclick=()=>grade(true);$('#cno').onclick=()=>grade(false)};show()}
   function fin(){stopAll();const n=(S.st.cards||[]).length,mast=(S.st.cards||[]).filter(c=>c.box>=4).length;
     done({pts:ok*20,metric:seen?ok/seen:0,detail:seen?`راجعت ${arN(seen,['بطاقة واحدة','بطاقتين','بطاقات','بطاقة'])} وتذكرت ${ok}. عندك ${arN(n,['بطاقة واحدة','بطاقتان','بطاقات','بطاقة'])}، ${mast} منها ثابتة (أسبوع فأكثر). ما نسيته سيعود قريبًا، وما تذكرته يتباعد.`:`عندك ${arN(n,['بطاقة واحدة','بطاقتان','بطاقات','بطاقة'])}. ستظهر لك في الرئيسية عندما يحين موعد مراجعتها.`})}
@@ -1437,9 +1447,9 @@ function runSteps(){return done=>{
   const setRule=k=>{rule=k;const e=$('#sr');e.textContent=`يمين = ${RULES[k][0]} · يسار = ${RULES[k][1]} · 5 = اثبت`;e.classList.remove('flash');void e.offsetWidth;e.classList.add('flash');sfx.go()};setRule(0);later(()=>setRule(1),25000);later(()=>setRule(0),50000);
   function next(){if(ended)return;const n=Math.random()<.18?5:pick([1,2,3,4,6,7,8,9]);cur={n,t:performance.now(),done:false};$('#sn').textContent=n;$('#sn').className='stnum on';live=true;
     later(()=>{if(cur&&!cur.done){cur.done=true;if(n===5){nogoOk++;pts+=10;$('#sc').textContent=pts}else{miss++;win=Math.min(2400,win*1.12)}}$('#sn').className='stnum';later(next,500+rnd(400))},win)}
-  const tap=side=>{if(!live||!cur||cur.done)return;cur.done=true;const n=cur.n,even=n%2===0,want=n===5?null:(even===(RULES[rule][0]==='زوجي'))?'r':'l';
+  const tap=side=>{if(ended||!live||!cur||cur.done)return;cur.done=true;const n=cur.n,even=n%2===0,want=n===5?null:(even===(RULES[rule][0]==='زوجي'))?'r':'l';
     if(want===side){ok++;const g=Math.round(clamp(30-(performance.now()-cur.t)/80,8,25));pts+=g;$('#sc').textContent=pts;sfx.ok(1);win=Math.max(700,win*.93)}else{bad++;sfx.bad();win=Math.min(2400,win*1.12)}$('#sn').className='stnum '+(want===side?'good':'bad')};
-  $('#sl').onpointerdown=e=>{e.preventDefault();tap('l')};$('#srt').onpointerdown=e=>{e.preventDefault();tap('r')};
+  $('#sl').onpointerdown=e=>{if(e.isPrimary===false||e.button!==0||!e.currentTarget.isConnected)return;e.preventDefault();tap('l')};$('#srt').onpointerdown=e=>{if(e.isPrimary===false||e.button!==0||!e.currentTarget.isConnected)return;e.preventDefault();tap('r')};
   keyH=e=>{if(e.key==='ArrowLeft')tap('l');if(e.key==='ArrowRight')tap('r')};
   later(next,1500);
   timeBar(T,()=>{ended=true;stopAll();const tot=ok+bad+miss,acc=tot?ok/tot:0;S.st.lv.stepsMs=Math.round(clamp(win*1.1,700,2400));
