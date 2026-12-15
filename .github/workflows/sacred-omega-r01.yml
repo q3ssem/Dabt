@@ -1,0 +1,38 @@
+name: Omega isolated integration checks
+on:
+  push:
+    branches: [integration/mindlab-vi-sacred-omega-final-r01]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: |
+          node TITAN/tools/build-world-offline-manifest.mjs --check
+          node TITAN/tools/build-generation.mjs --check
+          node 09_PREVIEW_QA/omega/contracts.mjs
+          node 09_PREVIEW_QA/omega/lifecycle.cjs
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps ${{ matrix.browser }}
+      - run: python 09_PREVIEW_QA/omega/browser.py ${{ matrix.browser }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: omega-${{ matrix.browser }}
+          path: omega-evidence/
