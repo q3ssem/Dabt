@@ -19,8 +19,17 @@ const {chromium,webkit}=require('playwright-core'),assert=require('node:assert/s
  c.port1.onmessage=e=>{clearTimeout(timer);c.port1.close();resolve(e.data)};
  navigator.serviceWorker.controller.postMessage({type,group,mode:'fast'},[c.port2])
  }),{group,type});
+ async function diagnostics(p,label){
+  const info=await message(p,'library','storage-diagnostics');
+  console.log('STORAGE_DIAGNOSTICS',label,JSON.stringify({worker:info.worker,client:info.client,complete:info.complete,status:info.status,groups:info.groups?.map(({group,status,reason,readyFiles,totalFiles})=>({group,status,reason,readyFiles,totalFiles}))}));
+  return info;
+ }
  try{
  let p=await start(false);console.log('Browser ready',engine);
+ const boot=await diagnostics(p,'before-download');
+ assert.equal(boot.complete,true,'generation completion marker');
+ assert.equal(boot.groups?.length,4,'four storage inventory groups');
+ assert(boot.groups.every(x=>x.status==='ok'),'all storage inventories readable before download');
  for(const [width,height] of [[375,667],[430,932],[390,844]]){
  await p.setViewportSize({width,height});await p.waitForTimeout(350);
  const dims=await p.evaluate(()=>[document.documentElement.scrollWidth,document.documentElement.scrollHeight]);console.log('home',width,height,dims);assert(dims[0]<=width+1&&dims[1]<=height+1)
@@ -45,6 +54,10 @@ const {chromium,webkit}=require('playwright-core'),assert=require('node:assert/s
  }
  await p.evaluate(()=>localStorage.setItem('omega.qa.reopen','ok'));await ctx.close();
  p=await start(true);assert.equal(await p.evaluate(()=>localStorage.getItem('omega.qa.reopen')),'ok');
+ const reopened=await diagnostics(p,'after-reopen');
+ assert.equal(reopened.complete,true,'generation completion marker after offline restart');
+ assert.equal(reopened.groups?.length,4,'four storage inventory groups after reopen');
+ assert(reopened.groups.every(x=>x.status==='ok'),'all storage inventories readable after reopen');
  if(!process.env.OMEGA_FOCUS)for(const group of ['brain','library'])assert((await message(p,group,'library-offline-status')).complete);
  console.log('Persistent profile reopened offline');
  for(const id of ['pz_untangle','pz_stroke','pz_pipe']){

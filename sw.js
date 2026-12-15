@@ -18,7 +18,7 @@
 // Ownership. Which window uses which generation is kept in Cache Storage (not in worker memory), so a
 // suspended app or a terminated worker never loses it. A generation's caches are deleted only when no
 // living window depends on them. Player data (localStorage) is never touched.
-const BUILD_ID='001510d8b31dc854666dbbffc259d289f51f6e5a45844c34ef2c8b11afb8031c';
+const BUILD_ID='b8ad4c8fa017ab9cd82cd0cfdba539b70282ac4486c6ee8f4ec8ef1e32968ccc';
 const LAYOUT='g1';
 const SCOPE=new URL(self.registration.scope);
 const CACHE_PREFIX='mindlab6-sw-scope:'+encodeURIComponent(SCOPE.pathname)+':';
@@ -584,8 +584,17 @@ async function install(){
   // 3) Pins last, completion marker very last: a generation without the marker is never served.
   phase='write-indexes';
   await normal.put(GEN_PIN,new Response(genBytes,{headers:{'content-type':'application/json'}}));
-  await verified.put(PIN,pkg);
-  if(worldResponse)await verified.put(WORLD_PIN,worldResponse);else await verified.delete(WORLD_PIN);
+  // Store independent bodies under the synthetic index keys, not network Response objects.
+  // WebKit may otherwise retain network response identity/metadata for a different URL.
+  // Fail closed if a completed write cannot be read back with the exact pinned bytes.
+  await verified.put(PIN,await independentPinnedResponse(pkg));
+  if(!await matches(await verified.match(PIN),gen.manifests.packages))
+   throw storageError('package-index-write-verification');
+  if(worldResponse){
+   await verified.put(WORLD_PIN,await independentPinnedResponse(worldResponse));
+   if(!await matches(await verified.match(WORLD_PIN),gen.manifests.worlds))
+    throw storageError('world-index-write-verification');
+  }else await verified.delete(WORLD_PIN);
   await normal.put(COMPLETE,new Response(BUILD_ID));
   contexts.delete(BUILD_ID);
   await ctl.delete(INTERNAL+'storage-install-error').catch(()=>{});
