@@ -93,7 +93,9 @@ export function createSfx() {
     after(type, before, after) {
       const ev = decide(after?.id, after?.mode, type, before, after);
       if (ev) appendBounded(history,{ev, id: after.id, mode: after.mode ?? null, type, from: before.phase, to: after.phase, audible: on});
-      return play(ev, after?.id, after?.round ?? after?.roundIndex ?? null);
+      // Stable per-round identity, including rounds that start in a silent study phase.
+      const roundKey = ['NG21','NG23'].includes(after?.id) ? (after?.round ?? after?.roundIndex ?? null) : (after?.seed ?? after?.round ?? after?.roundIndex ?? null);
+      return play(ev, after?.id, roundKey);
     },
     roundStart(view) {
       const ev = roundStartFor(view);

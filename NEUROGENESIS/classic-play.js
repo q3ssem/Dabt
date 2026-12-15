@@ -17,10 +17,10 @@
  const round=phase=>{try{dispatchEvent(new CustomEvent('mindlab:classic-round',{detail:{game:id,phase}}));uxe?.fromClassic(id,phase)}catch{}};
  // Silence during measurement: no entry when a game has no countdown (its stimulus starts at once), and any cue
  // is stopped when the stimulus starts (countdown = 3 × 700 ms; entry ≤ 0.35 s), i.e. when the round's run() begins.
- if(typeof countdown==='function'){const oldCountdown=countdown;countdown=function(){const g=GM[id];if(!g?.nocd)round('start');const r=oldCountdown.apply(this,arguments);return r}}
+ if(typeof countdown==='function'){const oldCountdown=countdown;countdown=function(){const g=GM[id];if(!g?.nocd)round('start');else{try{uxe?.beginMeasurement(id);uxe?.fromClassic(id,'start')}catch{}}const r=oldCountdown.apply(this,arguments);return r}}
  if(typeof runQuiz==='function'){const oldQuiz=runQuiz;runQuiz=function(){try{uxe?.beginMeasurement(id)}catch{}return oldQuiz.apply(this,arguments)}}
  {const g=GM[id];if(g&&typeof g.run==='function'){const oldRun=g.run;g.run=function(){try{uxe?.beginMeasurement(id)}catch{}return oldRun.apply(this,arguments)}}}
- if(typeof finish==='function'){const oldFinish=finish;finish=function(){try{uxe?.endMeasurement(id)}catch{}round('end');return oldFinish.apply(this,arguments)}}
+ if(typeof finish==='function'){const oldFinish=finish;finish=function(){const result=oldFinish.apply(this,arguments);try{uxe?.endMeasurement(id)}catch{}round('end');return result}}
  try{
   const result=startRun([id]);
   Promise.resolve(result).then(()=>{
