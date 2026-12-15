@@ -18,7 +18,7 @@ let storage;try{storage=window.localStorage}catch{}
 const drafts=createLogicDraft(storage,createRound);
 const el=(tag,text='',cls='')=>{const e=document.createElement(tag);e.textContent=text;e.className=cls;return e};
 const add=(tag,text,cls)=>{const e=el(tag,text,cls);root.append(e);return e};
-function btn(parent,text,action,cls='',disabled=false,key=''){const b=el('button',text,cls);b.type='button';b.disabled=disabled;if(key)b.dataset.action=key;b.onclick=action;parent.append(b);return b}
+function btn(parent,text,action,cls='',disabled=false,key=''){const b=el('button',text,cls),owner=round,ticket=epoch;b.type='button';b.disabled=disabled;if(key)b.dataset.action=key;b.onclick=r08Scoped(owner)?e=>{if(b.disabled||!b.isConnected||!root.contains(b)||document.hidden||owner!==round||ticket!==epoch)return;return action(e)}:action;parent.append(b);return b}
 function cancelMotion(){epoch++;if(maskTimer!==null){clearTimeout(maskTimer);maskTimer=null}for(const a of activeAnimations)a.cancel();activeAnimations=[]}
 function act(type,args={}){if(paused)return;const before=round.view();if(!round.dispatch({type,...args})){feedback.textContent='هذه الحركة غير متاحة.';return}if(resumableLogic(round.view().id)){if(['observe','task','wait'].includes(type))log.push({type,...args});drafts.write(round,log)}feedback.textContent='';render();sfx.after(type,before,round.view())}
 function board(n){const b=add('div','','board');b.style.setProperty('--columns',String(n));return b}
@@ -133,8 +133,13 @@ function start(){cancelMotion();sfx.stop();paused=false;log=[];drafts.clear();se
 function openGame(){cancelMotion();sfx.stop();paused=false;round=null;feedback.textContent='';coverGate(root,game.value,titles[game.value],start)}
 $('#start').onclick=start;game.onchange=openGame;level.onchange=start;sfx.mount(document.querySelector('.setup'));
 function background(){if(!round||paused||['done','cancelled'].includes(round.view().phase))return;cancelMotion();if(resumableLogic(round.view().id)){paused=true;drafts.write(round,log);render()}else act('cancel')}
-let voided=false;document.addEventListener('visibilitychange',()=>{if(document.hidden){const before=round?.view().phase;background();voided=!!round&&!paused&&round.view().phase==='cancelled'&&before!=='cancelled'}else if(voided){voided=false;start();feedback.textContent=VOID_NOTICE}});
-window.addEventListener('pagehide',background);
+let voided=false,pendingR08=null;
+function r08Scoped(r){return !!r&&['NG03','NG07','NG22','NG25'].includes(r.view().id)}
+function r08Hide(){const owner=round,before=owner?.view().phase;background();if(owner===round&&!paused&&owner.view().phase==='cancelled'&&before!=='cancelled')pendingR08=owner}
+function r08Show(){if(document.hidden)return;const owner=pendingR08;pendingR08=null;if(owner&&owner===round&&owner.view().phase==='cancelled'){start();feedback.textContent=VOID_NOTICE}}
+document.addEventListener('visibilitychange',()=>{if(r08Scoped(round)){if(document.hidden)r08Hide();else r08Show();return}if(document.hidden){const before=round?.view().phase;background();voided=!!round&&!paused&&round.view().phase==='cancelled'&&before!=='cancelled'}else if(voided){voided=false;start();feedback.textContent=VOID_NOTICE}});
+window.addEventListener('pagehide',()=>{if(r08Scoped(round))r08Hide();else background()});
+window.addEventListener('pageshow',()=>{if(r08Scoped(round))r08Show()});
 const selected=new URLSearchParams(location.search).get('game');if([...game.options].some(o=>o.value===selected))game.value=selected;
 const restored=drafts.restore(game.value,Number(level.value));
 if(restored){round=restored.round;log=restored.log;seed=round.view().seed;paused=true;render()}else openGame();

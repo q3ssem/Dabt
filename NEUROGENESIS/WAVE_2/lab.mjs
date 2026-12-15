@@ -9,11 +9,11 @@ const $=s=>document.querySelector(s),root=$('#round'),game=$('#game'),level=$('#
 const titles={NG06:'لا تنسَ!',NG09:'طي الورق',NG10:'محقق الأنماط',NG12:'عين الصقر',NG13:'أوركسترا الذاكرة',NG17:'ساحة التحويل'};
 const rules=['زيادة ثابتة','تناوب زيادتين','زيادة متنامية','تناوب شكلين','تضاعف الزيادة دوريًا'],symbols=['◆','★','●','▲'],notes=[261.63,293.66,329.63,392,440];
 const ar=n=>new Intl.NumberFormat('ar-SA',{useGrouping:false}).format(n);
-let round,seed=16,epoch=0,frame=0,timer=0,audio=null,oscillators=new Set();
+let round,seed=16,epoch=0,frame=0,timer=0,audio=null,audioStarting=null,oscillators=new Set();
 const el=(tag,t='',cls='')=>{const e=document.createElement(tag);e.textContent=t;e.className=cls;return e};
 function add(tag,t,cls){const e=el(tag,t,cls);root.append(e);return e}
-function btn(p,t,f,key,cls='',disabled=false){const b=el('button',t,cls);b.type='button';b.dataset.action=key;b.disabled=disabled;b.onclick=f;p.append(b);return b}
-function clear(){epoch++;cancelAnimationFrame(frame);clearTimeout(timer);for(const o of oscillators){try{o.stop()}catch{}}oscillators.clear();if(audio){const a=audio;audio=null;a.close().catch(()=>{})}}
+function btn(p,t,f,key,cls='',disabled=false){const b=el('button',t,cls),owner=round,ticket=epoch;b.type='button';b.dataset.action=key;b.disabled=disabled;b.onclick=game.value==='NG12'?f:e=>{if(b.disabled||!b.isConnected||!root.contains(b)||document.hidden||owner!==round||ticket!==epoch)return;return f(e)};p.append(b);return b}
+function clear(){epoch++;audioStarting=null;cancelAnimationFrame(frame);clearTimeout(timer);for(const o of oscillators){try{o.stop()}catch{}}oscillators.clear();if(audio){const a=audio;audio=null;a.close().catch(()=>{})}}
 function act(type,args={}){const before=round.view();if(!round.dispatch({type,...args})){feedback.textContent='الحركة غير متاحة.';return false}feedback.textContent='';render();sfx.after(type,before,round.view());return true}
 function board(cols,cls=''){const b=add('div','','board '+cls);b.style.setProperty('--columns',String(cols));return b}
 function choice(p,t,i,selected=false){const b=btn(p,t,()=>act('choose',{choice:i}),'cell-'+i,'cell'+(selected?' selected':''));b.setAttribute('aria-pressed',String(selected));return b}
@@ -30,7 +30,7 @@ function result(v){const r=v.result;add('h3',r.correct?'أحسنت':'انتهت 
  if(v.id==='NG13')add('p','التسلسل الصحيح: '+r.expected.map(x=>ar(x+1)).join('، '),'muted');
  btn(root,'جولة جديدة',newRound,'next','action')
 }
-async function beginAudio(){if(mode.value!=='audio-visual'){act('begin');return}const ticket=epoch;try{const C=window.AudioContext||window.webkitAudioContext;if(!C)throw Error('unsupported');audio=new C();await audio.resume();if(ticket!==epoch)return;if(audio.state!=='running')throw Error('suspended');act('begin')}catch{if(ticket===epoch){clear();feedback.textContent='تعذر تشغيل الصوت. اختر الوضع المرئي.'}}}
+async function beginAudio(){if(mode.value!=='audio-visual'){act('begin');return}if(audioStarting!==null)return;const ticket=epoch,request={};audioStarting=request;try{const C=window.AudioContext||window.webkitAudioContext;if(!C)throw Error('unsupported');const a=new C();audio=a;await a.resume();if(ticket!==epoch||audioStarting!==request||audio!==a)return;if(document.hidden){clear();return}if(a.state!=='running')throw Error('suspended');act('begin')}catch{if(ticket===epoch&&audioStarting===request){clear();render();feedback.textContent='تعذر تشغيل الصوت. اختر الوضع المرئي.'}}finally{if(audioStarting===request)audioStarting=null}}
 function beep(i){if(!audio||audio.state!=='running')throw Error('audio not running');const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime;o.frequency.value=notes[i];g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.10,t+.015);g.gain.exponentialRampToValueAtTime(.001,t+.20);o.connect(g);g.connect(audio.destination);oscillators.add(o);o.onended=()=>{oscillators.delete(o);o.disconnect();g.disconnect()};o.start(t);o.stop(t+.22)}
 // NG06: the seal art replaces the placeholder glyph (manifest binds seals 0-3 to the model ids)
 function sealNode(n,id){const img=artImg('NG06',a=>a.role==='seals'&&a.index===id,'ng-art ng-seal');if(img){img.alt='الختم '+ar(id+1);withArt(n,img)}return n}

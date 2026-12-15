@@ -15,7 +15,7 @@ let round,seed=16,epoch=0,frame=0,timer=0,driverStart=null,steerEffect=null;
 function stopSteer(){steerEffect?.cancel();steerEffect=null}
 const el=(tag,t='',cls='')=>{const e=document.createElement(tag);e.textContent=t;e.className=cls;return e};
 function add(tag,t,cls){const e=el(tag,t,cls);root.append(e);return e}
-function btn(p,t,f,key,cls='',disabled=false){const b=el('button',t,cls);b.type='button';b.dataset.action=key;b.disabled=disabled;b.onclick=f;p.append(b);return b}
+function btn(p,t,f,key,cls='',disabled=false){const b=el('button',t,cls),owner=round,ticket=epoch;b.type='button';b.dataset.action=key;b.disabled=disabled;b.onclick=e=>{if(b.disabled||!b.isConnected||!root.contains(b)||document.hidden||owner!==round||ticket!==epoch)return;return f(e)};p.append(b);return b}
 function stop(){stopSteer();epoch++;cancelAnimationFrame(frame);clearTimeout(timer);driverStart=null}
 function act(type,args={},renderNow=true){const before=round.view();if(!round.dispatch({type,...args})){feedback.textContent='الحركة غير متاحة.';return false}feedback.textContent='';if(renderNow)render();sfx.after(type,before,round.view());return true}
 function board(cols,cls=''){const b=add('div','','board '+cls);b.style.setProperty('--columns',String(cols));return b}
@@ -62,12 +62,15 @@ function render(){stopSteer();const v=round.view();root.replaceChildren();root.d
    car.replaceWith(carNode(false));destination.replaceWith(car);
    root.querySelectorAll('[data-action^="lane-"]').forEach((e,j)=>{e.classList.toggle('selected',i===j);e.setAttribute('aria-pressed',String(i===j))});
    if(before){const after=car.getBoundingClientRect(),dx=before.left-after.left,dy=before.top-after.top;
-    const effect=car.animate([{translate:dx+'px '+dy+'px'},{translate:'0px 0px'}],{duration:180,easing:'cubic-bezier(.25,.65,.3,1)'});
-    steerEffect=effect;effect.finished.then(()=>{if(steerEffect===effect)steerEffect=null}).catch(()=>{});
+    try{
+     const effect=car.animate([{translate:dx+'px '+dy+'px'},{translate:'0px 0px'}],{duration:180,easing:'cubic-bezier(.25,.65,.3,1)'});
+     steerEffect=effect;effect.finished.then(()=>{if(steerEffect===effect)steerEffect=null}).catch(()=>{});
+    }catch{stopSteer()} // Presentation failure must not interrupt an accepted engine action.
    }
   }
   function pointer(e){const r=b.getBoundingClientRect(),i=Math.max(0,Math.min(2,Math.floor((e.clientX-r.left)*3/r.width)));steer(i)}
   b.onpointerdown=e=>{if(!e.isPrimary||e.button!==0)return;try{b.setPointerCapture(e.pointerId)}catch{return}pointer(e)};b.onpointermove=e=>{if(e.isPrimary&&b.hasPointerCapture(e.pointerId))pointer(e)};
+  b.onpointercancel=()=>stopSteer(); // Snap to the engine-committed lane, never submit another action.
   const controls=add('div','','road-choices');['يسار','وسط','يمين'].forEach((x,i)=>{const c=btn(controls,x,()=>steer(i),'lane-'+i,'choice'+(i===v.lane?' selected':''));c.setAttribute('aria-pressed',String(i===v.lane))});
   add('div',v.signal===1?'★':v.signal===2?'◆':'—','stimulus');
   btn(root,v.signaled?'تم تسجيل الإشارة':'إشارة!',()=>act('signal'),'signal','action',v.signaled);
