@@ -40,7 +40,17 @@ try:
                     row['readyMs']=round((time.monotonic()-start)*1000)
                     before=page.evaluate("localStorage.getItem('miran:v2')")
                     f.locator('#go').tap()
-                    expect(f.locator('#stage .intro')).to_have_count(0,timeout=15000)
+                    if id=='cards':
+                        expect(f.locator('#cq')).to_be_visible()
+                        expect(f.locator('#ca')).to_be_visible()
+                        f.locator('#cadd').tap()
+                        expect(f.locator('#cerr')).not_to_have_text('')
+                    elif id=='mylist':
+                        expect(f.locator('#ml-in')).to_be_visible()
+                        f.locator('#bld').tap()
+                        expect(f.locator('#err')).not_to_have_text('')
+                    else:
+                        expect(f.locator('#stage .intro')).to_have_count(0,timeout=15000)
                     f.locator('#quit').tap()
                     page.wait_for_url('**/NEUROGENESIS/index.html#family-classic',timeout=12000)
                     assert page.locator('#capsule').count()==0
@@ -67,6 +77,52 @@ try:
             except Exception as e:row['error']=str(e)[:700]
             report['routes'].append(row);save()
             print('BRAIN_R01_ROUTE',json.dumps(row,ensure_ascii=False),flush=True)
+        # Complete manual-input sessions using only visible UI. Separate from route cancellation.
+        report['manualRounds']=[]
+        for id in ['cards','mylist']:
+            page.goto(base+'NEUROGENESIS/classic-play.html?game='+id)
+            expect(page.locator('html')).to_have_attribute('data-classic-ready',id,timeout=25000)
+            f=page.frame_locator('#capsule')
+            before=json.loads(page.evaluate("localStorage.getItem('miran:v2')"))
+            f.locator('#go').tap()
+            if id=='cards':
+                f.locator('#cq').fill('لون الاختبار')
+                f.locator('#ca').fill('أزرق')
+                f.locator('#cadd').tap()
+                f.locator('#crev').tap()
+                expect(f.locator('.cq')).to_have_text('لون الاختبار')
+                f.locator('#crv').tap()
+                expect(f.locator('#cans')).to_have_text('أزرق')
+                f.locator('#cyes').tap()
+                points=20
+            else:
+                items=['كتاب','قلم','مفتاح']
+                f.locator('#ml-in').fill('\n'.join(items))
+                f.locator('#bld').tap()
+                for i,item in enumerate(items):
+                    expect(f.locator('#lp .litem')).to_have_text(item)
+                    f.locator('#nx').tap()
+                for i,item in enumerate(items):
+                    expect(f.locator('#tl')).to_have_text(f'{i+1}/3')
+                    f.locator('#lp').get_by_role('button',name=item,exact=True).tap()
+                points=75
+            expect(f.locator('#stage .res')).to_be_visible(timeout=15000)
+            saved=page.evaluate("localStorage.getItem('miran:v2')")
+            state=json.loads(saved)
+            assert len(state['hist'])==len(before['hist'])+1,(id,state)
+            assert state['hist'][:-1]==before['hist']
+            assert state['hist'][-1]['g']==id and state['hist'][-1]['pts']==points,(id,state['hist'][-1])
+            if id=='cards':
+                assert any(c['q']=='لون الاختبار' and c['a']=='أزرق' and c['box']==1 for c in state['cards'])
+            else:
+                assert state['mylist']['items']==items
+            f.locator('#quit').tap()
+            page.wait_for_url('**/NEUROGENESIS/index.html#family-classic',timeout=12000)
+            page.reload()
+            assert page.evaluate("localStorage.getItem('miran:v2')")==saved
+            report['manualRounds'].append({'id':id,'points':points,'savedAfterReload':True})
+            print('BRAIN_R01_MANUAL',json.dumps(report['manualRounds'][-1],ensure_ascii=False),flush=True)
+            save()
         page.goto(base+'NEUROGENESIS/WAVE_3/index.html?game=NG15')
         root=page.locator('#round')
         expect(root).to_have_attribute('data-game','NG15')
