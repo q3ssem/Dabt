@@ -190,3 +190,13 @@ html[data-contrast=high] #screen[data-cr-page=puzzle] .puzzle-runtime{background
 .playing-puzzle #screen[data-cr-page=puzzle][data-uxe=pz_alight]{background-image:var(--uxe-scene)!important}
 .playing-puzzle #screen[data-cr-page=puzzle][data-uxe=pz_pclock]{background-image:var(--uxe-scene)!important}
 .playing-puzzle #screen[data-cr-page=puzzle][data-uxe=pz_ice]{background-image:var(--uxe-scene)!important}
+
+/* The journey portal uses the existing approved artwork. */
+.omega-home .omega-portals .omega-portal{min-inline-size:0;padding-inline:2px;font-size:clamp(16px,4.2vw,19px);transition-duration:200ms}
+.omega-home .omega-portal img{max-inline-size:90%}
+.omega-home .omega-portal span{white-space:normal;text-wrap:balance}
+.omega-adventures{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-block:10px 18px}
+.omega-adventures .omega-plaque{min-block-size:48px;min-inline-size:0;font-size:17px;padding:8px}
+@media(max-height:740px){.omega-home .omega-portals .omega-portal{min-block-size:80px;gap:2px}}
+html[data-text-size=large] .omega-home .omega-portal{font-size:calc(17px * var(--ml-text-scale,1))}
+@media(prefers-reduced-motion:reduce){.omega-home .omega-portals .omega-portal{transition:none}}

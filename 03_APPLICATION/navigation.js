@@ -1,5 +1,5 @@
 // Pure, data-driven navigation and public catalog projection. No engine or secret unlock side effects.
-const topPages=new Set(['home','campaign','library','brain','side','progress','journal','settings','downloads']);
+const topPages=new Set(['home','expeditions','campaign','library','brain','side','progress','journal','settings','downloads']);
 const validId=/^[a-z0-9_]+$/;
 export function resolveRoute(hash,data){
  let raw=String(hash||'').replace(/^#/,'');const [page,id,...rest]=raw.split('/');
@@ -34,4 +34,11 @@ export function validateCatalog(data){
  const stations=chapters.flatMap(c=>c.stations);unique(stations.map(s=>s.id),'station identities');
  for(const c of chapters)if(!c.title||c.stations.some((s,i)=>s.order!==i+1||!s.title||(s.puzzleId!==null&&!set.has(s.puzzleId))))throw Error('station order or binding');
  return data;
+}
+
+// This is a projection of the public catalog. All play still enters the same Host.
+export function campaignSection(data,config){
+ const puzzleIds=data.puzzles.filter(p=>p.visibility==='normal' &&
+  Object.hasOwn(config,p.id) && config[p.id].order.length>1).map(p=>p.id);
+ return {id:'omega_expeditions',title:'الحملات والمغامرات',visibility:'normal',puzzleIds};
 }
