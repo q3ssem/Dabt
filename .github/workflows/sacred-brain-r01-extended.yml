@@ -1,0 +1,75 @@
+name: Sacred Brain R01 extended scored acceptance
+on:
+  push:
+    branches: [integration/mindlab-vi-sacred-brain-r01]
+    paths:
+      - '09_PREVIEW_QA/sacred_brain_ng_final.py'
+      - '.github/workflows/sacred-brain-r01-extended.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  neurogenesis:
+    if: github.ref == 'refs/heads/integration/mindlab-vi-sacred-brain-r01'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+        size: ['430 932','390 844','375 667']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps ${{ matrix.browser }}
+      - run: |
+          python -m http.server 8765 --bind 127.0.0.1 >/tmp/brain-server.log 2>&1 &
+          python 09_PREVIEW_QA/sacred_brain_ng_final.py ${{ matrix.browser }} http://127.0.0.1:8765 /tmp/brain-ng ${{ matrix.size }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ng-final-${{ matrix.browser }}-${{ matrix.size }}
+          path: /tmp/brain-ng
+  classic:
+    if: github.ref == 'refs/heads/integration/mindlab-vi-sacred-brain-r01'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+        group: [discovery, additional, recovery, storage]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps ${{ matrix.browser }}
+      - name: Discovery and compass
+        if: matrix.group == 'discovery'
+        run: python 09_PREVIEW_QA/g3_r04b2_scored.py ${{ matrix.browser }}
+      - name: Additional six games
+        if: matrix.group == 'additional'
+        run: python 09_PREVIEW_QA/g3_r04b2_additional.py ${{ matrix.browser }}
+      - name: Seven recovery games
+        if: matrix.group == 'recovery'
+        run: python 09_PREVIEW_QA/g3_r05_recovery.py ${{ matrix.browser }} --games cards loci faces crash conf nav steps --out /tmp/brain-recovery.json --screenshots /tmp/brain-recovery-shots
+      - name: Backup restore and offline recovery
+        if: matrix.group == 'storage'
+        run: python 09_PREVIEW_QA/g3_r05_recovery.py ${{ matrix.browser }} --storage --out /tmp/brain-storage.json --screenshots /tmp/brain-storage-shots
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: brain-extended-${{ matrix.browser }}-${{ matrix.group }}
+          path: |
+            /tmp/g3-r04b2*.json
+            /tmp/brain-recovery.json
+            /tmp/brain-storage.json
+            /tmp/brain-recovery-shots/
+            /tmp/brain-storage-shots/
