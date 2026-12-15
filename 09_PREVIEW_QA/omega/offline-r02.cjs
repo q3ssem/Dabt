@@ -25,7 +25,16 @@ const {chromium,webkit}=require('playwright-core'),assert=require('node:assert/s
  await p.setViewportSize({width,height});await p.waitForTimeout(350);
  const dims=await p.evaluate(()=>[document.documentElement.scrollWidth,document.documentElement.scrollHeight]);console.log('home',width,height,dims);assert(dims[0]<=width+1&&dims[1]<=height+1)
  }
- for(const group of ['brain','library']){
+ if(process.env.OMEGA_FOCUS){
+ const count=await p.evaluate(async()=>{
+ const reg=await (await fetch('/04_PUZZLES/PACKAGE_MANIFESTS.json')).json();
+ const selected=reg.packages.filter(x=>['pz_untangle','pz_stroke','pz_pipe'].includes(x.id));
+ if(selected.length!==3)throw Error('missing package');
+ const list=[...new Set(['NEUROGENESIS/index.html',...selected.flatMap(x=>[...x.code,...x.assets]).map(x=>x.path)])];
+ for(let i=0;i<list.length;i+=6)await Promise.all(list.slice(i,i+6).map(async path=>{const r=await fetch('/'+path);if(!r.ok)throw Error(path);await r.arrayBuffer()}));
+ return list.length
+ });console.log('Targeted worker cache warmup',count);await p.waitForTimeout(800)
+ }else for(const group of ['brain','library']){
  for(let n=0;n<300;n++){
  let s=await message(p,group,'library-offline-batch');if(s.status==='busy'){await p.waitForTimeout(200);continue}
  if(s.status!=='ok')throw Error(JSON.stringify(s).slice(0,700));
@@ -36,7 +45,7 @@ const {chromium,webkit}=require('playwright-core'),assert=require('node:assert/s
  }
  await p.evaluate(()=>localStorage.setItem('omega.qa.reopen','ok'));await ctx.close();
  p=await start(true);assert.equal(await p.evaluate(()=>localStorage.getItem('omega.qa.reopen')),'ok');
- for(const group of ['brain','library'])assert((await message(p,group,'library-offline-status')).complete);
+ if(!process.env.OMEGA_FOCUS)for(const group of ['brain','library'])assert((await message(p,group,'library-offline-status')).complete);
  console.log('Persistent profile reopened offline');
  for(const id of ['pz_untangle','pz_stroke','pz_pipe']){
  await p.evaluate(id=>location.hash='#puzzle/'+id,id);await p.locator('.cr-stage-tile:enabled,.runtime-mount:not(.cr-preparing) .puzzle-runtime,.cr-open-recovery').first().waitFor();
