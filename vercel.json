@@ -1,8 +1,8 @@
 {
   "framework": null,
-  "buildCommand": "",
+  "buildCommand": "node TITAN/tools/build-omega-owner.mjs",
   "installCommand": "",
-  "outputDirectory": ".",
+  "outputDirectory": "omega-owner-dist",
   "headers": [
     {
       "source": "/(.*)",
