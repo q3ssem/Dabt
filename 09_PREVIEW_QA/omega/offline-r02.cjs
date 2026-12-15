@@ -1,0 +1,52 @@
+// Run from a complete app root with a static localhost server. No real player profile.
+const {chromium,webkit}=require('playwright-core'),assert=require('node:assert/strict'),fs=require('node:fs');
+(async()=>{
+ const server=process.argv[2],engine=process.argv[3]||'chromium',pw={chromium,webkit}[engine];
+ assert(/^http:\/\/127\.0\.0\.1:\d+$/.test(server));
+ const bin=process.env.SERVERLESS_CHROME?require('@sparticuz/chromium'):null;
+ const options=bin?{executablePath:await bin.executablePath(),args:bin.args.filter(x=>!x.includes('single-process')&&!x.includes('disable-web-security'))}:{};
+ const dir=fs.mkdtempSync('/tmp/omega-'),errors=[],app=server+'/03_APPLICATION/index.html';
+ let ctx;
+ async function start(offline){
+ ctx=await pw.launchPersistentContext(dir,{...options,offline,viewport:{width:390,height:844},hasTouch:true,deviceScaleFactor:3});
+ const page=await ctx.newPage();page.on('pageerror',e=>{errors.push(e.message);console.log('ERROR',e.message)});
+ await page.goto(app,{waitUntil:'domcontentloaded'});await page.locator('[data-portal=journey]').waitFor();
+ await page.waitForFunction(()=>!!navigator.serviceWorker.controller,null,{timeout:90000});
+ return page
+ }
+ const message=(p,group,type)=>p.evaluate(({group,type})=>new Promise((resolve,reject)=>{
+ const c=new MessageChannel(),timer=setTimeout(()=>reject(Error('worker timeout')),120000);
+ c.port1.onmessage=e=>{clearTimeout(timer);c.port1.close();resolve(e.data)};
+ navigator.serviceWorker.controller.postMessage({type,group,mode:'fast'},[c.port2])
+ }),{group,type});
+ try{
+ let p=await start(false);console.log('Browser ready',engine);
+ for(const [width,height] of [[375,667],[430,932],[390,844]]){
+ await p.setViewportSize({width,height});await p.waitForTimeout(350);
+ const dims=await p.evaluate(()=>[document.documentElement.scrollWidth,document.documentElement.scrollHeight]);console.log('home',width,height,dims);assert(dims[0]<=width+1&&dims[1]<=height+1)
+ }
+ for(const group of ['brain','library']){
+ for(let n=0;n<300;n++){
+ let s=await message(p,group,'library-offline-batch');if(s.status==='busy'){await p.waitForTimeout(200);continue}
+ if(s.status!=='ok')throw Error(JSON.stringify(s).slice(0,700));
+ if(n%15===0||s.complete)console.log(group,s.readyFiles,s.totalFiles);
+ if(s.complete)break
+ }
+ assert((await message(p,group,'library-offline-status')).complete)
+ }
+ await p.evaluate(()=>localStorage.setItem('omega.qa.reopen','ok'));await ctx.close();
+ p=await start(true);assert.equal(await p.evaluate(()=>localStorage.getItem('omega.qa.reopen')),'ok');
+ for(const group of ['brain','library'])assert((await message(p,group,'library-offline-status')).complete);
+ console.log('Persistent profile reopened offline');
+ for(const id of ['pz_untangle','pz_stroke','pz_pipe']){
+ await p.evaluate(id=>location.hash='#puzzle/'+id,id);await p.locator('.cr-stage-tile:enabled,.runtime-mount:not(.cr-preparing) .puzzle-runtime,.cr-open-recovery').first().waitFor();
+ const tile=p.locator('.cr-stage-tile:enabled').first();if(await tile.isVisible())await tile.tap();
+ await p.locator('.runtime-mount:not(.cr-preparing) .puzzle-runtime').first().waitFor();await p.waitForTimeout(600);assert.equal(await p.locator('.cr-open-recovery').count(),0);
+ console.log('offline mount',id,await p.locator('.runtime-mount:visible').first().innerText().then(x=>x.slice(0,65)));
+ await p.evaluate(()=>location.hash='#home');await p.locator('[data-portal=journey]').waitFor()
+ }
+ const bytes=await p.evaluate(async()=>{const r=await fetch('/04_PUZZLES/dragonwar1/042/assets/r10/turn_01.m4a',{headers:{Range:'bytes=0-15'}});return [r.status,(await r.arrayBuffer()).byteLength]});assert.deepEqual(bytes,[206,16]);
+ await p.goto(server+'/NEUROGENESIS/index.html',{waitUntil:'domcontentloaded'});assert.equal(await p.locator('[data-hold=cognitive]').count(),2);
+ assert.deepEqual(errors,[]);console.log('PASS offline restart, three mounts, audio range, brain catalog')
+ }finally{await ctx?.close()}
+})().catch(e=>{console.error(e);process.exitCode=1})

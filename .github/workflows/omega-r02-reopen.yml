@@ -1,0 +1,35 @@
+name: R02 offline reopen and warm routing
+on:
+  workflow_dispatch:
+  push:
+    branches: [integration/mindlab-vi-sacred-omega-final-r01]
+    paths:
+      - '09_PREVIEW_QA/omega/*-r02.cjs'
+      - '.github/workflows/omega-r02-reopen.yml'
+permissions:
+  contents: read
+jobs:
+  reopen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [webkit, chromium]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: |
+          npm install --prefix "$RUNNER_TEMP/qa" --ignore-scripts playwright-core@1.55.0
+          "$RUNNER_TEMP/qa/node_modules/.bin/playwright-core" install --with-deps ${{ matrix.browser }}
+      - run: |
+          export NODE_PATH="$RUNNER_TEMP/qa/node_modules"
+          python3 -m http.server 8080 --bind 127.0.0.1 > "$RUNNER_TEMP/omega-http.log" 2>&1 &
+          trap 'kill $!' EXIT
+          sleep 1
+          node 09_PREVIEW_QA/omega/offline-r02.cjs http://127.0.0.1:8080 ${{ matrix.browser }}
+          node 09_PREVIEW_QA/omega/warm-r02.cjs http://127.0.0.1:8080 ${{ matrix.browser }}
