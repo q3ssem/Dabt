@@ -1,0 +1,28 @@
+name: Sacred Brain R09 verified handover export
+on:
+  push:
+    branches: [integration/mindlab-vi-sacred-brain-r01]
+    paths:
+      - '09_PREVIEW_QA/sacred_brain_r09_export.py'
+      - '.github/workflows/sacred-brain-r09-handover.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  export:
+    if: github.ref == 'refs/heads/integration/mindlab-vi-sacred-brain-r01'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node TITAN/tools/build-world-offline-manifest.mjs --check
+      - run: node TITAN/tools/build-generation.mjs --check
+      - run: python3 09_PREVIEW_QA/sacred_brain_r09_export.py /tmp/brain-handover
+      - uses: actions/upload-artifact@v4
+        with:
+          name: brain-r09-verified-runtime-overlay
+          path: /tmp/brain-handover/
+          if-no-files-found: error
