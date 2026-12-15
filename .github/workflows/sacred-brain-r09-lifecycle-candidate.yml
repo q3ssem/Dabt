@@ -1,0 +1,51 @@
+name: Sacred Brain R09 lifecycle candidate acceptance
+on:
+  push:
+    branches: [integration/mindlab-vi-sacred-brain-r01]
+    paths:
+      - '.github/workflows/sacred-brain-r09-lifecycle-candidate.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  candidate:
+    if: github.ref == 'refs/heads/integration/mindlab-vi-sacred-brain-r01'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Apply only the exact tested candidate in CI checkout
+        run: |
+          test "$(git hash-object NEUROGENESIS/classic-play.js)" = 9d23e07e0aac5180a02829514b3bfb94c0462ad2
+          test "$(git hash-object 09_PREVIEW_QA/candidates/classic-play.r09-delta01.js)" = 892e84b3adb84c9e4a38f58986be2e389a2f0934
+          cp 09_PREVIEW_QA/candidates/classic-play.r09-delta01.js NEUROGENESIS/classic-play.js
+          node --check NEUROGENESIS/classic-play.js
+          node TITAN/tools/build-world-offline-manifest.mjs
+          node TITAN/tools/build-generation.mjs
+          node TITAN/tools/build-world-offline-manifest.mjs --check
+          node TITAN/tools/build-generation.mjs --check
+          mkdir -p /tmp/r09-candidate
+          git diff --name-only > /tmp/r09-candidate/changed-paths.txt
+          git diff --binary > /tmp/r09-candidate/verified-build.patch
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps ${{ matrix.browser }}
+      - name: Actual scored and persisted cards round
+        run: python 09_PREVIEW_QA/g3_r05_recovery.py ${{ matrix.browser }} --games cards --out /tmp/r09-candidate/cards.json --screenshots /tmp/r09-candidate/screenshots
+      - name: Juggle repeated exit and persistence protection
+        run: python 09_PREVIEW_QA/sacred_brain_r09_juggle_profile.py ${{ matrix.browser }} --out /tmp/r09-candidate/juggle.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: brain-r09-lifecycle-${{ matrix.browser }}
+          path: /tmp/r09-candidate/
