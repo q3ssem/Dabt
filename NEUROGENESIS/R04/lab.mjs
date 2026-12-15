@@ -2,7 +2,7 @@ import {recordBrainRound} from "../results.mjs";
 import {swarmTrajectory,SWARM_SWAP_MS} from './swarm-motion.mjs';
 import {preloadArt,decorate,itemArt,artImg,withArt,hasArt,setBoard,artUrl,flapCycle} from "../art.mjs";
 // Art loads in the background: the lab (and its fair-resume/void listeners) never waits for it.
-const artReady=preloadArt(["NG03", "NG07", "NG21", "NG22", "NG23", "NG25"]);
+const artReady=preloadArt(["NG03", "NG07", "NG22", "NG25"]);
 import {VOID_NOTICE} from '../fair-resume.mjs';
 import {createRound} from './session.mjs';
 import {coverGate,sfx} from '../phoenix.mjs';
@@ -128,9 +128,15 @@ function render(){
   btn(root,'انتظار وحدة زمنية',()=>act('wait'),'',v.time>=v.horizon,'wait');btn(root,'إنهاء الخطة',()=>act('submit'),'action',false,'submit')
  }
 }
-function start(){cancelMotion();sfx.stop();paused=false;log=[];drafts.clear();seed=(seed+1)>>>0;round=createRound(game.value,seed,Number(level.value));feedback.textContent='';render();sfx.roundStart(round.view());root.focus({preventScroll:true})}
+const held=id=>id==='NG21'||id==='NG23';
+function holdNotice(){
+ cancelMotion();sfx.stop();round=null;paused=false;
+ root.replaceChildren();feedback.textContent='هذه اللعبة قيد المراجعة. اختر لعبة أخرى من القائمة.';
+ game.selectedIndex=-1;
+}
+function start(){if(!game.value||held(game.value))return holdNotice();cancelMotion();sfx.stop();paused=false;log=[];drafts.clear();seed=(seed+1)>>>0;round=createRound(game.value,seed,Number(level.value));feedback.textContent='';render();sfx.roundStart(round.view());root.focus({preventScroll:true})}
 // PHOENIX III: the game's start screen (cover) before its first round; no round exists meanwhile
-function openGame(){cancelMotion();sfx.stop();paused=false;round=null;feedback.textContent='';coverGate(root,game.value,titles[game.value],start)}
+function openGame(){if(!game.value||held(game.value))return holdNotice();cancelMotion();sfx.stop();paused=false;round=null;feedback.textContent='';coverGate(root,game.value,titles[game.value],start)}
 $('#start').onclick=start;game.onchange=openGame;level.onchange=start;sfx.mount(document.querySelector('.setup'));
 function background(){if(!round||paused||['done','cancelled'].includes(round.view().phase))return;cancelMotion();if(resumableLogic(round.view().id)){paused=true;drafts.write(round,log);render()}else act('cancel')}
 let voided=false,pendingR08=null;
@@ -141,6 +147,8 @@ document.addEventListener('visibilitychange',()=>{if(r08Scoped(round)){if(docume
 window.addEventListener('pagehide',()=>{if(r08Scoped(round))r08Hide();else background()});
 window.addEventListener('pageshow',()=>{if(r08Scoped(round))r08Show()});
 const selected=new URLSearchParams(location.search).get('game');if([...game.options].some(o=>o.value===selected))game.value=selected;
+if(held(selected))holdNotice();else{
 const restored=drafts.restore(game.value,Number(level.value));
-if(restored){round=restored.round;log=restored.log;seed=round.view().seed;paused=true;render()}else openGame();
+if(restored&&held(restored.round.view().id))holdNotice();else if(restored){round=restored.round;log=restored.log;seed=round.view().seed;paused=true;render()}else openGame();
+}
 artReady.then(()=>{const v=round?.view?.();if(!v)return;decorate(root,v.id);if(v.id==='NG03'&&v.items){const cells=root.querySelectorAll('.board .cell');v.items.forEach((x,i)=>{const c=cells[i];if(c&&!c.querySelector('.ng-art')){const img=itemArt('NG03',x,'collectible');if(img)c.prepend(img)}})}});
