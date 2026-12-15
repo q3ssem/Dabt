@@ -47,7 +47,7 @@ let uxe=null,uxeGame=null,completionEpoch=0;const experienceReady=loadExperience
   const game=uxeGame,binding=uxe?.state.bindings[game],at=completionEpoch;
   const control=['reset','undo','redo','stage','selectStage','hint'].includes(action?.type);
   if(control)uxe?.stop();
-  const watch=binding?.policy==='play'&&!control;
+  const watch=game!=='pz_pipe'&&binding?.policy==='play'&&!control;
   let prior;
   if(watch)try{prior=host.snapshot()}catch{}
   const result=dispatch(action);
@@ -165,7 +165,7 @@ function presentCheckpoint(update){
  if(current!=='puzzle'||suspended)return;
  let finishCue=null;
  if(update.event)completionEpoch++;
- if(uxeGame)try{finishCue=uxe?.onCheckpoint(uxeGame,update)}catch{}
+ if(uxeGame&&uxeGame!=='pz_pipe')try{finishCue=uxe?.onCheckpoint(uxeGame,update)}catch{}
  const mount=screen.querySelector('.runtime-mount');if(!mount?.isConnected)return;
  syncStageControls(mount,update.stage);
  let failure=screen.querySelector('[data-cr-save-error]');
@@ -176,7 +176,7 @@ function presentCheckpoint(update){
  if(failure){failure.remove();fitRuntime();}
  if(!update.event||mount.classList.contains('cr-preparing'))return;
  if(update.event==='transition')return;
- if(!finishCue&&titan.settings.get().effects&&uxe?.state.bindings[uxeGame]?.policy!=='menu-only')completionSound(audio,update.event);
+ if(uxeGame!=='pz_pipe'&&!finishCue&&titan.settings.get().effects&&uxe?.state.bindings[uxeGame]?.policy!=='menu-only')completionSound(audio,update.event);
  const id=resolveRoute(location.hash,routes).id,item=routes.puzzles.find(p=>p.id===id&&p.visibility==='normal');if(!item)return;
  showCompletion(screen,{title:item.title,event:update.event,stage:update.stage,onNext:()=>{if(mount.isConnected){const next=host.stageInfo()?.next;if(next)stageGate?.show(next.id??next.stageId)}},onLibrary:()=>go('library')});
 }
