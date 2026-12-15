@@ -36,6 +36,14 @@ with sync_playwright() as pw:
     page.locator('.cr-stage-tile:enabled').first.tap()
     page.locator('.runtime-mount:visible').first.wait_for()
     assert not page.locator('.cr-open-recovery').count()
+    if id=='pz_laser':
+     page.locator('.mirror-tools summary').tap()
+     alt=page.locator('button[data-turn-mirror]').first
+     old=alt.get_attribute('aria-label')
+     box=alt.bounding_box()
+     assert min(box['height'],box['width'])>=44,box
+     alt.tap()
+     assert old!=alt.get_attribute('aria-label')
     page.go_back()
     page.locator('.cr-puzzle-card').first.wait_for()
    if w==430:
