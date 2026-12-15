@@ -1,0 +1,36 @@
+name: Sacred Brain R01 verified backup restore
+on:
+  push:
+    branches: [integration/mindlab-vi-sacred-brain-r01]
+    paths:
+      - '09_PREVIEW_QA/g3_r05_recovery.py'
+      - '.github/workflows/sacred-brain-r01-restore.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  restore:
+    if: github.ref == 'refs/heads/integration/mindlab-vi-sacred-brain-r01'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps ${{ matrix.browser }}
+      - run: |
+          python 09_PREVIEW_QA/g3_r05_recovery.py ${{ matrix.browser }} --storage --out /tmp/brain-storage.json --screenshots /tmp/brain-storage-shots
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: brain-restore-${{ matrix.browser }}
+          path: |
+            /tmp/brain-storage.json
+            /tmp/brain-storage-shots/

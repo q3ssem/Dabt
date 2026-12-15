@@ -379,14 +379,24 @@ def storage(args, ctx, page, server, base, report):
     assert snapshot(page)==previous
     file.set_input_files({'name':'r05.json','mimeType':'application/json','buffer':backup})
     expect(page.locator('.titan-data')).to_contain_text('مختلفًا عن الجهاز')
-    with page.expect_event('domcontentloaded'):
-        page.get_by_role('button',name=re.compile('^استعادة')).tap()
+    # G5 restoration now has an explicit second confirmation. Exercise both paths.
+    restore=page.get_by_role('button',name=re.compile('^استعادة \\('))
+    restore.tap()
+    confirm=page.locator('dialog.g5-confirm[open]')
+    expect(confirm).to_be_visible()
+    confirm.locator('[data-answer=no]').tap()
+    expect(confirm).to_have_count(0)
+    assert snapshot(page)==previous, 'cancel must not write restored data'
+    restore.tap()
+    expect(confirm).to_be_visible()
+    with page.expect_event('domcontentloaded',timeout=30000):
+        confirm.locator('[data-answer=yes]').tap()
     assert snapshot(page)==saved
     backups=page.evaluate("""() => Object.keys(localStorage)
         .filter(k=>k.startsWith('mindlab6:restore-backup:'))
         .map(k=>Object.fromEntries(JSON.parse(localStorage.getItem(k))))""")
     assert any(item.get(SAVE)==previous for item in backups)
-    report['backupRestore']={'status':'PASS','priorValuePreserved':True,'invalidRejected':True}
+    report['backupRestore']={'status':'PASS','priorValuePreserved':True,'invalidRejected':True,'cancelPreserved':True}
 
 
 def main():
