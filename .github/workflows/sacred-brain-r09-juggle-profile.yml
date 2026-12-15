@@ -1,0 +1,33 @@
+name: Sacred Brain R09 Juggle diagnostics
+on:
+  push:
+    branches: [integration/mindlab-vi-sacred-brain-r01]
+    paths:
+      - '09_PREVIEW_QA/sacred_brain_r09_juggle_profile.py'
+      - '.github/workflows/sacred-brain-r09-juggle-profile.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  profile:
+    if: github.ref == 'refs/heads/integration/mindlab-vi-sacred-brain-r01'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps ${{ matrix.browser }}
+      - run: python 09_PREVIEW_QA/sacred_brain_r09_juggle_profile.py ${{ matrix.browser }} --out /tmp/juggle-profile.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: juggle-r09-${{ matrix.browser }}
+          path: /tmp/juggle-profile.json
