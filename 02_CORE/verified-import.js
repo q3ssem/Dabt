@@ -60,17 +60,24 @@ export function createVerifiedImporter({baseURL,fetcher=globalThis.fetch.bind(gl
   const moduleURL=(text,mime,path)=>offline?offlineModuleURL(text,mime,new URL(path,base).href):URL.createObjectURL(new Blob([text],{type:mime}));
   const byPath=new Map(pkg.code.map(f=>[f.path,f])),urlOf=new Map();
   const keyOf=f=>base.href+'|'+(offline?'data':'blob')+'|'+f.path+'@'+f.sha256;
-  // Read/hash independent sources in groups of three. Preserve manifest dependency order
+  // Read/hash independent sources with three bounded readers. Preserve manifest dependency order
   // when rewriting and evaluating. No shared pending promise tied to another session's abort.
   const candidates=offline&&cacheStorage?await cacheCandidates():undefined;
   const missing=pkg.code.filter(f=>!moduleCache.has(keyOf(f))),sources=new Map();
-  for(let i=0;i<missing.length;i+=3){
-   signal?.throwIfAborted();
-   const batch=missing.slice(i,i+3);
-   const results=await Promise.allSettled(batch.map(async f=>[f.path,new TextDecoder().decode(await bytesOf(f,signal,candidates))]));
-   const failed=results.find(r=>r.status==='rejected');if(failed)throw failed.reason;
-   for(const r of results)sources.set(...r.value);
+  // Refill a free slot without waiting for the slowest file. Drain before
+  // returning an error so a failed load cannot leave orphan readers.
+  let cursor=0,failure;
+  async function readNext(){
+   while(!failure && cursor<missing.length){
+    const f=missing[cursor++];
+    try{
+     signal?.throwIfAborted();
+     sources.set(f.path,new TextDecoder().decode(await bytesOf(f,signal,candidates)));
+    }catch(error){failure??={error};}
+   }
   }
+  await Promise.all(Array.from({length:Math.min(3,missing.length)},readNext));
+  if(failure)throw failure.error;
   signal?.throwIfAborted();
   for(const f of pkg.code){
    const key=keyOf(f);
