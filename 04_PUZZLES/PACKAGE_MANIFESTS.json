@@ -8043,8 +8043,8 @@
         },
         {
           "path": "04_PUZZLES/dragonwar1/048/view.mjs",
-          "sha256": "57afe0a8e508a14da4caa799f3701d9112e11507c38ff0592e0b4a5c7468156b",
-          "bytes": 7147
+          "sha256": "060f70b66e6c03ee07c439c12790ebe196320519ddc43ed81bc55593f1aa28f8",
+          "bytes": 7163
         },
         {
           "path": "04_PUZZLES/dragonwar1/replay-model.mjs",

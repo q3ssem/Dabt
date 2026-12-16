@@ -13,7 +13,7 @@ function setup(){document.querySelector('#guide').textContent='ورد · اتب�
    const direction=[0,1,2,3].find(d=>destination(l,s.p,d)===i&&(ports(l,s,s.p)&(1<<d))&&(m&(1<<((d+2)%4))));
    b.classList.toggle('neighbor',direction!==undefined);
    b.style.setProperty('--entry',(direction??0)*90+'deg');
-   const tile=b.querySelector('.room-art');prop(tile.style,'backgroundPosition',({3:'50% 0%',5:'0% 0%',7:'100% 0%'})[base]);prop(tile.style,'transform',`rotate(${turns*90}deg)`);b.classList.toggle('current',s.p===i);prop(b,'disabled',s.p===l.goal);prop(b.querySelector('.traveler').style,'display',s.p===i?'':'none')});document.querySelector('.counter').style.setProperty('--turn',90*s.t+'deg');prop(document.querySelector('.counter'),'textContent',`الحركات المتبقية: ${l.limit-s.t} · طور الغرف: ${s.t%4+1} من 4`)}
+   const tile=b.querySelector('.room-art');prop(tile.style,'backgroundPosition',({3:'50% 0%',5:'0% 0%',7:'100% 0%'})[base]);prop(tile.style,'transform',`rotate(${turns*90+(base===7?90:0)}deg)`);b.classList.toggle('current',s.p===i);prop(b,'disabled',s.p===l.goal);prop(b.querySelector('.traveler').style,'display',s.p===i?'':'none')});document.querySelector('.counter').style.setProperty('--turn',90*s.t+'deg');prop(document.querySelector('.counter'),'textContent',`الحركات المتبقية: ${l.limit-s.t} · طور الغرف: ${s.t%4+1} من 4`)}
   const model=window.Engine;
   const play=document.getElementById('play');
   const feedback=document.getElementById('feedback');
