@@ -7,3 +7,7 @@ main{overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;padding-bott
 .intro{font-size:14px}.flow-board{padding:0;border:4px solid #d6c39a;background:#f2ead6;touch-action:none}.flow-board .grid{gap:0}.flow-board .tile{min-width:44px;height:54px;border-radius:0;border-color:#cbb98944;background:transparent;touch-action:none}.flow-board svg{position:absolute;inset:0;width:100%;height:100%;z-index:1;opacity:.8}.flow-board .tile .sprite{position:relative;z-index:2}.seal-legend{display:flex;justify-content:space-between;direction:ltr}.seal-legend>span{display:flex;flex-direction:column;align-items:center;font-size:12px}.seal-legend small{font-size:12px}
 
 .flow-board{border-color:#ad9163}.flow-board .tile{border-color:#b29b7055}.flow-board svg{opacity:.95}.seal-legend>span{background:#faf6e7;border-radius:7px;padding:3px 1px}.flow-board .tile.occupied{box-shadow:inset 0 0 0 1px #7b6c4828}
+
+/* W01 P16 owner-approved maritime parchment; layout and path states retained. */
+.flow-board{background:#eee2c6;border-color:#a99065}
+.flow-board .tile{border-color:#a991634d}
