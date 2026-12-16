@@ -70,6 +70,11 @@
       "bytes": 531940
      },
      {
+      "path": "04_PUZZLES/dragonwar1/052/assets/fruit-atlas-w01-r08.webp",
+      "sha256": "a3aa36c773d47c8e2c76f47dd9196986dc9b5f327319ff4481d2e9f315b1de48",
+      "bytes": 2026004
+     },
+     {
       "path": "04_PUZZLES/dragonwar1/052/assets/parchment_title_scroll.png",
       "sha256": "0230cd7d60aeadfb0467552843df8ea43ac9007047fd145815e1975a64d8e323",
       "bytes": 85813
@@ -1763,6 +1768,11 @@
       "bytes": 87149
      },
      {
+      "path": "04_PUZZLES/dragonwar1/029/assets/runtime-leader.webp",
+      "sha256": "fa31a2d7780bfaa95320aa424c45e933a1e25608656107dc258ae2460c2c92d9",
+      "bytes": 17294
+     },
+     {
       "path": "04_PUZZLES/dragonwar1/029/assets/sprite-0-0.png",
       "sha256": "712052954873a1ea2b85f9baae6e84e3e458b18a6a09d0f226c76c116cd6c1b3",
       "bytes": 51473
@@ -3433,6 +3443,41 @@
       "path": "04_PUZZLES/dragonwar1/027/assets/treasure_chest.webp",
       "sha256": "458d87ba80b0ee4faa80b2e39d7380562537493fb4e9dd72f287957a3cbf83a7",
       "bytes": 86650
+     },
+     {
+      "path": "04_PUZZLES/dragonwar1/027/assets/w02-r09/L03_door.webp",
+      "sha256": "51414cebe06b374de59d7f80005a7d2f788d3d7362597e726e76400661c9d738",
+      "bytes": 250942
+     },
+     {
+      "path": "04_PUZZLES/dragonwar1/027/assets/w02-r09/L03_front.webp",
+      "sha256": "64ccb3d6b3c3f3cf6b763b98356838af67f4d865090296517f36421720082277",
+      "bytes": 145192
+     },
+     {
+      "path": "04_PUZZLES/dragonwar1/027/assets/w02-r09/L04_back.webp",
+      "sha256": "6552e325b598c8e7185d4862d0d376b37c79bfa2e6ee38e662808ae95bdec8b0",
+      "bytes": 145840
+     },
+     {
+      "path": "04_PUZZLES/dragonwar1/027/assets/w02-r09/L04_open.webp",
+      "sha256": "859c977222b4eded6a467a8a2a8fb0903ff6498999bdd0e862231f0ee38c974f",
+      "bytes": 244378
+     },
+     {
+      "path": "04_PUZZLES/dragonwar1/027/assets/w02-r09/L04_side.webp",
+      "sha256": "f4c25fe01cd03ae99c15edc2ea7e08ded028ee54657bc812db4781cd2e721135",
+      "bytes": 143686
+     },
+     {
+      "path": "04_PUZZLES/dragonwar1/027/assets/w02-r09/L05_key.webp",
+      "sha256": "87e597d129406e1a403843972c2075db16f481464c89b8a2bf2da5d072c790ee",
+      "bytes": 76404
+     },
+     {
+      "path": "04_PUZZLES/dragonwar1/027/assets/w02-r09/L06_flash.webp",
+      "sha256": "651710705f66add45723e0edb89a1d7431b365749aaa1b407c79f5910d010de0",
+      "bytes": 30178
      },
      {
       "path": "04_PUZZLES/dragonwar1/027/assets/ward_full.webp",
@@ -14264,6 +14309,11 @@
       "path": "04_PUZZLES/dragonwar1/014/assets/root-sap.png",
       "sha256": "908b894a3f088eea7ddc38217bd006831a1c25fd7fbd09fe43f93bb23e629780",
       "bytes": 102176
+     },
+     {
+      "path": "04_PUZZLES/dragonwar1/014/assets/runtime-dew-moss.webp",
+      "sha256": "1e8ac75d0a1fd3b308a3a28e30812847e18791e929eba9d902c9fe58f87554a0",
+      "bytes": 22358
      },
      {
       "path": "04_PUZZLES/dragonwar1/014/assets/stone-beetle.png",
