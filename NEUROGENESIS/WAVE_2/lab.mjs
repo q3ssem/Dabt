@@ -7,7 +7,7 @@ import {coverGate,sfx} from '../phoenix.mjs';
 import {createRound} from './session.mjs';
 const $=s=>document.querySelector(s),root=$('#round'),game=$('#game'),level=$('#level'),mode=$('#mode'),feedback=$('#feedback');
 const titles={NG06:'لا تنسَ!',NG09:'طي الورق',NG10:'محقق الأنماط',NG12:'عين الصقر',NG13:'أوركسترا الذاكرة',NG17:'ساحة التحويل'};
-const rules=['زيادة ثابتة','تناوب زيادتين','زيادة متنامية','تناوب شكلين','تضاعف الزيادة دوريًا'],symbols=['◆','★','●','▲'],notes=[261.63,293.66,329.63,392,440];
+const rules=['زيادة ثابتة','تناوب زيادتين','زيادة متنامية','تناوب شكلين','تضاعف الزيادة دوريًا'],notes=[261.63,293.66,329.63,392,440];
 const ar=n=>new Intl.NumberFormat('ar-SA',{useGrouping:false}).format(n);
 let round,seed=16,epoch=0,frame=0,timer=0,audio=null,audioStarting=null,oscillators=new Set();
 const el=(tag,t='',cls='')=>{const e=document.createElement(tag);e.textContent=t;e.className=cls;return e};
@@ -32,8 +32,37 @@ function result(v){const r=v.result;add('h3',r.correct?'أحسنت':'انتهت 
 }
 async function beginAudio(){if(mode.value!=='audio-visual'){act('begin');return}if(audioStarting!==null)return;const ticket=epoch,request={};audioStarting=request;try{const C=window.AudioContext||window.webkitAudioContext;if(!C)throw Error('unsupported');const a=new C();audio=a;await a.resume();if(ticket!==epoch||audioStarting!==request||audio!==a)return;if(document.hidden){clear();return}if(a.state!=='running')throw Error('suspended');act('begin')}catch{if(ticket===epoch&&audioStarting===request){clear();render();feedback.textContent='تعذر تشغيل الصوت. اختر الوضع المرئي.'}}finally{if(audioStarting===request)audioStarting=null}}
 function beep(i){if(!audio||audio.state!=='running')throw Error('audio not running');const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime;o.frequency.value=notes[i];g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.10,t+.015);g.gain.exponentialRampToValueAtTime(.001,t+.20);o.connect(g);g.connect(audio.destination);oscillators.add(o);o.onended=()=>{oscillators.delete(o);o.disconnect();g.disconnect()};o.start(t);o.stop(t+.22)}
-// NG06: the seal art replaces the placeholder glyph (manifest binds seals 0-3 to the model ids)
-function sealNode(n,id){const img=artImg('NG06',a=>a.role==='seals'&&a.index===id,'ng-art ng-seal');if(img){img.alt='الختم '+ar(id+1);withArt(n,img)}return n}
+// NG06: the four live W04 seal roles, also used while the async art index is unavailable.
+// No shape-switch between study and response, no dependency on whether an item is a target.
+const earlySeals=[
+ ['art/seals/00-round.webp',318,326],
+ ['art/seals/01-diamond.webp',353,346],
+ ['art/seals/02-shield.webp',303,351],
+ ['art/seals/03-triangle.webp',339,307],
+];
+function sealNode(n,id){
+ let img=artImg('NG06',a=>a.role==='seals'&&a.index===id,'ng-art ng-seal');
+ if(!img){
+  const [path,width,height]=earlySeals[id];
+  img=document.createElement('img');img.className='ng-art ng-seal';img.decoding='async';
+  img.width=width;img.height=height;img.src=new URL('../art/NG06/'+path,import.meta.url).href;
+ }
+ img.alt='الختم '+ar(id+1);return withArt(n,img)
+}
+
+// NG06 is untimed. A missing cue must not allow an answer against an invisible stimulus.
+function guardSeal(){
+ const img=root.querySelector('.ng-seal'),ticket=epoch,owner=round;
+ const controls=[...root.querySelectorAll('button[data-action]')];
+ const active=()=>ticket===epoch&&owner===round&&root.contains(img)&&!document.hidden;
+ controls.forEach(b=>b.disabled=true);
+ img.decode().then(()=>{
+  if(active())controls.forEach(b=>b.disabled=false);
+ },()=>{
+  if(!active())return;
+  btn(root,'تعذر تحميل الختم. أعد المحاولة',render,'retry-seal','action');
+ });
+}
 // NG09: paper boards and punched holes from the verified art; geometry stays the model's
 function paper(b,kind){const u=artUrl('NG09',a=>a.role==='paper-board'&&a.path.endsWith(kind+'-board.webp'));if(u){b.classList.add('ng-paper');b.style.setProperty('--ng-paper','url("'+u+'")')}return b}
 function hole(c,on){if(on){const i=artImg('NG09',a=>a.path.endsWith('/punched-hole.webp'),'ng-hole');if(i)c.append(i);else c.textContent='●'}return c}
@@ -53,8 +82,8 @@ function render(){const v=round.view();root.replaceChildren();root.dataset.phase
  if(v.phase==='done'){result(v);return}if(v.phase==='cancelled'){add('p','أُلغيت الجولة بسبب انقطاع العرض أو تجاوز هامش التوقيت. لا نتيجة محتسبة.');btn(root,'ابدأ من جديد',newRound,'next','action');return}
  if(v.phase==='mask'){add('div','استعد للإجابة','mask');const t=epoch;timer=setTimeout(()=>{if(t===epoch)act('maskComplete')},450);return}
  if(v.id==='NG06'){
-  if(v.phase==='study'){add('p','صنّف الأرقام إلى زوجي وفردي. تذكّر: عند ظهور هذا الرمز اختر «تذكرت» بدل التصنيف.');sealNode(add('div',hasArt('NG06')?'':symbols[v.future],'stimulus'),v.future);btn(root,'ابدأ',()=>act('begin'),'begin','action');return}
-  add('p',ar(v.index+1)+' / '+ar(v.total),'stat');sealNode(add('div',ar(v.item.value)+(hasArt('NG06')?'':' '+symbols[v.item.symbol]),'stimulus'),v.item.symbol);const b=add('div','','response');btn(b,'زوجي',()=>act('respond',{choice:0}),'response-0');btn(b,'فردي',()=>act('respond',{choice:1}),'response-1');btn(b,'تذكرت',()=>act('respond',{choice:2}),'response-2','full');return
+  if(v.phase==='study'){add('p','صنّف الأرقام إلى زوجي وفردي. تذكّر: عند ظهور هذا الرمز اختر «تذكرت» بدل التصنيف.');sealNode(add('div','','stimulus'),v.future);btn(root,'ابدأ',()=>act('begin'),'begin','action');guardSeal();return}
+  add('p',ar(v.index+1)+' / '+ar(v.total),'stat');sealNode(add('div',ar(v.item.value),'stimulus'),v.item.symbol);const b=add('div','','response');btn(b,'زوجي',()=>act('respond',{choice:0}),'response-0');btn(b,'فردي',()=>act('respond',{choice:1}),'response-1');btn(b,'تذكرت',()=>act('respond',{choice:2}),'response-2','full');guardSeal();return
  }
  if(v.id==='NG09'){
   withArt(add('p','اطوِ الورقة إلى '+v.folds.map(a=>a==='x'?'النصف الأيسر':'النصف العلوي').join(' ثم ')+'. هذه الثقوب في الورقة المطوية:'),artImg('NG09',a=>a.path.endsWith('/fold.webp'),'ng-art ng-icon'));
