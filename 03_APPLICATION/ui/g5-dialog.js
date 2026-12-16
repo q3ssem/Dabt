@@ -21,9 +21,8 @@ const CSS=`.g5-confirm{max-inline-size:min(92vw,420px);border:1px solid #C59B38;
 .g5-confirm-actions button:focus-visible{outline:3px solid #C59B38;outline-offset:2px}
 .g5-confirm[open]{animation:g5-dlg 200ms cubic-bezier(.22,1,.36,1) both}
 @keyframes g5-dlg{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.g5-confirm[open]{animation:g5-dlg-fade 150ms linear both}}
-html[data-motion=reduce] .g5-confirm[open]{animation:g5-dlg-fade 150ms linear both}
-@keyframes g5-dlg-fade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.g5-confirm[open]{animation:none}}
+html[data-motion=reduce] .g5-confirm[open]{animation:none}
 html[data-contrast=high] .g5-confirm{background:#FAF7F0;border:2px solid #261E16}`;
 function style(doc){if(doc.getElementById('g5-confirm-css'))return;const st=doc.createElement('style');st.id='g5-confirm-css';st.textContent=CSS.replace('%s',ART('W10_UI_SECTION_DIVIDER')).replace(/background:#FAF7F0 url\([^)]*\) center\/cover/,'background:#FAF7F0');doc.head.append(st)}
 export function confirmAction({doc=document,win=window,title,body,confirmLabel='تأكيد',cancelLabel='إلغاء',tone='confirm'}={}){

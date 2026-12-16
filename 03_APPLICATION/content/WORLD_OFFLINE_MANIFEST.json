@@ -1113,8 +1113,8 @@
         },
         {
           "path": "03_APPLICATION/ui/g5-dialog.js",
-          "bytes": 5027,
-          "sha256": "e4b9db19892119976e6e64bb8f9b236061b975c429103e0b58b3674f1b1c6545"
+          "bytes": 4924,
+          "sha256": "4674ed0c54d7a5ed4a130afa1b34db871918457b12684888845eba566a6994dc"
         },
         {
           "path": "03_APPLICATION/ui/g5-liquid.css",
@@ -2802,7 +2802,7 @@
           "sha256": "5ddd5faeaf663aebc6ea57c4afa27163c9145e4fdd20a580cfd5ed048e15b349"
         }
       ],
-      "totalBytes": 32731700
+      "totalBytes": 32731597
     },
     {
       "id": "brain",
@@ -3915,8 +3915,8 @@
         },
         {
           "path": "03_APPLICATION/ui/g5-dialog.js",
-          "bytes": 5027,
-          "sha256": "e4b9db19892119976e6e64bb8f9b236061b975c429103e0b58b3674f1b1c6545"
+          "bytes": 4924,
+          "sha256": "4674ed0c54d7a5ed4a130afa1b34db871918457b12684888845eba566a6994dc"
         },
         {
           "path": "03_APPLICATION/ui/g5-liquid.css",
@@ -9159,7 +9159,7 @@
           "sha256": "64e9a2fb85ac51c34aebd25628e8e19100813c26a0c284eeb98df34142ea9519"
         }
       ],
-      "totalBytes": 63979729
+      "totalBytes": 63979626
     },
     {
       "id": "athran",
@@ -10272,8 +10272,8 @@
         },
         {
           "path": "03_APPLICATION/ui/g5-dialog.js",
-          "bytes": 5027,
-          "sha256": "e4b9db19892119976e6e64bb8f9b236061b975c429103e0b58b3674f1b1c6545"
+          "bytes": 4924,
+          "sha256": "4674ed0c54d7a5ed4a130afa1b34db871918457b12684888845eba566a6994dc"
         },
         {
           "path": "03_APPLICATION/ui/g5-liquid.css",
@@ -12931,7 +12931,7 @@
           "sha256": "b5cc926c5ac3192aaffe82c33d6cf16faa2f5ae68e2ef3741f3ea41066380a6f"
         }
       ],
-      "totalBytes": 105019911
+      "totalBytes": 105019808
     }
   ]
 }
