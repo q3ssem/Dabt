@@ -10,3 +10,7 @@ html,body{height:100%;background:#f5f1e7;font-family:Tajawal,Arial,sans-serif}ma
 .lead{min-height:84px;gap:9px}.lead img{width:60px;height:84px}.lead p{font-size:15px;line-height:1.4}.board{flex:1;gap:5px;justify-content:center}.feedback{text-align:right;min-height:48px}.tools button{font-weight:700;background:#fff8e9;border:1px solid #bba785;border-radius:7px}.seal{border-radius:9px;min-height:48px}.timeline{gap:5px}.timeline .tile{border:1px solid #bba785;border-radius:7px;background:#fff8e9;min-height:85px;font-size:14px}.witness{background:#fff8e950;border-radius:7px;border:1px solid #cabca0;min-height:90px}.witness span{font-size:14px}.witness img{width:56px;height:72px}.witness small{font-size:13px}
 
 [data-action="sound"] { display:none!important; }
+
+/* W03 R26 P59: replace generic event cards with the approved folio. */
+.timeline .tile{color:#452e1b;background:transparent url(assets/w03-r26/page.webp) center/100% 100% no-repeat;border-color:transparent;border-radius:0;box-shadow:none}
+.timeline .tile[aria-pressed=true]{outline:2px solid #1b685b;outline-offset:-4px;border-radius:6px;filter:brightness(1.04)}
