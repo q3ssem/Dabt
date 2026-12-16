@@ -54,3 +54,16 @@ main#app .timebar{display:grid;grid-template-columns:auto 36px 1fr;align-items:c
  main#app .clockRow{gap:2px 8px}
  main#app #board{gap:2px}
 }
+
+/* R26 P56: show the original unwashed L01 and the workshop's utility frames.
+   Shared bar supplies the top safe area. Never bind archived book/seal controls. */
+main#app{background:#f3e0bc url('assets/experience/art/L01_BACKGROUND.webp') center -63px/430px 932px no-repeat!important}
+main#app nav button::before,main#app #check::before{content:none!important;display:none!important;background-image:none!important}
+main#app nav button:is(#hint,#reset){background:#fff5dfe8!important;color:#5b3e20!important;box-shadow:inset 0 0 0 1px #a98b56!important;border-radius:9px!important;text-decoration:none!important}
+@media(max-width:405px){main#app{background-position:center -70px!important}}
+@media(prefers-reduced-transparency:reduce){main#app{background:#faf7f0!important}}
+main#app[data-plain]{background:#faf7f0!important}
+
+/* Global G5 .star press transitions must not replace W03 spatial interpolation. */
+#board .sky .star{transition:left 200ms,top 200ms}
+#board :is(.clock,.dialFace,.star):active{scale:none!important}
