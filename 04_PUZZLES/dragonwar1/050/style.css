@@ -49,3 +49,27 @@ main#app #play{justify-content:start;gap:6px;flex:none}
 #chart .gold-rotation .aligned-star{outline:2px solid #153f46;box-shadow:0 0 9px #ffec8d}
 #chart #rotate{border-radius:50%;box-shadow:0 2px 6px #24160570;border:2px solid #a67a3b}
 
+
+/* W03 R26 P55 pz_pobs: owner-approved scene layer, scoped to 050 shadow root. */
+
+:host{background:transparent!important;direction:rtl}
+main#app{width:430px;height:932px;max-height:932px;min-height:0;overflow:auto;padding:59px 16px 34px;gap:7px;background:transparent!important;box-sizing:border-box}
+header{padding:4px 6px;border-radius:8px;background:#fff7e5db}header small{color:#705333}h1{color:#4b351c;font-size:23px;line-height:1.22}
+.intro{min-height:74px;background:#fff7e5c4;border-radius:9px;padding:4px 7px}.intro img{width:57px;height:73px}.intro p{color:#48341d;font-size:14px;line-height:1.37}.intro strong{color:#5c4425}
+#app .expert-choices{height:44px;min-height:44px}.expert-choices button{background:#fff7e8e8;color:#523918;border-color:#b49658}.expert-choices button[aria-pressed=true]{background:#174d49;color:#fff}
+main#app #play{gap:6px;flex:none;justify-content:start}#chart{width:100%;aspect-ratio:1;box-sizing:border-box;box-shadow:0 5px 18px #47301c26;isolation:isolate;border-radius:13px;background-color:#f5e9c9}
+#chart .gold-rotation::before{pointer-events:none}#chart #rotate{width:54px;height:54px;min-width:54px;min-height:54px}#play .counter{min-height:42px;background:#fff7e5bb;border-radius:8px;color:#164b46}
+.astro-pad{gap:10px}.astro-pad button{height:48px;min-height:48px;width:70px}.tools button{min-height:48px;min-width:44px}
+#app #feedback{min-height:45px;background:#fff8e9d9;border-color:#a6874d;color:#513b23}#app #feedback[data-state=success]{color:#216245}#app #feedback[data-state=error]{color:#9f3928}
+footer{min-height:12px;color:#745735}@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* The app shell supplies safe area and navigation above the scene. */
+main#app{padding-block:12px 8px;height:874px}
+@media(max-height:740px){
+ main#app{padding-block:5px;gap:3px}
+ main#app header small{display:none}
+ main#app .intro p{margin:1px 0}
+ main#app #play{gap:3px}
+ main#app #chart{width:326px;align-self:center}
+}
+@media(max-width:429px){main#app .expert-choices{min-height:var(--runtime-touch,44px)}}
