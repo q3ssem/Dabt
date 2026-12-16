@@ -192,6 +192,27 @@ html[data-contrast=high] #screen[data-cr-page=puzzle] .puzzle-runtime{background
 .playing-puzzle #screen[data-cr-page=puzzle][data-uxe=pz_ice]{background-image:var(--uxe-scene)!important}
 
 /* The journey portal uses the existing approved artwork. */
+/* Keep the watercolour visible, with a light backing behind all three Arabic
+   labels, including the two that sit over the dark edges of the garden. */
+body.omega-lux .omega-home .omega-portals{
+ background:linear-gradient(180deg,transparent,#fffaef80 36%,#fff9efee 81%,#fff9efd9 94%,transparent);
+ border:0;box-shadow:none;padding-block:6px 14px
+}
+body.omega-lux .omega-home .omega-portals .omega-portal{border-radius:0}
+body.omega-lux .omega-home .omega-portals .omega-portal span{color:var(--om-ink);text-shadow:0 1px 2px #fff9ef}
+body.omega-lux:not(.playing-puzzle) :is(main#screen .omega-home,.omega-splash) button{
+ transition:transform 130ms cubic-bezier(.2,.72,.25,1),filter 130ms
+}
+body.omega-lux:not(.playing-puzzle) :is(main#screen .omega-home,.omega-splash) button:is([data-royal-press],:active){
+ transform:scale(.96);scale:none
+}
+html[data-motion=reduce] body.omega-lux :is(.omega-home,.omega-splash) button{
+ transition:none!important;transform:none!important;scale:none!important
+}
+@media(prefers-reduced-motion:reduce){
+ body.omega-lux :is(.omega-home,.omega-splash) button{transition:none!important;transform:none!important;scale:none!important}
+}
+
 .omega-home .omega-portals .omega-portal{min-inline-size:0;padding-inline:2px;font-size:clamp(16px,4.2vw,19px);transition-duration:200ms}
 .omega-home .omega-portal img{max-inline-size:90%}
 .omega-home .omega-portal span{white-space:normal;text-wrap:balance}

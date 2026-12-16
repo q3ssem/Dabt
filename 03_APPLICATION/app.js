@@ -32,6 +32,27 @@ decorateNavigation(document);/* OMEGA R02 · royal start screen (A_Royal_Splash)
    redirect), never on a deep link; no forced wait — the plaque enters at once, Escape too. */
 if(location.hash==='#launch'){history.replaceState(null,'',location.pathname+location.search+'#home');const sp=document.createElement('div');sp.className='omega-splash';sp.setAttribute('role','dialog');sp.setAttribute('aria-modal','true');sp.setAttribute('aria-label','MINDLAB VI');const im=document.createElement('img');im.alt='';im.src=new URL('./ui/art/omega/A_ROYAL.webp',import.meta.url).href;im.setAttribute('fetchpriority','high');const h=document.createElement('h1');h.lang='en';h.dir='ltr';h.textContent='MINDLAB VI';const t=document.createElement('p');t.textContent='لكل لغز حكاية';const go2=document.createElement('button');go2.type='button';go2.className='omega-plaque enamel';go2.textContent='دخول المختبر';const leave=()=>{if(sp.dataset.leaving)return;sp.dataset.leaving='1';const done=()=>{sp.remove();screen.focus({preventScroll:true})};if(reduceMotion())done();else setTimeout(done,240)};go2.addEventListener('click',leave);addEventListener('hashchange',leave,{once:true});addEventListener('popstate',leave,{once:true});sp.addEventListener('keydown',e=>{if(e.key==='Escape')leave();else if(e.key==='Tab'){e.preventDefault();go2.focus({preventScroll:true})}});const tb2=document.createElement('div');tb2.className='omega-title';tb2.append(h,t);sp.append(im,tb2,go2);document.body.append(sp);requestAnimationFrame(()=>go2.focus())}installSceneAnchor(document,screen);installEdgeBack(document,{screen,isProtected:()=>document.body.classList.contains('playing-puzzle')||screen.dataset.crPage==='puzzle',reduceMotion:()=>reduceMotion()});
 const titan=initTitan({storage});
+// The touch :active state isn't reliable during a held press. Paint feedback
+// only on the royal menu: never capture a pointer or activate a control here.
+{
+ let release;
+ scope.listen(document,'pointerdown',event=>{
+  release?.();
+  if(event.pointerType!=='touch'||!event.isPrimary||document.documentElement.dataset.motion==='reduce')return;
+  const target=event.target.closest?.('.omega-home button:enabled, .omega-splash:not([data-leaving]) button:enabled');
+  if(!target)return;
+  const controller=new AbortController(),options={passive:true,capture:true,signal:controller.signal};
+  target.dataset.royalPress='1';
+  release=()=>{controller.abort();delete target.dataset.royalPress;release=null};
+  for(const type of ['pointerup','pointercancel','lostpointercapture','blur','pagehide','hashchange'])
+   window.addEventListener(type,release,options);
+  window.addEventListener('pointermove',e=>{
+   if(e.pointerId===event.pointerId&&Math.hypot(e.clientX-event.clientX,e.clientY-event.clientY)>10)release?.();
+  },options);
+ },{capture:true,passive:true});
+ scope.add(()=>release?.());
+}
+
 // G1: one generation per window; updates only at safe points (never during play).
 const generation=createGenerationClient({win:window,isSafe:()=>current!=='puzzle'&&!document.body.classList.contains('playing-puzzle'),onChange:()=>{if(current==='settings')document.querySelector('[data-cr-generation]')?.dispatchEvent(new Event('cr-generation'))}});
 generation.start();let enginePackages=null;
@@ -143,11 +164,27 @@ function chapterButton(c,i,side=false){const b=button('','chapter',()=>go('chapt
 function go(page='home',id,snapshot=null){if(!routes||titan.restoreLocked())return;if(page==='brain'){location.href='../NEUROGENESIS/index.html';return;}const hash=routeHash(resolveRoute(routeHash({page,id}),routes));if(location.hash!==hash){navIntent={back:page==='home'||page==='library'&&current==='section'||page==='campaign'&&current==='chapter',snapshot};history.pushState({mlRouteIndex:routeIndex()+1,fromCampaign:page==='puzzle'&&current==='expeditions'},'',hash);}showRoute();}
 /* Final acceptance: while a puzzle plays, #screen covers the whole viewport, so the shell chrome under it (world link, masthead, main navigation) is out of reach by touch and sight; take it out of the accessibility tree and the Tab order too, and give it back on leaving. */
 function shellChrome(on){for(const n of document.querySelectorAll('body>a.preview-home,body>header.mast,body>nav')){n.inert=!on;if(on)n.removeAttribute('aria-hidden');else n.setAttribute('aria-hidden','true')}}
+// Remember the focused shell entry by route without persisting it in game saves.
+const shellFocus=new Map(),focusControls='button:not(:disabled),a[href]';
+let pressedShellControl;
+scope.listen(screen,'click',event=>{
+ const control=event.target.closest?.(focusControls);
+ if(!control||!screen.contains(control)||document.body.classList.contains('playing-puzzle'))return;
+ pressedShellControl=control;
+ queueMicrotask(()=>{if(pressedShellControl===control)pressedShellControl=null});
+ },{capture:true});
 function showRoute(){
  if(!routes||suspended||titan.restoreLocked())return;
  const {page,id}=resolveRoute(location.hash,routes),key=routeHash({page,id});if(key===renderedRoute)return;
  const start=performance.now(),prior=renderedRoute,nextIndex=routeIndex(),back=navIntent?.back??(renderedIndex!==null&&nextIndex<renderedIndex),snapshot=navIntent?.snapshot;navIntent=null;
- if(prior&&current!=='puzzle')positions.remember(prior,window.scrollY);
+ if(prior&&current!=='puzzle'){
+  positions.remember(prior,window.scrollY);
+  const control=pressedShellControl||document.activeElement;
+  const ordinal=Array.from(screen.querySelectorAll(focusControls)).indexOf(control);
+  shellFocus.delete(prior);
+  if(ordinal>=0)shellFocus.set(prior,{ordinal,label:control.textContent});
+  if(shellFocus.size>32)shellFocus.delete(shellFocus.keys().next().value);
+ }
  motion.cancel();bridge.cancel();surfaceMotion.cancel();titan.cancelPreload();sonic.stop();
  if(current==='puzzle')try{host.close()}catch(error){console.error('library cleanup failed',error)}
  document.body.classList.toggle('playing-puzzle',page==='puzzle');shellChrome(page!=='puzzle');current=page;generation.setPlaying(page==='puzzle');render(page,id);renderedRoute=key;renderedIndex=nextIndex;if(page!=='puzzle')showUpdateNotice();
@@ -157,7 +194,10 @@ function showRoute(){
  const active=page==='expeditions'||page==='chapter'||page==='side'||page==='journal'||page==='campaign'?'home':page==='section'?'library':page==='downloads'?'settings':page;   /* OMEGA R02 strip: home · library · progress · settings; the worlds hub and journeys belong to Home */
  for(const [i,b] of navButtons.entries()){if(b.dataset.page===active){b.setAttribute('aria-current','page');index=i}else b.removeAttribute('aria-current')}
  nav.style.setProperty('--liquid-index',String(index));nav.dataset.liquidActive=String(active!=='puzzle');
- (document.querySelector('.omega-splash:not([data-leaving]) button')??screen).focus({preventScroll:true});window.scrollTo(0,page==='puzzle'?0:positions.read(key));
+ const storedFocus=back&&page!=='puzzle'&&shellFocus.get(key);
+ const recalled=storedFocus&&screen.querySelectorAll(focusControls)[storedFocus.ordinal];
+ const focus=recalled&&recalled.textContent===storedFocus?.label?recalled:null;
+ (document.querySelector('.omega-splash:not([data-leaving]) button')??focus??screen).focus({preventScroll:true});window.scrollTo(0,page==='puzzle'?0:positions.read(key));
  if(page!=='puzzle'){
   // Only one effect may own the screen transform. Do not flush layout to restart CSS.
   const reduce=reduceMotion();

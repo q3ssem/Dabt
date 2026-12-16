@@ -19,4 +19,4 @@ const replay=replayModel({
  }
 },level);
 export const model={...replay,snapshot(raw){const s=replay.snapshot(raw);return s&&{...s.engine.snapshot(),mode:s.mode,started:s.started};},won:raw=>replay.snapshot(raw)?.engine.solved()===true};
-export const createDriver=options=>createLegacyDriver(options,{E:model,createView,number:'057',base:new URL('./',import.meta.url)});
+export const createDriver=options=>createLegacyDriver(options,{E:model,createView,number:'057',offlineAssets:['assets/nuha-runtime.webp',...level.symbols.map(f=>'assets/'+f)],base:new URL('./',import.meta.url)});

@@ -45,6 +45,38 @@ const roomName=id=>artMeta('NG04',x=>x.role==='room'&&x.id===id)?.nameAr??rooms[
 const LM=['fountain','tower','olive-grove','market','palm-court','gate','red-dome','inn','well','terrace','bathhouse','library','kiln','smith','granary','sundial'];
 function cityCell(c,i,v){withArt(c,artImg('NG08',a=>a.role==='landmark'&&a.id===LM[i%16],'ng-art ng-landmark'));if(i===v.pos)c.append(artImg('NG08',a=>a.role==='heading'&&a.path.endsWith(['north','east','south','west'][v.heading]+'.webp'),'ng-agent')??'');return c}
 function carNode(on){const s=el('span','','car');if(on){const i=artImg('NG15',a=>a.role==='vehicle-state'&&a.path.endsWith('/straight.webp'),'ng-car');if(i)s.append(i);else s.textContent='▰'}return s}
+// NG16 is untimed. Expose one coherent R09 scene only after the board,
+// all shape/texture combinations and both frames decode. Never save a blind guess.
+let radarScene=null;
+async function prepareRadar(retry=false){
+ const owner=round,ticket=epoch,status=add('p','جارٍ تجهيز الرادار…','muted');
+ status.setAttribute('role','status');
+ const active=()=>round===owner&&epoch===ticket&&root.contains(status);
+ let timeout;
+ try{
+  const load=async()=>{
+   if(retry&&!hasArt('NG16'))await preloadArt(['NG16']);
+   else await artReady;
+   if(!active())return null;
+   const pick=predicate=>artImg('NG16',predicate);
+   const scene=[pick(x=>x.role==='board'),pick(x=>x.role==='target-frame'),pick(x=>x.role==='interaction-overlay')];
+   for(let shape=0;shape<3;shape++)for(let texture=0;texture<3;texture++){
+    scene.push(pick(x=>x.role==='radar-piece'&&x.shape===shape&&x.texture===texture));
+   }
+   if(scene.some(img=>!img))throw new Error('Incomplete radar scene');
+   await Promise.all(scene.map(img=>img.decode()));
+   return scene;
+  };
+  const scene=await Promise.race([load(),new Promise((_,reject)=>{timeout=setTimeout(reject,8000)})]);
+  if(active()&&scene){radarScene=scene;render()}
+ }catch{
+  if(!active())return;
+  status.textContent='تعذر تحميل صور الرادار. لم تُحتسب الجولة.';
+  const retryButton=btn(root,'إعادة المحاولة',()=>{
+   retryButton.remove();status.remove();prepareRadar(true)
+  },'retry-radar','action');
+ }finally{clearTimeout(timeout)}
+}
 function radar(n,shape,texture,overlay){withArt(n,artImg('NG16',a=>a.role==='radar-piece'&&a.shape===shape&&a.texture===texture,'ng-art ng-radar'));if(overlay){const o=artImg('NG16',a=>a.path.endsWith((overlay==='reference'?'reference':'selection')+'.webp'),'ng-overlay');if(o)n.append(o)}return n}
 function render(){stopSteer();const v=round.view();root.replaceChildren();root.dataset.phase=v.phase;recordBrainRound(v);root.dataset.game=v.id;decorate(root,v.id);add('h2',titles[v.id]);add('p','جولة '+ar(v.seed)+' · درجة '+ar(v.level),'muted');
  if(v.phase==='done'){result(v);return}if(v.phase==='cancelled'){add('p','أُلغيت الجولة بسبب انقطاع العرض أو تجاوز هامش التوقيت. لا نتيجة محتسبة.');btn(root,'جولة جديدة',newRound,'next','action');return}
@@ -89,6 +121,7 @@ function render(){stopSteer();const v=round.view();root.replaceChildren();root.d
   if(v.mode==='practice')btn(root,'الخطوة التالية',()=>act('tick'),'tick');return
  }
  if(v.id==='NG16'){
+  if(!radarScene){prepareRadar();return}
   add('p','اختر جميع القطع المطابقة للشكل والنسيج معًا.');radar(add('div',hasArt('NG16')?'':shapes[v.shape]+' '+textures[v.texture],'target-example'),v.shape,v.texture,'reference');const b=board(4,'radar-grid');
   v.cells.forEach((x,i)=>{const c=radar(btn(b,hasArt('NG16')?'':shapes[x.shape]+' '+textures[x.texture],()=>act('choose',{choice:i}),'cell-'+i,'cell'+(v.picks.includes(i)?' selected':'')),x.shape,x.texture,v.picks.includes(i)?'selection':null);c.setAttribute('aria-label','قطعة '+ar(i+1)+': شكل '+ar(x.shape+1)+'، نسيج '+ar(x.texture+1));c.setAttribute('aria-pressed',String(v.picks.includes(i)))});add('p','المحدد: '+ar(v.picks.length),'muted');btn(root,'تحقق',()=>act('submit'),'submit','action');return
  }
