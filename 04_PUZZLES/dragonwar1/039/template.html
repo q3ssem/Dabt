@@ -1,1 +1,14 @@
-<main id="app"><header><div><h1 id="title"></h1><p id="rule"></p></div><img class="leader" src="assets/leader.png" alt="الشخصية القائدة"></header><nav aria-label="أدوات اللعب"><button id="hint" type="button">تلميح</button><button id="reset" type="button">إعادة</button></nav><section id="board" aria-label="لوحة اللعب"></section><footer><button id="check" type="button">تحقّق</button><p id="feedback" role="status" aria-live="polite"></p><p id="storage" role="status"></p></footer></main>
+<div id="app" dir="rtl">
+  <header>
+    <h1 id="title">قنوات الحديقة</h1>
+    <p id="rule">الماء ينقسم بالتساوي بين المخارج المفتوحة. اسقِ كل زهرة بحاجتها واترك البيضاء جافة.</p>
+    <p>قراءة الأزهار: الحالي / المطلوب</p>
+  </header>
+  <main id="board" aria-label="شبكة الحديقة المتصلة"></main>
+  <section class="controls">
+    <p id="held" class="held"></p><p id="feedback" role="status" aria-live="polite"></p>
+    <nav class="buttons" aria-label="أدوات اللغز">
+      <button id="check">تحقق</button><button id="hint">تلميح</button><button id="reset">إعادة</button>
+    </nav>
+  </section>
+</div>

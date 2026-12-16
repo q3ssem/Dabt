@@ -1,1 +1,12 @@
-<main id="app"></main>
+<main id="app" data-puzzle="pz_tdig" dir="rtl">
+  <header><h1 id="title"></h1><p id="rules"></p></header>
+  <div class="modes" id="modes" role="group" aria-label="اختر التحدي قبل اللعب">
+    <button id="classic" data-challenge="classic">التحدي الأصلي</button>
+    <button id="expert" data-challenge="expert">المحترفون</button>
+  </div>
+  <div id="clues" class="clues"></div>
+  <div id="board" data-puzzle="pz_tdig" role="group" aria-label="جزيرة الكنز"></div>
+  <div id="tray" aria-label="المحاولات"></div>
+  <div id="feedback" role="status" aria-live="polite"></div>
+  <nav class="tools" aria-label="أدوات اللغز"><button id="hint">تلميح</button><button id="undo">تراجع</button><button id="reset">إعادة</button></nav>
+</main>

@@ -1,188 +1,135 @@
-
 import level from './definition.mjs';
 
-export function createView({window, document, scope, signal, send, assetBase}) {
-const title='قنوات الحديقة';const rule='الماء ينقسم بالتساوي بين المخارج المفتوحة. اسقِ كل زهرة بحاجتها واترك البيضاء جافة.';
-const ar=n=>String(Number.isInteger(n)?n:Number(n.toFixed(2))).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
-const PLAN={
-  "crossings": 0,
-  "minDistance": 69.72042972076682,
-  "nodes": {
-    "F": [
-      42.3,
-      228.3
-    ],
-    "A": [
-      138.7,
-      241.4
-    ],
-    "B": [
-      90.0,
-      342.8
-    ],
-    "C": [
-      116.2,
-      51.6
-    ],
-    "v0": [
-      204.9,
-      264.8
-    ],
-    "D": [
-      270.6,
-      288.9
-    ],
-    "v1": [
-      97.4,
-      184.9
-    ],
-    "pink": [
-      126.1,
-      120.8
-    ],
-    "v2": [
-      181.5,
-      186.0
-    ],
-    "red": [
-      235.8,
-      141.7
-    ],
-    "v3": [
-      151.7,
-      309.9
-    ],
-    "v4": [
-      146.7,
-      449.9
-    ],
-    "purple": [
-      211.8,
-      417.5
-    ],
-    "v5": [
-      149.4,
-      380.1
-    ],
-    "white": [
-      211.4,
-      347.6
-    ],
-    "v6": [
-      249.8,
-      54.6
-    ],
-    "gold": [
-      302.4,
-      119.8
-    ],
-    "v7": [
-      188.0,
-      88.2
-    ],
-    "v8": [
-      318.7,
-      197.7
-    ],
-    "v9": [
-      279.2,
-      364.2
-    ],
-    "v10": [
-      249.9,
-      210.9
-    ]
-  },
-  "edges": [
-    [
-      "A",
-      "D"
-    ],
-    [
-      "A",
-      "pink"
-    ],
-    [
-      "A",
-      "red"
-    ],
-    [
-      "B",
-      "D"
-    ],
-    [
-      "B",
-      "purple"
-    ],
-    [
-      "B",
-      "white"
-    ],
-    [
-      "C",
-      "gold"
-    ],
-    [
-      "C",
-      "red"
-    ],
-    [
-      "D",
-      "gold"
-    ],
-    [
-      "D",
-      "purple"
-    ],
-    [
-      "D",
-      "red"
-    ]
-  ]
-};
-const colors=['gold','pink','purple','red','white'],names=['أ','ب','ج','د'];
-function mount(board,l,send,signal){
- const pos=Object.fromEntries(Object.entries(PLAN.nodes).map(([n,[x,y]])=>[n,[x,y]]));
- const place=n=>`left:${pos[n][0]/4}%;top:${pos[n][1]/5.2}%`;
- const edges=PLAN.edges;
- function segment(a,b,id){let [x,y]=pos[a],[u,v]=pos[b],length=Math.hypot(u-x,v-y),angle=Math.atan2(v-y,u-x)*180/Math.PI;return `<img class="garden-channel" data-channel="${id}" src="${assetBase}assets/channel_dry.png" alt="" style="left:${x/4}%;top:${y/5.2}%;width:${length/4}%;transform:translateY(-50%) rotate(${angle}deg)">`}
- function path(a,b,k){let p=[pos[a],pos['v'+k],pos[b]];return 'M'+p.map(v=>v.join(',')).join(' L')}
- const primary=['A','B','C'];
- board.innerHTML=`<section class="garden-map" aria-label="شبكة الحديقة المتصلة">${primary.map(a=>segment('F',a,'primary')).join('')}${edges.map(([a,b],i)=>segment(a,'v'+i,i)+segment('v'+i,b,i)).join('')}<svg class="functional-water" viewBox="0 0 400 520" aria-hidden="true">${primary.map(a=>`<path class="water active" d="M${pos.F.join(',')} L${pos[a].join(',')}"></path>`).join('')}${edges.map(([a,b],i)=>`<path class="water" data-water="${i}" d="${path(a,b,i)}"></path>`).join('')}</svg><div class="garden-node fountain" style="${place('F')}"><img src="${assetBase}assets/fountain.png" alt="نافورة"><b>${ar(l.source)}</b></div>${['A','B','C','D'].map((n,i)=>`<div class="garden-node junction" style="${place(n)}"><strong>${names[i]}</strong><span data-amount="${i}"></span></div>`).join('')}${colors.map((c,i)=>`<div class="garden-node flower-node" data-flower="${i}" style="${place(c)}"><img src="${assetBase}assets/flower_${c}.png" alt="الزهرة ${l.flowers[i]}"><b></b></div>`).join('')}${edges.map(([a,b],i)=>`<button class="garden-node garden-valve" data-gate="${i}" style="${place('v'+i)}" aria-label="بوابة ${ar(i+1)} من موزع ${names['ABCD'.indexOf(a)]} إلى ${b==='D'?'الموزع د':l.flowers[colors.indexOf(b)]}" aria-pressed="false"><img src="${assetBase}assets/valve.png" alt=""><span data-flow="${i}">٠</span></button>`).join('')}</section><p class="garden-key">النافورة تقسم الماء بالتساوي على أ، ب، ج. المس بوابة لفتحها أو إغلاقها.</p><p class="held"></p>`;
- const gates=[...board.querySelectorAll('[data-gate]')];gates.forEach((b,i)=>b.addEventListener('click',()=>send({type:'toggle',index:i}),{signal}));
- board.querySelectorAll('[data-channel=primary]').forEach(im=>im.src=assetBase+'assets/channel_wet.png');
- const refs=gates.map((b,i)=>({b,img:b.querySelector('img'),flow:b.querySelector('[data-flow]'),channels:[...board.querySelectorAll(`[data-channel="${i}"]`)],water:board.querySelector(`[data-water="${i}"]`)}));
- const amounts=[...board.querySelectorAll('[data-amount]')],flowers=[...board.querySelectorAll('[data-flower]')],held=board.querySelector('.held');
- const prop=(el,k,v)=>{if(el[k]!==v)el[k]=v};
- const attr=(el,k,v)=>{if(el.getAttribute(k)!==v)el.setAttribute(k,v)};
- return s=>{
-  refs.forEach((r,i)=>{const wet=s.facts.flows[i]>0,open=String(s.value[i]);prop(r.b,'disabled',s.solved);attr(r.b,'data-open',open);attr(r.b,'aria-pressed',open);attr(r.img,'src',assetBase+'assets/'+(s.value[i]?'valve_alt':'valve')+'.png');prop(r.flow,'textContent',ar(s.facts.flows[i]));r.channels.forEach(im=>attr(im,'src',assetBase+'assets/channel_'+(wet?'wet':'dry')+'.png'));if(r.water.classList.contains('active')!==wet)r.water.classList.toggle('active',wet);prop(r.water.style,'animationDuration',(2.8-Math.min(2,s.facts.flows[i]/12))+'s');});
-  s.facts.amounts.forEach((x,i)=>prop(amounts[i],'textContent',ar(x)));
-  s.facts.values.forEach((x,i)=>{attr(flowers[i],'data-match',String(x===l.targets[i]));prop(flowers[i].querySelector('b'),'textContent',ar(x)+' / '+ar(l.targets[i]));});
-  prop(held,'textContent','الماء المحتجز: '+ar(s.facts.held)+' وحدة');
- };
-}
+// Approved W02 P36 geometry. All channels are image segments, not lines.
+const nodes={"F": [42.3, 228.3], "A": [138.7, 241.4], "B": [90.0, 342.8], "C": [116.2, 51.6], "D": [270.6, 288.9], "v0": [204.9, 264.8], "v1": [97.4, 184.9], "pink": [126.1, 120.8], "v2": [181.5, 186.0], "red": [235.8, 141.7], "v3": [151.7, 309.9], "v4": [146.7, 449.9], "purple": [211.8, 417.5], "v5": [149.4, 380.1], "white": [211.4, 347.6], "v6": [249.8, 54.6], "gold": [302.4, 119.8], "v7": [188.0, 88.2], "v8": [318.7, 197.7], "v9": [279.2, 364.2], "v10": [249.9, 210.9]};
+const edges=[["A", "D"], ["A", "pink"], ["A", "red"], ["B", "D"], ["B", "purple"], ["B", "white"], ["C", "gold"], ["C", "red"], ["D", "gold"], ["D", "purple"], ["D", "red"]];
+const labels=['أ','ب','ج','د'];
+const flowers=['gold','pink','purple','red','white'];
+const petals=['L02_golden','L02_pink','L02_violet','L02_red','L02_white'];
+const ar=v=>String(Number.isInteger(v)?v:Number(v.toFixed(2))).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const positions=Object.fromEntries(Object.entries(nodes).map(([k,[x,y]])=>[k,[(x-42.3)*1.18+35,y*1.18+5]]));
 
-  document.getElementById('title').textContent=title;
-  document.getElementById('rule').textContent=rule;
+export function createView({window,document,scope,send,assetURL}){
   const model=window.Engine;
   const board=document.getElementById('board');
-  const draw=mount(board,level,send,signal);
-  const hint=document.getElementById('hint');
-  const check=document.getElementById('check');
-  const feedback=document.getElementById('feedback');
-  for (const type of ['check','hint','reset']) scope.listen(document.getElementById(type),'click',()=>send({type}));
+  const doc=board.ownerDocument,win=doc.defaultView;
+  const held=document.getElementById('held'),note=document.getElementById('feedback');
+  const check=document.getElementById('check'),hint=document.getElementById('hint');
+  const make=(tag,cls,node)=>{
+    const item=doc.createElement(tag);item.className=cls;
+    if(node){const [x,y]=positions[node];item.style.left=x+'px';item.style.top=y+'px'}
+    return item;
+  };
+  const bind=(img,key)=>{
+    if(img.dataset.artRole===key)return;
+    img.dataset.artRole=key;
+    img.src=assetURL('assets/w02-r18c/'+key+'.webp');
+  };
+  const art=(key,cls)=>{
+    const img=make('img',cls);img.draggable=false;img.alt='';
+    bind(img,key);return img;
+  };
+  const segment=(from,to,alwaysWet)=>{
+    const [x,y]=positions[from],[u,v]=positions[to];
+    // W02's preview removes only transparent margins. Keep original file bytes.
+    const dry=make('span','segment'),wet=make('span','segment wet');
+    dry.append(art('L02_channel','channel'));
+    wet.append(art('L06_wet','surface'));
+    for(const img of [dry,wet]){
+      img.style.left=x+'px';img.style.top=y+'px';
+      img.style.width=Math.hypot(u-x,v-y)+'px';
+      img.style.transform='translateY(-50%) rotate('+Math.atan2(v-y,u-x)+'rad)';
+      board.append(img);
+    }
+    wet.hidden=!alwaysWet;
+    return wet;
+  };
+  for(const basin of ['A','B','C'])segment('F',basin,true);
+  const waterways=edges.map(([from,to],i)=>[
+    segment(from,'v'+i,false),segment('v'+i,to,false)
+  ]);
+  const node=(name,cls,key)=>{
+    const e=make('div','node '+cls,name),caption=make('b','');
+    e.append(art(key,''),caption);board.append(e);
+    return caption;
+  };
+  node('F','fountain','L02_fountain').textContent=ar(level.source);
+  const basins=['A','B','C','D'].map(n=>node(n,'basin','L02_basin'));
+  const pots=flowers.map((n,i)=>node(n,'flower',petals[i]));
+  const gates=edges.map(([from,to],i)=>{
+    const b=make('button','gate','v'+i);
+    b.type='button';b.dataset.gate=i;
+    const target=to==='D'?labels[3]:level.flowers[flowers.indexOf(to)];
+    b.setAttribute('aria-label','بوابة '+ar(i+1)+' من '+labels['ABCD'.indexOf(from)]+' إلى '+target);
+    const base=art('L03_closed','base'),counter=make('span','flow');counter.dataset.flow='';
+    b.append(base,counter);board.append(b);
+    scope.listen(b,'click',()=>send({type:'toggle',index:i}));
+    return {b,base,counter};
+  });
+  for(const type of ['check','reset','hint'])scope.listen(document.getElementById(type),'click',()=>send({type}));
+  let latest=null,active=null;
+  const paintState=s=>{
+    const f=s.facts;
+    gates.forEach(({b,base,counter},i)=>{
+      b.disabled=s.solved;b.dataset.open=String(s.value[i]);b.setAttribute('aria-pressed',String(s.value[i]));
+      bind(base,s.value[i]?'L04_open':'L03_closed');
+      counter.textContent=ar(f.flows[i]);
+      for(const wet of waterways[i])wet.hidden=f.flows[i]<=0;
+    });
+    basins.forEach((el,i)=>el.textContent=labels[i]+' · '+ar(f.amounts[i]));
+    pots.forEach((el,i)=>{
+      el.parentNode.dataset.flower=i;
+      el.parentNode.dataset.match=String(f.values[i]===level.targets[i]);
+      el.textContent=ar(f.values[i])+' / '+ar(level.targets[i]);
+    });
+    held.textContent='الماء المحتجز: '+ar(f.held)+' وحدة';
+    check.disabled=s.solved||s.checked;hint.disabled=s.solved;
+    const prior=document.querySelector('.reward');
+    if(!s.solved)prior?.remove();
+    else if(!prior){
+      const reward=art('L07_butterfly','reward');reward.alt='مكافأة النجاح';
+      document.getElementById('app').append(reward);
+    }
+  };
+  // The model commits synchronously. Only the flow labels and wet textures
+  // wait for the 185 ms contact. Never let a stale tween change a new state.
+  const stop=()=>{
+    if(!active)return;
+    const old=active;active=null;
+    old.start?.();old.finish?.();old.animation?.cancel();old.mask.remove();
+    paintState(latest);
+  };
+  const reduced=()=>doc.hidden||doc.documentElement.dataset.motion==='reduce'||win.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const move=(i,opening)=>{
+    const g=gates[i];g.b.setAttribute('aria-pressed',String(opening));
+    bind(g.base,opening?'L04_open':'L03_closed');
+    const mask=art('L03_closed','moving');
+    mask.style.opacity=opening?'1':'0';g.b.append(mask);
+    const txn=active={mask};
+    const frames=[{transform:'translateY(0)',opacity:1},{transform:'translateY(-7px)',opacity:0}];
+    txn.start=scope.timeout(()=>{
+      if(active!==txn)return;
+      if(reduced()){stop();return}
+      txn.animation=mask.animate(opening?frames:frames.reverse(),{duration:185,easing:'ease-out'});
+      txn.finish=scope.timeout(()=>{if(active===txn)stop()},185);
+    },0);
+  };
+  scope.listen(doc,'visibilitychange',()=>{if(doc.hidden)stop()});
+  for(const type of ['pagehide','blur'])scope.listen(win,type,stop);
   return {
-    setState(raw, action, error) {
-      const state=model.snapshot(raw);
-      draw(state);
-      hint.disabled=check.disabled=state.solved;
-      const note=action.type==='hint' ? model.hint(raw) : '';
-      feedback.textContent=error || (state.solved?'نجحت! فُتح الطريق.':note||
-        (state.checked?'لم تتوافق الشروط جميعها؛ راجع اللوحة.':'جرّب العلاقات ثم تحقّق.'));
-      feedback.dataset.phase=state.solved?'success':error||state.checked?'error':note?'hint':'interact';
-      feedback.dataset.kind=feedback.dataset.phase;
+    setState(raw,a,error){
+      stop();
+      const before=latest;latest=model.snapshot(raw);
+      const s=latest;
+      note.textContent=error||(a.type==='hint'?model.hint(raw):
+        s.solved?'نجحت! فُتح الطريق.':s.checked?'لم تتوافق الشروط جميعها؛ راجع اللوحة.':
+        s.value.some(Boolean)?'توزيع الماء وفق المخارج المفتوحة.':'النافورة تقسم الماء بالتساوي على أ، ب، ج.');
+      note.dataset.phase=error?'error':a.type==='hint'?'hint':s.solved?'success':s.checked?'error':'interact';
+      note.dataset.kind=note.dataset.phase;
+      if(before&&!error&&a.type==='toggle'&&before.value[a.index]!==s.value[a.index]&&!reduced()){
+        check.disabled=false;move(a.index,s.value[a.index]);
+      }else paintState(s);
     },
-    dispose(){for (const effect of board.getAnimations({subtree:true})) effect.cancel();board.replaceChildren();}
+    dispose(){stop();board.replaceChildren()}
   };
 }

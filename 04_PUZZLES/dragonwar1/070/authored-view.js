@@ -1,25 +1,107 @@
-function mount(root,l,s,message,act){const n=l.number, v=s.values; const a=(name,cls='',alt='')=>`<img class="${cls}" src="${new URL("./", import.meta.url).href}assets/${name}" alt="${alt}" draggable="false">`;const b=(id,inner,label,cls='')=>`<button ${s.won&&!['reset','sound'].includes(id)?'disabled':''} class="${cls}" data-action="${id}" aria-label="${label}">${inner}</button>`;const med=i=>a('med_'+l.symbols[i]+'.png','med',l.names[i]);const torch=i=>a('torch_'+l.symbols[i]+'.png','torch',l.names[i]);let board='';
- if(n===69){board=`<div class="cave-scene">${a(s.won?'cave_door_open.png':'cave_door_closed.png','door','باب الكهف')}<div class="clues">${l.clues.map(c=>`<p>${c}</p>`).join('')}</div></div><div class="sequence" dir="ltr">${Array.from({length:8},(_,i)=>b('undo:'+i,v[i]===undefined?`<span>${i+1}</span>`:torch(v[i]),'الخطوة '+(i+1),'slot')).join('')}</div><div class="torch-grid">${l.symbols.map((x,i)=>b('pick:'+i,`<div class="torch-wrap">${v.includes(i)?a('torch_flame.png','flame',''):''}${torch(i)}</div><strong>${l.names[i]}</strong><small>${v.filter(x=>x===i).length} / 2</small>`,l.names[i],'torch-btn')).join('')}</div><p class="tip">اضغط المشعل لإضافته، أو خانة سابقة للتراجع من موضعها.</p>`}
- if(n===70){board=`<div class="chest">${a('chest-astra2.png','chest-img','الصندوق')}<div class="key" dir="ltr">${Array.from({length:3},(_,i)=>b('undo:'+i,v[i]===undefined?`<span>${i+1}</span>`:med(v[i]),'موضع '+(i+1),'slot')).join('')}</div></div><div class="clue-head">سجلات القفل <span>ذهبي: مكان صحيح · فضي: رمز بمكان آخر</span></div><div class="lock-clues">${l.clues.map(([g,e,m])=>`<div class="lock-row"><div class="mini-medals" dir="ltr">${g.map(med).join('')}</div><span class="gold">${e} ذهبي</span><span class="silver">${m} فضي</span></div>`).join('')}</div><div class="med-grid">${l.symbols.map((x,i)=>b('pick:'+i,med(i)+`<small>${l.names[i]}</small>`,l.names[i])).join('')}</div><p class="tip">اضغط رمزًا لتجربة القفل؛ اضغط خانة لتعديلها.</p>`}
- if(n===71){board=`<div class="pirates"><div>${a('captain_portrait.png','portrait','القبطان')}<b>القبطان ${s.sums[0]} / 60</b></div><div>${a('sailor_portrait.png','portrait','البحّار')}<b>البحّار ${s.sums[1]} / 60</b></div></div><div class="loot-grid">${l.pairs.map((p,i)=>`<div class="pair">${p.map((value,j)=>b('loot:'+i+':'+j,a('sack_'+i+'_'+l.colors[i]+'.png','sack','')+`<strong class="value">${value}</strong><small>${v[i]===null?'اختر':v[i]===j?'القبطان':'البحّار'}</small>`,'لون '+(i+1)+' قيمة '+value,v[i]===null?'bag':v[i]===j?'bag captain':'bag sailor')).join('')}</div>`).join('')}</div><p class="tip">المس أي كيس لتبديل القسمة، أو المس المختار لإلغائه.</p>`}
- root.innerHTML=`<header><div><small>مختبر العقل · ${String(n).padStart(3,'0')}</small><h1>${l.title}</h1></div>${a('leader_'+(s.won?'success':message?'thinking':'welcome')+'.png','leader','الشخصية القائدة')}</header><p class="intro">${l.intro}</p><main>${board}</main><div class="feedback ${s.won?'win':s.error?'error':''}" role="status">${s.won?'أحسنت! اكتمل التحدي.':message|| (s.error?'الترتيب أو القسمة لا يطابق جميع الشروط. راجع اختيارك.':'')}</div><footer>${b('hint','تلميح','تلميح')}${b('reset','إعادة','إعادة البدء')}${b('sound',act.muted?'صوت: مغلق':'صوت: يعمل','تبديل الصوت')}</footer>`;}
+import level from './definition.mjs';
 
-const mounts=new WeakMap();const prop=(e,k,v)=>{if(e[k]!==v)e[k]=v};const attr=(e,k,v)=>{if(e.getAttribute(k)!==v)e.setAttribute(k,v)};const txt=(e,v)=>prop(e,'textContent',String(v));const asset=name=>new URL('./assets/'+name,import.meta.url).href;
-export function render(root,l,s,message,act){
- const n=l.number,v=s.values;let r=mounts.get(root);
- if(!r||!root.contains(r.feedback)){
-  mount(root,l,{...s,values:n===71?Array(6).fill(null):[],won:false,error:false,sums:n===71?[0,0]:s.sums},message,act);
-  r={hero:root.querySelector('.leader'),feedback:root.querySelector('.feedback'),sound:root.querySelector('[data-action=sound]'),controls:[...root.querySelectorAll('[data-action]')],slots:[],picks:[]};
-  if(n===69||n===70){
-   r.slots=[...root.querySelectorAll('.slot')].map(b=>{const blank=b.querySelector('span'),image=b.ownerDocument.createElement('img');image.className=n===69?'torch':'med';image.alt='';image.draggable=false;image.style.display='none';b.append(image);return {blank,image}});
-   r.picks=[...root.querySelectorAll('[data-action^="pick:"]')];
-   if(n===69){r.scene=root.querySelector('.cave-scene');r.door=r.scene.querySelector('.door');r.flames=r.picks.map(b=>{const wrap=b.querySelector('.torch-wrap'),f=b.ownerDocument.createElement('img');f.className='flame';f.src=asset('torch_flame.png');f.alt='';f.draggable=false;wrap.prepend(f);return f})}
-  }else{r.bags=[...root.querySelectorAll('[data-action^="loot:"]')];r.totals=[...root.querySelectorAll('.pirates b')]}
-  mounts.set(root,r)
+// W02: use the same symbol index in each record, button and socket.
+// The production engine alone scores repeats and controls victory.
+export function createView({window,document,scope,send,assetURL}){
+ const $=id=>document.getElementById(id),root=$('app'),doc=root.ownerDocument;
+ const win=doc.defaultView,model=window.Engine,chest=$('chestimg'),latch=$('latch'),flash=$('flash');
+ const rtlNumber=n=>String(n).replace(/\d/g,x=>'٠١٢٣٤٥٦٧٨٩'[x]);
+ const role=v=>'L03_'+(level.symbols[v]==='moon'?'crescent':level.symbols[v]);
+ const el=(tag,cls='',text='')=>{
+   const e=doc.createElement(tag);e.className=cls;e.textContent=text;return e;
+ };
+ function bind(img,key){
+   if(img.dataset.artRole===key)return;
+   img.dataset.artRole=key;img.src=assetURL('assets/w02-r18c/'+key+'.webp');
  }
- r.slots.forEach(({blank,image},i)=>{const value=v[i],active=value!==undefined;if(active){attr(image,'src',asset((n===69?'torch_':'med_')+l.symbols[value]+'.png'));prop(image,'alt',l.names[value])}prop(blank.style,'display',active?'none':'');prop(image.style,'display',active?'':'none')});
- if(n===69){r.scene.classList.toggle('lit',v.length>0);attr(r.door,'src',asset(s.won?'cave_door_open.png':'cave_door_closed.png'));r.picks.forEach((b,i)=>{b.querySelector('.torch-wrap').classList.toggle('current',v.at(-1)===i);prop(r.flames[i].style,'display',v.includes(i)?'':'none');txt(b.querySelector('small'),v.filter(x=>x===i).length+' / 2')})}
- if(n===71){txt(r.totals[0],'القبطان '+s.sums[0]+' / 60');txt(r.totals[1],'البحّار '+s.sums[1]+' / 60');r.bags.forEach(b=>{const [,i,j]=b.dataset.action.split(':').map((x,k)=>k?Number(x):x);const active=v[i]!==null;prop(b,'className',active?(v[i]===j?'bag captain':'bag sailor'):'bag');txt(b.querySelector('small'),active?(v[i]===j?'القبطان':'البحّار'):'اختر')})}
- attr(r.hero,'src',asset('leader_'+(s.won?'success':message?'thinking':'welcome')+'.png'));prop(r.feedback,'className','feedback '+(s.won?'win':s.error?'error':''));txt(r.feedback,s.won?'أحسنت! اكتمل التحدي.':message||(s.error?'الترتيب أو القسمة لا يطابق جميع الشروط. راجع اختيارك.':''));
- txt(r.sound,act.muted?'صوت: مغلق':'صوت: يعمل');r.controls.forEach(b=>prop(b,'disabled',s.won&&!['reset','sound'].includes(b.dataset.action)));
+ function image(key,alt=''){
+   const i=el('img');i.alt=alt;i.draggable=false;if(key)bind(i,key);return i;
+ }
+ $('title').textContent=level.title;$('intro').textContent=level.intro;
+ bind(latch,'L05_latch');bind(flash,'L06_flash');
+ const slots=Array.from({length:3},(_,i)=>{
+   const b=el('button','slot'),number=el('span','',rtlNumber(i+1)),icon=image();
+   b.dataset.action='undo:'+i;b.dataset.i=i;
+   b.append(number,icon);$('slots').append(b);
+   scope.listen(b,'click',()=>send({type:'undo',i}));
+   return {b,number,icon};
+ });
+ for(const [pattern,gold,silver] of level.clues){
+   const clue=el('div','clue'),icons=el('div','pattern');
+   for(const v of pattern)icons.append(image(role(v),level.names[v]));
+   clue.append(icons);
+   for(const [key,value,label] of [['gold',gold,'ذهبي'],['silver',silver,'فضي']]){
+     const count=el('div','count '+key);count.setAttribute('aria-label',rtlNumber(value)+' '+label);
+     count.append(image('L04_'+key,label),el('b','',rtlNumber(value)));
+     clue.append(count);
+   }
+   $('clues').append(clue);
+ }
+ const buttons=level.names.map((label,v)=>{
+   const b=el('button','pick');b.dataset.action='pick:'+v;b.dataset.v=v;b.setAttribute('aria-label',label);
+   b.append(image(role(v)),el('small','',label));$('pickers').append(b);
+   scope.listen(b,'click',()=>send({type:'pick',v}));return b;
+ });
+ for(const type of ['hint','reset'])scope.listen($(type),'click',()=>send({type}));
+ const reduced=()=>doc.hidden||doc.documentElement.dataset.motion==='reduce'||win.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ let prior=null,active=null;
+ function clear(){
+   if(active){
+     active.begin?.();active.open?.();
+     for(const a of active.animations)a.cancel();
+     active=null;
+   }
+   flash.hidden=latch.hidden=true;
+ }
+ function settle(){
+   clear();
+   if(prior?.won)bind(chest,'L07_opened');
+ }
+ scope.listen(doc,'visibilitychange',()=>{if(doc.hidden)settle()});
+ scope.listen(win,'pagehide',settle);
+ function afterEffect(icon,won){
+   const job=active={animations:[]};
+   // The socket updates within the accepted action. Its short seating
+   // effect must not trigger a second generic sound at the end of travel.
+   job.begin=scope.timeout(()=>{
+     if(job!==active)return;
+     if(reduced()){settle();return}
+     job.animations.push(icon.animate([{transform:'translateY(-12px)',opacity:.45},{transform:'translateY(0)',opacity:1}],{duration:165,easing:'cubic-bezier(.2,.65,.35,1)'}));
+     if(!won)return;
+     latch.hidden=false;
+     job.animations.push(latch.animate([{transform:'translateX(0)'},{transform:'translateX(12px)'}],{duration:165,easing:'ease-out'}));
+     job.open=scope.timeout(()=>{
+       if(job!==active||!prior?.won)return;
+       latch.hidden=true;bind(chest,'L07_opened');
+       if(reduced())return;
+       flash.hidden=false;
+       const f=flash.animate([{opacity:.65},{opacity:0}],{duration:300,fill:'forwards'});
+       job.animations.push(f);
+       f.onfinish=()=>{if(job===active)clear()};
+     },165);
+   },0);
+ }
+ return {
+   setState(raw,action,error){
+     const s=model.snapshot(raw);
+     const picked=action.type==='pick'&&!error&&prior&&!prior.won&&s.values.length===prior.values.length+1;
+     const motion=picked&&!reduced();
+     clear();
+     slots.forEach(({b,icon,number},i)=>{
+       const v=s.values[i],filled=v!==undefined;
+       icon.hidden=!filled;number.hidden=filled;
+       if(filled)bind(icon,role(v));
+       else {icon.removeAttribute('src');delete icon.dataset.artRole}
+       b.disabled=s.won||!filled;
+       b.setAttribute('aria-label','موضع '+rtlNumber(i+1)+(filled?'، '+level.names[v]+(s.won?'':'، تراجع من هنا'):''));
+     });
+     for(const b of buttons)b.disabled=s.won||s.values.length===3;
+     bind(chest,s.won&&!motion?'L07_opened':'L02_chest');
+     root.dataset.phase=s.won?'success':error||s.error?'error':action.type==='hint'?'hint':'interact';
+     $('notice').textContent=s.won?'أحسنت! اكتمل التحدي.':error||(action.type==='hint'?model.hint(raw):s.error?'الترتيب لا يطابق جميع الشروط. راجع اختيارك.':'');
+     prior=s;
+     if(motion)afterEffect(slots[s.values.length-1].icon,s.won);
+   },
+   dispose(){clear();prior=null;}
+ };
 }

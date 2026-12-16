@@ -1,32 +1,89 @@
-
 import level from './definition.mjs';
 
-export function createView({window,document,scope,signal,send,assetBase}) {
-const $=(tag,cls='',txt='')=>{let e=document.createElement(tag);e.className=cls;e.textContent=txt;return e};const img=(src,alt='')=>{let e=$('img');e.src=assetBase+(src==='dug_sand_pit.png'?'../shared-assets/dug_sand_pit.png':'assets/'+src);e.alt=alt;return e};function shell(main,L,api,signal){let h=$('header'),c=$('div'),title=$('h1','',L.name),rule=$('p','',L.rule);c.append(title,rule);h.append(img(L.leader,L.leaderName),c);let board=$('div');board.id='board';let tray=$('div','tray'),status=$('div');status.id='status';status.setAttribute('aria-live','polite');let tools=$('div','tools');function b(text,fn,id){let el=$('button','',text);el.id=id;el.addEventListener('click',fn,{signal});tools.append(el);return el}b('تلميح',api.hint,'hint');b('تراجع',api.undo,'undo');b('إعادة',api.reset,'reset');let mute=b('صوت',api.mute,'mute');main.append(h,board,tray,status,tools);return {board,tray,status,tools,b,feedback(s,n,k,m){status.textContent=n;status.className=k;mute.textContent=m?'صامت':'صوت'}}}function mount(main,L,api,signal){let u=shell(main,L,api,signal);main.querySelector('header p').textContent+=' كل حفرة تعرض بعدها عن الكنز؛ استخدم النتيجة لتضييق الاحتمالات.';u.board.style.gridTemplateColumns=`repeat(${L.n},1fr)`;u.board.style.background='url('+assetBase+'assets/treasure_island_watercolor.jpg) center/100% 100%';u.tray.className='shovels';let clues=$('p','caption',L.clues.map(c=>`علامة ${c.label}: ${c.distance} خطوات`).join('  •  '));main.insertBefore(clues,u.board);let prize=img('tdig_success_treasure.png','الكنز');prize.className='treasure';prize.hidden=true;main.append(prize);const cells=[],shovels=[];for(let i=0;i<L.n*L.n;i++){const e=$('button','dig'),im=img('dug_sand_pit.png'),distance=$('span');e.dataset.cell=i;e.classList.add(L.land.includes(i)?'land':'water');e.setAttribute('aria-label',`صف ${Math.floor(i/L.n)+1} عمود ${i%L.n+1}`);const clue=L.clues.find(c=>c.at===i);if(clue)e.append($('span','',clue.label));e.append(im,distance);im.hidden=distance.hidden=true;if(!L.land.includes(i))e.style.background='#276a7150';e.addEventListener('click',()=>api.action({at:i}),{signal});u.board.append(e);cells.push({e,im,distance})}for(let i=0;i<L.maxDigs;i++){const im=img('shovel_brass.png','مجرفة');u.tray.append(im);shovels.push(im)}
-return {draw(s,n,k,m){cells.forEach(({e,im,distance},i)=>{const d=s.digs.find(d=>d.at===i);e.disabled=s.won;im.style.display=distance.style.display=d?'':'none';im.hidden=distance.hidden=!d;if(d){const src=assetBase+(d.distance===0?'assets/tdig_success_treasure.png':'../shared-assets/dug_sand_pit.png');if(im.getAttribute('src')!==src)im.src=src;if(distance.textContent!==String(d.distance))distance.textContent=String(d.distance)}});shovels.forEach((im,i)=>im.classList.toggle('used',i>=s.remaining));prize.hidden=true;u.feedback(s,n,k,m)},reset(){}}}
-  const main=document.querySelector('main'),model=window.Engine;
-  let view,mode,controller,choices,feedback;
-  signal.addEventListener('abort',()=>controller?.abort(),{once:true});
-  function build(nextMode){
-   controller?.abort();main.replaceChildren();controller=new AbortController();mode=nextMode;
-   const activeSignal=controller.signal;
-   choices=$('div','expert-choices');choices.setAttribute('role','group');choices.setAttribute('aria-label','اختر التحدي قبل اللعب');
-   for(const [id,label] of [['classic','التحدي الأصلي'],['expert','المحترفون']]){
-    const b=$('button','',label);b.type='button';b.dataset.challenge=id;b.setAttribute('aria-pressed',String(mode===id));b.addEventListener('click',()=>send({type:'challenge',mode:id}),{signal:activeSignal});choices.append(b);
-   }
-   main.append(choices);
-   view=mount(main,mode==='expert'?{...level,...level.expert}:level,{action:command=>send({type:'source',command}),hint:()=>send({type:'hint'}),reset:()=>send({type:'reset'}),undo:()=>send({type:'undo'}),mute:()=>{}},activeSignal);
-   feedback=document.getElementById('status');
-  }
-  return {
+// The approved treasure-island artwork follows only accepted authoritative digs.
+// Neither rendering nor the hint path reads a concealed target.
+export function createView({document,window,scope,send,assetURL}){
+ const $=id=>document.getElementById(id),board=$('board'),doc=board.ownerDocument;
+ const model=window.Engine,win=doc.defaultView,feedback=$('feedback');
+ const url=id=>assetURL('assets/w02-r18c/'+id+'.webp');
+ function element(tag,cls='',text=''){
+   const e=doc.createElement(tag);e.className=cls;e.textContent=text;return e;
+ }
+ function image(id,cls=''){
+   const e=element('img',cls);e.alt='';e.draggable=false;e.dataset.artRole=id;e.src=url(id);return e;
+ }
+ $('title').textContent=level.name;
+ $('rules').textContent=level.rule+' كل حفرة تعرض المسافة المتبقية.';
+ for(const id of ['classic','expert'])scope.listen($(id),'click',()=>send({type:'challenge',mode:id}));
+ for(const type of ['hint','undo','reset'])scope.listen($(type),'click',()=>send({type}));
+ const cells=Array.from({length:level.n**2},(_,at)=>{
+   const b=element('button',level.land.includes(at)?'cell land':'cell water');
+   b.dataset.cell=at;b.type='button';
+   const name='صف '+(Math.floor(at/level.n)+1)+' عمود '+(at%level.n+1);
+   b.setAttribute('aria-label',name);
+   if(level.land.includes(at))scope.listen(b,'click',()=>send({type:'source',command:{at}}));
+   board.append(b);return {b,name};
+ });
+ let prior=null,pending=null,cancelMotion=null;
+ function clear(){
+   cancelMotion?.();cancelMotion=null;
+   if(!pending)return;
+   const old=pending;pending=null;
+   for(const tween of old.tweens)tween.cancel();
+   for(const node of old.nodes)node.remove();
+ }
+ const reduced=()=>doc.hidden||doc.documentElement.dataset.motion==='reduce'||win.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ function digMotion(at){
+   if(reduced())return;
+   const dust=image('L06_dust','dust'),spade=image('L05_spade','spade');
+   cells[at].b.append(dust,spade);
+   const timing={duration:145,easing:'ease-out',fill:'forwards'};
+   const tweens=[dust.animate([{opacity:.9,transform:'scale(.7)'},{opacity:0,transform:'scale(1.12)'}],timing),
+     spade.animate([{opacity:0,transform:'translateY(-23%) rotate(-8deg)'},{opacity:1,transform:'translateY(5%) rotate(0)',offset:.35},{opacity:0,transform:'translateY(-8%) rotate(4deg)'}],timing)];
+   const fx=pending={tweens,nodes:[dust,spade]};
+   tweens[1].onfinish=()=>{if(pending===fx)clear()};
+ }
+ scope.listen(doc,'visibilitychange',()=>{if(doc.hidden)clear()});
+ function paint(s,L){
+   $('modes').hidden=s.started||s.won;
+   for(const id of ['classic','expert'])$(id).setAttribute('aria-pressed',String(s.mode===id));
+   $('clues').replaceChildren(...L.clues.map(c=>element('span','','علامة '+c.label+': '+c.distance+' خطوات')));
+   cells.forEach(({b,name},at)=>{
+     const dig=s.digs.find(v=>v.at===at),clue=L.clues.find(c=>c.at===at),land=L.land.includes(at);
+     const key=clue?.label??(dig?'hole:'+dig.distance:land?'sand':'water');
+     if(b.dataset.display!==key){
+       b.dataset.display=key;
+       b.setAttribute('aria-label',name+(dig?'، المسافة '+dig.distance:clue?'، علامة '+clue.label:''));
+       b.replaceChildren();
+       if(clue)b.append(image(clue.label==='أ'?'L02_red':'L02_blue','mark'),element('span','flaglabel',clue.label));
+       if(land)b.append(image(dig?'L04_hole':'L03_sand'));
+       if(dig){
+         const label=element('span','distance',String(dig.distance));
+         label.style.backgroundImage='url("'+url('L02_distance')+'")';b.append(label);
+       }
+     }
+     b.disabled=s.won||!land||!!dig||!s.remaining;
+   });
+   $('tray').replaceChildren(...(s.won?[image('L07_treasure','reward')]:Array.from({length:L.maxDigs},(_,i)=>image('L05_spade',i>=s.remaining?'used':''))));
+   $('undo').disabled=!s.started||s.won;$('hint').disabled=s.won;
+ }
+ return {
    setState(raw,action,error){
-    const s=model.snapshot(raw);if(!view||mode!==s.mode)build(s.mode);
-    if(action.type==='reset'||action.type==='undo')view.reset?.();
-    const won=model.won(raw);choices.hidden=s.started||won;
-    const kind=won?'success':error?'error':action.type==='hint'?'hint':'interact';
-    view.draw(s,won?'أحسنت! اكتمل التحدي.':error||(action.type==='hint'?model.hint(raw):s.remaining===0?'نفدت المحاولات؛ تراجع أو أعد البدء.':''),kind,true);
-    feedback.dataset.phase=kind;
+     const s=model.snapshot(raw),L=s.mode==='expert'?{...level,...level.expert}:level;
+     const accepted=!error&&action.type==='source'&&prior&&prior.mode===s.mode&&prior.digs.length+1===s.digs.length;
+     clear();paint(s,L);
+     // The accepted hole and distance settle now. Run the 145 ms cosmetic
+     // after-effect in its own task: a short dig gets a single settle cue,
+     // not an engage sound cut off by a second settle 145 ms later.
+     if(accepted&&!reduced()){
+       cancelMotion=scope.timeout(()=>{
+         cancelMotion=null;digMotion(s.digs.at(-1).at);
+       },0);
+     }
+     feedback.dataset.phase=s.won?'success':error?'error':action.type==='hint'?'hint':'interact';
+     feedback.textContent=s.won?'أحسنت! عُثر على الكنز.':error||(action.type==='hint'?model.hint(raw):!s.remaining?'نفدت المحاولات؛ تراجع أو أعد البدء.':action.engineMessage||'المحاولات المتبقية: '+s.remaining);
+     prior=s;
    },
-   dispose(){controller?.abort();main.replaceChildren();view=undefined;}
-  };
+   dispose(){clear();prior=null;}
+ };
 }

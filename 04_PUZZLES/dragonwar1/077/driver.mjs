@@ -15,4 +15,15 @@ const replay=replayModel({
 },level);
 const model={...replay,rules,won:raw=>rules.won(replay.snapshot(raw))};
 
-export const createDriver=options=>createLegacyDriver(options,{E:model,createView,number:'077',base:new URL('./',import.meta.url)});
+// W02 P32: UXE's approved A files own accepted-step playback.
+const offlineAssets=["assets/w02-r18c/L02_flag.webp", "assets/w02-r18c/L02_shore.webp", "assets/w02-r18c/L03_dry.webp", "assets/w02-r18c/L04_fixed.webp", "assets/w02-r18c/L04_flooded.webp", "assets/w02-r18c/L05_ripple.webp", "assets/w02-r18c/explorer_top.webp"];
+export function createDriver(options){
+  const opts={...options,services:{...options.services,audio:undefined}};
+  const driver=createLegacyDriver(opts,{E:model,createView,number:'077',base:new URL('./',import.meta.url),offlineAssets});
+  const dispatch=driver.dispatch;
+  driver.dispatch=action=>{
+    const result=dispatch(action);
+    return result?.error?{...result,accepted:false}:result;
+  };
+  return driver;
+}

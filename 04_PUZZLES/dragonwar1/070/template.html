@@ -1,1 +1,17 @@
-<div id="app"></div>
+<main id="app" dir="rtl" data-puzzle="pz_xlock">
+  <header><h1 id="title"></h1><p id="intro"></p></header>
+  <div id="chest">
+    <img id="chestimg" alt="الصندوق">
+    <img id="latch" alt="" hidden>
+    <img id="flash" alt="" hidden>
+  </div>
+  <div id="slots" dir="ltr" role="group" aria-label="مواضع الرموز الثلاثة"></div>
+  <section id="ledger">
+    <h2>سجلات القفل</h2>
+    <p>ذهبي: رمز في مكانه الصحيح · فضي: رمز في مكان آخر</p>
+  </section>
+  <div id="clues"></div>
+  <div id="pickers" dir="ltr" role="group" aria-label="الرموز المتاحة"></div>
+  <div id="notice" role="status" aria-live="polite"></div>
+  <nav class="tools" aria-label="أدوات اللغز"><button id="hint" data-action="hint">تلميح</button><button id="reset" data-action="reset">إعادة</button></nav>
+</main>

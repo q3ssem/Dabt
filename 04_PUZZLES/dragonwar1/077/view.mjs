@@ -1,53 +1,105 @@
-import {patchChildren} from '../runtime.mjs';
-
 import level from './definition.mjs';
 
-export function createView({window,document,scope,signal,send,assetBase,audio}) {
-function mount(L,E,dispatch){
- const board=document.querySelector('.board'),status=document.querySelector('.status'),feedback=document.querySelector('.feedback');
- const img=(src,cls='prop')=>{const i=document.createElement('img');i.src=assetBase+'assets/'+src;i.alt='';i.className=cls;return i;};
- const mark=(b,t)=>{const m=document.createElement('span');m.className='marker';m.textContent=t;b.append(m);};
- const num=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
- board.style.gridTemplateColumns=`repeat(${L.width},1fr)`;board.style.gridTemplateRows=`repeat(${L.height},1fr)`;
- board.style.height=L.number===76?'390px':'490px';
- if(L.number===75)board.style.backgroundImage=`url(${assetBase}assets/hull_cutaway_frame.png)`;if(L.number===77)board.style.backgroundImage=`url(${assetBase}assets/tidal_crossing_board.jpg)`;
- const cells=Array.from({length:L.width*L.height},(_,i)=>{const b=document.createElement('button');b.className='cell';b.dataset.cell=i;b.type='button';board.append(b);return b;});
- const player=img('explorer_top.png','player');Object.assign(player.style,{position:'absolute',left:'6%',top:'6%',width:'88%',height:'88%',objectFit:'contain',pointerEvents:'none',zIndex:4,filter:'drop-shadow(0 2px 2px #0008)'});board.append(player);
- const doc=board.ownerDocument,win=doc.defaultView;let previous=null,motionEffects=[];
- const stop=()=>{for(const a of motionEffects)a.cancel();motionEffects=[]};
- const canMotion=()=>!doc.hidden&&!win.matchMedia('(prefers-reduced-motion: reduce)').matches&&doc.documentElement.dataset.motion!=='reduce';
- const track=(node,frames,options)=>{if(typeof node.animate!=='function')return;const a=node.animate(frames,options);motionEffects.push(a);a.finished.then(()=>{motionEffects=motionEffects.filter(x=>x!==a)}).catch(()=>{});};
- scope.listen(doc,'visibilitychange',()=>{if(doc.hidden)stop()});
- 
- function render(s,msg='',kind='',action={}){const forward=previous!==null&&action.type==='source'&&s.t===previous.t+1;const animate=forward&&canMotion();const moved=animate&&s.p!==previous.p;const before=moved?player.getBoundingClientRect():null;if(forward||action.type==='reset'||action.type==='restore')stop();const win=E.won(s);feedback.textContent=win?'أحسنت! اكتمل التحدي.':msg;feedback.dataset.kind=win?'success':kind;
- status.textContent=L.number===75?`المفتاح: ${s.key?'معك':'لم يُجمع'} · الأبواب: ${s.gate?'مفتوحة':'مغلقة'} · المدّ: ${num(Math.floor(s.t/L.interval))} صف`:L.number===76?`تعارضات الحواف: ${num(E.faults(s))}`:`الدقة ${num(s.t)} · الأرقام حتى انقلاب الصخرة`;
- cells.forEach((live,i)=>{const b=document.createElement('button');b.className='cell';b.disabled=win;b.setAttribute('aria-label',`خانة ${num(Math.floor(i/L.width)+1)}، ${num(i%L.width+1)}`);
- if(L.number===75){if(E.flooded(i,s.t))b.classList.add('flood');if(L.walls.includes(i))b.append(img('prop_barrel.png'));if(L.doors.includes(i)){b.append(img('prop_door_red.png'));if(s.gate)b.classList.add('open');}if(i===L.key&&!s.key)b.append(img('prop_gold_key.png'));if(i===L.lever)b.append(img('prop_lever_red.png'));if(i===L.exit)b.append(img('prop_exit_hatch.png'));if(i===s.p){b.classList.add('current');b.append(img('prop_explorer.png','player'));}}
- if(L.number===76){const tile=s.board[i];const im=img(`parchment_tile_${tile[0]}.png`,'tile');im.style.transform=`rotate(${tile[1]*90}deg)`;b.append(im);E.edges(tile).forEach((e,d)=>{const x=document.createElement('span');x.className='edge '+['north','east','south','west'][d];x.dataset.kind=e;x.textContent={B:'حد',C:'جرف',P:'درب',R:'نهر'}[e];b.append(x);});if(i===0)b.classList.add('anchored');if(i===s.selected)b.classList.add('selected');b.setAttribute('aria-label',`شظية ${num(i+1)}، ${E.edges(tile).map(e=>({B:'حد',C:'جرف',P:'درب',R:'نهر'}[e])).join('، ')}`);}
- if(L.number===77){const r=E.rock(i,s.t);if(!r.shore&&!r.empty){const exposed=img('rock_exposed.png'),submerged=img('rock_submerged.png');exposed.style.display=r.safe?'':'none';submerged.style.display=r.safe?'none':'';b.append(exposed,submerged);mark(b,r.remaining===null?'ثابت':num(r.remaining));}if(i===s.p)b.classList.add('current');}
- // PURIFICATION: patch the live cell (stable <img> identity) instead of rebuilding it
- if(live.className!==b.className)live.className=b.className;live.disabled=b.disabled;if(live.getAttribute('aria-label')!==b.getAttribute('aria-label'))live.setAttribute('aria-label',b.getAttribute('aria-label'));patchChildren(live,b);if(animate&&E.rock(i,previous.t).safe!==E.rock(i,s.t).safe){const art=[...live.querySelectorAll('img')].find(x=>x.style.display!=='none');if(art)track(art,[{transform:'translateY(4px) scale(.96)',opacity:.72},{transform:'translateY(0) scale(1)',opacity:1}],{duration:260,easing:'ease-out'});}
- });player.style.gridColumnStart=String(s.p%L.width+1);player.style.gridColumnEnd='span 1';player.style.gridRowStart=String(Math.floor(s.p/L.width)+1);player.style.gridRowEnd='span 1';if(before){const after=player.getBoundingClientRect(),dx=(before.left-after.left)/Math.max(1,after.width)*100,dy=(before.top-after.top)/Math.max(1,after.height)*100;track(player,[{transform:`translate(${dx}%,${dy}%)`},{transform:'translate(0%,0%)'}],{duration:220,easing:'cubic-bezier(.25,.65,.3,1)'});}previous={p:s.p,t:s.t};}
- const onClick=e=>{const b=e.target.closest('[data-cell]');if(b)dispatch(Number(b.dataset.cell));};board.addEventListener('click',onClick);
- return {render,destroy:()=>{stop();board.removeEventListener('click',onClick)}};
-}  const main=document.querySelector('.board');
-  const model=window.Engine;
-  const status=document.querySelector('.status, #status, #feedback');
-  document.querySelector('.title').textContent=level.name;
-  document.querySelector('.leader').src=assetBase+'assets/'+level.leader+'_welcome.png';
-  document.querySelector('.rules').textContent=level.rules;
-  document.querySelector('.legend').textContent=level.legend;
-  main.dataset.puzzle=level.id;
-  const display=mount(level,model.rules,index=>send({type:'source',index}));
-  for(const type of ['hint','reset'])scope.listen(document.getElementById(type),'click',()=>send({type}));
+// Map the W02 scene to the production discrete tide. The view does not
+// predict safe routes or advance the clock. Only the engine can do that.
+export function createView({document,window,scope,send,assetURL}){
+  const model=window.Engine,E=model.rules;
+  const board=document.getElementById('board'),status=document.getElementById('status');
+  const feedback=document.getElementById('feedback'),hint=document.getElementById('hint');
+  const doc=board.ownerDocument,win=doc.defaultView;
+  const role={shore:'L02_shore',fixed:'L04_fixed',dry:'L03_dry',flooded:'L04_flooded'};
+  const bind=(img,key)=>{
+    if(img.dataset.artRole!==key){
+      img.dataset.artRole=key;img.src=assetURL('assets/w02-r18c/'+key+'.webp');
+    }
+  };
+  const art=(key,cls)=>{
+    const img=doc.createElement('img');img.alt='';img.draggable=false;
+    img.className=cls;bind(img,key);return img;
+  };
+  document.getElementById('rules').textContent=level.rules;
+  document.getElementById('legend').textContent=level.legend;
+  document.getElementById('title').textContent=level.name;
+  const cells=Array.from({length:level.width*level.height},(_,index)=>{
+    const b=doc.createElement('button');
+    b.className='cell';b.dataset.cell=index;b.type='button';
+    const rock=art('L03_dry','art'),ripple=art('L05_ripple','ripple');
+    ripple.hidden=true;
+    const label=doc.createElement('span');label.className='marker';
+    b.append(rock,ripple,label);
+    if(index===2)b.append(art('L02_flag','flag'));
+    scope.listen(b,'click',()=>send({type:'source',index}));
+    board.append(b);
+    return {b,rock,ripple,label};
+  });
+  const player=art('explorer_top','player');
+  board.append(player);
+  for(const type of ['reset','hint'])scope.listen(document.getElementById(type),'click',()=>send({type}));
+  let prior=null,fx=null;
+  const cancel=()=>{
+    if(!fx)return;
+    const active=fx;fx=null;active.begin?.();active.end?.();
+    for(const a of active.tweens)a.cancel();
+    for(const c of active.turning)c.ripple.hidden=true;
+    player.style.transform='';
+  };
+  const reduced=()=>doc.hidden||doc.documentElement.dataset.motion==='reduce'||win.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const step=(from,to,turning)=>{
+    if(reduced())return;
+    const shift=from!==to;
+    const x=100*(from%level.width-to%level.width)/(level.width*.14);
+    const y=100*(Math.floor(from/level.width)-Math.floor(to/level.width))/(level.height*.1);
+    const start='translate('+x+'%,'+y+'%)';
+    if(shift)player.style.transform=start;
+    const tx=fx={turning,tweens:[]};
+    tx.begin=scope.timeout(()=>{
+      if(tx!==fx)return;
+      if(reduced()){cancel();return}
+      const animate=(node,points,easing='ease-out')=>tx.tweens.push(node.animate(points,{duration:210,easing}));
+      if(shift){
+        player.style.transform='';
+        animate(player,[{transform:start},{transform:'translate(0,0)'}],'cubic-bezier(.22,.7,.27,1)');
+      }
+      for(const {rock,ripple} of turning){
+        ripple.hidden=false;
+        animate(ripple,[{opacity:0,transform:'scale(.82)'},{opacity:.82,offset:.3},{opacity:0,transform:'scale(1.09)'}]);
+        animate(rock,[{opacity:.72},{opacity:1}]);
+      }
+      tx.end=scope.timeout(()=>{if(fx===tx)cancel()},210);
+    },0);
+  };
+  const render=(s,previous)=>{
+    const turning=[],won=E.won(s);
+    status.textContent='الدقة '+s.t+' · الأرقام حتى انقلاب الصخرة';
+    status.dataset.tick=s.t;hint.disabled=won;
+    cells.forEach((cell,index)=>{
+      const {b,rock,label}=cell,q=E.rock(index,s.t);
+      const kind=q.shore?'shore':q.empty?'empty':q.remaining===null?'fixed':q.safe?'dry':'flooded';
+      b.dataset.kind=kind;b.disabled=won;
+      b.classList.toggle('current',index===s.p);
+      b.setAttribute('aria-label','صف '+(Math.floor(index/level.width)+1)+' عمود '+(index%level.width+1)+' '+
+        (q.shore?'شاطئ':q.empty?'ماء':q.safe?'مكشوفة':'مغمورة')+' '+(q.remaining??''));
+      rock.hidden=!!q.empty;
+      if(!q.empty)bind(rock,role[kind]);
+      label.hidden=!!(q.empty||q.shore);
+      label.textContent=q.remaining===null?'ثابت':(q.remaining??'');
+      if(previous&&!q.empty&&!q.shore&&E.rock(index,previous.t).safe!==q.safe)turning.push(cell);
+    });
+    player.style.left=(s.p%level.width*100/level.width+3)+'%';
+    player.style.top=(Math.floor(s.p/level.width)*100/level.height+1.5)+'%';
+    if(previous)step(previous.p,s.p,turning);
+  };
+  scope.listen(doc,'visibilitychange',()=>{if(doc.hidden)cancel()});
+  for(const type of ['blur','pagehide'])scope.listen(win,type,cancel);
   return {
-    setState(raw,action,error){
-      const state=model.snapshot(raw);
-      const kind=model.won(raw)?'success':error?'error':action.type==='hint'?'hint':'interact';
-      display.render(state,error||(kind==='hint'?model.hint(raw):''),kind,action);
-      main.dataset.phase=kind;
-      if(status)status.dataset.phase=kind;
+    setState(raw,a,error){
+      const s=model.snapshot(raw),advance=a.type==='source'&&prior&&s.t===prior.t+1;
+      if(advance||a.type==='reset'||a.type==='restore'||!prior){cancel();render(s,advance?prior:null)}
+      prior=s;
+      const won=E.won(s);
+      feedback.textContent=won?'أحسنت! وصلت إلى الشاطئ.':error||(a.type==='hint'?model.hint(raw):'اختر وجهة مجاورة أو انتظر على موقعك.');
+      board.dataset.phase=feedback.dataset.kind=status.dataset.phase=feedback.dataset.phase=won?'success':error?'error':a.type==='hint'?'hint':'interact';
     },
-    dispose(){display.destroy?.();display.dispose?.();main.replaceChildren();}
+    dispose(){cancel();board.replaceChildren()}
   };
 }
