@@ -45,7 +45,12 @@ return {setState(v,a){settle();const state=E.snapshot(v);renderStable(area,stage
  const duration=(state.trial.waves.length+1)*155+120;
  for(const el of area.querySelectorAll('[data-wave]')){
   const t=Number(el.dataset.wave);
-  if(el.matches('path'))flash(el,[{strokeDasharray:'0 480',stroke:'#94462b',strokeWidth:4},{strokeDasharray:'480 480',stroke:'#94462b',strokeWidth:4}],{delay:Math.max(0,(t-1)*155),duration:155});
+  if(el.matches('path')){
+   // R10 highlights the receiving wave for one beat, then restores the normal edge.
+   // data-wave is a scheduling marker; it never paints the settled or restored board.
+   const ink={stroke:'#a17428',strokeWidth:2.8,strokeDasharray:'5 3',opacity:1};
+   flash(el,[ink,{...ink}],{delay:t*155,duration:155,fill:'none'});
+  }
   else{
    const art=el.querySelector('.state-art'),offset=t*155/duration,back=state.won?1:0;
    const values=[{offset:0,opacity:1},{offset,opacity:1},{offset:offset+100/duration,opacity:0},{offset:1-100/duration,opacity:0},{offset:1,opacity:back}];

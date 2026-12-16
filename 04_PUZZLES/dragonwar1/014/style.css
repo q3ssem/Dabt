@@ -39,7 +39,7 @@ html{background:#f5efdf}body{width:min(100%,430px);min-width:0;height:100dvh;bac
 .city-node strong{white-space:normal;overflow-wrap:normal;text-align:center}.city-node{justify-content:center}
 
 
-.city-node.supplier img{filter:drop-shadow(0 0 5px #106c5d)}.dependency[data-wave]{stroke:#a17428;stroke-width:2.8;stroke-dasharray:5 3;opacity:1}
+.city-node.supplier img{filter:drop-shadow(0 0 5px #106c5d)}
 
 /* Approved organic scene: do not tint the button surface during probe/wave feedback. */
 .city .city-node{background:none!important;border:0!important;box-shadow:none!important}
