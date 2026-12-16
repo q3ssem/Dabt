@@ -71,3 +71,31 @@ html,body{background:#f5f1e7;color:#382c25}h1{color:#174d49;font-size:24px}butto
 #app header{min-height:55px}#app .play{justify-content:start}#app .compass:before{top:-20px}
 }
 
+
+/* Match the host's minimum actual 44px targets in every scaled track;
+   the workshop raster map, symbols, compass and rays remain unchanged. */
+#app{--map-cell:max(44px,var(--runtime-touch,44px));padding-block:8px 12px;gap:7px;height:856px;max-height:856px}
+#app .navigation-scene{gap:12px}
+#app .mapgrid{
+ width:calc(var(--map-cell) * 4);height:calc(var(--map-cell) * 7);
+ grid-template:repeat(7,var(--map-cell))/repeat(4,var(--map-cell));
+}
+#app .mapgrid>button,#app .mapgrid .water{
+ width:var(--map-cell);height:var(--map-cell);min-width:var(--map-cell);min-height:var(--map-cell);
+}
+#app .compass{width:208px;height:208px;margin:11px 0 19px}
+#app .bearing{width:var(--map-cell);height:var(--map-cell);transform:translate(-50%,-50%)}
+#app .clues,#app .small,#app .message,#app .royal-readouts button,#app .bearing-readout{font-size:14px}
+#app .message{min-height:2.3em}
+#app :is(.small,.message){width:fit-content;max-width:100%;margin-inline:auto;padding:3px 10px;text-align:center;background:#fff6ddf2;color:#243e35;border-radius:7px}
+#app .tools button{color:#153b32;text-shadow:0 0 3px #fff7d9,0 0 5px #fff7d9}
+#app .compass:before{max-width:65px;left:18px;top:2px}
+#app .bearing:focus-visible,#app .landmark:focus-visible{outline:3px solid #34796a;outline-offset:-3px}
+@media (min-width:365px) and (max-height:900px){
+ #app{height:auto;min-height:0;max-height:none;overflow:visible;padding-inline:6px}
+ #app .play{justify-content:flex-start;flex:none}
+ #app .navigation-scene{display:grid;grid-template-columns:calc(var(--map-cell) * 4) 208px;justify-content:center;gap:2px}
+ #app .mapgrid:before{inset:-7px -5px -9px}
+ #app .compass{margin:0}
+ #app footer{margin-top:0}
+}

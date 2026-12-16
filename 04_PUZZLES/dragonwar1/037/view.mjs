@@ -9,12 +9,20 @@ export function createView({window, document, scope, send}) {
   let current;
   let stroke, flight, origin;
   function cancelFlight(){flight?.cancel();flight=null;}
+  const doc=board.ownerDocument, win=doc.defaultView;
+  const motion=win.matchMedia('(prefers-reduced-motion: reduce)');
+  const reduced=()=>doc.hidden||motion.matches||doc.documentElement.dataset.motion==='reduce';
+  const respectMotion=()=>{if(reduced())cancelFlight()};
+  scope.listen(doc,'visibilitychange',respectMotion);
+  scope.listen(win,'pagehide',cancelFlight);
+  scope.listen(motion,'change',respectMotion);
+  scope.observe(new win.MutationObserver(respectMotion),doc.documentElement,{attributes:true,attributeFilter:['data-motion']});
   function assignFlight(command, prior, from){
     if(!from||!prior||command.row!==ui.row||
        prior.answers[command.row][command.type]===current.answers[command.row][command.type])return;
     const rune=command.type==='next'?board.querySelector('.runes button:last-child img'):
       board.querySelector('.choices [data-value=correct]>img');
-    if(!rune||typeof rune.animate!=='function'||rune.ownerDocument.defaultView.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    if(!rune||typeof rune.animate!=='function'||reduced())return;
     const t=rune.getBoundingClientRect(),zoom=t.width/(rune.offsetWidth||1);
     if(!Number.isFinite(zoom)||zoom<=0)return;
     const dx=(from.x+from.width/2-t.x-t.width/2)/zoom,dy=(from.y+from.height/2-t.y-t.height/2)/zoom;

@@ -9,12 +9,19 @@ function accuracy(r){
  if(Number.isFinite(r?.accuracy))return r.accuracy;if(typeof r?.won==='boolean')return r.won?1:0;return null;
 }
 export function readBrainResults(storage=globalThis.localStorage){try{const x=JSON.parse(storage.getItem(BRAIN_RESULTS_KEY)??'null');return x?.version===1?x:{version:1,games:{}}}catch{return {version:1,games:{}}}}
+// Preserve the radar's native score separately; it is not generic accuracy.
+function radarScore(r){
+ const score=r?.score,max=r?.max;
+ return Number.isSafeInteger(score)&&Number.isSafeInteger(max)&&max>0&&max<=16&&score>=0&&score<=max?{score,max}:null;
+}
+export function readRadarScore(ledger){return radarScore(ledger?.games?.NG16?.last?.radarScore)}
 export function recordBrainRound(v,storage=globalThis.localStorage){
  if(v?.phase!=='done'||!v.result)return false;
  const key=[v.id,v.seed,v.level,v.mode].join(':');if(recorded.has(key))return false;recorded.add(key);
  try{
   const d=readBrainResults(storage),g=d.games[v.id]??={rounds:0,best:null,last:null};
   const acc=accuracy(v.result);g.rounds++;g.last={level:v.level,mode:v.mode??null,accuracy:acc,at:Date.now()};
+  if(v.id==='NG16'){const native=radarScore(v.result);if(native)g.last.radarScore=native;}
   if(acc!==null&&(g.best===null||acc>g.best.accuracy))g.best={level:v.level,accuracy:acc};
   storage.setItem(BRAIN_RESULTS_KEY,JSON.stringify(d));return true;
  }catch{return false}
