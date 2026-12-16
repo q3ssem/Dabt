@@ -5,7 +5,7 @@
 - أساس: `integration/mindlab-vi-sacred-titan-r03` @ 9285a1f (تحقق: HEAD مطابق).
 - نقطة استعادة الأساس: `restore/titan-r03-head-161220260706` → 9285a1f.
 - فرع R04: `omega/r04-titan-recovery-161220260706`.
-- Commit الإصلاح: d8ad5ed (WebKit offline harness). CI: workflow «R02 offline reopen and warm routing» run 49716699701 (انظر النتيجة في GitHub).
+- Commit الإصلاح: d8ad5ed (WebKit offline harness). CI: run 49716699701 — WebKit success وChromium success (تنزيل كامل 1,270 عقل + 2,095 مكتبة، إعادة فتح دون شبكة، تركيب 3 ألغاز). نقطة استعادة خضراء: `restore/r04-0-webkit-green-161220260722` → d8ad5ed.
 
 ## WEBKIT — السبب الجذري (بالأدلة)
 1. إعادة إنتاج محلية بنفس متصفح CI (playwright-core 1.55.0 → WebKit 26.0 build 2203): `registrations: []`، حاويات فارغة، لا سيطرة — مطابق لـ CI.
