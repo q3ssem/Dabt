@@ -15,4 +15,4 @@ const replay=replayModel({
  }
 },level);
 export const model={...replay,snapshot(raw){const value=replay.snapshot(raw);return {value,won:rules.won(active(value),value)}},won:raw=>{const s=replay.snapshot(raw);return !!s&&rules.won(active(s),s)}};
-export const createDriver=options=>createLegacyDriver(options,{E:model,number:'048',base:new URL('./',import.meta.url),createView});
+export const createDriver=options=>createLegacyDriver(options,{E:model,number:'048',offlineAssets:['assets/ward.webp','assets/omega/traveler.webp',...['L02_start','L03_exit','L05_trail','L06_dust','L07_laurels'].map(f=>'assets/w01-r10/'+f+'.webp')],base:new URL('./',import.meta.url),createView});

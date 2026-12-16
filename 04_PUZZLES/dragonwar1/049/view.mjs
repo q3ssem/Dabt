@@ -1,22 +1,45 @@
 import {beam} from './engine.js';
 import level from './definition.mjs';
 
-export function createView({window, document, scope, signal, send, assetBase}) {
-function setup(){document.querySelector('#guide').textContent='رواء • مسار الضوء';document.querySelector('#instructions').textContent='المسي المرايا لتدويرها. يغيّر الزجاج لون الضوء؛ أضيئي كل البلورات بلونها المطابق.'}const colors=['#fdf1ba','#dc4d4d','#3b9bed','#49b37b'];const files=['','red','blue','green'];
-const filters=['','g5/filter_triangle_ruby','g5/filter_circle_sapphire','g5/filter_diamond_emerald'];function mount(l,s,send){let play=document.querySelector('#play');play.replaceChildren();let b=document.createElement('div');b.className='board';b.style.gridTemplateColumns=`repeat(${l.n},1fr)`;let tr=beam(l,s);l.cell.forEach((a,i)=>{let c=document.createElement(a.t==='m'?'button':'div');c.className='cell'+(a.t==='w'?' wall':'');if(a.t==='m'){c.dataset.mirror=a.m;c.disabled=tr.lit.length===l.crys.length;}let file=a.t==='m'?'g5/mirror_octagonal_brass':a.t==='f'?filters[a.c]:a.t==='x'?'gem_'+files[a.c]:null;if(file){let img=document.createElement('img');img.src=`${assetBase}assets/${file}.webp`;img.alt=a.t==='m'?'مرآة':a.t==='x'?'بلورة':'مرشح';if(a.t==='m'){img.style.transform=`rotate(${s[a.m]?90:0}deg)`;c.setAttribute('aria-label',`مرآة ${a.m+1} ${s[a.m]?'\\':'/'}`);let label=document.createElement('span');label.className='label';label.textContent=s[a.m]?'\\':'/';c.append(label);scope.listen(c,'click',()=>send(a.m))}if(tr.lit.includes(i))img.classList.add('lit');c.append(img)}if(a.t==='x'||a.t==='f'){
- const tag=document.createElement('span');tag.className='spectrum-tag';tag.textContent=['','▲','●','◆'][a.c];
- c.dataset.optic=a.t;c.setAttribute('aria-label',(a.t==='x'?'بلورة ':'زجاج ')+['','أحمر','أزرق','أخضر'][a.c]);c.append(tag);
-}
-b.append(c)});let canvas=document.createElement('canvas');canvas.width=canvas.height=800;canvas.className='beam';let ctx=canvas.getContext('2d'),size=800/l.n;let prev=[0,(l.sy+.5)*size];for(let p of tr.path){let next=[(p.i%l.n+.5)*size,(Math.floor(p.i/l.n)+.5)*size];ctx.beginPath();ctx.moveTo(...prev);ctx.lineTo(...next);ctx.strokeStyle=colors[p.col];ctx.lineWidth=5;ctx.shadowColor=colors[p.col];ctx.shadowBlur=7;ctx.stroke();prev=next}b.append(canvas);let cnt=document.createElement('p');cnt.className='counter';cnt.textContent=`البلورات المضيئة ${tr.lit.length} من ${l.crys.length}`;let src=document.createElement('img');src.src=assetBase+'assets/g5/light_emitter_sconce.webp';src.alt='مصدر الضوء';src.style.cssText='width:42px;height:42px;object-fit:contain;vertical-align:middle';cnt.replaceChildren(src,document.createTextNode(cnt.textContent));let key=document.createElement('div');key.className='optic-key';
-key.innerHTML=`<img alt="" src="${assetBase}assets/g5/crystal_receiver_prism.webp"> طابِق الزجاج بالبلورة · ▲ أحمر · ● أزرق · ◆ أخضر`;
-play.append(key,b,cnt)}
+export function createView({window, document, scope, signal, send, assetURL}) {
 
+const colors=['#fff4cf','#ef4e48','#4b87ff','#30c48b'],files=['','red','blue','green'];
+const art=k=>assetURL('assets/w02-royal/'+k+'.webp');
+const symbols=['','▲','●','◆'];
+function mount(l,s,send){
+ const b=document.createElement('div');b.className='board';
+ b.style.setProperty('--n',l.n);
+ const status=document.createElement('div');status.className='status';
+ for(const i of l.crys){const c=l.cell[i].c;
+  const g=document.createElement('div');g.className='status-gem';g.dataset.status=i;
+  g.innerHTML=`<img src="${art('gem_'+files[c])}" alt=""><span>${symbols[c]}</span>`;
+  status.append(g);
+ }
+ for(const [i,a] of l.cell.entries()){
+  const c=document.createElement('div');c.className='cell'+(a.t==='w'?' wall':'');b.append(c);
+  if(a.t==='m'){
+   const hit=document.createElement('button');hit.dataset.mirror=a.m;
+   const im=document.createElement('img');im.src=art('mirror');im.alt='';
+   hit.append(im);c.append(hit);scope.listen(hit,'click',()=>send(a.m));
+  }else if(a.t==='f'||a.t==='x'){
+   c.dataset.optic=a.t;
+   c.innerHTML=`<img alt="" src="${art((a.t==='f'?'':'gem_')+files[a.c])}"><span class="spectrum-tag">${symbols[a.c]}</span>`;
+   c.setAttribute('aria-label',(a.t==='x'?'بلورة ':'زجاج ')+['','أحمر','أزرق','أخضر'][a.c]);
+  }
+ }
+ const src=document.createElement('img');src.className='source';src.src=art('emitter');src.alt='مصدر الضوء';src.style.top=(l.sy+.5)*100/l.n+'%';b.append(src);
+ const canvas=document.createElement('canvas');canvas.width=canvas.height=800;canvas.className='beam';b.append(canvas);
+ const legend=document.createElement('div');legend.className='legend';
+ legend.innerHTML=`<img class="sample" alt="مرآة" src="${art('mirror')}"> ↻ <img alt="مرشح" src="${art('green')}"> → <img alt="بلورة" src="${art('gem')}">`;
+ const count=document.createElement('p');count.className='counter';count.append(document.createTextNode(' '));
+ play.append(status,b,legend,count);
+}
  const prop=(e,k,v)=>{if(e[k]!==v)e[k]=v};const attr=(e,k,v)=>{if(e.getAttribute(k)!==v)e.setAttribute(k,v)};let refs,lastPath;
- function render(l,s,send){if(!refs){mount(l,s,send);const b=document.querySelector('.board');refs={cells:[...b.children].slice(0,l.cell.length),canvas:b.querySelector('canvas'),counter:document.querySelector('.counter')};}const tr=beam(l,s),win=tr.lit.length===l.crys.length;refs.cells.forEach((c,i)=>{const a=l.cell[i],im=c.querySelector('img');if(a.t==='m'){const label=s[a.m]?'\\\\':'/';prop(im.style,'transform',`rotate(${s[a.m]?90:0}deg)`);attr(c,'aria-label',`مرآة ${a.m+1} ${label}`);prop(c.querySelector('.label'),'textContent',label);prop(c,'disabled',win)}if(im){
+ function render(l,s,send){if(!refs){mount(l,s,send);const b=document.querySelector('.board');refs={cells:[...b.children].slice(0,l.cell.length),canvas:b.querySelector('canvas'),counter:document.querySelector('.counter')};}const tr=beam(l,s),win=tr.lit.length===l.crys.length;refs.cells.forEach((c,i)=>{const a=l.cell[i],im=c.querySelector('img');if(a.t==='m'){const label=s[a.m]?'\\\\':'/';prop(im.style,'transform',`rotate(${s[a.m]?135:45}deg)`);attr(c,'aria-label',`مرآة ${a.m+1} ${label}`);const button=c.querySelector('button');attr(button,'aria-label',c.getAttribute('aria-label'));attr(button,'aria-pressed',String(!!s[a.m]));prop(button,'disabled',win)}if(im){
  const lit=tr.lit.includes(i);
  if(a.t==='x'&&im.classList.contains('lit')!==lit&&allowMotion())im.animate([{scale:1},{scale:1.32},{scale:1}],{duration:300});
  im.classList.toggle('lit',lit);
- if(a.t==='x')c.querySelector('.spectrum-tag').textContent=(lit?'✓':'')+['','▲','●','◆'][a.c];
+ if(a.t==='x')document.querySelector('[data-status=\"'+i+'\"]').classList.toggle('lit',lit);if(a.t==='x')c.querySelector('.spectrum-tag').textContent=(lit?'✓':'')+['','▲','●','◆'][a.c];
  if(a.t==='f')c.classList.toggle('passing',tr.path.some(p=>p.i===i));
 }});const key=JSON.stringify(tr.path);if(key!==lastPath){
  if(lastPath&&allowMotion()){
@@ -36,8 +59,8 @@ play.append(key,b,cnt)}
   play.before(choices);
 
   document.getElementById('title').textContent=level.title;
-  document.getElementById('hero').src=new URL('assets/'+level.portrait,assetBase).href;
-  setup(level);
+  document.getElementById('hero').src=art('rawaa');
+  
   for (const type of ['hint','reset']) scope.listen(document.getElementById(type),'click',()=>send({type}));
   return {
     setState(raw, action, error) {
@@ -51,9 +74,10 @@ play.append(key,b,cnt)}
       const message=action.type==='hint'?model.hint(raw):'';
       const wrong=!snapshot.won&&beam(active,snapshot.value).lit.length===0;
       feedback.textContent=snapshot.won?'أحسنت! اجتزت التحدي.':error||message||
-        (wrong?'راجع اختيارك مع القرائن.':action.type==='restore'?'ابدأ من عناصر اللعب.':'تابع الاستدلال.');
+        (action.type==='restore'?'دوّر المرايا باللمس لإضاءة كل بلورة بلونها.':wrong?'راجع مسار الشعاع والمرشحات.':'تابع توجيه الضوء.');
       feedback.dataset.state=feedback.dataset.phase=snapshot.won?'success':error||wrong&&!message?'error':message?'hint':'interact';
     },
     dispose(){for (const animation of play.getAnimations({subtree:true})) animation.cancel();play.replaceChildren();choices.remove();}
   };
 }
+

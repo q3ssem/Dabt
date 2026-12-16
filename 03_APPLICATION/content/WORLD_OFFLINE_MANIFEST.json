@@ -163,8 +163,8 @@
         },
         {
           "path": "03_APPLICATION/app.js",
-          "bytes": 50335,
-          "sha256": "1290f31fe17eaff63bdff14d909f0259f9c1186fbf4057021928bd372241c03f"
+          "bytes": 50686,
+          "sha256": "ceef0a8422c78eba4e446fbc8bea560af7bd7347ab6d5b98dc88fa8c9964f4d4"
         },
         {
           "path": "03_APPLICATION/brain-summary.js",
@@ -2802,7 +2802,7 @@
           "sha256": "5ddd5faeaf663aebc6ea57c4afa27163c9145e4fdd20a580cfd5ed048e15b349"
         }
       ],
-      "totalBytes": 32731223
+      "totalBytes": 32731574
     },
     {
       "id": "brain",
@@ -2965,8 +2965,8 @@
         },
         {
           "path": "03_APPLICATION/app.js",
-          "bytes": 50335,
-          "sha256": "1290f31fe17eaff63bdff14d909f0259f9c1186fbf4057021928bd372241c03f"
+          "bytes": 50686,
+          "sha256": "ceef0a8422c78eba4e446fbc8bea560af7bd7347ab6d5b98dc88fa8c9964f4d4"
         },
         {
           "path": "03_APPLICATION/brain-summary.js",
@@ -9159,7 +9159,7 @@
           "sha256": "64e9a2fb85ac51c34aebd25628e8e19100813c26a0c284eeb98df34142ea9519"
         }
       ],
-      "totalBytes": 63979252
+      "totalBytes": 63979603
     },
     {
       "id": "athran",
@@ -9322,8 +9322,8 @@
         },
         {
           "path": "03_APPLICATION/app.js",
-          "bytes": 50335,
-          "sha256": "1290f31fe17eaff63bdff14d909f0259f9c1186fbf4057021928bd372241c03f"
+          "bytes": 50686,
+          "sha256": "ceef0a8422c78eba4e446fbc8bea560af7bd7347ab6d5b98dc88fa8c9964f4d4"
         },
         {
           "path": "03_APPLICATION/brain-summary.js",
@@ -12931,7 +12931,7 @@
           "sha256": "b5cc926c5ac3192aaffe82c33d6cf16faa2f5ae68e2ef3741f3ea41066380a6f"
         }
       ],
-      "totalBytes": 105019434
+      "totalBytes": 105019785
     }
   ]
 }

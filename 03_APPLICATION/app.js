@@ -161,12 +161,12 @@ function card(title,detail,number,action,icon='library',tone='neutral'){const c=
 function sectionItems(section){if(!sectionIndex.has(section.id))sectionIndex.set(section.id,publicItems(routes,section).filter(p=>registry.get(p.id)));return sectionIndex.get(section.id)}
 function notice(text){return el('p','notice',text)}
 function chapterButton(c,i,side=false){const b=button('','chapter',()=>go('chapter',c.id));const meta=chapterPresentation(presentation,c.id);b.dataset.tone=meta.tone;const cover=el('span','chapter-cover');cover.setAttribute('aria-hidden','true');cover.append(iconNode(document,side?'athran':meta.tone==='sea'?'sea':'chapter'));cover.append(el('span','number',ar(i+1)));const text=el('div');text.append(el('strong','',c.title),el('small','',ar(c.stations.length)+' محطة · '+(side?'مسار مستقل':'فصل من الرحلة')));const arrow=iconNode(document,'chevron-left');arrow.classList.add('cr-chapter-arrow');b.append(cover,text,arrow);return b}
-function go(page='home',id,snapshot=null){if(!routes||titan.restoreLocked())return;if(page==='brain'){location.href='../NEUROGENESIS/index.html';return;}const hash=routeHash(resolveRoute(routeHash({page,id}),routes));if(location.hash!==hash){navIntent={back:page==='home'||page==='library'&&current==='section'||page==='campaign'&&current==='chapter',snapshot};history.pushState({mlRouteIndex:routeIndex()+1,fromCampaign:page==='puzzle'&&current==='expeditions'},'',hash);}showRoute();}
+function go(page='home',id,snapshot=null){if(!routes||titan.restoreLocked())return;if(page==='brain'){location.href='../NEUROGENESIS/index.html';return;}const hash=routeHash(resolveRoute(routeHash({page,id}),routes));if(location.hash!==hash){navIntent={back:page==='home'||page==='library'&&(current==='section'||current==='puzzle'&&history.state?.fromLibrary===true)||page==='campaign'&&current==='chapter',snapshot};history.pushState({mlRouteIndex:routeIndex()+1,fromCampaign:page==='puzzle'&&current==='expeditions',fromLibrary:page==='puzzle'&&current==='library'},'',hash);}showRoute();}
 /* Final acceptance: while a puzzle plays, #screen covers the whole viewport, so the shell chrome under it (world link, masthead, main navigation) is out of reach by touch and sight; take it out of the accessibility tree and the Tab order too, and give it back on leaving. */
 function shellChrome(on){for(const n of document.querySelectorAll('body>a.preview-home,body>header.mast,body>nav')){n.inert=!on;if(on)n.removeAttribute('aria-hidden');else n.setAttribute('aria-hidden','true')}}
 // Remember the focused shell entry by route without persisting it in game saves.
 const shellFocus=new Map(),focusControls='button:not(:disabled),a[href]';
-let pressedShellControl;
+let pressedShellControl,libraryQuery='';
 scope.listen(screen,'click',event=>{
  const control=event.target.closest?.(focusControls);
  if(!control||!screen.contains(control)||document.body.classList.contains('playing-puzzle'))return;
@@ -179,6 +179,7 @@ function showRoute(){
  const start=performance.now(),prior=renderedRoute,nextIndex=routeIndex(),back=navIntent?.back??(renderedIndex!==null&&nextIndex<renderedIndex),snapshot=navIntent?.snapshot;navIntent=null;
  if(prior&&current!=='puzzle'){
   positions.remember(prior,window.scrollY);
+  if(current==='library')libraryQuery=screen.querySelector('input.search')?.value??'';
   const control=pressedShellControl||document.activeElement;
   const ordinal=Array.from(screen.querySelectorAll(focusControls)).indexOf(control);
   shellFocus.delete(prior);
@@ -187,7 +188,7 @@ function showRoute(){
  }
  motion.cancel();bridge.cancel();surfaceMotion.cancel();titan.cancelPreload();sonic.stop();
  if(current==='puzzle')try{host.close()}catch(error){console.error('library cleanup failed',error)}
- document.body.classList.toggle('playing-puzzle',page==='puzzle');shellChrome(page!=='puzzle'&&!document.querySelector('.omega-splash'));current=page;generation.setPlaying(page==='puzzle');render(page,id);renderedRoute=key;renderedIndex=nextIndex;if(page!=='puzzle')showUpdateNotice();
+ document.body.classList.toggle('playing-puzzle',page==='puzzle');shellChrome(page!=='puzzle'&&!document.querySelector('.omega-splash'));current=page;generation.setPlaying(page==='puzzle');render(page,id);if(page==='library'&&back&&libraryQuery){const field=screen.querySelector('input.search');if(field){field.value=libraryQuery;field.oninput()}}renderedRoute=key;renderedIndex=nextIndex;if(page!=='puzzle')showUpdateNotice();
  /* World wash is independent of the interruptible page entry below. */
  pageWash(document,page==='expeditions'?'section':page==='side'?'atlas':page==='chapter'&&chapterParent(routes,id)==='side'?'athran':page);
  let index=0;
