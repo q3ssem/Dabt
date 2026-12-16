@@ -42,7 +42,10 @@ main.screen{background:var(--r10-scene) center/100% 100% no-repeat!important;min
 .screen .beam.gold{background-image:var(--beam-gold)}.screen .beam.blue{background-image:var(--beam-blue);mask-image:repeating-linear-gradient(to right,#000 0 10px,#0003 10px 15px)}
 .screen .beam::after{content:'';position:absolute;inset:3px 0;background:#fff1b4}
 .screen .beam.blue::after{background:repeating-linear-gradient(to right,#e1faff 0 10px,transparent 10px 15px)}
-.screen .board .piece{z-index:2}.screen .gem-label{background:#fff8e7e8;color:#3b2c37}
+.screen .board .piece{z-index:2}
+.screen .gem-label{top:50%;bottom:auto;left:calc(100% + 3px);right:auto;transform:translateY(-50%);white-space:nowrap;width:max-content;padding:1px 4px;border-radius:5px;background:#fff8e7;color:#3b2c37;line-height:1.15;pointer-events:none}
+@media(forced-colors:active){.screen .gem-label{background:Canvas;color:CanvasText;border:1px solid CanvasText}}
+
 .screen .r10-seal{width:49px;height:49px;vertical-align:middle;object-fit:contain}
 @media(max-height:740px){main.screen{gap:5px;padding:5px 6px 10px}.screen header img{height:43px;width:43px}.screen header{padding:0 9px;border-width:6px}.screen header h1{font-size:18px}.screen header p{font-size:12px}.screen .beam{height:7px}}
 `;root.append(r10CSS);screen.className='screen';root.append(style,screen);

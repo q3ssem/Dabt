@@ -333,8 +333,8 @@
         },
         {
           "path": "04_PUZZLES/dragonwar1/003/view.mjs",
-          "sha256": "04cfd4c9a774a3583c9d49f4ea0385bf817d98726d117c1949781c17c95dbd74",
-          "bytes": 18357
+          "sha256": "cc75a8512e0b4ef82b55d820249146671e9c97f2875e2ca63e377de39d4a877f",
+          "bytes": 18658
         },
         {
           "path": "04_PUZZLES/dragonwar1/003/driver.mjs",
@@ -14531,8 +14531,8 @@
         },
         {
           "path": "04_PUZZLES/dragonwar1/083/view.mjs",
-          "sha256": "5f06869d6ce5eb8939004f4c8c5b5d40d04d10ad28c87ed337a15a11423f5bb6",
-          "bytes": 6831
+          "sha256": "7baac20d6c845d4bd27d2c1323f322fa9c3f329a95b94f8d2b139533336558b0",
+          "bytes": 7142
         },
         {
           "path": "02_CORE/tone.js",

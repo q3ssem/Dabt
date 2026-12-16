@@ -11,11 +11,15 @@ function mount(root,l,s,act){let t=s.path.length-1,p=s.path.at(-1);root.innerHTM
   function terrainLayer(root){
     const sea=root.querySelector('.sea'),layer=document.createElement('div');
     sea.style.position='relative';
-    layer.setAttribute('aria-hidden','true');
-    layer.style.cssText='position:absolute;inset:0;display:grid;grid-template:repeat(8,1fr)/repeat(7,1fr);gap:1px;pointer-events:none;z-index:2;';
+    layer.setAttribute('aria-hidden','true');layer.dataset.w02Terrain='03';
+    layer.style.cssText='position:absolute;top:0;left:0;width:100%;height:100%;display:block;overflow:hidden;contain:strict;pointer-events:none;z-index:2;';
     for(const {asset,cell,w,h} of terrain){
       const img=document.createElement('img');img.alt='';img.src=art(asset);
-      img.style.cssText=`grid-column:${cell%7+1}/span ${w};grid-row:${Math.floor(cell/7)+1}/span ${h};width:100%;height:100%;min-width:0;min-height:0;object-fit:contain;`;
+      const col=cell%7,row=Math.floor(cell/7);
+      const pos=(i,n)=>`calc(${i/n*100}% + ${i/n}px)`;
+      const size=(span,n)=>`calc(${span/n*100}% + ${span/n-1}px)`;
+      img.dataset.anchor=String(cell);img.dataset.span=`${w},${h}`;
+      img.style.cssText=`position:absolute;left:${pos(col,7)};top:${pos(row,8)};width:${size(w,7)};height:${size(h,8)};max-width:none;max-height:none;display:block;object-fit:contain;pointer-events:none;`;
       layer.append(img);
     }
     sea.append(layer);return layer;
