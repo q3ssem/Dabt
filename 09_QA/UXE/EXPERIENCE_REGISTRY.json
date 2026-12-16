@@ -14316,6 +14316,41 @@
       "bytes": 22358
      },
      {
+      "path": "04_PUZZLES/dragonwar1/014/assets/runtime-hollow-dwellers.webp",
+      "sha256": "a6b0f99e9cd9cd810a62dc2840ce3a4d6822d338076c4b47e6e86451318eb912",
+      "bytes": 20774
+     },
+     {
+      "path": "04_PUZZLES/dragonwar1/014/assets/runtime-light-fungus.webp",
+      "sha256": "616107234970b2363f119fc90532084f057cc4946369d9c4214d993d5030bd7f",
+      "bytes": 15890
+     },
+     {
+      "path": "04_PUZZLES/dragonwar1/014/assets/runtime-living-water.webp",
+      "sha256": "e3c044fb3bb49e463faf76846e61d26814da440e8324f15069240e1cb3879c96",
+      "bytes": 18650
+     },
+     {
+      "path": "04_PUZZLES/dragonwar1/014/assets/runtime-mist-bees.webp",
+      "sha256": "dc6d75f069bbe92158609a82eed0be8d55b23bbb329768eec73f2a65ca9ccf03",
+      "bytes": 18730
+     },
+     {
+      "path": "04_PUZZLES/dragonwar1/014/assets/runtime-root-lanterns.webp",
+      "sha256": "3e43aff4dcac3fae1a6dfedbf8bf6964feffc54308031e773c1ef642ed14e7e5",
+      "bytes": 16826
+     },
+     {
+      "path": "04_PUZZLES/dragonwar1/014/assets/runtime-root-sap.webp",
+      "sha256": "91dc336be34b3debc7ef9570e7f077d93119669514b78a47cac0f2dc4fecd2c0",
+      "bytes": 26522
+     },
+     {
+      "path": "04_PUZZLES/dragonwar1/014/assets/runtime-stone-beetle.webp",
+      "sha256": "fa8c77624108f6fe84833a9bec84bbc3e7aac41c5144dcdbc5211f61a0ef01c2",
+      "bytes": 14482
+     },
+     {
       "path": "04_PUZZLES/dragonwar1/014/assets/stone-beetle.png",
       "sha256": "7731b19ceb093bb10ba574e17248aa00532955f609a2fc58427b3c2090e499e0",
       "bytes": 43927
