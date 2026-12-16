@@ -51,7 +51,11 @@ export function createView({window, document, scope, send}) {
     });
     const cancelStroke=event=>{if(stroke && stroke.id===event.pointerId){stroke=null;suppressClick=false;clearPreview();}};
     scope.listen(board,'pointercancel',cancelStroke);
-    scope.listen(board,'lostpointercapture',cancelStroke);
+    scope.listen(board,'lostpointercapture',event=>{
+      // Implicit touch capture transfers from the cell to the board after
+      // the drag threshold. A child's loss during that transfer isn't a cancel.
+      if (event.target===board || !board.hasPointerCapture(event.pointerId)) cancelStroke(event);
+    });
   }
   for (const type of ['hint','reset']) scope.listen(document.getElementById(type),'click',()=>send({type}));
   return {

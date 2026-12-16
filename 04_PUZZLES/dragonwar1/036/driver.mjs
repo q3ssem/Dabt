@@ -13,7 +13,7 @@ const model = factoryModel({
 const base = new URL('./',import.meta.url);
 function actionAudio(action, raw) {
   const snapshot=model.snapshot(raw);
-  const key = action.type==='hint' ? 'hint' : snapshot.won ? 'win' : snapshot.submitted ? 'error' : 'press';
+  const key = action.type==='hint' ? 'hint' : snapshot.won ? 'success' : snapshot.submitted ? 'error' : 'press';
   const filename = level.sounds[key];
   if (filename) return new Audio(new URL('assets/audio/' + filename + '.wav', base));
 }

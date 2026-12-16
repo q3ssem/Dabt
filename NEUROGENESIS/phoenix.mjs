@@ -62,7 +62,8 @@ export function createSfx() {
     if (!on || !ev || doc.hidden) return null;
     if (id && uxe?.fromPhoenix(id, ev, round)) { stopFallback(); return ev; }
     const a = el(ev); if (!a) return null;
-    stopFallback(); current = a;
+    // The fallback owns the next audible cue; stop the delegated clip before playing it.
+    stop(); current = a;
     try { a.currentTime = 0; const p = a.play(); if (p?.catch) p.catch(() => {}); } catch {}
     return ev;
   }

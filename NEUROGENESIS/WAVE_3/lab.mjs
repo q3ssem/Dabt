@@ -2,6 +2,15 @@ import {recordBrainRound} from "../results.mjs";
 import {preloadArt,decorate,itemArt,artImg,withArt,hasArt,artUrl,artMeta,reducedMotion} from "../art.mjs";
 // Art loads in the background: the lab (and its fair-resume/void listeners) never waits for it.
 const artReady=preloadArt(["NG04", "NG08", "NG15", "NG16", "NG24"]);
+// A manifest does not mean its images are decoded. Publish only a complete bead set,
+// then choose it once per exposure. A late/failed image must not change the visible count.
+let ng24Beads=null;
+artReady.then(async()=>{
+ const beads=Array.from({length:6},(_,i)=>artImg('NG24',a=>a.role==='bead'&&a.variant===i,'ng-bead'));
+ if(beads.some(img=>!img))return;
+ try{await Promise.all(beads.map(img=>img.decode()));ng24Beads=beads}catch{/* keep the original glyph set */}
+});
+
 import {bindFairResume} from '../fair-resume.mjs';
 import {coverGate,sfx} from '../phoenix.mjs';
 import {createRound} from './session.mjs';
@@ -85,7 +94,7 @@ function render(){stopSteer();const v=round.view();root.replaceChildren();root.d
  }
  if(v.id==='NG24'){
   if(v.phase==='study'){add('p','قدّر عدد النقاط دون الحاجة إلى إجابة اختيارية. '+(v.mode==='timed'?'ستختفي تلقائيًا.':'أخفها عندما تكون جاهزًا.'));btn(root,'ابدأ العرض',()=>act('begin'),'begin','action');return}
-  if(v.phase==='exposure'){const b=add('div','','dots');for(let i=0;i<64;i++){const d=el('span',v.positions.includes(i)&&!hasArt('NG24')?'●':'','dot');if(v.positions.includes(i))withArt(d,artImg('NG24',a=>a.role==='bead'&&a.variant===i%6,'ng-bead'));b.append(d)}if(v.mode==='timed')scheduleExposure(v);else btn(root,'إخفاء',()=>act('exposureComplete',{elapsed:0}),'hide','action');return}
+  if(v.phase==='exposure'){const b=add('div','','dots'),beads=ng24Beads;for(let i=0;i<64;i++){const marked=v.positions.includes(i),d=el('span',marked&&!beads?'●':'','dot');if(marked&&beads){const img=beads[i%6].cloneNode();img.decoding='sync';d.append(img)}b.append(d)}if(v.mode==='timed')scheduleExposure(v);else btn(root,'إخفاء',()=>act('exposureComplete',{elapsed:0}),'hide','action');return}
   add('p','كم نقطة تتوقع؟');const input=el('input','','estimate-input');input.type='text';input.inputMode='numeric';input.id='estimate';input.maxLength=2;input.setAttribute('aria-label','العدد المقدر');root.append(input);
   btn(root,'أرسل التقدير',()=>{const value=input.value.trim().replace(/[٠-٩]/g,c=>String(c.charCodeAt(0)-1632)).replace(/[۰-۹]/g,c=>String(c.charCodeAt(0)-1776));if(!/^\d{1,2}$/.test(value)||!act('estimate',{choice:Number(value)}))feedback.textContent='أدخل عددًا صحيحًا من ١ إلى ٦٤.'},'submit','action');return
  }
