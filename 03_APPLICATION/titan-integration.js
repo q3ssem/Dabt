@@ -38,6 +38,18 @@ export function initTitan({storage,doc=document,win=window}){
   screen.append(head('الإعدادات','تفضيلات العرض والبيانات المحفوظة على هذا الجهاز.'));
   const feedback=ui.status({text:''});const set=(patch)=>{const r=Object.hasOwn(patch,'sound')&&soundBinding?.migrationPending?{status:'migration-pending'}:settings.update(patch);feedback.textContent=r.status==='ok'?'تم حفظ الإعداد.':'تعذر حفظ الإعداد.';if(r.status!=='ok'){const actual=settings.get();for(const input of screen.querySelectorAll('input[type=radio]')){const value=input.name==='performance-mode'?performanceMode:input.name==='text'?actual.text.scale:actual[input.name];input.checked=input.value===String(value)}}};
   const display=doc.createElement('section');display.className='cr-settings-group';display.append(Object.assign(doc.createElement('h3'),{textContent:'العرض والقراءة'}));const previewText=doc.createElement('p');previewText.className='cr-type-preview';previewText.textContent='لكل لغز حكاية — مثال لحجم النص';display.append(previewText);screen.append(display);display.append(ui.choices({name:'text',label:'حجم النص',value:String(s.text.scale),options:[{value:'1',label:'عادي'},{value:'1.15',label:'كبير'},{value:'1.3',label:'أكبر'}],onChange:v=>set({text:{scale:+v}})}));
+  // Native keyboard focus can stop behind the fixed navigation on compact screens.
+  display.addEventListener('keydown',({target,key})=>{
+   if(!target.matches('input[type=radio]')||!['ArrowDown','ArrowUp','ArrowLeft','ArrowRight','Tab'].includes(key))return;
+   doc.defaultView.requestAnimationFrame(()=>{
+    const next=doc.activeElement;
+    if(!display.isConnected||!display.contains(next)||!next.matches('input[type=radio]'))return;
+    const bar=doc.querySelector('nav[aria-label="التنقل الرئيسي"]'),row=next.closest('.ml-choice');
+    if(!row||!bar?.offsetHeight)return;
+    const hidden=row.getBoundingClientRect().bottom+6-bar.getBoundingClientRect().top;
+    if(hidden>0)doc.defaultView.scrollBy({top:Math.ceil(hidden),behavior:'instant'});
+   });
+  });
   const soundOptions=ui.choices({name:'sound',label:'صوت الألغاز في المكتبة',value:String(s.sound),options:[{value:'true',label:'تشغيل'},{value:'false',label:'كتم'}],onChange:v=>set({sound:v==='true'})});soundOptions.disabled=!!soundBinding?.migrationPending;const soundGroup=doc.createElement('section');soundGroup.className='cr-settings-group';soundGroup.append(Object.assign(doc.createElement('h3'),{textContent:'الصوت'}),soundOptions);if(soundOptions.disabled)soundGroup.append(ui.error('تعذر ترحيل تفضيل الصوت. أعد فتح التطبيق بعد التحقق من البيانات المحلية.'));
   display.append(ui.choices({name:'motion',label:'الحركة',value:s.motion,options:[{value:'system',label:'حسب إعداد الجهاز'},{value:'reduce',label:'تقليل الحركة'},{value:'full',label:'كاملة'}],onChange:v=>set({motion:v})}));
   display.append(ui.choices({name:'lang',label:i18n.t('settings.lang'),value:s.lang,options:[{value:'ar',label:'العربية'},{value:'en',label:'English'}],onChange:v=>set({lang:v})}),ui.status({text:i18n.t('settings.lang_note')}));

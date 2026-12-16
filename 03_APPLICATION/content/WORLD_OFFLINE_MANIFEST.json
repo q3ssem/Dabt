@@ -228,8 +228,8 @@
         },
         {
           "path": "03_APPLICATION/titan-integration.js",
-          "bytes": 18458,
-          "sha256": "3f8d4b53593f590878422c9ee7ab9864a2bedfb4d8893f53d8ce5f64818e4796"
+          "bytes": 19236,
+          "sha256": "987e43886ce49cc1384951c0caf564db205911f189388aa11e8381b29f1ebefd"
         },
         {
           "path": "03_APPLICATION/ui/app-icon.svg",
@@ -2802,7 +2802,7 @@
           "sha256": "5ddd5faeaf663aebc6ea57c4afa27163c9145e4fdd20a580cfd5ed048e15b349"
         }
       ],
-      "totalBytes": 32726562
+      "totalBytes": 32727340
     },
     {
       "id": "brain",
@@ -3030,8 +3030,8 @@
         },
         {
           "path": "03_APPLICATION/titan-integration.js",
-          "bytes": 18458,
-          "sha256": "3f8d4b53593f590878422c9ee7ab9864a2bedfb4d8893f53d8ce5f64818e4796"
+          "bytes": 19236,
+          "sha256": "987e43886ce49cc1384951c0caf564db205911f189388aa11e8381b29f1ebefd"
         },
         {
           "path": "03_APPLICATION/ui/app-icon.svg",
@@ -9159,7 +9159,7 @@
           "sha256": "64e9a2fb85ac51c34aebd25628e8e19100813c26a0c284eeb98df34142ea9519"
         }
       ],
-      "totalBytes": 63971676
+      "totalBytes": 63972454
     },
     {
       "id": "athran",
@@ -9387,8 +9387,8 @@
         },
         {
           "path": "03_APPLICATION/titan-integration.js",
-          "bytes": 18458,
-          "sha256": "3f8d4b53593f590878422c9ee7ab9864a2bedfb4d8893f53d8ce5f64818e4796"
+          "bytes": 19236,
+          "sha256": "987e43886ce49cc1384951c0caf564db205911f189388aa11e8381b29f1ebefd"
         },
         {
           "path": "03_APPLICATION/ui/app-icon.svg",
@@ -12931,7 +12931,7 @@
           "sha256": "b5cc926c5ac3192aaffe82c33d6cf16faa2f5ae68e2ef3741f3ea41066380a6f"
         }
       ],
-      "totalBytes": 105014773
+      "totalBytes": 105015551
     }
   ]
 }
