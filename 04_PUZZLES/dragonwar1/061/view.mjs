@@ -16,7 +16,7 @@ export function createView({window,document,scope,signal,send,assetBase}) {
     const landmark = index => {
       const image = document.createElement('img');
       image.className = 'landmark';
-      image.src = art('L02_landmark_' + sprites[index]);
+      image.src = sprites[index]==='anchor' ? assetBase+'assets/w02-r18c/anchor.webp' : art('L02_landmark_' + sprites[index]);
       image.alt = '';
       image.draggable = false;
       return image;
