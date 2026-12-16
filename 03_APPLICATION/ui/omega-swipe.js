@@ -36,7 +36,9 @@ export function installEdgeBack(doc,{screen,isProtected,reduceMotion}){
  },{passive:true});
  doc.addEventListener('pointermove',e=>{
   if(!g||e.pointerId!==g.id)return;const dx=e.clientX-g.x0,dy=e.clientY-g.y0;
-  if(!g.on){if(Math.abs(dy)>Math.abs(dx)&&Math.abs(dy)>T.activate){g=null;return}
+  if(!g.on){
+   // Once the initial movement clearly goes toward the system edge, this contact cannot become Back.
+   if(dx>=T.activate||(Math.abs(dy)>Math.abs(dx)&&Math.abs(dy)>T.activate)){g=null;return}
    if(-dx<T.activate)return;g.on=true;screen.dataset.omegaSwipe='1'}
   g.dx=Math.min(0,dx);if(!reduceMotion())screen.style.transform=`translateX(${g.dx}px)`;
  },{passive:true});

@@ -1163,8 +1163,8 @@
         },
         {
           "path": "03_APPLICATION/ui/omega-swipe.js",
-          "bytes": 3469,
-          "sha256": "3d277151beaf7067c36ba6f716c932d939a467d156065a14b616817b167f1d3c"
+          "bytes": 3593,
+          "sha256": "eacde9e944be8e11cff1b65e5e0e38fc9493c6954296a5416a0e56622b0b8172"
         },
         {
           "path": "03_APPLICATION/ui/omega-ui.css",
@@ -2802,7 +2802,7 @@
           "sha256": "5ddd5faeaf663aebc6ea57c4afa27163c9145e4fdd20a580cfd5ed048e15b349"
         }
       ],
-      "totalBytes": 32727599
+      "totalBytes": 32727723
     },
     {
       "id": "brain",
@@ -3965,8 +3965,8 @@
         },
         {
           "path": "03_APPLICATION/ui/omega-swipe.js",
-          "bytes": 3469,
-          "sha256": "3d277151beaf7067c36ba6f716c932d939a467d156065a14b616817b167f1d3c"
+          "bytes": 3593,
+          "sha256": "eacde9e944be8e11cff1b65e5e0e38fc9493c6954296a5416a0e56622b0b8172"
         },
         {
           "path": "03_APPLICATION/ui/omega-ui.css",
@@ -9159,7 +9159,7 @@
           "sha256": "64e9a2fb85ac51c34aebd25628e8e19100813c26a0c284eeb98df34142ea9519"
         }
       ],
-      "totalBytes": 63972713
+      "totalBytes": 63972837
     },
     {
       "id": "athran",
@@ -10322,8 +10322,8 @@
         },
         {
           "path": "03_APPLICATION/ui/omega-swipe.js",
-          "bytes": 3469,
-          "sha256": "3d277151beaf7067c36ba6f716c932d939a467d156065a14b616817b167f1d3c"
+          "bytes": 3593,
+          "sha256": "eacde9e944be8e11cff1b65e5e0e38fc9493c6954296a5416a0e56622b0b8172"
         },
         {
           "path": "03_APPLICATION/ui/omega-ui.css",
@@ -12931,7 +12931,7 @@
           "sha256": "b5cc926c5ac3192aaffe82c33d6cf16faa2f5ae68e2ef3741f3ea41066380a6f"
         }
       ],
-      "totalBytes": 105015810
+      "totalBytes": 105015934
     }
   ]
 }
