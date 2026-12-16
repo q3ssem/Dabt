@@ -64,3 +64,20 @@ header>div:last-child{flex:1;min-width:0}header h1{white-space:nowrap}
 @media(max-height:720px){
   #app main.city .city-scene{width:min(100%,365px);height:auto;max-width:365px}
 }
+
+/* R10 source state illustrations and dimensions; animation owned by the stable view. */
+
+.state-art{position:relative;display:block;width:63px;height:57px;flex:none;pointer-events:none}.city-node .state-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:none;filter:none;transform:none}.city-node .state-art .state-lit,.city-node .state-art .state-dark{opacity:0}.city-node[data-predicted] .state-art .state-original{opacity:0}.city-node[data-predicted=lit] .state-art .state-lit,.city-node[data-predicted=dark] .state-art .state-dark{opacity:1}.city-node.dark:not([data-predicted]) .state-original{opacity:.88;filter:saturate(.48) brightness(.82)}.city-node.selected:not([data-predicted]) .state-original{filter:drop-shadow(0 0 4px #b17d27)}.city-node.restored .state-art .state-lit{filter:drop-shadow(0 0 4px #e2bd56)}@media(max-height:720px){.state-art{width:48px;height:42px}}
+
+.city-node.supplier:not([data-predicted]) .state-art .state-original{filter:drop-shadow(0 0 5px #106c5d)}.city-node .state-art img{pointer-events:none}
+
+/* The host already owns the top safe area. Render one unbroken W01 city. */
+:host #app{inset:0 auto auto 0;position:relative;width:430px;height:862px;display:flex;flex-direction:column;gap:5px}
+:host #app header>div:last-child{text-align:center}
+:host #app main.city{justify-content:safe center;flex:1 1 auto;min-height:0}
+:host #app main.city>.rule,:host #app main.city>.city-detail{flex:none}
+:host #app .observed-label,:host #app .city-node strong{font-size:12px}
+:host #app .city-node .observed-label{white-space:nowrap}
+:host #app .city-node .state-art img{transition:none!important}
+@media(max-height:880px){:host #app{height:848px}}
+@media(max-height:745px){:host #app{height:685px;gap:2px}:host #app .city-node .observed-label{font-size:12px}:host #app main.city .city-scene{width:350px;max-width:350px}}

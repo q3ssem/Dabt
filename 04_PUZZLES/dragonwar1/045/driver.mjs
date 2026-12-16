@@ -16,10 +16,10 @@ export const createDriver=options=>createLegacyDriver(options,{
   createView: context=>createView(context,{render,level})
 });
 
-function createView({ window, document, scope, send }, { render, level }) {
+function createView({ window, document, scope, send, assetURL }, { render, level }) {
   const root=document.getElementById('app');
   const model=window.Engine;
-  const ui={selected:-1,status:'start',message:'',sound:false};
+  const ui={assetURL,selected:-1,status:'start',message:'',sound:false};
   let down;
   let suppress=false;
   let state;
@@ -67,7 +67,7 @@ function createView({ window, document, scope, send }, { render, level }) {
   return {
     setState(raw,action,error){
       if(action.type==='reset'){down=null;suppress=false;}
-      state=model.snapshot(raw);
+      state=model.snapshot(raw);ui.action=action;
       ui.selected=-1;
       ui.status=state.solved?'success':error||action.type==='check'?'error':action.type==='hint'?'hint':action.type==='reset'?'reset':'interact';
       ui.message=state.solved?'أُثبت الاستدلال؛ انفتح الطريق.':error||
@@ -75,6 +75,6 @@ function createView({ window, document, scope, send }, { render, level }) {
          ui.status==='reset'?'بدأت محاولة جديدة.':' ');
       paint();
     },
-    dispose(){down=null;root.replaceChildren();}
+    dispose(){down=null;for(const a of root.getAnimations({subtree:true}))a.cancel();root.replaceChildren();}
   };
 }

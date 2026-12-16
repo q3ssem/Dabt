@@ -12,4 +12,4 @@ function actionAudio(action, raw) {
 import {createView} from './view.mjs';
 import {createLegacyDriver} from '../runtime.mjs';
 
-export const createDriver = options => createLegacyDriver(options, { E: engine, createView, actionAudio, number: '016', base: new URL('./', import.meta.url) });
+export const createDriver = options => createLegacyDriver(options, { E: engine, createView, actionAudio, number: '016', offlineAssets:['assets/w03-echo/rock.webp','assets/w03-echo/horn.webp'], base: new URL('./', import.meta.url) });
