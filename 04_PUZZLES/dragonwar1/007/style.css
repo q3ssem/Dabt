@@ -14,3 +14,48 @@ main>.tools,main>.actions,main>footer,main>.target-tools{height:48px;min-height:
 main>.tools button,main>.actions button,main>footer button,main>.target-tools button{min-height:48px;min-width:48px;flex:1;padding:4px 7px;font-size:14px;white-space:nowrap;border:1px solid #bcae8b;background:#faf7ee;border-radius:9px;text-decoration:none}
 main>.tools .progress,main>.actions .meta{font-size:13px;flex:0 0 auto;min-width:38px;margin:0}.board{flex-shrink:0}.compact-header>header{height:82px;min-height:82px;display:grid;grid-template-columns:1fr;gap:3px}.compact-header h1{font-size:24px!important}.compact-header .toolbar{justify-content:flex-start}.compact-header .toolbar button{min-width:64px;min-height:44px}.play-content .lead{min-height:60px}.play-content .hero-img{height:64px;width:48px}.play-content .save-note{font-size:12px}.play-content .utility{min-height:44px;flex-shrink:0}
 .hero{height:154px;flex-shrink:0}.hero #harbor-map{height:154px}.hero img{width:48px;height:42px;bottom:45px;top:auto;left:2px;right:auto}.hero.win img{left:84%;right:auto}.route button{font-size:15px;min-height:48px}.route button span{font-size:13px}.strip{grid-template-columns:repeat(4,1fr)}.strip button{min-height:44px}.tides{font-size:13px;grid-template-columns:repeat(7,1fr)}.meta{font-size:14px}.play-content h2{font-size:15px}
+
+
+/* W02 P38 / pz_aport: owner-approved harbor, station and ticket art.
+   Existing Host owns layout flow, actions, progress, audio and constraints. */
+main{--ticket:url("assets/w02-p38/L03_ticket-crop.webp");--chosen:url("assets/w02-p38/L04_chosen-crop.webp");background:#f3e7ca url("assets/w02-p38/L01_scene.webp") center top/100% 100% no-repeat;color:#193f3c}
+main>header{justify-content:center;text-align:center;padding:4px 14px;background:var(--ticket) center/100% 100% no-repeat;color:#193f3c}
+main>.play-content{background:transparent}
+.hero{height:110px;direction:ltr;position:relative;background:none;border:0;overflow:hidden}
+.hero img,.hero.win img{left:auto;right:auto;bottom:auto;top:auto;width:auto;height:auto}
+.hero .p38-stations{display:grid;grid-template-columns:repeat(5,1fr);position:absolute;inset:33px 0 0;direction:ltr}
+.p38-stations span{display:flex;align-items:center;flex-direction:column;font-size:12px;color:#153f3d;position:relative}
+.hero .p38-stations img{position:static;width:46px;height:46px;object-fit:contain}
+.p38-stations span[data-choice]:not([data-choice=""])::after{content:attr(data-choice);position:absolute;top:27px;right:18%;padding:0 6px;border-radius:8px;background:#eee2bf;color:#12483e;font-weight:800}
+.hero .p38-boat,.hero.win .p38-boat{z-index:2;left:1%;top:1px;width:58px;height:58px;object-fit:contain;transition:left 500ms ease-in-out}
+.hero.win .p38-boat{left:calc(100% - 62px)}
+.hero .p38-wake,.hero.win .p38-wake{display:none;left:calc(100% - 90px);top:11px;width:50px;height:44px;object-fit:contain}
+.hero.win .p38-wake{display:block}
+.hero .p38-beacon,.hero.win .p38-beacon{width:42px;height:52px;right:1%;top:0}
+.hero .p38-dolphin,.hero.win .p38-dolphin{display:none;right:0;bottom:0;width:45px;height:45px;object-fit:contain}
+.hero.win .p38-dolphin{display:block}
+.p38-conditions{display:flex;justify-content:space-around;gap:4px;font-size:13px;background:#f5ecd5}
+.p38-conditions b{display:flex;align-items:center;gap:3px}
+.p38-conditions img{width:25px;height:25px;object-fit:contain}
+.tides{direction:ltr;grid-template-columns:repeat(10,minmax(0,1fr));gap:2px}
+#hours{direction:ltr;grid-template-columns:repeat(4,minmax(0,1fr))}
+#routes>.route{direction:ltr;grid-template-columns:40px repeat(2,minmax(0,1fr));gap:3px}
+#routes>.route>strong{font-size:12px;text-align:center}
+#hours button,#routes button,main>.actions button{background:var(--ticket) center/100% 100% no-repeat;border:0;color:#193f3c;min-height:48px}
+#routes button{direction:rtl;font-size:14px}
+#routes button span{font-size:12px;white-space:normal}
+#hours button[aria-pressed=true],#routes button[aria-pressed=true],main>.actions #submit{background-image:var(--chosen)}
+#hours button[aria-pressed=true],#routes button[aria-pressed=true]{text-decoration:underline;outline:2px solid #315343;outline-offset:-3px}
+@media(prefers-reduced-motion:reduce){.hero .p38-boat{transition:none}}
+
+main>header{height:66px}
+main>.play-content{gap:5px}
+.play-content>p:not(.meta){font-size:12px;line-height:1.28}
+main>header h1{font-size:24px!important}
+.hero{height:103px}
+#hours{grid-template-columns:repeat(8,minmax(0,1fr))}
+#hours button{min-width:0}
+#routes button,#hours button{font-weight:800}
+#routes>.route>strong{font-size:11px}
+.tides div{padding:1px 0;background:#f6e8c360}
+#routes button{line-height:1.1}
