@@ -78,6 +78,7 @@ export function createAquaticBoardView({
   container,
   assetBase = '../assets/runtime_webp',
   onTileTap = null,
+  strictPointerBounds = false,
 }) {
   if (!container) throw new Error('createAquaticBoardView requires a DOM container');
   const doc = container.ownerDocument || (typeof document !== 'undefined' ? document : null);
@@ -92,12 +93,42 @@ export function createAquaticBoardView({
   let domBuildsCount = 0;
   let interactionPatchesCount = 0;
 
-  // Delegated tap handler
+  // Mobile browsers may retarget taps in the frame to the nearest button.
+  // The raw pointer coordinates still reflect the real contact, unlike
+  // the adjusted click. Keep the painted leaks decorative and the board
+  // hit regions equal to the actual button boxes.
+  let contact = null;
+  const inside = (btn, { clientX: x, clientY: y }) => {
+    const box = btn.getBoundingClientRect();
+    return x >= box.left && x < box.right && y >= box.top && y < box.bottom;
+  };
+  const buttonFrom = ev => ev.target.closest('button.af-cell');
+  if (strictPointerBounds) {
+  container.addEventListener('pointerdown', ev => {
+    if (!ev.isPrimary || ev.button !== 0) return;
+    const btn = buttonFrom(ev);
+    contact = btn && container.contains(btn)
+      ? { btn, id: ev.pointerId, accepted: inside(btn, ev) }
+      : null;
+  }, { signal, capture: true });
+  container.addEventListener('pointerup', ev => {
+    if (contact?.id === ev.pointerId) contact.accepted &&= inside(contact.btn, ev);
+  }, { signal, capture: true });
+  container.addEventListener('pointercancel', ev => {
+    if (contact?.id === ev.pointerId) contact.accepted = false;
+  }, { signal, capture: true });
+
+  }
+
+  // Delegated keyboard and tap handler
   container.addEventListener(
     'click',
     (ev) => {
-      const btn = ev.target.closest('button.af-cell');
+      const btn = buttonFrom(ev);
+      const start = contact;
+      contact = null;
       if (!btn || !container.contains(btn)) return;
+      if (strictPointerBounds && ev.detail && start && (start.btn !== btn || !start.accepted)) return;
       const idx = Number(btn.dataset.index);
       if (Number.isInteger(idx) && typeof onTileTap === 'function') {
         onTileTap(idx);

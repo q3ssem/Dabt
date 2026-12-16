@@ -77,8 +77,9 @@ function authoredView(root,level,act){const entries=Object.fromEntries([...level
    if(!current.includes(id))act('edit',{type:'add',id});
  });
 for(const k of ['hint','reset','mute'])on(root.querySelector('#'+k),'click',()=>act(k));
- function render(s,msg,kind,saved,muted){const prior=current;current=s.order.slice();earlier.disabled=current.length<2||s.solved;if(!current.length&&!down)inspect(null);for(const [id,b] of Object.entries(buttons))b.disabled=s.order.includes(id)||s.solved;timeline.replaceChildren();for(let i=0;i<level.bank.length;i++){const id=s.order[i],el=document.createElement(id?'button':'div');el.className='slot';if(id){el.dataset.id=id;el.disabled=s.solved;el.textContent=entries[id].label;}else{el.classList.add('empty');el.textContent=String(i+1).toLocaleString('ar-SA')}timeline.append(el);
-if(id&&prior[i]!==id&&kind!=='restore'){
+ function render(s,msg,kind,saved,muted,animateEdit){const prior=current;current=s.order.slice();earlier.disabled=current.length<2||s.solved;if(!current.length&&!down)inspect(null);for(const [id,b] of Object.entries(buttons))b.disabled=s.order.includes(id)||s.solved;timeline.replaceChildren();for(let i=0;i<level.bank.length;i++){const id=s.order[i],el=document.createElement(id?'button':'div');el.className='slot';if(id){el.dataset.id=id;el.disabled=s.solved;el.textContent=entries[id].label;}else{el.classList.add('empty');el.textContent=String(i+1).toLocaleString('ar-SA')}timeline.append(el);
+// Saved timelines should be painted in place, without replaying old edits.
+if(id&&prior[i]!==id&&animateEdit){
  const doc=timeline.ownerDocument;
  if(!doc.hidden&&!doc.defaultView.matchMedia('(prefers-reduced-motion: reduce)').matches&&doc.documentElement.dataset.motion!=='reduce'){
  const prev=prior.indexOf(id);
@@ -88,6 +89,6 @@ if(id&&prior[i]!==id&&kind!=='restore'){
  }
 }}root.querySelector('#status').textContent=msg;root.querySelector('#status').dataset.kind=kind;root.querySelector('#save').textContent=saved;root.querySelector('#mute').textContent=muted?'صامت':'صوت';root.querySelector('#mute').setAttribute('aria-pressed',String(muted));root.querySelector('#mute').setAttribute('aria-label',muted?'تفعيل الصوت':'كتم الصوت');}return{render,dispose:()=>{cancel();signal.abort()}};}
 const view=authoredView(document.querySelector('#app'),definition,(type,arg)=>{if(type!=='mute')send(type==='edit'?arg:{type})});
-return {setState(v,a,error){const state=E.snapshot(v);view.render(state,error|| (state.solved?'أعدت بناء التسلسل الزمني بدقة!':a.type==='hint'?E.hint(v):state.complete?'خط الزمن غير متسق. المس الأحداث المتعارضة لإعادة ترتيبها.':'رتّب الأحداث من الأقدم إلى الأحدث.'),error?'error':state.solved?'success':a.type==='hint'?'hint':'info','',true)},dispose(){view.dispose()}};
+return {setState(v,a,error){const state=E.snapshot(v);view.render(state,error|| (state.solved?'أعدت بناء التسلسل الزمني بدقة!':a.type==='hint'?E.hint(v):state.complete?'خط الزمن غير متسق. المس الأحداث المتعارضة لإعادة ترتيبها.':'رتّب الأحداث من الأقدم إلى الأحدث.'),error?'error':state.solved?'success':a.type==='hint'?'hint':'info','',true,!error&&(a.type==='add'||a.type==='remove'))},dispose(){view.dispose()}};
 
 }

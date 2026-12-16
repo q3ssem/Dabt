@@ -25,12 +25,24 @@ export function readEstimateRelativeError(ledger){
  const counts=estimateCounts(ledger?.games?.NG24?.last?.estimateCounts);
  return counts?Math.abs(counts.estimate-counts.actual)/counts.actual:null;
 }
+// Native completed memory-room counts; not generic accuracy.
+function palaceRecall(recalled,total,level){
+ return Number.isInteger(level)&&level>=1&&level<=3&&total===4+2*level&&Number.isSafeInteger(recalled)&&recalled>=0&&recalled<=total?{recalled,total}:null;
+}
+export function readPalaceRecall(ledger){
+ const last=ledger?.games?.NG04?.last;
+ return palaceRecall(last?.palaceRecall?.recalled,last?.palaceRecall?.total,last?.level);
+}
 export function recordBrainRound(v,storage=globalThis.localStorage){
  if(v?.phase!=='done'||!v.result)return false;
  const key=[v.id,v.seed,v.level,v.mode].join(':');if(recorded.has(key))return false;recorded.add(key);
  try{
   const d=readBrainResults(storage),g=d.games[v.id]??={rounds:0,best:null,last:null};
   const acc=accuracy(v.result);g.rounds++;g.last={level:v.level,mode:v.mode??null,accuracy:acc,at:Date.now()};
+  if(v.id==='NG04'){
+   const result=palaceRecall(v.result.score,v.result.max,v.level);
+   if(result&&v.result.correct===(result.recalled===result.total))g.last.palaceRecall=result;
+  }
   if(v.id==='NG16'){const native=radarScore(v.result);if(native)g.last.radarScore=native;}
   if(v.id==='NG24'){
    const counts=estimateCounts(v.result);

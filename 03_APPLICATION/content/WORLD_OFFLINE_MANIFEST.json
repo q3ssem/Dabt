@@ -163,8 +163,8 @@
         },
         {
           "path": "03_APPLICATION/app.js",
-          "bytes": 50698,
-          "sha256": "7e8c78a8638a832305f419ca58fdbb94b63def6d836a160135dc9265710b8fdd"
+          "bytes": 51087,
+          "sha256": "dc90beb2d707d57c4ddf848873e41bd899457221d66111537bc062e6c287564f"
         },
         {
           "path": "03_APPLICATION/brain-summary.js",
@@ -1168,8 +1168,8 @@
         },
         {
           "path": "03_APPLICATION/ui/omega-ui.css",
-          "bytes": 26299,
-          "sha256": "69dd804ab5e9bb468386225dfb4f2e4fb3c2a1ee5074bd72a0b8fe9132e14d89"
+          "bytes": 26604,
+          "sha256": "c561e8c39b1d1b1a200fbfea8b050dfd5e7b6a964110c9feb68693a4d2eeb8f9"
         },
         {
           "path": "03_APPLICATION/ui/omega.css",
@@ -2802,7 +2802,7 @@
           "sha256": "5ddd5faeaf663aebc6ea57c4afa27163c9145e4fdd20a580cfd5ed048e15b349"
         }
       ],
-      "totalBytes": 32733086
+      "totalBytes": 32733780
     },
     {
       "id": "brain",
@@ -2965,8 +2965,8 @@
         },
         {
           "path": "03_APPLICATION/app.js",
-          "bytes": 50698,
-          "sha256": "7e8c78a8638a832305f419ca58fdbb94b63def6d836a160135dc9265710b8fdd"
+          "bytes": 51087,
+          "sha256": "dc90beb2d707d57c4ddf848873e41bd899457221d66111537bc062e6c287564f"
         },
         {
           "path": "03_APPLICATION/brain-summary.js",
@@ -3970,8 +3970,8 @@
         },
         {
           "path": "03_APPLICATION/ui/omega-ui.css",
-          "bytes": 26299,
-          "sha256": "69dd804ab5e9bb468386225dfb4f2e4fb3c2a1ee5074bd72a0b8fe9132e14d89"
+          "bytes": 26604,
+          "sha256": "c561e8c39b1d1b1a200fbfea8b050dfd5e7b6a964110c9feb68693a4d2eeb8f9"
         },
         {
           "path": "03_APPLICATION/ui/omega.css",
@@ -9140,8 +9140,8 @@
         },
         {
           "path": "NEUROGENESIS/index.html",
-          "bytes": 28495,
-          "sha256": "bec2cd325d3e78a4515637c8bf1e279868eec370ec56aa6fd317d255fb4ff9f8"
+          "bytes": 28657,
+          "sha256": "9bc6fd3b159e2d0d86c9f4a319738be678d4045d12f96705bb88319383740455"
         },
         {
           "path": "NEUROGENESIS/phoenix-manifest.mjs",
@@ -9155,11 +9155,11 @@
         },
         {
           "path": "NEUROGENESIS/results.mjs",
-          "bytes": 2733,
-          "sha256": "0a1ecc73f3be236c8b59bcb59f353d8b04bf905b82c53fd89e32eeb0d8d72e63"
+          "bytes": 3357,
+          "sha256": "64121e6e275a9812ff20db8d6276884dffca2d22098d22940c08d0d28aad9413"
         }
       ],
-      "totalBytes": 63982869
+      "totalBytes": 63984349
     },
     {
       "id": "athran",
@@ -9322,8 +9322,8 @@
         },
         {
           "path": "03_APPLICATION/app.js",
-          "bytes": 50698,
-          "sha256": "7e8c78a8638a832305f419ca58fdbb94b63def6d836a160135dc9265710b8fdd"
+          "bytes": 51087,
+          "sha256": "dc90beb2d707d57c4ddf848873e41bd899457221d66111537bc062e6c287564f"
         },
         {
           "path": "03_APPLICATION/brain-summary.js",
@@ -10327,8 +10327,8 @@
         },
         {
           "path": "03_APPLICATION/ui/omega-ui.css",
-          "bytes": 26299,
-          "sha256": "69dd804ab5e9bb468386225dfb4f2e4fb3c2a1ee5074bd72a0b8fe9132e14d89"
+          "bytes": 26604,
+          "sha256": "c561e8c39b1d1b1a200fbfea8b050dfd5e7b6a964110c9feb68693a4d2eeb8f9"
         },
         {
           "path": "03_APPLICATION/ui/omega.css",
@@ -12931,7 +12931,7 @@
           "sha256": "b5cc926c5ac3192aaffe82c33d6cf16faa2f5ae68e2ef3741f3ea41066380a6f"
         }
       ],
-      "totalBytes": 105021297
+      "totalBytes": 105021991
     }
   ]
 }

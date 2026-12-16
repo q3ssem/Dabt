@@ -59,3 +59,14 @@ main>header h1{font-size:24px!important}
 #routes>.route>strong{font-size:11px}
 .tides div{padding:1px 0;background:#f6e8c360}
 #routes button{line-height:1.1}
+
+/* Harbor controls and the live plan share one natural vertical flow. The
+   outer runtime already provides the top safe area; do not double-pad it. */
+main{height:auto;max-height:none;min-height:0;overflow:visible;padding:8px 16px 12px;gap:6px}
+main>.play-content{flex:none;min-height:0;overflow:visible;overscroll-behavior:auto;padding:0;gap:5px}
+main>.play-content .tides{font-size:14px;line-height:1.23}
+main>.play-content > p:not(.meta){line-height:1.3;font-size:14px}
+#plan.meta{min-height:26px;padding:4px 8px;border-radius:6px;background:#f6ead5;font-size:14px}
+main>#status{min-height:42px;max-height:none;overflow:visible;line-height:1.3}
+main>.actions{min-height:48px;height:auto}
+@media(max-width:400px){#hours{grid-template-columns:repeat(4,minmax(0,1fr))}}

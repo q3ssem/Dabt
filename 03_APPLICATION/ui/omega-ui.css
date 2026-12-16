@@ -63,6 +63,10 @@ body.omega-lux #screen[data-cr-page=home]{padding-block:var(--om-top) 0}
 @media (max-height:740px){.omega-resume .omega-art{block-size:clamp(70px,12dvh,110px)}.omega-portals img{block-size:58px}}
 html[data-text-size=large] .omega-home{justify-content:flex-start;gap:10px}
 
+/* The loading notice is the only surface until the catalogue has bound navigation.
+   Hidden chrome keeps its layout, so controls never flash before they can respond. */
+body.omega-lux:has(#screen > .omega-start,#screen[data-cr-page=boot-error]) > :is(a.preview-home,header.mast,nav){visibility:hidden}
+
 /* SPLASH (royal start screen, no forced wait). */
 .omega-splash{position:fixed;inset:0;z-index:1000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:var(--om-top) 24px var(--om-bt);
  background:#fbf5e8 url(art/omega/mat/paper.webp) center/cover no-repeat;color:var(--om-ink);text-align:center;transition:opacity 225ms var(--om-ease)}
