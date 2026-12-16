@@ -2,7 +2,7 @@ name: R02 offline reopen and warm routing
 on:
   workflow_dispatch:
   push:
-    branches: [integration/mindlab-vi-sacred-omega-final-r01, integration/mindlab-vi-sacred-titan-r03]
+    branches: [integration/mindlab-vi-sacred-omega-final-r01, integration/mindlab-vi-sacred-titan-r03, 'omega/r04-**']
     paths:
       - '09_PREVIEW_QA/omega/*-r02.cjs'
       - '.github/workflows/omega-r02-reopen.yml'
@@ -26,14 +26,15 @@ jobs:
         with:
           node-version: 22
       - run: |
-          npm install --prefix "$RUNNER_TEMP/qa" --ignore-scripts playwright-core@1.55.0
+          npm install --prefix "$RUNNER_TEMP/qa" --ignore-scripts playwright-core@1.63.0
           "$RUNNER_TEMP/qa/node_modules/.bin/playwright-core" install --with-deps ${{ matrix.browser }}
       - run: node TITAN/tools/build-generation.mjs --check
       - name: Verify persistent offline restart
         run: |
           export NODE_PATH="$RUNNER_TEMP/qa/node_modules"
           python3 -m http.server 8080 --bind 127.0.0.1 > "$RUNNER_TEMP/omega-http.log" 2>&1 &
-          trap 'kill $!' EXIT
+          export OMEGA_SERVER_PID=$!
+          trap 'kill $OMEGA_SERVER_PID 2>/dev/null || true' EXIT
           sleep 1
           node 09_PREVIEW_QA/omega/offline-r02.cjs http://127.0.0.1:8080 ${{ matrix.browser }}
       - name: Verify warm native routing (independent of offline result)

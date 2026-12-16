@@ -46,6 +46,8 @@ const {chromium,webkit}=require('playwright-core'),assert=require('node:assert/s
  }
  try{
  let p=await start(false);console.log('Browser ready',engine);
+ const probe=await p.evaluate(async()=>{const c=await caches.open('omega-qa-probe');await c.put('/omega-qa-probe',new Response('ok'));const n=(await c.keys()).length;await caches.delete('omega-qa-probe');return n});
+ assert.equal(probe,1,'BROWSER_CACHE_STORAGE_BROKEN: Cache.put did not store in this persistent profile (Playwright WebKit 2203 defect)');
  const boot=await diagnostics(p,'before-download');
  assert.equal(boot.complete,true,'generation completion marker');
  assert.equal(boot.groups?.length,4,'four storage inventory groups');
@@ -73,7 +75,15 @@ const {chromium,webkit}=require('playwright-core'),assert=require('node:assert/s
  assert((await message(p,group,'library-offline-status')).complete)
  }
  await p.evaluate(()=>localStorage.setItem('omega.qa.reopen','ok'));await ctx.close();
- p=await start(true);assert.equal(await p.evaluate(()=>localStorage.getItem('omega.qa.reopen')),'ok');
+ // R04.0: WebKit's offline emulation fails the navigation inside the browser before the service worker can
+ // answer ("WebKit encountered an internal error"), so on WebKit the reopen uses a real network loss: the
+ // static server is stopped (OMEGA_SERVER_PID) and the page is opened with emulation off. Chromium keeps
+ // the emulated offline profile. Either way the worker must serve every byte from Cache Storage.
+ const realOffline=engine==='webkit'&&process.env.OMEGA_SERVER_PID;
+ if(realOffline){process.kill(Number(process.env.OMEGA_SERVER_PID),'SIGTERM');await new Promise(r=>setTimeout(r,800));
+  const u=new URL(server);const open=await new Promise(r=>{const c=require('node:net').connect(Number(u.port),u.hostname,()=>{c.destroy();r(true)});c.on('error',()=>r(false))});assert.equal(open,false,'server still reachable')}
+ else if(engine==='webkit')throw Error('WebKit offline reopen needs OMEGA_SERVER_PID (real network loss)');
+ p=await start(!realOffline);assert.equal(await p.evaluate(()=>localStorage.getItem('omega.qa.reopen')),'ok');
  const reopened=await diagnostics(p,'after-reopen');
  assert.equal(reopened.complete,true,'generation completion marker after offline restart');
  assert.equal(reopened.groups?.length,4,'four storage inventory groups after reopen');
