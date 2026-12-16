@@ -14,4 +14,4 @@ const replay=replayModel({
 },level);
 const model={...replay,won:raw=>replay.snapshot(raw)?.solved===true};
 
-export const createDriver=options=>createLegacyDriver(options,{E:model,createView,number:'054',base:new URL('./',import.meta.url)});
+export const createDriver=options=>createLegacyDriver(options,{E:model,createView,number:'054',offlineAssets:["assets/w01-r04/scale-08.webp", "assets/w01-r04/scale-09.webp"],base:new URL('./',import.meta.url)});
