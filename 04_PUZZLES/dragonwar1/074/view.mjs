@@ -5,6 +5,22 @@ import level from './definition.mjs';
 export function createView({window,document,scope,signal,send,assetBase,audio}) {
 const A=assetBase+'assets/', glyph=['','●','▲','■','◆'];
 function authoredView(L,engine,act,play,listen){
+ // One outcome drives every input path. Keep the fixed base still, and own
+ // the reset of the two original lever images for the lifetime of this view.
+ const held=new Map();
+ function releaseLevers(){
+   for(const [button,cancel] of held){cancel();button.classList.remove('pulled')}
+   held.clear();
+   // Cancel pending opacity transitions as well as the timed release.
+   for(const sprite of board.querySelectorAll('.lv-raised,.lv-lowered')){
+     for(const effect of sprite.getAnimations())effect.cancel();
+   }
+ }
+ function showPull(button){
+   held.get(button)?.();
+   button.classList.add('pulled');
+   held.set(button,scope.timeout(()=>{button.classList.remove('pulled');held.delete(button)},420));
+ }
  const root=document.querySelector('#game'), board=document.querySelector('#board'), info=document.querySelector('#info'), message=document.querySelector('#message');let start=null,control=null,ringAngles=null,previousOffsets=null,previousMoves=null;
  const img=(f,cls='')=>{let i=document.createElement('img');i.src=A+f;i.className=cls;i.alt='';i.draggable=false;return i;};
  function button(label,fn,cls=''){let b=document.createElement('button');b.type='button';b.className=cls;b.setAttribute('aria-label',label);b.addEventListener('click',fn);return b;}
@@ -21,7 +37,7 @@ function authoredView(L,engine,act,play,listen){
    pair.innerHTML=`<span>${ring}</span><b class="read-rune"></b><span aria-hidden="true"> ← </span><b>${L.runes[i][0]}</b>`;
    readings.append(pair);
  }
- board.append(face,readings);let levers=document.createElement('div');levers.className='levers';L.levers.forEach((v,i)=>{let b=button('ذراع '+(i+1),()=>{act({type:'pull',value:i});b.classList.remove('pulled');void b.offsetWidth;b.classList.add('pulled');clearTimeout(b._pt);b._pt=setTimeout(()=>b.classList.remove('pulled'),420);document.querySelectorAll('.ring').forEach((x,r)=>x.classList.toggle('active',!!L.levers[i][r]))},'lever');b.dataset.lever=i;{const st=document.createElement('span');st.className='lever-stack';st.append(img('omega/base.webp','lv-base'),img('omega/raised.webp','lv-raised'),img('omega/lowered.webp','lv-lowered'));b.append(st)}let t=document.createElement('span');t.textContent=v.map((x,j)=>x?['خارجية','وسطى','داخلية'][j]:'').filter(Boolean).join(' + ');b.setAttribute('aria-label','ذراع '+(i+1)+' يحرك '+t.textContent);
+ board.append(face,readings);let levers=document.createElement('div');levers.className='levers';L.levers.forEach((v,i)=>{let b=button('ذراع '+(i+1),()=>act({type:'pull',value:i}),'lever');b.dataset.lever=i;{const st=document.createElement('span');st.className='lever-stack';st.append(img('omega/base.webp','lv-base'),img('omega/raised.webp','lv-raised'),img('omega/lowered.webp','lv-lowered'));b.append(st)}let t=document.createElement('span');t.textContent=v.map((x,j)=>x?['خارجية','وسطى','داخلية'][j]:'').filter(Boolean).join(' + ');b.setAttribute('aria-label','ذراع '+(i+1)+' يحرك '+t.textContent);
  b.append(t);
  let swipe=null,suppress=false;
  scope.listen(b,'pointerdown',e=>{if(!e.isPrimary||e.button!==0)return;suppress=false;swipe={id:e.pointerId,x:e.clientX,y:e.clientY};b.setPointerCapture(e.pointerId)});
@@ -41,12 +57,14 @@ function authoredView(L,engine,act,play,listen){
  b.addEventListener('click',e=>{if(suppress&&e.detail){e.stopImmediatePropagation();suppress=false}},true);
  levers.append(b);});board.append(levers);}
  }
- function render(text='',action={}){let s=engine.snapshot();if(L.number===72){let boat=document.querySelector('#boat');boat.style.left=((s.pos%6)*100/6)+'%';boat.style.top=(Math.floor(s.pos/6)*100/7)+'%';info.textContent=`الحركات ${s.moves} / ${L.limit}`;}else if(L.number===73){document.querySelector('#sequence').textContent=Array.from({length:L.length},(_,i)=>glyph[s.input[i]]||'·').join(' ');document.querySelector('#check').disabled=s.input.length!==L.length||s.submitted;info.textContent=`النغمات ${s.input.length} / ${L.length}`;}else{const fresh=ringAngles===null||action.type==='reset'||action.type==='restore';const pull=!fresh&&action.type==='pull'&&s.moves===previousMoves+1;const undo=!fresh&&action.type==='undo'&&s.moves===previousMoves-1;ringAngles=s.offsets.map((v,i)=>{if(fresh)return v*60;const delta=(v-previousOffsets[i]+L.mod)%L.mod;return ringAngles[i]+(pull?delta:undo&&delta?delta-L.mod:0)*60});const lever=document.querySelector('[data-lever="'+action.value+'"] img');
- if(pull&&lever&&!board.ownerDocument.hidden&&board.ownerDocument.documentElement.dataset.motion!=='reduce'&&!board.ownerDocument.defaultView.matchMedia('(prefers-reduced-motion:reduce)').matches){
-   lever.getAnimations().forEach(a=>a.cancel());
-   lever.animate([{rotate:'0deg'},{rotate:'22deg',offset:.35},{rotate:'-3deg',offset:.84},{rotate:'0deg'}],{duration:320,easing:'ease-out'});
+ function render(text='',action={}){let s=engine.snapshot();if(L.number===72){let boat=document.querySelector('#boat');boat.style.left=((s.pos%6)*100/6)+'%';boat.style.top=(Math.floor(s.pos/6)*100/7)+'%';info.textContent=`الحركات ${s.moves} / ${L.limit}`;}else if(L.number===73){document.querySelector('#sequence').textContent=Array.from({length:L.length},(_,i)=>glyph[s.input[i]]||'·').join(' ');document.querySelector('#check').disabled=s.input.length!==L.length||s.submitted;info.textContent=`النغمات ${s.input.length} / ${L.length}`;}else{const fresh=ringAngles===null||action.type==='reset'||action.type==='restore';const pull=!fresh&&action.type==='pull'&&s.moves===previousMoves+1;const undo=!fresh&&action.type==='undo'&&s.moves===previousMoves-1;ringAngles=s.offsets.map((v,i)=>{if(fresh)return v*60;const delta=(v-previousOffsets[i]+L.mod)%L.mod;return ringAngles[i]+(pull?delta:undo&&delta?delta-L.mod:0)*60});const doc=board.ownerDocument;
+ const quiet=doc.hidden||doc.documentElement.dataset.motion==='reduce'||doc.defaultView.matchMedia('(prefers-reduced-motion:reduce)').matches;
+ if(fresh||undo||quiet)releaseLevers();
+ if(pull&&!quiet){
+   const lever=document.querySelector('[data-lever="'+action.value+'"]');
+   if(lever)showPull(lever);
  }
- for(let r=0;r<3;r++){const ring=document.querySelector('#ring'+r);ring.style.transition=fresh||board.ownerDocument.hidden||board.ownerDocument.documentElement.dataset.motion==='reduce'?'none':'';ring.style.transform=`rotate(${ringAngles[r]}deg)`;
+ for(let r=0;r<3;r++){const ring=document.querySelector('#ring'+r);ring.style.transition=fresh||quiet?'none':'transform 340ms cubic-bezier(.28,.08,.22,1)';ring.style.transform=`rotate(${ringAngles[r]}deg)`;
  ring.style.setProperty('--counter',-ringAngles[r]+'deg');
  const index=(L.mod-s.offsets[r])%L.mod;
  const now=document.querySelectorAll('.read-rune')[r];
@@ -56,7 +74,9 @@ function authoredView(L,engine,act,play,listen){
  for(const [k,t] of [...ring.children].entries())t.classList.toggle('at-mark',k===index);
  }previousOffsets=s.offsets.slice();previousMoves=s.moves;info.textContent=`السحبات ${s.moves} / ${L.limit}`;}
  root.dataset.state=engine.isSolved()?'success':engine.failed()?'error':'playing';message.textContent=engine.isSolved()?'أحسنت!':engine.failed()?(L.number===73?'اللحن غير مطابق؛ تراجع وعدّل المحاولة.':'نفدت الحركات المتاحة؛ تراجع وجرّب مسارًا آخر.'):text;const hero=document.querySelector('#leader'),src=A+L.leader+'_'+(engine.isSolved()?'success':engine.failed()?'concerned':'welcome')+'.png';if(hero.getAttribute('src')!==src)hero.src=src;}
- build();return {render,dispose(){start=null;control=null;for(const effect of board.getAnimations({subtree:true}))effect.cancel();board.replaceChildren();}};
+ build();
+ if(L.number===74)scope.listen(board.ownerDocument,'visibilitychange',()=>{if(board.ownerDocument.hidden)releaseLevers()});
+ return {render,dispose(){releaseLevers();start=null;control=null;for(const effect of board.getAnimations({subtree:true}))effect.cancel();board.replaceChildren();}};
 }
   const model=window.Engine;
   const messages=document.getElementById('message');

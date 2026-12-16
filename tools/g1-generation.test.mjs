@@ -179,4 +179,39 @@ pass('previous generation deleted only after its last window is gone; unrelated 
  await wB2.message({type:'client-state',state:'safe'},{id:'w3',type:'window',url:url('index.html'),visibilityState:'visible'});
  assert(!Storage.names.has(name));assert(genNames().includes(B.id.slice(0,8)));
  pass('a generation kept only for a window is collected at the next report once that window is gone');}
+// A fully downloaded puzzle must remain usable when a new version introduces
+// files under previously unseen URLs. Merely playing or partially downloading it
+// is not permission to download the new package.
+{
+ const art='04_PUZZLES/pz_a/art.png',extra='04_PUZZLES/pz_a/scene.webp';
+ const update=site({'index.html':'<c>','app.js':'app C'},{packages:{
+  code:[['04_PUZZLES/pz_a/driver.mjs','driver C']],assets:[[art,'same art'],[extra,'new scene']]}});
+ for(const mode of ['full','partial','played','failure']){
+  Storage.names.clear(); windows.length=0; served=A;
+  const current=realm();await current.lifecycle('install');await current.lifecycle('activate');
+  const player={id:'qa',url:url('index.html'),type:'window',visibilityState:'visible'};windows.push(player);
+  await current.fetch('index.html',{navigate:true,resulting:player.id});
+  const old=await caches.open('mindlab6-sw-scope:%2Fapp%2F:g1-gen-'+A.id+'-verified');
+  if(mode==='played'){
+   await current.fetch(art,{client:player.id});await current.fetch('04_PUZZLES/pz_a/driver.mjs',{client:player.id});
+  }else{
+   const prefetch=await current.message({type:'smart-prefetch',ids:['pz_a']},player);
+   assert.equal(prefetch.status,'ok');assert.equal(prefetch.downloaded,2);
+   if(mode==='partial')assert(await old.delete(url(art)));
+  }
+  served=update;calls=[];const arriving=realm();
+  if(mode==='failure'){
+   corrupt.add(extra);await assert.rejects(arriving.lifecycle('install'),/mismatch/);corrupt.clear();
+   networkDown=true;assert.equal(await text(await current.fetch(art,{client:player.id})),'same art');networkDown=false;
+   assert.equal(arriving.state.skip,0);
+   pass('a bad new member prevents activation and leaves the previous download readable');continue;
+  }
+  await arriving.lifecycle('install');
+  const verified=await caches.open('mindlab6-sw-scope:%2Fapp%2F:g1-gen-'+update.id+'-verified');
+  assert.equal(calls.includes('/app/'+extra),mode==='full');
+  const fetched=await arriving.sandbox.readVerified(verified,url(extra));
+  if(mode==='full')assert.equal(await text(fetched),'new scene');else assert(!fetched);
+  pass('new package path migration: '+mode);
+ }
+}
 console.log(`G1 GENERATION UNIT: ${results.length} PASS`);

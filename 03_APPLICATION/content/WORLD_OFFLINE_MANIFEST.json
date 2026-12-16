@@ -193,8 +193,8 @@
         },
         {
           "path": "03_APPLICATION/navigation.js",
-          "bytes": 3201,
-          "sha256": "a631848efcc41ec260506f17d376321e52e8a12b67a1b1c0b06480337c558ce0"
+          "bytes": 3539,
+          "sha256": "fe9b0b6940538f10c4e2ba12558056bc42e2fb19b666615951e3c7ccfd206dd4"
         },
         {
           "path": "03_APPLICATION/presentation.js",
@@ -2802,7 +2802,7 @@
           "sha256": "5ddd5faeaf663aebc6ea57c4afa27163c9145e4fdd20a580cfd5ed048e15b349"
         }
       ],
-      "totalBytes": 32731729
+      "totalBytes": 32732067
     },
     {
       "id": "brain",
@@ -2995,8 +2995,8 @@
         },
         {
           "path": "03_APPLICATION/navigation.js",
-          "bytes": 3201,
-          "sha256": "a631848efcc41ec260506f17d376321e52e8a12b67a1b1c0b06480337c558ce0"
+          "bytes": 3539,
+          "sha256": "fe9b0b6940538f10c4e2ba12558056bc42e2fb19b666615951e3c7ccfd206dd4"
         },
         {
           "path": "03_APPLICATION/presentation.js",
@@ -8005,8 +8005,8 @@
         },
         {
           "path": "NEUROGENESIS/classic-play.js",
-          "bytes": 5900,
-          "sha256": "0f085c6bac67bf6a3d81cb75dcd01c0b50b359eaf21f070956f509d2db5754ff"
+          "bytes": 6105,
+          "sha256": "6be4a6b45c9b4f5208385dfe24348b2b3f200f8aadde554e30271f99bed95736"
         },
         {
           "path": "NEUROGENESIS/classic-summary.html",
@@ -9159,7 +9159,7 @@
           "sha256": "64e9a2fb85ac51c34aebd25628e8e19100813c26a0c284eeb98df34142ea9519"
         }
       ],
-      "totalBytes": 63979758
+      "totalBytes": 63980301
     },
     {
       "id": "athran",
@@ -9352,8 +9352,8 @@
         },
         {
           "path": "03_APPLICATION/navigation.js",
-          "bytes": 3201,
-          "sha256": "a631848efcc41ec260506f17d376321e52e8a12b67a1b1c0b06480337c558ce0"
+          "bytes": 3539,
+          "sha256": "fe9b0b6940538f10c4e2ba12558056bc42e2fb19b666615951e3c7ccfd206dd4"
         },
         {
           "path": "03_APPLICATION/presentation.js",
@@ -12931,7 +12931,7 @@
           "sha256": "b5cc926c5ac3192aaffe82c33d6cf16faa2f5ae68e2ef3741f3ea41066380a6f"
         }
       ],
-      "totalBytes": 105019940
+      "totalBytes": 105020278
     }
   ]
 }

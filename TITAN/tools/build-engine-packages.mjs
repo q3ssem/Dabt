@@ -2,10 +2,20 @@
 // For each puzzle: the full static module graph from its driver (package files + shared runtime
 // + core modules), every code file with SHA-256 and size, and the package's non-code assets.
 // Output: 04_PUZZLES/PACKAGE_MANIFESTS.json. Reads only; never modifies engines or assets.
-import {readFileSync,writeFileSync,readdirSync,statSync,existsSync} from 'node:fs';
+import {readFileSync,writeFileSync,readdirSync,statSync,existsSync,renameSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {posix} from 'node:path';
+import {isDeepStrictEqual} from 'node:util';
 const root=new URL('../../',import.meta.url).pathname;
+const output=root+'04_PUZZLES/PACKAGE_MANIFESTS.json';
+const check=process.argv.includes('--check');
+const previousText=existsSync(output)?readFileSync(output,'utf8'):null;
+const previous=previousText===null?null:JSON.parse(previousText);
+const previousAssets=new Map(previous?.packages?.map(p=>[p.number,p.assets.map(a=>a.path)])??[]);
+const approvedLocalFonts=new Set([
+ '057:tajawal-arabic-400-normal.woff2',
+ '057:tajawal-arabic-700-normal.woff2'
+]);
 const sha=b=>createHash('sha256').update(b).digest('hex');
 const SPEC=[/\b(?:import|export)\s*[{*\w$][^'"`;]*?\bfrom\s*(['"])([^'"]+)\1/g,/(?:^|[;\n}])\s*import\s*(['"])([^'"\n]+)\1/g,/\bimport\(\s*(['"])([^'"]+)\1\s*\)/g];
 function deps(path){const text=readFileSync(root+path,'utf8'),out=[];for(const rx of SPEC)for(const m of text.matchAll(rx)){const s=m[2];if(/^(?:[a-z]+:|\/\/)/i.test(s))throw Error('external import in '+path+': '+s);out.push(posix.normalize(posix.join(posix.dirname(path),s)))}
@@ -19,10 +29,17 @@ function packageAssets(number){
  const dir=`04_PUZZLES/dragonwar1/${number}`,items=walkAssets(dir),virtual=new Map();
  for(const [name,dest] of Object.entries(sharedAssetAliases[number]??{})){
   const local=dir+'/assets/'+name,shared='04_PUZZLES/dragonwar1/shared-assets/'+dest;
-  if(existsSync(root+local))throw Error('duplicate shared asset: '+local);
+  // P57's restored installer has real local font URLs. The shared URLs also stay
+  // pinned for pre-existing package consumers. Nothing else can opt into duplicates.
+  if(existsSync(root+local)&&(!approvedLocalFonts.has(number+':'+name)||!readFileSync(root+local).equals(readFileSync(root+shared))))throw Error('duplicate shared asset: '+local);
   virtual.set(shared,local);items.push(file(shared));
  }
- return items.sort((a,b)=>compareAssetPath(virtual.get(a.path)??a.path,virtual.get(b.path)??b.path));
+ const ordered=items.sort((a,b)=>compareAssetPath(virtual.get(a.path)??a.path,virtual.get(b.path)??b.path));
+ // Stable lock ordering avoids a no-content rebuild looking like a generation update.
+ // Only ordering is carried over: membership, hashes and sizes always come from disk.
+ const fresh=new Map(ordered.map(item=>[item.path,item])),kept=[];
+ for(const path of previousAssets.get(number)??[])if(fresh.has(path)){kept.push(fresh.get(path));fresh.delete(path);}
+ return [...kept,...fresh.values()];
 }
 const ledger=JSON.parse(readFileSync(root+'04_PUZZLES/PUZZLE_REGISTRY.json','utf8'));
 const packages=[];
@@ -33,6 +50,14 @@ for(const p of ledger.puzzles){
  packages.push({id:p.id,number:p.historicalNumber,version:p.runtimeVersion,visibility:p.catalogVisibility,active:ledger.active.includes(p.id),entry,code:order.map(f=>seen.get(f)),assets:packageAssets(p.historicalNumber)});
 }
 const out={schemaVersion:1,kind:'mindlab6-engine-packages',generatedFrom:'04_PUZZLES/PUZZLE_REGISTRY.json',count:packages.length,packages};
-writeFileSync(root+'04_PUZZLES/PACKAGE_MANIFESTS.json',JSON.stringify(out)+'\n');
+const serialized=JSON.stringify(out,null,previousText?.startsWith('{\n  ') ? 2 : undefined)+'\n';
+const unchanged=previous!==null&&isDeepStrictEqual(previous,out);
+if(check){
+ if(!unchanged)throw Error('package manifest out of date');
+}else if(!unchanged){
+ const temp=output+'.new-'+process.pid;
+ writeFileSync(temp,serialized);
+ renameSync(temp,output);
+}
 const shared=new Map();for(const p of packages)for(const c of p.code)if(!c.path.startsWith(`04_PUZZLES/dragonwar1/${p.number}/`))shared.set(c.path,(shared.get(c.path)??0)+1);
 console.log(JSON.stringify({packages:packages.length,active:packages.filter(p=>p.active).length,visible:packages.filter(p=>p.visibility==='normal').length,codeFiles:packages.reduce((a,p)=>a+p.code.length,0),sharedModules:Object.fromEntries(shared)}));

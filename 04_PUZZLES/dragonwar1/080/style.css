@@ -19,3 +19,103 @@ html,body{background:#f5f1e7;color:#382c25}h1{color:#174d49;font-size:24px}butto
 .oceangrid .visited .checkpoint{outline:2px solid #ffeaba;box-shadow:0 1px 5px #143d37}
 .oceangrid .checkpoint{font-weight:800;background-color:#ffebba;border-radius:50%}
 
+
+/* W02 P44 R06. The host supplies the exact BG77 scene; keep all grid
+   coordinates LTR. Both modes use stage 07's unchanged 6 × 5 board. */
+#app {
+ font-family:var(--ml-font-family,Tajawal,sans-serif);
+ color:#124844;
+ padding:14px 12px 16px;
+ gap:4px;
+ height:850px;
+ background:transparent;
+}
+#app header{min-height:82px;padding:0 8px;gap:6px}
+#app h1{font-weight:800;font-size:26px;margin-bottom:4px;color:#104b48}
+#app header p{font-size:16px;font-weight:600;line-height:1.35;text-wrap:balance}
+#app .expert-choices{gap:12px}
+#app .expert-choices button,#app .launch{
+ flex:none;position:relative;width:155px;height:74px;margin:0;border:0;padding:0;
+ background:url(assets/w02-r06/full_banner_1.webp) center/contain no-repeat;
+ color:#113f40;font-size:16px;line-height:1.2;font-weight:800;text-shadow:0 0 3px #fff9d8;
+ box-shadow:none;
+}
+#app .expert-choices button:nth-child(even),#app .launch{
+ background-image:url(assets/w02-r06/full_banner_2.webp)
+}
+#app .expert-choices [aria-pressed=true]{filter:drop-shadow(0 0 4px #cb7e26);opacity:1;text-decoration:underline;text-underline-offset:3px}
+#app .expert-choices [aria-pressed=false]:disabled{opacity:.67}
+#app .play{gap:5px;flex:1;justify-content:space-evenly}
+#app .oceangrid{
+ --pitch:360px;width:var(--pitch);max-width:100%;height:calc(var(--pitch) * 1.1);
+ flex:none;gap:0;overflow:visible;isolation:isolate;border:none;border-radius:0;background:none;
+}
+#app .oceangrid :is(.gate,.current){
+ min-width:0;min-height:0;position:relative;display:grid;place-items:center;
+ padding:0;border-radius:0;border:none;box-shadow:none;background:none;
+}
+#app .oceangrid .gate:focus-visible{outline:3px solid #064845;outline-offset:-3px}
+#app .oceangrid :is(.gate,.current)>img{
+ width:90%;height:92%;inset:4% 5%;z-index:1;object-fit:contain;
+}
+#app .oceangrid .gate span{
+ position:absolute;top:0;right:0;min-width:23px;height:23px;display:grid;place-items:center;
+ font-size:16px;font-weight:800;line-height:1;color:#fff;border-radius:50%;
+ padding:0 2px;background:var(--team)!important;box-shadow:0 1px 3px #17434080;
+}
+#app .oceangrid .checkpoint{
+ left:0;top:0;bottom:auto;right:auto;width:24px;height:24px;line-height:1.1;
+ font-size:16px;font-weight:800;color:#0a353d;text-shadow:0 0 2px #fff,0 0 4px #fff;
+}
+#app .coral-start{
+ position:absolute;bottom:0;left:0;padding:0 1px;width:21px;text-align:center;line-height:1.1;z-index:4;font-size:14px;font-weight:800;
+ color:#0b4948;background:#fff1cddb;border-radius:5px;pointer-events:none;
+}
+#app .coral-arrow{
+ position:absolute;display:block;top:50%;left:50%;margin:-17px 0 0 -12px;
+ background:url(assets/w02-r06/arrow.webp) center/contain no-repeat;
+ width:24px;height:34px;z-index:3;pointer-events:none;transform-origin:center;
+ filter:drop-shadow(0 0 1px #fffbd3) drop-shadow(0 1px 1px #fffbd3);
+}
+#app .gate .coral-arrow{margin:-12px 0 0 -10px;width:20px;height:28px}
+#app .oceangrid .reef-arch{background-image:url(assets/w02-r06/reef_arch.webp)}
+#app .oceangrid .reef-pearl{background-image:url(assets/w02-r06/reef_pearl.webp)}
+#app .oceangrid .reef-plate{background-image:url(assets/w02-r06/reef_plate.webp)}
+#app .oceangrid :is(.whirlpool,.rock){background-size:92% 92%;background-repeat:no-repeat;background-position:center}
+#app .oceangrid :is(.whirlpool,.rock)::after{
+ content:"";pointer-events:none;display:block;position:absolute;bottom:0;right:1px;width:56%;height:58%;
+ background:url(assets/w02-r06/whirl.webp) center/contain no-repeat;
+ filter:drop-shadow(0 1px 2px #ffefca);
+}
+#app .oceangrid .rock::after{background-image:url(assets/w02-r06/rock.webp)}
+#app .flow-trace{z-index:2}
+#app .flow-trace>i{
+ display:block;position:absolute;transform-origin:0 50%;height:14px;margin-top:-7px;
+ background:url(assets/w02-r06/stream.webp) center/100% 100% no-repeat;opacity:.94;
+}
+#app .coral-bubbles{
+ pointer-events:none;position:absolute;width:25px;height:40px;transform:translateX(-50%);
+ background:url(assets/w02-r06/bubbles.webp) center/contain no-repeat;z-index:4;
+}
+#app .launch{width:192px;height:88px;padding-right:24px;font-size:17px}
+#app .launch img{width:46px;height:46px;position:absolute;right:12px;bottom:12px;pointer-events:none}
+#app .small,#app .message{font-size:16px;font-weight:700;line-height:1.25;color:#124844;text-shadow:0 0 2px #fffadd,0 0 3px #fffadd}
+#app .message{min-height:42px}
+#app .message[data-phase=error]{color:#6f2b16}
+#app .tools button{font-size:17px;font-weight:800;color:#174443;min-width:110px;text-shadow:0 0 3px #fff7d9}
+@media(max-height:740px){
+ #app{padding:3px 10px 5px;gap:2px;height:684px}
+ #app header{min-height:66px;padding:0 4px}
+ #app header img{width:52px;height:64px}
+ #app h1{font-size:22px;margin-bottom:0}
+ #app header p{font-size:15px;line-height:1.25}
+ #app .expert-choices button{width:132px;height:61px;font-size:15px}
+ #app .oceangrid{--pitch:310px}
+ #app .oceangrid .checkpoint,#app .oceangrid .gate span{width:19px;min-width:19px;height:19px;font-size:15px}
+ #app .gate .coral-arrow{width:18px;height:25px;margin:-12.5px 0 0 -9px}
+ #app .play{gap:2px}
+ #app .launch{width:167px;height:70px;font-size:15px}
+ #app .launch img{width:38px;height:38px;right:12px;bottom:9px}
+ #app .message{min-height:36px;font-size:15px}
+ #app .small{font-size:15px}
+}

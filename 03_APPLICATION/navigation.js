@@ -20,7 +20,12 @@ export function publicItems(data,section){
 const normalize=s=>String(s??'').normalize('NFKC').replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').toLowerCase().trim();
 export function searchPublic(data,query){
  const q=normalize(query);if(!q)return [];
- return data.sections.flatMap(s=>publicItems(data,s).filter(p=>normalize(p.title).includes(q)).map(p=>({id:p.id,title:p.title,sectionId:s.id,sectionTitle:s.title})));
+ // Keep existing title results first. If none match, the library also offers
+ // section-name search; project through the same public-only visibility gate.
+ const row=(s,p)=>({id:p.id,title:p.title,sectionId:s.id,sectionTitle:s.title});
+ const titles=data.sections.flatMap(s=>publicItems(data,s).filter(p=>normalize(p.title).includes(q)).map(p=>row(s,p)));
+ if(titles.length)return titles;
+ return data.sections.filter(s=>normalize(s.title).includes(q)).flatMap(s=>publicItems(data,s).map(p=>row(s,p)));
 }
 export function validateCatalog(data){
  if(data?.schemaVersion!==2||!Array.isArray(data.puzzles)||!Array.isArray(data.sections)||!Array.isArray(data.campaign)||!Array.isArray(data.sideJourneys))throw Error('catalog schema');

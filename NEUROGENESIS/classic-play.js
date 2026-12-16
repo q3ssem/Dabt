@@ -52,7 +52,12 @@
  const releaseUXE=x=>{if(!x)return;for(const f of [()=>x.stop(),()=>x.endMeasurement(id),()=>x.leave(id),()=>x.release(id)])try{f()}catch{}};
  const beginMeasurement=()=>{if(disposed)return;measuring=true;try{uxe?.beginMeasurement(id)}catch{}};
  const endMeasurement=()=>{measuring=false;try{uxe?.endMeasurement(id)}catch{}};
- import('../03_APPLICATION/experience/experience.mjs').then(m=>m.loadExperience({settings:()=>{try{const x=JSON.parse(localStorage.getItem('mindlab6:settings')||'{}');return {sound:x.sound!==false,effects:x.effects!==false}}catch{return {sound:true,effects:true}}}})).then(x=>{if(disposed){releaseUXE(x);return}uxe=x;if(measuring)uxe?.beginMeasurement(id)}).catch(()=>{});
+ import('../03_APPLICATION/experience/experience.mjs').then(m=>m.loadExperience({settings:()=>{
+  // The classic engine also owns a persisted mute preference. Its neutral
+  // entry/result clips must not bypass that preference via the shared player.
+  const audible=S.st.mute!==true;
+  try{const x=JSON.parse(localStorage.getItem('mindlab6:settings')||'{}');return {sound:audible&&x.sound!==false,effects:x.effects!==false}}catch{return {sound:audible,effects:true}}
+ }})).then(x=>{if(disposed){releaseUXE(x);return}uxe=x;if(measuring)uxe?.beginMeasurement(id)}).catch(()=>{});
  const round=phase=>{if(disposed)return;try{dispatchEvent(new CustomEvent('mindlab:classic-round',{detail:{game:id,phase}}));uxe?.fromClassic(id,phase)}catch{}};
  // Silence during measurement: no entry when a game has no countdown (its stimulus starts at once), and any cue
  // is stopped when the stimulus starts (countdown = 3 × 700 ms; entry ≤ 0.35 s), i.e. when the round's run() begins.

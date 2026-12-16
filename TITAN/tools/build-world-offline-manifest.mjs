@@ -1,9 +1,10 @@
 // R03: enumerate checked-in runtime candidates on the actual checkout, never guess bytes.
 // A separate offline browser certification is required before claiming full world readiness.
 import {execFileSync} from 'node:child_process';
-import {readFileSync,writeFileSync,statSync,existsSync} from 'node:fs';
+import {readFileSync,writeFileSync,statSync,existsSync,renameSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
+import {isDeepStrictEqual} from 'node:util';
 import {shippedFiles} from './shipped-files.mjs';
 const root=fileURLToPath(new URL('../../',import.meta.url));
 const shipped=new Set(shippedFiles(root));
@@ -49,9 +50,12 @@ const worlds=plans.map(p=>{
  return {id:p.id,entry:p.entry,files:members,totalBytes:members.reduce((n,f)=>n+f.bytes,0)};
 });
 const result={schemaVersion:1,kind:'mindlab6-offline-worlds',worlds};
-const output='03_APPLICATION/content/WORLD_OFFLINE_MANIFEST.json',serialized=JSON.stringify(result)+'\n';
-if(process.argv.includes('--check')){if(!existsSync(root+output)||readFileSync(root+output,'utf8')!==serialized)throw Error('world manifest out of date');}
-else writeFileSync(root+output,serialized);
+const output=root+'03_APPLICATION/content/WORLD_OFFLINE_MANIFEST.json';
+const previous=existsSync(output)?readFileSync(output,'utf8'):null;
+const serialized=JSON.stringify(result,null,previous?.startsWith('{\n  ')?2:undefined)+'\n';
+const unchanged=previous!==null&&isDeepStrictEqual(JSON.parse(previous),result);
+if(process.argv.includes('--check')){if(!unchanged)throw Error('world manifest out of date');}
+else if(!unchanged){const temporary=output+'.new-'+process.pid;writeFileSync(temporary,serialized);renameSync(temporary,output);}
 console.log('WORLD_INVENTORY_SUMMARY '+JSON.stringify(worlds.map(w=>({id:w.id,files:w.files.length,bytes:w.totalBytes}))));
 if(process.argv.includes('--emit')){
  const size=6000,parts=Math.ceil(serialized.length/size);

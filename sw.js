@@ -18,7 +18,7 @@
 // Ownership. Which window uses which generation is kept in Cache Storage (not in worker memory), so a
 // suspended app or a terminated worker never loses it. A generation's caches are deleted only when no
 // living window depends on them. Player data (localStorage) is never touched.
-const BUILD_ID='da55eddfc3430bfb4903d3dce90aed4537a3411f41ce10c1bfc047953eded885';
+const BUILD_ID='41d56db0e27da1ea09d7628410fb102cb32e07f6c8f3efaa17ea501070582b36';
 const LAYOUT='g1';
 const SCOPE=new URL(self.registration.scope);
 const CACHE_PREFIX='mindlab6-sw-scope:'+encodeURIComponent(SCOPE.pathname)+':';
@@ -502,6 +502,39 @@ function eligibleMigrationRequest(req,{required,expected,wasVerified,scoped}){
   (!required.has(req.url)||(wasVerified&&expected.has(req.url)))&&
   (scoped||expected.has(req.url));
 }
+// An installed puzzle can gain new file paths (e.g. replacement artwork). Looking up
+// previous URLs alone silently leaves those files online-only after the upgrade.
+// Preserve complete, verified packages of the current generation only: a partial
+// prefetch, a deleted download or another scope must not trigger a fresh install.
+async function carryCompletePackages(id,cache,requests,registry,previous){
+ const pin=await cache.match(PIN);
+ if(!pin)return;
+ const normal=await caches.open(genCache(id)),marker=await normal.match(COMPLETE);
+ if(!marker||await marker.text()!==id)return;
+ const manifest=await normal.match(GEN_PIN);
+ if(!manifest)return;
+ const bytes=await manifest.arrayBuffer();
+ if(hex(await crypto.subtle.digest('SHA-256',bytes))!==id)return;
+ const oldGeneration=JSON.parse(new TextDecoder().decode(bytes));
+ if(!await matches(pin.clone(),oldGeneration.manifests?.packages))return;
+ const old=await pin.json();
+ if(!Array.isArray(old.packages)||old.count!==old.packages.length)return;
+ const keys=new Set(requests.map(r=>r.url)),ready=new Map();
+ for(const p of old.packages){
+  if(!p.active||p.visibility!=='normal'||!p.code?.length||!Array.isArray(p.assets))continue;
+  if([...p.code,...p.assets].every(f=>readyMember(f,keys)))ready.set(p.id,p.number);
+ }
+ for(const p of registry.packages){
+  if(!p.active||p.visibility!=='normal'||!ready.has(p.id)||ready.get(p.id)!==p.number)continue;
+  for(const f of [...p.code,...p.assets]){
+   if(!packagePath(f.path))continue;
+   const url=new URL(f.path,SCOPE).href;
+   // New paths are fetched through fetchExact and written by the same atomic migration
+   // as existing paths; the old generation stays active if even one is unavailable.
+   if(!previous.get(url)?.wasVerified)previous.set(url,{cache,req:{url},wasVerified:true});
+  }
+ }
+}
 async function previousGenerations(){
  const names=await caches.keys(),out=new Set();
  const scoped=names.filter(n=>n!==VERSION&&n!==PRELOAD&&n!==CONTROL&&isScopedGeneration(n));
@@ -542,10 +575,11 @@ async function install(){
   let worldResponse=null,worlds=null;
   if(gen.manifests.worlds){phase='world-index';member=gen.manifests.worlds.path;worldResponse=await fetchExact(WORLD_URL,gen.manifests.worlds);worlds=validateWorldManifest(await worldResponse.clone().json())}
   const expected=generationEntries(gen,registry,worlds);
-  const previous=new Map();
+  const previous=new Map(),currentId=(await readJSON(INTERNAL+'current'))?.id;
   for(const k of await previousGenerations()){
-   const cache=await caches.open(k),wasVerified=k.endsWith('-verified');
-   for(const req of await cache.keys()){
+   const cache=await caches.open(k),wasVerified=k.endsWith('-verified'),requests=await cache.keys();
+   if(currentId&&k===genVerified(currentId))await carryCompletePackages(currentId,cache,requests,registry,previous);
+   for(const req of requests){
     if(!ownURL(req.url)||req.method!=='GET'||req.url.startsWith(INTERNAL))continue;
     const url=canonical(req.url);if(!expected.has(url))continue; // retired or unlisted: never carried
     if(wasVerified||!previous.has(url))previous.set(url,{cache,req,wasVerified});

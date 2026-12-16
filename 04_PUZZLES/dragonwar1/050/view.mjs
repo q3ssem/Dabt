@@ -15,14 +15,14 @@ function setup(){document.querySelector('#guide').textContent='نهى · طاب�
  play.append(b,cnt,pad)}
 
  const prop=(e,k,v)=>{if(e[k]!==v)e[k]=v};const attr=(e,k,v)=>{if(e.getAttribute(k)!==v)e.setAttribute(k,v)};let refs;
- function render(l,s,send){current=s;if(!refs){mount(l,s,send);refs={layer:document.querySelector('.gold-layer'),turn:document.querySelector('.gold-rotation'),cnt:document.querySelector('.counter'),rot:document.querySelector('#rotate')}}prop(refs.layer.style,'transform',`translate(${s[1]*100/l.n}%,${s[0]*100/l.n}%)`);prop(refs.turn.style,'transform',`rotate(${s[2]*90}deg)`);const count=matches(l,s);prop(refs.cnt,'textContent',`النجوم المتطابقة: ${count} من ${l.points.length}`);prop(refs.rot,'disabled',count===l.points.length);
+ function render(l,s,send,allowAlignedPulse=false){current=s;if(!refs){mount(l,s,send);refs={layer:document.querySelector('.gold-layer'),turn:document.querySelector('.gold-rotation'),cnt:document.querySelector('.counter'),rot:document.querySelector('#rotate')}}prop(refs.layer.style,'transform',`translate(${s[1]*100/l.n}%,${s[0]*100/l.n}%)`);prop(refs.turn.style,'transform',`rotate(${s[2]*90}deg)`);const count=matches(l,s);prop(refs.cnt,'textContent',`النجوم المتطابقة: ${count} من ${l.points.length}`);prop(refs.rot,'disabled',count===l.points.length);
  const positions=stars(l,s);
  for(const [index,im] of [...refs.turn.children].entries()){
    const [y,x]=positions[index];
    const aligned=l.target.some(([r,c])=>r===y && c===x);
    const newlyAligned=aligned&&!im.classList.contains('aligned-star');
    im.classList.toggle('aligned-star',aligned);
-   if(newlyAligned&&im.dataset.ready&&allowMotion())im.animate([{filter:'brightness(1.8)',scale:'1.16'},{filter:'brightness(1)',scale:'1'}],{duration:235});im.dataset.ready='1';
+   if(newlyAligned&&im.dataset.ready&&allowMotion()&&allowAlignedPulse)im.animate([{filter:'brightness(1.8)',scale:'1.16'},{filter:'brightness(1)',scale:'1'}],{duration:235});im.dataset.ready='1';
    im.alt=aligned?'نجمة متطابقة':'نجمة ذهبية';
  }
  for(const btn of play.querySelectorAll('[data-step]'))btn.disabled=count===l.points.length;
@@ -53,7 +53,7 @@ function setup(){document.querySelector('#guide').textContent='نهى · طاب�
       choices.parentNode.classList.toggle('measuring',snapshot.started||snapshot.won);
       for(const b of choices.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.challenge===snapshot.mode));
       const active=snapshot.mode==='expert'?{...level,...level.expert}:level;
-      render(active,snapshot.value,command=>send({type:'source',command}),signal);
+      render(active,snapshot.value,command=>send({type:'source',command}),action.type==='source'&&!error);
       const v=snapshot.value;if(previous&&action.type==='source'&&!error&&allowMotion()){
         const dx=(previous[1]-v[1])*100/active.n,dy=(previous[0]-v[0])*100/active.n;
         if((dx||dy)&&typeof refs.layer.animate==='function')refs.layer.animate([{translate:`${dx}% ${dy}%`},{translate:'0% 0%'}],{duration:190,easing:'cubic-bezier(.25,.65,.3,1)'});

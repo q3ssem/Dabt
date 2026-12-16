@@ -11,7 +11,79 @@ export function coralTravel(path,cols,rows){
 }
 
 export function createView({window,document,scope,send,assetBase}) {
-const arrows=['↑','→','↓','←'];const ar=['١','٢','٣','٤','٥'];function mount(l,s,host,act,button){let grid=document.createElement('div');grid.className='oceangrid';grid.dir='ltr';let last=s.last?.path||[];for(let r=0;r<l.rows;r++)for(let c=0;c<l.cols;c++){let key=`${r},${c}`,g=l.gates[key],haz=l.hazards[key],goal=key===l.goal.join(','),start=key===l.start.join(','),b;if(g){b=button('',()=>act({type:'rotate',g:g[0]}),`gate-${g[0]}-${r}-${c}`);b.className='gate';let img=document.createElement('img');img.src=assetBase+'assets/g5/coral_gate_closed.webp';img.alt='';b.append(img);let label=document.createElement('span');label.textContent=`${ar[g[0]]} ${arrows[(s.groups[g[0]]+g[1])%4]}`;b.append(label);b.setAttribute('aria-label',`بوابة ${ar[g[0]]} ${arrows[(s.groups[g[0]]+g[1])%4]}`)}else{b=document.createElement('div');b.className='current';if(haz||goal){let img=document.createElement('img');img.src=assetBase+'assets/'+(haz||'g5/pearl_shell_goal.webp');img.alt=haz?'عائق':'الصدفة';b.append(img)}else b.textContent=arrows[l.fixed[key]]||''}if(last.some(p=>p.join(',')===key))b.classList.add('visited');let ck=l.checkpoints.findIndex(p=>p.join(',')===key);if(ck>=0){let mark=document.createElement('small');mark.className='checkpoint';mark.textContent=ar[ck];mark.setAttribute('aria-label','محطة '+ar[ck]);b.append(mark)}b.dataset.cell=key;grid.append(b)}if(last.length>1){let svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 50 60');svg.setAttribute('class','flow-trace');let line=document.createElementNS(svg.namespaceURI,'polyline');line.setAttribute('points',last.map(([r,c])=>[(c+.5)*10,(r+.5)*10].join(',')).join(' '));svg.append(line);grid.append(svg)}host.append(grid);let launch=button('',()=>act({type:'launch'}),'launch');launch.className='launch';launch.innerHTML=`<img src="${assetBase}assets/g5/jellyfish_launcher.webp" alt=""> <span>أطلق القنديل</span>`;host.append(launch);let p=document.createElement('div');p.className='small';p.textContent=`المحاولات المتبقية: ${(l.maxAttempts??3)-s.attempts} • المحطات: ١ ← ٢ ← ٣`;host.append(p)}
+// W02 P44 R06, coral-07: this is the existing board in both modes.
+// Preserve direct gate taps and the separate production gate states.
+const directions=['أعلى','يمين','أسفل','يسار'];
+const ar=['١','٢','٣','٤','٥'];
+function arrow(turn) {
+ const icon=document.createElement('i');
+ icon.className='coral-arrow';
+ icon.setAttribute('aria-hidden','true');
+ icon.style.transform='rotate('+(turn*90)+'deg)';
+ return icon;
+}
+function mount(l,host,act,button) {
+ const grid=document.createElement('div');
+ grid.className='oceangrid';grid.dir='ltr';
+ const terrain=['arch','pearl','plate']; // Stage 7, world 2
+ for(let r=0;r<l.rows;r++)for(let c=0;c<l.cols;c++){
+  const key=r+','+c,g=l.gates[key],haz=l.hazards[key],goal=key===l.goal.join(',');
+  const b=g?button('',()=>act({type:'rotate',g:g[0]}),'gate-'+g[0]+'-'+r+'-'+c):document.createElement('div');
+  b.className=g?'gate':'current';
+  if(g){
+   const img=document.createElement('img');
+   img.className='coral-gate';img.alt='';img.draggable=false;
+   const label=document.createElement('span');
+   label.textContent=ar[g[0]];
+   b.style.setProperty('--team',['#336253','#923b29','#633f82','#965813','#174e79'][g[0]]);
+   b.append(img,arrow((l.initial[g[0]]+g[1])%4),label);
+  }else if(haz){
+   b.classList.add('reef-'+terrain[(r+c)%terrain.length],haz==='whirlpool.png'?'whirlpool':'rock');
+   b.setAttribute('role','img');
+   b.setAttribute('aria-label',haz==='whirlpool.png'?'دوّامة':'صخرة');
+  }else if(goal){
+   const img=document.createElement('img');
+   img.src=assetBase+'assets/g5/pearl_shell_goal.webp';img.alt='الصدفة';b.append(img);
+  }else if(Number.isInteger(l.fixed[key])){
+   b.setAttribute('role','img');b.setAttribute('aria-label','تيار إلى '+directions[l.fixed[key]]);
+   b.append(arrow(l.fixed[key]));
+  }
+  const ck=l.checkpoints.findIndex(p=>p.join(',')===key);
+  if(ck>=0){
+   const mark=document.createElement('small');
+   mark.className='checkpoint';mark.textContent=ar[ck];mark.setAttribute('aria-label','محطة '+ar[ck]);
+   if(!g)b.setAttribute('aria-label',b.getAttribute('aria-label')+'، محطة '+ar[ck]);
+   b.append(mark);
+  }
+  if(key===l.start.join(',')){
+   const start=document.createElement('small');
+   start.className='coral-start';start.textContent='بدء';b.append(start);
+  }
+  b.dataset.cell=key;grid.append(b);
+ }
+ host.append(grid);
+ const launch=button('',()=>act({type:'launch'}),'launch');
+ launch.className='launch';
+ launch.innerHTML='<img src="'+assetBase+'assets/g5/jellyfish_launcher.webp" alt=""> <span>أطلق القنديل</span>';
+ host.append(launch);
+ const p=document.createElement('div');p.className='small';host.append(p);
+}
+// The image segments connect only the cell centers in the committed engine trace.
+// Original grid pitch in the workshop is 72 by 66. Both axes scale together.
+function drawCurrent(trail,path,l){
+ const parts=document.createDocumentFragment();
+ for(let i=1;i<path.length;i++){
+  const [r,c]=path[i-1],[r1,c1]=path[i];
+  const dx=(c1-c)*72,dy=(r1-r)*66;
+  const part=document.createElement('i');
+  part.style.left=((c+.5)*100/l.cols)+'%';
+  part.style.top=((r+.5)*100/l.rows)+'%';
+  part.style.width=(Math.hypot(dx,dy)*100/(l.cols*72))+'%';
+  part.style.transform='rotate('+Math.atan2(dy,dx)+'rad)';
+  parts.append(part);
+ }
+ trail.replaceChildren(parts);
+}
   const model=window.Engine;
   const root=document.getElementById('app');
   function button(text,handler,id){
@@ -26,7 +98,8 @@ const arrows=['↑','→','↓','←'];const ar=['١','٢','٣','٤','٥'];funct
   let refs,travelEffect=null,priorAttempts=0;
   const doc=root.ownerDocument,win=doc.defaultView;
   const arrivals=[];
-  const stopTravel=()=>{for(const a of arrivals.splice(0))a.cancel();travelEffect?.cancel();travelEffect=null;if(refs)refs.traveller.hidden=true};
+  const turnEffects=[];
+  const stopTravel=()=>{for(const a of turnEffects.splice(0))a.cancel();for(const a of arrivals.splice(0))a.cancel();travelEffect?.cancel();travelEffect=null;if(refs)refs.traveller.hidden=refs.bubbles.hidden=true};
   const allowMotion=()=>!doc.hidden&&!win.matchMedia('(prefers-reduced-motion: reduce)').matches&&doc.documentElement.dataset.motion!=='reduce';
   scope.listen(doc,'visibilitychange',()=>{if(doc.hidden)stopTravel()});
   return {
@@ -38,20 +111,44 @@ const arrows=['↑','→','↓','←'];const ar=['١','٢','٣','٤','٥'];funct
       const note=error||(hint?model.hint(raw):'');
       const pose=won?'success':hint?'thinking':state.kind==='error'?'concerned':'welcome';
       if(!refs){const header=document.createElement('header'),portrait=document.createElement('img'),text=document.createElement('div'),title=document.createElement('h1'),instruction=document.createElement('p');portrait.alt='';title.textContent=level.title;instruction.textContent=level.instruction;text.append(title,instruction);header.append(text,portrait);
-      const board=document.createElement('article');board.className='play';mount(active,{...state,last:null},board,send,button);
+      const board=document.createElement('article');board.className='play';mount(active,board,send,button);
       const status=document.createElement('div');status.className='message';status.setAttribute('role','status');const tools=document.createElement('div');tools.className='tools';for(const [type,label] of [['hint','تلميح'],['reset','إعادة']])tools.append(button(label,()=>send({type}),type));const footer=document.createElement('footer');footer.append(status,tools);const choices=document.createElement('div');choices.className='expert-choices';choices.setAttribute('role','group');choices.setAttribute('aria-label','اختر التحدي قبل اللعب');for(const [id,label] of [['classic','التحدي الأصلي'],['expert','المحترفون']]){const b=button(label,()=>send({type:'challenge',mode:id}));b.dataset.challenge=id;choices.append(b)}root.replaceChildren(header,choices,board,footer);
-      const grid=board.querySelector('.oceangrid'),ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg'),line=document.createElementNS(ns,'polyline');svg.setAttribute('viewBox','0 0 50 60');svg.setAttribute('class','flow-trace');svg.append(line);grid.append(svg);const traveller=document.createElement('img');traveller.className='coral-traveller';traveller.src=assetBase+'assets/g5/jellyfish_launcher.webp';traveller.alt='';traveller.draggable=false;traveller.hidden=true;traveller.setAttribute('aria-hidden','true');grid.append(traveller);
- refs={portrait,board,status,choices,traveller,cells:[...grid.querySelectorAll('[data-cell]')],svg,line,small:board.querySelector('.small'),launch:board.querySelector('#launch')};}
-      refs.choices.hidden=state.started||won;for(const b of refs.choices.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.challenge===state.mode));
-      const last=state.last?.path||[],visited=new Set(last.map(p=>p.join(',')));refs.cells.forEach(b=>{const key=b.dataset.cell,g=level.gates[key];b.classList.toggle('visited',visited.has(key));if(g){
- const wheel=b.querySelector('img');
- b.style.setProperty('--team',['#336253','#923b29','#633f82','#965813','#174e79'][g[0]]);
- if(action.type==='rotate'&&action.g===g[0]&&allowMotion()){
-  for(const fx of wheel.getAnimations())fx.cancel();
-  wheel.animate([{rotate:'-90deg',scale:.84},{rotate:'0deg',scale:1}],{duration:260,easing:'ease-out'});
- }
- const text=ar[g[0]]+' '+arrows[(state.groups[g[0]]+g[1])%4];prop(b.querySelector('span'),'textContent',text);attr(b,'aria-label','بوابة '+text+(b.querySelector('.checkpoint')?'، محطة '+b.querySelector('.checkpoint').textContent:''));attr(b.querySelector('img'),'src',assetBase+'assets/g5/'+(visited.has(key)?'coral_gate_open':'coral_gate_closed')+'.webp')}});attr(refs.line,'points',last.map(([r,c])=>[(c+.5)*10,(r+.5)*10].join(',')).join(' '));prop(refs.svg.style,'display',last.length>1?'':'none');
-      if(action.type==='launch'&&state.attempts>priorAttempts&&last.length>1&&allowMotion()&&typeof refs.traveller.animate==='function'){const motion=coralTravel(last,active.cols,active.rows);refs.traveller.hidden=false;
+      const grid=board.querySelector('.oceangrid');
+      const trail=document.createElement('div');
+      trail.className='flow-trace';
+      trail.setAttribute('aria-hidden','true');
+      const traveller=document.createElement('img');
+      traveller.className='coral-traveller';
+      traveller.src=assetBase+'assets/g5/jellyfish_launcher.webp';
+      traveller.alt='';traveller.draggable=false;traveller.hidden=true;
+      const bubbles=document.createElement('div');
+      bubbles.className='coral-bubbles'; bubbles.hidden=true;
+      bubbles.setAttribute('aria-hidden','true');
+      grid.append(trail,bubbles,traveller);
+      refs={portrait,board,status,choices,traveller,bubbles,cells:[...grid.querySelectorAll('[data-cell]')],trail,small:board.querySelector('.small'),launch:board.querySelector('#launch')};}
+      for(const b of refs.choices.querySelectorAll('button')){
+        prop(b,'disabled',state.started||won);
+        attr(b,'aria-pressed',String(b.dataset.challenge===state.mode));
+      }
+      const last=state.last?.path||[],visited=new Set(last.map(p=>p.join(',')));
+      refs.cells.forEach(b=>{
+        const key=b.dataset.cell,g=level.gates[key];
+        b.classList.toggle('visited',visited.has(key));
+        if(!g)return;
+        const angle=(state.groups[g[0]]+g[1])%4,icon=b.querySelector('.coral-arrow');
+        const target='rotate('+angle*90+'deg)';
+        const moved=icon.style.transform!==target;
+        prop(icon.style,'transform',target);
+        if(moved&&action.type==='rotate'&&action.g===g[0]&&allowMotion()&&typeof icon.animate==='function'){
+          turnEffects.push(icon.animate([{transform:'rotate('+(angle*90-90)+'deg)'},{transform:target}],{duration:125,easing:'ease-out'}));
+        }
+        const checkpoint=b.querySelector('.checkpoint');
+        attr(b,'aria-label','بوابة '+ar[g[0]]+'، اتجاه '+directions[angle]+(checkpoint?'، محطة '+checkpoint.textContent:'')+(key===level.start.join(',')?'، بدء':''));
+        attr(b.querySelector('.coral-gate'),'src',assetBase+'assets/g5/'+(visited.has(key)?'coral_gate_open':'coral_gate_closed')+'.webp');
+      });
+      drawCurrent(refs.trail,last,active);
+      if(action.type==='launch'&&state.attempts>priorAttempts&&last.length>1&&allowMotion()&&typeof refs.traveller.animate==='function'){const motion=coralTravel(last,active.cols,active.rows);refs.traveller.hidden=refs.bubbles.hidden=false;
+        arrivals.push(refs.bubbles.animate(motion.frames.map(({left,top,offset})=>({left,top,offset})),{duration:motion.duration,easing:'linear'}));
         for(const cell of refs.cells){
           const badge=cell.querySelector('.checkpoint');
           if(!badge)continue;

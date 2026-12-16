@@ -5,3 +5,8 @@ html,body{height:100%;background:#f5f1e7}body{min-height:0}main{width:430px;max-
 
 .lock-invite{font-size:13px;display:flex;align-items:center;justify-content:center;color:#6c5d3d;text-align:center}.digit.current{background:#fff4c033}
 [data-test="mute"] { display: none !important; }
+
+/* Match the actual shell touch floor so the final key row cannot fall
+   behind the feedback panel when the 430 px logical stage is zoomed. */
+main{--key-size:var(--runtime-touch,44px);grid-template-rows:auto var(--key-size) minmax(0,1fr) calc(4 * var(--key-size) + 12px) 50px}
+.pad button{height:var(--key-size)}
