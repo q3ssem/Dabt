@@ -3480,6 +3480,11 @@
       "bytes": 30178
      },
      {
+      "path": "04_PUZZLES/dragonwar1/027/assets/w02-r09/plaque_trim.webp",
+      "sha256": "8d7d9d6364331d83550c4f483b7d99023b0f41959bd903242d33331f0e197be0",
+      "bytes": 206344
+     },
+     {
       "path": "04_PUZZLES/dragonwar1/027/assets/ward_full.webp",
       "sha256": "10c699c747bfd078141c9460a2852a240822ea92aac5af73d6a3dcb4a1bc7ab4",
       "bytes": 1346306
