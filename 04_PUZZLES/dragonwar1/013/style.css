@@ -75,3 +75,5 @@ header p { font-size: 14px; }
 @media(max-height:750px){#game .ship img{width:30px;height:35px}#game .ledger-row {min-height:46px}#game .ledger-row button.ml-choice-chip{height:44px}#game .p37-sheet{padding:40px 17% 45px;min-height:188px}}
 
 @media(max-height:750px){#game .toolbar button:not(.primary){color:#203c36!important;text-shadow:0 0 2px #fffae8,0 0 3px #fffae8,0 0 4px #fffae8,0 0 6px #fffae8,0 0 8px #fffae8,0 0 10px #fffae8!important}}
+
+@media(max-width:390px){#game .p37-all summary{min-height:51px}}
