@@ -31,3 +31,45 @@ header p { font-size: 14px; }
 
 /* Owner visual corrections V13 */
 .ledger{padding-inline:22px 13px}.ledger-title{padding-right:8px}.ledger-title .small{white-space:nowrap}.ship{padding-right:5px}.ledger-title img{flex-shrink:0}
+
+
+@media(max-height:790px){
+ main#game{padding-top:5px!important;gap:3px!important;padding-bottom:16px!important}
+ #game .eyebrow{display:none}
+ #game > header{min-height:64px}
+ #game > header img{width:64px;height:64px}
+ #game > header h1{margin-bottom:3px;font-size:23px}
+ #game .p37-all{margin-top:-16px!important}
+ #game .feedback{min-height:24px!important}
+}
+ /* W02 · P37 artwork on both the original native select and the actual production picker. */
+#game .ledger {background:none!important;padding:0 6px!important}
+#game .ledger-title{display:none}
+#game .ledger-head,#game .ledger-row{grid-template-columns: minmax(90px,1fr) repeat(2,minmax(0,1.16fr));gap:5px;text-align:center}
+#game .ledger-row{border:0;min-height:50px;padding:1px 0}
+#game .ledger-row[data-active=true],#game .ledger-row:focus-within{box-shadow:none;background:transparent}
+#game .ship{display:flex;flex-direction:row;align-items:center;padding:0;gap:3px;text-align:start;font-size:13px}
+#game .ship img{width:36px;height:40px;object-fit:contain;flex-shrink:0}
+#game .ship span{display:block;font-size:12px}
+#game .ledger-row select,#game .ledger-row button.ml-choice-chip{
+ color:#243a32!important;font:700 14px/1.23 Tajawal,Arial,sans-serif!important;min-width:0;width:100%;height:48px;border:0!important;border-radius:0!important;
+ padding:2px 8px!important;box-shadow:none!important;text-align:center;background:transparent url(assets/w02-p37/L03_record.webp) center/100% 220% no-repeat!important;
+ appearance:none;-webkit-appearance:none}
+#game .ledger-row button.ml-choice-chip svg{display:none}
+#game .ledger-row select[data-filled=true], #game .ledger-row select[data-filled=true]+button.ml-choice-chip{
+ background-image:url(assets/w02-p37/L04_selected.webp)!important;background-size:100% 143%!important;color:#fff9db!important;
+ text-shadow:0 1px 2px #163c3b;font-size:13px!important;padding:2px 8px 2px 20px!important}
+#game .clues{padding:0!important;background:transparent!important;flex:none;min-height:0;overflow:visible}
+#game .p37-sheet{background:transparent url(assets/w02-p37/L02_clues.webp) center/100% 100% no-repeat;box-sizing:border-box;padding:43px 18% 44px;display:flex;flex-direction:column;justify-content:center;flex:none;min-height:198px}
+#game .clues h2{display:block;margin:0;text-align:center;color:#4b3020;font:700 13px/1.34 Tajawal,Arial,sans-serif}
+#game .p37-current{min-height:44px;margin:0;text-align:center;font:700 14px/1.32 Tajawal,Arial,sans-serif;color:#362319;display:flex;align-items:center;justify-content:center}
+#game .p37-nav{display:flex;justify-content:space-between;align-items:center;gap:2px;margin:0;padding:0;flex:none}
+#game .p37-nav button{color:#3b5143!important;background:transparent!important;border:0!important;box-shadow:none;padding:0!important;text-decoration:underline;text-underline-offset:3px;min-width:50px;min-height:44px;font:700 13px Tajawal,Arial,sans-serif}
+#game .p37-nav button[aria-disabled=true]{opacity:.55}
+#game .p37-nav output{white-space:nowrap;color:#382620;font:700 13px Tajawal,Arial,sans-serif}
+#game .p37-all{margin:-9px auto 0;width:100%;font-size:13px}
+#game .p37-all summary{cursor:pointer;color:#183c35;min-height:44px;text-align:center;display:list-item;padding-block:12px}
+#game .p37-all .clue-list{max-height:12rem}
+#game .p37-nav button:focus-visible,#game .p37-all summary:focus-visible,#game .ledger-row :is(select,button):focus-visible{outline:2px solid #293c52;outline-offset:1px}
+#game .feedback{background:transparent;border:0;padding:0;text-align:center;font-size:13px;min-height:28px}
+@media(max-height:750px){#game .ship img{width:30px;height:35px}#game .ledger-row {min-height:46px}#game .ledger-row button.ml-choice-chip{height:44px}#game .p37-sheet{padding:40px 17% 45px;min-height:188px}}
