@@ -31,7 +31,7 @@ html,body{background:#f5f1e7;color:#382c25}h1{color:#174d49;font-size:24px}butto
 #app header{position:relative}#app header .royal-icon{width:38px;height:38px;object-fit:contain;margin-inline-start:4px}
 #app .navigation-scene{display:flex;flex-direction:column;align-items:center;gap:2px;position:relative}
 #app .mapgrid{grid-template:repeat(7,44px)/repeat(4,44px);gap:0;width:176px;height:308px;background:none;box-shadow:none;padding:0}
-#app .mapgrid:before{content:'';position:absolute;z-index:0;inset:-10px -67px -19px;background:url('assets/w02-royal/chart.webp') center/100% 100% no-repeat;pointer-events:none}
+
 #app .mapgrid > button{position:relative;z-index:2;min-width:44px;min-height:44px;box-shadow:none}
 #app .water{background:none}
 #app .mapgrid .land{background:#fff2cf36;border:1px solid #97734d88;border-radius:4px;color:#73562c}
@@ -66,7 +66,7 @@ html,body{background:#f5f1e7;color:#382c25}h1{color:#174d49;font-size:24px}butto
 #app .compass:before{top:-14px}
 @media(max-height:740px){
 #app .navigation-scene{display:grid;grid-template-columns:176px 174px;justify-content:center;gap:0}
-#app .mapgrid:before{inset:-7px -5px -9px}
+
 #app .compass{width:174px;margin:0}
 #app header{min-height:55px}#app .play{justify-content:start}#app .compass:before{top:-20px}
 }
@@ -95,7 +95,33 @@ html,body{background:#f5f1e7;color:#382c25}h1{color:#174d49;font-size:24px}butto
  #app{height:auto;min-height:0;max-height:none;overflow:visible;padding-inline:6px}
  #app .play{justify-content:flex-start;flex:none}
  #app .navigation-scene{display:grid;grid-template-columns:calc(var(--map-cell) * 4) 208px;justify-content:center;gap:2px}
- #app .mapgrid:before{inset:-7px -5px -9px}
+ 
  #app .compass{margin:0}
  #app footer{margin-top:0}
 }
+
+
+/* Owner P42 layout: native-sized chart above the physical compass on every
+   viewport. The logical grid is a separate overlay; never stretch the art
+   to the four-by-seven grid and never shrink the targets to fit height. */
+#app{
+ --map-cell:max(48px,var(--runtime-touch,44px));
+ height:auto;min-height:0;max-height:none;overflow:visible;
+ padding:8px 10px 16px;align-items:stretch;
+}
+#app .play{justify-content:flex-start;flex:none;gap:6px}
+#app .navigation-scene{
+ display:grid;grid-template-columns:minmax(0,404px);grid-template-rows:auto auto;
+ justify-content:center;justify-items:center;align-items:center;gap:0;width:100%;
+}
+#app .navigation-scene::before{
+ content:'';grid-area:1/1;width:100%;aspect-ratio:1225/1238;
+ align-self:center;pointer-events:none;
+ background:url('assets/w02-royal/chart.webp') center/contain no-repeat;
+}
+
+#app .navigation-scene .mapgrid{grid-area:1/1;margin:0;z-index:1}
+#app .compass{grid-area:2/1;margin:16px 0 17px;width:208px;height:208px}
+#app .compass:before{width:100%;max-width:none;left:0;top:-15px}
+#app .compass .bearing-readout{bottom:-19px}
+#app footer{margin-top:0}
