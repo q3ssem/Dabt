@@ -7,3 +7,10 @@
 
 /* R03.9: optional difficulty before play, never a mid-round stage switch. */
 .expert-choices{display:flex;gap:6px;width:100%;justify-content:center;flex-shrink:0}.expert-choices[hidden]{display:none!important}.expert-choices button{flex:1;min-height:44px;padding:3px 6px}.expert-choices button[aria-pressed=true]{background:#174d49;color:#fff;border-color:#174d49}
+
+/* W01 P15 R01/R02: parchment logic grid and unframed shape tray. */
+#board button:not(.fixed):not(.chosen):not(.target):not(.conflict):has(img){background:#fff9eb38}
+#board button:not(.fixed):not(.chosen):not(.target):not(.conflict):has(img):is(:nth-child(6n+4),:nth-child(6n+5),:nth-child(6n+6)):is(:nth-child(-n+12),:nth-child(n+25)),
+#board button:not(.fixed):not(.chosen):not(.target):not(.conflict):has(img):is(:nth-child(6n+1),:nth-child(6n+2),:nth-child(6n+3)):nth-child(n+13):nth-child(-n+24){background:#e9dec640}
+#board button.fixed{background:#c4ac802e}
+.tray button[data-symbol]:not(.chosen){background:transparent;border-color:transparent;box-shadow:none}
