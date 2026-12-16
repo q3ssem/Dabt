@@ -14311,6 +14311,11 @@
       "bytes": 102176
      },
      {
+      "path": "04_PUZZLES/dragonwar1/014/assets/runtime-city.webp",
+      "sha256": "ce4e0cb1762fdaf2c5191c4fa127efedc47fe8febb2f5b6274f7a950020c6399",
+      "bytes": 297552
+     },
+     {
       "path": "04_PUZZLES/dragonwar1/014/assets/runtime-dew-moss.webp",
       "sha256": "1e8ac75d0a1fd3b308a3a28e30812847e18791e929eba9d902c9fe58f87554a0",
       "bytes": 22358
@@ -14336,6 +14341,11 @@
       "bytes": 18730
      },
      {
+      "path": "04_PUZZLES/dragonwar1/014/assets/runtime-nuha.webp",
+      "sha256": "158de0ceb86dfa21e23e46127a338117808b5f0c3f83dc88af1b8f0717ba1e0b",
+      "bytes": 17336
+     },
+     {
       "path": "04_PUZZLES/dragonwar1/014/assets/runtime-root-lanterns.webp",
       "sha256": "3e43aff4dcac3fae1a6dfedbf8bf6964feffc54308031e773c1ef642ed14e7e5",
       "bytes": 16826
@@ -14349,6 +14359,16 @@
       "path": "04_PUZZLES/dragonwar1/014/assets/runtime-stone-beetle.webp",
       "sha256": "fa8c77624108f6fe84833a9bec84bbc3e7aac41c5144dcdbc5211f61a0ef01c2",
       "bytes": 14482
+     },
+     {
+      "path": "04_PUZZLES/dragonwar1/014/assets/sacred-material.webp",
+      "sha256": "a81b2517beefe86a0e4fb503aad63c3c3b5fc9827da94a6c0b95c1115daae6b1",
+      "bytes": 6834
+     },
+     {
+      "path": "04_PUZZLES/dragonwar1/014/assets/sacred-title.webp",
+      "sha256": "cae1f90063c267bf91369ddfbdac32f837bf4a20a2c9e27677fa6ec7e70149ba",
+      "bytes": 106924
      },
      {
       "path": "04_PUZZLES/dragonwar1/014/assets/stone-beetle.png",
