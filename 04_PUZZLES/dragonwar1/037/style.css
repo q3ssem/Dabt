@@ -9,3 +9,9 @@ header nav button{font-size:14px;font-weight:700}
 header h1{display:flex;align-items:center;gap:7px}
 h1::before{content:'';width:42px;height:45px;background:url('assets/w03-r26/dragon.webp') center/contain no-repeat;display:inline-block;flex:0 0 42px}
 .runes button:last-child{background-image:url('assets/w03-r26/cap.webp');background-position:center 1px;background-size:48px 48px;background-repeat:no-repeat}
+
+/* W03 R26 P60: independent reading area; preserve original public rule text. */
+.p60-rules[open]{position:relative;z-index:2;padding:4px 12px;background:#faf0d9;box-shadow:0 6px 18px #52300f30;border:1px solid #b89b63}
+.p60-rules summary{font-weight:700;color:#20554d;text-decoration:underline;text-underline-offset:3px}
+.p60-rules[open] p{font-size:16px;line-height:1.5;color:#432d20;padding:4px 0 10px}
+.choices button img{width:22px;height:22px;vertical-align:middle;margin-inline-start:4px;object-fit:contain}
