@@ -34,3 +34,11 @@ html[data-text-size=large] .cr-shell[data-cr-view=library]:not(.playing-puzzle) 
 .cr-puzzle-grid .cr-puzzle-card .cr-row-copy{text-align:center;align-items:center}
 .cr-puzzle-grid .cr-puzzle-card .cr-puzzle-title{font-weight:700;line-height:1.22;min-height:2.44em;display:grid;align-items:center;color:#073c3e}
 html[data-contrast=high] .cr-shell:not(.playing-puzzle) .cr-puzzle-grid .cr-puzzle-card{background:#fff;border-color:#333}
+
+/* W02 R18C P37: reveal the original scene and its side borders. */
+html:not([data-contrast=high]) .playing-puzzle #screen[data-cr-page=puzzle][data-uxe=pz_aarch]{background-image:var(--uxe-scene)!important;background-size:100% 100%!important}
+html:not([data-contrast=high]) #screen[data-cr-page=puzzle][data-uxe=pz_aarch] .puzzle-runtime{background:transparent!important;text-shadow:0 0 3px #fff9ee,0 0 9px #fff9eee6}
+@media(max-height:750px){
+html:not([data-contrast=high]) #screen[data-cr-page=puzzle][data-uxe=pz_aarch] .puzzle-runtime{ text-shadow:0 0 2px #fff9ee,0 0 3px #fff9ee,0 0 4px #fff9ee,0 0 7px #fff9ee }
+}
+@media(prefers-reduced-transparency:reduce){html:not([data-contrast=high]) #screen[data-cr-page=puzzle][data-uxe=pz_aarch] .puzzle-runtime{background:#faf7f0!important;text-shadow:none}}

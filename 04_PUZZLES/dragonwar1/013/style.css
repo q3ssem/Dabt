@@ -73,3 +73,5 @@ header p { font-size: 14px; }
 #game .p37-nav button:focus-visible,#game .p37-all summary:focus-visible,#game .ledger-row :is(select,button):focus-visible{outline:2px solid #293c52;outline-offset:1px}
 #game .feedback{background:transparent;border:0;padding:0;text-align:center;font-size:13px;min-height:28px}
 @media(max-height:750px){#game .ship img{width:30px;height:35px}#game .ledger-row {min-height:46px}#game .ledger-row button.ml-choice-chip{height:44px}#game .p37-sheet{padding:40px 17% 45px;min-height:188px}}
+
+@media(max-height:750px){#game .toolbar button:not(.primary){color:#203c36!important;text-shadow:0 0 2px #fffae8,0 0 3px #fffae8,0 0 4px #fffae8,0 0 6px #fffae8,0 0 8px #fffae8,0 0 10px #fffae8!important}}
