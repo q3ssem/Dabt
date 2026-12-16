@@ -9,4 +9,4 @@ const model=factoryModel({createEngine(){
     dispatch:action=>{if(action.type==='check')return {ok:true};const result=engine.dispatch(action);return {...result,error:result.ok?undefined:result.message};}};
 }});
 
-export const createDriver=options=>createLegacyDriver(options,{E:model,createView,number:'052',base:new URL('./',import.meta.url)});
+export const createDriver=options=>createLegacyDriver(options,{E:model,createView,offlineAssets:['assets/optimized-wooden_crate_closed.webp'],number:'052',base:new URL('./',import.meta.url)});

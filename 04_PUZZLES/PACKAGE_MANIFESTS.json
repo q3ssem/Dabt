@@ -8861,8 +8861,8 @@
         },
         {
           "path": "04_PUZZLES/dragonwar1/052/view.mjs",
-          "sha256": "0d3afa3a92fbe188956722f68f73fa2206e8c4e68584b1992c2d52a9a54b7894",
-          "bytes": 5960
+          "sha256": "39c779935e76e7e02a8bbcd0ae51283cf6b3d23ed5a174f21a1b76aaba84a271",
+          "bytes": 7677
         },
         {
           "path": "04_PUZZLES/dragonwar1/factory-model.mjs",
@@ -8871,8 +8871,8 @@
         },
         {
           "path": "04_PUZZLES/dragonwar1/052/driver.mjs",
-          "sha256": "836a63016381f3c3eed5630b97eda15cc058ae71771acc6402390e1f27208b7a",
-          "bytes": 683
+          "sha256": "591bf59d8a0314fb3865ddf87032c5b947cb8738865513081c47626a7d3a86b5",
+          "bytes": 743
         }
       ],
       "assets": [
@@ -8922,6 +8922,21 @@
           "bytes": 37484
         },
         {
+          "path": "04_PUZZLES/dragonwar1/052/assets/fruit-0.webp",
+          "sha256": "7e57aa5ef13d01386dcd649cd3fabc3dcea017793efe50b10729195c1769e143",
+          "bytes": 44238
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/052/assets/fruit-1.webp",
+          "sha256": "09f8ce2408dae0e47ade4dac1514df6adad00cc2734cde568f6b02a1c69a2d31",
+          "bytes": 45034
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/052/assets/fruit-2.webp",
+          "sha256": "f1d08e26e67a6e8f11bdee615287140b72df556778263774523d2d909cfcbf05",
+          "bytes": 35152
+        },
+        {
           "path": "04_PUZZLES/dragonwar1/052/assets/fruit-atlas-astra2.png",
           "sha256": "807402f75444eb7431f7e459c9cf88d77e06364cca5af86d9c5d9cd05459f836",
           "bytes": 531940
@@ -8930,6 +8945,31 @@
           "path": "04_PUZZLES/dragonwar1/052/assets/fruit-atlas-w01-r08.webp",
           "sha256": "a3aa36c773d47c8e2c76f47dd9196986dc9b5f327319ff4481d2e9f315b1de48",
           "bytes": 2026004
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/052/assets/optimized-rawaa_welcome.webp",
+          "sha256": "ca3e3f9bef32e7080b07c452f7daa459c31d0edf5abb3192d3a2d28c251a2bc1",
+          "bytes": 14288
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/052/assets/optimized-sacred-board.webp",
+          "sha256": "f0cb5da71a6a104147e52f6e06e7cc3cee921c22ddb088c585d5b1b3a6a7ea7f",
+          "bytes": 120408
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/052/assets/optimized-sacred-title.webp",
+          "sha256": "27539b8e934f1a4dad9fcf1c5537fd7e41f15ba47e22ca12101c52050b34c11d",
+          "bytes": 71160
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/052/assets/optimized-wooden_crate_closed.webp",
+          "sha256": "b7e71e1660b5fc6997b8ded810f17d341b6b1db07e83d7687db6d64dde7a0140",
+          "bytes": 21028
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/052/assets/orchard-runtime.webp",
+          "sha256": "defd5469afb4c187cb1b17bfa1ef378f4c946386e2f0d6add715e1b8d1f905e2",
+          "bytes": 469414
         },
         {
           "path": "04_PUZZLES/dragonwar1/052/assets/parchment_title_scroll.png",
@@ -8945,6 +8985,11 @@
           "path": "04_PUZZLES/dragonwar1/052/assets/rawaa_welcome.png",
           "sha256": "94b283e48ebf72185b64fc2c5f5d5b6e8c3647154121e47b22a959e453ae02c1",
           "bytes": 84919
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/052/assets/sacred-paper.webp",
+          "sha256": "1d3490f81e8d1dbf3456cbf36df2a15ed5f24f40f06b1f88ce56f7379d7ec816",
+          "bytes": 6194
         },
         {
           "path": "04_PUZZLES/dragonwar1/052/assets/tajawal-arabic-400-normal.woff2",
@@ -8973,13 +9018,13 @@
         },
         {
           "path": "04_PUZZLES/dragonwar1/052/style.css",
-          "sha256": "d2a9668a1d0f7ce39ab2307ac5c1873a521252b1536f67cb983d9be0d507c47e",
-          "bytes": 6144
+          "sha256": "4d912ef8f931825a88d6adfa5e79d9fe2336a641dabf036847c1e2fe9c1adaf2",
+          "bytes": 13930
         },
         {
           "path": "04_PUZZLES/dragonwar1/052/template.html",
-          "sha256": "73fda9b679e462c0a86b63d4f040109d0fdb6c30264bf184158176dba615e90e",
-          "bytes": 318
+          "sha256": "a490cc0ff6323313a31e5c0fbd0f8861476e0aa7436f24f73a3aa4dc41a7159c",
+          "bytes": 329
         }
       ]
     },
