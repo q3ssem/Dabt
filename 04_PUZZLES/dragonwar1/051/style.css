@@ -2,3 +2,26 @@
 header{height:82px}header img{height:80px;width:78px}.crate>button:first-child{height:104px}.crate img{height:48px;width:66px}.crates{align-items:start}.instruction{line-height:1.5}.river{height:435px}.bank{grid-template-rows:repeat(7,59px)}.animal{min-height:58px}.crate strong{min-height:24px}.choices{margin-top:6px}.check{margin-top:8px}
 @font-face{font-family:Tajawal;src:url(assets/../../shared-assets/tajawal-arabic-400-normal.woff2)}@font-face{font-family:Tajawal;src:url(assets/../../shared-assets/tajawal-arabic-700-normal.woff2);font-weight:700}html,body{height:100%;background:#f5f1e7;font-family:Tajawal,Arial,sans-serif;color:#382c25}main#app{width:100%;max-width:430px;height:100dvh;max-height:932px;min-height:0;overflow:auto;padding:59px 12px 34px;display:flex;flex-direction:column;gap:6px}main#app>*{flex-shrink:0}header{height:auto;min-height:80px;gap:9px}header img,.hero{width:60px;height:80px;object-fit:contain}h1{color:#174d49;font-size:24px;margin:0;line-height:1.25}.instruction{font-size:15px;line-height:1.4;margin:5px 0}p{font-size:15px;line-height:1.4}#feedback,#status{min-height:48px;font-size:14px;padding:7px;margin:0;background:#eee6d3;border-inline-start:3px solid #ab8550}#feedback[data-kind=error],#status[data-error=true]{background:#f2dfd1}#feedback[data-kind=success],body[data-solved=true] #status{background:#dce9d5}footer{margin-top:auto;gap:5px}footer button,#toolbar button{min-height:48px;font-size:14px}.check{min-height:48px;margin-top:6px;background:#286559;color:#fff}#game,#board{flex:1;display:flex;flex-direction:column;justify-content:center;gap:5px;min-height:0}button:focus-visible{outline:3px solid #34796a;outline-offset:-3px}.counter{font-size:15px}
 .mirror{background:url(assets/royal_mirror_grand.png) center/100% 100% no-repeat;padding:65px 20px 28px;margin-top:0;grid-template-columns:144px 14px 144px 28px;gap:2px}.mirror-label{color:#174d49;background:#f5f1e7d9}.mirror-grid{background:#f5f1e7c9}.count{font-size:17px;background:#f5f1e7e6}.tile{border:1px solid #b49c70}.axis{background-color:#d0b984}.unknown{background:#e5ddca}.tile[aria-pressed=true]{outline:2px solid #816093;outline-offset:-2px}
+
+/* Keep the mirror board, feedback and controls in the same scrolling flow.
+   The puzzle host already places its toolbar above this view. */
+main#app{height:auto;max-height:none;overflow:visible;padding:8px 12px 14px;gap:8px}
+main#app header{min-height:68px}
+main#app header img{height:68px}
+main#app #game{flex:none;justify-content:flex-start;gap:7px}
+main#app .instruction{margin:0}
+main#app .check{margin:0}
+main#app #feedback{min-height:44px}
+main#app footer{margin-top:0}
+
+/* Grow the mirror tracks with the host's 44 CSS-pixel floor on narrow phones;
+   normal device layout and the existing frame artwork remain unchanged. */
+main#app .mirror{
+ --cell:max(48px,var(--runtime-touch,44px));
+ grid-template-columns:calc(var(--cell) * 3) 14px calc(var(--cell) * 3) 28px;
+}
+main#app .mirror-grid{
+ grid-template-columns:repeat(3,var(--cell)) 14px repeat(3,var(--cell)) 28px;
+}
+main#app .mirror-grid .tile{width:var(--cell);height:var(--cell)}
+main#app .mirror-grid .axis{height:var(--cell)}

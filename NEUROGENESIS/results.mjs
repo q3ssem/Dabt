@@ -33,6 +33,14 @@ export function readPalaceRecall(ledger){
  const last=ledger?.games?.NG04?.last;
  return palaceRecall(last?.palaceRecall?.recalled,last?.palaceRecall?.total,last?.level);
 }
+// Native navigation moves for the most recent round; not generic accuracy.
+function cityNavigation(correctMoves,totalMoves,level){
+ return Number.isInteger(level)&&level>=1&&level<=3&&totalMoves===3+level&&Number.isSafeInteger(correctMoves)&&correctMoves>=0&&correctMoves<=totalMoves?{correctMoves,totalMoves}:null;
+}
+export function readCityNavigation(ledger){
+ const last=ledger?.games?.NG08?.last;
+ return cityNavigation(last?.cityNavigation?.correctMoves,last?.cityNavigation?.totalMoves,last?.level);
+}
 export function recordBrainRound(v,storage=globalThis.localStorage){
  if(v?.phase!=='done'||!v.result)return false;
  const key=[v.id,v.seed,v.level,v.mode].join(':');if(recorded.has(key))return false;recorded.add(key);
@@ -42,6 +50,10 @@ export function recordBrainRound(v,storage=globalThis.localStorage){
   if(v.id==='NG04'){
    const result=palaceRecall(v.result.score,v.result.max,v.level);
    if(result&&v.result.correct===(result.recalled===result.total))g.last.palaceRecall=result;
+  }
+  if(v.id==='NG08'){
+   const result=cityNavigation(v.result.score,v.result.max,v.level);
+   if(result&&v.result.correct===(result.correctMoves===result.totalMoves))g.last.cityNavigation=result;
   }
   if(v.id==='NG16'){const native=radarScore(v.result);if(native)g.last.radarScore=native;}
   if(v.id==='NG24'){

@@ -228,8 +228,8 @@
         },
         {
           "path": "03_APPLICATION/titan-integration.js",
-          "bytes": 19831,
-          "sha256": "3d1f3fc564abead5e0725a4acb0bec40d1e8647a6c008ed777d6e2a74fbf99ea"
+          "bytes": 20071,
+          "sha256": "2f6be196e050ed8d55064c6dc9921e27f0b170b17e26f505b6aed36eb35c3329"
         },
         {
           "path": "03_APPLICATION/ui/app-icon.svg",
@@ -2802,7 +2802,7 @@
           "sha256": "5ddd5faeaf663aebc6ea57c4afa27163c9145e4fdd20a580cfd5ed048e15b349"
         }
       ],
-      "totalBytes": 32733780
+      "totalBytes": 32734020
     },
     {
       "id": "brain",
@@ -3030,8 +3030,8 @@
         },
         {
           "path": "03_APPLICATION/titan-integration.js",
-          "bytes": 19831,
-          "sha256": "3d1f3fc564abead5e0725a4acb0bec40d1e8647a6c008ed777d6e2a74fbf99ea"
+          "bytes": 20071,
+          "sha256": "2f6be196e050ed8d55064c6dc9921e27f0b170b17e26f505b6aed36eb35c3329"
         },
         {
           "path": "03_APPLICATION/ui/app-icon.svg",
@@ -9140,8 +9140,8 @@
         },
         {
           "path": "NEUROGENESIS/index.html",
-          "bytes": 28657,
-          "sha256": "9bc6fd3b159e2d0d86c9f4a319738be678d4045d12f96705bb88319383740455"
+          "bytes": 28828,
+          "sha256": "b6b25babc3f830b7554c9b06870e0f6bc6fc8165aeee66fa40d5324c7a0a2b5e"
         },
         {
           "path": "NEUROGENESIS/phoenix-manifest.mjs",
@@ -9155,11 +9155,11 @@
         },
         {
           "path": "NEUROGENESIS/results.mjs",
-          "bytes": 3357,
-          "sha256": "64121e6e275a9812ff20db8d6276884dffca2d22098d22940c08d0d28aad9413"
+          "bytes": 4065,
+          "sha256": "9c7c354a9c810f577aba9ccd90995bcf26f4f16e10aac7f4ef4fc8e0e639cc9b"
         }
       ],
-      "totalBytes": 63984349
+      "totalBytes": 63985468
     },
     {
       "id": "athran",
@@ -9387,8 +9387,8 @@
         },
         {
           "path": "03_APPLICATION/titan-integration.js",
-          "bytes": 19831,
-          "sha256": "3d1f3fc564abead5e0725a4acb0bec40d1e8647a6c008ed777d6e2a74fbf99ea"
+          "bytes": 20071,
+          "sha256": "2f6be196e050ed8d55064c6dc9921e27f0b170b17e26f505b6aed36eb35c3329"
         },
         {
           "path": "03_APPLICATION/ui/app-icon.svg",
@@ -12931,7 +12931,7 @@
           "sha256": "b5cc926c5ac3192aaffe82c33d6cf16faa2f5ae68e2ef3741f3ea41066380a6f"
         }
       ],
-      "totalBytes": 105021991
+      "totalBytes": 105022231
     }
   ]
 }

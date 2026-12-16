@@ -39,10 +39,12 @@ export function initTitan({storage,doc=document,win=window}){
   if(['Tab','ArrowDown','ArrowUp','ArrowLeft','ArrowRight'].includes(event.key)&&!event.altKey&&!event.ctrlKey&&!event.metaKey)keyboardFocus=true;
  },true);
  doc.addEventListener('focusin',event=>{
-  const target=event.target,screen=target.closest?.('#screen[data-cr-page="settings"]');
+  const target=event.target,screen=target.closest?.('#screen[data-cr-page]'),page=screen?.dataset.crPage;
   if(!keyboardFocus||!screen||target===screen||target.closest('dialog,[role="dialog"]'))return;
+  // Long search/category lists also pass under the sticky footer on a native Tab.
+  if(page!=='settings'&&(!['library','section','expeditions'].includes(page)||!target.matches('button:is(.search-item,.cr-puzzle-card)')))return;
   function reveal(){
-   if(!keyboardFocus||screen.dataset.crPage!=='settings'||doc.activeElement!==target)return;
+   if(!keyboardFocus||screen.dataset.crPage!==page||doc.activeElement!==target)return;
    const bar=doc.querySelector('body > nav[aria-label="التنقل الرئيسي"]');
    if(!bar?.offsetHeight)return;
    const control=target.closest('label.ml-choice')??target,rect=control.getBoundingClientRect();
