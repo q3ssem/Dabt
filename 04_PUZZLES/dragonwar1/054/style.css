@@ -7,3 +7,17 @@
 
 /* Owner visual V15 */
 .pan{width:38%;height:141px;top:55px;padding-top:86px}.pan.left{left:3%}.pan.right{right:3%}.pan span{width:27px;height:27px;font-size:12px}.beam{width:62%;left:19%}
+
+/* W01-approved R05 numbered weights. Geometry and behavior remain unchanged. */
+.coin[data-i="1"],.pan span[data-weight="1"]{background-image:url(assets/w01-r05/weight-01.webp);background-size:contain;background-repeat:no-repeat;background-position:center;color:#302416;text-shadow:0 1px #fff4d9,0 -1px #fff4d9,1px 0 #fff4d9,-1px 0 #fff4d9}
+.coin[data-i="2"],.pan span[data-weight="2"]{background-image:url(assets/w01-r05/weight-02.webp);background-size:contain;background-repeat:no-repeat;background-position:center;color:#302416;text-shadow:0 1px #fff4d9,0 -1px #fff4d9,1px 0 #fff4d9,-1px 0 #fff4d9}
+.coin[data-i="3"],.pan span[data-weight="3"]{background-image:url(assets/w01-r05/weight-03.webp);background-size:contain;background-repeat:no-repeat;background-position:center;color:#302416;text-shadow:0 1px #fff4d9,0 -1px #fff4d9,1px 0 #fff4d9,-1px 0 #fff4d9}
+.coin[data-i="4"],.pan span[data-weight="4"]{background-image:url(assets/w01-r05/weight-04.webp);background-size:contain;background-repeat:no-repeat;background-position:center;color:#302416;text-shadow:0 1px #fff4d9,0 -1px #fff4d9,1px 0 #fff4d9,-1px 0 #fff4d9}
+.coin[data-i="5"],.pan span[data-weight="5"]{background-image:url(assets/w01-r05/weight-05.webp);background-size:contain;background-repeat:no-repeat;background-position:center;color:#302416;text-shadow:0 1px #fff4d9,0 -1px #fff4d9,1px 0 #fff4d9,-1px 0 #fff4d9}
+.coin[data-i="6"],.pan span[data-weight="6"]{background-image:url(assets/w01-r05/weight-06.webp);background-size:contain;background-repeat:no-repeat;background-position:center;color:#302416;text-shadow:0 1px #fff4d9,0 -1px #fff4d9,1px 0 #fff4d9,-1px 0 #fff4d9}
+.coin[data-i="7"],.pan span[data-weight="7"]{background-image:url(assets/w01-r05/weight-07.webp);background-size:contain;background-repeat:no-repeat;background-position:center;color:#302416;text-shadow:0 1px #fff4d9,0 -1px #fff4d9,1px 0 #fff4d9,-1px 0 #fff4d9}
+.coin[data-i="8"],.pan span[data-weight="8"]{background-image:url(assets/w01-r05/weight-08.webp);background-size:contain;background-repeat:no-repeat;background-position:center;color:#302416;text-shadow:0 1px #fff4d9,0 -1px #fff4d9,1px 0 #fff4d9,-1px 0 #fff4d9}
+.coin[data-i="9"],.pan span[data-weight="9"]{background-image:url(assets/w01-r05/weight-09.webp);background-size:contain;background-repeat:no-repeat;background-position:center;color:#302416;text-shadow:0 1px #fff4d9,0 -1px #fff4d9,1px 0 #fff4d9,-1px 0 #fff4d9}
+.coin[data-i="10"],.pan span[data-weight="10"]{background-image:url(assets/w01-r05/weight-10.webp);background-size:contain;background-repeat:no-repeat;background-position:center;color:#302416;text-shadow:0 1px #fff4d9,0 -1px #fff4d9,1px 0 #fff4d9,-1px 0 #fff4d9}
+.coin[data-i="11"],.pan span[data-weight="11"]{background-image:url(assets/w01-r05/weight-11.webp);background-size:contain;background-repeat:no-repeat;background-position:center;color:#302416;text-shadow:0 1px #fff4d9,0 -1px #fff4d9,1px 0 #fff4d9,-1px 0 #fff4d9}
+.coin[data-i="12"],.pan span[data-weight="12"]{background-image:url(assets/w01-r05/weight-12.webp);background-size:contain;background-repeat:no-repeat;background-position:center;color:#302416;text-shadow:0 1px #fff4d9,0 -1px #fff4d9,1px 0 #fff4d9,-1px 0 #fff4d9}
