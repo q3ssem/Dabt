@@ -57,14 +57,14 @@ export function createExperience({runtime,doc=globalThis.document,base,now=()=>p
  const state={enabled:runtime?.enabled!==false,bindings,muted:false,hidden:false,measuring:new Set(),last:new Map()};
  const fmt=doc?pickFormat(t=>doc.createElement('audio').canPlayType(t)):null;
  const warm=new Map();                    // game -> Map(cue -> media); LRU by insertion order
- let current=null,pending=null;
+ let current=null,pending=null,suspended=false;
  function cancelSettle(){
   const old=pending;pending=null;
   if(old)old.cancel(old.id);
  }
- function schedule(run){
+ function schedule(game,run){
   const raf=typeof globalThis.requestAnimationFrame==='function'&&typeof globalThis.cancelAnimationFrame==='function';
-  const token={cancel:raf?id=>globalThis.cancelAnimationFrame(id):clearTimeout};
+  const token={game,cancel:raf?id=>globalThis.cancelAnimationFrame(id):clearTimeout};
   pending=token;
   const frame=()=>{if(pending!==token)return;pending=null;run()};
   token.id=raf?globalThis.requestAnimationFrame(frame):setTimeout(frame,16);
@@ -79,9 +79,20 @@ export function createExperience({runtime,doc=globalThis.document,base,now=()=>p
   if(!m.has(cue)){const a=makeAudio(url(f.path));try{a.preload='auto'}catch{}m.set(cue,a)}
   return m.get(cue);
  }
- function release(game){const m=warm.get(game);if(!m)return;for(const a of m.values()){if(current===a)stop();try{a.pause();a.removeAttribute?.('src');a.load?.()}catch{}}warm.delete(game)}
+ function release(game){
+  // A named settle can be queued before its first media object exists.
+  // Evicting a different game must not cancel that queued sound.
+  if(pending?.game===game)cancelSettle();
+  const m=warm.get(game);if(!m)return;
+  warm.delete(game);
+  for(const a of m.values()){
+   if(current===a)current=null;
+   try{a.pause()}catch{}
+   try{a.removeAttribute?.('src');a.load?.()}catch{}
+  }
+ }
  function stop(){cancelSettle();if(current){try{current.pause();current.currentTime=0}catch{}current=null}}
- function sync(){const s=settings();state.muted=!(s?.sound&&s?.effects);state.hidden=!!doc?.hidden;if(state.muted||state.hidden)stop()}
+ function sync(){const s=settings();state.muted=!(s?.sound&&s?.effects);state.hidden=suspended||!!doc?.hidden;if(state.muted||state.hidden)stop()}
  function cue(game,name,{completion=null}={}){
   sync();const at=now();const d=decide(state,{game,cue:name,at,completion});
   history.push({game,cue:name,played:d.cue,reason:d.reason,at:Math.round(at)});if(history.length>256)history.shift();
@@ -123,9 +134,9 @@ export function createExperience({runtime,doc=globalThis.document,base,now=()=>p
    if(!wantsSettle)return cue(game,'engage');
    const running=()=>{try{return (root?.getAnimations?.()??[]).some(a=>a.playState==='running')}catch{return false}};
    const t0=now();
-   const wait=()=>{if(running()&&now()-t0<SETTLE_MAX_MS){schedule(wait);return}cue(game,'settle')};
+   const wait=()=>{if(running()&&now()-t0<SETTLE_MAX_MS){schedule(game,wait);return}cue(game,'settle')};
    if(!running()&&named!=='settle'){cue(game,'settle');return 'settle'}
-   const first=named==='settle'?null:cue(game,'engage');schedule(wait);return first;
+   const first=named==='settle'?null:cue(game,'engage');schedule(game,wait);return first;
   },
   // host.onCheckpoint: only the completion. 'victory' produces finish once per completion; stage notices: none.
   onCheckpoint(game,info){
@@ -157,7 +168,16 @@ export function createExperience({runtime,doc=globalThis.document,base,now=()=>p
   endMeasurement(game){state.measuring.delete(game)},
   leave(game){stop();state.last.delete(game);rounds.delete(game)},
  };
- if(doc){doc.addEventListener?.('visibilitychange',()=>{if(doc.hidden)stop()});doc.defaultView?.addEventListener?.('pagehide',stop)}
+ if(doc){
+  doc.addEventListener?.('visibilitychange',()=>{if(doc.hidden)stop()});
+  // pagehide can precede visibilitychange. Block late cues until an explicit
+  // pageshow, and shed decoder/network resources while the page is cached.
+  doc.defaultView?.addEventListener?.('pagehide',()=>{
+   suspended=true;state.hidden=true;stop();
+   for(const game of warm.keys())release(game);
+  });
+  doc.defaultView?.addEventListener?.('pageshow',()=>{suspended=false;state.hidden=!!doc.hidden});
+ }
  return Object.freeze(api);
 }
 

@@ -148,14 +148,20 @@ function showRoute(){
  motion.cancel();bridge.cancel();surfaceMotion.cancel();titan.cancelPreload();sonic.stop();
  if(current==='puzzle')try{host.close()}catch(error){console.error('library cleanup failed',error)}
  document.body.classList.toggle('playing-puzzle',page==='puzzle');shellChrome(page!=='puzzle');current=page;generation.setPlaying(page==='puzzle');render(page,id);renderedRoute=key;renderedIndex=nextIndex;if(page!=='puzzle')showUpdateNotice();
- /* G5: page wash per world (W08–W11) and the W14 entry motion (M14.02–M14.06, CSS, interruptible). */
- pageWash(document,page==='expeditions'?'section':page==='side'?'atlas':page==='chapter'&&chapterParent(routes,id)==='side'?'athran':page);if(page!=='puzzle'&&prior){screen.classList.remove('cr-enter');void screen.offsetWidth;screen.classList.add('cr-enter')}
+ /* World wash is independent of the interruptible page entry below. */
+ pageWash(document,page==='expeditions'?'section':page==='side'?'atlas':page==='chapter'&&chapterParent(routes,id)==='side'?'athran':page);
  let index=0;
  const active=page==='expeditions'||page==='chapter'||page==='side'||page==='journal'||page==='campaign'?'home':page==='section'?'library':page==='downloads'?'settings':page;   /* OMEGA R02 strip: home · library · progress · settings; the worlds hub and journeys belong to Home */
  for(const [i,b] of navButtons.entries()){if(b.dataset.page===active){b.setAttribute('aria-current','page');index=i}else b.removeAttribute('aria-current')}
  nav.style.setProperty('--liquid-index',String(index));nav.dataset.liquidActive=String(active!=='puzzle');
  (document.querySelector('.omega-splash:not([data-leaving]) button')??screen).focus({preventScroll:true});window.scrollTo(0,page==='puzzle'?0:positions.read(key));
- if(page!=='puzzle'){motion.transition(screen,{reduce:reduceMotion(),back,initial:!prior&&!document.referrer.startsWith(location.origin+'/'),constrained:motion.slow(),quick:true});motion.measure('route',start);}else if(snapshot){bridge.play(snapshot,screen.querySelector('.cr-stage-name')??screen.querySelector('.cr-liquid-loading'));}
+ if(page!=='puzzle'){
+  // Only one effect may own the screen transform. Do not flush layout to restart CSS.
+  const reduce=reduceMotion();
+  const animated=motion.transition(screen,{reduce,back,initial:!prior&&!document.referrer.startsWith(location.origin+'/'),constrained:motion.slow()});
+  if(prior&&!reduce&&!animated)screen.classList.add('cr-enter');
+  motion.measure('route',start);
+ }else if(snapshot){bridge.play(snapshot,screen.querySelector('.cr-stage-name')??screen.querySelector('.cr-liquid-loading'));}
 }
 scope.listen(window,'popstate',showRoute);
 scope.listen(window,'hashchange',showRoute);

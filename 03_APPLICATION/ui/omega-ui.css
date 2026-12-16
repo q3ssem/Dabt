@@ -200,3 +200,10 @@ html[data-contrast=high] #screen[data-cr-page=puzzle] .puzzle-runtime{background
 @media(max-height:740px){.omega-home .omega-portals .omega-portal{min-block-size:80px;gap:2px}}
 html[data-text-size=large] .omega-home .omega-portal{font-size:calc(17px * var(--ml-text-scale,1))}
 @media(prefers-reduced-motion:reduce){.omega-home .omega-portals .omega-portal{transition:none}}
+
+/* Shell buttons already press via transform. Don't multiply that scale by G5's
+   separate scale property. Keep board geometry and artwork out of this rule. */
+body.omega-lux:not(.playing-puzzle) :is(main#screen,nav,.omega-splash) button:active,
+body.omega-lux :is(.runtime-bar,.cr-victory) > button:active{scale:none}
+html[data-motion=reduce] body.omega-lux :where(button,[role=button],a.game,.cr-world-card):active{scale:none!important}
+html[data-motion=reduce] body.omega-lux .omega-splash{transition:none}

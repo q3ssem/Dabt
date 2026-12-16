@@ -173,11 +173,24 @@ export function createAbyssalView({
       btn.append(body, wheel, dirEl, rateEl, arrow);
 
       // Tap (+1) and horizontal swipe (left = -1, right = +1)
-      btn.addEventListener('pointerdown', ev => { if (drag || !ev.isPrimary || ev.button!==0 || btn.disabled) return; drag={id:ev.pointerId,x:ev.clientX,y:ev.clientY,btn}; try{btn.setPointerCapture(ev.pointerId)}catch{} }, {signal});
-      btn.addEventListener('pointerup', ev => { if (!drag || drag.id!==ev.pointerId || drag.btn!==btn) return; const dx=ev.clientX-drag.x, dy=ev.clientY-drag.y;
+      btn.addEventListener('pointerdown', ev => {
+        if (drag || !ev.isPrimary || ev.button!==0 || btn.disabled) return;
+        drag={id:ev.pointerId,x:ev.clientX,y:ev.clientY,btn,tap:true};
+        try{btn.setPointerCapture(ev.pointerId)}catch{}
+      }, {signal});
+      // Returning to the starting point after dragging is not a fresh tap.
+      btn.addEventListener('pointermove', ev => {
+        if (drag?.id!==ev.pointerId || !drag.tap || drag.btn!==btn) return;
+        if (Math.hypot(ev.clientX-drag.x,ev.clientY-drag.y)>12) drag.tap=false;
+      }, {signal});
+      btn.addEventListener('pointerup', ev => {
+        if (!drag || drag.id!==ev.pointerId || drag.btn!==btn) return;
+        const dx=ev.clientX-drag.x, dy=ev.clientY-drag.y;
+        const tap=drag.tap && Math.hypot(dx,dy)<=12;
         cancel();
         if(Math.abs(dy)>12 && Math.abs(dy)>=Math.abs(dx))return;
-        if(dx < -22 || dx > 22 || Math.hypot(dx,dy)<=12) turn(i,dx < -22 ? -1 : 1); }, {signal});
+        if(Math.abs(dx)>22 || tap) turn(i,dx < -22 ? -1 : 1);
+      }, {signal});
       for(const event of ['pointercancel','lostpointercapture'])btn.addEventListener(event,ev=>{if(drag?.id===ev.pointerId)cancel()},{signal});
       btn.addEventListener('click',ev=>{if(ev.detail===0&&!btn.disabled)turn(i,1)},{signal});
       btn.addEventListener('keydown',ev=>{if(btn.disabled)return;if(['ArrowLeft','ArrowRight',' ','Enter'].includes(ev.key)){ev.preventDefault();turn(i,ev.key==='ArrowLeft'?-1:1)}},{signal});

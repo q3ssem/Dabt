@@ -49,8 +49,13 @@ export function createMotionSession({request,cancel,now,limit=64}){
  return Object.freeze({
   cancel:clear,
   transition(node,{reduce=false,back=false,initial=false,constrained=false,quick=false}={}){
-   clear();if(reduce||initial||typeof node?.animate!=='function')return;
-   animation=node.animate(constrained?[{opacity:.94},{opacity:1}]:[{opacity:.90,transform:'translate3d('+(back?-10:10)+'px,0,0)'},{opacity:1,transform:'none'}],{duration:constrained?110:quick?150:185,easing:'cubic-bezier(.22,.72,.25,1)'});
+   clear();if(reduce||initial||typeof node?.animate!=='function')return false;
+   try{
+    const a=node.animate(constrained?[{opacity:.94},{opacity:1}]:[{opacity:.90,transform:'translate3d('+(back?-10:10)+'px,0,0)'},{opacity:1,transform:'none'}],{duration:constrained?110:quick?150:185,easing:'cubic-bezier(.22,.72,.25,1)'});
+    animation=a;
+    a.onfinish=a.oncancel=()=>{if(animation===a)animation=null};
+    return true;
+   }catch{return false}
   },
   measure(kind,start){const token=epoch;if(pending!==null)cancel(pending);pending=request(()=>{pending=null;if(token!==epoch)return;appendBounded(samples,{kind,ms:Math.max(0,now()-start)},limit)})},
   samples:()=>samples.map(x=>({...x})),

@@ -609,6 +609,11 @@ function runRacer(){return done=>{
   function spawn(){const t=Math.random()<.35,g=t?SIGS[0]:SIGS[1+rnd(4)];t?(tg++,ps[ph].t++):(nt++,ps[ph].n++);sig={t,r:0};$('#sl').innerHTML=sigSVG(g);$('#sl').classList.add('on');
     later(()=>{$('#sl').innerHTML='';$('#sl').classList.remove('on');sig=null},Math.max(800,1200-lv*60));later(spawn,1500+rnd(1100))}
   later(spawn,1200);
+  // Keep the lane HUD stable: redraw the road every frame, not the same percentage.
+  const laneHUD=$('#ml');
+  laneHUD.innerHTML='<span style="font-size:15px;font-weight:800" dir="rtl">في المسار <b class="num"></b></span>';
+  const laneText=laneHUD.querySelector('b').appendChild(document.createTextNode(''));
+  let lastPercent=-1;
   let last=performance.now(),raf;
   const tick=now=>{const dt=Math.min(40,now-last);last=now;s+=v*dt;carX=clamp(carX+steer*W*.00062*dt,CW/2,W-CW/2);
     ctx.clearRect(0,0,W,H);ctx.fillStyle='#14361f';ctx.fillRect(0,0,W,H);
@@ -618,7 +623,9 @@ function runRacer(){return done=>{
     const on=Math.abs(carX-cx(s+H-carY))<RW/2-CW/2;allF++;ps[ph].a++;if(on){inF++;ps[ph].i++;if(allF%30===0)pts+=Math.round(6*PH[ph].w)}
     ctx.fillStyle=on?CC:'#FF5C6C';ctx.beginPath();ctx.roundRect?ctx.roundRect(carX-CW/2,carY-CH/2,CW,CH,6):ctx.rect(carX-CW/2,carY-CH/2,CW,CH);ctx.fill();
     ctx.fillStyle='rgba(10,16,36,.6)';ctx.fillRect(carX-CW*.32,carY-CH*.28,CW*.64,CH*.22);
-    $('#ml').innerHTML=`<span style="font-size:15px;font-weight:800" dir="rtl">في المسار <b class="num">${Math.round(inF/allF*100)}%</b></span>`;raf=requestAnimationFrame(tick)};
+    const percent=Math.round(inF/allF*100);
+    if(percent!==lastPercent){laneText.data=percent+'%';lastPercent=percent}
+    raf=requestAnimationFrame(tick)};
   raf=requestAnimationFrame(tick);cleanup.push(()=>cancelAnimationFrame(raf));
   timeBar(60,()=>{stopAll();const lane=inF/Math.max(1,allF),sc=ps.map((p,k)=>{const l=p.a?p.i/p.a:0,g=clamp((p.t?p.h/p.t:1)-(p.f/Math.max(1,p.n))*.5,0,1);return PH[k].w*l+(1-PH[k].w)*g}),m=sc.reduce((a,b)=>a+b,0)/sc.length,bestK=sc.indexOf(Math.max(...sc)),worstK=sc.indexOf(Math.min(...sc));let nl=lv;if(m>.82)nl=lv+1;else if(m<.5&&lv>1)nl=lv-1;S.st.lv.racer=nl;
     done({pts:Math.round(pts+lane*200),metric:m,detail:`بقيت في المسار ${Math.round(lane*100)}% من الوقت، والتقطت ${hits} من ${tg} إشارات، ${fa?`مع ${arN(fa,['ضغطة خاطئة واحدة','ضغطتين خاطئتين','ضغطات خاطئة','ضغطة خاطئة'])}`:'بدون ضغطات خاطئة'}. أقوى مرحلة: «${PH[bestK].t}»، وأضعفها: «${PH[worstK].t}».`})});

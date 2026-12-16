@@ -55,7 +55,38 @@ function render(){
   });
  }
  let b=E.board(s.moves);shiftButtons.forEach(control => {control.disabled = won() || s.moves.some(move => move.line === control.dataset.line);});cells.forEach((el,i)=>{const klass='tile '+(b[i]?'land':'sea');if(el.className!==klass){el.className=klass+' changed';scope.timeout(()=>el.classList.remove('changed'),220)}el.setAttribute('aria-label',b[i]?'يابسة':'ماء')});$('progress').textContent=ar(s.moves.length)+' / ٥';const moveLog=JSON.stringify(s.moves);if(lastMoveLog!==moveLog){lastMoveLog=moveLog;$('log').replaceChildren(...s.moves.map(m=>{let el=document.createElement('span');el.textContent=(m.line[0]==='r'?'صف ':'عمود ')+ar(+m.line[1]+1)+' '+(m.line[0]==='r'?(m.sign>0?'→':'←'):(m.sign>0?'↓':'↑'));return el}));}$('undo').disabled=won()||!s.moves.length;$('hint').disabled=won();}
-let gesture=null;root.addEventListener('pointerdown',ev=>{if(won()||!ev.isPrimary)return;const el=ev.target.closest('[data-tile]');if(!el)return;gesture={id:ev.pointerId,x:ev.clientX,y:ev.clientY,i:+el.dataset.tile};root.setPointerCapture(ev.pointerId)});root.addEventListener('pointercancel',()=>gesture=null);root.addEventListener('lostpointercapture',()=>gesture=null);root.addEventListener('pointerup',ev=>{if(!gesture||gesture.id!==ev.pointerId)return;let g=gesture;gesture=null;let dx=ev.clientX-g.x,dy=ev.clientY-g.y;if(Math.max(Math.abs(dx),Math.abs(dy))<24)return;let h=Math.abs(dx)>Math.abs(dy);dispatch({type:'shift',line:h?'r'+Math.floor(g.i/4):'c'+g.i%4,sign:Math.sign(h?dx:dy)})});
+let gesture=null;
+const boardDocument=root.ownerDocument,boardWindow=boardDocument.defaultView;
+function cancelGesture(){
+  const id=gesture?.id;
+  gesture=null;
+  if(id!==undefined && root.hasPointerCapture?.(id)){
+    try{root.releasePointerCapture(id)}catch{}
+  }
+}
+scope.listen(root,'pointerdown',ev=>{
+  if(gesture||won()||!ev.isPrimary||ev.button!==0)return;
+  const tile=ev.target.closest('[data-tile]');
+  if(!tile)return;
+  gesture={id:ev.pointerId,x:ev.clientX,y:ev.clientY,i:+tile.dataset.tile};
+  try{root.setPointerCapture(ev.pointerId)}catch{}
+});
+for(const type of ['pointercancel','lostpointercapture'])scope.listen(root,type,ev=>{
+  if(gesture?.id===ev.pointerId)cancelGesture();
+});
+// Losing the view cancels the pending swipe rather than committing a move on release.
+scope.listen(boardWindow,'blur',cancelGesture);
+scope.listen(boardWindow,'pagehide',cancelGesture);
+scope.listen(boardDocument,'visibilitychange',()=>{if(boardDocument.hidden)cancelGesture()});
+scope.listen(root,'pointerup',ev=>{
+  if(!gesture||gesture.id!==ev.pointerId)return;
+  const g=gesture;
+  cancelGesture();
+  const dx=ev.clientX-g.x,dy=ev.clientY-g.y;
+  if(Math.max(Math.abs(dx),Math.abs(dy))<24)return;
+  const horizontal=Math.abs(dx)>Math.abs(dy);
+  dispatch({type:'shift',line:horizontal?'r'+Math.floor(g.i/4):'c'+g.i%4,sign:Math.sign(horizontal?dx:dy)});
+});
 render();say(won()?success:full()?failure:opening,won()?'success':full()?'error':'normal');
 window.MindlabSound={muted:true};
 document.addEventListener('DOMContentLoaded',()=>{
@@ -82,6 +113,6 @@ const image=document.createElement('img');image.src=assetBase+'assets/coastal-li
 }
 });
 
-return {setState:(v,a,error)=>update({state:v,error},a),getState:()=>s,dispose(){for(const effect of root.getAnimations({subtree:true}))effect.cancel()}};
+return {setState:(v,a,error)=>update({state:v,error},a),getState:()=>s,dispose(){cancelGesture();for(const effect of root.getAnimations({subtree:true}))effect.cancel()}};
 
 }

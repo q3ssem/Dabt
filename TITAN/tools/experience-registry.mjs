@@ -23,7 +23,11 @@ const pkgById=new Map(pk.map(p=>[p.id,p]));
 const sectionOf=new Map();for(const s of routes.sections)for(const id of s.puzzleIds??[])if(!sectionOf.has(id))sectionOf.set(id,s.id);
 const profiles=existsSync(join(root,'09_QA/G5/G5_PUZZLE_PROFILES.json'))?json('09_QA/G5/G5_PUZZLE_PROFILES.json'):{};
 const ngHtml=read('NEUROGENESIS/index.html');
-const ng=[...ngHtml.matchAll(/<a class="game cr-world-card" data-game="(NG\d{2})"[^>]*>\s*<b>([^<]+)<\/b>/g)].map(m=>({id:m[1],title:m[2].trim()}));
+// Catalog artwork can precede the title. Match only inside the same card;
+// disabled cognitive cards remain identities without becoming launch links.
+const ng=[...ngHtml.matchAll(/<(a|span)\b[^>]*\bdata-game="(NG\d{2})"[^>]*>((?:(?!<\/\1>|<(?:a|span)\b[^>]*\bdata-game=)[\s\S])*?)<\/\1>/g)]
+ .map(m=>({id:m[2],title:m[3].match(/<b>([^<]+)<\/b>/)?.[1].trim()}))
+ .filter(g=>g.title);
 const classic=[...ngHtml.matchAll(/<a class="game classic" data-classic="([a-z0-9_]+)"[^>]*>[\s\S]*?<b>([^<]+)<\/b>/g)].map(m=>({id:m[1],title:m[2].trim()}));
 const phoenixSrc=read('NEUROGENESIS/phoenix-manifest.mjs');const PHOENIX=JSON.parse(phoenixSrc.slice(phoenixSrc.indexOf('Object.freeze(')+14,phoenixSrc.lastIndexOf(');')));
 
