@@ -42,6 +42,15 @@ export class SaveStore {
     // A different valid checkpoint can belong to a concurrent tab. Never
     // roll it back or delete it merely because our own verification lost.
     if(compatible(observed))return false;
+    // Library versions share a key. A concurrent release may own the bytes
+    // now present, even when this driver's validator cannot interpret them.
+    // Station keys already include their exact runtime version and owner.
+    if(!this.#station&&observed!==null){
+     try{
+      const x=JSON.parse(observed);
+      if(x?.schemaVersion===1&&x.id===id&&typeof x.version==='string'&&x.version&&x.version!==version&&Object.hasOwn(x,'state')&&typeof x.pendingCompletion==='boolean')return false;
+     }catch{}
+    }
     // Best-effort rollback; incompatible old data already has a verified archive.
     if(previous!==null)this.storage.setItem(key,previous);else this.storage.removeItem?.(key);
     return false;
