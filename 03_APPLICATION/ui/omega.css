@@ -9,6 +9,9 @@
 /* W01 R10 supplies its own signed city canvas inside this one puzzle. No BG77 on the outer shell. */
 .playing-puzzle #screen[data-cr-page=puzzle][data-uxe=pz_acity]{
  --uxe-scene:linear-gradient(transparent,transparent)!important}
+/* W01 R04 already paints the signed workbench inside the scale puzzle. */
+.playing-puzzle #screen[data-cr-page=puzzle][data-uxe=pz_scale]{
+ --uxe-scene:linear-gradient(transparent,transparent)!important}
 #screen[data-cr-page=puzzle][data-uxe] .puzzle-runtime{background:rgba(252,248,240,.5)}
 html[data-contrast=high] #screen[data-cr-page=puzzle][data-uxe] .puzzle-runtime{background:#FAF7F0}
 @media (prefers-reduced-transparency:reduce){#screen[data-cr-page=puzzle][data-uxe] .puzzle-runtime{background:#FAF7F0}}
