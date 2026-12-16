@@ -14,3 +14,10 @@ html,body{height:100%;background:#f5f1e7;font-family:Tajawal,Arial,sans-serif}ma
 /* W03 R26 P59: replace generic event cards with the approved folio. */
 .timeline .tile{color:#452e1b;background:transparent url(assets/w03-r26/page.webp) center/100% 100% no-repeat;border-color:transparent;border-radius:0;box-shadow:none}
 .timeline .tile[aria-pressed=true]{outline:2px solid #1b685b;outline-offset:-4px;border-radius:6px;filter:brightness(1.04)}
+
+/* W03 R26 P59: folio is already bound; add the approved selected-witness wax stamp. */
+.witness[aria-pressed=true]{position:relative}
+.witness[aria-pressed=true]::after{content:'';position:absolute;right:43px;bottom:4px;width:25px;height:25px;background:url(assets/w03-r26/stamp.webp) center/contain no-repeat;pointer-events:none}
+.timeline .tile.folio-swap{animation:w03FolioSwap 105ms ease-out}
+@keyframes w03FolioSwap{from{transform:translateY(-3px)}to{transform:none}}
+@media(prefers-reduced-motion:reduce){.timeline .tile.folio-swap{animation:none}}

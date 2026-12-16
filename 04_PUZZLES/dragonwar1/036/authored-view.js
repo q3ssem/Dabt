@@ -1,6 +1,6 @@
 // REBIRTH R13.1 / 036 — mount once; mutate only changed cell properties.
 const mounted = new WeakMap();
-const art = name => new URL('./assets/art/' + name + '.png', import.meta.url).href;
+const art = name => new URL('./assets/w03-p57/' + ({stone_raw:'sand',stone_engraved:'inlay',stone_empty:'cross',chisel:'chisel'}[name]) + '.webp', import.meta.url).href;
 const tile = v => v === -1 ? 'raw' : v === 1 ? 'engraved' : 'empty';
 const next = v => v === -1 ? 1 : v === 1 ? 0 : -1;
 const label = (r,c,v) => `صف ${r+1} عمود ${c+1}: ${v===-1?'غير محدد':v===1?'نقش':'فراغ'}`;

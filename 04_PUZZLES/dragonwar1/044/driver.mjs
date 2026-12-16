@@ -67,6 +67,7 @@ function createView({ window, document, scope, send }, { render, level }) {
   });
   return {
     setState(raw,action,error){
+      const prior=state?.order;
       state=model.snapshot(raw);
       ui.selected=-1;
       ui.status=state.solved?'success':error||action.type==='check'?'error':action.type==='hint'?'hint':action.type==='reset'?'reset':'interact';
@@ -74,6 +75,13 @@ function createView({ window, document, scope, send }, { render, level }) {
         (ui.status==='hint'?model.hint(raw):ui.status==='error'?(state.verification==='incomplete'?'أكمل تحديد الفرضية أولًا.':'الفرضية الحالية لا تحقق الشروط. راجع العلاقات.'):
          ui.status==='reset'?'بدأت محاولة جديدة.':' ');
       paint();
+      if(!error&&action.type==='swap'&&prior&&state.order.some((event,i)=>event!==prior[i])){
+        root.querySelectorAll('.folio-swap').forEach(tile=>tile.classList.remove('folio-swap'));// root.getAnimations({subtree:true}).forEach(animation=>{if(animation.animationName==='w03FolioSwap')animation.cancel()});
+        for(const i of [action.a,action.b]){
+         const tile=root.querySelector('[data-swap="'+i+'"]');
+         tile?.classList.remove('folio-swap');if(tile)void tile.offsetWidth;tile?.classList.add('folio-swap');
+        }
+      }
     },
     dispose(){down=null;root.replaceChildren();}
   };
