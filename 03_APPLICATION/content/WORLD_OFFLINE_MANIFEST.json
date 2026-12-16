@@ -193,8 +193,8 @@
         },
         {
           "path": "03_APPLICATION/navigation.js",
-          "bytes": 3539,
-          "sha256": "fe9b0b6940538f10c4e2ba12558056bc42e2fb19b666615951e3c7ccfd206dd4"
+          "bytes": 4102,
+          "sha256": "f3561dcf996033a84d43d9723c77499da981f928d9ebb446320419ea1e3f3c12"
         },
         {
           "path": "03_APPLICATION/presentation.js",
@@ -228,8 +228,8 @@
         },
         {
           "path": "03_APPLICATION/titan-integration.js",
-          "bytes": 20071,
-          "sha256": "2f6be196e050ed8d55064c6dc9921e27f0b170b17e26f505b6aed36eb35c3329"
+          "bytes": 20314,
+          "sha256": "b4f7dc38853dc7058337ca02cfecda64e2702c6b8a1d44c63a1cd790a74a3554"
         },
         {
           "path": "03_APPLICATION/ui/app-icon.svg",
@@ -1118,8 +1118,8 @@
         },
         {
           "path": "03_APPLICATION/ui/g5-liquid.css",
-          "bytes": 22517,
-          "sha256": "2a650f24386179319586ee4b623923b54bceaa66098386edfe5bc88512bb3e27"
+          "bytes": 22821,
+          "sha256": "9bf2b69e179b63252ce0add8b2538ceb1f79bb476a6a06906ea3506a25dafcbd"
         },
         {
           "path": "03_APPLICATION/ui/g5-liquid.js",
@@ -1188,8 +1188,8 @@
         },
         {
           "path": "03_APPLICATION/ui/stage-gate.js",
-          "bytes": 6318,
-          "sha256": "1adf60b699c47f8e6af6f4571ab82f3ba71d810772c1fc8a060406cde416e3ac"
+          "bytes": 6664,
+          "sha256": "81ccaebd017eb8a12d8337307a9a0945d7c269d56e31c22a808deb65b9722514"
         },
         {
           "path": "03_APPLICATION/ui/stage-policy.js",
@@ -2802,7 +2802,7 @@
           "sha256": "5ddd5faeaf663aebc6ea57c4afa27163c9145e4fdd20a580cfd5ed048e15b349"
         }
       ],
-      "totalBytes": 32734020
+      "totalBytes": 32735476
     },
     {
       "id": "brain",
@@ -2995,8 +2995,8 @@
         },
         {
           "path": "03_APPLICATION/navigation.js",
-          "bytes": 3539,
-          "sha256": "fe9b0b6940538f10c4e2ba12558056bc42e2fb19b666615951e3c7ccfd206dd4"
+          "bytes": 4102,
+          "sha256": "f3561dcf996033a84d43d9723c77499da981f928d9ebb446320419ea1e3f3c12"
         },
         {
           "path": "03_APPLICATION/presentation.js",
@@ -3030,8 +3030,8 @@
         },
         {
           "path": "03_APPLICATION/titan-integration.js",
-          "bytes": 20071,
-          "sha256": "2f6be196e050ed8d55064c6dc9921e27f0b170b17e26f505b6aed36eb35c3329"
+          "bytes": 20314,
+          "sha256": "b4f7dc38853dc7058337ca02cfecda64e2702c6b8a1d44c63a1cd790a74a3554"
         },
         {
           "path": "03_APPLICATION/ui/app-icon.svg",
@@ -3920,8 +3920,8 @@
         },
         {
           "path": "03_APPLICATION/ui/g5-liquid.css",
-          "bytes": 22517,
-          "sha256": "2a650f24386179319586ee4b623923b54bceaa66098386edfe5bc88512bb3e27"
+          "bytes": 22821,
+          "sha256": "9bf2b69e179b63252ce0add8b2538ceb1f79bb476a6a06906ea3506a25dafcbd"
         },
         {
           "path": "03_APPLICATION/ui/g5-liquid.js",
@@ -3990,8 +3990,8 @@
         },
         {
           "path": "03_APPLICATION/ui/stage-gate.js",
-          "bytes": 6318,
-          "sha256": "1adf60b699c47f8e6af6f4571ab82f3ba71d810772c1fc8a060406cde416e3ac"
+          "bytes": 6664,
+          "sha256": "81ccaebd017eb8a12d8337307a9a0945d7c269d56e31c22a808deb65b9722514"
         },
         {
           "path": "03_APPLICATION/ui/stage-policy.js",
@@ -5725,8 +5725,8 @@
         },
         {
           "path": "NEUROGENESIS/WAVE_3/lab.mjs",
-          "bytes": 18145,
-          "sha256": "8fff62d632af579380d2cc344df7eccb92fd5a8e6042f4250cdf2105fc3dd3fe"
+          "bytes": 19913,
+          "sha256": "4e8625ff9d61e233db2590c6f01a04240777f36a4b751e47ada217a66dadac2c"
         },
         {
           "path": "NEUROGENESIS/WAVE_3/models.mjs",
@@ -5770,8 +5770,8 @@
         },
         {
           "path": "NEUROGENESIS/art.css",
-          "bytes": 7037,
-          "sha256": "54510ca59265948b5c13f1dd8f350db45a8ce49a80390dec381b3444f10ac6ca"
+          "bytes": 7945,
+          "sha256": "3592ed2b4aa9592a93450bb238d4ad198cb52b7682a85f25180546c4a3940bee"
         },
         {
           "path": "NEUROGENESIS/art.mjs",
@@ -9159,7 +9159,7 @@
           "sha256": "9c7c354a9c810f577aba9ccd90995bcf26f4f16e10aac7f4ef4fc8e0e639cc9b"
         }
       ],
-      "totalBytes": 63985468
+      "totalBytes": 63989600
     },
     {
       "id": "athran",
@@ -9352,8 +9352,8 @@
         },
         {
           "path": "03_APPLICATION/navigation.js",
-          "bytes": 3539,
-          "sha256": "fe9b0b6940538f10c4e2ba12558056bc42e2fb19b666615951e3c7ccfd206dd4"
+          "bytes": 4102,
+          "sha256": "f3561dcf996033a84d43d9723c77499da981f928d9ebb446320419ea1e3f3c12"
         },
         {
           "path": "03_APPLICATION/presentation.js",
@@ -9387,8 +9387,8 @@
         },
         {
           "path": "03_APPLICATION/titan-integration.js",
-          "bytes": 20071,
-          "sha256": "2f6be196e050ed8d55064c6dc9921e27f0b170b17e26f505b6aed36eb35c3329"
+          "bytes": 20314,
+          "sha256": "b4f7dc38853dc7058337ca02cfecda64e2702c6b8a1d44c63a1cd790a74a3554"
         },
         {
           "path": "03_APPLICATION/ui/app-icon.svg",
@@ -10277,8 +10277,8 @@
         },
         {
           "path": "03_APPLICATION/ui/g5-liquid.css",
-          "bytes": 22517,
-          "sha256": "2a650f24386179319586ee4b623923b54bceaa66098386edfe5bc88512bb3e27"
+          "bytes": 22821,
+          "sha256": "9bf2b69e179b63252ce0add8b2538ceb1f79bb476a6a06906ea3506a25dafcbd"
         },
         {
           "path": "03_APPLICATION/ui/g5-liquid.js",
@@ -10347,8 +10347,8 @@
         },
         {
           "path": "03_APPLICATION/ui/stage-gate.js",
-          "bytes": 6318,
-          "sha256": "1adf60b699c47f8e6af6f4571ab82f3ba71d810772c1fc8a060406cde416e3ac"
+          "bytes": 6664,
+          "sha256": "81ccaebd017eb8a12d8337307a9a0945d7c269d56e31c22a808deb65b9722514"
         },
         {
           "path": "03_APPLICATION/ui/stage-policy.js",
@@ -12931,7 +12931,7 @@
           "sha256": "b5cc926c5ac3192aaffe82c33d6cf16faa2f5ae68e2ef3741f3ea41066380a6f"
         }
       ],
-      "totalBytes": 105022231
+      "totalBytes": 105023687
     }
   ]
 }

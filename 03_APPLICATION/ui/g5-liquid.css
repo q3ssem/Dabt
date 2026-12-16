@@ -220,6 +220,13 @@ html[data-motion=reduce] .g5-brief[open]>p{animation:none}
 @media (max-width: 350px) {
   .g5-atlas { grid-template-columns: minmax(0, 1fr); }
 }
+/* Keep the full bilingual world name inside its own touch target at large text.
+   The default atlas and the authored names and artwork are unchanged. */
+@media (max-width: 479px) {
+  html[data-text-size=large] #screen[data-cr-page=campaign] .g5-atlas {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
 
 /* G5 R03 · preserve the printed artwork, give live labels their own space. */
 .cr-shell .g5-home{gap:8px;padding-block:0 12px}

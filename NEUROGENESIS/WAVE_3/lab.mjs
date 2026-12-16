@@ -1,7 +1,8 @@
 import {recordBrainRound} from "../results.mjs";
 import {preloadArt,decorate,itemArt,artImg,withArt,hasArt,artUrl,artMeta,reducedMotion} from "../art.mjs";
 // Art loads in the background: the lab (and its fair-resume/void listeners) never waits for it.
-const artReady=preloadArt(["NG04", "NG08", "NG15", "NG16", "NG24"]);
+const ng08Index=preloadArt(["NG08"]);
+const artReady=Promise.all([ng08Index,preloadArt(["NG04", "NG15", "NG16", "NG24"])]);
 // A manifest does not mean its images are decoded. Publish only a complete bead set,
 // then choose it once per exposure. A late/failed image must not change the visible count.
 let ng24Beads=null;
@@ -19,7 +20,7 @@ const $=s=>document.querySelector(s),root=$('#round'),game=$('#game'),level=$('#
 const titles={NG04:'قصر الذاكرة',NG08:'المدينة الدوارة',NG15:'السائق اليقظ',NG16:'الرادار',NG24:'عين التقدير'};
 const rooms=['المدخل','المجلس','المكتبة','الحديقة','المطبخ','الشرفة','الممر','المخزن','المرسم','النافورة','البرج','الفناء'];
 const objects=['مفتاح','كتاب','جرس','إبريق','ريشة','ساعة','خاتم','مصباح','صدفة','مزهرية','كأس','صندوق','مرآة','بوصلة','ورقة','حجر'];
-const arrows=['↑','→','↓','←'],headings=['الشمال','الشرق','الجنوب','الغرب'],turns={0:'تقدم للأمام',1:'انعطف يمينًا ثم تقدم',3:'انعطف يسارًا ثم تقدم'},shapes=['●','◆','▲'],textures=['═','≋','⋮'];
+const headings=['الشمال','الشرق','الجنوب','الغرب'],turns={0:'تقدم للأمام',1:'انعطف يمينًا ثم تقدم',3:'انعطف يسارًا ثم تقدم'},shapes=['●','◆','▲'],textures=['═','≋','⋮'];
 const ar=n=>new Intl.NumberFormat('ar-SA',{useGrouping:false}).format(n);
 let round,seed=16,epoch=0,frame=0,timer=0,driverStart=null,steerEffect=null;
 let roadTraining=null;
@@ -43,7 +44,43 @@ function scheduleDriver(){const ticket=epoch;let v=round.view();if(v.phase!=='pl
 // NG04: the room's art name is shown with its picture (same id); engine names stay as fallback
 const roomName=id=>artMeta('NG04',x=>x.role==='room'&&x.id===id)?.nameAr??rooms[id];
 const LM=['fountain','tower','olive-grove','market','palm-court','gate','red-dome','inn','well','terrace','bathhouse','library','kiln','smith','granary','sundial'];
-function cityCell(c,i,v){withArt(c,artImg('NG08',a=>a.role==='landmark'&&a.id===LM[i%16],'ng-art ng-landmark'));if(i===v.pos)c.append(artImg('NG08',a=>a.role==='heading'&&a.path.endsWith(['north','east','south','west'][v.heading]+'.webp'),'ng-agent')??'');return c}
+// NG08 study/navigation is untimed. Prepare the same authored landmarks and
+// headings while its cover is visible; never offer controls with bare arrows.
+let ng08Scene=null,ng08Warm=null;
+function warmCity(retry=false){
+ if(!retry&&ng08Warm)return ng08Warm;
+ ng08Warm=(async()=>{
+  if(retry||!hasArt('NG08'))await (retry?preloadArt(['NG08']):ng08Index);
+  const ground=artImg('NG08',a=>a.role==='board');
+  const landmarks=LM.map(id=>artImg('NG08',a=>a.role==='landmark'&&a.id===id,'ng-art ng-landmark'));
+  const headings=['north','east','south','west'].map(id=>artImg('NG08',a=>a.role==='heading'&&a.path.endsWith('/'+id+'.webp'),'ng-agent'));
+  const scene=[ground,...landmarks,...headings];
+  if(scene.some(img=>!img))return null;
+  await Promise.all(scene.map(img=>img.decode()));
+  return {ground,landmarks,headings};
+ })().catch(()=>null);
+ return ng08Warm;
+}
+async function prepareCity(retry=false){
+ const owner=round,ticket=epoch,status=add('p','جارٍ تجهيز المدينة الدوارة…','muted');
+ status.setAttribute('role','status');
+ const current=()=>round===owner&&ticket===epoch&&root.contains(status)&&!document.hidden;
+ let deadline;
+ try{
+  const scene=await Promise.race([warmCity(retry),new Promise(resolve=>{deadline=setTimeout(()=>resolve(null),8000)})]);
+  if(!current())return;
+  if(scene){ng08Scene=scene;render();return}
+  status.textContent='تعذر تحميل صور المدينة الدوارة. لم تُحتسب الجولة.';
+  const retryButton=btn(root,'إعادة المحاولة',()=>{
+   retryButton.remove();status.remove();prepareCity(true)
+  },'retry-city','action');
+ }finally{clearTimeout(deadline)}
+}
+function cityCell(c,i,v){
+ c.append(ng08Scene.landmarks[i%16].cloneNode());
+ if(i===v.pos)c.append(ng08Scene.headings[v.heading]);
+ return c
+}
 function carNode(on){const s=el('span','','car');if(on){const i=artImg('NG15',a=>a.role==='vehicle-state'&&a.path.endsWith('/straight.webp'),'ng-car');if(i)s.append(i);else s.textContent='▰'}return s}
 // NG16 is untimed. Expose one coherent R09 scene only after the board,
 // all shape/texture combinations and both frames decode. Never save a blind guess.
@@ -78,7 +115,13 @@ async function prepareRadar(retry=false){
  }finally{clearTimeout(timeout)}
 }
 function radar(n,shape,texture,overlay){withArt(n,artImg('NG16',a=>a.role==='radar-piece'&&a.shape===shape&&a.texture===texture,'ng-art ng-radar'));if(overlay){const o=artImg('NG16',a=>a.path.endsWith((overlay==='reference'?'reference':'selection')+'.webp'),'ng-overlay');if(o)n.append(o)}return n}
-function render(){stopSteer();const v=round.view();root.replaceChildren();root.dataset.phase=v.phase;recordBrainRound(v);root.dataset.game=v.id;decorate(root,v.id);add('h2',titles[v.id]);add('p','جولة '+ar(v.seed)+' · درجة '+ar(v.level),'muted');
+function render(){stopSteer();const v=round.view();root.replaceChildren();root.dataset.phase=v.phase;recordBrainRound(v);root.dataset.game=v.id;
+ if(v.id==='NG08'){
+  root.classList.toggle('has-art',!!ng08Scene);
+  if(ng08Scene)root.style.setProperty('--ng-board','url("'+ng08Scene.ground.src+'")');
+  else root.style.removeProperty('--ng-board');
+ }else decorate(root,v.id);
+ add('h2',titles[v.id]);add('p','جولة '+ar(v.seed)+' · درجة '+ar(v.level),'muted');
  if(v.phase==='done'){result(v);return}if(v.phase==='cancelled'){add('p','أُلغيت الجولة بسبب انقطاع العرض أو تجاوز هامش التوقيت. لا نتيجة محتسبة.');btn(root,'جولة جديدة',newRound,'next','action');return}
  if(v.phase==='mask'){const mk=add('div','استعد للإجابة','mask');if(v.id==='NG24')withArt(mk,artImg('NG24',a=>a.role==='mask','ng-art ng-cover'));if(v.id==='NG04')withArt(mk,artImg('NG04',a=>a.role==='cover','ng-art ng-cover'));/* NG04/NG07 'cover' art is a concealment layer (cloth/sheet), not a title cover */const ticket=epoch;timer=setTimeout(()=>{if(ticket===epoch)act('maskComplete')},850);return}
  if(v.id==='NG04'){
@@ -86,9 +129,10 @@ function render(){stopSteer();const v=round.view();root.replaceChildren();root.d
   add('p',ar(v.index+1)+' / '+ar(v.total),'stat');withArt(add('h3','ما المقتنى الموجود في '+roomName(v.location)+'؟'),artImg('NG04',a=>a.role==='room'&&a.id===v.location,'ng-art ng-room-q'));const b=board(4,'answers');objects.forEach((x,i)=>withArt(btn(b,x,()=>act('choose',{choice:i}),'object-'+i,'choice'),artImg('NG04',a=>a.role==='shared-collectible'&&a.researchModelId===i,'ng-art ng-object')));return
  }
  if(v.id==='NG08'){
+  if(!ng08Scene){prepareCity();return}
   add('p',v.phase==='study'?'تعلم اتجاه البداية. في كل خطوة اختر الموقع التالي وفق الاتجاه النسبي.':'اتجاهك: '+headings[v.heading]+' · '+turns[v.command]);
   add('p','خطوة '+ar(v.index+1)+' / '+ar(v.total)+' · بعد الخطأ تعود للمسار الصحيح دون مضاعفة العقوبة.','muted');
-  const b=board(v.n,'city');for(let i=0;i<v.n*v.n;i++){if(v.phase==='study')b.append(cityCell(el('div',i===v.pos?(hasArt('NG08')?'':arrows[v.heading]):'','cell'+(i===v.pos?' current':'')),i,v));else{const c=cityCell(btn(b,i===v.pos?(hasArt('NG08')?'':arrows[v.heading]):'',()=>{const old=v.pos;act('move',{choice:i});if(round.view().phase==='play')feedback.textContent=round.view().pos===i?'انتقال صحيح.':'صُحح موقعك للمحطة التالية.'},'cell-'+i,'cell'+(i===v.pos?' current':'')),i,v);c.setAttribute('aria-label','خانة '+ar(i+1)+(i===v.pos?' موقعك الحالي، الاتجاه '+headings[v.heading]:''))}}
+  const b=board(v.n,'city');for(let i=0;i<v.n*v.n;i++){if(v.phase==='study')b.append(cityCell(el('div','','cell'+(i===v.pos?' current':'')),i,v));else{const c=cityCell(btn(b,'',()=>{const old=v.pos;act('move',{choice:i});if(round.view().phase==='play')feedback.textContent=round.view().pos===i?'انتقال صحيح.':'صُحح موقعك للمحطة التالية.'},'cell-'+i,'cell'+(i===v.pos?' current':'')),i,v);c.setAttribute('aria-label','خانة '+ar(i+1)+(i===v.pos?' موقعك الحالي، الاتجاه '+headings[v.heading]:''))}}
   if(v.phase==='study')btn(root,'ابدأ الملاحة',()=>act('begin'),'begin','action');return
  }
  if(v.id==='NG15'){
@@ -135,6 +179,6 @@ function render(){stopSteer();const v=round.view();root.replaceChildren();root.d
 $('#start').onclick=newRound;game.onchange=()=>{selectMode();openGame()};level.onchange=newRound;mode.onchange=newRound;
 bindFairResume({getRound:()=>roadTraining?null:round,stop,act,restart:newRound,redraw:render,notify:t=>{feedback.textContent=t}});
 // PHOENIX III: the game's start screen (cover) before its first round; no round exists meanwhile
-function openGame(){stop();sfx.stop();round=null;feedback.textContent='';coverGate(root,game.value,titles[game.value],newRound)}
+function openGame(){stop();sfx.stop();round=null;feedback.textContent='';if(game.value==='NG08')warmCity();coverGate(root,game.value,titles[game.value],newRound)}
 window.addEventListener('pagehide',stop);window.addEventListener('pageshow',()=>{if(!root.children.length&&round?.view().id==='NG15'&&round.view().phase==='study')render()});sfx.mount(document.querySelector('.setup'));selectMode();openGame();
-artReady.then(()=>{const v=round?.view?.();if(v&&!roadTraining)decorate(root,v.id)});
+artReady.then(()=>{const v=round?.view?.();if(v&&v.id!=='NG08'&&!roadTraining)decorate(root,v.id)});

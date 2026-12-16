@@ -18,14 +18,20 @@ export function publicItems(data,section){
  return section.puzzleIds.map(id=>ids.get(id)).filter(p=>p?.visibility==='normal');
 }
 const normalize=s=>String(s??'').normalize('NFKC').replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').toLowerCase().trim();
+// W03 R26 P53: live puzzle heading, not a replacement for its catalog title.
+const searchAliases=Object.freeze({pz_parm:normalize('تركيب الأثر')});
 export function searchPublic(data,query){
  const q=normalize(query);if(!q)return [];
  // Keep existing title results first. If none match, the library also offers
  // section-name search; project through the same public-only visibility gate.
  const row=(s,p)=>({id:p.id,title:p.title,sectionId:s.id,sectionTitle:s.title});
  const titles=data.sections.flatMap(s=>publicItems(data,s).filter(p=>normalize(p.title).includes(q)).map(p=>row(s,p)));
- if(titles.length)return titles;
- return data.sections.filter(s=>normalize(s.title).includes(q)).flatMap(s=>publicItems(data,s).map(p=>row(s,p)));
+ const matches=titles.length?titles:data.sections.filter(s=>normalize(s.title).includes(q)).flatMap(s=>publicItems(data,s).map(p=>row(s,p)));
+ // Existing title and section rows retain their order. An alternate heading
+ // can only append its own visible, otherwise-missing puzzle.
+ const aliases=new Set(Object.keys(searchAliases).filter(id=>searchAliases[id].includes(q)&&!matches.some(p=>p.id===id)));
+ if(aliases.size)for(const s of data.sections)for(const p of publicItems(data,s))if(aliases.delete(p.id))matches.push(row(s,p));
+ return matches;
 }
 export function validateCatalog(data){
  if(data?.schemaVersion!==2||!Array.isArray(data.puzzles)||!Array.isArray(data.sections)||!Array.isArray(data.campaign)||!Array.isArray(data.sideJourneys))throw Error('catalog schema');

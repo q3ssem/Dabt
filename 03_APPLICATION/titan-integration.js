@@ -41,8 +41,13 @@ export function initTitan({storage,doc=document,win=window}){
  doc.addEventListener('focusin',event=>{
   const target=event.target,screen=target.closest?.('#screen[data-cr-page]'),page=screen?.dataset.crPage;
   if(!keyboardFocus||!screen||target===screen||target.closest('dialog,[role="dialog"]'))return;
-  // Long search/category lists also pass under the sticky footer on a native Tab.
-  if(page!=='settings'&&(!['library','section','expeditions'].includes(page)||!target.matches('button:is(.search-item,.cr-puzzle-card)')))return;
+  // Native focus scrolling only accounts for the viewport, not the sticky navigation.
+  if(page!=='settings'){
+   const list=['library','section','expeditions'].includes(page)&&target.matches('button:is(.search-item,.cr-puzzle-card)');
+   const library=page==='library'&&target.matches('button:is(.cr-card,.journey-entry)');
+   const campaign=page==='campaign'&&target.matches('button:is(.g5-world,.chapter,.journal-entry)');
+   if(!list&&!library&&!campaign)return;
+  }
   function reveal(){
    if(!keyboardFocus||screen.dataset.crPage!==page||doc.activeElement!==target)return;
    const bar=doc.querySelector('body > nav[aria-label="التنقل الرئيسي"]');
