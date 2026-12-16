@@ -48,6 +48,8 @@ main header nav button:active{color:#12645f;transform:scale(.96)}
 .hand,.w01-moving{transition:transform 350ms cubic-bezier(.25,.1,.25,1)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media(max-height:745px){
+ /* W01 R14 compact title: cream ink on the tower, no panel. */
+ main h1,.intro p{color:#fff3d6;text-shadow:0 1px 2px #372614,0 0 5px #39281c;-webkit-text-stroke:1px #473017;paint-order:stroke fill}
  main{height:690px;--offset:-74px;--gear:368px;--dial:225px;--dial-mid:111px;--bell:505px;--status:581px;--bottom:631px;--title:2px}
  .tower-shell{height:765px}main h1{font-size:22px}.intro p{font-size:13px;top:27px}.intro img{top:0;height:48px;width:34px;right:35px}
  .r14-pair{margin-top:0}.gears small{line-height:15px}#bell{height:76px}#bell img{width:58px;height:64px;left:22px;top:1px}#bell img.r14-stars{width:76px;height:64px;left:13px;top:3px}

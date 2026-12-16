@@ -32,3 +32,11 @@ button:focus-visible{outline:3px solid #277969;outline-offset:-3px;z-index:4}
  .tools{top:635px}#play #laurels{width:38px;height:38px;top:553px;left:20px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* W01 P02 R09/R10: preserve the authored inner Arabic margins. A generic
+   runtime touch floor may grow these stones but must not shrink them. */
+#app .expert-choices button,#app .tools button{
+ min-width:max(134px,var(--runtime-touch,44px))!important;
+ min-height:max(46px,var(--runtime-touch,44px))!important;
+}
+#app .expert-choices button{padding-inline:23px;font-size:13px}
