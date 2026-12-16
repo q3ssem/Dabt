@@ -9,6 +9,12 @@ export default protectedStyle + `
 #app {background: url("${workshopScene}") center/cover no-repeat #f5efdf;}
 header {border-bottom-color:transparent;}
 header h1,.completion {color:#392b20;text-shadow:0 1px 2px #fff4da;}
+/* Keep glyph contrast independent of scene texture without shifting the header or the plaques. */
+header h1,header p,.completion,.guard p,.guard b,.feedback-text {
+ color:#302319;background-color:#fff5dd;border-radius:2px;box-decoration-break:clone;-webkit-box-decoration-break:clone;text-shadow:none;
+}
+header h1,header p {width:fit-content;max-width:100%;}
+.guard b {font-weight:700;}
 .guard,.guard.neutral,#feedback,#feedback[data-phase],footer button,#check,.stage-controls button,.stage-controls select,.doors button>b {
  border-color:transparent;border-style:solid;border-image:url("${workshopPlaque}") 90 145 90 145 fill stretch;
  background:transparent;box-shadow:none;border-radius:0;color:#38291a;

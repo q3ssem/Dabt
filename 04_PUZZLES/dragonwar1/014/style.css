@@ -47,3 +47,20 @@ html{background:#f5efdf}body{width:min(100%,430px);min-width:0;height:100dvh;bac
 
 /* Keep the workshop title ornament full-width while preserving host navigation. */
 header>div:last-child{flex:1;min-width:0}header h1{white-space:nowrap}
+
+/* GOLDEN: keep the organic canvas untouched; give the three action buttons a legible, compact dock. */
+#app>footer{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.65fr);align-items:stretch;gap:clamp(4px,1.4vw,8px);margin-block-start:2px}
+#app>footer>button{min-block-size:46px;min-inline-size:0;padding:3px 6px;border:1px solid #a5834f;border-radius:12px;background:#fff5dd;color:#34281c;line-height:1.2}
+#app>footer>#check{background:#285849;color:#fff9e7;border-color:#bb9b61}
+#app>footer>button:focus-visible{outline:2px solid #244f42;outline-offset:1px}
+#app>footer>button:disabled{color:#65513d;background:#eee3cb}
+@media(max-height:720px){
+  #app{gap:2px}
+  #app>footer{margin-block-start:1px}
+  .city-scene{max-width:min(100%,calc(100dvh - 355px))}
+  #app>footer>button{min-block-size:46px}
+}
+/* Reserve room for the action dock on the shortest supported viewport. */
+@media(max-height:720px){
+  #app main.city .city-scene{width:min(100%,365px);height:auto;max-width:365px}
+}
