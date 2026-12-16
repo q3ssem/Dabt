@@ -177,6 +177,8 @@ nav[aria-label="التنقل الرئيسي"]>button[data-page=brain]::before{ba
 .g5-brief>summary::before{inline-size:32px;block-size:32px}
 .g5-brief[open]>p{position:absolute;inset-inline:8px;inset-block-start:calc(100% + 4px);z-index:5;margin:0;padding:10px 14px;border-radius:14px;background:#FAF7F0;border:1px solid #C59B38;color:#261E16;line-height:1.6;box-shadow:0 8px 24px rgba(38,30,22,.16);animation:g5-fade 150ms linear both}
 .g5-brief>summary:focus-visible{outline:3px solid #C59B38;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.g5-brief[open]>p{animation:none}}
+html[data-motion=reduce] .g5-brief[open]>p{animation:none}
 
 /* Keep live labels separated from decorative artwork and let panels grow with Arabic text. */
 .g5-home { gap: clamp(7px, 2vw, 12px); }

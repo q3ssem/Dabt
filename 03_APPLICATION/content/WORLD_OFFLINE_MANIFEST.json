@@ -1118,8 +1118,8 @@
         },
         {
           "path": "03_APPLICATION/ui/g5-liquid.css",
-          "bytes": 22385,
-          "sha256": "cfa135a056e4d4b35573fc13b741dfc87ced2b17542e118e8b25edd93d277fc6"
+          "bytes": 22517,
+          "sha256": "2a650f24386179319586ee4b623923b54bceaa66098386edfe5bc88512bb3e27"
         },
         {
           "path": "03_APPLICATION/ui/g5-liquid.js",
@@ -2802,7 +2802,7 @@
           "sha256": "5ddd5faeaf663aebc6ea57c4afa27163c9145e4fdd20a580cfd5ed048e15b349"
         }
       ],
-      "totalBytes": 32731597
+      "totalBytes": 32731729
     },
     {
       "id": "brain",
@@ -3920,8 +3920,8 @@
         },
         {
           "path": "03_APPLICATION/ui/g5-liquid.css",
-          "bytes": 22385,
-          "sha256": "cfa135a056e4d4b35573fc13b741dfc87ced2b17542e118e8b25edd93d277fc6"
+          "bytes": 22517,
+          "sha256": "2a650f24386179319586ee4b623923b54bceaa66098386edfe5bc88512bb3e27"
         },
         {
           "path": "03_APPLICATION/ui/g5-liquid.js",
@@ -9159,7 +9159,7 @@
           "sha256": "64e9a2fb85ac51c34aebd25628e8e19100813c26a0c284eeb98df34142ea9519"
         }
       ],
-      "totalBytes": 63979626
+      "totalBytes": 63979758
     },
     {
       "id": "athran",
@@ -10277,8 +10277,8 @@
         },
         {
           "path": "03_APPLICATION/ui/g5-liquid.css",
-          "bytes": 22385,
-          "sha256": "cfa135a056e4d4b35573fc13b741dfc87ced2b17542e118e8b25edd93d277fc6"
+          "bytes": 22517,
+          "sha256": "2a650f24386179319586ee4b623923b54bceaa66098386edfe5bc88512bb3e27"
         },
         {
           "path": "03_APPLICATION/ui/g5-liquid.js",
@@ -12931,7 +12931,7 @@
           "sha256": "b5cc926c5ac3192aaffe82c33d6cf16faa2f5ae68e2ef3741f3ea41066380a6f"
         }
       ],
-      "totalBytes": 105019808
+      "totalBytes": 105019940
     }
   ]
 }
