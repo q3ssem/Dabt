@@ -15,4 +15,4 @@ const replay=replayModel({
 },level);
 export const model={...replay,won:raw=>{const s=replay.snapshot(raw);return !!s&&rules.solved(variant(s),s)}};
 const offlineAssets=['welcome','success','thinking','concerned'].map(pose=>`assets/${level.character}_${pose}.png`);
-export const createDriver=options=>createLegacyDriver(options,{E:model,createView,offlineAssets,number:'078',base:new URL('./',import.meta.url)});
+export const createDriver=options=>createLegacyDriver({...options,services:{...options.services,audio:undefined}},{E:model,createView,offlineAssets,number:'078',base:new URL('./',import.meta.url)});
