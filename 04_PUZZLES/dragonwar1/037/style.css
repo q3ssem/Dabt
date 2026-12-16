@@ -4,3 +4,8 @@ html,body{height:100%;background:#f5f1e7}main{height:100dvh;min-height:0;max-hei
 .dragons{gap:5px}.dragons button{border-color:#c5b28e}.dragons button.selected{outline:3px solid #216d60;background:#d8e8d4}.dragonfocus{border-block:1px solid #c7b18d;background:#eee6d3;padding:8px;min-height:154px}.dragonfocus img{height:150px;width:154px}.dragonfocus p{line-height:1.4}.dragonfocus strong{color:#174d49}.runes{gap:4px}.runes button{min-height:58px}.runes button.selected{background:#e8d2a6}.palette button{min-height:62px}details{background:#fff8e9;border:1px solid #c7b18d;border-radius:8px;padding:0 10px}details p{line-height:1.5;padding-bottom:8px}.choices button{font-size:15px}
 
 header nav button{font-size:14px;font-weight:700}
+
+/* W03 R26 P60: approved decorative heading and seventh-slot surround. */
+header h1{display:flex;align-items:center;gap:7px}
+h1::before{content:'';width:42px;height:45px;background:url('assets/w03-r26/dragon.webp') center/contain no-repeat;display:inline-block;flex:0 0 42px}
+.runes button:last-child{background-image:url('assets/w03-r26/cap.webp');background-position:center 1px;background-size:48px 48px;background-repeat:no-repeat}
