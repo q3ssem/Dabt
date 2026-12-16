@@ -32,7 +32,20 @@ function createView({ window, document, scope, send, assetBase }, { render, leve
   let state;
   let drag;
   let suppress = false;
-  const paint = () => render(board, level, state, ui);
+  let prepared=false;
+  const moves=new Set();
+  const stopMoves=()=>{for(const a of moves)a.cancel();moves.clear()};
+  const paint = () => {
+    render(board, level, state, ui);
+    if(!prepared){
+      for(const b of board.querySelectorAll('[data-piece]')){
+        const handle=board.ownerDocument.createElement('span');
+        handle.className='study-drag-handle';handle.textContent='⋮';
+        handle.setAttribute('aria-hidden','true');b.append(handle);
+      }
+      prepared=true;
+    }
+  };
 
   scope.listen(board, 'click', event => {
     if (suppress) {suppress=false;return;}
@@ -61,7 +74,7 @@ function createView({ window, document, scope, send, assetBase }, { render, leve
   scope.listen(board,'pointerdown',event=>{
     suppress=false;
     const button=event.target.closest('[data-piece]');
-    if (button && !state.solved) drag={i:Number(button.dataset.piece),x:event.clientX,y:event.clientY,id:event.pointerId};
+    if (button && event.isPrimary!==false && event.target.closest('.study-drag-handle') && !state.solved) drag={i:Number(button.dataset.piece),x:event.clientX,y:event.clientY,id:event.pointerId};
   });
   window.addEventListener('pointerup',event=>{
     if (!drag || drag.id!==event.pointerId) return;
@@ -78,17 +91,32 @@ function createView({ window, document, scope, send, assetBase }, { render, leve
 
   return {
     setState(raw, action, error) {
+      const before=state?.order?.slice();
+      stopMoves();
+      const move=before && action.type==='place' && !error &&
+        !board.ownerDocument.defaultView?.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches;
+      const slots=move?[...board.querySelectorAll('[data-slot]')]:[];
+      const src=slots.map(b=>b.getBoundingClientRect());
+      const tiles=move?[...board.querySelectorAll('[data-piece]')].map(b=>b.getBoundingClientRect()):[];
       state=model.snapshot(raw);
       if (action.type==='reset') {ui.active=0;ui.pin=null;drag=null;}
       ui.selected=null;
       ui.lastAction=action;
       paint();
       ui.lastAction=null;
+      if(move) slots.forEach((slot,p)=>{
+        const id=state.order[p]; if(id==null||before[p]===id)return;
+        const old=before.indexOf(id),a=old<0?tiles[id]:src[old],b=slot.getBoundingClientRect();
+        const img=slot.querySelector('img');if(!a||!img?.animate)return;
+        const x=a.left-b.left+(a.width-b.width)/2,y=a.top-b.top+(a.height-b.height)/2;
+        const anim=img.animate([{transform:`translate(${x}px,${y}px)`,opacity:.75},{transform:'none',opacity:1}],{duration:100,easing:'ease-out'});
+        moves.add(anim);anim.onfinish=anim.oncancel=()=>moves.delete(anim);
+      });
       const kind=state.solved?'success':error||action.type==='check'?'error':action.type==='hint'?'hint':'interact';
       feedback.textContent=state.solved?'أحسنتِ! اكتمل التحدي.':error||
         (kind==='hint'?model.hint(raw):kind==='error'?'أكملي الشروط والتوزيع ثم تحققي.':action.type==='reset'?'أعيدت البداية.':'');
       feedback.dataset.kind=feedback.dataset.phase=kind;
     },
-    dispose(){drag=null;board.replaceChildren();}
+    dispose(){stopMoves();drag=null;board.replaceChildren();}
   };
 }

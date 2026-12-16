@@ -13,19 +13,44 @@
 /* Keep the playable area below the title and controls in the central mount. */
 #board { flex: 1 0 auto; justify-content: flex-start; }
 
-/* W03 R26 P56 paint only; preserve shell and gameplay geometry. */
-main#app{background:transparent!important}
-main#app header{background:#fff7e3e8;border-radius:9px}
-h1{color:#4d381c}
-#rule{color:#4d381c}
-nav button{background:#fff5dfe8;color:#5b3e20}
-.witness{border-radius:9px;background:#fff7e7e8;color:#4a3520}
-.clock{background:#fff5dc7a;border-radius:12px;box-shadow:inset 0 0 0 1px #a98b56}
-.clock small{color:#543e22}
-.clock b{color:#214d46}
-.skyitem{color:#47331f;background:#fff5e0bf;border-radius:10px}
-.sky{outline-color:#a58b57;border-radius:8px}
-.timebar{background:#fff7e5e8;border-radius:9px;color:#47331f}
-#feedback{background:#fff8e5e8;color:#513e22}
-#feedback[data-kind=success]{color:#145f41}
-#feedback[data-kind=error]{color:#932d26}
+/* W03 R26 — P56 complete candidate; shell handles safe areas. */
+
+:host{background:transparent!important;direction:rtl}
+main#app{width:430px;height:932px;min-height:0;max-height:932px;padding:59px 18px 34px;gap:6px;background:transparent!important;overflow:auto;box-sizing:border-box}
+main#app header{min-height:82px;background:#fff7e3e8;padding:6px 9px;border-radius:9px}h1{font-size:23px;color:#4d381c}#rule{color:#4d381c;font-size:15px}nav button{min-height:44px;background:#fff5dfe8;color:#5b3e20}
+#board{flex:none;gap:6px;justify-content:flex-start}.witness{min-height:50px;border-radius:9px;padding:5px 8px;background:#fff7e7e8;color:#4a3520}.witness img{height:44px}
+.clockRow{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 8px;direction:ltr}.clock{padding:3px 4px;border:1px solid #a98b56;background:#fff5dc7a;border-radius:12px}.dialFace{width:94px;height:94px;min-width:44px;min-height:44px}.clock small{font-size:13px;color:#543e22}.clock b{font-size:16px;color:#214d46}
+.skyrow{gap:14px}.skyitem{font-size:14px;color:#47331f;background:#fff5e0bf;border-radius:10px;padding:4px}.sky{width:128px;height:128px;outline-color:#a58b57;border-radius:8px}
+.timebar{padding:4px 8px;background:#fff7e5e8;border-radius:9px;color:#47331f}.timebar input{height:48px;min-height:44px;margin:0}.workbench{height:22px}
+footer{min-height:52px}#check{min-height:48px}#feedback{background:#fff8e5e8;color:#513e22;min-height:46px}#feedback[data-kind=success]{color:#145f41}#feedback[data-kind=error]{color:#932d26}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+main#app{padding-block:12px 8px;height:874px;max-height:874px}
+#board[data-instant] .star,#board[data-instant] .hand{transition:none!important}
+@media(max-height:740px){main#app{padding-block:5px;gap:3px}.dialFace{width:80px;height:80px}.sky{width:110px;height:110px}}
+
+/* Fit verification in the portrait safe area without shrinking the touch surface. */
+main#app{padding-block:4px 6px;gap:4px}
+main#app header{padding-block:2px}
+main#app .clock small,main#app .clock b{line-height:1.15}
+main#app .clock{padding-block:2px}
+main#app .timebar{display:grid;grid-template-columns:auto 36px 1fr;align-items:center;gap:5px;padding:0 8px}
+.timebar label{font-size:14px}.timebar output{margin:0;font-size:20px}
+.timebar input{min-width:0}
+@media(max-height:740px){
+ main#app header{min-height:65px}.leader{height:64px}
+ .witness{padding-block:2px}.clockRow{gap:3px 8px}
+ main#app #board{gap:3px}.workbench{height:18px}
+}
+
+@media(max-height:740px){
+ main#app .clock b{font-size:15px}
+ main#app .clock small{font-size:14px}
+ main#app .dialFace{height:67px;width:67px}
+ main#app .sky{height:87px;width:87px}
+ main#app .skyitem{padding:1px 4px}
+ main#app .timebar{padding-inline:6px}
+ main#app .workbench{height:16px}
+ main#app .clockRow{gap:2px 8px}
+ main#app #board{gap:2px}
+}

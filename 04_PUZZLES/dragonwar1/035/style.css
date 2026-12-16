@@ -1,101 +1,54 @@
-@font-face{font-family:Tajawal;src:url(assets/tajawal-arabic-400-normal.woff2)}@font-face{font-family:Tajawal;src:url(assets/tajawal-arabic-700-normal.woff2);font-weight:700}*{box-sizing:border-box}html{background:#f5ebd7;color:#493522;font:17px Tajawal,Arial,sans-serif}body{margin:0}main{max-width:430px;margin:auto;min-height:100dvh;padding:max(59px,env(safe-area-inset-top)) 12px max(34px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px}header{display:flex;align-items:center;justify-content:space-between}h1{font-size:26px;margin:0}button,input,summary{touch-action:manipulation}button{font:inherit;color:inherit;min-width:48px;min-height:48px;border:1px solid #ad8650;border-radius:9px;background:#faefda;cursor:pointer;padding:4px}button:disabled{opacity:.78;cursor:default}button:active:not(:disabled){transform:scale(.96)}button:focus-visible{outline:3px solid #19766d}img{object-fit:contain;max-width:100%;pointer-events:none}header button{width:48px}header nav{display:flex;gap:5px}.intro{display:flex;align-items:center;gap:12px;min-height:110px}.intro img{height:112px;width:82px}.intro p{margin:0;line-height:1.5;font-size:18px}#board{display:flex;flex-direction:column;gap:9px;flex:1;justify-content:center}#feedback{min-height:56px;padding:9px 6px;text-align:center;line-height:1.35;color:#57432d;font-size:16px;border-top:1px solid #c9ab7f}#feedback.error{color:#9b392a}#feedback.success{color:#17695c;font-weight:bold}#feedback.hint{color:#725421}.small{font-size:14px;text-align:center;margin:0}.check{align-self:center;min-width:180px;background:#e5c58d;font-weight:bold;display:flex;align-items:center;justify-content:center;gap:8px}.check img{width:35px;height:35px}.selected{outline:3px solid #237a70;outline-offset:-3px;background:#e0ead8}.clocks{position:relative;isolation:isolate;display:grid;direction:rtl;grid-template-columns:repeat(2,minmax(0,1fr));padding:82px 38px 40px;gap:16px 4px;text-align:center}.clock{display:flex;flex-direction:column;align-items:center;gap:1px}.face{width:122px;max-width:100%;aspect-ratio:1;position:relative}.clock:nth-of-type(1){translate:-10px 10px}.clock:nth-of-type(1) .face{width:132px;aspect-ratio:300/280}.clock:nth-of-type(2){translate:7px 10px}.clock:nth-of-type(2) .face{aspect-ratio:286/300}.clock:nth-of-type(3){translate:-8px 0}.clock:nth-of-type(3) .face{aspect-ratio:293/300}.face>img:first-child{display:block;width:100%;height:100%;object-fit:contain}.hand{position:absolute;width:42%;height:auto;transform-origin:10.34% 45.85%;margin-left:-4.342%;margin-top:-4.16%;transition:transform .2s}.clock span{font-size:14px}.bellarea{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px}.gear{width:60px;height:60px;transition:transform .2s}.bell{border:none;background:transparent;display:flex;flex-direction:column;align-items:center;font-weight:bold}.bell img{height:105px;width:100px}.tick{text-align:center}.tickrow{display:flex;gap:8px;align-items:center;direction:ltr}.tickrow input{flex:1;min-width:0;accent-color:#20786e;height:48px;touch-action:pan-x}.tick output{font-size:26px;font-weight:bold}.crypt{display:grid;grid-template-columns:54px repeat(7,1fr);gap:0;align-items:center;width:100%}.colclue{min-height:72px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;line-height:1.1;padding-bottom:5px;font-weight:bold}.rowclue{text-align:center;font-size:16px;font-weight:bold}.cell{padding:0;border:0;background:none;width:100%;height:50px;min-width:0;min-height:48px}.cell img{width:100%;height:100%;object-fit:fill}.legend{display:flex;justify-content:center;gap:15px;font-size:14px}.legend span{display:flex;align-items:center;gap:3px}.legend img{width:24px;height:24px}.dragons,.palette,.runes{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}.dragons button{display:flex;flex-direction:column;align-items:center;padding:2px;font-size:13px}.dragons img{height:45px;width:100%}.dragonfocus{display:flex;gap:8px;align-items:center;min-height:94px}.dragonfocus img{height:106px;width:115px}.dragonfocus p{font-size:15px;margin:4px 0}.runes{grid-template-columns:repeat(7,1fr)}.runes button,.palette button{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;padding:1px;position:relative}.runes img,.palette img{width:40px;height:40px}.num{font-size:12px;line-height:1}.choices{display:flex;gap:5px;justify-content:center}.choices button{flex:1}details{font-size:14px}summary{min-height:44px;display:flex;align-items:center;cursor:pointer}details p{margin:0}.rules{font-size:15px}@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-html,body{height:100%;background:#f5f1e7}main{height:100dvh;min-height:0;max-height:932px;overflow:auto;gap:7px}main>*{flex-shrink:0}h1{color:#174d49}.intro{min-height:86px}.intro img{height:86px;width:63px}.intro p{font-size:16px;line-height:1.4}#board{min-height:0;justify-content:center;flex-shrink:0}#feedback{border-inline-start:3px solid #ab8550;border-top:0;background:#eee6d3;text-align:right;min-height:48px}#feedback.error{background:#f2dfd1}#feedback.success{background:#dce9d5}button{background:#fff8e9}.check{background:#286559;color:white}
-
-.tower-shell{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:fill}.clock strong{font-size:14px}.clock span{font-size:13px;white-space:nowrap}.bell img{height:88px;width:85px}.bellarea{gap:2px}.gear-dial{border:0;background:transparent;padding:0;min-width:60px;min-height:60px;touch-action:none;cursor:grab}.gear{width:58px;height:58px}.tickrow input{touch-action:pan-x}.tick label{display:block;font-size:16px}.tick output{font-size:22px}
-
-header nav button{font-size:14px;font-weight:700}
-.clock span{font-size:12px}
-
-
-
-.gears{display:grid;grid-template-columns:repeat(3,minmax(0,92px));justify-content:center;align-items:start;gap:2px}.gears button{display:flex;flex-direction:column;align-items:center;width:100%;min-height:48px;padding:1px 2px;border:0;background:transparent;font-size:15px}.gears img{display:block;width:86px;max-width:100%;height:auto;aspect-ratio:258/257;object-fit:contain}.gears span,.gears small{display:block}.gears small{font-size:12px;line-height:1.3}#feedback{line-height:1.4}
-
-
-/* Keep the authored board below the header inside the central mount. */
-#board { flex: 1 0 auto; justify-content: flex-start; }
-
-.hand,.gears img{transition:transform 290ms cubic-bezier(.28,.08,.22,1)}
-:host-context(html[data-motion=reduce]) .hand,:host-context(html[data-motion=reduce]) .gears img{transition:none!important}
-
-main{height:874px;padding:16px 14px;gap:6px}
-#board{gap:14px}
-#board .gears{grid-template-columns:repeat(3,minmax(0,107px));gap:10px}
-.gears [data-gear]{touch-action:pan-y;user-select:none;border-radius:16px;gap:2px}
-.gears button img{pointer-events:none}
-#board .active-gear{box-shadow:inset 0 0 0 2px #99723d;background:#f0e4c8}
-#board .gears small{font-size:14px}
-.clock strong{padding:2px 8px;border-radius:8px}
-.clock.linked strong{background:#14544d;color:#fff7db}
-.clock strong.noon{background:#ffde81;color:#382315}
-.coupling{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.coupling path{stroke:#0c6258;stroke-width:3;stroke-linecap:round;fill:none}
-#board .bell{min-height:74px}
-.clock strong{position:relative;z-index:2}.clock.linked{z-index:2}.coupling{z-index:1}
-
-/* G5 R04 */
-
-#board .gears{gap:2px;background:#b88f5233;border-block:2px solid #89603977;border-radius:14px}
-#board .gears button:not(.active-gear){background:transparent;border-color:transparent}
-#board .gears img{filter:drop-shadow(0 3px 2px #42291b61)}
-#board .coupling path{filter:drop-shadow(0 1px 1px #fff8cd)}
-
-
-/* OMEGA R02 · FIRST40 · pz_pclock — Gemini chime bell replaced by the R01 bell; the R01 vibration rings out only while the
-   player presses the bell (the check itself stays the engine's). Reduced motion: no vibration layer. */
-#bell{position:relative}
-#bell img{object-fit:contain}
-#bell::after{content:'';position:absolute;inset:-6px;background:url(assets/omega/vibration.webp) center/contain no-repeat;opacity:0;pointer-events:none;transition:opacity 120ms}
-#bell:active:not(:disabled)::after{opacity:.9}
-@media (prefers-reduced-motion:reduce){#bell::after{display:none}}
-html[data-motion=reduce] #bell::after{display:none}
-
-/* W01 approved R14: bind full three-layer assemblies using each protected gear's local center. */
-#board .gears .w01-gear-parts {display:block;position:relative;width:86px;max-width:100%;aspect-ratio:258/257;isolation:isolate;pointer-events:none}
-#board .gears .w01-gear-parts img {position:absolute;display:block;object-fit:contain;pointer-events:none;max-width:none;aspect-ratio:auto;filter:none}
-#board .gears .w01-moving {width:100%;height:100%;left:0;top:0;z-index:1}
-#board .gears .w01-mount,#board .gears .w01-axle {left:50%;top:50%;transform:translate(-50%,-50%);transition:none}
-#board .gears .w01-mount {width:112.903226%;height:112.903226%;z-index:0}
-#board .gears .w01-axle {width:36.559140%;height:36.559140%;z-index:2}
-
-/* Isolated visual adapter. Same current engine actions; workshop's mathematical gear identities run left to right. */
-main{position:relative; isolation:isolate;}
-#board{container-type:inline-size;position:relative;isolation:auto;}
-#board .clocks{display:block;position:relative;isolation:auto;height:78cqw;padding:0;}
-#board .tower-shell{position:absolute;width:100%;max-width:none;height:202cqw;inset:-38cqw 0 auto;object-fit:fill;opacity:1;z-index:-1}
-#board .clock{position:absolute;width:38.46%;translate:-50% 0;top:27cqw;left:27.36%;gap:0;}
-#board .clock:nth-of-type(2){top:0;left:50%}
-#board .clock:nth-of-type(3){left:72.64%}
-#board .clock .face{width:100%;aspect-ratio:330/312}
-#board .clock .hand{left:50%!important;top:50%!important;width:9.12%;margin-left:-4.56%;margin-top:-34.85%;transform-origin:50% 89.041096%;rotate:90deg}
-#board .gears{direction:ltr;position:absolute;top:72cqw;left:8%;right:8%;grid-template-columns:repeat(3,minmax(0,1fr));background:transparent;border:0;gap:4px}
-#board .gears button{direction:rtl;min-width:44px;min-height:44px}
-#board #bell{position:absolute;top:108cqw;left:50%;translate:-50% 0;min-width:44px;min-height:44px;}
-#board #bell:active:not(:disabled){transform:scale(.96)}
-#board{min-height:138cqw}
-
-/* One W01 tower with an optically quiet strip behind the instructions. */
-#board .tower-shell{width:calc(100% + 28px);left:-14px;right:auto;top:-42cqw;height:auto;aspect-ratio:851/1847;object-fit:contain}
-main>header{position:relative;margin-inline:30px;color:#302319}
-main>header h1{color:#302319;font-size:24px;background:rgba(255,245,221,.94);border-radius:8px;padding-inline:6px;text-shadow:none}
-main .intro{position:relative;margin-inline:29px;gap:4px}
-main .intro img{width:44px;height:70px;object-fit:contain}
-main .intro p{font-size:15px;line-height:1.3;color:#302319;text-shadow:none;background:rgba(255,245,221,.94);border-radius:8px;padding:3px 6px}
-#board .gears small{font-size:13px;line-height:1.15}
-#board #bell{top:111cqw}
-
-main>header nav{background:#fff5dd!important;border-radius:8px}
-main>header nav button:is(#hint,#reset){min-width:75px!important;width:auto!important;gap:3px;background:#fff5dd!important;color:#302319!important;border-radius:8px}
-#board .clock strong{font-size:13px;padding:1px 3px;white-space:nowrap}
-#board .clock:nth-of-type(2) strong{font-size:12px;padding:1px}
-#board .gears{top:76cqw;left:7%;right:7%;gap:0}
-#board .gears .w01-group{display:grid;justify-items:center;gap:1px;min-width:0}
-#board .gears .r14-pair{display:flex;direction:ltr;justify-content:center;width:100%}
-#board .gears .r14-pair button{display:grid;place-items:center;position:relative;width:min(50%,52px);height:clamp(44px,13cqw,52px);color:#12595d;font-size:27px;font-weight:bold;padding:0}
-#board .gears .r14-pair img{position:absolute;width:98%;height:98%;object-fit:contain;z-index:-1}
-#board .gears .r14-pair button{isolation:isolate}
-#board .gears .r14-fx{opacity:0;z-index:3;inset:-1% auto auto -7%;width:114%;height:102%}
-#board .gears small{font-size:12px;line-height:1.35;text-align:center;white-space:nowrap}
-#board #bell{top:calc(76cqw + 184px)}
-#board #bell .r14-stars{position:absolute;left:50%;translate:-50% 0;top:5px;width:98px;height:auto;pointer-events:none;opacity:0}
-#board #bell:disabled .r14-stars{opacity:1}
-#board{min-height:calc(76cqw + 320px)}
+@font-face{font-family:Tajawal;src:url(assets/tajawal-arabic-400-normal.woff2)}@font-face{font-family:Tajawal;src:url(assets/tajawal-arabic-700-normal.woff2);font-weight:700}
+/* W01 R14; owner-approved R13 unboxed typography. The external toolbar occupies 63px.
+   Scene coordinates follow the original 430-wide document and compact reference. */
+*{box-sizing:border-box}
+:host{font:16px Tajawal,Arial,sans-serif;color:#39281c}
+main{width:430px;height:865px;position:relative;isolation:isolate;overflow:hidden;--offset:-66px;--gear:calc(540px + var(--offset));--dial:calc(391px + var(--offset));--dial-mid:calc(267px + var(--offset));--bell:calc(680px + var(--offset));--status:calc(788px + var(--offset));--bottom:calc(855px + var(--offset));--title:calc(140px + var(--offset))}
+img{pointer-events:none;object-fit:contain;user-select:none}
+button{font:inherit;border:0;color:inherit;background:none;cursor:pointer;touch-action:manipulation;padding:0}
+button:disabled{opacity:.65;cursor:default}button:focus-visible{outline:3px solid #285f66;outline-offset:1px}
+main h1,.intro p,#feedback,.clock strong,.gears small,main header nav button,#bell{background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;color:#39281c;text-shadow:0 1px 1px #fff1d6,0 0 4px #fff0d5;text-align:center;font-weight:700;margin:0}
+main h1,.intro p{position:absolute;left:46px;width:338px;z-index:1}
+main h1{top:var(--title);font-size:25px;line-height:1.15}
+.intro p{top:calc(var(--title) + 29px);font-size:15px;line-height:18px}
+.intro img{position:absolute;right:39px;top:calc(var(--title) - 12px);width:42px;height:60px}
+main header nav{position:absolute;top:var(--bottom);left:73px;right:73px;display:flex;gap:7px;justify-content:center}
+main header nav button{flex:1;font-size:15px;text-decoration:underline;text-underline-offset:5px;text-decoration-color:#89683d88;min-height:52px}
+main header nav button:active{color:#12645f;transform:scale(.96)}
+.tower-shell{position:absolute;top:var(--offset);left:0;width:430px;height:932px;object-fit:fill;z-index:-1}
+.clock{position:absolute;top:var(--dial);left:124px;width:154.6154px;translate:-50% -73.09px;text-align:center}
+.clock:nth-of-type(2){top:var(--dial-mid);left:215px}
+.clock:nth-of-type(3){left:306px;width:155.1579px}
+.face{width:100%;aspect-ratio:330/312;position:relative}
+.face>img:first-child{display:block;width:100%;height:100%}
+.face .hand{position:absolute;left:50%!important;top:50%!important;width:14.1px;height:60.55px;margin-left:-7.05px;margin-top:-53.91px;rotate:90deg;transform-origin:50% 89.041096%}
+.clock strong{display:block;font-size:13px;line-height:18px;padding:2px;white-space:nowrap}
+.clock.linked strong{color:#14544d;text-decoration:underline;text-underline-offset:3px}
+.clock strong.noon{color:#135445}
+.gears{position:absolute;top:calc(var(--gear) - 47px);left:56px;display:grid;grid-template-columns:repeat(3,106px);direction:ltr}
+.w01-group{display:grid;justify-items:center;align-content:start;gap:0}
+.gears [data-gear]{width:94px;height:94px;display:grid;place-items:center;touch-action:none;user-select:none}
+.w01-gear-parts{display:block;isolation:isolate;width:93px;height:93px;position:relative}
+.w01-gear-parts img{display:block;position:absolute;top:50%;left:50%;translate:-50% -50%}
+.w01-moving{width:93px;height:93px;z-index:1}
+.w01-mount{width:105px;height:105px;z-index:0}
+.w01-axle{width:34px;height:34px;z-index:2}
+.r14-fx{width:106px;height:92px;opacity:0;z-index:3}
+.r14-pair{display:flex;gap:1px;margin-top:4px;direction:ltr}
+.r14-pair button{position:relative;display:grid;place-items:center;isolation:isolate;width:52px;height:52px;font-size:27px;line-height:1;color:#12595d;font-weight:bold}
+.r14-pair img{position:absolute;width:49px;height:49px;z-index:-1}
+.gears small{display:block;width:106px;font-size:12px;line-height:16px;white-space:nowrap}
+#bell{position:absolute;left:164px;top:var(--bell);width:102px;height:104px;font-size:13px;display:flex;justify-content:center;align-items:end}
+#bell img{position:absolute;top:2px;left:12px;width:78px;height:90px;transform-origin:50% 10.43%}
+#bell img.r14-stars{left:2px;top:9px;width:98px;height:88px;opacity:0}
+#bell:disabled img.r14-stars{opacity:1}
+#feedback{position:absolute;top:var(--status);left:48px;width:334px;min-height:40px;padding:5px 8px;font-size:14px;line-height:18px;display:flex;justify-content:center;align-items:center}
+#feedback,main header nav button{-webkit-text-stroke:2px #ffedcd;paint-order:stroke fill;text-shadow:0 0 5px #fff0d5}
+#feedback.error{color:#90382e}#feedback.success{color:#17695c}
+.hand,.w01-moving{transition:transform 350ms cubic-bezier(.25,.1,.25,1)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-height:745px){
+ main{height:690px;--offset:-74px;--gear:368px;--dial:225px;--dial-mid:111px;--bell:505px;--status:581px;--bottom:631px;--title:2px}
+ .tower-shell{height:765px}main h1{font-size:22px}.intro p{font-size:13px;top:27px}.intro img{top:0;height:48px;width:34px;right:35px}
+ .r14-pair{margin-top:0}.gears small{line-height:15px}#bell{height:76px}#bell img{width:58px;height:64px;left:22px;top:1px}#bell img.r14-stars{width:76px;height:64px;left:13px;top:3px}
+}

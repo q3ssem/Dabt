@@ -35,30 +35,7 @@ function highlight(index){
    if(affected)pair.push(label.parentNode.querySelector('.face'));
  });
  refs.gears.forEach((g,j)=>g.classList.toggle('active-gear',index===j));
- let network=panel.querySelector('.coupling');
- if(!network){
-   const ns='http://www.w3.org/2000/svg';
-   network=document.createElementNS(ns,'svg');
-   network.setAttribute('class','coupling');
-   network.setAttribute('aria-hidden','true');
-   network.append(document.createElementNS(ns,'path'));
-   panel.append(network);
- }
- const link=network.firstChild;
- link.removeAttribute('d');
- if(pair.length!==2)return;
- const rect=panel.getBoundingClientRect();
- network.setAttribute('viewBox','0 0 '+rect.width+' '+rect.height);
- const [[x,y,r],[u,v,t]]=pair.map(el=>{
-  const a=el.getBoundingClientRect();
-  return [a.x-rect.x+a.width/2,a.y-rect.y+a.height/2,a.width*.39];
- });
- const a=Math.atan2(v-y,u-x),dx=Math.cos(a),dy=Math.sin(a);
- if(!panel.ownerDocument.hidden&&panel.ownerDocument.documentElement.dataset.motion!=='reduce'&&!panel.ownerDocument.defaultView.matchMedia('(prefers-reduced-motion:reduce)').matches){
-   link.getAnimations().forEach(a=>a.cancel());
-   link.animate([{strokeDasharray:'3 7',strokeDashoffset:'20'},{strokeDasharray:'3 0',strokeDashoffset:'0'}],{duration:290});
- }
- link.setAttribute('d',`M ${x+r*dx} ${y+r*dy} Q ${(x+u)/2+dy*38} ${(y+v)/2-dx*38} ${u-t*dx} ${v-t*dy}`);
+ // The approved artwork stays unobstructed; linked values use text emphasis.
 }
 let refs,handAngles=null,gearAngles=null;
 const write=(el,k,v)=>{if(el[k]!==v)el[k]=v};
@@ -66,19 +43,23 @@ function paint(s,notice,action={}){
   if(!refs){mount(s);useLocalScene();refs={pairs:Array.from(board.querySelectorAll('[data-r14-turn]')),fx:Array.from(board.querySelectorAll('.r14-fx')),hands:Array.from(board.querySelectorAll('.hand')),labels:Array.from(board.querySelectorAll('.clock strong')),gears:Array.from(board.querySelectorAll('[data-gear]')),bell:board.querySelector('#bell'),hint:document.querySelector('#hint')};}
   const forward=action.type==='turn'&&handAngles!==null;
   const rebase=handAngles===null||action.type==='reset'||action.type==='restore';handAngles=s.hands.map((h,i)=>rebase?h*30:forward?dialAngle(handAngles[i],h,12,action.dir):handAngles[i]);gearAngles=s.turns.map((v,i)=>rebase?v*30:forward?dialAngle(gearAngles[i],v,12,action.dir):gearAngles[i]);
-  const instant=action.type==='reset'||action.type==='restore'||board.ownerDocument.hidden||board.ownerDocument.documentElement.dataset.motion==='reduce';
+  const instant=action.type==='reset'||action.type==='restore'||board.ownerDocument.hidden||board.ownerDocument.documentElement.dataset.motion==='reduce'||board.ownerDocument.defaultView.matchMedia('(prefers-reduced-motion: reduce)').matches;
   s.hands.forEach((h,i)=>{refs.hands[i].style.transition=instant?'none':'';write(refs.hands[i].style,'transform',`rotate(${handAngles[i]-90}deg)`);write(refs.labels[i],'textContent',`ساعة ${i+1}: ${ar(h)}`)});
   s.turns.forEach((turn,i)=>{const im=refs.gears[i].querySelector('.w01-moving');im.style.transition=instant?'none':'';write(im.style,'transform',`rotate(${gearAngles[i]}deg)`);write(refs.gears[i],'disabled',s.won)});
   refs.pairs.forEach(b=>write(b,'disabled',s.won));
   refs.fx.forEach((el,i)=>{
     el.getAnimations().forEach(a=>a.cancel());
-    if(forward && !instant && !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches && action.gear===i)
+    if(forward && !instant && !board.ownerDocument.defaultView.matchMedia('(prefers-reduced-motion: reduce)').matches && action.gear===i)
       el.animate([{opacity:1},{opacity:1}],350);
   });
   if(forward||rebase)highlight(forward?action.gear:-1);
   refs.labels.forEach((l,i)=>l.classList.toggle('noon',s.hands[i]===0));
   write(refs.bell,'disabled',s.won);write(refs.hint,'disabled',s.won);
-  const text=notice||(s.won?'تزامنت الساعات!':s.submitted?'لم تتزامن الساعات الثلاث.':'استنتج مجموع أثر التروس؛ اللفّ في الاتجاهين مسموح.');write(fb,'textContent',text);write(fb,'className',s.won?'success':s.submitted?'error':'')
+  if(action.type==='bell'&&!instant){
+    const art=refs.bell.querySelector('img');art.getAnimations().forEach(a=>a.cancel());
+    art.animate([0,12,-9,6,-3,0].map(v=>({transform:'rotate('+v+'deg)'})),{duration:750,easing:'ease-out'});
+  }else if(rebase)refs.bell.querySelector('img').getAnimations().forEach(a=>a.cancel());
+  const text=notice||(s.won?'تزامنت الساعات!':s.submitted?'لم تتزامن الساعات الثلاث.':'كل ترس يغيّر ساعتين. اختر اتجاه الدوران.');write(fb,'textContent',text);write(fb,'className',s.won?'success':s.submitted?'error':'')
 }
   let drag = null, suppressClick=false;
 board.addEventListener('pointerdown',ev=>{let b=ev.target.closest('[data-gear]');if(drag)return;suppressClick=false;if(b&&!b.disabled){highlight(+b.dataset.gear);drag={gear:+b.dataset.gear,x:ev.clientX,y:ev.clientY,id:ev.pointerId}}},{signal});

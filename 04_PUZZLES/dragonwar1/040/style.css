@@ -8,3 +8,35 @@
 
 /* Keep the playable area below the title and controls in the central mount. */
 #board { flex: 1 0 auto; justify-content: flex-start; }
+
+/* W03 R26 — P61 Elemental, scoped to the supplied legacy shadow. */
+
+:host{background:transparent!important;color:#493120;font-weight:700}
+main{position:relative;width:430px;height:932px;max-height:932px;min-height:0;padding:138px 13px 100px;gap:4px;background:transparent;overflow:auto;box-sizing:border-box;color:#493120;font-weight:700}
+header{min-height:58px;gap:7px}h1{font-size:28px;color:#56351d;font-weight:700;margin:0}#rule{font-size:15px;font-weight:700;line-height:1.3;color:#4d3321}.leader{width:39px;height:62px}nav{gap:5px;align-items:center}nav .clue-reader{flex:1.7;min-width:0;order:1}nav #hint{order:0;flex:1}nav #reset{order:2;flex:1}nav .clue-reader summary{font-size:15px}button{color:#235c50;background:transparent!important;border:0;border-radius:0;box-shadow:none;font-weight:700}nav button,#check{min-height:44px!important;font-size:17px;text-decoration:underline;text-underline-offset:4px;color:#235c50}nav button:focus-visible,#check:focus-visible,.royal:focus-visible,summary:focus-visible{outline:2px solid #236c5b;outline-offset:2px}#board{flex:1 0 auto;gap:4px;justify-content:flex-start}.clue-reader{font-size:16px;font-weight:700;text-align:center;color:#235c50;background:transparent;flex-shrink:0}.clue-reader summary{min-height:44px;display:flex;align-items:center;justify-content:center;text-decoration:underline;text-underline-offset:4px;cursor:pointer}.clue-reader[open]{position:absolute;inset:138px 13px 100px;z-index:20;display:flex;flex-direction:column;justify-content:center;padding:24px;background:#f8e4bc url(assets/experience/art/L01_BACKGROUND.webp) center/cover no-repeat;border:0;border-radius:10px;overflow:auto;box-shadow:0 5px 18px #472d1755}.clues{background:transparent;border:0;display:flex;flex-direction:column;gap:10px;padding:0;color:#493120;text-align:right;font-size:19px;font-weight:700;line-height:1.5}.clues li{border:0;padding:4px 0;min-height:unset}.clue-reader[open] summary{margin-bottom:10px}
+.dials{display:flex;flex-wrap:wrap;justify-content:center;align-content:center;direction:ltr;gap:7px 4px}.royal{display:block;width:calc((100% - 12px)/4);height:233px;min-height:233px;min-width:44px;position:relative;overflow:visible;color:#493120;isolation:isolate}.throne-art{width:100%!important;height:158px!important;left:0;top:0;background-size:contain!important;background-position:center!important;background-repeat:no-repeat;z-index:-1}.royal img.dial-art{width:58px;height:58px;left:50%;right:auto;top:154px;transform:translateX(-50%) rotate(var(--turn,0deg));transition:none;object-fit:contain;transform-origin:center}.royal:active img.dial-art{transform:translateX(-50%) rotate(var(--turn,0deg))}.royal .digit{width:58px;left:50%;right:auto;top:167px;transform:translateX(-50%);font-size:22px;line-height:30px;color:#54361d;text-shadow:none;font-weight:700}.royal .index{font-size:15px;line-height:20px;bottom:0;color:#20574d;direction:rtl}.dialInstruction{font-size:15px;font-weight:700;line-height:1.4;color:#4d3321;margin:2px 0}footer{grid-template-columns:80px 1fr;gap:5px;min-height:48px}#check{background:transparent;color:#235c50;border:0}#feedback{background:transparent!important;border:0;padding:0;font-size:15px;font-weight:700;min-height:0;line-height:1.35;color:#4d3321}#feedback[data-kind=error]{color:#932d26}#feedback[data-kind=success]{color:#145f41}
+.royal .index{font-size:14px;white-space:nowrap;line-height:20px}.throne-art{height:156px!important}.royal{height:233px;min-height:233px}.dials{gap:7px 4px}
+main#app{padding:76px 13px 48px;height:874px;max-height:874px}
+.clue-reader summary{min-height:var(--runtime-touch,44px)}
+.clue-reader[open]{inset:40px 13px 48px;z-index:30}
+.royal .digit{pointer-events:none}
+@media(max-height:740px){main#app{padding:10px 13px 16px}.clue-reader[open]{inset:12px}}
+.royal[data-dial="0"] .throne-art{background-image:url(assets/w03-elemental/king_1.webp)}
+.royal[data-dial="1"] .throne-art{background-image:url(assets/w03-elemental/king_2.webp)}
+.royal[data-dial="2"] .throne-art{background-image:url(assets/w03-elemental/king_3.webp)}
+.royal[data-dial="3"] .throne-art{background-image:url(assets/w03-elemental/king_4.webp)}
+.royal[data-dial="4"] .throne-art{background-image:url(assets/w03-elemental/king_5.webp)}
+.royal[data-dial="5"] .throne-art{background-image:url(assets/w03-elemental/king_6.webp)}
+.royal[data-dial="6"] .throne-art{background-image:url(assets/w03-elemental/king_7.webp)}
+
+main#app nav button,main#app #check,main#app nav summary{min-height:var(--runtime-touch,44px)!important}
+@media(max-height:740px){
+ main#app{padding-block:70px 8px;gap:2px;height:680px}
+ main#app header h1{font-size:23px}
+ main#app .royal{height:190px;min-height:190px}
+ main#app .throne-art{height:115px!important}
+ main#app .royal img.dial-art{top:111px;width:56px;height:56px}
+ main#app .royal .digit{top:123px}
+ main#app .clue-reader[open]{inset:8px 13px 8px}
+ main#app .dialInstruction{margin:0}
+}

@@ -22,4 +22,4 @@ const model={
   }
 };
 const base = new URL('./',import.meta.url);
-export const createDriver = options => createLegacyDriver(options, {E:model,createView,number:'040',base});
+export const createDriver = options => createLegacyDriver(options, {E:model,createView,number:'040',base,offlineAssets:['assets/w03-elemental/dial.webp']});

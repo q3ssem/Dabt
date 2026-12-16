@@ -22,7 +22,14 @@ let current=l.min;[...board.querySelectorAll('[data-clock]')].forEach((b,i)=>{b.
   return {
     setState(raw, action, error) {
       const state=model.snapshot(raw);
+      const instant=action.type==='reset'||action.type==='restore';
+      board.toggleAttribute('data-instant',instant);
       draw(state);
+      if(instant){
+        // Commit the restored pose before re-enabling motion for real user input.
+        void board.offsetWidth;
+        board.removeAttribute('data-instant');
+      }
       hint.disabled=check.disabled=state.solved;
       const note=action.type==='hint' ? model.hint(raw) : '';
       feedback.textContent=error || (state.solved?'نجحت! فُتح الطريق.':note||
