@@ -9217,8 +9217,8 @@
         },
         {
           "path": "04_PUZZLES/dragonwar1/050/view.mjs",
-          "sha256": "a770bd4d00833d2ec143acf27d2c49d920a882dd79e14b7832da5f56a57a2043",
-          "bytes": 8442
+          "sha256": "f8e449461d04f7a2730d6aaf60e7bd0bdb0f9d25d0a4a128f8e5bc01b811ea19",
+          "bytes": 8430
         },
         {
           "path": "04_PUZZLES/dragonwar1/replay-model.mjs",
@@ -9227,8 +9227,8 @@
         },
         {
           "path": "04_PUZZLES/dragonwar1/050/driver.mjs",
-          "sha256": "b0fa08e3f6895c6c0ddbda7270a2389b9434f20de7b433b352879e96c1d7aa1a",
-          "bytes": 1406
+          "sha256": "0d2f40713c81ed18f2302ab9c55bf779e2d2a5013cacba5ddb0827dc14e35625",
+          "bytes": 6185
         }
       ],
       "assets": [
@@ -9341,6 +9341,51 @@
           "path": "04_PUZZLES/dragonwar1/050/template.html",
           "sha256": "7d1940095390aff385ab479eacd46bd8df0d4e4b6b4986deb2e4a43d6974c3d4",
           "bytes": 577
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/050/assets/royal_audio/reject_01.m4a",
+          "sha256": "31dfff2a108a3495bbe6f2b611d65284e8db7063d63b9612649df236c3d49868",
+          "bytes": 3748
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/050/assets/royal_audio/reject_02.m4a",
+          "sha256": "90b6edb6e5dc1b2446e83773e4f5579e0f3b5d62a3be851a61fe26672ef13abd",
+          "bytes": 3760
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/050/assets/royal_audio/rotate_01.m4a",
+          "sha256": "90d420d3d47f5fe6d21794cf414c32d0aa4a08c8538cc9c8109644931214e88d",
+          "bytes": 7066
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/050/assets/royal_audio/rotate_02.m4a",
+          "sha256": "732ee71e7310580ba9465fec4f015e44f1142e2f8ef1738c838c95ebf5e04529",
+          "bytes": 6835
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/050/assets/royal_audio/rotate_03.m4a",
+          "sha256": "d25483a576c5e9c77f270a2208e9e35fdb90d49e5f7b879ed3118f37300e3bf1",
+          "bytes": 6779
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/050/assets/royal_audio/slide_01.m4a",
+          "sha256": "4ee395f157326da664e5b59e296bb1f98980bdf7f6f571bd90c7341959a0f4d1",
+          "bytes": 5679
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/050/assets/royal_audio/slide_02.m4a",
+          "sha256": "7dbbc3f2c6bc63fe7cea7310e8aaf40dc94e77d2a3c2e8faefc47fcb89115d96",
+          "bytes": 5686
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/050/assets/royal_audio/slide_03.m4a",
+          "sha256": "782a4e48a86c9aa354570d5ed35802682e36bac42f8273fb0e1d6e32f623b269",
+          "bytes": 5677
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/050/assets/royal_audio/won_01.m4a",
+          "sha256": "ab1f0d4599e4910d3bc0b325cb435fc6b14f3f769c3f1c55a804832c2862dd44",
+          "bytes": 10751
         }
       ]
     },
