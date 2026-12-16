@@ -5258,8 +5258,8 @@
         },
         {
           "path": "04_PUZZLES/dragonwar1/033/view.mjs",
-          "sha256": "0e948e6884e29bde70c914df7eb605cf27733cccd5f7ee987712b398cf4756d3",
-          "bytes": 10977
+          "sha256": "46f6ede487ad376ec1ead82f7654a735b3cfee5cef59a76cddfc7d20157400be",
+          "bytes": 11337
         },
         {
           "path": "04_PUZZLES/dragonwar1/replay-model.mjs",
@@ -5345,8 +5345,8 @@
         },
         {
           "path": "04_PUZZLES/dragonwar1/033/assets/g5/relic_piece_T.webp",
-          "sha256": "984aa982c94ff43c80e60d8397c6b4301e367a0f9ea06a110c1aa61ebab6fdf1",
-          "bytes": 39204
+          "sha256": "23784939c12d77f63ea0c4e1662e72c0f2a9a3fda20e89990bf88178c9b62736",
+          "bytes": 87434
         },
         {
           "path": "04_PUZZLES/dragonwar1/033/assets/hint.wav",

@@ -28,6 +28,12 @@ function paintTile(node, piece, pieceIndex, cellIndex, rotation=0) {
   node.style.backgroundPosition = `${x * 50}% ${y * 100}%`;
   node.style.rotate = `${rotation * 90}deg`;
 }
+// W03 P53 approved square-cell atlas preview; preserve canonical rotated bounds.
+function fitTray(node,cells) {
+  const w=1+Math.max(...cells.map(c=>c[0])),h=1+Math.max(...cells.map(c=>c[1]));
+  const unit=Math.min(68/w,62/h);
+  node.style.width=(unit*w)+'px';node.style.height=(unit*h)+'px';
+}
 function preview(piece, rotation, index) {
   const cells = shape(piece, rotation);
   const preview = el('div', 'piecepreview');
@@ -40,6 +46,7 @@ function preview(piece, rotation, index) {
     tile.style.gridRow = y + 1;
     preview.append(tile);
   });
+  fitTray(preview,cells);
   return preview;
 }
 // Stable board, tray and ceramic tiles: no per-action subtree replacement.
@@ -134,6 +141,7 @@ function preview(piece, rotation, index) {
       toggle(node.b,'selected',s.selected===i);toggle(node.b,'placed',!!s.placed[i]);
       if(node.rotation!==s.rot[i]){
         const sh=shape(L.pieces[i],s.rot[i]);
+        fitTray(node.previewNode,sh);
         node.previewNode.style.gridTemplateColumns=`repeat(${1+Math.max(...sh.map(p=>p[0]))},1fr)`;
         node.previewNode.style.gridTemplateRows=`repeat(${1+Math.max(...sh.map(p=>p[1]))},1fr)`;
         sh.forEach(([x,y],j)=>{node.tiles[j].style.gridColumn=x+1;node.tiles[j].style.gridRow=y+1;paintTile(node.tiles[j],L.pieces[i],i,j,s.rot[i]);});node.rotation=s.rot[i];
