@@ -3367,14 +3367,14 @@
     },
     "finish": {
      "opus": {
-      "path": "04_PUZZLES/dragonwar1/046/assets/experience/audio/finish.opus",
-      "sha256": "a97e10f88f58b0bd973e9d38d773a5e52ceea542555ee94bf84c4e0d9894ec06",
-      "bytes": 10252
+      "path": "04_PUZZLES/dragonwar1/046/assets/experience/audio/p35/finish_01.opus",
+      "bytes": 8545,
+      "sha256": "f3932d86488f7ea036f58ccd86c89a4a56f274b1d1f605c27910cf133df3cac0"
      },
      "wav": {
-      "path": "04_PUZZLES/dragonwar1/046/assets/experience/audio/finish.wav",
-      "sha256": "7630646432046422632049cc244148de729ae5295f54a6f1ad89c8eec7f021ca",
-      "bytes": 84524
+      "path": "04_PUZZLES/dragonwar1/046/assets/experience/audio/p35/finish_01.wav",
+      "bytes": 126764,
+      "sha256": "06389aea28a8244b630ea346b623b142a0c573012da9d4ddbfce47b9130bff2f"
      }
     },
     "settle": {
@@ -3388,6 +3388,42 @@
       "sha256": "e75190d486ad599c00a1bf22924b25b8d04c090fba0cb7feb970699fb5cfff8b",
       "bytes": 37484
      }
+    },
+    "paper_01": {
+     "opus": {
+      "path": "04_PUZZLES/dragonwar1/046/assets/experience/audio/p35/paper_01.opus",
+      "bytes": 3442,
+      "sha256": "9e0ab4d85347381fe6a28abcb6c51f7cc4950417e98c27bcf6725fab995b4ea4"
+     },
+     "wav": {
+      "path": "04_PUZZLES/dragonwar1/046/assets/experience/audio/p35/paper_01.wav",
+      "bytes": 49004,
+      "sha256": "36c540227dc6929efcd5aca216d42d7094f8e0402e0c59e9a0a16074cf192492"
+     }
+    },
+    "paper_02": {
+     "opus": {
+      "path": "04_PUZZLES/dragonwar1/046/assets/experience/audio/p35/paper_02.opus",
+      "bytes": 3370,
+      "sha256": "2cbb7493217e76b2aa5c52be9b7b2d7d3ccd02ca4bb116893fe75ab109c3ee70"
+     },
+     "wav": {
+      "path": "04_PUZZLES/dragonwar1/046/assets/experience/audio/p35/paper_02.wav",
+      "bytes": 49004,
+      "sha256": "cca91c62bdb293b2d1eaf64e4d8ba1cad8970da4603ae888ab4e13de14fef3ac"
+     }
+    },
+    "paper_03": {
+     "opus": {
+      "path": "04_PUZZLES/dragonwar1/046/assets/experience/audio/p35/paper_03.opus",
+      "bytes": 3462,
+      "sha256": "7cd5dd0d8d84aa60ce5cf7aea18437de6700982633e73257bad5d3a8753e3ea5"
+     },
+     "wav": {
+      "path": "04_PUZZLES/dragonwar1/046/assets/experience/audio/p35/paper_03.wav",
+      "bytes": 49004,
+      "sha256": "b92054711f09021509c9192c65d14bdeb65c665c8178dd3fe59eed25b9e597a2"
+     }
     }
    },
    "visual": {
@@ -3397,7 +3433,8 @@
      "bytes": 1849128
     }
    },
-   "policy": "play"
+   "policy": "play",
+   "paperSwap": true
   },
   {
    "game": "pz_plock",

@@ -128,6 +128,15 @@ export function createExperience({runtime,doc=globalThis.document,base,now=()=>p
    if(!b||!ok||b.policy==='menu-only'){history.push({game,route:'action',type:action?.type??null,accepted:!!ok,played:null,reason:!b?'not-approved':!ok?'not-accepted':'menu-only'});if(history.length>256)history.shift();return null}
    cancelSettle();sync();
    if(state.hidden||state.muted||state.measuring.has(game))return null;
+   if(game==='pz_plib'&&b.paperSwap){
+    if(action?.type!=='swap')return null;
+    stop();
+    const at=now(),last=state.last.get(game)??{};
+    if(at-(last.paperAt??-Infinity)<ENGAGE_GAP_MS)return null;
+    const n=(last.paperIndex??0)%3;
+    last.paperAt=at;last.paperIndex=n+1;state.last.set(game,last);
+    return cue(game,'paper_0'+(n+1));
+   }
    const named=b.actions?.[action?.type];
    if(named&&named!=='engage'&&named!=='settle')return cue(game,named);
    const wantsSettle=named==='settle'||!!(b.cues?.settle||b.replace?.settle);

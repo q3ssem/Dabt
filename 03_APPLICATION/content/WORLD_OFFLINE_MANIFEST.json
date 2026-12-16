@@ -163,8 +163,8 @@
         },
         {
           "path": "03_APPLICATION/app.js",
-          "bytes": 52951,
-          "sha256": "dc5977ca5fb5f2e2c5db2de489c82f7e5861b82ab83719f32f7238a53c0805e1"
+          "bytes": 53111,
+          "sha256": "525719d8f97b34f9cfe4e25439b1405fe07496ae1a5f6825f25cc07a5e3a0973"
         },
         {
           "path": "03_APPLICATION/brain-summary.js",
@@ -1133,8 +1133,8 @@
         },
         {
           "path": "03_APPLICATION/ui/g5-puzzles.js",
-          "bytes": 46159,
-          "sha256": "89083272e3205757c39cd84ddc32255e6b0b90d8a5ed4c1dc64af159a67c5c9c"
+          "bytes": 46119,
+          "sha256": "93d8a0de4df9de3afacc4e9988592ca14e4418e52e45d639bc0e4c0b15da15bf"
         },
         {
           "path": "03_APPLICATION/ui/g5-sea-sprites.js",
@@ -2802,7 +2802,7 @@
           "sha256": "5ddd5faeaf663aebc6ea57c4afa27163c9145e4fdd20a580cfd5ed048e15b349"
         }
       ],
-      "totalBytes": 32737572
+      "totalBytes": 32737692
     },
     {
       "id": "brain",
@@ -2965,8 +2965,8 @@
         },
         {
           "path": "03_APPLICATION/app.js",
-          "bytes": 52951,
-          "sha256": "dc5977ca5fb5f2e2c5db2de489c82f7e5861b82ab83719f32f7238a53c0805e1"
+          "bytes": 53111,
+          "sha256": "525719d8f97b34f9cfe4e25439b1405fe07496ae1a5f6825f25cc07a5e3a0973"
         },
         {
           "path": "03_APPLICATION/brain-summary.js",
@@ -3935,8 +3935,8 @@
         },
         {
           "path": "03_APPLICATION/ui/g5-puzzles.js",
-          "bytes": 46159,
-          "sha256": "89083272e3205757c39cd84ddc32255e6b0b90d8a5ed4c1dc64af159a67c5c9c"
+          "bytes": 46119,
+          "sha256": "93d8a0de4df9de3afacc4e9988592ca14e4418e52e45d639bc0e4c0b15da15bf"
         },
         {
           "path": "03_APPLICATION/ui/g5-sea-sprites.js",
@@ -9159,7 +9159,7 @@
           "sha256": "9c7c354a9c810f577aba9ccd90995bcf26f4f16e10aac7f4ef4fc8e0e639cc9b"
         }
       ],
-      "totalBytes": 63995850
+      "totalBytes": 63995970
     },
     {
       "id": "athran",
@@ -9322,8 +9322,8 @@
         },
         {
           "path": "03_APPLICATION/app.js",
-          "bytes": 52951,
-          "sha256": "dc5977ca5fb5f2e2c5db2de489c82f7e5861b82ab83719f32f7238a53c0805e1"
+          "bytes": 53111,
+          "sha256": "525719d8f97b34f9cfe4e25439b1405fe07496ae1a5f6825f25cc07a5e3a0973"
         },
         {
           "path": "03_APPLICATION/brain-summary.js",
@@ -10292,8 +10292,8 @@
         },
         {
           "path": "03_APPLICATION/ui/g5-puzzles.js",
-          "bytes": 46159,
-          "sha256": "89083272e3205757c39cd84ddc32255e6b0b90d8a5ed4c1dc64af159a67c5c9c"
+          "bytes": 46119,
+          "sha256": "93d8a0de4df9de3afacc4e9988592ca14e4418e52e45d639bc0e4c0b15da15bf"
         },
         {
           "path": "03_APPLICATION/ui/g5-sea-sprites.js",
@@ -12931,7 +12931,7 @@
           "sha256": "b5cc926c5ac3192aaffe82c33d6cf16faa2f5ae68e2ef3741f3ea41066380a6f"
         }
       ],
-      "totalBytes": 105025783
+      "totalBytes": 105025903
     }
   ]
 }
