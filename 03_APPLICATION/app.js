@@ -228,7 +228,7 @@ function presentCheckpoint(update){
  if(update.event==='transition')return;
  if(uxeGame!=='pz_pipe'&&!finishCue&&titan.settings.get().effects&&uxe?.state.bindings[uxeGame]?.policy!=='menu-only')completionSound(audio,update.event);
  const id=resolveRoute(location.hash,routes).id,item=routes.puzzles.find(p=>p.id===id&&p.visibility==='normal');if(!item)return;
- showCompletion(screen,{title:item.title,event:update.event,stage:update.stage,onNext:()=>{if(mount.isConnected){const next=host.stageInfo()?.next;if(next)stageGate?.show(next.id??next.stageId)}},onLibrary:()=>go('library')});
+ showCompletion(screen,{title:item.title,puzzleId:id,event:update.event,stage:update.stage,onNext:()=>{if(mount.isConnected){const next=host.stageInfo()?.next;if(next)stageGate?.show(next.id??next.stageId)}},onLibrary:()=>go('library')});
 }
 
 let disposeChoices=()=>{},disposeStageGate=()=>{},stageGate=null,disposePolish=()=>{};

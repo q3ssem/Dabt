@@ -19,13 +19,13 @@ export function syncStageControls(mount,info){
  if(selector){const bs=[...shadow.querySelectorAll(selector)];if(bs.length===info.order.length)bs.forEach((b,i)=>{const id=info.order[i];const disabled=!open.has(id),state=done.has(id)?'done':open.has(id)?'open':'locked';if(b.disabled!==disabled)b.disabled=disabled;if(b.dataset.crStageState!==state)b.dataset.crStageState=state;});}
 }
 export function completionSound(audio,event){if(audio.muted||document.hidden||!['stage','victory'].includes(event))return;try{const media=completionMedia(event);if(media)void audio.play(media);}catch{}}
-export function showCompletion(screen,{title,event,stage,onNext,onLibrary}){
+export function showCompletion(screen,{title,puzzleId,event,stage,onNext,onLibrary}){
  if(screen.querySelector('.cr-victory[open]'))return;
  const doc=screen.ownerDocument,dialog=doc.createElement('dialog');dialog.className='cr-victory';dialog.setAttribute('aria-label',event==='victory'?'اكتمل اللغز':'اكتملت المرحلة');
  const el=(tag,cls,text)=>{const n=doc.createElement(tag);n.className=cls;if(text)n.textContent=text;return n};
  /* G5 · W12 MOMENTS OF TRIUMPH: approved seal per event (puzzle solved / stage complete), live Arabic text; shown
     once per completion (the open-dialog guard above is the idempotency guard of M14.11). */
- const mark=doc.createElement('img');mark.className='cr-win-mark g5-win-seal';mark.alt='';mark.width=96;mark.height=96;mark.decoding='async';mark.src=new URL('./art/g5/'+(event==='victory'?'W12_UI_VICTORY_LAUREL_SEAL':'W12_UI_STAGE_CRYSTAL_BADGE')+'.webp',import.meta.url).href;
+ const mark=doc.createElement('img');mark.className='cr-win-mark g5-win-seal';mark.alt='';mark.width=96;mark.height=96;mark.decoding='async';mark.src=new URL(puzzleId==='pz_aarch'&&event==='victory'?'../../04_PUZZLES/dragonwar1/013/assets/w02-p37/L07_medal.webp':'./art/g5/'+(event==='victory'?'W12_UI_VICTORY_LAUREL_SEAL':'W12_UI_STAGE_CRYSTAL_BADGE')+'.webp',import.meta.url).href;
  const next=stage?.next;const h=el('h2','','أحسنت!'),sub=el('p','cr-win-title',event==='victory'?title+' — اكتمل اللغز':title+' — اكتملت المرحلة '+(stage.order.indexOf(stage.active)+1));
  const receipt=el('p','cr-win-saved','تم حفظ تقدمك');
  const close=()=>{dialog.close?.();dialog.remove();};
