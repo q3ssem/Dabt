@@ -183,7 +183,9 @@ html[data-motion=reduce] body.omega-lux .cr-victory{animation:none}
    lands on the live grid (omega-scene-anchor.js); fused games: the runtime veil is removed so pieces sit on the scene. */
 .playing-puzzle #screen[data-cr-page=puzzle][data-scene-anchored]{background-image:linear-gradient(180deg,#f7f1e3 0,#f7f1e3 calc(var(--om-scene-top,0px) - 1px),#f7f1e300 calc(var(--om-scene-top,0px) + 56px)),var(--uxe-scene)!important;background-size:100% 100%,var(--om-scene-size)!important;background-position:0 0,var(--om-scene-pos)!important;background-repeat:no-repeat!important}
 #screen[data-cr-page=puzzle][data-scene-anchored] .puzzle-runtime,#screen[data-cr-page=puzzle][data-uxe=pz_laser] .puzzle-runtime{background:transparent!important}
-.playing-puzzle #screen[data-cr-page=puzzle][data-uxe=pz_laser]{background-image:var(--uxe-scene)!important}
+/* Proposal only: leave the optics canvas to the signed W01 R10 inner main. */
+.playing-puzzle #screen[data-cr-page=puzzle][data-uxe=pz_laser]{
+ background-image:linear-gradient(180deg,rgba(255,250,240,0) 0%,rgba(255,250,240,.18) 28%,rgba(255,250,240,.4) 100%)!important}
 html[data-contrast=high] #screen[data-cr-page=puzzle] .puzzle-runtime{background:#FAF7F0!important}
 #screen[data-cr-page=puzzle][data-scene-anchored] .puzzle-runtime,#screen[data-cr-page=puzzle][data-uxe=pz_laser] .puzzle-runtime{text-shadow:0 0 3px #fff9ee,0 0 9px #fff9eee6,0 0 16px #fff9ee99}
 
