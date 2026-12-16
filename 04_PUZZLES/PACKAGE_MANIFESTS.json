@@ -13402,8 +13402,8 @@
         },
         {
           "path": "04_PUZZLES/dragonwar1/081/view.mjs",
-          "sha256": "d5dabb506d849f242bfe3b7b4f5a3eb4d48f9bf43314e7ba7253156615c41c3f",
-          "bytes": 4591
+          "sha256": "1048b1abe5d1e25395f1cc4ff8dec2714dd8082e98c5d7b9c8e646da0258203b",
+          "bytes": 5367
         },
         {
           "path": "04_PUZZLES/dragonwar1/runtime.mjs",

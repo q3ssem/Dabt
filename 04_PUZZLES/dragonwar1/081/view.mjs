@@ -15,9 +15,35 @@ function draw(root,l,s,act){if(!refs){mount(root,l,s,act);refs={harp:root.queryS
   const board=document.getElementById('board');
   const message=document.getElementById('msg');
   const doc=board.ownerDocument;let previousCount=null;
-  const stop=()=>{for(const a of board.getAnimations({subtree:true}))a.cancel()};
+  let pulseCleanup=null;
+  const stop=()=>{
+    pulseCleanup?.();pulseCleanup=null;
+    for(const a of board.getAnimations({subtree:true}))a.cancel();
+  };
+  // W02 R05: fixed ends on the original raster, 105 ms, no note audio.
+  const pulse=(original)=>{
+    if(!original||typeof original.animate!=='function')return;
+    const strips=Array.from({length:13},(_,i)=>{
+      const strip=original.cloneNode();strip.classList.add('pluck-strip');
+      // Equal strips align to the rendered string length at every host size.
+      strip.style.clipPath=`inset(${i/13*100}% -4px ${(12-i)/13*100}% -4px)`;
+      return strip;
+    });
+    original.after(...strips);original.style.visibility='hidden';
+    const animations=strips.map((strip,i)=>{
+      const amp=i===0||i===12?0:2*Math.sin(Math.PI*i/12);
+      return strip.animate([{translate:'0px 0px'},{translate:`${amp}px 0px`,offset:.19},
+        {translate:`${-.65*amp}px 0px`,offset:.43},{translate:`${.35*amp}px 0px`,offset:.67},
+        {translate:'0px 0px'}],{duration:105,easing:'linear'});
+    });
+    const clear=()=>{strips.forEach(node=>node.remove());original.style.removeProperty('visibility')};
+    pulseCleanup=clear;
+    animations[6].onfinish=()=>{if(pulseCleanup===clear){clear();pulseCleanup=null}};
+  };
   const allowMotion=()=>!doc.hidden&&!doc.defaultView.matchMedia('(prefers-reduced-motion: reduce)').matches&&doc.documentElement.dataset.motion!=='reduce';
   scope.listen(doc,'visibilitychange',()=>{if(doc.hidden)stop()});
+  for(const type of ['blur','pagehide'])scope.listen(doc.defaultView,type,stop);
+  scope.listen(doc,'pointercancel',stop);
   for(const type of ['hint','reset'])scope.listen(document.getElementById(type),'click',()=>send({type}));
   return {
     setState(raw,action,error){
@@ -25,15 +51,12 @@ function draw(root,l,s,act){if(!refs){mount(root,l,s,act);refs={harp:root.queryS
       const won=model.won(raw);
       stop();draw(board,level,state,send);
       if(action.type==='pluck'&&!error&&previousCount!==null&&state.notes.length===previousCount+1&&allowMotion()){
-        refs.notes.querySelector('.sounded')?.animate([{scale:'1.18'},{scale:'1'}],{duration:320});
-        const string=refs.images[action.note-1];if(string&&typeof string.animate==='function'){
-          string.getAnimations().forEach(a=>a.cancel());
-          string.animate([{translate:'0px 0px'},{translate:'3px 0px',offset:.13},{translate:'-2.1px 0px',offset:.32},{translate:'1.4px 0px',offset:.51},{translate:'-.7px 0px',offset:.72},{translate:'0px 0px'}],{duration:380-20*action.note,easing:'linear'});}
+        pulse(refs.images[action.note-1]);
       }previousCount=state.notes.length;
       const kind=won?'success':error||state.status==='error'&&action.type!=='hint'?'error':action.type==='hint'?'hint':'interact';
       message.textContent=won?'أحسنت! نجحت في التحدي.':error||(kind==='hint'?model.hint(raw):kind==='error'?'راجع ترتيب المحاولة.':'');
       message.dataset.state=message.dataset.phase=kind;
     },
-    dispose(){for(const effect of board.getAnimations({subtree:true}))effect.cancel();board.replaceChildren();}
+    dispose(){stop();board.replaceChildren();}
   };
 }
