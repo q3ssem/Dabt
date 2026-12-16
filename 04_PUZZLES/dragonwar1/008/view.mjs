@@ -78,18 +78,30 @@ function ScopedImage(){const image=new Image();scope.add(()=>{image.onload=null;
 const drawFlow=window.drawFlow;
 const root=document.querySelector('main'), E=window.Engine, KEY='mindlab.D8_R01.'+document.body.dataset.id;let state=initialState,lastAction=null,storageOK=true,activeGate=0;
 const riverCanvas=document.getElementById('river-map'),doc=riverCanvas.ownerDocument,win=doc.defaultView;
+const reducedMotion=win.matchMedia('(prefers-reduced-motion: reduce)');
 let fadeLayer=null,fadeEffect=null;
+const decoration=new Set();
 const stopFade=()=>{fadeEffect?.cancel();fadeEffect=null;fadeLayer?.remove();fadeLayer=null};
-const allowMotion=()=>!doc.hidden&&!win.matchMedia('(prefers-reduced-motion: reduce)').matches&&doc.documentElement.dataset.motion!=='reduce';
+const stopMotion=()=>{stopFade();for(const effect of decoration)effect.cancel();decoration.clear()};
+const allowMotion=()=>!doc.hidden&&!reducedMotion.matches&&doc.documentElement.dataset.motion!=='reduce';
+const syncMotion=()=>{if(!allowMotion())stopMotion()};
+function animateDecoration(node,frames,options){
+ const effect=node?.animate?.(frames,options);if(!effect)return;
+ decoration.add(effect);effect.finished.then(()=>decoration.delete(effect),()=>decoration.delete(effect));
+}
 function captureWater(){if(!allowMotion())return;stopFade();const layer=doc.createElement('canvas');layer.width=riverCanvas.width;layer.height=riverCanvas.height;layer.className='water-transition';layer.setAttribute('aria-hidden','true');layer.getContext('2d').drawImage(riverCanvas,0,0);riverCanvas.after(layer);fadeLayer=layer;}
 function fadeWater(){if(!fadeLayer)return;
  const blade=root.querySelector('.river-node[aria-pressed=true] img');
- if(blade)blade.animate([{rotate:'-28deg'},{rotate:'5deg'},{rotate:'0deg'}],{duration:330});
+ animateDecoration(blade,[{rotate:'-28deg'},{rotate:'5deg'},{rotate:'0deg'}],{duration:330});
  for(const badge of root.querySelectorAll('.flow-order')){
-  badge.animate([{backgroundPosition:'50% 100%'},{backgroundPosition:'50% 0%'}],{duration:420});
+  animateDecoration(badge,[{backgroundPosition:'50% 100%'},{backgroundPosition:'50% 0%'}],{duration:420});
  }
  const layer=fadeLayer;if(typeof layer.animate!=='function'){stopFade();return}const effect=layer.animate([{opacity:1},{opacity:0}],{duration:360,easing:'ease-in-out'});fadeEffect=effect;effect.finished.then(()=>{if(fadeEffect===effect)stopFade()}).catch(()=>{});}
-scope.listen(doc,'visibilitychange',()=>{if(doc.hidden)stopFade()});
+scope.listen(doc,'visibilitychange',syncMotion);
+scope.listen(reducedMotion,'change',syncMotion);
+if(win.MutationObserver){
+ scope.observe(new win.MutationObserver(syncMotion),doc.documentElement,{attributes:true,attributeFilter:['data-motion']});
+}
 const num=n=>String(n).replace(/\d/g,c=>'٠١٢٣٤٥٦٧٨٩'[c]);const dispatch=send;
 function button(label,action,pressed=false){const b=document.createElement('button');b.type='button';b.innerHTML=label;b.setAttribute('aria-pressed',String(pressed));b.onclick=()=>dispatch(action);return b}function put(id,node){document.getElementById(id).append(node)}function clear(id){document.getElementById(id).replaceChildren()}document.getElementById('submit').onclick=()=>dispatch({type:'submit'});document.getElementById('hint').onclick=()=>dispatch({type:'hint'});document.getElementById('reset').onclick=()=>dispatch({type:'reset'});function setStatus(message){document.getElementById('status').dataset.phase=E.result(state)?.won?'success':lastAction==='hint'?'hint':E.result(state)?'error':lastAction?'interact':'start';document.getElementById('status').textContent=message+(storageOK?'':' · تعذّر الحفظ المحلي')}
 let lastVolumes=[];const branches=[['س','ص'],['ع','ف'],['ف','ق'],['أ','ب'],['ب','ج'],['ج','أ']];function render(){drawFlow(state.gates);clear('clues');E.clues.forEach(([i,j,t])=>{const p=document.createElement('p');p.textContent=`${E.nodeNames[i]} + ${E.nodeNames[j]} = ${num(t)}`;put('clues',p)});clear('river-controls');
@@ -110,7 +122,7 @@ positions.forEach(([x,y],i)=>{
  node.textContent=title+' '+amount;
  if(i>0 && volume!=null)node.dataset.volume=String(volume);
  if(lastVolumes.length&&lastVolumes[i]!==volume&&volume!=null&&allowMotion())
-  node.animate([{outline:'3px solid #ad6316',scale:1.12},{outline:'0px solid transparent',scale:1}],{delay:i<3?0:i<6?85:165,duration:410,easing:'ease-out'});
+  animateDecoration(node,[{outline:'3px solid #ad6316',scale:1.12},{outline:'0px solid transparent',scale:1}],{delay:i<3?0:i<6?85:165,duration:410,easing:'ease-out'});
  if(i<6){
    const value=state.gates[i];
    const ratio=document.createElement('small');
@@ -179,5 +191,5 @@ if(number==='001'){
 const image=document.createElement('img');image.src=assetBase+'assets/coastal-lighthouse-r03.png';image.alt='منارة ساحلية للاتجاه';image.className='coastal-landmark';main.querySelector('.island').append(image);
 }
 });
-return {setState(v,a){const changed=a.type==='gate'&&v.gates.some((x,i)=>x!==state.gates[i]);if(changed){stopFade();captureWater()}else if(a.type==='reset'||a.type==='restore')stopFade();state=v;lastAction=a.type;if(a.type==='reset')activeGate=0;render();if(changed)fadeWater()},dispose(){stopFade()}};
+return {setState(v,a){const changed=a.type==='gate'&&v.gates.some((x,i)=>x!==state.gates[i]);if(changed){stopMotion();captureWater()}else if(a.type==='reset'||a.type==='restore')stopMotion();state=v;lastAction=a.type;if(a.type==='reset')activeGate=0;render();if(changed)fadeWater()},dispose(){stopMotion()}};
 }

@@ -21,10 +21,11 @@ export class SaveStore {
    // A save that the current driver cannot read must never be silently replaced.
    // Keep its exact bytes under a backup/export-compatible quarantine key before
    // writing new progress. Refuse on quota, collision, verification or read errors.
+   const compatible=value=>{
+    try{const x=JSON.parse(value);return !!x&&x.schemaVersion===(this.#station?2:1)&&x.id===id&&x.version===version&&Object.hasOwn(x,'state')&&validate(x.state)&&(!this.#station||(sameStationContext(x.owner,this.#station)&&typeof x.pendingCompletion==='boolean'))}catch{return false}
+   };
    if(previous!==null){
-    let compatible=false;
-    try{const x=JSON.parse(previous);compatible=!!x&&x.schemaVersion===(this.#station?2:1)&&x.id===id&&x.version===version&&Object.hasOwn(x,'state')&&validate(x.state)&&(!this.#station||(sameStationContext(x.owner,this.#station)&&typeof x.pendingCompletion==='boolean'))}catch{}
-    if(!compatible){
+    if(!compatible(previous)){
      const archive=key+':quarantine:unification-r02:'+checksum(previous);
      if(archive.length>300)return false;
      const existing=this.storage.getItem(archive);
@@ -32,10 +33,15 @@ export class SaveStore {
      if(existing===null)this.storage.setItem(archive,previous);
      if(this.storage.getItem(archive)!==previous)return false;
     }
-    if(this.storage.getItem(key)!==previous)return false;
    }
+   // Check absent slots too: another tab can create the first save during preparation.
+   if(this.storage.getItem(key)!==previous)return false;
    this.storage.setItem(key,raw);
-   if(this.storage.getItem(key)!==raw){
+   const observed=this.storage.getItem(key);
+   if(observed!==raw){
+    // A different valid checkpoint can belong to a concurrent tab. Never
+    // roll it back or delete it merely because our own verification lost.
+    if(compatible(observed))return false;
     // Best-effort rollback; incompatible old data already has a verified archive.
     if(previous!==null)this.storage.setItem(key,previous);else this.storage.removeItem?.(key);
     return false;
