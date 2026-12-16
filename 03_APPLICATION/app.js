@@ -38,7 +38,10 @@ generation.start();let enginePackages=null;
 const progress=new Progress(storage,{namespace:'dragonwar1-library'}),registry=new Registry(),host=new Host(registry,{audio,save:new SaveStore(storage),progress,stagePolicy:createStagePolicy,onCheckpoint:presentCheckpoint});
 /* UXE: unified experience layer. Only owner-approved bindings (experience/runtime.json) are ever used; with none,
    it does nothing. Cues follow the shell's own mute, effects setting and visibility. */
-let uxe=null,uxeGame=null,completionEpoch=0;const experienceReady=loadExperience({settings:()=>({sound:!audio.muted,effects:titan.settings.get().effects!==false})}).then(x=>{uxe=x;return x}).catch(()=>null);
+let uxe=null,uxeGame=null,completionEpoch=0;const experienceReady=loadExperience({
+ // 046: relinquish the generated tone only when the approved player takes the cue.
+ onCueStart(game){if(game==='pz_plib'&&uxeGame===game)audio.stop()},
+ settings:()=>({sound:!audio.muted,effects:titan.settings.get().effects!==false})}).then(x=>{uxe=x;return x}).catch(()=>null);
 /* UXE R02: observe each action's RESULT at the shell. host.dispatch is wrapped on this instance only (CORE VI file
    untouched); the engine's own call path (services.dispatch → this.dispatch) and its return value are unchanged. */
 {

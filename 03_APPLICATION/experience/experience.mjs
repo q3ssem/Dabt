@@ -51,7 +51,7 @@ export function pickFormat(canPlay){
  return ok('audio/ogg; codecs="opus"')?'opus':ok('audio/wav')||ok('audio/wave')?'wav':null;
 }
 
-export function createExperience({runtime,doc=globalThis.document,base,now=()=>performance.now(),makeAudio=src=>new Audio(src),settings=()=>({sound:true,effects:true}),fetchJson=null}={}){
+export function createExperience({runtime,doc=globalThis.document,base,now=()=>performance.now(),makeAudio=src=>new Audio(src),onCueStart=null,settings=()=>({sound:true,effects:true}),fetchJson=null}={}){
  const bindings=Object.create(null);
  for(const b of runtime?.games??[])bindings[b.game]=b;
  const state={enabled:runtime?.enabled!==false,bindings,muted:false,hidden:false,measuring:new Set(),last:new Map()};
@@ -100,7 +100,7 @@ export function createExperience({runtime,doc=globalThis.document,base,now=()=>p
   const last=state.last.get(game)??{};
   if(name==='engage')last.engage=at;if(name==='settle')last.settle=at;if(name==='finish'||name==='exit')last.finishFor=completion;state.last.set(game,last);
   const a=mediaFor(game,d.cue);if(!a)return null;
-  stop();current=a;try{a.currentTime=0;const p=a.play();p?.catch?.(()=>{})}catch{}
+  stop();current=a;try{a.currentTime=0;const p=a.play();p?.catch?.(()=>{});onCueStart?.(game,d.cue)}catch{}
   return d.cue;
  }
  // Art: approved roles of a game as CSS custom properties (--uxe-<role>) on the element that hosts the
