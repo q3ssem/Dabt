@@ -20,6 +20,14 @@ let values=Array(l.digits).fill(null);const dials=[...board.querySelectorAll('.r
   document.querySelector('nav').append(reader);
   const dials=[...board.querySelectorAll('.dial-art')];
   const stop=()=>{for(const dial of dials)for(const a of dial.getAnimations())a.cancel()};
+  const doc=board.ownerDocument, win=doc.defaultView;
+  const motion=win.matchMedia('(prefers-reduced-motion: reduce)');
+  const reduced=()=>doc.hidden||motion.matches||doc.documentElement.dataset.motion==='reduce';
+  const respectMotion=()=>{if(reduced())stop()};
+  scope.listen(doc,'visibilitychange',respectMotion);
+  scope.listen(win,'pagehide',stop);
+  scope.listen(motion,'change',respectMotion);
+  scope.observe(new win.MutationObserver(respectMotion),doc.documentElement,{attributes:true,attributeFilter:['data-motion']});
   const close=()=>{reader.open=false;summary.focus({preventScroll:true})};
   scope.listen(reader,'toggle',()=>{
     summary.textContent=reader.open?'العودة إلى العروش':'قرائن الملوك السبعة';
@@ -44,7 +52,7 @@ let values=Array(l.digits).fill(null);const dials=[...board.querySelectorAll('.r
         if(error||action.type!=='dial'||action.index!==i||previous[i]===state.value[i]||state.solved)return;
         for(const a of dial.getAnimations())a.cancel();
         const start=(previous[i]??0)*36,delta=(end-start+540)%360-180;
-        if(!delta||globalThis.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+        if(!delta||reduced())return;
         const frame=angle=>({transform:`translateX(-50%) rotate(${angle}deg)`});
         dial.animate([frame(start),frame(start+delta)],{duration:120,easing:'cubic-bezier(.22,.72,.32,1)'});
       });

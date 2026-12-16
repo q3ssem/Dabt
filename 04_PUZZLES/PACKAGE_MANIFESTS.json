@@ -6977,8 +6977,8 @@
         },
         {
           "path": "04_PUZZLES/dragonwar1/040/view.mjs",
-          "sha256": "1eb485c4942fff0c86b2d2710b5c61e66c83b575050c47f1cd95d6d42106698f",
-          "bytes": 5317
+          "sha256": "b7e1b2777c6914a1981c2df257405157fb1977e0c46e78165883bc1532101a3f",
+          "bytes": 5792
         },
         {
           "path": "02_CORE/tone.js",
@@ -10965,8 +10965,8 @@
         },
         {
           "path": "04_PUZZLES/dragonwar1/060/view.mjs",
-          "sha256": "efb57e6fe4e9ea0b0a7f60b40ab1bf23bb9ef344118e4376bac1d8985aceaeac",
-          "bytes": 2600
+          "sha256": "ed09bcb8af26a8ee11b5e74d082b45dd52db7673f4a106162f974a46787977d3",
+          "bytes": 4949
         },
         {
           "path": "04_PUZZLES/dragonwar1/060/engine.js",
@@ -11062,8 +11062,8 @@
         },
         {
           "path": "04_PUZZLES/dragonwar1/060/style.css",
-          "sha256": "fbb1a20e6cbd215348d3c3a80f98137986be0b13fa5127776e7ecc6c597f88bb",
-          "bytes": 4048
+          "sha256": "8281adf63f00838a264726da9be3f83c9e7dfaafdc4a2a81daaf916c60ae7c4d",
+          "bytes": 4100
         },
         {
           "path": "04_PUZZLES/dragonwar1/060/template.html",
@@ -13601,8 +13601,8 @@
         },
         {
           "path": "04_PUZZLES/dragonwar1/078/view.mjs",
-          "sha256": "3aa22d79a98af7f67c0482b6974da52493f023c20fa5c447f19514af0ed02b58",
-          "bytes": 5845
+          "sha256": "83d00c3f8153ff3a16b15670fce73a25e90c48689f53d2ae27b57320f4212d1a",
+          "bytes": 6084
         },
         {
           "path": "04_PUZZLES/dragonwar1/replay-model.mjs",
@@ -13698,8 +13698,8 @@
         },
         {
           "path": "04_PUZZLES/dragonwar1/078/style.css",
-          "sha256": "1a826262cf981ce33ce1a2802d48cba0e39b977d5d31638cbd440d26bc36be09",
-          "bytes": 2806
+          "sha256": "4221986c64c3a11e5b25ec9288e7e05ddaad78b396a5eb5cafed778dda89844a",
+          "bytes": 3699
         },
         {
           "path": "04_PUZZLES/dragonwar1/078/template.html",

@@ -32,3 +32,21 @@ main#app .message{font-size:12px;min-height:17px}
 main#app .tools{display:flex;justify-content:center;gap:5px}
 main#app .tools button{width:112px;background:url(assets/w02-r06/slip.webp) center/100% 100% no-repeat}
 @media(prefers-reduced-motion:reduce){main#app *,main#app *::before{animation:none!important;transition:none!important}}
+
+/* Keep the riddle, lexicon and feedback legible after narrow-screen host zoom.
+   Do not shrink the keyboard or cipher touch rectangles to fit the viewport. */
+main#app header p,main#app .bank,main#app .message,main#app .keyboard #clear{font-size:14px;line-height:1.25}
+main#app header p{font-weight:600}
+main#app .message{text-align:center;min-height:1.25em;padding:0 8px;display:grid;place-items:center}
+main#app .lex-page{min-width:0;overflow-wrap:break-word}
+@media(max-height:740px){
+ main#app{gap:1px;padding:3px 5px 3px}
+ main#app header{min-height:57px;padding:0 6px;gap:3px}
+ main#app header>div{padding:3px 5px 5px}
+ main#app header .crest{width:38px;height:43px}
+ main#app header img{width:38px;height:45px}
+ main#app h1{font-size:24px;line-height:1.05;margin-bottom:3px}
+ main#app .play{gap:1px}
+ main#app .journal{gap:0;padding-block:6px}
+ main#app .tools button{width:100px}
+}
