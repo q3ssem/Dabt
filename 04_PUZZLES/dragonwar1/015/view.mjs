@@ -1,28 +1,155 @@
-import {renderStable} from '../runtime.mjs';
 import definition from './definition.mjs';
-export function createView({window,document,scope,initialState,send,tone,D8Audio,assetBase}){
-const E=window.Engine;
-let previousSerial=null;
-function paint(s,area,send){for(const a of area.getAnimations({subtree:true}))a.cancel();area.replaceChildren();area.className='drift';const d=s.definition;
- const note=document.createElement('p');note.className='rule';note.textContent='تبدأ الرحلات من اليمين. اتبع كل سهم فورًا، والدوامة تبتلع الحمولة. حمّل المراسي بالأغراض المطابقة لآثار الشاطئ؛ كل غرض مرة واحدة.';area.append(note);
- const chart=document.createElement('div');chart.className='chart';chart.setAttribute('aria-label','خريطة التيارات: من اليمين إلى الشاطئ الأيسر');const coast=document.createElement('img');coast.className='coast';coast.src=assetBase+'assets/coast.png';coast.alt='';chart.append(coast);
- const field=document.createElement('div');field.className='field';field.style.backgroundImage='url('+assetBase+'assets/water.png)';for(let row=0;row<d.height;row++)for(let col=0;col<d.width;col++){let k=row*d.width+col,cell=document.createElement('span');cell.className='current';cell.style.left=col*38+'px';cell.style.top=row*46+'px';cell.textContent={L:'←',U:'↑',D:'↓'}[d.field[k]];field.append(cell)}chart.append(field);
- const whirl=document.createElement('img');whirl.src=assetBase+'assets/w02-r18c/L03_whirlpool.webp';whirl.className='whirlpool';whirl.alt='دوامة تبتلع الغرض';whirl.style.left=48+(d.sink%d.width)*38+'px';whirl.style.top=Math.floor(d.sink/d.width)*46+'px';chart.append(whirl);const sinkLabel=document.createElement('span');sinkLabel.className='sink-label';sinkLabel.style.left=48+(d.sink%d.width)*38+'px';sinkLabel.style.top=Math.floor(d.sink/d.width)*46+'px';sinkLabel.textContent='دوامة';chart.append(sinkLabel);
- d.finds.forEach(f=>{const image=document.createElement('img');image.src=assetBase+(d.objects[f.object].icon==='anchor.png'?'assets/w02-r18c/L02_anchor_trace.webp':'assets/'+d.objects[f.object].icon);image.className='shore-find';image.style.top=f.row*46+'px';image.alt='أثر '+d.objects[f.object].name+' على الشاطئ';chart.append(image)});
- d.starts.forEach((row,i)=>{const b=document.createElement('button');b.className='dock'+(s.selected===i?' chosen':'');b.dataset.action='ship:'+i;b.style.top=row*46+'px';b.setAttribute('aria-label','مرسى '+d.shipNames[i]);b.setAttribute('aria-pressed',String(s.selected===i));b.disabled=s.won;const value=s.assignments[i];d.objects.forEach((o,j)=>{const im=document.createElement('img');im.src=assetBase+'assets/'+o.icon;im.alt=o.name;im.style.display=value===j?'':'none';b.append(im)});const label=document.createElement('span');label.textContent=String(i+1).replace(/\d/g,c=>'٠١٢٣٤٥٦٧٨٩'[c]);label.style.display=value===null?'':'none';b.append(label);chart.append(b)});
- d.objects.forEach((o,j)=>{const image=document.createElement('img');image.className='cargo';image.dataset.cargo=j;image.src=assetBase+'assets/'+o.icon;image.alt='';const voyage=s.voyages?.find(v=>v.object===j);image.style.display=voyage?'':'none';if(voyage){const last=voyage.path.at(-1);image.style.left=voyage.sunk?48+(last%d.width)*38+4+'px':'7px';image.style.top=(voyage.sunk?Math.floor(last/d.width):voyage.landing)*46+6+'px';image.style.opacity=voyage.sunk?'.45':''}chart.append(image)});
 
- area.append(chart);const label=document.createElement('p');label.className='inventory-label';label.textContent=s.selected===null?'اختر مرسى من الأرقام على اليمين، ثم المس غرضًا.':'حمولة '+d.shipNames[s.selected];area.append(label);
- const bank=document.createElement('div');bank.className='inventory';d.objects.forEach((o,i)=>{let b=document.createElement('button');b.dataset.action='object:'+i;b.disabled=s.won;b.className=s.selected!==null&&s.assignments[s.selected]===i?'chosen':'';const img=document.createElement('img');img.src=assetBase+'assets/'+o.icon;img.alt='';const caption=document.createElement('span');caption.textContent=o.name;b.append(img,caption);bank.append(b)});area.append(bank);
- const list=document.createElement('p');list.className='assignments';list.textContent=d.shipNames.map((name,i)=>name+': '+(s.assignments[i]===null?'…':d.objects[s.assignments[i]].name)).join(' | ');area.append(list);
+// W02 P39. Chart coordinates and layer roles are taken from the approved
+// scene. Only the live engine supplies assignments, routes and landings.
+export function createView({window,document,scope,send,assetURL}){
+  const model=window.Engine,d=definition;
+  const chart=document.querySelector('.chart');
+  const bank=document.querySelector('.inventory');
+  const feedback=document.getElementById('feedback');
+  const label=document.querySelector('.inventory-label');
+  const doc=chart.ownerDocument, browser=doc.defaultView;
+  const objects=['L03_jar','L03_trunk','L03_anchor','L03_bell','L03_whirlpool'];
+  const traces=['L02_jar_trace','L02_trunk_trace','L02_anchor_trace','L02_bell_trace'];
+  const x=col=>84+col*37;
+  const y=row=>28+row*59;
+  const dockX=390;
+  const position=(node,px,py)=>{
+    node.style.left=px+'px';
+    node.style.top=py+'px';
+    return node;
+  };
+  const art=(role,cls,px,py)=>{
+    const img=doc.createElement('img');
+    img.dataset.artRole=role;
+    img.className=cls;
+    img.draggable=false;img.alt='';
+    img.src=assetURL('assets/w02-r18c/'+role+'.webp');
+    return px==null?img:position(img,px,py);
+  };
+  const action=(kind,index,cls)=>{
+    const b=doc.createElement('button');
+    b.type='button';b.className=cls;
+    b.dataset.action=kind+':'+index;
+    b.dataset[kind]=index;
+    scope.listen(b,'click',()=>send({kind,index}));
+    return b;
+  };
+  d.field.forEach((dir,k)=>{
+    const arrow=art('L02_current','arrow',x(k%d.width),y(Math.floor(k/d.width)));
+    arrow.dataset.cell=k;arrow.dataset.dir=dir;
+    arrow.style.transform='translate(-50%,-50%) rotate('+(dir==='U'?90:dir==='D'?-90:0)+'deg)';
+    arrow.alt={L:'يسار',U:'أعلى',D:'أسفل'}[dir];
+    chart.append(arrow);
+  });
+  d.finds.forEach(f=>{
+    const trace=art(traces[f.object],'trace',24,y(f.row));
+    trace.dataset.find=f.object;
+    trace.alt='أثر '+d.objects[f.object].name+' على الشاطئ';
+    chart.append(trace);
+  });
+  const whirl=art('L03_whirlpool','whirl',x(d.sink%d.width),y(Math.floor(d.sink/d.width)));
+  whirl.alt='دوامة تبتلع الحمولة';
+  chart.append(whirl);
+  const docks=d.starts.map((row,i)=>{
+    const b=position(action('ship',i,'dock'),dockX,y(row));
+    const n=doc.createElement('b');n.textContent='١٢٣٤٥'[i];
+    b.append(art('L02_mooring','post'),art('L04_selection','ring'),n);
+    chart.append(b);
+    return {b,n};
+  });
+  const items=d.objects.map((o,i)=>{
+    const b=action('object',i,'item');
+    const caption=doc.createElement('span');caption.textContent=o.name;
+    b.append(art('L04_selection','ring'),art(objects[i],'obj'),caption);
+    bank.append(b);
+    return b;
+  });
+  const controls=['check','hint','reset'].map(type=>{
+    const b=document.getElementById(type);
+    scope.listen(b,'click',()=>send({type}));
+    return b;
+  });
+  let priorSerial=null;
+  let animations=new Set();
+  const reduce=()=>doc.hidden||doc.documentElement.dataset.motion==='reduce'||browser.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const stop=()=>{
+    for(const cancel of [...animations])cancel();
+    for(const fx of chart.querySelectorAll('.splash,.bubbles'))fx.remove();
+  };
+  // Leave the committed endpoint visible even if a modal or background
+  // tab delays the compositor. Each transient has a session-owned guard.
+  const run=(node,frames,duration,done)=>{
+    const motion=node.animate(frames,{duration,easing:'linear'});
+    const guard=scope.timeout(finish,duration+150);
+    function cancel(){
+      if(!animations.delete(cancel))return;
+      guard();motion.onfinish=null;motion.cancel();
+    }
+    function finish(){
+      if(!animations.has(cancel))return;
+      cancel();done?.();
+    }
+    animations.add(cancel);motion.onfinish=finish;
+  };
+  const sail=(state,moving)=>{
+    for(const layer of chart.querySelectorAll('.cargo,.reward'))layer.remove();
+    let longest=0;
+    for(const [i,v] of (state.voyages||[]).entries()){
+      const last=v.path.at(-1);
+      const endX=v.sunk?x(last%d.width):58;
+      const endY=y(v.sunk?Math.floor(last/d.width):v.landing);
+      const cargo=art(objects[v.object],'cargo',endX,endY);
+      cargo.dataset.cargo=v.object;
+      if(v.sunk)cargo.style.opacity='.35';
+      chart.append(cargo);
+      if(!moving)continue;
+      const frames=[
+        {left:dockX+'px',top:y(d.starts[i])+'px',opacity:1},
+        ...v.path.map(k=>({left:x(k%d.width)+'px',top:y(Math.floor(k/d.width))+'px',opacity:1})),
+        {left:endX+'px',top:endY+'px',opacity:v.sunk?.35:1}
+      ];
+      const duration=(frames.length-1)*180;
+      longest=Math.max(longest,duration);
+      run(cargo,frames,duration,()=>{
+        if(reduce())return;
+        const fx=art(v.sunk?'L06_bubbles':'L05_splash',v.sunk?'bubbles':'splash',endX,endY);
+        chart.append(fx);
+        run(fx,[{opacity:0},{opacity:1},{opacity:0}],380,()=>fx.remove());
+      });
+    }
+    if(state.won){
+      const reward=art('L07_reward','reward');chart.append(reward);
+      if(longest)run(reward,[{opacity:0},{opacity:0,offset:.98},{opacity:1}],longest+260);
+    }
+  };
+  const draw=(s,a)=>{
+    stop();
+    const moving=a?.type==='check'&&priorSerial!==null&&s.serial!==priorSerial&&!reduce();
+    priorSerial=s.serial;
+    for(const [i,{b,n}] of docks.entries()){
+      const v=s.assignments[i];
+      b.disabled=s.won;b.setAttribute('aria-pressed',String(s.selected===i));
+      b.setAttribute('aria-label','مرسى '+d.shipNames[i]+(v===null?'':'، '+d.objects[v].name));
+      n.hidden=v!==null;
+      const old=b.querySelector('.load');
+      if(old&&old.dataset.artRole!==objects[v])old.remove();
+      if(v!==null&&!b.querySelector('.load'))b.append(art(objects[v],'load'));
+    }
+    items.forEach((b,i)=>{
+      b.dataset.assigned=String(s.assignments.includes(i));
+      b.disabled=s.won;b.setAttribute('aria-pressed',String(s.selected!==null&&s.assignments[s.selected]===i));
+    });
+    label.textContent=s.selected===null?'اختر مرسى ثم حمّل الغرض':'حمولة '+d.shipNames[s.selected];
+    feedback.textContent=s.notice;feedback.dataset.phase=s.phase;
+    controls[0].disabled=controls[1].disabled=s.won;
+    sail(s,moving);
+  };
+  scope.listen(doc,'visibilitychange',()=>{if(doc.hidden)stop()});
+  for(const type of ['pagehide','blur'])scope.listen(browser,type,stop);
+  return {
+    setState(raw,a){draw(model.snapshot(raw),a)},
+    dispose(){stop();chart.replaceChildren();bank.replaceChildren()}
+  };
 }
 
-const area=document.querySelector('main'),feedback=document.querySelector('#feedback');
-scope.listen(area,'click',e=>{const b=e.target.closest('button[data-action]');if(b&&!b.disabled){const [kind,i]=b.dataset.action.split(':');send({kind,index:Number(i)})}});
-function draw(state,action){const animate=action?.type==='check'&&previousSerial!==null&&previousSerial!==state.serial;previousSerial=state.serial;for(const a of area.getAnimations({subtree:true}))a.cancel();renderStable(area,stage=>paint(state,stage,send));if(animate&&state.voyages&&!area.ownerDocument.hidden&&!area.ownerDocument.defaultView.matchMedia('(prefers-reduced-motion: reduce)').matches&&area.ownerDocument.documentElement.dataset.motion!=='reduce'){const d=state.definition;for(const v of state.voyages){const im=area.querySelector('[data-cargo="'+v.object+'"]');const points=v.path.map(k=>({left:48+(k%d.width)*38+4+'px',top:Math.floor(k/d.width)*46+6+'px'}));if(!v.sunk)points.push({left:'7px',top:v.landing*46+6+'px'});if(v.sunk&&points.length)points[points.length-1]={...points.at(-1),transform:'rotate(22deg) scale(.86)',opacity:.45};if(points.length>1&&typeof im.animate==='function')im.animate(points,{duration:Math.min(2200,points.length*145),easing:'linear'})}}}
-
-scope.listen(area.ownerDocument,'visibilitychange',()=>{if(area.ownerDocument.hidden)for(const a of area.getAnimations({subtree:true}))a.cancel()});
-for(const type of ['check','hint','reset'])scope.listen(document.querySelector('#'+type),'click',()=>send({type}));
-return {setState(v,a){const state=E.snapshot(v);draw(state,a);feedback.textContent=state.notice;feedback.dataset.phase=state.phase;document.querySelector('#storage-note').textContent='';document.querySelector('#check').disabled=state.won;document.querySelector('#hint').disabled=state.won;document.querySelector('#badge').textContent=state.won?'اكتمل':'تحدٍ واحد';},dispose(){for(const animation of area.getAnimations({subtree:true}))animation.cancel();area.replaceChildren()}};
-
-}

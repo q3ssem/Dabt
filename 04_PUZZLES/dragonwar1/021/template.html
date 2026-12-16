@@ -1,1 +1,20 @@
-<div id="app"><header><img src="assets/../../shared-assets/ward-expression-r13.png" alt="ورد"><div><h1>أغنية الأصداف</h1><p>تحدٍّ واحد · خذ وقتك في التفكير</p></div></header><main tabindex="0" aria-label="لوحة اللعب والقرائن"></main><div id="feedback" role="status" aria-live="polite"></div><footer><button id="hint">تلميح</button><button id="undo">تراجع</button><button id="reset">إعادة البدء</button><button id="check">تحقّق</button></footer></div>
+<main id="app" dir="rtl" aria-label="أغنية الأصداف">
+  <header>
+    <h1>أغنية الأصداف</h1>
+    <p>كل صدفة ثلاث نغمات: آخرها يساوي أول التالية. يجب أن تُقرأ الأغنية من الجهتين بالشكل نفسه. الصدفة ٣ مكسورة؛ استنتج نغمتها الوسطى.</p>
+    <p>الترتيب من اليسار إلى اليمين</p>
+  </header>
+  <div class="slots" aria-label="ترتيب الأصداف"></div>
+  <p class="label note-label">نغمة الصدفة المكسورة</p>
+  <div class="notes"></div>
+  <p class="label inventory-label">الأصداف الخمس</p>
+  <div class="inventory"></div>
+  <p id="feedback" role="status" aria-live="polite"></p>
+  <nav class="controls" aria-label="أدوات اللغز">
+    <button id="play" data-action="play">اسمع ترتيبك</button>
+    <button id="check">تحقق</button>
+    <button id="hint">تلميح</button>
+    <button id="undo">تراجع</button>
+    <button id="reset">إعادة</button>
+  </nav>
+</main>

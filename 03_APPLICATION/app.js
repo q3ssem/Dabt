@@ -71,7 +71,7 @@ let uxe=null,uxeGame=null,completionEpoch=0;const experienceReady=loadExperience
   const game=uxeGame,binding=uxe?.state.bindings[game],at=completionEpoch;
   const control=['reset','undo','redo','stage','selectStage','hint'].includes(action?.type);
   if(control||game==='pz_pobs'||game==='pz_peng')uxe?.stop();
-  const watch=game!=='pz_pipe'&&binding?.policy==='play'&&!control;
+  const watch=game!=='pz_pipe'&&game!=='pz_ashell'&&binding?.policy==='play'&&!control;
   let prior;
   if(watch)try{prior=host.snapshot()}catch{}
   const result=dispatch(action);
