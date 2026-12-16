@@ -12,3 +12,20 @@
 
 /* Keep the playable area below the title and controls in the central mount. */
 #board { flex: 1 0 auto; justify-content: flex-start; }
+
+/* W03 R26 P56 paint only; preserve shell and gameplay geometry. */
+main#app{background:transparent!important}
+main#app header{background:#fff7e3e8;border-radius:9px}
+h1{color:#4d381c}
+#rule{color:#4d381c}
+nav button{background:#fff5dfe8;color:#5b3e20}
+.witness{border-radius:9px;background:#fff7e7e8;color:#4a3520}
+.clock{background:#fff5dc7a;border-radius:12px;box-shadow:inset 0 0 0 1px #a98b56}
+.clock small{color:#543e22}
+.clock b{color:#214d46}
+.skyitem{color:#47331f;background:#fff5e0bf;border-radius:10px}
+.sky{outline-color:#a58b57;border-radius:8px}
+.timebar{background:#fff7e5e8;border-radius:9px;color:#47331f}
+#feedback{background:#fff8e5e8;color:#513e22}
+#feedback[data-kind=success]{color:#145f41}
+#feedback[data-kind=error]{color:#932d26}
