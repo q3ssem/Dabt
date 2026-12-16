@@ -15,6 +15,16 @@ function radarScore(r){
  return Number.isSafeInteger(score)&&Number.isSafeInteger(max)&&max>0&&max<=16&&score>=0&&score<=max?{score,max}:null;
 }
 export function readRadarScore(ledger){return radarScore(ledger?.games?.NG16?.last?.radarScore)}
+// Last estimate counts are the original trial values, not best accuracy or progress.
+function estimateCounts(r){
+ const estimate=r?.estimate,actual=r?.actual;
+ const valid=n=>Number.isSafeInteger(n)&&n>=1&&n<=64;
+ return valid(estimate)&&valid(actual)?{estimate,actual}:null;
+}
+export function readEstimateRelativeError(ledger){
+ const counts=estimateCounts(ledger?.games?.NG24?.last?.estimateCounts);
+ return counts?Math.abs(counts.estimate-counts.actual)/counts.actual:null;
+}
 export function recordBrainRound(v,storage=globalThis.localStorage){
  if(v?.phase!=='done'||!v.result)return false;
  const key=[v.id,v.seed,v.level,v.mode].join(':');if(recorded.has(key))return false;recorded.add(key);
@@ -22,6 +32,13 @@ export function recordBrainRound(v,storage=globalThis.localStorage){
   const d=readBrainResults(storage),g=d.games[v.id]??={rounds:0,best:null,last:null};
   const acc=accuracy(v.result);g.rounds++;g.last={level:v.level,mode:v.mode??null,accuracy:acc,at:Date.now()};
   if(v.id==='NG16'){const native=radarScore(v.result);if(native)g.last.radarScore=native;}
+  if(v.id==='NG24'){
+   const counts=estimateCounts(v.result);
+   if(counts){
+    const difference=Math.abs(counts.estimate-counts.actual);
+    if(v.result.absoluteError===difference&&v.result.relativeError===difference/counts.actual)g.last.estimateCounts=counts;
+   }
+  }
   if(acc!==null&&(g.best===null||acc>g.best.accuracy))g.best={level:v.level,accuracy:acc};
   storage.setItem(BRAIN_RESULTS_KEY,JSON.stringify(d));return true;
  }catch{return false}

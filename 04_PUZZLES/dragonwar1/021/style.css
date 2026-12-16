@@ -7,3 +7,19 @@ main{overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;padding-bott
 .intro{font-size:14px}.shell-slots{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.shell-slot,.missing{height:91px;padding:6px;display:flex;flex-direction:column;align-items:stretch;justify-content:space-between;background:#f4edde}.missing{border:2px dashed #a58a67}.notes{display:flex;gap:5px;justify-content:space-between}.notes button{padding:4px;flex:1}.shell-inventory{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}.music-card{height:72px;padding:5px}.music-card.used{border-style:dashed;background:#eae6d8}.music-card .pitch{gap:2px}.pitch span{background:#bd8e85;color:#302524}.shell-slot .pitch{width:100%}
 
 .shell-slot,.missing{height:118px;align-items:center}.shell-slot .pitch{height:29px}.shell-inventory{gap:8px}.music-card{height:83px;justify-content:space-around}.shell-slot .sprite{display:block}.shell-inventory .active{outline:3px solid #9c702c}.missing .pitch{width:100%}
+
+/* P40: keep the shell rack, preview and answer controls in the same scroll
+   flow. The HUD above this runtime already supplies the top safe area. */
+#app{
+ height:auto;max-height:none;padding:8px 16px 14px;
+ grid-template-rows:auto auto minmax(46px,auto) auto;gap:7px
+}
+#app header{min-height:62px}
+#app main{overflow:visible;overscroll-behavior:auto;gap:6px;padding:0}
+#app .intro{font-size:14px;line-height:1.45}
+#app :is(.shell-slot,.missing){height:103px;padding:4px}
+#app :is(.shell-slot,.missing) .pitch{height:26px;flex-shrink:0}
+#app .shell-inventory{gap:6px}
+#app .music-card{height:68px;padding:3px 6px;min-width:0}
+#app .pitch span{display:grid;place-items:center;padding:0;line-height:1;font-size:13px}
+#app .row button[data-action=play]{width:100%;min-height:44px;color:#254b45;font-weight:700}

@@ -176,8 +176,8 @@
         },
         {
           "path": "04_PUZZLES/dragonwar1/002/view.mjs",
-          "sha256": "bb7a706a3ae9484ecc94ca9d737d5dad46d3102a6b577dd72dcd26ef9bc94ed6",
-          "bytes": 9917
+          "sha256": "7892eef029672b44834c1fa8ce8baec28dcc8c217e09a140597757194fbb4d93",
+          "bytes": 10589
         },
         {
           "path": "02_CORE/tone.js",
@@ -293,8 +293,8 @@
         },
         {
           "path": "04_PUZZLES/dragonwar1/002/style.css",
-          "sha256": "27ecc75be96fef8c2894455835f555215fd94972d55029359d5ef684fea06224",
-          "bytes": 8480
+          "sha256": "5115c46ab4275b5e4431be60952cf1bcdbb283b5e05371e21a386e9a500c4e1f",
+          "bytes": 8567
         },
         {
           "path": "04_PUZZLES/dragonwar1/002/template.html",
@@ -3681,8 +3681,8 @@
         },
         {
           "path": "04_PUZZLES/dragonwar1/021/style.css",
-          "sha256": "dad363774a5af7f06a73ed9aa994805e637c6c15d52b91a22dc06d6a6e910c03",
-          "bytes": 4735
+          "sha256": "1469ee0205daf36439c311ef4700aa9dda32414a12411a7c7718d44d125fb873",
+          "bytes": 5546
         },
         {
           "path": "04_PUZZLES/dragonwar1/021/template.html",
@@ -13165,8 +13165,8 @@
         },
         {
           "path": "04_PUZZLES/dragonwar1/075/view.mjs",
-          "sha256": "d407c6b37ea1dc78d03a7daec2c84efaa4b98b00a8735c459caf50432292a96e",
-          "bytes": 9372
+          "sha256": "377f939b3f867a3d2656378f951eff48cd8459afb1188ebafef36cfcba9435a8",
+          "bytes": 9371
         },
         {
           "path": "04_PUZZLES/dragonwar1/075/engine.js",
@@ -13324,6 +13324,16 @@
           "path": "04_PUZZLES/dragonwar1/075/template.html",
           "sha256": "ff649c8dd95ca9c3556cc2bb71ec3faf07fcb4b7602137ae19399279ef1ff651",
           "bytes": 446
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/075/assets/omega/hatch.webp",
+          "bytes": 135038,
+          "sha256": "399b4035e4424d67a2757eb40da725c185a2e066a99829949c27a281c8f8f405"
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/075/assets/omega/traveler.webp",
+          "bytes": 79538,
+          "sha256": "d40c7418a2076a9deca7aad6992932103d7493890b5c3cbc2affa395e777de80"
         }
       ]
     },

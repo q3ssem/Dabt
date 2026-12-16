@@ -57,6 +57,16 @@ function render(){
  let b=E.board(s.moves);shiftButtons.forEach(control => {control.disabled = won() || s.moves.some(move => move.line === control.dataset.line);});cells.forEach((el,i)=>{const klass='tile '+(b[i]?'land':'sea');if(el.className!==klass){el.className=klass+' changed';scope.timeout(()=>el.classList.remove('changed'),220)}el.setAttribute('aria-label',b[i]?'يابسة':'ماء')});$('progress').textContent=ar(s.moves.length)+' / ٥';const moveLog=JSON.stringify(s.moves);if(lastMoveLog!==moveLog){lastMoveLog=moveLog;$('log').replaceChildren(...s.moves.map(m=>{let el=document.createElement('span');el.textContent=(m.line[0]==='r'?'صف ':'عمود ')+ar(+m.line[1]+1)+' '+(m.line[0]==='r'?(m.sign>0?'→':'←'):(m.sign>0?'↓':'↑'));return el}));}$('undo').disabled=won()||!s.moves.length;$('hint').disabled=won();}
 let gesture=null;
 const boardDocument=root.ownerDocument,boardWindow=boardDocument.defaultView;
+// A swipe is valid only while its starting board and visual viewport stay in place.
+const viewport=boardWindow.visualViewport;
+function boardFrame(){
+  const {left,top,width,height}=root.getBoundingClientRect();
+  return [left,top,width,height,boardWindow.innerWidth,boardWindow.innerHeight,
+          viewport?.width??0,viewport?.height??0,viewport?.offsetLeft??0,viewport?.offsetTop??0];
+}
+function sameBoardFrame(frame){
+  return boardFrame().every((v,i)=>Math.abs(v-frame[i])<=1);
+}
 function cancelGesture(){
   const id=gesture?.id;
   gesture=null;
@@ -68,7 +78,7 @@ scope.listen(root,'pointerdown',ev=>{
   if(gesture||won()||!ev.isPrimary||ev.button!==0)return;
   const tile=ev.target.closest('[data-tile]');
   if(!tile)return;
-  gesture={id:ev.pointerId,x:ev.clientX,y:ev.clientY,i:+tile.dataset.tile};
+  gesture={id:ev.pointerId,x:ev.clientX,y:ev.clientY,i:+tile.dataset.tile,frame:boardFrame()};
   try{root.setPointerCapture(ev.pointerId)}catch{}
 });
 for(const type of ['pointercancel','lostpointercapture'])scope.listen(root,type,ev=>{
@@ -77,13 +87,15 @@ for(const type of ['pointercancel','lostpointercapture'])scope.listen(root,type,
 // Losing the view cancels the pending swipe rather than committing a move on release.
 scope.listen(boardWindow,'blur',cancelGesture);
 scope.listen(boardWindow,'pagehide',cancelGesture);
+scope.listen(boardWindow,'resize',cancelGesture,{passive:true});
+if(viewport)scope.listen(viewport,'resize',cancelGesture,{passive:true});
 scope.listen(boardDocument,'visibilitychange',()=>{if(boardDocument.hidden)cancelGesture()});
 scope.listen(root,'pointerup',ev=>{
   if(!gesture||gesture.id!==ev.pointerId)return;
   const g=gesture;
   cancelGesture();
   const dx=ev.clientX-g.x,dy=ev.clientY-g.y;
-  if(Math.max(Math.abs(dx),Math.abs(dy))<24)return;
+  if(Math.max(Math.abs(dx),Math.abs(dy))<24||!sameBoardFrame(g.frame))return;
   const horizontal=Math.abs(dx)>Math.abs(dy);
   dispatch({type:'shift',line:horizontal?'r'+Math.floor(g.i/4):'c'+g.i%4,sign:Math.sign(horizontal?dx:dy)});
 });

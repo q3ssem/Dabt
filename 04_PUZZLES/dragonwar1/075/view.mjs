@@ -12,7 +12,7 @@ function mount(L,E,dispatch){
  board.style.height=L.number===76?'390px':'490px';
  /* OMEGA R02: the hull is the approved BG77 scene (L01_ship), framed by style.css; the Gemini cutaway is no longer drawn. */;if(L.number===77)board.style.backgroundImage=`url(${assetBase}assets/tidal_crossing_board.jpg)`;
  const cells=Array.from({length:L.width*L.height},(_,i)=>{const b=document.createElement('button');b.className='cell';b.dataset.cell=i;b.type='button';board.append(b);return b;});
- const player=L.number===75?img('prop_explorer.png','player'):null;if(player){Object.assign(player.style,{position:'absolute',left:'6%',top:'6%',width:'88%',height:'88%',objectFit:'contain',pointerEvents:'none',zIndex:4,filter:'drop-shadow(0 2px 2px #0008)'});board.append(player)}
+ const player=L.number===75?img('omega/traveler.webp','player'):null;if(player){Object.assign(player.style,{position:'absolute',left:'6%',top:'6%',width:'88%',height:'88%',objectFit:'contain',pointerEvents:'none',zIndex:4,filter:'drop-shadow(0 2px 2px #0008)'});board.append(player)}
  const tide=document.createElement('div');
  tide.className='tide';tide.setAttribute('role','status');
  board.before(tide);
@@ -40,7 +40,7 @@ function mount(L,E,dispatch){
  tide.append(countdown);
  tide.classList.toggle('soon',phase===L.interval-1);
  cells.forEach((live,i)=>{const b=document.createElement('button');b.className='cell';b.disabled=win;b.setAttribute('aria-label',`خانة ${num(Math.floor(i/L.width)+1)}، ${num(i%L.width+1)}`);
- if(L.number===75){if(E.flooded(i,s.t))b.classList.add('flood');if(E.flooded(i,s.t)&&!(i>=L.width&&E.flooded(i-L.width,s.t)))b.classList.add('crest');if(L.walls.includes(i))b.append(img('omega/cargo.webp','cargo'));if(L.doors.includes(i)){b.append(img(s.gate?'omega/open.webp':'omega/closed.webp','door'));if(s.gate)b.classList.add('open');if(animate&&s.gate&&!previous.gate)b.classList.add('turned');}if(i===L.key&&!s.key)b.append(img('omega/key.webp','key'));if(i===L.lever){b.append(img(s.gate?'omega/lever_on.webp':'omega/lever_off.webp',s.gate?'lever on':'lever off'));if(animate&&s.gate&&!previous.gate)b.classList.add('turned');}if(i===L.exit)b.append(img('prop_exit_hatch.png'));if(i===s.p)b.classList.add('current');
+ if(L.number===75){if(E.flooded(i,s.t))b.classList.add('flood');if(E.flooded(i,s.t)&&!(i>=L.width&&E.flooded(i-L.width,s.t)))b.classList.add('crest');if(L.walls.includes(i))b.append(img('omega/cargo.webp','cargo'));if(L.doors.includes(i)){b.append(img(s.gate?'omega/open.webp':'omega/closed.webp','door'));if(s.gate)b.classList.add('open');if(animate&&s.gate&&!previous.gate)b.classList.add('turned');}if(i===L.key&&!s.key)b.append(img('omega/key.webp','key'));if(i===L.lever){b.append(img(s.gate?'omega/lever_on.webp':'omega/lever_off.webp',s.gate?'lever on':'lever off'));if(animate&&s.gate&&!previous.gate)b.classList.add('turned');}if(i===L.exit)b.append(img('omega/hatch.webp'));if(i===s.p)b.classList.add('current');
  const label=i===L.exit?'المخرج':i===L.lever?'الذراع':i===L.key&&!s.key?'المفتاح':L.doors.includes(i)?(s.gate?'مفتوح':'باب'):null;
  if(label)mark(b,label);
  const kind=label||(L.walls.includes(i)?'برميل':'');
