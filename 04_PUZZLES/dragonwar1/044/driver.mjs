@@ -10,11 +10,75 @@ const model=factoryModel({createEngine(){
 }});
 
 const base=new URL('./',import.meta.url);
-
-export const createDriver=options=>createLegacyDriver(options,{
-  E:model,number:'044',base,
-  createView: context=>createView(context,{render,level})
-});
+const countsByEvent={swap:2,accuse:2,reject:2,hint:2,won:1};
+const pathFor=(event,i)=>'assets/w03-r26/audio/'+event+'_0'+i+'.m4a';
+const pins=Object.entries(countsByEvent).flatMap(([event,n])=>Array.from({length:n},(_,i)=>pathFor(event,i+1)));
+export function createDriver(options){
+  const {target,services,signal,verifiedResources}=options, doc=target.ownerDocument, audio=services.audio;
+  const supports=Boolean(audio&&doc.createElement('audio').canPlayType('audio/mp4; codecs="mp4a.40.2"'));
+  const verified=new Map(),channels=new Map(),visitCounters=Object.create(null);
+  const absolute=path=>new URL(path,base);
+  let enabled=supports&&!verifiedResources;
+  const audible=()=>{
+    if(!audio||signal.aborted||audio.muted||doc.hidden)return false;
+    const control=target.closest('[data-cr-page=puzzle]')?.querySelector('[data-audio-toggle]');
+    return control?.getAttribute('aria-pressed')==='true'&&control.dataset.cueEffects!=='off';
+  };
+  // Exclusive B through the existing leased AudioService. A remains puzzleTone(044)
+  // from the original shared driver when AAC selection or an authenticated pin fails.
+  const route={get muted(){return enabled||!audible()},play:clip=>!enabled&&audible()?audio.play(clip):undefined,stop:()=>audio?.stop()};
+  const driver=createLegacyDriver({...options,services:{...services,audio:route}},{
+    E:model,number:'044',base,createView:context=>createView(context,{render,level})
+  });
+  async function mount(){
+    if(supports&&verifiedResources&&pins.every(path=>verifiedResources.has(absolute(path)))){
+      try{
+        for(const path of pins){
+          if(signal.aborted)return;
+          verified.set(path,await verifiedResources.url(absolute(path),signal));
+        }
+        enabled=true;
+      }catch(error){verified.clear();if(signal.aborted)return}
+    }
+    if(!signal.aborted)return driver.mount();
+  }
+  function cue(event){
+    if(!audible())return;
+    const n=(visitCounters[event]??0)%countsByEvent[event]+1,path=pathFor(event,n);
+    let clip=channels.get(path);
+    if(!clip){
+      const url=verifiedResources?verified.get(path):absolute(path).href;
+      if(!url)return;
+      clip=doc.createElement('audio');clip.preload='none';clip.src=url;channels.set(path,clip);
+    }
+    visitCounters[event]=n;
+    void audio.play(clip);
+  }
+  return {...driver,mount,
+    dispatch(action){
+      if(!enabled||!action||typeof action!=='object')return driver.dispatch(action);
+      const before=model.snapshot(driver.snapshot());
+      if(action.type==='reset')audio?.stop();
+      const result=driver.dispatch(action);
+      if(!result||before.solved||action.type==='reset')return result;
+      const next=model.snapshot(result.state);
+      if(next.solved)cue('won');
+      else if(action.type==='check')cue('reject');
+      else if(action.type==='hint')cue('hint');
+      else if(!result.error&&action.type==='swap'&&next.order.some((value,i)=>value!==before.order[i]))cue('swap');
+      else if(!result.error&&action.type==='liar'&&next.liar!==before.liar)cue('accuse');
+      return result;
+    },
+    restore(saved){audio?.stop();return driver.restore(saved)},
+    dispose(){
+      try{driver.dispose()}
+      finally{
+        for(const c of channels.values()){c.pause();c.removeAttribute('src');c.load()}
+        channels.clear();verified.clear();
+      }
+    }
+  };
+}
 
 // Local stable renderer; shared views untouched.
 function createView({ window, document, scope, send }, { render, level }) {
