@@ -211,3 +211,6 @@ html[data-motion=reduce] body.omega-lux .omega-splash{transition:none}
 /* Allow an RTL back drag on shell screens only; retain native vertical scroll and pinch zoom.
    Never apply a pan restriction to a game board or to the text-entry/search UI. */
 body.omega-lux:not(.playing-puzzle) #screen:is([data-cr-page=section],[data-cr-page=expeditions],[data-cr-page=chapter],[data-cr-page=journal]):has(> button.back):not(:has(input,textarea,select,[contenteditable],.search,.runtime-mount)){touch-action:pan-y pinch-zoom}
+
+/* P04 only: the loaded W01 R14 tower owns the scene until its view unmounts. */
+.playing-puzzle #screen[data-cr-page=puzzle][data-uxe=pz_pclock]:has(.puzzle-runtime[data-w01-r14="ready"]){background-image:none!important}

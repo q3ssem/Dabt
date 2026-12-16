@@ -9,10 +9,22 @@ export function dialAngle(previous,value,modulus,direction=1){
 
 export function createView({window, document, scope, signal, send, assetBase}) {
   const engine = window.Engine;
+  let sceneHost = null;
+  function useLocalScene() {
+    const tower = board.querySelector('.tower-shell');
+    const candidate = board.getRootNode()?.host;
+    if (!tower || !candidate || !candidate.classList.contains('puzzle-runtime')) return;
+    const ready=()=>{if (!signal.aborted && tower.isConnected && tower.naturalWidth>0) {
+      candidate.dataset.w01R14='ready'; sceneHost=candidate;
+    }};
+    if (tower.complete) ready(); else tower.addEventListener('load',ready,{signal,once:true});
+  }
   const board = document.getElementById('board');
   const fb = document.getElementById('feedback');
   const ar = n => (n || 12).toLocaleString('ar-SA');
-function mount(s){board.innerHTML=`<div class="clocks"><img class="tower-shell" src="${assetBase}assets/art/tower-astra2.png" alt="هيكل برج الساعات">${s.hands.map((h,i)=>`<section class="clock"><div class="face"><img src="${assetBase}assets/art/clock_${i+1}.png" alt="ساعة ${i+1}"><img class="hand" src="${assetBase}assets/art/hand.png" style="left:${LEVEL.start&&[.50192,.50211,.50082][i]*100}%;top:${[.48266,.50624,.49563][i]*100}%;transform:rotate(${h*30-90}deg)"></div><strong>ساعة ${i+1}: ${ar(h)}</strong></section>`).join('')}<button id="bell" class="bell" ${s.won?'disabled':''}><img src="${assetBase}assets/omega/bell.webp">اقرع الجرس</button></div><div class="gears">${LEVEL.gears.map((g,i)=>`<button data-gear="${i}" aria-label="ترس ${i+1}" ${s.won?'disabled':''}><img src="${assetBase}assets/art/gear_teal.png" style="transform:rotate(${s.turns[i]*30}deg)"><span>ترس ${(i+1).toLocaleString('ar-SA')}</span><small>${g.map((v,j)=>v?['الأولى','الثانية','الثالثة'][j]+' <bdi dir="ltr">+'+v.toLocaleString('ar-SA')+'</bdi>':'').filter(Boolean).join('<br>')}</small></button>`).join('')}</div>`;}
+function mount(s){board.innerHTML=`<div class="clocks"><img class="tower-shell" src="${assetBase}assets/w01-r14/L01_tower.webp" alt="هيكل برج الساعات">${s.hands.map((h,i)=>`<section class="clock"><div class="face"><img src="${assetBase}assets/w01-r14/L02_dial_${['A','B','C'][i]}.webp" alt="ساعة ${i+1}"><img class="hand" src="${assetBase}assets/w01-r14/L05_hand.webp" style="left:${LEVEL.start&&[.50192,.50211,.50082][i]*100}%;top:${[.48266,.50624,.49563][i]*100}%;transform:rotate(${h*30-90}deg)"></div><strong>ساعة ${i+1}: ${ar(h)}</strong></section>`).join('')}<button id="bell" class="bell" ${s.won?'disabled':''}><img src="${assetBase}assets/w01-r14/L03_bell.webp"><img class="r14-stars" src="${assetBase}assets/w01-r14/L07_stars.webp" alt="">اقرع الجرس</button></div><div class="gears">${LEVEL.gears.map((g,i)=>`<div class="w01-group"><button data-gear="${i}" aria-label="ترس ${i+1}" ${s.won?'disabled':''}><span class="w01-gear-parts" aria-hidden="true"><img alt="" class="w01-moving" src="${assetBase}assets/w01-r14/L03_${['bronze','verdigris','brass'][i]}.webp" style="transform:rotate(${s.turns[i]*30}deg)"><img alt="" class="w01-mount" src="${assetBase}assets/w01-r14/L02_mount.webp"><img alt="" class="w01-axle" src="${assetBase}assets/w01-r14/L02_axle.webp"><img class="r14-fx" src="${assetBase}assets/w01-r14/L06_vibration.webp" alt=""></span></button>
+<div class="r14-pair">${[-1,1].map(dir=>`<button type="button" data-r14-turn="${i}" data-dir="${dir}" aria-label="ترس ${i+1}، ${dir===1?'مع عقارب الساعة':'عكس عقارب الساعة'}"><img alt="" src="${assetBase}assets/w01-r14/L04_control.webp">${dir===1?'↻':'↺'}</button>`).join('')}</div>
+<small dir="rtl"><b>${['النحاسي','المؤكسد','الذهبي'][i]}</b><br>${g.map((v,j)=>v?['أولى','ثانية','ثالثة'][j]+' <bdi dir="ltr">+'+v.toLocaleString('ar-SA')+'</bdi>':'').filter(Boolean).join(' · ')}</small></div>`).join('')}</div>`;}
 // Only the two affected faces are linked, using their actual layout centers.
 function highlight(index){
  const panel=board.querySelector('.clocks');
@@ -51,12 +63,18 @@ function highlight(index){
 let refs,handAngles=null,gearAngles=null;
 const write=(el,k,v)=>{if(el[k]!==v)el[k]=v};
 function paint(s,notice,action={}){
-  if(!refs){mount(s);refs={hands:Array.from(board.querySelectorAll('.hand')),labels:Array.from(board.querySelectorAll('.clock strong')),gears:Array.from(board.querySelectorAll('[data-gear]')),bell:board.querySelector('#bell'),hint:document.querySelector('#hint')};}
+  if(!refs){mount(s);useLocalScene();refs={pairs:Array.from(board.querySelectorAll('[data-r14-turn]')),fx:Array.from(board.querySelectorAll('.r14-fx')),hands:Array.from(board.querySelectorAll('.hand')),labels:Array.from(board.querySelectorAll('.clock strong')),gears:Array.from(board.querySelectorAll('[data-gear]')),bell:board.querySelector('#bell'),hint:document.querySelector('#hint')};}
   const forward=action.type==='turn'&&handAngles!==null;
   const rebase=handAngles===null||action.type==='reset'||action.type==='restore';handAngles=s.hands.map((h,i)=>rebase?h*30:forward?dialAngle(handAngles[i],h,12,action.dir):handAngles[i]);gearAngles=s.turns.map((v,i)=>rebase?v*30:forward?dialAngle(gearAngles[i],v,12,action.dir):gearAngles[i]);
   const instant=action.type==='reset'||action.type==='restore'||board.ownerDocument.hidden||board.ownerDocument.documentElement.dataset.motion==='reduce';
   s.hands.forEach((h,i)=>{refs.hands[i].style.transition=instant?'none':'';write(refs.hands[i].style,'transform',`rotate(${handAngles[i]-90}deg)`);write(refs.labels[i],'textContent',`ساعة ${i+1}: ${ar(h)}`)});
-  s.turns.forEach((turn,i)=>{const im=refs.gears[i].querySelector('img');im.style.transition=instant?'none':'';write(im.style,'transform',`rotate(${gearAngles[i]}deg)`);write(refs.gears[i],'disabled',s.won)});
+  s.turns.forEach((turn,i)=>{const im=refs.gears[i].querySelector('.w01-moving');im.style.transition=instant?'none':'';write(im.style,'transform',`rotate(${gearAngles[i]}deg)`);write(refs.gears[i],'disabled',s.won)});
+  refs.pairs.forEach(b=>write(b,'disabled',s.won));
+  refs.fx.forEach((el,i)=>{
+    el.getAnimations().forEach(a=>a.cancel());
+    if(forward && !instant && !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches && action.gear===i)
+      el.animate([{opacity:1},{opacity:1}],350);
+  });
   if(forward||rebase)highlight(forward?action.gear:-1);
   refs.labels.forEach((l,i)=>l.classList.toggle('noon',s.hands[i]===0));
   write(refs.bell,'disabled',s.won);write(refs.hint,'disabled',s.won);
@@ -76,6 +94,10 @@ board.addEventListener('keydown',ev=>{const b=ev.target.closest('[data-gear]');i
     const button = event.target.closest('button');
     if (suppressClick){suppressClick=false;if(event.detail!==0)return;}
     if (!button || button.disabled) return;
+    if (button.dataset.r14Turn !== undefined) {
+      send({type:'turn',gear:Number(button.dataset.r14Turn),dir:Number(button.dataset.dir)});
+      return;
+    }
     if (button.id === 'bell') send({type:'bell'});
     else if (button.dataset.gear !== undefined) send({type:'turn',gear:Number(button.dataset.gear),dir:1});
   });
@@ -89,6 +111,6 @@ board.addEventListener('keydown',ev=>{const b=ev.target.closest('[data-gear]');i
       paint(state,error || (action.type === 'hint' ? engine.hint(raw) : ''),action);
       fb.dataset.phase = state.won ? 'success' : error || state.submitted ? 'error' : action.type === 'hint' ? 'hint' : 'interact';
     },
-    dispose() {drag=null;suppressClick=false;refs=undefined;board.replaceChildren();}
+    dispose() {if(sceneHost)delete sceneHost.dataset.w01R14;sceneHost=null;drag=null;suppressClick=false;refs=undefined;board.replaceChildren();}
   };
 }
