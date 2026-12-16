@@ -42,3 +42,6 @@ html:not([data-contrast=high]) #screen[data-cr-page=puzzle][data-uxe=pz_aarch] .
 html:not([data-contrast=high]) #screen[data-cr-page=puzzle][data-uxe=pz_aarch] .puzzle-runtime{ text-shadow:0 0 2px #fff9ee,0 0 3px #fff9ee,0 0 4px #fff9ee,0 0 7px #fff9ee }
 }
 @media(prefers-reduced-transparency:reduce){html:not([data-contrast=high]) #screen[data-cr-page=puzzle][data-uxe=pz_aarch] .puzzle-runtime{background:#faf7f0!important;text-shadow:none}}
+
+/* Preserve the in-app high-contrast surface when P17's approved scene is active. */
+html[data-contrast=high] #screen[data-cr-page=puzzle][data-uxe=pz_tan] .puzzle-runtime{--p17-bg-override:none;--p17-bg-matte:#faf7f0}
