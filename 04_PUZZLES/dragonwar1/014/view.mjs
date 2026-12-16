@@ -35,14 +35,19 @@ function paint(state,area,send){const d=state.definition;area.className='city';a
 
 const area=document.querySelector('main'),feedback=document.querySelector('#feedback');scope.listen(area,'click',e=>{const b=e.target.closest('button[data-action]');if(b&&!b.disabled)send({kind:'select',index:Number(b.dataset.action.split(':')[1])})});
 for(const type of ['check','hint','reset'])scope.listen(document.querySelector('#'+type),'click',()=>send({type}));
-// W01 R10: one animation timeline per affected node. The DOM always carries the
-// final state; cancellation, a hidden document or re-entry needs no pending timer.
-let effects=[];
-function settle(){for(const effect of effects)effect.cancel();effects=[]}
-scope.listen(area.ownerDocument,'visibilitychange',()=>{if(area.ownerDocument.hidden)settle()});
-function flash(el,frames,opts){const fx=el.animate(frames,opts);effects.push(fx);fx.onfinish=fx.oncancel=()=>{effects=effects.filter(e=>e!==fx)}}
+// W01 R10: the board state is committed immediately; the existing decorative
+// restore halo belongs to the end of a newly played, normal-motion victory wave.
+let effects=[],finishHalo=null;
+function settle(revealHalo=false){
+ const reveal=finishHalo;finishHalo=null;
+ if(revealHalo)reveal?.();
+ for(const effect of effects)effect.cancel();effects=[];
+}
+scope.listen(area.ownerDocument,'visibilitychange',()=>{if(area.ownerDocument.hidden)settle(true)});
+function flash(el,frames,opts){const fx=el.animate(frames,opts);effects.push(fx);fx.onfinish=fx.oncancel=()=>{effects=effects.filter(e=>e!==fx)};return fx}
 return {setState(v,a){settle();const state=E.snapshot(v);renderStable(area,stage=>paint(state,stage,command=>send(command)));if(a.type==='check'&&state.trial&&!area.ownerDocument.hidden&&!area.ownerDocument.defaultView.matchMedia('(prefers-reduced-motion: reduce)').matches&&area.ownerDocument.documentElement.dataset.motion!=='reduce'){
  const duration=(state.trial.waves.length+1)*155+120;
+ let haloClock=null;
  for(const el of area.querySelectorAll('[data-wave]')){
   const t=Number(el.dataset.wave);
   if(el.matches('path')){
@@ -54,11 +59,21 @@ return {setState(v,a){settle();const state=E.snapshot(v);renderStable(area,stage
   else{
    const art=el.querySelector('.state-art'),offset=t*155/duration,back=state.won?1:0;
    const values=[{offset:0,opacity:1},{offset,opacity:1},{offset:offset+100/duration,opacity:0},{offset:1-100/duration,opacity:0},{offset:1,opacity:back}];
-   flash(art.querySelector('.state-lit'),values,{duration});
+   const lit=flash(art.querySelector('.state-lit'),values,{duration});haloClock??=lit;
    flash(art.querySelector('.state-dark'),values.map(f=>({...f,opacity:1-f.opacity})),{duration});
    flash(art,[{transform:'scale(1)'},{transform:'scale(1.12)'},{transform:'scale(1)'}],{delay:t*155,duration:230,easing:'ease-out'});
   }
- }}
+ }
+ if(state.won&&haloClock){
+  const nodes=[...area.querySelectorAll('.city-node.restored')];
+  for(const node of nodes)node.classList.remove('restored');
+  const reveal=()=>{for(const node of nodes)node.classList.add('restored')};
+  finishHalo=reveal;
+  const finished=()=>{if(finishHalo===reveal){finishHalo=null;reveal()}};
+  // Reuse the node's actual wave completion; do not delay the host or add a timer.
+  haloClock.finished.then(finished,finished);
+ }
+ }
  feedback.textContent=state.notice;feedback.dataset.phase=state.phase;document.querySelector('#storage-note').textContent='';document.querySelector('#check').disabled=state.won;document.querySelector('#hint').disabled=state.won;document.querySelector('#badge').textContent=state.won?'اكتمل':'تحدٍ واحد';},dispose(){settle();for(const animation of area.getAnimations({subtree:true}))animation.cancel();area.replaceChildren()}};
 
 }
