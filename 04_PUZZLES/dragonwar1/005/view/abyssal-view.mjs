@@ -131,6 +131,22 @@ export function createAbyssalView({
       startEl.className = 'ab-tank-start';
 
       t.append(win, shell, nameEl, valEl, startEl);
+      // TANK03 owner-selected art; retain hydraulic ports, glass and water.
+      if (i === 3) {
+        shell.style.clipPath = 'inset(25% 0 21%)';
+        for (const [role, file, width, top] of [
+          ['cap', 'copper_dome_cap.png', '76%', '-3%'],
+          ['pedestal', 'copper_pedestal.png', '63%', '65%'],
+        ]) {
+          const piece = document.createElement('img');
+          piece.className = 'ab-tank-approved-' + role;
+          piece.src = `${assetBase}/../${file}`;
+          piece.alt = '';
+          piece.draggable = false;
+          Object.assign(piece.style, {position:'absolute',left:'50%',top,width,height:'auto',transform:'translateX(-50%)',zIndex:3,pointerEvents:'none'});
+          t.appendChild(piece);
+        }
+      }
       frag.appendChild(t);
       tankRefs[i] = { root: t, fill, valEl, startEl };
     }
