@@ -18,7 +18,7 @@
 // Ownership. Which window uses which generation is kept in Cache Storage (not in worker memory), so a
 // suspended app or a terminated worker never loses it. A generation's caches are deleted only when no
 // living window depends on them. Player data (localStorage) is never touched.
-const BUILD_ID='6563e2afaa7db468b6b21cebe67fe179383d590fe6277741d90de7e02192dfbc';
+const BUILD_ID='13d31cbfa3fbde4de4254d1e245a48c6c0bdcc46884583d3b50054b8f14d607c';
 const LAYOUT='g1';
 const SCOPE=new URL(self.registration.scope);
 const CACHE_PREFIX='mindlab6-sw-scope:'+encodeURIComponent(SCOPE.pathname)+':';

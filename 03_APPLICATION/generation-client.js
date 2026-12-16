@@ -137,6 +137,8 @@ export function createGenerationClient({win=window,isSafe=()=>true,onChange=()=>
   if(!sw||win.location.protocol==='file:'){status.mode='unsupported';emit();return status}
   try{reg=await sw.register(new URL('../sw.js',win.location.href).href,{scope:new URL('../',win.location.href).href})}
   catch(error){status.mode='unregistered';status.lastError='registration-'+(error?.name??'unavailable');emit();return status}
+  // A restricted browser may resolve register() without returning a registration.
+  if(!reg||typeof reg.addEventListener!=='function'){status.mode='unregistered';status.lastError='registration-no-handle';emit();return status}
   mark('registered');Object.assign(status,await handshake());mark('handshake:'+status.mode);
   // This window was loaded from a generation older than the active worker's (the worker changed while it
   // was loading). It is consistent, but out of date: it moves at the next safe point.

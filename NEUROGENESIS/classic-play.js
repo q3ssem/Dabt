@@ -11,6 +11,41 @@
  const oldClose=closePlay;let leaving=false,disposed=false,measuring=false;
  closePlay=function(){if(leaving)return;leaving=true;try{oldClose.apply(this,arguments)}finally{window.mindlabClassicDispose?.();if(parent!==window)send('mindlab-classic-close');else location.replace(back)}};
  document.getElementById('quit').onclick=closePlay;
+ // The classic engine listens on document for gameplay shortcuts. While paused,
+ // isolate the stage and stop those shortcuts without suppressing native button activation.
+ const pausePlay=DX.pause,pauseButton=document.getElementById('dxPauseBtn');
+ const stage=document.getElementById('stage'),playBar=pauseButton.closest('.pbar');
+ const pauseDialog=()=>document.querySelector('#play .dx-pause');
+ DX.pause=function(){
+  const focused=document.activeElement;
+  const result=pausePlay.apply(this,arguments);
+  const dialog=pauseDialog();
+  if(!dialog||stage.inert)return result;
+  stage.inert=playBar.inert=true;
+  // Existing click handlers perform resume/exit; restore interaction only after resume.
+  dialog.addEventListener('click',()=>queueMicrotask(()=>{
+   if(pauseDialog()||disposed)return;
+   stage.inert=playBar.inert=false;
+   (focused instanceof HTMLButtonElement&&focused.isConnected&&!focused.disabled?focused:pauseButton).focus({preventScroll:true});
+  }));
+  return result;
+ };
+ pauseButton.onclick=DX.pause;
+ document.addEventListener('keydown',e=>{
+  const dialog=pauseDialog();
+  if(!dialog)return;
+  if(e.key==='Tab'){
+   const buttons=[...dialog.querySelectorAll('button:not(:disabled)')];
+   if(buttons.length){
+    const idx=buttons.indexOf(document.activeElement),last=buttons.length-1;
+    if(idx<0||(!e.shiftKey&&idx===last)||(e.shiftKey&&idx===0)){
+     e.preventDefault();
+     buttons[e.shiftKey?last:0].focus({preventScroll:true});
+    }
+   }
+  }
+  e.stopPropagation();
+ },true);
  /* UXE R02 neutral hooks (legacy engine untouched): 'start' when the player starts a round — before countdown() and
     the first stimulus; 'end' when finish(r) records ANY result. Same signal for every grade; carries no score. */
  let uxe=null;

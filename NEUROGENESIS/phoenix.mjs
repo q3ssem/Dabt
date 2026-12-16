@@ -55,12 +55,14 @@ export function createSfx() {
     if (!cache.has(ev)) { const u = src(ev); if (!u) return null; const a = new Audio(u); a.preload = 'auto'; cache.set(ev, a); }
     return cache.get(ev);
   }
-  function stop() { if (current) { try { current.pause(); current.currentTime = 0; } catch {} current = null; } }
+  function stopFallback() { if (current) { try { current.pause(); current.currentTime = 0; } catch {} current = null; } }
+  // Leaving a round or muting must also stop owner-approved audio delegated to UXE.
+  function stop() { stopFallback(); uxe?.stop(); }
   function play(ev, id = null, round = null) {
     if (!on || !ev || doc.hidden) return null;
-    if (id && uxe?.fromPhoenix(id, ev, round)) { stop(); return ev; }
+    if (id && uxe?.fromPhoenix(id, ev, round)) { stopFallback(); return ev; }
     const a = el(ev); if (!a) return null;
-    stop(); current = a;
+    stopFallback(); current = a;
     try { a.currentTime = 0; const p = a.play(); if (p?.catch) p.catch(() => {}); } catch {}
     return ev;
   }

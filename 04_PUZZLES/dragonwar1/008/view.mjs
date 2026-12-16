@@ -6,9 +6,12 @@ function ScopedImage(){const image=new Image();scope.add(()=>{image.onload=null;
   const names = ['منبع · ٦٤','س','ص','ع','ف','ق','أ','ب','ج'];
   // Each pair follows the first/second branch order in Engine.evaluate.
   const routes = [[0,1,0,1],[0,2,0,2],[1,3,1,1],[1,4,1,2],[2,4,2,1],[2,5,2,2],[3,6,3,1],[3,7,3,2],[4,7,4,1],[4,8,4,2],[5,8,5,1],[5,6,5,2]];
-  const water=new ScopedImage(),shore=new ScopedImage(),spring=new ScopedImage(),strip=new ScopedImage();let latest=[];strip.src=assetBase+'assets/river-strip-ink-watercolor-r03.png';strip.onload=()=>{if(latest.length)drawFlow(latest)};water.src=assetBase+'assets/tidal-water.png';shore.src=assetBase+'assets/g5/turquoise_delta_bay.webp';spring.src=assetBase+'assets/g5/carved_stone_spring.webp';water.onload=shore.onload=spring.onload=()=>{if(latest.length)drawFlow(latest)};
-  function drawFlow(gates) {
-    latest=gates;
+  const water=new ScopedImage(),shore=new ScopedImage(),spring=new ScopedImage(),strip=new ScopedImage();let latest=null;strip.src=assetBase+'assets/river-strip-ink-watercolor-r03.png';strip.onload=()=>{if(latest)drawFlow(latest,true)};water.src=assetBase+'assets/tidal-water.png';shore.src=assetBase+'assets/g5/turquoise_delta_bay.webp';spring.src=assetBase+'assets/g5/carved_stone_spring.webp';water.onload=shore.onload=spring.onload=()=>{if(latest)drawFlow(latest,true)};
+  function drawFlow(gates, assetChanged=false) {
+    // Board controls can change without changing the water. Keep the painted buffer
+    // for these actions; asset load events still repaint it with the original artwork.
+    if (!assetChanged && latest?.length===gates.length && latest.every((value,i)=>value===gates[i])) return;
+    latest=gates.slice();
     const canvas = document.getElementById('river-map');
     const ctx = canvas.getContext('2d');
     canvas.width = 1200;

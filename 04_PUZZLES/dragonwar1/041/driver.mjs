@@ -86,7 +86,7 @@ function createView({ window, document, scope, send, assetBase }, { render, leve
     suppress=true;
     send({type:'place',i:start.i,p:Number(slot.dataset.slot)});
   });
-  window.addEventListener('pointercancel',()=>{clearPreview();drag=null;suppress=false;});
+  window.addEventListener('pointercancel',event=>{if(!drag||drag.id!==event.pointerId)return;clearPreview();drag=null;suppress=false;});
   for (const type of ['hint','reset']) scope.listen(document.getElementById(type),'click',()=>send({type}));
 
   return {
