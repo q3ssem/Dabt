@@ -1,0 +1,82 @@
+{
+  "status": "ACTIVATED IN ISOLATED AUDIT RUNTIME / INDEPENDENT QA PENDING",
+  "baseline": "f19e867196099600d44dd269f2a77d83a4bb1543",
+  "oldBuildId": "cd8b95b6824cca89b03f60027a3968fcde8b4be95c305deebf0d244fae703f60",
+  "newBuildId": "339c2fba7264b9da0b7bb0499118df35b919e698e9bf0963748de3bfb6e7a0c6",
+  "rows": [
+    {
+      "id": "P15",
+      "sourceZip": "1ELBwhwdJKtg8kvqDkUIUpUETEyFQSEpd",
+      "added": [
+        {
+          "path": "04_PUZZLES/dragonwar1/057/assets/w01-official-tiles/L02_cell.webp",
+          "bytes": 118450,
+          "sha256": "f0ecd328cf1a00e920c95141f0c6984a37535904d466fedd48ade57647e86fbc",
+          "blob": "f7a27e670fc3a7c7ba896f2150ee36cc4eb82c11"
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/057/assets/w01-official-tiles/L04_conflict.webp",
+          "bytes": 81666,
+          "sha256": "76122da0135fd8b935d460257ee3333c255f20e10b19bfcd71e10ef6320aecce",
+          "blob": "6c64b097d390779a7f402e1e36eda9665d6c85bf"
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/057/assets/w01-official-tiles/L04_fixed.webp",
+          "bytes": 58412,
+          "sha256": "4bc0684bb950fef5511170ad40e144d9bfd2a91e6fa5f94b65040406c47cb6c1",
+          "blob": "ee0717bdef695635693b9f011d85b6d07afa59d9"
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/057/assets/w01-official-tiles/L04_selection.webp",
+          "bytes": 47178,
+          "sha256": "d7636cbe4374b1af9e882ee8728492bb1fae2a41ea859034f578132f4043aea0",
+          "blob": "9ab8e057242785495fec797f8a5f917e56f51e8f"
+        }
+      ],
+      "before": {
+        "path": "04_PUZZLES/dragonwar1/057/style.css",
+        "bytes": 7278,
+        "sha256": "79f2310fcdafb8e4f19ad51735247a7b0c6609bfa59324268e49cc728d1f2197"
+      },
+      "after": {
+        "path": "04_PUZZLES/dragonwar1/057/style.css",
+        "bytes": 8084,
+        "sha256": "8664ac8e81f68b43612a35f98ed52cb65e86aacf586e6582e71a2630405715ce"
+      }
+    },
+    {
+      "id": "P16",
+      "sourceZip": "16YgNIpInSJD3b2uYFIDMAC6_osNwAppW",
+      "added": [
+        {
+          "path": "04_PUZZLES/dragonwar1/028/assets/w01-official-tiles/L02_cell.webp",
+          "bytes": 167742,
+          "sha256": "50be849f2763a8bc80200a06ca5d7033337e192d64752b7c85e9c062dc50245e",
+          "blob": "60e4d388d742c6b205930dbfe51895747ad4fa36"
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/028/assets/w01-official-tiles/L04_glow.webp",
+          "bytes": 79590,
+          "sha256": "249f36f6fbbcf0218084ef884cf1cdbf16c80ac00037f1f8000b577cba10a8bf",
+          "blob": "2aea066639b5f44f5c17debe5b20a4bef9528a83"
+        }
+      ],
+      "before": {
+        "path": "04_PUZZLES/dragonwar1/028/style.css",
+        "bytes": 8930,
+        "sha256": "ae5b74d66784c57a2c8aab991017aa06e1e8881187d1a4e5891a1351e1afa084"
+      },
+      "after": {
+        "path": "04_PUZZLES/dragonwar1/028/style.css",
+        "bytes": 9520,
+        "sha256": "df0945d9f3dc1a202377ed2ac7d9bc5801ebc0cfe0900b74475516603972adb0"
+      }
+    }
+  ],
+  "limitations": [
+    "Six binary source assets hash verified against R08 official source register, uploaded as Git binary blobs",
+    "No full checkout or builder --check; incremental membership and changed-byte integrity only",
+    "R08 standalone tests do not certify central runtime; all actual central browser/visual and performance gates remain",
+    "No engine, stage, save or approved prior asset replaced"
+  ]
+}

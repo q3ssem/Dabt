@@ -24,3 +24,10 @@ main#app #board{background:#f7eedb40;box-shadow:none}
 main#app header>div,main#app .expert-choices button:not([aria-pressed=true]){background:#fff5dfd9;border-radius:6px}
 main#app .meta,main#app #status:not(:empty),main#app .tools,main#app .save:not(:empty){background:#fff5dfbd;border-radius:5px}
 @media(prefers-reduced-transparency:reduce),(forced-colors:active){main#app{background:#f3ebd8}main#app #board{background:#f7eedb}}
+
+/* V02 R09 — recovered official ivory cells; retain accepted W01 symbols and semantics. */
+#board button[data-cell]{background-image:url(assets/w01-official-tiles/L02_cell.webp);background-size:contain;background-position:center;background-repeat:no-repeat}
+#board button.fixed{background-image:url(assets/w01-official-tiles/L04_fixed.webp),url(assets/w01-official-tiles/L02_cell.webp)}
+#board button.chosen,#board button.target{background-image:url(assets/w01-official-tiles/L04_selection.webp),url(assets/w01-official-tiles/L02_cell.webp)}
+#board button.conflict{background-image:url(assets/w01-official-tiles/L04_conflict.webp),url(assets/w01-official-tiles/L02_cell.webp)}
+@media(prefers-reduced-transparency:reduce),(forced-colors:active){#board button[data-cell]{background-image:none!important}}

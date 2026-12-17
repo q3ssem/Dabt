@@ -28,3 +28,8 @@ html,body{background:#f2e6cb;color:#36483f}#app{padding:12px 12px 12px;grid-temp
 #app .intro,#app .statusline,#app .small,#app #feedback:not(:empty),#app footer{background:#fff5dfbd;border-radius:5px}
 #app .seal-legend small{background:#fff5dfd9;border-radius:4px}
 @media(prefers-reduced-transparency:reduce),(forced-colors:active){#app{background:#f6ecd4}#app .flow-board{background:#eee2c6}}
+
+/* V02 R09 — preserve inline path colors; override only image longhands. */
+#app .flow-board .tile{background-image:url(assets/w01-official-tiles/L02_cell.webp)!important;background-size:contain!important;background-repeat:no-repeat!important;background-position:center!important}
+#app .flow-board .tile.occupied{background-image:url(assets/w01-official-tiles/L04_glow.webp),url(assets/w01-official-tiles/L02_cell.webp)!important}
+@media(prefers-reduced-transparency:reduce),(forced-colors:active){#app .flow-board .tile,#app .flow-board .tile.occupied{background-image:none!important}}
