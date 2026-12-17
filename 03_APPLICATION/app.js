@@ -70,9 +70,9 @@ let uxe=null,uxeGame=null,completionEpoch=0;const experienceReady=loadExperience
  host.dispatch=action=>{
   const game=uxeGame,binding=uxe?.state.bindings[game],at=completionEpoch;
   const control=['reset','undo','redo','stage','selectStage','hint'].includes(action?.type);
-  if(control||game==='pz_pobs'||game==='pz_peng'||game==='pz_pjail'||game==='pz_pdragon'||game==='pz_plast')uxe?.stop();
+  if(control||game==='pz_lock'||game==='pz_pobs'||game==='pz_peng'||game==='pz_pjail'||game==='pz_pdragon'||game==='pz_plast')uxe?.stop();
   if(game==='pz_plib'&&binding?.paperSwap&&action?.type==='reset')uxe.state.last.delete(game);
-  const watch=game!=='pz_pipe'&&game!=='pz_ashell'&&binding?.policy==='play'&&!control;
+  const watch=game!=='pz_lock'&&game!=='pz_pipe'&&game!=='pz_ashell'&&binding?.policy==='play'&&!control;
   let prior;
   if(watch)try{prior=host.snapshot()}catch{}
   const result=dispatch(action);
@@ -226,7 +226,7 @@ function presentCheckpoint(update){
  if(current!=='puzzle'||suspended)return;
  let finishCue=null;
  if(update.event)completionEpoch++;
- if(uxeGame&&uxeGame!=='pz_pipe')try{finishCue=uxe?.onCheckpoint(uxeGame,update)}catch{}
+ if(uxeGame&&uxeGame!=='pz_lock'&&uxeGame!=='pz_pipe')try{finishCue=uxe?.onCheckpoint(uxeGame,update)}catch{}
  const mount=screen.querySelector('.runtime-mount');if(!mount?.isConnected)return;
  syncStageControls(mount,update.stage);
  let failure=screen.querySelector('[data-cr-save-error]');
@@ -237,7 +237,7 @@ function presentCheckpoint(update){
  if(failure){failure.remove();fitRuntime();}
  if(!update.event||mount.classList.contains('cr-preparing'))return;
  if(update.event==='transition')return;
- if(uxeGame!=='pz_pipe'&&!(uxeGame==='pz_plib'&&uxe?.state.bindings[uxeGame]?.paperSwap)&&!finishCue&&titan.settings.get().effects&&uxe?.state.bindings[uxeGame]?.policy!=='menu-only')completionSound(audio,update.event);
+ if(uxeGame!=='pz_lock'&&uxeGame!=='pz_pipe'&&!(uxeGame==='pz_plib'&&uxe?.state.bindings[uxeGame]?.paperSwap)&&!finishCue&&titan.settings.get().effects&&uxe?.state.bindings[uxeGame]?.policy!=='menu-only')completionSound(audio,update.event);
  const id=resolveRoute(location.hash,routes).id,item=routes.puzzles.find(p=>p.id===id&&p.visibility==='normal');if(!item)return;
  showCompletion(screen,{title:item.title,puzzleId:id,event:update.event,stage:update.stage,onNext:()=>{if(mount.isConnected){const next=host.stageInfo()?.next;if(next)stageGate?.show(next.id??next.stageId)}},onLibrary:()=>go('library')});
 }
