@@ -21,4 +21,4 @@ const replay=replayModel({
  }
 },definition);
 export const model={...replay,snapshot(raw){const s=replay.snapshot(raw);return s&&{...s,won:engine(s).win(s),message:engine(s).feedback(s)};},won:raw=>{const s=replay.snapshot(raw);return !!s&&engine(s).win(s)}};
-export const createDriver=options=>createLegacyDriver(options,{E:model,createView,number:'031',base:new URL('./',import.meta.url)});
+export const createDriver=options=>createLegacyDriver(options,{E:model,createView,number:'031',base:new URL('./',import.meta.url),offlineAssets:['assets/w02-r03/L03_lit.webp','assets/w02-r03/L04_dark.webp','assets/w02-r03/L02_stone.webp']});

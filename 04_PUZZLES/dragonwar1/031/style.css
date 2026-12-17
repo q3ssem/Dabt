@@ -13,3 +13,14 @@ html,body{height:100%;background:#f5f1e7}main{width:430px;max-width:100%;height:
 .expert-choices button{min-width:0;min-height:var(--runtime-touch,44px);font-size:13px;line-height:1.25;border:1px solid #ab9a78;border-radius:6px;background:#f7f0e0}
 .expert-choices button[data-challenge=classic],.expert-choices button[data-challenge=expert]{grid-column:span 2}
 .expert-choices button[aria-pressed=true]{background:#174d49;color:#fff}
+
+/* V02 R13: original W02 R03 lamp art, full portrait source, no global dimming. */
+main{background:#f4eedf url(assets/experience/art/L01_scene.webp) center top/contain no-repeat}
+header div,.light-count,.note,#feedback:not(:empty){background:#fff5dfcf;border-radius:6px}
+.lights{background:url(assets/w02-r03/panel_texture.webp) center/100% 100% no-repeat;gap:3px}
+.lights .lamp,.lights .lamp[aria-pressed=true],.lights .lamp.stone{background:transparent;border:1px solid #91704855;border-radius:4px;box-shadow:none;min-height:0;padding:2px}
+.lights .lamp img{flex:1 1 0;min-height:0;height:0;width:100%;object-fit:contain}
+.lights .lamp-state{flex:none;font-size:12px;line-height:15px;background:#fff4d8db;border-radius:4px;padding-inline:2px}
+.lights .lamp:focus-visible{background:transparent url(assets/w02-r03/L04_selection.webp) center/contain no-repeat;outline:2px solid #805826}
+footer{border-top:0;position:relative;padding-top:8px;background:url(assets/w02-r03/rail_trim.webp) center top/100% 8px no-repeat}
+@media(prefers-reduced-transparency:reduce),(forced-colors:active){main{background:#f4eedf}.lights{background:#f7eedb}.lights .lamp,.lights .lamp[aria-pressed=true],.lights .lamp.stone{background:#f4eedf;border:1px solid currentColor}.lights .lamp-state{background:none}footer{background:none}}
