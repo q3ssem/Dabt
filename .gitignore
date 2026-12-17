@@ -1,3 +1,5 @@
 qa-visual-evidence/
 qa-pipeline/
 09_PREVIEW_QA/athran/witnesses.local.json
+__pycache__/
+*.pyc

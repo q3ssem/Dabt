@@ -1,7 +1,8 @@
 {
   "git": {
     "deploymentEnabled": {
-      "integration/mindlab-vi-sacred-dragon-golden-final": false
+      "integration/mindlab-vi-sacred-dragon-golden-final": false,
+      "handoff/mindlab-vi-golden-claude-r01": false
     }
   },
   "framework": null,
