@@ -1,0 +1,167 @@
+{
+  "scope": "V02 P12–P21; global directive recorded but no global runtime edits",
+  "ref": "9ae9fe7a5508f9053b00e04a52b2b6c084cdd062",
+  "rows": [
+    {
+      "id": "P12",
+      "game": "pz_grid",
+      "sourceWorkshop": "W01",
+      "registeredScene": {
+        "path": "04_PUZZLES/dragonwar1/029/assets/experience/art/L01_journal.webp",
+        "sha256": "c684cb4aa86b3634475b0772bf537ef4cba8e28ceee8a17ea5e58005451f1da4",
+        "bytes": 2031418
+      },
+      "manifestMatch": true,
+      "sourceApproval": "pending source archive comparison",
+      "staticFinding": "static binding inspection pending",
+      "browser": "NOT_TESTED",
+      "visualABC": "BLOCKED",
+      "status": "PARTIAL"
+    },
+    {
+      "id": "P13",
+      "game": "pz_scale",
+      "sourceWorkshop": "W01",
+      "registeredScene": {
+        "path": "04_PUZZLES/dragonwar1/054/assets/experience/art/L01_smith.webp",
+        "sha256": "654433cc811682b404f06c93eae0d1c9088e9675979bfe780fdbf431c24be5b3",
+        "bytes": 2083430
+      },
+      "manifestMatch": true,
+      "sourceApproval": "pending source archive comparison",
+      "staticFinding": "static binding inspection pending",
+      "browser": "NOT_TESTED",
+      "visualABC": "BLOCKED",
+      "status": "PARTIAL"
+    },
+    {
+      "id": "P14",
+      "game": "pz_laser",
+      "sourceWorkshop": "W01",
+      "registeredScene": {
+        "path": "04_PUZZLES/dragonwar1/003/assets/experience/art/L01_scene.webp",
+        "sha256": "0609a6bbab0c711fc35ac6d900bd41c5d8d21779fc59d88dfbb6c9c4cc3fd824",
+        "bytes": 1642678
+      },
+      "manifestMatch": true,
+      "sourceApproval": "pending source archive comparison",
+      "staticFinding": "static binding inspection pending",
+      "browser": "NOT_TESTED",
+      "visualABC": "BLOCKED",
+      "status": "PARTIAL"
+    },
+    {
+      "id": "P15",
+      "game": "pz_sudo",
+      "sourceWorkshop": "W01",
+      "registeredScene": {
+        "path": "04_PUZZLES/dragonwar1/057/assets/experience/art/L01_scene.webp",
+        "sha256": "95770c8dda09e288caf997689a0cc17717a543af4c1a01e16aa1419b78744894",
+        "bytes": 1757984
+      },
+      "manifestMatch": true,
+      "sourceApproval": "pending source archive comparison",
+      "staticFinding": "static binding inspection pending",
+      "browser": "NOT_TESTED",
+      "visualABC": "BLOCKED",
+      "status": "PARTIAL"
+    },
+    {
+      "id": "P16",
+      "game": "pz_flow",
+      "sourceWorkshop": "W01",
+      "registeredScene": {
+        "path": "04_PUZZLES/dragonwar1/028/assets/experience/art/L01_scene.webp",
+        "sha256": "1b1937a2a55887d50de177bdf0d68c0a29675b459017588bd705ecaa0b1b35f7",
+        "bytes": 2065734
+      },
+      "manifestMatch": true,
+      "sourceApproval": "R02 accepted; standalone installer has no independent background; registered scene origin needs proof",
+      "staticFinding": "Local #app has opaque parchment background; UXE registration alone does not establish visible scene; inspect full shell and runtime cascade",
+      "browser": "NOT_TESTED",
+      "visualABC": "BLOCKED",
+      "status": "PARTIAL"
+    },
+    {
+      "id": "P17",
+      "game": "pz_tan",
+      "sourceWorkshop": "W01",
+      "registeredScene": {
+        "path": "04_PUZZLES/dragonwar1/058/assets/experience/art/L01_scene.webp",
+        "sha256": "0e34f541f70a2ef15b8f7c82a71fd6d6d707db8225de69010e088e15a9661099",
+        "bytes": 2341352
+      },
+      "manifestMatch": true,
+      "sourceApproval": "R02 mosaic background approved; matched source hash e56212e7bd88712a2a673a584dc7143fb14319b58db153a82fb304847ab3bf4b; distinct from UXE scene",
+      "staticFinding": "Local CSS explicitly uses approved p17-background.webp with contain; alternate UXE scene registered; inspect effective override, board coverage and accessibility fallback",
+      "browser": "NOT_TESTED",
+      "visualABC": "BLOCKED",
+      "status": "PARTIAL"
+    },
+    {
+      "id": "P18",
+      "game": "pz_tent",
+      "sourceWorkshop": "W01",
+      "registeredScene": {
+        "path": "04_PUZZLES/dragonwar1/060/assets/experience/art/L01_scene.webp",
+        "sha256": "d49a7dd9ff002b7647185a094a36cdada2f8b0a2359edfeb61c78186a0d0deff",
+        "bytes": 2269612
+      },
+      "manifestMatch": true,
+      "sourceApproval": "pending source archive comparison",
+      "staticFinding": "static binding inspection pending",
+      "browser": "NOT_TESTED",
+      "visualABC": "BLOCKED",
+      "status": "PARTIAL"
+    },
+    {
+      "id": "P19",
+      "game": "pz_door",
+      "sourceWorkshop": "W02",
+      "registeredScene": {
+        "path": "04_PUZZLES/dragonwar1/027/assets/experience/art/L01_scene.webp",
+        "sha256": "50a73dfef60c03a797244008923386f10358d5506f361d284ac9cda2d246345c",
+        "bytes": 1838130
+      },
+      "manifestMatch": true,
+      "sourceApproval": "pending source archive comparison",
+      "staticFinding": "static binding inspection pending",
+      "browser": "NOT_TESTED",
+      "visualABC": "BLOCKED",
+      "status": "PARTIAL"
+    },
+    {
+      "id": "P20",
+      "game": "pz_lights",
+      "sourceWorkshop": "W02",
+      "registeredScene": {
+        "path": "04_PUZZLES/dragonwar1/031/assets/experience/art/L01_scene.webp",
+        "sha256": "a74462e60c2aeae89d3c790a7f5e028df5ff8a8bf83c9b58c9cb1a8dab739802",
+        "bytes": 2061854
+      },
+      "manifestMatch": true,
+      "sourceApproval": "pending source archive comparison",
+      "staticFinding": "static binding inspection pending",
+      "browser": "NOT_TESTED",
+      "visualABC": "BLOCKED",
+      "status": "PARTIAL"
+    },
+    {
+      "id": "P21",
+      "game": "pz_untangle",
+      "sourceWorkshop": "W02",
+      "registeredScene": {
+        "path": "04_PUZZLES/dragonwar1/062/assets/experience/art/L01_scene.webp",
+        "sha256": "acbfec33023b27724bb7dc108e63e57c1bdcb1e1675d00ffc147e1bc2732e3f2",
+        "bytes": 2231574
+      },
+      "manifestMatch": true,
+      "sourceApproval": "R02 approved identity_scene exact SHA256 match to registered scene",
+      "staticFinding": "Active stage-view mounts L01_scene.webp as organic-scene; board transparent; inspect cover cropping, layering, ropes and control contrast",
+      "browser": "NOT_TESTED",
+      "visualABC": "BLOCKED",
+      "status": "PARTIAL"
+    }
+  ],
+  "limitations": "Registration vs package manifest only, no independent rehash of central binaries; static findings limited to P16/P17/P21; no visual or performance certification."
+}
