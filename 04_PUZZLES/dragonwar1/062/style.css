@@ -15,3 +15,8 @@ main#app{width:100%;height:auto;min-height:calc(min(100vw,430px) * 2.168);max-he
 main#app{min-height:calc(min(100vw,430px) * 2.166);gap:3px}header{height:66px;min-height:66px}header img{height:60px}#board.rope-board{max-width:342px}#status{font-weight:650}
 
 @media (prefers-reduced-motion:reduce){.reward,.ring,.painted-edge,.node{transition:none!important;animation:none!important}}
+
+/* V02 IMMERSION R01 — full approved 852x1847 loom painting, never crop with cover. */
+main#app{min-height:0;aspect-ratio:852 / 1847;padding:32.2% 9.5% 21.4%}
+main#app>.organic-scene{object-fit:contain;object-position:center top;opacity:1;filter:none}
+@media (forced-colors:active){main#app>.organic-scene{visibility:hidden}}

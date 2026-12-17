@@ -8,3 +8,13 @@
 /* P17: workshop owner-approved R02 mosaic scene only. */
 main#app{background-image:var(--p17-bg-override,url(assets/p17-background.webp));background-position:center;background-size:contain;background-color:var(--p17-bg-matte,#f5e4bf);background-repeat:no-repeat}
 @media(prefers-reduced-transparency:reduce),(forced-colors:active){main#app{background-image:none;background-color:#faf7f0}}
+
+/* V02 IMMERSION R01 — preserve the signed mosaic border; only local legibility surfaces. */
+@media (prefers-reduced-transparency:no-preference) and (forced-colors:none){
+ main#app{padding-top:80px;padding-bottom:80px;background-attachment:local;background-position:center top}
+ #board button.outside:not([data-preview]){background:transparent}
+ .tray button{background:#f6e8cbd9}
+ #status{background:#fff1d9d9}
+ #status.error,#status[data-kind=error],#status[data-error=true]{background:#f2dfd1e6}
+ #status.success,#status[data-kind=success],body[data-solved=true] #status{background:#dce9d5e6}
+}

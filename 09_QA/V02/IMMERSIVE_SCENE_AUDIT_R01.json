@@ -1,0 +1,67 @@
+{
+  "scope": "P17/P21 CSS-only candidate; no runtime screenshot or final approval",
+  "baseline": "16372276c61618cfc298f6758ac0953a375fd9cb",
+  "oldBuildId": "b10c95b9ad8d5167f751375b4ff40d075e429e0fb8ece554cacbf12de613e27b",
+  "newBuildId": "d1b808d610e47f150cce299258fa69a8c4d6c1c8ed4f8c29ea80ba53b50ed364",
+  "sourceProof": {
+    "P16": {
+      "master": "1uobWgBwtIqRTE3uSYQlrOBZUqlfteVul",
+      "sha256": "5627a3546ac1ddbbbe5748eec7a8a4dc5cd171990427118fbb9983f43c88049b",
+      "decision": "ART_BASELINE.json explicitly says independent background not recovered; plain maritime palette approved. No new scene forced."
+    },
+    "P17": {
+      "source": "1-WERzKAwWnLdooti_JBA_7u-2z069DVz",
+      "asset": "p17-background.webp",
+      "dimensions": [
+        852,
+        1846
+      ],
+      "sha256": "e56212e7bd88712a2a673a584dc7143fb14319b58db153a82fb304847ab3bf4b",
+      "decision": "protect floral/mosaic borders, local status/tray contrast, keep legal region color and hit testing"
+    },
+    "P21": {
+      "source": "1DjVvSNg22Q2VLozwauRjwlzEnP7OICni",
+      "asset": "identity_scene.webp",
+      "dimensions": [
+        852,
+        1847
+      ],
+      "sha256": "acbfec33023b27724bb7dc108e63e57c1bdcb1e1675d00ffc147e1bc2732e3f2",
+      "decision": "match intrinsic portrait ratio, contain instead of cover, use width-relative padding, preserve board and engine"
+    }
+  },
+  "rows": [
+    {
+      "number": "058",
+      "before": {
+        "path": "04_PUZZLES/dragonwar1/058/style.css",
+        "bytes": 4965,
+        "sha256": "f121b9ebb1a84804edb08bf21c28e85291c803fbc409ced8395b1a2cdc5c2c3a"
+      },
+      "after": {
+        "path": "04_PUZZLES/dragonwar1/058/style.css",
+        "bytes": 5566,
+        "sha256": "6e631b8c3e1093ec30c31331c455b0a8b4897ace55ccf4c1121ba072b43caeed"
+      }
+    },
+    {
+      "number": "062",
+      "before": {
+        "path": "04_PUZZLES/dragonwar1/062/style.css",
+        "bytes": 7708,
+        "sha256": "35022095cac2206f4f0338da4b64e2d13aa48a97a7371b7b9175c785fe3b965c"
+      },
+      "after": {
+        "path": "04_PUZZLES/dragonwar1/062/style.css",
+        "bytes": 8037,
+        "sha256": "aafb63bdd52f9d106c296baa60e2fa638ff16e16055fb4b70d72259ad04ceb22"
+      }
+    }
+  ],
+  "limitations": [
+    "Approved asset images inspected, not actual runtime screenshots",
+    "Full app build and browser QA not run",
+    "Incremental manifests only: prior unchanged members trusted",
+    "P16 source gap remains BLOCKED; P17/P21 layout visual regression remains NOT_TESTED"
+  ]
+}
