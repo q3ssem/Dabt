@@ -1,0 +1,16 @@
+# V02 — Gemini R01 intake and correction register
+Date 2026-12-17. Status PARTIAL / HOLD.
+Return ZIP https://drive.google.com/file/d/14ERaURdrrX09dj2A6ULCNEgYr5yEXQb_/view
+70001 bytes; independently downloaded SHA256 cee4f28465ba951e29d4f5ebea50dc87dee96ab9ef969bea11237f7a5409bcc9; all 8 internal checksums matched. No runtime screenshots in return.
+Baseline 202bae0359d049df07296a2d258d2235ce83995c; reported SW c37a5aecee17291a72c0a072df945488bf63ac25173763207529d2a0fe74e1fa.
+## Disposition
+- DEF-01: PARTIAL. Actual shell uses width-first runtimeFit + CSS zoom; executed retrieved runtimeFit function in isolated JS at 430/390/375 widths and 56px chrome: scale 1/.906976744/.872093023; calculated rendered widths 430/390/375. Fixed 430x932 is authored coordinate space, not proof of clipping. Do not remove height or alter scene geometry before actual bounding-box and scroll audit. A responsive override must preserve the coordinate system, art, and touch.
+- DEF-02: FIX COMMITTED, RETEST REQUIRED. 6a8ddcf55f7a5ed36160fd891439629537dd5512 changes only QA harness; five exact source modules copied to temporary ESM package, removed in finally. Node 18 direct execution not independently repeated in this environment. Prior Gemini results remain scoped to original audit under custom loader.
+- DEF-03: PARTIAL. Shell TOUCH_FLOOR_CSS applies min-width/height var(--runtime-touch,44px) !important to select. Executed runtimeFit: touch CSS values 44/49/51; calculated physical CSS targets 44/44.44186/44.47674. P21 style.css also explicitly declares min-height:44px!important. Candidate local 44px floor and shared-scale fallback can be applied after live validation; actual measured rectangles pending.
+- DEF-04: HOLD, no deletions. P21 legacy view.mjs directly references assets/copper-ring.png; both active drivers import stage-view.mjs. Full external reachability, legacy pathways, package and generation manifests not verified. Retain originals.
+- DEF-05: PARTIAL. P21 driver interactionTone unused (one occurrence). runtime.json explicitly registers engage/settle/finish WAV+Opus for pz_untangle; app.js calls uxe.onAction, experience.mjs controls mute/settle/finish. Static binding confirmed, not audible playback/AV sync. Candidate removal only after generation rebuild.
+- DEF-06: BLOCKED. No corrected private preview, complete approved A scenes, P12-P20 stage-level solutions or browser evidence available in this turn. No bypass of Gemini environment policy. Do not declare browser PASS.
+## Rebuild protection
+No runtime byte edits this revision. Runtime edits require verified full checkout and regeneration of PACKAGE_MANIFESTS.json, WORLD_OFFLINE_MANIFEST.json, GENERATION_MANIFEST.json and SW build ID using repository scripts; verify all affected hashes and offline atomic generation before resubmission. Never change hashes manually without verifying actual files.
+## Retest
+Run Node 18.20.4 direct command from repo root, expect 20 modern wins, 249 moves, 80 invalid rejects, 20 historical restores. Measure actual screen and shadow-root bounding boxes and scroll on Chromium/WebKit at 430x932,390x844,375x667; verify 44px targets after zoom; check scene aspect, audio, save, cold offline. Do not issue final PASS from this register.
