@@ -20,3 +20,11 @@ html,body{background:#f2e6cb;color:#36483f}#app{padding:12px 12px 12px;grid-temp
 #app{height:854px} #app .statusline{width:100%;font-size:13px}#app .flow-board{align-self:center}#app footer button{font-size:14px;line-height:1.2}
 @media(max-height:880px){#app{height:830px}}
 @media(max-height:745px){#app{height:682px;gap:3px;padding:5px 12px;grid-template-rows:58px minmax(0,1fr) auto max-content}#app main{gap:4px}#app header img{height:54px}#app .intro{font-size:13px}#app #feedback{min-height:38px}#app .flow-board{max-width:376px}#app footer button{font-size:13px}}
+
+/* V02 R07: restore official first40 master pearl scene; keep W01 R02 seal atlas and path logic. */
+#app{background:#f2e6cb url(assets/experience/art/L01_scene.webp) center/contain no-repeat}
+#app .flow-board{background:#eee2c633}
+#app header>div{background:#fff5dfd9;border-radius:6px}
+#app .intro,#app .statusline,#app .small,#app #feedback:not(:empty),#app footer{background:#fff5dfbd;border-radius:5px}
+#app .seal-legend small{background:#fff5dfd9;border-radius:4px}
+@media(prefers-reduced-transparency:reduce),(forced-colors:active){#app{background:#f6ecd4}#app .flow-board{background:#eee2c6}}

@@ -60,11 +60,16 @@
         "bytes": 1757984
       },
       "manifestMatch": true,
-      "sourceApproval": "pending source archive comparison",
-      "staticFinding": "static binding inspection pending",
+      "sourceApproval": "Official first40 master L01_scene PNG/WebP recovered, exact source hash matches central registered scene; W01 later accepted gameplay presentation preserved.",
+      "staticFinding": "R07 direct CSS binding applied, removes opaque main fill, translucent board substrate, localized contrast; browser not tested.",
       "browser": "NOT_TESTED",
       "visualABC": "BLOCKED",
-      "status": "PARTIAL"
+      "status": "PARTIAL",
+      "recoveredSource": {
+        "archive": "1nOrkD-1kskGqBYYr1saVMmKq-QvosndL",
+        "scene": "95770c8dda09e288caf997689a0cc17717a543af4c1a01e16aa1419b78744894",
+        "masterPng": "1886185d3ed3bf365052baefa6b466d1da59f7bac754dadd0e6fce29ce92e53c"
+      }
     },
     {
       "id": "P16",
@@ -76,11 +81,16 @@
         "bytes": 2065734
       },
       "manifestMatch": true,
-      "sourceApproval": "R02 accepted; standalone installer has no independent background; registered scene origin needs proof",
-      "staticFinding": "Local #app has opaque parchment background; UXE registration alone does not establish visible scene; inspect full shell and runtime cascade",
+      "sourceApproval": "Official first40 master L01_scene PNG/WebP recovered, exact source hash matches central registered scene; W01 later accepted gameplay presentation preserved.",
+      "staticFinding": "R07 direct CSS binding applied, removes opaque main fill, translucent board substrate, localized contrast; browser not tested.",
       "browser": "NOT_TESTED",
       "visualABC": "BLOCKED",
-      "status": "PARTIAL"
+      "status": "PARTIAL",
+      "recoveredSource": {
+        "archive": "1qCTEjq98N7go95PNrYFtCaIE5WbiPw9f",
+        "scene": "1b1937a2a55887d50de177bdf0d68c0a29675b459017588bd705ecaa0b1b35f7",
+        "masterPng": "fe8a6f56004fb485e71ea6c3fd26bdc2525af00f3f7eb41046f2638794ea103f"
+      }
     },
     {
       "id": "P17",

@@ -1,0 +1,78 @@
+{
+  "scope": "V02 R07 actual CSS binding to recovered official art, NOT visual acceptance. Original artwork/engine/rules/save geometry unchanged.",
+  "baseline": "4b18a19537898b0c60299d2b06d156b3e92ab708",
+  "authority": {
+    "centralMemory": "1KYgK1pVQbuxfjpJFgQJsPjsGhVUZRf5R",
+    "officialArtDirective": "12tW5EgYYUWpSOwRMqhkzcMqOSIPizhgl",
+    "first40BackgroundDirectory": "1_WqatM1Uw6qc17uwyLySUgnyk3qbK3PM",
+    "driveIndex": "18smM1VVCxJ7UmxSM7G8hbZ4NTkYpQCzZ",
+    "masterManifest": "16z5z210sBwXJnK-94UjW8ILK4GkHj9lr",
+    "workshops": [
+      {
+        "name": "W01 R13.11",
+        "id": "1Bu3Ii6wCsvVAkVmCLmQR7ztBKtI2Ew4N",
+        "scope": "P12-P18 in V02"
+      },
+      {
+        "name": "W02 R18C",
+        "id": "1PnuS6ofC_hq96YndDsbfVjFQpXc68Vso",
+        "scope": "P19-P21 in V02"
+      },
+      {
+        "name": "W03 R26",
+        "id": "1JOBC1OQSX0e6SCbDOQozEnx3nsBLty4K",
+        "scope": "P53-P77 outside V02"
+      },
+      {
+        "name": "BRAIN56 R09",
+        "id": "1H2yWTXcVh08fjul-vSvMcTRu-qYyTGs_",
+        "scope": "56 brain games outside V02; NG21/NG23 HOLD"
+      }
+    ]
+  },
+  "oldBuildId": "d1b808d610e47f150cce299258fa69a8c4d6c1c8ed4f8c29ea80ba53b50ed364",
+  "newBuildId": "cd8b95b6824cca89b03f60027a3968fcde8b4be95c305deebf0d244fae703f60",
+  "rows": [
+    {
+      "id": "P15",
+      "number": "057",
+      "before": {
+        "path": "04_PUZZLES/dragonwar1/057/style.css",
+        "bytes": 6654,
+        "sha256": "dadd48b493141375543c802788ecb35fc437e1d2799c6d59d4ae8647564bb188"
+      },
+      "after": {
+        "path": "04_PUZZLES/dragonwar1/057/style.css",
+        "bytes": 7278,
+        "sha256": "79f2310fcdafb8e4f19ad51735247a7b0c6609bfa59324268e49cc728d1f2197"
+      },
+      "sourceArchive": "1nOrkD-1kskGqBYYr1saVMmKq-QvosndL",
+      "originalPng": "1886185d3ed3bf365052baefa6b466d1da59f7bac754dadd0e6fce29ce92e53c",
+      "runtimeScene": "95770c8dda09e288caf997689a0cc17717a543af4c1a01e16aa1419b78744894"
+    },
+    {
+      "id": "P16",
+      "number": "028",
+      "before": {
+        "path": "04_PUZZLES/dragonwar1/028/style.css",
+        "bytes": 8329,
+        "sha256": "4423b416b09d6f0ba292e966981ce27ed646bf42acbeb2b3199a5fc8c87dfc6d"
+      },
+      "after": {
+        "path": "04_PUZZLES/dragonwar1/028/style.css",
+        "bytes": 8930,
+        "sha256": "ae5b74d66784c57a2c8aab991017aa06e1e8881187d1a4e5891a1351e1afa084"
+      },
+      "sourceArchive": "1qCTEjq98N7go95PNrYFtCaIE5WbiPw9f",
+      "originalPng": "fe8a6f56004fb485e71ea6c3fd26bdc2525af00f3f7eb41046f2638794ea103f",
+      "runtimeScene": "1b1937a2a55887d50de177bdf0d68c0a29675b459017588bd705ecaa0b1b35f7"
+    }
+  ],
+  "limitations": [
+    "Recovered first40 archive PNG and WebP hashes checked against official master manifest and current package register; central binary bytes not independently downloaded",
+    "Later W01 R01/R02 source art presentation acceptance retained; no independent owner approval of this new composition",
+    "Local contrast surfaces CSS-only; no board geometry changes; actual visual composition, offline runtime, touch and performance require full app QA",
+    "Full builder --check pending, incremental integrity verified against previous manifest",
+    "No new art or engine asset changed"
+  ]
+}

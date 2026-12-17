@@ -17,3 +17,10 @@ main#app{position:relative;gap:8px;justify-content:safe center;padding:12px 15px
 main#app{height:854px;gap:6px;padding:10px 15px}main#app .tools{padding-top:4px}
 @media(max-height:880px){main#app{height:830px;gap:5px;padding:9px 14px}}
 @media(max-height:745px){main#app{height:682px;gap:4px;padding:5px 12px}main#app #board{max-width:354px}main#app header{min-height:62px}main#app header img{height:60px}main#app .tray button{height:52px}main#app #status{min-height:30px}}
+
+/* V02 R07: restore official first40 master inlay scene; retain R01/R02 symbols and geometry. */
+main#app{background:#f3ebd8 url(assets/experience/art/L01_scene.webp) center/contain no-repeat}
+main#app #board{background:#f7eedb40;box-shadow:none}
+main#app header>div,main#app .expert-choices button:not([aria-pressed=true]){background:#fff5dfd9;border-radius:6px}
+main#app .meta,main#app #status:not(:empty),main#app .tools,main#app .save:not(:empty){background:#fff5dfbd;border-radius:5px}
+@media(prefers-reduced-transparency:reduce),(forced-colors:active){main#app{background:#f3ebd8}main#app #board{background:#f7eedb}}
