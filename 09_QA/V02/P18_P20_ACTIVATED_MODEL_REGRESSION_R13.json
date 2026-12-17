@@ -1,0 +1,120 @@
+{
+  "scope": "Actual activated R13 P20 and R12 P18 driver model code executed with original engines and historical definitions. JS module imports manually resolved, JSON clone shim. No actual DOM/device/native SaveStore claim.",
+  "baseline": "7e3ade3113ec238b08a9b035d51fa0de93af04cc",
+  "sourceBlobs": {
+    "060/definition.mjs": "edff9ba9a9390396995175aad720f47fb15ba350",
+    "060/engine.js": "473b842f23f935937ff75027bd420374c4763202",
+    "060/driver.mjs": "1baa8a9e4bdfc178b5e9d68f2187798cd63cfe4d",
+    "031/definition.mjs": "e4819bab92c6adeed2eebdddc6d0cf235b7ccf3a",
+    "031/engine.js": "e97f98bc266dbf6088fae3a710b171caedd2c50c",
+    "031/driver.mjs": "23c4e74093681bba441d07bbb5e119e1d138baa5",
+    "replay-model.mjs": "8aeb3e39fa5dfc4d243585159919f3b7fa9b2e30",
+    "action-log-model.mjs": "30445c907ab3529fec2fe40be85e3712a07637b1"
+  },
+  "P20": {
+    "rows": [
+      {
+        "mode": "classic",
+        "board": 6,
+        "stones": 4,
+        "moves": 12,
+        "win": true,
+        "restorePrefixes": 13,
+        "undoRewin": true
+      },
+      {
+        "mode": "expert",
+        "board": 6,
+        "stones": 4,
+        "moves": 20,
+        "win": true,
+        "restorePrefixes": 21,
+        "undoRewin": true
+      },
+      {
+        "mode": "w02-r03-1",
+        "board": 3,
+        "stones": 0,
+        "moves": 3,
+        "win": true,
+        "restorePrefixes": 4,
+        "undoRewin": true
+      },
+      {
+        "mode": "w02-r03-2",
+        "board": 4,
+        "stones": 0,
+        "moves": 3,
+        "win": true,
+        "restorePrefixes": 4,
+        "undoRewin": true
+      },
+      {
+        "mode": "w02-r03-3",
+        "board": 4,
+        "stones": 0,
+        "moves": 5,
+        "win": true,
+        "restorePrefixes": 6,
+        "undoRewin": true
+      },
+      {
+        "mode": "w02-r03-4",
+        "board": 5,
+        "stones": 0,
+        "moves": 5,
+        "win": true,
+        "restorePrefixes": 6,
+        "undoRewin": true
+      },
+      {
+        "mode": "w02-r03-5",
+        "board": 5,
+        "stones": 0,
+        "moves": 7,
+        "win": true,
+        "restorePrefixes": 8,
+        "undoRewin": true
+      },
+      {
+        "mode": "w02-r03-6",
+        "board": 5,
+        "stones": 0,
+        "moves": 9,
+        "win": true,
+        "restorePrefixes": 10,
+        "undoRewin": true
+      },
+      {
+        "mode": "w02-r03-7",
+        "board": 6,
+        "stones": 0,
+        "moves": 9,
+        "win": true,
+        "restorePrefixes": 10,
+        "undoRewin": true
+      },
+      {
+        "mode": "w02-r03-8",
+        "board": 6,
+        "stones": 0,
+        "moves": 12,
+        "win": true,
+        "restorePrefixes": 13,
+        "undoRewin": true
+      }
+    ],
+    "oldPrefixes": 49,
+    "newPrefixes": 61,
+    "allModes": 10
+  },
+  "P18": {
+    "legacy18": 14,
+    "win": true,
+    "brushUndoErase": true,
+    "tentClearsMark": true,
+    "invalidBrushRejects": 7,
+    "postWinReject": true,
+    "undoRewin": true
+  }
+}
