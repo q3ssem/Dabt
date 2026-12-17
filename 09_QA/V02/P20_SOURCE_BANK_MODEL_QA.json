@@ -1,0 +1,355 @@
+{
+  "status": "TESTED MODEL CANDIDATE / NOT ACTIVATED",
+  "baseline": "fd1b5094c2158d55664ad906a78da8126f4743b4",
+  "scope": "Executed actual central engine and replay-model code in isolated JS; JSON clone shim. No app UI or SaveStore certification. Separate full-grid source modes retain four-stone historical saves.",
+  "sourceBlobs": {
+    "04_PUZZLES/dragonwar1/031/definition.mjs": "99f908c05877c679186e07e755e443c0063a8917",
+    "04_PUZZLES/dragonwar1/031/engine.js": "e97f98bc266dbf6088fae3a710b171caedd2c50c",
+    "04_PUZZLES/dragonwar1/replay-model.mjs": "8aeb3e39fa5dfc4d243585159919f3b7fa9b2e30",
+    "04_PUZZLES/dragonwar1/031/driver.mjs": "0688848448ecc703076155d711545b86aeb00884",
+    "09_QA/V02/P18_P19_P20_REFERENCE_SOLUTIONS.json": "67f62d7d707f905de80ed5d22c61c1bfbed264a2"
+  },
+  "sourceTests": [
+    {
+      "mode": "w02-r03-1",
+      "board": 3,
+      "minimum": 3,
+      "actions": [
+        {
+          "type": "challenge",
+          "mode": "w02-r03-1"
+        },
+        {
+          "type": "toggle",
+          "i": 2
+        },
+        {
+          "type": "toggle",
+          "i": 7
+        },
+        {
+          "type": "toggle",
+          "i": 8
+        }
+      ],
+      "restore": true,
+      "undo": true,
+      "blockedSwitch": true
+    },
+    {
+      "mode": "w02-r03-2",
+      "board": 4,
+      "minimum": 3,
+      "actions": [
+        {
+          "type": "challenge",
+          "mode": "w02-r03-2"
+        },
+        {
+          "type": "toggle",
+          "i": 0
+        },
+        {
+          "type": "toggle",
+          "i": 2
+        },
+        {
+          "type": "toggle",
+          "i": 6
+        }
+      ],
+      "restore": true,
+      "undo": true,
+      "blockedSwitch": true
+    },
+    {
+      "mode": "w02-r03-3",
+      "board": 4,
+      "minimum": 5,
+      "actions": [
+        {
+          "type": "challenge",
+          "mode": "w02-r03-3"
+        },
+        {
+          "type": "toggle",
+          "i": 0
+        },
+        {
+          "type": "toggle",
+          "i": 2
+        },
+        {
+          "type": "toggle",
+          "i": 3
+        },
+        {
+          "type": "toggle",
+          "i": 6
+        },
+        {
+          "type": "toggle",
+          "i": 8
+        }
+      ],
+      "restore": true,
+      "undo": true,
+      "blockedSwitch": true
+    },
+    {
+      "mode": "w02-r03-4",
+      "board": 5,
+      "minimum": 5,
+      "actions": [
+        {
+          "type": "challenge",
+          "mode": "w02-r03-4"
+        },
+        {
+          "type": "toggle",
+          "i": 1
+        },
+        {
+          "type": "toggle",
+          "i": 5
+        },
+        {
+          "type": "toggle",
+          "i": 7
+        },
+        {
+          "type": "toggle",
+          "i": 14
+        },
+        {
+          "type": "toggle",
+          "i": 24
+        }
+      ],
+      "restore": true,
+      "undo": true,
+      "blockedSwitch": true
+    },
+    {
+      "mode": "w02-r03-5",
+      "board": 5,
+      "minimum": 7,
+      "actions": [
+        {
+          "type": "challenge",
+          "mode": "w02-r03-5"
+        },
+        {
+          "type": "toggle",
+          "i": 0
+        },
+        {
+          "type": "toggle",
+          "i": 1
+        },
+        {
+          "type": "toggle",
+          "i": 5
+        },
+        {
+          "type": "toggle",
+          "i": 6
+        },
+        {
+          "type": "toggle",
+          "i": 7
+        },
+        {
+          "type": "toggle",
+          "i": 14
+        },
+        {
+          "type": "toggle",
+          "i": 24
+        }
+      ],
+      "restore": true,
+      "undo": true,
+      "blockedSwitch": true
+    },
+    {
+      "mode": "w02-r03-6",
+      "board": 5,
+      "minimum": 9,
+      "actions": [
+        {
+          "type": "challenge",
+          "mode": "w02-r03-6"
+        },
+        {
+          "type": "toggle",
+          "i": 4
+        },
+        {
+          "type": "toggle",
+          "i": 5
+        },
+        {
+          "type": "toggle",
+          "i": 6
+        },
+        {
+          "type": "toggle",
+          "i": 7
+        },
+        {
+          "type": "toggle",
+          "i": 10
+        },
+        {
+          "type": "toggle",
+          "i": 11
+        },
+        {
+          "type": "toggle",
+          "i": 13
+        },
+        {
+          "type": "toggle",
+          "i": 20
+        },
+        {
+          "type": "toggle",
+          "i": 21
+        }
+      ],
+      "restore": true,
+      "undo": true,
+      "blockedSwitch": true
+    },
+    {
+      "mode": "w02-r03-7",
+      "board": 6,
+      "minimum": 9,
+      "actions": [
+        {
+          "type": "challenge",
+          "mode": "w02-r03-7"
+        },
+        {
+          "type": "toggle",
+          "i": 1
+        },
+        {
+          "type": "toggle",
+          "i": 3
+        },
+        {
+          "type": "toggle",
+          "i": 9
+        },
+        {
+          "type": "toggle",
+          "i": 11
+        },
+        {
+          "type": "toggle",
+          "i": 13
+        },
+        {
+          "type": "toggle",
+          "i": 24
+        },
+        {
+          "type": "toggle",
+          "i": 26
+        },
+        {
+          "type": "toggle",
+          "i": 31
+        },
+        {
+          "type": "toggle",
+          "i": 35
+        }
+      ],
+      "restore": true,
+      "undo": true,
+      "blockedSwitch": true
+    },
+    {
+      "mode": "w02-r03-8",
+      "board": 6,
+      "minimum": 12,
+      "actions": [
+        {
+          "type": "challenge",
+          "mode": "w02-r03-8"
+        },
+        {
+          "type": "toggle",
+          "i": 1
+        },
+        {
+          "type": "toggle",
+          "i": 3
+        },
+        {
+          "type": "toggle",
+          "i": 9
+        },
+        {
+          "type": "toggle",
+          "i": 11
+        },
+        {
+          "type": "toggle",
+          "i": 13
+        },
+        {
+          "type": "toggle",
+          "i": 14
+        },
+        {
+          "type": "toggle",
+          "i": 24
+        },
+        {
+          "type": "toggle",
+          "i": 26
+        },
+        {
+          "type": "toggle",
+          "i": 27
+        },
+        {
+          "type": "toggle",
+          "i": 31
+        },
+        {
+          "type": "toggle",
+          "i": 34
+        },
+        {
+          "type": "toggle",
+          "i": 35
+        }
+      ],
+      "restore": true,
+      "undo": true,
+      "blockedSwitch": true
+    }
+  ],
+  "legacyTests": [
+    {
+      "mode": "classic",
+      "explicitSelection": true,
+      "prefixes": 14
+    },
+    {
+      "mode": "classic",
+      "explicitSelection": false,
+      "prefixes": 13
+    },
+    {
+      "mode": "expert",
+      "explicitSelection": true,
+      "prefixes": 22
+    }
+  ]
+}
