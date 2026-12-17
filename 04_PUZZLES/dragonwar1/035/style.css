@@ -54,3 +54,19 @@ main header nav button:active{color:#12645f;transform:scale(.96)}
  .tower-shell{height:765px}main h1{font-size:22px}.intro p{font-size:13px;top:27px}.intro img{top:0;height:48px;width:34px;right:35px}
  .r14-pair{margin-top:0}.gears small{line-height:15px}#bell{height:76px}#bell img{width:58px;height:64px;left:22px;top:1px}#bell img.r14-stars{width:76px;height:64px;left:13px;top:3px}
 }
+
+/* V01 P04 immersive candidate: keep the approved R14 full tower intact.
+   The host uses width-first scaling and outer scrolling. Never crop or
+   compress the source to fit a short display; restore its original
+   authored coordinate system instead of shifting the scene upward. */
+main{height:932px;min-height:932px;max-height:932px;--offset:0px;
+ --gear:540px;--dial:391px;--dial-mid:267px;--bell:680px;
+ --status:788px;--bottom:855px;--title:140px}
+.tower-shell{top:0;left:0;width:430px;height:932px;object-fit:contain}
+main h1,.intro p{color:#39281c;text-shadow:0 1px 1px #fff1d6,0 0 4px #fff0d5;-webkit-text-stroke:0}
+main h1{font-size:25px}
+.intro p{font-size:15px;top:calc(var(--title) + 29px)}
+.intro img{top:calc(var(--title) - 12px);width:42px;height:60px;right:39px}
+.r14-pair{margin-top:4px}.gears small{line-height:16px}
+#bell{height:104px}#bell img{width:78px;height:90px;left:12px;top:2px}
+#bell img.r14-stars{width:98px;height:88px;left:2px;top:9px}
