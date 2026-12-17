@@ -1,0 +1,94 @@
+{
+  "scope": "Actual P20 integrated model and view code executed using minimal DOM/event and AbortController shims. Not browser/device/layout/performance/native persistence.",
+  "baseline": "7d774b20de56da3e0c9b41dcecc41b59b8c58a87",
+  "sourceBlobs": {
+    "031/definition.mjs": "e4819bab92c6adeed2eebdddc6d0cf235b7ccf3a",
+    "031/engine.js": "e97f98bc266dbf6088fae3a710b171caedd2c50c",
+    "031/driver.mjs": "23c4e74093681bba441d07bbb5e119e1d138baa5",
+    "031/view.mjs": "13224b0da1bb6c5b09b6e82e391ad5c271fc262d",
+    "replay-model.mjs": "8aeb3e39fa5dfc4d243585159919f3b7fa9b2e30"
+  },
+  "rows": [
+    {
+      "mode": "classic",
+      "cells": 36,
+      "stones": 4,
+      "artBinding": true,
+      "win": true,
+      "restore": true
+    },
+    {
+      "mode": "expert",
+      "cells": 36,
+      "stones": 4,
+      "artBinding": true,
+      "win": true,
+      "restore": true
+    },
+    {
+      "mode": "w02-r03-1",
+      "cells": 9,
+      "stones": 0,
+      "artBinding": true,
+      "win": true,
+      "restore": true
+    },
+    {
+      "mode": "w02-r03-2",
+      "cells": 16,
+      "stones": 0,
+      "artBinding": true,
+      "win": true,
+      "restore": true
+    },
+    {
+      "mode": "w02-r03-3",
+      "cells": 16,
+      "stones": 0,
+      "artBinding": true,
+      "win": true,
+      "restore": true
+    },
+    {
+      "mode": "w02-r03-4",
+      "cells": 25,
+      "stones": 0,
+      "artBinding": true,
+      "win": true,
+      "restore": true
+    },
+    {
+      "mode": "w02-r03-5",
+      "cells": 25,
+      "stones": 0,
+      "artBinding": true,
+      "win": true,
+      "restore": true
+    },
+    {
+      "mode": "w02-r03-6",
+      "cells": 25,
+      "stones": 0,
+      "artBinding": true,
+      "win": true,
+      "restore": true
+    },
+    {
+      "mode": "w02-r03-7",
+      "cells": 36,
+      "stones": 0,
+      "artBinding": true,
+      "win": true,
+      "restore": true
+    },
+    {
+      "mode": "w02-r03-8",
+      "cells": 36,
+      "stones": 0,
+      "artBinding": true,
+      "win": true,
+      "restore": true
+    }
+  ],
+  "dispose": true
+}
