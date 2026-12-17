@@ -6,7 +6,7 @@ const workshopScene = new URL('./assets/experience/art/L01_scene.webp', import.m
 const workshopPlaque = new URL('./assets/w02-r09/plaque_trim.webp', import.meta.url).href;
 
 export default protectedStyle + `
-#app {background: url("${workshopScene}") center/cover no-repeat #f5efdf;}
+#app {background: url("${workshopScene}") center top/contain no-repeat #f5efdf;}
 header {border-bottom-color:transparent;}
 header h1,.completion {color:#392b20;text-shadow:0 1px 2px #fff4da;}
 /* Keep glyph contrast independent of scene texture without shifting the header or the plaques. */
@@ -20,13 +20,15 @@ header h1,header p {width:fit-content;max-width:100%;}
  background:transparent;box-shadow:none;border-radius:0;color:#38291a;
 }
 .guard,.guard.neutral {border-width:10px 13px;}
-.guard>span:last-child {border:6px solid transparent;border-image:url("${workshopPlaque}") 90 145 90 145 fill stretch;background:transparent;}
+.guard>span:last-child {border:0;border-image:none;background:transparent;}
 #feedback {border-width:7px;}
 footer button,#check,.stage-controls button,.stage-controls select {border-width:6px;min-height:44px;}
 .doors button>b {border-width:5px;}
 #feedback[data-phase=error] .feedback-text {color:#932e24;font-weight:700;}
 #feedback[data-phase=success] .feedback-text {color:#17594d;font-weight:700;}
-@media(max-width:390px){.guard,.guard.neutral{border-width:6px 8px}.guard>span:last-child{border-width:4px}}
+/* V02 R15: one original plaque per guardian; do not dim the neutral statue. */
+.guard.neutral .statue{opacity:1}.intro,.small{color:#302319;background:#fff5ddcf;border-radius:4px}
+@media(max-width:390px){.guard,.guard.neutral{border-width:6px 8px}}
 ` + `
   :host{height:calc(100dvh - 92px);min-height:0}
   #app{height:100%;min-height:0;padding-top:max(12px,env(safe-area-inset-top));padding-bottom:max(8px,env(safe-area-inset-bottom));grid-template-rows:auto minmax(0,1fr) minmax(48px,auto) auto}

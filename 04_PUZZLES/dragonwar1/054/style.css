@@ -67,3 +67,7 @@ main#app .pan .load .load-object b{font-size:11px;line-height:14px;height:14px;m
 @media(max-height:880px){main#app{min-height:842px}}
 @media(max-height:745px){main#app{min-height:685px;gap:2px;padding:3px 9px}main#app #board{gap:2px}main#app>header p{font-size:12px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* V02 R15 — preserve the newer R04 laboratory and all R05 weights. */
+main#app{background-size:contain;background-position:center top;background-repeat:no-repeat}
+@media(forced-colors:active){main#app{background:Canvas;color:CanvasText}}

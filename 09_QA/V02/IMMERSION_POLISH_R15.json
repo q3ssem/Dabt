@@ -1,0 +1,75 @@
+{
+  "status": "R15 paint-only candidate installed in isolated audit runtime; central visual acceptance pending",
+  "baseline": "a52eb53429e191e48869e26c0fd3b35e75c19a8f",
+  "oldId": "96636b9f9f082cfaf5094aec60547027c4ee2b8545d04c13207a08d903dd9bea",
+  "newId": "c730114372b023918f492e6d84a890700c6a2287ab7ef71ba17afbc5aa9d0ed9",
+  "rows": [
+    {
+      "id": "P12",
+      "before": {
+        "path": "04_PUZZLES/dragonwar1/029/style.css",
+        "bytes": 6213,
+        "sha256": "a3d3ec1c95a3583922966482e98c01753c35076c15ef45494687e51451e0658c"
+      },
+      "after": {
+        "path": "04_PUZZLES/dragonwar1/029/style.css",
+        "bytes": 6633,
+        "sha256": "97b6517a31979d43392c8a09fce774fc6cdb6108a2e626bcbed33a3c93239b0c"
+      },
+      "source": "existing newer approved workshop art retained; no art binary or gameplay change"
+    },
+    {
+      "id": "P13",
+      "before": {
+        "path": "04_PUZZLES/dragonwar1/054/style.css",
+        "bytes": 41925,
+        "sha256": "62652cda73e2c5e735bb11a2a0bc4636365dafed28e801ccffbc8ddcd8354760"
+      },
+      "after": {
+        "path": "04_PUZZLES/dragonwar1/054/style.css",
+        "bytes": 42167,
+        "sha256": "a70501655545c5af6a7d2993e272a5ad2912cedbd43cd4efb9441c4c8d27a256"
+      },
+      "source": "existing newer approved workshop art retained; no art binary or gameplay change"
+    },
+    {
+      "id": "P14",
+      "before": {
+        "path": "04_PUZZLES/dragonwar1/003/view.mjs",
+        "bytes": 20718,
+        "sha256": "48271494e3f7cc3abfba914fe3729db5c46e8b9b5ace9cbd23ad6398e5ae5af1"
+      },
+      "after": {
+        "path": "04_PUZZLES/dragonwar1/003/view.mjs",
+        "bytes": 20728,
+        "sha256": "5d97229b07e0708107658f1bb0c353e57e738cae53e0c67d951205d8ad635237"
+      },
+      "source": "existing newer approved workshop art retained; no art binary or gameplay change"
+    },
+    {
+      "id": "P19",
+      "before": {
+        "path": "04_PUZZLES/dragonwar1/027/style.mjs",
+        "bytes": 9643,
+        "sha256": "9722230abf41461ecd60f379712a877b40d6a233bc78c657e111dfe8722edccd"
+      },
+      "after": {
+        "path": "04_PUZZLES/dragonwar1/027/style.mjs",
+        "bytes": 9723,
+        "sha256": "1cdd62297da996004c734b257a53f81b1ac59e85a1ea9eb13274ef759b6ec72a"
+      },
+      "source": "existing newer approved workshop art retained; no art binary or gameplay change"
+    }
+  ],
+  "decisions": [
+    "P12 retain R08 ink/unboxed cells, do not add generic squares; remove portrait stretching",
+    "P13 retain R04 laboratory and R05 twelve weights, preserve state-specific marking; remove stretching",
+    "P14 retain R10 marble scene, crystal art, beams and accessible fallback controls; preserve portrait proportions",
+    "P19 retain R09 doors/guardian/plaque; eliminate nested plaque and neutral statue dimming; use localized contrast"
+  ],
+  "limitations": [
+    "Source screenshots reviewed, not central before/after. Contain can introduce side gutters or different framing; actual layout/contrast must be inspected at all sizes.",
+    "No full checkout or builder --check. Incremental integrity only; JS syntax checks on modified modules, not browser.",
+    "No engine/stage/save/asset membership changes. No independent approval."
+  ]
+}

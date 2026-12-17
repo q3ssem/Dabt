@@ -30,7 +30,7 @@ export function createView({target,send,get,classicAsset}){const doc=target.owne
 const r10=name=>`w01-r10/${name}.webp`;
 for(const [css,asset] of [['--r10-scene','L01_scene'],['--r10-plaque','plaque'],['--om-glint','L06_glint'],['--beam-gold','beam_core_gold'],['--beam-blue','beam_core_blue']])screen.style.setProperty(css,`url("${classicAsset(r10(asset))}")`);
 const r10CSS=doc.createElement('style');r10CSS.textContent=`
-main.screen{background:var(--r10-scene) center/100% 100% no-repeat!important;min-height:calc(100dvh - 64px);padding:14px 8px 15px;gap:8px}
+main.screen{background:#f2e0bd var(--r10-scene) center top/contain no-repeat!important;min-height:calc(100dvh - 64px);padding:14px 8px 15px;gap:8px}
 .screen header{border:10px solid transparent;border-image:var(--r10-plaque) 24% 18% fill stretch;padding:0 16px;text-align:center;color:#39323b;flex-direction:row}
 .screen header img{width:52px;height:60px}.screen header h1{font-size:22px;margin:0}.screen header p{font-size:13px}
 .screen .status{border:8px solid transparent;border-image:var(--r10-plaque) 24% 18% fill stretch;background:transparent!important;color:#352944!important;padding:5px 18px}

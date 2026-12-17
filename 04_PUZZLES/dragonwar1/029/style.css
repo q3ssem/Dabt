@@ -5,3 +5,8 @@
 /* GOLDEN host keeps its audio controls and scales this presentation independently. */
 #play{min-height:min-content}#play .cell[data-active=true]{outline:2px solid #176d63;outline-offset:-3px}.clues ol{height:auto}#play .logic{flex:none}#play .person{min-width:0}#play .note,#play .cell span{font-size:max(12px,.8em)}
 :host{height:850px!important}main{height:100%}header small{font-size:12px}@media(max-height:860px){:host{height:840px!important}}@media(max-height:720px){:host{height:660px!important}#play{justify-content:center}.logic .cell{height:52px}.logic .cell img{height:29px}main{padding-block:12px}#feedback{min-height:23px;padding:1px}}
+/* V02 R15 — retain R08 unboxed ink layout and original journal proportions. */
+main{background-color:#e8cba0;background-size:contain;background-position:center top;background-repeat:no-repeat}
+#play .cell{background-color:transparent}
+#play .cell[data-active=true]{outline-color:#176d63}
+@media(forced-colors:active){main{background:Canvas;color:CanvasText}.cell{color:CanvasText;border-block-end-color:CanvasText}}
