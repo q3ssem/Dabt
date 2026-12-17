@@ -1,0 +1,1689 @@
+{
+  "scope": "executed isolated V8 model/engine only; imports resolved manually; structuredClone JSON substitute for JSON state; no browser or Node 18 direct test",
+  "baseline": "202bae0359d049df07296a2d258d2235ce83995c",
+  "readAt": "7eab374c38613a854786aa3ad76bbd6a942f3469",
+  "sources": {
+    "engine.js": "b30a03850455ee34ea1948258cec7ea2b198bfa3",
+    "model.mjs": "7f35444e8fe90c57738d77bec29c01af83c61fd5",
+    "master-stages.mjs": "057022f8a39805c2ab0e788ed1f12904839cd678",
+    "stages.mjs": "6a6753ffe6f147c373d5678cd4468db52bceaed1",
+    "kind.mjs": "90a98a339cf7e28ed54c09d3816b97ec75f42c69"
+  },
+  "totalMoves": 249,
+  "stages": [
+    {
+      "stage": 1,
+      "stageId": "pz_untangle:SO3:01",
+      "initialCrossings": 3,
+      "finalCrossings": 0,
+      "moves": 6,
+      "actions": [
+        {
+          "type": "move",
+          "index": 3,
+          "x": 25,
+          "y": 25
+        },
+        {
+          "type": "move",
+          "index": 1,
+          "x": 200,
+          "y": 465
+        },
+        {
+          "type": "move",
+          "index": 2,
+          "x": 45,
+          "y": 260
+        },
+        {
+          "type": "move",
+          "index": 4,
+          "x": 25,
+          "y": 85
+        },
+        {
+          "type": "move",
+          "index": 3,
+          "x": 200,
+          "y": 55
+        },
+        {
+          "type": "move",
+          "index": 4,
+          "x": 200,
+          "y": 260
+        }
+      ]
+    },
+    {
+      "stage": 2,
+      "stageId": "pz_untangle:SO3:02",
+      "initialCrossings": 3,
+      "finalCrossings": 0,
+      "moves": 8,
+      "actions": [
+        {
+          "type": "move",
+          "index": 2,
+          "x": 25,
+          "y": 25
+        },
+        {
+          "type": "move",
+          "index": 0,
+          "x": 355,
+          "y": 260
+        },
+        {
+          "type": "move",
+          "index": 1,
+          "x": 200,
+          "y": 465
+        },
+        {
+          "type": "move",
+          "index": 3,
+          "x": 25,
+          "y": 85
+        },
+        {
+          "type": "move",
+          "index": 2,
+          "x": 45,
+          "y": 260
+        },
+        {
+          "type": "move",
+          "index": 4,
+          "x": 25,
+          "y": 25
+        },
+        {
+          "type": "move",
+          "index": 3,
+          "x": 200,
+          "y": 55
+        },
+        {
+          "type": "move",
+          "index": 4,
+          "x": 200,
+          "y": 260
+        }
+      ]
+    },
+    {
+      "stage": 3,
+      "stageId": "pz_untangle:SO3:03",
+      "initialCrossings": 6,
+      "finalCrossings": 0,
+      "moves": 9,
+      "actions": [
+        {
+          "type": "move",
+          "index": 4,
+          "x": 25,
+          "y": 25
+        },
+        {
+          "type": "move",
+          "index": 0,
+          "x": 355,
+          "y": 260
+        },
+        {
+          "type": "move",
+          "index": 5,
+          "x": 25,
+          "y": 85
+        },
+        {
+          "type": "move",
+          "index": 1,
+          "x": 248,
+          "y": 455
+        },
+        {
+          "type": "move",
+          "index": 3,
+          "x": 25,
+          "y": 155
+        },
+        {
+          "type": "move",
+          "index": 2,
+          "x": 75,
+          "y": 380
+        },
+        {
+          "type": "move",
+          "index": 3,
+          "x": 75,
+          "y": 140
+        },
+        {
+          "type": "move",
+          "index": 4,
+          "x": 248,
+          "y": 65
+        },
+        {
+          "type": "move",
+          "index": 5,
+          "x": 200,
+          "y": 260
+        }
+      ]
+    },
+    {
+      "stage": 4,
+      "stageId": "pz_untangle:SO3:04",
+      "initialCrossings": 7,
+      "finalCrossings": 0,
+      "moves": 9,
+      "actions": [
+        {
+          "type": "move",
+          "index": 3,
+          "x": 25,
+          "y": 25
+        },
+        {
+          "type": "move",
+          "index": 0,
+          "x": 355,
+          "y": 260
+        },
+        {
+          "type": "move",
+          "index": 5,
+          "x": 25,
+          "y": 85
+        },
+        {
+          "type": "move",
+          "index": 1,
+          "x": 248,
+          "y": 455
+        },
+        {
+          "type": "move",
+          "index": 4,
+          "x": 25,
+          "y": 155
+        },
+        {
+          "type": "move",
+          "index": 2,
+          "x": 75,
+          "y": 380
+        },
+        {
+          "type": "move",
+          "index": 3,
+          "x": 75,
+          "y": 140
+        },
+        {
+          "type": "move",
+          "index": 4,
+          "x": 248,
+          "y": 65
+        },
+        {
+          "type": "move",
+          "index": 5,
+          "x": 200,
+          "y": 260
+        }
+      ]
+    },
+    {
+      "stage": 5,
+      "stageId": "pz_untangle:SO3:05",
+      "initialCrossings": 8,
+      "finalCrossings": 0,
+      "moves": 6,
+      "actions": [
+        {
+          "type": "move",
+          "index": 6,
+          "x": 25,
+          "y": 25
+        },
+        {
+          "type": "move",
+          "index": 1,
+          "x": 278,
+          "y": 438
+        },
+        {
+          "type": "move",
+          "index": 4,
+          "x": 25,
+          "y": 85
+        },
+        {
+          "type": "move",
+          "index": 3,
+          "x": 45,
+          "y": 260
+        },
+        {
+          "type": "move",
+          "index": 4,
+          "x": 122,
+          "y": 82
+        },
+        {
+          "type": "move",
+          "index": 6,
+          "x": 200,
+          "y": 260
+        }
+      ]
+    },
+    {
+      "stage": 6,
+      "stageId": "pz_untangle:SO3:06",
+      "initialCrossings": 9,
+      "finalCrossings": 0,
+      "moves": 9,
+      "actions": [
+        {
+          "type": "move",
+          "index": 5,
+          "x": 25,
+          "y": 25
+        },
+        {
+          "type": "move",
+          "index": 0,
+          "x": 355,
+          "y": 260
+        },
+        {
+          "type": "move",
+          "index": 4,
+          "x": 25,
+          "y": 85
+        },
+        {
+          "type": "move",
+          "index": 1,
+          "x": 278,
+          "y": 438
+        },
+        {
+          "type": "move",
+          "index": 2,
+          "x": 123,
+          "y": 438
+        },
+        {
+          "type": "move",
+          "index": 6,
+          "x": 25,
+          "y": 145
+        },
+        {
+          "type": "move",
+          "index": 4,
+          "x": 122,
+          "y": 82
+        },
+        {
+          "type": "move",
+          "index": 5,
+          "x": 278,
+          "y": 82
+        },
+        {
+          "type": "move",
+          "index": 6,
+          "x": 200,
+          "y": 260
+        }
+      ]
+    },
+    {
+      "stage": 7,
+      "stageId": "pz_untangle:SO3:07",
+      "initialCrossings": 11,
+      "finalCrossings": 0,
+      "moves": 11,
+      "actions": [
+        {
+          "type": "move",
+          "index": 3,
+          "x": 25,
+          "y": 25
+        },
+        {
+          "type": "move",
+          "index": 0,
+          "x": 355,
+          "y": 260
+        },
+        {
+          "type": "move",
+          "index": 5,
+          "x": 25,
+          "y": 85
+        },
+        {
+          "type": "move",
+          "index": 1,
+          "x": 297,
+          "y": 420
+        },
+        {
+          "type": "move",
+          "index": 6,
+          "x": 25,
+          "y": 215
+        },
+        {
+          "type": "move",
+          "index": 2,
+          "x": 166,
+          "y": 460
+        },
+        {
+          "type": "move",
+          "index": 7,
+          "x": 25,
+          "y": 275
+        },
+        {
+          "type": "move",
+          "index": 3,
+          "x": 60,
+          "y": 349
+        },
+        {
+          "type": "move",
+          "index": 5,
+          "x": 166,
+          "y": 60
+        },
+        {
+          "type": "move",
+          "index": 6,
+          "x": 297,
+          "y": 100
+        },
+        {
+          "type": "move",
+          "index": 7,
+          "x": 200,
+          "y": 260
+        }
+      ]
+    },
+    {
+      "stage": 8,
+      "stageId": "pz_untangle:SO3:08",
+      "initialCrossings": 15,
+      "finalCrossings": 0,
+      "moves": 11,
+      "actions": [
+        {
+          "type": "move",
+          "index": 4,
+          "x": 25,
+          "y": 25
+        },
+        {
+          "type": "move",
+          "index": 0,
+          "x": 355,
+          "y": 260
+        },
+        {
+          "type": "move",
+          "index": 6,
+          "x": 25,
+          "y": 85
+        },
+        {
+          "type": "move",
+          "index": 1,
+          "x": 297,
+          "y": 420
+        },
+        {
+          "type": "move",
+          "index": 5,
+          "x": 25,
+          "y": 215
+        },
+        {
+          "type": "move",
+          "index": 3,
+          "x": 60,
+          "y": 349
+        },
+        {
+          "type": "move",
+          "index": 7,
+          "x": 25,
+          "y": 275
+        },
+        {
+          "type": "move",
+          "index": 4,
+          "x": 60,
+          "y": 171
+        },
+        {
+          "type": "move",
+          "index": 5,
+          "x": 166,
+          "y": 60
+        },
+        {
+          "type": "move",
+          "index": 6,
+          "x": 297,
+          "y": 100
+        },
+        {
+          "type": "move",
+          "index": 7,
+          "x": 200,
+          "y": 260
+        }
+      ]
+    },
+    {
+      "stage": 9,
+      "stageId": "pz_untangle:SO3:09",
+      "initialCrossings": 19,
+      "finalCrossings": 0,
+      "moves": 12,
+      "actions": [
+        {
+          "type": "move",
+          "index": 2,
+          "x": 25,
+          "y": 25
+        },
+        {
+          "type": "move",
+          "index": 0,
+          "x": 355,
+          "y": 260
+        },
+        {
+          "type": "move",
+          "index": 8,
+          "x": 25,
+          "y": 85
+        },
+        {
+          "type": "move",
+          "index": 1,
+          "x": 310,
+          "y": 405
+        },
+        {
+          "type": "move",
+          "index": 2,
+          "x": 200,
+          "y": 465
+        },
+        {
+          "type": "move",
+          "index": 6,
+          "x": 25,
+          "y": 25
+        },
+        {
+          "type": "move",
+          "index": 3,
+          "x": 90,
+          "y": 405
+        },
+        {
+          "type": "move",
+          "index": 7,
+          "x": 25,
+          "y": 145
+        },
+        {
+          "type": "move",
+          "index": 4,
+          "x": 45,
+          "y": 260
+        },
+        {
+          "type": "move",
+          "index": 6,
+          "x": 200,
+          "y": 55
+        },
+        {
+          "type": "move",
+          "index": 7,
+          "x": 310,
+          "y": 115
+        },
+        {
+          "type": "move",
+          "index": 8,
+          "x": 200,
+          "y": 260
+        }
+      ]
+    },
+    {
+      "stage": 10,
+      "stageId": "pz_untangle:SO3:10",
+      "initialCrossings": 24,
+      "finalCrossings": 0,
+      "moves": 11,
+      "actions": [
+        {
+          "type": "move",
+          "index": 4,
+          "x": 25,
+          "y": 25
+        },
+        {
+          "type": "move",
+          "index": 0,
+          "x": 355,
+          "y": 260
+        },
+        {
+          "type": "move",
+          "index": 8,
+          "x": 25,
+          "y": 85
+        },
+        {
+          "type": "move",
+          "index": 1,
+          "x": 310,
+          "y": 405
+        },
+        {
+          "type": "move",
+          "index": 2,
+          "x": 200,
+          "y": 465
+        },
+        {
+          "type": "move",
+          "index": 5,
+          "x": 25,
+          "y": 145
+        },
+        {
+          "type": "move",
+          "index": 3,
+          "x": 90,
+          "y": 405
+        },
+        {
+          "type": "move",
+          "index": 4,
+          "x": 45,
+          "y": 260
+        },
+        {
+          "type": "move",
+          "index": 5,
+          "x": 90,
+          "y": 115
+        },
+        {
+          "type": "move",
+          "index": 6,
+          "x": 200,
+          "y": 55
+        },
+        {
+          "type": "move",
+          "index": 8,
+          "x": 200,
+          "y": 260
+        }
+      ]
+    },
+    {
+      "stage": 11,
+      "stageId": "pz_untangle:SO3:11",
+      "initialCrossings": 29,
+      "finalCrossings": 0,
+      "moves": 12,
+      "actions": [
+        {
+          "type": "move",
+          "index": 2,
+          "x": 25,
+          "y": 25
+        },
+        {
+          "type": "move",
+          "index": 0,
+          "x": 355,
+          "y": 260
+        },
+        {
+          "type": "move",
+          "index": 9,
+          "x": 25,
+          "y": 85
+        },
+        {
+          "type": "move",
+          "index": 1,
+          "x": 319,
+          "y": 392
+        },
+        {
+          "type": "move",
+          "index": 8,
+          "x": 25,
+          "y": 145
+        },
+        {
+          "type": "move",
+          "index": 2,
+          "x": 227,
+          "y": 462
+        },
+        {
+          "type": "move",
+          "index": 3,
+          "x": 123,
+          "y": 438
+        },
+        {
+          "type": "move",
+          "index": 6,
+          "x": 25,
+          "y": 25
+        },
+        {
+          "type": "move",
+          "index": 4,
+          "x": 54,
+          "y": 330
+        },
+        {
+          "type": "move",
+          "index": 6,
+          "x": 122,
+          "y": 82
+        },
+        {
+          "type": "move",
+          "index": 8,
+          "x": 319,
+          "y": 128
+        },
+        {
+          "type": "move",
+          "index": 9,
+          "x": 200,
+          "y": 260
+        }
+      ]
+    },
+    {
+      "stage": 12,
+      "stageId": "pz_untangle:SO3:12",
+      "initialCrossings": 36,
+      "finalCrossings": 0,
+      "moves": 14,
+      "actions": [
+        {
+          "type": "move",
+          "index": 6,
+          "x": 25,
+          "y": 25
+        },
+        {
+          "type": "move",
+          "index": 0,
+          "x": 355,
+          "y": 260
+        },
+        {
+          "type": "move",
+          "index": 1,
+          "x": 319,
+          "y": 392
+        },
+        {
+          "type": "move",
+          "index": 9,
+          "x": 25,
+          "y": 85
+        },
+        {
+          "type": "move",
+          "index": 3,
+          "x": 123,
+          "y": 438
+        },
+        {
+          "type": "move",
+          "index": 5,
+          "x": 25,
+          "y": 145
+        },
+        {
+          "type": "move",
+          "index": 4,
+          "x": 54,
+          "y": 330
+        },
+        {
+          "type": "move",
+          "index": 7,
+          "x": 25,
+          "y": 235
+        },
+        {
+          "type": "move",
+          "index": 5,
+          "x": 54,
+          "y": 190
+        },
+        {
+          "type": "move",
+          "index": 8,
+          "x": 25,
+          "y": 145
+        },
+        {
+          "type": "move",
+          "index": 6,
+          "x": 122,
+          "y": 82
+        },
+        {
+          "type": "move",
+          "index": 7,
+          "x": 227,
+          "y": 58
+        },
+        {
+          "type": "move",
+          "index": 8,
+          "x": 319,
+          "y": 128
+        },
+        {
+          "type": "move",
+          "index": 9,
+          "x": 200,
+          "y": 260
+        }
+      ]
+    },
+    {
+      "stage": 13,
+      "stageId": "pz_untangle:SO3:13",
+      "initialCrossings": 43,
+      "finalCrossings": 0,
+      "moves": 18,
+      "actions": [
+        {
+          "type": "move",
+          "index": 4,
+          "x": 25,
+          "y": 25
+        },
+        {
+          "type": "move",
+          "index": 0,
+          "x": 355,
+          "y": 260
+        },
+        {
+          "type": "move",
+          "index": 5,
+          "x": 25,
+          "y": 85
+        },
+        {
+          "type": "move",
+          "index": 1,
+          "x": 325,
+          "y": 380
+        },
+        {
+          "type": "move",
+          "index": 7,
+          "x": 25,
+          "y": 155
+        },
+        {
+          "type": "move",
+          "index": 2,
+          "x": 248,
+          "y": 455
+        },
+        {
+          "type": "move",
+          "index": 6,
+          "x": 25,
+          "y": 315
+        },
+        {
+          "type": "move",
+          "index": 3,
+          "x": 152,
+          "y": 455
+        },
+        {
+          "type": "move",
+          "index": 9,
+          "x": 25,
+          "y": 395
+        },
+        {
+          "type": "move",
+          "index": 4,
+          "x": 75,
+          "y": 380
+        },
+        {
+          "type": "move",
+          "index": 5,
+          "x": 45,
+          "y": 260
+        },
+        {
+          "type": "move",
+          "index": 6,
+          "x": 75,
+          "y": 140
+        },
+        {
+          "type": "move",
+          "index": 8,
+          "x": 25,
+          "y": 25
+        },
+        {
+          "type": "move",
+          "index": 7,
+          "x": 152,
+          "y": 65
+        },
+        {
+          "type": "move",
+          "index": 10,
+          "x": 25,
+          "y": 85
+        },
+        {
+          "type": "move",
+          "index": 8,
+          "x": 248,
+          "y": 65
+        },
+        {
+          "type": "move",
+          "index": 9,
+          "x": 325,
+          "y": 140
+        },
+        {
+          "type": "move",
+          "index": 10,
+          "x": 200,
+          "y": 260
+        }
+      ]
+    },
+    {
+      "stage": 14,
+      "stageId": "pz_untangle:SO3:14",
+      "initialCrossings": 51,
+      "finalCrossings": 0,
+      "moves": 12,
+      "actions": [
+        {
+          "type": "move",
+          "index": 9,
+          "x": 25,
+          "y": 25
+        },
+        {
+          "type": "move",
+          "index": 0,
+          "x": 355,
+          "y": 260
+        },
+        {
+          "type": "move",
+          "index": 2,
+          "x": 248,
+          "y": 455
+        },
+        {
+          "type": "move",
+          "index": 6,
+          "x": 25,
+          "y": 85
+        },
+        {
+          "type": "move",
+          "index": 3,
+          "x": 152,
+          "y": 455
+        },
+        {
+          "type": "move",
+          "index": 4,
+          "x": 75,
+          "y": 380
+        },
+        {
+          "type": "move",
+          "index": 8,
+          "x": 25,
+          "y": 155
+        },
+        {
+          "type": "move",
+          "index": 5,
+          "x": 45,
+          "y": 260
+        },
+        {
+          "type": "move",
+          "index": 6,
+          "x": 75,
+          "y": 140
+        },
+        {
+          "type": "move",
+          "index": 7,
+          "x": 152,
+          "y": 65
+        },
+        {
+          "type": "move",
+          "index": 8,
+          "x": 248,
+          "y": 65
+        },
+        {
+          "type": "move",
+          "index": 9,
+          "x": 325,
+          "y": 140
+        }
+      ]
+    },
+    {
+      "stage": 15,
+      "stageId": "pz_untangle:SO3:15",
+      "initialCrossings": 60,
+      "finalCrossings": 0,
+      "moves": 17,
+      "actions": [
+        {
+          "type": "move",
+          "index": 6,
+          "x": 25,
+          "y": 25
+        },
+        {
+          "type": "move",
+          "index": 0,
+          "x": 355,
+          "y": 260
+        },
+        {
+          "type": "move",
+          "index": 4,
+          "x": 25,
+          "y": 85
+        },
+        {
+          "type": "move",
+          "index": 1,
+          "x": 330,
+          "y": 371
+        },
+        {
+          "type": "move",
+          "index": 8,
+          "x": 25,
+          "y": 145
+        },
+        {
+          "type": "move",
+          "index": 2,
+          "x": 264,
+          "y": 446
+        },
+        {
+          "type": "move",
+          "index": 3,
+          "x": 178,
+          "y": 463
+        },
+        {
+          "type": "move",
+          "index": 7,
+          "x": 25,
+          "y": 255
+        },
+        {
+          "type": "move",
+          "index": 4,
+          "x": 98,
+          "y": 415
+        },
+        {
+          "type": "move",
+          "index": 5,
+          "x": 51,
+          "y": 318
+        },
+        {
+          "type": "move",
+          "index": 6,
+          "x": 51,
+          "y": 202
+        },
+        {
+          "type": "move",
+          "index": 9,
+          "x": 25,
+          "y": 25
+        },
+        {
+          "type": "move",
+          "index": 7,
+          "x": 98,
+          "y": 105
+        },
+        {
+          "type": "move",
+          "index": 11,
+          "x": 25,
+          "y": 85
+        },
+        {
+          "type": "move",
+          "index": 8,
+          "x": 178,
+          "y": 57
+        },
+        {
+          "type": "move",
+          "index": 9,
+          "x": 264,
+          "y": 74
+        },
+        {
+          "type": "move",
+          "index": 11,
+          "x": 200,
+          "y": 260
+        }
+      ]
+    },
+    {
+      "stage": 16,
+      "stageId": "pz_untangle:SO3:16",
+      "initialCrossings": 66,
+      "finalCrossings": 0,
+      "moves": 15,
+      "actions": [
+        {
+          "type": "move",
+          "index": 4,
+          "x": 25,
+          "y": 25
+        },
+        {
+          "type": "move",
+          "index": 0,
+          "x": 355,
+          "y": 260
+        },
+        {
+          "type": "move",
+          "index": 11,
+          "x": 25,
+          "y": 85
+        },
+        {
+          "type": "move",
+          "index": 1,
+          "x": 330,
+          "y": 371
+        },
+        {
+          "type": "move",
+          "index": 2,
+          "x": 264,
+          "y": 446
+        },
+        {
+          "type": "move",
+          "index": 10,
+          "x": 25,
+          "y": 145
+        },
+        {
+          "type": "move",
+          "index": 3,
+          "x": 178,
+          "y": 463
+        },
+        {
+          "type": "move",
+          "index": 4,
+          "x": 98,
+          "y": 415
+        },
+        {
+          "type": "move",
+          "index": 8,
+          "x": 25,
+          "y": 25
+        },
+        {
+          "type": "move",
+          "index": 6,
+          "x": 51,
+          "y": 202
+        },
+        {
+          "type": "move",
+          "index": 7,
+          "x": 98,
+          "y": 105
+        },
+        {
+          "type": "move",
+          "index": 8,
+          "x": 178,
+          "y": 57
+        },
+        {
+          "type": "move",
+          "index": 9,
+          "x": 264,
+          "y": 74
+        },
+        {
+          "type": "move",
+          "index": 10,
+          "x": 330,
+          "y": 149
+        },
+        {
+          "type": "move",
+          "index": 11,
+          "x": 200,
+          "y": 260
+        }
+      ]
+    },
+    {
+      "stage": 17,
+      "stageId": "pz_untangle:SO3:17",
+      "initialCrossings": 81,
+      "finalCrossings": 0,
+      "moves": 18,
+      "actions": [
+        {
+          "type": "move",
+          "index": 10,
+          "x": 25,
+          "y": 25
+        },
+        {
+          "type": "move",
+          "index": 0,
+          "x": 355,
+          "y": 260
+        },
+        {
+          "type": "move",
+          "index": 1,
+          "x": 334,
+          "y": 363
+        },
+        {
+          "type": "move",
+          "index": 9,
+          "x": 25,
+          "y": 85
+        },
+        {
+          "type": "move",
+          "index": 3,
+          "x": 200,
+          "y": 465
+        },
+        {
+          "type": "move",
+          "index": 5,
+          "x": 25,
+          "y": 195
+        },
+        {
+          "type": "move",
+          "index": 4,
+          "x": 123,
+          "y": 438
+        },
+        {
+          "type": "move",
+          "index": 5,
+          "x": 66,
+          "y": 363
+        },
+        {
+          "type": "move",
+          "index": 7,
+          "x": 25,
+          "y": 195
+        },
+        {
+          "type": "move",
+          "index": 6,
+          "x": 45,
+          "y": 260
+        },
+        {
+          "type": "move",
+          "index": 11,
+          "x": 25,
+          "y": 315
+        },
+        {
+          "type": "move",
+          "index": 7,
+          "x": 66,
+          "y": 158
+        },
+        {
+          "type": "move",
+          "index": 8,
+          "x": 122,
+          "y": 82
+        },
+        {
+          "type": "move",
+          "index": 12,
+          "x": 25,
+          "y": 195
+        },
+        {
+          "type": "move",
+          "index": 9,
+          "x": 200,
+          "y": 55
+        },
+        {
+          "type": "move",
+          "index": 10,
+          "x": 278,
+          "y": 82
+        },
+        {
+          "type": "move",
+          "index": 11,
+          "x": 334,
+          "y": 157
+        },
+        {
+          "type": "move",
+          "index": 12,
+          "x": 200,
+          "y": 260
+        }
+      ]
+    },
+    {
+      "stage": 18,
+      "stageId": "pz_untangle:SO3:18",
+      "initialCrossings": 87,
+      "finalCrossings": 0,
+      "moves": 20,
+      "actions": [
+        {
+          "type": "move",
+          "index": 11,
+          "x": 25,
+          "y": 25
+        },
+        {
+          "type": "move",
+          "index": 0,
+          "x": 355,
+          "y": 260
+        },
+        {
+          "type": "move",
+          "index": 4,
+          "x": 25,
+          "y": 85
+        },
+        {
+          "type": "move",
+          "index": 1,
+          "x": 334,
+          "y": 363
+        },
+        {
+          "type": "move",
+          "index": 7,
+          "x": 25,
+          "y": 195
+        },
+        {
+          "type": "move",
+          "index": 2,
+          "x": 278,
+          "y": 438
+        },
+        {
+          "type": "move",
+          "index": 5,
+          "x": 25,
+          "y": 315
+        },
+        {
+          "type": "move",
+          "index": 3,
+          "x": 200,
+          "y": 465
+        },
+        {
+          "type": "move",
+          "index": 4,
+          "x": 123,
+          "y": 438
+        },
+        {
+          "type": "move",
+          "index": 8,
+          "x": 25,
+          "y": 85
+        },
+        {
+          "type": "move",
+          "index": 5,
+          "x": 66,
+          "y": 363
+        },
+        {
+          "type": "move",
+          "index": 10,
+          "x": 25,
+          "y": 315
+        },
+        {
+          "type": "move",
+          "index": 6,
+          "x": 45,
+          "y": 260
+        },
+        {
+          "type": "move",
+          "index": 7,
+          "x": 66,
+          "y": 158
+        },
+        {
+          "type": "move",
+          "index": 8,
+          "x": 122,
+          "y": 82
+        },
+        {
+          "type": "move",
+          "index": 9,
+          "x": 200,
+          "y": 55
+        },
+        {
+          "type": "move",
+          "index": 12,
+          "x": 25,
+          "y": 85
+        },
+        {
+          "type": "move",
+          "index": 10,
+          "x": 278,
+          "y": 82
+        },
+        {
+          "type": "move",
+          "index": 11,
+          "x": 334,
+          "y": 157
+        },
+        {
+          "type": "move",
+          "index": 12,
+          "x": 200,
+          "y": 260
+        }
+      ]
+    },
+    {
+      "stage": 19,
+      "stageId": "pz_untangle:SO3:19",
+      "initialCrossings": 96,
+      "finalCrossings": 0,
+      "moves": 16,
+      "actions": [
+        {
+          "type": "move",
+          "index": 13,
+          "x": 25,
+          "y": 25
+        },
+        {
+          "type": "move",
+          "index": 0,
+          "x": 355,
+          "y": 260
+        },
+        {
+          "type": "move",
+          "index": 9,
+          "x": 25,
+          "y": 85
+        },
+        {
+          "type": "move",
+          "index": 1,
+          "x": 337,
+          "y": 355
+        },
+        {
+          "type": "move",
+          "index": 2,
+          "x": 288,
+          "y": 429
+        },
+        {
+          "type": "move",
+          "index": 6,
+          "x": 25,
+          "y": 145
+        },
+        {
+          "type": "move",
+          "index": 3,
+          "x": 219,
+          "y": 464
+        },
+        {
+          "type": "move",
+          "index": 11,
+          "x": 25,
+          "y": 355
+        },
+        {
+          "type": "move",
+          "index": 5,
+          "x": 84,
+          "y": 396
+        },
+        {
+          "type": "move",
+          "index": 6,
+          "x": 50,
+          "y": 309
+        },
+        {
+          "type": "move",
+          "index": 8,
+          "x": 25,
+          "y": 145
+        },
+        {
+          "type": "move",
+          "index": 7,
+          "x": 50,
+          "y": 211
+        },
+        {
+          "type": "move",
+          "index": 8,
+          "x": 84,
+          "y": 124
+        },
+        {
+          "type": "move",
+          "index": 9,
+          "x": 145,
+          "y": 68
+        },
+        {
+          "type": "move",
+          "index": 11,
+          "x": 288,
+          "y": 91
+        },
+        {
+          "type": "move",
+          "index": 13,
+          "x": 200,
+          "y": 260
+        }
+      ]
+    },
+    {
+      "stage": 20,
+      "stageId": "pz_untangle:SO3:20",
+      "initialCrossings": 118,
+      "finalCrossings": 0,
+      "moves": 15,
+      "actions": [
+        {
+          "type": "move",
+          "index": 8,
+          "x": 25,
+          "y": 25
+        },
+        {
+          "type": "move",
+          "index": 0,
+          "x": 355,
+          "y": 260
+        },
+        {
+          "type": "move",
+          "index": 10,
+          "x": 25,
+          "y": 85
+        },
+        {
+          "type": "move",
+          "index": 1,
+          "x": 337,
+          "y": 355
+        },
+        {
+          "type": "move",
+          "index": 12,
+          "x": 25,
+          "y": 145
+        },
+        {
+          "type": "move",
+          "index": 2,
+          "x": 288,
+          "y": 429
+        },
+        {
+          "type": "move",
+          "index": 4,
+          "x": 145,
+          "y": 452
+        },
+        {
+          "type": "move",
+          "index": 9,
+          "x": 25,
+          "y": 355
+        },
+        {
+          "type": "move",
+          "index": 6,
+          "x": 50,
+          "y": 309
+        },
+        {
+          "type": "move",
+          "index": 11,
+          "x": 25,
+          "y": 415
+        },
+        {
+          "type": "move",
+          "index": 8,
+          "x": 84,
+          "y": 124
+        },
+        {
+          "type": "move",
+          "index": 9,
+          "x": 145,
+          "y": 68
+        },
+        {
+          "type": "move",
+          "index": 10,
+          "x": 219,
+          "y": 56
+        },
+        {
+          "type": "move",
+          "index": 11,
+          "x": 288,
+          "y": 91
+        },
+        {
+          "type": "move",
+          "index": 12,
+          "x": 337,
+          "y": 165
+        }
+      ]
+    }
+  ]
+}
