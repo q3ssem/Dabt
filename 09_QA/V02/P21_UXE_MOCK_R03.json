@@ -1,0 +1,104 @@
+{
+  "scope": "Real UXE source executed with fake media and document; no playback, decoding, AV synchronization or browser evidence",
+  "runtimeCommit": "b9ed8ff5bb71ce9a03fca07da3dccd4e9f71712b",
+  "sourceBlob": "9b6f05058e1b9dc8e89fbfbe1461181431139323",
+  "bindingBlob": "793763ff9e03c838ad14fdd4cf64a3c20d67b924",
+  "game": "pz_untangle",
+  "tests": [
+    {
+      "format": "opus",
+      "label": "binding and format selection",
+      "status": "PASS_MOCK"
+    },
+    {
+      "format": "opus",
+      "label": "rejected move silent",
+      "status": "PASS_MOCK"
+    },
+    {
+      "format": "opus",
+      "label": "accepted short move uses settle",
+      "status": "PASS_MOCK"
+    },
+    {
+      "format": "opus",
+      "label": "victory finish requested",
+      "status": "PASS_MOCK"
+    },
+    {
+      "format": "opus",
+      "label": "no simultaneous mocked media",
+      "status": "PASS_MOCK"
+    },
+    {
+      "format": "opus",
+      "label": "duplicate completion does not replay",
+      "status": "PASS_MOCK"
+    },
+    {
+      "format": "opus",
+      "label": "mute suppresses playback",
+      "status": "PASS_MOCK"
+    },
+    {
+      "format": "opus",
+      "label": "engage approved route",
+      "status": "PASS_MOCK"
+    },
+    {
+      "format": "opus",
+      "label": "close stops media",
+      "status": "PASS_MOCK"
+    },
+    {
+      "format": "wav",
+      "label": "binding and format selection",
+      "status": "PASS_MOCK"
+    },
+    {
+      "format": "wav",
+      "label": "rejected move silent",
+      "status": "PASS_MOCK"
+    },
+    {
+      "format": "wav",
+      "label": "accepted short move uses settle",
+      "status": "PASS_MOCK"
+    },
+    {
+      "format": "wav",
+      "label": "victory finish requested",
+      "status": "PASS_MOCK"
+    },
+    {
+      "format": "wav",
+      "label": "no simultaneous mocked media",
+      "status": "PASS_MOCK"
+    },
+    {
+      "format": "wav",
+      "label": "duplicate completion does not replay",
+      "status": "PASS_MOCK"
+    },
+    {
+      "format": "wav",
+      "label": "mute suppresses playback",
+      "status": "PASS_MOCK"
+    },
+    {
+      "format": "wav",
+      "label": "engage approved route",
+      "status": "PASS_MOCK"
+    },
+    {
+      "format": "wav",
+      "label": "close stops media",
+      "status": "PASS_MOCK"
+    }
+  ],
+  "limitations": [
+    "No asynchronous animation settle test",
+    "Duplicate completion checked for no replay only; no proof of uninterrupted tail",
+    "No actual browser Audio"
+  ]
+}
