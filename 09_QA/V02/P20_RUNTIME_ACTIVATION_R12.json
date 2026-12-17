@@ -1,0 +1,122 @@
+{
+  "status": "ACTIVATED_IN_ISOLATED_AUDIT_BRANCH",
+  "baseline": "cb862e483e48b1eeae2281834106b8d9471fa3ce",
+  "legacyPrefixes": 49,
+  "sourceTests": [
+    {
+      "mode": "w02-r03-1",
+      "moves": 3,
+      "won": true,
+      "restore": true,
+      "undo": true
+    },
+    {
+      "mode": "w02-r03-2",
+      "moves": 3,
+      "won": true,
+      "restore": true,
+      "undo": true
+    },
+    {
+      "mode": "w02-r03-3",
+      "moves": 5,
+      "won": true,
+      "restore": true,
+      "undo": true
+    },
+    {
+      "mode": "w02-r03-4",
+      "moves": 5,
+      "won": true,
+      "restore": true,
+      "undo": true
+    },
+    {
+      "mode": "w02-r03-5",
+      "moves": 7,
+      "won": true,
+      "restore": true,
+      "undo": true
+    },
+    {
+      "mode": "w02-r03-6",
+      "moves": 9,
+      "won": true,
+      "restore": true,
+      "undo": true
+    },
+    {
+      "mode": "w02-r03-7",
+      "moves": 9,
+      "won": true,
+      "restore": true,
+      "undo": true
+    },
+    {
+      "mode": "w02-r03-8",
+      "moves": 12,
+      "won": true,
+      "restore": true,
+      "undo": true
+    }
+  ],
+  "rejectedInvalidModes": 5,
+  "changed": [
+    {
+      "before": {
+        "path": "04_PUZZLES/dragonwar1/031/definition.mjs",
+        "bytes": 500,
+        "sha256": "0603ff704a3b5d9be3853924533860e5489f6e58f34e5490b8fd632d60affc30"
+      },
+      "after": {
+        "path": "04_PUZZLES/dragonwar1/031/definition.mjs",
+        "bytes": 1616,
+        "sha256": "83574c6a82a1c6c7985431fbc55203f1be522d8d15d4ea4bf071c78e2ff85b4f"
+      }
+    },
+    {
+      "before": {
+        "path": "04_PUZZLES/dragonwar1/031/driver.mjs",
+        "bytes": 1362,
+        "sha256": "ec67753cf158c662fb0cb145e912a103c1783b460148ef924ed867e7aed7b1f3"
+      },
+      "after": {
+        "path": "04_PUZZLES/dragonwar1/031/driver.mjs",
+        "bytes": 1582,
+        "sha256": "2b6f333a9e62e728d453b5f8255c5520dbc5f80423bb94192cd0f9ed00953738"
+      }
+    },
+    {
+      "before": {
+        "path": "04_PUZZLES/dragonwar1/031/view.mjs",
+        "bytes": 6299,
+        "sha256": "10884197d97fd1b16671b0fc10c745f0054c5c272d5c61354e4704d04eb0bb0f"
+      },
+      "after": {
+        "path": "04_PUZZLES/dragonwar1/031/view.mjs",
+        "bytes": 6580,
+        "sha256": "8365c4131e55a8d842828ef80532f6479e1a228cf17b857f6d387de4d617b5fd"
+      }
+    },
+    {
+      "before": {
+        "path": "04_PUZZLES/dragonwar1/031/style.css",
+        "bytes": 4655,
+        "sha256": "e0e63c18c92994034bbf654c7db37ea1c78c45c7ea480a570f7687b058595e7b"
+      },
+      "after": {
+        "path": "04_PUZZLES/dragonwar1/031/style.css",
+        "bytes": 5195,
+        "sha256": "5ca58c3aa7681686bb347b648b2f832ce8075d5043ee3a42014cf8ae3ff9bac7"
+      }
+    }
+  ],
+  "oldId": "339c2fba7264b9da0b7bb0499118df35b919e698e9bf0963748de3bfb6e7a0c6",
+  "newId": "bae7b9d3abd1c2d020f72a84144fa9ada8caf755aef9cd469ed3219b3c514d9e",
+  "limitations": [
+    "Eight source stages available independently, not an unlocked campaign; global completion semantics unchanged and still require central review",
+    "Model tests executed actual updated source with JSON clone shim; DOM, native SaveStore, WebKit, source art restoration and full build NOT_TESTED",
+    "Rollback to old runtime cannot read new source-mode saves; isolate QA storage; do not deploy to owner production",
+    "Incremental manifest update only, no import graph changes"
+  ]
+}

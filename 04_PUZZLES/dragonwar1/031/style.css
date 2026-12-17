@@ -7,3 +7,9 @@ html,body{height:100%;background:#f5f1e7}main{width:430px;max-width:100%;height:
 
 /* R03.9: optional difficulty before play, never a mid-round stage switch. */
 .expert-choices{display:flex;gap:6px;width:100%;justify-content:center;flex-shrink:0}.expert-choices[hidden]{display:none!important}.expert-choices button{flex:1;min-height:44px;padding:3px 6px}.expert-choices button[aria-pressed=true]{background:#174d49;color:#fff;border-color:#174d49}
+
+/* V02 R12 — separate original eight-level bank from classic/expert; keep the board touch floor. */
+.expert-choices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+.expert-choices button{min-width:0;min-height:var(--runtime-touch,44px);font-size:13px;line-height:1.25;border:1px solid #ab9a78;border-radius:6px;background:#f7f0e0}
+.expert-choices button[data-challenge=classic],.expert-choices button[data-challenge=expert]{grid-column:span 2}
+.expert-choices button[aria-pressed=true]{background:#174d49;color:#fff}
