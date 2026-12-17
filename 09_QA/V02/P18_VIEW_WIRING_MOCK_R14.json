@@ -1,0 +1,22 @@
+{
+  "scope": "Actual integrated P18 model and view code executed using minimal DOM/event mocks. Not a browser or native persistence test.",
+  "baseline": "7d774b20de56da3e0c9b41dcecc41b59b8c58a87",
+  "sourceBlobs": {
+    "060/definition.mjs": "edff9ba9a9390396995175aad720f47fb15ba350",
+    "060/engine.js": "473b842f23f935937ff75027bd420374c4763202",
+    "060/driver.mjs": "1baa8a9e4bdfc178b5e9d68f2187798cd63cfe4d",
+    "060/view.mjs": "f83f906a724b6249c925fd8c43c862a29a4e9c63"
+  },
+  "checks": {
+    "cells": 64,
+    "treeArt": true,
+    "grassStroke": true,
+    "grassVisible": true,
+    "pointerCancel": true,
+    "undo": true,
+    "keyboardAnnotation": true,
+    "win13Tents": true,
+    "restore": true,
+    "dispose": true
+  }
+}
