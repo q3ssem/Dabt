@@ -63,3 +63,15 @@ main#app{background:#f8f1df url(assets/orchard-runtime.webp) center/cover no-rep
 #game .crate button[aria-pressed=true]{box-shadow:none}
 #game .clues{border:0}
 @media(prefers-reduced-motion:reduce){#game .crate.chosen>button:first-child>img{transform:none}}
+
+/* V01 P07 R08 owner-approved orchard, native aspect 852:1846.
+   Width-first host scaling; restore the complete artwork instead of center
+   cropping it at short heights. Keep every existing engine control and
+   approved fruit derivative unchanged. Inner overflow remains available
+   for enlarged text; the host owns outer page scrolling. */
+:host{height:932px!important;min-height:932px}
+:host>div{height:932px}
+main#app{
+  height:932px;min-height:932px;max-height:932px;
+  background-size:contain;background-position:center;background-repeat:no-repeat;
+}
