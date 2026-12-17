@@ -10,3 +10,37 @@ html,body{height:100%;background:#f5f1e7}body{min-height:0}main{width:430px;max-
    behind the feedback panel when the 430 px logical stage is zoomed. */
 main{--key-size:var(--runtime-touch,44px);grid-template-rows:auto var(--key-size) minmax(0,1fr) calc(4 * var(--key-size) + 12px) 50px}
 .pad button{height:var(--key-size)}
+
+/* V01 R04 — P10 layout candidate. Preserve the existing organic scene, lock art,
+   engine and R03 audio. Keep the controls inside the safe's inner margins.
+   Logical touch floor is supplied by the central shell; never shrink it. */
+main{
+  height:820px;max-height:none;padding:48px 10% 12px;
+  grid-template-rows:auto var(--key-size) minmax(0,1fr) calc(4 * var(--key-size) + 12px) minmax(40px,auto);
+  gap:6px;
+}
+.head,.intro,.tools,.pad,.clues{min-width:0}
+.head .hero{width:54px;height:74px;object-fit:contain}
+.rule{font-size:14px;line-height:1.35;overflow-wrap:anywhere}
+.tools{gap:4px}
+.tools button{padding-inline:3px;font-size:13px;white-space:normal}
+.lock-content{justify-content:flex-start;gap:6px;scroll-padding-block:6px}
+.lock,.lockbutton{height:180px}
+.lockbutton{width:176px}
+.cluerow{min-height:29px}
+.cluerow.labels{min-height:29px;font-size:12px}
+.pad{grid-template-rows:repeat(4,var(--key-size));gap:4px;min-height:0}
+.pad button{min-height:var(--key-size);height:var(--key-size)}
+.lock-invite{background:#fff3d7;border:1px solid #b08a49;border-radius:8px;padding:3px;color:#50371f;font-size:12px;text-align:center;overflow-wrap:anywhere}
+.feedback{min-height:40px;max-height:72px;overflow:auto;padding:5px 7px}
+@media(max-height:880px){
+  main{height:800px;padding-top:32px;padding-bottom:10px}
+  .lock,.lockbutton{height:160px}.lockbutton{width:156px}
+}
+@media(max-height:720px){
+  main{height:690px;padding-top:22px;padding-bottom:8px;gap:5px}
+  .head .hero{width:42px;height:58px}
+  .head h1{font-size:22px}.rule{font-size:13px}
+  .lock,.lockbutton{height:126px}.lockbutton{width:123px}
+  .code{font-size:21px}
+}
