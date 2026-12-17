@@ -1,0 +1,66 @@
+{
+  "status": "PARTIAL / RUNTIME CANDIDATE — incremental integrity verification only; full builder --check and browser pending",
+  "parent": "fc180b627ccd9672855dc05e5334e69f79222459",
+  "oldBuildId": "c37a5aecee17291a72c0a072df945488bf63ac25173763207529d2a0fe74e1fa",
+  "newBuildId": "b10c95b9ad8d5167f751375b4ff40d075e429e0fb8ece554cacbf12de613e27b",
+  "worldUnchanged": true,
+  "oldPackageHash": "b63fbe54a0eb7e73c4bb7566d48ea4ba940597d24671ff3080af7755b289c009",
+  "newPackageHash": "7ae20ffdb71c237dd21b9eea782184f00ac696b306b16c7e2136ffec19d43602",
+  "drivers": [
+    {
+      "number": "028",
+      "old": {
+        "path": "04_PUZZLES/dragonwar1/028/driver.mjs",
+        "sha256": "8c44087036af92febbbee4c33227943b8c0a0b49fd273c398c8a3b064f69b911",
+        "bytes": 4579
+      },
+      "next": {
+        "path": "04_PUZZLES/dragonwar1/028/driver.mjs",
+        "sha256": "4b25b4a5e3eb37ef2621e761a2b361b58fc18e0f5300815ab4aea6ff08397606",
+        "bytes": 4659
+      }
+    },
+    {
+      "number": "058",
+      "old": {
+        "path": "04_PUZZLES/dragonwar1/058/driver.mjs",
+        "sha256": "3c0477cc40770866f1ed13b3fcc8264a9f295b846cb50f6fbe2a22b12cba4fbb",
+        "bytes": 4553
+      },
+      "next": {
+        "path": "04_PUZZLES/dragonwar1/058/driver.mjs",
+        "sha256": "8a0ffe162b4453436f11437c05311b3c0092a3d9b3599d754ebb9912542294c2",
+        "bytes": 4633
+      }
+    },
+    {
+      "number": "062",
+      "old": {
+        "path": "04_PUZZLES/dragonwar1/062/driver.mjs",
+        "sha256": "c078b77e4533dfb54befc1d3f90031ae0e887c9c568fb30235977f3503d94cda",
+        "bytes": 4344
+      },
+      "next": {
+        "path": "04_PUZZLES/dragonwar1/062/driver.mjs",
+        "sha256": "ab4f2495f82dd83b1b50c91fe3d031b2ebc2b682a04ce42b398fff4c1a63a613",
+        "bytes": 4366
+      }
+    }
+  ],
+  "p21RemovedDependency": "02_CORE/tone.js (still shared and precached)",
+  "checks": [
+    "SHA256 self-test",
+    "original package/world/worker/generation checksums",
+    "three original driver hashes",
+    "serialization exact",
+    "transformed driver syntax",
+    "P21 remaining imports scanned",
+    "unchanged normalized worker"
+  ],
+  "limitations": [
+    "No complete checkout; unchanged members trusted from pinned baseline, not independently rehashed",
+    "No full builder --check",
+    "No actual runtime or Gemini browser test",
+    "No artwork or save migration changed"
+  ]
+}
