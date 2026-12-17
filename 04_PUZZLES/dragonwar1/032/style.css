@@ -84,3 +84,29 @@ main{background:#f5e8c9 url(assets/safe-scene.webp) center/100% auto no-repeat}
 .eyebrow:has(>select:not([hidden])){justify-content:center;column-gap:8px;row-gap:4px;padding-inline:4px}
 .eyebrow:has(>select:not([hidden]))>small{display:inline-block;margin:0 2px;padding:2px 6px;line-height:1.25;white-space:nowrap;background:#f5e5bb;border:1px solid #b08a49;border-radius:5px;color:#50371f}
 @media(prefers-contrast:more){.eyebrow:has(>select:not([hidden]))>small{background:#fff;color:#111;border-color:#111}}
+
+/* V01 R08: full-frame composition, not a short viewport crop.
+   The shell uses width-first zoom and outer scrolling. Reserve the source
+   ornament bands, preserve every pixel of the 852 x 1847 art and keep
+   the runtime touch floor. Inner clues may scroll; no fit-by-shrinking. */
+main{
+  width:100%;max-width:430px;height:auto;min-height:0;max-height:none;
+  aspect-ratio:852 / 1847;box-sizing:border-box;
+  background-size:contain;background-position:center;background-repeat:no-repeat;
+  padding:35% 12% 30%;gap:4px;
+  grid-template-rows:auto var(--key-size) minmax(0,1fr) calc(4 * var(--key-size) + 12px) minmax(40px,auto);
+}
+:host main{width:430px;height:932px;min-height:932px;max-height:932px}
+.head .hero{width:42px;height:56px}
+.head h1{min-height:40px;padding:6px 12% 4px;font-size:17px}
+.head .rule{font-size:13px;line-height:1.22;padding:2px 4px;margin-top:2px}
+.lock{height:120px}
+.lockbutton .code{font-size:18px}
+.lock-content{gap:4px;scroll-padding-block:4px}
+.feedback,.feedback.success,.feedback.error{min-height:44px;max-height:56px;padding:6px 13% 6px 29%;font-size:12px}
+.feedback:empty{min-height:40px;background:none}
+@media(max-height:720px){
+  main{height:auto;aspect-ratio:852 / 1847;background-size:contain;padding:35% 12% 30%;gap:4px}
+  :host main{height:932px}
+  .lock{height:110px}.lockbutton .code{font-size:17px}
+}
