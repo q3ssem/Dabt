@@ -1,0 +1,5 @@
+# P18 R06 — source restoration and isolated candidate evidence
+Model commit abdf77508011de08438e6b4fbd8b283beb819e1d. Source R03 and CSS-only derivative tested separately in headless Chromium, offline set_content, simulated touch, DPR3: 3/3 viewports each, win/brush/cancel/undo/reject/stable DOM; zero page errors. Cells 50.62,45.62,44.25 CSS px. Candidate removes global main gradient, uses contain instead of cover, clears empty status fill. Original engine and image bytes unchanged. 12 actual screenshots, two original PNG masters, four original WebP derivatives, checksums and reproducible test scripts in Drive evidence bundle.
+https://drive.google.com/file/d/1gPhVSGC3fMF_KI0XMatNEua0sRtfFuSr/view
+SHA256 47b9ae6427a1c0e71109b63bbb2b9beec75bb6c11ab6fa4adb12387dd981203d; 38047490 bytes. Verified after upload.
+Scope: original standalone vs standalone CSS candidate, NOT GOLDEN vs corrected central runtime. R03 integrated art still owner review pending; central grass adapter tested but not activated. Native saves/offline generation, WebKit, A/B/C and performance certification still open. No runtime changes in this round.
