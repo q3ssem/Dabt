@@ -1,0 +1,978 @@
+{
+  "ref": "b7a622b94a46a978506bd83eac5cd975fd7a3b6d",
+  "scope": "Actual pinned engines and P19 model executed in isolated JS, imports resolved manually and JSON clone shim. No browser, native persistence, R18B eight-stage integration, or art approval inferred.",
+  "sourceBlobs": {
+    "060/definition.mjs": "edff9ba9a9390396995175aad720f47fb15ba350",
+    "060/engine.js": "473b842f23f935937ff75027bd420374c4763202",
+    "027/stages.mjs": "4acc37dba13634c252ceb3b1e5171b685bed2d6b",
+    "027/master-stages.mjs": "4eaf8ab09822a4b38b2993a0167a5f5959f6264d",
+    "027/original-engine.mjs": "64c1452cc31535f4b8f7b7991c6bcfe63cc645e1",
+    "027/model.mjs": "4f6fb371f92e4bca8e7a0de73e7d29423d0d5d30",
+    "031/definition.mjs": "99f908c05877c679186e07e755e443c0063a8917",
+    "031/engine.js": "e97f98bc266dbf6088fae3a710b171caedd2c50c"
+  },
+  "P18": {
+    "tries": 25,
+    "actions": [
+      {
+        "type": "toggle",
+        "cell": 0
+      },
+      {
+        "type": "toggle",
+        "cell": 11
+      },
+      {
+        "type": "toggle",
+        "cell": 14
+      },
+      {
+        "type": "toggle",
+        "cell": 17
+      },
+      {
+        "type": "toggle",
+        "cell": 28
+      },
+      {
+        "type": "toggle",
+        "cell": 30
+      },
+      {
+        "type": "toggle",
+        "cell": 32
+      },
+      {
+        "type": "toggle",
+        "cell": 34
+      },
+      {
+        "type": "toggle",
+        "cell": 44
+      },
+      {
+        "type": "toggle",
+        "cell": 48
+      },
+      {
+        "type": "toggle",
+        "cell": 55
+      },
+      {
+        "type": "toggle",
+        "cell": 59
+      },
+      {
+        "type": "toggle",
+        "cell": 61
+      }
+    ],
+    "solution": [
+      0,
+      11,
+      14,
+      17,
+      28,
+      30,
+      32,
+      34,
+      44,
+      48,
+      55,
+      59,
+      61
+    ]
+  },
+  "P19": [
+    {
+      "bank": "master",
+      "stageId": "pz_door-01",
+      "actions": [
+        {
+          "type": "door",
+          "args": [
+            3
+          ]
+        },
+        {
+          "type": "orient",
+          "args": [
+            0
+          ]
+        },
+        {
+          "type": "orient",
+          "args": [
+            1
+          ]
+        },
+        {
+          "type": "orient",
+          "args": [
+            1
+          ]
+        },
+        {
+          "type": "orient",
+          "args": [
+            2
+          ]
+        },
+        {
+          "type": "orient",
+          "args": [
+            2
+          ]
+        },
+        {
+          "type": "check"
+        }
+      ],
+      "solution": {
+        "door": 3,
+        "truth": [
+          true,
+          false,
+          false
+        ]
+      },
+      "restored": true
+    },
+    {
+      "bank": "master",
+      "stageId": "pz_door-02",
+      "actions": [
+        {
+          "type": "door",
+          "args": [
+            1
+          ]
+        },
+        {
+          "type": "orient",
+          "args": [
+            0
+          ]
+        },
+        {
+          "type": "orient",
+          "args": [
+            0
+          ]
+        },
+        {
+          "type": "orient",
+          "args": [
+            1
+          ]
+        },
+        {
+          "type": "orient",
+          "args": [
+            1
+          ]
+        },
+        {
+          "type": "orient",
+          "args": [
+            2
+          ]
+        },
+        {
+          "type": "check"
+        }
+      ],
+      "solution": {
+        "door": 1,
+        "truth": [
+          false,
+          false,
+          true
+        ]
+      },
+      "restored": true
+    },
+    {
+      "bank": "master",
+      "stageId": "pz_door-06",
+      "actions": [
+        {
+          "type": "door",
+          "args": [
+            2
+          ]
+        },
+        {
+          "type": "orient",
+          "args": [
+            0
+          ]
+        },
+        {
+          "type": "orient",
+          "args": [
+            0
+          ]
+        },
+        {
+          "type": "orient",
+          "args": [
+            1
+          ]
+        },
+        {
+          "type": "orient",
+          "args": [
+            2
+          ]
+        },
+        {
+          "type": "orient",
+          "args": [
+            2
+          ]
+        },
+        {
+          "type": "check"
+        }
+      ],
+      "solution": {
+        "door": 2,
+        "truth": [
+          false,
+          true,
+          false
+        ]
+      },
+      "restored": true
+    },
+    {
+      "bank": "master",
+      "stageId": "pz_door-11",
+      "actions": [
+        {
+          "type": "door",
+          "args": [
+            3
+          ]
+        },
+        {
+          "type": "orient",
+          "args": [
+            0
+          ]
+        },
+        {
+          "type": "orient",
+          "args": [
+            1
+          ]
+        },
+        {
+          "type": "orient",
+          "args": [
+            1
+          ]
+        },
+        {
+          "type": "orient",
+          "args": [
+            2
+          ]
+        },
+        {
+          "type": "orient",
+          "args": [
+            2
+          ]
+        },
+        {
+          "type": "check"
+        }
+      ],
+      "solution": {
+        "door": 3,
+        "truth": [
+          true,
+          false,
+          false
+        ]
+      },
+      "restored": true
+    },
+    {
+      "bank": "master",
+      "stageId": "pz_door:R02:12",
+      "actions": [
+        {
+          "type": "door",
+          "args": [
+            1
+          ]
+        },
+        {
+          "type": "orient",
+          "args": [
+            0
+          ]
+        },
+        {
+          "type": "orient",
+          "args": [
+            1
+          ]
+        },
+        {
+          "type": "orient",
+          "args": [
+            2
+          ]
+        },
+        {
+          "type": "orient",
+          "args": [
+            2
+          ]
+        },
+        {
+          "type": "check"
+        }
+      ],
+      "solution": {
+        "door": 1,
+        "truth": [
+          true,
+          true,
+          false
+        ]
+      },
+      "restored": true
+    },
+    {
+      "bank": "master",
+      "stageId": "pz_door:R02:13",
+      "actions": [
+        {
+          "type": "door",
+          "args": [
+            3
+          ]
+        },
+        {
+          "type": "orient",
+          "args": [
+            0
+          ]
+        },
+        {
+          "type": "orient",
+          "args": [
+            0
+          ]
+        },
+        {
+          "type": "orient",
+          "args": [
+            1
+          ]
+        },
+        {
+          "type": "orient",
+          "args": [
+            2
+          ]
+        },
+        {
+          "type": "check"
+        }
+      ],
+      "solution": {
+        "door": 3,
+        "truth": [
+          false,
+          true,
+          true
+        ]
+      },
+      "restored": true
+    },
+    {
+      "bank": "master",
+      "stageId": "pz_door-20",
+      "actions": [
+        {
+          "type": "door",
+          "args": [
+            2
+          ]
+        },
+        {
+          "type": "orient",
+          "args": [
+            0
+          ]
+        },
+        {
+          "type": "orient",
+          "args": [
+            1
+          ]
+        },
+        {
+          "type": "orient",
+          "args": [
+            2
+          ]
+        },
+        {
+          "type": "orient",
+          "args": [
+            2
+          ]
+        },
+        {
+          "type": "check"
+        }
+      ],
+      "solution": {
+        "door": 2,
+        "truth": [
+          true,
+          true,
+          false
+        ]
+      },
+      "restored": true
+    },
+    {
+      "bank": "classic",
+      "stageId": "pz_door-01",
+      "actions": [
+        {
+          "type": "door",
+          "args": [
+            2
+          ]
+        },
+        {
+          "type": "orient",
+          "args": [
+            0
+          ]
+        },
+        {
+          "type": "orient",
+          "args": [
+            0
+          ]
+        },
+        {
+          "type": "orient",
+          "args": [
+            1
+          ]
+        },
+        {
+          "type": "orient",
+          "args": [
+            1
+          ]
+        },
+        {
+          "type": "orient",
+          "args": [
+            2
+          ]
+        },
+        {
+          "type": "check"
+        }
+      ],
+      "solution": {
+        "door": 2,
+        "truth": [
+          false,
+          false,
+          true
+        ]
+      },
+      "restored": true
+    },
+    {
+      "bank": "classic",
+      "stageId": "pz_door-02",
+      "actions": [
+        {
+          "type": "door",
+          "args": [
+            3
+          ]
+        },
+        {
+          "type": "orient",
+          "args": [
+            0
+          ]
+        },
+        {
+          "type": "orient",
+          "args": [
+            1
+          ]
+        },
+        {
+          "type": "orient",
+          "args": [
+            1
+          ]
+        },
+        {
+          "type": "orient",
+          "args": [
+            2
+          ]
+        },
+        {
+          "type": "orient",
+          "args": [
+            2
+          ]
+        },
+        {
+          "type": "check"
+        }
+      ],
+      "solution": {
+        "door": 3,
+        "truth": [
+          true,
+          false,
+          false
+        ]
+      },
+      "restored": true
+    },
+    {
+      "bank": "classic",
+      "stageId": "pz_door-06",
+      "actions": [
+        {
+          "type": "door",
+          "args": [
+            3
+          ]
+        },
+        {
+          "type": "orient",
+          "args": [
+            0
+          ]
+        },
+        {
+          "type": "orient",
+          "args": [
+            1
+          ]
+        },
+        {
+          "type": "orient",
+          "args": [
+            1
+          ]
+        },
+        {
+          "type": "orient",
+          "args": [
+            2
+          ]
+        },
+        {
+          "type": "orient",
+          "args": [
+            2
+          ]
+        },
+        {
+          "type": "check"
+        }
+      ],
+      "solution": {
+        "door": 3,
+        "truth": [
+          true,
+          false,
+          false
+        ]
+      },
+      "restored": true
+    },
+    {
+      "bank": "classic",
+      "stageId": "pz_door-11",
+      "actions": [
+        {
+          "type": "door",
+          "args": [
+            3
+          ]
+        },
+        {
+          "type": "orient",
+          "args": [
+            0
+          ]
+        },
+        {
+          "type": "orient",
+          "args": [
+            1
+          ]
+        },
+        {
+          "type": "orient",
+          "args": [
+            1
+          ]
+        },
+        {
+          "type": "orient",
+          "args": [
+            2
+          ]
+        },
+        {
+          "type": "orient",
+          "args": [
+            2
+          ]
+        },
+        {
+          "type": "check"
+        }
+      ],
+      "solution": {
+        "door": 3,
+        "truth": [
+          true,
+          false,
+          false
+        ]
+      },
+      "restored": true
+    },
+    {
+      "bank": "classic",
+      "stageId": "pz_door:R02:12",
+      "actions": [
+        {
+          "type": "door",
+          "args": [
+            2
+          ]
+        },
+        {
+          "type": "orient",
+          "args": [
+            0
+          ]
+        },
+        {
+          "type": "orient",
+          "args": [
+            1
+          ]
+        },
+        {
+          "type": "orient",
+          "args": [
+            1
+          ]
+        },
+        {
+          "type": "orient",
+          "args": [
+            2
+          ]
+        },
+        {
+          "type": "orient",
+          "args": [
+            2
+          ]
+        },
+        {
+          "type": "check"
+        }
+      ],
+      "solution": {
+        "door": 2,
+        "truth": [
+          true,
+          false,
+          false
+        ]
+      },
+      "restored": true
+    },
+    {
+      "bank": "classic",
+      "stageId": "pz_door:R02:13",
+      "actions": [
+        {
+          "type": "door",
+          "args": [
+            2
+          ]
+        },
+        {
+          "type": "orient",
+          "args": [
+            0
+          ]
+        },
+        {
+          "type": "orient",
+          "args": [
+            1
+          ]
+        },
+        {
+          "type": "orient",
+          "args": [
+            1
+          ]
+        },
+        {
+          "type": "orient",
+          "args": [
+            2
+          ]
+        },
+        {
+          "type": "orient",
+          "args": [
+            2
+          ]
+        },
+        {
+          "type": "check"
+        }
+      ],
+      "solution": {
+        "door": 2,
+        "truth": [
+          true,
+          false,
+          false
+        ]
+      },
+      "restored": true
+    },
+    {
+      "bank": "classic",
+      "stageId": "pz_door-20",
+      "actions": [
+        {
+          "type": "door",
+          "args": [
+            1
+          ]
+        },
+        {
+          "type": "orient",
+          "args": [
+            0
+          ]
+        },
+        {
+          "type": "orient",
+          "args": [
+            1
+          ]
+        },
+        {
+          "type": "orient",
+          "args": [
+            1
+          ]
+        },
+        {
+          "type": "orient",
+          "args": [
+            2
+          ]
+        },
+        {
+          "type": "orient",
+          "args": [
+            2
+          ]
+        },
+        {
+          "type": "check"
+        }
+      ],
+      "solution": {
+        "door": 1,
+        "truth": [
+          true,
+          false,
+          false
+        ]
+      },
+      "restored": true
+    }
+  ],
+  "P20": [
+    {
+      "mode": "classic",
+      "rank": 32,
+      "actions": [
+        {
+          "type": "challenge",
+          "mode": "classic"
+        },
+        {
+          "type": "toggle",
+          "i": 0
+        },
+        {
+          "type": "toggle",
+          "i": 1
+        },
+        {
+          "type": "toggle",
+          "i": 2
+        },
+        {
+          "type": "toggle",
+          "i": 5
+        },
+        {
+          "type": "toggle",
+          "i": 14
+        },
+        {
+          "type": "toggle",
+          "i": 15
+        },
+        {
+          "type": "toggle",
+          "i": 20
+        },
+        {
+          "type": "toggle",
+          "i": 23
+        },
+        {
+          "type": "toggle",
+          "i": 30
+        },
+        {
+          "type": "toggle",
+          "i": 31
+        },
+        {
+          "type": "toggle",
+          "i": 33
+        },
+        {
+          "type": "toggle",
+          "i": 34
+        }
+      ],
+      "replayWin": true
+    },
+    {
+      "mode": "expert",
+      "rank": 32,
+      "actions": [
+        {
+          "type": "challenge",
+          "mode": "expert"
+        },
+        {
+          "type": "toggle",
+          "i": 1
+        },
+        {
+          "type": "toggle",
+          "i": 2
+        },
+        {
+          "type": "toggle",
+          "i": 5
+        },
+        {
+          "type": "toggle",
+          "i": 7
+        },
+        {
+          "type": "toggle",
+          "i": 8
+        },
+        {
+          "type": "toggle",
+          "i": 10
+        },
+        {
+          "type": "toggle",
+          "i": 12
+        },
+        {
+          "type": "toggle",
+          "i": 13
+        },
+        {
+          "type": "toggle",
+          "i": 15
+        },
+        {
+          "type": "toggle",
+          "i": 16
+        },
+        {
+          "type": "toggle",
+          "i": 17
+        },
+        {
+          "type": "toggle",
+          "i": 21
+        },
+        {
+          "type": "toggle",
+          "i": 22
+        },
+        {
+          "type": "toggle",
+          "i": 23
+        },
+        {
+          "type": "toggle",
+          "i": 25
+        },
+        {
+          "type": "toggle",
+          "i": 29
+        },
+        {
+          "type": "toggle",
+          "i": 30
+        },
+        {
+          "type": "toggle",
+          "i": 31
+        },
+        {
+          "type": "toggle",
+          "i": 32
+        },
+        {
+          "type": "toggle",
+          "i": 34
+        }
+      ],
+      "replayWin": true
+    }
+  ]
+}
