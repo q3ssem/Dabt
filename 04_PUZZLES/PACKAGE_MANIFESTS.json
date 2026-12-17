@@ -5556,8 +5556,8 @@
         },
         {
           "path": "04_PUZZLES/dragonwar1/032/stage-view.mjs",
-          "sha256": "8a626f0a196516b5f9f52968796518a717d14e8cdadb497acd432f0e457e8156",
-          "bytes": 3930
+          "sha256": "28dea6f863d42485156eab839975dcc3884ea8b8c51d7010ca258b57c6006547",
+          "bytes": 3902
         },
         {
           "path": "02_CORE/tone.js",
@@ -5748,8 +5748,8 @@
         },
         {
           "path": "04_PUZZLES/dragonwar1/032/style.css",
-          "sha256": "2335f86e2ed65def247238da92196455952b67dd98804a3cc0b3a0e9eca087d4",
-          "bytes": 13311
+          "sha256": "bab345dd962e7e5ccfc3d7966d00ddcfe1d6c83b015e01bce9f886ac5f68d289",
+          "bytes": 14222
         },
         {
           "path": "04_PUZZLES/dragonwar1/032/template.html",

@@ -110,3 +110,20 @@ main{
   :host main{height:932px}
   .lock{height:110px}.lockbutton .code{font-size:17px}
 }
+
+/* V01 R09: keep the R08 full-frame artwork and native lock alignment.
+   Only the clue table is an inner scrollport; the physical lock is outside it.
+   Outer #screen scrolling remains unchanged. */
+.lock-content{overflow:visible;overscroll-behavior:auto;scroll-padding-block:0}
+.lock-content>.lock{flex:0 0 auto}
+.lock-content>.clues{
+  flex:1 1 auto;min-height:0;min-width:0;
+  display:flex;flex-direction:column;gap:0;
+  overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:contain;
+  scrollbar-width:thin;scroll-padding-block-start:29px;
+  -webkit-overflow-scrolling:touch;
+}
+.lock-content>.clues>.cluerow{flex:0 0 auto}
+.lock-content>.clues>.cluerow.labels{position:sticky;inset-block-start:0;z-index:1;background:#e9d6ac}
+.lock-content>.clues:focus-visible{outline:2px solid #367a69;outline-offset:-2px}
+@media(prefers-contrast:more){.lock-content>.clues>.cluerow.labels{background:#fff;color:#111}}
