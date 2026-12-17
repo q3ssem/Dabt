@@ -6147,8 +6147,8 @@
         },
         {
           "path": "04_PUZZLES/dragonwar1/035/driver.mjs",
-          "sha256": "3d0d3aa78bb0e4de2bf4ae61cc2ad075cb960a13f74c66677c163741b5b45d13",
-          "bytes": 883
+          "sha256": "c6944fd2a8147695df69e68ce7c690f217776cada732fcf0989ca05fcc5ec3b4",
+          "bytes": 3281
         }
       ],
       "assets": [
@@ -6376,6 +6376,31 @@
           "path": "04_PUZZLES/dragonwar1/035/assets/w01-r14/L07_stars.webp",
           "sha256": "a30b9e46ac0606e626dcc4f1c650ec5cb86e2c4ca32c190aacb07de4ec84f171",
           "bytes": 51966
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/035/assets/w01-r14/audio/bell_neutral.m4a",
+          "sha256": "3c454ce5ceff7a1950d33cce40917769dc868a737c8e9777829364f761f289e5",
+          "bytes": 18802
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/035/assets/w01-r14/audio/escapement_01.m4a",
+          "sha256": "999417dca618dd7c1b70b99b4f42cc51f5ff70ae26bd2ff850541a9b0b28d9cb",
+          "bytes": 8859
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/035/assets/w01-r14/audio/escapement_02.m4a",
+          "sha256": "bd880d8e2d8976a33f7374d2f5743b9d0459bfaa0c3c74ffc1276b8370df6d16",
+          "bytes": 8850
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/035/assets/w01-r14/audio/escapement_03.m4a",
+          "sha256": "cdf2cd89c60e5b093e266248e017e887ab3619e0d28d74c7d9e9f67df8f132ee",
+          "bytes": 8868
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/035/assets/w01-r14/audio/finish_accent.m4a",
+          "sha256": "24302635dc8a9b158b2d8607700b6e1279f8587304c928d02a96ea0b3b68fe88",
+          "bytes": 8751
         }
       ]
     },
