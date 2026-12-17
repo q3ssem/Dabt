@@ -687,6 +687,11 @@
           "path": "04_PUZZLES/dragonwar1/004/driver.mjs",
           "sha256": "5f6a00ac2dc83f86ba14a37ee2581aa97bbbef03081e51e66adc77f433f137a9",
           "bytes": 1583
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/004/hint-worker.mjs",
+          "sha256": "4b2aafb56285fbeed2cefb1e56d03b5dca16fb8d5fe9cc28dc5317fb6d45fadc",
+          "bytes": 173
         }
       ],
       "assets": [
