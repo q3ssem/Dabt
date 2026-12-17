@@ -1,0 +1,4574 @@
+{
+  "scope": "actual pinned engine code executed in isolated JS, not browser, no device or performance certification",
+  "ref": "2a04745d5c7ce4d3e1b88ede4f807c635f5b3b7a",
+  "P12": {
+    "source": "604e43e93277ce4aa80a57104bb02b566885316d",
+    "engine": "e97f98bc266dbf6088fae3a710b171caedd2c50c",
+    "enumerated": 13824,
+    "unique": 1,
+    "solution": [
+      0,
+      3,
+      0,
+      2,
+      1,
+      3,
+      1,
+      0,
+      2,
+      3,
+      2,
+      1
+    ],
+    "actions": [
+      {
+        "type": "cycle",
+        "i": 0
+      },
+      {
+        "type": "cycle",
+        "i": 1
+      },
+      {
+        "type": "cycle",
+        "i": 1
+      },
+      {
+        "type": "cycle",
+        "i": 1
+      },
+      {
+        "type": "cycle",
+        "i": 1
+      },
+      {
+        "type": "cycle",
+        "i": 2
+      },
+      {
+        "type": "cycle",
+        "i": 3
+      },
+      {
+        "type": "cycle",
+        "i": 3
+      },
+      {
+        "type": "cycle",
+        "i": 3
+      },
+      {
+        "type": "cycle",
+        "i": 4
+      },
+      {
+        "type": "cycle",
+        "i": 4
+      },
+      {
+        "type": "cycle",
+        "i": 5
+      },
+      {
+        "type": "cycle",
+        "i": 5
+      },
+      {
+        "type": "cycle",
+        "i": 5
+      },
+      {
+        "type": "cycle",
+        "i": 5
+      },
+      {
+        "type": "cycle",
+        "i": 6
+      },
+      {
+        "type": "cycle",
+        "i": 6
+      },
+      {
+        "type": "cycle",
+        "i": 7
+      },
+      {
+        "type": "cycle",
+        "i": 8
+      },
+      {
+        "type": "cycle",
+        "i": 8
+      },
+      {
+        "type": "cycle",
+        "i": 8
+      },
+      {
+        "type": "cycle",
+        "i": 9
+      },
+      {
+        "type": "cycle",
+        "i": 9
+      },
+      {
+        "type": "cycle",
+        "i": 9
+      },
+      {
+        "type": "cycle",
+        "i": 9
+      },
+      {
+        "type": "cycle",
+        "i": 10
+      },
+      {
+        "type": "cycle",
+        "i": 10
+      },
+      {
+        "type": "cycle",
+        "i": 10
+      },
+      {
+        "type": "cycle",
+        "i": 11
+      },
+      {
+        "type": "cycle",
+        "i": 11
+      }
+    ],
+    "replayWin": true
+  },
+  "P13": {
+    "source": "cf1ad86a3e0226bbf314f5bee8ca50626a3ba154",
+    "engine": "ac295943840c185386a65f8c657e731c4a6263ac",
+    "decisionTree": {
+      "left": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "right": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "branches": [
+        {
+          "left": [
+            1,
+            2,
+            5
+          ],
+          "right": [
+            3,
+            4,
+            6
+          ],
+          "branches": [
+            {
+              "left": [
+                1
+              ],
+              "right": [
+                2
+              ],
+              "branches": [
+                {
+                  "guess": {
+                    "i": 1,
+                    "s": -1
+                  }
+                },
+                {
+                  "guess": {
+                    "i": 6,
+                    "s": 1
+                  }
+                },
+                {
+                  "guess": {
+                    "i": 2,
+                    "s": -1
+                  }
+                }
+              ]
+            },
+            {
+              "left": [
+                1
+              ],
+              "right": [
+                7
+              ],
+              "branches": [
+                {
+                  "guess": {
+                    "i": 7,
+                    "s": 1
+                  }
+                },
+                {
+                  "guess": {
+                    "i": 8,
+                    "s": 1
+                  }
+                },
+                null
+              ]
+            },
+            {
+              "left": [
+                1,
+                2
+              ],
+              "right": [
+                3,
+                5
+              ],
+              "branches": [
+                {
+                  "guess": {
+                    "i": 5,
+                    "s": 1
+                  }
+                },
+                {
+                  "guess": {
+                    "i": 4,
+                    "s": -1
+                  }
+                },
+                {
+                  "guess": {
+                    "i": 3,
+                    "s": -1
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "left": [
+            1,
+            2,
+            3
+          ],
+          "right": [
+            9,
+            10,
+            11
+          ],
+          "branches": [
+            {
+              "left": [
+                9
+              ],
+              "right": [
+                10
+              ],
+              "branches": [
+                {
+                  "guess": {
+                    "i": 10,
+                    "s": 1
+                  }
+                },
+                {
+                  "guess": {
+                    "i": 11,
+                    "s": 1
+                  }
+                },
+                {
+                  "guess": {
+                    "i": 9,
+                    "s": 1
+                  }
+                }
+              ]
+            },
+            {
+              "left": [
+                1
+              ],
+              "right": [
+                12
+              ],
+              "branches": [
+                {
+                  "guess": {
+                    "i": 12,
+                    "s": 1
+                  }
+                },
+                null,
+                {
+                  "guess": {
+                    "i": 12,
+                    "s": -1
+                  }
+                }
+              ]
+            },
+            {
+              "left": [
+                9
+              ],
+              "right": [
+                10
+              ],
+              "branches": [
+                {
+                  "guess": {
+                    "i": 9,
+                    "s": -1
+                  }
+                },
+                {
+                  "guess": {
+                    "i": 11,
+                    "s": -1
+                  }
+                },
+                {
+                  "guess": {
+                    "i": 10,
+                    "s": -1
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "left": [
+            1,
+            2,
+            5
+          ],
+          "right": [
+            3,
+            4,
+            6
+          ],
+          "branches": [
+            {
+              "left": [
+                1,
+                2
+              ],
+              "right": [
+                3,
+                5
+              ],
+              "branches": [
+                {
+                  "guess": {
+                    "i": 3,
+                    "s": 1
+                  }
+                },
+                {
+                  "guess": {
+                    "i": 4,
+                    "s": 1
+                  }
+                },
+                {
+                  "guess": {
+                    "i": 5,
+                    "s": -1
+                  }
+                }
+              ]
+            },
+            {
+              "left": [
+                1
+              ],
+              "right": [
+                7
+              ],
+              "branches": [
+                null,
+                {
+                  "guess": {
+                    "i": 8,
+                    "s": -1
+                  }
+                },
+                {
+                  "guess": {
+                    "i": 7,
+                    "s": -1
+                  }
+                }
+              ]
+            },
+            {
+              "left": [
+                1
+              ],
+              "right": [
+                2
+              ],
+              "branches": [
+                {
+                  "guess": {
+                    "i": 2,
+                    "s": 1
+                  }
+                },
+                {
+                  "guess": {
+                    "i": 6,
+                    "s": -1
+                  }
+                },
+                {
+                  "guess": {
+                    "i": 1,
+                    "s": 1
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "variants": [
+      {
+        "fake": 1,
+        "sign": 1,
+        "weighs": 3,
+        "actions": [
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 1,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 2,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 3,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 4,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 5,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 6,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 7,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 8,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "weigh"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 1,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 2,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 5,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 3,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 4,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 6,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "weigh"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 1,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 2,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "weigh"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "guess",
+              "i": 1,
+              "s": 1
+            }
+          }
+        ]
+      },
+      {
+        "fake": 1,
+        "sign": -1,
+        "weighs": 3,
+        "actions": [
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 1,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 2,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 3,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 4,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 5,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 6,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 7,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 8,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "weigh"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 1,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 2,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 5,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 3,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 4,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 6,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "weigh"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 1,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 2,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "weigh"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "guess",
+              "i": 1,
+              "s": -1
+            }
+          }
+        ]
+      },
+      {
+        "fake": 2,
+        "sign": 1,
+        "weighs": 3,
+        "actions": [
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 1,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 2,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 3,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 4,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 5,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 6,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 7,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 8,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "weigh"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 1,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 2,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 5,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 3,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 4,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 6,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "weigh"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 1,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 2,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "weigh"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "guess",
+              "i": 2,
+              "s": 1
+            }
+          }
+        ]
+      },
+      {
+        "fake": 2,
+        "sign": -1,
+        "weighs": 3,
+        "actions": [
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 1,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 2,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 3,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 4,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 5,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 6,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 7,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 8,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "weigh"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 1,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 2,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 5,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 3,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 4,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 6,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "weigh"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 1,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 2,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "weigh"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "guess",
+              "i": 2,
+              "s": -1
+            }
+          }
+        ]
+      },
+      {
+        "fake": 3,
+        "sign": 1,
+        "weighs": 3,
+        "actions": [
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 1,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 2,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 3,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 4,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 5,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 6,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 7,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 8,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "weigh"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 1,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 2,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 5,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 3,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 4,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 6,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "weigh"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 1,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 2,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 3,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 5,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "weigh"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "guess",
+              "i": 3,
+              "s": 1
+            }
+          }
+        ]
+      },
+      {
+        "fake": 3,
+        "sign": -1,
+        "weighs": 3,
+        "actions": [
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 1,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 2,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 3,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 4,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 5,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 6,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 7,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 8,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "weigh"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 1,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 2,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 5,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 3,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 4,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 6,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "weigh"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 1,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 2,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 3,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 5,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "weigh"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "guess",
+              "i": 3,
+              "s": -1
+            }
+          }
+        ]
+      },
+      {
+        "fake": 4,
+        "sign": 1,
+        "weighs": 3,
+        "actions": [
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 1,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 2,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 3,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 4,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 5,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 6,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 7,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 8,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "weigh"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 1,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 2,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 5,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 3,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 4,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 6,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "weigh"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 1,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 2,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 3,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 5,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "weigh"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "guess",
+              "i": 4,
+              "s": 1
+            }
+          }
+        ]
+      },
+      {
+        "fake": 4,
+        "sign": -1,
+        "weighs": 3,
+        "actions": [
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 1,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 2,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 3,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 4,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 5,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 6,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 7,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 8,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "weigh"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 1,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 2,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 5,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 3,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 4,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 6,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "weigh"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 1,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 2,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 3,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 5,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "weigh"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "guess",
+              "i": 4,
+              "s": -1
+            }
+          }
+        ]
+      },
+      {
+        "fake": 5,
+        "sign": 1,
+        "weighs": 3,
+        "actions": [
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 1,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 2,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 3,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 4,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 5,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 6,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 7,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 8,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "weigh"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 1,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 2,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 5,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 3,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 4,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 6,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "weigh"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 1,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 2,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 3,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 5,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "weigh"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "guess",
+              "i": 5,
+              "s": 1
+            }
+          }
+        ]
+      },
+      {
+        "fake": 5,
+        "sign": -1,
+        "weighs": 3,
+        "actions": [
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 1,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 2,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 3,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 4,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 5,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 6,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 7,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 8,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "weigh"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 1,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 2,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 5,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 3,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 4,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 6,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "weigh"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 1,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 2,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 3,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 5,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "weigh"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "guess",
+              "i": 5,
+              "s": -1
+            }
+          }
+        ]
+      },
+      {
+        "fake": 6,
+        "sign": 1,
+        "weighs": 3,
+        "actions": [
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 1,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 2,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 3,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 4,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 5,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 6,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 7,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 8,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "weigh"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 1,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 2,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 5,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 3,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 4,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 6,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "weigh"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 1,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 2,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "weigh"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "guess",
+              "i": 6,
+              "s": 1
+            }
+          }
+        ]
+      },
+      {
+        "fake": 6,
+        "sign": -1,
+        "weighs": 3,
+        "actions": [
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 1,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 2,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 3,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 4,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 5,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 6,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 7,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 8,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "weigh"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 1,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 2,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 5,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 3,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 4,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 6,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "weigh"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 1,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 2,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "weigh"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "guess",
+              "i": 6,
+              "s": -1
+            }
+          }
+        ]
+      },
+      {
+        "fake": 7,
+        "sign": 1,
+        "weighs": 3,
+        "actions": [
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 1,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 2,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 3,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 4,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 5,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 6,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 7,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 8,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "weigh"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 1,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 2,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 5,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 3,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 4,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 6,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "weigh"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 1,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 7,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "weigh"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "guess",
+              "i": 7,
+              "s": 1
+            }
+          }
+        ]
+      },
+      {
+        "fake": 7,
+        "sign": -1,
+        "weighs": 3,
+        "actions": [
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 1,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 2,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 3,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 4,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 5,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 6,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 7,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 8,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "weigh"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 1,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 2,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 5,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 3,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 4,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 6,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "weigh"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 1,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 7,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "weigh"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "guess",
+              "i": 7,
+              "s": -1
+            }
+          }
+        ]
+      },
+      {
+        "fake": 8,
+        "sign": 1,
+        "weighs": 3,
+        "actions": [
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 1,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 2,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 3,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 4,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 5,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 6,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 7,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 8,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "weigh"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 1,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 2,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 5,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 3,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 4,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 6,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "weigh"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 1,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 7,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "weigh"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "guess",
+              "i": 8,
+              "s": 1
+            }
+          }
+        ]
+      },
+      {
+        "fake": 8,
+        "sign": -1,
+        "weighs": 3,
+        "actions": [
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 1,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 2,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 3,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 4,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 5,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 6,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 7,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 8,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "weigh"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 1,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 2,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 5,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 3,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 4,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 6,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "weigh"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 1,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 7,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "weigh"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "guess",
+              "i": 8,
+              "s": -1
+            }
+          }
+        ]
+      },
+      {
+        "fake": 9,
+        "sign": 1,
+        "weighs": 3,
+        "actions": [
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 1,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 2,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 3,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 4,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 5,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 6,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 7,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 8,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "weigh"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 1,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 2,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 3,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 9,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 10,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 11,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "weigh"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 9,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 10,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "weigh"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "guess",
+              "i": 9,
+              "s": 1
+            }
+          }
+        ]
+      },
+      {
+        "fake": 9,
+        "sign": -1,
+        "weighs": 3,
+        "actions": [
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 1,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 2,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 3,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 4,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 5,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 6,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 7,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 8,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "weigh"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 1,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 2,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 3,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 9,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 10,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 11,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "weigh"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 9,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 10,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "weigh"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "guess",
+              "i": 9,
+              "s": -1
+            }
+          }
+        ]
+      },
+      {
+        "fake": 10,
+        "sign": 1,
+        "weighs": 3,
+        "actions": [
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 1,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 2,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 3,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 4,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 5,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 6,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 7,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 8,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "weigh"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 1,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 2,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 3,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 9,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 10,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 11,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "weigh"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 9,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 10,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "weigh"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "guess",
+              "i": 10,
+              "s": 1
+            }
+          }
+        ]
+      },
+      {
+        "fake": 10,
+        "sign": -1,
+        "weighs": 3,
+        "actions": [
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 1,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 2,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 3,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 4,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 5,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 6,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 7,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 8,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "weigh"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 1,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 2,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 3,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 9,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 10,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 11,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "weigh"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 9,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 10,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "weigh"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "guess",
+              "i": 10,
+              "s": -1
+            }
+          }
+        ]
+      },
+      {
+        "fake": 11,
+        "sign": 1,
+        "weighs": 3,
+        "actions": [
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 1,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 2,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 3,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 4,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 5,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 6,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 7,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 8,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "weigh"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 1,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 2,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 3,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 9,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 10,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 11,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "weigh"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 9,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 10,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "weigh"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "guess",
+              "i": 11,
+              "s": 1
+            }
+          }
+        ]
+      },
+      {
+        "fake": 11,
+        "sign": -1,
+        "weighs": 3,
+        "actions": [
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 1,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 2,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 3,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 4,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 5,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 6,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 7,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 8,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "weigh"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 1,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 2,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 3,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 9,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 10,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 11,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "weigh"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 9,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 10,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "weigh"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "guess",
+              "i": 11,
+              "s": -1
+            }
+          }
+        ]
+      },
+      {
+        "fake": 12,
+        "sign": 1,
+        "weighs": 3,
+        "actions": [
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 1,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 2,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 3,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 4,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 5,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 6,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 7,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 8,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "weigh"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 1,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 2,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 3,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 9,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 10,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 11,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "weigh"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 1,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 12,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "weigh"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "guess",
+              "i": 12,
+              "s": 1
+            }
+          }
+        ]
+      },
+      {
+        "fake": 12,
+        "sign": -1,
+        "weighs": 3,
+        "actions": [
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 1,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 2,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 3,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 4,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 5,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 6,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 7,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 8,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "weigh"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 1,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 2,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 3,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 9,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 10,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 11,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "weigh"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 1,
+              "p": "L"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "place",
+              "i": 12,
+              "p": "R"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "weigh"
+            }
+          },
+          {
+            "type": "source",
+            "command": {
+              "type": "guess",
+              "i": 12,
+              "s": -1
+            }
+          }
+        ]
+      }
+    ],
+    "actualLevel": {
+      "fake": 7,
+      "sign": -1,
+      "weighs": 3,
+      "actions": [
+        {
+          "type": "source",
+          "command": {
+            "type": "place",
+            "i": 1,
+            "p": "L"
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "place",
+            "i": 2,
+            "p": "L"
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "place",
+            "i": 3,
+            "p": "L"
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "place",
+            "i": 4,
+            "p": "L"
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "place",
+            "i": 5,
+            "p": "R"
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "place",
+            "i": 6,
+            "p": "R"
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "place",
+            "i": 7,
+            "p": "R"
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "place",
+            "i": 8,
+            "p": "R"
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "weigh"
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "place",
+            "i": 1,
+            "p": "L"
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "place",
+            "i": 2,
+            "p": "L"
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "place",
+            "i": 5,
+            "p": "L"
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "place",
+            "i": 3,
+            "p": "R"
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "place",
+            "i": 4,
+            "p": "R"
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "place",
+            "i": 6,
+            "p": "R"
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "weigh"
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "place",
+            "i": 1,
+            "p": "L"
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "place",
+            "i": 7,
+            "p": "R"
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "weigh"
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "guess",
+            "i": 7,
+            "s": -1
+          }
+        }
+      ]
+    },
+    "maxWeighs": 3
+  }
+}
