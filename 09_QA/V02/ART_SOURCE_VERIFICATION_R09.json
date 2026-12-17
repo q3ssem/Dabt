@@ -1,0 +1,1244 @@
+{
+  "scope": "Official first40 master byte hashes compared to current isolated central package register. Historical master layers may be replaced by newer approved workshop art; absence of exact bytes is not evidence of a visual missing element or instruction to overwrite. Runtime binding/central binary rehash remains separate.",
+  "ref": "6cc7c137751ac0407bb55338101f81f21dfd4ba2",
+  "sourceManifest": "16z5z210sBwXJnK-94UjW8ILK4GkHj9lr",
+  "rows": [
+    {
+      "id": "P12",
+      "num": "029",
+      "stageId": "pz_grid",
+      "count": 16,
+      "exactWebp": 1,
+      "exactAny": 1,
+      "scene": {
+        "asset": "L01_journal",
+        "layer": 1,
+        "sha": "c684cb4aa86b3634475b0772bf537ef4cba8e28ceee8a17ea5e58005451f1da4",
+        "paths": [
+          "04_PUZZLES/dragonwar1/029/assets/experience/art/L01_journal.webp"
+        ],
+        "pngMatch": []
+      },
+      "matches": [
+        {
+          "asset": "L01_journal",
+          "layer": 1,
+          "sha": "c684cb4aa86b3634475b0772bf537ef4cba8e28ceee8a17ea5e58005451f1da4",
+          "paths": [
+            "04_PUZZLES/dragonwar1/029/assets/experience/art/L01_journal.webp"
+          ],
+          "pngMatch": []
+        },
+        {
+          "asset": "L03_coffee",
+          "layer": 3,
+          "sha": "28247a8011ddb42b26ecb3dbc6ca3843ce49fd6397737546726e7c5cff29e326",
+          "paths": [],
+          "pngMatch": []
+        },
+        {
+          "asset": "L03_tea",
+          "layer": 3,
+          "sha": "969b537c76b9ff0d1f31f6aab0113ddbeb74f9845641a883ff9134371071d9d1",
+          "paths": [],
+          "pngMatch": []
+        },
+        {
+          "asset": "L03_milk",
+          "layer": 3,
+          "sha": "1cb857a39048e17c1f6cb6215343f9af53e3683e358e8779077ff7a477da9e37",
+          "paths": [],
+          "pngMatch": []
+        },
+        {
+          "asset": "L03_cat",
+          "layer": 3,
+          "sha": "a4f27378c1b5571bad2e4b4f99d2323c7e8842a4b941babe979aa126438ae30b",
+          "paths": [],
+          "pngMatch": []
+        },
+        {
+          "asset": "L03_rabbit",
+          "layer": 3,
+          "sha": "d8e5bbd2752b595d54e48034f9ef7c5fa83e6b961e823ebf05e8ad20614ad486",
+          "paths": [],
+          "pngMatch": []
+        },
+        {
+          "asset": "L03_parrot",
+          "layer": 3,
+          "sha": "7c7fa0883f10e5c340faa6f118111919c10385f9734485b7f237a2155878bec5",
+          "paths": [],
+          "pngMatch": []
+        },
+        {
+          "asset": "L03_red",
+          "layer": 3,
+          "sha": "2cdd1f4bf3355010e2ed1c3da81c446aac823b6d4f10a728c726983c09bb1bb3",
+          "paths": [],
+          "pngMatch": []
+        },
+        {
+          "asset": "L03_yellow",
+          "layer": 3,
+          "sha": "7089764764104132443e1f4052283e3ee827660204c6b7d10b9c9877cf3f0c9f",
+          "paths": [],
+          "pngMatch": []
+        },
+        {
+          "asset": "L03_green",
+          "layer": 3,
+          "sha": "590e0c6122919929a4727d0e2e558da4bad1d3afd1b83af204a8be7cf75375fe",
+          "paths": [],
+          "pngMatch": []
+        },
+        {
+          "asset": "L02_frame",
+          "layer": 2,
+          "sha": "c80ffdb21ee1a1a1fbc9fe0ad4ac446424155585835315e886609e9b14f22413",
+          "paths": [],
+          "pngMatch": []
+        },
+        {
+          "asset": "L02_clue",
+          "layer": 2,
+          "sha": "7f587a17ae0c379b533500b99736ccfe348220074619799a6ba4a49551b0946a",
+          "paths": [],
+          "pngMatch": []
+        },
+        {
+          "asset": "L04_selected",
+          "layer": 4,
+          "sha": "ed290d24b9efa46106a8d83987b0ffd10a8f0b465cb8392b00bff108c47d34b9",
+          "paths": [],
+          "pngMatch": []
+        },
+        {
+          "asset": "L05_quill",
+          "layer": 5,
+          "sha": "b08020b5c275733bd6a30e00aa220b0eb3148853ba5629ae4110fa7420d0f296",
+          "paths": [],
+          "pngMatch": []
+        },
+        {
+          "asset": "L06_spark",
+          "layer": 6,
+          "sha": "52ef3d2ef8f481fc0462880c415449c5eda3999e22ef1e352ee6700b9df1d743",
+          "paths": [],
+          "pngMatch": []
+        },
+        {
+          "asset": "L07_wreath",
+          "layer": 7,
+          "sha": "47bf7709c2af6c233c496e258e0931a3526c082a47fdf3e55d41b0fa3ce80f61",
+          "paths": [],
+          "pngMatch": []
+        }
+      ]
+    },
+    {
+      "id": "P13",
+      "num": "054",
+      "stageId": "pz_scale",
+      "count": 16,
+      "exactWebp": 1,
+      "exactAny": 1,
+      "scene": {
+        "asset": "L01_smith",
+        "layer": 1,
+        "sha": "654433cc811682b404f06c93eae0d1c9088e9675979bfe780fdbf431c24be5b3",
+        "paths": [
+          "04_PUZZLES/dragonwar1/054/assets/experience/art/L01_smith.webp"
+        ],
+        "pngMatch": []
+      },
+      "matches": [
+        {
+          "asset": "L01_smith",
+          "layer": 1,
+          "sha": "654433cc811682b404f06c93eae0d1c9088e9675979bfe780fdbf431c24be5b3",
+          "paths": [
+            "04_PUZZLES/dragonwar1/054/assets/experience/art/L01_smith.webp"
+          ],
+          "pngMatch": []
+        },
+        {
+          "asset": "L02_pillar",
+          "layer": 2,
+          "sha": "ab6fde89638ccd507ac32ca597718503d74d838a194af67d947cc60cc6b4ec88",
+          "paths": [],
+          "pngMatch": []
+        },
+        {
+          "asset": "L05_beam",
+          "layer": 5,
+          "sha": "84acdc697051c9157317edabfcc88cfc2db43ba25228f19b3ad9bd89b03c0119",
+          "paths": [],
+          "pngMatch": []
+        },
+        {
+          "asset": "L03_pan",
+          "layer": 3,
+          "sha": "d9e683c7ac17d91125526892e174fec4ae487772a5f1952a4d1e8a6c4116af5f",
+          "paths": [],
+          "pngMatch": []
+        },
+        {
+          "asset": "L03_token",
+          "layer": 3,
+          "sha": "ce0a9c65678950fde1c752e5d378b2c7d046b9a21f18f2f6f10c9d46cabfcc41",
+          "paths": [],
+          "pngMatch": []
+        },
+        {
+          "asset": "L02_pin",
+          "layer": 2,
+          "sha": "23330fad7c7f8c1976e0c3c57b279819407abb9ffb22e24fe87338d02a047d37",
+          "paths": [],
+          "pngMatch": []
+        },
+        {
+          "asset": "L02_tray",
+          "layer": 2,
+          "sha": "1cb478098198ea9bd6da8a604cfc18375eba44a39f9496a46760c765f882ef0d",
+          "paths": [],
+          "pngMatch": []
+        },
+        {
+          "asset": "L02_parchment",
+          "layer": 2,
+          "sha": "c3a7a548827012f0221a3b987ae78e69632f34e8ff9029724898f032886ebeae",
+          "paths": [],
+          "pngMatch": []
+        },
+        {
+          "asset": "L02_wood",
+          "layer": 2,
+          "sha": "8fa6cd011bce804fc9aa4f5715f9071f380fed4f318d63fbd3bae4627df36bb9",
+          "paths": [],
+          "pngMatch": []
+        },
+        {
+          "asset": "L02_corner",
+          "layer": 2,
+          "sha": "4ccf7aa66882d5d3f6f6678065ebdcf8ecc646a8a76ac63a26dbfc891a1fc058",
+          "paths": [],
+          "pngMatch": []
+        },
+        {
+          "asset": "L04_halo",
+          "layer": 4,
+          "sha": "098b5f7cb28798acb3ab1baa789a45e36be9074f781e7380c8933ac14c133b6e",
+          "paths": [],
+          "pngMatch": []
+        },
+        {
+          "asset": "L05_needle",
+          "layer": 5,
+          "sha": "5369445dfbf3e1b2b1a5469ccc6dc33bb24bfe1811fbc59d7da6ef4951a76844",
+          "paths": [],
+          "pngMatch": []
+        },
+        {
+          "asset": "L06_shimmer",
+          "layer": 6,
+          "sha": "1154dc947864eb52db03e0a13793384f028c3e8ec10b7b6187aeab35891c28e8",
+          "paths": [],
+          "pngMatch": []
+        },
+        {
+          "asset": "L07_laurel",
+          "layer": 7,
+          "sha": "2c68b54b9a6e7a23f7c7d7a755d90c0d32e04256f76278f595bde2a0957a089b",
+          "paths": [],
+          "pngMatch": []
+        },
+        {
+          "asset": "L03_button",
+          "layer": 3,
+          "sha": "d00fa48ad9b06f44fdbe5b761ad2b72c2dcb54f5f0e162e92b7f748390f2ad78",
+          "paths": [],
+          "pngMatch": []
+        },
+        {
+          "asset": "L02_gem",
+          "layer": 2,
+          "sha": "4ca01f1b75408b00678c30005b5c94a7074e51402f993cb01b1061209767bc99",
+          "paths": [],
+          "pngMatch": []
+        }
+      ]
+    },
+    {
+      "id": "P14",
+      "num": "003",
+      "stageId": "pz_laser",
+      "count": 16,
+      "exactWebp": 1,
+      "exactAny": 1,
+      "scene": {
+        "asset": "L01_scene",
+        "layer": 1,
+        "sha": "0609a6bbab0c711fc35ac6d900bd41c5d8d21779fc59d88dfbb6c9c4cc3fd824",
+        "paths": [
+          "04_PUZZLES/dragonwar1/003/assets/experience/art/L01_scene.webp"
+        ],
+        "pngMatch": []
+      },
+      "matches": [
+        {
+          "asset": "L01_scene",
+          "layer": 1,
+          "sha": "0609a6bbab0c711fc35ac6d900bd41c5d8d21779fc59d88dfbb6c9c4cc3fd824",
+          "paths": [
+            "04_PUZZLES/dragonwar1/003/assets/experience/art/L01_scene.webp"
+          ],
+          "pngMatch": []
+        },
+        {
+          "asset": "L02_source_gold",
+          "layer": 2,
+          "sha": "6171df553e4abd14ea978de1d7be998db80a988bcf7fcb802011b4860a4ecd22",
+          "paths": [],
+          "pngMatch": []
+        },
+        {
+          "asset": "L02_source_blue",
+          "layer": 2,
+          "sha": "f382cb0753cb0d52de29818ccd6f25d8f177be0b7c4554d1cfee2f6858a56d15",
+          "paths": [],
+          "pngMatch": []
+        },
+        {
+          "asset": "L03_mirror",
+          "layer": 3,
+          "sha": "64401e4c0435cb731939678e898aeae292ce1e456accf50ea4c8c34e338f6b8f",
+          "paths": [],
+          "pngMatch": []
+        },
+        {
+          "asset": "L03_gold",
+          "layer": 3,
+          "sha": "7f401fc32ab32eeec32558f01dd9a0f67761744444882bc70910686d2e53281a",
+          "paths": [],
+          "pngMatch": []
+        },
+        {
+          "asset": "L03_blue",
+          "layer": 3,
+          "sha": "d2b1c7d6c9b194dbc7599e1ce56b75b4534047c02ff5a77ca50ad6afb1c89d20",
+          "paths": [],
+          "pngMatch": []
+        },
+        {
+          "asset": "L03_dual",
+          "layer": 3,
+          "sha": "706316aaeff88f1eaad6ab102db9d5572db0b55dda96c2fc5b513f2a0dbd69e3",
+          "paths": [],
+          "pngMatch": []
+        },
+        {
+          "asset": "L02_stand",
+          "layer": 2,
+          "sha": "b7bd81361828fb3f4584e13a2e2a5efa38e74caca325fe3774a8ad27ce5863ad",
+          "paths": [],
+          "pngMatch": []
+        },
+        {
+          "asset": "L02_target_gold",
+          "layer": 2,
+          "sha": "126d79b78b759ed0df2e679943b01dcbdd7aa2a471fd6411ab91f3b317899865",
+          "paths": [],
+          "pngMatch": []
+        },
+        {
+          "asset": "L02_target_blue",
+          "layer": 2,
+          "sha": "3bd1c916d194dd2f7bc913f8c45ceecd48f2fa18317affae95d560ebbecd7207",
+          "paths": [],
+          "pngMatch": []
+        },
+        {
+          "asset": "L05_ray_gold",
+          "layer": 5,
+          "sha": "14d2e3126c46ce36401ca8092b06119fd422deaaa52efa2368ade208b4a04acc",
+          "paths": [],
+          "pngMatch": []
+        },
+        {
+          "asset": "L05_ray_blue",
+          "layer": 5,
+          "sha": "26e8950f7fc0ae8ca9a2b0a2f563ef45b3bec5038c2124e3f8aff0fa065c9d94",
+          "paths": [],
+          "pngMatch": []
+        },
+        {
+          "asset": "L06_glint",
+          "layer": 6,
+          "sha": "9659dcae8a1c424f6f4a7f2881fdffc8220b87787d360e97551aca7998416d56",
+          "paths": [],
+          "pngMatch": []
+        },
+        {
+          "asset": "L04_selection",
+          "layer": 4,
+          "sha": "027b9ef046d6737a316b7876ed2fdf56a9c7f73f7005bb1a15cfbbc6e425ce59",
+          "paths": [],
+          "pngMatch": []
+        },
+        {
+          "asset": "L06_refraction",
+          "layer": 6,
+          "sha": "bd91c40ef70ffb4d1ccff6e2523e39bd56c734620225d43735368aef08c6e2b6",
+          "paths": [],
+          "pngMatch": []
+        },
+        {
+          "asset": "L07_success",
+          "layer": 7,
+          "sha": "965582a13478b4b1c5a04009a2074c49693f1a770064a66f1435e2943cd9b711",
+          "paths": [],
+          "pngMatch": []
+        }
+      ]
+    },
+    {
+      "id": "P15",
+      "num": "057",
+      "stageId": "pz_sudo",
+      "count": 14,
+      "exactWebp": 5,
+      "exactAny": 5,
+      "scene": {
+        "asset": "L01_scene",
+        "layer": 1,
+        "sha": "95770c8dda09e288caf997689a0cc17717a543af4c1a01e16aa1419b78744894",
+        "paths": [
+          "04_PUZZLES/dragonwar1/057/assets/experience/art/L01_scene.webp"
+        ],
+        "pngMatch": []
+      },
+      "matches": [
+        {
+          "asset": "L01_scene",
+          "layer": 1,
+          "sha": "95770c8dda09e288caf997689a0cc17717a543af4c1a01e16aa1419b78744894",
+          "paths": [
+            "04_PUZZLES/dragonwar1/057/assets/experience/art/L01_scene.webp"
+          ],
+          "pngMatch": []
+        },
+        {
+          "asset": "L03_circle",
+          "layer": 3,
+          "sha": "5fffa4c869287e29aac3ac85eeb9f1ac0ca8616c21dccadf3bbc7c13f116c4f7",
+          "paths": [],
+          "pngMatch": []
+        },
+        {
+          "asset": "L03_triangle",
+          "layer": 3,
+          "sha": "abdf3d248336e513176078d8d166ec9388d2bf976d34c509cd3f18a57255cbf6",
+          "paths": [],
+          "pngMatch": []
+        },
+        {
+          "asset": "L03_square",
+          "layer": 3,
+          "sha": "96d60d760ec901de474e76498203ecde5d5d5a6221217db70180b0e599021fad",
+          "paths": [],
+          "pngMatch": []
+        },
+        {
+          "asset": "L03_diamond",
+          "layer": 3,
+          "sha": "6367c9d2956fdc1f5f4b6ec8cb1dcdc1aabce7159c9eb1a0a70823abe5e32c2c",
+          "paths": [],
+          "pngMatch": []
+        },
+        {
+          "asset": "L03_star",
+          "layer": 3,
+          "sha": "5aac36f2c3e17ddd900142d654ac160bd1309254964eee183eba2c16f2929e4f",
+          "paths": [],
+          "pngMatch": []
+        },
+        {
+          "asset": "L03_hexagon",
+          "layer": 3,
+          "sha": "5f48b91f422639e55efed404e9387b6f1432bc59bfe4cb88addd3fb949701c3a",
+          "paths": [],
+          "pngMatch": []
+        },
+        {
+          "asset": "L02_cell",
+          "layer": 2,
+          "sha": "f0ecd328cf1a00e920c95141f0c6984a37535904d466fedd48ade57647e86fbc",
+          "paths": [
+            "04_PUZZLES/dragonwar1/057/assets/w01-official-tiles/L02_cell.webp"
+          ],
+          "pngMatch": []
+        },
+        {
+          "asset": "L04_selection",
+          "layer": 4,
+          "sha": "d7636cbe4374b1af9e882ee8728492bb1fae2a41ea859034f578132f4043aea0",
+          "paths": [
+            "04_PUZZLES/dragonwar1/057/assets/w01-official-tiles/L04_selection.webp"
+          ],
+          "pngMatch": []
+        },
+        {
+          "asset": "L04_fixed",
+          "layer": 4,
+          "sha": "4bc0684bb950fef5511170ad40e144d9bfd2a91e6fa5f94b65040406c47cb6c1",
+          "paths": [
+            "04_PUZZLES/dragonwar1/057/assets/w01-official-tiles/L04_fixed.webp"
+          ],
+          "pngMatch": []
+        },
+        {
+          "asset": "L04_conflict",
+          "layer": 4,
+          "sha": "76122da0135fd8b935d460257ee3333c255f20e10b19bfcd71e10ef6320aecce",
+          "paths": [
+            "04_PUZZLES/dragonwar1/057/assets/w01-official-tiles/L04_conflict.webp"
+          ],
+          "pngMatch": []
+        },
+        {
+          "asset": "L05_glint",
+          "layer": 5,
+          "sha": "b1cd0825a43a3c7eedbd52198517f7c39750f3fa8576aff0b3a9b1aebe6bac9c",
+          "paths": [],
+          "pngMatch": []
+        },
+        {
+          "asset": "L07_flower",
+          "layer": 7,
+          "sha": "c0a3b38b5ff0719441573375ed073d32b547b4b7cf47f69f9853c7ab7553ade2",
+          "paths": [],
+          "pngMatch": []
+        },
+        {
+          "asset": "L06_ruby_dust",
+          "layer": 6,
+          "sha": "4672c42775a9e17e69a81a2add36393d6e05dac01e1d9f5fb25c6c675b90b15e",
+          "paths": [],
+          "pngMatch": []
+        }
+      ]
+    },
+    {
+      "id": "P16",
+      "num": "028",
+      "stageId": "pz_flow",
+      "count": 14,
+      "exactWebp": 3,
+      "exactAny": 3,
+      "scene": {
+        "asset": "L01_scene",
+        "layer": 1,
+        "sha": "1b1937a2a55887d50de177bdf0d68c0a29675b459017588bd705ecaa0b1b35f7",
+        "paths": [
+          "04_PUZZLES/dragonwar1/028/assets/experience/art/L01_scene.webp"
+        ],
+        "pngMatch": []
+      },
+      "matches": [
+        {
+          "asset": "L01_scene",
+          "layer": 1,
+          "sha": "1b1937a2a55887d50de177bdf0d68c0a29675b459017588bd705ecaa0b1b35f7",
+          "paths": [
+            "04_PUZZLES/dragonwar1/028/assets/experience/art/L01_scene.webp"
+          ],
+          "pngMatch": []
+        },
+        {
+          "asset": "L03_anchor",
+          "layer": 3,
+          "sha": "6d467d8cbe5d829ea2067a5636af1e5519601ce4d86c6908e8f44d692d27237f",
+          "paths": [],
+          "pngMatch": []
+        },
+        {
+          "asset": "L03_wave",
+          "layer": 3,
+          "sha": "3bdccbe1a84285e0f218fcd69c14fa412b6c032ae831e15970f433ad5b1b9c79",
+          "paths": [],
+          "pngMatch": []
+        },
+        {
+          "asset": "L03_branch",
+          "layer": 3,
+          "sha": "7c627f97e5894db1d6096a7164ade3aa3ddfcdff4e5c11d698c74e562891f18f",
+          "paths": [],
+          "pngMatch": []
+        },
+        {
+          "asset": "L05_gold",
+          "layer": 5,
+          "sha": "906254a26f582a90ee38fed82dd7bb0b025f6001af42e92fc59a1f045b2334d0",
+          "paths": [],
+          "pngMatch": []
+        },
+        {
+          "asset": "L05_blue",
+          "layer": 5,
+          "sha": "88f155d3c2a6758cef4134dba54b40d2660c4fc79272a560606f8631a32e4c39",
+          "paths": [],
+          "pngMatch": []
+        },
+        {
+          "asset": "L05_green",
+          "layer": 5,
+          "sha": "26f29fdc449a7283d2cbf952745020e1f5aad6c180f7b51135b725cce7b15cec",
+          "paths": [],
+          "pngMatch": []
+        },
+        {
+          "asset": "L05_turn_gold",
+          "layer": 5,
+          "sha": "d93e56f2575917706eac33a448197bb7683b01747ea8080125f56053818be184",
+          "paths": [],
+          "pngMatch": []
+        },
+        {
+          "asset": "L05_turn_blue",
+          "layer": 5,
+          "sha": "1db869d4774516a980cefb0d483fa42797ded3f3922b98a73298491bd3719625",
+          "paths": [],
+          "pngMatch": []
+        },
+        {
+          "asset": "L05_turn_green",
+          "layer": 5,
+          "sha": "da51be64377bee6aafb0353e18d56f089b8da6a9987252c309eb0bce34b17542",
+          "paths": [],
+          "pngMatch": []
+        },
+        {
+          "asset": "L02_cell",
+          "layer": 2,
+          "sha": "50be849f2763a8bc80200a06ca5d7033337e192d64752b7c85e9c062dc50245e",
+          "paths": [
+            "04_PUZZLES/dragonwar1/028/assets/w01-official-tiles/L02_cell.webp"
+          ],
+          "pngMatch": []
+        },
+        {
+          "asset": "L04_glow",
+          "layer": 4,
+          "sha": "249f36f6fbbcf0218084ef884cf1cdbf16c80ac00037f1f8000b577cba10a8bf",
+          "paths": [
+            "04_PUZZLES/dragonwar1/028/assets/w01-official-tiles/L04_glow.webp"
+          ],
+          "pngMatch": []
+        },
+        {
+          "asset": "L07_trophy",
+          "layer": 7,
+          "sha": "793dfea9b67dfc92e17b2e3d0cf16a01689be34d14a14503ffb426370ef4b602",
+          "paths": [],
+          "pngMatch": []
+        },
+        {
+          "asset": "L06_pearl_flare",
+          "layer": 6,
+          "sha": "377e885bf64dcc107523a3f8d6ad35918e6fa02a201db39d9d6c4ad4951c5904",
+          "paths": [],
+          "pngMatch": []
+        }
+      ]
+    },
+    {
+      "id": "P17",
+      "num": "058",
+      "stageId": "pz_tan",
+      "count": 27,
+      "exactWebp": 1,
+      "exactAny": 1,
+      "scene": {
+        "asset": "L01_scene",
+        "layer": 1,
+        "sha": "0e34f541f70a2ef15b8f7c82a71fd6d6d707db8225de69010e088e15a9661099",
+        "paths": [
+          "04_PUZZLES/dragonwar1/058/assets/experience/art/L01_scene.webp"
+        ],
+        "pngMatch": []
+      },
+      "matches": [
+        {
+          "asset": "L01_scene",
+          "layer": 1,
+          "sha": "0e34f541f70a2ef15b8f7c82a71fd6d6d707db8225de69010e088e15a9661099",
+          "paths": [
+            "04_PUZZLES/dragonwar1/058/assets/experience/art/L01_scene.webp"
+          ],
+          "pngMatch": []
+        },
+        {
+          "asset": "L02_tile0",
+          "layer": 2,
+          "sha": "88645e7794223122263e9bc002c85aafa04c22d40ae678dc133309933fd4d0aa",
+          "paths": [],
+          "pngMatch": []
+        },
+        {
+          "asset": "L02_tile1",
+          "layer": 2,
+          "sha": "47251bb40a9e71e5085037fdb2078d59975d2829c56af860b43269201c147830",
+          "paths": [],
+          "pngMatch": []
+        },
+        {
+          "asset": "L02_tile2",
+          "layer": 2,
+          "sha": "ce348b0ce11694981c81a5e4385bd1d25d5788152a4ca1bec8f2b0c53299fa5a",
+          "paths": [],
+          "pngMatch": []
+        },
+        {
+          "asset": "L02_tile3",
+          "layer": 2,
+          "sha": "6a62a37ac8cfa427f2040292d45f7f4bd5848083268e26650de943999586d1f9",
+          "paths": [],
+          "pngMatch": []
+        },
+        {
+          "asset": "L02_tile4",
+          "layer": 2,
+          "sha": "62800bdcbae2fa0fc70a887b8a84ac41d713f5ee9f9aa03b0f48cfcce1462f76",
+          "paths": [],
+          "pngMatch": []
+        },
+        {
+          "asset": "L02_tile5",
+          "layer": 2,
+          "sha": "f8970ca83f82d464d133b04be8059770624d3dca3d0c55bde3bbe7f434738fd2",
+          "paths": [],
+          "pngMatch": []
+        },
+        {
+          "asset": "L02_tile6",
+          "layer": 2,
+          "sha": "03a1746e5855eba8888f92b6bc2fa37c80de638600a3b0073325afb5d882a9b7",
+          "paths": [],
+          "pngMatch": []
+        },
+        {
+          "asset": "L02_tile7",
+          "layer": 2,
+          "sha": "10756546a50334e89bb80dc560e3e11d10f8540764811e7e46437e0922dc131a",
+          "paths": [],
+          "pngMatch": []
+        },
+        {
+          "asset": "L02_tile8",
+          "layer": 2,
+          "sha": "5b23ad6ad203e9f34e0c3268e04cbdd75fedbc5b3000e8f1d239a36c805508bb",
+          "paths": [],
+          "pngMatch": []
+        },
+        {
+          "asset": "L02_tile9",
+          "layer": 2,
+          "sha": "647a19ad4522568dd03b18fa52cec67264f30aec623fa4a7d0758da795747799",
+          "paths": [],
+          "pngMatch": []
+        },
+        {
+          "asset": "L04_tile10",
+          "layer": 4,
+          "sha": "6ad5eea80b17a53d7db5cb14510486b517e34625a9b788d66361ac16d6b3601a",
+          "paths": [],
+          "pngMatch": []
+        },
+        {
+          "asset": "L02_tile11",
+          "layer": 2,
+          "sha": "fea2265863fb1225e80cf7c22c6fc69380a6f1f62e627d215e54a0b0ca41908c",
+          "paths": [],
+          "pngMatch": []
+        },
+        {
+          "asset": "L02_tile12",
+          "layer": 2,
+          "sha": "b39e3e1ad759cf653c42bc0a40f7fd531b83db0928d27eaabd1338cd2cc95835",
+          "paths": [],
+          "pngMatch": []
+        },
+        {
+          "asset": "L02_tile13",
+          "layer": 2,
+          "sha": "aae6698329ea423064636cf9be5085141d5d4a108f46d05260fccee5aba222a3",
+          "paths": [],
+          "pngMatch": []
+        },
+        {
+          "asset": "L02_tile14",
+          "layer": 2,
+          "sha": "e473e4e1c5c8a8469848ca5499b689f271beb57637662b19d0968a674a5c3c34",
+          "paths": [],
+          "pngMatch": []
+        },
+        {
+          "asset": "L07_tile15",
+          "layer": 7,
+          "sha": "2ac81d18e6d8f9cdf00c2625e42088130b4f8a02708cba2afac1d355981f817a",
+          "paths": [],
+          "pngMatch": []
+        },
+        {
+          "asset": "L03_piece1",
+          "layer": 3,
+          "sha": "c085bcf37e7f3642a0563f5c11877d498827327d9dfb933b2ee8323bc837b245",
+          "paths": [],
+          "pngMatch": []
+        },
+        {
+          "asset": "L03_piece2",
+          "layer": 3,
+          "sha": "e5e062b8db8e4906509872499b02da99f0fc2e4964fb34049803d9e5b15cf09e",
+          "paths": [],
+          "pngMatch": []
+        },
+        {
+          "asset": "L03_piece3",
+          "layer": 3,
+          "sha": "7c52793d6b8668d631587bdef013354d2a6d427b723570b8c3d8412422d50f11",
+          "paths": [],
+          "pngMatch": []
+        },
+        {
+          "asset": "L03_piece4",
+          "layer": 3,
+          "sha": "f3a6705e4ad22865f86bde7027553e3b1939a2066673b7f0421d2122b3e17e24",
+          "paths": [],
+          "pngMatch": []
+        },
+        {
+          "asset": "L03_piece5",
+          "layer": 3,
+          "sha": "3496f374aa50c7dfdf9bb82ab727339cf26a5a4cbe7c98aa9c16155c518dbf15",
+          "paths": [],
+          "pngMatch": []
+        },
+        {
+          "asset": "L03_piece6",
+          "layer": 3,
+          "sha": "3617b4ab2048f9a6c49c3008a349cc7fb430ea2d88d47f23fc79106cec7621d7",
+          "paths": [],
+          "pngMatch": []
+        },
+        {
+          "asset": "L03_piece7",
+          "layer": 3,
+          "sha": "0a96f46c1f60f56181f921d8917ea869ea1340369f950824cdf375d619db4eeb",
+          "paths": [],
+          "pngMatch": []
+        },
+        {
+          "asset": "L03_piece8",
+          "layer": 3,
+          "sha": "5814c0cb08b81fcb4f353519697ee4b623bd58f30d1753693fd9298ab0a802fb",
+          "paths": [],
+          "pngMatch": []
+        },
+        {
+          "asset": "L06_spark",
+          "layer": 6,
+          "sha": "b6540478d2f566e5f13a61e7468cc17de055ad8213e65575711ee0afad7a194b",
+          "paths": [],
+          "pngMatch": []
+        },
+        {
+          "asset": "L05_lift",
+          "layer": 5,
+          "sha": "d30d2bd10b9e76495533203ed5264ec949b2eff43b782f10ab0d78338a4ea443",
+          "paths": [],
+          "pngMatch": []
+        }
+      ]
+    },
+    {
+      "id": "P18",
+      "num": "060",
+      "stageId": "pz_tent",
+      "count": 10,
+      "exactWebp": 1,
+      "exactAny": 1,
+      "scene": {
+        "asset": "L01_scene",
+        "layer": 1,
+        "sha": "d49a7dd9ff002b7647185a094a36cdada2f8b0a2359edfeb61c78186a0d0deff",
+        "paths": [
+          "04_PUZZLES/dragonwar1/060/assets/experience/art/L01_scene.webp"
+        ],
+        "pngMatch": []
+      },
+      "matches": [
+        {
+          "asset": "L01_scene",
+          "layer": 1,
+          "sha": "d49a7dd9ff002b7647185a094a36cdada2f8b0a2359edfeb61c78186a0d0deff",
+          "paths": [
+            "04_PUZZLES/dragonwar1/060/assets/experience/art/L01_scene.webp"
+          ],
+          "pngMatch": []
+        },
+        {
+          "asset": "L02_tree",
+          "layer": 2,
+          "sha": "f5d281b41d4a98ec543a9349b1ff9afc1b85f9bb989929cd8dfe2a43aaa0ffca",
+          "paths": [],
+          "pngMatch": []
+        },
+        {
+          "asset": "L03_tent",
+          "layer": 3,
+          "sha": "6c5d8ea97976ba69394ac40031aa1bb30d6757fad4ad2af662ca29f0c61fb989",
+          "paths": [],
+          "pngMatch": []
+        },
+        {
+          "asset": "L02_grass",
+          "layer": 2,
+          "sha": "ed78df93b1360d1aa8d7060bd578815a0bbb7de00ad64af3986b0139e699309a",
+          "paths": [],
+          "pngMatch": []
+        },
+        {
+          "asset": "L02_count",
+          "layer": 2,
+          "sha": "a4f7d87c88f4c7ec76e720206e158320daa5fe08cc8ae5bd300daef83eb1ba91",
+          "paths": [],
+          "pngMatch": []
+        },
+        {
+          "asset": "L04_skip",
+          "layer": 4,
+          "sha": "328bff17787ced696ef8c7780d9e54486de76e1114e125645123a9eff1425f02",
+          "paths": [],
+          "pngMatch": []
+        },
+        {
+          "asset": "L04_conflict",
+          "layer": 4,
+          "sha": "0061567b5724551522513886e2415c0a745c0a65a094677ab243eddf0ff5ddf1",
+          "paths": [],
+          "pngMatch": []
+        },
+        {
+          "asset": "L05_leaf",
+          "layer": 5,
+          "sha": "072b90555ef4f15fe373ae16cf880973b094a211fe2b2f4c165b5a27706606e9",
+          "paths": [],
+          "pngMatch": []
+        },
+        {
+          "asset": "L06_spark",
+          "layer": 6,
+          "sha": "a744c8067fde2e14d353d34e10f657970a736c2328f4f3f489fe631cc38200fd",
+          "paths": [],
+          "pngMatch": []
+        },
+        {
+          "asset": "L07_wreath",
+          "layer": 7,
+          "sha": "ff07de31f387d88756be6c36228deaebc22b433477dd70b1fa685d3fae10afba",
+          "paths": [],
+          "pngMatch": []
+        }
+      ]
+    },
+    {
+      "id": "P19",
+      "num": "027",
+      "stageId": "pz_door",
+      "count": 10,
+      "exactWebp": 8,
+      "exactAny": 8,
+      "scene": {
+        "asset": "L01_scene",
+        "layer": 1,
+        "sha": "50a73dfef60c03a797244008923386f10358d5506f361d284ac9cda2d246345c",
+        "paths": [
+          "04_PUZZLES/dragonwar1/027/assets/experience/art/L01_scene.webp"
+        ],
+        "pngMatch": []
+      },
+      "matches": [
+        {
+          "asset": "L01_scene",
+          "layer": 1,
+          "sha": "50a73dfef60c03a797244008923386f10358d5506f361d284ac9cda2d246345c",
+          "paths": [
+            "04_PUZZLES/dragonwar1/027/assets/experience/art/L01_scene.webp"
+          ],
+          "pngMatch": []
+        },
+        {
+          "asset": "L03_door",
+          "layer": 3,
+          "sha": "51414cebe06b374de59d7f80005a7d2f788d3d7362597e726e76400661c9d738",
+          "paths": [
+            "04_PUZZLES/dragonwar1/027/assets/w02-r09/L03_door.webp"
+          ],
+          "pngMatch": []
+        },
+        {
+          "asset": "L04_open",
+          "layer": 4,
+          "sha": "859c977222b4eded6a467a8a2a8fb0903ff6498999bdd0e862231f0ee38c974f",
+          "paths": [
+            "04_PUZZLES/dragonwar1/027/assets/w02-r09/L04_open.webp"
+          ],
+          "pngMatch": []
+        },
+        {
+          "asset": "L05_key",
+          "layer": 5,
+          "sha": "87e597d129406e1a403843972c2075db16f481464c89b8a2bf2da5d072c790ee",
+          "paths": [
+            "04_PUZZLES/dragonwar1/027/assets/w02-r09/L05_key.webp"
+          ],
+          "pngMatch": []
+        },
+        {
+          "asset": "L03_front",
+          "layer": 3,
+          "sha": "64ccb3d6b3c3f3cf6b763b98356838af67f4d865090296517f36421720082277",
+          "paths": [
+            "04_PUZZLES/dragonwar1/027/assets/w02-r09/L03_front.webp"
+          ],
+          "pngMatch": []
+        },
+        {
+          "asset": "L04_back",
+          "layer": 4,
+          "sha": "6552e325b598c8e7185d4862d0d376b37c79bfa2e6ee38e662808ae95bdec8b0",
+          "paths": [
+            "04_PUZZLES/dragonwar1/027/assets/w02-r09/L04_back.webp"
+          ],
+          "pngMatch": []
+        },
+        {
+          "asset": "L04_side",
+          "layer": 4,
+          "sha": "f4c25fe01cd03ae99c15edc2ea7e08ded028ee54657bc812db4781cd2e721135",
+          "paths": [
+            "04_PUZZLES/dragonwar1/027/assets/w02-r09/L04_side.webp"
+          ],
+          "pngMatch": []
+        },
+        {
+          "asset": "L02_clue",
+          "layer": 2,
+          "sha": "377e081b10420b6146ed96e5c09a432a0a84fe9ba88731e349162c59cb6073c0",
+          "paths": [],
+          "pngMatch": []
+        },
+        {
+          "asset": "L06_flash",
+          "layer": 6,
+          "sha": "651710705f66add45723e0edb89a1d7431b365749aaa1b407c79f5910d010de0",
+          "paths": [
+            "04_PUZZLES/dragonwar1/027/assets/w02-r09/L06_flash.webp"
+          ],
+          "pngMatch": []
+        },
+        {
+          "asset": "L07_crown",
+          "layer": 7,
+          "sha": "ffddde2d924b307d3be8ea44a2a0844f9bf4226450b50fcf3f38e4c696f4310b",
+          "paths": [],
+          "pngMatch": []
+        }
+      ]
+    },
+    {
+      "id": "P20",
+      "num": "031",
+      "stageId": "pz_lights",
+      "count": 10,
+      "exactWebp": 1,
+      "exactAny": 1,
+      "scene": {
+        "asset": "L01_scene",
+        "layer": 1,
+        "sha": "a74462e60c2aeae89d3c790a7f5e028df5ff8a8bf83c9b58c9cb1a8dab739802",
+        "paths": [
+          "04_PUZZLES/dragonwar1/031/assets/experience/art/L01_scene.webp"
+        ],
+        "pngMatch": []
+      },
+      "matches": [
+        {
+          "asset": "L01_scene",
+          "layer": 1,
+          "sha": "a74462e60c2aeae89d3c790a7f5e028df5ff8a8bf83c9b58c9cb1a8dab739802",
+          "paths": [
+            "04_PUZZLES/dragonwar1/031/assets/experience/art/L01_scene.webp"
+          ],
+          "pngMatch": []
+        },
+        {
+          "asset": "L03_lit",
+          "layer": 3,
+          "sha": "3a0deef426624d80c070e37fd810ff49d66c49a1d03d5820e885496a3f97900b",
+          "paths": [],
+          "pngMatch": []
+        },
+        {
+          "asset": "L04_dark",
+          "layer": 4,
+          "sha": "ecfe31eeb689376859c2957152a290c03180e16018ac2e90318a90507d98dce2",
+          "paths": [],
+          "pngMatch": []
+        },
+        {
+          "asset": "L02_stone",
+          "layer": 2,
+          "sha": "83a3e10274e2d9d78e9072342a71548be76a0174f45c6fad000711a2c6c4359c",
+          "paths": [],
+          "pngMatch": []
+        },
+        {
+          "asset": "L02_rail",
+          "layer": 2,
+          "sha": "e91c022ae640ba67f757e929575e438b2b709d16d3deca8dce206a47d2f498c5",
+          "paths": [],
+          "pngMatch": []
+        },
+        {
+          "asset": "L06_flame",
+          "layer": 6,
+          "sha": "3c41335b6f949be143de7dff15f4a2d102121e0578d7057ac3e528e6125407e3",
+          "paths": [],
+          "pngMatch": []
+        },
+        {
+          "asset": "L05_smoke",
+          "layer": 5,
+          "sha": "86d46f724302873528d3a4b8ad77868aa864f130b2ad9a0deb9e6ab5d3f5b6e9",
+          "paths": [],
+          "pngMatch": []
+        },
+        {
+          "asset": "L04_selection",
+          "layer": 4,
+          "sha": "2070ee8e5123545bafddef3d8585e4fc425d984a7173ce6fc88846d8378d7302",
+          "paths": [],
+          "pngMatch": []
+        },
+        {
+          "asset": "L06_light",
+          "layer": 6,
+          "sha": "95b84fd3251e6bac7c5a7cda740e31c39d921572194b7c34e5edea8cfe055364",
+          "paths": [],
+          "pngMatch": []
+        },
+        {
+          "asset": "L07_moon",
+          "layer": 7,
+          "sha": "79324482ce54f8501ea0b6232e4f886dc8b6619956b74c96aa9d6a682cf7df45",
+          "paths": [],
+          "pngMatch": []
+        }
+      ]
+    },
+    {
+      "id": "P21",
+      "num": "062",
+      "stageId": "pz_untangle",
+      "count": 10,
+      "exactWebp": 1,
+      "exactAny": 1,
+      "scene": {
+        "asset": "L01_scene",
+        "layer": 1,
+        "sha": "acbfec33023b27724bb7dc108e63e57c1bdcb1e1675d00ffc147e1bc2732e3f2",
+        "paths": [
+          "04_PUZZLES/dragonwar1/062/assets/experience/art/L01_scene.webp"
+        ],
+        "pngMatch": []
+      },
+      "matches": [
+        {
+          "asset": "L01_scene",
+          "layer": 1,
+          "sha": "acbfec33023b27724bb7dc108e63e57c1bdcb1e1675d00ffc147e1bc2732e3f2",
+          "paths": [
+            "04_PUZZLES/dragonwar1/062/assets/experience/art/L01_scene.webp"
+          ],
+          "pngMatch": []
+        },
+        {
+          "asset": "L03_ring",
+          "layer": 3,
+          "sha": "32c054352c1cc7aaeb5f9869e05f8bb283ffd7c6954b97f60e12b152c4292280",
+          "paths": [],
+          "pngMatch": []
+        },
+        {
+          "asset": "L04_gold",
+          "layer": 4,
+          "sha": "5741a4cfe0f48a92e6a6b23a7448ee0aa50e76d4d0059f5561b64eb735423dd2",
+          "paths": [],
+          "pngMatch": []
+        },
+        {
+          "asset": "L02_knot",
+          "layer": 2,
+          "sha": "30b60b5165601a7e0f2ee23a01c2cbbee79737af23342d751f0d4510be759ad4",
+          "paths": [],
+          "pngMatch": []
+        },
+        {
+          "asset": "L05_clear",
+          "layer": 5,
+          "sha": "fbf1ec37cbdd5a56f85a4c26cd6113eb1361925d9062c3543cb3bb18ab9186ee",
+          "paths": [],
+          "pngMatch": []
+        },
+        {
+          "asset": "L04_crossed",
+          "layer": 4,
+          "sha": "9bdf49eafe2ed13cdde841fa1db684108f7edc1778b9bdac466c90588b643293",
+          "paths": [],
+          "pngMatch": []
+        },
+        {
+          "asset": "L02_stud",
+          "layer": 2,
+          "sha": "0e412e2c6c6f99f21df12186162de4b1e23c9a4720012fff3fe66f8ef92805eb",
+          "paths": [],
+          "pngMatch": []
+        },
+        {
+          "asset": "L05_tassel",
+          "layer": 5,
+          "sha": "a13fe1f7f4dcde77124dc7309d81e3d349b160918a1004f37376395b1431cfdc",
+          "paths": [],
+          "pngMatch": []
+        },
+        {
+          "asset": "L06_spark",
+          "layer": 6,
+          "sha": "d6df9508f7834d5b4140f87b3f8cbf877739fd4cc481e0c84235477ac1aa9b54",
+          "paths": [],
+          "pngMatch": []
+        },
+        {
+          "asset": "L07_reward",
+          "layer": 7,
+          "sha": "37b105062fd9504a4450db117101dea6002804ec07f00e452d9f00874a9a705d",
+          "paths": [],
+          "pngMatch": []
+        }
+      ]
+    }
+  ]
+}
