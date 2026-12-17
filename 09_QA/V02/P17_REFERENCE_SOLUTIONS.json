@@ -1,0 +1,1389 @@
+{
+  "scope": "actual model/engine executed in isolated V8 with imports resolved and JSON structuredClone substitute; no browser",
+  "ref": "cf6e80584e96607ca78cda45d72db81b2a41bd4d",
+  "sourceBlobs": {
+    "engine.js": "96a1ef9e1b33bb1df8e5fda5259d62238da3bdea",
+    "model.mjs": "74dbc2f135e978770eed1a3f6bfdea2859e865d7",
+    "master-stages.mjs": "40f5777dd798b8d6dfb10077d3d085da98a7dc5d",
+    "stages.mjs": "be9c78ddb1bef709a1f6224dc92a834322370987",
+    "kind.mjs": "97c85dfbda68be632acf3f62d0cfc41a025067f0"
+  },
+  "allSolved": true,
+  "stages": [
+    {
+      "stageId": "pz_tan:R02:01",
+      "nodes": 31,
+      "placements": [
+        {
+          "i": 1,
+          "t": 0,
+          "at": 0,
+          "cells": [
+            0,
+            1,
+            7
+          ]
+        },
+        {
+          "i": 7,
+          "t": 1,
+          "at": 27,
+          "cells": [
+            27,
+            34,
+            41
+          ]
+        },
+        {
+          "i": 3,
+          "t": 0,
+          "at": 17,
+          "cells": [
+            17,
+            24,
+            25,
+            32,
+            33
+          ]
+        },
+        {
+          "i": 2,
+          "t": 0,
+          "at": 14,
+          "cells": [
+            14,
+            21,
+            22,
+            23
+          ]
+        },
+        {
+          "i": 6,
+          "t": 3,
+          "at": 28,
+          "cells": [
+            28,
+            29,
+            36
+          ]
+        },
+        {
+          "i": 4,
+          "t": 4,
+          "at": 35,
+          "cells": [
+            37,
+            42,
+            43,
+            44
+          ]
+        },
+        {
+          "i": 5,
+          "t": 0,
+          "at": 3,
+          "cells": [
+            3,
+            4,
+            10,
+            11
+          ]
+        },
+        {
+          "i": 0,
+          "t": 4,
+          "at": 4,
+          "cells": [
+            5,
+            12,
+            13,
+            18,
+            19
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "type": "source",
+          "command": {
+            "type": "place",
+            "i": 1,
+            "at": 0
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "rotate",
+            "i": 7
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "place",
+            "i": 7,
+            "at": 27
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "place",
+            "i": 3,
+            "at": 17
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "place",
+            "i": 2,
+            "at": 14
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "rotate",
+            "i": 6
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "rotate",
+            "i": 6
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "rotate",
+            "i": 6
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "place",
+            "i": 6,
+            "at": 28
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "flip",
+            "i": 4
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "place",
+            "i": 4,
+            "at": 35
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "place",
+            "i": 5,
+            "at": 3
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "flip",
+            "i": 0
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "place",
+            "i": 0,
+            "at": 4
+          }
+        }
+      ]
+    },
+    {
+      "stageId": "pz_tan:R02:02",
+      "nodes": 69,
+      "placements": [
+        {
+          "i": 1,
+          "t": 2,
+          "at": 5,
+          "cells": [
+            6,
+            12,
+            13
+          ]
+        },
+        {
+          "i": 6,
+          "t": 1,
+          "at": 40,
+          "cells": [
+            40,
+            47,
+            48
+          ]
+        },
+        {
+          "i": 3,
+          "t": 2,
+          "at": 17,
+          "cells": [
+            17,
+            18,
+            25,
+            26,
+            33
+          ]
+        },
+        {
+          "i": 2,
+          "t": 4,
+          "at": 2,
+          "cells": [
+            4,
+            9,
+            10,
+            11
+          ]
+        },
+        {
+          "i": 5,
+          "t": 0,
+          "at": 7,
+          "cells": [
+            7,
+            8,
+            14,
+            15
+          ]
+        },
+        {
+          "i": 7,
+          "t": 1,
+          "at": 16,
+          "cells": [
+            16,
+            23,
+            30
+          ]
+        },
+        {
+          "i": 4,
+          "t": 7,
+          "at": 28,
+          "cells": [
+            28,
+            29,
+            36,
+            43
+          ]
+        },
+        {
+          "i": 0,
+          "t": 1,
+          "at": 30,
+          "cells": [
+            31,
+            37,
+            38,
+            39,
+            44
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "type": "source",
+          "command": {
+            "type": "rotate",
+            "i": 1
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "rotate",
+            "i": 1
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "place",
+            "i": 1,
+            "at": 5
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "rotate",
+            "i": 6
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "place",
+            "i": 6,
+            "at": 40
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "rotate",
+            "i": 3
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "rotate",
+            "i": 3
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "place",
+            "i": 3,
+            "at": 17
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "flip",
+            "i": 2
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "place",
+            "i": 2,
+            "at": 2
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "place",
+            "i": 5,
+            "at": 7
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "rotate",
+            "i": 7
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "place",
+            "i": 7,
+            "at": 16
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "flip",
+            "i": 4
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "rotate",
+            "i": 4
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "rotate",
+            "i": 4
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "rotate",
+            "i": 4
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "place",
+            "i": 4,
+            "at": 28
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "rotate",
+            "i": 0
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "place",
+            "i": 0,
+            "at": 30
+          }
+        }
+      ]
+    },
+    {
+      "stageId": "pz_tan:R02:03",
+      "nodes": 13,
+      "placements": [
+        {
+          "i": 2,
+          "t": 5,
+          "at": 0,
+          "cells": [
+            0,
+            7,
+            14,
+            15
+          ]
+        },
+        {
+          "i": 0,
+          "t": 7,
+          "at": 1,
+          "cells": [
+            2,
+            8,
+            9,
+            10,
+            17
+          ]
+        },
+        {
+          "i": 1,
+          "t": 0,
+          "at": 40,
+          "cells": [
+            40,
+            41,
+            47
+          ]
+        },
+        {
+          "i": 3,
+          "t": 2,
+          "at": 3,
+          "cells": [
+            3,
+            4,
+            11,
+            12,
+            19
+          ]
+        },
+        {
+          "i": 6,
+          "t": 3,
+          "at": 5,
+          "cells": [
+            5,
+            6,
+            13
+          ]
+        },
+        {
+          "i": 4,
+          "t": 4,
+          "at": 16,
+          "cells": [
+            18,
+            23,
+            24,
+            25
+          ]
+        },
+        {
+          "i": 7,
+          "t": 0,
+          "at": 44,
+          "cells": [
+            44,
+            45,
+            46
+          ]
+        },
+        {
+          "i": 5,
+          "t": 0,
+          "at": 31,
+          "cells": [
+            31,
+            32,
+            38,
+            39
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "type": "source",
+          "command": {
+            "type": "flip",
+            "i": 2
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "rotate",
+            "i": 2
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "place",
+            "i": 2,
+            "at": 0
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "flip",
+            "i": 0
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "rotate",
+            "i": 0
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "rotate",
+            "i": 0
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "rotate",
+            "i": 0
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "place",
+            "i": 0,
+            "at": 1
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "place",
+            "i": 1,
+            "at": 40
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "rotate",
+            "i": 3
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "rotate",
+            "i": 3
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "place",
+            "i": 3,
+            "at": 3
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "rotate",
+            "i": 6
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "rotate",
+            "i": 6
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "rotate",
+            "i": 6
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "place",
+            "i": 6,
+            "at": 5
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "flip",
+            "i": 4
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "place",
+            "i": 4,
+            "at": 16
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "place",
+            "i": 7,
+            "at": 44
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "place",
+            "i": 5,
+            "at": 31
+          }
+        }
+      ]
+    },
+    {
+      "stageId": "pz_tan:R02:04",
+      "nodes": 54,
+      "placements": [
+        {
+          "i": 7,
+          "t": 0,
+          "at": 11,
+          "cells": [
+            11,
+            12,
+            13
+          ]
+        },
+        {
+          "i": 1,
+          "t": 0,
+          "at": 14,
+          "cells": [
+            14,
+            15,
+            21
+          ]
+        },
+        {
+          "i": 2,
+          "t": 0,
+          "at": 0,
+          "cells": [
+            0,
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "i": 0,
+          "t": 4,
+          "at": 28,
+          "cells": [
+            29,
+            36,
+            37,
+            42,
+            43
+          ]
+        },
+        {
+          "i": 4,
+          "t": 4,
+          "at": 39,
+          "cells": [
+            41,
+            46,
+            47,
+            48
+          ]
+        },
+        {
+          "i": 3,
+          "t": 0,
+          "at": 10,
+          "cells": [
+            10,
+            17,
+            18,
+            25,
+            26
+          ]
+        },
+        {
+          "i": 6,
+          "t": 3,
+          "at": 32,
+          "cells": [
+            32,
+            33,
+            40
+          ]
+        },
+        {
+          "i": 5,
+          "t": 0,
+          "at": 23,
+          "cells": [
+            23,
+            24,
+            30,
+            31
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "type": "source",
+          "command": {
+            "type": "place",
+            "i": 7,
+            "at": 11
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "place",
+            "i": 1,
+            "at": 14
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "place",
+            "i": 2,
+            "at": 0
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "flip",
+            "i": 0
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "place",
+            "i": 0,
+            "at": 28
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "flip",
+            "i": 4
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "place",
+            "i": 4,
+            "at": 39
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "place",
+            "i": 3,
+            "at": 10
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "rotate",
+            "i": 6
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "rotate",
+            "i": 6
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "rotate",
+            "i": 6
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "place",
+            "i": 6,
+            "at": 32
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "place",
+            "i": 5,
+            "at": 23
+          }
+        }
+      ]
+    },
+    {
+      "stageId": "pz_tan:SO3:07",
+      "nodes": 722,
+      "placements": [
+        {
+          "i": 7,
+          "t": 0,
+          "at": 4,
+          "cells": [
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "i": 3,
+          "t": 1,
+          "at": 11,
+          "cells": [
+            12,
+            13,
+            18,
+            19,
+            25
+          ]
+        },
+        {
+          "i": 2,
+          "t": 0,
+          "at": 1,
+          "cells": [
+            1,
+            8,
+            9,
+            10
+          ]
+        },
+        {
+          "i": 1,
+          "t": 2,
+          "at": 14,
+          "cells": [
+            15,
+            21,
+            22
+          ]
+        },
+        {
+          "i": 4,
+          "t": 3,
+          "at": 30,
+          "cells": [
+            31,
+            38,
+            44,
+            45
+          ]
+        },
+        {
+          "i": 6,
+          "t": 2,
+          "at": 39,
+          "cells": [
+            39,
+            40,
+            46
+          ]
+        },
+        {
+          "i": 5,
+          "t": 0,
+          "at": 16,
+          "cells": [
+            16,
+            17,
+            23,
+            24
+          ]
+        },
+        {
+          "i": 0,
+          "t": 7,
+          "at": 25,
+          "cells": [
+            26,
+            32,
+            33,
+            34,
+            41
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "type": "source",
+          "command": {
+            "type": "place",
+            "i": 7,
+            "at": 4
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "rotate",
+            "i": 3
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "place",
+            "i": 3,
+            "at": 11
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "place",
+            "i": 2,
+            "at": 1
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "rotate",
+            "i": 1
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "rotate",
+            "i": 1
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "place",
+            "i": 1,
+            "at": 14
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "rotate",
+            "i": 4
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "rotate",
+            "i": 4
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "rotate",
+            "i": 4
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "place",
+            "i": 4,
+            "at": 30
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "rotate",
+            "i": 6
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "rotate",
+            "i": 6
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "place",
+            "i": 6,
+            "at": 39
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "place",
+            "i": 5,
+            "at": 16
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "flip",
+            "i": 0
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "rotate",
+            "i": 0
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "rotate",
+            "i": 0
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "rotate",
+            "i": 0
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "place",
+            "i": 0,
+            "at": 25
+          }
+        }
+      ]
+    },
+    {
+      "stageId": "pz_tan:SO3:20",
+      "nodes": 151,
+      "placements": [
+        {
+          "i": 1,
+          "t": 0,
+          "at": 1,
+          "cells": [
+            1,
+            2,
+            8
+          ]
+        },
+        {
+          "i": 3,
+          "t": 3,
+          "at": 3,
+          "cells": [
+            5,
+            11,
+            12,
+            17,
+            18
+          ]
+        },
+        {
+          "i": 2,
+          "t": 7,
+          "at": 19,
+          "cells": [
+            19,
+            20,
+            27,
+            34
+          ]
+        },
+        {
+          "i": 7,
+          "t": 1,
+          "at": 33,
+          "cells": [
+            33,
+            40,
+            47
+          ]
+        },
+        {
+          "i": 0,
+          "t": 5,
+          "at": 21,
+          "cells": [
+            21,
+            28,
+            29,
+            30,
+            36
+          ]
+        },
+        {
+          "i": 6,
+          "t": 3,
+          "at": 14,
+          "cells": [
+            14,
+            15,
+            22
+          ]
+        },
+        {
+          "i": 4,
+          "t": 0,
+          "at": 16,
+          "cells": [
+            16,
+            23,
+            24,
+            25
+          ]
+        },
+        {
+          "i": 5,
+          "t": 0,
+          "at": 31,
+          "cells": [
+            31,
+            32,
+            38,
+            39
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "type": "source",
+          "command": {
+            "type": "place",
+            "i": 1,
+            "at": 1
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "rotate",
+            "i": 3
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "rotate",
+            "i": 3
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "rotate",
+            "i": 3
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "place",
+            "i": 3,
+            "at": 3
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "flip",
+            "i": 2
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "rotate",
+            "i": 2
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "rotate",
+            "i": 2
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "rotate",
+            "i": 2
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "place",
+            "i": 2,
+            "at": 19
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "rotate",
+            "i": 7
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "place",
+            "i": 7,
+            "at": 33
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "flip",
+            "i": 0
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "rotate",
+            "i": 0
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "place",
+            "i": 0,
+            "at": 21
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "rotate",
+            "i": 6
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "rotate",
+            "i": 6
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "rotate",
+            "i": 6
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "place",
+            "i": 6,
+            "at": 14
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "place",
+            "i": 4,
+            "at": 16
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "type": "place",
+            "i": 5,
+            "at": 31
+          }
+        }
+      ]
+    }
+  ],
+  "totalActions": 108
+}
