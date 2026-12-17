@@ -1,0 +1,75 @@
+{
+  "scope": "Non-activated candidate tested against actual central engine and historical action-log model; no DOM or native SaveStore. Grass is W01 R03 candidate functionality, not a new game rule. Atomic brush and keyboard/gesture cancellation must be wired and tested before activation.",
+  "baseline": "aaa4e8e2c589ac5663e6f1ce19c5fd2613efb3bf",
+  "sourceBlobs": {
+    "04_PUZZLES/dragonwar1/060/definition.mjs": "edff9ba9a9390396995175aad720f47fb15ba350",
+    "04_PUZZLES/dragonwar1/060/engine.js": "473b842f23f935937ff75027bd420374c4763202",
+    "04_PUZZLES/dragonwar1/action-log-model.mjs": "30445c907ab3529fec2fe40be85e3712a07637b1",
+    "09_QA/V02/P18_P19_P20_REFERENCE_SOLUTIONS.json": "67f62d7d707f905de80ed5d22c61c1bfbed264a2"
+  },
+  "legacyPrefixes": 14,
+  "tests": [
+    "three-cell brush atomic",
+    "brush undo",
+    "erase brush",
+    "tent clears annotation",
+    "undo restores mark",
+    "seven malformed/protected/no-op brush requests rejected",
+    "13 tents win, annotation frozen after victory",
+    "undo victory and re-win"
+  ],
+  "winActions": [
+    {
+      "type": "toggle",
+      "cell": 0
+    },
+    {
+      "type": "toggle",
+      "cell": 11
+    },
+    {
+      "type": "toggle",
+      "cell": 14
+    },
+    {
+      "type": "toggle",
+      "cell": 17
+    },
+    {
+      "type": "toggle",
+      "cell": 28
+    },
+    {
+      "type": "toggle",
+      "cell": 30
+    },
+    {
+      "type": "toggle",
+      "cell": 32
+    },
+    {
+      "type": "toggle",
+      "cell": 34
+    },
+    {
+      "type": "toggle",
+      "cell": 44
+    },
+    {
+      "type": "toggle",
+      "cell": 48
+    },
+    {
+      "type": "toggle",
+      "cell": 55
+    },
+    {
+      "type": "toggle",
+      "cell": 59
+    },
+    {
+      "type": "toggle",
+      "cell": 61
+    }
+  ]
+}
