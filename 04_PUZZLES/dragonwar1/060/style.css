@@ -16,3 +16,15 @@
  grid-template-columns:var(--axis) repeat(8,1fr)!important;
  grid-template-rows:var(--axis) repeat(8,1fr)!important;
 }
+
+/* V02 R12 — W01 R03 forest and grass crop. Original gameplay geometry retained. */
+main#app{background:#e6e4c9 url(assets/w01-r03/forest-background.webp) center top/contain no-repeat}
+main#app header>div,main#app #extra,main#app #status:not(:empty){background:#fff4d9db;border-radius:6px}
+main#app #status:empty{background:transparent;border:0}
+#app #board.tent-grid{background:url(assets/w01-r03/camp-ground.webp) center/100% 100% no-repeat}
+#app #board[data-tool=grass]{touch-action:none}
+#app #board .cell{touch-action:none}
+#app #board .cell.grass{background:url(assets/w01-r03/grass-tile.webp) center/100% 100% no-repeat}
+#app #board .brush-preview{outline:2px dashed #315d36;outline-offset:-3px}
+#grass[aria-pressed=true]{background:#285b3a;color:#fff}
+@media(prefers-reduced-transparency:reduce),(forced-colors:active){main#app{background:#f5f1e7}#app #board .cell.grass{background:#9dbb84;outline:2px solid #315d36;outline-offset:-3px}}

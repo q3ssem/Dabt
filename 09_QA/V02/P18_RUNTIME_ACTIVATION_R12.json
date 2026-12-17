@@ -1,0 +1,111 @@
+{
+  "status": "ACTIVATED_IN_ISOLATED_AUDIT_BRANCH",
+  "baseline": "a161c3d7e72a7e051359ee78ba846ecfd7aa43f5",
+  "sourceArchive": "1NuYWcSM3Mkcq3ign8XqhCrYmxdF9xcE2",
+  "engineUnchanged": {
+    "path": "04_PUZZLES/dragonwar1/060/engine.js",
+    "sha256": "581113a91bbfec96f81161dfa96926f3d35687bd695a1d7ad5a155de4a89d73b",
+    "bytes": 1741
+  },
+  "legacyPrefixes": 14,
+  "modelTests": [
+    "atomic brush",
+    "erase",
+    "undo",
+    "tent clears annotation",
+    "undo restores annotation",
+    "seven invalid inputs rejected",
+    "13-tent win",
+    "undo victory/re-win"
+  ],
+  "assets": [
+    {
+      "path": "04_PUZZLES/dragonwar1/060/assets/w01-r03/camp-ground.webp",
+      "bytes": 24084,
+      "sha256": "1685a6794d13ddd8ec6e88bb14082ba3bf75e25a51dde1edc974cb92d7d29a00",
+      "blob": "95efffe7ab7efcd1774c0c7ce61906e9191f109d"
+    },
+    {
+      "path": "04_PUZZLES/dragonwar1/060/assets/w01-r03/forest-background.webp",
+      "bytes": 235102,
+      "sha256": "d39d685808979cf7d1e4e9247fd098689beeff62c38edc64e07eb06049271292",
+      "blob": "32e9dee2eda9cdb4bd28597096a4f5593ef9840b"
+    },
+    {
+      "path": "04_PUZZLES/dragonwar1/060/assets/w01-r03/grass-tile.webp",
+      "bytes": 4440,
+      "sha256": "9349476dc191733aea1d712ea092442e3a490ba2f8a1d002b9d2fa8080cb0a0b",
+      "blob": "ce20a8053ce7841d397255182e009f04cdf607c0"
+    },
+    {
+      "path": "04_PUZZLES/dragonwar1/060/assets/w01-r03/tent.webp",
+      "bytes": 6408,
+      "sha256": "23f2c23f81cd4f14e1c909690256833e3b2fe53e0b328b1a3e86df413659af78",
+      "blob": "19831238d3bbd1248c3139f26e4c542a5ddf5096"
+    },
+    {
+      "path": "04_PUZZLES/dragonwar1/060/assets/w01-r03/tree.webp",
+      "bytes": 9994,
+      "sha256": "f69d430a44e3276389da26278514f7b08d523350396dccb2d0cd86f2eb49a943",
+      "blob": "398f0208e362b9f58bedf6adaa5bc771b4d4339d"
+    }
+  ],
+  "changed": [
+    {
+      "before": {
+        "path": "04_PUZZLES/dragonwar1/060/driver.mjs",
+        "bytes": 413,
+        "sha256": "0ebec2a1a8bf3f188433a13aecaae6cd20b15ab56554fd0d6a3fceeb78decbd5"
+      },
+      "after": {
+        "path": "04_PUZZLES/dragonwar1/060/driver.mjs",
+        "bytes": 2362,
+        "sha256": "0c3d32d3ce167dbd4e146cdadfc5624c4b854ca41fb6fb202dd9981aae40d743"
+      }
+    },
+    {
+      "before": {
+        "path": "04_PUZZLES/dragonwar1/060/view.mjs",
+        "bytes": 4949,
+        "sha256": "ed09bcb8af26a8ee11b5e74d082b45dd52db7673f4a106162f974a46787977d3"
+      },
+      "after": {
+        "path": "04_PUZZLES/dragonwar1/060/view.mjs",
+        "bytes": 7624,
+        "sha256": "898d86ab498191977a2e959955e55ecacd2b4e29ed1df3681bc93e94441a0f08"
+      }
+    },
+    {
+      "before": {
+        "path": "04_PUZZLES/dragonwar1/060/style.css",
+        "bytes": 4100,
+        "sha256": "8281adf63f00838a264726da9be3f83c9e7dfaafdc4a2a81daaf916c60ae7c4d"
+      },
+      "after": {
+        "path": "04_PUZZLES/dragonwar1/060/style.css",
+        "bytes": 5049,
+        "sha256": "2a388d804ebd8a9edc40a9dc94ab029b1638b4e28d095b99e5858e9b35a06ff1"
+      }
+    },
+    {
+      "before": {
+        "path": "04_PUZZLES/dragonwar1/060/template.html",
+        "bytes": 414,
+        "sha256": "2d7b8f3e68355441324c1e13fda0055f9879938511e6cf8044f89b52baac8385"
+      },
+      "after": {
+        "path": "04_PUZZLES/dragonwar1/060/template.html",
+        "bytes": 553,
+        "sha256": "97152c6dea6c69be3e3571fbee57b37a5c0865a35bd6377ed2f594b71340bd72"
+      }
+    }
+  ],
+  "oldId": "bae7b9d3abd1c2d020f72a84144fa9ada8caf755aef9cd469ed3219b3c514d9e",
+  "newId": "d12021a31aab0ecaf3a1a2280605723a188b3b268a3d33acd4e4d7447cb63f30",
+  "limitations": [
+    "R03 grass/forest integrated candidate, not new owner art approval",
+    "Model executed with JSON clone shim; central DOM touch, actual cancel/scroll, WebKit, native SaveStore, full rebuild, performance and Gemini not tested",
+    "Old runtime cannot restore new grass logs, isolate QA saves",
+    "Original art remains in tree, new assets separately namespaced"
+  ]
+}
