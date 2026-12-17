@@ -1,10 +1,22 @@
 // V02 / P21 independent engine QA. Run from repository root: node 09_QA/V02/p21-engine-audit.mjs
 // Pinned source: 202bae0359d049df07296a2d258d2235ce83995c
 import assert from 'node:assert/strict';
-import {createEngine} from '../../04_PUZZLES/dragonwar1/062/engine.js';
-import {createModel} from '../../04_PUZZLES/dragonwar1/062/model.mjs';
-import masters from '../../04_PUZZLES/dragonwar1/062/master-stages.mjs';
-import classics from '../../04_PUZZLES/dragonwar1/062/stages.mjs';
+import {mkdtemp, copyFile, writeFile, rm} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {pathToFileURL} from 'node:url';
+// Local ESM scope only: production modules and package metadata stay byte-identical.
+const work=await mkdtemp(join(tmpdir(),'mindlab-v02-p21-'));
+try {
+ await writeFile(join(work,'package.json'),'{"type":"module"}\n');
+ const source=new URL('../../04_PUZZLES/dragonwar1/062/',import.meta.url);
+ for(const file of ['engine.js','model.mjs','master-stages.mjs','stages.mjs','kind.mjs'])
+  await copyFile(new URL(file,source),join(work,file));
+ const load=file=>import(pathToFileURL(join(work,file)).href);
+ const {createEngine}=await load('engine.js');
+ const {createModel}=await load('model.mjs');
+ const {default:masters}=await load('master-stages.mjs');
+ const {default:classics}=await load('stages.mjs');
 const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
 const same=(a,b)=>assert.deepEqual(a,b);
 const basic=[], victory=[];
@@ -56,3 +68,5 @@ for(const s of masters){
 }
 assert(model.isSolved());assert.equal(model.snapshot().completed.length,masters.length);
 console.log(JSON.stringify({basic,classicSchema2:classics.length,victory,totalMoves:victory.reduce((a,b)=>a+b.moves,0),allSolved:model.isSolved()},null,2));
+
+} finally { await rm(work,{recursive:true,force:true}); }
