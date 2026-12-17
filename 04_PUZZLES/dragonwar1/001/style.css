@@ -23,3 +23,11 @@ main>.tools,main>.actions,main>footer,main>.target-tools{height:48px;min-height:
 main>.tools button,main>.actions button,main>footer button,main>.target-tools button{min-height:48px;min-width:48px;flex:1;padding:4px 7px;font-size:14px;white-space:nowrap;border:1px solid #bcae8b;background:#faf7ee;border-radius:9px;text-decoration:none}
 main>.tools .progress,main>.actions .meta{font-size:13px;flex:0 0 auto;min-width:38px;margin:0}.board{flex-shrink:0}.compact-header>header{height:82px;min-height:82px;display:grid;grid-template-columns:1fr;gap:3px}.compact-header h1{font-size:24px!important}.compact-header .toolbar{justify-content:flex-start}.compact-header .toolbar button{min-width:64px;min-height:44px}.play-content .lead{min-height:60px}.play-content .hero-img{height:64px;width:48px}.play-content .save-note{font-size:12px}.play-content .utility{min-height:44px;flex-shrink:0}
 .legend{font-size:13px;gap:6px}.island{overflow:visible}.island .route{inset:5%;z-index:1}.coastal-landmark{position:absolute;right:0;top:-3px;width:34px;height:54px;object-fit:contain;pointer-events:none;z-index:2}.cell{min-width:44px;min-height:44px}.clues ol{font-size:14px}.play-content section.clues{font-size:14px}.clues h2{font-size:16px}
+
+/* V03 GEMINI DEF-007/008 — reserve action bar before host bottom safe area. */
+main{height:852px;max-height:852px;padding:48px 14px 14px;gap:5px}
+main>header{height:60px;min-height:60px}.play-content{gap:5px;padding-block:1px 3px}
+section.clues{padding-block:4px}.clues ol{gap:2px;margin:3px 0}
+.island{width:min(100%,max(328px,calc(var(--runtime-touch,44px)*6.667)));margin-inline:auto}
+main>.status,main>#status{min-height:44px;max-height:58px}
+.lengths bdi{display:inline-block;direction:ltr;unicode-bidi:isolate}

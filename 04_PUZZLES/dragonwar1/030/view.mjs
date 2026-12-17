@@ -33,6 +33,12 @@ section.shell{background:transparent!important}
 .lake .grid{inset:3%!important}
 .cell{border:0!important;background:var(--ice-tile) center/92% 92% no-repeat}
 .stats,.feedback,.note{background:#f7fbf8b8!important}
+/* V03 GEMINI DEF-004/005 — scoped to ice view; retain controls and board. */
+section.shell .head{background:#f7fbf8e8!important;box-shadow:none!important;color:#173c4b;text-shadow:none;padding:8px 10px}
+.head .eyebrow{color:#315965;text-shadow:none}.head h1,.head p{color:#173c4b;text-shadow:none}
+section.shell .actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:4px;background:#f7fbf8e8;border-radius:12px;align-items:stretch}
+section.shell .actions button{min-width:44px;min-height:52px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2px;padding:3px 2px;line-height:1.2;font-size:12px;text-align:center;white-space:normal;text-shadow:none;color:#244e59}
+section.shell .actions button[data-g5-ctrl]::before{inline-size:19px;block-size:19px;margin:0}
 `;
 export function createView({target,send,get,asset}){
  const doc=target.ownerDocument,win=doc.defaultView,shadow=target.attachShadow({mode:'open'}),abort=new AbortController();let dead=false,stageId=null,grid,piece,trail,puff,ring,lake,activeAnimations=[],busy=false,origin=null,pointerId=null,generation=0;

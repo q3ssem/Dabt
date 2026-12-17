@@ -250,3 +250,9 @@ html[data-motion=reduce] .g5-brief[open]>p{animation:none}
 .cr-victory[open] :is(h2,p){text-wrap:balance;line-height:1.55}
 @media (max-width:370px){.cr-shell .cr-nav-label{font-size:12px}.cr-shell .cr-stage-gate .cr-stage-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(prefers-reduced-motion:no-preference){html:not([data-motion=reduce]) .cr-shell :is(.g5-world,.cr-row-action,.cr-stage-tile:enabled){transition:transform 190ms var(--g5-ease),color 190ms var(--g5-ease)}html:not([data-motion=reduce]) .cr-shell :is(.g5-world,.cr-row-action,.cr-stage-tile:enabled):active{transform:scale(.965)}}
+
+/* V03 GEMINI DEF-001/002 — P22 only. Keep compass artwork clear. */
+#screen .cr-stage-gate:has(.cr-stage-tile[data-stage-id^="pz_stroke:"]){padding-inline:clamp(32px,12vw,52px);box-sizing:border-box}
+#screen .cr-stage-gate:has(.cr-stage-tile[data-stage-id^="pz_stroke:"]) :is(h1,.cr-stage-name,.cr-stage-meta){text-align:center;max-width:100%;overflow-wrap:break-word}
+#screen .cr-stage-gate .cr-stage-tile[data-stage-id^="pz_stroke:"]{color:transparent!important;text-shadow:none!important}
+#screen .cr-stage-gate .cr-stage-tile[data-stage-id^="pz_stroke:"]::before{content:attr(data-num);position:absolute;inset-block-end:-18px;inset-inline:0;text-align:center;font-size:calc(12px * var(--ml-text-scale,1));font-weight:700;color:var(--g5-ink-2);text-shadow:none;pointer-events:none}

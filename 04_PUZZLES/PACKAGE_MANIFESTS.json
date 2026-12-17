@@ -19,8 +19,8 @@
         },
         {
           "path": "04_PUZZLES/dragonwar1/001/view.mjs",
-          "sha256": "3897b684815b34b46d5b0ceac825636b6bc903642e04ebec6dfcc6a833c9beb7",
-          "bytes": 6134
+          "sha256": "a421d2f9adb0d738eb2f856c7cd796aab92672da5a4fbfc4e6838d1a69947064",
+          "bytes": 6264
         },
         {
           "path": "02_CORE/tone.js",
@@ -151,8 +151,8 @@
         },
         {
           "path": "04_PUZZLES/dragonwar1/001/style.css",
-          "sha256": "e7f8f739c825261d23371b5ba41fd62d80f4abbe023b2a0b67c9fc809257ad23",
-          "bytes": 6992
+          "sha256": "a472558506225b4e4982506df5ebd6f6c79cceb2a3ea6c0066ca735ec0e56dc2",
+          "bytes": 7513
         },
         {
           "path": "04_PUZZLES/dragonwar1/001/template.html",
@@ -4379,8 +4379,8 @@
         },
         {
           "path": "04_PUZZLES/dragonwar1/026/driver.mjs",
-          "sha256": "5be413d85f1bc4823a83ff2bf95232dd40ef6d19585c8e3c18a716e49a3e2789",
-          "bytes": 5949
+          "sha256": "8f46dc91c1eb7800513edcf58e190dd599ef92e0f32dab0f09d751bd52446cf2",
+          "bytes": 6012
         }
       ],
       "assets": [
@@ -5137,8 +5137,8 @@
         },
         {
           "path": "04_PUZZLES/dragonwar1/030/view.mjs",
-          "sha256": "a0bdb8855dbd6e14e3a30edbd515cab0379209f096c677cbe942a4522be05c23",
-          "bytes": 14495
+          "sha256": "23436685179725f093ab1f28e2755d768c09e909c1b861f356b5a3e8da098553",
+          "bytes": 15316
         },
         {
           "path": "04_PUZZLES/dragonwar1/030/driver.mjs",
@@ -10879,8 +10879,8 @@
         },
         {
           "path": "04_PUZZLES/dragonwar1/056/style.css",
-          "sha256": "872ceb1f7caeab604f344a26afc559e14292189d25f8c11f096162166ff119e8",
-          "bytes": 9863
+          "sha256": "7f3a33149475e3b4c3cbb9a9dd408ba5efbdfa5133d5baab1ee32d3e64a9b7e1",
+          "bytes": 10136
         },
         {
           "path": "04_PUZZLES/dragonwar1/056/template.html",
@@ -12733,8 +12733,8 @@
         },
         {
           "path": "04_PUZZLES/dragonwar1/069/authored-view.js",
-          "sha256": "874c9c443b1c1930d7316d0faf3161d9e9302930045c5e310469e28cf7b056d2",
-          "bytes": 6628
+          "sha256": "f67f2a4d24c35b7263e5904cb2f4743700742ebd78fcfc3d1ee108b8bc75549d",
+          "bytes": 6705
         },
         {
           "path": "04_PUZZLES/dragonwar1/069/engine.js",
@@ -12748,8 +12748,8 @@
         },
         {
           "path": "04_PUZZLES/dragonwar1/069/driver.mjs",
-          "sha256": "2e39d8203dc884cd89f1293a3de13d52a63391031857fd47a888a4dc191f5677",
-          "bytes": 1653
+          "sha256": "aa9e5a1f945ba0e4f68765196f22adac64a68b2132dea83dc9c407171ea2562f",
+          "bytes": 1689
         }
       ],
       "assets": [
@@ -12865,8 +12865,8 @@
         },
         {
           "path": "04_PUZZLES/dragonwar1/069/style.css",
-          "sha256": "8a937303afa64b336c9e40de6a93246bd64b6c42be84e16c00a87d03810f87cf",
-          "bytes": 5861
+          "sha256": "5bf640c2fee7080b81127da4d2bfcded4148c2ba3996ac298fdcc48f029ac144",
+          "bytes": 6410
         },
         {
           "path": "04_PUZZLES/dragonwar1/069/template.html",

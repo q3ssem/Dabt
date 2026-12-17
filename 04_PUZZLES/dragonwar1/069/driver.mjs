@@ -29,9 +29,9 @@ function createView({window,document,scope,send}, {render,level}) {
     setState(raw,action,error) {
       const state=model.snapshot(raw);
       const hint=action.type==='hint';
-      const message=error||(hint?model.hint(raw):'');
+      const message=action.type==='restore'?'':error||(hint?model.hint(raw):'');
       render(root,level,state,message,{muted:true});
-      root.dataset.phase=state.won?'success':error||state.error?'error':hint?'hint':'interact';
+      root.dataset.phase=state.won?'success':message&&!hint||state.error?'error':hint?'hint':'interact';
     },
     dispose(){for(const animation of root.getAnimations({subtree:true}))animation.cancel();root.replaceChildren();}
   };
