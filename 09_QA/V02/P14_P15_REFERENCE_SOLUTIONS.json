@@ -1,0 +1,1684 @@
+{
+  "ref": "90d895b382dcf4e972ad6bcd0c4e613de0d41369",
+  "scope": "Actual engine and P14 session source executed in isolated JS. No browser, touch geometry, native SaveStore or performance claims. Classic P14 individually restored from schema2 with stage active.",
+  "sourceBlobs": {
+    "003/stages.mjs": "1d0fa5c3b706ae6dce2cc4e6d3da683344cef732",
+    "003/master-stages.mjs": "3b93ff7be59700ecd7044f69c0eacd96196085e7",
+    "003/engine.mjs": "43f219b5a82b8c6b65ae742d36c0629c3ecb8f4e",
+    "003/session.mjs": "94bac54bd963cf0f289d2d9d76cc4fc9f16c7560",
+    "057/definition.mjs": "6408a8c16c91e7183d07a97db9df9588d128da43",
+    "057/engine.js": "afc9ffad3a40e6dd35305054cebb80728c7758c5"
+  },
+  "P14": {
+    "rows": [
+      {
+        "bank": "master",
+        "id": "pz_laser-01",
+        "layoutId": "LASER-MASTER-01",
+        "checked": 16,
+        "solutions": 1,
+        "actions": [
+          {
+            "type": "rotate",
+            "i": 0
+          },
+          {
+            "type": "rotate",
+            "i": 2
+          },
+          {
+            "type": "rotate",
+            "i": 3
+          }
+        ],
+        "restored": true
+      },
+      {
+        "bank": "master",
+        "id": "pz_laser-04",
+        "layoutId": "LASER-MASTER-02",
+        "checked": 16,
+        "solutions": 1,
+        "actions": [
+          {
+            "type": "rotate",
+            "i": 1
+          },
+          {
+            "type": "rotate",
+            "i": 2
+          },
+          {
+            "type": "rotate",
+            "i": 3
+          }
+        ],
+        "restored": true
+      },
+      {
+        "bank": "master",
+        "id": "pz_laser-05",
+        "layoutId": "LASER-MASTER-03",
+        "checked": 32,
+        "solutions": 1,
+        "actions": [
+          {
+            "type": "rotate",
+            "i": 1
+          },
+          {
+            "type": "rotate",
+            "i": 2
+          },
+          {
+            "type": "rotate",
+            "i": 3
+          },
+          {
+            "type": "rotate",
+            "i": 4
+          }
+        ],
+        "restored": true
+      },
+      {
+        "bank": "master",
+        "id": "pz_laser-06",
+        "layoutId": "LASER-MASTER-04",
+        "checked": 32,
+        "solutions": 1,
+        "actions": [
+          {
+            "type": "rotate",
+            "i": 0
+          },
+          {
+            "type": "rotate",
+            "i": 2
+          },
+          {
+            "type": "rotate",
+            "i": 3
+          },
+          {
+            "type": "rotate",
+            "i": 4
+          }
+        ],
+        "restored": true
+      },
+      {
+        "bank": "master",
+        "id": "pz_laser-02",
+        "layoutId": "LASER-MASTER-05",
+        "checked": 32,
+        "solutions": 1,
+        "actions": [
+          {
+            "type": "rotate",
+            "i": 1
+          },
+          {
+            "type": "rotate",
+            "i": 2
+          },
+          {
+            "type": "rotate",
+            "i": 3
+          },
+          {
+            "type": "rotate",
+            "i": 4
+          }
+        ],
+        "restored": true
+      },
+      {
+        "bank": "master",
+        "id": "pz_laser-03",
+        "layoutId": "LASER-MASTER-06",
+        "checked": 32,
+        "solutions": 1,
+        "actions": [
+          {
+            "type": "rotate",
+            "i": 1
+          },
+          {
+            "type": "rotate",
+            "i": 2
+          },
+          {
+            "type": "rotate",
+            "i": 3
+          },
+          {
+            "type": "rotate",
+            "i": 4
+          }
+        ],
+        "restored": true
+      },
+      {
+        "bank": "master",
+        "id": "pz_laser-07",
+        "layoutId": "LASER-MASTER-07",
+        "checked": 32,
+        "solutions": 1,
+        "actions": [
+          {
+            "type": "rotate",
+            "i": 0
+          },
+          {
+            "type": "rotate",
+            "i": 1
+          },
+          {
+            "type": "rotate",
+            "i": 2
+          },
+          {
+            "type": "rotate",
+            "i": 3
+          }
+        ],
+        "restored": true
+      },
+      {
+        "bank": "master",
+        "id": "pz_laser-08",
+        "layoutId": "LASER-MASTER-08",
+        "checked": 64,
+        "solutions": 1,
+        "actions": [
+          {
+            "type": "rotate",
+            "i": 1
+          },
+          {
+            "type": "rotate",
+            "i": 2
+          },
+          {
+            "type": "rotate",
+            "i": 3
+          },
+          {
+            "type": "rotate",
+            "i": 4
+          },
+          {
+            "type": "rotate",
+            "i": 5
+          }
+        ],
+        "restored": true
+      },
+      {
+        "bank": "master",
+        "id": "pz_laser-09",
+        "layoutId": "LASER-MASTER-09",
+        "checked": 64,
+        "solutions": 1,
+        "actions": [
+          {
+            "type": "rotate",
+            "i": 0
+          },
+          {
+            "type": "rotate",
+            "i": 1
+          },
+          {
+            "type": "rotate",
+            "i": 3
+          },
+          {
+            "type": "rotate",
+            "i": 4
+          },
+          {
+            "type": "rotate",
+            "i": 5
+          }
+        ],
+        "restored": true
+      },
+      {
+        "bank": "master",
+        "id": "pz_laser-10",
+        "layoutId": "LASER-MASTER-10",
+        "checked": 128,
+        "solutions": 1,
+        "actions": [
+          {
+            "type": "rotate",
+            "i": 0
+          },
+          {
+            "type": "rotate",
+            "i": 1
+          },
+          {
+            "type": "rotate",
+            "i": 2
+          },
+          {
+            "type": "rotate",
+            "i": 3
+          },
+          {
+            "type": "rotate",
+            "i": 5
+          },
+          {
+            "type": "rotate",
+            "i": 6
+          }
+        ],
+        "restored": true
+      },
+      {
+        "bank": "master",
+        "id": "pz_laser-12",
+        "layoutId": "LASER-MASTER-11",
+        "checked": 256,
+        "solutions": 1,
+        "actions": [
+          {
+            "type": "rotate",
+            "i": 0
+          },
+          {
+            "type": "rotate",
+            "i": 1
+          },
+          {
+            "type": "rotate",
+            "i": 2
+          },
+          {
+            "type": "rotate",
+            "i": 3
+          },
+          {
+            "type": "rotate",
+            "i": 4
+          },
+          {
+            "type": "rotate",
+            "i": 6
+          },
+          {
+            "type": "rotate",
+            "i": 7
+          }
+        ],
+        "restored": true
+      },
+      {
+        "bank": "master",
+        "id": "pz_laser-13",
+        "layoutId": "LASER-MASTER-12",
+        "checked": 256,
+        "solutions": 1,
+        "actions": [
+          {
+            "type": "rotate",
+            "i": 0
+          },
+          {
+            "type": "rotate",
+            "i": 1
+          },
+          {
+            "type": "rotate",
+            "i": 2
+          },
+          {
+            "type": "rotate",
+            "i": 4
+          },
+          {
+            "type": "rotate",
+            "i": 5
+          },
+          {
+            "type": "rotate",
+            "i": 6
+          },
+          {
+            "type": "rotate",
+            "i": 7
+          }
+        ],
+        "restored": true
+      },
+      {
+        "bank": "master",
+        "id": "pz_laser-11",
+        "layoutId": "LASER-MASTER-13",
+        "checked": 256,
+        "solutions": 1,
+        "actions": [
+          {
+            "type": "rotate",
+            "i": 0
+          },
+          {
+            "type": "rotate",
+            "i": 1
+          },
+          {
+            "type": "rotate",
+            "i": 2
+          },
+          {
+            "type": "rotate",
+            "i": 3
+          },
+          {
+            "type": "rotate",
+            "i": 4
+          },
+          {
+            "type": "rotate",
+            "i": 5
+          },
+          {
+            "type": "rotate",
+            "i": 7
+          }
+        ],
+        "restored": true
+      },
+      {
+        "bank": "master",
+        "id": "pz_laser-14",
+        "layoutId": "LASER-MASTER-14",
+        "checked": 128,
+        "solutions": 1,
+        "actions": [
+          {
+            "type": "rotate",
+            "i": 0
+          },
+          {
+            "type": "rotate",
+            "i": 1
+          },
+          {
+            "type": "rotate",
+            "i": 2
+          },
+          {
+            "type": "rotate",
+            "i": 3
+          },
+          {
+            "type": "rotate",
+            "i": 4
+          },
+          {
+            "type": "rotate",
+            "i": 6
+          }
+        ],
+        "restored": true
+      },
+      {
+        "bank": "master",
+        "id": "pz_laser-15",
+        "layoutId": "LASER-MASTER-15",
+        "checked": 256,
+        "solutions": 1,
+        "actions": [
+          {
+            "type": "rotate",
+            "i": 0
+          },
+          {
+            "type": "rotate",
+            "i": 1
+          },
+          {
+            "type": "rotate",
+            "i": 2
+          },
+          {
+            "type": "rotate",
+            "i": 3
+          },
+          {
+            "type": "rotate",
+            "i": 4
+          },
+          {
+            "type": "rotate",
+            "i": 5
+          },
+          {
+            "type": "rotate",
+            "i": 7
+          }
+        ],
+        "restored": true
+      },
+      {
+        "bank": "master",
+        "id": "pz_laser-18",
+        "layoutId": "LASER-MASTER-16",
+        "checked": 512,
+        "solutions": 1,
+        "actions": [
+          {
+            "type": "rotate",
+            "i": 0
+          },
+          {
+            "type": "rotate",
+            "i": 1
+          },
+          {
+            "type": "rotate",
+            "i": 2
+          },
+          {
+            "type": "rotate",
+            "i": 3
+          },
+          {
+            "type": "rotate",
+            "i": 4
+          },
+          {
+            "type": "rotate",
+            "i": 5
+          },
+          {
+            "type": "rotate",
+            "i": 6
+          },
+          {
+            "type": "rotate",
+            "i": 8
+          }
+        ],
+        "restored": true
+      },
+      {
+        "bank": "master",
+        "id": "pz_laser-16",
+        "layoutId": "LASER-MASTER-17",
+        "checked": 512,
+        "solutions": 1,
+        "actions": [
+          {
+            "type": "rotate",
+            "i": 0
+          },
+          {
+            "type": "rotate",
+            "i": 1
+          },
+          {
+            "type": "rotate",
+            "i": 2
+          },
+          {
+            "type": "rotate",
+            "i": 4
+          },
+          {
+            "type": "rotate",
+            "i": 5
+          },
+          {
+            "type": "rotate",
+            "i": 6
+          },
+          {
+            "type": "rotate",
+            "i": 7
+          },
+          {
+            "type": "rotate",
+            "i": 8
+          }
+        ],
+        "restored": true
+      },
+      {
+        "bank": "master",
+        "id": "pz_laser-17",
+        "layoutId": "LASER-MASTER-18",
+        "checked": 512,
+        "solutions": 1,
+        "actions": [
+          {
+            "type": "rotate",
+            "i": 0
+          },
+          {
+            "type": "rotate",
+            "i": 1
+          },
+          {
+            "type": "rotate",
+            "i": 3
+          },
+          {
+            "type": "rotate",
+            "i": 4
+          },
+          {
+            "type": "rotate",
+            "i": 5
+          },
+          {
+            "type": "rotate",
+            "i": 6
+          },
+          {
+            "type": "rotate",
+            "i": 7
+          },
+          {
+            "type": "rotate",
+            "i": 8
+          }
+        ],
+        "restored": true
+      },
+      {
+        "bank": "master",
+        "id": "pz_laser-19",
+        "layoutId": "LASER-MASTER-19",
+        "checked": 1024,
+        "solutions": 1,
+        "actions": [
+          {
+            "type": "rotate",
+            "i": 0
+          },
+          {
+            "type": "rotate",
+            "i": 1
+          },
+          {
+            "type": "rotate",
+            "i": 2
+          },
+          {
+            "type": "rotate",
+            "i": 3
+          },
+          {
+            "type": "rotate",
+            "i": 4
+          },
+          {
+            "type": "rotate",
+            "i": 5
+          },
+          {
+            "type": "rotate",
+            "i": 6
+          },
+          {
+            "type": "rotate",
+            "i": 7
+          },
+          {
+            "type": "rotate",
+            "i": 8
+          }
+        ],
+        "restored": true
+      },
+      {
+        "bank": "master",
+        "id": "pz_laser-20",
+        "layoutId": "LASER-MASTER-20",
+        "checked": 4096,
+        "solutions": 1,
+        "actions": [
+          {
+            "type": "rotate",
+            "i": 0
+          },
+          {
+            "type": "rotate",
+            "i": 1
+          },
+          {
+            "type": "rotate",
+            "i": 2
+          },
+          {
+            "type": "rotate",
+            "i": 3
+          },
+          {
+            "type": "rotate",
+            "i": 4
+          },
+          {
+            "type": "rotate",
+            "i": 5
+          },
+          {
+            "type": "rotate",
+            "i": 6
+          },
+          {
+            "type": "rotate",
+            "i": 7
+          },
+          {
+            "type": "rotate",
+            "i": 9
+          },
+          {
+            "type": "rotate",
+            "i": 10
+          }
+        ],
+        "restored": true
+      },
+      {
+        "bank": "classic",
+        "id": "pz_laser-01",
+        "layoutId": "pz_laser-01",
+        "checked": 8,
+        "solutions": 1,
+        "actions": [
+          {
+            "type": "rotate",
+            "i": 0
+          },
+          {
+            "type": "rotate",
+            "i": 1
+          }
+        ],
+        "restored": true
+      },
+      {
+        "bank": "classic",
+        "id": "pz_laser-04",
+        "layoutId": "pz_laser-04",
+        "checked": 8,
+        "solutions": 1,
+        "actions": [
+          {
+            "type": "rotate",
+            "i": 0
+          },
+          {
+            "type": "rotate",
+            "i": 1
+          },
+          {
+            "type": "rotate",
+            "i": 2
+          }
+        ],
+        "restored": true
+      },
+      {
+        "bank": "classic",
+        "id": "pz_laser-05",
+        "layoutId": "pz_laser-05",
+        "checked": 8,
+        "solutions": 1,
+        "actions": [
+          {
+            "type": "rotate",
+            "i": 0
+          },
+          {
+            "type": "rotate",
+            "i": 1
+          },
+          {
+            "type": "rotate",
+            "i": 2
+          }
+        ],
+        "restored": true
+      },
+      {
+        "bank": "classic",
+        "id": "pz_laser-06",
+        "layoutId": "pz_laser-06",
+        "checked": 8,
+        "solutions": 1,
+        "actions": [
+          {
+            "type": "rotate",
+            "i": 0
+          },
+          {
+            "type": "rotate",
+            "i": 1
+          },
+          {
+            "type": "rotate",
+            "i": 2
+          }
+        ],
+        "restored": true
+      },
+      {
+        "bank": "classic",
+        "id": "pz_laser-02",
+        "layoutId": "pz_laser-02",
+        "checked": 16,
+        "solutions": 1,
+        "actions": [
+          {
+            "type": "rotate",
+            "i": 2
+          },
+          {
+            "type": "rotate",
+            "i": 3
+          }
+        ],
+        "restored": true
+      },
+      {
+        "bank": "classic",
+        "id": "pz_laser-03",
+        "layoutId": "pz_laser-03",
+        "checked": 16,
+        "solutions": 1,
+        "actions": [
+          {
+            "type": "rotate",
+            "i": 2
+          },
+          {
+            "type": "rotate",
+            "i": 3
+          }
+        ],
+        "restored": true
+      },
+      {
+        "bank": "classic",
+        "id": "pz_laser-07",
+        "layoutId": "pz_laser-07",
+        "checked": 16,
+        "solutions": 1,
+        "actions": [
+          {
+            "type": "rotate",
+            "i": 0
+          },
+          {
+            "type": "rotate",
+            "i": 2
+          },
+          {
+            "type": "rotate",
+            "i": 3
+          }
+        ],
+        "restored": true
+      },
+      {
+        "bank": "classic",
+        "id": "pz_laser-08",
+        "layoutId": "pz_laser-08",
+        "checked": 16,
+        "solutions": 1,
+        "actions": [
+          {
+            "type": "rotate",
+            "i": 0
+          },
+          {
+            "type": "rotate",
+            "i": 1
+          },
+          {
+            "type": "rotate",
+            "i": 2
+          },
+          {
+            "type": "rotate",
+            "i": 3
+          }
+        ],
+        "restored": true
+      },
+      {
+        "bank": "classic",
+        "id": "pz_laser-09",
+        "layoutId": "pz_laser-09",
+        "checked": 32,
+        "solutions": 1,
+        "actions": [
+          {
+            "type": "rotate",
+            "i": 1
+          },
+          {
+            "type": "rotate",
+            "i": 2
+          },
+          {
+            "type": "rotate",
+            "i": 3
+          },
+          {
+            "type": "rotate",
+            "i": 4
+          }
+        ],
+        "restored": true
+      },
+      {
+        "bank": "classic",
+        "id": "pz_laser-10",
+        "layoutId": "pz_laser-10",
+        "checked": 32,
+        "solutions": 1,
+        "actions": [
+          {
+            "type": "rotate",
+            "i": 0
+          },
+          {
+            "type": "rotate",
+            "i": 1
+          },
+          {
+            "type": "rotate",
+            "i": 2
+          },
+          {
+            "type": "rotate",
+            "i": 3
+          }
+        ],
+        "restored": true
+      },
+      {
+        "bank": "classic",
+        "id": "pz_laser-12",
+        "layoutId": "pz_laser-12",
+        "checked": 32,
+        "solutions": 1,
+        "actions": [
+          {
+            "type": "rotate",
+            "i": 0
+          },
+          {
+            "type": "rotate",
+            "i": 1
+          },
+          {
+            "type": "rotate",
+            "i": 2
+          },
+          {
+            "type": "rotate",
+            "i": 3
+          },
+          {
+            "type": "rotate",
+            "i": 4
+          }
+        ],
+        "restored": true
+      },
+      {
+        "bank": "classic",
+        "id": "pz_laser-13",
+        "layoutId": "pz_laser-13",
+        "checked": 32,
+        "solutions": 1,
+        "actions": [
+          {
+            "type": "rotate",
+            "i": 0
+          },
+          {
+            "type": "rotate",
+            "i": 1
+          },
+          {
+            "type": "rotate",
+            "i": 2
+          },
+          {
+            "type": "rotate",
+            "i": 3
+          },
+          {
+            "type": "rotate",
+            "i": 4
+          }
+        ],
+        "restored": true
+      },
+      {
+        "bank": "classic",
+        "id": "pz_laser-11",
+        "layoutId": "pz_laser-11",
+        "checked": 64,
+        "solutions": 1,
+        "actions": [
+          {
+            "type": "rotate",
+            "i": 0
+          },
+          {
+            "type": "rotate",
+            "i": 1
+          },
+          {
+            "type": "rotate",
+            "i": 2
+          },
+          {
+            "type": "rotate",
+            "i": 3
+          }
+        ],
+        "restored": true
+      },
+      {
+        "bank": "classic",
+        "id": "pz_laser-14",
+        "layoutId": "pz_laser-14",
+        "checked": 64,
+        "solutions": 1,
+        "actions": [
+          {
+            "type": "rotate",
+            "i": 0
+          },
+          {
+            "type": "rotate",
+            "i": 2
+          },
+          {
+            "type": "rotate",
+            "i": 3
+          },
+          {
+            "type": "rotate",
+            "i": 4
+          },
+          {
+            "type": "rotate",
+            "i": 5
+          }
+        ],
+        "restored": true
+      },
+      {
+        "bank": "classic",
+        "id": "pz_laser-15",
+        "layoutId": "pz_laser-15",
+        "checked": 64,
+        "solutions": 1,
+        "actions": [
+          {
+            "type": "rotate",
+            "i": 0
+          },
+          {
+            "type": "rotate",
+            "i": 1
+          },
+          {
+            "type": "rotate",
+            "i": 2
+          },
+          {
+            "type": "rotate",
+            "i": 4
+          },
+          {
+            "type": "rotate",
+            "i": 5
+          }
+        ],
+        "restored": true
+      },
+      {
+        "bank": "classic",
+        "id": "pz_laser-18",
+        "layoutId": "pz_laser-18",
+        "checked": 64,
+        "solutions": 1,
+        "actions": [
+          {
+            "type": "rotate",
+            "i": 0
+          },
+          {
+            "type": "rotate",
+            "i": 1
+          },
+          {
+            "type": "rotate",
+            "i": 2
+          },
+          {
+            "type": "rotate",
+            "i": 3
+          },
+          {
+            "type": "rotate",
+            "i": 4
+          },
+          {
+            "type": "rotate",
+            "i": 5
+          }
+        ],
+        "restored": true
+      },
+      {
+        "bank": "classic",
+        "id": "pz_laser-16",
+        "layoutId": "pz_laser-16",
+        "checked": 128,
+        "solutions": 1,
+        "actions": [
+          {
+            "type": "rotate",
+            "i": 0
+          },
+          {
+            "type": "rotate",
+            "i": 2
+          },
+          {
+            "type": "rotate",
+            "i": 3
+          },
+          {
+            "type": "rotate",
+            "i": 4
+          },
+          {
+            "type": "rotate",
+            "i": 6
+          }
+        ],
+        "restored": true
+      },
+      {
+        "bank": "classic",
+        "id": "pz_laser-17",
+        "layoutId": "pz_laser-17",
+        "checked": 128,
+        "solutions": 1,
+        "actions": [
+          {
+            "type": "rotate",
+            "i": 0
+          },
+          {
+            "type": "rotate",
+            "i": 1
+          },
+          {
+            "type": "rotate",
+            "i": 4
+          },
+          {
+            "type": "rotate",
+            "i": 5
+          },
+          {
+            "type": "rotate",
+            "i": 6
+          }
+        ],
+        "restored": true
+      },
+      {
+        "bank": "classic",
+        "id": "pz_laser-19",
+        "layoutId": "pz_laser-19",
+        "checked": 128,
+        "solutions": 1,
+        "actions": [
+          {
+            "type": "rotate",
+            "i": 0
+          },
+          {
+            "type": "rotate",
+            "i": 1
+          },
+          {
+            "type": "rotate",
+            "i": 2
+          },
+          {
+            "type": "rotate",
+            "i": 3
+          },
+          {
+            "type": "rotate",
+            "i": 4
+          },
+          {
+            "type": "rotate",
+            "i": 5
+          },
+          {
+            "type": "rotate",
+            "i": 6
+          }
+        ],
+        "restored": true
+      },
+      {
+        "bank": "classic",
+        "id": "pz_laser-20",
+        "layoutId": "pz_laser-20",
+        "checked": 512,
+        "solutions": 1,
+        "actions": [
+          {
+            "type": "rotate",
+            "i": 0
+          },
+          {
+            "type": "rotate",
+            "i": 1
+          },
+          {
+            "type": "rotate",
+            "i": 3
+          },
+          {
+            "type": "rotate",
+            "i": 4
+          },
+          {
+            "type": "rotate",
+            "i": 6
+          },
+          {
+            "type": "rotate",
+            "i": 8
+          }
+        ],
+        "restored": true
+      }
+    ],
+    "enumCount": 9632
+  },
+  "P15": [
+    {
+      "mode": "classic",
+      "levelId": "L01",
+      "unique": true,
+      "actions": [
+        {
+          "type": "challenge",
+          "mode": "classic"
+        },
+        {
+          "type": "source",
+          "command": {
+            "i": 0,
+            "x": 4
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "i": 2,
+            "x": 1
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "i": 3,
+            "x": 5
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "i": 4,
+            "x": 3
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "i": 5,
+            "x": 2
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "i": 7,
+            "x": 3
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "i": 8,
+            "x": 5
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "i": 10,
+            "x": 4
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "i": 11,
+            "x": 0
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "i": 13,
+            "x": 4
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "i": 15,
+            "x": 0
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "i": 17,
+            "x": 1
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "i": 20,
+            "x": 0
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "i": 21,
+            "x": 4
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "i": 22,
+            "x": 5
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "i": 24,
+            "x": 3
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "i": 25,
+            "x": 1
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "i": 26,
+            "x": 4
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "i": 28,
+            "x": 0
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "i": 29,
+            "x": 5
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "i": 30,
+            "x": 0
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "i": 31,
+            "x": 5
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "i": 33,
+            "x": 3
+          }
+        }
+      ],
+      "solution": [
+        4,
+        0,
+        1,
+        5,
+        3,
+        2,
+        2,
+        3,
+        5,
+        1,
+        4,
+        0,
+        5,
+        4,
+        3,
+        0,
+        2,
+        1,
+        1,
+        2,
+        0,
+        4,
+        5,
+        3,
+        3,
+        1,
+        4,
+        2,
+        0,
+        5,
+        0,
+        5,
+        2,
+        3,
+        1,
+        4
+      ],
+      "replayWin": true
+    },
+    {
+      "mode": "expert",
+      "levelId": "R03.9-EXPERT",
+      "unique": true,
+      "actions": [
+        {
+          "type": "challenge",
+          "mode": "expert"
+        },
+        {
+          "type": "source",
+          "command": {
+            "i": 0,
+            "x": 4
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "i": 2,
+            "x": 1
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "i": 3,
+            "x": 5
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "i": 4,
+            "x": 3
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "i": 6,
+            "x": 2
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "i": 7,
+            "x": 3
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "i": 8,
+            "x": 5
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "i": 10,
+            "x": 4
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "i": 11,
+            "x": 0
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "i": 12,
+            "x": 5
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "i": 13,
+            "x": 4
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "i": 16,
+            "x": 2
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "i": 17,
+            "x": 1
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "i": 19,
+            "x": 2
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "i": 20,
+            "x": 0
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "i": 21,
+            "x": 4
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "i": 22,
+            "x": 5
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "i": 23,
+            "x": 3
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "i": 24,
+            "x": 3
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "i": 25,
+            "x": 1
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "i": 26,
+            "x": 4
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "i": 27,
+            "x": 2
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "i": 28,
+            "x": 0
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "i": 29,
+            "x": 5
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "i": 30,
+            "x": 0
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "i": 32,
+            "x": 2
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "i": 33,
+            "x": 3
+          }
+        },
+        {
+          "type": "source",
+          "command": {
+            "i": 34,
+            "x": 1
+          }
+        }
+      ],
+      "solution": [
+        4,
+        0,
+        1,
+        5,
+        3,
+        2,
+        2,
+        3,
+        5,
+        1,
+        4,
+        0,
+        5,
+        4,
+        3,
+        0,
+        2,
+        1,
+        1,
+        2,
+        0,
+        4,
+        5,
+        3,
+        3,
+        1,
+        4,
+        2,
+        0,
+        5,
+        0,
+        5,
+        2,
+        3,
+        1,
+        4
+      ],
+      "replayWin": true
+    }
+  ]
+}
