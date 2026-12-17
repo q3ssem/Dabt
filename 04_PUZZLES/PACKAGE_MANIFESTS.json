@@ -680,8 +680,8 @@
         },
         {
           "path": "04_PUZZLES/dragonwar1/004/view.mjs",
-          "sha256": "1f68100cfd9e3f808a0a0082ad54a36588457c696e5d120e2f992e90d4e33301",
-          "bytes": 10253
+          "sha256": "942463c9fcb02e669f245d6506c16cefc0fd532381c56c43d2f5be1bdaf43630",
+          "bytes": 10416
         },
         {
           "path": "04_PUZZLES/dragonwar1/004/driver.mjs",
