@@ -33,6 +33,12 @@ section.shell{background:transparent!important}
 .lake .grid{inset:3%!important}
 .cell{border:0!important;background:var(--ice-tile) center/92% 92% no-repeat}
 .stats,.feedback,.note{background:#f7fbf8b8!important}
+/* V03 R13: local title contrast and readable compact actions; scene untouched. */
+.head>div{min-width:0;color:#173c4b;background:#edf7f4e8;border-radius:9px;padding:5px 8px;text-shadow:none}
+.head h1,.head .eyebrow,.head p{color:#173c4b;text-shadow:none}
+.actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;flex:none;min-width:0}
+.actions button{display:flex;align-items:center;justify-content:center;min-width:0!important;min-height:var(--runtime-touch,44px)!important;padding:3px 2px;font-size:13px;line-height:1.2;white-space:normal;text-align:center;background:#f0f8f5e8;color:#173c4b;border:1px solid #8bafb4;text-shadow:none}
+.actions button[data-g5-ctrl]::before{content:none!important;display:none!important}
 `;
 export function createView({target,send,get,asset}){
  const doc=target.ownerDocument,win=doc.defaultView,shadow=target.attachShadow({mode:'open'}),abort=new AbortController();let dead=false,stageId=null,grid,piece,trail,puff,ring,lake,activeAnimations=[],busy=false,origin=null,pointerId=null,generation=0;

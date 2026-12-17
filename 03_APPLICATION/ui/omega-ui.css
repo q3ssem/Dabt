@@ -247,3 +247,10 @@ body.omega-lux:not(.playing-puzzle) #screen:is([data-cr-page=section],[data-cr-p
 
 /* P04 only: the loaded W01 R14 tower owns the scene until its view unmounts. */
 .playing-puzzle #screen[data-cr-page=puzzle][data-uxe=pz_pclock]:has(.puzzle-runtime[data-w01-r14="ready"]){background-image:none!important}
+
+/* V03 R13: only the stroke chooser; preserve the painted scroll/medals. */
+#screen[data-cr-page=puzzle][data-uxe=pz_stroke] .cr-stage-gate{box-sizing:border-box;padding-inline:clamp(28px,9vw,42px)!important;min-inline-size:0}
+#screen[data-cr-page=puzzle][data-uxe=pz_stroke] .cr-stage-gate :is(.cr-stage-name,h1,.cr-stage-meta){text-align:center!important;max-inline-size:100%;margin-inline:auto;overflow-wrap:anywhere}
+#screen[data-cr-page=puzzle][data-uxe=pz_stroke] .cr-stage-grid{row-gap:30px!important;padding-block-end:20px}
+#screen[data-cr-page=puzzle][data-uxe=pz_stroke] .cr-stage-tile{position:relative;color:transparent!important;text-shadow:none!important}
+#screen[data-cr-page=puzzle][data-uxe=pz_stroke] .cr-stage-tile::before{content:attr(data-num)!important;position:absolute;inset-block-end:-20px;inset-inline:0;text-align:center;color:#4a321b!important;text-shadow:0 0 2px #fff7df!important;font-size:calc(13px * var(--ml-text-scale,1));font-weight:700;pointer-events:none}

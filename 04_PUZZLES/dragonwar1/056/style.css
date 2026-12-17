@@ -14,3 +14,8 @@ main#app{position:relative;isolation:isolate;background:#e4c38a;width:100%;heigh
 header h1{color:transparent;-webkit-text-stroke:.85px #674015;font-weight:800;text-shadow:none}header p{background:none;border:0;color:#56391e;font-weight:500}header select{border:0!important;border-radius:0!important;background:transparent url(assets/L02_plain_trim.webp) bottom center/96% 3px no-repeat!important;box-shadow:none!important;color:#56391e!important;font-weight:700;padding-inline:6px!important}#toolbar button{border:0;border-radius:0;box-shadow:none;background:transparent url(assets/L02_plain_trim.webp) bottom 4px center/84% 3px no-repeat;color:#634119;font-size:11px;min-height:44px;min-width:44px;line-height:1.25}#toolbar button:disabled{opacity:.52}#toolbar button[aria-pressed=true]{background-image:url(assets/L05_ink_trim.webp);color:#154c65}#toolbar button:not(:disabled):active{filter:brightness(.8)}#toolbar button:focus-visible,header select:focus-visible{outline:2px solid #175368;outline-offset:-2px}#status,#save,.counter{background:transparent;border:0;box-shadow:none}#toolbar{gap:3px}@media(max-width:390px){#toolbar button{font-size:10px}}
 
 @media (prefers-reduced-motion:reduce){.reward,.ring,.painted-edge,.node{transition:none!important;animation:none!important}}
+
+/* V03 R13: organic circular current-node indicator, keyboard focus retained. */
+#app .node,#app .node.current{border-radius:50%}
+#app .node.current{outline-offset:2px}
+#app .node:focus-visible{outline:3px solid #175368;outline-offset:2px}
