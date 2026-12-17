@@ -1,0 +1,203 @@
+{
+  "title": "V02 R15 independent runtime acceptance gate",
+  "runtimeRef": "dcda37c59482c2bac0ca8dc1eb0612ca7d2802e8",
+  "buildId": "c730114372b023918f492e6d84a890700c6a2287ab7ef71ba17afbc5aa9d0ed9",
+  "sourceSuccessCases": 243,
+  "sourceSuccessScope": "standalone source/candidate fixtures, not central runtime",
+  "correctedPuzzleCount": 10,
+  "rows": [
+    {
+      "id": "P12",
+      "number": "029",
+      "route": "03_APPLICATION/index.html#puzzle/pz_grid",
+      "entry": "04_PUZZLES/dragonwar1/029/driver.mjs",
+      "expectedModesOrStages": 1,
+      "stageCountNote": "Confirm actual visible bank and saved stage selection",
+      "sourceEvidence": "AVAILABLE",
+      "centralChromium": "NOT_TESTED",
+      "centralWebKit": "NOT_TESTED",
+      "visualABC": "BLOCKED",
+      "nativeSaveOffline": "NOT_TESTED",
+      "performance": "NOT_TESTED",
+      "independentAcceptance": "HOLD"
+    },
+    {
+      "id": "P13",
+      "number": "054",
+      "route": "03_APPLICATION/index.html#puzzle/pz_scale",
+      "entry": "04_PUZZLES/dragonwar1/054/driver.mjs",
+      "expectedModesOrStages": 1,
+      "stageCountNote": "Confirm actual visible bank and saved stage selection",
+      "sourceEvidence": "AVAILABLE",
+      "centralChromium": "NOT_TESTED",
+      "centralWebKit": "NOT_TESTED",
+      "visualABC": "BLOCKED",
+      "nativeSaveOffline": "NOT_TESTED",
+      "performance": "NOT_TESTED",
+      "independentAcceptance": "HOLD"
+    },
+    {
+      "id": "P14",
+      "number": "003",
+      "route": "03_APPLICATION/index.html#puzzle/pz_laser",
+      "entry": "04_PUZZLES/dragonwar1/003/driver.mjs",
+      "expectedModesOrStages": 40,
+      "stageCountNote": "Confirm actual visible bank and saved stage selection",
+      "sourceEvidence": "AVAILABLE",
+      "centralChromium": "NOT_TESTED",
+      "centralWebKit": "NOT_TESTED",
+      "visualABC": "BLOCKED",
+      "nativeSaveOffline": "NOT_TESTED",
+      "performance": "NOT_TESTED",
+      "independentAcceptance": "HOLD"
+    },
+    {
+      "id": "P15",
+      "number": "057",
+      "route": "03_APPLICATION/index.html#puzzle/pz_sudo",
+      "entry": "04_PUZZLES/dragonwar1/057/driver.mjs",
+      "expectedModesOrStages": 2,
+      "stageCountNote": "Confirm actual visible bank and saved stage selection",
+      "sourceEvidence": "AVAILABLE",
+      "centralChromium": "NOT_TESTED",
+      "centralWebKit": "NOT_TESTED",
+      "visualABC": "BLOCKED",
+      "nativeSaveOffline": "NOT_TESTED",
+      "performance": "NOT_TESTED",
+      "independentAcceptance": "HOLD"
+    },
+    {
+      "id": "P16",
+      "number": "028",
+      "route": "03_APPLICATION/index.html#puzzle/pz_flow",
+      "entry": "04_PUZZLES/dragonwar1/028/driver.mjs",
+      "expectedModesOrStages": 9,
+      "stageCountNote": "Confirm actual visible bank and saved stage selection",
+      "sourceEvidence": "AVAILABLE",
+      "centralChromium": "NOT_TESTED",
+      "centralWebKit": "NOT_TESTED",
+      "visualABC": "BLOCKED",
+      "nativeSaveOffline": "NOT_TESTED",
+      "performance": "NOT_TESTED",
+      "independentAcceptance": "HOLD"
+    },
+    {
+      "id": "P17",
+      "number": "058",
+      "route": "03_APPLICATION/index.html#puzzle/pz_tan",
+      "entry": "04_PUZZLES/dragonwar1/058/driver.mjs",
+      "expectedModesOrStages": 6,
+      "stageCountNote": "Confirm actual visible bank and saved stage selection",
+      "sourceEvidence": "AVAILABLE",
+      "centralChromium": "NOT_TESTED",
+      "centralWebKit": "NOT_TESTED",
+      "visualABC": "BLOCKED",
+      "nativeSaveOffline": "NOT_TESTED",
+      "performance": "NOT_TESTED",
+      "independentAcceptance": "HOLD"
+    },
+    {
+      "id": "P18",
+      "number": "060",
+      "route": "03_APPLICATION/index.html#puzzle/pz_tent",
+      "entry": "04_PUZZLES/dragonwar1/060/driver.mjs",
+      "expectedModesOrStages": 1,
+      "stageCountNote": "Confirm actual visible bank and saved stage selection",
+      "sourceEvidence": "AVAILABLE",
+      "centralChromium": "NOT_TESTED",
+      "centralWebKit": "NOT_TESTED",
+      "visualABC": "BLOCKED",
+      "nativeSaveOffline": "NOT_TESTED",
+      "performance": "NOT_TESTED",
+      "independentAcceptance": "HOLD"
+    },
+    {
+      "id": "P19",
+      "number": "027",
+      "route": "03_APPLICATION/index.html#puzzle/pz_door",
+      "entry": "04_PUZZLES/dragonwar1/027/driver.mjs",
+      "expectedModesOrStages": 14,
+      "stageCountNote": "7 master plus 7 historical; verify bank access separately",
+      "sourceEvidence": "AVAILABLE",
+      "centralChromium": "NOT_TESTED",
+      "centralWebKit": "NOT_TESTED",
+      "visualABC": "BLOCKED",
+      "nativeSaveOffline": "NOT_TESTED",
+      "performance": "NOT_TESTED",
+      "independentAcceptance": "HOLD"
+    },
+    {
+      "id": "P20",
+      "number": "031",
+      "route": "03_APPLICATION/index.html#puzzle/pz_lights",
+      "entry": "04_PUZZLES/dragonwar1/031/driver.mjs",
+      "expectedModesOrStages": 10,
+      "stageCountNote": "2 original four-stone plus 8 full-grid independent source modes",
+      "sourceEvidence": "AVAILABLE",
+      "centralChromium": "NOT_TESTED",
+      "centralWebKit": "NOT_TESTED",
+      "visualABC": "BLOCKED",
+      "nativeSaveOffline": "NOT_TESTED",
+      "performance": "NOT_TESTED",
+      "independentAcceptance": "HOLD"
+    },
+    {
+      "id": "P21",
+      "number": "062",
+      "route": "03_APPLICATION/index.html#puzzle/pz_untangle",
+      "entry": "04_PUZZLES/dragonwar1/062/driver.mjs",
+      "expectedModesOrStages": 40,
+      "stageCountNote": "20 modern plus 20 historical; confirm selectable or migratable bank before counting",
+      "sourceEvidence": "AVAILABLE",
+      "centralChromium": "NOT_TESTED",
+      "centralWebKit": "NOT_TESTED",
+      "visualABC": "BLOCKED",
+      "nativeSaveOffline": "NOT_TESTED",
+      "performance": "NOT_TESTED",
+      "independentAcceptance": "HOLD"
+    }
+  ],
+  "viewports": [
+    {
+      "width": 430,
+      "height": 932,
+      "dpr": 3
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "dpr": 3
+    },
+    {
+      "width": 375,
+      "height": 667,
+      "dpr": 3
+    }
+  ],
+  "rules": [
+    "Run complete checkout and all three manifest builder --check commands first",
+    "Use isolated storage; rollback must not reuse new P18 grass/P20 mode saves with old runtime",
+    "Use actual touch/drag, not direct model calls for browser acceptance",
+    "A approved source scene / B pinned GOLDEN original / C R15 corrected runtime, same stage and state",
+    "Inspect artwork proportion and contain gutters, text contrast, touch area, theme-specific cells and layers; no decorative generic squares for free-form puzzles",
+    "Measure P95 warm open <=500ms and touch <=100ms; target 60fps, inspect dropped frames and audio overlaps",
+    "Verify actual persistent close/reopen and service-worker offline after closing server; no source-fixture substitution",
+    "Keep P06 frozen, NG21/NG23 HOLD; never modify GOLDEN, Claude or main"
+  ],
+  "protectedHeads": {
+    "audit/mindlab-vi-sacred-master-v02-p12-p21": "dcda37c59482c2bac0ca8dc1eb0612ca7d2802e8",
+    "integration/mindlab-vi-sacred-dragon-golden-final": "202bae0359d049df07296a2d258d2235ce83995c",
+    "handoff/mindlab-vi-golden-claude-r01": "f26dafddc37682c84c59a4210284e560b918c71b"
+  },
+  "changedPaths": [
+    "04_PUZZLES/PACKAGE_MANIFESTS.json",
+    "04_PUZZLES/dragonwar1/003/view.mjs",
+    "04_PUZZLES/dragonwar1/027/style.mjs",
+    "04_PUZZLES/dragonwar1/029/style.css",
+    "04_PUZZLES/dragonwar1/054/style.css",
+    "09_QA/V02/IMMERSION_POLISH_R15.json",
+    "GENERATION_MANIFEST.json",
+    "sw.js"
+  ],
+  "state": "HOLD_UNTIL_INDEPENDENT_QA"
+}
