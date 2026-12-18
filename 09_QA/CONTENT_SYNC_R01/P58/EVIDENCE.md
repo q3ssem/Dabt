@@ -19,3 +19,6 @@ e713348f9e15d096c0990c2dee626bbfb3722f0577a481fe49d038fe7c52e98b  04_PUZZLES/dra
 ```
 
 Evidence before/ after/: real taps from fresh profile, first move saved -> browser closed -> reopened (save byte-equal, «تابع» resume button when staged), full real solve -> win dialog «تم حفظ تقدمك», reopen after win byte-equal. Save after first move compared before vs after: identical.
+
+## Background overlap fix (22:56 question)
+Layer scan of the 6 merged puzzles: no replaced old element art visible. One real overlap: .ab-stage drew the older opaque g5/ivory_teal_wash_bg over the approved L01_BACKGROUND (host experience/art copy is byte-identical to the package L01, sha 837b2fd5…). Fixed: .ab-stage transparent in pz_pvalve only. Evidence after_bg/ (win, save, reopen pass), WASH_vs_L01.jpg.
