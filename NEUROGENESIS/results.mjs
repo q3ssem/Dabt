@@ -41,6 +41,14 @@ export function readCityNavigation(ledger){
  const last=ledger?.games?.NG08?.last;
  return cityNavigation(last?.cityNavigation?.correctMoves,last?.cityNavigation?.totalMoves,last?.level);
 }
+// Persist the score pair rendered by these ten labs without redefining accuracy.
+// NG04, NG08, NG16 and NG24 keep their existing native schemas and readers.
+const nativeScoreGames=new Set(['NG03','NG06','NG07','NG09','NG10','NG13','NG15','NG17','NG22','NG25']);
+function nativeScore(r){
+ const {score,max}=r;
+ return Number.isSafeInteger(score)&&Number.isSafeInteger(max)&&max>0&&score>=0&&score<=max
+  ?{kind:'score',score,max}:null;
+}
 export function recordBrainRound(v,storage=globalThis.localStorage){
  if(v?.phase!=='done'||!v.result)return false;
  const key=[v.id,v.seed,v.level,v.mode].join(':');if(recorded.has(key))return false;recorded.add(key);
@@ -63,6 +71,7 @@ export function recordBrainRound(v,storage=globalThis.localStorage){
     if(v.result.absoluteError===difference&&v.result.relativeError===difference/counts.actual)g.last.estimateCounts=counts;
    }
   }
+  if(nativeScoreGames.has(v.id)){const native=nativeScore(v.result);if(native)g.last.measurement=native;}
   if(acc!==null&&(g.best===null||acc>g.best.accuracy))g.best={level:v.level,accuracy:acc};
   storage.setItem(BRAIN_RESULTS_KEY,JSON.stringify(d));return true;
  }catch{return false}
