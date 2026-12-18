@@ -65,3 +65,10 @@ main{padding-top:17px}
 :host-context(html[data-motion=reduce]) .board[data-puzzle=pz_yhold] .cell.turned img{animation:none!important}
 @media(prefers-reduced-motion:reduce){.board[data-puzzle=pz_yhold] .cell.turned img{animation:none!important}}
 html[data-contrast=high] .board[data-puzzle=pz_yhold] .cell{background:#fffaf0d9}
+
+/* W01 P03 R10 — owner-approved R08 art derivatives (ART_BASELINE runtime SHA match): wooden cabin frame per cell,
+   painted flood water, registered 24-frame lever. Display only; engine, level, flood rule, labels and save untouched. */
+.board[data-puzzle=pz_yhold] .cell{background:url('assets/w01-r10/cabin.webp') center/132% 132% no-repeat,#fff5df14}
+.board[data-puzzle=pz_yhold] .cell.flood{background:linear-gradient(#4f9cae30,#4f9cae30),url('assets/w01-r10/flood.webp') var(--sea-x,50%) var(--sea-y,50%)/var(--span,500%) 700% no-repeat,url('assets/w01-r10/cabin.webp') center/132% 132% no-repeat}
+.board[data-puzzle=pz_yhold] .cell.flood::after{background-color:transparent}
+.board[data-puzzle=pz_yhold] img.lever.r10{transform:none;animation:none}
