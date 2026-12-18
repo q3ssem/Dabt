@@ -46,7 +46,9 @@ with sync_playwright() as p,tempfile.TemporaryDirectory() as prof:
   c.close()
   c,pg=ctx();q=openp(pg);pg.screenshot(path=f'{a.out}/3_reopen_partial.png')
   res['reopen_partial_save_equal']=pg.evaluate(LS).get(KEY)==res['save_after_move']
-  for m in moves[1:]:q(m).first.tap();pg.wait_for_timeout(250)
+  for m in moves[1:]:
+    if m.startswith('WAIT:'):pg.wait_for_timeout(int(m[5:]));continue
+    q(m).first.tap();pg.wait_for_timeout(250)
   pg.wait_for_timeout(1500);res['win']=won(pg);pg.screenshot(path=f'{a.out}/4_win.png')
   s2=pg.evaluate(LS);res['save_after_win']=(s2.get(KEY) or '')[:400];c.close()
   c,pg=ctx();openp(pg);pg.screenshot(path=f'{a.out}/5_reopen_win.png')
