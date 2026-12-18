@@ -9675,6 +9675,66 @@
       "path": "04_PUZZLES/dragonwar1/045/assets/w02-royal/ward.webp",
       "sha256": "f70031b049906632a89c37fd902f3f852361b74d69b6bb280ffb50eaefc78d0d",
       "bytes": 39104
+     },
+     {
+      "path": "04_PUZZLES/dragonwar1/045/assets/w02-organic-r04/button.png",
+      "sha256": "dfd6cca3f288f9d5efeab0cc003d19a03044c0f5bbffb1731836378420147a44",
+      "bytes": 36574
+     },
+     {
+      "path": "04_PUZZLES/dragonwar1/045/assets/w02-organic-r04/claim_panel.png",
+      "sha256": "c87e6d06750538d4dae937946764e7146fb7bc7fa559778e39c3d570a3c88fa2",
+      "bytes": 114812
+     },
+     {
+      "path": "04_PUZZLES/dragonwar1/045/assets/w02-organic-r04/crocodile.png",
+      "sha256": "f795e8220d8e2262040c5b5eb8772c66833ca813f4589dc6a98f3d3880bc80a1",
+      "bytes": 38185
+     },
+     {
+      "path": "04_PUZZLES/dragonwar1/045/assets/w02-organic-r04/door_closed.png",
+      "sha256": "a5411819c4357bca8d1789cce516681eb558dfa4ad48e6c5577875c6d3b9fa91",
+      "bytes": 60351
+     },
+     {
+      "path": "04_PUZZLES/dragonwar1/045/assets/w02-organic-r04/door_open_frame.png",
+      "sha256": "12460fe14b962b03f4083bd1c32c8d975a9f394bdcd4106479d924dd17750823",
+      "bytes": 25532
+     },
+     {
+      "path": "04_PUZZLES/dragonwar1/045/assets/w02-organic-r04/jester.png",
+      "sha256": "8e6cd1a79e1097b894baddb8e304dad48049abb0e21da50c25a59ae08027c978",
+      "bytes": 34311
+     },
+     {
+      "path": "04_PUZZLES/dragonwar1/045/assets/w02-organic-r04/owl.png",
+      "sha256": "12c08ccb70734ad83b7ab5209d4c24017d7abf856e7524b4d285d9cf6329b95b",
+      "bytes": 31472
+     },
+     {
+      "path": "04_PUZZLES/dragonwar1/045/assets/w02-organic-r04/sailor.png",
+      "sha256": "90e188734f17c7fc5c8546f3d29b05e42f990587bb84c60f4fd501012a8f59ed",
+      "bytes": 37396
+     },
+     {
+      "path": "04_PUZZLES/dragonwar1/045/assets/w02-organic-r04/seal_false.png",
+      "sha256": "520b3f39f14ab73c26d0df354d41899a3403f6d130cc63a740e21bdf173fad5a",
+      "bytes": 6031
+     },
+     {
+      "path": "04_PUZZLES/dragonwar1/045/assets/w02-organic-r04/seal_true.png",
+      "sha256": "8e3158711413fc818f427f7d1f0f589c69a7718122950174a7bfcb119fe5b2bd",
+      "bytes": 5618
+     },
+     {
+      "path": "04_PUZZLES/dragonwar1/045/assets/w02-organic-r04/seal_unset.png",
+      "sha256": "ac2ecb2be66489786e61579f8882e4b5dc9f39643403a69638c0d33a412957e5",
+      "bytes": 14008
+     },
+     {
+      "path": "04_PUZZLES/dragonwar1/045/assets/w02-organic-r04/seer.png",
+      "sha256": "51c778e29f87f91f09a6b9d66da32d848b3132a50d49add73af2f3b13a0b1bf3",
+      "bytes": 38432
      }
     ],
     "audio": [

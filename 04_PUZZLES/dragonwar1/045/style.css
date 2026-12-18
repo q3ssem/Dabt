@@ -21,3 +21,10 @@ main.quiet *,main.quiet *::before,main.quiet *::after{animation:none!important;t
  #controls{top:631px}
 }
 
+
+/* ABSOLUTE MASTER R01 · P50 التماثيل المتكلمة — P50_ORGANIC_DOORS_R04 display port (package a4718420…, overlay index.html 3da70af7…→replacement).
+   Production engine 045, L01 claims, door choice, stamp cycling, «تحقق من الأقوال» and save unchanged; package engine.mjs NOT used.
+   Art: carved palace doors, coloured guardian figures, true/false/unset seals, claim panels and buttons. */
+#rows .clue{background-image:url('assets/w02-organic-r04/claim_panel.png')!important;background-size:100% 100%!important}
+#rows .bust img{object-fit:contain;filter:drop-shadow(0 2px 2px #5a3d2240)}
+.door .art{object-fit:contain}
