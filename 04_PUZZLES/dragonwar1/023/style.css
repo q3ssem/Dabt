@@ -7,3 +7,8 @@ main{overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;padding-bott
 .intro{font-size:14px}.songs{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;min-height:254px;align-content:start}.songs .music-card{height:80px;padding:6px;gap:2px;flex-direction:column}.songs .music-card>div{width:100%}.songs .pitch{height:28px}.songs .pitch span{font-size:12px;background:#91b2b7}.songs p{line-height:1.1}.songs .sprite{height:25px!important}.record-no{height:25px;font-size:14px}.herd-choice{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.herd-choice button{height:67px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:12px;padding:4px}.herd-choice .sprite{display:block}
 
 .songs{grid-template-columns:1fr;min-height:0}.songs .music-card{height:105px;flex-direction:row;gap:14px;padding:8px 12px}.songs .sprite{height:64px!important}.songs .music-card>div{flex:1}.songs .pitch{height:40px}.songs .record-no{font-size:22px;height:auto;min-width:35px}.chosen-herd{display:flex;align-items:center;justify-content:center;gap:10px;min-height:66px}.herd-choice button{height:78px;font-size:13px}
+
+/* ABSOLUTE MASTER R01 · P74 أغاني الأعماق — MINDLAB_P74_PODS_R02 pod art (package 8cfa378e…, engine/definition byte-identical to
+   production). Only the six catalog pod illustrations replace the whales.png sheet; past/present recordings stay anonymous, and the
+   production sound path (original note playback, mute, cancel) is unchanged — package A/B DSP samples are NOT installed. */
+.pod-art{background-repeat:no-repeat;filter:drop-shadow(0 2px 2px #23404a40)}

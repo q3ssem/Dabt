@@ -16573,6 +16573,36 @@
       "path": "04_PUZZLES/dragonwar1/023/assets/whales.png",
       "sha256": "e52dee468d279b9cbd02d66fb4eebbd6d8a19910cfd1ff982c403e8f4491187a",
       "bytes": 447486
+     },
+     {
+      "path": "04_PUZZLES/dragonwar1/023/assets/w04-p74/pod0.png",
+      "sha256": "aaa06052ed1be5bb68af426ef0d65ba0962554ebe6b9c74603822231c6498d39",
+      "bytes": 332597
+     },
+     {
+      "path": "04_PUZZLES/dragonwar1/023/assets/w04-p74/pod1.png",
+      "sha256": "8a057f008665c7e0193bb068d654fa3f7025c5525ee97f509766095dc00b528c",
+      "bytes": 352220
+     },
+     {
+      "path": "04_PUZZLES/dragonwar1/023/assets/w04-p74/pod2.png",
+      "sha256": "93eef053d7958a342b079513e67407366c891c28f571e50e474c8c390caa53e6",
+      "bytes": 399869
+     },
+     {
+      "path": "04_PUZZLES/dragonwar1/023/assets/w04-p74/pod3.png",
+      "sha256": "3350b0514dc845510025c4c03d8707d9004ff7f76a9a74a93862c988c96c99d2",
+      "bytes": 491851
+     },
+     {
+      "path": "04_PUZZLES/dragonwar1/023/assets/w04-p74/pod4.png",
+      "sha256": "e455e37ebd849a3a5adc2decfb557ba6d89552f79fd192e9a0635444d4870d59",
+      "bytes": 313764
+     },
+     {
+      "path": "04_PUZZLES/dragonwar1/023/assets/w04-p74/pod5.png",
+      "sha256": "413889e44ca7230cfed43f127a9e7f588fcb5a34f879ce1adc68439811458006",
+      "bytes": 451017
      }
     ],
     "audio": [

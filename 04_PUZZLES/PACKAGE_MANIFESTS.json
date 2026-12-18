@@ -3968,8 +3968,8 @@
         },
         {
           "path": "04_PUZZLES/dragonwar1/023/authored-view.js",
-          "sha256": "2eefcd9953727f226af1ff131c6614742d08089f39a7ff29aeeb3ad0d468a13a",
-          "bytes": 1594
+          "sha256": "33c2c348b792ce6d761a8947d47c9bae04b0799b40150afe8c9ea05af2a013da",
+          "bytes": 1759
         },
         {
           "path": "04_PUZZLES/dragonwar1/replay-model.mjs",
@@ -4055,13 +4055,43 @@
         },
         {
           "path": "04_PUZZLES/dragonwar1/023/style.css",
-          "sha256": "73190378c81811b4f9da09828753938fd10240c513443bfb08eb993ca41cba02",
-          "bytes": 4892
+          "sha256": "42dd0cee47fdef61494c5a84eb73c63efefed723e51bb5f617d70109e0f7fbdd",
+          "bytes": 5378
         },
         {
           "path": "04_PUZZLES/dragonwar1/023/template.html",
           "sha256": "e6fbba4d1cf8b31953e7c5f461fda1b4f9b3d92d83a35a60544c6b102e73589a",
           "bytes": 533
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/023/assets/w04-p74/pod0.png",
+          "sha256": "aaa06052ed1be5bb68af426ef0d65ba0962554ebe6b9c74603822231c6498d39",
+          "bytes": 332597
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/023/assets/w04-p74/pod1.png",
+          "sha256": "8a057f008665c7e0193bb068d654fa3f7025c5525ee97f509766095dc00b528c",
+          "bytes": 352220
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/023/assets/w04-p74/pod2.png",
+          "sha256": "93eef053d7958a342b079513e67407366c891c28f571e50e474c8c390caa53e6",
+          "bytes": 399869
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/023/assets/w04-p74/pod3.png",
+          "sha256": "3350b0514dc845510025c4c03d8707d9004ff7f76a9a74a93862c988c96c99d2",
+          "bytes": 491851
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/023/assets/w04-p74/pod4.png",
+          "sha256": "e455e37ebd849a3a5adc2decfb557ba6d89552f79fd192e9a0635444d4870d59",
+          "bytes": 313764
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/023/assets/w04-p74/pod5.png",
+          "sha256": "413889e44ca7230cfed43f127a9e7f588fcb5a34f879ce1adc68439811458006",
+          "bytes": 451017
         }
       ]
     },
