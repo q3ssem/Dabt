@@ -1,0 +1,503 @@
+{"step": "start", "it": 0, "t": 1797601523.1, "heapMB": 3.9, "nodes": 144, "listeners": 72, "docs": 4}
+{"step": "pz_zcomp", "it": 1, "win": true, "sec": 3.5, "newErrors": [], "http4xx": [], "note": "", "t": 1797601526.6, "heapMB": 5.34, "nodes": 494, "listeners": 127, "docs": 4}
+{"step": "pz_asong", "it": 1, "win": true, "sec": 3.6, "newErrors": [], "http4xx": [], "note": "", "t": 1797601530.2, "heapMB": 7.2, "nodes": 1113, "listeners": 176, "docs": 4}
+{"step": "pz_zthrone", "it": 1, "win": true, "sec": 4.0, "newErrors": [], "http4xx": [], "note": "", "t": 1797601534.1, "heapMB": 6.96, "nodes": 1408, "listeners": 200, "docs": 4}
+{"step": "pz_pliar", "it": 1, "win": true, "sec": 3.8, "newErrors": [], "http4xx": [], "note": "", "t": 1797601537.9, "heapMB": 6.01, "nodes": 1709, "listeners": 222, "docs": 4}
+{"step": "pz_zcur", "it": 1, "win": true, "sec": 8.0, "newErrors": [], "http4xx": [], "note": "", "t": 1797601546.0, "heapMB": 7.08, "nodes": 2001, "listeners": 252, "docs": 4}
+{"step": "p05_lever", "it": 1, "loaded": true, "sec": 1.6, "newErrors": [], "note": "", "t": 1797601547.6, "heapMB": 6.74, "nodes": 2109, "listeners": 321, "docs": 6}
+{"step": "p57_a01_stages", "it": 1, "loaded": true, "sec": 1.6, "newErrors": [], "note": "", "t": 1797601549.2, "heapMB": 7.24, "nodes": 2245, "listeners": 325, "docs": 8}
+{"step": "NEUROGENESIS", "it": 1, "loaded": true, "sec": 1.9, "newErrors": [], "note": "", "t": 1797601551.1, "heapMB": 5.37, "nodes": 539, "listeners": 22, "docs": 2}
+{"step": "pz_zcomp", "it": 2, "win": true, "sec": 3.6, "newErrors": [], "http4xx": [], "note": "", "t": 1797601554.7, "heapMB": 6.56, "nodes": 376, "listeners": 110, "docs": 1}
+{"step": "pz_asong", "it": 2, "win": true, "sec": 3.5, "newErrors": [], "http4xx": [], "note": "", "t": 1797601558.2, "heapMB": 6.38, "nodes": 995, "listeners": 160, "docs": 1}
+{"step": "pz_zthrone", "it": 2, "win": true, "sec": 3.8, "newErrors": [], "http4xx": [], "note": "", "t": 1797601562.0, "heapMB": 6.03, "nodes": 352, "listeners": 85, "docs": 1}
+{"step": "pz_pliar", "it": 2, "win": true, "sec": 3.8, "newErrors": [], "http4xx": [], "note": "", "t": 1797601565.8, "heapMB": 6.58, "nodes": 653, "listeners": 108, "docs": 1}
+{"step": "pz_zcur", "it": 2, "win": true, "sec": 8.5, "newErrors": [], "http4xx": [], "note": "", "t": 1797601574.2, "heapMB": 6.45, "nodes": 375, "listeners": 93, "docs": 1}
+{"step": "p05_lever", "it": 2, "loaded": true, "sec": 1.6, "newErrors": [], "note": "", "t": 1797601575.9, "heapMB": 4.48, "nodes": 96, "listeners": 31, "docs": 1}
+{"step": "p57_a01_stages", "it": 2, "loaded": true, "sec": 1.6, "newErrors": [], "note": "", "t": 1797601577.4, "heapMB": 4.96, "nodes": 232, "listeners": 35, "docs": 3}
+{"step": "NEUROGENESIS", "it": 2, "loaded": true, "sec": 1.6, "newErrors": [], "note": "", "t": 1797601579.0, "heapMB": 5.53, "nodes": 671, "listeners": 55, "docs": 5}
+{"step": "pz_zcomp", "it": 3, "win": true, "sec": 3.5, "newErrors": [], "http4xx": [], "note": "", "t": 1797601582.5, "heapMB": 8.07, "nodes": 376, "listeners": 110, "docs": 1}
+{"step": "pz_asong", "it": 3, "win": true, "sec": 3.5, "newErrors": [], "http4xx": [], "note": "", "t": 1797601586.0, "heapMB": 8.26, "nodes": 694, "listeners": 83, "docs": 1}
+{"step": "pz_zthrone", "it": 3, "win": true, "sec": 3.8, "newErrors": [], "http4xx": [], "note": "", "t": 1797601589.9, "heapMB": 6.88, "nodes": 269, "listeners": 84, "docs": 1}
+{"step": "pz_pliar", "it": 3, "win": true, "sec": 3.8, "newErrors": [], "http4xx": [], "note": "", "t": 1797601593.6, "heapMB": 7.15, "nodes": 570, "listeners": 107, "docs": 1}
+{"step": "pz_zcur", "it": 3, "win": true, "sec": 8.5, "newErrors": [], "http4xx": [], "note": "", "t": 1797601602.1, "heapMB": 7.19, "nodes": 367, "listeners": 93, "docs": 1}
+{"step": "p05_lever", "it": 3, "loaded": true, "sec": 1.6, "newErrors": [], "note": "", "t": 1797601603.7, "heapMB": 5.44, "nodes": 96, "listeners": 31, "docs": 1}
+{"step": "p57_a01_stages", "it": 3, "loaded": true, "sec": 1.6, "newErrors": [], "note": "", "t": 1797601605.2, "heapMB": 5.92, "nodes": 232, "listeners": 35, "docs": 3}
+{"step": "NEUROGENESIS", "it": 3, "loaded": true, "sec": 1.6, "newErrors": [], "note": "", "t": 1797601606.8, "heapMB": 6.49, "nodes": 671, "listeners": 55, "docs": 5}
+{"step": "pz_zcomp", "it": 4, "win": true, "sec": 3.5, "newErrors": [], "http4xx": [], "note": "", "t": 1797601610.3, "heapMB": 8.92, "nodes": 376, "listeners": 110, "docs": 1}
+{"step": "pz_asong", "it": 4, "win": true, "sec": 3.5, "newErrors": [], "http4xx": [], "note": "", "t": 1797601613.9, "heapMB": 7.78, "nodes": 694, "listeners": 83, "docs": 1}
+{"step": "pz_zthrone", "it": 4, "win": true, "sec": 3.8, "newErrors": [], "http4xx": [], "note": "", "t": 1797601617.7, "heapMB": 7.86, "nodes": 269, "listeners": 84, "docs": 1}
+{"step": "pz_pliar", "it": 4, "win": true, "sec": 3.7, "newErrors": [], "http4xx": [], "note": "", "t": 1797601621.4, "heapMB": 8.15, "nodes": 570, "listeners": 107, "docs": 1}
+{"step": "pz_zcur", "it": 4, "win": true, "sec": 8.5, "newErrors": [], "http4xx": [], "note": "", "t": 1797601629.9, "heapMB": 7.92, "nodes": 319, "listeners": 92, "docs": 1}
+{"step": "p05_lever", "it": 4, "loaded": true, "sec": 1.6, "newErrors": [], "note": "", "t": 1797601631.4, "heapMB": 6.42, "nodes": 96, "listeners": 31, "docs": 1}
+{"step": "p57_a01_stages", "it": 4, "loaded": true, "sec": 1.6, "newErrors": [], "note": "", "t": 1797601633.0, "heapMB": 6.9, "nodes": 232, "listeners": 35, "docs": 3}
+{"step": "NEUROGENESIS", "it": 4, "loaded": true, "sec": 1.6, "newErrors": [], "note": "", "t": 1797601634.6, "heapMB": 7.47, "nodes": 671, "listeners": 55, "docs": 5}
+{"step": "pz_zcomp", "it": 5, "win": true, "sec": 3.5, "newErrors": [], "http4xx": [], "note": "", "t": 1797601638.1, "heapMB": 8.73, "nodes": 376, "listeners": 110, "docs": 1}
+{"step": "pz_asong", "it": 5, "win": true, "sec": 3.5, "newErrors": [], "http4xx": [], "note": "", "t": 1797601641.6, "heapMB": 8.92, "nodes": 995, "listeners": 160, "docs": 1}
+{"step": "pz_zthrone", "it": 5, "win": true, "sec": 3.9, "newErrors": [], "http4xx": [], "note": "", "t": 1797601645.5, "heapMB": 9.0, "nodes": 348, "listeners": 85, "docs": 1}
+{"step": "pz_pliar", "it": 5, "win": true, "sec": 3.8, "newErrors": [], "http4xx": [], "note": "", "t": 1797601649.4, "heapMB": 9.55, "nodes": 649, "listeners": 108, "docs": 1}
+{"step": "pz_zcur", "it": 5, "win": true, "sec": 8.5, "newErrors": [], "http4xx": [], "note": "", "t": 1797601657.9, "heapMB": 8.93, "nodes": 319, "listeners": 92, "docs": 1}
+{"step": "p05_lever", "it": 5, "loaded": true, "sec": 1.6, "newErrors": [], "note": "", "t": 1797601659.5, "heapMB": 9.38, "nodes": 427, "listeners": 161, "docs": 3}
+{"step": "p57_a01_stages", "it": 5, "loaded": true, "sec": 1.6, "newErrors": [], "note": "", "t": 1797601661.1, "heapMB": 7.41, "nodes": 130, "listeners": 4, "docs": 1}
+{"step": "NEUROGENESIS", "it": 5, "loaded": true, "sec": 1.6, "newErrors": [], "note": "", "t": 1797601662.7, "heapMB": 7.99, "nodes": 569, "listeners": 24, "docs": 3}
+{"step": "pz_zcomp", "it": 6, "win": true, "sec": 3.7, "newErrors": [], "http4xx": [], "note": "", "t": 1797601666.4, "heapMB": 9.89, "nodes": 376, "listeners": 110, "docs": 1}
+{"step": "pz_asong", "it": 6, "win": true, "sec": 3.6, "newErrors": [], "http4xx": [], "note": "", "t": 1797601669.9, "heapMB": 9.9, "nodes": 995, "listeners": 160, "docs": 1}
+{"step": "pz_zthrone", "it": 6, "win": true, "sec": 4.0, "newErrors": [], "http4xx": [], "note": "", "t": 1797601673.9, "heapMB": 10.23, "nodes": 348, "listeners": 85, "docs": 1}
+{"step": "pz_pliar", "it": 6, "win": true, "sec": 3.9, "newErrors": [], "http4xx": [], "note": "", "t": 1797601677.8, "heapMB": 10.7, "nodes": 649, "listeners": 108, "docs": 1}
+{"step": "pz_zcur", "it": 6, "win": true, "sec": 8.6, "newErrors": [], "http4xx": [], "note": "", "t": 1797601686.4, "heapMB": 9.91, "nodes": 319, "listeners": 92, "docs": 1}
+{"step": "p05_lever", "it": 6, "loaded": true, "sec": 1.6, "newErrors": [], "note": "", "t": 1797601688.0, "heapMB": 8.37, "nodes": 96, "listeners": 31, "docs": 1}
+{"step": "p57_a01_stages", "it": 6, "loaded": true, "sec": 1.6, "newErrors": [], "note": "", "t": 1797601689.7, "heapMB": 8.85, "nodes": 232, "listeners": 35, "docs": 3}
+{"step": "NEUROGENESIS", "it": 6, "loaded": true, "sec": 1.8, "newErrors": [], "note": "", "t": 1797601691.4, "heapMB": 9.43, "nodes": 671, "listeners": 55, "docs": 5}
+{"step": "pz_zcomp", "it": 7, "win": true, "sec": 3.6, "newErrors": [], "http4xx": [], "note": "", "t": 1797601695.1, "heapMB": 10.67, "nodes": 376, "listeners": 110, "docs": 1}
+{"step": "pz_asong", "it": 7, "win": true, "sec": 3.6, "newErrors": [], "http4xx": [], "note": "", "t": 1797601698.6, "heapMB": 10.84, "nodes": 694, "listeners": 82, "docs": 1}
+{"step": "pz_zthrone", "it": 7, "win": true, "sec": 3.8, "newErrors": [], "http4xx": [], "note": "", "t": 1797601702.5, "heapMB": 10.8, "nodes": 269, "listeners": 84, "docs": 1}
+{"step": "pz_pliar", "it": 7, "win": true, "sec": 3.9, "newErrors": [], "http4xx": [], "note": "", "t": 1797601706.4, "heapMB": 11.1, "nodes": 570, "listeners": 107, "docs": 1}
+{"step": "pz_zcur", "it": 7, "win": true, "sec": 8.6, "newErrors": [], "http4xx": [], "note": "", "t": 1797601715.1, "heapMB": 11.15, "nodes": 371, "listeners": 93, "docs": 1}
+{"step": "p05_lever", "it": 7, "loaded": true, "sec": 1.6, "newErrors": [], "note": "", "t": 1797601716.7, "heapMB": 9.36, "nodes": 96, "listeners": 31, "docs": 1}
+{"step": "p57_a01_stages", "it": 7, "loaded": true, "sec": 1.6, "newErrors": [], "note": "", "t": 1797601718.3, "heapMB": 9.84, "nodes": 232, "listeners": 35, "docs": 3}
+{"step": "NEUROGENESIS", "it": 7, "loaded": true, "sec": 1.7, "newErrors": [], "note": "", "t": 1797601719.9, "heapMB": 10.42, "nodes": 671, "listeners": 55, "docs": 5}
+{"step": "pz_zcomp", "it": 8, "win": true, "sec": 3.6, "newErrors": [], "http4xx": [], "note": "", "t": 1797601723.5, "heapMB": 12.55, "nodes": 424, "listeners": 110, "docs": 1}
+{"step": "pz_asong", "it": 8, "win": true, "sec": 3.5, "newErrors": [], "http4xx": [], "note": "", "t": 1797601727.0, "heapMB": 11.67, "nodes": 694, "listeners": 83, "docs": 1}
+{"step": "pz_zthrone", "it": 8, "win": true, "sec": 4.1, "newErrors": [], "http4xx": [], "note": "", "t": 1797601731.1, "heapMB": 11.78, "nodes": 269, "listeners": 84, "docs": 1}
+{"step": "pz_pliar", "it": 8, "win": true, "sec": 3.9, "newErrors": [], "http4xx": [], "note": "", "t": 1797601735.0, "heapMB": 12.02, "nodes": 570, "listeners": 107, "docs": 1}
+{"step": "pz_zcur", "it": 8, "win": true, "sec": 8.7, "newErrors": [], "http4xx": [], "note": "", "t": 1797601743.7, "heapMB": 12.71, "nodes": 367, "listeners": 93, "docs": 1}
+{"step": "p05_lever", "it": 8, "loaded": true, "sec": 1.7, "newErrors": [], "note": "", "t": 1797601745.3, "heapMB": 10.34, "nodes": 96, "listeners": 31, "docs": 1}
+{"step": "p57_a01_stages", "it": 8, "loaded": true, "sec": 1.6, "newErrors": [], "note": "", "t": 1797601746.9, "heapMB": 10.82, "nodes": 232, "listeners": 35, "docs": 3}
+{"step": "NEUROGENESIS", "it": 8, "loaded": true, "sec": 1.7, "newErrors": [], "note": "", "t": 1797601748.7, "heapMB": 11.4, "nodes": 671, "listeners": 55, "docs": 5}
+{"step": "pz_zcomp", "it": 9, "win": true, "sec": 3.7, "newErrors": [], "http4xx": [], "note": "", "t": 1797601752.4, "heapMB": 13.26, "nodes": 376, "listeners": 110, "docs": 1}
+{"step": "pz_asong", "it": 9, "win": true, "sec": 3.6, "newErrors": [], "http4xx": [], "note": "", "t": 1797601756.0, "heapMB": 12.64, "nodes": 995, "listeners": 160, "docs": 1}
+{"step": "pz_zthrone", "it": 9, "win": true, "sec": 4.1, "newErrors": [], "http4xx": [], "note": "", "t": 1797601760.0, "heapMB": 12.85, "nodes": 1290, "listeners": 185, "docs": 1}
+{"step": "pz_pliar", "it": 9, "win": true, "sec": 3.8, "newErrors": [], "http4xx": [], "note": "", "t": 1797601763.9, "heapMB": 12.98, "nodes": 1591, "listeners": 208, "docs": 1}
+{"step": "pz_zcur", "it": 9, "win": true, "sec": 8.5, "newErrors": [], "http4xx": [], "note": "", "t": 1797601772.4, "heapMB": 12.59, "nodes": 1509, "listeners": 123, "docs": 1}
+{"step": "p05_lever", "it": 9, "loaded": true, "sec": 1.6, "newErrors": [], "note": "", "t": 1797601774.0, "heapMB": 9.99, "nodes": 96, "listeners": 31, "docs": 1}
+{"step": "p57_a01_stages", "it": 9, "loaded": true, "sec": 1.6, "newErrors": [], "note": "", "t": 1797601775.6, "heapMB": 10.47, "nodes": 232, "listeners": 35, "docs": 3}
+{"step": "NEUROGENESIS", "it": 9, "loaded": true, "sec": 1.7, "newErrors": [], "note": "", "t": 1797601777.4, "heapMB": 11.05, "nodes": 671, "listeners": 55, "docs": 5}
+{"step": "pz_zcomp", "it": 10, "win": true, "sec": 3.7, "newErrors": [], "http4xx": [], "note": "", "t": 1797601781.1, "heapMB": 12.79, "nodes": 376, "listeners": 110, "docs": 1}
+{"step": "pz_asong", "it": 10, "win": true, "sec": 3.6, "newErrors": [], "http4xx": [], "note": "", "t": 1797601784.7, "heapMB": 12.01, "nodes": 694, "listeners": 83, "docs": 1}
+{"step": "pz_zthrone", "it": 10, "win": true, "sec": 4.0, "newErrors": [], "http4xx": [], "note": "", "t": 1797601788.8, "heapMB": 13.19, "nodes": 989, "listeners": 108, "docs": 1}
+{"step": "pz_pliar", "it": 10, "win": true, "sec": 3.9, "newErrors": [], "http4xx": [], "note": "", "t": 1797601792.6, "heapMB": 12.19, "nodes": 349, "listeners": 80, "docs": 1}
+{"step": "pz_zcur", "it": 10, "win": true, "sec": 8.4, "newErrors": [], "http4xx": [], "note": "", "t": 1797601801.0, "heapMB": 12.29, "nodes": 367, "listeners": 93, "docs": 1}
+{"step": "p05_lever", "it": 10, "loaded": true, "sec": 1.6, "newErrors": [], "note": "", "t": 1797601802.6, "heapMB": 10.46, "nodes": 96, "listeners": 31, "docs": 1}
+{"step": "p57_a01_stages", "it": 10, "loaded": true, "sec": 1.6, "newErrors": [], "note": "", "t": 1797601804.1, "heapMB": 10.94, "nodes": 232, "listeners": 35, "docs": 3}
+{"step": "NEUROGENESIS", "it": 10, "loaded": true, "sec": 1.6, "newErrors": [], "note": "", "t": 1797601805.7, "heapMB": 11.51, "nodes": 671, "listeners": 55, "docs": 5}
+{"step": "pz_zcomp", "it": 11, "win": true, "sec": 3.5, "newErrors": [], "http4xx": [], "note": "", "t": 1797601809.2, "heapMB": 13.77, "nodes": 376, "listeners": 110, "docs": 1}
+{"step": "pz_asong", "it": 11, "win": true, "sec": 3.5, "newErrors": [], "http4xx": [], "note": "", "t": 1797601812.8, "heapMB": 12.66, "nodes": 552, "listeners": 82, "docs": 1}
+{"step": "pz_zthrone", "it": 11, "win": true, "sec": 4.2, "newErrors": [], "http4xx": [], "note": "", "t": 1797601817.0, "heapMB": 12.82, "nodes": 847, "listeners": 107, "docs": 1}
+{"step": "pz_pliar", "it": 11, "win": true, "sec": 3.8, "newErrors": [], "http4xx": [], "note": "", "t": 1797601820.7, "heapMB": 14.06, "nodes": 386, "listeners": 81, "docs": 1}
+{"step": "pz_zcur", "it": 11, "win": true, "sec": 8.9, "newErrors": [], "http4xx": [], "note": "", "t": 1797601829.6, "heapMB": 12.82, "nodes": 367, "listeners": 93, "docs": 1}
+{"step": "p05_lever", "it": 11, "loaded": true, "sec": 1.7, "newErrors": [], "note": "", "t": 1797601831.3, "heapMB": 10.99, "nodes": 96, "listeners": 31, "docs": 1}
+{"step": "p57_a01_stages", "it": 11, "loaded": true, "sec": 1.6, "newErrors": [], "note": "", "t": 1797601833.0, "heapMB": 11.47, "nodes": 232, "listeners": 35, "docs": 3}
+{"step": "NEUROGENESIS", "it": 11, "loaded": true, "sec": 1.9, "newErrors": [], "note": "", "t": 1797601834.8, "heapMB": 12.05, "nodes": 671, "listeners": 55, "docs": 5}
+{"step": "pz_zcomp", "it": 12, "win": true, "sec": 3.8, "newErrors": [], "http4xx": [], "note": "", "t": 1797601838.6, "heapMB": 14.27, "nodes": 376, "listeners": 110, "docs": 1}
+{"step": "pz_asong", "it": 12, "win": true, "sec": 3.6, "newErrors": [], "http4xx": [], "note": "", "t": 1797601842.2, "heapMB": 13.76, "nodes": 995, "listeners": 160, "docs": 1}
+{"step": "pz_zthrone", "it": 12, "win": true, "sec": 4.1, "newErrors": [], "http4xx": [], "note": "", "t": 1797601846.3, "heapMB": 13.63, "nodes": 352, "listeners": 85, "docs": 1}
+{"step": "pz_pliar", "it": 12, "win": true, "sec": 4.0, "newErrors": [], "http4xx": [], "note": "", "t": 1797601850.4, "heapMB": 13.22, "nodes": 287, "listeners": 80, "docs": 1}
+{"step": "pz_zcur", "it": 12, "win": true, "sec": 8.5, "newErrors": [], "http4xx": [], "note": "", "t": 1797601858.8, "heapMB": 13.78, "nodes": 327, "listeners": 92, "docs": 1}
+{"step": "p05_lever", "it": 12, "loaded": true, "sec": 1.6, "newErrors": [], "note": "", "t": 1797601860.4, "heapMB": 11.52, "nodes": 96, "listeners": 31, "docs": 1}
+{"step": "p57_a01_stages", "it": 12, "loaded": true, "sec": 1.6, "newErrors": [], "note": "", "t": 1797601862.0, "heapMB": 12.0, "nodes": 232, "listeners": 35, "docs": 3}
+{"step": "NEUROGENESIS", "it": 12, "loaded": true, "sec": 1.6, "newErrors": [], "note": "", "t": 1797601863.7, "heapMB": 12.58, "nodes": 671, "listeners": 55, "docs": 5}
+{"step": "pz_zcomp", "it": 13, "win": true, "sec": 3.6, "newErrors": [], "http4xx": [], "note": "", "t": 1797601867.3, "heapMB": 14.02, "nodes": 376, "listeners": 110, "docs": 1}
+{"step": "pz_asong", "it": 13, "win": true, "sec": 3.7, "newErrors": [], "http4xx": [], "note": "", "t": 1797601871.0, "heapMB": 15.4, "nodes": 995, "listeners": 160, "docs": 1}
+{"step": "pz_zthrone", "it": 13, "win": true, "sec": 4.0, "newErrors": [], "http4xx": [], "note": "", "t": 1797601875.0, "heapMB": 13.68, "nodes": 269, "listeners": 84, "docs": 1}
+{"step": "pz_pliar", "it": 13, "win": true, "sec": 4.0, "newErrors": [], "http4xx": [], "note": "", "t": 1797601879.1, "heapMB": 14.42, "nodes": 570, "listeners": 107, "docs": 1}
+{"step": "pz_zcur", "it": 13, "win": true, "sec": 9.0, "newErrors": [], "http4xx": [], "note": "", "t": 1797601888.0, "heapMB": 13.92, "nodes": 367, "listeners": 93, "docs": 1}
+{"step": "p05_lever", "it": 13, "loaded": true, "sec": 1.6, "newErrors": [], "note": "", "t": 1797601889.6, "heapMB": 12.06, "nodes": 96, "listeners": 31, "docs": 1}
+{"step": "p57_a01_stages", "it": 13, "loaded": true, "sec": 1.6, "newErrors": [], "note": "", "t": 1797601891.2, "heapMB": 12.54, "nodes": 232, "listeners": 35, "docs": 3}
+{"step": "NEUROGENESIS", "it": 13, "loaded": true, "sec": 1.8, "newErrors": [], "note": "", "t": 1797601893.0, "heapMB": 13.11, "nodes": 671, "listeners": 55, "docs": 5}
+{"step": "pz_zcomp", "it": 14, "win": true, "sec": 3.6, "newErrors": [], "http4xx": [], "note": "", "t": 1797601896.6, "heapMB": 15.2, "nodes": 376, "listeners": 110, "docs": 1}
+{"step": "pz_asong", "it": 14, "win": true, "sec": 3.6, "newErrors": [], "http4xx": [], "note": "", "t": 1797601900.1, "heapMB": 14.79, "nodes": 552, "listeners": 82, "docs": 1}
+{"step": "pz_zthrone", "it": 14, "win": true, "sec": 3.8, "newErrors": [], "http4xx": [], "note": "", "t": 1797601904.0, "heapMB": 14.48, "nodes": 847, "listeners": 107, "docs": 1}
+{"step": "pz_pliar", "it": 14, "win": true, "sec": 3.7, "newErrors": [], "http4xx": [], "note": "", "t": 1797601907.7, "heapMB": 15.54, "nodes": 386, "listeners": 81, "docs": 1}
+{"step": "pz_zcur", "it": 14, "win": true, "sec": 8.4, "newErrors": [], "http4xx": [], "note": "", "t": 1797601916.2, "heapMB": 14.17, "nodes": 319, "listeners": 92, "docs": 1}
+{"step": "p05_lever", "it": 14, "loaded": true, "sec": 1.6, "newErrors": [], "note": "", "t": 1797601917.7, "heapMB": 14.62, "nodes": 427, "listeners": 161, "docs": 3}
+{"step": "p57_a01_stages", "it": 14, "loaded": true, "sec": 1.5, "newErrors": [], "note": "", "t": 1797601919.3, "heapMB": 12.67, "nodes": 130, "listeners": 4, "docs": 1}
+{"step": "NEUROGENESIS", "it": 14, "loaded": true, "sec": 1.6, "newErrors": [], "note": "", "t": 1797601920.9, "heapMB": 13.25, "nodes": 569, "listeners": 24, "docs": 3}
+{"step": "pz_zcomp", "it": 15, "win": true, "sec": 3.5, "newErrors": [], "http4xx": [], "note": "", "t": 1797601924.4, "heapMB": 14.7, "nodes": 376, "listeners": 110, "docs": 1}
+{"step": "pz_asong", "it": 15, "win": true, "sec": 3.7, "newErrors": [], "http4xx": [], "note": "", "t": 1797601928.1, "heapMB": 15.56, "nodes": 552, "listeners": 82, "docs": 1}
+{"step": "pz_zthrone", "it": 15, "win": true, "sec": 3.9, "newErrors": [], "http4xx": [], "note": "", "t": 1797601931.9, "heapMB": 14.98, "nodes": 847, "listeners": 107, "docs": 1}
+{"step": "pz_pliar", "it": 15, "win": true, "sec": 3.8, "newErrors": [], "http4xx": [], "note": "", "t": 1797601935.7, "heapMB": 16.22, "nodes": 386, "listeners": 81, "docs": 1}
+{"step": "pz_zcur", "it": 15, "win": true, "sec": 8.6, "newErrors": [], "http4xx": [], "note": "", "t": 1797601944.3, "heapMB": 15.58, "nodes": 367, "listeners": 93, "docs": 1}
+{"step": "p05_lever", "it": 15, "loaded": true, "sec": 1.7, "newErrors": [], "note": "", "t": 1797601946.0, "heapMB": 16.03, "nodes": 475, "listeners": 162, "docs": 3}
+{"step": "p57_a01_stages", "it": 15, "loaded": true, "sec": 1.6, "newErrors": [], "note": "", "t": 1797601947.6, "heapMB": 13.14, "nodes": 130, "listeners": 4, "docs": 1}
+{"step": "NEUROGENESIS", "it": 15, "loaded": true, "sec": 1.8, "newErrors": [], "note": "", "t": 1797601949.4, "heapMB": 13.72, "nodes": 569, "listeners": 24, "docs": 3}
+{"step": "pz_zcomp", "it": 16, "win": true, "sec": 3.7, "newErrors": [], "http4xx": [], "note": "", "t": 1797601953.1, "heapMB": 16.07, "nodes": 376, "listeners": 110, "docs": 1}
+{"step": "pz_asong", "it": 16, "win": true, "sec": 3.6, "newErrors": [], "http4xx": [], "note": "", "t": 1797601956.6, "heapMB": 15.75, "nodes": 995, "listeners": 160, "docs": 1}
+{"step": "pz_zthrone", "it": 16, "win": true, "sec": 4.1, "newErrors": [], "http4xx": [], "note": "", "t": 1797601960.7, "heapMB": 17.06, "nodes": 352, "listeners": 85, "docs": 1}
+{"step": "pz_pliar", "it": 16, "win": true, "sec": 3.8, "newErrors": [], "http4xx": [], "note": "", "t": 1797601964.5, "heapMB": 16.03, "nodes": 653, "listeners": 108, "docs": 1}
+{"step": "pz_zcur", "it": 16, "win": true, "sec": 8.5, "newErrors": [], "http4xx": [], "note": "", "t": 1797601973.0, "heapMB": 15.25, "nodes": 319, "listeners": 92, "docs": 1}
+{"step": "p05_lever", "it": 16, "loaded": true, "sec": 1.6, "newErrors": [], "note": "", "t": 1797601974.6, "heapMB": 15.7, "nodes": 427, "listeners": 161, "docs": 3}
+{"step": "p57_a01_stages", "it": 16, "loaded": true, "sec": 1.6, "newErrors": [], "note": "", "t": 1797601976.2, "heapMB": 13.67, "nodes": 130, "listeners": 4, "docs": 1}
+{"step": "NEUROGENESIS", "it": 16, "loaded": true, "sec": 1.7, "newErrors": [], "note": "", "t": 1797601977.9, "heapMB": 14.25, "nodes": 569, "listeners": 24, "docs": 3}
+{"step": "pz_zcomp", "it": 17, "win": true, "sec": 3.6, "newErrors": [], "http4xx": [], "note": "", "t": 1797601981.6, "heapMB": 15.74, "nodes": 376, "listeners": 110, "docs": 1}
+{"step": "pz_asong", "it": 17, "win": true, "sec": 3.6, "newErrors": [], "http4xx": [], "note": "", "t": 1797601985.2, "heapMB": 16.02, "nodes": 995, "listeners": 160, "docs": 1}
+{"step": "pz_zthrone", "it": 17, "win": true, "sec": 3.8, "newErrors": [], "http4xx": [], "note": "", "t": 1797601989.0, "heapMB": 16.95, "nodes": 1290, "listeners": 185, "docs": 1}
+{"step": "pz_pliar", "it": 17, "win": true, "sec": 3.8, "newErrors": [], "http4xx": [], "note": "", "t": 1797601992.8, "heapMB": 15.79, "nodes": 287, "listeners": 80, "docs": 1}
+{"step": "pz_zcur", "it": 17, "win": true, "sec": 8.5, "newErrors": [], "http4xx": [], "note": "", "t": 1797602001.4, "heapMB": 15.8, "nodes": 319, "listeners": 92, "docs": 1}
+{"step": "p05_lever", "it": 17, "loaded": true, "sec": 1.6, "newErrors": [], "note": "", "t": 1797602003.0, "heapMB": 16.24, "nodes": 427, "listeners": 161, "docs": 3}
+{"step": "p57_a01_stages", "it": 17, "loaded": true, "sec": 1.6, "newErrors": [], "note": "", "t": 1797602004.5, "heapMB": 14.2, "nodes": 130, "listeners": 4, "docs": 1}
+{"step": "NEUROGENESIS", "it": 17, "loaded": true, "sec": 1.8, "newErrors": [], "note": "", "t": 1797602006.3, "heapMB": 14.78, "nodes": 569, "listeners": 24, "docs": 3}
+{"step": "pz_zcomp", "it": 18, "win": true, "sec": 3.7, "newErrors": [], "http4xx": [], "note": "", "t": 1797602010.0, "heapMB": 17.35, "nodes": 376, "listeners": 110, "docs": 1}
+{"step": "pz_asong", "it": 18, "win": true, "sec": 3.6, "newErrors": [], "http4xx": [], "note": "", "t": 1797602013.6, "heapMB": 17.31, "nodes": 995, "listeners": 160, "docs": 1}
+{"step": "pz_zthrone", "it": 18, "win": true, "sec": 3.9, "newErrors": [], "http4xx": [], "note": "", "t": 1797602017.6, "heapMB": 16.35, "nodes": 269, "listeners": 84, "docs": 1}
+{"step": "pz_pliar", "it": 18, "win": true, "sec": 3.9, "newErrors": [], "http4xx": [], "note": "", "t": 1797602021.5, "heapMB": 17.69, "nodes": 570, "listeners": 107, "docs": 1}
+{"step": "pz_zcur", "it": 18, "win": true, "sec": 8.5, "newErrors": [], "http4xx": [], "note": "", "t": 1797602030.0, "heapMB": 16.54, "nodes": 367, "listeners": 93, "docs": 1}
+{"step": "p05_lever", "it": 18, "loaded": true, "sec": 1.7, "newErrors": [], "note": "", "t": 1797602031.7, "heapMB": 14.72, "nodes": 96, "listeners": 31, "docs": 1}
+{"step": "p57_a01_stages", "it": 18, "loaded": true, "sec": 1.6, "newErrors": [], "note": "", "t": 1797602033.3, "heapMB": 15.2, "nodes": 232, "listeners": 35, "docs": 3}
+{"step": "NEUROGENESIS", "it": 18, "loaded": true, "sec": 1.6, "newErrors": [], "note": "", "t": 1797602034.9, "heapMB": 15.78, "nodes": 671, "listeners": 55, "docs": 5}
+{"step": "pz_zcomp", "it": 19, "win": true, "sec": 3.7, "newErrors": [], "http4xx": [], "note": "", "t": 1797602038.6, "heapMB": 18.2, "nodes": 424, "listeners": 110, "docs": 1}
+{"step": "pz_asong", "it": 19, "win": true, "sec": 3.6, "newErrors": [], "http4xx": [], "note": "", "t": 1797602042.2, "heapMB": 17.43, "nodes": 1043, "listeners": 160, "docs": 1}
+{"step": "pz_zthrone", "it": 19, "win": true, "sec": 4.1, "newErrors": [], "http4xx": [], "note": "", "t": 1797602046.3, "heapMB": 17.53, "nodes": 1338, "listeners": 185, "docs": 1}
+{"step": "pz_pliar", "it": 19, "win": true, "sec": 3.8, "newErrors": [], "http4xx": [], "note": "", "t": 1797602050.1, "heapMB": 18.05, "nodes": 1639, "listeners": 208, "docs": 1}
+{"step": "pz_zcur", "it": 19, "win": true, "sec": 8.6, "newErrors": [], "http4xx": [], "note": "", "t": 1797602058.7, "heapMB": 17.39, "nodes": 366, "listeners": 92, "docs": 1}
+{"step": "p05_lever", "it": 19, "loaded": true, "sec": 1.6, "newErrors": [], "note": "", "t": 1797602060.3, "heapMB": 15.26, "nodes": 96, "listeners": 31, "docs": 1}
+{"step": "p57_a01_stages", "it": 19, "loaded": true, "sec": 1.6, "newErrors": [], "note": "", "t": 1797602061.9, "heapMB": 15.74, "nodes": 232, "listeners": 35, "docs": 3}
+{"step": "NEUROGENESIS", "it": 19, "loaded": true, "sec": 1.7, "newErrors": [], "note": "", "t": 1797602063.6, "heapMB": 16.31, "nodes": 671, "listeners": 55, "docs": 5}
+{"step": "pz_zcomp", "it": 20, "win": true, "sec": 3.6, "newErrors": [], "http4xx": [], "note": "", "t": 1797602067.2, "heapMB": 17.69, "nodes": 376, "listeners": 110, "docs": 1}
+{"step": "pz_asong", "it": 20, "win": true, "sec": 3.5, "newErrors": [], "http4xx": [], "note": "", "t": 1797602070.7, "heapMB": 17.74, "nodes": 995, "listeners": 160, "docs": 1}
+{"step": "pz_zthrone", "it": 20, "win": true, "sec": 4.0, "newErrors": [], "http4xx": [], "note": "", "t": 1797602074.7, "heapMB": 17.59, "nodes": 348, "listeners": 85, "docs": 1}
+{"step": "pz_pliar", "it": 20, "win": true, "sec": 3.9, "newErrors": [], "http4xx": [], "note": "", "t": 1797602078.6, "heapMB": 17.97, "nodes": 649, "listeners": 108, "docs": 1}
+{"step": "pz_zcur", "it": 20, "win": true, "sec": 8.5, "newErrors": [], "http4xx": [], "note": "", "t": 1797602087.1, "heapMB": 17.62, "nodes": 367, "listeners": 93, "docs": 1}
+{"step": "p05_lever", "it": 20, "loaded": true, "sec": 1.7, "newErrors": [], "note": "", "t": 1797602088.8, "heapMB": 15.8, "nodes": 96, "listeners": 31, "docs": 1}
+{"step": "p57_a01_stages", "it": 20, "loaded": true, "sec": 1.6, "newErrors": [], "note": "", "t": 1797602090.4, "heapMB": 16.28, "nodes": 232, "listeners": 35, "docs": 3}
+{"step": "NEUROGENESIS", "it": 20, "loaded": true, "sec": 1.6, "newErrors": [], "note": "", "t": 1797602092.0, "heapMB": 16.86, "nodes": 671, "listeners": 55, "docs": 5}
+{"step": "pz_zcomp", "it": 21, "win": true, "sec": 3.7, "newErrors": [], "http4xx": [], "note": "", "t": 1797602095.7, "heapMB": 19.34, "nodes": 376, "listeners": 110, "docs": 1}
+{"step": "pz_asong", "it": 21, "win": true, "sec": 3.6, "newErrors": [], "http4xx": [], "note": "", "t": 1797602099.3, "heapMB": 18.64, "nodes": 995, "listeners": 160, "docs": 1}
+{"step": "pz_zthrone", "it": 21, "win": true, "sec": 4.0, "newErrors": [], "http4xx": [], "note": "", "t": 1797602103.3, "heapMB": 18.85, "nodes": 1290, "listeners": 185, "docs": 1}
+{"step": "pz_pliar", "it": 21, "win": true, "sec": 3.9, "newErrors": [], "http4xx": [], "note": "", "t": 1797602107.2, "heapMB": 19.0, "nodes": 1591, "listeners": 208, "docs": 1}
+{"step": "pz_zcur", "it": 21, "win": true, "sec": 8.3, "newErrors": [], "http4xx": [], "note": "", "t": 1797602115.6, "heapMB": 18.71, "nodes": 366, "listeners": 92, "docs": 1}
+{"step": "p05_lever", "it": 21, "loaded": true, "sec": 1.6, "newErrors": [], "note": "", "t": 1797602117.2, "heapMB": 16.34, "nodes": 96, "listeners": 31, "docs": 1}
+{"step": "p57_a01_stages", "it": 21, "loaded": true, "sec": 1.6, "newErrors": [], "note": "", "t": 1797602118.8, "heapMB": 16.82, "nodes": 232, "listeners": 35, "docs": 3}
+{"step": "NEUROGENESIS", "it": 21, "loaded": true, "sec": 1.6, "newErrors": [], "note": "", "t": 1797602120.4, "heapMB": 17.39, "nodes": 671, "listeners": 55, "docs": 5}
+{"step": "pz_zcomp", "it": 22, "win": true, "sec": 3.6, "newErrors": [], "http4xx": [], "note": "", "t": 1797602124.0, "heapMB": 19.64, "nodes": 376, "listeners": 110, "docs": 1}
+{"step": "pz_asong", "it": 22, "win": true, "sec": 3.5, "newErrors": [], "http4xx": [], "note": "", "t": 1797602127.5, "heapMB": 19.34, "nodes": 552, "listeners": 82, "docs": 1}
+{"step": "pz_zthrone", "it": 22, "win": true, "sec": 4.0, "newErrors": [], "http4xx": [], "note": "", "t": 1797602131.5, "heapMB": 18.74, "nodes": 847, "listeners": 107, "docs": 1}
+{"step": "pz_pliar", "it": 22, "win": true, "sec": 3.8, "newErrors": [], "http4xx": [], "note": "", "t": 1797602135.3, "heapMB": 18.85, "nodes": 386, "listeners": 81, "docs": 1}
+{"step": "pz_zcur", "it": 22, "win": true, "sec": 8.5, "newErrors": [], "http4xx": [], "note": "", "t": 1797602143.8, "heapMB": 18.7, "nodes": 367, "listeners": 93, "docs": 1}
+{"step": "p05_lever", "it": 22, "loaded": true, "sec": 1.6, "newErrors": [], "note": "", "t": 1797602145.3, "heapMB": 16.87, "nodes": 96, "listeners": 31, "docs": 1}
+{"step": "p57_a01_stages", "it": 22, "loaded": true, "sec": 1.6, "newErrors": [], "note": "", "t": 1797602146.9, "heapMB": 17.35, "nodes": 232, "listeners": 35, "docs": 3}
+{"step": "NEUROGENESIS", "it": 22, "loaded": true, "sec": 1.7, "newErrors": [], "note": "", "t": 1797602148.6, "heapMB": 17.95, "nodes": 671, "listeners": 55, "docs": 5}
+{"step": "pz_zcomp", "it": 23, "win": true, "sec": 3.6, "newErrors": [], "http4xx": [], "note": "", "t": 1797602152.2, "heapMB": 19.17, "nodes": 376, "listeners": 110, "docs": 1}
+{"step": "pz_asong", "it": 23, "win": true, "sec": 3.5, "newErrors": [], "http4xx": [], "note": "", "t": 1797602155.7, "heapMB": 19.37, "nodes": 995, "listeners": 160, "docs": 1}
+{"step": "pz_zthrone", "it": 23, "win": true, "sec": 4.0, "newErrors": [], "http4xx": [], "note": "", "t": 1797602159.7, "heapMB": 19.74, "nodes": 583, "listeners": 107, "docs": 1}
+{"step": "pz_pliar", "it": 23, "win": true, "sec": 3.7, "newErrors": [], "http4xx": [], "note": "", "t": 1797602163.4, "heapMB": 20.58, "nodes": 349, "listeners": 81, "docs": 1}
+{"step": "pz_zcur", "it": 23, "win": true, "sec": 8.7, "newErrors": [], "http4xx": [], "note": "", "t": 1797602172.1, "heapMB": 19.59, "nodes": 360, "listeners": 92, "docs": 1}
+{"step": "p05_lever", "it": 23, "loaded": true, "sec": 1.6, "newErrors": [], "note": "", "t": 1797602173.7, "heapMB": 17.4, "nodes": 96, "listeners": 31, "docs": 1}
+{"step": "p57_a01_stages", "it": 23, "loaded": true, "sec": 1.6, "newErrors": [], "note": "", "t": 1797602175.3, "heapMB": 17.89, "nodes": 232, "listeners": 35, "docs": 3}
+{"step": "NEUROGENESIS", "it": 23, "loaded": true, "sec": 1.8, "newErrors": [], "note": "", "t": 1797602177.1, "heapMB": 18.49, "nodes": 671, "listeners": 55, "docs": 5}
+{"step": "pz_zcomp", "it": 24, "win": true, "sec": 3.9, "newErrors": [], "http4xx": [], "note": "", "t": 1797602181.0, "heapMB": 20.88, "nodes": 376, "listeners": 110, "docs": 1}
+{"step": "pz_asong", "it": 24, "win": true, "sec": 3.6, "newErrors": [], "http4xx": [], "note": "", "t": 1797602184.6, "heapMB": 20.12, "nodes": 552, "listeners": 82, "docs": 1}
+{"step": "pz_zthrone", "it": 24, "win": true, "sec": 4.2, "newErrors": [], "http4xx": [], "note": "", "t": 1797602188.8, "heapMB": 20.1, "nodes": 847, "listeners": 107, "docs": 1}
+{"step": "pz_pliar", "it": 24, "win": true, "sec": 3.9, "newErrors": [], "http4xx": [], "note": "", "t": 1797602192.6, "heapMB": 19.87, "nodes": 386, "listeners": 81, "docs": 1}
+{"step": "pz_zcur", "it": 24, "win": true, "sec": 9.0, "newErrors": [], "http4xx": [], "note": "", "t": 1797602201.7, "heapMB": 20.03, "nodes": 360, "listeners": 92, "docs": 1}
+{"step": "p05_lever", "it": 24, "loaded": true, "sec": 1.6, "newErrors": [], "note": "", "t": 1797602203.3, "heapMB": 17.94, "nodes": 96, "listeners": 31, "docs": 1}
+{"step": "p57_a01_stages", "it": 24, "loaded": true, "sec": 1.6, "newErrors": [], "note": "", "t": 1797602205.0, "heapMB": 18.42, "nodes": 232, "listeners": 35, "docs": 3}
+{"step": "NEUROGENESIS", "it": 24, "loaded": true, "sec": 1.9, "newErrors": [], "note": "", "t": 1797602206.9, "heapMB": 19.02, "nodes": 671, "listeners": 55, "docs": 5}
+{"step": "pz_zcomp", "it": 25, "win": true, "sec": 3.7, "newErrors": [], "http4xx": [], "note": "", "t": 1797602210.6, "heapMB": 21.46, "nodes": 376, "listeners": 110, "docs": 1}
+{"step": "pz_asong", "it": 25, "win": true, "sec": 3.6, "newErrors": [], "http4xx": [], "note": "", "t": 1797602214.2, "heapMB": 20.42, "nodes": 995, "listeners": 160, "docs": 1}
+{"step": "pz_zthrone", "it": 25, "win": true, "sec": 4.1, "newErrors": [], "http4xx": [], "note": "", "t": 1797602218.3, "heapMB": 21.25, "nodes": 1290, "listeners": 185, "docs": 1}
+{"step": "pz_pliar", "it": 25, "win": true, "sec": 3.9, "newErrors": [], "http4xx": [], "note": "", "t": 1797602222.1, "heapMB": 20.12, "nodes": 349, "listeners": 81, "docs": 1}
+{"step": "pz_zcur", "it": 25, "win": true, "sec": 8.6, "newErrors": [], "http4xx": [], "note": "", "t": 1797602230.7, "heapMB": 20.53, "nodes": 360, "listeners": 92, "docs": 1}
+{"step": "p05_lever", "it": 25, "loaded": true, "sec": 1.6, "newErrors": [], "note": "", "t": 1797602232.3, "heapMB": 18.54, "nodes": 96, "listeners": 31, "docs": 1}
+{"step": "p57_a01_stages", "it": 25, "loaded": true, "sec": 1.6, "newErrors": [], "note": "", "t": 1797602233.9, "heapMB": 19.02, "nodes": 232, "listeners": 35, "docs": 3}
+{"step": "NEUROGENESIS", "it": 25, "loaded": true, "sec": 1.9, "newErrors": [], "note": "", "t": 1797602235.7, "heapMB": 19.62, "nodes": 671, "listeners": 55, "docs": 5}
+{"step": "pz_zcomp", "it": 26, "win": true, "sec": 3.7, "newErrors": [], "http4xx": [], "note": "", "t": 1797602239.4, "heapMB": 22.1, "nodes": 424, "listeners": 110, "docs": 1}
+{"step": "pz_asong", "it": 26, "win": true, "sec": 3.6, "newErrors": [], "http4xx": [], "note": "", "t": 1797602243.0, "heapMB": 21.2, "nodes": 694, "listeners": 83, "docs": 1}
+{"step": "pz_zthrone", "it": 26, "win": true, "sec": 4.1, "newErrors": [], "http4xx": [], "note": "", "t": 1797602247.1, "heapMB": 20.96, "nodes": 269, "listeners": 84, "docs": 1}
+{"step": "pz_pliar", "it": 26, "win": true, "sec": 3.9, "newErrors": [], "http4xx": [], "note": "", "t": 1797602251.0, "heapMB": 22.59, "nodes": 570, "listeners": 107, "docs": 1}
+{"step": "pz_zcur", "it": 26, "win": true, "sec": 8.7, "newErrors": [], "http4xx": [], "note": "", "t": 1797602259.6, "heapMB": 20.85, "nodes": 371, "listeners": 93, "docs": 1}
+{"step": "p05_lever", "it": 26, "loaded": true, "sec": 1.6, "newErrors": [], "note": "", "t": 1797602261.2, "heapMB": 21.3, "nodes": 479, "listeners": 162, "docs": 3}
+{"step": "p57_a01_stages", "it": 26, "loaded": true, "sec": 1.6, "newErrors": [], "note": "", "t": 1797602262.8, "heapMB": 21.78, "nodes": 615, "listeners": 166, "docs": 5}
+{"step": "NEUROGENESIS", "it": 26, "loaded": true, "sec": 1.8, "newErrors": [], "note": "", "t": 1797602264.6, "heapMB": 19.08, "nodes": 431, "listeners": 17, "docs": 1}
+{"step": "pz_zcomp", "it": 27, "win": true, "sec": 3.7, "newErrors": [], "http4xx": [], "note": "", "t": 1797602268.4, "heapMB": 22.28, "nodes": 376, "listeners": 110, "docs": 1}
+{"step": "pz_asong", "it": 27, "win": true, "sec": 3.6, "newErrors": [], "http4xx": [], "note": "", "t": 1797602271.9, "heapMB": 21.6, "nodes": 995, "listeners": 160, "docs": 1}
+{"step": "pz_zthrone", "it": 27, "win": true, "sec": 4.1, "newErrors": [], "http4xx": [], "note": "", "t": 1797602276.0, "heapMB": 21.05, "nodes": 269, "listeners": 84, "docs": 1}
+{"step": "pz_pliar", "it": 27, "win": true, "sec": 3.9, "newErrors": [], "http4xx": [], "note": "", "t": 1797602279.9, "heapMB": 21.3, "nodes": 570, "listeners": 107, "docs": 1}
+{"step": "pz_zcur", "it": 27, "win": true, "sec": 8.5, "newErrors": [], "http4xx": [], "note": "", "t": 1797602288.4, "heapMB": 21.35, "nodes": 371, "listeners": 93, "docs": 1}
+{"step": "p05_lever", "it": 27, "loaded": true, "sec": 1.7, "newErrors": [], "note": "", "t": 1797602290.1, "heapMB": 21.8, "nodes": 479, "listeners": 162, "docs": 3}
+{"step": "p57_a01_stages", "it": 27, "loaded": true, "sec": 1.6, "newErrors": [], "note": "", "t": 1797602291.7, "heapMB": 22.28, "nodes": 615, "listeners": 166, "docs": 5}
+{"step": "NEUROGENESIS", "it": 27, "loaded": true, "sec": 1.8, "newErrors": [], "note": "", "t": 1797602293.5, "heapMB": 19.61, "nodes": 431, "listeners": 17, "docs": 1}
+{"step": "pz_zcomp", "it": 28, "win": true, "sec": 3.8, "newErrors": [], "http4xx": [], "note": "", "t": 1797602297.2, "heapMB": 22.15, "nodes": 376, "listeners": 110, "docs": 1}
+{"step": "pz_asong", "it": 28, "win": true, "sec": 3.6, "newErrors": [], "http4xx": [], "note": "", "t": 1797602300.8, "heapMB": 22.11, "nodes": 995, "listeners": 160, "docs": 1}
+{"step": "pz_zthrone", "it": 28, "win": true, "sec": 4.0, "newErrors": [], "http4xx": [], "note": "", "t": 1797602304.8, "heapMB": 21.58, "nodes": 269, "listeners": 84, "docs": 1}
+{"step": "pz_pliar", "it": 28, "win": true, "sec": 3.7, "newErrors": [], "http4xx": [], "note": "", "t": 1797602308.5, "heapMB": 21.79, "nodes": 570, "listeners": 107, "docs": 1}
+{"step": "pz_zcur", "it": 28, "win": true, "sec": 8.4, "newErrors": [], "http4xx": [], "note": "", "t": 1797602316.9, "heapMB": 21.89, "nodes": 367, "listeners": 93, "docs": 1}
+{"step": "p05_lever", "it": 28, "loaded": true, "sec": 1.7, "newErrors": [], "note": "", "t": 1797602318.6, "heapMB": 22.33, "nodes": 475, "listeners": 162, "docs": 3}
+{"step": "p57_a01_stages", "it": 28, "loaded": true, "sec": 1.6, "newErrors": [], "note": "", "t": 1797602320.2, "heapMB": 22.82, "nodes": 611, "listeners": 166, "docs": 5}
+{"step": "NEUROGENESIS", "it": 28, "loaded": true, "sec": 1.8, "newErrors": [], "note": "", "t": 1797602322.1, "heapMB": 19.92, "nodes": 431, "listeners": 17, "docs": 1}
+{"step": "pz_zcomp", "it": 29, "win": true, "sec": 3.8, "newErrors": [], "http4xx": [], "note": "", "t": 1797602325.9, "heapMB": 22.39, "nodes": 376, "listeners": 110, "docs": 1}
+{"step": "pz_asong", "it": 29, "win": true, "sec": 3.6, "newErrors": [], "http4xx": [], "note": "", "t": 1797602329.5, "heapMB": 23.73, "nodes": 995, "listeners": 160, "docs": 1}
+{"step": "pz_zthrone", "it": 29, "win": true, "sec": 3.9, "newErrors": [], "http4xx": [], "note": "", "t": 1797602333.4, "heapMB": 23.43, "nodes": 1290, "listeners": 185, "docs": 1}
+{"step": "pz_pliar", "it": 29, "win": true, "sec": 3.8, "newErrors": [], "http4xx": [], "note": "", "t": 1797602337.2, "heapMB": 22.19, "nodes": 287, "listeners": 80, "docs": 1}
+{"step": "pz_zcur", "it": 29, "win": true, "sec": 8.4, "newErrors": [], "http4xx": [], "note": "", "t": 1797602345.6, "heapMB": 22.52, "nodes": 517, "listeners": 100, "docs": 1}
+{"step": "p05_lever", "it": 29, "loaded": true, "sec": 1.6, "newErrors": [], "note": "", "t": 1797602347.2, "heapMB": 22.96, "nodes": 625, "listeners": 169, "docs": 3}
+{"step": "p57_a01_stages", "it": 29, "loaded": true, "sec": 1.6, "newErrors": [], "note": "", "t": 1797602348.8, "heapMB": 23.45, "nodes": 761, "listeners": 173, "docs": 5}
+{"step": "NEUROGENESIS", "it": 29, "loaded": true, "sec": 1.9, "newErrors": [], "note": "", "t": 1797602350.7, "heapMB": 24.04, "nodes": 1200, "listeners": 193, "docs": 7}
+{"step": "pz_zcomp", "it": 30, "win": true, "sec": 3.7, "newErrors": [], "http4xx": [], "note": "", "t": 1797602354.4, "heapMB": 23.65, "nodes": 376, "listeners": 110, "docs": 1}
+{"step": "pz_asong", "it": 30, "win": true, "sec": 3.5, "newErrors": [], "http4xx": [], "note": "", "t": 1797602357.9, "heapMB": 23.13, "nodes": 995, "listeners": 160, "docs": 1}
+{"step": "pz_zthrone", "it": 30, "win": true, "sec": 4.0, "newErrors": [], "http4xx": [], "note": "", "t": 1797602361.9, "heapMB": 22.64, "nodes": 269, "listeners": 84, "docs": 1}
+{"step": "pz_pliar", "it": 30, "win": true, "sec": 3.8, "newErrors": [], "http4xx": [], "note": "", "t": 1797602365.7, "heapMB": 22.9, "nodes": 570, "listeners": 107, "docs": 1}
+{"step": "pz_zcur", "it": 30, "win": true, "sec": 8.6, "newErrors": [], "http4xx": [], "note": "", "t": 1797602374.3, "heapMB": 22.77, "nodes": 354, "listeners": 92, "docs": 1}
+{"step": "p05_lever", "it": 30, "loaded": true, "sec": 1.6, "newErrors": [], "note": "", "t": 1797602375.9, "heapMB": 20.92, "nodes": 96, "listeners": 31, "docs": 1}
+{"step": "p57_a01_stages", "it": 30, "loaded": true, "sec": 1.6, "newErrors": [], "note": "", "t": 1797602377.5, "heapMB": 21.4, "nodes": 232, "listeners": 35, "docs": 3}
+{"step": "NEUROGENESIS", "it": 30, "loaded": true, "sec": 1.8, "newErrors": [], "note": "", "t": 1797602379.4, "heapMB": 22.0, "nodes": 671, "listeners": 55, "docs": 5}
+{"step": "pz_zcomp", "it": 31, "win": true, "sec": 3.6, "newErrors": [], "http4xx": [], "note": "", "t": 1797602383.0, "heapMB": 24.54, "nodes": 376, "listeners": 110, "docs": 1}
+{"step": "pz_asong", "it": 31, "win": true, "sec": 3.6, "newErrors": [], "http4xx": [], "note": "", "t": 1797602386.6, "heapMB": 23.71, "nodes": 552, "listeners": 82, "docs": 1}
+{"step": "pz_zthrone", "it": 31, "win": true, "sec": 4.1, "newErrors": [], "http4xx": [], "note": "", "t": 1797602390.7, "heapMB": 23.57, "nodes": 847, "listeners": 107, "docs": 1}
+{"step": "pz_pliar", "it": 31, "win": true, "sec": 3.8, "newErrors": [], "http4xx": [], "note": "", "t": 1797602394.5, "heapMB": 23.52, "nodes": 386, "listeners": 81, "docs": 1}
+{"step": "pz_zcur", "it": 31, "win": true, "sec": 8.5, "newErrors": [], "http4xx": [], "note": "", "t": 1797602403.0, "heapMB": 23.18, "nodes": 319, "listeners": 92, "docs": 1}
+{"step": "p05_lever", "it": 31, "loaded": true, "sec": 1.6, "newErrors": [], "note": "", "t": 1797602404.6, "heapMB": 23.62, "nodes": 427, "listeners": 161, "docs": 3}
+{"step": "p57_a01_stages", "it": 31, "loaded": true, "sec": 1.6, "newErrors": [], "note": "", "t": 1797602406.2, "heapMB": 21.68, "nodes": 130, "listeners": 4, "docs": 1}
+{"step": "NEUROGENESIS", "it": 31, "loaded": true, "sec": 1.9, "newErrors": [], "note": "", "t": 1797602408.1, "heapMB": 22.28, "nodes": 569, "listeners": 24, "docs": 3}
+{"step": "pz_zcomp", "it": 32, "win": true, "sec": 4.0, "newErrors": [], "http4xx": [], "note": "", "t": 1797602412.1, "heapMB": 24.0, "nodes": 424, "listeners": 110, "docs": 1}
+{"step": "pz_asong", "it": 32, "win": true, "sec": 3.6, "newErrors": [], "http4xx": [], "note": "", "t": 1797602415.7, "heapMB": 24.25, "nodes": 1043, "listeners": 160, "docs": 1}
+{"step": "pz_zthrone", "it": 32, "win": true, "sec": 4.0, "newErrors": [], "http4xx": [], "note": "", "t": 1797602419.7, "heapMB": 24.52, "nodes": 1338, "listeners": 185, "docs": 1}
+{"step": "pz_pliar", "it": 32, "win": true, "sec": 3.9, "newErrors": [], "http4xx": [], "note": "", "t": 1797602423.6, "heapMB": 24.38, "nodes": 570, "listeners": 107, "docs": 1}
+{"step": "pz_zcur", "it": 32, "win": true, "sec": 8.5, "newErrors": [], "http4xx": [], "note": "", "t": 1797602432.1, "heapMB": 24.72, "nodes": 371, "listeners": 93, "docs": 1}
+{"step": "p05_lever", "it": 32, "loaded": true, "sec": 1.6, "newErrors": [], "note": "", "t": 1797602433.7, "heapMB": 21.98, "nodes": 96, "listeners": 31, "docs": 1}
+{"step": "p57_a01_stages", "it": 32, "loaded": true, "sec": 1.6, "newErrors": [], "note": "", "t": 1797602435.3, "heapMB": 22.47, "nodes": 232, "listeners": 35, "docs": 3}
+{"step": "NEUROGENESIS", "it": 32, "loaded": true, "sec": 1.8, "newErrors": [], "note": "", "t": 1797602437.1, "heapMB": 23.07, "nodes": 671, "listeners": 55, "docs": 5}
+{"step": "pz_zcomp", "it": 33, "win": true, "sec": 3.7, "newErrors": [], "http4xx": [], "note": "", "t": 1797602440.8, "heapMB": 25.12, "nodes": 376, "listeners": 110, "docs": 1}
+{"step": "pz_asong", "it": 33, "win": true, "sec": 3.6, "newErrors": [], "http4xx": [], "note": "", "t": 1797602444.4, "heapMB": 25.18, "nodes": 552, "listeners": 82, "docs": 1}
+{"step": "pz_zthrone", "it": 33, "win": true, "sec": 4.0, "newErrors": [], "http4xx": [], "note": "", "t": 1797602448.4, "heapMB": 24.61, "nodes": 847, "listeners": 107, "docs": 1}
+{"step": "pz_pliar", "it": 33, "win": true, "sec": 3.9, "newErrors": [], "http4xx": [], "note": "", "t": 1797602452.3, "heapMB": 25.88, "nodes": 386, "listeners": 81, "docs": 1}
+{"step": "pz_zcur", "it": 33, "win": true, "sec": 8.5, "newErrors": [], "http4xx": [], "note": "", "t": 1797602460.8, "heapMB": 25.4, "nodes": 367, "listeners": 93, "docs": 1}
+{"step": "p05_lever", "it": 33, "loaded": true, "sec": 1.6, "newErrors": [], "note": "", "t": 1797602462.4, "heapMB": 22.74, "nodes": 96, "listeners": 31, "docs": 1}
+{"step": "p57_a01_stages", "it": 33, "loaded": true, "sec": 1.6, "newErrors": [], "note": "", "t": 1797602464.0, "heapMB": 23.22, "nodes": 232, "listeners": 35, "docs": 3}
+{"step": "NEUROGENESIS", "it": 33, "loaded": true, "sec": 1.8, "newErrors": [], "note": "", "t": 1797602465.8, "heapMB": 23.82, "nodes": 671, "listeners": 55, "docs": 5}
+{"step": "pz_zcomp", "it": 34, "win": true, "sec": 3.8, "newErrors": [], "http4xx": [], "note": "", "t": 1797602469.6, "heapMB": 26.3, "nodes": 424, "listeners": 110, "docs": 1}
+{"step": "pz_asong", "it": 34, "win": true, "sec": 3.6, "newErrors": [], "http4xx": [], "note": "", "t": 1797602473.2, "heapMB": 26.6, "nodes": 1043, "listeners": 160, "docs": 1}
+{"step": "pz_zthrone", "it": 34, "win": true, "sec": 4.0, "newErrors": [], "http4xx": [], "note": "", "t": 1797602477.2, "heapMB": 25.77, "nodes": 1338, "listeners": 185, "docs": 1}
+{"step": "pz_pliar", "it": 34, "win": true, "sec": 3.9, "newErrors": [], "http4xx": [], "note": "", "t": 1797602481.1, "heapMB": 24.98, "nodes": 349, "listeners": 80, "docs": 1}
+{"step": "pz_zcur", "it": 34, "win": true, "sec": 8.9, "newErrors": [], "http4xx": [], "note": "", "t": 1797602490.0, "heapMB": 25.11, "nodes": 367, "listeners": 93, "docs": 1}
+{"step": "p05_lever", "it": 34, "loaded": true, "sec": 1.6, "newErrors": [], "note": "", "t": 1797602491.6, "heapMB": 23.27, "nodes": 96, "listeners": 31, "docs": 1}
+{"step": "p57_a01_stages", "it": 34, "loaded": true, "sec": 1.6, "newErrors": [], "note": "", "t": 1797602493.2, "heapMB": 23.75, "nodes": 232, "listeners": 35, "docs": 3}
+{"step": "NEUROGENESIS", "it": 34, "loaded": true, "sec": 1.9, "newErrors": [], "note": "", "t": 1797602495.1, "heapMB": 24.35, "nodes": 671, "listeners": 55, "docs": 5}
+{"step": "pz_zcomp", "it": 35, "win": true, "sec": 3.8, "newErrors": [], "http4xx": [], "note": "", "t": 1797602498.9, "heapMB": 26.73, "nodes": 376, "listeners": 110, "docs": 1}
+{"step": "pz_asong", "it": 35, "win": true, "sec": 3.7, "newErrors": [], "http4xx": [], "note": "", "t": 1797602502.6, "heapMB": 26.44, "nodes": 995, "listeners": 160, "docs": 1}
+{"step": "pz_zthrone", "it": 35, "win": true, "sec": 3.8, "newErrors": [], "http4xx": [], "note": "", "t": 1797602506.4, "heapMB": 25.82, "nodes": 1290, "listeners": 185, "docs": 1}
+{"step": "pz_pliar", "it": 35, "win": true, "sec": 3.9, "newErrors": [], "http4xx": [], "note": "", "t": 1797602510.3, "heapMB": 25.5, "nodes": 349, "listeners": 81, "docs": 1}
+{"step": "pz_zcur", "it": 35, "win": true, "sec": 8.5, "newErrors": [], "http4xx": [], "note": "", "t": 1797602518.8, "heapMB": 25.83, "nodes": 641, "listeners": 112, "docs": 1}
+{"step": "p05_lever", "it": 35, "loaded": true, "sec": 1.7, "newErrors": [], "note": "", "t": 1797602520.5, "heapMB": 23.82, "nodes": 96, "listeners": 31, "docs": 1}
+{"step": "p57_a01_stages", "it": 35, "loaded": true, "sec": 1.6, "newErrors": [], "note": "", "t": 1797602522.1, "heapMB": 24.3, "nodes": 232, "listeners": 35, "docs": 3}
+{"step": "NEUROGENESIS", "it": 35, "loaded": true, "sec": 1.9, "newErrors": [], "note": "", "t": 1797602524.0, "heapMB": 24.9, "nodes": 671, "listeners": 55, "docs": 5}
+{"step": "pz_zcomp", "it": 36, "win": true, "sec": 3.8, "newErrors": [], "http4xx": [], "note": "", "t": 1797602527.8, "heapMB": 27.43, "nodes": 806, "listeners": 111, "docs": 2}
+{"step": "pz_asong", "it": 36, "win": true, "sec": 3.5, "newErrors": [], "http4xx": [], "note": "", "t": 1797602531.3, "heapMB": 26.82, "nodes": 1425, "listeners": 161, "docs": 2}
+{"step": "pz_zthrone", "it": 36, "win": true, "sec": 3.9, "newErrors": [], "http4xx": [], "note": "", "t": 1797602535.1, "heapMB": 25.95, "nodes": 269, "listeners": 84, "docs": 1}
+{"step": "pz_pliar", "it": 36, "win": true, "sec": 3.8, "newErrors": [], "http4xx": [], "note": "", "t": 1797602539.0, "heapMB": 26.3, "nodes": 570, "listeners": 107, "docs": 1}
+{"step": "pz_zcur", "it": 36, "win": true, "sec": 8.5, "newErrors": [], "http4xx": [], "note": "", "t": 1797602547.4, "heapMB": 25.84, "nodes": 319, "listeners": 92, "docs": 1}
+{"step": "p05_lever", "it": 36, "loaded": true, "sec": 1.6, "newErrors": [], "note": "", "t": 1797602549.1, "heapMB": 24.33, "nodes": 96, "listeners": 31, "docs": 1}
+{"step": "p57_a01_stages", "it": 36, "loaded": true, "sec": 1.6, "newErrors": [], "note": "", "t": 1797602550.7, "heapMB": 24.82, "nodes": 232, "listeners": 35, "docs": 3}
+{"step": "NEUROGENESIS", "it": 36, "loaded": true, "sec": 1.9, "newErrors": [], "note": "", "t": 1797602552.6, "heapMB": 25.41, "nodes": 671, "listeners": 55, "docs": 5}
+{"step": "pz_zcomp", "it": 37, "win": true, "sec": 3.7, "newErrors": [], "http4xx": [], "note": "", "t": 1797602556.2, "heapMB": 27.86, "nodes": 376, "listeners": 110, "docs": 1}
+{"step": "pz_asong", "it": 37, "win": true, "sec": 3.6, "newErrors": [], "http4xx": [], "note": "", "t": 1797602559.8, "heapMB": 27.67, "nodes": 552, "listeners": 82, "docs": 1}
+{"step": "pz_zthrone", "it": 37, "win": true, "sec": 3.8, "newErrors": [], "http4xx": [], "note": "", "t": 1797602563.6, "heapMB": 26.49, "nodes": 269, "listeners": 84, "docs": 1}
+{"step": "pz_pliar", "it": 37, "win": true, "sec": 3.7, "newErrors": [], "http4xx": [], "note": "", "t": 1797602567.4, "heapMB": 26.82, "nodes": 570, "listeners": 107, "docs": 1}
+{"step": "pz_zcur", "it": 37, "win": true, "sec": 8.5, "newErrors": [], "http4xx": [], "note": "", "t": 1797602575.9, "heapMB": 27.31, "nodes": 371, "listeners": 93, "docs": 1}
+{"step": "p05_lever", "it": 37, "loaded": true, "sec": 1.6, "newErrors": [], "note": "", "t": 1797602577.5, "heapMB": 24.86, "nodes": 96, "listeners": 31, "docs": 1}
+{"step": "p57_a01_stages", "it": 37, "loaded": true, "sec": 1.6, "newErrors": [], "note": "", "t": 1797602579.1, "heapMB": 25.35, "nodes": 232, "listeners": 35, "docs": 3}
+{"step": "NEUROGENESIS", "it": 37, "loaded": true, "sec": 1.8, "newErrors": [], "note": "", "t": 1797602580.9, "heapMB": 25.95, "nodes": 671, "listeners": 55, "docs": 5}
+{"step": "pz_zcomp", "it": 38, "win": true, "sec": 3.7, "newErrors": [], "http4xx": [], "note": "", "t": 1797602584.6, "heapMB": 28.18, "nodes": 376, "listeners": 110, "docs": 1}
+{"step": "pz_asong", "it": 38, "win": true, "sec": 3.5, "newErrors": [], "http4xx": [], "note": "", "t": 1797602588.2, "heapMB": 27.57, "nodes": 995, "listeners": 160, "docs": 1}
+{"step": "pz_zthrone", "it": 38, "win": true, "sec": 3.8, "newErrors": [], "http4xx": [], "note": "", "t": 1797602592.0, "heapMB": 26.91, "nodes": 269, "listeners": 84, "docs": 1}
+{"step": "pz_pliar", "it": 38, "win": true, "sec": 3.8, "newErrors": [], "http4xx": [], "note": "", "t": 1797602595.8, "heapMB": 27.82, "nodes": 570, "listeners": 107, "docs": 1}
+{"step": "pz_zcur", "it": 38, "win": true, "sec": 8.5, "newErrors": [], "http4xx": [], "note": "", "t": 1797602604.3, "heapMB": 27.24, "nodes": 371, "listeners": 93, "docs": 1}
+{"step": "p05_lever", "it": 38, "loaded": true, "sec": 1.6, "newErrors": [], "note": "", "t": 1797602606.0, "heapMB": 27.69, "nodes": 479, "listeners": 162, "docs": 3}
+{"step": "p57_a01_stages", "it": 38, "loaded": true, "sec": 1.6, "newErrors": [], "note": "", "t": 1797602607.6, "heapMB": 25.48, "nodes": 130, "listeners": 4, "docs": 1}
+{"step": "NEUROGENESIS", "it": 38, "loaded": true, "sec": 1.9, "newErrors": [], "note": "", "t": 1797602609.5, "heapMB": 26.08, "nodes": 569, "listeners": 24, "docs": 3}
+{"step": "pz_zcomp", "it": 39, "win": true, "sec": 4.2, "newErrors": [], "http4xx": [], "note": "", "t": 1797602613.6, "heapMB": 28.82, "nodes": 376, "listeners": 110, "docs": 1}
+{"step": "pz_asong", "it": 39, "win": true, "sec": 3.5, "newErrors": [], "http4xx": [], "note": "", "t": 1797602617.1, "heapMB": 28.22, "nodes": 995, "listeners": 160, "docs": 1}
+{"step": "pz_zthrone", "it": 39, "win": true, "sec": 4.0, "newErrors": [], "http4xx": [], "note": "", "t": 1797602621.2, "heapMB": 29.03, "nodes": 348, "listeners": 85, "docs": 1}
+{"step": "pz_pliar", "it": 39, "win": true, "sec": 3.7, "newErrors": [], "http4xx": [], "note": "", "t": 1797602624.9, "heapMB": 27.93, "nodes": 649, "listeners": 108, "docs": 1}
+{"step": "pz_zcur", "it": 39, "win": true, "sec": 8.5, "newErrors": [], "http4xx": [], "note": "", "t": 1797602633.4, "heapMB": 28.43, "nodes": 371, "listeners": 93, "docs": 1}
+{"step": "p05_lever", "it": 39, "loaded": true, "sec": 1.7, "newErrors": [], "note": "", "t": 1797602635.1, "heapMB": 25.71, "nodes": 96, "listeners": 31, "docs": 1}
+{"step": "p57_a01_stages", "it": 39, "loaded": true, "sec": 1.6, "newErrors": [], "note": "", "t": 1797602636.7, "heapMB": 26.19, "nodes": 232, "listeners": 35, "docs": 3}
+{"step": "NEUROGENESIS", "it": 39, "loaded": true, "sec": 2.0, "newErrors": [], "note": "", "t": 1797602638.7, "heapMB": 26.79, "nodes": 671, "listeners": 55, "docs": 5}
+{"step": "pz_zcomp", "it": 40, "win": true, "sec": 3.8, "newErrors": [], "http4xx": [], "note": "", "t": 1797602642.6, "heapMB": 27.98, "nodes": 376, "listeners": 110, "docs": 1}
+{"step": "pz_asong", "it": 40, "win": true, "sec": 3.6, "newErrors": [], "http4xx": [], "note": "", "t": 1797602646.1, "heapMB": 29.55, "nodes": 995, "listeners": 160, "docs": 1}
+{"step": "pz_zthrone", "it": 40, "win": true, "sec": 3.8, "newErrors": [], "http4xx": [], "note": "", "t": 1797602650.0, "heapMB": 29.48, "nodes": 348, "listeners": 85, "docs": 1}
+{"step": "pz_pliar", "it": 40, "win": true, "sec": 3.9, "newErrors": [], "http4xx": [], "note": "", "t": 1797602653.9, "heapMB": 28.38, "nodes": 649, "listeners": 108, "docs": 1}
+{"step": "pz_zcur", "it": 40, "win": true, "sec": 8.5, "newErrors": [], "http4xx": [], "note": "", "t": 1797602662.4, "heapMB": 28.04, "nodes": 319, "listeners": 92, "docs": 1}
+{"step": "p05_lever", "it": 40, "loaded": true, "sec": 1.7, "newErrors": [], "note": "", "t": 1797602664.1, "heapMB": 26.53, "nodes": 96, "listeners": 31, "docs": 1}
+{"step": "p57_a01_stages", "it": 40, "loaded": true, "sec": 1.6, "newErrors": [], "note": "", "t": 1797602665.7, "heapMB": 27.02, "nodes": 232, "listeners": 35, "docs": 3}
+{"step": "NEUROGENESIS", "it": 40, "loaded": true, "sec": 1.8, "newErrors": [], "note": "", "t": 1797602667.5, "heapMB": 27.62, "nodes": 671, "listeners": 55, "docs": 5}
+{"step": "pz_zcomp", "it": 41, "win": true, "sec": 4.1, "newErrors": [], "http4xx": [], "note": "", "t": 1797602671.6, "heapMB": 29.29, "nodes": 376, "listeners": 110, "docs": 1}
+{"step": "pz_asong", "it": 41, "win": true, "sec": 3.5, "newErrors": [], "http4xx": [], "note": "", "t": 1797602675.1, "heapMB": 28.99, "nodes": 995, "listeners": 160, "docs": 1}
+{"step": "pz_zthrone", "it": 41, "win": true, "sec": 4.0, "newErrors": [], "http4xx": [], "note": "", "t": 1797602679.1, "heapMB": 30.02, "nodes": 352, "listeners": 85, "docs": 1}
+{"step": "pz_pliar", "it": 41, "win": true, "sec": 3.8, "newErrors": [], "http4xx": [], "note": "", "t": 1797602682.9, "heapMB": 28.92, "nodes": 653, "listeners": 108, "docs": 1}
+{"step": "pz_zcur", "it": 41, "win": true, "sec": 8.5, "newErrors": [], "http4xx": [], "note": "", "t": 1797602691.4, "heapMB": 28.52, "nodes": 319, "listeners": 92, "docs": 1}
+{"step": "p05_lever", "it": 41, "loaded": true, "sec": 1.6, "newErrors": [], "note": "", "t": 1797602693.0, "heapMB": 28.97, "nodes": 427, "listeners": 161, "docs": 3}
+{"step": "p57_a01_stages", "it": 41, "loaded": true, "sec": 1.6, "newErrors": [], "note": "", "t": 1797602694.6, "heapMB": 27.01, "nodes": 130, "listeners": 4, "docs": 1}
+{"step": "NEUROGENESIS", "it": 41, "loaded": true, "sec": 1.8, "newErrors": [], "note": "", "t": 1797602696.4, "heapMB": 27.61, "nodes": 569, "listeners": 24, "docs": 3}
+{"step": "pz_zcomp", "it": 42, "win": true, "sec": 3.9, "newErrors": [], "http4xx": [], "note": "", "t": 1797602700.3, "heapMB": 29.33, "nodes": 376, "listeners": 110, "docs": 1}
+{"step": "pz_asong", "it": 42, "win": true, "sec": 3.7, "newErrors": [], "http4xx": [], "note": "", "t": 1797602704.0, "heapMB": 30.87, "nodes": 995, "listeners": 160, "docs": 1}
+{"step": "pz_zthrone", "it": 42, "win": true, "sec": 4.1, "newErrors": [], "http4xx": [], "note": "", "t": 1797602708.1, "heapMB": 29.15, "nodes": 269, "listeners": 84, "docs": 1}
+{"step": "pz_pliar", "it": 42, "win": true, "sec": 4.0, "newErrors": [], "http4xx": [], "note": "", "t": 1797602712.1, "heapMB": 29.61, "nodes": 570, "listeners": 107, "docs": 1}
+{"step": "pz_zcur", "it": 42, "win": true, "sec": 8.6, "newErrors": [], "http4xx": [], "note": "", "t": 1797602720.7, "heapMB": 29.33, "nodes": 371, "listeners": 93, "docs": 1}
+{"step": "p05_lever", "it": 42, "loaded": true, "sec": 1.6, "newErrors": [], "note": "", "t": 1797602722.3, "heapMB": 27.53, "nodes": 96, "listeners": 31, "docs": 1}
+{"step": "p57_a01_stages", "it": 42, "loaded": true, "sec": 1.6, "newErrors": [], "note": "", "t": 1797602723.9, "heapMB": 28.01, "nodes": 232, "listeners": 35, "docs": 3}
+{"step": "NEUROGENESIS", "it": 42, "loaded": true, "sec": 1.7, "newErrors": [], "note": "", "t": 1797602725.7, "heapMB": 28.61, "nodes": 671, "listeners": 55, "docs": 5}
+{"step": "pz_zcomp", "it": 43, "win": true, "sec": 3.7, "newErrors": [], "http4xx": [], "note": "", "t": 1797602729.4, "heapMB": 31.02, "nodes": 376, "listeners": 110, "docs": 1}
+{"step": "pz_asong", "it": 43, "win": true, "sec": 3.6, "newErrors": [], "http4xx": [], "note": "", "t": 1797602733.0, "heapMB": 30.25, "nodes": 995, "listeners": 160, "docs": 1}
+{"step": "pz_zthrone", "it": 43, "win": true, "sec": 3.9, "newErrors": [], "http4xx": [], "note": "", "t": 1797602736.8, "heapMB": 29.57, "nodes": 269, "listeners": 84, "docs": 1}
+{"step": "pz_pliar", "it": 43, "win": true, "sec": 3.9, "newErrors": [], "http4xx": [], "note": "", "t": 1797602740.7, "heapMB": 31.29, "nodes": 570, "listeners": 107, "docs": 1}
+{"step": "pz_zcur", "it": 43, "win": true, "sec": 8.5, "newErrors": [], "http4xx": [], "note": "", "t": 1797602749.2, "heapMB": 29.88, "nodes": 367, "listeners": 93, "docs": 1}
+{"step": "p05_lever", "it": 43, "loaded": true, "sec": 1.6, "newErrors": [], "note": "", "t": 1797602750.9, "heapMB": 30.33, "nodes": 475, "listeners": 162, "docs": 3}
+{"step": "p57_a01_stages", "it": 43, "loaded": true, "sec": 1.6, "newErrors": [], "note": "", "t": 1797602752.4, "heapMB": 27.85, "nodes": 130, "listeners": 4, "docs": 1}
+{"step": "NEUROGENESIS", "it": 43, "loaded": true, "sec": 1.8, "newErrors": [], "note": "", "t": 1797602754.2, "heapMB": 28.45, "nodes": 569, "listeners": 24, "docs": 3}
+{"step": "pz_zcomp", "it": 44, "win": true, "sec": 3.8, "newErrors": [], "http4xx": [], "note": "", "t": 1797602758.0, "heapMB": 31.1, "nodes": 376, "listeners": 110, "docs": 1}
+{"step": "pz_asong", "it": 44, "win": true, "sec": 3.5, "newErrors": [], "http4xx": [], "note": "", "t": 1797602761.6, "heapMB": 30.57, "nodes": 995, "listeners": 160, "docs": 1}
+{"step": "pz_zthrone", "it": 44, "win": true, "sec": 3.8, "newErrors": [], "http4xx": [], "note": "", "t": 1797602765.4, "heapMB": 30.1, "nodes": 269, "listeners": 84, "docs": 1}
+{"step": "pz_pliar", "it": 44, "win": true, "sec": 3.7, "newErrors": [], "http4xx": [], "note": "", "t": 1797602769.1, "heapMB": 30.75, "nodes": 570, "listeners": 107, "docs": 1}
+{"step": "pz_zcur", "it": 44, "win": true, "sec": 8.5, "newErrors": [], "http4xx": [], "note": "", "t": 1797602777.6, "heapMB": 31.06, "nodes": 371, "listeners": 93, "docs": 1}
+{"step": "p05_lever", "it": 44, "loaded": true, "sec": 1.7, "newErrors": [], "note": "", "t": 1797602779.3, "heapMB": 28.59, "nodes": 96, "listeners": 31, "docs": 1}
+{"step": "p57_a01_stages", "it": 44, "loaded": true, "sec": 1.7, "newErrors": [], "note": "", "t": 1797602781.0, "heapMB": 29.08, "nodes": 232, "listeners": 35, "docs": 3}
+{"step": "NEUROGENESIS", "it": 44, "loaded": true, "sec": 1.8, "newErrors": [], "note": "", "t": 1797602782.8, "heapMB": 29.68, "nodes": 671, "listeners": 55, "docs": 5}
+{"step": "pz_zcomp", "it": 45, "win": true, "sec": 3.9, "newErrors": [], "http4xx": [], "note": "", "t": 1797602786.6, "heapMB": 30.96, "nodes": 376, "listeners": 110, "docs": 1}
+{"step": "pz_asong", "it": 45, "win": true, "sec": 3.6, "newErrors": [], "http4xx": [], "note": "", "t": 1797602790.2, "heapMB": 30.83, "nodes": 995, "listeners": 160, "docs": 1}
+{"step": "pz_zthrone", "it": 45, "win": true, "sec": 3.9, "newErrors": [], "http4xx": [], "note": "", "t": 1797602794.2, "heapMB": 31.8, "nodes": 1290, "listeners": 185, "docs": 1}
+{"step": "pz_pliar", "it": 45, "win": true, "sec": 3.9, "newErrors": [], "http4xx": [], "note": "", "t": 1797602798.1, "heapMB": 30.86, "nodes": 349, "listeners": 81, "docs": 1}
+{"step": "pz_zcur", "it": 45, "win": true, "sec": 8.5, "newErrors": [], "http4xx": [], "note": "", "t": 1797602806.5, "heapMB": 31.58, "nodes": 363, "listeners": 92, "docs": 1}
+{"step": "p05_lever", "it": 45, "loaded": true, "sec": 1.6, "newErrors": [], "note": "", "t": 1797602808.2, "heapMB": 29.16, "nodes": 96, "listeners": 31, "docs": 1}
+{"step": "p57_a01_stages", "it": 45, "loaded": true, "sec": 1.6, "newErrors": [], "note": "", "t": 1797602809.8, "heapMB": 29.64, "nodes": 232, "listeners": 35, "docs": 3}
+{"step": "NEUROGENESIS", "it": 45, "loaded": true, "sec": 1.8, "newErrors": [], "note": "", "t": 1797602811.6, "heapMB": 30.24, "nodes": 671, "listeners": 55, "docs": 5}
+{"step": "pz_zcomp", "it": 46, "win": true, "sec": 3.8, "newErrors": [], "http4xx": [], "note": "", "t": 1797602815.4, "heapMB": 31.2, "nodes": 376, "listeners": 110, "docs": 1}
+{"step": "pz_asong", "it": 46, "win": true, "sec": 3.5, "newErrors": [], "http4xx": [], "note": "", "t": 1797602818.9, "heapMB": 32.78, "nodes": 995, "listeners": 160, "docs": 1}
+{"step": "pz_zthrone", "it": 46, "win": true, "sec": 4.1, "newErrors": [], "http4xx": [], "note": "", "t": 1797602823.0, "heapMB": 32.11, "nodes": 1290, "listeners": 185, "docs": 1}
+{"step": "pz_pliar", "it": 46, "win": true, "sec": 3.9, "newErrors": [], "http4xx": [], "note": "", "t": 1797602826.8, "heapMB": 32.75, "nodes": 349, "listeners": 80, "docs": 1}
+{"step": "pz_zcur", "it": 46, "win": true, "sec": 8.5, "newErrors": [], "http4xx": [], "note": "", "t": 1797602835.4, "heapMB": 31.5, "nodes": 367, "listeners": 93, "docs": 1}
+{"step": "p05_lever", "it": 46, "loaded": true, "sec": 1.6, "newErrors": [], "note": "", "t": 1797602837.0, "heapMB": 29.69, "nodes": 96, "listeners": 31, "docs": 1}
+{"step": "p57_a01_stages", "it": 46, "loaded": true, "sec": 1.6, "newErrors": [], "note": "", "t": 1797602838.6, "heapMB": 30.17, "nodes": 232, "listeners": 35, "docs": 3}
+{"step": "NEUROGENESIS", "it": 46, "loaded": true, "sec": 1.8, "newErrors": [], "note": "", "t": 1797602840.4, "heapMB": 30.77, "nodes": 671, "listeners": 55, "docs": 5}
+{"step": "pz_zcomp", "it": 47, "win": true, "sec": 3.7, "newErrors": [], "http4xx": [], "note": "", "t": 1797602844.1, "heapMB": 32.91, "nodes": 376, "listeners": 110, "docs": 1}
+{"step": "pz_asong", "it": 47, "win": true, "sec": 3.6, "newErrors": [], "http4xx": [], "note": "", "t": 1797602847.7, "heapMB": 33.42, "nodes": 995, "listeners": 160, "docs": 1}
+{"step": "pz_zthrone", "it": 47, "win": true, "sec": 3.8, "newErrors": [], "http4xx": [], "note": "", "t": 1797602851.5, "heapMB": 32.15, "nodes": 348, "listeners": 85, "docs": 1}
+{"step": "pz_pliar", "it": 47, "win": true, "sec": 3.9, "newErrors": [], "http4xx": [], "note": "", "t": 1797602855.4, "heapMB": 32.02, "nodes": 649, "listeners": 108, "docs": 1}
+{"step": "pz_zcur", "it": 47, "win": true, "sec": 8.4, "newErrors": [], "http4xx": [], "note": "", "t": 1797602863.8, "heapMB": 31.83, "nodes": 319, "listeners": 92, "docs": 1}
+{"step": "p05_lever", "it": 47, "loaded": true, "sec": 1.6, "newErrors": [], "note": "", "t": 1797602865.4, "heapMB": 32.28, "nodes": 427, "listeners": 161, "docs": 3}
+{"step": "p57_a01_stages", "it": 47, "loaded": true, "sec": 1.6, "newErrors": [], "note": "", "t": 1797602867.0, "heapMB": 32.76, "nodes": 563, "listeners": 165, "docs": 5}
+{"step": "NEUROGENESIS", "it": 47, "loaded": true, "sec": 2.0, "newErrors": [], "note": "", "t": 1797602869.0, "heapMB": 30.04, "nodes": 431, "listeners": 17, "docs": 1}
+{"step": "pz_zcomp", "it": 48, "win": true, "sec": 3.7, "newErrors": [], "http4xx": [], "note": "", "t": 1797602872.7, "heapMB": 32.68, "nodes": 380, "listeners": 110, "docs": 1}
+{"step": "pz_asong", "it": 48, "win": true, "sec": 3.5, "newErrors": [], "http4xx": [], "note": "", "t": 1797602876.3, "heapMB": 33.93, "nodes": 999, "listeners": 160, "docs": 1}
+{"step": "pz_zthrone", "it": 48, "win": true, "sec": 4.1, "newErrors": [], "http4xx": [], "note": "", "t": 1797602880.4, "heapMB": 33.09, "nodes": 1294, "listeners": 185, "docs": 1}
+{"step": "pz_pliar", "it": 48, "win": true, "sec": 3.9, "newErrors": [], "http4xx": [], "note": "", "t": 1797602884.3, "heapMB": 32.35, "nodes": 287, "listeners": 80, "docs": 1}
+{"step": "pz_zcur", "it": 48, "win": true, "sec": 8.5, "newErrors": [], "http4xx": [], "note": "", "t": 1797602892.7, "heapMB": 32.7, "nodes": 579, "listeners": 111, "docs": 1}
+{"step": "p05_lever", "it": 48, "loaded": true, "sec": 1.7, "newErrors": [], "note": "", "t": 1797602894.4, "heapMB": 33.15, "nodes": 687, "listeners": 180, "docs": 3}
+{"step": "p57_a01_stages", "it": 48, "loaded": true, "sec": 1.6, "newErrors": [], "note": "", "t": 1797602896.0, "heapMB": 33.64, "nodes": 823, "listeners": 184, "docs": 5}
+{"step": "NEUROGENESIS", "it": 48, "loaded": true, "sec": 1.8, "newErrors": [], "note": "", "t": 1797602897.8, "heapMB": 30.85, "nodes": 431, "listeners": 17, "docs": 1}
+{"step": "pz_zcomp", "it": 49, "win": true, "sec": 3.7, "newErrors": [], "http4xx": [], "note": "", "t": 1797602901.5, "heapMB": 33.09, "nodes": 376, "listeners": 110, "docs": 1}
+{"step": "pz_asong", "it": 49, "win": true, "sec": 3.5, "newErrors": [], "http4xx": [], "note": "", "t": 1797602905.0, "heapMB": 33.27, "nodes": 995, "listeners": 160, "docs": 1}
+{"step": "pz_zthrone", "it": 49, "win": true, "sec": 3.9, "newErrors": [], "http4xx": [], "note": "", "t": 1797602908.9, "heapMB": 34.2, "nodes": 1290, "listeners": 185, "docs": 1}
+{"step": "pz_pliar", "it": 49, "win": true, "sec": 3.8, "newErrors": [], "http4xx": [], "note": "", "t": 1797602912.7, "heapMB": 32.89, "nodes": 287, "listeners": 80, "docs": 1}
+{"step": "pz_zcur", "it": 49, "win": true, "sec": 8.5, "newErrors": [], "http4xx": [], "note": "", "t": 1797602921.1, "heapMB": 33.85, "nodes": 579, "listeners": 111, "docs": 1}
+{"step": "p05_lever", "it": 49, "loaded": true, "sec": 1.6, "newErrors": [], "note": "", "t": 1797602922.7, "heapMB": 34.3, "nodes": 687, "listeners": 180, "docs": 3}
+{"step": "p57_a01_stages", "it": 49, "loaded": true, "sec": 1.6, "newErrors": [], "note": "", "t": 1797602924.4, "heapMB": 31.3, "nodes": 130, "listeners": 4, "docs": 1}
+{"step": "NEUROGENESIS", "it": 49, "loaded": true, "sec": 1.7, "newErrors": [], "note": "", "t": 1797602926.1, "heapMB": 31.91, "nodes": 569, "listeners": 24, "docs": 3}
+{"step": "pz_zcomp", "it": 50, "win": true, "sec": 3.7, "newErrors": [], "http4xx": [], "note": "", "t": 1797602929.8, "heapMB": 34.33, "nodes": 376, "listeners": 110, "docs": 1}
+{"step": "pz_asong", "it": 50, "win": true, "sec": 3.6, "newErrors": [], "http4xx": [], "note": "", "t": 1797602933.4, "heapMB": 33.74, "nodes": 995, "listeners": 160, "docs": 1}
+{"step": "pz_zthrone", "it": 50, "win": true, "sec": 4.0, "newErrors": [], "http4xx": [], "note": "", "t": 1797602937.4, "heapMB": 33.35, "nodes": 269, "listeners": 84, "docs": 1}
+{"step": "pz_pliar", "it": 50, "win": true, "sec": 3.8, "newErrors": [], "http4xx": [], "note": "", "t": 1797602941.2, "heapMB": 34.27, "nodes": 570, "listeners": 107, "docs": 1}
+{"step": "pz_zcur", "it": 50, "win": true, "sec": 8.4, "newErrors": [], "http4xx": [], "note": "", "t": 1797602949.6, "heapMB": 34.26, "nodes": 371, "listeners": 93, "docs": 1}
+{"step": "p05_lever", "it": 50, "loaded": true, "sec": 1.6, "newErrors": [], "note": "", "t": 1797602951.2, "heapMB": 34.71, "nodes": 479, "listeners": 162, "docs": 3}
+{"step": "p57_a01_stages", "it": 50, "loaded": true, "sec": 1.6, "newErrors": [], "note": "", "t": 1797602952.8, "heapMB": 35.19, "nodes": 615, "listeners": 166, "docs": 5}
+{"step": "NEUROGENESIS", "it": 50, "loaded": true, "sec": 1.8, "newErrors": [], "note": "", "t": 1797602954.6, "heapMB": 31.65, "nodes": 431, "listeners": 17, "docs": 1}
+{"step": "pz_zcomp", "it": 51, "win": true, "sec": 3.8, "newErrors": [], "http4xx": [], "note": "", "t": 1797602958.4, "heapMB": 35.04, "nodes": 376, "listeners": 110, "docs": 1}
+{"step": "pz_asong", "it": 51, "win": true, "sec": 3.6, "newErrors": [], "http4xx": [], "note": "", "t": 1797602961.9, "heapMB": 34.07, "nodes": 995, "listeners": 160, "docs": 1}
+{"step": "pz_zthrone", "it": 51, "win": true, "sec": 3.9, "newErrors": [], "http4xx": [], "note": "", "t": 1797602965.9, "heapMB": 34.87, "nodes": 1290, "listeners": 185, "docs": 1}
+{"step": "pz_pliar", "it": 51, "win": true, "sec": 3.9, "newErrors": [], "http4xx": [], "note": "", "t": 1797602969.8, "heapMB": 33.95, "nodes": 287, "listeners": 80, "docs": 1}
+{"step": "pz_zcur", "it": 51, "win": true, "sec": 8.4, "newErrors": [], "http4xx": [], "note": "", "t": 1797602978.2, "heapMB": 33.89, "nodes": 319, "listeners": 92, "docs": 1}
+{"step": "p05_lever", "it": 51, "loaded": true, "sec": 1.7, "newErrors": [], "note": "", "t": 1797602979.9, "heapMB": 34.33, "nodes": 427, "listeners": 161, "docs": 3}
+{"step": "p57_a01_stages", "it": 51, "loaded": true, "sec": 1.6, "newErrors": [], "note": "", "t": 1797602981.5, "heapMB": 32.37, "nodes": 130, "listeners": 4, "docs": 1}
+{"step": "NEUROGENESIS", "it": 51, "loaded": true, "sec": 1.7, "newErrors": [], "note": "", "t": 1797602983.3, "heapMB": 32.97, "nodes": 569, "listeners": 24, "docs": 3}
+{"step": "pz_zcomp", "it": 52, "win": true, "sec": 4.1, "newErrors": [], "http4xx": [], "note": "", "t": 1797602987.4, "heapMB": 34.66, "nodes": 376, "listeners": 110, "docs": 1}
+{"step": "pz_asong", "it": 52, "win": true, "sec": 3.6, "newErrors": [], "http4xx": [], "note": "", "t": 1797602990.9, "heapMB": 36.23, "nodes": 995, "listeners": 160, "docs": 1}
+{"step": "pz_zthrone", "it": 52, "win": true, "sec": 4.1, "newErrors": [], "http4xx": [], "note": "", "t": 1797602995.0, "heapMB": 34.68, "nodes": 348, "listeners": 85, "docs": 1}
+{"step": "pz_pliar", "it": 52, "win": true, "sec": 3.7, "newErrors": [], "http4xx": [], "note": "", "t": 1797602998.8, "heapMB": 35.24, "nodes": 649, "listeners": 108, "docs": 1}
+{"step": "pz_zcur", "it": 52, "win": true, "sec": 8.4, "newErrors": [], "http4xx": [], "note": "", "t": 1797603007.1, "heapMB": 34.42, "nodes": 319, "listeners": 92, "docs": 1}
+{"step": "p05_lever", "it": 52, "loaded": true, "sec": 1.6, "newErrors": [], "note": "", "t": 1797603008.7, "heapMB": 34.86, "nodes": 427, "listeners": 161, "docs": 3}
+{"step": "p57_a01_stages", "it": 52, "loaded": true, "sec": 1.6, "newErrors": [], "note": "", "t": 1797603010.4, "heapMB": 35.34, "nodes": 563, "listeners": 165, "docs": 5}
+{"step": "NEUROGENESIS", "it": 52, "loaded": true, "sec": 1.8, "newErrors": [], "note": "", "t": 1797603012.2, "heapMB": 32.96, "nodes": 431, "listeners": 17, "docs": 1}
+{"step": "pz_zcomp", "it": 53, "win": true, "sec": 4.0, "newErrors": [], "http4xx": [], "note": "", "t": 1797603016.2, "heapMB": 36.19, "nodes": 376, "listeners": 110, "docs": 1}
+{"step": "pz_asong", "it": 53, "win": true, "sec": 3.6, "newErrors": [], "http4xx": [], "note": "", "t": 1797603019.7, "heapMB": 35.66, "nodes": 995, "listeners": 160, "docs": 1}
+{"step": "pz_zthrone", "it": 53, "win": true, "sec": 4.0, "newErrors": [], "http4xx": [], "note": "", "t": 1797603023.7, "heapMB": 36.05, "nodes": 1290, "listeners": 185, "docs": 1}
+{"step": "pz_pliar", "it": 53, "win": true, "sec": 3.9, "newErrors": [], "http4xx": [], "note": "", "t": 1797603027.6, "heapMB": 36.27, "nodes": 1591, "listeners": 208, "docs": 1}
+{"step": "pz_zcur", "it": 53, "win": true, "sec": 8.6, "newErrors": [], "http4xx": [], "note": "", "t": 1797603036.2, "heapMB": 35.54, "nodes": 366, "listeners": 92, "docs": 1}
+{"step": "p05_lever", "it": 53, "loaded": true, "sec": 1.7, "newErrors": [], "note": "", "t": 1797603037.8, "heapMB": 33.18, "nodes": 96, "listeners": 31, "docs": 1}
+{"step": "p57_a01_stages", "it": 53, "loaded": true, "sec": 1.6, "newErrors": [], "note": "", "t": 1797603039.4, "heapMB": 33.66, "nodes": 232, "listeners": 35, "docs": 3}
+{"step": "NEUROGENESIS", "it": 53, "loaded": true, "sec": 1.9, "newErrors": [], "note": "", "t": 1797603041.3, "heapMB": 34.26, "nodes": 671, "listeners": 55, "docs": 5}
+{"step": "pz_zcomp", "it": 54, "win": true, "sec": 3.8, "newErrors": [], "http4xx": [], "note": "", "t": 1797603045.1, "heapMB": 36.71, "nodes": 376, "listeners": 110, "docs": 1}
+{"step": "pz_asong", "it": 54, "win": true, "sec": 3.5, "newErrors": [], "http4xx": [], "note": "", "t": 1797603048.6, "heapMB": 35.97, "nodes": 995, "listeners": 160, "docs": 1}
+{"step": "pz_zthrone", "it": 54, "win": true, "sec": 4.0, "newErrors": [], "http4xx": [], "note": "", "t": 1797603052.6, "heapMB": 35.46, "nodes": 269, "listeners": 84, "docs": 1}
+{"step": "pz_pliar", "it": 54, "win": true, "sec": 3.9, "newErrors": [], "http4xx": [], "note": "", "t": 1797603056.5, "heapMB": 35.79, "nodes": 570, "listeners": 107, "docs": 1}
+{"step": "pz_zcur", "it": 54, "win": true, "sec": 8.5, "newErrors": [], "http4xx": [], "note": "", "t": 1797603065.0, "heapMB": 36.18, "nodes": 371, "listeners": 93, "docs": 1}
+{"step": "p05_lever", "it": 54, "loaded": true, "sec": 1.6, "newErrors": [], "note": "", "t": 1797603066.7, "heapMB": 33.96, "nodes": 96, "listeners": 31, "docs": 1}
+{"step": "p57_a01_stages", "it": 54, "loaded": true, "sec": 1.7, "newErrors": [], "note": "", "t": 1797603068.3, "heapMB": 34.44, "nodes": 232, "listeners": 35, "docs": 3}
+{"step": "NEUROGENESIS", "it": 54, "loaded": true, "sec": 1.8, "newErrors": [], "note": "", "t": 1797603070.2, "heapMB": 35.04, "nodes": 671, "listeners": 55, "docs": 5}
+{"step": "pz_zcomp", "it": 55, "win": true, "sec": 4.0, "newErrors": [], "http4xx": [], "note": "", "t": 1797603074.2, "heapMB": 37.5, "nodes": 376, "listeners": 110, "docs": 1}
+{"step": "pz_asong", "it": 55, "win": true, "sec": 3.6, "newErrors": [], "http4xx": [], "note": "", "t": 1797603077.8, "heapMB": 36.44, "nodes": 995, "listeners": 160, "docs": 1}
+{"step": "pz_zthrone", "it": 55, "win": true, "sec": 4.0, "newErrors": [], "http4xx": [], "note": "", "t": 1797603081.8, "heapMB": 37.25, "nodes": 1290, "listeners": 185, "docs": 1}
+{"step": "pz_pliar", "it": 55, "win": true, "sec": 4.0, "newErrors": [], "http4xx": [], "note": "", "t": 1797603085.8, "heapMB": 36.19, "nodes": 287, "listeners": 80, "docs": 1}
+{"step": "pz_zcur", "it": 55, "win": true, "sec": 8.3, "newErrors": [], "http4xx": [], "note": "", "t": 1797603094.1, "heapMB": 36.93, "nodes": 579, "listeners": 111, "docs": 1}
+{"step": "p05_lever", "it": 55, "loaded": true, "sec": 1.6, "newErrors": [], "note": "", "t": 1797603095.7, "heapMB": 37.38, "nodes": 687, "listeners": 180, "docs": 3}
+{"step": "p57_a01_stages", "it": 55, "loaded": true, "sec": 1.6, "newErrors": [], "note": "", "t": 1797603097.4, "heapMB": 34.52, "nodes": 130, "listeners": 4, "docs": 1}
+{"step": "NEUROGENESIS", "it": 55, "loaded": true, "sec": 1.8, "newErrors": [], "note": "", "t": 1797603099.2, "heapMB": 35.13, "nodes": 569, "listeners": 24, "docs": 3}
+{"step": "pz_zcomp", "it": 56, "win": true, "sec": 3.9, "newErrors": [], "http4xx": [], "note": "", "t": 1797603103.1, "heapMB": 38.03, "nodes": 376, "listeners": 110, "docs": 1}
+{"step": "pz_asong", "it": 56, "win": true, "sec": 3.6, "newErrors": [], "http4xx": [], "note": "", "t": 1797603106.7, "heapMB": 36.99, "nodes": 995, "listeners": 160, "docs": 1}
+{"step": "pz_zthrone", "it": 56, "win": true, "sec": 4.0, "newErrors": [], "http4xx": [], "note": "", "t": 1797603110.7, "heapMB": 37.83, "nodes": 1290, "listeners": 185, "docs": 1}
+{"step": "pz_pliar", "it": 56, "win": true, "sec": 3.9, "newErrors": [], "http4xx": [], "note": "", "t": 1797603114.6, "heapMB": 36.95, "nodes": 349, "listeners": 80, "docs": 1}
+{"step": "pz_zcur", "it": 56, "win": true, "sec": 8.4, "newErrors": [], "http4xx": [], "note": "", "t": 1797603123.0, "heapMB": 36.85, "nodes": 367, "listeners": 93, "docs": 1}
+{"step": "p05_lever", "it": 56, "loaded": true, "sec": 1.6, "newErrors": [], "note": "", "t": 1797603124.6, "heapMB": 35.03, "nodes": 96, "listeners": 31, "docs": 1}
+{"step": "p57_a01_stages", "it": 56, "loaded": true, "sec": 1.6, "newErrors": [], "note": "", "t": 1797603126.2, "heapMB": 35.51, "nodes": 232, "listeners": 35, "docs": 3}
+{"step": "NEUROGENESIS", "it": 56, "loaded": true, "sec": 1.8, "newErrors": [], "note": "", "t": 1797603128.0, "heapMB": 36.11, "nodes": 671, "listeners": 55, "docs": 5}
+{"step": "pz_zcomp", "it": 57, "win": true, "sec": 3.7, "newErrors": [], "http4xx": [], "note": "", "t": 1797603131.6, "heapMB": 37.08, "nodes": 376, "listeners": 110, "docs": 1}
+{"step": "pz_asong", "it": 57, "win": true, "sec": 3.5, "newErrors": [], "http4xx": [], "note": "", "t": 1797603135.2, "heapMB": 38.65, "nodes": 995, "listeners": 160, "docs": 1}
+{"step": "pz_zthrone", "it": 57, "win": true, "sec": 4.0, "newErrors": [], "http4xx": [], "note": "", "t": 1797603139.2, "heapMB": 38.23, "nodes": 310, "listeners": 84, "docs": 1}
+{"step": "pz_pliar", "it": 57, "win": true, "sec": 3.8, "newErrors": [], "http4xx": [], "note": "", "t": 1797603143.0, "heapMB": 37.9, "nodes": 611, "listeners": 107, "docs": 1}
+{"step": "pz_zcur", "it": 57, "win": true, "sec": 8.5, "newErrors": [], "http4xx": [], "note": "", "t": 1797603151.5, "heapMB": 38.07, "nodes": 371, "listeners": 93, "docs": 1}
+{"step": "p05_lever", "it": 57, "loaded": true, "sec": 1.6, "newErrors": [], "note": "", "t": 1797603153.1, "heapMB": 35.63, "nodes": 96, "listeners": 31, "docs": 1}
+{"step": "p57_a01_stages", "it": 57, "loaded": true, "sec": 1.6, "newErrors": [], "note": "", "t": 1797603154.7, "heapMB": 36.11, "nodes": 232, "listeners": 35, "docs": 3}
+{"step": "NEUROGENESIS", "it": 57, "loaded": true, "sec": 1.9, "newErrors": [], "note": "", "t": 1797603156.6, "heapMB": 36.71, "nodes": 671, "listeners": 55, "docs": 5}
+{"step": "pz_zcomp", "it": 58, "win": true, "sec": 3.7, "newErrors": [], "http4xx": [], "note": "", "t": 1797603160.3, "heapMB": 39.16, "nodes": 376, "listeners": 110, "docs": 1}
+{"step": "pz_asong", "it": 58, "win": true, "sec": 3.5, "newErrors": [], "http4xx": [], "note": "", "t": 1797603163.9, "heapMB": 38.42, "nodes": 995, "listeners": 160, "docs": 1}
+{"step": "pz_zthrone", "it": 58, "win": true, "sec": 4.0, "newErrors": [], "http4xx": [], "note": "", "t": 1797603167.9, "heapMB": 37.6, "nodes": 269, "listeners": 84, "docs": 1}
+{"step": "pz_pliar", "it": 58, "win": true, "sec": 3.9, "newErrors": [], "http4xx": [], "note": "", "t": 1797603171.8, "heapMB": 38.39, "nodes": 570, "listeners": 107, "docs": 1}
+{"step": "pz_zcur", "it": 58, "win": true, "sec": 8.4, "newErrors": [], "http4xx": [], "note": "", "t": 1797603180.1, "heapMB": 37.86, "nodes": 371, "listeners": 93, "docs": 1}
+{"step": "p05_lever", "it": 58, "loaded": true, "sec": 1.6, "newErrors": [], "note": "", "t": 1797603181.7, "heapMB": 36.09, "nodes": 96, "listeners": 31, "docs": 1}
+{"step": "p57_a01_stages", "it": 58, "loaded": true, "sec": 1.6, "newErrors": [], "note": "", "t": 1797603183.4, "heapMB": 36.58, "nodes": 232, "listeners": 35, "docs": 3}
+{"step": "NEUROGENESIS", "it": 58, "loaded": true, "sec": 1.8, "newErrors": [], "note": "", "t": 1797603185.1, "heapMB": 37.18, "nodes": 671, "listeners": 55, "docs": 5}
+{"step": "pz_zcomp", "it": 59, "win": true, "sec": 3.8, "newErrors": [], "http4xx": [], "note": "", "t": 1797603188.9, "heapMB": 39.37, "nodes": 376, "listeners": 110, "docs": 1}
+{"step": "pz_asong", "it": 59, "win": true, "sec": 3.6, "newErrors": [], "http4xx": [], "note": "", "t": 1797603192.5, "heapMB": 38.13, "nodes": 552, "listeners": 82, "docs": 1}
+{"step": "pz_zthrone", "it": 59, "win": true, "sec": 4.1, "newErrors": [], "http4xx": [], "note": "", "t": 1797603196.6, "heapMB": 39.25, "nodes": 847, "listeners": 107, "docs": 1}
+{"step": "pz_pliar", "it": 59, "win": true, "sec": 3.8, "newErrors": [], "http4xx": [], "note": "", "t": 1797603200.4, "heapMB": 38.82, "nodes": 805, "listeners": 93, "docs": 1}
+{"step": "pz_zcur", "it": 59, "win": true, "sec": 8.5, "newErrors": [], "http4xx": [], "note": "", "t": 1797603208.9, "heapMB": 38.38, "nodes": 363, "listeners": 92, "docs": 1}
+{"step": "p05_lever", "it": 59, "loaded": true, "sec": 1.7, "newErrors": [], "note": "", "t": 1797603210.6, "heapMB": 36.63, "nodes": 96, "listeners": 31, "docs": 1}
+{"step": "p57_a01_stages", "it": 59, "loaded": true, "sec": 1.6, "newErrors": [], "note": "", "t": 1797603212.2, "heapMB": 37.11, "nodes": 232, "listeners": 35, "docs": 3}
+{"step": "NEUROGENESIS", "it": 59, "loaded": true, "sec": 1.8, "newErrors": [], "note": "", "t": 1797603214.0, "heapMB": 37.71, "nodes": 671, "listeners": 55, "docs": 5}
+{"step": "pz_zcomp", "it": 60, "win": true, "sec": 3.8, "newErrors": [], "http4xx": [], "note": "", "t": 1797603217.7, "heapMB": 38.96, "nodes": 376, "listeners": 110, "docs": 1}
+{"step": "pz_asong", "it": 60, "win": true, "sec": 3.6, "newErrors": [], "http4xx": [], "note": "", "t": 1797603221.3, "heapMB": 40.5, "nodes": 995, "listeners": 160, "docs": 1}
+{"step": "pz_zthrone", "it": 60, "win": true, "sec": 3.9, "newErrors": [], "http4xx": [], "note": "", "t": 1797603225.2, "heapMB": 39.83, "nodes": 1290, "listeners": 185, "docs": 1}
+{"step": "pz_pliar", "it": 60, "win": true, "sec": 3.9, "newErrors": [], "http4xx": [], "note": "", "t": 1797603229.2, "heapMB": 40.21, "nodes": 349, "listeners": 80, "docs": 1}
+{"step": "pz_zcur", "it": 60, "win": true, "sec": 8.5, "newErrors": [], "http4xx": [], "note": "", "t": 1797603237.7, "heapMB": 38.98, "nodes": 367, "listeners": 93, "docs": 1}
+{"step": "p05_lever", "it": 60, "loaded": true, "sec": 1.6, "newErrors": [], "note": "", "t": 1797603239.3, "heapMB": 39.42, "nodes": 475, "listeners": 162, "docs": 3}
+{"step": "p57_a01_stages", "it": 60, "loaded": true, "sec": 1.6, "newErrors": [], "note": "", "t": 1797603240.9, "heapMB": 37.17, "nodes": 130, "listeners": 4, "docs": 1}
+{"step": "NEUROGENESIS", "it": 60, "loaded": true, "sec": 1.8, "newErrors": [], "note": "", "t": 1797603242.7, "heapMB": 37.77, "nodes": 569, "listeners": 24, "docs": 3}
+{"step": "pz_zcomp", "it": 61, "win": true, "sec": 3.8, "newErrors": [], "http4xx": [], "note": "", "t": 1797603246.5, "heapMB": 40.37, "nodes": 376, "listeners": 110, "docs": 1}
+{"step": "pz_asong", "it": 61, "win": true, "sec": 3.6, "newErrors": [], "http4xx": [], "note": "", "t": 1797603250.0, "heapMB": 39.62, "nodes": 995, "listeners": 160, "docs": 1}
+{"step": "pz_zthrone", "it": 61, "win": true, "sec": 4.1, "newErrors": [], "http4xx": [], "note": "", "t": 1797603254.1, "heapMB": 40.55, "nodes": 1290, "listeners": 185, "docs": 1}
+{"step": "pz_pliar", "it": 61, "win": true, "sec": 3.8, "newErrors": [], "http4xx": [], "note": "", "t": 1797603257.9, "heapMB": 39.29, "nodes": 287, "listeners": 80, "docs": 1}
+{"step": "pz_zcur", "it": 61, "win": true, "sec": 8.5, "newErrors": [], "http4xx": [], "note": "", "t": 1797603266.5, "heapMB": 39.73, "nodes": 324, "listeners": 92, "docs": 1}
+{"step": "p05_lever", "it": 61, "loaded": true, "sec": 1.6, "newErrors": [], "note": "", "t": 1797603268.1, "heapMB": 37.69, "nodes": 96, "listeners": 31, "docs": 1}
+{"step": "p57_a01_stages", "it": 61, "loaded": true, "sec": 1.6, "newErrors": [], "note": "", "t": 1797603269.6, "heapMB": 38.17, "nodes": 232, "listeners": 35, "docs": 3}
+{"step": "NEUROGENESIS", "it": 61, "loaded": true, "sec": 1.7, "newErrors": [], "note": "", "t": 1797603271.4, "heapMB": 38.77, "nodes": 671, "listeners": 55, "docs": 5}
+{"step": "pz_zcomp", "it": 62, "win": true, "sec": 3.9, "newErrors": [], "http4xx": [], "note": "", "t": 1797603275.2, "heapMB": 41.09, "nodes": 376, "listeners": 110, "docs": 1}
+{"step": "pz_asong", "it": 62, "win": true, "sec": 3.6, "newErrors": [], "http4xx": [], "note": "", "t": 1797603278.8, "heapMB": 40.44, "nodes": 995, "listeners": 160, "docs": 1}
+{"step": "pz_zthrone", "it": 62, "win": true, "sec": 3.9, "newErrors": [], "http4xx": [], "note": "", "t": 1797603282.7, "heapMB": 39.86, "nodes": 269, "listeners": 84, "docs": 1}
+{"step": "pz_pliar", "it": 62, "win": true, "sec": 3.7, "newErrors": [], "http4xx": [], "note": "", "t": 1797603286.5, "heapMB": 40.24, "nodes": 570, "listeners": 107, "docs": 1}
+{"step": "pz_zcur", "it": 62, "win": true, "sec": 8.3, "newErrors": [], "http4xx": [], "note": "", "t": 1797603294.8, "heapMB": 40.17, "nodes": 371, "listeners": 93, "docs": 1}
+{"step": "p05_lever", "it": 62, "loaded": true, "sec": 1.7, "newErrors": [], "note": "", "t": 1797603296.5, "heapMB": 38.23, "nodes": 96, "listeners": 31, "docs": 1}
+{"step": "p57_a01_stages", "it": 62, "loaded": true, "sec": 1.6, "newErrors": [], "note": "", "t": 1797603298.1, "heapMB": 38.71, "nodes": 232, "listeners": 35, "docs": 3}
+{"step": "NEUROGENESIS", "it": 62, "loaded": true, "sec": 1.9, "newErrors": [], "note": "", "t": 1797603299.9, "heapMB": 39.31, "nodes": 671, "listeners": 55, "docs": 5}
+{"step": "pz_zcomp", "it": 63, "win": true, "sec": 3.8, "newErrors": [], "http4xx": [], "note": "", "t": 1797603303.7, "heapMB": 40.53, "nodes": 376, "listeners": 110, "docs": 1}
+{"step": "pz_asong", "it": 63, "win": true, "sec": 3.5, "newErrors": [], "http4xx": [], "note": "", "t": 1797603307.3, "heapMB": 42.1, "nodes": 995, "listeners": 160, "docs": 1}
+{"step": "pz_zthrone", "it": 63, "win": true, "sec": 3.8, "newErrors": [], "http4xx": [], "note": "", "t": 1797603311.1, "heapMB": 40.27, "nodes": 269, "listeners": 84, "docs": 1}
+{"step": "pz_pliar", "it": 63, "win": true, "sec": 3.8, "newErrors": [], "http4xx": [], "note": "", "t": 1797603314.9, "heapMB": 41.81, "nodes": 570, "listeners": 107, "docs": 1}
+{"step": "pz_zcur", "it": 63, "win": true, "sec": 8.5, "newErrors": [], "http4xx": [], "note": "", "t": 1797603323.4, "heapMB": 40.58, "nodes": 367, "listeners": 93, "docs": 1}
+{"step": "end", "it": 63, "totalErrors": 0, "http4xx_total": 0, "t": 1797603323.4, "heapMB": 40.58, "nodes": 367, "listeners": 93, "docs": 1}

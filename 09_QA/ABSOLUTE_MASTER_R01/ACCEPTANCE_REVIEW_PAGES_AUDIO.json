@@ -1,0 +1,192 @@
+{
+ "p57_stages": {
+  "chromium": {
+   "browser": "chromium",
+   "stages": [
+    {
+     "stage": 1,
+     "wrong_rejected": true,
+     "win": true,
+     "restored_after_close": true
+    },
+    {
+     "stage": 2,
+     "wrong_rejected": true,
+     "win": true,
+     "restored_after_close": true
+    },
+    {
+     "stage": 3,
+     "wrong_rejected": true,
+     "win": true,
+     "restored_after_close": true
+    }
+   ],
+   "errors": [],
+   "production_pcrypt_save_untouched": true,
+   "review_keys": [
+    "mindlab6:review:pz_pcrypt_review_a01:A01-01",
+    "mindlab6:review:pz_pcrypt_review_a01:A01-02",
+    "mindlab6:review:pz_pcrypt_review_a01:A01-03"
+   ]
+  },
+  "webkit": {
+   "browser": "webkit",
+   "stages": [
+    {
+     "stage": 1,
+     "wrong_rejected": true,
+     "win": true,
+     "restored_after_close": true
+    },
+    {
+     "stage": 2,
+     "wrong_rejected": true,
+     "win": true,
+     "restored_after_close": true
+    },
+    {
+     "stage": 3,
+     "wrong_rejected": true,
+     "win": true,
+     "restored_after_close": true
+    }
+   ],
+   "errors": [],
+   "production_pcrypt_save_untouched": true,
+   "review_keys": [
+    "mindlab6:review:pz_pcrypt_review_a01:A01-01",
+    "mindlab6:review:pz_pcrypt_review_a01:A01-02",
+    "mindlab6:review:pz_pcrypt_review_a01:A01-03"
+   ]
+  }
+ },
+ "p05_lever": {
+  "chromium": {
+   "browser": "chromium",
+   "solution_lengths": [
+    8,
+    18,
+    24
+   ],
+   "stages": [
+    {
+     "stage": 1,
+     "win": true
+    },
+    {
+     "stage": 2,
+     "win": true
+    },
+    {
+     "stage": 3,
+     "win": true
+    }
+   ],
+   "errors": [],
+   "invalid_hook_refused": true,
+   "restore_mid_stage2": {
+    "stage_label": "المرحلة 2 / 3",
+    "moves_before": "الحركات: 9",
+    "moves_after": "الحركات: 9"
+   },
+   "reopen_after_stage3": {
+    "stage_label": "المرحلة 3 / 3",
+    "status": "أحسنت! أتممت المرحلة الأخيرة."
+   },
+   "ydoor_save_untouched": true,
+   "keys": [
+    "mindlab6:pz_ydoor",
+    "mindlab6:review:pz_lever_review:v1"
+   ],
+   "lever_save": "{\"v\":1,\"level\":2,\"log\":[\"down\",\"right\",\"hook\",\"up\",\"right\",\"right\",\"right\",\"hook\",\"down\",\"down\",\"hook\",\"down\",\"right\",\"h"
+  },
+  "webkit": {
+   "browser": "webkit",
+   "solution_lengths": [
+    8,
+    18,
+    24
+   ],
+   "stages": [
+    {
+     "stage": 1,
+     "win": true
+    },
+    {
+     "stage": 2,
+     "win": true
+    },
+    {
+     "stage": 3,
+     "win": true
+    }
+   ],
+   "errors": [],
+   "invalid_hook_refused": true,
+   "restore_mid_stage2": {
+    "stage_label": "المرحلة 2 / 3",
+    "moves_before": "الحركات: 9",
+    "moves_after": "الحركات: 9"
+   },
+   "reopen_after_stage3": {
+    "stage_label": "المرحلة 3 / 3",
+    "status": "أحسنت! أتممت المرحلة الأخيرة."
+   },
+   "ydoor_save_untouched": true,
+   "keys": [
+    "mindlab6:pz_ydoor",
+    "mindlab6:review:pz_lever_review:v1"
+   ],
+   "lever_save": "{\"v\":1,\"level\":2,\"log\":[\"down\",\"right\",\"hook\",\"up\",\"right\",\"right\",\"right\",\"hook\",\"down\",\"down\",\"hook\",\"down\",\"right\",\"h"
+  }
+ },
+ "p74_audio": {
+  "chromium": {
+   "browser": "chromium",
+   "errors": [],
+   "playing_cue": true,
+   "play_log": [
+    "play:http://127.0.0.1:45977:false:1",
+    "play:data:audio/wav;base64,:false:1"
+   ],
+   "mute_pressed": "false",
+   "log_while_muted": [
+    "pause",
+    "pause"
+   ],
+   "after_cancel_log_tail": [
+    "pause",
+    "pause",
+    "play:data:audio/wav;base64,:false:1",
+    "pause",
+    "play:http://127.0.0.1:45977:false:1",
+    "play:data:audio/wav;base64,:false:1"
+   ],
+   "cancel_left_route": true
+  },
+  "webkit": {
+   "browser": "webkit",
+   "errors": [],
+   "playing_cue": true,
+   "play_log": [
+    "play:http://127.0.0.1:41361:false:1",
+    "play:data:audio/wav;base64,:false:1"
+   ],
+   "mute_pressed": "false",
+   "log_while_muted": [
+    "pause",
+    "pause"
+   ],
+   "after_cancel_log_tail": [
+    "pause",
+    "pause",
+    "play:data:audio/wav;base64,:false:1",
+    "pause",
+    "play:http://127.0.0.1:41361:false:1",
+    "play:data:audio/wav;base64,:false:1"
+   ],
+   "cancel_left_route": true
+  }
+ }
+}

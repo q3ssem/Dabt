@@ -1,0 +1,706 @@
+[
+ {
+  "puzzle": "pz_zcomp",
+  "browser": "chromium",
+  "win_online": true,
+  "wrong_rejected": null,
+  "offline_library": [
+   2528,
+   2528,
+   true
+  ],
+  "reopen_online_puzzle_save": true,
+  "reopen_online_progress_has_puzzle": true,
+  "reopen_offline_puzzle_save": true,
+  "reopen_offline_progress_has_puzzle": true,
+  "errors": 0,
+  "save_keys": [
+   "mindlab6:progress:dragonwar1-library:v1",
+   "mindlab6:pz_zcomp",
+   "mindlab6:resume:v1",
+   "mindlab6:stats:v1"
+  ]
+ },
+ {
+  "puzzle": "pz_zcomp",
+  "browser": "webkit",
+  "win_online": true,
+  "wrong_rejected": null,
+  "offline_library": [
+   2528,
+   2528,
+   true
+  ],
+  "reopen_online_puzzle_save": true,
+  "reopen_online_progress_has_puzzle": true,
+  "reopen_offline_puzzle_save": true,
+  "reopen_offline_progress_has_puzzle": true,
+  "errors": 0,
+  "save_keys": [
+   "mindlab6:progress:dragonwar1-library:v1",
+   "mindlab6:pz_zcomp",
+   "mindlab6:resume:v1",
+   "mindlab6:stats:v1"
+  ]
+ },
+ {
+  "puzzle": "pz_zcur",
+  "browser": "chromium",
+  "win_online": true,
+  "wrong_rejected": true,
+  "offline_library": [
+   2555,
+   2555,
+   true
+  ],
+  "reopen_online_puzzle_save": true,
+  "reopen_online_progress_has_puzzle": true,
+  "reopen_offline_puzzle_save": true,
+  "reopen_offline_progress_has_puzzle": true,
+  "errors": 0,
+  "save_keys": [
+   "mindlab6:progress:dragonwar1-library:v1",
+   "mindlab6:pz_zcur",
+   "mindlab6:resume:v1",
+   "mindlab6:stats:v1"
+  ]
+ },
+ {
+  "puzzle": "pz_zcur",
+  "browser": "webkit",
+  "win_online": true,
+  "wrong_rejected": true,
+  "offline_library": [
+   2555,
+   2555,
+   true
+  ],
+  "reopen_online_puzzle_save": true,
+  "reopen_online_progress_has_puzzle": true,
+  "reopen_offline_puzzle_save": true,
+  "reopen_offline_progress_has_puzzle": true,
+  "errors": 0,
+  "save_keys": [
+   "mindlab6:progress:dragonwar1-library:v1",
+   "mindlab6:pz_zcur",
+   "mindlab6:resume:v1",
+   "mindlab6:stats:v1"
+  ]
+ },
+ {
+  "puzzle": "pz_zthrone",
+  "browser": "chromium",
+  "win_online": true,
+  "wrong_rejected": true,
+  "offline_library": [
+   2537,
+   2537,
+   true
+  ],
+  "reopen_online_puzzle_save": true,
+  "reopen_online_progress_has_puzzle": true,
+  "reopen_offline_puzzle_save": true,
+  "reopen_offline_progress_has_puzzle": true,
+  "errors": 0,
+  "save_keys": [
+   "mindlab6:progress:dragonwar1-library:v1",
+   "mindlab6:pz_zthrone",
+   "mindlab6:resume:v1",
+   "mindlab6:stats:v1"
+  ]
+ },
+ {
+  "puzzle": "pz_zthrone",
+  "browser": "webkit",
+  "win_online": true,
+  "wrong_rejected": true,
+  "offline_library": [
+   2537,
+   2537,
+   true
+  ],
+  "reopen_online_puzzle_save": true,
+  "reopen_online_progress_has_puzzle": true,
+  "reopen_offline_puzzle_save": true,
+  "reopen_offline_progress_has_puzzle": true,
+  "errors": 0,
+  "save_keys": [
+   "mindlab6:progress:dragonwar1-library:v1",
+   "mindlab6:pz_zthrone",
+   "mindlab6:resume:v1",
+   "mindlab6:stats:v1"
+  ]
+ },
+ {
+  "puzzle": "pz_pliar",
+  "browser": "chromium",
+  "win_online": true,
+  "wrong_rejected": true,
+  "offline_library": [
+   2549,
+   2549,
+   true
+  ],
+  "reopen_online_puzzle_save": true,
+  "reopen_online_progress_has_puzzle": true,
+  "reopen_offline_puzzle_save": true,
+  "reopen_offline_progress_has_puzzle": true,
+  "errors": 0,
+  "save_keys": [
+   "mindlab6:progress:dragonwar1-library:v1",
+   "mindlab6:pz_pliar",
+   "mindlab6:resume:v1",
+   "mindlab6:stats:v1"
+  ]
+ },
+ {
+  "puzzle": "pz_pliar",
+  "browser": "webkit",
+  "win_online": true,
+  "wrong_rejected": true,
+  "offline_library": [
+   2549,
+   2549,
+   true
+  ],
+  "reopen_online_puzzle_save": true,
+  "reopen_online_progress_has_puzzle": true,
+  "reopen_offline_puzzle_save": true,
+  "reopen_offline_progress_has_puzzle": true,
+  "errors": 0,
+  "save_keys": [
+   "mindlab6:progress:dragonwar1-library:v1",
+   "mindlab6:pz_pliar",
+   "mindlab6:resume:v1",
+   "mindlab6:stats:v1"
+  ]
+ },
+ {
+  "puzzle": "pz_asong",
+  "browser": "chromium",
+  "win_online": true,
+  "wrong_rejected": null,
+  "offline_library": [
+   2528,
+   2528,
+   true
+  ],
+  "reopen_online_puzzle_save": true,
+  "reopen_online_progress_has_puzzle": true,
+  "reopen_offline_puzzle_save": true,
+  "reopen_offline_progress_has_puzzle": true,
+  "errors": 0,
+  "save_keys": [
+   "mindlab6:progress:dragonwar1-library:v1",
+   "mindlab6:pz_asong",
+   "mindlab6:resume:v1",
+   "mindlab6:stats:v1"
+  ]
+ },
+ {
+  "puzzle": "pz_asong",
+  "browser": "webkit",
+  "win_online": true,
+  "wrong_rejected": null,
+  "offline_library": [
+   2528,
+   2528,
+   true
+  ],
+  "reopen_online_puzzle_save": true,
+  "reopen_online_progress_has_puzzle": true,
+  "reopen_offline_puzzle_save": true,
+  "reopen_offline_progress_has_puzzle": true,
+  "errors": 0,
+  "save_keys": [
+   "mindlab6:progress:dragonwar1-library:v1",
+   "mindlab6:pz_asong",
+   "mindlab6:resume:v1",
+   "mindlab6:stats:v1"
+  ]
+ },
+ {
+  "puzzle": "pz_aarch",
+  "browser": "chromium",
+  "win_online": true,
+  "wrong_rejected": null,
+  "offline_library": [
+   2555,
+   2555,
+   true
+  ],
+  "reopen_online_puzzle_save": true,
+  "reopen_online_progress_has_puzzle": true,
+  "reopen_offline_puzzle_save": true,
+  "reopen_offline_progress_has_puzzle": true,
+  "errors": 0,
+  "save_keys": [
+   "mindlab6:progress:dragonwar1-library:v1",
+   "mindlab6:pz_aarch",
+   "mindlab6:resume:v1",
+   "mindlab6:stats:v1"
+  ]
+ },
+ {
+  "puzzle": "pz_aarch",
+  "browser": "webkit",
+  "win_online": true,
+  "wrong_rejected": null,
+  "offline_library": [
+   2555,
+   2555,
+   true
+  ],
+  "reopen_online_puzzle_save": true,
+  "reopen_online_progress_has_puzzle": true,
+  "reopen_offline_puzzle_save": true,
+  "reopen_offline_progress_has_puzzle": true,
+  "errors": 0,
+  "save_keys": [
+   "mindlab6:progress:dragonwar1-library:v1",
+   "mindlab6:pz_aarch",
+   "mindlab6:resume:v1",
+   "mindlab6:stats:v1"
+  ]
+ },
+ {
+  "puzzle": "pz_acur",
+  "browser": "chromium",
+  "win_online": true,
+  "wrong_rejected": null,
+  "offline_library": [
+   2555,
+   2555,
+   true
+  ],
+  "reopen_online_puzzle_save": true,
+  "reopen_online_progress_has_puzzle": true,
+  "reopen_offline_puzzle_save": true,
+  "reopen_offline_progress_has_puzzle": true,
+  "errors": 0,
+  "save_keys": [
+   "mindlab6:progress:dragonwar1-library:v1",
+   "mindlab6:pz_acur",
+   "mindlab6:resume:v1",
+   "mindlab6:stats:v1"
+  ]
+ },
+ {
+  "puzzle": "pz_acur",
+  "browser": "webkit",
+  "win_online": true,
+  "wrong_rejected": null,
+  "offline_library": [
+   2555,
+   2555,
+   true
+  ],
+  "reopen_online_puzzle_save": true,
+  "reopen_online_progress_has_puzzle": true,
+  "reopen_offline_puzzle_save": true,
+  "reopen_offline_progress_has_puzzle": true,
+  "errors": 0,
+  "save_keys": [
+   "mindlab6:progress:dragonwar1-library:v1",
+   "mindlab6:pz_acur",
+   "mindlab6:resume:v1",
+   "mindlab6:stats:v1"
+  ]
+ },
+ {
+  "puzzle": "pz_aport",
+  "browser": "chromium",
+  "win_online": true,
+  "wrong_rejected": null,
+  "offline_library": [
+   2555,
+   2555,
+   true
+  ],
+  "reopen_online_puzzle_save": true,
+  "reopen_online_progress_has_puzzle": true,
+  "reopen_offline_puzzle_save": true,
+  "reopen_offline_progress_has_puzzle": true,
+  "errors": 0,
+  "save_keys": [
+   "mindlab6:progress:dragonwar1-library:v1",
+   "mindlab6:pz_aport",
+   "mindlab6:resume:v1",
+   "mindlab6:stats:v1"
+  ]
+ },
+ {
+  "puzzle": "pz_aport",
+  "browser": "webkit",
+  "win_online": true,
+  "wrong_rejected": null,
+  "offline_library": [
+   2555,
+   2555,
+   true
+  ],
+  "reopen_online_puzzle_save": true,
+  "reopen_online_progress_has_puzzle": true,
+  "reopen_offline_puzzle_save": true,
+  "reopen_offline_progress_has_puzzle": true,
+  "errors": 0,
+  "save_keys": [
+   "mindlab6:progress:dragonwar1-library:v1",
+   "mindlab6:pz_aport",
+   "mindlab6:resume:v1",
+   "mindlab6:stats:v1"
+  ]
+ },
+ {
+  "puzzle": "pz_ashell",
+  "browser": "chromium",
+  "win_online": true,
+  "wrong_rejected": null,
+  "offline_library": [
+   2555,
+   2555,
+   true
+  ],
+  "reopen_online_puzzle_save": true,
+  "reopen_online_progress_has_puzzle": true,
+  "reopen_offline_puzzle_save": true,
+  "reopen_offline_progress_has_puzzle": true,
+  "errors": 0,
+  "save_keys": [
+   "mindlab6:progress:dragonwar1-library:v1",
+   "mindlab6:pz_ashell",
+   "mindlab6:resume:v1",
+   "mindlab6:stats:v1"
+  ]
+ },
+ {
+  "puzzle": "pz_ashell",
+  "browser": "webkit",
+  "win_online": true,
+  "wrong_rejected": null,
+  "offline_library": [
+   2555,
+   2555,
+   true
+  ],
+  "reopen_online_puzzle_save": true,
+  "reopen_online_progress_has_puzzle": true,
+  "reopen_offline_puzzle_save": true,
+  "reopen_offline_progress_has_puzzle": true,
+  "errors": 0,
+  "save_keys": [
+   "mindlab6:progress:dragonwar1-library:v1",
+   "mindlab6:pz_ashell",
+   "mindlab6:resume:v1",
+   "mindlab6:stats:v1"
+  ]
+ },
+ {
+  "puzzle": "pz_pgarden",
+  "browser": "chromium",
+  "win_online": true,
+  "wrong_rejected": null,
+  "offline_library": [
+   2555,
+   2555,
+   true
+  ],
+  "reopen_online_puzzle_save": true,
+  "reopen_online_progress_has_puzzle": true,
+  "reopen_offline_puzzle_save": true,
+  "reopen_offline_progress_has_puzzle": true,
+  "errors": 0,
+  "save_keys": [
+   "mindlab6:progress:dragonwar1-library:v1",
+   "mindlab6:pz_pgarden",
+   "mindlab6:resume:v1",
+   "mindlab6:stats:v1"
+  ]
+ },
+ {
+  "puzzle": "pz_pgarden",
+  "browser": "webkit",
+  "win_online": true,
+  "wrong_rejected": null,
+  "offline_library": [
+   2555,
+   2555,
+   true
+  ],
+  "reopen_online_puzzle_save": true,
+  "reopen_online_progress_has_puzzle": true,
+  "reopen_offline_puzzle_save": true,
+  "reopen_offline_progress_has_puzzle": true,
+  "errors": 0,
+  "save_keys": [
+   "mindlab6:progress:dragonwar1-library:v1",
+   "mindlab6:pz_pgarden",
+   "mindlab6:resume:v1",
+   "mindlab6:stats:v1"
+  ]
+ },
+ {
+  "puzzle": "pz_plib",
+  "browser": "chromium",
+  "win_online": true,
+  "wrong_rejected": null,
+  "offline_library": [
+   2555,
+   2555,
+   true
+  ],
+  "reopen_online_puzzle_save": true,
+  "reopen_online_progress_has_puzzle": true,
+  "reopen_offline_puzzle_save": true,
+  "reopen_offline_progress_has_puzzle": true,
+  "errors": 0,
+  "save_keys": [
+   "mindlab6:progress:dragonwar1-library:v1",
+   "mindlab6:pz_plib",
+   "mindlab6:resume:v1",
+   "mindlab6:stats:v1"
+  ]
+ },
+ {
+  "puzzle": "pz_plib",
+  "browser": "webkit",
+  "win_online": true,
+  "wrong_rejected": null,
+  "offline_library": [
+   2555,
+   2555,
+   true
+  ],
+  "reopen_online_puzzle_save": true,
+  "reopen_online_progress_has_puzzle": true,
+  "reopen_offline_puzzle_save": true,
+  "reopen_offline_progress_has_puzzle": true,
+  "errors": 0,
+  "save_keys": [
+   "mindlab6:progress:dragonwar1-library:v1",
+   "mindlab6:pz_plib",
+   "mindlab6:resume:v1",
+   "mindlab6:stats:v1"
+  ]
+ },
+ {
+  "puzzle": "pz_tmap",
+  "browser": "chromium",
+  "win_online": true,
+  "wrong_rejected": null,
+  "offline_library": [
+   2555,
+   2555,
+   true
+  ],
+  "reopen_online_puzzle_save": true,
+  "reopen_online_progress_has_puzzle": true,
+  "reopen_offline_puzzle_save": true,
+  "reopen_offline_progress_has_puzzle": true,
+  "errors": 0,
+  "save_keys": [
+   "mindlab6:progress:dragonwar1-library:v1",
+   "mindlab6:pz_tmap",
+   "mindlab6:resume:v1",
+   "mindlab6:stats:v1"
+  ]
+ },
+ {
+  "puzzle": "pz_tmap",
+  "browser": "webkit",
+  "win_online": true,
+  "wrong_rejected": null,
+  "offline_library": [
+   2555,
+   2555,
+   true
+  ],
+  "reopen_online_puzzle_save": true,
+  "reopen_online_progress_has_puzzle": true,
+  "reopen_offline_puzzle_save": true,
+  "reopen_offline_progress_has_puzzle": true,
+  "errors": 0,
+  "save_keys": [
+   "mindlab6:progress:dragonwar1-library:v1",
+   "mindlab6:pz_tmap",
+   "mindlab6:resume:v1",
+   "mindlab6:stats:v1"
+  ]
+ },
+ {
+  "puzzle": "pz_zcode",
+  "browser": "chromium",
+  "win_online": true,
+  "wrong_rejected": null,
+  "offline_library": [
+   2555,
+   2555,
+   true
+  ],
+  "reopen_online_puzzle_save": true,
+  "reopen_online_progress_has_puzzle": true,
+  "reopen_offline_puzzle_save": true,
+  "reopen_offline_progress_has_puzzle": true,
+  "errors": 0,
+  "save_keys": [
+   "mindlab6:progress:dragonwar1-library:v1",
+   "mindlab6:pz_zcode",
+   "mindlab6:resume:v1",
+   "mindlab6:stats:v1"
+  ]
+ },
+ {
+  "puzzle": "pz_zcode",
+  "browser": "webkit",
+  "win_online": true,
+  "wrong_rejected": null,
+  "offline_library": [
+   2555,
+   2555,
+   true
+  ],
+  "reopen_online_puzzle_save": true,
+  "reopen_online_progress_has_puzzle": true,
+  "reopen_offline_puzzle_save": true,
+  "reopen_offline_progress_has_puzzle": true,
+  "errors": 0,
+  "save_keys": [
+   "mindlab6:progress:dragonwar1-library:v1",
+   "mindlab6:pz_zcode",
+   "mindlab6:resume:v1",
+   "mindlab6:stats:v1"
+  ]
+ },
+ {
+  "puzzle": "pz_zharp",
+  "browser": "chromium",
+  "win_online": true,
+  "wrong_rejected": null,
+  "offline_library": [
+   2555,
+   2555,
+   true
+  ],
+  "reopen_online_puzzle_save": true,
+  "reopen_online_progress_has_puzzle": true,
+  "reopen_offline_puzzle_save": true,
+  "reopen_offline_progress_has_puzzle": true,
+  "errors": 0,
+  "save_keys": [
+   "mindlab6:progress:dragonwar1-library:v1",
+   "mindlab6:pz_zharp",
+   "mindlab6:resume:v1",
+   "mindlab6:stats:v1"
+  ]
+ },
+ {
+  "puzzle": "pz_zharp",
+  "browser": "webkit",
+  "win_online": true,
+  "wrong_rejected": null,
+  "offline_library": [
+   2555,
+   2555,
+   true
+  ],
+  "reopen_online_puzzle_save": true,
+  "reopen_online_progress_has_puzzle": true,
+  "reopen_offline_puzzle_save": true,
+  "reopen_offline_progress_has_puzzle": true,
+  "errors": 0,
+  "save_keys": [
+   "mindlab6:progress:dragonwar1-library:v1",
+   "mindlab6:pz_zharp",
+   "mindlab6:resume:v1",
+   "mindlab6:stats:v1"
+  ]
+ },
+ {
+  "puzzle": "pz_znim",
+  "browser": "chromium",
+  "win_online": true,
+  "wrong_rejected": null,
+  "offline_library": [
+   2555,
+   2555,
+   true
+  ],
+  "reopen_online_puzzle_save": true,
+  "reopen_online_progress_has_puzzle": true,
+  "reopen_offline_puzzle_save": true,
+  "reopen_offline_progress_has_puzzle": true,
+  "errors": 0,
+  "save_keys": [
+   "mindlab6:progress:dragonwar1-library:v1",
+   "mindlab6:pz_znim",
+   "mindlab6:resume:v1",
+   "mindlab6:stats:v1"
+  ]
+ },
+ {
+  "puzzle": "pz_znim",
+  "browser": "webkit",
+  "win_online": true,
+  "wrong_rejected": null,
+  "offline_library": [
+   2555,
+   2555,
+   true
+  ],
+  "reopen_online_puzzle_save": true,
+  "reopen_online_progress_has_puzzle": true,
+  "reopen_offline_puzzle_save": true,
+  "reopen_offline_progress_has_puzzle": true,
+  "errors": 0,
+  "save_keys": [
+   "mindlab6:progress:dragonwar1-library:v1",
+   "mindlab6:pz_znim",
+   "mindlab6:resume:v1",
+   "mindlab6:stats:v1"
+  ]
+ },
+ {
+  "puzzle": "pz_zshadow",
+  "browser": "chromium",
+  "win_online": true,
+  "wrong_rejected": null,
+  "offline_library": [
+   2555,
+   2555,
+   true
+  ],
+  "reopen_online_puzzle_save": true,
+  "reopen_online_progress_has_puzzle": true,
+  "reopen_offline_puzzle_save": true,
+  "reopen_offline_progress_has_puzzle": true,
+  "errors": 0,
+  "save_keys": [
+   "mindlab6:progress:dragonwar1-library:v1",
+   "mindlab6:pz_zshadow",
+   "mindlab6:resume:v1",
+   "mindlab6:stats:v1"
+  ]
+ },
+ {
+  "puzzle": "pz_zshadow",
+  "browser": "webkit",
+  "win_online": true,
+  "wrong_rejected": null,
+  "offline_library": [
+   2555,
+   2555,
+   true
+  ],
+  "reopen_online_puzzle_save": true,
+  "reopen_online_progress_has_puzzle": true,
+  "reopen_offline_puzzle_save": true,
+  "reopen_offline_progress_has_puzzle": true,
+  "errors": 0,
+  "save_keys": [
+   "mindlab6:progress:dragonwar1-library:v1",
+   "mindlab6:pz_zshadow",
+   "mindlab6:resume:v1",
+   "mindlab6:stats:v1"
+  ]
+ }
+]

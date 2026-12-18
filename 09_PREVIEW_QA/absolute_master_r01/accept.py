@@ -33,7 +33,68 @@ def coral(pg,q):
   for g in range(5):
     for k in range(3):q(f'[id^="gate-{g}-"]').first.tap();pg.wait_for_timeout(120)
   q('#launch').tap();pg.wait_for_timeout(3500)
-SOLVE={'pz_zcur':coral,'pz_pliar':statues,'pz_zthrone':throne,'pz_zcomp':compass,'pz_asong':song}
+
+def _node(js):return json.loads(subprocess.check_output(['node','--input-type=module','-e',js],cwd=a.root))
+def chk(pg):
+  pg.wait_for_timeout(500)
+  if not won(pg):
+    c=pg.locator('#check:visible, .puzzle-runtime [data-action=check]:visible, #submit:visible')
+    if c.count():c.first.tap()
+def w_ashell(pg,q):
+  for k,f in zip([0,1,3,4,5],[1,3,4,0,2]):q(f'[data-action="shell:{f}"]').tap();q(f'[data-action="slot:{k}"]').tap()
+  q('[data-action="note:4"]').tap();chk(pg)
+def w_zcode(pg,q):
+  d=_node("import l from './04_PUZZLES/dragonwar1/078/definition.mjs';import * as E from './04_PUZZLES/dragonwar1/078/engine.js';console.log(JSON.stringify([E.proof(l)[0].mapping,Object.keys(l.givens||{})]))")
+  for i,L in d[0].items():
+    if i in d[1]:continue
+    q(f'[id^="sym-{i}-"]').first.tap();q(f'#letter-{L}').tap()
+  chk(pg)
+def w_znim(pg,q):
+  for pile,count in [[0,1],[0,2],[0,2],[1,1],[1,3],[2,1],[2,1],[2,4]]:
+    sel=f'.take[data-pile="{pile}"][data-count="{count}"]'
+    for _ in range(100):
+      if q(sel).count() and q(sel).first.is_enabled():break
+      pg.wait_for_timeout(150)
+    q(sel).first.tap();pg.wait_for_timeout(300)
+  pg.wait_for_timeout(1500)
+def w_zharp(pg,q):
+  for n in _node("import l from './04_PUZZLES/dragonwar1/081/definition.mjs';import {solve} from './04_PUZZLES/dragonwar1/081/engine.js';console.log(JSON.stringify(solve(l)[0]))"):q(f'.harp [data-note="{n}"]').tap()
+  chk(pg)
+def w_zshadow(pg,q):
+  for i in _node("import l from './04_PUZZLES/dragonwar1/084/definition.mjs';import * as E from './04_PUZZLES/dragonwar1/084/engine.js';console.log(JSON.stringify(E.createEngine(l).solutions()[0]))"):q(f'button.lamp[data-i="{i}"]').tap()
+  chk(pg)
+def w_tmap(pg,q):
+  raw=open(a.root+'/04_PUZZLES/dragonwar1/061/definition.mjs').read();L=json.loads(raw.split('export default',1)[1].strip().rstrip(';'));n=L['n']
+  dist=lambda x,y:abs(x//n-y//n)+abs(x%n-y%n);ans=[]
+  for cell in L['land']:
+    m=[dist(an,cell)==d for an,d in zip(L['anchors'],L['distances'])]
+    if sum(m)==len(m)-1:ans.append((m.index(False),cell))
+  clue,t=ans[0];pg.locator('.puzzle-runtime [data-clue]').nth(clue).tap();q(f'[data-cell="{t}"]').tap();chk(pg)
+def w_plib(pg,q):
+  order=[5,2,7,0,4,1,6,3]
+  for i in range(8):
+    if order[i]==i:continue
+    j=order.index(i);strips=pg.locator('.puzzle-runtime .strips > *');strips.nth(i).tap();strips.nth(j).tap();pg.wait_for_timeout(200);order[i],order[j]=order[j],order[i]
+  chk(pg)
+def w_pgarden(pg,q):
+  for i in [0,1,2,4,6,7,8,9]:q(f'[data-gate="{i}"]').tap()
+  chk(pg)
+def w_aarch(pg,q):
+  raw=json.load(open(a.root+'/04_PUZZLES/dragonwar1/013/level.json'))
+  for f,lab,names,vals in [('captains','قائد',raw['captains'],[2,4,0,3,1]),('fates','مصير',raw['fates'],[3,0,4,1,2])]:
+    for r,v in enumerate(vals):
+      pg.locator(f'button.ml-choice-chip[aria-label^="{lab} {raw["ships"][r]}:"]:visible').first.tap();pg.wait_for_timeout(250)
+      dlg=pg.locator('dialog[open]:visible, [role=dialog]:visible').last
+      dlg.get_by_role('button',name=names[v],exact=True).first.tap();pg.wait_for_timeout(250)
+  chk(pg)
+def w_aport(pg,q):
+  q('#hours button').nth(5).tap()
+  for i,j in enumerate([1,0,1,0,0]):q('#routes .route').nth(i).locator('button').nth(j).tap()
+  chk(pg)
+def w_acur(pg,q):
+  for i,o in enumerate([2,0,4,3,1]):q(f'[data-action="ship:{i}"]').tap();q(f'[data-action="object:{o}"]').tap()
+  chk(pg)
+SOLVE={'pz_ashell':w_ashell,'pz_zcode':w_zcode,'pz_znim':w_znim,'pz_zharp':w_zharp,'pz_zshadow':w_zshadow,'pz_tmap':w_tmap,'pz_plib':w_plib,'pz_pgarden':w_pgarden,'pz_aarch':w_aarch,'pz_aport':w_aport,'pz_acur':w_acur,'pz_zcur':coral,'pz_pliar':statues,'pz_zthrone':throne,'pz_zcomp':compass,'pz_asong':song}
 LS="()=>Object.fromEntries(Object.keys(localStorage).map(k=>[k,localStorage.getItem(k)]))"
 res={'puzzle':a.puzzle,'browser':a.browser,'errors':[]}
 def won(pg):
