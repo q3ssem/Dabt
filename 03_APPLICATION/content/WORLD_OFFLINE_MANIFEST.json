@@ -163,8 +163,8 @@
         },
         {
           "path": "03_APPLICATION/app.js",
-          "bytes": 53202,
-          "sha256": "fdf352678df3a539ee11b37406a7898efed35f592623f3be4ca96d70ef4a04b4"
+          "bytes": 56966,
+          "sha256": "4c606ab2acd3930d806f984bf9d98f8bfc85e76ba1228ca7c77ff9d31d163e68"
         },
         {
           "path": "03_APPLICATION/brain-summary.js",
@@ -580,6 +580,276 @@
           "path": "03_APPLICATION/ui/art/g5/W13_ICON_WORLD_NEUROGENESIS.webp",
           "bytes": 24126,
           "sha256": "1397c86c218064b403a5ebc0a105901c274f5a934db5c1c9ef3ee81747f85086"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/NG03.webp",
+          "bytes": 89756,
+          "sha256": "d00c2a6e88383c2bd9decb6bd1e79924cd03477924826c6f23ca17fc7c22e2d7"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/NG04.webp",
+          "bytes": 99756,
+          "sha256": "7d077088144560b5b5bf3b68ebfb8e2e15e32caec062b8ba80f69cf6804bb859"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/NG06.webp",
+          "bytes": 55524,
+          "sha256": "a5cf33b7d90bc395ab15a8e5c751247876831e40332e86710938328ebc32c127"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/NG07.webp",
+          "bytes": 99460,
+          "sha256": "c38a0a99c594a7c29e15ea7bf6a8c1b56940f7963f6a4ae0338bd4a06a7593af"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/NG08.webp",
+          "bytes": 86004,
+          "sha256": "970df87367cd30598d1b79956dbe989714e5f4021166d0633720d1a6824fb22a"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/NG09.webp",
+          "bytes": 50672,
+          "sha256": "2ad3b9d59eb24892ab0f1fbc116fb69263c2508b28eaf799e6603bbb24a8bff8"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/NG10.webp",
+          "bytes": 94682,
+          "sha256": "688eaf0a496c25e1a473d6c1ebf0ffc06c1051c469be17815b22b12d791a7b4c"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/NG13.webp",
+          "bytes": 81706,
+          "sha256": "551fabe9a67919beb48531d6692ed18148081cd744cdf53c1f1ca85649f69934"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/NG15.webp",
+          "bytes": 83344,
+          "sha256": "b5bd74628a7df14308f3456d7ac905dbd5a74f74079f872e7c4a1bb1e0ee61ec"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/NG16.webp",
+          "bytes": 94882,
+          "sha256": "799491cc65b43e3a21e58702b86ded2dea8307e24f198ca5e714098d4bf67351"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/NG17.webp",
+          "bytes": 68612,
+          "sha256": "d9eaf2ec8e35cf4d298b1027d80bd16f21ce7858f58b7fbee1391fa47514a808"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/NG22.webp",
+          "bytes": 73890,
+          "sha256": "b269efd8ef3ed68311215114c7c5f3e90b17809104b905e069f0f75261af180a"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/NG24.webp",
+          "bytes": 41180,
+          "sha256": "ba646100e0cb0bdd9a6b9890897e756d6014a783c6ae6a6d2e1a12053d11a465"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/NG25.webp",
+          "bytes": 80664,
+          "sha256": "347b3d0e9a07af5840d60a4f88368cd3accd096ea3eb1b0331fa4257f58ae3a2"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/brake.webp",
+          "bytes": 48804,
+          "sha256": "ec1d90babdf56195382a8939efbb63d364faed294ec688e5c4f73abcbb846270"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/cards.webp",
+          "bytes": 60420,
+          "sha256": "bdc8bead7fb005d7cccfde99c455b6f6cb4c1f075bfa3d871bb5bab0a68ed8df"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/compass.webp",
+          "bytes": 68104,
+          "sha256": "a4b71e2750c445260cca51b83d602f6a1ac9408a50c866fc5fd5757b0f5afdb1"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/conf.webp",
+          "bytes": 69640,
+          "sha256": "613a6ec4d24d53f04c0dd39a8ac1acdb357bd294544cdce6242dae7132632bca"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/crash.webp",
+          "bytes": 79180,
+          "sha256": "59fb4a2ab19318c18f8688a86b3e6b23b5cb3837c7d5c10353ea7fa34c3d196e"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/dd.webp",
+          "bytes": 66916,
+          "sha256": "b2b4249c02924dcaf46b234f5dd99714c11c29723829033be2cdaeaa50f563ad"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/deduce.webp",
+          "bytes": 330204,
+          "sha256": "23875d67570b06c559e7f93f977f48fcd34048242e35f71eceb36d50d78e5387"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/dual.webp",
+          "bytes": 74634,
+          "sha256": "c121b94806acaefc495f108fcfb1f4c9afa236925293d908bbc54745b3d03225"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/dx_balance.webp",
+          "bytes": 39970,
+          "sha256": "c0856a02560c05a309c4dca497553f61a4783442339ef46cf76608b6d51fd6e5"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/dx_cargo.webp",
+          "bytes": 88608,
+          "sha256": "7cb9ec669f8e6a7694352c2242ea25fc943356078a9a122a2b82c443c8930a2d"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/dx_memory.webp",
+          "bytes": 66220,
+          "sha256": "85f027a0a100c090dbb5be4cbb42015cfceb69c95ca52def1cea947ce1dadd1e"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/dx_order.webp",
+          "bytes": 55442,
+          "sha256": "b8b8ee36ff30143b457a36433957cd5518052ba90d2c23533abd7dc6f7f4f051"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/dx_pack.webp",
+          "bytes": 50644,
+          "sha256": "c340d9776733868599db124e57b3cbb29ea9b6c3cdad8179dbcf2eb2355f593e"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/dx_route.webp",
+          "bytes": 64148,
+          "sha256": "0bc5e49b2e182a5566821886adb32ce85d3c590c8557ff877507aeaba37deea3"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/dx_search.webp",
+          "bytes": 67162,
+          "sha256": "8fad7e405c903fa7f65de42b474de02d9de2699863e2bdfd5f0f9edcf182bed1"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/dx_signal.webp",
+          "bytes": 85044,
+          "sha256": "6e56ac1d324216607a28e5b8f6b90ad1d5dd7480eeb70b79000a7fc6a690f66c"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/dx_sort.webp",
+          "bytes": 71268,
+          "sha256": "7e1ba8333a8c248b9ebd6177dd3e9d463671f7ff9f185051c68295f71e691d00"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/dx_turn.webp",
+          "bytes": 68792,
+          "sha256": "96e7c6ce7090b25b77f4706f5c51e0a9517f12264ba1f2e90370c8c2627910fd"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/faces.webp",
+          "bytes": 77568,
+          "sha256": "82a9908a4ad32f3584dcc561a9f42edc4e1368ae864b81ce3065f2a1e867c6d6"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/fold.webp",
+          "bytes": 53210,
+          "sha256": "1ff28967bcd803dc4101030c163ad228ecfa6f2b2917f5f4b4ba802597c5db95"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/glance.webp",
+          "bytes": 63912,
+          "sha256": "78ac628b114bf4957bb0cb6b7f8dc01414bfec38403c375c828e1747731ea12b"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/hawk.webp",
+          "bytes": 69662,
+          "sha256": "c94b82069dff9bebfc29f2a13914922a4a82ef716bc5094300fa9590c5c1bf42"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/juggle.webp",
+          "bytes": 37006,
+          "sha256": "3129d10001edba92cf31337782da863fdac43bf67a5f31d802c7c319a17e92c7"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/loci.webp",
+          "bytes": 71858,
+          "sha256": "987f39712419e6841731e4e9115d51ac7e2ff2bd43cbba26adb54bb0ac850d22"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/matrix.webp",
+          "bytes": 95962,
+          "sha256": "a88cf4b1ab05ef9a903e272e478ad148bf0b3d709723a4f937edc459052dc956"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/mmap.webp",
+          "bytes": 87222,
+          "sha256": "1b95a4d5a3206f17867be79edb14d4f314c98cb4934c4e351a814e51acb89010"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/mot.webp",
+          "bytes": 49492,
+          "sha256": "b724165e654628d76939a5af9b0d149b57ab64bbd876399d4bc19deee14f6c9b"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/mylist.webp",
+          "bytes": 83242,
+          "sha256": "e71a89275f5849d2877fcec8cd83672331a497ec6a0a2a8cf963aa7527c33efc"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/nav.webp",
+          "bytes": 62376,
+          "sha256": "ad1b867b05c3644c8c158f0437ff99a380c92fbfab2a51689c2d4a2d7dc90c2c"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/piano.webp",
+          "bytes": 64002,
+          "sha256": "1293edc75dc8cd0d9d4e727623c283cd39d66b29045871dd8397d4f014bc6f1f"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/pm.webp",
+          "bytes": 68088,
+          "sha256": "20972e16d1683f1c13a2d8e2f3ced66fef2e4c7f60adec6736c6ea104b141b04"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/racer.webp",
+          "bytes": 47756,
+          "sha256": "9c428654ea177f0ab32292bde93fa2e91cd6b4c6e253417c79569434955fb52d"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/radar.webp",
+          "bytes": 65272,
+          "sha256": "4b23e2716e0eda703d1df177991d498c8c58635ee3124616e0d2e44a5ef63ff3"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/revspan.webp",
+          "bytes": 50896,
+          "sha256": "931074e65e050e9c4626fda0e124285d6500bfe538f7132638815ebd9bde7548"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/scene.webp",
+          "bytes": 378222,
+          "sha256": "ee0d06c54f9a914c613c4721ab02e1455f574a9e4d391df3d18c51a91bbf0188"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/series.webp",
+          "bytes": 36188,
+          "sha256": "977120a640d69970dd2ec520d04e700df08324009add6ae1b905305268239f89"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/steps.webp",
+          "bytes": 58622,
+          "sha256": "1c21bc855bb82ce23032f7a8176674891e7988932def91ebefa02b97ffbd5073"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/sw.webp",
+          "bytes": 53698,
+          "sha256": "29403b00f412790c46e1956c5f8b1bede485f95c243e9a9c8ac04591d21de56e"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/symspan.webp",
+          "bytes": 47132,
+          "sha256": "b337878e3b96590028b916e2294d69ea0df8a7ee60fb73a62c76b728b5840ea8"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/xw.webp",
+          "bytes": 55380,
+          "sha256": "140c702e689c26c627786fd73297b10e5740aebc076c774d171737ea33cb3e91"
         },
         {
           "path": "03_APPLICATION/ui/art/omega/A_ROYAL.webp",
@@ -1168,8 +1438,8 @@
         },
         {
           "path": "03_APPLICATION/ui/omega-ui.css",
-          "bytes": 26767,
-          "sha256": "77d8d6cacadd35beb8df9e1b37af83057c9a042ce9511a96bcf8792b61c0961f"
+          "bytes": 29606,
+          "sha256": "7f01272e420e635f909f6781496e3970215ce9387ddcc6765de9b53ff092a7ca"
         },
         {
           "path": "03_APPLICATION/ui/omega.css",
@@ -2802,7 +3072,7 @@
           "sha256": "5ddd5faeaf663aebc6ea57c4afa27163c9145e4fdd20a580cfd5ed048e15b349"
         }
       ],
-      "totalBytes": 32738151
+      "totalBytes": 36976852
     },
     {
       "id": "brain",
@@ -2965,8 +3235,8 @@
         },
         {
           "path": "03_APPLICATION/app.js",
-          "bytes": 53202,
-          "sha256": "fdf352678df3a539ee11b37406a7898efed35f592623f3be4ca96d70ef4a04b4"
+          "bytes": 56966,
+          "sha256": "4c606ab2acd3930d806f984bf9d98f8bfc85e76ba1228ca7c77ff9d31d163e68"
         },
         {
           "path": "03_APPLICATION/brain-summary.js",
@@ -3382,6 +3652,276 @@
           "path": "03_APPLICATION/ui/art/g5/W13_ICON_WORLD_NEUROGENESIS.webp",
           "bytes": 24126,
           "sha256": "1397c86c218064b403a5ebc0a105901c274f5a934db5c1c9ef3ee81747f85086"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/NG03.webp",
+          "bytes": 89756,
+          "sha256": "d00c2a6e88383c2bd9decb6bd1e79924cd03477924826c6f23ca17fc7c22e2d7"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/NG04.webp",
+          "bytes": 99756,
+          "sha256": "7d077088144560b5b5bf3b68ebfb8e2e15e32caec062b8ba80f69cf6804bb859"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/NG06.webp",
+          "bytes": 55524,
+          "sha256": "a5cf33b7d90bc395ab15a8e5c751247876831e40332e86710938328ebc32c127"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/NG07.webp",
+          "bytes": 99460,
+          "sha256": "c38a0a99c594a7c29e15ea7bf6a8c1b56940f7963f6a4ae0338bd4a06a7593af"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/NG08.webp",
+          "bytes": 86004,
+          "sha256": "970df87367cd30598d1b79956dbe989714e5f4021166d0633720d1a6824fb22a"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/NG09.webp",
+          "bytes": 50672,
+          "sha256": "2ad3b9d59eb24892ab0f1fbc116fb69263c2508b28eaf799e6603bbb24a8bff8"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/NG10.webp",
+          "bytes": 94682,
+          "sha256": "688eaf0a496c25e1a473d6c1ebf0ffc06c1051c469be17815b22b12d791a7b4c"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/NG13.webp",
+          "bytes": 81706,
+          "sha256": "551fabe9a67919beb48531d6692ed18148081cd744cdf53c1f1ca85649f69934"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/NG15.webp",
+          "bytes": 83344,
+          "sha256": "b5bd74628a7df14308f3456d7ac905dbd5a74f74079f872e7c4a1bb1e0ee61ec"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/NG16.webp",
+          "bytes": 94882,
+          "sha256": "799491cc65b43e3a21e58702b86ded2dea8307e24f198ca5e714098d4bf67351"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/NG17.webp",
+          "bytes": 68612,
+          "sha256": "d9eaf2ec8e35cf4d298b1027d80bd16f21ce7858f58b7fbee1391fa47514a808"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/NG22.webp",
+          "bytes": 73890,
+          "sha256": "b269efd8ef3ed68311215114c7c5f3e90b17809104b905e069f0f75261af180a"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/NG24.webp",
+          "bytes": 41180,
+          "sha256": "ba646100e0cb0bdd9a6b9890897e756d6014a783c6ae6a6d2e1a12053d11a465"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/NG25.webp",
+          "bytes": 80664,
+          "sha256": "347b3d0e9a07af5840d60a4f88368cd3accd096ea3eb1b0331fa4257f58ae3a2"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/brake.webp",
+          "bytes": 48804,
+          "sha256": "ec1d90babdf56195382a8939efbb63d364faed294ec688e5c4f73abcbb846270"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/cards.webp",
+          "bytes": 60420,
+          "sha256": "bdc8bead7fb005d7cccfde99c455b6f6cb4c1f075bfa3d871bb5bab0a68ed8df"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/compass.webp",
+          "bytes": 68104,
+          "sha256": "a4b71e2750c445260cca51b83d602f6a1ac9408a50c866fc5fd5757b0f5afdb1"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/conf.webp",
+          "bytes": 69640,
+          "sha256": "613a6ec4d24d53f04c0dd39a8ac1acdb357bd294544cdce6242dae7132632bca"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/crash.webp",
+          "bytes": 79180,
+          "sha256": "59fb4a2ab19318c18f8688a86b3e6b23b5cb3837c7d5c10353ea7fa34c3d196e"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/dd.webp",
+          "bytes": 66916,
+          "sha256": "b2b4249c02924dcaf46b234f5dd99714c11c29723829033be2cdaeaa50f563ad"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/deduce.webp",
+          "bytes": 330204,
+          "sha256": "23875d67570b06c559e7f93f977f48fcd34048242e35f71eceb36d50d78e5387"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/dual.webp",
+          "bytes": 74634,
+          "sha256": "c121b94806acaefc495f108fcfb1f4c9afa236925293d908bbc54745b3d03225"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/dx_balance.webp",
+          "bytes": 39970,
+          "sha256": "c0856a02560c05a309c4dca497553f61a4783442339ef46cf76608b6d51fd6e5"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/dx_cargo.webp",
+          "bytes": 88608,
+          "sha256": "7cb9ec669f8e6a7694352c2242ea25fc943356078a9a122a2b82c443c8930a2d"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/dx_memory.webp",
+          "bytes": 66220,
+          "sha256": "85f027a0a100c090dbb5be4cbb42015cfceb69c95ca52def1cea947ce1dadd1e"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/dx_order.webp",
+          "bytes": 55442,
+          "sha256": "b8b8ee36ff30143b457a36433957cd5518052ba90d2c23533abd7dc6f7f4f051"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/dx_pack.webp",
+          "bytes": 50644,
+          "sha256": "c340d9776733868599db124e57b3cbb29ea9b6c3cdad8179dbcf2eb2355f593e"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/dx_route.webp",
+          "bytes": 64148,
+          "sha256": "0bc5e49b2e182a5566821886adb32ce85d3c590c8557ff877507aeaba37deea3"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/dx_search.webp",
+          "bytes": 67162,
+          "sha256": "8fad7e405c903fa7f65de42b474de02d9de2699863e2bdfd5f0f9edcf182bed1"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/dx_signal.webp",
+          "bytes": 85044,
+          "sha256": "6e56ac1d324216607a28e5b8f6b90ad1d5dd7480eeb70b79000a7fc6a690f66c"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/dx_sort.webp",
+          "bytes": 71268,
+          "sha256": "7e1ba8333a8c248b9ebd6177dd3e9d463671f7ff9f185051c68295f71e691d00"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/dx_turn.webp",
+          "bytes": 68792,
+          "sha256": "96e7c6ce7090b25b77f4706f5c51e0a9517f12264ba1f2e90370c8c2627910fd"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/faces.webp",
+          "bytes": 77568,
+          "sha256": "82a9908a4ad32f3584dcc561a9f42edc4e1368ae864b81ce3065f2a1e867c6d6"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/fold.webp",
+          "bytes": 53210,
+          "sha256": "1ff28967bcd803dc4101030c163ad228ecfa6f2b2917f5f4b4ba802597c5db95"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/glance.webp",
+          "bytes": 63912,
+          "sha256": "78ac628b114bf4957bb0cb6b7f8dc01414bfec38403c375c828e1747731ea12b"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/hawk.webp",
+          "bytes": 69662,
+          "sha256": "c94b82069dff9bebfc29f2a13914922a4a82ef716bc5094300fa9590c5c1bf42"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/juggle.webp",
+          "bytes": 37006,
+          "sha256": "3129d10001edba92cf31337782da863fdac43bf67a5f31d802c7c319a17e92c7"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/loci.webp",
+          "bytes": 71858,
+          "sha256": "987f39712419e6841731e4e9115d51ac7e2ff2bd43cbba26adb54bb0ac850d22"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/matrix.webp",
+          "bytes": 95962,
+          "sha256": "a88cf4b1ab05ef9a903e272e478ad148bf0b3d709723a4f937edc459052dc956"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/mmap.webp",
+          "bytes": 87222,
+          "sha256": "1b95a4d5a3206f17867be79edb14d4f314c98cb4934c4e351a814e51acb89010"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/mot.webp",
+          "bytes": 49492,
+          "sha256": "b724165e654628d76939a5af9b0d149b57ab64bbd876399d4bc19deee14f6c9b"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/mylist.webp",
+          "bytes": 83242,
+          "sha256": "e71a89275f5849d2877fcec8cd83672331a497ec6a0a2a8cf963aa7527c33efc"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/nav.webp",
+          "bytes": 62376,
+          "sha256": "ad1b867b05c3644c8c158f0437ff99a380c92fbfab2a51689c2d4a2d7dc90c2c"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/piano.webp",
+          "bytes": 64002,
+          "sha256": "1293edc75dc8cd0d9d4e727623c283cd39d66b29045871dd8397d4f014bc6f1f"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/pm.webp",
+          "bytes": 68088,
+          "sha256": "20972e16d1683f1c13a2d8e2f3ced66fef2e4c7f60adec6736c6ea104b141b04"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/racer.webp",
+          "bytes": 47756,
+          "sha256": "9c428654ea177f0ab32292bde93fa2e91cd6b4c6e253417c79569434955fb52d"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/radar.webp",
+          "bytes": 65272,
+          "sha256": "4b23e2716e0eda703d1df177991d498c8c58635ee3124616e0d2e44a5ef63ff3"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/revspan.webp",
+          "bytes": 50896,
+          "sha256": "931074e65e050e9c4626fda0e124285d6500bfe538f7132638815ebd9bde7548"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/scene.webp",
+          "bytes": 378222,
+          "sha256": "ee0d06c54f9a914c613c4721ab02e1455f574a9e4d391df3d18c51a91bbf0188"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/series.webp",
+          "bytes": 36188,
+          "sha256": "977120a640d69970dd2ec520d04e700df08324009add6ae1b905305268239f89"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/steps.webp",
+          "bytes": 58622,
+          "sha256": "1c21bc855bb82ce23032f7a8176674891e7988932def91ebefa02b97ffbd5073"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/sw.webp",
+          "bytes": 53698,
+          "sha256": "29403b00f412790c46e1956c5f8b1bede485f95c243e9a9c8ac04591d21de56e"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/symspan.webp",
+          "bytes": 47132,
+          "sha256": "b337878e3b96590028b916e2294d69ea0df8a7ee60fb73a62c76b728b5840ea8"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/xw.webp",
+          "bytes": 55380,
+          "sha256": "140c702e689c26c627786fd73297b10e5740aebc076c774d171737ea33cb3e91"
         },
         {
           "path": "03_APPLICATION/ui/art/omega/A_ROYAL.webp",
@@ -3970,8 +4510,8 @@
         },
         {
           "path": "03_APPLICATION/ui/omega-ui.css",
-          "bytes": 26767,
-          "sha256": "77d8d6cacadd35beb8df9e1b37af83057c9a042ce9511a96bcf8792b61c0961f"
+          "bytes": 29606,
+          "sha256": "7f01272e420e635f909f6781496e3970215ce9387ddcc6765de9b53ff092a7ca"
         },
         {
           "path": "03_APPLICATION/ui/omega.css",
@@ -9159,7 +9699,7 @@
           "sha256": "b01995cd0550266c323f39733730df55afe1c1eece81d524f8218d66cf02c855"
         }
       ],
-      "totalBytes": 63996974
+      "totalBytes": 68235675
     },
     {
       "id": "athran",
@@ -9322,8 +9862,8 @@
         },
         {
           "path": "03_APPLICATION/app.js",
-          "bytes": 53202,
-          "sha256": "fdf352678df3a539ee11b37406a7898efed35f592623f3be4ca96d70ef4a04b4"
+          "bytes": 56966,
+          "sha256": "4c606ab2acd3930d806f984bf9d98f8bfc85e76ba1228ca7c77ff9d31d163e68"
         },
         {
           "path": "03_APPLICATION/brain-summary.js",
@@ -9739,6 +10279,276 @@
           "path": "03_APPLICATION/ui/art/g5/W13_ICON_WORLD_NEUROGENESIS.webp",
           "bytes": 24126,
           "sha256": "1397c86c218064b403a5ebc0a105901c274f5a934db5c1c9ef3ee81747f85086"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/NG03.webp",
+          "bytes": 89756,
+          "sha256": "d00c2a6e88383c2bd9decb6bd1e79924cd03477924826c6f23ca17fc7c22e2d7"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/NG04.webp",
+          "bytes": 99756,
+          "sha256": "7d077088144560b5b5bf3b68ebfb8e2e15e32caec062b8ba80f69cf6804bb859"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/NG06.webp",
+          "bytes": 55524,
+          "sha256": "a5cf33b7d90bc395ab15a8e5c751247876831e40332e86710938328ebc32c127"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/NG07.webp",
+          "bytes": 99460,
+          "sha256": "c38a0a99c594a7c29e15ea7bf6a8c1b56940f7963f6a4ae0338bd4a06a7593af"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/NG08.webp",
+          "bytes": 86004,
+          "sha256": "970df87367cd30598d1b79956dbe989714e5f4021166d0633720d1a6824fb22a"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/NG09.webp",
+          "bytes": 50672,
+          "sha256": "2ad3b9d59eb24892ab0f1fbc116fb69263c2508b28eaf799e6603bbb24a8bff8"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/NG10.webp",
+          "bytes": 94682,
+          "sha256": "688eaf0a496c25e1a473d6c1ebf0ffc06c1051c469be17815b22b12d791a7b4c"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/NG13.webp",
+          "bytes": 81706,
+          "sha256": "551fabe9a67919beb48531d6692ed18148081cd744cdf53c1f1ca85649f69934"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/NG15.webp",
+          "bytes": 83344,
+          "sha256": "b5bd74628a7df14308f3456d7ac905dbd5a74f74079f872e7c4a1bb1e0ee61ec"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/NG16.webp",
+          "bytes": 94882,
+          "sha256": "799491cc65b43e3a21e58702b86ded2dea8307e24f198ca5e714098d4bf67351"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/NG17.webp",
+          "bytes": 68612,
+          "sha256": "d9eaf2ec8e35cf4d298b1027d80bd16f21ce7858f58b7fbee1391fa47514a808"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/NG22.webp",
+          "bytes": 73890,
+          "sha256": "b269efd8ef3ed68311215114c7c5f3e90b17809104b905e069f0f75261af180a"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/NG24.webp",
+          "bytes": 41180,
+          "sha256": "ba646100e0cb0bdd9a6b9890897e756d6014a783c6ae6a6d2e1a12053d11a465"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/NG25.webp",
+          "bytes": 80664,
+          "sha256": "347b3d0e9a07af5840d60a4f88368cd3accd096ea3eb1b0331fa4257f58ae3a2"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/brake.webp",
+          "bytes": 48804,
+          "sha256": "ec1d90babdf56195382a8939efbb63d364faed294ec688e5c4f73abcbb846270"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/cards.webp",
+          "bytes": 60420,
+          "sha256": "bdc8bead7fb005d7cccfde99c455b6f6cb4c1f075bfa3d871bb5bab0a68ed8df"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/compass.webp",
+          "bytes": 68104,
+          "sha256": "a4b71e2750c445260cca51b83d602f6a1ac9408a50c866fc5fd5757b0f5afdb1"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/conf.webp",
+          "bytes": 69640,
+          "sha256": "613a6ec4d24d53f04c0dd39a8ac1acdb357bd294544cdce6242dae7132632bca"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/crash.webp",
+          "bytes": 79180,
+          "sha256": "59fb4a2ab19318c18f8688a86b3e6b23b5cb3837c7d5c10353ea7fa34c3d196e"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/dd.webp",
+          "bytes": 66916,
+          "sha256": "b2b4249c02924dcaf46b234f5dd99714c11c29723829033be2cdaeaa50f563ad"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/deduce.webp",
+          "bytes": 330204,
+          "sha256": "23875d67570b06c559e7f93f977f48fcd34048242e35f71eceb36d50d78e5387"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/dual.webp",
+          "bytes": 74634,
+          "sha256": "c121b94806acaefc495f108fcfb1f4c9afa236925293d908bbc54745b3d03225"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/dx_balance.webp",
+          "bytes": 39970,
+          "sha256": "c0856a02560c05a309c4dca497553f61a4783442339ef46cf76608b6d51fd6e5"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/dx_cargo.webp",
+          "bytes": 88608,
+          "sha256": "7cb9ec669f8e6a7694352c2242ea25fc943356078a9a122a2b82c443c8930a2d"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/dx_memory.webp",
+          "bytes": 66220,
+          "sha256": "85f027a0a100c090dbb5be4cbb42015cfceb69c95ca52def1cea947ce1dadd1e"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/dx_order.webp",
+          "bytes": 55442,
+          "sha256": "b8b8ee36ff30143b457a36433957cd5518052ba90d2c23533abd7dc6f7f4f051"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/dx_pack.webp",
+          "bytes": 50644,
+          "sha256": "c340d9776733868599db124e57b3cbb29ea9b6c3cdad8179dbcf2eb2355f593e"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/dx_route.webp",
+          "bytes": 64148,
+          "sha256": "0bc5e49b2e182a5566821886adb32ce85d3c590c8557ff877507aeaba37deea3"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/dx_search.webp",
+          "bytes": 67162,
+          "sha256": "8fad7e405c903fa7f65de42b474de02d9de2699863e2bdfd5f0f9edcf182bed1"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/dx_signal.webp",
+          "bytes": 85044,
+          "sha256": "6e56ac1d324216607a28e5b8f6b90ad1d5dd7480eeb70b79000a7fc6a690f66c"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/dx_sort.webp",
+          "bytes": 71268,
+          "sha256": "7e1ba8333a8c248b9ebd6177dd3e9d463671f7ff9f185051c68295f71e691d00"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/dx_turn.webp",
+          "bytes": 68792,
+          "sha256": "96e7c6ce7090b25b77f4706f5c51e0a9517f12264ba1f2e90370c8c2627910fd"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/faces.webp",
+          "bytes": 77568,
+          "sha256": "82a9908a4ad32f3584dcc561a9f42edc4e1368ae864b81ce3065f2a1e867c6d6"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/fold.webp",
+          "bytes": 53210,
+          "sha256": "1ff28967bcd803dc4101030c163ad228ecfa6f2b2917f5f4b4ba802597c5db95"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/glance.webp",
+          "bytes": 63912,
+          "sha256": "78ac628b114bf4957bb0cb6b7f8dc01414bfec38403c375c828e1747731ea12b"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/hawk.webp",
+          "bytes": 69662,
+          "sha256": "c94b82069dff9bebfc29f2a13914922a4a82ef716bc5094300fa9590c5c1bf42"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/juggle.webp",
+          "bytes": 37006,
+          "sha256": "3129d10001edba92cf31337782da863fdac43bf67a5f31d802c7c319a17e92c7"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/loci.webp",
+          "bytes": 71858,
+          "sha256": "987f39712419e6841731e4e9115d51ac7e2ff2bd43cbba26adb54bb0ac850d22"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/matrix.webp",
+          "bytes": 95962,
+          "sha256": "a88cf4b1ab05ef9a903e272e478ad148bf0b3d709723a4f937edc459052dc956"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/mmap.webp",
+          "bytes": 87222,
+          "sha256": "1b95a4d5a3206f17867be79edb14d4f314c98cb4934c4e351a814e51acb89010"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/mot.webp",
+          "bytes": 49492,
+          "sha256": "b724165e654628d76939a5af9b0d149b57ab64bbd876399d4bc19deee14f6c9b"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/mylist.webp",
+          "bytes": 83242,
+          "sha256": "e71a89275f5849d2877fcec8cd83672331a497ec6a0a2a8cf963aa7527c33efc"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/nav.webp",
+          "bytes": 62376,
+          "sha256": "ad1b867b05c3644c8c158f0437ff99a380c92fbfab2a51689c2d4a2d7dc90c2c"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/piano.webp",
+          "bytes": 64002,
+          "sha256": "1293edc75dc8cd0d9d4e727623c283cd39d66b29045871dd8397d4f014bc6f1f"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/pm.webp",
+          "bytes": 68088,
+          "sha256": "20972e16d1683f1c13a2d8e2f3ced66fef2e4c7f60adec6736c6ea104b141b04"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/racer.webp",
+          "bytes": 47756,
+          "sha256": "9c428654ea177f0ab32292bde93fa2e91cd6b4c6e253417c79569434955fb52d"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/radar.webp",
+          "bytes": 65272,
+          "sha256": "4b23e2716e0eda703d1df177991d498c8c58635ee3124616e0d2e44a5ef63ff3"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/revspan.webp",
+          "bytes": 50896,
+          "sha256": "931074e65e050e9c4626fda0e124285d6500bfe538f7132638815ebd9bde7548"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/scene.webp",
+          "bytes": 378222,
+          "sha256": "ee0d06c54f9a914c613c4721ab02e1455f574a9e4d391df3d18c51a91bbf0188"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/series.webp",
+          "bytes": 36188,
+          "sha256": "977120a640d69970dd2ec520d04e700df08324009add6ae1b905305268239f89"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/steps.webp",
+          "bytes": 58622,
+          "sha256": "1c21bc855bb82ce23032f7a8176674891e7988932def91ebefa02b97ffbd5073"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/sw.webp",
+          "bytes": 53698,
+          "sha256": "29403b00f412790c46e1956c5f8b1bede485f95c243e9a9c8ac04591d21de56e"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/symspan.webp",
+          "bytes": 47132,
+          "sha256": "b337878e3b96590028b916e2294d69ea0df8a7ee60fb73a62c76b728b5840ea8"
+        },
+        {
+          "path": "03_APPLICATION/ui/art/grid-r01/menu/xw.webp",
+          "bytes": 55380,
+          "sha256": "140c702e689c26c627786fd73297b10e5740aebc076c774d171737ea33cb3e91"
         },
         {
           "path": "03_APPLICATION/ui/art/omega/A_ROYAL.webp",
@@ -10327,8 +11137,8 @@
         },
         {
           "path": "03_APPLICATION/ui/omega-ui.css",
-          "bytes": 26767,
-          "sha256": "77d8d6cacadd35beb8df9e1b37af83057c9a042ce9511a96bcf8792b61c0961f"
+          "bytes": 29606,
+          "sha256": "7f01272e420e635f909f6781496e3970215ce9387ddcc6765de9b53ff092a7ca"
         },
         {
           "path": "03_APPLICATION/ui/omega.css",
@@ -12931,7 +13741,7 @@
           "sha256": "b5cc926c5ac3192aaffe82c33d6cf16faa2f5ae68e2ef3741f3ea41066380a6f"
         }
       ],
-      "totalBytes": 105026362
+      "totalBytes": 109265063
     }
   ]
 }

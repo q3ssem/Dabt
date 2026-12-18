@@ -247,3 +247,25 @@ body.omega-lux:not(.playing-puzzle) #screen:is([data-cr-page=section],[data-cr-p
 
 /* P04 only: the loaded W01 R14 tower owns the scene until its view unmounts. */
 .playing-puzzle #screen[data-cr-page=puzzle][data-uxe=pz_pclock]:has(.puzzle-runtime[data-w01-r14="ready"]){background-image:none!important}
+
+/* ===== UNIFIED R01 · LIBRARY GRID (design review/library-grid-r02 @ a1f1f73, overlay/library.css card rules only, scoped to the host library).
+   RTL; 3 columns at 430, 2 columns at ≤389 (375/320); names wrap; every control ≥44px. Identity tiles inside play are untouched. */
+#screen .ml-lib-tabs{display:flex;gap:6px;margin:10px 0 8px;direction:rtl}
+#screen .ml-lib-tab{flex:1;min-height:56px;border-radius:14px;border:1px solid #d9d6c6;background:#e9ebe1;color:#173f40;font:inherit;font-size:14px;font-weight:700;line-height:1.35;padding:6px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+#screen .ml-lib-tab[aria-selected=true]{background:#115854;color:#fff;border-color:#115854}
+#screen .ml-lib-tab .ml-lib-count{font-size:13px;font-weight:700}
+#screen .ml-lib-note{font-size:13px;color:#4f655e;margin:6px 2px 0}
+#screen .ml-lib-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 8px;margin-top:10px;align-items:stretch;direction:rtl}
+#screen .ml-lib-card{display:flex;flex-direction:column;min-width:0;text-align:center;border:1px solid #dfd9c9;border-radius:18px;background:linear-gradient(160deg,#fffefb,#fffcf3);box-shadow:0 3px 6px #403c2510;color:inherit;text-decoration:none;overflow:hidden}
+#screen .ml-lib-face{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:5px;flex:1;width:100%;min-height:44px;padding:10px 4px 9px;border:0;background:none;font:inherit;color:inherit;cursor:pointer}
+#screen .ml-lib-face img{width:clamp(70px,19vw,92px);height:clamp(70px,19vw,92px);max-width:95%;object-fit:contain}
+#screen .ml-lib-face h3{font-size:15px;line-height:1.4;text-wrap:balance;overflow-wrap:anywhere;color:#173f40;max-width:100%;margin:auto 0;font-weight:700}
+#screen .ml-lib-face small{font-size:13px;color:#4f655e;line-height:1.3}
+#screen .ml-lib-face progress{display:block;width:87%;height:5px;appearance:none;border:none;border-radius:10px;overflow:hidden;background:#e6e6d8;accent-color:#08806d}
+#screen .ml-lib-face progress::-webkit-progress-bar{background:#e6e6d8}
+#screen .ml-lib-face progress::-webkit-progress-value{background:#087464;border-radius:10px}
+#screen .ml-lib-launch{display:block;margin:0 5px 5px;min-height:44px;border-radius:9px 9px 13px 13px;border:0;background:#e0eee6;color:#135851;font:inherit;font-size:15px;font-weight:700;padding:4px}
+#screen .ml-lib-launch[data-continue]{background:#115952;color:#fff}
+#screen .ml-lib-face:focus-visible,#screen .ml-lib-launch:focus-visible,#screen .ml-lib-tab:focus-visible{outline:3px solid #c88433;outline-offset:2px}
+#screen .ml-lib-face:active{background:#f1ebdb}
+@media (max-width:389px){#screen .ml-lib-list{grid-template-columns:repeat(2,minmax(0,1fr))}#screen .ml-lib-face h3{font-size:16px}#screen .ml-lib-face img{width:78px;height:78px}}

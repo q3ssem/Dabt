@@ -1,0 +1,1705 @@
+[
+ {
+  "dir": "menu",
+  "file": "pz_aarch.webp",
+  "mode": "RGBA",
+  "size": [
+   256,
+   256
+  ],
+  "alpha": true,
+  "border_opaque": 0.0,
+  "transparent_pct": 0.478,
+  "rim_white_ratio": 0.0
+ },
+ {
+  "dir": "menu",
+  "file": "pz_abridge.webp",
+  "mode": "RGBA",
+  "size": [
+   256,
+   256
+  ],
+  "alpha": true,
+  "border_opaque": 0.0,
+  "transparent_pct": 0.736,
+  "rim_white_ratio": 0.0
+ },
+ {
+  "dir": "menu",
+  "file": "pz_acity.webp",
+  "mode": "RGBA",
+  "size": [
+   256,
+   256
+  ],
+  "alpha": true,
+  "border_opaque": 0.0,
+  "transparent_pct": 0.677,
+  "rim_white_ratio": 0.0
+ },
+ {
+  "dir": "menu",
+  "file": "pz_acur.webp",
+  "mode": "RGBA",
+  "size": [
+   256,
+   256
+  ],
+  "alpha": true,
+  "border_opaque": 0.0,
+  "transparent_pct": 0.655,
+  "rim_white_ratio": 0.0
+ },
+ {
+  "dir": "menu",
+  "file": "pz_aecho.webp",
+  "mode": "RGBA",
+  "size": [
+   256,
+   256
+  ],
+  "alpha": true,
+  "border_opaque": 0.0,
+  "transparent_pct": 0.725,
+  "rim_white_ratio": 0.0
+ },
+ {
+  "dir": "menu",
+  "file": "pz_aflow.webp",
+  "mode": "RGBA",
+  "size": [
+   256,
+   256
+  ],
+  "alpha": true,
+  "border_opaque": 0.0,
+  "transparent_pct": 0.532,
+  "rim_white_ratio": 0.008
+ },
+ {
+  "dir": "menu",
+  "file": "pz_agiant.webp",
+  "mode": "RGBA",
+  "size": [
+   256,
+   256
+  ],
+  "alpha": true,
+  "border_opaque": 0.0,
+  "transparent_pct": 0.334,
+  "rim_white_ratio": 0.0
+ },
+ {
+  "dir": "menu",
+  "file": "pz_aheart.webp",
+  "mode": "RGBA",
+  "size": [
+   614,
+   595
+  ],
+  "alpha": true,
+  "border_opaque": 0.0,
+  "transparent_pct": 0.303,
+  "rim_white_ratio": 0.0
+ },
+ {
+  "dir": "menu",
+  "file": "pz_aherd.webp",
+  "mode": "RGBA",
+  "size": [
+   256,
+   256
+  ],
+  "alpha": true,
+  "border_opaque": 0.0,
+  "transparent_pct": 0.358,
+  "rim_white_ratio": 0.0
+ },
+ {
+  "dir": "menu",
+  "file": "pz_alayer.webp",
+  "mode": "RGBA",
+  "size": [
+   256,
+   256
+  ],
+  "alpha": true,
+  "border_opaque": 0.0,
+  "transparent_pct": 0.429,
+  "rim_white_ratio": 0.0
+ },
+ {
+  "dir": "menu",
+  "file": "pz_alight.webp",
+  "mode": "RGBA",
+  "size": [
+   256,
+   256
+  ],
+  "alpha": true,
+  "border_opaque": 0.0,
+  "transparent_pct": 0.586,
+  "rim_white_ratio": 0.0
+ },
+ {
+  "dir": "menu",
+  "file": "pz_aport.webp",
+  "mode": "RGBA",
+  "size": [
+   256,
+   256
+  ],
+  "alpha": true,
+  "border_opaque": 0.0,
+  "transparent_pct": 0.774,
+  "rim_white_ratio": 0.0
+ },
+ {
+  "dir": "menu",
+  "file": "pz_arelic.webp",
+  "mode": "RGBA",
+  "size": [
+   256,
+   256
+  ],
+  "alpha": true,
+  "border_opaque": 0.0,
+  "transparent_pct": 0.337,
+  "rim_white_ratio": 0.023
+ },
+ {
+  "dir": "menu",
+  "file": "pz_aring.webp",
+  "mode": "RGBA",
+  "size": [
+   256,
+   256
+  ],
+  "alpha": true,
+  "border_opaque": 0.0,
+  "transparent_pct": 0.378,
+  "rim_white_ratio": 0.0
+ },
+ {
+  "dir": "menu",
+  "file": "pz_aroot.webp",
+  "mode": "RGBA",
+  "size": [
+   256,
+   256
+  ],
+  "alpha": true,
+  "border_opaque": 0.0,
+  "transparent_pct": 0.394,
+  "rim_white_ratio": 0.0
+ },
+ {
+  "dir": "menu",
+  "file": "pz_ashade.webp",
+  "mode": "RGBA",
+  "size": [
+   256,
+   256
+  ],
+  "alpha": true,
+  "border_opaque": 0.0,
+  "transparent_pct": 0.638,
+  "rim_white_ratio": 0.0
+ },
+ {
+  "dir": "menu",
+  "file": "pz_ashell.webp",
+  "mode": "RGBA",
+  "size": [
+   256,
+   256
+  ],
+  "alpha": true,
+  "border_opaque": 0.0,
+  "transparent_pct": 0.473,
+  "rim_white_ratio": 0.0
+ },
+ {
+  "dir": "menu",
+  "file": "pz_asilent.webp",
+  "mode": "RGBA",
+  "size": [
+   256,
+   256
+  ],
+  "alpha": true,
+  "border_opaque": 0.0,
+  "transparent_pct": 0.723,
+  "rim_white_ratio": 0.034
+ },
+ {
+  "dir": "menu",
+  "file": "pz_asong.webp",
+  "mode": "RGBA",
+  "size": [
+   256,
+   256
+  ],
+  "alpha": true,
+  "border_opaque": 0.0,
+  "transparent_pct": 0.764,
+  "rim_white_ratio": 0.055
+ },
+ {
+  "dir": "menu",
+  "file": "pz_aswarm.webp",
+  "mode": "RGBA",
+  "size": [
+   256,
+   256
+  ],
+  "alpha": true,
+  "border_opaque": 0.0,
+  "transparent_pct": 0.736,
+  "rim_white_ratio": 0.001
+ },
+ {
+  "dir": "menu",
+  "file": "pz_avsong.webp",
+  "mode": "RGBA",
+  "size": [
+   256,
+   256
+  ],
+  "alpha": true,
+  "border_opaque": 0.0,
+  "transparent_pct": 0.685,
+  "rim_white_ratio": 0.0
+ },
+ {
+  "dir": "menu",
+  "file": "pz_binary.webp",
+  "mode": "RGBA",
+  "size": [
+   256,
+   256
+  ],
+  "alpha": true,
+  "border_opaque": 0.0,
+  "transparent_pct": 0.331,
+  "rim_white_ratio": 0.0
+ },
+ {
+  "dir": "menu",
+  "file": "pz_door.webp",
+  "mode": "RGBA",
+  "size": [
+   256,
+   256
+  ],
+  "alpha": true,
+  "border_opaque": 0.0,
+  "transparent_pct": 0.471,
+  "rim_white_ratio": 0.0
+ },
+ {
+  "dir": "menu",
+  "file": "pz_flow.webp",
+  "mode": "RGBA",
+  "size": [
+   256,
+   256
+  ],
+  "alpha": true,
+  "border_opaque": 0.0,
+  "transparent_pct": 0.534,
+  "rim_white_ratio": 0.0
+ },
+ {
+  "dir": "menu",
+  "file": "pz_grid.webp",
+  "mode": "RGBA",
+  "size": [
+   256,
+   256
+  ],
+  "alpha": true,
+  "border_opaque": 0.0,
+  "transparent_pct": 0.661,
+  "rim_white_ratio": 0.0
+ },
+ {
+  "dir": "menu",
+  "file": "pz_ice.webp",
+  "mode": "RGBA",
+  "size": [
+   256,
+   256
+  ],
+  "alpha": true,
+  "border_opaque": 0.0,
+  "transparent_pct": 0.545,
+  "rim_white_ratio": 0.0
+ },
+ {
+  "dir": "menu",
+  "file": "pz_laser.webp",
+  "mode": "RGBA",
+  "size": [
+   256,
+   256
+  ],
+  "alpha": true,
+  "border_opaque": 0.0,
+  "transparent_pct": 0.732,
+  "rim_white_ratio": 0.0
+ },
+ {
+  "dir": "menu",
+  "file": "pz_lights.webp",
+  "mode": "RGBA",
+  "size": [
+   256,
+   256
+  ],
+  "alpha": true,
+  "border_opaque": 0.0,
+  "transparent_pct": 0.689,
+  "rim_white_ratio": 0.0
+ },
+ {
+  "dir": "menu",
+  "file": "pz_lock.webp",
+  "mode": "RGBA",
+  "size": [
+   256,
+   256
+  ],
+  "alpha": true,
+  "border_opaque": 0.0,
+  "transparent_pct": 0.659,
+  "rim_white_ratio": 0.0
+ },
+ {
+  "dir": "menu",
+  "file": "pz_parm.webp",
+  "mode": "RGBA",
+  "size": [
+   256,
+   256
+  ],
+  "alpha": true,
+  "border_opaque": 0.0,
+  "transparent_pct": 0.28,
+  "rim_white_ratio": 0.0
+ },
+ {
+  "dir": "menu",
+  "file": "pz_pboss1.webp",
+  "mode": "RGBA",
+  "size": [
+   256,
+   256
+  ],
+  "alpha": true,
+  "border_opaque": 0.0,
+  "transparent_pct": 0.715,
+  "rim_white_ratio": 0.0
+ },
+ {
+  "dir": "menu",
+  "file": "pz_pclock.webp",
+  "mode": "RGBA",
+  "size": [
+   256,
+   256
+  ],
+  "alpha": true,
+  "border_opaque": 0.0,
+  "transparent_pct": 0.625,
+  "rim_white_ratio": 0.0
+ },
+ {
+  "dir": "menu",
+  "file": "pz_pcrypt.webp",
+  "mode": "RGBA",
+  "size": [
+   256,
+   256
+  ],
+  "alpha": true,
+  "border_opaque": 0.0,
+  "transparent_pct": 0.185,
+  "rim_white_ratio": 0.0
+ },
+ {
+  "dir": "menu",
+  "file": "pz_pdragon.webp",
+  "mode": "RGBA",
+  "size": [
+   256,
+   256
+  ],
+  "alpha": true,
+  "border_opaque": 0.0,
+  "transparent_pct": 0.536,
+  "rim_white_ratio": 0.0
+ },
+ {
+  "dir": "menu",
+  "file": "pz_peng.webp",
+  "mode": "RGBA",
+  "size": [
+   256,
+   256
+  ],
+  "alpha": true,
+  "border_opaque": 0.0,
+  "transparent_pct": 0.537,
+  "rim_white_ratio": 0.0
+ },
+ {
+  "dir": "menu",
+  "file": "pz_pgarden.webp",
+  "mode": "RGBA",
+  "size": [
+   256,
+   256
+  ],
+  "alpha": true,
+  "border_opaque": 0.0,
+  "transparent_pct": 0.587,
+  "rim_white_ratio": 0.0
+ },
+ {
+  "dir": "menu",
+  "file": "pz_phall.webp",
+  "mode": "RGBA",
+  "size": [
+   256,
+   256
+  ],
+  "alpha": true,
+  "border_opaque": 0.0,
+  "transparent_pct": 0.582,
+  "rim_white_ratio": 0.0
+ },
+ {
+  "dir": "menu",
+  "file": "pz_pheart.webp",
+  "mode": "RGBA",
+  "size": [
+   256,
+   256
+  ],
+  "alpha": true,
+  "border_opaque": 0.0,
+  "transparent_pct": 0.765,
+  "rim_white_ratio": 0.0
+ },
+ {
+  "dir": "menu",
+  "file": "pz_pipe.webp",
+  "mode": "RGBA",
+  "size": [
+   256,
+   256
+  ],
+  "alpha": true,
+  "border_opaque": 0.0,
+  "transparent_pct": 0.597,
+  "rim_white_ratio": 0.0
+ },
+ {
+  "dir": "menu",
+  "file": "pz_pjail.webp",
+  "mode": "RGBA",
+  "size": [
+   256,
+   256
+  ],
+  "alpha": true,
+  "border_opaque": 0.0,
+  "transparent_pct": 0.591,
+  "rim_white_ratio": 0.0
+ },
+ {
+  "dir": "menu",
+  "file": "pz_plast.webp",
+  "mode": "RGBA",
+  "size": [
+   256,
+   256
+  ],
+  "alpha": true,
+  "border_opaque": 0.0,
+  "transparent_pct": 0.272,
+  "rim_white_ratio": 0.0
+ },
+ {
+  "dir": "menu",
+  "file": "pz_pliar.webp",
+  "mode": "RGBA",
+  "size": [
+   256,
+   256
+  ],
+  "alpha": true,
+  "border_opaque": 0.0,
+  "transparent_pct": 0.611,
+  "rim_white_ratio": 0.0
+ },
+ {
+  "dir": "menu",
+  "file": "pz_plib.webp",
+  "mode": "RGBA",
+  "size": [
+   256,
+   256
+  ],
+  "alpha": true,
+  "border_opaque": 0.0,
+  "transparent_pct": 0.526,
+  "rim_white_ratio": 0.0
+ },
+ {
+  "dir": "menu",
+  "file": "pz_plock.webp",
+  "mode": "RGBA",
+  "size": [
+   256,
+   256
+  ],
+  "alpha": true,
+  "border_opaque": 0.0,
+  "transparent_pct": 0.499,
+  "rim_white_ratio": 0.0
+ },
+ {
+  "dir": "menu",
+  "file": "pz_pmaze.webp",
+  "mode": "RGBA",
+  "size": [
+   256,
+   256
+  ],
+  "alpha": true,
+  "border_opaque": 0.0,
+  "transparent_pct": 0.288,
+  "rim_white_ratio": 0.0
+ },
+ {
+  "dir": "menu",
+  "file": "pz_pmirror.webp",
+  "mode": "RGBA",
+  "size": [
+   256,
+   256
+  ],
+  "alpha": true,
+  "border_opaque": 0.0,
+  "transparent_pct": 0.586,
+  "rim_white_ratio": 0.0
+ },
+ {
+  "dir": "menu",
+  "file": "pz_pobs.webp",
+  "mode": "RGBA",
+  "size": [
+   616,
+   617
+  ],
+  "alpha": true,
+  "border_opaque": 0.0,
+  "transparent_pct": 0.289,
+  "rim_white_ratio": 0.0
+ },
+ {
+  "dir": "menu",
+  "file": "pz_pqueen.webp",
+  "mode": "RGBA",
+  "size": [
+   256,
+   256
+  ],
+  "alpha": true,
+  "border_opaque": 0.0,
+  "transparent_pct": 0.666,
+  "rim_white_ratio": 0.0
+ },
+ {
+  "dir": "menu",
+  "file": "pz_pvalve.webp",
+  "mode": "RGBA",
+  "size": [
+   256,
+   256
+  ],
+  "alpha": true,
+  "border_opaque": 0.0,
+  "transparent_pct": 0.49,
+  "rim_white_ratio": 0.0
+ },
+ {
+  "dir": "menu",
+  "file": "pz_rid.webp",
+  "mode": "RGBA",
+  "size": [
+   256,
+   256
+  ],
+  "alpha": true,
+  "border_opaque": 0.0,
+  "transparent_pct": 0.72,
+  "rim_white_ratio": 0.0
+ },
+ {
+  "dir": "menu",
+  "file": "pz_river.webp",
+  "mode": "RGBA",
+  "size": [
+   256,
+   256
+  ],
+  "alpha": true,
+  "border_opaque": 0.0,
+  "transparent_pct": 0.782,
+  "rim_white_ratio": 0.038
+ },
+ {
+  "dir": "menu",
+  "file": "pz_rush.webp",
+  "mode": "RGBA",
+  "size": [
+   256,
+   256
+  ],
+  "alpha": true,
+  "border_opaque": 0.0,
+  "transparent_pct": 0.702,
+  "rim_white_ratio": 0.0
+ },
+ {
+  "dir": "menu",
+  "file": "pz_scale.webp",
+  "mode": "RGBA",
+  "size": [
+   256,
+   256
+  ],
+  "alpha": true,
+  "border_opaque": 0.0,
+  "transparent_pct": 0.871,
+  "rim_white_ratio": 0.0
+ },
+ {
+  "dir": "menu",
+  "file": "pz_stroke.webp",
+  "mode": "RGBA",
+  "size": [
+   256,
+   256
+  ],
+  "alpha": true,
+  "border_opaque": 0.0,
+  "transparent_pct": 0.479,
+  "rim_white_ratio": 0.0
+ },
+ {
+  "dir": "menu",
+  "file": "pz_sudo.webp",
+  "mode": "RGBA",
+  "size": [
+   256,
+   256
+  ],
+  "alpha": true,
+  "border_opaque": 0.0,
+  "transparent_pct": 0.529,
+  "rim_white_ratio": 0.0
+ },
+ {
+  "dir": "menu",
+  "file": "pz_tan.webp",
+  "mode": "RGBA",
+  "size": [
+   256,
+   256
+  ],
+  "alpha": true,
+  "border_opaque": 0.0,
+  "transparent_pct": 0.68,
+  "rim_white_ratio": 0.0
+ },
+ {
+  "dir": "menu",
+  "file": "pz_tdig.webp",
+  "mode": "RGBA",
+  "size": [
+   256,
+   256
+  ],
+  "alpha": true,
+  "border_opaque": 0.0,
+  "transparent_pct": 0.79,
+  "rim_white_ratio": 0.0
+ },
+ {
+  "dir": "menu",
+  "file": "pz_tent.webp",
+  "mode": "RGBA",
+  "size": [
+   256,
+   256
+  ],
+  "alpha": true,
+  "border_opaque": 0.0,
+  "transparent_pct": 0.757,
+  "rim_white_ratio": 0.0
+ },
+ {
+  "dir": "menu",
+  "file": "pz_tmap.webp",
+  "mode": "RGBA",
+  "size": [
+   256,
+   256
+  ],
+  "alpha": true,
+  "border_opaque": 0.0,
+  "transparent_pct": 0.302,
+  "rim_white_ratio": 0.0
+ },
+ {
+  "dir": "menu",
+  "file": "pz_tpath.webp",
+  "mode": "RGBA",
+  "size": [
+   256,
+   256
+  ],
+  "alpha": true,
+  "border_opaque": 0.0,
+  "transparent_pct": 0.555,
+  "rim_white_ratio": 0.0
+ },
+ {
+  "dir": "menu",
+  "file": "pz_untangle.webp",
+  "mode": "RGBA",
+  "size": [
+   256,
+   256
+  ],
+  "alpha": true,
+  "border_opaque": 0.0,
+  "transparent_pct": 0.576,
+  "rim_white_ratio": 0.0
+ },
+ {
+  "dir": "menu",
+  "file": "pz_xbridge.webp",
+  "mode": "RGBA",
+  "size": [
+   256,
+   256
+  ],
+  "alpha": true,
+  "border_opaque": 0.0,
+  "transparent_pct": 0.859,
+  "rim_white_ratio": 0.0
+ },
+ {
+  "dir": "menu",
+  "file": "pz_xcave.webp",
+  "mode": "RGBA",
+  "size": [
+   256,
+   256
+  ],
+  "alpha": true,
+  "border_opaque": 0.0,
+  "transparent_pct": 0.737,
+  "rim_white_ratio": 0.0
+ },
+ {
+  "dir": "menu",
+  "file": "pz_xlock.webp",
+  "mode": "RGBA",
+  "size": [
+   256,
+   256
+  ],
+  "alpha": true,
+  "border_opaque": 0.0,
+  "transparent_pct": 0.533,
+  "rim_white_ratio": 0.0
+ },
+ {
+  "dir": "menu",
+  "file": "pz_xloot.webp",
+  "mode": "RGBA",
+  "size": [
+   256,
+   256
+  ],
+  "alpha": true,
+  "border_opaque": 0.0,
+  "transparent_pct": 0.532,
+  "rim_white_ratio": 0.043
+ },
+ {
+  "dir": "menu",
+  "file": "pz_xreef.webp",
+  "mode": "RGBA",
+  "size": [
+   256,
+   256
+  ],
+  "alpha": true,
+  "border_opaque": 0.0,
+  "transparent_pct": 0.538,
+  "rim_white_ratio": 0.0
+ },
+ {
+  "dir": "menu",
+  "file": "pz_ydoor.webp",
+  "mode": "RGBA",
+  "size": [
+   256,
+   256
+  ],
+  "alpha": true,
+  "border_opaque": 0.0,
+  "transparent_pct": 0.551,
+  "rim_white_ratio": 0.0
+ },
+ {
+  "dir": "menu",
+  "file": "pz_yhold.webp",
+  "mode": "RGBA",
+  "size": [
+   256,
+   256
+  ],
+  "alpha": true,
+  "border_opaque": 0.0,
+  "transparent_pct": 0.59,
+  "rim_white_ratio": 0.0
+ },
+ {
+  "dir": "menu",
+  "file": "pz_ytide.webp",
+  "mode": "RGBA",
+  "size": [
+   256,
+   256
+  ],
+  "alpha": true,
+  "border_opaque": 0.0,
+  "transparent_pct": 0.568,
+  "rim_white_ratio": 0.0
+ },
+ {
+  "dir": "menu",
+  "file": "pz_zcode.webp",
+  "mode": "RGBA",
+  "size": [
+   256,
+   256
+  ],
+  "alpha": true,
+  "border_opaque": 0.0,
+  "transparent_pct": 0.369,
+  "rim_white_ratio": 0.0
+ },
+ {
+  "dir": "menu",
+  "file": "pz_zcomp.webp",
+  "mode": "RGBA",
+  "size": [
+   305,
+   311
+  ],
+  "alpha": true,
+  "border_opaque": 0.0,
+  "transparent_pct": 0.411,
+  "rim_white_ratio": 0.0
+ },
+ {
+  "dir": "menu",
+  "file": "pz_zcur.webp",
+  "mode": "RGBA",
+  "size": [
+   256,
+   256
+  ],
+  "alpha": true,
+  "border_opaque": 0.0,
+  "transparent_pct": 0.52,
+  "rim_white_ratio": 0.0
+ },
+ {
+  "dir": "menu",
+  "file": "pz_zharp.webp",
+  "mode": "RGBA",
+  "size": [
+   256,
+   256
+  ],
+  "alpha": true,
+  "border_opaque": 0.0,
+  "transparent_pct": 0.58,
+  "rim_white_ratio": 0.008
+ },
+ {
+  "dir": "menu",
+  "file": "pz_znim.webp",
+  "mode": "RGBA",
+  "size": [
+   256,
+   256
+  ],
+  "alpha": true,
+  "border_opaque": 0.0,
+  "transparent_pct": 0.294,
+  "rim_white_ratio": 0.0
+ },
+ {
+  "dir": "menu",
+  "file": "pz_zroute.webp",
+  "mode": "RGBA",
+  "size": [
+   256,
+   256
+  ],
+  "alpha": true,
+  "border_opaque": 0.0,
+  "transparent_pct": 0.63,
+  "rim_white_ratio": 0.0
+ },
+ {
+  "dir": "menu",
+  "file": "pz_zshadow.webp",
+  "mode": "RGBA",
+  "size": [
+   159,
+   317
+  ],
+  "alpha": true,
+  "border_opaque": 0.0,
+  "transparent_pct": 0.511,
+  "rim_white_ratio": 0.0
+ },
+ {
+  "dir": "menu",
+  "file": "pz_zthrone.webp",
+  "mode": "RGBA",
+  "size": [
+   256,
+   256
+  ],
+  "alpha": true,
+  "border_opaque": 0.0,
+  "transparent_pct": 0.481,
+  "rim_white_ratio": 0.0
+ },
+ {
+  "dir": "menu",
+  "file": "NG03.webp",
+  "mode": "RGBA",
+  "size": [
+   256,
+   256
+  ],
+  "alpha": true,
+  "border_opaque": 0.0,
+  "transparent_pct": 0.433,
+  "rim_white_ratio": 0.0
+ },
+ {
+  "dir": "menu",
+  "file": "NG04.webp",
+  "mode": "RGBA",
+  "size": [
+   256,
+   256
+  ],
+  "alpha": true,
+  "border_opaque": 0.0,
+  "transparent_pct": 0.398,
+  "rim_white_ratio": 0.0
+ },
+ {
+  "dir": "menu",
+  "file": "NG06.webp",
+  "mode": "RGBA",
+  "size": [
+   256,
+   256
+  ],
+  "alpha": true,
+  "border_opaque": 0.0,
+  "transparent_pct": 0.678,
+  "rim_white_ratio": 0.0
+ },
+ {
+  "dir": "menu",
+  "file": "NG07.webp",
+  "mode": "RGBA",
+  "size": [
+   256,
+   256
+  ],
+  "alpha": true,
+  "border_opaque": 0.0,
+  "transparent_pct": 0.35,
+  "rim_white_ratio": 0.0
+ },
+ {
+  "dir": "menu",
+  "file": "NG08.webp",
+  "mode": "RGBA",
+  "size": [
+   256,
+   256
+  ],
+  "alpha": true,
+  "border_opaque": 0.0,
+  "transparent_pct": 0.495,
+  "rim_white_ratio": 0.0
+ },
+ {
+  "dir": "menu",
+  "file": "NG09.webp",
+  "mode": "RGBA",
+  "size": [
+   256,
+   256
+  ],
+  "alpha": true,
+  "border_opaque": 0.0,
+  "transparent_pct": 0.714,
+  "rim_white_ratio": 0.0
+ },
+ {
+  "dir": "menu",
+  "file": "NG10.webp",
+  "mode": "RGBA",
+  "size": [
+   256,
+   256
+  ],
+  "alpha": true,
+  "border_opaque": 0.0,
+  "transparent_pct": 0.4,
+  "rim_white_ratio": 0.0
+ },
+ {
+  "dir": "menu",
+  "file": "NG13.webp",
+  "mode": "RGBA",
+  "size": [
+   256,
+   256
+  ],
+  "alpha": true,
+  "border_opaque": 0.0,
+  "transparent_pct": 0.558,
+  "rim_white_ratio": 0.0
+ },
+ {
+  "dir": "menu",
+  "file": "NG15.webp",
+  "mode": "RGBA",
+  "size": [
+   256,
+   256
+  ],
+  "alpha": true,
+  "border_opaque": 0.0,
+  "transparent_pct": 0.439,
+  "rim_white_ratio": 0.0
+ },
+ {
+  "dir": "menu",
+  "file": "NG16.webp",
+  "mode": "RGBA",
+  "size": [
+   256,
+   256
+  ],
+  "alpha": true,
+  "border_opaque": 0.0,
+  "transparent_pct": 0.379,
+  "rim_white_ratio": 0.0
+ },
+ {
+  "dir": "menu",
+  "file": "NG17.webp",
+  "mode": "RGBA",
+  "size": [
+   256,
+   256
+  ],
+  "alpha": true,
+  "border_opaque": 0.0,
+  "transparent_pct": 0.541,
+  "rim_white_ratio": 0.0
+ },
+ {
+  "dir": "menu",
+  "file": "NG22.webp",
+  "mode": "RGBA",
+  "size": [
+   256,
+   256
+  ],
+  "alpha": true,
+  "border_opaque": 0.0,
+  "transparent_pct": 0.529,
+  "rim_white_ratio": 0.001
+ },
+ {
+  "dir": "menu",
+  "file": "NG24.webp",
+  "mode": "RGBA",
+  "size": [
+   256,
+   256
+  ],
+  "alpha": true,
+  "border_opaque": 0.0,
+  "transparent_pct": 0.817,
+  "rim_white_ratio": 0.0
+ },
+ {
+  "dir": "menu",
+  "file": "NG25.webp",
+  "mode": "RGBA",
+  "size": [
+   256,
+   256
+  ],
+  "alpha": true,
+  "border_opaque": 0.0,
+  "transparent_pct": 0.443,
+  "rim_white_ratio": 0.0
+ },
+ {
+  "dir": "menu",
+  "file": "brake.webp",
+  "mode": "RGBA",
+  "size": [
+   256,
+   256
+  ],
+  "alpha": true,
+  "border_opaque": 0.0,
+  "transparent_pct": 0.685,
+  "rim_white_ratio": 0.0
+ },
+ {
+  "dir": "menu",
+  "file": "cards.webp",
+  "mode": "RGBA",
+  "size": [
+   256,
+   256
+  ],
+  "alpha": true,
+  "border_opaque": 0.0,
+  "transparent_pct": 0.519,
+  "rim_white_ratio": 0.0
+ },
+ {
+  "dir": "menu",
+  "file": "compass.webp",
+  "mode": "RGBA",
+  "size": [
+   256,
+   256
+  ],
+  "alpha": true,
+  "border_opaque": 0.0,
+  "transparent_pct": 0.518,
+  "rim_white_ratio": 0.0
+ },
+ {
+  "dir": "menu",
+  "file": "conf.webp",
+  "mode": "RGBA",
+  "size": [
+   256,
+   256
+  ],
+  "alpha": true,
+  "border_opaque": 0.0,
+  "transparent_pct": 0.458,
+  "rim_white_ratio": 0.0
+ },
+ {
+  "dir": "menu",
+  "file": "crash.webp",
+  "mode": "RGBA",
+  "size": [
+   256,
+   256
+  ],
+  "alpha": true,
+  "border_opaque": 0.0,
+  "transparent_pct": 0.503,
+  "rim_white_ratio": 0.0
+ },
+ {
+  "dir": "menu",
+  "file": "dd.webp",
+  "mode": "RGBA",
+  "size": [
+   256,
+   256
+  ],
+  "alpha": true,
+  "border_opaque": 0.0,
+  "transparent_pct": 0.542,
+  "rim_white_ratio": 0.0
+ },
+ {
+  "dir": "menu",
+  "file": "deduce.webp",
+  "mode": "RGBA",
+  "size": [
+   651,
+   520
+  ],
+  "alpha": true,
+  "border_opaque": 0.0,
+  "transparent_pct": 0.461,
+  "rim_white_ratio": 0.0
+ },
+ {
+  "dir": "menu",
+  "file": "dual.webp",
+  "mode": "RGBA",
+  "size": [
+   256,
+   256
+  ],
+  "alpha": true,
+  "border_opaque": 0.0,
+  "transparent_pct": 0.419,
+  "rim_white_ratio": 0.0
+ },
+ {
+  "dir": "menu",
+  "file": "dx_balance.webp",
+  "mode": "RGBA",
+  "size": [
+   256,
+   256
+  ],
+  "alpha": true,
+  "border_opaque": 0.0,
+  "transparent_pct": 0.76,
+  "rim_white_ratio": 0.0
+ },
+ {
+  "dir": "menu",
+  "file": "dx_cargo.webp",
+  "mode": "RGBA",
+  "size": [
+   256,
+   256
+  ],
+  "alpha": true,
+  "border_opaque": 0.0,
+  "transparent_pct": 0.336,
+  "rim_white_ratio": 0.0
+ },
+ {
+  "dir": "menu",
+  "file": "dx_memory.webp",
+  "mode": "RGBA",
+  "size": [
+   256,
+   256
+  ],
+  "alpha": true,
+  "border_opaque": 0.0,
+  "transparent_pct": 0.571,
+  "rim_white_ratio": 0.0
+ },
+ {
+  "dir": "menu",
+  "file": "dx_order.webp",
+  "mode": "RGBA",
+  "size": [
+   256,
+   256
+  ],
+  "alpha": true,
+  "border_opaque": 0.0,
+  "transparent_pct": 0.617,
+  "rim_white_ratio": 0.0
+ },
+ {
+  "dir": "menu",
+  "file": "dx_pack.webp",
+  "mode": "RGBA",
+  "size": [
+   256,
+   256
+  ],
+  "alpha": true,
+  "border_opaque": 0.0,
+  "transparent_pct": 0.685,
+  "rim_white_ratio": 0.0
+ },
+ {
+  "dir": "menu",
+  "file": "dx_route.webp",
+  "mode": "RGBA",
+  "size": [
+   256,
+   256
+  ],
+  "alpha": true,
+  "border_opaque": 0.0,
+  "transparent_pct": 0.553,
+  "rim_white_ratio": 0.0
+ },
+ {
+  "dir": "menu",
+  "file": "dx_search.webp",
+  "mode": "RGBA",
+  "size": [
+   256,
+   256
+  ],
+  "alpha": true,
+  "border_opaque": 0.0,
+  "transparent_pct": 0.505,
+  "rim_white_ratio": 0.0
+ },
+ {
+  "dir": "menu",
+  "file": "dx_signal.webp",
+  "mode": "RGBA",
+  "size": [
+   256,
+   256
+  ],
+  "alpha": true,
+  "border_opaque": 0.0,
+  "transparent_pct": 0.351,
+  "rim_white_ratio": 0.0
+ },
+ {
+  "dir": "menu",
+  "file": "dx_sort.webp",
+  "mode": "RGBA",
+  "size": [
+   256,
+   256
+  ],
+  "alpha": true,
+  "border_opaque": 0.0,
+  "transparent_pct": 0.486,
+  "rim_white_ratio": 0.0
+ },
+ {
+  "dir": "menu",
+  "file": "dx_turn.webp",
+  "mode": "RGBA",
+  "size": [
+   256,
+   256
+  ],
+  "alpha": true,
+  "border_opaque": 0.0,
+  "transparent_pct": 0.493,
+  "rim_white_ratio": 0.0
+ },
+ {
+  "dir": "menu",
+  "file": "faces.webp",
+  "mode": "RGBA",
+  "size": [
+   256,
+   256
+  ],
+  "alpha": true,
+  "border_opaque": 0.0,
+  "transparent_pct": 0.446,
+  "rim_white_ratio": 0.0
+ },
+ {
+  "dir": "menu",
+  "file": "fold.webp",
+  "mode": "RGBA",
+  "size": [
+   256,
+   256
+  ],
+  "alpha": true,
+  "border_opaque": 0.0,
+  "transparent_pct": 0.593,
+  "rim_white_ratio": 0.001
+ },
+ {
+  "dir": "menu",
+  "file": "glance.webp",
+  "mode": "RGBA",
+  "size": [
+   256,
+   256
+  ],
+  "alpha": true,
+  "border_opaque": 0.0,
+  "transparent_pct": 0.549,
+  "rim_white_ratio": 0.0
+ },
+ {
+  "dir": "menu",
+  "file": "hawk.webp",
+  "mode": "RGBA",
+  "size": [
+   256,
+   256
+  ],
+  "alpha": true,
+  "border_opaque": 0.0,
+  "transparent_pct": 0.51,
+  "rim_white_ratio": 0.0
+ },
+ {
+  "dir": "menu",
+  "file": "juggle.webp",
+  "mode": "RGBA",
+  "size": [
+   256,
+   256
+  ],
+  "alpha": true,
+  "border_opaque": 0.0,
+  "transparent_pct": 0.752,
+  "rim_white_ratio": 0.0
+ },
+ {
+  "dir": "menu",
+  "file": "loci.webp",
+  "mode": "RGBA",
+  "size": [
+   256,
+   256
+  ],
+  "alpha": true,
+  "border_opaque": 0.0,
+  "transparent_pct": 0.528,
+  "rim_white_ratio": 0.0
+ },
+ {
+  "dir": "menu",
+  "file": "matrix.webp",
+  "mode": "RGBA",
+  "size": [
+   256,
+   256
+  ],
+  "alpha": true,
+  "border_opaque": 0.0,
+  "transparent_pct": 0.288,
+  "rim_white_ratio": 0.0
+ },
+ {
+  "dir": "menu",
+  "file": "mmap.webp",
+  "mode": "RGBA",
+  "size": [
+   256,
+   256
+  ],
+  "alpha": true,
+  "border_opaque": 0.0,
+  "transparent_pct": 0.384,
+  "rim_white_ratio": 0.0
+ },
+ {
+  "dir": "menu",
+  "file": "mot.webp",
+  "mode": "RGBA",
+  "size": [
+   256,
+   256
+  ],
+  "alpha": true,
+  "border_opaque": 0.0,
+  "transparent_pct": 0.703,
+  "rim_white_ratio": 0.0
+ },
+ {
+  "dir": "menu",
+  "file": "mylist.webp",
+  "mode": "RGBA",
+  "size": [
+   256,
+   256
+  ],
+  "alpha": true,
+  "border_opaque": 0.0,
+  "transparent_pct": 0.332,
+  "rim_white_ratio": 0.0
+ },
+ {
+  "dir": "menu",
+  "file": "nav.webp",
+  "mode": "RGBA",
+  "size": [
+   256,
+   256
+  ],
+  "alpha": true,
+  "border_opaque": 0.0,
+  "transparent_pct": 0.644,
+  "rim_white_ratio": 0.0
+ },
+ {
+  "dir": "menu",
+  "file": "piano.webp",
+  "mode": "RGBA",
+  "size": [
+   256,
+   256
+  ],
+  "alpha": true,
+  "border_opaque": 0.0,
+  "transparent_pct": 0.447,
+  "rim_white_ratio": 0.0
+ },
+ {
+  "dir": "menu",
+  "file": "pm.webp",
+  "mode": "RGBA",
+  "size": [
+   256,
+   256
+  ],
+  "alpha": true,
+  "border_opaque": 0.0,
+  "transparent_pct": 0.524,
+  "rim_white_ratio": 0.0
+ },
+ {
+  "dir": "menu",
+  "file": "racer.webp",
+  "mode": "RGBA",
+  "size": [
+   256,
+   256
+  ],
+  "alpha": true,
+  "border_opaque": 0.0,
+  "transparent_pct": 0.669,
+  "rim_white_ratio": 0.0
+ },
+ {
+  "dir": "menu",
+  "file": "radar.webp",
+  "mode": "RGBA",
+  "size": [
+   256,
+   256
+  ],
+  "alpha": true,
+  "border_opaque": 0.0,
+  "transparent_pct": 0.564,
+  "rim_white_ratio": 0.0
+ },
+ {
+  "dir": "menu",
+  "file": "revspan.webp",
+  "mode": "RGBA",
+  "size": [
+   256,
+   256
+  ],
+  "alpha": true,
+  "border_opaque": 0.0,
+  "transparent_pct": 0.686,
+  "rim_white_ratio": 0.0
+ },
+ {
+  "dir": "menu",
+  "file": "scene.webp",
+  "mode": "RGBA",
+  "size": [
+   594,
+   520
+  ],
+  "alpha": true,
+  "border_opaque": 0.0,
+  "transparent_pct": 0.322,
+  "rim_white_ratio": 0.0
+ },
+ {
+  "dir": "menu",
+  "file": "series.webp",
+  "mode": "RGBA",
+  "size": [
+   256,
+   256
+  ],
+  "alpha": true,
+  "border_opaque": 0.0,
+  "transparent_pct": 0.788,
+  "rim_white_ratio": 0.0
+ },
+ {
+  "dir": "menu",
+  "file": "steps.webp",
+  "mode": "RGBA",
+  "size": [
+   256,
+   256
+  ],
+  "alpha": true,
+  "border_opaque": 0.0,
+  "transparent_pct": 0.592,
+  "rim_white_ratio": 0.0
+ },
+ {
+  "dir": "menu",
+  "file": "sw.webp",
+  "mode": "RGBA",
+  "size": [
+   256,
+   256
+  ],
+  "alpha": true,
+  "border_opaque": 0.0,
+  "transparent_pct": 0.592,
+  "rim_white_ratio": 0.0
+ },
+ {
+  "dir": "menu",
+  "file": "symspan.webp",
+  "mode": "RGBA",
+  "size": [
+   256,
+   256
+  ],
+  "alpha": true,
+  "border_opaque": 0.0,
+  "transparent_pct": 0.697,
+  "rim_white_ratio": 0.0
+ },
+ {
+  "dir": "menu",
+  "file": "xw.webp",
+  "mode": "RGBA",
+  "size": [
+   256,
+   256
+  ],
+  "alpha": true,
+  "border_opaque": 0.0,
+  "transparent_pct": 0.596,
+  "rim_white_ratio": 0.0
+ }
+]
