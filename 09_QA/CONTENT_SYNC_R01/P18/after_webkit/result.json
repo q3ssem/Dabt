@@ -1,0 +1,13 @@
+{
+ "puzzle": "pz_tent",
+ "errors": [],
+ "browser": "webkit",
+ "mounted": true,
+ "assets_failed": [],
+ "save_after_move": "{\"schemaVersion\":1,\"id\":\"pz_tent\",\"version\":\"dragonwar1-v15-calibration-1\",\"state\":{\"schema\":1,\"state\":{\"schema\":1,\"actions\":[{\"type\":\"toggle\",\"cell\":0}]},\"hints\":0},\"pendingCompletion\":false}",
+ "reopen_partial_save_equal": true,
+ "win": true,
+ "save_after_win": "{\"schemaVersion\":1,\"id\":\"pz_tent\",\"version\":\"dragonwar1-v15-calibration-1\",\"state\":{\"schema\":1,\"state\":{\"schema\":1,\"actions\":[{\"type\":\"toggle\",\"cell\":0},{\"type\":\"toggle\",\"cell\":11},{\"type\":\"toggle\",\"cell\":14},{\"type\":\"toggle\",\"cell\":17},{\"type\":\"toggle\",\"cell\":28},{\"type\":\"toggle\",\"cell\":30},{\"type\":\"toggle\",\"cell\":32},{\"type\":\"toggle\",\"cell\":34},{\"type\":\"toggle\",\"cell\":44},{\"type\":\"toggle\",\"cell\"",
+ "reopen_win_save_equal": true,
+ "reopen_win_phase_success": false
+}
