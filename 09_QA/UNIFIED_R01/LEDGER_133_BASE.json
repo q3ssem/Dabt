@@ -1,0 +1,1199 @@
+[
+ {
+  "id": "P01",
+  "name": "المدينة الحية",
+  "key": "pz_acity",
+  "register_section": "ألغاز المرحلة الواحدة",
+  "host": "active",
+  "grid_section": "single",
+  "stages": 1
+ },
+ {
+  "id": "P02",
+  "name": "المتاهة الدوارة",
+  "key": "pz_pmaze",
+  "register_section": "ألغاز المرحلة الواحدة",
+  "host": "active",
+  "grid_section": "single",
+  "stages": 1
+ },
+ {
+  "id": "P03",
+  "name": "السفينة الغارقة",
+  "key": "pz_yhold",
+  "register_section": "ألغاز المرحلة الواحدة",
+  "host": "active",
+  "grid_section": "single",
+  "stages": 1
+ },
+ {
+  "id": "P04",
+  "name": "برج الساعات",
+  "key": "pz_pclock",
+  "register_section": "ألغاز المرحلة الواحدة",
+  "host": "active",
+  "grid_section": "single",
+  "stages": 1
+ },
+ {
+  "id": "P05",
+  "name": "الرافعة",
+  "key": "NEW_A01",
+  "register_section": "ألغاز المراحل",
+  "host": "absent",
+  "grid_section": null,
+  "stages": 1
+ },
+ {
+  "id": "P06",
+  "name": "P06 — مجمد؛ الاسم غير مثبت في سجل W01",
+  "key": "pz_alight",
+  "register_section": "مراجعة خارج العرض",
+  "host": "active",
+  "grid_section": "single",
+  "stages": 1
+ },
+ {
+  "id": "P07",
+  "name": "الصناديق / ألغاز القصة",
+  "key": "pz_rid",
+  "register_section": "ألغاز المرحلة الواحدة",
+  "host": "active",
+  "grid_section": "single",
+  "stages": 1
+ },
+ {
+  "id": "P08",
+  "name": "عبور النهر",
+  "key": "pz_river",
+  "register_section": "ألغاز المراحل",
+  "host": "active",
+  "grid_section": "multi",
+  "stages": 20
+ },
+ {
+  "id": "P09",
+  "name": "موقف السيارات",
+  "key": "pz_rush",
+  "register_section": "ألغاز المراحل",
+  "host": "active",
+  "grid_section": "multi",
+  "stages": 20
+ },
+ {
+  "id": "P10",
+  "name": "القفل السري",
+  "key": "pz_lock",
+  "register_section": "مراجعة خارج العرض",
+  "host": "active",
+  "grid_section": "multi",
+  "stages": 19
+ },
+ {
+  "id": "P11",
+  "name": "الأنابيب",
+  "key": "pz_pipe",
+  "register_section": "ألغاز المراحل",
+  "host": "active",
+  "grid_section": "multi",
+  "stages": 20
+ },
+ {
+  "id": "P12",
+  "name": "المنطق",
+  "key": "pz_grid",
+  "register_section": "ألغاز المرحلة الواحدة",
+  "host": "active",
+  "grid_section": "single",
+  "stages": 1
+ },
+ {
+  "id": "P13",
+  "name": "الميزان",
+  "key": "pz_scale",
+  "register_section": "ألغاز المرحلة الواحدة",
+  "host": "active",
+  "grid_section": "single",
+  "stages": 1
+ },
+ {
+  "id": "P14",
+  "name": "الليزر والمرايا",
+  "key": "pz_laser",
+  "register_section": "ألغاز المراحل",
+  "host": "active",
+  "grid_section": "multi",
+  "stages": 20
+ },
+ {
+  "id": "P15",
+  "name": "سودوكو الأشكال",
+  "key": "pz_sudo",
+  "register_section": "ألغاز المرحلة الواحدة",
+  "host": "active",
+  "grid_section": "single",
+  "stages": 1
+ },
+ {
+  "id": "P16",
+  "name": "وصل الألوان",
+  "key": "pz_flow",
+  "register_section": "ألغاز المرحلة الواحدة",
+  "host": "active",
+  "grid_section": "multi",
+  "stages": 9
+ },
+ {
+  "id": "P17",
+  "name": "تانغرام المربعات",
+  "key": "pz_tan",
+  "register_section": "ألغاز المرحلة الواحدة",
+  "host": "active",
+  "grid_section": "multi",
+  "stages": 6
+ },
+ {
+  "id": "P18",
+  "name": "الخيام والأشجار",
+  "key": "pz_tent",
+  "register_section": "ألغاز المرحلة الواحدة",
+  "host": "active",
+  "grid_section": "single",
+  "stages": 1
+ },
+ {
+  "id": "P19",
+  "name": "الأبواب الملكية",
+  "key": "pz_door",
+  "register_section": "مراجعة خارج العرض",
+  "host": "active",
+  "grid_section": "multi",
+  "stages": 7
+ },
+ {
+  "id": "P20",
+  "name": "الأحجار المضيئة",
+  "key": "pz_lights",
+  "register_section": "مراجعة خارج العرض",
+  "host": "active",
+  "grid_section": "single",
+  "stages": 1
+ },
+ {
+  "id": "P21",
+  "name": "فك التشابك",
+  "key": "pz_untangle",
+  "register_section": "ألغاز المراحل",
+  "host": "active",
+  "grid_section": "multi",
+  "stages": 20
+ },
+ {
+  "id": "P22",
+  "name": "بخط واحد",
+  "key": "pz_stroke",
+  "register_section": "ألغاز المراحل",
+  "host": "active",
+  "grid_section": "multi",
+  "stages": 13
+ },
+ {
+  "id": "P23",
+  "name": "شمس وقمر",
+  "key": "pz_binary",
+  "register_section": "مراجعة خارج العرض",
+  "host": "active",
+  "grid_section": "multi",
+  "stages": 19
+ },
+ {
+  "id": "P24",
+  "name": "الجليد المنزلق",
+  "key": "pz_ice",
+  "register_section": "مراجعة خارج العرض",
+  "host": "active",
+  "grid_section": "multi",
+  "stages": 20
+ },
+ {
+  "id": "P25",
+  "name": "خريطة القرصان",
+  "key": "pz_tpath",
+  "register_section": "مراجعة خارج العرض",
+  "host": "active",
+  "grid_section": "single",
+  "stages": 1
+ },
+ {
+  "id": "P26",
+  "name": "ممر الشعاب",
+  "key": "pz_xreef",
+  "register_section": "مراجعة خارج العرض",
+  "host": "active",
+  "grid_section": "single",
+  "stages": 1
+ },
+ {
+  "id": "P27",
+  "name": "جسر الوادي",
+  "key": "pz_xbridge",
+  "register_section": "مراجعة خارج العرض",
+  "host": "active",
+  "grid_section": "single",
+  "stages": 1
+ },
+ {
+  "id": "P28",
+  "name": "مشاعل الكهف",
+  "key": "pz_xcave",
+  "register_section": "ألغاز المرحلة الواحدة",
+  "host": "active",
+  "grid_section": "single",
+  "stages": 1
+ },
+ {
+  "id": "P29",
+  "name": "قسمة الغنيمة",
+  "key": "pz_xloot",
+  "register_section": "ألغاز المرحلة الواحدة",
+  "host": "active",
+  "grid_section": "single",
+  "stages": 1
+ },
+ {
+  "id": "P30",
+  "name": "احفر بذكاء",
+  "key": "pz_tdig",
+  "register_section": "ألغاز المرحلة الواحدة",
+  "host": "active",
+  "grid_section": "single",
+  "stages": 1
+ },
+ {
+  "id": "P31",
+  "name": "قفل الصندوق",
+  "key": "pz_xlock",
+  "register_section": "ألغاز المرحلة الواحدة",
+  "host": "active",
+  "grid_section": "single",
+  "stages": 1
+ },
+ {
+  "id": "P32",
+  "name": "صخور المدّ",
+  "key": "pz_ytide",
+  "register_section": "ألغاز المرحلة الواحدة",
+  "host": "active",
+  "grid_section": "single",
+  "stages": 1
+ },
+ {
+  "id": "P33",
+  "name": "أقفال البوابة",
+  "key": "pz_plock",
+  "register_section": "ألغاز المرحلة الواحدة",
+  "host": "active",
+  "grid_section": "single",
+  "stages": 1
+ },
+ {
+  "id": "P34",
+  "name": "اختبار حارس البوابة",
+  "key": "pz_pboss1",
+  "register_section": "ألغاز المرحلة الواحدة",
+  "host": "active",
+  "grid_section": "single",
+  "stages": 1
+ },
+ {
+  "id": "P35",
+  "name": "صفحات اليوميات",
+  "key": "pz_plib",
+  "register_section": "ألغاز المرحلة الواحدة",
+  "host": "active",
+  "grid_section": "single",
+  "stages": 1
+ },
+ {
+  "id": "P36",
+  "name": "قنوات الحديقة",
+  "key": "pz_pgarden",
+  "register_section": "ألغاز المرحلة الواحدة",
+  "host": "active",
+  "grid_section": "single",
+  "stages": 1
+ },
+ {
+  "id": "P37",
+  "name": "أرشيف الرحلات",
+  "key": "pz_aarch",
+  "register_section": "ألغاز المرحلة الواحدة",
+  "host": "active",
+  "grid_section": "single",
+  "stages": 1
+ },
+ {
+  "id": "P38",
+  "name": "ميناء ما وراء المد",
+  "key": "pz_aport",
+  "register_section": "ألغاز المرحلة الواحدة",
+  "host": "active",
+  "grid_section": "single",
+  "stages": 1
+ },
+ {
+  "id": "P39",
+  "name": "حيث تعود الأشياء",
+  "key": "pz_acur",
+  "register_section": "ألغاز المرحلة الواحدة",
+  "host": "active",
+  "grid_section": "single",
+  "stages": 1
+ },
+ {
+  "id": "P40",
+  "name": "أغنية الأصداف",
+  "key": "pz_ashell",
+  "register_section": "ألغاز المرحلة الواحدة",
+  "host": "active",
+  "grid_section": "single",
+  "stages": 1
+ },
+ {
+  "id": "P41",
+  "name": "أين دُفن الكنز؟",
+  "key": "pz_tmap",
+  "register_section": "ألغاز المرحلة الواحدة",
+  "host": "active",
+  "grid_section": "single",
+  "stages": 1
+ },
+ {
+  "id": "P42",
+  "name": "بوصلة النجوم",
+  "key": "pz_zcomp",
+  "register_section": "ألغاز المرحلة الواحدة",
+  "host": "active",
+  "grid_section": "single",
+  "stages": 1
+ },
+ {
+  "id": "P43",
+  "name": "الطريق الآمن",
+  "key": "pz_zroute",
+  "register_section": "ألغاز المراحل",
+  "host": "active",
+  "grid_section": "single",
+  "stages": 1
+ },
+ {
+  "id": "P44",
+  "name": "بوابات المرجان",
+  "key": "pz_zcur",
+  "register_section": "ألغاز المراحل",
+  "host": "active",
+  "grid_section": "single",
+  "stages": 1
+ },
+ {
+  "id": "P45",
+  "name": "سجلات القبطان",
+  "key": "pz_zcode",
+  "register_section": "ألغاز المرحلة الواحدة",
+  "host": "active",
+  "grid_section": "single",
+  "stages": 1
+ },
+ {
+  "id": "P46",
+  "name": "قيثارة الحورية",
+  "key": "pz_zharp",
+  "register_section": "ألغاز المرحلة الواحدة",
+  "host": "active",
+  "grid_section": "single",
+  "stages": 1
+ },
+ {
+  "id": "P47",
+  "name": "ظلال الخندق",
+  "key": "pz_zshadow",
+  "register_section": "ألغاز المرحلة الواحدة",
+  "host": "active",
+  "grid_section": "single",
+  "stages": 1
+ },
+ {
+  "id": "P48",
+  "name": "لعبة التنين",
+  "key": "pz_znim",
+  "register_section": "ألغاز المرحلة الواحدة",
+  "host": "active",
+  "grid_section": "single",
+  "stages": 1
+ },
+ {
+  "id": "P49",
+  "name": "عرش المحيط",
+  "key": "pz_zthrone",
+  "register_section": "ألغاز المرحلة الواحدة",
+  "host": "active",
+  "grid_section": "single",
+  "stages": 1
+ },
+ {
+  "id": "P50",
+  "name": "التماثيل المتكلمة",
+  "key": "pz_pliar",
+  "register_section": "ألغاز المرحلة الواحدة",
+  "host": "active",
+  "grid_section": "single",
+  "stages": 1
+ },
+ {
+  "id": "P51",
+  "name": "مرايا الألوان",
+  "key": "pz_pmirror",
+  "register_section": "مراجعة خارج العرض",
+  "host": "active",
+  "grid_section": "single",
+  "stages": 1
+ },
+ {
+  "id": "P52",
+  "name": "تحدي ملكة المرايا",
+  "key": "pz_pqueen",
+  "register_section": "مراجعة خارج العرض",
+  "host": "active",
+  "grid_section": "single",
+  "stages": 1
+ },
+ {
+  "id": "P53",
+  "name": "تركيب الأدوات",
+  "key": "pz_parm",
+  "register_section": "مراجعة خارج العرض",
+  "host": "active",
+  "grid_section": "single",
+  "stages": 1
+ },
+ {
+  "id": "P54",
+  "name": "شهادات السجناء",
+  "key": "pz_pjail",
+  "register_section": "مراجعة خارج العرض",
+  "host": "active",
+  "grid_section": "single",
+  "stages": 1
+ },
+ {
+  "id": "P55",
+  "name": "الخريطتان الشفافتان",
+  "key": "pz_pobs",
+  "register_section": "مراجعة خارج العرض",
+  "host": "active",
+  "grid_section": "single",
+  "stages": 1
+ },
+ {
+  "id": "P56",
+  "name": "اختبار مهندس الساعات",
+  "key": "pz_peng",
+  "register_section": "مراجعة خارج العرض",
+  "host": "active",
+  "grid_section": "single",
+  "stages": 1
+ },
+ {
+  "id": "P57",
+  "name": "النقش المخفي",
+  "key": "pz_pcrypt",
+  "register_section": "ألغاز المراحل",
+  "host": "active",
+  "grid_section": "single",
+  "stages": 1
+ },
+ {
+  "id": "P58",
+  "name": "صمامات الأعماق",
+  "key": "pz_pvalve",
+  "register_section": "مراجعة خارج العرض",
+  "host": "active",
+  "grid_section": "multi",
+  "stages": 5
+ },
+ {
+  "id": "P59",
+  "name": "تحدي السجين الأخير",
+  "key": "pz_plast",
+  "register_section": "مراجعة خارج العرض",
+  "host": "active",
+  "grid_section": "single",
+  "stages": 1
+ },
+ {
+  "id": "P60",
+  "name": "لغة التنانين",
+  "key": "pz_pdragon",
+  "register_section": "مراجعة خارج العرض",
+  "host": "active",
+  "grid_section": "single",
+  "stages": 1
+ },
+ {
+  "id": "P61",
+  "name": "قاعة الملوك السبعة",
+  "key": "pz_phall",
+  "register_section": "مراجعة خارج العرض",
+  "host": "active",
+  "grid_section": "single",
+  "stages": 1
+ },
+ {
+  "id": "P62",
+  "name": "القلب الأخير",
+  "key": "pz_pheart",
+  "register_section": "مراجعة خارج العرض",
+  "host": "active",
+  "grid_section": "single",
+  "stages": 1
+ },
+ {
+  "id": "P63",
+  "name": "ممرات راعي الجذور",
+  "key": "pz_aroot",
+  "register_section": "مراجعة خارج العرض",
+  "host": "active",
+  "grid_section": "single",
+  "stages": 1
+ },
+ {
+  "id": "P64",
+  "name": "شجرة الأسماء",
+  "key": "pz_aring",
+  "register_section": "مراجعة خارج العرض",
+  "host": "active",
+  "grid_section": "single",
+  "stages": 1
+ },
+ {
+  "id": "P65",
+  "name": "ساعة الظل",
+  "key": "pz_ashade",
+  "register_section": "مراجعة خارج العرض",
+  "host": "active",
+  "grid_section": "single",
+  "stages": 1
+ },
+ {
+  "id": "P66",
+  "name": "سرب البياض",
+  "key": "pz_aswarm",
+  "register_section": "مراجعة خارج العرض",
+  "host": "active",
+  "grid_section": "single",
+  "stages": 1
+ },
+ {
+  "id": "P67",
+  "name": "مصدر الصوت",
+  "key": "pz_aecho",
+  "register_section": "مراجعة خارج العرض",
+  "host": "active",
+  "grid_section": "single",
+  "stages": 1
+ },
+ {
+  "id": "P68",
+  "name": "الوادي يغني",
+  "key": "pz_avsong",
+  "register_section": "مراجعة خارج العرض",
+  "host": "active",
+  "grid_section": "single",
+  "stages": 1
+ },
+ {
+  "id": "P69",
+  "name": "عادات العمالقة",
+  "key": "pz_agiant",
+  "register_section": "مراجعة خارج العرض",
+  "host": "active",
+  "grid_section": "single",
+  "stages": 1
+ },
+ {
+  "id": "P70",
+  "name": "عبور القطيع",
+  "key": "pz_aherd",
+  "register_section": "مراجعة خارج العرض",
+  "host": "active",
+  "grid_section": "single",
+  "stages": 1
+ },
+ {
+  "id": "P71",
+  "name": "جسور الضباب",
+  "key": "pz_abridge",
+  "register_section": "مراجعة خارج العرض",
+  "host": "active",
+  "grid_section": "single",
+  "stages": 1
+ },
+ {
+  "id": "P72",
+  "name": "الماء الصافي",
+  "key": "pz_asilent",
+  "register_section": "مراجعة خارج العرض",
+  "host": "active",
+  "grid_section": "single",
+  "stages": 1
+ },
+ {
+  "id": "P73",
+  "name": "طبقات الزمن",
+  "key": "pz_alayer",
+  "register_section": "مراجعة خارج العرض",
+  "host": "active",
+  "grid_section": "single",
+  "stages": 1
+ },
+ {
+  "id": "P74",
+  "name": "أغاني الأعماق",
+  "key": "pz_asong",
+  "register_section": "ألغاز المرحلة الواحدة",
+  "host": "active",
+  "grid_section": "single",
+  "stages": 1
+ },
+ {
+  "id": "P75",
+  "name": "مفترقات التيار",
+  "key": "pz_aflow",
+  "register_section": "مراجعة خارج العرض",
+  "host": "active",
+  "grid_section": "single",
+  "stages": 1
+ },
+ {
+  "id": "P76",
+  "name": "أرشيف الآثار الأولى",
+  "key": "pz_arelic",
+  "register_section": "مراجعة خارج العرض",
+  "host": "active",
+  "grid_section": "single",
+  "stages": 1
+ },
+ {
+  "id": "P77",
+  "name": "قلب أَثْرَان",
+  "key": "pz_aheart",
+  "register_section": "مراجعة خارج العرض",
+  "host": "active",
+  "grid_section": "single",
+  "stages": 1
+ },
+ {
+  "id": "NG03",
+  "name": "متحف الذاكرة",
+  "key": "NG03",
+  "register_section": "ألعاب العقل",
+  "host": "active",
+  "grid_section": "brain",
+  "stages": null
+ },
+ {
+  "id": "NG04",
+  "name": "قصر الذاكرة",
+  "key": "NG04",
+  "register_section": "ألعاب العقل",
+  "host": "active",
+  "grid_section": "brain",
+  "stages": null
+ },
+ {
+  "id": "NG07",
+  "name": "الخريطة المقلوبة",
+  "key": "NG07",
+  "register_section": "ألعاب العقل",
+  "host": "active",
+  "grid_section": "brain",
+  "stages": null
+ },
+ {
+  "id": "NG08",
+  "name": "المدينة الدوارة",
+  "key": "NG08",
+  "register_section": "ألعاب العقل",
+  "host": "active",
+  "grid_section": "brain",
+  "stages": null
+ },
+ {
+  "id": "NG09",
+  "name": "طي الورق",
+  "key": "NG09",
+  "register_section": "ألعاب العقل",
+  "host": "active",
+  "grid_section": "brain",
+  "stages": null
+ },
+ {
+  "id": "NG10",
+  "name": "محقق الأنماط",
+  "key": "NG10",
+  "register_section": "ألعاب العقل",
+  "host": "active",
+  "grid_section": "brain",
+  "stages": null
+ },
+ {
+  "id": "NG22",
+  "name": "مختبر السببية",
+  "key": "NG22",
+  "register_section": "ألعاب العقل",
+  "host": "active",
+  "grid_section": "brain",
+  "stages": null
+ },
+ {
+  "id": "NG23",
+  "name": "ثمن المعلومة",
+  "key": "NG23",
+  "register_section": "مراجعة خارج العرض",
+  "host": "not-linked",
+  "grid_section": null,
+  "stages": null
+ },
+ {
+  "id": "NG15",
+  "name": "السائق اليقظ",
+  "key": "NG15",
+  "register_section": "ألعاب العقل",
+  "host": "active",
+  "grid_section": "brain",
+  "stages": null
+ },
+ {
+  "id": "NG16",
+  "name": "الرادار",
+  "key": "NG16",
+  "register_section": "ألعاب العقل",
+  "host": "active",
+  "grid_section": "brain",
+  "stages": null
+ },
+ {
+  "id": "NG17",
+  "name": "ساحة التحويل",
+  "key": "NG17",
+  "register_section": "ألعاب العقل",
+  "host": "active",
+  "grid_section": "brain",
+  "stages": null
+ },
+ {
+  "id": "NG21",
+  "name": "سرب الفراشات",
+  "key": "NG21",
+  "register_section": "مراجعة خارج العرض",
+  "host": "not-linked",
+  "grid_section": null,
+  "stages": null
+ },
+ {
+  "id": "NG06",
+  "name": "لا تنسَ!",
+  "key": "NG06",
+  "register_section": "ألعاب العقل",
+  "host": "active",
+  "grid_section": "brain",
+  "stages": null
+ },
+ {
+  "id": "NG13",
+  "name": "أوركسترا الذاكرة",
+  "key": "NG13",
+  "register_section": "ألعاب العقل",
+  "host": "active",
+  "grid_section": "brain",
+  "stages": null
+ },
+ {
+  "id": "NG24",
+  "name": "عين التقدير",
+  "key": "NG24",
+  "register_section": "ألعاب العقل",
+  "host": "active",
+  "grid_section": "brain",
+  "stages": null
+ },
+ {
+  "id": "NG25",
+  "name": "محطة الأولويات",
+  "key": "NG25",
+  "register_section": "ألعاب العقل",
+  "host": "active",
+  "grid_section": "brain",
+  "stages": null
+ },
+ {
+  "id": "dual",
+  "name": "الثنائي N-Back النسخة الكلاسيكية",
+  "key": "dual",
+  "register_section": "ألعاب العقل",
+  "host": "active",
+  "grid_section": "brain",
+  "stages": null
+ },
+ {
+  "id": "juggle",
+  "name": "الأرقام الطائرة",
+  "key": "juggle",
+  "register_section": "ألعاب العقل",
+  "host": "active",
+  "grid_section": "brain",
+  "stages": null
+ },
+ {
+  "id": "crash",
+  "name": "الدخيل",
+  "key": "crash",
+  "register_section": "ألعاب العقل",
+  "host": "active",
+  "grid_section": "brain",
+  "stages": null
+ },
+ {
+  "id": "loci",
+  "name": "قصر الذاكرة النسخة الكلاسيكية",
+  "key": "loci",
+  "register_section": "ألعاب العقل",
+  "host": "active",
+  "grid_section": "brain",
+  "stages": null
+ },
+ {
+  "id": "faces",
+  "name": "الأسماء والوجوه",
+  "key": "faces",
+  "register_section": "ألعاب العقل",
+  "host": "active",
+  "grid_section": "brain",
+  "stages": null
+ },
+ {
+  "id": "cards",
+  "name": "بطاقاتي",
+  "key": "cards",
+  "register_section": "ألعاب العقل",
+  "host": "active",
+  "grid_section": "brain",
+  "stages": null
+ },
+ {
+  "id": "mylist",
+  "name": "قصر ذاكرتك",
+  "key": "mylist",
+  "register_section": "ألعاب العقل",
+  "host": "active",
+  "grid_section": "brain",
+  "stages": null
+ },
+ {
+  "id": "pm",
+  "name": "لا تنسَ! النسخة الكلاسيكية",
+  "key": "pm",
+  "register_section": "ألعاب العقل",
+  "host": "active",
+  "grid_section": "brain",
+  "stages": null
+ },
+ {
+  "id": "piano",
+  "name": "العازف",
+  "key": "piano",
+  "register_section": "ألعاب العقل",
+  "host": "active",
+  "grid_section": "brain",
+  "stages": null
+ },
+ {
+  "id": "scene",
+  "name": "التفاصيل الدقيقة",
+  "key": "scene",
+  "register_section": "ألعاب العقل",
+  "host": "active",
+  "grid_section": "brain",
+  "stages": null
+ },
+ {
+  "id": "symspan",
+  "name": "المرآة والمواقع",
+  "key": "symspan",
+  "register_section": "ألعاب العقل",
+  "host": "active",
+  "grid_section": "brain",
+  "stages": null
+ },
+ {
+  "id": "revspan",
+  "name": "الذاكرة العكسية",
+  "key": "revspan",
+  "register_section": "ألعاب العقل",
+  "host": "active",
+  "grid_section": "brain",
+  "stages": null
+ },
+ {
+  "id": "mmap",
+  "name": "الخريطة المقلوبة النسخة الكلاسيكية",
+  "key": "mmap",
+  "register_section": "ألعاب العقل",
+  "host": "active",
+  "grid_section": "brain",
+  "stages": null
+ },
+ {
+  "id": "compass",
+  "name": "البوصلة",
+  "key": "compass",
+  "register_section": "ألعاب العقل",
+  "host": "active",
+  "grid_section": "brain",
+  "stages": null
+ },
+ {
+  "id": "nav",
+  "name": "الملّاح",
+  "key": "nav",
+  "register_section": "ألعاب العقل",
+  "host": "active",
+  "grid_section": "brain",
+  "stages": null
+ },
+ {
+  "id": "fold",
+  "name": "طيّ الورق النسخة الكلاسيكية",
+  "key": "fold",
+  "register_section": "ألعاب العقل",
+  "host": "active",
+  "grid_section": "brain",
+  "stages": null
+ },
+ {
+  "id": "matrix",
+  "name": "المصفوفات",
+  "key": "matrix",
+  "register_section": "ألعاب العقل",
+  "host": "active",
+  "grid_section": "brain",
+  "stages": null
+ },
+ {
+  "id": "series",
+  "name": "سلاسل الأنماط",
+  "key": "series",
+  "register_section": "ألعاب العقل",
+  "host": "active",
+  "grid_section": "brain",
+  "stages": null
+ },
+ {
+  "id": "xw",
+  "name": "الكلمات المتقاطعة",
+  "key": "xw",
+  "register_section": "ألعاب العقل",
+  "host": "active",
+  "grid_section": "brain",
+  "stages": null
+ },
+ {
+  "id": "deduce",
+  "name": "محقق القواعد",
+  "key": "deduce",
+  "register_section": "ألعاب العقل",
+  "host": "active",
+  "grid_section": "brain",
+  "stages": null
+ },
+ {
+  "id": "hawk",
+  "name": "عين الصقر النسخة الكلاسيكية",
+  "key": "hawk",
+  "register_section": "ألعاب العقل",
+  "host": "active",
+  "grid_section": "brain",
+  "stages": null
+ },
+ {
+  "id": "glance",
+  "name": "لمحة العين",
+  "key": "glance",
+  "register_section": "ألعاب العقل",
+  "host": "active",
+  "grid_section": "brain",
+  "stages": null
+ },
+ {
+  "id": "dd",
+  "name": "القرار المزدوج",
+  "key": "dd",
+  "register_section": "ألعاب العقل",
+  "host": "active",
+  "grid_section": "brain",
+  "stages": null
+ },
+ {
+  "id": "racer",
+  "name": "السائق اليقظ النسخة الكلاسيكية",
+  "key": "racer",
+  "register_section": "ألعاب العقل",
+  "host": "active",
+  "grid_section": "brain",
+  "stages": null
+ },
+ {
+  "id": "steps",
+  "name": "الخطوات الذكية",
+  "key": "steps",
+  "register_section": "ألعاب العقل",
+  "host": "active",
+  "grid_section": "brain",
+  "stages": null
+ },
+ {
+  "id": "radar",
+  "name": "الرادار النسخة الكلاسيكية",
+  "key": "radar",
+  "register_section": "ألعاب العقل",
+  "host": "active",
+  "grid_section": "brain",
+  "stages": null
+ },
+ {
+  "id": "mot",
+  "name": "تتبع الكرات",
+  "key": "mot",
+  "register_section": "ألعاب العقل",
+  "host": "active",
+  "grid_section": "brain",
+  "stages": null
+ },
+ {
+  "id": "brake",
+  "name": "مكبح الاستجابة",
+  "key": "brake",
+  "register_section": "ألعاب العقل",
+  "host": "active",
+  "grid_section": "brain",
+  "stages": null
+ },
+ {
+  "id": "conf",
+  "name": "متأكد؟",
+  "key": "conf",
+  "register_section": "ألعاب العقل",
+  "host": "active",
+  "grid_section": "brain",
+  "stages": null
+ },
+ {
+  "id": "sw",
+  "name": "القاعدة المتغيرة",
+  "key": "sw",
+  "register_section": "ألعاب العقل",
+  "host": "active",
+  "grid_section": "brain",
+  "stages": null
+ },
+ {
+  "id": "dx_cargo",
+  "name": "حمولة القبطان",
+  "key": "dx_cargo",
+  "register_section": "ألعاب العقل",
+  "host": "active",
+  "grid_section": "brain",
+  "stages": null
+ },
+ {
+  "id": "dx_pack",
+  "name": "ألواح الجسر",
+  "key": "dx_pack",
+  "register_section": "ألعاب العقل",
+  "host": "active",
+  "grid_section": "brain",
+  "stages": null
+ },
+ {
+  "id": "dx_sort",
+  "name": "مصنع القواعد",
+  "key": "dx_sort",
+  "register_section": "ألعاب العقل",
+  "host": "active",
+  "grid_section": "brain",
+  "stages": null
+ },
+ {
+  "id": "dx_route",
+  "name": "طريق الإنقاذ",
+  "key": "dx_route",
+  "register_section": "ألعاب العقل",
+  "host": "active",
+  "grid_section": "brain",
+  "stages": null
+ },
+ {
+  "id": "dx_memory",
+  "name": "شفرة المنارة",
+  "key": "dx_memory",
+  "register_section": "ألعاب العقل",
+  "host": "active",
+  "grid_section": "brain",
+  "stages": null
+ },
+ {
+  "id": "dx_balance",
+  "name": "ميزان الميناء",
+  "key": "dx_balance",
+  "register_section": "ألعاب العقل",
+  "host": "active",
+  "grid_section": "brain",
+  "stages": null
+ },
+ {
+  "id": "dx_turn",
+  "name": "بوصلة المستكشف",
+  "key": "dx_turn",
+  "register_section": "ألعاب العقل",
+  "host": "active",
+  "grid_section": "brain",
+  "stages": null
+ },
+ {
+  "id": "dx_order",
+  "name": "خطة الإقلاع",
+  "key": "dx_order",
+  "register_section": "ألعاب العقل",
+  "host": "active",
+  "grid_section": "brain",
+  "stages": null
+ },
+ {
+  "id": "dx_signal",
+  "name": "نافذة الإشارة النسخة الكلاسيكية",
+  "key": "dx_signal",
+  "register_section": "ألعاب العقل",
+  "host": "active",
+  "grid_section": "brain",
+  "stages": null
+ },
+ {
+  "id": "dx_search",
+  "name": "الرسالة المشوشة",
+  "key": "dx_search",
+  "register_section": "ألعاب العقل",
+  "host": "active",
+  "grid_section": "brain",
+  "stages": null
+ }
+]
