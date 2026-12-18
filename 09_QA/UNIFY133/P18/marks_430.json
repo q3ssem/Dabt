@@ -1,0 +1,14 @@
+{
+ "marks_saved": null,
+ "game_save_unchanged_by_marks": true,
+ "grass_class": [
+  "1",
+  "2"
+ ],
+ "reopen_marks": null,
+ "reopen_game_save_equal": true,
+ "reopen_grass_class": [],
+ "win_with_marks": true,
+ "marks_after_win": null,
+ "after_reset_marks": null
+}
