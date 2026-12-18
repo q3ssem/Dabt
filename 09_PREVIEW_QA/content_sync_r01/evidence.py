@@ -55,5 +55,24 @@ with sync_playwright() as p,tempfile.TemporaryDirectory() as prof:
   pg.wait_for_timeout(1500);res['win']=won(pg);pg.screenshot(path=f'{a.out}/4_win.png')
   s2=pg.evaluate(LS);res['save_after_win']=(s2.get(KEY) or '')[:400];c.close()
   c,pg=ctx();openp(pg);pg.screenshot(path=f'{a.out}/5_reopen_win.png')
-  res['reopen_win_save_equal']=pg.evaluate(LS).get(KEY)==s2.get(KEY);res['reopen_win_phase_success']=won(pg);c.close()
+  res['reopen_win_save_equal']=pg.evaluate(LS).get(KEY)==s2.get(KEY);res['reopen_win_phase_success']=won(pg)
+  MSG='''({group,type})=>new Promise((resolve,reject)=>{const c=new MessageChannel(),t=setTimeout(()=>reject(Error('worker timeout')),120000);c.port1.onmessage=e=>{clearTimeout(t);c.port1.close();resolve(e.data)};navigator.serviceWorker.controller.postMessage({type,group,mode:'fast'},[c.port2])})'''
+  try:
+    for n in range(400):
+      bt=pg.evaluate(MSG,{'group':'library','type':'library-offline-batch'})
+      if bt.get('status')=='busy':pg.wait_for_timeout(150);continue
+      if bt.get('complete') or bt.get('status')!='ok':break
+    st=pg.evaluate(MSG,{'group':'library','type':'library-offline-status'});res['offline_library']=[st.get('readyFiles'),st.get('totalFiles'),st.get('complete')]
+  except Exception as e:res['offline_prep_error']=str(e)[:200]
+  c.close()
+  # offline reopen: stop the server, reopen from service-worker cache only
+  srv.shutdown()
+  c,pg=ctx()
+  if B=='chromium':c.set_offline(True)
+  try:
+    openp(pg);pg.screenshot(path=f'{a.out}/6_reopen_offline.png')
+    res['reopen_offline_save_equal']=pg.evaluate(LS).get(KEY)==s2.get(KEY);res['reopen_offline_mounted']=pg.locator('.puzzle-runtime').count()>0
+    res['offline_assets_failed']=pg.evaluate("()=>{const out=[];const walk=r=>{for(const i of r.querySelectorAll('img'))if(i.complete&&i.naturalWidth===0&&getComputedStyle(i).display!=='none'&&!i.hidden)out.push(i.src);for(const e of r.querySelectorAll('*'))if(e.shadowRoot)walk(e.shadowRoot)};walk(document);return out}")
+  except Exception as e:res['reopen_offline_error']=str(e)[:200]
+  c.close()
 json.dump(res,open(f'{a.out}/result.json','w'),ensure_ascii=False,indent=1);print(json.dumps(res,ensure_ascii=False))

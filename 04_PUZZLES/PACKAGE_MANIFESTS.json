@@ -685,8 +685,8 @@
         },
         {
           "path": "04_PUZZLES/dragonwar1/004/view.mjs",
-          "sha256": "9994989747d31a486700452192834184a437bbd9e0603acdb8a604c9fcf1d0bb",
-          "bytes": 10757
+          "sha256": "0ac712493f600c168a828ab094a9ac1a2e6219102afbc39db2a519ff7c59628e",
+          "bytes": 12339
         },
         {
           "path": "04_PUZZLES/dragonwar1/004/driver.mjs",
@@ -704,46 +704,6 @@
           "path": "04_PUZZLES/dragonwar1/004/assets/FONT_LICENSE_METADATA.txt",
           "sha256": "65cdf0b1435e37df479bd5cfbe551dcf84526e75d1c7a0cd2961e1f49886ca5b",
           "bytes": 183
-        },
-        {
-          "path": "04_PUZZLES/dragonwar1/004/assets/car_gold_h.png",
-          "sha256": "1a09340072855c376582e40e355eaa61209d5498f0ea60f81ea8cc1b7778cc12",
-          "bytes": 135018
-        },
-        {
-          "path": "04_PUZZLES/dragonwar1/004/assets/car_gold_v.png",
-          "sha256": "ab2f12b0c1eb8ddcecd2e06fb512f4a216fd0543fff4e2475092d768b697e7f3",
-          "bytes": 133248
-        },
-        {
-          "path": "04_PUZZLES/dragonwar1/004/assets/car_purple_h.png",
-          "sha256": "db44010e0dd621e98d5bc08ef95f442629b545bd9955f546f9b27d40af41755c",
-          "bytes": 97059
-        },
-        {
-          "path": "04_PUZZLES/dragonwar1/004/assets/car_purple_v.png",
-          "sha256": "2203b8697069d5eb8cb11d945dd510324cbee3e3aba74f641355bb0c1925907d",
-          "bytes": 96255
-        },
-        {
-          "path": "04_PUZZLES/dragonwar1/004/assets/car_red_h.png",
-          "sha256": "8dfb193f3d6e58c95f5e8b8ce941f7e80547cac77325595c64add46c8a7c9f32",
-          "bytes": 100481
-        },
-        {
-          "path": "04_PUZZLES/dragonwar1/004/assets/car_teal_h.png",
-          "sha256": "e0501a0ac6628fd1c8b461b41c959d7097583be88ab2ab1d72168c99375ee855",
-          "bytes": 97118
-        },
-        {
-          "path": "04_PUZZLES/dragonwar1/004/assets/car_teal_v.png",
-          "sha256": "34de3f235defbbf5d70580f2dc0b4ed0d9bd7b2ceaa8914113c1a920a76d6e50",
-          "bytes": 96253
-        },
-        {
-          "path": "04_PUZZLES/dragonwar1/004/assets/courtyard.jpg",
-          "sha256": "da5f75aa798b16ebfaf106f2f83cbc0a3369430eca293e33257c76c2bee8b93b",
-          "bytes": 319556
         },
         {
           "path": "04_PUZZLES/dragonwar1/004/assets/experience/art/L01_yard.webp",
@@ -826,39 +786,9 @@
           "bytes": 1324
         },
         {
-          "path": "04_PUZZLES/dragonwar1/004/assets/truck_gold_h.png",
-          "sha256": "ee93c6dcfc861662147b6cc2dfe972385780cdda30af18e5b0dde902705f195f",
-          "bytes": 331439
-        },
-        {
-          "path": "04_PUZZLES/dragonwar1/004/assets/truck_gold_v.png",
-          "sha256": "2e2bd1adb67554e28d3d5d499bc61eb6070c8922d6d2b9e9e04b1ebb608353c2",
-          "bytes": 333826
-        },
-        {
-          "path": "04_PUZZLES/dragonwar1/004/assets/truck_purple_h.png",
-          "sha256": "411607fffb465c5c78fbb88a74402b0f2a12590cb59a2c29d941b160447c20e9",
-          "bytes": 320092
-        },
-        {
-          "path": "04_PUZZLES/dragonwar1/004/assets/truck_purple_v.png",
-          "sha256": "f35a62afe4d042e7824638ca7faff4ae88efeee650f619ff9657f94c48e15a5e",
-          "bytes": 322906
-        },
-        {
-          "path": "04_PUZZLES/dragonwar1/004/assets/truck_teal_h.png",
-          "sha256": "2865d960248e9c39385b2ce634388f64c2751be307c36a50992c271624c0c87c",
-          "bytes": 328221
-        },
-        {
-          "path": "04_PUZZLES/dragonwar1/004/assets/truck_teal_v.png",
-          "sha256": "239ecacbfd3e924bad9c8a130e216366df478e1070f3521ae7d3687723dd317d",
-          "bytes": 330695
-        },
-        {
           "path": "04_PUZZLES/dragonwar1/004/rush.css",
-          "sha256": "e496abdf13f299a7586a13ceabd603f8b8119b7735d7a6d1e1c4eda7303b2409",
-          "bytes": 4804
+          "sha256": "03c3d98b606f4aaa8d6e844e2efea9226c1fd332781d007a7d44961e7d24b58d",
+          "bytes": 8635
         },
         {
           "path": "04_PUZZLES/dragonwar1/004/style.css",
@@ -994,6 +924,26 @@
           "path": "04_PUZZLES/dragonwar1/004/assets/w01-r10/fleet/L09_suv_teal_long.webp",
           "sha256": "92fbf272bbec8e68537eba37983c564d26bb448a7e4b75dfd7713670cdb63738",
           "bytes": 38576
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/004/assets/w01-r10/L01_paving.webp",
+          "sha256": "00b424cd36cf69a36dc2ab8f4aadbdc7b93c10f0b156d9de8ac912d57f45f952",
+          "bytes": 6648
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/004/assets/w01-r10/L02_exit_sill.webp",
+          "sha256": "8c609ba96e75a25da75c53c5aa91424f4444aa703e04128f8e5d1a1f3cc8b790",
+          "bytes": 37218
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/004/assets/w01-r10/L05_rolling_dust.webp",
+          "sha256": "d0d5ffcc8949aa8ec94208c5d479708d1281ae49bc62c564f9bf460b4d0a6084",
+          "bytes": 23354
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/004/assets/w01-r10/L07_laurel.webp",
+          "sha256": "349e02b3225202bba8fc6cebe1e23ba746b6164ccf3cb9e34d649784e6c25576",
+          "bytes": 26382
         }
       ]
     },

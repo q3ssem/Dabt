@@ -1,0 +1,63 @@
+{
+ "old_cached_hits": 14,
+ "cold_starts": [
+  [
+   "mindlab6-sw-scope:%2F:g1-control",
+   "mindlab6-sw-scope:%2F:g1-gen-c1ffa43cf45f4e0e79090e0bfe7e888e96a4bc33ee9c53547cda71e41969a859",
+   "mindlab6-sw-scope:%2F:g1-gen-c1ffa43cf45f4e0e79090e0bfe7e888e96a4bc33ee9c53547cda71e41969a859-verified",
+   "mindlab6-sw-scope:%2F:g1-gen-b6a694ca54af2473ebabfef72b1b6b5e2cba4451c5ef6c98797545112c195ae4",
+   "mindlab6-sw-scope:%2F:g1-gen-b6a694ca54af2473ebabfef72b1b6b5e2cba4451c5ef6c98797545112c195ae4-verified"
+  ],
+  [
+   "mindlab6-sw-scope:%2F:g1-control",
+   "mindlab6-sw-scope:%2F:g1-gen-c1ffa43cf45f4e0e79090e0bfe7e888e96a4bc33ee9c53547cda71e41969a859",
+   "mindlab6-sw-scope:%2F:g1-gen-c1ffa43cf45f4e0e79090e0bfe7e888e96a4bc33ee9c53547cda71e41969a859-verified",
+   "mindlab6-sw-scope:%2F:g1-gen-b6a694ca54af2473ebabfef72b1b6b5e2cba4451c5ef6c98797545112c195ae4",
+   "mindlab6-sw-scope:%2F:g1-gen-b6a694ca54af2473ebabfef72b1b6b5e2cba4451c5ef6c98797545112c195ae4-verified"
+  ],
+  [
+   "mindlab6-sw-scope:%2F:g1-control",
+   "mindlab6-sw-scope:%2F:g1-gen-c1ffa43cf45f4e0e79090e0bfe7e888e96a4bc33ee9c53547cda71e41969a859",
+   "mindlab6-sw-scope:%2F:g1-gen-c1ffa43cf45f4e0e79090e0bfe7e888e96a4bc33ee9c53547cda71e41969a859-verified",
+   "mindlab6-sw-scope:%2F:g1-gen-b6a694ca54af2473ebabfef72b1b6b5e2cba4451c5ef6c98797545112c195ae4",
+   "mindlab6-sw-scope:%2F:g1-gen-b6a694ca54af2473ebabfef72b1b6b5e2cba4451c5ef6c98797545112c195ae4-verified"
+  ],
+  [
+   "mindlab6-sw-scope:%2F:g1-control",
+   "mindlab6-sw-scope:%2F:g1-gen-c1ffa43cf45f4e0e79090e0bfe7e888e96a4bc33ee9c53547cda71e41969a859",
+   "mindlab6-sw-scope:%2F:g1-gen-c1ffa43cf45f4e0e79090e0bfe7e888e96a4bc33ee9c53547cda71e41969a859-verified",
+   "mindlab6-sw-scope:%2F:g1-gen-b6a694ca54af2473ebabfef72b1b6b5e2cba4451c5ef6c98797545112c195ae4",
+   "mindlab6-sw-scope:%2F:g1-gen-b6a694ca54af2473ebabfef72b1b6b5e2cba4451c5ef6c98797545112c195ae4-verified"
+  ]
+ ],
+ "new_cached_hits": [
+  "mindlab6-sw-scope:%2F:g1-gen-c1ffa43cf45f4e0e79090e0bfe7e888e96a4bc33ee9c53547cda71e41969a859-verified 004/assets/car_gold_v.png",
+  "mindlab6-sw-scope:%2F:g1-gen-c1ffa43cf45f4e0e79090e0bfe7e888e96a4bc33ee9c53547cda71e41969a859-verified 004/assets/car_gold_h.png",
+  "mindlab6-sw-scope:%2F:g1-gen-c1ffa43cf45f4e0e79090e0bfe7e888e96a4bc33ee9c53547cda71e41969a859-verified 004/assets/car_purple_h.png",
+  "mindlab6-sw-scope:%2F:g1-gen-c1ffa43cf45f4e0e79090e0bfe7e888e96a4bc33ee9c53547cda71e41969a859-verified 004/assets/car_red_h.png",
+  "mindlab6-sw-scope:%2F:g1-gen-c1ffa43cf45f4e0e79090e0bfe7e888e96a4bc33ee9c53547cda71e41969a859-verified 004/assets/car_purple_v.png",
+  "mindlab6-sw-scope:%2F:g1-gen-c1ffa43cf45f4e0e79090e0bfe7e888e96a4bc33ee9c53547cda71e41969a859-verified 004/assets/car_teal_h.png",
+  "mindlab6-sw-scope:%2F:g1-gen-c1ffa43cf45f4e0e79090e0bfe7e888e96a4bc33ee9c53547cda71e41969a859-verified 004/assets/car_teal_v.png",
+  "mindlab6-sw-scope:%2F:g1-gen-c1ffa43cf45f4e0e79090e0bfe7e888e96a4bc33ee9c53547cda71e41969a859-verified 004/assets/courtyard.jpg",
+  "mindlab6-sw-scope:%2F:g1-gen-c1ffa43cf45f4e0e79090e0bfe7e888e96a4bc33ee9c53547cda71e41969a859-verified 004/assets/truck_gold_h.png",
+  "mindlab6-sw-scope:%2F:g1-gen-c1ffa43cf45f4e0e79090e0bfe7e888e96a4bc33ee9c53547cda71e41969a859-verified 004/assets/truck_gold_v.png",
+  "mindlab6-sw-scope:%2F:g1-gen-c1ffa43cf45f4e0e79090e0bfe7e888e96a4bc33ee9c53547cda71e41969a859-verified 004/assets/truck_purple_h.png",
+  "mindlab6-sw-scope:%2F:g1-gen-c1ffa43cf45f4e0e79090e0bfe7e888e96a4bc33ee9c53547cda71e41969a859-verified 004/assets/truck_purple_v.png",
+  "mindlab6-sw-scope:%2F:g1-gen-c1ffa43cf45f4e0e79090e0bfe7e888e96a4bc33ee9c53547cda71e41969a859-verified 004/assets/truck_teal_h.png",
+  "mindlab6-sw-scope:%2F:g1-gen-c1ffa43cf45f4e0e79090e0bfe7e888e96a4bc33ee9c53547cda71e41969a859-verified 004/assets/truck_teal_v.png"
+ ],
+ "new_requests_hits": [],
+ "sw_generation": [
+  "mindlab6-sw-scope:%2F:g1-control",
+  "mindlab6-sw-scope:%2F:g1-gen-c1ffa43cf45f4e0e79090e0bfe7e888e96a4bc33ee9c53547cda71e41969a859",
+  "mindlab6-sw-scope:%2F:g1-gen-c1ffa43cf45f4e0e79090e0bfe7e888e96a4bc33ee9c53547cda71e41969a859-verified",
+  "mindlab6-sw-scope:%2F:g1-gen-b6a694ca54af2473ebabfef72b1b6b5e2cba4451c5ef6c98797545112c195ae4",
+  "mindlab6-sw-scope:%2F:g1-gen-b6a694ca54af2473ebabfef72b1b6b5e2cba4451c5ef6c98797545112c195ae4-verified"
+ ],
+ "after_gc_cached_hits": [],
+ "after_gc_generations": [
+  "mindlab6-sw-scope:%2F:g1-control",
+  "mindlab6-sw-scope:%2F:g1-gen-b6a694ca54af2473ebabfef72b1b6b5e2cba4451c5ef6c98797545112c195ae4",
+  "mindlab6-sw-scope:%2F:g1-gen-b6a694ca54af2473ebabfef72b1b6b5e2cba4451c5ef6c98797545112c195ae4-verified"
+ ]
+}
