@@ -1201,6 +1201,21 @@
       "path": "04_PUZZLES/dragonwar1/shared-assets/ward_full.png",
       "sha256": "6a6fe98235e0755795f40edf0e483b62bd5e5c0218c78c32f58630883772605f",
       "bytes": 2092346
+     },
+     {
+      "path": "04_PUZZLES/dragonwar1/032/assets/w01-r07/runtime-sacred-board.webp",
+      "sha256": "2e658a40c2fbb0d366686c3a56323615f88b7029dad49414d0803febc29d2d30",
+      "bytes": 78260
+     },
+     {
+      "path": "04_PUZZLES/dragonwar1/032/assets/w01-r07/runtime-sacred-title.webp",
+      "sha256": "62211cd63eb48a4a7929e5a57f229cc84b2aa8e9f47476c4fc4510e491357d4e",
+      "bytes": 62090
+     },
+     {
+      "path": "04_PUZZLES/dragonwar1/032/assets/w01-r07/sacred-paper.webp",
+      "sha256": "f9784eaa2643406108ee89ea2e88b861e78126ad6cf3fd8381b3d6789940eb8f",
+      "bytes": 6762
      }
     ],
     "audio": [

@@ -10,3 +10,11 @@ html,body{height:100%;background:#f5f1e7}body{min-height:0}main{width:430px;max-
    behind the feedback panel when the 430 px logical stage is zoomed. */
 main{--key-size:var(--runtime-touch,44px);grid-template-rows:auto var(--key-size) minmax(0,1fr) calc(4 * var(--key-size) + 12px) 50px}
 .pad button{height:var(--key-size)}
+
+/* W01 P10 R07 sacred identity (approved R06 sacred art; runtime derivatives from P10_R07 package):
+   title plaque, engraved paper for clues and rule, board plaque for feedback. Display only; engine, stages,
+   keypad, lock and save untouched. The app scene (L01_safe) is retained behind the stage. */
+main h1{background:url(assets/w01-r07/runtime-sacred-title.webp) center/100% 100% no-repeat;display:flex;align-items:center;justify-content:center;min-height:48px;padding:8px 17%;font-size:21px!important;text-align:center;color:#50371f!important;overflow-wrap:anywhere}
+main .clues{background:#f6e7cc url(assets/w01-r07/sacred-paper.webp) center/cover;color:#50371f}
+main .rule{padding:3px 8px;font-size:13px;line-height:1.35;background:#f6e5c9 url(assets/w01-r07/sacred-paper.webp) center/cover;border-inline-start:2px solid #aa8048}
+main .feedback{padding:12px 16%;background:url(assets/w01-r07/runtime-sacred-board.webp) center/100% 100% no-repeat;border:0;text-align:center;overflow-wrap:anywhere}
