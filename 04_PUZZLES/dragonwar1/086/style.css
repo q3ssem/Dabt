@@ -44,3 +44,16 @@ header{top:51px}#choices{top:131px}#modeLabel{top:145px}
  #footer{top:631px}#victory{top:198px}
 }
 
+
+/* ABSOLUTE MASTER R01 · P49 عرش المحيط — P49_ORGANIC_LAYOUT_R03 display port (package eeb57251…, overlay index.html 1f0aa413…→replacement).
+   Production engine 086, level, classic/expert modes, drag+tap input and save are unchanged; the package engine.mjs is NOT used.
+   Art: palace scene behind the throne, organic slots, shell/compass/telescope tools, clue and tool panels. */
+#throne{background:url('assets/w02-organic-r03/palace_background.png') center/cover no-repeat;border-radius:18px;box-shadow:0 0 0 2px #c9a86a,0 4px 12px #2b4d5233;overflow:visible}
+.chair{width:230px;max-height:190px;filter:drop-shadow(0 4px 6px #1d3a4155)}
+.socket{background-image:url('assets/w02-organic-r03/slot.png')}
+.socket strong{color:#24464b;text-shadow:0 1px 2px #fff7e2}
+.tool{background:url('assets/w02-organic-r03/tool_panel.png') center/100% 100% no-repeat;border-radius:12px}
+.tool.selected{background:url('assets/w02-organic-r03/tool_panel.png') center/100% 100% no-repeat;filter:drop-shadow(0 0 4px #16857b)}
+.clue{background-image:url('assets/w02-organic-r03/clue_panel.png')!important;background-size:100% 100%!important;padding:14px 20px 10px}
+#footer button{background:url('assets/w02-organic-r03/button.png') center/100% 100% no-repeat}
+#tray .tool{height:58px}

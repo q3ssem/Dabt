@@ -9224,6 +9224,51 @@
       "path": "04_PUZZLES/dragonwar1/086/assets/w02-royal/throne.webp",
       "sha256": "c0e7749b9410777fdffdb7254cc97d296515cfa6361df6a6ee97c3deb931e0af",
       "bytes": 1508718
+     },
+     {
+      "path": "04_PUZZLES/dragonwar1/086/assets/w02-organic-r03/button.png",
+      "sha256": "262413f5be08ce31580acd5948fd826e97ae2572c39aaef5548cfab7a272a432",
+      "bytes": 37756
+     },
+     {
+      "path": "04_PUZZLES/dragonwar1/086/assets/w02-organic-r03/clue_panel.png",
+      "sha256": "661f0e62589c87b23a0227e0e00145a0ce315100c968f9b7366a98d56536d072",
+      "bytes": 81606
+     },
+     {
+      "path": "04_PUZZLES/dragonwar1/086/assets/w02-organic-r03/compass.png",
+      "sha256": "3784ac4b806e2ca61324f7b90c5545d1ba435f23458181d919bbf5aacbef541e",
+      "bytes": 25336
+     },
+     {
+      "path": "04_PUZZLES/dragonwar1/086/assets/w02-organic-r03/palace_background.png",
+      "sha256": "398f925cd621782d03b9d3e7a81c7846b9bac91317ea0a56bb795f4303ef02da",
+      "bytes": 653493
+     },
+     {
+      "path": "04_PUZZLES/dragonwar1/086/assets/w02-organic-r03/shell.png",
+      "sha256": "34f74db11ff074683febfc66d5603c8d4e0154443ddbe751e82d31a89f96fc3e",
+      "bytes": 28326
+     },
+     {
+      "path": "04_PUZZLES/dragonwar1/086/assets/w02-organic-r03/slot.png",
+      "sha256": "b78bc5858410025a0cc99f28db225fce3a52ff56ef1c9a1fd07141c18aa2ca28",
+      "bytes": 38732
+     },
+     {
+      "path": "04_PUZZLES/dragonwar1/086/assets/w02-organic-r03/telescope.png",
+      "sha256": "13366d336d34ffd970736ecce14d8749c8ea323233dfeaeac98d9522d93fbc43",
+      "bytes": 35995
+     },
+     {
+      "path": "04_PUZZLES/dragonwar1/086/assets/w02-organic-r03/throne.png",
+      "sha256": "c2a3a7dc479c5f40178eb0b081a249233af227571c5bce852f18ead10e2f8176",
+      "bytes": 255065
+     },
+     {
+      "path": "04_PUZZLES/dragonwar1/086/assets/w02-organic-r03/tool_panel.png",
+      "sha256": "262413f5be08ce31580acd5948fd826e97ae2572c39aaef5548cfab7a272a432",
+      "bytes": 37756
      }
     ],
     "audio": [
