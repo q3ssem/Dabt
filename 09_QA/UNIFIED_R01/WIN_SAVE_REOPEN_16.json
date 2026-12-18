@@ -1,0 +1,454 @@
+{
+ "chromium": {
+  "pz_tmap": {
+   "win_online": true,
+   "wrong_rejected": null,
+   "offline_library": [
+    2555,
+    2555,
+    true
+   ],
+   "reopen_online_puzzle_save": true,
+   "reopen_online_progress_has_puzzle": true,
+   "reopen_offline_puzzle_save": true,
+   "reopen_offline_progress_has_puzzle": true,
+   "errors": 0
+  },
+  "pz_aarch": {
+   "win_online": true,
+   "wrong_rejected": null,
+   "offline_library": [
+    2555,
+    2555,
+    true
+   ],
+   "reopen_online_puzzle_save": true,
+   "reopen_online_progress_has_puzzle": true,
+   "reopen_offline_puzzle_save": true,
+   "reopen_offline_progress_has_puzzle": true,
+   "errors": 0
+  },
+  "pz_aport": {
+   "win_online": true,
+   "wrong_rejected": null,
+   "offline_library": [
+    2555,
+    2555,
+    true
+   ],
+   "reopen_online_puzzle_save": true,
+   "reopen_online_progress_has_puzzle": true,
+   "reopen_offline_puzzle_save": true,
+   "reopen_offline_progress_has_puzzle": true,
+   "errors": 0
+  },
+  "pz_plib": {
+   "win_online": true,
+   "wrong_rejected": null,
+   "offline_library": [
+    2555,
+    2555,
+    true
+   ],
+   "reopen_online_puzzle_save": true,
+   "reopen_online_progress_has_puzzle": true,
+   "reopen_offline_puzzle_save": true,
+   "reopen_offline_progress_has_puzzle": true,
+   "errors": 0
+  },
+  "pz_acur": {
+   "win_online": true,
+   "wrong_rejected": null,
+   "offline_library": [
+    2555,
+    2555,
+    true
+   ],
+   "reopen_online_puzzle_save": true,
+   "reopen_online_progress_has_puzzle": true,
+   "reopen_offline_puzzle_save": true,
+   "reopen_offline_progress_has_puzzle": true,
+   "errors": 0
+  },
+  "pz_pliar": {
+   "win_online": true,
+   "wrong_rejected": true,
+   "offline_library": [
+    2555,
+    2555,
+    true
+   ],
+   "reopen_online_puzzle_save": true,
+   "reopen_online_progress_has_puzzle": true,
+   "reopen_offline_puzzle_save": true,
+   "reopen_offline_progress_has_puzzle": true,
+   "errors": 0
+  },
+  "pz_zcomp": {
+   "win_online": true,
+   "wrong_rejected": null,
+   "offline_library": [
+    2555,
+    2555,
+    true
+   ],
+   "reopen_online_puzzle_save": true,
+   "reopen_online_progress_has_puzzle": true,
+   "reopen_offline_puzzle_save": true,
+   "reopen_offline_progress_has_puzzle": true,
+   "errors": 0
+  },
+  "pz_pgarden": {
+   "win_online": true,
+   "wrong_rejected": null,
+   "offline_library": [
+    2555,
+    2555,
+    true
+   ],
+   "reopen_online_puzzle_save": true,
+   "reopen_online_progress_has_puzzle": true,
+   "reopen_offline_puzzle_save": true,
+   "reopen_offline_progress_has_puzzle": true,
+   "errors": 0
+  },
+  "pz_zthrone": {
+   "win_online": true,
+   "wrong_rejected": true,
+   "offline_library": [
+    2555,
+    2555,
+    true
+   ],
+   "reopen_online_puzzle_save": true,
+   "reopen_online_progress_has_puzzle": true,
+   "reopen_offline_puzzle_save": true,
+   "reopen_offline_progress_has_puzzle": true,
+   "errors": 0
+  },
+  "pz_zcur": {
+   "win_online": true,
+   "wrong_rejected": true,
+   "offline_library": [
+    2555,
+    2555,
+    true
+   ],
+   "reopen_online_puzzle_save": true,
+   "reopen_online_progress_has_puzzle": true,
+   "reopen_offline_puzzle_save": true,
+   "reopen_offline_progress_has_puzzle": true,
+   "errors": 0
+  },
+  "pz_zshadow": {
+   "win_online": true,
+   "wrong_rejected": null,
+   "offline_library": [
+    2555,
+    2555,
+    true
+   ],
+   "reopen_online_puzzle_save": true,
+   "reopen_online_progress_has_puzzle": true,
+   "reopen_offline_puzzle_save": true,
+   "reopen_offline_progress_has_puzzle": true,
+   "errors": 0
+  },
+  "pz_asong": {
+   "win_online": true,
+   "wrong_rejected": null,
+   "offline_library": [
+    2555,
+    2555,
+    true
+   ],
+   "reopen_online_puzzle_save": true,
+   "reopen_online_progress_has_puzzle": true,
+   "reopen_offline_puzzle_save": true,
+   "reopen_offline_progress_has_puzzle": true,
+   "errors": 0
+  },
+  "pz_znim": {
+   "win_online": true,
+   "wrong_rejected": null,
+   "offline_library": [
+    2555,
+    2555,
+    true
+   ],
+   "reopen_online_puzzle_save": true,
+   "reopen_online_progress_has_puzzle": true,
+   "reopen_offline_puzzle_save": true,
+   "reopen_offline_progress_has_puzzle": true,
+   "errors": 0
+  },
+  "pz_zcode": {
+   "win_online": true,
+   "wrong_rejected": null,
+   "offline_library": [
+    2555,
+    2555,
+    true
+   ],
+   "reopen_online_puzzle_save": true,
+   "reopen_online_progress_has_puzzle": true,
+   "reopen_offline_puzzle_save": true,
+   "reopen_offline_progress_has_puzzle": true,
+   "errors": 0
+  },
+  "pz_ashell": {
+   "win_online": true,
+   "wrong_rejected": null,
+   "offline_library": [
+    2555,
+    2555,
+    true
+   ],
+   "reopen_online_puzzle_save": true,
+   "reopen_online_progress_has_puzzle": true,
+   "reopen_offline_puzzle_save": true,
+   "reopen_offline_progress_has_puzzle": true,
+   "errors": 0
+  },
+  "pz_zharp": {
+   "win_online": true,
+   "wrong_rejected": null,
+   "offline_library": [
+    2555,
+    2555,
+    true
+   ],
+   "reopen_online_puzzle_save": true,
+   "reopen_online_progress_has_puzzle": true,
+   "reopen_offline_puzzle_save": true,
+   "reopen_offline_progress_has_puzzle": true,
+   "errors": 0
+  }
+ },
+ "webkit": {
+  "pz_tmap": {
+   "win_online": true,
+   "wrong_rejected": null,
+   "offline_library": [
+    2555,
+    2555,
+    true
+   ],
+   "reopen_online_puzzle_save": true,
+   "reopen_online_progress_has_puzzle": true,
+   "reopen_offline_puzzle_save": true,
+   "reopen_offline_progress_has_puzzle": true,
+   "errors": 0
+  },
+  "pz_aarch": {
+   "win_online": true,
+   "wrong_rejected": null,
+   "offline_library": [
+    2555,
+    2555,
+    true
+   ],
+   "reopen_online_puzzle_save": true,
+   "reopen_online_progress_has_puzzle": true,
+   "reopen_offline_puzzle_save": true,
+   "reopen_offline_progress_has_puzzle": true,
+   "errors": 0
+  },
+  "pz_aport": {
+   "win_online": true,
+   "wrong_rejected": null,
+   "offline_library": [
+    2555,
+    2555,
+    true
+   ],
+   "reopen_online_puzzle_save": true,
+   "reopen_online_progress_has_puzzle": true,
+   "reopen_offline_puzzle_save": true,
+   "reopen_offline_progress_has_puzzle": true,
+   "errors": 0
+  },
+  "pz_plib": {
+   "win_online": true,
+   "wrong_rejected": null,
+   "offline_library": [
+    2555,
+    2555,
+    true
+   ],
+   "reopen_online_puzzle_save": true,
+   "reopen_online_progress_has_puzzle": true,
+   "reopen_offline_puzzle_save": true,
+   "reopen_offline_progress_has_puzzle": true,
+   "errors": 0
+  },
+  "pz_acur": {
+   "win_online": true,
+   "wrong_rejected": null,
+   "offline_library": [
+    2555,
+    2555,
+    true
+   ],
+   "reopen_online_puzzle_save": true,
+   "reopen_online_progress_has_puzzle": true,
+   "reopen_offline_puzzle_save": true,
+   "reopen_offline_progress_has_puzzle": true,
+   "errors": 0
+  },
+  "pz_pliar": {
+   "win_online": true,
+   "wrong_rejected": true,
+   "offline_library": [
+    2555,
+    2555,
+    true
+   ],
+   "reopen_online_puzzle_save": true,
+   "reopen_online_progress_has_puzzle": true,
+   "reopen_offline_puzzle_save": true,
+   "reopen_offline_progress_has_puzzle": true,
+   "errors": 0
+  },
+  "pz_zcomp": {
+   "win_online": true,
+   "wrong_rejected": null,
+   "offline_library": [
+    2555,
+    2555,
+    true
+   ],
+   "reopen_online_puzzle_save": true,
+   "reopen_online_progress_has_puzzle": true,
+   "reopen_offline_puzzle_save": true,
+   "reopen_offline_progress_has_puzzle": true,
+   "errors": 0
+  },
+  "pz_pgarden": {
+   "win_online": true,
+   "wrong_rejected": null,
+   "offline_library": [
+    2555,
+    2555,
+    true
+   ],
+   "reopen_online_puzzle_save": true,
+   "reopen_online_progress_has_puzzle": true,
+   "reopen_offline_puzzle_save": true,
+   "reopen_offline_progress_has_puzzle": true,
+   "errors": 0
+  },
+  "pz_zthrone": {
+   "win_online": true,
+   "wrong_rejected": true,
+   "offline_library": [
+    2555,
+    2555,
+    true
+   ],
+   "reopen_online_puzzle_save": true,
+   "reopen_online_progress_has_puzzle": true,
+   "reopen_offline_puzzle_save": true,
+   "reopen_offline_progress_has_puzzle": true,
+   "errors": 0
+  },
+  "pz_zcur": {
+   "win_online": true,
+   "wrong_rejected": true,
+   "offline_library": [
+    2555,
+    2555,
+    true
+   ],
+   "reopen_online_puzzle_save": true,
+   "reopen_online_progress_has_puzzle": true,
+   "reopen_offline_puzzle_save": true,
+   "reopen_offline_progress_has_puzzle": true,
+   "errors": 0
+  },
+  "pz_zshadow": {
+   "win_online": true,
+   "wrong_rejected": null,
+   "offline_library": [
+    2555,
+    2555,
+    true
+   ],
+   "reopen_online_puzzle_save": true,
+   "reopen_online_progress_has_puzzle": true,
+   "reopen_offline_puzzle_save": true,
+   "reopen_offline_progress_has_puzzle": true,
+   "errors": 0
+  },
+  "pz_asong": {
+   "win_online": true,
+   "wrong_rejected": null,
+   "offline_library": [
+    2555,
+    2555,
+    true
+   ],
+   "reopen_online_puzzle_save": true,
+   "reopen_online_progress_has_puzzle": true,
+   "reopen_offline_puzzle_save": true,
+   "reopen_offline_progress_has_puzzle": true,
+   "errors": 0
+  },
+  "pz_znim": {
+   "win_online": true,
+   "wrong_rejected": null,
+   "offline_library": [
+    2555,
+    2555,
+    true
+   ],
+   "reopen_online_puzzle_save": true,
+   "reopen_online_progress_has_puzzle": true,
+   "reopen_offline_puzzle_save": true,
+   "reopen_offline_progress_has_puzzle": true,
+   "errors": 0
+  },
+  "pz_zcode": {
+   "win_online": true,
+   "wrong_rejected": null,
+   "offline_library": [
+    2555,
+    2555,
+    true
+   ],
+   "reopen_online_puzzle_save": true,
+   "reopen_online_progress_has_puzzle": true,
+   "reopen_offline_puzzle_save": true,
+   "reopen_offline_progress_has_puzzle": true,
+   "errors": 0
+  },
+  "pz_ashell": {
+   "win_online": true,
+   "wrong_rejected": null,
+   "offline_library": [
+    2555,
+    2555,
+    true
+   ],
+   "reopen_online_puzzle_save": true,
+   "reopen_online_progress_has_puzzle": true,
+   "reopen_offline_puzzle_save": true,
+   "reopen_offline_progress_has_puzzle": true,
+   "errors": 0
+  },
+  "pz_zharp": {
+   "win_online": true,
+   "wrong_rejected": null,
+   "offline_library": [
+    2555,
+    2555,
+    true
+   ],
+   "reopen_online_puzzle_save": true,
+   "reopen_online_progress_has_puzzle": true,
+   "reopen_offline_puzzle_save": true,
+   "reopen_offline_progress_has_puzzle": true,
+   "errors": 0
+  }
+ }
+}

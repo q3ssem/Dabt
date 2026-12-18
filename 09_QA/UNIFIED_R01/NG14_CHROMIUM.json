@@ -1,0 +1,327 @@
+{
+ "browser": "chromium",
+ "games": {
+  "NG03": {
+   "ended": true,
+   "taps": 2,
+   "ui": [
+    "الدرجة التجريبية",
+    "النتيجة: ٠ من ١"
+   ],
+   "saved_field": "measurement",
+   "saved": {
+    "kind": "score",
+    "score": 0,
+    "max": 1
+   },
+   "rec_at": 1797613748746,
+   "played": "NG03",
+   "after_reopen": {
+    "kind": "score",
+    "score": 0,
+    "max": 1
+   },
+   "reopen_matches": true
+  },
+  "NG04": {
+   "ended": true,
+   "taps": 7,
+   "ui": [
+    "الدرجة",
+    "النتيجة: ٠ / ٦"
+   ],
+   "saved_field": "palaceRecall",
+   "saved": {
+    "recalled": 0,
+    "total": 6
+   },
+   "rec_at": 1797613755934,
+   "played": "NG04",
+   "after_reopen": {
+    "recalled": 0,
+    "total": 6
+   },
+   "reopen_matches": true
+  },
+  "NG06": {
+   "ended": true,
+   "taps": 17,
+   "ui": [
+    "الدرجة",
+    "الدقة: ٥ / ١٦"
+   ],
+   "saved_field": "measurement",
+   "saved": {
+    "kind": "score",
+    "score": 5,
+    "max": 16
+   },
+   "rec_at": 1797613763579,
+   "played": "NG06",
+   "after_reopen": {
+    "kind": "score",
+    "score": 5,
+    "max": 16
+   },
+   "reopen_matches": true
+  },
+  "NG07": {
+   "ended": true,
+   "taps": 15,
+   "ui": [
+    "الدرجة التجريبية",
+    "النتيجة: ٠ من ٣"
+   ],
+   "saved_field": "measurement",
+   "saved": {
+    "kind": "score",
+    "score": 0,
+    "max": 3
+   },
+   "rec_at": 1797613771729,
+   "played": "NG07",
+   "after_reopen": {
+    "kind": "score",
+    "score": 0,
+    "max": 3
+   },
+   "reopen_matches": true
+  },
+  "NG08": {
+   "ended": true,
+   "taps": 5,
+   "ui": [
+    "الدرجة",
+    "النتيجة: ٠ / ٤"
+   ],
+   "saved_field": "cityNavigation",
+   "saved": {
+    "correctMoves": 0,
+    "totalMoves": 4
+   },
+   "rec_at": 1797613777870,
+   "played": "NG08",
+   "after_reopen": {
+    "correctMoves": 0,
+    "totalMoves": 4
+   },
+   "reopen_matches": true
+  },
+  "NG09": {
+   "ended": true,
+   "taps": 16,
+   "ui": [
+    "الدرجة",
+    "الدقة: ٠ / ٢"
+   ],
+   "saved_field": "measurement",
+   "saved": {
+    "kind": "score",
+    "score": 0,
+    "max": 2
+   },
+   "rec_at": 1797613785271,
+   "played": "NG09",
+   "after_reopen": {
+    "kind": "score",
+    "score": 0,
+    "max": 2
+   },
+   "reopen_matches": true
+  },
+  "NG10": {
+   "ended": true,
+   "taps": 3,
+   "ui": [
+    "الدرجة",
+    "الدقة: ٠ / ٢"
+   ],
+   "saved_field": "measurement",
+   "saved": {
+    "kind": "score",
+    "score": 0,
+    "max": 2
+   },
+   "rec_at": 1797613791010,
+   "played": "NG10",
+   "after_reopen": {
+    "kind": "score",
+    "score": 0,
+    "max": 2
+   },
+   "reopen_matches": true
+  },
+  "NG13": {
+   "ended": true,
+   "taps": 8,
+   "ui": [
+    "الدرجة",
+    "الدقة: ١ / ٥"
+   ],
+   "saved_field": "measurement",
+   "saved": {
+    "kind": "score",
+    "score": 1,
+    "max": 5
+   },
+   "rec_at": 1797613800234,
+   "played": "NG13",
+   "after_reopen": {
+    "kind": "score",
+    "score": 1,
+    "max": 5
+   },
+   "reopen_matches": true
+  },
+  "NG15": {
+   "ended": true,
+   "taps": 118,
+   "ui": [
+    "الدرجة",
+    "النتيجة: ٢٥ / ٧٢"
+   ],
+   "saved_field": "measurement",
+   "saved": {
+    "kind": "score",
+    "score": 25,
+    "max": 72
+   },
+   "rec_at": 1797613821140,
+   "played": "NG15",
+   "after_reopen": {
+    "kind": "score",
+    "score": 25,
+    "max": 72
+   },
+   "reopen_matches": true
+  },
+  "NG16": {
+   "ended": true,
+   "taps": 2,
+   "ui": [
+    "الدرجة",
+    "النتيجة: ٠ / ٣"
+   ],
+   "saved_field": "radarScore",
+   "saved": {
+    "score": 0,
+    "max": 3
+   },
+   "rec_at": 1797613826765,
+   "played": "NG16",
+   "after_reopen": {
+    "score": 0,
+    "max": 3
+   },
+   "reopen_matches": true
+  },
+  "NG17": {
+   "ended": true,
+   "taps": 16,
+   "ui": [
+    "الدرجة",
+    "الدقة: ٧ / ١٦"
+   ],
+   "saved_field": "measurement",
+   "saved": {
+    "kind": "score",
+    "score": 7,
+    "max": 16
+   },
+   "rec_at": 1797613834259,
+   "played": "NG17",
+   "after_reopen": {
+    "kind": "score",
+    "score": 7,
+    "max": 16
+   },
+   "reopen_matches": true
+  },
+  "NG22": {
+   "ended": true,
+   "taps": 1,
+   "ui": [
+    "الدرجة التجريبية",
+    "النتيجة: ٠ من ١"
+   ],
+   "saved_field": "measurement",
+   "saved": {
+    "kind": "score",
+    "score": 0,
+    "max": 1
+   },
+   "rec_at": 1797613839804,
+   "played": "NG22",
+   "after_reopen": {
+    "kind": "score",
+    "score": 0,
+    "max": 1
+   },
+   "reopen_matches": true
+  },
+  "NG24": {
+   "ended": false,
+   "taps": 3,
+   "ui": [
+    "الدرجة"
+   ],
+   "saved_field": "estimateCounts",
+   "saved": {
+    "estimate": 12,
+    "actual": 22
+   },
+   "rec_at": 1797613846447,
+   "played": "NG24",
+   "after_reopen": {
+    "estimate": 12,
+    "actual": 22
+   },
+   "reopen_matches": true
+  },
+  "NG25": {
+   "ended": true,
+   "taps": 4,
+   "ui": [
+    "الدرجة التجريبية",
+    "النتيجة: ٧ من ٩"
+   ],
+   "saved_field": "measurement",
+   "saved": {
+    "kind": "score",
+    "score": 7,
+    "max": 9
+   },
+   "rec_at": 1797613996822,
+   "played": "NG25",
+   "after_reopen": {
+    "kind": "score",
+    "score": 7,
+    "max": 9
+   },
+   "reopen_matches": true
+  }
+ },
+ "errors": [],
+ "played_game": {
+  "NG03": "NG03",
+  "NG04": "NG04",
+  "NG06": "NG06",
+  "NG07": "NG07",
+  "NG08": "NG08",
+  "NG09": "NG09",
+  "NG10": "NG10",
+  "NG13": "NG13",
+  "NG15": "NG15",
+  "NG16": "NG16",
+  "NG17": "NG17",
+  "NG22": "NG22",
+  "NG24": "NG24",
+  "NG25": "NG25"
+ },
+ "classic_changed_keys": [],
+ "classic_keys_unchanged": true,
+ "classic_keys_checked": [
+  "mindlab6:progress:dragonwar1-library:v1",
+  "mindlab6:stats:v1"
+ ]
+}

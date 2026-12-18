@@ -1,0 +1,3887 @@
+[
+ {
+  "id": "P01",
+  "name": "المدينة الحية",
+  "key": "pz_acity",
+  "grid_section": "single",
+  "stages": 1,
+  "tests": {
+   "chromium": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": null
+   },
+   "webkit": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": null
+   }
+  },
+  "status": "works_tested",
+  "reason": "حركات محفوظة وباقية بعد الإغلاق; فتح من المكتبة + إعادة فتح أونلاين/أوفلاين"
+ },
+ {
+  "id": "P02",
+  "name": "المتاهة الدوارة",
+  "key": "pz_pmaze",
+  "grid_section": "single",
+  "stages": 1,
+  "tests": {
+   "chromium": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": null
+   },
+   "webkit": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": null
+   }
+  },
+  "status": "works_tested",
+  "reason": "حركات محفوظة وباقية بعد الإغلاق; فتح من المكتبة + إعادة فتح أونلاين/أوفلاين"
+ },
+ {
+  "id": "P03",
+  "name": "السفينة الغارقة",
+  "key": "pz_yhold",
+  "grid_section": "single",
+  "stages": 1,
+  "tests": {
+   "chromium": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": null
+   },
+   "webkit": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": null
+   }
+  },
+  "status": "works_tested",
+  "reason": "حركات محفوظة وباقية بعد الإغلاق; فتح من المكتبة + إعادة فتح أونلاين/أوفلاين"
+ },
+ {
+  "id": "P04",
+  "name": "برج الساعات",
+  "key": "pz_pclock",
+  "grid_section": "single",
+  "stages": 1,
+  "tests": {
+   "chromium": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": null
+   },
+   "webkit": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": null
+   }
+  },
+  "status": "works_tested",
+  "reason": "حركات محفوظة وباقية بعد الإغلاق; فتح من المكتبة + إعادة فتح أونلاين/أوفلاين"
+ },
+ {
+  "id": "P05",
+  "name": "الرافعة",
+  "key": "NEW_A01",
+  "grid_section": null,
+  "stages": 1,
+  "tests": {
+   "chromium": {
+    "card_open": null,
+    "moves_saved": null,
+    "reopen_online": null,
+    "reopen_offline": null,
+    "save_kept_online": null,
+    "save_kept_offline": null,
+    "win_save_reopen": null
+   },
+   "webkit": {
+    "card_open": null,
+    "moves_saved": null,
+    "reopen_online": null,
+    "reopen_offline": null,
+    "save_kept_online": null,
+    "save_kept_offline": null,
+    "win_save_reopen": null
+   }
+  },
+  "status": "review",
+  "reason": "مسار مراجعة مستقل pz_lever_review خارج الكتالوج؛ 3/3 مراحل مختبرة في 690faacd"
+ },
+ {
+  "id": "P06",
+  "name": "P06 — مجمد؛ الاسم غير مثبت في سجل W01",
+  "key": "pz_alight",
+  "grid_section": "single",
+  "stages": 1,
+  "tests": {
+   "chromium": {
+    "card_open": null,
+    "moves_saved": null,
+    "reopen_online": null,
+    "reopen_offline": null,
+    "save_kept_online": null,
+    "save_kept_offline": null,
+    "win_save_reopen": null
+   },
+   "webkit": {
+    "card_open": null,
+    "moves_saved": null,
+    "reopen_online": null,
+    "reopen_offline": null,
+    "save_kept_online": null,
+    "save_kept_offline": null,
+    "win_save_reopen": null
+   }
+  },
+  "status": "protected",
+  "reason": "OWNER_PROTECTED (مجمد): ظاهر كما في GOLDEN بقرار المالك 18-12؛ مستبعد من اختبار اللعب والحفظ"
+ },
+ {
+  "id": "P07",
+  "name": "الصناديق / ألغاز القصة",
+  "key": "pz_rid",
+  "grid_section": "single",
+  "stages": 1,
+  "tests": {
+   "chromium": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": null
+   },
+   "webkit": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": null
+   }
+  },
+  "status": "works_tested",
+  "reason": "حركات محفوظة وباقية بعد الإغلاق; فتح من المكتبة + إعادة فتح أونلاين/أوفلاين"
+ },
+ {
+  "id": "P08",
+  "name": "عبور النهر",
+  "key": "pz_river",
+  "grid_section": "multi",
+  "stages": 20,
+  "tests": {
+   "chromium": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": null
+   },
+   "webkit": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": null
+   }
+  },
+  "status": "works_tested",
+  "reason": "حركات محفوظة وباقية بعد الإغلاق; فتح من المكتبة + إعادة فتح أونلاين/أوفلاين"
+ },
+ {
+  "id": "P09",
+  "name": "موقف السيارات",
+  "key": "pz_rush",
+  "grid_section": "multi",
+  "stages": 20,
+  "tests": {
+   "chromium": {
+    "card_open": true,
+    "moves_saved": false,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": null,
+    "save_kept_offline": null,
+    "win_save_reopen": null
+   },
+   "webkit": {
+    "card_open": true,
+    "moves_saved": false,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": null,
+    "save_kept_offline": null,
+    "win_save_reopen": null
+   }
+  },
+  "status": "works_tested",
+  "reason": "لم تُسجّل حركة بالنقر العام (الفوز غير مختبر); فتح من المكتبة + إعادة فتح أونلاين/أوفلاين"
+ },
+ {
+  "id": "P10",
+  "name": "القفل السري",
+  "key": "pz_lock",
+  "grid_section": "multi",
+  "stages": 19,
+  "tests": {
+   "chromium": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": null
+   },
+   "webkit": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": null
+   }
+  },
+  "status": "works_tested",
+  "reason": "حركات محفوظة وباقية بعد الإغلاق; فتح من المكتبة + إعادة فتح أونلاين/أوفلاين"
+ },
+ {
+  "id": "P11",
+  "name": "الأنابيب",
+  "key": "pz_pipe",
+  "grid_section": "multi",
+  "stages": 20,
+  "tests": {
+   "chromium": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": null
+   },
+   "webkit": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": null
+   }
+  },
+  "status": "works_tested",
+  "reason": "حركات محفوظة وباقية بعد الإغلاق; فتح من المكتبة + إعادة فتح أونلاين/أوفلاين"
+ },
+ {
+  "id": "P12",
+  "name": "المنطق",
+  "key": "pz_grid",
+  "grid_section": "single",
+  "stages": 1,
+  "tests": {
+   "chromium": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": null
+   },
+   "webkit": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": null
+   }
+  },
+  "status": "works_tested",
+  "reason": "حركات محفوظة وباقية بعد الإغلاق; فتح من المكتبة + إعادة فتح أونلاين/أوفلاين"
+ },
+ {
+  "id": "P13",
+  "name": "الميزان",
+  "key": "pz_scale",
+  "grid_section": "single",
+  "stages": 1,
+  "tests": {
+   "chromium": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": null
+   },
+   "webkit": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": null
+   }
+  },
+  "status": "works_tested",
+  "reason": "حركات محفوظة وباقية بعد الإغلاق; فتح من المكتبة + إعادة فتح أونلاين/أوفلاين"
+ },
+ {
+  "id": "P14",
+  "name": "الليزر والمرايا",
+  "key": "pz_laser",
+  "grid_section": "multi",
+  "stages": 20,
+  "tests": {
+   "chromium": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": null
+   },
+   "webkit": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": null
+   }
+  },
+  "status": "works_tested",
+  "reason": "حركات محفوظة وباقية بعد الإغلاق; فتح من المكتبة + إعادة فتح أونلاين/أوفلاين"
+ },
+ {
+  "id": "P15",
+  "name": "سودوكو الأشكال",
+  "key": "pz_sudo",
+  "grid_section": "single",
+  "stages": 1,
+  "tests": {
+   "chromium": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": null
+   },
+   "webkit": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": null
+   }
+  },
+  "status": "works_tested",
+  "reason": "حركات محفوظة وباقية بعد الإغلاق; فتح من المكتبة + إعادة فتح أونلاين/أوفلاين"
+ },
+ {
+  "id": "P16",
+  "name": "وصل الألوان",
+  "key": "pz_flow",
+  "grid_section": "multi",
+  "stages": 9,
+  "tests": {
+   "chromium": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": null
+   },
+   "webkit": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": null
+   }
+  },
+  "status": "works_tested",
+  "reason": "حركات محفوظة وباقية بعد الإغلاق; فتح من المكتبة + إعادة فتح أونلاين/أوفلاين"
+ },
+ {
+  "id": "P17",
+  "name": "تانغرام المربعات",
+  "key": "pz_tan",
+  "grid_section": "multi",
+  "stages": 6,
+  "tests": {
+   "chromium": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": null
+   },
+   "webkit": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": null
+   }
+  },
+  "status": "works_tested",
+  "reason": "حركات محفوظة وباقية بعد الإغلاق; فتح من المكتبة + إعادة فتح أونلاين/أوفلاين"
+ },
+ {
+  "id": "P18",
+  "name": "الخيام والأشجار",
+  "key": "pz_tent",
+  "grid_section": "single",
+  "stages": 1,
+  "tests": {
+   "chromium": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": null
+   },
+   "webkit": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": null
+   }
+  },
+  "status": "works_tested",
+  "reason": "حركات محفوظة وباقية بعد الإغلاق; فتح من المكتبة + إعادة فتح أونلاين/أوفلاين"
+ },
+ {
+  "id": "P19",
+  "name": "الأبواب الملكية",
+  "key": "pz_door",
+  "grid_section": "multi",
+  "stages": 7,
+  "tests": {
+   "chromium": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": null
+   },
+   "webkit": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": null
+   }
+  },
+  "status": "works_tested",
+  "reason": "حركات محفوظة وباقية بعد الإغلاق; فتح من المكتبة + إعادة فتح أونلاين/أوفلاين"
+ },
+ {
+  "id": "P20",
+  "name": "الأحجار المضيئة",
+  "key": "pz_lights",
+  "grid_section": "single",
+  "stages": 1,
+  "tests": {
+   "chromium": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": null
+   },
+   "webkit": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": null
+   }
+  },
+  "status": "works_tested",
+  "reason": "حركات محفوظة وباقية بعد الإغلاق; فتح من المكتبة + إعادة فتح أونلاين/أوفلاين"
+ },
+ {
+  "id": "P21",
+  "name": "فك التشابك",
+  "key": "pz_untangle",
+  "grid_section": "multi",
+  "stages": 20,
+  "tests": {
+   "chromium": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": null
+   },
+   "webkit": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": null
+   }
+  },
+  "status": "works_tested",
+  "reason": "حركات محفوظة وباقية بعد الإغلاق; فتح من المكتبة + إعادة فتح أونلاين/أوفلاين"
+ },
+ {
+  "id": "P22",
+  "name": "بخط واحد",
+  "key": "pz_stroke",
+  "grid_section": "multi",
+  "stages": 13,
+  "tests": {
+   "chromium": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": null
+   },
+   "webkit": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": null
+   }
+  },
+  "status": "works_tested",
+  "reason": "حركات محفوظة وباقية بعد الإغلاق; فتح من المكتبة + إعادة فتح أونلاين/أوفلاين"
+ },
+ {
+  "id": "P23",
+  "name": "شمس وقمر",
+  "key": "pz_binary",
+  "grid_section": "multi",
+  "stages": 19,
+  "tests": {
+   "chromium": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": null
+   },
+   "webkit": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": null
+   }
+  },
+  "status": "works_tested",
+  "reason": "حركات محفوظة وباقية بعد الإغلاق; فتح من المكتبة + إعادة فتح أونلاين/أوفلاين"
+ },
+ {
+  "id": "P24",
+  "name": "الجليد المنزلق",
+  "key": "pz_ice",
+  "grid_section": "multi",
+  "stages": 20,
+  "tests": {
+   "chromium": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": null
+   },
+   "webkit": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": null
+   }
+  },
+  "status": "works_tested",
+  "reason": "حركات محفوظة وباقية بعد الإغلاق; فتح من المكتبة + إعادة فتح أونلاين/أوفلاين"
+ },
+ {
+  "id": "P25",
+  "name": "خريطة القرصان",
+  "key": "pz_tpath",
+  "grid_section": "single",
+  "stages": 1,
+  "tests": {
+   "chromium": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": null
+   },
+   "webkit": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": null
+   }
+  },
+  "status": "works_tested",
+  "reason": "حركات محفوظة وباقية بعد الإغلاق; فتح من المكتبة + إعادة فتح أونلاين/أوفلاين"
+ },
+ {
+  "id": "P26",
+  "name": "ممر الشعاب",
+  "key": "pz_xreef",
+  "grid_section": "single",
+  "stages": 1,
+  "tests": {
+   "chromium": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": null
+   },
+   "webkit": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": null
+   }
+  },
+  "status": "works_tested",
+  "reason": "حركات محفوظة وباقية بعد الإغلاق; فتح من المكتبة + إعادة فتح أونلاين/أوفلاين"
+ },
+ {
+  "id": "P27",
+  "name": "جسر الوادي",
+  "key": "pz_xbridge",
+  "grid_section": "single",
+  "stages": 1,
+  "tests": {
+   "chromium": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": null
+   },
+   "webkit": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": null
+   }
+  },
+  "status": "works_tested",
+  "reason": "حركات محفوظة وباقية بعد الإغلاق; فتح من المكتبة + إعادة فتح أونلاين/أوفلاين"
+ },
+ {
+  "id": "P28",
+  "name": "مشاعل الكهف",
+  "key": "pz_xcave",
+  "grid_section": "single",
+  "stages": 1,
+  "tests": {
+   "chromium": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": null
+   },
+   "webkit": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": null
+   }
+  },
+  "status": "works_tested",
+  "reason": "حركات محفوظة وباقية بعد الإغلاق; فتح من المكتبة + إعادة فتح أونلاين/أوفلاين"
+ },
+ {
+  "id": "P29",
+  "name": "قسمة الغنيمة",
+  "key": "pz_xloot",
+  "grid_section": "single",
+  "stages": 1,
+  "tests": {
+   "chromium": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": null
+   },
+   "webkit": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": null
+   }
+  },
+  "status": "works_tested",
+  "reason": "حركات محفوظة وباقية بعد الإغلاق; فتح من المكتبة + إعادة فتح أونلاين/أوفلاين"
+ },
+ {
+  "id": "P30",
+  "name": "احفر بذكاء",
+  "key": "pz_tdig",
+  "grid_section": "single",
+  "stages": 1,
+  "tests": {
+   "chromium": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": null
+   },
+   "webkit": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": null
+   }
+  },
+  "status": "works_tested",
+  "reason": "حركات محفوظة وباقية بعد الإغلاق; فتح من المكتبة + إعادة فتح أونلاين/أوفلاين"
+ },
+ {
+  "id": "P31",
+  "name": "قفل الصندوق",
+  "key": "pz_xlock",
+  "grid_section": "single",
+  "stages": 1,
+  "tests": {
+   "chromium": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": null
+   },
+   "webkit": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": null
+   }
+  },
+  "status": "works_tested",
+  "reason": "حركات محفوظة وباقية بعد الإغلاق; فتح من المكتبة + إعادة فتح أونلاين/أوفلاين"
+ },
+ {
+  "id": "P32",
+  "name": "صخور المدّ",
+  "key": "pz_ytide",
+  "grid_section": "single",
+  "stages": 1,
+  "tests": {
+   "chromium": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": null
+   },
+   "webkit": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": null
+   }
+  },
+  "status": "works_tested",
+  "reason": "حركات محفوظة وباقية بعد الإغلاق; فتح من المكتبة + إعادة فتح أونلاين/أوفلاين"
+ },
+ {
+  "id": "P33",
+  "name": "أقفال البوابة",
+  "key": "pz_plock",
+  "grid_section": "single",
+  "stages": 1,
+  "tests": {
+   "chromium": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": null
+   },
+   "webkit": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": null
+   }
+  },
+  "status": "works_tested",
+  "reason": "حركات محفوظة وباقية بعد الإغلاق; فتح من المكتبة + إعادة فتح أونلاين/أوفلاين"
+ },
+ {
+  "id": "P34",
+  "name": "اختبار حارس البوابة",
+  "key": "pz_pboss1",
+  "grid_section": "single",
+  "stages": 1,
+  "tests": {
+   "chromium": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": null
+   },
+   "webkit": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": null
+   }
+  },
+  "status": "works_tested",
+  "reason": "حركات محفوظة وباقية بعد الإغلاق; فتح من المكتبة + إعادة فتح أونلاين/أوفلاين"
+ },
+ {
+  "id": "P35",
+  "name": "صفحات اليوميات",
+  "key": "pz_plib",
+  "grid_section": "single",
+  "stages": 1,
+  "tests": {
+   "chromium": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": true
+   },
+   "webkit": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": true
+   }
+  },
+  "status": "works_tested",
+  "reason": "فوز+حفظ+إعادة فتح أونلاين/أوفلاين; حركات محفوظة وباقية بعد الإغلاق; فتح من المكتبة + إعادة فتح أونلاين/أوفلاين"
+ },
+ {
+  "id": "P36",
+  "name": "قنوات الحديقة",
+  "key": "pz_pgarden",
+  "grid_section": "single",
+  "stages": 1,
+  "tests": {
+   "chromium": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": true
+   },
+   "webkit": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": true
+   }
+  },
+  "status": "works_tested",
+  "reason": "فوز+حفظ+إعادة فتح أونلاين/أوفلاين; حركات محفوظة وباقية بعد الإغلاق; فتح من المكتبة + إعادة فتح أونلاين/أوفلاين"
+ },
+ {
+  "id": "P37",
+  "name": "أرشيف الرحلات",
+  "key": "pz_aarch",
+  "grid_section": "single",
+  "stages": 1,
+  "tests": {
+   "chromium": {
+    "card_open": true,
+    "moves_saved": false,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": null,
+    "save_kept_offline": null,
+    "win_save_reopen": true
+   },
+   "webkit": {
+    "card_open": true,
+    "moves_saved": false,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": null,
+    "save_kept_offline": null,
+    "win_save_reopen": true
+   }
+  },
+  "status": "works_tested",
+  "reason": "فوز+حفظ+إعادة فتح أونلاين/أوفلاين; لم تُسجّل حركة بالنقر العام (الفوز غير مختبر); فتح من المكتبة + إعادة فتح أونلاين/أوفلاين"
+ },
+ {
+  "id": "P38",
+  "name": "ميناء ما وراء المد",
+  "key": "pz_aport",
+  "grid_section": "single",
+  "stages": 1,
+  "tests": {
+   "chromium": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": true
+   },
+   "webkit": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": true
+   }
+  },
+  "status": "works_tested",
+  "reason": "فوز+حفظ+إعادة فتح أونلاين/أوفلاين; حركات محفوظة وباقية بعد الإغلاق; فتح من المكتبة + إعادة فتح أونلاين/أوفلاين"
+ },
+ {
+  "id": "P39",
+  "name": "حيث تعود الأشياء",
+  "key": "pz_acur",
+  "grid_section": "single",
+  "stages": 1,
+  "tests": {
+   "chromium": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": true
+   },
+   "webkit": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": true
+   }
+  },
+  "status": "works_tested",
+  "reason": "فوز+حفظ+إعادة فتح أونلاين/أوفلاين; حركات محفوظة وباقية بعد الإغلاق; فتح من المكتبة + إعادة فتح أونلاين/أوفلاين"
+ },
+ {
+  "id": "P40",
+  "name": "أغنية الأصداف",
+  "key": "pz_ashell",
+  "grid_section": "single",
+  "stages": 1,
+  "tests": {
+   "chromium": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": true
+   },
+   "webkit": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": true
+   }
+  },
+  "status": "works_tested",
+  "reason": "فوز+حفظ+إعادة فتح أونلاين/أوفلاين; حركات محفوظة وباقية بعد الإغلاق; فتح من المكتبة + إعادة فتح أونلاين/أوفلاين"
+ },
+ {
+  "id": "P41",
+  "name": "أين دُفن الكنز؟",
+  "key": "pz_tmap",
+  "grid_section": "single",
+  "stages": 1,
+  "tests": {
+   "chromium": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": true
+   },
+   "webkit": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": true
+   }
+  },
+  "status": "works_tested",
+  "reason": "فوز+حفظ+إعادة فتح أونلاين/أوفلاين; حركات محفوظة وباقية بعد الإغلاق; فتح من المكتبة + إعادة فتح أونلاين/أوفلاين"
+ },
+ {
+  "id": "P42",
+  "name": "بوصلة النجوم",
+  "key": "pz_zcomp",
+  "grid_section": "single",
+  "stages": 1,
+  "tests": {
+   "chromium": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": true
+   },
+   "webkit": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": true
+   }
+  },
+  "status": "works_tested",
+  "reason": "فوز+حفظ+إعادة فتح أونلاين/أوفلاين; حركات محفوظة وباقية بعد الإغلاق; فتح من المكتبة + إعادة فتح أونلاين/أوفلاين"
+ },
+ {
+  "id": "P43",
+  "name": "الطريق الآمن",
+  "key": "pz_zroute",
+  "grid_section": "single",
+  "stages": 1,
+  "tests": {
+   "chromium": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": null
+   },
+   "webkit": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": null
+   }
+  },
+  "status": "works_tested",
+  "reason": "حركات محفوظة وباقية بعد الإغلاق; فتح من المكتبة + إعادة فتح أونلاين/أوفلاين"
+ },
+ {
+  "id": "P44",
+  "name": "بوابات المرجان",
+  "key": "pz_zcur",
+  "grid_section": "single",
+  "stages": 1,
+  "tests": {
+   "chromium": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": true
+   },
+   "webkit": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": true
+   }
+  },
+  "status": "works_tested",
+  "reason": "فوز+حفظ+إعادة فتح أونلاين/أوفلاين; حركات محفوظة وباقية بعد الإغلاق; فتح من المكتبة + إعادة فتح أونلاين/أوفلاين"
+ },
+ {
+  "id": "P45",
+  "name": "سجلات القبطان",
+  "key": "pz_zcode",
+  "grid_section": "single",
+  "stages": 1,
+  "tests": {
+   "chromium": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": true
+   },
+   "webkit": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": true
+   }
+  },
+  "status": "works_tested",
+  "reason": "فوز+حفظ+إعادة فتح أونلاين/أوفلاين; حركات محفوظة وباقية بعد الإغلاق; فتح من المكتبة + إعادة فتح أونلاين/أوفلاين"
+ },
+ {
+  "id": "P46",
+  "name": "قيثارة الحورية",
+  "key": "pz_zharp",
+  "grid_section": "single",
+  "stages": 1,
+  "tests": {
+   "chromium": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": true
+   },
+   "webkit": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": true
+   }
+  },
+  "status": "works_tested",
+  "reason": "فوز+حفظ+إعادة فتح أونلاين/أوفلاين; حركات محفوظة وباقية بعد الإغلاق; فتح من المكتبة + إعادة فتح أونلاين/أوفلاين"
+ },
+ {
+  "id": "P47",
+  "name": "ظلال الخندق",
+  "key": "pz_zshadow",
+  "grid_section": "single",
+  "stages": 1,
+  "tests": {
+   "chromium": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": true
+   },
+   "webkit": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": true
+   }
+  },
+  "status": "works_tested",
+  "reason": "فوز+حفظ+إعادة فتح أونلاين/أوفلاين; حركات محفوظة وباقية بعد الإغلاق; فتح من المكتبة + إعادة فتح أونلاين/أوفلاين"
+ },
+ {
+  "id": "P48",
+  "name": "لعبة التنين",
+  "key": "pz_znim",
+  "grid_section": "single",
+  "stages": 1,
+  "tests": {
+   "chromium": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": true
+   },
+   "webkit": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": true
+   }
+  },
+  "status": "works_tested",
+  "reason": "فوز+حفظ+إعادة فتح أونلاين/أوفلاين; حركات محفوظة وباقية بعد الإغلاق; فتح من المكتبة + إعادة فتح أونلاين/أوفلاين"
+ },
+ {
+  "id": "P49",
+  "name": "عرش المحيط",
+  "key": "pz_zthrone",
+  "grid_section": "single",
+  "stages": 1,
+  "tests": {
+   "chromium": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": true
+   },
+   "webkit": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": true
+   }
+  },
+  "status": "works_tested",
+  "reason": "فوز+حفظ+إعادة فتح أونلاين/أوفلاين; حركات محفوظة وباقية بعد الإغلاق; فتح من المكتبة + إعادة فتح أونلاين/أوفلاين"
+ },
+ {
+  "id": "P50",
+  "name": "التماثيل المتكلمة",
+  "key": "pz_pliar",
+  "grid_section": "single",
+  "stages": 1,
+  "tests": {
+   "chromium": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": true
+   },
+   "webkit": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": true
+   }
+  },
+  "status": "works_tested",
+  "reason": "فوز+حفظ+إعادة فتح أونلاين/أوفلاين; حركات محفوظة وباقية بعد الإغلاق; فتح من المكتبة + إعادة فتح أونلاين/أوفلاين"
+ },
+ {
+  "id": "P51",
+  "name": "مرايا الألوان",
+  "key": "pz_pmirror",
+  "grid_section": "single",
+  "stages": 1,
+  "tests": {
+   "chromium": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": null
+   },
+   "webkit": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": null
+   }
+  },
+  "status": "works_tested",
+  "reason": "حركات محفوظة وباقية بعد الإغلاق; فتح من المكتبة + إعادة فتح أونلاين/أوفلاين"
+ },
+ {
+  "id": "P52",
+  "name": "تحدي ملكة المرايا",
+  "key": "pz_pqueen",
+  "grid_section": "single",
+  "stages": 1,
+  "tests": {
+   "chromium": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": null
+   },
+   "webkit": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": null
+   }
+  },
+  "status": "works_tested",
+  "reason": "حركات محفوظة وباقية بعد الإغلاق; فتح من المكتبة + إعادة فتح أونلاين/أوفلاين"
+ },
+ {
+  "id": "P53",
+  "name": "تركيب الأدوات",
+  "key": "pz_parm",
+  "grid_section": "single",
+  "stages": 1,
+  "tests": {
+   "chromium": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": null
+   },
+   "webkit": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": null
+   }
+  },
+  "status": "works_tested",
+  "reason": "حركات محفوظة وباقية بعد الإغلاق; فتح من المكتبة + إعادة فتح أونلاين/أوفلاين"
+ },
+ {
+  "id": "P54",
+  "name": "شهادات السجناء",
+  "key": "pz_pjail",
+  "grid_section": "single",
+  "stages": 1,
+  "tests": {
+   "chromium": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": null
+   },
+   "webkit": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": null
+   }
+  },
+  "status": "works_tested",
+  "reason": "حركات محفوظة وباقية بعد الإغلاق; فتح من المكتبة + إعادة فتح أونلاين/أوفلاين"
+ },
+ {
+  "id": "P55",
+  "name": "الخريطتان الشفافتان",
+  "key": "pz_pobs",
+  "grid_section": "single",
+  "stages": 1,
+  "tests": {
+   "chromium": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": null
+   },
+   "webkit": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": null
+   }
+  },
+  "status": "works_tested",
+  "reason": "حركات محفوظة وباقية بعد الإغلاق; فتح من المكتبة + إعادة فتح أونلاين/أوفلاين"
+ },
+ {
+  "id": "P56",
+  "name": "اختبار مهندس الساعات",
+  "key": "pz_peng",
+  "grid_section": "single",
+  "stages": 1,
+  "tests": {
+   "chromium": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": null
+   },
+   "webkit": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": null
+   }
+  },
+  "status": "works_tested",
+  "reason": "حركات محفوظة وباقية بعد الإغلاق; فتح من المكتبة + إعادة فتح أونلاين/أوفلاين"
+ },
+ {
+  "id": "P57",
+  "name": "النقش المخفي",
+  "key": "pz_pcrypt",
+  "grid_section": "single",
+  "stages": 1,
+  "tests": {
+   "chromium": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": null
+   },
+   "webkit": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": null
+   }
+  },
+  "status": "works_tested",
+  "reason": "حركات محفوظة وباقية بعد الإغلاق; فتح من المكتبة + إعادة فتح أونلاين/أوفلاين"
+ },
+ {
+  "id": "P58",
+  "name": "صمامات الأعماق",
+  "key": "pz_pvalve",
+  "grid_section": "multi",
+  "stages": 5,
+  "tests": {
+   "chromium": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": null
+   },
+   "webkit": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": null
+   }
+  },
+  "status": "works_tested",
+  "reason": "حركات محفوظة وباقية بعد الإغلاق; فتح من المكتبة + إعادة فتح أونلاين/أوفلاين"
+ },
+ {
+  "id": "P59",
+  "name": "تحدي السجين الأخير",
+  "key": "pz_plast",
+  "grid_section": "single",
+  "stages": 1,
+  "tests": {
+   "chromium": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": null
+   },
+   "webkit": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": null
+   }
+  },
+  "status": "works_tested",
+  "reason": "حركات محفوظة وباقية بعد الإغلاق; فتح من المكتبة + إعادة فتح أونلاين/أوفلاين"
+ },
+ {
+  "id": "P60",
+  "name": "لغة التنانين",
+  "key": "pz_pdragon",
+  "grid_section": "single",
+  "stages": 1,
+  "tests": {
+   "chromium": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": null
+   },
+   "webkit": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": null
+   }
+  },
+  "status": "works_tested",
+  "reason": "حركات محفوظة وباقية بعد الإغلاق; فتح من المكتبة + إعادة فتح أونلاين/أوفلاين"
+ },
+ {
+  "id": "P61",
+  "name": "قاعة الملوك السبعة",
+  "key": "pz_phall",
+  "grid_section": "single",
+  "stages": 1,
+  "tests": {
+   "chromium": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": null
+   },
+   "webkit": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": null
+   }
+  },
+  "status": "works_tested",
+  "reason": "حركات محفوظة وباقية بعد الإغلاق; فتح من المكتبة + إعادة فتح أونلاين/أوفلاين"
+ },
+ {
+  "id": "P62",
+  "name": "القلب الأخير",
+  "key": "pz_pheart",
+  "grid_section": "single",
+  "stages": 1,
+  "tests": {
+   "chromium": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": null
+   },
+   "webkit": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": null
+   }
+  },
+  "status": "works_tested",
+  "reason": "حركات محفوظة وباقية بعد الإغلاق; فتح من المكتبة + إعادة فتح أونلاين/أوفلاين"
+ },
+ {
+  "id": "P63",
+  "name": "ممرات راعي الجذور",
+  "key": "pz_aroot",
+  "grid_section": "single",
+  "stages": 1,
+  "tests": {
+   "chromium": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": null
+   },
+   "webkit": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": null
+   }
+  },
+  "status": "works_tested",
+  "reason": "حركات محفوظة وباقية بعد الإغلاق; فتح من المكتبة + إعادة فتح أونلاين/أوفلاين"
+ },
+ {
+  "id": "P64",
+  "name": "شجرة الأسماء",
+  "key": "pz_aring",
+  "grid_section": "single",
+  "stages": 1,
+  "tests": {
+   "chromium": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": null
+   },
+   "webkit": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": null
+   }
+  },
+  "status": "works_tested",
+  "reason": "حركات محفوظة وباقية بعد الإغلاق; فتح من المكتبة + إعادة فتح أونلاين/أوفلاين"
+ },
+ {
+  "id": "P65",
+  "name": "ساعة الظل",
+  "key": "pz_ashade",
+  "grid_section": "single",
+  "stages": 1,
+  "tests": {
+   "chromium": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": null
+   },
+   "webkit": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": null
+   }
+  },
+  "status": "works_tested",
+  "reason": "حركات محفوظة وباقية بعد الإغلاق; فتح من المكتبة + إعادة فتح أونلاين/أوفلاين"
+ },
+ {
+  "id": "P66",
+  "name": "سرب البياض",
+  "key": "pz_aswarm",
+  "grid_section": "single",
+  "stages": 1,
+  "tests": {
+   "chromium": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": null
+   },
+   "webkit": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": null
+   }
+  },
+  "status": "works_tested",
+  "reason": "حركات محفوظة وباقية بعد الإغلاق; فتح من المكتبة + إعادة فتح أونلاين/أوفلاين"
+ },
+ {
+  "id": "P67",
+  "name": "مصدر الصوت",
+  "key": "pz_aecho",
+  "grid_section": "single",
+  "stages": 1,
+  "tests": {
+   "chromium": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": null
+   },
+   "webkit": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": null
+   }
+  },
+  "status": "works_tested",
+  "reason": "حركات محفوظة وباقية بعد الإغلاق; فتح من المكتبة + إعادة فتح أونلاين/أوفلاين"
+ },
+ {
+  "id": "P68",
+  "name": "الوادي يغني",
+  "key": "pz_avsong",
+  "grid_section": "single",
+  "stages": 1,
+  "tests": {
+   "chromium": {
+    "card_open": true,
+    "moves_saved": false,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": null,
+    "save_kept_offline": null,
+    "win_save_reopen": null
+   },
+   "webkit": {
+    "card_open": true,
+    "moves_saved": false,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": null,
+    "save_kept_offline": null,
+    "win_save_reopen": null
+   }
+  },
+  "status": "works_tested",
+  "reason": "لم تُسجّل حركة بالنقر العام (الفوز غير مختبر); فتح من المكتبة + إعادة فتح أونلاين/أوفلاين"
+ },
+ {
+  "id": "P69",
+  "name": "عادات العمالقة",
+  "key": "pz_agiant",
+  "grid_section": "single",
+  "stages": 1,
+  "tests": {
+   "chromium": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": null
+   },
+   "webkit": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": null
+   }
+  },
+  "status": "works_tested",
+  "reason": "حركات محفوظة وباقية بعد الإغلاق; فتح من المكتبة + إعادة فتح أونلاين/أوفلاين"
+ },
+ {
+  "id": "P70",
+  "name": "عبور القطيع",
+  "key": "pz_aherd",
+  "grid_section": "single",
+  "stages": 1,
+  "tests": {
+   "chromium": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": null
+   },
+   "webkit": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": null
+   }
+  },
+  "status": "works_tested",
+  "reason": "حركات محفوظة وباقية بعد الإغلاق; فتح من المكتبة + إعادة فتح أونلاين/أوفلاين"
+ },
+ {
+  "id": "P71",
+  "name": "جسور الضباب",
+  "key": "pz_abridge",
+  "grid_section": "single",
+  "stages": 1,
+  "tests": {
+   "chromium": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": null
+   },
+   "webkit": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": null
+   }
+  },
+  "status": "works_tested",
+  "reason": "حركات محفوظة وباقية بعد الإغلاق; فتح من المكتبة + إعادة فتح أونلاين/أوفلاين"
+ },
+ {
+  "id": "P72",
+  "name": "الماء الصافي",
+  "key": "pz_asilent",
+  "grid_section": "single",
+  "stages": 1,
+  "tests": {
+   "chromium": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": null
+   },
+   "webkit": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": null
+   }
+  },
+  "status": "works_tested",
+  "reason": "حركات محفوظة وباقية بعد الإغلاق; فتح من المكتبة + إعادة فتح أونلاين/أوفلاين"
+ },
+ {
+  "id": "P73",
+  "name": "طبقات الزمن",
+  "key": "pz_alayer",
+  "grid_section": "single",
+  "stages": 1,
+  "tests": {
+   "chromium": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": null
+   },
+   "webkit": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": null
+   }
+  },
+  "status": "conflict",
+  "reason": "OWNER_REVIEW_HOLD في سجل الحماية، ومفعّل في GOLDEN؛ تعارض غير محسوم — لا يُحسب PASS"
+ },
+ {
+  "id": "P74",
+  "name": "أغاني الأعماق",
+  "key": "pz_asong",
+  "grid_section": "single",
+  "stages": 1,
+  "tests": {
+   "chromium": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": true
+   },
+   "webkit": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": true
+   }
+  },
+  "status": "works_tested",
+  "reason": "فوز+حفظ+إعادة فتح أونلاين/أوفلاين; حركات محفوظة وباقية بعد الإغلاق; فتح من المكتبة + إعادة فتح أونلاين/أوفلاين"
+ },
+ {
+  "id": "P75",
+  "name": "مفترقات التيار",
+  "key": "pz_aflow",
+  "grid_section": "single",
+  "stages": 1,
+  "tests": {
+   "chromium": {
+    "card_open": true,
+    "moves_saved": false,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": null,
+    "save_kept_offline": null,
+    "win_save_reopen": null
+   },
+   "webkit": {
+    "card_open": true,
+    "moves_saved": false,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": null,
+    "save_kept_offline": null,
+    "win_save_reopen": null
+   }
+  },
+  "status": "conflict",
+  "reason": "OWNER_REVIEW_HOLD في سجل الحماية، ومفعّل في GOLDEN؛ تعارض غير محسوم — لا يُحسب PASS"
+ },
+ {
+  "id": "P76",
+  "name": "أرشيف الآثار الأولى",
+  "key": "pz_arelic",
+  "grid_section": "single",
+  "stages": 1,
+  "tests": {
+   "chromium": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": null
+   },
+   "webkit": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": null
+   }
+  },
+  "status": "conflict",
+  "reason": "OWNER_REVIEW_HOLD في سجل الحماية، ومفعّل في GOLDEN؛ تعارض غير محسوم — لا يُحسب PASS"
+ },
+ {
+  "id": "P77",
+  "name": "قلب أَثْرَان",
+  "key": "pz_aheart",
+  "grid_section": "single",
+  "stages": 1,
+  "tests": {
+   "chromium": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": null
+   },
+   "webkit": {
+    "card_open": true,
+    "moves_saved": true,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": true,
+    "save_kept_offline": true,
+    "win_save_reopen": null
+   }
+  },
+  "status": "conflict",
+  "reason": "OWNER_REVIEW_HOLD في سجل الحماية، ومفعّل في GOLDEN؛ تعارض غير محسوم — لا يُحسب PASS"
+ },
+ {
+  "id": "NG03",
+  "name": "متحف الذاكرة",
+  "key": "NG03",
+  "grid_section": "brain",
+  "stages": null,
+  "tests": {
+   "chromium": {
+    "card_open": true,
+    "moves_saved": null,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": null,
+    "save_kept_offline": null,
+    "win_save_reopen": null,
+    "ng_round_saved_reopen": true
+   },
+   "webkit": {
+    "card_open": true,
+    "moves_saved": null,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": null,
+    "save_kept_offline": null,
+    "win_save_reopen": null,
+    "ng_round_saved_reopen": true
+   }
+  },
+  "status": "works_tested",
+  "reason": "جولة NG محفوظة بعد الإغلاق; فتح من المكتبة + إعادة فتح أونلاين/أوفلاين"
+ },
+ {
+  "id": "NG04",
+  "name": "قصر الذاكرة",
+  "key": "NG04",
+  "grid_section": "brain",
+  "stages": null,
+  "tests": {
+   "chromium": {
+    "card_open": true,
+    "moves_saved": null,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": null,
+    "save_kept_offline": null,
+    "win_save_reopen": null,
+    "ng_round_saved_reopen": true
+   },
+   "webkit": {
+    "card_open": true,
+    "moves_saved": null,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": null,
+    "save_kept_offline": null,
+    "win_save_reopen": null,
+    "ng_round_saved_reopen": true
+   }
+  },
+  "status": "works_tested",
+  "reason": "جولة NG محفوظة بعد الإغلاق; فتح من المكتبة + إعادة فتح أونلاين/أوفلاين"
+ },
+ {
+  "id": "NG07",
+  "name": "الخريطة المقلوبة",
+  "key": "NG07",
+  "grid_section": "brain",
+  "stages": null,
+  "tests": {
+   "chromium": {
+    "card_open": true,
+    "moves_saved": null,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": null,
+    "save_kept_offline": null,
+    "win_save_reopen": null,
+    "ng_round_saved_reopen": true
+   },
+   "webkit": {
+    "card_open": true,
+    "moves_saved": null,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": null,
+    "save_kept_offline": null,
+    "win_save_reopen": null,
+    "ng_round_saved_reopen": true
+   }
+  },
+  "status": "works_tested",
+  "reason": "جولة NG محفوظة بعد الإغلاق; فتح من المكتبة + إعادة فتح أونلاين/أوفلاين"
+ },
+ {
+  "id": "NG08",
+  "name": "المدينة الدوارة",
+  "key": "NG08",
+  "grid_section": "brain",
+  "stages": null,
+  "tests": {
+   "chromium": {
+    "card_open": true,
+    "moves_saved": null,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": null,
+    "save_kept_offline": null,
+    "win_save_reopen": null,
+    "ng_round_saved_reopen": true
+   },
+   "webkit": {
+    "card_open": true,
+    "moves_saved": null,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": null,
+    "save_kept_offline": null,
+    "win_save_reopen": null,
+    "ng_round_saved_reopen": true
+   }
+  },
+  "status": "works_tested",
+  "reason": "جولة NG محفوظة بعد الإغلاق; فتح من المكتبة + إعادة فتح أونلاين/أوفلاين"
+ },
+ {
+  "id": "NG09",
+  "name": "طي الورق",
+  "key": "NG09",
+  "grid_section": "brain",
+  "stages": null,
+  "tests": {
+   "chromium": {
+    "card_open": true,
+    "moves_saved": null,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": null,
+    "save_kept_offline": null,
+    "win_save_reopen": null,
+    "ng_round_saved_reopen": true
+   },
+   "webkit": {
+    "card_open": true,
+    "moves_saved": null,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": null,
+    "save_kept_offline": null,
+    "win_save_reopen": null,
+    "ng_round_saved_reopen": true
+   }
+  },
+  "status": "works_tested",
+  "reason": "جولة NG محفوظة بعد الإغلاق; فتح من المكتبة + إعادة فتح أونلاين/أوفلاين"
+ },
+ {
+  "id": "NG10",
+  "name": "محقق الأنماط",
+  "key": "NG10",
+  "grid_section": "brain",
+  "stages": null,
+  "tests": {
+   "chromium": {
+    "card_open": true,
+    "moves_saved": null,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": null,
+    "save_kept_offline": null,
+    "win_save_reopen": null,
+    "ng_round_saved_reopen": true
+   },
+   "webkit": {
+    "card_open": true,
+    "moves_saved": null,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": null,
+    "save_kept_offline": null,
+    "win_save_reopen": null,
+    "ng_round_saved_reopen": true
+   }
+  },
+  "status": "works_tested",
+  "reason": "جولة NG محفوظة بعد الإغلاق; فتح من المكتبة + إعادة فتح أونلاين/أوفلاين"
+ },
+ {
+  "id": "NG22",
+  "name": "مختبر السببية",
+  "key": "NG22",
+  "grid_section": "brain",
+  "stages": null,
+  "tests": {
+   "chromium": {
+    "card_open": true,
+    "moves_saved": null,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": null,
+    "save_kept_offline": null,
+    "win_save_reopen": null,
+    "ng_round_saved_reopen": true
+   },
+   "webkit": {
+    "card_open": true,
+    "moves_saved": null,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": null,
+    "save_kept_offline": null,
+    "win_save_reopen": null,
+    "ng_round_saved_reopen": true
+   }
+  },
+  "status": "works_tested",
+  "reason": "جولة NG محفوظة بعد الإغلاق; فتح من المكتبة + إعادة فتح أونلاين/أوفلاين"
+ },
+ {
+  "id": "NG23",
+  "name": "ثمن المعلومة",
+  "key": "NG23",
+  "grid_section": null,
+  "stages": null,
+  "tests": {
+   "chromium": {
+    "card_open": null,
+    "moves_saved": null,
+    "reopen_online": null,
+    "reopen_offline": null,
+    "save_kept_online": null,
+    "save_kept_offline": null,
+    "win_save_reopen": null
+   },
+   "webkit": {
+    "card_open": null,
+    "moves_saved": null,
+    "reopen_online": null,
+    "reopen_offline": null,
+    "save_kept_online": null,
+    "save_kept_offline": null,
+    "win_save_reopen": null
+   }
+  },
+  "status": "protected",
+  "reason": "محمية: غير مربوطة في المختبر، غير معروضة"
+ },
+ {
+  "id": "NG15",
+  "name": "السائق اليقظ",
+  "key": "NG15",
+  "grid_section": "brain",
+  "stages": null,
+  "tests": {
+   "chromium": {
+    "card_open": true,
+    "moves_saved": null,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": null,
+    "save_kept_offline": null,
+    "win_save_reopen": null,
+    "ng_round_saved_reopen": true
+   },
+   "webkit": {
+    "card_open": true,
+    "moves_saved": null,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": null,
+    "save_kept_offline": null,
+    "win_save_reopen": null,
+    "ng_round_saved_reopen": true
+   }
+  },
+  "status": "works_tested",
+  "reason": "جولة NG محفوظة بعد الإغلاق; فتح من المكتبة + إعادة فتح أونلاين/أوفلاين"
+ },
+ {
+  "id": "NG16",
+  "name": "الرادار",
+  "key": "NG16",
+  "grid_section": "brain",
+  "stages": null,
+  "tests": {
+   "chromium": {
+    "card_open": true,
+    "moves_saved": null,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": null,
+    "save_kept_offline": null,
+    "win_save_reopen": null,
+    "ng_round_saved_reopen": true
+   },
+   "webkit": {
+    "card_open": true,
+    "moves_saved": null,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": null,
+    "save_kept_offline": null,
+    "win_save_reopen": null,
+    "ng_round_saved_reopen": true
+   }
+  },
+  "status": "works_tested",
+  "reason": "جولة NG محفوظة بعد الإغلاق; فتح من المكتبة + إعادة فتح أونلاين/أوفلاين"
+ },
+ {
+  "id": "NG17",
+  "name": "ساحة التحويل",
+  "key": "NG17",
+  "grid_section": "brain",
+  "stages": null,
+  "tests": {
+   "chromium": {
+    "card_open": true,
+    "moves_saved": null,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": null,
+    "save_kept_offline": null,
+    "win_save_reopen": null,
+    "ng_round_saved_reopen": true
+   },
+   "webkit": {
+    "card_open": true,
+    "moves_saved": null,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": null,
+    "save_kept_offline": null,
+    "win_save_reopen": null,
+    "ng_round_saved_reopen": true
+   }
+  },
+  "status": "works_tested",
+  "reason": "جولة NG محفوظة بعد الإغلاق; فتح من المكتبة + إعادة فتح أونلاين/أوفلاين"
+ },
+ {
+  "id": "NG21",
+  "name": "سرب الفراشات",
+  "key": "NG21",
+  "grid_section": null,
+  "stages": null,
+  "tests": {
+   "chromium": {
+    "card_open": null,
+    "moves_saved": null,
+    "reopen_online": null,
+    "reopen_offline": null,
+    "save_kept_online": null,
+    "save_kept_offline": null,
+    "win_save_reopen": null
+   },
+   "webkit": {
+    "card_open": null,
+    "moves_saved": null,
+    "reopen_online": null,
+    "reopen_offline": null,
+    "save_kept_online": null,
+    "save_kept_offline": null,
+    "win_save_reopen": null
+   }
+  },
+  "status": "protected",
+  "reason": "محمية: غير مربوطة في المختبر، غير معروضة"
+ },
+ {
+  "id": "NG06",
+  "name": "لا تنسَ!",
+  "key": "NG06",
+  "grid_section": "brain",
+  "stages": null,
+  "tests": {
+   "chromium": {
+    "card_open": true,
+    "moves_saved": null,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": null,
+    "save_kept_offline": null,
+    "win_save_reopen": null,
+    "ng_round_saved_reopen": true
+   },
+   "webkit": {
+    "card_open": true,
+    "moves_saved": null,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": null,
+    "save_kept_offline": null,
+    "win_save_reopen": null,
+    "ng_round_saved_reopen": true
+   }
+  },
+  "status": "works_tested",
+  "reason": "جولة NG محفوظة بعد الإغلاق; فتح من المكتبة + إعادة فتح أونلاين/أوفلاين"
+ },
+ {
+  "id": "NG13",
+  "name": "أوركسترا الذاكرة",
+  "key": "NG13",
+  "grid_section": "brain",
+  "stages": null,
+  "tests": {
+   "chromium": {
+    "card_open": true,
+    "moves_saved": null,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": null,
+    "save_kept_offline": null,
+    "win_save_reopen": null,
+    "ng_round_saved_reopen": true
+   },
+   "webkit": {
+    "card_open": true,
+    "moves_saved": null,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": null,
+    "save_kept_offline": null,
+    "win_save_reopen": null,
+    "ng_round_saved_reopen": true
+   }
+  },
+  "status": "works_tested",
+  "reason": "جولة NG محفوظة بعد الإغلاق; فتح من المكتبة + إعادة فتح أونلاين/أوفلاين"
+ },
+ {
+  "id": "NG24",
+  "name": "عين التقدير",
+  "key": "NG24",
+  "grid_section": "brain",
+  "stages": null,
+  "tests": {
+   "chromium": {
+    "card_open": true,
+    "moves_saved": null,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": null,
+    "save_kept_offline": null,
+    "win_save_reopen": null,
+    "ng_round_saved_reopen": true
+   },
+   "webkit": {
+    "card_open": true,
+    "moves_saved": null,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": null,
+    "save_kept_offline": null,
+    "win_save_reopen": null,
+    "ng_round_saved_reopen": true
+   }
+  },
+  "status": "works_tested",
+  "reason": "جولة NG محفوظة بعد الإغلاق; فتح من المكتبة + إعادة فتح أونلاين/أوفلاين"
+ },
+ {
+  "id": "NG25",
+  "name": "محطة الأولويات",
+  "key": "NG25",
+  "grid_section": "brain",
+  "stages": null,
+  "tests": {
+   "chromium": {
+    "card_open": true,
+    "moves_saved": null,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": null,
+    "save_kept_offline": null,
+    "win_save_reopen": null,
+    "ng_round_saved_reopen": true
+   },
+   "webkit": {
+    "card_open": true,
+    "moves_saved": null,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": null,
+    "save_kept_offline": null,
+    "win_save_reopen": null,
+    "ng_round_saved_reopen": true
+   }
+  },
+  "status": "works_tested",
+  "reason": "جولة NG محفوظة بعد الإغلاق; فتح من المكتبة + إعادة فتح أونلاين/أوفلاين"
+ },
+ {
+  "id": "dual",
+  "name": "الثنائي N-Back النسخة الكلاسيكية",
+  "key": "dual",
+  "grid_section": "brain",
+  "stages": null,
+  "tests": {
+   "chromium": {
+    "card_open": true,
+    "moves_saved": null,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": null,
+    "save_kept_offline": null,
+    "win_save_reopen": null
+   },
+   "webkit": {
+    "card_open": true,
+    "moves_saved": null,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": null,
+    "save_kept_offline": null,
+    "win_save_reopen": null
+   }
+  },
+  "status": "works_tested",
+  "reason": "فتح من المكتبة + إعادة فتح أونلاين/أوفلاين"
+ },
+ {
+  "id": "juggle",
+  "name": "الأرقام الطائرة",
+  "key": "juggle",
+  "grid_section": "brain",
+  "stages": null,
+  "tests": {
+   "chromium": {
+    "card_open": true,
+    "moves_saved": null,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": null,
+    "save_kept_offline": null,
+    "win_save_reopen": null
+   },
+   "webkit": {
+    "card_open": true,
+    "moves_saved": null,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": null,
+    "save_kept_offline": null,
+    "win_save_reopen": null
+   }
+  },
+  "status": "works_tested",
+  "reason": "فتح من المكتبة + إعادة فتح أونلاين/أوفلاين"
+ },
+ {
+  "id": "crash",
+  "name": "الدخيل",
+  "key": "crash",
+  "grid_section": "brain",
+  "stages": null,
+  "tests": {
+   "chromium": {
+    "card_open": true,
+    "moves_saved": null,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": null,
+    "save_kept_offline": null,
+    "win_save_reopen": null
+   },
+   "webkit": {
+    "card_open": true,
+    "moves_saved": null,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": null,
+    "save_kept_offline": null,
+    "win_save_reopen": null
+   }
+  },
+  "status": "works_tested",
+  "reason": "فتح من المكتبة + إعادة فتح أونلاين/أوفلاين"
+ },
+ {
+  "id": "loci",
+  "name": "قصر الذاكرة النسخة الكلاسيكية",
+  "key": "loci",
+  "grid_section": "brain",
+  "stages": null,
+  "tests": {
+   "chromium": {
+    "card_open": true,
+    "moves_saved": null,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": null,
+    "save_kept_offline": null,
+    "win_save_reopen": null
+   },
+   "webkit": {
+    "card_open": true,
+    "moves_saved": null,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": null,
+    "save_kept_offline": null,
+    "win_save_reopen": null
+   }
+  },
+  "status": "works_tested",
+  "reason": "فتح من المكتبة + إعادة فتح أونلاين/أوفلاين"
+ },
+ {
+  "id": "faces",
+  "name": "الأسماء والوجوه",
+  "key": "faces",
+  "grid_section": "brain",
+  "stages": null,
+  "tests": {
+   "chromium": {
+    "card_open": true,
+    "moves_saved": null,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": null,
+    "save_kept_offline": null,
+    "win_save_reopen": null
+   },
+   "webkit": {
+    "card_open": true,
+    "moves_saved": null,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": null,
+    "save_kept_offline": null,
+    "win_save_reopen": null
+   }
+  },
+  "status": "works_tested",
+  "reason": "فتح من المكتبة + إعادة فتح أونلاين/أوفلاين"
+ },
+ {
+  "id": "cards",
+  "name": "بطاقاتي",
+  "key": "cards",
+  "grid_section": "brain",
+  "stages": null,
+  "tests": {
+   "chromium": {
+    "card_open": true,
+    "moves_saved": null,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": null,
+    "save_kept_offline": null,
+    "win_save_reopen": null
+   },
+   "webkit": {
+    "card_open": true,
+    "moves_saved": null,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": null,
+    "save_kept_offline": null,
+    "win_save_reopen": null
+   }
+  },
+  "status": "works_tested",
+  "reason": "فتح من المكتبة + إعادة فتح أونلاين/أوفلاين"
+ },
+ {
+  "id": "mylist",
+  "name": "قصر ذاكرتك",
+  "key": "mylist",
+  "grid_section": "brain",
+  "stages": null,
+  "tests": {
+   "chromium": {
+    "card_open": true,
+    "moves_saved": null,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": null,
+    "save_kept_offline": null,
+    "win_save_reopen": null
+   },
+   "webkit": {
+    "card_open": true,
+    "moves_saved": null,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": null,
+    "save_kept_offline": null,
+    "win_save_reopen": null
+   }
+  },
+  "status": "works_tested",
+  "reason": "فتح من المكتبة + إعادة فتح أونلاين/أوفلاين"
+ },
+ {
+  "id": "pm",
+  "name": "لا تنسَ! النسخة الكلاسيكية",
+  "key": "pm",
+  "grid_section": "brain",
+  "stages": null,
+  "tests": {
+   "chromium": {
+    "card_open": true,
+    "moves_saved": null,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": null,
+    "save_kept_offline": null,
+    "win_save_reopen": null
+   },
+   "webkit": {
+    "card_open": true,
+    "moves_saved": null,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": null,
+    "save_kept_offline": null,
+    "win_save_reopen": null
+   }
+  },
+  "status": "works_tested",
+  "reason": "فتح من المكتبة + إعادة فتح أونلاين/أوفلاين"
+ },
+ {
+  "id": "piano",
+  "name": "العازف",
+  "key": "piano",
+  "grid_section": "brain",
+  "stages": null,
+  "tests": {
+   "chromium": {
+    "card_open": true,
+    "moves_saved": null,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": null,
+    "save_kept_offline": null,
+    "win_save_reopen": null
+   },
+   "webkit": {
+    "card_open": true,
+    "moves_saved": null,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": null,
+    "save_kept_offline": null,
+    "win_save_reopen": null
+   }
+  },
+  "status": "works_tested",
+  "reason": "فتح من المكتبة + إعادة فتح أونلاين/أوفلاين"
+ },
+ {
+  "id": "scene",
+  "name": "التفاصيل الدقيقة",
+  "key": "scene",
+  "grid_section": "brain",
+  "stages": null,
+  "tests": {
+   "chromium": {
+    "card_open": true,
+    "moves_saved": null,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": null,
+    "save_kept_offline": null,
+    "win_save_reopen": null
+   },
+   "webkit": {
+    "card_open": true,
+    "moves_saved": null,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": null,
+    "save_kept_offline": null,
+    "win_save_reopen": null
+   }
+  },
+  "status": "works_tested",
+  "reason": "فتح من المكتبة + إعادة فتح أونلاين/أوفلاين"
+ },
+ {
+  "id": "symspan",
+  "name": "المرآة والمواقع",
+  "key": "symspan",
+  "grid_section": "brain",
+  "stages": null,
+  "tests": {
+   "chromium": {
+    "card_open": true,
+    "moves_saved": null,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": null,
+    "save_kept_offline": null,
+    "win_save_reopen": null
+   },
+   "webkit": {
+    "card_open": true,
+    "moves_saved": null,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": null,
+    "save_kept_offline": null,
+    "win_save_reopen": null
+   }
+  },
+  "status": "works_tested",
+  "reason": "فتح من المكتبة + إعادة فتح أونلاين/أوفلاين"
+ },
+ {
+  "id": "revspan",
+  "name": "الذاكرة العكسية",
+  "key": "revspan",
+  "grid_section": "brain",
+  "stages": null,
+  "tests": {
+   "chromium": {
+    "card_open": true,
+    "moves_saved": null,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": null,
+    "save_kept_offline": null,
+    "win_save_reopen": null
+   },
+   "webkit": {
+    "card_open": true,
+    "moves_saved": null,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": null,
+    "save_kept_offline": null,
+    "win_save_reopen": null
+   }
+  },
+  "status": "works_tested",
+  "reason": "فتح من المكتبة + إعادة فتح أونلاين/أوفلاين"
+ },
+ {
+  "id": "mmap",
+  "name": "الخريطة المقلوبة النسخة الكلاسيكية",
+  "key": "mmap",
+  "grid_section": "brain",
+  "stages": null,
+  "tests": {
+   "chromium": {
+    "card_open": true,
+    "moves_saved": null,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": null,
+    "save_kept_offline": null,
+    "win_save_reopen": null
+   },
+   "webkit": {
+    "card_open": true,
+    "moves_saved": null,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": null,
+    "save_kept_offline": null,
+    "win_save_reopen": null
+   }
+  },
+  "status": "works_tested",
+  "reason": "فتح من المكتبة + إعادة فتح أونلاين/أوفلاين"
+ },
+ {
+  "id": "compass",
+  "name": "البوصلة",
+  "key": "compass",
+  "grid_section": "brain",
+  "stages": null,
+  "tests": {
+   "chromium": {
+    "card_open": true,
+    "moves_saved": null,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": null,
+    "save_kept_offline": null,
+    "win_save_reopen": null
+   },
+   "webkit": {
+    "card_open": true,
+    "moves_saved": null,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": null,
+    "save_kept_offline": null,
+    "win_save_reopen": null
+   }
+  },
+  "status": "works_tested",
+  "reason": "فتح من المكتبة + إعادة فتح أونلاين/أوفلاين"
+ },
+ {
+  "id": "nav",
+  "name": "الملّاح",
+  "key": "nav",
+  "grid_section": "brain",
+  "stages": null,
+  "tests": {
+   "chromium": {
+    "card_open": true,
+    "moves_saved": null,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": null,
+    "save_kept_offline": null,
+    "win_save_reopen": null
+   },
+   "webkit": {
+    "card_open": true,
+    "moves_saved": null,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": null,
+    "save_kept_offline": null,
+    "win_save_reopen": null
+   }
+  },
+  "status": "works_tested",
+  "reason": "فتح من المكتبة + إعادة فتح أونلاين/أوفلاين"
+ },
+ {
+  "id": "fold",
+  "name": "طيّ الورق النسخة الكلاسيكية",
+  "key": "fold",
+  "grid_section": "brain",
+  "stages": null,
+  "tests": {
+   "chromium": {
+    "card_open": true,
+    "moves_saved": null,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": null,
+    "save_kept_offline": null,
+    "win_save_reopen": null
+   },
+   "webkit": {
+    "card_open": true,
+    "moves_saved": null,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": null,
+    "save_kept_offline": null,
+    "win_save_reopen": null
+   }
+  },
+  "status": "works_tested",
+  "reason": "فتح من المكتبة + إعادة فتح أونلاين/أوفلاين"
+ },
+ {
+  "id": "matrix",
+  "name": "المصفوفات",
+  "key": "matrix",
+  "grid_section": "brain",
+  "stages": null,
+  "tests": {
+   "chromium": {
+    "card_open": true,
+    "moves_saved": null,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": null,
+    "save_kept_offline": null,
+    "win_save_reopen": null
+   },
+   "webkit": {
+    "card_open": true,
+    "moves_saved": null,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": null,
+    "save_kept_offline": null,
+    "win_save_reopen": null
+   }
+  },
+  "status": "works_tested",
+  "reason": "فتح من المكتبة + إعادة فتح أونلاين/أوفلاين"
+ },
+ {
+  "id": "series",
+  "name": "سلاسل الأنماط",
+  "key": "series",
+  "grid_section": "brain",
+  "stages": null,
+  "tests": {
+   "chromium": {
+    "card_open": true,
+    "moves_saved": null,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": null,
+    "save_kept_offline": null,
+    "win_save_reopen": null
+   },
+   "webkit": {
+    "card_open": true,
+    "moves_saved": null,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": null,
+    "save_kept_offline": null,
+    "win_save_reopen": null
+   }
+  },
+  "status": "works_tested",
+  "reason": "فتح من المكتبة + إعادة فتح أونلاين/أوفلاين"
+ },
+ {
+  "id": "xw",
+  "name": "الكلمات المتقاطعة",
+  "key": "xw",
+  "grid_section": "brain",
+  "stages": null,
+  "tests": {
+   "chromium": {
+    "card_open": true,
+    "moves_saved": null,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": null,
+    "save_kept_offline": null,
+    "win_save_reopen": null
+   },
+   "webkit": {
+    "card_open": true,
+    "moves_saved": null,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": null,
+    "save_kept_offline": null,
+    "win_save_reopen": null
+   }
+  },
+  "status": "works_tested",
+  "reason": "فتح من المكتبة + إعادة فتح أونلاين/أوفلاين"
+ },
+ {
+  "id": "deduce",
+  "name": "محقق القواعد",
+  "key": "deduce",
+  "grid_section": "brain",
+  "stages": null,
+  "tests": {
+   "chromium": {
+    "card_open": true,
+    "moves_saved": null,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": null,
+    "save_kept_offline": null,
+    "win_save_reopen": null
+   },
+   "webkit": {
+    "card_open": true,
+    "moves_saved": null,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": null,
+    "save_kept_offline": null,
+    "win_save_reopen": null
+   }
+  },
+  "status": "works_tested",
+  "reason": "فتح من المكتبة + إعادة فتح أونلاين/أوفلاين"
+ },
+ {
+  "id": "hawk",
+  "name": "عين الصقر النسخة الكلاسيكية",
+  "key": "hawk",
+  "grid_section": "brain",
+  "stages": null,
+  "tests": {
+   "chromium": {
+    "card_open": true,
+    "moves_saved": null,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": null,
+    "save_kept_offline": null,
+    "win_save_reopen": null
+   },
+   "webkit": {
+    "card_open": true,
+    "moves_saved": null,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": null,
+    "save_kept_offline": null,
+    "win_save_reopen": null
+   }
+  },
+  "status": "works_tested",
+  "reason": "فتح من المكتبة + إعادة فتح أونلاين/أوفلاين"
+ },
+ {
+  "id": "glance",
+  "name": "لمحة العين",
+  "key": "glance",
+  "grid_section": "brain",
+  "stages": null,
+  "tests": {
+   "chromium": {
+    "card_open": true,
+    "moves_saved": null,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": null,
+    "save_kept_offline": null,
+    "win_save_reopen": null
+   },
+   "webkit": {
+    "card_open": true,
+    "moves_saved": null,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": null,
+    "save_kept_offline": null,
+    "win_save_reopen": null
+   }
+  },
+  "status": "works_tested",
+  "reason": "فتح من المكتبة + إعادة فتح أونلاين/أوفلاين"
+ },
+ {
+  "id": "dd",
+  "name": "القرار المزدوج",
+  "key": "dd",
+  "grid_section": "brain",
+  "stages": null,
+  "tests": {
+   "chromium": {
+    "card_open": true,
+    "moves_saved": null,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": null,
+    "save_kept_offline": null,
+    "win_save_reopen": null
+   },
+   "webkit": {
+    "card_open": true,
+    "moves_saved": null,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": null,
+    "save_kept_offline": null,
+    "win_save_reopen": null
+   }
+  },
+  "status": "works_tested",
+  "reason": "فتح من المكتبة + إعادة فتح أونلاين/أوفلاين"
+ },
+ {
+  "id": "racer",
+  "name": "السائق اليقظ النسخة الكلاسيكية",
+  "key": "racer",
+  "grid_section": "brain",
+  "stages": null,
+  "tests": {
+   "chromium": {
+    "card_open": true,
+    "moves_saved": null,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": null,
+    "save_kept_offline": null,
+    "win_save_reopen": null
+   },
+   "webkit": {
+    "card_open": true,
+    "moves_saved": null,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": null,
+    "save_kept_offline": null,
+    "win_save_reopen": null
+   }
+  },
+  "status": "works_tested",
+  "reason": "فتح من المكتبة + إعادة فتح أونلاين/أوفلاين"
+ },
+ {
+  "id": "steps",
+  "name": "الخطوات الذكية",
+  "key": "steps",
+  "grid_section": "brain",
+  "stages": null,
+  "tests": {
+   "chromium": {
+    "card_open": true,
+    "moves_saved": null,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": null,
+    "save_kept_offline": null,
+    "win_save_reopen": null
+   },
+   "webkit": {
+    "card_open": true,
+    "moves_saved": null,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": null,
+    "save_kept_offline": null,
+    "win_save_reopen": null
+   }
+  },
+  "status": "works_tested",
+  "reason": "فتح من المكتبة + إعادة فتح أونلاين/أوفلاين"
+ },
+ {
+  "id": "radar",
+  "name": "الرادار النسخة الكلاسيكية",
+  "key": "radar",
+  "grid_section": "brain",
+  "stages": null,
+  "tests": {
+   "chromium": {
+    "card_open": true,
+    "moves_saved": null,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": null,
+    "save_kept_offline": null,
+    "win_save_reopen": null
+   },
+   "webkit": {
+    "card_open": true,
+    "moves_saved": null,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": null,
+    "save_kept_offline": null,
+    "win_save_reopen": null
+   }
+  },
+  "status": "works_tested",
+  "reason": "فتح من المكتبة + إعادة فتح أونلاين/أوفلاين"
+ },
+ {
+  "id": "mot",
+  "name": "تتبع الكرات",
+  "key": "mot",
+  "grid_section": "brain",
+  "stages": null,
+  "tests": {
+   "chromium": {
+    "card_open": true,
+    "moves_saved": null,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": null,
+    "save_kept_offline": null,
+    "win_save_reopen": null
+   },
+   "webkit": {
+    "card_open": true,
+    "moves_saved": null,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": null,
+    "save_kept_offline": null,
+    "win_save_reopen": null
+   }
+  },
+  "status": "works_tested",
+  "reason": "فتح من المكتبة + إعادة فتح أونلاين/أوفلاين"
+ },
+ {
+  "id": "brake",
+  "name": "مكبح الاستجابة",
+  "key": "brake",
+  "grid_section": "brain",
+  "stages": null,
+  "tests": {
+   "chromium": {
+    "card_open": true,
+    "moves_saved": null,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": null,
+    "save_kept_offline": null,
+    "win_save_reopen": null
+   },
+   "webkit": {
+    "card_open": true,
+    "moves_saved": null,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": null,
+    "save_kept_offline": null,
+    "win_save_reopen": null
+   }
+  },
+  "status": "works_tested",
+  "reason": "فتح من المكتبة + إعادة فتح أونلاين/أوفلاين"
+ },
+ {
+  "id": "conf",
+  "name": "متأكد؟",
+  "key": "conf",
+  "grid_section": "brain",
+  "stages": null,
+  "tests": {
+   "chromium": {
+    "card_open": true,
+    "moves_saved": null,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": null,
+    "save_kept_offline": null,
+    "win_save_reopen": null
+   },
+   "webkit": {
+    "card_open": true,
+    "moves_saved": null,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": null,
+    "save_kept_offline": null,
+    "win_save_reopen": null
+   }
+  },
+  "status": "works_tested",
+  "reason": "فتح من المكتبة + إعادة فتح أونلاين/أوفلاين"
+ },
+ {
+  "id": "sw",
+  "name": "القاعدة المتغيرة",
+  "key": "sw",
+  "grid_section": "brain",
+  "stages": null,
+  "tests": {
+   "chromium": {
+    "card_open": true,
+    "moves_saved": null,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": null,
+    "save_kept_offline": null,
+    "win_save_reopen": null
+   },
+   "webkit": {
+    "card_open": true,
+    "moves_saved": null,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": null,
+    "save_kept_offline": null,
+    "win_save_reopen": null
+   }
+  },
+  "status": "works_tested",
+  "reason": "فتح من المكتبة + إعادة فتح أونلاين/أوفلاين"
+ },
+ {
+  "id": "dx_cargo",
+  "name": "حمولة القبطان",
+  "key": "dx_cargo",
+  "grid_section": "brain",
+  "stages": null,
+  "tests": {
+   "chromium": {
+    "card_open": true,
+    "moves_saved": null,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": null,
+    "save_kept_offline": null,
+    "win_save_reopen": null
+   },
+   "webkit": {
+    "card_open": true,
+    "moves_saved": null,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": null,
+    "save_kept_offline": null,
+    "win_save_reopen": null
+   }
+  },
+  "status": "works_tested",
+  "reason": "فتح من المكتبة + إعادة فتح أونلاين/أوفلاين"
+ },
+ {
+  "id": "dx_pack",
+  "name": "ألواح الجسر",
+  "key": "dx_pack",
+  "grid_section": "brain",
+  "stages": null,
+  "tests": {
+   "chromium": {
+    "card_open": true,
+    "moves_saved": null,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": null,
+    "save_kept_offline": null,
+    "win_save_reopen": null
+   },
+   "webkit": {
+    "card_open": true,
+    "moves_saved": null,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": null,
+    "save_kept_offline": null,
+    "win_save_reopen": null
+   }
+  },
+  "status": "works_tested",
+  "reason": "فتح من المكتبة + إعادة فتح أونلاين/أوفلاين"
+ },
+ {
+  "id": "dx_sort",
+  "name": "مصنع القواعد",
+  "key": "dx_sort",
+  "grid_section": "brain",
+  "stages": null,
+  "tests": {
+   "chromium": {
+    "card_open": true,
+    "moves_saved": null,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": null,
+    "save_kept_offline": null,
+    "win_save_reopen": null
+   },
+   "webkit": {
+    "card_open": true,
+    "moves_saved": null,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": null,
+    "save_kept_offline": null,
+    "win_save_reopen": null
+   }
+  },
+  "status": "works_tested",
+  "reason": "فتح من المكتبة + إعادة فتح أونلاين/أوفلاين"
+ },
+ {
+  "id": "dx_route",
+  "name": "طريق الإنقاذ",
+  "key": "dx_route",
+  "grid_section": "brain",
+  "stages": null,
+  "tests": {
+   "chromium": {
+    "card_open": true,
+    "moves_saved": null,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": null,
+    "save_kept_offline": null,
+    "win_save_reopen": null
+   },
+   "webkit": {
+    "card_open": true,
+    "moves_saved": null,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": null,
+    "save_kept_offline": null,
+    "win_save_reopen": null
+   }
+  },
+  "status": "works_tested",
+  "reason": "فتح من المكتبة + إعادة فتح أونلاين/أوفلاين"
+ },
+ {
+  "id": "dx_memory",
+  "name": "شفرة المنارة",
+  "key": "dx_memory",
+  "grid_section": "brain",
+  "stages": null,
+  "tests": {
+   "chromium": {
+    "card_open": true,
+    "moves_saved": null,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": null,
+    "save_kept_offline": null,
+    "win_save_reopen": null
+   },
+   "webkit": {
+    "card_open": true,
+    "moves_saved": null,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": null,
+    "save_kept_offline": null,
+    "win_save_reopen": null
+   }
+  },
+  "status": "works_tested",
+  "reason": "فتح من المكتبة + إعادة فتح أونلاين/أوفلاين"
+ },
+ {
+  "id": "dx_balance",
+  "name": "ميزان الميناء",
+  "key": "dx_balance",
+  "grid_section": "brain",
+  "stages": null,
+  "tests": {
+   "chromium": {
+    "card_open": true,
+    "moves_saved": null,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": null,
+    "save_kept_offline": null,
+    "win_save_reopen": null
+   },
+   "webkit": {
+    "card_open": true,
+    "moves_saved": null,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": null,
+    "save_kept_offline": null,
+    "win_save_reopen": null
+   }
+  },
+  "status": "works_tested",
+  "reason": "فتح من المكتبة + إعادة فتح أونلاين/أوفلاين"
+ },
+ {
+  "id": "dx_turn",
+  "name": "بوصلة المستكشف",
+  "key": "dx_turn",
+  "grid_section": "brain",
+  "stages": null,
+  "tests": {
+   "chromium": {
+    "card_open": true,
+    "moves_saved": null,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": null,
+    "save_kept_offline": null,
+    "win_save_reopen": null
+   },
+   "webkit": {
+    "card_open": true,
+    "moves_saved": null,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": null,
+    "save_kept_offline": null,
+    "win_save_reopen": null
+   }
+  },
+  "status": "works_tested",
+  "reason": "فتح من المكتبة + إعادة فتح أونلاين/أوفلاين"
+ },
+ {
+  "id": "dx_order",
+  "name": "خطة الإقلاع",
+  "key": "dx_order",
+  "grid_section": "brain",
+  "stages": null,
+  "tests": {
+   "chromium": {
+    "card_open": true,
+    "moves_saved": null,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": null,
+    "save_kept_offline": null,
+    "win_save_reopen": null
+   },
+   "webkit": {
+    "card_open": true,
+    "moves_saved": null,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": null,
+    "save_kept_offline": null,
+    "win_save_reopen": null
+   }
+  },
+  "status": "works_tested",
+  "reason": "فتح من المكتبة + إعادة فتح أونلاين/أوفلاين"
+ },
+ {
+  "id": "dx_signal",
+  "name": "نافذة الإشارة النسخة الكلاسيكية",
+  "key": "dx_signal",
+  "grid_section": "brain",
+  "stages": null,
+  "tests": {
+   "chromium": {
+    "card_open": true,
+    "moves_saved": null,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": null,
+    "save_kept_offline": null,
+    "win_save_reopen": null
+   },
+   "webkit": {
+    "card_open": true,
+    "moves_saved": null,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": null,
+    "save_kept_offline": null,
+    "win_save_reopen": null
+   }
+  },
+  "status": "works_tested",
+  "reason": "فتح من المكتبة + إعادة فتح أونلاين/أوفلاين"
+ },
+ {
+  "id": "dx_search",
+  "name": "الرسالة المشوشة",
+  "key": "dx_search",
+  "grid_section": "brain",
+  "stages": null,
+  "tests": {
+   "chromium": {
+    "card_open": true,
+    "moves_saved": null,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": null,
+    "save_kept_offline": null,
+    "win_save_reopen": null
+   },
+   "webkit": {
+    "card_open": true,
+    "moves_saved": null,
+    "reopen_online": true,
+    "reopen_offline": true,
+    "save_kept_online": null,
+    "save_kept_offline": null,
+    "win_save_reopen": null
+   }
+  },
+  "status": "works_tested",
+  "reason": "فتح من المكتبة + إعادة فتح أونلاين/أوفلاين"
+ }
+]

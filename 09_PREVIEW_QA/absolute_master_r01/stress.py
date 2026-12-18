@@ -56,6 +56,14 @@ with sync_playwright() as p,tempfile.TemporaryDirectory() as prof:
         solve(pg,pg.locator('.puzzle-runtime').locator);pg.wait_for_timeout(1200);ok=won(pg)
       except Exception as ex:note=str(ex)[:160]
       rec(pg,cdp,{'step':pid,'it':it,'win':ok,'sec':round(time.time()-t0,1),'newErrors':errs[e0:],'http4xx':http[-3:] if http else [],'note':note})
+    t0=time.time();e0=len(errs)
+    try:
+      pg.goto(entry+'#library');pg.wait_for_timeout(1200)
+      for g in ['multi','single','brain']:
+        pg.locator(f'.ml-lib-tab[data-group={g}]').tap();pg.wait_for_timeout(700);pg.mouse.wheel(0,3000);pg.wait_for_timeout(300)
+      okl=pg.locator('.ml-lib-card').count()>0;notel=''
+    except Exception as ex:okl=False;notel=str(ex)[:160]
+    rec(pg,cdp,{'step':'library_grid','it':it,'loaded':okl,'sec':round(time.time()-t0,1),'newErrors':errs[e0:],'note':notel})
     for page in [] if ONLY_PUZ else ['09_PREVIEW_QA/absolute_master_r01/p05_lever/index.html','09_PREVIEW_QA/absolute_master_r01/p57_a01_stages/index.html','NEUROGENESIS/index.html']:
       if time.time()>=t_end:break
       t0=time.time();e0=len(errs)
