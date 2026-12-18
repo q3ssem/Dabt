@@ -7912,6 +7912,11 @@
       "path": "04_PUZZLES/dragonwar1/079/assets/w02-royal/sun.webp",
       "sha256": "96ce7bfaa2b1a30121ed2c7fe0d705289ad99c98993e3fd6bc0c8df50b6d8516",
       "bytes": 144992
+     },
+     {
+      "path": "04_PUZZLES/dragonwar1/079/assets/w02-royal/dig_r03.png",
+      "sha256": "13ccf91b72ea729f02847897b0f3a622e98698ad7aae02d4fc1ca9975421e888",
+      "bytes": 15600
      }
     ],
     "audio": [
