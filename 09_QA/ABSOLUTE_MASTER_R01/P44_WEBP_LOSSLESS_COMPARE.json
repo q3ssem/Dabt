@@ -1,0 +1,110 @@
+[
+ {
+  "file": "assets/stage_01_background.png",
+  "mode": "RGBA",
+  "size": [
+   860,
+   1864
+  ],
+  "png": 1983402,
+  "webp": 1373458,
+  "pixels_identical": true,
+  "max_abs_diff": 0
+ },
+ {
+  "file": "assets/world_01_background.png",
+  "mode": "RGBA",
+  "size": [
+   860,
+   1864
+  ],
+  "png": 1963601,
+  "webp": 1288940,
+  "pixels_identical": true,
+  "max_abs_diff": 0
+ },
+ {
+  "file": "assets/board_frame.png",
+  "mode": "RGBA",
+  "size": [
+   760,
+   680
+  ],
+  "png": 757783,
+  "webp": 500512,
+  "pixels_identical": true,
+  "max_abs_diff": 0
+ },
+ {
+  "file": "assets/world_01_painting.png",
+  "mode": "RGBA",
+  "size": [
+   506,
+   506
+  ],
+  "png": 630431,
+  "webp": 429288,
+  "pixels_identical": true,
+  "max_abs_diff": 0
+ },
+ {
+  "file": "assets/stage_01_painting.png",
+  "mode": "RGBA",
+  "size": [
+   506,
+   506
+  ],
+  "png": 588951,
+  "webp": 409594,
+  "pixels_identical": true,
+  "max_abs_diff": 0
+ },
+ {
+  "file": "assets/mythic/creature_01.png",
+  "mode": "RGBA",
+  "size": [
+   309,
+   303
+  ],
+  "png": 204581,
+  "webp": 160654,
+  "pixels_identical": true,
+  "max_abs_diff": 0
+ },
+ {
+  "file": "assets/mythic/flora_01.png",
+  "mode": "RGBA",
+  "size": [
+   140,
+   195
+  ],
+  "png": 74089,
+  "webp": 55726,
+  "pixels_identical": true,
+  "max_abs_diff": 0
+ },
+ {
+  "file": "rock.png",
+  "mode": "RGBA",
+  "size": [
+   96,
+   70
+  ],
+  "png": 18760,
+  "webp": 14054,
+  "pixels_identical": true,
+  "max_abs_diff": 0
+ },
+ {
+  "file": "whirl.png",
+  "mode": "RGBA",
+  "size": [
+   88,
+   84
+  ],
+  "png": 21294,
+  "webp": 16132,
+  "pixels_identical": true,
+  "max_abs_diff": 0
+ }
+]

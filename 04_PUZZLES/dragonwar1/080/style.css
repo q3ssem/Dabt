@@ -119,3 +119,16 @@ html,body{background:#f5f1e7;color:#382c25}h1{color:#174d49;font-size:24px}butto
  #app .message{min-height:36px;font-size:15px}
  #app .small{font-size:15px}
 }
+
+/* ABSOLUTE MASTER R01 · P44 بوابات المرجان — P44_ORGANIC_MYTHIC_R05 L01 art port (package a0537efb…, overlay organic.css 3c136757…→replacement).
+   Engine 080 and L01 are byte/field-identical to the package's ORIGINAL_L01_DEFINITION; production engine, gates, input and save unchanged.
+   The package's 15-stage campaign bank is NOT activated. Gate identity tiles, arrows, stations, start, goal and jellyfish stay production.
+   Opaque stage layers fully cover the package's world_01 fallbacks and board_frame (hidden by the inline painting in app.mjs), so those are not shipped.
+   Images: package PNGs converted to lossless WebP (exact RGBA, no ICC in source) — see WEBP_LOSSLESS_COMPARE.json. */
+#app{background:url(assets/w02-mythic-r05/stage_01_background.webp) center top/100% 100% no-repeat}
+#app .oceangrid{background:url(assets/w02-mythic-r05/stage_01_painting.webp) center/100% 100% no-repeat;border-radius:16px;box-shadow:0 0 0 2px #d5b77a,0 4px 12px #1d4b5233}
+#app .oceangrid::before{content:"";position:absolute;left:12%;top:19%;width:28%;aspect-ratio:309/303;transform:translate(-50%,-50%);background:url(assets/w02-mythic-r05/creature_01.webp) center/contain no-repeat;opacity:.72;pointer-events:none;z-index:0}
+#app .oceangrid::after{content:"";position:absolute;left:89%;top:86%;width:28%;aspect-ratio:140/195;max-height:44%;transform:translate(-50%,-50%);background:url(assets/w02-mythic-r05/flora_01.webp) center/contain no-repeat;opacity:.66;pointer-events:none;z-index:0}
+#app .oceangrid :is(.reef-arch,.reef-pearl,.reef-plate){background-image:none}
+#app .oceangrid :is(.whirlpool,.rock)::after{background-image:url(assets/w02-mythic-r05/whirl.webp)}
+#app .oceangrid .rock::after{background-image:url(assets/w02-mythic-r05/rock.webp)}

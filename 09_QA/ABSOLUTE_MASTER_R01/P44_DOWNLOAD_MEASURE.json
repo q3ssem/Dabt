@@ -1,0 +1,11 @@
+{
+ "method": "Chromium CDP Network.loadingFinished encodedDataLength, cache disabled, service workers blocked, 430x932 DPR3, route #puzzle/pz_zcur after shell load",
+ "baseline_f26dafd_puzzle_bytes": 1769291,
+ "package_L01_png_first_load_bytes": 6484428,
+ "review_port_webp_puzzle_bytes": 3377732,
+ "not_shipped": [
+  "board_frame (hidden by inline painting in package app.mjs)",
+  "world_01_painting / world_01_background (fully covered by opaque stage layers)"
+ ],
+ "note": "production experience L01_BACKGROUND.webp (705167 B) still loads under the new #app background"
+}
