@@ -1,0 +1,13 @@
+{
+ "puzzle": "pz_rush",
+ "errors": [],
+ "browser": "chromium",
+ "seeded_keys": [
+  "mindlab6:pz_rush"
+ ],
+ "resume_button_seen": true,
+ "mounted": true,
+ "assets_failed": [],
+ "seed_state_after_open": "{\"schemaVersion\":1,\"id\":\"pz_rush\",\"version\":\"dragonwar1-v15-calibration-1\",\"state\":{\"schemaVersion\":3,\"puzzleId\":\"pz_rush\",\"currentStageId\":\"RUSH-01\",\"completedStages\":[],\"completionProofs\":{},\"rewardsClaimed\":[],\"stageStates\":{\"RUSH-01\":{\"journal\":[[0,1]],\"moves\":1,\"hintsUsed\":0,\"won\":false,\"updatedAt\":1797622286403}},\"migratedFromLegacy\":false,\"legacyBackup\":null,\"layoutBank\":\"rush-master-v1\",\"legacyStageIds\":[]},\"pendingCompletion\":false}",
+ "seed_intact": true
+}

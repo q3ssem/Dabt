@@ -1,0 +1,13 @@
+{
+ "puzzle": "pz_lock",
+ "errors": [],
+ "browser": "chromium",
+ "seeded_keys": [
+  "mindlab6:pz_lock"
+ ],
+ "resume_button_seen": true,
+ "mounted": true,
+ "assets_failed": [],
+ "seed_state_after_open": "{\"schemaVersion\":1,\"id\":\"pz_lock\",\"version\":\"dragonwar1-v15-calibration-1\",\"state\":{\"schema\":3,\"bank\":\"lock-master-v1\",\"classicIds\":[],\"selected\":\"pz_lock-01\",\"records\":{\"pz_lock-01\":{\"actions\":[{\"type\":\"digit\",\"value\":1}],\"redo\":[],\"hints\":0,\"completion\":null}}},\"pendingCompletion\":false}",
+ "seed_intact": true
+}
