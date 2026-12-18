@@ -1007,8 +1007,8 @@
       "code": [
         {
           "path": "04_PUZZLES/dragonwar1/005/view/abyssal-world-style.mjs",
-          "sha256": "80361ff10032ebe198ce76fbc3e4ed47948b9eaa963b9d198ae211737f092aeb",
-          "bytes": 19854
+          "sha256": "8d50781641c237d8d4455833781b813275462431f51dfaa36c3d305ab9729fd0",
+          "bytes": 20927
         },
         {
           "path": "04_PUZZLES/dragonwar1/005/stages.mjs",
@@ -1032,8 +1032,8 @@
         },
         {
           "path": "04_PUZZLES/dragonwar1/005/view/abyssal-view.mjs",
-          "sha256": "511c1811e01a21871cea70320c892de881166fa6600a5841474d5c4f7102585a",
-          "bytes": 12200
+          "sha256": "e713348f9e15d096c0990c2dee626bbfb3722f0577a481fe49d038fe7c52e98b",
+          "bytes": 12648
         },
         {
           "path": "04_PUZZLES/dragonwar1/005/driver.mjs",
@@ -1306,6 +1306,46 @@
           "path": "04_PUZZLES/dragonwar1/005/assets/g5/w03-copper-pulse-tank.webp",
           "sha256": "2659964fc53c7da25c9c7b90f107dad3e718842bd9da3af17cf0516f4575b453",
           "bytes": 36184
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/005/assets/w03-copper-pulse/gauge_paper.webp",
+          "sha256": "40342b98401ce0238d66377f9ec627b4cdac17c17830a27c8007bd5c6a83d36a",
+          "bytes": 758
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/005/assets/w03-copper-pulse/gauge_rim.webp",
+          "sha256": "c57632f2bd00b30f6dd02bd47ddd41beb72a333f521ceddd330c3ec1dac45777",
+          "bytes": 43902
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/005/assets/w03-copper-pulse/ornament_quadrant.webp",
+          "sha256": "01e9215002fb2c60b78e9fdd8689a1478108f864fef0b025c2059ca4612c228e",
+          "bytes": 34218
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/005/assets/w03-copper-pulse/pointer.webp",
+          "sha256": "87826986f58edd705b5350cec90dc66ac287d30dea2bee00bde33181487e03c8",
+          "bytes": 37252
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/005/assets/w03-copper-pulse/tank_glass_shell.webp",
+          "sha256": "2659964fc53c7da25c9c7b90f107dad3e718842bd9da3af17cf0516f4575b453",
+          "bytes": 36184
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/005/assets/w03-copper-pulse/valve_rim.webp",
+          "sha256": "e8734831db064c8ad83b8f990342bd7f6ac6b40acc1d4666b89f1a9dc4bb9a49",
+          "bytes": 40808
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/005/assets/w03-copper-pulse/valve_rotor.webp",
+          "sha256": "0614bb8aa95630bf90c7d721e0baef6e0f1761a68603eb05c5b07372edf0862e",
+          "bytes": 39286
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/005/assets/w03-copper-pulse/water_texture.webp",
+          "sha256": "863de4991389f0f02be779384d778cc9234aae0e827e5361fa9b7e479003c728",
+          "bytes": 3954
         }
       ]
     },

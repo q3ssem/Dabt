@@ -116,7 +116,7 @@ export function createAbyssalView({
 
       const shell = document.createElement('img');
       shell.className = 'ab-tank-shell';
-      shell.src = `${assetBase}/../g5/w03-copper-pulse-tank.webp`;
+      shell.src = `${assetBase}/../w03-copper-pulse/tank_glass_shell.webp`;
       shell.alt = '';
       shell.draggable = false;
 
@@ -149,14 +149,14 @@ export function createAbyssalView({
       body.className = 'ab-valve-body';
       body.src =
         cfg.orient === 'h'
-          ? `${assetBase}/valves/valve_body_horizontal.webp`
-          : `${assetBase}/valves/valve_body_vertical.webp`;
+          ? `${assetBase}/../w03-copper-pulse/valve_rim.webp`
+          : `${assetBase}/../w03-copper-pulse/valve_rim.webp`;
       body.alt = '';
       body.draggable = false;
 
       const wheel = document.createElement('img');
       wheel.className = 'ab-valve-wheel';
-      wheel.src = `${assetBase}/../g5/valve_disc_wheel_pierced.webp`;
+      wheel.src = `${assetBase}/../w03-copper-pulse/valve_rotor.webp`;
       wheel.alt = '';
       wheel.draggable = false;
 
@@ -212,6 +212,10 @@ export function createAbyssalView({
     consoleEl.append(reading,pressure,minus);
     frag.append(consoleEl);
     machineEl.appendChild(frag);
+    // W03 P58 COPPER PULSE (owner «اعتمد»): decorative closed-loop ornament. Not a water path; no events.
+    const ornament=document.createElement('div');ornament.className='cp-ornament';ornament.setAttribute('aria-hidden','true');
+    for(let q=0;q<4;q++){const im=document.createElement('img');im.src=`${assetBase}/../w03-copper-pulse/ornament_quadrant.webp`;im.alt='';ornament.append(im)}
+    machineEl.prepend(ornament);
     select(0);
   }
 
