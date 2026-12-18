@@ -11595,8 +11595,8 @@
         },
         {
           "path": "04_PUZZLES/dragonwar1/060/view.mjs",
-          "sha256": "ed09bcb8af26a8ee11b5e74d082b45dd52db7673f4a106162f974a46787977d3",
-          "bytes": 4949
+          "sha256": "d871da102bdd32c2cf5789e706443beb79e202b1b31112156545144b2498dd29",
+          "bytes": 5048
         },
         {
           "path": "04_PUZZLES/dragonwar1/060/engine.js",
@@ -11692,13 +11692,33 @@
         },
         {
           "path": "04_PUZZLES/dragonwar1/060/style.css",
-          "sha256": "8281adf63f00838a264726da9be3f83c9e7dfaafdc4a2a81daaf916c60ae7c4d",
-          "bytes": 4100
+          "sha256": "205fca4ec28279877227668b394a6cd98f362293f77c89f447965a065ab63827",
+          "bytes": 5673
         },
         {
           "path": "04_PUZZLES/dragonwar1/060/template.html",
           "sha256": "2d7b8f3e68355441324c1e13fda0055f9879938511e6cf8044f89b52baac8385",
           "bytes": 414
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/060/assets/w01-r03/camp-ground.webp",
+          "sha256": "1685a6794d13ddd8ec6e88bb14082ba3bf75e25a51dde1edc974cb92d7d29a00",
+          "bytes": 24084
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/060/assets/w01-r03/grass-tile.webp",
+          "sha256": "9349476dc191733aea1d712ea092442e3a490ba2f8a1d002b9d2fa8080cb0a0b",
+          "bytes": 4440
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/060/assets/w01-r03/tent.webp",
+          "sha256": "23f2c23f81cd4f14e1c909690256833e3b2fe53e0b328b1a3e86df413659af78",
+          "bytes": 6408
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/060/assets/w01-r03/tree.webp",
+          "sha256": "f69d430a44e3276389da26278514f7b08d523350396dccb2d0cd86f2eb49a943",
+          "bytes": 9994
         }
       ]
     },

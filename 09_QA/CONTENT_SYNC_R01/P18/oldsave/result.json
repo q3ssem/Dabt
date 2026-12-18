@@ -1,0 +1,12 @@
+{
+ "puzzle": "pz_tent",
+ "errors": [],
+ "browser": "chromium",
+ "seeded_keys": [
+  "mindlab6:pz_tent"
+ ],
+ "mounted": true,
+ "assets_failed": [],
+ "seed_state_after_open": "{\"schemaVersion\":1,\"id\":\"pz_tent\",\"version\":\"dragonwar1-v15-calibration-1\",\"state\":{\"schema\":1,\"state\":{\"schema\":1,\"actions\":[{\"type\":\"toggle\",\"cell\":0}]},\"hints\":0},\"pendingCompletion\":false}",
+ "seed_intact": true
+}

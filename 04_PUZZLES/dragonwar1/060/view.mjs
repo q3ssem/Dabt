@@ -40,9 +40,10 @@ function mount(L,act,signal){
       if(tree){
         // Tree squares are perceivable and reachable, but have no action.
         b.setAttribute('aria-disabled','true');
-        b.innerHTML=`<img src="${assetBase}assets/tree.webp" alt="">`;
+        b.classList.add('tree');
+        b.innerHTML=`<img src="${assetBase}assets/w01-r03/tree.webp" alt="">`;
       }else{
-        b.innerHTML=`<img src="${assetBase}assets/tent.webp" alt="" style="display:none">`;
+        b.innerHTML=`<img src="${assetBase}assets/w01-r03/tent.webp" alt="" style="display:none">`;
         b.addEventListener('click',()=>act({type:'toggle',cell:i}),{signal});
       }
       cells.push(b);
@@ -80,6 +81,7 @@ function mount(L,act,signal){
       if(b.getAttribute('aria-pressed')!==pressed)b.setAttribute('aria-pressed',pressed);
       const im=b.querySelector('img'),display=selected.has(i)?'':'none';
       if(im.style.display!==display)im.style.display=display;
+      b.classList.toggle('tent',selected.has(i));
     });
     rows.forEach((e,i)=>e.update(s.counts[0][i]));
     cols.forEach((e,i)=>e.update(s.counts[1][i]));

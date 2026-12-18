@@ -3583,6 +3583,26 @@
       "path": "04_PUZZLES/dragonwar1/060/assets/ward_display.webp",
       "sha256": "cc7571cf2d56b3da6fad5cb9634a2eeb612d454811478e832c59742cb6fca7c6",
       "bytes": 24816
+     },
+     {
+      "path": "04_PUZZLES/dragonwar1/060/assets/w01-r03/camp-ground.webp",
+      "sha256": "1685a6794d13ddd8ec6e88bb14082ba3bf75e25a51dde1edc974cb92d7d29a00",
+      "bytes": 24084
+     },
+     {
+      "path": "04_PUZZLES/dragonwar1/060/assets/w01-r03/grass-tile.webp",
+      "sha256": "9349476dc191733aea1d712ea092442e3a490ba2f8a1d002b9d2fa8080cb0a0b",
+      "bytes": 4440
+     },
+     {
+      "path": "04_PUZZLES/dragonwar1/060/assets/w01-r03/tent.webp",
+      "sha256": "23f2c23f81cd4f14e1c909690256833e3b2fe53e0b328b1a3e86df413659af78",
+      "bytes": 6408
+     },
+     {
+      "path": "04_PUZZLES/dragonwar1/060/assets/w01-r03/tree.webp",
+      "sha256": "f69d430a44e3276389da26278514f7b08d523350396dccb2d0cd86f2eb49a943",
+      "bytes": 9994
      }
     ],
     "audio": [

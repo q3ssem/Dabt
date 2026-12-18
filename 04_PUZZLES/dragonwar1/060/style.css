@@ -16,3 +16,17 @@
  grid-template-columns:var(--axis) repeat(8,1fr)!important;
  grid-template-rows:var(--axis) repeat(8,1fr)!important;
 }
+
+/* W01 P18 R03 forest identity (owner: «المربعات بهوية اللعبه» / «تمام كمل»). Art only; engine, level and save unchanged. */
+#app #board.tent-grid{background:#374a23 url(assets/w01-r03/camp-ground.webp) center/100% 100%;border:1px solid #b39547;border-radius:10px;box-shadow:0 0 0 1px #d9b76a,0 4px 12px #182c2480}
+#app #board.tent-grid .cell{background:#a8ad65 url(assets/w01-r03/grass-tile.webp) center/cover;border:1px solid #e5d39fbd;border-radius:4px;box-shadow:inset 0 0 0 1px #526b3444}
+#app #board.tent-grid .cell:nth-child(3n){background-position:35% 65%;background-size:115%}
+#app #board.tent-grid .cell:nth-child(3n+1){background-position:70% 35%;background-size:122%}
+#app #board.tent-grid .cell.tree,#app #board.tent-grid .cell.tent{background-color:#b3ae63;background-image:linear-gradient(#fff6c720,#fff6c720),url(assets/w01-r03/grass-tile.webp);background-blend-mode:screen,normal}
+#app #board.tent-grid .cell.tent{box-shadow:inset 0 0 0 1px #fff0b6,inset 0 -5px 8px #a0782444}
+#app #board.tent-grid .cell img{width:91%;height:91%}
+#app #board.tent-grid .cell.tent img{animation:settle .16s cubic-bezier(.2,.8,.3,1.15);transform-origin:50% 88%}
+#app #board.tent-grid .clue{background:#e9e4c9e6;color:#61543b}
+#app #board.tent-grid .clue.complete{background:#c4d6ad;color:#255333}
+@keyframes settle{0%{transform:translateY(-5px) scale(.78);opacity:.5}70%{transform:translateY(1px) scale(1.06)}100%{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){#app #board.tent-grid .cell.tent img{animation:none!important}}
