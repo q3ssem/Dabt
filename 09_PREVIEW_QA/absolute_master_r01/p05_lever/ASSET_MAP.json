@@ -1,0 +1,48 @@
+{
+  "runtime": "P05",
+  "css_variables": {
+    "--scene": "art/scene.png",
+    "--tile": "art/tile.png",
+    "--wall": "art/wall.png",
+    "--arm": "art/arm.png",
+    "--tower": "art/tower.png",
+    "--grab": "art/grab.png",
+    "--hook": "art/hook.png",
+    "--goal": "art/goal.png",
+    "--gear": "art/gear.png",
+    "--cargo": "art/cargo.png"
+  },
+  "bindings": {
+    "scene": [
+      "body"
+    ],
+    "tile": [
+      ".board button"
+    ],
+    "wall": [
+      "i.wall"
+    ],
+    "arm": [
+      ".rig"
+    ],
+    "tower": [
+      ".rig:after,.rig:before"
+    ],
+    "grab": [
+      "button.held i.crane,button.pickup i.crane"
+    ],
+    "hook": [
+      "i.crane"
+    ],
+    "goal": [
+      "i.goal"
+    ],
+    "gear": [
+      ".rig i",
+      ".wheel"
+    ],
+    "cargo": [
+      "i.cargo,i.held"
+    ]
+  }
+}
