@@ -375,51 +375,6 @@
       "bytes": 7644
      },
      {
-      "path": "04_PUZZLES/dragonwar1/053/assets/env/mood_forest.webp",
-      "sha256": "cc94f3e2eef433c3b4dc23f063274ac050d201c8ab288866e5423a528859ee10",
-      "bytes": 16346
-     },
-     {
-      "path": "04_PUZZLES/dragonwar1/053/assets/env/mood_golden_sunset.webp",
-      "sha256": "997a7d835e7052aa8ea2015a40bd99bde100da7f6230af9639986401110f92f2",
-      "bytes": 2104
-     },
-     {
-      "path": "04_PUZZLES/dragonwar1/053/assets/env/mood_moonlight.webp",
-      "sha256": "59d59ab019a97e746b6fa39112bd4af02f3607d0c181a058dccceeae3f18f681",
-      "bytes": 12504
-     },
-     {
-      "path": "04_PUZZLES/dragonwar1/053/assets/env/mood_morning.webp",
-      "sha256": "e36dd8fd407600fbdc4a179b217dd58341e2ea166e0fdae00716aead56023609",
-      "bytes": 13336
-     },
-     {
-      "path": "04_PUZZLES/dragonwar1/053/assets/env/mood_soft_mist.webp",
-      "sha256": "e20b3e258c478340ea0f4d5808f3a27e454977a67c1ee79d8fa37845fea731c5",
-      "bytes": 18990
-     },
-     {
-      "path": "04_PUZZLES/dragonwar1/053/assets/env/river_birds.webp",
-      "sha256": "6a24bf60d90c00cd335fc07b153a006b3c3c90acc0e79ab2c6098f93a8980282",
-      "bytes": 8716
-     },
-     {
-      "path": "04_PUZZLES/dragonwar1/053/assets/env/river_clouds.webp",
-      "sha256": "fef015afe2a1918dc18d6c42a5116d10f65d4ea766240d7be26a11e197cb25b8",
-      "bytes": 9484
-     },
-     {
-      "path": "04_PUZZLES/dragonwar1/053/assets/env/river_cottage.webp",
-      "sha256": "247e6de78d344e53cf4dc40717fac4c0fabce0df4f72fed09f95f20749df64e3",
-      "bytes": 11616
-     },
-     {
-      "path": "04_PUZZLES/dragonwar1/053/assets/env/river_world_main.webp",
-      "sha256": "9ffcc0dd64484bab4de790cf42670f6ceea45d0fbe0effb3749366917ecfda16",
-      "bytes": 473418
-     },
-     {
       "path": "04_PUZZLES/dragonwar1/053/assets/experience/art/L01_riverbank.webp",
       "sha256": "168dd13eea9b0432812111fca0548d4159cec6bcb34328d5a2aa29da9c6aff4e",
       "bytes": 2197674
@@ -583,6 +538,51 @@
       "path": "04_PUZZLES/dragonwar1/053/assets/w01-r11/motion/willow.webp",
       "sha256": "112f9d4f6085585c2921ff157716d352fd9bab26f510f29a95f95e823bc7d5ac",
       "bytes": 42446
+     },
+     {
+      "path": "04_PUZZLES/dragonwar1/053/assets/w01-r11/motion/river_wide.webp",
+      "sha256": "da3112df89609a9b69ae2031b08872eadb797d8c17a4d3d84367af153b7958bc",
+      "bytes": 251816
+     },
+     {
+      "path": "04_PUZZLES/dragonwar1/053/assets/w01-r11/motion/sheep_0.webp",
+      "sha256": "9a74e8cad576a3fdcd07473705eec5f4eace30bfef839ba31aed4f5c10b36157",
+      "bytes": 15644
+     },
+     {
+      "path": "04_PUZZLES/dragonwar1/053/assets/w01-r11/motion/sheep_1.webp",
+      "sha256": "b487141607a6503e8d4d9e7aa1f6d11476d3cf5e6ae492d845d793fb1d875d10",
+      "bytes": 15860
+     },
+     {
+      "path": "04_PUZZLES/dragonwar1/053/assets/w01-r11/motion/sheep_2.webp",
+      "sha256": "ccd8a9dda1333efffe62de87b893293e3235b6a3a29954f48c9f809d4e5533b8",
+      "bytes": 16930
+     },
+     {
+      "path": "04_PUZZLES/dragonwar1/053/assets/w01-r11/motion/sheep_3.webp",
+      "sha256": "217269fba05bcca7e56e59fb5be5008d4d9ea11fa4bd6155c909bb21dcf5b646",
+      "bytes": 16972
+     },
+     {
+      "path": "04_PUZZLES/dragonwar1/053/assets/w01-r11/motion/wolf_0.webp",
+      "sha256": "0841acff7f7ccb2b9b5403f730a144feeab9645307b0bbd67a9ce269a667d8f7",
+      "bytes": 17474
+     },
+     {
+      "path": "04_PUZZLES/dragonwar1/053/assets/w01-r11/motion/wolf_1.webp",
+      "sha256": "e5a80fd1f33a9d2e99c4afd6a47467aec4870ad0e4d388c5d650a415b925e59e",
+      "bytes": 17814
+     },
+     {
+      "path": "04_PUZZLES/dragonwar1/053/assets/w01-r11/motion/wolf_2.webp",
+      "sha256": "cd002c197e46678e2a1d8488ce8ce9bcb0d977497fe6a8d77b0dcf94c0ef481c",
+      "bytes": 18432
+     },
+     {
+      "path": "04_PUZZLES/dragonwar1/053/assets/w01-r11/motion/wolf_3.webp",
+      "sha256": "dfa5b8e637d933b2e0a683b19e50a29a77ee66baf92aae7e61fda34e4870eb35",
+      "bytes": 18078
      }
     ],
     "audio": [

@@ -1,0 +1,22 @@
+{
+ "puzzle": "pz_river",
+ "errors": [],
+ "browser": "chromium",
+ "resume_button_seen": true,
+ "mounted": true,
+ "assets_failed": [],
+ "save_after_move": "{\"schemaVersion\":1,\"id\":\"pz_river\",\"version\":\"dragonwar1-v15-calibration-1\",\"state\":{\"schemaVersion\":3,\"bank\":\"river-master-v1\",\"classicIds\":[],\"puzzleId\":\"pz_river\",\"currentStageId\":\"RIVER-01\",\"stages\":{\"RIVER-01\":{\"journal\":[{\"type\":\"select\",\"i\":1}],\"hints\":0}},\"completionProofs\":{},\"legacyBackup\":null},\"pendingCompletion\":false}",
+ "reopen_partial_save_equal": true,
+ "win": true,
+ "save_after_win": "{\"schemaVersion\":1,\"id\":\"pz_river\",\"version\":\"dragonwar1-v15-calibration-1\",\"state\":{\"schemaVersion\":3,\"bank\":\"river-master-v1\",\"classicIds\":[],\"puzzleId\":\"pz_river\",\"currentStageId\":\"RIVER-01\",\"stages\":{\"RIVER-01\":{\"journal\":[{\"type\":\"select\",\"i\":1},{\"type\":\"select\",\"i\":5},{\"type\":\"sail\"},{\"type\":\"sail\"},{\"type\":\"select\",\"i\":0},{\"type\":\"sail\"},{\"type\":\"select\",\"i\":1},{\"type\":\"sail\"},{\"type\":\"sele",
+ "reopen_win_save_equal": true,
+ "reopen_win_phase_success": false,
+ "offline_library": [
+  2622,
+  2622,
+  true
+ ],
+ "reopen_offline_save_equal": true,
+ "reopen_offline_mounted": true,
+ "offline_assets_failed": []
+}

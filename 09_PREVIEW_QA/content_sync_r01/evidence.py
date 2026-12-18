@@ -5,7 +5,7 @@ and optional old-save seed check. Usage:
 import argparse,json,os,tempfile,threading,functools,http.server
 from playwright.sync_api import sync_playwright
 ap=argparse.ArgumentParser()
-for k in ['root','puzzle','moves','out','seed','browser']:ap.add_argument('--'+k)
+for k in ['root','puzzle','moves','out','seed','browser','vw','vh']:ap.add_argument('--'+k)
 a=ap.parse_args();os.makedirs(a.out,exist_ok=True);moves=json.loads(a.moves);B=a.browser or 'chromium'
 class H(http.server.SimpleHTTPRequestHandler):
   def log_message(self,*x):pass
@@ -21,7 +21,7 @@ def act(pg,q,m):
 LS='()=>Object.fromEntries(Object.keys(localStorage).map(k=>[k,localStorage.getItem(k)]))'
 def won(pg):return pg.get_by_text('تم حفظ تقدمك').count()>0 or pg.evaluate("()=>!!document.querySelector('.puzzle-runtime [data-phase=success]')||/success|won/.test(document.querySelector('.puzzle-runtime')?.dataset?.phase||'')")
 with sync_playwright() as p,tempfile.TemporaryDirectory() as prof:
-  K=getattr(p,B);opt=dict(viewport={'width':430,'height':932},device_scale_factor=3,is_mobile=True,has_touch=True)
+  K=getattr(p,B);opt=dict(viewport={'width':int(a.vw or 430),'height':int(a.vh or 932)},device_scale_factor=3,is_mobile=True,has_touch=True)
   def ctx():
     c=K.launch_persistent_context(prof,**opt);pg=c.pages[0] if c.pages else c.new_page()
     pg.on('pageerror',lambda e:res['errors'].append(str(e)[:200]));return c,pg

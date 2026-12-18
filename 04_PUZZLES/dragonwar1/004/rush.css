@@ -7,34 +7,35 @@
 .car img.r10{position:absolute;left:50%;top:50%;inset:auto;object-fit:contain;transform:translate(-50%,-50%) rotate(var(--angle,0deg));width:var(--art-w);height:var(--art-h);filter:drop-shadow(0 2px 1px #39251070)}
 
 /* ==== W01 P09 R10 full layout (owner-approved R10 composition on the L01_yard scene) ====
-   Scene = the app's experience/art/L01_yard (byte-identical to R10). The runtime starts 63px below the scene top,
-   so R10 scene coordinates are shifted by -63px. Board = R10 #board (left 6.744%, top 27%, 86.512% wide) over the
+   The L01_yard scene (byte-identical to R10) is painted inside the runtime at 430×932, shifted so its paving sits exactly
+   under the board (paving top 251px in the scene → board top 134px here). This keeps the board on the painted floor on
+   every device, whatever height the app top bar and Safari bars take (iPhone 18:39 report: board drifted onto the wall). Board = R10 #board (left 6.744%, top 27%, 86.512% wide) over the
    painted paving: x 29px, y 251px scene → 188px runtime, 372px square. Engine, driver, hint worker, save untouched. */
 :host{background:transparent!important}
-.rush{position:relative;display:block!important;min-height:820px;height:820px;padding:0!important;background:transparent!important;--paper:url('./assets/w01-r10/L01_paving.webp')}
+.rush{position:relative;display:block!important;min-height:672px;height:672px;padding:0!important;--paper:url('./assets/w01-r10/L01_paving.webp');background:#e9dcc0 url('./assets/experience/art/L01_yard.webp') 0 -117px/430px 932px no-repeat!important}
 .rush .panelR10,.rush header,.rush .stageNav,.rush .meta,.rush h2.title{position:absolute;left:29px;right:29px}
-.rush .panelR10{top:4px;height:178px;background:#f9ebd4 var(--paper) center/cover;border:1px solid #966e3d;border-radius:12px;box-shadow:inset 0 0 0 2px #fff2d7b5,0 2px 5px #63431b30}
+.rush .panelR10{top:4px;height:124px;background:#f9ebd4 var(--paper) center/cover;border:1px solid #966e3d;border-radius:12px;box-shadow:inset 0 0 0 2px #fff2d7b5,0 2px 5px #63431b30}
 .rush header{top:8px;height:58px;padding:0 10px;z-index:1}
 .rush header small{display:none}.rush header h1{font-size:23px;margin:0;color:#285b54}.rush header p{font-size:12px;color:#42311f}
 .rush .hero{width:46px;height:56px}
 .rush .stageNav{top:68px;padding:0 10px;z-index:1}
 .rush .stageNav button,.rush .stageNav select,.rush .actions button{background:#f9ebd4 var(--paper) center/cover;border:1px solid #9a7945;border-radius:10px;box-shadow:inset 0 0 0 2px #fff4da99}
-.rush .meta{top:118px;padding:0 12px;z-index:1;color:#42311f;font-size:13px}
-.rush h2.title{top:140px;padding:0 12px;z-index:1;font-size:15px;color:#285b54}
-.rush .board{position:absolute!important;left:29px;top:188px;width:372px!important;height:372px;aspect-ratio:auto!important;background:transparent!important;border:1px solid #9474498c!important;border-radius:2px!important;overflow:visible!important}
+.rush .meta{top:70px;padding:0 12px;z-index:1;color:#42311f;font-size:13px}
+.rush h2.title{top:92px;padding:0 12px;z-index:1;font-size:15px;color:#285b54}
+.rush .board{position:absolute!important;left:29px;top:134px;width:372px!important;height:372px;aspect-ratio:auto!important;background:transparent!important;border:1px solid #9474498c!important;border-radius:2px!important;overflow:visible!important}
 .rush .grid{left:0!important;top:0!important;width:100%!important;height:100%;background:transparent!important;border:0!important}
 .rush .cell{border:1px solid #99784522!important}
 .rush .exit{left:100%!important;top:33.3333%!important;width:7.5%!important;height:16.6667%!important;background:transparent!important;border:0!important;font-size:0!important;overflow:hidden;z-index:3;pointer-events:none}
 .rush .exit::before{content:'';position:absolute;left:50%;top:50%;width:62px;height:24px;background:url('./assets/w01-r10/L02_exit_sill.webp') center/contain no-repeat;transform:translate(-50%,-50%) rotate(90deg);transition:opacity .2s,transform .2s}
 .rush .exit[data-open=true]::before{opacity:0;transform:translate(-50%,-130%) rotate(90deg)}
 .rush .dustR10{position:absolute;pointer-events:none;z-index:3;width:48px;height:26px;object-fit:contain;transform:translate(-50%,-50%);opacity:0}
-.rush .laurelR10{position:absolute;left:23%;width:54%;top:560px;height:26px;object-fit:contain;pointer-events:none;display:none;z-index:2}
+.rush .laurelR10{position:absolute;left:23%;width:54%;top:506px;height:26px;object-fit:contain;pointer-events:none;display:none;z-index:2}
 .rush .laurelR10.show{display:block}
 .rush .gateInfo,.rush .status,.rush .note{position:absolute;left:29px;right:29px;z-index:1;text-align:center;margin:0}
-.rush .footR10{position:absolute;left:29px;right:29px;top:566px;height:124px;background:#f9ebd4 var(--paper) center/cover;border:1px solid #966e3d;border-radius:12px;box-shadow:inset 0 0 0 2px #fff2d7b5,0 2px 5px #63431b30}
-.rush .gateInfo{background:transparent!important;border:0!important;padding:0!important;top:572px;font-size:13px;font-weight:700;color:#42311f}
-.rush .status{top:594px;min-height:0!important;max-height:44px;overflow:auto;font-size:13px;line-height:1.35;background:transparent!important;border:0!important;padding:0 10px!important;color:#42311f}
-.rush .note{top:640px;font-size:11px;line-height:1.3;color:#5b452c;padding:0 10px}
-.rush .actions{position:absolute;left:29px;right:29px;top:700px;display:flex;gap:6px}
-.rush .actions button{flex:1}
+.rush .footR10{position:absolute;left:29px;right:29px;top:512px;height:104px;background:#f9ebd4 var(--paper) center/cover;border:1px solid #966e3d;border-radius:12px;box-shadow:inset 0 0 0 2px #fff2d7b5,0 2px 5px #63431b30}
+.rush .gateInfo{background:transparent!important;border:0!important;padding:0!important;top:518px;font-size:13px;font-weight:700;color:#42311f}
+.rush .status{top:538px;min-height:0!important;max-height:44px;overflow:auto;font-size:13px;line-height:1.35;background:transparent!important;border:0!important;padding:0 10px!important;color:#42311f}
+.rush .note{top:578px;font-size:11px;line-height:1.3;color:#5b452c;padding:0 10px}
+.rush .actions{position:absolute;left:29px;right:29px;top:622px;display:flex;gap:6px}
+.rush .actions button{flex:1;color:#42311f!important}
 @media(prefers-reduced-motion:reduce){.rush .exit::before{transition:none}}

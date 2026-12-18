@@ -5,10 +5,10 @@
  "resume_button_seen": true,
  "mounted": true,
  "assets_failed": [],
- "save_after_move": "{\"schemaVersion\":1,\"id\":\"pz_rush\",\"version\":\"dragonwar1-v15-calibration-1\",\"state\":{\"schemaVersion\":3,\"puzzleId\":\"pz_rush\",\"currentStageId\":\"RUSH-01\",\"completedStages\":[],\"completionProofs\":{},\"rewardsClaimed\":[],\"stageStates\":{\"RUSH-01\":{\"journal\":[[0,1]],\"moves\":1,\"hintsUsed\":0,\"won\":false,\"updatedAt\":1797624302953}},\"migratedFromLegacy\":false,\"legacyBackup\":null,\"layoutBank\":\"rush-master-v1\",\"legacyStageIds\":[]},\"pendingCompletion\":false}",
+ "save_after_move": "{\"schemaVersion\":1,\"id\":\"pz_rush\",\"version\":\"dragonwar1-v15-calibration-1\",\"state\":{\"schemaVersion\":3,\"puzzleId\":\"pz_rush\",\"currentStageId\":\"RUSH-01\",\"completedStages\":[],\"completionProofs\":{},\"rewardsClaimed\":[],\"stageStates\":{\"RUSH-01\":{\"journal\":[[0,1]],\"moves\":1,\"hintsUsed\":0,\"won\":false,\"updatedAt\":1797626597688}},\"migratedFromLegacy\":false,\"legacyBackup\":null,\"layoutBank\":\"rush-master-v1\",\"legacyStageIds\":[]},\"pendingCompletion\":false}",
  "reopen_partial_save_equal": true,
  "win": true,
- "save_after_win": "{\"schemaVersion\":1,\"id\":\"pz_rush\",\"version\":\"dragonwar1-v15-calibration-1\",\"state\":{\"schemaVersion\":3,\"puzzleId\":\"pz_rush\",\"currentStageId\":\"RUSH-01\",\"completedStages\":[\"RUSH-01\"],\"completionProofs\":{\"RUSH-01\":{\"solvedJournal\":[[0,1],[0,1],[5,1],[1,-1],[6,1],[0,1],[7,-1],[9,-1],[11,1],[10,1],[5,1],[2,-1],[4,-1],[3,-1],[3,-1],[0,1],[8,-1],[0,1]],\"bestMoves\":18,\"completedAt\":1797624315155}},\"rewards",
+ "save_after_win": "{\"schemaVersion\":1,\"id\":\"pz_rush\",\"version\":\"dragonwar1-v15-calibration-1\",\"state\":{\"schemaVersion\":3,\"puzzleId\":\"pz_rush\",\"currentStageId\":\"RUSH-01\",\"completedStages\":[\"RUSH-01\"],\"completionProofs\":{\"RUSH-01\":{\"solvedJournal\":[[0,1],[0,1],[5,1],[1,-1],[6,1],[0,1],[7,-1],[9,-1],[11,1],[10,1],[5,1],[2,-1],[4,-1],[3,-1],[3,-1],[0,1],[8,-1],[0,1]],\"bestMoves\":18,\"completedAt\":1797626609703}},\"rewards",
  "reopen_win_save_equal": true,
  "reopen_win_phase_success": false,
  "offline_library": [
