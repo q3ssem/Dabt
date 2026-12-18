@@ -1,4 +1,5 @@
 import {STAGES} from './stages.mjs';
+import {FLEET_R10} from './fleet-r10.mjs';
 import {smartHint,formatMove} from './hint.mjs';
 const assets=new URL('./assets/',import.meta.url);const url=name=>new URL(name,assets).href;
 const labels={gold:'الذهبية',teal:'الفيروزية',purple:'البنفسجية',red:'الحمراء'};
@@ -22,7 +23,7 @@ export function createView(target,scope,state,send,signal){
  function build(st){stop();stageId=st.id;builds++;grid.replaceChildren();vehicles=[];seals=[];
   for(let i=0;i<36;i++){const tile=doc.createElement('div');tile.className='cell';tile.style.left=`${i%6*100/6}%`;tile.style.top=`${Math.floor(i/6)*100/6}%`;grid.append(tile);}
   st.gates.forEach((g,j)=>{const c=st.cars[g.car],el=doc.createElement('div'),rim=doc.createElement('span');el.className='seal';el.dataset.seal=j;el.style.setProperty('--seal',j?'#217f8a':'#b78225');el.style.width=`${(c[3]?1:c[2])*100/6}%`;el.style.height=`${(c[3]?c[2]:1)*100/6}%`;const at=[...c];at[c[3]?0:1]=g.offset;el.style.transform=transform(at);rim.textContent=`◆ ${j+1}`;el.append(rim);grid.append(el);seals.push(el);});
-  st.cars.forEach((c,i)=>{const el=doc.createElement('button'),im=doc.createElement('img');el.type='button';el.className='car';el.dataset.car=i;el.style.width=`${(c[3]?1:c[2])*100/6}%`;el.style.height=`${(c[3]?c[2]:1)*100/6}%`;im.src=url(`${c[2]===3?'truck':'car'}_${c[4]}_${c[3]?'v':'h'}.png`);im.alt='';im.draggable=false;el.append(im);const j=st.gates.findIndex(g=>g.car===i);if(j>=0){el.dataset.seal=j;const badge=doc.createElement('span');badge.className='crest';badge.textContent=`◆${j+1}`;el.append(badge);}grid.append(el);vehicles.push(el);});
+  st.cars.forEach((c,i)=>{const el=doc.createElement('button'),im=doc.createElement('img');el.type='button';el.className='car';el.dataset.car=i;el.style.width=`${(c[3]?1:c[2])*100/6}%`;el.style.height=`${(c[3]?c[2]:1)*100/6}%`;const fleet=FLEET_R10[(String(st.layoutId||'').startsWith('RUSH-MASTER')?'master':'classic')+':'+st.id],k=fleet?.length===st.cars.length?fleet[i]:null;if(k){im.src=url(`w01-r10/fleet/${k}.webp`);im.className='r10';el.dataset.asset=k;el.style.setProperty('--angle',c[3]?'90deg':'0deg');el.style.setProperty('--art-w',c[3]?`calc(100% * ${c[2]} - 8px)`:'calc(100% - 8px)');el.style.setProperty('--art-h',c[3]?`calc(100% / ${c[2]} - 8px)`:'calc(100% - 8px)');}else im.src=url(`${c[2]===3?'truck':'car'}_${c[4]}_${c[3]?'v':'h'}.png`);im.alt='';im.draggable=false;el.append(im);const j=st.gates.findIndex(g=>g.car===i);if(j>=0){el.dataset.seal=j;const badge=doc.createElement('span');badge.className='crest';badge.textContent=`◆${j+1}`;el.append(badge);}grid.append(el);vehicles.push(el);});
   grid.dataset.builds=String(builds);
  }
  function patch(action,error){if(disposed)return;const engine=state.engine,st=engine.stage,snap=engine.snapshot();if(stageId!==st.id){build(st);hint=null;}if(action?.type!=='hint')hint=null;

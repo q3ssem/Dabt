@@ -13,6 +13,11 @@ srv=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(H,director
 entry=f'http://127.0.0.1:{srv.server_port}/03_APPLICATION/index.html'
 KEY='mindlab6:'+a.puzzle
 res={'puzzle':a.puzzle,'errors':[],'browser':B}
+def act(pg,q,m):
+  if m.startswith('WAIT:'):pg.wait_for_timeout(int(m[5:]));return
+  if m.startswith('KEY:'):
+    sel,key=m[4:].rsplit(':',1);e=q(sel).first;e.focus();e.press(key);pg.wait_for_timeout(300);return
+  q(m).first.tap();pg.wait_for_timeout(250)
 LS='()=>Object.fromEntries(Object.keys(localStorage).map(k=>[k,localStorage.getItem(k)]))'
 def won(pg):return pg.get_by_text('تم حفظ تقدمك').count()>0 or pg.evaluate("()=>!!document.querySelector('.puzzle-runtime [data-phase=success]')||/success|won/.test(document.querySelector('.puzzle-runtime')?.dataset?.phase||'')")
 with sync_playwright() as p,tempfile.TemporaryDirectory() as prof:
@@ -41,14 +46,12 @@ with sync_playwright() as p,tempfile.TemporaryDirectory() as prof:
     res['seed_state_after_open']=pg.evaluate(f'()=>localStorage.getItem({json.dumps(KEY)})')
     res['seed_intact']=res['seed_state_after_open'] is not None
     c.close();json.dump(res,open(f'{a.out}/result.json','w'),ensure_ascii=False,indent=1);print(json.dumps(res,ensure_ascii=False));raise SystemExit
-  q(moves[0]).first.tap();pg.wait_for_timeout(900);pg.screenshot(path=f'{a.out}/2_move.png')
+  act(pg,q,moves[0]);pg.wait_for_timeout(900);pg.screenshot(path=f'{a.out}/2_move.png')
   s1=pg.evaluate(LS);res['save_after_move']=s1.get(KEY);json.dump({KEY:s1.get(KEY)},open(f'{a.out}/save_after_move.json','w'))
   c.close()
   c,pg=ctx();q=openp(pg);pg.screenshot(path=f'{a.out}/3_reopen_partial.png')
   res['reopen_partial_save_equal']=pg.evaluate(LS).get(KEY)==res['save_after_move']
-  for m in moves[1:]:
-    if m.startswith('WAIT:'):pg.wait_for_timeout(int(m[5:]));continue
-    q(m).first.tap();pg.wait_for_timeout(250)
+  for m in moves[1:]:act(pg,q,m)
   pg.wait_for_timeout(1500);res['win']=won(pg);pg.screenshot(path=f'{a.out}/4_win.png')
   s2=pg.evaluate(LS);res['save_after_win']=(s2.get(KEY) or '')[:400];c.close()
   c,pg=ctx();openp(pg);pg.screenshot(path=f'{a.out}/5_reopen_win.png')
