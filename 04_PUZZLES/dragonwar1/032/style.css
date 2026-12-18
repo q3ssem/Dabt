@@ -18,3 +18,5 @@ main h1{background:url(assets/w01-r07/runtime-sacred-title.webp) center/100% 100
 main .clues{background:#f6e7cc url(assets/w01-r07/sacred-paper.webp) center/cover;color:#50371f}
 main .rule{padding:3px 8px;font-size:13px;line-height:1.35;background:#f6e5c9 url(assets/w01-r07/sacred-paper.webp) center/cover;border-inline-start:2px solid #aa8048}
 main .feedback{padding:12px 16%;background:url(assets/w01-r07/runtime-sacred-board.webp) center/100% 100% no-repeat;border:0;text-align:center;overflow-wrap:anywhere}
+/* W01 P10 R07 safe scene: the stage drawn inside the painted safe frame (R07 final geometry: 100%×137%, inner padding 19/47/17). Rows keep the host touch-size tracks. */
+main{background:#f5e8c9 url(assets/w01-r07/safe-scene.webp) center/100% 137% no-repeat;padding:19px 47px 17px;gap:3px}

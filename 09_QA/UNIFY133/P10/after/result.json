@@ -1,0 +1,22 @@
+{
+ "puzzle": "pz_lock",
+ "errors": [],
+ "browser": "chromium",
+ "resume_button_seen": true,
+ "mounted": true,
+ "assets_failed": [],
+ "save_after_move": "{\"schemaVersion\":1,\"id\":\"pz_lock\",\"version\":\"dragonwar1-v15-calibration-1\",\"state\":{\"schema\":3,\"bank\":\"lock-master-v1\",\"classicIds\":[],\"selected\":\"pz_lock-01\",\"records\":{\"pz_lock-01\":{\"actions\":[{\"type\":\"digit\",\"value\":1}],\"redo\":[],\"hints\":0,\"completion\":null}}},\"pendingCompletion\":false}",
+ "reopen_partial_save_equal": true,
+ "win": true,
+ "save_after_win": "{\"schemaVersion\":1,\"id\":\"pz_lock\",\"version\":\"dragonwar1-v15-calibration-1\",\"state\":{\"schema\":3,\"bank\":\"lock-master-v1\",\"classicIds\":[],\"selected\":\"pz_lock-01\",\"records\":{\"pz_lock-01\":{\"actions\":[{\"type\":\"digit\",\"value\":1},{\"type\":\"digit\",\"value\":5},{\"type\":\"digit\",\"value\":7},{\"type\":\"digit\",\"value\":4},{\"type\":\"check\"}],\"redo\":[],\"hints\":0,\"completion\":[{\"type\":\"digit\",\"value\":1},{\"type\":\"digit\",\"v",
+ "reopen_win_save_equal": true,
+ "reopen_win_phase_success": false,
+ "offline_library": [
+  2623,
+  2623,
+  true
+ ],
+ "reopen_offline_save_equal": true,
+ "reopen_offline_mounted": true,
+ "offline_assets_failed": []
+}

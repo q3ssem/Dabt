@@ -1166,6 +1166,11 @@
       "path": "04_PUZZLES/dragonwar1/032/assets/w01-r07/sacred-paper.webp",
       "sha256": "f9784eaa2643406108ee89ea2e88b861e78126ad6cf3fd8381b3d6789940eb8f",
       "bytes": 6762
+     },
+     {
+      "path": "04_PUZZLES/dragonwar1/032/assets/w01-r07/safe-scene.webp",
+      "sha256": "916ee31804c0b7987914fdbf5f0c5015e98f59415344997b958bf221559ded60",
+      "bytes": 268014
      }
     ],
     "audio": [

@@ -5863,8 +5863,8 @@
         },
         {
           "path": "04_PUZZLES/dragonwar1/032/style.css",
-          "sha256": "8749db4ed9952f9e64a3ad91fa7ecf5bba90a33a7653bb26ba83ab34b08992ed",
-          "bytes": 7537
+          "sha256": "5f2693bfddfa38366a4686f2c0a0468a915389a96114961e7757ac341ac8a691",
+          "bytes": 7828
         },
         {
           "path": "04_PUZZLES/dragonwar1/032/template.html",
@@ -5885,6 +5885,11 @@
           "path": "04_PUZZLES/dragonwar1/032/assets/w01-r07/sacred-paper.webp",
           "sha256": "f9784eaa2643406108ee89ea2e88b861e78126ad6cf3fd8381b3d6789940eb8f",
           "bytes": 6762
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/032/assets/w01-r07/safe-scene.webp",
+          "sha256": "916ee31804c0b7987914fdbf5f0c5015e98f59415344997b958bf221559ded60",
+          "bytes": 268014
         }
       ]
     },
