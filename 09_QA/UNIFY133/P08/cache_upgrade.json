@@ -1,0 +1,58 @@
+{
+ "old_cached_hits": 9,
+ "cold_starts": [
+  [
+   "mindlab6-sw-scope:%2F:g1-control",
+   "mindlab6-sw-scope:%2F:g1-gen-c1ffa43cf45f4e0e79090e0bfe7e888e96a4bc33ee9c53547cda71e41969a859",
+   "mindlab6-sw-scope:%2F:g1-gen-c1ffa43cf45f4e0e79090e0bfe7e888e96a4bc33ee9c53547cda71e41969a859-verified",
+   "mindlab6-sw-scope:%2F:g1-gen-4a2657877cc849e887d9c200b3721dc074cb348c6896c3eb7e72958821d27df7",
+   "mindlab6-sw-scope:%2F:g1-gen-4a2657877cc849e887d9c200b3721dc074cb348c6896c3eb7e72958821d27df7-verified"
+  ],
+  [
+   "mindlab6-sw-scope:%2F:g1-control",
+   "mindlab6-sw-scope:%2F:g1-gen-c1ffa43cf45f4e0e79090e0bfe7e888e96a4bc33ee9c53547cda71e41969a859",
+   "mindlab6-sw-scope:%2F:g1-gen-c1ffa43cf45f4e0e79090e0bfe7e888e96a4bc33ee9c53547cda71e41969a859-verified",
+   "mindlab6-sw-scope:%2F:g1-gen-4a2657877cc849e887d9c200b3721dc074cb348c6896c3eb7e72958821d27df7",
+   "mindlab6-sw-scope:%2F:g1-gen-4a2657877cc849e887d9c200b3721dc074cb348c6896c3eb7e72958821d27df7-verified"
+  ],
+  [
+   "mindlab6-sw-scope:%2F:g1-control",
+   "mindlab6-sw-scope:%2F:g1-gen-c1ffa43cf45f4e0e79090e0bfe7e888e96a4bc33ee9c53547cda71e41969a859",
+   "mindlab6-sw-scope:%2F:g1-gen-c1ffa43cf45f4e0e79090e0bfe7e888e96a4bc33ee9c53547cda71e41969a859-verified",
+   "mindlab6-sw-scope:%2F:g1-gen-4a2657877cc849e887d9c200b3721dc074cb348c6896c3eb7e72958821d27df7",
+   "mindlab6-sw-scope:%2F:g1-gen-4a2657877cc849e887d9c200b3721dc074cb348c6896c3eb7e72958821d27df7-verified"
+  ],
+  [
+   "mindlab6-sw-scope:%2F:g1-control",
+   "mindlab6-sw-scope:%2F:g1-gen-c1ffa43cf45f4e0e79090e0bfe7e888e96a4bc33ee9c53547cda71e41969a859",
+   "mindlab6-sw-scope:%2F:g1-gen-c1ffa43cf45f4e0e79090e0bfe7e888e96a4bc33ee9c53547cda71e41969a859-verified",
+   "mindlab6-sw-scope:%2F:g1-gen-4a2657877cc849e887d9c200b3721dc074cb348c6896c3eb7e72958821d27df7",
+   "mindlab6-sw-scope:%2F:g1-gen-4a2657877cc849e887d9c200b3721dc074cb348c6896c3eb7e72958821d27df7-verified"
+  ]
+ ],
+ "new_cached_hits": [
+  "mindlab6-sw-scope:%2F:g1-gen-c1ffa43cf45f4e0e79090e0bfe7e888e96a4bc33ee9c53547cda71e41969a859-verified assets/env/mood_forest.webp",
+  "mindlab6-sw-scope:%2F:g1-gen-c1ffa43cf45f4e0e79090e0bfe7e888e96a4bc33ee9c53547cda71e41969a859-verified assets/env/mood_golden_sunset.webp",
+  "mindlab6-sw-scope:%2F:g1-gen-c1ffa43cf45f4e0e79090e0bfe7e888e96a4bc33ee9c53547cda71e41969a859-verified assets/env/mood_moonlight.webp",
+  "mindlab6-sw-scope:%2F:g1-gen-c1ffa43cf45f4e0e79090e0bfe7e888e96a4bc33ee9c53547cda71e41969a859-verified assets/env/mood_soft_mist.webp",
+  "mindlab6-sw-scope:%2F:g1-gen-c1ffa43cf45f4e0e79090e0bfe7e888e96a4bc33ee9c53547cda71e41969a859-verified assets/env/mood_morning.webp",
+  "mindlab6-sw-scope:%2F:g1-gen-c1ffa43cf45f4e0e79090e0bfe7e888e96a4bc33ee9c53547cda71e41969a859-verified assets/env/river_clouds.webp",
+  "mindlab6-sw-scope:%2F:g1-gen-c1ffa43cf45f4e0e79090e0bfe7e888e96a4bc33ee9c53547cda71e41969a859-verified assets/env/river_birds.webp",
+  "mindlab6-sw-scope:%2F:g1-gen-c1ffa43cf45f4e0e79090e0bfe7e888e96a4bc33ee9c53547cda71e41969a859-verified assets/env/river_cottage.webp",
+  "mindlab6-sw-scope:%2F:g1-gen-c1ffa43cf45f4e0e79090e0bfe7e888e96a4bc33ee9c53547cda71e41969a859-verified assets/env/river_world_main.webp"
+ ],
+ "new_requests_hits": [],
+ "sw_generation": [
+  "mindlab6-sw-scope:%2F:g1-control",
+  "mindlab6-sw-scope:%2F:g1-gen-c1ffa43cf45f4e0e79090e0bfe7e888e96a4bc33ee9c53547cda71e41969a859",
+  "mindlab6-sw-scope:%2F:g1-gen-c1ffa43cf45f4e0e79090e0bfe7e888e96a4bc33ee9c53547cda71e41969a859-verified",
+  "mindlab6-sw-scope:%2F:g1-gen-4a2657877cc849e887d9c200b3721dc074cb348c6896c3eb7e72958821d27df7",
+  "mindlab6-sw-scope:%2F:g1-gen-4a2657877cc849e887d9c200b3721dc074cb348c6896c3eb7e72958821d27df7-verified"
+ ],
+ "after_gc_cached_hits": [],
+ "after_gc_generations": [
+  "mindlab6-sw-scope:%2F:g1-control",
+  "mindlab6-sw-scope:%2F:g1-gen-4a2657877cc849e887d9c200b3721dc074cb348c6896c3eb7e72958821d27df7",
+  "mindlab6-sw-scope:%2F:g1-gen-4a2657877cc849e887d9c200b3721dc074cb348c6896c3eb7e72958821d27df7-verified"
+ ]
+}
