@@ -1,0 +1,21 @@
+{
+ "puzzle": "pz_yhold",
+ "errors": [],
+ "browser": "chromium",
+ "mounted": true,
+ "assets_failed": [],
+ "save_after_move": "{\"schemaVersion\":1,\"id\":\"pz_yhold\",\"version\":\"dragonwar1-v15-calibration-1\",\"state\":{\"schema\":1,\"state\":{\"schema\":1,\"actions\":[{\"type\":\"source\",\"index\":29}]},\"hints\":0},\"pendingCompletion\":false}",
+ "reopen_partial_save_equal": true,
+ "win": true,
+ "save_after_win": "{\"schemaVersion\":1,\"id\":\"pz_yhold\",\"version\":\"dragonwar1-v15-calibration-1\",\"state\":{\"schema\":1,\"state\":{\"schema\":1,\"actions\":[{\"type\":\"source\",\"index\":29},{\"type\":\"source\",\"index\":24},{\"type\":\"source\",\"index\":19},{\"type\":\"source\",\"index\":18},{\"type\":\"source\",\"index\":17},{\"type\":\"source\",\"index\":22},{\"type\":\"source\",\"index\":21},{\"type\":\"source\",\"index\":20},{\"type\":\"source\",\"index\":15},{\"type\":\"sou",
+ "reopen_win_save_equal": true,
+ "reopen_win_phase_success": false,
+ "offline_library": [
+  2622,
+  2622,
+  true
+ ],
+ "reopen_offline_save_equal": true,
+ "reopen_offline_mounted": true,
+ "offline_assets_failed": []
+}

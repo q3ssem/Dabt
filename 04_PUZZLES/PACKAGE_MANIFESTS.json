@@ -14151,16 +14151,6 @@
           "bytes": 60310
         },
         {
-          "path": "04_PUZZLES/dragonwar1/075/assets/omega/lever_off.webp",
-          "sha256": "7dea05dce1702aeff721f78ad3d264f25b352bc2e92bddf04c64d4bb207a90af",
-          "bytes": 78518
-        },
-        {
-          "path": "04_PUZZLES/dragonwar1/075/assets/omega/lever_on.webp",
-          "sha256": "3c6b1b2b639df6a176a010df5c3ed61e713670092914b610d8d14e24daf29fda",
-          "bytes": 75714
-        },
-        {
           "path": "04_PUZZLES/dragonwar1/075/assets/omega/open.webp",
           "sha256": "f9797b2e5db3e87dc000950e61ced7d84ca457386c08d0d01f2dec27d85ccd84",
           "bytes": 97764
@@ -14217,8 +14207,8 @@
         },
         {
           "path": "04_PUZZLES/dragonwar1/075/style.css",
-          "sha256": "93de34f88158627e3157c11bc796ee9c8e7cd2218560b3338cee39d6df8dbbb1",
-          "bytes": 9964
+          "sha256": "a230b946d0d923419c1690194d87b518571823e91bc7e922b17227d64e979a8f",
+          "bytes": 11108
         },
         {
           "path": "04_PUZZLES/dragonwar1/075/template.html",
@@ -14364,6 +14354,11 @@
           "path": "04_PUZZLES/dragonwar1/075/assets/w01-r10/lever_230.webp",
           "sha256": "757f937f3f088af86bbfd7be60d95ecba61a79c92f43b65c57bf62d39d940df9",
           "bytes": 11556
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/075/assets/w01-r10/r08-plaque.webp",
+          "sha256": "5c23fd643a7f47bbb3689c77b8afedc47a1521af7e0c7424314a417fc2bf25d6",
+          "bytes": 318214
         }
       ]
     },

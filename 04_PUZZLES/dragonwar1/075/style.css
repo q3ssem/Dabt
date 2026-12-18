@@ -72,3 +72,9 @@ html[data-contrast=high] .board[data-puzzle=pz_yhold] .cell{background:#fffaf0d9
 .board[data-puzzle=pz_yhold] .cell.flood{background:linear-gradient(#4f9cae30,#4f9cae30),url('assets/w01-r10/flood.webp') var(--sea-x,50%) var(--sea-y,50%)/var(--span,500%) 700% no-repeat,url('assets/w01-r10/cabin.webp') center/132% 132% no-repeat}
 .board[data-puzzle=pz_yhold] .cell.flood::after{background-color:transparent}
 .board[data-puzzle=pz_yhold] img.lever.r10{transform:none;animation:none}
+/* W01 P03 R10 (R08 identity) — illustrated paper plaques for header, status, tide, legend, feedback and tools (final R08 rule set). Presentation only. */
+main header,main .status,main .legend,main .feedback,main .tide,main .tools button{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;color:#35251a;border-image-source:url('assets/w01-r10/r08-plaque.webp')!important;border-image-slice:24% 18% fill!important;border-image-repeat:stretch!important;overflow-wrap:break-word}
+main header,main .status,main .legend,main .feedback,main .tide{border-image-width:9px 28px!important}
+main .tools button{border-image-width:5px 12px!important;padding:5px 9px}
+main header{padding:10px 23px}main .status{padding:5px 20px;font-size:12px}main .legend{padding:5px 20px;font-size:12px}main .feedback{padding:6px 22px}main .tide{color:#352219!important;padding:5px 16px;font-size:12px}main .tide i{background:#55756b}main .tide .passed{background:#ffe19d}
+main .status[data-kind=error],main .feedback[data-kind=error]{color:#842b24!important}main .feedback[data-kind=success]{color:#165a3e!important}
