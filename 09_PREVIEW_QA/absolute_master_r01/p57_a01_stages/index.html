@@ -1,0 +1,21 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>P57 · مراحل مراجعة A01</title>
+<link rel="stylesheet" href="../../../04_PUZZLES/dragonwar1/036/style.css">
+<style>.stages{display:flex;gap:8px;justify-content:center}.stages button{min-width:96px;min-height:44px;border-radius:12px;border:1px solid #b59a6a;background:#fff8e8;font:inherit}.stages button[aria-pressed=true]{background:#2f6a5f;color:#fff}.stages button[data-done=true]::after{content:' ✓'}.crypt{grid-template-columns:46px repeat(5,minmax(52px,1fr))!important}/* production style.css hardcodes 7 columns; review-only override, production file untouched */.note{font-size:13px;text-align:center;color:#6a5536}</style>
+</head><body><main id="app"><header><h1>النقش المخفي</h1></header>
+<p class="note">مراحل مراجعة A01 على محرك الإنتاج دون تعديل · خارج الكتالوج الرسمي · حفظ مستقل</p>
+<nav class="stages" aria-label="المراحل"></nav><section id="board"></section><p id="feedback" role="status"></p></main>
+<script type="module">
+import {createEngine} from '../../../04_PUZZLES/dragonwar1/036/engine.js';
+import {render,action,message,disposeRender} from '../../../04_PUZZLES/dragonwar1/036/authored-view.js';
+import {levels,saveKey} from './levels.mjs';
+const board=document.getElementById('board'),fb=document.getElementById('feedback'),nav=document.querySelector('.stages');
+let i=0,engine,level;
+const store={get:k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+function tabs(){nav.replaceChildren(...levels.map((l,k)=>{const b=document.createElement('button');b.type='button';b.textContent='المرحلة '+(k+1);b.dataset.stage=k;b.setAttribute('aria-pressed',String(k===i));b.dataset.done=String(!!store.get(saveKey(l))?.won);b.onclick=()=>open(k);return b}))}
+function paint(){const s=engine.snapshot();render(board,level,s,{});fb.textContent=message(level,s);fb.dataset.phase=s.won?'success':s.submitted?'error':'interact';document.body.dataset.won=String(s.won);tabs()}
+function save(){const s=engine.snapshot();store.set(saveKey(level),{data:engine.serialize(),won:s.won})}
+function open(k){i=k;level=levels[k];disposeRender(board);board.replaceChildren();engine=createEngine(level);const saved=store.get(saveKey(level));document.body.dataset.restored=String(!!(saved&&engine.restore(saved.data)));paint()}
+board.addEventListener('click',e=>{const b=e.target.closest('button[data-action]');if(!b||b.disabled)return;if(engine.dispatch(action(b))){save();paint()}});
+window.__review={levels,saveKey};open(0);
+</script></body></html>
