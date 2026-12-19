@@ -33,9 +33,12 @@ section.shell{background:transparent!important}
 .lake .grid{inset:3%!important}
 .cell{border:0!important;background:var(--ice-tile) center/92% 92% no-repeat}
 .stats,.feedback,.note{background:#f7fbf8b8!important}
+.lake[data-swipe]:not([data-swipe=""]) .piece{filter:drop-shadow(0 0 4px #e8fbff)}
+.controls button[data-swipe="true"] .keyart{filter:brightness(1.16) drop-shadow(0 0 3px #6fa5af)}
+[data-motion="reduce"] .keyart{transition:none}
 `;
 export function createView({target,send,get,asset}){
- const doc=target.ownerDocument,win=doc.defaultView,shadow=target.attachShadow({mode:'open'}),abort=new AbortController();let dead=false,stageId=null,grid,piece,trail,puff,ring,lake,activeAnimations=[],busy=false,origin=null,pointerId=null,generation=0;
+ const doc=target.ownerDocument,win=doc.defaultView,motionMedia=win.matchMedia('(prefers-reduced-motion: reduce)'),shadow=target.attachShadow({mode:'open'}),abort=new AbortController();let dead=false,stageId=null,grid,piece,trail,puff,ring,lake,activeAnimations=[],busy=false,origin=null,pointerId=null,generation=0;
  const el=(tag,cls,text)=>{const x=doc.createElement(tag);if(cls)x.className=cls;if(text!==undefined)x.textContent=text;return x};
  const listen=(x,type,fn)=>x.addEventListener(type,fn,{signal:abort.signal});const img=(p,cls,alt='')=>{const x=el('img',cls);x.src=asset(p);x.alt=alt;x.draggable=false;return x};
  const button=(label,action,cls)=>{const b=el('button',cls,label);b.type='button';listen(b,'click',()=>send(action()));return b};
@@ -45,9 +48,14 @@ export function createView({target,send,get,asset}){
  const boardHost=el('div');boardHost.style.width='100%';root.append(boardHost);const stats=el('div','stats'),moves=el('span','counter'),progress=el('span','counter');stats.append(moves,progress);root.append(stats);
  const controls=el('div','controls');const directions=['↑','→','↓','←'].map((label,i)=>{const b=button(label,()=>({type:'slide',i}));b.dataset.direction=i;b.setAttribute('aria-label',['أعلى','يمين','أسفل','يسار'][i]);b.textContent='';b.append(img('omega/key_'+['up','right','down','left'][i]+'.webp','keyart',''));controls.append(b);return b});root.append(controls);
  const actions=el('div','actions'),undo=button('تراجع',()=>({type:'undo'})),redo=button('إعادة',()=>({type:'redo'})),hint=button('تلميح',()=>({type:'hint'})),reset=button('ابدأ مجددًا',()=>({type:'reset'}));undo.dataset.action='undo';redo.dataset.action='redo';hint.dataset.action='hint';reset.dataset.action='reset';actions.append(undo,redo,hint,reset);root.append(actions);const status=el('div','feedback','اسحب فوق البحيرة أو استخدم الأسهم.');status.setAttribute('role','status');status.setAttribute('aria-live','polite');root.append(status,el('div','note','البيت ليس حاجزًا؛ لا يُحتسب الوصول إلا عند التوقف في خليته.'));
+ function cue(i){
+   if(lake)lake.dataset.swipe=i<0?'':String(i);
+   directions.forEach((b,k)=>{b.dataset.swipe=String(i===k)});
+ }
+ const swipeDirection=(dx,dy)=>Math.abs(dx)>Math.abs(dy)?dx>0?1:3:dy>0?2:0;
  function cancelSwipe(){
    const id=pointerId;
-   origin=null;pointerId=null;
+   origin=null;pointerId=null;cue(-1);
    if(id!==null&&lake?.hasPointerCapture?.(id)){try{lake.releasePointerCapture(id)}catch{}}
  }
  function stop(){generation++;for(const a of activeAnimations)a.cancel();activeAnimations=[];busy=false;cancelSwipe();if(trail)trail.style.opacity='0';if(puff)puff.style.opacity='0';}
@@ -64,22 +72,28 @@ export function createView({target,send,get,asset}){
  for(const type of ['pointercancel','lostpointercapture'])listen(boardHost,type,e=>{
    if(e.pointerId===pointerId)cancelSwipe();
  });
- listen(win,'blur',cancelSwipe);
- listen(win,'pagehide',cancelSwipe);
- listen(doc,'visibilitychange',()=>{if(doc.hidden)cancelSwipe();});
+ function settle(){if(dead)return;stop();pose(get());refresh(get());}
+ for(const type of ['blur','resize','pagehide'])listen(win,type,settle);
+ listen(doc,'visibilitychange',()=>{if(doc.hidden)settle();});
+ listen(motionMedia,'change',()=>{if(motionMedia.matches)settle()});
+ listen(boardHost,'pointermove',e=>{
+   if(!origin||e.pointerId!==pointerId)return;
+   const dx=e.clientX-origin[0],dy=e.clientY-origin[1];
+   cue(Math.max(Math.abs(dx),Math.abs(dy))<18?-1:swipeDirection(dx,dy));
+ });
  listen(boardHost,'pointerup',e=>{
    if(!origin||e.pointerId!==pointerId)return;
    const [x,y]=origin;cancelSwipe();
    const dx=e.clientX-x,dy=e.clientY-y;
    if(Math.max(Math.abs(dx),Math.abs(dy))<18)return;
-   send({type:'slide',i:Math.abs(dx)>Math.abs(dy)?dx>0?1:3:dy>0?2:0});
+   send({type:'slide',i:swipeDirection(dx,dy)});
  });
- listen(boardHost,'keydown',e=>{const i=['ArrowUp','ArrowRight','ArrowDown','ArrowLeft'].indexOf(e.key);if(i>=0){e.preventDefault();if(!e.repeat)send({type:'slide',i})}});
+ listen(boardHost,'keydown',e=>{const i=['ArrowUp','ArrowRight','ArrowDown','ArrowLeft'].indexOf(e.key);if(i>=0){e.preventDefault();if(!e.repeat&&!busy)send({type:'slide',i})}});
  const xy=(p,n)=>`translate(${(p%n)*100}%,${Math.floor(p/n)*100}%)`;
  const pose=(s)=>{piece.src=asset('characters/'+(s.stageSolved?'penguin_win.png':'penguin_idle.png'));const n=s.stageMeta.definition.n;piece.style.transform=xy(s.state.pos,n);ring.style.transform=xy(s.state.pos,n);ring.style.opacity=s.stageSolved?'0.8':'0';};
  function refresh(s){select.value=s.stageId;prev.disabled=s.displayOrder===1;next.disabled=s.displayOrder===20;moves.textContent=`الانزلاقات: ${s.state.turns}`;progress.textContent=`الإنجاز: ${s.completed.length}/20`;undo.disabled=!s.canUndo;redo.disabled=!s.canRedo;directions.forEach(b=>b.disabled=busy||s.stageSolved);hint.disabled=busy;status.classList.toggle('won',s.stageSolved&&!busy);}
- function update(result){if(dead)return;const s=get();if(stageId!==(s.stageMeta.layoutId??s.stageId)){mountBoard(s);pose(s)}else if(result?.motion&&doc.documentElement.dataset.motion!=='reduce'&&!win.matchMedia('(prefers-reduced-motion: reduce)').matches&&typeof piece.animate==='function'){
-   stop();ring.style.opacity='0';const m=result.motion,n=s.stageMeta.definition.n,epoch=generation;busy=true;const from=xy(m.from,n),to=xy(m.to,n),duration=Math.min(680,190+m.path.length*70);piece.src=asset('characters/penguin_slide_'+dirs[m.direction]+'.webp');piece.style.transform=to;trail.style.transform=from+' rotate('+([-90,0,90,180][m.direction])+'deg)';const a=piece.animate([{transform:from},{transform:to}],{duration,easing:'cubic-bezier(.2,.65,.36,1)'});const t=trail.animate([{opacity:.52},{opacity:0}],{duration});activeAnimations=[a,t];a.finished.then(()=>{if(dead||generation!==epoch)return;busy=false;activeAnimations=[];pose(get());puff.style.transform=to;const p=puff.animate([{opacity:.65},{opacity:0}],{duration:160});activeAnimations=[p];p.finished.then(()=>{if(!dead&&generation===epoch)activeAnimations=[]}).catch(()=>{});refresh(get());if(get().stageSolved)status.textContent='أحسنت! وصلت إلى الملاذ.';}).catch(()=>{});
+ function update(result){if(dead)return;const s=get();if(stageId!==(s.stageMeta.layoutId??s.stageId)){mountBoard(s);pose(s)}else if(result?.motion&&!doc.hidden&&doc.documentElement.dataset.motion!=='reduce'&&!motionMedia.matches&&typeof piece.animate==='function'){
+   stop();ring.style.opacity='0';const m=result.motion,n=s.stageMeta.definition.n,epoch=generation;busy=true;const from=xy(m.from,n),to=xy(m.to,n),duration=Math.min(550,138+m.path.length*63);piece.src=asset('characters/penguin_slide_'+dirs[m.direction]+'.webp');piece.style.transform=to;trail.style.transform=from+' rotate('+([-90,0,90,180][m.direction])+'deg)';const a=piece.animate([{transform:from},{transform:to}],{duration,easing:'cubic-bezier(.22,.2,.34,1)'});const t=trail.animate([{opacity:0},{opacity:.55,offset:.26},{opacity:0}],{duration});activeAnimations=[a,t];a.finished.then(()=>{if(dead||generation!==epoch)return;busy=false;activeAnimations=[];pose(get());puff.style.transform=to;const p=puff.animate([{opacity:.38,scale:'.78'},{opacity:0,scale:'1.12'}],{duration:155});activeAnimations=[p];p.finished.then(()=>{if(!dead&&generation===epoch)activeAnimations=[]}).catch(()=>{});refresh(get());if(get().stageSolved)status.textContent='أحسنت! وصلت إلى الملاذ.';}).catch(()=>{});
  }else {stop();pose(s)}
  refresh(s);status.textContent=result?.message||(s.stageSolved&&!busy?'أحسنت! وصلت إلى الملاذ.':'خطّط لنقطة التوقف التالية.');}
  update();return {update,isBusy:()=>busy,dispose(){if(dead)return;dead=true;stop();abort.abort();shadow.replaceChildren();}};

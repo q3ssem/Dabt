@@ -5,3 +5,8 @@ html,body{background:#f5f1e7;color:#382c25}h1{color:#174d49;font-size:24px}butto
 /* WATER MASTER: position is committed by the engine; compositor handles glide. */
 .reef .boat{transition:none;will-change:transform}
 @media(prefers-reduced-motion:reduce){.reef .boat{transition:none!important;animation:none!important}}
+
+/* Guidance follows the held swipe, never displacing the logical boat or consuming a move. */
+.reef .boat{transform:rotate(var(--reef-lean,0deg));transform-origin:center}
+.reef .boat[data-swipe=ready]{filter:drop-shadow(0 0 3px #e9fbffd4)}
+@media(prefers-reduced-motion:reduce){.reef .boat{transform:none}}

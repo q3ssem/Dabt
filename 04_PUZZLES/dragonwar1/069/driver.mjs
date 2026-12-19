@@ -17,6 +17,13 @@ export const createDriver=options=>createLegacyDriver(options,{
 function createView({window,document,scope,send}, {render,level}) {
   const root=document.getElementById('app');
   const model=window.Engine;
+  // Reflect the actual shell setting into this shadow board (including Safari
+  // without :host-context); the OS preference is already handled by its CSS.
+  const shell=root.ownerDocument.documentElement;
+  const syncMotion=()=>root.toggleAttribute('data-steady-torches',shell.dataset.motion==='reduce');
+  syncMotion();
+  const motionObserver=new root.ownerDocument.defaultView.MutationObserver(syncMotion);
+  motionObserver.observe(shell,{attributes:true,attributeFilter:['data-motion']});
   scope.listen(root,'click',event=>{
     const button=event.target.closest('[data-action]');
     if(!button||button.disabled)return;
@@ -33,6 +40,6 @@ function createView({window,document,scope,send}, {render,level}) {
       render(root,level,state,message,{muted:true});
       root.dataset.phase=state.won?'success':error||state.error?'error':hint?'hint':'interact';
     },
-    dispose(){for(const animation of root.getAnimations({subtree:true}))animation.cancel();root.replaceChildren();}
+    dispose(){motionObserver.disconnect();for(const animation of root.getAnimations({subtree:true}))animation.cancel();root.replaceChildren();}
   };
 }

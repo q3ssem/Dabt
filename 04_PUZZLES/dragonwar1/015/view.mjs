@@ -104,10 +104,14 @@ export function createView({window,document,scope,send,assetURL}){
       if(v.sunk)cargo.style.opacity='.35';
       chart.append(cargo);
       if(!moving)continue;
+      // Anchor the cargo at its committed berth. Interpolate displacement, not
+      // left/top: the board need not lay out five cargo nodes at every frame.
+      // The authored 180 ms per segment, turn locations and sink fade stay intact.
+      const keyframe=(px,py,opacity)=>({translate:(px-endX)+'px '+(py-endY)+'px',opacity});
       const frames=[
-        {left:dockX+'px',top:y(d.starts[i])+'px',opacity:1},
-        ...v.path.map(k=>({left:x(k%d.width)+'px',top:y(Math.floor(k/d.width))+'px',opacity:1})),
-        {left:endX+'px',top:endY+'px',opacity:v.sunk?.35:1}
+        keyframe(dockX,y(d.starts[i]),1),
+        ...v.path.map(k=>keyframe(x(k%d.width),y(Math.floor(k/d.width)),1)),
+        keyframe(endX,endY,v.sunk?.35:1)
       ];
       const duration=(frames.length-1)*180;
       longest=Math.max(longest,duration);

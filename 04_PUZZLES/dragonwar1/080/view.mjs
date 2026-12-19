@@ -6,7 +6,13 @@ import level from './definition.mjs';
 export function coralTravel(path,cols,rows){
  const n=Math.max(0,path.length-1);
  const duration=Math.max(460,Math.min(2800,n*145));
- const frames=path.map(([r,c],i)=>({offset:n?i/n:0,left:((c+.5)/cols*100)+'%',top:((r+.5)/rows*100)+'%',transform:`translate(-50%,-50%) scale(${i===0?.86:i===n?.92:1})`}));
+ const frames=path.map(([r,c],i)=>{
+   const prev=path[Math.max(0,i-1)],next=path[Math.min(n,i+1)];
+   const lean=Math.max(-9,Math.min(9,(next[1]-prev[1])*5));
+   return {offset:n?i/n:0,left:((c+.5)/cols*100)+'%',top:((r+.5)/rows*100)+'%',
+     transform:`translate(-50%,-50%) rotate(${lean}deg) scale(${i===0?.86:i===n?.92:1})`,
+     easing:i===0?'cubic-bezier(.25,.1,.68,1)':i===n-1?'cubic-bezier(.2,.55,.55,1)':'linear'};
+ });
  return {duration,frames};
 }
 
@@ -97,11 +103,24 @@ function drawCurrent(trail,path,l){
   const prop=(e,k,v)=>{if(e[k]!==v)e[k]=v};const attr=(e,k,v)=>{if(e.getAttribute(k)!==v)e.setAttribute(k,v)};
   let refs,travelEffect=null,priorAttempts=0;
   const doc=root.ownerDocument,win=doc.defaultView;
+  const preference=win.matchMedia('(prefers-reduced-motion: reduce)');
   const arrivals=[];
   const turnEffects=[];
   const stopTravel=()=>{for(const a of turnEffects.splice(0))a.cancel();for(const a of arrivals.splice(0))a.cancel();travelEffect?.cancel();travelEffect=null;if(refs)refs.traveller.hidden=refs.bubbles.hidden=true};
-  const allowMotion=()=>!doc.hidden&&!win.matchMedia('(prefers-reduced-motion: reduce)').matches&&doc.documentElement.dataset.motion!=='reduce';
+  const allowMotion=()=>!doc.hidden&&!preference.matches&&doc.documentElement.dataset.motion!=='reduce';
   scope.listen(doc,'visibilitychange',()=>{if(doc.hidden)stopTravel()});
+  scope.listen(win,'resize',stopTravel);
+  scope.listen(preference,'change',stopTravel);
+  // Transform-only playback from actual laid-out cell centers. Physical path
+  // and completion remain the engine trace; resize cancels stale geometry.
+  function laidOutFrames(path,motion){
+    return path.map(([r,c],i)=>{
+      const cell=refs.byCell.get(r+','+c);
+      const f=motion.frames[i];
+      const x=cell.offsetLeft+cell.offsetWidth/2,y=cell.offsetTop+cell.offsetHeight/2;
+      return {offset:f.offset,easing:f.easing,transform:`translate(${x}px,${y}px) ${f.transform}`};
+    });
+  }
   return {
     setState(raw,action,error){
       stopTravel();
@@ -124,8 +143,9 @@ function drawCurrent(trail,path,l){
       const bubbles=document.createElement('div');
       bubbles.className='coral-bubbles'; bubbles.hidden=true;
       bubbles.setAttribute('aria-hidden','true');
+      for(const sprite of [bubbles,traveller]){sprite.style.left='0';sprite.style.top='0'}
       grid.append(trail,bubbles,traveller);
-      refs={portrait,board,status,choices,traveller,bubbles,cells:[...grid.querySelectorAll('[data-cell]')],trail,small:board.querySelector('.small'),launch:board.querySelector('#launch')};}
+      refs={portrait,board,status,choices,traveller,bubbles,cells:[...grid.querySelectorAll('[data-cell]')],trail,byCell:new Map([...grid.querySelectorAll('[data-cell]')].map(el=>[el.dataset.cell,el])),small:board.querySelector('.small'),launch:board.querySelector('#launch')};}
       for(const b of refs.choices.querySelectorAll('button')){
         prop(b,'disabled',state.started||won);
         attr(b,'aria-pressed',String(b.dataset.challenge===state.mode));
@@ -147,15 +167,15 @@ function drawCurrent(trail,path,l){
         attr(b.querySelector('.coral-gate'),'src',assetBase+'assets/g5/'+(visited.has(key)?'coral_gate_open':'coral_gate_closed')+'.webp');
       });
       drawCurrent(refs.trail,last,active);
-      if(action.type==='launch'&&state.attempts>priorAttempts&&last.length>1&&allowMotion()&&typeof refs.traveller.animate==='function'){const motion=coralTravel(last,active.cols,active.rows);refs.traveller.hidden=refs.bubbles.hidden=false;
-        arrivals.push(refs.bubbles.animate(motion.frames.map(({left,top,offset})=>({left,top,offset})),{duration:motion.duration,easing:'linear'}));
+      if(action.type==='launch'&&state.attempts>priorAttempts&&last.length>1&&allowMotion()&&typeof refs.traveller.animate==='function'){const motion=coralTravel(last,active.cols,active.rows),frames=laidOutFrames(last,motion);refs.traveller.hidden=refs.bubbles.hidden=false;
+        arrivals.push(refs.bubbles.animate(frames.map(({transform,offset,easing},i)=>({transform,offset,easing,opacity:i===0?.25:i===frames.length-1?0:.7})),{duration:motion.duration,easing:'linear'}));
         for(const cell of refs.cells){
           const badge=cell.querySelector('.checkpoint');
           if(!badge)continue;
           const step=last.findIndex(pos=>pos.join(',')===cell.dataset.cell);
           if(step>=0)arrivals.push(badge.animate([{scale:1},{scale:1.35,filter:'brightness(1.45)'},{scale:1}],{delay:Math.max(0,motion.duration*step/(last.length-1)-110),duration:220}));
         }
-        const effect=refs.traveller.animate(motion.frames,{duration:motion.duration,easing:'linear'});travelEffect=effect;effect.finished.then(()=>{if(travelEffect===effect)stopTravel()}).catch(()=>{});}priorAttempts=state.attempts;prop(refs.small,'textContent',`المحاولات المتبقية: ${(active.maxAttempts??3)-state.attempts} • المحطات: ١ ← ٢ ← ٣`);
+        const effect=refs.traveller.animate(frames,{duration:motion.duration,easing:'linear'});travelEffect=effect;effect.finished.then(()=>{if(travelEffect===effect)stopTravel()}).catch(()=>{});}priorAttempts=state.attempts;prop(refs.small,'textContent',`المحاولات المتبقية: ${(active.maxAttempts??3)-state.attempts} • المحطات: ١ ← ٢ ← ٣`);
       attr(refs.portrait,'src',assetBase+'assets/'+level.character+'_'+pose+'.png');refs.board.querySelectorAll('button').forEach(b=>prop(b,'disabled',won||state.attempts>=(active.maxAttempts??3)));prop(refs.status,'textContent',won?'أحسنت!':note||state.feedback||'تأمل القرائن قبل الاختيار.');root.dataset.state=won?'success':state.kind;refs.status.dataset.phase=won?'success':hint?'hint':error||state.kind==='error'?'error':'interact';
     },
     dispose(){stopTravel();for(const animation of root.getAnimations({subtree:true}))animation.cancel();root.replaceChildren();}

@@ -163,8 +163,8 @@
         },
         {
           "path": "03_APPLICATION/app.js",
-          "bytes": 57809,
-          "sha256": "373bf92f016a125dcc7d8e46d4de813f61c912bd84060ee62c4c2a1b2399a67c"
+          "bytes": 57812,
+          "sha256": "825a1a7d2ef52dfb34be6d57f7ea282479b1c877b82c953011e51bac711c2597"
         },
         {
           "path": "03_APPLICATION/brain-summary.js",
@@ -3072,7 +3072,7 @@
           "sha256": "5ddd5faeaf663aebc6ea57c4afa27163c9145e4fdd20a580cfd5ed048e15b349"
         }
       ],
-      "totalBytes": 36978067
+      "totalBytes": 36978070
     },
     {
       "id": "brain",
@@ -3235,8 +3235,8 @@
         },
         {
           "path": "03_APPLICATION/app.js",
-          "bytes": 57809,
-          "sha256": "373bf92f016a125dcc7d8e46d4de813f61c912bd84060ee62c4c2a1b2399a67c"
+          "bytes": 57812,
+          "sha256": "825a1a7d2ef52dfb34be6d57f7ea282479b1c877b82c953011e51bac711c2597"
         },
         {
           "path": "03_APPLICATION/brain-summary.js",
@@ -6310,8 +6310,8 @@
         },
         {
           "path": "NEUROGENESIS/art.css",
-          "bytes": 7945,
-          "sha256": "3592ed2b4aa9592a93450bb238d4ad198cb52b7682a85f25180546c4a3940bee"
+          "bytes": 10498,
+          "sha256": "3bab91f45650bc03ee1a5a4ffece35908b4ccaba6d01efb435824df6ead6bc48"
         },
         {
           "path": "NEUROGENESIS/art.mjs",
@@ -8535,8 +8535,8 @@
         },
         {
           "path": "NEUROGENESIS/classic-play.css",
-          "bytes": 2695,
-          "sha256": "e4143cdfc09b577e82d60fef088e46fc0132f5791c191cf718d2ef8c3e137a47"
+          "bytes": 3530,
+          "sha256": "0838a193f6aec3aff636e17e1ca08c28a790fe846bc6b02e7604bb6566841b13"
         },
         {
           "path": "NEUROGENESIS/classic-play.html",
@@ -9699,7 +9699,7 @@
           "sha256": "b01995cd0550266c323f39733730df55afe1c1eece81d524f8218d66cf02c855"
         }
       ],
-      "totalBytes": 68236890
+      "totalBytes": 68240281
     },
     {
       "id": "athran",
@@ -9862,8 +9862,8 @@
         },
         {
           "path": "03_APPLICATION/app.js",
-          "bytes": 57809,
-          "sha256": "373bf92f016a125dcc7d8e46d4de813f61c912bd84060ee62c4c2a1b2399a67c"
+          "bytes": 57812,
+          "sha256": "825a1a7d2ef52dfb34be6d57f7ea282479b1c877b82c953011e51bac711c2597"
         },
         {
           "path": "03_APPLICATION/brain-summary.js",
@@ -13741,7 +13741,7 @@
           "sha256": "b5cc926c5ac3192aaffe82c33d6cf16faa2f5ae68e2ef3741f3ea41066380a6f"
         }
       ],
-      "totalBytes": 109266278
+      "totalBytes": 109266281
     }
   ]
 }

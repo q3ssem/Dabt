@@ -38,36 +38,59 @@ function createView({window,document,scope,send}, {render,level}) {
     else if('place'in data)send({type:'place',len:Number(data.place)});
     else if('undo'in data)send({type:'source-undo'});
   });
+  // The candidate plank is a visual aid only: never save or dispatch while moving.
+  let preview, currentPosition=0;
+  const closeGesture=()=>{
+    const pending=gesture;
+    gesture=null;
+    if(preview){preview.remove();preview=null;}
+    if(pending&&root.hasPointerCapture(pending.id))root.releasePointerCapture(pending.id);
+  };
   if(level.number===68){
+    const overCanyon=e=>{
+      const rect=root.querySelector('.canyon').getBoundingClientRect();
+      return e.clientX>=rect.left-10&&e.clientX<=rect.right+10&&e.clientY>=rect.top-10&&e.clientY<=rect.bottom+10;
+    };
     scope.listen(root,'pointerdown',event=>{
+      if(gesture||!event.isPrimary||event.button!==0)return;
       ignoreClick=false;
       const button=event.target.closest('[data-place]');
-      if(button&&!button.disabled)gesture={id:event.pointerId,len:Number(button.dataset.place),x:event.clientX,y:event.clientY};
+      if(button&&!button.disabled)gesture={id:event.pointerId,len:Number(button.dataset.place),x:event.clientX,y:event.clientY,button};
     });
     scope.listen(root,'pointermove',event=>{
       if(!gesture||gesture.id!==event.pointerId)return;
-      if(Math.hypot(event.clientX-gesture.x,event.clientY-gesture.y)>12){
-        gesture.moving=true;
-        if(!root.hasPointerCapture(event.pointerId))root.setPointerCapture(event.pointerId);
-      }
+      if(!gesture.moving&&Math.hypot(event.clientX-gesture.x,event.clientY-gesture.y)<=12)return;
+      if(!gesture.moving){gesture.moving=true;root.setPointerCapture(event.pointerId);}
+      if(!overCanyon(event)){preview?.remove();preview=null;return;}
+      if(preview)return;
+      preview=root.ownerDocument.createElement('div');
+      preview.className='span bridge-preview';
+      preview.setAttribute('aria-hidden','true');
+      Object.assign(preview.style,{left:currentPosition/level.target*100+'%',width:Math.max(0,Math.min(gesture.len,level.target-currentPosition))/level.target*100+'%',opacity:'.55',pointerEvents:'none'});
+      const image=gesture.button.querySelector('img').cloneNode(false);image.alt='';preview.append(image);
+      root.querySelector('.bridge-track').append(preview);
     });
     scope.listen(root,'pointerup',event=>{
       if(!gesture||gesture.id!==event.pointerId)return;
       const start=gesture;
-      gesture=null;
-      if(!start.moving)return;
+      closeGesture();
+      if(!start.moving)return; // A tap still uses the original click handler, once.
       ignoreClick=true;
-      const rect=root.querySelector('.canyon').getBoundingClientRect();
-      if(event.clientX>=rect.left-10&&event.clientX<=rect.right+10&&event.clientY>=rect.top-10&&event.clientY<=rect.bottom+10){
-        send({type:'place',len:start.len});
-      }
+      if(overCanyon(event))send({type:'place',len:start.len});
     },true);
-    const cancel=e=>{if(gesture?.id===e.pointerId){gesture=null;ignoreClick=false}};scope.listen(root,'pointercancel',cancel);scope.listen(root,'lostpointercapture',cancel);
+    const cancel=e=>{if(gesture&&(!e||gesture.id===e.pointerId)){ignoreClick=!!gesture.moving;closeGesture();}};
+    scope.listen(root,'pointercancel',cancel);
+    // Switching capture from the original tray image bubbles a lost event to root.
+    // Only the root losing its own capture actually cancels this drag.
+    scope.listen(root,'lostpointercapture',e=>{if(e.target===root)cancel(e);});
+    scope.listen(root.ownerDocument.defaultView,'blur',()=>cancel());
+    scope.listen(root.ownerDocument,'visibilitychange',()=>{if(root.ownerDocument.hidden)cancel();});
   }
   return {
     setState(raw,action,error){
       const state=model.snapshot(raw);
-      if(action.type==='reset')gesture=null;
+      currentPosition=state.pos;
+      if(action.type==='reset')closeGesture();
       const hint=action.type==='hint';
       const notice=state.won?'أحسنت! اكتمل التحدي.':error||(hint?model.hint(raw):action.type==='reset'?'بدأت محاولة جديدة.':'');
       const pose=state.won?'success':error?'concerned':hint?'thinking':'welcome';
@@ -75,6 +98,6 @@ function createView({window,document,scope,send}, {render,level}) {
       render(root,level,state,notice,pose);
       root.dataset.phase=state.won?'success':error?'error':hint?'hint':'interact';
     },
-    dispose(){gesture=null;for(const animation of root.getAnimations({subtree:true}))animation.cancel();root.replaceChildren();}
+    dispose(){closeGesture();for(const animation of root.getAnimations({subtree:true}))animation.cancel();root.replaceChildren();}
   };
 }

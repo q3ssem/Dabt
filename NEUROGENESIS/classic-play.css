@@ -13,3 +13,18 @@ html[data-ml-classic-direct] #stage>.res .rbtns .ghost{background:transparent!im
 html[data-ml-classic-direct]:not([data-contrast="high"]) #stage>.intro #go,html[data-ml-classic-direct]:not([data-contrast="high"]) #stage>.res #ag{background:#f4e8c9 url("./WAVE_3/road-training-assets/idle.webp") center/100% 100% no-repeat!important;border:1px solid #ad9564!important;box-shadow:none!important;color:#263e3d!important;min-height:56px;width:100%;max-width:260px;margin-inline:auto;box-sizing:border-box;transition:none!important;}
 html[data-ml-classic-direct]:not([data-contrast="high"]) #stage>.intro #go:active:not(:disabled),html[data-ml-classic-direct]:not([data-contrast="high"]) #stage>.res #ag:active:not(:disabled){background-image:url("./WAVE_3/road-training-assets/down.webp")!important;background-color:#245c54!important;color:#fffdf1!important;}
 html[data-ml-classic-direct]:not([data-contrast="high"]) #stage>.intro #go:disabled,html[data-ml-classic-direct]:not([data-contrast="high"]) #stage>.res #ag:disabled{background-image:url("./WAVE_3/road-training-assets/disabled.webp")!important;background-color:#d4d2c7!important;color:#46514e!important;opacity:1!important;}
+
+/* Press feedback only for intro/results. The Classic capsule also has a
+   bare start button underneath #stage when the overall play panel is idle.
+   Some live games reuse #go, so the idle gate must not be removed. */
+html[data-ml-classic-direct] :is(#play.dx-idle #stage>#go,#stage>.intro #go,#stage>.res #ag):focus-visible{
+  outline:3px solid currentColor;outline-offset:3px;
+}
+@media (prefers-reduced-motion:no-preference){
+  html[data-ml-classic-direct]:not([data-contrast="high"]) :is(#play.dx-idle #stage>#go,#stage>.intro #go,#stage>.res #ag):enabled{
+    scale:1;transition:scale 120ms cubic-bezier(.2,.65,.3,1)!important;
+  }
+  html[data-ml-classic-direct]:not([data-contrast="high"]) :is(#play.dx-idle #stage>#go,#stage>.intro #go,#stage>.res #ag):enabled:active{
+    scale:.973;transition-duration:75ms!important;
+  }
+}

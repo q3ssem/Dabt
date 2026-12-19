@@ -57,3 +57,7 @@ header{top:51px}#choices{top:131px}#modeLabel{top:145px}
 .clue{background-image:url('assets/w02-organic-r03/clue_panel.png')!important;background-size:100% 100%!important;padding:14px 20px 10px}
 #footer button{background:url('assets/w02-organic-r03/button.png') center/100% 100% no-repeat}
 #tray .tool{height:58px}
+
+/* Drop cues never extend the engine's actual slot hit target. */
+.socket.drop-ready{filter:drop-shadow(0 0 5px #217c71);outline:2px solid #217c71;outline-offset:-4px;border-radius:50%}
+.socket.drop-blocked{outline:2px dashed #9e4538;outline-offset:-4px;border-radius:50%}

@@ -38,9 +38,32 @@ export function createAbyssalView({
   const valveRefs = [];
   const pipeRefs = [];
   let domBuildsCount = 0;
-  let drag = null; let lastAngles=null;
-  const cancel = () => { if (!drag) return; const d=drag; drag=null; try { if(d.btn.hasPointerCapture(d.id)) d.btn.releasePointerCapture(d.id); } catch {} };
-  const doc=machineEl.ownerDocument; doc.addEventListener("visibilitychange",cancel,{signal}); doc.defaultView?.addEventListener("blur",cancel,{signal});
+  let drag=null,lastAngles=null,lastMaxRate=1;
+  const doc=machineEl.ownerDocument,win=doc.defaultView;
+  const preference=win.matchMedia('(prefers-reduced-motion: reduce)');
+  const motionAllowed=()=>!doc.hidden&&!preference.matches&&doc.documentElement.dataset.motion!=='reduce';
+  const writeAngle=(wheel,angle)=>{wheel.style.transform=`rotate(${angle.toFixed(2)}deg)`};
+  function release(restore=true){
+    if(!drag)return;
+    const d=drag;drag=null;
+    if(d.follows){
+      // The preview is already in the composited frame. Return toward the
+      // committed value using the existing wheel transition, not a second turn.
+      win.getComputedStyle(d.wheel).transform;
+      d.wheel.style.removeProperty('transition');
+      if(restore)writeAngle(d.wheel,lastAngles[d.i]);
+    }
+    try{if(d.btn.hasPointerCapture(d.id))d.btn.releasePointerCapture(d.id)}catch{}
+  }
+  function stopTransient(){
+    release();
+    for(const vr of valveRefs)for(const a of vr.rateEl.getAnimations())a.cancel();
+    for(const pr of pipeRefs)for(const segment of pr.el.children)for(const a of segment.getAnimations())a.cancel();
+  }
+  doc.addEventListener('visibilitychange',()=>{if(doc.hidden)stopTransient()},{signal});
+  win.addEventListener('blur',stopTransient,{signal});
+  win.addEventListener('resize',stopTransient,{signal});
+  preference.addEventListener('change',stopTransient,{signal});
 
   // Pause underwater animations cleanly when backgrounded
   if (typeof document !== 'undefined' && stageRootEl) {
@@ -172,26 +195,45 @@ export function createAbyssalView({
       arrow.textContent=arrows[i];
       btn.append(body, wheel, dirEl, rateEl, arrow);
 
-      // Tap (+1) and horizontal swipe (left = -1, right = +1)
+      // Retain the same drag intent thresholds and exactly one command.
+      // The wheel follows horizontally for at most one visual detent; engine
+      // rates, forecasts, pipe states and sound change only on dispatch.
       btn.addEventListener('pointerdown', ev => {
-        if (drag || !ev.isPrimary || ev.button!==0 || btn.disabled) return;
-        drag={id:ev.pointerId,x:ev.clientX,y:ev.clientY,btn,tap:true};
+        if(drag||!ev.isPrimary||ev.button!==0||btn.disabled)return;
+        drag={id:ev.pointerId,x:ev.clientX,y:ev.clientY,btn,wheel,i,tap:true,follows:false};
         try{btn.setPointerCapture(ev.pointerId)}catch{}
-      }, {signal});
-      // Returning to the starting point after dragging is not a fresh tap.
-      btn.addEventListener('pointermove', ev => {
-        if (drag?.id!==ev.pointerId || !drag.tap || drag.btn!==btn) return;
-        if (Math.hypot(ev.clientX-drag.x,ev.clientY-drag.y)>12) drag.tap=false;
-      }, {signal});
-      btn.addEventListener('pointerup', ev => {
-        if (!drag || drag.id!==ev.pointerId || drag.btn!==btn) return;
-        const dx=ev.clientX-drag.x, dy=ev.clientY-drag.y;
-        const tap=drag.tap && Math.hypot(dx,dy)<=12;
-        cancel();
-        if(Math.abs(dy)>12 && Math.abs(dy)>=Math.abs(dx))return;
-        if(Math.abs(dx)>22 || tap) turn(i,dx < -22 ? -1 : 1);
-      }, {signal});
-      for(const event of ['pointercancel','lostpointercapture'])btn.addEventListener(event,ev=>{if(drag?.id===ev.pointerId)cancel()},{signal});
+      },{signal});
+      btn.addEventListener('pointermove',ev=>{
+        const d=drag;
+        if(!d||d.id!==ev.pointerId||d.btn!==btn)return;
+        const dx=ev.clientX-d.x,dy=ev.clientY-d.y;
+        if(Math.hypot(dx,dy)>12)d.tap=false;
+        if(!motionAllowed())return;
+        if(Math.abs(dy)>12&&Math.abs(dy)>=Math.abs(dx)){
+          if(d.follows)writeAngle(wheel,lastAngles[i]);
+          return;
+        }
+        if(!d.follows&&Math.abs(dx)<3)return;
+        if(!d.follows){
+          d.follows=true;
+          wheel.style.transition='none';
+        }
+        const detent=360/(lastMaxRate+1);
+        writeAngle(wheel,lastAngles[i]+Math.max(-1,Math.min(1,dx/34))*detent);
+      },{signal});
+      btn.addEventListener('pointerup',ev=>{
+        if(!drag||drag.id!==ev.pointerId||drag.btn!==btn)return;
+        const dx=ev.clientX-drag.x,dy=ev.clientY-drag.y;
+        const tap=drag.tap&&Math.hypot(dx,dy)<=12;
+        const commit=!(Math.abs(dy)>12&&Math.abs(dy)>=Math.abs(dx))&&(Math.abs(dx)>22||tap);
+        const followed=drag.follows;
+        release(!commit);
+        if(commit){
+          turn(i,dx < -22 ? -1 : 1);
+          if(followed)writeAngle(wheel,lastAngles[i]);
+        }
+      },{signal});
+      for(const event of ['pointercancel','lostpointercapture'])btn.addEventListener(event,ev=>{if(drag?.id===ev.pointerId)release()},{signal});
       btn.addEventListener('click',ev=>{if(ev.detail===0&&!btn.disabled)turn(i,1)},{signal});
       btn.addEventListener('keydown',ev=>{if(btn.disabled)return;if(['ArrowLeft','ArrowRight',' ','Enter'].includes(ev.key)){ev.preventDefault();turn(i,ev.key==='ArrowLeft'?-1:1)}},{signal});
 
@@ -222,7 +264,9 @@ export function createAbyssalView({
   const write=(node,key,value)=>{if(node[key]!==value)node[key]=value;};
   function update(snap) {
     if (!built) build();
-    if(snap.reset){cancel();select(0);}
+    if(snap.reset||snap.isSolved)stopTransient();
+    if(snap.reset)select(0);
+    lastMaxRate=snap.maxRate;
     minus.disabled = snap.isSolved;
     const total=snap.rates.reduce((a,b)=>a+b,0);
     const max=4*snap.maxRate;
@@ -247,7 +291,8 @@ export function createAbyssalView({
       tr.root.classList.toggle('is-overflow', lvl < 0 || lvl > snap.tankCapacity);
 
       const vr = valveRefs[i];
-      write(vr.wheel.style,'transform',`rotate(${snap.wheelAngles[i].toFixed(2)}deg)`);
+      if(!(drag?.i===i&&drag.follows&&lastAngles[i]===snap.wheelAngles[i]))
+        write(vr.wheel.style,'transform',`rotate(${snap.wheelAngles[i].toFixed(2)}deg)`);
       write(vr.btn.dataset,'flow',String(snap.rates[i]));
       const glow=String(snap.rates[i]/Math.max(1,snap.maxRate??6));if(vr.btn.style.getPropertyValue('--flow-glow')!==glow)vr.btn.style.setProperty('--flow-glow',glow);
       if(lastAngles&&lastAngles[i]!==snap.wheelAngles[i]&&!snap.isSolved){for(const a of vr.rateEl.getAnimations())a.cancel();if(!doc.hidden&&!doc.defaultView.matchMedia('(prefers-reduced-motion: reduce)').matches&&doc.documentElement.dataset.motion!=='reduce'&&typeof vr.rateEl.animate==='function')vr.rateEl.animate([{opacity:.68},{opacity:1}],{duration:360,easing:'ease-out'});}
@@ -282,8 +327,7 @@ export function createAbyssalView({
   }
 
   function dispose() {
-    for(const vr of valveRefs)for(const a of vr.rateEl.getAnimations())a.cancel();
-    cancel();
+    stopTransient();
     controller.abort();
     machineEl.replaceChildren();
     built = false;

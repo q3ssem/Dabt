@@ -268,13 +268,21 @@ export function createAquaticBoardView({
     }
   }
 
-  function patchTile(i, snap) {
+  function patchTile(i, snap, acceptedTurn = false) {
     const ref = tileRefs[i];
     if (!ref) return;
 
     const totalTurns = ref.baseRot + snap.turns[i];
     const angle = totalTurns * 90;
     if (ref.lastAngle !== angle) {
+      // G5 supplies press styling; its generic transition would otherwise make
+      // the native 90-degree rotor jump. Restore only the artwork's authored
+      // easing on a real rotation. Restore/reset/hidden/reduced remain instant.
+      const doc = ref.rotor.ownerDocument;
+      const smooth = acceptedTurn && ref.lastAngle !== null && !doc.hidden
+        && doc.documentElement.dataset.motion !== 'reduce'
+        && !doc.defaultView.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      ref.rotor.style.transition = smooth ? 'transform 190ms cubic-bezier(.22,1,.36,1)' : 'none';
       ref.rotor.style.transform = `rotate(${angle}deg)`;
       ref.lastAngle = angle;
     }
@@ -337,7 +345,7 @@ export function createAquaticBoardView({
     if (meta.dirtyTiles && meta.dirtyTiles.size > 0 && !meta.fullRefresh) {
       clearHintHighlight();
       for (const idx of meta.dirtyTiles) {
-        patchTile(idx, snap);
+        patchTile(idx, snap, meta.type === 'rotate');
         interactionPatchesCount += 1;
       }
     } else {

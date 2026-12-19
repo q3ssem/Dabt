@@ -17,10 +17,11 @@ const arrows=['↑','↗','→','↘','↓','↙','←','↖'];const colors=['#8
     return element;
   }
   const prop=(e,k,v)=>{if(e[k]!==v)e[k]=v};const attr=(e,k,v)=>{if(e.getAttribute(k)!==v)e.setAttribute(k,v)};
-  let refs;
+  let refs,cancelAim=()=>{},releasedHeading=null;
   return {
     setState(raw,action,error){
       for(const animation of root.getAnimations({subtree:true}))animation.cancel();
+      cancelAim();
       const state=model.snapshot(raw);
       const won=model.won(raw);
       const hint=action.type==='hint';
@@ -38,18 +39,51 @@ const arrows=['↑','↗','→','↘','↓','↙','←','↖'];const colors=['#8
   const line=map.ownerDocument.createElementNS(ns,'image');line.setAttribute('href',art(['solid','dash','dot'][i]));line.setAttribute('preserveAspectRatio','none');
   line.setAttribute('stroke',color);line.setAttribute('stroke-width',2.7);line.setAttribute('stroke-dasharray',['none','6 3','2 3'][i]);plot.append(line);return line;
  });
- let pointer=null;
+ let pointer=null,aimHeading=null;
+ const needle=comp.querySelector('img'),doc=comp.ownerDocument,win=doc.defaultView;
+ const preference=win.matchMedia('(prefers-reduced-motion: reduce)');
+ const headingAt=e=>{
+   const rect=comp.getBoundingClientRect(),dx=e.clientX-rect.left-rect.width/2,dy=e.clientY-rect.top-rect.height/2;
+   return {degrees:Math.atan2(dx,-dy)*180/Math.PI,radius:Math.hypot(dx,dy)};
+ };
+ const mayFollow=()=>!doc.hidden&&!preference.matches&&doc.documentElement.dataset.motion!=='reduce';
+ function endAim(restore=true){
+   const id=pointer;
+   pointer=null;aimHeading=null;
+   if(restore){
+     needle.style.transition=mayFollow()?'transform 120ms ease-out':'none';
+     needle.style.transform=`rotate(${Number(needle.dataset.degrees||0)}deg)`;
+     needle.style.opacity=needle.dataset.unset==='1'?'.35':'1';
+   }
+   if(id!==null){try{if(comp.hasPointerCapture(id))comp.releasePointerCapture(id)}catch{}}
+ }
+ cancelAim=()=>{if(pointer!==null)endAim()};
  scope.listen(comp,'pointerdown',e=>{
-  if(e.target.closest('button')||!e.isPrimary)return;
-  pointer=e.pointerId;comp.setPointerCapture(pointer);
+  if(pointer!==null||e.target.closest('button')||!e.isPrimary||(e.pointerType==='mouse'&&e.button!==0)||comp.querySelector('button:disabled'))return;
+  pointer=e.pointerId;
+  try{comp.setPointerCapture(pointer)}catch{}
  });
- scope.listen(comp,'pointercancel',()=>pointer=null);
- scope.listen(comp,'lostpointercapture',()=>pointer=null);
+ scope.listen(comp,'pointermove',e=>{
+  if(pointer!==e.pointerId||!mayFollow())return;
+  const {degrees,radius}=headingAt(e);
+  if(radius<12)return;
+  const from=aimHeading??Number(needle.dataset.degrees||0);
+  aimHeading=from+((degrees-from+540)%360+360)%360-180;
+  needle.style.transition='none';
+  needle.style.opacity='1';
+  needle.style.transform=`rotate(${aimHeading}deg)`;
+ });
+ for(const name of ['pointercancel','lostpointercapture'])scope.listen(comp,name,e=>{if(pointer===e.pointerId)endAim()});
+ scope.listen(doc,'visibilitychange',()=>{if(doc.hidden)cancelAim()});
+ for(const name of ['blur','resize'])scope.listen(win,name,cancelAim);
+ scope.listen(preference,'change',cancelAim);
  scope.listen(comp,'pointerup',e=>{
   if(pointer!==e.pointerId)return;
-  pointer=null;
-  const rect=comp.getBoundingClientRect(),dx=e.clientX-rect.left-rect.width/2,dy=e.clientY-rect.top-rect.height/2;
-  if(Math.hypot(dx,dy)>30)send({type:'bearing',d:(Math.round(Math.atan2(dx,-dy)*4/Math.PI)+8)%8});
+  const {degrees,radius}=headingAt(e);
+  if(radius<=30){endAim();return}
+  releasedHeading=aimHeading;
+  endAim(false);
+  send({type:'bearing',d:(Math.round(degrees/45)+8)%8});
  });
  const readout=document.createElement('output');readout.className='bearing-readout';comp.append(readout);
  const landmarks=[...map.querySelectorAll('.landmark')].map(b=>{const id=Number(b.id.slice(3)),name=b.textContent.slice(0,-1);b.innerHTML='';const text=document.createTextNode(level.landmarks[id].name+'؟');const label=document.createElement('span');label.append(text);b.append(sprite(['moon','sun','star'][id],'royal-symbol'),label);const temp=document.createElement('span');temp.innerHTML=directionIcon(0);const svg=temp.firstElementChild;svg.style.display='none';b.append(svg);return {b,id,text,svg}});
@@ -69,17 +103,19 @@ const arrows=['↑','↗','→','↘','↓','↙','←','↖'];const colors=['#8
  refs.landmarks.forEach(({b,id,text,svg})=>{const d=state.bearings[id];b.classList.toggle('selected',state.active===id);prop(text,'nodeValue',level.landmarks[id].name+(d===null?'؟':''));prop(svg.style,'display',d===null?'none':'');if(d!==null)prop(svg.style,'transform',`rotate(${d*45}deg)`)});
  refs.lands.forEach(({b,r,c,text,dots})=>{const k=r+','+c;b.classList.toggle('crossing',rays.every(ray=>ray.has(k)));prop(text,'nodeValue',state.hit===k?'✓':state.dug.includes(k)?'×':'·');dots.forEach((dot,j)=>prop(dot.style,'display',rays[j].has(k)?'':'none'))});
  const doc=refs.compass.ownerDocument,css=refs.compass.style;
- const start=Number(refs.compass.dataset.degrees||0);
+ const start=releasedHeading??Number(refs.compass.dataset.degrees||0);
+ releasedHeading=null;
  const target=(angle??0)*45;
  const spin=angle!=null&&refs.compass.dataset.landmark===String(state.active)&&action.type==='bearing'&&!error&&!doc.hidden&&doc.documentElement.dataset.motion!=='reduce'&&!doc.defaultView.matchMedia('(prefers-reduced-motion:reduce)').matches;
  const heading=spin?start+((target-start+540)%360+360)%360-180:target;
  refs.compass.dataset.degrees=String(heading);
  refs.compass.dataset.landmark=String(state.active);
+ refs.compass.dataset.unset=angle==null?'1':'0';
  css.transition=spin?'transform 80ms ease-out':'none';
  css.opacity=angle==null?'.35':'1';
  prop(css,'transform',`rotate(${heading}deg)`);refs.bearings.forEach((b,d)=>{const selected=state.bearings[state.active]===d;b.classList.toggle('selected',selected);attr(b,'aria-pressed',String(selected))});prop(refs.small,'textContent',`المعلم: ${level.landmarks[state.active].name} • الحفر المتبقي: ${2-state.dug.length}`);
       attr(refs.portrait,'src',assetBase+'assets/'+level.character+'_'+pose+'.png');refs.board.querySelectorAll('button').forEach(b=>prop(b,'disabled',won));prop(refs.status,'textContent',won?'أحسنت!':note||state.feedback||'تأمل القرائن قبل الاختيار.');root.dataset.state=won?'success':state.kind;refs.status.dataset.phase=won?'success':hint?'hint':error||state.kind==='error'?'error':'interact';
     },
-    dispose(){for(const animation of root.getAnimations({subtree:true}))animation.cancel();root.replaceChildren();}
+    dispose(){cancelAim();for(const animation of root.getAnimations({subtree:true}))animation.cancel();root.replaceChildren();}
   };
 }

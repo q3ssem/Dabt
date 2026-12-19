@@ -10,3 +10,6 @@ main{overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;padding-bott
 
 /* Owner V14: retain the full shoreline and tree. */
 .lake{height:430px;background-size:100% 100%;background-position:center;background-repeat:no-repeat}.lake-labels{background:transparent;text-shadow:0 1px 2px #fff8e8}
+
+/* Preserve scene position and identity; suppress decorative travel only. */
+main[data-p72-still] .event-object{animation:none!important}

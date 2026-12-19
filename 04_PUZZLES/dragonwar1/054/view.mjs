@@ -14,8 +14,27 @@ function mount(root,dispatch,opts,playSound=()=>{}){
  function renderBodies(world){for(const body of world.bodies){body.el.style.width=body.el.style.height=(body.r*2)+'px';body.el.style.left=(body.x-body.r)+'px';body.el.style.top=(body.y-body.r)+'px';body.el.style.transform=`rotate(${body.spin}deg)`;}}
  function settle(world){const {bodies,W,H}=world;const g=0.33;let hit=false;for(const a of bodies){a.vy+=g;a.vx*=.96;a.vy*=.988;a.x+=a.vx;a.y+=a.vy;a.spin*=.96;if(a.x<a.r){a.x=a.r;a.vx=Math.abs(a.vx)*.28}if(a.x>W-a.r){a.x=W-a.r;a.vx=-Math.abs(a.vx)*.28}if(a.y>H-a.r){if(a.vy>2.5)hit=true;a.y=H-a.r;a.vy=-Math.abs(a.vy)*.24;a.vx*=.72;}if(a.y<a.r){a.y=a.r;a.vy=Math.max(0,a.vy)}}
  for(let k=0;k<5;k++){for(let i=0;i<bodies.length;i++)for(let j=i+1;j<bodies.length;j++){let a=bodies[i],b=bodies[j],dx=b.x-a.x,dy=b.y-a.y,dist=Math.hypot(dx,dy),min=a.r+b.r-1.4;if(dist<min){if(dist<.01){dx=.01;dy=0;dist=.01}let nx=dx/dist,ny=dy/dist,p=(min-dist)*.51;a.x-=nx*p;a.y-=ny*p;b.x+=nx*p;b.y+=ny*p;let rel=(b.vx-a.vx)*nx+(b.vy-a.vy)*ny;if(rel<0){let impulse=-rel*.54;a.vx-=impulse*nx;a.vy-=impulse*ny;b.vx+=impulse*nx;b.vy+=impulse*ny;if(-rel>2.5)hit=true}}}for(const a of bodies){a.x=Math.max(a.r,Math.min(W-a.r,a.x));a.y=Math.max(a.r,Math.min(H-a.r,a.y));}}return hit;}
- function tick(){let active=false;for(const w of worlds.values()){if(w.frames>0){let hit=settle(w);if(hit&&w.frames>8&&performance.now()-w.lastSound>110){w.lastSound=performance.now();playSound('contact')}w.frames--;renderBodies(w);active ||= w.frames>0}}physicsRAF=active?requestAnimationFrame(tick):0;}
- function loads(places){for(const [pan,key] of [[panL,'L'],[panR,'R']]){const load=pan.querySelector('.load'),ids=places.map((p,i)=>p===key?i+1:0).filter(Boolean),old=worlds.get(key),W=load.clientWidth,H=load.clientHeight;if(old&&old.ids.join(',')===ids.join(',')&&old.W===W&&old.H===H)continue;load.replaceChildren();let cols=ids.length<=1?1:ids.length<=3?ids.length:ids.length<=8?4:5;let rows=Math.ceil(ids.length/cols);const r=Math.min(ids.length===1?25:19,(W-4)/(2*cols),(H-3)/(2*rows));const world={ids,W,H,bodies:[],frames:reduced()?0:95,lastSound:0};ids.forEach((id,i)=>{let el=document.createElement('span');el.className='load-object';el.dataset.object=id;let label=document.createElement('b');label.textContent=id;el.append(label);load.append(el);let prior=old?.bodies.find(b=>b.id===id),row=Math.floor(i/cols),n=Math.min(cols,ids.length-row*cols),slot=i%cols,x=W/2+(slot-(n-1)/2)*(r*2),y=H-r-row*(r*2);let body={id,el,r,x:prior?Math.max(r,Math.min(W-r,prior.x)):x,y:prior?Math.max(r,Math.min(H-r,prior.y)):Math.max(r,y-(reduced()?0:18)),vx:0,vy:0,spin:0};if(!prior&&!reduced()){body.vx=(i%2?-.3:.3);body.spin=i%2?4:-4}world.bodies.push(body)});worlds.set(key,world);if(reduced()){for(let i=0;i<45;i++)settle(world)}renderBodies(world)}previousPlaces=[...places];if(!physicsRAF&&[...worlds.values()].some(w=>w.frames>0))physicsRAF=requestAnimationFrame(tick);}
+ // Keep the visual contact solver at its authored 60 Hz regardless of panel Hz.
+ // Retain residual time between frames; bound catch-up after stalls, never score here.
+ const simStep=1000/60;
+ let lastSimFrame=null,carry=0;
+ function tick(now){
+  carry+=lastSimFrame===null?simStep:Math.min(4*simStep,Math.max(0,now-lastSimFrame));
+  lastSimFrame=now;
+  const steps=Math.min(4,Math.floor((carry+1e-7)/simStep));
+  carry=Math.max(0,carry-steps*simStep);
+  let active=false;
+  for(const w of worlds.values()){
+   if(w.frames<=0)continue;
+   let hit=false;
+   for(let k=0;k<steps && w.frames>0;k++){hit=settle(w)||hit;w.frames--;}
+   if(hit&&w.frames>7&&performance.now()-w.lastSound>110){w.lastSound=performance.now();playSound('contact')}
+   if(steps)renderBodies(w);
+   active ||= w.frames>0;
+  }
+  physicsRAF=active?requestAnimationFrame(tick):0;
+ }
+ function loads(places){for(const [pan,key] of [[panL,'L'],[panR,'R']]){const load=pan.querySelector('.load'),ids=places.map((p,i)=>p===key?i+1:0).filter(Boolean),old=worlds.get(key),W=load.clientWidth,H=load.clientHeight;if(old&&old.ids.join(',')===ids.join(',')&&old.W===W&&old.H===H)continue;load.replaceChildren();let cols=ids.length<=1?1:ids.length<=3?ids.length:ids.length<=8?4:5;let rows=Math.ceil(ids.length/cols);const r=Math.min(ids.length===1?25:19,(W-4)/(2*cols),(H-3)/(2*rows));const world={ids,W,H,bodies:[],frames:reduced()?0:95,lastSound:0};ids.forEach((id,i)=>{let el=document.createElement('span');el.className='load-object';el.dataset.object=id;let label=document.createElement('b');label.textContent=id;el.append(label);load.append(el);let prior=old?.bodies.find(b=>b.id===id),row=Math.floor(i/cols),n=Math.min(cols,ids.length-row*cols),slot=i%cols,x=W/2+(slot-(n-1)/2)*(r*2),y=H-r-row*(r*2);let body={id,el,r,x:prior?Math.max(r,Math.min(W-r,prior.x)):x,y:prior?Math.max(r,Math.min(H-r,prior.y)):Math.max(r,y-(reduced()?0:18)),vx:0,vy:0,spin:0};if(!prior&&!reduced()){body.vx=(i%2?-.3:.3);body.spin=i%2?4:-4}world.bodies.push(body)});worlds.set(key,world);if(reduced()){for(let i=0;i<45;i++)settle(world)}renderBodies(world)}previousPlaces=[...places];if(!physicsRAF&&[...worlds.values()].some(w=>w.frames>0)){lastSimFrame=null;carry=0;physicsRAF=requestAnimationFrame(tick);}}
  // Mount the twelve inventory nodes once; update only affected attributes.
  coins.innerHTML=Array.from({length:12},(_,i)=>`<button class="coin" data-i="${i+1}" data-object="${i+1}"><span class="object-number">${i+1}</span></button>`).join('');
  coinNodes=[...coins.children];

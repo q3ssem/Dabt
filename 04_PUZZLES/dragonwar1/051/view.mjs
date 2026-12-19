@@ -42,9 +42,16 @@ function mount(root,l,s,win){let html='<p class="instruction">أكملي انع�
       feedback.textContent=current.won?'أحسنت! اكتمل التحدي.':error||
         (action.type==='hint'?model.hint(raw):invalid?'راجع: '+review(current.state,level).join('، '):'');
       feedback.dataset.phase=feedback.dataset.kind=current.won?'success':error||invalid?'error':action.type==='hint'?'hint':'interact';
-      if(action.type==='sail'&&prior?.side!==current.state.side&&!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        const boat=game.querySelector('.raft');
-        boat?.animate([{transform:`translateX(${current.state.side ? -42 : 42}px)`},{transform:'translateX(0)'}],{duration:280,easing:'ease-out'});
+      // A committed tile flip, not a boat move. Leave the hit target stationary
+      // and never animate during restore, an invalid action or reduced motion.
+      if(action.type==='flip'&&!error&&prior&&prior.cells[action.i]!==current.state.cells[action.i]){
+        const doc=game.ownerDocument;
+        if(!doc.hidden&&doc.documentElement.dataset.motion!=='reduce'&&
+           !doc.defaultView.matchMedia('(prefers-reduced-motion: reduce)').matches){
+          const img=refs.cells[action.i]?.querySelector('img');
+          img?.animate?.([{transform:'scaleX(.84)'},{transform:'scaleX(1)'}],
+            {duration:115,easing:'cubic-bezier(.2,.75,.3,1)'});
+        }
       }
     },
     dispose(){for(const animation of game.getAnimations({subtree:true}))animation.cancel();game.replaceChildren();}

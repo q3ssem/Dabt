@@ -39,3 +39,11 @@
 .rush .actions{position:absolute;left:29px;right:29px;top:622px;display:flex;gap:6px}
 .rush .actions button{flex:1;color:#42311f!important}
 @media(prefers-reduced-motion:reduce){.rush .exit::before{transition:none}}
+
+/* Direct manipulation is 1:1. Only the untravelled fraction of a cell settles. */
+.rush .grid .car{transition:transform var(--rush-settle,115ms) cubic-bezier(.18,.70,.2,1)}
+.rush .grid .car:active{scale:none}
+.rush .grid .car.dragging{transition:none;will-change:transform}
+.rush .grid .car.dragging.at-stop{filter:drop-shadow(0 1px 1px #3d2f1f75)}
+.rush.reduce-motion .grid .car{transition:none}
+@media(prefers-reduced-motion:reduce){.rush .grid .car{transition:none}}

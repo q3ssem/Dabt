@@ -3,7 +3,25 @@ export function mountView(c){const {root,d,send,doc}=c,{el,on,svg,feedback}=help
 // compatibility click. Cancel only this board's winning touch sequence.
 let touchWon=false;
 on(grid,'touchend',e=>{if(touchWon&&e.cancelable)e.preventDefault()},{passive:false});
-on(grid,'pointerdown',e=>{let k=find(e);if(k===null||gesture)return;e.preventDefault();gesture={id:e.pointerId,last:k};grid.setPointerCapture(e.pointerId);send({type:'cell',args:[k]})});on(grid,'pointermove',e=>{if(gesture?.id!==e.pointerId)return;let k=find(e);if(k!==null&&k!==gesture.last){gesture.last=k;send({type:'cell',args:[k]})}});function cancelGesture(){
+on(grid,'pointerdown',e=>{let k=find(e);if(k===null||gesture)return;e.preventDefault();gesture={id:e.pointerId,last:k,x:e.clientX,y:e.clientY};grid.setPointerCapture(e.pointerId);send({type:'cell',args:[k]})});on(grid,'pointermove',e=>{
+ if(gesture?.id!==e.pointerId)return;
+ const k=find(e),prev=gesture.last;
+ if(k!==null&&k!==prev){
+   const step=prev===null?0:Math.floor(k/n)===Math.floor(prev/n)?Math.sign(k-prev):k%n===prev%n?Math.sign(k-prev)*n:0;
+   const count=step?Math.abs((k-prev)/step):0,between=[];
+   // Recover only a straight, continuous sweep through measured empty tiles.
+   // Do not bridge outside the board, cross other routes/endpoints or infer a corner.
+   for(let j=1;j<count;j++){
+     const expected=prev+j*step, t=j/count;
+     const seen=find({clientX:gesture.x+(e.clientX-gesture.x)*t,clientY:gesture.y+(e.clientY-gesture.y)*t});
+     if(seen!==expected||cells[seen].classList.contains('occupied')||d.ends.some(pair=>pair.includes(seen))){between.length=0;break;}
+     between.push(seen);
+   }
+   for(const tile of between)send({type:'cell',args:[tile]});
+   send({type:'cell',args:[k]});
+ }
+ if(gesture){gesture.last=k;gesture.x=e.clientX;gesture.y=e.clientY;}
+});function cancelGesture(){
  const id=gesture?.id;gesture=null;
  if(id!==undefined&&grid.hasPointerCapture(id))grid.releasePointerCapture(id);
 }
