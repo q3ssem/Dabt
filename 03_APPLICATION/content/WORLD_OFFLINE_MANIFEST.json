@@ -148,8 +148,8 @@
         },
         {
           "path": "02_CORE/tone.js",
-          "bytes": 9736,
-          "sha256": "26afcb70107c2e3b647c1ff89a0c1e515650d8e28f0dcad9ceaa790c0d539e5b"
+          "bytes": 9695,
+          "sha256": "b4b5ccda423a5e8b19d5e89a05005a2298b9bc6cff569091d33a20c83870a5fb"
         },
         {
           "path": "02_CORE/verified-import.js",
@@ -982,11 +982,6 @@
           "sha256": "72894abccf245e9b5990488e551fb7dfcb87a6e1bb06ac133b0e4b75a70ccac3"
         },
         {
-          "path": "03_APPLICATION/ui/art/omega/menu/pz_aroot.webp",
-          "bytes": 91374,
-          "sha256": "d25bfb89c4676a64e1a97107318a8cd446ba25b7240a6f010117288f7ad38d4b"
-        },
-        {
           "path": "03_APPLICATION/ui/art/omega/menu/pz_ashade.webp",
           "bytes": 61756,
           "sha256": "6133e139edf8d9455feb5b4fa7d077bfc1698cb90e4c6afe12beabf7196481bd"
@@ -1428,8 +1423,8 @@
         },
         {
           "path": "03_APPLICATION/ui/g5-puzzles.js",
-          "bytes": 46119,
-          "sha256": "93d8a0de4df9de3afacc4e9988592ca14e4418e52e45d639bc0e4c0b15da15bf"
+          "bytes": 45533,
+          "sha256": "3aabc2dda82db9e148894a66954be384e6f877188d83e1d0990f693e0818c269"
         },
         {
           "path": "03_APPLICATION/ui/g5-sea-sprites.js",
@@ -1443,8 +1438,8 @@
         },
         {
           "path": "03_APPLICATION/ui/icons.js",
-          "bytes": 12230,
-          "sha256": "bf72ff6632ca64c68ee826ca640dd79ccd6d3f11119b8e490e3f7269aa189d98"
+          "bytes": 12151,
+          "sha256": "07541a8cddd75f533df7024b42d90eaf1e1a43cd8497d8242e896698828ab617"
         },
         {
           "path": "03_APPLICATION/ui/offline-library.js",
@@ -3102,7 +3097,7 @@
           "sha256": "5ddd5faeaf663aebc6ea57c4afa27163c9145e4fdd20a580cfd5ed048e15b349"
         }
       ],
-      "totalBytes": 37559432
+      "totalBytes": 37467352
     },
     {
       "id": "brain",
@@ -3250,8 +3245,8 @@
         },
         {
           "path": "02_CORE/tone.js",
-          "bytes": 9736,
-          "sha256": "26afcb70107c2e3b647c1ff89a0c1e515650d8e28f0dcad9ceaa790c0d539e5b"
+          "bytes": 9695,
+          "sha256": "b4b5ccda423a5e8b19d5e89a05005a2298b9bc6cff569091d33a20c83870a5fb"
         },
         {
           "path": "02_CORE/verified-import.js",
@@ -4084,11 +4079,6 @@
           "sha256": "72894abccf245e9b5990488e551fb7dfcb87a6e1bb06ac133b0e4b75a70ccac3"
         },
         {
-          "path": "03_APPLICATION/ui/art/omega/menu/pz_aroot.webp",
-          "bytes": 91374,
-          "sha256": "d25bfb89c4676a64e1a97107318a8cd446ba25b7240a6f010117288f7ad38d4b"
-        },
-        {
           "path": "03_APPLICATION/ui/art/omega/menu/pz_ashade.webp",
           "bytes": 61756,
           "sha256": "6133e139edf8d9455feb5b4fa7d077bfc1698cb90e4c6afe12beabf7196481bd"
@@ -4530,8 +4520,8 @@
         },
         {
           "path": "03_APPLICATION/ui/g5-puzzles.js",
-          "bytes": 46119,
-          "sha256": "93d8a0de4df9de3afacc4e9988592ca14e4418e52e45d639bc0e4c0b15da15bf"
+          "bytes": 45533,
+          "sha256": "3aabc2dda82db9e148894a66954be384e6f877188d83e1d0990f693e0818c269"
         },
         {
           "path": "03_APPLICATION/ui/g5-sea-sprites.js",
@@ -4545,8 +4535,8 @@
         },
         {
           "path": "03_APPLICATION/ui/icons.js",
-          "bytes": 12230,
-          "sha256": "bf72ff6632ca64c68ee826ca640dd79ccd6d3f11119b8e490e3f7269aa189d98"
+          "bytes": 12151,
+          "sha256": "07541a8cddd75f533df7024b42d90eaf1e1a43cd8497d8242e896698828ab617"
         },
         {
           "path": "03_APPLICATION/ui/offline-library.js",
@@ -8819,7 +8809,7 @@
           "sha256": "b01995cd0550266c323f39733730df55afe1c1eece81d524f8218d66cf02c855"
         }
       ],
-      "totalBytes": 62567992
+      "totalBytes": 62475912
     },
     {
       "id": "athran",
@@ -8967,8 +8957,8 @@
         },
         {
           "path": "02_CORE/tone.js",
-          "bytes": 9736,
-          "sha256": "26afcb70107c2e3b647c1ff89a0c1e515650d8e28f0dcad9ceaa790c0d539e5b"
+          "bytes": 9695,
+          "sha256": "b4b5ccda423a5e8b19d5e89a05005a2298b9bc6cff569091d33a20c83870a5fb"
         },
         {
           "path": "02_CORE/verified-import.js",
@@ -9801,11 +9791,6 @@
           "sha256": "72894abccf245e9b5990488e551fb7dfcb87a6e1bb06ac133b0e4b75a70ccac3"
         },
         {
-          "path": "03_APPLICATION/ui/art/omega/menu/pz_aroot.webp",
-          "bytes": 91374,
-          "sha256": "d25bfb89c4676a64e1a97107318a8cd446ba25b7240a6f010117288f7ad38d4b"
-        },
-        {
           "path": "03_APPLICATION/ui/art/omega/menu/pz_ashade.webp",
           "bytes": 61756,
           "sha256": "6133e139edf8d9455feb5b4fa7d077bfc1698cb90e4c6afe12beabf7196481bd"
@@ -10247,8 +10232,8 @@
         },
         {
           "path": "03_APPLICATION/ui/g5-puzzles.js",
-          "bytes": 46119,
-          "sha256": "93d8a0de4df9de3afacc4e9988592ca14e4418e52e45d639bc0e4c0b15da15bf"
+          "bytes": 45533,
+          "sha256": "3aabc2dda82db9e148894a66954be384e6f877188d83e1d0990f693e0818c269"
         },
         {
           "path": "03_APPLICATION/ui/g5-sea-sprites.js",
@@ -10262,8 +10247,8 @@
         },
         {
           "path": "03_APPLICATION/ui/icons.js",
-          "bytes": 12230,
-          "sha256": "bf72ff6632ca64c68ee826ca640dd79ccd6d3f11119b8e490e3f7269aa189d98"
+          "bytes": 12151,
+          "sha256": "07541a8cddd75f533df7024b42d90eaf1e1a43cd8497d8242e896698828ab617"
         },
         {
           "path": "03_APPLICATION/ui/offline-library.js",
@@ -12891,7 +12876,7 @@
           "sha256": "b5cc926c5ac3192aaffe82c33d6cf16faa2f5ae68e2ef3741f3ea41066380a6f"
         }
       ],
-      "totalBytes": 109847643
+      "totalBytes": 109755563
     }
   ]
 }

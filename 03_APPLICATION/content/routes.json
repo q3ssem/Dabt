@@ -469,17 +469,8 @@
           "bindingStatus": "identity-match-awaiting-engine"
         },
         {
-          "id": "pz_aroot",
-          "order": 6,
-          "title": "ممرات راعي الجذور",
-          "region": "غابة الجذور السماوية",
-          "hero": "رواء",
-          "puzzleId": "pz_aroot",
-          "bindingStatus": "identity-match-awaiting-engine"
-        },
-        {
           "id": "pz_aring",
-          "order": 7,
+          "order": 6,
           "title": "شجرة الأسماء",
           "region": "غابة الجذور السماوية",
           "hero": "ورد",
@@ -488,7 +479,7 @@
         },
         {
           "id": "pz_ashade",
-          "order": 8,
+          "order": 7,
           "title": "ساعة الظل",
           "region": "صحراء الزجاج الأسود",
           "hero": "نهى",
@@ -497,7 +488,7 @@
         },
         {
           "id": "pz_aswarm",
-          "order": 9,
+          "order": 8,
           "title": "سرب البياض",
           "region": "صحراء الزجاج الأسود",
           "hero": "رواء",
@@ -506,7 +497,7 @@
         },
         {
           "id": "pz_aecho",
-          "order": 10,
+          "order": 9,
           "title": "مصدر الصوت",
           "region": "وادي الأصداء السابقة",
           "hero": "ورد",
@@ -515,7 +506,7 @@
         },
         {
           "id": "pz_avsong",
-          "order": 11,
+          "order": 10,
           "title": "الوادي يغني",
           "region": "وادي الأصداء السابقة",
           "hero": "ورد",
@@ -524,7 +515,7 @@
         },
         {
           "id": "pz_agiant",
-          "order": 12,
+          "order": 11,
           "title": "عادات العمالقة",
           "region": "مراعي العمالقة النائمة",
           "hero": "رواء",
@@ -533,7 +524,7 @@
         },
         {
           "id": "pz_aherd",
-          "order": 13,
+          "order": 12,
           "title": "عبور القطيع",
           "region": "مراعي العمالقة النائمة",
           "hero": "رواء",
@@ -542,7 +533,7 @@
         },
         {
           "id": "pz_abridge",
-          "order": 14,
+          "order": 13,
           "title": "جسور الضباب",
           "region": "بحر السماء الداخلي",
           "hero": "رواء",
@@ -551,7 +542,7 @@
         },
         {
           "id": "pz_asilent",
-          "order": 15,
+          "order": 14,
           "title": "الماء الصافي",
           "region": "بحر السماء الداخلي",
           "hero": "نهى",
@@ -560,7 +551,7 @@
         },
         {
           "id": "pz_alayer",
-          "order": 16,
+          "order": 15,
           "title": "طبقات الزمن",
           "region": "الغابة المتحجرة",
           "hero": "نهى",
@@ -569,7 +560,7 @@
         },
         {
           "id": "pz_acity",
-          "order": 17,
+          "order": 16,
           "title": "المدينة الحية",
           "region": "الغابة المتحجرة",
           "hero": "نهى",
@@ -578,7 +569,7 @@
         },
         {
           "id": "pz_asong",
-          "order": 18,
+          "order": 17,
           "title": "أغاني الأعماق",
           "region": "بحر المخلوقات المهاجرة",
           "hero": "ورد",
@@ -587,7 +578,7 @@
         },
         {
           "id": "pz_aflow",
-          "order": 19,
+          "order": 18,
           "title": "مفترقات التيار",
           "region": "بحر المخلوقات المهاجرة",
           "hero": "نهى",
@@ -596,7 +587,7 @@
         },
         {
           "id": "pz_arelic",
-          "order": 20,
+          "order": 19,
           "title": "أرشيف الآثار الأولى",
           "region": "قلب أَثْرَان",
           "hero": "ورد",
@@ -605,7 +596,7 @@
         },
         {
           "id": "pz_aheart",
-          "order": 21,
+          "order": 20,
           "title": "قلب أَثْرَان",
           "region": "قلب أَثْرَان",
           "hero": "رواء",
@@ -972,7 +963,6 @@
         "pz_alight",
         "pz_acur",
         "pz_ashell",
-        "pz_aroot",
         "pz_aring",
         "pz_ashade",
         "pz_aswarm",
@@ -1451,13 +1441,6 @@
     {
       "id": "pz_ashell",
       "title": "أغنية الأصداف",
-      "sourceGroup": "atheran",
-      "sourcePage": 26,
-      "visibility": "normal"
-    },
-    {
-      "id": "pz_aroot",
-      "title": "ممرات راعي الجذور",
       "sourceGroup": "atheran",
       "sourcePage": 26,
       "visibility": "normal"

@@ -934,22 +934,6 @@
    "policy": "menu-only"
   },
   {
-   "game": "pz_aroot",
-   "kind": "puzzle",
-   "cues": {
-    "entry": {},
-    "exit": {}
-   },
-   "visual": {
-    "scene": {
-     "path": "04_PUZZLES/dragonwar1/019/assets/experience/art/L01_BACKGROUND.webp",
-     "sha256": "5806c8f0952fb2b7980b7d907c67f73b895ee48c10624e93e3027f4aedd5109b",
-     "bytes": 591444
-    }
-   },
-   "policy": "menu-only"
-  },
-  {
    "game": "pz_ashade",
    "kind": "puzzle",
    "cues": {

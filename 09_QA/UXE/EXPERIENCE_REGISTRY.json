@@ -7,29 +7,29 @@
   "maxCues": 6
  },
  "summary": {
-  "total": 133,
+  "total": 132,
   "byKind": {
-   "puzzle": 77,
+   "puzzle": 76,
    "neurogenesis": 16,
    "classic": 40
   },
   "art": {
-   "approved": 77,
+   "approved": 76,
    "awaiting-delivery": 56
   },
   "sound": {
-   "approved": 133
+   "approved": 132
   },
   "soundTriggersReady": 236,
   "soundTriggersNeedHook": 0,
-  "scopeCues": 310,
+  "scopeCues": 308,
   "policies": {
    "play": 40,
-   "menu-only": 37,
+   "menu-only": 36,
    "phoenix": 16,
    "classic-hooks": 40
   },
-  "approved": 133
+  "approved": 132
  },
  "characters": {
   "expected": 48,
@@ -13693,136 +13693,6 @@
      ],
      "needHook": []
     }
-   }
-  },
-  {
-   "id": "pz_aroot",
-   "kind": "puzzle",
-   "title": "ممرات راعي الجذور",
-   "world": "atheran",
-   "mechanic": "step",
-   "offlineUnit": {
-    "type": "engine-package",
-    "package": "04_PUZZLES/dragonwar1/019",
-    "experienceDir": "04_PUZZLES/dragonwar1/019/assets/experience",
-    "builder": "TITAN/tools/build-engine-packages.mjs"
-   },
-   "current": {
-    "art": [
-     {
-      "path": "04_PUZZLES/dragonwar1/019/assets/experience/art/L01_BACKGROUND.webp",
-      "sha256": "5806c8f0952fb2b7980b7d907c67f73b895ee48c10624e93e3027f4aedd5109b",
-      "bytes": 591444
-     },
-     {
-      "path": "04_PUZZLES/dragonwar1/019/assets/g5/glowing_sap_seed.webp",
-      "sha256": "750373ddec3f3919900650977e3823b20c7a3a1bceb0672f95975a31b733507c",
-      "bytes": 36798
-     },
-     {
-      "path": "04_PUZZLES/dragonwar1/019/assets/g5/lotus_goal_blossom.webp",
-      "sha256": "df2bc389a24b53e0a0ad981808681939f51984d8190388bd761f6b0b21005d9f",
-      "bytes": 41224
-     },
-     {
-      "path": "04_PUZZLES/dragonwar1/019/assets/g5/mangrove_root_curved.webp",
-      "sha256": "c29ebcc29cf95336dba3e29130bf476f2cb91f02c566fe21e3908236da9f9f2c",
-      "bytes": 37128
-     },
-     {
-      "path": "04_PUZZLES/dragonwar1/019/assets/g5/mangrove_root_straight.webp",
-      "sha256": "4920d42fbef741b48c9a4316a46befa67b3f2d65ca45613bfc91dd89f2829b78",
-      "bytes": 35230
-     },
-     {
-      "path": "04_PUZZLES/dragonwar1/019/assets/g5/root_modular_straight.webp",
-      "sha256": "6962bbc8ad1141efa385110f322edfa341edf99ded90b5eb877fa04f36ecb6e7",
-      "bytes": 22000
-     },
-     {
-      "path": "04_PUZZLES/dragonwar1/019/assets/g5/sandy_bank_tuft.webp",
-      "sha256": "66b6c6447ee1bba28a9b67d7c6a4e0ea942f36395e1dc93e4b427232fb1494a8",
-      "bytes": 42198
-     },
-     {
-      "path": "04_PUZZLES/dragonwar1/019/assets/g5/soil_canal_tile_seamless.webp",
-      "sha256": "797a8d7a35a78ec265dbfa2240521fe5bdf2fc847d024d0add9ff5ac041827a6",
-      "bytes": 44508
-     },
-     {
-      "path": "04_PUZZLES/dragonwar1/019/assets/living-root-long.png",
-      "sha256": "22b61f8c587286e19e705c13ee691a5f57529666e39de55512679b1b1af28282",
-      "bytes": 200154
-     },
-     {
-      "path": "04_PUZZLES/dragonwar1/019/assets/living-root-short.png",
-      "sha256": "331c3acd964065bc6902c95520c91cc7f5a00c8f7dc22a26a07231b853a2b7dc",
-      "bytes": 78414
-     },
-     {
-      "path": "04_PUZZLES/dragonwar1/019/assets/mangrove-bank.png",
-      "sha256": "2039567e91aeaf5e675df317fb3891b599363cfd628f119f33152226e88a2f66",
-      "bytes": 289611
-     },
-     {
-      "path": "04_PUZZLES/dragonwar1/019/assets/mangrove-water.png",
-      "sha256": "9d369dfd7eb007e3c4540f803c7fcc1a53c6abc81e3c124bfe8d94c9d6d1f7ab",
-      "bytes": 581052
-     },
-     {
-      "path": "04_PUZZLES/dragonwar1/019/assets/ward_full.png",
-      "sha256": "306a6aaa40fb03db01d048ef8441368a734c32a590c0ecea97efeeada7a42743",
-      "bytes": 50898
-     }
-    ],
-    "audio": []
-   },
-   "triggers": {
-    "engage": "shell host.dispatch wrapper (accepted action only)",
-    "settle": "end of the engine's own animations after an accepted action",
-    "finish": "host.onCheckpoint victory (once per completion)",
-    "entry": "puzzle opened from the menu (menu-only contract)"
-   },
-   "contract": {
-    "policy": "menu-only",
-    "scopeCues": 2,
-    "material": "طوف وجذور وماء",
-    "note": "قائمة فقط",
-    "listeningReview": false
-   },
-   "work": {
-    "visual": {
-     "latest": "BG77",
-     "status": "VERIFIED",
-     "runtimeFiles": 1,
-     "runtimeBytes": null,
-     "intake": "OMEGA_INTAKE_131220262154.json",
-     "history": [
-      "BG77:VERIFIED",
-      "R01:VERIFIED"
-     ]
-    },
-    "sound": null,
-    "background": {
-     "workshop": "awaiting-delivery",
-     "role": "scene",
-     "note": "replaces the board background only (role scene); pieces, text and controls stay"
-    },
-    "approved": {
-     "at": "2026-12-13T21:48:00+03:00",
-     "visualRoles": [
-      "scene"
-     ],
-     "cues": [
-      "entry",
-      "exit"
-     ]
-    }
-   },
-   "readiness": {
-    "art": "approved",
-    "sound": "approved",
-    "soundTriggers": null
    }
   },
   {

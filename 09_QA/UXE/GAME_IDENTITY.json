@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "count": 133,
+ "count": 132,
  "games": [
   {
    "id": "pz_rid",
@@ -731,18 +731,6 @@
     "type": "engine-package",
     "package": "04_PUZZLES/dragonwar1/021",
     "experienceDir": "04_PUZZLES/dragonwar1/021/assets/experience",
-    "builder": "TITAN/tools/build-engine-packages.mjs"
-   }
-  },
-  {
-   "id": "pz_aroot",
-   "kind": "puzzle",
-   "title": "ممرات راعي الجذور",
-   "world": "atheran",
-   "offlineUnit": {
-    "type": "engine-package",
-    "package": "04_PUZZLES/dragonwar1/019",
-    "experienceDir": "04_PUZZLES/dragonwar1/019/assets/experience",
     "builder": "TITAN/tools/build-engine-packages.mjs"
    }
   },
