@@ -163,8 +163,8 @@
         },
         {
           "path": "03_APPLICATION/app.js",
-          "bytes": 61926,
-          "sha256": "59d22a19351d55d0bfca693217e7c00174424295bfb5c5924f936bab0c2c51ea"
+          "bytes": 63320,
+          "sha256": "438f4b8690b291eda0fa8b5ff07d36ef408ae685e203010673d561dc9a337542"
         },
         {
           "path": "03_APPLICATION/brain-summary.js",
@@ -223,8 +223,8 @@
         },
         {
           "path": "03_APPLICATION/style.css",
-          "bytes": 9533,
-          "sha256": "58e71da083c6dab51deba004900032e104c0f1030e21a52d6d712b3ae3a3aab6"
+          "bytes": 9871,
+          "sha256": "0ce2818e93f6363a808544638dbaf26c8ecd332636e5fb89a6a154410f8eae90"
         },
         {
           "path": "03_APPLICATION/titan-integration.js",
@@ -1357,6 +1357,26 @@
           "sha256": "af0e1986aa275501bc0b8789e0232af648b4ede4f2355e848692ace5e4a42dad"
         },
         {
+          "path": "03_APPLICATION/ui/compact-board-layout.js",
+          "bytes": 10932,
+          "sha256": "4261e4ef2b2485d9e12d143595176741e8956a2d550c5db6ca7f5b240415151e"
+        },
+        {
+          "path": "03_APPLICATION/ui/compact-extensions.js",
+          "bytes": 4060,
+          "sha256": "d1cf314b614bca6579be14a113b7f9485dfa3071f6fd63889b7eacd7d2eb4628"
+        },
+        {
+          "path": "03_APPLICATION/ui/compact-extra-boards.js",
+          "bytes": 1959,
+          "sha256": "1e2ee4166fc0b8e458a9a4f7f3276a51ea3bd39d2169206bddec5bb41ada4ac8"
+        },
+        {
+          "path": "03_APPLICATION/ui/compact-special-boards.js",
+          "bytes": 10291,
+          "sha256": "76763c850e15005ebae19a159153556e8d566e2b4da074689654df3406e7df0e"
+        },
+        {
           "path": "03_APPLICATION/ui/completion.js",
           "bytes": 4334,
           "sha256": "d3f03ce8fec9c2b522ee9293a7010695477b982c68e687c50415967845105538"
@@ -1428,13 +1448,13 @@
         },
         {
           "path": "03_APPLICATION/ui/omega-scene-anchor.js",
-          "bytes": 2819,
-          "sha256": "0a825a7ba096f7bc0043c1f909f0c8a54eae403d809f5542f5c01f49607c3ed5"
+          "bytes": 3407,
+          "sha256": "012173867eb30cb718d5cb8c1bd4b5e2127fc1f34688a0308ce58d2ab67d1c82"
         },
         {
           "path": "03_APPLICATION/ui/omega-swipe.js",
-          "bytes": 3593,
-          "sha256": "eacde9e944be8e11cff1b65e5e0e38fc9493c6954296a5416a0e56622b0b8172"
+          "bytes": 3885,
+          "sha256": "366640ff09cb310fcbfd0bacca00153b0695e1e8dfde5f45739e72f5830944de"
         },
         {
           "path": "03_APPLICATION/ui/omega-ui.css",
@@ -1452,9 +1472,14 @@
           "sha256": "d8405ab486b91103995d1e9348531dcd414d68940dd6c94f03476c7b653b2c5c"
         },
         {
+          "path": "03_APPLICATION/ui/runtime-fit-puzzle.js",
+          "bytes": 4237,
+          "sha256": "80ac622e074b61f57146ac95f8d2aa4c0b3a357614f13d976cc2cb9df1fcbaa2"
+        },
+        {
           "path": "03_APPLICATION/ui/runtime-fit.js",
-          "bytes": 2771,
-          "sha256": "646603c9bb5ecf9ee0941dcdb7ccb123726f09c6347df30c6b147ec650d0dc5f"
+          "bytes": 1472,
+          "sha256": "2bdd3b00daca9613ad86e2000d342368e2d19c8549ada273d93f9a562d54d293"
         },
         {
           "path": "03_APPLICATION/ui/stage-gate.js",
@@ -3072,7 +3097,7 @@
           "sha256": "5ddd5faeaf663aebc6ea57c4afa27163c9145e4fdd20a580cfd5ed048e15b349"
         }
       ],
-      "totalBytes": 36982204
+      "totalBytes": 37014996
     },
     {
       "id": "brain",
@@ -3235,8 +3260,8 @@
         },
         {
           "path": "03_APPLICATION/app.js",
-          "bytes": 61926,
-          "sha256": "59d22a19351d55d0bfca693217e7c00174424295bfb5c5924f936bab0c2c51ea"
+          "bytes": 63320,
+          "sha256": "438f4b8690b291eda0fa8b5ff07d36ef408ae685e203010673d561dc9a337542"
         },
         {
           "path": "03_APPLICATION/brain-summary.js",
@@ -3295,8 +3320,8 @@
         },
         {
           "path": "03_APPLICATION/style.css",
-          "bytes": 9533,
-          "sha256": "58e71da083c6dab51deba004900032e104c0f1030e21a52d6d712b3ae3a3aab6"
+          "bytes": 9871,
+          "sha256": "0ce2818e93f6363a808544638dbaf26c8ecd332636e5fb89a6a154410f8eae90"
         },
         {
           "path": "03_APPLICATION/titan-integration.js",
@@ -4429,6 +4454,26 @@
           "sha256": "af0e1986aa275501bc0b8789e0232af648b4ede4f2355e848692ace5e4a42dad"
         },
         {
+          "path": "03_APPLICATION/ui/compact-board-layout.js",
+          "bytes": 10932,
+          "sha256": "4261e4ef2b2485d9e12d143595176741e8956a2d550c5db6ca7f5b240415151e"
+        },
+        {
+          "path": "03_APPLICATION/ui/compact-extensions.js",
+          "bytes": 4060,
+          "sha256": "d1cf314b614bca6579be14a113b7f9485dfa3071f6fd63889b7eacd7d2eb4628"
+        },
+        {
+          "path": "03_APPLICATION/ui/compact-extra-boards.js",
+          "bytes": 1959,
+          "sha256": "1e2ee4166fc0b8e458a9a4f7f3276a51ea3bd39d2169206bddec5bb41ada4ac8"
+        },
+        {
+          "path": "03_APPLICATION/ui/compact-special-boards.js",
+          "bytes": 10291,
+          "sha256": "76763c850e15005ebae19a159153556e8d566e2b4da074689654df3406e7df0e"
+        },
+        {
           "path": "03_APPLICATION/ui/completion.js",
           "bytes": 4334,
           "sha256": "d3f03ce8fec9c2b522ee9293a7010695477b982c68e687c50415967845105538"
@@ -4500,13 +4545,13 @@
         },
         {
           "path": "03_APPLICATION/ui/omega-scene-anchor.js",
-          "bytes": 2819,
-          "sha256": "0a825a7ba096f7bc0043c1f909f0c8a54eae403d809f5542f5c01f49607c3ed5"
+          "bytes": 3407,
+          "sha256": "012173867eb30cb718d5cb8c1bd4b5e2127fc1f34688a0308ce58d2ab67d1c82"
         },
         {
           "path": "03_APPLICATION/ui/omega-swipe.js",
-          "bytes": 3593,
-          "sha256": "eacde9e944be8e11cff1b65e5e0e38fc9493c6954296a5416a0e56622b0b8172"
+          "bytes": 3885,
+          "sha256": "366640ff09cb310fcbfd0bacca00153b0695e1e8dfde5f45739e72f5830944de"
         },
         {
           "path": "03_APPLICATION/ui/omega-ui.css",
@@ -4524,9 +4569,14 @@
           "sha256": "d8405ab486b91103995d1e9348531dcd414d68940dd6c94f03476c7b653b2c5c"
         },
         {
+          "path": "03_APPLICATION/ui/runtime-fit-puzzle.js",
+          "bytes": 4237,
+          "sha256": "80ac622e074b61f57146ac95f8d2aa4c0b3a357614f13d976cc2cb9df1fcbaa2"
+        },
+        {
           "path": "03_APPLICATION/ui/runtime-fit.js",
-          "bytes": 2771,
-          "sha256": "646603c9bb5ecf9ee0941dcdb7ccb123726f09c6347df30c6b147ec650d0dc5f"
+          "bytes": 1472,
+          "sha256": "2bdd3b00daca9613ad86e2000d342368e2d19c8549ada273d93f9a562d54d293"
         },
         {
           "path": "03_APPLICATION/ui/stage-gate.js",
@@ -8759,7 +8809,7 @@
           "sha256": "b01995cd0550266c323f39733730df55afe1c1eece81d524f8218d66cf02c855"
         }
       ],
-      "totalBytes": 61990178
+      "totalBytes": 62022970
     },
     {
       "id": "athran",
@@ -8922,8 +8972,8 @@
         },
         {
           "path": "03_APPLICATION/app.js",
-          "bytes": 61926,
-          "sha256": "59d22a19351d55d0bfca693217e7c00174424295bfb5c5924f936bab0c2c51ea"
+          "bytes": 63320,
+          "sha256": "438f4b8690b291eda0fa8b5ff07d36ef408ae685e203010673d561dc9a337542"
         },
         {
           "path": "03_APPLICATION/brain-summary.js",
@@ -8982,8 +9032,8 @@
         },
         {
           "path": "03_APPLICATION/style.css",
-          "bytes": 9533,
-          "sha256": "58e71da083c6dab51deba004900032e104c0f1030e21a52d6d712b3ae3a3aab6"
+          "bytes": 9871,
+          "sha256": "0ce2818e93f6363a808544638dbaf26c8ecd332636e5fb89a6a154410f8eae90"
         },
         {
           "path": "03_APPLICATION/titan-integration.js",
@@ -10116,6 +10166,26 @@
           "sha256": "af0e1986aa275501bc0b8789e0232af648b4ede4f2355e848692ace5e4a42dad"
         },
         {
+          "path": "03_APPLICATION/ui/compact-board-layout.js",
+          "bytes": 10932,
+          "sha256": "4261e4ef2b2485d9e12d143595176741e8956a2d550c5db6ca7f5b240415151e"
+        },
+        {
+          "path": "03_APPLICATION/ui/compact-extensions.js",
+          "bytes": 4060,
+          "sha256": "d1cf314b614bca6579be14a113b7f9485dfa3071f6fd63889b7eacd7d2eb4628"
+        },
+        {
+          "path": "03_APPLICATION/ui/compact-extra-boards.js",
+          "bytes": 1959,
+          "sha256": "1e2ee4166fc0b8e458a9a4f7f3276a51ea3bd39d2169206bddec5bb41ada4ac8"
+        },
+        {
+          "path": "03_APPLICATION/ui/compact-special-boards.js",
+          "bytes": 10291,
+          "sha256": "76763c850e15005ebae19a159153556e8d566e2b4da074689654df3406e7df0e"
+        },
+        {
           "path": "03_APPLICATION/ui/completion.js",
           "bytes": 4334,
           "sha256": "d3f03ce8fec9c2b522ee9293a7010695477b982c68e687c50415967845105538"
@@ -10187,13 +10257,13 @@
         },
         {
           "path": "03_APPLICATION/ui/omega-scene-anchor.js",
-          "bytes": 2819,
-          "sha256": "0a825a7ba096f7bc0043c1f909f0c8a54eae403d809f5542f5c01f49607c3ed5"
+          "bytes": 3407,
+          "sha256": "012173867eb30cb718d5cb8c1bd4b5e2127fc1f34688a0308ce58d2ab67d1c82"
         },
         {
           "path": "03_APPLICATION/ui/omega-swipe.js",
-          "bytes": 3593,
-          "sha256": "eacde9e944be8e11cff1b65e5e0e38fc9493c6954296a5416a0e56622b0b8172"
+          "bytes": 3885,
+          "sha256": "366640ff09cb310fcbfd0bacca00153b0695e1e8dfde5f45739e72f5830944de"
         },
         {
           "path": "03_APPLICATION/ui/omega-ui.css",
@@ -10211,9 +10281,14 @@
           "sha256": "d8405ab486b91103995d1e9348531dcd414d68940dd6c94f03476c7b653b2c5c"
         },
         {
+          "path": "03_APPLICATION/ui/runtime-fit-puzzle.js",
+          "bytes": 4237,
+          "sha256": "80ac622e074b61f57146ac95f8d2aa4c0b3a357614f13d976cc2cb9df1fcbaa2"
+        },
+        {
           "path": "03_APPLICATION/ui/runtime-fit.js",
-          "bytes": 2771,
-          "sha256": "646603c9bb5ecf9ee0941dcdb7ccb123726f09c6347df30c6b147ec650d0dc5f"
+          "bytes": 1472,
+          "sha256": "2bdd3b00daca9613ad86e2000d342368e2d19c8549ada273d93f9a562d54d293"
         },
         {
           "path": "03_APPLICATION/ui/stage-gate.js",
@@ -12801,7 +12876,7 @@
           "sha256": "b5cc926c5ac3192aaffe82c33d6cf16faa2f5ae68e2ef3741f3ea41066380a6f"
         }
       ],
-      "totalBytes": 109270415
+      "totalBytes": 109303207
     }
   ]
 }

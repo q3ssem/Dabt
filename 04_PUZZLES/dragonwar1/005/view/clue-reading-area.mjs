@@ -2,6 +2,17 @@
 // SCENE_REVIEW/P58_CLUE_READING_AREA.mjs. Moves the clue grid into its own page; no state, rule or save change.
 export function installClueReadingArea(app,sh,signal){
  const doc=app.ownerDocument;
+ // Responsive presentation scoped to this puzzle's own shadow tree.
+ const shortLayout=doc.createElement('style');shortLayout.textContent=`/* P58 only. On short phones reclaim the ornamental top margin, not the tank
+   grid, touch targets, clue copy, sound or animation. Keep the review artwork. */
+@media (max-height:750px) and (orientation:portrait){
+ .ab-stage {padding-top:14px!important;padding-bottom:10px!important;gap:3px!important}
+ .ab-stage .ab-title-plaque {background:rgba(255,245,218,.91)!important;border-radius:10px;max-width:76%;margin-inline:auto}
+ .ab-stage .ab-clue-scroll {background:rgba(255,245,218,.94)!important;border-radius:10px}
+ /* Reading is a genuine alternate view; retain all clues and the return control. */
+ .ab-stage:has(.ab-clue-page:not([hidden])) > :is(.ab-clue-scroll,.ab-machine,.ab-telemetry,.ab-controls){display:none!important}
+}
+`;sh.append(shortLayout);
  const top=sh.querySelector('.ab-clue-scroll'), grid=top.querySelector('.ab-clue-grid');
  const launch=doc.createElement('button');launch.type='button';launch.className='ab-clue-launch';launch.textContent='القرائن';launch.setAttribute('aria-expanded','false');launch.setAttribute('aria-controls','cp-clue-page');top.append(launch);
  const page=doc.createElement('section');page.id='cp-clue-page';page.className='ab-clue-page';page.hidden=true;page.setAttribute('aria-labelledby','cp-clue-title');

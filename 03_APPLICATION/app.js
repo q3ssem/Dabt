@@ -191,17 +191,33 @@ scope.add(titan.settings.subscribe(()=>{shellAudio.setMuted(audio.muted);if(uxeG
 scope.add(()=>sonic.stop());
 scope.timeout(()=>{if(!document.hidden)for(const cue of ['navigate','back','select'])prepareCue(cue)},600);
 function navigationSound(kind='navigate'){sonic.play(kind)}
-function fitRuntime(){if(current!=='puzzle')return;const mount=screen.querySelector('.runtime-mount');if(!mount||mount.classList.contains('cr-preparing'))return;const bar=screen.querySelector('.runtime-bar'),root=mount.querySelector('.puzzle-runtime');const chrome=[...screen.children].filter(e=>e!==mount&&!e.hidden).reduce((n,e)=>{const r=e.getBoundingClientRect();const s=getComputedStyle(e);return n+r.height+(parseFloat(s.marginTop)||0)+(parseFloat(s.marginBottom)||0)},0);const height=Math.min(screen.clientHeight,window.visualViewport?.height||screen.clientHeight);const natural=Math.max(932,root?.scrollHeight||0);const f=runtimeFit(screen.clientWidth,height,chrome,natural);if(!f)return;for(const [key,value] of [['--runtime-scale',String(f.scale)],['--runtime-touch',f.touch+'px'],['--runtime-stage-height',f.stageHeight+'px']])if(screen.style.getPropertyValue(key)!==value)screen.style.setProperty(key,value);const mode=f.scroll?'scroll':'fit';if(screen.dataset.fit!==mode)screen.dataset.fit=mode;}
+function fitRuntime(){if(current!=='puzzle')return;const mount=screen.querySelector('.runtime-mount');if(!mount||mount.classList.contains('cr-preparing'))return;const bar=screen.querySelector('.runtime-bar'),root=mount.querySelector('.puzzle-runtime');const chrome=[...screen.children].filter(e=>e!==mount&&!e.hidden).reduce((n,e)=>{const r=e.getBoundingClientRect();const s=getComputedStyle(e);return n+r.height+(parseFloat(s.marginTop)||0)+(parseFloat(s.marginBottom)||0)},0);const height=Math.min(screen.clientHeight,window.visualViewport?.height||screen.clientHeight);const natural=Math.max(932,root?.scrollHeight||0);const compact=!!root?.dataset.performanceBoard&&document.documentElement.dataset.textSize!=='large'&&(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--ml-text-scale'))||1)<=1.05&&(window.visualViewport?.scale||1)<=1.05&&!screen.querySelector('[data-cr-save-error]');const f=runtimeFit(screen.clientWidth,height,chrome,natural,compact);if(!f)return;if(root?.dataset.performanceBoard)root.toggleAttribute('data-compact-board',compact&&f.stageHeight<natural);for(const [key,value] of [['--ml-compact-room',Math.max(0,Math.floor((height-chrome)/f.scale))+'px'],['--runtime-scale',String(f.scale)],['--runtime-touch',f.touch+'px'],['--runtime-stage-height',f.stageHeight+'px']])if(screen.style.getPropertyValue(key)!==value)screen.style.setProperty(key,value);const mode=f.scroll?'scroll':'fit';if(screen.dataset.fit!==mode)screen.dataset.fit=mode;}
 const fitQueue=frameCoalescer(()=>{if(!suspended&&!document.hidden)fitRuntime()},cb=>requestAnimationFrame(cb),id=>cancelAnimationFrame(id));
 const scheduleFit=()=>{if(!suspended&&!document.hidden)fitQueue.schedule()};
 const viewportObserver=new ResizeObserver(scheduleFit);viewportObserver.observe(screen);scope.add(()=>{viewportObserver.disconnect();fitQueue.cancel()});scope.listen(window,'resize',scheduleFit);if(window.visualViewport)scope.listen(window.visualViewport,'resize',scheduleFit);scope.listen(document,'visibilitychange',()=>{if(document.hidden)fitQueue.cancel();else scheduleFit()});
 const visibleProgress=()=>libraryProgress(routes,progress.list());
-let brainCountsPromise=null;
+let brainCatalogPromise=null;
 /* G5 W02: world counts read from the shipped brain-games catalog page itself (precached shell), never hard-coded. */
-let libraryGroup='multi',libraryBrainPromise=null;
+let libraryGroup='multi';
 /* UNIFIED R01: the brain games the hub actually links (a.game[data-game] + a.game.classic) with their own routes; protected games are not linked there and so are not listed. */
-function libraryBrain(){return libraryBrainPromise??=fetch('../NEUROGENESIS/index.html').then(r=>r.ok?r.text():null).then(t=>{if(!t)return null;const d=new DOMParser().parseFromString(t,'text/html'),out=[],seen=new Set();for(const a of d.querySelectorAll('a.game[data-game],a.game.classic[data-classic]')){const id=a.dataset.game||a.dataset.classic;if(!id||seen.has(id))continue;seen.add(id);out.push({id,title:a.querySelector('b')?.textContent.trim()||id,href:new URL(a.getAttribute('href'),new URL('../NEUROGENESIS/index.html',location.href)).href})}return out}).catch(()=>null).then(v=>{if(!v)libraryBrainPromise=null;return v})}
-function brainCounts(){return brainCountsPromise??=fetch('../NEUROGENESIS/index.html').then(r=>r.ok?r.text():null).then(t=>{if(!t)return null;const d=new DOMParser().parseFromString(t,'text/html');return {neuro:d.querySelectorAll('a.game[data-game]').length,classic:d.querySelectorAll('a.game.classic[data-classic]').length}}).catch(()=>null).then(v=>{if(!v)brainCountsPromise=null;return v})}
+// Both screens derive their links and counts from the exact same hub document. Share
+// the fetch + parse, and release the parsed DOM after deriving compact plain data.
+function brainCatalog(){
+ return brainCatalogPromise??=fetch('../NEUROGENESIS/index.html').then(r=>r.ok?r.text():null).then(text=>{
+  if(!text)return null;
+  const d=new DOMParser().parseFromString(text,'text/html'),games=[],seen=new Set(),base=new URL('../NEUROGENESIS/index.html',location.href);
+  let neuro=0,classic=0;
+  for(const a of d.querySelectorAll('a.game[data-game],a.game.classic[data-classic]')){
+   if(a.hasAttribute('data-game'))neuro++;
+   if(a.matches('.classic[data-classic]'))classic++;
+   const id=a.dataset.game||a.dataset.classic;if(!id||seen.has(id))continue;
+   seen.add(id);games.push({id,title:a.querySelector('b')?.textContent.trim()||id,href:new URL(a.getAttribute('href'),base).href});
+  }
+  return {games,counts:{neuro,classic}};
+ }).catch(()=>null).then(v=>{if(!v)brainCatalogPromise=null;return v});
+}
+const libraryBrain=()=>brainCatalog().then(v=>v?.games??null);
+const brainCounts=()=>brainCatalog().then(v=>v?.counts??null);
 function head(title,desc){const h=el('section','page-head cr-page-head');h.append(el('h2','',title),el('p','muted',desc));return h}
 function card(title,detail,number,action,icon='library',tone='neutral'){const c=button('','card cr-card',action);c.dataset.crTone=tone;c.append(/^pz_/.test(icon)?gameArt(document,icon):iconNode(document,icon));if(number!==null)c.append(el('span','number cr-count',ar(number)));const label=el('span','cr-stack cr-row-copy');label.append(el('strong','',title),el('small','',detail));c.append(label);const arrow=iconNode(document,'chevron-left');arrow.classList.add('cr-row-chevron');c.append(arrow);return c}
 function sectionItems(section){if(!sectionIndex.has(section.id))sectionIndex.set(section.id,publicItems(routes,section).filter(p=>registry.get(p.id)));return sectionIndex.get(section.id)}
@@ -323,7 +339,7 @@ mount.addEventListener('pointerdown',()=>{if(mounted&&playing)titan.stats.input(
  service.applyVisual(id,screen);
  if(!late)service.openPuzzle(id);
 };
-if(uxe)bindExperience(uxe,false);else experienceReady.then(service=>bindExperience(service,true));disposePolish();disposePolish=polishControls(mount);polishRuntimeFit(mount.querySelector('.puzzle-runtime'));if(id==='pz_aring')polishTreeChrome(mount);try{syncStageControls(mount,host.stageInfo());if(config){const cleanup=hideEmbeddedStages(mount,config,id),g=stageGate;disposeStageGate=()=>{cleanup();g.dispose();};stageGate.refresh();if(resume)screen.querySelector('.cr-stage-gate [data-resume=true]:not(:disabled)')?.click();}else enhanceStages(mount);disposeChoices=installChoiceControls(mount,{onLayout:fitRuntime})}catch(error){console.warn('runtime polish failed',id,error);if(config)stageGate?.error('تعذر تجهيز واجهة المراحل. عد إلى المكتبة وأعد المحاولة.');}const restored=host.status().restore;if(restored==='invalid'||restored==='unavailable-or-corrupt')screen.querySelector('[data-runtime-sound-status]').after(notice('تعذر استعادة سجل اللغز السابق. عُرضت بدايته دون تغيير السجل. لن يُستبدل عند الحفظ إلا بعد حفظ نسخة مطابقة منه في البيانات المحلية؛ إذا تعذرت الحماية فلن يُحفظ التقدم الجديد.'));fitRuntime();motion.measure('puzzle',openedAt);scope.frame(()=>{if(mount.isConnected)fitRuntime()});titan.resume.opened('library',id);if(!config){titan.stats.start(id);titan.stats.visibility(!document.hidden);}try{if(prefetchAllowed())titan.prefetchNext(enginePackages?.packages??[],id,routes.puzzles.filter(x=>x.visibility==='normal').map(x=>x.id),{slowFrames:motion.slow()})}catch{}}).catch(e=>{console.warn('puzzle open failed',id,String(e?.message||e),String(e?.stack||'').slice(0,300));if(!mount.isConnected||suspended)return;loading.remove();const message=String(e?.message??e),code=e?.code??e?.cause?.code,reason=code==='generation-mismatch'?'generation':/integrity|manifest/.test(message)?'version-or-integrity':code==='offline-missing'||navigator.onLine===false?'offline':'load';if(reason==='generation'&&reloadIntoCurrentGeneration())return;openFailures.push({id,reason});if(openFailures.length>32)openFailures.shift();const panel=el('section','cr-open-recovery');panel.setAttribute('role','alert');panel.append(el('p','',reason==='offline'?'ملفات اللغز غير مكتملة على الجهاز. اتصل بالإنترنت أو نزّل الحزمة من الإعدادات.':reason==='generation'?'هذه النافذة من نسخة سابقة للتطبيق. أعد التحميل لإكمال التحديث.':reason==='version-or-integrity'?'تعذر مطابقة ملفات اللغز. قد يكون هناك تحديث غير مكتمل.':'تعذر تجهيز اللغز. حاول مرة أخرى.'),(b=>{b.dataset.g5Icon='retry';return b})(button('إعادة المحاولة','cr-text-action',()=>{renderedRoute=null;showRoute()})),button('تحديث التطبيق','cr-text-action',()=>location.reload()));if(config){stageGate?.error('تعذر تجهيز المراحل.');screen.querySelector('.cr-stage-gate')?.append(panel);}else mount.replaceChildren(panel)});return;
+if(uxe)bindExperience(uxe,false);else experienceReady.then(service=>bindExperience(service,true));disposePolish();disposePolish=polishControls(mount);polishRuntimeFit(mount.querySelector('.puzzle-runtime'),scheduleFit);if(id==='pz_aring')polishTreeChrome(mount);try{syncStageControls(mount,host.stageInfo());if(config){const cleanup=hideEmbeddedStages(mount,config,id),g=stageGate;disposeStageGate=()=>{cleanup();g.dispose();};stageGate.refresh();if(resume)screen.querySelector('.cr-stage-gate [data-resume=true]:not(:disabled)')?.click();}else enhanceStages(mount);disposeChoices=installChoiceControls(mount,{onLayout:fitRuntime})}catch(error){console.warn('runtime polish failed',id,error);if(config)stageGate?.error('تعذر تجهيز واجهة المراحل. عد إلى المكتبة وأعد المحاولة.');}const restored=host.status().restore;if(restored==='invalid'||restored==='unavailable-or-corrupt')screen.querySelector('[data-runtime-sound-status]').after(notice('تعذر استعادة سجل اللغز السابق. عُرضت بدايته دون تغيير السجل. لن يُستبدل عند الحفظ إلا بعد حفظ نسخة مطابقة منه في البيانات المحلية؛ إذا تعذرت الحماية فلن يُحفظ التقدم الجديد.'));fitRuntime();motion.measure('puzzle',openedAt);scope.frame(()=>{if(mount.isConnected)fitRuntime()});titan.resume.opened('library',id);if(!config){titan.stats.start(id);titan.stats.visibility(!document.hidden);}try{if(prefetchAllowed())titan.prefetchNext(enginePackages?.packages??[],id,routes.puzzles.filter(x=>x.visibility==='normal').map(x=>x.id),{slowFrames:motion.slow()})}catch{}}).catch(e=>{console.warn('puzzle open failed',id,String(e?.message||e),String(e?.stack||'').slice(0,300));if(!mount.isConnected||suspended)return;loading.remove();const message=String(e?.message??e),code=e?.code??e?.cause?.code,reason=code==='generation-mismatch'?'generation':/integrity|manifest/.test(message)?'version-or-integrity':code==='offline-missing'||navigator.onLine===false?'offline':'load';if(reason==='generation'&&reloadIntoCurrentGeneration())return;openFailures.push({id,reason});if(openFailures.length>32)openFailures.shift();const panel=el('section','cr-open-recovery');panel.setAttribute('role','alert');panel.append(el('p','',reason==='offline'?'ملفات اللغز غير مكتملة على الجهاز. اتصل بالإنترنت أو نزّل الحزمة من الإعدادات.':reason==='generation'?'هذه النافذة من نسخة سابقة للتطبيق. أعد التحميل لإكمال التحديث.':reason==='version-or-integrity'?'تعذر مطابقة ملفات اللغز. قد يكون هناك تحديث غير مكتمل.':'تعذر تجهيز اللغز. حاول مرة أخرى.'),(b=>{b.dataset.g5Icon='retry';return b})(button('إعادة المحاولة','cr-text-action',()=>{renderedRoute=null;showRoute()})),button('تحديث التطبيق','cr-text-action',()=>location.reload()));if(config){stageGate?.error('تعذر تجهيز المراحل.');screen.querySelector('.cr-stage-gate')?.append(panel);}else mount.replaceChildren(panel)});return;
  }
 
  if(page==='downloads'){titan.renderDownloads(screen,{head,go});return;}
@@ -367,7 +383,8 @@ if(uxe)bindExperience(uxe,false);else experienceReady.then(service=>bindExperien
      (projectStage); nothing is written. «تابع» opens the puzzle and starts the stage the host itself restores. */
   const visible=routes.puzzles.filter(p=>p.visibility==='normal'&&registry.get(p.id));
   const groups=[['multi','ألغاز المراحل'],['single','ألغاز المرحلة الواحدة'],['brain','ألعاب العقل']];
-  const inGroup=g=>g==='multi'?visible.filter(p=>STAGE_CONFIG[p.id]):visible.filter(p=>!STAGE_CONFIG[p.id]);
+  const puzzleGroups={multi:[],single:[]};for(const p of visible)puzzleGroups[STAGE_CONFIG[p.id]?'multi':'single'].push(p);
+  const inGroup=g=>puzzleGroups[g];
   const stageOf=id=>{try{const raw=storage?.getItem('mindlab6:'+id);if(!raw)return null;const env=JSON.parse(raw);if(env?.id!==id||env.state===undefined)return null;const c=STAGE_CONFIG[id],x=projectStage(id,env.state);return {active:x.active,index:c.order.indexOf(x.active),completed:x.completed.length,total:c.order.length}}catch{return null}};
   screen.append(head('المكتبة',''));
   const tabs=el('div','ml-lib-tabs');tabs.setAttribute('role','tablist');const search=el('input','search');search.type='search';search.placeholder='ابحث بالاسم أو الرقم';search.setAttribute('aria-label','ابحث في القسم');
@@ -380,17 +397,39 @@ if(uxe)bindExperience(uxe,false);else experienceReady.then(service=>bindExperien
    return c};
   // Search stays in its tab (no duplicated cards); when other sections also match, offer a link that opens that tab
   // with the same search text. Presentation only: no catalog, board, stage or save change.
-  const matchCount=(g,q)=>g==='brain'?(brain?brain.filter(b=>b.title.includes(q)||b.id.toLowerCase().includes(q.toLowerCase())).length:0):inGroup(g).filter(p=>p.title.includes(q)||p.id.includes(q)).length;
-  const otherSections=(g,q)=>{if(!q)return;for(const [og,label] of groups){if(og===g)continue;const n=matchCount(og,q);if(!n)continue;const link=button('','ml-lib-elsewhere',()=>{libraryGroup=og;draw();search.focus({preventScroll:true})});link.textContent=(n===1?'نتيجة واحدة':ar(n)+' نتائج')+' في «'+label+'» — اعرضها';link.dataset.group=og;list.append(link)}};
-  const draw=()=>{const g=libraryGroup,q=search.value.trim();for(const b of tabs.children)b.setAttribute('aria-selected',String(b.dataset.group===g));
-   list.className='ml-lib-list '+g;list.replaceChildren();
-   if(g==='brain'){note.textContent='ألعاب العقل تفتح في مختبرها وتحفظ نتائجها هناك.';if(!brain){list.append(el('p','muted','جارٍ تحميل ألعاب العقل…'));return}
-    const items=brain.filter(b=>!q||b.title.includes(q)||b.id.toLowerCase().includes(q.toLowerCase()));for(const b of items)list.append(brainCard(b));if(!items.length)list.append(el('p','muted','لا توجد نتائج في هذا القسم.'));otherSections(g,q);return}
-   note.textContent=g==='multi'?'المس البطاقة لاختيار المرحلة، أو تابع من حيث توقفت.':'تحديات مستقلة على لوحة واحدة.';
-   const items=inGroup(g).filter(p=>!q||p.title.includes(q)||p.id.includes(q));for(const p of items)list.append(puzzleCard(p,g==='multi'));if(!items.length)list.append(el('p','muted','لا توجد نتائج في هذا القسم.'));otherSections(g,q)};
+  const matches=(item,q,lower,g)=>!q||item.title.includes(q)||(g==='brain'?item.id.toLowerCase().includes(lower):item.id.includes(q));
+  const groupItems=g=>g==='brain'?(brain??[]):inGroup(g);
+  const elsewhere=(g,q,lower)=>{if(!q)return [];const links=[];for(const [other,label] of groups){if(other===g)continue;const n=groupItems(other).filter(p=>matches(p,q,lower,other)).length;if(!n)continue;
+    const link=button((n===1?'نتيجة واحدة':ar(n)+' نتائج')+' في «'+label+'» — اعرضها','ml-lib-elsewhere',()=>{libraryGroup=other;draw();search.focus({preventScroll:true})});link.dataset.group=other;links.push(link);
+   }return links};
+  // At most the active tab's stateless cards are retained; release on changing tab
+  // or route. Rebuild staged cards from live saves, including after Back.
+  let cachedGroup=null;const cards=new Map();
+  const draw=()=>{
+   const g=libraryGroup,q=search.value.trim(),lower=q.toLowerCase(),changed=cachedGroup!==g;
+   if(changed){cachedGroup=g;cards.clear();for(const b of tabs.children)b.setAttribute('aria-selected',String(b.dataset.group===g));
+    list.className='ml-lib-list '+g;note.textContent=g==='brain'?'ألعاب العقل تفتح في مختبرها وتحفظ نتائجها هناك.':g==='multi'?'المس البطاقة لاختيار المرحلة، أو تابع من حيث توقفت.':'تحديات مستقلة على لوحة واحدة.'}
+   if(g==='brain'&&!brain){list.replaceChildren(el('p','muted','جارٍ تحميل ألعاب العقل…'));return}
+   const rows=[];
+   for(const item of groupItems(g)){
+    if(!matches(item,q,lower,g))continue;
+    let node=cards.get(item.id);
+    if(!node){node=g==='brain'?brainCard(item):puzzleCard(item,g==='multi');if(g!=='multi')cards.set(item.id,node)}
+    rows.push(node);
+   }
+   if(!rows.length)rows.push(el('p','muted','لا توجد نتائج في هذا القسم.'));
+   rows.push(...elsewhere(g,q,lower));
+   if(changed||g==='multi'){list.replaceChildren(...rows);return}
+   // A surviving match keeps its actual image, focus, and animation. Do not
+   // tear down dozens of cards each time an Arabic query gains a character.
+   const wanted=new Set(rows);
+   for(let node=list.firstElementChild,next;node;node=next){next=node.nextElementSibling;if(!wanted.has(node))node.remove()}
+   let cursor=list.firstElementChild;
+   for(const row of rows){if(cursor===row)cursor=cursor.nextElementSibling;else list.insertBefore(row,cursor)}
+  };
   for(const [g,label] of groups){const b=button('','ml-lib-tab',()=>{libraryGroup=g;search.value='';draw()});b.dataset.group=g;b.setAttribute('role','tab');b.append(el('span','',label),el('b','ml-lib-count',g==='brain'?'…':ar(inGroup(g).length)));tabs.append(b)}
   search.oninput=draw;screen.append(tabs,searchBox,note,list);
-  libraryBrain().then(v=>{brain=v||[];const t=tabs.querySelector('[data-group=brain] .ml-lib-count');if(t)t.textContent=ar(brain.length);if(libraryGroup==='brain'&&list.isConnected)draw()});
+  libraryBrain().then(v=>{brain=v||[];const t=tabs.querySelector('[data-group=brain] .ml-lib-count');if(t)t.textContent=ar(brain.length);if(list.isConnected&&(libraryGroup==='brain'||search.value.trim()))draw()});
   const journey=button('رحلة الكنز · الفصول والمحطات','journey-entry cr-secondary',()=>go('campaign'));screen.append(journey,el('p','cr-footnote',ar(visible.length)+' لغزًا في المكتبة.'));draw();return;
  }
  if(page==='section'||page==='expeditions'){

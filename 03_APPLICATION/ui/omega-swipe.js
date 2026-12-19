@@ -6,7 +6,9 @@
 // that same control, so routing, saves and the session are exactly those of the visible button.
 const T={inset:[12,34],activate:10,commit:0.32,back:195,release:180};
 export function installEdgeBack(doc,{screen,isProtected,reduceMotion}){
- const win=doc.defaultView;let g=null,cancelSettle=null;
+ const win=doc.defaultView;let g=null,cancelSettle=null,frame=0;
+ const paint=()=>{frame=0;if(g?.on&&!reduceMotion())screen.style.transform=`translateX(${g.dx}px)`};
+ const clearFrame=()=>{if(frame)win.cancelAnimationFrame(frame);frame=0};
  const backControl=()=>screen.querySelector(':scope > button.back, :scope > .cr-section-back');
  const blocked=e=>isProtected()||doc.querySelector('dialog[open],[role=dialog]:not([hidden]),[aria-modal=true]')||e.target.closest?.('input,textarea,select,[contenteditable],.search,.puzzle-runtime,.runtime-mount');
  // Finish only the screen's own slide. A child transition or a late watchdog must never dispatch Back twice.
@@ -40,9 +42,11 @@ export function installEdgeBack(doc,{screen,isProtected,reduceMotion}){
    // Once the initial movement clearly goes toward the system edge, this contact cannot become Back.
    if(dx>=T.activate||(Math.abs(dy)>Math.abs(dx)&&Math.abs(dy)>T.activate)){g=null;return}
    if(-dx<T.activate)return;g.on=true;screen.dataset.omegaSwipe='1'}
-  g.dx=Math.min(0,dx);if(!reduceMotion())screen.style.transform=`translateX(${g.dx}px)`;
+  g.dx=Math.min(0,dx);
+  // Store every sample for the final threshold, but present at most once per display frame.
+  if(!frame&&!reduceMotion())frame=win.requestAnimationFrame(paint);
  },{passive:true});
- const finish=(commit)=>{const s=g;g=null;if(!s?.on)return;delete screen.dataset.omegaSwipe;
+ const finish=(commit)=>{const s=g;clearFrame();g=null;if(!s?.on)return;delete screen.dataset.omegaSwipe;
   const w=win.innerWidth;if(commit&&-s.dx>=w*T.commit){settle(-w,T.back,()=>{if(!isProtected()&&s.back===backControl()&&!doc.querySelector('dialog[open],[role=dialog]:not([hidden]),[aria-modal=true]'))s.back.click()})}else settle(0,T.release)};
  doc.addEventListener('pointerup',e=>{if(g&&e.pointerId===g.id)finish(true)});
  doc.addEventListener('pointercancel',e=>{if(g&&e.pointerId===g.id)finish(false)});

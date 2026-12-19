@@ -18,7 +18,7 @@
 // Ownership. Which window uses which generation is kept in Cache Storage (not in worker memory), so a
 // suspended app or a terminated worker never loses it. A generation's caches are deleted only when no
 // living window depends on them. Player data (localStorage) is never touched.
-const BUILD_ID='c56c115d3626acdf48c89483d04547bca3d5ff5568e4aad800c8fd8361557c82';
+const BUILD_ID='8c6ce3c0cfb3292bcce3e1fa8b135a0f8578063da724bc2dd59f77a26ad52668';
 const LAYOUT='g1';
 const SCOPE=new URL(self.registration.scope);
 const CACHE_PREFIX='mindlab6-sw-scope:'+encodeURIComponent(SCOPE.pathname)+':';
@@ -120,11 +120,11 @@ function reuseIndex(files,keys){
  for(const f of files)if(readyMember(f,keys))remember(f);
  return {byKey,pending,remember};
 }
-async function createReuseIndex(verified){
+async function createReuseIndex(verified,keys){
  const files=libraryPlan(await inventory()).files.slice();
  const world=await verified.match(WORLD_PIN);
  if(world)for(const w of validateWorldManifest(await world.json()).worlds)files.push(...w.files);
- return reuseIndex(files,new Set((await verified.keys()).map(r=>r.url)));
+ return reuseIndex(files,keys);
 }
 async function fetchVerified(f,normal,verified,reuse,signal){
  signal?.throwIfAborted();
@@ -165,7 +165,9 @@ async function fetchVerifiedOne(f,normal,verified,reuse,signal){
   return {status:'cached',bytes:f.bytes,reused:true};
  }
  signal?.throwIfAborted();
- const res=await fetch(new Request(url,{cache:'no-cache',credentials:'same-origin',signal}));
+ // Only speculative jobs supply a signal here. Keep foreground fetch and explicit download priority unchanged.
+ const options={cache:'no-cache',credentials:'same-origin',signal};if(signal)options.priority='low';
+ const res=await fetch(new Request(url,options));
  if(res.status!==200)throw Error('http-'+res.status);
  if(!await matches(res,f))throw Error('member-integrity');
  await storeVerified(verified,url,f,res);await normal.delete(url);reuse?.remember(f);
@@ -174,8 +176,8 @@ async function fetchVerifiedOne(f,normal,verified,reuse,signal){
 async function smartPrefetch(ids,signal){
  const plan=buildSmartPlan(await inventory(),ids);
  const normal=await caches.open(VERSION),verified=await caches.open(PRELOAD);
- const reuse=await createReuseIndex(verified);
- const keys=new Set((await verified.keys()).map(r=>r.url)),needed=new Map();for(const f of plan.files){const key=contentURL(f)??new URL(f.path,SCOPE).href;if(!keys.has(key))needed.set(key,f.bytes);}
+ const keys=new Set((await verified.keys()).map(r=>r.url));
+ const reuse=await createReuseIndex(verified,keys),needed=new Map();for(const f of plan.files){const key=contentURL(f)??new URL(f.path,SCOPE).href;if(!keys.has(key))needed.set(key,f.bytes);}
  if(!await availableFor([...needed.values()].reduce((n,b)=>n+b,0)))return {status:'quota',packages:plan.packages,planned:plan.files.length,downloaded:0,downloadedBytes:0,failed:0};
  let cursor=0,cached=0,downloaded=0,downloadedBytes=0,reusedBytes=0,failed=0,quota=false;
  // Two concurrent tasks maximum; one automatic job across all clients.
@@ -215,8 +217,16 @@ function selectLibraryBatch(missing,limit=MANUAL_LIMIT){
  for(const f of missing){if(selected.length>=limit.files)break;if(bytes+f.bytes>limit.bytes&&selected.length)break;selected.push(f);bytes+=f.bytes}
  return selected;
 }
+// The pin is immutable within one generation. Re-read it on each operation (no durable
+// or process-wide memo) but scan/validate it just once when all three groups are requested.
+async function readWorldPlans(){
+ const c=await caches.open(PRELOAD),r=await c.match(WORLD_PIN);
+ if(!r)throw storageError('world-index-missing');
+ try{return new Map(validateWorldManifest(await r.json()).worlds.map(w=>[w.id,{packages:1,files:w.files,bytes:w.totalBytes}]))}
+ catch{throw storageError('world-index-invalid')}
+}
 async function worldPlan(id){
- if(!WORLD_IDS.has(id))throw Error('unknown world');const c=await caches.open(PRELOAD),r=await c.match(WORLD_PIN);if(!r)throw storageError('world-index-missing');let w;try{w=validateWorldManifest(await r.json()).worlds.find(w=>w.id===id)}catch{throw storageError('world-index-invalid')}return {packages:1,files:w.files,bytes:w.totalBytes};
+ if(!WORLD_IDS.has(id))throw Error('unknown world');return (await readWorldPlans()).get(id);
 }
 // R07: a single verified union of the four player-facing download groups.
 function fullInstallPlan(plans){
@@ -242,7 +252,8 @@ function publicLibraryState(s,status='ok',extra={}){
 const GROUPS=['library','seas','brain','athran'];
 async function allPlans(){
  const plans=new Map([['library',libraryPlan(await inventory())]]);
- for(const group of WORLD_IDS)plans.set(group,await worldPlan(group));
+ const worldPlans=await readWorldPlans();
+ for(const group of WORLD_IDS)plans.set(group,worldPlans.get(group));
  return plans;
 }
 function exclusivePaths(plans,group,shell){
@@ -388,7 +399,9 @@ function context(id){
   const [complete,g,p,w]=await Promise.all([normal.match(COMPLETE),normal.match(GEN_PIN),verified.match(PIN),verified.match(WORLD_PIN)]);
   if(!complete||!g||!p)throw Error('generation '+id.slice(0,12)+' unavailable');
   const gen=validateGeneration(await g.json()),registry=await p.json(),worlds=w?await w.json():null;
-  return {id,normal,verified,gen,entries:generationEntries(gen,registry,worlds)};
+  // These members were committed to this same generation's NORMAL cache by install().
+  const bootURLs=new Set(gen.precache.map(path=>new URL(path,SCOPE).href));
+  return {id,normal,verified,gen,bootURLs,entries:generationEntries(gen,registry,worlds)};
  })().catch(e=>{contexts.delete(id);throw e}));
  return contexts.get(id);
 }
@@ -687,7 +700,12 @@ async function serveGeneration(e,id){
  if(!entry)return fetch(r); // not shipped by any generation (developer or QA files)
  const recover=u.searchParams.get('__ml_recover')===entry.sha256;
  if(!recover){
-  const hit=(await readVerified(ctx.verified,url))??(await ctx.normal.match(url));
+  // Foreground launch/navigation: avoid one persistent-storage miss per boot member.
+  // Both stores belong to this window's generation; keep the normal verified-media
+  // priority for everything else and preserve fallback if a boot entry was evicted.
+  const hit=ctx.bootURLs.has(url)
+   ? (await ctx.normal.match(url))??(await readVerified(ctx.verified,url))
+   : (await readVerified(ctx.verified,url))??(await ctx.normal.match(url));
   if(hit){const ranged=await rangeResponse(r,hit);if(ranged)return ranged}
  }
  let fresh;
