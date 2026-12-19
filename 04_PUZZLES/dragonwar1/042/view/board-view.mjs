@@ -76,9 +76,10 @@ function computeLocalFlowVector(inDir, outDirs, totalQuarterTurns) {
 
 export function createAquaticBoardView({
   container,
-  assetBase = '../assets/runtime_webp',
+  assetBase = '../assets/copper-r01',
   onTileTap = null,
   strictPointerBounds = false,
+  withGlass = true,
 }) {
   if (!container) throw new Error('createAquaticBoardView requires a DOM container');
   const doc = container.ownerDocument || (typeof document !== 'undefined' ? document : null);
@@ -216,14 +217,18 @@ export function createAquaticBoardView({
       imgBody.decoding = 'async';
 
       // Layer 4: Specular glass reflection sheen
-      const imgGlass = doc.createElement('img');
-      imgGlass.className = 'af-layer af-layer-glass';
-      imgGlass.src = `${assetBase}/layers/${piece}_glass.webp`;
-      imgGlass.alt = '';
-      imgGlass.draggable = false;
-      imgGlass.decoding = 'async';
+      const imgGlass = withGlass ? doc.createElement('img') : null;
+      if (imgGlass) {
+        imgGlass.className = 'af-layer af-layer-glass';
+        imgGlass.src = `${assetBase}/layers/${piece}_glass.webp`;
+        imgGlass.alt = '';
+        imgGlass.draggable = false;
+        imgGlass.decoding = 'async';
+      }
 
-      rotor.append(imgChannel, waterClip, imgBody, imgGlass);
+      // R05 copper workshop art has no glass layer: body, light and ink are painted into the body.
+      if (withGlass) rotor.append(imgChannel, waterClip, imgBody, imgGlass);
+      else rotor.append(imgChannel, waterClip, imgBody);
       cell.appendChild(rotor);
 
       // Correction 08: Compact 48% centered Source Fountain hub preserving full port visibility

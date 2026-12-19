@@ -4,13 +4,17 @@
  "approvedAt": "2026-12-13T21:48:00+03:00",
  "reference": "OWNER AUTHORIZATION «OMEGA FINAL INTEGRATION — EXECUTE» 13-12-2026 21:48 (Asia/Riyadh); directive OMEGA_FINAL_INTEGRATION_133_DIRECTIVE_AR.md (Drive 120yYytpiFqLO4lSSd2Z-KhJxRxek-9jB) §4 backgrounds, §5 audio; packages verified against PACK_INDEX_WITH_DRIVE.json (39/39 SHA-256)",
  "visual": {
-  "revision": "BG77",
+  "revision": "COPPER_R01",
   "roles": {
    "scene": {
-    "path": "04_PUZZLES/dragonwar1/042/assets/experience/art/L01_cistern.webp",
-    "sha256": "2b2e59fed25a5343ce4f96d9f1ad9a41d98d1d58879f73d14fbfe9b445156406",
-    "bytes": 1894340
+    "path": "04_PUZZLES/dragonwar1/042/assets/copper-r01/scene.webp",
+    "sha256": "8b1700372cac24ff5f04619f28c0935f21b80868941a797517e0cbaf6d661414",
+    "bytes": 220276
    }
+  },
+  "replaced": {
+   "date": "2026-12-19",
+   "note": "owner: copper workshop is the only appearance; green Aquatic Forge removed"
   }
  },
  "sound": {

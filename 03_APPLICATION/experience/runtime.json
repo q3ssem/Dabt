@@ -1518,9 +1518,9 @@
    },
    "visual": {
     "scene": {
-     "path": "04_PUZZLES/dragonwar1/042/assets/experience/art/L01_cistern.webp",
-     "sha256": "2b2e59fed25a5343ce4f96d9f1ad9a41d98d1d58879f73d14fbfe9b445156406",
-     "bytes": 1894340
+     "path": "04_PUZZLES/dragonwar1/042/assets/copper-r01/scene.webp",
+     "sha256": "8b1700372cac24ff5f04619f28c0935f21b80868941a797517e0cbaf6d661414",
+     "bytes": 220276
     }
    },
    "policy": "play"

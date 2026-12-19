@@ -1341,284 +1341,129 @@
       "bytes": 26088
      },
      {
-      "path": "04_PUZZLES/dragonwar1/042/assets/experience/art/L01_cistern.webp",
-      "sha256": "2b2e59fed25a5343ce4f96d9f1ad9a41d98d1d58879f73d14fbfe9b445156406",
-      "bytes": 1894340
-     },
-     {
-      "path": "04_PUZZLES/dragonwar1/042/assets/fountain.png",
-      "sha256": "fb4aad0afb4d736dd75a28209cb8c3c15b8a2956e51cedf15a409c252c5cf112",
-      "bytes": 454980
-     },
-     {
       "path": "04_PUZZLES/dragonwar1/042/assets/hero.png",
       "sha256": "6a6fe98235e0755795f40edf0e483b62bd5e5c0218c78c32f58630883772605f",
       "bytes": 2092346
      },
      {
-      "path": "04_PUZZLES/dragonwar1/042/assets/house_dry.png",
-      "sha256": "7ad91ae7685fea8d75c22f5696345f45b4da7854e739a69b7fe630bf1a157795",
-      "bytes": 364488
+      "path": "04_PUZZLES/dragonwar1/042/assets/copper-r01/fx/fx_water_leak.webp",
+      "sha256": "a9e6fbbfd1c09004fa00bdf00baf1951e2c4d6d0e87e4c1cd4365ad378eef007",
+      "bytes": 10652
      },
      {
-      "path": "04_PUZZLES/dragonwar1/042/assets/house_wet.png",
-      "sha256": "847cad7dc4097fb8e2596e01398bdde8bd15ecba1d4fc3923a8f21ccc73a41f4",
-      "bytes": 361264
+      "path": "04_PUZZLES/dragonwar1/042/assets/copper-r01/fx/source_fountain.webp",
+      "sha256": "3a3035fa39e5b0e01790801c3fee67e3b5059c660d03be26c7d4dcfadd4f5c83",
+      "bytes": 32786
      },
      {
-      "path": "04_PUZZLES/dragonwar1/042/assets/pipe-atlas-astra2.png",
-      "sha256": "9e1b262cc343434c410d90f5bc9088224f43b86ed3e9bb916ae9125d96eb1f35",
-      "bytes": 1775255
+      "path": "04_PUZZLES/dragonwar1/042/assets/copper-r01/fx/water_flow_tile.webp",
+      "sha256": "27cf745c026a933a13d117bb005097cc9c368d8a024ddf1d32e7bacd60b1b001",
+      "bytes": 65662
      },
      {
-      "path": "04_PUZZLES/dragonwar1/042/assets/pipe1.png",
-      "sha256": "57fba42ea0a372c0e4242aba681b2ca14cb155351387803df26ddfb36892f36b",
-      "bytes": 159542
+      "path": "04_PUZZLES/dragonwar1/042/assets/copper-r01/layers/pipe_15_cross_body.webp",
+      "sha256": "9df434a3ade822e2eea7bae1078736b2675536ee317b23e0eda35a7d2bbdab37",
+      "bytes": 19888
      },
      {
-      "path": "04_PUZZLES/dragonwar1/042/assets/pipe15.png",
-      "sha256": "86c0b689e23d0119e888c9479ba5e5ead77017fbe62b1000a21061f2e159563b",
-      "bytes": 277886
+      "path": "04_PUZZLES/dragonwar1/042/assets/copper-r01/layers/pipe_15_cross_channel.webp",
+      "sha256": "7636aada3b21a13c0d91ea2f5320f5df11a6c30e1f66a393b071badb7df19acf",
+      "bytes": 4488
      },
      {
-      "path": "04_PUZZLES/dragonwar1/042/assets/pipe3.png",
-      "sha256": "459cd935304e7caba0bf7749441441d485a921b00098277ed27b85834e302848",
-      "bytes": 151489
+      "path": "04_PUZZLES/dragonwar1/042/assets/copper-r01/layers/pipe_15_cross_channel_mask.webp",
+      "sha256": "2a146b2dcdf492458e318ce93edf12c46d08771a25f530d2f48796853c80ed7e",
+      "bytes": 1514
      },
      {
-      "path": "04_PUZZLES/dragonwar1/042/assets/pipe5.png",
-      "sha256": "961462b587bbb284e48cb899b0a29aae8648ae62de3d74bdd33dd6bdb63a4161",
-      "bytes": 174396
+      "path": "04_PUZZLES/dragonwar1/042/assets/copper-r01/layers/pipe_15_cross_water.webp",
+      "sha256": "cc6be1885b7155bbf1a3ae7a6c98a239f8859709397af9fe6e81e2640b13bc5c",
+      "bytes": 6998
      },
      {
-      "path": "04_PUZZLES/dragonwar1/042/assets/pipe7.png",
-      "sha256": "501c26ad6aba3abef760fe76fef6996cf383f814d15390a2821b0d35fc355f6b",
-      "bytes": 210925
+      "path": "04_PUZZLES/dragonwar1/042/assets/copper-r01/layers/pipe_1_end_body.webp",
+      "sha256": "505e63bcfb89a8f9c7139f0be8aa9ca1c1f8c6f4fb8a8e850f97582946b6d5b5",
+      "bytes": 11062
      },
      {
-      "path": "04_PUZZLES/dragonwar1/042/assets/runtime_webp/atlas/aquatic_forge_atlas.webp",
-      "sha256": "628308e4e12545150abcd888fd8d5cba497c49c078f94390fe16b4aa10ef2cd6",
-      "bytes": 149540
+      "path": "04_PUZZLES/dragonwar1/042/assets/copper-r01/layers/pipe_1_end_channel.webp",
+      "sha256": "4f42ae5cca18d9536b7fc27ca6e26868fe399d9399f892143831e9ca5bc5bd26",
+      "bytes": 1976
      },
      {
-      "path": "04_PUZZLES/dragonwar1/042/assets/runtime_webp/fx/fx_water_leak.webp",
-      "sha256": "217afada1be34dd06b15f930f65a5ee16f64123d9b0af748ab75e3e400509bba",
-      "bytes": 10020
+      "path": "04_PUZZLES/dragonwar1/042/assets/copper-r01/layers/pipe_1_end_channel_mask.webp",
+      "sha256": "04aed0c58098bbd7cd15e72234800e3bff8b40298a1a968ce6154217047f069d",
+      "bytes": 788
      },
      {
-      "path": "04_PUZZLES/dragonwar1/042/assets/runtime_webp/fx/source_fountain.webp",
-      "sha256": "335e49ba5117fd4085a3653e1628039304768f6eca370b69c0fdb8e747999ae5",
-      "bytes": 24662
+      "path": "04_PUZZLES/dragonwar1/042/assets/copper-r01/layers/pipe_1_end_water.webp",
+      "sha256": "981b1e584ff86e5c2cb9608b7aad7dc1298e396d1a4eb9f6995730e30164c457",
+      "bytes": 2600
      },
      {
-      "path": "04_PUZZLES/dragonwar1/042/assets/runtime_webp/fx/water_flow_tile.webp",
-      "sha256": "a626638b01ce783894be2c0f94740cda01d8e60c1c3e9725c43964ba02e7a719",
-      "bytes": 18252
+      "path": "04_PUZZLES/dragonwar1/042/assets/copper-r01/layers/pipe_3_elbow_body.webp",
+      "sha256": "9abc7567e756d9587ae8733c5a46a52cbf6553038bf51d2dc8e638a48a9d5928",
+      "bytes": 11536
      },
      {
-      "path": "04_PUZZLES/dragonwar1/042/assets/runtime_webp/layers/pipe_15_cross_body.webp",
-      "sha256": "90e9bd23403ff69bb0c26a2e8b5c836891e337b2090649b079af75fd2d8e2d5e",
-      "bytes": 17392
+      "path": "04_PUZZLES/dragonwar1/042/assets/copper-r01/layers/pipe_3_elbow_channel.webp",
+      "sha256": "afeab4dd7fbc3925fca0c1a896bc1b3bc53addc7b39524963c9aa5f41459c4be",
+      "bytes": 2598
      },
      {
-      "path": "04_PUZZLES/dragonwar1/042/assets/runtime_webp/layers/pipe_15_cross_channel.webp",
-      "sha256": "f460f15db57bbe67aef519213e7cf3400b638045c36366ff9b834718daa4a3a7",
-      "bytes": 5208
+      "path": "04_PUZZLES/dragonwar1/042/assets/copper-r01/layers/pipe_3_elbow_channel_mask.webp",
+      "sha256": "047753fceccb639dd9f20747499c4cd6e0ae77ac524bcbaabdf1c0f7f61f1e96",
+      "bytes": 862
      },
      {
-      "path": "04_PUZZLES/dragonwar1/042/assets/runtime_webp/layers/pipe_15_cross_channel_mask.webp",
-      "sha256": "18023ab7f638ffe212322a4271dccb323f4d0c3716e21f7bb3d3ac030bdf39b0",
-      "bytes": 1084
+      "path": "04_PUZZLES/dragonwar1/042/assets/copper-r01/layers/pipe_3_elbow_water.webp",
+      "sha256": "ac056c4c09517c68098eefbcfccff13ad6ab9ae8e8ecc8171b332316a4ef67aa",
+      "bytes": 3984
      },
      {
-      "path": "04_PUZZLES/dragonwar1/042/assets/runtime_webp/layers/pipe_15_cross_glass.webp",
-      "sha256": "eb6105337452213382eeb0a4ea97ca48b5aceeb8d9bcc2b6c68cdc23f1a1c167",
-      "bytes": 2078
+      "path": "04_PUZZLES/dragonwar1/042/assets/copper-r01/layers/pipe_5_straight_body.webp",
+      "sha256": "5de8ebcbbde09c9c9ecbb8db0ef270fb88f363b57c62f0cfdcbe06ad86c42480",
+      "bytes": 9770
      },
      {
-      "path": "04_PUZZLES/dragonwar1/042/assets/runtime_webp/layers/pipe_15_cross_lighting.webp",
-      "sha256": "b92521f7ba8477de60d30352ec7a794fd3264b2b9b3344ac8eb9b9685abd4afc",
-      "bytes": 3704
+      "path": "04_PUZZLES/dragonwar1/042/assets/copper-r01/layers/pipe_5_straight_channel.webp",
+      "sha256": "280aec84deac954f2caaa8d438e92e6cbea0e03a6b32025f9c8b90f91eed6b8d",
+      "bytes": 2028
      },
      {
-      "path": "04_PUZZLES/dragonwar1/042/assets/runtime_webp/layers/pipe_15_cross_water.webp",
-      "sha256": "5dea481d421cb269c46c7f60e6a096eb79e26703dda7f785ad4f3be343125efc",
-      "bytes": 5608
+      "path": "04_PUZZLES/dragonwar1/042/assets/copper-r01/layers/pipe_5_straight_channel_mask.webp",
+      "sha256": "27c8ed89ae54224c56a4ac365073a202f26a4bf2799b564b925dd840cdc7c355",
+      "bytes": 392
      },
      {
-      "path": "04_PUZZLES/dragonwar1/042/assets/runtime_webp/layers/pipe_1_end_body.webp",
-      "sha256": "17dfcbbed79904ffcb8bc13a3e93f620f0c86e5148c96d1674c97da6e1e4221e",
-      "bytes": 10052
+      "path": "04_PUZZLES/dragonwar1/042/assets/copper-r01/layers/pipe_5_straight_water.webp",
+      "sha256": "a7055f4e41f038e30b5f89b317e92f8938acde4be4a280b20cd03ff7ee64f5be",
+      "bytes": 3690
      },
      {
-      "path": "04_PUZZLES/dragonwar1/042/assets/runtime_webp/layers/pipe_1_end_channel.webp",
-      "sha256": "887d62bd590afc33b2357cb02567b7773d96c6accdd9ecf99cc4b595a06a40f8",
-      "bytes": 1276
+      "path": "04_PUZZLES/dragonwar1/042/assets/copper-r01/layers/pipe_7_tee_body.webp",
+      "sha256": "6e2400e9f1d67d4d1f6903884e686aaf4db2245a154d14d03e3b9b5fbcc94dfa",
+      "bytes": 15000
      },
      {
-      "path": "04_PUZZLES/dragonwar1/042/assets/runtime_webp/layers/pipe_1_end_channel_mask.webp",
-      "sha256": "f2fe31e23b7001f290495b0b1f563e765fb8b7487b1420f9a714236f90182a1b",
-      "bytes": 740
+      "path": "04_PUZZLES/dragonwar1/042/assets/copper-r01/layers/pipe_7_tee_channel.webp",
+      "sha256": "bb4e0bc3362c29642c3d083a1aec08662f7ec711e31868cc5b8c2138cfc6e923",
+      "bytes": 3170
      },
      {
-      "path": "04_PUZZLES/dragonwar1/042/assets/runtime_webp/layers/pipe_1_end_glass.webp",
-      "sha256": "b3a6329832e6cc35bdf5f7b332adc5a5352ee24fb74a5d457b1441f589cdbc61",
-      "bytes": 1112
+      "path": "04_PUZZLES/dragonwar1/042/assets/copper-r01/layers/pipe_7_tee_channel_mask.webp",
+      "sha256": "a722729908acbf4c29609281cfbab4dbe1aed01cc565f121e9c0725ffee01518",
+      "bytes": 938
      },
      {
-      "path": "04_PUZZLES/dragonwar1/042/assets/runtime_webp/layers/pipe_1_end_lighting.webp",
-      "sha256": "fdc9cd1a1718b3f4e1732098b975b0ec9d283262a4f1da2ca3ae9f67550a1d88",
-      "bytes": 2424
+      "path": "04_PUZZLES/dragonwar1/042/assets/copper-r01/layers/pipe_7_tee_water.webp",
+      "sha256": "a7820f6bb3650da06ed4cf5bf11919889c45e27195e3d76859e0a21c4c39e1e1",
+      "bytes": 5358
      },
      {
-      "path": "04_PUZZLES/dragonwar1/042/assets/runtime_webp/layers/pipe_1_end_water.webp",
-      "sha256": "7d7ed770be12943f4c49528e25c41dfa219c087c47745f590437c772cc796af5",
-      "bytes": 1580
-     },
-     {
-      "path": "04_PUZZLES/dragonwar1/042/assets/runtime_webp/layers/pipe_3_elbow_body.webp",
-      "sha256": "62da582cfb9a47877f5ab8328a566d8e5792dff5d10f777bef51a1b114cf1e88",
-      "bytes": 10158
-     },
-     {
-      "path": "04_PUZZLES/dragonwar1/042/assets/runtime_webp/layers/pipe_3_elbow_channel.webp",
-      "sha256": "5e16a3cfd3de4cddf9cf7b4d53dab87f4ee5dd58f694802d6806956b5c41641a",
-      "bytes": 3404
-     },
-     {
-      "path": "04_PUZZLES/dragonwar1/042/assets/runtime_webp/layers/pipe_3_elbow_channel_mask.webp",
-      "sha256": "16492b6a326e5983a5f361baeda6da32c6a2e51566d4d43e2a34d6ba05409c30",
-      "bytes": 986
-     },
-     {
-      "path": "04_PUZZLES/dragonwar1/042/assets/runtime_webp/layers/pipe_3_elbow_glass.webp",
-      "sha256": "aafc725c800602587dec73d148ee0a65f9f52b51f89405dfae30fdfef5770bdd",
-      "bytes": 1796
-     },
-     {
-      "path": "04_PUZZLES/dragonwar1/042/assets/runtime_webp/layers/pipe_3_elbow_lighting.webp",
-      "sha256": "0714f02a22fa7ba15e05ed5c47bc7df27e2751367e8d8eeb3b5719551b3e08c9",
-      "bytes": 2320
-     },
-     {
-      "path": "04_PUZZLES/dragonwar1/042/assets/runtime_webp/layers/pipe_3_elbow_water.webp",
-      "sha256": "5f7690f414c37ab5fc05d8abce70b44fb6c02e13eb0f5373e0d1fe59b1a59e9d",
-      "bytes": 3500
-     },
-     {
-      "path": "04_PUZZLES/dragonwar1/042/assets/runtime_webp/layers/pipe_5_straight_body.webp",
-      "sha256": "1a31fe7113e02eb2e4b54ec1f41e577f839a5a22c430fdc84bb04a7e271a9b8c",
-      "bytes": 8826
-     },
-     {
-      "path": "04_PUZZLES/dragonwar1/042/assets/runtime_webp/layers/pipe_5_straight_channel.webp",
-      "sha256": "7828a9fb91de9b337ae88cf044e527efdfa21c76c8960b41317c19d738ca788c",
-      "bytes": 2950
-     },
-     {
-      "path": "04_PUZZLES/dragonwar1/042/assets/runtime_webp/layers/pipe_5_straight_channel_mask.webp",
-      "sha256": "21288da53d1e96fc53e0b8f20e9b3e386ff6bad7b0b087fe13c5ea17e9a3d1ec",
-      "bytes": 546
-     },
-     {
-      "path": "04_PUZZLES/dragonwar1/042/assets/runtime_webp/layers/pipe_5_straight_glass.webp",
-      "sha256": "4f521a77e178f986b4c38391733211f66194845e7b0d573975bf63f0c85fa87d",
-      "bytes": 942
-     },
-     {
-      "path": "04_PUZZLES/dragonwar1/042/assets/runtime_webp/layers/pipe_5_straight_lighting.webp",
-      "sha256": "558ef6dd26b43f171a01c25b4763838dc130690bf3425126d5d3f0b0017a72e9",
-      "bytes": 2270
-     },
-     {
-      "path": "04_PUZZLES/dragonwar1/042/assets/runtime_webp/layers/pipe_5_straight_water.webp",
-      "sha256": "844f6e86da9d61f7a7d4c81e8bb567ac698f96f1d840843f845ecdd5d5b07b19",
-      "bytes": 3250
-     },
-     {
-      "path": "04_PUZZLES/dragonwar1/042/assets/runtime_webp/layers/pipe_7_tee_body.webp",
-      "sha256": "0cf85a022f6ec17bf3cec96e19b1e0c34140b2bf44232958328f67393699d1d2",
-      "bytes": 13670
-     },
-     {
-      "path": "04_PUZZLES/dragonwar1/042/assets/runtime_webp/layers/pipe_7_tee_channel.webp",
-      "sha256": "fea63e9244b7058c10409c465939db2bf08614a85408118b522cc0a3e358e97f",
-      "bytes": 4288
-     },
-     {
-      "path": "04_PUZZLES/dragonwar1/042/assets/runtime_webp/layers/pipe_7_tee_channel_mask.webp",
-      "sha256": "e6cb12fa54d8275fa9b79c17ec4f295665b64080440fd89d1f28b21e73924a3c",
-      "bytes": 908
-     },
-     {
-      "path": "04_PUZZLES/dragonwar1/042/assets/runtime_webp/layers/pipe_7_tee_glass.webp",
-      "sha256": "22d7d94c495720c98f58319fd3915506979d682f5c509df3bd44927ab5a3d62f",
-      "bytes": 1664
-     },
-     {
-      "path": "04_PUZZLES/dragonwar1/042/assets/runtime_webp/layers/pipe_7_tee_lighting.webp",
-      "sha256": "3cfae92eff5ae511899cb19cb21352a1fa6b3c7c49dbfb0276565f2dad2018dd",
-      "bytes": 2178
-     },
-     {
-      "path": "04_PUZZLES/dragonwar1/042/assets/runtime_webp/layers/pipe_7_tee_water.webp",
-      "sha256": "e264ba87f4d7d55f2fac22930a2c76f655d21b2642f8000e884b1c6b9540748e",
-      "bytes": 4474
-     },
-     {
-      "path": "04_PUZZLES/dragonwar1/042/assets/runtime_webp/pieces/pipe_15_cross_dry.webp",
-      "sha256": "fedfd38097029ab433ff040064f5865c6fc426c1da789f31d301e8d57cf5a7f4",
-      "bytes": 16602
-     },
-     {
-      "path": "04_PUZZLES/dragonwar1/042/assets/runtime_webp/pieces/pipe_15_cross_wet.webp",
-      "sha256": "8a4d68b806af45e1d0cb4f6f87ce3b3d37e808b20d07f27b441e9f133734505c",
-      "bytes": 16410
-     },
-     {
-      "path": "04_PUZZLES/dragonwar1/042/assets/runtime_webp/pieces/pipe_1_end_dry.webp",
-      "sha256": "4969e9aa42f680777111a20250e914e7b30591618d070c68dbab7de18aab872f",
-      "bytes": 9810
-     },
-     {
-      "path": "04_PUZZLES/dragonwar1/042/assets/runtime_webp/pieces/pipe_1_end_wet.webp",
-      "sha256": "db851ce0e54ee66c882aa0aec74ef653efacc9f23a825e578b24131b268b273d",
-      "bytes": 9904
-     },
-     {
-      "path": "04_PUZZLES/dragonwar1/042/assets/runtime_webp/pieces/pipe_3_elbow_dry.webp",
-      "sha256": "8e68286608cb72d8529b1f185eac5de9d82eb8a07b9ecdd610f1a74e76aec7b6",
-      "bytes": 9764
-     },
-     {
-      "path": "04_PUZZLES/dragonwar1/042/assets/runtime_webp/pieces/pipe_3_elbow_wet.webp",
-      "sha256": "744e6acdcbdee8fb44c3e2c193319c96fbdb3263d54c52612aaa9598b66b5659",
-      "bytes": 9718
-     },
-     {
-      "path": "04_PUZZLES/dragonwar1/042/assets/runtime_webp/pieces/pipe_5_straight_dry.webp",
-      "sha256": "b5c65c1d648a6761eec89258237ae0ae6c49aca256cb30bfe42b9e862ff84e6e",
-      "bytes": 8494
-     },
-     {
-      "path": "04_PUZZLES/dragonwar1/042/assets/runtime_webp/pieces/pipe_5_straight_wet.webp",
-      "sha256": "984c649ebe06bffa8e7030450ab18b53863ccb7c34b41730988f6b5395cd2814",
-      "bytes": 8552
-     },
-     {
-      "path": "04_PUZZLES/dragonwar1/042/assets/runtime_webp/pieces/pipe_7_tee_dry.webp",
-      "sha256": "7a0554a6b35f3d7947f46601d9e930117ce56e5027da98585b5b515399477290",
-      "bytes": 13244
-     },
-     {
-      "path": "04_PUZZLES/dragonwar1/042/assets/runtime_webp/pieces/pipe_7_tee_wet.webp",
-      "sha256": "c2c4d8ce9838f7c5f87c4f2ecb1f48f04b759942bcf95368e24a03a10640e63c",
-      "bytes": 13030
-     },
-     {
-      "path": "04_PUZZLES/dragonwar1/042/assets/splash.png",
-      "sha256": "8c1811bf00968508cbabb5d2a533bf36abd0edbefc5b79fdf31c654c24a4e466",
-      "bytes": 165764
+      "path": "04_PUZZLES/dragonwar1/042/assets/copper-r01/scene.webp",
+      "sha256": "8b1700372cac24ff5f04619f28c0935f21b80868941a797517e0cbaf6d661414",
+      "bytes": 220276
      }
     ],
     "audio": [
