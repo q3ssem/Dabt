@@ -16,31 +16,14 @@
  "sound": {
   "set": "AUDIO310_BASE",
   "cues": {
-   "entry": {
-    "opus": {
-     "path": "04_PUZZLES/dragonwar1/017/assets/experience/audio/entry.opus",
-     "sha256": "1632485b9e34dee847999ee09d97a75cfe09cf807aab292348e30abe19c965c6",
-     "bytes": 7380
-    },
-    "wav": {
-     "path": "04_PUZZLES/dragonwar1/017/assets/experience/audio/entry.wav",
-     "sha256": "8fe7e2363c98100ae1c18b57e689acc6fd352185439ce538ab5eb3ea6dc19743",
-     "bytes": 50928
-    }
-   },
-   "exit": {
-    "opus": {
-     "path": "04_PUZZLES/dragonwar1/017/assets/experience/audio/exit.opus",
-     "sha256": "42cd8d9e335137f83a52e6f95c39f992befd84861220fae80a82ebe025c941cc",
-     "bytes": 6284
-    },
-    "wav": {
-     "path": "04_PUZZLES/dragonwar1/017/assets/experience/audio/exit.wav",
-     "sha256": "ba9ff11c9d74fc948700c61301e563330fd453da0f09e8f0240e9c5d274bd997",
-     "bytes": 45648
-    }
-   }
+   "entry": {},
+   "exit": {}
   },
-  "replace": null
+  "replace": null,
+  "replacedBy": {
+   "manifest": "03_APPLICATION/audio-review/manifest.json",
+   "date": "2026-12-19",
+   "note": "owner approved new audio; cue names kept for routing, old files removed"
+  }
  }
 }

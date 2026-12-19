@@ -1,3 +1,4 @@
+import {loadReview} from '../audio-review/player.mjs';
 // MINDLAB VI — Unified Experience Engine (UXE), runtime side.
 //
 // One intake point for the art, motion and sound that Work delivers for the 133 games (77 library puzzles,
@@ -52,6 +53,7 @@ export function pickFormat(canPlay){
 }
 
 export function createExperience({runtime,doc=globalThis.document,base,now=()=>performance.now(),makeAudio=src=>new Audio(src),onCueStart=null,settings=()=>({sound:true,effects:true}),fetchJson=null}={}){
+ let review=null;loadReview(settings).then(x=>{review=x}).catch(()=>{});
  const bindings=Object.create(null);
  for(const b of runtime?.games??[])bindings[b.game]=b;
  const state={enabled:runtime?.enabled!==false,bindings,muted:false,hidden:false,measuring:new Set(),last:new Map()};
@@ -91,7 +93,7 @@ export function createExperience({runtime,doc=globalThis.document,base,now=()=>p
    try{a.removeAttribute?.('src');a.load?.()}catch{}
   }
  }
- function stop(){cancelSettle();if(current){try{current.pause();current.currentTime=0}catch{}current=null}}
+ function stop(){review?.stop('uxe-stop');cancelSettle();if(current){try{current.pause();current.currentTime=0}catch{}current=null}}
  function sync(){const s=settings();state.muted=!(s?.sound&&s?.effects);state.hidden=suspended||!!doc?.hidden;if(state.muted||state.hidden)stop()}
  function cue(game,name,{completion=null}={}){
   sync();const at=now();const d=decide(state,{game,cue:name,at,completion});
@@ -99,6 +101,7 @@ export function createExperience({runtime,doc=globalThis.document,base,now=()=>p
   if(!d.cue)return null;
   const last=state.last.get(game)??{};
   if(name==='engage')last.engage=at;if(name==='settle')last.settle=at;if(name==='finish'||name==='exit')last.finishFor=completion;state.last.set(game,last);
+  const candidate=review?.cue(game,d.cue);if(candidate?.handled)return d.cue;
   const a=mediaFor(game,d.cue);if(!a)return null;
   stop();current=a;try{a.currentTime=0;const p=a.play();p?.catch?.(()=>{});onCueStart?.(game,d.cue)}catch{}
   return d.cue;
@@ -114,7 +117,7 @@ export function createExperience({runtime,doc=globalThis.document,base,now=()=>p
   return n;
  }
  const api={
-  history,state,format:fmt,bound:game=>!!bindings[game],
+  get review(){return review},history,state,format:fmt,bound:game=>!!bindings[game],
   approved:game=>!!bindings[game],
   cue,stop,release,applyVisual,sync,
   // Library puzzles. onAction: after host.dispatch returned (the shell wraps the call; engines untouched).
@@ -168,6 +171,8 @@ export function createExperience({runtime,doc=globalThis.document,base,now=()=>p
   // NEUROGENESIS: mapped from PHOENIX III decisions, which already exclude encoding, exposure and timed phases.
   // A game with approved Work cues uses them; any other keeps PHOENIX's shared effects (return false).
   fromPhoenix(game,ev,roundId){
+   if(review?.owns(game)&&state.measuring.has(game))return true;
+   if(review?.phoenix(game,ev))return true;
    if(!bindings[game])return false;
    if(ev==='round-start'){rounds.set(game,(rounds.get(game)??0)+1);cue(game,'entry');return true}
    if(ev==='correct'||ev==='wrong'||ev==='round-end'){cue(game,'finish',{completion:roundId??'r'+(rounds.get(game)??0)});return true} // same finish for every grade, once per round

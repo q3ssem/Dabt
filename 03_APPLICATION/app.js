@@ -3,6 +3,7 @@ import {frameCoalescer,createMotionSession,createRouteMemory,createCardBridge,cr
 import {installChoiceControls} from './ui/choice-controls.js';
 import {createStagePolicy,projectStage,STAGE_CONFIG} from './ui/stage-policy.js';
 import {syncStageControls,showCompletion,completionSound} from './ui/completion.js';
+import {loadReview} from './audio-review/player.mjs';
 import {createVictorySequence} from './victory/sequencer.mjs';
 import {victoryCues} from './victory/index.mjs';
 import {runtimeFit,polishRuntimeFit} from './ui/runtime-fit.js';
@@ -31,6 +32,9 @@ import {resolveRoute,routeHash,publicItems,searchPublic,validateCatalog} from '.
 import {validatePresentation,chapterPresentation,chapterParent,libraryProgress} from './presentation.js';
 const screen=document.querySelector('#screen'),scope=new Scope(),audio=new AudioService();
 let storage;try{storage=window.localStorage}catch{}
+// Owner-approved audio (113 rows): intercepts feedback sounds only. Host, engines and saves are unchanged.
+// A puzzle's success sound is held for the result panel, which plays it once.
+loadReview(()=>({sound:!audio.muted,effects:titan.settings.get().effects!==false})).then(r=>{r.attach(audio,()=>location.hash.startsWith('#puzzle/')?decodeURIComponent(location.hash.slice(8)):null);r.setFinishRoute(g=>typeof g==='string'&&g.startsWith('pz_'));scope.add(()=>r.stop('scope-dispose'))}).catch(error=>console.warn('approved audio unavailable',error));
 decorateNavigation(document);/* OMEGA R02 · royal start screen (A_Royal_Splash): only on a real launch (#launch = manifest start_url and the root
    redirect), never on a deep link; no forced wait — the plaque enters at once, Escape too. */
 if(location.hash==='#launch'){history.replaceState(null,'',location.pathname+location.search+'#home');const sp=document.createElement('div');sp.className='omega-splash';sp.setAttribute('role','dialog');sp.setAttribute('aria-modal','true');sp.setAttribute('aria-label','MINDLAB VI');const im=document.createElement('img');im.alt='';im.src=new URL('./ui/art/omega/A_ROYAL.webp',import.meta.url).href;im.setAttribute('fetchpriority','high');const h=document.createElement('h1');h.lang='en';h.dir='ltr';h.textContent='MINDLAB VI';const t=document.createElement('p');t.textContent='لكل لغز حكاية';const go2=document.createElement('button');go2.type='button';go2.className='omega-plaque enamel';go2.textContent='دخول المختبر';const leave=()=>{if(sp.dataset.leaving)return;sp.dataset.leaving='1';const done=()=>{sp.remove();screen.inert=false;shellChrome(!document.body.classList.contains('playing-puzzle'));screen.focus({preventScroll:true})};if(reduceMotion())done();else setTimeout(done,240)};go2.addEventListener('click',leave);addEventListener('hashchange',leave,{once:true});addEventListener('popstate',leave,{once:true});sp.addEventListener('keydown',e=>{if(e.key==='Escape')leave();else if(e.key==='Tab'){e.preventDefault();go2.focus({preventScroll:true})}});const tb2=document.createElement('div');tb2.className='omega-title';tb2.append(h,t);sp.append(im,tb2,go2);document.body.append(sp);screen.inert=true;shellChrome(false);requestAnimationFrame(()=>go2.focus())}installSceneAnchor(document,screen);installEdgeBack(document,{screen,isProtected:()=>document.body.classList.contains('playing-puzzle')||screen.dataset.crPage==='puzzle',reduceMotion:()=>reduceMotion()});
@@ -110,7 +114,7 @@ const experienceReady=loadExperience({
   let prior;
   if(watch)try{prior=host.snapshot()}catch{}
   let result;const previous=insideVictoryDispatch;insideVictoryDispatch=nativeVictoryRoute(game);
-  try{result=dispatch(action)}finally{insideVictoryDispatch=previous;}
+  try{const run=()=>dispatch(action);result=uxe?.review?.owns(game)?uxe.review.capture(game,action,host.snapshot(),run,()=>host.snapshot()):run()}finally{insideVictoryDispatch=previous;}
   // The host confirms completion synchronously. Never cover its finish with a late move.
   if(watch&&game===uxeGame&&at===completionEpoch)try{
    const explicit=typeof result==='boolean'||(result&&typeof result==='object'&&('accepted' in result||'ok' in result));
@@ -291,6 +295,7 @@ function presentCheckpoint(update){
    let finishCue=null;
    if(!silent&&!audio.muted&&titan.settings.get().effects){
     if(game&&game!=='pz_pipe')try{finishCue=uxe?.onCheckpoint(game,update)}catch{}
+    if(!finishCue&&game&&uxe?.review?.owns(game))try{const c=uxe.review.cue(game,'finish');if(c?.handled)finishCue=c.event??'finish'}catch{}
     if(!finishCue&&nativeFinish)void playNativeMedia(nativeFinish);
     else if(game!=='pz_pipe'&&!(game==='pz_plib'&&uxe?.state.bindings[game]?.paperSwap)&&!finishCue&&uxe?.state.bindings[game]?.policy!=='menu-only')completionSound(audio,update.event);
    }

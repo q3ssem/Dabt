@@ -7,31 +7,14 @@
  "sound": {
   "set": "AUDIO310_BASE",
   "cues": {
-   "entry": {
-    "opus": {
-     "path": "NEUROGENESIS/experience/radar/audio/entry.opus",
-     "sha256": "cd430e60d8fe5b918e4e5336df4bfc876d500dbe8983ee7fefb62030f5bd5d4f",
-     "bytes": 5041
-    },
-    "wav": {
-     "path": "NEUROGENESIS/experience/radar/audio/entry.wav",
-     "sha256": "eb148827b88886e960815eb55b9eb726bb7dea9e9d7b04cadb7777b63069926d",
-     "bytes": 33644
-    }
-   },
-   "finish": {
-    "opus": {
-     "path": "NEUROGENESIS/experience/radar/audio/finish.opus",
-     "sha256": "7000e11dbd4f2961366b89630ba28369d5653bd51720090e468c53fdbaf5a906",
-     "bytes": 11414
-    },
-    "wav": {
-     "path": "NEUROGENESIS/experience/radar/audio/finish.wav",
-     "sha256": "42123e679670292633dbd821ec112f58472b812f10936ec1bb77abd2ccd99893",
-     "bytes": 84524
-    }
-   }
+   "entry": {},
+   "finish": {}
   },
-  "replace": null
+  "replace": null,
+  "replacedBy": {
+   "manifest": "03_APPLICATION/audio-review/manifest.json",
+   "date": "2026-12-19",
+   "note": "owner approved new audio; cue names kept for routing, old files removed"
+  }
  }
 }

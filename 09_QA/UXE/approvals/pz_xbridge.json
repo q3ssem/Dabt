@@ -16,43 +16,15 @@
  "sound": {
   "set": "AUDIO310_BASE",
   "cues": {
-   "engage": {
-    "opus": {
-     "path": "04_PUZZLES/dragonwar1/068/assets/experience/audio/engage.opus",
-     "sha256": "22e2e7526b7a84c4a21387cc3c49d401a5994e2e529fc4f531e01b09456c35a7",
-     "bytes": 2985
-    },
-    "wav": {
-     "path": "04_PUZZLES/dragonwar1/068/assets/experience/audio/engage.wav",
-     "sha256": "7db70aa475b6f0a7dd32b8946aab01ade15dc5533f717b2e2ff2675b4f0f40e3",
-     "bytes": 25004
-    }
-   },
-   "finish": {
-    "opus": {
-     "path": "04_PUZZLES/dragonwar1/068/assets/experience/audio/finish.opus",
-     "sha256": "b3a0a5aa893ec7e1af86f7d8efebbb7a0e071f14502d99d8a7d73795f87e07e3",
-     "bytes": 9657
-    },
-    "wav": {
-     "path": "04_PUZZLES/dragonwar1/068/assets/experience/audio/finish.wav",
-     "sha256": "5e00138ba3abc29ddd2600c26b757cf7720f4f90285d9624a4d0d6afd11f07f3",
-     "bytes": 84524
-    }
-   },
-   "settle": {
-    "opus": {
-     "path": "04_PUZZLES/dragonwar1/068/assets/experience/audio/settle.opus",
-     "sha256": "5f4f516ac96ae611245d9147e74b94d1b29aa155dad5f74799029e4218c34e70",
-     "bytes": 3767
-    },
-    "wav": {
-     "path": "04_PUZZLES/dragonwar1/068/assets/experience/audio/settle.wav",
-     "sha256": "2f9980a5a71df38a446edd8dfd15fdaa8e7e7c229edeb0dc90dd26c15183792d",
-     "bytes": 37484
-    }
-   }
+   "engage": {},
+   "finish": {},
+   "settle": {}
   },
-  "replace": null
+  "replace": null,
+  "replacedBy": {
+   "manifest": "03_APPLICATION/audio-review/manifest.json",
+   "date": "2026-12-19",
+   "note": "owner approved new audio; cue names kept for routing, old files removed"
+  }
  }
 }
