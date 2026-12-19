@@ -4,13 +4,17 @@
  "approvedAt": "2026-12-13T21:48:00+03:00",
  "reference": "OWNER AUTHORIZATION «OMEGA FINAL INTEGRATION — EXECUTE» 13-12-2026 21:48 (Asia/Riyadh); directive OMEGA_FINAL_INTEGRATION_133_DIRECTIVE_AR.md (Drive 120yYytpiFqLO4lSSd2Z-KhJxRxek-9jB) §4 backgrounds, §5 audio; packages verified against PACK_INDEX_WITH_DRIVE.json (39/39 SHA-256)",
  "visual": {
-  "revision": "BG77",
+  "revision": "HARBOR_R01",
   "roles": {
    "scene": {
-    "path": "04_PUZZLES/dragonwar1/004/assets/experience/art/L01_yard.webp",
-    "sha256": "1f0924e71376736aaf715d2447c921227264052bceabe5e5dc50ba4d44303b94",
-    "bytes": 2164286
+    "path": "04_PUZZLES/dragonwar1/004/assets/harbor-r01/background.webp",
+    "sha256": "517900715680d0c4ee6fbb28a0b16f17c34cccb5dc2752f79f97128de73ad280",
+    "bytes": 389506
    }
+  },
+  "replaced": {
+   "date": "2026-12-19",
+   "note": "owner: harbour yard is the only appearance; R10 yard and fleet removed"
   }
  },
  "sound": {

@@ -6,13 +6,13 @@
 /* W01 P09 R10 approved fleet (per-stage vehicle art). Horizontal masters rotated for vertical cars, exactly as R10. Display only. */
 .car img.r10{position:absolute;left:50%;top:50%;inset:auto;object-fit:contain;transform:translate(-50%,-50%) rotate(var(--angle,0deg));width:var(--art-w);height:var(--art-h);filter:drop-shadow(0 2px 1px #39251070)}
 
-/* ==== W01 P09 R10 full layout (owner-approved R10 composition on the L01_yard scene) ====
-   The L01_yard scene (byte-identical to R10) is painted inside the runtime at 430×932, shifted so its paving sits exactly
+/* ==== W01 P09 layout frame (R10 geometry; the art is the harbor R01 block at the end of this file) ====
+   The harbour scene is painted inside the runtime (see the harbor R01 block at the end) so the board stays on the painted quay on every device.
    under the board (paving top 251px in the scene → board top 134px here). This keeps the board on the painted floor on
    every device, whatever height the app top bar and Safari bars take (iPhone 18:39 report: board drifted onto the wall). Board = R10 #board (left 6.744%, top 27%, 86.512% wide) over the
    painted paving: x 29px, y 251px scene → 188px runtime, 372px square. Engine, driver, hint worker, save untouched. */
 :host{background:transparent!important}
-.rush{position:relative;display:block!important;min-height:672px;height:672px;padding:0!important;--paper:url('./assets/w01-r10/L01_paving.webp');background:#e9dcc0 url('./assets/experience/art/L01_yard.webp') 0 -117px/430px 932px no-repeat!important}
+.rush{position:relative;display:block!important;min-height:672px;height:672px;padding:0!important;overflow:hidden;--paper:linear-gradient(#f9ebd4,#f3e2c4);background:#e7dcc6 url('./assets/harbor-r01/background.webp') -18px 80.7px/476px 476px no-repeat!important}
 .rush .panelR10,.rush header,.rush .stageNav,.rush .meta,.rush h2.title{position:absolute;left:29px;right:29px}
 .rush .panelR10{top:4px;height:124px;background:#f9ebd4 var(--paper) center/cover;border:1px solid #966e3d;border-radius:12px;box-shadow:inset 0 0 0 2px #fff2d7b5,0 2px 5px #63431b30}
 .rush header{top:8px;height:58px;padding:0 10px;z-index:1}
@@ -26,7 +26,7 @@
 .rush .grid{left:0!important;top:0!important;width:100%!important;height:100%;background:transparent!important;border:0!important}
 .rush .cell{border:1px solid #99784522!important}
 .rush .exit{left:100%!important;top:33.3333%!important;width:7.5%!important;height:16.6667%!important;background:transparent!important;border:0!important;font-size:0!important;overflow:hidden;z-index:3;pointer-events:none}
-.rush .exit::before{content:'';position:absolute;left:50%;top:50%;width:62px;height:24px;background:url('./assets/w01-r10/L02_exit_sill.webp') center/contain no-repeat;transform:translate(-50%,-50%) rotate(90deg);transition:opacity .2s,transform .2s}
+.rush .exit::before{content:none}
 .rush .exit[data-open=true]::before{opacity:0;transform:translate(-50%,-130%) rotate(90deg)}
 .rush .dustR10{position:absolute;pointer-events:none;z-index:3;width:48px;height:26px;object-fit:contain;transform:translate(-50%,-50%);opacity:0}
 .rush .laurelR10{position:absolute;left:23%;width:54%;top:506px;height:26px;object-fit:contain;pointer-events:none;display:none;z-index:2}
@@ -47,3 +47,13 @@
 .rush .grid .car.dragging.at-stop{filter:drop-shadow(0 1px 1px #3d2f1f75)}
 .rush.reduce-motion .grid .car{transition:none}
 @media(prefers-reduced-motion:reduce){.rush .grid .car{transition:none}}
+
+/* ==== P09 harbor R01 (organic art, owner 2026-12-19): the only appearance ====
+   Scene square, play area x=8.4% y=11.2% side=75.6%. Board 360px at (22px,134px) so the harbour gate
+   (scene rect x=.91 y=.32 w=.09 h=.21) lands just right of the exit row and stays inside 430px.
+   Gate is a separate layer above the cars (z 30): the red car disappears behind it. Hit boxes unchanged (6×6). */
+.rush .board{left:22px!important;width:360px!important;height:360px!important;border-color:#5f6f6a66!important}
+.rush .exit{left:100%!important;top:27.5%!important;width:11.9%!important;height:27.8%!important;z-index:30!important;background:url('./assets/harbor-r01/gate.webp') center/contain no-repeat!important;overflow:visible!important}
+.rush .exit[data-open=true]{background:url('./assets/harbor-r01/gate.webp') center/contain no-repeat!important}
+.rush .grid .seal{background:url('./assets/harbor-r01/seal.webp') center/contain no-repeat!important;opacity:.92}
+.rush .dustR10{width:46px;height:26px}

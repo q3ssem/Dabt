@@ -1758,9 +1758,9 @@
    },
    "visual": {
     "scene": {
-     "path": "04_PUZZLES/dragonwar1/004/assets/experience/art/L01_yard.webp",
-     "sha256": "1f0924e71376736aaf715d2447c921227264052bceabe5e5dc50ba4d44303b94",
-     "bytes": 2164286
+     "path": "04_PUZZLES/dragonwar1/004/assets/harbor-r01/background.webp",
+     "sha256": "517900715680d0c4ee6fbb28a0b16f17c34cccb5dc2752f79f97128de73ad280",
+     "bytes": 389506
     }
    },
    "policy": "play"
