@@ -18,7 +18,7 @@
 // Ownership. Which window uses which generation is kept in Cache Storage (not in worker memory), so a
 // suspended app or a terminated worker never loses it. A generation's caches are deleted only when no
 // living window depends on them. Player data (localStorage) is never touched.
-const BUILD_ID='2fb2027060621972a9876c9d10d8bae49010bcc094ad9afc440112b1c8e9d774';
+const BUILD_ID='3351a7b59679600f80f6d3d424c48fbcefe06cf59f3a5db9ac4b4d478f394aa5';
 const LAYOUT='g1';
 const SCOPE=new URL(self.registration.scope);
 const CACHE_PREFIX='mindlab6-sw-scope:'+encodeURIComponent(SCOPE.pathname)+':';
@@ -561,7 +561,11 @@ async function previousGenerations(){
  }
  return [...out];
 }
+// R04: reuse the browser's HTTP cache first (the page may have just downloaded the same pinned file,
+// e.g. PACKAGE_MANIFESTS.json), then verify exact bytes + sha256 as before. Any mismatch, error or
+// non-OK answer falls back to one network reload, which is verified the same way.
 async function fetchExact(url,f){
+ try{const c=await fetch(new Request(url,{cache:'force-cache',credentials:'same-origin'}));if(c.ok&&await matches(c.clone(),f))return c}catch{}
  let r;
  try{r=await fetch(new Request(url,{cache:'reload',credentials:'same-origin'}))}
  catch{throw Object.assign(storageError('network-request-failed'),{storagePath:f.path})}
