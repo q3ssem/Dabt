@@ -294,8 +294,9 @@ function presentCheckpoint(update){
    showCompletion(screen,{title:item.title,puzzleId:id,event:update.event,stage:update.stage,focus,onNext:()=>{if(mount.isConnected){const next=host.stageInfo()?.next;if(next)stageGate?.show(next.id??next.stageId)}},onLibrary:()=>go('library')});
    let finishCue=null;
    if(!silent&&!audio.muted&&titan.settings.get().effects){
-    if(game&&game!=='pz_pipe')try{finishCue=uxe?.onCheckpoint(game,update)}catch{}
-    if(!finishCue&&game&&uxe?.review?.owns(game))try{const c=uxe.review.cue(game,'finish');if(c?.handled)finishCue=c.event??'finish'}catch{}
+    // Approved audio: the panel plays the row's own success once; the 20 exceptions keep the original route.
+    if(game&&uxe?.review?.owns(game))try{const c=uxe.review.panelFinish(game);if(c?.handled)finishCue=c.event}catch{}
+    if(!finishCue&&game&&game!=='pz_pipe')try{finishCue=uxe?.onCheckpoint(game,update)}catch{}
     if(!finishCue&&nativeFinish)void playNativeMedia(nativeFinish);
     else if(game!=='pz_pipe'&&!(game==='pz_plib'&&uxe?.state.bindings[game]?.paperSwap)&&!finishCue&&uxe?.state.bindings[game]?.policy!=='menu-only')completionSound(audio,update.event);
    }
