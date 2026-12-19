@@ -43,3 +43,8 @@ footer button{position:absolute;font-size:19px;font-weight:700;top:84.9%;width:4
  header{top:35px}header h1{font-size:22px;line-height:1}
  header p{margin-top:0;line-height:1.1}
 }
+
+/* Long clue text has its own reading area between the title and column
+   controls; the illustrated grid, input coordinates and stats remain fixed. */
+#app #feedback[data-phase="hint"]{top:auto;bottom:68.6%;height:auto;max-height:86px;min-height:48px;overflow:auto;padding:5px 9px;border-radius:7px;background:#ffe8bdf7;line-height:1.32}
+@media(max-height:740px){#app #feedback[data-phase="hint"]{bottom:calc(100% - 165px);max-height:75px}}

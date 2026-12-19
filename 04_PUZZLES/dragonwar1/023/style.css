@@ -12,3 +12,13 @@ main{overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;padding-bott
    production). Only the six catalog pod illustrations replace the whales.png sheet; past/present recordings stay anonymous, and the
    production sound path (original note playback, mute, cancel) is unchanged — package A/B DSP samples are NOT installed. */
 .pod-art{background-repeat:no-repeat;filter:drop-shadow(0 2px 2px #23404a40)}
+
+/* Contain the low-note glyph in the recorded-song cards in both engines.
+   Pitch-bar heights and the audio/control bindings remain unchanged. */
+.songs .pitch span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  padding-block: 0;
+}

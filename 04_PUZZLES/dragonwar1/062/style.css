@@ -15,3 +15,8 @@ main#app{width:100%;height:auto;min-height:calc(min(100vw,430px) * 2.168);max-he
 main#app{min-height:calc(min(100vw,430px) * 2.166);gap:3px}header{height:66px;min-height:66px}header img{height:60px}#board.rope-board{max-width:342px}#status{font-weight:650}
 
 @media (prefers-reduced-motion:reduce){.reward,.ring,.painted-edge,.node{transition:none!important;animation:none!important}}
+
+/* On compact displays keep title and instructions on the woven field, not the painted trim. */
+@media (max-width: 399px) {
+  main#app > header { margin-inline: 14px; }
+}

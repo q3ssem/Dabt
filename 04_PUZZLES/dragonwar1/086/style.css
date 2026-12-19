@@ -61,3 +61,14 @@ header{top:51px}#choices{top:131px}#modeLabel{top:145px}
 /* Drop cues never extend the engine's actual slot hit target. */
 .socket.drop-ready{filter:drop-shadow(0 0 5px #217c71);outline:2px solid #217c71;outline-offset:-4px;border-radius:50%}
 .socket.drop-blocked{outline:2px dashed #9e4538;outline-offset:-4px;border-radius:50%}
+
+/* Text alignment: reserve an inset for tool names inside their painted panels.
+   Retain button boxes/drag targets, pictures, labels and engine behaviour. */
+#tray .tool{display:grid;grid-template-rows:minmax(0,1fr) 15px;justify-items:center;align-items:center;padding:3px 5px 6px}
+#tray .tool img{max-height:100%;min-height:0}
+#tray .tool span{line-height:15px;align-self:center}
+@media(max-height:720px){
+ #tray .tool{padding-bottom:9px;background-position:top center;background-size:100% calc(100% - 4px)}
+}
+/* The scene has a raised painted rail behind this readout at tall height. */
+@media(min-height:721px){#message:not(:empty){background:#f8edda;border-radius:5px;padding-inline:4px}}

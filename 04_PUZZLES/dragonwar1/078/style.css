@@ -50,3 +50,7 @@ main#app .lex-page{min-width:0;overflow-wrap:break-word}
  main#app .journal{gap:0;padding-block:6px}
  main#app .tools button{width:100px}
 }
+
+/* Keep both title and wrapped rules on the paper, clear of its curled edges. */
+main#app header>div{padding:12px 20px 13px}
+@media(max-height:740px){main#app header>div{padding:10px 19px 11px}}

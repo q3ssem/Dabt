@@ -31,7 +31,7 @@ export function riverMotion(width,fromSide,load){
 
 // Exact R09 decorative plaque; only this information region gets new paint.
 const R09_INFO_CSS = `
-.river-info{flex:none;display:flex;flex-direction:column;min-width:0;gap:3px;padding:13px 29px 12px;text-align:center;color:#173e36;border:0;border-image-source:var(--r09-info-plaque);border-image-slice:24% 18% fill;border-image-width:13px 27px;border-image-repeat:stretch;overflow-wrap:anywhere}
+.river-info{flex:none;display:flex;flex-direction:column;min-width:0;gap:3px;padding:25px 33px 12px;text-align:center;color:#173e36;border:0;border-image-source:var(--r09-info-plaque);border-image-slice:24% 18% fill;border-image-width:13px 27px;border-image-repeat:stretch;overflow-wrap:anywhere}
 .river-info h2,.river-info .instructions,.river-info .stat,.river-info .rules span,.river-info .top select{border-image:none;box-shadow:none;background:transparent;border:0;border-radius:0;min-height:0;padding:0;color:inherit;text-shadow:none}
 .river-info h2{font-size:22px;line-height:1.25;font-weight:800}
 .river-info .instructions{font-size:13px;line-height:1.35}
@@ -40,7 +40,7 @@ const R09_INFO_CSS = `
 .river-info .rules .rule-title{color:#18493f;line-height:1.3}
 .river-info .rules span{font-weight:600;white-space:normal}
 .river-info .stat{font-size:13px;line-height:1.4;font-weight:800;padding-top:4px;border-top:1px solid #386c6260}
-@media(max-width:390px){.river-info{padding-inline:23px}}
+@media(max-width:390px){.river-info{padding-inline:31px}}
 @media(forced-colors:active){.river-info{border-image:none;border:1px solid CanvasText;color:CanvasText}.river-info .top select{color:ButtonText;border:1px solid ButtonText}}
 `;
 export function createView(target,send){

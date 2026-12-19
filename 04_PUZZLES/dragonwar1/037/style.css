@@ -15,3 +15,7 @@ h1::before{content:'';width:42px;height:45px;background:url('assets/w03-r26/drag
 .p60-rules summary{font-weight:700;color:#20554d;text-decoration:underline;text-underline-offset:3px}
 .p60-rules[open] p{font-size:16px;line-height:1.5;color:#432d20;padding:4px 0 10px}
 .choices button img{width:22px;height:22px;vertical-align:middle;margin-inline-start:4px;object-fit:contain}
+
+/* The host prepends an action icon. Allow the real Arabic caption and
+   that icon their intrinsic width, preserving the authored touch height. */
+header nav button#hint{inline-size:max-content;min-inline-size:66px;padding-inline:6px}

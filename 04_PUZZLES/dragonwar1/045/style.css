@@ -28,3 +28,7 @@ main.quiet *,main.quiet *::before,main.quiet *::after{animation:none!important;t
 #rows .clue{background-image:url('assets/w02-organic-r04/claim_panel.png')!important;background-size:100% 100%!important}
 #rows .bust img{object-fit:contain;filter:drop-shadow(0 2px 2px #5a3d2240)}
 .door .art{object-fit:contain}
+
+/* The title belongs to the parchment below the painted palace lintel. */
+#title,#intro{translate:0 12px}
+@media(max-height:720px){#title,#intro{translate:0 10px}}

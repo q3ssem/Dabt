@@ -7,3 +7,13 @@ main{overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;padding-bott
 .intro{font-size:13px}.valley-banner{display:flex;justify-content:space-between;height:52px;flex-shrink:0}.score-sheets{display:grid;grid-template-columns:repeat(2,1fr);gap:5px}.melody{height:74px;padding:6px}.melody .pitch{height:42px;gap:2px}.melody .pitch span{font-size:12px;min-width:0;background:#a9b08e}.translation{display:flex;gap:5px}.translation button{flex:1;min-width:44px;padding:4px}.rotation{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}.rotation button{height:44px}.toggles>*{flex:1;font-size:13px;padding:3px}
 
 .score-sheets{grid-template-columns:1fr;gap:8px}.melody{height:77px;display:flex;flex-direction:column;align-items:stretch;gap:7px;background:#fcf9ef;border-color:#a8aa8b}.melody .small{text-align:right;font-size:14px;font-weight:bold}.melody:nth-child(even){background:#ecefdc}.melody .pitch{height:36px;gap:5px}.melody .pitch span{background:#78977c;color:#152d22}.intro{font-size:14px}
+
+/* Anchor the numeral to its painted pitch bar, including zero and the unknown
+   note; preserve the authored pitch scale and hit areas of the parent melody. */
+.melody .pitch span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  padding-block: 0;
+}

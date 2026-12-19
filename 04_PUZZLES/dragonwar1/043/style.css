@@ -28,3 +28,7 @@ main#app nav button::before{content:none!important;display:none!important;backgr
 main#app nav button:is(#hint,#reset){background:#fbf2e1!important;box-shadow:inset 0 0 0 1px #a28664!important;border-radius:9px!important;text-decoration:none!important}
 main#app .events .tile .study-drag-handle{top:50%;transform:translateY(-50%);align-items:center;line-height:1}
 .study-drag-ghost{flex-direction:row}
+
+/* Keep the grip's glyph on the thumbnail side of the tile (RTL).
+   Do not move the touch target or change the drag listener. */
+main#app .events .tile .study-drag-handle{justify-content:flex-start}

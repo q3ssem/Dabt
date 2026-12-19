@@ -25,3 +25,16 @@ main>.tools .progress,main>.actions .meta{font-size:13px;flex:0 0 auto;min-width
 
 /* R04.0: the engine's destination is immediate, WAAPI interpolates presentation. */
 .token{transition:none}
+
+/* Keep all eight cells and their badges in the same coordinate frame as the herd.
+   The host touch floor expands on narrow phones; size the board, not its cells. */
+.cell .relay-label { z-index: 2; }
+@media (min-width: 360px) {
+  .play-content .board {
+    width: max(376px, calc(8 * var(--runtime-touch, 44px) + 2px));
+    max-width: none;
+  }
+}
+@media (min-width: 360px) and (max-width: 399px) {
+  .play-content { margin-inline: -14px; padding-inline: 15px; }
+}

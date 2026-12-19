@@ -5,3 +5,8 @@
 
 /* Do not keep a decorative flame cycling when in-app reduced motion is on. */
 #app[data-steady-torches] .flame{animation:none!important}
+
+/* Keep the eight numbered steps inside their panel without shrinking touch targets. */
+@media (max-width: 399px) {
+  #app .sequence { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}

@@ -67,3 +67,7 @@ main#app .pan .load .load-object b{font-size:11px;line-height:14px;height:14px;m
 @media(max-height:880px){main#app{min-height:842px}}
 @media(max-height:745px){main#app{min-height:685px;gap:2px;padding:3px 9px}main#app #board{gap:2px}main#app>header p{font-size:12px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* Keep actual Arabic glyphs within the plain face of the painted plaque, not its copper rims. */
+main#app>#status:not(:empty){padding:21px 16%;min-height:76px;line-height:1.4;text-align:center}
+@media(max-height:740px){main#app>header{padding-block:24px 15px;min-height:97px}}
