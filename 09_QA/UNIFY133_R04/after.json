@@ -1,0 +1,282 @@
+{
+ "summary": {
+  "label": "after_a6a45d37",
+  "runs": 10,
+  "network": {
+   "offline": false,
+   "latency": 40,
+   "downloadThroughput": 1500000.0,
+   "uploadThroughput": 500000.0
+  },
+  "cold_card_ms": {
+   "median": 2260,
+   "min": 2245,
+   "max": 2280,
+   "n": 10
+  },
+  "cold_open_p09_ms": {
+   "median": 480,
+   "min": 423,
+   "max": 560,
+   "n": 10
+  },
+  "cold_pkg_requests": {
+   "median": 1,
+   "min": 1,
+   "max": 1,
+   "n": 10
+  },
+  "cold_requests": {
+   "median": 941,
+   "min": 941,
+   "max": 941,
+   "n": 10
+  },
+  "warm_card_ms": {
+   "median": 316,
+   "min": 264,
+   "max": 371,
+   "n": 10
+  },
+  "warm_open_p09_ms": {
+   "median": 230,
+   "min": 165,
+   "max": 267,
+   "n": 10
+  },
+  "warm_pkg_requests": {
+   "median": 0,
+   "min": 0,
+   "max": 0,
+   "n": 10
+  },
+  "warm_requests": {
+   "median": 24,
+   "min": 22,
+   "max": 24,
+   "n": 10
+  },
+  "cold_worker_control_ms": {
+   "median": 6128,
+   "min": 5599,
+   "max": 6549,
+   "n": 10
+  },
+  "logo": [
+   "A_ROYAL.webp",
+   "A_ROYAL_696.webp"
+  ]
+ },
+ "runs": [
+  {
+   "kind": "cold",
+   "card_ms": 2271,
+   "open_p09_ms": 463,
+   "worker_control_ms": 6254,
+   "pkg_requests": 1,
+   "logo_requests": [
+    "A_ROYAL.webp",
+    "A_ROYAL_696.webp"
+   ],
+   "requests": 941
+  },
+  {
+   "kind": "warm",
+   "card_ms": 341,
+   "open_p09_ms": 234,
+   "worker_control_ms": null,
+   "pkg_requests": 0,
+   "logo_requests": [],
+   "requests": 24
+  },
+  {
+   "kind": "cold",
+   "card_ms": 2280,
+   "open_p09_ms": 549,
+   "worker_control_ms": 6549,
+   "pkg_requests": 1,
+   "logo_requests": [
+    "A_ROYAL.webp",
+    "A_ROYAL_696.webp"
+   ],
+   "requests": 941
+  },
+  {
+   "kind": "warm",
+   "card_ms": 330,
+   "open_p09_ms": 209,
+   "worker_control_ms": null,
+   "pkg_requests": 0,
+   "logo_requests": [],
+   "requests": 24
+  },
+  {
+   "kind": "cold",
+   "card_ms": 2245,
+   "open_p09_ms": 483,
+   "worker_control_ms": 6341,
+   "pkg_requests": 1,
+   "logo_requests": [
+    "A_ROYAL.webp",
+    "A_ROYAL_696.webp"
+   ],
+   "requests": 941
+  },
+  {
+   "kind": "warm",
+   "card_ms": 285,
+   "open_p09_ms": 225,
+   "worker_control_ms": null,
+   "pkg_requests": 0,
+   "logo_requests": [],
+   "requests": 24
+  },
+  {
+   "kind": "cold",
+   "card_ms": 2252,
+   "open_p09_ms": 423,
+   "worker_control_ms": 5599,
+   "pkg_requests": 1,
+   "logo_requests": [
+    "A_ROYAL.webp",
+    "A_ROYAL_696.webp"
+   ],
+   "requests": 941
+  },
+  {
+   "kind": "warm",
+   "card_ms": 264,
+   "open_p09_ms": 208,
+   "worker_control_ms": null,
+   "pkg_requests": 0,
+   "logo_requests": [],
+   "requests": 24
+  },
+  {
+   "kind": "cold",
+   "card_ms": 2252,
+   "open_p09_ms": 477,
+   "worker_control_ms": 5846,
+   "pkg_requests": 1,
+   "logo_requests": [
+    "A_ROYAL.webp",
+    "A_ROYAL_696.webp"
+   ],
+   "requests": 941
+  },
+  {
+   "kind": "warm",
+   "card_ms": 316,
+   "open_p09_ms": 165,
+   "worker_control_ms": null,
+   "pkg_requests": 0,
+   "logo_requests": [],
+   "requests": 22
+  },
+  {
+   "kind": "cold",
+   "card_ms": 2271,
+   "open_p09_ms": 476,
+   "worker_control_ms": 5967,
+   "pkg_requests": 1,
+   "logo_requests": [
+    "A_ROYAL.webp",
+    "A_ROYAL_696.webp"
+   ],
+   "requests": 941
+  },
+  {
+   "kind": "warm",
+   "card_ms": 317,
+   "open_p09_ms": 242,
+   "worker_control_ms": null,
+   "pkg_requests": 0,
+   "logo_requests": [],
+   "requests": 22
+  },
+  {
+   "kind": "cold",
+   "card_ms": 2275,
+   "open_p09_ms": 509,
+   "worker_control_ms": 6319,
+   "pkg_requests": 1,
+   "logo_requests": [
+    "A_ROYAL.webp",
+    "A_ROYAL_696.webp"
+   ],
+   "requests": 941
+  },
+  {
+   "kind": "warm",
+   "card_ms": 357,
+   "open_p09_ms": 267,
+   "worker_control_ms": null,
+   "pkg_requests": 0,
+   "logo_requests": [],
+   "requests": 24
+  },
+  {
+   "kind": "cold",
+   "card_ms": 2263,
+   "open_p09_ms": 488,
+   "worker_control_ms": 5766,
+   "pkg_requests": 1,
+   "logo_requests": [
+    "A_ROYAL.webp",
+    "A_ROYAL_696.webp"
+   ],
+   "requests": 941
+  },
+  {
+   "kind": "warm",
+   "card_ms": 309,
+   "open_p09_ms": 250,
+   "worker_control_ms": null,
+   "pkg_requests": 0,
+   "logo_requests": [],
+   "requests": 24
+  },
+  {
+   "kind": "cold",
+   "card_ms": 2247,
+   "open_p09_ms": 441,
+   "worker_control_ms": 6002,
+   "pkg_requests": 1,
+   "logo_requests": [
+    "A_ROYAL.webp",
+    "A_ROYAL_696.webp"
+   ],
+   "requests": 941
+  },
+  {
+   "kind": "warm",
+   "card_ms": 314,
+   "open_p09_ms": 215,
+   "worker_control_ms": null,
+   "pkg_requests": 0,
+   "logo_requests": [],
+   "requests": 24
+  },
+  {
+   "kind": "cold",
+   "card_ms": 2257,
+   "open_p09_ms": 560,
+   "worker_control_ms": 6435,
+   "pkg_requests": 1,
+   "logo_requests": [
+    "A_ROYAL.webp",
+    "A_ROYAL_696.webp"
+   ],
+   "requests": 941
+  },
+  {
+   "kind": "warm",
+   "card_ms": 371,
+   "open_p09_ms": 261,
+   "worker_control_ms": null,
+   "pkg_requests": 0,
+   "logo_requests": [],
+   "requests": 24
+  }
+ ]
+}

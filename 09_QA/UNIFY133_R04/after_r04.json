@@ -1,0 +1,271 @@
+{
+ "summary": {
+  "label": "after_r04",
+  "runs": 10,
+  "network": {
+   "offline": false,
+   "latency": 40,
+   "downloadThroughput": 1500000.0,
+   "uploadThroughput": 500000.0
+  },
+  "cold_card_ms": {
+   "median": 2269,
+   "min": 2250,
+   "max": 2331,
+   "n": 10
+  },
+  "cold_open_p09_ms": {
+   "median": 514,
+   "min": 448,
+   "max": 642,
+   "n": 10
+  },
+  "cold_pkg_requests": {
+   "median": 1,
+   "min": 1,
+   "max": 1,
+   "n": 10
+  },
+  "cold_requests": {
+   "median": 940,
+   "min": 940,
+   "max": 940,
+   "n": 10
+  },
+  "warm_card_ms": {
+   "median": 335,
+   "min": 273,
+   "max": 401,
+   "n": 10
+  },
+  "warm_open_p09_ms": {
+   "median": 234,
+   "min": 197,
+   "max": 269,
+   "n": 10
+  },
+  "warm_pkg_requests": {
+   "median": 0,
+   "min": 0,
+   "max": 0,
+   "n": 10
+  },
+  "warm_requests": {
+   "median": 24,
+   "min": 22,
+   "max": 24,
+   "n": 10
+  },
+  "cold_worker_control_ms": {
+   "median": 6380,
+   "min": 5838,
+   "max": 6800,
+   "n": 10
+  },
+  "logo": [
+   "A_ROYAL_696.webp"
+  ]
+ },
+ "runs": [
+  {
+   "kind": "cold",
+   "card_ms": 2306,
+   "open_p09_ms": 530,
+   "worker_control_ms": 6154,
+   "pkg_requests": 1,
+   "logo_requests": [
+    "A_ROYAL_696.webp"
+   ],
+   "requests": 940
+  },
+  {
+   "kind": "warm",
+   "card_ms": 401,
+   "open_p09_ms": 269,
+   "worker_control_ms": null,
+   "pkg_requests": 0,
+   "logo_requests": [],
+   "requests": 23
+  },
+  {
+   "kind": "cold",
+   "card_ms": 2278,
+   "open_p09_ms": 563,
+   "worker_control_ms": 6162,
+   "pkg_requests": 1,
+   "logo_requests": [
+    "A_ROYAL_696.webp"
+   ],
+   "requests": 940
+  },
+  {
+   "kind": "warm",
+   "card_ms": 337,
+   "open_p09_ms": 233,
+   "worker_control_ms": null,
+   "pkg_requests": 0,
+   "logo_requests": [],
+   "requests": 24
+  },
+  {
+   "kind": "cold",
+   "card_ms": 2270,
+   "open_p09_ms": 448,
+   "worker_control_ms": 6434,
+   "pkg_requests": 1,
+   "logo_requests": [
+    "A_ROYAL_696.webp"
+   ],
+   "requests": 940
+  },
+  {
+   "kind": "warm",
+   "card_ms": 318,
+   "open_p09_ms": 249,
+   "worker_control_ms": null,
+   "pkg_requests": 0,
+   "logo_requests": [],
+   "requests": 24
+  },
+  {
+   "kind": "cold",
+   "card_ms": 2250,
+   "open_p09_ms": 511,
+   "worker_control_ms": 6589,
+   "pkg_requests": 1,
+   "logo_requests": [
+    "A_ROYAL_696.webp"
+   ],
+   "requests": 940
+  },
+  {
+   "kind": "warm",
+   "card_ms": 336,
+   "open_p09_ms": 264,
+   "worker_control_ms": null,
+   "pkg_requests": 0,
+   "logo_requests": [],
+   "requests": 24
+  },
+  {
+   "kind": "cold",
+   "card_ms": 2331,
+   "open_p09_ms": 642,
+   "worker_control_ms": 6800,
+   "pkg_requests": 1,
+   "logo_requests": [
+    "A_ROYAL_696.webp"
+   ],
+   "requests": 940
+  },
+  {
+   "kind": "warm",
+   "card_ms": 339,
+   "open_p09_ms": 198,
+   "worker_control_ms": null,
+   "pkg_requests": 0,
+   "logo_requests": [],
+   "requests": 22
+  },
+  {
+   "kind": "cold",
+   "card_ms": 2268,
+   "open_p09_ms": 500,
+   "worker_control_ms": 6385,
+   "pkg_requests": 1,
+   "logo_requests": [
+    "A_ROYAL_696.webp"
+   ],
+   "requests": 940
+  },
+  {
+   "kind": "warm",
+   "card_ms": 287,
+   "open_p09_ms": 200,
+   "worker_control_ms": null,
+   "pkg_requests": 0,
+   "logo_requests": [],
+   "requests": 24
+  },
+  {
+   "kind": "cold",
+   "card_ms": 2257,
+   "open_p09_ms": 467,
+   "worker_control_ms": 5838,
+   "pkg_requests": 1,
+   "logo_requests": [
+    "A_ROYAL_696.webp"
+   ],
+   "requests": 940
+  },
+  {
+   "kind": "warm",
+   "card_ms": 273,
+   "open_p09_ms": 197,
+   "worker_control_ms": null,
+   "pkg_requests": 0,
+   "logo_requests": [],
+   "requests": 24
+  },
+  {
+   "kind": "cold",
+   "card_ms": 2261,
+   "open_p09_ms": 494,
+   "worker_control_ms": 6376,
+   "pkg_requests": 1,
+   "logo_requests": [
+    "A_ROYAL_696.webp"
+   ],
+   "requests": 940
+  },
+  {
+   "kind": "warm",
+   "card_ms": 327,
+   "open_p09_ms": 249,
+   "worker_control_ms": null,
+   "pkg_requests": 0,
+   "logo_requests": [],
+   "requests": 24
+  },
+  {
+   "kind": "cold",
+   "card_ms": 2261,
+   "open_p09_ms": 517,
+   "worker_control_ms": 6601,
+   "pkg_requests": 1,
+   "logo_requests": [
+    "A_ROYAL_696.webp"
+   ],
+   "requests": 940
+  },
+  {
+   "kind": "warm",
+   "card_ms": 379,
+   "open_p09_ms": 235,
+   "worker_control_ms": null,
+   "pkg_requests": 0,
+   "logo_requests": [],
+   "requests": 24
+  },
+  {
+   "kind": "cold",
+   "card_ms": 2277,
+   "open_p09_ms": 561,
+   "worker_control_ms": 6369,
+   "pkg_requests": 1,
+   "logo_requests": [
+    "A_ROYAL_696.webp"
+   ],
+   "requests": 940
+  },
+  {
+   "kind": "warm",
+   "card_ms": 334,
+   "open_p09_ms": 228,
+   "worker_control_ms": null,
+   "pkg_requests": 0,
+   "logo_requests": [],
+   "requests": 24
+  }
+ ]
+}
