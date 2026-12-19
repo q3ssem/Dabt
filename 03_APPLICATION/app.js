@@ -3,6 +3,8 @@ import {frameCoalescer,createMotionSession,createRouteMemory,createCardBridge,cr
 import {installChoiceControls} from './ui/choice-controls.js';
 import {createStagePolicy,projectStage,STAGE_CONFIG} from './ui/stage-policy.js';
 import {syncStageControls,showCompletion,completionSound} from './ui/completion.js';
+import {createVictorySequence} from './victory/sequencer.mjs';
+import {victoryCues} from './victory/index.mjs';
 import {runtimeFit,polishRuntimeFit} from './ui/runtime-fit.js';
 import {initTitan} from './titan-integration.js';
 import {createGenerationClient} from './generation-client.js';
@@ -22,6 +24,7 @@ import {Registry} from '../02_CORE/registry.js';
 import {Host} from '../02_CORE/host.js';
 import {Scope} from '../02_CORE/scope.js';
 import {AudioService} from '../02_CORE/audio.js';
+import {interactionTone,puzzleTone} from '../02_CORE/tone.js';
 import {SaveStore} from '../02_CORE/save.js';
 import {Progress} from '../02_CORE/progress.js';
 import {resolveRoute,routeHash,publicItems,searchPublic,validateCatalog} from './navigation.js';
@@ -59,7 +62,37 @@ generation.start();let enginePackages=null;
 const progress=new Progress(storage,{namespace:'dragonwar1-library'}),registry=new Registry(),host=new Host(registry,{audio,save:new SaveStore(storage),progress,stagePolicy:createStagePolicy,onCheckpoint:presentCheckpoint});
 /* UXE: unified experience layer. Only owner-approved bindings (experience/runtime.json) are ever used; with none,
    it does nothing. Cues follow the shell's own mute, effects setting and visibility. */
-let uxe=null,uxeGame=null,completionEpoch=0;const experienceReady=loadExperience({
+let uxe=null,uxeGame=null,completionEpoch=0;
+let deferredFinish=null, insideVictoryDispatch=false, lastVictorySignature, genericSuccessSrc;
+const victoryNumbers=new Map();
+const playNativeMedia=audio.play.bind(audio);
+const nativeVictoryRoute=game=>Object.hasOwn(victoryCues,game)&&victoryNumbers.has(game);
+// Only exact generic SUCCESS signatures, never authored notes, prompts, or move audio.
+audio.play=media=>{
+ const src=media?.src;
+ if(nativeVictoryRoute(uxeGame)&&typeof src==='string'){
+  let match=false;
+  try{
+   const number=victoryNumbers.get(uxeGame);
+   if(src.startsWith('data:audio/wav')){
+    if(lastVictorySignature?.number!==number)lastVictorySignature={number,src:puzzleTone(number,'success').src};
+    match=src===lastVictorySignature.src;
+    if(!match&&['028','058'].includes(number)){genericSuccessSrc??=interactionTone('success').src;match=src===genericSuccessSrc;}
+   }else{
+    const url=new URL(src,location.href),soundBase='/04_PUZZLES/dragonwar1/'+number+'/assets/';
+    match=url.origin===location.origin&&(['success.wav','audio/success.wav','abyssal/audio/success.wav'].some(file=>url.pathname.endsWith(soundBase+file))||
+     (uxeGame==='pz_pipe'&&['r10/stage_finish.m4a','living_audio/success.wav'].some(file=>url.pathname.endsWith(soundBase+file))));
+   }
+  }catch{}
+  if(match){
+   // The bridge also requests the same tone a second time after dispatch; do not queue it.
+   if(insideVictoryDispatch)deferredFinish={route:location.hash,media};
+   return Promise.resolve(false);
+  }
+ }
+ return playNativeMedia(media);
+};
+const experienceReady=loadExperience({
  // 046: relinquish the generated tone only when the approved player takes the cue.
  onCueStart(game){if(game==='pz_plib'&&uxeGame===game)audio.stop()},
  settings:()=>({sound:!audio.muted,effects:titan.settings.get().effects!==false})}).then(x=>{uxe=x;return x}).catch(()=>null);
@@ -69,13 +102,15 @@ let uxe=null,uxeGame=null,completionEpoch=0;const experienceReady=loadExperience
  const dispatch=host.dispatch.bind(host);
  host.dispatch=action=>{
   const game=uxeGame,binding=uxe?.state.bindings[game],at=completionEpoch;
+  if(nativeVictoryRoute(game))deferredFinish=null;
   const control=['reset','undo','redo','stage','selectStage','hint'].includes(action?.type);
   if(control||game==='pz_pobs'||game==='pz_peng'||game==='pz_pjail'||game==='pz_pdragon'||game==='pz_plast')uxe?.stop();
   if(game==='pz_plib'&&binding?.paperSwap&&action?.type==='reset')uxe.state.last.delete(game);
   const watch=game!=='pz_pipe'&&game!=='pz_ashell'&&binding?.policy==='play'&&!control;
   let prior;
   if(watch)try{prior=host.snapshot()}catch{}
-  const result=dispatch(action);
+  let result;const previous=insideVictoryDispatch;insideVictoryDispatch=nativeVictoryRoute(game);
+  try{result=dispatch(action)}finally{insideVictoryDispatch=previous;}
   // The host confirms completion synchronously. Never cover its finish with a late move.
   if(watch&&game===uxeGame&&at===completionEpoch)try{
    const explicit=typeof result==='boolean'||(result&&typeof result==='object'&&('accepted' in result||'ok' in result));
@@ -114,6 +149,9 @@ const sectionIndex=new Map();
 function routeIndex(){return Number.isSafeInteger(history.state?.mlRouteIndex)?history.state.mlRouteIndex:0}
 function rememberRouteIndex(){if(!Number.isSafeInteger(history.state?.mlRouteIndex))history.replaceState({...history.state,mlRouteIndex:0},'',location.href)}
 rememberRouteIndex();
+const victorySequence=createVictorySequence({doc:document});
+scope.listen(document,'visibilitychange',()=>{if(document.hidden)victorySequence.skip()});
+scope.add(()=>victorySequence.cancel());
 const reduceMotion=()=>document.documentElement.dataset.motion==='reduce'||window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 const bridge=createCardBridge(document,{reduced:reduceMotion}),surfaceMotion=createSurfaceMotion({reduced:reduceMotion});
 function openCard(event,id,resume=false){const snapshot=bridge.capture(event.currentTarget);const before=renderedRoute;go('puzzle',id,snapshot,null,resume);if(before!==renderedRoute&&current==='puzzle'&&STAGE_CONFIG[id])navigationSound('select');}
@@ -191,6 +229,7 @@ function showRoute(){
   if(shellFocus.size>32)shellFocus.delete(shellFocus.keys().next().value);
  }
  motion.cancel();bridge.cancel();surfaceMotion.cancel();titan.cancelPreload();sonic.stop();
+ victorySequence.cancel();deferredFinish=null;
  if(current==='puzzle')try{host.close()}catch(error){console.error('library cleanup failed',error)}
  document.body.classList.toggle('playing-puzzle',page==='puzzle');shellChrome(page!=='puzzle'&&!document.querySelector('.omega-splash'));current=page;generation.setPlaying(page==='puzzle');render(page,id,{resume});if(page==='library'&&back&&libraryQuery){const field=screen.querySelector('input.search');if(field){field.value=libraryQuery;field.oninput()}}renderedRoute=key;renderedIndex=nextIndex;if(page!=='puzzle')showUpdateNotice();
  /* World wash is independent of the interruptible page entry below. */
@@ -223,13 +262,13 @@ function showRoute(){
 }
 scope.listen(window,'popstate',showRoute);
 scope.listen(window,'hashchange',showRoute);
-scope.listen(window,'pagehide',event=>{suspended=true;if(uxeGame){uxe?.leave(uxeGame);uxeGame=null}fitQueue.cancel();motion.cancel();bridge.cancel();surfaceMotion.cancel();titan.cancelPreload();disposeStageGate();disposeStageGate=()=>{};stageGate=null;disposeChoices();disposeChoices=()=>{};try{settingsAtHide=storage?.getItem('mindlab6:settings')??null}catch{}try{host.close()}catch(error){console.error('library cleanup failed',error)}finally{titan.stats.stop();renderedRoute=null;if(!event.persisted)scope.dispose()}});
+scope.listen(window,'pagehide',event=>{victorySequence.cancel();deferredFinish=null;suspended=true;if(uxeGame){uxe?.leave(uxeGame);uxeGame=null}fitQueue.cancel();motion.cancel();bridge.cancel();surfaceMotion.cancel();titan.cancelPreload();disposeStageGate();disposeStageGate=()=>{};stageGate=null;disposeChoices();disposeChoices=()=>{};try{settingsAtHide=storage?.getItem('mindlab6:settings')??null}catch{}try{host.close()}catch(error){console.error('library cleanup failed',error)}finally{titan.stats.stop();renderedRoute=null;if(!event.persisted)scope.dispose()}});
 scope.listen(window,'pageshow',event=>{if(!event.persisted)return;suspended=false;try{if((storage?.getItem('mindlab6:settings')??null)!==settingsAtHide){location.reload();return}}catch{}showRoute()});
 function presentCheckpoint(update){
  if(current!=='puzzle'||suspended)return;
- let finishCue=null;
  if(update.event)completionEpoch++;
- if(uxeGame&&uxeGame!=='pz_pipe')try{finishCue=uxe?.onCheckpoint(uxeGame,update)}catch{}
+ // Stop previous cues immediately; the single finish cue is synchronized with the panel below.
+ if(update.event&&uxeGame&&uxeGame!=='pz_pipe')try{uxe?.stop()}catch{}
  const mount=screen.querySelector('.runtime-mount');if(!mount?.isConnected)return;
  syncStageControls(mount,update.stage);
  let failure=screen.querySelector('[data-cr-save-error]');
@@ -239,10 +278,23 @@ function presentCheckpoint(update){
  }
  if(failure){failure.remove();fitRuntime();}
  if(!update.event||mount.classList.contains('cr-preparing'))return;
- if(update.event==='transition')return;
- if(uxeGame!=='pz_pipe'&&!(uxeGame==='pz_plib'&&uxe?.state.bindings[uxeGame]?.paperSwap)&&!finishCue&&titan.settings.get().effects&&uxe?.state.bindings[uxeGame]?.policy!=='menu-only')completionSound(audio,update.event);
- const id=resolveRoute(location.hash,routes).id,item=routes.puzzles.find(p=>p.id===id&&p.visibility==='normal');if(!item)return;
- showCompletion(screen,{title:item.title,puzzleId:id,event:update.event,stage:update.stage,onNext:()=>{if(mount.isConnected){const next=host.stageInfo()?.next;if(next)stageGate?.show(next.id??next.stageId)}},onLibrary:()=>go('library')});
+ if(update.event==='transition'){victorySequence.cancel();return;}
+ if(!['stage','victory'].includes(update.event))return;
+ const route=location.hash,id=resolveRoute(route,routes).id,item=routes.puzzles.find(p=>p.id===id&&p.visibility==='normal');if(!item)return;
+ const game=uxeGame,active=update.stage?.active;
+ const nativeFinish=nativeVictoryRoute(game)&&deferredFinish?.route===route?deferredFinish.media:null;deferredFinish=null;
+ const valid=()=>!suspended&&location.hash===route&&mount.isConnected&&host.stageInfo()?.active===active;
+ let state;try{state=host.snapshot()}catch{}
+ victorySequence.begin({mount,event:update.event,key:id+'|'+(active??'single')+'|'+update.event,cue:victoryCues[id],state,valid,reduced:reduceMotion(),
+  present:({silent,focus})=>{
+   showCompletion(screen,{title:item.title,puzzleId:id,event:update.event,stage:update.stage,focus,onNext:()=>{if(mount.isConnected){const next=host.stageInfo()?.next;if(next)stageGate?.show(next.id??next.stageId)}},onLibrary:()=>go('library')});
+   let finishCue=null;
+   if(!silent&&!audio.muted&&titan.settings.get().effects){
+    if(game&&game!=='pz_pipe')try{finishCue=uxe?.onCheckpoint(game,update)}catch{}
+    if(!finishCue&&nativeFinish)void playNativeMedia(nativeFinish);
+    else if(game!=='pz_pipe'&&!(game==='pz_plib'&&uxe?.state.bindings[game]?.paperSwap)&&!finishCue&&uxe?.state.bindings[game]?.policy!=='menu-only')completionSound(audio,update.event);
+   }
+  }});
 }
 
 let disposeChoices=()=>{},disposeStageGate=()=>{},stageGate=null,disposePolish=()=>{};
@@ -358,7 +410,7 @@ if(uxe)bindExperience(uxe,false);else experienceReady.then(service=>bindExperien
  if(page==='progress'){const p=visibleProgress();screen.append(head('دفتر التقدم','إنجازات مكتبة الألغاز العامة المسجلة على هذا الجهاز.'));if(progress.status!=='ok'){screen.append(notice('تعذر قراءة سجل التقدم.'));return}const summary=el('section','progress-summary cr-progress-hero');const stat=el('div','cr-stack');stat.append(el('strong','cr-metric',ar(p.completed.length)),el('span','','إنجاز مسجل'));summary.append(g5Icon(document,'W13_ICON_MASTERY_CROWN_HALL','g5-crown'),stat,el('p','muted',ar(p.total)+' لغزًا في فهرس المكتبة.'));screen.append(summary);const stats=titan.stats.summary();const activity=el('section','progress-summary');activity.append(el('h3','','نشاط المكتبة المحلي'));const metrics=el('div','cr-metrics');for(const [value,label] of [[stats.attempts,'محاولة مسجلة'],[Math.floor(stats.playMs/60000),'دقيقة تقديرية'],[stats.hints,'ضغطة تلميح']]){const m=el('div','cr-stack');m.append(el('strong','cr-metric',ar(value)),el('small','',label));metrics.append(m)}activity.append(metrics,el('p','muted','نشاطك على هذا الجهاز. الوقت تقديري، وعدد ضغطات التلميح لا يعني عرضه.'));screen.append(activity);if(p.completed.length){const list=el('ul','achievement-list g5-laurels');for(const item of p.completed){const li=el('li','');li.append(g5Icon(document,'W12_UI_VICTORY_LAUREL_SEAL','g5-laurel'),document.createTextNode(item.title));list.append(li)}screen.append(list)}else screen.append(notice('ابدأ أول لغز لتظهر إنجازاتك هنا.'));screen.append(el('h3','section-heading','تقدم المحطات'),notice('تقدم الرحلات مستقل عن المكتبة. ستظهر إنجازات المحطات عند توفر سجلها هنا.'));return}
 }
 scope.listen(document.querySelector('nav'),'click',e=>{const b=e.target.closest('[data-page]');if(b){const before=renderedRoute;go(b.dataset.page);if(before!==renderedRoute&&current!=='puzzle')navigationSound()}});
-try{const getJSON=async(url)=>{const response=await fetch(url);if(!response.ok)throw Error('unavailable: '+url);return response.json()};const [ledger,packages,catalog,presentationData]=await Promise.all([getJSON('../04_PUZZLES/PUZZLE_REGISTRY.json'),getJSON('../04_PUZZLES/PACKAGE_MANIFESTS.json'),getJSON('./content/routes.json'),getJSON('./content/presentation.json').catch(()=>null)]);enginePackages=packages;registerDragonWar(registry,ledger,{packages:enginePackages,importer:createVerifiedImporter({baseURL:'../'})});routes=validateCatalog(catalog);if(presentationData)try{presentation=validatePresentation(presentationData,routes)}catch(e){console.warn('G03 presentation fallback',e)}showRoute()}catch{
+try{const getJSON=async(url)=>{const response=await fetch(url);if(!response.ok)throw Error('unavailable: '+url);return response.json()};const [ledger,packages,catalog,presentationData]=await Promise.all([getJSON('../04_PUZZLES/PUZZLE_REGISTRY.json'),getJSON('../04_PUZZLES/PACKAGE_MANIFESTS.json'),getJSON('./content/routes.json'),getJSON('./content/presentation.json').catch(()=>null)]);enginePackages=packages;for(const puzzle of packages.packages)if(/^\d{3}$/.test(puzzle.number))victoryNumbers.set(puzzle.id,puzzle.number);registerDragonWar(registry,ledger,{packages:enginePackages,importer:createVerifiedImporter({baseURL:'../'})});routes=validateCatalog(catalog);if(presentationData)try{presentation=validatePresentation(presentationData,routes)}catch(e){console.warn('G03 presentation fallback',e)}showRoute()}catch{
  // Do not leave the introductory overlay or dead navigation on a failed catalogue boot.
  document.querySelector('.omega-splash')?.remove();screen.inert=false;shellChrome(false);
  screen.dataset.crPage='boot-error';

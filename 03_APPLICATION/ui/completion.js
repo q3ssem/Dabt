@@ -19,7 +19,7 @@ export function syncStageControls(mount,info){
  if(selector){const bs=[...shadow.querySelectorAll(selector)];if(bs.length===info.order.length)bs.forEach((b,i)=>{const id=info.order[i];const disabled=!open.has(id),state=done.has(id)?'done':open.has(id)?'open':'locked';if(b.disabled!==disabled)b.disabled=disabled;if(b.dataset.crStageState!==state)b.dataset.crStageState=state;});}
 }
 export function completionSound(audio,event){if(audio.muted||document.hidden||!['stage','victory'].includes(event))return;try{const media=completionMedia(event);if(media)void audio.play(media);}catch{}}
-export function showCompletion(screen,{title,puzzleId,event,stage,onNext,onLibrary}){
+export function showCompletion(screen,{title,puzzleId,event,stage,onNext,onLibrary,focus=true}){
  if(screen.querySelector('.cr-victory[open]'))return;
  const doc=screen.ownerDocument,dialog=doc.createElement('dialog');dialog.className='cr-victory';dialog.setAttribute('aria-label',event==='victory'?'اكتمل اللغز':'اكتملت المرحلة');
  const el=(tag,cls,text)=>{const n=doc.createElement(tag);n.className=cls;if(text)n.textContent=text;return n};
@@ -34,5 +34,5 @@ export function showCompletion(screen,{title,puzzleId,event,stage,onNext,onLibra
  if(next&&event!=='victory'){const n=btn('المرحلة التالية','cr-win-primary g5-next-stage',onNext);const c=doc.createElement('img');c.alt='';c.width=30;c.height=30;c.src=new URL('./art/g5/W12_UI_NEXT_STAGE_COMPASS.webp',import.meta.url).href;n.prepend(c);dialog.append(n)}
  dialog.append(btn('متابعة اللعب',next&&event!=='victory'?'cr-win-secondary':'cr-win-primary'),btn('العودة إلى المكتبة','cr-win-secondary',onLibrary));
  dialog.addEventListener('cancel',e=>{e.preventDefault();close()});
- screen.append(dialog);try{dialog.showModal()}catch{dialog.remove();return;}dialog.querySelector('button')?.focus({preventScroll:true});
+ screen.append(dialog);try{dialog.showModal()}catch{dialog.remove();return;}if(focus)dialog.querySelector('button')?.focus({preventScroll:true});
 }
