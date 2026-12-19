@@ -19,3 +19,11 @@ ba991332b10150cdf985de3839a0c4dffcd7c2e4a23fe0d9e917150727d620f0  04_PUZZLES/dra
 Evidence (Chromium, real taps): before/ before_375/ from c1ca91ca; after/ after_375/: win, save equal after reopen online and offline, no failed image; oldsave_after*/: c1ca91ca save opens unchanged on both sizes; */clue_*: clue page opens/returns, 4 clues, no horizontal overflow, save untouched; BEFORE_AFTER_3_reopen_partial.jpg; CLUES_OPEN_430_375.jpg.
 Touch at 375: 41.9 css px because the shell scales the 430 stage (44 at 430).
 Not tested: real iPhone/Safari, sound mix.
+
+## Follow-up 07:56 — WebKit and small-screen buttons
+- WebKit 430×932 and 375×667 (webkit_430/, webkit_375/): real solve → win, save equal after reopen online and with the server stopped, no failed image; clue page opens/returns, 4 clues, no overflow, save untouched.
+- Footer buttons at 375: the shell scales the 430 stage ×0.872, so «اختبر الضغط / تلميح / من جديد» draw at 41.9px.
+  Fix (CSS only): invisible touch area +4px above and below each footer button (56px design → ≈48.8px at 375); drawing unchanged.
+  Proof: a real tap 3 px above the visible top edge of «تلميح» registers in Chromium and WebKit at 375 (and 430).
+- Found, NOT changed (exists before this batch too): at 375×667 the stage is 932px tall (scaled to 813), so the footer sits below the fold
+  and needs a scroll of the app screen (#screen scrolls). Screens: *_375_footer_scrolled.png. Needs a layout decision for short phones.

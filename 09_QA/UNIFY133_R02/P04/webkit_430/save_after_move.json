@@ -1,0 +1,1 @@
+{"mindlab6:pz_pclock": "{\"schemaVersion\":1,\"id\":\"pz_pclock\",\"version\":\"dragonwar1-v15-calibration-1\",\"state\":{\"schema\":1,\"state\":{\"schemaVersion\":1,\"id\":\"pz_pclock\",\"version\":\"ASTRA_II_R03\",\"levelId\":\"coupled-gears\",\"actions\":[{\"type\":\"turn\",\"gear\":0,\"dir\":1}]},\"hints\":0},\"pendingCompletion\":false}"}

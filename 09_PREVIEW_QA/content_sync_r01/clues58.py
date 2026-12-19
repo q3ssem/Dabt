@@ -7,7 +7,7 @@ class H(http.server.SimpleHTTPRequestHandler):
 srv=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(H,directory='.'));threading.Thread(target=srv.serve_forever,daemon=True).start()
 J="""()=>{const r=document.querySelector('.puzzle-runtime');const x=r.shadowRoot||r.querySelector('*').shadowRoot||r;const s=x.querySelector('.ab-stage')||[...r.querySelectorAll('*')].map(e=>e.shadowRoot).find(Boolean).querySelector('.ab-stage');const sh=s.getRootNode();const p=sh.querySelector('#cp-clue-page');return {pageHidden:p.hidden,clues:sh.querySelectorAll('#cp-clue-page .ab-clue-grid span').length,scrollTop:s.scrollTop,overflowX:s.scrollWidth-s.clientWidth,minTouch:Math.min(...[...sh.querySelectorAll('button')].filter(e=>e.getClientRects().length).map(e=>{const b=e.getBoundingClientRect();return Math.min(b.width,b.height)}))}}"""
 with sync_playwright() as p:
-  b=p.chromium.launch();pg=b.new_page(viewport={'width':vw,'height':vh},device_scale_factor=2,is_mobile=True,has_touch=True)
+  BR=sys.argv[5] if len(sys.argv)>5 else 'chromium';b=getattr(p,BR).launch();pg=b.new_page(viewport={'width':vw,'height':vh},device_scale_factor=2,is_mobile=BR=='chromium',has_touch=True)
   pg.goto(f'http://127.0.0.1:{srv.server_port}/03_APPLICATION/index.html#puzzle/pz_pvalve');pg.wait_for_timeout(3500)
   g=pg.locator('.cr-stage-gate .cr-stage-tile')
   if g.count() and g.first.is_visible():g.first.tap();pg.wait_for_timeout(2500)

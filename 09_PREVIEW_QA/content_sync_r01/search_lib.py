@@ -7,7 +7,7 @@ class H(http.server.SimpleHTTPRequestHandler):
 srv=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(H,directory=root));threading.Thread(target=srv.serve_forever,daemon=True).start()
 R={}
 with sync_playwright() as p:
-  b=p.chromium.launch();pg=b.new_page(viewport={'width':vw,'height':vh},device_scale_factor=2,is_mobile=True,has_touch=True)
+  BR=sys.argv[5] if len(sys.argv)>5 else 'chromium';b=getattr(p,BR).launch();pg=b.new_page(viewport={'width':vw,'height':vh},device_scale_factor=2,is_mobile=BR=='chromium',has_touch=True)
   for q,pid in [('ممر الشعاب','pz_xreef'),('الطريق الآمن','pz_zroute')]:
     pg.goto(f'http://127.0.0.1:{srv.server_port}/03_APPLICATION/index.html#library');pg.wait_for_timeout(3000)
     pg.locator('.ml-lib-tab[data-group=multi]').tap();pg.wait_for_timeout(400)

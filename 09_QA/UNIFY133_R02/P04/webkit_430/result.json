@@ -1,0 +1,21 @@
+{
+ "puzzle": "pz_pclock",
+ "errors": [],
+ "browser": "webkit",
+ "mounted": true,
+ "assets_failed": [],
+ "save_after_move": "{\"schemaVersion\":1,\"id\":\"pz_pclock\",\"version\":\"dragonwar1-v15-calibration-1\",\"state\":{\"schema\":1,\"state\":{\"schemaVersion\":1,\"id\":\"pz_pclock\",\"version\":\"ASTRA_II_R03\",\"levelId\":\"coupled-gears\",\"actions\":[{\"type\":\"turn\",\"gear\":0,\"dir\":1}]},\"hints\":0},\"pendingCompletion\":false}",
+ "reopen_partial_save_equal": true,
+ "win": false,
+ "save_after_win": "{\"schemaVersion\":1,\"id\":\"pz_pclock\",\"version\":\"dragonwar1-v15-calibration-1\",\"state\":{\"schema\":1,\"state\":{\"schemaVersion\":1,\"id\":\"pz_pclock\",\"version\":\"ASTRA_II_R03\",\"levelId\":\"coupled-gears\",\"actions\":[{\"type\":\"turn\",\"gear\":0,\"dir\":1},{\"type\":\"turn\",\"gear\":1,\"dir\":1}]},\"hints\":0},\"pendingCompletion\":false}",
+ "reopen_win_save_equal": true,
+ "reopen_win_phase_success": false,
+ "offline_library": [
+  2627,
+  2627,
+  true
+ ],
+ "reopen_offline_save_equal": true,
+ "reopen_offline_mounted": true,
+ "offline_assets_failed": []
+}

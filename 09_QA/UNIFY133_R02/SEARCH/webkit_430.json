@@ -1,0 +1,22 @@
+{
+ "pz_xreef": {
+  "in_multi_cards": 0,
+  "link": [
+   "نتيجة واحدة في «ألغاز المرحلة الواحدة» — اعرضها"
+  ],
+  "after_link_tab": "single",
+  "search_kept": "ممر الشعاب",
+  "cards_total": 1,
+  "opened_runtime": true
+ },
+ "pz_zroute": {
+  "in_multi_cards": 0,
+  "link": [
+   "نتيجة واحدة في «ألغاز المرحلة الواحدة» — اعرضها"
+  ],
+  "after_link_tab": "single",
+  "search_kept": "الطريق الآمن",
+  "cards_total": 1,
+  "opened_runtime": true
+ }
+}
