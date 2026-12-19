@@ -34,7 +34,7 @@ export function createReviewPlayer({manifest,doc=globalThis.document,settings=()
   return pick(r,r.actions?.[type])??r.defaultMove;
  }
  function priority(name){return /finish|stage_finish|neutral_end/.test(name)?4:/error|leak/.test(name)?3:/hint|reset|undo/.test(name)?2:1}
- function mayPlay(r,name,route){if(route==='uxe'&&active?.game===r.runtimeId&&!active.media.paused&&priority(name)<4)return false;const prev=last.get(r.runtimeId),at=clock();if(prev){if(prev.priority>priority(name)&&at-prev.at<180)return false;if(route==='uxe'&&at-prev.at<180)return false;if(prev.name===name&&at-prev.at<65)return false}last.set(r.runtimeId,{name,route,at,priority:priority(name)});return true}
+ function mayPlay(r,name,route){if(route==='uxe'&&active?.game===r.runtimeId&&!active.media.paused&&priority(name)<4)return false;const prev=last.get(r.runtimeId),at=clock();if(prev){if(prev.priority>priority(name)&&at-prev.at<180)return false;if(route==='uxe'&&at-prev.at<180)return false;if(prev.name===name&&at-prev.at<65)return false;if(prev.priority===1&&priority(name)===1&&at-prev.at<90)return false/* one gesture, one move sound (native and dispatch routes) */}last.set(r.runtimeId,{name,route,at,priority:priority(name)});return true}
  function remember(media,r,name,route){voices.add(media);active={media,game:r.runtimeId,name,route};const token=serial;
   const ended=()=>{voices.delete(media);if(active?.media===media)active=null};
   const playing=()=>{if(token!==serial){if(active?.media!==media)try{media.pause()}catch{};return}if(!audible()){try{media.pause()}catch{};return}note({game:r.runtimeId,id:r.id,event:name,route,status:'PLAYING'})};
@@ -50,7 +50,8 @@ export function createReviewPlayer({manifest,doc=globalThis.document,settings=()
   if(!kind&&memo.src.startsWith('blob:')&&r.nativeAudio?.length){try{let known=blobKinds.get(memo.src);if(!known){const data=await (await fetch(memo.src)).arrayBuffer();const hash=[...new Uint8Array(await crypto.subtle.digest('SHA-256',data))].map(x=>x.toString(16).padStart(2,'0')).join('');known=r.nativeAudio.find(f=>f.sha256===hash)?.kind??'original';blobKinds.set(memo.src,known)}if(known!=='original')kind=known}catch{}}
   if(pendingNative.get(game)===attempt)pendingNative.delete(game);if(attempt!==resolution||!owns(game)||!audible())return false;
   if(!kind){if(media.src!==memo.src)media.src=memo.src;memo.last=null;note({game,id:r.id,route:'native',status:'ORIGINAL_CLUE_OR_AUTHORED_PRESERVED',signature:mediaSignature(memo.src)});stop('authored-original');active={media,game:r.runtimeId,name:'authored',route:'native'};voices.add(media);last.set(game,{name:'authored',route:'native',at:clock(),priority:1});return play(media)}
-  const name=eventFor(r,kind,c);if(priority(name)>=4&&finishAtPanel(game))return false; // the result panel plays the success onceconst p=start(r,name,{media,play,route:'native'});memo.last=media.src;return p;
+  const name=eventFor(r,kind,c);if(priority(name)>=4&&finishAtPanel(game))return false;/* the result panel plays the success once */
+  const p=start(r,name,{media,play,route:'native'});memo.last=media.src;return p;
  }
  function attach(audio,getGame){const play=audio.play.bind(audio),stopNative=audio.stop.bind(audio);backs.add(stopNative);audio.play=media=>{const game=getGame();if(context&&context.game===game&&owns(game)){return new Promise(resolve=>context.queue.push({media,play,resolve}))}return native(game,media,play,null)};return()=>{audio.play=play;backs.delete(stopNative)}}
  function capture(game,action,before,run,after){
