@@ -97,3 +97,17 @@ html:not([data-contrast="high"]) #round:is([data-game="NG03"],[data-game="NG04"]
     scale:.973;transition-duration:75ms!important;
   }
 }
+
+/* Only decorative backings behind noninteractive authored pieces. The
+   original footprint, stimuli, labels, focus and all answer controls stay. */
+@media (forced-colors: none) and (prefers-contrast: no-preference) {
+  html:not([data-contrast="high"]) #round[data-game="NG06"] .stimulus:has(> .ng-seal),
+  html:not([data-contrast="high"]) #round[data-game="NG17"] .stimulus:has(> .ng-piece) {
+    background-color: transparent;
+    border-color: transparent;
+  }
+
+  html:not([data-contrast="high"]) #round[data-game="NG10"] .pattern > span {
+    background-color: transparent;
+  }
+}
