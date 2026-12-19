@@ -1,0 +1,23 @@
+{
+ "r14_place_calls_static": [
+  "L02_axle",
+  "L02_dial_",
+  "L02_mount",
+  "L03_",
+  "L03_bell",
+  "L04_control",
+  "L05_hand",
+  "L06_vibration",
+  "L07_stars"
+ ],
+ "dynamic_prefixes": [
+  "L02_dial_",
+  "L03_"
+ ],
+ "430_stages_walked": 1,
+ "430_link_rendered": false,
+ "430_settle_rendered": false,
+ "375_stages_walked": 1,
+ "375_link_rendered": false,
+ "375_settle_rendered": false
+}
