@@ -66,8 +66,8 @@ for(const g of classic)games.push({id:g.id,kind:'classic',title:g.title,world:'b
 
 const ids=games.map(g=>g.id);if(new Set(ids).size!==ids.length)throw new Error('duplicate game id');
 const problems=[];
-// 2026-12-19: owner removed P63 (pz_aroot, «ممرات راعي الجذور») from the library: 132 games.
-if(games.length!==132)problems.push(`expected 132 games, found ${games.length}`);
+// 2026-12-19: owner removed P63 (pz_aroot, «ممرات راعي الجذور») and added ساعي الريح (pz_wind): 133 games.
+if(games.length!==133)problems.push(`expected 133 games, found ${games.length}`);
 
 // Work deliveries → per game status.
 for(const g of games){

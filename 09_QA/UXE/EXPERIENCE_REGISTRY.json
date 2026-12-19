@@ -7,24 +7,25 @@
   "maxCues": 6
  },
  "summary": {
-  "total": 132,
+  "total": 133,
   "byKind": {
-   "puzzle": 76,
+   "puzzle": 77,
    "neurogenesis": 16,
    "classic": 40
   },
   "art": {
    "approved": 76,
-   "awaiting-delivery": 56
+   "awaiting-delivery": 57
   },
   "sound": {
-   "approved": 132
+   "approved": 132,
+   "awaiting-delivery": 1
   },
   "soundTriggersReady": 236,
   "soundTriggersNeedHook": 0,
   "scopeCues": 308,
   "policies": {
-   "play": 40,
+   "play": 41,
    "menu-only": 36,
    "phoenix": 16,
    "classic-hooks": 40
@@ -15433,6 +15434,107 @@
    "readiness": {
     "art": "approved",
     "sound": "approved",
+    "soundTriggers": null
+   }
+  },
+  {
+   "id": "pz_wind",
+   "kind": "puzzle",
+   "title": "ساعي الريح",
+   "world": "stage_movement",
+   "mechanic": null,
+   "offlineUnit": {
+    "type": "engine-package",
+    "package": "04_PUZZLES/dragonwar1/087",
+    "experienceDir": "04_PUZZLES/dragonwar1/087/assets/experience",
+    "builder": "TITAN/tools/build-engine-packages.mjs"
+   },
+   "current": {
+    "art": [
+     {
+      "path": "04_PUZZLES/dragonwar1/087/assets/background.webp",
+      "sha256": "282ef16e68c401829fe699b34d85741076dd1f3255bad12c13483fba21f942d3",
+      "bytes": 254874
+     },
+     {
+      "path": "04_PUZZLES/dragonwar1/087/assets/chimney_teal.webp",
+      "sha256": "cd81e812fcea0a58ce7123be9a6872394be952814ba143cf4a406befed82accf",
+      "bytes": 43724
+     },
+     {
+      "path": "04_PUZZLES/dragonwar1/087/assets/chimney_terracotta.webp",
+      "sha256": "777e016b3dfa9f0528ad3bfab8c8d5acc4536dfa707c0411e2593932545db8e6",
+      "bytes": 44702
+     },
+     {
+      "path": "04_PUZZLES/dragonwar1/087/assets/contact_puff.webp",
+      "sha256": "8929f3dc0f64de57cc777c56862e75ffc7b20a7c04fcce33a0b28047b30675ad",
+      "bytes": 9312
+     },
+     {
+      "path": "04_PUZZLES/dragonwar1/087/assets/delivery_envelope.webp",
+      "sha256": "10cbf7e8d654ad7dd2cdfeeb84fa873561bfa44d3aded0f57e3e4eb82a947bf9",
+      "bytes": 34634
+     },
+     {
+      "path": "04_PUZZLES/dragonwar1/087/assets/paper_plane.webp",
+      "sha256": "673ca6949de6d4b52a6d93295834d95cb66caf63c274a8980375183b811d4a12",
+      "bytes": 15098
+     },
+     {
+      "path": "04_PUZZLES/dragonwar1/087/assets/stamp_moon.webp",
+      "sha256": "ccbd54c94f750390e0ee69e2f35a25b1f74c67e3b8706f0fdb5d24f95248ce45",
+      "bytes": 42728
+     },
+     {
+      "path": "04_PUZZLES/dragonwar1/087/assets/stamp_sun.webp",
+      "sha256": "17f06c630b76b7ae8aff2beaa04f37b60eb15537f6be69acacd35c2b105bed58",
+      "bytes": 42424
+     },
+     {
+      "path": "04_PUZZLES/dragonwar1/087/assets/wind_base.webp",
+      "sha256": "fa91ea834d7186b4c881c678d3ce233cd99ced7f9bddd82d48a966c15a40a3e2",
+      "bytes": 18838
+     },
+     {
+      "path": "04_PUZZLES/dragonwar1/087/assets/wind_rotor.webp",
+      "sha256": "54c693f074b8221f44c7b5a1612152527bb446a1c5ab8ed82b19e8787b63e859",
+      "bytes": 7708
+     },
+     {
+      "path": "04_PUZZLES/dragonwar1/087/assets/window_open.webp",
+      "sha256": "6ce68afb76d68f5f6d36579f448050a6383cc5b4fc032cc77e21b4f8a6c54b8f",
+      "bytes": 22470
+     }
+    ],
+    "audio": []
+   },
+   "triggers": {
+    "engage": "shell host.dispatch wrapper (accepted action only)",
+    "settle": "end of the engine's own animations after an accepted action",
+    "finish": "host.onCheckpoint victory (once per completion)",
+    "entry": "puzzle opened from the menu (menu-only contract)"
+   },
+   "contract": {
+    "policy": "play",
+    "scopeCues": 0,
+    "material": null,
+    "note": null,
+    "listeningReview": false
+   },
+   "work": {
+    "visual": null,
+    "sound": null,
+    "background": {
+     "workshop": "awaiting-delivery",
+     "role": "scene",
+     "note": "replaces the board background only (role scene); pieces, text and controls stay"
+    },
+    "approved": null
+   },
+   "readiness": {
+    "art": "awaiting-delivery",
+    "sound": "awaiting-delivery",
     "soundTriggers": null
    }
   },

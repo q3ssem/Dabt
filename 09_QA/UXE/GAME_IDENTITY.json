@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "count": 132,
+ "count": 133,
  "games": [
   {
    "id": "pz_rid",
@@ -911,6 +911,18 @@
     "type": "engine-package",
     "package": "04_PUZZLES/dragonwar1/002",
     "experienceDir": "04_PUZZLES/dragonwar1/002/assets/experience",
+    "builder": "TITAN/tools/build-engine-packages.mjs"
+   }
+  },
+  {
+   "id": "pz_wind",
+   "kind": "puzzle",
+   "title": "ساعي الريح",
+   "world": "stage_movement",
+   "offlineUnit": {
+    "type": "engine-package",
+    "package": "04_PUZZLES/dragonwar1/087",
+    "experienceDir": "04_PUZZLES/dragonwar1/087/assets/experience",
     "builder": "TITAN/tools/build-engine-packages.mjs"
    }
   },

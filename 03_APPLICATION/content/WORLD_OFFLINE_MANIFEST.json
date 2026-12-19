@@ -1212,6 +1212,11 @@
           "sha256": "45efbd0009474f239a323db4d5ab1eef21362ba56cae9d9b31bc6b1b3f7fce22"
         },
         {
+          "path": "03_APPLICATION/ui/art/omega/menu/pz_wind.webp",
+          "bytes": 47830,
+          "sha256": "9dfc421ca89af82065018b1953f5f3439025e00a3b5776a1af85cb385e7610f0"
+        },
+        {
           "path": "03_APPLICATION/ui/art/omega/menu/pz_xbridge.webp",
           "bytes": 17742,
           "sha256": "6a8467d3522baa48bf339c9adb59530377ab51c046dba67758f7edb15cb74c83"
@@ -1423,8 +1428,8 @@
         },
         {
           "path": "03_APPLICATION/ui/g5-puzzles.js",
-          "bytes": 45533,
-          "sha256": "3aabc2dda82db9e148894a66954be384e6f877188d83e1d0990f693e0818c269"
+          "bytes": 45844,
+          "sha256": "b49485acd68a6f44818995071911a72fe7ffdcb10f8444d44745a9f650c4b4ed"
         },
         {
           "path": "03_APPLICATION/ui/g5-sea-sprites.js",
@@ -1488,8 +1493,8 @@
         },
         {
           "path": "03_APPLICATION/ui/stage-policy.js",
-          "bytes": 6970,
-          "sha256": "b647e5f1030e95c35acfbd3b0c7f1b227dbbe193bf0ef80a81987304c8d49929"
+          "bytes": 7132,
+          "sha256": "165626ba345ec973a4890873062563853dea6b96094819a791e8c62ae7fbda92"
         },
         {
           "path": "03_APPLICATION/ui/stage-strip.js",
@@ -3097,7 +3102,7 @@
           "sha256": "5ddd5faeaf663aebc6ea57c4afa27163c9145e4fdd20a580cfd5ed048e15b349"
         }
       ],
-      "totalBytes": 37467352
+      "totalBytes": 37515655
     },
     {
       "id": "brain",
@@ -4309,6 +4314,11 @@
           "sha256": "45efbd0009474f239a323db4d5ab1eef21362ba56cae9d9b31bc6b1b3f7fce22"
         },
         {
+          "path": "03_APPLICATION/ui/art/omega/menu/pz_wind.webp",
+          "bytes": 47830,
+          "sha256": "9dfc421ca89af82065018b1953f5f3439025e00a3b5776a1af85cb385e7610f0"
+        },
+        {
           "path": "03_APPLICATION/ui/art/omega/menu/pz_xbridge.webp",
           "bytes": 17742,
           "sha256": "6a8467d3522baa48bf339c9adb59530377ab51c046dba67758f7edb15cb74c83"
@@ -4520,8 +4530,8 @@
         },
         {
           "path": "03_APPLICATION/ui/g5-puzzles.js",
-          "bytes": 45533,
-          "sha256": "3aabc2dda82db9e148894a66954be384e6f877188d83e1d0990f693e0818c269"
+          "bytes": 45844,
+          "sha256": "b49485acd68a6f44818995071911a72fe7ffdcb10f8444d44745a9f650c4b4ed"
         },
         {
           "path": "03_APPLICATION/ui/g5-sea-sprites.js",
@@ -4585,8 +4595,8 @@
         },
         {
           "path": "03_APPLICATION/ui/stage-policy.js",
-          "bytes": 6970,
-          "sha256": "b647e5f1030e95c35acfbd3b0c7f1b227dbbe193bf0ef80a81987304c8d49929"
+          "bytes": 7132,
+          "sha256": "165626ba345ec973a4890873062563853dea6b96094819a791e8c62ae7fbda92"
         },
         {
           "path": "03_APPLICATION/ui/stage-strip.js",
@@ -8809,7 +8819,7 @@
           "sha256": "b01995cd0550266c323f39733730df55afe1c1eece81d524f8218d66cf02c855"
         }
       ],
-      "totalBytes": 62475912
+      "totalBytes": 62524215
     },
     {
       "id": "athran",
@@ -10021,6 +10031,11 @@
           "sha256": "45efbd0009474f239a323db4d5ab1eef21362ba56cae9d9b31bc6b1b3f7fce22"
         },
         {
+          "path": "03_APPLICATION/ui/art/omega/menu/pz_wind.webp",
+          "bytes": 47830,
+          "sha256": "9dfc421ca89af82065018b1953f5f3439025e00a3b5776a1af85cb385e7610f0"
+        },
+        {
           "path": "03_APPLICATION/ui/art/omega/menu/pz_xbridge.webp",
           "bytes": 17742,
           "sha256": "6a8467d3522baa48bf339c9adb59530377ab51c046dba67758f7edb15cb74c83"
@@ -10232,8 +10247,8 @@
         },
         {
           "path": "03_APPLICATION/ui/g5-puzzles.js",
-          "bytes": 45533,
-          "sha256": "3aabc2dda82db9e148894a66954be384e6f877188d83e1d0990f693e0818c269"
+          "bytes": 45844,
+          "sha256": "b49485acd68a6f44818995071911a72fe7ffdcb10f8444d44745a9f650c4b4ed"
         },
         {
           "path": "03_APPLICATION/ui/g5-sea-sprites.js",
@@ -10297,8 +10312,8 @@
         },
         {
           "path": "03_APPLICATION/ui/stage-policy.js",
-          "bytes": 6970,
-          "sha256": "b647e5f1030e95c35acfbd3b0c7f1b227dbbe193bf0ef80a81987304c8d49929"
+          "bytes": 7132,
+          "sha256": "165626ba345ec973a4890873062563853dea6b96094819a791e8c62ae7fbda92"
         },
         {
           "path": "03_APPLICATION/ui/stage-strip.js",
@@ -12876,7 +12891,7 @@
           "sha256": "b5cc926c5ac3192aaffe82c33d6cf16faa2f5ae68e2ef3741f3ea41066380a6f"
         }
       ],
-      "totalBytes": 109755563
+      "totalBytes": 109803866
     }
   ]
 }

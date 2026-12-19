@@ -848,7 +848,8 @@
       "puzzleIds": [
         "pz_rush",
         "pz_river",
-        "pz_ice"
+        "pz_ice",
+        "pz_wind"
       ],
       "visibility": "normal",
       "classificationStatus": "owner-stage-classification"
@@ -1584,6 +1585,13 @@
       "sourceGroup": "first_trace",
       "sourcePage": 32,
       "visibility": "secret"
+    },
+    {
+      "id": "pz_wind",
+      "title": "ساعي الريح",
+      "sourceGroup": "organic",
+      "sourcePage": null,
+      "visibility": "normal"
     }
   ],
   "brainGames": [

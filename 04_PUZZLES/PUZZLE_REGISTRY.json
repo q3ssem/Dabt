@@ -3,7 +3,7 @@
   "release": "DRAGONWAR1_V15_INTEGRATION_CANDIDATE",
   "baseCommit": "de3d7c89d4d799d118b44590d49b8eaf1edf5cc0",
   "sourcePackageCount": 19,
-  "expectedIdentities": 84,
+  "expectedIdentities": 85,
   "active": [
     "pz_tpath",
     "pz_aheart",
@@ -88,7 +88,8 @@
     "pz_zroute",
     "pz_zshadow",
     "pz_zstars",
-    "pz_zthrone"
+    "pz_zthrone",
+    "pz_wind"
   ],
   "approval": "PENDING_INDEPENDENT_REVIEW",
   "puzzles": [
@@ -3174,6 +3175,39 @@
         "04_PUZZLES/dragonwar1/086/assets/tool_spyglass.png"
       ],
       "sourcePackageSha256": "8012146bb270e2a172955395e5444d408e9a73ee253e0c11a5281431ce568c57"
+    },
+    {
+      "historicalNumber": "087",
+      "id": "pz_wind",
+      "engineId": "pz_wind",
+      "runtimeVersion": "dragonwar1-v15-calibration-1",
+      "arabicName": "ساعي الريح",
+      "sourceRelease": "WIND_R02",
+      "sourceDriveId": "1RN1CjxPdYX0dJrHkcoyaLkJMkRrnmCUg",
+      "stationBindings": [],
+      "catalogVisibility": "normal",
+      "sourceGroup": "organic",
+      "integrationStatus": "ADAPTER_IMPLEMENTED",
+      "identityVerification": "OWNER_ORDER_2026-12-19",
+      "browserStatus": "NOT_EXECUTED",
+      "legacySaveKeys": [],
+      "centralSaveKey": "mindlab6:pz_wind",
+      "progressNamespace": "dragonwar1-library",
+      "historicalMigration": "NOT_APPLICABLE_NEW_GAME",
+      "assets": [
+        "04_PUZZLES/dragonwar1/087/assets/background.webp",
+        "04_PUZZLES/dragonwar1/087/assets/chimney_teal.webp",
+        "04_PUZZLES/dragonwar1/087/assets/chimney_terracotta.webp",
+        "04_PUZZLES/dragonwar1/087/assets/contact_puff.webp",
+        "04_PUZZLES/dragonwar1/087/assets/delivery_envelope.webp",
+        "04_PUZZLES/dragonwar1/087/assets/paper_plane.webp",
+        "04_PUZZLES/dragonwar1/087/assets/stamp_moon.webp",
+        "04_PUZZLES/dragonwar1/087/assets/stamp_sun.webp",
+        "04_PUZZLES/dragonwar1/087/assets/wind_base.webp",
+        "04_PUZZLES/dragonwar1/087/assets/wind_rotor.webp",
+        "04_PUZZLES/dragonwar1/087/assets/window_open.webp"
+      ],
+      "sourcePackageSha256": "bb87f799ce13e0de4958ca226f98e7a40bb93c3c062d30de0df0fe15e319ae0a"
     }
   ]
 }

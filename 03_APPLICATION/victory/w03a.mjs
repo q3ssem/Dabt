@@ -22,6 +22,8 @@ export const cues={
     ...Array.from({length:7},(_,i)=>track('.royal[data-dial="'+i+'"] .dial-art',[{rotate:'-4deg'},{rotate:'1deg'},{rotate:'0deg'}],490,i*115))]},
   pz_pheart:{label:'يتأرجح عارض الميزان بخفة ثم يستقر على الاتزان',tracks:[
     track('.balance-moving',[{rotate:'0deg'},{rotate:'-2.5deg'},{rotate:'1.2deg'},{rotate:'-.45deg'},{rotate:'0deg'}],1380)]},
+  pz_wind:{label:'تدخل الطائرة الورقية النافذة وتُختم الرسالة',tracks:[
+    track('.wind-window',[{scale:'1'},{scale:'1.06'},{scale:'1'}],620),breathe('.wind-stamp.got',520)]},
   pz_aring:{label:'تضيء الحلقات المطابقة ثم يظهر موضعها في الجذع',tracks:[
     track('#log .ring.mark',[{opacity:'.42'},{opacity:'1'}],830,0,true),breathe('#trunk-location svg',580)]},
   pz_ashade:{label:'ينجلي الظل قليلًا ويبرز موضع المدخل الصحيح',tracks:[
