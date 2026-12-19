@@ -126,7 +126,7 @@ body.omega-lux nav[aria-label="التنقل الرئيسي"]>button{white-space:
 
 /* ===== OMEGA R02 · B — inner pages and in-game header (REMOVE OLD G5 marks → INSTALL UI R01 / A ROYAL) ===== */
 /* Mast: the G5 crystal emblem is replaced by the A ROYAL mark; the W10 toggle art is replaced by the UI R01 sound icon. */
-body.omega-lux .mast h1::before{background-image:url(art/omega/A_ROYAL.webp)!important;background-size:contain!important;background-position:center!important;inline-size:30px!important;block-size:30px!important}
+body.omega-lux .mast h1::before{background-image:url(art/omega/A_ROYAL_696.webp)!important;background-size:contain!important;background-position:center!important;inline-size:30px!important;block-size:30px!important}
 body.omega-lux .mast #sound{display:inline-flex;align-items:center;gap:6px;min-block-size:48px;padding-inline:10px;border:0;background:transparent;color:var(--om-ink,#073c3e);font-weight:700}
 body.omega-lux .mast #sound::after{content:'';order:-1;inline-size:28px;block-size:28px;flex:none;background:url(art/omega/nav/sound.webp) center/contain no-repeat!important;transform:none!important;border:0!important;box-shadow:none!important;position:static!important;opacity:1}
 body.omega-lux .mast #sound::before{display:none!important}

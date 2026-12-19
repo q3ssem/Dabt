@@ -12,7 +12,7 @@ export const art=name=>ART+name+'.webp';
 // others are fetched only on devices that ask for them.
 // OMEGA: the owner-approved A ROYAL mark (appendix 51; A_ROYAL.webp as delivered, sha b4b5e824…, native alpha,
 // aspect kept). W01 R03 stays shipped and selectable: set BRAND='W01_R03' to roll back.
-const BRAND='A_ROYAL',ROYAL=new URL('./art/omega/A_ROYAL.webp',import.meta.url).href;
+const BRAND='A_ROYAL',ROYAL=new URL('./art/omega/A_ROYAL_696.webp',import.meta.url).href; // 696² display derivative (≤232 CSS px at 3x); master A_ROYAL.webp kept
 export function heroSymbol(doc){
  if(BRAND==='A_ROYAL'){const img=doc.createElement('img');img.className='g5-hero-symbol omega-royal';img.alt='';img.decoding='async';img.width=248;img.height=248;img.setAttribute('fetchpriority','high');img.draggable=false;img.src=ROYAL;return img}
  const img=doc.createElement('img');img.className='g5-hero-symbol';img.alt='';img.decoding='async';img.width=248;img.height=248;

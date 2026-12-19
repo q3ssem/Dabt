@@ -163,8 +163,8 @@
         },
         {
           "path": "03_APPLICATION/app.js",
-          "bytes": 63320,
-          "sha256": "438f4b8690b291eda0fa8b5ff07d36ef408ae685e203010673d561dc9a337542"
+          "bytes": 63324,
+          "sha256": "80401b133d06d92e6f1ee09664cb8f3b843cfe15152bb17f82928fbbb6bbc5fa"
         },
         {
           "path": "03_APPLICATION/brain-summary.js",
@@ -857,6 +857,11 @@
           "sha256": "b4b5e824bd1758518c03edaa5f13a87f24192b1f487eae892d3192cd39b22b12"
         },
         {
+          "path": "03_APPLICATION/ui/art/omega/A_ROYAL_696.webp",
+          "bytes": 544294,
+          "sha256": "de1d6aa8a1dfa963b5999a9797c5155ca1eadda508904ca71ff3854e81efa8d3"
+        },
+        {
           "path": "03_APPLICATION/ui/art/omega/fonts/tajawal-t500.woff2",
           "bytes": 8940,
           "sha256": "4255019c1cd986f7cda7869df69baf72730d61304ae14baba4acfeb13085da54"
@@ -1413,8 +1418,8 @@
         },
         {
           "path": "03_APPLICATION/ui/g5-liquid.js",
-          "bytes": 6246,
-          "sha256": "6bb141f2ee6dfd8bdef5d6ec1a84c3df4eb223ff04ad32fbe10139c729aac906"
+          "bytes": 6326,
+          "sha256": "4588b1e8d98e7754c3fb3a80c26b5264d65fde8938ccf1cb9847a4cc358d428d"
         },
         {
           "path": "03_APPLICATION/ui/g5-polish.js",
@@ -1458,8 +1463,8 @@
         },
         {
           "path": "03_APPLICATION/ui/omega-ui.css",
-          "bytes": 30032,
-          "sha256": "86e9720a4136558b662310ea4b4867fe7c1b6f4b1b302e74506a4884a39d26d8"
+          "bytes": 30036,
+          "sha256": "4e5b4765e36cfed318773996f826472925b415b1f4885758503641a1233cdace"
         },
         {
           "path": "03_APPLICATION/ui/omega.css",
@@ -3097,7 +3102,7 @@
           "sha256": "5ddd5faeaf663aebc6ea57c4afa27163c9145e4fdd20a580cfd5ed048e15b349"
         }
       ],
-      "totalBytes": 37015050
+      "totalBytes": 37559432
     },
     {
       "id": "brain",
@@ -3260,8 +3265,8 @@
         },
         {
           "path": "03_APPLICATION/app.js",
-          "bytes": 63320,
-          "sha256": "438f4b8690b291eda0fa8b5ff07d36ef408ae685e203010673d561dc9a337542"
+          "bytes": 63324,
+          "sha256": "80401b133d06d92e6f1ee09664cb8f3b843cfe15152bb17f82928fbbb6bbc5fa"
         },
         {
           "path": "03_APPLICATION/brain-summary.js",
@@ -3954,6 +3959,11 @@
           "sha256": "b4b5e824bd1758518c03edaa5f13a87f24192b1f487eae892d3192cd39b22b12"
         },
         {
+          "path": "03_APPLICATION/ui/art/omega/A_ROYAL_696.webp",
+          "bytes": 544294,
+          "sha256": "de1d6aa8a1dfa963b5999a9797c5155ca1eadda508904ca71ff3854e81efa8d3"
+        },
+        {
           "path": "03_APPLICATION/ui/art/omega/fonts/tajawal-t500.woff2",
           "bytes": 8940,
           "sha256": "4255019c1cd986f7cda7869df69baf72730d61304ae14baba4acfeb13085da54"
@@ -4510,8 +4520,8 @@
         },
         {
           "path": "03_APPLICATION/ui/g5-liquid.js",
-          "bytes": 6246,
-          "sha256": "6bb141f2ee6dfd8bdef5d6ec1a84c3df4eb223ff04ad32fbe10139c729aac906"
+          "bytes": 6326,
+          "sha256": "4588b1e8d98e7754c3fb3a80c26b5264d65fde8938ccf1cb9847a4cc358d428d"
         },
         {
           "path": "03_APPLICATION/ui/g5-polish.js",
@@ -4555,8 +4565,8 @@
         },
         {
           "path": "03_APPLICATION/ui/omega-ui.css",
-          "bytes": 30032,
-          "sha256": "86e9720a4136558b662310ea4b4867fe7c1b6f4b1b302e74506a4884a39d26d8"
+          "bytes": 30036,
+          "sha256": "4e5b4765e36cfed318773996f826472925b415b1f4885758503641a1233cdace"
         },
         {
           "path": "03_APPLICATION/ui/omega.css",
@@ -8809,7 +8819,7 @@
           "sha256": "b01995cd0550266c323f39733730df55afe1c1eece81d524f8218d66cf02c855"
         }
       ],
-      "totalBytes": 62023610
+      "totalBytes": 62567992
     },
     {
       "id": "athran",
@@ -8972,8 +8982,8 @@
         },
         {
           "path": "03_APPLICATION/app.js",
-          "bytes": 63320,
-          "sha256": "438f4b8690b291eda0fa8b5ff07d36ef408ae685e203010673d561dc9a337542"
+          "bytes": 63324,
+          "sha256": "80401b133d06d92e6f1ee09664cb8f3b843cfe15152bb17f82928fbbb6bbc5fa"
         },
         {
           "path": "03_APPLICATION/brain-summary.js",
@@ -9666,6 +9676,11 @@
           "sha256": "b4b5e824bd1758518c03edaa5f13a87f24192b1f487eae892d3192cd39b22b12"
         },
         {
+          "path": "03_APPLICATION/ui/art/omega/A_ROYAL_696.webp",
+          "bytes": 544294,
+          "sha256": "de1d6aa8a1dfa963b5999a9797c5155ca1eadda508904ca71ff3854e81efa8d3"
+        },
+        {
           "path": "03_APPLICATION/ui/art/omega/fonts/tajawal-t500.woff2",
           "bytes": 8940,
           "sha256": "4255019c1cd986f7cda7869df69baf72730d61304ae14baba4acfeb13085da54"
@@ -10222,8 +10237,8 @@
         },
         {
           "path": "03_APPLICATION/ui/g5-liquid.js",
-          "bytes": 6246,
-          "sha256": "6bb141f2ee6dfd8bdef5d6ec1a84c3df4eb223ff04ad32fbe10139c729aac906"
+          "bytes": 6326,
+          "sha256": "4588b1e8d98e7754c3fb3a80c26b5264d65fde8938ccf1cb9847a4cc358d428d"
         },
         {
           "path": "03_APPLICATION/ui/g5-polish.js",
@@ -10267,8 +10282,8 @@
         },
         {
           "path": "03_APPLICATION/ui/omega-ui.css",
-          "bytes": 30032,
-          "sha256": "86e9720a4136558b662310ea4b4867fe7c1b6f4b1b302e74506a4884a39d26d8"
+          "bytes": 30036,
+          "sha256": "4e5b4765e36cfed318773996f826472925b415b1f4885758503641a1233cdace"
         },
         {
           "path": "03_APPLICATION/ui/omega.css",
@@ -12876,7 +12891,7 @@
           "sha256": "b5cc926c5ac3192aaffe82c33d6cf16faa2f5ae68e2ef3741f3ea41066380a6f"
         }
       ],
-      "totalBytes": 109303261
+      "totalBytes": 109847643
     }
   ]
 }
