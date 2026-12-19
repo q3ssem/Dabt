@@ -1,0 +1,66 @@
+{
+ "stages": [
+  {
+   "id": "VALVE-01",
+   "enabled": true
+  },
+  {
+   "id": "VALVE-R02-01",
+   "enabled": true
+  },
+  {
+   "id": "VALVE-R02-03",
+   "enabled": true
+  },
+  {
+   "id": "VALVE-R02-02",
+   "enabled": true
+  },
+  {
+   "id": "VALVE-10",
+   "enabled": true
+  }
+ ],
+ "tiles": 5,
+ "active": [
+  "نبض النحاس",
+  "توازن التيارات",
+  "عقدة الأعماق",
+  "هندسة الضغط",
+  "قلب المحيط"
+ ],
+ "final_save": "{\"schemaVersion\":1,\"id\":\"pz_pvalve\",\"version\":\"dragonwar1-v15-calibration-1\",\"state\":{\"schema\":1,\"state\":{\"v\":\"ABYSS_MASTER_R01\",\"active\":\"VALVE-10\",\"legacyCompletion\":false,\"proofs\":{\"VALVE-01\":[5,1,4,2],\"VALVE-R02-01\":[5,3,4,1],\"VALVE-R02-03\":[3,1,3,3],\"VALVE-R02-02\":[5,4,4,4],\"VALVE-10\":[3,3,3,3]",
+ "requested_005_images": [
+  "assets/experience/art/L01_BACKGROUND.webp",
+  "assets/g5/test_pressure_pulse_ring.webp",
+  "assets/w03-copper-pulse/gauge_paper.webp",
+  "assets/w03-copper-pulse/gauge_rim.webp",
+  "assets/w03-copper-pulse/ornament_quadrant.webp",
+  "assets/w03-copper-pulse/pipe_elbow_dry.webp",
+  "assets/w03-copper-pulse/pipe_elbow_wet.webp",
+  "assets/w03-copper-pulse/pipe_straight_dry.webp",
+  "assets/w03-copper-pulse/pipe_straight_wet.webp",
+  "assets/w03-copper-pulse/pointer.webp",
+  "assets/w03-copper-pulse/tank_glass_shell.webp",
+  "assets/w03-copper-pulse/valve_rim.webp",
+  "assets/w03-copper-pulse/valve_rotor.webp",
+  "assets/w03-copper-pulse/water_texture.webp"
+ ],
+ "never_requested": [
+  "assets/copper_dome_cap.png",
+  "assets/copper_pedestal.png",
+  "assets/g5/ivory_teal_wash_bg.webp",
+  "assets/g5/pipe_straight.webp",
+  "assets/g5/r04_flow_meter.webp",
+  "assets/g5/water_flow_stream.webp",
+  "assets/rawaa_welcome.png",
+  "assets/runtime_webp/bg/abyssal_ocean_bg.webp",
+  "assets/runtime_webp/fx/water_flow_tile.webp",
+  "assets/runtime_webp/ui/ui_btn_pressure_teal.webp",
+  "assets/runtime_webp/ui/ui_clue_scroll_frame.webp",
+  "assets/runtime_webp/ui/ui_title_plaque_frame.webp",
+  "assets/shell-valve-pipe.png",
+  "assets/shell-valve-rotor.png",
+  "assets/water_body_watercolor.png"
+ ]
+}

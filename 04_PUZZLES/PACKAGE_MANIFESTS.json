@@ -1078,29 +1078,14 @@
           "bytes": 15940
         },
         {
-          "path": "04_PUZZLES/dragonwar1/005/assets/g5/pipe_water_fill_segment.webp",
-          "sha256": "1605ae4251b84bb522bdc2418d0311cfc3cff42dcca329c8fdc91e4d78ac80dd",
-          "bytes": 17088
-        },
-        {
           "path": "04_PUZZLES/dragonwar1/005/assets/g5/r04_flow_meter.webp",
           "sha256": "9091a81547df1976049e60be512ec64d09b7ad6786520aad2cbcd4aab5af6c72",
           "bytes": 37484
         },
         {
-          "path": "04_PUZZLES/dragonwar1/005/assets/g5/tank_body_shell.webp",
-          "sha256": "4c434e2e0ba49f1f1bac512275891b23125726a8b8aabeddd20b00376140f7d3",
-          "bytes": 23610
-        },
-        {
           "path": "04_PUZZLES/dragonwar1/005/assets/g5/test_pressure_pulse_ring.webp",
           "sha256": "b5286642a326f03aac8e13f08efcc104fd947755dd436be9cee015b232c691b4",
           "bytes": 28720
-        },
-        {
-          "path": "04_PUZZLES/dragonwar1/005/assets/g5/valve_disc_wheel_pierced.webp",
-          "sha256": "2f4ee5f942f1935e53679a8b5312fa184aed827c7fe211e70ad14b56feb06f2d",
-          "bytes": 29104
         },
         {
           "path": "04_PUZZLES/dragonwar1/005/assets/g5/water_flow_stream.webp",
@@ -1113,11 +1098,6 @@
           "bytes": 84919
         },
         {
-          "path": "04_PUZZLES/dragonwar1/005/assets/runtime_webp/atlas/abyssal_world_atlas.webp",
-          "sha256": "c50ba06b30f37a7c611aaac7076e6cf73afdcffff99e1e7187d39f8051a7fea6",
-          "bytes": 83142
-        },
-        {
           "path": "04_PUZZLES/dragonwar1/005/assets/runtime_webp/bg/abyssal_ocean_bg.webp",
           "sha256": "492f7138c9a8d700e7f05a73b73cb09df9094fc2421678bb6a967c004c7d72e1",
           "bytes": 131188
@@ -1126,61 +1106,6 @@
           "path": "04_PUZZLES/dragonwar1/005/assets/runtime_webp/fx/water_flow_tile.webp",
           "sha256": "a626638b01ce783894be2c0f94740cda01d8e60c1c3e9725c43964ba02e7a719",
           "bytes": 18252
-        },
-        {
-          "path": "04_PUZZLES/dragonwar1/005/assets/runtime_webp/pipes/pipe_link_horizontal_dry.webp",
-          "sha256": "f2b96aa5aee1f80f599c7595ffda17a1db7880eabe672f5c7f11dbbfab793ec9",
-          "bytes": 26198
-        },
-        {
-          "path": "04_PUZZLES/dragonwar1/005/assets/runtime_webp/pipes/pipe_link_horizontal_wet.webp",
-          "sha256": "4a77b36c1a23c20c7de027b01d1170f1f2e0cabb774f0110970c0800dbe32c43",
-          "bytes": 27382
-        },
-        {
-          "path": "04_PUZZLES/dragonwar1/005/assets/runtime_webp/pipes/pipe_link_vertical_dry.webp",
-          "sha256": "1c3a6fde505df0e99a6bcacd62f52985b424efc30af58f63872faa37f192d6f8",
-          "bytes": 25804
-        },
-        {
-          "path": "04_PUZZLES/dragonwar1/005/assets/runtime_webp/pipes/pipe_link_vertical_wet.webp",
-          "sha256": "c0bd6d7510a2e862480cbe103fa7c1e726170b73207a65e56dffb979f4c4d0fa",
-          "bytes": 26924
-        },
-        {
-          "path": "04_PUZZLES/dragonwar1/005/assets/runtime_webp/pipes/pipe_straight_horizontal_dry.webp",
-          "sha256": "87288b6974666c2792896b419ba1572d1de4d92a0a57f187272989e1da92d339",
-          "bytes": 8362
-        },
-        {
-          "path": "04_PUZZLES/dragonwar1/005/assets/runtime_webp/pipes/pipe_straight_horizontal_wet.webp",
-          "sha256": "806234c2e2c388b701dd2bdd80344af81522cd8593497e8bd45038f7d4668f43",
-          "bytes": 8292
-        },
-        {
-          "path": "04_PUZZLES/dragonwar1/005/assets/runtime_webp/pipes/pipe_straight_vertical_dry.webp",
-          "sha256": "b5c65c1d648a6761eec89258237ae0ae6c49aca256cb30bfe42b9e862ff84e6e",
-          "bytes": 8494
-        },
-        {
-          "path": "04_PUZZLES/dragonwar1/005/assets/runtime_webp/pipes/pipe_straight_vertical_wet.webp",
-          "sha256": "984c649ebe06bffa8e7030450ab18b53863ccb7c34b41730988f6b5395cd2814",
-          "bytes": 8552
-        },
-        {
-          "path": "04_PUZZLES/dragonwar1/005/assets/runtime_webp/tank/tank_body_shell.webp",
-          "sha256": "d9ab9aedaed398205da31e50d96f6a25077da7e2633998b924fbed826c607e2a",
-          "bytes": 19392
-        },
-        {
-          "path": "04_PUZZLES/dragonwar1/005/assets/runtime_webp/tank/tank_glass_specular.webp",
-          "sha256": "4cf5b11a4c98b361b65757853f6e5cd46140153ce5e1fa61c76d8967898511e1",
-          "bytes": 930
-        },
-        {
-          "path": "04_PUZZLES/dragonwar1/005/assets/runtime_webp/tank/tank_water_mask.webp",
-          "sha256": "d33e856094889da599480163f166f24e833604a991d5144e877719a999fe78e0",
-          "bytes": 854
         },
         {
           "path": "04_PUZZLES/dragonwar1/005/assets/runtime_webp/ui/ui_btn_pressure_teal.webp",
@@ -1196,21 +1121,6 @@
           "path": "04_PUZZLES/dragonwar1/005/assets/runtime_webp/ui/ui_title_plaque_frame.webp",
           "sha256": "7aa2fbaf13f8b42725e49503364dd05d0aa00893d81a9ef37caa521519069320",
           "bytes": 31360
-        },
-        {
-          "path": "04_PUZZLES/dragonwar1/005/assets/runtime_webp/valves/valve_body_horizontal.webp",
-          "sha256": "8c884e8902f2afaf4382cce01bf0614d6abd361c019d3e56f1304ba4f0008df9",
-          "bytes": 31482
-        },
-        {
-          "path": "04_PUZZLES/dragonwar1/005/assets/runtime_webp/valves/valve_body_vertical.webp",
-          "sha256": "c7fccbaa23dee22dce9e331fd596bb3ea031ed0451911c61919f2c77ba8166fa",
-          "bytes": 33928
-        },
-        {
-          "path": "04_PUZZLES/dragonwar1/005/assets/runtime_webp/valves/valve_wheel_front.webp",
-          "sha256": "45b5dca71473feff3fc7bff267f6f9380575882ea9208ebd4b143c25a71c5145",
-          "bytes": 53084
         },
         {
           "path": "04_PUZZLES/dragonwar1/005/assets/shell-valve-pipe.png",
@@ -1256,11 +1166,6 @@
           "path": "04_PUZZLES/dragonwar1/005/view/abyssal-world.css",
           "sha256": "8ed32f4b8cb23f319468657342ae487ba1d5350fb1e1af12dca6a984ff722b52",
           "bytes": 17831
-        },
-        {
-          "path": "04_PUZZLES/dragonwar1/005/assets/g5/w03-copper-pulse-tank.webp",
-          "sha256": "2659964fc53c7da25c9c7b90f107dad3e718842bd9da3af17cf0516f4575b453",
-          "bytes": 36184
         },
         {
           "path": "04_PUZZLES/dragonwar1/005/assets/w03-copper-pulse/gauge_paper.webp",

@@ -27,3 +27,14 @@ Not tested: real iPhone/Safari, sound mix.
   Proof: a real tap 3 px above the visible top edge of «تلميح» registers in Chromium and WebKit at 375 (and 430).
 - Found, NOT changed (exists before this batch too): at 375×667 the stage is 932px tall (scaled to 813), so the footer sits below the fold
   and needs a scroll of the app screen (#screen scrolls). Screens: *_375_footer_scrolled.png. Needs a layout decision for short phones.
+
+## Cleanup by request log (07:56 item 2)
+- NETWALK.json: Chromium, service worker off so every image request is visible; real taps through all 5 stages
+  (VALVE-01, R02-01, R02-03, R02-02, VALVE-10) to their solutions, plus hint, a wrong submit, reset, and the clue page
+  open/return on each stage. 14 images of 005 requested.
+- Removed 19 files (CLEANUP_CANDIDATES.json): never requested in the walk AND no reference to their name anywhere
+  in 03_APPLICATION, 02_CORE, 04_PUZZLES, NEUROGENESIS, sw.js (generated manifests excluded; no dynamic path builder for them).
+- Kept 15 files that are still named somewhere (legacy view.mjs/template.html, style CSS, PUZZLE_REGISTRY, another puzzle 052),
+  even when this walk did not request them.
+- After removal: Chromium 430/375 and WebKit 430 win + save reopen online/offline pass, no failed image; walk again: same 14 requests.
+- Cache upgrade (cache_upgrade.json): 19 removed files cached in a c1ca91ca profile; 0 requested after the same-origin upgrade; 0 left after G1 collection.
