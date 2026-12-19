@@ -16,7 +16,10 @@ export function createLegacyDriver({target,scope,signal,services,manifest,verifi
  const initial=()=>E.initial?E.initial():E.restore(null);let state=initial(),hints=0,view,dead=false,shadow;
  const solved=s=>number==='001'?E.win(s.ends):number==='002'?E.win(s.moves):number==='003'?E.evaluate(s.orientation).won:number==='004'?s.won===true:E.won?E.won(s):E.result(s)?.won===true;
  const valid=s=>{try{return !!s&&JSON.stringify(E.restore(s))===JSON.stringify(s)}catch{return false}};
- const validate=x=>!!x&&x.schema===1&&Number.isInteger(x.hints)&&x.hints>=0&&x.hints<=3&&valid(x.state);
+ // Stage banks: a model with stages appended after an original single level may offer upgrade(old):
+ // an old save is accepted only through it, and becomes that model's own state on restore.
+ const upgraded=s=>{try{const u=E.upgrade?.(s);return u&&valid(u)?u:null}catch{return null}};
+ const validate=x=>!!x&&x.schema===1&&Number.isInteger(x.hints)&&x.hints>=0&&x.hints<=3&&(valid(x.state)||!!upgraded(x.state));
  const send=a=>{if(dead||signal.aborted)return false;try{return services.dispatch(a)}catch(e){const box=shadow?.querySelector('[role=status]');if(box)box.textContent='تعذر حفظ التقدم؛ اخرج وأعد المحاولة.';throw e}};
  const tone=name=>{if(dead||!services.audio||services.audio.muted)return;services.audio.play(puzzleTone(number,name))};
  const driver={
@@ -48,7 +51,10 @@ export function createLegacyDriver({target,scope,signal,services,manifest,verifi
   const documentProxy=new Proxy(doc,{get(o,k){if(k==='getElementById')return id=>shadow.getElementById(id);if(k==='querySelector')return q=>shadow.querySelector(q);if(k==='querySelectorAll')return q=>shadow.querySelectorAll(q);if(k==='body')return body;if(k==='elementFromPoint')return(x,y)=>shadow.elementFromPoint(x,y);if(k==='addEventListener')return(type,fn,opt)=>type==='DOMContentLoaded'?fn():scope.listen(doc,type,fn,opt);const v=o[k];return typeof v==='function'?v.bind(o):v}});
   const win={Engine:E,D8:E,MindlabSound:{muted:true},addEventListener:(...a)=>scope.listen(window,...a),dispatchEvent:e=>window.dispatchEvent(e)};
   const audioFacade={play:tone,setMuted(){},dispose(){services.audio?.stop()}};win.D8Audio=audioFacade;
-  view=createView({window:win,document:documentProxy,scope,initialState:copy(state),send,tone,D8Audio:audioFacade,audio:services.audio,signal,assetBase:base.href,assetURL});view.setState(copy(state),{type:'restore',hintCount:hints});
+  // Stage banks: stage-scoped art. loadAsset(p) resolves one presentation file only when a view asks
+  // for it (the active stage and the shared set), through the verified offline store when present.
+  const loadAsset=async p=>{if(localURLs.has(p))return localURLs.get(p);const url=new URL(p,base);if(verifiedResources?.has(url)){const u=await verifiedResources.url(url,signal);localURLs.set(p,u);return u}return url.href};
+  view=createView({window:win,document:documentProxy,scope,initialState:copy(state),send,tone,D8Audio:audioFacade,audio:services.audio,signal,assetBase:base.href,assetURL,loadAsset});view.setState(copy(state),{type:'restore',hintCount:hints});
  },
  dispatch(action){if(dead||!action||typeof action!=='object')return false;let next,error,feedback;
   if(action.type==='reset'){next=initial();hints=0}
@@ -63,7 +69,7 @@ export function createLegacyDriver({target,scope,signal,services,manifest,verifi
   if(!next){next=state;error='الحركة غير متاحة.'}if(!valid(next))throw Error('engine produced invalid state');state=copy(next);view?.setState(copy(state),{...action,hintCount:hints,engineMessage:feedback?.message,engineKind:feedback?.kind},error);const authoredAudio=!error&&services.audio&&actionAudio?.(action,state);if(authoredAudio)services.audio.play(authoredAudio);else tone(error?'error':solved(state)?'success':action.type==='hint'?'hint':'tap');return {state:copy(state),error};
  },
  snapshot(){return copy(state)},isSolved(){return solved(state)},serialize(){return {schema:1,state:copy(state),hints}},validateState:validate,
- restore(x){if(!validate(x))return false;state=copy(x.state);hints=x.hints;view?.setState(copy(state),{type:'restore',hintCount:hints});return true},
+ restore(x){if(!validate(x))return false;state=copy(valid(x.state)?x.state:upgraded(x.state));hints=x.hints;view?.setState(copy(state),{type:'restore',hintCount:hints});return true},
  dispose(){
   if(dead)return;
   dead=true;
