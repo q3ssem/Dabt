@@ -1,0 +1,114 @@
+﻿id,runtime,title,category,events_new,default_move,default_finish,default_error
+P01,pz_acity,المدينة الحية,PUZZLE,action_error action_move check finish_confirmed hint neutral_entry neutral_exit remove reset select undo,action_move,finish_confirmed,action_error
+P02,pz_pmaze,المتاهة الدوارة,PUZZLE,action_error align_settle check finish_confirmed hint neutral_entry neutral_exit remove reset select turn_01 turn_02 undo,turn_01,finish_confirmed,action_error
+P03,pz_yhold,السفينة الغارقة,PUZZLE,action_error check finish_confirmed gate_open_local_alt hint key_pickup_local_alt neutral_entry neutral_exit remove reset select step_01 step_02 undo water_rise_01 water_rise_02_local_alt,step_01,finish_confirmed,action_error
+P07,pz_rid,الصناديق / ألغاز القصة,PUZZLE,action_error action_move check finish_confirmed hint neutral_entry neutral_exit remove reset sample select undo,action_move,finish_confirmed,action_error
+P08,pz_river,عبور النهر,PUZZLE,action_error board_01 board_02 check cross_water finish_confirmed hint neutral_entry neutral_exit remove reset select undo,board_01,finish_confirmed,action_error
+P09,pz_rush,موقف السيارات,PUZZLE,action_error check finish_confirmed hint neutral_entry neutral_exit remove reset select slide_01 slide_02 stop_bump undo,slide_01,finish_confirmed,action_error
+P11,pz_pipe,الأنابيب,PUZZLE,check flow_confirmed hint leak_confirmed neutral_entry neutral_exit remove reset select stage_finish turn_01 turn_02 turn_03 undo,turn_01,stage_finish,leak_confirmed
+P12,pz_grid,المنطق,PUZZLE,action_error action_move check finish_confirmed hint neutral_entry neutral_exit remove reset select undo,action_move,finish_confirmed,action_error
+P13,pz_scale,الميزان,PUZZLE,action_error check finish_confirmed hint neutral_entry neutral_exit place_01 place_02 remove remove_weight reset select undo,place_01,finish_confirmed,action_error
+P14,pz_laser,الليزر والمرايا,PUZZLE,action_error beam_lock check finish_confirmed hint neutral_entry neutral_exit remove reset rotate_01 rotate_02 select undo,rotate_01,finish_confirmed,action_error
+P15,pz_sudo,سودوكو الأشكال,PUZZLE,action_error action_move check finish_confirmed hint neutral_entry neutral_exit remove reset select undo,action_move,finish_confirmed,action_error
+P16,pz_flow,وصل الألوان,PUZZLE,action_error action_move check finish_confirmed hint neutral_entry neutral_exit remove reset select undo,action_move,finish_confirmed,action_error
+P17,pz_tan,تانغرام المربعات,PUZZLE,action_error action_move check finish_confirmed flip hint neutral_entry neutral_exit remove reset rotate select undo,action_move,finish_confirmed,action_error
+P18,pz_tent,الخيام والأشجار,PUZZLE,action_error action_move check finish_confirmed grass hint neutral_entry neutral_exit remove reset select undo,action_move,finish_confirmed,action_error
+P19,pz_door,الأبواب الملكية,PUZZLE,action_error action_move check finish_confirmed guardian hint neutral_entry neutral_exit remove reset select undo,action_move,finish_confirmed,action_error
+P20,pz_lights,الأحجار المضيئة,PUZZLE,action_error action_move check finish_confirmed hint neutral_entry neutral_exit remove reset select switch_2 switch_3 undo,action_move,finish_confirmed,action_error
+P21,pz_untangle,فك التشابك,PUZZLE,action_error action_move check finish_confirmed hint neutral_entry neutral_exit remove reset select settle_2 settle_3 undo,action_move,finish_confirmed,action_error
+P22,pz_stroke,بخط واحد,PUZZLE,action_error action_move check finish_confirmed hint neutral_entry neutral_exit remove reset select undo,action_move,finish_confirmed,action_error
+P23,pz_binary,شمس وقمر,PUZZLE,action_error action_move check finish_confirmed hint neutral_entry neutral_exit remove reset select undo,action_move,finish_confirmed,action_error
+P24,pz_ice,الجليد المنزلق,PUZZLE,action_error action_move check finish_confirmed hint neutral_entry neutral_exit remove reset select undo,action_move,finish_confirmed,action_error
+P25,pz_tpath,خريطة القرصان,PUZZLE,action_error action_move check finish_confirmed hint neutral_entry neutral_exit remove reset select undo,action_move,finish_confirmed,action_error
+P26,pz_xreef,ممر الشعاب,PUZZLE,action_error action_move check finish_confirmed hint neutral_entry neutral_exit remove reset select undo,action_move,finish_confirmed,action_error
+P27,pz_xbridge,جسر الوادي,PUZZLE,action_error action_move check finish_confirmed hint neutral_entry neutral_exit remove reset select undo,action_move,finish_confirmed,action_error
+P28,pz_xcave,مشاعل الكهف,PUZZLE,action_error action_move check finish_confirmed hint neutral_entry neutral_exit remove reset select undo,action_move,finish_confirmed,action_error
+P29,pz_xloot,قسمة الغنيمة,PUZZLE,action_error action_move check finish_confirmed hint neutral_entry neutral_exit remove reset select undo,action_move,finish_confirmed,action_error
+P30,pz_tdig,احفر بذكاء,PUZZLE,action_error action_move check finish_confirmed hint neutral_entry neutral_exit remove reset select undo,action_move,finish_confirmed,action_error
+P31,pz_xlock,قفل الصندوق,PUZZLE,action_error action_move check finish_confirmed hint neutral_entry neutral_exit remove reset select undo,action_move,finish_confirmed,action_error
+P32,pz_ytide,صخور المدّ,PUZZLE,action_error action_move check finish_confirmed hint neutral_entry neutral_exit remove reset select undo,action_move,finish_confirmed,action_error
+P33,pz_plock,أقفال البوابة,PUZZLE,action_error action_move check finish_confirmed hint neutral_entry neutral_exit remove reset select undo,action_move,finish_confirmed,action_error
+P34,pz_pboss1,اختبار حارس البوابة,PUZZLE,action_error action_move check finish_confirmed hint neutral_entry neutral_exit remove reset select undo,action_move,finish_confirmed,action_error
+P35,pz_plib,صفحات اليوميات,PUZZLE,action_error action_move check finish_confirmed hint neutral_entry neutral_exit remove reset select undo,action_move,finish_confirmed,action_error
+P36,pz_pgarden,قنوات الحديقة,PUZZLE,action_error action_move check finish_confirmed hint neutral_entry neutral_exit remove reset select undo,action_move,finish_confirmed,action_error
+P37,pz_aarch,أرشيف الرحلات,PUZZLE,action_error action_move check finish_confirmed hint neutral_entry neutral_exit remove reset select undo,action_move,finish_confirmed,action_error
+P38,pz_aport,ميناء ما وراء المد,PUZZLE,action_error action_move check finish_confirmed hint neutral_entry neutral_exit remove reset select undo,action_move,finish_confirmed,action_error
+P39,pz_acur,حيث تعود الأشياء,PUZZLE,action_error action_move check finish_confirmed hint neutral_entry neutral_exit remove reset select undo,action_move,finish_confirmed,action_error
+P41,pz_tmap,أين دُفن الكنز؟,PUZZLE,action_error action_move check finish_confirmed hint neutral_entry neutral_exit remove reset select undo,action_move,finish_confirmed,action_error
+P42,pz_zcomp,بوصلة النجوم,PUZZLE,action_error action_move check finish_confirmed hint neutral_entry neutral_exit remove reset select undo,action_move,finish_confirmed,action_error
+P43,pz_zroute,الطريق الآمن,PUZZLE,action_error action_move check finish_confirmed hint neutral_entry neutral_exit remove reset select undo,action_move,finish_confirmed,action_error
+P44,pz_zcur,بوابات المرجان,PUZZLE,action_error action_move check finish_confirmed hint neutral_entry neutral_exit remove reset select undo,action_move,finish_confirmed,action_error
+P45,pz_zcode,سجلات القبطان,PUZZLE,action_error action_move check finish_confirmed hint neutral_entry neutral_exit remove reset select undo,action_move,finish_confirmed,action_error
+P47,pz_zshadow,ظلال الخندق,PUZZLE,action_error action_move check finish_confirmed hint neutral_entry neutral_exit remove reset select undo,action_move,finish_confirmed,action_error
+P48,pz_znim,لعبة التنين,PUZZLE,action_error action_move check finish_confirmed hint neutral_entry neutral_exit remove reset select undo,action_move,finish_confirmed,action_error
+P49,pz_zthrone,عرش المحيط,PUZZLE,action_error action_move check finish_confirmed hint neutral_entry neutral_exit remove reset select undo,action_move,finish_confirmed,action_error
+P51,pz_pmirror,مرايا الألوان,PUZZLE,action_error action_move check finish_confirmed hint neutral_entry neutral_exit remove reset select undo,action_move,finish_confirmed,action_error
+P52,pz_pqueen,تحدي ملكة المرايا,PUZZLE,action_error action_move check finish_confirmed hint neutral_entry neutral_exit remove reset select undo,action_move,finish_confirmed,action_error
+P53,pz_parm,تركيب الأدوات,PUZZLE,action_error action_move check finish_confirmed hint neutral_entry neutral_exit remove reset select undo,action_move,finish_confirmed,action_error
+P54,pz_pjail,شهادات السجناء,PUZZLE,action_error action_move check finish_confirmed hint neutral_entry neutral_exit remove reset select undo,action_move,finish_confirmed,action_error
+P55,pz_pobs,الخريطتان الشفافتان,PUZZLE,action_error action_move check finish_confirmed hint neutral_entry neutral_exit remove reset select undo,action_move,finish_confirmed,action_error
+P57,pz_pcrypt,النقش المخفي,PUZZLE,action_error action_move check finish_confirmed hint neutral_entry neutral_exit remove reset select undo,action_move,finish_confirmed,action_error
+P58,pz_pvalve,صمامات الأعماق,PUZZLE,action_error action_move check finish_confirmed hint neutral_entry neutral_exit remove reset select undo,action_move,finish_confirmed,action_error
+P59,pz_plast,تحدي السجين الأخير,PUZZLE,action_error action_move check finish_confirmed hint neutral_entry neutral_exit remove reset select undo,action_move,finish_confirmed,action_error
+P60,pz_pdragon,لغة التنانين,PUZZLE,action_error action_move check finish_confirmed hint neutral_entry neutral_exit remove reset select undo,action_move,finish_confirmed,action_error
+P61,pz_phall,قاعة الملوك السبعة,PUZZLE,action_error action_move check finish_confirmed hint neutral_entry neutral_exit remove reset select undo,action_move,finish_confirmed,action_error
+P62,pz_pheart,القلب الأخير,PUZZLE,action_error action_move check finish_confirmed hint neutral_entry neutral_exit remove reset select undo,action_move,finish_confirmed,action_error
+P63,pz_aroot,ممرات راعي الجذور,PUZZLE,action_error action_move check finish_confirmed hint neutral_entry neutral_exit remove reset select undo,action_move,finish_confirmed,action_error
+P64,pz_aring,شجرة الأسماء,PUZZLE,action_error action_move check finish_confirmed hint neutral_entry neutral_exit remove reset select undo,action_move,finish_confirmed,action_error
+P65,pz_ashade,ساعة الظل,PUZZLE,action_error action_move check finish_confirmed hint neutral_entry neutral_exit remove reset select undo,action_move,finish_confirmed,action_error
+P66,pz_aswarm,سرب البياض,PUZZLE,action_error action_move check finish_confirmed hint neutral_entry neutral_exit remove reset select undo,action_move,finish_confirmed,action_error
+P69,pz_agiant,عادات العمالقة,PUZZLE,action_error action_move check finish_confirmed hint neutral_entry neutral_exit remove reset select undo,action_move,finish_confirmed,action_error
+P70,pz_aherd,عبور القطيع,PUZZLE,action_error action_move check finish_confirmed hint neutral_entry neutral_exit remove reset select undo,action_move,finish_confirmed,action_error
+P71,pz_abridge,جسور الضباب,PUZZLE,action_error action_move check finish_confirmed hint neutral_entry neutral_exit remove reset select undo,action_move,finish_confirmed,action_error
+P72,pz_asilent,الماء الصافي,PUZZLE,action_error action_move check finish_confirmed hint neutral_entry neutral_exit remove reset select undo,action_move,finish_confirmed,action_error
+P73,pz_alayer,طبقات الزمن,PUZZLE,action_error action_move check finish_confirmed hint neutral_entry neutral_exit remove reset select undo,action_move,finish_confirmed,action_error
+P75,pz_aflow,مفترقات التيار,PUZZLE,action_error action_move check finish_confirmed hint neutral_entry neutral_exit remove reset select undo,action_move,finish_confirmed,action_error
+P76,pz_arelic,أرشيف الآثار الأولى,PUZZLE,action_error action_move check finish_confirmed hint neutral_entry neutral_exit remove reset select undo,action_move,finish_confirmed,action_error
+P77,pz_aheart,قلب أَثْرَان,PUZZLE,action_error action_move check finish_confirmed hint neutral_entry neutral_exit remove reset select undo,action_move,finish_confirmed,action_error
+NG03,NG03,متحف الذاكرة,BRAIN,action_error action_move finish_confirmed neutral_end neutral_entry,action_move,finish_confirmed,action_error
+NG04,NG04,قصر الذاكرة,BRAIN,action_error action_move finish_confirmed neutral_end neutral_entry,action_move,finish_confirmed,action_error
+NG07,NG07,الخريطة المقلوبة,BRAIN,action_error action_move finish_confirmed neutral_end neutral_entry,action_move,finish_confirmed,action_error
+NG08,NG08,المدينة الدوارة,BRAIN,action_error action_move finish_confirmed neutral_end neutral_entry,action_move,finish_confirmed,action_error
+NG09,NG09,طي الورق,BRAIN,action_error action_move finish_confirmed neutral_end neutral_entry,action_move,finish_confirmed,action_error
+NG10,NG10,محقق الأنماط,BRAIN,action_error action_move finish_confirmed neutral_end neutral_entry,action_move,finish_confirmed,action_error
+NG22,NG22,مختبر السببية,BRAIN,action_error action_move finish_confirmed neutral_end neutral_entry,action_move,finish_confirmed,action_error
+NG16,NG16,الرادار,BRAIN,action_error action_move finish_confirmed neutral_end neutral_entry,action_move,finish_confirmed,action_error
+NG17,NG17,ساحة التحويل,BRAIN,action_error action_move finish_confirmed neutral_end neutral_entry,action_move,finish_confirmed,action_error
+NG06,NG06,لا تنسَ!,BRAIN,action_error action_move finish_confirmed neutral_end neutral_entry,action_move,finish_confirmed,action_error
+NG24,NG24,عين التقدير,BRAIN,action_error action_move finish_confirmed neutral_end neutral_entry,action_move,finish_confirmed,action_error
+NG25,NG25,محطة الأولويات,BRAIN,action_error action_move finish_confirmed neutral_end neutral_entry,action_move,finish_confirmed,action_error
+juggle,juggle,الأرقام الطائرة,BRAIN,action_error action_move finish_confirmed neutral_end neutral_entry,action_move,finish_confirmed,action_error
+crash,crash,الدخيل,BRAIN,action_error action_move finish_confirmed neutral_end neutral_entry,action_move,finish_confirmed,action_error
+loci,loci,قصر الذاكرة النسخة الكلاسيكية,BRAIN,action_error action_move finish_confirmed neutral_end neutral_entry,action_move,finish_confirmed,action_error
+faces,faces,الأسماء والوجوه,BRAIN,action_error action_move finish_confirmed neutral_end neutral_entry,action_move,finish_confirmed,action_error
+cards,cards,بطاقاتي,BRAIN,action_error action_move finish_confirmed neutral_end neutral_entry,action_move,finish_confirmed,action_error
+mylist,mylist,قصر ذاكرتك,BRAIN,action_error action_move finish_confirmed neutral_end neutral_entry,action_move,finish_confirmed,action_error
+pm,pm,لا تنسَ! النسخة الكلاسيكية,BRAIN,action_error action_move finish_confirmed neutral_end neutral_entry,action_move,finish_confirmed,action_error
+scene,scene,التفاصيل الدقيقة,BRAIN,action_error action_move finish_confirmed neutral_end neutral_entry,action_move,finish_confirmed,action_error
+symspan,symspan,المرآة والمواقع,BRAIN,action_error action_move finish_confirmed neutral_end neutral_entry,action_move,finish_confirmed,action_error
+revspan,revspan,الذاكرة العكسية,BRAIN,action_error action_move finish_confirmed neutral_end neutral_entry,action_move,finish_confirmed,action_error
+mmap,mmap,الخريطة المقلوبة النسخة الكلاسيكية,BRAIN,action_error action_move finish_confirmed neutral_end neutral_entry,action_move,finish_confirmed,action_error
+compass,compass,البوصلة,BRAIN,action_error action_move finish_confirmed neutral_end neutral_entry,action_move,finish_confirmed,action_error
+nav,nav,الملّاح,BRAIN,action_error action_move finish_confirmed neutral_end neutral_entry,action_move,finish_confirmed,action_error
+fold,fold,طيّ الورق النسخة الكلاسيكية,BRAIN,action_error action_move finish_confirmed neutral_end neutral_entry,action_move,finish_confirmed,action_error
+matrix,matrix,المصفوفات,BRAIN,action_error action_move finish_confirmed neutral_end neutral_entry,action_move,finish_confirmed,action_error
+series,series,سلاسل الأنماط,BRAIN,action_error action_move finish_confirmed neutral_end neutral_entry,action_move,finish_confirmed,action_error
+xw,xw,الكلمات المتقاطعة,BRAIN,action_error action_move finish_confirmed neutral_end neutral_entry,action_move,finish_confirmed,action_error
+deduce,deduce,محقق القواعد,BRAIN,action_error action_move finish_confirmed neutral_end neutral_entry,action_move,finish_confirmed,action_error
+hawk,hawk,عين الصقر النسخة الكلاسيكية,BRAIN,action_error action_move finish_confirmed neutral_end neutral_entry,action_move,finish_confirmed,action_error
+glance,glance,لمحة العين,BRAIN,action_error action_move finish_confirmed neutral_end neutral_entry,action_move,finish_confirmed,action_error
+dd,dd,القرار المزدوج,BRAIN,action_error action_move finish_confirmed neutral_end neutral_entry,action_move,finish_confirmed,action_error
+steps,steps,الخطوات الذكية,BRAIN,action_error action_move finish_confirmed neutral_end neutral_entry,action_move,finish_confirmed,action_error
+radar,radar,الرادار النسخة الكلاسيكية,BRAIN,action_error action_move finish_confirmed neutral_end neutral_entry,action_move,finish_confirmed,action_error
+mot,mot,تتبع الكرات,BRAIN,action_error action_move finish_confirmed neutral_end neutral_entry,action_move,finish_confirmed,action_error
+conf,conf,متأكد؟,BRAIN,action_error action_move finish_confirmed neutral_end neutral_entry,action_move,finish_confirmed,action_error
+sw,sw,القاعدة المتغيرة,BRAIN,action_error action_move finish_confirmed neutral_end neutral_entry,action_move,finish_confirmed,action_error
+dx_cargo,dx_cargo,حمولة القبطان,BRAIN,action_error action_move finish_confirmed neutral_end neutral_entry,action_move,finish_confirmed,action_error
+dx_pack,dx_pack,ألواح الجسر,BRAIN,action_error action_move finish_confirmed neutral_end neutral_entry,action_move,finish_confirmed,action_error
+dx_sort,dx_sort,مصنع القواعد,BRAIN,action_error action_move finish_confirmed neutral_end neutral_entry,action_move,finish_confirmed,action_error
+dx_route,dx_route,طريق الإنقاذ,BRAIN,action_error action_move finish_confirmed neutral_end neutral_entry,action_move,finish_confirmed,action_error
+dx_memory,dx_memory,شفرة المنارة,BRAIN,action_error action_move finish_confirmed neutral_end neutral_entry,action_move,finish_confirmed,action_error
+dx_balance,dx_balance,ميزان الميناء,BRAIN,action_error action_move finish_confirmed neutral_end neutral_entry,action_move,finish_confirmed,action_error
+dx_turn,dx_turn,بوصلة المستكشف,BRAIN,action_error action_move finish_confirmed neutral_end neutral_entry,action_move,finish_confirmed,action_error
+dx_order,dx_order,خطة الإقلاع,BRAIN,action_error action_move finish_confirmed neutral_end neutral_entry,action_move,finish_confirmed,action_error
+dx_search,dx_search,الرسالة المشوشة,BRAIN,action_error action_move finish_confirmed neutral_end neutral_entry,action_move,finish_confirmed,action_error

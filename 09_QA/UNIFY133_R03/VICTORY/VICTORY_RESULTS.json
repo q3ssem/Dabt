@@ -1,0 +1,880 @@
+[
+ {
+  "pz": "pz_rush",
+  "browser": "chromium",
+  "w": 430,
+  "mode": "normal",
+  "first_pending_ms": 320,
+  "panel_ms": 1966,
+  "max_running_anims_before_panel": 2,
+  "plays": [
+   {
+    "t": -14,
+    "src": "http://127.0.0.1:40953/04_PUZZLES/dragonwar1/004/assets/experience/audio/settle.opus",
+    "hidden": false
+   },
+   {
+    "t": 1929,
+    "src": "http://127.0.0.1:40953/04_PUZZLES/dragonwar1/004/assets/success.wav",
+    "hidden": false
+   }
+  ],
+  "dialog_now": true,
+  "hash": "#puzzle/pz_rush",
+  "panel_text": "أحسنت!\n\nموقف السيارات — اكتملت المرحلة 1\n\nتم حفظ تقدمك\n\nالمرحلة التالية\nمتابعة ا",
+  "saved": true,
+  "save_same_after_reopen": true,
+  "errors": []
+ },
+ {
+  "pz": "pz_rush",
+  "browser": "chromium",
+  "w": 375,
+  "mode": "normal",
+  "first_pending_ms": 332,
+  "panel_ms": 1978,
+  "max_running_anims_before_panel": 2,
+  "plays": [
+   {
+    "t": 1924,
+    "src": "http://127.0.0.1:40115/04_PUZZLES/dragonwar1/004/assets/success.wav",
+    "hidden": false
+   }
+  ],
+  "dialog_now": true,
+  "hash": "#puzzle/pz_rush",
+  "panel_text": "أحسنت!\n\nموقف السيارات — اكتملت المرحلة 1\n\nتم حفظ تقدمك\n\nالمرحلة التالية\nمتابعة ا",
+  "saved": true,
+  "save_same_after_reopen": true,
+  "errors": []
+ },
+ {
+  "pz": "pz_rush",
+  "browser": "webkit",
+  "w": 430,
+  "mode": "normal",
+  "first_pending_ms": 380,
+  "panel_ms": 1965,
+  "max_running_anims_before_panel": 2,
+  "plays": [
+   {
+    "t": 1906,
+    "src": "http://127.0.0.1:45355/04_PUZZLES/dragonwar1/004/assets/success.wav",
+    "hidden": false
+   }
+  ],
+  "dialog_now": true,
+  "hash": "#puzzle/pz_rush",
+  "panel_text": "أحسنت!\n\nموقف السيارات — اكتملت المرحلة 1\n\nتم حفظ تقدمك\n\nالمرحلة التالية\nمتابعة ا",
+  "saved": true,
+  "save_same_after_reopen": true,
+  "errors": []
+ },
+ {
+  "pz": "pz_rush",
+  "browser": "webkit",
+  "w": 375,
+  "mode": "normal",
+  "first_pending_ms": 405,
+  "panel_ms": 2023,
+  "max_running_anims_before_panel": 2,
+  "plays": [
+   {
+    "t": 1966,
+    "src": "http://127.0.0.1:38605/04_PUZZLES/dragonwar1/004/assets/success.wav",
+    "hidden": false
+   }
+  ],
+  "dialog_now": true,
+  "hash": "#puzzle/pz_rush",
+  "panel_text": "أحسنت!\n\nموقف السيارات — اكتملت المرحلة 1\n\nتم حفظ تقدمك\n\nالمرحلة التالية\nمتابعة ا",
+  "saved": true,
+  "save_same_after_reopen": true,
+  "errors": []
+ },
+ {
+  "pz": "pz_river",
+  "browser": "chromium",
+  "w": 430,
+  "mode": "normal",
+  "first_pending_ms": 449,
+  "panel_ms": 2198,
+  "max_running_anims_before_panel": 3,
+  "plays": [
+   {
+    "t": 2152,
+    "src": "data:audio/wav;base64,UklGRjppAABXQVZFZm10IBAAAAABAAEAIlYAAESsAAACABAAZGF0YRZpAAAAAAEABAAIAA4AFQAdACUALgA3AD8ARwBOAFQAWQBdAGEAYwBkAGUAZgBmAG",
+    "hidden": false
+   }
+  ],
+  "dialog_now": true,
+  "hash": "#puzzle/pz_river",
+  "panel_text": "أحسنت!\n\nعبور النهر — اكتملت المرحلة 1\n\nتم حفظ تقدمك\n\nالمرحلة التالية\nمتابعة اللع",
+  "saved": true,
+  "save_same_after_reopen": true,
+  "errors": []
+ },
+ {
+  "pz": "pz_river",
+  "browser": "chromium",
+  "w": 375,
+  "mode": "normal",
+  "first_pending_ms": 387,
+  "panel_ms": 2126,
+  "max_running_anims_before_panel": 3,
+  "plays": [
+   {
+    "t": 2093,
+    "src": "data:audio/wav;base64,UklGRjppAABXQVZFZm10IBAAAAABAAEAIlYAAESsAAACABAAZGF0YRZpAAAAAAEABAAIAA4AFQAdACUALgA3AD8ARwBOAFQAWQBdAGEAYwBkAGUAZgBmAG",
+    "hidden": false
+   }
+  ],
+  "dialog_now": true,
+  "hash": "#puzzle/pz_river",
+  "panel_text": "أحسنت!\n\nعبور النهر — اكتملت المرحلة 1\n\nتم حفظ تقدمك\n\nالمرحلة التالية\nمتابعة اللع",
+  "saved": true,
+  "save_same_after_reopen": true,
+  "errors": []
+ },
+ {
+  "pz": "pz_river",
+  "browser": "webkit",
+  "w": 430,
+  "mode": "normal",
+  "first_pending_ms": 939,
+  "panel_ms": 2802,
+  "max_running_anims_before_panel": 3,
+  "plays": [
+   {
+    "t": 2561,
+    "src": "data:audio/wav;base64,UklGRjppAABXQVZFZm10IBAAAAABAAEAIlYAAESsAAACABAAZGF0YRZpAAAAAAEABAAIAA4AFQAdACUALgA3AD8ARwBOAFQAWQBdAGEAYwBkAGUAZgBmAG",
+    "hidden": false
+   }
+  ],
+  "dialog_now": true,
+  "hash": "#puzzle/pz_river",
+  "panel_text": "أحسنت!\n\nعبور النهر — اكتملت المرحلة 1\n\nتم حفظ تقدمك\n\nالمرحلة التالية\nمتابعة اللع",
+  "saved": true,
+  "save_same_after_reopen": true,
+  "errors": []
+ },
+ {
+  "pz": "pz_river",
+  "browser": "webkit",
+  "w": 375,
+  "mode": "normal",
+  "first_pending_ms": 737,
+  "panel_ms": 2455,
+  "max_running_anims_before_panel": 7,
+  "plays": [
+   {
+    "t": 2359,
+    "src": "data:audio/wav;base64,UklGRjppAABXQVZFZm10IBAAAAABAAEAIlYAAESsAAACABAAZGF0YRZpAAAAAAEABAAIAA4AFQAdACUALgA3AD8ARwBOAFQAWQBdAGEAYwBkAGUAZgBmAG",
+    "hidden": false
+   }
+  ],
+  "dialog_now": true,
+  "hash": "#puzzle/pz_river",
+  "panel_text": "أحسنت!\n\nعبور النهر — اكتملت المرحلة 1\n\nتم حفظ تقدمك\n\nالمرحلة التالية\nمتابعة اللع",
+  "saved": true,
+  "save_same_after_reopen": true,
+  "errors": []
+ },
+ {
+  "pz": "pz_tent",
+  "browser": "chromium",
+  "w": 430,
+  "mode": "normal",
+  "first_pending_ms": 389,
+  "panel_ms": 2002,
+  "max_running_anims_before_panel": 13,
+  "plays": [
+   {
+    "t": 1947,
+    "src": "http://127.0.0.1:40767/04_PUZZLES/dragonwar1/060/assets/experience/audio/finish.opus",
+    "hidden": false
+   }
+  ],
+  "dialog_now": true,
+  "hash": "#puzzle/pz_tent",
+  "panel_text": "أحسنت!\n\nالخيام والأشجار — اكتمل اللغز\n\nتم حفظ تقدمك\n\nمتابعة اللعب\nالعودة إلى الم",
+  "saved": true,
+  "save_same_after_reopen": true,
+  "errors": []
+ },
+ {
+  "pz": "pz_tent",
+  "browser": "chromium",
+  "w": 375,
+  "mode": "normal",
+  "first_pending_ms": 400,
+  "panel_ms": 1989,
+  "max_running_anims_before_panel": 13,
+  "plays": [
+   {
+    "t": 1959,
+    "src": "http://127.0.0.1:40623/04_PUZZLES/dragonwar1/060/assets/experience/audio/finish.opus",
+    "hidden": false
+   }
+  ],
+  "dialog_now": true,
+  "hash": "#puzzle/pz_tent",
+  "panel_text": "أحسنت!\n\nالخيام والأشجار — اكتمل اللغز\n\nتم حفظ تقدمك\n\nمتابعة اللعب\nالعودة إلى الم",
+  "saved": true,
+  "save_same_after_reopen": true,
+  "errors": []
+ },
+ {
+  "pz": "pz_tent",
+  "browser": "webkit",
+  "w": 430,
+  "mode": "normal",
+  "first_pending_ms": 366,
+  "panel_ms": 2008,
+  "max_running_anims_before_panel": 15,
+  "plays": [
+   {
+    "t": 9,
+    "src": "http://127.0.0.1:40059/04_PUZZLES/dragonwar1/060/assets/experience/audio/settle.opus",
+    "hidden": false
+   },
+   {
+    "t": 1921,
+    "src": "http://127.0.0.1:40059/04_PUZZLES/dragonwar1/060/assets/experience/audio/finish.opus",
+    "hidden": false
+   }
+  ],
+  "dialog_now": true,
+  "hash": "#puzzle/pz_tent",
+  "panel_text": "أحسنت!\n\nالخيام والأشجار — اكتمل اللغز\n\nتم حفظ تقدمك\n\nمتابعة اللعب\nالعودة إلى الم",
+  "saved": true,
+  "save_same_after_reopen": true,
+  "errors": []
+ },
+ {
+  "pz": "pz_tent",
+  "browser": "webkit",
+  "w": 375,
+  "mode": "normal",
+  "first_pending_ms": 493,
+  "panel_ms": 2029,
+  "max_running_anims_before_panel": 15,
+  "plays": [
+   {
+    "t": 2003,
+    "src": "http://127.0.0.1:40383/04_PUZZLES/dragonwar1/060/assets/experience/audio/finish.opus",
+    "hidden": false
+   }
+  ],
+  "dialog_now": true,
+  "hash": "#puzzle/pz_tent",
+  "panel_text": "أحسنت!\n\nالخيام والأشجار — اكتمل اللغز\n\nتم حفظ تقدمك\n\nمتابعة اللعب\nالعودة إلى الم",
+  "saved": true,
+  "save_same_after_reopen": true,
+  "errors": []
+ },
+ {
+  "pz": "pz_ice",
+  "browser": "chromium",
+  "w": 430,
+  "mode": "normal",
+  "first_pending_ms": 316,
+  "panel_ms": 1978,
+  "max_running_anims_before_panel": 4,
+  "plays": [
+   {
+    "t": 1948,
+    "src": "data:audio/wav;base64,UklGRjppAABXQVZFZm10IBAAAAABAAEAIlYAAESsAAACABAAZGF0YRZpAAAAAAEABAAIAA4AFQAdACUALgA3AD8ARwBOAFQAWQBdAGEAYwBkAGUAZgBmAG",
+    "hidden": false
+   }
+  ],
+  "dialog_now": true,
+  "hash": "#puzzle/pz_ice",
+  "panel_text": "أحسنت!\n\nالجليد المنزلق — اكتملت المرحلة 1\n\nتم حفظ تقدمك\n\nالمرحلة التالية\nمتابعة ",
+  "saved": true,
+  "save_same_after_reopen": true,
+  "errors": []
+ },
+ {
+  "pz": "pz_ice",
+  "browser": "chromium",
+  "w": 375,
+  "mode": "normal",
+  "first_pending_ms": 304,
+  "panel_ms": 1964,
+  "max_running_anims_before_panel": 4,
+  "plays": [
+   {
+    "t": 1929,
+    "src": "data:audio/wav;base64,UklGRjppAABXQVZFZm10IBAAAAABAAEAIlYAAESsAAACABAAZGF0YRZpAAAAAAEABAAIAA4AFQAdACUALgA3AD8ARwBOAFQAWQBdAGEAYwBkAGUAZgBmAG",
+    "hidden": false
+   }
+  ],
+  "dialog_now": true,
+  "hash": "#puzzle/pz_ice",
+  "panel_text": "أحسنت!\n\nالجليد المنزلق — اكتملت المرحلة 1\n\nتم حفظ تقدمك\n\nالمرحلة التالية\nمتابعة ",
+  "saved": true,
+  "save_same_after_reopen": true,
+  "errors": []
+ },
+ {
+  "pz": "pz_ice",
+  "browser": "webkit",
+  "w": 430,
+  "mode": "normal",
+  "first_pending_ms": 385,
+  "panel_ms": 2049,
+  "max_running_anims_before_panel": 4,
+  "plays": [
+   {
+    "t": 1963,
+    "src": "data:audio/wav;base64,UklGRjppAABXQVZFZm10IBAAAAABAAEAIlYAAESsAAACABAAZGF0YRZpAAAAAAEABAAIAA4AFQAdACUALgA3AD8ARwBOAFQAWQBdAGEAYwBkAGUAZgBmAG",
+    "hidden": false
+   }
+  ],
+  "dialog_now": true,
+  "hash": "#puzzle/pz_ice",
+  "panel_text": "أحسنت!\n\nالجليد المنزلق — اكتملت المرحلة 1\n\nتم حفظ تقدمك\n\nالمرحلة التالية\nمتابعة ",
+  "saved": true,
+  "save_same_after_reopen": true,
+  "errors": []
+ },
+ {
+  "pz": "pz_ice",
+  "browser": "webkit",
+  "w": 375,
+  "mode": "normal",
+  "first_pending_ms": 387,
+  "panel_ms": 1950,
+  "max_running_anims_before_panel": 4,
+  "plays": [
+   {
+    "t": 1948,
+    "src": "data:audio/wav;base64,UklGRjppAABXQVZFZm10IBAAAAABAAEAIlYAAESsAAACABAAZGF0YRZpAAAAAAEABAAIAA4AFQAdACUALgA3AD8ARwBOAFQAWQBdAGEAYwBkAGUAZgBmAG",
+    "hidden": false
+   }
+  ],
+  "dialog_now": true,
+  "hash": "#puzzle/pz_ice",
+  "panel_text": "أحسنت!\n\nالجليد المنزلق — اكتملت المرحلة 1\n\nتم حفظ تقدمك\n\nالمرحلة التالية\nمتابعة ",
+  "saved": true,
+  "save_same_after_reopen": true,
+  "errors": []
+ },
+ {
+  "pz": "pz_tmap",
+  "browser": "chromium",
+  "w": 430,
+  "mode": "normal",
+  "first_pending_ms": 358,
+  "panel_ms": 1931,
+  "max_running_anims_before_panel": 3,
+  "plays": [],
+  "dialog_now": true,
+  "hash": "#puzzle/pz_tmap",
+  "panel_text": "أحسنت!\n\nأين دُفن الكنز؟ — اكتمل اللغز\n\nتم حفظ تقدمك\n\nمتابعة اللعب\nالعودة إلى الم",
+  "saved": true,
+  "save_same_after_reopen": true,
+  "errors": []
+ },
+ {
+  "pz": "pz_tmap",
+  "browser": "chromium",
+  "w": 375,
+  "mode": "normal",
+  "first_pending_ms": 309,
+  "panel_ms": 1921,
+  "max_running_anims_before_panel": 3,
+  "plays": [],
+  "dialog_now": true,
+  "hash": "#puzzle/pz_tmap",
+  "panel_text": "أحسنت!\n\nأين دُفن الكنز؟ — اكتمل اللغز\n\nتم حفظ تقدمك\n\nمتابعة اللعب\nالعودة إلى الم",
+  "saved": true,
+  "save_same_after_reopen": true,
+  "errors": []
+ },
+ {
+  "pz": "pz_tmap",
+  "browser": "webkit",
+  "w": 430,
+  "mode": "normal",
+  "first_pending_ms": 443,
+  "panel_ms": 2075,
+  "max_running_anims_before_panel": 3,
+  "plays": [],
+  "dialog_now": true,
+  "hash": "#puzzle/pz_tmap",
+  "panel_text": "أحسنت!\n\nأين دُفن الكنز؟ — اكتمل اللغز\n\nتم حفظ تقدمك\n\nمتابعة اللعب\nالعودة إلى الم",
+  "saved": true,
+  "save_same_after_reopen": true,
+  "errors": []
+ },
+ {
+  "pz": "pz_tmap",
+  "browser": "webkit",
+  "w": 375,
+  "mode": "normal",
+  "first_pending_ms": 350,
+  "panel_ms": 1999,
+  "max_running_anims_before_panel": 3,
+  "plays": [],
+  "dialog_now": true,
+  "hash": "#puzzle/pz_tmap",
+  "panel_text": "أحسنت!\n\nأين دُفن الكنز؟ — اكتمل اللغز\n\nتم حفظ تقدمك\n\nمتابعة اللعب\nالعودة إلى الم",
+  "saved": true,
+  "save_same_after_reopen": true,
+  "errors": []
+ },
+ {
+  "pz": "pz_abridge",
+  "browser": "chromium",
+  "w": 430,
+  "mode": "normal",
+  "first_pending_ms": 434,
+  "panel_ms": 2096,
+  "max_running_anims_before_panel": 1,
+  "plays": [
+   {
+    "t": 2018,
+    "src": "data:audio/wav;base64,UklGRtIzAABXQVZFZm10IBAAAAABAAEAIlYAAESsAAACABAAZGF0Ya4zAAAAAAIABQAEAAIADAALABkAIQA/AFsAawBnAI8AowCcAM4A4gAHAegACQHcAB",
+    "hidden": false
+   }
+  ],
+  "dialog_now": true,
+  "hash": "#puzzle/pz_abridge",
+  "panel_text": "أحسنت!\n\nجسور الضباب — اكتمل اللغز\n\nتم حفظ تقدمك\n\nمتابعة اللعب\nالعودة إلى المكتبة",
+  "saved": true,
+  "save_same_after_reopen": true,
+  "errors": []
+ },
+ {
+  "pz": "pz_abridge",
+  "browser": "chromium",
+  "w": 375,
+  "mode": "normal",
+  "first_pending_ms": 409,
+  "panel_ms": 2031,
+  "max_running_anims_before_panel": 1,
+  "plays": [
+   {
+    "t": 1958,
+    "src": "data:audio/wav;base64,UklGRtIzAABXQVZFZm10IBAAAAABAAEAIlYAAESsAAACABAAZGF0Ya4zAAAAAAIABQAEAAIADAALABkAIQA/AFsAawBnAI8AowCcAM4A4gAHAegACQHcAB",
+    "hidden": false
+   }
+  ],
+  "dialog_now": true,
+  "hash": "#puzzle/pz_abridge",
+  "panel_text": "أحسنت!\n\nجسور الضباب — اكتمل اللغز\n\nتم حفظ تقدمك\n\nمتابعة اللعب\nالعودة إلى المكتبة",
+  "saved": true,
+  "save_same_after_reopen": true,
+  "errors": []
+ },
+ {
+  "pz": "pz_abridge",
+  "browser": "webkit",
+  "w": 430,
+  "mode": "normal",
+  "first_pending_ms": 493,
+  "panel_ms": 2174,
+  "max_running_anims_before_panel": 2,
+  "plays": [
+   {
+    "t": 1981,
+    "src": "data:audio/wav;base64,UklGRtIzAABXQVZFZm10IBAAAAABAAEAIlYAAESsAAACABAAZGF0Ya4zAAAAAAIABQAEAAIADAALABkAIQA/AFsAawBnAI8AowCcAM4A4gAHAegACQHcAB",
+    "hidden": false
+   }
+  ],
+  "dialog_now": true,
+  "hash": "#puzzle/pz_abridge",
+  "panel_text": "أحسنت!\n\nجسور الضباب — اكتمل اللغز\n\nتم حفظ تقدمك\n\nمتابعة اللعب\nالعودة إلى المكتبة",
+  "saved": true,
+  "save_same_after_reopen": true,
+  "errors": []
+ },
+ {
+  "pz": "pz_abridge",
+  "browser": "webkit",
+  "w": 375,
+  "mode": "normal",
+  "first_pending_ms": 403,
+  "panel_ms": 2106,
+  "max_running_anims_before_panel": 2,
+  "plays": [
+   {
+    "t": 1936,
+    "src": "data:audio/wav;base64,UklGRtIzAABXQVZFZm10IBAAAAABAAEAIlYAAESsAAACABAAZGF0Ya4zAAAAAAIABQAEAAIADAALABkAIQA/AFsAawBnAI8AowCcAM4A4gAHAegACQHcAB",
+    "hidden": false
+   }
+  ],
+  "dialog_now": true,
+  "hash": "#puzzle/pz_abridge",
+  "panel_text": "أحسنت!\n\nجسور الضباب — اكتمل اللغز\n\nتم حفظ تقدمك\n\nمتابعة اللعب\nالعودة إلى المكتبة",
+  "saved": true,
+  "save_same_after_reopen": true,
+  "errors": []
+ },
+ {
+  "pz": "pz_asong",
+  "browser": "chromium",
+  "w": 430,
+  "mode": "normal",
+  "first_pending_ms": 369,
+  "panel_ms": 1976,
+  "max_running_anims_before_panel": 1,
+  "plays": [
+   {
+    "t": 1951,
+    "src": "data:audio/wav;base64,UklGRgY6AABXQVZFZm10IBAAAAABAAEAIlYAAESsAAACABAAZGF0YeI5AAAAAAMADQAcAC8ARgBcAHEAgACLAJEAkQCLAHoAZgBSAD4AKQAXABAAAwD+//",
+    "hidden": false
+   }
+  ],
+  "dialog_now": true,
+  "hash": "#puzzle/pz_asong",
+  "panel_text": "أحسنت!\n\nأغاني الأعماق — اكتمل اللغز\n\nتم حفظ تقدمك\n\nمتابعة اللعب\nالعودة إلى المكت",
+  "saved": true,
+  "save_same_after_reopen": true,
+  "errors": []
+ },
+ {
+  "pz": "pz_asong",
+  "browser": "chromium",
+  "w": 375,
+  "mode": "normal",
+  "first_pending_ms": 340,
+  "panel_ms": 1961,
+  "max_running_anims_before_panel": 1,
+  "plays": [
+   {
+    "t": 1923,
+    "src": "data:audio/wav;base64,UklGRgY6AABXQVZFZm10IBAAAAABAAEAIlYAAESsAAACABAAZGF0YeI5AAAAAAMADQAcAC8ARgBcAHEAgACLAJEAkQCLAHoAZgBSAD4AKQAXABAAAwD+//",
+    "hidden": false
+   }
+  ],
+  "dialog_now": true,
+  "hash": "#puzzle/pz_asong",
+  "panel_text": "أحسنت!\n\nأغاني الأعماق — اكتمل اللغز\n\nتم حفظ تقدمك\n\nمتابعة اللعب\nالعودة إلى المكت",
+  "saved": true,
+  "save_same_after_reopen": true,
+  "errors": []
+ },
+ {
+  "pz": "pz_asong",
+  "browser": "webkit",
+  "w": 430,
+  "mode": "normal",
+  "first_pending_ms": 426,
+  "panel_ms": 2061,
+  "max_running_anims_before_panel": 1,
+  "plays": [
+   {
+    "t": 1915,
+    "src": "data:audio/wav;base64,UklGRgY6AABXQVZFZm10IBAAAAABAAEAIlYAAESsAAACABAAZGF0YeI5AAAAAAMADQAcAC8ARgBcAHEAgACLAJEAkQCLAHoAZgBSAD4AKQAXABAAAwD+//",
+    "hidden": false
+   }
+  ],
+  "dialog_now": true,
+  "hash": "#puzzle/pz_asong",
+  "panel_text": "أحسنت!\n\nأغاني الأعماق — اكتمل اللغز\n\nتم حفظ تقدمك\n\nمتابعة اللعب\nالعودة إلى المكت",
+  "saved": true,
+  "save_same_after_reopen": true,
+  "errors": []
+ },
+ {
+  "pz": "pz_asong",
+  "browser": "webkit",
+  "w": 375,
+  "mode": "normal",
+  "first_pending_ms": 385,
+  "panel_ms": 2107,
+  "max_running_anims_before_panel": 1,
+  "plays": [
+   {
+    "t": 1943,
+    "src": "data:audio/wav;base64,UklGRgY6AABXQVZFZm10IBAAAAABAAEAIlYAAESsAAACABAAZGF0YeI5AAAAAAMADQAcAC8ARgBcAHEAgACLAJEAkQCLAHoAZgBSAD4AKQAXABAAAwD+//",
+    "hidden": false
+   }
+  ],
+  "dialog_now": true,
+  "hash": "#puzzle/pz_asong",
+  "panel_text": "أحسنت!\n\nأغاني الأعماق — اكتمل اللغز\n\nتم حفظ تقدمك\n\nمتابعة اللعب\nالعودة إلى المكت",
+  "saved": true,
+  "save_same_after_reopen": true,
+  "errors": []
+ },
+ {
+  "pz": "pz_rush",
+  "browser": "chromium",
+  "w": 430,
+  "mode": "reduce",
+  "first_pending_ms": null,
+  "panel_ms": 404,
+  "max_running_anims_before_panel": 0,
+  "plays": [
+   {
+    "t": 70,
+    "src": "http://127.0.0.1:42967/04_PUZZLES/dragonwar1/004/assets/success.wav",
+    "hidden": false
+   }
+  ],
+  "dialog_now": true,
+  "hash": "#puzzle/pz_rush",
+  "panel_text": "أحسنت!\n\nموقف السيارات — اكتملت المرحلة 1\n\nتم حفظ تقدمك\n\nالمرحلة التالية\nمتابعة ا",
+  "saved": true,
+  "save_same_after_reopen": true,
+  "errors": []
+ },
+ {
+  "pz": "pz_rush",
+  "browser": "chromium",
+  "w": 430,
+  "mode": "back",
+  "error": "ile \"/usr/local/lib/python3.13/site-packages/playwright/_impl/_connection.py\", line 632, in wrap_api_call\n    raise rewrite_error(error, f\"{parsed_st['apiName']}: {error}\") from None\nplaywright._impl._errors.Error: Page.evaluate: Execution context was destroyed, most likely because of a navigation.\n"
+ },
+ {
+  "pz": "pz_rush",
+  "browser": "chromium",
+  "w": 430,
+  "mode": "mute",
+  "mute_label": "الصوت مغلق",
+  "first_pending_ms": 290,
+  "panel_ms": 1971,
+  "max_running_anims_before_panel": 2,
+  "plays": [],
+  "dialog_now": true,
+  "hash": "#puzzle/pz_rush",
+  "panel_text": "أحسنت!\n\nموقف السيارات — اكتملت المرحلة 1\n\nتم حفظ تقدمك\n\nالمرحلة التالية\nمتابعة ا",
+  "saved": true,
+  "save_same_after_reopen": true,
+  "errors": []
+ },
+ {
+  "pz": "pz_rush",
+  "browser": "webkit",
+  "w": 430,
+  "mode": "reduce",
+  "first_pending_ms": null,
+  "panel_ms": 455,
+  "max_running_anims_before_panel": 0,
+  "plays": [
+   {
+    "t": 46,
+    "src": "http://127.0.0.1:40657/04_PUZZLES/dragonwar1/004/assets/success.wav",
+    "hidden": false
+   }
+  ],
+  "dialog_now": true,
+  "hash": "#puzzle/pz_rush",
+  "panel_text": "أحسنت!\n\nموقف السيارات — اكتملت المرحلة 1\n\nتم حفظ تقدمك\n\nالمرحلة التالية\nمتابعة ا",
+  "saved": true,
+  "save_same_after_reopen": true,
+  "errors": []
+ },
+ {
+  "pz": "pz_rush",
+  "browser": "webkit",
+  "w": 430,
+  "mode": "back",
+  "error": "<3 lines>...\n    )\n    ^\n  File \"/usr/local/lib/python3.13/site-packages/playwright/_impl/_connection.py\", line 632, in wrap_api_call\n    raise rewrite_error(error, f\"{parsed_st['apiName']}: {error}\") from None\nplaywright._impl._errors.Error: Page.evaluate: SecurityError: The operation is insecure.\n"
+ },
+ {
+  "pz": "pz_rush",
+  "browser": "webkit",
+  "w": 430,
+  "mode": "mute",
+  "mute_label": "الصوت مغلق",
+  "first_pending_ms": 476,
+  "panel_ms": 1963,
+  "max_running_anims_before_panel": 2,
+  "plays": [],
+  "dialog_now": true,
+  "hash": "#puzzle/pz_rush",
+  "panel_text": "أحسنت!\n\nموقف السيارات — اكتملت المرحلة 1\n\nتم حفظ تقدمك\n\nالمرحلة التالية\nمتابعة ا",
+  "saved": true,
+  "save_same_after_reopen": true,
+  "errors": []
+ },
+ {
+  "pz": "pz_asong",
+  "browser": "chromium",
+  "w": 430,
+  "mode": "reduce",
+  "first_pending_ms": null,
+  "panel_ms": 352,
+  "max_running_anims_before_panel": 0,
+  "plays": [
+   {
+    "t": 70,
+    "src": "data:audio/wav;base64,UklGRgY6AABXQVZFZm10IBAAAAABAAEAIlYAAESsAAACABAAZGF0YeI5AAAAAAMADQAcAC8ARgBcAHEAgACLAJEAkQCLAHoAZgBSAD4AKQAXABAAAwD+//",
+    "hidden": false
+   }
+  ],
+  "dialog_now": true,
+  "hash": "#puzzle/pz_asong",
+  "panel_text": "أحسنت!\n\nأغاني الأعماق — اكتمل اللغز\n\nتم حفظ تقدمك\n\nمتابعة اللعب\nالعودة إلى المكت",
+  "saved": true,
+  "save_same_after_reopen": true,
+  "errors": []
+ },
+ {
+  "pz": "pz_asong",
+  "browser": "chromium",
+  "w": 430,
+  "mode": "back",
+  "error": "ile \"/usr/local/lib/python3.13/site-packages/playwright/_impl/_connection.py\", line 632, in wrap_api_call\n    raise rewrite_error(error, f\"{parsed_st['apiName']}: {error}\") from None\nplaywright._impl._errors.Error: Page.evaluate: Execution context was destroyed, most likely because of a navigation.\n"
+ },
+ {
+  "pz": "pz_asong",
+  "browser": "chromium",
+  "w": 430,
+  "mode": "mute",
+  "mute_label": "الصوت مغلق",
+  "first_pending_ms": 420,
+  "panel_ms": 1988,
+  "max_running_anims_before_panel": 1,
+  "plays": [],
+  "dialog_now": true,
+  "hash": "#puzzle/pz_asong",
+  "panel_text": "أحسنت!\n\nأغاني الأعماق — اكتمل اللغز\n\nتم حفظ تقدمك\n\nمتابعة اللعب\nالعودة إلى المكت",
+  "saved": true,
+  "save_same_after_reopen": true,
+  "errors": []
+ },
+ {
+  "pz": "pz_asong",
+  "browser": "webkit",
+  "w": 430,
+  "mode": "reduce",
+  "first_pending_ms": null,
+  "panel_ms": 607,
+  "max_running_anims_before_panel": 0,
+  "plays": [
+   {
+    "t": 81,
+    "src": "data:audio/wav;base64,UklGRgY6AABXQVZFZm10IBAAAAABAAEAIlYAAESsAAACABAAZGF0YeI5AAAAAAMADQAcAC8ARgBcAHEAgACLAJEAkQCLAHoAZgBSAD4AKQAXABAAAwD+//",
+    "hidden": false
+   }
+  ],
+  "dialog_now": true,
+  "hash": "#puzzle/pz_asong",
+  "panel_text": "أحسنت!\n\nأغاني الأعماق — اكتمل اللغز\n\nتم حفظ تقدمك\n\nمتابعة اللعب\nالعودة إلى المكت",
+  "saved": true,
+  "save_same_after_reopen": true,
+  "errors": []
+ },
+ {
+  "pz": "pz_asong",
+  "browser": "webkit",
+  "w": 430,
+  "mode": "back",
+  "error": "<3 lines>...\n    )\n    ^\n  File \"/usr/local/lib/python3.13/site-packages/playwright/_impl/_connection.py\", line 632, in wrap_api_call\n    raise rewrite_error(error, f\"{parsed_st['apiName']}: {error}\") from None\nplaywright._impl._errors.Error: Page.evaluate: SecurityError: The operation is insecure.\n"
+ },
+ {
+  "pz": "pz_asong",
+  "browser": "webkit",
+  "w": 430,
+  "mode": "mute",
+  "mute_label": "الصوت مغلق",
+  "first_pending_ms": 390,
+  "panel_ms": 2098,
+  "max_running_anims_before_panel": 1,
+  "plays": [],
+  "dialog_now": true,
+  "hash": "#puzzle/pz_asong",
+  "panel_text": "أحسنت!\n\nأغاني الأعماق — اكتمل اللغز\n\nتم حفظ تقدمك\n\nمتابعة اللعب\nالعودة إلى المكت",
+  "saved": true,
+  "save_same_after_reopen": true,
+  "errors": []
+ },
+ {
+  "pz": "pz_tent",
+  "browser": "chromium",
+  "w": 430,
+  "mode": "reduce",
+  "first_pending_ms": null,
+  "panel_ms": 370,
+  "max_running_anims_before_panel": 0,
+  "plays": [
+   {
+    "t": 79,
+    "src": "http://127.0.0.1:45085/04_PUZZLES/dragonwar1/060/assets/experience/audio/finish.opus",
+    "hidden": false
+   }
+  ],
+  "dialog_now": true,
+  "hash": "#puzzle/pz_tent",
+  "panel_text": "أحسنت!\n\nالخيام والأشجار — اكتمل اللغز\n\nتم حفظ تقدمك\n\nمتابعة اللعب\nالعودة إلى الم",
+  "saved": true,
+  "save_same_after_reopen": true,
+  "errors": []
+ },
+ {
+  "pz": "pz_tent",
+  "browser": "chromium",
+  "w": 430,
+  "mode": "back",
+  "error": "ile \"/usr/local/lib/python3.13/site-packages/playwright/_impl/_connection.py\", line 632, in wrap_api_call\n    raise rewrite_error(error, f\"{parsed_st['apiName']}: {error}\") from None\nplaywright._impl._errors.Error: Page.evaluate: Execution context was destroyed, most likely because of a navigation.\n"
+ },
+ {
+  "pz": "pz_tent",
+  "browser": "chromium",
+  "w": 430,
+  "mode": "mute",
+  "mute_label": "الصوت مغلق",
+  "first_pending_ms": 392,
+  "panel_ms": 1991,
+  "max_running_anims_before_panel": 13,
+  "plays": [],
+  "dialog_now": true,
+  "hash": "#puzzle/pz_tent",
+  "panel_text": "أحسنت!\n\nالخيام والأشجار — اكتمل اللغز\n\nتم حفظ تقدمك\n\nمتابعة اللعب\nالعودة إلى الم",
+  "saved": true,
+  "save_same_after_reopen": true,
+  "errors": []
+ },
+ {
+  "pz": "pz_tent",
+  "browser": "webkit",
+  "w": 430,
+  "mode": "reduce",
+  "first_pending_ms": null,
+  "panel_ms": 359,
+  "max_running_anims_before_panel": 0,
+  "plays": [
+   {
+    "t": 52,
+    "src": "http://127.0.0.1:41217/04_PUZZLES/dragonwar1/060/assets/experience/audio/finish.opus",
+    "hidden": false
+   }
+  ],
+  "dialog_now": true,
+  "hash": "#puzzle/pz_tent",
+  "panel_text": "أحسنت!\n\nالخيام والأشجار — اكتمل اللغز\n\nتم حفظ تقدمك\n\nمتابعة اللعب\nالعودة إلى الم",
+  "saved": true,
+  "save_same_after_reopen": true,
+  "errors": []
+ },
+ {
+  "pz": "pz_tent",
+  "browser": "webkit",
+  "w": 430,
+  "mode": "back",
+  "error": "File \"/usr/local/lib/python3.13/site-packages/playwright/_impl/_connection.py\", line 632, in wrap_api_call\n    raise rewrite_error(error, f\"{parsed_st['apiName']}: {error}\") from None\nplaywright._impl._errors.Error: Page.evaluate: Execution context was destroyed, most likely because of a navigation\n"
+ },
+ {
+  "pz": "pz_tent",
+  "browser": "webkit",
+  "w": 430,
+  "mode": "mute",
+  "mute_label": "الصوت مغلق",
+  "first_pending_ms": 327,
+  "panel_ms": 1901,
+  "max_running_anims_before_panel": 13,
+  "plays": [],
+  "dialog_now": true,
+  "hash": "#puzzle/pz_tent",
+  "panel_text": "أحسنت!\n\nالخيام والأشجار — اكتمل اللغز\n\nتم حفظ تقدمك\n\nمتابعة اللعب\nالعودة إلى الم",
+  "saved": true,
+  "save_same_after_reopen": true,
+  "errors": []
+ }
+]

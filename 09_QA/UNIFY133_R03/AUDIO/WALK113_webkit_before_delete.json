@@ -1,0 +1,3285 @@
+{
+ "summary": {
+  "browser": "webkit",
+  "rows": 113,
+  "all_playing": 113,
+  "not_playing": [],
+  "old_file_requests": [],
+  "failed_requests": []
+ },
+ "results": [
+  {
+   "id": "P01",
+   "game": "pz_acity",
+   "frame": "main",
+   "cues": {
+    "engage": {
+     "handled": true,
+     "event": "action_move",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "finish": {
+     "handled": true,
+     "event": "finish_confirmed",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "settle": {
+     "handled": true,
+     "event": "action_move",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "P02",
+   "game": "pz_pmaze",
+   "frame": "main",
+   "cues": {
+    "engage": {
+     "handled": true,
+     "event": "turn_01",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "finish": {
+     "handled": true,
+     "event": "finish_confirmed",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "settle": {
+     "handled": true,
+     "event": "turn_01",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "P03",
+   "game": "pz_yhold",
+   "frame": "main",
+   "cues": {
+    "engage": {
+     "handled": true,
+     "event": "step_01",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "finish": {
+     "handled": true,
+     "event": "finish_confirmed",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "settle": {
+     "handled": true,
+     "event": "step_01",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "P07",
+   "game": "pz_rid",
+   "frame": "main",
+   "cues": {
+    "engage": {
+     "handled": true,
+     "event": "action_move",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "finish": {
+     "handled": true,
+     "event": "finish_confirmed",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "settle": {
+     "handled": true,
+     "event": "action_move",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "P08",
+   "game": "pz_river",
+   "frame": "main",
+   "cues": {
+    "engage": {
+     "handled": true,
+     "event": "board_01",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "finish": {
+     "handled": true,
+     "event": "finish_confirmed",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "oar": {
+     "handled": true,
+     "event": "cross_water",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "settle": {
+     "handled": true,
+     "event": "board_01",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "P09",
+   "game": "pz_rush",
+   "frame": "main",
+   "cues": {
+    "engage": {
+     "handled": true,
+     "event": "slide_01",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "finish": {
+     "handled": true,
+     "event": "finish_confirmed",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "settle": {
+     "handled": true,
+     "event": "slide_01",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "P11",
+   "game": "pz_pipe",
+   "frame": "main",
+   "cues": {
+    "engage": {
+     "handled": true,
+     "event": "turn_01",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "finish": {
+     "handled": true,
+     "event": "stage_finish",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "settle": {
+     "handled": true,
+     "event": "turn_01",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "P12",
+   "game": "pz_grid",
+   "frame": "main",
+   "cues": {
+    "engage": {
+     "handled": true,
+     "event": "action_move",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "finish": {
+     "handled": true,
+     "event": "finish_confirmed",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "settle": {
+     "handled": true,
+     "event": "action_move",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "P13",
+   "game": "pz_scale",
+   "frame": "main",
+   "cues": {
+    "engage": {
+     "handled": true,
+     "event": "place_01",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "finish": {
+     "handled": true,
+     "event": "finish_confirmed",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "hinge": {
+     "handled": true,
+     "event": "place_01",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "settle": {
+     "handled": true,
+     "event": "place_01",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "P14",
+   "game": "pz_laser",
+   "frame": "main",
+   "cues": {
+    "engage": {
+     "handled": true,
+     "event": "rotate_01",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "finish": {
+     "handled": true,
+     "event": "finish_confirmed",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "settle": {
+     "handled": true,
+     "event": "rotate_01",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "P15",
+   "game": "pz_sudo",
+   "frame": "main",
+   "cues": {
+    "engage": {
+     "handled": true,
+     "event": "action_move",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "finish": {
+     "handled": true,
+     "event": "finish_confirmed",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "settle": {
+     "handled": true,
+     "event": "action_move",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "P16",
+   "game": "pz_flow",
+   "frame": "main",
+   "cues": {
+    "engage": {
+     "handled": true,
+     "event": "action_move",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "finish": {
+     "handled": true,
+     "event": "finish_confirmed",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "settle": {
+     "handled": true,
+     "event": "action_move",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "P17",
+   "game": "pz_tan",
+   "frame": "main",
+   "cues": {
+    "engage": {
+     "handled": true,
+     "event": "action_move",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "finish": {
+     "handled": true,
+     "event": "finish_confirmed",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "settle": {
+     "handled": true,
+     "event": "action_move",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "P18",
+   "game": "pz_tent",
+   "frame": "main",
+   "cues": {
+    "engage": {
+     "handled": true,
+     "event": "action_move",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "finish": {
+     "handled": true,
+     "event": "finish_confirmed",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "settle": {
+     "handled": true,
+     "event": "action_move",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "P19",
+   "game": "pz_door",
+   "frame": "main",
+   "cues": {
+    "engage": {
+     "handled": true,
+     "event": "action_move",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "finish": {
+     "handled": true,
+     "event": "finish_confirmed",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "settle": {
+     "handled": true,
+     "event": "action_move",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "P20",
+   "game": "pz_lights",
+   "frame": "main",
+   "cues": {
+    "engage": {
+     "handled": true,
+     "event": "action_move",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "finish": {
+     "handled": true,
+     "event": "finish_confirmed",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "settle": {
+     "handled": true,
+     "event": "action_move",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "P21",
+   "game": "pz_untangle",
+   "frame": "main",
+   "cues": {
+    "engage": {
+     "handled": true,
+     "event": "action_move",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "finish": {
+     "handled": true,
+     "event": "finish_confirmed",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "settle": {
+     "handled": true,
+     "event": "action_move",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "P22",
+   "game": "pz_stroke",
+   "frame": "main",
+   "cues": {
+    "engage": {
+     "handled": true,
+     "event": "action_move",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "finish": {
+     "handled": true,
+     "event": "finish_confirmed",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "settle": {
+     "handled": true,
+     "event": "action_move",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "P23",
+   "game": "pz_binary",
+   "frame": "main",
+   "cues": {
+    "engage": {
+     "handled": true,
+     "event": "action_move",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "finish": {
+     "handled": true,
+     "event": "finish_confirmed",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "settle": {
+     "handled": true,
+     "event": "action_move",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "P24",
+   "game": "pz_ice",
+   "frame": "main",
+   "cues": {
+    "engage": {
+     "handled": true,
+     "event": "action_move",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "finish": {
+     "handled": true,
+     "event": "finish_confirmed",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "settle": {
+     "handled": true,
+     "event": "action_move",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "P25",
+   "game": "pz_tpath",
+   "frame": "main",
+   "cues": {
+    "engage": {
+     "handled": true,
+     "event": "action_move",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "finish": {
+     "handled": true,
+     "event": "finish_confirmed",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "settle": {
+     "handled": true,
+     "event": "action_move",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "P26",
+   "game": "pz_xreef",
+   "frame": "main",
+   "cues": {
+    "engage": {
+     "handled": true,
+     "event": "action_move",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "finish": {
+     "handled": true,
+     "event": "finish_confirmed",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "settle": {
+     "handled": true,
+     "event": "action_move",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "P27",
+   "game": "pz_xbridge",
+   "frame": "main",
+   "cues": {
+    "engage": {
+     "handled": true,
+     "event": "action_move",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "finish": {
+     "handled": true,
+     "event": "finish_confirmed",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "settle": {
+     "handled": true,
+     "event": "action_move",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "P28",
+   "game": "pz_xcave",
+   "frame": "main",
+   "cues": {
+    "engage": {
+     "handled": true,
+     "event": "action_move",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "finish": {
+     "handled": true,
+     "event": "finish_confirmed",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "settle": {
+     "handled": true,
+     "event": "action_move",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "P29",
+   "game": "pz_xloot",
+   "frame": "main",
+   "cues": {
+    "engage": {
+     "handled": true,
+     "event": "action_move",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "finish": {
+     "handled": true,
+     "event": "finish_confirmed",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "settle": {
+     "handled": true,
+     "event": "action_move",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "P30",
+   "game": "pz_tdig",
+   "frame": "main",
+   "cues": {
+    "engage": {
+     "handled": true,
+     "event": "action_move",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "finish": {
+     "handled": true,
+     "event": "finish_confirmed",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "settle": {
+     "handled": true,
+     "event": "action_move",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "P31",
+   "game": "pz_xlock",
+   "frame": "main",
+   "cues": {
+    "engage": {
+     "handled": true,
+     "event": "action_move",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "finish": {
+     "handled": true,
+     "event": "finish_confirmed",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "settle": {
+     "handled": true,
+     "event": "action_move",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "P32",
+   "game": "pz_ytide",
+   "frame": "main",
+   "cues": {
+    "engage": {
+     "handled": true,
+     "event": "action_move",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "finish": {
+     "handled": true,
+     "event": "finish_confirmed",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "settle": {
+     "handled": true,
+     "event": "action_move",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "P33",
+   "game": "pz_plock",
+   "frame": "main",
+   "cues": {
+    "engage": {
+     "handled": true,
+     "event": "action_move",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "finish": {
+     "handled": true,
+     "event": "finish_confirmed",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "settle": {
+     "handled": true,
+     "event": "action_move",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "P34",
+   "game": "pz_pboss1",
+   "frame": "main",
+   "cues": {
+    "engage": {
+     "handled": true,
+     "event": "action_move",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "finish": {
+     "handled": true,
+     "event": "finish_confirmed",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "settle": {
+     "handled": true,
+     "event": "action_move",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "P35",
+   "game": "pz_plib",
+   "frame": "main",
+   "cues": {
+    "engage": {
+     "handled": true,
+     "event": "action_move",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "finish": {
+     "handled": true,
+     "event": "finish_confirmed",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "settle": {
+     "handled": true,
+     "event": "action_move",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "P36",
+   "game": "pz_pgarden",
+   "frame": "main",
+   "cues": {
+    "engage": {
+     "handled": true,
+     "event": "action_move",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "finish": {
+     "handled": true,
+     "event": "finish_confirmed",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "settle": {
+     "handled": true,
+     "event": "action_move",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "P37",
+   "game": "pz_aarch",
+   "frame": "main",
+   "cues": {
+    "engage": {
+     "handled": true,
+     "event": "action_move",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "finish": {
+     "handled": true,
+     "event": "finish_confirmed",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "settle": {
+     "handled": true,
+     "event": "action_move",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "P38",
+   "game": "pz_aport",
+   "frame": "main",
+   "cues": {
+    "engage": {
+     "handled": true,
+     "event": "action_move",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "finish": {
+     "handled": true,
+     "event": "finish_confirmed",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "settle": {
+     "handled": true,
+     "event": "action_move",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "P39",
+   "game": "pz_acur",
+   "frame": "main",
+   "cues": {
+    "engage": {
+     "handled": true,
+     "event": "action_move",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "finish": {
+     "handled": true,
+     "event": "finish_confirmed",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "settle": {
+     "handled": true,
+     "event": "action_move",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "P41",
+   "game": "pz_tmap",
+   "frame": "main",
+   "cues": {
+    "entry": {
+     "handled": true,
+     "event": "neutral_entry",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "exit": {
+     "handled": true,
+     "event": "neutral_exit",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "P42",
+   "game": "pz_zcomp",
+   "frame": "main",
+   "cues": {
+    "entry": {
+     "handled": true,
+     "event": "neutral_entry",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "exit": {
+     "handled": true,
+     "event": "neutral_exit",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "P43",
+   "game": "pz_zroute",
+   "frame": "main",
+   "cues": {
+    "entry": {
+     "handled": true,
+     "event": "neutral_entry",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "exit": {
+     "handled": true,
+     "event": "neutral_exit",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "P44",
+   "game": "pz_zcur",
+   "frame": "main",
+   "cues": {
+    "entry": {
+     "handled": true,
+     "event": "neutral_entry",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "exit": {
+     "handled": true,
+     "event": "neutral_exit",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "P45",
+   "game": "pz_zcode",
+   "frame": "main",
+   "cues": {
+    "entry": {
+     "handled": true,
+     "event": "neutral_entry",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "exit": {
+     "handled": true,
+     "event": "neutral_exit",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "P47",
+   "game": "pz_zshadow",
+   "frame": "main",
+   "cues": {
+    "entry": {
+     "handled": true,
+     "event": "neutral_entry",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAY_REJECTED",
+      "PLAYING"
+     ]
+    },
+    "exit": {
+     "handled": true,
+     "event": "neutral_exit",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "P48",
+   "game": "pz_znim",
+   "frame": "main",
+   "cues": {
+    "entry": {
+     "handled": true,
+     "event": "neutral_entry",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "exit": {
+     "handled": true,
+     "event": "neutral_exit",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "P49",
+   "game": "pz_zthrone",
+   "frame": "main",
+   "cues": {
+    "entry": {
+     "handled": true,
+     "event": "neutral_entry",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "exit": {
+     "handled": true,
+     "event": "neutral_exit",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "P51",
+   "game": "pz_pmirror",
+   "frame": "main",
+   "cues": {
+    "entry": {
+     "handled": true,
+     "event": "neutral_entry",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "exit": {
+     "handled": true,
+     "event": "neutral_exit",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "P52",
+   "game": "pz_pqueen",
+   "frame": "main",
+   "cues": {
+    "entry": {
+     "handled": true,
+     "event": "neutral_entry",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "exit": {
+     "handled": true,
+     "event": "neutral_exit",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "P53",
+   "game": "pz_parm",
+   "frame": "main",
+   "cues": {
+    "entry": {
+     "handled": true,
+     "event": "neutral_entry",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "exit": {
+     "handled": true,
+     "event": "neutral_exit",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "P54",
+   "game": "pz_pjail",
+   "frame": "main",
+   "cues": {
+    "entry": {
+     "handled": true,
+     "event": "neutral_entry",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "exit": {
+     "handled": true,
+     "event": "neutral_exit",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "P55",
+   "game": "pz_pobs",
+   "frame": "main",
+   "cues": {
+    "entry": {
+     "handled": true,
+     "event": "neutral_entry",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "exit": {
+     "handled": true,
+     "event": "neutral_exit",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "P57",
+   "game": "pz_pcrypt",
+   "frame": "main",
+   "cues": {
+    "entry": {
+     "handled": true,
+     "event": "neutral_entry",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "exit": {
+     "handled": true,
+     "event": "neutral_exit",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "P58",
+   "game": "pz_pvalve",
+   "frame": "main",
+   "cues": {
+    "entry": {
+     "handled": true,
+     "event": "neutral_entry",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "exit": {
+     "handled": true,
+     "event": "neutral_exit",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "P59",
+   "game": "pz_plast",
+   "frame": "main",
+   "cues": {
+    "entry": {
+     "handled": true,
+     "event": "neutral_entry",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "exit": {
+     "handled": true,
+     "event": "neutral_exit",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "P60",
+   "game": "pz_pdragon",
+   "frame": "main",
+   "cues": {
+    "entry": {
+     "handled": true,
+     "event": "neutral_entry",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "exit": {
+     "handled": true,
+     "event": "neutral_exit",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "P61",
+   "game": "pz_phall",
+   "frame": "main",
+   "cues": {
+    "entry": {
+     "handled": true,
+     "event": "neutral_entry",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "exit": {
+     "handled": true,
+     "event": "neutral_exit",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "P62",
+   "game": "pz_pheart",
+   "frame": "main",
+   "cues": {
+    "entry": {
+     "handled": true,
+     "event": "neutral_entry",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "exit": {
+     "handled": true,
+     "event": "neutral_exit",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "P63",
+   "game": "pz_aroot",
+   "frame": "main",
+   "cues": {
+    "entry": {
+     "handled": true,
+     "event": "neutral_entry",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "exit": {
+     "handled": true,
+     "event": "neutral_exit",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "P64",
+   "game": "pz_aring",
+   "frame": "main",
+   "cues": {
+    "entry": {
+     "handled": true,
+     "event": "neutral_entry",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "exit": {
+     "handled": true,
+     "event": "neutral_exit",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "P65",
+   "game": "pz_ashade",
+   "frame": "main",
+   "cues": {
+    "entry": {
+     "handled": true,
+     "event": "neutral_entry",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "exit": {
+     "handled": true,
+     "event": "neutral_exit",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "P66",
+   "game": "pz_aswarm",
+   "frame": "main",
+   "cues": {
+    "entry": {
+     "handled": true,
+     "event": "neutral_entry",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "exit": {
+     "handled": true,
+     "event": "neutral_exit",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "P69",
+   "game": "pz_agiant",
+   "frame": "main",
+   "cues": {
+    "entry": {
+     "handled": true,
+     "event": "neutral_entry",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "exit": {
+     "handled": true,
+     "event": "neutral_exit",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "P70",
+   "game": "pz_aherd",
+   "frame": "main",
+   "cues": {
+    "entry": {
+     "handled": true,
+     "event": "neutral_entry",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "exit": {
+     "handled": true,
+     "event": "neutral_exit",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "P71",
+   "game": "pz_abridge",
+   "frame": "main",
+   "cues": {
+    "entry": {
+     "handled": true,
+     "event": "neutral_entry",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "exit": {
+     "handled": true,
+     "event": "neutral_exit",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "P72",
+   "game": "pz_asilent",
+   "frame": "main",
+   "cues": {
+    "entry": {
+     "handled": true,
+     "event": "neutral_entry",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "exit": {
+     "handled": true,
+     "event": "neutral_exit",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "P73",
+   "game": "pz_alayer",
+   "frame": "main",
+   "cues": {
+    "entry": {
+     "handled": true,
+     "event": "neutral_entry",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "exit": {
+     "handled": true,
+     "event": "neutral_exit",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "P75",
+   "game": "pz_aflow",
+   "frame": "main",
+   "cues": {
+    "entry": {
+     "handled": true,
+     "event": "neutral_entry",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAY_REJECTED",
+      "PLAYING"
+     ]
+    },
+    "exit": {
+     "handled": true,
+     "event": "neutral_exit",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "P76",
+   "game": "pz_arelic",
+   "frame": "main",
+   "cues": {
+    "entry": {
+     "handled": true,
+     "event": "neutral_entry",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "exit": {
+     "handled": true,
+     "event": "neutral_exit",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "P77",
+   "game": "pz_aheart",
+   "frame": "main",
+   "cues": {
+    "entry": {
+     "handled": true,
+     "event": "neutral_entry",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "exit": {
+     "handled": true,
+     "event": "neutral_exit",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "NG03",
+   "game": "NG03",
+   "frame": "main",
+   "cues": {
+    "entry": {
+     "handled": true,
+     "event": "neutral_entry",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "finish": {
+     "handled": true,
+     "event": "neutral_end",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "NG04",
+   "game": "NG04",
+   "frame": "main",
+   "cues": {
+    "entry": {
+     "handled": true,
+     "event": "neutral_entry",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "finish": {
+     "handled": true,
+     "event": "neutral_end",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "NG07",
+   "game": "NG07",
+   "frame": "main",
+   "cues": {
+    "entry": {
+     "handled": true,
+     "event": "neutral_entry",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "finish": {
+     "handled": true,
+     "event": "neutral_end",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "NG08",
+   "game": "NG08",
+   "frame": "main",
+   "cues": {
+    "entry": {
+     "handled": true,
+     "event": "neutral_entry",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "finish": {
+     "handled": true,
+     "event": "neutral_end",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "NG09",
+   "game": "NG09",
+   "frame": "main",
+   "cues": {
+    "entry": {
+     "handled": true,
+     "event": "neutral_entry",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "finish": {
+     "handled": true,
+     "event": "neutral_end",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "NG10",
+   "game": "NG10",
+   "frame": "main",
+   "cues": {
+    "entry": {
+     "handled": true,
+     "event": "neutral_entry",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "finish": {
+     "handled": true,
+     "event": "neutral_end",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "NG22",
+   "game": "NG22",
+   "frame": "main",
+   "cues": {
+    "entry": {
+     "handled": true,
+     "event": "neutral_entry",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "finish": {
+     "handled": true,
+     "event": "neutral_end",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "NG16",
+   "game": "NG16",
+   "frame": "main",
+   "cues": {
+    "entry": {
+     "handled": true,
+     "event": "neutral_entry",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "finish": {
+     "handled": true,
+     "event": "neutral_end",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "NG17",
+   "game": "NG17",
+   "frame": "main",
+   "cues": {
+    "entry": {
+     "handled": true,
+     "event": "neutral_entry",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "finish": {
+     "handled": true,
+     "event": "neutral_end",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "NG06",
+   "game": "NG06",
+   "frame": "main",
+   "cues": {
+    "entry": {
+     "handled": true,
+     "event": "neutral_entry",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "finish": {
+     "handled": true,
+     "event": "neutral_end",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "NG24",
+   "game": "NG24",
+   "frame": "main",
+   "cues": {
+    "entry": {
+     "handled": true,
+     "event": "neutral_entry",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "finish": {
+     "handled": true,
+     "event": "neutral_end",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "NG25",
+   "game": "NG25",
+   "frame": "main",
+   "cues": {
+    "entry": {
+     "handled": true,
+     "event": "neutral_entry",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "finish": {
+     "handled": true,
+     "event": "neutral_end",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "juggle",
+   "game": "juggle",
+   "frame": "inner",
+   "cues": {
+    "entry": {
+     "handled": true,
+     "event": "neutral_entry",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "finish": {
+     "handled": true,
+     "event": "neutral_end",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "crash",
+   "game": "crash",
+   "frame": "inner",
+   "cues": {
+    "entry": {
+     "handled": true,
+     "event": "neutral_entry",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "finish": {
+     "handled": true,
+     "event": "neutral_end",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "loci",
+   "game": "loci",
+   "frame": "inner",
+   "cues": {
+    "entry": {
+     "handled": true,
+     "event": "neutral_entry",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "finish": {
+     "handled": true,
+     "event": "neutral_end",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "faces",
+   "game": "faces",
+   "frame": "inner",
+   "cues": {
+    "entry": {
+     "handled": true,
+     "event": "neutral_entry",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "finish": {
+     "handled": true,
+     "event": "neutral_end",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "cards",
+   "game": "cards",
+   "frame": "inner",
+   "cues": {
+    "entry": {
+     "handled": true,
+     "event": "neutral_entry",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "finish": {
+     "handled": true,
+     "event": "neutral_end",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "mylist",
+   "game": "mylist",
+   "frame": "inner",
+   "cues": {
+    "entry": {
+     "handled": true,
+     "event": "neutral_entry",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "finish": {
+     "handled": true,
+     "event": "neutral_end",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "pm",
+   "game": "pm",
+   "frame": "inner",
+   "cues": {
+    "entry": {
+     "handled": true,
+     "event": "neutral_entry",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "finish": {
+     "handled": true,
+     "event": "neutral_end",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "scene",
+   "game": "scene",
+   "frame": "inner",
+   "cues": {
+    "entry": {
+     "handled": true,
+     "event": "neutral_entry",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "finish": {
+     "handled": true,
+     "event": "neutral_end",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "symspan",
+   "game": "symspan",
+   "frame": "inner",
+   "cues": {
+    "entry": {
+     "handled": true,
+     "event": "neutral_entry",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "finish": {
+     "handled": true,
+     "event": "neutral_end",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "revspan",
+   "game": "revspan",
+   "frame": "inner",
+   "cues": {
+    "entry": {
+     "handled": true,
+     "event": "neutral_entry",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "finish": {
+     "handled": true,
+     "event": "neutral_end",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "mmap",
+   "game": "mmap",
+   "frame": "inner",
+   "cues": {
+    "entry": {
+     "handled": true,
+     "event": "neutral_entry",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "finish": {
+     "handled": true,
+     "event": "neutral_end",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "compass",
+   "game": "compass",
+   "frame": "inner",
+   "cues": {
+    "entry": {
+     "handled": true,
+     "event": "neutral_entry",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "finish": {
+     "handled": true,
+     "event": "neutral_end",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "nav",
+   "game": "nav",
+   "frame": "inner",
+   "cues": {
+    "entry": {
+     "handled": true,
+     "event": "neutral_entry",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "finish": {
+     "handled": true,
+     "event": "neutral_end",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "fold",
+   "game": "fold",
+   "frame": "inner",
+   "cues": {
+    "entry": {
+     "handled": true,
+     "event": "neutral_entry",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "finish": {
+     "handled": true,
+     "event": "neutral_end",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "matrix",
+   "game": "matrix",
+   "frame": "inner",
+   "cues": {
+    "entry": {
+     "handled": true,
+     "event": "neutral_entry",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "finish": {
+     "handled": true,
+     "event": "neutral_end",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "series",
+   "game": "series",
+   "frame": "inner",
+   "cues": {
+    "entry": {
+     "handled": true,
+     "event": "neutral_entry",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "finish": {
+     "handled": true,
+     "event": "neutral_end",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "xw",
+   "game": "xw",
+   "frame": "inner",
+   "cues": {
+    "entry": {
+     "handled": true,
+     "event": "neutral_entry",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "finish": {
+     "handled": true,
+     "event": "neutral_end",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "deduce",
+   "game": "deduce",
+   "frame": "inner",
+   "cues": {
+    "entry": {
+     "handled": true,
+     "event": "neutral_entry",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "finish": {
+     "handled": true,
+     "event": "neutral_end",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "hawk",
+   "game": "hawk",
+   "frame": "inner",
+   "cues": {
+    "entry": {
+     "handled": true,
+     "event": "neutral_entry",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "finish": {
+     "handled": true,
+     "event": "neutral_end",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "glance",
+   "game": "glance",
+   "frame": "inner",
+   "cues": {
+    "entry": {
+     "handled": true,
+     "event": "neutral_entry",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "finish": {
+     "handled": true,
+     "event": "neutral_end",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "dd",
+   "game": "dd",
+   "frame": "inner",
+   "cues": {
+    "entry": {
+     "handled": true,
+     "event": "neutral_entry",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "finish": {
+     "handled": true,
+     "event": "neutral_end",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "steps",
+   "game": "steps",
+   "frame": "inner",
+   "cues": {
+    "entry": {
+     "handled": true,
+     "event": "neutral_entry",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "finish": {
+     "handled": true,
+     "event": "neutral_end",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "radar",
+   "game": "radar",
+   "frame": "inner",
+   "cues": {
+    "entry": {
+     "handled": true,
+     "event": "neutral_entry",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "finish": {
+     "handled": true,
+     "event": "neutral_end",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "mot",
+   "game": "mot",
+   "frame": "inner",
+   "cues": {
+    "entry": {
+     "handled": true,
+     "event": "neutral_entry",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "finish": {
+     "handled": true,
+     "event": "neutral_end",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "conf",
+   "game": "conf",
+   "frame": "inner",
+   "cues": {
+    "entry": {
+     "handled": true,
+     "event": "neutral_entry",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "finish": {
+     "handled": true,
+     "event": "neutral_end",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "sw",
+   "game": "sw",
+   "frame": "inner",
+   "cues": {
+    "entry": {
+     "handled": true,
+     "event": "neutral_entry",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "finish": {
+     "handled": true,
+     "event": "neutral_end",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "dx_cargo",
+   "game": "dx_cargo",
+   "frame": "inner",
+   "cues": {
+    "entry": {
+     "handled": true,
+     "event": "neutral_entry",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "finish": {
+     "handled": true,
+     "event": "neutral_end",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "dx_pack",
+   "game": "dx_pack",
+   "frame": "inner",
+   "cues": {
+    "entry": {
+     "handled": true,
+     "event": "neutral_entry",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "finish": {
+     "handled": true,
+     "event": "neutral_end",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "dx_sort",
+   "game": "dx_sort",
+   "frame": "inner",
+   "cues": {
+    "entry": {
+     "handled": true,
+     "event": "neutral_entry",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "finish": {
+     "handled": true,
+     "event": "neutral_end",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "dx_route",
+   "game": "dx_route",
+   "frame": "inner",
+   "cues": {
+    "entry": {
+     "handled": true,
+     "event": "neutral_entry",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "finish": {
+     "handled": true,
+     "event": "neutral_end",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "dx_memory",
+   "game": "dx_memory",
+   "frame": "inner",
+   "cues": {
+    "entry": {
+     "handled": true,
+     "event": "neutral_entry",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "finish": {
+     "handled": true,
+     "event": "neutral_end",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "dx_balance",
+   "game": "dx_balance",
+   "frame": "inner",
+   "cues": {
+    "entry": {
+     "handled": true,
+     "event": "neutral_entry",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "finish": {
+     "handled": true,
+     "event": "neutral_end",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "dx_turn",
+   "game": "dx_turn",
+   "frame": "inner",
+   "cues": {
+    "entry": {
+     "handled": true,
+     "event": "neutral_entry",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "finish": {
+     "handled": true,
+     "event": "neutral_end",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "dx_order",
+   "game": "dx_order",
+   "frame": "inner",
+   "cues": {
+    "entry": {
+     "handled": true,
+     "event": "neutral_entry",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "finish": {
+     "handled": true,
+     "event": "neutral_end",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "dx_search",
+   "game": "dx_search",
+   "frame": "inner",
+   "cues": {
+    "entry": {
+     "handled": true,
+     "event": "neutral_entry",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "finish": {
+     "handled": true,
+     "event": "neutral_end",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  }
+ ]
+}

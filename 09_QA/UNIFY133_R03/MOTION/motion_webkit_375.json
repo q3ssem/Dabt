@@ -1,0 +1,81 @@
+{
+ "browser": "webkit",
+ "viewport": [
+  375,
+  667
+ ],
+ "P16_fixture": {
+  "n": 4,
+  "i": 0,
+  "a": 1,
+  "b": 2,
+  "start": [
+   65.65625,
+   224.8125
+  ],
+  "end": [
+   228.109375,
+   224.8125
+  ]
+ },
+ "P16": {
+  "between_cell_filled": true,
+  "target_cell_filled": true,
+  "covered_text": "الممرات ٣ ",
+  "save_changed": true,
+  "save_same_after_reopen": true
+ },
+ "P27_fixture": {
+  "len": "3",
+  "from": [
+   232.4140625,
+   644.265625
+  ],
+  "to": [
+   187.5,
+   369.4453125
+  ],
+  "spans": 0
+ },
+ "P27": {
+  "cancel": {
+   "preview_during_drag": 1,
+   "no_save_during_drag": true,
+   "preview_removed": true,
+   "no_save_after_cancel": false,
+   "spans_unchanged": false
+  },
+  "drop": {
+   "spans_plus_one": true,
+   "preview_removed": true,
+   "save_changed": true,
+   "save_same_after_reopen": true,
+   "spans_after_reopen": 2
+  }
+ },
+ "pz_xcave": {
+  "normal": {
+   "count": 4,
+   "running": 1
+  },
+  "reduced": {
+   "count": 4,
+   "running": 0
+  },
+  "attr_set": true,
+  "pass": true
+ },
+ "pz_asilent": {
+  "normal": {
+   "count": 1,
+   "running": 1
+  },
+  "reduced": {
+   "count": 1,
+   "running": 0
+  },
+  "attr_set": true,
+  "pass": true
+ },
+ "page_errors": []
+}

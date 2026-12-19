@@ -1,0 +1,922 @@
+{
+ "summary": {
+  "browser": "chromium",
+  "rows": 35,
+  "all_playing": 35,
+  "not_playing": [],
+  "old_file_requests": [],
+  "failed_requests": []
+ },
+ "results": [
+  {
+   "id": "juggle",
+   "game": "juggle",
+   "frame": "inner",
+   "cues": {
+    "entry": {
+     "handled": true,
+     "event": "neutral_entry",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "finish": {
+     "handled": true,
+     "event": "neutral_end",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "crash",
+   "game": "crash",
+   "frame": "inner",
+   "cues": {
+    "entry": {
+     "handled": true,
+     "event": "neutral_entry",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "finish": {
+     "handled": true,
+     "event": "neutral_end",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "loci",
+   "game": "loci",
+   "frame": "inner",
+   "cues": {
+    "entry": {
+     "handled": true,
+     "event": "neutral_entry",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "finish": {
+     "handled": true,
+     "event": "neutral_end",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "faces",
+   "game": "faces",
+   "frame": "inner",
+   "cues": {
+    "entry": {
+     "handled": true,
+     "event": "neutral_entry",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "finish": {
+     "handled": true,
+     "event": "neutral_end",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "cards",
+   "game": "cards",
+   "frame": "inner",
+   "cues": {
+    "entry": {
+     "handled": true,
+     "event": "neutral_entry",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "finish": {
+     "handled": true,
+     "event": "neutral_end",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "mylist",
+   "game": "mylist",
+   "frame": "inner",
+   "cues": {
+    "entry": {
+     "handled": true,
+     "event": "neutral_entry",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "finish": {
+     "handled": true,
+     "event": "neutral_end",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "pm",
+   "game": "pm",
+   "frame": "inner",
+   "cues": {
+    "entry": {
+     "handled": true,
+     "event": "neutral_entry",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "finish": {
+     "handled": true,
+     "event": "neutral_end",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "scene",
+   "game": "scene",
+   "frame": "inner",
+   "cues": {
+    "entry": {
+     "handled": true,
+     "event": "neutral_entry",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "finish": {
+     "handled": true,
+     "event": "neutral_end",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "symspan",
+   "game": "symspan",
+   "frame": "inner",
+   "cues": {
+    "entry": {
+     "handled": true,
+     "event": "neutral_entry",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "finish": {
+     "handled": true,
+     "event": "neutral_end",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "revspan",
+   "game": "revspan",
+   "frame": "inner",
+   "cues": {
+    "entry": {
+     "handled": true,
+     "event": "neutral_entry",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "finish": {
+     "handled": true,
+     "event": "neutral_end",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "mmap",
+   "game": "mmap",
+   "frame": "inner",
+   "cues": {
+    "entry": {
+     "handled": true,
+     "event": "neutral_entry",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "finish": {
+     "handled": true,
+     "event": "neutral_end",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "compass",
+   "game": "compass",
+   "frame": "inner",
+   "cues": {
+    "entry": {
+     "handled": true,
+     "event": "neutral_entry",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "finish": {
+     "handled": true,
+     "event": "neutral_end",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "nav",
+   "game": "nav",
+   "frame": "inner",
+   "cues": {
+    "entry": {
+     "handled": true,
+     "event": "neutral_entry",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "finish": {
+     "handled": true,
+     "event": "neutral_end",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "fold",
+   "game": "fold",
+   "frame": "inner",
+   "cues": {
+    "entry": {
+     "handled": true,
+     "event": "neutral_entry",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "finish": {
+     "handled": true,
+     "event": "neutral_end",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "matrix",
+   "game": "matrix",
+   "frame": "inner",
+   "cues": {
+    "entry": {
+     "handled": true,
+     "event": "neutral_entry",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "finish": {
+     "handled": true,
+     "event": "neutral_end",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "series",
+   "game": "series",
+   "frame": "inner",
+   "cues": {
+    "entry": {
+     "handled": true,
+     "event": "neutral_entry",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "finish": {
+     "handled": true,
+     "event": "neutral_end",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "xw",
+   "game": "xw",
+   "frame": "inner",
+   "cues": {
+    "entry": {
+     "handled": true,
+     "event": "neutral_entry",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "finish": {
+     "handled": true,
+     "event": "neutral_end",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "deduce",
+   "game": "deduce",
+   "frame": "inner",
+   "cues": {
+    "entry": {
+     "handled": true,
+     "event": "neutral_entry",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "finish": {
+     "handled": true,
+     "event": "neutral_end",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "hawk",
+   "game": "hawk",
+   "frame": "inner",
+   "cues": {
+    "entry": {
+     "handled": true,
+     "event": "neutral_entry",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "finish": {
+     "handled": true,
+     "event": "neutral_end",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "glance",
+   "game": "glance",
+   "frame": "inner",
+   "cues": {
+    "entry": {
+     "handled": true,
+     "event": "neutral_entry",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "finish": {
+     "handled": true,
+     "event": "neutral_end",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "dd",
+   "game": "dd",
+   "frame": "inner",
+   "cues": {
+    "entry": {
+     "handled": true,
+     "event": "neutral_entry",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "finish": {
+     "handled": true,
+     "event": "neutral_end",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "steps",
+   "game": "steps",
+   "frame": "inner",
+   "cues": {
+    "entry": {
+     "handled": true,
+     "event": "neutral_entry",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "finish": {
+     "handled": true,
+     "event": "neutral_end",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "radar",
+   "game": "radar",
+   "frame": "inner",
+   "cues": {
+    "entry": {
+     "handled": true,
+     "event": "neutral_entry",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "finish": {
+     "handled": true,
+     "event": "neutral_end",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "mot",
+   "game": "mot",
+   "frame": "inner",
+   "cues": {
+    "entry": {
+     "handled": true,
+     "event": "neutral_entry",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "finish": {
+     "handled": true,
+     "event": "neutral_end",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "conf",
+   "game": "conf",
+   "frame": "inner",
+   "cues": {
+    "entry": {
+     "handled": true,
+     "event": "neutral_entry",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "finish": {
+     "handled": true,
+     "event": "neutral_end",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "sw",
+   "game": "sw",
+   "frame": "inner",
+   "cues": {
+    "entry": {
+     "handled": true,
+     "event": "neutral_entry",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "finish": {
+     "handled": true,
+     "event": "neutral_end",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "dx_cargo",
+   "game": "dx_cargo",
+   "frame": "inner",
+   "cues": {
+    "entry": {
+     "handled": true,
+     "event": "neutral_entry",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "finish": {
+     "handled": true,
+     "event": "neutral_end",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "dx_pack",
+   "game": "dx_pack",
+   "frame": "inner",
+   "cues": {
+    "entry": {
+     "handled": true,
+     "event": "neutral_entry",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "finish": {
+     "handled": true,
+     "event": "neutral_end",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "dx_sort",
+   "game": "dx_sort",
+   "frame": "inner",
+   "cues": {
+    "entry": {
+     "handled": true,
+     "event": "neutral_entry",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "finish": {
+     "handled": true,
+     "event": "neutral_end",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "dx_route",
+   "game": "dx_route",
+   "frame": "inner",
+   "cues": {
+    "entry": {
+     "handled": true,
+     "event": "neutral_entry",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "finish": {
+     "handled": true,
+     "event": "neutral_end",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "dx_memory",
+   "game": "dx_memory",
+   "frame": "inner",
+   "cues": {
+    "entry": {
+     "handled": true,
+     "event": "neutral_entry",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "finish": {
+     "handled": true,
+     "event": "neutral_end",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "dx_balance",
+   "game": "dx_balance",
+   "frame": "inner",
+   "cues": {
+    "entry": {
+     "handled": true,
+     "event": "neutral_entry",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "finish": {
+     "handled": true,
+     "event": "neutral_end",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "dx_turn",
+   "game": "dx_turn",
+   "frame": "inner",
+   "cues": {
+    "entry": {
+     "handled": true,
+     "event": "neutral_entry",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "finish": {
+     "handled": true,
+     "event": "neutral_end",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "dx_order",
+   "game": "dx_order",
+   "frame": "inner",
+   "cues": {
+    "entry": {
+     "handled": true,
+     "event": "neutral_entry",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "finish": {
+     "handled": true,
+     "event": "neutral_end",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  },
+  {
+   "id": "dx_search",
+   "game": "dx_search",
+   "frame": "inner",
+   "cues": {
+    "entry": {
+     "handled": true,
+     "event": "neutral_entry",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    },
+    "finish": {
+     "handled": true,
+     "event": "neutral_end",
+     "playing": true,
+     "statuses": [
+      "REQUESTED",
+      "PLAYING"
+     ]
+    }
+   },
+   "all_playing": true
+  }
+ ]
+}
