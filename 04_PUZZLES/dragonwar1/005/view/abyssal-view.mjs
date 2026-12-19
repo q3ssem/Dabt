@@ -269,7 +269,7 @@ export function createAbyssalView({
       }
       if (pr.lastFlowing !== flowing) {
         for(const segment of pr.el.children)
-          segment.src = assetBase+'/../g5/'+(flowing?'pipe_water_fill_segment':'pipe_straight')+'.webp';
+          segment.src = assetBase+'/../w03-copper-pulse/'+(i===0||i===2?'pipe_elbow_':'pipe_straight_')+(flowing?'wet':'dry')+'.webp'; // W03 P58 VERTICAL copper pipes
         pr.el.classList.toggle('is-flowing', flowing);
         pr.lastFlowing = flowing;
       }

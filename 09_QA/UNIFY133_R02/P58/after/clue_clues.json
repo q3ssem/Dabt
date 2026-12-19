@@ -1,0 +1,24 @@
+{
+ "closed": {
+  "pageHidden": true,
+  "clues": 4,
+  "scrollTop": 0,
+  "overflowX": 0,
+  "minTouch": 44
+ },
+ "open": {
+  "pageHidden": false,
+  "clues": 4,
+  "scrollTop": 216,
+  "overflowX": 0,
+  "minTouch": 44
+ },
+ "returned": {
+  "pageHidden": true,
+  "clues": 4,
+  "scrollTop": 0,
+  "overflowX": 0,
+  "minTouch": 44
+ },
+ "save_unchanged_by_clue_page": true
+}

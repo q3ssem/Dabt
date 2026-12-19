@@ -1,0 +1,22 @@
+{
+ "puzzle": "pz_pvalve",
+ "errors": [],
+ "browser": "chromium",
+ "resume_button_seen": true,
+ "mounted": true,
+ "assets_failed": [],
+ "save_after_move": "{\"schemaVersion\":1,\"id\":\"pz_pvalve\",\"version\":\"dragonwar1-v15-calibration-1\",\"state\":{\"schema\":1,\"state\":{\"v\":\"ABYSS_MASTER_R01\",\"active\":\"VALVE-01\",\"legacyCompletion\":false,\"proofs\":{},\"stages\":{\"VALVE-01\":{\"rates\":[1,0,0,0],\"submitted\":false,\"hints\":0},\"VALVE-R02-01\":{\"rates\":[0,0,0,0],\"submitted\":false,\"hints\":0},\"VALVE-R02-03\":{\"rates\":[0,0,0,0],\"submitted\":false,\"hints\":0},\"VALVE-R02-02\":{\"rates\":[0,0,0,0],\"submitted\":false,\"hints\":0},\"VALVE-10\":{\"rates\":[0,0,0,0],\"submitted\":false,\"hints\":0}},\"classicIds\":[]},\"hints\":0},\"pendingCompletion\":false}",
+ "reopen_partial_save_equal": true,
+ "win": true,
+ "save_after_win": "{\"schemaVersion\":1,\"id\":\"pz_pvalve\",\"version\":\"dragonwar1-v15-calibration-1\",\"state\":{\"schema\":1,\"state\":{\"v\":\"ABYSS_MASTER_R01\",\"active\":\"VALVE-01\",\"legacyCompletion\":false,\"proofs\":{\"VALVE-01\":[5,1,4,2]},\"stages\":{\"VALVE-01\":{\"rates\":[5,1,4,2],\"submitted\":true,\"hints\":0},\"VALVE-R02-01\":{\"rates\":[0,0,0,0],\"submitted\":false,\"hints\":0},\"VALVE-R02-03\":{\"rates\":[0,0,0,0],\"submitted\":false,\"hints\":0},",
+ "reopen_win_save_equal": true,
+ "reopen_win_phase_success": false,
+ "offline_library": [
+  2622,
+  2622,
+  true
+ ],
+ "reopen_offline_save_equal": true,
+ "reopen_offline_mounted": true,
+ "offline_assets_failed": []
+}

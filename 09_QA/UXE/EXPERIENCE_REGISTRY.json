@@ -13149,6 +13149,26 @@
       "path": "04_PUZZLES/dragonwar1/005/assets/w03-copper-pulse/water_texture.webp",
       "sha256": "863de4991389f0f02be779384d778cc9234aae0e827e5361fa9b7e479003c728",
       "bytes": 3954
+     },
+     {
+      "path": "04_PUZZLES/dragonwar1/005/assets/w03-copper-pulse/pipe_elbow_dry.webp",
+      "sha256": "0aaee7d95046d6896e262d8fb07de45db8284f2640733c46c0ef2768a9d4c087",
+      "bytes": 28882
+     },
+     {
+      "path": "04_PUZZLES/dragonwar1/005/assets/w03-copper-pulse/pipe_elbow_wet.webp",
+      "sha256": "c59dcd569db7fc670ed6f9192e702909e43e699285961642d2884c4146e9b712",
+      "bytes": 29640
+     },
+     {
+      "path": "04_PUZZLES/dragonwar1/005/assets/w03-copper-pulse/pipe_straight_dry.webp",
+      "sha256": "3fb6e07392787d6db8421a092f6ebeb175aa0fa541209ed841d4c4f04f00ec4f",
+      "bytes": 8704
+     },
+     {
+      "path": "04_PUZZLES/dragonwar1/005/assets/w03-copper-pulse/pipe_straight_wet.webp",
+      "sha256": "52486a78f7b93f76bcfab9b8ece3607ebcd94bf36c4f04c0062650d60f406188",
+      "bytes": 9034
      }
     ],
     "audio": [
