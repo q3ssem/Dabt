@@ -65,7 +65,9 @@ const coreReached=new Set(),queue=runtimeRoots.flatMap(importsOf).filter(p=>p.st
 while(queue.length){const c=queue.pop();if(coreReached.has(c)||!shippedSet.has(c))continue;coreReached.add(c);for(const n of importsOf(c))if(n.startsWith('02_CORE/'))queue.push(n)}
 const precache=[...new Set([
  'index.html','manifest.webmanifest','04_PUZZLES/PUZZLE_REGISTRY.json','04_PUZZLES/dragonwar1/register.mjs',
- ...shipped.filter(p=>/^03_APPLICATION\//.test(p)&&p!==WORLD),
+ // R04: the 1254² logo master stays shipped (served on demand, verified via `files`) but is no longer
+ // precached: the app shows its 696² display derivative, so boot installs download one logo only.
+ ...shipped.filter(p=>/^03_APPLICATION\//.test(p)&&p!==WORLD&&p!=='03_APPLICATION/ui/art/omega/A_ROYAL.webp'),
  ...coreReached,
  // R13: the entry HTML and lightweight entry controllers are local from the first boot.
  ...world.worlds.map(w=>w.entry),
