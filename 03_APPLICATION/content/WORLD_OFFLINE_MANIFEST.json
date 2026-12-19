@@ -8554,76 +8554,6 @@
           "sha256": "b311d23de6f868e4814d4e9d5c74daa843dc8444648cb5067277c3e1fedd16db"
         },
         {
-          "path": "NEUROGENESIS/experience/NG03/audio/entry.wav",
-          "bytes": 33644,
-          "sha256": "278814a504eb0d420069efd1d7887796c02d199a9f50b8fe307d3bc054d17a31"
-        },
-        {
-          "path": "NEUROGENESIS/experience/NG03/audio/finish.wav",
-          "bytes": 84524,
-          "sha256": "e9ed82a016818c9d165824440528cc0c712deccc54e010ecc3b1bb0aad0ac9fa"
-        },
-        {
-          "path": "NEUROGENESIS/experience/NG04/audio/entry.wav",
-          "bytes": 33644,
-          "sha256": "59964d26f0c58f3d55bf5f95ee9594fda1897e0b47315e28064bb98b64d01942"
-        },
-        {
-          "path": "NEUROGENESIS/experience/NG04/audio/finish.wav",
-          "bytes": 84524,
-          "sha256": "17996376b60c9d671501734420fa73c846996f96a33344087a6ec65490c967d1"
-        },
-        {
-          "path": "NEUROGENESIS/experience/NG06/audio/entry.wav",
-          "bytes": 33644,
-          "sha256": "c2ac54554a4450b17b07da4a3c22c18cd89535a9b7cc8136d0f22f9b8fc27394"
-        },
-        {
-          "path": "NEUROGENESIS/experience/NG06/audio/finish.wav",
-          "bytes": 84524,
-          "sha256": "6a23c3cc1d1335be449f49a9284bcdfe28f1b421bd0fda0a340d78646b1f40e1"
-        },
-        {
-          "path": "NEUROGENESIS/experience/NG07/audio/entry.wav",
-          "bytes": 33644,
-          "sha256": "a1a8b825ce8c02f7ce01907dd3aaebff3bc2f40549cebac1a86ef061ff756f01"
-        },
-        {
-          "path": "NEUROGENESIS/experience/NG07/audio/finish.wav",
-          "bytes": 84524,
-          "sha256": "bdcac91799ebd7ebb210a2f967bd83f5bc6063e61d1b9fd3eba9f1f22d964f93"
-        },
-        {
-          "path": "NEUROGENESIS/experience/NG08/audio/entry.wav",
-          "bytes": 33644,
-          "sha256": "5422cb215385d3d0b4c276e9b7081dd9705f6211d0b29b4d0cbdb10113f04d01"
-        },
-        {
-          "path": "NEUROGENESIS/experience/NG08/audio/finish.wav",
-          "bytes": 84524,
-          "sha256": "7692e664b9ae1ad48c3e306fbb5ce6b0aaf46d4cf1d0d1f3a53688f7ea549dbc"
-        },
-        {
-          "path": "NEUROGENESIS/experience/NG09/audio/entry.wav",
-          "bytes": 33644,
-          "sha256": "59e0e48559aab6ba6898f617b6102bffe91cb5cb8b945e1a76d2332c79677271"
-        },
-        {
-          "path": "NEUROGENESIS/experience/NG09/audio/finish.wav",
-          "bytes": 84524,
-          "sha256": "baf58a090bb1f31915dd36221568551f126191bebf35387ba834fbca519d2dfa"
-        },
-        {
-          "path": "NEUROGENESIS/experience/NG10/audio/entry.wav",
-          "bytes": 33644,
-          "sha256": "b55c2760bc34001b1e940fbb82ec18412982318e270bd221bfdb34b6cc162315"
-        },
-        {
-          "path": "NEUROGENESIS/experience/NG10/audio/finish.wav",
-          "bytes": 84524,
-          "sha256": "fd8e0e4151253c5c499deb4bcb5ec47cd110f028e7dcee159a03b2b133fd6426"
-        },
-        {
           "path": "NEUROGENESIS/experience/NG13/audio/entry.opus",
           "bytes": 3612,
           "sha256": "fe11b833150cb18753ed54f02f47a1bb3a374c13c27b1dba63ba902fdf682a33"
@@ -8664,26 +8594,6 @@
           "sha256": "376447bc91f6752976bc320998abd023a7246b9b0db66f70c7035fbdb5ebd8f1"
         },
         {
-          "path": "NEUROGENESIS/experience/NG16/audio/entry.wav",
-          "bytes": 33644,
-          "sha256": "b6e50397019e140d57cd6c12f3898187cda69d90aed34e8a694c5cf2194f7bb1"
-        },
-        {
-          "path": "NEUROGENESIS/experience/NG16/audio/finish.wav",
-          "bytes": 84524,
-          "sha256": "f2957776604d26790949624b87cd37fb79e4367ad68280eb8eaeab3688dd6a88"
-        },
-        {
-          "path": "NEUROGENESIS/experience/NG17/audio/entry.wav",
-          "bytes": 33644,
-          "sha256": "85a117df93d81d0486c8ed0f9f8b5b87195335db7e4aff510f24a4dc7f98b1c7"
-        },
-        {
-          "path": "NEUROGENESIS/experience/NG17/audio/finish.wav",
-          "bytes": 84524,
-          "sha256": "d7f296b23e5ea0be4a1524b6f0e9697339614f16ee4f12b8606e1ae3480644f3"
-        },
-        {
           "path": "NEUROGENESIS/experience/NG21/audio/entry.opus",
           "bytes": 3717,
           "sha256": "cb47855d6bdca8f6b9c8b415a7efa5be67bac3456746b81789f3ff27f15719a8"
@@ -8702,16 +8612,6 @@
           "path": "NEUROGENESIS/experience/NG21/audio/finish.wav",
           "bytes": 84524,
           "sha256": "2b0e189dda1bed5f1c14a2fcc2f35d1b9c116b7a7c81967ede2f12c65728338a"
-        },
-        {
-          "path": "NEUROGENESIS/experience/NG22/audio/entry.wav",
-          "bytes": 33644,
-          "sha256": "24499e7b3f2e7a0b3441e391b955bdfd1e747c0366b748c7bba9375acc963657"
-        },
-        {
-          "path": "NEUROGENESIS/experience/NG22/audio/finish.wav",
-          "bytes": 84524,
-          "sha256": "34ab2c9b426939fb4de038d0e5a040a062f8a1c19260e1886f7b386a3d121e29"
         },
         {
           "path": "NEUROGENESIS/experience/NG23/audio/entry.opus",
@@ -8734,26 +8634,6 @@
           "sha256": "0903f46490fbd32af5f46889d5c1dfe5fd8881b73716fb630c7d70357146fb10"
         },
         {
-          "path": "NEUROGENESIS/experience/NG24/audio/entry.wav",
-          "bytes": 33644,
-          "sha256": "d40da796d83cadf4ca1d941be94a5f2279b45508fa4a1bf76579c7f8ec5c9d8d"
-        },
-        {
-          "path": "NEUROGENESIS/experience/NG24/audio/finish.wav",
-          "bytes": 84524,
-          "sha256": "ee60dc346e23a8e5aabffa3d56da7511bf5682af1e2396fd6628ab5735ce381f"
-        },
-        {
-          "path": "NEUROGENESIS/experience/NG25/audio/entry.wav",
-          "bytes": 33644,
-          "sha256": "06831cc71eb586f7890188278571e0ab16eedb34f1ad595962b61a16e3d29943"
-        },
-        {
-          "path": "NEUROGENESIS/experience/NG25/audio/finish.wav",
-          "bytes": 84524,
-          "sha256": "e7a99b6d012af3a9a17044992142a20cdd1301a6708b6776ff1eadc51b27056a"
-        },
-        {
           "path": "NEUROGENESIS/experience/brake/audio/entry.opus",
           "bytes": 3801,
           "sha256": "306f74b0ce0246669175f0c86b563326c6c77264cf8973ae6bd7b3c04593965a"
@@ -8772,66 +8652,6 @@
           "path": "NEUROGENESIS/experience/brake/audio/finish.wav",
           "bytes": 84524,
           "sha256": "e5c5ed8d736272facfd42882b0e90dbf62e4f62bca61aad953bfd3b9e751f857"
-        },
-        {
-          "path": "NEUROGENESIS/experience/cards/audio/entry.wav",
-          "bytes": 33644,
-          "sha256": "bb5c7008519cb464a1e37cf9ed2750632720fbde76c3c651247c406d537f8a55"
-        },
-        {
-          "path": "NEUROGENESIS/experience/cards/audio/finish.wav",
-          "bytes": 84524,
-          "sha256": "c87f02ce30a02f51067816b5b3eb0f05bc38d7680344d3162b724fdf982c70de"
-        },
-        {
-          "path": "NEUROGENESIS/experience/compass/audio/entry.wav",
-          "bytes": 33644,
-          "sha256": "1a23b061886fce0868b87a61993c3c9cd250617e045ba2269afef43af31976be"
-        },
-        {
-          "path": "NEUROGENESIS/experience/compass/audio/finish.wav",
-          "bytes": 84524,
-          "sha256": "1ac3533d0eb1ebec579963af548f3907ce4a2d7b50306f180f991cb807344430"
-        },
-        {
-          "path": "NEUROGENESIS/experience/conf/audio/entry.wav",
-          "bytes": 33644,
-          "sha256": "c94fe58b9717773839b73fa73ee403703b8723fab598a7f1d336c50154248351"
-        },
-        {
-          "path": "NEUROGENESIS/experience/conf/audio/finish.wav",
-          "bytes": 84524,
-          "sha256": "c45f93bc2f0d31f9a1bb34520ce82567bbfd81dddfb0b1b4df3c2a0fa210caf4"
-        },
-        {
-          "path": "NEUROGENESIS/experience/crash/audio/entry.wav",
-          "bytes": 33644,
-          "sha256": "82c83cda0d337bc38b77e4defbb195ccd37e37fe210dbb2c21cba1314e356c69"
-        },
-        {
-          "path": "NEUROGENESIS/experience/crash/audio/finish.wav",
-          "bytes": 84524,
-          "sha256": "b7e9ba9c750940fc7e37a7307d63a1ffd821414060d4a3e36eb37d62f5eaf88b"
-        },
-        {
-          "path": "NEUROGENESIS/experience/dd/audio/entry.wav",
-          "bytes": 33644,
-          "sha256": "cec1303cfa279131c21e29dd19da7e04b8ed198ad78a8ecfc17e8ac524d2abfb"
-        },
-        {
-          "path": "NEUROGENESIS/experience/dd/audio/finish.wav",
-          "bytes": 84524,
-          "sha256": "846197236905257c083f29a887bce18caa45b12b0d56976646c67dcfb4777805"
-        },
-        {
-          "path": "NEUROGENESIS/experience/deduce/audio/entry.wav",
-          "bytes": 33644,
-          "sha256": "7fac24ae8eb02e85f1e5db8b472a7e6f65ddd6263644fc79309f80156883d330"
-        },
-        {
-          "path": "NEUROGENESIS/experience/deduce/audio/finish.wav",
-          "bytes": 84524,
-          "sha256": "0668be3be962347dcb59d1eaa981221d6f7a0346f23c430e4bd6df15424787ab"
         },
         {
           "path": "NEUROGENESIS/experience/dual/audio/entry.opus",
@@ -8854,76 +8674,6 @@
           "sha256": "831e5595930aed9c0413f744b9b317ab4b23ccee655b61b877b2425f14767317"
         },
         {
-          "path": "NEUROGENESIS/experience/dx_balance/audio/entry.wav",
-          "bytes": 33644,
-          "sha256": "977f9d6cce3c89c726400b8ea43216b4660adf8bbf5188d376ff82e5b3141941"
-        },
-        {
-          "path": "NEUROGENESIS/experience/dx_balance/audio/finish.wav",
-          "bytes": 84524,
-          "sha256": "2f9f06c8d84d0988ef2ed9d6dba1dee92b5b2a4a07e96a4da8543e3b7c4f55d1"
-        },
-        {
-          "path": "NEUROGENESIS/experience/dx_cargo/audio/entry.wav",
-          "bytes": 33644,
-          "sha256": "da93c6c13586d6d8845a6512c9968544ea5086bf543dd8c5d0ea3b31b31effab"
-        },
-        {
-          "path": "NEUROGENESIS/experience/dx_cargo/audio/finish.wav",
-          "bytes": 84524,
-          "sha256": "ddff1297ba543186cd7a81bf684e479d9514e6dd71370dab6abe92ac37bbbe1e"
-        },
-        {
-          "path": "NEUROGENESIS/experience/dx_memory/audio/entry.wav",
-          "bytes": 33644,
-          "sha256": "7304c8e88862417e341aa5b01366aea050a1927af6d92c4a800ac3ce0a9012e4"
-        },
-        {
-          "path": "NEUROGENESIS/experience/dx_memory/audio/finish.wav",
-          "bytes": 84524,
-          "sha256": "12a3e7668bfd8ac08a40274a94e2b415bc839420fc9371e6af520d34c93fc823"
-        },
-        {
-          "path": "NEUROGENESIS/experience/dx_order/audio/entry.wav",
-          "bytes": 33644,
-          "sha256": "5e27652b2cdcf468fabd98b944228bf87987e329bba6d56602099730b981d2da"
-        },
-        {
-          "path": "NEUROGENESIS/experience/dx_order/audio/finish.wav",
-          "bytes": 84524,
-          "sha256": "0c6daa7258acb1c4386132bea9f6237f1d7cd0edc25159b71c4284272fc57743"
-        },
-        {
-          "path": "NEUROGENESIS/experience/dx_pack/audio/entry.wav",
-          "bytes": 33644,
-          "sha256": "db874f7f05450990df29b69012ca1d15afde58c9c3e665a85e416a041694bf53"
-        },
-        {
-          "path": "NEUROGENESIS/experience/dx_pack/audio/finish.wav",
-          "bytes": 84524,
-          "sha256": "fa98b0f014d118b9f4dced8169884b4b9abb187f9cd1fed03100a2f3d9e4db1c"
-        },
-        {
-          "path": "NEUROGENESIS/experience/dx_route/audio/entry.wav",
-          "bytes": 33644,
-          "sha256": "0664e9ae0737d7c72b3d2de99fc5da6e4a41403a00b77792363b82676ac309cb"
-        },
-        {
-          "path": "NEUROGENESIS/experience/dx_route/audio/finish.wav",
-          "bytes": 84524,
-          "sha256": "38a37ea52a46d47b341c74057d068097f28a321c61b3f8023400d7aee3f500b6"
-        },
-        {
-          "path": "NEUROGENESIS/experience/dx_search/audio/entry.wav",
-          "bytes": 33644,
-          "sha256": "7d3520b336978e3ec7ea6e11cbd64231b96f6784393f3400b1e5b0013030f45b"
-        },
-        {
-          "path": "NEUROGENESIS/experience/dx_search/audio/finish.wav",
-          "bytes": 84524,
-          "sha256": "518d8b982e638349798f52b42e102b38bbe155f5c82c5c17fed3a41830d04b96"
-        },
-        {
           "path": "NEUROGENESIS/experience/dx_signal/audio/entry.opus",
           "bytes": 4127,
           "sha256": "f4260899904c690725a5fa8cb710628f0eacd0facda222c490aea64e94339127"
@@ -8942,136 +8692,6 @@
           "path": "NEUROGENESIS/experience/dx_signal/audio/finish.wav",
           "bytes": 84524,
           "sha256": "e354c0df780a8c62b70704a21122ccd06633f13276125289a61f76b26daa6507"
-        },
-        {
-          "path": "NEUROGENESIS/experience/dx_sort/audio/entry.wav",
-          "bytes": 33644,
-          "sha256": "b793ae80a0956c5c1420ea808d1959c9915aaaf87eb5acef36f24fce611bd0a9"
-        },
-        {
-          "path": "NEUROGENESIS/experience/dx_sort/audio/finish.wav",
-          "bytes": 84524,
-          "sha256": "66874c5537e161d68f0b3f3dbe4dae5924b85cd8b11a57aacba50d5ccfc12796"
-        },
-        {
-          "path": "NEUROGENESIS/experience/dx_turn/audio/entry.wav",
-          "bytes": 33644,
-          "sha256": "02573821e0cb41653cddf05ca3ce504b5f24c54e760d25605c47ea7d8894661c"
-        },
-        {
-          "path": "NEUROGENESIS/experience/dx_turn/audio/finish.wav",
-          "bytes": 84524,
-          "sha256": "d548bbf2f1b8f1198e3e4873a15e00ee065077a74b28a6b4242d8cb9ff2edd32"
-        },
-        {
-          "path": "NEUROGENESIS/experience/faces/audio/entry.wav",
-          "bytes": 33644,
-          "sha256": "026c71dd64a89a0bf201656f2614f93f84e29404b92a768c472e59f848c59fae"
-        },
-        {
-          "path": "NEUROGENESIS/experience/faces/audio/finish.wav",
-          "bytes": 84524,
-          "sha256": "bc6f8a4c77be9ed90fac4a564c7c4aa44edc8ec366b876c48c5088804e944d60"
-        },
-        {
-          "path": "NEUROGENESIS/experience/fold/audio/entry.wav",
-          "bytes": 33644,
-          "sha256": "696a8d455f09c4897da26901c1333659ed43a83f4e35e8d2aee7e594093f6987"
-        },
-        {
-          "path": "NEUROGENESIS/experience/fold/audio/finish.wav",
-          "bytes": 84524,
-          "sha256": "98e932408ef5aa2b0176946ff6abe0182cdd93f653e57b067f535bda995fd524"
-        },
-        {
-          "path": "NEUROGENESIS/experience/glance/audio/entry.wav",
-          "bytes": 33644,
-          "sha256": "4f509959ade713367b61d96ec5bf13c2a9301e7ffa1535bae459ecb37c616088"
-        },
-        {
-          "path": "NEUROGENESIS/experience/glance/audio/finish.wav",
-          "bytes": 84524,
-          "sha256": "076a24ad722a8b9bb4e90ccf8433b3a119ac5ae69d41bc1db06acb354fc933cd"
-        },
-        {
-          "path": "NEUROGENESIS/experience/hawk/audio/entry.wav",
-          "bytes": 33644,
-          "sha256": "f5267ab1748f9c05b5d77357fff89e88744608f327b491ef01570908fcc27b92"
-        },
-        {
-          "path": "NEUROGENESIS/experience/hawk/audio/finish.wav",
-          "bytes": 84524,
-          "sha256": "ab9a32fb161a4b654f87e0ae63dafddf865a9c87efcd138747ca3faec218c105"
-        },
-        {
-          "path": "NEUROGENESIS/experience/juggle/audio/entry.wav",
-          "bytes": 33644,
-          "sha256": "b913610e636cc14bd55be97efec4239cf0ecd38e0daf04661add88bf091c528a"
-        },
-        {
-          "path": "NEUROGENESIS/experience/juggle/audio/finish.wav",
-          "bytes": 84524,
-          "sha256": "8499247e768c126e46aff34625a343680e6841286560d01bb6f8f955b1d20b31"
-        },
-        {
-          "path": "NEUROGENESIS/experience/loci/audio/entry.wav",
-          "bytes": 33644,
-          "sha256": "68f7d047cabf9cd4e54ae98e89650eafdfeaee6b885320870bea84979f9f9c0f"
-        },
-        {
-          "path": "NEUROGENESIS/experience/loci/audio/finish.wav",
-          "bytes": 84524,
-          "sha256": "3d32fea8a415218c7aee0bbc44526ae4558ec64a7016234d1d11dbed39f5c18b"
-        },
-        {
-          "path": "NEUROGENESIS/experience/matrix/audio/entry.wav",
-          "bytes": 33644,
-          "sha256": "138ed4dcc924f49465f0e8080d8926b4b35f3aa0a9cf26ccf1c2939aa711d4c4"
-        },
-        {
-          "path": "NEUROGENESIS/experience/matrix/audio/finish.wav",
-          "bytes": 84524,
-          "sha256": "cb88411ff80eff3e40dcabce485608f0d218f39d78271d359936f7767171ddc0"
-        },
-        {
-          "path": "NEUROGENESIS/experience/mmap/audio/entry.wav",
-          "bytes": 33644,
-          "sha256": "7b2359707663988afae20d8e53bc61fb99c0d89b1796c2607e261c470b142501"
-        },
-        {
-          "path": "NEUROGENESIS/experience/mmap/audio/finish.wav",
-          "bytes": 84524,
-          "sha256": "474c13f70e409c0da490c478ffb55037479d7f0303e8769212ae3835eab4ac62"
-        },
-        {
-          "path": "NEUROGENESIS/experience/mot/audio/entry.wav",
-          "bytes": 33644,
-          "sha256": "85a2e4b954a623f6ef2f7442187c7796654d0637af361e91093c00f348aae725"
-        },
-        {
-          "path": "NEUROGENESIS/experience/mot/audio/finish.wav",
-          "bytes": 84524,
-          "sha256": "43699b8e5a54beaa6f6b7c07b05b00c91e2f2f5efa433bfeaa0019f38dac873c"
-        },
-        {
-          "path": "NEUROGENESIS/experience/mylist/audio/entry.wav",
-          "bytes": 33644,
-          "sha256": "09f8cd81b131eed3ef04afd36cb2e44a9ad173867850c7bcdeaba6e5bb58a152"
-        },
-        {
-          "path": "NEUROGENESIS/experience/mylist/audio/finish.wav",
-          "bytes": 84524,
-          "sha256": "e3d624a973dc95b0d96966c8d0618844d9673a20fc3af80d011b73db291bb506"
-        },
-        {
-          "path": "NEUROGENESIS/experience/nav/audio/entry.wav",
-          "bytes": 33644,
-          "sha256": "e542e07a106a119a05859e340ca8e5473dabd8fec16b1dc72291a182326ec2ef"
-        },
-        {
-          "path": "NEUROGENESIS/experience/nav/audio/finish.wav",
-          "bytes": 84524,
-          "sha256": "790ab477844d5d681610062197c1938bce3264bd31fb878fdc4e756f49d10c5d"
         },
         {
           "path": "NEUROGENESIS/experience/piano/audio/entry.opus",
@@ -9094,16 +8714,6 @@
           "sha256": "74f5dcd35a6dbeaca1765cfbebb1306beb34335d45dc237dc1015032b0d3cfe1"
         },
         {
-          "path": "NEUROGENESIS/experience/pm/audio/entry.wav",
-          "bytes": 33644,
-          "sha256": "9c050ac8558d6351992da5594e8e820a2d7bdc06c6cffb227049a5057400d121"
-        },
-        {
-          "path": "NEUROGENESIS/experience/pm/audio/finish.wav",
-          "bytes": 84524,
-          "sha256": "09ca0d35f2c2d1bb2cd1666072020d4f24d668560ab2006f0aae3960f28f0253"
-        },
-        {
           "path": "NEUROGENESIS/experience/racer/audio/entry.opus",
           "bytes": 3473,
           "sha256": "a3fc21daccedf325cdba6486d722cbab873cf70f872a7829734e59a6250c92eb"
@@ -9122,86 +8732,6 @@
           "path": "NEUROGENESIS/experience/racer/audio/finish.wav",
           "bytes": 84524,
           "sha256": "3710ebf5cda94c14502d6a39d8440dc2155fdd2fb7efce8c2637cdfee69fc2f1"
-        },
-        {
-          "path": "NEUROGENESIS/experience/radar/audio/entry.wav",
-          "bytes": 33644,
-          "sha256": "eb148827b88886e960815eb55b9eb726bb7dea9e9d7b04cadb7777b63069926d"
-        },
-        {
-          "path": "NEUROGENESIS/experience/radar/audio/finish.wav",
-          "bytes": 84524,
-          "sha256": "42123e679670292633dbd821ec112f58472b812f10936ec1bb77abd2ccd99893"
-        },
-        {
-          "path": "NEUROGENESIS/experience/revspan/audio/entry.wav",
-          "bytes": 33644,
-          "sha256": "caa9ca36272c58315e5254133645ec7c04140466f2172a65ed86abcf9d444750"
-        },
-        {
-          "path": "NEUROGENESIS/experience/revspan/audio/finish.wav",
-          "bytes": 84524,
-          "sha256": "56673136ab843815e6eddebf1202932f6ae26c49510e2223d6bd35dda148fa82"
-        },
-        {
-          "path": "NEUROGENESIS/experience/scene/audio/entry.wav",
-          "bytes": 33644,
-          "sha256": "74eb61f965c892592ebbe0b58fbb5aedf1e6bc6aab57180a934c03398d3e9c28"
-        },
-        {
-          "path": "NEUROGENESIS/experience/scene/audio/finish.wav",
-          "bytes": 84524,
-          "sha256": "9ab01768708215144429faf123be30391d1fd3cb6b82b846efa8f2e15eb25257"
-        },
-        {
-          "path": "NEUROGENESIS/experience/series/audio/entry.wav",
-          "bytes": 33644,
-          "sha256": "a03d1248600c78a2c1bf53edb076922f83e6187e5c4ade05a58a5e41fc0b9f52"
-        },
-        {
-          "path": "NEUROGENESIS/experience/series/audio/finish.wav",
-          "bytes": 84524,
-          "sha256": "2feda7a989c73ce6e4fb572fdf43efbb593f6d143f7ad849f9f089d7187f66ed"
-        },
-        {
-          "path": "NEUROGENESIS/experience/steps/audio/entry.wav",
-          "bytes": 33644,
-          "sha256": "59d43fbe534ddd656e7c016dbe7b274c19fff337b270e95d9ff93475bc2262e4"
-        },
-        {
-          "path": "NEUROGENESIS/experience/steps/audio/finish.wav",
-          "bytes": 84524,
-          "sha256": "7ff98f0f07f594934508a5949b936c142e21d8c2c754add72f1dd1fc803adcd7"
-        },
-        {
-          "path": "NEUROGENESIS/experience/sw/audio/entry.wav",
-          "bytes": 33644,
-          "sha256": "66964059469a3a35465ad7dea4275e6a9bfd6e2e1ff6baa9ecb5c334c8ee2d7f"
-        },
-        {
-          "path": "NEUROGENESIS/experience/sw/audio/finish.wav",
-          "bytes": 84524,
-          "sha256": "e341e3ec3a0bbe6a0d154352759bfe15bb3e56c6522a84d22614b04b9288ef38"
-        },
-        {
-          "path": "NEUROGENESIS/experience/symspan/audio/entry.wav",
-          "bytes": 33644,
-          "sha256": "98fcfa9b6cf255fd65eb2cd18180c2b51f63196579b4d51056f23e629910274c"
-        },
-        {
-          "path": "NEUROGENESIS/experience/symspan/audio/finish.wav",
-          "bytes": 84524,
-          "sha256": "f706e558245890cd98bb966b5e2d93548f0b7ab80762e7e94362f015b0550438"
-        },
-        {
-          "path": "NEUROGENESIS/experience/xw/audio/entry.wav",
-          "bytes": 33644,
-          "sha256": "41a45f71f68d890d2282f1c55cc808638cba27cb4c13ef3f03fdef71dda57c9b"
-        },
-        {
-          "path": "NEUROGENESIS/experience/xw/audio/finish.wav",
-          "bytes": 84524,
-          "sha256": "559a4be15b0180b5ed142adde104c31f8ae990d903e39b979575985fdb2b5e06"
         },
         {
           "path": "NEUROGENESIS/fair-resume.mjs",
@@ -9229,7 +8759,7 @@
           "sha256": "b01995cd0550266c323f39733730df55afe1c1eece81d524f8218d66cf02c855"
         }
       ],
-      "totalBytes": 67543975
+      "totalBytes": 61990079
     },
     {
       "id": "athran",
