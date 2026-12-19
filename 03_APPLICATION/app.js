@@ -320,12 +320,16 @@ if(uxe)bindExperience(uxe,false);else experienceReady.then(service=>bindExperien
    if(multi){const x=stageOf(item.id),n=STAGE_CONFIG[item.id].order.length;face.setAttribute('aria-label',item.title+'، اختيار المرحلة');face.append(el('small','',x?'أتممت '+ar(x.completed)+' من '+ar(n):ar(n)+(n<11?' مراحل':' مرحلة')));const bar=document.createElement('progress');bar.max=n;bar.value=x?x.completed:0;bar.setAttribute('aria-label','التقدم');face.append(bar);
     const go_=button(x&&x.index>=0?'تابع · '+ar(x.index+1):'ابدأ','ml-lib-launch',event=>{if(x&&x.index>=0)resumeIntent=item.id;openCard(event,item.id)});if(x&&x.index>=0)go_.dataset.continue=item.id;go_.setAttribute('aria-label',go_.textContent+' '+item.title);c.append(go_)}
    return c};
+  // Search stays in its tab (no duplicated cards); when other sections also match, offer a link that opens that tab
+  // with the same search text. Presentation only: no catalog, board, stage or save change.
+  const matchCount=(g,q)=>g==='brain'?(brain?brain.filter(b=>b.title.includes(q)||b.id.toLowerCase().includes(q.toLowerCase())).length:0):inGroup(g).filter(p=>p.title.includes(q)||p.id.includes(q)).length;
+  const otherSections=(g,q)=>{if(!q)return;for(const [og,label] of groups){if(og===g)continue;const n=matchCount(og,q);if(!n)continue;const link=button('','ml-lib-elsewhere',()=>{libraryGroup=og;draw();search.focus({preventScroll:true})});link.textContent=(n===1?'نتيجة واحدة':ar(n)+' نتائج')+' في «'+label+'» — اعرضها';link.dataset.group=og;list.append(link)}};
   const draw=()=>{const g=libraryGroup,q=search.value.trim();for(const b of tabs.children)b.setAttribute('aria-selected',String(b.dataset.group===g));
    list.className='ml-lib-list '+g;list.replaceChildren();
    if(g==='brain'){note.textContent='ألعاب العقل تفتح في مختبرها وتحفظ نتائجها هناك.';if(!brain){list.append(el('p','muted','جارٍ تحميل ألعاب العقل…'));return}
-    const items=brain.filter(b=>!q||b.title.includes(q)||b.id.toLowerCase().includes(q.toLowerCase()));for(const b of items)list.append(brainCard(b));if(!items.length)list.append(el('p','muted','لا توجد نتائج في هذا القسم.'));return}
+    const items=brain.filter(b=>!q||b.title.includes(q)||b.id.toLowerCase().includes(q.toLowerCase()));for(const b of items)list.append(brainCard(b));if(!items.length)list.append(el('p','muted','لا توجد نتائج في هذا القسم.'));otherSections(g,q);return}
    note.textContent=g==='multi'?'المس البطاقة لاختيار المرحلة، أو تابع من حيث توقفت.':'تحديات مستقلة على لوحة واحدة.';
-   const items=inGroup(g).filter(p=>!q||p.title.includes(q)||p.id.includes(q));for(const p of items)list.append(puzzleCard(p,g==='multi'));if(!items.length)list.append(el('p','muted','لا توجد نتائج في هذا القسم.'))};
+   const items=inGroup(g).filter(p=>!q||p.title.includes(q)||p.id.includes(q));for(const p of items)list.append(puzzleCard(p,g==='multi'));if(!items.length)list.append(el('p','muted','لا توجد نتائج في هذا القسم.'));otherSections(g,q)};
   for(const [g,label] of groups){const b=button('','ml-lib-tab',()=>{libraryGroup=g;search.value='';draw()});b.dataset.group=g;b.setAttribute('role','tab');b.append(el('span','',label),el('b','ml-lib-count',g==='brain'?'…':ar(inGroup(g).length)));tabs.append(b)}
   search.oninput=draw;screen.append(tabs,searchBox,note,list);
   libraryBrain().then(v=>{brain=v||[];const t=tabs.querySelector('[data-group=brain] .ml-lib-count');if(t)t.textContent=ar(brain.length);if(libraryGroup==='brain'&&list.isConnected)draw()});
