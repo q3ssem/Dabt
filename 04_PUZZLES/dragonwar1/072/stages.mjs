@@ -2,7 +2,12 @@
 // save), then the 20 new stages (f100-stages.mjs). RECT = board rect inside the square scene of a new stage.
 import level from './definition.mjs';
 import {F100_STAGES} from './f100-stages.mjs';
-export const REEF_STAGES=Object.freeze([{id:'pz_xreef',titleAr:null,level,art:null},...F100_STAGES]);
+// FINAL100 r02 (owner decision: one new design for every stage): the original level keeps its geometry, id and save,
+// and borrows the art set of the stage in slot 10 (background, surface, goal, gate frame) with its sprites cycled over
+// the original level's own obstacle cells.
+function legacyArt(){const d=F100_STAGES[9].art,sp=[...new Set(Object.values(d.props??{}))];
+ return {dir:d.dir,props:null,sprites:sp.length?sp:null,fit:d.fit,borrowedFrom:F100_STAGES[9].id}}
+export const REEF_STAGES=Object.freeze([{id:'pz_xreef',titleAr:null,level,art:legacyArt()},...F100_STAGES]);
 export const ORDER=Object.freeze(REEF_STAGES.map(s=>s.id));
 const byId=new Map(REEF_STAGES.map(s=>[s.id,s]));
 export const stageOf=id=>byId.get(id);
