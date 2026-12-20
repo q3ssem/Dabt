@@ -1493,8 +1493,8 @@
         },
         {
           "path": "03_APPLICATION/ui/stage-policy.js",
-          "bytes": 7132,
-          "sha256": "165626ba345ec973a4890873062563853dea6b96094819a791e8c62ae7fbda92"
+          "bytes": 9489,
+          "sha256": "7544d1fcb125834806824821c8fe455f253a0e609d87160578b68819687320c9"
         },
         {
           "path": "03_APPLICATION/ui/stage-strip.js",
@@ -3102,7 +3102,7 @@
           "sha256": "5ddd5faeaf663aebc6ea57c4afa27163c9145e4fdd20a580cfd5ed048e15b349"
         }
       ],
-      "totalBytes": 37515655
+      "totalBytes": 37518012
     },
     {
       "id": "brain",
@@ -4595,8 +4595,8 @@
         },
         {
           "path": "03_APPLICATION/ui/stage-policy.js",
-          "bytes": 7132,
-          "sha256": "165626ba345ec973a4890873062563853dea6b96094819a791e8c62ae7fbda92"
+          "bytes": 9489,
+          "sha256": "7544d1fcb125834806824821c8fe455f253a0e609d87160578b68819687320c9"
         },
         {
           "path": "03_APPLICATION/ui/stage-strip.js",
@@ -8819,7 +8819,7 @@
           "sha256": "b01995cd0550266c323f39733730df55afe1c1eece81d524f8218d66cf02c855"
         }
       ],
-      "totalBytes": 62524215
+      "totalBytes": 62526572
     },
     {
       "id": "athran",
@@ -10312,8 +10312,8 @@
         },
         {
           "path": "03_APPLICATION/ui/stage-policy.js",
-          "bytes": 7132,
-          "sha256": "165626ba345ec973a4890873062563853dea6b96094819a791e8c62ae7fbda92"
+          "bytes": 9489,
+          "sha256": "7544d1fcb125834806824821c8fe455f253a0e609d87160578b68819687320c9"
         },
         {
           "path": "03_APPLICATION/ui/stage-strip.js",
@@ -12891,7 +12891,7 @@
           "sha256": "b5cc926c5ac3192aaffe82c33d6cf16faa2f5ae68e2ef3741f3ea41066380a6f"
         }
       ],
-      "totalBytes": 109803866
+      "totalBytes": 109806223
     }
   ]
 }
