@@ -1,0 +1,45 @@
+pz_wind	04_PUZZLES/dragonwar1/087/assets/background.webp
+pz_wind	04_PUZZLES/dragonwar1/087/assets/paper_plane.webp
+pz_wind	04_PUZZLES/dragonwar1/087/assets/wind_base.webp
+pz_wind	04_PUZZLES/dragonwar1/087/assets/wind_rotor.webp
+pz_wind	04_PUZZLES/dragonwar1/087/assets/window_open.webp
+pz_wind	04_PUZZLES/dragonwar1/087/assets/stamp_sun.webp
+pz_wind	04_PUZZLES/dragonwar1/087/assets/stamp_moon.webp
+pz_wind	04_PUZZLES/dragonwar1/087/assets/chimney_teal.webp
+pz_wind	04_PUZZLES/dragonwar1/087/assets/chimney_terracotta.webp
+pz_wind	04_PUZZLES/dragonwar1/087/assets/delivery_envelope.webp
+pz_wind	04_PUZZLES/dragonwar1/087/assets/contact_puff.webp
+pz_ice	04_PUZZLES/dragonwar1/030/assets/omega/key_left.webp
+pz_ice	04_PUZZLES/dragonwar1/030/assets/omega/rock_5.webp
+pz_ice	04_PUZZLES/dragonwar1/030/assets/omega/rock_7.webp
+pz_ice	04_PUZZLES/dragonwar1/030/assets/omega/reward.webp
+pz_ice	04_PUZZLES/dragonwar1/030/assets/omega/rock_8.webp
+pz_ice	04_PUZZLES/dragonwar1/030/assets/omega/ice.webp
+pz_ice	04_PUZZLES/dragonwar1/030/assets/omega/key_up.webp
+pz_ice	04_PUZZLES/dragonwar1/030/assets/omega/rock_4.webp
+pz_ice	04_PUZZLES/dragonwar1/030/assets/omega/spray.webp
+pz_ice	04_PUZZLES/dragonwar1/030/assets/omega/rock_6.webp
+pz_ice	04_PUZZLES/dragonwar1/030/assets/omega/slide.webp
+pz_ice	04_PUZZLES/dragonwar1/030/assets/omega/key_right.webp
+pz_ice	04_PUZZLES/dragonwar1/030/assets/omega/home.webp
+pz_ice	04_PUZZLES/dragonwar1/030/assets/omega/rock_9.webp
+pz_ice	04_PUZZLES/dragonwar1/030/assets/omega/key_down.webp
+pz_ice	04_PUZZLES/dragonwar1/030/assets/rocks/ice_rock_2.png
+pz_ice	04_PUZZLES/dragonwar1/030/assets/rocks/ice_rock_3.png
+pz_ice	04_PUZZLES/dragonwar1/030/assets/rocks/ice_rock_1.png
+pz_ice	04_PUZZLES/dragonwar1/030/assets/goal/igloo_glow.png
+pz_ice	04_PUZZLES/dragonwar1/030/assets/ice_rock_1.png
+pz_ice	04_PUZZLES/dragonwar1/030/assets/ice_rock_2.png
+pz_ice	04_PUZZLES/dragonwar1/030/assets/ice_rock_3.png
+pz_ice	04_PUZZLES/dragonwar1/030/assets/ice_lake_continuous.jpg
+pz_ice	04_PUZZLES/dragonwar1/030/assets/penguin_idle.png
+pz_ice	04_PUZZLES/dragonwar1/030/assets/penguin_win.png
+pz_ice	04_PUZZLES/dragonwar1/030/assets/characters/penguin_idle.png
+pz_ice	04_PUZZLES/dragonwar1/030/assets/characters/penguin_win.png
+pz_ice	04_PUZZLES/dragonwar1/030/assets/characters/penguin_slide_down.webp
+pz_ice	04_PUZZLES/dragonwar1/030/assets/characters/penguin_slide_left.webp
+pz_ice	04_PUZZLES/dragonwar1/030/assets/characters/penguin_slide_right.webp
+pz_ice	04_PUZZLES/dragonwar1/030/assets/characters/penguin_slide_up.webp
+pz_ice	04_PUZZLES/dragonwar1/030/template.html (unused old code)
+pz_ice	04_PUZZLES/dragonwar1/030/style.css (unused old code)
+pz_ice	04_PUZZLES/dragonwar1/030/ASSET_MANIFEST.json (old art list)

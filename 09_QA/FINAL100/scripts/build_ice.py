@@ -36,6 +36,15 @@ for slot,sid,f in lst:
       fits.add(fit)
     rec['fit']=max(fits)
   stages.append({'stageId':sid,'displayOrder':20+slot,'definition':{'kind':'ice','n':n,'rocks':d['rocks'],'start':d['start'],'goal':d['goal']},'titleAr':j.get('titleAr'),'art':rec})
-open(G+'/f100-stages.mjs','w').write('// FINAL100 — twenty new ice stages after the twenty protected pz_ice stages: slots 1–14 DIFFICULTY R01, 15–20 EXPERT R02.\n// Played on the original R05 engine (engine.js createEngine). art = per-stage runtime files (R03→R08), loaded only when open.\nexport const f100Stages=Object.freeze('+json.dumps(stages,ensure_ascii=False)+');\n')
+# Owner decision (FINAL100 r02): new design for every stage. The R04 shared set replaces the old penguin, keys and
+# effects; each of the 20 protected stages borrows the art set (background, surface, goal, rock sprites) of the new
+# stage at the same position. Their geometry, ids and save are untouched.
+for f in sorted(os.listdir(A+'/R04/shared')):
+  if f.endswith('.webp'):put(open(A+'/R04/shared/'+f,'rb').read(),out+'/shared/'+f,'R04 shared',f'R04/shared/{f}')
+classic={}
+for k,stg in enumerate(stages,1):
+  a=stg['art'];sp=sorted(set(a['props'].values()))
+  classic['pz_ice-%02d'%k]={'dir':a['dir'],'sprites':sp,'fit':a['fit'],'borrowedFrom':stg['stageId']}
+open(G+'/f100-stages.mjs','w').write('// FINAL100 — twenty new ice stages after the twenty protected pz_ice stages: slots 1–14 DIFFICULTY R01, 15–20 EXPERT R02.\n// Played on the original R05 engine (engine.js createEngine). art = per-stage runtime files (R03→R08), loaded only when open.\nexport const f100Stages=Object.freeze('+json.dumps(stages,ensure_ascii=False)+');\n// Art of the 20 protected stages (borrowed sets; rock sprites cycle over the stage\'s own rock cells).\nexport const classicArt=Object.freeze('+json.dumps(classic,ensure_ascii=False)+');\n')
 os.makedirs(REPO+'/09_QA/FINAL100/ice',exist_ok=True);json.dump(prov,open(REPO+'/09_QA/FINAL100/ice/ASSET_PROVENANCE.json','w'),indent=1,ensure_ascii=False)
 print(len(stages),len(prov),sum(p['bytes'] for p in prov))
