@@ -428,7 +428,7 @@ if(uxe)bindExperience(uxe,false);else experienceReady.then(service=>bindExperien
   const visible=routes.puzzles.filter(p=>p.visibility==='normal'&&registry.get(p.id));
   const groups=[['multi','ألغاز المراحل'],['single','ألغاز المرحلة الواحدة'],['brain','ألعاب العقل']];
   const puzzleGroups={multi:[],single:[]};for(const p of visible)puzzleGroups[STAGE_CONFIG[p.id]?'multi':'single'].push(p);
-  if(atlasReviewMode()){const m=puzzleGroups.multi;let at=-1;m.forEach((p,i)=>{if(ATLAS_REVIEW_NEIGHBOURS.includes(p.id))at=i});m.splice(at+1,0,{id:atlasReviewId,title:ATLAS_REVIEW_TITLE,atlasReview:true});if(trilogy)m.splice(at+2,0,...trilogy.banks.map(b=>({...b,trilogyReview:true})));}
+  if(atlasReviewMode()){const m=puzzleGroups.multi,a={id:atlasReviewId,title:ATLAS_REVIEW_TITLE,atlasReview:true};if(trilogy)m.unshift(a,...trilogy.banks.map(b=>({...b,trilogyReview:true})));else{let at=-1;m.forEach((p,i)=>{if(ATLAS_REVIEW_NEIGHBOURS.includes(p.id))at=i});m.splice(at+1,0,a)}}
   const inGroup=g=>puzzleGroups[g];
   const stageOf=id=>{try{const raw=storage?.getItem('mindlab6:'+id);if(!raw)return null;const env=JSON.parse(raw);if(env?.id!==id||env.state===undefined)return null;const c=STAGE_CONFIG[id],x=projectStage(id,env.state);return {active:x.active,index:c.order.indexOf(x.active),completed:x.completed.length,total:c.order.length}}catch{return null}};
   screen.append(head('المكتبة',''));
@@ -440,7 +440,7 @@ if(uxe)bindExperience(uxe,false);else experienceReady.then(service=>bindExperien
    if(multi){const x=stageOf(item.id),n=STAGE_CONFIG[item.id].order.length;face.setAttribute('aria-label',item.title+'، اختيار المرحلة');face.append(el('small','',x?'أتممت '+ar(x.completed)+' من '+ar(n):ar(n)+(n<11?' مراحل':' مرحلة')));const bar=document.createElement('progress');bar.max=n;bar.value=x?x.completed:0;bar.setAttribute('aria-label','التقدم');face.append(bar);
     const go_=button(x&&x.index>=0?'تابع · '+ar(x.index+1):'ابدأ','ml-lib-launch',event=>openCard(event,item.id,!!x&&x.index>=0));if(x&&x.index>=0)go_.dataset.continue=item.id;go_.setAttribute('aria-label',go_.textContent+' '+item.title);c.append(go_)}
    return c};
-  const atlasCard=()=>{const c=el('article','ml-lib-card');c.dataset.game=atlasReviewId;c.dataset.atlasReview='true';const face=button('','ml-lib-face',openAtlasReview);const i=document.createElement('img');i.className='cr-icon omega-game-icon';i.alt='';i.width=96;i.height=96;i.loading='lazy';i.decoding='async';i.draggable=false;i.src=new URL('../04_PUZZLES/dragonwar1/088/assets/shared/compass.webp',import.meta.url).href;face.append(i,el('h3','',ATLAS_REVIEW_TITLE));
+  const atlasCard=()=>{const c=el('article','ml-lib-card');c.dataset.game=atlasReviewId;c.dataset.atlasReview='true';const face=button('','ml-lib-face',openAtlasReview);const i=document.createElement('img');i.className='cr-icon omega-game-icon';i.alt='';i.width=96;i.height=96;i.loading='lazy';i.decoding='async';i.draggable=false;if(trilogy)trilogy.decorateIcon(i,atlasReviewId);else i.src=new URL('../04_PUZZLES/dragonwar1/088/assets/shared/compass.webp',import.meta.url).href;face.append(i,el('h3','',ATLAS_REVIEW_TITLE));
    const x=atlasReviewProgress(),n=ATLAS_REVIEW_STAGES;face.setAttribute('aria-label',ATLAS_REVIEW_TITLE+'، مراجعة خاصة');face.append(el('small','',x?'أتممت '+ar(x.completed)+' من '+ar(n):ar(n)+' مراحل'));const bar=document.createElement('progress');bar.max=n;bar.value=x?x.completed:0;bar.setAttribute('aria-label','التقدم');face.append(bar);
    const go_=button(x&&x.index>=0?'تابع · '+ar(x.index+1):'ابدأ','ml-lib-launch',openAtlasReview);if(x&&x.index>=0)go_.dataset.continue=atlasReviewId;go_.setAttribute('aria-label',go_.textContent+' '+ATLAS_REVIEW_TITLE);c.append(face,go_);return c};
   // Search stays in its tab (no duplicated cards); when other sections also match, offer a link that opens that tab
@@ -459,11 +459,15 @@ if(uxe)bindExperience(uxe,false);else experienceReady.then(service=>bindExperien
     list.className='ml-lib-list '+g;note.textContent=g==='brain'?'ألعاب العقل تفتح في مختبرها وتحفظ نتائجها هناك.':g==='multi'?'المس البطاقة لاختيار المرحلة، أو تابع من حيث توقفت.':'تحديات مستقلة على لوحة واحدة.'}
    if(g==='brain'&&!brain){list.replaceChildren(el('p','muted','جارٍ تحميل ألعاب العقل…'));return}
    const rows=[];
+   const trilogySection=trilogy&&g==='multi'&&!q;
+   const libraryHeading=(cls,title)=>{const h=el('h3','section-heading '+cls,title);h.style.gridColumn='1 / -1';return h};
+   if(trilogySection)rows.push(libraryHeading('trilogy-review-heading','الألعاب الجديدة'));
    for(const item of groupItems(g)){
     if(!matches(item,q,lower,g))continue;
     let node=cards.get(item.id);
     if(!node){node=g==='brain'?brainCard(item):item.atlasReview?atlasCard():item.trilogyReview?trilogy.card(item):puzzleCard(item,g==='multi');if(g!=='multi')cards.set(item.id,node)}
     rows.push(node);
+    if(trilogySection&&rows.length===4)rows.push(libraryHeading('trilogy-other-heading','بقية ألغاز المراحل'));
    }
    if(!rows.length)rows.push(el('p','muted','لا توجد نتائج في هذا القسم.'));
    rows.push(...elsewhere(g,q,lower));
