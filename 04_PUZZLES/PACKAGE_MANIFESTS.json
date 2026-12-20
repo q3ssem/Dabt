@@ -16671,8 +16671,8 @@
         },
         {
           "path": "04_PUZZLES/dragonwar1/089/art.mjs",
-          "sha256": "8c5550e8e2d0b30503d10187e605f922bc480ceb5722be4fe481a274bc8e7a43",
-          "bytes": 9975
+          "sha256": "dc67abc68ad565aed962228c7601e88f0947fd585a300f1400bcdf6da73f0332",
+          "bytes": 10215
         },
         {
           "path": "04_PUZZLES/dragonwar1/089/style.mjs",
@@ -16681,8 +16681,8 @@
         },
         {
           "path": "04_PUZZLES/dragonwar1/089/driver.mjs",
-          "sha256": "56bb7ffd1c9c206382cc81ba97401683c7527fd47a8ee22ea37bcad7f3c0cdf0",
-          "bytes": 13308
+          "sha256": "23c9b8efb9d5c03299ec9a8091e2841260e53dd7c446cb4532b83e9991c16452",
+          "bytes": 13510
         }
       ],
       "assets": [
@@ -16752,11 +16752,6 @@
           "bytes": 15000
         },
         {
-          "path": "04_PUZZLES/dragonwar1/089/assets/shared/seated.webp",
-          "sha256": "79a4422594cf6a9e6756a42b2ee8ec6a5b5c793e576cb9e3ee207c174a04abbd",
-          "bytes": 27488
-        },
-        {
           "path": "04_PUZZLES/dragonwar1/089/assets/shared/selection_ring.webp",
           "sha256": "ee14928da3d0ac787d1b62a3cf617304d23c2bb1330c75d161bba1e21d17b402",
           "bytes": 14690
@@ -16775,11 +16770,6 @@
           "path": "04_PUZZLES/dragonwar1/089/assets/shared/wake.webp",
           "sha256": "ba1a0e4d7a31ed26703ef85418c01a052173e43c53a8afe45f317fd50e32ebf8",
           "bytes": 11242
-        },
-        {
-          "path": "04_PUZZLES/dragonwar1/089/assets/shared/ward.webp",
-          "sha256": "589194b24ceeab05fabc95f10cfa351cb77e5d6789ca7f47e9159d98d45e683a",
-          "bytes": 15166
         },
         {
           "path": "04_PUZZLES/dragonwar1/089/assets/shared/wolf.webp",
@@ -16985,6 +16975,16 @@
           "path": "04_PUZZLES/dragonwar1/089/assets/stage_10/island.webp",
           "sha256": "00c93c87c9b193e06fd9de1d9d19941f61b319bfe7073baa7a43317effab5fdc",
           "bytes": 15060
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/089/assets/shared/fisherman_seated.webp",
+          "sha256": "6abdaf29ca8d15e69d83aa4cd0f852709f5d99c7add55e39eff0f91cf7091d21",
+          "bytes": 34622
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/089/assets/shared/fisherman_standing.webp",
+          "sha256": "8e0e273d79c9ae2fce45c169f8f77ff5249fac45245fdc321a2c827d67eb0f4b",
+          "bytes": 19594
         }
       ]
     },

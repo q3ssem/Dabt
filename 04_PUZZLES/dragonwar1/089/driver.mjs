@@ -36,7 +36,8 @@ export function createDriver({target,signal,services,verifiedResources}){
  }
  // Rendering only. Source imagery and game topology never change.
  let flight=null;
- function motionChanged(){if(motion.matches&&anim){anim=null;cancelFlight();if(root)render()}}
+ const reduced=()=>doc.documentElement.dataset.motion==='reduce'||motion.matches;
+ function motionChanged(){if(reduced()&&anim){anim=null;cancelFlight();if(root)render()}}
  function cancelFlight(){if(flight){flight.cancel();flight=null}}
  function animatePassage(boat,binding,trip,finish){
   const old=binding.banks[trip.from].dock,now=binding.banks[trip.to].dock;
@@ -120,7 +121,7 @@ export function createDriver({target,signal,services,verifiedResources}){
   const reset=btn('إعادة',()=>services.dispatch({type:'reset'}));reset.dataset.reset='';reset.disabled=!r.journal.length&&!selection.size;actions.append(sail,undo,reset);helm.append(actions);host.append(helm);
   const msg=el('p',anim?'القافلة تبحر إلى المرسى.':done?'وصلت القافلة كاملة. كل رحلة كانت جزءًا من الخطة.':feedback||'رتّب الحمولة وفكّر فيما ستتركه خلفك.','status');msg.setAttribute('role','status');msg.setAttribute('aria-live','polite');msg.dataset.status='';host.append(msg);
   const ruleText=el('aside',null,'rules');ruleText.hidden=!rules;
-  ruleText.append(el('h4','قبل الإبحار'),el('p','ورد يراقب مرسى وصوله وحده. انقل الجميع إلى مرسى الوصول دون ترك أي زوج متعارض وحده. التفريغ تلقائي والعودة فارغًا مسموحة.'));const ul=el('ul');
+  ruleText.append(el('h4','قبل الإبحار'),el('p','يشرف الصياد على المرسى الذي يقف فيه فقط. انقل الجميع إلى مرسى الوصول دون ترك أي زوج متعارض وحده. التفريغ تلقائي والعودة فارغًا مسموحة.'));const ul=el('ul');
   for(const [i,j] of g.conflicts)ul.append(el('li',g.entities[i].labelAr+' + '+g.entities[j].labelAr));ruleText.append(ul);host.append(ruleText);
   root.replaceChildren(style,host);
   if(focusTarget){const [k,v]=focusTarget;focusTarget=null;const n=Array.from(host.querySelectorAll('button')).find(n=>n.dataset[k]===v&&!n.disabled&&n.getClientRects().length);n?.focus({preventScroll:true})}
@@ -139,10 +140,10 @@ export function createDriver({target,signal,services,verifiedResources}){
   restore(s){if(!validateState(s))return false;saved=structuredClone(s);anim=null;defaults();if(root)render();return true},
   dispatch(a){
    const g=stageOf(saved.active),from=replay(g,recordOf(saved).journal).boat;
-   const out=transition(saved,a);if(!out.state){feedback=out.message;invalid=out.conflicts||[];anim=null;render();return false}
+   const out=transition(saved,a);if(!out.state){feedback=out.code==='conflict'?out.message.replace('دون إشراف ورد.','دون إشراف الصياد.'):out.message;invalid=out.conflicts||[];anim=null;render();return false}
    saved=out.state;anim=null;
    if(a.type==='stage'){rules=false;menu=false}
-   if(a.type==='sail'&&!motion.matches)anim={stage:g.id,from,to:a.toBank,cargo:[...a.cargo]};
+   if(a.type==='sail'&&!reduced())anim={stage:g.id,from,to:a.toBank,cargo:[...a.cargo]};
    defaults();feedback=({sail:'وصل القارب وأُفرغت الحمولة.',undo:'رجعت الرحلة السابقة.',reset:'عادت القافلة إلى نقطة البداية.'})[a.type]||'';render();return true;
   }
  };
