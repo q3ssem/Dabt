@@ -1,5 +1,26 @@
 [
  {
+  "runtime": "04_PUZZLES/dragonwar1/083/assets/f100/shared/boat.webp",
+  "sha256": "bbf53c8fae8fae394c186bb26b3f83273bdeb616505a50bb8d85334a73630afc",
+  "bytes": 27834,
+  "release": "R04 shared",
+  "source": "R04/shared/boat.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/083/assets/f100/shared/orange.webp",
+  "sha256": "716fcb0c5cc3a3693cd17ea4c10f1ee52031216212cf49accc70b31dbb103d0b",
+  "bytes": 23724,
+  "release": "R04 shared",
+  "source": "R04/shared/orange.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/083/assets/f100/shared/violet.webp",
+  "sha256": "f2f9491e5d797d9d1385da947c9d90da1e2e1809f56b30baeeeee6b10e4cc1c4",
+  "bytes": 23478,
+  "release": "R04 shared",
+  "source": "R04/shared/violet.webp"
+ },
+ {
   "runtime": "04_PUZZLES/dragonwar1/083/assets/f100/markers/goal_target.webp",
   "sha256": "38ef73fd7a7449d75393c6e979f4fffeb1037d5778c07e0a43ed5511f821a21a",
   "bytes": 590,
