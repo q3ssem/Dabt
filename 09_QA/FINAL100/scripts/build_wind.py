@@ -46,6 +46,12 @@ for s in order:
   brief='وجّه الدوّارات لتصل الرسالة إلى الهدف.' if not req else ('اجمع ختم الشمس ثم أوصل الرسالة إلى الهدف.' if req==['sun'] else 'اجمع الختمين ثم أوصل الرسالة إلى الهدف.')
   stages.append({'id':sid,'titleAr':title,'briefAr':brief,'order':d['order'],'start':d['start'],'windVanes':d['windVanes'],'stamps':d['stamps'],'obstacles':d['obstacles'],'goal':d['goal'],'board':{'rows':d['board']['rows'],'columns':d['board']['columns']}})
   art[sid]=rec
+# Owner decision (FINAL100 r02): the five R02 stages also take the new design. Each borrows the art set of one new
+# R04-art stage (background, surface, goal) and R07 sprites for its two chimney roles; geometry and save unchanged.
+donors=[x['id'] for x in order if x['id'] not in ART5_THEME][:5]
+for k,did in enumerate(donors,1):
+  rid='WIND-R02-0%d'%k;block='assets/f100/sprites/stone_block.webp'
+  art[rid]={'dir':art[did]['dir'],'props':{},'roles':{'chimney_terracotta':block,'chimney_teal':block},'borrowedFrom':did}
 # stages: append after the five protected R02 definitions (engine.js reads WIND_STAGES; engine file untouched)
 src=open(G+'/stages.mjs').read();base=src[:src.index('export const WIND_STAGES')]
 cur=json.loads(src[src.index('['):src.rindex(']')+1]);assert [x['id'] for x in cur]==['WIND-R02-0%d'%i for i in range(1,6)]

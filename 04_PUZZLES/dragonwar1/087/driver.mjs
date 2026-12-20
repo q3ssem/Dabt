@@ -11,4 +11,4 @@ const upgrade=x=>{if(!x||x.v!=='WIND_R02'||!x.stages||typeof x.stages!=='object'
  for(const id of Object.keys(x.stages))if(JSON.stringify(u.stages[id])!==JSON.stringify(x.stages[id]))return null;return u};
 const E={initial:model.initial,restore:model.restore,transition:model.transition,won:model.won,upgrade};
 export const createDriver=options=>createLegacyDriver(options,{E,createView,number:'087',base:new URL('./',import.meta.url),
- offlineAssets:['assets/background.webp','assets/paper_plane.webp','assets/wind_base.webp','assets/wind_rotor.webp','assets/window_open.webp','assets/stamp_sun.webp','assets/stamp_moon.webp','assets/chimney_teal.webp','assets/chimney_terracotta.webp']});
+ offlineAssets:['assets/f100/shared/paper_plane.webp','assets/f100/shared/wind_base.webp','assets/f100/shared/wind_rotor.webp','assets/f100/shared/stamp_sun.webp','assets/f100/shared/stamp_moon.webp']});
