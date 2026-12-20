@@ -1,0 +1,53 @@
+{
+ "browser": "chromium",
+ "size": "375x667",
+ "pz_ice-01": {
+  "start": {
+   "cell": 25,
+   "goal": 7,
+   "cellPx": 28,
+   "visibleBorder": "0px",
+   "surface": false,
+   "bg": true
+  },
+  "pathOk": true,
+  "won": true,
+  "expectedStart": 25,
+  "expectedGoal": 7,
+  "expectedAfter1": null
+ },
+ "pz_ice-02": {
+  "start": {
+   "cell": 39,
+   "goal": 55,
+   "cellPx": 35,
+   "visibleBorder": "1.14667px",
+   "surface": true,
+   "bg": false
+  },
+  "pathOk": true,
+  "won": true,
+  "expectedStart": 39,
+  "expectedGoal": 55,
+  "expectedAfter1": null
+ },
+ "pz_ice-03": {
+  "start": {
+   "cell": 25,
+   "goal": 9,
+   "cellPx": 33,
+   "visibleBorder": "0px",
+   "surface": false,
+   "bg": true
+  },
+  "afterSwipe1": 4,
+  "resumedCell": 4,
+  "pathOk": true,
+  "won": true,
+  "expectedStart": 25,
+  "expectedGoal": 9,
+  "expectedAfter1": 4
+ },
+ "pageErrors": [],
+ "http": []
+}

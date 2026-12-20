@@ -1,0 +1,708 @@
+{
+  "schema": 1,
+  "source": "ICE_R01",
+  "sourceCommit": "ff5c45d5cdd25348df2f57fb9dcf747fed1ee1f9",
+  "status": "ART_ONLY_NO_LAYOUT_OR_SAVE_CHANGE",
+  "assets": [
+    {
+      "id": "stage_01/background",
+      "role": "background",
+      "runtime": "runtime/stage_01/background.webp",
+      "width": 640,
+      "height": 640,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "sha256": "f61df4d1262d43ef4ce8d838e03f13b0445bdc394414fa0a3e6b14d9bb322e8b",
+      "bytes": 63686,
+      "maxDrawSizeInCells": null
+    },
+    {
+      "id": "stage_01/obstacle_a",
+      "role": "obstacle_a",
+      "runtime": "runtime/stage_01/obstacle_a.webp",
+      "width": 256,
+      "height": 256,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "sha256": "922a5e322b90415a823bbb1a2af5cb4f3958ed899fe2270a99e311a1fee6dc01",
+      "bytes": 17578,
+      "maxDrawSizeInCells": 0.94
+    },
+    {
+      "id": "stage_01/obstacle_b",
+      "role": "obstacle_b",
+      "runtime": "runtime/stage_01/obstacle_b.webp",
+      "width": 256,
+      "height": 256,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "sha256": "c5b31c897a6b29120474e6d4e65eb93e72d275c0c7955cf7dc74461245622df1",
+      "bytes": 13252,
+      "maxDrawSizeInCells": 0.94
+    },
+    {
+      "id": "stage_01/goal",
+      "role": "goal",
+      "runtime": "runtime/stage_01/goal.webp",
+      "width": 256,
+      "height": 256,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "sha256": "cc46fee071a19a1c1f4db318b0c2d4cae659c0f6dd2ae4f217ecf4ba0e9a0b86",
+      "bytes": 14804,
+      "maxDrawSizeInCells": 0.94
+    },
+    {
+      "id": "stage_02/background",
+      "role": "background",
+      "runtime": "runtime/stage_02/background.webp",
+      "width": 640,
+      "height": 640,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "sha256": "827aa0bafbd5b2396b43a9da527e9d45c9960c8e878f607203a5d6eae644f5ab",
+      "bytes": 67042,
+      "maxDrawSizeInCells": null
+    },
+    {
+      "id": "stage_02/obstacle_a",
+      "role": "obstacle_a",
+      "runtime": "runtime/stage_02/obstacle_a.webp",
+      "width": 256,
+      "height": 256,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "sha256": "c7300eb79ef6920b2fdb85527f4b61683f9d13c1529651abcf1358cd389d8471",
+      "bytes": 15178,
+      "maxDrawSizeInCells": 0.94
+    },
+    {
+      "id": "stage_02/obstacle_b",
+      "role": "obstacle_b",
+      "runtime": "runtime/stage_02/obstacle_b.webp",
+      "width": 256,
+      "height": 256,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "sha256": "1a8afd8beb46d43d67592625712291390711708dd5e05a02626529cdaab54969",
+      "bytes": 16142,
+      "maxDrawSizeInCells": 0.94
+    },
+    {
+      "id": "stage_02/goal",
+      "role": "goal",
+      "runtime": "runtime/stage_02/goal.webp",
+      "width": 256,
+      "height": 256,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "sha256": "2aa37824a4fee41df46ffe7cfe84690a46c2dd5f453ef6d18ab28ba92edab292",
+      "bytes": 18190,
+      "maxDrawSizeInCells": 0.94
+    },
+    {
+      "id": "stage_03/background",
+      "role": "background",
+      "runtime": "runtime/stage_03/background.webp",
+      "width": 640,
+      "height": 640,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "sha256": "b086c014acbaa696ccbe5bd466fb7dcb25f3fb2df0cb71d98b2cb7ae61bb528d",
+      "bytes": 85884,
+      "maxDrawSizeInCells": null
+    },
+    {
+      "id": "stage_03/obstacle_a",
+      "role": "obstacle_a",
+      "runtime": "runtime/stage_03/obstacle_a.webp",
+      "width": 256,
+      "height": 256,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "sha256": "4553f44e9ad725bfc920d58491d0e57ffef96ac4733d5905702d1bdc1d0fdc26",
+      "bytes": 15392,
+      "maxDrawSizeInCells": 0.94
+    },
+    {
+      "id": "stage_03/obstacle_b",
+      "role": "obstacle_b",
+      "runtime": "runtime/stage_03/obstacle_b.webp",
+      "width": 256,
+      "height": 256,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "sha256": "fb3607d4fc221938ae5a3f0069a05d7f5d1964e2fe3b70acb3086e838e25d380",
+      "bytes": 17068,
+      "maxDrawSizeInCells": 0.94
+    },
+    {
+      "id": "stage_03/goal",
+      "role": "goal",
+      "runtime": "runtime/stage_03/goal.webp",
+      "width": 256,
+      "height": 256,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "sha256": "f7064a3325491562403ec06e5554c959aee392e879bd27c059fcadbbdd6f993a",
+      "bytes": 17292,
+      "maxDrawSizeInCells": 0.94
+    },
+    {
+      "id": "stage_04/background",
+      "role": "background",
+      "runtime": "runtime/stage_04/background.webp",
+      "width": 640,
+      "height": 640,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "sha256": "123c03e981752398a28a3fd84efa593c031bf376649fb4218279424851bff2b4",
+      "bytes": 55842,
+      "maxDrawSizeInCells": null
+    },
+    {
+      "id": "stage_04/obstacle_a",
+      "role": "obstacle_a",
+      "runtime": "runtime/stage_04/obstacle_a.webp",
+      "width": 256,
+      "height": 256,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "sha256": "467bd6617a252263ee2055718f25f72456a013a2438bc276d5f769cf0bda424e",
+      "bytes": 16956,
+      "maxDrawSizeInCells": 0.94
+    },
+    {
+      "id": "stage_04/obstacle_b",
+      "role": "obstacle_b",
+      "runtime": "runtime/stage_04/obstacle_b.webp",
+      "width": 256,
+      "height": 256,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "sha256": "b03a820f6dcef99c77b52a2acbcc03131493f76a6f3a3df846139b68675f3024",
+      "bytes": 13710,
+      "maxDrawSizeInCells": 0.94
+    },
+    {
+      "id": "stage_04/goal",
+      "role": "goal",
+      "runtime": "runtime/stage_04/goal.webp",
+      "width": 256,
+      "height": 256,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "sha256": "88711ca19de968b0c46f7d6d63f6c056443be4c9e002160cfa7e62366162e4c3",
+      "bytes": 16156,
+      "maxDrawSizeInCells": 0.94
+    },
+    {
+      "id": "stage_05/background",
+      "role": "background",
+      "runtime": "runtime/stage_05/background.webp",
+      "width": 640,
+      "height": 640,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "sha256": "98415d875cc010293753cf57d285816aa84c93d84575f265df17045674f97dad",
+      "bytes": 72498,
+      "maxDrawSizeInCells": null
+    },
+    {
+      "id": "stage_05/obstacle_a",
+      "role": "obstacle_a",
+      "runtime": "runtime/stage_05/obstacle_a.webp",
+      "width": 256,
+      "height": 256,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "sha256": "f6bffc7986250929aaf3dd14c7db1e52d55d9c9d34081dccd78ac579ac52f235",
+      "bytes": 18408,
+      "maxDrawSizeInCells": 0.94
+    },
+    {
+      "id": "stage_05/obstacle_b",
+      "role": "obstacle_b",
+      "runtime": "runtime/stage_05/obstacle_b.webp",
+      "width": 256,
+      "height": 256,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "sha256": "70ab6312f4e2464f2dbe5ac9ab4de8fd0d6da1602ab56106ebd61000c79ce354",
+      "bytes": 18316,
+      "maxDrawSizeInCells": 0.94
+    },
+    {
+      "id": "stage_05/goal",
+      "role": "goal",
+      "runtime": "runtime/stage_05/goal.webp",
+      "width": 256,
+      "height": 256,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "sha256": "fdd095aeef2ce0f971c1ed0cbc479045d245f29dcaa2e6fe63a71b742631091c",
+      "bytes": 17026,
+      "maxDrawSizeInCells": 0.94
+    },
+    {
+      "id": "stage_06/background",
+      "role": "background",
+      "runtime": "runtime/stage_06/background.webp",
+      "width": 640,
+      "height": 640,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "sha256": "4a3bd34b14dfadb989698fbde755f04ca0c08cce30cf868e5e3d2b08821f1e44",
+      "bytes": 63954,
+      "maxDrawSizeInCells": null
+    },
+    {
+      "id": "stage_06/obstacle_a",
+      "role": "obstacle_a",
+      "runtime": "runtime/stage_06/obstacle_a.webp",
+      "width": 256,
+      "height": 256,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "sha256": "3150cdd0988c6d998435b10c392c35d7c132f0925132f3abc5911e1567b9a533",
+      "bytes": 17164,
+      "maxDrawSizeInCells": 0.94
+    },
+    {
+      "id": "stage_06/obstacle_b",
+      "role": "obstacle_b",
+      "runtime": "runtime/stage_06/obstacle_b.webp",
+      "width": 256,
+      "height": 256,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "sha256": "98cb5bde1ac22c11218d02026542a559e86e01882d91fa962176ebb6bbd88639",
+      "bytes": 13614,
+      "maxDrawSizeInCells": 0.94
+    },
+    {
+      "id": "stage_06/goal",
+      "role": "goal",
+      "runtime": "runtime/stage_06/goal.webp",
+      "width": 256,
+      "height": 256,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "sha256": "6d1d26edd8542b1ced01daed3cc26f5cb32ec38d46eaf545f146211f7b0c9082",
+      "bytes": 18776,
+      "maxDrawSizeInCells": 0.94
+    },
+    {
+      "id": "stage_07/background",
+      "role": "background",
+      "runtime": "runtime/stage_07/background.webp",
+      "width": 640,
+      "height": 640,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "sha256": "667b08695ec7eac00ecc30d71fdd026f074c809c85ac7c9bfc9ff7f7dc581427",
+      "bytes": 72128,
+      "maxDrawSizeInCells": null
+    },
+    {
+      "id": "stage_07/obstacle_a",
+      "role": "obstacle_a",
+      "runtime": "runtime/stage_07/obstacle_a.webp",
+      "width": 256,
+      "height": 256,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "sha256": "eb783e0e8ef0a1b990a9caa1f70a50f7d0fda76a76fc0d05655fc8ec3b723f84",
+      "bytes": 23796,
+      "maxDrawSizeInCells": 0.94
+    },
+    {
+      "id": "stage_07/obstacle_b",
+      "role": "obstacle_b",
+      "runtime": "runtime/stage_07/obstacle_b.webp",
+      "width": 256,
+      "height": 256,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "sha256": "533e1dd79a9099ad138d01e3c54087f58df6bb62a95d213740eed11e0ea0c776",
+      "bytes": 28026,
+      "maxDrawSizeInCells": 0.94
+    },
+    {
+      "id": "stage_07/goal",
+      "role": "goal",
+      "runtime": "runtime/stage_07/goal.webp",
+      "width": 256,
+      "height": 256,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "sha256": "eff068a0381ae53b8f8fca2a302b5444c3c9ed8e8c2b7584238e3b4749f46373",
+      "bytes": 19850,
+      "maxDrawSizeInCells": 0.94
+    },
+    {
+      "id": "stage_08/background",
+      "role": "background",
+      "runtime": "runtime/stage_08/background.webp",
+      "width": 640,
+      "height": 640,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "sha256": "a8100cf8308af1b35ec0566759573b6074981093b3802a880dd55c578d2cd9dc",
+      "bytes": 64970,
+      "maxDrawSizeInCells": null
+    },
+    {
+      "id": "stage_08/obstacle_a",
+      "role": "obstacle_a",
+      "runtime": "runtime/stage_08/obstacle_a.webp",
+      "width": 256,
+      "height": 256,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "sha256": "beee0b964e413e43b50f51386ac0e0b11c32ddaecb80b3bf7fa2e52bc9dca0b3",
+      "bytes": 16504,
+      "maxDrawSizeInCells": 0.94
+    },
+    {
+      "id": "stage_08/obstacle_b",
+      "role": "obstacle_b",
+      "runtime": "runtime/stage_08/obstacle_b.webp",
+      "width": 256,
+      "height": 256,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "sha256": "2d6d0e2fb1f13c183afcc38c93e76a5bf4ab3968abc5e35b28d4d247cfacc4d3",
+      "bytes": 19918,
+      "maxDrawSizeInCells": 0.94
+    },
+    {
+      "id": "stage_08/goal",
+      "role": "goal",
+      "runtime": "runtime/stage_08/goal.webp",
+      "width": 256,
+      "height": 256,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "sha256": "1c3fef88f39ff16cef8573a4c6e5a169b680e91de41b5347d55f4badd5128651",
+      "bytes": 19844,
+      "maxDrawSizeInCells": 0.94
+    },
+    {
+      "id": "stage_09/background",
+      "role": "background",
+      "runtime": "runtime/stage_09/background.webp",
+      "width": 640,
+      "height": 640,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "sha256": "668d6e774db907bb2c9e7d045ce1f945c9ca8d97e8e51f897162b98e48ca58f1",
+      "bytes": 56998,
+      "maxDrawSizeInCells": null
+    },
+    {
+      "id": "stage_09/obstacle_a",
+      "role": "obstacle_a",
+      "runtime": "runtime/stage_09/obstacle_a.webp",
+      "width": 256,
+      "height": 256,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "sha256": "8b065707011bf8ad5a0441c70b113a1e5460af160223ca5d2af99f8618efe2f8",
+      "bytes": 18824,
+      "maxDrawSizeInCells": 0.94
+    },
+    {
+      "id": "stage_09/obstacle_b",
+      "role": "obstacle_b",
+      "runtime": "runtime/stage_09/obstacle_b.webp",
+      "width": 256,
+      "height": 256,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "sha256": "4c5f3e40f46bb4d41ef5a680c54fd2cfa9aaf225dc2c9fed35a6355c5c620841",
+      "bytes": 20242,
+      "maxDrawSizeInCells": 0.94
+    },
+    {
+      "id": "stage_09/goal",
+      "role": "goal",
+      "runtime": "runtime/stage_09/goal.webp",
+      "width": 256,
+      "height": 256,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "sha256": "6756f91cac1b714a415aa71dd062ab0469e827ad690d35389d9bb362b5b62368",
+      "bytes": 17902,
+      "maxDrawSizeInCells": 0.94
+    },
+    {
+      "id": "stage_10/background",
+      "role": "background",
+      "runtime": "runtime/stage_10/background.webp",
+      "width": 640,
+      "height": 640,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "sha256": "a1a2e9054c9d09709094fbf35895611670431de6af101e510b0af1a7943eb6ab",
+      "bytes": 67836,
+      "maxDrawSizeInCells": null
+    },
+    {
+      "id": "stage_10/obstacle_a",
+      "role": "obstacle_a",
+      "runtime": "runtime/stage_10/obstacle_a.webp",
+      "width": 256,
+      "height": 256,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "sha256": "3237074d692e5d9f93927c58a0ff8fa8560e44a102077eb887407710b433ed0b",
+      "bytes": 18360,
+      "maxDrawSizeInCells": 0.94
+    },
+    {
+      "id": "stage_10/obstacle_b",
+      "role": "obstacle_b",
+      "runtime": "runtime/stage_10/obstacle_b.webp",
+      "width": 256,
+      "height": 256,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "sha256": "276e229410d029ca93f0b291db14570a49923123b0140cd8d42dcccea5b43b19",
+      "bytes": 19710,
+      "maxDrawSizeInCells": 0.94
+    },
+    {
+      "id": "stage_10/goal",
+      "role": "goal",
+      "runtime": "runtime/stage_10/goal.webp",
+      "width": 256,
+      "height": 256,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "sha256": "b6cdf8c9f6f22fbe01e763b25ad0ef98e2b305b56d0e31420fbe511108e872c3",
+      "bytes": 18390,
+      "maxDrawSizeInCells": 0.94
+    },
+    {
+      "id": "shared/penguin_idle",
+      "role": "actor",
+      "runtime": "runtime/shared/penguin_idle.webp",
+      "width": 256,
+      "height": 256,
+      "anchor": [
+        0.5,
+        0.87890625
+      ],
+      "sha256": "4a6a522990e8fc5cb47ff2a4a579c3cf2bd3a8518afd28f98c31ca01c780c3e2",
+      "bytes": 12854,
+      "maxDrawSizeInCells": null
+    },
+    {
+      "id": "shared/penguin_slide_n",
+      "role": "actor",
+      "runtime": "runtime/shared/penguin_slide_n.webp",
+      "width": 256,
+      "height": 256,
+      "anchor": [
+        0.5,
+        0.87890625
+      ],
+      "sha256": "0561d87f1de1f683c89b91a368e1959b8ad6c4f334d6ab4381e1753b85daa7a0",
+      "bytes": 13482,
+      "maxDrawSizeInCells": null
+    },
+    {
+      "id": "shared/penguin_slide_e",
+      "role": "actor",
+      "runtime": "runtime/shared/penguin_slide_e.webp",
+      "width": 256,
+      "height": 256,
+      "anchor": [
+        0.5,
+        0.87890625
+      ],
+      "sha256": "ddf014bd8c4291ba23e98073903c3dd3ff5fb33249d679d304cfcd9cf56555e7",
+      "bytes": 13466,
+      "maxDrawSizeInCells": null
+    },
+    {
+      "id": "shared/penguin_slide_s",
+      "role": "actor",
+      "runtime": "runtime/shared/penguin_slide_s.webp",
+      "width": 256,
+      "height": 256,
+      "anchor": [
+        0.5,
+        0.87890625
+      ],
+      "sha256": "9af218a76b4344ad3c54a3da802ccbfb8b4e3cda5a0162e857bff8cc51a268d4",
+      "bytes": 13310,
+      "maxDrawSizeInCells": null
+    },
+    {
+      "id": "shared/penguin_slide_w",
+      "role": "actor",
+      "runtime": "runtime/shared/penguin_slide_w.webp",
+      "width": 256,
+      "height": 256,
+      "anchor": [
+        0.5,
+        0.87890625
+      ],
+      "sha256": "7c4d9e5cd6eadb554f37e807f6e2183a7049dc31aaafaf9a4c1a0854567d93f2",
+      "bytes": 13234,
+      "maxDrawSizeInCells": null
+    },
+    {
+      "id": "shared/penguin_victory",
+      "role": "actor",
+      "runtime": "runtime/shared/penguin_victory.webp",
+      "width": 256,
+      "height": 256,
+      "anchor": [
+        0.5,
+        0.87890625
+      ],
+      "sha256": "f92412e1bf68003ef0058aa3371e3f250b9b038eee7e1969eaee6ce22e902b81",
+      "bytes": 13180,
+      "maxDrawSizeInCells": null
+    },
+    {
+      "id": "shared/ice_trail",
+      "role": "fx",
+      "runtime": "runtime/shared/ice_trail.webp",
+      "width": 256,
+      "height": 256,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "sha256": "0f4261dde6dae1816160fc034a82d6265bc3625f77ba035dbe38056976a89d41",
+      "bytes": 8576,
+      "maxDrawSizeInCells": null
+    },
+    {
+      "id": "shared/snow_puff",
+      "role": "fx",
+      "runtime": "runtime/shared/snow_puff.webp",
+      "width": 256,
+      "height": 256,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "sha256": "926a1f70b7dbce9ca03a4fa8935c144e8e18930fd50ea6845a7b367799e20455",
+      "bytes": 14404,
+      "maxDrawSizeInCells": null
+    },
+    {
+      "id": "shared/goal_ring",
+      "role": "fx",
+      "runtime": "runtime/shared/goal_ring.webp",
+      "width": 256,
+      "height": 256,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "sha256": "4437a660e6303c54bedf87f1a7aad6f310a83f02b606277431611a81e5d9c23a",
+      "bytes": 20596,
+      "maxDrawSizeInCells": null
+    },
+    {
+      "id": "shared/victory_sparkle",
+      "role": "fx",
+      "runtime": "runtime/shared/victory_sparkle.webp",
+      "width": 256,
+      "height": 256,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "sha256": "1c85518ccd51a76d958bdb25a751e9ee2ea361a44d9c28472c465e30758f9ddb",
+      "bytes": 17516,
+      "maxDrawSizeInCells": null
+    }
+  ]
+}
