@@ -1,5 +1,5 @@
 
-import level from './definition.mjs';
+import {ORDER,stageOf,RECT} from './stages.mjs';
 
 // Visual trajectory is derived only from the already committed engine trace.
 // Positions are measured in cell-width/height units, no extra moves or solver hints.
@@ -16,7 +16,12 @@ export function coralTravel(path,cols,rows){
  return {duration,frames};
 }
 
-export function createView({window,document,scope,send,assetBase}) {
+export function createView({window,document,scope,send,assetBase,assetURL,loadAsset}) {
+// FINAL100: new stages draw their own scene (R06 background, R05/R04 surface and gate frame, R07 hazards, the stage goal +
+// R08 goal badge), requested only for the stage on screen. Group numbers, colours, live arrows and station numbers stay the
+// board's own live indicators (R08 asks not to show a second set). The protected original level keeps its art.
+const load=p=>loadAsset?loadAsset(p):Promise.resolve(assetURL?assetURL(p):assetBase+p);
+let ART=null,MINE=null;const late=(p,apply)=>{const m=MINE;load(p).then(u=>{if(m===MINE)apply(u)},()=>{})};
 // W02 P44 R06, coral-07: this is the existing board in both modes.
 // Preserve direct gate taps and the separate production gate states.
 const directions=['أعلى','يمين','أسفل','يسار'];
@@ -31,6 +36,10 @@ function arrow(turn) {
 function mount(l,host,act,button) {
  const grid=document.createElement('div');
  grid.className='oceangrid';grid.dir='ltr';
+ let scene=null;if(ART){scene=document.createElement('div');scene.className='coral-scene';late(ART.dir+'background.webp',u=>{scene.style.backgroundImage=`url("${u}")`});
+  const surface=document.createElement('img');surface.className='coral-surface';surface.alt='';surface.draggable=false;late(ART.dir+'surface.webp',u=>{surface.src=u});
+  for(const e of [surface,grid]){e.style.left=RECT[0]*100+'%';e.style.top=RECT[1]*100+'%';e.style.width=RECT[2]*100+'%';e.style.height=RECT[3]*100+'%'}
+  grid.classList.add('f100');grid.style.setProperty('--fit',Math.round(ART.fit*100)+'%');scene.append(surface,grid)}
  const terrain=['arch','pearl','plate']; // Stage 7, world 2
  for(let r=0;r<l.rows;r++)for(let c=0;c<l.cols;c++){
   const key=r+','+c,g=l.gates[key],haz=l.hazards[key],goal=key===l.goal.join(',');
@@ -38,18 +47,19 @@ function mount(l,host,act,button) {
   b.className=g?'gate':'current';
   if(g){
    const img=document.createElement('img');
-   img.className='coral-gate';img.alt='';img.draggable=false;
+   img.className='coral-gate';img.alt='';img.draggable=false;b.dataset.group=String(g[0]);if(ART)late(ART.dir+'gate_frame.webp',u=>{img.src=u});
    const label=document.createElement('span');
    label.textContent=ar[g[0]];
    b.style.setProperty('--team',['#336253','#923b29','#633f82','#965813','#174e79'][g[0]]);
    b.append(img,arrow((l.initial[g[0]]+g[1])%4),label);
   }else if(haz){
-   b.classList.add('reef-'+terrain[(r+c)%terrain.length],haz==='whirlpool.png'?'whirlpool':'rock');
+   if(ART){b.classList.add(haz==='whirlpool.png'?'whirlpool':'rock');const h=document.createElement('img');h.className='hazard-art';h.alt='';h.draggable=false;late(haz==='whirlpool.png'?'assets/f100/shared/whirl.webp':(ART.props?ART.props[key]:ART.dir+'obstacle_a.webp'),u=>{h.src=u});b.append(h)}
+   else b.classList.add('reef-'+terrain[(r+c)%terrain.length],haz==='whirlpool.png'?'whirlpool':'rock');
    b.setAttribute('role','img');
    b.setAttribute('aria-label',haz==='whirlpool.png'?'دوّامة':'صخرة');
   }else if(goal){
    const img=document.createElement('img');
-   img.src=assetBase+'assets/g5/pearl_shell_goal.webp';img.alt='الصدفة';b.append(img);
+   if(ART){late(ART.dir+'goal.webp',u=>{img.src=u});const badge=document.createElement('img');badge.className='goalmark';badge.alt='';late('assets/f100/markers/goal_target.webp',u=>{badge.src=u});b.append(img,badge)}else{img.src=assetBase+'assets/g5/pearl_shell_goal.webp';b.append(img)}img.alt='الصدفة';
   }else if(Number.isInteger(l.fixed[key])){
    b.setAttribute('role','img');b.setAttribute('aria-label','تيار إلى '+directions[l.fixed[key]]);
    b.append(arrow(l.fixed[key]));
@@ -67,7 +77,7 @@ function mount(l,host,act,button) {
   }
   b.dataset.cell=key;grid.append(b);
  }
- host.append(grid);
+ host.append(scene||grid);
  const launch=button('',()=>act({type:'launch'}),'launch');
  launch.className='launch';
  launch.innerHTML='<img src="'+assetBase+'assets/g5/jellyfish_launcher.webp" alt=""> <span>أطلق القنديل</span>';
@@ -124,14 +134,15 @@ function drawCurrent(trail,path,l){
   return {
     setState(raw,action,error){
       stopTravel();
+      const id=model.active(raw),stage=stageOf(id),level=stage.level;if(id!==MINE){MINE=id;ART=stage.art;refs=null;root.replaceChildren();root.classList.toggle('f100',!!ART)}
       const state=model.snapshot(raw);
-      const won=model.won(raw),active=state.mode==='expert'?{...level,...level.expert}:level;
+      const won=model.won(raw),active=state.mode==='expert'&&level.expert?{...level,...level.expert}:level;
       const hint=action.type==='hint';
       const note=error||(hint?model.hint(raw):'');
       const pose=won?'success':hint?'thinking':state.kind==='error'?'concerned':'welcome';
-      if(!refs){const header=document.createElement('header'),portrait=document.createElement('img'),text=document.createElement('div'),title=document.createElement('h1'),instruction=document.createElement('p');portrait.alt='';title.textContent=level.title;instruction.textContent=level.instruction;text.append(title,instruction);header.append(text,portrait);
+      if(!refs){const header=document.createElement('header'),portrait=document.createElement('img'),text=document.createElement('div'),title=document.createElement('h1'),instruction=document.createElement('p');portrait.alt='';title.textContent=level.title;instruction.textContent=(ART?'المرحلة '+['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'].reduce((s,d,i)=>s.replaceAll(String(i),d),String(ORDER.indexOf(id)+1))+(stage.titleAr?' · '+stage.titleAr:'')+' — ':'')+level.instruction;text.append(title,instruction);header.append(text,portrait);
       const board=document.createElement('article');board.className='play';mount(active,board,send,button);
-      const status=document.createElement('div');status.className='message';status.setAttribute('role','status');const tools=document.createElement('div');tools.className='tools';for(const [type,label] of [['hint','تلميح'],['reset','إعادة']])tools.append(button(label,()=>send({type}),type));const footer=document.createElement('footer');footer.append(status,tools);const choices=document.createElement('div');choices.className='expert-choices';choices.setAttribute('role','group');choices.setAttribute('aria-label','اختر التحدي قبل اللعب');for(const [id,label] of [['classic','التحدي الأصلي'],['expert','المحترفون']]){const b=button(label,()=>send({type:'challenge',mode:id}));b.dataset.challenge=id;choices.append(b)}root.replaceChildren(header,choices,board,footer);
+      const status=document.createElement('div');status.className='message';status.setAttribute('role','status');const tools=document.createElement('div');tools.className='tools';for(const [type,label,action] of [['hint','تلميح','hint'],['reset','إعادة','resetStage']])tools.append(button(label,()=>send({type:action}),type));const footer=document.createElement('footer');footer.append(status,tools);const choices=document.createElement('div');choices.className='expert-choices';choices.setAttribute('role','group');choices.setAttribute('aria-label','اختر التحدي قبل اللعب');for(const [id,label] of [['classic','التحدي الأصلي'],['expert','المحترفون']]){const b=button(label,()=>send({type:'challenge',mode:id}));b.dataset.challenge=id;choices.append(b)}if(!level.expert)choices.hidden=true;root.replaceChildren(header,choices,board,footer);
       const grid=board.querySelector('.oceangrid');
       const trail=document.createElement('div');
       trail.className='flow-trace';
@@ -164,7 +175,7 @@ function drawCurrent(trail,path,l){
         }
         const checkpoint=b.querySelector('.checkpoint');
         attr(b,'aria-label','بوابة '+ar[g[0]]+'، اتجاه '+directions[angle]+(checkpoint?'، محطة '+checkpoint.textContent:'')+(key===level.start.join(',')?'، بدء':''));
-        attr(b.querySelector('.coral-gate'),'src',assetBase+'assets/g5/'+(visited.has(key)?'coral_gate_open':'coral_gate_closed')+'.webp');
+        if(!ART)attr(b.querySelector('.coral-gate'),'src',assetBase+'assets/g5/'+(visited.has(key)?'coral_gate_open':'coral_gate_closed')+'.webp');
       });
       drawCurrent(refs.trail,last,active);
       if(action.type==='launch'&&state.attempts>priorAttempts&&last.length>1&&allowMotion()&&typeof refs.traveller.animate==='function'){const motion=coralTravel(last,active.cols,active.rows),frames=laidOutFrames(last,motion);refs.traveller.hidden=refs.bubbles.hidden=false;
@@ -176,7 +187,7 @@ function drawCurrent(trail,path,l){
           if(step>=0)arrivals.push(badge.animate([{scale:1},{scale:1.35,filter:'brightness(1.45)'},{scale:1}],{delay:Math.max(0,motion.duration*step/(last.length-1)-110),duration:220}));
         }
         const effect=refs.traveller.animate(frames,{duration:motion.duration,easing:'linear'});travelEffect=effect;effect.finished.then(()=>{if(travelEffect===effect)stopTravel()}).catch(()=>{});}priorAttempts=state.attempts;prop(refs.small,'textContent',`المحاولات المتبقية: ${(active.maxAttempts??3)-state.attempts} • المحطات: ١ ← ٢ ← ٣`);
-      attr(refs.portrait,'src',assetBase+'assets/'+level.character+'_'+pose+'.png');refs.board.querySelectorAll('button').forEach(b=>prop(b,'disabled',won||state.attempts>=(active.maxAttempts??3)));prop(refs.status,'textContent',won?'أحسنت!':note||state.feedback||'تأمل القرائن قبل الاختيار.');root.dataset.state=won?'success':state.kind;refs.status.dataset.phase=won?'success':hint?'hint':error||state.kind==='error'?'error':'interact';
+      attr(refs.portrait,'src',assetBase+'assets/'+(level.character||'ward')+'_'+pose+'.png');refs.board.querySelectorAll('button').forEach(b=>prop(b,'disabled',won||state.attempts>=(active.maxAttempts??3)));prop(refs.status,'textContent',won?'أحسنت!':note||state.feedback||'تأمل القرائن قبل الاختيار.');root.dataset.state=won?'success':state.kind;refs.status.dataset.phase=won?'success':hint?'hint':error||state.kind==='error'?'error':'interact';
     },
     dispose(){stopTravel();for(const animation of root.getAnimations({subtree:true}))animation.cancel();root.replaceChildren();}
   };

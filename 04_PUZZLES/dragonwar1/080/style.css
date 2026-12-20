@@ -132,3 +132,17 @@ html,body{background:#f5f1e7;color:#382c25}h1{color:#174d49;font-size:24px}butto
 #app .oceangrid :is(.reef-arch,.reef-pearl,.reef-plate){background-image:none}
 #app .oceangrid :is(.whirlpool,.rock)::after{background-image:url(assets/w02-mythic-r05/whirl.webp)}
 #app .oceangrid .rock::after{background-image:url(assets/w02-mythic-r05/rock.webp)}
+
+/* FINAL100 new stages: square stage scene (R06 background), opaque surface and the live grid in the board rect; the
+   stage's gate frame (never rotated, never over the live arrow), R07 hazards, the stage goal with the R08 goal badge.
+   Live arrows, group numbers/colours and station numbers are the board's existing indicators. */
+#app .coral-scene{position:relative;width:100%;max-width:430px;aspect-ratio:1;flex:none;border-radius:14px;overflow:hidden;background:#cfe6e4 center/cover no-repeat;box-shadow:0 2px 10px #1d4b5233}
+#app .coral-scene .coral-surface{position:absolute;object-fit:cover;pointer-events:none;user-select:none}
+#app .coral-scene .coral-surface:not([src]),#app .coral-scene img:not([src]){visibility:hidden}
+#app .coral-scene .oceangrid{position:absolute!important;max-width:none;aspect-ratio:auto;background:none!important;box-shadow:inset 0 0 0 1px #2f5d5a66!important;border-radius:0!important;border:0!important}
+#app .coral-scene .oceangrid::before,#app .coral-scene .oceangrid::after{content:none!important}
+#app .coral-scene .oceangrid :is(.whirlpool,.rock)::after{content:none!important}
+#app .coral-scene .oceangrid :is(.gate,.current){min-width:0;min-height:0}
+#app .coral-scene .oceangrid .hazard-art{position:absolute;inset:auto;width:var(--fit,85%);height:var(--fit,85%);object-fit:contain;pointer-events:none;z-index:1}
+#app .coral-scene .oceangrid .goalmark{position:absolute;right:2%;top:2%;width:38%!important;height:38%!important;z-index:3;filter:drop-shadow(0 1px 1px #0007)}
+#app .coral-scene .oceangrid .gate img.coral-gate{opacity:.9}
