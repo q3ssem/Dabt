@@ -33,7 +33,7 @@ export function createDriver({target,signal,services,verifiedResources,scope}){
  let markFx=null;
  function clearMark(){markFx?.remove();markFx=null;}
  function markAction(cell,kind){
-  clearMark();if(!view||!cell||doc.defaultView?.matchMedia?.('(prefers-reduced-motion: reduce)').matches)return;
+  clearMark();if(!view||!cell||doc.documentElement.dataset.motion==='reduce'||doc.defaultView?.matchMedia?.('(prefers-reduced-motion: reduce)').matches)return;
   const button=view.grid.querySelector('[data-cell="'+cell.join()+'"]');if(!button)return;
   const fx=label('i',null,'atlas-mark atlas-mark-'+kind);fx.setAttribute('aria-hidden','true');button.append(fx);markFx=fx;
   fx.addEventListener('animationend',()=>{fx.remove();if(markFx===fx)markFx=null},{once:true});

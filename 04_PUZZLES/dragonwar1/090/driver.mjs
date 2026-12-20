@@ -4,7 +4,7 @@ import {styles} from './style.mjs';
 import {initial,recordOf,run,route,stageOf,transition,validateState,won,ar} from './engine.mjs';
 const NS='http://www.w3.org/2000/svg';
 const clone=x=>structuredClone(x);
-const reduced=()=>globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches===true;
+const reduced=()=>globalThis.document?.documentElement?.dataset.motion==='reduce'||globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches===true;
 export function createDriver({target,signal,services,verifiedResources}){
  const doc=target.ownerDocument;
  let saved=initial(),root=null,view=null,epoch=0,stageAbort=null,frame=null,delay=null,menuOpen=false,status=''; const stageURL=new Map();
@@ -74,6 +74,10 @@ export function createDriver({target,signal,services,verifiedResources}){
   const duration=Math.min(890,Math.max(450,total*.25));let start=null;
   const tick=t=>{
    if(at!==epoch||signal.aborted)return;
+   if(reduced()){
+    frame=null;trail.removeAttribute('stroke-dasharray');trail.removeAttribute('stroke-dashoffset');
+    fx.replaceChildren(trail,image('shared/splash',...end,80));return;
+   }
    start??=t;const f=Math.min(1,(t-start)/duration);
    // Short acceleration at release, then an even flow through every corner.
    const travelled=total*(f<.16?f*f/(.16*1.84):(2*f-.16)/1.84);
@@ -90,7 +94,7 @@ export function createDriver({target,signal,services,verifiedResources}){
  }
  function refresh(rebuildMenu=false){
   if(!view)return;const st=stageOf(saved.active),r=recordOf(saved),v=run(st,r.journal),g=art.bindings[st.id];
-  view.wrap.dataset.gardenWon=String(v.won);view.wrap.dataset.gardenActive=st.id;view.status.textContent=status;
+  view.wrap.dataset.motionReduced=String(reduced());view.wrap.dataset.gardenWon=String(v.won);view.wrap.dataset.gardenActive=st.id;view.status.textContent=status;
   view.stock.textContent='الماء '+ar(st.sourceUnits-v.spent)+' من '+ar(st.sourceUnits);view.budget.textContent='التبديلات المتاحة '+ar(st.turnBudget-v.turns)+' من '+ar(st.turnBudget);
   view.pulse.disabled=v.won;view.undo.disabled=!r.journal.length||v.won;view.reset.disabled=!r.journal.length||v.won;
   view.title.textContent=st.titleAr+' · '+ar(st.order)+'/١٠';view.menu.hidden=!menuOpen;view.pick.setAttribute('aria-expanded',String(menuOpen));

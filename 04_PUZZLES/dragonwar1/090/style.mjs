@@ -6,6 +6,8 @@ section{max-width:670px;margin:auto;text-align:center;isolation:isolate;
  background-size:cover;background-position:50% 88%;border-radius:12px;color:#263f34}
 .hd,.metrics,.groups,.ops,.status,.win,.legend,.stage-buttons{padding-inline:5px}
 .garden-rotor{transform-box:fill-box;transform-origin:center;transition:transform .22s cubic-bezier(.22,.82,.3,1.12)}
+section[data-motion-reduced=true] .garden-rotor{transition:none}
+section[data-motion-reduced=true] .garden-ripple{animation:none}
 .garden-ripple{transform-box:fill-box;transform-origin:center;animation:garden-ripple .4s ease-out both}
 @keyframes garden-ripple{from{opacity:.85;transform:scale(.55)}to{opacity:0;transform:scale(2)}}
 button,summary{font:inherit;color:inherit;cursor:pointer}
@@ -29,7 +31,7 @@ button:disabled{opacity:.56;cursor:default}
 .win{font-weight:bold;color:#18593f}.vis-text{font:600 36px system-ui,sans-serif;paint-order:stroke;stroke:#fffbec;stroke-width:6px;fill:#1d3b35;stroke-linejoin:round}
 @media(min-width:550px) and (orientation:landscape){
  section{max-width:850px;display:grid;grid-template-columns:minmax(250px,1fr) minmax(0,1.2fr);grid-template-areas:'hd board' 'menu board' 'metrics board' 'groups board' 'ops board' 'status board' 'win board' 'legend board';column-gap:8px;align-content:start;align-items:center}
- .visual{grid-area:board;width:min(100%,max(235px,73svh));margin-block:0}
+ .visual{grid-area:board;width:min(100%,max(215px,70svh));margin-block:0}
  .hd{grid-area:hd}.stage-buttons{grid-area:menu}.metrics{grid-area:metrics}.groups{grid-area:groups}.ops{grid-area:ops}.status{grid-area:status}.win{grid-area:win}.legend{grid-area:legend;width:100%}
 }
 @media(prefers-contrast:more){section{background-image:none}button{border-width:2px}}

@@ -46,6 +46,8 @@ button:disabled{opacity:.48;cursor:default}
 .scene .ground{object-fit:contain}
 .boat{transform-origin:50% 65%}
 .boat[data-voyage]{will-change:transform}
+.boat[data-facing=west] .hull{transform:scaleX(-1)}
+.boat[data-facing=west] .guide{left:auto;right:4%}
 .boat .wake,.boat .ripple{animation:caravan-wash .56s ease-out both}
 @keyframes caravan-wash{0%{opacity:0}30%{opacity:.9}100%{opacity:.15}}
 .tray{grid-template-columns:repeat(auto-fit,minmax(min(100%,48px),1fr));gap:4px}

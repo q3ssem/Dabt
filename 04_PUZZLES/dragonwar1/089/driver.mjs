@@ -20,7 +20,21 @@ export function createDriver({target,signal,services,verifiedResources}){
   return n;
  }
  const place=(n,x,y,w,h)=>{Object.assign(n.style,{left:(x*100)+'%',top:(y*100)+'%',width:(w*100)+'%',height:(h*100)+'%'});return n};
- // Rendering only. Docks and payloads come from the unchanged stage bindings.
+ // West/east are physical positions in the painted water, not inline-start/end:
+ // the Arabic UI stays RTL, but the start jetty always sits on the left.
+ // All ten original landscapes have the same clear mid-water corridor. Keep the
+ // horizon and every sprite upright; only their presentation anchors change.
+ function crossingArt(g){
+  const original=art[g.id];
+  return {...original,banks:original.banks.map(bank=>{
+   const west=bank.id===g.startBank,east=bank.id===g.goalBank;
+   const x=west?.205:east?.795:.5;
+   return {...bank,dock:[x,.535],
+    landing:west?[.13,.637]:east?[.87,.637]:[.5,.405],
+    cargoRect:west?[.025,.76,.43,.19]:east?[.545,.76,.43,.19]:[.365,.32,.27,.105]};
+  })};
+ }
+ // Rendering only. Source imagery and game topology never change.
  let flight=null;
  function motionChanged(){if(motion.matches&&anim){anim=null;cancelFlight();if(root)render()}}
  function cancelFlight(){if(flight){flight.cancel();flight=null}}
@@ -28,7 +42,7 @@ export function createDriver({target,signal,services,verifiedResources}){
   const old=binding.banks[trip.from].dock,now=binding.banks[trip.to].dock;
   const dx=old[0]-now[0],dy=old[1]-now[1],distance=Math.hypot(dx,dy);
   if(!boat.animate||!distance){queueMicrotask(finish);return}
-  const [w,h]=binding.boatSizeNormalized,driftSign=dy>=0?1:-1;
+  const [w,h]=binding.boatSizeNormalized,driftSign=(now[0]>=old[0]?1:-1);
   // Relative transforms preserve the 1:1 map and resize with it. The hull, guide,
   // wake and passengers ride the very same layer; there is no per-frame layout.
   const frame=(offset,remaining,drift,bob,roll)=>({
@@ -46,28 +60,30 @@ export function createDriver({target,signal,services,verifiedResources}){
  function makeBoat(group,binding,p,cargo){
   const slot=binding.banks[p.boat],boat=place(el('div',null,'boat'),slot.dock[0],slot.dock[1],...binding.boatSizeNormalized);
   boat.dataset.boat=String(p.boat);
-  if(anim){const wake=place(pic('shared/wake','prop wake'),.50,.86,.88,.45),ripple=place(pic('shared/ripple','prop ripple'),.49,.65,1.08,.65);boat.append(wake,ripple)}
+  if(anim){const wakeX=p.boat>anim.from?.19:.81;const wake=place(pic('shared/wake','prop wake'),wakeX,.67,.53,.31),ripple=place(pic('shared/ripple','prop ripple'),.49,.65,1.08,.65);boat.append(wake,ripple)}
   boat.append(pic(binding.boatAsset,'hull'));
   const guide=pic(anim||cargo.length?binding.seatedGuideAsset:binding.guideAsset,'guide');boat.append(guide);
   cargo.forEach((id,i)=>{const a=binding.boatCargoAnchors[i];if(a){if(!anim)boat.append(place(pic('shared/selection_ring'),a[0],a[1]+.12,.33,.44));boat.append(place(pic(binding.cargoAssets[id]),a[0],a[1],.33,.55))}});
   group.append(boat);return boat;
  }
  function paintBoard(g,p){
-  const b=art[g.id],scene=el('div',null,'scene');scene.setAttribute('role','img');
-  const summary=b.banks.map(bank=>bname(g,bank.id)+': '+g.entities.filter((_,i)=>p.positions[i]===bank.id).map(e=>e.labelAr).join('، '));scene.setAttribute('aria-label',summary.join('؛ '));
+  const b=crossingArt(g),scene=el('div',null,'scene');scene.setAttribute('role','img');
+  const summary=b.banks.map(bank=>bname(g,bank.id)+': '+g.entities.filter((_,i)=>p.positions[i]===bank.id).map(e=>e.labelAr).join('، '));scene.setAttribute('aria-label','مرسى البداية يسارًا ومرسى الوصول يمينًا. '+summary.join('؛ '));
   scene.append(pic(b.assets.background,'ground'));
   const scenery=el('div',null,'layer'),animals=el('div',null,'layer');scene.append(scenery,animals);
   for(const bank of b.banks){
-   const [x,y]=bank.dock;
+   const [x,y]=bank.landing;
    const prop=bank.id===0?b.assets.dock_near:bank.id===g.goalBank?b.assets.dock_far:b.assets.island;
-   if(prop)scenery.append(place(pic(prop),x,y,bank.islandAsset?.33:.43,bank.islandAsset?.24:.21));
-   if(bank.id===0&&b.assets.mooring)scenery.append(place(pic(b.assets.mooring),.25,.70,.12,.12));
+   if(prop)scenery.append(place(pic(prop),x,y,bank.islandAsset?.30:.31,bank.islandAsset?.23:.29));
+   if(bank.id===0&&b.assets.mooring)scenery.append(place(pic(b.assets.mooring),.035,.656,.081,.081));
    const occupants=g.entities.map((e,i)=>({e,i})).filter(({e,i})=>p.positions[i]===bank.id&&!selection.has(e.id)&&!anim?.cargo.includes(e.id));
-   const [l,t,w,h]=bank.cargoRect,cols=Math.max(1,Math.min(5,occupants.length)),rows=Math.ceil(occupants.length/cols);
+   const [l,t,w,h]=bank.cargoRect,cols=Math.max(1,Math.min(4,occupants.length)),rows=Math.ceil(occupants.length/cols);
    occupants.forEach(({e},j)=>{const row=Math.floor(j/cols),inRow=Math.min(cols,occupants.length-row*cols),width=w/cols;
     animals.append(place(pic(b.cargoAssets[e.id]),l+w/2+(j%cols-(inRow-1)/2)*width,t+(row+.5)*h/rows,Math.min(width,.2),Math.min(h/rows,.18)))});
   }
   const arriving=anim&&anim.stage===g.id,boat=makeBoat(animals,b,p,arriving?anim.cargo:[...selection]);
+  const journal=recordOf(saved).journal,lastFrom=journal.length>1?journal[journal.length-2].toBank:g.startBank;
+  boat.dataset.facing=p.boat<lastFrom?'west':'east';
   if(arriving){
    const acceptedAnim=anim;boat.dataset.voyage='';
    animatePassage(boat,b,acceptedAnim,()=>{if(!signal.aborted&&anim===acceptedAnim){anim=null;if(host)render()}});
@@ -94,12 +110,12 @@ export function createDriver({target,signal,services,verifiedResources}){
   const tray=el('div',null,'tray');tray.setAttribute('role','group');tray.setAttribute('aria-label','حمولة مرسى القارب');
   g.entities.forEach((e,i)=>{if(p.positions[i]!==p.boat)return;
    const choose=btn(null,()=>{if(selection.has(e.id))selection.delete(e.id);else selection.add(e.id);feedback='';invalid=[];anim=null;render()});
-   choose.dataset.cargo=e.id;choose.disabled=done;choose.dataset.conflict=String(invalid.includes(e.id));choose.setAttribute('aria-pressed',String(selection.has(e.id)));choose.setAttribute('aria-label',e.labelAr+'، الوزن '+num(e.weight));const mass=el('small',num(e.weight),'cargo-weight');mass.setAttribute('aria-hidden','true');choose.append(pic(b.cargoAssets[e.id],'cargo-icon'),mass,el('span',e.labelAr,'cargo-name'));tray.append(choose)});
+   choose.dataset.cargo=e.id;choose.disabled=done||!!anim;choose.dataset.conflict=String(invalid.includes(e.id));choose.setAttribute('aria-pressed',String(selection.has(e.id)));choose.setAttribute('aria-label',e.labelAr+'، الوزن '+num(e.weight));const mass=el('small',num(e.weight),'cargo-weight');mass.setAttribute('aria-hidden','true');choose.append(pic(b.cargoAssets[e.id],'cargo-icon'),mass,el('span',e.labelAr,'cargo-name'));tray.append(choose)});
   host.append(tray);
   const helm=el('div',null,'helm');const dest=el('div',null,'destination');dest.append(el('span','إلى:'));
-  for(const id of g.connections[p.boat]){const d=btn(bname(g,id),()=>{destination=id;feedback='';invalid=[];anim=null;render()});d.dataset.dest=String(id);d.disabled=done;d.setAttribute('aria-pressed',String(destination===id));dest.append(d)}helm.append(dest);
+  for(const id of g.connections[p.boat]){const d=btn(bname(g,id),()=>{destination=id;feedback='';invalid=[];anim=null;render()});d.dataset.dest=String(id);d.disabled=done||!!anim;d.setAttribute('aria-pressed',String(destination===id));dest.append(d)}helm.append(dest);
   const actions=el('div',null,'actions');
-  const sail=btn('أبحر',()=>services.dispatch({type:'sail',toBank:destination,cargo:[...selection]}),'primary');sail.dataset.sail='';sail.disabled=done||destination===null;
+  const sail=btn('أبحر',()=>services.dispatch({type:'sail',toBank:destination,cargo:[...selection]}),'primary');sail.dataset.sail='';sail.disabled=done||!!anim||destination===null;
   const undo=btn('تراجع',()=>services.dispatch({type:'undo'}));undo.dataset.undo='';undo.disabled=!r.journal.length;
   const reset=btn('إعادة',()=>services.dispatch({type:'reset'}));reset.dataset.reset='';reset.disabled=!r.journal.length&&!selection.size;actions.append(sail,undo,reset);helm.append(actions);host.append(helm);
   const msg=el('p',anim?'القافلة تبحر إلى المرسى.':done?'وصلت القافلة كاملة. كل رحلة كانت جزءًا من الخطة.':feedback||'رتّب الحمولة وفكّر فيما ستتركه خلفك.','status');msg.setAttribute('role','status');msg.setAttribute('aria-live','polite');msg.dataset.status='';host.append(msg);
