@@ -9000,29 +9000,139 @@
       "bytes": 102404
      },
      {
-      "path": "04_PUZZLES/dragonwar1/080/assets/f100/shared/arrow.webp",
-      "sha256": "e6c0167beb4da7be6284c5cfb1916bbb58ce49894fd7d5f55fa0662ddf97e224",
-      "bytes": 12080
+      "path": "04_PUZZLES/dragonwar1/080/assets/bg_paper.jpg",
+      "sha256": "d6bfd956a85d4d1ec550596b64280a19ba4239cf6a4c75b7aff6f41e4fe73609",
+      "bytes": 54360
      },
      {
-      "path": "04_PUZZLES/dragonwar1/080/assets/f100/shared/bubbles.webp",
-      "sha256": "8a2e5e80235f25af97b6d994dd648a32a1c84dabf7bfbda933ee1ca4ae2d1cb3",
-      "bytes": 7456
+      "path": "04_PUZZLES/dragonwar1/080/assets/coral_ring.png",
+      "sha256": "b023fb6b1ad9337c59b4f4cdde1f4aa3c5596077197f36f31a65316f641e2a4c",
+      "bytes": 19468
      },
      {
-      "path": "04_PUZZLES/dragonwar1/080/assets/f100/shared/creature_01.webp",
-      "sha256": "35d1d6d46e7a75fe1903cdf28b509f1e38f325ce06e751b13902f07bd1a2b740",
-      "bytes": 43308
+      "path": "04_PUZZLES/dragonwar1/080/assets/coral_rock.png",
+      "sha256": "6a4a5c427708e361bf2ba56560a1bd919cfacfcc9a0df382001d1a0ce8b773c8",
+      "bytes": 20240
      },
      {
-      "path": "04_PUZZLES/dragonwar1/080/assets/f100/shared/reef_pearl.webp",
-      "sha256": "c737a21771b8839ed7f73b22d1f70f6eba8121223b66b01517175e5b22f8a8cb",
-      "bytes": 41354
+      "path": "04_PUZZLES/dragonwar1/080/assets/g5/coral_gate_closed.webp",
+      "sha256": "bdd18efc25b63ef2e78733082521148678cd68a3383bcd21087526e086ced2af",
+      "bytes": 48404
      },
      {
-      "path": "04_PUZZLES/dragonwar1/080/assets/f100/shared/stream.webp",
-      "sha256": "336de60943bb8066d9736f92520b92d030691347574364e81acfd401499c1fe2",
-      "bytes": 11602
+      "path": "04_PUZZLES/dragonwar1/080/assets/g5/coral_gate_open.webp",
+      "sha256": "2a3dafc66ad3b2d1e406cd3c0a4fe49ff385dc39dde66a8e59556649bd1245fa",
+      "bytes": 42692
+     },
+     {
+      "path": "04_PUZZLES/dragonwar1/080/assets/g5/jellyfish_launcher.webp",
+      "sha256": "bc30c8d940c13f5901e7544c83af2144c74926d97726eac3d2d1c2b22d0eeb53",
+      "bytes": 32766
+     },
+     {
+      "path": "04_PUZZLES/dragonwar1/080/assets/g5/pearl_shell_goal.webp",
+      "sha256": "8c63d16fb0333d5f6e637be4722292abade8d03a261c0b2569c55f203f24c1da",
+      "bytes": 33618
+     },
+     {
+      "path": "04_PUZZLES/dragonwar1/080/assets/g5/station_medallion.webp",
+      "sha256": "884bc1af59d6a831376c249a1b83e6b4ea42f93e6ef773a8d195ffd5df57bbd6",
+      "bytes": 35724
+     },
+     {
+      "path": "04_PUZZLES/dragonwar1/080/assets/jellyfish.png",
+      "sha256": "42f149e6833f1d34627ef9ff20c50482cb64de4a672d1f16ac1604d562e93fc3",
+      "bytes": 17444
+     },
+     {
+      "path": "04_PUZZLES/dragonwar1/080/assets/ocean_board.jpg",
+      "sha256": "ae824e05dfe8b520d8f97c8eb5b91c180bb34b7a0a00791d79ec687df2a33ea7",
+      "bytes": 193461
+     },
+     {
+      "path": "04_PUZZLES/dragonwar1/080/assets/pearl_clam.png",
+      "sha256": "41aa07675d5ec6b53608c4cbbd1b4d23e41590a9b09069b36b03ae4d0423a996",
+      "bytes": 20217
+     },
+     {
+      "path": "04_PUZZLES/dragonwar1/080/assets/success_scene.jpg",
+      "sha256": "0e9159181d6025358b716572ecf57225a523dbbbf1e454468a036f723d0f7414",
+      "bytes": 70601
+     },
+     {
+      "path": "04_PUZZLES/dragonwar1/080/assets/w02-mythic-r05/creature_01.webp",
+      "sha256": "984644f0257584a4112fbe67c8243ca9070a2064864999bbb642a56176b3d4c1",
+      "bytes": 160654
+     },
+     {
+      "path": "04_PUZZLES/dragonwar1/080/assets/w02-mythic-r05/flora_01.webp",
+      "sha256": "87b381b90439b957e67402c514d28ec24787dda0956cbd5245ab316a2dd507bc",
+      "bytes": 55726
+     },
+     {
+      "path": "04_PUZZLES/dragonwar1/080/assets/w02-mythic-r05/rock.webp",
+      "sha256": "17a90bacaa119ffcd8e5a8144691678d00a2bd3c73fcfc2452958617c216b5b6",
+      "bytes": 14054
+     },
+     {
+      "path": "04_PUZZLES/dragonwar1/080/assets/w02-mythic-r05/stage_01_background.webp",
+      "sha256": "00f830ffd9499aee5dca4ecd9e689d3dbe41cabe9bd8b3cab9aaa442dbebb883",
+      "bytes": 1373458
+     },
+     {
+      "path": "04_PUZZLES/dragonwar1/080/assets/w02-mythic-r05/stage_01_painting.webp",
+      "sha256": "7bac1a0d0002e2249a19ef99bf6612bd28d0afd9ced4b63796e2d92feb15e236",
+      "bytes": 409594
+     },
+     {
+      "path": "04_PUZZLES/dragonwar1/080/assets/w02-mythic-r05/whirl.webp",
+      "sha256": "46e88b3da1f157b74dbd19179a0ae379280ee97f65f2071e0220d95e8d4f801f",
+      "bytes": 16132
+     },
+     {
+      "path": "04_PUZZLES/dragonwar1/080/assets/w02-r06/arrow.webp",
+      "sha256": "541ce61c3d2ea90084ccb3917dd65e5d0e22e18e7199597c9ff59fcba829b268",
+      "bytes": 36972
+     },
+     {
+      "path": "04_PUZZLES/dragonwar1/080/assets/w02-r06/bubbles.webp",
+      "sha256": "6056effaeeeee9515cd0ac2e19d2a23e3bcd89b2645fa8ee4f609e309678f267",
+      "bytes": 13252
+     },
+     {
+      "path": "04_PUZZLES/dragonwar1/080/assets/w02-r06/reef_arch.webp",
+      "sha256": "8cf3aa2fdc06245b83b37f4276d21357e70e3f866de8a618d7fda47493a7d876",
+      "bytes": 69044
+     },
+     {
+      "path": "04_PUZZLES/dragonwar1/080/assets/w02-r06/reef_pearl.webp",
+      "sha256": "3f5b5e47e8ebb68fb011b11fce30a95b9e994f5b21cd79a8d59d72e908caf860",
+      "bytes": 68620
+     },
+     {
+      "path": "04_PUZZLES/dragonwar1/080/assets/w02-r06/reef_plate.webp",
+      "sha256": "afa905241ff4bd8abf92f7ce7a48e77bd3ba95c95118e4fd20ef69f96e5a9c9c",
+      "bytes": 66672
+     },
+     {
+      "path": "04_PUZZLES/dragonwar1/080/assets/w02-r06/rock.webp",
+      "sha256": "91b8b5ce70f75738ff8f20733ebfb0fc686802b4b9ac803c104fff7c7ef2085e",
+      "bytes": 99832
+     },
+     {
+      "path": "04_PUZZLES/dragonwar1/080/assets/w02-r06/stream.webp",
+      "sha256": "7dde412cd28e189c009cfcae29224384680f4f1c59165ad9af3a4cddd1817797",
+      "bytes": 62504
+     },
+     {
+      "path": "04_PUZZLES/dragonwar1/080/assets/w02-r06/whirl.webp",
+      "sha256": "b19f46eff9977b84b1d49470bf63a607ecde17dd51224ff91ca5b26881105278",
+      "bytes": 118986
+     },
+     {
+      "path": "04_PUZZLES/dragonwar1/080/assets/whirlpool.png",
+      "sha256": "7d3bb6885c9fafadb81419e3ef3fb96fe1c772988d97cc941444c99a3fcac83f",
+      "bytes": 28270
      }
     ],
     "audio": []

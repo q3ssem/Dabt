@@ -40,6 +40,7 @@ function mount(l,host,act,button) {
   const surface=document.createElement('img');surface.className='coral-surface';surface.alt='';surface.draggable=false;late(ART.dir+'surface.webp',u=>{surface.src=u});
   for(const e of [surface,grid]){e.style.left=RECT[0]*100+'%';e.style.top=RECT[1]*100+'%';e.style.width=RECT[2]*100+'%';e.style.height=RECT[3]*100+'%'}
   grid.classList.add('f100');grid.style.setProperty('--fit',Math.round(ART.fit*100)+'%');scene.append(surface,grid)}
+ const terrain=['arch','pearl','plate']; // Stage 7, world 2
  for(let r=0;r<l.rows;r++)for(let c=0;c<l.cols;c++){
   const key=r+','+c,g=l.gates[key],haz=l.hazards[key],goal=key===l.goal.join(',');
   const b=g?button('',()=>act({type:'rotate',g:g[0]}),'gate-'+g[0]+'-'+r+'-'+c):document.createElement('div');
@@ -52,12 +53,13 @@ function mount(l,host,act,button) {
    b.style.setProperty('--team',['#336253','#923b29','#633f82','#965813','#174e79'][g[0]]);
    b.append(img,arrow((l.initial[g[0]]+g[1])%4),label);
   }else if(haz){
-   if(ART){b.classList.add(haz==='whirlpool.png'?'whirlpool':'rock');const h=document.createElement('img');h.className='hazard-art';h.alt='';h.draggable=false;late(haz==='whirlpool.png'?'assets/f100/shared/whirl.webp':(ART.props?.[key]??(ART.sprites?ART.sprites[Object.keys(l.hazards).filter(k=>l.hazards[k]!=='whirlpool.png').indexOf(key)%ART.sprites.length]:ART.dir+'obstacle_a.webp')),u=>{h.src=u});b.append(h)}
+   if(ART){b.classList.add(haz==='whirlpool.png'?'whirlpool':'rock');const h=document.createElement('img');h.className='hazard-art';h.alt='';h.draggable=false;late(haz==='whirlpool.png'?'assets/f100/shared/whirl.webp':(ART.props?ART.props[key]:ART.dir+'obstacle_a.webp'),u=>{h.src=u});b.append(h)}
+   else b.classList.add('reef-'+terrain[(r+c)%terrain.length],haz==='whirlpool.png'?'whirlpool':'rock');
    b.setAttribute('role','img');
    b.setAttribute('aria-label',haz==='whirlpool.png'?'دوّامة':'صخرة');
   }else if(goal){
    const img=document.createElement('img');
-   if(ART){late(ART.dir+'goal.webp',u=>{img.src=u});const badge=document.createElement('img');badge.className='goalmark';badge.alt='';late('assets/f100/markers/goal_target.webp',u=>{badge.src=u});b.append(img,badge)}img.alt='الصدفة';
+   if(ART){late(ART.dir+'goal.webp',u=>{img.src=u});const badge=document.createElement('img');badge.className='goalmark';badge.alt='';late('assets/f100/markers/goal_target.webp',u=>{badge.src=u});b.append(img,badge)}else{img.src=assetBase+'assets/g5/pearl_shell_goal.webp';b.append(img)}img.alt='الصدفة';
   }else if(Number.isInteger(l.fixed[key])){
    b.setAttribute('role','img');b.setAttribute('aria-label','تيار إلى '+directions[l.fixed[key]]);
    b.append(arrow(l.fixed[key]));
@@ -78,7 +80,7 @@ function mount(l,host,act,button) {
  host.append(scene||grid);
  const launch=button('',()=>act({type:'launch'}),'launch');
  launch.className='launch';
- launch.innerHTML='<img alt=""> <span>أطلق القنديل</span>';late('assets/f100/shared/creature_01.webp',u=>{launch.querySelector('img').src=u});
+ launch.innerHTML='<img src="'+assetBase+'assets/g5/jellyfish_launcher.webp" alt=""> <span>أطلق القنديل</span>';
  host.append(launch);
  const p=document.createElement('div');p.className='small';host.append(p);
 }
@@ -132,7 +134,7 @@ function drawCurrent(trail,path,l){
   return {
     setState(raw,action,error){
       stopTravel();
-      const id=model.active(raw),stage=stageOf(id),level=stage.level;if(id!==MINE){MINE=id;ART=stage.art;refs=null;root.replaceChildren();root.classList.add('f100');for(const [k,n] of [['--coral-arrow','arrow'],['--coral-stream','stream'],['--coral-bubbles','bubbles'],['--coral-pearl','reef_pearl']])late('assets/f100/shared/'+n+'.webp',u=>root.style.setProperty(k,`url("${u}")`))}
+      const id=model.active(raw),stage=stageOf(id),level=stage.level;if(id!==MINE){MINE=id;ART=stage.art;refs=null;root.replaceChildren();root.classList.toggle('f100',!!ART)}
       const state=model.snapshot(raw);
       const won=model.won(raw),active=state.mode==='expert'&&level.expert?{...level,...level.expert}:level;
       const hint=action.type==='hint';
@@ -147,7 +149,7 @@ function drawCurrent(trail,path,l){
       trail.setAttribute('aria-hidden','true');
       const traveller=document.createElement('img');
       traveller.className='coral-traveller';
-      late('assets/f100/shared/creature_01.webp',u=>{traveller.src=u});
+      traveller.src=assetBase+'assets/g5/jellyfish_launcher.webp';
       traveller.alt='';traveller.draggable=false;traveller.hidden=true;
       const bubbles=document.createElement('div');
       bubbles.className='coral-bubbles'; bubbles.hidden=true;
@@ -173,6 +175,7 @@ function drawCurrent(trail,path,l){
         }
         const checkpoint=b.querySelector('.checkpoint');
         attr(b,'aria-label','بوابة '+ar[g[0]]+'، اتجاه '+directions[angle]+(checkpoint?'، محطة '+checkpoint.textContent:'')+(key===level.start.join(',')?'، بدء':''));
+        if(!ART)attr(b.querySelector('.coral-gate'),'src',assetBase+'assets/g5/'+(visited.has(key)?'coral_gate_open':'coral_gate_closed')+'.webp');
       });
       drawCurrent(refs.trail,last,active);
       if(action.type==='launch'&&state.attempts>priorAttempts&&last.length>1&&allowMotion()&&typeof refs.traveller.animate==='function'){const motion=coralTravel(last,active.cols,active.rows),frames=laidOutFrames(last,motion);refs.traveller.hidden=refs.bubbles.hidden=false;
