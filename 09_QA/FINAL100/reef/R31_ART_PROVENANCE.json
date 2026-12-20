@@ -1,0 +1,114 @@
+[
+ {
+  "runtime": "04_PUZZLES/dragonwar1/072/assets/r31/L01_scene.webp",
+  "sha256": "b1732a6774f3826f4166852f741a24694f65c2e1aa506ecdf6601abd5102aeaa",
+  "bytes": 2101564,
+  "release": "P26 R31 (owner decision 2026-12-20)",
+  "source": "P26_R31_PLAY.html (Drive 1H-OVwgfVy3uaSGJk8rifBBuQNmBLg4jz) :: assets/L01_scene.webp",
+  "sourceHtmlSha256": "dcd09473e4104c88583b8bba1bad72cf2ffd3ee14b1c2e6ac423dafb6b633d0c"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/072/assets/r31/L02_bay.webp",
+  "sha256": "c2991e895815647001065b165c54c991dc4f780d1b8b0db7aead508436459ef9",
+  "bytes": 224634,
+  "release": "P26 R31 (owner decision 2026-12-20)",
+  "source": "P26_R31_PLAY.html (Drive 1H-OVwgfVy3uaSGJk8rifBBuQNmBLg4jz) :: assets/L02_bay.webp",
+  "sourceHtmlSha256": "dcd09473e4104c88583b8bba1bad72cf2ffd3ee14b1c2e6ac423dafb6b633d0c"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/072/assets/r31/L02_purple_reef.webp",
+  "sha256": "6b6c13462371de85d09e31051054f314cd277cf16a388728c22775636cd80b24",
+  "bytes": 188378,
+  "release": "P26 R31 (owner decision 2026-12-20)",
+  "source": "P26_R31_PLAY.html (Drive 1H-OVwgfVy3uaSGJk8rifBBuQNmBLg4jz) :: assets/L02_purple_reef.webp",
+  "sourceHtmlSha256": "dcd09473e4104c88583b8bba1bad72cf2ffd3ee14b1c2e6ac423dafb6b633d0c"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/072/assets/r31/L02_red_reef.webp",
+  "sha256": "2a01904fbe32029dc6ab8aae5d64b2f66fd27923d42ea717cf8d0a9ff8e7d21e",
+  "bytes": 184006,
+  "release": "P26 R31 (owner decision 2026-12-20)",
+  "source": "P26_R31_PLAY.html (Drive 1H-OVwgfVy3uaSGJk8rifBBuQNmBLg4jz) :: assets/L02_red_reef.webp",
+  "sourceHtmlSha256": "dcd09473e4104c88583b8bba1bad72cf2ffd3ee14b1c2e6ac423dafb6b633d0c"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/072/assets/r31/L03_dhow.webp",
+  "sha256": "ff5642ed9ab98b7f80f4aeb9477e2f028fb0b512b83d186c9c9a0b5deb290dcb",
+  "bytes": 124470,
+  "release": "P26 R31 (owner decision 2026-12-20)",
+  "source": "P26_R31_PLAY.html (Drive 1H-OVwgfVy3uaSGJk8rifBBuQNmBLg4jz) :: assets/L03_dhow.webp",
+  "sourceHtmlSha256": "dcd09473e4104c88583b8bba1bad72cf2ffd3ee14b1c2e6ac423dafb6b633d0c"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/072/assets/r31/L05_wake.webp",
+  "sha256": "67778373e8f62be9f9276457c42f404b453eb54328f31daaa4cbe82fa50770d2",
+  "bytes": 138046,
+  "release": "P26 R31 (owner decision 2026-12-20)",
+  "source": "P26_R31_PLAY.html (Drive 1H-OVwgfVy3uaSGJk8rifBBuQNmBLg4jz) :: assets/L05_wake.webp",
+  "sourceHtmlSha256": "dcd09473e4104c88583b8bba1bad72cf2ffd3ee14b1c2e6ac423dafb6b633d0c"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/072/assets/r31/L06_splash.webp",
+  "sha256": "0896879add7bfb7083e37b92aa209101aed6ab35d5ca643fe14227dddc8ac9cc",
+  "bytes": 117538,
+  "release": "P26 R31 (owner decision 2026-12-20)",
+  "source": "P26_R31_PLAY.html (Drive 1H-OVwgfVy3uaSGJk8rifBBuQNmBLg4jz) :: assets/L06_splash.webp",
+  "sourceHtmlSha256": "dcd09473e4104c88583b8bba1bad72cf2ffd3ee14b1c2e6ac423dafb6b633d0c"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/072/assets/r31/R31_hint.webp",
+  "sha256": "b078914db8fe1cc0270eff2599d543d064571bfa39bbc0f59040e9f760c71784",
+  "bytes": 6420,
+  "release": "P26 R31 (owner decision 2026-12-20)",
+  "source": "P26_R31_PLAY.html (Drive 1H-OVwgfVy3uaSGJk8rifBBuQNmBLg4jz) :: assets/R31_hint.webp",
+  "sourceHtmlSha256": "dcd09473e4104c88583b8bba1bad72cf2ffd3ee14b1c2e6ac423dafb6b633d0c"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/072/assets/r31/R31_reset.webp",
+  "sha256": "4a0aaf4bc79c5456e682808474ef4fa18c787f60f6fefe0847ab71a693a1d2dc",
+  "bytes": 6784,
+  "release": "P26 R31 (owner decision 2026-12-20)",
+  "source": "P26_R31_PLAY.html (Drive 1H-OVwgfVy3uaSGJk8rifBBuQNmBLg4jz) :: assets/R31_reset.webp",
+  "sourceHtmlSha256": "dcd09473e4104c88583b8bba1bad72cf2ffd3ee14b1c2e6ac423dafb6b633d0c"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/072/assets/r31/R31_undo.webp",
+  "sha256": "efa7632f05af1f1c682c6280281dbbfa6976ddcb49fb492ea36f6c3e1a88ad22",
+  "bytes": 6480,
+  "release": "P26 R31 (owner decision 2026-12-20)",
+  "source": "P26_R31_PLAY.html (Drive 1H-OVwgfVy3uaSGJk8rifBBuQNmBLg4jz) :: assets/R31_undo.webp",
+  "sourceHtmlSha256": "dcd09473e4104c88583b8bba1bad72cf2ffd3ee14b1c2e6ac423dafb6b633d0c"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/072/assets/r31/UI_down.webp",
+  "sha256": "9c40992f26128a9032ee5b779a8060a317e36064c7bffeb7b2682540052469da",
+  "bytes": 7416,
+  "release": "P26 R31 (owner decision 2026-12-20)",
+  "source": "P26_R31_PLAY.html (Drive 1H-OVwgfVy3uaSGJk8rifBBuQNmBLg4jz) :: assets/UI_down.webp",
+  "sourceHtmlSha256": "dcd09473e4104c88583b8bba1bad72cf2ffd3ee14b1c2e6ac423dafb6b633d0c"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/072/assets/r31/UI_left.webp",
+  "sha256": "8611921936940ca666340094a701b955199155df7afe719d01c05e66e7d04f16",
+  "bytes": 7546,
+  "release": "P26 R31 (owner decision 2026-12-20)",
+  "source": "P26_R31_PLAY.html (Drive 1H-OVwgfVy3uaSGJk8rifBBuQNmBLg4jz) :: assets/UI_left.webp",
+  "sourceHtmlSha256": "dcd09473e4104c88583b8bba1bad72cf2ffd3ee14b1c2e6ac423dafb6b633d0c"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/072/assets/r31/UI_right.webp",
+  "sha256": "517912828d105bd128bd351eb733b88a874b5efd101cf011a7daa7241d933327",
+  "bytes": 7346,
+  "release": "P26 R31 (owner decision 2026-12-20)",
+  "source": "P26_R31_PLAY.html (Drive 1H-OVwgfVy3uaSGJk8rifBBuQNmBLg4jz) :: assets/UI_right.webp",
+  "sourceHtmlSha256": "dcd09473e4104c88583b8bba1bad72cf2ffd3ee14b1c2e6ac423dafb6b633d0c"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/072/assets/r31/UI_up.webp",
+  "sha256": "f4a3d623c94e6fa4a22955d1f59f675c78ce3131a19035df08910f25a2a54066",
+  "bytes": 7402,
+  "release": "P26 R31 (owner decision 2026-12-20)",
+  "source": "P26_R31_PLAY.html (Drive 1H-OVwgfVy3uaSGJk8rifBBuQNmBLg4jz) :: assets/UI_up.webp",
+  "sourceHtmlSha256": "dcd09473e4104c88583b8bba1bad72cf2ffd3ee14b1c2e6ac423dafb6b633d0c"
+ }
+]

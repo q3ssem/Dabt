@@ -24,7 +24,22 @@ function authoredView(L,engine,act,play,listen,stage){
  const img=(f,cls='')=>{let i=document.createElement('img');i.src=A+f;i.className=cls;i.alt='';i.draggable=false;return i;};
  function button(label,fn,cls=''){let b=document.createElement('button');b.type='button';b.className=cls;b.setAttribute('aria-label',label);b.addEventListener('click',fn);return b;}
  function build(){document.querySelector('h1').textContent=L.title;document.querySelector('#leader').src=A+L.leader+'_welcome.png';document.querySelector('#rules').textContent=L.number===72?('المرحلة '+ar(ORDER.indexOf(stage.id)+1)+(stage.titleAr?' · '+stage.titleAr:'')+' — ')+'اسحب القارب؛ ينزلق حتى الشعاب أو الحافة. بلغ الخليج في '+L.limit+' حركات.':L.number===73?'صِل المقاطع بتداخل رمزين، ثم اعكس اللحن إن كان طوله فرديًا.':'حرّك الأذرع لتطابق الرموز عند الأعلى. كل ذراع يحرّك حلقات مترابطة.';
- if(L.number===72&&stage.art){
+ if(L.number===72&&stage.art?.r31){
+  // P26 R31 skin on the original 6×7 board: scene behind the page, translucent sea grid, reefs, bay, dhow with wake/splash,
+  // compass and helper buttons. Only art changes; the moves still go through act() exactly as swipe/keys do.
+  const D=stage.art.dir,mine=stage.id,late=(p,apply)=>load(p).then(u=>{if(board.dataset.stage===mine)apply(u)},()=>{});
+  const art=(p,cls='')=>{let i=document.createElement('img');i.className=cls;i.alt='';i.draggable=false;late(D+p,u=>{i.src=u});return i};
+  board.className='reef-r31';board.dataset.stage=mine;root.classList.add('r31');
+  late(D+'L01_scene.webp',u=>root.style.setProperty('--r31-scene',`url("${u}")`));
+  for(const [k,f] of [['hint','R31_hint'],['undo','R31_undo'],['reset','R31_reset']])late(D+f+'.webp',u=>root.style.setProperty('--r31-'+k,`url("${u}")`));
+  const grid=document.createElement('div');grid.className='reef';board.append(grid);
+  for(let p=0;p<L.cols*L.rows;p++){let c=document.createElement('div');c.className='cell';c.dataset.cell=p;if(L.rocks.includes(p))c.append(art(L.rocks.indexOf(p)%2?'L02_purple_reef.webp':'L02_red_reef.webp','reefrock'));if(p===L.goal)c.append(art('L02_bay.webp','cove'));grid.append(c);}
+  let boat=document.createElement('div');boat.className='boat';boat.id='boat';boat.tabIndex=0;boat.setAttribute('role','img');boat.setAttribute('aria-label','القارب');
+  boat.append(art('L05_wake.webp','wake'),art('L03_dhow.webp','hull'),art('L06_splash.webp','splash'));boat.style.setProperty('--hull','40deg');grid.append(boat);
+  const compass=document.createElement('div');compass.className='r31-compass';compass.dir='ltr';compass.dataset.stage=mine;
+  for(const [d,name,label] of [[3,'left','يسار'],[0,'up','أعلى'],[2,'down','أسفل'],[1,'right','يمين']]){const b=button(label,()=>act({type:'move',value:d}));b.dataset.dir=name;b.textContent={left:'←',up:'↑',down:'↓',right:'→'}[name];late(D+'UI_'+name+'.webp',u=>{b.style.backgroundImage=`url("${u}")`});compass.append(b)}
+  board.after(compass);}
+ else if(L.number===72&&stage.art){
   // FINAL100 scene: stage background, opaque surface in RECT, live grid in RECT, the stage's blocking props, goal + R08 target badge, boat.
   const fa=stage.art,mine=stage.id,late=(p,apply)=>load(p).then(u=>{if(board.dataset.stage===mine)apply(u)},()=>{});
   const art=(p,cls='')=>{let i=document.createElement('img');i.className=cls;i.alt='';i.draggable=false;late(p,u=>{i.src=u});return i};
@@ -61,9 +76,10 @@ function authoredView(L,engine,act,play,listen,stage){
   const steps=(Math.abs(dx)+Math.abs(dy))/100,lean=(dx||dy)>0?-3:3;
   const curr=boat.animate([{transform:`translate(${dx}%,${dy}%) rotate(0deg)`},{transform:`translate(${dx*.78}%,${dy*.78}%) rotate(${lean}deg)`,offset:.32},{transform:'translate(0%,0%) rotate(0deg)'}],{duration:reefGlideDuration(steps),easing:'cubic-bezier(.22,.34,.29,1)'});
   glide=curr;curr.finished.then(()=>{if(glide===curr)glide=null}).catch(()=>{});
- }previous=s.pos;info.textContent=`الحركات ${s.moves} / ${L.limit}`;}else if(L.number===73){document.querySelector('#sequence').textContent=Array.from({length:L.length},(_,i)=>glyph[s.input[i]]||'·').join(' ');document.querySelector('#check').disabled=s.input.length!==L.length||s.submitted;info.textContent=`النغمات ${s.input.length} / ${L.length}`;}else{for(let r=0;r<3;r++)document.querySelector('#ring'+r).style.transform=`rotate(${s.offsets[r]*60}deg)`;info.textContent=`السحبات ${s.moves} / ${L.limit}`;}
+ }if(stage.art?.r31&&action.type==='move'&&Number.isInteger(action.value)){boat.style.setProperty('--hull',[-50,40,130,220][action.value]+'deg');if(changed&&motion()&&typeof boat.animate==='function'){const w=boat.querySelector('.wake'),sp=boat.querySelector('.splash');w?.animate([{opacity:.05},{opacity:.9,offset:.22},{opacity:0}],{duration:420});sp?.animate([{opacity:0},{opacity:0,offset:.6},{opacity:.85,offset:.75},{opacity:0}],{duration:620});}}
+ previous=s.pos;info.textContent=`الحركات ${s.moves} / ${L.limit}`;}else if(L.number===73){document.querySelector('#sequence').textContent=Array.from({length:L.length},(_,i)=>glyph[s.input[i]]||'·').join(' ');document.querySelector('#check').disabled=s.input.length!==L.length||s.submitted;info.textContent=`النغمات ${s.input.length} / ${L.length}`;}else{for(let r=0;r<3;r++)document.querySelector('#ring'+r).style.transform=`rotate(${s.offsets[r]*60}deg)`;info.textContent=`السحبات ${s.moves} / ${L.limit}`;}
  root.dataset.state=engine.isSolved()?'success':engine.failed()?'error':'playing';message.textContent=engine.isSolved()?'أحسنت!':engine.failed()?(L.number===73?'اللحن غير مطابق؛ تراجع وعدّل المحاولة.':'نفدت الحركات المتاحة؛ تراجع وجرّب مسارًا آخر.'):text;const hero=document.querySelector('#leader'),src=A+L.leader+'_'+(engine.isSolved()?'success':engine.failed()?'concerned':'welcome')+'.png';if(hero.getAttribute('src')!==src)hero.src=src;}
- build();return {render,dispose(){control=null;settle();for(const effect of board.getAnimations({subtree:true}))effect.cancel();board.replaceChildren();board.style.backgroundImage='';delete board.dataset.stage;}};
+ build();return {render,dispose(){control=null;settle();for(const effect of board.getAnimations({subtree:true}))effect.cancel();board.replaceChildren();board.style.backgroundImage='';delete board.dataset.stage;board.parentNode?.querySelectorAll('.r31-compass').forEach(x=>x.remove());root.classList.remove('r31');for(const k of ['scene','hint','undo','reset'])root.style.removeProperty('--r31-'+k);}};
 }
   const model=window.Engine;
   const messages=document.getElementById('message');
