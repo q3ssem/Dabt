@@ -29,17 +29,29 @@ export function createDriver({target,signal,services,verifiedResources,scope}){
    }
   }
  }
+ // A short-lived overlay on the confirmed action only; never transform the live hit grid.
+ let markFx=null;
+ function clearMark(){markFx?.remove();markFx=null;}
+ function markAction(cell,kind){
+  clearMark();if(!view||!cell||doc.defaultView?.matchMedia?.('(prefers-reduced-motion: reduce)').matches)return;
+  const button=view.grid.querySelector('[data-cell="'+cell.join()+'"]');if(!button)return;
+  const fx=label('i',null,'atlas-mark atlas-mark-'+kind);fx.setAttribute('aria-hidden','true');button.append(fx);markFx=fx;
+  fx.addEventListener('animationend',()=>{fx.remove();if(markFx===fx)markFx=null},{once:true});
+ }
  function mountStage(){
+  clearMark();
   const epoch=++stageEpoch,step=stageOf(saved.active),g=art[step.id];selection=null;landmark=null;wrong=null;status='';
   root.replaceChildren();const style=label('style');style.textContent=styles;root.append(style);
   const shell=label('section');shell.dataset.atlasActive=step.id;shell.setAttribute('aria-label',step.titleAr);
-  const mast=label('div',null,'atlas-mast');const compass=image(g.compass,epoch);mast.append(compass,label('h3',step.titleAr));shell.append(mast,label('p','افحص المعالم واجمع القرائن، ثم اختر خانة الحفر. الشمال أعلى والغرب يسار.'));
-  if(stages.length>1){const menu=label('nav',null,'atlas-stage-menu');menu.setAttribute('aria-label','مراحل الأطلس');for(const s of stages){const b=button(String(s.order),()=>services.dispatch({type:'stage',id:s.id}));b.classList.add('atlas-stage-tile');b.dataset.atlasStage=s.id;b.setAttribute('aria-label','المرحلة '+s.order+' · '+s.titleAr+(recordOf(saved,s.id).dug?' · مكتملة':''));b.title=s.titleAr;b.setAttribute('aria-current',String(s.id===step.id));menu.append(b)}shell.append(menu)}
-  const scene=label('div',null,'atlas-scene'),ground=image(g.background,epoch);ground.className='ground';scene.append(ground);
+  const mast=label('div',null,'atlas-mast');const compass=image(g.compass,epoch);mast.append(compass,label('h3',step.titleAr));const lead=label('p','افحص المعالم واجمع القرائن، ثم اختر خانة الحفر. الشمال أعلى والغرب يسار.','atlas-lead');shell.append(mast,lead);
+  if(stages.length>1){const more=label('details',null,'atlas-stage-fold'),summary=label('summary','المراحل · '+step.order+' / '+stages.length);more.append(summary);const menu=label('nav',null,'atlas-stage-menu');menu.setAttribute('aria-label','مراحل الأطلس');for(const s of stages){const b=button(String(s.order),()=>services.dispatch({type:'stage',id:s.id}));b.classList.add('atlas-stage-tile');b.dataset.atlasStage=s.id;b.setAttribute('aria-label','المرحلة '+s.order+' · '+s.titleAr+(recordOf(saved,s.id).dug?' · مكتملة':''));b.title=s.titleAr;b.setAttribute('aria-current',String(s.id===step.id));menu.append(b)}more.append(menu);shell.append(more)}
+  const scene=label('div',null,'atlas-scene'),ground=image(g.background,epoch);ground.className='ground';
+  // Reuse the already verified URL for a narrow map-edge wash in the title, not a second board or a new fetch.
+  ground.addEventListener('load',()=>{if(!signal.aborted&&epoch===stageEpoch)mast.style.setProperty('--atlas-coast','url('+JSON.stringify(ground.currentSrc||ground.src)+')')},{once:true});scene.append(ground);
   const grid=label('div',null,'atlas-grid');grid.setAttribute('role','group');grid.setAttribute('aria-label','خريطة الجزيرة 6 × 6');
   for(const [key,v] of Object.entries({left:g.inset[0],top:g.inset[1],width:g.inset[2],height:g.inset[3]}))grid.style[key]=v*100+'%';
-  const open=id=>{landmark=id;selection=null;wrong=null;status='';refresh();const control=view.panel.querySelector('button:not(:disabled)');control?.focus({preventScroll:true})};
-  const choose=cell=>{selection=cell;landmark=null;status='';wrong=null;refresh()};
+  const open=id=>{clearMark();landmark=id;selection=null;wrong=null;status='';refresh();const control=view.panel.querySelector('button:not(:disabled)');control?.focus({preventScroll:true})};
+  const choose=cell=>{clearMark();selection=cell;landmark=null;status='';wrong=null;refresh()};
   for(let r=0;r<6;r++)for(let c=0;c<6;c++){
    const landmark=step.landmarks.find(l=>l.cell[0]===r&&l.cell[1]===c),b=label('button');b.type='button';b.dataset.cell=[r,c].join();b.setAttribute('aria-label',(landmark?landmark.nameAr+' · ':'')+'صف '+(r+1)+'، عمود '+(c+1));b.onclick=landmark?()=>open(landmark.id):()=>choose([r,c]);
    if(landmark){b.dataset.mapLandmark=landmark.id;const l=g.landmarks[landmark.id],im=image(l.path,epoch);Object.assign(im.style,{width:l.size*100+'%',height:l.size*100+'%',left:'50%',top:'50%',transform:`translate(${-100*l.anchor[0]}%,${-100*l.anchor[1]}%)`});b.append(im)}grid.append(b)
@@ -56,8 +68,15 @@ export function createDriver({target,signal,services,verifiedResources,scope}){
   const journalPanel=label('section',null,'atlas-panel'),evidence=image(g.evidence,epoch);evidence.className='atlas-evidence';const journalTitle=label('h4'),journal=label('ol',null,'atlas-journal');journalPanel.append(evidence,journalTitle,journal);shell.append(journalPanel);
   root.append(shell);view={grid,panel,status:feedback,target,dig,journal,journalTitle,won:result};refresh();
  }
- return {mount(){root=target.attachShadow({mode:'open'});mountStage()},dispose(){stageEpoch++;view=null},snapshot:()=>clone(saved),serialize:()=>clone(saved),validateState,restore(s){if(!validateState(s))return false;saved=clone(s);return true},isSolved:()=>won(saved),dispatch(a){
-  const out=transition(saved,a);if(!out.state){status=out.error;if(a?.type==='dig')wrong=a.cell;refresh();return false}
-  const prev=saved.active;saved=out.state;status=out.message??'';wrong=null;if(prev!==saved.active)mountStage();else refresh();return true;
+ return {mount(){root=target.attachShadow({mode:'open'});
+  // The host supplies this only for an explicit choice; restore otherwise keeps its original stage.
+  const first=target.closest('[data-trilogy-stage]')?.dataset.trilogyStage;
+  if(first&&first!==saved.active){const next=transition(saved,{type:'stage',id:first});if(next.state){saved=next.state;target.dataset.trilogyPreselected=first}}
+  mountStage()},dispose(){clearMark();stageEpoch++;view=null},snapshot:()=>clone(saved),serialize:()=>clone(saved),validateState,restore(s){if(!validateState(s))return false;saved=clone(s);return true},isSolved:()=>won(saved),dispatch(a){
+  const old=saved,out=transition(saved,a);if(!out.state){status=out.error;if(a?.type==='dig')wrong=a.cell;refresh();if(a?.type==='dig')markAction(a.cell,'miss');return false}
+  saved=out.state;status=out.message??'';wrong=null;if(old.active!==saved.active)mountStage();else{refresh();
+   if(a?.type==='dig'&&recordOf(saved).dug&&!recordOf(old).dug)markAction(a.cell,'treasure');
+   if(a?.type==='discover'&&recordOf(saved).found.length>recordOf(old).found.length)markAction(stageOf(saved.active).landmarks.find(l=>l.id===a.landmark)?.cell,'discovery');
+  }return true;
  }};
 }

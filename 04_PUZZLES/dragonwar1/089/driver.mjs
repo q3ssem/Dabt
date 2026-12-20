@@ -3,7 +3,7 @@ import {stages} from './stages.mjs';
 import {art} from './art.mjs';
 import {styles} from './style.mjs';
 export function createDriver({target,signal,services,verifiedResources}){
- const doc=target.ownerDocument,urls=new Map();
+ const doc=target.ownerDocument,urls=new Map(),motion=doc.defaultView.matchMedia('(prefers-reduced-motion: reduce)');
  let saved=initial(),root,host,epoch=0,selection=new Set(),destination=null,feedback='',invalid=[],menu=false,rules=false,anim=null,focusTarget=null;
  const el=(tag,text,cls)=>{const n=doc.createElement(tag);if(cls)n.className=cls;if(text!==undefined&&text!==null)n.textContent=text;return n};
  const btn=(text,handler,cls)=>{const n=el('button',text,cls);n.type='button';n.onclick=handler;return n};
@@ -20,10 +20,33 @@ export function createDriver({target,signal,services,verifiedResources}){
   return n;
  }
  const place=(n,x,y,w,h)=>{Object.assign(n.style,{left:(x*100)+'%',top:(y*100)+'%',width:(w*100)+'%',height:(h*100)+'%'});return n};
+ // Rendering only. Docks and payloads come from the unchanged stage bindings.
+ let flight=null;
+ function motionChanged(){if(motion.matches&&anim){anim=null;cancelFlight();if(root)render()}}
+ function cancelFlight(){if(flight){flight.cancel();flight=null}}
+ function animatePassage(boat,binding,trip,finish){
+  const old=binding.banks[trip.from].dock,now=binding.banks[trip.to].dock;
+  const dx=old[0]-now[0],dy=old[1]-now[1],distance=Math.hypot(dx,dy);
+  if(!boat.animate||!distance){queueMicrotask(finish);return}
+  const [w,h]=binding.boatSizeNormalized,driftSign=dy>=0?1:-1;
+  // Relative transforms preserve the 1:1 map and resize with it. The hull, guide,
+  // wake and passengers ride the very same layer; there is no per-frame layout.
+  const frame=(offset,remaining,drift,bob,roll)=>({
+    offset,transform:'translate('+(-50+(dx*remaining+drift*driftSign)*100/w)+'%, '+(-50+(dy*remaining+bob)*100/h)+'%) rotate('+(roll*driftSign)+'deg)'
+  });
+  const duration=Math.round(465+Math.min(.8,distance)*380);
+  flight=boat.animate([
+   frame(0,1,0,0,0),frame(.14,.95,.002,-.002,-1.4),
+   frame(.43,.56,.008,-.004,1),frame(.73,.13,.005,.001,-.8),
+   frame(.92,.012,.001,-.001,.45),frame(1,0,0,0,0)
+  ],{duration,easing:'linear'});
+  const run=flight;
+  run.finished.then(()=>{if(flight===run){flight=null;finish()}},()=>{});
+ }
  function makeBoat(group,binding,p,cargo){
   const slot=binding.banks[p.boat],boat=place(el('div',null,'boat'),slot.dock[0],slot.dock[1],...binding.boatSizeNormalized);
   boat.dataset.boat=String(p.boat);
-  if(anim){boat.append(place(pic('shared/wake'),.50,.86,.88,.45),place(pic('shared/ripple'),.49,.65,1.08,.65))}
+  if(anim){const wake=place(pic('shared/wake','prop wake'),.50,.86,.88,.45),ripple=place(pic('shared/ripple','prop ripple'),.49,.65,1.08,.65);boat.append(wake,ripple)}
   boat.append(pic(binding.boatAsset,'hull'));
   const guide=pic(anim||cargo.length?binding.seatedGuideAsset:binding.guideAsset,'guide');boat.append(guide);
   cargo.forEach((id,i)=>{const a=binding.boatCargoAnchors[i];if(a){if(!anim)boat.append(place(pic('shared/selection_ring'),a[0],a[1]+.12,.33,.44));boat.append(place(pic(binding.cargoAssets[id]),a[0],a[1],.33,.55))}});
@@ -46,19 +69,20 @@ export function createDriver({target,signal,services,verifiedResources}){
   }
   const arriving=anim&&anim.stage===g.id,boat=makeBoat(animals,b,p,arriving?anim.cargo:[...selection]);
   if(arriving){
-   const old=b.banks[anim.from].dock,now=b.banks[p.boat].dock;
-   const moving=boat.animate?.([{left:old[0]*100+'%',top:old[1]*100+'%'},{left:now[0]*100+'%',top:now[1]*100+'%'}],{duration:280,easing:'ease-in-out'});const acceptedAnim=anim;
-   const finish=()=>{if(!signal.aborted&&anim===acceptedAnim){anim=null;if(host)render()}};
-   if(moving)moving.finished.then(finish,()=>{});else queueMicrotask(finish);
+   const acceptedAnim=anim;boat.dataset.voyage='';
+   animatePassage(boat,b,acceptedAnim,()=>{if(!signal.aborted&&anim===acceptedAnim){anim=null;if(host)render()}});
   }
   if(reached(g,p)&&!arriving)scene.append(place(pic('shared/success'),.50,.4,.27,.22));
   return scene;
  }
  function rememberFocus(){const n=root?.activeElement;const k=n&&['cargo','dest','sail','pick','stage','undo','reset','rules'].find(k=>Object.hasOwn(n.dataset,k));if(k)focusTarget=[k,n.dataset[k]]}
  function render(){
-  if(!root||signal.aborted)return;epoch++;rememberFocus();
+  if(!root||signal.aborted)return;cancelFlight();epoch++;rememberFocus();
   const g=stageOf(saved.active),r=recordOf(saved),p=replay(g,r.journal),done=reached(g,p),b=art[g.id];
   const style=el('style');style.textContent=styles;host=el('section',null,'game');host.dir='rtl';host.dataset.activeStage=g.id;host.dataset.won=String(done);host.setAttribute('aria-label','قوافل المدّ');
+  // The active stage landscape is the approved visual identity. Reuse the
+  // verified URL (same resource as .ground); no extra art or gameplay hotspots.
+  const backdrop=pic(b.assets.background,'identity-art');backdrop.setAttribute('aria-hidden','true');host.append(backdrop);
   const header=el('div',null,'mast'),title=el('h3',g.order+' · '+g.titleAr);
   const choose=btn(menu?'إغلاق المراحل':'المراحل',()=>{menu=!menu;render()});choose.dataset.pick='';choose.setAttribute('aria-expanded',String(menu));
   const ruleBtn=btn(rules?'إغلاق الدليل':'دليل الرحلة',()=>{rules=!rules;render()});ruleBtn.dataset.rules='';ruleBtn.setAttribute('aria-expanded',String(rules));header.append(title,choose,ruleBtn);host.append(header);
@@ -70,15 +94,15 @@ export function createDriver({target,signal,services,verifiedResources}){
   const tray=el('div',null,'tray');tray.setAttribute('role','group');tray.setAttribute('aria-label','حمولة مرسى القارب');
   g.entities.forEach((e,i)=>{if(p.positions[i]!==p.boat)return;
    const choose=btn(null,()=>{if(selection.has(e.id))selection.delete(e.id);else selection.add(e.id);feedback='';invalid=[];anim=null;render()});
-   choose.dataset.cargo=e.id;choose.disabled=done;choose.dataset.conflict=String(invalid.includes(e.id));choose.setAttribute('aria-pressed',String(selection.has(e.id)));choose.setAttribute('aria-label',e.labelAr+'، الوزن '+num(e.weight));choose.append(pic(b.cargoAssets[e.id],'cargo-icon'),el('span',e.labelAr+' · '+num(e.weight)));tray.append(choose)});
+   choose.dataset.cargo=e.id;choose.disabled=done;choose.dataset.conflict=String(invalid.includes(e.id));choose.setAttribute('aria-pressed',String(selection.has(e.id)));choose.setAttribute('aria-label',e.labelAr+'، الوزن '+num(e.weight));const mass=el('small',num(e.weight),'cargo-weight');mass.setAttribute('aria-hidden','true');choose.append(pic(b.cargoAssets[e.id],'cargo-icon'),mass,el('span',e.labelAr,'cargo-name'));tray.append(choose)});
   host.append(tray);
-  const dest=el('div',null,'destination');dest.append(el('span','إلى:'));
-  for(const id of g.connections[p.boat]){const d=btn(bname(g,id),()=>{destination=id;feedback='';invalid=[];anim=null;render()});d.dataset.dest=String(id);d.disabled=done;d.setAttribute('aria-pressed',String(destination===id));dest.append(d)}host.append(dest);
+  const helm=el('div',null,'helm');const dest=el('div',null,'destination');dest.append(el('span','إلى:'));
+  for(const id of g.connections[p.boat]){const d=btn(bname(g,id),()=>{destination=id;feedback='';invalid=[];anim=null;render()});d.dataset.dest=String(id);d.disabled=done;d.setAttribute('aria-pressed',String(destination===id));dest.append(d)}helm.append(dest);
   const actions=el('div',null,'actions');
   const sail=btn('أبحر',()=>services.dispatch({type:'sail',toBank:destination,cargo:[...selection]}),'primary');sail.dataset.sail='';sail.disabled=done||destination===null;
   const undo=btn('تراجع',()=>services.dispatch({type:'undo'}));undo.dataset.undo='';undo.disabled=!r.journal.length;
-  const reset=btn('إعادة',()=>services.dispatch({type:'reset'}));reset.dataset.reset='';reset.disabled=!r.journal.length&&!selection.size;actions.append(sail,undo,reset);host.append(actions);
-  const msg=el('p',done?'وصلت القافلة كاملة. كل رحلة كانت جزءًا من الخطة.':feedback||'رتّب الحمولة وفكّر فيما ستتركه خلفك.','status');msg.setAttribute('role','status');msg.setAttribute('aria-live','polite');msg.dataset.status='';host.append(msg);
+  const reset=btn('إعادة',()=>services.dispatch({type:'reset'}));reset.dataset.reset='';reset.disabled=!r.journal.length&&!selection.size;actions.append(sail,undo,reset);helm.append(actions);host.append(helm);
+  const msg=el('p',anim?'القافلة تبحر إلى المرسى.':done?'وصلت القافلة كاملة. كل رحلة كانت جزءًا من الخطة.':feedback||'رتّب الحمولة وفكّر فيما ستتركه خلفك.','status');msg.setAttribute('role','status');msg.setAttribute('aria-live','polite');msg.dataset.status='';host.append(msg);
   const ruleText=el('aside',null,'rules');ruleText.hidden=!rules;
   ruleText.append(el('h4','قبل الإبحار'),el('p','ورد يراقب مرسى وصوله وحده. انقل الجميع إلى مرسى الوصول دون ترك أي زوج متعارض وحده. التفريغ تلقائي والعودة فارغًا مسموحة.'));const ul=el('ul');
   for(const [i,j] of g.conflicts)ul.append(el('li',g.entities[i].labelAr+' + '+g.entities[j].labelAr));ruleText.append(ul);host.append(ruleText);
@@ -87,8 +111,14 @@ export function createDriver({target,signal,services,verifiedResources}){
  }
  function defaults(){const g=stageOf(saved.active),p=replay(g,recordOf(saved).journal),dirs=g.connections[p.boat];selection=new Set();invalid=[];destination=dirs.length===1?dirs[0]:null}
  return {
-  mount(){root=target.attachShadow({mode:'open'});defaults();render()},
-  dispose(){epoch++;anim=null;urls.clear();host=null;root=null},
+  mount(){
+   root=target.attachShadow({mode:'open'});motion.addEventListener('change',motionChanged);
+   // For an explicit stage choice, render only its assets on this first paint.
+   const choice=target.closest('[data-trilogy-stage]')?.dataset.trilogyStage;
+   if(choice&&choice!==saved.active){const next=transition(saved,{type:'stage',id:choice});if(next.state){saved=next.state;target.dataset.trilogyPreselected=choice}}
+   defaults();render()
+  },
+  dispose(){motion.removeEventListener('change',motionChanged);cancelFlight();epoch++;anim=null;urls.clear();host=null;root=null},
   snapshot:()=>structuredClone(saved),serialize:()=>structuredClone(saved),validateState,isSolved:()=>won(saved),
   restore(s){if(!validateState(s))return false;saved=structuredClone(s);anim=null;defaults();if(root)render();return true},
   dispatch(a){
@@ -96,7 +126,7 @@ export function createDriver({target,signal,services,verifiedResources}){
    const out=transition(saved,a);if(!out.state){feedback=out.message;invalid=out.conflicts||[];anim=null;render();return false}
    saved=out.state;anim=null;
    if(a.type==='stage'){rules=false;menu=false}
-   if(a.type==='sail'&&!doc.defaultView.matchMedia('(prefers-reduced-motion: reduce)').matches)anim={stage:g.id,from,cargo:[...a.cargo]};
+   if(a.type==='sail'&&!motion.matches)anim={stage:g.id,from,to:a.toBank,cargo:[...a.cargo]};
    defaults();feedback=({sail:'وصل القارب وأُفرغت الحمولة.',undo:'رجعت الرحلة السابقة.',reset:'عادت القافلة إلى نقطة البداية.'})[a.type]||'';render();return true;
   }
  };

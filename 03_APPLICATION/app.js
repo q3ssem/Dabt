@@ -233,9 +233,10 @@ const atlasReviewId='pz_atlas';
 const trilogyEnabled=new URLSearchParams(location.search).get('trilogyReview')==='1';
 const trilogy=trilogyEnabled?(await import('../04_PUZZLES/trilogy-review.mjs')).createTrilogyReview({
  el,button,ar,head,storage,audio,SaveStore,Progress,Host,syncSound,toggleSound,completionSound,showCompletion,
- getRegistry:()=>registry,library:()=>go('library'),openRoute:id=>{
+ getRegistry:()=>registry,library:()=>go('library'),openRoute:(id,{picker=false,stage=null}={})=>{
   if(titan.restoreLocked())return;
-  if(location.hash!=='#puzzle/'+id){navIntent={back:false,snapshot:null,campaignFocus:null,resume:false};history.pushState({mlRouteIndex:routeIndex()+1,fromCampaign:false,fromLibrary:current==='library'},'','#puzzle/'+id);}
+  const hash=(picker?'#trilogy-stages/':'#puzzle/')+id;
+  if(location.hash!==hash){navIntent={back:false,snapshot:null,campaignFocus:null,resume:false,trilogyStage:stage};history.pushState({mlRouteIndex:routeIndex()+1,fromCampaign:false,fromLibrary:current==='library'},'',hash);}
   showRoute();
  }
 }):null;
@@ -249,7 +250,7 @@ function atlasReviewProgress(){try{const raw=storage?.getItem('mindlab6:'+atlasR
 function openAtlasReview(){if(!atlasReviewMode()||titan.restoreLocked())return;if(location.hash!=='#puzzle/'+atlasReviewId){navIntent={back:false,snapshot:null,campaignFocus:null,resume:false};history.pushState({mlRouteIndex:routeIndex()+1,fromCampaign:false,fromLibrary:current==='library'},'','#puzzle/'+atlasReviewId)}showRoute()}
 let atlasHost=null;
 function closeAtlas(){atlasHost?.close();atlasHost=null;trilogy?.close()}
-function renderAtlas(){
+function renderAtlas(selected){
  const title='أطلس الجزر المنسية',mount=el('div','atlas-review-mount'),body=el('div','atlas-review-body');
  body.style.paddingInlineStart='max(12px, env(safe-area-inset-right, 0px))';
  body.style.paddingInlineEnd='max(12px, env(safe-area-inset-left, 0px))';
@@ -258,15 +259,17 @@ function renderAtlas(){
  const soundStatus=el('p','notice','');soundStatus.dataset.runtimeSoundStatus='true';soundStatus.hidden=true;
  const status=el('p','notice','جارٍ تجهيز الأطلس…');status.setAttribute('role','status');
  const setStatus=text=>{status.textContent=text;status.hidden=!text;};
- body.append(bar,soundStatus,head(title,'مسار مراجعة خاص، خارج المكتبة.'),status,mount);screen.append(body);syncSound();
+ if(trilogy){trilogy.compactBar(bar,title);if(selected)mount.dataset.trilogyStage=selected;body.append(bar,soundStatus,status,mount);}
+ else body.append(bar,soundStatus,head(title,'مسار مراجعة خاص، خارج المكتبة.'),status,mount);screen.append(body);syncSound();
  const local=new Host(registry,{audio,save:new SaveStore(storage),progress:new Progress(storage,{namespace:'atlas-review'}),onCheckpoint:update=>{
   if(!mount.isConnected||atlasHost!==local)return;
   if(update.save==='failed'){setStatus('تعذر حفظ تقدم الأطلس.');return;}
   setStatus('');
-  if(update.event==='victory'){completionSound(audio,'victory');showCompletion(screen,{title,puzzleId:atlasReviewId,event:'victory',onLibrary:()=>go('library')});}
+  if(update.event==='victory'){const show=()=>{completionSound(audio,'victory');showCompletion(screen,{title,puzzleId:atlasReviewId,event:'victory',onLibrary:()=>go('library')});};
+   if(trilogy)trilogy.finishAfterMove(atlasReviewId,local,mount,show);else show();}
  }});
  atlasHost=local;
- local.open(atlasReviewId,mount).then(ok=>{if(ok&&atlasHost===local)setStatus('');}).catch(error=>{if(atlasHost===local&&mount.isConnected){setStatus('تعذر فتح الأطلس.');console.error('Atlas review mount failed',error);}});
+ local.open(atlasReviewId,mount).then(ok=>{if(ok&&atlasHost===local)setStatus(!selected||trilogy?.chooseStage(local,atlasReviewId,selected,mount)?'':'تعذر فتح المرحلة المحددة.');}).catch(error=>{if(atlasHost===local&&mount.isConnected){setStatus('تعذر فتح الأطلس.');console.error('Atlas review mount failed',error);}});
 }
 const shellFocus=new Map(),focusControls='button:not(:disabled),a[href]';
 let pressedShellControl,libraryQuery='';
@@ -278,9 +281,9 @@ scope.listen(screen,'click',event=>{
  },{capture:true});
 function showRoute(){
  if(!routes||suspended||titan.restoreLocked())return;
- const privateId=atlasReviewURL()?atlasReviewId:trilogy?.routeId(location.hash);
- const {page,id}=privateId?{page:'puzzle',id:privateId}:resolveRoute(location.hash,routes),key=routeHash({page,id});if(key===renderedRoute)return;
- const start=performance.now(),prior=renderedRoute,nextIndex=routeIndex(),back=navIntent?.back??(renderedIndex!==null&&nextIndex<renderedIndex),snapshot=navIntent?.snapshot,campaignFocus=navIntent?.campaignFocus,resume=navIntent?.resume===true;navIntent=null;
+ const pickerId=trilogy?.pickerId(location.hash),privateId=pickerId??(atlasReviewURL()?atlasReviewId:trilogy?.routeId(location.hash));
+ const {page,id}=privateId?{page:'puzzle',id:privateId}:resolveRoute(location.hash,routes),key=pickerId?location.hash:routeHash({page,id});if(key===renderedRoute)return;
+ const start=performance.now(),prior=renderedRoute,nextIndex=routeIndex(),back=navIntent?.back??(renderedIndex!==null&&nextIndex<renderedIndex),snapshot=navIntent?.snapshot,campaignFocus=navIntent?.campaignFocus,resume=navIntent?.resume===true,selected=navIntent?.trilogyStage;navIntent=null;
  if(prior&&current!=='puzzle'){
   positions.remember(prior,window.scrollY);
   if(current==='library')libraryQuery=screen.querySelector('input.search')?.value??'';
@@ -293,7 +296,7 @@ function showRoute(){
  motion.cancel();bridge.cancel();surfaceMotion.cancel();titan.cancelPreload();sonic.stop();
  victorySequence.cancel();deferredFinish=null;
  if(current==='puzzle')try{closeAtlas();host.close()}catch(error){console.error('library cleanup failed',error)}
- document.body.classList.toggle('playing-puzzle',page==='puzzle');shellChrome(page!=='puzzle'&&!document.querySelector('.omega-splash'));current=page;generation.setPlaying(page==='puzzle');render(page,id,{resume});if(page==='library'&&back&&libraryQuery){const field=screen.querySelector('input.search');if(field){field.value=libraryQuery;field.oninput()}}renderedRoute=key;renderedIndex=nextIndex;if(page!=='puzzle')showUpdateNotice();
+ document.body.classList.toggle('playing-puzzle',page==='puzzle');shellChrome(page!=='puzzle'&&!document.querySelector('.omega-splash'));current=page;generation.setPlaying(page==='puzzle');render(page,id,{resume,selected});if(page==='library'&&back&&libraryQuery){const field=screen.querySelector('input.search');if(field){field.value=libraryQuery;field.oninput()}}renderedRoute=key;renderedIndex=nextIndex;if(page!=='puzzle')showUpdateNotice();
  /* World wash is independent of the interruptible page entry below. */
  pageWash(document,page==='expeditions'?'section':page==='side'?'atlas':page==='chapter'&&chapterParent(routes,id)==='side'?'athran':page);
  let index=0;
@@ -363,9 +366,10 @@ function presentCheckpoint(update){
 
 let disposeChoices=()=>{},disposeStageGate=()=>{},stageGate=null,disposePolish=()=>{};
 const OMEGA_RESUME_ART={pz_zthrone:new URL('./ui/art/omega/mat/o_throne.webp',import.meta.url).href};
-function render(page,id,{resume=false}={}){fitQueue.cancel();try{uxe?.applyVisual(null,screen)}catch{}if(uxeGame){try{uxe?.closePuzzle(uxeGame)}catch{}uxeGame=null}disposePolish();disposePolish=()=>{};disposeStageGate();disposeStageGate=()=>{};stageGate=null;disposeChoices();disposeChoices=()=>{};titan.stats.stop();screen.dataset.crPage=page;delete screen.dataset.g5Ambient;if(page==='puzzle'){const sec=routes.sections.find(x=>x.puzzleIds?.includes(id));screen.dataset.g5Ambient=ambientFor(sec?.id)}screen.replaceChildren();screen.classList.remove('cr-enter');
- if(page==='puzzle'&&id===atlasReviewId&&atlasReviewURL()){renderAtlas();return;}
- if(page==='puzzle'&&trilogy?.routeId(location.hash)===id){trilogy.render(id,screen);return;}
+function render(page,id,{resume=false,selected=null}={}){fitQueue.cancel();try{uxe?.applyVisual(null,screen)}catch{}if(uxeGame){try{uxe?.closePuzzle(uxeGame)}catch{}uxeGame=null}disposePolish();disposePolish=()=>{};disposeStageGate();disposeStageGate=()=>{};stageGate=null;disposeChoices();disposeChoices=()=>{};titan.stats.stop();screen.dataset.crPage=page;delete screen.dataset.g5Ambient;if(page==='puzzle'){const sec=routes.sections.find(x=>x.puzzleIds?.includes(id));screen.dataset.g5Ambient=ambientFor(sec?.id)}screen.replaceChildren();screen.classList.remove('cr-enter');
+ if(page==='puzzle'&&trilogy?.pickerId(location.hash)===id){trilogy.renderPicker(id,screen);return;}
+ if(page==='puzzle'&&id===atlasReviewId&&atlasReviewURL()){renderAtlas(selected);return;}
+ if(page==='puzzle'&&trilogy?.routeId(location.hash)===id){trilogy.render(id,screen,selected);return;}
  if(page==='puzzle'){
   const item=routes.puzzles.find(p=>p.id===id&&p.visibility==='normal');if(!item||!registry.get(id)){screen.append(head('اللغز غير متاح','اختر لغزًا آخر من المكتبة.'),button('العودة للمكتبة','back',()=>go('library')));return;}
   const bar=el('div','runtime-bar');const toggle=button('','runtime-sound',toggleSound);toggle.dataset.audioToggle='true';if(id==='pz_pobs'||id==='pz_peng'||id==='pz_pjail'||id==='pz_pdragon'||id==='pz_plast')toggle.dataset.ownedCue=id;const soundStatus=el('p','notice','');soundStatus.dataset.runtimeSoundStatus='true';soundStatus.setAttribute('role','status');soundStatus.hidden=true;const fromCampaign=history.state?.fromCampaign===true;bar.append(button(fromCampaign?'الحملات':'المكتبة','',event=>{go(fromCampaign?'expeditions':'library',undefined,null,fromCampaign&&event.isTrusted&&event.detail===0?id:null);if(id!=='pz_pobs'&&id!=='pz_peng'&&id!=='pz_pjail'&&id!=='pz_pdragon')navigationSound('back')}),toggle);
@@ -440,9 +444,9 @@ if(uxe)bindExperience(uxe,false);else experienceReady.then(service=>bindExperien
    if(multi){const x=stageOf(item.id),n=STAGE_CONFIG[item.id].order.length;face.setAttribute('aria-label',item.title+'، اختيار المرحلة');face.append(el('small','',x?'أتممت '+ar(x.completed)+' من '+ar(n):ar(n)+(n<11?' مراحل':' مرحلة')));const bar=document.createElement('progress');bar.max=n;bar.value=x?x.completed:0;bar.setAttribute('aria-label','التقدم');face.append(bar);
     const go_=button(x&&x.index>=0?'تابع · '+ar(x.index+1):'ابدأ','ml-lib-launch',event=>openCard(event,item.id,!!x&&x.index>=0));if(x&&x.index>=0)go_.dataset.continue=item.id;go_.setAttribute('aria-label',go_.textContent+' '+item.title);c.append(go_)}
    return c};
-  const atlasCard=()=>{const c=el('article','ml-lib-card');c.dataset.game=atlasReviewId;c.dataset.atlasReview='true';const face=button('','ml-lib-face',openAtlasReview);const i=document.createElement('img');i.className='cr-icon omega-game-icon';i.alt='';i.width=96;i.height=96;i.loading='lazy';i.decoding='async';i.draggable=false;if(trilogy)trilogy.decorateIcon(i,atlasReviewId);else i.src=new URL('../04_PUZZLES/dragonwar1/088/assets/shared/compass.webp',import.meta.url).href;face.append(i,el('h3','',ATLAS_REVIEW_TITLE));
-   const x=atlasReviewProgress(),n=ATLAS_REVIEW_STAGES;face.setAttribute('aria-label',ATLAS_REVIEW_TITLE+'، مراجعة خاصة');face.append(el('small','',x?'أتممت '+ar(x.completed)+' من '+ar(n):ar(n)+' مراحل'));const bar=document.createElement('progress');bar.max=n;bar.value=x?x.completed:0;bar.setAttribute('aria-label','التقدم');face.append(bar);
-   const go_=button(x&&x.index>=0?'تابع · '+ar(x.index+1):'ابدأ','ml-lib-launch',openAtlasReview);if(x&&x.index>=0)go_.dataset.continue=atlasReviewId;go_.setAttribute('aria-label',go_.textContent+' '+ATLAS_REVIEW_TITLE);c.append(face,go_);return c};
+  const atlasCard=()=>{const c=el('article','ml-lib-card');c.dataset.game=atlasReviewId;c.dataset.atlasReview='true';const choose=trilogy?()=>trilogy.showPicker(atlasReviewId):openAtlasReview;const face=button('','ml-lib-face',choose);const i=document.createElement('img');i.className='cr-icon omega-game-icon';i.alt='';i.width=96;i.height=96;i.loading='lazy';i.decoding='async';i.draggable=false;if(trilogy)trilogy.decorateIcon(i,atlasReviewId);else i.src=new URL('../04_PUZZLES/dragonwar1/088/assets/shared/compass.webp',import.meta.url).href;face.append(i,el('h3','',ATLAS_REVIEW_TITLE));
+   const x=atlasReviewProgress(),n=ATLAS_REVIEW_STAGES;face.setAttribute('aria-label',ATLAS_REVIEW_TITLE+(trilogy?'، اختيار المرحلة':'، مراجعة خاصة'));face.append(el('small','',x?'أتممت '+ar(x.completed)+' من '+ar(n):ar(n)+' مراحل'));const bar=document.createElement('progress');bar.max=n;bar.value=x?x.completed:0;bar.setAttribute('aria-label','التقدم');face.append(bar);
+   const go_=button(x&&x.index>=0?'تابع · '+ar(x.index+1):'ابدأ','ml-lib-launch',x&&x.index>=0?openAtlasReview:choose);if(x&&x.index>=0)go_.dataset.continue=atlasReviewId;go_.setAttribute('aria-label',go_.textContent+' '+ATLAS_REVIEW_TITLE);c.append(face,go_);return c};
   // Search stays in its tab (no duplicated cards); when other sections also match, offer a link that opens that tab
   // with the same search text. Presentation only: no catalog, board, stage or save change.
   const matches=(item,q,lower,g)=>!q||item.title.includes(q)||(g==='brain'?item.id.toLowerCase().includes(lower):item.id.includes(q));

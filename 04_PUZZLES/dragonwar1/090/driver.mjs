@@ -43,7 +43,7 @@ export function createDriver({target,signal,services,verifiedResources}){
   }
   for(const [x,y] of crossings.values()){bridges.append(line([[x-11,y],[x+11,y]],'#f4e9c6',17),image('shared/channel_bridge',x,y,37))}
   map.append(image(g.sourceAsset,...g.sourceXY,128));
-  const valves=g.junctions.map(j=>{const z=svg('g');z.append(image(j.baseAsset,...j.xy,75));const rotor=image(j.rotorAsset,...j.xy,67);z.append(rotor);const title=svg('title'),mark=label('',j.xy[0]+82,j.xy[1],31);z.append(title,mark);map.append(z);return {z,rotor,title,mark,j}});
+  const valves=g.junctions.map(j=>{const z=svg('g');z.append(image(j.baseAsset,...j.xy,75));const rotor=image(j.rotorAsset,...j.xy,67);rotor.classList.add('garden-rotor');z.append(rotor);const title=svg('title'),mark=label('',j.xy[0]+82,j.xy[1],31);z.append(title,mark);map.append(z);return {z,rotor,title,mark,j}});
   const basins=g.basins.map(b=>{const [x,y]=b.xy;const z=svg('g');z.append(image(b.basinAsset,x,y,144));const plant=svg('g'),lab=label('',x,y+57,37);z.append(plant,lab);map.append(z);return {b,plant,lab,paint:''}});
   return {valves,basins};
  }
@@ -51,10 +51,41 @@ export function createDriver({target,signal,services,verifiedResources}){
   if(!view||!trace)return;stopMotion();const st=stageOf(saved.active),g=art.bindings[st.id],fx=view.fx;
   const pts=[g.sourceXY,g.junctions[0].xy];const activeEdges=g.channelEdges.filter(e=>trace.edges.includes(e.from+':'+e.outlet));
   for(const edgeId of trace.edges){const e=activeEdges.find(e=>e.from+':'+e.outlet===edgeId);if(!e)continue;pts.push(...e.polyline);if(Number.isInteger(e.to))pts.push(g.junctions[e.to].xy);else pts.push(g.basins.find(b=>b.id===e.to).xy)}
-  const trail=line(pts,'#258795',9);fx.append(trail);const end=pts[pts.length-1];const p0=pts[0],p1=pts[1];fx.append(image('shared/water_straight',(p0[0]+p1[0])/2,(p0[1]+p1[1])/2,42));const firstTurn=activeEdges[0]?.polyline[1];if(firstTurn)fx.append(image('shared/water_bend',firstTurn[0],firstTurn[1],36));
-  if(reduced()){const splash=image('shared/splash',...end,84);fx.append(splash);return}
-  const dot=image('shared/drop',0,0,60),total=trail.getTotalLength(),at=epoch;fx.append(dot);let t0=null;
-  const tick=t=>{if(at!==epoch||signal.aborted)return;t0??=t;const f=Math.min(1,(t-t0)/425);const p=trail.getPointAtLength(total*f);dot.setAttribute('transform','translate('+p.x+' '+p.y+')');if(f<1)frame=requestAnimationFrame(tick);else{frame=null;dot.remove();fx.append(image('shared/splash',...end,84));delay=setTimeout(()=>{if(at===epoch)fx.replaceChildren();delay=null},220)}};
+  const end=pts[pts.length-1],at=epoch;
+  // The engine's ordered trace is authoritative; neither the clock nor the
+  // rendered water/valve geometry can dispatch actions or alter the journal.
+  const trail=line(pts,'#216f77',10,{class:'garden-wet-path'});fx.append(trail);
+  if(reduced()){fx.append(image('shared/splash',...end,80));return}
+  const total=trail.getTotalLength();if(!total)return;
+  const [source,junction]=pts,first=activeEdges.find(e=>e.from+':'+e.outlet===trace.edges[0]),turn=first?.polyline[1];
+  const distance=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+  const sourceRun=distance(source,junction);
+  // Painted water tiles are revealed only when the moving front reaches them.
+  const wetTiles=[{xy:[(source[0]+junction[0])/2,(source[1]+junction[1])/2],at:sourceRun/2,asset:'shared/water_straight'}];
+  if(turn)wetTiles.push({xy:turn,at:sourceRun+distance(junction,first.polyline[0])+distance(first.polyline[0],turn),asset:'shared/water_bend'});
+  for(const tile of wetTiles){tile.node=image(tile.asset,...tile.xy,36);tile.node.setAttribute('visibility','hidden');fx.append(tile.node)}
+  const head=image('shared/drop',0,0,62),glint=line(pts,'#bfe9d5',3);
+  fx.append(glint,head);
+  for(const path of [trail,glint]){
+   path.setAttribute('stroke-dasharray',total+' '+total);
+   path.setAttribute('stroke-dashoffset',total);
+  }
+  head.setAttribute('transform','translate('+pts[0].join(' ')+')');
+  const duration=Math.min(890,Math.max(450,total*.25));let start=null;
+  const tick=t=>{
+   if(at!==epoch||signal.aborted)return;
+   start??=t;const f=Math.min(1,(t-start)/duration);
+   // Short acceleration at release, then an even flow through every corner.
+   const travelled=total*(f<.16?f*f/(.16*1.84):(2*f-.16)/1.84);
+   for(const path of [trail,glint])path.setAttribute('stroke-dashoffset',Math.max(0,total-travelled));
+   for(const tile of wetTiles)if(!tile.visible&&travelled>=tile.at){tile.visible=true;tile.node.removeAttribute('visibility')}
+   const p=trail.getPointAtLength(travelled);head.setAttribute('transform','translate('+p.x+' '+p.y+')');
+   if(f<1){frame=requestAnimationFrame(tick);return}
+   frame=null;head.remove();
+   const halo=svg('ellipse',{cx:end[0],cy:end[1],rx:26,ry:10,fill:'none',stroke:'#2c7986','stroke-width':5,class:'garden-ripple'});
+   fx.append(halo,image('shared/splash',...end,76));
+   delay=setTimeout(()=>{if(at===epoch)fx.replaceChildren();delay=null},405);
+  };
   frame=requestAnimationFrame(tick)
  }
  function refresh(rebuildMenu=false){
@@ -65,7 +96,7 @@ export function createDriver({target,signal,services,verifiedResources}){
   view.title.textContent=st.titleAr+' · '+ar(st.order)+'/١٠';view.menu.hidden=!menuOpen;view.pick.setAttribute('aria-expanded',String(menuOpen));
   view.done.hidden=!v.won;if(v.won&&!view.done.firstChild){const medal=svg('svg',{width:38,height:38,viewBox:'0 0 100 100','aria-hidden':'true'});medal.append(image('shared/success_ring',50,50,96));view.done.append(medal,el('span','ارتوت الحديقة كاملة.'))}
   for(const btn of view.groupBtns){const group=+btn.dataset.gardenGroup;btn.disabled=v.won;btn.setAttribute('aria-pressed',String(Boolean(v.mask&(1<<group))));btn.textContent=ar(group+1)+' '+(v.mask&(1<<group)?'◀':'▶');btn.setAttribute('aria-label','تبديل المجموعة '+ar(group+1)+'، الوضع '+ar((v.mask>>group)&1))}
-  for(const {j,rotor,title,mark} of view.valves){const bit=((v.mask>>j.group)&1)^j.offset;rotor.setAttribute('transform','rotate('+(bit?45:-45)+' '+j.xy.join(' ')+')');mark.textContent=ar(j.group+1)+(bit?' ◀':' ▶');title.textContent='مفترق '+ar(j.id+1)+'، مجموعة '+ar(j.group+1)+': '+ar(bit+1)}
+  for(const {j,rotor,title,mark} of view.valves){const bit=((v.mask>>j.group)&1)^j.offset;rotor.style.transform='rotate('+(bit?45:-45)+'deg)';mark.textContent=ar(j.group+1)+(bit?' ◀':' ▶');title.textContent='مفترق '+ar(j.id+1)+'، مجموعة '+ar(j.group+1)+': '+ar(bit+1)}
   for(const vb of view.basins){const ix=Number(vb.b.id.slice(1)),value=v.fills[ix],goal=st.targets[ix],kind=value===0?0:value===goal?2:1,artId=vb.b.growthAssets[kind];vb.lab.textContent=ar(ix+1)+': '+ar(value)+'/'+ar(goal);if(vb.paint!==artId){vb.paint=artId;vb.plant.replaceChildren(image(artId,vb.b.xy[0],vb.b.xy[1]+5,142))}}
   view.ledger.textContent='الأحواض: '+v.fills.map((f,i)=>ar(i+1)+' ('+ar(f)+' من '+ar(st.targets[i])+')').join('، ');
   view.directions.replaceChildren();for(const j of st.junctions){const bit=((v.mask>>j.group)&1)^j.offset,k=j.outputs[bit];view.directions.append(el('li','مفترق '+ar(j.id+1)+'، مجموعة '+ar(j.group+1)+' ← '+(typeof k==='number'?'مفترق '+ar(k+1):'حوض '+ar(1+Number(k.slice(1))))))}
@@ -74,6 +105,11 @@ export function createDriver({target,signal,services,verifiedResources}){
  function mountStage(){
   closeStage();stageAbort=new AbortController();if(signal.aborted)stageAbort.abort();const st=stageOf(saved.active),g=art.bindings[st.id];
   root.replaceChildren();const css=el('style',styles),wrap=el('section');wrap.dir='rtl';wrap.setAttribute('aria-label','حدائق الينابيع');root.append(css,wrap);
+  const mounted=epoch;
+  // Repeat no network fetch: the verified URL is also the stage's SVG backdrop.
+  resolveAsset(g.assets.background).then(url=>{
+   if(epoch===mounted&&!signal.aborted)wrap.style.setProperty('--stage-paper','url('+JSON.stringify(url)+')');
+  },()=>{});
   const hd=el('div','','hd'),title=el('h3'),pick=button('المراحل',()=>{menuOpen=!menuOpen;refresh(true)},'data-garden-pick');hd.append(title,pick);
   const menu=el('div','','stage-buttons');menu.setAttribute('role','group');menu.setAttribute('aria-label','مراحل حدائق الينابيع');
   for(const s of stages)menu.append(button(ar(s.order),()=>{menuOpen=false;services.dispatch({type:'stage',id:s.id})},'data-garden-stage',s.id));
@@ -86,7 +122,12 @@ export function createDriver({target,signal,services,verifiedResources}){
   const legend=el('details','','legend'),summary=el('summary','تعليمات ومسارات البوابات'),ledger=el('p'),directions=el('ul');legend.append(summary,el('p','كل قطرة لها مكان. بدّل مجموعة لتغيير كل بواباتها، ثم أرسل وحدة ماء واحدة. الحوض الممتلئ يرفض القطرة ولا يستهلك الماء.'),ledger,directions);
   legend.addEventListener('toggle',()=>{if(!legend.open||legend.querySelector('[data-rawaa]'))return;const portrait=svg('svg',{width:54,height:54,viewBox:'0 0 100 100','aria-hidden':'true','data-rawaa':''});portrait.append(image('shared/rawaa_welcome',50,50,100));ledger.before(portrait)});wrap.append(hd,menu,metrics,visual,groups,ops,msg,done,legend);view={wrap,title,pick,menu,stock,budget,pulse,undo,reset,groupBtns,status:msg,done,ledger,directions,valves,basins,fx};refresh(true)
  }
- return {mount(){root=target.attachShadow({mode:'open'});signal.addEventListener('abort',closeStage,{once:true});mountStage()},dispose(){signal.removeEventListener('abort',closeStage);closeStage();view=null;root=null},
+ return {mount(){root=target.attachShadow({mode:'open'});signal.addEventListener('abort',closeStage,{once:true});
+  // Explicit pre-game selection only: restore first, then change active stage
+  // before resolving its artwork. The host owns persistence after mounting.
+  const selected=target.closest('[data-trilogy-stage]')?.dataset.trilogyStage;
+  if(selected&&selected!==saved.active){const step=transition(saved,{type:'stage',id:selected});if(step.state){saved=step.state;target.dataset.trilogyPreselected=selected}}
+  mountStage()},dispose(){signal.removeEventListener('abort',closeStage);closeStage();view=null;root=null},
  snapshot:()=>clone(saved),serialize:()=>clone(saved),validateState,restore(s){if(!validateState(s))return false;saved=clone(s);if(root)mountStage();return true},isSolved:()=>won(saved),
  dispatch(a){const result=transition(saved,a);if(!result.state){status=result.error;refresh();return false}const prev=saved.active;saved=result.state;status=result.message??'';if(prev!==saved.active){mountStage()}else{stopMotion();refresh();if(result.trace)animatePulse(result.trace)}return true}};
 }
