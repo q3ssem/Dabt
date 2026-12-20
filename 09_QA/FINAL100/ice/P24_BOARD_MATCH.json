@@ -1,0 +1,369 @@
+{
+ "source": "P24_R04_PLAY.html (Drive 1bPuwI-UjqHbcjK871r5R1hoE4C8MvZ0y)",
+ "rule": "board content compared, not name or id",
+ "matchedBoards": 0,
+ "sameSize": 2,
+ "decision": "NOT INSTALLED: no live board matches",
+ "stages": [
+  {
+   "stageId": "pz_ice-01",
+   "p24": {
+    "n": 5,
+    "rocks": 10,
+    "start": 8,
+    "goal": 14
+   },
+   "live": {
+    "layoutId": "ICE-MASTER-01",
+    "n": 8,
+    "rocks": 16,
+    "start": 25,
+    "goal": 7
+   },
+   "sameSize": false,
+   "sameBoard": false
+  },
+  {
+   "stageId": "pz_ice-02",
+   "p24": {
+    "n": 5,
+    "rocks": 7,
+    "start": 12,
+    "goal": 3
+   },
+   "live": {
+    "layoutId": "ICE-MASTER-02",
+    "n": 8,
+    "rocks": 13,
+    "start": 39,
+    "goal": 55
+   },
+   "sameSize": false,
+   "sameBoard": false
+  },
+  {
+   "stageId": "pz_ice-03",
+   "p24": {
+    "n": 5,
+    "rocks": 8,
+    "start": 18,
+    "goal": 14
+   },
+   "live": {
+    "layoutId": "ICE-MASTER-03",
+    "n": 7,
+    "rocks": 16,
+    "start": 25,
+    "goal": 9
+   },
+   "sameSize": false,
+   "sameBoard": false
+  },
+  {
+   "stageId": "pz_ice-04",
+   "p24": {
+    "n": 5,
+    "rocks": 5,
+    "start": 1,
+    "goal": 3
+   },
+   "live": {
+    "layoutId": "ICE-MASTER-04",
+    "n": 7,
+    "rocks": 14,
+    "start": 1,
+    "goal": 11
+   },
+   "sameSize": false,
+   "sameBoard": false
+  },
+  {
+   "stageId": "pz_ice-05",
+   "p24": {
+    "n": 6,
+    "rocks": 8,
+    "start": 15,
+    "goal": 16
+   },
+   "live": {
+    "layoutId": "ICE-MASTER-05",
+    "n": 8,
+    "rocks": 22,
+    "start": 53,
+    "goal": 35
+   },
+   "sameSize": false,
+   "sameBoard": false
+  },
+  {
+   "stageId": "pz_ice-06",
+   "p24": {
+    "n": 6,
+    "rocks": 9,
+    "start": 30,
+    "goal": 26
+   },
+   "live": {
+    "layoutId": "ICE-MASTER-06",
+    "n": 7,
+    "rocks": 12,
+    "start": 43,
+    "goal": 3
+   },
+   "sameSize": false,
+   "sameBoard": false
+  },
+  {
+   "stageId": "pz_ice-07",
+   "p24": {
+    "n": 6,
+    "rocks": 7,
+    "start": 33,
+    "goal": 21
+   },
+   "live": {
+    "layoutId": "ICE-MASTER-07",
+    "n": 7,
+    "rocks": 13,
+    "start": 33,
+    "goal": 2
+   },
+   "sameSize": false,
+   "sameBoard": false
+  },
+  {
+   "stageId": "pz_ice-08",
+   "p24": {
+    "n": 6,
+    "rocks": 8,
+    "start": 1,
+    "goal": 17
+   },
+   "live": {
+    "layoutId": "ICE-MASTER-08",
+    "n": 7,
+    "rocks": 16,
+    "start": 0,
+    "goal": 44
+   },
+   "sameSize": false,
+   "sameBoard": false
+  },
+  {
+   "stageId": "pz_ice-09",
+   "p24": {
+    "n": 7,
+    "rocks": 13,
+    "start": 7,
+    "goal": 42
+   },
+   "live": {
+    "layoutId": "ICE-MASTER-09",
+    "n": 7,
+    "rocks": 15,
+    "start": 5,
+    "goal": 14
+   },
+   "sameSize": true,
+   "sameBoard": false
+  },
+  {
+   "stageId": "pz_ice-10",
+   "p24": {
+    "n": 7,
+    "rocks": 9,
+    "start": 9,
+    "goal": 34
+   },
+   "live": {
+    "layoutId": "ICE-MASTER-10",
+    "n": 8,
+    "rocks": 19,
+    "start": 3,
+    "goal": 42
+   },
+   "sameSize": false,
+   "sameBoard": false
+  },
+  {
+   "stageId": "pz_ice-11",
+   "p24": {
+    "n": 7,
+    "rocks": 13,
+    "start": 1,
+    "goal": 48
+   },
+   "live": {
+    "layoutId": "ICE-MASTER-11",
+    "n": 7,
+    "rocks": 16,
+    "start": 26,
+    "goal": 11
+   },
+   "sameSize": true,
+   "sameBoard": false
+  },
+  {
+   "stageId": "pz_ice-12",
+   "p24": {
+    "n": 7,
+    "rocks": 10,
+    "start": 12,
+    "goal": 1
+   },
+   "live": {
+    "layoutId": "ICE-MASTER-12",
+    "n": 8,
+    "rocks": 18,
+    "start": 2,
+    "goal": 25
+   },
+   "sameSize": false,
+   "sameBoard": false
+  },
+  {
+   "stageId": "pz_ice-13",
+   "p24": {
+    "n": 7,
+    "rocks": 8,
+    "start": 46,
+    "goal": 0
+   },
+   "live": {
+    "layoutId": "ICE-MASTER-13",
+    "n": 8,
+    "rocks": 16,
+    "start": 43,
+    "goal": 27
+   },
+   "sameSize": false,
+   "sameBoard": false
+  },
+  {
+   "stageId": "pz_ice-14",
+   "p24": {
+    "n": 7,
+    "rocks": 10,
+    "start": 14,
+    "goal": 34
+   },
+   "live": {
+    "layoutId": "ICE-MASTER-14",
+    "n": 8,
+    "rocks": 19,
+    "start": 28,
+    "goal": 46
+   },
+   "sameSize": false,
+   "sameBoard": false
+  },
+  {
+   "stageId": "pz_ice-15",
+   "p24": {
+    "n": 7,
+    "rocks": 11,
+    "start": 18,
+    "goal": 42
+   },
+   "live": {
+    "layoutId": "ICE-MASTER-15",
+    "n": 8,
+    "rocks": 10,
+    "start": 50,
+    "goal": 35
+   },
+   "sameSize": false,
+   "sameBoard": false
+  },
+  {
+   "stageId": "pz_ice-16",
+   "p24": {
+    "n": 7,
+    "rocks": 14,
+    "start": 38,
+    "goal": 5
+   },
+   "live": {
+    "layoutId": "ICE-MASTER-16",
+    "n": 8,
+    "rocks": 18,
+    "start": 35,
+    "goal": 23
+   },
+   "sameSize": false,
+   "sameBoard": false
+  },
+  {
+   "stageId": "pz_ice-17",
+   "p24": {
+    "n": 7,
+    "rocks": 11,
+    "start": 48,
+    "goal": 3
+   },
+   "live": {
+    "layoutId": "ICE-MASTER-17",
+    "n": 8,
+    "rocks": 10,
+    "start": 31,
+    "goal": 60
+   },
+   "sameSize": false,
+   "sameBoard": false
+  },
+  {
+   "stageId": "pz_ice-20",
+   "p24": {
+    "n": 7,
+    "rocks": 12,
+    "start": 0,
+    "goal": 10
+   },
+   "live": {
+    "layoutId": "ICE-MASTER-18",
+    "n": 8,
+    "rocks": 16,
+    "start": 60,
+    "goal": 22
+   },
+   "sameSize": false,
+   "sameBoard": false
+  },
+  {
+   "stageId": "pz_ice-18",
+   "p24": {
+    "n": 7,
+    "rocks": 8,
+    "start": 21,
+    "goal": 3
+   },
+   "live": {
+    "layoutId": "ICE-MASTER-19",
+    "n": 8,
+    "rocks": 17,
+    "start": 47,
+    "goal": 1
+   },
+   "sameSize": false,
+   "sameBoard": false
+  },
+  {
+   "stageId": "pz_ice-19",
+   "p24": {
+    "n": 7,
+    "rocks": 8,
+    "start": 47,
+    "goal": 14
+   },
+   "live": {
+    "layoutId": "ICE-MASTER-20",
+    "n": 8,
+    "rocks": 19,
+    "start": 48,
+    "goal": 63
+   },
+   "sameSize": false,
+   "sameBoard": false
+  }
+ ]
+}
