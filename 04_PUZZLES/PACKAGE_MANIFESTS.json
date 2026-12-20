@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "kind": "mindlab6-engine-packages",
   "generatedFrom": "04_PUZZLES/PUZZLE_REGISTRY.json",
-  "count": 86,
+  "count": 88,
   "packages": [
     {
       "id": "pz_tpath",
@@ -16648,6 +16648,855 @@
           "path": "04_PUZZLES/dragonwar1/088/assets/stage_10/landmark_5.webp",
           "sha256": "b6eb6068c6641e56d3153134fab25868237aec4f26f36d02c1dd4eb35092a1bf",
           "bytes": 198314
+        }
+      ]
+    },
+    {
+      "id": "pz_tidecaravan",
+      "number": "089",
+      "version": "caravan-r01-review-v1",
+      "visibility": "owner-hidden",
+      "active": true,
+      "entry": "04_PUZZLES/dragonwar1/089/driver.mjs",
+      "code": [
+        {
+          "path": "04_PUZZLES/dragonwar1/089/stages.mjs",
+          "sha256": "b7b6a86e6711ff0867935306a11890853c988b87c0f3c93fcd6397e9bdf45e7f",
+          "bytes": 11114
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/089/engine.mjs",
+          "sha256": "379f3eb1ba7639c3932d99d0a88039389282ec9ce067d4fc600a8ff5e8b173ff",
+          "bytes": 3780
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/089/art.mjs",
+          "sha256": "8c5550e8e2d0b30503d10187e605f922bc480ceb5722be4fe481a274bc8e7a43",
+          "bytes": 9975
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/089/style.mjs",
+          "sha256": "a995ca0a3587357c1e4a2a8f8f8eaa4bb89db2f839ba718fffdee902b3458fbb",
+          "bytes": 3210
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/089/driver.mjs",
+          "sha256": "162dfa554bce6d5618335f392d2e2f457d091ea96315d57e46bd762ecdd0755b",
+          "bytes": 10182
+        }
+      ],
+      "assets": [
+        {
+          "path": "04_PUZZLES/dragonwar1/089/SOURCE.json",
+          "sha256": "4387434d2fffbc77c0cae1447abd979e69df13de60d497731295db058f49d9a5",
+          "bytes": 299
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/089/assets/shared/boat_three.webp",
+          "sha256": "251f3e4af1193816dcf27f758b1b548c801df9d288027b5ee9a210a185483ee3",
+          "bytes": 13160
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/089/assets/shared/boat_two.webp",
+          "sha256": "0183433ba75ee8ffd0dfeaa002e7c2289b318db8dd9b4f1650cebdfa48483dfd",
+          "bytes": 13150
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/089/assets/shared/catalogue_icon.webp",
+          "sha256": "12020b5826ea74c0c34e3c9d03a326a2231b7f80e6c6c6184d39c4963071a7a0",
+          "bytes": 30912
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/089/assets/shared/corn.webp",
+          "sha256": "9fc0449c69f30f527365470665ac0eefb6beee54286536c3e45338be7a32cb53",
+          "bytes": 28624
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/089/assets/shared/dog.webp",
+          "sha256": "fe8e6557cd606bd6a99ff650c641b76db13241a649efcaac60a9b3e5cfebf8ec",
+          "bytes": 3242
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/089/assets/shared/fish.webp",
+          "sha256": "8bd243754e9dd76f76b9af154c394167ea391f4ceea78737234c25672761ca69",
+          "bytes": 28738
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/089/assets/shared/fox.webp",
+          "sha256": "ab2cb77229468883d95f06a50333df12be9dd5c6a82128c381b476331731d569",
+          "bytes": 19122
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/089/assets/shared/grass.webp",
+          "sha256": "2b6f6dc548c55a38858ebb1f8c63aaf0f2b1049c38adb8a1728eac13c8606269",
+          "bytes": 2824
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/089/assets/shared/hen.webp",
+          "sha256": "a43b12f175cd5eecc747bfdafceae88ee65ee0902cd7a4e1da8c484fe40f35f2",
+          "bytes": 2426
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/089/assets/shared/heron.webp",
+          "sha256": "3133471deb002d25cb0bbe333bd16e67becedbd9ce6c3db782ab6e00b75dcf18",
+          "bytes": 17652
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/089/assets/shared/raft_three.webp",
+          "sha256": "c3b441606a8e3f45e5feb9c23b9a1e290bd6e41b796a28729d28b10000babf39",
+          "bytes": 16638
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/089/assets/shared/ripple.webp",
+          "sha256": "5c8422db10db6e51acd42188a08dbdd460f93330da721c0cb187678ff61b7d73",
+          "bytes": 15000
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/089/assets/shared/seated.webp",
+          "sha256": "79a4422594cf6a9e6756a42b2ee8ec6a5b5c793e576cb9e3ee207c174a04abbd",
+          "bytes": 27488
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/089/assets/shared/selection_ring.webp",
+          "sha256": "ee14928da3d0ac787d1b62a3cf617304d23c2bb1330c75d161bba1e21d17b402",
+          "bytes": 14690
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/089/assets/shared/sheep.webp",
+          "sha256": "36dd3ed8061e9db8edb8134329fcf715231581734b9f330a96c890e4e72ed26c",
+          "bytes": 13236
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/089/assets/shared/success.webp",
+          "sha256": "251663d12d2c4b9698753b854d409b6f03bb5322cd1dc067e681cf97740bd42d",
+          "bytes": 16972
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/089/assets/shared/wake.webp",
+          "sha256": "ba1a0e4d7a31ed26703ef85418c01a052173e43c53a8afe45f317fd50e32ebf8",
+          "bytes": 11242
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/089/assets/shared/ward.webp",
+          "sha256": "589194b24ceeab05fabc95f10cfa351cb77e5d6789ca7f47e9159d98d45e683a",
+          "bytes": 15166
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/089/assets/shared/wolf.webp",
+          "sha256": "ab0b3494fb01790f6ffa719c8b022cef487f60d76ac82b4da115dd759c536f6d",
+          "bytes": 18710
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/089/assets/stage_01/background.webp",
+          "sha256": "f0e0e467cbe98bf1964ec80c08fb82142da81475119d8277964326c5f2a08673",
+          "bytes": 119182
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/089/assets/stage_01/dock_far.webp",
+          "sha256": "5d871638ed26fcff10d723425475ed4aaa192a1971e3d7c23a820b72463fb551",
+          "bytes": 18270
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/089/assets/stage_01/dock_near.webp",
+          "sha256": "1dbb992cff9875616c8024fb10f9476f7840c765b03cfdaaaf392f49a81914e1",
+          "bytes": 18584
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/089/assets/stage_01/mooring.webp",
+          "sha256": "6ddbf7224f8927b0c192b97d51c111785ae0c9387b896ec82caa84059a420a2a",
+          "bytes": 19868
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/089/assets/stage_02/background.webp",
+          "sha256": "190970acd7d8a23f91880859c198502096176e3f40b9044b7eef1a21b99aa889",
+          "bytes": 113550
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/089/assets/stage_02/dock_far.webp",
+          "sha256": "feeecebefaead387530456c8dc1e2917cf008b3aaf4fd1a471f4db3209e63dd6",
+          "bytes": 19212
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/089/assets/stage_02/dock_near.webp",
+          "sha256": "ad95f3132981003b6bdc545ff660b828f5c17055f6c614b3acaedb30e499c811",
+          "bytes": 14066
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/089/assets/stage_02/mooring.webp",
+          "sha256": "c30b115c5b24178b7c956720bfa684007111988e31d279c4465989ca02137dff",
+          "bytes": 20876
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/089/assets/stage_03/background.webp",
+          "sha256": "c8154b6d032ea9b46b0adeb93ed05fde57c21165a97b9fe4c34663dd3eb4e093",
+          "bytes": 107356
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/089/assets/stage_03/dock_far.webp",
+          "sha256": "33d65dc278717f3bf9ce8b4989d6f95e0ba1fc1d94596b17b6cb2568de1799db",
+          "bytes": 16046
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/089/assets/stage_03/dock_near.webp",
+          "sha256": "539771b8b43ad8ed7db078f53a6674d8104f66ec7ebdfc64e5d9a0cbd2c8c82d",
+          "bytes": 15146
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/089/assets/stage_03/mooring.webp",
+          "sha256": "30287a8513a4b4380ec02bcb2bbb521172524cc219f5bb48a094fbe648f19202",
+          "bytes": 15802
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/089/assets/stage_04/background.webp",
+          "sha256": "800723f576bf646e230525749c94124b98cf8409efb295cdcaf44e0fd7976c35",
+          "bytes": 122772
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/089/assets/stage_04/dock_far.webp",
+          "sha256": "948a4dd49e3a3f011fdb2a4dd6111b4673889d8ec73069b7416173fbbe354a3a",
+          "bytes": 21630
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/089/assets/stage_04/dock_near.webp",
+          "sha256": "a9c063b93456da135bbef8a1650a970d3f3a0343891e3159fded685594037187",
+          "bytes": 16148
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/089/assets/stage_04/mooring.webp",
+          "sha256": "e0ac5b032e96dab2eec49eb79ec8ca8159745b5677da95b8d849bf1894c9bc4b",
+          "bytes": 26272
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/089/assets/stage_05/background.webp",
+          "sha256": "037bbdc9feccb247f06c289ff53936badeb10c70195ac94384a93387071c2f6b",
+          "bytes": 117580
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/089/assets/stage_05/dock_far.webp",
+          "sha256": "8c35aa9c004d15ce7a6cebd3b1802c823d04795b16215694a2c6e43aaa3fba48",
+          "bytes": 19872
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/089/assets/stage_05/dock_near.webp",
+          "sha256": "3ba4fd6ec54d1bfd678f23d66b5764c9a4213d25405849dcca46a3eb228eef90",
+          "bytes": 14908
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/089/assets/stage_05/mooring.webp",
+          "sha256": "4e40d48ec8a95e72cdc1a97f55da3cdddf63acb658713e92544f0710b58329ca",
+          "bytes": 16656
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/089/assets/stage_06/background.webp",
+          "sha256": "9e58585fd8c943824af1af19f7dcfacb044b6f34dbd339fc576104bb0c5b5e86",
+          "bytes": 100436
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/089/assets/stage_06/dock_far.webp",
+          "sha256": "9bf5f80b54be9535984b3bb80216cd83ce88a109a607a4825d3ba6fd4f2e267c",
+          "bytes": 24106
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/089/assets/stage_06/dock_near.webp",
+          "sha256": "c6d421ffd87f919f77be0094c219033355d2ff4e7e37be9910fc97cf91dd732a",
+          "bytes": 19508
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/089/assets/stage_06/island.webp",
+          "sha256": "115777d62096bf64a62872ee01b073a2f16fda63699d503e9f96ed5865081242",
+          "bytes": 20468
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/089/assets/stage_07/background.webp",
+          "sha256": "c9307df91bf5c86463a92a9280355fb3008c88f2032138184ee061c79e35f54c",
+          "bytes": 93212
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/089/assets/stage_07/dock_far.webp",
+          "sha256": "b5e7f5eac80b01841f878611597edb1649984cb854d9cef95f0e4276a4711a43",
+          "bytes": 22644
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/089/assets/stage_07/dock_near.webp",
+          "sha256": "03a4c678182970fd71c39e7be3559b67f9f6f40c25568913233fda4bea7420c5",
+          "bytes": 19050
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/089/assets/stage_07/island.webp",
+          "sha256": "f8e237a5652879edc773b6f72b9977bf32c25fd444a541760ea82a2708a6489e",
+          "bytes": 16754
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/089/assets/stage_08/background.webp",
+          "sha256": "babfec3be26be78fbcc3c0e8b92dc3d5dcdf1089a0d0c992e644575944e271a3",
+          "bytes": 92170
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/089/assets/stage_08/dock_far.webp",
+          "sha256": "247071258dd9e1773e8ed650fe7fd73f869bfaa6b097c3cd737aff3019bf5b8d",
+          "bytes": 19962
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/089/assets/stage_08/dock_near.webp",
+          "sha256": "322dc928b54c4fe76438845f94ca20cecebd3cbf973125c682f1f7380f1b63e7",
+          "bytes": 18082
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/089/assets/stage_08/island.webp",
+          "sha256": "28cb0f484d709b44186e38ddf31758a3ddcd7c04f77a029f206255dcd02cbc16",
+          "bytes": 17320
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/089/assets/stage_09/background.webp",
+          "sha256": "4bdbea2bf3e8bcc03987356cc4279ace1d624958e389aa556b737f6afe14e344",
+          "bytes": 96274
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/089/assets/stage_09/dock_far.webp",
+          "sha256": "a869f067df10dd0d0f8a187bbba965549118a1e6aa7c7a20f16c1f6e1c86fe29",
+          "bytes": 23612
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/089/assets/stage_09/dock_near.webp",
+          "sha256": "61a20729f7de3ce357ff73fc5aef0b15fb798e94946c0abe5f3bff9103742713",
+          "bytes": 18050
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/089/assets/stage_09/island.webp",
+          "sha256": "8ce17f33bc6fbb00a45f4b6ed88eb75e20aac3376e0b1572b964f46f9dd4cc7b",
+          "bytes": 17722
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/089/assets/stage_10/background.webp",
+          "sha256": "38fbb1df051af0dabf4021f6d558580d8d9be5bf003ba98a8be073f8e628c07d",
+          "bytes": 89392
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/089/assets/stage_10/dock_far.webp",
+          "sha256": "bba3000fab6355bcbc84a9623fade532286b269213a0705a6ecc06a8dd9220bd",
+          "bytes": 20666
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/089/assets/stage_10/dock_near.webp",
+          "sha256": "5fb012ee75da9f000a5c81aba7b72a72b12c3c4f3903ddb825d951f3063cf8ac",
+          "bytes": 18272
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/089/assets/stage_10/island.webp",
+          "sha256": "00c93c87c9b193e06fd9de1d9d19941f61b319bfe7073baa7a43317effab5fdc",
+          "bytes": 15060
+        }
+      ]
+    },
+    {
+      "id": "pz_springgarden",
+      "number": "090",
+      "version": "garden-r01-review-v1",
+      "visibility": "owner-hidden",
+      "active": true,
+      "entry": "04_PUZZLES/dragonwar1/090/driver.mjs",
+      "code": [
+        {
+          "path": "04_PUZZLES/dragonwar1/090/stages.mjs",
+          "sha256": "1d6882092c8fa5019229a169626a96ab1edf98269e2ba9265c4393bd586ee4b0",
+          "bytes": 11637
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/090/art.mjs",
+          "sha256": "2af59c2e17a0c25b457df748e59e75be4e5f373f34f91e049b7373f872957257",
+          "bytes": 78782
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/090/style.mjs",
+          "sha256": "eaf5283cec4680ffd0673acc530a7e19e7d821ee4abb0c8e3a59d533d8ada7e2",
+          "bytes": 2055
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/090/engine.mjs",
+          "sha256": "e1708c3a0bcb1a46c265cfe1a797dc7c57c08c7939e57107a29cfbfc624878e5",
+          "bytes": 3967
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/090/driver.mjs",
+          "sha256": "7c70afdfb89cb74ac7f5fb9c7919a2ba58f30d265f3f623cf3b68bdf72f4f4d8",
+          "bytes": 12806
+        }
+      ],
+      "assets": [
+        {
+          "path": "04_PUZZLES/dragonwar1/090/SOURCE.json",
+          "sha256": "e4c0e50b8860fa69115293564b547c48e5e708209df2e82506a8ec7a166d5d5f",
+          "bytes": 10748
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/090/assets/shared/catalogue_icon.webp",
+          "sha256": "216b46fcd8b70d7abf6148cb79fe66a1538edbc1f967df77406f21458438733a",
+          "bytes": 32930
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/090/assets/shared/channel_bend.webp",
+          "sha256": "a40d6b1503a625e1a927fb628fcd0f4cf586d6378449f3ddb413408cf6e3534d",
+          "bytes": 20376
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/090/assets/shared/channel_bridge.webp",
+          "sha256": "5568b2d133cb6ca8b6efbc116ecd00da2641baaf5f952191fe511e90df639698",
+          "bytes": 23104
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/090/assets/shared/channel_straight.webp",
+          "sha256": "0d02f679ce57cfd63926d10c0c9f30c6166148f44b27f314bc7f96fd006549e3",
+          "bytes": 13366
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/090/assets/shared/channel_t.webp",
+          "sha256": "a820052a8895641465eef1ebbcd4c9985699ad92f26b7588dcd17c5a7d0ff1c2",
+          "bytes": 15116
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/090/assets/shared/drop.webp",
+          "sha256": "a9a004e3d02cd89267887230bd56d2238f5ea08018da0d62ef8314d2a8d0b315",
+          "bytes": 13066
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/090/assets/shared/group_plaque.webp",
+          "sha256": "e4f80052066d80aa0247184baeebf3e16317a00fa1d7a55ea7a1ffd20124fe34",
+          "bytes": 15980
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/090/assets/shared/rawaa_welcome.webp",
+          "sha256": "29c016aec17a6d63fe8242cd2e27162e12c7f6091ac2f05af106d325d42ce536",
+          "bytes": 23092
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/090/assets/shared/splash.webp",
+          "sha256": "91cd6dcbbba86ba6aaf41b89eb90daccddd9927c2d5815db5fc98ee9fa02093c",
+          "bytes": 19470
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/090/assets/shared/success_ring.webp",
+          "sha256": "585f25b89d2e28b052e841d08d6b8c05bc368b32e7062c445e659b2da5fad3a6",
+          "bytes": 22072
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/090/assets/shared/valve_base.webp",
+          "sha256": "078875788657bebccf71ffa1281d058ec8b3821cccb8b905689a71e6ed18b201",
+          "bytes": 24746
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/090/assets/shared/valve_rotor.webp",
+          "sha256": "9f01a38e27bf0c1653c529c51b2c6dc18ec384fb3cca2e4c2b8a05f905ff445f",
+          "bytes": 7404
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/090/assets/shared/water_bend.webp",
+          "sha256": "7445d0b2d10829906603db5c9bd33d05f47e94a215b44cc79c9c8945b70e6b7c",
+          "bytes": 13494
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/090/assets/shared/water_straight.webp",
+          "sha256": "3772cf3e6f5986e393cbbca4f32149751b98825a7abfc833426073f36850ed32",
+          "bytes": 7962
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/090/assets/stage_01/background.webp",
+          "sha256": "e921b2f4b6f1b2502d9119a448e0078f160f8bd19923d3f00e3fe70daf083ec6",
+          "bytes": 97202
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/090/assets/stage_01/basin.webp",
+          "sha256": "1256be68ac99fca486b44c77849ba85ff86b3a82ee1c44be27e86137b2a8a3c8",
+          "bytes": 13274
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/090/assets/stage_01/plant_bloom.webp",
+          "sha256": "2c660e7332d689d4526f042e3b47dd5391d3c813527a56c91d09013586accfa6",
+          "bytes": 22410
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/090/assets/stage_01/plant_dormant.webp",
+          "sha256": "17e4c5b592085c5cc43b37f310476680e9a499578becc7ae42fc07df8959a27d",
+          "bytes": 5904
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/090/assets/stage_01/plant_growing.webp",
+          "sha256": "e248c5d333f2ca3712d406c57a022a02e2a6cd01260147467a45fe2c102ff752",
+          "bytes": 19306
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/090/assets/stage_01/source.webp",
+          "sha256": "eff258316e7db74b82867b6a7c1c28424edeaecd81d922246c6eb17c359b49dc",
+          "bytes": 18070
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/090/assets/stage_01/surface.webp",
+          "sha256": "944b342a44c30b51ea4ee81b85cdb444a69235ab9d84a42fae8c77aa41207e6e",
+          "bytes": 9216
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/090/assets/stage_01/trellis.webp",
+          "sha256": "106c7082fd2c136cabf731e0281ac4f36e0a0a43198a32963f5c477c83640413",
+          "bytes": 17684
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/090/assets/stage_02/background.webp",
+          "sha256": "e67e17ec830a5941aea058d41c90d8ea5cac4cea8eb8381d81fbb24c75c90574",
+          "bytes": 95980
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/090/assets/stage_02/basin.webp",
+          "sha256": "9f14c7284d857a8f30552cb295f076e7eb12c977589c69ea035b3c78b8017ca4",
+          "bytes": 13624
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/090/assets/stage_02/plant_bloom.webp",
+          "sha256": "ef0dbb21c39260b91ce278b68e0c578d45bf01962edbda58c13ca9152eec9d55",
+          "bytes": 21500
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/090/assets/stage_02/plant_dormant.webp",
+          "sha256": "650a2f6697b089226bfa0fb18d96b5d1f20e2ba7386beaf8bffa8e9eb12488e2",
+          "bytes": 8804
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/090/assets/stage_02/plant_growing.webp",
+          "sha256": "5d430ae8471132f2d1b7a4895975fa5f8bfb21f313317dfbb12fea01d33268d6",
+          "bytes": 17212
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/090/assets/stage_02/source.webp",
+          "sha256": "91cdb3568b5c01a76f408a2189ae74dd4b033ea6143d8fd59807769e561eef16",
+          "bytes": 17286
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/090/assets/stage_02/surface.webp",
+          "sha256": "84976b334a03388106740bc1d48104983ec8ba02be6ea09bdf3fb0ff92dc7353",
+          "bytes": 9276
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/090/assets/stage_02/trellis.webp",
+          "sha256": "1f5d4b4701a4d6e85e288787d4ef9e064e28cdc6303a9baeb4831ec82a711edb",
+          "bytes": 20540
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/090/assets/stage_03/background.webp",
+          "sha256": "e546de3eea473d31f0dfc4cbb3ed3426b4d6a5a17b6a394577e4944b54f56fb4",
+          "bytes": 92534
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/090/assets/stage_03/basin.webp",
+          "sha256": "ca0f8d49d53ec3d130874b60dfe6138348de1e567e08fdcb6e71a9180ceb6291",
+          "bytes": 13806
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/090/assets/stage_03/plant_bloom.webp",
+          "sha256": "ba032a8681c1243b95ce3f7828e83f03932c43e6eb284a3ea90144ae66c6a5a2",
+          "bytes": 21050
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/090/assets/stage_03/plant_dormant.webp",
+          "sha256": "9664cea9df6582f472c2b19b7608e0880fc0fbae50389e13cc4be1f636bafcb2",
+          "bytes": 7788
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/090/assets/stage_03/plant_growing.webp",
+          "sha256": "292e8924bee6105d6b1ef88714439f546c97480f193a428695d18d0e4678ee39",
+          "bytes": 16192
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/090/assets/stage_03/source.webp",
+          "sha256": "a0049e6505017a9ce053d92269da7dd4fc12c338f3a3ddd762d8b6fca29016b4",
+          "bytes": 18612
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/090/assets/stage_03/surface.webp",
+          "sha256": "c68be199ac5b3b75123d44e589e5f31e3ad127cd104cbc5ad8606cee43c7101c",
+          "bytes": 9880
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/090/assets/stage_03/trellis.webp",
+          "sha256": "91d1c4b919394877c5571ed133e2fcb1b8c52744ad4c822a2e042252d7aba3ca",
+          "bytes": 21246
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/090/assets/stage_04/background.webp",
+          "sha256": "aac04677ea48925e12d13e8c73408c56a02a7ba39989e0bdc2eb204df91a09fe",
+          "bytes": 94848
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/090/assets/stage_04/basin.webp",
+          "sha256": "866c20a43ff79036cc84adbe925894185c8136af44d9dc6f440bdb854ea69cb9",
+          "bytes": 12958
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/090/assets/stage_04/plant_bloom.webp",
+          "sha256": "6557091d3ca5493e77d1f62c4d8551cc4f8bdcda34d6d68a45eed39d39003be8",
+          "bytes": 21812
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/090/assets/stage_04/plant_dormant.webp",
+          "sha256": "efb258ca0b819e329f41fe49ca2fe832bbe94b52d1c35c565462df205d0eb34a",
+          "bytes": 7840
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/090/assets/stage_04/plant_growing.webp",
+          "sha256": "63baaec978f4dcd8128d2009d2f1d29ea5a43f2849a06a37b85ca85b1ed7fce0",
+          "bytes": 17496
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/090/assets/stage_04/source.webp",
+          "sha256": "0cd39052721b2ca241dcf5506890d34b098b8ab26f8b8e07ded1610b51acab1f",
+          "bytes": 18576
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/090/assets/stage_04/surface.webp",
+          "sha256": "f938055214b7f9727fa4dd5b7bd11566d4dc842556913496ee54a92705d0482b",
+          "bytes": 9890
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/090/assets/stage_04/trellis.webp",
+          "sha256": "bc6642ac326c26208618107d2c8a5e254b945136338bfa4776092dad2136c229",
+          "bytes": 19832
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/090/assets/stage_05/background.webp",
+          "sha256": "18d69306621c05cc8f2434b1039af2a3311c647e5c476dbb11cb012cd1b1ebfa",
+          "bytes": 91090
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/090/assets/stage_05/basin.webp",
+          "sha256": "80a150e4f1aafaba23856728976b3be9800338c846760a327792b2de2186e08e",
+          "bytes": 13390
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/090/assets/stage_05/plant_bloom.webp",
+          "sha256": "111aed28aa72251d1f8296148037b78ad53206d97ae9bbf50ad61cb531b2e2de",
+          "bytes": 18540
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/090/assets/stage_05/plant_dormant.webp",
+          "sha256": "7931ed64b249dd550342f133c6d6b60c610affd4fd6237db790027162cfb6a36",
+          "bytes": 8300
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/090/assets/stage_05/plant_growing.webp",
+          "sha256": "f4dbb6316ed5e2a062fed35a34627405e53512eeaeacb574ae69f57cce346e05",
+          "bytes": 15182
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/090/assets/stage_05/source.webp",
+          "sha256": "03d6b9030916fe652e839c41b9f5ac123e3a0fe6c21a8b62b7cd6efb8f136eb6",
+          "bytes": 16630
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/090/assets/stage_05/surface.webp",
+          "sha256": "d32d10744800b220c909bb883efd68388a2121f7eedb23936e6877a0c8e9225b",
+          "bytes": 9424
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/090/assets/stage_05/trellis.webp",
+          "sha256": "4cf2795a561e3fc2ec4f253a14ed8a4c47bfc9ee2182c9339e27bf0674f9e79f",
+          "bytes": 18474
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/090/assets/stage_06/background.webp",
+          "sha256": "2f01ca0391ac5ddc36f630508b5a99db93fb4b1344e6d0555d7ba81ac439ee7f",
+          "bytes": 97368
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/090/assets/stage_06/basin.webp",
+          "sha256": "f0a7a1e0ab540b4ef409c35dbd6191615b011fbd8e906ce426b094418b043687",
+          "bytes": 14166
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/090/assets/stage_06/plant_bloom.webp",
+          "sha256": "4e696cc059cd7eb68dcb8ad5ddf7148a2a5fef54fcf96ea8eb686ccbc098407b",
+          "bytes": 24220
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/090/assets/stage_06/plant_dormant.webp",
+          "sha256": "ada8e5d116fd031da715efaeb93cbab06118973133e6bfd473e2122835e2a714",
+          "bytes": 11340
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/090/assets/stage_06/plant_growing.webp",
+          "sha256": "d276defce66e07d8170308274ff8d88536ae88a2d546d2fdb8dfbb502ab91ff2",
+          "bytes": 19672
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/090/assets/stage_06/source.webp",
+          "sha256": "eab70338e0e407be8a2e1eebd2a745da673a864e43f0abf3535d311c2da18386",
+          "bytes": 17368
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/090/assets/stage_06/surface.webp",
+          "sha256": "9764642260a4518501cc0e9c8a628a06cab2c69f4b14146ac48bf3091a13de81",
+          "bytes": 9214
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/090/assets/stage_06/trellis.webp",
+          "sha256": "edcfc5d340d0f1246dc3bccb531755ca8d55e35f73aca891d3cece1e809cb937",
+          "bytes": 19178
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/090/assets/stage_07/background.webp",
+          "sha256": "8c5b0ccbaf5edc911e0c88621c037b4b6e6f1727efad84f99180a142b32e13a9",
+          "bytes": 84812
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/090/assets/stage_07/basin.webp",
+          "sha256": "eb8e68f93d0c9225d6e0bf7f9afb192f276651c79be417356d9e7d04969b8b44",
+          "bytes": 14616
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/090/assets/stage_07/plant_bloom.webp",
+          "sha256": "bbf3324c3e88d9d91c3db4ca946ec9356f3963c785a2c1eaf04ae9fb88ee4e2c",
+          "bytes": 20114
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/090/assets/stage_07/plant_dormant.webp",
+          "sha256": "261d01f41e3b9e6d63641be572277e967758fe09a534584355a5c0b7643631a2",
+          "bytes": 2670
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/090/assets/stage_07/plant_growing.webp",
+          "sha256": "427d867992685d6f8cf86d377eff5828556b4628f4245ba0257bddfa3b16849c",
+          "bytes": 12924
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/090/assets/stage_07/source.webp",
+          "sha256": "ba174da8910534546070f0477d271218086d23831174d895aed124468c215fb4",
+          "bytes": 18292
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/090/assets/stage_07/surface.webp",
+          "sha256": "45829eb29f6b5e8e7e095f75eaeae24b047f76b521676e7c2d01260e995c9b96",
+          "bytes": 9906
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/090/assets/stage_07/trellis.webp",
+          "sha256": "7c8f6ab5df25e080424e77713897ca0b138abb0dd827dcf3e11b6d89c97daf31",
+          "bytes": 19624
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/090/assets/stage_08/background.webp",
+          "sha256": "f1ba5272f56d014be1bcf105439d1b6691d42cb0c103214e0219868c87d3ffc9",
+          "bytes": 94340
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/090/assets/stage_08/basin.webp",
+          "sha256": "95b56c7c4d7a3dfc0a3bd659b620c64fd4d9c893839ecf3d9787ba101bc02ee1",
+          "bytes": 15078
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/090/assets/stage_08/plant_bloom.webp",
+          "sha256": "d0d4d2aab1e6dd437a926aa81e15e9e285132fcda1f7abc8ebc6758ba9297a97",
+          "bytes": 19404
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/090/assets/stage_08/plant_dormant.webp",
+          "sha256": "2bb8dc6c7233b6279c9f6c29b596d61908bcb9de97abb49e9093f8c22ed88414",
+          "bytes": 8302
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/090/assets/stage_08/plant_growing.webp",
+          "sha256": "8437a3a3a6ede09d2bef3046785c95cfee546154a3364164bc8ef225e8c4db85",
+          "bytes": 15208
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/090/assets/stage_08/source.webp",
+          "sha256": "e638ce25bf412cbb3053f463cc856ad029822c731e1a390cdb49dbd2f5be3f05",
+          "bytes": 19954
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/090/assets/stage_08/surface.webp",
+          "sha256": "462102b1330a32aa2803482dae97e6d427acc3c23851a644c4b8d100d9acdf95",
+          "bytes": 9392
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/090/assets/stage_08/trellis.webp",
+          "sha256": "99e5f716e00359858a1e0274afbc70ae5f33b912e1a29537d7d2aa4c1751d134",
+          "bytes": 18726
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/090/assets/stage_09/background.webp",
+          "sha256": "a0cbfa72c03a8e330781ba5093ae8965c4ecbba8efd74fb2af21bf2db31abd79",
+          "bytes": 82314
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/090/assets/stage_09/basin.webp",
+          "sha256": "395ac52e1df5f3081c98a65effada4a2d6eff4ca4a9f7aab58ef05cdab7644ac",
+          "bytes": 13898
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/090/assets/stage_09/plant_bloom.webp",
+          "sha256": "0569e0cfc00d0d6c26073d32d202774541bc0e3ae23a5e8a1c1571a4bcf762f1",
+          "bytes": 18776
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/090/assets/stage_09/plant_dormant.webp",
+          "sha256": "d67437ec15b3a05e3a9e30aaf76de4df06fe25022625e3b5403013ffa3f8f006",
+          "bytes": 8190
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/090/assets/stage_09/plant_growing.webp",
+          "sha256": "0fd8e51387ee6c75996041219d69420d749ce118ce84b3b28d9aa0c041c042a2",
+          "bytes": 14728
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/090/assets/stage_09/source.webp",
+          "sha256": "109aa00e02cc9e4d12a52189329928db297747b8ea057305f92a53c4922d5eb5",
+          "bytes": 18220
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/090/assets/stage_09/surface.webp",
+          "sha256": "18a6a7c064819dfb2649654555970450c51f45f620fbc73a681ddd69b332b5f5",
+          "bytes": 9682
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/090/assets/stage_09/trellis.webp",
+          "sha256": "545c6d3b5061b1b06a61e52da3d9c84a95d7b17d7c86124662afbb983f709408",
+          "bytes": 17458
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/090/assets/stage_10/background.webp",
+          "sha256": "44445bd65adf8e0d3e1627528c91b4ec4163d9577016bd24777f4a5f46a3c794",
+          "bytes": 104780
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/090/assets/stage_10/basin.webp",
+          "sha256": "a9b214d74ffc3c7726ae35309c30aa1258f07d14e967664d3e1a804d3e86722f",
+          "bytes": 14944
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/090/assets/stage_10/plant_bloom.webp",
+          "sha256": "948311063d144e7b028dc0c4f187bbc313e2b9f7de88041bd2f9310ac8829171",
+          "bytes": 19442
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/090/assets/stage_10/plant_dormant.webp",
+          "sha256": "8a5a0fd3599f9f7a005f019c13eb135ba4d19a5d900289a8c767ebf676d236ae",
+          "bytes": 9924
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/090/assets/stage_10/plant_growing.webp",
+          "sha256": "60062200121fa74b9ad9a6b9ba326070b1742914c81b7ef290fcfa8f7bf16307",
+          "bytes": 10588
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/090/assets/stage_10/source.webp",
+          "sha256": "45a18bf103ba1e13bee109714cd472ed41e2b568ec447b2d4d3afcf0e5c4ddb7",
+          "bytes": 19818
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/090/assets/stage_10/surface.webp",
+          "sha256": "7abd8180a7e955d8a7b6448cb9bde41e70f4c6fb082d550c5f80cf15dfb20493",
+          "bytes": 9918
+        },
+        {
+          "path": "04_PUZZLES/dragonwar1/090/assets/stage_10/trellis.webp",
+          "sha256": "d9abef66a6e0f455d592f5cdf5b09b3029df097f50c8a0982b3701c0ef8b060b",
+          "bytes": 19514
         }
       ]
     }

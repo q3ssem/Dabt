@@ -1,0 +1,9 @@
+{
+  "number": "089",
+  "historicalId": "pz_tidecaravan",
+  "bankId": "CARAVAN_R01",
+  "artRevision": "CARAVAN_R01_RUNTIME_AND_DATA_RECOVERED",
+  "sourceSha256": "0450de1ab5d0a96021c6fd4a704d2fb3df7ca8bf68a67ed5a23123c582cfd885",
+  "scope": "PRIVATE_REVIEW_TEN_STAGES",
+  "catalogueEnabled": false
+}
