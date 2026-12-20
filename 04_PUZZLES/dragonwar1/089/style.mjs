@@ -46,7 +46,11 @@ button:disabled{opacity:.48;cursor:default}
 .scene .ground{object-fit:contain}
 .boat{transform-origin:50% 65%}
 .boat[data-voyage]{will-change:transform}
-.boat[data-facing=west] .hull{transform:scaleX(-1)}
+/* Each square transparent WebP contains a wide, low vessel. Fit its painted
+   width to the authored deck; fitting its transparent canvas to the slot height
+   shrinks the hull under an otherwise full-size passenger group. */
+.boat .hull{inset:auto;left:0;top:50%;width:100%;height:auto;transform:translateY(-50%)}
+.boat[data-facing=west] .hull{transform:translateY(-50%) scaleX(-1)}
 .boat[data-facing=west] .guide{left:auto;right:4%}
 .boat .wake,.boat .ripple{animation:caravan-wash .56s ease-out both}
 @keyframes caravan-wash{0%{opacity:0}30%{opacity:.9}100%{opacity:.15}}
