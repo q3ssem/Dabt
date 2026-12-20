@@ -488,5 +488,110 @@
   "bytes": 35066,
   "release": "R03",
   "source": "R03/ICE-EXPERT-R02-20/goal.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/030/assets/f100/shared/down.webp",
+  "sha256": "afecf6779b2ae778839843da0246089b20401c79765282f9c48bcf61e15e942c",
+  "bytes": 14320,
+  "release": "R04 shared",
+  "source": "R04/shared/down.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/030/assets/f100/shared/goal_ring.webp",
+  "sha256": "4437a660e6303c54bedf87f1a7aad6f310a83f02b606277431611a81e5d9c23a",
+  "bytes": 20596,
+  "release": "R04 shared",
+  "source": "R04/shared/goal_ring.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/030/assets/f100/shared/ice_trail.webp",
+  "sha256": "0f4261dde6dae1816160fc034a82d6265bc3625f77ba035dbe38056976a89d41",
+  "bytes": 8576,
+  "release": "R04 shared",
+  "source": "R04/shared/ice_trail.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/030/assets/f100/shared/left.webp",
+  "sha256": "2a4fb56188a74a4bb22da7758906c574c30f9cf77091a4419b5b9a03ed364bde",
+  "bytes": 14892,
+  "release": "R04 shared",
+  "source": "R04/shared/left.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/030/assets/f100/shared/penguin_idle.webp",
+  "sha256": "4a6a522990e8fc5cb47ff2a4a579c3cf2bd3a8518afd28f98c31ca01c780c3e2",
+  "bytes": 12854,
+  "release": "R04 shared",
+  "source": "R04/shared/penguin_idle.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/030/assets/f100/shared/penguin_slide_e.webp",
+  "sha256": "ddf014bd8c4291ba23e98073903c3dd3ff5fb33249d679d304cfcd9cf56555e7",
+  "bytes": 13466,
+  "release": "R04 shared",
+  "source": "R04/shared/penguin_slide_e.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/030/assets/f100/shared/penguin_slide_n.webp",
+  "sha256": "0561d87f1de1f683c89b91a368e1959b8ad6c4f334d6ab4381e1753b85daa7a0",
+  "bytes": 13482,
+  "release": "R04 shared",
+  "source": "R04/shared/penguin_slide_n.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/030/assets/f100/shared/penguin_slide_s.webp",
+  "sha256": "9af218a76b4344ad3c54a3da802ccbfb8b4e3cda5a0162e857bff8cc51a268d4",
+  "bytes": 13310,
+  "release": "R04 shared",
+  "source": "R04/shared/penguin_slide_s.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/030/assets/f100/shared/penguin_slide_w.webp",
+  "sha256": "7c4d9e5cd6eadb554f37e807f6e2183a7049dc31aaafaf9a4c1a0854567d93f2",
+  "bytes": 13234,
+  "release": "R04 shared",
+  "source": "R04/shared/penguin_slide_w.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/030/assets/f100/shared/penguin_victory.webp",
+  "sha256": "f92412e1bf68003ef0058aa3371e3f250b9b038eee7e1969eaee6ce22e902b81",
+  "bytes": 13180,
+  "release": "R04 shared",
+  "source": "R04/shared/penguin_victory.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/030/assets/f100/shared/right.webp",
+  "sha256": "98b36ae393da35535971ae60ffa2762f3e9b2a65d9053281da393c7378e7df7c",
+  "bytes": 14166,
+  "release": "R04 shared",
+  "source": "R04/shared/right.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/030/assets/f100/shared/snow_puff.webp",
+  "sha256": "926a1f70b7dbce9ca03a4fa8935c144e8e18930fd50ea6845a7b367799e20455",
+  "bytes": 14404,
+  "release": "R04 shared",
+  "source": "R04/shared/snow_puff.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/030/assets/f100/shared/undo.webp",
+  "sha256": "a892c4e0f39a8f6cb91d0e994b86bd99395951c16bfd9354e7c746209a36b7cc",
+  "bytes": 19388,
+  "release": "R04 shared",
+  "source": "R04/shared/undo.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/030/assets/f100/shared/up.webp",
+  "sha256": "841e6f5dea807072df7a02b0bd9b8cd195a5106b19b9d9190685f8f9e4d35dec",
+  "bytes": 15710,
+  "release": "R04 shared",
+  "source": "R04/shared/up.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/030/assets/f100/shared/victory_sparkle.webp",
+  "sha256": "1c85518ccd51a76d958bdb25a751e9ee2ea361a44d9c28472c465e30758f9ddb",
+  "bytes": 17516,
+  "release": "R04 shared",
+  "source": "R04/shared/victory_sparkle.webp"
  }
 ]

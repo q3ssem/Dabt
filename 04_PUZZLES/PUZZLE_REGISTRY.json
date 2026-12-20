@@ -1206,14 +1206,8 @@
         "04_PUZZLES/dragonwar1/030/assets/f100/sprites/sled_crate.webp",
         "04_PUZZLES/dragonwar1/030/assets/f100/sprites/snow_rock.webp",
         "04_PUZZLES/dragonwar1/030/assets/f100/sprites/stone_block.webp",
-        "04_PUZZLES/dragonwar1/030/assets/ice_lake_continuous.jpg",
-        "04_PUZZLES/dragonwar1/030/assets/ice_rock_1.png",
-        "04_PUZZLES/dragonwar1/030/assets/ice_rock_2.png",
-        "04_PUZZLES/dragonwar1/030/assets/ice_rock_3.png",
         "04_PUZZLES/dragonwar1/030/assets/igloo_glow.png",
         "04_PUZZLES/dragonwar1/030/assets/leader.png",
-        "04_PUZZLES/dragonwar1/030/assets/penguin_idle.png",
-        "04_PUZZLES/dragonwar1/030/assets/penguin_win.png",
         "04_PUZZLES/dragonwar1/030/assets/tajawal-arabic-400-normal.woff2",
         "04_PUZZLES/dragonwar1/030/assets/tajawal-arabic-700-normal.woff2"
       ],
@@ -3524,11 +3518,6 @@
       "progressNamespace": "dragonwar1-library",
       "historicalMigration": "NOT_APPLICABLE_NEW_GAME",
       "assets": [
-        "04_PUZZLES/dragonwar1/087/assets/background.webp",
-        "04_PUZZLES/dragonwar1/087/assets/chimney_teal.webp",
-        "04_PUZZLES/dragonwar1/087/assets/chimney_terracotta.webp",
-        "04_PUZZLES/dragonwar1/087/assets/contact_puff.webp",
-        "04_PUZZLES/dragonwar1/087/assets/delivery_envelope.webp",
         "04_PUZZLES/dragonwar1/087/assets/f100/WIND-DESIGN-R03-04/background.webp",
         "04_PUZZLES/dragonwar1/087/assets/f100/WIND-DESIGN-R03-04/goal.webp",
         "04_PUZZLES/dragonwar1/087/assets/f100/WIND-DESIGN-R03-04/obstacle_a.webp",
@@ -3615,13 +3604,7 @@
         "04_PUZZLES/dragonwar1/087/assets/f100/shared/wind_base.webp",
         "04_PUZZLES/dragonwar1/087/assets/f100/shared/wind_rotor.webp",
         "04_PUZZLES/dragonwar1/087/assets/f100/sprites/floating_island.webp",
-        "04_PUZZLES/dragonwar1/087/assets/f100/sprites/stone_block.webp",
-        "04_PUZZLES/dragonwar1/087/assets/paper_plane.webp",
-        "04_PUZZLES/dragonwar1/087/assets/stamp_moon.webp",
-        "04_PUZZLES/dragonwar1/087/assets/stamp_sun.webp",
-        "04_PUZZLES/dragonwar1/087/assets/wind_base.webp",
-        "04_PUZZLES/dragonwar1/087/assets/wind_rotor.webp",
-        "04_PUZZLES/dragonwar1/087/assets/window_open.webp"
+        "04_PUZZLES/dragonwar1/087/assets/f100/sprites/stone_block.webp"
       ],
       "sourcePackageSha256": "bb87f799ce13e0de4958ca226f98e7a40bb93c3c062d30de0df0fe15e319ae0a"
     }
