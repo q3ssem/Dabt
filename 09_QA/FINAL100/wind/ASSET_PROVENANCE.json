@@ -1,0 +1,611 @@
+[
+ {
+  "runtime": "04_PUZZLES/dragonwar1/087/assets/f100/shared/paper_plane.webp",
+  "sha256": "8c877085eaefc49a81f0d1d65204c73586320a31595414d4216cbe95271a6e62",
+  "bytes": 12780,
+  "release": "R04 shared (= WIND_R03 owner set)",
+  "source": "R04/shared/paper_plane.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/087/assets/f100/shared/wind_base.webp",
+  "sha256": "e948bb18f4caaef519d8697dc2072e779df36624c2bb29b225aa89a3a5939dfd",
+  "bytes": 16564,
+  "release": "R04 shared (= WIND_R03 owner set)",
+  "source": "R04/shared/wind_base.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/087/assets/f100/shared/wind_rotor.webp",
+  "sha256": "993a1575ae6139af51d65fc06782c5ad7c5387b5be814e9f537d15b3eb669976",
+  "bytes": 6674,
+  "release": "R04 shared (= WIND_R03 owner set)",
+  "source": "R04/shared/wind_rotor.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/087/assets/f100/shared/stamp_sun.webp",
+  "sha256": "d10d3c549fd931a97c449e5906f6008804007b699f3e330aded2d0b6a7963f1f",
+  "bytes": 34696,
+  "release": "R04 shared (= WIND_R03 owner set)",
+  "source": "R04/shared/stamp_sun.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/087/assets/f100/shared/stamp_moon.webp",
+  "sha256": "bba7e19021d17fc9ce95d287a040cc89c63a8b351dea466fd580009c722be015",
+  "bytes": 35238,
+  "release": "R04 shared (= WIND_R03 owner set)",
+  "source": "R04/shared/stamp_moon.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/087/assets/f100/markers/dir_E.webp",
+  "sha256": "c62865e918f4098b5a4ba9dbdcdff7868c82a42712cebaf324d447f06dc68166",
+  "bytes": 500,
+  "release": "R08",
+  "source": "markers/dir_E.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/087/assets/f100/markers/dir_S.webp",
+  "sha256": "eb579b9fac088c142f3258e1c84d41e5f879d68ae1f00bdef507bc88e2ae092c",
+  "bytes": 558,
+  "release": "R08",
+  "source": "markers/dir_S.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/087/assets/f100/markers/dir_W.webp",
+  "sha256": "75892da2c062a669a131473ec93b4c79277a6364cea9cac46c907266fc2f09a0",
+  "bytes": 496,
+  "release": "R08",
+  "source": "markers/dir_W.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/087/assets/f100/markers/dir_N.webp",
+  "sha256": "c6cd852e94ed976e194d283514fd7c2220a41b25d24e4a16ef2cf4ee7b6de142",
+  "bytes": 552,
+  "release": "R08",
+  "source": "markers/dir_N.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/087/assets/f100/markers/vane_A.webp",
+  "sha256": "c3f0811a9b436755fac511948c3c1a04bb35260d7b75281a88c057b36d75118e",
+  "bytes": 932,
+  "release": "R08",
+  "source": "markers/vane_A.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/087/assets/f100/markers/vane_B.webp",
+  "sha256": "f3c24100e8b33ade1a189ae01813ac8fd351f9a6cb2ea84fc5f1856dae67ba0a",
+  "bytes": 806,
+  "release": "R08",
+  "source": "markers/vane_B.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/087/assets/f100/markers/vane_C.webp",
+  "sha256": "a50f799f9ab5577d9bc9c65aca8dc037c2b222ca5af4d8fe5a13ac803f46d3af",
+  "bytes": 900,
+  "release": "R08",
+  "source": "markers/vane_C.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/087/assets/f100/markers/vane_D.webp",
+  "sha256": "9276e906e58d9616229866f16405346db8c2e3bf5d51e43dd5a31a4bbefad6db",
+  "bytes": 818,
+  "release": "R08",
+  "source": "markers/vane_D.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/087/assets/f100/markers/vane_E.webp",
+  "sha256": "f676c732b3b4d0a3a7d0d24deb46805af43898f6db09159dbc9c2bc2c2272dcd",
+  "bytes": 426,
+  "release": "R08",
+  "source": "markers/vane_E.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/087/assets/f100/markers/vane_F.webp",
+  "sha256": "3a6a8c001e8389331650a67154a1b1cd3ff873915d14fb6f8923b7f9491efab8",
+  "bytes": 426,
+  "release": "R08",
+  "source": "markers/vane_F.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/087/assets/f100/WIND-DIFF-R01-A02/background.webp",
+  "sha256": "69d48df77ec7ef61cde2076f5aff6281a4f68bf90a7e9848aa775188ea05fb02",
+  "bytes": 99894,
+  "release": "R05",
+  "source": "R05/WIND-DIFF-R01-A02/background.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/087/assets/f100/WIND-DIFF-R01-A02/surface.webp",
+  "sha256": "c1e3299f7979446147be7217bf7d5c84e21e837b951356e463bd263e7adad6d0",
+  "bytes": 5838,
+  "release": "R05",
+  "source": "R05/WIND-DIFF-R01-A02/surface.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/087/assets/f100/WIND-DIFF-R01-A02/goal.webp",
+  "sha256": "0f36599901de836cde269f35d506e004559bbaa88846c4325238ec33b0c7e90c",
+  "bytes": 73994,
+  "release": "R05",
+  "source": "R05/WIND-DIFF-R01-A02/goal.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/087/assets/f100/sprites/stone_block.webp",
+  "sha256": "52a43943906df07f14024f86d6331127cd2d95153533af2c54189ed7d9480572",
+  "bytes": 76878,
+  "release": "R07",
+  "source": "sprite_library/stone_block.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/087/assets/f100/WIND-DESIGN-R03-05/background.webp",
+  "sha256": "544487df8a7fee5dd8f38156118fa36509619cfe5c7415864f3795cfa79d3584",
+  "bytes": 80346,
+  "release": "WIND_R03 (owner-approved, via ART5 review)",
+  "source": "04_PUZZLES/dragonwar1/087/assets/stage_05/background.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/087/assets/f100/WIND-DESIGN-R03-05/surface.webp",
+  "sha256": "56aa54fc3f13fdcf67b37dd6b06aa7a9673c57b08caf19f8b2cf6e06adbdccd8",
+  "bytes": 10024,
+  "release": "WIND_R03 (owner-approved, via ART5 review)",
+  "source": "04_PUZZLES/dragonwar1/087/assets/stage_05/surface.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/087/assets/f100/WIND-DESIGN-R03-05/goal.webp",
+  "sha256": "ef22f332a90e2ea5f5085b2fd8e7a89935481c912c1c0538c3f54e87b3c32c86",
+  "bytes": 19436,
+  "release": "WIND_R03 (owner-approved, via ART5 review)",
+  "source": "04_PUZZLES/dragonwar1/087/assets/stage_05/goal.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/087/assets/f100/WIND-DESIGN-R03-05/obstacle_a.webp",
+  "sha256": "9d970cc67f7ee2b8b93803ed29d0bc68103f0025a597ad1fd4c2b9b510ddc631",
+  "bytes": 16060,
+  "release": "WIND_R03 (owner-approved, via ART5 review)",
+  "source": "04_PUZZLES/dragonwar1/087/assets/stage_05/obstacle_a.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/087/assets/f100/WIND-DESIGN-R03-05/obstacle_b.webp",
+  "sha256": "92b31f2bf7d773f9809e9a00ae84cb4a91b858d18303b78098565de3d496a655",
+  "bytes": 18568,
+  "release": "WIND_R03 (owner-approved, via ART5 review)",
+  "source": "04_PUZZLES/dragonwar1/087/assets/stage_05/obstacle_b.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/087/assets/f100/WIND-DIFF-R01-A05/background.webp",
+  "sha256": "85b538ffc5e141ee829deb3e3aa1625468374f3fe57053b65e177afd9c68c18b",
+  "bytes": 98664,
+  "release": "R05",
+  "source": "R05/WIND-DIFF-R01-A05/background.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/087/assets/f100/WIND-DIFF-R01-A05/surface.webp",
+  "sha256": "10ee593dd13282782ce2b2736817b830551d6f9bde43ad4e81e7a8c867b30d84",
+  "bytes": 4962,
+  "release": "R05",
+  "source": "R05/WIND-DIFF-R01-A05/surface.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/087/assets/f100/WIND-DIFF-R01-A05/goal.webp",
+  "sha256": "6bf81489ef72116e55b4c2ee385bf31ce32b3eac616d0b28c7a8045ccf5a29a3",
+  "bytes": 64492,
+  "release": "R04",
+  "source": "R04/WIND-DIFF-R01-A05/goal.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/087/assets/f100/WIND-DESIGN-R04-20/background.webp",
+  "sha256": "a50c9d2e41d07505d84f6eb51b1556c61a271aeba80f597c6dc8532b2b89f15f",
+  "bytes": 101498,
+  "release": "R05",
+  "source": "R05/WIND-DESIGN-R04-20/background.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/087/assets/f100/WIND-DESIGN-R04-20/surface.webp",
+  "sha256": "4399ecff93f7ae575a89ed88afd57398ac0c9013be2321ff240e6028146e5571",
+  "bytes": 5846,
+  "release": "R05",
+  "source": "R05/WIND-DESIGN-R04-20/surface.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/087/assets/f100/WIND-DESIGN-R04-20/goal.webp",
+  "sha256": "27e649bcfe0064436d0f20a570ff527610c62d7ece2373c596910e3bccf12165",
+  "bytes": 66624,
+  "release": "R04",
+  "source": "R04/WIND-DESIGN-R04-20/goal.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/087/assets/f100/sprites/floating_island.webp",
+  "sha256": "25723b39c9736daadeb6356aa06450e405bcbef743ccc8464371a37da0ace830",
+  "bytes": 83482,
+  "release": "R07",
+  "source": "sprite_library/floating_island.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/087/assets/f100/WIND-DESIGN-R03-04/background.webp",
+  "sha256": "d3e6c13a719df5c7b95a663e4a776e2d79e9d0ad73fbeec541aeb45f7fc03551",
+  "bytes": 76690,
+  "release": "WIND_R03 (owner-approved, via ART5 review)",
+  "source": "04_PUZZLES/dragonwar1/087/assets/stage_04/background.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/087/assets/f100/WIND-DESIGN-R03-04/surface.webp",
+  "sha256": "18b4d0809644f04e8a228c6c429fa5265d4186266712d33027b25f9bc457d4cc",
+  "bytes": 10248,
+  "release": "WIND_R03 (owner-approved, via ART5 review)",
+  "source": "04_PUZZLES/dragonwar1/087/assets/stage_04/surface.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/087/assets/f100/WIND-DESIGN-R03-04/goal.webp",
+  "sha256": "56ec5b0d37aedf1b6dc840b78550bbdd5b52c76eaca26fc3b5849bf8f0ef703f",
+  "bytes": 19520,
+  "release": "WIND_R03 (owner-approved, via ART5 review)",
+  "source": "04_PUZZLES/dragonwar1/087/assets/stage_04/goal.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/087/assets/f100/WIND-DESIGN-R03-04/obstacle_a.webp",
+  "sha256": "3fa91f2458c0272c709df5e6c2eae92e2e51370d5517b7774352c34e5957bf50",
+  "bytes": 13972,
+  "release": "WIND_R03 (owner-approved, via ART5 review)",
+  "source": "04_PUZZLES/dragonwar1/087/assets/stage_04/obstacle_a.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/087/assets/f100/WIND-DESIGN-R03-04/obstacle_b.webp",
+  "sha256": "10acc08f6d15095420f847fcb692799e49fc25dbb14da0ef9d85e99b9b678a3b",
+  "bytes": 16698,
+  "release": "WIND_R03 (owner-approved, via ART5 review)",
+  "source": "04_PUZZLES/dragonwar1/087/assets/stage_04/obstacle_b.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/087/assets/f100/WIND-DESIGN-R03-08/background.webp",
+  "sha256": "5b0b9c5ac0e8da5a3cd7dc3469141644a72bc5fe87eca1f971e49833ccd6be33",
+  "bytes": 76618,
+  "release": "WIND_R03 (owner-approved, via ART5 review)",
+  "source": "04_PUZZLES/dragonwar1/087/assets/stage_08/background.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/087/assets/f100/WIND-DESIGN-R03-08/surface.webp",
+  "sha256": "39a1769622d70b8129e4614cffbe320bd73bf7adaa8e5f2b23f372ec6aeb6bee",
+  "bytes": 8064,
+  "release": "WIND_R03 (owner-approved, via ART5 review)",
+  "source": "04_PUZZLES/dragonwar1/087/assets/stage_08/surface.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/087/assets/f100/WIND-DESIGN-R03-08/goal.webp",
+  "sha256": "e45df6ed5cb5e3339070d3432b90d84b8337b97b47eca3d0000a80b2fb0863fb",
+  "bytes": 22556,
+  "release": "WIND_R03 (owner-approved, via ART5 review)",
+  "source": "04_PUZZLES/dragonwar1/087/assets/stage_08/goal.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/087/assets/f100/WIND-DESIGN-R03-08/obstacle_a.webp",
+  "sha256": "416265f377cbe9a0e1608c4f0038ee3ccc2336661e472f0a41f9e7469c847a28",
+  "bytes": 19550,
+  "release": "WIND_R03 (owner-approved, via ART5 review)",
+  "source": "04_PUZZLES/dragonwar1/087/assets/stage_08/obstacle_a.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/087/assets/f100/WIND-DESIGN-R03-08/obstacle_b.webp",
+  "sha256": "e903c80434c915bb9c52dfe7082102b3048d16960e8e61b4c5ee961cb35de43d",
+  "bytes": 17198,
+  "release": "WIND_R03 (owner-approved, via ART5 review)",
+  "source": "04_PUZZLES/dragonwar1/087/assets/stage_08/obstacle_b.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/087/assets/f100/WIND-DESIGN-R04-12/background.webp",
+  "sha256": "67d62df12fd616cfcece334af91c32f6d293780071812a8912f72fd3b08b1324",
+  "bytes": 99530,
+  "release": "R05",
+  "source": "R05/WIND-DESIGN-R04-12/background.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/087/assets/f100/WIND-DESIGN-R04-12/surface.webp",
+  "sha256": "095e63285a8f79575eecda775fec7758e3550f790179c3313722f5235ecc2b30",
+  "bytes": 5194,
+  "release": "R05",
+  "source": "R05/WIND-DESIGN-R04-12/surface.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/087/assets/f100/WIND-DESIGN-R04-12/goal.webp",
+  "sha256": "50591f8fc94d2fc303ad2b78d7c9d38c2a13abc0579927ebec4ce807c2b39910",
+  "bytes": 74688,
+  "release": "R05",
+  "source": "R05/WIND-DESIGN-R04-12/goal.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/087/assets/f100/WIND-DIFF-R01-A04/background.webp",
+  "sha256": "eeff8bfb1f391e84d3428b7354d9174a159009e6eb579c0c36019a1ce85c8bd1",
+  "bytes": 103690,
+  "release": "R05",
+  "source": "R05/WIND-DIFF-R01-A04/background.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/087/assets/f100/WIND-DIFF-R01-A04/surface.webp",
+  "sha256": "14ee54bcddb33fd96eabd70d583ebec537d48a45d4007aaa99b7cf223799fa10",
+  "bytes": 6850,
+  "release": "R05",
+  "source": "R05/WIND-DIFF-R01-A04/surface.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/087/assets/f100/WIND-DIFF-R01-A04/goal.webp",
+  "sha256": "9f0a8de05eeaa3ec22bc3419e3a4fabdeacd5f9bf1e9c6e64ff7b66fa2921436",
+  "bytes": 66772,
+  "release": "R04",
+  "source": "R04/WIND-DIFF-R01-A04/goal.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/087/assets/f100/WIND-DESIGN-R03-07/background.webp",
+  "sha256": "fa4757ca42f591d977042238e07e6b95ffff8b0902143a42916359661b85cc51",
+  "bytes": 77380,
+  "release": "WIND_R03 (owner-approved, via ART5 review)",
+  "source": "04_PUZZLES/dragonwar1/087/assets/stage_07/background.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/087/assets/f100/WIND-DESIGN-R03-07/surface.webp",
+  "sha256": "35c4d7d6841216604ce1b93b0f4f94c6e67126ae848f141cd46be9a13bfe76e4",
+  "bytes": 8928,
+  "release": "WIND_R03 (owner-approved, via ART5 review)",
+  "source": "04_PUZZLES/dragonwar1/087/assets/stage_07/surface.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/087/assets/f100/WIND-DESIGN-R03-07/goal.webp",
+  "sha256": "36ed3f1c2c22fedc8a09da311e8aa7cf8abf34f4c66b3c008880548a3401f779",
+  "bytes": 19138,
+  "release": "WIND_R03 (owner-approved, via ART5 review)",
+  "source": "04_PUZZLES/dragonwar1/087/assets/stage_07/goal.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/087/assets/f100/WIND-DESIGN-R03-07/obstacle_a.webp",
+  "sha256": "805f3ab313d1b29e7fcaf94af96d0d98d39502491aa439d86d27790efd2166ee",
+  "bytes": 16604,
+  "release": "WIND_R03 (owner-approved, via ART5 review)",
+  "source": "04_PUZZLES/dragonwar1/087/assets/stage_07/obstacle_a.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/087/assets/f100/WIND-DESIGN-R03-07/obstacle_b.webp",
+  "sha256": "5d3273ca558777c58b114ae8d5d162563520fc436762863288295fb5e2b89648",
+  "bytes": 17280,
+  "release": "WIND_R03 (owner-approved, via ART5 review)",
+  "source": "04_PUZZLES/dragonwar1/087/assets/stage_07/obstacle_b.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/087/assets/f100/WIND-DESIGN-R04-18/background.webp",
+  "sha256": "8d4c88e56f7050927fd972559f3c2f041a7e641f1064d30480f49efd85231ab2",
+  "bytes": 101358,
+  "release": "R05",
+  "source": "R05/WIND-DESIGN-R04-18/background.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/087/assets/f100/WIND-DESIGN-R04-18/surface.webp",
+  "sha256": "33b1d2c9ff67d0afac7734faf82d826dabe6dfc14af17c5c46620d4aa447f16c",
+  "bytes": 4922,
+  "release": "R05",
+  "source": "R05/WIND-DESIGN-R04-18/surface.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/087/assets/f100/WIND-DESIGN-R04-18/goal.webp",
+  "sha256": "3aca580b9de7fa651dfeeb4c5d520f20ba04f7e7ff1027b20b027ccd8024c254",
+  "bytes": 66524,
+  "release": "R05",
+  "source": "R05/WIND-DESIGN-R04-18/goal.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/087/assets/f100/WIND-DESIGN-R04-11/background.webp",
+  "sha256": "d7ffe1f42051f71d9b710c48f52acf0c0ba8199c646a437331f830d6a8b74253",
+  "bytes": 98312,
+  "release": "R05",
+  "source": "R05/WIND-DESIGN-R04-11/background.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/087/assets/f100/WIND-DESIGN-R04-11/surface.webp",
+  "sha256": "971abbe743dafa49b2dd1d42bead8627d2c51a13392eb7339a20cdb94e12efac",
+  "bytes": 4978,
+  "release": "R05",
+  "source": "R05/WIND-DESIGN-R04-11/surface.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/087/assets/f100/WIND-DESIGN-R04-11/goal.webp",
+  "sha256": "724215ef00058609bfec3c943a1c2dd0d15e3bc8515e2870c66775c5f65a040e",
+  "bytes": 67670,
+  "release": "R05",
+  "source": "R05/WIND-DESIGN-R04-11/goal.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/087/assets/f100/WIND-DESIGN-R04-19/background.webp",
+  "sha256": "d33c3647c1dd44fdef36c1e646c7e2d96aaca4f72a479a1f702f52128bc3b426",
+  "bytes": 92238,
+  "release": "R05",
+  "source": "R05/WIND-DESIGN-R04-19/background.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/087/assets/f100/WIND-DESIGN-R04-19/surface.webp",
+  "sha256": "769df8b9bd7b5125c6bbc536e062d232b3cf069494b0fa7df99d455873595fee",
+  "bytes": 6862,
+  "release": "R05",
+  "source": "R05/WIND-DESIGN-R04-19/surface.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/087/assets/f100/WIND-DESIGN-R04-19/goal.webp",
+  "sha256": "7fd1cd8b8260f3376b9df38dc6f9349322584a926b52c02a43955928dcec8864",
+  "bytes": 58502,
+  "release": "R05",
+  "source": "R05/WIND-DESIGN-R04-19/goal.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/087/assets/f100/WIND-DIFF-R01-A10/background.webp",
+  "sha256": "131c60503806262e4bda86c99be92de3c09498f99e28f555bc365b5b0f4a8963",
+  "bytes": 105922,
+  "release": "R05",
+  "source": "R05/WIND-DIFF-R01-A10/background.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/087/assets/f100/WIND-DIFF-R01-A10/surface.webp",
+  "sha256": "3045133690d724eb55e8f75696f05f9256d7d93ffd06953428823dc2c114d257",
+  "bytes": 5704,
+  "release": "R05",
+  "source": "R05/WIND-DIFF-R01-A10/surface.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/087/assets/f100/WIND-DIFF-R01-A10/goal.webp",
+  "sha256": "64675732deb5a006921a8a9da43db92656abaf315bd4518aab900a57be74f2c4",
+  "bytes": 62624,
+  "release": "R05",
+  "source": "R05/WIND-DIFF-R01-A10/goal.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/087/assets/f100/WIND-DESIGN-R04-14/background.webp",
+  "sha256": "d32af27d38f9e7dd3506fa65697fa51a5071fd0fe60d14c23ab17b767ad490c2",
+  "bytes": 94436,
+  "release": "R05",
+  "source": "R05/WIND-DESIGN-R04-14/background.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/087/assets/f100/WIND-DESIGN-R04-14/surface.webp",
+  "sha256": "d4f66cb81114f562f7bb6cfc30737e941abba4e050fd9e10a69a58fd3c717e11",
+  "bytes": 6670,
+  "release": "R05",
+  "source": "R05/WIND-DESIGN-R04-14/surface.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/087/assets/f100/WIND-DESIGN-R04-14/goal.webp",
+  "sha256": "8e7cee56a66e7405198700e3f8da68ef1719e2f2c73fd16efc66afc6d87e4c8a",
+  "bytes": 63600,
+  "release": "R04",
+  "source": "R04/WIND-DESIGN-R04-14/goal.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/087/assets/f100/WIND-DIFF-R01-A07/background.webp",
+  "sha256": "5df44fe17d670b896739a7140ef9ca7b7030ba065de5073477a9a81105e4ee56",
+  "bytes": 100788,
+  "release": "R05",
+  "source": "R05/WIND-DIFF-R01-A07/background.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/087/assets/f100/WIND-DIFF-R01-A07/surface.webp",
+  "sha256": "10ee593dd13282782ce2b2736817b830551d6f9bde43ad4e81e7a8c867b30d84",
+  "bytes": 4962,
+  "release": "R05",
+  "source": "R05/WIND-DIFF-R01-A07/surface.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/087/assets/f100/WIND-DIFF-R01-A07/goal.webp",
+  "sha256": "6bf81489ef72116e55b4c2ee385bf31ce32b3eac616d0b28c7a8045ccf5a29a3",
+  "bytes": 64492,
+  "release": "R04",
+  "source": "R04/WIND-DIFF-R01-A07/goal.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/087/assets/f100/WIND-DESIGN-R04-16/background.webp",
+  "sha256": "dd535fa5b5542f49481fb094c8508ad330661077a67e67bca5b7a18ac2aa2bb9",
+  "bytes": 94950,
+  "release": "R05",
+  "source": "R05/WIND-DESIGN-R04-16/background.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/087/assets/f100/WIND-DESIGN-R04-16/surface.webp",
+  "sha256": "4399ecff93f7ae575a89ed88afd57398ac0c9013be2321ff240e6028146e5571",
+  "bytes": 5846,
+  "release": "R05",
+  "source": "R05/WIND-DESIGN-R04-16/surface.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/087/assets/f100/WIND-DESIGN-R04-16/goal.webp",
+  "sha256": "27e649bcfe0064436d0f20a570ff527610c62d7ece2373c596910e3bccf12165",
+  "bytes": 66624,
+  "release": "R04",
+  "source": "R04/WIND-DESIGN-R04-16/goal.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/087/assets/f100/WIND-DESIGN-R04-17/background.webp",
+  "sha256": "c6d18bf769fee23e4cca41114a32486062e12e6ff2218f3d1c7c53bbdb6ca55b",
+  "bytes": 101620,
+  "release": "R05",
+  "source": "R05/WIND-DESIGN-R04-17/background.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/087/assets/f100/WIND-DESIGN-R04-17/surface.webp",
+  "sha256": "33b1d2c9ff67d0afac7734faf82d826dabe6dfc14af17c5c46620d4aa447f16c",
+  "bytes": 4922,
+  "release": "R05",
+  "source": "R05/WIND-DESIGN-R04-17/surface.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/087/assets/f100/WIND-DESIGN-R04-17/goal.webp",
+  "sha256": "3aca580b9de7fa651dfeeb4c5d520f20ba04f7e7ff1027b20b027ccd8024c254",
+  "bytes": 66524,
+  "release": "R05",
+  "source": "R05/WIND-DESIGN-R04-17/goal.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/087/assets/f100/WIND-DESIGN-R03-10/background.webp",
+  "sha256": "31b9d94e63675a01158b34a0376463ea3620fef8cba8925d4cbc48347af23634",
+  "bytes": 82470,
+  "release": "WIND_R03 (owner-approved, via ART5 review)",
+  "source": "04_PUZZLES/dragonwar1/087/assets/stage_10/background.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/087/assets/f100/WIND-DESIGN-R03-10/surface.webp",
+  "sha256": "bf3ff851f6f3bed5578075f45ccd6e84dd2db8daad180d6f4e0687b0987c3916",
+  "bytes": 9258,
+  "release": "WIND_R03 (owner-approved, via ART5 review)",
+  "source": "04_PUZZLES/dragonwar1/087/assets/stage_10/surface.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/087/assets/f100/WIND-DESIGN-R03-10/goal.webp",
+  "sha256": "e2baa52142b40580ed4b1ffd38549fae1d607c9d1ae2f5795f8668c3a4e7a869",
+  "bytes": 21858,
+  "release": "WIND_R03 (owner-approved, via ART5 review)",
+  "source": "04_PUZZLES/dragonwar1/087/assets/stage_10/goal.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/087/assets/f100/WIND-DESIGN-R03-10/obstacle_a.webp",
+  "sha256": "ada4e8070cb66047fcced5e76d3ca43e7c29976aa76fd6d87a854f4ff2e09ed4",
+  "bytes": 14684,
+  "release": "WIND_R03 (owner-approved, via ART5 review)",
+  "source": "04_PUZZLES/dragonwar1/087/assets/stage_10/obstacle_a.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/087/assets/f100/WIND-DESIGN-R03-10/obstacle_b.webp",
+  "sha256": "ca0d36c0e5f22bd2ab94afb76e3fc2706840da23499de6e5836315e15c5e4d13",
+  "bytes": 21092,
+  "release": "WIND_R03 (owner-approved, via ART5 review)",
+  "source": "04_PUZZLES/dragonwar1/087/assets/stage_10/obstacle_b.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/087/assets/f100/WIND-DESIGN-R04-15/background.webp",
+  "sha256": "dec740d6d51b39361a6225bf2e1605ed458413edd6b5d13391b7318caca41ceb",
+  "bytes": 97442,
+  "release": "R05",
+  "source": "R05/WIND-DESIGN-R04-15/background.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/087/assets/f100/WIND-DESIGN-R04-15/surface.webp",
+  "sha256": "769df8b9bd7b5125c6bbc536e062d232b3cf069494b0fa7df99d455873595fee",
+  "bytes": 6862,
+  "release": "R05",
+  "source": "R05/WIND-DESIGN-R04-15/surface.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/087/assets/f100/WIND-DESIGN-R04-15/goal.webp",
+  "sha256": "7fd1cd8b8260f3376b9df38dc6f9349322584a926b52c02a43955928dcec8864",
+  "bytes": 58502,
+  "release": "R05",
+  "source": "R05/WIND-DESIGN-R04-15/goal.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/087/assets/f100/WIND-DESIGN-R04-13/background.webp",
+  "sha256": "6015406c8a05ed99f7e511114eba66ed1d192292513a7a7c7c101478d5ff77e8",
+  "bytes": 96310,
+  "release": "R05",
+  "source": "R05/WIND-DESIGN-R04-13/background.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/087/assets/f100/WIND-DESIGN-R04-13/surface.webp",
+  "sha256": "d4f66cb81114f562f7bb6cfc30737e941abba4e050fd9e10a69a58fd3c717e11",
+  "bytes": 6670,
+  "release": "R05",
+  "source": "R05/WIND-DESIGN-R04-13/surface.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/087/assets/f100/WIND-DESIGN-R04-13/goal.webp",
+  "sha256": "8e7cee56a66e7405198700e3f8da68ef1719e2f2c73fd16efc66afc6d87e4c8a",
+  "bytes": 63600,
+  "release": "R04",
+  "source": "R04/WIND-DESIGN-R04-13/goal.webp"
+ }
+]

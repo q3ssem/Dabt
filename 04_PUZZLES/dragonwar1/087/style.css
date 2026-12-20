@@ -27,3 +27,14 @@
 @media(prefers-reduced-motion:reduce){.wind *{transition:none!important;animation:none!important}}
 :host-context(html[data-motion="reduce"]) .wind *{transition:none!important}
 @media(max-height:700px){.wind-brief{font-size:13px;margin-bottom:5px}.wind-bar{padding:4px 0}.wind-scene{width:min(100%,calc(100svh - 230px))}}
+/* FINAL100: new stages draw their own background + opaque surface inside the 10%..90% board, live grid lines,
+   and R08 live markers on each vane (arrow = current heading from the engine, letter = vane id). */
+.wind-surface{position:absolute;inset:10%;width:80%;height:80%;object-fit:cover;pointer-events:none;user-select:none;-webkit-user-drag:none;border-radius:3px}
+.wind-surface:not([src]){display:none}
+.wind.f100 .wind-scene{background:#dcd0e6 center/cover no-repeat}
+.wind.f100 .wind-area{background-image:linear-gradient(to right,#2a3c3f38 1px,transparent 1px),linear-gradient(to bottom,#2a3c3f38 1px,transparent 1px);box-shadow:inset 0 0 0 1px #2a3c3f55}
+.wind.f100 .wind-vane{background:transparent;border:0;box-shadow:none}
+.wind-vane .wind-dir,.wind-vane .wind-letter{position:absolute;width:44%;height:44%;inset:auto;pointer-events:none;filter:drop-shadow(0 1px 1px #0006)}
+.wind-vane .wind-dir{top:-6%;left:-6%}
+.wind-vane .wind-letter{bottom:-6%;right:-6%}
+.wind-vane img.wind-dir:not([src]),.wind-vane img.wind-letter:not([src]){visibility:hidden}

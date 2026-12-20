@@ -1,0 +1,382 @@
+{
+ "browser": "chromium",
+ "w": 430,
+ "h": 932,
+ "game": "pz_wind",
+ "stages": {
+  "WIND-R02-01": {
+   "slot": 1,
+   "enabledNow": true,
+   "nextLockedBefore": true,
+   "won": true,
+   "secs": 4.3,
+   "foreignAssets": [],
+   "assetsBytes": 415066,
+   "assetsCount": 5
+  },
+  "WIND-R02-02": {
+   "slot": 2,
+   "enabledNow": true,
+   "nextLockedBefore": true,
+   "wrongTry": "خرجت الرسالة عن مسار الأسطح.",
+   "won": true,
+   "secs": 7.2,
+   "foreignAssets": [],
+   "assetsBytes": 0,
+   "assetsCount": 0
+  },
+  "WIND-R02-03": {
+   "slot": 3,
+   "enabledNow": true,
+   "nextLockedBefore": true,
+   "partialRestored": true,
+   "resumedOnStage": true,
+   "won": true,
+   "secs": 10.0,
+   "foreignAssets": [],
+   "assetsBytes": 173989,
+   "assetsCount": 34
+  },
+  "WIND-R02-04": {
+   "slot": 4,
+   "enabledNow": true,
+   "nextLockedBefore": true,
+   "won": true,
+   "secs": 4.8,
+   "foreignAssets": [],
+   "assetsBytes": 0,
+   "assetsCount": 0
+  },
+  "WIND-R02-05": {
+   "slot": 5,
+   "enabledNow": true,
+   "nextLockedBefore": true,
+   "won": true,
+   "secs": 5.6,
+   "foreignAssets": [],
+   "assetsBytes": 42728,
+   "assetsCount": 1
+  },
+  "WIND-DIFF-R01-A02": {
+   "slot": 6,
+   "enabledNow": true,
+   "nextLockedBefore": true,
+   "wrongTry": "خرجت الرسالة عن مسار الأسطح.",
+   "won": true,
+   "secs": 8.1,
+   "foreignAssets": [],
+   "assetsBytes": 368118,
+   "assetsCount": 17
+  },
+  "WIND-DESIGN-R03-05": {
+   "slot": 7,
+   "enabledNow": true,
+   "nextLockedBefore": true,
+   "won": true,
+   "secs": 5.4,
+   "foreignAssets": [],
+   "assetsBytes": 144246,
+   "assetsCount": 6
+  },
+  "WIND-DIFF-R01-A05": {
+   "slot": 8,
+   "enabledNow": true,
+   "nextLockedBefore": true,
+   "won": true,
+   "secs": 6.4,
+   "foreignAssets": [],
+   "assetsBytes": 168356,
+   "assetsCount": 6
+  },
+  "WIND-DESIGN-R04-20": {
+   "slot": 9,
+   "enabledNow": true,
+   "nextLockedBefore": true,
+   "won": true,
+   "secs": 6.8,
+   "foreignAssets": [],
+   "assetsBytes": 257688,
+   "assetsCount": 6
+  },
+  "WIND-DESIGN-R03-04": {
+   "slot": 10,
+   "enabledNow": true,
+   "nextLockedBefore": true,
+   "wrongTry": "عادت الرسالة إلى المسار نفسه.",
+   "won": true,
+   "secs": 9.0,
+   "foreignAssets": [],
+   "assetsBytes": 137128,
+   "assetsCount": 6
+  },
+  "WIND-DESIGN-R03-08": {
+   "slot": 11,
+   "enabledNow": true,
+   "nextLockedBefore": true,
+   "won": true,
+   "secs": 6.5,
+   "foreignAssets": [],
+   "assetsBytes": 143986,
+   "assetsCount": 7
+  },
+  "WIND-DESIGN-R04-12": {
+   "slot": 12,
+   "enabledNow": true,
+   "nextLockedBefore": true,
+   "won": true,
+   "secs": 6.9,
+   "foreignAssets": [],
+   "assetsBytes": 179412,
+   "assetsCount": 5
+  },
+  "WIND-DIFF-R01-A04": {
+   "slot": 13,
+   "enabledNow": true,
+   "nextLockedBefore": true,
+   "won": true,
+   "secs": 5.7,
+   "foreignAssets": [],
+   "assetsBytes": 177312,
+   "assetsCount": 4
+  },
+  "WIND-DESIGN-R03-07": {
+   "slot": 14,
+   "enabledNow": true,
+   "nextLockedBefore": true,
+   "wrongTry": "خرجت الرسالة عن مسار الأسطح.",
+   "won": true,
+   "secs": 9.2,
+   "foreignAssets": [],
+   "assetsBytes": 139330,
+   "assetsCount": 6
+  },
+  "WIND-DESIGN-R04-18": {
+   "slot": 15,
+   "enabledNow": true,
+   "nextLockedBefore": true,
+   "won": true,
+   "secs": 6.6,
+   "foreignAssets": [],
+   "assetsBytes": 172614,
+   "assetsCount": 5
+  },
+  "WIND-DESIGN-R04-11": {
+   "slot": 16,
+   "enabledNow": true,
+   "nextLockedBefore": true,
+   "won": true,
+   "secs": 6.3,
+   "foreignAssets": [],
+   "assetsBytes": 170960,
+   "assetsCount": 5
+  },
+  "WIND-DESIGN-R04-19": {
+   "slot": 17,
+   "enabledNow": true,
+   "nextLockedBefore": true,
+   "won": true,
+   "secs": 6.0,
+   "foreignAssets": [],
+   "assetsBytes": 157224,
+   "assetsCount": 5
+  },
+  "WIND-DIFF-R01-A10": {
+   "slot": 18,
+   "enabledNow": true,
+   "nextLockedBefore": true,
+   "wrongTry": "خرجت الرسالة عن مسار الأسطح.",
+   "won": true,
+   "secs": 8.6,
+   "foreignAssets": [],
+   "assetsBytes": 174060,
+   "assetsCount": 4
+  },
+  "WIND-DESIGN-R04-14": {
+   "slot": 19,
+   "enabledNow": true,
+   "nextLockedBefore": true,
+   "won": true,
+   "secs": 6.9,
+   "foreignAssets": [],
+   "assetsBytes": 164706,
+   "assetsCount": 4
+  },
+  "WIND-DIFF-R01-A07": {
+   "slot": 20,
+   "enabledNow": true,
+   "nextLockedBefore": true,
+   "won": true,
+   "secs": 5.8,
+   "foreignAssets": [],
+   "assetsBytes": 170242,
+   "assetsCount": 5
+  },
+  "WIND-DESIGN-R04-16": {
+   "slot": 21,
+   "enabledNow": true,
+   "nextLockedBefore": true,
+   "won": true,
+   "secs": 6.8,
+   "foreignAssets": [],
+   "assetsBytes": 167420,
+   "assetsCount": 3
+  },
+  "WIND-DESIGN-R04-17": {
+   "slot": 22,
+   "enabledNow": true,
+   "nextLockedBefore": true,
+   "wrongTry": "خرجت الرسالة عن مسار الأسطح.",
+   "won": true,
+   "secs": 8.9,
+   "foreignAssets": [],
+   "assetsBytes": 172876,
+   "assetsCount": 4
+  },
+  "WIND-DESIGN-R03-10": {
+   "slot": 23,
+   "enabledNow": true,
+   "nextLockedBefore": true,
+   "partialRestored": true,
+   "resumedOnStage": true,
+   "won": true,
+   "secs": 12.2,
+   "foreignAssets": [],
+   "assetsBytes": 145396,
+   "assetsCount": 49
+  },
+  "WIND-DESIGN-R04-15": {
+   "slot": 24,
+   "enabledNow": true,
+   "nextLockedBefore": true,
+   "won": true,
+   "secs": 6.7,
+   "foreignAssets": [],
+   "assetsBytes": 162806,
+   "assetsCount": 4
+  },
+  "WIND-DESIGN-R04-13": {
+   "slot": 25,
+   "enabledNow": true,
+   "won": true,
+   "secs": 6.8,
+   "foreignAssets": [],
+   "assetsBytes": 199586,
+   "assetsCount": 5
+  }
+ },
+ "tiles": [
+  [
+   "WIND-R02-01",
+   false
+  ],
+  [
+   "WIND-R02-02",
+   true
+  ],
+  [
+   "WIND-R02-03",
+   true
+  ],
+  [
+   "WIND-R02-04",
+   true
+  ],
+  [
+   "WIND-R02-05",
+   true
+  ],
+  [
+   "WIND-DIFF-R01-A02",
+   true
+  ],
+  [
+   "WIND-DESIGN-R03-05",
+   true
+  ],
+  [
+   "WIND-DIFF-R01-A05",
+   true
+  ],
+  [
+   "WIND-DESIGN-R04-20",
+   true
+  ],
+  [
+   "WIND-DESIGN-R03-04",
+   true
+  ],
+  [
+   "WIND-DESIGN-R03-08",
+   true
+  ],
+  [
+   "WIND-DESIGN-R04-12",
+   true
+  ],
+  [
+   "WIND-DIFF-R01-A04",
+   true
+  ],
+  [
+   "WIND-DESIGN-R03-07",
+   true
+  ],
+  [
+   "WIND-DESIGN-R04-18",
+   true
+  ],
+  [
+   "WIND-DESIGN-R04-11",
+   true
+  ],
+  [
+   "WIND-DESIGN-R04-19",
+   true
+  ],
+  [
+   "WIND-DIFF-R01-A10",
+   true
+  ],
+  [
+   "WIND-DESIGN-R04-14",
+   true
+  ],
+  [
+   "WIND-DIFF-R01-A07",
+   true
+  ],
+  [
+   "WIND-DESIGN-R04-16",
+   true
+  ],
+  [
+   "WIND-DESIGN-R04-17",
+   true
+  ],
+  [
+   "WIND-DESIGN-R03-10",
+   true
+  ],
+  [
+   "WIND-DESIGN-R04-15",
+   true
+  ],
+  [
+   "WIND-DESIGN-R04-13",
+   true
+  ]
+ ],
+ "tileOrderMatches": true,
+ "saveSameAfterReopen": true,
+ "openTilesAfterReopen": 25,
+ "pageErrors": [],
+ "httpErrors": [],
+ "consoleErrors": [],
+ "summary": {
+  "stages": 25,
+  "won": 25,
+  "foreign": 0,
+  "unlockOk": true,
+  "partialOk": true
+ }
+}
