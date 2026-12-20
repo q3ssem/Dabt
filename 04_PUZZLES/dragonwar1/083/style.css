@@ -30,3 +30,19 @@ html,body{background:#f5f1e7;color:#382c25}h1{color:#174d49}button:focus-visible
  /* The host already applies bottom safe-area insets. */
  main{min-height:0;padding-bottom:4px}
 }
+
+/* FINAL100 new stages: square scene (stage background), opaque surface + live 7×8 board in RECT, the stage's rocks and goal,
+   the original boat/patrols, R08 A/B labels on the live patrols, tinted route cells of each patrol, R08 goal badge. */
+#board.f100 .route-scene{position:relative;width:100%;max-width:430px;aspect-ratio:1;margin:auto;border-radius:14px;overflow:hidden;background:#cfe6e4 center/cover no-repeat}
+#board.f100 .route-surface{position:absolute;object-fit:cover;pointer-events:none;border-radius:3px}
+#board.f100 .route-scene img:not([src]){visibility:hidden}
+#board.f100 .route-scene .sea.f100{position:absolute!important;display:grid;grid-template-columns:repeat(7,1fr);grid-template-rows:repeat(8,1fr);gap:0;background:none!important;max-width:none;aspect-ratio:auto;border:0;box-shadow:inset 0 0 0 1px #24505866}
+#board.f100 .sea.f100 .cell{position:relative;min-width:0;min-height:0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:inset 0 0 0 .5px #24505840;display:grid;place-items:center}
+#board.f100 .sea.f100 .cell>img{position:absolute;width:86%;height:86%;object-fit:contain;pointer-events:none}
+#board.f100 .sea.f100 .cell>img.rockart{width:var(--fit,85%);height:var(--fit,85%)}
+#board.f100 .sea.f100 .cell>img.goalmark{width:40%;height:40%;right:2%;top:2%;z-index:3}
+#board.f100 .sea.f100 .cell>img.patrol-tag{width:42%;height:42%;left:0;top:0;z-index:4;filter:drop-shadow(0 1px 1px #0008)}
+#board.f100 .sea.f100 .cell.route-a{background:#f0892d26}
+#board.f100 .sea.f100 .cell.route-b{background:#7d4fc426}
+#board.f100 .sea.f100 .cell.route-a.route-b{background:linear-gradient(135deg,#f0892d2e 50%,#7d4fc42e 50%)}
+#board.f100 .sea.f100 .cell.visited{background-color:#fff3c455}
