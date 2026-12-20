@@ -1,0 +1,147 @@
+[
+ {
+  "runtime": "04_PUZZLES/dragonwar1/030/assets/p24/controls/key_down.webp",
+  "sha256": "07c01a7a9997a67b9ed767923f6f39fb05b334f40d4d793e7483dfe4904f9564",
+  "source": "P24_R04_PLAY.html :: controls/key_down.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/030/assets/p24/controls/key_left.webp",
+  "sha256": "e1e7092ef82b2183b552b9a1df1d74a43a8f90a243cdc92e33ba0c451dcb3c24",
+  "source": "P24_R04_PLAY.html :: controls/key_left.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/030/assets/p24/controls/key_up.webp",
+  "sha256": "341520245d1e86509565ae1018eb21cf118d0ceb34c45952b53706d6c926a849",
+  "source": "P24_R04_PLAY.html :: controls/key_up.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/030/assets/p24/controls/key_right.webp",
+  "sha256": "8833fc4cfdca6e4385d8d4a458fd06626de9874f3ab4dfe1b4e9bb4a09713f95",
+  "source": "P24_R04_PLAY.html :: controls/key_right.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/030/assets/p24/goal/igloo_glow.png",
+  "sha256": "f6abf707e1835440186608788892c08f2300f57ea3dac7251456609a959b5f24",
+  "source": "P24_R04_PLAY.html :: goal/igloo_glow.png"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/030/assets/p24/fx/fx_snow_puff_stop.webp",
+  "sha256": "de7ea73cd2e90a6c0abf585614dc667b6b4589104c30ee63cedf553d83728ffd",
+  "source": "P24_R04_PLAY.html :: fx/fx_snow_puff_stop.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/030/assets/p24/fx/fx_victory_frost_ring.webp",
+  "sha256": "d53a8e6a4bfe1472e61e1c9a3226e13b771ade3b66919bc1eb4ea687d4f193a3",
+  "source": "P24_R04_PLAY.html :: fx/fx_victory_frost_ring.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/030/assets/p24/fx/fx_ice_glide_trail.webp",
+  "sha256": "cb8705b86d19e10a37b5bc7824ac57bcbfc21796ae7dae1b2500122261a09bf7",
+  "source": "P24_R04_PLAY.html :: fx/fx_ice_glide_trail.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/030/assets/p24/fx/fx_igloo_warm_glow.webp",
+  "sha256": "9e186f45cd3aff29e71c5511d752aa081455e47a55497a113096fb0c65e3d4ed",
+  "source": "P24_R04_PLAY.html :: fx/fx_igloo_warm_glow.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/030/assets/p24/rocks/ice_rock_5_translucent_block.webp",
+  "sha256": "e32a9462242fc4e55281719b06d05a6aea0a01463d6c863e9a459206b0b46e95",
+  "source": "P24_R04_PLAY.html :: rocks/ice_rock_5_translucent_block.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/030/assets/p24/rocks/ice_rock_2.png",
+  "sha256": "85b5dc43ac01f34e1ec9b5f6506c9c91bf9cfaa523d83281feb0d82f97388b4e",
+  "source": "P24_R04_PLAY.html :: rocks/ice_rock_2.png"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/030/assets/p24/rocks/ice_rock_1.png",
+  "sha256": "40ff099ad0e4e4f18ab9da334aabb7bb2ee05c6051958e4e7d1600056908a0ba",
+  "source": "P24_R04_PLAY.html :: rocks/ice_rock_1.png"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/030/assets/p24/rocks/ice_rock_8_frozen_outcrop.webp",
+  "sha256": "58140abf37f0f0da1bf5e64e526fc9618704cc09505e7d1817b4058cbb227859",
+  "source": "P24_R04_PLAY.html :: rocks/ice_rock_8_frozen_outcrop.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/030/assets/p24/rocks/ice_rock_7_ancient_turquoise.webp",
+  "sha256": "04feeac7092798b0a9bc5666aab38b9231a83da610eb39c7edb316d80b3c39ea",
+  "source": "P24_R04_PLAY.html :: rocks/ice_rock_7_ancient_turquoise.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/030/assets/p24/rocks/ice_rock_3.png",
+  "sha256": "de898da2cb45dd3aa7d6d56695971a7501d5644fb81e99054cd1b2f6e226f08e",
+  "source": "P24_R04_PLAY.html :: rocks/ice_rock_3.png"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/030/assets/p24/rocks/ice_rock_6_snow_capped.webp",
+  "sha256": "5a3f676380d43d4825c26bb3a2195fb0ed594abbb30a7a492aaaf0efe0c377d1",
+  "source": "P24_R04_PLAY.html :: rocks/ice_rock_6_snow_capped.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/030/assets/p24/rocks/ice_rock_9_wind_carved.webp",
+  "sha256": "c57ff569c4112ae9aac7a2e77b5cc7806c57005b6f025c84a73a70d050d13b86",
+  "source": "P24_R04_PLAY.html :: rocks/ice_rock_9_wind_carved.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/030/assets/p24/rocks/ice_rock_4_crystalline.webp",
+  "sha256": "7f11a0d3de03733ec3c7a2924db88a8d2301395d1f65734c0f30b8dd6843667f",
+  "source": "P24_R04_PLAY.html :: rocks/ice_rock_4_crystalline.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/030/assets/p24/characters/penguin_slide_right.webp",
+  "sha256": "40b45f6d129d9b411b07e8939fe6446ed6eb86b667dd2a5a6c5488970190b756",
+  "source": "P24_R04_PLAY.html :: characters/penguin_slide_right.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/030/assets/p24/characters/penguin_idle.png",
+  "sha256": "39c5bd5d50fb73abd3fd39990e8ac07afe17fec673b71371e55cdcf64a974ffa",
+  "source": "P24_R04_PLAY.html :: characters/penguin_idle.png"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/030/assets/p24/characters/penguin_win.png",
+  "sha256": "1bdf14cdb2017ceae567aa5f3c10aca80f100d104ca1e58a3274311c36e15fb4",
+  "source": "P24_R04_PLAY.html :: characters/penguin_win.png"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/030/assets/p24/characters/penguin_slide_down.webp",
+  "sha256": "2cb0fc825984944dd953e83e47b0719acff124f9f9e571de6af6a7a668e2c4f0",
+  "source": "P24_R04_PLAY.html :: characters/penguin_slide_down.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/030/assets/p24/characters/penguin_slide_up.webp",
+  "sha256": "7861464ca253bf1b7034f62eabbae513b768d459a23d3915fbf8e059cf8f9ee3",
+  "source": "P24_R04_PLAY.html :: characters/penguin_slide_up.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/030/assets/p24/characters/penguin_slide_left.webp",
+  "sha256": "afa5604b48d31408f8a40627e49b2bb0cbc91d27ecd09c2dc01d7d79df2eaa8c",
+  "source": "P24_R04_PLAY.html :: characters/penguin_slide_left.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/030/assets/p24/lakes/A03_polar_sanctuary/surface_continuous.webp",
+  "sha256": "e5a8ce57a07c88bf0077760c0138176449221da1a27294a7093061a1716639f0",
+  "source": "P24_R04_PLAY.html :: lakes/A03_polar_sanctuary/surface_continuous.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/030/assets/p24/lakes/A03_polar_sanctuary/snow_rim_frame.webp",
+  "sha256": "2c29a6619b4677c824b09ba7aa581bbebe7ff3025c58ced223d9b81e02da2e30",
+  "source": "P24_R04_PLAY.html :: lakes/A03_polar_sanctuary/snow_rim_frame.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/030/assets/p24/lakes/A03_polar_sanctuary/ice_cracks_overlay.webp",
+  "sha256": "9d9c4293f519d8b973cf68a801374fabc6ab97d90c52793442652e288b898b0a",
+  "source": "P24_R04_PLAY.html :: lakes/A03_polar_sanctuary/ice_cracks_overlay.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/030/assets/p24/lakes/A03_polar_sanctuary/outer_backdrop_1290x2796.webp",
+  "sha256": "216d7239d09718abd50be5069f8ca09ece7beee2c81afe9cb67776d000d5e231",
+  "source": "P24_R04_PLAY.html :: lakes/A03_polar_sanctuary/outer_backdrop_1290x2796.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/030/assets/p24/lakes/A03_polar_sanctuary/watercolor_texture_overlay.webp",
+  "sha256": "9fe3f0f093f6ede4cd3db24bfd8a98bb0f86437fa861fcd32067f2f9d6f89145",
+  "source": "P24_R04_PLAY.html :: lakes/A03_polar_sanctuary/watercolor_texture_overlay.webp"
+ }
+]

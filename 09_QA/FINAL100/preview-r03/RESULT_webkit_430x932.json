@@ -1,0 +1,47 @@
+{
+ "browser": "webkit",
+ "size": "430x932",
+ "pz_ice-01_won": true,
+ "pz_ice-02_won": true,
+ "pz_ice-03_won": true,
+ "reef_start": {
+  "boatCell": 21,
+  "goalCell": 28,
+  "boatW": 67,
+  "cellW": 67
+ },
+ "reef_start_expected": 21,
+ "reef_after1": {
+  "boatCell": 23,
+  "goalCell": 28,
+  "boatW": 67,
+  "cellW": 67
+ },
+ "reef_resumed": {
+  "boatCell": 23,
+  "goalCell": 28,
+  "boatW": 67,
+  "cellW": 67
+ },
+ "reef_resumed_expected": 23,
+ "reef_resumed_info": "الحركات 1 / 10",
+ "reef_before_last": {
+  "boatCell": 10,
+  "goalCell": 28,
+  "boatW": 67,
+  "cellW": 67
+ },
+ "reef_won": true,
+ "safe": {
+  "gridInsideScene": true,
+  "cellH": 41,
+  "brokenImages": 0,
+  "actorsShown": [
+   "violet.webp",
+   "orange.webp",
+   "boat.webp"
+  ]
+ },
+ "pageErrors": [],
+ "http": []
+}
