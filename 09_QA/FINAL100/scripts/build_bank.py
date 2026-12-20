@@ -15,7 +15,7 @@ ART5_ID={'reef':'REEF-DESIGN-R01-%02d','coral':'CORAL-DESIGN-R01-%02d','safe':'S
 out=G+'/assets/f100';shutil.rmtree(out,ignore_errors=True);os.makedirs(out+'/sprites')
 prov=[];sprites=set();stages=[]
 EXTRA={'reef':[('R04/shared/boat_top.webp','shared/boat_top.webp','R04 shared (= REEF_R01 owner boat)'),('R08/markers/goal_target.webp','markers/goal_target.webp','R08')],
- 'coral':[('R04/shared/whirl.webp','shared/whirl.webp','R04 shared'),('R08/markers/goal_target.webp','markers/goal_target.webp','R08')],'safe':[('R08/markers/goal_target.webp','markers/goal_target.webp','R08'),('R08/markers/patrol_A.webp','markers/patrol_A.webp','R08'),('R08/markers/patrol_B.webp','markers/patrol_B.webp','R08')]}[GAME]
+ 'coral':[('R04/shared/'+n+'.webp','shared/'+n+'.webp','R04 shared') for n in ['whirl','arrow','bubbles','creature_01','reef_pearl','stream']]+[('R08/markers/goal_target.webp','markers/goal_target.webp','R08')],'safe':[('R08/markers/goal_target.webp','markers/goal_target.webp','R08'),('R08/markers/patrol_A.webp','markers/patrol_A.webp','R08'),('R08/markers/patrol_B.webp','markers/patrol_B.webp','R08')]}[GAME]
 def put(b,dst,rel,src):
   os.makedirs(os.path.dirname(dst),exist_ok=True);open(dst,'wb').write(b);prov.append({'runtime':os.path.relpath(dst,REPO),'sha256':sha(b),'bytes':len(b),'release':rel,'source':src})
 def art5(p):return subprocess.run(['git','-C','/home/claude/dabt','show','review/mindlab-vi-claude-art5-r01:'+p],capture_output=True,check=True).stdout

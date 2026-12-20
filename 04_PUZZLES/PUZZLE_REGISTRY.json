@@ -2792,13 +2792,6 @@
       "progressNamespace": "dragonwar1-library",
       "historicalMigration": "NOT_APPROVED_NOT_APPLIED",
       "assets": [
-        "04_PUZZLES/dragonwar1/072/assets/boat_top.png",
-        "04_PUZZLES/dragonwar1/072/assets/calm_beige_paper.jpg",
-        "04_PUZZLES/dragonwar1/072/assets/coral_0.png",
-        "04_PUZZLES/dragonwar1/072/assets/coral_1.png",
-        "04_PUZZLES/dragonwar1/072/assets/coral_2.png",
-        "04_PUZZLES/dragonwar1/072/assets/coral_3.png",
-        "04_PUZZLES/dragonwar1/072/assets/cove_success_scene.png",
         "04_PUZZLES/dragonwar1/072/assets/f100/REEF-DESIGN-R01-04/background.webp",
         "04_PUZZLES/dragonwar1/072/assets/f100/REEF-DESIGN-R01-04/goal.webp",
         "04_PUZZLES/dragonwar1/072/assets/f100/REEF-DESIGN-R01-04/obstacle_a.webp",
@@ -2872,8 +2865,6 @@
         "04_PUZZLES/dragonwar1/072/assets/f100/sprites/reef_boulder.webp",
         "04_PUZZLES/dragonwar1/072/assets/f100/sprites/reef_spires.webp",
         "04_PUZZLES/dragonwar1/072/assets/f100/sprites/wooden_pile.webp",
-        "04_PUZZLES/dragonwar1/072/assets/hidden_cove.png",
-        "04_PUZZLES/dragonwar1/072/assets/lagoon_water.jpg",
         "04_PUZZLES/dragonwar1/072/assets/ward_concerned.png",
         "04_PUZZLES/dragonwar1/072/assets/ward_success.png",
         "04_PUZZLES/dragonwar1/072/assets/ward_thinking.png",
@@ -3132,9 +3123,6 @@
       "progressNamespace": "dragonwar1-library",
       "historicalMigration": "NOT_APPROVED_NOT_APPLIED",
       "assets": [
-        "04_PUZZLES/dragonwar1/080/assets/bg_paper.jpg",
-        "04_PUZZLES/dragonwar1/080/assets/coral_ring.png",
-        "04_PUZZLES/dragonwar1/080/assets/coral_rock.png",
         "04_PUZZLES/dragonwar1/080/assets/f100/CORAL-DESIGN-R01-03/background.webp",
         "04_PUZZLES/dragonwar1/080/assets/f100/CORAL-DESIGN-R01-03/gate_frame.webp",
         "04_PUZZLES/dragonwar1/080/assets/f100/CORAL-DESIGN-R01-03/goal.webp",
@@ -3226,15 +3214,10 @@
         "04_PUZZLES/dragonwar1/080/assets/f100/sprites/orange_sponge.webp",
         "04_PUZZLES/dragonwar1/080/assets/f100/sprites/pink_coral.webp",
         "04_PUZZLES/dragonwar1/080/assets/f100/sprites/shell_cluster.webp",
-        "04_PUZZLES/dragonwar1/080/assets/jellyfish.png",
-        "04_PUZZLES/dragonwar1/080/assets/ocean_board.jpg",
-        "04_PUZZLES/dragonwar1/080/assets/pearl_clam.png",
-        "04_PUZZLES/dragonwar1/080/assets/success_scene.jpg",
         "04_PUZZLES/dragonwar1/080/assets/ward_concerned.png",
         "04_PUZZLES/dragonwar1/080/assets/ward_success.png",
         "04_PUZZLES/dragonwar1/080/assets/ward_thinking.png",
-        "04_PUZZLES/dragonwar1/080/assets/ward_welcome.png",
-        "04_PUZZLES/dragonwar1/080/assets/whirlpool.png"
+        "04_PUZZLES/dragonwar1/080/assets/ward_welcome.png"
       ],
       "sourcePackageSha256": "606ba95ad392dde99bca76289a49e0482d102cd3763cf145f0c2669cf09086a7"
     },
@@ -3322,7 +3305,6 @@
       "progressNamespace": "dragonwar1-library",
       "historicalMigration": "NOT_APPROVED_NOT_APPLIED",
       "assets": [
-        "04_PUZZLES/dragonwar1/083/assets/bg_paper.jpg",
         "04_PUZZLES/dragonwar1/083/assets/f100/SAFE-DESIGN-R01-09/background.webp",
         "04_PUZZLES/dragonwar1/083/assets/f100/SAFE-DESIGN-R01-09/goal.webp",
         "04_PUZZLES/dragonwar1/083/assets/f100/SAFE-DESIGN-R01-09/obstacle_a.webp",
@@ -3395,13 +3377,7 @@
         "04_PUZZLES/dragonwar1/083/assets/f100/sprites/bollards.webp",
         "04_PUZZLES/dragonwar1/083/assets/f100/sprites/crates.webp",
         "04_PUZZLES/dragonwar1/083/assets/f100/sprites/wall.webp",
-        "04_PUZZLES/dragonwar1/083/assets/harbor.png",
-        "04_PUZZLES/dragonwar1/083/assets/nuha_welcome.png",
-        "04_PUZZLES/dragonwar1/083/assets/ocean_watercolor.jpg",
-        "04_PUZZLES/dragonwar1/083/assets/sea_rock.png",
-        "04_PUZZLES/dragonwar1/083/assets/serpent_green.png",
-        "04_PUZZLES/dragonwar1/083/assets/serpent_purple.png",
-        "04_PUZZLES/dragonwar1/083/assets/ship.png"
+        "04_PUZZLES/dragonwar1/083/assets/nuha_welcome.png"
       ],
       "sourcePackageSha256": "8012146bb270e2a172955395e5444d408e9a73ee253e0c11a5281431ce568c57"
     },

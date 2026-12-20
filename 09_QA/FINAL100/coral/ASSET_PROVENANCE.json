@@ -7,6 +7,41 @@
   "source": "R04/shared/whirl.webp"
  },
  {
+  "runtime": "04_PUZZLES/dragonwar1/080/assets/f100/shared/arrow.webp",
+  "sha256": "e6c0167beb4da7be6284c5cfb1916bbb58ce49894fd7d5f55fa0662ddf97e224",
+  "bytes": 12080,
+  "release": "R04 shared",
+  "source": "R04/shared/arrow.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/080/assets/f100/shared/bubbles.webp",
+  "sha256": "8a2e5e80235f25af97b6d994dd648a32a1c84dabf7bfbda933ee1ca4ae2d1cb3",
+  "bytes": 7456,
+  "release": "R04 shared",
+  "source": "R04/shared/bubbles.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/080/assets/f100/shared/creature_01.webp",
+  "sha256": "35d1d6d46e7a75fe1903cdf28b509f1e38f325ce06e751b13902f07bd1a2b740",
+  "bytes": 43308,
+  "release": "R04 shared",
+  "source": "R04/shared/creature_01.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/080/assets/f100/shared/reef_pearl.webp",
+  "sha256": "c737a21771b8839ed7f73b22d1f70f6eba8121223b66b01517175e5b22f8a8cb",
+  "bytes": 41354,
+  "release": "R04 shared",
+  "source": "R04/shared/reef_pearl.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/080/assets/f100/shared/stream.webp",
+  "sha256": "336de60943bb8066d9736f92520b92d030691347574364e81acfd401499c1fe2",
+  "bytes": 11602,
+  "release": "R04 shared",
+  "source": "R04/shared/stream.webp"
+ },
+ {
   "runtime": "04_PUZZLES/dragonwar1/080/assets/f100/markers/goal_target.webp",
   "sha256": "38ef73fd7a7449d75393c6e979f4fffeb1037d5778c07e0a43ed5511f821a21a",
   "bytes": 590,

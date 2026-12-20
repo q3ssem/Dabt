@@ -43,3 +43,55 @@ pz_ice	04_PUZZLES/dragonwar1/030/assets/characters/penguin_slide_up.webp
 pz_ice	04_PUZZLES/dragonwar1/030/template.html (unused old code)
 pz_ice	04_PUZZLES/dragonwar1/030/style.css (unused old code)
 pz_ice	04_PUZZLES/dragonwar1/030/ASSET_MANIFEST.json (old art list)
+pz_xreef	04_PUZZLES/dragonwar1/072/assets/lagoon_water.jpg
+pz_xreef	04_PUZZLES/dragonwar1/072/assets/hidden_cove.png
+pz_xreef	04_PUZZLES/dragonwar1/072/assets/coral_0.png
+pz_xreef	04_PUZZLES/dragonwar1/072/assets/coral_1.png
+pz_xreef	04_PUZZLES/dragonwar1/072/assets/coral_2.png
+pz_xreef	04_PUZZLES/dragonwar1/072/assets/coral_3.png
+pz_xreef	04_PUZZLES/dragonwar1/072/assets/boat_top.png
+pz_xreef	04_PUZZLES/dragonwar1/072/assets/cove_success_scene.png
+pz_xreef	04_PUZZLES/dragonwar1/072/assets/calm_beige_paper.jpg
+pz_zcur	04_PUZZLES/dragonwar1/080/assets/g5/coral_gate_open.webp
+pz_zcur	04_PUZZLES/dragonwar1/080/assets/g5/pearl_shell_goal.webp
+pz_zcur	04_PUZZLES/dragonwar1/080/assets/g5/jellyfish_launcher.webp
+pz_zcur	04_PUZZLES/dragonwar1/080/assets/g5/station_medallion.webp
+pz_zcur	04_PUZZLES/dragonwar1/080/assets/g5/coral_gate_closed.webp
+pz_zcur	04_PUZZLES/dragonwar1/080/assets/w02-mythic-r05/flora_01.webp
+pz_zcur	04_PUZZLES/dragonwar1/080/assets/w02-mythic-r05/rock.webp
+pz_zcur	04_PUZZLES/dragonwar1/080/assets/w02-mythic-r05/stage_01_background.webp
+pz_zcur	04_PUZZLES/dragonwar1/080/assets/w02-mythic-r05/creature_01.webp
+pz_zcur	04_PUZZLES/dragonwar1/080/assets/w02-mythic-r05/whirl.webp
+pz_zcur	04_PUZZLES/dragonwar1/080/assets/w02-mythic-r05/stage_01_painting.webp
+pz_zcur	04_PUZZLES/dragonwar1/080/assets/w02-r06/arrow.webp
+pz_zcur	04_PUZZLES/dragonwar1/080/assets/w02-r06/bubbles.webp
+pz_zcur	04_PUZZLES/dragonwar1/080/assets/w02-r06/reef_arch.webp
+pz_zcur	04_PUZZLES/dragonwar1/080/assets/w02-r06/reef_pearl.webp
+pz_zcur	04_PUZZLES/dragonwar1/080/assets/w02-r06/reef_plate.webp
+pz_zcur	04_PUZZLES/dragonwar1/080/assets/w02-r06/rock.webp
+pz_zcur	04_PUZZLES/dragonwar1/080/assets/w02-r06/stream.webp
+pz_zcur	04_PUZZLES/dragonwar1/080/assets/w02-r06/whirl.webp
+pz_zcur	04_PUZZLES/dragonwar1/080/assets/ocean_board.jpg
+pz_zcur	04_PUZZLES/dragonwar1/080/assets/coral_rock.png
+pz_zcur	04_PUZZLES/dragonwar1/080/assets/coral_ring.png
+pz_zcur	04_PUZZLES/dragonwar1/080/assets/pearl_clam.png
+pz_zcur	04_PUZZLES/dragonwar1/080/assets/jellyfish.png
+pz_zcur	04_PUZZLES/dragonwar1/080/assets/success_scene.jpg
+pz_zcur	04_PUZZLES/dragonwar1/080/assets/bg_paper.jpg
+pz_zcur	04_PUZZLES/dragonwar1/080/assets/whirlpool.png (name kept only as a hazard kind in level data)
+pz_zroute	04_PUZZLES/dragonwar1/083/assets/w02-r03/violet.webp
+pz_zroute	04_PUZZLES/dragonwar1/083/assets/w02-r03/orange.webp
+pz_zroute	04_PUZZLES/dragonwar1/083/assets/w02-r03/pillar.webp
+pz_zroute	04_PUZZLES/dragonwar1/083/assets/w02-r03/shipwreck.webp
+pz_zroute	04_PUZZLES/dragonwar1/083/assets/w02-r03/coral.webp
+pz_zroute	04_PUZZLES/dragonwar1/083/assets/w02-r03/port.webp
+pz_zroute	04_PUZZLES/dragonwar1/083/assets/w02-r03/coral_arch.webp
+pz_zroute	04_PUZZLES/dragonwar1/083/assets/w02-r03/reef.webp
+pz_zroute	04_PUZZLES/dragonwar1/083/assets/w02-r03/boat.webp
+pz_zroute	04_PUZZLES/dragonwar1/083/assets/ship.png
+pz_zroute	04_PUZZLES/dragonwar1/083/assets/serpent_green.png
+pz_zroute	04_PUZZLES/dragonwar1/083/assets/serpent_purple.png
+pz_zroute	04_PUZZLES/dragonwar1/083/assets/sea_rock.png
+pz_zroute	04_PUZZLES/dragonwar1/083/assets/harbor.png
+pz_zroute	04_PUZZLES/dragonwar1/083/assets/ocean_watercolor.jpg
+pz_zroute	04_PUZZLES/dragonwar1/083/assets/bg_paper.jpg

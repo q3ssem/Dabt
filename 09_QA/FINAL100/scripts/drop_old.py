@@ -20,6 +20,9 @@ for f in files:
   def real(l):
     path,txt=l.split(':',1)[0],l.split(':',2)[-1]
     if any(k in path for k in SKIP):return False
+    # with DATA_TOKENS=1: names inside the protected level data (hazard kinds, an unused paper field) are data, not loads;
+    # checked by hand for each game before use.
+    if os.environ.get('DATA_TOKENS')=='1' and path.endswith(('definition.mjs','level.json')):return False
     if f in txt:return True  # the full old path, anywhere
     if not path.startswith(f'04_PUZZLES/dragonwar1/{folder}/'):return False  # other games' own files of the same name
     if 'assets/'+name in txt:return txt.count('assets/'+name)>txt.count('f100/'+name)+txt.count('f100/shared/'+name)
