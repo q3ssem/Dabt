@@ -3348,6 +3348,7 @@
       "progressNamespace": "dragonwar1-library",
       "historicalMigration": "NOT_APPROVED_NOT_APPLIED",
       "assets": [
+        "04_PUZZLES/dragonwar1/083/assets/bg_paper.jpg",
         "04_PUZZLES/dragonwar1/083/assets/f100/SAFE-DESIGN-R01-09/background.webp",
         "04_PUZZLES/dragonwar1/083/assets/f100/SAFE-DESIGN-R01-09/goal.webp",
         "04_PUZZLES/dragonwar1/083/assets/f100/SAFE-DESIGN-R01-09/obstacle_a.webp",
@@ -3415,15 +3416,18 @@
         "04_PUZZLES/dragonwar1/083/assets/f100/markers/goal_target.webp",
         "04_PUZZLES/dragonwar1/083/assets/f100/markers/patrol_A.webp",
         "04_PUZZLES/dragonwar1/083/assets/f100/markers/patrol_B.webp",
-        "04_PUZZLES/dragonwar1/083/assets/f100/shared/boat.webp",
-        "04_PUZZLES/dragonwar1/083/assets/f100/shared/orange.webp",
-        "04_PUZZLES/dragonwar1/083/assets/f100/shared/violet.webp",
         "04_PUZZLES/dragonwar1/083/assets/f100/sprites/barrels.webp",
         "04_PUZZLES/dragonwar1/083/assets/f100/sprites/barricade.webp",
         "04_PUZZLES/dragonwar1/083/assets/f100/sprites/bollards.webp",
         "04_PUZZLES/dragonwar1/083/assets/f100/sprites/crates.webp",
         "04_PUZZLES/dragonwar1/083/assets/f100/sprites/wall.webp",
-        "04_PUZZLES/dragonwar1/083/assets/nuha_welcome.png"
+        "04_PUZZLES/dragonwar1/083/assets/harbor.png",
+        "04_PUZZLES/dragonwar1/083/assets/nuha_welcome.png",
+        "04_PUZZLES/dragonwar1/083/assets/ocean_watercolor.jpg",
+        "04_PUZZLES/dragonwar1/083/assets/sea_rock.png",
+        "04_PUZZLES/dragonwar1/083/assets/serpent_green.png",
+        "04_PUZZLES/dragonwar1/083/assets/serpent_purple.png",
+        "04_PUZZLES/dragonwar1/083/assets/ship.png"
       ],
       "sourcePackageSha256": "8012146bb270e2a172955395e5444d408e9a73ee253e0c11a5281431ce568c57"
     },
