@@ -227,6 +227,29 @@ function go(page='home',id,snapshot=null,campaignFocus=null,resume=false){if(!ro
 /* Final acceptance: while a puzzle plays, #screen covers the whole viewport, so the shell chrome under it (world link, masthead, main navigation) is out of reach by touch and sight; take it out of the accessibility tree and the Tab order too, and give it back on leaving. */
 function shellChrome(on){for(const n of document.querySelectorAll('body>a.preview-home,body>header.mast,body>nav')){n.inert=!on;if(on)n.removeAttribute('aria-hidden');else n.setAttribute('aria-hidden','true')}}
 // Remember the focused shell entry by route without persisting it in game saves.
+const atlasReviewId='pz_atlas';
+const atlasReviewURL=()=>new URLSearchParams(location.search).get('atlasReview')==='1'&&location.hash==='#puzzle/pz_atlas';
+let atlasHost=null;
+function closeAtlas(){atlasHost?.close();atlasHost=null}
+function renderAtlas(){
+ const title='أطلس الجزر المنسية',mount=el('div','atlas-review-mount'),body=el('div','atlas-review-body');
+ body.style.paddingInlineStart='max(12px, env(safe-area-inset-right, 0px))';
+ body.style.paddingInlineEnd='max(12px, env(safe-area-inset-left, 0px))';
+ const bar=el('div','runtime-bar'),mute=button('','runtime-sound',toggleSound);mute.dataset.audioToggle='true';
+ bar.append(button('العودة إلى المكتبة','back',()=>go('library')),mute);
+ const soundStatus=el('p','notice','');soundStatus.dataset.runtimeSoundStatus='true';soundStatus.hidden=true;
+ const status=el('p','notice','جارٍ تجهيز الأطلس…');status.setAttribute('role','status');
+ const setStatus=text=>{status.textContent=text;status.hidden=!text;};
+ body.append(bar,soundStatus,head(title,'مسار مراجعة خاص، خارج المكتبة.'),status,mount);screen.append(body);syncSound();
+ const local=new Host(registry,{audio,save:new SaveStore(storage),progress:new Progress(storage,{namespace:'atlas-review'}),onCheckpoint:update=>{
+  if(!mount.isConnected||atlasHost!==local)return;
+  if(update.save==='failed'){setStatus('تعذر حفظ تقدم الأطلس.');return;}
+  setStatus('');
+  if(update.event==='victory'){completionSound(audio,'victory');showCompletion(screen,{title,puzzleId:atlasReviewId,event:'victory',onLibrary:()=>go('library')});}
+ }});
+ atlasHost=local;
+ local.open(atlasReviewId,mount).then(ok=>{if(ok&&atlasHost===local)setStatus('');}).catch(error=>{if(atlasHost===local&&mount.isConnected){setStatus('تعذر فتح الأطلس.');console.error('Atlas review mount failed',error);}});
+}
 const shellFocus=new Map(),focusControls='button:not(:disabled),a[href]';
 let pressedShellControl,libraryQuery='';
 scope.listen(screen,'click',event=>{
@@ -237,7 +260,7 @@ scope.listen(screen,'click',event=>{
  },{capture:true});
 function showRoute(){
  if(!routes||suspended||titan.restoreLocked())return;
- const {page,id}=resolveRoute(location.hash,routes),key=routeHash({page,id});if(key===renderedRoute)return;
+ const {page,id}=atlasReviewURL()?{page:'puzzle',id:atlasReviewId}:resolveRoute(location.hash,routes),key=routeHash({page,id});if(key===renderedRoute)return;
  const start=performance.now(),prior=renderedRoute,nextIndex=routeIndex(),back=navIntent?.back??(renderedIndex!==null&&nextIndex<renderedIndex),snapshot=navIntent?.snapshot,campaignFocus=navIntent?.campaignFocus,resume=navIntent?.resume===true;navIntent=null;
  if(prior&&current!=='puzzle'){
   positions.remember(prior,window.scrollY);
@@ -250,7 +273,7 @@ function showRoute(){
  }
  motion.cancel();bridge.cancel();surfaceMotion.cancel();titan.cancelPreload();sonic.stop();
  victorySequence.cancel();deferredFinish=null;
- if(current==='puzzle')try{host.close()}catch(error){console.error('library cleanup failed',error)}
+ if(current==='puzzle')try{closeAtlas();host.close()}catch(error){console.error('library cleanup failed',error)}
  document.body.classList.toggle('playing-puzzle',page==='puzzle');shellChrome(page!=='puzzle'&&!document.querySelector('.omega-splash'));current=page;generation.setPlaying(page==='puzzle');render(page,id,{resume});if(page==='library'&&back&&libraryQuery){const field=screen.querySelector('input.search');if(field){field.value=libraryQuery;field.oninput()}}renderedRoute=key;renderedIndex=nextIndex;if(page!=='puzzle')showUpdateNotice();
  /* World wash is independent of the interruptible page entry below. */
  pageWash(document,page==='expeditions'?'section':page==='side'?'atlas':page==='chapter'&&chapterParent(routes,id)==='side'?'athran':page);
@@ -282,7 +305,7 @@ function showRoute(){
 }
 scope.listen(window,'popstate',showRoute);
 scope.listen(window,'hashchange',showRoute);
-scope.listen(window,'pagehide',event=>{victorySequence.cancel();deferredFinish=null;suspended=true;if(uxeGame){uxe?.leave(uxeGame);uxeGame=null}fitQueue.cancel();motion.cancel();bridge.cancel();surfaceMotion.cancel();titan.cancelPreload();disposeStageGate();disposeStageGate=()=>{};stageGate=null;disposeChoices();disposeChoices=()=>{};try{settingsAtHide=storage?.getItem('mindlab6:settings')??null}catch{}try{host.close()}catch(error){console.error('library cleanup failed',error)}finally{titan.stats.stop();renderedRoute=null;if(!event.persisted)scope.dispose()}});
+scope.listen(window,'pagehide',event=>{closeAtlas();victorySequence.cancel();deferredFinish=null;suspended=true;if(uxeGame){uxe?.leave(uxeGame);uxeGame=null}fitQueue.cancel();motion.cancel();bridge.cancel();surfaceMotion.cancel();titan.cancelPreload();disposeStageGate();disposeStageGate=()=>{};stageGate=null;disposeChoices();disposeChoices=()=>{};try{settingsAtHide=storage?.getItem('mindlab6:settings')??null}catch{}try{host.close()}catch(error){console.error('library cleanup failed',error)}finally{titan.stats.stop();renderedRoute=null;if(!event.persisted)scope.dispose()}});
 scope.listen(window,'pageshow',event=>{if(!event.persisted)return;suspended=false;try{if((storage?.getItem('mindlab6:settings')??null)!==settingsAtHide){location.reload();return}}catch{}showRoute()});
 function presentCheckpoint(update){
  if(current!=='puzzle'||suspended)return;
@@ -322,6 +345,7 @@ function presentCheckpoint(update){
 let disposeChoices=()=>{},disposeStageGate=()=>{},stageGate=null,disposePolish=()=>{};
 const OMEGA_RESUME_ART={pz_zthrone:new URL('./ui/art/omega/mat/o_throne.webp',import.meta.url).href};
 function render(page,id,{resume=false}={}){fitQueue.cancel();try{uxe?.applyVisual(null,screen)}catch{}if(uxeGame){try{uxe?.closePuzzle(uxeGame)}catch{}uxeGame=null}disposePolish();disposePolish=()=>{};disposeStageGate();disposeStageGate=()=>{};stageGate=null;disposeChoices();disposeChoices=()=>{};titan.stats.stop();screen.dataset.crPage=page;delete screen.dataset.g5Ambient;if(page==='puzzle'){const sec=routes.sections.find(x=>x.puzzleIds?.includes(id));screen.dataset.g5Ambient=ambientFor(sec?.id)}screen.replaceChildren();screen.classList.remove('cr-enter');
+ if(page==='puzzle'&&id===atlasReviewId&&atlasReviewURL()){renderAtlas();return;}
  if(page==='puzzle'){
   const item=routes.puzzles.find(p=>p.id===id&&p.visibility==='normal');if(!item||!registry.get(id)){screen.append(head('اللغز غير متاح','اختر لغزًا آخر من المكتبة.'),button('العودة للمكتبة','back',()=>go('library')));return;}
   const bar=el('div','runtime-bar');const toggle=button('','runtime-sound',toggleSound);toggle.dataset.audioToggle='true';if(id==='pz_pobs'||id==='pz_peng'||id==='pz_pjail'||id==='pz_pdragon'||id==='pz_plast')toggle.dataset.ownedCue=id;const soundStatus=el('p','notice','');soundStatus.dataset.runtimeSoundStatus='true';soundStatus.setAttribute('role','status');soundStatus.hidden=true;const fromCampaign=history.state?.fromCampaign===true;bar.append(button(fromCampaign?'الحملات':'المكتبة','',event=>{go(fromCampaign?'expeditions':'library',undefined,null,fromCampaign&&event.isTrusted&&event.detail===0?id:null);if(id!=='pz_pobs'&&id!=='pz_peng'&&id!=='pz_pjail'&&id!=='pz_pdragon')navigationSound('back')}),toggle);

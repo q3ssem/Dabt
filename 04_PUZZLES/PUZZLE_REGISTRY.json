@@ -3,7 +3,7 @@
   "release": "DRAGONWAR1_V15_INTEGRATION_CANDIDATE",
   "baseCommit": "de3d7c89d4d799d118b44590d49b8eaf1edf5cc0",
   "sourcePackageCount": 19,
-  "expectedIdentities": 85,
+  "expectedIdentities": 86,
   "active": [
     "pz_tpath",
     "pz_aheart",
@@ -89,7 +89,8 @@
     "pz_zshadow",
     "pz_zstars",
     "pz_zthrone",
-    "pz_wind"
+    "pz_wind",
+    "pz_atlas"
   ],
   "approval": "PENDING_INDEPENDENT_REVIEW",
   "puzzles": [
@@ -3619,6 +3620,35 @@
         "04_PUZZLES/dragonwar1/087/assets/f100/sprites/stone_block.webp"
       ],
       "sourcePackageSha256": "bb87f799ce13e0de4958ca226f98e7a40bb93c3c062d30de0df0fe15e319ae0a"
+    },
+    {
+      "historicalNumber": "088",
+      "id": "pz_atlas",
+      "engineId": "pz_atlas",
+      "runtimeVersion": "atlas-r01-review-v1",
+      "arabicName": "أطلس الجزر المنسية",
+      "sourceRelease": "ATLAS_R02_FOR_CLAUDE",
+      "stationBindings": [],
+      "catalogVisibility": "owner-hidden",
+      "sourceGroup": "atlas-review",
+      "integrationStatus": "ADAPTER_IMPLEMENTED",
+      "identityVerification": "SEALED_ATLAS_R02_REVIEW",
+      "browserStatus": "NOT_EXECUTED",
+      "legacySaveKeys": [],
+      "centralSaveKey": "mindlab6:pz_atlas",
+      "progressNamespace": "atlas-review",
+      "historicalMigration": "NOT_APPLICABLE_NEW_GAME",
+      "assets": [
+        "04_PUZZLES/dragonwar1/088/assets/shared/compass.webp",
+        "04_PUZZLES/dragonwar1/088/assets/stage_01/background.webp",
+        "04_PUZZLES/dragonwar1/088/assets/stage_01/evidence.webp",
+        "04_PUZZLES/dragonwar1/088/assets/stage_01/landmark_1.webp",
+        "04_PUZZLES/dragonwar1/088/assets/stage_01/landmark_2.webp",
+        "04_PUZZLES/dragonwar1/088/assets/stage_01/landmark_3.webp",
+        "04_PUZZLES/dragonwar1/088/assets/stage_01/landmark_4.webp",
+        "04_PUZZLES/dragonwar1/088/assets/stage_01/landmark_5.webp"
+      ],
+      "sourcePackageSha256": "0df748c78c1aa737f24f813768b5de83115e8d79139524e55b8c85ae6b06fb9f"
     }
   ]
 }
