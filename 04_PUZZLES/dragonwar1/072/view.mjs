@@ -1,13 +1,16 @@
 
 import {frequencySequence} from '../../../02_CORE/tone.js';
-import level from './definition.mjs';
+import {ORDER,stageOf,RECT} from './stages.mjs';
 
 // Visual-only distance-dependent glide; no change to logical move count.
 export const reefGlideDuration=steps=>Math.min(535,148+Math.max(0,steps)*65);
 
-export function createView({window,document,scope,signal,send,assetBase,audio}) {
+export function createView({window,document,scope,signal,send,assetBase,assetURL,loadAsset,audio}) {
 const A=assetBase+'assets/', glyph=['','●','▲','■','◆'];
-function authoredView(L,engine,act,play,listen){
+// FINAL100: a new stage's art is requested only while that stage is on screen (loadAsset, verified offline store).
+const load=p=>loadAsset?loadAsset(p):Promise.resolve(assetURL?assetURL(p):assetBase+p);
+const ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+function authoredView(L,engine,act,play,listen,stage){
  const root=document.querySelector('#game'), board=document.querySelector('#board'), info=document.querySelector('#info'), message=document.querySelector('#message');let start=null,control=null,previous=null,glide=null;const doc=board.ownerDocument,win=doc.defaultView;
  const motionMedia=win.matchMedia('(prefers-reduced-motion: reduce)');
  const direction=(dx,dy)=>Math.abs(dx)>Math.abs(dy)?dx>0?1:3:dy>0?2:0;
@@ -20,8 +23,18 @@ function authoredView(L,engine,act,play,listen){
  scope.listen(motionMedia,'change',()=>{if(motionMedia.matches)settle()});
  const img=(f,cls='')=>{let i=document.createElement('img');i.src=A+f;i.className=cls;i.alt='';i.draggable=false;return i;};
  function button(label,fn,cls=''){let b=document.createElement('button');b.type='button';b.className=cls;b.setAttribute('aria-label',label);b.addEventListener('click',fn);return b;}
- function build(){document.querySelector('h1').textContent=L.title;document.querySelector('#leader').src=A+L.leader+'_welcome.png';document.querySelector('#rules').textContent=L.number===72?'اسحب القارب؛ ينزلق حتى الشعاب أو الحافة. بلغ الخليج في '+L.limit+' حركات.':L.number===73?'صِل المقاطع بتداخل رمزين، ثم اعكس اللحن إن كان طوله فرديًا.':'حرّك الأذرع لتطابق الرموز عند الأعلى. كل ذراع يحرّك حلقات مترابطة.';
- if(L.number===72){board.className='reef';board.style.backgroundImage=`url(${A}lagoon_water.jpg)`;for(let p=0;p<L.cols*L.rows;p++){let c=document.createElement('div');c.className='cell';c.dataset.cell=p;if(L.rocks.includes(p))c.append(img('coral_'+(L.rocks.indexOf(p)%4)+'.png'));if(p===L.goal)c.append(img('hidden_cove.png','cove'));board.append(c);}let boat=img('boat_top.png','boat');boat.id='boat';boat.alt='القارب';boat.tabIndex=0;board.append(boat);boat.addEventListener('pointerdown',e=>{if(start||e.isPrimary===false||e.button!==0)return;
+ function build(){document.querySelector('h1').textContent=L.title;document.querySelector('#leader').src=A+L.leader+'_welcome.png';document.querySelector('#rules').textContent=L.number===72?(stage.art?'المرحلة '+ar(ORDER.indexOf(stage.id)+1)+(stage.titleAr?' · '+stage.titleAr:'')+' — ':'')+'اسحب القارب؛ ينزلق حتى الشعاب أو الحافة. بلغ الخليج في '+L.limit+' حركات.':L.number===73?'صِل المقاطع بتداخل رمزين، ثم اعكس اللحن إن كان طوله فرديًا.':'حرّك الأذرع لتطابق الرموز عند الأعلى. كل ذراع يحرّك حلقات مترابطة.';
+ if(L.number===72&&!stage.art){board.className='reef';board.style.backgroundImage=`url(${A}lagoon_water.jpg)`;for(let p=0;p<L.cols*L.rows;p++){let c=document.createElement('div');c.className='cell';c.dataset.cell=p;if(L.rocks.includes(p))c.append(img('coral_'+(L.rocks.indexOf(p)%4)+'.png'));if(p===L.goal)c.append(img('hidden_cove.png','cove'));board.append(c);}let boat=img('boat_top.png','boat');boat.id='boat';boat.alt='القارب';boat.tabIndex=0;board.append(boat);}
+if(L.number===72&&stage.art){
+  // FINAL100 scene: stage background, opaque surface in RECT, live grid in RECT, the stage's blocking props, goal + R08 target badge, boat.
+  const fa=stage.art,mine=stage.id,late=(p,apply)=>load(p).then(u=>{if(board.dataset.stage===mine)apply(u)},()=>{});
+  const art=(p,cls='')=>{let i=document.createElement('img');i.className=cls;i.alt='';i.draggable=false;late(p,u=>{i.src=u});return i};
+  board.className='reef-scene';board.dataset.stage=mine;board.style.backgroundImage='';late(fa.dir+'background.webp',u=>{board.style.backgroundImage=`url("${u}")`});
+  const place=e=>{e.style.left=RECT[0]*100+'%';e.style.top=RECT[1]*100+'%';e.style.width=RECT[2]*100+'%';e.style.height=RECT[3]*100+'%'};
+  const surface=art(fa.dir+'surface.webp','reef-surface');place(surface);const grid=document.createElement('div');grid.className='reef';grid.style.setProperty('--fit',Math.round(fa.fit*100)+'%');place(grid);board.append(surface,grid);
+  for(let p=0;p<L.cols*L.rows;p++){let c=document.createElement('div');c.className='cell';c.dataset.cell=p;if(L.rocks.includes(p))c.append(art(fa.props?fa.props[p]:fa.dir+(L.rocks.indexOf(p)%2?'obstacle_b':'obstacle_a')+'.webp','reefrock'));if(p===L.goal){c.append(art(fa.dir+'goal.webp','cove'));c.append(art('assets/f100/markers/goal_target.webp','goalmark'));}grid.append(c);}
+  let boat=document.createElement('img');boat.className='boat';boat.draggable=false;late('assets/f100/shared/boat_top.webp',u=>{boat.src=u});boat.id='boat';boat.alt='القارب';boat.tabIndex=0;grid.append(boat);}
+ if(L.number===72){const boat=board.querySelector('#boat');boat.addEventListener('pointerdown',e=>{if(start||e.isPrimary===false||e.button!==0)return;
   start=[e.clientX,e.clientY,e.pointerId];try{boat.setPointerCapture(e.pointerId)}catch{}
  },{signal});
  boat.addEventListener('pointermove',e=>{if(start?.[2]!==e.pointerId)return;
@@ -51,7 +64,7 @@ function authoredView(L,engine,act,play,listen){
   glide=curr;curr.finished.then(()=>{if(glide===curr)glide=null}).catch(()=>{});
  }previous=s.pos;info.textContent=`الحركات ${s.moves} / ${L.limit}`;}else if(L.number===73){document.querySelector('#sequence').textContent=Array.from({length:L.length},(_,i)=>glyph[s.input[i]]||'·').join(' ');document.querySelector('#check').disabled=s.input.length!==L.length||s.submitted;info.textContent=`النغمات ${s.input.length} / ${L.length}`;}else{for(let r=0;r<3;r++)document.querySelector('#ring'+r).style.transform=`rotate(${s.offsets[r]*60}deg)`;info.textContent=`السحبات ${s.moves} / ${L.limit}`;}
  root.dataset.state=engine.isSolved()?'success':engine.failed()?'error':'playing';message.textContent=engine.isSolved()?'أحسنت!':engine.failed()?(L.number===73?'اللحن غير مطابق؛ تراجع وعدّل المحاولة.':'نفدت الحركات المتاحة؛ تراجع وجرّب مسارًا آخر.'):text;const hero=document.querySelector('#leader'),src=A+L.leader+'_'+(engine.isSolved()?'success':engine.failed()?'concerned':'welcome')+'.png';if(hero.getAttribute('src')!==src)hero.src=src;}
- build();return {render,dispose(){control=null;settle();for(const effect of board.getAnimations({subtree:true}))effect.cancel();board.replaceChildren();}};
+ build();return {render,dispose(){control=null;settle();for(const effect of board.getAnimations({subtree:true}))effect.cancel();board.replaceChildren();board.style.backgroundImage='';delete board.dataset.stage;}};
 }
   const model=window.Engine;
   const messages=document.getElementById('message');
@@ -68,23 +81,23 @@ function authoredView(L,engine,act,play,listen){
     scope.timeout(done,sequence.length*440);
     scope.add(done);
   }
-  const display=authoredView(level,{
-    snapshot:()=>current.state,
-    isSolved:()=>current.won,
-    failed:()=>current.failed
-  },send,()=>{},listen);
-  for(const type of ['hint','reset','undo']){
-    const button=document.getElementById(type);
+  // FINAL100: one authored board per stage; switching stage rebuilds it for that stage's level and art.
+  let display=null,shown=null;
+  const ensure=raw=>{const id=model.active(raw);if(id===shown)return;display?.dispose();const st=stageOf(id);
+    display=authoredView(st.level,{snapshot:()=>current.state,isSolved:()=>current.won,failed:()=>current.failed},send,()=>{},listen,st);shown=id;};
+  // «إعادة» restarts the stage on screen only; other stages keep their progress.
+  for(const [id,type] of [['hint','hint'],['reset','resetStage'],['undo','undo']]){
+    const button=document.getElementById(id);
     if(button)scope.listen(button,'click',()=>send({type}));
   }
   return {
     setState(raw,action,error){
-      current=model.snapshot(raw);
+      current=model.snapshot(raw);ensure(raw);
       const hint=action.type==='hint';
       display.render(error||(hint?model.hint(raw):''),action);
       messages.dataset.phase=current.won?'success':error||current.failed&&!hint?'error':hint?'hint':'interact';
       if(action.type==='ring'&&audio)audio.play(frequencySequence([frequencies[action.value]]));
     },
-    dispose(){generation++;display.dispose();}
+    dispose(){generation++;display?.dispose();}
   };
 }

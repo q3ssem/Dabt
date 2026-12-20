@@ -1,0 +1,867 @@
+[
+ {
+  "id": "REEF-DESIGN-R01-10",
+  "slot": 1,
+  "titleAr": "حاجز المنارة",
+  "level": {
+   "cols": 6,
+   "rows": 7,
+   "rocks": [
+    4,
+    8,
+    12,
+    14,
+    15,
+    16,
+    25,
+    28,
+    32,
+    35,
+    36,
+    41
+   ],
+   "start": 11,
+   "goal": 27,
+   "limit": 15,
+   "id": "pz_xreef",
+   "number": 72,
+   "title": "ممر الشعاب",
+   "leader": "ward"
+  },
+  "art": {
+   "dir": "assets/f100/REEF-DESIGN-R01-10/",
+   "preserved": "stage_10",
+   "props": null,
+   "fit": 0.85
+  }
+ },
+ {
+  "id": "REEF-DESIGN-R02-15",
+  "slot": 2,
+  "titleAr": "قناة الكهوف",
+  "level": {
+   "cols": 6,
+   "rows": 7,
+   "rocks": [
+    0,
+    5,
+    6,
+    7,
+    8,
+    13,
+    16,
+    23,
+    24,
+    25,
+    39
+   ],
+   "start": 19,
+   "goal": 17,
+   "limit": 13,
+   "id": "pz_xreef",
+   "number": 72,
+   "title": "ممر الشعاب",
+   "leader": "ward"
+  },
+  "art": {
+   "dir": "assets/f100/REEF-DESIGN-R02-15/",
+   "props": {
+    "0": "assets/f100/sprites/reef_spires.webp",
+    "5": "assets/f100/sprites/orange_sponge.webp",
+    "6": "assets/f100/sprites/reef_spires.webp",
+    "7": "assets/f100/sprites/orange_sponge.webp",
+    "8": "assets/f100/sprites/reef_spires.webp",
+    "13": "assets/f100/sprites/orange_sponge.webp",
+    "16": "assets/f100/sprites/reef_spires.webp",
+    "23": "assets/f100/sprites/orange_sponge.webp",
+    "24": "assets/f100/sprites/reef_spires.webp",
+    "25": "assets/f100/sprites/orange_sponge.webp",
+    "39": "assets/f100/sprites/reef_spires.webp"
+   },
+   "fit": 0.85
+  }
+ },
+ {
+  "id": "REEF-DIFF-R01-A05",
+  "slot": 3,
+  "titleAr": null,
+  "level": {
+   "cols": 6,
+   "rows": 7,
+   "rocks": [
+    1,
+    4,
+    7,
+    10,
+    11,
+    14,
+    20,
+    21,
+    23,
+    24,
+    29,
+    33,
+    38,
+    40
+   ],
+   "start": 18,
+   "goal": 8,
+   "limit": 13,
+   "id": "pz_xreef",
+   "number": 72,
+   "title": "ممر الشعاب",
+   "leader": "ward"
+  },
+  "art": {
+   "dir": "assets/f100/REEF-DIFF-R01-A05/",
+   "props": {
+    "1": "assets/f100/sprites/pink_coral.webp",
+    "4": "assets/f100/sprites/wooden_pile.webp",
+    "7": "assets/f100/sprites/pink_coral.webp",
+    "10": "assets/f100/sprites/wooden_pile.webp",
+    "11": "assets/f100/sprites/pink_coral.webp",
+    "14": "assets/f100/sprites/wooden_pile.webp",
+    "20": "assets/f100/sprites/pink_coral.webp",
+    "21": "assets/f100/sprites/wooden_pile.webp",
+    "23": "assets/f100/sprites/pink_coral.webp",
+    "24": "assets/f100/sprites/wooden_pile.webp",
+    "29": "assets/f100/sprites/pink_coral.webp",
+    "33": "assets/f100/sprites/wooden_pile.webp",
+    "38": "assets/f100/sprites/pink_coral.webp",
+    "40": "assets/f100/sprites/wooden_pile.webp"
+   },
+   "fit": 0.85
+  }
+ },
+ {
+  "id": "REEF-DIFF-R01-A11",
+  "slot": 4,
+  "titleAr": null,
+  "level": {
+   "cols": 6,
+   "rows": 7,
+   "rocks": [
+    1,
+    6,
+    11,
+    12,
+    13,
+    14,
+    17,
+    20,
+    22,
+    35,
+    36,
+    40
+   ],
+   "start": 2,
+   "goal": 23,
+   "limit": 14,
+   "id": "pz_xreef",
+   "number": 72,
+   "title": "ممر الشعاب",
+   "leader": "ward"
+  },
+  "art": {
+   "dir": "assets/f100/REEF-DIFF-R01-A11/",
+   "props": {
+    "1": "assets/f100/sprites/orange_sponge.webp",
+    "6": "assets/f100/sprites/reef_boulder.webp",
+    "11": "assets/f100/sprites/orange_sponge.webp",
+    "12": "assets/f100/sprites/reef_boulder.webp",
+    "13": "assets/f100/sprites/orange_sponge.webp",
+    "14": "assets/f100/sprites/reef_boulder.webp",
+    "17": "assets/f100/sprites/orange_sponge.webp",
+    "20": "assets/f100/sprites/reef_boulder.webp",
+    "22": "assets/f100/sprites/orange_sponge.webp",
+    "35": "assets/f100/sprites/reef_boulder.webp",
+    "36": "assets/f100/sprites/orange_sponge.webp",
+    "40": "assets/f100/sprites/reef_boulder.webp"
+   },
+   "fit": 0.85
+  }
+ },
+ {
+  "id": "REEF-DIFF-R01-A06",
+  "slot": 5,
+  "titleAr": null,
+  "level": {
+   "cols": 6,
+   "rows": 7,
+   "rocks": [
+    2,
+    14,
+    17,
+    18,
+    20,
+    21,
+    28,
+    29,
+    39,
+    40
+   ],
+   "start": 16,
+   "goal": 35,
+   "limit": 13,
+   "id": "pz_xreef",
+   "number": 72,
+   "title": "ممر الشعاب",
+   "leader": "ward"
+  },
+  "art": {
+   "dir": "assets/f100/REEF-DIFF-R01-A06/",
+   "props": {
+    "2": "assets/f100/sprites/wooden_pile.webp",
+    "14": "assets/f100/sprites/reef_spires.webp",
+    "17": "assets/f100/sprites/wooden_pile.webp",
+    "18": "assets/f100/sprites/reef_spires.webp",
+    "20": "assets/f100/sprites/wooden_pile.webp",
+    "21": "assets/f100/sprites/reef_spires.webp",
+    "28": "assets/f100/sprites/wooden_pile.webp",
+    "29": "assets/f100/sprites/reef_spires.webp",
+    "39": "assets/f100/sprites/wooden_pile.webp",
+    "40": "assets/f100/sprites/reef_spires.webp"
+   },
+   "fit": 0.85
+  }
+ },
+ {
+  "id": "REEF-DIFF-R01-A08",
+  "slot": 6,
+  "titleAr": null,
+  "level": {
+   "cols": 6,
+   "rows": 7,
+   "rocks": [
+    2,
+    9,
+    10,
+    16,
+    19,
+    24,
+    27,
+    33,
+    34,
+    38
+   ],
+   "start": 36,
+   "goal": 39,
+   "limit": 13,
+   "id": "pz_xreef",
+   "number": 72,
+   "title": "ممر الشعاب",
+   "leader": "ward"
+  },
+  "art": {
+   "dir": "assets/f100/REEF-DIFF-R01-A08/",
+   "props": {
+    "2": "assets/f100/sprites/reef_boulder.webp",
+    "9": "assets/f100/sprites/pink_coral.webp",
+    "10": "assets/f100/sprites/reef_boulder.webp",
+    "16": "assets/f100/sprites/pink_coral.webp",
+    "19": "assets/f100/sprites/reef_boulder.webp",
+    "24": "assets/f100/sprites/pink_coral.webp",
+    "27": "assets/f100/sprites/reef_boulder.webp",
+    "33": "assets/f100/sprites/pink_coral.webp",
+    "34": "assets/f100/sprites/reef_boulder.webp",
+    "38": "assets/f100/sprites/pink_coral.webp"
+   },
+   "fit": 0.85
+  }
+ },
+ {
+  "id": "REEF-DESIGN-R02-13",
+  "slot": 7,
+  "titleAr": "حوض السلاحف",
+  "level": {
+   "cols": 6,
+   "rows": 7,
+   "rocks": [
+    2,
+    4,
+    9,
+    13,
+    15,
+    23,
+    28,
+    29,
+    38
+   ],
+   "start": 17,
+   "goal": 27,
+   "limit": 13,
+   "id": "pz_xreef",
+   "number": 72,
+   "title": "ممر الشعاب",
+   "leader": "ward"
+  },
+  "art": {
+   "dir": "assets/f100/REEF-DESIGN-R02-13/",
+   "props": {
+    "2": "assets/f100/sprites/reef_spires.webp",
+    "4": "assets/f100/sprites/orange_sponge.webp",
+    "9": "assets/f100/sprites/reef_spires.webp",
+    "13": "assets/f100/sprites/orange_sponge.webp",
+    "15": "assets/f100/sprites/reef_spires.webp",
+    "23": "assets/f100/sprites/orange_sponge.webp",
+    "28": "assets/f100/sprites/reef_spires.webp",
+    "29": "assets/f100/sprites/orange_sponge.webp",
+    "38": "assets/f100/sprites/reef_spires.webp"
+   },
+   "fit": 0.85
+  }
+ },
+ {
+  "id": "REEF-DIFF-R01-A12",
+  "slot": 8,
+  "titleAr": null,
+  "level": {
+   "cols": 6,
+   "rows": 7,
+   "rocks": [
+    0,
+    2,
+    7,
+    11,
+    14,
+    15,
+    27,
+    30,
+    32,
+    38
+   ],
+   "start": 36,
+   "goal": 8,
+   "limit": 14,
+   "id": "pz_xreef",
+   "number": 72,
+   "title": "ممر الشعاب",
+   "leader": "ward"
+  },
+  "art": {
+   "dir": "assets/f100/REEF-DIFF-R01-A12/",
+   "props": {
+    "0": "assets/f100/sprites/pink_coral.webp",
+    "2": "assets/f100/sprites/wooden_pile.webp",
+    "7": "assets/f100/sprites/pink_coral.webp",
+    "11": "assets/f100/sprites/wooden_pile.webp",
+    "14": "assets/f100/sprites/pink_coral.webp",
+    "15": "assets/f100/sprites/wooden_pile.webp",
+    "27": "assets/f100/sprites/pink_coral.webp",
+    "30": "assets/f100/sprites/wooden_pile.webp",
+    "32": "assets/f100/sprites/pink_coral.webp",
+    "38": "assets/f100/sprites/wooden_pile.webp"
+   },
+   "fit": 0.85
+  }
+ },
+ {
+  "id": "REEF-DIFF-R01-A01",
+  "slot": 9,
+  "titleAr": null,
+  "level": {
+   "cols": 6,
+   "rows": 7,
+   "rocks": [
+    6,
+    7,
+    15,
+    23,
+    24,
+    30,
+    35,
+    38
+   ],
+   "start": 5,
+   "goal": 36,
+   "limit": 13,
+   "id": "pz_xreef",
+   "number": 72,
+   "title": "ممر الشعاب",
+   "leader": "ward"
+  },
+  "art": {
+   "dir": "assets/f100/REEF-DIFF-R01-A01/",
+   "props": {
+    "6": "assets/f100/sprites/orange_sponge.webp",
+    "7": "assets/f100/sprites/reef_boulder.webp",
+    "15": "assets/f100/sprites/orange_sponge.webp",
+    "23": "assets/f100/sprites/reef_boulder.webp",
+    "24": "assets/f100/sprites/orange_sponge.webp",
+    "30": "assets/f100/sprites/reef_boulder.webp",
+    "35": "assets/f100/sprites/orange_sponge.webp",
+    "38": "assets/f100/sprites/reef_boulder.webp"
+   },
+   "fit": 0.85
+  }
+ },
+ {
+  "id": "REEF-DESIGN-R01-04",
+  "slot": 10,
+  "titleAr": "برك البازلت",
+  "level": {
+   "cols": 6,
+   "rows": 7,
+   "rocks": [
+    5,
+    6,
+    9,
+    14,
+    16,
+    22,
+    23,
+    25,
+    30,
+    36,
+    37,
+    38,
+    40
+   ],
+   "start": 31,
+   "goal": 17,
+   "limit": 13,
+   "id": "pz_xreef",
+   "number": 72,
+   "title": "ممر الشعاب",
+   "leader": "ward"
+  },
+  "art": {
+   "dir": "assets/f100/REEF-DESIGN-R01-04/",
+   "preserved": "stage_04",
+   "props": null,
+   "fit": 0.85
+  }
+ },
+ {
+  "id": "REEF-DESIGN-R02-17",
+  "slot": 11,
+  "titleAr": "خليج المراوح البحرية",
+  "level": {
+   "cols": 6,
+   "rows": 7,
+   "rocks": [
+    1,
+    5,
+    6,
+    10,
+    12,
+    14,
+    22,
+    25,
+    28,
+    30,
+    39
+   ],
+   "start": 11,
+   "goal": 13,
+   "limit": 14,
+   "id": "pz_xreef",
+   "number": 72,
+   "title": "ممر الشعاب",
+   "leader": "ward"
+  },
+  "art": {
+   "dir": "assets/f100/REEF-DESIGN-R02-17/",
+   "props": {
+    "1": "assets/f100/sprites/reef_boulder.webp",
+    "5": "assets/f100/sprites/pink_coral.webp",
+    "6": "assets/f100/sprites/reef_boulder.webp",
+    "10": "assets/f100/sprites/pink_coral.webp",
+    "12": "assets/f100/sprites/reef_boulder.webp",
+    "14": "assets/f100/sprites/pink_coral.webp",
+    "22": "assets/f100/sprites/reef_boulder.webp",
+    "25": "assets/f100/sprites/pink_coral.webp",
+    "28": "assets/f100/sprites/reef_boulder.webp",
+    "30": "assets/f100/sprites/pink_coral.webp",
+    "39": "assets/f100/sprites/reef_boulder.webp"
+   },
+   "fit": 0.85
+  }
+ },
+ {
+  "id": "REEF-DIFF-R01-A07",
+  "slot": 12,
+  "titleAr": null,
+  "level": {
+   "cols": 6,
+   "rows": 7,
+   "rocks": [
+    2,
+    8,
+    9,
+    13,
+    15,
+    21,
+    29,
+    38
+   ],
+   "start": 12,
+   "goal": 23,
+   "limit": 14,
+   "id": "pz_xreef",
+   "number": 72,
+   "title": "ممر الشعاب",
+   "leader": "ward"
+  },
+  "art": {
+   "dir": "assets/f100/REEF-DIFF-R01-A07/",
+   "props": {
+    "2": "assets/f100/sprites/reef_spires.webp",
+    "8": "assets/f100/sprites/orange_sponge.webp",
+    "9": "assets/f100/sprites/reef_spires.webp",
+    "13": "assets/f100/sprites/orange_sponge.webp",
+    "15": "assets/f100/sprites/reef_spires.webp",
+    "21": "assets/f100/sprites/orange_sponge.webp",
+    "29": "assets/f100/sprites/reef_spires.webp",
+    "38": "assets/f100/sprites/orange_sponge.webp"
+   },
+   "fit": 0.85
+  }
+ },
+ {
+  "id": "REEF-DESIGN-R01-05",
+  "slot": 13,
+  "titleAr": "حديقة المحار العملاق",
+  "level": {
+   "cols": 6,
+   "rows": 7,
+   "rocks": [
+    4,
+    15,
+    18,
+    22,
+    25,
+    26,
+    31,
+    39
+   ],
+   "start": 37,
+   "goal": 10,
+   "limit": 14,
+   "id": "pz_xreef",
+   "number": 72,
+   "title": "ممر الشعاب",
+   "leader": "ward"
+  },
+  "art": {
+   "dir": "assets/f100/REEF-DESIGN-R01-05/",
+   "preserved": "stage_05",
+   "props": null,
+   "fit": 0.85
+  }
+ },
+ {
+  "id": "REEF-DIFF-R01-A03",
+  "slot": 14,
+  "titleAr": null,
+  "level": {
+   "cols": 6,
+   "rows": 7,
+   "rocks": [
+    3,
+    7,
+    16,
+    17,
+    21,
+    27,
+    35,
+    38
+   ],
+   "start": 23,
+   "goal": 4,
+   "limit": 14,
+   "id": "pz_xreef",
+   "number": 72,
+   "title": "ممر الشعاب",
+   "leader": "ward"
+  },
+  "art": {
+   "dir": "assets/f100/REEF-DIFF-R01-A03/",
+   "props": {
+    "3": "assets/f100/sprites/orange_sponge.webp",
+    "7": "assets/f100/sprites/reef_boulder.webp",
+    "16": "assets/f100/sprites/orange_sponge.webp",
+    "17": "assets/f100/sprites/reef_boulder.webp",
+    "21": "assets/f100/sprites/orange_sponge.webp",
+    "27": "assets/f100/sprites/reef_boulder.webp",
+    "35": "assets/f100/sprites/orange_sponge.webp",
+    "38": "assets/f100/sprites/reef_boulder.webp"
+   },
+   "fit": 0.85
+  }
+ },
+ {
+  "id": "REEF-EXPERT-R02-15",
+  "slot": 15,
+  "titleAr": "حديقة القرم الغارقة",
+  "level": {
+   "cols": 6,
+   "rows": 7,
+   "rocks": [
+    0,
+    1,
+    5,
+    10,
+    12,
+    14,
+    18,
+    21,
+    27,
+    29
+   ],
+   "start": 8,
+   "goal": 13,
+   "limit": 13,
+   "id": "pz_xreef",
+   "number": 72,
+   "title": "ممر الشعاب",
+   "leader": "ward"
+  },
+  "art": {
+   "dir": "assets/f100/REEF-EXPERT-R02-15/",
+   "props": {
+    "0": "assets/f100/sprites/wooden_pile.webp",
+    "1": "assets/f100/sprites/reef_spires.webp",
+    "5": "assets/f100/sprites/wooden_pile.webp",
+    "10": "assets/f100/sprites/reef_spires.webp",
+    "12": "assets/f100/sprites/wooden_pile.webp",
+    "14": "assets/f100/sprites/reef_spires.webp",
+    "18": "assets/f100/sprites/wooden_pile.webp",
+    "21": "assets/f100/sprites/reef_spires.webp",
+    "27": "assets/f100/sprites/wooden_pile.webp",
+    "29": "assets/f100/sprites/reef_spires.webp"
+   },
+   "fit": 0.94
+  }
+ },
+ {
+  "id": "REEF-EXPERT-R02-16",
+  "slot": 16,
+  "titleAr": "الميناء الغارق",
+  "level": {
+   "cols": 6,
+   "rows": 7,
+   "rocks": [
+    0,
+    4,
+    6,
+    7,
+    15,
+    20,
+    21,
+    23,
+    26,
+    30,
+    31,
+    39
+   ],
+   "start": 18,
+   "goal": 37,
+   "limit": 17,
+   "id": "pz_xreef",
+   "number": 72,
+   "title": "ممر الشعاب",
+   "leader": "ward"
+  },
+  "art": {
+   "dir": "assets/f100/REEF-EXPERT-R02-16/",
+   "props": {
+    "0": "assets/f100/sprites/reef_boulder.webp",
+    "4": "assets/f100/sprites/pink_coral.webp",
+    "6": "assets/f100/sprites/reef_boulder.webp",
+    "7": "assets/f100/sprites/pink_coral.webp",
+    "15": "assets/f100/sprites/reef_boulder.webp",
+    "20": "assets/f100/sprites/pink_coral.webp",
+    "21": "assets/f100/sprites/reef_boulder.webp",
+    "23": "assets/f100/sprites/pink_coral.webp",
+    "26": "assets/f100/sprites/reef_boulder.webp",
+    "30": "assets/f100/sprites/pink_coral.webp",
+    "31": "assets/f100/sprites/reef_boulder.webp",
+    "39": "assets/f100/sprites/pink_coral.webp"
+   },
+   "fit": 0.94
+  }
+ },
+ {
+  "id": "REEF-EXPERT-R02-17",
+  "slot": 17,
+  "titleAr": "حدائق المرجان العملاق",
+  "level": {
+   "cols": 6,
+   "rows": 7,
+   "rocks": [
+    2,
+    11,
+    12,
+    14,
+    15,
+    20,
+    26,
+    28,
+    32,
+    35,
+    37
+   ],
+   "start": 40,
+   "goal": 24,
+   "limit": 16,
+   "id": "pz_xreef",
+   "number": 72,
+   "title": "ممر الشعاب",
+   "leader": "ward"
+  },
+  "art": {
+   "dir": "assets/f100/REEF-EXPERT-R02-17/",
+   "props": {
+    "2": "assets/f100/sprites/reef_spires.webp",
+    "11": "assets/f100/sprites/orange_sponge.webp",
+    "12": "assets/f100/sprites/reef_spires.webp",
+    "14": "assets/f100/sprites/orange_sponge.webp",
+    "15": "assets/f100/sprites/reef_spires.webp",
+    "20": "assets/f100/sprites/orange_sponge.webp",
+    "26": "assets/f100/sprites/reef_spires.webp",
+    "28": "assets/f100/sprites/orange_sponge.webp",
+    "32": "assets/f100/sprites/reef_spires.webp",
+    "35": "assets/f100/sprites/orange_sponge.webp",
+    "37": "assets/f100/sprites/reef_spires.webp"
+   },
+   "fit": 0.94
+  }
+ },
+ {
+  "id": "REEF-EXPERT-R02-18",
+  "slot": 18,
+  "titleAr": "الكهف المضيء",
+  "level": {
+   "cols": 6,
+   "rows": 7,
+   "rocks": [
+    5,
+    6,
+    7,
+    10,
+    14,
+    21,
+    29,
+    31,
+    36
+   ],
+   "start": 2,
+   "goal": 27,
+   "limit": 17,
+   "id": "pz_xreef",
+   "number": 72,
+   "title": "ممر الشعاب",
+   "leader": "ward"
+  },
+  "art": {
+   "dir": "assets/f100/REEF-EXPERT-R02-18/",
+   "props": {
+    "5": "assets/f100/sprites/pink_coral.webp",
+    "6": "assets/f100/sprites/wooden_pile.webp",
+    "7": "assets/f100/sprites/pink_coral.webp",
+    "10": "assets/f100/sprites/wooden_pile.webp",
+    "14": "assets/f100/sprites/pink_coral.webp",
+    "21": "assets/f100/sprites/wooden_pile.webp",
+    "29": "assets/f100/sprites/pink_coral.webp",
+    "31": "assets/f100/sprites/wooden_pile.webp",
+    "36": "assets/f100/sprites/pink_coral.webp"
+   },
+   "fit": 0.94
+  }
+ },
+ {
+  "id": "REEF-EXPERT-R02-19",
+  "slot": 19,
+  "titleAr": "مدينة اللؤلؤ",
+  "level": {
+   "cols": 6,
+   "rows": 7,
+   "rocks": [
+    5,
+    10,
+    13,
+    14,
+    18,
+    19,
+    21,
+    29,
+    31,
+    36,
+    40
+   ],
+   "start": 2,
+   "goal": 30,
+   "limit": 14,
+   "id": "pz_xreef",
+   "number": 72,
+   "title": "ممر الشعاب",
+   "leader": "ward"
+  },
+  "art": {
+   "dir": "assets/f100/REEF-EXPERT-R02-19/",
+   "props": {
+    "5": "assets/f100/sprites/orange_sponge.webp",
+    "10": "assets/f100/sprites/reef_boulder.webp",
+    "13": "assets/f100/sprites/orange_sponge.webp",
+    "14": "assets/f100/sprites/reef_boulder.webp",
+    "18": "assets/f100/sprites/orange_sponge.webp",
+    "19": "assets/f100/sprites/reef_boulder.webp",
+    "21": "assets/f100/sprites/orange_sponge.webp",
+    "29": "assets/f100/sprites/reef_boulder.webp",
+    "31": "assets/f100/sprites/orange_sponge.webp",
+    "36": "assets/f100/sprites/reef_boulder.webp",
+    "40": "assets/f100/sprites/orange_sponge.webp"
+   },
+   "fit": 0.94
+  }
+ },
+ {
+  "id": "REEF-EXPERT-R02-20",
+  "slot": 20,
+  "titleAr": "حاجز منارة الأعماق",
+  "level": {
+   "cols": 6,
+   "rows": 7,
+   "rocks": [
+    0,
+    4,
+    7,
+    15,
+    20,
+    23,
+    26,
+    31,
+    34,
+    36,
+    39,
+    41
+   ],
+   "start": 18,
+   "goal": 37,
+   "limit": 16,
+   "id": "pz_xreef",
+   "number": 72,
+   "title": "ممر الشعاب",
+   "leader": "ward"
+  },
+  "art": {
+   "dir": "assets/f100/REEF-EXPERT-R02-20/",
+   "props": {
+    "0": "assets/f100/sprites/wooden_pile.webp",
+    "4": "assets/f100/sprites/reef_spires.webp",
+    "7": "assets/f100/sprites/wooden_pile.webp",
+    "15": "assets/f100/sprites/reef_spires.webp",
+    "20": "assets/f100/sprites/wooden_pile.webp",
+    "23": "assets/f100/sprites/reef_spires.webp",
+    "26": "assets/f100/sprites/wooden_pile.webp",
+    "31": "assets/f100/sprites/reef_spires.webp",
+    "34": "assets/f100/sprites/wooden_pile.webp",
+    "36": "assets/f100/sprites/reef_spires.webp",
+    "39": "assets/f100/sprites/wooden_pile.webp",
+    "41": "assets/f100/sprites/reef_spires.webp"
+   },
+   "fit": 0.94
+  }
+ }
+]

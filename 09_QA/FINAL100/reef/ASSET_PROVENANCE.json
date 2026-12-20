@@ -1,0 +1,513 @@
+[
+ {
+  "runtime": "04_PUZZLES/dragonwar1/072/assets/f100/shared/boat_top.webp",
+  "sha256": "11e62a8407f4be51d6cc348acd72a1fa064017ccd4d7113a1f6c98c2c5785430",
+  "bytes": 21470,
+  "release": "R04 shared (= REEF_R01 owner boat)",
+  "source": "R04/shared/boat_top.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/072/assets/f100/markers/goal_target.webp",
+  "sha256": "38ef73fd7a7449d75393c6e979f4fffeb1037d5778c07e0a43ed5511f821a21a",
+  "bytes": 590,
+  "release": "R08",
+  "source": "R08/markers/goal_target.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/072/assets/f100/REEF-DESIGN-R01-10/background.webp",
+  "sha256": "79a0726c75d79da214b73591287c6eb9098b3f753f50b5d41146a521907fbd61",
+  "bytes": 84912,
+  "release": "REEF_R01 (owner-approved, via ART5 review)",
+  "source": "04_PUZZLES/dragonwar1/072/assets/stage_10/background.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/072/assets/f100/REEF-DESIGN-R01-10/goal.webp",
+  "sha256": "76b1f6f505a16c0bdab9f7434cb8f8452c55ab81b0013bc54e6a922dd938791e",
+  "bytes": 20496,
+  "release": "REEF_R01 (owner-approved, via ART5 review)",
+  "source": "04_PUZZLES/dragonwar1/072/assets/stage_10/goal.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/072/assets/f100/REEF-DESIGN-R01-10/obstacle_a.webp",
+  "sha256": "f44caaa0fc1f3c8f73b0e3ac18b85c8bcabd23b48e7a9ba49dc1a8f1a9165b01",
+  "bytes": 18676,
+  "release": "REEF_R01 (owner-approved, via ART5 review)",
+  "source": "04_PUZZLES/dragonwar1/072/assets/stage_10/obstacle_a.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/072/assets/f100/REEF-DESIGN-R01-10/obstacle_b.webp",
+  "sha256": "3b7aec3bec1258475e10c06255fc232e981892413392fb6195b4155812e97aff",
+  "bytes": 20486,
+  "release": "REEF_R01 (owner-approved, via ART5 review)",
+  "source": "04_PUZZLES/dragonwar1/072/assets/stage_10/obstacle_b.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/072/assets/f100/REEF-DESIGN-R01-10/surface.webp",
+  "sha256": "ef5eb52b20d3bd892a7c578855e2631b8acb7f9f2fb55686573e8c2f0f55d814",
+  "bytes": 10802,
+  "release": "REEF_R01 (owner-approved, via ART5 review)",
+  "source": "04_PUZZLES/dragonwar1/072/assets/stage_10/surface.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/072/assets/f100/REEF-DESIGN-R02-15/background.webp",
+  "sha256": "e8604acefc375e04ca099fe65b57d367399e2d8d450ead4f01910c8f0ac8160b",
+  "bytes": 171172,
+  "release": "R05",
+  "source": "R05/REEF-DESIGN-R02-15/background.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/072/assets/f100/REEF-DESIGN-R02-15/surface.webp",
+  "sha256": "be0e0ee76a407edcbaca7a0408716ed88618c1455835ff6a82033e6353d0733c",
+  "bytes": 7262,
+  "release": "R05",
+  "source": "R05/REEF-DESIGN-R02-15/surface.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/072/assets/f100/REEF-DESIGN-R02-15/goal.webp",
+  "sha256": "8ebd92aedb584f4b0cfc64c2de0724dee389cc1fc839a3b50f0f3dd1bd28adac",
+  "bytes": 48122,
+  "release": "R05",
+  "source": "R05/REEF-DESIGN-R02-15/goal.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/072/assets/f100/sprites/reef_spires.webp",
+  "sha256": "8617daef4b2f9f1e3bbd420f0df71f05e474a5c96108c7f8ee52b879b699a402",
+  "bytes": 110972,
+  "release": "R07",
+  "source": "R07/sprite_library/reef_spires.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/072/assets/f100/sprites/orange_sponge.webp",
+  "sha256": "274ebc007c35da23a4a5961874cc0dc52de7fc80c0c1c023943be272718e3165",
+  "bytes": 114480,
+  "release": "R07",
+  "source": "R07/sprite_library/orange_sponge.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/072/assets/f100/REEF-DIFF-R01-A05/background.webp",
+  "sha256": "022041366623541c6e603335cc80eb8ae10adb91c5b87359e22f6e6a95e1b8ec",
+  "bytes": 157470,
+  "release": "R05",
+  "source": "R05/REEF-DIFF-R01-A05/background.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/072/assets/f100/REEF-DIFF-R01-A05/surface.webp",
+  "sha256": "10833f884feb46d824b0792b890edf75e5b5fef60ac83dbc31e680dde2b519cb",
+  "bytes": 6164,
+  "release": "R05",
+  "source": "R05/REEF-DIFF-R01-A05/surface.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/072/assets/f100/REEF-DIFF-R01-A05/goal.webp",
+  "sha256": "505e5ea65e4a586ff8e894d093acec0b2bf3bcb3cf595bd815732dfed0d87591",
+  "bytes": 47202,
+  "release": "R05",
+  "source": "R05/REEF-DIFF-R01-A05/goal.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/072/assets/f100/sprites/pink_coral.webp",
+  "sha256": "bc04855fd728cacb54b917ea7ce3cd8557f0885262734860a9ed75dbf7b98e66",
+  "bytes": 133790,
+  "release": "R07",
+  "source": "R07/sprite_library/pink_coral.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/072/assets/f100/sprites/wooden_pile.webp",
+  "sha256": "07b8593e1b29e3b18348742ea59af6e2de74134f485be3b089dd906368e92728",
+  "bytes": 96304,
+  "release": "R07",
+  "source": "R07/sprite_library/wooden_pile.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/072/assets/f100/REEF-DIFF-R01-A11/background.webp",
+  "sha256": "7caa920956fabd5506b1c44548edc2128252d65ed554faeb483ed6e37534e209",
+  "bytes": 703632,
+  "release": "R05",
+  "source": "R05/REEF-DIFF-R01-A11/background.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/072/assets/f100/REEF-DIFF-R01-A11/surface.webp",
+  "sha256": "5a0f8948358f96a0200ffa779c7fc630cc007025f2b78658b84bb6277f80dc6b",
+  "bytes": 7314,
+  "release": "R05",
+  "source": "R05/REEF-DIFF-R01-A11/surface.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/072/assets/f100/REEF-DIFF-R01-A11/goal.webp",
+  "sha256": "46e34d71e5b7c72bf9cb0f3b342774fe78063703d4c625279648a55cc30ae302",
+  "bytes": 50700,
+  "release": "R05",
+  "source": "R05/REEF-DIFF-R01-A11/goal.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/072/assets/f100/sprites/reef_boulder.webp",
+  "sha256": "f7800023c517d0e503ca4ebe51f8639bcf98136897d1570c8d724f7a2da5045b",
+  "bytes": 109252,
+  "release": "R07",
+  "source": "R07/sprite_library/reef_boulder.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/072/assets/f100/REEF-DIFF-R01-A06/background.webp",
+  "sha256": "dd06d7ca34ecb04d12bdab25a6bbc3141237b1a17afa7160cada63177035598f",
+  "bytes": 106354,
+  "release": "R05",
+  "source": "R05/REEF-DIFF-R01-A06/background.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/072/assets/f100/REEF-DIFF-R01-A06/surface.webp",
+  "sha256": "94f7e01686126e076138f650571bd8c8710b4b9ac764f475928c7f65cce51539",
+  "bytes": 6116,
+  "release": "R05",
+  "source": "R05/REEF-DIFF-R01-A06/surface.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/072/assets/f100/REEF-DIFF-R01-A06/goal.webp",
+  "sha256": "486b604ed291c334045b8f52b522af87384569f07c01cd5d7023eb2a92997bd4",
+  "bytes": 54012,
+  "release": "R04",
+  "source": "R04/REEF-DIFF-R01-A06/goal.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/072/assets/f100/REEF-DIFF-R01-A08/background.webp",
+  "sha256": "4fd77f211bd6fa3e145711bd3fbda10049d6c0388d7bf605fe45d72f6f6a8446",
+  "bytes": 114246,
+  "release": "R05",
+  "source": "R05/REEF-DIFF-R01-A08/background.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/072/assets/f100/REEF-DIFF-R01-A08/surface.webp",
+  "sha256": "545968bca4dfc13fcbe009cec3194ebb10bda287e8e87a71e77c4a3842cad743",
+  "bytes": 6134,
+  "release": "R05",
+  "source": "R05/REEF-DIFF-R01-A08/surface.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/072/assets/f100/REEF-DIFF-R01-A08/goal.webp",
+  "sha256": "b511a26e87d46f0da3f6887efd1b85435fbfcc8c2b187d9324be74c762539867",
+  "bytes": 44688,
+  "release": "R04",
+  "source": "R04/REEF-DIFF-R01-A08/goal.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/072/assets/f100/REEF-DESIGN-R02-13/background.webp",
+  "sha256": "8c662e810dc6dc9cacbef80e20f537645d84906151594ed6b679eab840248894",
+  "bytes": 169492,
+  "release": "R05",
+  "source": "R05/REEF-DESIGN-R02-13/background.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/072/assets/f100/REEF-DESIGN-R02-13/surface.webp",
+  "sha256": "cc6399f1dadd1ac3ced8cb65e8eda50b0bb915ba850ab3b70267b77136cf9c40",
+  "bytes": 6438,
+  "release": "R05",
+  "source": "R05/REEF-DESIGN-R02-13/surface.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/072/assets/f100/REEF-DESIGN-R02-13/goal.webp",
+  "sha256": "b555d0f60f6cfb59d1468389ccbcb2a8999f1e6118a52b6197b32aa9f72a429d",
+  "bytes": 53604,
+  "release": "R05",
+  "source": "R05/REEF-DESIGN-R02-13/goal.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/072/assets/f100/REEF-DIFF-R01-A12/background.webp",
+  "sha256": "ab5cc5a3a7af6fd6b377897770ee7c087042f6c4a1af21318be0c20f2aea7d74",
+  "bytes": 609924,
+  "release": "R05",
+  "source": "R05/REEF-DIFF-R01-A12/background.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/072/assets/f100/REEF-DIFF-R01-A12/surface.webp",
+  "sha256": "812ff9d061556e9824370df21f1b5fb3bd7f5c72a7ace912bb6758b5758734e9",
+  "bytes": 7228,
+  "release": "R05",
+  "source": "R05/REEF-DIFF-R01-A12/surface.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/072/assets/f100/REEF-DIFF-R01-A12/goal.webp",
+  "sha256": "524e53896140d8ba5b8ced6573c1d94f3e814b4e3c6f792e18a5701d02bfd36a",
+  "bytes": 59422,
+  "release": "R05",
+  "source": "R05/REEF-DIFF-R01-A12/goal.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/072/assets/f100/REEF-DIFF-R01-A01/background.webp",
+  "sha256": "fb72c43a6301e0f8de4ac91ded8ccf110088d9f57f0bc4ea60873389e8ca3383",
+  "bytes": 107866,
+  "release": "R05",
+  "source": "R05/REEF-DIFF-R01-A01/background.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/072/assets/f100/REEF-DIFF-R01-A01/surface.webp",
+  "sha256": "c4998b6ac790385f9f3f8dbe8937786a076875c33f1b96f2682bb51adef10d8b",
+  "bytes": 7186,
+  "release": "R05",
+  "source": "R05/REEF-DIFF-R01-A01/surface.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/072/assets/f100/REEF-DIFF-R01-A01/goal.webp",
+  "sha256": "6c562133a6822fb4c76a2ed791888247fb3a1491cf3b58506cc1193df6ab79b8",
+  "bytes": 69220,
+  "release": "R05",
+  "source": "R05/REEF-DIFF-R01-A01/goal.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/072/assets/f100/REEF-DESIGN-R01-04/background.webp",
+  "sha256": "8f398a3b1ee40f04a8e55d1d60c13bed1a43f9dabb034326c04ae0daec5a43c8",
+  "bytes": 85302,
+  "release": "REEF_R01 (owner-approved, via ART5 review)",
+  "source": "04_PUZZLES/dragonwar1/072/assets/stage_04/background.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/072/assets/f100/REEF-DESIGN-R01-04/goal.webp",
+  "sha256": "cb0c7ac08a434177d7104882ed079ea59bae1e44958adc6cf5418fe955bfab23",
+  "bytes": 15888,
+  "release": "REEF_R01 (owner-approved, via ART5 review)",
+  "source": "04_PUZZLES/dragonwar1/072/assets/stage_04/goal.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/072/assets/f100/REEF-DESIGN-R01-04/obstacle_a.webp",
+  "sha256": "ef42f8d17f6e1b2915d6b317b1c95a75a4142fb333f26efa949294342f38e384",
+  "bytes": 19344,
+  "release": "REEF_R01 (owner-approved, via ART5 review)",
+  "source": "04_PUZZLES/dragonwar1/072/assets/stage_04/obstacle_a.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/072/assets/f100/REEF-DESIGN-R01-04/obstacle_b.webp",
+  "sha256": "17838484bd8dc3c9cb367131aaab725778e907718714c54e5946ce038356472f",
+  "bytes": 18762,
+  "release": "REEF_R01 (owner-approved, via ART5 review)",
+  "source": "04_PUZZLES/dragonwar1/072/assets/stage_04/obstacle_b.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/072/assets/f100/REEF-DESIGN-R01-04/surface.webp",
+  "sha256": "053452be827453b7ced0e72ae09cb671c647f8d67799db4550b189abcde0c417",
+  "bytes": 11904,
+  "release": "REEF_R01 (owner-approved, via ART5 review)",
+  "source": "04_PUZZLES/dragonwar1/072/assets/stage_04/surface.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/072/assets/f100/REEF-DESIGN-R02-17/background.webp",
+  "sha256": "f70fc6acbd29ed38e255acc84bd9cce057ea5d19244e7fd8a9276ac6cf1d0136",
+  "bytes": 113562,
+  "release": "R05",
+  "source": "R05/REEF-DESIGN-R02-17/background.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/072/assets/f100/REEF-DESIGN-R02-17/surface.webp",
+  "sha256": "2dd7102f807bcb5ef66311939057be4ed9cc3c7e72a890c11ae920ff0a0a042d",
+  "bytes": 6356,
+  "release": "R05",
+  "source": "R05/REEF-DESIGN-R02-17/surface.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/072/assets/f100/REEF-DESIGN-R02-17/goal.webp",
+  "sha256": "2bcb6b03029bd6b697739366a5e540355b5e9dde538e5021e6835795e3c71b47",
+  "bytes": 58430,
+  "release": "R05",
+  "source": "R05/REEF-DESIGN-R02-17/goal.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/072/assets/f100/REEF-DIFF-R01-A07/background.webp",
+  "sha256": "302f4eb0ce89f271ef75fbf87bdc083fc5f5d445da9a1077ac1dea9bc4f90a2f",
+  "bytes": 175504,
+  "release": "R05",
+  "source": "R05/REEF-DIFF-R01-A07/background.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/072/assets/f100/REEF-DIFF-R01-A07/surface.webp",
+  "sha256": "b997f4c3cc506aad3e94f5132b61d5a1e7ec1740eac34fd8a724a9121f620f78",
+  "bytes": 8000,
+  "release": "R05",
+  "source": "R05/REEF-DIFF-R01-A07/surface.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/072/assets/f100/REEF-DIFF-R01-A07/goal.webp",
+  "sha256": "f1e6535cc1aea1c2ff884960db9e506c30988df394a5a9d88502a147afe703be",
+  "bytes": 56612,
+  "release": "R05",
+  "source": "R05/REEF-DIFF-R01-A07/goal.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/072/assets/f100/REEF-DESIGN-R01-05/background.webp",
+  "sha256": "f8d646f373dfb502cdd3fd0298bf821bc05f2b1df55df3eee35973dbc03a59f9",
+  "bytes": 93984,
+  "release": "REEF_R01 (owner-approved, via ART5 review)",
+  "source": "04_PUZZLES/dragonwar1/072/assets/stage_05/background.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/072/assets/f100/REEF-DESIGN-R01-05/goal.webp",
+  "sha256": "c2242c4cb97b391bd656d8a031c61acbc55645bedb2fdb452ffe8266b4d5c9a8",
+  "bytes": 19112,
+  "release": "REEF_R01 (owner-approved, via ART5 review)",
+  "source": "04_PUZZLES/dragonwar1/072/assets/stage_05/goal.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/072/assets/f100/REEF-DESIGN-R01-05/obstacle_a.webp",
+  "sha256": "63f4cb390cde6ae2968ccd4fbbe5ee2f162de58ab52c67cb65f29c016d2326a6",
+  "bytes": 20234,
+  "release": "REEF_R01 (owner-approved, via ART5 review)",
+  "source": "04_PUZZLES/dragonwar1/072/assets/stage_05/obstacle_a.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/072/assets/f100/REEF-DESIGN-R01-05/obstacle_b.webp",
+  "sha256": "f15abaf4a73e9012774612f2d9d7926208f700f31665e8d7e0e1da751a3c25ae",
+  "bytes": 21122,
+  "release": "REEF_R01 (owner-approved, via ART5 review)",
+  "source": "04_PUZZLES/dragonwar1/072/assets/stage_05/obstacle_b.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/072/assets/f100/REEF-DESIGN-R01-05/surface.webp",
+  "sha256": "20d1021c3b397c3cb5c6b745f44f352a540ff4c8bbd1baffcea3528d1d8ed3b2",
+  "bytes": 12168,
+  "release": "REEF_R01 (owner-approved, via ART5 review)",
+  "source": "04_PUZZLES/dragonwar1/072/assets/stage_05/surface.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/072/assets/f100/REEF-DIFF-R01-A03/background.webp",
+  "sha256": "c7004f6a02aedda5909bba332615b8bb29d93750e8e6b6c95f155338a9287917",
+  "bytes": 149548,
+  "release": "R05",
+  "source": "R05/REEF-DIFF-R01-A03/background.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/072/assets/f100/REEF-DIFF-R01-A03/surface.webp",
+  "sha256": "10833f884feb46d824b0792b890edf75e5b5fef60ac83dbc31e680dde2b519cb",
+  "bytes": 6164,
+  "release": "R05",
+  "source": "R05/REEF-DIFF-R01-A03/surface.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/072/assets/f100/REEF-DIFF-R01-A03/goal.webp",
+  "sha256": "505e5ea65e4a586ff8e894d093acec0b2bf3bcb3cf595bd815732dfed0d87591",
+  "bytes": 47202,
+  "release": "R05",
+  "source": "R05/REEF-DIFF-R01-A03/goal.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/072/assets/f100/REEF-EXPERT-R02-15/background.webp",
+  "sha256": "749456739b1787c75ed1556e731218cff96a2e1ff400e4e2ab73cf977378f877",
+  "bytes": 96382,
+  "release": "R05",
+  "source": "R05/REEF-EXPERT-R02-15/background.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/072/assets/f100/REEF-EXPERT-R02-15/surface.webp",
+  "sha256": "62caa6eeee2e3384ba42bb96f6fe1f8db20da5f9e3e63637eb7882d946e6d721",
+  "bytes": 34892,
+  "release": "R03",
+  "source": "R03/REEF-EXPERT-R02-15/surface.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/072/assets/f100/REEF-EXPERT-R02-15/goal.webp",
+  "sha256": "5cbdff33c2cdc93c7cf9c17620582822506b2cbe7558c3e2753f2c1f43ef6d55",
+  "bytes": 38988,
+  "release": "R03",
+  "source": "R03/REEF-EXPERT-R02-15/goal.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/072/assets/f100/REEF-EXPERT-R02-16/background.webp",
+  "sha256": "da157f329a3328dd411a405af779ca1fd7fcf38a8c3d7fda45bacefd67eda4fb",
+  "bytes": 110334,
+  "release": "R03",
+  "source": "R03/REEF-EXPERT-R02-16/background.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/072/assets/f100/REEF-EXPERT-R02-16/surface.webp",
+  "sha256": "fc866a6a87663649a0d073e5411548fd69ca6c57566a759a4c916ca98b412b04",
+  "bytes": 30998,
+  "release": "R03",
+  "source": "R03/REEF-EXPERT-R02-16/surface.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/072/assets/f100/REEF-EXPERT-R02-16/goal.webp",
+  "sha256": "664b21197f1a93fca79bb12d8c5e92c5673b8b7350a03eb40d7fa714c3f94be4",
+  "bytes": 38656,
+  "release": "R03",
+  "source": "R03/REEF-EXPERT-R02-16/goal.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/072/assets/f100/REEF-EXPERT-R02-17/background.webp",
+  "sha256": "3c65c2da6924b5f1c052b836fe3c3a8db679747e8ab26e3097f7671ffff6da65",
+  "bytes": 95854,
+  "release": "R05",
+  "source": "R05/REEF-EXPERT-R02-17/background.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/072/assets/f100/REEF-EXPERT-R02-17/surface.webp",
+  "sha256": "f474e1c5df42824912fdb1fe347f576d5d129b442795c9a1df2a29d92bf59b0e",
+  "bytes": 32108,
+  "release": "R03",
+  "source": "R03/REEF-EXPERT-R02-17/surface.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/072/assets/f100/REEF-EXPERT-R02-17/goal.webp",
+  "sha256": "5568b060d9e4a047d7a01514740efdcfe4f78342ef6e5a979a39005ec1c2e5f6",
+  "bytes": 44804,
+  "release": "R03",
+  "source": "R03/REEF-EXPERT-R02-17/goal.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/072/assets/f100/REEF-EXPERT-R02-18/background.webp",
+  "sha256": "29cc0f9018b18e9a50340b150865d2980d86e6d17464b2caf22d8b48f156d9d4",
+  "bytes": 106538,
+  "release": "R03",
+  "source": "R03/REEF-EXPERT-R02-18/background.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/072/assets/f100/REEF-EXPERT-R02-18/surface.webp",
+  "sha256": "5edf29d388e6e8041be6300958ee3755f2b1f52f1ca2ecc370bc13d432344fd7",
+  "bytes": 30602,
+  "release": "R03",
+  "source": "R03/REEF-EXPERT-R02-18/surface.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/072/assets/f100/REEF-EXPERT-R02-18/goal.webp",
+  "sha256": "e9dc44c7f3a71f91f7d0a1bec343ddb57da4cb8e684c1030005280dd5b7bf1d6",
+  "bytes": 31450,
+  "release": "R03",
+  "source": "R03/REEF-EXPERT-R02-18/goal.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/072/assets/f100/REEF-EXPERT-R02-19/background.webp",
+  "sha256": "65afc27e5334f8d3af59f40acb2152b09046ce07bde13a34600479730abf84e5",
+  "bytes": 113508,
+  "release": "R03",
+  "source": "R03/REEF-EXPERT-R02-19/background.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/072/assets/f100/REEF-EXPERT-R02-19/surface.webp",
+  "sha256": "b6baabdc09c5fec24e4b97950b18deb7bf72cb919df584d54e99205205407673",
+  "bytes": 31470,
+  "release": "R03",
+  "source": "R03/REEF-EXPERT-R02-19/surface.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/072/assets/f100/REEF-EXPERT-R02-19/goal.webp",
+  "sha256": "2fbe983d100bc302a2596f918cd991d913807dbc1de2e4c9eeb427728f081e07",
+  "bytes": 35842,
+  "release": "R05",
+  "source": "R05/REEF-EXPERT-R02-19/goal.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/072/assets/f100/REEF-EXPERT-R02-20/background.webp",
+  "sha256": "82a7e6ad491e2941185d43742e7b07ddb2d216c547a00efd820411b0f871f7d0",
+  "bytes": 109384,
+  "release": "R03",
+  "source": "R03/REEF-EXPERT-R02-20/background.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/072/assets/f100/REEF-EXPERT-R02-20/surface.webp",
+  "sha256": "2a4ded385fb273c2699a7a24dbd76c5a3de2581b355609414e0f6cd2000383e9",
+  "bytes": 32346,
+  "release": "R03",
+  "source": "R03/REEF-EXPERT-R02-20/surface.webp"
+ },
+ {
+  "runtime": "04_PUZZLES/dragonwar1/072/assets/f100/REEF-EXPERT-R02-20/goal.webp",
+  "sha256": "3cb2b41b2a755645f37c8af2526b8a58bf920e8f0f28f25697fded665d1d68fc",
+  "bytes": 33390,
+  "release": "R03",
+  "source": "R03/REEF-EXPERT-R02-20/goal.webp"
+ }
+]
