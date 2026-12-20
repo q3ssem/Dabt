@@ -24,6 +24,8 @@
     if(event.source!==parent||event.origin!==location.origin)return;
     const data=event.data;
     if(data?.type==='classic:preferences')applyPreferences(data);
+    if(data?.type==='classic:settings-open')document.documentElement.dataset.shellDialog='settings';
+    if(data?.type==='classic:settings-close')delete document.documentElement.dataset.shellDialog;
     if(data?.type==='classic:settings-open'&&!DX.clock.paused()&&(DX.inRound()||document.querySelector('#stage .cd'))){
       DX.pause();settingsPaused=!!document.querySelector('#dxResume');
     }
@@ -83,7 +85,7 @@
     // Simplify every pre-round form, including the personal-cards setup.
     const cleanIntro=()=>{
       const intro=document.querySelector('#stage>.intro');
-      if(intro)for(const decoration of intro.querySelectorAll('.hero,.arthero,.la-intro-art,img,svg,canvas'))decoration.remove();
+      if(intro)for(const decoration of intro.querySelectorAll('.hero,.arthero,.la-intro-art,img,canvas,svg:not(.la-token>svg)'))decoration.remove();
     };
     const originalIntro=showIntro;
     showIntro=function(){const result=originalIntro.apply(this,arguments);cleanIntro();return result;};

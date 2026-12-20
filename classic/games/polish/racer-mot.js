@@ -76,7 +76,7 @@
     const laneText = laneHUD.querySelector('b').appendChild(document.createTextNode(''));
     const off = $('#roff');
     let lastPercent = -1, wasOn = true, last = performance.now(), raf;
-    const night = dark(), grassA = night ? '#173d22' : '#3d7a45', grassB = night ? '#1b4527' : '#448650', asphalt = night ? '#2a2f45' : '#3b4158';
+    let grassA,grassB,asphalt;const roadTheme=()=>{const night=dark();grassA=night?'#173d22':'#7d9c73';grassB=night?'#1b4527':'#89a780';asphalt=night?'#2a2f45':'#626d78';};roadTheme();const roadObserver=new MutationObserver(roadTheme);roadObserver.observe(document.documentElement,{attributes:true,attributeFilter:['data-shell-theme']});cleanup.push(()=>roadObserver.disconnect());
     const edge = (side, y) => cx(s + H - y) + side * RW / 2;
     const tick = now => { const dt = Math.min(40, now - last); last = now; s += v * dt; carX = clamp(carX + steer * W * .00062 * dt, CW / 2, W - CW / 2);
       ctx.clearRect(0, 0, W, H);
@@ -116,7 +116,8 @@
     const cA = getComputedStyle($('#play')).getPropertyValue('--c').trim() || '#FFC34D', r = W * .045, nB = 8;
     const L = S.st.lv; let k = clamp((L.motK || 3) - 1, 3, 6), sp = Math.max(0, (L.motS || 0) - 1), speed = W * .00042 * Math.pow(1.12, sp), lives = 3, round = 0, total = 0, pts = 0, wins = 0, balls = [], phase = '', picks = new Set(), shown = 0;
     $('#ml').innerHTML = hearts(3);
-    const ok = $('#mok'), counter = $('#mpk'), night = dark();
+    const ok = $('#mok'), counter = $('#mpk');
+    const themeObserver=new MutationObserver(()=>draw());themeObserver.observe(document.documentElement,{attributes:true,attributeFilter:['data-shell-theme']});cleanup.push(()=>themeObserver.disconnect());
     const syncPick = () => { const n = picks.size; counter.textContent = phase === 'pick' ? `اخترت ${n} من ${k}` : ''; ok.disabled = !(phase === 'pick' && n === k); ok.hidden = phase !== 'pick'; };
     function setup() { round++; $('#tl').textContent = 'جولة ' + round + '/10'; picks = new Set(); balls = [];
       while (balls.length < nB) { const b = { x: r + Math.random() * (W - 2 * r), y: r + Math.random() * (W - 2 * r) }; if (balls.every(o => Math.hypot(o.x - b.x, o.y - b.y) > 2.6 * r)) { const a = Math.random() * 6.283; b.vx = Math.cos(a); b.vy = Math.sin(a); b.a = a; b.goal = a; balls.push(b); } }
@@ -133,7 +134,7 @@
     function mark(b, good) { ctx.save(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 3; ctx.lineCap = 'round'; ctx.beginPath();
       if (good) { ctx.moveTo(b.x - r * .4, b.y); ctx.lineTo(b.x - r * .1, b.y + r * .32); ctx.lineTo(b.x + r * .45, b.y - r * .3); } else { ctx.moveTo(b.x - r * .35, b.y - r * .35); ctx.lineTo(b.x + r * .35, b.y + r * .35); ctx.moveTo(b.x + r * .35, b.y - r * .35); ctx.lineTo(b.x - r * .35, b.y + r * .35); }
       ctx.stroke(); ctx.restore(); }
-    function board() { ctx.fillStyle = night ? '#121d33' : '#1f2a48'; ctx.fillRect(0, 0, W, W); ctx.strokeStyle = 'rgba(255,255,255,.05)'; ctx.lineWidth = 1; const step = W / 8;
+    function board() { const night=dark();ctx.fillStyle = night ? '#152832' : '#edf3f7'; ctx.fillRect(0, 0, W, W); ctx.strokeStyle = night ? 'rgba(197,218,232,.07)' : 'rgba(63,97,124,.12)'; ctx.lineWidth = 1; const step = W / 8;
       for (let i = 1; i < 8; i++) { ctx.beginPath(); ctx.moveTo(i * step, 0); ctx.lineTo(i * step, W); ctx.moveTo(0, i * step); ctx.lineTo(W, i * step); ctx.stroke(); } }
     function draw(now) { ctx.clearRect(0, 0, W, W); board();
       // countdown ring around the targets during the show phase only
@@ -173,5 +174,5 @@
   GM.racer.run = runRacer;
   if (Array.isArray(GM.mot.how)) GM.mot.how = [GM.mot.how[0], GM.mot.how[1], 'عند التوقف المسها، ويمكنك إلغاء أي اختيار بلمسة ثانية، ثم اضغط «تأكيد الاختيار».'];
   GM.mot.run = runMOT;
-  window.__CLASSIC_POLISH = Object.freeze({ racer: 'r04-1', mot: 'r04-1' });
+  window.__CLASSIC_POLISH = Object.freeze({ racer: 'r04-1', mot: 'r07-live-theme' });
 })();

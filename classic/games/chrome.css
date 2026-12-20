@@ -34,13 +34,13 @@ html[data-shell-theme] #play .pin>#stage{position:relative}
 html[data-motion=reduce] #cf{display:none!important}
 /* R04: pre-game instructions are text lines, with no illustration panels or filled cards. */
 html[data-shell-theme] #play #stage>.intro{background:transparent!important;background-image:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:8px 0 0!important;gap:12px!important;min-height:0!important;height:auto!important;overflow:visible!important;text-align:start!important;align-items:stretch!important}
-html[data-shell-theme] #play #stage>.intro :is(.hero,.arthero,.la-intro-art,img,svg,canvas){display:none!important}
+html[data-shell-theme] #play #stage>.intro :is(.hero,.arthero,.la-intro-art,img,canvas,svg:not(.la-token>svg)){display:none!important}
 html[data-shell-theme] #play #stage>.intro::before,html[data-shell-theme] #play #stage>.intro::after,html[data-shell-theme] #play.dx-idle .pin::before{display:none!important;content:none!important}
 html[data-shell-theme] #play #stage>.intro :is(.why,.how li,.bestline,.dx-introtip){background:transparent!important;background-image:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:9px 0!important;margin:0!important;color:var(--game-ink)!important;border-bottom:1px solid var(--game-line)!important;text-align:start!important}
 html[data-shell-theme] #play #stage>.intro .how{display:grid;gap:0;margin:0!important;padding:0!important;list-style:none!important}
 html[data-shell-theme] #play #stage>.intro .how li{display:flex;gap:10px;align-items:baseline;line-height:1.9!important}
 html[data-shell-theme] #play #stage>.intro .how li>b{display:inline!important;min-width:18px!important;height:auto!important;border:0!important;background:transparent!important;border-radius:0!important;color:var(--identity)!important;padding:0!important}
-html[data-shell-theme] #play #stage>.intro .la-original{position:static!important;width:auto!important;height:auto!important;margin:0!important;clip:auto!important;white-space:normal!important}
+html[data-shell-theme] #play #stage>.intro .la-token:not(:has(>svg))>.la-original{position:static!important;width:auto!important;height:auto!important;margin:0!important;clip:auto!important;white-space:normal!important}
 html[data-shell-theme] #play #stage>.intro h2{margin:0 0 6px;font-size:calc(25px * var(--reading-scale))!important}
 html[data-shell-theme] #play #stage>.intro .dx-introtip{color:var(--game-muted)!important;font-size:calc(14px * var(--reading-scale))!important}
 /* Remove legacy fixed dark surfaces from gameplay chrome as well as the intro. */

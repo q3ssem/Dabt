@@ -1,0 +1,41 @@
+id,name,design_change,r07_gameplay_tests
+dual,الثنائي N-Back,لوحة تسعة مربعات أكبر وحدود ومسافات أوضح,deferred_by_owner
+juggle,الأرقام الطائرة,لوحة مضيئة بإطار ومساحة حركة أوسع,deferred_by_owner
+crash,الدخيل,مشهد بإطار وخامة أخف وأشياء أوضح,deferred_by_owner
+loci,قصر الذاكرة,مخطط تسع غرف برسوم SVG مستقلة,deferred_by_owner
+faces,الأسماء والوجوه,بطاقات بورتريه واضحة للاسم والمهنة والملمح,deferred_by_owner
+cards,بطاقاتي,صقل نموذج البطاقات وإطار المراجعة مع إبقاء لمس وسحب R06,deferred_by_owner
+mylist,قصر ذاكرتك,غرف مرسومة ولمس الغرفة المضيئة لوضع العنصر,deferred_by_owner
+pm,لا تنسَ!,شريط مراقبة ومهمتا تذكر بتنسيق واضح دون كشف الساعة,deferred_by_owner
+piano,العازف,مفاتيح أكبر ومؤشر لتقدم العزف,deferred_by_owner
+scene,التفاصيل الدقيقة,إطار مشهد وألواح سؤال متناسقة دون تغيير ألوان الأدلة,deferred_by_owner
+symspan,المرآة والمواقع,شبكة استدعاء أوسع وخانات وحدود واضحة,deferred_by_owner
+revspan,الذاكرة العكسية,مفاتيح أرقام بخامة وعمق أوضح مع واجهة R06 التفاعلية,deferred_by_owner
+mmap,الخريطة المقلوبة,سحب العناصر إلى الخريطة وخانات ثابتة واضحة,deferred_by_owner
+compass,البوصلة,محطات دائرية وأزرار قطار وبوصلة مصقولة,deferred_by_owner
+nav,الملّاح,خريطة أوضح وجدران متباينة وأزرار اتجاهات أوسع,deferred_by_owner
+fold,طيّ الورق,ورقة وخيارات مرسومة أكبر بإطار أخف,deferred_by_owner
+matrix,المصفوفات,خلايا المصفوفة والخيارات بخامة موحدة,deferred_by_owner
+series,سلاسل الأنماط,بطاقات حروف وأشكال وفصل واضح للخانة الناقصة,deferred_by_owner
+xw,الكلمات المتقاطعة,خانات وحروف ولوحة مفاتيح أوضح وتمييز للكلمة الحالية,deferred_by_owner
+deduce,محقق القواعد,رسوم علاقات المعطيات وسحب بطاقة الاستنتاج,deferred_by_owner
+hawk,عين الصقر,مقارنة الطيور ومنطقة عرض محايدة,deferred_by_owner
+glance,لمحة العين,لوحة لمحة بإطار ومساحة واضحة,deferred_by_owner
+dd,القرار المزدوج,مساحة قرار أوسع وأزرار إجابة مريحة,deferred_by_owner
+racer,السائق اليقظ,ألوان نهارية وتبديل حي للطريق والعشب,deferred_by_owner
+steps,الخطوات الذكية,أزرار خطوات برسوم أقدام ولوحة رقم مستقلة,deferred_by_owner
+radar,الرادار,سطح رادار محايد ومفتاح بصري للأهداف,deferred_by_owner
+mot,تتبع الكرات,إصلاح Canvas الفاتح وتحديثه الحي عند تبديل الثيم,deferred_by_owner
+brake,مكبح الاستجابة,مفاتيح لون أكبر وكلمة أوضح دون تغيير لون الحبر,deferred_by_owner
+conf,متأكد؟,مقارنة مرئية وأعمدة لمستويات الثقة,deferred_by_owner
+sw,القاعدة المتغيرة,بطاقة قاعدة بارزة وإجابات أكبر,deferred_by_owner
+dx_cargo,حمولة القبطان,سفينة وصناديق SVG وحركة تحميل وتنزيل,deferred_by_owner
+dx_pack,ألواح الجسر,ألواح خشبية ومقابض سحب إلى الفجوة,deferred_by_owner
+dx_sort,مصنع القواعد,أشكال SVG وبطاقة قاعدة واضحة,deferred_by_owner
+dx_route,طريق الإنقاذ,شبكة مسار بخانات مجسمة وحدود أوضح,deferred_by_owner
+dx_memory,شفرة المنارة,مصابيح منارة بإطار وومضة أوضح,deferred_by_owner
+dx_balance,ميزان الميناء,سحب أوزان إلى الميزان وتمييز الوزن المختار,deferred_by_owner
+dx_turn,بوصلة المستكشف,بوصلة دائرية وتسلسل دوران مصقول,deferred_by_owner
+dx_order,خطة الإقلاع,خانات أوامر قابلة لحذف أمر محدد,deferred_by_owner
+dx_signal,نافذة الإشارة,مساحة حلقات مرئية بعمق خفيف,deferred_by_owner
+dx_search,الرسالة المشوشة,نموذج هدف مستقل وشبكة بحث مصقولة,deferred_by_owner

@@ -17,7 +17,7 @@ function updateTheme() {
   document.documentElement.dataset.theme = theme;
   document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#101f20' : '#f8f5ed';
   for (const button of document.querySelectorAll('[data-theme-toggle]')) {
-    button.textContent = theme === 'dark' ? '☀ فاتح' : '☾ داكن';
+    button.textContent = theme === 'dark' ? 'فاتح' : 'داكن';
     button.setAttribute('aria-label', theme === 'dark' ? 'تفعيل المظهر الفاتح' : 'تفعيل المظهر الداكن');
     button.setAttribute('aria-pressed', String(theme === 'dark'));
   }
@@ -44,7 +44,8 @@ function render() {
     const card = node('article', null, 'game-card'), link = node('a', null, 'game-link'); link.href = `#game/${game.id}`; link.dataset.game = game.id; const identity=gameIdentity(game.id);card.style.setProperty('--game-accent-light',identity.accent);card.style.setProperty('--game-accent-dark',identity.night);
     const image = node('img'); image.src = game.icon; image.alt = ''; image.width = image.height = 112; image.loading = 'lazy'; image.decoding = 'async';
     link.append(image, node('small', game.category, 'game-category'), gameName(game.name));
-    const favorite = node('button', state.favorites.includes(game.id) ? '★' : '☆', 'favorite'); favorite.type = 'button'; favorite.setAttribute('aria-label', `المفضلة: ${game.name}`); favorite.setAttribute('aria-pressed', String(state.favorites.includes(game.id))); favorite.onclick = () => { store.favorite(game.id); render(); $('grid').querySelector(`[data-game="${game.id}"]`)?.parentElement.querySelector('button')?.focus(); };
+    const favorite = node('button', null, 'favorite');
+    favorite.innerHTML='<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="'+(state.favorites.includes(game.id)?'currentColor':'none')+'" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="m12 3 2.8 5.7 6.3.9-4.6 4.5 1.1 6.3-5.6-3-5.6 3 1.1-6.3L3 9.6l6.2-.9Z"/></svg>'; favorite.type = 'button'; favorite.setAttribute('aria-label', `المفضلة: ${game.name}`); favorite.setAttribute('aria-pressed', String(state.favorites.includes(game.id))); favorite.onclick = () => { store.favorite(game.id); render(); $('grid').querySelector(`[data-game="${game.id}"]`)?.parentElement.querySelector('button')?.focus(); };
     card.append(link, favorite); return card;
   }));
   $('section-label').textContent = favoriteOnly ? 'ألعابك المفضّلة' : category === 'الكل' ? 'كل الألعاب' : category;

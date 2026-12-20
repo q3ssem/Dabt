@@ -66,7 +66,7 @@ const intro0=showIntro;showIntro=function(){intro0();const g=curGame();if(g.kid)
 // is included in a scored round; cancelled loads cannot start a closed game.
 let launchToken=0;const imageCache=new Map();
 LA.load=function(file){if(imageCache.has(file))return imageCache.get(file);const promise=new Promise(resolve=>{const im=new Image();let finished=false;const finish=ok=>{if(finished)return;finished=true;clearTimeout(timer);(ok?LA.loaded:LA.failed).add(file);if(!ok)LA.fallback(file);resolve(ok);};const timer=setTimeout(()=>finish(false),8000);im.onload=()=>{if(im.decode)im.decode().then(()=>finish(true),()=>finish(true));else finish(true);};im.onerror=()=>finish(false);im.src='legacy/art/'+file+'.webp';if(im.complete&&im.naturalWidth)finish(true);});imageCache.set(file,promise);return promise;};
-LA.assets=function(g){const list=['surfaces'];if(g.id==='faces')list.push('portraits');if(['loci','crash','mmap','mylist','delay','scene'].includes(g.id)||g.puz)list.push('objects-a','objects-b','objects-c','objects-d','objects-e');if(g.puz)list.push('puzzle-parts');if(g.id==='loci'||g.id==='mylist')list.push('rooms');return [...new Set(list)];};
+LA.assets=function(g){const list=['surfaces'];if(g.id==='faces')list.push('portraits');if(['loci','crash','mmap','mylist','delay','scene'].includes(g.id)||g.puz)list.push('objects-a','objects-b','objects-c','objects-d','objects-e');if(g.puz)list.push('puzzle-parts');if((g.id==='loci'||g.id==='mylist')&&!window.__ML_CLASSIC_DIRECT)list.push('rooms');return [...new Set(list)];};
 // Load each puzzle's initial atlas on entry. Fetch later artwork when the board renders it.
 const PUZ_ATLAS={};
 LA.needed=function(g){if(!g)return[];if(g.puz)return PUZ_ATLAS[g.id]||[];return LA.assets(g);};

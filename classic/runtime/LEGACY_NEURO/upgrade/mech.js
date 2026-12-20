@@ -376,7 +376,7 @@
         board.append(grid, strip, row(btn('↶ يسار', add('L'), 'dx-btn sm'), btn('↑ تقدّم', add('F'), 'dx-btn sm'), btn('↷ يمين', add('R'), 'dx-btn sm')), row(btn('⌫ حذف', () => { if (!busy && (o.id !== 'dx_order' || api.alive())) { prog.pop(); draw(); } }, 'dx-btn sm'), btn('▶ أرسل البرنامج', send, 'dx-btn primary')));
         function draw() {
           cells.forEach((c, i) => { const me = at[1] * p.n + at[0] === i; c.className = 'dx-cellb mars' + (p.rocks.includes(i) ? ' wall' : '') + (me ? ' me' : ''); c.innerHTML = me ? `<b style="display:inline-block;transform:rotate(${at[2] * 90}deg)">▲</b>` : i === p.goal ? '💎' : p.rocks.includes(i) ? '🪨' : ''; });
-          const signature = prog.join(''); if (o.id !== 'dx_order' || signature !== lastProgram) { lastProgram = signature; strip.innerHTML = ''; range(p.limit).forEach(i => strip.append(E('span', { class: prog[i] ? 'on' : '', text: prog[i] ? ic[prog[i]] : '' }))); }
+          const signature = prog.join(''); if (o.id !== 'dx_order' || signature !== lastProgram) { lastProgram = signature; strip.innerHTML = ''; range(p.limit).forEach(i => strip.append(E('button', {type:'button',class:prog[i]?'on':'',text:prog[i]?ic[prog[i]]:'',disabled:!prog[i]||busy,'aria-label':prog[i]?'احذف الأمر '+(i+1):'خانة أمر فارغة',onclick:()=>{if(!busy&&api.alive()&&prog[i]){prog.splice(i,1);draw();}}}))); }
         }
         draw();
       }
@@ -486,9 +486,10 @@
     return {
       text: `احفظ عدد الصناديق في السفينة، ثم تابع ${AR(k)} عمليات تحميل وتنزيل وحدّث العدد في ذهنك.`, hint: 'لا تحفظ العمليات كلها: حدّث الناتج فورًا بعد كل عملية واحتفظ برقم واحد فقط.', p: { ans: n },
       mount(board, api) {
-        const big = E('div', { class: 'dx-big', text: AR(first) }), note = label('صناديق في السفينة الآن'), ship = E('div', { class: 'dx-ship', text: '⛵' }); board.append(ship, big, note);
-        ev.forEach((d, i) => api.later(() => { big.textContent = (d > 0 ? '+' : '−') + AR(Math.abs(d)); big.className = 'dx-big ' + (d > 0 ? 'in' : 'out'); note.textContent = d > 0 ? 'صناديق دخلت' : 'صناديق خرجت'; sfx.tick(); }, 1700 + i * ms));
-        api.later(() => { big.textContent = '؟'; big.className = 'dx-big'; note.textContent = 'كم صندوقًا في السفينة الآن؟'; const opts = shuffle([...new Set([n, n + 1, n - 1, n + 2, n - 2, n + 3].filter(v => v >= 0))].slice(0, 6), r); board.append(row(opts.map(v => btn(AR(v), () => { if (o.id === 'dx_cargo' && !api.alive()) return; return v === n ? api.win('حساب صحيح!') : api.fail(`العدد الصحيح ${AR(n)}.`); }, 'dx-tile big')))); }, 1700 + k * ms);
+        const shipArt=(count,flow='still')=>`<svg class="cargo-scene ${flow}" viewBox="0 0 360 210" aria-hidden="true"><path class="cargo-water" d="M0 176q30-9 60 0t60 0t60 0t60 0t60 0t60 0v34H0Z"/><path class="cargo-hull" d="m34 132 22 39h236l29-39Z"/><path class="cargo-rail" d="M52 124h250M67 116v20m216-20v20"/><path class="cargo-cabin" d="M255 87h39v43h-39Z"/><path class="cargo-window" d="M264 97h18v13h-18Z"/><g class="cargo-crates">${range(count).map(i=>{const x=78+i%5*32,y=102-Math.floor(i/5)*31;return `<g transform="translate(${x} ${y})"><rect width="28" height="28" rx="3"/><path d="m4 4 20 20M24 4 4 24"/></g>`;}).join('')}</g><path class="cargo-wave" d="M12 186q24-7 48 0t48 0t48 0t48 0t48 0t48 0t48 0"/></svg>`;
+        const big = E('div', { class: 'dx-big', text: AR(first) }), note = label('صناديق في السفينة الآن'), ship = E('div', { class: 'dx-ship', html: shipArt(first) }); board.append(ship, big, note);
+        ev.forEach((d, i) => api.later(() => { big.textContent = (d > 0 ? '+' : '−') + AR(Math.abs(d)); big.className = 'dx-big ' + (d > 0 ? 'in' : 'out');ship.innerHTML=shipArt(Math.abs(d),d>0?'loading':'unloading'); note.textContent = d > 0 ? 'صناديق دخلت' : 'صناديق خرجت'; sfx.tick(); }, 1700 + i * ms));
+        api.later(() => { big.textContent = '؟'; big.className = 'dx-big';ship.innerHTML=shipArt(0,'question'); note.textContent = 'كم صندوقًا في السفينة الآن؟'; const opts = shuffle([...new Set([n, n + 1, n - 1, n + 2, n - 2, n + 3].filter(v => v >= 0))].slice(0, 6), r); board.append(row(opts.map(v => btn(AR(v), () => { if (o.id === 'dx_cargo' && !api.alive()) return; return v === n ? api.win('حساب صحيح!') : api.fail(`العدد الصحيح ${AR(n)}.`); }, 'dx-tile big')))); }, 1700 + k * ms);
       }
     };
   };
@@ -503,7 +504,7 @@
           if (i >= total) return bad <= 1 ? api.win(`صنّفت ${AR(total - bad)} من ${AR(total)} صحيحًا.`) : api.fail(`${AR(bad)} أخطاء من ${AR(total)}. المطلوب خطأ واحد على الأكثر.`);
           i++; if (i > 1 && R(100) < 30 + lv * 6) rule ^= 1; item = { shape: R(2), color: R(2) };
           cue.textContent = 'القاعدة: ' + (rule ? 'الشكل' : 'اللون'); cue.className = 'dx-cue ' + (rule ? 'shape' : 'color'); legend.textContent = rule ? 'مثلث ← يسار · يمين → دائرة' : 'سماوي ← يسار · يمين → ذهبي';
-          piece.className = 'dx-piece'; piece.textContent = item.shape ? '▲' : '●'; piece.style.color = item.color ? TEAL : GOLD; bar.firstChild.style.transition = 'none'; bar.firstChild.style.width = '100%'; void bar.offsetWidth; bar.firstChild.style.transition = `width ${limit}ms linear`; bar.firstChild.style.width = '0%';
+          piece.className = 'dx-piece';piece.innerHTML='<svg viewBox="0 0 100 100" aria-hidden="true">'+(item.shape?'<path d="M50 13 90 85H10Z"/>':'<circle cx="50" cy="50" r="36"/>')+'</svg>'; piece.style.color = item.color ? TEAL : GOLD; bar.firstChild.style.transition = 'none'; bar.firstChild.style.width = '100%'; void bar.offsetWidth; bar.firstChild.style.transition = `width ${limit}ms linear`; bar.firstChild.style.width = '0%';
           open = true; timer = api.later(() => { if (open) { open = false; bad++; sfx.bad(); piece.classList.add('wrong'); api.later(next, 380); } }, limit);
         }
         api.on(document, 'keydown', e => { if (e.key === 'ArrowRight') ans('R'); if (e.key === 'ArrowLeft') ans('L'); });

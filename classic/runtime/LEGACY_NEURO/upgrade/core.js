@@ -63,7 +63,7 @@ DX.mountTask = (host, task, hooks, theme = 'night') => {
     loop(fn) { let id, last = performance.now(); const step = ts => { if (!api.alive()) return; const dt = Math.min(.05, (ts - last) / 1000); last = ts; fn(dt, ts); id = requestAnimationFrame(step); }; id = requestAnimationFrame(step); loops.push(() => cancelAnimationFrame(id)); },
     on(target, ev, fn, opt) { target.addEventListener(ev, fn, opt); offs.push(() => target.removeEventListener(ev, fn, opt)); },
     say, note: t => say(t, ''),
-    win(msg) { if (over) return; over = true; sfx.ok(2); say(msg || 'أحسنت! اكتملت المهمة.', 'good'); board.classList.add('done'); hooks.win && hooks.win(); },
+    win(msg) { if (over) return; over = true; sfx.ok(2); say(msg || 'أحسنت! اكتملت المهمة.', 'good'); board.classList.add('done');window.ClassicVictory?.flash(board); hooks.win && hooks.win(); },
     miss(msg) { if (over) return; sfx.bad(); say(msg || 'ليست هذه. جرّب مرة أخرى.', 'bad'); board.classList.remove('shake'); void board.offsetWidth; board.classList.add('shake'); hooks.miss && hooks.miss(); },
     fail(msg) { if (over) return; over = true; sfx.bad(); say(msg || 'لم تنجح هذه المرة.', 'bad'); board.classList.add('done'); hooks.fail && hooks.fail(); },
   };
@@ -102,7 +102,7 @@ DX.session = cfg => () => done => {
       E('button', { class: 'dx-btn', 'aria-label': 'استمع للتعليمات', text: '🔊', onclick: () => ('speechSynthesis' in window) ? DX.speak(text, true) : DX.toast('القراءة الصوتية غير متاحة في هذا المتصفح') }));
     host.append(E('section', { class: 'dx-game' + (kid ? ' kid' : '') }, bar, meta, inst, body, acts));
     t0 = performance.now();
-    const closeRound = ok => { secs += (performance.now() - t0) / 1000; if (ok && !dirty) first++; bar.firstChild.style.width = (round / N * 100) + '%'; nextB.hidden = false; nextB.focus({ preventScroll: true }); };
+    const closeRound = ok => { secs += (performance.now() - t0) / 1000; if (ok && !dirty) first++; bar.firstChild.style.width = (round / N * 100) + '%'; nextB.hidden = false; nextB.focus({ preventScroll: true }); if(ok&&window.ClassicVictory)window.ClassicVictory.queue(body,()=>{if(!closed&&nextB.isConnected)nextB.click();}); };
     cur = DX.mountTask(body, task, { win: () => closeRound(true), miss: () => { dirty = true; errors++; if (kid && age.i < 2) cur.hint(); }, fail: () => { dirty = true; errors++; closeRound(false); } }, kid ? 'kid' : 'night');
     if (kid && age.i < 2) DX.speak(text, age.i === 0); else DX.speak(text);
   }

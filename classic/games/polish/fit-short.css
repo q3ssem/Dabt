@@ -1,0 +1,27 @@
+/* R07 integration: keep play controls on screen on short phones (about 667px tall). Spacing only. */
+@media (max-height:720px){
+html[data-classic-identity]:is([data-classic-identity=racer],[data-classic-identity=pm],[data-classic-identity=series],[data-classic-identity=matrix],[data-classic-identity=dx_sort],[data-classic-identity=dx_signal],[data-classic-identity=dx_route]) #play #stage{row-gap:5px!important}
+html[data-classic-identity=racer] #play .signbar{padding:5px 10px!important}
+html[data-classic-identity=pm] #play .pmtop{padding:5px 12px!important}
+html[data-classic-identity=series] #play #qp{padding:12px 14px!important}
+html[data-classic-identity=series] #play .serrow{margin:6px 0!important;gap:5px!important}
+html[data-classic-identity=series] #play .abc{padding:6px 10px!important;line-height:1.6!important}
+html[data-classic-identity=matrix] #play .mx{padding:6px!important;gap:5px!important}
+html[data-classic-identity=matrix] #play .opt.svgopt{min-height:0!important}
+html[data-classic-identity=dx_sort] #play .dx-piece{min-height:0!important;margin:4px auto!important;width:min(30vw,96px)!important}
+html[data-classic-identity=dx_sort] #play .dx-piece>svg{width:84px!important;height:84px!important}
+html[data-classic-identity=dx_sort] #play .dx-cue{padding:8px!important;font-size:18px!important}
+html[data-classic-identity=dx_signal] #play .dx-board>svg{max-height:250px!important}
+html[data-classic-identity=dx_route] #play .dx-grid{padding:6px!important;width:min(100%,280px)!important;margin-inline:auto!important}
+html[data-classic-identity=matrix] #play .mx{width:min(100%,210px)!important}
+html[data-classic-identity=deduce] #play #qp{padding:12px 14px!important}
+html[data-classic-identity=deduce] #play .deduction-model{margin:6px 0!important}
+html[data-classic-identity=deduce] #play .deduction-node{padding:4px!important;gap:2px!important}
+html[data-classic-identity=deduce] #play .deduction-node>svg{height:32px!important;width:40px!important}
+html[data-classic-identity=deduce] #play .deduction-node>span{font-size:13px!important;line-height:1.35!important}
+html[data-classic-identity=deduce] #play .deduction-facts{margin:6px 0!important;gap:6px!important}
+html[data-classic-identity=deduce] #play .deduction-fact{padding:6px 10px!important}
+html[data-classic-identity=deduce] #play .deduction-fact p{font-size:15px!important;line-height:1.6!important}
+html[data-classic-identity=deduce] #play .deduction-question{min-height:44px!important;padding:6px!important}
+html[data-classic-identity=deduce] #play #qo .opt{padding:10px!important}
+}
