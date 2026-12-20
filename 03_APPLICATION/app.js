@@ -228,7 +228,14 @@ function go(page='home',id,snapshot=null,campaignFocus=null,resume=false){if(!ro
 function shellChrome(on){for(const n of document.querySelectorAll('body>a.preview-home,body>header.mast,body>nav')){n.inert=!on;if(on)n.removeAttribute('aria-hidden');else n.setAttribute('aria-hidden','true')}}
 // Remember the focused shell entry by route without persisting it in game saves.
 const atlasReviewId='pz_atlas';
-const atlasReviewURL=()=>new URLSearchParams(location.search).get('atlasReview')==='1'&&location.hash==='#puzzle/pz_atlas';
+const atlasReviewMode=()=>new URLSearchParams(location.search).get('atlasReview')==='1';
+const atlasReviewURL=()=>atlasReviewMode()&&location.hash==='#puzzle/pz_atlas';
+/* Review-only library card: shown only when the library itself is opened with ?atlasReview=1, placed after the five
+   stage games (ice, reef, safe route, coral, wind). Progress is read-only from the atlas save; the card opens the same
+   review route, so the ten stages restore from that save. The normal library never shows it. */
+const ATLAS_REVIEW_TITLE='أطلس الجزر المنسية',ATLAS_REVIEW_STAGES=10,ATLAS_REVIEW_NEIGHBOURS=['pz_ice','pz_xreef','pz_zroute','pz_zcur','pz_wind'];
+function atlasReviewProgress(){try{const raw=storage?.getItem('mindlab6:'+atlasReviewId);if(!raw)return null;const env=JSON.parse(raw);const st=env?.id===atlasReviewId?env.state:null;if(!st||!st.records||typeof st.records!=='object')return null;const done=Object.values(st.records).filter(r=>r&&r.dug!==null&&r.dug!==undefined).length;const n=Number(/(\d+)$/.exec(String(st.active))?.[1]);return {completed:Math.min(done,ATLAS_REVIEW_STAGES),index:Number.isInteger(n)&&n>=1&&n<=ATLAS_REVIEW_STAGES?n-1:-1}}catch{return null}}
+function openAtlasReview(){if(!atlasReviewMode()||titan.restoreLocked())return;if(location.hash!=='#puzzle/'+atlasReviewId){navIntent={back:false,snapshot:null,campaignFocus:null,resume:false};history.pushState({mlRouteIndex:routeIndex()+1,fromCampaign:false,fromLibrary:current==='library'},'','#puzzle/'+atlasReviewId)}showRoute()}
 let atlasHost=null;
 function closeAtlas(){atlasHost?.close();atlasHost=null}
 function renderAtlas(){
@@ -408,6 +415,7 @@ if(uxe)bindExperience(uxe,false);else experienceReady.then(service=>bindExperien
   const visible=routes.puzzles.filter(p=>p.visibility==='normal'&&registry.get(p.id));
   const groups=[['multi','ألغاز المراحل'],['single','ألغاز المرحلة الواحدة'],['brain','ألعاب العقل']];
   const puzzleGroups={multi:[],single:[]};for(const p of visible)puzzleGroups[STAGE_CONFIG[p.id]?'multi':'single'].push(p);
+  if(atlasReviewMode()){const m=puzzleGroups.multi;let at=-1;m.forEach((p,i)=>{if(ATLAS_REVIEW_NEIGHBOURS.includes(p.id))at=i});m.splice(at+1,0,{id:atlasReviewId,title:ATLAS_REVIEW_TITLE,atlasReview:true})}
   const inGroup=g=>puzzleGroups[g];
   const stageOf=id=>{try{const raw=storage?.getItem('mindlab6:'+id);if(!raw)return null;const env=JSON.parse(raw);if(env?.id!==id||env.state===undefined)return null;const c=STAGE_CONFIG[id],x=projectStage(id,env.state);return {active:x.active,index:c.order.indexOf(x.active),completed:x.completed.length,total:c.order.length}}catch{return null}};
   screen.append(head('المكتبة',''));
@@ -419,6 +427,9 @@ if(uxe)bindExperience(uxe,false);else experienceReady.then(service=>bindExperien
    if(multi){const x=stageOf(item.id),n=STAGE_CONFIG[item.id].order.length;face.setAttribute('aria-label',item.title+'، اختيار المرحلة');face.append(el('small','',x?'أتممت '+ar(x.completed)+' من '+ar(n):ar(n)+(n<11?' مراحل':' مرحلة')));const bar=document.createElement('progress');bar.max=n;bar.value=x?x.completed:0;bar.setAttribute('aria-label','التقدم');face.append(bar);
     const go_=button(x&&x.index>=0?'تابع · '+ar(x.index+1):'ابدأ','ml-lib-launch',event=>openCard(event,item.id,!!x&&x.index>=0));if(x&&x.index>=0)go_.dataset.continue=item.id;go_.setAttribute('aria-label',go_.textContent+' '+item.title);c.append(go_)}
    return c};
+  const atlasCard=()=>{const c=el('article','ml-lib-card');c.dataset.game=atlasReviewId;c.dataset.atlasReview='true';const face=button('','ml-lib-face',openAtlasReview);const i=document.createElement('img');i.className='cr-icon omega-game-icon';i.alt='';i.width=96;i.height=96;i.loading='lazy';i.decoding='async';i.draggable=false;i.src=new URL('../04_PUZZLES/dragonwar1/088/assets/shared/compass.webp',import.meta.url).href;face.append(i,el('h3','',ATLAS_REVIEW_TITLE));
+   const x=atlasReviewProgress(),n=ATLAS_REVIEW_STAGES;face.setAttribute('aria-label',ATLAS_REVIEW_TITLE+'، مراجعة خاصة');face.append(el('small','',x?'أتممت '+ar(x.completed)+' من '+ar(n):ar(n)+' مراحل'));const bar=document.createElement('progress');bar.max=n;bar.value=x?x.completed:0;bar.setAttribute('aria-label','التقدم');face.append(bar);
+   const go_=button(x&&x.index>=0?'تابع · '+ar(x.index+1):'ابدأ','ml-lib-launch',openAtlasReview);if(x&&x.index>=0)go_.dataset.continue=atlasReviewId;go_.setAttribute('aria-label',go_.textContent+' '+ATLAS_REVIEW_TITLE);c.append(face,go_);return c};
   // Search stays in its tab (no duplicated cards); when other sections also match, offer a link that opens that tab
   // with the same search text. Presentation only: no catalog, board, stage or save change.
   const matches=(item,q,lower,g)=>!q||item.title.includes(q)||(g==='brain'?item.id.toLowerCase().includes(lower):item.id.includes(q));
@@ -438,7 +449,7 @@ if(uxe)bindExperience(uxe,false);else experienceReady.then(service=>bindExperien
    for(const item of groupItems(g)){
     if(!matches(item,q,lower,g))continue;
     let node=cards.get(item.id);
-    if(!node){node=g==='brain'?brainCard(item):puzzleCard(item,g==='multi');if(g!=='multi')cards.set(item.id,node)}
+    if(!node){node=g==='brain'?brainCard(item):item.atlasReview?atlasCard():puzzleCard(item,g==='multi');if(g!=='multi')cards.set(item.id,node)}
     rows.push(node);
    }
    if(!rows.length)rows.push(el('p','muted','لا توجد نتائج في هذا القسم.'));
