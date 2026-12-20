@@ -1,0 +1,57 @@
+/* Game-specific palettes: surfaces change with the theme; authored stimulus colors are not filtered. */
+html{--game-accent-light:#365f50;--game-accent-dark:#bdd3aa;--reading-scale:1}
+html[data-text-size=large]{--reading-scale:1.12}html[data-text-size=xlarge]{--reading-scale:1.25}
+html[data-shell-theme=light]{color-scheme:light;--identity:color-mix(in srgb,var(--game-accent-light) 82%,#142926);--game-bg:color-mix(in srgb,var(--identity) 5%,#faf7ef);--game-panel:#fffdf7;--game-panel2:color-mix(in srgb,var(--identity) 9%,#fffdf7);--game-board:color-mix(in srgb,var(--identity) 5%,#f7f5ec);--game-ink:#253b35;--game-muted:#586b61;--game-line:color-mix(in srgb,var(--identity) 24%,#d9ddce);--game-shadow:#253a2910}
+html[data-shell-theme=dark]{color-scheme:dark;--identity:var(--game-accent-dark);--game-bg:color-mix(in srgb,var(--game-accent-light) 9%,#101f22);--game-panel:color-mix(in srgb,var(--game-accent-light) 12%,#172b2e);--game-panel2:color-mix(in srgb,var(--game-accent-light) 17%,#213638);--game-board:color-mix(in srgb,var(--game-accent-light) 7%,#14272e);--game-ink:#f0eddf;--game-muted:#b5c7be;--game-line:#455f59;--game-shadow:#0003}
+html[data-shell-theme],html[data-shell-theme] #play{--bg:var(--game-bg)!important;--bg2:var(--game-panel2)!important;--surface:var(--game-panel)!important;--surface2:var(--game-panel2)!important;--ink:var(--game-ink)!important;--muted:var(--game-muted)!important;--dim:var(--game-muted)!important;--line:var(--game-line)!important;--wc-paper:var(--game-panel)!important;--wc-ink:var(--game-ink)!important;--wc-night:var(--game-board)!important;--wc-night-line:var(--game-line)!important}
+html[data-shell-theme] body,html[data-shell-theme] #app,html[data-shell-theme] #play{background:var(--game-bg)!important;color:var(--game-ink)!important}
+html[data-shell-theme] #play .pin{background:radial-gradient(ellipse at 80% 0%,color-mix(in srgb,var(--identity) 10%,transparent),transparent 42%),var(--game-bg)!important;color:var(--game-ink)!important}
+html[data-shell-theme] #classic-loading,html[data-shell-theme] #play .pbar{background:var(--game-panel)!important;color:var(--game-ink)!important;border:1px solid var(--game-line)!important;border-radius:16px}
+html[data-shell-theme] #play .pbar :is(button,b,span){color:var(--game-ink)!important}
+html[data-shell-theme] #play .pbar #quit{display:none!important}
+html[data-shell-theme] #play .pbar .t b{display:none}
+html[data-shell-theme] #play .pbar .t span{font-size:calc(14px * var(--reading-scale));line-height:1.5}
+html[data-shell-theme] #stage>.intro,html[data-shell-theme] #stage>.res{color:var(--game-ink)!important}
+html[data-shell-theme] #stage>.intro h2{color:var(--game-ink)!important;font-size:calc(28px * var(--reading-scale));line-height:1.4}
+html[data-shell-theme] #stage>.intro :is(.why,.how li,.bestline,.skill),html[data-shell-theme] #stage>.res :is(.rline,.rank,.rdetail,.pl){color:var(--game-ink)!important;font-size:calc(15px * var(--reading-scale));line-height:1.8}
+html[data-shell-theme] #stage>.intro .skill{color:var(--identity)!important}
+html[data-shell-theme] #stage>.intro :is(.why,.how li),html[data-shell-theme] #stage>.res :is(.rline,.rdetail){background:var(--game-panel)!important;border-color:var(--game-line)!important;border-radius:14px!important;padding:10px 12px}
+html[data-shell-theme] #stage>.intro .bestline{color:var(--game-muted)!important}
+/* Existing illustrated board positions and all task geometry remain intact. */
+html[data-shell-theme] #play.wc-play :is(.field,.crf,.ddf,.jgf,.radarf,.navf,.rdf,.loci,.road:not(.prio),.qp,.fcard){background:var(--game-board)!important;border-color:var(--game-line)!important}
+html[data-shell-theme] #play.wc-play :is(.msg,.strule){background:var(--game-panel)!important;color:var(--game-ink)!important;border-color:var(--game-line)!important}
+html[data-shell-theme] #play.wc-play :is(.msg b,.strule b){color:var(--identity)!important}
+html[data-shell-theme] #play.wc-play #stage .xsheet:not(.pzbody .xsheet){background:var(--game-panel)!important;border-color:var(--game-line)!important}
+html[data-shell-theme] #play.wc-play #stage .xsheet:not(.pzbody .xsheet)>.xpin,html[data-shell-theme] #play.wc-play #stage .xsheet:not(.pzbody .xsheet) :is(h3,.tolgoal,.xnote,.eyebrow){color:var(--game-ink)!important}
+html[data-shell-theme] #play .dx-pause-card{background:var(--game-panel)!important;color:var(--game-ink)!important;border:1px solid var(--game-line)!important;border-radius:22px}
+html[data-shell-theme] #play .dx-pause-card :is(h2,p,li){color:var(--game-ink)!important;line-height:1.8}
+html[data-shell-theme=light] #play .loc:not(.on){background:var(--game-panel2)!important}
+html[data-shell-theme] #play :is(input,textarea,select){background:var(--game-panel)!important;color:var(--game-ink)!important;border-color:var(--game-line)!important}
+html[data-shell-theme] #play.dx-idle #stage>#go,html[data-shell-theme] #stage>.intro #go,html[data-shell-theme] #stage>.res #ag{background:color-mix(in srgb,var(--identity) 80%,#142926)!important;color:var(--game-bg)!important;border:1px solid var(--game-line)!important;border-radius:14px!important;min-height:52px;font-size:calc(16px * var(--reading-scale))}
+html[data-motion=reduce] :is(#stage>.intro,#stage>.intro *,#stage>.res,#stage>.res *,#play>.pbar,.dx-pause-card){animation:none!important;transition:none!important}
+html[data-shell-theme] #play.dx-idle .pin::before{content:'';position:absolute;top:64px;left:0;width:190px;height:190px;background:var(--identity-art) center/contain no-repeat;opacity:.045;pointer-events:none}
+html[data-shell-theme] #play .pin>#stage{position:relative}
+html[data-motion=reduce] #cf{display:none!important}
+/* R04: pre-game instructions are text lines, with no illustration panels or filled cards. */
+html[data-shell-theme] #play #stage>.intro{background:transparent!important;background-image:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:8px 0 0!important;gap:12px!important;min-height:0!important;height:auto!important;overflow:visible!important;text-align:start!important;align-items:stretch!important}
+html[data-shell-theme] #play #stage>.intro :is(.hero,.arthero,.la-intro-art,img,svg,canvas){display:none!important}
+html[data-shell-theme] #play #stage>.intro::before,html[data-shell-theme] #play #stage>.intro::after,html[data-shell-theme] #play.dx-idle .pin::before{display:none!important;content:none!important}
+html[data-shell-theme] #play #stage>.intro :is(.why,.how li,.bestline,.dx-introtip){background:transparent!important;background-image:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:9px 0!important;margin:0!important;color:var(--game-ink)!important;border-bottom:1px solid var(--game-line)!important;text-align:start!important}
+html[data-shell-theme] #play #stage>.intro .how{display:grid;gap:0;margin:0!important;padding:0!important;list-style:none!important}
+html[data-shell-theme] #play #stage>.intro .how li{display:flex;gap:10px;align-items:baseline;line-height:1.9!important}
+html[data-shell-theme] #play #stage>.intro .how li>b{display:inline!important;min-width:18px!important;height:auto!important;border:0!important;background:transparent!important;border-radius:0!important;color:var(--identity)!important;padding:0!important}
+html[data-shell-theme] #play #stage>.intro .la-original{position:static!important;width:auto!important;height:auto!important;margin:0!important;clip:auto!important;white-space:normal!important}
+html[data-shell-theme] #play #stage>.intro h2{margin:0 0 6px;font-size:calc(25px * var(--reading-scale))!important}
+html[data-shell-theme] #play #stage>.intro .dx-introtip{color:var(--game-muted)!important;font-size:calc(14px * var(--reading-scale))!important}
+/* Remove legacy fixed dark surfaces from gameplay chrome as well as the intro. */
+html[data-shell-theme] #play :is(.hud,.dx-board,.dx-panel,.dx-pause-card){background:var(--game-panel)!important;color:var(--game-ink)!important;border-color:var(--game-line)!important}
+html[data-shell-theme] #play :is(.dx-inst,.hud small,.hud b,#tl){color:var(--game-ink)!important}
+html[data-shell-theme] #play #stage>.res{background:var(--game-panel)!important;color:var(--game-ink)!important;border-color:var(--game-line)!important;box-shadow:none!important}
+html[data-shell-theme] #play #stage>.res :is(h2,.rline,.rdetail,.rank,.pl){color:var(--game-ink)!important}
+html[data-shell-theme] #play #stage>.res .cta.ghost,html[data-shell-theme] #play .dx-pause-card .dx-btn:not(.primary){background:var(--game-panel2)!important;color:var(--game-ink)!important;border-color:var(--game-line)!important}
+html[data-shell-theme] #play #stage{scrollbar-width:thin;scrollbar-color:var(--game-line) transparent}
+html[data-shell-theme] #play #stage>.board{background:var(--game-board)!important;background-image:none!important;border-color:var(--game-line)!important}
+html[data-shell-theme] #play.dx-idle .pbar{background:transparent!important;border:0!important;border-bottom:1px solid var(--game-line)!important;border-radius:0!important;padding:7px 0!important;margin-bottom:10px!important;box-shadow:none!important}
+html[data-shell-theme] #play #stage>.xgrid{background:var(--game-board)!important;background-image:none!important;border-color:var(--game-line)!important}
+html[data-shell-theme] #play #stage>.scst{background:color-mix(in srgb,var(--bg) 12%,var(--game-board))!important;background-image:none!important;border-color:var(--game-line)!important}
+html[data-shell-theme] #play #stage>.cta.ghost{background:var(--game-panel2)!important;color:var(--game-ink)!important;border-color:var(--game-line)!important}

@@ -1,0 +1,244 @@
+{
+ "label": "baseline-R04",
+ "date": "2026-12-20T17:33:00.921Z",
+ "cpuThrottle": 4,
+ "runs": 5,
+ "library": {
+  "none": {
+   "coldMs": 973.1999999999825,
+   "warmMs": 823.7000000000116,
+   "coldRequests": 39,
+   "coldBytes": 2477640,
+   "warmRequests": 52,
+   "coldAll": [
+    949,
+    977,
+    973,
+    936,
+    1264
+   ],
+   "warmAll": [
+    1295,
+    771,
+    677,
+    831,
+    824
+   ]
+  },
+  "4g": {
+   "coldMs": 1643,
+   "warmMs": 3323.2000000000116,
+   "coldRequests": 22,
+   "coldBytes": 790764,
+   "warmRequests": 52,
+   "coldAll": [
+    1643,
+    1762,
+    1750,
+    1542,
+    1569
+   ],
+   "warmAll": [
+    3312,
+    3312,
+    3341,
+    3323,
+    3373
+   ]
+  }
+ },
+ "game": {
+  "none:racer": {
+   "coldMs": 1166,
+   "warmMs": 954,
+   "requests": 34,
+   "bytes": 2681350
+  },
+  "none:mot": {
+   "coldMs": 1133,
+   "warmMs": 858,
+   "requests": 34,
+   "bytes": 2681350
+  },
+  "none:dual": {
+   "coldMs": 1042,
+   "warmMs": 803,
+   "requests": 33,
+   "bytes": 2503690
+  },
+  "none:matrix": {
+   "coldMs": 1172,
+   "warmMs": 955,
+   "requests": 32,
+   "bytes": 2493106
+  },
+  "none:dx_cargo": {
+   "coldMs": 1103,
+   "warmMs": 869,
+   "requests": 33,
+   "bytes": 2503690
+  },
+  "4g:racer": {
+   "coldMs": 2895,
+   "warmMs": 1255,
+   "requests": 36,
+   "bytes": 2638826
+  },
+  "4g:mot": {
+   "coldMs": 2860,
+   "warmMs": 1227,
+   "requests": 36,
+   "bytes": 2638826
+  },
+  "4g:dual": {
+   "coldMs": 3009,
+   "warmMs": 1284,
+   "requests": 36,
+   "bytes": 2638826
+  },
+  "4g:matrix": {
+   "coldMs": 2855,
+   "warmMs": 1301,
+   "requests": 36,
+   "bytes": 2638826
+  },
+  "4g:dx_cargo": {
+   "coldMs": 3119,
+   "warmMs": 1212,
+   "requests": 36,
+   "bytes": 2638826
+  }
+ },
+ "touch": {
+  "filterChipMs": 86,
+  "settingsOpenMs": 67,
+  "libraryEventTiming": [
+   {
+    "n": "pointerup",
+    "d": 16,
+    "p": 0.09999999997671694
+   },
+   {
+    "n": "click",
+    "d": 88,
+    "p": 17.5
+   },
+   {
+    "n": "pointerdown",
+    "d": 16,
+    "p": 0
+   },
+   {
+    "n": "click",
+    "d": 64,
+    "p": 10
+   },
+   {
+    "n": "pointerdown",
+    "d": 256,
+    "p": 0.1000000000349246
+   },
+   {
+    "n": "click",
+    "d": 136,
+    "p": 10.899999999965075
+   },
+   {
+    "n": "click",
+    "d": 48,
+    "p": 8.600000000034925
+   },
+   {
+    "n": "pointerdown",
+    "d": 16,
+    "p": 0
+   },
+   {
+    "n": "pointerup",
+    "d": 16,
+    "p": 0
+   },
+   {
+    "n": "click",
+    "d": 56,
+    "p": 4.7000000000116415
+   },
+   {
+    "n": "pointerup",
+    "d": 112,
+    "p": 0
+   },
+   {
+    "n": "click",
+    "d": 112,
+    "p": 30.20000000001164
+   },
+   {
+    "n": "click",
+    "d": 48,
+    "p": 15.899999999965075
+   },
+   {
+    "n": "pointerdown",
+    "d": 16,
+    "p": 0
+   },
+   {
+    "n": "pointerup",
+    "d": 16,
+    "p": 0.5999999999767169
+   },
+   {
+    "n": "click",
+    "d": 48,
+    "p": 12.400000000023283
+   },
+   {
+    "n": "pointerdown",
+    "d": 16,
+    "p": 0
+   },
+   {
+    "n": "click",
+    "d": 72,
+    "p": 25.5
+   },
+   {
+    "n": "click",
+    "d": 48,
+    "p": 19.70000000001164
+   }
+  ],
+  "racer:startTapMs": 341,
+  "racer:eventTiming": [
+   {
+    "n": "pointerdown",
+    "d": 168,
+    "p": 155.70000000001164
+   },
+   {
+    "n": "pointerup",
+    "d": 16,
+    "p": 2.099999999976717
+   },
+   {
+    "n": "click",
+    "d": 136,
+    "p": 49.70000000001164
+   }
+  ],
+  "mot:startTapMs": 193,
+  "mot:eventTiming": [
+   {
+    "n": "pointerdown",
+    "d": 88,
+    "p": 83.40000000002328
+   },
+   {
+    "n": "click",
+    "d": 64,
+    "p": 31.20000000001164
+   }
+  ]
+ }
+}

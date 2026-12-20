@@ -1,0 +1,105 @@
+@import url(pirate-painted.css);
+
+/* Corrected Gemini art. Keep movement,
+labels { --work-scene:url(../ui/designs_art/work_review/pz_tpath/environment--light.webp) }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#play:is([data-la-game="pz_tpath"],[data-la-game="pz_tdig"],[data-la-game="pz_zroute"],[data-la-game="pz_plock"],[data-la-game="pz_pqueen"],[data-la-game="pz_pmaze"],[data-la-game="pz_xcave"],[data-la-game="pz_ytide"],[data-la-game="pz_zharp"],[data-la-game="pz_zshadow"]) .xsheet:has(> .xpin) > .xpin{
+  background-image:var(--work-scene,none);background-size:cover;background-position:center;border-radius:14px
+}
+#play:is([data-la-game="pz_tpath"],[data-la-game="pz_tdig"],[data-la-game="pz_zroute"],[data-la-game="pz_plock"],[data-la-game="pz_pqueen"],[data-la-game="pz_pmaze"],[data-la-game="pz_xcave"],[data-la-game="pz_ytide"],[data-la-game="pz_zharp"],[data-la-game="pz_zshadow"]) .xsheet .xpin > h3{
+  color:var(--ink);text-shadow:0 1px 2px var(--surface);background:var(--surface);border-radius:9px;padding:3px 7px
+}
+#play:is([data-la-game="pz_tpath"],[data-la-game="pz_tdig"]) #xb .xsprs{z-index:1;pointer-events:none}
+#play:is([data-la-game="pz_tpath"],[data-la-game="pz_tdig"]) #xb .xfx{z-index:2}
+#play[data-la-game="pz_tpath"] #xb .xc[data-i]:not(.xo){background:url(../ui/designs_art/work_review/pz_tpath/map-cell--normal.png) center/100% 100% no-repeat}
+#play[data-la-game="pz_tpath"] #xb .xc[data-i]:not(.xo){background-blend-mode:multiply}
+
+
+
+#play[data-la-game="pz_tdig"] #xb .xc[data-i]:not(.dnum):not(.found){background-image:url(../ui/designs_art/work_review/pz_tdig/sand-tile--normal.png);background-size:96% 96%;background-position:center;background-repeat:no-repeat}
+
+
+
+#play[data-la-game="pz_zroute"] #zrw .xrs:not(.xcur):not(.xgoal){background:url(../ui/designs_art/work_review/pz_zroute/reef-rock--normal.png) center/85% 85% no-repeat}
+#play[data-la-game="pz_zroute"] #zrw .xrs:not(.xcur):not(.xgoal) svg{visibility:hidden}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#play[data-la-game="pz_ytide"] #ytw .ytr:not(.up) > i{background:url(../ui/designs_art/work_review/pz_ytide/rock--blocked.png) center/84% 84% no-repeat}
+
+
+
+
+
+
+#play[data-la-game="pz_zshadow"] #zsw > i:not(.t):not(.s){background-image:url(../ui/designs_art/work_review/pz_zshadow/trench-tile--normal.png);background-size:100% 100%}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+@keyframes work-boat-sink{to{transform:translateY(22%);opacity:.2}}
+@media(prefers-reduced-motion:reduce){
+  #play[data-la-game="pz_ytide"] #ytp.sink{animation:none;opacity:.25}
+
+}
+
+/* Pirate round boards retain their original hit targets and coordinates. */
+#play[data-la-game="pz_tpath"] #pzb #xb .xc[data-i]:not(.xo) {
+  background-size: 100% 100%;
+  box-shadow: inset 0 0 0 1px #68431e62;
+}
+
+
+
+
+
+#play[data-la-game="pz_xreef"] :is(.xrock,.xgoal,.xbrot):has(> .pirate-reef-art) > svg {
+  display: none;
+}
+#play[data-la-game="pz_xreef"] :is(.xrock,.xgoal,.xboat2 .xbrot):has(> .pirate-reef-art) {
+  background-image: none;
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  #play[data-la-game="pz_xreef"] :is(.xboat2,.xbrot) { transition-duration: 0ms !important; }
+}

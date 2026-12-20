@@ -1,0 +1,817 @@
+/* MindLab expedition art. The engine owns movement, text, and solution geometry. */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#play:is([data-la-game="pz_aarch"],
+  [data-la-game="pz_abridge"],
+  [data-la-game="pz_acity"],
+  [data-la-game="pz_acur"],
+  [data-la-game="pz_aecho"],
+  [data-la-game="pz_aflow"],
+  [data-la-game="pz_agiant"],
+  [data-la-game="pz_aheart"],
+  [data-la-game="pz_aherd"],
+  [data-la-game="pz_alayer"],
+  [data-la-game="pz_alight"],
+  [data-la-game="pz_aport"],
+  [data-la-game="pz_arelic"],
+  [data-la-game="pz_aring"],
+  [data-la-game="pz_aroot"],
+  [data-la-game="pz_ashade"],
+  [data-la-game="pz_ashell"],
+  [data-la-game="pz_asilent"],
+  [data-la-game="pz_asong"],
+  [data-la-game="pz_aswarm"],
+  [data-la-game="pz_avsong"],
+  [data-la-game="pz_parm"],
+  [data-la-game="pz_pboss1"],
+  [data-la-game="pz_pclock"],
+  [data-la-game="pz_pcrypt"],
+  [data-la-game="pz_pdragon"],
+  [data-la-game="pz_peng"],
+  [data-la-game="pz_pgarden"],
+  [data-la-game="pz_phall"],
+  [data-la-game="pz_pheart"],
+  [data-la-game="pz_pjail"],
+  [data-la-game="pz_plast"],
+  [data-la-game="pz_plib"],
+  [data-la-game="pz_pmirror"],
+  [data-la-game="pz_pobs"],
+  [data-la-game="pz_pvalve"],
+  [data-la-game="pz_tmap"],
+  [data-la-game="pz_xbridge"],
+  [data-la-game="pz_xlock"],
+  [data-la-game="pz_xloot"],
+  [data-la-game="pz_xreef"],
+  [data-la-game="pz_ydoor"],
+  [data-la-game="pz_yhold"],
+  [data-la-game="pz_zcode"],
+  [data-la-game="pz_zcomp"],
+  [data-la-game="pz_zcur"],
+  [data-la-game="pz_znim"],
+  [data-la-game="pz_zthrone"]) #pzb { background-image:linear-gradient(var(--exp-paper,transparent),var(--exp-paper,transparent)),var(--exp-scene,none);background-position:center;background-size:cover }
+#play:is([data-la-game="pz_aarch"],
+  [data-la-game="pz_abridge"],
+  [data-la-game="pz_acity"],
+  [data-la-game="pz_acur"],
+  [data-la-game="pz_aecho"],
+  [data-la-game="pz_aflow"],
+  [data-la-game="pz_agiant"],
+  [data-la-game="pz_aheart"],
+  [data-la-game="pz_aherd"],
+  [data-la-game="pz_alayer"],
+  [data-la-game="pz_alight"],
+  [data-la-game="pz_aport"],
+  [data-la-game="pz_arelic"],
+  [data-la-game="pz_aring"],
+  [data-la-game="pz_aroot"],
+  [data-la-game="pz_ashade"],
+  [data-la-game="pz_ashell"],
+  [data-la-game="pz_asilent"],
+  [data-la-game="pz_asong"],
+  [data-la-game="pz_aswarm"],
+  [data-la-game="pz_avsong"],
+  [data-la-game="pz_parm"],
+  [data-la-game="pz_pboss1"],
+  [data-la-game="pz_pclock"],
+  [data-la-game="pz_pcrypt"],
+  [data-la-game="pz_pdragon"],
+  [data-la-game="pz_peng"],
+  [data-la-game="pz_pgarden"],
+  [data-la-game="pz_phall"],
+  [data-la-game="pz_pheart"],
+  [data-la-game="pz_pjail"],
+  [data-la-game="pz_plast"],
+  [data-la-game="pz_plib"],
+  [data-la-game="pz_plock"],
+  [data-la-game="pz_pmaze"],
+  [data-la-game="pz_pmirror"],
+  [data-la-game="pz_pqueen"],
+  [data-la-game="pz_pvalve"],
+  [data-la-game="pz_tdig"],
+  [data-la-game="pz_tmap"],
+  [data-la-game="pz_tpath"],
+  [data-la-game="pz_xbridge"],
+  [data-la-game="pz_xcave"],
+  [data-la-game="pz_xlock"],
+  [data-la-game="pz_xloot"],
+  [data-la-game="pz_xreef"],
+  [data-la-game="pz_ydoor"],
+  [data-la-game="pz_yhold"],
+  [data-la-game="pz_ytide"],
+  [data-la-game="pz_zcode"],
+  [data-la-game="pz_zcomp"],
+  [data-la-game="pz_zcur"],
+  [data-la-game="pz_zharp"],
+  [data-la-game="pz_znim"],
+  [data-la-game="pz_zroute"],
+  [data-la-game="pz_zshadow"],
+  [data-la-game="pz_zthrone"]) #stage:is([data-exp-state="selected"],[data-exp-state="wrong"],[data-exp-state="solved"]) #m:not(:empty)::before { content:"";display:inline-block;vertical-align:middle;margin-inline-end:.42em;width:16px;height:16px;background:var(--exp-cue) center/contain no-repeat }
+#play #stage[data-exp-state="selected"] { --exp-cue:var(--exp-selection,none) }
+#play #stage[data-exp-state="wrong"] { --exp-cue:var(--exp-error,none) }
+#play #stage[data-exp-state="solved"] { --exp-cue:var(--exp-success,none) }
+
+#play[data-la-game="pz_aarch"] .mk-ship:is(.sel,.on,.lit,[aria-pressed="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_aarch/archive-crate--active.png) }
+#play[data-la-game="pz_aarch"] .mk-ship:is(.blocked,.no,[disabled],[aria-disabled="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_aarch/archive-crate--blocked.png) }
+
+
+#play[data-la-game="pz_aarch"] .aar .aars:is(.sel,.on,.lit,[aria-pressed="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_aarch/archive-crate--active.png) }
+#play[data-la-game="pz_aarch"] .aar .aars:is(.blocked,.no,[disabled],[aria-disabled="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_aarch/archive-crate--blocked.png) }
+
+
+#play[data-la-game="pz_abridge"] .abrside:is(.sel,.on,.lit,[aria-pressed="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_abridge/rope-segment--active.png) }
+#play[data-la-game="pz_abridge"] .abrside:is(.blocked,.no,[disabled],[aria-disabled="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_abridge/rope-segment--blocked.png) }
+
+
+#play[data-la-game="pz_abridge"] .abrtop:is(.sel,.on,.lit,[aria-pressed="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_abridge/fog-overlay--active.png) }
+#play[data-la-game="pz_abridge"] .abrtop:is(.blocked,.no,[disabled],[aria-disabled="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_abridge/fog-overlay--blocked.png) }
+
+
+#play[data-la-game="pz_acity"] .ac-web:is(.sel,.on,.lit,[aria-pressed="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_acity/building--active.png) }
+#play[data-la-game="pz_acity"] .ac-web:is(.blocked,.no,[disabled],[aria-disabled="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_acity/building--blocked.png) }
+
+
+#play[data-la-game="pz_acity"] .actg:is(.sel,.on,.lit,[aria-pressed="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_acity/building--active.png) }
+#play[data-la-game="pz_acity"] .actg:is(.blocked,.no,[disabled],[aria-disabled="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_acity/building--blocked.png) }
+
+
+.on,.lit,[aria-pressed="true"]){ --exp-piece:url(../ui/designs_art/work_review/pz_acity/light-window--active.png) }
+.no,[disabled],[aria-disabled="true"]){ --exp-piece:url(../ui/designs_art/work_review/pz_abridge/fog-overlay--blocked.png) }
+
+
+#play[data-la-game="pz_acur"] .acug:is(.sel,.on,.lit,[aria-pressed="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_acur/drift-token--active.png) }
+#play[data-la-game="pz_acur"] .acug:is(.blocked,.no,[disabled],[aria-disabled="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_acur/drift-token--blocked.png) }
+
+
+#play[data-la-game="pz_acur"] .acul:is(.sel,.on,.lit,[aria-pressed="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_acur/current-marker--active.png) }
+#play[data-la-game="pz_acur"] .acul:is(.blocked,.no,[disabled],[aria-disabled="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_acur/current-marker--blocked.png) }
+
+
+#play[data-la-game="pz_aecho"] .aecg button.sel:is(.sel,.on,.lit,[aria-pressed="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_acur/current-marker--active.png) }
+#play[data-la-game="pz_aecho"] .aecg button.sel:is(.blocked,.no,[disabled],[aria-disabled="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_acur/current-marker--blocked.png) }
+
+
+#play[data-la-game="pz_aecho"] .aecg button.watching:is(.sel,.on,.lit,[aria-pressed="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_acur/drift-token--active.png) }
+#play[data-la-game="pz_aecho"] .aecg button.watching:is(.blocked,.no,[disabled],[aria-disabled="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_acur/drift-token--blocked.png) }
+
+
+#play[data-la-game="pz_aflow"] .aflb button.sel:is(.sel,.on,.lit,[aria-pressed="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_aflow/flow-node--active.png) }
+#play[data-la-game="pz_aflow"] .aflb button.sel:is(.blocked,.no,[disabled],[aria-disabled="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_aflow/flow-node--blocked.png) }
+
+
+#play[data-la-game="pz_aflow"] .aflw:is(.sel,.on,.lit,[aria-pressed="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_abridge/rope-segment--active.png) }
+#play[data-la-game="pz_aflow"] .aflw:is(.blocked,.no,[disabled],[aria-disabled="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_abridge/rope-segment--blocked.png) }
+
+
+#play[data-la-game="pz_agiant"] .agig button.sel:is(.sel,.on,.lit,[aria-pressed="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_acur/drift-token--active.png) }
+#play[data-la-game="pz_agiant"] .agig button.sel:is(.blocked,.no,[disabled],[aria-disabled="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_acur/drift-token--blocked.png) }
+
+
+#play[data-la-game="pz_agiant"] #agihyp:is(.sel,.on,.lit,[aria-pressed="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_acity/building--active.png) }
+#play[data-la-game="pz_agiant"] #agihyp:is(.blocked,.no,[disabled],[aria-disabled="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_acity/building--blocked.png) }
+
+
+#play[data-la-game="pz_aheart"] .ahtm:is(.sel,.on,.lit,[aria-pressed="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_aheart/map-tile--active.png) }
+#play[data-la-game="pz_aheart"] .ahtm:is(.blocked,.no,[disabled],[aria-disabled="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_aheart/map-tile--blocked.png) }
+
+
+#play[data-la-game="pz_aheart"] .ahtnow:is(.sel,.on,.lit,[aria-pressed="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_aheart/goal-beacon--active.png) }
+#play[data-la-game="pz_aheart"] .ahtnow:is(.blocked,.no,[disabled],[aria-disabled="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_aheart/goal-beacon--blocked.png) }
+
+
+#play[data-la-game="pz_aherd"] .ahew:is(.sel,.on,.lit,[aria-pressed="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_acity/building--active.png) }
+#play[data-la-game="pz_aherd"] .ahew:is(.blocked,.no,[disabled],[aria-disabled="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_acity/building--blocked.png) }
+
+
+#play[data-la-game="pz_aherd"] .ahef:is(.sel,.on,.lit,[aria-pressed="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_aheart/map-tile--active.png) }
+#play[data-la-game="pz_aherd"] .ahef:is(.blocked,.no,[disabled],[aria-disabled="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_aheart/map-tile--blocked.png) }
+
+
+#play[data-la-game="pz_alayer"] .alybench:is(.sel,.on,.lit,[aria-pressed="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_alayer/stratumsample--active.png) }
+#play[data-la-game="pz_alayer"] .alybench:is(.blocked,.no,[disabled],[aria-disabled="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_alayer/stratumsample--blocked.png) }
+
+
+#play[data-la-game="pz_alayer"] .aly-top:is(.sel,.on,.lit,[aria-pressed="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_alayer/stratumsample--active.png) }
+#play[data-la-game="pz_alayer"] .aly-top:is(.blocked,.no,[disabled],[aria-disabled="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_alayer/stratumsample--blocked.png) }
+
+
+#play[data-la-game="pz_alayer"] .mk-time:is(.sel,.on,.lit,[aria-pressed="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_aheart/map-tile--active.png) }
+#play[data-la-game="pz_alayer"] .mk-time:is(.blocked,.no,[disabled],[aria-disabled="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_aheart/map-tile--blocked.png) }
+
+
+#play[data-la-game="pz_alight"] .altw:is(.sel,.on,.lit,[aria-pressed="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_acity/light-window--active.png) }
+#play[data-la-game="pz_alight"] .altw:is(.blocked,.no,[disabled],[aria-disabled="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_abridge/fog-overlay--blocked.png) }
+
+
+#play[data-la-game="pz_alight"] #altp:is(.sel,.on,.lit,[aria-pressed="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_acity/light-window--active.png) }
+#play[data-la-game="pz_alight"] #altp:is(.blocked,.no,[disabled],[aria-disabled="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_abridge/fog-overlay--blocked.png) }
+
+
+#play[data-la-game="pz_aport"] #aptgo:is(.sel,.on,.lit,[aria-pressed="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_aport/ship--active.png) }
+#play[data-la-game="pz_aport"] #aptgo:is(.blocked,.no,[disabled],[aria-disabled="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_aport/ship--blocked.png) }
+
+
+#play[data-la-game="pz_aport"] .aptr span:is(.sel,.on,.lit,[aria-pressed="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_acity/building--active.png) }
+#play[data-la-game="pz_aport"] .aptr span:is(.blocked,.no,[disabled],[aria-disabled="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_acity/building--blocked.png) }
+
+
+#play[data-la-game="pz_aport"] #aptf:is(.sel,.on,.lit,[aria-pressed="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_acur/drift-token--active.png) }
+#play[data-la-game="pz_aport"] #aptf:is(.blocked,.no,[disabled],[aria-disabled="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_acur/drift-token--blocked.png) }
+
+
+#play[data-la-game="pz_arelic"] .arl-pic:is(.sel,.on,.lit,[aria-pressed="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_arelic/relic--active.png) }
+#play[data-la-game="pz_arelic"] .arl-pic:is(.blocked,.no,[disabled],[aria-disabled="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_arelic/relic--blocked.png) }
+
+
+#play[data-la-game="pz_arelic"] .arlu:is(.sel,.on,.lit,[aria-pressed="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_arelic/relic--active.png) }
+#play[data-la-game="pz_arelic"] .arlu:is(.blocked,.no,[disabled],[aria-disabled="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_arelic/relic--blocked.png) }
+
+
+#play[data-la-game="pz_arelic"] .arl-top:is(.sel,.on,.lit,[aria-pressed="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_acity/building--active.png) }
+#play[data-la-game="pz_arelic"] .arl-top:is(.blocked,.no,[disabled],[aria-disabled="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_acity/building--blocked.png) }
+
+
+#play[data-la-game="pz_arelic"] .arl-tline:is(.sel,.on,.lit,[aria-pressed="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_acity/building--active.png) }
+#play[data-la-game="pz_arelic"] .arl-tline:is(.blocked,.no,[disabled],[aria-disabled="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_acity/building--blocked.png) }
+
+
+#play[data-la-game="pz_aring"] .argm:is(.sel,.on,.lit,[aria-pressed="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_aflow/flow-node--active.png) }
+#play[data-la-game="pz_aring"] .argm:is(.blocked,.no,[disabled],[aria-disabled="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_aflow/flow-node--blocked.png) }
+
+
+#play[data-la-game="pz_aring"] .argproof:is(.sel,.on,.lit,[aria-pressed="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_aheart/map-tile--active.png) }
+#play[data-la-game="pz_aring"] .argproof:is(.blocked,.no,[disabled],[aria-disabled="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_aheart/map-tile--blocked.png) }
+
+
+#play[data-la-game="pz_aroot"] .artw:is(.sel,.on,.lit,[aria-pressed="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_acur/current-marker--active.png) }
+#play[data-la-game="pz_aroot"] .artw:is(.blocked,.no,[disabled],[aria-disabled="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_acur/current-marker--blocked.png) }
+
+
+#play[data-la-game="pz_aroot"] .xmv:is(.sel,.on,.lit,[aria-pressed="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_acity/building--active.png) }
+#play[data-la-game="pz_aroot"] .xmv:is(.blocked,.no,[disabled],[aria-disabled="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_acity/building--blocked.png) }
+
+
+#play[data-la-game="pz_ashade"] .asdg:is(.sel,.on,.lit,[aria-pressed="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_ashade/dial--active.png) }
+#play[data-la-game="pz_ashade"] .asdg:is(.blocked,.no,[disabled],[aria-disabled="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_ashade/dial--blocked.png) }
+
+
+#play[data-la-game="pz_ashade"] .asdh:is(.sel,.on,.lit,[aria-pressed="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_acity/light-window--active.png) }
+#play[data-la-game="pz_ashade"] .asdh:is(.blocked,.no,[disabled],[aria-disabled="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_abridge/fog-overlay--blocked.png) }
+
+
+#play[data-la-game="pz_ashade"] .zwhy:is(.sel,.on,.lit,[aria-pressed="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_ashade/pointer--active.png) }
+#play[data-la-game="pz_ashade"] .zwhy:is(.blocked,.no,[disabled],[aria-disabled="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_ashade/pointer--blocked.png) }
+
+
+#play[data-la-game="pz_ashell"] .ashsl:is(.sel,.on,.lit,[aria-pressed="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_aflow/flow-node--active.png) }
+#play[data-la-game="pz_ashell"] .ashsl:is(.blocked,.no,[disabled],[aria-disabled="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_aflow/flow-node--blocked.png) }
+
+
+#play[data-la-game="pz_ashell"] .ashn:is(.sel,.on,.lit,[aria-pressed="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_acity/light-window--active.png) }
+#play[data-la-game="pz_ashell"] .ashn:is(.blocked,.no,[disabled],[aria-disabled="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_abridge/fog-overlay--blocked.png) }
+
+
+#play[data-la-game="pz_asilent"] #asis:is(.sel,.on,.lit,[aria-pressed="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_asilent/event-prop--active.png) }
+#play[data-la-game="pz_asilent"] #asis:is(.blocked,.no,[disabled],[aria-disabled="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_asilent/event-prop--blocked.png) }
+
+
+#play[data-la-game="pz_asilent"] [data-asi-step]:is(.sel,.on,.lit,[aria-pressed="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_asilent/observation-marker--active.png) }
+#play[data-la-game="pz_asilent"] [data-asi-step]:is(.blocked,.no,[disabled],[aria-disabled="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_asilent/observation-marker--blocked.png) }
+
+
+#play[data-la-game="pz_asong"] .asol:is(.sel,.on,.lit,[aria-pressed="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_acur/drift-token--active.png) }
+#play[data-la-game="pz_asong"] .asol:is(.blocked,.no,[disabled],[aria-disabled="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_acur/drift-token--blocked.png) }
+
+
+#play[data-la-game="pz_asong"] .asor:is(.sel,.on,.lit,[aria-pressed="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_acity/light-window--active.png) }
+#play[data-la-game="pz_asong"] .asor:is(.blocked,.no,[disabled],[aria-disabled="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_abridge/fog-overlay--blocked.png) }
+
+
+#play[data-la-game="pz_aswarm"] .aswg:is(.sel,.on,.lit,[aria-pressed="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_acur/current-marker--active.png) }
+#play[data-la-game="pz_aswarm"] .aswg:is(.blocked,.no,[disabled],[aria-disabled="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_acur/current-marker--blocked.png) }
+
+
+#play[data-la-game="pz_aswarm"] .aswh:is(.sel,.on,.lit,[aria-pressed="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_acity/building--active.png) }
+#play[data-la-game="pz_aswarm"] .aswh:is(.blocked,.no,[disabled],[aria-disabled="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_acity/building--blocked.png) }
+
+
+#play[data-la-game="pz_avsong"] .avsu:is(.sel,.on,.lit,[aria-pressed="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_acity/building--active.png) }
+#play[data-la-game="pz_avsong"] .avsu:is(.blocked,.no,[disabled],[aria-disabled="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_acity/building--blocked.png) }
+
+
+#play[data-la-game="pz_avsong"] .avsk:is(.sel,.on,.lit,[aria-pressed="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_acity/light-window--active.png) }
+#play[data-la-game="pz_avsong"] .avsk:is(.blocked,.no,[disabled],[aria-disabled="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_abridge/fog-overlay--blocked.png) }
+
+
+#play[data-la-game="pz_parm"] .patray:is(.sel,.on,.lit,[aria-pressed="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_acur/drift-token--active.png) }
+#play[data-la-game="pz_parm"] .patray:is(.blocked,.no,[disabled],[aria-disabled="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_acur/drift-token--blocked.png) }
+
+
+#play[data-la-game="pz_parm"] .pab:is(.sel,.on,.lit,[aria-pressed="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_acur/drift-token--active.png) }
+#play[data-la-game="pz_parm"] .pab:is(.blocked,.no,[disabled],[aria-disabled="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_acur/drift-token--blocked.png) }
+
+
+#play[data-la-game="pz_pboss1"] .pbk:is(.sel,.on,.lit,[aria-pressed="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_acur/current-marker--active.png) }
+#play[data-la-game="pz_pboss1"] .pbk:is(.blocked,.no,[disabled],[aria-disabled="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_acur/current-marker--blocked.png) }
+
+
+#play[data-la-game="pz_pboss1"] .xkbtns .go-btn:is(.sel,.on,.lit,[aria-pressed="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_aheart/map-tile--active.png) }
+#play[data-la-game="pz_pboss1"] .xkbtns .go-btn:is(.blocked,.no,[disabled],[aria-disabled="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_aheart/map-tile--blocked.png) }
+
+
+#play[data-la-game="pz_pclock"] .pcc:is(.sel,.on,.lit,[aria-pressed="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_pclock/clock-face--active.png) }
+#play[data-la-game="pz_pclock"] .pcc:is(.blocked,.no,[disabled],[aria-disabled="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_pclock/clock-face--blocked.png) }
+
+
+#play[data-la-game="pz_pclock"] .pcclocks:is(.sel,.on,.lit,[aria-pressed="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_acur/drift-token--active.png) }
+#play[data-la-game="pz_pclock"] .pcclocks:is(.blocked,.no,[disabled],[aria-disabled="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_acur/drift-token--blocked.png) }
+
+
+#play[data-la-game="pz_pcrypt"] .pcrg:is(.sel,.on,.lit,[aria-pressed="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_acity/building--active.png) }
+#play[data-la-game="pz_pcrypt"] .pcrg:is(.blocked,.no,[disabled],[aria-disabled="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_acity/building--blocked.png) }
+
+
+#play[data-la-game="pz_pcrypt"] .xkbtns .go-btn:is(.sel,.on,.lit,[aria-pressed="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_acity/light-window--active.png) }
+#play[data-la-game="pz_pcrypt"] .xkbtns .go-btn:is(.blocked,.no,[disabled],[aria-disabled="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_abridge/fog-overlay--blocked.png) }
+
+
+#play[data-la-game="pz_pdragon"] .pdr:is(.sel,.on,.lit,[aria-pressed="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_pdragon/rune-tile--active.png) }
+#play[data-la-game="pz_pdragon"] .pdr:is(.blocked,.no,[disabled],[aria-disabled="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_pdragon/rune-tile--blocked.png) }
+
+
+#play[data-la-game="pz_pdragon"] .pdpick:is(.sel,.on,.lit,[aria-pressed="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_acur/drift-token--active.png) }
+#play[data-la-game="pz_pdragon"] .pdpick:is(.blocked,.no,[disabled],[aria-disabled="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_acur/drift-token--blocked.png) }
+
+
+#play[data-la-game="pz_peng"] .pldial:is(.sel,.on,.lit,[aria-pressed="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_peng/clock-hand--active.png) }
+#play[data-la-game="pz_peng"] .pldial:is(.blocked,.no,[disabled],[aria-disabled="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_peng/clock-hand--blocked.png) }
+
+
+#play[data-la-game="pz_peng"] .ztw:is(.sel,.on,.lit,[aria-pressed="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_peng/mechanism-gear--active.png) }
+#play[data-la-game="pz_peng"] .ztw:is(.blocked,.no,[disabled],[aria-disabled="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_peng/mechanism-gear--blocked.png) }
+
+
+#play[data-la-game="pz_peng"] .xkbtns .go-btn:is(.sel,.on,.lit,[aria-pressed="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_peng/lever--active.png) }
+#play[data-la-game="pz_peng"] .xkbtns .go-btn:is(.blocked,.no,[disabled],[aria-disabled="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_peng/lever--blocked.png) }
+
+
+#play[data-la-game="pz_pgarden"] .pgsrc i:is(.sel,.on,.lit,[aria-pressed="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_pgarden/fountain--active.png) }
+#play[data-la-game="pz_pgarden"] .pgsrc i:is(.blocked,.no,[disabled],[aria-disabled="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_pgarden/fountain--blocked.png) }
+
+
+#play[data-la-game="pz_pgarden"] .pgg:is(.sel,.on,.lit,[aria-pressed="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_pgarden/irrigation-valve--active.png) }
+#play[data-la-game="pz_pgarden"] .pgg:is(.blocked,.no,[disabled],[aria-disabled="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_pgarden/irrigation-valve--blocked.png) }
+
+
+#play[data-la-game="pz_pgarden"] .pgfl i:is(.sel,.on,.lit,[aria-pressed="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_pgarden/fountain--active.png) }
+#play[data-la-game="pz_pgarden"] .pgfl i:is(.blocked,.no,[disabled],[aria-disabled="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_pgarden/fountain--blocked.png) }
+
+
+#play[data-la-game="pz_phall"] .pbk:is(.sel,.on,.lit,[aria-pressed="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_acur/current-marker--active.png) }
+#play[data-la-game="pz_phall"] .pbk:is(.blocked,.no,[disabled],[aria-disabled="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_acur/current-marker--blocked.png) }
+
+
+#play[data-la-game="pz_phall"] .phthr:is(.sel,.on,.lit,[aria-pressed="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_acity/building--active.png) }
+#play[data-la-game="pz_phall"] .phthr:is(.blocked,.no,[disabled],[aria-disabled="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_acity/building--blocked.png) }
+
+
+#play[data-la-game="pz_pheart"] .phslot:is(.sel,.on,.lit,[aria-pressed="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_arelic/relic--active.png) }
+#play[data-la-game="pz_pheart"] .phslot:is(.blocked,.no,[disabled],[aria-disabled="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_arelic/relic--blocked.png) }
+
+
+#play[data-la-game="pz_pheart"] .phbeam:is(.sel,.on,.lit,[aria-pressed="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_acity/building--active.png) }
+#play[data-la-game="pz_pheart"] .phbeam:is(.blocked,.no,[disabled],[aria-disabled="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_acity/building--blocked.png) }
+
+
+#play[data-la-game="pz_pjail"] .pjs:is(.sel,.on,.lit,[aria-pressed="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_pjail/cell-door--active.png) }
+#play[data-la-game="pz_pjail"] .pjs:is(.blocked,.no,[disabled],[aria-disabled="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_pjail/cell-door--blocked.png) }
+
+
+#play[data-la-game="pz_pjail"] .pje:is(.sel,.on,.lit,[aria-pressed="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_acur/drift-token--active.png) }
+#play[data-la-game="pz_pjail"] .pje:is(.blocked,.no,[disabled],[aria-disabled="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_acur/drift-token--blocked.png) }
+
+
+#play[data-la-game="pz_plast"] .pbk:is(.sel,.on,.lit,[aria-pressed="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_plast/chain-piece--active.png) }
+#play[data-la-game="pz_plast"] .pbk:is(.blocked,.no,[disabled],[aria-disabled="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_plast/chain-piece--blocked.png) }
+
+
+#play[data-la-game="pz_plast"] .xkbtns .go-btn:is(.sel,.on,.lit,[aria-pressed="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_acur/drift-token--active.png) }
+#play[data-la-game="pz_plast"] .xkbtns .go-btn:is(.blocked,.no,[disabled],[aria-disabled="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_acur/drift-token--blocked.png) }
+
+
+#play[data-la-game="pz_plib"] .plbg:is(.sel,.on,.lit,[aria-pressed="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_plib/journal-page--active.png) }
+#play[data-la-game="pz_plib"] .plbg:is(.blocked,.no,[disabled],[aria-disabled="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_plib/journal-page--blocked.png) }
+
+
+#play[data-la-game="pz_plib"] .plbp:is(.sel,.on,.lit,[aria-pressed="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_acur/current-marker--active.png) }
+#play[data-la-game="pz_plib"] .plbp:is(.blocked,.no,[disabled],[aria-disabled="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_acur/current-marker--blocked.png) }
+
+
+#play[data-la-game="pz_pmirror"] .pmb:is(.sel,.on,.lit,[aria-pressed="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_pmirror/mirror-window--active.png) }
+#play[data-la-game="pz_pmirror"] .pmb:is(.blocked,.no,[disabled],[aria-disabled="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_pmirror/mirror-window--blocked.png) }
+
+
+#play[data-la-game="pz_pmirror"] .pmm:is(.sel,.on,.lit,[aria-pressed="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_pmirror/mirror-window--active.png) }
+#play[data-la-game="pz_pmirror"] .pmm:is(.blocked,.no,[disabled],[aria-disabled="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_pmirror/mirror-window--blocked.png) }
+
+
+#play[data-la-game="pz_pmirror"] .pmx:is(.sel,.on,.lit,[aria-pressed="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_aheart/map-tile--active.png) }
+#play[data-la-game="pz_pmirror"] .pmx:is(.blocked,.no,[disabled],[aria-disabled="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_aheart/map-tile--blocked.png) }
+
+
+#play[data-la-game="pz_pvalve"] .pvc:is(.sel,.on,.lit,[aria-pressed="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_pvalve/pipe-segment--active.png) }
+#play[data-la-game="pz_pvalve"] .pvc:is(.blocked,.no,[disabled],[aria-disabled="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_pvalve/pipe-segment--blocked.png) }
+
+
+#play[data-la-game="pz_pvalve"] .pvv:is(.sel,.on,.lit,[aria-pressed="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_pgarden/irrigation-valve--active.png) }
+#play[data-la-game="pz_pvalve"] .pvv:is(.blocked,.no,[disabled],[aria-disabled="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_pgarden/irrigation-valve--blocked.png) }
+
+
+#play[data-la-game="pz_pvalve"] .pvt:is(.sel,.on,.lit,[aria-pressed="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_acur/drift-token--active.png) }
+#play[data-la-game="pz_pvalve"] .pvt:is(.blocked,.no,[disabled],[aria-disabled="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_acur/drift-token--blocked.png) }
+
+
+#play[data-la-game="pz_tmap"] #xb:is(.sel,.on,.lit,[aria-pressed="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_aheart/map-tile--active.png) }
+#play[data-la-game="pz_tmap"] #xb:is(.blocked,.no,[disabled],[aria-disabled="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_aheart/map-tile--blocked.png) }
+
+
+#play[data-la-game="pz_tmap"] .xshov:is(.sel,.on,.lit,[aria-pressed="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_tmap/compass--active.png) }
+#play[data-la-game="pz_tmap"] .xshov:is(.blocked,.no,[disabled],[aria-disabled="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_tmap/compass--blocked.png) }
+
+
+#play[data-la-game="pz_tmap"] .xseg:is(.sel,.on,.lit,[aria-pressed="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_acity/building--active.png) }
+#play[data-la-game="pz_tmap"] .xseg:is(.blocked,.no,[disabled],[aria-disabled="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_acity/building--blocked.png) }
+
+
+#play[data-la-game="pz_xbridge"] .xgboard:is(.sel,.on,.lit,[aria-pressed="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_xbridge/bridge-plank--active.png) }
+#play[data-la-game="pz_xbridge"] .xgboard:is(.blocked,.no,[disabled],[aria-disabled="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_xbridge/bridge-plank--blocked.png) }
+
+
+#play[data-la-game="pz_xbridge"] .xgtray:is(.sel,.on,.lit,[aria-pressed="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_plast/chain-piece--active.png) }
+#play[data-la-game="pz_xbridge"] .xgtray:is(.blocked,.no,[disabled],[aria-disabled="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_plast/chain-piece--blocked.png) }
+
+
+#play[data-la-game="pz_xlock"] .xkchest:is(.sel,.on,.lit,[aria-pressed="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_xlock/chest--active.png) }
+#play[data-la-game="pz_xlock"] .xkchest:is(.blocked,.no,[disabled],[aria-disabled="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_xlock/chest--blocked.png) }
+
+
+#play[data-la-game="pz_xlock"] .xkdials:is(.sel,.on,.lit,[aria-pressed="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_xlock/lock-dial--active.png) }
+#play[data-la-game="pz_xlock"] .xkdials:is(.blocked,.no,[disabled],[aria-disabled="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_xlock/lock-dial--blocked.png) }
+
+
+#play[data-la-game="pz_xlock"] .xkpal:is(.sel,.on,.lit,[aria-pressed="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_aheart/map-tile--active.png) }
+#play[data-la-game="pz_xlock"] .xkpal:is(.blocked,.no,[disabled],[aria-disabled="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_aheart/map-tile--blocked.png) }
+
+
+#play[data-la-game="pz_xloot"] .xltray:is(.sel,.on,.lit,[aria-pressed="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_arelic/relic--active.png) }
+#play[data-la-game="pz_xloot"] .xltray:is(.blocked,.no,[disabled],[aria-disabled="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_arelic/relic--blocked.png) }
+
+
+#play[data-la-game="pz_xloot"] .xlbags:is(.sel,.on,.lit,[aria-pressed="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_acity/building--active.png) }
+#play[data-la-game="pz_xloot"] .xlbags:is(.blocked,.no,[disabled],[aria-disabled="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_acity/building--blocked.png) }
+
+
+#play[data-la-game="pz_xreef"] .xboat2 .xbrot:is(.sel,.on,.lit,[aria-pressed="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_xreef/boat--active.png) }
+#play[data-la-game="pz_xreef"] .xboat2 .xbrot:is(.blocked,.no,[disabled],[aria-disabled="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_xreef/boat--blocked.png) }
+
+
+#play[data-la-game="pz_xreef"] .xrock:is(.sel,.on,.lit,[aria-pressed="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_xreef/reef-tile--active.png) }
+#play[data-la-game="pz_xreef"] .xrock:is(.blocked,.no,[disabled],[aria-disabled="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_xreef/reef-tile--blocked.png) }
+
+
+#play[data-la-game="pz_xreef"] .xrsea2:is(.sel,.on,.lit,[aria-pressed="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_xreef/wake--active.png) }
+#play[data-la-game="pz_xreef"] .xrsea2:is(.blocked,.no,[disabled],[aria-disabled="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_xreef/wake--blocked.png) }
+
+
+#play[data-la-game="pz_ydoor"] .yddoor:is(.sel,.on,.lit,[aria-pressed="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_pjail/cell-door--active.png) }
+#play[data-la-game="pz_ydoor"] .yddoor:is(.blocked,.no,[disabled],[aria-disabled="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_pjail/cell-door--blocked.png) }
+
+
+#play[data-la-game="pz_ydoor"] .ydr:is(.sel,.on,.lit,[aria-pressed="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_aflow/flow-node--active.png) }
+#play[data-la-game="pz_ydoor"] .ydr:is(.blocked,.no,[disabled],[aria-disabled="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_aflow/flow-node--blocked.png) }
+
+
+#play[data-la-game="pz_ydoor"] .ydwant:is(.sel,.on,.lit,[aria-pressed="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_ashade/pointer--active.png) }
+#play[data-la-game="pz_ydoor"] .ydwant:is(.blocked,.no,[disabled],[aria-disabled="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_ashade/pointer--blocked.png) }
+
+
+#play[data-la-game="pz_yhold"] .yhc:is(.sel,.on,.lit,[aria-pressed="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_yhold/crate--active.png) }
+#play[data-la-game="pz_yhold"] .yhc:is(.blocked,.no,[disabled],[aria-disabled="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_yhold/crate--blocked.png) }
+
+
+#play[data-la-game="pz_yhold"] .yhwater:is(.sel,.on,.lit,[aria-pressed="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_yhold/barrel--active.png) }
+#play[data-la-game="pz_yhold"] .yhwater:is(.blocked,.no,[disabled],[aria-disabled="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_yhold/barrel--blocked.png) }
+
+
+#play[data-la-game="pz_yhold"] .yhdoor:is(.sel,.on,.lit,[aria-pressed="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_abridge/rope-segment--active.png) }
+#play[data-la-game="pz_yhold"] .yhdoor:is(.blocked,.no,[disabled],[aria-disabled="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_abridge/rope-segment--blocked.png) }
+
+
+#play[data-la-game="pz_zcode"] .xbcode:is(.sel,.on,.lit,[aria-pressed="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_zcode/parchment--active.png) }
+#play[data-la-game="pz_zcode"] .xbcode:is(.blocked,.no,[disabled],[aria-disabled="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_zcode/parchment--blocked.png) }
+
+
+#play[data-la-game="pz_zcode"] .xbtxt:is(.sel,.on,.lit,[aria-pressed="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_xbridge/bridge-plank--active.png) }
+#play[data-la-game="pz_zcode"] .xbtxt:is(.blocked,.no,[disabled],[aria-disabled="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_xbridge/bridge-plank--blocked.png) }
+
+
+#play[data-la-game="pz_zcode"] .zkkb:is(.sel,.on,.lit,[aria-pressed="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_acity/building--active.png) }
+#play[data-la-game="pz_zcode"] .zkkb:is(.blocked,.no,[disabled],[aria-disabled="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_acity/building--blocked.png) }
+
+
+#play[data-la-game="pz_zcomp"] .zdial:is(.sel,.on,.lit,[aria-pressed="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_tmap/compass--active.png) }
+#play[data-la-game="pz_zcomp"] .zdial:is(.blocked,.no,[disabled],[aria-disabled="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_tmap/compass--blocked.png) }
+
+
+#play[data-la-game="pz_zcomp"] .zsd:is(.sel,.on,.lit,[aria-pressed="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_ashade/pointer--active.png) }
+#play[data-la-game="pz_zcomp"] .zsd:is(.blocked,.no,[disabled],[aria-disabled="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_ashade/pointer--blocked.png) }
+
+
+#play[data-la-game="pz_zcur"] .zgate:is(.sel,.on,.lit,[aria-pressed="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_peng/mechanism-gear--active.png) }
+#play[data-la-game="pz_zcur"] .zgate:is(.blocked,.no,[disabled],[aria-disabled="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_peng/mechanism-gear--blocked.png) }
+
+
+#play[data-la-game="pz_zcur"] .zg-arr:is(.sel,.on,.lit,[aria-pressed="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_peng/lever--active.png) }
+#play[data-la-game="pz_zcur"] .zg-arr:is(.blocked,.no,[disabled],[aria-disabled="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_peng/lever--blocked.png) }
+
+
+#play[data-la-game="pz_znim"] .znpiles:is(.sel,.on,.lit,[aria-pressed="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_acur/drift-token--active.png) }
+#play[data-la-game="pz_znim"] .znpiles:is(.blocked,.no,[disabled],[aria-disabled="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_acur/drift-token--blocked.png) }
+
+
+#play[data-la-game="pz_znim"] .zntake:is(.sel,.on,.lit,[aria-pressed="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_acur/current-marker--active.png) }
+#play[data-la-game="pz_znim"] .zntake:is(.blocked,.no,[disabled],[aria-disabled="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_acur/current-marker--blocked.png) }
+
+
+#play[data-la-game="pz_zthrone"] .zoslot:is(.sel,.on,.lit,[aria-pressed="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_arelic/relic--active.png) }
+#play[data-la-game="pz_zthrone"] .zoslot:is(.blocked,.no,[disabled],[aria-disabled="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_arelic/relic--blocked.png) }
+
+
+#play[data-la-game="pz_zthrone"] .zothr:is(.sel,.on,.lit,[aria-pressed="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_pjail/cell-door--active.png) }
+#play[data-la-game="pz_zthrone"] .zothr:is(.blocked,.no,[disabled],[aria-disabled="true"]) { --exp-piece:url(../ui/designs_art/work_review/pz_pjail/cell-door--blocked.png) }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#play[data-la-game="pz_rush"] .rhb .rhcar:is(.drag,.sel)[data-exp-movable="true"]:not(.press) .rh10 { background-image:url(../ui/designs_art/work_review/pz_rush/parking-cue--available.png);background-size:35% 35%;background-position:center;background-repeat:no-repeat }
+#play[data-la-game="pz_rush"] .rhb .rhcar:is(.press,.sel[data-exp-movable="false"]) .rh10 { background-image:url(../ui/designs_art/work_review/pz_rush/parking-cue--blocked.png);background-size:35% 35%;background-position:center;background-repeat:no-repeat }
+
+
+
+
+
+
+
+
+
+
+
+
+#play.fit #pzh { --exp-tool:url(../ui/designs_art/work_review/shared_controls/hint--normal.png) }
+#play.fit #pzh:active { --exp-tool:url(../ui/designs_art/work_review/shared_controls/hint--pressed.png) }
+#play.fit #pzh:focus-visible { --exp-tool:url(../ui/designs_art/work_review/shared_controls/hint--active.png) }
+#play.fit #pzh:disabled { --exp-tool:url(../ui/designs_art/work_review/shared_controls/hint--disabled.png) }
+#play.fit #pzh { position:relative }
+#play.fit #pzh::after { content:"";position:absolute;inset:0;margin:auto;width:26px;height:26px;z-index:0;background:var(--exp-tool) center/contain no-repeat;pointer-events:none }
+#play.fit #pzh > svg { opacity:0 }
+#play.fit #pzh > #pzhn { z-index:1 }
+#play.fit #quit { --exp-tool:url(../ui/designs_art/work_review/shared_controls/close--normal.png) }
+#play.fit #quit:active { --exp-tool:url(../ui/designs_art/work_review/shared_controls/close--pressed.png) }
+#play.fit #quit:focus-visible { --exp-tool:url(../ui/designs_art/work_review/shared_controls/close--active.png) }
+#play.fit #quit:disabled { --exp-tool:url(../ui/designs_art/work_review/shared_controls/close--disabled.png) }
+#play.fit #quit { position:relative }
+#play.fit #quit::after { content:"";position:absolute;inset:0;margin:auto;width:26px;height:26px;z-index:0;background:var(--exp-tool) center/contain no-repeat;pointer-events:none }
+#play.fit #quit > svg { opacity:0 }
+#play.fit #lbgo[data-fit-primary] { --exp-tool:url(../ui/designs_art/work_review/shared_controls/cross--normal.png) }
+#play.fit #lbgo[data-fit-primary]:active { --exp-tool:url(../ui/designs_art/work_review/shared_controls/cross--pressed.png) }
+#play.fit #lbgo[data-fit-primary]:focus-visible { --exp-tool:url(../ui/designs_art/work_review/shared_controls/cross--active.png) }
+#play.fit #lbgo[data-fit-primary]:disabled { --exp-tool:url(../ui/designs_art/work_review/shared_controls/cross--disabled.png) }
+#play.fit #lbgo[data-fit-primary] { background-image:var(--exp-tool);background-position:center;background-repeat:no-repeat;background-size:22px }
+#play.fit #lbgo[data-fit-primary] > svg { opacity:0 }
+#play.fit #pzr { --exp-tool:url(../ui/designs_art/work_review/shared_controls/restart--normal.png) }
+#play.fit #pzr:active { --exp-tool:url(../ui/designs_art/work_review/shared_controls/restart--pressed.png) }
+#play.fit #pzr:focus-visible { --exp-tool:url(../ui/designs_art/work_review/shared_controls/restart--active.png) }
+#play.fit #pzr:disabled { --exp-tool:url(../ui/designs_art/work_review/shared_controls/restart--disabled.png) }
+#play.fit #pzr { position:relative }
+#play.fit #pzr::after { content:"";position:absolute;inset:0;margin:auto;width:26px;height:26px;z-index:0;background:var(--exp-tool) center/contain no-repeat;pointer-events:none }
+#play.fit #pzr > svg { opacity:0 }
+#play.fit #fitinfo { --exp-tool:url(../ui/designs_art/work_review/shared_controls/help--normal.png) }
+#play.fit #fitinfo:active { --exp-tool:url(../ui/designs_art/work_review/shared_controls/help--pressed.png) }
+#play.fit #fitinfo:focus-visible { --exp-tool:url(../ui/designs_art/work_review/shared_controls/help--active.png) }
+#play.fit #fitinfo:disabled { --exp-tool:url(../ui/designs_art/work_review/shared_controls/help--disabled.png) }
+#play.fit #fitinfo { position:relative }
+#play.fit #fitinfo::after { content:"";position:absolute;inset:0;margin:auto;width:26px;height:26px;z-index:0;background:var(--exp-tool) center/contain no-repeat;pointer-events:none }
+#play.fit #fitinfo > svg { opacity:0 }
+#play.fit .fit-sound { --exp-tool:url(../ui/designs_art/work_review/shared_controls/sound--normal.png) }
+#play.fit .fit-sound:active { --exp-tool:url(../ui/designs_art/work_review/shared_controls/sound--pressed.png) }
+#play.fit .fit-sound:focus-visible { --exp-tool:url(../ui/designs_art/work_review/shared_controls/sound--active.png) }
+#play.fit .fit-sound:disabled { --exp-tool:url(../ui/designs_art/work_review/shared_controls/sound--disabled.png) }
+#play.fit .fit-sound { position:relative }
+#play.fit .fit-sound::after { content:"";position:absolute;inset:0;margin:auto;width:26px;height:26px;z-index:0;background:var(--exp-tool) center/contain no-repeat;pointer-events:none }
+#play.fit .fit-sound > svg { opacity:0 }
+#play.fit .fit-clue-controls button:first-child { --exp-tool:url(../ui/designs_art/work_review/shared_controls/previous--normal.png) }
+#play.fit .fit-clue-controls button:first-child:active { --exp-tool:url(../ui/designs_art/work_review/shared_controls/previous--pressed.png) }
+#play.fit .fit-clue-controls button:first-child:focus-visible { --exp-tool:url(../ui/designs_art/work_review/shared_controls/previous--active.png) }
+#play.fit .fit-clue-controls button:first-child:disabled { --exp-tool:url(../ui/designs_art/work_review/shared_controls/previous--disabled.png) }
+#play.fit .fit-clue-controls button:first-child { background-image:var(--exp-tool);background-position:left 3px center;background-repeat:no-repeat;background-size:12px;padding-left:17px }
+#play.fit .fit-clue-controls button:last-child { --exp-tool:url(../ui/designs_art/work_review/shared_controls/next--normal.png) }
+#play.fit .fit-clue-controls button:last-child:active { --exp-tool:url(../ui/designs_art/work_review/shared_controls/next--pressed.png) }
+#play.fit .fit-clue-controls button:last-child:focus-visible { --exp-tool:url(../ui/designs_art/work_review/shared_controls/next--active.png) }
+#play.fit .fit-clue-controls button:last-child:disabled { --exp-tool:url(../ui/designs_art/work_review/shared_controls/next--disabled.png) }
+#play.fit .fit-clue-controls button:last-child { background-image:var(--exp-tool);background-position:left 3px center;background-repeat:no-repeat;background-size:12px;padding-left:17px }
+#play.fit #plgo { --exp-tool:url(../ui/designs_art/work_review/shared_controls/verify--normal.png) }
+#play.fit #plgo:active { --exp-tool:url(../ui/designs_art/work_review/shared_controls/verify--pressed.png) }
+#play.fit #plgo:focus-visible { --exp-tool:url(../ui/designs_art/work_review/shared_controls/verify--active.png) }
+#play.fit #plgo:disabled { --exp-tool:url(../ui/designs_art/work_review/shared_controls/verify--disabled.png) }
+#play.fit #plgo { background-image:var(--exp-tool);background-position:left 3px center;background-repeat:no-repeat;background-size:12px;padding-left:17px }
+#play.fit #zrun { --exp-tool:url(../ui/designs_art/work_review/shared_controls/undo--normal.png) }
+#play.fit #zrun:active { --exp-tool:url(../ui/designs_art/work_review/shared_controls/undo--pressed.png) }
+#play.fit #zrun:focus-visible { --exp-tool:url(../ui/designs_art/work_review/shared_controls/undo--active.png) }
+#play.fit #zrun:disabled { --exp-tool:url(../ui/designs_art/work_review/shared_controls/undo--disabled.png) }
+#play.fit #zrun { background-image:var(--exp-tool);background-position:left 3px center;background-repeat:no-repeat;background-size:12px;padding-left:17px }
+#play.fit #xcre { --exp-tool:url(../ui/designs_art/work_review/shared_controls/restart--normal.png) }
+#play.fit #xcre:active { --exp-tool:url(../ui/designs_art/work_review/shared_controls/restart--pressed.png) }
+#play.fit #xcre:focus-visible { --exp-tool:url(../ui/designs_art/work_review/shared_controls/restart--active.png) }
+#play.fit #xcre:disabled { --exp-tool:url(../ui/designs_art/work_review/shared_controls/restart--disabled.png) }
+#play.fit #xcre { background-image:var(--exp-tool);background-position:left 3px center;background-repeat:no-repeat;background-size:12px;padding-left:17px }
+#play.fit #pzt { background-image:url(../ui/designs_art/work_review/shared_ui/parchment--light.png);background-position:center;background-size:cover }
+html[data-skin="dark"] #play.fit #pzt { background-image:url(../ui/designs_art/work_review/shared_ui/parchment--dark.png);background-position:center;background-size:cover }
+
+
+
+
+#play .pzstamp { background-image:url(../ui/designs_art/work_review/shared_ui/reward--light.png);background-position:center;background-size:cover }
+html[data-skin="dark"] #play .pzstamp { background-image:url(../ui/designs_art/work_review/shared_ui/parchment--dark.png);background-position:center;background-size:cover }
+#play[data-la-game] .lb-intro { background-image:url(../ui/designs_art/work_review/shared_ui/hero-frame--light.png);background-position:center;background-size:cover }
+html[data-skin="dark"] #play[data-la-game] .lb-intro { background-image:url(../ui/designs_art/work_review/shared_ui/parchment--dark.png);background-position:center;background-size:cover }

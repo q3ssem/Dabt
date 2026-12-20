@@ -1,0 +1,255 @@
+{
+  "initialCount": 40,
+  "noEngineAtEntry": true,
+  "favoriteCount": 1,
+  "favoritePersisted": "true",
+  "searchCount": 12,
+  "pauseWorks": true,
+  "muted": true,
+  "noFrame": true,
+  "originalUntouched": true,
+  "lastSaved": true,
+  "errors": [],
+  "resources": [
+    {
+      "name": "src/styles.css",
+      "size": 0,
+      "type": "link"
+    },
+    {
+      "name": "src/app.js",
+      "size": 0,
+      "type": "script"
+    },
+    {
+      "name": "assets/icon.svg",
+      "size": 0,
+      "type": "img"
+    },
+    {
+      "name": "fonts/tajawal-arabic-700-normal.woff2",
+      "size": 0,
+      "type": "css"
+    },
+    {
+      "name": "fonts/tajawal-arabic-400-normal.woff2",
+      "size": 0,
+      "type": "css"
+    },
+    {
+      "name": "src/catalog.js",
+      "size": 0,
+      "type": "script"
+    },
+    {
+      "name": "src/store.js",
+      "size": 0,
+      "type": "script"
+    },
+    {
+      "name": "src/host.js",
+      "size": 0,
+      "type": "script"
+    },
+    {
+      "name": "icons/dual.webp",
+      "size": 0,
+      "type": "img"
+    },
+    {
+      "name": "icons/juggle.webp",
+      "size": 0,
+      "type": "img"
+    },
+    {
+      "name": "icons/crash.webp",
+      "size": 0,
+      "type": "img"
+    },
+    {
+      "name": "icons/loci.webp",
+      "size": 0,
+      "type": "img"
+    },
+    {
+      "name": "icons/faces.webp",
+      "size": 0,
+      "type": "img"
+    },
+    {
+      "name": "icons/cards.webp",
+      "size": 0,
+      "type": "img"
+    },
+    {
+      "name": "icons/mylist.webp",
+      "size": 0,
+      "type": "img"
+    },
+    {
+      "name": "icons/pm.webp",
+      "size": 0,
+      "type": "img"
+    },
+    {
+      "name": "icons/piano.webp",
+      "size": 0,
+      "type": "img"
+    },
+    {
+      "name": "icons/scene.webp",
+      "size": 0,
+      "type": "img"
+    },
+    {
+      "name": "icons/symspan.webp",
+      "size": 0,
+      "type": "img"
+    },
+    {
+      "name": "icons/revspan.webp",
+      "size": 0,
+      "type": "img"
+    },
+    {
+      "name": "icons/mmap.webp",
+      "size": 0,
+      "type": "img"
+    },
+    {
+      "name": "icons/compass.webp",
+      "size": 0,
+      "type": "img"
+    },
+    {
+      "name": "icons/nav.webp",
+      "size": 0,
+      "type": "img"
+    },
+    {
+      "name": "icons/fold.webp",
+      "size": 0,
+      "type": "img"
+    },
+    {
+      "name": "icons/matrix.webp",
+      "size": 0,
+      "type": "img"
+    },
+    {
+      "name": "icons/series.webp",
+      "size": 0,
+      "type": "img"
+    },
+    {
+      "name": "icons/xw.webp",
+      "size": 0,
+      "type": "img"
+    },
+    {
+      "name": "icons/deduce.webp",
+      "size": 0,
+      "type": "img"
+    },
+    {
+      "name": "icons/hawk.webp",
+      "size": 0,
+      "type": "img"
+    },
+    {
+      "name": "icons/glance.webp",
+      "size": 0,
+      "type": "img"
+    },
+    {
+      "name": "icons/dd.webp",
+      "size": 0,
+      "type": "img"
+    },
+    {
+      "name": "icons/racer.webp",
+      "size": 0,
+      "type": "img"
+    },
+    {
+      "name": "icons/steps.webp",
+      "size": 0,
+      "type": "img"
+    },
+    {
+      "name": "icons/radar.webp",
+      "size": 0,
+      "type": "img"
+    },
+    {
+      "name": "icons/mot.webp",
+      "size": 0,
+      "type": "img"
+    },
+    {
+      "name": "icons/brake.webp",
+      "size": 0,
+      "type": "img"
+    },
+    {
+      "name": "icons/conf.webp",
+      "size": 0,
+      "type": "img"
+    },
+    {
+      "name": "icons/sw.webp",
+      "size": 0,
+      "type": "img"
+    },
+    {
+      "name": "icons/dx_cargo.webp",
+      "size": 0,
+      "type": "img"
+    },
+    {
+      "name": "icons/dx_pack.webp",
+      "size": 0,
+      "type": "img"
+    },
+    {
+      "name": "icons/dx_sort.webp",
+      "size": 0,
+      "type": "img"
+    },
+    {
+      "name": "icons/dx_route.webp",
+      "size": 0,
+      "type": "img"
+    },
+    {
+      "name": "icons/dx_memory.webp",
+      "size": 0,
+      "type": "img"
+    },
+    {
+      "name": "icons/dx_balance.webp",
+      "size": 0,
+      "type": "img"
+    },
+    {
+      "name": "icons/dx_turn.webp",
+      "size": 0,
+      "type": "img"
+    },
+    {
+      "name": "icons/dx_order.webp",
+      "size": 0,
+      "type": "img"
+    },
+    {
+      "name": "icons/dx_signal.webp",
+      "size": 0,
+      "type": "img"
+    },
+    {
+      "name": "icons/dx_search.webp",
+      "size": 0,
+      "type": "img"
+    }
+  ]
+}

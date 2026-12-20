@@ -1,0 +1,66 @@
+/* R04 polish: السائق اليقظ and تتبع الكرات. Stimulus colours stay as authored. */
+#play .signbar{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:8px;background:var(--game-panel,var(--surface));border:1px solid var(--game-line,var(--line));border-radius:18px;padding:6px 10px}
+#play .sgw{display:grid;grid-template-columns:auto auto;align-items:center;gap:2px 8px;font-size:calc(14px * var(--reading-scale,1));color:var(--game-ink,var(--ink))}
+#play .sgw small{grid-column:1/-1;font-size:calc(12px * var(--reading-scale,1));color:var(--game-muted,var(--muted));font-weight:700}
+#play .sg.live{position:relative;width:64px;height:64px;overflow:hidden;border-radius:16px;background:color-mix(in srgb,var(--game-board,#14272e) 85%,transparent)}
+#play .sg.live.on{border-color:var(--identity,#fff);animation:rcPop .22s ease-out}
+#play .sg.live.on::after{content:'';position:absolute;left:0;right:0;bottom:0;height:5px;background:var(--identity,#fff);transform-origin:left;animation:rcLife var(--life,1000ms) linear forwards}
+#play.dx-paused .sg.live.on::after{animation-play-state:paused}
+@keyframes rcPop{from{transform:scale(.7);opacity:.3}to{transform:none;opacity:1}}
+@keyframes rcLife{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+#play .rc-fb{margin:0;text-align:center;font-weight:800;line-height:1.45;font-size:calc(14px * var(--reading-scale,1));color:var(--game-ink,var(--ink))}
+#play .rc-fb.good{color:color-mix(in srgb,#21a35b 80%,var(--game-ink,#222))}
+#play .rc-fb.bad{color:color-mix(in srgb,#e0465a 85%,var(--game-ink,#222))}
+#play .rc-fb.warn{color:color-mix(in srgb,#c98a12 85%,var(--game-ink,#222))}
+#play .prio{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;text-align:start;border-radius:14px;padding:5px 10px}
+#play .prio b{font-size:calc(15px * var(--reading-scale,1))}
+#play .prio .rc-step{font-size:13px;font-weight:800;border-radius:9px;padding:2px 7px;background:color-mix(in srgb,var(--identity,#888) 18%,transparent)}
+#play .prio .rc-weight{margin-inline-start:auto;font-size:calc(12px * var(--reading-scale,1));font-weight:700;color:var(--game-muted,var(--muted))}
+#play .rc-road{position:relative}
+#play .rc-off{position:absolute;top:10px;left:50%;transform:translateX(-50%);padding:5px 14px;border-radius:999px;background:#e0465a;color:#fff;font-weight:800;font-size:14px;pointer-events:none;box-shadow:0 4px 12px #0004}
+#play .ctrl .steer{min-height:56px;padding:8px 0;font-size:28px;transition:transform .08s}
+#play .ctrl .steer.held{transform:scale(.95);background:color-mix(in srgb,var(--c) 45%,transparent)}
+#play .ctrl .match{min-height:56px;padding:10px}
+#play .mot-field{border-radius:20px;overflow:hidden}
+#play .mot-actions{display:flex;align-items:center;gap:12px;margin-top:10px;min-height:56px}
+#play .mot-actions span{flex:1;font-weight:800;font-size:calc(15px * var(--reading-scale,1));color:var(--game-ink,var(--ink))}
+#play .mot-actions .match{flex:1.3;padding:14px;font-size:calc(17px * var(--reading-scale,1));min-height:52px}
+#play .mot-actions .match:disabled{opacity:.45;cursor:default}
+#play .mot-actions .match[hidden]{display:none}
+/* Short phones (e.g. 375×667): keep the whole racing board and its controls on screen. */
+@media (max-height:760px){
+ #play .pin:has(#rcv){padding-top:6px}
+ #play .pin:has(#rcv) .pbar{margin-bottom:6px;padding-block:2px}
+ #play #stage:has(#rcv){gap:7px}
+ #play #stage:has(#rcv) .hud{padding-block:5px}
+ #play #stage:has(#rcv) .hud .sc{font-size:30px;line-height:1.1}
+ #play #stage:has(#rcv) .sg.live{width:54px;height:54px}
+ #play #stage:has(#rcv) .sgw .sg{width:40px;height:40px}
+ #play #stage:has(#rcv) .prio{padding-block:3px}
+ #play #stage:has(#rcv) .prio .rc-weight{display:none}
+ #play #stage:has(#rcv) .ctrl .steer,#play #stage:has(#rcv) .ctrl .match{min-height:50px;padding-block:4px}
+ #play .pin:has(#mcv){padding-top:6px}
+ #play .pin:has(#mcv) .pbar{margin-bottom:6px;padding-block:2px}
+ #play #stage:has(#mcv){gap:8px}
+ #play #stage:has(#mcv) .hud{padding-block:5px}
+}
+/* R04 sweep fixes across the forty games (visual and touch only). */
+/* محقق القواعد: the premise panel had a fixed navy background under ink-coloured text (contrast 1.4:1). */
+html[data-shell-theme] #qp>div[style*="#102039"]{background:var(--game-board)!important;color:var(--game-ink)!important;border-color:var(--game-line)!important}
+/* العازف: seven keys reach 44px wide on a 390px phone. */
+#play .xpin:has(>.pkeys){padding-inline:6px!important}
+#play .pkeys{gap:3px!important;padding-inline:4px!important}
+#play .pkey{padding-inline:2px!important}
+/* Small controls reach the 44px touch minimum without changing what they show. */
+#stage .dx-tile{min-width:44px;min-height:44px}
+#stage #pk{min-height:44px!important}
+#stage :is(#xp,#xn){min-width:44px!important;min-height:44px!important}
+/* Short phones (height ≤ 720px, e.g. 375×667): tighter spacing so answer buttons sit on screen. Spacing only. */
+@media (max-height:720px){
+ #play .pin{padding-top:6px!important}
+ #play .pin .pbar{margin-bottom:6px!important}
+ #play #stage{gap:8px!important}
+ #play #stage>.hud{padding-block:5px!important}
+ #play #stage>.hud .sc{line-height:1.1}
+}
+#play .pkeys{padding-inline:2px!important}

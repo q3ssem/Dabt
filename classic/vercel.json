@@ -1,0 +1,6 @@
+{
+  "buildCommand": "node tools/build-static.mjs",
+  "installCommand": "echo no-install-needed",
+  "outputDirectory": "dist",
+  "framework": null
+}

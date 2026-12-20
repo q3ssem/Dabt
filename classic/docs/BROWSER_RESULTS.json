@@ -1,0 +1,1050 @@
+[
+  {
+    "width": 375,
+    "id": "dual",
+    "ready": true,
+    "start": true,
+    "state": {
+      "id": "dual",
+      "stage": "النقاط01-Backالتقدم1/22قارن بالخطوة 1 الماضية: الموقع؟ الحرف؟ أو كلاهماعالموقعالحرف",
+      "overflow": false
+    },
+    "errors": [],
+    "failed": []
+  },
+  {
+    "width": 375,
+    "id": "juggle",
+    "ready": true,
+    "start": true,
+    "state": {
+      "id": "juggle",
+      "stage": "النقاط0التقدمجولة 1/8احفظ أين ظهر كل رقم، ثم المس الدوائر بالترتيب 1، 2، 3…",
+      "overflow": false
+    },
+    "errors": [],
+    "failed": []
+  },
+  {
+    "width": 375,
+    "id": "crash",
+    "ready": true,
+    "start": true,
+    "state": {
+      "id": "crash",
+      "stage": "النقاط04 أشياءالتقدم1/12احفظ المشهد📚🏀🌶️✂️",
+      "overflow": false
+    },
+    "errors": [],
+    "failed": []
+  },
+  {
+    "width": 375,
+    "id": "loci",
+    "ready": true,
+    "start": true,
+    "state": {
+      "id": "loci",
+      "stage": "النقاط0التقدم5 أشياءامشِ في البيت وتخيّل كل شيء في مكانه بصورة غريبة ومبالغ فيها1المدخل✂️2المجلس3المطبخ4الصالة5غرفة النوم6الحمّام7المكتب8الح",
+      "overflow": false
+    },
+    "errors": [],
+    "failed": []
+  },
+  {
+    "width": 375,
+    "id": "faces",
+    "ready": true,
+    "start": true,
+    "state": {
+      "id": "faces",
+      "stage": "النقاط0التقدمتعارف 1/4اربط الاسم بـميزة لافتة في الوجه، وبمهنتهفهدمذيعلاحظ: الشماغ الأحمر",
+      "overflow": false
+    },
+    "errors": [],
+    "failed": []
+  },
+  {
+    "width": 375,
+    "id": "cards",
+    "ready": true,
+    "start": true,
+    "state": {
+      "id": "cards",
+      "stage": "بطاقاتياكتب ما تريد حفظه فعلًا: آية، رقم، اسم، معلومة عمل. سأعرضها عليك في أوقات تتباعد كلما ثبتت.\n     أضف البطاقةجرّب ببطاقات مثال\n     لا",
+      "overflow": false
+    },
+    "errors": [],
+    "failed": []
+  },
+  {
+    "width": 375,
+    "id": "mylist",
+    "ready": true,
+    "start": true,
+    "state": {
+      "id": "mylist",
+      "stage": "قائمتك الحقيقيةمقاضي، مهام، نقاط كلمة… اكتب كل شيء في سطر (من 3 إلى 9). سأوزعها على أماكن البيت وأعلّمك تثبيتها.\n   قائمتك\n   ابنِ قصر الذاك",
+      "overflow": false
+    },
+    "errors": [],
+    "failed": []
+  },
+  {
+    "width": 375,
+    "id": "pm",
+    "ready": true,
+    "start": true,
+    "state": {
+      "id": "pm",
+      "stage": "النقاط0التقدمالوقت مخفي👁 كم مضى؟زوجي أم فردي؟5زوجيفردي★ الإطار الذهبي⏱ مرّت 30 ثانية",
+      "overflow": false
+    },
+    "errors": [],
+    "failed": []
+  },
+  {
+    "width": 375,
+    "id": "piano",
+    "ready": true,
+    "start": true,
+    "state": {
+      "id": "piano",
+      "stage": "النقاط0طول 3التقدملحن 1/8استمع وراقب اللحن…دوريميفاصوللاسيأعد سماع اللحن",
+      "overflow": false
+    },
+    "errors": [],
+    "failed": []
+  },
+  {
+    "width": 375,
+    "id": "scene",
+    "ready": true,
+    "start": true,
+    "state": {
+      "id": "scene",
+      "stage": "النقاط0التقدممشاهدةراقب المشهد بكل تفاصيله: الأشخاص، الألوان، الأشياء، والترتيب✈️🦋☂️📦",
+      "overflow": false
+    },
+    "errors": [],
+    "failed": []
+  },
+  {
+    "width": 375,
+    "id": "symspan",
+    "ready": true,
+    "start": true,
+    "state": {
+      "id": "symspan",
+      "stage": "النقاط0طول 2التقدممجموعة 1/6هل الشكل متماثل يمينًا ويسارًا؟ (1/2)متماثلغير متماثل",
+      "overflow": false
+    },
+    "errors": [],
+    "failed": []
+  },
+  {
+    "width": 375,
+    "id": "revspan",
+    "ready": true,
+    "start": true,
+    "state": {
+      "id": "revspan",
+      "stage": "النقاط0الوقت90 ثالمستوى 1 / 6احفظ الأرقام التالية، ثم اخترها من الأخير إلى الأول.٢ ٩طول السلسلة: 2١ ٣٩ ٢٢ ٤٣ ٥",
+      "overflow": false
+    },
+    "errors": [],
+    "failed": []
+  },
+  {
+    "width": 375,
+    "id": "mmap",
+    "ready": true,
+    "start": true,
+    "state": {
+      "id": "mmap",
+      "stage": "النقاط0التقدمشبكة 1/6احفظ مكان كل شيء🎸🐫🧸",
+      "overflow": false
+    },
+    "errors": [],
+    "failed": []
+  },
+  {
+    "width": 375,
+    "id": "compass",
+    "ready": true,
+    "start": true,
+    "state": {
+      "id": "compass",
+      "stage": "النقاط0التقدمرحلة 1/6احفظ التعليماتقطار شرقًاثم قطار جنوبًاثم قطار شرقًاحفظتها",
+      "overflow": false
+    },
+    "errors": [],
+    "failed": []
+  },
+  {
+    "width": 375,
+    "id": "nav",
+    "ready": true,
+    "start": true,
+    "state": {
+      "id": "nav",
+      "stage": "النقاط0الوقتاحفظ الخريطة: المربع هو بدايتك، وزر النقاط بالترتيب من 1 إلى 212▲◀خريطة (1)▶▼حفظت الخريطة",
+      "overflow": false
+    },
+    "errors": [],
+    "failed": []
+  },
+  {
+    "width": 375,
+    "id": "fold",
+    "ready": true,
+    "start": true,
+    "state": {
+      "id": "fold",
+      "stage": "النقاط0الوقت120 ثالمستوى 1 / 6تُطوى الورقة ثم تُثقب. كيف ستبدو بعد فتحها؟\n    \n    الطيّة 1الثقب",
+      "overflow": false
+    },
+    "errors": [],
+    "failed": []
+  },
+  {
+    "width": 375,
+    "id": "matrix",
+    "ready": true,
+    "start": true,
+    "state": {
+      "id": "matrix",
+      "stage": "النقاط0الوقت90 ثالمستوى 1 / 5ما الشكل الذي يكمل المصفوفة؟؟",
+      "overflow": false
+    },
+    "errors": [],
+    "failed": []
+  },
+  {
+    "width": 375,
+    "id": "series",
+    "ready": true,
+    "start": true,
+    "state": {
+      "id": "series",
+      "stage": "النقاط0الوقت75 ثالمستوى 1 / 6ما الحرف التالي في السلسلة؟فقكلم؟ا ب ت ث ج ح خ د ذ ر ز س ش ص ض ط ظ ع غ ف ق ك ل م ن ه و يمنهو",
+      "overflow": false
+    },
+    "errors": [],
+    "failed": []
+  },
+  {
+    "width": 375,
+    "id": "xw",
+    "ready": true,
+    "start": true,
+    "state": {
+      "id": "xw",
+      "stage": "النقاط0التقدمالمستوى 1›1 أفقي: غطاء رأس أحمر وأبيض (4 حروف)‹1ش2م3ج4سابتثجحخدذرزسشصضطظعغفقكلمنهوية⌫كشف حرفتحقق",
+      "overflow": false
+    },
+    "errors": [],
+    "failed": []
+  },
+  {
+    "width": 375,
+    "id": "deduce",
+    "ready": true,
+    "start": true,
+    "state": {
+      "id": "deduce",
+      "stage": "النقاط0الوقت100 ثالمستوى 1 / 6اختر الاستنتاج الذي يلزم منطقياً فقط.كل النوارس طيور. وكل الطيور لها أجنحة.كل النوارس لها أجنحة.كل الطيور نوار",
+      "overflow": false
+    },
+    "errors": [],
+    "failed": []
+  },
+  {
+    "width": 375,
+    "id": "hawk",
+    "ready": true,
+    "start": true,
+    "state": {
+      "id": "hawk",
+      "stage": "النقاط01000 msالتقدمتعرّف على الطائر المختلف قبل أن يومضابحث عن هذابين هذهجناحاه في وضع مختلفجاهز",
+      "overflow": false
+    },
+    "errors": [],
+    "failed": []
+  },
+  {
+    "width": 375,
+    "id": "glance",
+    "ready": true,
+    "start": true,
+    "state": {
+      "id": "glance",
+      "stage": "النقاط0450 msالتقدم1/14ثبّت نظرك على المنتصف: ستومض أشياء في الأطراف+",
+      "overflow": false
+    },
+    "errors": [],
+    "failed": []
+  },
+  {
+    "width": 375,
+    "id": "dd",
+    "ready": true,
+    "start": true,
+    "state": {
+      "id": "dd",
+      "stage": "النقاط0400 msالتقدم1/18ثبّت نظرك على المنتصف+سيارةشاحنة",
+      "overflow": false
+    },
+    "errors": [],
+    "failed": []
+  },
+  {
+    "width": 375,
+    "id": "racer",
+    "ready": true,
+    "start": true,
+    "state": {
+      "id": "racer",
+      "stage": "النقاط0في المسار 100%الوقت60 ثاضغط عندوازن بين الطريق والإشارات◀إشارة!▶",
+      "overflow": false
+    },
+    "errors": [],
+    "failed": []
+  },
+  {
+    "width": 375,
+    "id": "steps",
+    "ready": true,
+    "start": true,
+    "state": {
+      "id": "steps",
+      "stage": "النقاط0الوقت75 ثيمين = زوجي · يسار = فردي · 5 = اثبتقف⟵خطوة يسار⟶خطوة يمينقف والجوال بيدك: مع كل رقم اخطُ بقدمك ثم المس الجهة. الرقم 5: لا ت",
+      "overflow": false
+    },
+    "errors": [],
+    "failed": []
+  },
+  {
+    "width": 375,
+    "id": "radar",
+    "ready": true,
+    "start": true,
+    "state": {
+      "id": "radar",
+      "stage": "النقاط0الوقت60 ثوضع المسح: راقب الشاشة كلها اضغطه اتركه",
+      "overflow": false
+    },
+    "errors": [],
+    "failed": []
+  },
+  {
+    "width": 375,
+    "id": "mot",
+    "ready": true,
+    "start": true,
+    "state": {
+      "id": "mot",
+      "stage": "النقاط0التقدمجولة 1/10احفظ الكرات المضيئة (3)",
+      "overflow": false
+    },
+    "errors": [],
+    "failed": []
+  },
+  {
+    "width": 375,
+    "id": "brake",
+    "ready": true,
+    "start": true,
+    "state": {
+      "id": "brake",
+      "stage": "النقاط0الوقت90 ثالمستوى 1 / 6اختر لون الحبر ولا تقرأ معنى الكلمة.أحمرأحمرأزرقأصفرأخضر",
+      "overflow": false
+    },
+    "errors": [],
+    "failed": []
+  },
+  {
+    "width": 375,
+    "id": "conf",
+    "ready": true,
+    "start": true,
+    "state": {
+      "id": "conf",
+      "stage": "النقاط0التقدم1/24أي مربع فيه نقاط أكثر؟◀ اليساراليمين ▶كم أنت متأكد؟50%60%70%80%90%100%",
+      "overflow": false
+    },
+    "errors": [],
+    "failed": []
+  },
+  {
+    "width": 375,
+    "id": "sw",
+    "ready": true,
+    "start": true,
+    "state": {
+      "id": "sw",
+      "stage": "النقاط0الوقت45 ثالمستوى 1 / 6السهم فوق الخط أم تحته؟→فوقتحت",
+      "overflow": false
+    },
+    "errors": [],
+    "failed": []
+  },
+  {
+    "width": 375,
+    "id": "dx_cargo",
+    "ready": true,
+    "start": true,
+    "state": {
+      "id": "dx_cargo",
+      "stage": "المهمة ١ من ٦المستوى ١ من ٦احفظ عدد الصناديق في السفينة، ثم تابع ٢ عمليات تحميل وتنزيل وحدّث العدد في ذهنك.⛵−١صناديق خرجتالمهمة التالية💡 تل",
+      "overflow": false
+    },
+    "errors": [],
+    "failed": []
+  },
+  {
+    "width": 375,
+    "id": "dx_pack",
+    "ready": true,
+    "start": true,
+    "state": {
+      "id": "dx_pack",
+      "stage": "المهمة ١ من ٦المستوى ١ من ٦اختر الألواح التي تملأ كل فجوة تمامًا، بلا زيادة ولا نقص.فجوة ٥الألواح المتاحة٣٣٢المهمة التالية💡 تلميح🔊",
+      "overflow": false
+    },
+    "errors": [],
+    "failed": []
+  },
+  {
+    "width": 375,
+    "id": "dx_sort",
+    "ready": true,
+    "start": true,
+    "state": {
+      "id": "dx_sort",
+      "stage": "المهمة ١ من ٦المستوى ١ من ٦صنّف كل قطعة بحسب القاعدة الظاهرة أعلى اللوحة. القاعدة تتبدل فجأة بين «اللون» و«الشكل»، فانتبه لها قبل كل قطعة.ال",
+      "overflow": false
+    },
+    "errors": [],
+    "failed": []
+  },
+  {
+    "width": 375,
+    "id": "dx_route",
+    "ready": true,
+    "start": true,
+    "state": {
+      "id": "dx_route",
+      "stage": "المهمة ١ من ٦المستوى ١ من ٦أوصل المستكشف إلى النجمة قبل أن تنتهي الخطوات. تحرّك إلى الخانات المجاورة وتجنب الصخور.الخطوات المتبقية: ٩🧭🪨🪨★",
+      "overflow": false
+    },
+    "errors": [],
+    "failed": []
+  },
+  {
+    "width": 375,
+    "id": "dx_memory",
+    "ready": true,
+    "start": true,
+    "state": {
+      "id": "dx_memory",
+      "stage": "المهمة ١ من ٦المستوى ١ من ٦راقب ومضات المنارة، ثم أعدها بالترتيب نفسه.راقب…أعد العرض مرة واحدةالمهمة التالية💡 تلميح🔊",
+      "overflow": false
+    },
+    "errors": [],
+    "failed": []
+  },
+  {
+    "width": 375,
+    "id": "dx_balance",
+    "ready": true,
+    "start": true,
+    "state": {
+      "id": "dx_balance",
+      "stage": "المهمة ١ من ٦المستوى ١ من ٦وازن الميزان: اختر أوزانًا مجموعها ١٧ تمامًا.١٧٠٥٦٩٨المهمة التالية💡 تلميح🔊",
+      "overflow": false
+    },
+    "errors": [],
+    "failed": []
+  },
+  {
+    "width": 375,
+    "id": "dx_turn",
+    "ready": true,
+    "start": true,
+    "state": {
+      "id": "dx_turn",
+      "stage": "المهمة ١ من ٦المستوى ١ من ٦المستكشف يتجه نحو الشمال، ثم يدور كما في القائمة. إلى أين يتجه في النهاية؟⬆↷ يمين↶ يسار↑ الشمال→ الشرق↓ الجنوب← ا",
+      "overflow": false
+    },
+    "errors": [],
+    "failed": []
+  },
+  {
+    "width": 375,
+    "id": "dx_order",
+    "ready": true,
+    "start": true,
+    "state": {
+      "id": "dx_order",
+      "stage": "المهمة ١ من ٦المستوى ١ من ٦اكتب خطة الحركة كاملة ثم نفّذها دفعة واحدة: تقدّم أو دُر يمينًا أو يسارًا حتى تصل العربة إلى الجوهرة دون أن تصطدم",
+      "overflow": false
+    },
+    "errors": [],
+    "failed": []
+  },
+  {
+    "width": 375,
+    "id": "dx_signal",
+    "ready": true,
+    "start": true,
+    "state": {
+      "id": "dx_signal",
+      "stage": "المهمة ١ من ٦المستوى ١ من ٦اعبر الحلقات الدوارة من الخارج إلى الداخل. اضغط «اعبر» فقط حين تكون فجوة الحلقة التالية أمام المسبار.اعبر ▲المهمة",
+      "overflow": false
+    },
+    "errors": [],
+    "failed": []
+  },
+  {
+    "width": 375,
+    "id": "dx_search",
+    "ready": true,
+    "start": true,
+    "state": {
+      "id": "dx_search",
+      "stage": "المهمة ١ من ٦المستوى ١ من ٦جد القطعة الوحيدة المطابقة للنموذج خلال ١٢ ثانية. بقية القطع تشبهها في اللون أو الشكل فقط.●النموذج المطلوب●▲●●●▲▲",
+      "overflow": false
+    },
+    "errors": [],
+    "failed": []
+  },
+  {
+    "width": 375,
+    "shellBytes": 0
+  },
+  {
+    "width": 430,
+    "id": "dual",
+    "ready": true,
+    "start": true,
+    "state": {
+      "id": "dual",
+      "stage": "النقاط01-Backالتقدم1/22قارن بالخطوة 1 الماضية: الموقع؟ الحرف؟ أو كلاهمامالموقعالحرف",
+      "overflow": false
+    },
+    "errors": [],
+    "failed": []
+  },
+  {
+    "width": 430,
+    "id": "juggle",
+    "ready": true,
+    "start": true,
+    "state": {
+      "id": "juggle",
+      "stage": "النقاط0التقدمجولة 1/8احفظ أين ظهر كل رقم، ثم المس الدوائر بالترتيب 1، 2، 3…",
+      "overflow": false
+    },
+    "errors": [],
+    "failed": []
+  },
+  {
+    "width": 430,
+    "id": "crash",
+    "ready": true,
+    "start": true,
+    "state": {
+      "id": "crash",
+      "stage": "النقاط04 أشياءالتقدم1/12احفظ المشهد🍉⚽☕🔦",
+      "overflow": false
+    },
+    "errors": [],
+    "failed": []
+  },
+  {
+    "width": 430,
+    "id": "loci",
+    "ready": true,
+    "start": true,
+    "state": {
+      "id": "loci",
+      "stage": "النقاط0التقدم5 أشياءامشِ في البيت وتخيّل كل شيء في مكانه بصورة غريبة ومبالغ فيها1المدخل☕2المجلس3المطبخ4الصالة5غرفة النوم6الحمّام7المكتب8الحد",
+      "overflow": false
+    },
+    "errors": [],
+    "failed": []
+  },
+  {
+    "width": 430,
+    "id": "faces",
+    "ready": true,
+    "start": true,
+    "state": {
+      "id": "faces",
+      "stage": "النقاط0التقدمتعارف 1/4اربط الاسم بـميزة لافتة في الوجه، وبمهنتهسلطانمهندسلاحظ: الطاقية البيضاء",
+      "overflow": false
+    },
+    "errors": [],
+    "failed": []
+  },
+  {
+    "width": 430,
+    "id": "cards",
+    "ready": true,
+    "start": true,
+    "state": {
+      "id": "cards",
+      "stage": "بطاقاتياكتب ما تريد حفظه فعلًا: آية، رقم، اسم، معلومة عمل. سأعرضها عليك في أوقات تتباعد كلما ثبتت.\n     أضف البطاقةجرّب ببطاقات مثال\n     لا",
+      "overflow": false
+    },
+    "errors": [],
+    "failed": []
+  },
+  {
+    "width": 430,
+    "id": "mylist",
+    "ready": true,
+    "start": true,
+    "state": {
+      "id": "mylist",
+      "stage": "قائمتك الحقيقيةمقاضي، مهام، نقاط كلمة… اكتب كل شيء في سطر (من 3 إلى 9). سأوزعها على أماكن البيت وأعلّمك تثبيتها.\n   قائمتك\n   ابنِ قصر الذاك",
+      "overflow": false
+    },
+    "errors": [],
+    "failed": []
+  },
+  {
+    "width": 430,
+    "id": "pm",
+    "ready": true,
+    "start": true,
+    "state": {
+      "id": "pm",
+      "stage": "النقاط0التقدمالوقت مخفي👁 كم مضى؟زوجي أم فردي؟3زوجيفردي★ الإطار الذهبي⏱ مرّت 30 ثانية",
+      "overflow": false
+    },
+    "errors": [],
+    "failed": []
+  },
+  {
+    "width": 430,
+    "id": "piano",
+    "ready": true,
+    "start": true,
+    "state": {
+      "id": "piano",
+      "stage": "النقاط0طول 3التقدملحن 1/8استمع وراقب اللحن…دوريميفاصوللاسيأعد سماع اللحن",
+      "overflow": false
+    },
+    "errors": [],
+    "failed": []
+  },
+  {
+    "width": 430,
+    "id": "scene",
+    "ready": true,
+    "start": true,
+    "state": {
+      "id": "scene",
+      "stage": "النقاط0التقدممشاهدةراقب المشهد بكل تفاصيله: الأشخاص، الألوان، الأشياء، والترتيب✈️✈️📦🍎",
+      "overflow": false
+    },
+    "errors": [],
+    "failed": []
+  },
+  {
+    "width": 430,
+    "id": "symspan",
+    "ready": true,
+    "start": true,
+    "state": {
+      "id": "symspan",
+      "stage": "النقاط0طول 2التقدممجموعة 1/6هل الشكل متماثل يمينًا ويسارًا؟ (1/2)متماثلغير متماثل",
+      "overflow": false
+    },
+    "errors": [],
+    "failed": []
+  },
+  {
+    "width": 430,
+    "id": "revspan",
+    "ready": true,
+    "start": true,
+    "state": {
+      "id": "revspan",
+      "stage": "النقاط0الوقت90 ثالمستوى 1 / 6احفظ الأرقام التالية، ثم اخترها من الأخير إلى الأول.٩ ٢طول السلسلة: 2٤ ٢٢ ٩٣ ١٥ ٣",
+      "overflow": false
+    },
+    "errors": [],
+    "failed": []
+  },
+  {
+    "width": 430,
+    "id": "mmap",
+    "ready": true,
+    "start": true,
+    "state": {
+      "id": "mmap",
+      "stage": "النقاط0التقدمشبكة 1/6احفظ مكان كل شيء☕🐠🌵",
+      "overflow": false
+    },
+    "errors": [],
+    "failed": []
+  },
+  {
+    "width": 430,
+    "id": "compass",
+    "ready": true,
+    "start": true,
+    "state": {
+      "id": "compass",
+      "stage": "النقاط0التقدمرحلة 1/6احفظ التعليماتقطار جنوبًاثم قطار غربًاثم قطار شمالًاحفظتها",
+      "overflow": false
+    },
+    "errors": [],
+    "failed": []
+  },
+  {
+    "width": 430,
+    "id": "nav",
+    "ready": true,
+    "start": true,
+    "state": {
+      "id": "nav",
+      "stage": "النقاط0الوقتاحفظ الخريطة: المربع هو بدايتك، وزر النقاط بالترتيب من 1 إلى 212▲◀خريطة (1)▶▼حفظت الخريطة",
+      "overflow": false
+    },
+    "errors": [],
+    "failed": []
+  },
+  {
+    "width": 430,
+    "id": "fold",
+    "ready": true,
+    "start": true,
+    "state": {
+      "id": "fold",
+      "stage": "النقاط0الوقت120 ثالمستوى 1 / 6تُطوى الورقة ثم تُثقب. كيف ستبدو بعد فتحها؟\n    \n    الطيّة 1الثقب",
+      "overflow": false
+    },
+    "errors": [],
+    "failed": []
+  },
+  {
+    "width": 430,
+    "id": "matrix",
+    "ready": true,
+    "start": true,
+    "state": {
+      "id": "matrix",
+      "stage": "النقاط0الوقت90 ثالمستوى 1 / 5ما الشكل الذي يكمل المصفوفة؟؟",
+      "overflow": false
+    },
+    "errors": [],
+    "failed": []
+  },
+  {
+    "width": 430,
+    "id": "series",
+    "ready": true,
+    "start": true,
+    "state": {
+      "id": "series",
+      "stage": "النقاط0الوقت75 ثالمستوى 1 / 6ما الحرف التالي في السلسلة؟خدذرز؟ا ب ت ث ج ح خ د ذ ر ز س ش ص ض ط ظ ع غ ف ق ك ل م ن ه و يزسشص",
+      "overflow": false
+    },
+    "errors": [],
+    "failed": []
+  },
+  {
+    "width": 430,
+    "id": "xw",
+    "ready": true,
+    "start": true,
+    "state": {
+      "id": "xw",
+      "stage": "النقاط0التقدمالمستوى 1›1 أفقي: غطاء رأس أحمر وأبيض (4 حروف)‹1ش2م3ج4سابتثجحخدذرزسشصضطظعغفقكلمنهوية⌫كشف حرفتحقق",
+      "overflow": false
+    },
+    "errors": [],
+    "failed": []
+  },
+  {
+    "width": 430,
+    "id": "deduce",
+    "ready": true,
+    "start": true,
+    "state": {
+      "id": "deduce",
+      "stage": "النقاط0الوقت100 ثالمستوى 1 / 6اختر الاستنتاج الذي يلزم منطقياً فقط.إذا كان الشكل مربعاً فهو رباعي الأضلاع. هذا الشكل ليس رباعي الأضلاع.كل رب",
+      "overflow": false
+    },
+    "errors": [],
+    "failed": []
+  },
+  {
+    "width": 430,
+    "id": "hawk",
+    "ready": true,
+    "start": true,
+    "state": {
+      "id": "hawk",
+      "stage": "النقاط01000 msالتقدمتعرّف على الطائر المختلف قبل أن يومضابحث عن هذابين هذهجناحاه في وضع مختلفجاهز",
+      "overflow": false
+    },
+    "errors": [],
+    "failed": []
+  },
+  {
+    "width": 430,
+    "id": "glance",
+    "ready": true,
+    "start": true,
+    "state": {
+      "id": "glance",
+      "stage": "النقاط0450 msالتقدم1/14ثبّت نظرك على المنتصف: ستومض أشياء في الأطراف+",
+      "overflow": false
+    },
+    "errors": [],
+    "failed": []
+  },
+  {
+    "width": 430,
+    "id": "dd",
+    "ready": true,
+    "start": true,
+    "state": {
+      "id": "dd",
+      "stage": "النقاط0400 msالتقدم1/18ثبّت نظرك على المنتصف+سيارةشاحنة",
+      "overflow": false
+    },
+    "errors": [],
+    "failed": []
+  },
+  {
+    "width": 430,
+    "id": "racer",
+    "ready": true,
+    "start": true,
+    "state": {
+      "id": "racer",
+      "stage": "النقاط0في المسار 100%الوقت60 ثاضغط عندوازن بين الطريق والإشارات◀إشارة!▶",
+      "overflow": false
+    },
+    "errors": [],
+    "failed": []
+  },
+  {
+    "width": 430,
+    "id": "steps",
+    "ready": true,
+    "start": true,
+    "state": {
+      "id": "steps",
+      "stage": "النقاط0الوقت75 ثيمين = زوجي · يسار = فردي · 5 = اثبتقف⟵خطوة يسار⟶خطوة يمينقف والجوال بيدك: مع كل رقم اخطُ بقدمك ثم المس الجهة. الرقم 5: لا ت",
+      "overflow": false
+    },
+    "errors": [],
+    "failed": []
+  },
+  {
+    "width": 430,
+    "id": "radar",
+    "ready": true,
+    "start": true,
+    "state": {
+      "id": "radar",
+      "stage": "النقاط0الوقت60 ثوضع المسح: راقب الشاشة كلها اضغطه اتركه",
+      "overflow": false
+    },
+    "errors": [],
+    "failed": []
+  },
+  {
+    "width": 430,
+    "id": "mot",
+    "ready": true,
+    "start": true,
+    "state": {
+      "id": "mot",
+      "stage": "النقاط0التقدمجولة 1/10احفظ الكرات المضيئة (3)",
+      "overflow": false
+    },
+    "errors": [],
+    "failed": []
+  },
+  {
+    "width": 430,
+    "id": "brake",
+    "ready": true,
+    "start": true,
+    "state": {
+      "id": "brake",
+      "stage": "النقاط0الوقت90 ثالمستوى 1 / 6اختر لون الحبر ولا تقرأ معنى الكلمة.أحمرأحمرأخضرأزرقأصفر",
+      "overflow": false
+    },
+    "errors": [],
+    "failed": []
+  },
+  {
+    "width": 430,
+    "id": "conf",
+    "ready": true,
+    "start": true,
+    "state": {
+      "id": "conf",
+      "stage": "النقاط0التقدم1/24أي مربع فيه نقاط أكثر؟◀ اليساراليمين ▶كم أنت متأكد؟50%60%70%80%90%100%",
+      "overflow": false
+    },
+    "errors": [],
+    "failed": []
+  },
+  {
+    "width": 430,
+    "id": "sw",
+    "ready": true,
+    "start": true,
+    "state": {
+      "id": "sw",
+      "stage": "النقاط0الوقت45 ثالمستوى 1 / 6دائرة أم مربع؟دائرةمربع",
+      "overflow": false
+    },
+    "errors": [],
+    "failed": []
+  },
+  {
+    "width": 430,
+    "id": "dx_cargo",
+    "ready": true,
+    "start": true,
+    "state": {
+      "id": "dx_cargo",
+      "stage": "المهمة ١ من ٦المستوى ١ من ٦احفظ عدد الصناديق في السفينة، ثم تابع ٢ عمليات تحميل وتنزيل وحدّث العدد في ذهنك.⛵+١صناديق دخلتالمهمة التالية💡 تل",
+      "overflow": false
+    },
+    "errors": [],
+    "failed": []
+  },
+  {
+    "width": 430,
+    "id": "dx_pack",
+    "ready": true,
+    "start": true,
+    "state": {
+      "id": "dx_pack",
+      "stage": "المهمة ١ من ٦المستوى ١ من ٦اختر الألواح التي تملأ كل فجوة تمامًا، بلا زيادة ولا نقص.فجوة ٥الألواح المتاحة١٢٣المهمة التالية💡 تلميح🔊",
+      "overflow": false
+    },
+    "errors": [],
+    "failed": []
+  },
+  {
+    "width": 430,
+    "id": "dx_sort",
+    "ready": true,
+    "start": true,
+    "state": {
+      "id": "dx_sort",
+      "stage": "المهمة ١ من ٦المستوى ١ من ٦صنّف كل قطعة بحسب القاعدة الظاهرة أعلى اللوحة. القاعدة تتبدل فجأة بين «اللون» و«الشكل»، فانتبه لها قبل كل قطعة.ال",
+      "overflow": false
+    },
+    "errors": [],
+    "failed": []
+  },
+  {
+    "width": 430,
+    "id": "dx_route",
+    "ready": true,
+    "start": true,
+    "state": {
+      "id": "dx_route",
+      "stage": "المهمة ١ من ٦المستوى ١ من ٦أوصل المستكشف إلى النجمة قبل أن تنتهي الخطوات. تحرّك إلى الخانات المجاورة وتجنب الصخور.الخطوات المتبقية: ٩🧭🪨🪨\ud83e",
+      "overflow": false
+    },
+    "errors": [],
+    "failed": []
+  },
+  {
+    "width": 430,
+    "id": "dx_memory",
+    "ready": true,
+    "start": true,
+    "state": {
+      "id": "dx_memory",
+      "stage": "المهمة ١ من ٦المستوى ١ من ٦راقب ومضات المنارة، ثم أعدها بالترتيب نفسه.راقب…أعد العرض مرة واحدةالمهمة التالية💡 تلميح🔊",
+      "overflow": false
+    },
+    "errors": [],
+    "failed": []
+  },
+  {
+    "width": 430,
+    "id": "dx_balance",
+    "ready": true,
+    "start": true,
+    "state": {
+      "id": "dx_balance",
+      "stage": "المهمة ١ من ٦المستوى ١ من ٦وازن الميزان: اختر أوزانًا مجموعها ٩ تمامًا.٩٠٥٤٣٧المهمة التالية💡 تلميح🔊",
+      "overflow": false
+    },
+    "errors": [],
+    "failed": []
+  },
+  {
+    "width": 430,
+    "id": "dx_turn",
+    "ready": true,
+    "start": true,
+    "state": {
+      "id": "dx_turn",
+      "stage": "المهمة ١ من ٦المستوى ١ من ٦المستكشف يتجه نحو الشمال، ثم يدور كما في القائمة. إلى أين يتجه في النهاية؟⬆↷ يمين↶ يسار↑ الشمال→ الشرق↓ الجنوب← ا",
+      "overflow": false
+    },
+    "errors": [],
+    "failed": []
+  },
+  {
+    "width": 430,
+    "id": "dx_order",
+    "ready": true,
+    "start": true,
+    "state": {
+      "id": "dx_order",
+      "stage": "المهمة ١ من ٦المستوى ١ من ٦اكتب خطة الحركة كاملة ثم نفّذها دفعة واحدة: تقدّم أو دُر يمينًا أو يسارًا حتى تصل العربة إلى الجوهرة دون أن تصطدم",
+      "overflow": false
+    },
+    "errors": [],
+    "failed": []
+  },
+  {
+    "width": 430,
+    "id": "dx_signal",
+    "ready": true,
+    "start": true,
+    "state": {
+      "id": "dx_signal",
+      "stage": "المهمة ١ من ٦المستوى ١ من ٦اعبر الحلقات الدوارة من الخارج إلى الداخل. اضغط «اعبر» فقط حين تكون فجوة الحلقة التالية أمام المسبار.اعبر ▲المهمة",
+      "overflow": false
+    },
+    "errors": [],
+    "failed": []
+  },
+  {
+    "width": 430,
+    "id": "dx_search",
+    "ready": true,
+    "start": true,
+    "state": {
+      "id": "dx_search",
+      "stage": "المهمة ١ من ٦المستوى ١ من ٦جد القطعة الوحيدة المطابقة للنموذج خلال ١٢ ثانية. بقية القطع تشبهها في اللون أو الشكل فقط.●النموذج المطلوب▲●▲●●●●",
+      "overflow": false
+    },
+    "errors": [],
+    "failed": []
+  },
+  {
+    "width": 430,
+    "shellBytes": 0
+  }
+]

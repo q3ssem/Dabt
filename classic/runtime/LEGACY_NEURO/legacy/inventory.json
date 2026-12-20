@@ -1,0 +1,138 @@
+{
+  "original_inline_sha256": [
+    "fa6c96af51ecf7e17442365131dd8b0338dd24975b2e2643edfa415aa49dfa18"
+  ],
+  "brain": [
+    {
+      "id": "dual",
+      "name": "الثنائي N-Back"
+    },
+    {
+      "id": "juggle",
+      "name": "الأرقام الطائرة"
+    },
+    {
+      "id": "crash",
+      "name": "الدخيل"
+    },
+    {
+      "id": "loci",
+      "name": "قصر الذاكرة"
+    },
+    {
+      "id": "faces",
+      "name": "الأسماء والوجوه"
+    },
+    {
+      "id": "cards",
+      "name": "بطاقاتي"
+    },
+    {
+      "id": "mylist",
+      "name": "قصر ذاكرتك"
+    },
+    {
+      "id": "pm",
+      "name": "لا تنسَ!"
+    },
+    {
+      "id": "mmap",
+      "name": "الخريطة المقلوبة"
+    },
+    {
+      "id": "compass",
+      "name": "البوصلة"
+    },
+    {
+      "id": "nav",
+      "name": "الملّاح"
+    },
+    {
+      "id": "delay",
+      "name": "التذكر المؤجل"
+    },
+    {
+      "id": "fold",
+      "name": "طيّ الورق"
+    },
+    {
+      "id": "matrix",
+      "name": "المصفوفات"
+    },
+    {
+      "id": "series",
+      "name": "سلاسل الأنماط"
+    },
+    {
+      "id": "xw",
+      "name": "الكلمات المتقاطعة"
+    },
+    {
+      "id": "hawk",
+      "name": "عين الصقر"
+    },
+    {
+      "id": "piano",
+      "name": "العازف"
+    },
+    {
+      "id": "scene",
+      "name": "التفاصيل الدقيقة"
+    },
+    {
+      "id": "symspan",
+      "name": "المرآة والمواقع"
+    },
+    {
+      "id": "glance",
+      "name": "لمحة العين"
+    },
+    {
+      "id": "dd",
+      "name": "القرار المزدوج"
+    },
+    {
+      "id": "racer",
+      "name": "السائق اليقظ"
+    },
+    {
+      "id": "steps",
+      "name": "الخطوات الذكية"
+    },
+    {
+      "id": "radar",
+      "name": "الرادار"
+    },
+    {
+      "id": "mot",
+      "name": "تتبع الكرات"
+    },
+    {
+      "id": "conf",
+      "name": "متأكد؟"
+    },
+    {
+      "id": "sw",
+      "name": "القاعدة المتغيرة"
+    },
+    {
+      "id": "brake",
+      "name": "مكبح الاستجابة"
+    },
+    {
+      "id": "revspan",
+      "name": "الذاكرة العكسية"
+    },
+    {
+      "id": "deduce",
+      "name": "محقق القواعد"
+    }
+  ],
+  "puzzles": [],
+  "preserved_files": {
+    "upgrade/mech.js": "560241805ae2bde74d27e02c3c08bf539a4cf0aa3b93618b2698d465a4de892c",
+    "upgrade/core.js": "f3c33486519a0396e595aec7c0dd486eea15c6550fd56f43b87d9998d5eb759f",
+    "upgrade/app.js": "42ea657676b94c3f8e15cd5230b43afabd9bd25ce7b105bb71dd479acae27217",
+    "upgrade/games.js": "90ac2753fe2896094ac99d6e7febb4d7a2edf4e56370c0ec05104fccdef032f3"
+  }
+}
