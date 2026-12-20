@@ -30,7 +30,8 @@ function authoredView(L,engine,act,play,listen,stage){
   const D=stage.art.dir,mine=stage.id,late=(p,apply)=>load(p).then(u=>{if(board.dataset.stage===mine)apply(u)},()=>{});
   const art=(p,cls='')=>{let i=document.createElement('img');i.className=cls;i.alt='';i.draggable=false;late(D+p,u=>{i.src=u});return i};
   board.className='reef-r31';board.dataset.stage=mine;root.classList.add('r31');
-  late(D+'L01_scene.webp',u=>root.style.setProperty('--r31-scene',`url("${u}")`));
+  // Share the host scene's identical bytes without changing either layer's geometry.
+  late('assets/experience/art/L01_scene.webp',u=>root.style.setProperty('--r31-scene',`url("${u}")`));
   for(const [k,f] of [['hint','R31_hint'],['undo','R31_undo'],['reset','R31_reset']])late(D+f+'.webp',u=>root.style.setProperty('--r31-'+k,`url("${u}")`));
   const grid=document.createElement('div');grid.className='reef';board.append(grid);
   for(let p=0;p<L.cols*L.rows;p++){let c=document.createElement('div');c.className='cell';c.dataset.cell=p;if(L.rocks.includes(p))c.append(art(L.rocks.indexOf(p)%2?'L02_purple_reef.webp':'L02_red_reef.webp','reefrock'));if(p===L.goal)c.append(art('L02_bay.webp','cove'));grid.append(c);}

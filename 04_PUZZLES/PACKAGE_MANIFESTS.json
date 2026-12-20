@@ -11987,8 +11987,8 @@
         },
         {
           "path": "04_PUZZLES/dragonwar1/072/view.mjs",
-          "sha256": "6a88f31fafd9a9df830ee0b6a9c4c74db2639156d5b77c4d8ae85c17579f9cfe",
-          "bytes": 14536
+          "sha256": "ff77527a48960a669779121ab2e5fedfa5832067275e60681e25bce0ea32514f",
+          "bytes": 14642
         },
         {
           "path": "04_PUZZLES/dragonwar1/072/engine.js",
@@ -12421,11 +12421,6 @@
           "path": "04_PUZZLES/dragonwar1/072/assets/f100/sprites/wooden_pile.webp",
           "sha256": "07b8593e1b29e3b18348742ea59af6e2de74134f485be3b089dd906368e92728",
           "bytes": 96304
-        },
-        {
-          "path": "04_PUZZLES/dragonwar1/072/assets/r31/L01_scene.webp",
-          "sha256": "b1732a6774f3826f4166852f741a24694f65c2e1aa506ecdf6601abd5102aeaa",
-          "bytes": 2101564
         },
         {
           "path": "04_PUZZLES/dragonwar1/072/assets/r31/L02_bay.webp",
