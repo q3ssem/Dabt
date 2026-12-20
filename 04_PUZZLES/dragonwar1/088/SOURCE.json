@@ -4,6 +4,6 @@
   "artRevision": "ATLAS_R02_REBUILT_REVIEW",
   "bankId": "ATLAS_R01",
   "sourceSha256": "0df748c78c1aa737f24f813768b5de83115e8d79139524e55b8c85ae6b06fb9f",
-  "scope": "PRIVATE_REVIEW_PILOT_ONE_STAGE",
+  "scope": "PRIVATE_REVIEW_TEN_STAGES",
   "catalogueEnabled": false
 }

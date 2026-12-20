@@ -14,6 +14,6 @@ export const styles=`
 .atlas-bar{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .55rem}.atlas-panel{padding:.6rem;border:1px solid #698c79;border-radius:.55rem;background:#fffdf6}
 .atlas-evidence{width:62px;height:62px;object-fit:contain;float:inline-start;margin-inline-end:.45rem}.atlas-status{min-height:1.6em;color:#2a483e}
 .atlas-choose{display:flex;gap:.45rem;flex-wrap:wrap;align-items:center}.atlas-choose label{white-space:nowrap}
-.atlas-stage-tile[aria-current=true]{background:#164f47;color:white}.atlas-journal li{margin-block:.4rem}.atlas-won{color:#14543e}
+.atlas-stage-menu{display:flex;flex-wrap:wrap;gap:.35rem;margin-block:.6rem}.atlas-stage-tile{min-width:44px}.atlas-stage-tile[aria-current=true]{background:#164f47;color:white}.atlas-journal li{margin-block:.4rem}.atlas-won{color:#14543e}
 @media (prefers-reduced-motion: reduce){*{scroll-behavior:auto!important}}
 `;
