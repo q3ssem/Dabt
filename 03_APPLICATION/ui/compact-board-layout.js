@@ -8,10 +8,10 @@ const family = {
  '058':['#app','header','P17'], '062':['#app','header','P21'],'030':['section.shell','.head','P24'],
  '071':['#app','header','P29'],'059':['#app','header','P30'],'077':['#app','header','P32'],
  '039':['#app','header','P36'],'061':['#app','header','P41'],'051':['#app','header','P52'],
- '033':['main','.head','P53'],'019':['#app','header','P63'],'020':['#app','header','P65'],
- '009':['#app','header','P69'],'006':['#puzzle','header','P71'],'022':['#app','header','P72'],
- '023':['#app','header','P74'],'041':['#app','header','P62'],'018':['.page','header','P64'],
- '025':['#app','header','P68'],'079':['#app','header','P42'],'032':['main','header','P10'],
+ '033':['main','.head','P53'],'020':['#app','header','P64'],
+ '009':['#app','header','P68'],'006':['#puzzle','header','P70'],'022':['#app','header','P71'],
+ '023':['#app','header','P73'],'041':['#app','header','P62'],'018':['.page','header','P63'],
+ '025':['#app','header','P67'],'079':['#app','header','P42'],'032':['main','header','P10'],
  '021':['#app','header','P40'],'070':['#app','header','P31'],'027':['#app','header','P19']
 };
 const custom = Object.freeze({pz_door:'027',pz_tan:'058', pz_ice:'030',pz_untangle:'062',pz_lock:'032'});

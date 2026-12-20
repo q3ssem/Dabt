@@ -1363,8 +1363,8 @@
         },
         {
           "path": "03_APPLICATION/ui/compact-board-layout.js",
-          "bytes": 10932,
-          "sha256": "4261e4ef2b2485d9e12d143595176741e8956a2d550c5db6ca7f5b240415151e"
+          "bytes": 10902,
+          "sha256": "7abee6815c27836f66bf66a1d4fb8b0cb4efeab54d7ab18fb7108521a44b8115"
         },
         {
           "path": "03_APPLICATION/ui/compact-extensions.js",
@@ -1374,7 +1374,7 @@
         {
           "path": "03_APPLICATION/ui/compact-extra-boards.js",
           "bytes": 1959,
-          "sha256": "1e2ee4166fc0b8e458a9a4f7f3276a51ea3bd39d2169206bddec5bb41ada4ac8"
+          "sha256": "39485cc5060d3ba3436cbd3b2c420623e4fabffea8585ef14cdf7dff750ad79d"
         },
         {
           "path": "03_APPLICATION/ui/compact-special-boards.js",
@@ -3102,7 +3102,7 @@
           "sha256": "5ddd5faeaf663aebc6ea57c4afa27163c9145e4fdd20a580cfd5ed048e15b349"
         }
       ],
-      "totalBytes": 37525232
+      "totalBytes": 37525202
     },
     {
       "id": "brain",
@@ -4465,8 +4465,8 @@
         },
         {
           "path": "03_APPLICATION/ui/compact-board-layout.js",
-          "bytes": 10932,
-          "sha256": "4261e4ef2b2485d9e12d143595176741e8956a2d550c5db6ca7f5b240415151e"
+          "bytes": 10902,
+          "sha256": "7abee6815c27836f66bf66a1d4fb8b0cb4efeab54d7ab18fb7108521a44b8115"
         },
         {
           "path": "03_APPLICATION/ui/compact-extensions.js",
@@ -4476,7 +4476,7 @@
         {
           "path": "03_APPLICATION/ui/compact-extra-boards.js",
           "bytes": 1959,
-          "sha256": "1e2ee4166fc0b8e458a9a4f7f3276a51ea3bd39d2169206bddec5bb41ada4ac8"
+          "sha256": "39485cc5060d3ba3436cbd3b2c420623e4fabffea8585ef14cdf7dff750ad79d"
         },
         {
           "path": "03_APPLICATION/ui/compact-special-boards.js",
@@ -8819,7 +8819,7 @@
           "sha256": "b01995cd0550266c323f39733730df55afe1c1eece81d524f8218d66cf02c855"
         }
       ],
-      "totalBytes": 62533792
+      "totalBytes": 62533762
     },
     {
       "id": "athran",
@@ -10182,8 +10182,8 @@
         },
         {
           "path": "03_APPLICATION/ui/compact-board-layout.js",
-          "bytes": 10932,
-          "sha256": "4261e4ef2b2485d9e12d143595176741e8956a2d550c5db6ca7f5b240415151e"
+          "bytes": 10902,
+          "sha256": "7abee6815c27836f66bf66a1d4fb8b0cb4efeab54d7ab18fb7108521a44b8115"
         },
         {
           "path": "03_APPLICATION/ui/compact-extensions.js",
@@ -10193,7 +10193,7 @@
         {
           "path": "03_APPLICATION/ui/compact-extra-boards.js",
           "bytes": 1959,
-          "sha256": "1e2ee4166fc0b8e458a9a4f7f3276a51ea3bd39d2169206bddec5bb41ada4ac8"
+          "sha256": "39485cc5060d3ba3436cbd3b2c420623e4fabffea8585ef14cdf7dff750ad79d"
         },
         {
           "path": "03_APPLICATION/ui/compact-special-boards.js",
@@ -12891,7 +12891,7 @@
           "sha256": "b5cc926c5ac3192aaffe82c33d6cf16faa2f5ae68e2ef3741f3ea41066380a6f"
         }
       ],
-      "totalBytes": 109813443
+      "totalBytes": 109813413
     }
   ]
 }

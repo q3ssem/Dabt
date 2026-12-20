@@ -1,4 +1,4 @@
-// Narrow portrait refinements for native boards 009/P69 and 006/P71 only.
+// Narrow portrait refinements for native boards 009/P68 and 006/P70 only.
 const css=Object.freeze({
   '009': `@media (max-width:480px) and (max-height:750px){
 main#app.compact-header>header{display:flex!important;flex-direction:row!important;justify-content:space-between;align-items:center!important;min-height:var(--runtime-touch,44px)!important;height:auto!important}

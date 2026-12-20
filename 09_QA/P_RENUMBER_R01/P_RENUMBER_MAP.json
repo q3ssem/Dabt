@@ -1,0 +1,538 @@
+{
+ "schema": 1,
+ "note": "P63 (pz_aroot) was removed on 2026-12-19. On 2026-12-20 P64-P77 each moved down one to close the gap. Folder numbers, puzzle ids and save keys did not change.",
+ "rows": [
+  {
+   "old": "P01",
+   "new": "P01",
+   "id": "pz_acity",
+   "name": "المدينة الحية",
+   "folder": "014"
+  },
+  {
+   "old": "P02",
+   "new": "P02",
+   "id": "pz_pmaze",
+   "name": "المتاهة الدوارة",
+   "folder": "048"
+  },
+  {
+   "old": "P03",
+   "new": "P03",
+   "id": "pz_yhold",
+   "name": "السفينة الغارقة",
+   "folder": "075"
+  },
+  {
+   "old": "P04",
+   "new": "P04",
+   "id": "pz_pclock",
+   "name": "برج الساعات",
+   "folder": "035"
+  },
+  {
+   "old": "P05",
+   "new": "P05",
+   "id": "pz_ydoor",
+   "name": "باب المعبد",
+   "folder": "074"
+  },
+  {
+   "old": "P06",
+   "new": "P06",
+   "id": "pz_alight",
+   "name": "P06 — مجمد؛ الاسم غير مثبت في سجل W01",
+   "folder": "012"
+  },
+  {
+   "old": "P07",
+   "new": "P07",
+   "id": "pz_rid",
+   "name": "الصناديق / ألغاز القصة",
+   "folder": "052"
+  },
+  {
+   "old": "P08",
+   "new": "P08",
+   "id": "pz_river",
+   "name": "عبور النهر",
+   "folder": "053"
+  },
+  {
+   "old": "P09",
+   "new": "P09",
+   "id": "pz_rush",
+   "name": "موقف السيارات",
+   "folder": "004"
+  },
+  {
+   "old": "P10",
+   "new": "P10",
+   "id": "pz_lock",
+   "name": "القفل السري",
+   "folder": "032"
+  },
+  {
+   "old": "P11",
+   "new": "P11",
+   "id": "pz_pipe",
+   "name": "الأنابيب",
+   "folder": "042"
+  },
+  {
+   "old": "P12",
+   "new": "P12",
+   "id": "pz_grid",
+   "name": "المنطق",
+   "folder": "029"
+  },
+  {
+   "old": "P13",
+   "new": "P13",
+   "id": "pz_scale",
+   "name": "الميزان",
+   "folder": "054"
+  },
+  {
+   "old": "P14",
+   "new": "P14",
+   "id": "pz_laser",
+   "name": "الليزر والمرايا",
+   "folder": "003"
+  },
+  {
+   "old": "P15",
+   "new": "P15",
+   "id": "pz_sudo",
+   "name": "سودوكو الأشكال",
+   "folder": "057"
+  },
+  {
+   "old": "P16",
+   "new": "P16",
+   "id": "pz_flow",
+   "name": "وصل الألوان",
+   "folder": "028"
+  },
+  {
+   "old": "P17",
+   "new": "P17",
+   "id": "pz_tan",
+   "name": "تانغرام المربعات",
+   "folder": "058"
+  },
+  {
+   "old": "P18",
+   "new": "P18",
+   "id": "pz_tent",
+   "name": "الخيام والأشجار",
+   "folder": "060"
+  },
+  {
+   "old": "P19",
+   "new": "P19",
+   "id": "pz_door",
+   "name": "الأبواب الملكية",
+   "folder": "027"
+  },
+  {
+   "old": "P20",
+   "new": "P20",
+   "id": "pz_lights",
+   "name": "الأحجار المضيئة",
+   "folder": "031"
+  },
+  {
+   "old": "P21",
+   "new": "P21",
+   "id": "pz_untangle",
+   "name": "فك التشابك",
+   "folder": "062"
+  },
+  {
+   "old": "P22",
+   "new": "P22",
+   "id": "pz_stroke",
+   "name": "بخط واحد",
+   "folder": "056"
+  },
+  {
+   "old": "P23",
+   "new": "P23",
+   "id": "pz_binary",
+   "name": "شمس وقمر",
+   "folder": "026"
+  },
+  {
+   "old": "P24",
+   "new": "P24",
+   "id": "pz_ice",
+   "name": "الجليد المنزلق",
+   "folder": "030"
+  },
+  {
+   "old": "P25",
+   "new": "P25",
+   "id": "pz_tpath",
+   "name": "خريطة القرصان",
+   "folder": "001"
+  },
+  {
+   "old": "P26",
+   "new": "P26",
+   "id": "pz_xreef",
+   "name": "ممر الشعاب",
+   "folder": "072"
+  },
+  {
+   "old": "P27",
+   "new": "P27",
+   "id": "pz_xbridge",
+   "name": "جسر الوادي",
+   "folder": "068"
+  },
+  {
+   "old": "P28",
+   "new": "P28",
+   "id": "pz_xcave",
+   "name": "مشاعل الكهف",
+   "folder": "069"
+  },
+  {
+   "old": "P29",
+   "new": "P29",
+   "id": "pz_xloot",
+   "name": "قسمة الغنيمة",
+   "folder": "071"
+  },
+  {
+   "old": "P30",
+   "new": "P30",
+   "id": "pz_tdig",
+   "name": "احفر بذكاء",
+   "folder": "059"
+  },
+  {
+   "old": "P31",
+   "new": "P31",
+   "id": "pz_xlock",
+   "name": "قفل الصندوق",
+   "folder": "070"
+  },
+  {
+   "old": "P32",
+   "new": "P32",
+   "id": "pz_ytide",
+   "name": "صخور المدّ",
+   "folder": "077"
+  },
+  {
+   "old": "P33",
+   "new": "P33",
+   "id": "pz_plock",
+   "name": "أقفال البوابة",
+   "folder": "047"
+  },
+  {
+   "old": "P34",
+   "new": "P34",
+   "id": "pz_pboss1",
+   "name": "اختبار حارس البوابة",
+   "folder": "034"
+  },
+  {
+   "old": "P35",
+   "new": "P35",
+   "id": "pz_plib",
+   "name": "صفحات اليوميات",
+   "folder": "046"
+  },
+  {
+   "old": "P36",
+   "new": "P36",
+   "id": "pz_pgarden",
+   "name": "قنوات الحديقة",
+   "folder": "039"
+  },
+  {
+   "old": "P37",
+   "new": "P37",
+   "id": "pz_aarch",
+   "name": "أرشيف الرحلات",
+   "folder": "013"
+  },
+  {
+   "old": "P38",
+   "new": "P38",
+   "id": "pz_aport",
+   "name": "ميناء ما وراء المد",
+   "folder": "007"
+  },
+  {
+   "old": "P39",
+   "new": "P39",
+   "id": "pz_acur",
+   "name": "حيث تعود الأشياء",
+   "folder": "015"
+  },
+  {
+   "old": "P40",
+   "new": "P40",
+   "id": "pz_ashell",
+   "name": "أغنية الأصداف",
+   "folder": "021"
+  },
+  {
+   "old": "P41",
+   "new": "P41",
+   "id": "pz_tmap",
+   "name": "أين دُفن الكنز؟",
+   "folder": "061"
+  },
+  {
+   "old": "P42",
+   "new": "P42",
+   "id": "pz_zcomp",
+   "name": "بوصلة النجوم",
+   "folder": "079"
+  },
+  {
+   "old": "P43",
+   "new": "P43",
+   "id": "pz_zroute",
+   "name": "الطريق الآمن",
+   "folder": "083"
+  },
+  {
+   "old": "P44",
+   "new": "P44",
+   "id": "pz_zcur",
+   "name": "بوابات المرجان",
+   "folder": "080"
+  },
+  {
+   "old": "P45",
+   "new": "P45",
+   "id": "pz_zcode",
+   "name": "سجلات القبطان",
+   "folder": "078"
+  },
+  {
+   "old": "P46",
+   "new": "P46",
+   "id": "pz_zharp",
+   "name": "قيثارة الحورية",
+   "folder": "081"
+  },
+  {
+   "old": "P47",
+   "new": "P47",
+   "id": "pz_zshadow",
+   "name": "ظلال الخندق",
+   "folder": "084"
+  },
+  {
+   "old": "P48",
+   "new": "P48",
+   "id": "pz_znim",
+   "name": "لعبة التنين",
+   "folder": "082"
+  },
+  {
+   "old": "P49",
+   "new": "P49",
+   "id": "pz_zthrone",
+   "name": "عرش المحيط",
+   "folder": "086"
+  },
+  {
+   "old": "P50",
+   "new": "P50",
+   "id": "pz_pliar",
+   "name": "التماثيل المتكلمة",
+   "folder": "045"
+  },
+  {
+   "old": "P51",
+   "new": "P51",
+   "id": "pz_pmirror",
+   "name": "مرايا الألوان",
+   "folder": "049"
+  },
+  {
+   "old": "P52",
+   "new": "P52",
+   "id": "pz_pqueen",
+   "name": "تحدي ملكة المرايا",
+   "folder": "051"
+  },
+  {
+   "old": "P53",
+   "new": "P53",
+   "id": "pz_parm",
+   "name": "تركيب الأدوات",
+   "folder": "033"
+  },
+  {
+   "old": "P54",
+   "new": "P54",
+   "id": "pz_pjail",
+   "name": "شهادات السجناء",
+   "folder": "043"
+  },
+  {
+   "old": "P55",
+   "new": "P55",
+   "id": "pz_pobs",
+   "name": "الخريطتان الشفافتان",
+   "folder": "050"
+  },
+  {
+   "old": "P56",
+   "new": "P56",
+   "id": "pz_peng",
+   "name": "اختبار مهندس الساعات",
+   "folder": "038"
+  },
+  {
+   "old": "P57",
+   "new": "P57",
+   "id": "pz_pcrypt",
+   "name": "النقش المخفي",
+   "folder": "036"
+  },
+  {
+   "old": "P58",
+   "new": "P58",
+   "id": "pz_pvalve",
+   "name": "صمامات الأعماق",
+   "folder": "005"
+  },
+  {
+   "old": "P59",
+   "new": "P59",
+   "id": "pz_plast",
+   "name": "تحدي السجين الأخير",
+   "folder": "044"
+  },
+  {
+   "old": "P60",
+   "new": "P60",
+   "id": "pz_pdragon",
+   "name": "لغة التنانين",
+   "folder": "037"
+  },
+  {
+   "old": "P61",
+   "new": "P61",
+   "id": "pz_phall",
+   "name": "قاعة الملوك السبعة",
+   "folder": "040"
+  },
+  {
+   "old": "P62",
+   "new": "P62",
+   "id": "pz_pheart",
+   "name": "القلب الأخير",
+   "folder": "041"
+  },
+  {
+   "old": "P64",
+   "new": "P63",
+   "id": "pz_aring",
+   "name": "شجرة الأسماء",
+   "folder": "018"
+  },
+  {
+   "old": "P65",
+   "new": "P64",
+   "id": "pz_ashade",
+   "name": "ساعة الظل",
+   "folder": "020"
+  },
+  {
+   "old": "P66",
+   "new": "P65",
+   "id": "pz_aswarm",
+   "name": "سرب البياض",
+   "folder": "024"
+  },
+  {
+   "old": "P67",
+   "new": "P66",
+   "id": "pz_aecho",
+   "name": "مصدر الصوت",
+   "folder": "016"
+  },
+  {
+   "old": "P68",
+   "new": "P67",
+   "id": "pz_avsong",
+   "name": "الوادي يغني",
+   "folder": "025"
+  },
+  {
+   "old": "P69",
+   "new": "P68",
+   "id": "pz_agiant",
+   "name": "عادات العمالقة",
+   "folder": "009"
+  },
+  {
+   "old": "P70",
+   "new": "P69",
+   "id": "pz_aherd",
+   "name": "عبور القطيع",
+   "folder": "010"
+  },
+  {
+   "old": "P71",
+   "new": "P70",
+   "id": "pz_abridge",
+   "name": "جسور الضباب",
+   "folder": "006"
+  },
+  {
+   "old": "P72",
+   "new": "P71",
+   "id": "pz_asilent",
+   "name": "الماء الصافي",
+   "folder": "022"
+  },
+  {
+   "old": "P73",
+   "new": "P72",
+   "id": "pz_alayer",
+   "name": "طبقات الزمن",
+   "folder": "011"
+  },
+  {
+   "old": "P74",
+   "new": "P73",
+   "id": "pz_asong",
+   "name": "أغاني الأعماق",
+   "folder": "023"
+  },
+  {
+   "old": "P75",
+   "new": "P74",
+   "id": "pz_aflow",
+   "name": "مفترقات التيار",
+   "folder": "008"
+  },
+  {
+   "old": "P76",
+   "new": "P75",
+   "id": "pz_arelic",
+   "name": "أرشيف الآثار الأولى",
+   "folder": "017"
+  },
+  {
+   "old": "P77",
+   "new": "P76",
+   "id": "pz_aheart",
+   "name": "قلب أَثْرَان",
+   "folder": "002"
+  }
+ ]
+}
