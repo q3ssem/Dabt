@@ -50,12 +50,18 @@
  object-fit:contain;-webkit-mask-image:none!important;mask-image:none!important;
 }
 .pk-play[data-yard=portrait] .pk-grid{
- left:5%;top:23%;width:88%;height:auto;aspect-ratio:1;
- background-image:linear-gradient(90deg,#674b2e4d 0 1px,#ffe9ba85 1px,transparent 2px),linear-gradient(0deg,#674b2e4d 0 1px,#ffe9ba85 1px,transparent 2px);
+ left:var(--pk-quay-left,4.8%);top:var(--pk-quay-top,24.22%);width:var(--pk-quay-width,85.1%);height:auto;aspect-ratio:1;
+
+}
+/* Small temporary alignment points, inside the stone joints, during a move. */
+.pk-play[data-yard=portrait] .pk-grid:has(.pk-unit[data-selected=true])::before {
+ content:"";position:absolute;inset:0;pointer-events:none;
+ background-image:radial-gradient(circle at top left,#72543250 .65px,#f8e5b750 1px,transparent 1.6px);
  background-size:calc(100% / 6) calc(100% / 6);
 }
+
 .pk-play[data-yard=portrait] .pk-east-opening{
- position:absolute;left:100%;width:7.954545%;pointer-events:none;
+ position:absolute;left:100%;width:10%;pointer-events:none;
 }
 .pk-play[data-yard=portrait] .pk-unit{
  transition-timing-function:cubic-bezier(.21,.72,.32,1);
@@ -68,8 +74,6 @@
  border-radius:0;
  clip-path:polygon(0 1.55%,2.8% .7%,8.4% .88%,13.2% .24%,25% .43%,33% 0,45% .24%,51% .61%,62% .14%,74.3% .3%,85% 0,94.3% .31%,99.6% 1.11%,99.25% 4.91%,100% 9%,99.6% 17%,100% 22.4%,99.71% 33.1%,100% 39.8%,100% 57%,99.65% 62%,100% 68.3%,99.47% 77.5%,100% 91.7%,99.5% 98.3%,96.2% 99.1%,87.3% 99.57%,83.4% 99.3%,73% 100%,62% 99.7%,51% 100%,46% 99.65%,34% 99.9%,22% 99.2%,13.2% 99.48%,5.8% 99.1%,.38% 98.36%,0 95%,.63% 87.5%,.21% 76%,.66% 71.6%,0 64%,.28% 51.45%,0 44%,.74% 38%,0 29.1%,.43% 21.7%,0 14.9%,.67% 7.5%);
 }
-.pk-play[data-yard=portrait] .pk-quay-art {position:absolute;inset:0;width:100%;height:100%;pointer-events:none;user-select:none;}
-.pk-play[data-yard=portrait] .pk-scene[data-quay-ready=true] .pk-grid{background-image:none;}
 .pk-play[data-yard=portrait] {
  --pk-pigment:contrast(.92) saturate(.78) sepia(.11) brightness(1.014);
  --pk-wheel-contact:#49362688;--pk-cast-shadow:#5c4b364a;--pk-paper-light:#f9db9a;--pk-reflect:#668b89;
@@ -78,7 +82,6 @@
  --pk-pigment:brightness(.83) contrast(.94) saturate(.75) sepia(.12);
  --pk-wheel-contact:#232a26c0;--pk-cast-shadow:#162f2aab;--pk-paper-light:#d9c298;--pk-reflect:#648888;
 }
-.pk-play[data-theme=dark] .pk-quay-art{filter:brightness(.62) saturate(.85);}
 .pk-play[data-yard=portrait] .pk-unit::before {
  content:"";position:absolute;inset:0;pointer-events:none;
  background:

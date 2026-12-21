@@ -76,12 +76,12 @@ export function createMiniShell({root,title,prefs,storage,toggleMute}){
   }
   close();ensureSheet();
   const extra=engineeringStages(game),lab=extra.length>0&&new URLSearchParams(location.search).get('engineering')==='1';
-  const review=lab||requestedPrototype(game),campaign=!review&&hasCampaign(game);
+  const review=lab||requestedPrototype(game),campaign=!review&&hasCampaign(game),parking=game==='parking';
   const active=token,info=GAMES[game],designed=campaign||lab||review&&designReview(),progress=progressFor(game,review,lab);controller=new AbortController();const signal=controller.signal;
   const winOK=()=>active===token&&!signal.aborted;
   const shell=document.getElementById('mini-player');shell.dataset.mini=game;
-  const polished=campaign||lab||game!=='river' && new URLSearchParams(location.search).get('polishThree')==='1';
-  if(polished)shell.dataset.threePolish='';if(designed)shell.dataset.r07Design='1';if(campaign||lab||designed&&isPortraitReview())shell.dataset.r07Portrait='1';if(review)shell.dataset.miniPrototype=game;else delete shell.dataset.miniPrototype;shell.style.setProperty('--mini-day',info.tones[0]);shell.style.setProperty('--mini-night',info.tones[1]);title.textContent=info.name;
+  const polished=parking||campaign||lab||game!=='river' && new URLSearchParams(location.search).get('polishThree')==='1';
+  if(polished)shell.dataset.threePolish='';if(designed)shell.dataset.r07Design='1';if(parking||campaign||lab||designed&&isPortraitReview())shell.dataset.r07Portrait='1';if(review)shell.dataset.miniPrototype=game;else delete shell.dataset.miniPrototype;shell.style.setProperty('--mini-day',info.tones[0]);shell.style.setProperty('--mini-night',info.tones[1]);title.textContent=info.name;
   root.textContent='جارٍ فتح المغامرة…';const mod=await info.load();if(!winOK())return;
   const stages=lab?extra:review?mod.stages.filter(s=>s.id===prototypeStages[game]):hasCampaign(game)?campaignStages(game,mod.stages,extra):[...mod.stages,...extra];if(!Array.isArray(stages)||!stages.length)throw Error('No stages');
   const legacyStages=!review&&Array.isArray(mod.legacyStages)?mod.legacyStages:[];
@@ -90,7 +90,7 @@ export function createMiniShell({root,title,prefs,storage,toggleMute}){
   if(stage?.engineering)shell.dataset.engineeringTone=String(stage.engineering.tone);
   root.replaceChildren();window.scrollTo(0,0);
   if(!stage){
-    const head=el('div',null,'mini-select-head'),art=polished?null:review&&game==='parking'?null:image(info.icon),copy=el('div');const h=el('h2','اختر المرحلة');h.tabIndex=-1;const done=stages.filter(s=>saved.stages[s.id]?.complete).length;
+    const head=el('div',null,'mini-select-head'),art=parking||!polished?image(info.icon):null,copy=el('div');const h=el('h2','اختر المرحلة');h.tabIndex=-1;const done=stages.filter(s=>saved.stages[s.id]?.complete).length;
     copy.append(h,el('p',review&&!lab?'نموذج مراجعة · مرحلة واحدة':'أتممت '+format(done)+' من '+format(stages.length)));if(art)head.append(art);head.append(copy);root.append(head);
     if(saved.last&&stages.some(s=>String(s.id)===saved.last)){const n=stages.findIndex(s=>String(s.id)===saved.last);root.append(action('continue','تابع · '+format(n+1),()=>go(game,saved.last)));}
     // An old address and a real previous save still open the original map. Keep these
@@ -142,7 +142,7 @@ export function createMiniShell({root,title,prefs,storage,toggleMute}){
   if(!winOK())return;
   instance=mount(board,{stage,restored:saved.stages[id]?.state??null,onChange,commitWin,onWin,settings:sc(),asset,play:kind=>{if(winOK()&&kind!=='win')soundObj.play(kind);},signal,prototype:review,campaign});
   let initialFocus=back;
-  if(designed){
+  if(designed||parking){
    let hint,water;
    if(typeof instance?.hint==='function'){
     hint=roundButton(action('hint','تلميح',()=>{const help=instance?.hint?.();if(help)status.textContent=help;}),'hint','تلميح');

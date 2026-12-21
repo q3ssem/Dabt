@@ -8,49 +8,31 @@ function el(tag,cls,parent,text=''){const n=document.createElement(tag);n.classN
 export function mount(host,{stage,restored,onChange,onWin,commitWin,settings={},asset,play=()=>{},signal}){
   const model=new Harbor(stage,restored),events=new AbortController(),opts={signal:events.signal};
   const root=el('section','pk-play',host),link=el('link','',root);link.rel='stylesheet';link.href=new URL('./parking.css',import.meta.url).href;
-  const lab=Boolean(stage.engineering);
-  const r07=lab||stage.id==='RUSH-MASTER-09' && new URLSearchParams(location.search).get('parkingPrototype')==='1';
-  // One artwork path for the review stage: old bookmarks cannot re-enable a
-  // previous review painting. The ordinary 40-stage campaign remains intact.
-  if(r07)root.dataset.yard='portrait';
-  const paintedFleet=lab||new URLSearchParams(location.search).get('polishThree')==='1';
-  if(paintedFleet)root.dataset.paintedFleet='';
-  const terrain=r07?'portrait-harbor':'background';
+  root.dataset.yard='portrait';
+  root.dataset.paintedFleet='';
   const resource=p=>asset('parking/'+p+'.webp');
   function image(p,cls,parent){const n=el('img',cls,parent);n.alt='';n.draggable=false;n.src=resource(p);return n;}
   el('p','pk-copy',root,stage.brief||'حرّك المركبات على مساراتها، ثم اسحب الحمراء خارج البوابة.');
-  const scene=el('div','pk-scene',root);const ground=image(terrain,'pk-ground',scene);
-  if(r07){
-    const plate=el('canvas','pk-quay-art',scene);plate.setAttribute('aria-hidden','true');
-    // Only this review stage requests the quay painter; drag and app startup
-    // never wait for decoration. Paint once after the original image decodes.
-    Promise.all([import('./quay.mjs'),ground.decode()]).then(([{paintQuay}])=>{
-      if(plate.isConnected && paintQuay(plate,ground,stage.cars[0][0]))scene.dataset.quayReady='true';
-    }).catch(()=>{}); // Failure leaves the underlying native board fully usable.
-  }
+  const scene=el('div','pk-scene',root);
+  image('quay-integrated','pk-ground',scene);
   addEngineeringProp(scene,stage,asset);
-  const grid=el('div','pk-grid',scene);grid.setAttribute('role','group');grid.setAttribute('aria-label','ساحة الميناء، ستة صفوف وستة أعمدة');
-  if(r07){
-    // The opening is in the workshop painting. Its registration marker is
-    // geometry only, tied to the actual engine row: do not draw a second gate.
-    const exit=el('span','pk-east-opening',grid);
-    exit.style.top=(stage.cars[0][0]*100/stage.boardSize)+'%';
-    exit.style.height=(100/stage.boardSize)+'%';exit.setAttribute('aria-hidden','true');
-  }else{
-    const approach=el('div','pk-exit-approach',scene);approach.setAttribute('aria-hidden','true');scene.insertBefore(approach,grid);
-    approach.style.setProperty('--pk-terrain','url("'+resource(terrain)+'")');image('gate','pk-gate',scene);
-  }
+  const grid=el('div','pk-grid',scene);
+  grid.setAttribute('role','group');
+  grid.setAttribute('aria-label','ساحة الميناء، ستة صفوف وستة أعمدة');
+  const exit=el('span','pk-east-opening',grid);
+  exit.style.top=(stage.cars[0][0]*100/stage.boardSize)+'%';
+  exit.style.height=(100/stage.boardSize)+'%';
+  exit.setAttribute('aria-hidden','true');
   let sel=-1,drag=null,settingsNow=settings,dead=false,fx=null,winTimer=null,winSnapshot=null;
-  const fleet=paintedFleet?fleetArt(stage.cars):null;
+  const fleet=fleetArt(stage.cars);
   const nodes=stage.cars.map((car,i)=>{
     const b=el('button','pk-unit',grid);b.type='button';b.dataset.car=String(i);b.classList.toggle("pk-goal",i===0);
-    const [r,c,len,v,color]=car;
+    const [, ,len,v]=car;
     b.style.width=((v?1:len)*100/6)+'%';b.style.height=((v?len:1)*100/6)+'%';
-    if(r07)b.dataset.axis=v?'y':'x';
-    const modelArt=color+'_'+(len===3?'long':'short');
-    const im=image(fleet?'polish-fleet/'+fleet[i]:modelArt,'',b);
+    b.dataset.axis=v?'y':'x';
+    const im=image('polish-fleet/'+fleet[i],'',b);
     if(v){im.style.width=(len*94)+'%';im.style.height=(92/len)+'%';im.style.setProperty('--pk-rot','90deg');}
-    if(r07){
+    {
       const glaze=el('span','pk-coachwork',b);glaze.setAttribute('aria-hidden','true');
       glaze.style.setProperty('--pk-silhouette','url("'+im.src+'")');
       if(v){glaze.style.width=(len*94)+'%';glaze.style.height=(92/len)+'%';glaze.style.setProperty('--pk-rot','90deg');}
@@ -74,7 +56,7 @@ export function mount(host,{stage,restored,onChange,onWin,commitWin,settings={},
       if(drag?.id!==e.pointerId)return;
       const active=drag,d=displacement(e,active),intent=Math.sign(d)*Math.round(Math.abs(d));
       const clamped=Math.max(active.range[0],Math.min(active.range[1],intent));
-      if(r07){active.offset=Math.max(active.range[0],Math.min(active.range[1],d));place(i,active.offset);void b.offsetWidth;}
+      active.offset=Math.max(active.range[0],Math.min(active.range[1],d));place(i,active.offset);void b.offsetWidth;
       stopDrag(false);
       if(clamped)act(i,clamped,active.offset??0);
       else if(intent)reject(i);else place(i);
@@ -147,5 +129,5 @@ export function mount(host,{stage,restored,onChange,onWin,commitWin,settings={},
     clue={key,car:j};
     return 'ابدأ بـ'+name+'. اضغط التلميح مرة ثانية لمعرفة الاتجاه.';
   }
-  return {destroy,setSettings,...(r07?{hint}:{}),undo(){clearTimeout(winTimer);winSnapshot=null;stopDrag();if(model.undo()){onChange(model.save());paint();}},reset(){clearTimeout(winTimer);winSnapshot=null;stopDrag();model.reset();sel=-1;onChange(model.save());paint();}};
+  return {destroy,setSettings,hint,undo(){clearTimeout(winTimer);winSnapshot=null;stopDrag();if(model.undo()){onChange(model.save());paint();}},reset(){clearTimeout(winTimer);winSnapshot=null;stopDrag();model.reset();sel=-1;onChange(model.save());paint();}};
 }
