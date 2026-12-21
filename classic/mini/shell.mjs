@@ -92,12 +92,12 @@ export function createMiniShell({root,title,prefs,storage,toggleMute}){
   if(!stage){
     const head=el('div',null,'mini-select-head'),art=parking||!polished?image(info.icon):null,copy=el('div');const h=el('h2','اختر المرحلة');h.tabIndex=-1;const done=stages.filter(s=>saved.stages[s.id]?.complete).length;
     copy.append(h,el('p',review&&!lab?'نموذج مراجعة · مرحلة واحدة':'أتممت '+format(done)+' من '+format(stages.length)));if(art)head.append(art);head.append(copy);root.append(head);
-    if(saved.last&&stages.some(s=>String(s.id)===saved.last)){const n=stages.findIndex(s=>String(s.id)===saved.last);root.append(action('continue','تابع · '+format(n+1),()=>go(game,saved.last)));}
+    if(saved.last&&stages.some(s=>String(s.id)===saved.last)){const n=stages.findIndex(s=>String(s.id)===saved.last);root.append(action('continue','تابع المرحلة '+format(n+1),()=>go(game,saved.last)));}
     // An old address and a real previous save still open the original map. Keep these
     // wins out of the new bank count, and keep the old save reachable after a new move.
     const legacySaved=legacyStages.filter(s=>Object.hasOwn(saved.stages,String(s.id))&&saved.stages[s.id]?.state?.id===s.id);
     const previous=legacySaved.find(s=>String(s.id)===saved.last)||legacySaved.find(s=>!saved.stages[s.id].complete)||legacySaved.at(-1);
-    if(previous){const n=legacyStages.indexOf(previous);root.append(action('continue-legacy','تابع الحملة السابقة · '+format(n+1),()=>go(game,String(previous.id))));}
+    if(previous){const n=legacyStages.indexOf(previous);root.append(action('continue-legacy','تابع الحملة السابقة، المرحلة '+format(n+1),()=>go(game,String(previous.id))));}
     const grid=el('div',null,'mini-stage-grid');grid.dir='rtl';if(game!=='river')grid.classList.add('mini-named-stage-grid');if(lab)grid.classList.add('mini-engineering-list');grid.setAttribute('role','group');grid.setAttribute('aria-label','مراحل '+info.name);
     for(const [i,s] of stages.entries()){
      const b=el('button'),num=format(i+1),full=s.title||s.titleAr||('المرحلة '+num),complete=!!saved.stages[s.id]?.complete;
@@ -114,7 +114,7 @@ export function createMiniShell({root,title,prefs,storage,toggleMute}){
     root.append(grid);h.focus({preventScroll:true});return;
   }
   backdrop(game);
-  const id=String(stage.id),bank=legacyStage?legacyStages:stages,index=bank.indexOf(stage);title.textContent=info.name+(legacyStage?' · الحملة السابقة':'')+' · '+format(index+1);
+  const id=String(stage.id),bank=legacyStage?legacyStages:stages,index=bank.indexOf(stage);title.textContent=info.name+(legacyStage?'، الحملة السابقة':'')+'، المرحلة '+format(index+1);
   const tool=el('nav',null,'mini-tools');tool.setAttribute('aria-label','أدوات المرحلة');const board=el('div',null,'mini-board');board.dataset.miniBoard='';const status=el('div',null,'mini-status');status.setAttribute('role','status');
   const stopPanel=()=>{stopTime();panel?.remove();panel=null;cancelCount=null;};
   const undo=action('undo','تراجع',()=>{if(designed)status.textContent='';stopPanel();sound?.cancel();instance?.undo?.();});const reset=action('reset','إعادة',()=>{if(designed)status.textContent='';stopPanel();sound?.cancel();instance?.reset?.();});const back=action('stages','المراحل',()=>go(game));
@@ -155,7 +155,7 @@ export function createMiniShell({root,title,prefs,storage,toggleMute}){
    if(polished&&(campaign||lab||isPortraitReview())){
     initialFocus=compactTools({tool,board,back,mute,reset,undo,hint,water,signal});
     roundNative(root,signal);
-   }else roundNative(board,signal);
+   }else if(!parking)roundNative(board,signal);
   }else if(stage?.engineering&&typeof instance?.hint==='function'){
    // The 12 engineering stages keep their board-reading clue in the regular bank.
    const hint=action('hint','تلميح',()=>{const help=instance?.hint?.();if(help)status.textContent=help;});tool.insertBefore(hint,mute);

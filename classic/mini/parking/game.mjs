@@ -23,7 +23,7 @@ export function mount(host,{stage,restored,onChange,onWin,commitWin,settings={},
   exit.style.top=(stage.cars[0][0]*100/stage.boardSize)+'%';
   exit.style.height=(100/stage.boardSize)+'%';
   exit.setAttribute('aria-hidden','true');
-  let sel=-1,drag=null,settingsNow=settings,dead=false,fx=null,winTimer=null,winSnapshot=null;
+  let freshWin=false,sel=-1,drag=null,settingsNow=settings,dead=false,fx=null,winTimer=null,winSnapshot=null;
   const fleet=fleetArt(stage.cars);
   const nodes=stage.cars.map((car,i)=>{
     const b=el('button','pk-unit',grid);b.type='button';b.dataset.car=String(i);b.classList.toggle("pk-goal",i===0);
@@ -70,7 +70,7 @@ export function mount(host,{stage,restored,onChange,onWin,commitWin,settings={},
   back.addEventListener('click',()=>act(sel,-1),opts);forth.addEventListener('click',()=>act(sel,1),opts);
   const info=el('p','pk-feedback',root);info.setAttribute('role','status');info.setAttribute('aria-live','polite');
   function stopDrag(reset=true){if(!drag)return;const {i,id,frame}=drag;drag=null;if(frame)cancelAnimationFrame(frame);const n=nodes[i];delete n.dataset.drag;if(n.hasPointerCapture?.(id))n.releasePointerCapture(id);if(reset)place(i);}
-  function place(i,offset=0){const c=stage.cars[i],v=c[3],p=model.pos[i]+offset+(model.won&&i===0?3.3:0);
+  function place(i,offset=0){const c=stage.cars[i],v=c[3],p=model.pos[i]+offset+(model.won&&i===0&&freshWin?3.3:0);
     nodes[i].style.setProperty('--pk-x',((v?c[1]:p)*100/(v?1:c[2]))+'%');nodes[i].style.setProperty('--pk-y',((v?p:c[0])*100/(v?c[2]:1))+'%');}
   function choose(i){sel=i;paint();}
   function paint(){nodes.forEach((n,i)=>{const c=stage.cars[i],p=model.pos[i];n.dataset.selected=String(!model.won&&sel===i);n.dataset.exiting=String(model.won&&i===0);n.setAttribute('aria-pressed',String(sel===i));n.setAttribute('aria-label','المركبة '+(words[i]||i)+' '+colors[c[4]]+'، '+(c[3]?'رأسية':'أفقية')+'، الصف '+((c[3]?p:c[0])+1)+' العمود '+((c[3]?c[1]:p)+1));place(i);});
@@ -91,6 +91,7 @@ export function mount(host,{stage,restored,onChange,onWin,commitWin,settings={},
     if(dead||model.won||i<0)return;
     if(!model.slide(i,d)){reject(i);return;}
     const duration=Math.round(142+28*Math.min(3,Math.abs(d-dragOffset)));nodes[i].style.setProperty('--pk-ms',duration+'ms');
+    if(model.won)freshWin=true;
     const snap=model.save();onChange(snap);paint();
     if(model.won){commitWin?.(snap);winSnapshot=snap;if(settingsNow.reducedMotion)finishWin();else winTimer=setTimeout(finishWin,460);}
     else{play('move');effect('tire_dust',i,d);}
