@@ -1054,6 +1054,7 @@ export function addEngineeringProp(scene,stage,asset) {
  prop.className='mini-engineering-prop';
  prop.alt='';
  prop.draggable=false;
- prop.src=asset('stage-engineering/'+stage.id.toLowerCase()+'.webp');
+ const art=stage.engineering.art??stage.id.toLowerCase();
+ prop.src=asset('stage-engineering/'+art+'.webp');
  scene.append(prop);
 }

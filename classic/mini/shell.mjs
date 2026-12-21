@@ -1,4 +1,5 @@
 import {engineeringStages} from './engineering-stages.mjs';
+import {campaignStages,hasCampaign} from './campaign-stages.mjs';
 import {createProgress} from './progress.mjs';
 import {createAudio} from './audio.mjs';
 import {createStageMark} from './stage-mark.mjs';
@@ -74,13 +75,14 @@ export function createMiniShell({root,title,prefs,storage,toggleMute}){
   }
   close();ensureSheet();
   const extra=engineeringStages(game),lab=extra.length>0&&new URLSearchParams(location.search).get('engineering')==='1';
-  const active=token,info=GAMES[game],review=lab||requestedPrototype(game),designed=lab||review&&designReview(),progress=progressFor(game,review,lab);controller=new AbortController();const signal=controller.signal;
+  const review=lab||requestedPrototype(game),campaign=!review&&hasCampaign(game);
+  const active=token,info=GAMES[game],designed=campaign||lab||review&&designReview(),progress=progressFor(game,review,lab);controller=new AbortController();const signal=controller.signal;
   const winOK=()=>active===token&&!signal.aborted;
   const shell=document.getElementById('mini-player');shell.dataset.mini=game;
-  const polished=lab||game!=='river' && new URLSearchParams(location.search).get('polishThree')==='1';
-  if(polished)shell.dataset.threePolish='';if(designed)shell.dataset.r07Design='1';if(lab||designed&&isPortraitReview())shell.dataset.r07Portrait='1';if(review)shell.dataset.miniPrototype=game;else delete shell.dataset.miniPrototype;shell.style.setProperty('--mini-day',info.tones[0]);shell.style.setProperty('--mini-night',info.tones[1]);title.textContent=info.name;
+  const polished=campaign||lab||game!=='river' && new URLSearchParams(location.search).get('polishThree')==='1';
+  if(polished)shell.dataset.threePolish='';if(designed)shell.dataset.r07Design='1';if(campaign||lab||designed&&isPortraitReview())shell.dataset.r07Portrait='1';if(review)shell.dataset.miniPrototype=game;else delete shell.dataset.miniPrototype;shell.style.setProperty('--mini-day',info.tones[0]);shell.style.setProperty('--mini-night',info.tones[1]);title.textContent=info.name;
   root.textContent='جارٍ فتح المغامرة…';const mod=await info.load();if(!winOK())return;
-  const stages=lab?extra:review?mod.stages.filter(s=>s.id===prototypeStages[game]):[...mod.stages,...extra];if(!Array.isArray(stages)||!stages.length)throw Error('No stages');
+  const stages=lab?extra:review?mod.stages.filter(s=>s.id===prototypeStages[game]):hasCampaign(game)?campaignStages(game,mod.stages,extra):[...mod.stages,...extra];if(!Array.isArray(stages)||!stages.length)throw Error('No stages');
   const legacyStages=!review&&Array.isArray(mod.legacyStages)?mod.legacyStages:[];
   const currentStage=stages.find(s=>String(s.id)===stageId),legacyStage=!currentStage&&legacyStages.find(s=>String(s.id)===stageId);
   const stage=currentStage||legacyStage,saved=progress.read();
@@ -136,7 +138,7 @@ export function createMiniShell({root,title,prefs,storage,toggleMute}){
   document.addEventListener('visibilitychange',()=>{if(document.hidden)cancel();soundObj.sync();},{signal});
   const mount=review&&game==='river'?(await import('./river/proto/prototype.bundle.mjs')).mountRiverPrototype:mod.mount;
   if(!winOK())return;
-  instance=mount(board,{stage,restored:saved.stages[id]?.state??null,onChange,commitWin,onWin,settings:sc(),asset,play:kind=>{if(winOK()&&kind!=='win')soundObj.play(kind);},signal,prototype:review});
+  instance=mount(board,{stage,restored:saved.stages[id]?.state??null,onChange,commitWin,onWin,settings:sc(),asset,play:kind=>{if(winOK()&&kind!=='win')soundObj.play(kind);},signal,prototype:review,campaign});
   let initialFocus=back;
   if(designed){
    let hint,water;
@@ -148,7 +150,7 @@ export function createMiniShell({root,title,prefs,storage,toggleMute}){
    if(typeof instance?.water==='function'){
     water=roundButton(action('water','الماء',()=>{const view=instance?.water?.();if(view)status.textContent=view;}),'water','الماء',{primary:true});tool.prepend(water);
    }
-   if(polished&&(lab||isPortraitReview())){
+   if(polished&&(campaign||lab||isPortraitReview())){
     initialFocus=compactTools({tool,board,back,mute,reset,undo,hint,water,signal});
     roundNative(root,signal);
    }else roundNative(board,signal);

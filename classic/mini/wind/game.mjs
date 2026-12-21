@@ -8,7 +8,7 @@ export const stages=expert.map(s=>({...s,title:s.titleAr}));
 const byID=new Map([...legacyStages,...stages].map(s=>[s.id,s]));
 const stylesheet=new URL('./wind.css',import.meta.url).href;
 function loadStyle(){if(![...document.querySelectorAll('link[rel="stylesheet"]')].some(n=>n.href===stylesheet)){const e=document.createElement('link');e.rel='stylesheet';e.href=stylesheet;document.head.append(e)}}
-export function mount(host,{stage,restored,onChange,onWin,commitWin,settings,asset,play,signal}){
+export function mount(host,{stage,restored,onChange,onWin,commitWin,settings,asset,play,signal,campaign=false}){
  loadStyle();
  const map=stage.engineering?stage:byID.get(stage.id);if(!map)throw Error('Unknown Wind stage');
  const valid=restored?.version===1&&restored.id===map.id&&aligned(map,restored.headings);
@@ -17,7 +17,7 @@ export function mount(host,{stage,restored,onChange,onWin,commitWin,settings,ass
  if(lastResult==='win'&&!fly(map,heading).won)lastResult=null;
  let settled=lastResult==='win',disposed=false,current={...settings},run=0;
  const state=()=>({version:1,id:map.id,headings:heading.slice(),history:history.map(x=>x.slice()),lastResult});
- const board=makeWindBoard({root:host,stage:map,asset:p=>asset('wind/'+p),
+ const board=makeWindBoard({root:host,stage:map,campaign,asset:p=>asset('wind/'+p),
  reduced:()=>current.reducedMotion||matchMedia('(prefers-reduced-motion: reduce)').matches,
  onStamp:()=>play?.('stamp'),
  onVane(idx,to){if(disposed||settled||heading[idx]===to)return;const v=rotate(map,heading,idx,to-heading[idx]);if(!v)return;run++;history=[...history.slice(-63),heading.slice()];heading=v;lastResult=null;board.update(heading);onChange(state());play?.('move')},

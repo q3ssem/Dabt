@@ -6,18 +6,18 @@ import {flightPlan,flightPose,shortTurn} from './flight-motion.mjs';
 const names=['شمال','شرق','جنوب','غرب'];
 const arabic=n=>n.toLocaleString('ar', {numberingSystem:'arab'});
 function element(type,cl,text){const n=document.createElement(type);if(cl)n.className=cl;if(text!==undefined)n.textContent=text;return n}
-export function makeWindBoard({root,stage,asset,onVane,onLaunch,onStamp,reduced=()=>false}){
+export function makeWindBoard({root,stage,asset,onVane,onLaunch,onStamp,reduced=()=>false,campaign=false}){
  const shell=element('div','wd-app'), card=element('div','wd-roof'),bg=element('img','wd-background'),surface=element('div','wd-field');
  const instruction=element('p','wd-instruction','وجّه الدوّارات نحو الختمين ثم النافذة. اضغط لتدويرها أو اسحب لتوجيهها.');
  const post=element('div','wd-status'),score=element('span','wd-score'),live=element('span','wd-msg'),launch=element('button','wd-launch','أطلق الطائرة');
  shell.lang='ar';shell.dir='rtl';surface.dir='ltr';surface.setAttribute('aria-label','سطح البريد وشبكة الريح');surface.setAttribute('role','group');live.setAttribute('role','status');live.setAttribute('aria-live','polite');launch.type='button';bg.alt='';bg.draggable=false;
  launch.onclick=()=>onLaunch();post.append(score,launch);shell.append(instruction,card,post,live);card.append(bg,surface);root.replaceChildren(shell);
  const lab=Boolean(stage.engineering);
- const pilot=lab||stage.id==='WIND-EXPERT-R02-01' && new URLSearchParams(location.search).get('windPrototype')==='1';
+ const pilot=campaign||lab||stage.id==='WIND-EXPERT-R02-01' && new URLSearchParams(location.search).get('windPrototype')==='1';
  let reviewStyle,front;
  if(pilot){shell.classList.add('wd-r07');reviewStyle=document.createElement('link');reviewStyle.rel='stylesheet';reviewStyle.href=new URL('./proto/review.css',import.meta.url);document.head.append(reviewStyle);}
- const fixedPaint=!lab && pilot && new URLSearchParams(location.search).get('designR07')==='1';
- const portrait=lab||fixedPaint && isPortraitReview();
+ const fixedPaint=!campaign && !lab && pilot && new URLSearchParams(location.search).get('designR07')==='1';
+ const portrait=campaign||lab||fixedPaint && isPortraitReview();
  // Resolve the source once. An abandoned square-image request still competes with a cold portrait load.
  bg.src=asset(portrait?'portrait-roof.webp':'background.webp');
  if(portrait){shell.classList.add('wd-portrait');shell.insertBefore(post,card);}

@@ -168,12 +168,12 @@ const waterworksCss = `
  border-inline:.7px solid #776c54;box-shadow:inset .5px .7px 1px #4f514564;opacity:.85;
 }
 `;
-export function mount(host,{stage,restored,onChange,commitWin,onWin,settings={},asset,play=()=>{},signal}){
+export function mount(host,{stage,restored,onChange,commitWin,onWin,settings={},asset,play=()=>{},signal,campaign=false}){
   const s=stage.engineering?stage:stages.find(x=>x.id===stage.id); if(!s)throw new Error('Unknown pipes stage');
   const doc=host.ownerDocument;const el=(tag,cls)=>{const x=doc.createElement(tag);if(cls)x.className=cls;return x;};
   const path=name=>asset('pipes/'+name+'.webp');
   const img=(name,cls)=>{const x=el('img',cls);x.alt='';x.draggable=false;x.decoding='async';x.src=path(name);return x;};
-  const waterworks=Boolean(s.engineering)||s.id===reviewOrder[0] && new URLSearchParams(globalThis.location?.search??'').get('designR07')==='1';
+  const waterworks=campaign||Boolean(s.engineering)||s.id===reviewOrder[0] && new URLSearchParams(globalThis.location?.search??'').get('designR07')==='1';
   const model=newBoard(s,restored),shell=el('section','r02pipe'),style=el('style');style.textContent=waterworks?css+waterworksCss:css;if(waterworks){shell.dataset.art='waterworks';shell.style.setProperty('--pp-portrait-aspect',s.w+'/'+s.h);}
   const scene=el('div','pp-scene'),grain=el('div','pp-grain'),bg=img(waterworks?'portrait-waterworks':'background','pp-bg'),grid=el('div','pp-grid'),ink=el('div','pp-ink-grid'),joints=el('div','pp-junctions'),tip=el('p','pp-tip');
   // Opaque patina surface sits inside a visible copper fixture; artwork and touch layers stay separate.
