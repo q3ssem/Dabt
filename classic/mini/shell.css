@@ -1,0 +1,425 @@
+#mini-player{--mini-accent:var(--mini-day);--mini-wash:color-mix(in srgb,var(--mini-accent) 10%,var(--surface));background:var(--bg)}:root[data-theme=dark] #mini-player{--mini-accent:var(--mini-night)}
+.mini-body{max-width:720px;margin:auto;padding:clamp(6px,2vw,16px);position:relative}.mini-select-head{display:flex;align-items:center;gap:20px;margin:10px 0;padding:8px 0}.mini-select-head img{height:76px;width:90px;object-fit:contain}.mini-select-head h2,.mini-select-head p{margin:0}
+.mini-stage-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(4px,1.6vw,10px);margin-block:14px}.mini-stage-grid button,.mini-tools button,.mini-body>[data-mini-action],.mini-win button{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:14px;min-height:44px;padding:5px 12px}
+.mini-stage-grid button{display:flex;min-width:0;min-height:72px;padding:7px clamp(3px,1.4vw,8px);border-radius:12px;flex-direction:column;align-items:center;justify-content:flex-start;gap:4px;text-align:center;line-height:1.22}
+.mini-stage-grid button:focus-visible{outline-offset:1px}
+.mini-stage-grid button[data-complete=true]{border-color:color-mix(in srgb,var(--mini-accent) 52%,var(--line))}
+.mini-stage-num{min-inline-size:2.1em;border-radius:8px;padding:3px 4px;background:var(--mini-wash);font-size:calc(.89rem * var(--reading-scale,1));font-weight:750;color:var(--mini-accent);font-variant-numeric:tabular-nums}
+.mini-stage-title{max-inline-size:100%;overflow-wrap:anywhere;font-size:calc(.77rem * var(--reading-scale,1));line-height:1.28}
+.mini-stage-grid small{max-inline-size:100%;margin-block-start:auto;color:var(--muted);overflow-wrap:anywhere;font-size:calc(.66rem * var(--reading-scale,1))}
+.mini-body>[data-mini-action=continue-legacy]{margin-inline-start:clamp(0px,1vw,6px)}.mini-tools{display:flex;gap:6px;align-items:center;margin-bottom:6px}.mini-tools button{flex:1}.mini-board{max-width:100%;min-width:0}.mini-status{font-size:.9rem;color:var(--muted)}.mini-status:empty{display:none}
+.mini-win{position:fixed;z-index:8;inset:auto max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));margin:auto;max-width:28rem;border:1px solid var(--mini-accent);background:var(--surface);color:var(--ink);border-radius:20px;padding:12px 16px;box-shadow:0 8px 32px #0003;text-align:center;animation:mini-arrive .36s ease-out}
+.mini-win h2,.mini-win p{margin:0}.mini-win img{display:block;margin:auto;height:58px;width:68px;object-fit:contain}.mini-win button{margin:6px 3px 0}.mini-win [data-mini-action=next]{background:var(--active);color:var(--active-ink)}
+@keyframes mini-arrive{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}:root[data-motion=reduce] .mini-win{animation:none}@media(max-height:470px){.mini-win img{display:none}.mini-tools{margin:2px 0}}
+
+.mini-tools button{display:inline-flex;align-items:center;justify-content:center;gap:5px;padding-inline:6px}.mini-tools img{width:1.45rem;height:1.45rem;object-fit:contain}.mini-tools [data-mini-action=mute]{flex:0 0 46px}
+.mini-stage-grid small{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:2px}
+.mini-stage-grid small img{height:.95em;width:.95em;object-fit:contain}
+
+/* Initial stage portraits: four across without shrinking the touch target or
+   hiding long Arabic words. The miniature artwork never enters the board. */
+.mini-stage-heading{display:flex;align-items:center;justify-content:center;gap:clamp(2px,.8vw,5px);min-block-size:30px;max-inline-size:100%;color:var(--mini-accent)}
+.mini-stage-num{min-inline-size:1.55em;flex:none;padding-inline:3px}
+.mini-stage-mark{inline-size:clamp(31px,9vw,40px);block-size:30px;min-inline-size:28px;flex:none;display:block;overflow:visible}
+
+/* Scenic bleed belongs to a live stage only. Harbor/Roof keep the R05 wash;
+   River and Copper use distinct painted surroundings behind their solid boards.
+   Decorative layers never add hit targets or change board coordinates. */
+:root[data-mini-scene=parking]{--mini-page-day:#b18a62;--mini-page-night:#36291e}
+:root[data-mini-scene=river]{--mini-page-day:#53735b;--mini-page-night:#153c33}
+:root[data-mini-scene=pipes]{--mini-page-day:#775b3f;--mini-page-night:#271b16}
+:root[data-mini-scene=wind]{--mini-page-day:#b69477;--mini-page-night:#382a38}
+:root[data-mini-scene]{background-color:var(--mini-page-day)}
+:root[data-mini-scene][data-theme=dark]{background-color:var(--mini-page-night)}
+:root[data-mini-scene] body{background-color:transparent}
+
+#mini-player[data-mini-scene=active][data-mini=parking]{
+ --mini-scene-art:url("./assets/parking/background.webp");--mini-scene-day:#b18a62;--mini-scene-night:#36291e;
+ --mini-frame-day:#d0ae86;--mini-frame-night:#453329;--mini-ink-day:#271910;--mini-ink-night:#f9e7ce;--mini-scene-position:center 55%;
+}
+#mini-player[data-mini-scene=active][data-mini=river]{
+ --mini-scene-art:url("./assets/river/ambient-bank-r06.webp");--mini-scene-day:#53735b;--mini-scene-night:#153c33;
+ --mini-frame-day:#e3cd9e;--mini-frame-night:#273e32;--mini-ink-day:#283723;--mini-ink-night:#fbefd4;
+ --mini-r06-edge:#715b32;--mini-r06-night-edge:#aa955f;--mini-scene-position:center bottom;
+}
+#mini-player[data-mini-scene=active][data-mini=pipes]{
+ --mini-scene-art:url("./assets/pipes/workshop-r06.webp");--mini-scene-day:#775b3f;--mini-scene-night:#271b16;
+ --mini-frame-day:#e2bf86;--mini-frame-night:#3d2c22;--mini-ink-day:#352016;--mini-ink-night:#fbebd0;
+ --mini-r06-edge:#79502b;--mini-r06-night-edge:#bd915b;--mini-scene-position:center bottom;
+}
+#mini-player[data-mini-scene=active][data-mini=wind]{
+ --mini-scene-art:url("./assets/wind/background.webp");--mini-scene-day:#b69477;--mini-scene-night:#382a38;
+ --mini-frame-day:#d1ad90;--mini-frame-night:#43323f;--mini-ink-day:#31211b;--mini-ink-night:#f5e7e5;--mini-scene-position:center 56%;
+}
+#mini-player[data-mini-scene=active]{
+ --mini-scene-base:var(--mini-scene-day);--mini-scene-frame:var(--mini-frame-day);--mini-scene-ink:var(--mini-ink-day);
+ --mini-scene-wash:66%;--mini-scene-top:90%;--mini-scene-foot:76%;
+ --ink:var(--mini-scene-ink);--surface:var(--mini-scene-frame);--bg:var(--mini-scene-base);
+ --line:color-mix(in srgb,var(--mini-scene-ink) 28%,var(--mini-scene-frame));--muted:color-mix(in srgb,var(--mini-scene-ink) 80%,var(--mini-scene-frame));
+ min-block-size:100vh;min-block-size:100dvh;position:relative;isolation:isolate;
+ color:var(--mini-scene-ink);background-color:var(--mini-scene-base);
+}
+:root[data-theme=dark] #mini-player[data-mini-scene=active]{
+ --mini-scene-base:var(--mini-scene-night);--mini-scene-frame:var(--mini-frame-night);--mini-scene-ink:var(--mini-ink-night);
+ --mini-scene-wash:78%;--mini-scene-top:94%;--mini-scene-foot:86%;
+}
+#mini-player[data-mini-scene=active]::before{
+ content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;
+ background-image:var(--mini-scene-art);
+ background-image:linear-gradient(180deg,
+  color-mix(in srgb,var(--mini-scene-frame) var(--mini-scene-top),transparent),
+  color-mix(in srgb,var(--mini-scene-base) var(--mini-scene-wash),transparent) 34%,
+  color-mix(in srgb,var(--mini-scene-base) var(--mini-scene-wash),transparent) 68%,
+  color-mix(in srgb,var(--mini-scene-base) var(--mini-scene-foot),transparent)
+ ),var(--mini-scene-art);
+ background-position:var(--mini-scene-position);background-size:cover;background-repeat:no-repeat;
+}
+#mini-player[data-mini-scene=active] .mini-body{
+ padding-block-end:max(clamp(6px,2vw,16px),env(safe-area-inset-bottom,0px));
+}
+#mini-player[data-mini-scene=active] .playbar{
+ border-bottom-color:var(--line);box-shadow:none;color:var(--mini-scene-ink);
+ background-color:var(--mini-scene-frame);
+ background-color:color-mix(in srgb,var(--mini-scene-frame) 93%,transparent);
+}
+#mini-player[data-mini-scene=active] .mini-tools button{
+ background-color:var(--mini-scene-frame);
+ background-color:color-mix(in srgb,var(--mini-scene-frame) 94%,transparent);
+ color:var(--mini-scene-ink);border-color:var(--line);
+}
+#mini-player[data-mini-scene=active] .playbar .quiet{
+ color:var(--mini-scene-ink);border-color:var(--line);
+}
+
+/* R06 worlds: show the authored foreground and ledges at the foot of a tall
+   phone. Don't cover the illustration with a page-size wash; contrast comes
+   from compact, solid native controls and plaques placed above it. */
+#mini-player[data-mini-scene=active]:is([data-mini=river],[data-mini=pipes]){
+ --mini-r06-rim:var(--mini-r06-edge);
+ --mini-r06-plaque-top:color-mix(in srgb,var(--mini-scene-frame) 84%,#fff3d3);
+ --mini-r06-plaque-foot:color-mix(in srgb,var(--mini-scene-frame) 85%,var(--mini-r06-edge));
+ --focus:#1a705e;
+}
+:root[data-theme=dark] #mini-player[data-mini-scene=active]:is([data-mini=river],[data-mini=pipes]){
+ --mini-r06-rim:var(--mini-r06-night-edge);
+ --mini-r06-plaque-top:color-mix(in srgb,var(--mini-scene-frame) 88%,#ba7e42);
+ --mini-r06-plaque-foot:color-mix(in srgb,var(--mini-scene-frame) 84%,#140f0d);
+ --focus:#edc982;
+}
+#mini-player[data-mini-scene=active]:is([data-mini=river],[data-mini=pipes])::before{
+ background-image:var(--mini-scene-art);background-position:var(--mini-scene-position);background-size:cover;
+}
+:root[data-theme=dark] #mini-player[data-mini-scene=active]:is([data-mini=river],[data-mini=pipes])::before{
+ filter:brightness(.56) saturate(.84);
+}
+#mini-player[data-mini-scene=active]:is([data-mini=river],[data-mini=pipes]) :is(.playbar,.mini-tools button){
+ color:var(--mini-scene-ink);background:var(--mini-scene-frame);
+ background-image:linear-gradient(165deg,var(--mini-r06-plaque-top),var(--mini-r06-plaque-foot));
+ border-color:var(--mini-r06-rim);
+ box-shadow:inset 0 0 0 1px #fff5d34a,0 2px 6px #23170b4d;
+}
+#mini-player[data-mini-scene=active]:is([data-mini=river],[data-mini=pipes]) .playbar .quiet{
+ border-color:var(--mini-r06-rim);color:var(--mini-scene-ink);
+}
+#mini-player[data-mini-scene=active][data-mini=river] .rv2-hud{
+ border-radius:8px;padding-inline:clamp(4px,1.5vw,8px);
+ color:var(--mini-scene-ink);background:var(--mini-scene-frame);
+ background-image:linear-gradient(175deg,var(--mini-r06-plaque-top),var(--mini-r06-plaque-foot));
+ box-shadow:inset 0 0 0 1px var(--mini-r06-rim),0 2px 5px #1c211344;
+}
+
+/* R06 selector: the identity is the drawing itself. No solid tile, pill or
+   icon backplate; stage targets and focus treatment still have full size. */
+.mini-stage-grid button,.mini-stage-grid button[data-complete=true]{
+ background:transparent;border:1px solid transparent;box-shadow:none;
+}
+.mini-stage-grid button[data-complete=true] .mini-stage-title{
+ text-decoration:underline;text-decoration-color:var(--mini-accent);text-underline-offset:.22em;
+}
+.mini-stage-heading{min-block-size:37px}
+.mini-stage-num{
+ min-inline-size:1.50em;padding:0 2px;background:none;border-radius:0;
+ color:color-mix(in srgb,var(--mini-accent) 73%,var(--ink));
+}
+.mini-stage-mark{inline-size:clamp(36px,10.7vw,46px);block-size:37px;min-inline-size:31px;background:none}
+@media(max-width:355px){
+ .mini-stage-heading{gap:2px}
+ .mini-stage-num{min-inline-size:1.1em}
+ .mini-stage-mark{inline-size:32px;block-size:32px}
+}
+@media(hover:hover){
+ .mini-stage-grid button:hover .mini-stage-title{text-decoration:underline;text-underline-offset:.22em}
+}
+
+/* R07 review only: CSS pixels are literal, never scaled with board geometry. */
+#mini-player[data-r07-design]{
+ --round-surface:#fffaf0;--round-ring:#aab7a3;--round-highlight:#e5eee1;
+ --round-primary:#315a48;--round-primary-ink:#fffaf0;
+}
+:root[data-theme=dark] #mini-player[data-r07-design]{
+ --round-surface:#263e33;--round-ring:#839d8b;--round-highlight:#385749;
+ --round-primary:#bcdbbe;--round-primary-ink:#1d3d2d;
+}
+#mini-player[data-r07-design] :is(.mini-tools,.r07-actions,.r07-tools,.pk-stepbar){
+ justify-content:center;flex-wrap:wrap;align-items:flex-start;gap:clamp(3px,1.8vw,13px);
+}
+#mini-player[data-r07-design][data-mini-scene=active] button.round-control{
+ appearance:none;box-sizing:border-box;display:grid;justify-items:center;align-content:start;
+ gap:3px;margin:0;padding:0 2px 2px;min-width:48px;min-height:66px;flex:0 0 auto;
+ border:0;border-radius:12px;background:none;background-image:none;box-shadow:none;
+ color:var(--ink);line-height:1.28;touch-action:manipulation;text-align:center;
+}
+#mini-player[data-r07-design] .round-symbol{
+ display:grid;place-items:center;box-sizing:border-box;inline-size:48px;block-size:48px;
+ border-radius:50%;border:1px solid var(--round-ring);background:var(--round-surface);color:inherit;
+ transition:background-color .16s ease,transform .16s ease;
+}
+#mini-player[data-r07-design] .round-symbol svg{inline-size:23px;block-size:23px;pointer-events:none;}
+#mini-player[data-r07-design] .round-label{
+ display:inline-block;color:inherit;font-size:.74rem;font-weight:700;line-height:1.27;max-inline-size:78px;
+ border-radius:9px;padding-inline:4px;background:color-mix(in srgb,var(--surface) 93%,transparent);
+}
+#mini-player[data-r07-design] .round-control-primary .round-symbol{
+ background:var(--round-primary);border-color:var(--round-primary);color:var(--round-primary-ink);
+}
+#mini-player[data-r07-design] .round-control:disabled{opacity:.48}
+#mini-player[data-r07-design] .round-control:active:not(:disabled) .round-symbol{transform:scale(.94)}
+#mini-player[data-r07-design] .round-control:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+@media(hover:hover){#mini-player[data-r07-design] .round-control:hover:not(:disabled) .round-symbol{background:var(--round-highlight);color:var(--ink)}}
+@media(prefers-reduced-motion:reduce){#mini-player[data-r07-design] .round-symbol{transition:none}}
+:root[data-motion=reduce] #mini-player[data-r07-design] .round-symbol{transition:none}
+#mini-player[data-r07-design] .mini-status:not(:empty){
+ margin:.3rem auto;padding:.35rem .65rem;max-width:38em;border-radius:10px;
+ border:1px solid var(--round-ring);background:var(--round-surface);color:var(--ink);
+}
+
+/* iPhone 16 Plus portrait review. The artwork and its interactive register
+   are mounted together. On short viewports the page scrolls vertically. */
+#mini-player[data-r07-portrait] {
+ --r07-portrait-width:min(100%, clamp(278px, calc((100svh - 145px) * .6666667), 430px));
+}
+#mini-player[data-r07-portrait] .mini-body {
+ max-inline-size:470px;
+ padding-inline:max(7px, env(safe-area-inset-left), env(safe-area-inset-right));
+}
+#mini-player[data-r07-portrait] .mini-tools {
+ width:var(--r07-portrait-width);
+ margin:0 auto .32rem;
+}
+#mini-player[data-r07-portrait] .mini-tools .round-control {
+ min-inline-size:48px;
+}
+#mini-player[data-r07-portrait] .mini-board {
+ margin-inline:auto;
+ inline-size:var(--r07-portrait-width);
+}
+#mini-player[data-r07-portrait] .r07-river {padding:0}
+#mini-player[data-r07-portrait] :is(.r07-world,.pk-scene,.pp-scene,.wd-roof) {
+ inline-size:100%;
+ aspect-ratio:2/3;
+ border-radius:12px;
+}
+#mini-player[data-r07-portrait] :is(.r07-world,.pk-play,.r02pipe,.wd-app) {
+ width:100%;
+}
+#mini-player[data-r07-portrait] .r07-river :is(.r07-badge,.r07-proof-note,.r07-inspection) {
+ display:none;
+}
+#mini-player[data-r07-portrait] .r07-river .r07-rider {
+ min-block-size:44px;
+}
+#mini-player[data-r07-portrait] .r07-actions {
+ margin-block:.25rem;
+}
+#mini-player[data-r07-portrait] .r07-background {
+ object-fit:contain;
+}
+:root[data-theme=dark] #mini-player[data-r07-portrait] .r07-background {
+ filter:brightness(.65) saturate(.88);
+}
+:root[data-theme=dark] #mini-player[data-r07-portrait] .r07-river[data-proto-phase=inspect] .r07-background {
+ filter:brightness(.32) saturate(.65);
+}
+
+/* The new board carries the full illustration. Outside it, use the game's
+   native palette, not the old vignette or a second copy of the same scene. */
+#mini-player[data-r07-portrait][data-mini-scene=active][data-mini]::before,
+:root[data-theme=dark] #mini-player[data-r07-portrait][data-mini-scene=active][data-mini]::before {
+ background-image:linear-gradient(180deg,var(--mini-scene-frame),var(--mini-scene-base) 57%);
+ filter:none;
+}
+
+#mini-player[data-r07-portrait][data-three-polish] .mini-compact-tools {
+ display:grid;
+ grid-template-columns:repeat(var(--mini-tool-count,5),minmax(48px,1fr));
+ column-gap:3px;
+ row-gap:6px;
+ padding:6px;
+ border:1px solid var(--round-ring);
+ border-radius:15px;
+ background:var(--round-surface);
+}
+
+#mini-player[data-r07-portrait][data-three-polish] .mini-compact-tools button.round-control {
+ inline-size:100%;
+ min-block-size:65px;
+ padding-inline:0;
+}
+
+#mini-player[data-r07-portrait][data-three-polish] .mini-compact-tools .round-symbol {
+ border-color:transparent;
+ background:transparent;
+}
+
+#mini-player[data-r07-portrait][data-three-polish] .mini-compact-tools .round-control-primary .round-symbol {
+ background:var(--round-primary);
+}
+
+#mini-player[data-r07-portrait][data-three-polish] .mini-compact-tools .round-label {
+ padding-inline:0;
+ background:transparent;
+}
+
+#mini-player[data-r07-portrait][data-three-polish] .mini-extra-tools {
+ grid-column:1/-1;
+ grid-row:2;
+ display:flex;
+ flex-wrap:wrap;
+ align-items:center;
+ justify-content:center;
+ gap:6px;
+ min-inline-size:0;
+ padding-top:6px;
+ border-top:1px solid var(--round-ring);
+}
+
+#mini-player[data-r07-portrait][data-three-polish] :is(.mini-extra-tools,.r07-actions)[hidden] {display:none}
+#mini-player[data-r07-portrait][data-three-polish] .mini-extra-tools :is(button.round-control,.pk-stepbar,.r07-tools) {
+ inline-size:auto;
+ margin:0;
+}
+
+/* Stage number stays real Arabic text and replaces the ornamental stage tile. */
+#mini-player[data-three-polish][data-mini=parking] {--stage-medallion:url("./assets/stage-polish/parking.webp")}
+#mini-player[data-three-polish][data-mini=pipes] {--stage-medallion:url("./assets/stage-polish/pipes.webp")}
+#mini-player[data-three-polish][data-mini=wind] {--stage-medallion:url("./assets/stage-polish/wind.webp")}
+#mini-player[data-three-polish] .mini-stage-grid {
+ gap:8px;
+}
+#mini-player[data-three-polish] .mini-stage-grid button {
+ position:relative;
+ min-block-size:92px;
+ gap:3px;
+ padding:7px 4px 8px;
+ border-radius:14px;
+ background:var(--surface);
+}
+#mini-player[data-three-polish] .mini-stage-num {
+ display:grid;
+ place-items:center;
+ isolation:isolate;
+ position:relative;
+ inline-size:52px;
+ block-size:52px;
+ padding:0;
+ color:#291d13;
+ border-radius:50%;
+ background:#f1ddb4 var(--stage-medallion) center/100% 100% no-repeat;
+ font-size:clamp(1rem,5vw,1.28rem);
+ line-height:1;
+ font-variant-numeric:tabular-nums;
+}
+#mini-player[data-three-polish] .mini-stage-title {
+ max-inline-size:100%;
+}
+#mini-player[data-three-polish] .mini-stage-grid button[data-complete=true] .mini-stage-num::after {
+ content:"";
+ position:absolute;
+ inset:auto auto 2px 1px;
+ inline-size:10px;
+ block-size:10px;
+ border-radius:50%;
+ background:#386755;
+ box-shadow:0 0 0 1.5px #fff7e3;
+}
+
+/* Three portrait boards share the same quiet toolbar and legible status band. */
+#mini-player[data-three-polish][data-r07-portrait] :is(.pk-feedback,.pp-readout,.wd-status) {
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ width:fit-content;
+ max-width:100%;
+ min-height:28px;
+ margin:.36rem auto .1rem;
+ padding-inline:10px;
+ border:1px solid color-mix(in srgb,var(--round-ring) 65%,transparent);
+ border-radius:12px;
+ background:var(--round-surface);
+ color:var(--ink);
+ box-shadow:none;
+ font-size:.86rem;
+}
+#mini-player[data-three-polish][data-r07-portrait] :is(.pk-copy,.pp-tip,.wd-instruction) {
+ text-wrap:balance;
+ font-size:.86rem;
+ color:var(--ink);
+}
+#mini-player[data-three-polish] .pk-play[data-painted-fleet] .pk-unit[data-selected=true] img {
+ filter:var(--pk-pigment) drop-shadow(.5px 1.1px .7px var(--pk-wheel-contact)) drop-shadow(0 0 .9px var(--pk-select-ink));
+}
+#mini-player[data-three-polish] .pk-play[data-painted-fleet] .pk-grid:has(.pk-goal[data-selected=true]) .pk-east-opening {
+ background:linear-gradient(90deg,#dbad5c00,#e0b27764);
+}
+#mini-player[data-three-polish] .r02pipe[data-art=waterworks] .pp-scene {
+ --water-grade:saturate(1.16) brightness(1.04);
+ --trough-grade:sepia(.62) saturate(.77) brightness(.68) contrast(1.05);
+}
+#mini-player[data-three-polish] .r02pipe[data-theme=dark] .pp-scene {
+ --water-grade:saturate(1.02) brightness(.92);
+}
+#mini-player[data-three-polish] .r02pipe[data-art=waterworks] .pp-tile:focus-visible {
+ outline:2px solid #23685f;
+ outline-offset:-4px;
+}
+#mini-player[data-three-polish] .wd-arch-polish .wd-heading {
+ background:#fff2c1;
+ filter:drop-shadow(0 .65px .55px #422913);
+}
+#mini-player[data-three-polish] .wd-arch-polish .wd-window[data-open=true]::before {
+ background:radial-gradient(ellipse at 54% 54%,#f1c27e9c 0%,#bf86534b 44%,transparent 72%);
+}
+
+#mini-player[data-engineering-tone] :is(.pk-scene,.pp-scene,.wd-roof) {position:relative}
+#mini-player[data-engineering-tone] .mini-engineering-prop {
+ position:absolute;
+ z-index:1;
+ pointer-events:none;
+ user-select:none;
+ inline-size:clamp(28px,10%,45px);
+ block-size:auto;
+ filter:drop-shadow(.6px 1.3px .8px #41312458);
+}
+#mini-player[data-engineering-tone][data-mini=parking] .mini-engineering-prop {inset:12% 7% auto auto}
+#mini-player[data-engineering-tone][data-mini=pipes] .mini-engineering-prop {inset:auto auto 8.5% 9%}
+#mini-player[data-engineering-tone][data-mini=wind] .mini-engineering-prop {inset:auto 9% 7% auto}
+:root[data-theme=dark] #mini-player[data-engineering-tone] .mini-engineering-prop {filter:brightness(.68) saturate(.82)}
+#mini-player[data-engineering-tone="1"] {--stage-wash:#f4cc8428;--stage-shadow:#f6bb7330}
+#mini-player[data-engineering-tone="2"] {--stage-wash:#63a79a33;--stage-shadow:#a2ccba32}
+#mini-player[data-engineering-tone="3"] {--stage-wash:#9a8c7642;--stage-shadow:#c2876451}
+#mini-player[data-engineering-tone="4"] {--stage-wash:#e09d6861;--stage-shadow:#88668152}
+#mini-player[data-engineering-tone] :is(.pk-scene,.pp-scene,.wd-roof)::after {
+ content:"";
+ position:absolute;
+ z-index:0;
+ inset:0;
+ pointer-events:none;
+ background:linear-gradient(155deg,var(--stage-wash),transparent 27% 76%,var(--stage-shadow));
+}
+#mini-player[data-engineering-tone] .wd-field {z-index:2}
+#mini-player[data-engineering-tone] .wd-arch-polish :is(.wd-window,.wd-portal-front) {--gate-x:-37%}
+#mini-player[data-three-polish] .mini-engineering-list {grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#mini-player[data-three-polish] .mini-engineering-list button {min-block-size:112px}
+#mini-player[data-three-polish] .mini-engineering-level {font-size:.7rem;color:var(--muted);font-weight:600}
+
+.mini-stage-grid .mini-engineering-level{display:block;font-size:.72rem;color:var(--muted);font-weight:600}

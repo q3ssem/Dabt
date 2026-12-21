@@ -9,6 +9,8 @@ let storage; try { storage = localStorage; } catch {}
 const store = createStore(storage), $ = id => document.getElementById(id);
 const media = matchMedia('(prefers-color-scheme: dark)'), motionMedia=matchMedia('(prefers-reduced-motion: reduce)');
 const preferences=()=>({...resolvedPreferences(store.get(),{dark:media.matches,reduced:motionMedia.matches}),...playPreferences(store.get())});
+let miniShell=null, miniSerial=0, lastMini=null;
+const miniShape=/^#mini\/(parking|river|pipes|wind)(?:\/([^/?#]+))?$/;
 function sendPlayer(message){document.querySelector('#frame-host iframe')?.contentWindow.postMessage(message,location.origin);}
 function updateTheme() {
   const pref=preferences(),theme=pref.theme;
@@ -22,6 +24,7 @@ function updateTheme() {
     button.setAttribute('aria-pressed', String(theme === 'dark'));
   }
   sendPlayer({type:'classic:preferences',...pref});
+  miniShell?.sync(pref);
   const muted=store.get().muted;$('sound').textContent=muted?'الصوت مكتوم':'الصوت مفعّل';$('sound').setAttribute('aria-pressed',String(muted));
 }
 for (const button of document.querySelectorAll('[data-theme-toggle]')) button.onclick = () => {store.theme(resolveTheme(store.get().theme, media.matches) === 'dark' ? 'light' : 'dark'); updateTheme();};
@@ -62,7 +65,21 @@ $('exit-stay').onclick=()=>{ $('exit-confirm').close(); };
 $('exit-leave').onclick=()=>{ $('exit-confirm').dataset.leave='1'; $('exit-confirm').close(); };
 $('exit-confirm').addEventListener('close',()=>{ const leave=$('exit-confirm').dataset.leave==='1'; delete $('exit-confirm').dataset.leave; if(leave) location.hash=''; else { sendPlayer({type:'classic:exit-cancel'}); $('back').focus({preventScroll:true}); } });
 const settings=installSettings({store,onChange:()=>{updateTheme();settings.sync();},onOpen:()=>sendPlayer({type:'classic:settings-open'}),onClose:()=>sendPlayer({type:'classic:settings-close'})});
-function route() {
+async function route() {
+  const serial=++miniSerial, mini=miniShape.exec(location.hash);
+  if(mini){
+    host.dispose(); lastMini=mini[1]; $('library').hidden=true;$('player').hidden=true;$('mini-player').hidden=false;document.body.classList.add('playing');
+    if(!miniShell)$('mini-content').textContent='جارٍ فتح المغامرة…';
+    try {
+      const mod=await import('../mini/shell.mjs');if(serial!==miniSerial)return;
+      miniShell??=mod.createMiniShell({root:$('mini-content'),title:$('mini-title'),prefs:preferences,storage,toggleMute:()=>{store.mute(!store.get().muted);updateTheme();settings.sync();}});
+      await miniShell.open(mini[1],mini[2]?decodeURIComponent(mini[2]):null);
+    } catch(e){if(serial===miniSerial)$('mini-content').textContent='تعذّر فتح المغامرة. ارجع للمكتبة وأعد المحاولة.';}
+    return;
+  }
+  miniShell?.close();$('mini-player').hidden=true;
+  if(lastMini&&!location.hash){const id=lastMini;lastMini=null;requestAnimationFrame(()=>document.querySelector('[data-mini-game="'+id+'"]')?.focus({preventScroll:true}));}
+
   const match = /^#game\/([a-z_]+)$/.exec(location.hash), game = match && byId.get(match[1]);
   if (!game) { host.dispose(); $('player').hidden = true; $('library').hidden = false; document.body.classList.remove('playing'); render(); if (returnFocus) { $('grid').querySelector(`[data-game="${returnFocus}"]`)?.focus(); returnFocus = null; } return; }
   returnFocus = game.id; $('library').hidden = true; $('player').hidden = false; document.body.classList.add('playing'); $('game-title').textContent = game.name; const pref=preferences();const identity=gameIdentity(game.id);$('player').style.setProperty('--game-accent-light',identity.accent);$('player').style.setProperty('--game-accent-dark',identity.night);host.open(game.id,pref); $('back').focus();
@@ -71,7 +88,7 @@ $('search').addEventListener('input', render);
 $('back').onclick = leaveGame;
 $('sound').onclick=()=>{store.mute(!store.get().muted);updateTheme();settings.sync();};
 window.addEventListener('hashchange', route);
-window.addEventListener('pagehide', () => host.dispose());
+window.addEventListener('pagehide', () => { ++miniSerial;host.dispose();miniShell?.close(); });
 window.addEventListener('pageshow', event => { if (event.persisted) route(); });
 route();
 warmPlayer();

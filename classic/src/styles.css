@@ -74,3 +74,10 @@ html[data-motion=reduce] *,html[data-motion=reduce] *::before,html[data-motion=r
 .exit-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .exit-actions button{min-height:52px;border-radius:14px;font-size:16px;font-weight:700}
 .exit-actions .primary{background:var(--active);color:var(--active-ink);border:0}
+
+/* Mini section only: live labels, four alpha silhouettes, no baked card. */
+.mini-shelf{max-width:980px;margin:1rem auto 2rem}.mini-shelf .section-title span{color:var(--muted);font-size:.9rem}
+.mini-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(4px,2vw,22px)}
+.mini-cards a{display:flex;min-height:44px;flex-flow:column;align-items:center;justify-content:flex-start;gap:5px;color:var(--ink);text-decoration:none;text-align:center;line-height:1.35;font-size:calc(clamp(14px,3.5vw,17px)*var(--reading-scale,1))}
+.mini-cards img{width:min(100%,clamp(58px,17vw,110px));height:clamp(64px,16vw,88px);object-fit:contain}
+#mini-player{min-height:100svh;color:var(--ink);background:var(--bg)}#mini-player .playbar a{display:inline-flex;align-items:center;color:var(--ink);text-decoration:none}#mini-title{white-space:normal}

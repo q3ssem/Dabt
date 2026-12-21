@@ -1,0 +1,78 @@
+.wd-app{--wd-ink:#523650;--wd-brand:#865672;display:grid;gap:.4rem;max-width:32rem;margin-inline:auto;width:100%;font:inherit;color:var(--wd-ink);box-sizing:border-box}
+.wd-app *{box-sizing:border-box}
+.wd-roof{position:relative;isolation:isolate;width:min(100%, max(15rem,64svh));margin:auto;aspect-ratio:1;overflow:hidden;border-radius:2.7%;background:transparent;direction:ltr}
+.wd-background,.wd-field{position:absolute}.wd-background{z-index:-2;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;user-select:none}
+.wd-field{inset:10%;direction:ltr}
+.wd-field:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.38;background-image:linear-gradient(90deg,rgba(79,57,42,.17) .65px,transparent .65px),linear-gradient(rgba(79,57,42,.17) .65px,transparent .65px);background-size:calc(100% / 6) calc(100% / 6);pointer-events:none}
+.wd-piece,.wd-dial,.wd-plane{position:absolute!important;padding:0!important;margin:0!important;border:0!important;min-width:0!important;min-height:0!important;box-shadow:none!important;background:none!important;touch-action:manipulation;appearance:none}
+.wd-piece img,.wd-dial>img,.wd-vane-assembly,.wd-rotor,.wd-plane img{width:100%;height:100%;position:absolute;inset:0;object-fit:contain;pointer-events:none;user-select:none;-webkit-user-drag:none}
+.wd-piece,.wd-plane{pointer-events:none}
+/* One painted light direction: dark contact at the base, soft sunlit edges.
+   Only the art projects beyond its old bounds; the six-by-six cells are unchanged. */
+.wd-piece,.wd-dial{--wd-contact:#53381868}
+.wd-chimney::before,.wd-window::before,.wd-dial::before{
+ content:"";position:absolute;pointer-events:none;background:radial-gradient(ellipse,var(--wd-contact),transparent 72%);
+}
+.wd-chimney::before{inset:72% 14% 8% 18%;transform:rotate(-9deg)}
+.wd-chimney img{transform:scale(.94);filter:sepia(.09) saturate(.8) brightness(.96) drop-shadow(1px 1px .8px #53381839)}
+.wd-window::before{inset:72% 5% 4% 13%;transform:rotate(-8deg)}
+/* Keep the aperture center over the exit cell: do not scale the actual hit map. */
+.wd-window img{transform:scale(1.24);transform-origin:50% 56%;filter:sepia(.10) saturate(.85) drop-shadow(1px 2px .8px #52392159)}
+.wd-window[data-open="true"] img{filter:sepia(.08) saturate(.92) drop-shadow(1px 2px 1px #47321d59)}
+/* The deck remains visible through the light ink; stamps read as inlaid marks, not cards. */
+.wd-stamp{mix-blend-mode:multiply;opacity:.9}
+.wd-stamp img{transform:rotate(-3deg) scale(.79);filter:sepia(.12) saturate(.83) contrast(1.04)}
+.wd-stamp:nth-of-type(even) img{transform:rotate(4deg) scale(.79)}
+.wd-stamp{transition:opacity .16s ease,transform .16s ease}.wd-stamp.collected{opacity:0;transform:scale(.75)}
+.wd-dial{touch-action:none;cursor:pointer;z-index:2;outline-offset:-2px;-webkit-tap-highlight-color:transparent}
+.wd-dial:focus-visible{outline:3px solid #36716d!important;border-radius:35%}
+.wd-dial:disabled{opacity:1}
+.wd-dial::before{inset:63% 10% 12% 17%;transform:rotate(-6deg);opacity:.76}
+.wd-dial>img{transform:scale(.97);filter:sepia(.10) saturate(.83) brightness(.96) drop-shadow(.5px .9px .8px #462b1b59)}
+.wd-vane-assembly{filter:sepia(.07) saturate(.9) drop-shadow(.4px .7px .55px #462b1b66)}
+.wd-vane-assembly{transition:transform .23s cubic-bezier(.22,.8,.32,1.14);transform-origin:50% 50%}
+.wd-dial[data-preview-heading] .wd-vane-assembly{transition-duration:.10s}
+.wd-heading{position:absolute;right:9%;top:43%;width:16%;height:14%;background:#f9d98e;clip-path:polygon(0 10%,45% 10%,100% 50%,45% 90%,0 90%,40% 50%);filter:none}
+.wd-plane{z-index:4;left:0;top:0}
+.wd-plane::before{content:"";position:absolute;left:18%;right:14%;top:59%;bottom:15%;background:radial-gradient(ellipse,#47331f55 0,transparent 72%);transform:rotate(-15deg);pointer-events:none}
+.wd-plane.flying{will-change:transform}.wd-plane.flying img{will-change:transform}
+.wd-plane img{filter:sepia(.10) saturate(.9) drop-shadow(.5px 1px 1px #49361c5a)}
+.wd-status{display:flex;justify-content:space-between;align-items:center;gap:.6em}.wd-launch{background:var(--wd-brand);color:white;border:1px solid transparent;border-radius:.8em;min-height:44px;padding:.3em 1em;cursor:pointer;font:inherit;font-weight:700}
+.wd-instruction,.wd-msg,.wd-score{font:inherit;line-height:1.4}.wd-instruction{margin:.1em 0;text-wrap:pretty}.wd-msg:empty{display:none}.wd-msg{display:block;min-height:1.5em}.wd-score{font-weight:bold}
+[data-theme="dark"] .wd-app,.dark .wd-app,.wd-app.wd-dark{--wd-ink:#efdeeb;--wd-brand:#744d68}
+[data-theme="dark"] .wd-background,.dark .wd-background,.wd-dark .wd-background{filter:brightness(.71) saturate(.83)}
+.wd-dark .wd-piece,.wd-dark .wd-dial{--wd-contact:#261c127b}
+.wd-dark .wd-window img,.wd-dark .wd-window[data-open="true"] img,.wd-dark .wd-chimney img{
+ filter:sepia(.08) saturate(.78) brightness(.87) drop-shadow(1px 1px 1px #2d211766)
+}
+.wd-dark .wd-dial>img,.wd-dark .wd-vane-assembly{filter:saturate(.8) brightness(.87) drop-shadow(.4px .8px .6px #30231a8a)}
+.wd-dark .wd-stamp{opacity:.94}
+.wd-dark .wd-stamp.collected{opacity:0}
+@media(prefers-reduced-motion:reduce){.wd-app *{transition:none!important;animation:none!important}}
+.wd-app.wd-reduced *{transition:none!important;animation:none!important}
+.wd-effects{pointer-events:none;position:absolute;inset:0;z-index:1}
+.wd-fx{position:absolute;pointer-events:none;opacity:.78}
+.wd-fx img{width:100%;height:100%;object-fit:contain}
+
+/* R05: the shell paints an extension of the same R02 rooftop, under the chrome.
+   Fade only the artwork's outer 6–8 px into it; the 6×6 route and focus areas
+   start well inside this edge and remain unmasked. */
+#mini-player[data-mini="wind"][data-mini-scene="active"]{
+ --mini-scene-day:#ead5ab;
+ --mini-scene-night:#382a37;
+ --mini-frame-day:#f2e4ca;
+ --mini-frame-night:#423344;
+ --mini-scene-position:54% 74%;
+}
+#mini-player[data-mini="wind"][data-mini-scene="active"] .wd-background{
+ --wd-air-edge:clamp(4px,1.7%,8px);
+ --wd-edge-x:linear-gradient(90deg,transparent,#000 var(--wd-air-edge),#000 calc(100% - var(--wd-air-edge)),transparent);
+ --wd-edge-y:linear-gradient(180deg,transparent,#000 var(--wd-air-edge),#000 calc(100% - var(--wd-air-edge)),transparent);
+ -webkit-mask-image:var(--wd-edge-x),var(--wd-edge-y);
+ -webkit-mask-composite:source-in;
+ mask-image:var(--wd-edge-x),var(--wd-edge-y);
+ mask-composite:intersect;
+}
+.wd-dial[data-hinted=true]{outline:3px solid #c8742f;outline-offset:2px;border-radius:50%;animation:wd-hint-pulse .9s ease-in-out 2}
+@keyframes wd-hint-pulse{50%{outline-offset:6px}}
+.wd-reduced .wd-dial[data-hinted=true]{animation:none}
