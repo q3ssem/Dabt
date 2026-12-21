@@ -3,6 +3,7 @@ import {campaignStages,hasCampaign} from './campaign-stages.mjs';
 import {createProgress} from './progress.mjs';
 import {createAudio} from './audio.mjs';
 import {createStageMark} from './stage-mark.mjs';
+import {namedStageIcon} from './named-stage-icon.mjs';
 import {roundButton,roundNative} from './r07-round.mjs';
 import {compactTools} from './compact-tools.mjs';
 import {isPortraitReview} from './portrait-review.mjs';
@@ -97,13 +98,14 @@ export function createMiniShell({root,title,prefs,storage,toggleMute}){
     const legacySaved=legacyStages.filter(s=>Object.hasOwn(saved.stages,String(s.id))&&saved.stages[s.id]?.state?.id===s.id);
     const previous=legacySaved.find(s=>String(s.id)===saved.last)||legacySaved.find(s=>!saved.stages[s.id].complete)||legacySaved.at(-1);
     if(previous){const n=legacyStages.indexOf(previous);root.append(action('continue-legacy','تابع الحملة السابقة · '+format(n+1),()=>go(game,String(previous.id))));}
-    const grid=el('div',null,'mini-stage-grid');grid.dir='rtl';if(lab)grid.classList.add('mini-engineering-list');grid.setAttribute('role','group');grid.setAttribute('aria-label','مراحل '+info.name);
+    const grid=el('div',null,'mini-stage-grid');grid.dir='rtl';if(game!=='river')grid.classList.add('mini-named-stage-grid');if(lab)grid.classList.add('mini-engineering-list');grid.setAttribute('role','group');grid.setAttribute('aria-label','مراحل '+info.name);
     for(const [i,s] of stages.entries()){
      const b=el('button'),num=format(i+1),full=s.title||s.titleAr||('المرحلة '+num),complete=!!saved.stages[s.id]?.complete;
      b.type='button';b.dataset.miniStage=String(s.id);b.title=full;
      b.setAttribute('aria-label','المرحلة '+num+'، '+full+(s.practice?'، تدريب':'')+(complete?'، مكتملة':''));
      const heading=el('span',null,'mini-stage-heading');heading.append(el('span',num,'mini-stage-num'));
-     if(!polished)heading.append(createStageMark(document,game,s));
+     if(game!=='river')heading.prepend(namedStageIcon(document,game,s));
+     else if(!polished)heading.append(createStageMark(document,game,s));
      b.append(heading,el('span',shortStageTitle(game,full),'mini-stage-title'));
      if(s.engineering)b.append(el('span',s.engineering.level,'mini-engineering-level'));
      if(complete){b.dataset.complete='true';if(!polished){const badge=el('small','مكتملة');if(game!=='parking')badge.prepend(controlImg('seal'));b.append(badge);}}
