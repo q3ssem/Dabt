@@ -77,7 +77,7 @@ export async function art(game) {
   return { bg: dark ? dusk(bg, lamp, game) : bg, sheet, dim: dark ? grade(sheet, '#a9b4d6') : sheet, sea, map };
 }
 /** a scene painted by code: the lantern is the only picture it needs */
-export async function studio(paint, key) { const n = night(), [room, parts] = await Promise.all([load(file(`heart_1${n ? '_n' : ''}.webp`)), load(file('sp_heart.webp'))]); return { bg: paint(n, key, null, room), parts, sheet: null, dim: null, sea: null, map: {} }; }
+export async function studio(paint, key) { const n = night(), [room, parts] = await Promise.all([load(file(`heart_${key + 1}${n ? '_n' : ''}.webp`)), load(file('sp_heart.webp'))]); return { bg: paint(n, key, null, room), parts, sheet: null, dim: null, sea: null, map: {} }; }
 export function warm(game) { if (!MAPS[game]) return; for (const f of ['bg_' + game, 'sp_' + game, ...(SEA.has(game) ? ['water_' + game] : []), ...(night() ? ['lantern'] : [])]) load(file(f + '.webp')).catch(() => {}); }
 
 /* ---------- sound: made in the browser, woken by the first touch ---------- */
