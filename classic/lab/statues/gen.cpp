@@ -9,7 +9,7 @@ bool open_(const int*s,int l){if(gate<0)return true;bool c=false;for(int i=0;i<3
 bool freec(const int*s,int l,int p){return p>=0&&!wall[p]&&p!=s[0]&&p!=s[1]&&p!=s[2]&&(p!=gate||open_(s,l));}
 int main(int c,char**v){int maps=atoi(v[1]);bool gated=atoi(v[2]);int lo=atoi(v[3]);static int D[N*N*N*4],P[N*N*N*4],M[N*N*N*4];static int best[N*N*N];
  for(int m=0;m<maps;m++){fill(wall,wall+N,false);gate=eye=-1;int k=gated?3+R()%4:7+R()%6;for(int i=0;i<k;i++)wall[R()%N]=true;
-  if(gated){int y=3+R()%2;for(int x=0;x<W;x++)wall[y*W+x]=true;gate=y*W+1+R()%4;wall[gate]=false;wall[gate-W]=wall[gate+W]=false;do eye=R()%N;while(wall[eye]||eye==gate||eye==gate-W||eye==gate+W);}
+  if(gated){bool ver=atoi(v[2])==2;int o=ver?1:W;if(ver){int x=2+R()%2;for(int y=0;y<H;y++)wall[y*W+x]=true;gate=(1+R()%6)*W+x;}else{int y=3+R()%2;for(int x=0;x<W;x++)wall[y*W+x]=true;gate=y*W+1+R()%4;}wall[gate]=wall[gate-o]=wall[gate+o]=false;do eye=R()%N;while(wall[eye]||eye==gate||eye==gate-o||eye==gate+o);}
   int s[3];for(int i=0;i<3;i++){do s[i]=R()%N;while(wall[s[i]]||s[i]==gate||s[i]==eye||(i&&s[i]==s[0])||(i>1&&s[i]==s[1]));}int l=R()%4;
   fill(D,D+N*N*N*4,-1);fill(best,best+N*N*N,-1);auto id=[](const int*s,int l){return((s[0]*N+s[1])*N+s[2])*4+l;};int S=id(s,l);D[S]=0;vector<int>q{S};
   for(size_t i=0;i<q.size();i++){int u=q[i],a[3]={u/4/N/N,u/4/N%N,u/4%N},b=u%4;auto add=[&](const int*z,int g,int mv){int w=id(z,g);if(D[w]<0){D[w]=D[u]+1;P[w]=u;M[w]=mv;q.push_back(w);}};

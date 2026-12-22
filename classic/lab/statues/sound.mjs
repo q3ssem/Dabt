@@ -1,6 +1,5 @@
 // صوت الحجر من تسجيلات حقيقية (المصادر والتراخيص في README_AR.md). السرعة والوزن يحرّكان التسجيل لحظة بلحظة.
-const PAD = .15, LEN = { scrape: 5.9236, grind: 4.5749 }, NAMES = ['scrape', 'grind', 'hit', 'rocks'];
-export const KINDS = ['كشط', 'طحن', 'الاثنان'];
+const PAD = .15, LEN = { scrape: 5.9236 }, NAMES = ['scrape', 'grind', 'hit', 'rocks'];
 const raw = Object.fromEntries(NAMES.map(n => [n, fetch(new URL(`sfx/${n}.mp3`, import.meta.url)).then(r => r.ok ? r.arrayBuffer() : Promise.reject(Error(n))).catch(() => null)]));
 export function createSound(get, ctx) {
   let out, loop = null; const buf = {};
@@ -21,13 +20,13 @@ export function createSound(get, ctx) {
     wake() { try { if (!ctx) { ctx = new (window.AudioContext || window.webkitAudioContext)(); setup(); } if (ctx.state !== 'running') ctx.resume(); } catch {} },
     /** v سرعة من 0 إلى 1، وw وزن التمثال */
     scrape(v, w) {
-      if (!on()) return this.stop(); const t = ctx.currentTime, kind = get().stone | 0;
+      if (!on()) return this.stop(); const t = ctx.currentTime;
       if (!loop) {
-        const list = [['scrape', kind === 1 ? 0 : kind ? .62 : 1], ['grind', kind === 0 ? 0 : kind === 2 ? .8 : 1]].filter(([n, a]) => a && buf[n]); if (!list.length) return;
-        loop = list.map(([n, a]) => { const s = ctx.createBufferSource(), l = ctx.createBiquadFilter(), g = ctx.createGain(); s.buffer = buf[n]; s.loop = true; s.loopStart = PAD; s.loopEnd = PAD + LEN[n]; l.type = 'lowpass'; l.frequency.value = 900; g.gain.value = 0; s.connect(l).connect(g).connect(out); s.start(t, PAD + Math.random() * (LEN[n] - .2)); return { s, l, g, a }; });
+        if (!buf.scrape) return;
+        const mk = n => { const s = ctx.createBufferSource(), l = ctx.createBiquadFilter(), g = ctx.createGain(); s.buffer = buf[n]; s.loop = true; s.loopStart = PAD; s.loopEnd = PAD + LEN[n]; l.type = 'lowpass'; l.frequency.value = 900; g.gain.value = 0; s.connect(l).connect(g).connect(out); s.start(t, PAD + Math.random() * (LEN[n] - .2)); return { s, l, g }; }; loop = [mk('scrape')];
         cut('hit', { from: .01, len: .11, vol: .3, rate: .8 / w ** .3, low: 2600 }); // لحظة انفلات الحجر من مكانه
       }
-      for (const x of loop) { x.g.gain.setTargetAtTime(v < .02 ? 0 : x.a * (.35 + .95 * v) * Math.min(1, v * 7) * w ** .4, t, .028); x.s.playbackRate.setTargetAtTime((.74 + .34 * v) / w ** .55, t, .06); x.l.frequency.setTargetAtTime(1300 + 8200 * v, t, .05); }
+      for (const x of loop) { x.g.gain.setTargetAtTime(v < .02 ? 0 : (.35 + .95 * v) * Math.min(1, v * 7) * w ** .4, t, .028); x.s.playbackRate.setTargetAtTime((.74 + .34 * v) / w ** .55, t, .06); x.l.frequency.setTargetAtTime(1300 + 8200 * v, t, .05); }
     },
     stop() { if (!loop) return; const t = ctx.currentTime; for (const x of loop) { x.g.gain.cancelScheduledValues(t); x.g.gain.setTargetAtTime(0, t, .035); x.s.stop(t + .28); } loop = null; },
     settle(w) { if (on()) { cut('hit', { from: .02, len: .26, vol: .5, rate: 1.05 / w ** .5, low: 3600 }); cut('scrape', { from: any(), len: .09, vol: .28, rate: .7, low: 3000 }); } },
