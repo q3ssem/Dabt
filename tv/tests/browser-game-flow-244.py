@@ -3,7 +3,7 @@ import json, os, subprocess, mimetypes, traceback
 from pathlib import Path
 from urllib.parse import urlparse, unquote
 from playwright.sync_api import sync_playwright
-from qa_mqtt_brokers import LocalBrokers, BROKERS
+from qa_mqtt_brokers import LocalBrokers, BROKERS, setup_native_context
 root=Path(__file__).resolve().parent.parent
 out=root/'tests/results/2.4.4-game-flow'; out.mkdir(parents=True,exist_ok=True)
 peers=[]; errors=[]; layouts=[]; stage='startup'
@@ -33,15 +33,7 @@ def route_ws(ws):
                 if p['open'] and p['broker']==peer['broker'] and t in p['subs']:p['ws'].send(encode(t,raw))
     ws.on_message(msg)
 def setup(ctx,seed):
-    def route(r):
-        u=urlparse(r.request.url)
-        if u.netloc!='127.0.0.1:8765':return r.abort()
-        f=(root/unquote(u.path).lstrip('/')).resolve()
-        if f.is_dir():f=f/'index.html'
-        if not f.is_file() or not f.is_relative_to(root):return r.fulfill(status=404,body='missing')
-        r.fulfill(path=f,content_type=mimetypes.guess_type(f)[0] or 'application/octet-stream')
-    ctx.route('**/*',route); broker.install(ctx)
-    ctx.add_init_script('if(!sessionStorage.seeded){for(const [k,v] of Object.entries('+json.dumps(seed,ensure_ascii=True)+'))localStorage.setItem(k,JSON.stringify(v));sessionStorage.seeded=1;}')
+    setup_native_context(ctx,root,seed,broker)
 def monitor(pg):pg.on('pageerror',lambda e:errors.append(str(e)))
 def layout(pg,w,h,name):
     pg.set_viewport_size({'width':w,'height':h});pg.wait_for_timeout(250)
@@ -56,10 +48,10 @@ seed=json.loads(subprocess.check_output(['node','-e',"const D=require('./shared/
 seed['config']['brokers']=BROKERS
 broker=LocalBrokers()
 with sync_playwright() as p:
-    b=getattr(p,engine).launch();tc=b.new_context(viewport={'width':1280,'height':720});setup(tc,{'dabt:v2':seed});tv=tc.new_page();monitor(tv);tv.goto('http://127.0.0.1:8765/?tv=1');tv.locator('#kahoot').click()
+    b=getattr(p,engine).launch();tc=b.new_context(bypass_csp=True,viewport={'width':1280,'height':720});setup(tc,{'dabt:v2':seed});tv=tc.new_page();monitor(tv);tv.goto('http://127.0.0.1:8765/?tv=1');tv.locator('#kahoot').click()
     phones=[]
     for i in range(2):
-        pc=b.new_context(viewport={'width':390,'height':844},has_touch=True);setup(pc,{'dabt:remote:v2':{'id':'flow'+str(i),'code':'123456','name':'Player '+str(i),'av':i,'brokers':BROKERS}})
+        pc=b.new_context(bypass_csp=True,viewport={'width':390,'height':844},has_touch=True);setup(pc,{'dabt:remote:v2':{'id':'flow'+str(i),'code':'123456','name':'Player '+str(i),'av':i,'brokers':BROKERS}})
         ph=pc.new_page();monitor(ph);ph.goto('http://127.0.0.1:8765/?remote=1');ph.wait_for_function("window.DabtRemote && DabtRemote.pairingStatus()==='approved'")
         ph.locator('#nav button[data-tab=quiz]').click();ph.locator('#join').click()
         tv.wait_for_function('id=>DabtTV.snapshot().session.players.some(p=>p.id===id)',arg='flow'+str(i));phones.append(ph)
@@ -68,11 +60,11 @@ with sync_playwright() as p:
     guest.wait_for_function("DabtRemote.snapshot().control.mode==='selected'")
     host.locator('#nav button[data-tab=quiz]').click()
     original=tv.evaluate('DabtTV.snapshot()');sid=original['session']['id'];bank=original['bank']['id']
-    tv.locator('#start').click();tv.locator('#confirm-yes').click()
+    [x.locator('#player-ready').click() for x in phones];tv.locator('#start').click();tv.locator('#confirm-yes').click()
     host.locator('[data-answer="0"]').wait_for()
     guest.locator('[data-answer="0"]').wait_for();guest.locator('[data-answer="0"]').click()
     tv.wait_for_function("!!DabtTV.snapshot().session.answers.flow1")
-    host.locator('#pause-game').click();tv.locator('#resume').wait_for()
+    host.locator('#stage-menu').click();host.locator('#pause-game').click();tv.locator('#resume').wait_for()
     guest.wait_for_function("DabtRemote.snapshot().session.paused")
     assert guest.locator('#resume-game').count()==0
     assert guest.evaluate("async()=>{try{await DabtRemote.request('resume',{});return false}catch(e){return true}}")
@@ -98,7 +90,7 @@ with sync_playwright() as p:
     assert len(replay['archives'])==1 and replay['archives'][0]['id']==sid and replay['archives'][0]['players']==previous['players']
     assert len(replay['session']['players'])==2 and all(x['score']==0 and x['right']==0 for x in replay['session']['players'])
     assert replay['keys']==original['keys']
-    tv.locator('#start').click();tv.locator('#confirm-yes').click();tv.locator('#pause').click();tv.locator('#end-early').click();tv.locator('#confirm-yes').click()
+    [x.locator('#player-ready').click() for x in phones];tv.locator('#start').click();tv.locator('#confirm-yes').click();tv.locator('#pause').click();tv.locator('#end-early').click();tv.locator('#confirm-yes').click()
     tv.locator('#new-session').click();tv.locator('#confirm-yes').click()
     tv.wait_for_function("DabtTV.snapshot().session.phase==='lobby'")
     new=tv.evaluate('DabtTV.snapshot()')

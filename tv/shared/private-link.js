@@ -10,7 +10,7 @@ function tv(identity,room,instance,boot,clock){
  function receive(raw,allowedIdentity){
   if(closed)return null;cleanup();var p=parsed(raw);if(!p)return null;var b=p.body;
   if(b.kind==='majlis-private-key-v1'){
-   if(b.room!==room||b.instance!==instance||b.role!=='phone'||typeof b.device!=='string'||b.device.length>96||!S.verify(p))return null;var permission=allowedIdentity(b.device,p.key);if(permission==='conflict')return {kind:'welcome',device:b.device,wire:S.seal({kind:'majlis-private-denied-v1',room:room,instance:instance,device:b.device,phoneBox:b.boxKey},identity)};if(permission!==true)return null;
+   if(b.room!==room||b.instance!==instance||b.role!=='phone'||typeof b.device!=='string'||b.device.length>96)return null;var known=active.get(b.device),wait=pending.get(b.device+'|'+b.boxKey),same=typeof raw==='string'&&(known&&known.raw===raw||wait&&wait.raw===raw);/* نسخة مطابقة حرفيًا لإعلان سبق التحقق منه (ثلاثة خوادم) */if(!same&&!S.verify(p))return null;var permission=allowedIdentity(b.device,p.key);if(permission==='conflict')return {kind:'welcome',device:b.device,wire:S.seal({kind:'majlis-private-denied-v1',room:room,instance:instance,device:b.device,phoneBox:b.boxKey},identity)};if(permission!==true)return null;
    var id=b.device,k=id+'|'+b.boxKey,old=active.get(id),item=pending.get(k);
    if(old&&old.key===p.key&&old.box===b.boxKey)return {kind:'welcome',device:id,wire:old.welcome};
    if(retired.has(k))return null;
@@ -19,7 +19,7 @@ function tv(identity,room,instance,boot,clock){
    var channel=C.create(identity,room,instance,'tv','screen');
    if(!channel.remember(raw,p.key,id)){channel.close();return null}
    var welcome=S.seal({kind:'majlis-private-welcome-v1',room:room,instance:instance,device:id,phoneBox:b.boxKey,binding:channel.announcement()},identity);
-   item={channel:channel,key:p.key,box:b.boxKey,device:id,at:clock(),welcome:welcome};pending.set(k,item);
+   item={channel:channel,key:p.key,box:b.boxKey,device:id,at:clock(),welcome:welcome,raw:typeof raw==='string'?raw:''};pending.set(k,item);
    return {kind:'welcome',device:id,wire:welcome}
   }
   if(b.kind!=='majlis-private-message-v1'||b.room!==room||b.instance!==instance||b.to!=='screen'||typeof b.from!=='string'||allowedIdentity(b.from,p.key)!==true)return null;

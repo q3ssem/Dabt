@@ -109,7 +109,7 @@ body[data-look=midnight]{--bg:#14151b;--surface:#20212c;--panel:#2c2e3c;--line:#
 body[data-look=ramadan]{--bg:#0d1630;--surface:#162245;--panel:#1d2c58;--line:#63749e;--line2:#40517a;--text:#f5eedc;--muted:#c2c9dd;--accent:#f2c75c;--gold:#ffe19b;--blue:#8fb6ff;--on-accent:#231b09}
 body[data-look=eid]{--bg:#141a33;--surface:#1f2850;--panel:#283364;--line:#6e79a6;--line2:#47527f;--text:#fff1f7;--muted:#c9cde3;--accent:#ff9ec7;--gold:#ffd36b;--blue:#accdff;--on-accent:#36162d}
 body[data-look=friday]{--bg:#132420;--surface:#1b332d;--panel:#22413a;--line:#688e80;--line2:#405f55;--text:#eff6e9;--muted:#bcd5c9;--accent:#7fe0a8;--gold:#f3c98b;--blue:#a3d3ff;--on-accent:#102a20}
-body button:not(.answer):not(.option){color:var(--text)}
+body button:not(.answer):not(.option):not(.primary):not(.danger):not(.active):not(.ok){color:var(--text)}
 body button.primary,body #nav .active,body .tabs .active,body .dpad .ok,body #brand .logo,body #toast{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
 body button.danger{color:var(--bad)}
 body button:focus-visible,body .focus:focus,body input:focus,body select:focus,body textarea:focus{outline-color:var(--gold)}
@@ -233,7 +233,7 @@ body[data-motion=off] *,body[data-motion=off] *::before,body[data-motion=off] *:
 .ready-check{margin:14px 0;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
 .ready-check h3{font-size:16px;margin-bottom:10px}
 .ready-check button{width:100%;min-height:60px;font-size:18px}
-.ready-check[data-ready=yes] button{background:#16734d;border-color:#16734d;color:#fff}
+body .ready-check[data-ready=yes] button.primary{background:#16734d;border-color:#16734d;color:#fff}
 .ready-check p{margin:8px 0 0;font-size:13px}
 
 
@@ -491,3 +491,11 @@ body #pulse-open{display:flex;align-items:center;justify-content:center;gap:4px;
 
 /* Compact desk: one equal, square shortcut row; no promotional heading. */
 .entry-shortcuts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;max-width:318px;width:100%;margin:0 auto}.entry-shortcuts button{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;min-width:0;width:100%;aspect-ratio:1/1;min-height:44px;max-height:none;padding:6px;margin:0;font-size:clamp(12px,3.4vw,15px);line-height:1.3;white-space:normal;overflow-wrap:anywhere;border-radius:12px;background:var(--panel);border:1px solid var(--line2)}.entry-shortcuts svg{height:23px;width:23px;fill:none;stroke:var(--accent);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}.entry-shortcuts span{max-width:100%}.entry-desk-actions{margin-bottom:6px}body[data-entry=home] .entry-grid{margin-bottom:8px;gap:6px}body[data-entry=home] .entry-grid .entry-icon{flex-shrink:0;width:32px;height:32px}body[data-entry=home] .entry-grid .entry-icon svg{width:20px;height:20px}body[data-entry=home] .entry-grid .entry-tile-copy strong{font-size:clamp(13px,3.7vw,17px)}body[data-entry=home] .entry-grid .entry-tile-copy small{font-size:11px;line-height:1.3}body[data-entry=home] #pair-form.entry-pair{padding:10px}body[data-entry=home] .entry-pair-head{margin-bottom:8px}body[data-entry=home] .entry-pair-head h2{font-size:16px}body[data-entry=home] .entry-pair-head p{font-size:11px}body[data-entry=home] #pair-error:empty{display:none}@media(max-width:350px){.entry-account{padding:8px}.entry-shortcuts{gap:5px}.entry-shortcuts button{padding:4px}.entry-shortcuts svg{width:20px;height:20px}body[data-entry=home] .entry-grid .entry-tile,body[data-entry=home] #offline-question-history.entry-tile{gap:5px;padding:7px}}
+
+/* 2.8.0: أثناء اللعب يرى اللاعب السؤال والإجابات فقط. زر «القائمة» يعيد بقية الأدوات. */
+body[data-stage=on] #remote-top,body[data-stage=on] #nav,body[data-stage=on] .session-bar,body[data-stage=on] .game-pause,body[data-stage=on] #pulse-open{display:none!important}
+.stage-menu{display:flex;justify-content:center;margin:8px 0}
+.stage-menu button{min-height:44px;font-size:13px;padding:6px 18px;background:transparent}
+.verdict{display:flex;align-items:center;justify-content:center;gap:8px;margin:6px 0;padding:10px;border-radius:12px;font-size:20px;font-weight:800;text-align:center;background:var(--panel)}
+.verdict.good{background:#16734d;color:#fff}
+.verdict.bad{background:#8f2740;color:#fff}
