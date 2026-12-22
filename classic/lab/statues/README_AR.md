@@ -19,6 +19,20 @@
 
 الفحص: `node check.mjs`. لا يوجد في الحلول الثلاثة موضع لا يملك فيه اللاعب إلا دفعة واحدة.
 
+## الصوت
+تسجيلات حقيقية برخصة CC0 (ملك عام، بلا اشتراط ذكر المصدر)، والمصادر للتوثيق:
+| الملف | الأصل |
+|---|---|
+| sfx/scrape.mp3 «كشط» | جر جسم على بلوك خرساني، Jordan Irwin (AntumDeluge): opengameart.org/node/81247 |
+| sfx/grind.mp3 «طحن» | حجر يطحن، j1987: freesound.org/people/j1987/sounds/95007 |
+| sfx/hit.mp3 | سقوط صخرة، themightyglider: opengameart.org/content/moving-boulder، مع فتات من rocks |
+| sfx/rocks.mp3 | حجارة، ALLANZ10D: freesound.org/people/ALLANZ10D/sounds/155934 |
+
+التجهيز في sfx/prepare.py. تكات المصباح ونغمات النقش والفوز مولّدة. أزرار «صوت الاحتكاك» للمقارنة فقط، وتُحذف بعد اختيار المالك.
+
+## قرارات المالك
+- ثقل الدفع معتمد، والعين والبوابة باقيتان (22 ديسمبر 2026).
+
 ## الملفات
 rules.mjs القواعد، stages.mjs المراحل، sound.mjs الصوت، app.mjs الحركة والعرض، gen.cpp المولّد. الحفظ في lab-statues:v1.
 

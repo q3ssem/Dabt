@@ -1,33 +1,42 @@
-// صوت الحجر: خليط يُخبز مرة واحدة، ثم يتبع سرعة التمثال ووزنه لحظة بلحظة.
-export function bake(ctx) {
-  const sr = ctx.sampleRate, n = sr * 2 | 0, make = f => { const b = ctx.createBuffer(1, n, sr), a = b.getChannelData(0); f(a); let m = 0; for (const v of a) m = Math.max(m, Math.abs(v)); for (let i = 0; i < n; i++) a[i] *= .9 / m; return b; };
-  // هدير الكتلة: ضجيج بني، بدايته ونهايته ملتحمتان
-  const rumble = make(a => { let y = 0; const raw = new Float32Array(n + sr / 5 | 0); for (let i = 0; i < raw.length; i++) { y = (y + (Math.random() * 2 - 1) * .05) * .994; raw[i] = y; } const f = raw.length - n; for (let i = 0; i < n; i++) a[i] = i < f ? raw[i] * (i / f) + raw[n + i] * (1 - i / f) : raw[i]; });
-  // حبيبات الاحتكاك: مئات الكشطات القصيرة بترددات حجر مختلفة، على دفعات تلتصق وتنزلق
-  const grit = make(a => { let t = 0; while (t < n) { const stick = .35 + .65 * Math.abs(Math.sin(t / n * Math.PI * 9)), f = 260 + Math.random() ** 2 * 1900, len = sr * (.006 + Math.random() * .03), g = stick * (.25 + Math.random() * .75); let lp = 0, bp = 0; const w = 2 * Math.sin(Math.PI * f / sr); for (let i = 0; i < len * 3; i++) { const x = (Math.random() * 2 - 1) * Math.exp(-i / len * 2.2); lp += w * bp; bp += w * (x - lp - bp * .55); a[(t + i | 0) % n] += bp * g; } t += sr * (.002 + Math.random() * .010); } });
-  return { rumble, grit };
-}
-export function createSound(get) {
-  let ctx, out, buf, noise, loop = null;
-  const hit = (f, to, len, vol, at = 0, type = 'sine') => { const t = ctx.currentTime + at, o = ctx.createOscillator(), g = ctx.createGain(); o.type = type; o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(to, t + len); g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(vol, t + .004); g.gain.exponentialRampToValueAtTime(.0001, t + len); o.connect(g).connect(out); o.start(t); o.stop(t + len + .02); };
-  const crack = (f, len, vol, at = 0, q = .9) => { const t = ctx.currentTime + at, s = ctx.createBufferSource(), b = ctx.createBiquadFilter(), g = ctx.createGain(); s.buffer = buf.grit; b.type = 'bandpass'; b.frequency.value = f; b.Q.value = q; g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.0001, t + len); s.connect(b).connect(g).connect(out); s.start(t, Math.random() * 1.5, len + .02); };
-  const on = () => ctx && !get().mute;
+// صوت الحجر من تسجيلات حقيقية (المصادر والتراخيص في README_AR.md). السرعة والوزن يحرّكان التسجيل لحظة بلحظة.
+const PAD = .15, LEN = { scrape: 5.9236, grind: 4.5749 }, NAMES = ['scrape', 'grind', 'hit', 'rocks'];
+export const KINDS = ['كشط', 'طحن', 'الاثنان'];
+const raw = Object.fromEntries(NAMES.map(n => [n, fetch(new URL(`sfx/${n}.mp3`, import.meta.url)).then(r => r.ok ? r.arrayBuffer() : Promise.reject(Error(n))).catch(() => null)]));
+export function createSound(get, ctx) {
+  let out, loop = null; const buf = {};
+  async function setup() {
+    const c = ctx.createDynamicsCompressor(); c.threshold.value = -10; c.ratio.value = 5; c.attack.value = .004; out = ctx.createGain(); out.gain.value = .9; out.connect(c); c.connect(ctx.destination);
+    await Promise.all(NAMES.map(async n => { const b = await raw[n]; if (b) try { buf[n] = await ctx.decodeAudioData(b.slice(0)); } catch {} }));
+  }
+  const ready = ctx ? setup() : null, on = () => ctx && !get().mute;
+  /** قطعة قصيرة من تسجيل */
+  const cut = (n, { at = 0, from = 0, len = .3, vol = .5, rate = 1, low = 14000, high = 60 } = {}) => {
+    if (!buf[n]) return; const t = ctx.currentTime + at, s = ctx.createBufferSource(), l = ctx.createBiquadFilter(), h = ctx.createBiquadFilter(), g = ctx.createGain(); s.buffer = buf[n]; s.playbackRate.value = rate; l.type = 'lowpass'; l.frequency.value = low; h.type = 'highpass'; h.frequency.value = high;
+    g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(vol, t + .006); g.gain.setValueAtTime(vol, t + len * .45); g.gain.linearRampToValueAtTime(.0001, t + len); s.connect(l).connect(h).connect(g).connect(out); s.start(t, from, len * rate + .05);
+  };
+  const tone = (f, to, len, vol, at = 0, type = 'sine') => { const t = ctx.currentTime + at, o = ctx.createOscillator(), g = ctx.createGain(); o.type = type; o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(to, t + len); g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(vol, t + .005); g.gain.exponentialRampToValueAtTime(.0001, t + len); o.connect(g).connect(out); o.start(t); o.stop(t + len + .02); };
+  const any = () => .2 + Math.random() * 4;
   return {
-    wake() { try { if (!ctx) { ctx = new (window.AudioContext || window.webkitAudioContext)(); const c = ctx.createDynamicsCompressor(); c.threshold.value = -12; c.ratio.value = 6; out = ctx.createGain(); out.gain.value = .95; out.connect(c); c.connect(ctx.destination); buf = bake(ctx); } if (ctx.state !== 'running') ctx.resume(); } catch {} },
-    /** v من 0 إلى 1، وw وزن التمثال */
+    ready,
+    wake() { try { if (!ctx) { ctx = new (window.AudioContext || window.webkitAudioContext)(); setup(); } if (ctx.state !== 'running') ctx.resume(); } catch {} },
+    /** v سرعة من 0 إلى 1، وw وزن التمثال */
     scrape(v, w) {
-      if (!on()) return this.stop(); const t = ctx.currentTime;
-      if (!loop) { const mk = (b, type, f, q) => { const s = ctx.createBufferSource(), k = ctx.createBiquadFilter(), g = ctx.createGain(); s.buffer = b; s.loop = true; k.type = type; k.frequency.value = f; k.Q.value = q; g.gain.value = 0; s.connect(k).connect(g).connect(out); s.start(t, Math.random()); return { s, k, g }; }; loop = { a: mk(buf.rumble, 'lowpass', 430, .8), b: mk(buf.grit, 'bandpass', 700, .5) }; }
-      const { a, b } = loop; a.g.gain.setTargetAtTime(v * 1.1 * w, t, .035); b.g.gain.setTargetAtTime(v ** .8 * .8, t, .025); b.s.playbackRate.setTargetAtTime((.62 + v * .55) / w ** .5, t, .05); b.k.frequency.setTargetAtTime((480 + v * 900) / w ** .6, t, .05);
+      if (!on()) return this.stop(); const t = ctx.currentTime, kind = get().stone | 0;
+      if (!loop) {
+        const list = [['scrape', kind === 1 ? 0 : kind ? .62 : 1], ['grind', kind === 0 ? 0 : kind === 2 ? .8 : 1]].filter(([n, a]) => a && buf[n]); if (!list.length) return;
+        loop = list.map(([n, a]) => { const s = ctx.createBufferSource(), l = ctx.createBiquadFilter(), g = ctx.createGain(); s.buffer = buf[n]; s.loop = true; s.loopStart = PAD; s.loopEnd = PAD + LEN[n]; l.type = 'lowpass'; l.frequency.value = 900; g.gain.value = 0; s.connect(l).connect(g).connect(out); s.start(t, PAD + Math.random() * (LEN[n] - .2)); return { s, l, g, a }; });
+        cut('hit', { from: .01, len: .11, vol: .3, rate: .8 / w ** .3, low: 2600 }); // لحظة انفلات الحجر من مكانه
+      }
+      for (const x of loop) { x.g.gain.setTargetAtTime(v < .02 ? 0 : x.a * (.35 + .95 * v) * Math.min(1, v * 7) * w ** .4, t, .028); x.s.playbackRate.setTargetAtTime((.74 + .34 * v) / w ** .55, t, .06); x.l.frequency.setTargetAtTime(1300 + 8200 * v, t, .05); }
     },
-    stop() { if (!loop) return; const { a, b } = loop, t = ctx.currentTime; loop = null; for (const x of [a, b]) { x.g.gain.cancelScheduledValues(t); x.g.gain.setTargetAtTime(0, t, .03); x.s.stop(t + .25); } },
-    settle(w) { if (on()) { hit(210 / w, 95, .18, .55); crack(420, .12, .5); } },
-    wall(w, p = 1) { if (on()) { hit(230 / w, 70, .3, .85 * p); hit(420 / w, 230, .09, .4 * p, 0, 'triangle'); crack(900, .16, .9 * p); crack(1700, .05, .5 * p, .015); for (let i = 0; i < 4; i++) crack(1500 + i * 350, .03, .22 * p, .09 + i * .055 * (1 + Math.random())); } },
-    stuck(w) { if (on()) { crack(360, .13, .75); hit(190 / w, 120, .12, .4); } },
-    ratchet() { if (on()) { hit(1250, 900, .035, .13, 0, 'square'); hit(2900, 2500, .05, .06); crack(2300, .03, .3, 0, 2); } },
-    lamp() { if (on()) { hit(330, 240, .16, .24, 0, 'triangle'); hit(990, 940, .3, .07); crack(1600, .06, .35); } },
-    gate(open) { if (on()) { for (let i = 0; i < 6; i++) crack(open ? 420 + i * 70 : 840 - i * 70, .1, .65, i * .055); hit(open ? 95 : 130, open ? 70 : 40, .3, .7, .33); } },
-    seal() { if (on()) { hit(196, 196, .5, .22, 0, 'triangle'); hit(294, 293, .6, .14, .03); crack(600, .1, .3); } },
-    win() { if (on()) { [147, 196, 247, 294, 392].forEach((f, i) => { hit(f, f, .9, .2, i * .13, 'triangle'); hit(f * 2, f * 2, .6, .06, i * .13); }); crack(300, .7, .5); hit(70, 38, .8, .7); } }
+    stop() { if (!loop) return; const t = ctx.currentTime; for (const x of loop) { x.g.gain.cancelScheduledValues(t); x.g.gain.setTargetAtTime(0, t, .035); x.s.stop(t + .28); } loop = null; },
+    settle(w) { if (on()) { cut('hit', { from: .02, len: .26, vol: .5, rate: 1.05 / w ** .5, low: 3600 }); cut('scrape', { from: any(), len: .09, vol: .28, rate: .7, low: 3000 }); } },
+    wall(w, p = 1) { if (on()) { cut('hit', { len: .85, vol: .45 + .7 * p, rate: 1 / w ** .5 }); cut('rocks', { at: .1, len: .7, vol: .55 * p, rate: .95 + Math.random() * .2, high: 200 }); } },
+    stuck(w) { if (on()) { cut('grind', { from: any(), len: .14, vol: .75, rate: .72 / w ** .4, low: 2400 }); cut('hit', { from: .02, len: .16, vol: .35, rate: .85 / w ** .4, low: 1800 }); } },
+    ratchet() { if (on()) { tone(1250, 900, .035, .1, 0, 'square'); cut('rocks', { from: .33, len: .05, vol: .35, rate: 1.6, high: 900 }); } },
+    lamp() { if (on()) { tone(330, 240, .16, .2, 0, 'triangle'); tone(990, 940, .3, .06); cut('hit', { from: .02, len: .1, vol: .22, rate: 1.7 }); } },
+    gate(open) { if (on()) { cut('grind', { from: any(), len: .42, vol: .95, rate: open ? .92 : .8, low: 2800 }); cut('hit', { at: .34, len: .6, vol: open ? .5 : .95, rate: open ? 1.1 : .85 }); } },
+    seal() { if (on()) { tone(196, 196, .5, .2, 0, 'triangle'); tone(294, 293, .6, .13, .03); cut('hit', { from: .02, len: .2, vol: .3, rate: 1.3 }); } },
+    win() { if (on()) { [147, 196, 247, 294, 392].forEach((f, i) => { tone(f, f, .9, .18, i * .13, 'triangle'); tone(f * 2, f * 2, .6, .05, i * .13); }); cut('grind', { from: any(), len: 1, vol: .5, rate: .7, low: 2500 }); cut('hit', { at: .85, len: .85, vol: .7, rate: .8 }); } }
   };
 }
