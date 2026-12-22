@@ -1,16 +1,17 @@
 // Screens, buttons and the round itself. Each game only knows its own board.
-import { $, save, snd, night, pickTheme, art, warm, board, wait, home as out, lib, still, buzz } from './core.js';
-import { STAGES } from './stages.js';
+import { $, save, snd, night, pickTheme, setTheme, art, warm, board, wait, home as out, lib, still, buzz } from './core.js';
+import { STAGES } from './stages.js'; import { NAMES } from './names.js';
 import light from './games/light.js';
 import boats from './games/boats.js';
 import ropes from './games/ropes.js';
 import tide from './games/tide.js';
-import mosaic from './games/mosaic.js';
+import mosaic, { clues } from './games/mosaic.js';
 import sky from './games/sky.js';
 import zellige from './games/zellige.js';
 const GAMES = [light, boats, ropes, tide, mosaic, sky, zellige], byId = new Map(GAMES.map(g => [g.id, g]));
-const ICON = { back: 'M9 5l7 7-7 7', undo: 'M9 7L4 12l5 5M4 12h10a5 5 0 0 1 0 10h-2', reset: 'M20 12a8 8 0 1 1-2.6-5.9M20 3v5h-5', hint: 'M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z', solve: 'M7 4.5v15l12-7.5z', wait: 'M7 3h10M7 21h10M8 3c0 5 8 6 8 9s-8 4-8 9M16 3c0 5-8 6-8 9s8 4 8 9', stone: 'M5 6l13-1 1 13-13 1z', mark: 'M6 6l12 12M18 6L6 18', ask: 'M9 9a3 3 0 1 1 4.6 2.5c-1 .7-1.6 1.2-1.6 2.5M12 18v.1', sound: 'M4 9.5h4L13 5v14l-5-4.5H4zM16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11', mute: 'M4 9.5h4L13 5v14l-5-4.5H4zM17 9.5l4.5 5M21.5 9.5l-4.5 5', sun: 'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4', moon: 'M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z' };
-const svg = (n, s = 28) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ICON[n]}"/></svg>`;
+// the drawn button strokes shared with the city puzzles: a wide outline under a lighter line
+const ICON = { undo: 'M39 20 17 41l22 22 M19 41h34c16 0 25 10 25 22 0 10-8 18-22 18', reset: 'M72 27A30 30 0 1 0 78 59 M77 13v23H54', hint: 'M34 69v-5c0-7-13-12-13-29a27 27 0 0 1 54 0c0 17-13 22-13 29v5 M34 70h28 M38 79h20 M44 87h8', sound: 'M13 38h16l21-16v52L29 58H13z M63 35q14 13 0 26 M73 24q25 24 0 48', mute: 'M13 38h16l21-16v52L29 58H13z M64 37l19 22 M83 37 64 59', back: 'M35 19l30 29-30 29', wait: 'M28 14h40 M28 82h40 M33 14c0 21 30 22 30 34S33 61 33 82 M63 14c0 21-30 22-30 34s30 13 30 34', stone: 'M25 27 67 23 73 67 29 73z', mark: 'M27 27 69 69 M69 27 27 69' };
+const svg = (n, dark, s = 38) => `<svg width="${s}" height="${s}" viewBox="0 0 96 96" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ICON[n]}" stroke="${dark ? '#f7e9ca' : '#513a2a'}" stroke-width="8.6"/><path d="${ICON[n]}" stroke="${dark ? '#5a3b28' : '#f9edce'}" stroke-width="5.2"/></svg>`;
 const b = board($('back'), $('front'));
 let G = null, st = 0, R = null, busy = false, shown = false, ended = false, run = 0, sayT = 0;
 
@@ -23,20 +24,24 @@ function mini(c, id, S, done) {
   if (id === 'boats') { fit(8, 11); g.translate(.5, .5); pool(7, 10); S.rocks.forEach(p => dot(p, 7, .4, night() ? '#93a3a5' : '#8c7a66')); S.goal.forEach((p, i) => { g.strokeStyle = i ? DOT.b1 : DOT.hero; g.lineWidth = .17; g.beginPath(); g.arc(p % 7 + .5, (p / 7 | 0) + .5, .38, 0, 7); g.stroke(); }); S.boats.forEach((p, i) => { g.fillStyle = [DOT.hero, DOT.b1, DOT.b2][i]; g.beginPath(); g.ellipse(p % 7 + .5, (p / 7 | 0) + .5, .33, .56, 0, 0, 7); g.fill(); }); }
   if (id === 'ropes') { fit(S.w, S.h); for (let p = 0; p < S.w * S.h; p++) dot(p, S.w, .09, soft); S.ends.forEach((e, i) => e.forEach(p => dot(p, S.w, .42, ROPE[i]))); }
   if (id === 'tide') { fit(6, 9); g.translate(.5, .5); pool(5, 8); S.tide.forEach((m, p) => m && dot(p, 5, m & 1 ? .4 : .2, m === 63 ? '#b3704c' : night() ? '#93a3a5' : '#a08a6c')); S.pearls.forEach(p => { dot(p, 5, .3, '#c9857f'); dot(p, 5, .17, '#fffaf0'); }); }
-  if (id === 'mosaic') { fit(10, 14); const K = { r: '#c4502f', b: '#2a5fa3', t: '#2a9097', y: '#e6ad35', w: '#f6eeda', g: '#5a9340', o: '#e07f33', k: '#4b3a33', p: '#e27a9b', s: '#d8b276', l: '#8cc7d6' }; if (done) [...S.art].forEach((v, p) => { g.fillStyle = K[v] || (night() ? '#28434f' : '#dfe3d0'); g.fillRect(p % 10 + .04, (p / 10 | 0) + .04, .92, .92); }); else for (let p = 0; p < 140; p++) dot(p, 10, .2 + (p * 7 % 5) * .035, (p * 13 + S.passes) % 7 ? soft : '#1f7a84'); }
+  if (id === 'mosaic') { fit(10, 14); const K = { r: '#c4502f', b: '#2a5fa3', t: '#2a9097', y: '#e6ad35', w: '#f6eeda', g: '#5a9340', o: '#e07f33', k: '#4b3a33', p: '#e27a9b', s: '#d8b276', l: '#8cc7d6' }; if (done) [...S.art].forEach((v, p) => { g.fillStyle = K[v] || (night() ? '#28434f' : '#dfe3d0'); g.fillRect(p % 10 + .04, (p / 10 | 0) + .04, .92, .92); }); else { const { rows } = clues(S); g.lineCap = 'round'; g.lineWidth = .56; rows.forEach((c, y) => { if (!c) { g.fillStyle = soft; for (const x of [4, 5, 6]) { g.beginPath(); g.arc(x, y + .5, .17, 0, 7); g.fill(); } return; } let x = (10 - c.reduce((a, v) => a + v, c.length - 1)) / 2; for (const n of c) { g.strokeStyle = night() ? '#4fb0b4' : '#1f7a84'; g.beginPath(); g.moveTo(x + .3, y + .5); g.lineTo(x + n - .3, y + .5); g.stroke(); x += n + 1; } }); } }
   if (id === 'sky') { fit(6, 10); for (let p = 0; p < 60; p++) if (S.giv.includes(p)) { dot(p, 6, .43, S.sol[p] ? '#f0a52c' : '#3a64a0'); } else dot(p, 6, .13, soft); S.lk.forEach(([a, z, k]) => { g.fillStyle = k ? '#b98a2c' : '#c8492f'; g.beginPath(); g.arc((a % 6 + z % 6) / 2 + .5, ((a / 6 | 0) + (z / 6 | 0)) / 2 + .5, .17, 0, 7); g.fill(); }); }
   if (id === 'zellige') { fit(5, 6); [...S.goal].forEach((v, p) => { g.fillStyle = ['#2560a8', '#c9522f', '#1f7f74', '#e8a82f', '#22386b'][v]; g.fillRect(p % 5 + .04, (p / 5 | 0) + .04, .92, .92); g.fillStyle = '#fbf0d6'; g.beginPath(); const x = p % 5 + .5, y = (p / 5 | 0) + .5, r = [.3, .22, .26, .2, .24][v]; g.moveTo(x, y - r); g.lineTo(x + r, y); g.lineTo(x, y + r); g.lineTo(x - r, y); g.fill(); }); }
 }
 /* ---------- screens ---------- */
-function screen(n) { for (const s of ['home', 'pick', 'play']) $(s).hidden = s !== n; if (n !== 'play') { run++; b.close(); R = null; busy = false; } scrollTo(0, 0); }
-function home() { screen('home'); G = null; $('theme').innerHTML = svg(night() ? 'sun' : 'moon', 30); $('list').innerHTML = GAMES.map(g => `<button class="go" data-g="${g.id}" style="background-image:url(art/home_${g.id}${night() ? '_n' : ''}.webp)"><b>${g.name}</b><span>${g.brief}</span><i>${save.count(g.id) ? save.count(g.id) + ' من 12' : ''}</i></button>`).join(''); document.querySelectorAll('.go').forEach(e => e.onclick = () => { location.hash = e.dataset.g; }); }
+const leave = () => { if (out === 'host') parent.postMessage('coast:home', '*'); else if (out) location.href = out; else { location.hash = ''; home(); } };
+function screen(n) { for (const s of ['home', 'play']) $(s).hidden = s !== n; if (n !== 'play') { run++; b.close(); R = null; busy = false; } scrollTo(0, 0); }
+const top = (t, p, img, back) => `<header class="top" style="background-image:url(art/home_${img}${night() ? '_n' : ''}.webp)"><div class="r">${back ? `<button class="ic" id="bk" aria-label="رجوع">${svg('back', 0, 28)}</button>` : '<span></span>'}<button id="th">${night() ? 'نهاري' : 'ليلي'}</button></div><h1>${t}</h1><p>${p}</p></header>`;
+function show(html, back) { $('home').innerHTML = html; screen('home'); $('th').onclick = () => { setTheme(night() ? 'light' : 'dark'); G ? picker(G) : home(); }; if ($('bk')) $('bk').onclick = back; }
+function home() { G = null; show(top('ألغاز الساحل', 'سبعة ألغاز، في كل واحد 12 مرحلة', 'light') + `<main><div class="rows">${GAMES.map(g => `<button data-g="${g.id}"><img src="art/home_${g.id}${night() ? '_n' : ''}.webp" alt=""><span><b>${g.name}</b>${GOAL[g.id]}<br>أنجزت ${save.count(g.id)} من 12</span></button>`).join('')}</div></main>`); document.querySelectorAll('[data-g]').forEach(e => e.onclick = () => { location.hash = e.dataset.g; }); }
+const GOAL = { light: 'أوصل لكل بلورة لونها', boats: 'أوقف القارب الأحمر على طوقه', ropes: 'اربط كل لونين وغطِّ الألواح', tide: 'اجمع اللآلئ واعبر إلى الشاطئ', mosaic: 'اكشف الصورة المخفية بالأرقام', sky: 'وزّع الشموس والأقمار بالتساوي', zellige: 'حرّك الصفوف حتى يطابق النقش' };
+const nameOf = (g, i, open) => g.id === 'mosaic' ? (open ? STAGES.mosaic[i].name : `صورة ${i + 1}`) : NAMES[g.id][i];
 function picker(g) {
-  G = g; screen('pick'); warm(g.id); const head = document.querySelector('#pick header'); head.style.backgroundImage = `url(art/home_${g.id}${night() ? '_n' : ''}.webp)`; head.querySelector('h2').textContent = g.name; head.querySelector('p').textContent = g.brief; const box = $('stages'); box.replaceChildren();
-  STAGES[g.id].forEach((S, i) => { const best = save.d.done[g.id]?.[i], e = document.createElement('button'), c = document.createElement('canvas'), n = document.createElement('b'), s = document.createElement('small'); e.dataset.stage = i; mini(c, g.id, S, best !== undefined); n.textContent = i + 1; s.textContent = save.d.half?.[g.id]?.s === i ? 'لم تكتمل' : best === undefined ? '' : g.id === 'mosaic' ? S.name : g.id === 'sky' ? 'مكتملة' : g.id === 'ropes' ? 'مكتملة' : `${best}، والأقل ${parOf(g, S)}`; e.append(c, n, s); e.onclick = () => play(i); box.append(e); });
+  G = g; warm(g.id); const done = save.d.done[g.id] || {}, mid = save.d.half?.[g.id]?.s; show(top(g.name, `${GOAL[g.id]}. أنجزت ${save.count(g.id)} من 12`, g.id, 1) + '<main><div class="list"></div></main>', leave); const box = document.querySelector('.list');
+  STAGES[g.id].forEach((S, i) => { const best = done[i], e = document.createElement('button'), c = document.createElement('canvas'), n = document.createElement('span'), s = document.createElement('small'); e.dataset.stage = i; if (best !== undefined) e.className = 'ok'; if (mid === i) e.className += ' cur'; mini(c, g.id, S, best !== undefined); n.textContent = nameOf(g, i, best !== undefined); s.textContent = mid === i ? 'أكمل اللعب' : best === undefined ? (g.id === 'mosaic' ? 'مخفية' : i + 1) : ['mosaic', 'sky', 'ropes'].includes(g.id) ? '✓ مكتملة' : `✓ ${num(best, g.id === 'tide' ? 'نبضة' : 'نقلة')}`; e.append(c, n, s); e.onclick = () => play(i); box.append(e); });
 }
-const parOf = (g, S) => g.id === 'light' ? S.sol.filter((v, i) => v !== S.init[i]).length : S.par;
 const api = {
-  snd, get calm() { return still(); }, get night() { return night(); }, busy: () => busy || ended,
+  snd, buzz, get calm() { return still(); }, get night() { return night(); }, busy: () => busy || ended,
   say(t, ms = 2800) { const e = $('say'); e.innerHTML = '<span></span>'; e.firstChild.textContent = t; e.style.opacity = 1; clearTimeout(sayT); sayT = setTimeout(() => e.style.opacity = 0, ms); },
   moves() { count(); keep(); }, retool: tools,
   flash(n) { const e = document.querySelector(`[data-tool=${n}]`); e?.classList.remove('flash'); void e?.offsetWidth; e?.classList.add('flash'); },
@@ -48,33 +53,34 @@ const FORMS = { 'نقلة': ['نقلة واحدة', 'نقلتان', 'نقلات'
 const num = (n, u = 'نقلة') => { const f = FORMS[u]; return !f ? `${n} ${u}` : n === 1 ? f[0] : n === 2 ? f[1] : n >= 3 && n <= 10 ? `${n} ${f[2]}` : `${n} ${u}`; };
 // an unfinished stage waits for the player
 function keep() { if (!R || busy || shown || ended) return; const h = save.d.half ||= {}; if (R.moves()) h[G.id] = { s: st, r: R.state() }; else if (h[G.id]?.s === st) delete h[G.id]; save.put(); }
-function count() { if (!R) return; $('cnt').textContent = R.count ? `${R.count()} من ${R.par} ${R.unit}` : `${num(R.moves(), R.unit)}، والأقل ${R.par}`; }
-const TOOLS = () => [{ k: 'undo', l: 'تراجع', f: () => { if (!busy && !ended) { R.undo(); b.wake(); } } }, { k: 'reset', l: 'إعادة', f: () => { if (!busy) { R.reset(); ended = shown = false; $('win').hidden = true; snd.shutter(); count(); keep(); b.wake(); } } }, ...(R?.tool ? [{ k: 'own', i: R.tool.icon, l: R.tool.label, f: () => R.tool.run() }] : []), { k: 'hint', l: 'تلميح', f: () => { if (!busy && !ended) { R.hint(); b.wake(); } } }, { k: 'solve', l: 'الحل', f: solve }];
-function tools() { const t = TOOLS(), e = $('tools'); e.className = 'bar ' + G.low; e.innerHTML = t.map(x => `<button data-tool="${x.k}" class="${x.i === 'mark' ? 'on' : ''}">${svg(x.i || x.k, x.k === 'own' ? 34 : 28)}<span>${x.l}</span></button>`).join(''); [...e.children].forEach((n, i) => n.onclick = t[i].f); }
+function count() { if (!R) return; $('cnt').textContent = R.count ? `${R.count()} من ${R.par} ${R.unit}` : `${num(R.moves(), R.unit)} · الأقل ${R.par}`; }
+const TOOLS = () => [{ k: 'undo', l: 'تراجع', f: () => { if (!busy && !ended) { R.undo(); b.wake(); } } }, { k: 'reset', l: 'إعادة', f: () => { if (!busy) { R.reset(); ended = shown = false; $('win').hidden = true; snd.shutter(); count(); keep(); b.wake(); } } }, ...(R?.tool ? [{ k: 'own', i: R.tool.icon, l: R.tool.label, f: () => R.tool.run() }] : []), { k: 'hint', l: 'تلميح', f: () => { if (!busy && !ended) { b.teach(null); R.hint(); b.wake(); } } }, { k: 'sound', i: save.d.mute ? 'mute' : 'sound', l: 'الصوت', f: () => { save.d.mute = !save.d.mute; save.put(); if (out) lib.put('muted', save.d.mute); tools(); if (!save.d.mute) { snd.wake(); snd.chime(2); } } }];
+function tools() { const t = TOOLS(), e = $('tools'), dark = !night() && G.low === 'dark'; e.className = dark ? 'dark' : ''; e.innerHTML = t.map(x => `<button data-tool="${x.k}" aria-label="${x.l}">${svg(x.i || x.k, dark, x.k === 'own' ? 46 : 38)}${x.k === 'own' ? `<span>${x.l}</span>` : ''}</button>`).join(''); [...e.children].forEach((n, i) => n.onclick = () => { snd.wake(); t[i].f(); }); }
 async function solve() {
   if (busy) return; const id = run; R.reset(); ended = false; busy = shown = true; count(); b.wake(); await wait(350);
   for (const f of R.solution()) { if (id !== run || ended) break; f(); await wait(R.pace); } if (id === run) busy = false;
 }
 function finish() {
-  snd.win(); buzz([20, 50, 30]); b.cheer(); if (save.d.half?.[G.id]?.s === st) { delete save.d.half[G.id]; save.put(); } const S = STAGES[G.id][st], n = R.moves(); if (!shown) save.win(G.id, st, n); $('win').hidden = false; $('win').querySelector('h3').textContent = G.id === 'mosaic' ? S.name : shown ? 'هذا هو الحل' : 'أتممت المرحلة';
-  $('win').querySelector('p').textContent = shown ? 'جرّبها الآن بنفسك.' : R.scored === false ? `المرحلة ${st + 1} مكتملة.` : n <= R.par ? `${num(n, R.unit)}، وهو أقل عدد ممكن.` : `${num(n, R.unit)}، وأقل عدد ممكن ${R.par}.`; $('nx').hidden = st >= STAGES[G.id].length - 1;
+  snd.win(); buzz([20, 50, 30]); b.cheer(); if (save.d.half?.[G.id]?.s === st) { delete save.d.half[G.id]; save.put(); } const S = STAGES[G.id][st], n = R.moves(); if (!shown) save.win(G.id, st, n); $('win').hidden = false; $('wt').textContent = G.id === 'mosaic' ? S.name : shown ? 'هذا هو الحل' : 'أتممت المرحلة'; title();
+  $('ws').textContent = shown ? 'جرّبها الآن بنفسك.' : R.scored === false ? `المرحلة ${st + 1} مكتملة.` : n <= R.par ? `${num(n, R.unit)}، وهو أقل عدد ممكن.` : `${num(n, R.unit)}، وأقل عدد ممكن ${R.par}.`; $('nx').hidden = st >= STAGES[G.id].length - 1;
 }
 async function play(i, from) {
   from ||= save.d.half?.[G.id]?.s === i ? structuredClone(save.d.half[G.id].r) : null;
-  const id = ++run; st = i; screenPlay(); $('wait').hidden = !!b.pack && b.pack.id === G.id && b.pack.n === night(); let pack; try { pack = await art(G.id); await document.fonts?.load('700 18px T', '١2'); } catch { if (id === run) $('wait').textContent = 'تعذّر تحميل الرسم. ارجع وحاول مرة أخرى.'; return; } if (id !== run) return; pack.id = G.id; pack.n = night(); $('wait').hidden = true;
-  busy = ended = shown = false; R = G.create(b, STAGES[G.id][i], api); if (from) try { R.load(from); } catch { R.reset(); } $('ttl').textContent = `${G.name} ${i + 1}`; $('hud').className = 'bar ' + G.top; tools(); count(); b.open(pack, R); save.d.last = [G.id, i]; save.put();
-  if (!save.d.seen?.[G.id]) { (save.d.seen ||= {})[G.id] = 1; save.put(); help(); } else api.say(from ? 'نكمل من حيث توقفت' : G.brief, 3400);
+  const id = ++run; st = i; screenPlay(); title(); $('wait').hidden = !!b.pack && b.pack.id === G.id && b.pack.n === night(); let pack; try { pack = await art(G.id); await document.fonts?.load('700 18px T', '١2'); } catch { if (id === run) $('wait').textContent = 'تعذّر تحميل الرسم. ارجع وحاول مرة أخرى.'; return; } if (id !== run) return; pack.id = G.id; pack.n = night(); $('wait').hidden = true;
+  busy = ended = shown = false; R = G.create(b, STAGES[G.id][i], api); if (from) try { R.load(from); } catch { R.reset(); } tools(); count(); b.open(pack, R); save.d.last = [G.id, i]; save.put();
+  // the first time a finger shows the gesture; later each new element is explained once, in one line
+  if (!save.d.seen?.[G.id]) { (save.d.seen ||= {})[G.id] = 1; save.put(); if (R.teach && !from) b.teach(R.teach()); api.say(R.first || G.brief, 6200); return; }
+  if (from) { api.say('نكمل من حيث توقفت', 2200); return; } const told = (save.d.tips ||= {})[G.id] ||= [], tip = G.tips?.find(t => !told.includes(t[0]) && t[1](STAGES[G.id][i])); if (tip) { told.push(tip[0]); save.put(); api.say(tip[2], 5600); }
 }
-function screenPlay() { for (const s of ['home', 'pick', 'play']) $(s).hidden = s !== 'play'; $('win').hidden = $('how').hidden = true; $('say').style.opacity = 0; $('mute').innerHTML = svg(save.d.mute ? 'mute' : 'sound'); }
-function help() { $('ht').replaceChildren(...G.help.map(t => { const p = document.createElement('p'); p.textContent = t; return p; })); $('how').hidden = false; }
-$('out').innerHTML = $('pb').innerHTML = svg('back', 32); $('ask').innerHTML = svg('ask', 30);
-$('out').onclick = $('ls').onclick = () => picker(G); $('pb').onclick = () => { if (out) location.href = out; else { location.hash = ''; home(); } }; $('ask').onclick = () => { $('how').hidden ? help() : $('how').hidden = true; }; $('ok').onclick = () => { $('how').hidden = true; };
-$('nx').onclick = () => play(st + 1); $('ag').onclick = () => { $('win').hidden = true; R.reset(); ended = shown = busy = false; count(); b.wake(); };
-$('mute').onclick = () => { save.d.mute = !save.d.mute; save.put(); if (out) lib.put('muted', save.d.mute); $('mute').innerHTML = svg(save.d.mute ? 'mute' : 'sound'); if (!save.d.mute) { snd.wake(); snd.glass(); } };
-$('theme').onclick = () => { save.d.theme = night() ? 'day' : 'night'; save.put(); pickTheme(); home(); };
-const route = () => { const g = byId.get(location.hash.slice(1)); if (g) { if (G !== g || $('play').hidden) picker(g); } else out ? location.replace(out) : home(); };
+function title() { const open = save.d.done[G.id]?.[st] !== undefined || (shown && ended); $('ttl').textContent = G.id === 'mosaic' && !open ? nameOf(G, st) : `${st + 1}. ${nameOf(G, st, open)}`; }
+function screenPlay() { $('home').hidden = true; $('play').hidden = false; $('win').hidden = $('how').hidden = true; $('say').style.opacity = 0; }
+function help() { $('hn').textContent = G.name; $('ht').replaceChildren(...G.help.map(t => { const p = document.createElement('p'); p.textContent = t; return p; })); $('how').hidden = false; }
+$('out').innerHTML = svg('back', 0, 28);
+$('out').onclick = () => picker(G); $('ask').onclick = () => { if (!$('win').hidden) return; $('how').hidden ? help() : $('how').hidden = true; }; $('ok').onclick = () => { $('how').hidden = true; }; $('sv').onclick = () => { $('how').hidden = true; solve(); };
+$('nx').onclick = () => play(st + 1); $('ag').onclick = () => { $('win').hidden = true; R.reset(); ended = shown = busy = false; title(); count(); b.wake(); };
+const route = () => { const g = byId.get(location.hash.slice(1)); if (g) { if (G !== g || $('play').hidden) picker(g); } else out ? leave() : home(); };
 addEventListener('hashchange', route);
-new MutationObserver(() => { const n = night(); pickTheme(); if (n !== night() && $('play').hidden) (G ? picker(G) : out || home()); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+new MutationObserver(() => { const n = night(); pickTheme(); if (n !== night() && $('play').hidden) G ? picker(G) : home(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 /* ---------- a new version of the page brings the player back to the same move ---------- */
 const boot = d => { pickTheme(); const g = d?.g && byId.get(d.g); if (g && Number.isInteger(d.s) && STAGES[g.id][d.s]) { G = g; play(d.s, d.r); } else route(); };
 window.claude?.hot?.snapshot?.(() => G && R && !$('play').hidden && !busy ? { g: G.id, s: st, r: R.state() } : {});
