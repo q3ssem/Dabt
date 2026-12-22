@@ -1,6 +1,6 @@
 // Independent proof: every stage is solvable, its stated minimum is real, and logic stages have one answer.
-import { STAGES } from '../coast/stages.js';
-import { trace } from '../coast/games/light.js'; import { route as boatRoute, slide } from '../coast/games/boats.js'; import { complete } from '../coast/games/ropes.js'; import { route as tideRoute, next } from '../coast/games/tide.js'; import { clues, prove } from '../coast/games/mosaic.js'; import { clash, LINES } from '../coast/games/sky.js'; import { shift } from '../coast/games/zellige.js';
+import { STAGES } from './stages.js';
+import { trace } from './games/light.js'; import { route as boatRoute, slide } from './games/boats.js'; import { complete } from './games/ropes.js'; import { route as tideRoute, next } from './games/tide.js'; import { clues, prove } from './games/mosaic.js'; import { clash, LINES } from './games/sky.js'; import { shift } from './games/zellige.js';
 let bad = 0; const ok = (c, m) => { if (!c) { bad++; console.log('FAIL', m); } };
 STAGES.light.forEach((s, i) => { let n = 0; for (let v = 0; v < 2 ** s.mir.length; v++) if (trace(s, s.mir.map((_, k) => v >> k & 1)).won) n++; ok(n === 1 && trace(s, s.sol).won && !trace(s, s.init).won, `light ${i + 1} answers ${n}`); });
 STAGES.boats.forEach((s, i) => { ok(boatRoute(s, s.boats).length === s.par && s.sol.length === s.par, 'boats ' + (i + 1)); const r = new Uint8Array(70); s.rocks.forEach(p => r[p] = 1); const p = s.boats.slice(); for (const m of s.sol) { const j = m >> 2; p[j] = slide(r, p[j], m & 3, p[(j + 1) % 3], p[(j + 2) % 3]); } ok(s.goal.every((g, k) => p[k] === g), 'boats play ' + (i + 1)); });
