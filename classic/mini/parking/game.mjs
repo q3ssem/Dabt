@@ -14,7 +14,7 @@ export function mount(host,{stage,restored,onChange,onWin,commitWin,settings={},
   function image(p,cls,parent){const n=el('img',cls,parent);n.alt='';n.draggable=false;n.src=resource(p);return n;}
   el('p','pk-copy',root,stage.brief||'حرّك المركبات على مساراتها، ثم اسحب الحمراء خارج البوابة.');
   const scene=el('div','pk-scene',root);
-  image('quay-integrated','pk-ground',scene);
+  image('quay-ink','pk-ground',scene);
   addEngineeringProp(scene,stage,asset);
   const grid=el('div','pk-grid',scene);
   grid.setAttribute('role','group');

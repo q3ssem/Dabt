@@ -34,7 +34,7 @@
 :root[data-mini-scene] body{background-color:transparent}
 
 #mini-player[data-mini-scene=active][data-mini=parking]{
- --mini-scene-art:url("./assets/parking/quay-integrated.webp");--mini-scene-day:#b18a62;--mini-scene-night:#36291e;
+ --mini-scene-art:url("./assets/parking/quay-ink.webp");--mini-scene-day:#b18a62;--mini-scene-night:#36291e;
  --mini-frame-day:#d0ae86;--mini-frame-night:#453329;--mini-ink-day:#271910;--mini-ink-night:#f9e7ce;--mini-scene-position:center 55%;
 }
 #mini-player[data-mini-scene=active][data-mini=river]{
@@ -425,7 +425,7 @@
 .mini-stage-grid .mini-engineering-level{display:block;font-size:.72rem;color:var(--muted);font-weight:600}
 /* Painted limestone registration, measured against the 1024 × 1536 source. */
 #mini-player[data-mini=parking] {
- --pk-quay-left:4.8%;--pk-quay-top:24.22%;--pk-quay-width:85.1%;
+ --pk-quay-left:4.85%;--pk-quay-top:25.52%;--pk-quay-width:85.35%;
 }
 /* Actual opening positions in a small stone quay, numbered like harbor signs. */
 #mini-player[data-mini=parking] .mini-stage-grid .mini-stage-heading {
@@ -451,7 +451,7 @@
 }
 .pk-stage-icon {
  direction:ltr;position:relative;display:block;inline-size:clamp(42px,15vw,69px);aspect-ratio:2/3;
- background:#e7c891 url('./assets/parking/quay-integrated.webp') center / 100% 100% no-repeat;
+ background:#e7c891 url('./assets/parking/quay-ink.webp') center / 100% 100% no-repeat;
  border-radius:32% 32% 10% 10% / 12% 12% 8% 8%;
  outline:1px solid #ac8856;
  box-shadow:0 2px 4px #4b301e36;
@@ -491,4 +491,29 @@
 #mini-player .mini-named-stage-grid.mini-stage-grid button[data-complete=true] .mini-stage-num::after {
  content:'✓';position:absolute;inset-block:auto 0;inset-inline:auto 0;width:auto;height:auto;
  background:none;border:0;box-shadow:none;color:var(--named-icon-detail);
+}
+
+/* Ink controls share one rail. Only the folded tools use text labels. */
+#mini-player[data-mini=parking][data-three-polish] .mini-compact-tools {
+ padding:2px 5px;
+}
+#mini-player[data-mini=parking][data-three-polish] .mini-compact-tools > .round-control {
+ min-block-size:48px;
+}
+#mini-player[data-mini=parking] .mini-compact-tools > .round-control > .round-label {
+ position:absolute;inline-size:1px;block-size:1px;margin:-1px;padding:0;
+ clip-path:inset(50%);white-space:nowrap;overflow:hidden;
+}
+#mini-player[data-mini=parking] .mini-compact-tools > .round-control .round-symbol {
+ color:#29534a;
+}
+:root[data-theme=dark] #mini-player[data-mini=parking] .mini-compact-tools > .round-control .round-symbol {
+ color:#e8d5aa;
+}
+/* Parking is not an r07-design game, so size the rail symbols here or the rail shows empty buttons. Folded tools keep text labels. */
+#mini-player[data-mini=parking] .mini-compact-tools > .round-control > .round-symbol {
+ display:grid;place-items:center;box-sizing:border-box;inline-size:44px;block-size:44px;
+}
+#mini-player[data-mini=parking] .mini-compact-tools > .round-control > .round-symbol svg {
+ inline-size:26px;block-size:26px;pointer-events:none;
 }

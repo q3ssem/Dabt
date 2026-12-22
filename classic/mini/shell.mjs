@@ -8,7 +8,7 @@ import {roundButton,roundNative} from './r07-round.mjs';
 import {compactTools} from './compact-tools.mjs';
 import {isPortraitReview} from './portrait-review.mjs';
 const GAMES={
- parking:{name:'موقف السيارات',icon:'parking/red_short.webp',tones:['#a45a3f','#eeae8e'],chrome:['#d0ae86','#453329'],load:()=>import('./parking/game.mjs')},
+ parking:{name:'موقف السيارات',icon:'parking/ink-parking.svg',tones:['#a45a3f','#eeae8e'],chrome:['#d0ae86','#453329'],load:()=>import('./parking/game.mjs')},
  river:{name:'عبور النهر',icon:'river/hero_idle.webp',tones:['#317c79','#89d4cd'],chrome:['#e3cd9e','#273e32'],load:()=>import('./river/game.mjs')},
  pipes:{name:'ورشة الأنابيب',icon:'pipes/source_hub.webp',tones:['#9b6d38','#e1bd83'],chrome:['#e2bf86','#3d2c22'],load:()=>import('./pipes/game.mjs')},
  wind:{name:'ساعي الرياح',icon:'wind/shared/paper_plane.webp',tones:['#9a658b','#deb4d0'],chrome:['#f2e4ca','#423344'],load:()=>import('./wind/game.mjs')}
@@ -120,7 +120,7 @@ export function createMiniShell({root,title,prefs,storage,toggleMute}){
   const undo=action('undo','تراجع',()=>{if(designed)status.textContent='';stopPanel();sound?.cancel();instance?.undo?.();});const reset=action('reset','إعادة',()=>{if(designed)status.textContent='';stopPanel();sound?.cancel();instance?.reset?.();});const back=action('stages','المراحل',()=>go(game));
   for(const [b,file] of [[back,'back'],[undo,'undo'],[reset,'reset']])b.prepend(controlImg(file));
   const mute=action('mute','',()=>toggleMute());mute.append(controlImg('sound_'+(sc().muted?'off':'on')));tool.append(back,undo,reset,mute);
-  if(designed)for(const [button,id,label] of [[back,'stages','المراحل'],[undo,'undo','تراجع'],[reset,'reset','إعادة'],[mute,'sound','كتم الصوت']])roundButton(button,id,label);
+  if(designed||parking)for(const [button,id,label] of [[back,'stages','المراحل'],[undo,'undo','تراجع'],[reset,'reset','إعادة'],[mute,'sound','كتم الصوت']])roundButton(button,id,label);
   root.append(tool,board,status);sync();
   const soundObj=createAudio(sc,game);sound=soundObj;
   for(const k of ['pointerdown','click','keydown'])board.addEventListener(k,()=>soundObj.warm(),{capture:true,passive:true,signal});
@@ -152,8 +152,8 @@ export function createMiniShell({root,title,prefs,storage,toggleMute}){
    if(typeof instance?.water==='function'){
     water=roundButton(action('water','الماء',()=>{const view=instance?.water?.();if(view)status.textContent=view;}),'water','الماء',{primary:true});tool.prepend(water);
    }
-   if(polished&&(campaign||lab||isPortraitReview())){
-    initialFocus=compactTools({tool,board,back,mute,reset,undo,hint,water,signal});
+   if(polished&&(parking||campaign||lab||isPortraitReview())){
+    initialFocus=compactTools({tool,board,back,mute,reset,undo,hint,water,signal,parking});
     roundNative(root,signal);
    }else if(!parking)roundNative(board,signal);
   }else if(stage?.engineering&&typeof instance?.hint==='function'){

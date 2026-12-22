@@ -50,7 +50,7 @@
  object-fit:contain;-webkit-mask-image:none!important;mask-image:none!important;
 }
 .pk-play[data-yard=portrait] .pk-grid{
- left:var(--pk-quay-left,4.8%);top:var(--pk-quay-top,24.22%);width:var(--pk-quay-width,85.1%);height:auto;aspect-ratio:1;
+ left:var(--pk-quay-left,4.85%);top:var(--pk-quay-top,25.52%);width:var(--pk-quay-width,85.35%);height:auto;aspect-ratio:1;
 
 }
 /* Small temporary alignment points, inside the stone joints, during a move. */

@@ -1,7 +1,7 @@
 import {roundButton} from './r07-round.mjs';
 
 // Move the live controls, preserving event listeners, disabled state and tool labels.
-export function compactTools({tool,board,back,mute,reset,undo,hint,water,signal}){
+export function compactTools({tool,board,back,mute,reset,undo,hint,water,signal,parking=false}){
  const doc=tool.ownerDocument;
  tool.classList.add('mini-compact-tools');
  const more=doc.createElement('button');
@@ -32,10 +32,10 @@ export function compactTools({tool,board,back,mute,reset,undo,hint,water,signal}
 
  const riverActions=board.querySelector('.r07-actions');
  const primary=water||riverActions?.querySelector('[data-proto-action="sail"]')||board.querySelector('.wd-launch');
- const controls=[primary,hint,undo,reset,more].filter(Boolean);
+ const controls=(parking?[back,undo,hint,more]:[primary,hint,undo,reset,more]).filter(Boolean);
  tool.style.setProperty('--mini-tool-count',String(controls.length));
  tool.replaceChildren(...controls,panel);
- panel.append(back,mute);
+ panel.append(parking?reset:back,mute);
  for(const extra of board.querySelectorAll('.pk-stepbar,.r07-tools'))panel.append(extra);
  // The shell already calls the same undo and reset operations.
  if(riverActions)riverActions.hidden=true;
