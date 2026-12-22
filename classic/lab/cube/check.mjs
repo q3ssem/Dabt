@@ -1,8 +1,6 @@
-// يعيد إثبات كل مرحلة ببحث كامل، ويتأكد أن الحل المحفوظ قانوني وفائز.
+// يثبت كل مرحلة ببحث كامل مستقل عن بحث المولّد: خريطة أوضاع عادية تستعمل قواعد اللعب نفسها خطوة خطوة.
 import { STAGES } from './stages.mjs'; import * as R from './rules.mjs';
-let bad = 0; STAGES.forEach((st, i) => {
-  let s = R.fresh(st), opts = 0, forced = 0; if (R.won(st, s)) bad++; for (const m of st.sol) { if (R.moves) { const n = R.moves(st, s).length; opts += n; if (n <= 1) forced++; } s = s && R.apply(st, s, m); if (!s) { bad++; console.log('حركة غير قانونية', i + 1, m); return; } }
-  let best; if (R.solutions) { const all = R.solutions(st, 50); best = all ? Math.min(...all.map(x => x.filter(k => k >= 0).length)) : null; console.log(`مرحلة ${i + 1}: أقل عدد ${best}، حلول مختلفة ${all?.length}، محاور ${st.pegs.length}`); }
-  else { const s0 = R.fresh(st), D = new Map([[R.key(s0), 0]]), q = [s0]; for (const a of q) { const d = D.get(R.key(a)); if (R.won(st, a)) { best = d; break; } for (const n of R.moves(st, a)) { const k = R.key(n.s); if (!D.has(k)) { D.set(k, d + 1); q.push(n.s); } } } console.log(`مرحلة ${i + 1}: أقصر حل ${best}، أوضاع مفحوصة ${D.size}، إجبارية ${forced}، متوسط الخيارات ${(opts / st.par).toFixed(1)}`); }
-  if (best !== st.par || st.sol.length !== st.par || !R.won(st, s)) { bad++; console.log('فشل', i + 1); }
-}); process.exit(bad ? 1 : 0);
+let bad = 0; const len = st => { const s0 = R.fresh(st), D = new Map([[R.key(s0), 0]]), q = [s0]; for (const a of q) { const d = D.get(R.key(a)); if (R.won(st, a)) return [d, D.size]; for (const n of R.moves(st, a)) { const k = R.key(n.s); if (!D.has(k)) { D.set(k, d + 1); q.push(n.s); } } } return [null, D.size]; };
+STAGES.forEach((st, i) => { const err = m => { bad++; console.log('خطأ', i + 1, m); }; let s = R.fresh(st), forced = 0, last = -9; const cells = [st.p, ...st.crack, ...st.disc.map(q => q[0]), ...st.goals.map(q => q[0])]; if (new Set(cells).size !== cells.length || cells.some(p => st.holes.includes(p))) err('تداخل'); if (new Set(st.goals.map(q => q[1])).size !== st.goals.length) err('ختم مكرر');
+  for (const m of st.sol) { if (R.moves(st, s).filter(x => x.m !== (last + 2) % 4).length <= 1) forced++; last = m; s = R.apply(st, s, m); if (!s) return err('غير قانونية'); } if (!R.won(st, s) || st.sol.length !== st.par) err('الحل'); const [d, n] = len(st); if (d !== st.par) err('أقصر حل ' + d); if (forced * 4 > st.par) err('إجبارية'); const easy = st.crack.length ? len({ ...st, crack: [] })[0] : null;
+  console.log(`مرحلة ${i + 1}: نقوش ${st.goals.length}، متشقق ${st.crack.length}، أقراص ${st.disc.length}، أقصر حل ${d}${easy === null ? '' : ` (بلا تشقق ${easy})`}، إجبارية ${forced}، أوضاع ${n}`); }); process.exit(bad ? 1 : 0);
