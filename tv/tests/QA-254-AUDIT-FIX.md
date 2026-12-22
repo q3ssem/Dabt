@@ -1,0 +1,2 @@
+# Audit repairs (candidate)
+Found by code review: a late cloud reply could reopen a dismissed dialog; returning after saving and adding another skipped auto-sync; 401 from expired authentication did not expose recovery entry; keyboard focus trap included hidden controls. Candidate repairs are scoped to remote UI. Added browser tests for these lifecycle cases and real local MQTT TV/phone delivery (selected vs all, no duplicate, private metadata omitted). Pending tests; no physical device claims; not released.

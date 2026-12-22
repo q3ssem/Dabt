@@ -1,0 +1,2 @@
+# Simple Studio candidate 2.5.3
+Task-first library, one library options icon, per-question overflow, separate selection mode, accessible account panel, direct name-to-recovery-code registration, no name/account required for local authoring, collapsed advanced editor controls, save-and-add-next. Existing cloud and TV contracts unchanged. Explicit recovery-code confirmation retained; legacy email login retained. Auto sync resumes when library is visible and panels closed; no background sync during editing. No main publication.
