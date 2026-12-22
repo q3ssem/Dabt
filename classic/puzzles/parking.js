@@ -25,7 +25,7 @@ export function route(cars, p0) { // shortest solution, breadth first on packed 
   return null;
 }
 
-const EDGE = ['s01', 'market', 's03', 's04', 's05', 'flowers', 'rush', 's08', 's09', 's10', 's11', 's12']; // the stage's name shown round the paving
+const EDGE = ['s01', 'market', 's03', 's04', 's05', 'flowers', 'rush', 's08', 's09', 's10', 's11', 's12', 's13', 's14', 's15', 's16', 's17', 's18', 's19', 's20', 's21']; // the stage's name shown round the paving
 export function play(st, idx, ui) {
   const t = scene('parking'), cars = st.cars, skin = dress(cars, idx), dark = t === 'night';
   const ed = EDGE[idx]; if (ed) for (const [k, x, y, w, h] of [['top', 55, 50, 180, 61.67], ['left', 1.67, 738.33, 70, 75], ['right', 295, 738.33, 131.67, 75]]) { const n = k === 'top' && (ed === 's04' || ed === 's10') ? .9 : 1; im(`pe_${ed}_${k}`, x, y + h * (1 - n), w * n, h * n).className = 'ed'; } // the two widest stay clear of the title
@@ -56,10 +56,10 @@ export function play(st, idx, ui) {
     for (let h = 0; h < 4; h++) V.forEach((v, i) => { const s = dt / 4, T = v.held ?? p[i], k = v.held != null ? 1500 : 330, z = v.held != null ? 70 : 28; if (v.gone) return; v.v += ((T - v.x) * k - v.v * z) * s; v.x += v.v * s;
       if (v.lim) for (const [e, dir] of [[v.lim[0], -1], [v.lim[1], 1]]) if ((v.x - e) * dir > 0) { const pw = Math.abs(v.v); v.x = e; if (pw > 1.6) bump(i, dir, pw); v.v *= -.22; }
       if (v.n || v.nv) { v.nv += (-v.n * 420 - v.nv * 15) * s; v.n += v.nv * s; if (Math.abs(v.n) + Math.abs(v.nv) < .05) v.n = v.nv = 0; } });
-    V.forEach((v, i) => { const mov = v.held != null || Math.abs(v.v) > .02 || Math.abs(p[i] - v.x) > .002 || v.n || v.nv; if (mov) { live = true; sp = Math.max(sp, Math.abs(v.v)); draw(i); v.was = 1; if (Math.abs(v.v) > 9 && Math.random() < .3) { const c = cars[i], back = v.v > 0 ? 0 : c[2] * C; fx.add({ x: X + (c[3] ? c[1] * C + 15 + Math.random() * 30 : v.x * C + back), y: Y + (c[3] ? v.x * C + back : c[0] * C + 15 + Math.random() * 30), r: 3, grow: 2.5, life: .55, a: .32, col: dark ? '#93a0b4' : '#efe6d2' }); } } else if (v.was) { v.x = p[i]; v.v = 0; draw(i); v.was = 0; v.e.style.zIndex = ''; } });
+    V.forEach((v, i) => { if (v.gone) return; const mov = v.held != null || Math.abs(v.v) > .02 || Math.abs(p[i] - v.x) > .002 || v.n || v.nv; if (mov) { live = true; sp = Math.max(sp, Math.abs(v.v)); draw(i); v.was = 1; if (Math.abs(v.v) > 9 && Math.random() < .3) { const c = cars[i], back = v.v > 0 ? 0 : c[2] * C; fx.add({ x: X + (c[3] ? c[1] * C + 15 + Math.random() * 30 : v.x * C + back), y: Y + (c[3] ? v.x * C + back : c[0] * C + 15 + Math.random() * 30), r: 3, grow: 2.5, life: .55, a: .32, col: dark ? '#93a0b4' : '#efe6d2' }); } } else if (v.was) { v.x = p[i]; v.v = 0; draw(i); v.was = 0; v.e.style.zIndex = ''; } });
     roll.set(clamp(sp * .012, 0, .22), 320 + sp * 14); if (live) raf = requestAnimationFrame(step); else roll.set(0); }
   function note() { gate(); ui.moves(log.length); save.mid('parking', idx, { p, log }); run(); }
-  async function leave() { if (busy) return; busy = true; $('sc').classList.add('open', 'going'); car = snd.play('s_car.mp3', .75);
+  async function leave() { if (busy) return; busy = true; $('sc').classList.add('open', 'going'); roll.set(0); car = snd.play('s_car.mp3', .6); setTimeout(() => car.then(c => c?.stop(.14)), 1250); // a short pull-away, then quiet
     const v = V[0]; v.gone = true; v.e.style.zIndex = 4; const x = X + COL * C, y = Y + v.x * C, k = (a, b, r) => ({ transform: `translate(${a}px,${b}px) rotate(${r}deg)` });
     const an = v.e.animate([{ ...k(x, y, 0), easing: 'ease-in' }, { ...k(x, 640, 0), offset: .42 }, { ...k(x, 752, 0), offset: .62 }, { ...k(x - 14, 780, 34), offset: .72 }, { ...k(x - 58, 794, 84), offset: .81 }, { ...k(x - 90, 795, 90), offset: .85, easing: 'ease-in' }, k(-330, 795, 90)], { duration: still() ? 700 : 2700, fill: 'forwards' });
     const puff = setInterval(() => { if (dead) return clearInterval(puff); const m = new DOMMatrix(getComputedStyle(v.e).transform); fx.add({ x: m.e + 30, y: m.f + 30, r: 5, grow: 2.5, life: .7, a: .3, col: '#d8d2c6' }); }, 60);

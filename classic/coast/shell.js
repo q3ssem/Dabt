@@ -17,10 +17,10 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-rad
 .top h1{margin:16px 0 0;font-size:32px;line-height:1.1;text-shadow:0 2px 10px #000a}
 .top p{margin:4px 0 0;font-size:16px;line-height:1.35;text-shadow:0 1px 6px #000c}
 main{max-width:560px;margin:auto;padding:10px 16px calc(var(--sab) + 28px)}
-.rows{display:grid;gap:16px;margin-top:8px}
-.rows button{display:flex;align-items:center;gap:16px;text-align:start;min-height:104px;border-bottom:1px solid var(--line);padding-bottom:16px}
-.rows img{width:112px;height:88px;object-fit:cover;border-radius:20px;flex:none}
-.rows b{display:block;font-size:22px;line-height:1.3;color:var(--ink)}.rows span{color:var(--soft);line-height:1.4}
+.rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 14px;margin-top:10px}
+.rows button{display:grid;justify-items:center;align-content:start;gap:8px;text-align:center}
+.rows img{width:100%;height:118px;object-fit:cover;border-radius:20px;flex:none}
+.rows b{display:block;font-size:20px;line-height:1.3;color:var(--ink)}.rows span{color:var(--soft);font-size:15px;line-height:1.4}
 .list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 6px}
 .list button{display:grid;justify-items:center;gap:2px;font-size:15px;line-height:1.3;min-height:108px;align-content:start}
 .list canvas{width:76px;height:94px}

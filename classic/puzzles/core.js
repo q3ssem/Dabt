@@ -37,22 +37,26 @@ const VOL = { low: .4, mid: .75, high: 1 };
 export const snd = {
   ctx: null, get mute() { return home ? lib().muted === true : !!save.d.mute; },
   setMute(v) { if (home) { try { localStorage.setItem(LIB, JSON.stringify({ ...lib(), muted: v })); } catch {} } else { save.d.mute = v; save.put(); } if (this.out) this.out.gain.value = v ? 0 : VOL[lib().volume] || .85; },
+  // iPhones cut the sound when the page is left and may never give the same engine back: let it go, and the next touch builds a fresh one
+  drop() { const c = this.ctx; this.ctx = null; this.tried = 0; try { c?.close(); } catch {} },
   wake() { try {
     if (!this.ctx) { const c = this.ctx = new (window.AudioContext || webkitAudioContext)(), k = c.createDynamicsCompressor(); k.threshold.value = -14; k.ratio.value = 8; this.out = c.createGain(); this.out.connect(k); k.connect(c.destination);
       const n = c.sampleRate; this.nb = c.createBuffer(1, n, n); const d = this.nb.getChannelData(0); for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1; this.setMute(this.mute); }
-    if (this.ctx.state !== 'running') this.ctx.resume(); } catch {} },
+      const c = this.ctx, t = performance.now(); if (c.state !== 'running') { if (this.tried && t - this.tried > 500) { this.drop(); return this.wake(); } this.tried ||= t; c.resume(); } else { this.tried = 0; if (this.seen === c && t - this.at > 900 && c.currentTime === this.pos) { this.drop(); return this.wake(); } }
+      this.seen = this.ctx; this.at = t; this.pos = this.ctx.currentTime; } catch {} },
   tone(f, g, d, at = 0, type = 'sine', v = .25) { if (this.mute || !this.ctx) return; const t = this.ctx.currentTime + at, o = this.ctx.createOscillator(), a = this.ctx.createGain(); o.type = type; o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(g, t + d); a.gain.setValueAtTime(.0001, t); a.gain.linearRampToValueAtTime(v, t + .01); a.gain.exponentialRampToValueAtTime(.0001, t + d); o.connect(a).connect(this.out); o.start(t); o.stop(t + d + .02); },
   air(f, g, d, at = 0, v = .3, q = .8) { if (this.mute || !this.ctx) return; const t = this.ctx.currentTime + at, o = this.ctx.createBufferSource(), b = this.ctx.createBiquadFilter(), a = this.ctx.createGain(); o.buffer = this.nb; b.type = 'bandpass'; b.Q.value = q; b.frequency.setValueAtTime(f, t); b.frequency.exponentialRampToValueAtTime(g, t + d); a.gain.setValueAtTime(.0001, t); a.gain.linearRampToValueAtTime(v, t + .015); a.gain.exponentialRampToValueAtTime(.0001, t + d); o.connect(b).connect(a).connect(this.out); o.start(t, Math.random() * .4, d + .05); },
   bufs: {}, // recorded or pre-rendered clips
   async clip(name) { if (!this.ctx) return null; return this.bufs[name] ||= (async () => { const u = file(name), raw = u.startsWith('data:') ? Uint8Array.from(atob(u.split(',')[1]), c => c.charCodeAt(0)).buffer : await (await fetch(u)).arrayBuffer(); return new Promise((ok, no) => this.ctx.decodeAudioData(raw, ok, no)); })().catch(() => null); },
-  async play(name, v = 1) { const b = await this.clip(name); if (!b || this.mute) return null; const o = this.ctx.createBufferSource(), a = this.ctx.createGain(); o.buffer = b; a.gain.value = v; o.connect(a).connect(this.out); o.start(); return { stop: () => { a.gain.setTargetAtTime(0, this.ctx.currentTime, .05); o.stop(this.ctx.currentTime + .3); } }; },
+  async play(name, v = 1) { const b = await this.clip(name); if (!b || this.mute) return null; const o = this.ctx.createBufferSource(), a = this.ctx.createGain(); o.buffer = b; a.gain.value = v; o.connect(a).connect(this.out); o.start(); const c = this.ctx; return { stop: (s = .05) => { try { a.gain.setTargetAtTime(0, c.currentTime, s); o.stop(c.currentTime + s * 6); } catch {} } }; },
   // one continuous voice whose level follows a speed (tyres, wind, water)
-  hum(kind) { if (!this.ctx) return { set() {}, stop() {} }; const c = this.ctx, o = c.createBufferSource(), b = c.createBiquadFilter(), a = c.createGain(); o.buffer = this.nb; o.loop = true; b.type = 'bandpass'; b.Q.value = kind === 'wind' ? 1.6 : .7; b.frequency.value = kind === 'wind' ? 700 : kind === 'water' ? 950 : 420; a.gain.value = 0; o.connect(b).connect(a).connect(this.out); o.start(); return { set: (v, f) => { a.gain.setTargetAtTime(v, c.currentTime, .05); if (f) b.frequency.setTargetAtTime(f, c.currentTime, .06); }, stop: () => { a.gain.setTargetAtTime(0, c.currentTime, .04); o.stop(c.currentTime + .3); } }; },
+  hum(kind) { let v = null, off = false; const make = () => { const c = this.ctx, o = c.createBufferSource(), b = c.createBiquadFilter(), a = c.createGain(); o.buffer = this.nb; o.loop = true; b.type = 'bandpass'; b.Q.value = kind === 'wind' ? 1.6 : .7; b.frequency.value = kind === 'wind' ? 700 : kind === 'water' ? 950 : 420; a.gain.value = 0; o.connect(b).connect(a).connect(this.out); o.start(); v = { c, o, a, b }; };
+    return { set: (n, f) => { if (off || !this.ctx || (!v && !n)) return; if (v?.c !== this.ctx) make(); v.a.gain.setTargetAtTime(n, v.c.currentTime, .05); if (f) v.b.frequency.setTargetAtTime(f, v.c.currentTime, .06); }, stop: () => { off = true; if (v) try { v.a.gain.setTargetAtTime(0, v.c.currentTime, .04); v.o.stop(v.c.currentTime + .3); } catch {} } }; },
   tap() { this.tone(520, 430, .05, 0, 'triangle', .16); },
   win() { [523, 659, 784, 1047].forEach((f, i) => this.tone(f, f, .42, i * .11, 'triangle', .26)); }
 };
 for (const e of ['pointerup', 'touchend', 'click', 'keydown']) addEventListener(e, () => snd.wake(), { capture: true, passive: true });
-addEventListener('visibilitychange', () => { if (!document.hidden && snd.ctx) snd.wake(); });
+addEventListener('visibilitychange', () => { if (document.hidden) snd.drop(); }); addEventListener('pagehide', () => snd.drop());
 
 /* ---------- the 430×932 stage; the painting is 1600 wide and the phone shows its middle 1290 ---------- */
 export const pic = n => `art/${n}.webp`;

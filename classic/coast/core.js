@@ -83,6 +83,8 @@ export function warm(game) { if (!MAPS[game]) return; for (const f of ['bg_' + g
 /* ---------- sound: made in the browser, woken by the first touch ---------- */
 export const snd = {
   ctx: null,
+  // iPhones cut the sound when the page is left and may never give the same engine back: let it go, and the next touch builds a fresh one
+  drop() { const c = this.ctx; this.ctx = null; this.tried = 0; try { c?.close(); } catch {} },
   wake() {
     if (save.d.mute) return;
     try {
@@ -91,7 +93,8 @@ export const snd = {
         lim.threshold.value = -14; lim.ratio.value = 8; this.out = c.createGain(); this.out.gain.value = { low: .28, mid: .52 }[lib.get()?.volume] || .8; this.out.connect(lim); lim.connect(c.destination);
         const n = c.sampleRate, b = this.noise = c.createBuffer(1, n, n), a = b.getChannelData(0); for (let i = 0; i < n; i++) a[i] = Math.random() * 2 - 1;
       }
-      if (this.ctx.state !== 'running') this.ctx.resume();
+      const c = this.ctx, t = performance.now(); if (c.state !== 'running') { if (this.tried && t - this.tried > 500) { this.drop(); return this.wake(); } this.tried ||= t; c.resume(); } else { this.tried = 0; if (this.seen === c && t - this.at > 900 && c.currentTime === this.pos) { this.drop(); return this.wake(); } }
+      this.seen = this.ctx; this.at = t; this.pos = this.ctx.currentTime;
     } catch {}
   },
   tone(f, to, len, at = 0, type = 'sine', vol = .25) {
@@ -112,7 +115,7 @@ export const snd = {
   hum(f = 420, q = .7) {
     if (save.d.mute || !this.ctx) return { set() {}, stop() {} };
     const c = this.ctx, s = c.createBufferSource(), b = c.createBiquadFilter(), v = c.createGain(); s.buffer = this.noise; s.loop = true; b.type = 'bandpass'; b.Q.value = q; b.frequency.value = f; v.gain.value = 0; s.connect(b).connect(v).connect(this.out); s.start();
-    return { set: (a, w) => { v.gain.setTargetAtTime(a, c.currentTime, .04); if (w) b.frequency.setTargetAtTime(w, c.currentTime, .05); }, stop: () => { v.gain.setTargetAtTime(0, c.currentTime, .05); s.stop(c.currentTime + .35); } };
+    return { set: (a, w) => { if (c !== this.ctx) return; v.gain.setTargetAtTime(a, c.currentTime, .04); if (w) b.frequency.setTargetAtTime(w, c.currentTime, .05); }, stop: () => { try { v.gain.setTargetAtTime(0, c.currentTime, .05); s.stop(c.currentTime + .35); } catch {} } };
   },
   wood(v = 1) { this.tone(196, 96, .12, 0, 'triangle', .36 * v); this.tone(640, 420, .035, 0, 'triangle', .1 * v); this.air(1100, 420, .06, 0, .2 * v); },
   rock(v = 1) { this.air(1900, 520, .07, 0, .34 * v); this.tone(150, 84, .1, 0, 'triangle', .3 * v); this.air(1200, 300, .28, .03, .2 * v, .5); },
@@ -148,7 +151,7 @@ export const snd = {
   win() { [523, 659, 784, 1047].forEach((f, i) => { this.tone(f, f, .5, i * .11, 'triangle', .24); this.tone(f * 2, f * 2, .3, i * .11, 'sine', .06); }); }
 };
 for (const e of ['pointerup', 'touchend', 'click', 'keydown']) addEventListener(e, () => snd.wake(), { capture: true, passive: true });
-document.addEventListener('visibilitychange', () => { if (!document.hidden && snd.ctx) snd.wake(); });
+document.addEventListener('visibilitychange', () => { if (document.hidden) snd.drop(); }); addEventListener('pagehide', () => snd.drop());
 
 /* ---------- moving light on the water: two drifting copies of one seamless pattern, cut to the painted sea ---------- */
 let ripple = null;
