@@ -1,8 +1,8 @@
-// يعيد إثبات كل مرحلة ببحث كامل، ويتأكد أن الحل المحفوظ قانوني وفائز.
+// يثبت كل مرحلة بطريقة مستقلة عن المولّد: طبقات من التركيبات المتصلة بالمقبض، ترسًا ترسًا، حتى أول فوز.
 import { STAGES } from './stages.mjs'; import * as R from './rules.mjs';
 let bad = 0; STAGES.forEach((st, i) => {
-  let s = R.fresh(st), opts = 0, forced = 0; if (R.won(st, s)) bad++; for (const m of st.sol) { if (R.moves) { const n = R.moves(st, s).length; opts += n; if (n <= 1) forced++; } s = s && R.apply(st, s, m); if (!s) { bad++; console.log('حركة غير قانونية', i + 1, m); return; } }
-  let best; if (R.solutions) { const all = R.solutions(st, 50); best = all ? Math.min(...all.map(x => x.filter(k => k >= 0).length)) : null; console.log(`مرحلة ${i + 1}: أقل عدد ${best}، حلول مختلفة ${all?.length}، محاور ${st.pegs.length}`); }
-  else { const s0 = R.fresh(st), D = new Map([[R.key(s0), 0]]), q = [s0]; for (const a of q) { const d = D.get(R.key(a)); if (R.won(st, a)) { best = d; break; } for (const n of R.moves(st, a)) { const k = R.key(n.s); if (!D.has(k)) { D.set(k, d + 1); q.push(n.s); } } } console.log(`مرحلة ${i + 1}: أقصر حل ${best}، أوضاع مفحوصة ${D.size}، إجبارية ${forced}، متوسط الخيارات ${(opts / st.par).toFixed(1)}`); }
-  if (best !== st.par || st.sol.length !== st.par || !R.won(st, s)) { bad++; console.log('فشل', i + 1); }
+  const err = m => { bad++; console.log('خطأ', i + 1, m); }; let s = R.fresh(st); for (const m of st.sol) { s = R.apply(st, s, m); if (!s) return err('حركة غير قانونية ' + m); } if (!R.won(st, s)) err('الحل لا يفوز'); if (st.sol.length !== st.par) err('العدد');
+  let F = new Map([[R.fresh(st).join(), R.fresh(st)]]), lvl = 0, total = 0, wins = []; while (F.size && !wins.length) { total += F.size; const N = new Map; for (const a of F.values()) { const { driven } = R.run(st, a), L = R.left(st, a); st.pegs.forEach(([x, y], p) => { for (let k = 0; k < 3; k++) { if (L[k] < 1 || !driven.some(g => R.mesh(g, { x, y, r: R.R[k] })) || !R.fits(st, a, p, k)) continue; const z = a.slice(); z[p] = k; const q = z.join(); if (N.has(q)) continue; const r = R.run(st, z); if (r.jam || st.want.some((d, j) => r.g[j + 1].dir === -d)) continue; N.set(q, z); if (st.want.every((d, j) => r.g[j + 1].dir === d)) wins.push(z); } }); } F = N; lvl++; }
+  if (lvl !== st.par) err('أقصر حل ' + lvl); if (wins.length !== 1) err('عدد الحلول ' + wins.length); const ks = st.stock.reduce((a, b) => a + b) - st.par;
+  console.log(`مرحلة ${i + 1}: أقفال ${st.want.length}، مثبّتة ${st.bolt.length}، محاور ${st.pegs.length}، أقل عدد ${lvl}، زائد ${ks}، تركيبات مفحوصة ${total}`);
 }); process.exit(bad ? 1 : 0);
