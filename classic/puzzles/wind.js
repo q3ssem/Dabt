@@ -11,8 +11,8 @@ export function play(st, idx, ui) {
   let h = (mid ? mid.h : st.init).slice(), ang = h.map(x => x * 90), av = h.map(() => 0), aa = ang.slice(), log = [], tries = mid?.tries || 0, busy = false, dead = false, shown = false, boost = 1, raf = 0, last = 0;
   const svg = document.createElementNS(NS, 'svg'); svg.setAttribute('viewBox', '0 0 430 932'); svg.setAttribute('class', 'trail'); svg.innerHTML = '<path id="t1"/><path id="t2"/>'; $('sc').append(svg);
   const z = (e, v) => (e.style.zIndex = v, e);
-  z(im('w_launch', cx(st.start) - 31, cy(st.start) - 31, 62, 62), 2);
-  st.walls.forEach((q, i) => z(im(i % 2 ? 'w_chimney_round' : 'w_chimney_square', cx(q) - 28, cy(q) - 31, 56, 56), 3));
+  z(im('w_launch', cx(st.start) - 31, cy(st.start) - 31, 62, 62), 2).className = 'nt';
+  st.walls.forEach((q, i) => z(im(i % 2 ? 'w_chimney_round' : 'w_chimney_square', cx(q) - 28, cy(q) - 31, 56, 56), 3).className = 'nt');
   const stamps = st.stamps.map((q, i) => z(im(`w_stamp_${i ? 'moon' : 'sun'}_active`, cx(q) - 25, cy(q) - 25, 50, 50), 2));
   const hx = X + st.goal % 6 * C, hy = Y + C - 93.33; z(im('w_mail_interior_' + t, hx, hy, 60, 93.33), 4); const door = z(im('w_mail_doors_closed_' + t, hx, hy, 60, 93.33), 6); door.className = 'door'; z(im('w_mail_front_' + t, hx, hy, 60, 93.33), 7);
   const shade = z(im('w_plane', 0, 0, 44, 54), 5); shade.className = 'shade'; const plane = z(im('w_plane', 0, 0, 44, 54), 8);
