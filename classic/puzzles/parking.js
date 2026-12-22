@@ -25,10 +25,10 @@ export function route(cars, p0) { // shortest solution, breadth first on packed 
   return null;
 }
 
-const EDGE = { 1: 'market', 5: 'flowers', 6: 'rush' }; // the stage's name shown round the paving
+const EDGE = ['s01', 'market', 's03', 's04', 's05', 'flowers', 'rush', 's08', 's09', 's10', 's11', 's12']; // the stage's name shown round the paving
 export function play(st, idx, ui) {
   const t = scene('parking'), cars = st.cars, skin = dress(cars, idx), dark = t === 'night';
-  const ed = EDGE[idx]; if (ed) for (const [k, x, y, w, h] of [['top', 55, 50, 180, 61.67], ['left', 1.67, 738.33, 70, 75], ['right', 295, 738.33, 131.67, 75]]) im(`pe_${ed}_${k}`, x, y, w, h).className = 'ed';
+  const ed = EDGE[idx]; if (ed) for (const [k, x, y, w, h] of [['top', 55, 50, 180, 61.67], ['left', 1.67, 738.33, 70, 75], ['right', 295, 738.33, 131.67, 75]]) { const n = k === 'top' && (ed === 's04' || ed === 's10') ? .9 : 1; im(`pe_${ed}_${k}`, x, y + h * (1 - n), w * n, h * n).className = 'ed'; } // the two widest stay clear of the title
   const mid = save.d.mid.parking?.i === idx ? save.d.mid.parking.state : null;
   let p = mid ? mid.p.slice() : startOf(cars), log = mid ? mid.log.slice() : [], busy = false, dead = false, shown = false, raf = 0, last = 0, car = null;
   const leaf = { l: im('pk_leaf_left_closed', 151, 744, 34, 8.67), r: im('pk_leaf_right_closed', 185, 744, 34, 8.67), lo: im('pk_leaf_left_open', 133, 744, 18, 38.67), ro: im('pk_leaf_right_open', 219, 744, 18, 38.67) };
