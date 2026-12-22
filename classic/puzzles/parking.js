@@ -25,7 +25,7 @@ export function route(cars, p0) { // shortest solution, breadth first on packed 
   return null;
 }
 
-const EDGE = ['s01', 'market', 's03', 's04', 's05', 'flowers', 'rush', 's08', 's09', 's10', 's11', 's12', 's13', 's14', 's15', 's16', 's17', 's18', 's19', 's20', 's21']; // the stage's name shown round the paving
+const EDGE = ['s01', 'market', 's03', 's04', 's05', 'flowers', 'rush', 's08', 's09', 's10', 's11', 's12', 's13', 's14', 's15', 's16', 's17', 's18', 's19', 's20', 's21', 's22', 's23', 's24', 's25', 's26', 's27', 's28', 's29', 's30']; // the stage's name shown round the paving
 export function play(st, idx, ui) {
   const t = scene('parking'), cars = st.cars, skin = dress(cars, idx), dark = t === 'night';
   const ed = EDGE[idx]; if (ed) for (const [k, x, y, w, h] of [['top', 55, 50, 180, 61.67], ['left', 1.67, 738.33, 70, 75], ['right', 295, 738.33, 131.67, 75]]) { const n = k === 'top' && (ed === 's04' || ed === 's10') ? .9 : 1; im(`pe_${ed}_${k}`, x, y + h * (1 - n), w * n, h * n).className = 'ed'; } // the two widest stay clear of the title
