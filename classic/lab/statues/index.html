@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>قاعة التماثيل</title>
+<meta name="claude:search" content="An early playable prototype of an Arabic stone-statue puzzle. The player pushes three heavy statues and moves a lamp around the room so each shadow lands on its own engraving. Simple shapes, stone friction sounds, three stages, light and dark. Similar to box-pushing puzzles.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#cbbd9f">
+<style>
+:root{color-scheme:light;--bg:#cbbd9f;--ink:#33281b;--pane:#fff6e0;--sea:#0e6a74;--on:#fff}
+:root[data-t=night]{color-scheme:dark;--bg:#1c222b;--ink:#f3e7cc;--pane:#28313c;--sea:#5cc6bd;--on:#10202a}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;position:fixed;inset:0;overflow:hidden;background:var(--bg);color:var(--ink);font:700 16px/1.4 Tajawal,"Geeza Pro",Tahoma,sans-serif;-webkit-user-select:none;user-select:none;touch-action:none}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid #d79a2f;border-radius:10px}
+[hidden]{display:none!important}
+header{position:absolute;inset:max(env(safe-area-inset-top),8px) 10px auto;display:flex;align-items:center;gap:4px;z-index:2}
+header div{flex:1;font-size:19px;line-height:1.2}header small{display:block;font-size:14px;opacity:.85}
+header button{min-width:44px;height:44px;border-radius:22px;font-size:18px}
+header button[aria-pressed=true]{background:var(--sea);color:var(--on)}
+footer{position:absolute;inset:auto 0 max(env(safe-area-inset-bottom),12px);display:flex;justify-content:center;gap:4px;z-index:2}
+footer button{width:72px;min-height:56px;font-size:13px;display:grid;justify-items:center;align-content:center;gap:2px}
+#say{position:absolute;inset:auto 14px calc(max(env(safe-area-inset-bottom),12px) + 62px);text-align:center;opacity:0;transition:opacity .25s;pointer-events:none;z-index:3}
+#say span{display:inline-block;background:#2b1f14f0;color:#fff1d2;padding:7px 16px;border-radius:18px;font-size:15px}
+#win{position:absolute;inset:auto 14px max(env(safe-area-inset-bottom),16px);max-width:400px;margin:auto;background:var(--pane);border-radius:20px;padding:18px;z-index:4;box-shadow:0 10px 40px #0008}
+#win p{margin:4px 0 14px;font-weight:400}#win b{font-size:24px}#win div{display:flex;gap:8px}#win button{flex:1;min-height:48px;border-radius:14px;box-shadow:inset 0 0 0 2px #a08c6888}#win #nx{background:var(--sea);color:var(--on);box-shadow:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<header><div>قاعة التماثيل<small id="n"></small></div><button data-s="0">1</button><button data-s="1">2</button><button data-s="2">3</button><button id="th" aria-label="فاتح أو داكن"></button><button id="mu" aria-label="الصوت"></button></header>
+<div id="say" role="status"></div>
+<footer id="f"></footer>
+<div id="win" hidden><b>وقعت الظلال في أماكنها</b><p id="wp"></p><div><button id="nx">التالية</button><button id="ag">أعدها</button></div></div>
+<script type="module" src="app.mjs"></script>
+</body>
+</html>

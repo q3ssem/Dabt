@@ -1,0 +1,93 @@
+// نموذج الحركة: أشكال بسيطة، وليس الرسم النهائي.
+import { STAGES } from './stages.mjs';
+import { W, H, N, LONG, DX, DY, step, shadow, gateOpen, reach, hits, won, route } from './rules.mjs';
+import { createSound } from './sound.mjs';
+const $ = i => document.getElementById(i), root = document.documentElement, KEY = 'lab-statues:v1', C = 60, X = 35, Y = 186, VW = 430, VH = 932, CXR = X + W * C / 2, CYR = Y + H * C / 2, HEAVY = [1, 1.35, 1];
+let sv = {}; try { sv = JSON.parse(localStorage.getItem(KEY)) || {}; } catch {} sv.done ||= {}; const put = () => { try { localStorage.setItem(KEY, JSON.stringify(sv)); } catch {} };
+const snd = createSound(() => sv), calm = matchMedia('(prefers-reduced-motion:reduce)'), cv = $('c'), g = cv.getContext('2d');
+const SVG = d => `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
+const I = { undo: 'M9 7L4 12l5 5M4 12h10a5 5 0 0 1 0 10h-2', reset: 'M20 12a8 8 0 1 1-2.6-5.9M20 3v5h-5', hint: 'M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z', solve: 'M7 4.5v15l12-7.5z', on: 'M4 9.5h4L13 5v14l-5-4.5H4zM16.5 9a4 4 0 0 1 0 6', off: 'M4 9.5h4L13 5v14l-5-4.5H4zM17 9.5l4.5 5M21.5 9.5l-4.5 5', sun: 'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2', moon: 'M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z' };
+const HUE = ['#c4552f', '#2a7f8a', '#8a5bb0'];
+let st, idx = 0, at, lamp, log, busy = false, over = false, run = 0, sc = 1, ox = 0, oy = 0, k = 1, raf = 0, last = 0;
+let pos, vel, drag = null, ang = 0, glide = null, dust = [], shakes = [0, 0, 0], quake = 0, doorK = 1, doorWas = true, glow = null, deny = null, sayT = 0, lampHold = null;
+const night = () => root.dataset.t === 'night', cx = p => X + (p % W + .5) * C, cy = p => Y + ((p / W | 0) + .5) * C, SIDE = a => a * Math.PI / 2 - Math.PI / 2; // 0 أعلى، ثم مع الساعة
+function say(t, ms = 2400) { $('say').innerHTML = '<span></span>'; $('say').firstChild.textContent = t; $('say').style.opacity = 1; clearTimeout(sayT); sayT = setTimeout(() => $('say').style.opacity = 0, ms); }
+function fit() { k = Math.min(3, devicePixelRatio || 1); cv.width = innerWidth * k; cv.height = innerHeight * k; sc = Math.min(innerWidth / VW, innerHeight / VH); ox = (innerWidth - VW * sc) / 2; oy = (innerHeight - VH * sc) / 2; wake(); }
+const wake = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); } };
+function hud() { $('n').textContent = `${log.length} من ${st.par} على الأقل`; document.querySelectorAll('[data-s]').forEach((b, i) => { b.setAttribute('aria-pressed', i === idx); b.textContent = (i + 1) + (sv.done[i] !== undefined ? '✓' : ''); }); $('mu').innerHTML = SVG(sv.mute ? I.off : I.on); $('th').innerHTML = SVG(night() ? I.sun : I.moon); }
+const lampXY = a => { const c = Math.cos(a), s = Math.sin(a), hw = W * C / 2 + 17, hh = H * C / 2 + 17, m = Math.min(hw / (Math.abs(c) || 1e-6), hh / (Math.abs(s) || 1e-6)); return [CXR + c * m, CYR + s * m]; };
+function sync() { pos = at.map(p => [cx(p), cy(p)]); vel = 0; ang = SIDE(lamp); doorWas = gateOpen(st, at, lamp); doorK = doorWas ? 1 : 0; }
+function open(i, from) { run++; idx = i; st = STAGES[i]; at = st.at.slice(); lamp = st.lamp; log = []; if (from) { at = from.at; lamp = from.lamp; log = from.log; } busy = over = false; drag = glide = lampHold = glow = deny = null; $('win').hidden = true; snd.stop(); sync(); sv.last = i; put(); hud(); wake(); }
+const keep = () => { sv.half = { i: idx, at, lamp, log }; put(); };
+function commit(oldAt, oldLamp) {
+  const before = hits(st, oldAt, oldLamp), now = hits(st, at, lamp); log.push([oldAt, oldLamp]); hud(); if (!busy) keep();
+  if (now.some((v, i) => v && !before[i])) snd.seal(); door();
+  if (won(st, at, lamp)) { over = true; const id = run, shown = busy; setTimeout(() => { if (id !== run) return; snd.win(); quake = 1; wake(); if (!shown) { sv.done[idx] = Math.min(sv.done[idx] ?? 99, log.length); delete sv.half; put(); hud(); } $('wp').textContent = shown ? 'هذا هو الحل. جرّبها بنفسك.' : log.length <= st.par ? `${log.length} نقلة، وهو أقل عدد ممكن.` : `${log.length} نقلة، وأقل عدد ممكن ${st.par}.`; $('nx').hidden = idx > 1; $('win').hidden = false; }, 650); }
+}
+function door(a = at, l = lamp) { const o = gateOpen(st, a, l); if (o !== doorWas) { doorWas = o; if (st.gate >= 0) snd.gate(o); } }
+/* ---------- الدفع: إصبعك يقود، والحجر يلحق بثقله ---------- */
+function begin(i, d) { const r = reach(st, at, lamp, i, d); if (!r.n) { shakes[i] = 1; deny = { p: r.why === 'behind' ? step(at[i], (d + 2) % 4) : step(at[i], d), t: performance.now(), i, d, why: r.why }; snd.stuck(HEAVY[i]); if (r.why === 'behind') say('لا مكان خلفه لدفعه'); return null; } return { i, d, n: r.n, s: 0, v: 0, want: 0, from: at.slice(), cell: 0 }; }
+function pushStep(m, dt) {
+  const w = HEAVY[m.i], max = m.n * C, target = Math.min(max, Math.max(m.s, m.want)), gap = target - m.s;
+  if (gap > .4) m.v += (Math.min(330 / w, gap * 9) - m.v) * Math.min(1, dt * 7 / w); else m.v *= Math.max(0, 1 - dt * 16);
+  const rub = 1 - .28 * Math.max(0, Math.sin(m.s * .42)) * (m.v < 190 ? 1 : .4), ds = Math.min(m.v * rub * dt, Math.max(0, max - m.s)); m.s += ds; // يلتصق وينزلق
+  const u = DX[m.d], v = DY[m.d]; pos[m.i] = [cx(m.from[m.i]) + u * m.s, cy(m.from[m.i]) + v * m.s];
+  const c = Math.round(m.s / C); if (c !== m.cell) { m.cell = c; const z = m.from.slice(); for (let q = 0; q < c; q++) z[m.i] = step(z[m.i], m.d); door(z); }
+  const sp = ds / dt; snd.scrape(Math.min(1, sp / 270), w); if (sp > 50 && Math.random() < .45 && !calm.matches) dust.push({ x: pos[m.i][0] - u * 21 + (Math.random() - .5) * 34 * Math.abs(v), y: pos[m.i][1] - v * 21 + 8 + (Math.random() - .5) * 26 * Math.abs(u), u: -u * 18 + (Math.random() - .5) * 26, v: -v * 18 - 8, t: 0, r: 2 + Math.random() * 4 });
+  if (m.s >= max - .3 && !m.hit) { m.hit = true; const e = step(m.n ? [...Array(m.n)].reduce(p => step(p, m.d), m.from[m.i]) : m.from[m.i], m.d); if (m.want > max - 6) { snd.wall(w, Math.min(1, .35 + m.v / 300)); quake = Math.min(1, m.v / 330) * .7; } m.v = 0; void e; }
+}
+function finish(m) { snd.stop(); const c = Math.max(0, Math.min(m.n, Math.round(m.s / C))); if (!c) { glide = { i: m.i, t: performance.now(), a: pos[m.i].slice() }; return; } const old = at, z = at.slice(); for (let q = 0; q < c; q++) z[m.i] = step(z[m.i], m.d); at = z; glide = { i: m.i, t: performance.now(), a: pos[m.i].slice() }; if (!m.hit) snd.settle(HEAVY[m.i]); commit(old, lamp); }
+function setLamp(l) { if (l === lamp) return; const o = lamp; lamp = l; snd.lamp(); commit(at, o); }
+/* ---------- اللمس ---------- */
+const P = e => [(e.clientX - ox) / sc, (e.clientY - oy) / sc]; let pid = null, press = null;
+cv.onpointerdown = e => { snd.wake(); if (pid !== null || busy || over) return; pid = e.pointerId; try { cv.setPointerCapture(pid); } catch {} const [x, y] = P(e); glow = deny = null; const [lx, ly] = lampXY(ang); if (Math.hypot(x - lx, y - ly) < 42) { lampHold = { tick: ang }; } else { let i = -1, m = 36; pos.forEach(([a, b], j) => { const d = Math.max(Math.abs(a - x), Math.abs(b - y)); if (d < m) { m = d; i = j; } }); if (i >= 0) press = { i, x, y }; } wake(); };
+cv.onpointermove = e => { if (e.pointerId !== pid) return; const [x, y] = P(e); if (lampHold) { const a = Math.atan2((y - CYR) / (H / W), x - CXR); let d = a - ang; d = Math.atan2(Math.sin(d), Math.cos(d)); ang += d; if (Math.abs(ang - lampHold.tick) > .17) { lampHold.tick = ang; snd.ratchet(); } } else if (press && !drag) { const u = x - press.x, v = y - press.y; if (Math.max(Math.abs(u), Math.abs(v)) > 11) { drag = begin(press.i, Math.abs(u) > Math.abs(v) ? (u > 0 ? 1 : 3) : v > 0 ? 2 : 0); if (!drag) press = null; else { drag.x = x; drag.y = y; } } } if (drag) drag.want = (x - drag.x) * DX[drag.d] + (y - drag.y) * DY[drag.d]; wake(); };
+cv.onpointerup = cv.onpointercancel = e => { if (e.pointerId !== pid) return; pid = null; press = null; if (lampHold) { lampHold = null; const l = ((Math.round((ang + Math.PI / 2) / (Math.PI / 2)) % 4) + 4) % 4; setLamp(l); } if (drag) { const m = drag; drag = null; finish(m); } wake(); };
+/* ---------- الإطار ---------- */
+function tick(now) {
+  raf = 0; const dt = Math.max(.004, Math.min(.034, (now - last) / 1000)); last = now; let live = false;
+  if (drag) { pushStep(drag, dt); live = true; }
+  if (glide) { const q = Math.min(1, (now - glide.t) / 110), [a, b] = glide.a, u = cx(at[glide.i]), v = cy(at[glide.i]); pos[glide.i] = [a + (u - a) * q, b + (v - b) * q]; if (q >= 1) glide = null; live = true; }
+  if (!lampHold) { let d = SIDE(lamp) - ang; d = Math.atan2(Math.sin(d), Math.cos(d)); if (Math.abs(d) > .004) { ang += d * Math.min(1, dt * 13); live = true; } else ang = SIDE(lamp); } else live = true;
+  const dk = (doorWas ? 1 : 0) - doorK; if (Math.abs(dk) > .01) { doorK += Math.sign(dk) * Math.min(Math.abs(dk), dt * 3.2); live = true; }
+  for (const p of dust) { p.t += dt * 1.7; p.x += p.u * dt; p.y += p.v * dt; } dust = dust.filter(p => p.t < 1); shakes = shakes.map(v => Math.max(0, v - dt * 3.4)); quake = Math.max(0, quake - dt * 3.2); if (dust.length || quake || shakes.some(Boolean)) live = true;
+  if (glow) { if (now - glow.t > 3000) glow = null; live = true; } if (deny) { if (now - deny.t > 900) deny = null; live = true; }
+  draw(now); if (live) wake();
+}
+const sym = (i, x, y, r) => { g.beginPath(); if (i === 0) g.arc(x, y, r, 0, 7); else if (i === 1) { for (let q = 0; q < 4; q++) g.lineTo(x + Math.cos(q * Math.PI / 2) * r * 1.15, y + Math.sin(q * Math.PI / 2) * r * 1.15); g.closePath(); } else { for (let q = 0; q < 3; q++) g.lineTo(x + Math.cos(q * 2.094 - 1.571) * r * 1.2, y + Math.sin(q * 2.094 - 1.571) * r * 1.2 + r * .15); g.closePath(); } };
+function draw(now) {
+  const nt = night(), jx = calm.matches ? 0 : Math.sin(now / 17) * quake * 4, jy = calm.matches ? 0 : Math.cos(now / 13) * quake * 4; g.setTransform(k, 0, 0, k, 0, 0); g.fillStyle = nt ? '#1c222b' : '#cbbd9f'; g.fillRect(0, 0, innerWidth, innerHeight); g.setTransform(k * sc, 0, 0, k * sc, k * (ox + jx), k * (oy + jy));
+  // سكة المصباح حول القاعة
+  g.strokeStyle = nt ? '#0e1218' : '#8d7a59'; g.lineWidth = 34; g.strokeRect(X - 17, Y - 17, W * C + 34, H * C + 34); g.strokeStyle = nt ? '#8b7440' : '#d8b765'; g.lineWidth = 3; g.strokeRect(X - 17, Y - 17, W * C + 34, H * C + 34);
+  for (let p = 0; p < N; p++) { g.fillStyle = nt ? ((p + (p / W | 0)) % 2 ? '#4a5260' : '#434b58') : ((p + (p / W | 0)) % 2 ? '#e9ddc1' : '#e0d2b2'); g.fillRect(X + p % W * C, Y + (p / W | 0) * C, C - 1, C - 1); }
+  const [lx, ly] = lampXY(ang), lg = g.createRadialGradient(lx, ly, 10, lx, ly, 540); lg.addColorStop(0, nt ? 'rgba(255,205,110,.62)' : 'rgba(255,226,140,.62)'); lg.addColorStop(1, nt ? 'rgba(10,14,22,.42)' : 'rgba(120,96,60,.16)'); g.fillStyle = lg; g.fillRect(X, Y, W * C, H * C);
+  const cur = at.slice(); if (drag) for (let q = 0; q < drag.cell; q++) cur[drag.i] = step(cur[drag.i], drag.d); const ok = st.goal.map((v, i) => !lampHold && shadow(st, cur, i, lamp).tip === v && !(drag && drag.i === i && Math.abs(drag.s - drag.cell * C) > 12));
+  st.goal.forEach((p, i) => { const x = cx(p), y = cy(p); if (ok[i]) { const r = g.createRadialGradient(x, y, 6, x, y, 40); r.addColorStop(0, 'rgba(255,214,90,.95)'); r.addColorStop(1, 'rgba(255,214,90,0)'); g.fillStyle = r; g.fillRect(x - 40, y - 40, 80, 80); } g.fillStyle = nt ? 'rgba(12,16,22,.35)' : 'rgba(80,60,34,.16)'; sym(i, x, y, 21); g.fill(); g.strokeStyle = HUE[i]; g.lineWidth = 4; g.stroke(); g.lineWidth = 1.6; sym(i, x, y, 13); g.stroke(); });
+  if (st.gate >= 0) { // العين تفتح البوابة حين يغطيها ظل
+    const x = cx(st.eye), y = cy(st.eye); g.fillStyle = doorWas ? '#3b4048' : '#ffdf7a'; g.strokeStyle = nt ? '#e9d9a8' : '#4b3a22'; g.lineWidth = 2.6; g.beginPath(); g.ellipse(x, y, 21, doorWas ? 6 : 13, 0, 0, 7); g.fill(); g.stroke(); if (!doorWas) { g.fillStyle = '#3a2a16'; g.beginPath(); g.arc(x, y, 6, 0, 7); g.fill(); }
+    const gx = X + st.gate % W * C, gy = Y + (st.gate / W | 0) * C; g.fillStyle = nt ? '#232a34' : '#a8946c'; g.fillRect(gx, gy, C - 1, C - 1); g.fillStyle = nt ? '#c9a24c' : '#7a5a24'; for (let q = 0; q < 5; q++) { const h = (C - 5) * (1 - doorK); g.fillRect(gx + 6 + q * 10.6, gy + 2, 5, Math.max(4, h)); } }
+  for (const p of st.walls) { const x = X + p % W * C, y = Y + (p / W | 0) * C; g.fillStyle = nt ? '#14181f' : '#7d6a4b'; g.fillRect(x, y, C - 1, C - 1); g.fillStyle = nt ? '#2f3743' : '#a8946f'; g.fillRect(x + 3, y + 3, C - 7, C - 14); }
+  // الظلال تتبع المصباح أثناء سحبه
+  const dx = -Math.cos(ang), dy = -Math.sin(ang); g.save(); g.beginPath(); g.rect(X, Y, W * C, H * C); g.clip();
+  pos.forEach(([x, y], i) => { let L = LONG[i] * C, cut = false; if (!lampHold) { const s = shadow(st, cur, i, lamp); if (s.tip < 0) { cut = true; L = s.cells.length * C + 28; } } const a = 17, px = -dy, py = dx; g.fillStyle = nt ? 'rgba(4,7,12,.62)' : 'rgba(52,38,28,.46)'; g.beginPath(); g.moveTo(x + px * a, y + py * a); g.lineTo(x + dx * L + px * a * .7, y + dy * L + py * a * .7); g.lineTo(x + dx * L - px * a * .7, y + dy * L - py * a * .7); g.lineTo(x - px * a, y - py * a); g.fill(); if (!cut) { sym(i, x + dx * L, y + dy * L, 19); g.fill(); g.strokeStyle = HUE[i]; g.lineWidth = 2; g.stroke(); } }); g.restore();
+  for (const p of dust) { g.fillStyle = `rgba(${nt ? '190,180,160' : '150,128,92'},${.55 * (1 - p.t)})`; g.beginPath(); g.arc(p.x, p.y, p.r * (1 + p.t * 2), 0, 7); g.fill(); }
+  if (deny) { const e = (now - deny.t) / 900, x = cx(at[deny.i]) - DX[deny.d] * (deny.why === 'behind' ? 42 : -42), y = cy(at[deny.i]) - DY[deny.d] * (deny.why === 'behind' ? 42 : -42); g.strokeStyle = `rgba(214,48,28,${1 - e})`; g.lineWidth = 6; g.lineCap = 'round'; g.beginPath(); g.moveTo(x - 9, y - 9); g.lineTo(x + 9, y + 9); g.moveTo(x + 9, y - 9); g.lineTo(x - 9, y + 9); g.stroke(); }
+  // التماثيل: قاعدة ثم كتلة، والطويل بثلاث طبقات
+  pos.map((p, i) => i).sort((a, b) => pos[a][1] - pos[b][1]).forEach(i => { const [x0, y] = pos[i], x = x0 + Math.sin(now / 15) * shakes[i] * 4, lay = LONG[i] + 1; g.fillStyle = nt ? '#0c0f14' : '#6a5a42'; g.beginPath(); g.roundRect(x - 25, y - 20, 50, 46, 9); g.fill(); g.fillStyle = nt ? '#79808a' : '#b9ad97'; g.beginPath(); g.roundRect(x - 25, y - 24, 50, 44, 9); g.fill(); for (let q = 1; q <= lay; q++) { const r = 22 - q * 2.2, yy = y - 2 - q * 7; g.fillStyle = nt ? '#565d68' : '#958870'; g.beginPath(); g.arc(x, yy + 6, r, 0, 7); g.fill(); g.fillStyle = nt ? '#a9afb7' : '#dcd2bd'; g.beginPath(); g.arc(x, yy, r, 0, 7); g.fill(); } g.fillStyle = HUE[i]; sym(i, x, y - 2 - lay * 7, 9.5); g.fill(); g.strokeStyle = '#fff6e0'; g.lineWidth = 2; g.stroke(); });
+  g.fillStyle = '#5b3d16'; g.beginPath(); g.arc(lx, ly, 20, 0, 7); g.fill(); g.fillStyle = '#ffd765'; g.beginPath(); g.arc(lx, ly, 14, 0, 7); g.fill(); g.fillStyle = '#fff8dc'; g.beginPath(); g.arc(lx, ly, 7, 0, 7); g.fill(); if (!log.length && !lampHold) { g.strokeStyle = 'rgba(255,240,180,.9)'; g.lineWidth = 2.5; g.setLineDash([5, 6]); g.beginPath(); g.arc(lx, ly, 26, 0, 7); g.stroke(); g.setLineDash([]); }
+  if (glow) { const e = (now - glow.t) / 800 % 1; g.fillStyle = '#ffdc5c'; g.strokeStyle = '#4a2f10'; g.lineWidth = 2; if (glow.m >= 100) { const [u, v] = lampXY(SIDE(glow.m - 100)); g.globalAlpha = 1 - e * .6; g.beginPath(); g.arc(u, v, 14 + e * 14, 0, 7); g.lineWidth = 5; g.strokeStyle = '#ffdc5c'; g.stroke(); g.globalAlpha = 1; } else { const i = glow.m >> 5, d = glow.m >> 3 & 3, n = glow.m & 7, [u, v] = pos[i]; g.save(); g.translate(u + DX[d] * (34 + e * (n * C - 20)), v + DY[d] * (34 + e * (n * C - 20))); g.rotate(d * Math.PI / 2); g.beginPath(); g.moveTo(0, -13); g.lineTo(12, 3); g.lineTo(5, 3); g.lineTo(5, 13); g.lineTo(-5, 13); g.lineTo(-5, 3); g.lineTo(-12, 3); g.closePath(); g.fill(); g.stroke(); g.restore(); } }
+}
+/* ---------- الأدوات ---------- */
+async function solve() { if (busy) return; open(idx); snd.wake(); busy = true; const id = run, w = ms => new Promise(r => setTimeout(r, ms)); await w(400); for (const m of st.sol) { if (id !== run) return; if (m >= 100) { setLamp(m - 100); wake(); await w(620); } else { drag = begin(m >> 5, m >> 3 & 3); const q = drag, n = m & 7; q.want = n * C; wake(); while (id === run && q.s < n * C - 2) await w(16); if (id !== run) return; drag = null; finish(q); wake(); await w(260); } } busy = false; }
+const TOOLS = [['undo', 'تراجع', () => { if (busy || over || !log.length) return; [at, lamp] = log.pop(); const d = ang; sync(); ang = d; keep(); hud(); snd.settle(1); wake(); }], ['reset', 'إعادة', () => { open(idx); delete sv.half; put(); snd.settle(1.2); }], ['hint', 'تلميح', () => { if (busy || over) return; const r = route(st, at, lamp); if (!r) return say('لا حل من هنا، تراجع خطوة أو أكثر'); glow = { m: r[0], t: performance.now() }; if (r[0] >= 100) say('انقل المصباح إلى هنا'); wake(); }], ['solve', 'الحل', solve]];
+$('f').innerHTML = TOOLS.map(([i, l]) => `<button data-k="${i}">${SVG(I[i])}<span>${l}</span></button>`).join(''); [...$('f').children].forEach((b, i) => b.onclick = TOOLS[i][2]);
+document.querySelectorAll('[data-s]').forEach(b => b.onclick = () => open(+b.dataset.s)); $('nx').onclick = () => open(idx + 1); $('ag').onclick = () => open(idx);
+$('mu').onclick = () => { sv.mute = !sv.mute; put(); if (sv.mute) snd.stop(); else { snd.wake(); snd.settle(1); } hud(); };
+const theme = () => { const h = root.dataset.theme || (matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light'); root.dataset.t = sv.theme || (h === 'dark' ? 'night' : 'day'); document.querySelector('meta[name=theme-color]').content = night() ? '#1c222b' : '#cbbd9f'; };
+$('th').onclick = () => { sv.theme = night() ? 'day' : 'night'; put(); theme(); hud(); wake(); };
+new MutationObserver(() => { theme(); hud(); wake(); }).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+for (const e of ['pointerup', 'touchend', 'click']) addEventListener(e, () => snd.wake(), { capture: true, passive: true });
+addEventListener('resize', fit); document.addEventListener('visibilitychange', () => { if (document.hidden) snd.stop(); });
+theme(); const h = sv.half; const back = d => { const v = d?.at ? d : h; if (v && STAGES[v.i]) open(v.i, structuredClone(v)); else open(Math.min(2, sv.last || 0)); fit(); if (!v) say('ادفع التماثيل وانقل المصباح حتى يقع كل ظل على نقشه', 4200); };
+window.claude?.hot?.snapshot?.(() => busy ? {} : { i: idx, at, lamp, log }); window.claude?.hot?.ready ? window.claude.hot.ready(back) : back();
+window.__lab = { get s() { return { at, lamp, busy, over, n: log.length, drag: !!drag }; }, open, STAGES };
