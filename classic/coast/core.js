@@ -76,7 +76,9 @@ export async function art(game) {
   const dark = night(), [bg, sheet, lamp, sea] = await Promise.all([load(file(`bg_${game}.webp`)), load(file(`sp_${game}.webp`)), dark ? load(file('lantern.webp')) : null, SEA.has(game) ? load(file(`water_${game}.webp`)) : null]), map = MAPS[game];
   return { bg: dark ? dusk(bg, lamp, game) : bg, sheet, dim: dark ? grade(sheet, '#a9b4d6') : sheet, sea, map };
 }
-export function warm(game) { for (const f of ['bg_' + game, 'sp_' + game, ...(SEA.has(game) ? ['water_' + game] : []), ...(night() ? ['lantern'] : [])]) load(file(f + '.webp')).catch(() => {}); }
+/** a scene painted by code: the lantern is the only picture it needs */
+export async function studio(paint, key) { const l = await load(file('lantern.webp')); return { bg: paint(night(), key, l), sheet: null, dim: null, sea: null, map: {} }; }
+export function warm(game) { if (!MAPS[game]) return; for (const f of ['bg_' + game, 'sp_' + game, ...(SEA.has(game) ? ['water_' + game] : []), ...(night() ? ['lantern'] : [])]) load(file(f + '.webp')).catch(() => {}); }
 
 /* ---------- sound: made in the browser, woken by the first touch ---------- */
 export const snd = {
@@ -125,6 +127,17 @@ export const snd = {
   bump() { this.tone(170, 90, .13, 0, 'triangle', .42); this.air(700, 300, .09, 0, .25); },
   rope(n) { const f = 196 * 2 ** ((n % 12) / 16); this.air(1300 + n % 5 * 120, 800, .07, 0, .16, 1.6); this.tone(f, f * .94, .06, 0, 'triangle', .1); },
   knot() { this.strain(); this.wood(.8); this.tone(392, 392, .22, .07, 'triangle', .15); this.tone(587, 587, .32, .15, 'triangle', .14); },
+  // the lighthouse machine
+  valve() { this.air(1500, 2600, .16, 0, .09, 7); this.tone(310, 430, .13, 0, 'triangle', .07); this.tone(150, 110, .08, .1, 'triangle', .22); },
+  glug(f = 0) { const v = 190 + f * 330; this.tone(v, v * 1.5, .085, 0, 'sine', .2); this.tone(v * .62, v * .9, .11, .02, 'sine', .12); this.air(500 + f * 500, 900 + f * 700, .06, .01, .05, 3); },
+  suck() { this.air(700, 260, .22, 0, .16, 2); this.tone(240, 120, .14, .02, 'sine', .12); },
+  clack() { this.tone(118, 74, .16, 0, 'triangle', .4); this.air(2400, 900, .05, 0, .3); this.tone(1480, 1400, .3, .01, 'sine', .045); this.tone(2210, 2130, .22, .01, 'sine', .03); },
+  tick() { this.tone(1850, 1500, .03, 0, 'triangle', .1); this.air(4200, 2600, .025, 0, .14); },
+  creak(v = 1) { this.tone(92, 121, .34, 0, 'sawtooth', .02 * v + .008); this.air(420, 760, .32, 0, .05 * v, 6); },
+  step() { this.tone(74, 46, .16, 0, 'sine', .3); this.air(260, 120, .1, 0, .1); },
+  thunder() { this.air(120, 52, 1.9, .25, .2, .5); this.air(300, 80, .8, .2, .06, .5); },
+  gears() { for (let i = 0; i < 9; i++) { this.air(1300 - i * 40, 600, .05, i * .13, .12); this.tone(150 + i * 9, 110 + i * 7, .06, i * .13, 'triangle', .13); } [262, 330, 392, 523].forEach((f, i) => this.tone(f, f, 1.5, .5 + i * .16, 'sine', .1)); },
+  horn() { for (const [f, v] of [[98, .2], [147, .12], [196, .06]]) { this.tone(f, f * .985, 1.5, 0, 'triangle', v); this.tone(f * .985, f * .93, .5, 1.42, 'triangle', v * .7); } },
   hop() { this.tone(340, 560, .11, 0, 'sine', .24); this.air(900, 400, .12, .16, .22); },
   splash() { this.air(900, 260, .3, 0, .42, .5); this.tone(260, 120, .2, 0, 'sine', .2); },
   pearl() { [988, 1319, 1568].forEach((f, i) => this.tone(f, f, .24, i * .07, 'sine', .16)); },
@@ -214,8 +227,8 @@ export function board(back, front) {
     g, put, part, wake, fit, burst, wave,
     /** let a finger demonstrate one gesture along these points */
     teach(path) { show = path && !still() ? { path, t: performance.now() } : null; wake(); },
-    cheer() { if (still()) return; party = performance.now(); petals = Array.from({ length: 46 }, (_, i) => ({ x: Math.random() * VW, y: -30 - Math.random() * 420, v: 260 + Math.random() * 190, w: 2 + Math.random() * 2.5, r: Math.random() * 3 - 1.5, f: Math.random() * 6, s: 6 + Math.random() * 6, c: ['#e0567f', '#d8487a', '#f4a6bf', '#f0b23a'][i % 4] })); wake(); },
-    open(p, make) { party = 0; bits = []; rings = []; show = null; hot = false; pack = p; fit(); game = make; wake(); }, close() { game = null; id = null; show = null; },
+    cheer(cols = ['#e0567f', '#d8487a', '#f4a6bf', '#f0b23a']) { if (still()) return; party = performance.now(); petals = Array.from({ length: 46 }, (_, i) => ({ x: Math.random() * VW, y: -30 - Math.random() * 420, v: 260 + Math.random() * 190, w: 2 + Math.random() * 2.5, r: Math.random() * 3 - 1.5, f: Math.random() * 6, s: 6 + Math.random() * 6, c: cols[i % 4] })); wake(); },
+    open(p, make) { game?.close?.(); party = 0; bits = []; rings = []; show = null; hot = false; pack = p; fit(); game = make; wake(); }, close() { game?.close?.(); game = null; id = null; show = null; },
     get pack() { return pack; }
   };
 }

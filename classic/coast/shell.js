@@ -24,6 +24,7 @@ main{max-width:560px;margin:auto;padding:10px 16px calc(var(--sab) + 28px)}
 .list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 6px}
 .list button{display:grid;justify-items:center;gap:2px;font-size:15px;line-height:1.3;min-height:108px;align-content:start}
 .list canvas{width:76px;height:94px}
+.list h2{grid-column:1/-1;margin:14px 6px 2px;font-size:22px;line-height:1.2}.list h2:first-child{margin-top:0}
 .list small{color:var(--soft);font-size:13px;font-variant-numeric:tabular-nums}.list .ok small{color:var(--sea);font-weight:700}
 .list .cur small{color:var(--clay);font-weight:700}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -45,7 +46,7 @@ main{max-width:560px;margin:auto;padding:10px 16px calc(var(--sab) + 28px)}
 #say span{display:inline-block;padding:6px 15px;border-radius:16px;background:#241a12ea;color:#fff6e2;max-width:360px}
 .sheet{position:absolute;inset:auto 14px max(16px,var(--sab));z-index:9;max-width:404px;margin:auto;padding:20px;border-radius:26px;background:var(--paper);color:var(--ink);text-align:center;box-shadow:0 14px 44px #0009;animation:up .34s cubic-bezier(.2,1.2,.4,1)}
 @keyframes up{from{transform:translateY(60px);opacity:0}}
-.sheet>b{display:block;font-size:24px;line-height:1.3}.sheet p{margin:6px 0 0;line-height:1.55}
+.sheet>b{display:block;font-size:24px;line-height:1.3}.sheet p{margin:6px 0 0;line-height:1.55}#wn{font-size:17px;color:var(--clay);font-weight:700}#wn:empty{display:none}#wn:not(:empty)+p{color:var(--soft);font-size:15px}
 .bs{display:flex;gap:10px;margin-top:16px}
 .btn{flex:1;min-height:50px;border-radius:16px;background:var(--sea);color:var(--seaink);font-weight:700}
 .btn.two{background:none;box-shadow:inset 0 0 0 2px var(--line);color:var(--ink)}
@@ -56,7 +57,7 @@ export const html = `<div id="home"></div>
   <div class="hd"><div><button id="out" aria-label="رجوع إلى المراحل"></button><span><b id="ttl"></b><small id="cnt"></small></span></div><button id="ask" aria-label="طريقة اللعب">؟</button></div>
   <div id="say" role="status"></div>
   <div id="tools"></div>
-  <div class="sheet" id="win" hidden><b id="wt"></b><p id="ws"></p><div class="bs"><button class="btn" id="nx">المرحلة التالية</button><button class="btn two" id="ag">إعادة اللعب</button></div></div>
+  <div class="sheet" id="win" hidden><b id="wt"></b><p id="wn"></p><p id="ws"></p><div class="bs"><button class="btn" id="nx">المرحلة التالية</button><button class="btn two" id="ag">إعادة اللعب</button></div></div>
   <div class="sheet" id="how" hidden><b id="hn"></b><div id="ht"></div><div class="bs"><button class="btn" id="ok">فهمت</button><button class="btn two" id="sv">شاهد الحل</button></div></div>
   <div id="wait">جارٍ فرش الألوان…</div>
 </div>`;
