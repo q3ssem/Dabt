@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-home="../">
+<head>
+<meta charset="utf-8">
+<title>ألغاز المدينة</title>
+<meta name="claude:search" content="Arabic coastal puzzle games with watercolor art: a 6 by 10 parking escape puzzle, a paper plane mail puzzle with wind vanes and stamps, and a pipes puzzle that carries water to houses. Thirty stages each, day and night looks. Similar to Rush Hour and pipe rotation games.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>
+@font-face{font-family:T;font-weight:400;font-display:swap;src:url(art/tajawal-400.woff2);unicode-range:U+600-6FF,U+FE70-FEFF}
+@font-face{font-family:T;font-weight:700;font-display:swap;src:url(art/tajawal-700.woff2);unicode-range:U+600-6FF,U+FE70-FEFF}
+@font-face{font-family:T;font-weight:400;font-display:swap;src:url(art/tajawal-latin-400.woff2);unicode-range:U+20-7F}
+@font-face{font-family:T;font-weight:700;font-display:swap;src:url(art/tajawal-latin-700.woff2);unicode-range:U+20-7F}
+html{--bg:#f8f1e2;--ink:#2c2621;--soft:#6a5f53;--line:#dccbaa;--sea:#0b6f70;--seaink:#fff;--clay:#b84f2e;--gold:#b8791a;--paper:#fffaf0;color-scheme:light}
+html[data-t=night]{--bg:#10222c;--ink:#f6ecd8;--soft:#b9baac;--line:#345160;--sea:#59c3ba;--seaink:#0c1f26;--clay:#f09a76;--gold:#f0bf60;--paper:#19323d;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 T,Tahoma,sans-serif;overflow-x:clip;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:12px}
+[hidden]{display:none!important}
+.top{position:relative;height:calc(env(safe-area-inset-top) + 172px);padding:calc(env(safe-area-inset-top) + 14px) 18px 0;color:#fff;background:#0a5f66 center 0/max(100%,533px) auto}
+.top::before{content:"";position:absolute;inset:0;background:linear-gradient(#0b2a3099,#0b2a3022 60%,#0b2a3055)}
+.top::after{content:"";position:absolute;inset:auto 0 -1px;height:24px;background:var(--bg);border-radius:24px 24px 0 0}
+.top>*{position:relative;z-index:1}
+.top .r{display:flex;justify-content:space-between;align-items:center}
+.top .r button{min-width:44px;height:44px;padding:0 16px;border-radius:22px;background:#06262ccc;font-weight:700}
+.top .r button.ic{padding:0;width:44px;display:grid;place-items:center}
+.top h1{margin:16px 0 0;font-size:32px;line-height:1.1;text-shadow:0 2px 10px #000a}
+.top p{margin:4px 0 0;font-size:16px;text-shadow:0 1px 6px #000c}
+main{max-width:560px;margin:auto;padding:10px 16px calc(env(safe-area-inset-bottom) + 28px)}
+.trio{display:grid;gap:18px;margin-top:8px}
+.trio button{display:flex;align-items:center;gap:16px;text-align:start;min-height:104px;border-bottom:1px solid var(--line);padding-bottom:16px}
+.trio img{width:104px;height:92px;object-fit:contain;filter:drop-shadow(0 6px 6px #0004)}
+.trio b{display:block;font-size:22px;line-height:1.3}.trio span{color:var(--soft)}
+.list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 6px}
+.list button{display:grid;justify-items:center;gap:2px;font-size:15px;line-height:1.3;min-height:108px;align-content:start}
+.list svg{width:70px;height:58px;fill:none;stroke:var(--ink);stroke-width:1.15;stroke-linecap:round;stroke-linejoin:round}
+.list svg .d{stroke:var(--clay);stroke-width:1.9}
+.list .ok svg{stroke:var(--sea)}
+.list small{color:var(--soft);font-size:13px;font-variant-numeric:tabular-nums}.list .ok small{color:var(--sea);font-weight:700}
+.list .cur small{color:var(--clay);font-weight:700}
+#play{position:fixed;inset:0;overflow:hidden;background:#222;touch-action:none}
+#back{position:absolute;inset:-30px;background-size:cover;background-position:center;filter:blur(14px)}
+#sc{position:absolute;left:50%;top:0;width:430px;height:932px;transform-origin:0 0;direction:ltr}
+#sc img{position:absolute;max-width:none;pointer-events:none;-webkit-user-drag:none}
+.fx{position:absolute;inset:0;width:430px;height:932px;z-index:12;pointer-events:none}
+.hd{position:absolute;inset:0 0 auto;z-index:30;display:flex;align-items:flex-start;justify-content:space-between;padding:max(calc(env(safe-area-inset-top) + 2px),calc(var(--s)*52px)) 10px 0;color:#fff;pointer-events:none}
+.hd button{pointer-events:auto;width:44px;height:44px;border-radius:50%;background:#07222bb8;display:grid;place-items:center;font-weight:700;font-size:20px}
+.hd div{display:flex;gap:8px;align-items:center}
+.hd span{font-weight:700;font-size:15px;line-height:1.25;padding:4px 14px 3px;border-radius:22px;background:#07222bb8}.hd span b{font-weight:700}
+.hd small{display:block;font-weight:400;font-size:13.5px;font-variant-numeric:tabular-nums}
+.tb{position:absolute;top:831px;width:52px;height:64px;margin-left:-26px;z-index:20;display:grid;place-items:center}
+.tb img{position:static!important;width:38px;height:38px}
+.tb.big{top:819px;width:88px;height:88px;margin-left:-44px}.tb.big img{width:62px;height:62px}
+.tb:active img{transform:scale(.86)}
+.going .tb,.fly .tb{opacity:.25;transition:opacity .2s}
+.going .tb{opacity:0}
+#say{position:absolute;left:14px;right:14px;top:818px;transform:translateY(-100%);z-index:21;text-align:center;direction:rtl;font-weight:700;font-size:15px;line-height:1.35;pointer-events:none;opacity:0;transition:opacity .25s}
+#say span{display:inline-block;padding:6px 15px;border-radius:16px;background:#241a12ea;color:#fff6e2}
+.car{position:absolute;left:0;top:0;touch-action:none;z-index:3;cursor:grab;will-change:transform}
+.car .body{position:absolute;inset:0;filter:drop-shadow(1px 3px 2px #140c0688)}
+[data-t=night] .car .body{filter:brightness(.8) saturate(.92) drop-shadow(1px 3px 3px #000a)}
+.beam{position:absolute;left:-6px;top:100%;width:72px;height:92px;margin-top:-10px;background:radial-gradient(ellipse 24px 90px at 32% 0,#ffe9a8aa,#ffe9a800 100%),radial-gradient(ellipse 24px 90px at 68% 0,#ffe9a8aa,#ffe9a800 100%);opacity:0;transition:opacity .4s;pointer-events:none}
+[data-t=night] .beam{opacity:.55}.open .beam{opacity:.5}[data-t=night] .open .beam{opacity:1}
+.leaf{transition:transform .45s cubic-bezier(.4,0,.3,1.25),opacity .2s .2s;z-index:4}
+.leaf.l{transform-origin:0 50%}.leaf.r{transform-origin:100% 50%}
+.open .leaf.l,.open .leaf.r{transform:scaleX(.12);opacity:0}
+.leaf.lo,.leaf.ro{transform:scaleY(.2);transform-origin:50% 0;opacity:0;transition-delay:0s}
+.open .leaf.lo,.open .leaf.ro{transform:none;opacity:1;transition-delay:.18s}
+.hint{animation:pu .5s 4 alternate}@keyframes pu{to{filter:brightness(1.3) drop-shadow(0 0 8px #ffe27a)}}
+.vane{position:absolute;width:60px;height:60px;z-index:3}
+[data-t=night] .vane img,[data-t=night] #sc>img[src*=chimney],[data-t=night] #sc>img[src*=launch]{filter:brightness(.86)}
+.trail{position:absolute;inset:0;width:430px;height:932px;z-index:4;pointer-events:none;fill:none;stroke-linecap:round;stroke-linejoin:round}
+#t1{stroke:#4a241266;stroke-width:6}#t2{stroke:#fff0c0;stroke-width:3;stroke-dasharray:7 6}
+.door{transition:clip-path .7s cubic-bezier(.4,0,.2,1);clip-path:inset(0)}.door.up{clip-path:inset(0 0 58% 0);transition-delay:.15s}
+.shade{filter:brightness(0)}
+canvas.pipes{position:absolute;left:35px;top:172px;width:360px;height:560px;z-index:3;touch-action:none}
+[data-t=night] canvas.pipes{filter:brightness(.92)}
+.sheet{position:absolute;inset:auto 14px max(16px,env(safe-area-inset-bottom));z-index:40;max-width:404px;margin:auto;padding:20px;border-radius:26px;background:var(--paper);color:var(--ink);text-align:center;box-shadow:0 14px 44px #0009;animation:up .34s cubic-bezier(.2,1.2,.4,1)}
+@keyframes up{from{transform:translateY(60px);opacity:0}}
+.sheet b{display:block;font-size:24px;line-height:1.3}.sheet p{margin:6px 0 0;line-height:1.6}
+.sheet .bs{display:flex;gap:10px;margin-top:16px}
+.btn{flex:1;min-height:50px;border-radius:16px;background:var(--sea);color:var(--seaink);font-weight:700}
+.btn.two{background:none;box-shadow:inset 0 0 0 2px var(--line);color:var(--ink)}
+@media(prefers-reduced-motion:reduce){.sheet,.hint{animation:none}.leaf,.door{transition:none}}
+</style>
+</head>
+<body>
+<div id="home"></div>
+<div id="play" hidden>
+  <div id="back"></div><div id="sc"></div>
+  <div class="hd"><div><button id="out" aria-label="رجوع إلى المراحل"><img src="art/c_back.svg" width="28" height="28" alt="" style="transform:scaleX(-1)"></button><span><b id="ttl"></b><small id="mv"></small></span></div><button id="q" aria-label="طريقة اللعب">؟</button></div>
+  <div class="sheet" id="win" hidden><b id="wt"></b><p id="ws"></p><div class="bs"><button class="btn" id="next">المرحلة التالية</button><button class="btn two" id="again">إعادة اللعب</button></div></div>
+  <div class="sheet" id="help" hidden><b id="ht"></b><p id="hp"></p><div class="bs"><button class="btn" id="hok">فهمت</button><button class="btn two" id="solve">شاهد الحل</button></div></div>
+</div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
