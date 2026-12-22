@@ -1,5 +1,5 @@
 // Screens, buttons and the round itself. Each game only knows its own board.
-import { $, save, snd, night, pickTheme, setTheme, art, warm, board, wait, home as out, lib, still, buzz } from './core.js';
+import { $, save, snd, night, pickTheme, setTheme, art, warm, board, wait, home as out, lib, still, buzz, host, sync, find, findAll, file } from './core.js';
 import { STAGES } from './stages.js'; import { NAMES } from './names.js';
 import light from './games/light.js';
 import boats from './games/boats.js';
@@ -29,22 +29,22 @@ function mini(c, id, S, done) {
   if (id === 'zellige') { fit(5, 6); [...S.goal].forEach((v, p) => { g.fillStyle = ['#2560a8', '#c9522f', '#1f7f74', '#e8a82f', '#22386b'][v]; g.fillRect(p % 5 + .04, (p / 5 | 0) + .04, .92, .92); g.fillStyle = '#fbf0d6'; g.beginPath(); const x = p % 5 + .5, y = (p / 5 | 0) + .5, r = [.3, .22, .26, .2, .24][v]; g.moveTo(x, y - r); g.lineTo(x + r, y); g.lineTo(x, y + r); g.lineTo(x - r, y); g.fill(); }); }
 }
 /* ---------- screens ---------- */
-const leave = () => { if (out === 'host') parent.postMessage('coast:home', '*'); else if (out) location.href = out; else { location.hash = ''; home(); } };
+const leave = () => { if (host) { G = null; host.leave(); } else if (out) location.href = out; else { location.hash = ''; home(); } };
 function screen(n) { for (const s of ['home', 'play']) $(s).hidden = s !== n; if (n !== 'play') { run++; b.close(); R = null; busy = false; } scrollTo(0, 0); }
-const top = (t, p, img, back) => `<header class="top" style="background-image:url(art/home_${img}${night() ? '_n' : ''}.webp)"><div class="r">${back ? `<button class="ic" id="bk" aria-label="رجوع">${svg('back', 0, 28)}</button>` : '<span></span>'}<button id="th">${night() ? 'نهاري' : 'ليلي'}</button></div><h1>${t}</h1><p>${p}</p></header>`;
+const top = (t, p, img, back) => `<header class="top" style="background-image:url(${file(`home_${img}${night() ? '_n' : ''}.webp`)})"><div class="r">${back ? `<button class="ic" id="bk" aria-label="رجوع">${svg('back', 0, 28)}</button>` : '<span></span>'}<button id="th">${night() ? 'نهاري' : 'ليلي'}</button></div><h1>${t}</h1><p>${p}</p></header>`;
 function show(html, back) { $('home').innerHTML = html; screen('home'); $('th').onclick = () => { setTheme(night() ? 'light' : 'dark'); G ? picker(G) : home(); }; if ($('bk')) $('bk').onclick = back; }
-function home() { G = null; show(top('ألغاز الساحل', 'سبعة ألغاز، في كل واحد 12 مرحلة', 'light') + `<main><div class="rows">${GAMES.map(g => `<button data-g="${g.id}"><img src="art/home_${g.id}${night() ? '_n' : ''}.webp" alt=""><span><b>${g.name}</b>${GOAL[g.id]}<br>أنجزت ${save.count(g.id)} من 12</span></button>`).join('')}</div></main>`); document.querySelectorAll('[data-g]').forEach(e => e.onclick = () => { location.hash = e.dataset.g; }); }
+function home() { G = null; show(top('ألغاز الساحل', 'سبعة ألغاز، في كل واحد 12 مرحلة', 'light') + `<main><div class="rows">${GAMES.map(g => `<button data-g="${g.id}"><img src="${file(`home_${g.id}${night() ? '_n' : ''}.webp`)}" alt=""><span><b>${g.name}</b>${GOAL[g.id]}<br>أنجزت ${save.count(g.id)} من 12</span></button>`).join('')}</div></main>`); findAll('[data-g]').forEach(e => e.onclick = () => { location.hash = e.dataset.g; }); }
 const GOAL = { light: 'أوصل لكل بلورة لونها', boats: 'أوقف القارب الأحمر على طوقه', ropes: 'اربط كل لونين وغطِّ الألواح', tide: 'اجمع اللآلئ واعبر إلى الشاطئ', mosaic: 'اكشف الصورة المخفية بالأرقام', sky: 'وزّع الشموس والأقمار بالتساوي', zellige: 'حرّك الصفوف حتى يطابق النقش' };
 const nameOf = (g, i, open) => g.id === 'mosaic' ? (open ? STAGES.mosaic[i].name : `صورة ${i + 1}`) : NAMES[g.id][i];
 function picker(g) {
-  G = g; warm(g.id); const done = save.d.done[g.id] || {}, mid = save.d.half?.[g.id]?.s; show(top(g.name, `${GOAL[g.id]}. أنجزت ${save.count(g.id)} من 12`, g.id, 1) + '<main><div class="list"></div></main>', leave); const box = document.querySelector('.list');
+  G = g; warm(g.id); const done = save.d.done[g.id] || {}, mid = save.d.half?.[g.id]?.s; show(top(g.name, `${GOAL[g.id]}. أنجزت ${save.count(g.id)} من 12`, g.id, 1) + '<main><div class="list"></div></main>', leave); const box = find('.list');
   STAGES[g.id].forEach((S, i) => { const best = done[i], e = document.createElement('button'), c = document.createElement('canvas'), n = document.createElement('span'), s = document.createElement('small'); e.dataset.stage = i; if (best !== undefined) e.className = 'ok'; if (mid === i) e.className += ' cur'; mini(c, g.id, S, best !== undefined); n.textContent = nameOf(g, i, best !== undefined); s.textContent = mid === i ? 'أكمل اللعب' : best === undefined ? (g.id === 'mosaic' ? 'مخفية' : i + 1) : ['mosaic', 'sky', 'ropes'].includes(g.id) ? '✓ مكتملة' : `✓ ${num(best, g.id === 'tide' ? 'نبضة' : 'نقلة')}`; e.append(c, n, s); e.onclick = () => play(i); box.append(e); });
 }
 const api = {
   snd, buzz, get calm() { return still(); }, get night() { return night(); }, busy: () => busy || ended,
   say(t, ms = 2800) { const e = $('say'); e.innerHTML = '<span></span>'; e.firstChild.textContent = t; e.style.opacity = 1; clearTimeout(sayT); sayT = setTimeout(() => e.style.opacity = 0, ms); },
   moves() { count(); keep(); }, retool: tools,
-  flash(n) { const e = document.querySelector(`[data-tool=${n}]`); e?.classList.remove('flash'); void e?.offsetWidth; e?.classList.add('flash'); },
+  flash(n) { const e = find(`[data-tool=${n}]`); e?.classList.remove('flash'); void e?.offsetWidth; e?.classList.add('flash'); },
   win(delay) { if (ended) return; ended = true; const id = run; clearTimeout(sayT); $('say').style.opacity = 0; setTimeout(() => { if (id === run) finish(); }, delay); },
   pulse(g, x, y, r, t, col = '#ffd84f') { if (t > 2600) return false; const k = t % 650 / 650; g.strokeStyle = col; g.lineWidth = 4.5; g.globalAlpha = 1; g.beginPath(); g.arc(x, y, r, 0, 7); g.stroke(); g.globalAlpha = 1 - k; g.lineWidth = 3; g.beginPath(); g.arc(x, y, r + k * 15, 0, 7); g.stroke(); g.globalAlpha = 1; return true; },
   arrow(g, x, y, r, a, s = 1) { g.save(); g.translate(x, y); g.rotate(r); g.scale(s, s); g.globalAlpha = Math.max(0, a); g.fillStyle = '#ffd84f'; g.strokeStyle = '#4a2a10'; g.lineWidth = 2; g.lineJoin = 'round'; g.beginPath(); g.moveTo(0, -12); g.lineTo(11, 3); g.lineTo(4, 3); g.lineTo(4, 12); g.lineTo(-4, 12); g.lineTo(-4, 3); g.lineTo(-11, 3); g.closePath(); g.stroke(); g.fill(); g.restore(); }
@@ -79,10 +79,12 @@ $('out').innerHTML = svg('back', 0, 28);
 $('out').onclick = () => picker(G); $('ask').onclick = () => { if (!$('win').hidden) return; $('how').hidden ? help() : $('how').hidden = true; }; $('ok').onclick = () => { $('how').hidden = true; }; $('sv').onclick = () => { $('how').hidden = true; solve(); };
 $('nx').onclick = () => play(st + 1); $('ag').onclick = () => { $('win').hidden = true; R.reset(); ended = shown = busy = false; title(); count(); b.wake(); };
 const route = () => { const g = byId.get(location.hash.slice(1)); if (g) { if (G !== g || $('play').hidden) picker(g); } else out ? leave() : home(); };
-addEventListener('hashchange', route);
-new MutationObserver(() => { const n = night(); pickTheme(); if (n !== night() && $('play').hidden) G ? picker(G) : home(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+if (!host) addEventListener('hashchange', route);
+/** a hosting page opens one puzzle's list */
+export function openList(id) { sync(); pickTheme(); picker(byId.get(id)); }
+new MutationObserver(() => { const n = night(); pickTheme(); if (n !== night() && $('play').hidden) G ? picker(G) : host || home(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 /* ---------- a new version of the page brings the player back to the same move ---------- */
 const boot = d => { pickTheme(); const g = d?.g && byId.get(d.g); if (g && Number.isInteger(d.s) && STAGES[g.id][d.s]) { G = g; play(d.s, d.r); } else route(); };
-window.claude?.hot?.snapshot?.(() => G && R && !$('play').hidden && !busy ? { g: G.id, s: st, r: R.state() } : {});
-window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot(window.claude?.hot?.data);
+if (!host) { window.claude?.hot?.snapshot?.(() => G && R && !$('play').hidden && !busy ? { g: G.id, s: st, r: R.state() } : {});
+  window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot(window.claude?.hot?.data); }
 window.__coast = { play: (id, i) => { G = byId.get(id); return play(i); }, get R() { return R; }, get busy() { return busy; }, get ended() { return ended; }, board: b, STAGES };

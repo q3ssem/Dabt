@@ -2,7 +2,11 @@
 import { MAPS } from './art/maps.js';
 import { ease } from './motion.js';
 export const VW = 430, VH = 932, ART_W = 620, ART_X = -95;
-export const $ = id => document.getElementById(id);
+// a hosting page hands over a shadow root (see shell.js); alone, the document itself is the stage
+export const host = self.coastHost || null;
+const place = host ? host.shadow : document, base = host ? host.base : '';
+export const $ = id => place.getElementById(id), find = s => place.querySelector(s), findAll = s => place.querySelectorAll(s);
+export const file = n => `${base}art/${n}`;
 export const calm = matchMedia('(prefers-reduced-motion:reduce)');
 export const wait = ms => new Promise(r => setTimeout(r, ms));
 
@@ -23,21 +27,22 @@ export const save = (() => {
 
 /* ---------- inside the brain-games app: its theme, sound and motion choices rule here too ---------- */
 const LIB = 'classic-brain:v1:library';
-export const home = document.documentElement.dataset.home || '';
+export const home = host ? 'host' : document.documentElement.dataset.home || '';
 export const lib = {
   get() { if (!home) return null; try { const v = JSON.parse(localStorage.getItem(LIB)); return v && typeof v === 'object' ? v : {}; } catch { return {}; } },
   put(k, v) { try { localStorage.setItem(LIB, JSON.stringify({ ...this.get(), [k]: v })); } catch {} }
 };
-if (home) { const v = lib.get(); save.d.mute = v.muted === true; save.d.theme = v.theme === 'dark' ? 'night' : v.theme === 'light' ? 'day' : undefined; }
+export function sync() { if (!home) return; const v = lib.get(); save.d.mute = v.muted === true; save.d.theme = v.theme === 'dark' ? 'night' : v.theme === 'light' ? 'day' : undefined; }
+sync();
 export const still = () => { const m = lib.get()?.motion; return m === 'reduce' || (m !== 'full' && calm.matches); };
 export const buzz = p => { if (lib.get()?.haptics !== false) try { navigator.vibrate?.(p); } catch {} };
 
 /* ---------- light and dark: the same painting, regraded once ---------- */
-const root = document.documentElement;
+const root = host ? host.el : document.documentElement;
 export const night = () => root.dataset.t === 'night';
 export function pickTheme() {
-  const host = root.dataset.theme || (matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light');
-  root.dataset.t = save.d.theme || (host === 'dark' ? 'night' : 'day');
+  const sys = document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light');
+  root.dataset.t = save.d.theme || (sys === 'dark' ? 'night' : 'day');
 }
 export function setTheme(v) { if (home) lib.put('theme', v); save.d.theme = v === 'dark' ? 'night' : 'day'; save.put(); pickTheme(); }
 const sheetOf = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
@@ -68,10 +73,10 @@ function dusk(img, lamp, game) {
 const pics = new Map(), SEA = new Set(['light', 'boats', 'ropes', 'tide']);
 const load = src => { if (!pics.has(src)) pics.set(src, new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => { pics.delete(src); no(Error(src)); }; i.src = src; })); return pics.get(src); };
 export async function art(game) {
-  const dark = night(), [bg, sheet, lamp, sea] = await Promise.all([load(`art/bg_${game}.webp`), load(`art/sp_${game}.webp`), dark ? load('art/lantern.webp') : null, SEA.has(game) ? load(`art/water_${game}.webp`) : null]), map = MAPS[game];
+  const dark = night(), [bg, sheet, lamp, sea] = await Promise.all([load(file(`bg_${game}.webp`)), load(file(`sp_${game}.webp`)), dark ? load(file('lantern.webp')) : null, SEA.has(game) ? load(file(`water_${game}.webp`)) : null]), map = MAPS[game];
   return { bg: dark ? dusk(bg, lamp, game) : bg, sheet, dim: dark ? grade(sheet, '#a9b4d6') : sheet, sea, map };
 }
-export function warm(game) { for (const f of ['bg_' + game, 'sp_' + game, ...(SEA.has(game) ? ['water_' + game] : []), ...(night() ? ['lantern'] : [])]) load(`art/${f}.webp`).catch(() => {}); }
+export function warm(game) { for (const f of ['bg_' + game, 'sp_' + game, ...(SEA.has(game) ? ['water_' + game] : []), ...(night() ? ['lantern'] : [])]) load(file(f + '.webp')).catch(() => {}); }
 
 /* ---------- sound: made in the browser, woken by the first touch ---------- */
 export const snd = {
