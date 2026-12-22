@@ -1,8 +1,8 @@
 // صوت الحجر من تسجيلات حقيقية (المصادر والتراخيص في README_AR.md). السرعة والوزن يحرّكان التسجيل لحظة بلحظة.
-const PAD = .15, LEN = { scrape: 5.9236 }, NAMES = ['scrape', 'grind', 'hit', 'rocks'];
+const PAD = .15, LEN = { scrape: 5.9236, grind: 4.5749 }, NAMES = ['scrape', 'grind', 'hit', 'rocks'];
 const raw = Object.fromEntries(NAMES.map(n => [n, fetch(new URL(`sfx/${n}.mp3`, import.meta.url)).then(r => r.ok ? r.arrayBuffer() : Promise.reject(Error(n))).catch(() => null)]));
 export function createSound(get, ctx) {
-  let out, loop = null; const buf = {};
+  let out, loop = null, spin = null; const buf = {};
   async function setup() {
     const c = ctx.createDynamicsCompressor(); c.threshold.value = -10; c.ratio.value = 5; c.attack.value = .004; out = ctx.createGain(); out.gain.value = .9; out.connect(c); c.connect(ctx.destination);
     await Promise.all(NAMES.map(async n => { const b = await raw[n]; if (b) try { buf[n] = await ctx.decodeAudioData(b.slice(0)); } catch {} }));
@@ -28,12 +28,18 @@ export function createSound(get, ctx) {
       }
       for (const x of loop) { x.g.gain.setTargetAtTime(v < .02 ? 0 : (.35 + .95 * v) * Math.min(1, v * 7) * w ** .4, t, .028); x.s.playbackRate.setTargetAtTime((.74 + .34 * v) / w ** .55, t, .06); x.l.frequency.setTargetAtTime(1300 + 8200 * v, t, .05); }
     },
-    stop() { if (!loop) return; const t = ctx.currentTime; for (const x of loop) { x.g.gain.cancelScheduledValues(t); x.g.gain.setTargetAtTime(0, t, .035); x.s.stop(t + .28); } loop = null; },
+    /** دوران المصباح: حجر يطحن ببطء، وصوته من سرعته */
+    turn(v) {
+      if (!on() || !buf.grind) return; const t = ctx.currentTime;
+      if (!spin) { if (v < .02) return; const s = ctx.createBufferSource(), l = ctx.createBiquadFilter(), g = ctx.createGain(); s.buffer = buf.grind; s.loop = true; s.loopStart = PAD; s.loopEnd = PAD + LEN.grind; l.type = 'lowpass'; l.frequency.value = 700; g.gain.value = 0; s.connect(l).connect(g).connect(out); s.start(t, PAD + Math.random() * (LEN.grind - .2)); spin = { s, l, g }; cut('hit', { from: .01, len: .16, vol: .4, rate: .62, low: 1900 }); }
+      spin.g.gain.setTargetAtTime(v < .02 ? 0 : (.25 + .6 * v) * Math.min(1, v * 6), t, .04); spin.s.playbackRate.setTargetAtTime(.56 + .26 * v, t, .09); spin.l.frequency.setTargetAtTime(700 + 2600 * v, t, .07);
+    },
+    stop() { if (spin) { const t = ctx.currentTime; spin.g.gain.cancelScheduledValues(t); spin.g.gain.setTargetAtTime(0, t, .04); spin.s.stop(t + .3); spin = null; } if (!loop) return; const t = ctx.currentTime; for (const x of loop) { x.g.gain.cancelScheduledValues(t); x.g.gain.setTargetAtTime(0, t, .035); x.s.stop(t + .28); } loop = null; },
     settle(w) { if (on()) { cut('hit', { from: .02, len: .26, vol: .5, rate: 1.05 / w ** .5, low: 3600 }); cut('scrape', { from: any(), len: .09, vol: .28, rate: .7, low: 3000 }); } },
     wall(w, p = 1) { if (on()) { cut('hit', { len: .85, vol: .45 + .7 * p, rate: 1 / w ** .5 }); cut('rocks', { at: .1, len: .7, vol: .55 * p, rate: .95 + Math.random() * .2, high: 200 }); } },
     stuck(w) { if (on()) { cut('grind', { from: any(), len: .14, vol: .75, rate: .72 / w ** .4, low: 2400 }); cut('hit', { from: .02, len: .16, vol: .35, rate: .85 / w ** .4, low: 1800 }); } },
-    ratchet() { if (on()) { tone(1250, 900, .035, .1, 0, 'square'); cut('rocks', { from: .33, len: .05, vol: .35, rate: 1.6, high: 900 }); } },
-    lamp() { if (on()) { tone(330, 240, .16, .2, 0, 'triangle'); tone(990, 940, .3, .06); cut('hit', { from: .02, len: .1, vol: .22, rate: 1.7 }); } },
+    ratchet() { if (on()) cut('hit', { from: .02, len: .08, vol: .2, rate: .8, low: 1700 }); },
+    lamp() { if (on()) { cut('hit', { len: .6, vol: .8, rate: .72, low: 4200 }); cut('rocks', { at: .07, len: .35, vol: .25, rate: .9, high: 200 }); tone(150, 92, .3, .3, 0, 'triangle'); } },
     gate(open) { if (on()) { cut('grind', { from: any(), len: .42, vol: .95, rate: open ? .92 : .8, low: 2800 }); cut('hit', { at: .34, len: .6, vol: open ? .5 : .95, rate: open ? 1.1 : .85 }); } },
     seal() { if (on()) { tone(196, 196, .5, .2, 0, 'triangle'); tone(294, 293, .6, .13, .03); cut('hit', { from: .02, len: .2, vol: .3, rate: 1.3 }); } },
     win() { if (on()) { [147, 196, 247, 294, 392].forEach((f, i) => { tone(f, f, .9, .18, i * .13, 'triangle'); tone(f * 2, f * 2, .6, .05, i * .13); }); cut('grind', { from: any(), len: 1, vol: .5, rate: .7, low: 2500 }); cut('hit', { at: .85, len: .85, vol: .7, rate: .8 }); } }
