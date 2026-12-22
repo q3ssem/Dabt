@@ -135,6 +135,8 @@ export const snd = {
   glug(f = 0) { const v = 190 + f * 330; this.tone(v, v * 1.5, .085, 0, 'sine', .2); this.tone(v * .62, v * .9, .11, .02, 'sine', .12); this.air(500 + f * 500, 900 + f * 700, .06, .01, .05, 3); },
   suck() { this.air(700, 260, .22, 0, .16, 2); this.tone(240, 120, .14, .02, 'sine', .12); },
   clack() { this.tone(118, 74, .16, 0, 'triangle', .4); this.air(2400, 900, .05, 0, .3); this.tone(1480, 1400, .3, .01, 'sine', .045); this.tone(2210, 2130, .22, .01, 'sine', .03); },
+  cog() { this.tone(210, 120, .07, 0, 'triangle', .3); this.air(1500, 600, .045, 0, .2); this.tone(1240, 1180, .09, .005, 'sine', .03); },
+  latch() { this.tone(96, 58, .22, .02, 'triangle', .42); this.air(700, 220, .14, .02, .26); this.tone(860, 830, .22, .03, 'sine', .035); },
   tick() { this.tone(1850, 1500, .03, 0, 'triangle', .1); this.air(4200, 2600, .025, 0, .14); },
   creak(v = 1) { this.tone(92, 121, .34, 0, 'sawtooth', .02 * v + .008); this.air(420, 760, .32, 0, .05 * v, 6); },
   step() { this.tone(74, 46, .16, 0, 'sine', .3); this.air(260, 120, .1, 0, .1); },

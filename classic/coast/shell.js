@@ -43,6 +43,7 @@ main{max-width:560px;margin:auto;padding:10px 16px calc(var(--sab) + 28px)}
 #tools.dark span{color:#3f2715;text-shadow:0 0 4px #fff3d6,0 0 3px #fff3d6,0 0 2px #fff3d6}
 #tools .flash{animation:fl .45s 5 alternate}@keyframes fl{to{transform:scale(1.22)}}
 #say{position:absolute;z-index:6;inset-inline:14px;top:calc(var(--oy) + var(--s)*822px);transform:translateY(-100%);text-align:center;font-weight:700;font-size:15px;line-height:1.35;pointer-events:none;transition:opacity .25s;opacity:0}
+#play.high #say{top:calc(var(--oy) + var(--s)*149px)}
 #say span{display:inline-block;padding:6px 15px;border-radius:16px;background:#241a12ea;color:#fff6e2;max-width:360px}
 .sheet{position:absolute;inset:auto 14px max(16px,var(--sab));z-index:9;max-width:404px;margin:auto;padding:20px;border-radius:26px;background:var(--paper);color:var(--ink);text-align:center;box-shadow:0 14px 44px #0009;animation:up .34s cubic-bezier(.2,1.2,.4,1)}
 @keyframes up{from{transform:translateY(60px);opacity:0}}
