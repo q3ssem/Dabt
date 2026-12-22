@@ -30,7 +30,12 @@ export function wheel(r, n, dark, arms = 5) { const K = 2.5, S = Math.ceil(r + 4
   for (let i = 0; i < arms; i++) { const a = i / arms * TAU; g.beginPath(); g.moveTo(0, 0); g.quadraticCurveTo(Math.cos(a + .35) * r * .4, Math.sin(a + .35) * r * .4, Math.cos(a) * r * .7, Math.sin(a) * r * .7); g.strokeStyle = '#1e120a'; g.lineWidth = r * .12 + 3; g.stroke(); g.strokeStyle = dark ? '#8c6b38' : '#b98a42'; g.lineWidth = r * .12; g.stroke(); wear(g, 'brass', .8, 1); } g.beginPath(); g.arc(0, 0, r * .22, 0, TAU); g.fillStyle = brass(g, -r * .2, -r * .2, r * .2, r * .2, dark); g.fill(); g.strokeStyle = '#1e120a'; g.lineWidth = 1.5; g.stroke();
   g.globalCompositeOperation = 'source-atop'; g.fillStyle = dark ? 'rgba(12,12,22,.5)' : 'rgba(26,18,14,.42)'; g.fillRect(-S, -S, S * 2, S * 2); return { c, S }; }
 
-export function paintRoom(night, room, lamp) {
+/** the painted room, mirrored past its edges for wide screens; the window stays open for the sea */
+function paintedRoom(art) { const c = document.createElement('canvas'), K = 3; c.width = 620 * K; c.height = 932 * K; const g = c.getContext('2d'), w = art.width / 3, x0 = 95 - (w - 430) / 2; g.scale(K, K); g.imageSmoothingQuality = 'high'; for (const s of [-1, 1]) { g.save(); g.translate(s < 0 ? x0 + .4 : x0 + w - .4, 0); g.scale(-1, 1); g.drawImage(art, s < 0 ? 0 : -w, 0, w, 932); g.restore(); } g.clearRect(x0, 0, w, 932); g.drawImage(art, x0, 0, w, 932); g.translate(95, 0);
+  // the slot the small slider on the right runs in
+  g.beginPath(); g.roundRect(385.5, 400, 7, 76, 3.5); g.fillStyle = 'rgba(12,8,8,.85)'; g.fill(); g.strokeStyle = 'rgba(214,176,104,.55)'; g.lineWidth = 1.1; g.stroke(); return c; }
+export function paintRoom(night, room, lamp, art) {
+  if (art) return paintedRoom(art);
   const c = document.createElement('canvas'), K = 2; c.width = 620 * K; c.height = 932 * K; const g = c.getContext('2d'), R = rng(31 + room * 7); g.scale(K, K); g.translate(95, 0); g.lineJoin = g.lineCap = 'round';
   const tone = [[[176, 158, 130], [138, 124, 108]], [[162, 152, 134], [120, 116, 110]], [[150, 158, 156], [112, 122, 128]]][room], ink = [58, 42, 34];
   const bend = (x, y) => y + (x - 215) ** 2 * (y - 400) * 9.5e-7, at = u => 215 + 352 * Math.sin(u);
