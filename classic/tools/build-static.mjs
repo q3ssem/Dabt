@@ -2,7 +2,7 @@ import {cp,mkdir,readFile,writeFile} from 'node:fs/promises';
 import path from 'node:path';
 import {createHash} from 'node:crypto';
 const root=process.cwd(),dist=path.join(root,'dist');await mkdir(dist,{recursive:true});
-for(const name of ['index.html','manifest.webmanifest','assets','src','games','runtime','mini','coast','puzzles'])await cp(path.join(root,name),path.join(dist,name),{recursive:true});
+for(const name of ['index.html','manifest.webmanifest','assets','src','games','runtime','mini','coast','puzzles','lab'])await cp(path.join(root,name),path.join(dist,name),{recursive:true});
 let html=await readFile(path.join(root,'games/player.html'),'utf8');
 const styles=[...html.matchAll(/<link rel="stylesheet" href="([^"]+)">/g)];
 const css=[];
