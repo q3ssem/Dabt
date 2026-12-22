@@ -9,7 +9,8 @@ const KEY = 'classic-puzzles:v1';
 export const save = (() => {
   let d = {}; try { d = JSON.parse(localStorage.getItem(KEY)) || {}; } catch {}
   d.done ||= {}; d.mid ||= {}; d.seen ||= {};
-  if (d.parkSet !== 2) { delete d.done.parking; delete d.mid.parking; d.parkSet = 2; } // the first trial had a shortened red car
+  if (d.parkSet !== 2) { delete d.done.parking; delete d.mid.parking; d.parkSet = 2; }
+  if (d.windSet !== 2) { delete d.done.wind; delete d.mid.wind; d.windSet = 2; } // the first trial had a shortened red car
   const put = () => { try { localStorage.setItem(KEY, JSON.stringify(d)); } catch {} };
   return { d, put,
     win(g, i, n) { const s = d.done[g] ||= {}; if (!(s[i] <= n)) s[i] = n; delete d.mid[g]; put(); },
@@ -30,6 +31,7 @@ export function pickTheme() {
 }
 export function setTheme(v) { if (home) { try { localStorage.setItem(LIB, JSON.stringify({ ...lib(), theme: v })); } catch {} } else { save.d.theme = v; save.put(); } pickTheme(); }
 
+const file = n => window.ART?.[n] || `art/${n}`;
 /* ---------- sound: synthesised, woken by the first touch, one limiter ---------- */
 const VOL = { low: .4, mid: .75, high: 1 };
 export const snd = {
@@ -41,6 +43,9 @@ export const snd = {
     if (this.ctx.state !== 'running') this.ctx.resume(); } catch {} },
   tone(f, g, d, at = 0, type = 'sine', v = .25) { if (this.mute || !this.ctx) return; const t = this.ctx.currentTime + at, o = this.ctx.createOscillator(), a = this.ctx.createGain(); o.type = type; o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(g, t + d); a.gain.setValueAtTime(.0001, t); a.gain.linearRampToValueAtTime(v, t + .01); a.gain.exponentialRampToValueAtTime(.0001, t + d); o.connect(a).connect(this.out); o.start(t); o.stop(t + d + .02); },
   air(f, g, d, at = 0, v = .3, q = .8) { if (this.mute || !this.ctx) return; const t = this.ctx.currentTime + at, o = this.ctx.createBufferSource(), b = this.ctx.createBiquadFilter(), a = this.ctx.createGain(); o.buffer = this.nb; b.type = 'bandpass'; b.Q.value = q; b.frequency.setValueAtTime(f, t); b.frequency.exponentialRampToValueAtTime(g, t + d); a.gain.setValueAtTime(.0001, t); a.gain.linearRampToValueAtTime(v, t + .015); a.gain.exponentialRampToValueAtTime(.0001, t + d); o.connect(b).connect(a).connect(this.out); o.start(t, Math.random() * .4, d + .05); },
+  bufs: {}, // recorded or pre-rendered clips
+  async clip(name) { if (!this.ctx) return null; return this.bufs[name] ||= (async () => { const u = file(name), raw = u.startsWith('data:') ? Uint8Array.from(atob(u.split(',')[1]), c => c.charCodeAt(0)).buffer : await (await fetch(u)).arrayBuffer(); return new Promise((ok, no) => this.ctx.decodeAudioData(raw, ok, no)); })().catch(() => null); },
+  async play(name, v = 1) { const b = await this.clip(name); if (!b || this.mute) return null; const o = this.ctx.createBufferSource(), a = this.ctx.createGain(); o.buffer = b; a.gain.value = v; o.connect(a).connect(this.out); o.start(); return { stop: () => { a.gain.setTargetAtTime(0, this.ctx.currentTime, .05); o.stop(this.ctx.currentTime + .3); } }; },
   // one continuous voice whose level follows a speed (tyres, wind, water)
   hum(kind) { if (!this.ctx) return { set() {}, stop() {} }; const c = this.ctx, o = c.createBufferSource(), b = c.createBiquadFilter(), a = c.createGain(); o.buffer = this.nb; o.loop = true; b.type = 'bandpass'; b.Q.value = kind === 'wind' ? 1.6 : .7; b.frequency.value = kind === 'wind' ? 700 : kind === 'water' ? 950 : 420; a.gain.value = 0; o.connect(b).connect(a).connect(this.out); o.start(); return { set: (v, f) => { a.gain.setTargetAtTime(v, c.currentTime, .05); if (f) b.frequency.setTargetAtTime(f, c.currentTime, .06); }, stop: () => { a.gain.setTargetAtTime(0, c.currentTime, .04); o.stop(c.currentTime + .3); } }; },
   tap() { this.tone(520, 430, .05, 0, 'triangle', .16); },

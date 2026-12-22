@@ -28,7 +28,7 @@ export function route(cars, p0) { // shortest solution, breadth first on packed 
 export function play(st, idx, ui) {
   const t = scene('parking'), cars = st.cars, skin = dress(cars, idx), dark = t === 'night';
   const mid = save.d.mid.parking?.i === idx ? save.d.mid.parking.state : null;
-  let p = mid ? mid.p.slice() : startOf(cars), log = mid ? mid.log.slice() : [], busy = false, dead = false, shown = false, raf = 0, last = 0;
+  let p = mid ? mid.p.slice() : startOf(cars), log = mid ? mid.log.slice() : [], busy = false, dead = false, shown = false, raf = 0, last = 0, car = null;
   const leaf = { l: im('pk_leaf_left_closed', 151, 744, 34, 8.67), r: im('pk_leaf_right_closed', 185, 744, 34, 8.67), lo: im('pk_leaf_left_open', 133, 744, 18, 38.67), ro: im('pk_leaf_right_open', 219, 744, 18, 38.67) };
   for (const k in leaf) leaf[k].className = 'leaf ' + k;
   im('pk_pillar_left_' + t, 108.33, 722, 42.67, 38.67).style.zIndex = 5; im('pk_pillar_right_' + t, 219, 722, 42.67, 38.67).style.zIndex = 5;
@@ -39,7 +39,7 @@ export function play(st, idx, ui) {
     m.style.cssText = `width:${C}px;height:${c[2] * C}px;left:50%;top:50%;transform:translate(-50%,-50%) rotate(${c[3] ? (i ? face : 180) : face ? 90 : -90}deg)`;
     if (!i) el('i', 'beam', e);
     const v = { e, b, x: p[i], v: 0, n: 0, nv: 0, a: 0, held: null }; let d = null;
-    e.onpointerdown = q => { if (busy || d) return; snd.wake(); e.setPointerCapture(q.pointerId); const [a, z, x] = range(cars, p, i); d = { o: (c[3] ? q.clientY : q.clientX) - (v.x - p[i]) * scale * C, a, z: x ? z + 2.4 : z, x, hit: 0 }; v.lim = [p[i] + a, p[i] + d.z]; v.held = v.x; e.style.zIndex = 4; run(); };
+    e.onpointerdown = q => { if (busy || d) return; snd.wake(); snd.clip('s_car.mp3'); e.setPointerCapture(q.pointerId); const [a, z, x] = range(cars, p, i); d = { o: (c[3] ? q.clientY : q.clientX) - (v.x - p[i]) * scale * C, a, z: x ? z + 2.4 : z, x, hit: 0 }; v.lim = [p[i] + a, p[i] + d.z]; v.held = v.x; e.style.zIndex = 4; run(); };
     e.onpointermove = q => { if (d) v.held = p[i] + clamp(((c[3] ? q.clientY : q.clientX) - d.o) / scale / C, d.a - .08, d.z + .08); };
     const end = () => { if (!d) return; const q = d; d = null; v.held = null; const off = v.x - p[i] + v.v * .05; if (q.x && off > q.z - 2.4 + .4) { v.lim = null; return leave(); } const n = clamp(Math.round(off), q.a, q.x ? q.z - 2.4 : q.z); v.lim = [p[i] + q.a, p[i] + (q.x ? q.z - 2.4 : q.z)]; if (n) { log.push([i, n]); p[i] += n; note(); } run(); };
     e.onpointerup = e.onpointercancel = end; return v;
@@ -57,7 +57,7 @@ export function play(st, idx, ui) {
     V.forEach((v, i) => { const mov = v.held != null || Math.abs(v.v) > .02 || Math.abs(p[i] - v.x) > .002 || v.n || v.nv; if (mov) { live = true; sp = Math.max(sp, Math.abs(v.v)); draw(i); v.was = 1; if (Math.abs(v.v) > 9 && Math.random() < .3) { const c = cars[i], back = v.v > 0 ? 0 : c[2] * C; fx.add({ x: X + (c[3] ? c[1] * C + 15 + Math.random() * 30 : v.x * C + back), y: Y + (c[3] ? v.x * C + back : c[0] * C + 15 + Math.random() * 30), r: 3, grow: 2.5, life: .55, a: .32, col: dark ? '#93a0b4' : '#efe6d2' }); } } else if (v.was) { v.x = p[i]; v.v = 0; draw(i); v.was = 0; v.e.style.zIndex = ''; } });
     roll.set(clamp(sp * .012, 0, .22), 320 + sp * 14); if (live) raf = requestAnimationFrame(step); else roll.set(0); }
   function note() { gate(); ui.moves(log.length); save.mid('parking', idx, { p, log }); run(); }
-  async function leave() { if (busy) return; busy = true; $('sc').classList.add('open', 'going'); for (let i = 0; i < 10; i++) snd.tone(80 + i * 7, 95 + i * 9, .2, i * .12, 'sawtooth', .1); snd.air(400, 1100, 1.5, 0, .2); snd.tone(520, 520, .09, .05, 'square', .06); snd.tone(520, 520, .12, .2, 'square', .06);
+  async function leave() { if (busy) return; busy = true; $('sc').classList.add('open', 'going'); car = snd.play('s_car.mp3', .75);
     const v = V[0]; v.gone = true; v.e.style.zIndex = 4; const x = X + COL * C, y = Y + v.x * C, k = (a, b, r) => ({ transform: `translate(${a}px,${b}px) rotate(${r}deg)` });
     const an = v.e.animate([{ ...k(x, y, 0), easing: 'ease-in' }, { ...k(x, 640, 0), offset: .42 }, { ...k(x, 752, 0), offset: .62 }, { ...k(x - 14, 780, 34), offset: .72 }, { ...k(x - 58, 794, 84), offset: .81 }, { ...k(x - 90, 795, 90), offset: .85, easing: 'ease-in' }, k(-330, 795, 90)], { duration: still() ? 700 : 2700, fill: 'forwards' });
     const puff = setInterval(() => { if (dead) return clearInterval(puff); const m = new DOMMatrix(getComputedStyle(v.e).transform); fx.add({ x: m.e + 30, y: m.f + 30, r: 5, grow: 2.5, life: .7, a: .3, col: '#d8d2c6' }); }, 60);
@@ -67,6 +67,6 @@ export function play(st, idx, ui) {
   tool('reset', 129, 'إعادة', () => { if (busy) return; log = []; p = startOf(cars); V.forEach(v => { v.lim = null; }); snd.tap(); note(); });
   tool('hint', 302, 'تلميح', async () => { if (busy) return; say('لحظة…', 900); await wait(40); const r = route(cars, p); if (!r || dead) return; const [i, d] = r[0]; glow(V[i].e); const v = cars[i][3]; say(!i ? 'الطريق مفتوح، أخرج الحمراء' : `حرّك المضيئة ${v ? (d > 0 ? 'للأسفل' : 'للأعلى') : d > 0 ? 'لليمين' : 'لليسار'}، ويبقى ${r.length}`); });
   muteTool(355);
-  return { stop() { dead = true; cancelAnimationFrame(raf); roll.stop(); }, get s() { return { p, busy }; }, V,
+  return { stop() { dead = true; cancelAnimationFrame(raf); roll.stop(); car?.then(c => c?.stop()); }, get s() { return { p, busy }; }, V,
     async solve() { if (busy) return; busy = shown = true; await wait(60); const r = route(cars, p); for (const [i, n] of r.slice(0, -1)) { if (dead) return; V[i].lim = null; log.push([i, n]); p[i] += n; gate(); ui.moves(log.length); run(); await wait(still() ? 160 : 360); } if (dead) return; busy = false; leave(); } };
 }
