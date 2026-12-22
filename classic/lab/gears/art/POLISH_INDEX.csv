@@ -1,0 +1,19 @@
+file,width_px,height_px,sha256,source
+bolt.webp,84,54,e9092d517d2b65219b82a5d0a20f71a7cfe6dfc8bf4ced4a14e4ccbfef6c21f6,polish.py from GEARS ART R01
+bolted_large.webp,342,342,50095266db240b5666f26ca8a991c4cba6c599f39410ff7a1e531b1ec76320c3,polish.py from GEARS ART R01
+bolted_medium.webp,270,270,ba570dc4621de2bcc7a4bfa59de3938898f5dd23244f1f31bdc84d6ecc65c48f,polish.py from GEARS ART R01
+bolted_small.webp,198,198,b2165a3efc9c2eb249229d3392ca56ab68f9e8452dd3570b499f7bfa344905c9,polish.py from GEARS ART R01
+door_day.webp,1092,1428,5fdec33fd16bca15eb9794c9ef1b9a83efd458e554cd8b32537f31fc90bde434,polish.py from GEARS ART R01
+door_night.webp,1092,1428,3262f78c8eac30c874ddb5e6b8745f81f1b1566b0352157dbaede710c2d897c8,polish.py from GEARS ART R01
+gear_crank.webp,234,234,3aab3700f8cca2089e8106f1021bc9dca591bca4c307487dcc27c1894b9b3e49,polish.py from GEARS ART R01
+gear_large.webp,342,342,6e81cc0598653f07cfce2ed476dd9e65d41a0a6e814c749492665384d1417798,polish.py from GEARS ART R01
+gear_medium.webp,270,270,5a71d6aebda7bf098dc1cb632e744860c61761a6fbb8b3cd4f069733c96ab4ef,polish.py from GEARS ART R01
+gear_small.webp,198,198,20b22b111cb60ee7b5b2c86005f285f15c9f48c5d0b07c5404420ed084d1321b,polish.py from GEARS ART R01
+handle.webp,240,90,ca91e484c5ceb3d6759db1b7641152da8460bb6092127465274ed562b33d3462,polish.py from GEARS ART R01
+lock_off.webp,234,234,c92661fb9a8671ceecc24b7b8f8a7c4652a005f19417a1340ba67cf9e83f74bd,polish.py from GEARS ART R01
+lock_on.webp,234,234,1cc412f3911b40bc80439e552054606883dd8d71362b3989c9f67477b3bd5626,polish.py from GEARS ART R01
+plate_large.webp,276,48,eff4027641ffa0063518e6be04bdeb75712f2e5e9a03724f2b683b46356fa976,polish.py from GEARS ART R01
+plate_medium.webp,210,48,48154b366ab7201985b7abedd8de4122e31b4e77f142dd9d0488111421a8b5b9,polish.py from GEARS ART R01
+plate_small.webp,144,48,062bf52062c885d379cf90aeb3e303ac5adfbafcc670f272b298b225821324ea,polish.py from GEARS ART R01
+safe_day.webp,1023,1538,988ca9db43749dc0d8d7ab8c7b12aa635db936140f276d3d1299188f0c3e1e40,polish.py from GEARS ART R01
+safe_night.webp,1023,1538,25d21bb64f729425a21119517a54bf5d70fbc6d4bdfddd7eebbcd6b9b965c3bd,polish.py from GEARS ART R01
