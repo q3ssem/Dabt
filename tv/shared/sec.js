@@ -14,9 +14,10 @@ function secret(kp){return b64(kp.sk)}
 function fingerprint(pub){var k=unb64(pub);if(!k||k.length!==32)return '';return b64(nacl.hash(k).subarray(0,12)).replace(/\+/g,'-').replace(/\//g,'_')}
 function seal(obj,kp){var b=JSON.stringify(obj);return {v:3,b:b,s:b64(nacl.sign.detached(utf8(b),kp.sk)),k:kp.pub}}
 /* يرجع {body,key} فقط إذا كان التوقيع صحيحًا؛ أي شيء آخر يُرفض بصمت */
+/* v:4 رسائل القناة المشفرة بلا توقيع: لا تُقبل إلا داخل private-channel بعد فك التشفير، وverify يرفضها دائمًا. */
 /* parse: يفك الغلاف دون تحقق (للتصفية الرخيصة فقط، مثل الرسائل القديمة أو المكررة). لا يُعتمد على محتواه قبل verify. */
-function parse(raw){var m;try{m=typeof raw==='string'?JSON.parse(raw):raw}catch(e){return null}if(!m||m.v!==3||typeof m.b!=='string'||typeof m.s!=='string'||typeof m.k!=='string'||m.b.length>1450000)return null;var body;try{body=JSON.parse(m.b)}catch(e){return null}if(!body||typeof body!=='object'||Array.isArray(body))return null;return {m:m,body:body,key:m.k}}
-function verify(p){if(!p)return false;var k=unb64(p.m.k),s=unb64(p.m.s);if(!k||k.length!==32||!s||s.length!==64)return false;try{return nacl.sign.detached.verify(utf8(p.m.b),s,k)}catch(e){return false}}
+function parse(raw){var m;try{m=typeof raw==='string'?JSON.parse(raw):raw}catch(e){return null}if(!m||m.v!==3&&m.v!==4||typeof m.b!=='string'||m.v===3&&typeof m.s!=='string'||typeof m.k!=='string'||m.b.length>1450000)return null;var body;try{body=JSON.parse(m.b)}catch(e){return null}if(!body||typeof body!=='object'||Array.isArray(body))return null;return {m:m,body:body,key:m.k}}
+function verify(p){if(!p||p.m.v!==3)return false;var k=unb64(p.m.k),s=unb64(p.m.s);if(!k||k.length!==32||!s||s.length!==64)return false;try{return nacl.sign.detached.verify(utf8(p.m.b),s,k)}catch(e){return false}}
 /* يرجع {body,key} فقط إذا كان التوقيع صحيحًا؛ أي شيء آخر يُرفض بصمت */
 function open(raw){var p=parse(raw);return p&&verify(p)?{body:p.body,key:p.key}:null}
 function validKey(pub){var k=unb64(pub);return !!k&&k.length===32}

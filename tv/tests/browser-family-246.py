@@ -3,7 +3,7 @@ import json, os, subprocess, mimetypes, traceback
 from pathlib import Path
 from urllib.parse import urlparse, unquote
 from playwright.sync_api import sync_playwright
-from qa_mqtt_brokers import LocalBrokers, BROKERS
+from qa_mqtt_brokers import LocalBrokers, BROKERS, setup_native_context
 root=Path(__file__).resolve().parent.parent
 out=root/'tests/results/2.4.6-family'; out.mkdir(parents=True,exist_ok=True)
 peers=[]; errors=[]; layouts=[]; stage='startup'
@@ -33,15 +33,7 @@ def route_ws(ws):
                 if p['open'] and p['broker']==peer['broker'] and t in p['subs']:p['ws'].send(encode(t,raw))
     ws.on_message(msg)
 def setup(ctx,seed):
-    def route(r):
-        u=urlparse(r.request.url)
-        if u.netloc!='127.0.0.1:8765':return r.abort()
-        f=(root/unquote(u.path).lstrip('/')).resolve()
-        if f.is_dir():f=f/'index.html'
-        if not f.is_file() or not f.is_relative_to(root):return r.fulfill(status=404,body='missing')
-        r.fulfill(path=f,content_type=mimetypes.guess_type(f)[0] or 'application/octet-stream')
-    ctx.route('**/*',route); broker.install(ctx)
-    ctx.add_init_script('if(!sessionStorage.seeded){for(const [k,v] of Object.entries('+json.dumps(seed,ensure_ascii=True)+'))localStorage.setItem(k,JSON.stringify(v));sessionStorage.seeded=1;}')
+    setup_native_context(ctx,root,seed,broker)
 def monitor(pg):pg.on('pageerror',lambda e:errors.append(str(e)))
 def layout(pg,w,h,name):
     pg.set_viewport_size({'width':w,'height':h});pg.wait_for_timeout(250)
@@ -57,9 +49,9 @@ seed['config']['brokers']=BROKERS
 broker=LocalBrokers()
 with sync_playwright() as p:
     b=getattr(p,engine).launch()
-    tc=b.new_context(viewport={'width':1280,'height':720});setup(tc,{'dabt:v2':seed});tv=tc.new_page();monitor(tv);tv.goto('http://127.0.0.1:8765/?tv=1');tv.locator('#kahoot').click()
+    tc=b.new_context(bypass_csp=True,viewport={'width':1280,'height':720});setup(tc,{'dabt:v2':seed});tv=tc.new_page();monitor(tv);tv.goto('http://127.0.0.1:8765/?tv=1');tv.locator('#kahoot').click()
     def phone(pid,pin='',known=True,history=False):
-        pc=b.new_context(viewport={'width':390,'height':844},has_touch=True)
+        pc=b.new_context(bypass_csp=True,viewport={'width':390,'height':844},has_touch=True)
         saved={'id':pid,'code':'123456' if known else '','name':pid,'av':1,'brokers':BROKERS}
         if history:saved['mine']=[{'room':'123456','bankId':'pastbank','q':{'id':'pastq','t':'Old authored question','k':'mc','o':['a','b','c','d'],'a':1,'s':20,'authorId':pid,'author':pid},'status':'ok','bankName':'Past competition'}]
         setup(pc,{'dabt:remote:v2':saved});ph=pc.new_page();monitor(ph);ph.goto('http://127.0.0.1:8765/?remote=1')
@@ -84,14 +76,14 @@ with sync_playwright() as p:
     assert not tv.evaluate("!!DabtTV.snapshot().keys.family2")
     guest.locator('#retry-entry-pin').fill(pin2);guest.locator('#entry-pin-save').click();online(guest)
     guest.locator('#nav button[data-tab=quiz]').click();guest.locator('#join').click();guest.locator('.player-summary').wait_for()
-    tv.locator('#start').click();tv.locator('#confirm-yes').click();host.locator('[data-answer="0"]').wait_for();guest.locator('[data-answer="0"]').wait_for()
+    [x.locator('#player-ready').click() for x in (host,guest)];tv.locator('#start').click();tv.locator('#confirm-yes').click();host.locator('[data-answer="0"]').wait_for();guest.locator('[data-answer="0"]').wait_for()
     for w,h in [(320,568),(390,844),(430,932),(844,390)]:
         layout(host,w,h,'square-'+str(w))
         box=host.locator('[data-answer="0"]').bounding_box()
         assert box and abs(box['width']-box['height'])<=3,box
     assert host.locator('.question-image').evaluate('(e)=>getComputedStyle(e).objectFit==="contain" && e.clientHeight>=100')
     assert tv.locator('.question-image').evaluate('(e)=>e.clientHeight>=innerHeight*0.3')
-    tvbox=tv.locator('.option').first.bounding_box();assert tvbox and abs(tvbox['width']-tvbox['height'])<=3,tvbox
+    tvfit=tv.evaluate("()=>{const m=document.querySelector('#main').getBoundingClientRect(),v=[...document.querySelectorAll('.option')].map(e=>e.getBoundingClientRect());return {n:v.length,inside:v.every(x=>x.top>=m.top-1&&x.bottom<=m.bottom+1&&x.left>=m.left-1&&x.right<=m.right+1),width:(Math.max(...v.map(x=>x.right))-Math.min(...v.map(x=>x.left)))/m.width,same:Math.max(...v.map(x=>x.width))-Math.min(...v.map(x=>x.width))<=2}}");assert tvfit['n']==4 and tvfit['inside'] and tvfit['same'] and tvfit['width']>.9,tvfit
     host.locator('[data-answer="0"]').click();guest.locator('[data-answer="0"]').click()
     tv.wait_for_function("DabtTV.snapshot().session.phase==='final'",timeout=30000)
     old=tv.evaluate('DabtTV.snapshot().session');host.locator('#vote-best').click();host.locator('#best-0').click();host.wait_for_function("DabtRemote.snapshot().session.best.voters.includes('family1')")
@@ -106,5 +98,5 @@ with sync_playwright() as p:
     tv.reload();tv.locator('#kahoot').click();assert tv.evaluate('DabtTV.snapshot().entryPin')==snap['entryPin']
     online(host);online(guest)
     broker.assert_clean();assert not errors,errors
-    result={'passed':True,'engine':engine,'history':True,'squareOptions':True,'rotatedWithoutDisconnect':True,'stalePinRejected':True,'bestVote':True,'voteArchivePreserved':True,'pageErrors':errors}
+    result={'passed':True,'engine':engine,'history':True,'phoneSquareOptions':True,'tvOptionsFill':True,'rotatedWithoutDisconnect':True,'stalePinRejected':True,'bestVote':True,'voteArchivePreserved':True,'pageErrors':errors}
     (out/(engine+'.json')).write_text(json.dumps(result));print(json.dumps(result));b.close()
