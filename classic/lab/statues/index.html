@@ -3,18 +3,22 @@
 <head>
 <meta charset="utf-8">
 <title>قاعة التماثيل</title>
-<meta name="claude:search" content="An early playable prototype of an Arabic stone-statue puzzle. The player pushes three heavy statues and moves a lamp around the room so each shadow lands on its own engraving. Simple shapes, stone friction sounds, fifteen stages, light and dark. Similar to box-pushing puzzles.">
+<meta name="claude:search" content="A playable Arabic stone-statue puzzle in a hand-painted palace hall. The player pushes three heavy statues and moves a lamp around the room so each shadow lands on its own engraving. Painted statues, stone friction sounds, fifteen stages, light and dark. Similar to box-pushing puzzles.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<meta name="theme-color" content="#cbbd9f">
+<meta name="theme-color" content="#d5c39c">
+<link rel="icon" href="art/icon.webp" type="image/webp">
 <style>
-:root{color-scheme:light;--bg:#cbbd9f;--ink:#33281b;--pane:#fff6e0;--sea:#0e6a74;--on:#fff}
-:root[data-t=night]{color-scheme:dark;--bg:#1c222b;--ink:#f3e7cc;--pane:#28313c;--sea:#5cc6bd;--on:#10202a}
+:root{color-scheme:light;--bg:#d9c9a5;--ink:#33281b;--pane:#fff6e0;--sea:#0e6a74;--on:#fff}
+:root[data-t=night]{color-scheme:dark;--bg:#26282c;--ink:#f3e7cc;--pane:#28313c;--sea:#5cc6bd;--on:#10202a}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;position:fixed;inset:0;overflow:hidden;background:var(--bg);color:var(--ink);font:700 16px/1.4 Tajawal,"Geeza Pro",Tahoma,sans-serif;-webkit-user-select:none;user-select:none;touch-action:none}
 canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
 button:focus-visible{outline:3px solid #d79a2f;border-radius:10px}
 [hidden]{display:none!important}
+header,footer{text-shadow:0 0 5px var(--bg),0 0 5px var(--bg),0 0 2px var(--bg)}header svg,footer svg{filter:drop-shadow(0 0 3px var(--bg)) drop-shadow(0 0 2px var(--bg))}
+#ls{background:color-mix(in srgb,var(--bg) 78%,transparent);border-radius:14px}
+#ld{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;background:var(--bg);z-index:1}
 header{position:absolute;inset:max(env(safe-area-inset-top),8px) 10px auto;display:flex;align-items:center;gap:4px;z-index:2}
 header div{flex:1;font-size:19px;line-height:1.2}header small{display:block;font-size:14px;opacity:.85}
 header button{min-width:44px;height:44px;border-radius:22px;font-size:18px}
@@ -35,6 +39,7 @@ footer button{width:72px;min-height:56px;font-size:13px;display:grid;justify-ite
 </head>
 <body>
 <canvas id="c"></canvas>
+<div id="ld">جارٍ إضاءة القاعة…</div>
 <header><div><span id="t"></span><small id="n"></small></div><button id="ls">المراحل</button><button id="th" aria-label="فاتح أو داكن"></button><button id="mu" aria-label="الصوت"></button></header>
 <div id="say" role="status"></div>
 <footer id="f"></footer>
