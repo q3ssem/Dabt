@@ -50,9 +50,9 @@ export function stage(cv) {
   function fit() { const w = innerWidth, h = innerHeight; view.k = Math.min(3, Math.max(1.5, devicePixelRatio || 1)); view.s = Math.min(w / VW, h / VH); view.x = (w - VW * view.s) / 2; view.y = (h - VH * view.s) / 2; view.w = w; view.h = h; view.L = -view.x / view.s; view.R = VW - view.L; view.T = -view.y / view.s; view.B = VH - view.T; cv.width = Math.round(w * view.k); cv.height = Math.round(h * view.k); for (const [k, v] of [['--s', view.s], ['--ox', view.x + 'px'], ['--oy', view.y + 'px']]) root.style.setProperty(k, v); game?.fit?.(); wake(); }
   function frame(now) { raf = 0; if (!game) return; const quiet = !hot && !dirty; if (quiet && now - last < 32) { raf = requestAnimationFrame(frame); return; } const dt = Math.min(.045, (now - last) / 1000 || .016); last = now; dirty = false; const q = view.k * view.s; g.setTransform(q, 0, 0, q, view.k * view.x, view.k * view.y); hot = !!game.draw(g, now, dt); if (hot || dirty || (game.idle && !calm())) raf ||= requestAnimationFrame(frame); }
   let hot = false, dirty = false; const wake = () => { dirty = true; raf ||= requestAnimationFrame(frame); }, at = e => [(e.clientX - view.x) / view.s, (e.clientY - view.y) / view.s];
-  cv.onpointerdown = e => { if (id !== null || !game) return; id = e.pointerId; try { cv.setPointerCapture(id); } catch {} game.down?.(...at(e)); wake(); };
-  cv.onpointermove = e => { if (e.pointerId !== id || !game) return; game.move?.(...at(e)); wake(); };
-  cv.onpointerup = cv.onpointercancel = e => { if (e.pointerId !== id) return; id = null; game?.up?.(...at(e), e.type === 'pointercancel'); wake(); };
+  cv.onpointerdown = e => { if (!game) return; if (game.multi) { try { cv.setPointerCapture(e.pointerId); } catch {} game.down?.(...at(e), e.pointerId); return wake(); } if (id !== null) return; id = e.pointerId; try { cv.setPointerCapture(id); } catch {} game.down?.(...at(e)); wake(); };
+  cv.onpointermove = e => { if (!game) return; if (game.multi) { if (e.buttons || e.pressure) game.move?.(...at(e), e.pointerId); return wake(); } if (e.pointerId !== id) return; game.move?.(...at(e)); wake(); };
+  cv.onpointerup = cv.onpointercancel = e => { if (game?.multi) { game.up?.(...at(e), e.pointerId); return wake(); } if (e.pointerId !== id) return; id = null; game?.up?.(...at(e), e.type === 'pointercancel'); wake(); };
   addEventListener('resize', fit); fit();
   return { g, wake, fit, open(v) { game?.close?.(); game = v; id = null; hot = false; fit(); }, close() { game?.close?.(); game = null; id = null; } };
 }

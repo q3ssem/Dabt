@@ -17,6 +17,7 @@ let ledge = null, ledgeW = 0;
 export default {
   id: 'palace', name: 'قصر الذاكرة', brief: 'خبّئ أغراضك في البيت، ثم تذكّر أين وضعتها', stages: STAGES, chapters: CHAPTERS,
   help: ['اسحب الغرض من الوسادة إلى أي مخبأ في البيت. المخبأ ينفتح حين تقترب منه.', 'اسحب الشاشة يمينًا ويسارًا لتمشي بين الغرف.', 'في الليل المس اليراعات كلها حتى يطلع الصبح.', 'ثم استرجع الأغراض: هات المطلوب، أو أعد كل غرض إلى مكانه، أو أخرج ما بدّله اللص.', 'كل خطأ يطفئ شمعة، ومعك ثلاث.', 'سر اللعبة: اربط الغرض بمكانه بصورة غريبة. سمكة تسبح في الثلاجة تبقى في رأسك أكثر من سمكة في الثلاجة.'],
+  gold: 'ذاكرة من ذهب',
   mini(g, st, best, night) { // the house with as many rooms lit as the stage opens
     const ink = night ? '#d8c193' : '#6b4a30', on = night ? '#f0bf60' : '#e2a53a', off = night ? '#27414e' : '#dccaa2'; g.lineJoin = g.lineCap = 'round'; g.strokeStyle = ink; g.lineWidth = 3; g.beginPath(); g.moveTo(8, 46); g.lineTo(70, 10); g.lineTo(132, 46); g.closePath(); g.fillStyle = night ? '#a5563c' : '#c4604a'; g.fill(); g.stroke(); g.fillStyle = night ? '#1c3542' : '#f3e5c4'; g.fillRect(16, 46, 108, 50); g.strokeRect(16, 46, 108, 50); for (let i = 0; i < 5; i++) { const x = 100 - i * 20.500; g.fillStyle = i < st.rooms ? on : off; g.beginPath(); g.roundRect(x, 60, 16, 24, 3); g.fill(); g.lineWidth = 2; g.stroke(); }
   },

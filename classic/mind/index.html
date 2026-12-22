@@ -2,8 +2,8 @@
 <html lang="ar" dir="rtl" data-home="../">
 <head>
 <meta charset="utf-8">
-<title>قصر الذاكرة</title>
-<meta name="claude:search" content="An Arabic memory palace game for a phone. The player walks through five hand-drawn rooms of an old seaside house, hides small objects in drawers, clocks, cushions and cupboards, catches fireflies in the dark, then has to bring the objects back from memory. Thirty hard stages, day and night looks. Similar to method-of-loci training.">
+<title>ألعاب العقل</title>
+<meta name="claude:search" content="Thirty-four Arabic brain training games drawn by hand in code: a town street, a harbour, an old house, a workshop and museum, and a light corner. Memory, attention, spatial, logic and speed games whose level follows the player, day and night looks, built for a phone.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#f8f1e2">
 <link rel="stylesheet" href="style.css">
@@ -13,10 +13,11 @@
 <div id="play" hidden>
 <canvas id="cv"></canvas>
 <header><button id="bk" class="ic" aria-label="رجوع إلى المراحل"></button><div id="ttl"><b></b><small></small></div><i></i><button id="hp" class="ic" aria-label="شرح اللعبة">؟</button></header>
+<div id="pips" hidden></div>
 <div id="say" role="status"><span></span></div>
 <footer id="tools"></footer>
 </div>
-<div id="wait" hidden>يُفتح البيت…</div>
+<div id="wait" hidden>لحظة…</div>
 <div id="veil" hidden><section id="card" role="dialog" aria-modal="true"></section></div>
 <script type="module" src="app.js"></script>
 </body>
