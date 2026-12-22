@@ -54,7 +54,7 @@ try:
         b=p.chromium.launch(**({'executable_path':os.environ['DABT_CHROMIUM_PATH']} if os.environ.get('DABT_CHROMIUM_PATH') else {}))
         ctx=b.new_context(bypass_csp=True,viewport={'width':1920,'height':1080});setup(ctx,{'dabt:v2':seed});tv=ctx.new_page();monitor(tv)
         try:
-            stage='home';tv.goto('http://127.0.0.1:8765/?tv=1');tv.locator('#kahoot').wait_for();assert tv.locator('#version').inner_text()=='2.8.0'
+            stage='home';tv.goto('http://127.0.0.1:8765/?tv=1');tv.locator('#kahoot').wait_for();assert tv.locator('#version').inner_text()=='2.9.0'
             for w,h in [(1280,720),(1920,1080),(3840,2160)]:layout(tv,w,h,'home')
             tv.locator('#kahoot').focus();tv.keyboard.press('ArrowRight');assert tv.locator('#settings').evaluate('(e)=>document.activeElement===e');tv.keyboard.press('ArrowLeft');assert tv.locator('#kahoot').evaluate('(e)=>document.activeElement===e');tv.keyboard.press('ArrowLeft');assert tv.locator('#history').evaluate('(e)=>document.activeElement===e')
             tv.set_viewport_size({'width':1920,'height':1080});tv.locator('#kahoot').click()
@@ -105,9 +105,9 @@ try:
                 layout(phones[0],w,h,'phone-question');assert phones[0].locator('[data-answer]').count()==4
                 assert phones[0].locator('[data-answer]').first.bounding_box()['height']>=44
             phones[0].set_viewport_size({'width':390,'height':844});phones[0].locator('[data-answer="1"]').click();phones[0].wait_for_function("DabtRemote.snapshot().session.received.includes(DabtRemote.identity())");assert phones[0].locator('#answer-status').get_attribute('role')=='status';phones[1].locator('[data-answer="0"]').click()
-            stage='ranking';tv.wait_for_function("DabtTV.snapshot().session.phase==='board'");assert 'بدر' in tv.locator('.rank-row').first.inner_text()
+            stage='ranking';tv.wait_for_function("DabtTV.snapshot().session.phase==='board'");assert tv.locator('.rank-row.secret').count()>=1 and 'بدر' not in tv.locator('#board').inner_text()  # 2.9.0: الفائز يُخفى حتى المنصة
             layout(tv,1280,720,'board')
-            stage='replay';tv.wait_for_function("DabtTV.snapshot().session.phase==='final'");old=tv.evaluate("DabtTV.snapshot().session.id");tv.locator('#replay-session').click();tv.locator('#confirm-yes').click();tv.wait_for_function("DabtTV.snapshot().session.phase==='lobby' && DabtTV.snapshot().archives.length===1")
+            stage='replay';tv.wait_for_function("DabtTV.snapshot().session.phase==='final'");assert 'بدر' in tv.locator('.p1').inner_text();old=tv.evaluate("DabtTV.snapshot().session.id");tv.locator('#replay-session').click();tv.locator('#confirm-yes').click();tv.wait_for_function("DabtTV.snapshot().session.phase==='lobby' && DabtTV.snapshot().archives.length===1")
             assert tv.evaluate("DabtTV.snapshot().session.id")!=old and tv.evaluate("DabtTV.snapshot().session.players.every(p=>p.score===0)")
             assert tv.evaluate("DabtTV.snapshot().bank.questions.length")==1
             stage='history-backup';tv.locator('#home').click();tv.locator('#history').click();tv.locator('#history-backup').click();tv.locator('#history-pass').fill('QA history backup phrase 274');tv.locator('#history-pass-confirm').fill('QA history backup phrase 274')
