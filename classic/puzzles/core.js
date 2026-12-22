@@ -9,6 +9,7 @@ const KEY = 'classic-puzzles:v1';
 export const save = (() => {
   let d = {}; try { d = JSON.parse(localStorage.getItem(KEY)) || {}; } catch {}
   d.done ||= {}; d.mid ||= {}; d.seen ||= {};
+  if (d.parkSet !== 2) { delete d.done.parking; delete d.mid.parking; d.parkSet = 2; } // the first trial had a shortened red car
   const put = () => { try { localStorage.setItem(KEY, JSON.stringify(d)); } catch {} };
   return { d, put,
     win(g, i, n) { const s = d.done[g] ||= {}; if (!(s[i] <= n)) s[i] = n; delete d.mid[g]; put(); },
