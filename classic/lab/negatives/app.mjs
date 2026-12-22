@@ -1,0 +1,45 @@
+// غرفة التحميض: الحركة والعرض. نموذج أولي برسم من الكود.
+import * as R from './rules.mjs'; import { STAGES } from './stages.mjs'; import { start, grain, rr, clamp } from './kit.mjs';
+const U = 18, CX = 215, CY = 398, PW = 252, PH = 372, SPOT = [[-70, -128], [70, -128], [0, 132]], RIM = [['#ffd08a', '#8a4b14'], ['#9fe6d8', '#1d6a60'], ['#ffb3c4', '#8c2340'], ['#cfe0ff', '#3a559c']];
+function scene(g, b, api) {
+  const nt = api.night, q = g.createRadialGradient(215, 390, 60, 215, 390, 540); q.addColorStop(0, nt ? '#8f1f14' : '#d9583c'); q.addColorStop(.6, nt ? '#4a0e0b' : '#a13325'); q.addColorStop(1, nt ? '#180504' : '#5d1712'); g.fillStyle = q; g.fillRect(b.x, b.y, b.w, b.h); g.strokeStyle = 'rgba(0,0,0,.16)'; g.lineWidth = 2; for (let y = b.y; y < b.y + b.h; y += 38) { g.beginPath(); g.moveTo(b.x, y); g.lineTo(b.x + b.w, y); g.stroke(); } grain(g, b.x, b.y, b.w, b.h, .1);
+  const W = PW + 2 * U * R.B, H = PH + 2 * U * R.B; g.fillStyle = 'rgba(0,0,0,.45)'; rr(g, CX - W / 2 - 14, CY - H / 2 - 8, W + 34, H + 30, 12); g.fill(); g.fillStyle = nt ? '#3a2018' : '#5b3226'; rr(g, CX - W / 2 - 14, CY - H / 2 - 14, W + 28, H + 28, 12); g.fill(); g.strokeStyle = '#1b0906'; g.lineWidth = 2; g.stroke(); g.fillStyle = nt ? '#ffb38a' : '#ffd9bd'; rr(g, CX - W / 2, CY - H / 2, W, H, 5); g.fill(); const l = g.createRadialGradient(CX, CY, 30, CX, CY, 260); l.addColorStop(0, 'rgba(255,255,240,.85)'); l.addColorStop(1, 'rgba(180,50,25,.55)'); g.fillStyle = l; rr(g, CX - W / 2, CY - H / 2, W, H, 5); g.fill();
+  g.strokeStyle = '#7a1d10'; g.lineWidth = 4; for (const s of [-1, 1]) for (const t of [-1, 1]) { const x = CX + s * (PW / 2 + 4), y = CY + t * (PH / 2 + 4); g.beginPath(); g.moveTo(x - s * 24, y); g.lineTo(x, y); g.lineTo(x, y - t * 24); g.stroke(); }
+}
+// الصورة موزعة على الألواح: لا تكتمل إلا إذا تطابقت
+function picture(g, part, n) {
+  const ink = '#2a0c08'; g.fillStyle = g.strokeStyle = ink; const on = k => n > 3 ? part === k : part === Math.min(k, 2); g.lineWidth = 3;
+  if (on(0)) { g.beginPath(); g.arc(46, -44, 21, 0, 7); g.stroke(); g.beginPath(); g.moveTo(-104, 66); g.quadraticCurveTo(-50, 36, 0, 52); g.quadraticCurveTo(60, 66, 104, 44); g.lineTo(104, 78); g.lineTo(-104, 78); g.fill(); }
+  if (on(1)) { g.beginPath(); g.moveTo(-56, 50); g.lineTo(-56, -10); g.lineTo(-30, -38); g.lineTo(-4, -10); g.lineTo(30, -10); g.lineTo(30, 54); g.lineTo(18, 54); g.lineTo(18, 24); g.arc(8, 24, 10, 0, Math.PI, true); g.lineTo(-2, 52); g.lineTo(-44, 50); g.lineTo(-44, 0); g.lineTo(-48, 0); g.lineTo(-48, 50); g.closePath(); g.stroke(); g.fillRect(-60, -13, 58, 5); }
+  if (on(2)) { for (const [x, y] of [[-36, 2], [-20, 2], [-36, 24], [-20, 24], [4, -4], [18, -4]]) { rr(g, x - 5, y, 10, 14, 5); g.fill(); } g.fillRect(18, -34, 9, 24); g.fillRect(15, -37, 15, 5); }
+  if (on(3)) { g.beginPath(); g.arc(66, 14, 7, 0, 7); g.fill(); g.fillRect(56, 7, 20, 3.5); g.fillRect(60, 0, 12, 8); g.beginPath(); g.moveTo(60, 22); g.lineTo(73, 22); g.lineTo(78, 56); g.lineTo(54, 56); g.fill(); }
+}
+function make(api) {
+  const { snd } = api; let mv = null, v = 0, hold = null, auto = null, glow = null, thud = 0, train = '', lit = 0, drip = [];
+  const begin = (i, d) => { const t = R.step(api.st, api.s, i, d); if (!t) { if (thud <= 0) { thud = .45; snd.cut('dull', { len: .18, vol: .5, rate: .8 }); snd.cut('clang', { len: .1, vol: .18, rate: 1.6 }); api.bump(.12); } v = 0; return false; } const k = t[1].join(); if (t[1].length > (train ? train.split(',').length : 1) || k !== train && t[1].length > 1) { snd.cut('clang', { len: .13, vol: .32, rate: 1.7, high: 500 }); snd.cut('click', { len: .07, vol: .45 }); } train = k; mv = { a: api.s, b: t[0], i, d, t: 0 }; return true; };
+  const land = () => { const m = mv; mv = null; api.commit(m.b, m.i * 4 + m.d); };
+  return {
+    get idle() { return !mv && !hold && !auto; }, sync() { mv = hold = auto = glow = null; v = 0; train = ''; lit = 0; }, rush() { if (mv) land(); hold = auto = null; v = 0; snd.stop(); },
+    down(x, y) { glow = null; if (mv) land(); if (api.over) return; const i = api.st.grip.at(-1); if (Math.abs(x - CX - api.s[i][0] * U) < PW / 2 + 22 && Math.abs(y - CY - api.s[i][1] * U) < PH / 2 + 34) hold = { i, x, y, ax: 0, ay: 0, on: true }; },
+    move(x, y) { if (!hold) return; hold.ax = clamp(hold.ax + x - hold.x, -5 * U, 5 * U); hold.ay = clamp(hold.ay + y - hold.y, -5 * U, 5 * U); hold.x = x; hold.y = y; }, up() { if (hold) hold.on = false; },
+    tick(dt) {
+      thud -= dt; let live = false; if (glow) { live = true; if (performance.now() - glow.t > 3200) glow = null; } if (api.over && lit < 1) { lit = Math.min(1, lit + dt * .8); live = true; }
+      if (!mv) { if (auto) { if (auto.n) { auto.n--; begin(auto.i, auto.d); } else auto = null; } else if (hold) { const X = Math.abs(hold.ax), Y = Math.abs(hold.ay); if (Math.max(X, Y) > U * .7 && !api.over) { const h = X > Y, d = h ? (hold.ax > 0 ? 1 : 3) : hold.ay > 0 ? 2 : 0; if (begin(hold.i, d)) { if (h) hold.ax -= Math.sign(hold.ax) * U; else hold.ay -= Math.sign(hold.ay) * U; } else if (h) { hold.ax = Math.sign(hold.ax) * U * .5; } else hold.ay = Math.sign(hold.ay) * U * .5; } else if (!hold.on) hold = null; } }
+      if (mv) { const top = 9.5 - train.split(',').length * 1.3; v += (top - v) * Math.min(1, dt * 5); mv.t += v * dt; snd.loop('scrape', v / top * .7, { vol: .3, rate: 1.75, low: 12000 }); if (mv.t >= 1) land(); return true; } v = Math.max(0, v - dt * 40); snd.stop('scrape'); return live || !!(hold && !hold.on) || !!auto;
+    },
+    async play([i, d, n]) { auto = { i, d, n }; api.wake(); while (auto || mv) await new Promise(q => setTimeout(q, 16)); }, glow(m) { glow = { m, t: performance.now() }; },
+    draw(g, now) {
+      const st = api.st, n = st.at.length, pos = api.s.map((a, i) => { const b = mv ? mv.b[i] : a, t = mv ? Math.min(1, mv.t) : 0; return [CX + (a[0] + (b[0] - a[0]) * t) * U, CY + (a[1] + (b[1] - a[1]) * t) * U]; });
+      pos.forEach(([x, y], i) => { const c = RIM[i], top = i === st.grip.at(-1); g.save(); g.translate(x, y); g.fillStyle = 'rgba(60,8,4,.16)'; rr(g, -PW / 2 + 4, -PH / 2 + 7, PW, PH, 9); g.fill(); g.fillStyle = 'rgba(255,246,232,.16)'; rr(g, -PW / 2, -PH / 2, PW, PH, 9); g.fill();
+        g.save(); g.globalAlpha = api.over ? 1 : .8; g.scale(1.06, 1.06); picture(g, i, n); g.restore();
+        if (top) { const s = PH / 2; g.fillStyle = 'rgba(0,0,0,.35)'; rr(g, -46, s - 6, 92, 34, 9); g.fill(); const q = g.createLinearGradient(0, s - 10, 0, s + 24); q.addColorStop(0, c[0]); q.addColorStop(1, c[1]); g.fillStyle = q; rr(g, -46, s - 10, 92, 34, 9); g.fill(); g.strokeStyle = '#2a0c08'; g.lineWidth = 2; g.stroke(); for (let k = -2; k <= 2; k++) { g.beginPath(); g.moveTo(k * 12, s); g.lineTo(k * 12, s + 15); g.stroke(); } }
+        if (i) { const [ox, oy] = SPOT[i - 1], sl = st.slot[i - 1]; for (const [col, w] of [[c[1], U + 7], ['rgba(255,240,220,.96)', U + 1]]) { g.strokeStyle = col; g.lineWidth = w; g.lineCap = g.lineJoin = 'round'; g.beginPath(); for (const p of sl) { g.moveTo(ox + p[0] * U, oy + p[1] * U); g.lineTo(ox + p[0] * U + .01, oy + p[1] * U); for (const z of sl) if (Math.abs(p[0] - z[0]) + Math.abs(p[1] - z[1]) === 1) { g.moveTo(ox + p[0] * U, oy + p[1] * U); g.lineTo(ox + z[0] * U, oy + z[1] * U); } } g.stroke(); } g.strokeStyle = c[1]; g.lineWidth = 2; g.beginPath(); g.arc(ox, oy, 5, 0, 7); g.stroke(); }
+        g.strokeStyle = c[1]; g.lineWidth = 6; rr(g, -PW / 2, -PH / 2, PW, PH, 9); g.stroke(); g.strokeStyle = c[0]; g.lineWidth = 3; g.stroke(); g.restore(); });
+      st.slot.forEach((_, i) => { const [ox, oy] = SPOT[i], x = pos[i][0] + ox, y = pos[i][1] + oy, c = RIM[i]; g.fillStyle = 'rgba(0,0,0,.4)'; g.beginPath(); g.arc(x + 1.5, y + 3, 8, 0, 7); g.fill(); const q = g.createRadialGradient(x - 3, y - 3, 1, x, y, 9); q.addColorStop(0, '#fff'); q.addColorStop(.4, c[0]); q.addColorStop(1, c[1]); g.fillStyle = q; g.beginPath(); g.arc(x, y, 8, 0, 7); g.fill(); g.strokeStyle = '#2a0c08'; g.lineWidth = 1.6; g.stroke(); });
+      if (lit) { g.fillStyle = `rgba(255,250,235,${.75 * Math.sin(lit * Math.PI)})`; g.fillRect(-80, 60, 600, 700); }
+      if (glow) { const [i, d, m] = glow.m, [x, y] = pos[i], e = Math.sin(now / 150) * 5; g.save(); g.translate(x, y); g.rotate([-Math.PI / 2, 0, Math.PI / 2, Math.PI][d]); g.translate(e, 0); g.fillStyle = '#ffd84d'; g.strokeStyle = '#2a0c08'; g.lineWidth = 5; g.lineJoin = 'round'; g.beginPath(); g.moveTo(30 + m * 8, 0); g.lineTo(6 + m * 8, -21); g.lineTo(6 + m * 8, -8); g.lineTo(-24, -8); g.lineTo(-24, 8); g.lineTo(6 + m * 8, 8); g.lineTo(6 + m * 8, 21); g.closePath(); g.stroke(); g.fill(); g.restore(); }
+    }
+  };
+}
+export const DEF = { id: 'negatives', rev: 1, title: 'غرفة التحميض', won: 'ظهرت صورة الدليل', help: 'اسحب اللوح من مقبضه، فيجر ما تحته بالمسامير', unit: 'الدفعات', wait: 1400, base: import.meta.url, sounds: ['scrape', 'click', 'clang', 'dull', 'clack'], color: { day: '#8f2c20', night: '#260807' }, light: true, top: 124, bottom: 680, stages: STAGES, rules: R, scene, make };
+export const run = o => start(DEF, o);
