@@ -29,6 +29,6 @@ export default {
         /* the car */
         const [cx, w] = road(tc), o = car; car += (want - car) * Math.min(1, dt * 9); lean = mix(lean, clamp((car - o) * .012, -.08, .08), .2); const out = Math.abs(car - cx) > w - 26 && !run.over && !stop; if (out) { off += dt; shake = 1; if (Math.random() < .5) bits.add(car + (Math.random() - .5) * 70, CAR + 4, 1, { dir: -1.57, arc: 1.4, v: 70, r: 6, grow: 1.6, life: .5, o: .45, col: '#e8cfa0' }); if (off > .75) { off = -.9; api.say('عد إلى الطريق', 1200); run.mark(false); } } else { off = Math.max(0, off - dt); shake *= .9; }
         g.save(); g.translate(car, CAR + (api.calm ? 0 : Math.sin(now / 60) * .7)); carBack(g, '#c8452e', 1.12, lean + (out && !api.calm ? Math.sin(now / 28) * .02 : 0)); g.restore();
-        P.light(g, now); bits.draw(g, dt); sign(g, 215, 172, 250, 72, '#2f6f7a'); text(g, 'ابحث عن', 322, 172, 21, '#fff6dc', { al: 'right' }); target = Math.max(0, target - dt * 2); put(g, plate(goal), 135, 172, .92 + target * .25); return true; } };
+        P.light(g, now); if (api.night) for (const q of signs) if (!q.hit && q.t < 1.1) { const [x, y, k] = where(q); put(g, plate(q), x, y - 82 * k, k, 0, Math.min(1, (q.t - .1) * 9)); } bits.draw(g, dt); sign(g, 215, 172, 250, 72, '#2f6f7a'); text(g, 'ابحث عن', 322, 172, 21, '#fff6dc', { al: 'right' }); target = Math.max(0, target - dt * 2); put(g, plate(goal), 135, 172, .92 + target * .25); return true; } };
   }
 };

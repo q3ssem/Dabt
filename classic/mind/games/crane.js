@@ -6,7 +6,7 @@ import { wood, box, poly } from '../kit.js';
 import ST from '../data/crane.js';
 const COL = ['#c8452e', '#3a73ad', '#e0a63c', '#4c8f5a', '#8a4f92', '#2f9a94'], RAIL = 312, FLOOR = 742, BH = 46;
 export default {
-  id: 'crane', stages: ST, chapters: ['ثلاث ساحات', 'أربع ساحات', 'سادة الرافعة'], gold: 'أقل عدد ممكن', sayY: 180, about: s => `${s.a.flat().length} حاويات · أقلها ${s.min}`,
+  id: 'crane', stages: ST, chapters: ['أول الرفعات', 'رصيف أوسع', 'سادة الرافعة'], gold: 'أقل عدد ممكن', sayY: 180, about: s => `${s.a.flat().length} حاويات · أقلها ${s.min}`,
   help: ['اللوحة فوق هي الشكل المطلوب.', 'المس كومة لترفع حاويتها العليا، ثم المس الكومة التي تنزلها فيها.', 'لا ترفع إلا حاوية واحدة، ولكل كومة ارتفاع أقصى.', 'ثلاث نجوم إذا وصلت بأقل عدد من النقلات.'],
   mini(g, s, i, n) { const S = s.b.length, w = Math.min(30, 116 / S); g.strokeStyle = n ? '#d8c193' : INK; g.lineWidth = 1.8; s.b.forEach((t, k) => { const x = 70 + (k - (S - 1) / 2) * (w + 3); t.forEach((c, j) => { g.fillStyle = COL[c]; g.beginPath(); g.roundRect(x - w / 2, 80 - (j + 1) * 15, w, 14, 2); g.fill(); g.stroke(); }); g.beginPath(); g.moveTo(x - w / 2, 82); g.lineTo(x + w / 2, 82); g.stroke(); }); },
   create(st, api) {
