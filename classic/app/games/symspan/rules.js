@@ -21,7 +21,7 @@ export default {
       down(x, y) { if (phase === 'judge') { B.forEach((b, k) => { if (inBox(x, y, b, 8)) { b.down = 1; judge(k === 0); } }); return; } if (phase !== 'recall') return; const a = Math.floor((x - C[0] + S / 2) / (S / 4)), b = Math.floor((y - C[1] + S / 2) / (S / 4)); if (a < 0 || b < 0 || a > 3 || b > 3) return; const k = b * 4 + a; if (got.includes(k)) return; got.push(k); const ok = seq[got.length - 1] === k; emit('touch', { got }); api.buzz(6); if (!ok) { phase = 'end'; if (!run.mark(false)) api.later(2800, next); } else if (got.length === seq.length) { phase = 'end'; got.forEach(k => emit('spark', { cell, k })); if (!run.mark(true)) api.later(1400, next); } },
       up() { B.forEach(b => { b.down = 0; }); },
       probe() { if (phase === 'judge' && t > .3) return { tap: [B[sym ? 0 : 1].x, B[sym ? 0 : 1].y] }; if (phase === 'recall') return { tap: cell(seq[got.length]), rest: 60 }; return null; },
-      step(dt) { if (!api.paused) t += dt; flash = Math.max(0, flash - dt * 1.7); if (phase === 'judge' && t > limit) judge(null); const m = phase === 'judge' || phase === 'gap'; }
+      step(dt) { if (!api.paused) t += dt; flash = Math.max(0, flash - dt * 1.7); if (phase === 'judge' && t > limit) judge(null); }
     };
   }
 };

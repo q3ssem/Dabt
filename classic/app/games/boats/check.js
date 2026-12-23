@@ -1,0 +1,3 @@
+// The full search proves each stage: solvable, and its par is the true least.
+import { N, slide, route } from './rules.js'; import stages from './stages.js'; import text from './text.js';
+export default ok => { stages.forEach((s, i) => { ok(route(s, s.boats)?.length === s.par && s.sol.length === s.par, `المرحلة ${i + 1}: الأقل المكتوب`); const r = new Uint8Array(N), p = s.boats.slice(); s.rocks.forEach(q => { r[q] = 1; }); for (const m of s.sol) { const j = m >> 2; p[j] = slide(r, p[j], m & 3, p[(j + 1) % 3], p[(j + 2) % 3]); } ok(s.goal.every((g, k) => p[k] === g), `المرحلة ${i + 1}: الحل المكتوب لا يصل`); }); ok(stages.length === 12 && text.names.length === 12, 'اثنتا عشرة مرحلة بأسمائها'); };

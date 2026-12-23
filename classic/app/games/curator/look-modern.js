@@ -1,6 +1,5 @@
 // The museum keeper: set every piece in its place as the picture cards say. One arrangement only is right.
 // The painted look. It reads the rules and changes nothing in them.
-import { trail } from '../../engines/math/1.js';
 import { BRASS, put, pic, tick, lifted, place, card, arrow } from '../../engines/paint/1/play.js';
 import { rr, line, shade, disc, wood, hollow, INK } from '../../engines/paint/1/kit.js';
 import { wall, columns, desk } from '../../engines/paint/1/scene.js';
@@ -25,6 +24,6 @@ export default (api, W) => {
       spark({ cell, k }) { bits.add(...cell(k), 8, { v: 110, r: 3, star: 1, life: 1, col: ['#ffe28a', '#fff'] }); }
     },
     back: g => P.back(g),
-    draw(g, _, now, dt) { let busy = !!W.hand; if (W.over >= 0 && W.hand) { const [x, y] = W.cell(W.over); rr(g, x - W.C / 2 + 5, y - W.C / 2 + 6, W.C - 10, W.C - 10, 6); g.fillStyle = 'rgba(255,226,130,.35)'; g.fill(); line(g, 3, '#ffe28a'); } for (const q of W.Q) { if (q === W.hand) continue; [q.tx, q.ty] = q.p >= 0 ? W.cell(q.p) : W.home(q); if (trail(q, dt, 13)) busy = true; const s = q.p >= 0 ? W.C - 24 : Math.min(48, W.TS - 1); q.s = q.s ? q.s + (s - q.s) * Math.min(1, dt * 13) : s; if (Math.abs(q.s - s) > .4) busy = true; shade(g, q.x, q.y + q.s * .46, q.s * .4, 5, .5); thing(g, q.v, q.x, q.y, q.s, q.r); if (q.lock) disc(g, q.x + q.s * .4, q.y - q.s * .4, 6, 6, BRASS, 1.6); } W.st.c.forEach((c, i) => { const [x, y] = W.cpos(i); put(g, pic(`cl${i}`, W.CW, W.CH, g => clue(g, c, W.st, W.CW - 8, W.CH - 8)), x, y); if (W.bad) { const b = W.bad[i]; if (b) { rr(g, x - W.CW / 2 + 4, y - W.CH / 2 + 4, W.CW - 8, W.CH - 8, 7); line(g, 4, '#e2583c'); } tick(g, x + W.CW / 2 - 16, y - W.CH / 2 + 15, 7, !b); } }); P.light(g, now); if (W.hand) { lifted(g, W.hand, () => thing(g, W.hand.v, W.hand.x, W.hand.y, Math.max(64, W.C - 20), W.hand.r)); } if (bits.draw(g, dt)) busy = true; return busy || api.night && !api.calm; }
+    draw(g, _, now, dt) { if (W.over >= 0 && W.hand) { const [x, y] = W.cell(W.over); rr(g, x - W.C / 2 + 5, y - W.C / 2 + 6, W.C - 10, W.C - 10, 6); g.fillStyle = 'rgba(255,226,130,.35)'; g.fill(); line(g, 3, '#ffe28a'); } for (const q of W.Q) { if (q === W.hand) continue; shade(g, q.x, q.y + q.s * .46, q.s * .4, 5, .5); thing(g, q.v, q.x, q.y, q.s, q.r); if (q.lock) disc(g, q.x + q.s * .4, q.y - q.s * .4, 6, 6, BRASS, 1.6); } W.st.c.forEach((c, i) => { const [x, y] = W.cpos(i); put(g, pic(`cl${i}`, W.CW, W.CH, g => clue(g, c, W.st, W.CW - 8, W.CH - 8)), x, y); if (W.bad) { const b = W.bad[i]; if (b) { rr(g, x - W.CW / 2 + 4, y - W.CH / 2 + 4, W.CW - 8, W.CH - 8, 7); line(g, 4, '#e2583c'); } tick(g, x + W.CW / 2 - 16, y - W.CH / 2 + 15, 7, !b); } }); P.light(g, now); if (W.hand) { lifted(g, W.hand, () => thing(g, W.hand.v, W.hand.x, W.hand.y, Math.max(64, W.C - 20), W.hand.r)); } const more = bits.draw(g, dt); return more || W.busy || api.night && !api.calm; }
   };
 };

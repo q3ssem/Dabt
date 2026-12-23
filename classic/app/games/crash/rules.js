@@ -17,11 +17,11 @@ export default {
     function cover() { phase = 'hid'; t = 0; emit('spark'); api.later(run.lv > 9 ? 1500 : 1000, () => { const v = S.map(s => s.v); extra = { v: fresh(v, run.lv > 2 && rnd() < .4 + run.lv * .02), new: 1 }; const all = [...S, extra]; if (run.lv > 3) { const f = shuffle([...Array(cols * rows).keys()], rnd); all.forEach(s => { s.p = f.pop(); }); } else extra.p = shuffle([...Array(cols * rows).keys()].filter(p => !S.some(s => s.p === p)), rnd)[0]; S = all; phase = 'find'; t = 0; emit('e2'); }); }
     return {
       /* what the look may see */
-      size, get rows() { return rows; }, get S() { return S; }, at, get phase() { return phase; }, get extra() { return extra; }, get fail() { return fail; }, cov,
+      size, get rows() { return rows; }, at, get phase() { return phase; }, get extra() { return extra; }, get fail() { return fail; }, get S() { return S; }, cov,
       idle: true,
       down(x, y) { if (phase === 'look' && t > .8 && y > 250 && y < 800) return cover(); if (phase !== 'find' || t < .3) return; const s = S.find(s => { const [X, Y] = at(s), h = (Y1 - Y0) / rows; return Math.abs(x - X) < (X1 - X0) / cols / 2 && y > Y - h + 12 && y < Y + 12; }); if (!s) return; phase = 'end'; const ok = s === extra; if (ok) { run.rt(t); const [X, Y] = at(s); s.pop = 1; emit('e3', { X, Y, size }); } else fail = s; if (!run.mark(ok)) api.later(ok ? 850 : 2300, () => next(true)); },
       probe() { if (phase === 'look') return t > 1 ? { tap: [215, 500] } : null; if (phase !== 'find' || t < .4) return null; const [x, y] = at(extra); return { tap: [x, y - size() / 2] }; },
-      step(dt) { if (!api.paused) t += dt; if (phase === 'look' && t > look()) cover(); spring(cov, phase === 'hid' ? 1 : 0, dt, 90, 16, api.calm); }
+      step(dt) { if (!api.paused) t += dt; if (phase === 'look' && t > look()) cover(); spring(cov, phase === 'hid' ? 1 : 0, dt, 90, 16, api.calm); for (const s of S) { s.pop = Math.max(0, (s.pop || 0) - dt * 2); } }
     };
   }
 };

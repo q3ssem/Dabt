@@ -1,0 +1,3 @@
+// Every filling is tried: each stage has one answer.
+import { N, clash } from './rules.js'; import stages from './stages.js'; import text from './text.js';
+export default ok => { stages.forEach((s, i) => { const m = Array(N).fill(null); s.giv.forEach(p => { m[p] = s.sol[p]; }); let n = 0; const go = () => { if (n > 1) return; const p = m.indexOf(null); if (p < 0) { n++; return; } for (const v of [0, 1]) { m[p] = v; if (!clash(s, m).size) go(); m[p] = null; } }; go(); ok(n === 1 && !clash(s, s.sol).size, `المرحلة ${i + 1}: ليس لها حل واحد`); }); ok(stages.length === 12 && text.names.length === 12, 'اثنتا عشرة مرحلة بأسمائها'); };

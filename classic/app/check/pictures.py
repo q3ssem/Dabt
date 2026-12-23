@@ -17,7 +17,7 @@ with sync_playwright() as p:
             c = b.new_context(viewport={'width': 430, 'height': 932}, device_scale_factor=1, color_scheme=th); pg = c.new_page(); pg.on('pageerror', lambda e: bad.append(f"{g['id']}: {str(e)[:120]}"))
             for l in g['has']:
                 for i, s in enumerate(shots):
-                    q = '&'.join(f'{k}={urllib.parse.quote(json.dumps(s[k]))}' for k in ('open', 'save') if k in s); pg.goto(f"{srv.url}{d}/index.html?hand&seed=11&look={l}&{q}")
+                    q = '&'.join(f'{k}={urllib.parse.quote(json.dumps(s[k]))}' for k in ('open', 'save', 'set') if k in s); pg.goto(f"{srv.url}{d}/index.html?hand&seed=11&look={l}&{q}")
                     for _ in range(80):
                         pg.wait_for_timeout(50)
                         if pg.evaluate('!!self.__game'): break

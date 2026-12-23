@@ -1,0 +1,6 @@
+// One picture only for each stage, and the hint can always name a next step.
+import { W, H, clues, think } from './rules.js'; import stages from './stages.js'; import text from './text.js';
+const fits = (c, v) => v.join('').split('0').filter(Boolean).map(x => x.length).join() === c.join();
+export default ok => { stages.forEach((s, i) => { const want = [...s.art].map(v => v === '.' ? 0 : 1), m = Array(W * H).fill(null), { rows, cols } = clues(s);
+    while (m.includes(null)) { const r = think(s, m); if (!r) break; if (r.cell !== undefined) { m[r.cell] = want[r.cell]; continue; } const c = r.line < H ? Array.from({ length: W }, (_, x) => r.line * W + x) : Array.from({ length: H }, (_, y) => y * W + r.line - H), clue = r.line < H ? rows[r.line] : cols[r.line - H], all = []; for (let v = 0; v < 1 << c.length; v++) { const t = c.map((_, k) => v >> k & 1); if (c.every((p, k) => m[p] === null || m[p] === t[k]) && fits(clue, t)) all.push(t); } let got = 0; c.forEach((p, k) => { if (m[p] === null && all.every(t => t[k] === all[0][k])) { m[p] = all[0][k]; got++; } }); if (!got) break; }
+    ok(m.every((v, p) => v === want[p]), `المرحلة ${i + 1}: تقف وفيها ${m.filter(v => v === null).length} خانة`); }); ok(stages.length === 12 && text.names.length === 12, 'اثنتا عشرة صورة بأسمائها'); };

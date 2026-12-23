@@ -1,0 +1,3 @@
+// The kept answer brings the letter home, the first state does not, and nothing stands on anything.
+import { fly } from './rules.js'; import stages from './stages.js'; import text from './text.js';
+export default ok => { stages.forEach((s, i) => { ok(fly(s, s.sol.map(x => Math.max(0, x))).end === 'win', `المرحلة ${i + 1}: الحل المكتوب`); ok(fly(s, s.init).end !== 'win', `المرحلة ${i + 1}: تبدأ محلولة`); const all = [s.start, s.goal, ...s.vanes, ...s.walls, ...s.stamps]; ok(new Set(all).size === all.length, `المرحلة ${i + 1}: شيء فوق شيء`); }); ok(stages.length === 30 && new Set(text.names).size === 30, 'ثلاثون مرحلة بأسماء مختلفة'); };

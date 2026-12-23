@@ -1,6 +1,6 @@
 // Bridge planks: close the gap in the bridge with every plank. Tap turns a plank, drag lays it.
 // The painted look. It reads the rules and changes nothing in them.
-import { trail, rng } from '../../engines/math/1.js';
+import { rng } from '../../engines/math/1.js';
 import { put, lifted, place, pic } from '../../engines/paint/1/play.js';
 import { wood, tone, knob, shade, box, disc, line, INK, rr } from '../../engines/paint/1/kit.js';
 import { sea, desk } from '../../engines/paint/1/scene.js';
@@ -18,6 +18,6 @@ export default (api, W) => {
       dust({ q }) { bits.add(q.tx, q.ty, 6, { v: 60, r: 3, grow: 1.4, life: .5, o: .4, col: '#e8cfa0' }); }
     },
     back: g => P.back(g),
-    draw(g, _, now, dt) { let busy = !!W.hand; if (W.spot && W.hand) { g.fillStyle = 'rgba(255,232,150,.55)'; for (const [a, b] of W.hand.c) g.fillRect(W.OX + (W.spot[0] + a) * W.C + 2, W.OY + (W.spot[1] + b) * W.C + 2, W.C - 4, W.C - 4); } for (const q of W.Q.filter(q => q.at && q !== W.hand).concat(W.Q.filter(q => !q.at && q !== W.hand), W.hand ? [W.hand] : [])) { if (trail(q, dt, q === W.hand ? 20 : 14)) busy = true; const want = q === W.hand ? 1.04 : q.at ? 1 : W.small(q); if (Math.abs(q.s - want) > .003) { q.s += (want - q.s) * Math.min(1, dt * 13); busy = true; } if (Math.abs(q.spin) > .01) { q.spin *= Math.max(0, 1 - dt * 14); busy = true; } else q.spin = 0; const pt = () => put(g, img(q), q.x, q.y, q.s, q.spin + (q === W.hand ? q.r * .3 : 0)); q === W.hand ? lifted(g, q, pt, 1.3) : pt(); } P.light(g, now); if (bits.draw(g, dt)) busy = true; return busy; }
+    draw(g, _, now, dt) { if (W.spot && W.hand) { g.fillStyle = 'rgba(255,232,150,.55)'; for (const [a, b] of W.hand.c) g.fillRect(W.OX + (W.spot[0] + a) * W.C + 2, W.OY + (W.spot[1] + b) * W.C + 2, W.C - 4, W.C - 4); } for (const q of W.Q.filter(q => q.at && q !== W.hand).concat(W.Q.filter(q => !q.at && q !== W.hand), W.hand ? [W.hand] : [])) { const pt = () => put(g, img(q), q.x, q.y, q.s, q.spin + (q === W.hand ? q.r * .3 : 0)); q === W.hand ? lifted(g, q, pt, 1.3) : pt(); } P.light(g, now); const more = bits.draw(g, dt); return more || W.busy; }
   };
 };
