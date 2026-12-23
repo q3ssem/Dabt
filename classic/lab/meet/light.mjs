@@ -11,7 +11,7 @@ export default function make(api) {
     down(x, y) { let b = null, d = 30; api.st.mir.forEach((c, i) => { for (const r of [0, 1]) { const [u, w] = xy(r, c), e = Math.hypot(u - x, w - y); if (e < d) { d = e; b = i; } } }); if (b !== null) flip(b); else if (cellAt(x, y)) api.say('المس مرآة لتديرها'); }, move() {}, up() {},
     tick(dt) { let live = !api.calm.matches; ang.forEach((a, i) => { vel[i] += ((a.to - a.x) * 210 - vel[i] * 19) * dt; a.x += vel[i] * dt; if (Math.abs(a.to - a.x) < .3 && Math.abs(vel[i]) < 2) { a.x = a.to; vel[i] = 0; } else live = true; }); if (api.over && joy < 1) { joy = Math.min(1, joy + dt * .8); live = true; } if (glow && performance.now() - glow.t > 3200) glow = null; return live || !!glow; },
     async play(i) { flip(i); await new Promise(q => setTimeout(q, 330)); }, glow(m) { glow = { m, t: performance.now() }; },
-    draw(g, now) {
+    draw(g, now, line) { line();
       const st = api.st, turning = ang.some((a, i) => Math.abs(a.x - a.to) > 14), fl = api.calm.matches ? 1 : .88 + .12 * Math.sin(now / 90);
       for (const r of [0, 1]) {
         const b = R.beam(st, api.s, r), pts = b.path.map(c => xy(r, c)), [ex, ey] = pts[pts.length - 1]; if (!b.end && b.out !== undefined) pts.push([ex + R.DX[b.out] * 24, ey + R.DY[b.out] * 24]); const c = RAY[r];
