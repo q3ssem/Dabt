@@ -1,6 +1,6 @@
 // موعد عند الشق: قواعد الفصول الاثني عشر، وخمسة منها في rules-new.mjs. لكل فصل نوع لعب مستقل في K، والمرحلة تحدده بـ kind. الدوال العامة في آخر الملف.
 // الغرفتان 7×5، والخانة نفسها في العالمين رقمها واحد. الاتجاهات: 0 فوق، 1 يمين، 2 تحت، 3 يسار
-import { NEW } from './rules-new.mjs';
+import { NEW, take, full } from './rules-new.mjs'; export { take, full };
 export const W = 7, H = 5, A = W * H, DX = [0, 1, 0, -1], DY = [-1, 0, 1, 0];
 const go = (c, d, h = H) => { const x = c % W + DX[d], y = (c / W | 0) + DY[d]; return x < 0 || y < 0 || x >= W || y >= h ? -1 : y * W + x; };
 const bits = x => { let n = 0; for (; x; x &= x - 1) n++; return n; };
@@ -13,15 +13,15 @@ export const K = {
   // 1. الصندوق المشترك: يتحركان معًا، والصندوق شيء واحد في العالمين ولا يتحرك إلا إن فرغت وجهته فيهما
   box: { ...walker((st, s, d) => {
     const t = [0, 1].map(r => go(s.w[r], d)), ok = [0, 1].map(r => t[r] >= 0 && !st.walls[r].includes(t[r])), bx = [-1, -1], to = [-1, -1];
-    for (const r of [0, 1]) if (ok[r] && (bx[r] = s.b.indexOf(t[r])) >= 0) { const c = go(t[r], d); if (c < 0 || st.walls[0].includes(c) || st.walls[1].includes(c) || s.b.includes(c) || s.w.includes(c) || c === st.rift || st.mem.includes(c)) ok[r] = false; else to[r] = c; }
+    for (const r of [0, 1]) if (ok[r] && (bx[r] = s.b.indexOf(t[r])) >= 0) { const c = go(t[r], d); if (c < 0 || st.walls[0].includes(c) || st.walls[1].includes(c) || s.b.includes(c) || s.w.includes(c) || c === st.rift || st.mem.includes(c) || [0, 1].some(q => c === st.hide[q] && s.k >> 1 - q & 1 && !(s.k >> 2 + q & 1))) ok[r] = false; else to[r] = c; }
     for (const r of [0, 1]) if (ok[r] && bx[r] >= 0 && ok[1 - r] && t[1 - r] === to[r]) ok[1 - r] = false;
-    const w = s.w.slice(), b = s.b.slice(); let k = s.k; for (const r of [0, 1]) if (ok[r]) { w[r] = t[r]; if (bx[r] >= 0) b[bx[r]] = to[r]; if (t[r] === st.mem[r]) k |= 1 << r; } return { w, b, k };
-  }), fresh: st => ({ w: st.at.slice(), b: st.box.slice(), k: 0 }), won: (st, s) => s.k === 3 && s.w[0] === st.rift && s.w[1] === st.rift, key: s => s.w.join() + '|' + s.b.join() + '|' + s.k },
+    const w = s.w.slice(), b = s.b.slice(); for (const r of [0, 1]) if (ok[r]) { w[r] = t[r]; if (bx[r] >= 0) b[bx[r]] = to[r]; } return { w, b, k: take(st, w, s.k) };
+  }), fresh: st => ({ w: st.at.slice(), b: st.box.slice(), k: 0 }), won: (st, s) => s.k === full(st) && s.w[0] === st.rift && s.w[1] === st.rift, key: s => s.w.join() + '|' + s.b.join() + '|' + s.k },
   // 2. الصدى: ليان تتحرك، وفادي يكرر كل خطوة بعد ثلاث خطوات. باب gate[r] في عالم r يفتحه وقوف الآخر على plate[r] في عالمه. خطوة ليان المصدودة لا تُحسب
   echo: { ...walker((st, s, d) => {
     const can = (r, k) => { const t = go(s.w[r], k); return t < 0 || st.walls[r].includes(t) || t === st.gate[r] && s.w[1 - r] !== st.plate[r] ? -1 : t; }, t = can(0, d); if (t < 0) return s;
-    const q = s.q.slice(), w = [t, s.w[1]]; let k = s.k; if (q.length === 3) { const f = can(1, q.shift()); if (f >= 0) w[1] = f; } q.push(d); for (const r of [0, 1]) if (w[r] !== s.w[r] && w[r] === st.mem[r]) k |= 1 << r; return { w, b: [], k, q };
-  }), fresh: st => ({ w: st.at.slice(), b: [], k: 0, q: [] }), won: (st, s) => s.k === 3 && s.w[0] === st.rift && s.w[1] === st.rift, key: s => s.w.join() + '|' + s.k + '|' + s.q.join('') },
+    const q = s.q.slice(), w = [t, s.w[1]]; if (q.length === 3) { const f = can(1, q.shift()); if (f >= 0) w[1] = f; } q.push(d); return { w, b: [], k: take(st, w, s.k), q };
+  }), fresh: st => ({ w: st.at.slice(), b: [], k: 0, q: [] }), won: (st, s) => s.k === full(st) && s.w[0] === st.rift && s.w[1] === st.rift, key: s => s.w.join() + '|' + s.k + '|' + s.q.join('') },
   // 3. المرايا: s بتات اتجاه المرايا، والواحد «/» في عالم ليان و«\» في عالم فادي. على كل شعاع أن يمر بنصف الصورة gem ثم يصل الشق
   light: { fresh: st => st.at, moves: (st, s) => st.mir.map((_, m) => ({ m, s: s ^ 1 << m })), apply: (st, s, m) => s ^ 1 << m, won: (st, s) => beam(st, s, 0).ok && beam(st, s, 1).ok, key: s => String(s) },
   // 4. الميزان: s بتات أماكن الأشياء، والصفر عند ليان. النقلة شيء يعبر الشق، ولا يعبر إن زاد فرق الوزن على tol أو صار في جهة أكثر من cap

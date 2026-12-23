@@ -1,5 +1,5 @@
 // موعد عند الشق: رسم مشترك بين الفصول. الغرفتان، والشخصيتان بلقطات المشي، والذكريات، وحياة الغرفة.
-import * as R from './rules.mjs'; import { art, at as img, cast, backdrop } from './art.mjs';
+import * as R from './rules.mjs'; import { art, at as img, cast, backdrop } from './art.mjs'; import { SKETCH, sketch } from './sketch.mjs';
 export const C = 50, X0 = 40, TOP = [130, 412], INK = '#3a2210', DN = nt => nt ? '_night' : '_day', xy = (r, c) => [X0 + (c % R.W + .5) * C, TOP[r] + ((c / R.W | 0) + .5) * C];
 /** أي غرفة وخانة تحت الإصبع، أو فراغ */
 export const cellAt = (x, y) => { for (const r of [0, 1]) { const a = Math.floor((x - X0) / C), b = Math.floor((y - TOP[r]) / C); if (a >= 0 && b >= 0 && a < R.W && b < R.H) return [r, b * R.W + a]; } return null; };
@@ -42,4 +42,4 @@ export function ambient(g, api, now, boxes) {
 }
 /** ذكرى من الرسم المعتمد. z مقاسها القديم في مربع 24 */
 const PIC = { photoL: 'photo_left', photoR: 'photo_right' };
-export const memory = (g, n, x, y, z = 1) => img(g, 'mem_' + (PIC[n] || n), x, y, { s: z * .64 });
+export const memory = (g, n, x, y, z = 1) => SKETCH[n] ? sketch(g, n, x, y, z) : img(g, 'mem_' + (PIC[n] || n), x, y, { s: z * .64 });

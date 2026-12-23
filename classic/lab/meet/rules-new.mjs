@@ -16,6 +16,9 @@ export const ajar = (st, s, r) => st.when[r].includes(s.t[1 - r]);
 /** الغرفة: خانات قطعة الأثاث، وهل عادت كلها إلا الصندوق فانفتح الباب */
 export const span = (st, i, c) => st.size[i] > 1 ? [c, c + 1] : [c];
 export const unlocked = (st, s) => s.b.every((c, i) => i === st.box || c === st.goal[i]);
+/** الاكتشافات: بتات k. 1 و2 الذكريتان الظاهرتان mem، و4 و8 الشيئان المخفيان hide. ما يجده واحد يكشف المخفي في غرفة الآخر، ولا يُؤخذ المخفي قبل كشفه */
+export const take = (st, w, k) => { for (const r of [0, 1]) if (w[r] === st.mem[r]) k |= 1 << r; if (st.hide) for (const r of [0, 1]) if (w[r] === st.hide[r] && k >> 1 - r & 1) k |= 4 << r; return k; };
+export const full = st => st.hide ? 15 : 3;
 export const NEW = {
   letters: { fresh: st => st.at.slice(), apply: (st, s, [i, j]) => { const z = s.slice(); [z[i], z[j]] = [z[j], z[i]]; return z; }, moves: (st, s) => s.flatMap((a, i) => s.flatMap((b, j) => j > i && a !== b ? [{ m: [i, j], s: NEW.letters.apply(st, s, [i, j]) }] : [])), won: (st, s) => s.every((v, i) => v === st.goal[i]), key: s => s.join(''), hint: (st, s) => swaps(st.goal, s)[0], least: (st, s) => swaps(st.goal, s).length },
   dark: { fresh: st => ({ w: st.at.slice(), k: 0 }), apply: (st, s, [r, d]) => { const f = feel(st, s, r, d), w = s.w.slice(); w[r] = f.way[f.way.length - 1]; return { w, k: f.way.includes(st.mem[r]) ? s.k | 1 << r : s.k }; }, moves: (st, s) => [0, 1].flatMap(r => s.w[r] === st.rift && s.k >> r & 1 ? [] : [0, 1, 2, 3].flatMap(d => { const f = feel(st, s, r, d); return f.glass !== undefined || f.way.length < 2 ? [] : [{ m: [r, d], s: NEW.dark.apply(st, s, [r, d]) }]; })), won: (st, s) => s.k === 3 && s.w[0] === st.rift && s.w[1] === st.rift, key: s => s.w.join() + '|' + s.k },
@@ -23,8 +26,8 @@ export const NEW = {
     const w = s.w.map((c, r) => { const t = next(c, d); return t < 0 || st.walls[r].includes(t) ? c : t; }), z = { w, b: [], k: 3, n: s.n }, hit = played(st, s, z), is = n => hit.length === 1 && st.song[n]?.[0] === hit[0][0] && st.song[n][1] === hit[0][1]; if (hit.length) z.n = is(s.n) ? s.n + 1 : is(0) ? 1 : 0; return z;
   }), fresh: st => ({ w: st.at.slice(), b: [], k: 3, n: 0 }), won: (st, s) => s.n === st.song.length, key: s => s.w.join() + '|' + s.n },
   time: { ...walker((st, s, d) => {
-    const w = s.w.map((c, r) => { const t = next(c, d); return t < 0 || st.walls[r].includes(t) || t === st.gate[r] && !ajar(st, s, r) ? c : t; }); return { w, b: [], k: 3, t: s.t.map((v, r) => w[r] === s.w[r] ? v : (v + 1) % 6) };
-  }), fresh: st => ({ w: st.at.slice(), b: [], k: 3, t: [0, 0] }), won: (st, s) => s.w[0] === st.rift && s.w[1] === st.rift && (s.t[0] - s.t[1] + 6) % 6 === 1, key: s => s.w.join() + '|' + s.t.join() },
+    const w = s.w.map((c, r) => { const t = next(c, d); return t < 0 || st.walls[r].includes(t) || t === st.gate[r] && !ajar(st, s, r) ? c : t; }); return { w, b: [], k: take(st, w, s.k), t: s.t.map((v, r) => w[r] === s.w[r] ? v : (v + 1) % 6) };
+  }), fresh: st => ({ w: st.at.slice(), b: [], k: 0, t: [0, 0] }), won: (st, s) => s.k === full(st) && s.w[0] === st.rift && s.w[1] === st.rift && (s.t[0] - s.t[1] + 6) % 6 === 1, key: s => s.w.join() + '|' + s.t.join() + '|' + s.k },
   home: { ...walker((st, s, d) => {
     const t = s.w.map(c => next(c, d)), ok = t.map((c, r) => c >= 0 && !st.walls[r].includes(c) && c !== st.gate), hit = t.map((c, r) => ok[r] ? s.b.findIndex((p, i) => span(st, i, p).includes(c)) : -1), b = s.b.slice(), open = unlocked(st, s);
     for (const r of [0, 1]) { const i = hit[r]; if (i < 0 || b[i] !== s.b[i]) continue; const from = span(st, i, s.b[i]), to = from.map(c => next(c, d)), free = (st.size[i] < 2 || hit[1 - r] === i) && to.every(c => c >= 0 && !st.walls[0].includes(c) && !st.walls[1].includes(c) && !s.w.includes(c) && (c !== st.gate || i === st.box && open) && b.every((p, j) => j === i || !span(st, j, p).includes(c))); if (free) b[i] = next(s.b[i], d); }
