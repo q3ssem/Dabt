@@ -26,22 +26,24 @@ function commit(oldAt, oldLamp) {
   if (won(st, at, lamp)) { over = true; const id = run, shown = busy; setTimeout(() => { if (id !== run) return; snd.win(); quake = 1; wake(); if (!shown) { sv.done[idx] = Math.min(sv.done[idx] ?? 99, log.length); delete sv.half; put(); door.result({ stage: idx, moves: log.length, par: st.par, secs: spent() }); hud(); } $('wp').textContent = shown ? word('shown') : log.length <= st.par ? word('best', log.length) : word('more', log.length, st.par); $('nx').hidden = idx >= STAGES.length - 1; $('win').hidden = false; }, 650); }
 }
 function swing(a = at, l = lamp) { const o = gateOpen(st, a, l); if (o !== doorWas) { doorWas = o; if (st.gate >= 0) snd.gate(o); } }
+/** what fills a cell: the edge of the hall, a statue, the gate or a wall */
+const blocker = p => p < 0 ? 'edge' : at.includes(p) ? 'statue' : p === st.gate ? 'gate' : 'wall';
 /* ---------- pushing: the finger leads and the stone follows with its weight ---------- */
-function begin(i, d) { const r = reach(st, at, lamp, i, d); if (!r.n) { shakes[i] = 1; deny = { p: r.why === 'behind' ? step(at[i], (d + 2) % 4) : step(at[i], d), t: performance.now(), i, d, why: r.why }; snd.stuck(HEAVY[i]); if (r.why === 'behind') say(word('behind')); return null; } return { i, d, n: r.n, lim: r.n * C, s: 0, v: 0, want: 0, from: at.slice(), cell: 0, off: [pos[i][0] - cx(at[i]), pos[i][1] - cy(at[i])] }; }
+function begin(i, d) { const r = reach(st, at, lamp, i, d); if (!r.n) { shakes[i] = 1; deny = { p: r.why === 'behind' ? step(at[i], (d + 2) % 4) : step(at[i], d), t: performance.now(), i, d, why: r.why }; snd.stuck(HEAVY[i]); if (r.why === 'behind') say(word('behind', blocker(step(at[i], (d + 2) % 4)))); return null; } return { i, d, n: r.n, lim: r.n * C, s: 0, v: 0, want: 0, from: at.slice(), cell: 0, off: [pos[i][0] - cx(at[i]), pos[i][1] - cy(at[i])] }; }
 function pushStep(m, dt) {
   // the stone hangs on the finger by a stiff spring without any swing: a short pull at the start, never a jump, and it comes back when the finger does
-  const w = HEAVY[m.i], max = m.lim, slam = !m.free && m.want > max + 14, target = Math.max(0, Math.min(max, m.want)), f = (m.free ? 17 : 22) / Math.sqrt(w), top = 1000 / w, old = m.v, was = m.s;
-  for (let q = 0; q < 3; q++) { const h = dt / 3; m.v += (f * f * (target - m.s) - 2 * f * m.v) * h; m.v = Math.max(-top, Math.min(top, m.v)); m.s += m.v * h; if (m.s < 0) { m.s = 0; m.v = 0; } if (m.s > max) { m.s = max; if (m.v > 0) m.v = 0; } }
-  lean += (Math.max(-1, Math.min(1, (m.v - old) / dt / 2600)) - lean) * Math.min(1, dt * 12); leanI = m.i; leanD = m.d;
+  const w = HEAVY[m.i], max = m.lim, slam = !m.free && m.want > max + 14, target = Math.max(0, Math.min(max, m.want)), f = (m.free ? 11 : 14) / Math.sqrt(w), top = 340 / w, grip = 1500 / w, old = m.v, was = m.s;
+  for (let q = 0; q < 3; q++) { const h = dt / 3; let a = f * f * (target - m.s) - 2 * f * m.v; if (a * m.v >= 0) a = Math.max(-grip, Math.min(grip, a)); m.v += a * h; m.v = Math.max(-top, Math.min(top, m.v)); m.s += m.v * h; if (m.s < 0) { m.s = 0; m.v = 0; } if (m.s > max) { m.s = max; if (m.v > 0) m.v = 0; } }
+  lean += (Math.max(-1, Math.min(1, (m.v - old) / dt / 1300)) - lean) * Math.min(1, dt * 12); leanI = m.i; leanD = m.d;
   const u = DX[m.d], v = DY[m.d], sp = Math.abs(m.s - was) / dt; const slip = Math.exp(-dt * 19); m.off[0] *= slip; m.off[1] *= slip; pos[m.i] = [cx(m.from[m.i]) + u * m.s + m.off[0], cy(m.from[m.i]) + v * m.s + m.off[1]];
   const c = Math.round(m.s / C); if (c !== m.cell) { m.cell = c; const z = m.from.slice(); for (let q = 0; q < c; q++) z[m.i] = step(z[m.i], m.d); swing(z); }
-  snd.scrape(Math.min(1, sp / 420), w); if (sp > 70 && Math.random() < .4 && !calm.matches) dust.push({ x: pos[m.i][0] - u * 21 + (Math.random() - .5) * 34 * Math.abs(v), y: pos[m.i][1] - v * 21 + 8 + (Math.random() - .5) * 26 * Math.abs(u), u: -u * 18 + (Math.random() - .5) * 26, v: -v * 18 - 8, t: 0, r: 2 + Math.random() * 4 });
-  if (slam && m.s >= max - 1.5) { if (!m.hit) { m.hit = true; snd.wall(w, Math.min(1, .45 + Math.abs(old) / 700)); quake = Math.max(quake, Math.min(.5, Math.abs(old) / 900)); } } else if (m.s < max - 10) m.hit = false;
+  snd.scrape(Math.min(1, sp / 240), w); if (sp > 45 && Math.random() < .4 && !calm.matches) dust.push({ x: pos[m.i][0] - u * 21 + (Math.random() - .5) * 34 * Math.abs(v), y: pos[m.i][1] - v * 21 + 8 + (Math.random() - .5) * 26 * Math.abs(u), u: -u * 18 + (Math.random() - .5) * 26, v: -v * 18 - 8, t: 0, r: 2 + Math.random() * 4 });
+  if (slam && m.s >= max - 1.5) { if (!m.hit) { m.hit = true; snd.wall(w, Math.min(1, .45 + Math.abs(old) / 360)); quake = Math.max(quake, Math.min(.5, Math.abs(old) / 480)); } } else if (m.s < max - 10) m.hit = false;
   if (m.free && Math.abs(target - m.s) < .8 && Math.abs(m.v) < 26) land(m);
 }
 /** the finger is lifted: the stone goes on to the cell that was asked, a third of the way is enough, or back to where it stood */
 function release(m) { m.c = Math.max(0, Math.min(m.n, Math.floor(m.want / C + .66))); m.free = true; m.lim = m.n * C; m.want = m.c * C; }
-function land(m) { if (drag !== m) return; drag = null; snd.stop(); if (!m.c) { swing(); return; } const old = at, z = at.slice(); for (let q = 0; q < m.c; q++) z[m.i] = step(z[m.i], m.d); at = z; if (!m.hit) { snd.settle(HEAVY[m.i]); quake = Math.max(quake, .08); } commit(old, lamp); }
+function land(m) { if (drag !== m) return; drag = null; snd.stop(); if (!m.c) { swing(); return; } const old = at, z = at.slice(); for (let q = 0; q < m.c; q++) z[m.i] = step(z[m.i], m.d); at = z; if (!m.hit) { snd.settle(HEAVY[m.i]); quake = Math.max(quake, .12 * HEAVY[m.i]); } commit(old, lamp); }
 /** something else is asked while a stone or the lamp is on its way: the move is done now, and the eye sees the rest of it run quickly */
 const rush = () => { if (drag && !drag.free) release(drag); if (drag) land(drag); if (turn !== null) { const l = turn; turn = null; haste = true; snd.stop(); snd.lamp(); setLamp(l); } };
 function setLamp(l) { const o = lamp; lamp = l; commit(at, o); }
@@ -69,7 +71,7 @@ cv.onpointermove = e => {
 cv.onpointerup = cv.onpointercancel = e => { if (e.pointerId !== pid) return; pid = null; press = null; if (lampHold) { const [u, v] = lampXY(lampHold.a), p = (u - CXR) / (W * C / 2 + 17), q = (v - CYR) / (H * C / 2 + 17), l = Math.abs(p) > Math.abs(q) ? (p > 0 ? 1 : 3) : q > 0 ? 2 : 0; lampHold = null; turn = l === lamp ? null : l; } if (drag && !drag.free) release(drag); wake(); };
 /* ---------- one frame ---------- */
 function tick(now) {
-  raf = 0; const dt = Math.max(.004, Math.min(.034, (now - last) / 1000)); last = now; let live = false;
+  raf = 0; if (!st) return; const dt = Math.max(.004, Math.min(.034, (now - last) / 1000)); last = now; let live = false;
   if (drag) { pushStep(drag, dt); live = true; }
   // a stone that is not in the hand runs quickly to where the rules say it stands: after an undo, or when the next one was already pushed
   pos.forEach((q, i) => { if (drag?.i === i) return; const u = cx(at[i]) - q[0], v = cy(at[i]) - q[1]; if (!u && !v) return; const f = Math.hypot(u, v) < .6 || calm.matches ? 1 : 1 - Math.exp(-dt * 19); q[0] += u * f; q[1] += v * f; live = true; });
@@ -77,7 +79,7 @@ function tick(now) {
   if (!drag && lean) { lean *= Math.max(0, 1 - dt * 8); if (Math.abs(lean) < .01) lean = 0; live = true; }
   const dk = (doorWas ? 1 : 0) - doorK; if (Math.abs(dk) > .01) { doorK += Math.sign(dk) * Math.min(Math.abs(dk), dt * 3.2); live = true; }
   for (const p of dust) { p.t += dt * 1.7; p.x += p.u * dt; p.y += p.v * dt; } dust = dust.filter(p => p.t < 1); shakes = shakes.map(v => Math.max(0, v - dt * 3.4)); quake = Math.max(0, quake - dt * 3.2); if (dust.length || quake || shakes.some(Boolean)) live = true;
-  if (glow) { if (now - glow.t > 3000) glow = null; live = true; } if (deny) { if (now - deny.t > 900) deny = null; live = true; }
+  if (glow) { if (now - glow.t > 3000) glow = null; live = true; } if (deny) { if (now - deny.t > 1400) deny = null; live = true; }
   draw(now); if (live) wake();
 }
 /* ---------- drawing: the parts of STATUES ART R01, the shadow by code alone ---------- */
@@ -98,6 +100,8 @@ const sym = (i, x, y, r) => { g.beginPath(); if (i === 0) g.arc(x, y, r, 0, 7); 
 const cell = (n, p, a = 1) => { if (a <= 0) return; g.globalAlpha = a; g.drawImage(art[n], cx(p) - 30, cy(p) - 30, 60, 60); g.globalAlpha = 1; };
 /** does this statue hide an engraving, an eye or the tip of a shadow in the row behind it? */
 function hides(i, cur, ok, dx, dy) { const [x, y] = pos[i], over = (u, v) => Math.abs(u - x) < 40 && v < y - 20 && v > y + FOOT - TALL[i] - 6; if (st.goal.some((p, j) => !ok[j] && over(cx(p), cy(p))) || (st.gate >= 0 && over(cx(st.eye), cy(st.eye)))) return true; return pos.some(([a, b], j) => j !== i && !ok[j] && over(a + dx * LONG[j] * C, b + dy * LONG[j] * C) && (!still() || shadow(st, cur, j, lamp).tip >= 0)); }
+/** two footprints, looking the way of the push */
+function feet(x, y, d, c, n) { g.save(); g.translate(x, y); g.rotate(d * Math.PI / 2); g.fillStyle = c; for (const k of [-1, 1]) { const v = (n + (k > 0 ? 1 : 0)) % 2 ? -4 : 3; g.beginPath(); g.ellipse(k * 7, v - 3, 4.4, 6.4, k * .12, 0, 7); g.ellipse(k * 6.4, v + 7, 3.2, 3.6, 0, 0, 7); g.fill(); } g.restore(); }
 function draw(now) {
   const nt = night(), H0 = halls[nt ? 'night' : 'day'], jx = calm.matches ? 0 : Math.sin(now / 17) * quake * 4, jy = calm.matches ? 0 : Math.cos(now / 13) * quake * 4; g.setTransform(k, 0, 0, k, 0, 0); g.fillStyle = nt ? '#26282c' : '#d5c39c'; g.fillRect(0, 0, innerWidth, innerHeight); if (!ready || !H0) return; g.imageSmoothingQuality = 'high';
   const base = () => g.setTransform(k * sc, 0, 0, k * sc, k * (ox + jx), k * (oy + jy)); base();
@@ -125,7 +129,10 @@ function draw(now) {
     const tilt = calm.matches || i !== leanI ? 0 : -lean * DX[leanD] * .06; if (tilt) { g.save(); g.translate(x, y + 25); g.rotate(tilt); g.translate(-x, -y - 25); }
     if (fade[i] > 0) { g.drawImage(ghost[i], x - WIDE / 2, y + FOOT - h, WIDE, h); g.globalAlpha = 1 - fade[i]; } if (fade[i] < 1) g.drawImage(art['statue_' + KIND[i]], x - WIDE / 2, y + FOOT - h, WIDE, h); g.globalAlpha = 1; if (tilt) g.restore(); }]));
   things.sort((a, b) => a[0] - b[0]).forEach(q => q[1]());
-  if (deny) { const e = (now - deny.t) / 900, s = deny.why === 'behind' ? 1 : -1, x = cx(at[deny.i]) - DX[deny.d] * 42 * s, y = cy(at[deny.i]) - DY[deny.d] * 42 * s; g.lineCap = 'round'; for (const [c, w] of [[`rgba(255,246,226,${1 - e})`, 10], [`rgba(206,40,22,${1 - e})`, 6]]) { g.strokeStyle = c; g.lineWidth = w; g.beginPath(); g.moveTo(x - 9, y - 9); g.lineTo(x + 9, y + 9); g.moveTo(x + 9, y - 9); g.lineTo(x - 9, y + 9); g.stroke(); } }
+  // where the one who pushes stands: his steps while the stone moves, and a marked place when there is no room for him
+  if (drag && drag.s > 6 && !busy) feet(pos[drag.i][0] - DX[drag.d] * 47, pos[drag.i][1] - DY[drag.d] * 47, drag.d, nt ? 'rgba(255,232,180,.75)' : 'rgba(70,42,18,.62)', Math.floor(drag.s / 15));
+  if (press && !drag && press.i !== undefined && !over) for (let d = 0; d < 4; d++) { if (!reach(st, at, lamp, press.i, d).n) continue; const [u, v] = pos[press.i]; g.save(); g.translate(u + DX[d] * 41, v + DY[d] * 41); g.rotate(d * Math.PI / 2); g.beginPath(); g.moveTo(-9, 5); g.lineTo(0, -6); g.lineTo(9, 5); g.lineCap = g.lineJoin = 'round'; g.strokeStyle = '#4a2f10'; g.lineWidth = 8; g.stroke(); g.strokeStyle = '#ffdc5c'; g.lineWidth = 4.5; g.stroke(); g.restore(); }
+  if (deny) { const e = Math.max(0, (now - deny.t - 700) / 700), far = deny.why === 'behind', s = far ? 1 : -1, r = far && deny.p < 0 ? 40 : far ? C : 42, x = cx(at[deny.i]) - DX[deny.d] * r * s, y = cy(at[deny.i]) - DY[deny.d] * r * s; if (far) { g.globalAlpha = Math.max(0, 1 - e); if (deny.p >= 0) { g.fillStyle = 'rgba(206,40,22,.26)'; g.fillRect(x - 29, y - 29, 58, 58); g.strokeStyle = '#fff6e2'; g.lineWidth = 4.5; g.strokeRect(x - 27, y - 27, 54, 54); g.strokeStyle = '#ce2816'; g.lineWidth = 2.5; g.strokeRect(x - 27, y - 27, 54, 54); } g.globalAlpha = 1; } g.lineCap = 'round'; for (const [c, w] of [[`rgba(255,246,226,${Math.max(0, 1 - e)})`, 9], [`rgba(206,40,22,${Math.max(0, 1 - e)})`, 5.5]]) { g.strokeStyle = c; g.lineWidth = w; g.beginPath(); g.moveTo(x - 9, y - 9); g.lineTo(x + 9, y + 9); g.moveTo(x + 9, y - 9); g.lineTo(x - 9, y + 9); g.stroke(); } }
   const lr = g.createRadialGradient(lx, ly, 2, lx, ly, 46); lr.addColorStop(0, 'rgba(255,214,110,.85)'); lr.addColorStop(1, 'rgba(255,190,80,0)'); g.fillStyle = lr; g.fillRect(lx - 46, ly - 46, 92, 92); g.drawImage(art.lamp, lx - 24, ly - 24, 48, 48);
   if (!log.length && calmLamp) { g.strokeStyle = nt ? 'rgba(255,226,150,.9)' : 'rgba(120,72,14,.85)'; g.lineWidth = 2.5; g.setLineDash([5, 6]); g.beginPath(); g.arc(lx, ly, 27, 0, 7); g.stroke(); g.setLineDash([]); }
   if (glow) { const e = (now - glow.t) / 800 % 1; g.fillStyle = '#ffdc5c'; g.strokeStyle = '#4a2f10'; g.lineWidth = 2; const G = read(glow.m); if (G.lamp !== undefined) { const [u, v] = lampXY(SIDE(G.lamp)); g.globalAlpha = 1 - e * .6; g.beginPath(); g.arc(u, v, 14 + e * 14, 0, 7); g.lineWidth = 9; g.stroke(); g.lineWidth = 5; g.strokeStyle = '#ffdc5c'; g.stroke(); g.globalAlpha = 1; } else { const { i, d, n } = G, [u, v] = pos[i]; g.save(); g.translate(u + DX[d] * (34 + e * (n * C - 20)), v + DY[d] * (34 + e * (n * C - 20))); g.rotate(d * Math.PI / 2); g.beginPath(); g.moveTo(0, -13); g.lineTo(12, 3); g.lineTo(5, 3); g.lineTo(5, 13); g.lineTo(-5, 13); g.lineTo(-5, 3); g.lineTo(-12, 3); g.closePath(); g.fill(); g.stroke(); g.restore(); } }
