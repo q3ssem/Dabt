@@ -1,5 +1,5 @@
-// موعد عند الشق: رسم مشترك بين الفصول. الغرفتان، والشخصيتان والذكريات من الكود مؤقتًا حتى يصل رسمهما.
-import * as R from './rules.mjs'; import { at as img, cast, backdrop } from './art.mjs';
+// موعد عند الشق: رسم مشترك بين الفصول. الغرفتان، والشخصيتان من رسمهما المعتمد. الذكريات من الكود مؤقتًا.
+import * as R from './rules.mjs'; import { art, at as img, cast, backdrop } from './art.mjs';
 export const C = 50, X0 = 40, TOP = [130, 412], INK = '#3a2210', DN = nt => nt ? '_night' : '_day', xy = (r, c) => [X0 + (c % R.W + .5) * C, TOP[r] + ((c / R.W | 0) + .5) * C];
 /** أي غرفة وخانة تحت الإصبع، أو فراغ */
 export const cellAt = (x, y) => { for (const r of [0, 1]) { const a = Math.floor((x - X0) / C), b = Math.floor((y - TOP[r]) / C); if (a >= 0 && b >= 0 && a < R.W && b < R.H) return [r, b * R.W + a]; } return null; };
@@ -30,13 +30,8 @@ export const halo = (g, x, y, z, c, a) => { const q = g.createRadialGradient(x, 
 export const text = (g, t, x, y, px, c, line) => { g.font = `700 ${px}px Tajawal,"Geeza Pro",Tahoma,sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; if (line) { g.lineJoin = 'round'; g.strokeStyle = line; g.lineWidth = px * .28; g.strokeText(t, x, y); } g.fillStyle = c; g.fillText(t, x, y); };
 /** شخص واقف، القدمان عند (0، 17). f اتجاه الوجه، w طور المشي، ghost طيف الآخر */
 export function person(g, r, f, w, ghost) {
-  const s = Math.sin(w) * 4.5, up = Math.abs(Math.cos(w)) * (w ? 1.6 : 0); g.save(); g.scale(f * 1.12, 1.12); g.lineJoin = g.lineCap = 'round'; if (ghost) { g.globalAlpha *= ghost; g.shadowColor = r ? '#9ff0ff' : '#ffd98a'; g.shadowBlur = 14; }
-  const P = (c, d, lw = 1.5) => { const p = new Path2D(d); g.fillStyle = c; g.fill(p); g.strokeStyle = INK; g.lineWidth = lw; g.stroke(p); };
-  if (!ghost) { g.fillStyle = 'rgba(20,10,4,.34)'; g.beginPath(); g.ellipse(2, 16, 13, 4.6, 0, 0, 7); g.fill(); }
-  g.strokeStyle = r ? '#2a3a4c' : '#6b4327'; g.lineWidth = 5; g.beginPath(); g.moveTo(-3, 5); g.lineTo(-3 - s, 14); g.moveTo(3, 5); g.lineTo(3 + s, 14); g.stroke(); g.translate(0, -up);
-  if (!r) { P('#f4ead4', 'M-6 -12 C-8 -2 -12 6 -12 11 Q0 15 12 11 C12 6 8 -2 6 -12Z'); P('#1f9a90', 'M-8 -13 Q0 -17 8 -13 L10 -1 Q4 3 -1 -2 L-9 4 Q-11 -5 -8 -13Z'); P('#f2c79f', 'M-6 -23 a6.6 7 0 1 0 13 0 a6.6 7 0 1 0 -13 0'); P('#5b3118', 'M-7 -20 C-11 -31 -2 -36 5 -32 C9 -30 9 -26 7 -25 C2 -28 -2 -27 -3 -21 Q-3 -16 -6 -15Z'); P('#5b3118', 'M-12 -31 a4.4 4.4 0 1 0 8.6 0 a4.4 4.4 0 1 0 -8.6 0'); }
-  else { P('#34526f', 'M-8 -13 Q0 -17 8 -13 L10 9 Q0 13 -10 9Z'); P('#e9dcc0', 'M-1 -14 L5 -14 L3 -4Z', 1); P('#c8553d', 'M-7 -14 Q0 -10 8 -14 L8 -10 Q0 -6 -7 -10Z'); P('#eab98d', 'M-6 -23 a6.6 7 0 1 0 13 0 a6.6 7 0 1 0 -13 0'); P('#2b1c14', 'M-7 -22 C-9 -32 0 -34 6 -31 C10 -28 8 -25 7 -25 C3 -27 -2 -27 -3 -21Z'); P('#2b1c14', 'M-3 -20 Q0 -17 7 -20 Q8 -14 3 -13 Q-3 -13 -4 -18Z', 1); }
-  g.fillStyle = INK; g.beginPath(); g.arc(4.2, -23, 1.15, 0, 7); g.fill(); g.restore();
+  const i = art[r ? 'fadi_stand' : 'layan_stand'], h = 74, z = h / i.height, s = w ? Math.sin(w) : 0; if (!ghost) { g.fillStyle = 'rgba(20,10,4,.36)'; g.beginPath(); g.ellipse(1, 16, 14, 4.8, 0, 0, 7); g.fill(); }
+  g.save(); g.translate(0, 17); g.scale(f, 1); if (w) { g.rotate(s * .045 + .03); g.translate(0, -Math.abs(Math.cos(w)) * 2.2); } if (ghost) { g.globalAlpha *= ghost; g.shadowColor = r ? '#9ff0ff' : '#ffd98a'; g.shadowBlur = 14; } else { g.shadowColor = 'rgba(255,246,214,.85)'; g.shadowBlur = 7; } g.scale(1.32, 1); g.drawImage(i, -i.width * z / 2, -h, i.width * z, h); g.restore();
 }
 /** أيقونات الذكريات في مربع 24 */
 export const ICON = {
