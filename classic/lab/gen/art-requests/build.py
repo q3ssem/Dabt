@@ -2,16 +2,14 @@ import asyncio,base64,csv,io,os,shutil,json,zipfile
 from playwright.async_api import async_playwright
 from PIL import Image
 from data import D,cen,CEN,rect,circ,line,path,doorp
-OUT='/home/claude/work/art/out/';ORDER=['manor','cube','twins','seals','box','drum','chandelier']
+OUT='/home/claude/work/art/out/';ORDER=['manor','cube','twins','seals','box']
 V={ # رسم فوق دليل المواضع بإحداثيات اللعبة: (svg, تسمية, x, y)
 'manor':[(rect(38,212,354,424),'غرف بيت 4 طبقات: \u2066x 38–392, y 212–636\u2069',215,205),(rect(12,122,406,528,'h'),'هيكل house4: أعلى الصورة y = 122',215,118),(line(-95,650,525,650,s='h'),'ground: حافتها العليا y = 650 (وفي بيت 3 طبقات 585)',215,672)],
 'cube':[(rect(23,128,384,591.4),'البلاط 6×11: \u2066x 23–407, y 128–719\u2069. الخانة 64×53.76',215,121)],
 'twins':[(rect(28,118,374,274),'room_a: \u2066x 28–402, y 118–392\u2069',215,110),(rect(28,400,374,274),'room_b: \u2066x 28–402, y 400–674\u2069',215,694)],
-'snakes':[(rect(15,185,400,430,'h'),'مساحة اللوح بين المراحل: \u2066x 8–422, y 154–646\u2069',215,146),(rect(8,154,414,492),'',0,0)],
 'seals':[(path(doorp),'فتحة الباب واللوح: \u2066x 22–408, y 128–682\u2069',215,120)]+[(circ(round(cen(i)[0],1),round(cen(i)[1],1),94,'h')+circ(round(cen(i)[0],1),round(cen(i)[1],1),132),f'\u2066x {cen(i)[0]:.0f}, y {cen(i)[1]:.1f}\u2069',cen(i)[0]+[0,-38,38][i],cen(i)[1]+[0,14,-10][i]) for i in range(3)]+[(circ(215,190,52),'الخريطة: \u2066x 215, y 190, r 52\u2069',215,250)],
 'box':[(rect(23,208,384,384),'الصندوق: \u2066x 23–407, y 208–592\u2069',215,202),(circ(215,400,249.5),'القرص: \u2066x 215, y 400, r 249.5\u2069',215,143)],
-'drum':[(rect(75,246,280,312),'الحلقات: \u2066x 75–355, y 246–558\u2069، وكل حلقة 104',215,300),(line(-95,640,525,640,s='h'),'سطح الطاولة y = 640',215,660)],
-'chandelier':[(line(-95,208,525,208,s='h'),'المستوى 1: y = 208',330,203),(line(-95,288,525,288,s='h'),'المستوى 2: y = 288',330,283),(line(-95,362,525,362,s='h'),'المستوى 3: y = 362',330,357),(rect(12,546,406,13),'القضيب: \u2066x 12–418, y 546–559\u2069',215,540)]}
+}
 CSS="body{margin:0;background:transparent}svg{display:block;overflow:hidden}.g{fill:none;stroke:#00b7d8;stroke-width:1}.h{fill:none;stroke:#e0218a;stroke-width:.8;stroke-dasharray:4 3}"
 CHECK='''# فحص التسليم. شغّله من مجلد الحزمة: python check_art.py ART
 import csv, sys, os
