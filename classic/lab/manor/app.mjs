@@ -5,16 +5,10 @@ const RW = 118, RH = 106, X0 = 215 - 1.5 * RW; let Y0 = 200; const at = (st, p) 
 const Z = 1.17, MX = 215, MY = 412, zoom = g => { g.translate(MX, MY); g.scale(Z, Z); g.translate(-MX, -MY); }, inX = x => MX + (x - MX) / Z, inY = y => MY + (y - MY) / Z, outX = x => MX + (x - MX) * Z, outY = y => MY + (y - MY) * Z;
 const DN = nt => nt ? '_night' : '_day', load = loader([], ['bg', 'ground', 'house3', 'house4']);
 function scene(g, B, api) {
-  const nt = api.night, st = api.st, b = { x: inX(B.x), y: inY(B.y), w: B.w / Z, h: B.h / Z }; Y0 = 412 - st.h * RH / 2 + (st.h > 3 ? 12 : 0); const HB = Y0 + st.h * RH; backdrop(g, 'bg' + DN(nt), B); sky(g, B, nt); g.save(); zoom(g);
+  const nt = api.night, st = api.st, b = { x: inX(B.x), y: inY(B.y), w: B.w / Z, h: B.h / Z }; Y0 = 412 - st.h * RH / 2 + (st.h > 3 ? 12 : 0); const HB = Y0 + st.h * RH; backdrop(g, 'bg' + DN(nt), B); g.save(); zoom(g);
   const f = Math.max(1, (215 - b.x) / 310, (b.y + b.h - HB) / 540); g.drawImage(art['ground' + DN(nt)], 215 - 310 * f, HB + 4, 620 * f, 560 * f);
   g.fillStyle = 'rgba(20,14,8,.30)'; g.beginPath(); g.ellipse(215, HB + 16, 206, 9, 0, 0, 7); g.fill(); img(g, `house${st.h}` + DN(nt), X0, Y0, { ax: 38, ay: 90 });
   const [ex] = at(st, st.exit), x = ex + LAD; const G = g.createRadialGradient(x, HB + 34, 2, x, HB + 34, 62); G.addColorStop(0, 'rgba(255,190,80,.6)'); G.addColorStop(1, 'rgba(255,170,60,0)'); g.fillStyle = G; g.fillRect(x - 62, HB - 1, 124, 96); img(g, 'cellar', x, HB + 5, { ax: 38, ay: 0 }); g.restore();
-}
-// أعلى السماء في الرسم لون واحد: نجوم وهلال ليلًا، وغيوم خفيفة نهارًا
-function sky(g, B, nt) {
-  const r = n => { const v = Math.sin(n * 91.7) * 43758.5; return v - Math.floor(v); };
-  if (nt) { for (let i = 0; i < 70; i++) { const y = B.y + r(i + 9) ** 1.4 * 330; g.fillStyle = `rgba(255,248,220,${(.75 - (y - B.y) / 520) * (.4 + r(i + 60) * .6)})`; g.beginPath(); g.arc(B.x + r(i) * B.w, y, .6 + r(i + 30) * 1.1, 0, 7); g.fill(); } const q = g.createRadialGradient(64, 92, 4, 64, 92, 62); q.addColorStop(0, 'rgba(255,240,190,.45)'); q.addColorStop(1, 'rgba(255,240,190,0)'); g.fillStyle = q; g.fillRect(0, 30, 130, 126); g.fillStyle = '#fbeec3'; g.beginPath(); g.arc(64, 92, 15, .75, 5.1); g.arc(71, 87, 12.6, 4.75, 1.15, true); g.fill(); return; }
-  for (let i = 0; i < 9; i++) { const x = B.x + r(i + 3) * B.w, y = B.y + 40 + r(i + 21) * 190, w = 60 + r(i + 40) * 90; g.save(); g.translate(x, y); g.scale(1, .24); const q = g.createRadialGradient(0, 0, 2, 0, 0, w); q.addColorStop(0, 'rgba(255,255,255,.5)'); q.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = q; g.fillRect(-w, -w, w * 2, w * 2); g.restore(); }
 }
 // الغرفة: ورقها وأثاثها، ثم إطارها، ثم أبوابها وسلالمها حسب المرحلة. تُركّب مرة وتُعاد كصورة
 let pics = {}; function pic(st, i, nt, id) {

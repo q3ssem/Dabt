@@ -12,10 +12,10 @@ const CSS = `
 .lab .hd{position:absolute;inset:max(env(safe-area-inset-top),8px) 10px auto;display:flex;align-items:center;gap:2px;z-index:2}
 .lab .hd div{flex:1;font-size:19px;line-height:1.2}.lab .hd small{display:block;font-size:14px;opacity:.88}
 .lab .hd button{display:grid;place-items:center;min-width:44px;height:44px;border-radius:14px}
-.lab .ls{padding:0 12px;font-size:16px;background:color-mix(in srgb,var(--bg) 70%,transparent)}
+.lab .ls{padding:0 12px;font-size:16px}
 .lab .ft{position:absolute;inset:auto 0 max(env(safe-area-inset-bottom),12px);display:flex;justify-content:center;gap:4px;z-index:2}
 .lab .ft button{width:72px;min-height:56px;font-size:13px;display:grid;justify-items:center;align-content:center;gap:2px}
-.lab .hd,.lab .ft{text-shadow:0 0 6px var(--bg),0 0 3px var(--bg)}
+.lab .hd{gap:6px}.lab .hd div,.lab .hd button,.lab .ft{background:color-mix(in srgb,var(--pane) 84%,transparent);box-shadow:0 1px 5px #0003}.lab .hd div{flex:0 1 auto;margin-inline-end:auto;border-radius:14px;padding:3px 12px 4px}.lab .ft{inset-inline:0;width:max-content;max-width:calc(100% - 16px);margin:auto;border-radius:20px;padding:0 6px}
 .lab .say{position:absolute;inset:calc(max(env(safe-area-inset-top),8px) + 50px) 14px auto;text-align:center;opacity:0;transition:opacity .25s;pointer-events:none;z-index:3}
 .lab .say span{display:inline-block;background:#1d1712f2;color:#fff1d2;padding:7px 16px;border-radius:18px;font-size:15px}
 .lab .win{position:absolute;inset:auto 14px max(env(safe-area-inset-bottom),14px);max-width:400px;margin:auto;background:var(--pane);border-radius:20px;padding:16px 18px;z-index:4;box-shadow:0 10px 40px #0008}

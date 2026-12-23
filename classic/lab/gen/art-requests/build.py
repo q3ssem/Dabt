@@ -4,7 +4,7 @@ from PIL import Image
 from data import D,cen,CEN,rect,circ,line,path,doorp
 OUT='/home/claude/work/art/out/';import sys
 ORDER=sys.argv[1:] or ['manor','cube','twins','seals','box','gears','meet']
-V={'meet':[(rect(40,130,350,250),'بيت ليان: \u2066x 40–390, y 130–380\u2069',215,122),(rect(40,412,350,250),'بيت يوسف: \u2066x 40–390, y 412–662\u2069',215,680)], # رسم فوق دليل المواضع بإحداثيات اللعبة: (svg, تسمية, x, y)
+V={'meet':[(rect(40,130,350,250),'بيت ليان: \u2066x 40–390, y 130–380\u2069',215,122),(rect(40,412,350,250),'بيت فادي: \u2066x 40–390, y 412–662\u2069',215,680)], # رسم فوق دليل المواضع بإحداثيات اللعبة: (svg, تسمية, x, y)
 'gears':[(rect(20,128,390,510),'الباب: \u2066x 20–410, y 128–638\u2069',215,300),(rect(6,114,418,538,'h'),'إطار الخزنة: \u2066x 6–424, y 114–652\u2069',215,108),(rect(14,657,402,116),'درج التروس: \u2066x 14–416, y 657–773\u2069',215,672),(''.join(rect(x,y-9,28,18,'h') for x in(0,402) for y in(220,383,546)),'المزاليج: y 220 و383 و546',215,400)],
 'manor':[(rect(38,212,354,424),'غرف بيت 4 طبقات: \u2066x 38–392, y 212–636\u2069',215,205),(rect(12,122,406,528,'h'),'هيكل house4: أعلى الصورة y = 122',215,118),(line(-95,650,525,650,s='h'),'ground: حافتها العليا y = 650 (وفي بيت 3 طبقات 585)',215,672)],
 'cube':[(rect(23,128,384,591.4),'البلاط 6×11: \u2066x 23–407, y 128–719\u2069. الخانة 64×53.76',215,121)],
@@ -32,7 +32,7 @@ extra = [f for f in os.listdir(root) if f.endswith(".png") and f not in {r["file
 for f in extra: print("EXTRA", f)
 print("OK" if not bad else f"{bad} problems", "-", len(rows), "files expected"); sys.exit(1 if bad else 0)
 '''
-OPAQUE=lambda n:n.startswith(('bg_','cover_','scene_','face_','tile_','crack_','edge_','floor_','band_')) or n.startswith('room_') and n[5:7].isdigit() or n.startswith('block_') or n in('box_shell','frame_edge') 
+OPAQUE=lambda n:n.startswith(('bg_','cover_','scene_','face_','tile_','crack_','edge_','floor_','band_')) or n.startswith('room_') and n[5:7].isdigit() or n.startswith('block_') or n in('box_shell','frame_edge','photo') 
 def num(v):return str(int(v)) if float(v).is_integer() else f'{v:g}'
 def md(k,d,total):
     o=[f"# طلب رسم: {d['ar']}",'',f"هذا الملف كامل بذاته. عدد الملفات المطلوبة: **{total}**. القائمة الدقيقة بالبكسل في ASSETS.csv.",'','## فكرة اللغز',d['idea'],'','## الأسلوب',d['style'],'رسم يدوي غني ومصقول، بيئة واحدة وإضاءة واحدة لكل القطع. تصميم أصلي: لا شخصيات ولا شعارات ولا مشاهد من ألعاب أو مسلسلات معروفة.','','## قواعد هذا اللغز']+[f'- {r}' for r in d['rules']]

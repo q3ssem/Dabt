@@ -84,5 +84,5 @@ function make(api) {
     }
   };
 }
-export const DEF = { id: 'gears', rev: 2, title: 'خزنة التروس', won: 'انفتحت الخزنة', help: 'صل التروس حتى يدور كل قفل باتجاه سهمه', unit: 'النقلات', base: import.meta.url, sounds: ['grind', 'click', 'clack', 'clang', 'dull'], load, light: true, color: { day: '#50575b', night: '#202a3c' }, top: 112, bottom: TY + 62, wait: 2100, manual: true, stages: STAGES, rules: R, scene, make };
+export const DEF = { id: 'gears', rev: 2, title: 'خزنة التروس', won: 'انفتحت الخزنة', help: 'صل التروس حتى يدور كل قفل باتجاه سهمه', unit: 'النقلات', base: import.meta.url, sounds: ['grind', 'click', 'clack', 'clang', 'dull'], load, color: { day: '#efd9b6', night: '#1f2838' }, top: 112, bottom: TY + 62, wait: 2100, manual: true, stages: STAGES, rules: R, scene, make };
 export const run = o => start(DEF, o);

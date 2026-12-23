@@ -7,6 +7,8 @@ const WHO = ['sun', 'moon'];
 function scene(g, b, api) {
   const nt = api.night, st = api.st, d = nt ? '_night' : '_day'; backdrop(g, 'bg' + d, b);
   for (const r of [0, 1]) { const y0 = TOP[r], n = `room_${'ab'[r]}${d}`; cast(g, n, X0, y0 + 7, { ax: 12, ay: 12, a: .5 }); img(g, n, X0, y0, { ax: 12, ay: 12 });
+    // ضوء الليل: مصباح في الأولى وقمر في الثانية
+    if (nt) { g.save(); g.beginPath(); g.rect(X0, y0, 350, 250); g.clip(); g.globalCompositeOperation = 'soft-light'; const q = g.createRadialGradient(X0 + (r ? 290 : 80), y0 + 40, 10, X0 + (r ? 250 : 110), y0 + 90, 330); q.addColorStop(0, r ? 'rgba(205,235,255,1)' : 'rgba(255,205,110,1)'); q.addColorStop(.55, r ? 'rgba(150,200,255,.55)' : 'rgba(255,150,50,.6)'); q.addColorStop(1, 'rgba(10,10,30,.25)'); g.fillStyle = q; g.fillRect(X0, y0, 350, 250); g.restore(); }
     // خطوط الخانات خفيفة، تكفي لعدّ المسافة
     g.strokeStyle = nt ? 'rgba(255,255,255,.10)' : 'rgba(60,35,10,.16)'; g.lineWidth = 1; g.beginPath(); for (let i = 1; i < R.W; i++) { g.moveTo(X0 + i * C, y0); g.lineTo(X0 + i * C, y0 + 250); } for (let i = 1; i < 5; i++) { g.moveTo(X0, y0 + i * C); g.lineTo(X0 + 350, y0 + i * C); } g.stroke();
     if (st.rift !== undefined) img(g, r ? 'rift_b' : 'rift_a', ...xy(r * R.A + st.rift), { s: .94 }); st.goal.forEach((p, i) => { if ((p / R.A | 0) === r) img(g, 'goal_' + WHO[i], ...xy(p)); });
