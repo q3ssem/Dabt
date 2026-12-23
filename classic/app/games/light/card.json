@@ -1,0 +1,9 @@
+{
+  "id": "light", "name": "منارات الضوء", "brief": "أوصل لكل بلورة لونها", "world": "coast", "order": 2, "ver": "1.0.0",
+  "tags": ["منطق", "مرايا", "ضوء", "ألوان", "بلورات", "لغز", "مراحل"],
+  "uses": ["door/1", "type/1", "sound/1", "coast/1"],
+  "looks": { "modern": "الحديث" },
+  "save": 1, "label": { "count": "done", "of": 12 },
+  "from": [{ "key": "coast-puzzles:v1", "when": { "set": 2 }, "take": { "done": "done.light", "half": "half.light", "tips": "tips.light", "seen": "seen.light" } }],
+  "limit": { "kb": 600, "openMs": 2000 }
+}

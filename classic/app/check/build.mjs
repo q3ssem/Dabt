@@ -9,7 +9,7 @@ import { createHash } from 'node:crypto'; import { dirname, join, normalize, rel
 const root = join(dirname(fileURLToPath(import.meta.url)), '..'), args = process.argv.slice(2), has = a => args.includes(a), after = a => { const i = args.indexOf(a), o = []; if (i >= 0) for (let k = i + 1; k < args.length && !args[k].startsWith('--'); k++) o.push(args[k]); return o; };
 const read = p => readFileSync(join(root, p), 'utf8'), walk = d => existsSync(join(root, d)) ? readdirSync(join(root, d)).sort().flatMap(f => { const p = join(d, f); return statSync(join(root, p)).isDirectory() ? walk(p) : f.startsWith('.') ? [] : [p]; }) : [];
 const hash = b => createHash('sha256').update(b).digest('hex').slice(0, 12), hashOf = p => hash(readFileSync(join(root, p))), hashAll = d => hash((statSync(join(root, d)).isDirectory() ? walk(d) : [d]).map(p => p + hashOf(p)).join());
-const bad = [], warn = [], KEEP = /(^|\/)(check\.js|log\.md|icon\.js|shots\.json)$/; // in the folder, not on the phone
+const bad = [], warn = [], KEEP = /(^|\/)(check\.js|log\.md|icon\.js|badge\.webp|shots\.json)$/; // in the folder, not on the phone
 
 /* ---------- approved things stay as they are ---------- */
 const LOCK = 'check/locks.json', locks = existsSync(join(root, LOCK)) ? JSON.parse(read(LOCK)) : {}; for (const p of after('--unlock')) delete locks[p]; for (const p of after('--lock')) locks[p] = hashAll(p); if (has('--lock') || has('--unlock')) writeFileSync(join(root, LOCK), JSON.stringify(locks, null, 1) + '\n');

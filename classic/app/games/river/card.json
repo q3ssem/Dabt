@@ -1,0 +1,9 @@
+{
+  "id": "river", "name": "معدّية الحبل", "brief": "اعبر بالجميع إلى الضفة البعيدة", "world": "city", "order": 4, "ver": "1.0.0",
+  "tags": ["منطق", "طوف", "حيوانات", "توازن", "وزن", "لغز", "مراحل"],
+  "uses": ["door/1", "type/1", "sound/1", "city/1"],
+  "looks": { "modern": "الحديث" },
+  "save": 1, "label": { "count": "done", "of": 30 },
+  "from": [{ "key": "classic-puzzles:v1", "take": { "done": "done.river", "mid": "mid.river", "seen": "seen.river" } }],
+  "limit": { "kb": 5200, "openMs": 2000 }
+}
