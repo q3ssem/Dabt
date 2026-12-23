@@ -28,7 +28,7 @@ const PNG = {}, png = n => { const i = PNG[n] ||= Object.assign(new Image(), { s
 const DRAWN = {
   canopy: g => { const i = png('prop_umbrella'); if (!i) return false; g.drawImage(i, 0, 0, 480, 312, -64, -74, 128, 83.2); return true; },
   umbrella: g => { const i = png('prop_umbrella'); if (!i) return false; g.drawImage(i, -60, -60, 120, 120); return true; },
-  clock: (g, v) => { const a = png('prop_clock'), h = png('hand_hour'), m = png('hand_min'); if (!a || !h || !m) return false; g.drawImage(a, -56, -56, 112, 112); g.shadowColor = 'transparent'; for (const [i, r, s] of [[h, (3 + v % 1) / 12, 1.15], [m, v, 1.3]]) { g.save(); g.rotate(r * Math.PI * 2); g.scale(i === m ? s * 1.9 : s, s); g.drawImage(i, -56, -56, 112, 112); g.restore(); } return true; }
+  clock: (g, v) => { const a = png('prop_clock'), h = png('hand_hour'), m = png('hand_min'); if (!a || !h || !m) return false; g.drawImage(a, -56, -56, 112, 112); g.shadowColor = 'transparent'; for (const [i, r, s] of [[h, (3 + v % 1) / 12, 1.15], [m, v, 1.25]]) { g.save(); g.rotate(r * Math.PI * 2); g.scale(s, s); g.drawImage(i, -56, -56, 112, 112); g.restore(); } return true; }
 };
 const PIC = { photoL: 'photo_left', photoR: 'photo_right' };
 /** يرسم أي أداة أو شيء بنصف قطر z نقطة تقريبًا */
