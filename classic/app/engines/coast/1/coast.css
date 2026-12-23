@@ -7,7 +7,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 button:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:12px}
 [hidden]{display:none!important}
 .top{position:relative;height:calc(var(--sat,0px) + 172px);padding:calc(var(--sat,0px) + 14px) 18px 0;color:#fff;background:#0a5f66 center 78%/cover}
-.top::before{content:"";position:absolute;inset:0;background:linear-gradient(270deg,#0b2a308c,#0b2a3000 62%),linear-gradient(#0b2a3000 52%,#0b2a3070)}
+.top::before{content:"";position:absolute;inset:0;background:linear-gradient(270deg,#0b2a308c,#0b2a3000 62%),linear-gradient(#0b2a3000 40%,#0b2a3099 85%)}
 .top::after{content:"";position:absolute;inset:auto 0 -1px;height:24px;background:var(--bg);border-radius:24px 24px 0 0}
 .top>*{position:relative;z-index:1}
 .top .r{display:flex;justify-content:space-between;align-items:center}

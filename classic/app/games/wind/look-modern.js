@@ -4,7 +4,6 @@ import { $, clamp, wait, snd, buzz, still, scene, el, im, pic, say, tool, muteTo
 import { D, fly } from './rules.js';
 const X = 35, Y = 122, C = 60, cx = q => X + (q % 6 + .5) * C, cy = q => Y + ((q / 6 | 0) + .5) * C;
 export default {
-  cover: 'wind',
   /** one stage on the stage. ui: words, the kept half-played state, the counter, the win */
   create(st, idx, ui) {
     const t = scene('wind'), mid = ui.mid, NS = 'http://www.w3.org/2000/svg';

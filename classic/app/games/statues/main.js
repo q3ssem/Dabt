@@ -4,6 +4,6 @@ document.documentElement.style.setProperty('--sat', `max(env(safe-area-inset-top
 document.body.insertAdjacentHTML('afterbegin', `<canvas id="c"></canvas><div id="ld">${T.wait}</div>
 <header><div><span id="t"></span><small id="n"></small></div><button id="hm" aria-label="${T.home}"></button><button id="ls">${T.stages}</button><button id="th" aria-label="${T.theme}"></button><button id="mu" aria-label="${T.sound}"></button></header>
 <div id="say" role="status"></div><footer id="f"></footer>
-<div id="pk" hidden><header><b>${T.stages}</b><button id="cl">${T.close}</button></header><div id="gr"></div></div>
+<div id="pk" hidden><header><button id="cl">${T.close}</button><h2 id="pt"></h2><p id="pn"></p></header><div id="gr"></div></div>
 <div id="win" hidden><b>${T.won}</b><p id="wp"></p><div><button id="nx">${T.next}</button><button id="ag">${T.again}</button></div></div>`);
 (await import('./look-modern.js')).default(stages, text, init);

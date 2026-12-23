@@ -1,5 +1,5 @@
 {
-  "id": "zellige", "name": "زليج الجدار", "brief": "حرّك الصفوف حتى يطابق النقش", "world": "coast", "order": 8, "ver": "1.3.0",
+  "id": "zellige", "name": "زليج الجدار", "brief": "حرّك الصفوف حتى يطابق النقش", "world": "coast", "order": 8, "ver": "1.4.0",
   "tags": ["منطق", "زليج", "نقش", "تحريك", "لغز", "مراحل"],
   "uses": ["door/1", "type/1", "sound/1", "coast/1"],
   "looks": { "modern": "الحديث" },

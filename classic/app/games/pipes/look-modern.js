@@ -4,7 +4,6 @@ import { clamp, wait, snd, buzz, still, scene, el, im, pic, say, tool, muteTool,
 import { D, SH, rot, turns, flow, solved } from './rules.js';
 const X = 35, Y = 182, C = 60, COL = ['ochre', 'teal', 'terracotta', 'wisteria', 'blue', 'pink', 'white', 'olive'];
 export default {
-  cover: 'pipes',
   /** one stage on the stage. ui: words, the kept half-played state, the counter, the win */
   create(st, idx, ui) {
     const t = scene('pipes'), dark = t === 'day', mid = ui.mid, STEP = 95;

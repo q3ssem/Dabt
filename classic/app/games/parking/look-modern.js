@@ -9,7 +9,6 @@ function dress(cars, i) { let a = i * 5, b = i * 3; return cars.map((c, k) => !k
 const EDGE_AT = { top: [0, 0], left: [0, 191], right: [216, 191] }; // three pieces on one sheet
 const EDGE = ['s01', 'market', 's03', 's04', 's05', 'flowers', 'rush', 's08', 's09', 's10', 's11', 's12', 's13', 's14', 's15', 's16', 's17', 's18', 's19', 's20', 's21', 's22', 's23', 's24', 's25', 's26', 's27', 's28', 's29', 's30'];
 export default {
-  cover: 'parking',
   /** the pictures a stage will ask for */
   ahead: (st, i) => [...dress(st.cars, i).map(n => 'car_' + n), 'pe_' + EDGE[i]],
   /** one stage on the stage. ui: words, the kept half-played state, the counter, the win */

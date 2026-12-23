@@ -1,10 +1,10 @@
 {
-  "id": "parking", "name": "موقف الميناء", "brief": "أخرج الحمراء إلى الشارع", "world": "city", "order": 1, "ver": "1.1.0",
+  "id": "parking", "name": "موقف الميناء", "brief": "أخرج الحمراء إلى الشارع", "world": "city", "order": 1, "ver": "1.2.0",
   "tags": ["منطق", "سيارات", "موقف", "طريق", "لغز", "مراحل"],
   "uses": ["door/1", "type/1", "sound/1", "city/1"],
   "looks": { "modern": "الحديث" },
   "save": 1, "label": { "count": "done", "of": 30 },
   "from": [{ "key": "classic-puzzles:v1", "when": { "parkSet": 2 }, "take": { "done": "done.parking", "mid": "mid.parking", "seen": "seen.parking" } }],
-  "limit": { "kb": 5900, "openMs": 2000 },
+  "limit": { "kb": 6300, "openMs": 2000 },
   "logo": ["drive", 50, 64]
 }

@@ -16,8 +16,9 @@ body{margin:0}
 .lab .say span{display:inline-block;background:#1d1712f2;color:#fff1d2;padding:7px 16px;border-radius:18px;font-size:15px}
 .lab .win{position:absolute;inset:auto 14px max(var(--sab,0px),14px);max-width:400px;margin:auto;background:var(--pane);border-radius:20px;padding:16px 18px;z-index:4;box-shadow:0 10px 40px #0008}
 .lab .win p{margin:2px 0 12px;font-weight:400}.lab .win b{font-size:23px}.lab .win div{display:flex;gap:8px}.lab .win button{flex:1;min-height:48px;border-radius:14px;box-shadow:inset 0 0 0 2px #a08c6888}.lab .win .nx{background:var(--sea);color:var(--on);box-shadow:none}
-.lab .pk{position:absolute;inset:0;z-index:6;background:var(--bg);padding:max(var(--sat,0px),14px) 16px 16px}
-.lab .pk header{display:flex;justify-content:space-between;align-items:center;font-size:24px}.lab .pk header button{min-height:44px;font-size:17px}
+.lab .pk{position:absolute;inset:0;z-index:6;background:var(--bg);padding:0 16px calc(var(--sab,0px) + 16px);overflow-y:auto}
+.lab .pk header{position:relative;height:calc(var(--sat,0px) + 172px);margin:0 -16px;padding:calc(var(--sat,0px) + 14px) 18px 0;color:#fff;background:#0a5f66 center 78%/cover}.lab .pk header::after{content:"";position:absolute;inset:auto 0 -1px;height:24px;background:var(--bg);border-radius:24px 24px 0 0}
+.lab .pk header button{display:block;margin-right:auto;min-width:44px;height:44px;padding:0 16px;border-radius:22px;background:#06262ccc;font-size:17px;font-weight:700}.lab .pk h2{margin:16px 0 0;font-size:32px;line-height:1.1;text-shadow:0 2px 10px #000a}.lab .pk p{margin:4px 0 0;font-size:16px;text-shadow:0 1px 6px #000c}
 .lab .gr{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}.lab .gr button{height:104px;font-size:28px;border-radius:18px;display:grid;place-content:center;line-height:1.2;background:#0000000f}.lab .gr small{font-size:14px;min-height:19px}.lab .gr [aria-pressed=true]{background:var(--sea);color:var(--on)}
 @media (prefers-reduced-motion:reduce){.lab *{transition:none!important}}
 /* the size of the words, larger buttons, and the left hand */

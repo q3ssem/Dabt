@@ -14,9 +14,11 @@ header{position:absolute;inset:max(var(--sat,0px),8px) 10px auto;display:flex;al
 header div{flex:1;font-size:19px;line-height:1.2}header small{display:block;font-size:14px;opacity:.85}
 header button{display:grid;place-items:center;min-width:44px;height:44px;border-radius:22px;font-size:18px}
 #ls{padding:0 12px;font-size:16px}
-#pk{position:absolute;inset:0;z-index:6;background:var(--bg);padding:max(var(--sat,0px),14px) 16px max(var(--sab,0px),16px);display:flex;flex-direction:column;gap:14px}
-#pk header{position:static;justify-content:space-between}#pk header b{font-size:24px}
-#gr{flex:1;display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;gap:8px;max-height:620px}
+#pk{position:absolute;inset:0;z-index:6;background:var(--bg);padding:0 16px max(var(--sab,0px),16px);display:flex;flex-direction:column;gap:14px;overflow-y:auto}
+#pk header{position:relative;inset:auto;display:block;flex:none;height:calc(var(--sat,0px) + 172px);margin:0 -16px;padding:calc(var(--sat,0px) + 14px) 18px 0;color:#fff;text-shadow:none;background:linear-gradient(270deg,#0b2a308c,#0b2a3000 62%),linear-gradient(#0b2a3000 40%,#0b2a3099 85%),url(art/cover.webp) #0a5f66 center 78%/cover}:root[data-t=night] #pk header{background-image:linear-gradient(270deg,#0b2a308c,#0b2a3000 62%),linear-gradient(#0b2a3000 40%,#0b2a3099 85%),url(art/cover-n.webp)}
+#pk header::after{content:"";position:absolute;inset:auto 0 -1px;height:24px;background:var(--bg);border-radius:24px 24px 0 0}
+#pk header button{display:block;margin-right:auto;height:44px;padding:0 16px;background:#06262ccc;font-size:17px;font-weight:700}#pk h2{margin:16px 0 0;font-size:32px;line-height:1.1;text-shadow:0 2px 10px #000a}#pk p{margin:4px 0 0;font-size:16px;text-shadow:0 1px 6px #000c}
+#gr{flex:1;display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:minmax(64px,1fr);gap:8px;max-height:620px}
 #gr button{font-size:26px;border-radius:16px;display:grid;place-content:center;line-height:1.2}#gr small{display:block;font-size:14px;min-height:18px}
 #gr button[aria-pressed=true]{background:var(--sea);color:var(--on)}
 footer{position:absolute;inset:auto 0 max(var(--sab,0px),12px);display:flex;justify-content:center;gap:4px;z-index:2}

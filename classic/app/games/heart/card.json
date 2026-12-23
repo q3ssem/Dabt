@@ -1,10 +1,10 @@
 {
-  "id": "heart", "name": "قلب المنارة", "brief": "وازن الأعمدة حتى يعود النور", "world": "coast", "order": 1, "ver": "1.1.0",
+  "id": "heart", "name": "قلب المنارة", "brief": "وازن الأعمدة حتى يعود النور", "world": "coast", "order": 1, "ver": "1.2.0",
   "tags": ["منطق", "زيت", "توازن", "فنار", "لغز", "مراحل", "قصة"],
   "uses": ["door/1", "type/1", "sound/1", "coast/1"],
   "looks": { "modern": "الحديث" },
   "save": 1, "label": { "count": "done", "of": 15 },
   "from": [{ "key": "coast-puzzles:v1", "when": { "set": 2 }, "take": { "done": "done.heart", "half": "half.heart", "tips": "tips.heart", "seen": "seen.heart" } }],
-  "limit": { "kb": 2600, "openMs": 2500 },
+  "limit": { "kb": 2800, "openMs": 2500 },
   "logo": ["spin", 49.68, 64.75]
 }

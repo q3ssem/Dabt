@@ -5,7 +5,6 @@ import { WT, FOES, THING, NEXT, foe, route } from './rules.js';
 const SEAT = [[-36, -36], [36, -36], [-36, 36], [36, 36]], HS = 77;
 const SLIM = new Set(['wolf', 'fox', 'cat', 'dog', 'sheep', 'hen', 'mouse']);
 export default {
-  cover: 'r_far',
   /** one stage on the stage. ui: words, the kept half-played state, the counter, the win */
   create(st, idx, ui) {
     const t = night() ? 'night' : 'day', sc = $('sc'); sc.textContent = ''; $('back').style.backgroundImage = `url(${pic('r_water_' + t)})`;
