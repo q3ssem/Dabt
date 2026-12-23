@@ -26,12 +26,12 @@ export function player(c, to, dice = Math.random) {
   };
 }
 /* ---------- the tune of the app itself ---------- */
-let c = null, p = null, out = null, timer = 0, now = 'home'; const want = () => settings.get('music') > 0 && !settings.get('muted') && !document.hidden, level = () => 1.6 * settings.get('music') ** 1.6;
+let c = null, p = null, out = null, timer = 0, now = 'home', playing = false; const want = () => (settings.get('tune') === 'all' || settings.get('tune') === 'menu' && !playing) && settings.get('music') > 0 && !settings.get('muted') && !document.hidden, level = () => 1.6 * settings.get('music') ** 1.6;
 export const music = {
   /** call it from a touch: phones let sound begin only then */
   wake() { if (!want()) return this.hush(); try { if (!c) { c = new (window.AudioContext || window.webkitAudioContext)(); out = c.createGain(); out.gain.value = 0; const k = c.createDynamicsCompressor(); k.threshold.value = -16; k.ratio.value = 5; out.connect(k); k.connect(c.destination); p = player(c, out); p.world(now); p.from(c.currentTime + .3); } if (c.state !== 'running') c.resume(); out.gain.setTargetAtTime(level(), c.currentTime, .6); timer ||= setInterval(() => { if (c?.state === 'running') { p.from(c.currentTime + .1); p.fill(c.currentTime + 1.6); } }, 400); } catch {} },
   hush() { if (!c) return; clearInterval(timer); timer = 0; const d = c; c = p = null; try { out.gain.setTargetAtTime(0, d.currentTime, .12); setTimeout(() => d.close(), 700); } catch {} },
-  world(id) { now = id || 'home'; p?.world(now); }, get on() { return c?.state === 'running'; }
+  world(id) { now = id || 'home'; playing = now !== 'home'; p?.world(now); want() ? c || music.wake() : music.hush(); }, get on() { return c?.state === 'running'; }
 };
 settings.on(() => { if (c) want() ? out.gain.setTargetAtTime(level(), c.currentTime, .15) : music.hush(); else if (want()) music.wake(); });
 document.addEventListener('visibilitychange', () => { document.hidden ? music.hush() : music.wake(); });
