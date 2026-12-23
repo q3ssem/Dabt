@@ -1,5 +1,6 @@
-// موعد عند الشق: قواعد الفصول السبعة. لكل فصل نوع لعب مستقل في K، والمرحلة تحدده بـ kind. الدوال العامة في آخر الملف.
+// موعد عند الشق: قواعد الفصول الاثني عشر، وخمسة منها في rules-new.mjs. لكل فصل نوع لعب مستقل في K، والمرحلة تحدده بـ kind. الدوال العامة في آخر الملف.
 // الغرفتان 7×5، والخانة نفسها في العالمين رقمها واحد. الاتجاهات: 0 فوق، 1 يمين، 2 تحت، 3 يسار
+import { NEW } from './rules-new.mjs';
 export const W = 7, H = 5, A = W * H, DX = [0, 1, 0, -1], DY = [-1, 0, 1, 0];
 const go = (c, d, h = H) => { const x = c % W + DX[d], y = (c / W | 0) + DY[d]; return x < 0 || y < 0 || x >= W || y >= h ? -1 : y * W + x; };
 const bits = x => { let n = 0; for (; x; x &= x - 1) n++; return n; };
@@ -37,7 +38,8 @@ export const K = {
   last: { ...walker((st, s, d) => {
     const t = [0, 1].map(r => go(s.w[r], r && !(d & 1) ? 2 - d : d, 9)), ok = t.map(c => c >= 0 && !st.walls.includes(c) && !s.x.includes(c)); if (ok[0] && ok[1] && t[0] === t[1]) return s; for (const r of [0, 1]) if (t[r] === s.w[1 - r]) ok[r] = false; if (!ok[0] && !ok[1]) return s;
     const w = s.w.slice(), x = s.x.slice(); let k = s.k; for (const r of [0, 1]) if (ok[r]) { x.push(w[r]); w[r] = t[r]; if (t[r] === st.mem[r]) k |= 1 << r; } return { w, b: [], k, x };
-  }), fresh: st => ({ w: st.at.slice(), b: [], k: 0, x: [] }), won: (st, s) => { const [a, b] = s.w; return s.k === 3 && (Math.abs(a - b) === W || Math.abs(a - b) === 1 && (a / W | 0) === (b / W | 0)); }, key: s => s.w.join() + '|' + s.k + '|' + s.x.slice().sort((a, b) => a - b).join() }
+  }), fresh: st => ({ w: st.at.slice(), b: [], k: 0, x: [] }), won: (st, s) => { const [a, b] = s.w; return s.k === 3 && (Math.abs(a - b) === W || Math.abs(a - b) === 1 && (a / W | 0) === (b / W | 0)); }, key: s => s.w.join() + '|' + s.k + '|' + s.x.slice().sort((a, b) => a - b).join() },
+  ...NEW
 };
 /** طريق شعاع عالم r: الخانات بالترتيب، وهل مر بنصف الصورة، وهل وصل */
 export function beam(st, s, r) { let [c, d] = st.src[r], gem = false; const path = [c]; for (let n = 0; n < 90; n++) { const t = go(c, d); if (t < 0 || st.walls[r].includes(t) || t === st.src[r][0]) return { ok: false, gem, path, out: d }; c = t; path.push(c); if (c === st.gem[r]) gem = true; if (c === st.rift) return { ok: gem, gem, path, end: true }; const m = st.mir.indexOf(c); if (m >= 0) d = ((s >> m & 1) ^ r ? [1, 0, 3, 2] : [3, 2, 1, 0])[d]; } return { ok: false, gem, path }; }
