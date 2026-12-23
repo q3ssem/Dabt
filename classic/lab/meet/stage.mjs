@@ -16,6 +16,8 @@ const CSS = `
 @media (prefers-reduced-motion:reduce){.stage *{transition:none!important}}`;
 /** ملفات كل شخصية، والكتف الذي تدور حوله أذرعها */
 const NM = { L: 'layan_', F: 'fadi_' }, PIV = { L: [.367, .54], F: [.237, .652] };
+/** أذرع الكلام موقوفة: كانت طبقة فوق الجسد فبدت ملصوقة. تعود حين تصل الأجساد المرسومة كاملة بوضعياتها */
+const POSES = false;
 /** ذراع المتكلم من معنى السطر ونبرته. لا تتكرر في سطرين متتاليين له، ولا تظهر في كل سطر */
 const armOf = (s, m, was) => { const a = m === 'angry' ? /(^|\s)(لا|لم|ليت)/.test(s) ? 'wall' : '' : m === 'sad' || m === 'tear' ? /(تُ|كنت|أنا|ني|لي)/.test(s) ? 'chest' : '' : m === 'soft' || m === 'laugh' ? s.length > 24 ? 'give' : '' : m === 'shock' ? '' : /؟/.test(s) ? 'chin' : s.length > 38 ? 'give' : ''; return a === was ? '' : a; };
 const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), mixv = (a, b, k) => a + (b - a) * k, NAME = { L: 'ليان', F: 'فادي', T: 'الشريط' }, TAU = Math.PI * 2;
@@ -29,7 +31,7 @@ export function perform(host, { title, sub = '', lines, dir = {}, snd, base, las
   const bgs = dir.place || ['scene_warm', 'scene_cold']; let W = 1, H = 1, S = 1, n = -1, raf = 0, dead = false, t = 0, prev = 0, ready = false, act = null, done, typed = 0, words = [], typing = false, finger = null, drag = [0, 0], fade = 0, flash = 0, shake = 0, darkK = dir.dark ? 1 : 0, darkT = darkK, split = split0, splitT = split0, open = .45, openT = .45, wide = 0, wideT = 0, close = 0, closeT = 0, rainOff = 0, cam = [0, 0, 1.04], lamp = [215, 300], held = null, mote = [], tap = null, sayT = 0, pause = .1;
   const who = { L: { mood: 'calm', to: 'calm', mx: 1, blink: 0, next: 1.5, talk: 0, br: 0, tilt: 0, nod: 0, x: 0, big: 1, dim: 1, gaze: [0, 0], show: 1, hop: 0, seed: 1 }, F: { mood: 'calm', to: 'calm', mx: 1, blink: 0, next: 2.6, talk: 0, br: 0, tilt: 0, nod: 0, x: 0, big: 1, dim: 1, gaze: [0, 0], show: 1, hop: 0, seed: 4 } };
   const need = new Set([...bgs, ...(dir.wide ? [].concat(dir.wide) : []), ...(dir.finale ? [dir.finale] : []), 'layan_calm', 'fadi_calm']); for (const [w, , m] of lines) if (who[w]) { need.add(`${w === 'L' ? 'layan' : 'fadi'}_${m || 'calm'}`); if (m && HEAR[m]) need.add(`${w === 'L' ? 'fadi' : 'layan'}_${HEAR[m]}`); }
-  const arms = lines.map(([w, x, m], i) => { if (!who[w]) return ''; const p = lines.slice(0, i).reverse().find(l => l[0] === w), a = armOf(x, m || 'calm', p && armOf(p[1], p[2] || 'calm', '')); if (a) need.add(`${NM[w]}arm_${a}`); return a; });
+  const arms = lines.map(([w, x, m], i) => { if (!POSES || !who[w]) return ''; const p = lines.slice(0, i).reverse().find(l => l[0] === w), a = armOf(x, m || 'calm', p && armOf(p[1], p[2] || 'calm', '')); if (a) need.add(`${NM[w]}arm_${a}`); return a; });
   for (const w of ['L', 'F']) for (const m of new Set([...need].filter(x => x.startsWith(NM[w]) && !x.includes('arm')))) need.add(m + '_shut'); if (Object.values(acts).some(a => a[0] === 'hands')) need.add('layan_arm_reach').add('fadi_arm_reach').add('hands_joined'); if (dir.layers) need.add(dir.layers + '_mid').add(dir.layers + '_front');
   const pic = (w, m) => I[`${w === 'L' ? 'layan' : 'fadi'}_${m}`] || I[`${w === 'L' ? 'layan' : 'fadi'}_calm`], mood = (w, m) => { const q = who[w]; if (q.to === m) return; q.mood = q.to; q.to = m; q.mx = 0; };
   const tone = (f, l = .1, v = .05, a = 0) => { try { snd?.tone(f, l, v, a); } catch {} }, cut = (...a) => { try { snd?.cut(...a); } catch {} };
