@@ -1,7 +1,7 @@
 // The room a game is played in: a closed frame. If what is inside breaks, the room is cleared and the house still stands.
 import { vault } from './vault.js'; import { settings } from './settings.js'; import { measure, faults } from './records.js'; import { icon } from './ui.js';
 /** a puzzle's own sign: a still half and a moving half on one picture. logo in the card: [how it moves, the point it moves round, in hundredths] */
-const logo = (c, dir) => { const [how, x, y] = c.logo, u = `background-image:url(${dir}/${c.id}/logo.webp)`; return `<div class="sign"><i style="${u}"></i><i class="mv ${how}" style="${u};transform-origin:${x}% ${y}%"></i></div>`; }, SIGHT = 650;
+const logo = (c, dir) => { const [how, x, y] = c.logo, u = `background-image:url(${dir}/${c.id}/logo.webp)`; return `<div class="sign"><i style="${u}"></i><i class="mv ${how}" style="${u};transform-origin:${x}% ${y}%"></i></div>`; }, SIGHT = 420;
 const box = document.getElementById('room'), WAIT = 15000; let now = null;
 const post = (type, body = {}) => { try { now?.frame.contentWindow?.postMessage({ core: 1, type, ...body }, '*'); } catch {} };
 export const inside = () => now?.card.id || null;

@@ -14,6 +14,12 @@
   let a = die(R.rnd() * 2 ** 32 | 0), b = die(R.rnd() * 2 ** 32 | 0);
   Math.random = () => a(); performance.now = () => T / 10; Date.now = () => Math.round(day + T / 10);
 
+  /* ---------- pictures and sounds the app already holds in memory come from there, not from the network ---------- */
+  const held = p => { if (top) return null; try { return parent.__held?.(new URL(p, location.href).href) || null; } catch { return null; } };
+  const src = Object.getOwnPropertyDescriptor(HTMLImageElement.prototype, 'src'), want = new WeakMap(), net = self.fetch.bind(self);
+  Object.defineProperty(HTMLImageElement.prototype, 'src', { ...src, set(v) { const h = held(v); if (h && h.then) { want.set(this, v); h.then(u => { if (want.get(this) === v) src.set.call(this, u || v); }, () => src.set.call(this, v)); } else { want.delete(this); src.set.call(this, h || v); } } });
+  self.fetch = (p, o) => { const h = typeof p === 'string' && !o ? held(p) : null; return h ? Promise.resolve(h).then(u => net(u || p)) : net(p, o); };
+
   /* ---------- frames and timers, one at a time and in a known order ---------- */
   const frames = new Map(), timers = new Map(), guard = f => { if (dead) return; try { f(); } catch (e) { fail(e); } };
   self.requestAnimationFrame = f => { frames.set(++fid, f); if (!driven && !dead) booked ||= R.raf(onFrame); return fid; };
@@ -88,7 +94,7 @@
       seed = r && !told ? r.seed : hand ? +q.get('seed') || 11 : (R.rnd() * 2 ** 32) >>> 0; told = 1; t0 = T; a = die(seed); b = die(seed ^ 0x9e3779b9); base = tid; log = []; size = 0; full = false;
       take = { open: copy(open), save: saved, settings: copy(door.settings), look: look || null, ver: init?.card?.ver || '', ...init?.fault ? { fault: 1 } : {} }; if (r && r.log !== undefined && !r.on) { r.on = 1; R.set(() => again(r.log ? r.log.split(',') : [], r.speed ?? 1), 30); }
     },
-    result(v) { send('result', { v: copy(v) }); }, measure(name, v) { send('measure', { name, v: copy(v) }); }, exit() { send('exit'); },
+    result(v) { send('result', { v: copy(v) }); }, /** a picture for a style: from memory when it is there */ url(p) { const h = held(p); return typeof h === 'string' ? h : p; }, measure(name, v) { send('measure', { name, v: copy(v) }); }, exit() { send('exit'); },
     on(type, f) { (calls[type] ||= []).push(f); }, step: hand ? step : undefined, get box() { return box(); }, get pace() { return { ...pace }; },
     init: null
   };

@@ -18,7 +18,7 @@ self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(refresh(
 self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
 async function serve(e, path) {
   const now = await meta('now'), h = now?.files[path]; if (path === 'app.json') return now ? new Response(JSON.stringify(now), { headers: { 'content-type': 'application/json' } }) : fetch(e.request);
-  if (!h) return fetch(e.request); const u = unit(path); if (path === u + '/index.html') { const has = await meta('has') || []; if (!has.includes(u)) { has.push(u); await meta('has', has); e.waitUntil((async () => { for (const [p, x] of Object.entries(now.files)) if (unit(p) === u) await bring(p, x).catch(() => {}); })()); } }
+  if (!h) return fetch(e.request); const u = unit(path); if (path === u + '/index.html' && (e.request.mode === 'navigate' || e.request.destination === 'iframe')) { const has = await meta('has') || []; if (!has.includes(u)) { has.push(u); await meta('has', has); e.waitUntil((async () => { for (const [p, x] of Object.entries(now.files)) if (unit(p) === u) await bring(p, x).catch(() => {}); })()); } }
   const box = await caches.open(BOX), kept = await box.match(key(h)); if (kept) return kept; try { await bring(path, h); } catch { return fetch(e.request); } return await box.match(key(h));
 }
 self.addEventListener('fetch', e => {
