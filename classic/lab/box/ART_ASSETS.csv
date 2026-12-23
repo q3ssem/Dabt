@@ -1,0 +1,34 @@
+file,width_pt,height_pt,width_px,height_px,transparent,anchor_x_pt,anchor_y_pt,group
+bg_day.png,620,1100,1860,3300,no,95,84,الخلفية
+bg_night.png,620,1100,1860,3300,no,95,84,الخلفية
+dial_day.png,520,520,1560,1560,yes,260,260,الخلفية
+dial_night.png,520,520,1560,1560,yes,260,260,الخلفية
+pointer.png,30,30,90,90,yes,15,26,الخلفية
+box_shell.png,384,384,1152,1152,no,192,192,الصندوق
+block_1.png,50,50,150,150,no,,,الصندوق
+block_2.png,50,50,150,150,no,,,الصندوق
+block_3.png,50,50,150,150,no,,,الصندوق
+block_4.png,50,50,150,150,no,,,الصندوق
+lock.png,50,50,150,150,yes,25,25,الصندوق
+lock_open.png,50,50,150,150,yes,25,25,الصندوق
+key.png,50,50,150,150,yes,25,25,القطع
+ball.png,50,50,150,150,yes,25,25,القطع
+weight_h.png,100,50,300,150,yes,50,25,القطع
+weight_v.png,50,100,150,300,yes,25,50,القطع
+weight_big.png,100,100,300,300,yes,50,50,القطع
+bottle.png,50,56,150,168,yes,25,31,القطع
+shard_1.png,18,18,54,54,yes,9,9,القطع
+shard_2.png,18,18,54,54,yes,9,9,القطع
+shard_3.png,18,18,54,54,yes,9,9,القطع
+shard_4.png,18,18,54,54,yes,9,9,القطع
+shard_5.png,18,18,54,54,yes,9,9,القطع
+shard_6.png,18,18,54,54,yes,9,9,القطع
+spill.png,60,40,180,120,yes,30,20,القطع
+button_off.png,46,46,138,138,yes,23,23,البوابة
+button_on.png,46,46,138,138,yes,23,23,البوابة
+gate_frame.png,50,50,150,150,yes,25,25,البوابة
+gate_left.png,25,50,75,150,yes,,,البوابة
+gate_right.png,25,50,75,150,yes,,,البوابة
+icon.png,88,88,264,264,yes,44,44,الأيقونة والغلاف
+cover_day.png,430,300,1290,900,no,,,الأيقونة والغلاف
+cover_night.png,430,300,1290,900,no,,,الأيقونة والغلاف
