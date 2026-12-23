@@ -2,7 +2,7 @@ import asyncio,base64,csv,io,os,shutil,json,zipfile
 from playwright.async_api import async_playwright
 from PIL import Image
 from data import D,cen,CEN,rect,circ,line,path,doorp
-OUT='/home/claude/work/art/out/';ORDER=['manor','cube','twins','snakes','seals','box','drum','chandelier']
+OUT='/home/claude/work/art/out/';ORDER=['manor','cube','twins','seals','box','drum','chandelier']
 V={ # رسم فوق دليل المواضع بإحداثيات اللعبة: (svg, تسمية, x, y)
 'manor':[(rect(38,212,354,424),'غرف بيت 4 طبقات: \u2066x 38–392, y 212–636\u2069',215,205),(rect(12,122,406,528,'h'),'هيكل house4: أعلى الصورة y = 122',215,118),(line(-95,650,525,650,s='h'),'ground: حافتها العليا y = 650 (وفي بيت 3 طبقات 585)',215,672)],
 'cube':[(rect(23,128,384,591.4),'البلاط 6×11: \u2066x 23–407, y 128–719\u2069. الخانة 64×53.76',215,121)],

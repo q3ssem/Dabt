@@ -8,7 +8,7 @@ def one(a):
     big=f.startswith(('bg_','cover_'));im.save(o,'WEBP',quality=82 if big else 88,alpha_quality=95,method=5)
     return k,f,im.size,hashlib.sha256(open(f'/home/claude/work/dl/{k}/ART/{f}','rb').read()).hexdigest(),os.path.getsize(o)
 J=[]
-for k in sys.argv[1:] or ['snakes','cube','box','twins']:
+for k in sys.argv[1:] or ['cube','box','twins']:
     os.makedirs(L+k+'/art',exist_ok=True);J+=[(k,f) for f in sorted(os.listdir(f'/home/claude/work/dl/{k}/ART'))]
 R={}
 with ThreadPoolExecutor(2) as p:
