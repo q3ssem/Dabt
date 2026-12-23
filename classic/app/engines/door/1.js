@@ -71,7 +71,7 @@
   const settle = v => { Object.assign(door.settings, v); wear(door.settings); tell('settings', v); };
   const copy = v => v === undefined ? null : JSON.parse(JSON.stringify(v));
   const door = self.door = {
-    v: 1, hand, top, settings: { theme: matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light', muted: hand, fx: 1, calm: matchMedia('(prefers-reduced-motion:reduce)').matches, haptics: true, safe: [0, 0] },
+    v: 1, hand, top, settings: { theme: matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light', muted: hand, fx: .5, calm: matchMedia('(prefers-reduced-motion:reduce)').matches, haptics: true, safe: [0, 0] },
     /** the game's own dice: the drawing never touches them, so another look gives the same round */
     rnd: () => one ? a() : b(),
     get saved() { return saved; }, get driven() { return driven; }, get taken() { return take; },

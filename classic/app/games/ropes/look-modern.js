@@ -11,7 +11,7 @@ function mini(g, S, n) { fit(g, S.w, S.h); for (let p = 0; p < S.w * S.h; p++) d
 /** where the lanterns stand at night, how far they reach, and the sky's own colour from top to bottom */
 const DUSK = { at: [[36, 752], [394, 752]], r: 380, sky: ['#3d578f', '#6d74a0', '#6f7399'] };
 export default {
-  low: 'light', scored: false,
+  low: 'dark', scored: false,
   packKey: (S, n) => n ? 'n' : 'd',
   ...scenery({ parts: PARTS, dusk: DUSK, sea: true }),
   mini,
@@ -24,11 +24,13 @@ export default {
     // a rope that is cut or let go slips off the deck instead of vanishing
     const drop = (i, cells) => { if (cells.length > 1 && !api.calm) scraps.push({ i, pts: cells.map(p => [cx(p), cy(p)]), t: performance.now() }); };
     const moor = i => { pluck[i] = performance.now(); api.snd.knot(); api.buzz(10); for (const p of st.ends[i]) b.burst(cx(p), cy(p), 7, { v: 70, r: 2.2, life: .5, col: [HUE[i][2], '#fff3d0'] }); };
+    // the other ropes give way where this one lies over them, and come back when it is drawn back
+    function weave() { const over = new Set(path[hold.i]); hold.old.forEach((full, o) => { if (o === hold.i) return; const k = full.findIndex(c => over.has(c)), z = k < 0 ? full.slice() : k < 2 ? [] : full.slice(0, k), r = path[o]; if (z.length === r.length) return; if (z.length < r.length) { drop(o, r.slice(Math.max(0, z.length - 1))); api.snd.strain(); } path[o] = z; }); }
     function add(p) {
       const q = path[hold.i], l = q.at(-1); if (p === l) return true; if (Math.abs(p % W - l % W) + Math.abs((p / W | 0) - (l / W | 0)) !== 1) return false;
-      const back = q.indexOf(p); if (back >= 0) { q.length = back + 1; api.snd.rope(back); return true; }
-      if (tied(hold.i)) return false; const e = endOf(p); if (e >= 0 && e !== hold.i) return false; const o = owner(p); if (o >= 0) { const r = path[o], k = r.indexOf(p); drop(o, r.slice(Math.max(0, k - 1))); api.snd.strain(); path[o] = r.slice(0, k); if (path[o].length < 2) path[o] = []; }
-      q.push(p); api.snd.rope(q.length); if (tied(hold.i)) moor(hold.i); return true;
+      const back = q.indexOf(p); if (back >= 0) { q.length = back + 1; api.snd.rope(back); weave(); return true; }
+      if (tied(hold.i)) return false; const e = endOf(p); if (e >= 0 && e !== hold.i) return false;
+      q.push(p); api.snd.rope(q.length); weave(); if (tied(hold.i)) moor(hold.i); return true;
     }
     function done() { const free = N - path.reduce((a, q) => a + q.length, 0); api.moves(log.length); if (complete(st, path)) { path.forEach((_, i) => pluck[i] = performance.now() + 60 * i); api.win(700); } else if (path.every((_, i) => tied(i)) && free) api.say(api.word('bare', free)); }
     return {

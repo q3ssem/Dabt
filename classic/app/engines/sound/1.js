@@ -1,5 +1,5 @@
 // sound/1: a small synthesiser woken by the first touch. A game brings its own voices and lays them over the common ones.
-const door = self.door, off = () => door.settings.muted === true, loud = () => .8 * (door.settings.fx ?? 1) ** 1.6;
+const door = self.door, off = () => door.settings.muted === true, loud = () => 1.15 * (door.settings.fx ?? .5) ** 1.6;
 export const snd = {
   ctx: null, get mute() { return off(); }, setMute(v) { door.set('muted', v); if (v) this.drop(); else this.wake(); },
   // iPhones cut the sound when the page is left and may never give the same engine back: let it go, and the next touch builds a fresh one

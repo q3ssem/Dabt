@@ -14,9 +14,9 @@ function dusk(img, lamp, D) {
   for (const [x, y] of D.at) { const w = 32 * q, h = w * lamp.height / lamp.width; g.fillStyle = 'rgba(6,10,20,.35)'; g.beginPath(); g.ellipse(X(x) + 3 * q, y * q - 2 * q, 15 * q, 5 * q, 0, 0, 7); g.fill(); g.drawImage(lamp, X(x) - w / 2, y * q - h, w, h); const v = y * q - h * .74, a = g.createRadialGradient(X(x), v, 0, X(x), v, 46 * q); a.addColorStop(0, 'rgba(255,214,130,.55)'); a.addColorStop(.35, 'rgba(255,186,96,.2)'); a.addColorStop(1, 'rgba(255,170,80,0)'); g.globalCompositeOperation = 'lighter'; g.fillStyle = a; g.fillRect(X(x) - 50 * q, v - 50 * q, 100 * q, 100 * q); g.globalCompositeOperation = 'source-over'; }
   return c;
 }
-/** the pictures of one puzzle: art/bg, art/sheet and, by the sea, art/water. `parts` says where each piece sits, `dusk` where the lanterns stand */
+/** the pictures of one puzzle: art/bg, art/sheet and, by the sea, art/water. `parts` says where each piece sits (none: the puzzle draws its own), `dusk` where the lanterns stand */
 export const scenery = ({ parts, dusk: D, sea = false }) => ({
-  async pack(S, n) { const [bg, sheet, lamp, wet] = await Promise.all([load('art/bg.webp'), load('art/sheet.webp'), n ? load(new URL('./lantern.webp', import.meta.url).href) : null, sea ? load('art/water.webp') : null]); return { bg: n ? dusk(bg, lamp, D) : bg, sheet, dim: n ? grade(sheet, '#a9b4d6') : sheet, sea: wet, map: parts }; },
+  async pack(S, n) { const [bg, sheet, lamp, wet] = await Promise.all([load('art/bg.webp'), parts ? load('art/sheet.webp') : null, n ? load(new URL('./lantern.webp', import.meta.url).href) : null, sea ? load('art/water.webp') : null]); return { bg: n ? dusk(bg, lamp, D) : bg, sheet, dim: n && sheet ? grade(sheet, '#a9b4d6') : sheet, sea: wet, map: parts }; },
   /** bring the pictures before they are asked for */
-  warm(n) { for (const f of ['art/bg.webp', 'art/sheet.webp', ...(sea ? ['art/water.webp'] : []), ...(n ? [new URL('./lantern.webp', import.meta.url).href] : [])]) load(f).catch(() => {}); }
+  warm(n) { for (const f of ['art/bg.webp', ...(parts ? ['art/sheet.webp'] : []), ...(sea ? ['art/water.webp'] : []), ...(n ? [new URL('./lantern.webp', import.meta.url).href] : [])]) load(f).catch(() => {}); }
 });

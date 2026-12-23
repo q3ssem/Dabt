@@ -14,8 +14,8 @@ export default {
   ...scenery({ parts: PARTS, dusk: DUSK, sea: true }),
   mini,
   create(b, st, api) {
-    const rock = new Uint8Array(N); st.rocks.forEach(p => rock[p] = 1); let p, log, dir, sel, run, press, glow, knock, turn;
-    const cx = q => X + (q % W + .5) * C, cy = q => Y + ((q / W | 0) + .5) * C, start = () => { p = st.boats.slice(); log = []; dir = [0, 0, 0]; sel = 0; run = press = glow = null; knock = [null, null, null]; turn = dir.map(() => ({ a: 0, z: 0, t: 0 })); }; start();
+    const rock = new Uint8Array(N); st.rocks.forEach(p => rock[p] = 1); let p, log, dir, sel, run, press, next = null, glow, knock, turn;
+    const cx = q => X + (q % W + .5) * C, cy = q => Y + ((q / W | 0) + .5) * C, start = () => { p = st.boats.slice(); log = []; dir = [0, 0, 0]; sel = 0; run = press = next = glow = null; knock = [null, null, null]; turn = dir.map(() => ({ a: 0, z: 0, t: 0 })); }; start();
     const won = () => p[0] === st.goal[0] && (st.goal.length < 2 || p[1] === st.goal[1]);
     const heel = (j, now) => { const o = turn[j]; return o.a + (o.z - o.a) * (api.calm ? 1 : settle((now - o.t) / 1000, 1.7, .42)); }, head = (j, d) => { const now = performance.now(), a = heel(j, now), z = d * Math.PI / 2; turn[j] = { a, z: a + Math.atan2(Math.sin(z - a), Math.cos(z - a)), t: now }; };
     // what stopped the boat decides the sound, the spray and who rocks
@@ -36,9 +36,9 @@ export default {
       idle: true, par: st.par, moves: () => log.length, reset: start, state: () => ({ p, log, dir }), load(s) { p = s.p; log = s.log; dir = s.dir; turn = dir.map(d => ({ a: d * Math.PI / 2, z: d * Math.PI / 2, t: 0 })); },
       teach() { const m = st.sol[0], j = m >> 2, d = m & 3, x = cx(p[j]), y = cy(p[j]); sel = j; return [[x, y], [x + DX[d] * 62, y + DY[d] * 62]]; }, 
       down(x, y) { if (api.busy()) return; const j = near(x, y); if (j >= 0) sel = j; press = { x, y, u: 0, v: 0 }; },
-      move(x, y) { if (!press || api.busy() || run) return; const u = x - press.x, v = y - press.y; press.u = u; press.v = v; if (Math.max(Math.abs(u), Math.abs(v)) < 15) return; press = null; go(sel, Math.abs(u) > Math.abs(v) ? (u > 0 ? 1 : 3) : v > 0 ? 2 : 0); },
+      move(x, y) { if (!press || api.busy()) return; const u = x - press.x, v = y - press.y; press.u = u; press.v = v; if (Math.max(Math.abs(u), Math.abs(v)) < 15) return; press = null; const d = Math.abs(u) > Math.abs(v) ? (u > 0 ? 1 : 3) : v > 0 ? 2 : 0; if (run) next = [sel, d]; else go(sel, d); }, // a pull made while a boat still sails waits for it
       up() { press = null; },
-      undo() { if (run || !log.length) return; const [j, q, d] = log.pop(); p[j] = q; dir[j] = d; head(j, d); sel = j; api.snd.glide(.16); api.moves(log.length); },
+      undo() { if (!log.length) return; run = next = null; const [j, q, d] = log.pop(); p[j] = q; dir[j] = d; head(j, d); sel = j; api.snd.glide(.16); api.moves(log.length); },
       hint() { const r = route(st, p); if (!r?.length) return; sel = r[0] >> 2; glow = { j: sel, d: r[0] & 3, t: performance.now() }; api.say(r.length === 1 ? api.word('lastPull') : api.word('tryThis')); b.wake(); },
       solution: () => st.sol.map(m => () => go(m >> 2, m & 3, 1)), pace: 820,
       draw(g, now) {
@@ -53,7 +53,7 @@ export default {
           if (k < 1) { pos[o.j] = [x + (u - x) * e, y + (v - y) * e]; const L = Math.hypot(pos[o.j][0] - x, pos[o.j][1] - y), dx = DX[o.d], dy = DY[o.d]; // the wake spreads and fades behind the stern
             g.lineCap = 'round'; for (const s of [-1, 1]) for (let i = 0; i < 11; i++) { const a = 16 + i * 9; if (a > L) break; const w = 5 + i * 2.1, f = 1 - i / 11; g.strokeStyle = `rgba(240,255,250,${.72 * f})`; g.lineWidth = 3 - i * .2; g.beginPath(); g.moveTo(pos[o.j][0] - dx * a - dy * w * s, pos[o.j][1] - dy * a + dx * w * s); g.lineTo(pos[o.j][0] - dx * (a + 9) - dy * (w + 2.4) * s, pos[o.j][1] - dy * (a + 9) + dx * (w + 2.4) * s); g.stroke(); }
             if (L - o.drop > 11) { o.drop = L; for (const s of [-1, 1]) b.burst(pos[o.j][0] - dx * 20 + dy * 11 * s, pos[o.j][1] - dy * 20 + dx * 11 * s, 1, { dir: Math.atan2(dx * s - dy * .6, dy * s - dx * .6), arc: 1, v: 34, r: 3, grow: 1.2, life: .75, o: .75, col: '#f2fffb' }); }
-          } else { o.end = 1; run = null; }
+          } else { o.end = 1; run = null; if (next) { const [j, d] = next; next = null; if (!api.busy()) setTimeout(() => run || api.busy() || go(j, d), 0); } }
         }
         st.rocks.forEach((q, i) => b.put('r' + (q * 7 + i) % 4, cx(q), cy(q), { s: .98 }));
         if (!run && !api.busy()) { g.strokeStyle = 'rgba(255,255,255,.85)'; g.lineWidth = 2; g.setLineDash([7, 7]); g.lineDashOffset = api.calm ? 0 : now / 90; g.beginPath(); g.arc(...pos[sel], 28, 0, 7); g.stroke(); g.setLineDash([]); g.lineDashOffset = 0; }

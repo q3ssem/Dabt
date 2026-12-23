@@ -66,7 +66,7 @@ with sync_playwright() as p:
         if s!=s2:print(s[:300]);print(s2[:300])
         pg.evaluate("__app.leave()");pg.wait_for_timeout(500)
     # the owner's own trial of a fault, then playing it again
-    pg.tap('#gear');pg.tap('#own');pg.wait_for_timeout(300);pg.tap('article[data-id=mot] [data-do=break]');pg.wait_for_timeout(1200);fr().tap('#go');pg.wait_for_timeout(4200)
+    pg.tap('#bar [data-p=prefs]');pg.tap('#own');pg.wait_for_timeout(300);pg.tap('article[data-id=mot] [data-do=break]');pg.wait_for_timeout(1200);fr().tap('#go');pg.wait_for_timeout(4200)
     t=pg.inner_text('#card');ok('العطل التجريبي أعادك إلى اللوحة','توقفت' in t and pg.is_visible('#owner'),t[:60].replace('\n',' '));pg.click('#card [data-a="1"]');pg.wait_for_timeout(200);
     pg.click('[data-no]');pg.wait_for_timeout(2500);pg.wait_for_timeout(3500);t=pg.inner_text('#room .bar');ok('أعد ما حدث: تكرر العطل نفسه','تكرر العطل نفسه' in t,t.replace(chr(10),' '));
     b.close()

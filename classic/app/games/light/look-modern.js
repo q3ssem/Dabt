@@ -1,31 +1,28 @@
 // Beams of light. Two-sided mirrors turn until every crystal gets exactly its colour.
 // The painted board: its motion lives here beside its drawing; what is right or possible is asked of the rules.
-import { settle } from '../../engines/coast/1/motion.js'; import { scenery } from '../../engines/coast/1/scenery.js'; import { fit, dot, soft } from '../../engines/coast/1/mini.js';
-import { W, H, DX, DY, trace, reach } from './rules.js'; import { PARTS } from './parts.js';
-const C = 58, X = 12, Y = 148;
-const HUE = { 1: '#ff4a38', 2: '#ffc233', 4: '#2f86ff', 3: '#ff8a2a', 5: '#c36cf2', 6: '#4fd06c', 7: '#fff6dc' };
-const NOTE = { 1: 0, 2: 2, 4: 4, 3: 1, 5: 3, 6: 5, 7: 6 }, MS = 17;
-const BEAM = { 1: '#e2483a', 2: '#e8a91f', 4: '#3f86e0', 3: '#f07f22', 5: '#a656d8', 6: '#3fae58', 7: '#c9b98e' };
+import { settle } from '../../engines/coast/1/motion.js'; import { scenery } from '../../engines/coast/1/scenery.js'; import { sheetOf, ART_X, ART_W } from '../../engines/coast/1/base.js'; import { fit, dot, soft } from '../../engines/coast/1/mini.js';
+import { W, H, DX, DY, trace, reach } from './rules.js'; import { HUE as HUES, DEEP, MAP, sheet, slab } from './parts.js';
+const C = 58, X = 12, Y = 148, NOTE = { 1: 0, 2: 2, 4: 4, 3: 1, 5: 3, 6: 5, 7: 6 }, MS = 17, BEAM = { ...HUES[0], 7: '#8d9aa3' };
 /** a stage's small picture in the list: its real layout, never a stock drawing */
 function mini(g, S, n) { fit(g, 7, 9); g.lineWidth = .17; g.lineCap = 'round'; S.mir.forEach(([p], i) => { const x = p % 7 + .5, y = (p / 7 | 0) + .5, s = S.init[i] ? 1 : -1; g.strokeStyle = n ? '#9fc4c9' : '#7a6240'; g.beginPath(); g.moveTo(x - .32, y - .32 * s); g.lineTo(x + .32, y + .32 * s); g.stroke(); }); S.walls.forEach(p => dot(g, p, 7, .3, soft(n))); S.lamps.forEach(([p, k]) => dot(g, p, 7, .43, BEAM[k])); S.src.forEach(([p, , k]) => { g.fillStyle = BEAM[k]; g.fillRect(p % 7 + .1, (p / 7 | 0) + .1, .8, .8); }); }
 /** where the lanterns stand at night, how far they reach, and the sky's own colour from top to bottom */
-const DUSK = { at: [[34, 742], [396, 742]], r: 300, sky: ['#39548f', '#40598f', '#4a5a86'] };
+const DUSK = { at: [[34, 742], [396, 742]], r: 300, sky: ['#39548f', '#40598f', '#4a5a86'] }, shore = scenery({ dusk: DUSK, sea: true });
 export default {
   low: 'dark',
-  packKey: (S, n) => n ? 'n' : 'd',
-  ...scenery({ parts: PARTS, dusk: DUSK, sea: true }),
+  packKey: (S, n) => n ? 'n' : 'd', warm: shore.warm,
+  async pack(S, n) { const p = await shore.pack(S, n), c = sheetOf(p.bg.width, p.bg.height), g = c.getContext('2d'), q = p.bg.width / ART_W, set = sheet(sheetOf(1, 1), +n); g.drawImage(p.bg, 0, 0); g.setTransform(q, 0, 0, q, -ART_X * q, 0); slab(g, +n, X, Y, C, W, H); return { ...p, bg: c, sheet: set, dim: set, map: MAP }; },
   mini,
   create(b, st, api) {
-    let on, log, t, glow = null, old, far, near, at = 0, turn = {}, lit = new Map(); const cx = p => X + (p % W + .5) * C, cy = p => Y + ((p / W | 0) + .5) * C, ang = st.mir.map(() => 0);
+    const N = api.night, HUE = HUES[+N]; let on, log, t, glow = null, old, was = [], far, near, at = 0, turn = {}, lit = new Map(); const cx = p => X + (p % W + .5) * C, cy = p => Y + ((p / W | 0) + .5) * C, ang = st.mir.map(() => 0);
     const calc = () => { t = trace(st, on); far = reach(st, on); near = 999; for (let e = 0; e < far.length; e++) if (t.seg[e] && (!old || !old[e]) && far[e] < near) near = far[e]; };
-    const start = () => { on = st.init.slice(); log = []; old = null; turn = {}; glow = null; at = performance.now(); on.forEach((v, i) => ang[i] = v); calc(); lit = new Map(st.lamps.filter(([p, c]) => t.hit[p] === c).map(([p]) => [p, 0])); };
+    const start = () => { on = st.init.slice(); log = []; old = null; was = []; turn = {}; glow = null; at = performance.now(); on.forEach((v, i) => ang[i] = v); calc(); lit = new Map(st.lamps.filter(([p, c]) => t.hit[p] === c).map(([p]) => [p, 0])); };
     start();
     const face = (i, now) => { const m = turn[i]; return m ? m.from + (ang[i] - m.from) * settle((now - m.t) / 1000, 2.9, .36) : ang[i]; };
     // when the light reaches this place, in ms after the last turn
     const when = p => { let n = 999; for (let d = 0; d < 4; d++) { const u = p % W - DX[d], v = (p / W | 0) - DY[d]; if (u < 0 || v < 0 || u >= W || v >= H) continue; const e = (v * W + u) * 4 + d; if (t.seg[e] && far[e] < n) n = far[e]; } return n > 900 ? 0 : 70 + Math.max(0, n + 1 - near) * MS; };
     function flip(i, quiet, back) {
-      const now = performance.now(); turn[i] = { from: face(i, now), t: now }; ang[i] += back ? -1 : 1; on[i] ^= 1; old = t.seg; at = now; calc(); b.wake();
-      const was = lit; lit = new Map(); for (const [p, c] of st.lamps) if (t.hit[p] === c) { const w = was.has(p) ? 0 : when(p); lit.set(p, was.has(p) ? was.get(p) : now + w); if (!was.has(p)) setTimeout(() => { if (lit.has(p)) { api.snd.chime(NOTE[c]); b.burst(cx(p), cy(p), 12, { v: 95, r: 3, life: .7, star: 1, col: [HUE[c], '#fff'] }); b.wave(cx(p), cy(p), 16, 44, { col: HUE[c] }); } }, api.calm ? 0 : w); }
+      const now = performance.now(); turn[i] = { from: face(i, now), t: now }; ang[i] += back ? -1 : 1; on[i] ^= 1; old = t.seg; was = t.hit; at = now; calc(); b.wake();
+      const kept = lit; lit = new Map(); for (const [p, c] of st.lamps) if (t.hit[p] === c) { const w = kept.has(p) ? 0 : when(p); lit.set(p, kept.has(p) ? kept.get(p) : now + w); if (!kept.has(p)) setTimeout(() => { if (lit.has(p)) { api.snd.chime(NOTE[c]); b.burst(cx(p), cy(p), 12, { v: 95, r: 3, life: .7, star: 1, col: [HUE[c], '#fff'] }); b.wave(cx(p), cy(p), 16, 44, { col: HUE[c] }); } }, api.calm ? 0 : w); }
       if (!quiet) { api.snd.glass(); api.snd.air(900, 1500, .1, 0, .08, 3); api.buzz(6); api.moves(log.length); } if (t.won) api.win(api.calm ? 420 : Math.max(620, ...st.lamps.map(([p]) => when(p) + 420)));
     }
     return {
@@ -38,20 +35,24 @@ export default {
       solution: () => st.sol.flatMap((v, i) => v !== st.init[i] ? [() => { log.push(i); flip(i); }] : []), pace: 420,
       draw(g, now) {
         const e = api.calm ? 1e6 : now - at; let live = e < 1400;
-        for (const m of st.mir) { g.fillStyle = 'rgba(8,28,40,.22)'; g.beginPath(); g.ellipse(cx(m[0]) + 1.5, cy(m[0]) + 2.5, 24, 24, 0, 0, 7); g.fill(); }
-        g.globalCompositeOperation = 'lighter'; g.lineCap = 'butt';
-        // light that has just been cut off fades; new light runs out from the mirror that let it through
-        const beam = (p, d, c, part, a0) => { const x = p % W + DX[d], y = (p / W | 0) + DY[d], out = x < 0 || y < 0 || x >= W || y >= H, q = y * W + x, stop = !out && (st.walls.includes(q) || st.src.some(s => s[0] === q)), l = (out ? .5 : stop ? .62 : 1) * part, x0 = cx(p), y0 = cy(p), x1 = x0 + DX[d] * C * l, y1 = y0 + DY[d] * C * l; for (const [w, a] of [[19, .15], [9, .34], [4.2, .95]]) { g.strokeStyle = HUE[c]; g.globalAlpha = a * a0; g.lineWidth = w; g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke(); } g.strokeStyle = '#fff'; g.globalAlpha = .72 * a0; g.lineWidth = 1.5; g.stroke(); if (!api.calm) { g.setLineDash([9, 107]); g.lineDashOffset = far[p * 4 + d] * C - now * .085; g.globalAlpha = .8 * a0; g.lineWidth = 3.4; g.stroke(); g.setLineDash([]); } };
-        for (let s = 0; s < W * H * 4; s++) { const c = t.seg[s], o = old?.[s] || 0; if (c && c === o) beam(s >> 2, s & 3, c, 1, 1); else { if (o && e < 170) beam(s >> 2, s & 3, o, 1, 1 - e / 170); if (c) { const k = old ? (e - 70 - (far[s] - near) * MS) / MS : 1; if (k > 0) beam(s >> 2, s & 3, c, Math.min(1, k), 1); } } }
-        g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
-        st.walls.forEach((p, i) => b.put('w' + i % 3, cx(p), cy(p), { s: .86, r: api.calm ? 0 : Math.sin(now / 1500 + p) * .025 }));
-        st.src.forEach(([p, d, c]) => { const r = g.createRadialGradient(cx(p), cy(p), 4, cx(p), cy(p), 34 + Math.sin(now / 420 + p) * 2); r.addColorStop(0, HUE[c] + '77'); r.addColorStop(1, HUE[c] + '00'); g.fillStyle = r; g.beginPath(); g.arc(cx(p), cy(p), 38, 0, 7); g.fill(); b.put('s' + c, cx(p), cy(p), { r: d * Math.PI / 2, lit: 1 }); });
+        st.mir.forEach(([p, half]) => b.put(half ? 'half' : 'seat', cx(p), cy(p)));
+        // two lights on one line are seen as the colour they make together. Light that has just been cut off fades; new light runs out from the mirror that let it through
+        const rays = [], laid = new Set(), ray = (p, d, c0, part, a) => { const x = p % W + DX[d], y = (p / W | 0) + DY[d], out = x < 0 || y < 0 || x >= W || y >= H, q = y * W + x, stop = !out && (st.walls.includes(q) || st.src.some(s => s[0] === q)), l = (out ? .5 : stop ? .66 : 1) * part * C, c = c0 | (out ? 0 : t.seg[q * 4 + (d ^ 2)]), one = Math.min(p, q) * 4 + (d & 1); if (!out && part === 1 && a === 1) { if (laid.has(one)) return; laid.add(one); } rays.push([cx(p), cy(p), cx(p) + DX[d] * l, cy(p) + DY[d] * l, c, a, far[p * 4 + d]]); };
+        for (let s = 0; s < W * H * 4; s++) { const c = t.seg[s], o = old?.[s] || 0; if (c && c === o) ray(s >> 2, s & 3, c, 1, 1); else { if (o && e < 170) ray(s >> 2, s & 3, o, 1, 1 - e / 170); if (c) { const k = old ? (e - 70 - (far[s] - near) * MS) / MS : 1; if (k > 0) ray(s >> 2, s & 3, c, Math.min(1, k), 1); } } }
+        // every beam is laid in the same order, so that a crossing stays clean: glow, edge, body, core
+        const lay = (w, a, col) => { g.lineWidth = w; for (const r of rays) { g.globalAlpha = a * r[5]; g.strokeStyle = typeof col === 'string' ? col : col[r[4]]; g.beginPath(); g.moveTo(r[0], r[1]); g.lineTo(r[2], r[3]); g.stroke(); } };
+        g.lineCap = 'butt'; if (N) { g.globalCompositeOperation = 'lighter'; lay(17, .13, HUE); lay(8.5, .42, HUE); lay(4.4, .95, HUE); g.globalCompositeOperation = 'source-over'; lay(1.5, .85, '#fff'); } else { lay(17, .14, BEAM); lay(8.4, 1, DEEP); lay(5.8, 1, HUE); lay(1.8, .62, '#fff'); }
+        if (!api.calm) { g.lineWidth = 3; g.strokeStyle = '#fff'; g.setLineDash([10, 106]); for (const r of rays) { g.globalAlpha = .85 * r[5]; g.lineDashOffset = r[6] * C - now * .075; g.beginPath(); g.moveTo(r[0], r[1]); g.lineTo(r[2], r[3]); g.stroke(); } g.setLineDash([]); g.lineDashOffset = 0; } g.globalAlpha = 1;
+        st.walls.forEach(p => b.put('w', cx(p), cy(p))); st.src.forEach(([p, d, c]) => b.put('s' + c, cx(p), cy(p), { r: d * Math.PI / 2 }));
         st.lamps.forEach(([p, c]) => {
-          const ok = lit.has(p) && now >= lit.get(p), q = ok ? (now - lit.get(p)) / 1000 : 0, pop = ok && lit.get(p) ? 1 + .22 * Math.max(0, 1 - q * 2.4) * Math.cos(q * 15) : 1; if (ok) { const z = 40 * pop + Math.sin(now / 520 + p) * 2.5, r = g.createRadialGradient(cx(p), cy(p), 6, cx(p), cy(p), z); r.addColorStop(0, HUE[c] + 'cc'); r.addColorStop(1, HUE[c] + '00'); g.fillStyle = r; g.beginPath(); g.arc(cx(p), cy(p), z, 0, 7); g.fill(); }
-          b.put(`l${c}${ok ? 1 : 0}`, cx(p), cy(p), { lit: 1, s: 1.06 * pop });
-          if (t.hit[p] && t.hit[p] !== c && e > when(p)) { g.strokeStyle = HUE[t.hit[p]]; g.lineWidth = 3; g.setLineDash([5, 5]); g.lineDashOffset = api.calm ? 0 : -now / 60; g.beginPath(); g.arc(cx(p), cy(p), 22.5, 0, 7); g.stroke(); g.setLineDash([]); g.lineDashOffset = 0; }
+          const ok = lit.has(p) && now >= lit.get(p), q = ok ? (now - lit.get(p)) / 1000 : 0, pop = ok && lit.get(p) ? 1 + .2 * Math.max(0, 1 - q * 2.4) * Math.cos(q * 15) : 1, x = cx(p), y = cy(p);
+          if (ok) { const z = 34 * pop + Math.sin(now / 520 + p) * 1.6, r = g.createRadialGradient(x, y, 14, x, y, z); r.addColorStop(0, BEAM[c] + (N ? 'b0' : '80')); r.addColorStop(1, BEAM[c] + '00'); g.fillStyle = r; g.beginPath(); g.arc(x, y, z, 0, 7); g.fill(); }
+          b.put(`l${c}${ok ? 1 : 0}`, x, y, { s: pop }); if (ok) return;
+          // small lights under a crystal: which colours it needs, which have come, and any that should not be there
+          const got = e > when(p) ? t.hit[p] : was[p] || 0, extra = got & ~c, need = [1, 2, 4].filter(k => c & k), L = need.length > 1 || extra ? [...need, ...[1, 2, 4].filter(k => extra & k)] : [];
+          L.forEach((k, i) => { const u = x + (i - (L.length - 1) / 2) * 13, v = y + 20.5, bad = extra & k; g.fillStyle = N ? '#0b1b27' : '#fffdf7'; g.beginPath(); g.arc(u, v, 6.6, 0, 7); g.fill(); g.fillStyle = g.strokeStyle = HUE[k]; g.beginPath(); g.arc(u, v, got & k ? 5 : 4, 0, 7); g.lineWidth = 2.2; got & k ? g.fill() : g.stroke(); if (bad) { g.strokeStyle = N ? '#0b1b27' : '#3a1c10'; g.lineWidth = 2.6; g.lineCap = 'round'; g.beginPath(); g.moveTo(u - 5, v + 5); g.lineTo(u + 5, v - 5); g.stroke(); } });
         });
-        st.mir.forEach(([p, half], i) => b.put(half ? 'half' : 'mir', cx(p), cy(p), { r: (api.calm ? ang[i] : face(i, now)) * Math.PI / 2, lit: 1 }));
+        st.mir.forEach(([p, half], i) => { const q = turn[i] ? (now - turn[i].t) / 1000 : 9; b.put(half ? 'cut' : 'mir', cx(p), cy(p), { r: (api.calm ? ang[i] : face(i, now)) * Math.PI / 2, s: q < .3 && !api.calm ? 1 + .1 * Math.sin(q / .3 * Math.PI) : 1 }); });
         if (glow) { if (api.pulse(g, cx(glow.p), cy(glow.p), 27, now - glow.t)) live = true; else glow = null; }
         return live;
       }

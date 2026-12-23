@@ -9,18 +9,18 @@ with sync_playwright() as p:
     b=p.chromium.launch(args=['--autoplay-policy=no-user-gesture-required']);errs=[]
     def page(sw='block',**k):
         c=b.new_context(viewport={'width':430,'height':932},has_touch=True,service_workers=sw,timezone_id='Asia/Riyadh',**k);g=c.new_page();g.on('pageerror',lambda e:errs.append(str(e)));return c,g
-    c,g=page();g.goto(U);g.wait_for_function('self.__app');g.tap('#gear');g.wait_for_selector('#prefs h1')
+    c,g=page();g.goto(U);g.wait_for_function('self.__app');g.tap('#bar [data-p=prefs]');g.wait_for_selector('#prefs h1')
     S=lambda k:g.evaluate(f"__app.settings.get('{k}')")
     g.tap('[data-v=\'"readex"\']');g.wait_for_timeout(400);ok('الخط يتغير',S('font')=='readex' and g.evaluate("[...document.fonts].filter(f=>f.family=='T'&&f.status=='loaded'&&f.sizeAdjust=='96%').length")==4)
     for k,v in (('size','3'),('fx','40'),('music','60')):g.evaluate("([k,v])=>{const e=document.querySelector(`[data-s=${k}]`);e.value=v;e.dispatchEvent(new Event('input'));e.dispatchEvent(new Event('change'))}",[k,v]);g.wait_for_timeout(150)
     ok('الحجم والمؤثرات والموسيقى',S('size')==1.25 and S('fx')==.4 and S('music')==.6);ok('الصفحة لا تخرج عن عرض الجوال',g.evaluate('document.documentElement.scrollWidth<=innerWidth'))
     g.wait_for_timeout(900);ok('الموسيقى تعزف',g.evaluate('__app.music.on'));g.tap('[data-k=muted][data-v=true]');g.wait_for_timeout(900);ok('الكتم يوقفها',not g.evaluate('__app.music.on'));g.tap('[data-k=muted][data-v=false]')
     for k,v in (('clear','true'),('big','true'),('left','true'),('sharp','"mid"'),('rest','20')):g.tap(f"[data-k={k}][data-v='{v}']");g.wait_for_timeout(120)
-    g.tap('#bk');pick(g, 'parking');g.wait_for_selector('#room iframe.on');f=g.frames[-1]
+    g.tap('#bar [data-p=home]');pick(g, 'parking');g.wait_for_selector('#room iframe.on');f=g.frames[-1]
     ok('اللعبة تلبس الإعدادات',f.evaluate("(r=>r.hasAttribute('data-clear')&&r.hasAttribute('data-big')&&r.hasAttribute('data-left')&&getComputedStyle(r).getPropertyValue('--fs').trim())(document.documentElement)")=='1.25' and f.evaluate("door.settings.fx")==.4)
     f.evaluate("__game.play(0)");f.wait_for_selector('.tb');ok('اليد اليسرى تقلب الأدوات',f.evaluate("parseFloat(document.querySelector('.tb').style.left)")==355)
     g.evaluate("__app.calm.played=21*60e3;0");f.evaluate("door.result({stage:0,moves:3,secs:9})");g.wait_for_timeout(300);ok('تذكير الراحة بعد نهاية الجولة',g.query_selector('.kind') is not None,g.inner_text('.kind p') if g.query_selector('.kind') else '');g.evaluate('__app.leave()');g.wait_for_timeout(500)
-    g.reload();g.wait_for_function('self.__app');ok('الإعدادات تبقى بعد إعادة الفتح',S('left') is True and S('size')==1.25);g.tap('#gear');g.wait_for_selector('#first');g.tap('#first');g.wait_for_timeout(200);a=(S('size'),S('font'),S('left'));g.tap('#card [data-a="1"]');g.wait_for_timeout(200);ok('الإعدادات الأصلية، والتراجع عنها',a==(1,'',False) and S('left') is True and S('size')==1.25);c.close()
+    g.reload();g.wait_for_function('self.__app');ok('الإعدادات تبقى بعد إعادة الفتح',S('left') is True and S('size')==1.25);g.tap('#bar [data-p=prefs]');g.wait_for_selector('#first');g.tap('#first');g.wait_for_timeout(200);a=(S('size'),S('font'),S('left'));g.tap('#card [data-a="1"]');g.wait_for_timeout(200);ok('الإعدادات الأصلية، والتراجع عنها',a==(1,'',False) and S('left') is True and S('size')==1.25);c.close()
     # sunset: Riyadh, 23 December 2026: 5:11 in the evening, 6:33 in the morning, give or take a few minutes
     c,g=page();g.goto(U);v=g.evaluate("async()=>{const {sun}=await import(new URL('core/sun.js',location.href));return [sun(new Date(2026,11,23,16,30)),sun(new Date(2026,11,23,18,0)),sun(new Date(2026,5,21,12,0))]}");ok('الغروب في الرياض',abs(v[0]['set']-(17*60+11))<=4 and abs(v[0]['rise']-(6*60+33))<=4 and not v[0]['night'] and v[1]['night'] and abs(v[2]['set']-(18*60+44))<=4,str(v[0]))
     # the tune: every world is heard, nothing is cut, nothing is louder than it should be
@@ -28,7 +28,7 @@ with sync_playwright() as p:
     ok('الموسيقى: لا قص ولا صمت طويل',all(.1<t<1.2 and q>.0008 for t,l,q in m.values()),json.dumps(m));c.close()
     # files fetched ahead, then everything, then no network
     c,g=page('allow');g.goto(U);g.evaluate("localStorage.setItem('app:v1:fav','[\"tide\"]')");g.reload();g.wait_for_function('self.__app');g.wait_for_timeout(9000);srv.seen.clear();pick(g, 'tide');g.wait_for_selector('#room iframe.on');ok('المفضلة تفتح بلا أي طلب من الشبكة',not [x for x in srv.seen if '/games/tide' in x],str(srv.seen[:3]))
-    g.evaluate('__app.leave()');g.wait_for_timeout(500);g.tap('#gear');g.wait_for_selector('#go');t=g.inner_text('#go');g.tap('#go');g.wait_for_function("document.querySelector('#all')&&!document.querySelector('#go')",timeout=120000);ok('نزّل كل الألعاب',"كل الألعاب محفوظة" in g.inner_text('#all'),t)
+    g.evaluate('__app.leave()');g.wait_for_timeout(500);g.tap('#bar [data-p=prefs]');g.wait_for_selector('#go');t=g.inner_text('#go');g.tap('#go');g.wait_for_function("document.querySelector('#all')&&!document.querySelector('#go')",timeout=120000);ok('نزّل كل الألعاب',"كل الألعاب محفوظة" in g.inner_text('#all'),t)
     c.set_offline(True);srv.shutdown();g.reload();g.wait_for_function('self.__app');bad=[]
     for i in ('gears','wind','xword','ropes'):
         pick(g, i)

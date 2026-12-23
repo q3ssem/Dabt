@@ -8,7 +8,7 @@ const SVG = d => `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" st
 const I = { undo: 'M9 7L4 12l5 5M4 12h10a5 5 0 0 1 0 10h-2', reset: 'M20 12a8 8 0 1 1-2.6-5.9M20 3v5h-5', hint: 'M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z', solve: 'M7 4.5v15l12-7.5z', on: 'M4 9.5h4L13 5v14l-5-4.5H4zM16.5 9a4 4 0 0 1 0 6', off: 'M4 9.5h4L13 5v14l-5-4.5H4zM17 9.5l4.5 5M21.5 9.5l-4.5 5', sun: 'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2', moon: 'M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z' };
 const HUE = ['#c4552f', '#2a7f8a', '#8a5bb0', '#4f7d35'];
 let st, idx = 0, at, lamp, log, busy = false, over = false, run = 0, sc = 1, ox = 0, oy = 0, k = 1, raf = 0, last = 0;
-let pos, vel, drag = null, ang = 0, glide = null, dust = [], shakes = [0, 0, 0, 0], quake = 0, doorK = 1, doorWas = true, glow = null, deny = null, sayT = 0, lampHold = null, turn = null, lean = 0, leanI = 0, leanD = 0, av = 0, tickA = 0;
+let pos, drag = null, ang = 0, dust = [], shakes = [0, 0, 0, 0], quake = 0, doorK = 1, doorWas = true, glow = null, deny = null, sayT = 0, lampHold = null, turn = null, lean = 0, leanI = 0, leanD = 0, av = 0, tickA = 0, haste = false;
 const wrap = a => Math.atan2(Math.sin(a), Math.cos(a)), still = () => !lampHold && turn === null && Math.abs(wrap(SIDE(lamp) - ang)) < .02;
 const night = () => root.dataset.t === 'night', cx = p => X + (p % W + .5) * C, cy = p => Y + ((p / W | 0) + .5) * C, SIDE = a => a * Math.PI / 2 - Math.PI / 2; // 0 is the top, then with the clock
 function say(t, ms = 2400) { $('say').innerHTML = '<span></span>'; $('say').firstChild.textContent = t; $('say').style.opacity = 1; clearTimeout(sayT); sayT = setTimeout(() => $('say').style.opacity = 0, ms); }
@@ -16,9 +16,9 @@ function fit() { k = Math.min(3, devicePixelRatio || 1); cv.width = innerWidth *
 const wake = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); } };
 function hud() { $('n').textContent = word('moves', log.length, st.par); $('t').textContent = `${T.name} ${idx + 1}`; $('mu').innerHTML = SVG(door.settings.muted ? I.off : I.on); $('th').innerHTML = SVG(night() ? I.sun : I.moon); }
 const lampXY = a => { const c = Math.cos(a), s = Math.sin(a), hw = W * C / 2 + 17, hh = H * C / 2 + 17, m = Math.min(hw / (Math.abs(c) || 1e-6), hh / (Math.abs(s) || 1e-6)); return [CXR + c * m, CYR + s * m]; };
-function sync() { pos = at.map(p => [cx(p), cy(p)]); vel = 0; ang = SIDE(lamp); doorWas = gateOpen(st, at, lamp); doorK = doorWas ? 1 : 0; }
+function sync() { pos = at.map(p => [cx(p), cy(p)]); ang = SIDE(lamp); doorWas = gateOpen(st, at, lamp); doorK = doorWas ? 1 : 0; }
 const quit = () => { if (log?.length && !over && !busy) door.measure('quit', { at: idx, moves: log.length, secs: spent() }); };
-function open(i, from) { quit(); run++; idx = i; door.take({ stage: i, from: from || null }, 'modern'); t0 = performance.now(); st = STAGES[i]; at = st.at.slice(); lamp = st.lamp; log = []; if (from) { at = from.at; lamp = from.lamp; log = from.log; } busy = over = false; drag = glide = lampHold = glow = deny = null; $('win').hidden = true; snd.stop(); turn = null; av = 0; sync(); sv.last = i; put(); hud(); wake(); }
+function open(i, from) { quit(); run++; idx = i; door.take({ stage: i, from: from || null }, 'modern'); t0 = performance.now(); st = STAGES[i]; at = st.at.slice(); lamp = st.lamp; log = []; if (from) { at = from.at; lamp = from.lamp; log = from.log; } busy = over = false; drag = lampHold = glow = deny = null; haste = false; $('win').hidden = true; snd.stop(); turn = null; av = 0; sync(); sv.last = i; put(); hud(); wake(); }
 const keep = () => { sv.half = { i: idx, at, lamp, log }; put(); };
 function commit(oldAt, oldLamp) {
   const before = hits(st, oldAt, oldLamp), now = hits(st, at, lamp); log.push([oldAt, oldLamp]); hud(); if (!busy) keep();
@@ -27,41 +27,52 @@ function commit(oldAt, oldLamp) {
 }
 function swing(a = at, l = lamp) { const o = gateOpen(st, a, l); if (o !== doorWas) { doorWas = o; if (st.gate >= 0) snd.gate(o); } }
 /* ---------- pushing: the finger leads and the stone follows with its weight ---------- */
-function begin(i, d) { const r = reach(st, at, lamp, i, d); if (!r.n) { shakes[i] = 1; deny = { p: r.why === 'behind' ? step(at[i], (d + 2) % 4) : step(at[i], d), t: performance.now(), i, d, why: r.why }; snd.stuck(HEAVY[i]); if (r.why === 'behind') say(word('behind')); return null; } return { i, d, n: r.n, lim: r.n * C, s: 0, v: 0, want: 0, from: at.slice(), cell: 0 }; }
+function begin(i, d) { const r = reach(st, at, lamp, i, d); if (!r.n) { shakes[i] = 1; deny = { p: r.why === 'behind' ? step(at[i], (d + 2) % 4) : step(at[i], d), t: performance.now(), i, d, why: r.why }; snd.stuck(HEAVY[i]); if (r.why === 'behind') say(word('behind')); return null; } return { i, d, n: r.n, lim: r.n * C, s: 0, v: 0, want: 0, from: at.slice(), cell: 0, off: [pos[i][0] - cx(at[i]), pos[i][1] - cy(at[i])] }; }
 function pushStep(m, dt) {
-  // a steady force on a great mass: it starts slowly and stops short only when it strikes
-  const w = HEAVY[m.i], max = m.lim, slam = m.want > max + 14 && max === m.n * C, target = slam ? max + C : Math.min(max, Math.max(m.s, m.want)), gap = target - m.s, old = m.v;
-  if (gap > .4) { const want = Math.min(200 / w, gap * 6.5 + (m.free ? 7 : 0)); m.v += (want - m.v) * Math.min(1, dt * (want > m.v ? 3 : 10) / w); } else m.v *= Math.max(0, 1 - dt * 9);
-  lean += (Math.max(-1, Math.min(1, (m.v - old) / dt / 330)) - lean) * Math.min(1, dt * 9); leanI = m.i; leanD = m.d;
-  const rub = 1 - .28 * Math.max(0, Math.sin(m.s * .42)) * (m.v < 120 ? 1 : .5), ds = Math.min(m.v * rub * dt, Math.max(0, max - m.s)); m.s += ds; // it sticks and slips
-  const u = DX[m.d], v = DY[m.d]; pos[m.i] = [cx(m.from[m.i]) + u * m.s, cy(m.from[m.i]) + v * m.s];
+  // the stone hangs on the finger by a stiff spring without any swing: a short pull at the start, never a jump, and it comes back when the finger does
+  const w = HEAVY[m.i], max = m.lim, slam = !m.free && m.want > max + 14, target = Math.max(0, Math.min(max, m.want)), f = (m.free ? 17 : 22) / Math.sqrt(w), top = 1000 / w, old = m.v, was = m.s;
+  for (let q = 0; q < 3; q++) { const h = dt / 3; m.v += (f * f * (target - m.s) - 2 * f * m.v) * h; m.v = Math.max(-top, Math.min(top, m.v)); m.s += m.v * h; if (m.s < 0) { m.s = 0; m.v = 0; } if (m.s > max) { m.s = max; if (m.v > 0) m.v = 0; } }
+  lean += (Math.max(-1, Math.min(1, (m.v - old) / dt / 2600)) - lean) * Math.min(1, dt * 12); leanI = m.i; leanD = m.d;
+  const u = DX[m.d], v = DY[m.d], sp = Math.abs(m.s - was) / dt; const slip = Math.exp(-dt * 19); m.off[0] *= slip; m.off[1] *= slip; pos[m.i] = [cx(m.from[m.i]) + u * m.s + m.off[0], cy(m.from[m.i]) + v * m.s + m.off[1]];
   const c = Math.round(m.s / C); if (c !== m.cell) { m.cell = c; const z = m.from.slice(); for (let q = 0; q < c; q++) z[m.i] = step(z[m.i], m.d); swing(z); }
-  const sp = ds / dt; snd.scrape(Math.min(1, sp / 185), w); if (sp > 50 && Math.random() < .45 && !calm.matches) dust.push({ x: pos[m.i][0] - u * 21 + (Math.random() - .5) * 34 * Math.abs(v), y: pos[m.i][1] - v * 21 + 8 + (Math.random() - .5) * 26 * Math.abs(u), u: -u * 18 + (Math.random() - .5) * 26, v: -v * 18 - 8, t: 0, r: 2 + Math.random() * 4 });
-  if (m.s >= max - .3 && !m.hit && slam) { m.hit = true; snd.wall(w, Math.min(1, .45 + m.v / 220)); quake = Math.max(quake, Math.min(1, m.v / 190) * .75); m.v = 0; }
-  if (m.free && m.s >= max - .3) land(m);
+  snd.scrape(Math.min(1, sp / 420), w); if (sp > 70 && Math.random() < .4 && !calm.matches) dust.push({ x: pos[m.i][0] - u * 21 + (Math.random() - .5) * 34 * Math.abs(v), y: pos[m.i][1] - v * 21 + 8 + (Math.random() - .5) * 26 * Math.abs(u), u: -u * 18 + (Math.random() - .5) * 26, v: -v * 18 - 8, t: 0, r: 2 + Math.random() * 4 });
+  if (slam && m.s >= max - 1.5) { if (!m.hit) { m.hit = true; snd.wall(w, Math.min(1, .45 + Math.abs(old) / 700)); quake = Math.max(quake, Math.min(.5, Math.abs(old) / 900)); } } else if (m.s < max - 10) m.hit = false;
+  if (m.free && Math.abs(target - m.s) < .8 && Math.abs(m.v) < 26) land(m);
 }
-/** lifting the finger does not stop the stone: it goes on to the cell that was asked, then rests */
-function release(m) { const c = Math.max(0, Math.min(m.n, Math.max(Math.round(m.want / C), Math.ceil((m.s - .25 * C) / C)))); if (!c) { drag = null; snd.stop(); glide = { i: m.i, t: performance.now(), a: pos[m.i].slice() }; return; } m.free = true; m.c = c; m.lim = c * C; m.want = Math.max(m.want, m.lim); if (c < m.n) m.want = m.lim; }
-function land(m) { if (drag !== m) return; drag = null; snd.stop(); const old = at, z = at.slice(); for (let q = 0; q < m.c; q++) z[m.i] = step(z[m.i], m.d); at = z; pos[m.i] = [cx(z[m.i]), cy(z[m.i])]; if (!m.hit) { snd.settle(HEAVY[m.i]); quake = Math.max(quake, .12); } commit(old, lamp); }
-/** a tool pressed while it slides: the stone arrives at once */
-const rush = () => { if (drag?.free) land(drag); else if (drag) { release(drag); if (drag) land(drag); } };
+/** the finger is lifted: the stone goes on to the cell that was asked, a third of the way is enough, or back to where it stood */
+function release(m) { m.c = Math.max(0, Math.min(m.n, Math.floor(m.want / C + .66))); m.free = true; m.lim = m.n * C; m.want = m.c * C; }
+function land(m) { if (drag !== m) return; drag = null; snd.stop(); if (!m.c) { swing(); return; } const old = at, z = at.slice(); for (let q = 0; q < m.c; q++) z[m.i] = step(z[m.i], m.d); at = z; if (!m.hit) { snd.settle(HEAVY[m.i]); quake = Math.max(quake, .08); } commit(old, lamp); }
+/** something else is asked while a stone or the lamp is on its way: the move is done now, and the eye sees the rest of it run quickly */
+const rush = () => { if (drag && !drag.free) release(drag); if (drag) land(drag); if (turn !== null) { const l = turn; turn = null; haste = true; snd.stop(); snd.lamp(); setLamp(l); } };
 function setLamp(l) { const o = lamp; lamp = l; commit(at, o); }
 /** the lamp is heavy: the move is not counted and the shadows do not rest until it reaches its place */
 function lampStep(dt, now) {
-  const to = lampHold ? lampHold.a : ang + wrap(SIDE(turn ?? lamp) - ang), gap = to - ang, max = calm.matches ? 7 : 2.3;
-  if (lampHold ? Math.abs(gap) < .03 && Math.abs(av) < .08 : Math.abs(gap) < .014 && Math.abs(av) < .3) { av = 0; if (lampHold) return snd.turn(0), false; const moved = turn !== null || Math.abs(gap) > 1e-6; ang = SIDE(turn ?? lamp); snd.stop(); if (turn !== null) { const l = turn; turn = null; snd.lamp(); quake = Math.max(quake, .22); setLamp(l); } return moved; }
-  const want = Math.max(-max, Math.min(max, gap * 9)); av += (want - av) * Math.min(1, dt * (Math.abs(want) > Math.abs(av) ? 4 : 12)); ang += av * dt; snd.turn(Math.min(1, Math.abs(av) / 2.3)); if (Math.abs(ang - tickA) > .3) { tickA = ang; snd.ratchet(); } return true;
+  const to = lampHold ? lampHold.a : ang + wrap(SIDE(turn ?? lamp) - ang), gap = to - ang, max = calm.matches || haste ? 11 : 4.2;
+  if (lampHold ? Math.abs(gap) < .03 && Math.abs(av) < .08 : Math.abs(gap) < .014 && Math.abs(av) < .3) { av = 0; if (lampHold) return snd.turn(0), false; const moved = turn !== null || Math.abs(gap) > 1e-6; ang = SIDE(turn ?? lamp); haste = false; snd.stop(); if (turn !== null) { const l = turn; turn = null; snd.lamp(); quake = Math.max(quake, .22); setLamp(l); } return moved; }
+  const want = Math.max(-max, Math.min(max, gap * 9)); av += (want - av) * Math.min(1, dt * (haste ? 30 : Math.abs(want) > Math.abs(av) ? 8 : 14)); ang += av * dt; snd.turn(Math.min(1, Math.abs(av) / 4.2)); if (Math.abs(ang - tickA) > .3) { tickA = ang; snd.ratchet(); } return true;
 }
 /* ---------- the hand ---------- */
 const P = e => [(e.clientX - ox) / sc, (e.clientY - oy) / sc]; let pid = null, press = null;
-cv.onpointerdown = e => { snd.wake(); if (pid !== null || busy || over) return; pid = e.pointerId; try { cv.setPointerCapture(pid); } catch {} const [x, y] = P(e); glow = deny = null; const [lx, ly] = lampXY(ang); if (Math.hypot(x - lx, y - ly) < 42) { lampHold = { a: ang }; turn = null; } else { let i = -1, m = 36; pos.forEach(([a, b], j) => { const d = Math.max(Math.abs(a - x), Math.abs(b - y)); if (d < m) { m = d; i = j; } }); if (i >= 0) press = { i, x, y }; } wake(); };
-cv.onpointermove = e => { if (e.pointerId !== pid) return; const [x, y] = P(e); if (lampHold) lampHold.a += wrap(Math.atan2(y - CYR, x - CXR) - lampHold.a); else if (press && !drag && still()) { const u = x - press.x, v = y - press.y; if (Math.max(Math.abs(u), Math.abs(v)) > 11) { drag = begin(press.i, Math.abs(u) > Math.abs(v) ? (u > 0 ? 1 : 3) : v > 0 ? 2 : 0); if (!drag) press = null; else { drag.x = x; drag.y = y; } } } if (drag && !drag.free) drag.want = (x - drag.x) * DX[drag.d] + (y - drag.y) * DY[drag.d]; wake(); };
+/** what is under the finger: the cell a statue stands on, then its body as it is seen, front ones first, then the nearest one */
+function under(x, y) {
+  const l = lampXY(ang), far = Math.hypot(x - l[0], y - l[1]), order = pos.map((_, i) => i).sort((a, b) => pos[b][1] - pos[a][1]); let i = order.find(j => Math.max(Math.abs(pos[j][0] - x), Math.abs(pos[j][1] - y)) < 30) ?? order.find(j => Math.abs(pos[j][0] - x) < 28 && y < pos[j][1] + 30 && y > pos[j][1] + FOOT - TALL[j] - 4);
+  if (far < 44 && (i === undefined || Math.hypot(x - pos[i][0], y - pos[i][1]) > far)) return 'lamp'; return i ?? order.find(j => Math.max(Math.abs(pos[j][0] - x), Math.abs(pos[j][1] - y)) < 42);
+}
+cv.onpointerdown = e => { snd.wake(); if (pid !== null && e.isPrimary) { pid = null; press = null; lampHold = null; rush(); } if (pid !== null || busy || over) return; pid = e.pointerId; try { cv.setPointerCapture(pid); } catch {} const [x, y] = P(e), i = under(x, y); glow = deny = null; if (i === 'lamp') { rush(); if (!over) { lampHold = { a: ang }; turn = null; } } else if (i !== undefined) press = { i, x, y }; wake(); };
+cv.onpointermove = e => {
+  if (e.pointerId !== pid) return; const [x, y] = P(e); if (lampHold) lampHold.a += wrap(Math.atan2(y - CYR, x - CXR) - lampHold.a);
+  // the way is chosen again as long as the stone has not left its place
+  if (press && drag && !drag.free && drag.s < 5) { const u = x - press.x, v = y - press.y, d = Math.abs(u) > Math.abs(v) ? (u > 0 ? 1 : 3) : v > 0 ? 2 : 0; if (d !== drag.d && Math.max(Math.abs(u), Math.abs(v)) > 13) { pos[drag.i] = [cx(at[drag.i]), cy(at[drag.i])]; drag = null; snd.stop(); } }
+  if (press && (!drag || drag.free)) { const u = x - press.x, v = y - press.y, a = Math.max(Math.abs(u), Math.abs(v)); if (a > 8) { rush(); if (over) press = null; else { const d = Math.abs(u) > Math.abs(v) ? (u > 0 ? 1 : 3) : v > 0 ? 2 : 0; if (press.no !== d) { drag = begin(press.i, d); if (!drag) { press.no = d; } else press.no = undefined; } } } }
+  if (press && drag && !drag.free) drag.want = (x - press.x) * DX[drag.d] + (y - press.y) * DY[drag.d]; wake();
+};
 cv.onpointerup = cv.onpointercancel = e => { if (e.pointerId !== pid) return; pid = null; press = null; if (lampHold) { const [u, v] = lampXY(lampHold.a), p = (u - CXR) / (W * C / 2 + 17), q = (v - CYR) / (H * C / 2 + 17), l = Math.abs(p) > Math.abs(q) ? (p > 0 ? 1 : 3) : q > 0 ? 2 : 0; lampHold = null; turn = l === lamp ? null : l; } if (drag && !drag.free) release(drag); wake(); };
 /* ---------- one frame ---------- */
 function tick(now) {
   raf = 0; const dt = Math.max(.004, Math.min(.034, (now - last) / 1000)); last = now; let live = false;
   if (drag) { pushStep(drag, dt); live = true; }
-  if (glide) { const q = Math.min(1, (now - glide.t) / 240), [a, b] = glide.a, u = cx(at[glide.i]), v = cy(at[glide.i]); pos[glide.i] = [a + (u - a) * q, b + (v - b) * q]; if (q >= 1) glide = null; live = true; }
+  // a stone that is not in the hand runs quickly to where the rules say it stands: after an undo, or when the next one was already pushed
+  pos.forEach((q, i) => { if (drag?.i === i) return; const u = cx(at[i]) - q[0], v = cy(at[i]) - q[1]; if (!u && !v) return; const f = Math.hypot(u, v) < .6 || calm.matches ? 1 : 1 - Math.exp(-dt * 19); q[0] += u * f; q[1] += v * f; live = true; });
   if (!drag && (lampHold || turn !== null || ang !== SIDE(lamp)) && lampStep(dt, now)) live = true; if (lampHold) live = true;
   if (!drag && lean) { lean *= Math.max(0, 1 - dt * 8); if (Math.abs(lean) < .01) lean = 0; live = true; }
   const dk = (doorWas ? 1 : 0) - doorK; if (Math.abs(dk) > .01) { doorK += Math.sign(dk) * Math.min(Math.abs(dk), dt * 3.2); live = true; }
@@ -71,7 +82,7 @@ function tick(now) {
 }
 /* ---------- drawing: the parts of STATUES ART R01, the shadow by code alone ---------- */
 const KIND = ['circle', 'diamond', 'triangle', 'square'], NAMES = [...KIND.flatMap(n => ['statue_' + n, 'engraving_' + n, 'engraving_lit_' + n]), 'wall_01', 'wall_02', 'wall_03', 'wall_04', 'gate_frame', 'gate_bars', 'eye_open', 'eye_shut', 'lamp'], SIZE = .93, TALL = [90, 120, 90, 90].map(h => h * SIZE), WIDE = 60 * SIZE, FOOT = 29;
-const art = {}, halls = {}, dark = [], ghost = []; let ready = false, fade = [0, 0, 0, 0], litK = [0, 0, 0, 0];
+const art = {}, halls = {}, walls = [], dark = [], ghost = []; let ready = false, fade = [0, 0, 0, 0], litK = [0, 0, 0, 0];
 const load = n => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(Error(n)); i.src = `art/${n}.webp`; });
 const sheet = (w, h, f) => { const c = document.createElement('canvas'); c.width = w; c.height = h; f(c.getContext('2d')); return c; };
 async function hall(n) { if (!halls[n]) { try { halls[n] = await load('hall_' + n); } catch { return $('ld').textContent = word('noArt'); } } wake(); }
@@ -80,6 +91,7 @@ async function loadArt() {
   KIND.forEach((n, i) => { const im = art['statue_' + n], w = im.width, h = im.height;
     dark[i] = sheet(w, h, c => { c.drawImage(im, 0, 0); c.globalCompositeOperation = 'source-in'; c.fillStyle = '#1b1420'; c.fillRect(0, 0, w, h); });
     ghost[i] = sheet(w, h, c => { c.drawImage(im, 0, 0); c.globalCompositeOperation = 'destination-in'; const y = h - 56 * 3, q = c.createLinearGradient(0, y - 24, 0, y + 36); q.addColorStop(0, 'rgba(0,0,0,.36)'); q.addColorStop(1, '#000'); c.fillStyle = q; c.fillRect(0, 0, w, h); }); });
+  for (let i = 1; i < 5; i++) { const w = art['wall_0' + i], tint = c => sheet(w.width, w.height, q => { q.drawImage(w, 0, 0); q.globalCompositeOperation = 'multiply'; q.fillStyle = c; q.fillRect(0, 0, w.width, w.height); q.globalCompositeOperation = 'destination-in'; q.drawImage(w, 0, 0); }); walls.push([tint('#c4aa84'), tint('#9c9390')]); }
   ready = true; await hall(night() ? 'night' : 'day'); $('ld').hidden = true; wake();
 }
 const sym = (i, x, y, r) => { g.beginPath(); if (i === 0) g.arc(x, y, r, 0, 7); else if (i === 1) { for (let q = 0; q < 4; q++) g.lineTo(x + Math.cos(q * Math.PI / 2) * r * 1.15, y + Math.sin(q * Math.PI / 2) * r * 1.15); g.closePath(); } else if (i === 3) g.rect(x - r * .92, y - r * .92, r * 1.84, r * 1.84); else { for (let q = 0; q < 3; q++) g.lineTo(x + Math.cos(q * 2.094 - 1.571) * r * 1.2, y + Math.sin(q * 2.094 - 1.571) * r * 1.2 + r * .15); g.closePath(); } };
@@ -106,7 +118,7 @@ function draw(now) {
   st.goal.forEach((p, i) => cell('engraving_lit_' + KIND[i], p, litK[i])); // the golden engraving lies over the shadow, so that it does not dim
   for (const p of dust) { g.fillStyle = `rgba(${nt ? '190,180,160' : '160,136,98'},${.55 * (1 - p.t)})`; g.beginPath(); g.arc(p.x, p.y, p.r * (1 + p.t * 2), 0, 7); g.fill(); }
   // everything that has height is ordered from back to front
-  const things = st.walls.map(p => [cy(p) + 1, () => g.drawImage(art['wall_0' + (1 + (p * 7 + (p / W | 0) * 3) % 4)], cx(p) - 30, cy(p) - 44, 60, 74)]);
+  const things = st.walls.map(p => [cy(p) + 1, () => { g.fillStyle = nt ? 'rgba(6,6,10,.42)' : 'rgba(74,48,22,.34)'; g.fillRect(cx(p) - 31, cy(p) - 26, 65, 61); g.drawImage(walls[(p * 7 + (p / W | 0) * 3) % 4][nt ? 1 : 0], cx(p) - 30, cy(p) - 44, 60, 74); }]);
   if (st.gate >= 0) things.push([cy(st.gate) - 1, () => { const x = cx(st.gate), y = cy(st.gate); if (doorK < 1) { g.save(); g.beginPath(); g.rect(x - 30, y - 25, 60, 55); g.clip(); g.drawImage(art.gate_bars, x - 30, y - 30 - doorK * 52, 60, 60); g.restore(); } cell('gate_frame', st.gate); }]);
   pos.forEach(([x0, y], i) => things.push([y, () => { const x = x0 + Math.sin(now / 15) * shakes[i] * 4, h = TALL[i], want = hides(i, cur, ok, dx, dy) ? 1 : 0; fade[i] += (want - fade[i]) * .22; if (Math.abs(want - fade[i]) < .02) fade[i] = want; else wake();
     g.fillStyle = 'rgba(20,14,16,.30)'; g.beginPath(); g.ellipse(x, y + 21, 27, 4.5, 0, 0, 7); g.fill(); // only a touch of dark where it stands
@@ -128,7 +140,7 @@ async function hint() {
   if (!r) { thinking = true; const id = run, z = at, y = lamp, t0 = performance.now(), it = search(st, at, lamp); let told = false; for (;;) { const e = performance.now() + 9; let q; do q = it.next(); while (!q.done && performance.now() < e); if (id !== run || z !== at || y !== lamp || over) { thinking = false; return; } if (q.done) { r = q.value; break; } if (!told && performance.now() - t0 > 350) { told = true; say(word('looking'), 9000); } await new Promise(s => setTimeout(s)); } thinking = false; if (told) $('say').style.opacity = 0; if (!r) return say(word('noWay')); }
   glow = { m: r[0], t: performance.now() }; if (r[0] >= LAMP) say(word('lampHere')); wake();
 }
-const TOOLS = [['undo', 'undo', () => { if (busy || over) return; rush(); if (over) return; if (turn !== null) { turn = null; return wake(); } if (!log.length) return; [at, lamp] = log.pop(); const d = ang; sync(); ang = d; keep(); hud(); snd.settle(1); wake(); }], ['reset', 'reset', () => { open(idx); delete sv.half; put(); snd.settle(1.2); }], ['hint', 'hint', hint], ['solve', 'solve', solve]];
+const TOOLS = [['undo', 'undo', () => { if (busy || over) return; rush(); if (over) return; if (!log.length) return; [at, lamp] = log.pop(); haste = true; swing(); keep(); hud(); snd.settle(1); wake(); }], ['reset', 'reset', () => { open(idx); delete sv.half; put(); snd.settle(1.2); }], ['hint', 'hint', hint], ['solve', 'solve', solve]];
 const pick = on => { if (on) $('gr').innerHTML = STAGES.map((s, i) => `<button data-s="${i}" aria-pressed="${i === idx}">${i + 1}<small>${sv.done[i] === undefined ? '' : sv.done[i] <= s.par ? '★ ' + sv.done[i] : '✓ ' + sv.done[i]}</small></button>`).join(''); $('pk').hidden = !on; document.querySelectorAll('[data-s]').forEach(b => b.onclick = () => { pick(false); const i = +b.dataset.s; if (i !== idx || over) open(i, sv.half?.i === i ? structuredClone(sv.half) : undefined); }); };
 const theme = () => { root.dataset.t = door.settings.theme === 'dark' ? 'night' : 'day'; };
 /** begin, once the page stands and the door has spoken */

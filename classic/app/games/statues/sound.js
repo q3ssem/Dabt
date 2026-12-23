@@ -5,10 +5,12 @@ const raw = Object.fromEntries(NAMES.map(n => [n, fetch(`sfx/${n}.mp3`).then(r =
 export function createSound() {
   let ctx, out, loop = null, spin = null; const buf = {};
   async function setup() {
-    const c = ctx.createDynamicsCompressor(); c.threshold.value = -10; c.ratio.value = 5; c.attack.value = .004; out = ctx.createGain(); out.gain.value = .9 * (door.settings.fx ?? 1) ** 1.6; out.connect(c); c.connect(ctx.destination);
+    const c = ctx.createDynamicsCompressor(); c.threshold.value = -10; c.ratio.value = 5; c.attack.value = .004; out = ctx.createGain(); out.gain.value = .6 * (door.settings.fx ?? .5) ** 1.6; out.connect(c); c.connect(ctx.destination);
     await Promise.all(NAMES.map(async n => { const b = await raw[n]; if (b) try { buf[n] = await ctx.decodeAudioData(b.slice(0)); } catch {} }));
   }
-  const on = () => ctx && !door.settings.muted;
+  const on = () => ctx && !door.settings.muted; door.on('settings', () => { if (out) out.gain.setTargetAtTime(.6 * (door.settings.fx ?? .5) ** 1.6, ctx.currentTime, .05); });
+  // iPhones cut the sound when the page is left: let the engine go, and the next touch builds a fresh one
+  const drop = () => { const c = ctx; ctx = null; out = null; loop = spin = null; try { c?.close(); } catch {} }; document.addEventListener('visibilitychange', () => { if (document.hidden) drop(); }); door.on('close', drop);
   /** a short piece of a recording */
   const cut = (n, { at = 0, from = 0, len = .3, vol = .5, rate = 1, low = 14000, high = 60 } = {}) => {
     if (!buf[n]) return; const t = ctx.currentTime + at, s = ctx.createBufferSource(), l = ctx.createBiquadFilter(), h = ctx.createBiquadFilter(), g = ctx.createGain(); s.buffer = buf[n]; s.playbackRate.value = rate; l.type = 'lowpass'; l.frequency.value = low; h.type = 'highpass'; h.frequency.value = high;
@@ -26,7 +28,7 @@ export function createSound() {
         const mk = n => { const s = ctx.createBufferSource(), l = ctx.createBiquadFilter(), g = ctx.createGain(); s.buffer = buf[n]; s.loop = true; s.loopStart = PAD; s.loopEnd = PAD + LEN[n]; l.type = 'lowpass'; l.frequency.value = 900; g.gain.value = 0; s.connect(l).connect(g).connect(out); s.start(t, PAD + Math.random() * (LEN[n] - .2)); return { s, l, g }; }; loop = [mk('scrape')];
         cut('hit', { from: .01, len: .11, vol: .3, rate: .8 / w ** .3, low: 2600 }); // the moment the stone breaks loose
       }
-      for (const x of loop) { x.g.gain.setTargetAtTime(v < .02 ? 0 : (.35 + .95 * v) * Math.min(1, v * 7) * w ** .4, t, .028); x.s.playbackRate.setTargetAtTime((.74 + .34 * v) / w ** .55, t, .06); x.l.frequency.setTargetAtTime(1300 + 8200 * v, t, .05); }
+      for (const x of loop) { x.g.gain.setTargetAtTime(v < .02 ? 0 : (.2 + .62 * v) * Math.min(1, v * 7) * w ** .4, t, .028); x.s.playbackRate.setTargetAtTime((.74 + .34 * v) / w ** .55, t, .06); x.l.frequency.setTargetAtTime(1300 + 8200 * v, t, .05); }
     },
     /** the lamp turning: stone grinding slowly, its voice from its speed */
     turn(v) {
@@ -34,7 +36,7 @@ export function createSound() {
       if (!spin) { if (v < .02) return; const s = ctx.createBufferSource(), l = ctx.createBiquadFilter(), g = ctx.createGain(); s.buffer = buf.grind; s.loop = true; s.loopStart = PAD; s.loopEnd = PAD + LEN.grind; l.type = 'lowpass'; l.frequency.value = 700; g.gain.value = 0; s.connect(l).connect(g).connect(out); s.start(t, PAD + Math.random() * (LEN.grind - .2)); spin = { s, l, g }; cut('hit', { from: .01, len: .16, vol: .4, rate: .62, low: 1900 }); }
       spin.g.gain.setTargetAtTime(v < .02 ? 0 : (.25 + .6 * v) * Math.min(1, v * 6), t, .04); spin.s.playbackRate.setTargetAtTime(.56 + .26 * v, t, .09); spin.l.frequency.setTargetAtTime(700 + 2600 * v, t, .07);
     },
-    stop() { if (spin) { const t = ctx.currentTime; spin.g.gain.cancelScheduledValues(t); spin.g.gain.setTargetAtTime(0, t, .04); spin.s.stop(t + .3); spin = null; } if (!loop) return; const t = ctx.currentTime; for (const x of loop) { x.g.gain.cancelScheduledValues(t); x.g.gain.setTargetAtTime(0, t, .035); x.s.stop(t + .28); } loop = null; },
+    stop() { if (!ctx) return; if (spin) { const t = ctx.currentTime; spin.g.gain.cancelScheduledValues(t); spin.g.gain.setTargetAtTime(0, t, .04); spin.s.stop(t + .3); spin = null; } if (!loop) return; const t = ctx.currentTime; for (const x of loop) { x.g.gain.cancelScheduledValues(t); x.g.gain.setTargetAtTime(0, t, .035); x.s.stop(t + .28); } loop = null; },
     settle(w) { if (on()) { cut('hit', { from: .02, len: .26, vol: .5, rate: 1.05 / w ** .5, low: 3600 }); cut('scrape', { from: any(), len: .09, vol: .28, rate: .7, low: 3000 }); } },
     wall(w, p = 1) { if (on()) { cut('hit', { len: .85, vol: .45 + .7 * p, rate: 1 / w ** .5 }); cut('rocks', { at: .1, len: .7, vol: .55 * p, rate: .95 + Math.random() * .2, high: 200 }); } },
     stuck(w) { if (on()) { cut('grind', { from: any(), len: .14, vol: .75, rate: .72 / w ** .4, low: 2400 }); cut('hit', { from: .02, len: .16, vol: .35, rate: .85 / w ** .4, low: 1800 }); } },

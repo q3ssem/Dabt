@@ -71,7 +71,8 @@ export function board(back, front) {
   function wake() { dirty = true; if (!raf) raf = requestAnimationFrame(frame); }
   const at = e => [(e.clientX - ox) / sc, (e.clientY - oy) / sc];
   let id = null;
-  front.onpointerdown = e => { if (id !== null || !game) return; show = null; id = e.pointerId; try { front.setPointerCapture(id); } catch {} game.down?.(...at(e)); wake(); };
+  front.onpointerdown = e => { if (!game) return; if (id !== null) { if (!e.isPrimary) return; id = null; game.up?.(...at(e), true); } // a finger the phone forgot to lift does not hold the board
+    show = null; id = e.pointerId; try { front.setPointerCapture(id); } catch {} game.down?.(...at(e)); wake(); };
   front.onpointermove = e => { if (e.pointerId !== id || !game) return; for (const v of e.getCoalescedEvents?.().length ? e.getCoalescedEvents() : [e]) game.move?.(...at(v)); wake(); };
   front.onpointerup = front.onpointercancel = e => { if (e.pointerId !== id) return; id = null; game?.up?.(...at(e), e.type === 'pointercancel'); wake(); };
   addEventListener('resize', fit); door.on('settings', () => wake());

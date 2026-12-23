@@ -2,8 +2,10 @@
 import { store } from './store.js'; import { sun } from './sun.js';
 const old = store.old('classic-brain:v1:library') || {}, kept = store.read('set', {}), calls = [], dark = matchMedia('(prefers-color-scheme:dark)'), slow = matchMedia('(prefers-reduced-motion:reduce)'), root = document.documentElement;
 /** the choices the app is born with. theme: auto, light, dark, sun · size 1 is the usual · sharp: save, mid, full · fx and music go from 0 to 1 · rest in minutes, 0 is none */
-export const FIRST = { theme: 'auto', font: '', size: 1, heavy: false, clear: false, sharp: 'full', muted: false, fx: 1, music: 0, big: false, left: false, rest: 0 };
-const was = { theme: old.theme, muted: old.muted, volume: old.volume, ...kept }, D = { ...FIRST, ...Object.fromEntries(Object.keys(FIRST).filter(k => (kept[k] ?? old[k]) !== undefined && (kept[k] ?? old[k]) !== null).map(k => [k, kept[k] ?? old[k]])) }; if (kept.fx === undefined && was.volume) D.fx = { low: .5, mid: .75 }[was.volume] || 1;
+export const FIRST = { theme: 'auto', font: '', size: 1, heavy: false, clear: false, sharp: 'full', muted: false, fx: .5, music: 0, big: false, left: false, rest: 0 };
+const D = { ...FIRST, ...Object.fromEntries(Object.keys(FIRST).filter(k => (kept[k] ?? old[k]) !== undefined && (kept[k] ?? old[k]) !== null).map(k => [k, kept[k] ?? old[k]])) };
+// the owner's wish (23 December 2026): sound is on for everybody, in the middle. Said once; whoever changes it after that keeps the change
+if (store.read('sound', 0) < 1) { D.muted = FIRST.muted; D.fx = FIRST.fx; store.write('sound', 1); store.write('set', D); }
 const theme = () => D.theme === 'light' || D.theme === 'dark' ? D.theme : D.theme === 'sun' ? (sun().night ? 'dark' : 'light') : root.dataset.theme || (dark.matches ? 'dark' : 'light');
 export const settings = {
   get: k => D[k], night: () => theme() === 'dark',
