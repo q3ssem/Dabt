@@ -1,7 +1,7 @@
 # The black box: play a while by touch, then play the kept tokens again and expect the very same state.   python3 check/replay.py
 import os,sys
 from playwright.sync_api import sync_playwright
-sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));from serve import serve
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));from serve import serve, pick
 U=serve().url+'index.html';R=[]
 def ok(n,v,x=''):R.append(v);print('نجح' if v else 'فشل',n,x)
 STATE={'mot':"JSON.stringify([__game.W.phase,__game.W.t,__game.run.i,__game.run.lv,__game.W.boats.map(b=>[b.x,b.y,b.f,b.hot,!!b.pick])])",
@@ -21,7 +21,7 @@ with sync_playwright() as p:
         for i in range(1,n+1):t('touchMove',[P[0][0]+(P[-1][0]-P[0][0])*i/n,P[0][1]+(P[-1][1]-P[0][1])*i/n]);pg.wait_for_timeout(18)
         t('touchEnd',None)
     for g in ('mot','balance','boats','wind','river','gears','heart'):
-        pg.tap(f'[data-g={g}]');pg.wait_for_timeout(1500);f=fr()
+        pick(pg, g);pg.wait_for_timeout(1500);f=fr()
         if g=='mot':
             f.tap('#go')
             for _ in range(90):

@@ -2,7 +2,7 @@
 #   python3 check/choices.py
 import os,sys,json,urllib.parse
 from playwright.sync_api import sync_playwright
-sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));from serve import serve
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));from serve import serve, pick
 srv=serve();U=srv.url;R=[]
 def ok(n,v,x=''):R.append(bool(v));print('نجح' if v else 'فشل',n,x)
 with sync_playwright() as p:
@@ -16,7 +16,7 @@ with sync_playwright() as p:
     ok('الحجم والمؤثرات والموسيقى',S('size')==1.25 and S('fx')==.4 and S('music')==.6);ok('الصفحة لا تخرج عن عرض الجوال',g.evaluate('document.documentElement.scrollWidth<=innerWidth'))
     g.wait_for_timeout(900);ok('الموسيقى تعزف',g.evaluate('__app.music.on'));g.tap('[data-k=muted][data-v=true]');g.wait_for_timeout(900);ok('الكتم يوقفها',not g.evaluate('__app.music.on'));g.tap('[data-k=muted][data-v=false]')
     for k,v in (('clear','true'),('big','true'),('left','true'),('sharp','"mid"'),('rest','20')):g.tap(f"[data-k={k}][data-v='{v}']");g.wait_for_timeout(120)
-    g.tap('#bk');g.tap('[data-g=parking]');g.wait_for_selector('#room iframe.on');f=g.frames[-1]
+    g.tap('#bk');pick(g, 'parking');g.wait_for_selector('#room iframe.on');f=g.frames[-1]
     ok('اللعبة تلبس الإعدادات',f.evaluate("(r=>r.hasAttribute('data-clear')&&r.hasAttribute('data-big')&&r.hasAttribute('data-left')&&getComputedStyle(r).getPropertyValue('--fs').trim())(document.documentElement)")=='1.25' and f.evaluate("door.settings.fx")==.4)
     f.evaluate("__game.play(0)");f.wait_for_selector('.tb');ok('اليد اليسرى تقلب الأدوات',f.evaluate("parseFloat(document.querySelector('.tb').style.left)")==355)
     g.evaluate("__app.calm.played=21*60e3;0");f.evaluate("door.result({stage:0,moves:3,secs:9})");g.wait_for_timeout(300);ok('تذكير الراحة بعد نهاية الجولة',g.query_selector('.kind') is not None,g.inner_text('.kind p') if g.query_selector('.kind') else '');g.evaluate('__app.leave()');g.wait_for_timeout(500)
@@ -27,11 +27,11 @@ with sync_playwright() as p:
     m=g.evaluate("""async()=>{const {player}=await import(new URL('core/music.js',location.href)),o={};for(const w of ['home','street','port','coast','city','house','shop','light']){let s=7;const dice=()=>(s=s*16807%2147483647)/2147483647,c=new OfflineAudioContext(2,44100*24,44100),p=player(c,c.destination,dice);p.world(w);p.from(0);p.fill(23);const a=(await c.startRendering()).getChannelData(0);let top=0,q=0,n=0;const sec=[];for(let i=0;i<a.length;i++){top=Math.max(top,Math.abs(a[i]));q+=a[i]*a[i];if(++n===44100){sec.push(Math.sqrt(q/n));q=n=0}}o[w]=[+top.toFixed(2),+Math.max(...sec).toFixed(3),+Math.min(...sec.slice(2,22)).toFixed(4)]}return o}""")
     ok('الموسيقى: لا قص ولا صمت طويل',all(.1<t<1.2 and q>.0008 for t,l,q in m.values()),json.dumps(m));c.close()
     # files fetched ahead, then everything, then no network
-    c,g=page('allow');g.goto(U);g.evaluate("localStorage.setItem('app:v1:fav','[\"tide\"]')");g.reload();g.wait_for_function('self.__app');g.wait_for_timeout(9000);srv.seen.clear();g.tap('[data-g=tide]');g.wait_for_selector('#room iframe.on');ok('المفضلة تفتح بلا أي طلب من الشبكة',not [x for x in srv.seen if '/games/tide' in x],str(srv.seen[:3]))
+    c,g=page('allow');g.goto(U);g.evaluate("localStorage.setItem('app:v1:fav','[\"tide\"]')");g.reload();g.wait_for_function('self.__app');g.wait_for_timeout(9000);srv.seen.clear();pick(g, 'tide');g.wait_for_selector('#room iframe.on');ok('المفضلة تفتح بلا أي طلب من الشبكة',not [x for x in srv.seen if '/games/tide' in x],str(srv.seen[:3]))
     g.evaluate('__app.leave()');g.wait_for_timeout(500);g.tap('#gear');g.wait_for_selector('#go');t=g.inner_text('#go');g.tap('#go');g.wait_for_function("document.querySelector('#all')&&!document.querySelector('#go')",timeout=120000);ok('نزّل كل الألعاب',"كل الألعاب محفوظة" in g.inner_text('#all'),t)
     c.set_offline(True);srv.shutdown();g.reload();g.wait_for_function('self.__app');bad=[]
     for i in ('gears','wind','xword','ropes'):
-        g.tap(f'[data-g={i}]')
+        pick(g, i)
         try:g.wait_for_selector('#room iframe.on',timeout=6000)
         except Exception:bad.append(i)
         g.evaluate('__app.leave()');g.wait_for_timeout(500)

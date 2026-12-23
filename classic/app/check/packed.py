@@ -2,7 +2,7 @@
 #   python3 check/packed.py <folder> [folder for pictures]
 import os, sys, json
 from playwright.sync_api import sync_playwright
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from serve import serve
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from serve import serve, pick
 srv = serve(os.path.abspath(sys.argv[1])); pics = sys.argv[2] if len(sys.argv) > 2 else ''; bad = []; n = 0
 if pics: os.makedirs(pics, exist_ok=True)
 with sync_playwright() as p:
@@ -12,10 +12,10 @@ with sync_playwright() as p:
         g.on('pageerror', lambda e: bad.append(f'{w} {now[0]}: {e}')); g.on('response', lambda r: r.status >= 400 and bad.append(f'{w} {now[0]}: {r.status} {r.url[-60:]}'))
         g.goto(srv.url); g.wait_for_function('self.__app'); g.wait_for_timeout(500)
         if pics: g.screenshot(path=f'{pics}/{w}-home.png')
-        for i in g.evaluate("[...document.querySelectorAll('[data-g]')].map(e=>e.dataset.g).filter((v,i,a)=>a.indexOf(v)===i)"):
+        for i in g.evaluate('__app.games.map(g => g.id)'):
             now[0] = i; n += 1
             try:
-                g.tap(f'[data-g={i}]'); g.wait_for_selector('#room iframe.on', timeout=15000); f = g.frames[-1]; g.wait_for_timeout(350); f.evaluate('__game.play?.(0)'); g.wait_for_timeout(1300)
+                pick(g, i); g.wait_for_selector('#room iframe.on', timeout=15000); f = g.frames[-1]; g.wait_for_timeout(350); f.evaluate('__game.play?.(0)'); g.wait_for_timeout(1300)
                 over = f.evaluate('document.documentElement.scrollWidth-innerWidth'); over > 1 and bad.append(f'{w} {i}: أعرض من الشاشة بـ {over}')
                 if pics: g.screenshot(path=f'{pics}/{w}-{i}.png')
             except Exception as e: bad.append(f'{w} {i}: {str(e)[:160]}')

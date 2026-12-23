@@ -1,9 +1,9 @@
 [
- { "id": "street", "name": "الشارع" },
- { "id": "port", "name": "الميناء" },
- { "id": "coast", "name": "الساحل" },
- { "id": "city", "name": "المدينة" },
- { "id": "house", "name": "البيت" },
- { "id": "shop", "name": "الورشة والمتحف" },
- { "id": "light", "name": "خفيفة" }
+ { "id": "street", "name": "الشارع", "part": "mind" },
+ { "id": "port", "name": "الميناء", "part": "mind" },
+ { "id": "house", "name": "البيت", "part": "mind" },
+ { "id": "shop", "name": "الورشة والمتحف", "part": "mind" },
+ { "id": "light", "name": "خفيفة", "part": "mind" },
+ { "id": "coast", "name": "الساحل", "part": "puzzles" },
+ { "id": "city", "name": "المدينة", "part": "puzzles" }
 ]

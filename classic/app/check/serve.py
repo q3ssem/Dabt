@@ -12,3 +12,5 @@ def serve(folder=ROOT):
         def end_headers(self): self.send_header('Cache-Control', 'no-store'); super().end_headers()
     srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Quiet, directory=folder)); threading.Thread(target=srv.serve_forever, daemon=True).start()
     srv.url = f'http://127.0.0.1:{srv.server_port}/'; srv.seen = Quiet.seen; return srv
+def pick(page, i): page.evaluate('i => __app.at(i)', i); page.tap(f'[data-g={i}]')       # a game may be in the other part of the app
+def whole(page): return '\n'.join(page.evaluate('i => { __app.at(i); return document.getElementById("home").innerText; }', i) for i in ('heart', 'mot'))
