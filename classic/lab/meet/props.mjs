@@ -23,9 +23,16 @@ const T = {
 function arm(g, sleeve, cuff, s) { g.save(); g.scale(s, 1); P(g, 'M-92 24Q-62-4-22-9L-18 13Q-50 26-74 46Z', sleeve); P(g, 'M-27-11L-15-12L-11 14L-23 17Z', cuff, K, 2); P(g, 'M-14-10Q4-17 18-14Q32-15 41-10Q46-6 39-4L24-4Q38-4 45 0Q48 5 40 6L24 4Q36 6 40 10Q41 15 34 14L16 11Q2 17-11 12Z', '#f2ab74'); P(g, 'M4-13Q10-25 19-24Q24-21 17-14', '#f2ab74', K, 2.200); g.restore(); }
 /** نسخ أوضح للأدوات التي تكبر على المسرح، تُحمّل عند الحاجة */
 const BIG = { scratch: 0, flower: 0, bread: 0, candle: 0 }, big = n => { if (!(n in BIG)) return null; if (!BIG[n]) { BIG[n] = new Image(); BIG[n].src = new URL(`art/big_${n}.webp`, import.meta.url).href; } return BIG[n].complete && BIG[n].naturalWidth ? BIG[n] : null; };
+/** أدوات مرسومة وصلت من جبتي */
+const PNG = {}, png = n => { const i = PNG[n] ||= Object.assign(new Image(), { src: new URL(`art/${n}.webp`, import.meta.url).href }); return i.complete && i.naturalWidth ? i : null; };
+const DRAWN = {
+  canopy: g => { const i = png('prop_umbrella'); if (!i) return false; g.drawImage(i, 0, 0, 480, 312, -64, -74, 128, 83.2); return true; },
+  umbrella: g => { const i = png('prop_umbrella'); if (!i) return false; g.drawImage(i, -60, -60, 120, 120); return true; },
+  clock: (g, v) => { const a = png('prop_clock'), h = png('hand_hour'), m = png('hand_min'); if (!a || !h || !m) return false; g.drawImage(a, -56, -56, 112, 112); g.shadowColor = 'transparent'; for (const [i, r, s] of [[h, (3 + v % 1) / 12, 1.15], [m, v, 1.3]]) { g.save(); g.rotate(r * Math.PI * 2); g.scale(i === m ? s * 1.9 : s, s); g.drawImage(i, -56, -56, 112, 112); g.restore(); } return true; }
+};
 const PIC = { photoL: 'photo_left', photoR: 'photo_right' };
 /** يرسم أي أداة أو شيء بنصف قطر z نقطة تقريبًا */
 export function prop(g, n, x, y, z, v = 0, extra = {}) {
   g.save(); g.translate(x, y); g.lineCap = g.lineJoin = 'round'; g.shadowColor = 'rgba(0,0,0,.5)'; g.shadowBlur = 10; g.shadowOffsetY = 4;
-  if (T[n]) { g.scale(z / 50, z / 50); T[n](g, v); } else if (extra[n]) { g.scale(z / 15, z / 15); extra[n](g); } else { const i = big(n) || art['mem_' + (PIC[n] || n)]; if (i) g.drawImage(i, -z * 1.2, -z * 1.2, z * 2.4, z * 2.4); } g.restore();
+  if (T[n]) { g.scale(z / 50, z / 50); if (!DRAWN[n]?.(g, v)) T[n](g, v); } else if (extra[n]) { g.scale(z / 15, z / 15); extra[n](g); } else { const i = big(n) || art['mem_' + (PIC[n] || n)]; if (i) g.drawImage(i, -z * 1.2, -z * 1.2, z * 2.4, z * 2.4); } g.restore();
 }
