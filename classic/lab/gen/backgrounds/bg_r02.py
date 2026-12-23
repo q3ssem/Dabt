@@ -5,7 +5,7 @@ def up(k,t,w,h):
     i=cv2.imread(glob.glob(D+f'*R02_{k}/ART/{k}_{t}.png')[0]);
     if k=='box': # رفع الوعاء والخريطة 45 بكسل من الأصل بحذف شريط خشب فارغ تحت حافة الطاولة
         c,n,b=1090,45,24; j=i.copy(); j[c:-n]=i[c+n:]; j[-n:]=cv2.flip(i[-2*n:-n],0)
-        for r in range(b): w=r/b; j[c+r]=cv2.addWeighted(i[c+r],1-w,i[c+n+r],w,0)
+        for r in range(b): v=r/b; j[c+r]=cv2.addWeighted(i[c+r],1-v,i[c+n+r],v,0)
         i=j
     o=cv2.resize(i,(w,h),interpolation=cv2.INTER_LANCZOS4);return cv2.addWeighted(o,1.25,cv2.GaussianBlur(o,(0,0),1.6),-.25,0)
 q=[cv2.IMWRITE_WEBP_QUALITY,84]
