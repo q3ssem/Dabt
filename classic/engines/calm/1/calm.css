@@ -1,0 +1,6 @@
+/* calm/1: the pages around a game in its classic look */
+:root[data-look=classic]{--bg:#f8f5ed;--ink:#213f37;--soft:#5f7066;--main:#2a7d76;--line:#dcded0;--gold:#94652d;--card:#fffdf6}
+:root[data-look=classic][data-t=night]{--bg:#13252a;--ink:#f0e9d8;--soft:#afc1b6;--main:#3b958c;--on:#fff;--line:#334a45;--gold:#dfbb78;--card:#1d3338}
+[data-look=classic] #play{background:var(--bg)}[data-look=classic] #play .ic,[data-look=classic] #ttl{background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line),0 3px 10px #0000001a}
+[data-look=classic] #pips{background:var(--card);box-shadow:inset 0 0 0 1.5px var(--line)}[data-look=classic] #pips b{background:var(--line)}[data-look=classic] #pips b.on{background:var(--ink)}[data-look=classic] #pips b.ok{background:#4caf6a}[data-look=classic] #pips b.no{background:#e2583c}
+[data-look=classic] #say span{background:#213f37f2;color:#fffdf6}[data-look=classic] #tools path:first-child,[data-look=classic] #play header path:first-child{stroke:none}[data-look=classic] #tools path:last-child,[data-look=classic] #play header path:last-child{stroke:var(--ink)}
