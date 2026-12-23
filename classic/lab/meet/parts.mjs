@@ -40,9 +40,6 @@ export function ambient(g, api, now, boxes) {
     else { const s = Math.sin(t * .7 + r) * 5, X = x + (r ? w * .06 : w * .94), d = r ? 1 : -1; g.fillStyle = 'rgba(60,35,10,.1)'; for (let i = 0; i < 9; i++) { const u = i * 17, v = 12 + i * 11 + Math.sin(t * 1.1 + i * .8) * 2.4; g.save(); g.translate(X + d * u + s * (1 + i * .16), y + v); g.rotate(d * .55 + Math.sin(t * .9 + i) * .13); for (const e of [-1, 1]) { g.beginPath(); g.ellipse(0, e * 8, 15, 5.4, e * .6, 0, 7); g.fill(); } g.restore(); } }
     const c = api.night ? (r ? '205,230,255' : '255,214,140') : '255,250,225'; for (let i = 0; i < 11; i++) { const a = i * 2.399 + r, u = x + ((i * 61.8 + t * (3.5 + i % 4)) % (w + 20)) - 10, v = y + h * (.5 + .46 * Math.sin(a * 3 + t * .16)) + Math.sin(t * .8 + a) * 7, k = .35 + .35 * Math.sin(t * 1.3 + a * 4); if (k < .06) continue; g.fillStyle = `rgba(${c},${k})`; g.beginPath(); g.arc(u, v, 1 + i % 3 * .45, 0, 7); g.fill(); } g.restore(); }
 }
-/** أيقونات الذكريات في مربع 24. المرسوم منها في things، والباقي من الكود */
-export const ICON = {
-  page: g => { g.fillStyle = '#fff6df'; g.beginPath(); g.moveTo(-8, -10); g.lineTo(4, -10); g.lineTo(8, -6); g.lineTo(8, 10); g.lineTo(-8, 10); g.closePath(); g.fill(); g.stroke(); g.strokeStyle = '#8a5a2a'; g.beginPath(); for (const y of [-4, 0, 4]) { g.moveTo(-5, y); g.lineTo(5, y); } g.stroke(); }
-};
+/** ذكرى من الرسم المعتمد. z مقاسها القديم في مربع 24 */
 const PIC = { photoL: 'photo_left', photoR: 'photo_right' };
-export const memory = (g, n, x, y, z = 1) => { const p = 'mem_' + (PIC[n] || n); if (art[p]) return img(g, p, x, y, { s: z * .64 }); g.save(); g.translate(x, y); g.scale(z, z); g.strokeStyle = INK; g.lineWidth = 1.6; g.lineJoin = g.lineCap = 'round'; ICON[n](g); g.restore(); };
+export const memory = (g, n, x, y, z = 1) => img(g, 'mem_' + (PIC[n] || n), x, y, { s: z * .64 });
