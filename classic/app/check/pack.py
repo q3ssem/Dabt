@@ -13,6 +13,17 @@ for g in app['games']:
     for f in os.listdir(d):
         if f.endswith('.js') and f != 'main.packed.js': os.remove(f'{d}/{f}')
     os.rename(t, d + '/main.js'); os.remove(d + '/card.json')
+# each page names all its scripts and letters at the top, so that they come together instead of one after the other
+import re
+def needs(f, seen):
+    for m in re.findall(r"""(?:from|import)\s*["'](\.[^"']+)["']""", open(f"{OUT}/{f}", encoding='utf8').read()):
+        q = os.path.normpath(os.path.join(os.path.dirname(f), m))
+        if q not in seen and os.path.exists(f'{OUT}/{q}'): seen.append(q); needs(q, seen)
+    return seen
+for g in app['games']:
+    d = f"games/{g['id']}"; p = f'{OUT}/{d}/index.html'; h = open(p, encoding='utf8').read(); L = ''.join(f'<link rel="modulepreload" href="{os.path.relpath(q, d)}">\n' for q in needs(d + '/main.js', []))
+    L += ''.join(f'<link rel="preload" as="font" type="font/woff2" crossorigin href="../../engines/type/1/{n}.woff2">\n' for n in ('tajawal-700', 'tajawal-latin-700', 'tajawal-400', 'tajawal-latin-400'))
+    open(p, 'w', encoding='utf8').write(h.replace('<link rel="stylesheet"', L + '<link rel="stylesheet"', 1))
 cols = 8; rows = -(-len(app['games']) // cols); w, h = Image.open(f"{OUT}/games/{app['games'][0]['id']}/icon.webp").size
 for n in ('', '-n'):
     s = Image.new('RGBA', (cols * w, rows * h))

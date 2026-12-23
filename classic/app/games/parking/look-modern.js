@@ -14,7 +14,7 @@ export default {
   /** one stage on the stage. ui: words, the kept half-played state, the counter, the win */
   create(st, idx, ui) {
     const t = scene('parking'), cars = st.cars, skin = dress(cars, idx), dark = t === 'night';
-    const ed = EDGE[idx]; for (const [k, x, y, w, h] of [['top', 55, 50, 180, 61.67], ['left', 1.67, 738.33, 70, 75], ['right', 295, 738.33, 131.67, 75]]) { const n = k === 'top' && (ed === 's04' || ed === 's10') ? .9 : 1, [u, v] = EDGE_AT[k], z = n / 3; el('i', 'ed').style.cssText = `left:${x}px;top:${y + h * (1 - n)}px;width:${w * n}px;height:${h * n}px;background:url(${pic('pe_' + ed)}) ${-u * z}px ${-v * z}px/${611 * z}px ${416 * z}px no-repeat`; } // the two widest stay clear of the title
+    const ed = EDGE[idx]; for (const [k, x, y, w, h] of [['top', 55, 50, 180, 61.67], ['left', 1.67, 738.33, 70, 75], ['right', 295, 738.33, 131.67, 75]]) { const n = k === 'top' && (ed === 's04' || ed === 's10') ? .9 : 1, [u, v] = EDGE_AT[k], z = n / 3; el('i', 'ed').style.cssText = `left:${x}px;top:${y + h * (1 - n)}px;width:${w * n}px;height:${h * n}px;background:url(${door.url(pic('pe_' + ed))}) ${-u * z}px ${-v * z}px/${611 * z}px ${416 * z}px no-repeat`; } // the two widest stay clear of the title
     const mid = ui.mid;
     let p = mid ? mid.p.slice() : startOf(cars), log = mid ? mid.log.slice() : [], busy = false, dead = false, shown = false, raf = 0, last = 0, car = null;
     const leaf = { l: im('pk_leaf_left_closed', 151, 744, 34, 8.67), r: im('pk_leaf_right_closed', 185, 744, 34, 8.67), lo: im('pk_leaf_left_open', 133, 744, 18, 38.67), ro: im('pk_leaf_right_open', 219, 744, 18, 38.67) };
