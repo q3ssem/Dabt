@@ -26,3 +26,8 @@ footer button{width:72px;min-height:56px;font-size:13px;display:grid;justify-ite
 #win{position:absolute;inset:auto 14px max(var(--sab,0px),16px);max-width:400px;margin:auto;background:var(--pane);border-radius:20px;padding:18px;z-index:4;box-shadow:0 10px 40px #0008}
 #win p{margin:4px 0 14px;font-weight:400}#win b{font-size:24px}#win div{display:flex;gap:8px}#win button{flex:1;min-height:48px;border-radius:14px;box-shadow:inset 0 0 0 2px #a08c6888}#win #nx{background:var(--sea);color:var(--on);box-shadow:none}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* the size of the words, larger buttons, and the left hand */
+#win,#say span,#gr{zoom:var(--fs,1)}footer span{zoom:var(--fs2,1)}header span,header small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}:root[data-big] #say{margin-top:12px}
+:root[data-big] header button{min-width:52px;height:52px}:root[data-big] footer button{width:82px;min-height:70px}:root[data-big] footer svg{width:38px;height:38px}:root[data-big] #win button{min-height:60px}
+:root[data-left] header,:root[data-left] footer,:root[data-left] #win div{flex-direction:row-reverse}
+:root[data-clear] header div,:root[data-clear] header button,:root[data-clear] footer button{background:color-mix(in srgb,var(--bg) 88%,transparent);border-radius:14px}:root[data-clear] header div{padding:2px 12px}

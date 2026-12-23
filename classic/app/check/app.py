@@ -33,7 +33,7 @@ with sync_playwright() as p:
     f=enter('balance');ok('نجومه في المراحل',f.eval_on_selector_all('em',"e=>e.map(x=>x.textContent).join('|')").startswith('★★★|★★||||★★★'));out()
     f=enter('heart');ok('مرحلته الناقصة',f.eval_on_selector('.cur','e=>e.textContent').endswith('أكمل اللعب'));out()
     # 2. a look is deleted
-    os.rename(W+'/games/mot/look-classic.js',T+'/keep.js');o=build();ok('كاشف البقايا يذكر المحرك المتروك','engines/calm/1' in o);pg.reload();pg.wait_for_timeout(500);f=enter('mot');ok('حذف الكلاسيكي: اختفى زر الاختيار واللعبة تعمل',f.query_selector('.look') is None);f.tap('#go');pg.wait_for_timeout(500);ok('  وفي اللعب بلا زر الرسم',f.query_selector('[data-k=look]') is None and f.evaluate("__game.look")=='modern');out()
+    os.rename(W+'/games/mot/look-classic.js',T+'/keep.js');os.rename(W+'/games/juggle/look-classic.js',T+'/keep2.js');o=build();ok('كاشف البقايا يذكر المحرك المتروك','engines/calm/1' in o);pg.reload();pg.wait_for_timeout(500);f=enter('mot');ok('حذف الكلاسيكي: اختفى زر الاختيار واللعبة تعمل',f.query_selector('.look') is None);f.tap('#go');pg.wait_for_timeout(500);ok('  وفي اللعب بلا زر الرسم',f.query_selector('[data-k=look]') is None and f.evaluate("__game.look")=='modern');out();os.rename(T+'/keep2.js',W+'/games/juggle/look-classic.js')
     os.rename(T+'/keep.js',W+'/games/mot/look-classic.js');build()
     os.rename(W+'/games/mot/look-modern.js',T+'/keep.js');build();pg.reload();pg.wait_for_timeout(500);f=enter('mot');ok('حذف الحديث: تعمل بالكلاسيكي وحده',f.query_selector('.look') is None and f.inner_text('h1')=='تتبع الكرات');out();os.rename(T+'/keep.js',W+'/games/mot/look-modern.js');build()
     pg.reload();pg.wait_for_timeout(500);f=enter('mot');ok('إرجاع الرسم: عاد الاختيار',len(f.query_selector_all('.look button'))==2);out()
@@ -54,7 +54,7 @@ with sync_playwright() as p:
         if pg.is_visible('#veil'):pg.click('#card [data-a="1"]')
         g=enter('heart');ok('  وبقية الألعاب تعمل',g.query_selector('.list') is not None);out();edit(f,z,a);build()
     broken('خطأ كتابة في ملف','games/balance/rules.js','export default {','export default {{','balance')
-    broken('خطأ أثناء الرسم','games/mot/look-modern.js','const { boats: B, phase, small: sc } = W;','const { boats: B, phase, small: sc } = W; if (W.t > .4) W.none.x = 1;','mot',lambda f:f.tap('#go'))
+    broken('خطأ أثناء الرسم','games/mot/look-modern.js','const { boats: B, phase, small: sc } = W;','const { boats: B, phase, small: sc } = W; if (W.t > .4) W.none.x.y;','mot',lambda f:f.tap('#go'))
     os.rename(W+'/games/balance/sound.js',T+'/keep.js');pg.reload();pg.wait_for_timeout(400);pg.tap('[data-g=balance]');pg.wait_for_timeout(1500);ok('ملف لم يصل',pg.is_visible('#veil') and pg.evaluate("__app.faults.all()[0].kind")=='missing',pg.evaluate("__app.faults.all()[0].text"));os.rename(T+'/keep.js',W+'/games/balance/sound.js');pg.click('#card [data-a="1"]')
     ok('التقدم سليم بعد الأعطال',all(x in pg.inner_text('#home') for x in('المستوى 11','3 من 30','2 من 15')))
     # 6. off switch

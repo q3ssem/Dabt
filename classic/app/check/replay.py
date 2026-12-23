@@ -6,6 +6,10 @@ U=serve().url+'index.html';R=[]
 def ok(n,v,x=''):R.append(v);print('نجح' if v else 'فشل',n,x)
 STATE={'mot':"JSON.stringify([__game.W.phase,__game.W.t,__game.run.i,__game.run.lv,__game.W.boats.map(b=>[b.x,b.y,b.f,b.hot,!!b.pick])])",
 'balance':"JSON.stringify([__game.W.moves,__game.W.off,__game.W.a.v,__game.W.box.map(q=>[q.x,q.y,q.h&&q.h.d])])",
+'river':"JSON.stringify([__game.R.s,document.getElementById('mv').textContent])",
+'gears':"JSON.stringify([__game.s,__game.n,__game.V.state.A])",
+'wind':"JSON.stringify([__game.R.s,document.getElementById('mv').textContent])",
+'boats':"JSON.stringify([__game.R.moves(),__game.R.state()])",
 'heart':"JSON.stringify([__game.R.moves(),__game.R.state()])"}
 with sync_playwright() as p:
     b=p.chromium.launch();c=b.new_context(viewport={'width':430,'height':932},device_scale_factor=1,has_touch=True);pg=c.new_page();pg.on('pageerror',lambda e:print('ERR',str(e)[:200]))
@@ -16,7 +20,7 @@ with sync_playwright() as p:
         t('touchStart',P[0]);n=9
         for i in range(1,n+1):t('touchMove',[P[0][0]+(P[-1][0]-P[0][0])*i/n,P[0][1]+(P[-1][1]-P[0][1])*i/n]);pg.wait_for_timeout(18)
         t('touchEnd',None)
-    for g in ('mot','balance','heart'):
+    for g in ('mot','balance','boats','wind','river','gears','heart'):
         pg.tap(f'[data-g={g}]');pg.wait_for_timeout(1500);f=fr()
         if g=='mot':
             f.tap('#go')
@@ -30,6 +34,24 @@ with sync_playwright() as p:
             for _ in range(2):
                 q=f.evaluate("__game.W.probe()");q and drag(q['drag']);pg.wait_for_timeout(600)
             f.tap('[data-k=undo]');pg.wait_for_timeout(500)
+        if g=='boats':
+            f.tap('[data-stage="0"]');pg.wait_for_timeout(1500)
+            for m in f.evaluate("import('./stages.js').then(m=>m.default[0].sol.slice(0,5))"):
+                x,y=f.evaluate("j=>{const q=__game.R.state().p[j];return [12+(q%7+.5)*58,126+((q/7|0)+.5)*58]}",m>>2);d=m&3;drag([(x,y),(x+[0,60,0,-60][d],y+[-60,0,60,0][d])]);pg.wait_for_timeout(700)
+            f.tap('[data-tool=undo]');pg.wait_for_timeout(400)
+        if g=='wind':
+            f.tap('[data-i="1"]');pg.wait_for_timeout(700);f.tap('#hok');pg.wait_for_timeout(200)
+            for i in (0,1,0):f.locator('.vane').nth(i).tap();pg.wait_for_timeout(250)
+            f.locator('.tb.big').tap();pg.wait_for_timeout(5200)
+        if g=='river':
+            f.tap('[data-i="0"]');pg.wait_for_timeout(1200);f.tap('#hok');pg.wait_for_timeout(200)
+            s=f.evaluate("__game.R.s")
+            for t in [t for t in s['T'] if t['reg']==s['at']][:2]:pg.touchscreen.tap(t['x'],t['y']);pg.wait_for_timeout(500)
+            drag([(s['RX']+s['x'],s['y']),(s['RX']+s['x'],s['y']-260)]);pg.wait_for_timeout(1500)
+        if g=='gears':
+            pg.wait_for_timeout(1200)
+            for i,k in f.evaluate("import('./stages.js').then(m=>m.default[0].sol.slice(0,3))"):
+                a,z=f.evaluate("([i,k])=>import('./stages.js').then(m=>{const v=__game.view,X=(x,y)=>[x*v.sc+v.ox,y*v.sc+v.oy],[u,w]=m.default[0].pegs[i];return [X([76,193,328][k],714),X(u+20,w+162)]})",[i,k]);drag([a,z]);pg.wait_for_timeout(500)
         if g=='heart':
             f.tap('[data-stage="0"]');pg.wait_for_timeout(1800)
             for (x,y) in ((41,606),(389,562),(230,667),(144,624)):pg.touchscreen.tap(x,y);pg.wait_for_timeout(500)

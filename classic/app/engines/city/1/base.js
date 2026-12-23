@@ -22,7 +22,7 @@ export function scene(n) { sc.textContent = ''; const t = night() ? 'night' : 'd
 let sayT; export function say(t, ms = 2600) { const b = $('say'); if (!b) return; b.textContent = ''; el('span', '', b).textContent = t; b.style.opacity = 1; clearTimeout(sayT); sayT = setTimeout(() => { b.style.opacity = 0; }, ms); }
 /** the drawn button marks: light ones for a dark ground, dark ones for a light ground */
 export const mark = (n, dark) => new URL(`./art/${dark ? 'd' : 'c'}_${n}.svg`, import.meta.url).href;
-export function tool(icon, x, label, fn, dark, big) { const b = el('button', 'tb' + (big ? ' big' : '')); b.style.left = x + 'px'; b.ariaLabel = label; const i = el('img', '', b); i.src = mark(icon, dark); i.alt = ''; b.onclick = () => { snd.wake(); fn(); }; return b; }
+export function tool(icon, x, label, fn, dark, big) { const b = el('button', 'tb' + (big ? ' big' : '')); b.style.left = (root.hasAttribute('data-left') ? 430 - x : x) + 'px'; b.ariaLabel = label; const i = el('img', '', b); i.src = mark(icon, dark); i.alt = ''; b.onclick = () => { snd.wake(); fn(); }; return b; }
 export function muteTool(x, dark) { const b = tool(snd.mute ? 'mute' : 'sound', x, 'الصوت', () => { snd.setMute(!snd.mute); b.firstChild.src = mark(snd.mute ? 'mute' : 'sound', dark); snd.tap(); }, dark); return b; }
 
 /* ---------- particles, drawn only while some are alive ---------- */

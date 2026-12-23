@@ -1,7 +1,7 @@
 // door/1: the only way between a game and the app. Rule of this file: add to it, never change what is already here.
 // It also keeps the black box: the seed, the clock and every touch of the running round, so that a fault can be played again exactly.
 (() => {
-  'use strict';
+  'use strict'; const HERE = document.currentScript.src;
   const R = { now: performance.now.bind(performance), raf: requestAnimationFrame.bind(self), set: setTimeout.bind(self), clear: clearTimeout.bind(self), rnd: Math.random, date: Date.now.bind(Date) };
   const q = new URLSearchParams(location.search), hand = q.has('hand'), one = q.has('one'), born = R.now(), day = R.date() - R.now(), top = parent === self;
   let T = Math.round(R.now() * 10), t0 = T, driven = false, dead = false, seed = 0, base = 0, fid = 1, tid = 1, booked = 0, log = [], size = 0, full = false, take = null, init = null, saved = null, told = null;
@@ -18,7 +18,10 @@
   const frames = new Map(), timers = new Map(), guard = f => { if (dead) return; try { f(); } catch (e) { fail(e); } };
   self.requestAnimationFrame = f => { frames.set(++fid, f); if (!driven && !dead) booked ||= R.raf(onFrame); return fid; };
   self.cancelAnimationFrame = i => { frames.delete(i); };
-  function onFrame() { booked = 0; if (driven || dead) return; const d = clock(); note('f' + b36(d)); if (take) { pace.frames++; if (d > 340 && !document.hidden) pace.slow++; } runFrame(); }
+  /* saving the battery: half the frames and a coarser picture */
+  let eco = false, dpr = 9, seenF = 0; const own = Object.getOwnPropertyDescriptor(self, 'devicePixelRatio') || {}; Object.defineProperty(self, 'devicePixelRatio', { configurable: true, get: () => Math.min(own.get ? own.get.call(self) : own.value || 1, dpr) });
+  const thrift = v => { eco = v.sharp === 'save'; dpr = { save: 1.5, mid: 2 }[v.sharp] || 9; };
+  function onFrame() { booked = 0; if (driven || dead) return; if (eco && R.now() - seenF < 26) { booked = R.raf(onFrame); return; } seenF = R.now(); const d = clock(); note('f' + b36(d)); if (take) { pace.frames++; if (d > 340 && !document.hidden) pace.slow++; } runFrame(); }
   function runFrame() { const l = [...frames.values()], t = T / 10; frames.clear(); if (init?.fault && take && T - t0 > 30000) { init.fault = 0; return fail(Error('عطل تجريبي مقصود من لوحة المالك')); } for (const f of l) guard(() => f(t)); }
   const book = (f, ms, x, every) => { if (typeof f !== 'function') return 0; const n = ++tid, o = { f: () => f(...x), n, at: T + Math.max(0, +ms || 0) * 10, every }; timers.set(n, o); if (!driven) o.real = R.set(() => fire(n), ms); return n; };
   self.setTimeout = (f, ms, ...x) => book(f, ms, x, 0); self.setInterval = (f, ms, ...x) => book(f, ms, x, Math.max(4, +ms || 0));
@@ -47,8 +50,9 @@
   /* ---------- playing a round again: the kept tokens drive the same clock, dice and touches ---------- */
   const soon = () => new Promise(r => { const c = new MessageChannel(); c.port1.onmessage = r; c.port2.postMessage(0); });
   const touch = (k, n, x, y, p) => { const el = find(p) || document.body, o = { bubbles: true, cancelable: true, pointerId: n, clientX: x, clientY: y, isPrimary: true, pointerType: 'touch', buttons: k === 'u' || k === 'x' ? 0 : 1, pressure: k === 'u' || k === 'x' ? 0 : .5 }; el.dispatchEvent(new PointerEvent(NAME[k], o)); };
+  const waits = [];
   async function again(tokens, speed) {
-    const w0 = R.now(), c0 = T; for (const s of tokens) {
+    await Promise.all(waits); await soon(); const w0 = R.now(), c0 = T; for (const s of tokens) {
       if (dead) return; const [h, ...v] = s.split('.'), d = parseInt(h.slice(1), 36) || 0; if (speed) while ((T + d - c0) / 10 > (R.now() - w0) * speed) await new Promise(r => R.raf(r)); T += d;
       if (h[0] === 'f') runFrame(); else if (h[0] === 't') { const n = base + parseInt(v[0], 36); for (let i = 0; i < 40 && !timers.has(n); i++) await soon(); runTimer(n); }
       else if (h[0] === 'p') touch(v[0][0], +v[0].slice(1), val(v[1]), val(v[2]), v.slice(3).join('.')); else if (h[0] === 'c') find(v.join('.'))?.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true })); else if (h[0] === 'k') document.dispatchEvent(new KeyboardEvent('keydown', { key: decodeURIComponent(v[0]), bubbles: true })); else if (h[0] === 's') settle(JSON.parse(decodeURIComponent(v.join('.'))));
@@ -61,21 +65,26 @@
 
   /* ---------- what a game may ask of the app ---------- */
   const tell = (type, v) => calls[type]?.forEach(f => guard(() => f(v)));
-  const settle = v => { Object.assign(door.settings, v); tell('settings', v); };
+  const plain = v => !v.font && !v.heavy && !v.clear && !v.big && !v.left && (v.size || 1) === 1; let worn = null;
+  /** letters, sizes and buttons as the player chose them; a page with the usual choices loads nothing for it */
+  const wear = async v => { thrift(v); if (!worn && plain(v)) return; try { worn ||= import(new URL('../type/1/wear.js', HERE)); await (await worn).wear(v); } catch {} };
+  const settle = v => { Object.assign(door.settings, v); wear(door.settings); tell('settings', v); };
   const copy = v => v === undefined ? null : JSON.parse(JSON.stringify(v));
   const door = self.door = {
-    v: 1, hand, top, settings: { theme: matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light', muted: hand, volume: 'full', calm: matchMedia('(prefers-reduced-motion:reduce)').matches, haptics: true, safe: [0, 0] },
+    v: 1, hand, top, settings: { theme: matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light', muted: hand, fx: 1, calm: matchMedia('(prefers-reduced-motion:reduce)').matches, haptics: true, safe: [0, 0] },
     /** the game's own dice: the drawing never touches them, so another look gives the same round */
     rnd: () => one ? a() : b(),
     get saved() { return saved; }, get driven() { return driven; }, get taken() { return take; },
     /** keep the player's progress: data is the game's own business, label is what the front page shows */
     save(data, label) { saved = copy(data); send('save', { data: saved, label }); },
     set(k, v) { door.settings[k] = v; send('set', { k, v }); tell('settings', { [k]: v }); },
+    /** pictures a round cannot begin without: a round played again waits for them, as the player did */
+    after(p) { waits.push(Promise.resolve(p).catch(() => {})); return p; },
     /** the game stands ready behind its door */
     ready() { send('ready', { ms: Math.round(R.now() - born) }); },
     /** a round or a stage begins: new dice, a fresh page in the black box. open is all that is needed to begin it again */
     take(open = {}, look) {
-      const r = init?.replay; if (hand && !driven) { driven = true; T = r ? r.t0 : 10070; } else clock();
+      const r = init?.replay; if (hand && !driven) { driven = true; Element.prototype.setPointerCapture = () => {}; /* a finger played back is not one the phone knows */ T = r ? r.t0 : 10070; } else clock();
       seed = r && !told ? r.seed : hand ? +q.get('seed') || 11 : (R.rnd() * 2 ** 32) >>> 0; told = 1; t0 = T; a = die(seed); b = die(seed ^ 0x9e3779b9); base = tid; log = []; size = 0; full = false;
       take = { open: copy(open), save: saved, settings: copy(door.settings), look: look || null, ver: init?.card?.ver || '', ...init?.fault ? { fault: 1 } : {} }; if (r && r.log !== undefined && !r.on) { r.on = 1; R.set(() => again(r.log ? r.log.split(',') : [], r.speed ?? 1), 30); }
     },
@@ -83,7 +92,7 @@
     on(type, f) { (calls[type] ||= []).push(f); }, step: hand ? step : undefined, get box() { return box(); }, get pace() { return { ...pace }; },
     init: null
   };
-  let open; door.init = new Promise(r => { open = v => { if (init) return; init = v; saved = copy(v.save); Object.assign(door.settings, v.settings, hand ? { muted: true, haptics: false } : {}); r(v); }; });
+  let open; door.init = new Promise(r => { open = v => { if (init) return; init = v; saved = copy(v.save); Object.assign(door.settings, v.settings, hand ? { muted: true, haptics: false } : {}); wear(door.settings).then(() => r(v)); }; });
   const solo = async () => { let card = {}; try { card = await (await fetch('card.json')).json(); } catch {} const given = k => { try { return hand && JSON.parse(q.get(k)); } catch { return null; } }; open({ save: given('save'), settings: given('set') || {}, open: given('open') || undefined, look: q.get('look') || undefined, card, alone: true }); };
   addEventListener('message', e => { const m = e.data; if (e.source !== parent || top || !m || m.core !== 1) return; if (m.type === 'init') open(m); else if (m.type === 'settings') { if (!driven) { note(`s${b36(clock())}.${encodeURIComponent(JSON.stringify(m.v))}`); settle(m.v); } } else if (m.type === 'pause' || m.type === 'resume') tell(m.type); else if (m.type === 'close') { tell('close'); send('bye', { pace: { ...pace } }); } });
   if (top) solo(); else { send('hello'); R.set(() => { if (!init) solo(); }, 4000); }

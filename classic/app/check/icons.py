@@ -18,5 +18,6 @@ with sync_playwright() as p:
         worlds = {json.load(open(f'{ROOT}/{d}/card.json'))['world'] for d in dirs}
         for w in worlds:
             for n in (0, 1): put(f'core/art/world-{w}{"-n" if n else ""}.webp', pg.evaluate(f"strip('{w}',{n})"))
+        for s in (180, 512): put(f'core/art/app-{s}.png', pg.evaluate(f'appIcon({s})'))
         for n in (0, 1): put(f'core/art/cover{"-n" if n else ""}.webp', pg.evaluate(f"strip('port',{n},1000,488)"))
     b.close()

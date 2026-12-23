@@ -19,6 +19,8 @@ export default {
   packKey: (S, n) => S.room + (n ? 'n' : 'd'),
   /** the painted room and the sheet of brass parts */
   async pack(S, n) { const [room, parts] = await Promise.all([load(`art/room-${S.room + 1}${n ? '-n' : ''}.webp`), load('art/parts.webp')]); return { bg: paintRoom(n, S.room, null, room), parts }; },
+  /** bring a room before it is asked for */
+  warm(n, S) { for (const f of [`art/room-${S.room + 1}${n ? '-n' : ''}.webp`, 'art/parts.webp']) load(f).catch(() => {}); },
   /** the desk keeps its switches from one stage to the next */
   carry(v) { if (v) Object.assign(desk, v); return { ...desk }; },
   mini,

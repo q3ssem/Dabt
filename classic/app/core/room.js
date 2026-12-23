@@ -12,13 +12,13 @@ export function enter(card, away, o = {}) {
   me.hear = e => {
     const m = e.data; if (e.source !== f.contentWindow || m?.door !== 1 || now !== me) return;
     if (m.type === 'hello') post('init', { save: save?.data ?? null, saveVer: save?.v ?? card.save, settings: r ? { ...settings.seen(), ...r.settings } : settings.seen(), card, look: r?.look || undefined, open: r?.open, ...r ? { replay: { seed: r.seed, t0: r.t0, log: r.log, speed: o.speed ?? 1 } } : {}, ...o.fault || r?.fault ? { fault: 1 } : {} });
-    else if (m.type === 'ready') { me.ready = true; clearTimeout(me.late); box.querySelector('.hold')?.remove(); f.classList.add('on'); f.contentWindow.focus(); if (!r) measure.open(card.id, Math.round(performance.now() - t0)); }
+    else if (m.type === 'ready') { me.ready = true; clearTimeout(me.late); box.querySelector('.hold')?.remove(); f.classList.add('on'); f.contentWindow.focus(); if (!r) measure.open(card.id, Math.round(performance.now() - t0), o.near); }
     else if (m.type === 'error') broke(m);
     else if (m.type === 'replayed') me.done?.(m.fault);
     else if (r) return;
     else if (m.type === 'save') vault.put(card, m.data, m.label);
-    else if (m.type === 'set') { if (['theme', 'muted', 'volume', 'haptics'].includes(m.k)) settings.set(m.k, m.v); }
-    else if (m.type === 'result') measure.result(card.id, m.v || {});
+    else if (m.type === 'set') { if (['theme', 'muted'].includes(m.k)) settings.set(m.k, m.v); }
+    else if (m.type === 'result') { measure.result(card.id, m.v || {}); o.ended?.(); }
     else if (m.type === 'measure') measure.note(card.id, m.name, m.v || {});
     else if (m.type === 'exit') leave();
     else if (m.type === 'bye') { measure.pace(card.id, m.pace); clear(); }

@@ -5,7 +5,7 @@ const raw = Object.fromEntries(NAMES.map(n => [n, fetch(`sfx/${n}.mp3`).then(r =
 export function createSound() {
   let ctx, out, loop = null, spin = null; const buf = {};
   async function setup() {
-    const c = ctx.createDynamicsCompressor(); c.threshold.value = -10; c.ratio.value = 5; c.attack.value = .004; out = ctx.createGain(); out.gain.value = { low: .32, mid: .58 }[door.settings.volume] || .9; out.connect(c); c.connect(ctx.destination);
+    const c = ctx.createDynamicsCompressor(); c.threshold.value = -10; c.ratio.value = 5; c.attack.value = .004; out = ctx.createGain(); out.gain.value = .9 * (door.settings.fx ?? 1) ** 1.6; out.connect(c); c.connect(ctx.destination);
     await Promise.all(NAMES.map(async n => { const b = await raw[n]; if (b) try { buf[n] = await ctx.decodeAudioData(b.slice(0)); } catch {} }));
   }
   const on = () => ctx && !door.settings.muted;

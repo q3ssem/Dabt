@@ -21,3 +21,8 @@ body{margin:0}
 .lab .pk header{display:flex;justify-content:space-between;align-items:center;font-size:24px}.lab .pk header button{min-height:44px;font-size:17px}
 .lab .gr{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}.lab .gr button{height:104px;font-size:28px;border-radius:18px;display:grid;place-content:center;line-height:1.2;background:#0000000f}.lab .gr small{font-size:14px;min-height:19px}.lab .gr [aria-pressed=true]{background:var(--sea);color:var(--on)}
 @media (prefers-reduced-motion:reduce){.lab *{transition:none!important}}
+/* the size of the words, larger buttons, and the left hand */
+.lab .win,.lab .say span,.lab .gr{zoom:var(--fs,1)}.lab .ft span{zoom:var(--fs2,1)}.lab .hd span,.lab .hd small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}:root[data-big] .lab .say{margin-top:12px}
+:root[data-big] .lab .hd button{min-width:52px;height:52px}:root[data-big] .lab .ft button{width:82px;min-height:70px}:root[data-big] .lab .ft svg{width:38px;height:38px}:root[data-big] .lab .win button{min-height:60px}
+:root[data-left] .lab .hd,:root[data-left] .lab .ft,:root[data-left] .lab .win div{flex-direction:row-reverse}
+:root[data-clear] .lab.light{--ink:#fff!important}:root[data-clear] .lab.light .win{color:#120d07}:root[data-clear] .lab .hd div,:root[data-clear] .lab .hd button,:root[data-clear] .lab .ft button{background:color-mix(in srgb,var(--bg) 88%,transparent);border-radius:14px}:root[data-clear] .lab .hd div{padding:2px 12px}

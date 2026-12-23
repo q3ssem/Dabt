@@ -5,7 +5,8 @@ const of = id => M[id] ||= { opens: 0, ms: [], plays: 0, secs: 0, good: 0, bad: 
 store.spare(() => { for (const f of F) delete f.box; store.write('faults', F); });
 export const measure = {
   all: () => M, get: id => M[id],
-  open(id, ms) { const m = of(id); m.opens++; m.ms.push(ms); last(m.ms, 12); keep(); },
+  /** near: its files were already on the phone */
+  open(id, ms, near) { const m = of(id); m.opens++; m.ms.push(ms); last(m.ms, 12); const t = M['~'] ||= { near: [], far: [] }; (near ? t.near : t.far).push(ms); last(t.near, 40); last(t.far, 40); keep(); },
   result(id, v) { const m = of(id); m.plays++; m.secs = Math.round(m.secs + (v.secs || 0)); m.good += v.good || 0; m.bad += v.bad || 0; if (v.look) m.looks[v.look] = (m.looks[v.look] || 0) + 1; if (v.lv) { m.lv.push([Math.floor(Date.now() / 6e4), v.lv, v.rt || 0]); last(m.lv, 40); } if (v.stage !== undefined) { const s = m.stages[v.stage] ||= { n: 0, secs: v.secs, best: null }; s.n++; s.secs = Math.min(s.secs, v.secs); const b = v.stars ?? v.moves; if (b != null) s.best = v.stars != null ? Math.max(s.best ?? 0, b) : Math.min(s.best ?? b, b); } keep(); },
   note(id, name, v) { if (name === 'quit') { const m = of(id); m.quits[v.at] = (m.quits[v.at] || 0) + 1; m.secs = Math.round(m.secs + (v.secs || 0)); keep(); } },
   pace(id, p) { if (!p?.frames) return; const m = of(id); m.frames[0] += p.frames; m.frames[1] += p.slow; keep(); },
