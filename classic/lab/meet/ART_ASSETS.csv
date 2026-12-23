@@ -1,0 +1,53 @@
+file,width_pt,height_pt,width_px,height_px,transparent,anchor_x_pt,anchor_y_pt,group
+layan_calm.png,360,420,1080,1260,yes,180,420,صور الحوار
+layan_sad.png,360,420,1080,1260,yes,180,420,صور الحوار
+layan_tear.png,360,420,1080,1260,yes,180,420,صور الحوار
+layan_shock.png,360,420,1080,1260,yes,180,420,صور الحوار
+layan_angry.png,360,420,1080,1260,yes,180,420,صور الحوار
+layan_soft.png,360,420,1080,1260,yes,180,420,صور الحوار
+yousef_calm.png,360,420,1080,1260,yes,180,420,صور الحوار
+yousef_sad.png,360,420,1080,1260,yes,180,420,صور الحوار
+yousef_tear.png,360,420,1080,1260,yes,180,420,صور الحوار
+yousef_shock.png,360,420,1080,1260,yes,180,420,صور الحوار
+yousef_angry.png,360,420,1080,1260,yes,180,420,صور الحوار
+yousef_soft.png,360,420,1080,1260,yes,180,420,صور الحوار
+scene_warm.png,430,560,1290,1680,no,,,مشاهد القصة
+scene_cold.png,430,560,1290,1680,no,,,مشاهد القصة
+scene_1.png,430,560,1290,1680,no,,,مشاهد القصة
+scene_2.png,430,560,1290,1680,no,,,مشاهد القصة
+scene_3.png,430,560,1290,1680,no,,,مشاهد القصة
+scene_4.png,430,560,1290,1680,no,,,مشاهد القصة
+scene_5.png,430,560,1290,1680,no,,,مشاهد القصة
+scene_end.png,430,560,1290,1680,no,,,مشاهد القصة
+layan_stand.png,60,76,180,228,yes,30,70,قطع اللوح
+layan_walk1.png,60,76,180,228,yes,30,70,قطع اللوح
+layan_walk2.png,60,76,180,228,yes,30,70,قطع اللوح
+layan_walk3.png,60,76,180,228,yes,30,70,قطع اللوح
+layan_walk4.png,60,76,180,228,yes,30,70,قطع اللوح
+layan_walk5.png,60,76,180,228,yes,30,70,قطع اللوح
+layan_walk6.png,60,76,180,228,yes,30,70,قطع اللوح
+layan_push.png,60,76,180,228,yes,30,70,قطع اللوح
+layan_reach.png,60,76,180,228,yes,30,70,قطع اللوح
+yousef_stand.png,60,76,180,228,yes,30,70,قطع اللوح
+yousef_walk1.png,60,76,180,228,yes,30,70,قطع اللوح
+yousef_walk2.png,60,76,180,228,yes,30,70,قطع اللوح
+yousef_walk3.png,60,76,180,228,yes,30,70,قطع اللوح
+yousef_walk4.png,60,76,180,228,yes,30,70,قطع اللوح
+yousef_walk5.png,60,76,180,228,yes,30,70,قطع اللوح
+yousef_walk6.png,60,76,180,228,yes,30,70,قطع اللوح
+yousef_push.png,60,76,180,228,yes,30,70,قطع اللوح
+yousef_reach.png,60,76,180,228,yes,30,70,قطع اللوح
+chest_a.png,50,58,150,174,yes,25,33,قطع اللوح
+chest_b.png,50,58,150,174,yes,25,33,قطع اللوح
+mem_glasses.png,44,44,132,132,yes,22,22,الذكريات
+mem_scarf.png,44,44,132,132,yes,22,22,الذكريات
+mem_letter.png,44,44,132,132,yes,22,22,الذكريات
+mem_watch.png,44,44,132,132,yes,22,22,الذكريات
+mem_photo_left.png,44,44,132,132,yes,22,22,الذكريات
+mem_photo_right.png,44,44,132,132,yes,22,22,الذكريات
+mem_book.png,44,44,132,132,yes,22,22,الذكريات
+mem_key.png,44,44,132,132,yes,22,22,الذكريات
+mem_ring.png,44,44,132,132,yes,22,22,الذكريات
+icon.png,88,88,264,264,yes,44,44,الأيقونة والغلاف
+cover_day.png,430,300,1290,900,no,,,الأيقونة والغلاف
+cover_night.png,430,300,1290,900,no,,,الأيقونة والغلاف

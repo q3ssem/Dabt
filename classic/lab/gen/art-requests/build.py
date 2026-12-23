@@ -3,8 +3,8 @@ from playwright.async_api import async_playwright
 from PIL import Image
 from data import D,cen,CEN,rect,circ,line,path,doorp
 OUT='/home/claude/work/art/out/';import sys
-ORDER=sys.argv[1:] or ['manor','cube','twins','seals','box','gears']
-V={ # رسم فوق دليل المواضع بإحداثيات اللعبة: (svg, تسمية, x, y)
+ORDER=sys.argv[1:] or ['manor','cube','twins','seals','box','gears','meet']
+V={'meet':[(rect(40,130,350,250),'بيت ليان: \u2066x 40–390, y 130–380\u2069',215,122),(rect(40,412,350,250),'بيت يوسف: \u2066x 40–390, y 412–662\u2069',215,680)], # رسم فوق دليل المواضع بإحداثيات اللعبة: (svg, تسمية, x, y)
 'gears':[(rect(20,128,390,510),'الباب: \u2066x 20–410, y 128–638\u2069',215,300),(rect(6,114,418,538,'h'),'إطار الخزنة: \u2066x 6–424, y 114–652\u2069',215,108),(rect(14,657,402,116),'درج التروس: \u2066x 14–416, y 657–773\u2069',215,672),(''.join(rect(x,y-9,28,18,'h') for x in(0,402) for y in(220,383,546)),'المزاليج: y 220 و383 و546',215,400)],
 'manor':[(rect(38,212,354,424),'غرف بيت 4 طبقات: \u2066x 38–392, y 212–636\u2069',215,205),(rect(12,122,406,528,'h'),'هيكل house4: أعلى الصورة y = 122',215,118),(line(-95,650,525,650,s='h'),'ground: حافتها العليا y = 650 (وفي بيت 3 طبقات 585)',215,672)],
 'cube':[(rect(23,128,384,591.4),'البلاط 6×11: \u2066x 23–407, y 128–719\u2069. الخانة 64×53.76',215,121)],
@@ -32,7 +32,7 @@ extra = [f for f in os.listdir(root) if f.endswith(".png") and f not in {r["file
 for f in extra: print("EXTRA", f)
 print("OK" if not bad else f"{bad} problems", "-", len(rows), "files expected"); sys.exit(1 if bad else 0)
 '''
-OPAQUE=lambda n:n.startswith(('bg_','cover_','face_','tile_','crack_','edge_','floor_','band_')) or n.startswith('room_') and n[5:7].isdigit() or n.startswith('block_') or n in('box_shell','frame_edge') 
+OPAQUE=lambda n:n.startswith(('bg_','cover_','scene_','face_','tile_','crack_','edge_','floor_','band_')) or n.startswith('room_') and n[5:7].isdigit() or n.startswith('block_') or n in('box_shell','frame_edge') 
 def num(v):return str(int(v)) if float(v).is_integer() else f'{v:g}'
 def md(k,d,total):
     o=[f"# طلب رسم: {d['ar']}",'',f"هذا الملف كامل بذاته. عدد الملفات المطلوبة: **{total}**. القائمة الدقيقة بالبكسل في ASSETS.csv.",'','## فكرة اللغز',d['idea'],'','## الأسلوب',d['style'],'رسم يدوي غني ومصقول، بيئة واحدة وإضاءة واحدة لكل القطع. تصميم أصلي: لا شخصيات ولا شعارات ولا مشاهد من ألعاب أو مسلسلات معروفة.','','## قواعد هذا اللغز']+[f'- {r}' for r in d['rules']]
@@ -42,7 +42,10 @@ def md(k,d,total):
         for n,w,h,desc,s,ax in g:
             o.append(f"| {n}.png | {num(w)}×{num(h)} | {w*3}×{h*3} | {'x '+num(round(ax[0],1))+', y '+num(round(ax[1],1)) if ax else '—'} | {desc}{'' if not OPAQUE(n) else ' (معتمة)'} |")
     o+=['','المحور نقطة داخل الصورة يضعها الكود على موضع القطعة أو يدير القطعة حولها، فمكانها ملزم.','','## ترتيب العمل','1. ارسم أولًا مشهدًا واحدًا كاملًا نهاريًا 430×932 نقطة، مثل أول صورة في REFERENCE، واعرضه للموافقة على الأسلوب. لا ترسم الباقي قبل الموافقة.','2. بعد الموافقة ارسم الخلفية والهيكل، ثم القطع، ثم النسخ المضيئة والليلية، ثم الأيقونة والغلاف.','3. ركّب القطع النهائية نفسها في مشهد نهاري وآخر ليلي للمراجعة.','','## التسليم',f'ملف واحد ART_{k.upper()}_R01.zip فيه:','- مجلد ART: كل الملفات بالأسماء نفسها تمامًا.','- مجلد PREVIEW: المشهدان المركّبان.','- INDEX.csv: اسم كل ملف ومقاسه وبصمته sha256.','',f'قبل التسليم شغّل: `python check_art.py ART` حتى يطبع OK.']
-    return '\n'.join(o)+'\n'
+    t='\n'.join(o)+'\n'
+    if d.get('nobg'):i=t.index('## الخلفية: كيف');j=t.index('## الملفات',i);t=t[:i]+'## المواضع\nمواضع اللعب على LAYOUT_GUIDE.jpg. شاشة الحوار في REFERENCE، والوجوه فيها مؤقتة من الكود وليست تصميم الشخصيتين.\n\n'+t[j:]
+    if 'order' in d:i=t.index('## ترتيب العمل');j=t.index('## التسليم',i);t=t[:i]+'## ترتيب العمل\n'+'\n'.join(f'{q+1}. {x}' for q,x in enumerate(d['order']))+'\n\n'+t[j:]
+    return t
 async def main():
   async with async_playwright() as pw:
     b=await pw.chromium.launch();summary={}
@@ -63,6 +66,8 @@ async def main():
       await gp.set_content(f"""<style>{CSS}.g{{stroke:#00e0ff;stroke-width:2.4}}.h{{stroke:#ff4fb4;stroke-width:2}}.t{{font:700 13px 'Noto Naskh Arabic','DejaVu Sans',sans-serif;fill:#fff;paint-order:stroke;stroke:#000;stroke-width:4px;text-anchor:middle;direction:rtl}}</style><svg width="620" height="1100" viewBox="-95 -84 620 1100"><image href="data:image/png;base64,{img}" x="-95" y="-84" width="620" height="1100"/><rect x="-95" y="-84" width="620" height="1100" fill="#000" opacity=".35"/><rect x="0" y="{y0}" width="430" height="72" fill="#ffd84d" opacity=".3"/><rect x="0" y="{y0+932-84}" width="430" height="84" fill="#ffd84d" opacity=".3"/><rect x="0" y="{y0}" width="430" height="932" fill="none" stroke="#ffd84d" stroke-width="3"/><text x="215" y="{y0+42}" class="t">العنوان والأزرار هنا: خلفية هادئة</text><text x="215" y="{y0+932-38}" class="t">أزرار اللعب هنا: خلفية هادئة</text><circle cx="0" cy="0" r="5" fill="#f33"/><text x="-48" y="-22" class="t" style="font-size:11px">نقطة الصفر</text><text x="-48" y="-8" class="t" style="font-size:11px">&#8294;x 95, y 84&#8297;</text>{lab}<text x="-48" y="480" class="t" transform="rotate(-90 -48 480)">خارج الجوال: امتداد</text></svg>""");await gp.wait_for_timeout(150);await gp.screenshot(path=R+'LAYOUT_GUIDE.png');await gp.close()
       for f in os.listdir(R+'REFERENCE'):
         Image.open(R+'REFERENCE/'+f).convert('RGB').save(R+'REFERENCE/'+f[:-3]+'jpg',quality=90);os.remove(R+'REFERENCE/'+f)
+      if k=='meet':
+        for f in sorted(os.listdir('/home/claude/work/new/ref')):shutil.copy('/home/claude/work/new/ref/'+f,R+('REFERENCE/' if f.endswith('.jpg') else '')+f)
       rows=[];sheet=[]
       for t,g in d['assets']:
         for n,w,h,desc,s,ax in g:
@@ -77,6 +82,7 @@ async def main():
       with open(R+'ASSETS.csv','w',newline='',encoding='utf-8') as f:
         w=csv.writer(f);w.writerow(['file','width_pt','height_pt','width_px','height_px','transparent','anchor_x_pt','anchor_y_pt','group']);w.writerows(rows)
       open(R+'check_art.py','w').write(CHECK);open(R+'REQUEST_AR.md','w').write(md(k,d,len(rows)));
+      if k=='meet':Image.open(R+'LAYOUT_GUIDE.png').convert('RGB').save(R+'LAYOUT_GUIDE.jpg',quality=92,subsampling=0);os.remove(R+'LAYOUT_GUIDE.png')
       with zipfile.ZipFile(OUT+f'ART_REQUEST_{k.upper()}.zip','w',zipfile.ZIP_DEFLATED) as z:
         for r,_,fs in os.walk(R):
           for f in sorted(fs):z.write(os.path.join(r,f),f'ART_REQUEST_{k.upper()}/'+os.path.relpath(os.path.join(r,f),R))
