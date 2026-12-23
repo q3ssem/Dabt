@@ -1,7 +1,8 @@
 // قصة «موعد عند الشق»: نص الفصول وشاشة الحوار. المتكلم: L ليان، F فادي، T صوت الشريط القديم، بلا وجه. والثالث تعبير الوجه. كل فصل: قبل اللغز وبعده
-// scene لوحة الراوي وأول سطر، قبل اللغز وبعده. ليان أمام بيتها وفادي أمام بيته. وبعد الفصل الأخير تبقى scene_end
+// إخراج كل حوار في direct.mjs، والمسرح الذي يعرضه في stage.mjs
+import { perform } from './stage.mjs'; import { DIRECT } from './direct.mjs';
 export const CHAPTERS = [
-  { name: 'الصندوق', won: 'أحسّ كل منهما بالآخر', scene: ['scene_1', 'scene_1'], mem: ['glasses', 'scarf'], hide: ['scratch', 'flower'], find: [
+  { name: 'الصندوق', won: 'أحسّ كل منهما بالآخر', mem: ['glasses', 'scarf'], hide: ['scratch', 'flower'], find: [
     'نظارتك مطويّة كما تركتَها.', 'شالك. ما زال فيه عطرك.', 'خدش مقوّس في الخشب. من أين جاء؟', 'زهرة يابسة. لم أقطفها أنا.'], before: [
     ['L', 'لماذا أغلقتَ الباب في وجهي يا فادي؟ مضت سنة على موتك، وما زلتُ أسألك.'],
     ['F', 'سنة وأنا أزور قبركِ يا ليان وأسألكِ: لماذا أغلقتِ الباب في وجهي؟', 'sad'],
@@ -13,7 +14,7 @@ export const CHAPTERS = [
     ['L', 'في قاع الصندوق رسائل عام كامل. لم أبعث واحدة.', 'sad'],
     ['F', 'دفعتُه فردَّه أحد إلى كفّي.', 'shock'],
     ['L', 'ارفع يدك الآن. أريد أن أسمع خطاك.']] },
-  { name: 'الطرقة الثالثة', won: 'وصل الصوت', scene: ['scene_2', 'scene_2'], mem: ['watch', 'comb'], hide: ['bread', 'note'], find: [
+  { name: 'الطرقة الثالثة', won: 'وصل الصوت', mem: ['watch', 'comb'], hide: ['bread', 'note'], find: [
     'ساعتك. توقفتْ على الثالثة.', 'مشطك، وفيه شعرة منك.', 'كيس خبز عند الباب. ما زال دافئًا!', 'ورقة بخطّك: لا تنسَ المفتاح. ونسيتُه.'], before: [
     ['L', 'كنتَ تنسى المفتاح وتطرق. ما أطول الوقت بين الثانية والثالثة!'],
     ['L', 'كنتُ أقدّم ساعة المطبخ عشر دقائق لتعود قبل أن يبرد العشاء.', 'soft'],
@@ -24,7 +25,7 @@ export const CHAPTERS = [
     ['L', 'دفنتُ معطفك. كان آخر ما أخرجتُه من الردم.', 'sad'],
     ['F', 'انتظرتُ أسابيع ولم تعودي. فدفنتُ المئزر وكتبتُ اسمك.', 'sad'],
     ['L', 'أسمعني شيئًا لم أسمعه منك من قبل.']] },
-  { name: 'اللحن الناقص', won: 'اكتمل اللحن', scene: ['scene_tape', 'scene_tape'], mem: [], before: [
+  { name: 'اللحن الناقص', won: 'اكتمل اللحن', mem: [], before: [
     ['F', 'على شريطي أول لحن كنتِ تدندنينه في المطبخ.'],
     ['L', 'وعندي آخره. حتى السعال في موضعه.'],
     ['F', 'جرّبتُ مرارًا أن أسبق سُعالك بالنغمة الأخيرة. وكنتِ تسبقينني.', 'sad'],
@@ -36,7 +37,7 @@ export const CHAPTERS = [
     ['T', '«ليان، لا تفتحي الباب…»'],
     ['F', 'لمَ سكتِّ؟'],
     ['L', 'سمعتُ شيئًا على الشريط. لا أريد أن أقول لك ما هو.', 'sad']] },
-  { name: 'يمينك يساري', won: 'رأى كل منهما الآخر', scene: ['bg_lab_night', 'scene_3'], mem: ['photoL', 'photoR'], before: [
+  { name: 'يمينك يساري', won: 'رأى كل منهما الآخر', mem: ['photoL', 'photoR'], before: [
     ['L', 'أرى كتفك فقط. إلى يمينك قليلًا.'],
     ['F', 'هذا يساري عندك. انظري الآن.'],
     ['L', 'وجهك أنحف مما أذكر. هل ما زلتَ تقصّ شعرك بنفسك؟', 'sad'],
@@ -47,7 +48,7 @@ export const CHAPTERS = [
     ['F', 'حسبتُ هذه صورة رحيلك. كان هذا ما تلبسينه يومها.', 'sad'],
     ['L', 'لم أقل لك إني سأرحل.', 'angry'],
     ['F', 'لا. كتبتِها.', 'sad']] },
-  { name: 'الحروف الغائبة', won: 'قُرئت الصفحة الأولى', scene: ['scene_letters', 'scene_letters'], mem: [], before: [
+  { name: 'الحروف الغائبة', won: 'قُرئت الصفحة الأولى', mem: [], before: [
     ['L', 'فتّشتَ عن رسالتي؟', 'angry'],
     ['F', 'ذهبتُ أرفع كوبك. رأيتُ أول سطر. ثم فتحتُ الورقة.', 'sad'],
     ['L', 'وختمتَها كما كانت؟', 'angry'],
@@ -59,7 +60,7 @@ export const CHAPTERS = [
     ['F', 'سمعتُ الطقّة ولم أجدك. نعم، ظننتُ أنك اخترتِ أن تخرجي وحدك.', 'angry'],
     ['L', 'كم صفحة قرأت؟'],
     ['F', 'واحدة.']] },
-  { name: 'كفّتان', won: 'عاد الدفتر إلى صاحبه', scene: ['scene_warm', 'scene_4'], mem: [], before: [
+  { name: 'كفّتان', won: 'عاد الدفتر إلى صاحبه', mem: [], before: [
     ['F', 'أعطيني الدفتر كما هو، يا ليان.'],
     ['L', 'دفترك هنا، على كفّتي. صفحته الأخيرة مثنية.'],
     ['F', 'أعرف أين ثنيتُها. كنتُ أتمنى أن تظلّ مطويّة.', 'sad'],
@@ -72,7 +73,7 @@ export const CHAPTERS = [
     ['L', 'لا تكملها. كذبتَ وأنت أمامي.', 'angry'],
     ['L', 'هاك دفترك. ساعة البيت وقفت عند 3:10.'],
     ['L', 'أين كنتَ عشر دقائق؟', 'angry']] },
-  { name: 'موعد العشاء', won: 'عادت الحيلة القديمة', scene: ['scene_clocks', 'scene_clocks'], mem: ['spoons', 'candle'], hide: ['plate', 'battery'], find: [
+  { name: 'موعد العشاء', won: 'عادت الحيلة القديمة', mem: ['spoons', 'candle'], hide: ['plate', 'battery'], find: [
     'ملعقتان. كنتُ أضع اثنتين دائمًا.', 'شمعة العشاء. ذابت إلى نصفها.', 'صحنك في مكانه. لا أذكر أنني وضعتُه.', 'بطارية جديدة. بدّلتِها مرتين بسببي.'], before: [
     ['L', 'الثالثة وعشر عندي منذ عام. حرّك عقربك قليلًا.'],
     ['F', 'أهذه ساعة المطبخ التي كنتِ تقدّمينها عشر دقائق؟'],
@@ -86,7 +87,7 @@ export const CHAPTERS = [
     ['F', 'كنتُ أحبّ أن تضعي لي صحنًا حتى أيام الخصام.', 'soft'],
     ['L', 'وضعتُه طويلًا يا فادي. لا تظنّ أن ضحكتي جواب.', 'sad'],
     ['F', 'لن أظنّ. هل ترين الطريق عندي؟ انطفأ النور.']] },
-  { name: 'عيناك في العتمة', won: 'وصلا إلى العتبة', scene: ['scene_dark', 'scene_dark'], mem: ['page', 'cup'], before: [
+  { name: 'عيناك في العتمة', won: 'وصلا إلى العتبة', mem: ['page', 'cup'], before: [
     ['F', 'أمامي عتمة. أين أنتهي إن تبعتُ الجدار؟'],
     ['L', 'عند عتبة المطبخ. ضع يدك على الجصّ؛ الحافة التالية تجرح.'],
     ['F', 'كنتُ سأقول لكِ إلى أين تذهبين قبل أن أنظر إلى خريطتك.', 'sad'],
@@ -98,7 +99,7 @@ export const CHAPTERS = [
     ['L', 'لم أرَ يدك تدفع الباب. لو أقسمتُ يومها لأقسمتُ على شيء لم أرَه.', 'sad'],
     ['L', 'يا فادي، كانت لرسالتي صفحة ثانية.'],
     ['F', 'أنا عند العتبة الآن. كيف تجد يدي يدك؟']] },
-  { name: 'أول عقدة', won: 'وصل الخيط', scene: ['scene_5', 'scene_5'], mem: [], before: [
+  { name: 'أول عقدة', won: 'وصل الخيط', mem: [], before: [
     ['L', 'عندي خيط أحمر من سلّة الخياطة. أربط طرفي الآن.'],
     ['F', 'وضعته حول معصمي. متى أشدّ؟'],
     ['L', 'لا تشدّ. دعني أسير بنفسي.'],
@@ -111,7 +112,7 @@ export const CHAPTERS = [
     ['L', 'أعرف الآن. سأترك معصمي مكانه قليلًا.'],
     ['F', 'وعندك؟ أتشعرين بي إن فتحتُ كفّي؟', 'sad'],
     ['L', 'نعم. تعال نرَ إن كنتَ تتذكّر غرفتنا كما أتذكّرها.']] },
-  { name: 'مكان الشيء', won: 'الباب كان مفتوحًا', scene: ['scene_warm', 'scene_room'], mem: [], before: [
+  { name: 'مكان الشيء', won: 'الباب كان مفتوحًا', mem: [], before: [
     ['F', 'في ذاكرتي الكرسي عند الحائط. لكن أثر رجليه في الخشب هنا.'],
     ['L', 'كان قرب المائدة. بعد أن غبتَ أبعدتُه عن طريقي.'],
     ['F', 'غيّرتُ مكاني أنا أيضًا. كنتُ آكل واقفًا.', 'sad'],
@@ -124,7 +125,7 @@ export const CHAPTERS = [
     ['L', 'حتى الركن المكسور يطابق الأثر. لا مكان له إلا تحت الباب المفتوح.', 'shock'],
     ['F', 'كان يسنده إذن. لم يُغلِق أحدٌ الباب.', 'sad'],
     ['L', 'فما الطقّة؟ وأين كنا؟']] },
-  { name: 'الطقّة', won: 'عرفا الحقيقة', scene: ['bg_lab_night', 'scene_6'], mem: [], before: [
+  { name: 'الطقّة', won: 'عرفا الحقيقة', mem: [], before: [
     ['F', 'تسع قطع في النصفين. أمسكي الورق ودعيني أفردها.'],
     ['L', 'كلما رأيتُ رسغك عند هذه الحافة حسبتُ أنك تسحب يدك.', 'sad'],
     ['F', 'وأنا وضعتُ حافّة كمّك عند الباب. بدوتِ كأنك تخرجين.', 'sad'],
@@ -137,7 +138,7 @@ export const CHAPTERS = [
     ['L', 'الآن أتذكّر. عدتُ لأقول لك إنني أردتُ الرحيل. وجدتُ يدك ممدودة.', 'sad'],
     ['F', 'وأنا أتذكّر أصابعك تلتفّ حول يدي. وقفتِ معي حتى انشقّت الأرض.'],
     ['L', 'ما زلتُ غاضبة منك. وأريد أن أقولها وأنت جالس أمامي.']] },
-  { name: 'غدًا', won: 'التقيا', scene: ['scene_7', 'scene_7'], mem: ['ring', 'ring'], before: [
+  { name: 'غدًا', won: 'التقيا', mem: ['ring', 'ring'], before: [
     ['F', 'أرى قدمك على الخشب نفسه. وما نغادره يسقط خلفنا.', 'shock'],
     ['L', 'في الصندوق رسائلي إليك. واحدة عن كل يوم حسبتُك فيه ميتًا.', 'sad'],
     ['F', 'عام كامل لم أقرأ منه كلمة. إن بقيتُ هنا أستطيع فتحه.', 'sad'],
@@ -154,26 +155,5 @@ export const CHAPTERS = [
 ];
 // find: ما يقوله الواحد حين يجد: ذكرى ليان، ذكرى فادي، المخفي عند ليان، المخفي عند فادي
 export const MEMORY = { glasses: 'نظارته', scarf: 'شالها', cup: 'كوبه', letter: 'الرسالة', page: 'الصفحة الثانية', watch: 'ساعته', photoL: 'نصف الصورة', photoR: 'النصف الآخر', book: 'دفتره', key: 'مفتاح البيت', ring: 'الخاتم', comb: 'مشطها' };
-const CSS = `
-.tale{position:absolute;inset:0;z-index:8;background:#140e0b;color:#fff4dc;overflow:hidden;touch-action:manipulation;outline:0}
-.tale .sc{position:absolute;inset:0 0 34%;overflow:hidden}.tale .sc i{position:absolute;inset:0;background-size:cover;background-position:50% 0;opacity:0;transition:opacity .7s}
-.tale .sc i.on{opacity:1}.tale .sc::after{content:"";position:absolute;inset:0;background:linear-gradient(#140e0b99,transparent 24%,transparent 55%,#140e0b 99%)}
-.tale img.p{position:absolute;bottom:0;height:min(78%,560px);opacity:0;transition:opacity .5s,translate .6s;translate:0 14px;filter:drop-shadow(0 4px 14px #0008)}.tale img.p.on{opacity:1;translate:0}.tale img.L{left:max(0px,50% - 270px)}.tale img.F{right:max(0px,50% - 270px);transform:scaleX(-1)}
-.tale h2{position:absolute;z-index:1;top:max(env(safe-area-inset-top),14px);inset-inline:0;margin:0;text-align:center;font-size:24px;line-height:1.3;text-shadow:0 1px 10px #000}
-.tale .tx{position:absolute;inset:auto 22px max(env(safe-area-inset-bottom),18px);min-height:31%;max-width:560px;margin:auto;display:flex;flex-direction:column}
-.tale .tx b{font-size:18px;min-height:27px}.tale .tx b.L{color:#ffc873}.tale .tx b.F{color:#8fd6ee}.tale .tx b.T{color:#d9c9ad}
-.tale .tx p{flex:1;margin:4px 0 14px;font-size:22px;line-height:1.65;font-weight:700}.tale .tx p.T{color:#e8dcc4}
-.tale .tx div{display:flex;gap:10px;align-items:center;justify-content:space-between}.tale .tx button{min-height:48px;padding:0 22px;border-radius:14px;font-size:17px}.tale .go{background:#ffd98c;color:#2b1a0c!important}.tale .sk{color:#d9c9ad!important;padding:0 6px!important}
-@media (prefers-reduced-motion:reduce){.tale *{transition:none!important}}`;
-const pic = n => new URL(`art/${n}.webp`, import.meta.url).href;
-/** يعرض حوار فصل: part صفر قبل اللغز، وواحد بعده. ينتهي الوعد حين يفرغ الحوار أو يُتخطى */
-export function tell(host, i, part) {
-  const ch = CHAPTERS[i], lines = part ? ch.after : ch.before, el = document.createElement('div'), both = part && i === CHAPTERS.length - 1, back = { N: ch.scene[part], L: 'scene_warm', F: 'scene_cold', ...(both && { E: 'scene_end' }) }; host.querySelector('.tale')?.remove(); if (!document.getElementById('tale-css')) { const s = document.createElement('style'); s.id = 'tale-css'; s.textContent = CSS; document.head.append(s); }
-  el.className = 'tale'; el.tabIndex = -1; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', ch.name); el.innerHTML = `<div class="sc">${Object.entries(back).map(([k, n]) => `<i data-k="${k}" style="background-image:url('${pic(n)}')"></i>`).join('')}<span class="who"></span></div><h2></h2><div class="tx"><b></b><p aria-live="polite"></p><div><button class="sk">تخطي الحوار</button><button class="go">التالي</button></div></div>`; host.append(el);
-  const $ = q => el.querySelector(q); $('h2').textContent = ch.name; let n = 0;
-  return new Promise(done => {
-    const face = (who, mood) => { const o = $('.who'); if (who === 'N') return o.firstChild?.classList.remove('on'); const old = o.firstChild?.classList.contains(who); const src = pic(`${who === 'L' ? 'layan' : 'fadi'}_${mood || 'calm'}`); if (old) o.firstChild.src = src; else o.innerHTML = `<img class="p ${who}" src="${src}" alt="">`; if (old) o.firstChild.classList.add('on'); else requestAnimationFrame(() => requestAnimationFrame(() => o.firstChild?.classList.add('on'))); };
-    const show = () => { const [who, t, mood] = lines[n], wide = !n, end = both && n; el.querySelectorAll('.sc i').forEach(x => x.classList.toggle('on', x.dataset.k === (end ? 'E' : wide || who === 'T' ? 'N' : who))); face(wide || end || who === 'T' ? 'N' : who, mood); $('b').textContent = { L: 'ليان', F: 'فادي', T: 'الشريط', N: '' }[who]; $('b').className = who; $('p').textContent = t; $('p').className = who; $('.go').textContent = n < lines.length - 1 ? 'التالي' : part ? (both ? 'النهاية' : 'أكمل') : 'ابدأ'; };
-    const end = () => { el.remove(); done(); }, next = () => ++n < lines.length ? show() : end(); el.onclick = e => { e.target.closest('.sk') ? end() : next(); }; el.onkeydown = e => { if (e.key === 'Escape') end(); else if (e.key === 'ArrowLeft') next(); }; show(); el.focus({ preventScroll: true });
-  });
-}
+/** يعرض حوار فصل على المسرح: part صفر قبل اللغز، وواحد بعده. ينتهي الوعد حين يفرغ الحوار أو يُتخطى */
+export const tell = (host, i, part, snd) => { const c = CHAPTERS[i]; return perform(host, { title: c.name, lines: part ? c.after : c.before, dir: DIRECT[i][part], snd, base: import.meta.url, end: !!part, last: !!part && i === CHAPTERS.length - 1 }); };

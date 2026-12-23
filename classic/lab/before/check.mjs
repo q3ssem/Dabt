@@ -1,6 +1,6 @@
 // يثبت كل مشهد بقواعد اللعب نفسها: الحل المكتوب قانوني خطوة خطوة، ولا حل أقصر منه ببحث كامل، ولكل شيء رسم وسطر.
 import { STAGES } from './stages.mjs'; import * as R from './rules.mjs'; import { CHAPTERS, PARTS } from './story.mjs'; import { readFileSync } from 'node:fs';
-let bad = 0; const err = (i, m) => { bad++; console.log('خطأ', i + 1, m); }, art = readFileSync(new URL('./sketch.mjs', import.meta.url), 'utf8') + readFileSync(new URL('../meet/sketch.mjs', import.meta.url), 'utf8') + readFileSync(new URL('../meet/art/things.mjs', import.meta.url), 'utf8');
+let bad = 0; const err = (i, m) => { bad++; console.log('خطأ', i + 1, m); }, art = readFileSync(new URL('./sketch.mjs', import.meta.url), 'utf8') + readFileSync(new URL('../meet/art/things.mjs', import.meta.url), 'utf8');
 STAGES.forEach((st, i) => {
   let s = R.fresh(st); if (R.won(st, s)) err(i, 'محلول من البداية'); for (const [k, m] of st.sol.entries()) { if (!R.moves(st, s).some(x => JSON.stringify(x.m) === JSON.stringify(m))) return err(i, 'نقلة غير قانونية ' + k); s = R.apply(st, s, m); if (R.won(st, s) !== (k === st.sol.length - 1)) return err(i, 'الفوز في غير موضعه'); }
   if ((R.count(st, s) ?? st.sol.length) !== st.par) err(i, 'طول الحل'); const find = CHAPTERS[i / PARTS | 0].find[i % PARTS]; if (find.length !== st.items.length) err(i, 'عدد الأسطر'); for (const [n] of find) if (!new RegExp(`\\b(mem_)?${n}("|:)`).test(art)) err(i, 'بلا رسم ' + n);

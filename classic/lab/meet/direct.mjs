@@ -1,0 +1,16 @@
+// إخراج «موعد عند الشق»: لكل فصل حواران [قبل، بعد]. كل واحد منهما في عالمه وبينهما الشق، ويضيق الشق كلما لانا. acts: قبل أي سطر يقع الفعل.
+const LAB = ['scene_warm', 'bg_lab_night'];
+export const DIRECT = [
+  [{ wide: 'scene_1', acts: { 4: ['drag', 'chest', 'F', 'L', 'ادفع الصندوق نحوها'] } }, { acts: { 1: ['rub', 'scratch', 'امسح الغبار عن الخدش'] } }],
+  [{ wide: 'scene_2', acts: { 4: ['knock', 'door', 3, 'اطرق الباب ثلاث طرقات'] } }, { acts: { 1: ['drag', 'flower', 'L', 'D', 'ضع الزهرة'] } }],
+  [{ wide: 'scene_tape', reel: 1, acts: { 3: ['turn', 'reel', .9, 'أدر البكرة ليعود اللحن'] } }, { reel: 1, acts: { 1: ['knock', 'reel', 2, 'انقر نغمتين قصيرتين'] } }],
+  [{ place: LAB, acts: { 1: ['turn', 'mirror', .5, 'أدر المرآة نحو يمينه'] } }, { wide: 'scene_3', acts: { 1: ['drag', 'photoR', 'F', 'C', 'قرّب النصفين'] } }],
+  [{ wide: 'scene_letters', acts: { 3: ['slide', 'paper', 'اطوِ الورقة'] } }, { acts: { 0: ['rub', 'paper', 'امسح السطر ليُقرأ'] } }],
+  [{ wide: 'scene_warm', acts: { 2: ['slide', 'book', 'افتح الصفحة المثنية'] } }, { wide: 'scene_4', acts: { 5: ['drag', 'book', 'L', 'F', 'أعد إليه دفتره'] } }],
+  [{ wide: 'scene_clocks', acts: { 1: ['turn', 'clock', .5, 'حرّك العقرب'] } }, { wide: 'scene_clocks', acts: { 6: ['hold', 'candle', 'أطفئ الشمعة'] } }],
+  [{ wide: 'scene_dark', dark: 1, acts: { 1: ['seek', 'F', 'ابحث عنه بالضوء'] } }, { dark: 1, acts: { 6: ['seek', 'L', 'ابحث عن يدها بالضوء'] } }],
+  [{ wide: 'scene_5', acts: { 1: ['drag', 'thread', 'L', 'F', 'مُدّ الخيط إليه'] } }, { wide: 'scene_5', acts: { 4: ['hands', 'افتح كفّه لها'] } }],
+  [{ wide: 'scene_warm', reel: 1, acts: { 5: ['slide', 'tape', 'اسحب الشريط من تحت الكرسي'] } }, { wide: 'scene_room', acts: { 1: ['drag', 'chest', 'F', 'D', 'أعد الصندوق إلى أثره'] } }],
+  [{ place: LAB, acts: { 5: ['drag', 'photoL', 'L', 'F', 'أعطه القطعة'] } }, { wide: 'scene_6', acts: { 3: ['knock', 'camera', 1, 'اضغط الغالق'] } }],
+  [{ wide: 'scene_7', weather: 'fall', acts: { 5: ['drag', 'chest', 'F', [150, .66], 'اترك الصندوق'] } }, { weather: 'fall', merge: 1, finale: 'scene_end', tail: 3, acts: { 2: ['hands', 'ضع يده في يدها'], 7: ['turn', 'clock', .25, 'دع العقرب يتحرّك'] } }]
+].map(p => p.map(d => ({ split: 1, ...d })));
