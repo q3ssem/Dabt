@@ -30,8 +30,8 @@ export const halo = (g, x, y, z, c, a) => { const q = g.createRadialGradient(x, 
 export const text = (g, t, x, y, px, c, line) => { g.font = `700 ${px}px Tajawal,"Geeza Pro",Tahoma,sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; if (line) { g.lineJoin = 'round'; g.strokeStyle = line; g.lineWidth = px * .28; g.strokeText(t, x, y); } g.fillStyle = c; g.fillText(t, x, y); };
 /** شخص واقف، القدمان عند (0، 17). f اتجاه الوجه، w طور المشي، ghost طيف الآخر */
 export function person(g, r, f, w, ghost) {
-  const i = art[r ? 'fadi_stand' : 'layan_stand'], h = 74, z = h / i.height, s = w ? Math.sin(w) : 0; if (!ghost) { g.fillStyle = 'rgba(20,10,4,.36)'; g.beginPath(); g.ellipse(1, 16, 14, 4.8, 0, 0, 7); g.fill(); }
-  g.save(); g.translate(0, 17); g.scale(f, 1); if (w) { g.rotate(s * .045 + .03); g.translate(0, -Math.abs(Math.cos(w)) * 2.2); } if (ghost) { g.globalAlpha *= ghost; g.shadowColor = r ? '#9ff0ff' : '#ffd98a'; g.shadowBlur = 14; } else { g.shadowColor = 'rgba(255,246,214,.85)'; g.shadowBlur = 7; } g.scale(1.32, 1); g.drawImage(i, -i.width * z / 2, -h, i.width * z, h); g.restore();
+  const i = art[r ? 'fadi_stand' : 'layan_stand'], h = 66, z = h / i.height, s = w ? Math.sin(w) : 0; if (!ghost) { g.fillStyle = 'rgba(20,10,4,.36)'; g.beginPath(); g.ellipse(1, 16, 14, 4.8, 0, 0, 7); g.fill(); }
+  g.save(); g.translate(0, 17); g.scale(f, 1); if (w) { g.rotate(s * .045 + .03); g.translate(0, -Math.abs(Math.cos(w)) * 2.2); } if (ghost) { g.globalAlpha *= ghost; g.shadowColor = r ? '#9ff0ff' : '#ffd98a'; g.shadowBlur = 14; } else { g.shadowColor = 'rgba(255,246,214,.85)'; g.shadowBlur = 7; } g.drawImage(i, -i.width * z / 2, -h, i.width * z, h); g.restore();
 }
 /** أيقونات الذكريات في مربع 24 */
 export const ICON = {
