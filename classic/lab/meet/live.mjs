@@ -3,13 +3,13 @@
 const VS = 'attribute vec2 p;varying vec2 v;uniform vec4 r;void main(){v=p;vec2 q=r.xy+p*r.zw;gl_Position=vec4(q.x*2.-1.,1.-q.y*2.,0.,1.);}';
 const HEAD = 'precision highp float;varying vec2 v;uniform float t;float n1(float x){float i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(fract(sin(i*91.7)*437.5),fract(sin((i+1.)*91.7)*437.5),f);}';
 // المكان: صورة أو صورتان يفصلهما شق متعرج. lamp ضوء يتبع الإصبع في العتمة
-const BG = HEAD + `uniform sampler2D a,b;uniform vec3 cam;uniform vec2 px,mode;uniform float split,open,dark,ia,ib,fade,shake,flash;uniform vec3 tint;uniform vec4 lamp;
+const BG = HEAD + `uniform sampler2D a,b;uniform vec3 cam;uniform vec2 px,mode;uniform float split,open,dark,ia,ib,fade,shake,flash,far;uniform vec3 tint;uniform vec4 lamp;
 vec3 pic(sampler2D s,float ar,vec2 q){float H=.76*px.y,W=H*ar;W=max(W,px.x*1.04);float h=W/ar;vec2 c=vec2((q.x-px.x*.5)/cam.z+W*.5+cam.x*(6.+16.*q.y/px.y),q.y/cam.z+cam.y*8.+(cam.z-1.)*h*.16);vec2 u=clamp(c/vec2(W,h),.002,.998);if(mode.x>.5){float w=smoothstep(.28,.5,u.y)*smoothstep(.98,.7,u.y);u.y+=sin(t*1.5+u.x*3.)*.0022*w;u.x+=sin(t*.8+u.y*5.)*.0016*w;}return texture2D(s,u).rgb;}
 void main(){vec2 q=v*px;q.x+=shake*sin(t*47.)*5.;q.y+=shake*cos(t*39.)*4.;float e=0.,side=1.;vec3 c;
 if(split>.01){float y=q.y/px.y,j=(n1(y*9.+3.)-.5)*34.+(n1(y*31.)-.5)*13.;float d=q.x-px.x*.5-j;side=d<0.?0.:1.;c=side<.5?pic(a,ia,q):pic(b,ib,q);float w=2.+open*(9.+7.*n1(y*14.+t*.15));float k=abs(d);vec3 g=side<.5?vec3(1.,.72,.3):vec3(.42,.78,1.);c+=g*exp(-k/(16.+9.*sin(t*1.3+y*7.)))*.62*split*mode.y;c=mix(c,mix(vec3(.05,.04,.09),vec3(1.,.97,.86),mode.y*smoothstep(w,0.,k)),split*smoothstep(w+1.5,w-1.,k));}else c=pic(a,ia,q);
 c*=tint*(1.+.035*sin(t*7.1)+.025*sin(t*13.7));float vg=length((v-vec2(.5,.36))*vec2(1.05,.95));c*=1.-smoothstep(.35,.95,vg)*.6;
 if(dark>.01){float l=exp(-pow(distance(q,lamp.xy)/lamp.z,2.)*1.5);c*=mix(1.,.07+l*1.35,dark);c+=vec3(1.,.72,.34)*l*.13*dark;}
-c*=1.-smoothstep(.54,.72,v.y)*.96;c=mix(c,vec3(1.),flash);gl_FragColor=vec4(c*fade,1.);}`;
+c*=1.-smoothstep(.54+far*.12,.72+far*.04,v.y)*.96;c=mix(c,vec3(1.),flash);gl_FragColor=vec4(c*fade,1.);}`;
 // الشخصية: eye عينان، mo الفم، كلها بإحداثيات الصورة. dx التفاتة الرأس
 const FG = HEAD + `uniform sampler2D a,b,c0;uniform float mx,blink,shut,br,tilt,nod,alpha,flip,dark,hair,seed;uniform vec4 e1,e2,mp;uniform vec3 say;uniform float mc;uniform vec2 gaze,px,org;uniform vec3 tint,rim;uniform vec4 lamp;
 vec2 warp(vec2 u){float n=smoothstep(.56,.38,u.y);vec2 P=vec2(.5,.5);vec2 r=u-P;float A=tilt*n;r=vec2(r.x*cos(A)-r.y*sin(A)*1.167,r.x*sin(A)/1.167+r.y*cos(A));u=mix(u,P+r,n);u.y+=nod*n*.02;
