@@ -7,3 +7,12 @@ export const apply = (st, s, [r, d]) => { if (d < 0 && st.rust?.includes(r)) ret
 export const moves = (st, s) => [0, 1, 2].flatMap(r => [1, -1].map(d => ({ m: [r, d], s: apply(st, s, [r, d]) }))).filter(x => x.s);
 export const won = (st, s) => st.goal.every((g, i) => !g || s[i] === g);
 export const key = s => s.join('');
+/** أقصر طريق من وضع ما إلى الهدف: بحث من الجهتين. يعيد قائمة نقلات أو null */
+export function path(st, s, cap = 300000) {
+  const n = Math.max(...st.goal), pack = a => { let k = 0; for (let v = 1; v <= n; v++) k = k * 12 + a.indexOf(v); return k; }, mv = [0, 1, 2].flatMap(r => [1, -1].map(d => { const m = Array.from({ length: 12 }, (_, i) => i); RING[r].forEach((p, i) => { m[p] = RING[r][(i + d + 6) % 6]; }); return { r, d, m }; })).filter(x => x.d > 0 || !st.rust?.includes(x.r));
+  const go = (k, m) => { let o = 0, w = 1; for (let i = 0; i < n; i++) { o += m[k % 12] * w; k = Math.floor(k / 12); w *= 12; } return o; }, inv = mv.map(x => { const m = []; x.m.forEach((b, a) => { m[b] = a; }); return m; });
+  const A = pack(s), Z = pack(st.goal); if (A === Z) return []; const F = new Map([[A, null]]), B = new Map([[Z, null]]); let f = [A], b = [Z];
+  while (f.length && b.length && F.size + B.size < cap) { const fw = f.length <= b.length, from = fw ? F : B, other = fw ? B : F, next = []; let meet = -1; for (const k of fw ? f : b) { for (let i = 0; i < mv.length; i++) { const q = go(k, fw ? mv[i].m : inv[i]); if (from.has(q)) continue; from.set(q, [k, i]); next.push(q); if (other.has(q)) { meet = q; break; } } if (meet >= 0) break; }
+    if (meet >= 0) { const o = []; for (let k = meet; F.get(k); k = F.get(k)[0]) o.unshift(F.get(k)[1]); for (let k = meet; B.get(k); k = B.get(k)[0]) o.push(B.get(k)[1]); return o.map(i => [mv[i].r, mv[i].d]); } if (fw) f = next; else b = next; } return null;
+}
+export const hint = (st, s) => path(st, s)?.[0] ?? null;

@@ -1,7 +1,7 @@
 // الغرفتان: القواعد. الموضع = الغرفة * 35 + الخانة. s = [موضع الأولى, موضع الثانية]. النقلة سحبة في اتجاه واحد مهما طالت: m = [الاتجاه, الخطوات]
-// المرحلة: walls أعمدة كل غرفة، mirror الغرفة السفلى معكوسة يمينًا ويسارًا، rift خانة الشق أو غائبة، goal مكان كل قطعة.
+// المرحلة: walls أعمدة كل غرفة، mirror انعكاس الغرفة السفلى: 1 يمين ويسار، 2 فوق وتحت، 3 الاثنان، rift خانة الشق أو غائبة، goal مكان كل قطعة.
 export const W = 7, H = 5, A = W * H, DX = [0, 1, 0, -1], DY = [-1, 0, 1, 0];
-export const face = (st, p, d) => st.mirror && p >= A && d % 2 ? 4 - d : d;
+export const face = (st, p, d) => p < A ? d : d % 2 ? (st.mirror & 1 ? 4 - d : d) : st.mirror & 2 ? 2 - d : d;
 const next = (st, p, d) => { const r = p / A | 0, c = p % A, k = face(st, p, d), x = c % W + DX[k], y = (c / W | 0) + DY[k], q = y * W + x; return x < 0 || y < 0 || x >= W || y >= H || st.walls[r].includes(q) ? p : r * A + q; };
 export const fresh = st => st.at.slice();
 /** خطوة واحدة: القطعتان معًا، ومن يصده جدار أو قطعة يبقى. من يدخل الشق ينتقل إلى الخانة نفسها في الغرفة الأخرى */

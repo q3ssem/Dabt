@@ -20,10 +20,10 @@ function make(api) {
     down(x, y) { glow = null; this.rush(); if (api.over) return; const c = [0, 1, 2].filter(r => { const [cx, cy] = cen(r); return Math.abs(Math.hypot(x - cx, y - cy) - U) < 44; }); if (c.length) hold = { c, x, y, raw: 0 }; },
     move(x, y) { if (!hold) return; if (hold.r === undefined) { const X = x - hold.x, Y = y - hold.y, L = Math.hypot(X, Y); if (L < 9) return; let b = -1; for (const r of hold.c) { const t = A(r, hold.x, hold.y), k = Math.abs(-Math.sin(t) * X + Math.cos(t) * Y) / L + (r === front ? .04 : 0); if (k > b) { b = k; hold.r = r; } } ring = front = hold.r; a = v = 0; notch = 0; hold.last = A(ring, hold.x, hold.y); }
       const n = A(ring, x, y); hold.raw += wrap(n - hold.last); hold.last = n; const rust = api.st.rust?.includes(ring); if (rust && hold.raw < -.12) { if (!hold.told) { hold.told = true; api.say('حلقة صدئة: تدور مع الساعة فقط'); snd.cut('dull', { len: .2, vol: .6, rate: .6 }); } } to = rust ? Math.max(-.05, hold.raw) : hold.raw; },
-    up() { hold = null; if (ring >= 0) { to = Math.round(to / SX) * SX; if (api.st.rust?.includes(ring)) to = Math.max(0, to); } },
+    up() { hold = null; if (ring >= 0) { to = Math.round((to + clamp(v * .06, -.2, .2)) / SX) * SX; if (api.st.rust?.includes(ring)) to = Math.max(0, to); } },
     tick(dt) {
       let live = false; if (glow) { live = true; if (performance.now() - glow.t > 3200) glow = null; } if (api.over && open < 1) { open = Math.min(1, open + dt * .9); live = true; }
-      if (ring >= 0) { live = true; const gap = to - a, w = clamp(gap * 8, -2.3, 2.3); v += (w - v) * Math.min(1, dt * (Math.abs(w) > Math.abs(v) ? 3 : 11)); a += v * dt; const s = Math.min(1, Math.abs(v) / 2); snd.loop('grind', s, { vol: .8, rate: .72, low: 6000 }); if (Math.abs(a - notch) > SX) { notch += Math.sign(a - notch) * SX; snd.cut('clack', { len: .2, vol: .45, rate: .55 }); } if (!hold && Math.abs(gap) < .006 && Math.abs(v) < .12) { a = to; settle(); auto = false; } } return live;
+      if (ring >= 0) { live = true; const gap = to - a, free = !hold; let F = (free ? 34 : 52) * gap - (free ? 7.4 : 10) * v - 5 * Math.sin(a * 6); if (Math.abs(v) < .03 && Math.abs(gap) < .01) F = v = 0; v = clamp(v + F * dt, -2.7, 2.7); a += v * dt; if (api.st.rust?.includes(ring) && a < -.05) { a = -.05; v = 0; } /* حجر ثقيل على مسننة: يستقر في السن ويقاوم الخروج منه */ const s = Math.min(1, Math.abs(v) / 2); snd.loop('grind', s, { vol: .8, rate: .72, low: 6000 }); if (Math.abs(a - notch) > SX * .97) { notch += Math.sign(a - notch) * SX; snd.cut('clack', { len: .2, vol: .45, rate: .55 }); } if (!hold && Math.abs(gap) < .012 && Math.abs(v) < .16) { a = to; settle(); auto = false; } } return live;
     },
     async play([r, d]) { ring = front = r; a = v = notch = 0; to = d * SX; auto = true; api.wake(); while (ring >= 0) await new Promise(q => setTimeout(q, 16)); }, glow(m) { glow = { m, t: performance.now() }; },
     draw(g, now) {
@@ -37,5 +37,5 @@ function make(api) {
     }
   };
 }
-export const DEF = { id: 'seals', rev: 1, title: 'باب الأختام', won: 'انفتح الباب', help: 'أدر الحلقات حتى يصل كل ختم إلى إطاره', unit: 'الدورات', wait: 1300, base: import.meta.url, sounds: ['grind', 'hit', 'clack', 'dull', 'rocks'], color: { day: '#8d8372', night: '#1f1f27' }, light: true, top: 112, bottom: 680, stages: STAGES, rules: R, scene, make };
+export const DEF = { id: 'seals', rev: 1, title: 'باب الأختام', won: 'انفتح الباب', stuck: 'لا حل من هنا، تراجع دورة أو أكثر', help: 'أدر الحلقات حتى يصل كل ختم إلى إطاره', unit: 'الدورات', wait: 1300, base: import.meta.url, sounds: ['grind', 'hit', 'clack', 'dull', 'rocks'], color: { day: '#8d8372', night: '#1f1f27' }, light: true, top: 112, bottom: 680, stages: STAGES, rules: R, scene, make };
 export const run = o => start(DEF, o);
