@@ -81,7 +81,7 @@ async def main():
       sp=await b.new_page(viewport={'width':1100,'height':800},device_scale_factor=1.5);await sp.set_content(f'<style>{CSS}body{{background:#fff;padding:14px}}</style>{cells}');await sp.screenshot(path=R+'TEMPLATE_SHEET.png',full_page=True);await sp.close()
       with open(R+'ASSETS.csv','w',newline='',encoding='utf-8') as f:
         w=csv.writer(f);w.writerow(['file','width_pt','height_pt','width_px','height_px','transparent','anchor_x_pt','anchor_y_pt','group']);w.writerows(rows)
-      open(R+'check_art.py','w').write(CHECK);open(R+'REQUEST_AR.md','w').write(md(k,d,len(rows)));
+      open(R+'check_art.py','w').write(CHECK);open(R+'REQUEST_AR.md','w').write(md(k,d,len(rows)).replace('وليست أسلوبًا مطلوبًا.','وليست أسلوبًا مطلوبًا، عدا STYLE_manor_detective.' if k=='meet' else 'وليست أسلوبًا مطلوبًا.'));
       if k=='meet':Image.open(R+'LAYOUT_GUIDE.png').convert('RGB').save(R+'LAYOUT_GUIDE.jpg',quality=92,subsampling=0);os.remove(R+'LAYOUT_GUIDE.png')
       with zipfile.ZipFile(OUT+f'ART_REQUEST_{k.upper()}.zip','w',zipfile.ZIP_DEFLATED) as z:
         for r,_,fs in os.walk(R):

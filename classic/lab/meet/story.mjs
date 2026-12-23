@@ -49,7 +49,7 @@ export const CHAPTERS = [
     ['L', '«اليوم 200: كوبان.» حتى في اليوم 364 كتبتَ: «كوبان».', 'tear'],
     ['F', 'لم أعرف كيف أعدّ كوبًا واحدًا.', 'tear'],
     ['L', 'ولا أنا.', 'tear']] },
-  { name: 'الخيط الأحمر', won: 'شدّ الخيط من الطرفين', at: ['garden day'], scene: 'scene_5', mem: [], before: [
+  { name: 'الخيط الأحمر', won: 'شدّ الخيط من الطرفين', at: ['garden day'], mem: [], before: [
     ['F', 'ضاق الشق منذ أمس. ليلة، ربما ليلتان. ابتعدي قليلًا يا ليان.', 'sad'],
     ['L', 'لا تقرّر عني يا فادي.', 'angry'],
     ['L', 'هذه المرة نقرّر معًا. عندي خيط أحمر من سلة الخياطة.'],
@@ -92,7 +92,7 @@ const CSS = `
 .tale{position:absolute;inset:0;z-index:8;background:#140e0b;color:#fff4dc;overflow:hidden;touch-action:manipulation;outline:0}
 .tale .sc{position:absolute;inset:0 0 34%;overflow:hidden}.tale .sc i{position:absolute;inset:0;background-size:auto 128%;opacity:0;transition:opacity .7s}
 .tale .sc i.on{opacity:1}.tale .sc::after{content:"";position:absolute;inset:0;background:linear-gradient(#140e0b99,transparent 24%,transparent 55%,#140e0b 99%)}
-.tale img.p{position:absolute;bottom:0;height:min(90%,640px);opacity:0;transition:opacity .5s,translate .6s;translate:0 14px;filter:drop-shadow(0 4px 16px #0009)}.tale img.p.on{opacity:1;translate:0}.tale img.L{left:max(0px,50% - 270px)}.tale img.F{right:max(0px,50% - 270px);transform:scaleX(-1)}
+.tale svg.p{position:absolute;bottom:-2px;width:min(80%,380px);height:auto;opacity:0;transform:translateY(14px);transition:opacity .5s,transform .6s}.tale svg.p.on{opacity:1;transform:none}.tale svg.L{left:0}.tale svg.F{right:0}
 .tale h2{position:absolute;z-index:1;top:max(env(safe-area-inset-top),14px);inset-inline:0;margin:0;text-align:center;font-size:24px;line-height:1.3;text-shadow:0 1px 10px #000}
 .tale .tx{position:absolute;inset:auto 22px max(env(safe-area-inset-bottom),18px);min-height:31%;max-width:560px;margin:auto;display:flex;flex-direction:column}
 .tale .tx b{font-size:18px;min-height:27px}.tale .tx b.L{color:#ffc873}.tale .tx b.F{color:#8fd6ee}
