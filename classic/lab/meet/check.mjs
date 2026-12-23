@@ -1,9 +1,10 @@
-// يثبت كل مرحلة: الحل قانوني بقواعد اللعب نفسها، ولا حل أقصر منه (بحث كامل بالعرض).
+// يثبت كل فصل بقواعد اللعب نفسها: الحل قانوني، ولا حل أقصر منه ببحث كامل. وفصل الخيط: له حل واحد فقط.
 import { CHAPTERS } from './story.mjs'; import { STAGES } from './stages.mjs'; import * as R from './rules.mjs';
-let bad = 0; const err = (i, m) => { bad++; console.log('خطأ', i + 1, m); }, seen = new Set();
+let bad = 0; const err = (i, m) => { bad++; console.log('خطأ', i + 1, m); };
 STAGES.forEach((st, i) => {
-  const id = JSON.stringify([st.at, st.box, st.walls]); if (seen.has(id)) err(i, 'مرحلة مكررة'); seen.add(id);
-  let s = R.fresh(st); if (R.won(st, s)) err(i, 'محلولة من البداية'); for (const [k, m] of st.sol.entries()) { const legal = R.moves(st, s).some(x => JSON.stringify(x.m) === JSON.stringify(m)); if (!legal) return err(i, 'نقلة غير قانونية ' + k); s = R.apply(st, s, m); if (R.won(st, s) !== (k === st.sol.length - 1)) return err(i, 'الفوز في غير موضعه'); }
-  if (st.sol.length !== st.par) err(i, 'طول الحل'); const s0 = R.fresh(st), D = new Map([[R.key(s0), 0]]), q = [s0]; let d = null; for (const a of q) { const e = D.get(R.key(a)); if (R.won(st, a)) { d = e; break; } for (const n of R.moves(st, a)) { const k = R.key(n.s); if (!D.has(k)) { D.set(k, e + 1); q.push(n.s); } } }
-  if (d !== st.par) err(i, 'أقصر حل ' + d); console.log(`مرحلة ${i + 1}: أقصر حل ${d}، أوضاع ${D.size}`);
-}); if (STAGES.length !== CHAPTERS.length) { bad++; console.log('عدد المراحل', STAGES.length); } process.exit(bad ? 1 : 0);
+  let s = R.fresh(st); if (R.won(st, s)) err(i, 'محلول من البداية'); for (const [k, m] of st.sol.entries()) { if (!R.moves(st, s).some(x => JSON.stringify(x.m) === JSON.stringify(m))) return err(i, 'نقلة غير قانونية ' + k); s = R.apply(st, s, m); if (R.won(st, s) !== (k === st.sol.length - 1)) return err(i, 'الفوز في غير موضعه'); }
+  if ((R.count(st, s) ?? st.sol.length) !== st.par) err(i, 'طول الحل');
+  if (st.kind === 'thread') { let n = 0, seen = 0; const T = R.A + st.at[1], tw = p => (p + R.A) % (2 * R.A), free = Array.from({ length: 2 * R.A }, (_, p) => p).filter(p => !st.walls[p / R.A | 0].includes(p % R.A)), nb = Object.fromEntries(free.map(p => [p, free.filter(q => (q / R.A | 0) === (p / R.A | 0) && R.dirOf(p, q) !== undefined)])); (function go(z) { seen++; if (R.won(st, z)) { n++; return; } const e = z.p[z.p.length - 1], on = new Set(z.p); for (const q of free) if (!on.has(q) && q !== T) { let k = st.rifts.includes(q % R.A) ? 1 : 0; for (const t of nb[q]) if (!on.has(t) || t === e) k++; if (k < 2) return; } for (let d = 0; d < 4; d++) { const y = R.extend(st, z, d); if (y) go(y); } })(R.fresh(st)); if (n !== 1) err(i, 'عدد الحلول ' + n); return console.log(`فصل ${i + 1} ${st.kind}: حل واحد من ${st.par} مقطعًا، أوضاع ${seen}`); }
+  const s0 = R.fresh(st), D = new Map([[R.key(s0), 0]]), q = [s0]; let d = null; for (const a of q) { const e = D.get(R.key(a)); if (R.won(st, a)) { d = e; break; } for (const n of R.moves(st, a)) { const k = R.key(n.s); if (!D.has(k)) { D.set(k, e + 1); q.push(n.s); } } }
+  if (d !== st.par) err(i, 'أقصر حل ' + d); console.log(`فصل ${i + 1} ${st.kind}: أقصر حل ${d}، أوضاع ${D.size}`);
+}); if (new Set(STAGES.map(s => s.kind)).size !== STAGES.length) { bad++; console.log('لعب مكرر'); } if (STAGES.length !== CHAPTERS.length) { bad++; console.log('عدد الفصول', STAGES.length); } process.exit(bad ? 1 : 0);
