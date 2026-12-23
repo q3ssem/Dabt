@@ -46,7 +46,7 @@ const hud = t => { if (t !== undefined) hud.t = t; $('ttl').lastElementChild.tex
 
 /** what the rules and the look may use */
 const api = {
-  snd, buzz, later, hud, hush, rnd: door.rnd, first: 0, get bits() { return dust; }, get run() { return run; }, get lv() { return run?.lv || 1; }, get calm() { return calm(); }, get night() { return night(); }, get paused() { return !$('veil').hidden; }, wake: () => C.wake(),
+  snd, buzz, later, hud, hush, rnd: door.rnd, wait, first: 0, get bits() { return dust; }, get run() { return run; }, get lv() { return run?.lv || 1; }, get calm() { return calm(); }, get night() { return night(); }, get paused() { return !$('veil').hidden; }, wake: () => C.wake(),
   /** something happened: the look shows it, then the sound plays it */
   emit(name, v) { L?.on?.[name]?.(v); X.sound[name]?.(snd, v); }, word, say: (k, ms, ...a) => say(word(k, ...a) ?? k, ms),
   win(n, msg) { const had = best(ix), d = D.done ||= {}; d[ix] = Math.max(had, n); put(); door.result({ look, stage: ix, stars: n, moves: W?.moves ?? null, secs: spent() }); snd.win(); later(calm() ? 300 : 1100, () => { const last = ix === G.stages.length - 1; sheet(`${starsRow(n)}<h3>${n === 3 ? word('gold') || 'عمل متقن' : n === 2 ? 'أحسنت' : 'وصلت'}</h3><p>${msg || (n === 3 ? 'أنهيت المرحلة بثلاث نجوم.' : had > n ? 'أعلى نتيجة لك ما زالت محفوظة.' : 'أعدها لتحصل على ثلاث نجوم.')}</p>`, last ? [['المراحل', front], ['أعدها', () => play(ix)]] : [['التالية', () => play(ix + 1)], ['أعدها', () => play(ix)]]); }); },
@@ -77,7 +77,7 @@ const title = () => { const s = stages() && G.stages[ix]; $('ttl').firstElementC
 function play(i = 0, first = !D.seen) {
   leave(); ix = i; hud.t = ''; show('play'); api.first = first; if (!D.seen) { D.seen = 1; put(); } title(); door.take(stages() ? { stage: i, first } : { play: 1, first }, look); t0 = performance.now();
   run = stages() ? null : round(); pips(); W = G.create(stages() ? G.stages[i] : null, api, i); wear(); W.begin?.();
-  R = { get idle() { return W.idle ?? true; }, get multi() { return W.multi; }, down: (...a) => W.down?.(...a), move: (...a) => W.move?.(...a), up: (...a) => W.up?.(...a), fit: () => L.fit?.(), close: () => { W.close?.(); L.close?.(); }, draw(g, now, dt) { L.back?.(g, now, dt); W.step?.(dt, api.paused, now); return L.draw(g, W, now, dt) !== false; } };
+  R = { get idle() { return W.idle ?? true; }, get multi() { return W.multi; }, down: (...a) => W.down?.(...a), move: (...a) => W.move?.(...a), up: (...a) => W.up?.(...a), fit: () => L.fit?.(), close: () => { W.close?.(); L.close?.(); }, draw(g, now, dt) { L.back?.(g, now, dt); W.step?.(dt, api.paused, now); const hot = L.draw(g, W, now, dt); return hot === undefined || !!hot; } };
   C.open(R); tools();
 }
 function tools() { const T = [...(G.tools || (stages() ? ['undo', 'reset', 'hint', 'sound'] : ['reset', 'sound']))]; if (Object.keys(LOOKS).length > 1) T.splice(1, 0, 'look'); $('tools').innerHTML = T.map(k => `<button data-k="${k}" aria-label="${NAME[k]}">${svg(k === 'sound' && snd.mute ? 'mute' : k)}</button>`).join(''); $('tools').querySelectorAll('button').forEach(b => { b.onclick = { undo: () => W?.undo?.(), reset: () => { snd.tap(); if (stages() && W?.start) W.start(); else play(ix); C.wake(); }, hint: () => W?.hint?.(), sound: () => { snd.setMute(!snd.mute); snd.tap(); tools(); }, look: () => { snd.tap(); swap(); } }[b.dataset.k]; }); }

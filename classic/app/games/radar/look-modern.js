@@ -1,0 +1,23 @@
+// The old radar: ships are seen only as the beam passes; touch the right echoes before they reach the middle.
+// The painted look. It reads the rules and changes nothing in them.
+import { TAU } from '../../engines/math/1.js';
+import { shape, sign, text, place, BRASS } from '../../engines/paint/1/play.js';
+import { line, glow, disc, rr, wood, shade, wash, mat, knob } from '../../engines/paint/1/kit.js';
+import { wall, desk } from '../../engines/paint/1/scene.js';
+import { sheets, pencil } from '../../engines/paint/1/clutter.js';
+import { thing } from '../../engines/paint/1/things.js';
+import { C, RR } from './rules.js';
+const CO = ['#ff6b4a', '#ffd257', '#7ff0b0'];
+export default (api, W) => {
+  const { bits } = api;
+  const P = place((g, X) => { wall(g, X, 700, '#4d6e70', { pat: 3, beam: null }); wood(g, X.L - 5, 128, X.R - X.L + 10, 14, '#7d4e2d', { r: 0, up: false }); desk(g, X, 690, '#7a4a2e'); shade(g, 215, 690, 220, 30, .6); g.beginPath(); g.moveTo(8, 690); g.lineTo(26, 262); g.quadraticCurveTo(30, 236, 56, 236); g.lineTo(374, 236); g.quadraticCurveTo(400, 236, 404, 262); g.lineTo(422, 690); g.closePath(); g.fillStyle = wash(g, '#8d5a35', 8, 236, 414, 454); g.fill(); mat(g, 'wood', 1, .7); line(g, 3); for (const [x, y] of [[44, 256], [386, 256], [30, 668], [400, 668]]) knob(g, x, y, 5); g.beginPath(); g.arc(...C, RR + 16, 0, 7); g.fillStyle = wash(g, BRASS, C[0] - 200, C[1] - 200, 400, 400); g.fill(); mat(g, 'metal', .9); line(g, 3); for (let i = 0; i < 24; i++) { const a = i * TAU / 24; g.beginPath(); g.moveTo(C[0] + Math.cos(a) * (RR + 4), C[1] + Math.sin(a) * (RR + 4)); g.lineTo(C[0] + Math.cos(a) * (RR + (i % 6 ? 10 : 14)), C[1] + Math.sin(a) * (RR + (i % 6 ? 10 : 14))); line(g, i % 6 ? 1.6 : 3); } for (const [x, a] of [[70, -.9], [150, .4], [280, 1.1], [360, -.2]]) { disc(g, x, 762, 27, 27, BRASS, 2.4); disc(g, x, 762, 20, 20, '#fbf0d6', 1.8); g.beginPath(); g.moveTo(x, 762); g.lineTo(x + Math.sin(a) * 15, 762 - Math.cos(a) * 15); line(g, 2.8, '#c4472f'); knob(g, x, 762, 3.4); } }, { lamps: () => [[215, 452, 260, .5, '#8effc4'], [70, 210, 120, .7], [360, 210, 120, .7], [215, 770, 190, .6]],
+    dress(g, X) { sheets(g, 48, 862, -.16, g => { g.beginPath(); g.arc(-4, 2, 18, 0, 7); g.moveTo(-34, 2); g.lineTo(30, 2); g.moveTo(-4, -24); g.lineTo(-4, 26); line(g, 1.2, 'rgba(60,90,110,.7)'); }); pencil(g, 384, 846, 74, -.5, '#d99a2c'); thing(g, { k: 'cup', c: 'blue' }, 400, 874, 0.01); }
+  });
+  return {
+    on: {
+      hit({ X, Y }) { bits.add(X, Y, 14, { v: 120, r: 3, star: 1, life: .7, col: ['#c8ffd8', '#fff', '#7ff0b0'] }); }
+    },
+    back: g => P.back(g),
+    draw(g, _, now, dt) { g.save(); g.beginPath(); g.arc(...C, RR, 0, 7); g.clip(); const q = g.createRadialGradient(...C, 10, ...C, RR); q.addColorStop(0, '#1f6a52'); q.addColorStop(1, '#0c2f2b'); g.fillStyle = q; g.fillRect(0, 240, 430, 430); if (W.inner) { g.beginPath(); g.arc(...C, RR * .56, 0, 7); g.fillStyle = `rgba(150,255,190,${.13 + Math.sin(now / 200) * .04})`; g.fill(); } g.strokeStyle = 'rgba(150,255,200,.3)'; g.lineWidth = 1.6; for (const r of [.28, .56, .84]) { g.beginPath(); g.arc(...C, RR * r, 0, 7); g.stroke(); } if (W.inner) { g.beginPath(); g.arc(...C, RR * .56, 0, 7); line(g, 3.4, '#c8ffd8'); } g.beginPath(); g.moveTo(C[0] - RR, C[1]); g.lineTo(C[0] + RR, C[1]); g.moveTo(C[0], C[1] - RR); g.lineTo(C[0], C[1] + RR); g.strokeStyle = 'rgba(150,255,200,.22)'; g.lineWidth = 1.4; g.stroke(); const cg = g.createConicGradient ? g.createConicGradient(W.a, ...C) : null; if (cg) { cg.addColorStop(0, 'rgba(130,255,180,0)'); cg.addColorStop(.78, 'rgba(130,255,180,0)'); cg.addColorStop(1, 'rgba(130,255,180,.5)'); g.fillStyle = cg; g.fillRect(0, 240, 430, 430); } g.beginPath(); g.moveTo(...C); g.lineTo(C[0] + Math.cos(W.a) * RR, C[1] + Math.sin(W.a) * RR); line(g, 3, 'rgba(220,255,230,.9)'); for (const s of W.S) if (s.seen > .02) { const [x, y] = W.pos(s); g.save(); g.globalAlpha = Math.min(1, s.seen * 1.3); g.globalCompositeOperation = 'lighter'; glow(g, x, y, 26, CO[s.c], .45); g.globalCompositeOperation = 'source-over'; shape(g, s.k, x, y, 12.5, CO[s.c], 2, 0); g.restore(); } disc(g, ...C, 9, 9, '#c8ffd8', 2); g.beginPath(); g.ellipse(150, 350, 78, 34, -.7, 0, 7); g.fillStyle = 'rgba(255,255,255,.05)'; g.fill(); g.restore(); g.beginPath(); g.arc(...C, RR, 0, 7); line(g, 3.4); P.light(g, now); sign(g, 215, 182, 236, 68, '#2f6f7a'); text(g, api.word('target'), 312, 182, 22, '#fff6dc', { al: 'right' }); rr(g, 116, 156, 76, 52, 10); g.fillStyle = '#123a33'; g.fill(); line(g, 2.2); shape(g, W.goal.k, 154, 182, 17, CO[W.goal.c], 2.2); bits.draw(g, dt); }
+  };
+};

@@ -1,0 +1,9 @@
+{
+  "id": "guard", "name": "حارس الشارع", "brief": "افتح الحاجز للمسموح وامنع الممنوع", "world": "street", "order": 1, "ver": "1.0.0",
+  "tags": ["انتباه", "سرعة", "منع", "قواعد", "سيارات"],
+  "uses": ["door/1", "type/1", "math/1", "sound/1", "paint/1", "round/1"],
+  "looks": { "modern": "الحديث" },
+  "save": 1, "label": { "level": "top" },
+  "from": [{ "key": "mind-games:v1", "take": { "lv": "lv.guard", "top": "top.guard", "times": "times.guard", "pace": "pace.guard", "seen": "seen.guard" } }],
+  "limit": { "kb": 60, "openMs": 1500 }
+}

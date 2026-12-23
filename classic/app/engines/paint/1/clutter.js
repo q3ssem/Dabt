@@ -1,6 +1,7 @@
 // paint/1: plants, tools and clutter that a game lays into its own background.
 import { INK, tone, fade, blend, rng, wash, line, rr, box, poly, disc, shade, glow, wood, knob, relief } from './kit.js';
 import { bush, vine, palm, palmTop, frond, cloud, boat } from './scene.js';
+import { thing } from './things.js';
 const TAU = Math.PI * 2, P = Math.PI, BR = '#d9a441';
 /* ---------- small things of the place ---------- */
 export const at = (g, x, y, s, f, r = 0) => { g.save(); g.translate(x, y); g.rotate(r); g.scale(s, s); f(g); g.restore(); };

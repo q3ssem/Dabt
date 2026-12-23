@@ -1,0 +1,9 @@
+{
+  "id": "radar", "name": "الرادار", "brief": "التقط الهدف قبل أن يصل إلى المركز", "world": "port", "order": 2, "ver": "1.0.0",
+  "tags": ["انتباه", "سرعة", "بصر", "بحث"],
+  "uses": ["door/1", "type/1", "math/1", "sound/1", "paint/1", "round/1"],
+  "looks": { "modern": "الحديث" },
+  "save": 1, "label": { "level": "top" },
+  "from": [{ "key": "mind-games:v1", "take": { "lv": "lv.radar", "top": "top.radar", "times": "times.radar", "pace": "pace.radar", "seen": "seen.radar" } }],
+  "limit": { "kb": 60, "openMs": 1500 }
+}

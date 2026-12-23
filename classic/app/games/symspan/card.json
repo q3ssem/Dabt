@@ -1,0 +1,9 @@
+{
+  "id": "symspan", "name": "المرآة والمواقع", "brief": "احكم على التناظر واحفظ المواقع", "world": "shop", "order": 2, "ver": "1.0.0",
+  "tags": ["ذاكرة", "تناظر", "ترتيب", "أحجار"],
+  "uses": ["door/1", "type/1", "math/1", "sound/1", "paint/1", "round/1"],
+  "looks": { "modern": "الحديث" },
+  "save": 1, "label": { "level": "top" },
+  "from": [{ "key": "mind-games:v1", "take": { "lv": "lv.symspan", "top": "top.symspan", "times": "times.symspan", "pace": "pace.symspan", "seen": "seen.symspan" } }],
+  "limit": { "kb": 60, "openMs": 1500 }
+}

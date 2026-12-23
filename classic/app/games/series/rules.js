@@ -1,0 +1,27 @@
+// Strings of beads: find the rule that runs along the thread and thread the next beads yourself.
+// The rules alone: no drawing, no sound, no words.
+import { trail, shuffle } from '../../engines/math/1.js';
+const PATH = Array.from({ length: 3 }, (_, r) => r).flatMap(r => Array.from({ length: 8 }, (_, k) => { const q = r % 2 ? 7 - k : k; return [385 - q * 48.5 , 204 + r * 92 + Math.sin(q * .9 + r) * 9]; }));
+export default {
+  id: 'series', mode: 'run', max: 24, run: { rounds: 9 }, sayY: 380,
+  create(_, api) {
+    const { run, rnd, emit } = api;
+    let S, n, miss, put2, bowls, hand = null, over = -1, phase, t = 0, wrong = -1;
+    const eq = (a, b) => a.c === b.c && a.f === b.f && !!a.b === !!b.b;
+    function next() { const L = run.lv + 2; let f; const cols = shuffle([0, 1, 2, 3, 4, 5], rnd), fs = shuffle([0, 1, 2, 3], rnd), cyc = (a, k) => i => a[i % k]; const kinds = L < 3 ? ['ab', 'abc'] : L < 6 ? ['aab', 'two', 'abc'] : L < 10 ? ['two', 'grow', 'mirror', 'aabb'] : L < 15 ? ['two2', 'grow', 'mirror', 'skip'] : ['three', 'grow2', 'skip', 'two2']; const K = shuffle(kinds, rnd)[0]; if (K === 'ab') { const p = shuffle([[0, 1], [0, 1, 1]], rnd)[0]; f = i => ({ c: cols[p[i % p.length]], f: fs[0] }); } else if (K === 'abc') f = i => ({ c: cols[i % 3], f: fs[L > 2 ? i % 3 : 0] }); else if (K === 'aab') { const p = shuffle([[0, 0, 1], [0, 1, 1, 2], [0, 0, 1, 2]], rnd)[0]; f = i => ({ c: cols[p[i % p.length]], f: fs[0] }); } else if (K === 'aabb') { const p = shuffle([[0, 0, 1, 1, 2], [0, 1, 0, 2], [0, 1, 1, 2, 2]], rnd)[0], q = [0, 0, 1]; f = i => ({ c: cols[p[i % p.length]], f: fs[q[i % 3]] }); } else if (K === 'two') f = i => ({ c: cols[i % 3], f: fs[i % 2] }); else if (K === 'two2') { const a = shuffle([[0, 0, 1], [0, 1, 2], [0, 1, 1]], rnd)[0], b = [0, 1, 1, 2]; f = i => ({ c: cols[b[i % 4]], f: fs[a[i % 3]] }); } else if (K === 'three') { const a = shuffle([[0, 1, 2], [0, 0, 1]], rnd)[0]; f = i => ({ c: cols[[0, 1, 1, 2][i % 4]], f: fs[a[i % 3]], b: i % 5 === 4 || i % 5 === 1 ? 1 : 0 }); } else if (K === 'grow' || K === 'grow2') { const seq = []; for (let k = 1; seq.length < 30; k++) { for (let j = 0; j < k; j++) seq.push({ c: cols[0], f: K === 'grow2' ? fs[k % 2] : fs[0] }); seq.push({ c: cols[1], f: fs[1] }); } f = i => seq[i]; } else if (K === 'mirror') { const p = [0, 1, 2, 3, 2, 1]; f = i => ({ c: cols[p[i % 6]], f: fs[L > 7 ? i % 2 : 0] }); } else { f = i => i % 2 ? { c: cols[(i >> 1) % 3], f: fs[0] } : { c: cols[3 + ((i >> 1) % 2)], f: fs[1] }; }
+      n = L < 3 ? 12 : L < 6 ? 16 : L < 10 ? 20 : 24; miss = Math.min(4, 2 + (L > 5) + (L > 13)); S = Array.from({ length: n }, (_, i) => f(i)); put2 = Array(miss).fill(null); const uniq = []; for (const b of S.slice(-miss)) if (!uniq.some(u => eq(u, b))) uniq.push(b); const pool = []; for (const b of S) if (![...uniq, ...pool].some(u => eq(u, b))) pool.push(b); const all = [...uniq, ...shuffle(pool, rnd)]; for (let k = 0; all.length < 6 && k < 80; k++) { const a = S[rnd() * n | 0], c = S[rnd() * n | 0], b = { c: a.c, f: k > 40 ? rnd() * 4 | 0 : c.f, b: a.b }; if (!all.some(u => eq(u, b))) all.push(b); } bowls = shuffle(all.slice(0, Math.min(8, Math.max(6, uniq.length))), rnd); phase = 'ask'; t = 0; wrong = -1; api.wake(); }
+    next();
+    const off = () => 24 - n, at = i => PATH[i], bp = i => { const m = bowls.length, per = Math.ceil(m / 2), r = i / per | 0, c = r ? m - per : per; return [215 + ((c - 1) / 2 - (r ? i - per : i)) * (400 / per), 570 + r * 134]; };
+    function drop(k, b) { put2[k] = b; emit('thread'); api.buzz(6); if (put2.every(Boolean)) { const ok = put2.every((b, i) => eq(b, S[n - miss + i])); phase = 'end'; wrong = ok ? -1 : put2.findIndex((b, i) => !eq(b, S[n - miss + i])); if (ok) for (let i = 0; i < miss; i++) emit('spark', { at, n, miss, i }); api.later(260, () => { if (!run.mark(ok)) api.later(ok ? 1200 : 3000, next); }); } }
+    return {
+      /* what the look may see */
+      get n() { return n; }, at, get miss() { return miss; }, get t() { return t; }, get S() { return S; }, get put2() { return put2; }, get phase() { return phase; }, eq, get over() { return over; }, get bowls() { return bowls; }, bp, get hand() { return hand; },
+      idle: true,
+      down(x, y) { if (phase !== 'ask') return; const k = put2.findIndex((b, i) => { const p = at(n - miss + i); return b && Math.hypot(x - p[0], y - p[1]) < 26; }); if (k >= 0) { hand = { b: put2[k], x, y, tx: x, ty: y - 30 }; put2[k] = null; return; } const i = bowls.findIndex((_, i) => { const [X, Y] = bp(i); return Math.hypot(x - X, y - Y) < 58; }); if (i >= 0) { hand = { b: bowls[i], x: bp(i)[0], y: bp(i)[1] - 8, tx: x, ty: y - 30, sx: x, sy: y }; emit('take'); } },
+      move(x, y) { if (!hand) return; hand.tx = x; hand.ty = y - 30; over = -1; let m = 52; put2.forEach((b, i) => { if (b) return; const [X, Y] = at(n - miss + i), d = Math.hypot(hand.tx - X, hand.ty - Y); if (d < m) { m = d; over = i; } }); },
+      up(x, y) { if (!hand) return; const h = hand; hand = null; if (over >= 0) drop(over, h.b); else if (h.sx !== undefined && Math.hypot(x - h.sx, y - h.sy) < 12) { const k = put2.indexOf(null); if (k >= 0) drop(k, h.b); } over = -1; },
+      probe() { if (phase !== 'ask' || hand) return null; const k = put2.indexOf(null), i = bowls.findIndex(b => eq(b, S[n - miss + k])), [X, Y] = at(n - miss + k); return { drag: [bp(i), [X, Y + 30]], n: 7, hold: 60, rest: 60 }; },
+      step(dt) { t += dt; if (hand) { trail(hand, dt, 20, api.calm); } }
+    };
+  }
+};

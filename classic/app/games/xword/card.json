@@ -1,0 +1,9 @@
+{
+  "id": "xword", "name": "الكلمات المتقاطعة", "brief": "شبكة عربية بتعريفات من البيئة حولك", "world": "light", "order": 5, "ver": "1.0.0",
+  "tags": ["كلمات", "معلومات", "حروف", "مراحل"],
+  "uses": ["door/1", "type/1", "math/1", "sound/1", "paint/1", "round/1"],
+  "looks": { "modern": "الحديث" },
+  "save": 1, "label": { "count": "done", "of": 30 },
+  "from": [{ "key": "mind-games:v1", "take": { "done": "done.xword", "seen": "seen.xword" } }],
+  "limit": { "kb": 70, "openMs": 1500 }
+}

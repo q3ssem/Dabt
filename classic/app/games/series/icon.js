@@ -1,0 +1,3 @@
+// The small picture on the front page.
+import { line, disc, PAINTS } from '../../engines/paint/1/play.js';
+export default ['shop', (g, n, S) => { g.fillStyle = '#2f5f6a'; g.fillRect(-70, -54, 140, 114); g.beginPath(); g.moveTo(-70, -10); g.bezierCurveTo(-30, 40, 20, 40, 70, -24); line(g, 4.6); line(g, 2.2, '#e4cf9c'); [[-54, 6, 0], [-32, 19, 2], [-9, 25, 0], [14, 23, 2], [36, 12, 0]].forEach(([x, y, c]) => { disc(g, x, y, 12.5, 12.5, PAINTS[c], 2.2); g.beginPath(); g.ellipse(x - 4, y - 5, 3.6, 2.2, -.6, 0, 7); g.fillStyle = 'rgba(255,255,245,.8)'; g.fill(); }); g.beginPath(); g.arc(55, -7, 12, 0, 7); g.setLineDash([4, 4]); line(g, 2.6, '#ffe28a'); g.setLineDash([]); }];

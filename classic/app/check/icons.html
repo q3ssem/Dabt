@@ -5,6 +5,8 @@ import { night } from '../engines/paint/1/core.js';
 await Promise.all(['400', '700'].map(w => document.fonts.load(w + ' 16px T', 'ا1')));
 const out = c => c.toDataURL('image/webp', .88), cv = (w, h) => Object.assign(document.createElement('canvas'), { width: w, height: h });
 self.pictures = async (dir, n) => { document.documentElement.dataset.t = n ? 'night' : 'day'; const [ground, f] = (await import(`../${dir}/icon.js`)).default, c = cv(280, 220); icon(c, ground, (g, n) => f(g, n, S), n); return out(c); };
-self.strip = (w, n, W = 1200, H = 260) => { document.documentElement.dataset.t = n ? 'night' : 'day'; const c = cv(W, H); band(c, w, n); return out(c); };
+const wall = {}; // the workshop hangs small pictures of its own games
+for (const id of ['sculpt', 'matrix', 'symspan', 'fold', 'conf', 'curator']) try { wall[id] = (await import(`../games/${id}/icon.js`)).default; } catch {}
+self.strip = (w, n, W = 1200, H = 260) => { document.documentElement.dataset.t = n ? 'night' : 'day'; const c = cv(W, H); band(c, w, n, wall); return out(c); };
 self.going = true;
 </script>

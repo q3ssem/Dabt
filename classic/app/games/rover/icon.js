@@ -1,0 +1,4 @@
+// The small picture on the front page.
+import { wash, line, arrow } from '../../engines/paint/1/play.js';
+import { box } from '../../engines/paint/1/kit.js';
+export default ['port', (g, n, S) => { g.fillStyle = '#4fa6ac'; g.fillRect(-70, -54, 140, 114); S(g, -8, -2, .82, g => { g.beginPath(); g.moveTo(0, -38); g.bezierCurveTo(20, -18, 20, 14, 14, 35); g.lineTo(-14, 35); g.bezierCurveTo(-20, 14, -20, -18, 0, -38); g.closePath(); g.fillStyle = wash(g, '#a4472f', -18, -36, 36, 72); g.fill(); line(g, 2.8); g.beginPath(); g.moveTo(-26, -4); g.quadraticCurveTo(0, -20, 26, -4); g.quadraticCurveTo(0, 2, -26, -4); g.fillStyle = '#fbf0d6'; g.fill(); line(g, 2.4); }, .7); for (const [x, c, r] of [[-38, '#3f78a8', -Math.PI / 2], [0, '#4c8f5a', 0], [38, '#c98a34', Math.PI]]) { box(g, x - 13, 26, 26, 24, 5, c, 2); arrow(g, x, 38, r, 7, '#fff6dc', 3); } }];
