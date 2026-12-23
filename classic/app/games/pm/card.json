@@ -1,0 +1,9 @@
+{
+  "id": "pm", "name": "لا تنسَ", "brief": "رتّب المطبخ ولا تنسَ ما وُصّيت به", "world": "house", "order": 3, "ver": "1.0.0",
+  "tags": ["ذاكرة", "مهمات", "مطبخ", "وصايا", "فرز"],
+  "uses": ["door/1", "type/1", "math/1", "sound/1", "paint/1", "round/1", "house/1", "things/1"],
+  "looks": { "modern": "الحديث" },
+  "save": 1, "label": { "level": "top" },
+  "from": [{ "key": "mind-games:v1", "take": { "lv": "lv.pm", "top": "top.pm", "times": "times.pm", "pace": "pace.pm", "seen": "seen.pm" } }],
+  "limit": { "kb": 60, "openMs": 1500 }
+}
