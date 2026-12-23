@@ -1,0 +1,9 @@
+{
+  "id": "manor", "name": "القصر المتحرك", "brief": "حرّك الغرف حتى يصل المحقق إلى القبو", "world": "city", "order": 7, "ver": "1.0.0",
+  "tags": ["منطق", "غرف", "محقق", "قصر", "لغز", "مراحل"],
+  "uses": ["door/1", "type/1", "lab/2"],
+  "looks": { "modern": "الحديث" },
+  "save": 1, "label": { "count": "done", "of": 15 },
+  "from": [{ "key": "lab-manor:v1", "take": { "set": "set", "done": "done", "half": "half", "last": "last" } }],
+  "limit": { "kb": 4200, "openMs": 2500 }
+}

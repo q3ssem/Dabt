@@ -1,0 +1,10 @@
+{
+  "id": "meet", "name": "موعد عند الشق", "brief": "قصة ليان وفادي في 12 فصلًا، لكل فصل لعبه", "world": "city", "order": 8, "ver": "1.0.0",
+  "tags": ["قصة", "ليان", "فادي", "فصول", "منطق", "لغز"],
+  "uses": ["door/1", "type/1", "lab/2"],
+  "looks": { "modern": "الحديث" },
+  "save": 1, "label": { "count": "done", "of": 12 },
+  "from": [{ "key": "lab-meet:v1", "take": { "set": "set", "done": "done", "half": "half", "last": "last", "told": "told" } }],
+  "limit": { "kb": 11400, "openMs": 2500 },
+  "tune": true
+}

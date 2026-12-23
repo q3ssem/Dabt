@@ -1,0 +1,10 @@
+// Proved apart from what made the stages: no shorter way, and the weights, the bottle and the gate truly change the answer.
+import * as R from './rules.js'; import stages from './stages.js';
+/** the least number of moves by a whole search with the rules of the game */
+const least = st => { const s0 = R.fresh(st), D = new Map([[R.key(s0), 0]]), q = [s0]; for (const a of q) { const e = D.get(R.key(a)); if (R.won(st, a)) return e; for (const n of R.moves(st, a)) { const k = R.key(n.s); if (!D.has(k)) { D.set(k, e + 1); q.push(n.s); } } } return null; };
+/** the written way is lawful step by step, and wins at its last step and not before */
+const lawful = st => { let s = R.fresh(st); if (R.won(st, s)) return false; return st.sol.every((m, k) => { if (!R.moves(st, s).some(x => JSON.stringify(x.m) === JSON.stringify(m))) return false; s = R.apply(st, s, m); return R.won(st, s) === (k === st.sol.length - 1); }); };
+export default ok => { stages.forEach((st, i) => { const n = `المرحلة ${i + 1}: `, body = st.at.flatMap((p, k) => R.cells(st, k, p)); ok(new Set(body).size === body.length && !body.some(p => st.walls.includes(p)), n + 'قطع متداخلة'); ok(!R.fall(st, st.at, 0, R.opened(st, st.at)).dist.some(Boolean), n + 'البداية غير مستقرة');
+    ok(lawful(st) && st.sol.length === st.par, n + 'الحل المكتوب'); const d = least(st); ok(d === st.par, `${n}الأقل ${d} والمكتوب ${st.par}`);
+    const { glass, gate, plate, ...bare } = st, solo = { ...bare, pieces: [[1, 1]], at: [st.at[0]] }; solo.at = R.fall(solo, solo.at, 0).at; ok(least(solo) === null, n + 'المفتاح يصل وحده'); if (glass !== undefined) { const e = least({ ...st, glass: undefined }); ok(e !== null && e <= st.par - 2, n + 'القارورة بلا أثر'); }
+    if (gate !== undefined) { const o = least({ ...st, gate: undefined, plate: undefined }), w = least({ ...st, gate: undefined, plate: undefined, walls: [...st.walls, gate] }); ok(o !== d && (w === null || w > d), n + 'البوابة بلا أثر'); } }); ok(stages.length === 15, 'خمس عشرة مرحلة'); };

@@ -1,0 +1,9 @@
+{
+  "id": "box", "name": "الصندوق المائل", "brief": "أدر الصندوق حتى يستقر المفتاح على القفل", "world": "coast", "order": 10, "ver": "1.0.0",
+  "tags": ["منطق", "صندوق", "مفتاح", "جاذبية", "لغز", "مراحل"],
+  "uses": ["door/1", "type/1", "lab/2"],
+  "looks": { "modern": "الحديث" },
+  "save": 1, "label": { "count": "done", "of": 15 },
+  "from": [{ "key": "lab-box:v1", "take": { "set": "set", "done": "done", "half": "half", "last": "last" } }],
+  "limit": { "kb": 2900, "openMs": 2500 }
+}

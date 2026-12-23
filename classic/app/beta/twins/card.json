@@ -1,0 +1,9 @@
+{
+  "id": "twins", "name": "الغرفتان", "brief": "حركة واحدة تحرّك قطعتين في عالمين", "world": "coast", "order": 9, "ver": "1.0.0",
+  "tags": ["منطق", "مرآة", "عالمان", "شمس وقمر", "لغز", "مراحل"],
+  "uses": ["door/1", "type/1", "lab/2"],
+  "looks": { "modern": "الحديث" },
+  "save": 1, "label": { "count": "done", "of": 15 },
+  "from": [{ "key": "lab-twins:v1", "take": { "set": "set", "done": "done", "half": "half", "last": "last" } }],
+  "limit": { "kb": 2300, "openMs": 2500 }
+}

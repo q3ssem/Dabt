@@ -1,0 +1,12 @@
+// Proved apart from what made the chapters: every written way is lawful and no way is shorter. The thread has one answer only.
+import { CHAPTERS } from './story.js'; import { existsSync } from 'node:fs';
+import * as R from './rules.js'; import stages from './stages.js';
+/** the least number of moves by a whole search with the rules of the game */
+const least = st => { const s0 = R.fresh(st), D = new Map([[R.key(s0), 0]]), q = [s0]; for (const a of q) { const e = D.get(R.key(a)); if (R.won(st, a)) return e; for (const n of R.moves(st, a)) { const k = R.key(n.s); if (!D.has(k)) { D.set(k, e + 1); q.push(n.s); } } } return null; };
+/** the written way is lawful step by step, and wins at its last step and not before */
+const lawful = st => { let s = R.fresh(st); if (R.won(st, s)) return false; return st.sol.every((m, k) => { if (!R.moves(st, s).some(x => JSON.stringify(x.m) === JSON.stringify(m))) return false; s = R.apply(st, s, m); return R.won(st, s) === (k === st.sol.length - 1); }); };
+/** every way to lay the thread, leaving out the ones that shut a square in */
+const threads = st => { let n = 0; const T = R.A + st.at[1], free = Array.from({ length: 2 * R.A }, (_, p) => p).filter(p => !st.walls[p / R.A | 0].includes(p % R.A)), nb = Object.fromEntries(free.map(p => [p, free.filter(q => (q / R.A | 0) === (p / R.A | 0) && R.dirOf(p, q) !== undefined)])); (function go(z) { if (R.won(st, z)) return n++; const e = z.p[z.p.length - 1], on = new Set(z.p); for (const q of free) if (!on.has(q) && q !== T) { let k = st.rifts.includes(q % R.A) ? 1 : 0; for (const t of nb[q]) if (!on.has(t) || t === e) k++; if (k < 2) return; } for (let d = 0; d < 4; d++) { const y = R.extend(st, z, d); if (y) go(y); } })(R.fresh(st)); return n; };
+export default ok => { stages.forEach((st, i) => { const n = `الفصل ${i + 1}: `; ok(lawful(st), n + 'الحل المكتوب'); let s = R.fresh(st); for (const m of st.sol) s = R.apply(st, s, m); ok((R.count(st, s) ?? st.sol.length) === st.par, n + 'طول الحل');
+    if (st.kind === 'thread') { const k = threads(st); return ok(k === 1, `${n}${k} حلول`); } const d = st.kind === 'letters' ? R.K.letters.least(st, R.fresh(st)) : least(st); ok(d === st.par, `${n}الأقل ${d} والمكتوب ${st.par}`); });
+  ok(new Set(stages.map(s => s.kind)).size === 12 && CHAPTERS.length === 12, 'اثنا عشر فصلًا، لكل فصل لعبه'); for (const c of CHAPTERS) for (const n of c.scene) ok(existsSync(new URL(`./art/${n}.webp`, import.meta.url)), 'رسم مفقود ' + n); };
