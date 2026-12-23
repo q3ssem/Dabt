@@ -10,7 +10,7 @@ export const bar = (g, L, R, Y, H, ends = true) => { const i = art.timeline_bar,
 /** مكان الخط في كل فصل: [يمين، يسار، الارتفاع]. الفصول ذات المشهد الواحد أسفل اللوح */
 const SPOT = { box: [366, 64, 396], home: [366, 64, 396], light: [366, 64, 396], dark: [366, 64, 396], echo: [366, 156, 396], thread: [366, 152, 396], song: [366, 64, 396], time: [306, 124, 406], letters: [358, 72, 677], scale: [358, 72, 683], photo: [366, 64, 640], last: [366, 64, 668] };
 /** من تحرك بين حالتين: [ليان، فادي] */
-const who = (k, a, b) => a.w ? [a.w[0] !== b.w[0], a.w[1] !== b.w[1]] : k === 'thread' ? [0, 1].map(r => (b.p[b.p.length - 1] / A | 0) === r) : k === 'scale' ? [b > a, b < a].map((v, r) => (r ? b > a : b < a)) : [true, true];
+export const who = (k, a, b) => a.w ? [a.w[0] !== b.w[0], a.w[1] !== b.w[1]] : k === 'thread' ? [0, 1].map(r => (b.p[b.p.length - 1] / A | 0) === r) : k === 'scale' ? [b > a, b < a].map((v, r) => (r ? b > a : b < a)) : [true, true];
 export function timeline(api) {
   let grab = null, head = 0, joy = 0, spark = 0; const spot = () => SPOT[api.st.kind], tall = () => api.st.kind === 'song' ? 20 : 14;
   return {
