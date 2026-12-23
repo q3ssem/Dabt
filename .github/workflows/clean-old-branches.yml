@@ -1,0 +1,19 @@
+name: clean-old-branches
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/clean-old-branches.yml]
+permissions:
+  contents: write
+jobs:
+  clean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: review/classic-unified-r01
+          sparse-checkout: classic/app/history
+      - run: |
+          grep -v '^#' classic/app/history/old-branches.txt | while read -r sha b; do
+            git push --force-with-lease="refs/heads/$b:$sha" origin ":refs/heads/$b" </dev/null || echo "skipped $b"
+          done
