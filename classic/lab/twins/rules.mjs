@@ -1,12 +1,14 @@
 // الغرفتان: القواعد. الموضع = الغرفة * 35 + الخانة. s = [موضع الأولى, موضع الثانية]. النقلة سحبة في اتجاه واحد مهما طالت: m = [الاتجاه, الخطوات]
+// door باب في غرفة لا يُدخل إليه إلا وقطعة واقفة على plate في الغرفة الأخرى عند بدء الخطوة، والاثنان مواضع كاملة أو غائبان.
 // المرحلة: walls أعمدة كل غرفة، mirror انعكاس الغرفة السفلى: 1 يمين ويسار، 2 فوق وتحت، 3 الاثنان، rift خانة الشق أو غائبة، goal مكان كل قطعة.
 export const W = 7, H = 5, A = W * H, DX = [0, 1, 0, -1], DY = [-1, 0, 1, 0];
 export const face = (st, p, d) => p < A ? d : d % 2 ? (st.mirror & 1 ? 4 - d : d) : st.mirror & 2 ? 2 - d : d;
-const next = (st, p, d) => { const r = p / A | 0, c = p % A, k = face(st, p, d), x = c % W + DX[k], y = (c / W | 0) + DY[k], q = y * W + x; return x < 0 || y < 0 || x >= W || y >= H || st.walls[r].includes(q) ? p : r * A + q; };
+export const open = (st, s) => st.door === undefined || s.includes(st.plate);
+const next = (st, p, d, ok) => { const r = p / A | 0, c = p % A, k = face(st, p, d), x = c % W + DX[k], y = (c / W | 0) + DY[k], q = y * W + x; return x < 0 || y < 0 || x >= W || y >= H || st.walls[r].includes(q) || !ok && r * A + q === st.door ? p : r * A + q; };
 export const fresh = st => st.at.slice();
 /** خطوة واحدة: القطعتان معًا، ومن يصده جدار أو قطعة يبقى. من يدخل الشق ينتقل إلى الخانة نفسها في الغرفة الأخرى */
 export function step(st, s, d) {
-  const t = s.map(p => next(st, p, d)); for (let k = 0; k < 2; k++) for (const i of [0, 1]) if (t[i] === t[1 - i] || t[i] === s[1 - i] && t[1 - i] === s[1 - i]) t[i] = s[i];
+  const ok = open(st, s), t = s.map(p => next(st, p, d, ok)); for (let k = 0; k < 2; k++) for (const i of [0, 1]) if (t[i] === t[1 - i] || t[i] === s[1 - i] && t[1 - i] === s[1 - i]) t[i] = s[i];
   const o = t.slice(); if (st.rift !== undefined) { const go = [0, 1].map(i => t[i] !== s[i] && t[i] % A === st.rift); for (const i of [0, 1]) if (go[i] && (go[1 - i] || t[1 - i] !== (t[i] + A) % (2 * A))) o[i] = (t[i] + A) % (2 * A); } return o;
 }
 export const same = (a, b) => a[0] === b[0] && a[1] === b[1];

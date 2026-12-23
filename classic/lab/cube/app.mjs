@@ -72,5 +72,5 @@ function make(api) {
     }
   };
 }
-export const DEF = { id: 'cube', rev: 2, title: 'المكعب المختوم', won: 'خُتمت كل النقوش', stuck: 'لا حل من هنا، تراجع دحرجة أو أكثر', help: 'اختم كل نقش بوجهه. اضغط المكعب لترى أسفله', unit: 'الدحرجات', base: import.meta.url, sounds: ['scrape', 'hit', 'dull', 'rocks', 'grind'], color: { day: '#3aa0a9', night: '#0a2836' }, top: 92, bottom: Y + 11 * CY + DROP + 6, wait: 1700, stages: STAGES, rules: R, scene, make };
+export const DEF = { id: 'cube', rev: 3, title: 'المكعب المختوم', won: 'خُتمت كل النقوش', stuck: 'لا حل من هنا، تراجع دحرجة أو أكثر', help: 'اختم كل نقش بوجهه. اضغط المكعب لترى أسفله', unit: 'الدحرجات', base: import.meta.url, sounds: ['scrape', 'hit', 'dull', 'rocks', 'grind'], color: { day: '#3aa0a9', night: '#0a2836' }, top: 92, bottom: Y + 11 * CY + DROP + 6, wait: 1700, stages: STAGES, rules: R, scene, make };
 export const run = o => start(DEF, o);

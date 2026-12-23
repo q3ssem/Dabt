@@ -55,5 +55,5 @@ function make(api) {
     }
   };
 }
-export const DEF = { id: 'manor', rev: 1, title: 'القصر المتحرك', won: 'وصل المحقق إلى القبو', help: 'اسحب الغرف، والمس غرفة ليمشي المحقق', unit: 'النقلات', wait: 1500, base: import.meta.url, sounds: ['scrape', 'creak', 'clack', 'dull', 'hit'], color: { day: '#a9c3d4', night: '#0e1430' }, top: 116, bottom: 700, stages: STAGES, rules: R, scene, make };
+export const DEF = { id: 'manor', rev: 2, title: 'القصر المتحرك', won: 'وصل المحقق إلى القبو', help: 'اسحب الغرف، والمس غرفة ليمشي المحقق', unit: 'النقلات', wait: 1500, base: import.meta.url, sounds: ['scrape', 'creak', 'clack', 'dull', 'hit'], color: { day: '#a9c3d4', night: '#0e1430' }, top: 116, bottom: 700, stages: STAGES, rules: R, scene, make };
 export const run = o => start(DEF, o);

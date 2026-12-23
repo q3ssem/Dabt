@@ -1,6 +1,6 @@
 // يثبت كل مرحلة ببحث كامل بقواعد اللعب نفسها، ويثبت أن الجحر والذيل الحجري يغيّران الحل فعلًا.
 import { STAGES } from './stages.mjs'; import * as R from './rules.mjs';
-let bad = 0; const len = st => { const s0 = R.fresh(st), D = new Map([[R.key(s0), 0]]), q = [s0]; for (const a of q) { const e = D.get(R.key(a)); if (R.won(st, a)) return [e, D.size]; for (const n of R.moves(st, a)) { const k = R.key(n.s); if (!D.has(k)) { D.set(k, e + 1); q.push(n.s); } } } return [null, D.size]; };
+let bad = STAGES.length === 20 ? 0 : 1; const len = st => { const s0 = R.fresh(st), D = new Map([[R.key(s0), 0]]), q = [s0]; for (const a of q) { const e = D.get(R.key(a)); if (R.won(st, a)) return [e, D.size]; for (const n of R.moves(st, a)) { const k = R.key(n.s); if (!D.has(k)) { D.set(k, e + 1); q.push(n.s); } } } return [null, D.size]; };
 STAGES.forEach((st, i) => {
   const err = m => { bad++; console.log('خطأ', i + 1, m); }, one = a => new Set(a).size === a.length, h = st.hole || [], near = (p, q) => [0, 1, 2, 3].some(d => R.step(st, p, d) === q);
   for (const [n, set] of [['البداية', st.at], ['النقوش', st.goal]]) { const c = [...set.flat(), ...st.walls, ...h]; if (!one(c)) err(n + ' متداخلة'); if (set.some(a => a.some((p, j) => j && !near(p, a[j - 1])))) err(n + ' مقطوعة'); } if (st.goal.some((a, j) => a.length !== st.at[j].length)) err('الأطوال');

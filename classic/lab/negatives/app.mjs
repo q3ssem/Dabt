@@ -51,5 +51,5 @@ function make(api) {
     }
   };
 }
-export const DEF = { id: 'negatives', rev: 1, title: 'غرفة التحميض', won: 'ظهرت صورة الدليل', help: 'اسحب اللوح من مقبضه، فيجر ما تحته بالمسامير', unit: 'الدفعات', wait: 1400, base: import.meta.url, sounds: ['scrape', 'click', 'clang', 'dull', 'clack'], color: { day: '#8f2c20', night: '#260807' }, light: true, top: 124, bottom: 680, stages: STAGES, rules: R, scene, make };
+export const DEF = { id: 'negatives', rev: 2, title: 'غرفة التحميض', won: 'ظهرت صورة الدليل', help: 'اسحب اللوح من مقبضه، فيجر ما تحته بالمسامير', unit: 'الدفعات', wait: 1400, base: import.meta.url, sounds: ['scrape', 'click', 'clang', 'dull', 'clack'], color: { day: '#8f2c20', night: '#260807' }, light: true, top: 124, bottom: 680, stages: STAGES, rules: R, scene, make };
 export const run = o => start(DEF, o);
