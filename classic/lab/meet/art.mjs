@@ -1,11 +1,11 @@
 // رسوم اللغز: تحميل ووضع وظل. نسخة مستقلة داخل مجلد كل لغز.
-import MAP from './art/pieces.mjs';
+import MAP from './art/pieces.mjs'; import THINGS from './art/things.mjs';
 const wait = {}, made = new Map();
 /** الصور المحمّلة بأسمائها، ومقاسها ثلاثة أضعاف النقاط */
 export const art = {};
 const get = n => wait[n] ||= new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(art[n] = i); i.onerror = () => { delete wait[n]; no(Error(n)); }; i.src = new URL(`art/${n}.webp`, import.meta.url); });
 /** القطع الصغيرة في صورة واحدة، تُقص مرة عند التحميل */
-const pieces = () => wait.cut ||= get('pieces').then(i => { for (const [n, [x, y, w, h]] of Object.entries(MAP)) { const c = document.createElement('canvas'); c.width = w; c.height = h; c.getContext('2d').drawImage(i, x, y, w, h, 0, 0, w, h); art[n] = c; } delete art.pieces; }).catch(e => { delete wait.cut; throw e; });
+const cut = (file, map) => wait['cut_' + file] ||= get(file).then(i => { for (const [n, [x, y, w, h]] of Object.entries(map)) { const c = document.createElement('canvas'); c.width = w; c.height = h; c.getContext('2d').drawImage(i, x, y, w, h, 0, 0, w, h); art[n] = c; } delete art[file]; }).catch(e => { delete wait['cut_' + file]; throw e; }), pieces = () => Promise.all([cut('pieces', MAP), cut('things', THINGS)]);
 /** big صور منفصلة، dual لها نسختا نهار وليل ولا يُحمّل إلا المطلوب */
 export const loader = (big, dual) => night => Promise.all([pieces(), ...big.map(get), ...dual.map(n => get(n + (night ? '_night' : '_day')))]);
 /** يضع الصورة ومحورها (ax، ay) على الصفر. المحور الافتراضي مركزها */

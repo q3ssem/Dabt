@@ -22,7 +22,7 @@ export const CHAPTERS = [
     ['L', 'دفنتُ معطفك. كان آخر ما أخرجتُه من الردم.', 'sad'],
     ['F', 'انتظرتُ أسابيع ولم تعودي. فدفنتُ المئزر وكتبتُ اسمك.', 'sad'],
     ['L', 'أسمعني شيئًا لم أسمعه منك من قبل.']] },
-  { name: 'اللحن الناقص', won: 'اكتمل اللحن', scene: ['scene_warm', 'scene_cold'], mem: [], before: [
+  { name: 'اللحن الناقص', won: 'اكتمل اللحن', scene: ['scene_tape', 'scene_tape'], mem: [], before: [
     ['F', 'على شريطي أول لحن كنتِ تدندنينه في المطبخ.'],
     ['L', 'وعندي آخره. حتى السعال في موضعه.'],
     ['F', 'جرّبتُ مرارًا أن أسبق سُعالك بالنغمة الأخيرة. وكنتِ تسبقينني.', 'sad'],
@@ -45,7 +45,7 @@ export const CHAPTERS = [
     ['F', 'حسبتُ هذه صورة رحيلك. كان هذا ما تلبسينه يومها.', 'sad'],
     ['L', 'لم أقل لك إني سأرحل.', 'angry'],
     ['F', 'لا. كتبتِها.', 'sad']] },
-  { name: 'الحروف الغائبة', won: 'قُرئت الصفحة الأولى', scene: ['scene_warm', 'scene_warm'], mem: [], before: [
+  { name: 'الحروف الغائبة', won: 'قُرئت الصفحة الأولى', scene: ['scene_letters', 'scene_letters'], mem: [], before: [
     ['L', 'فتّشتَ عن رسالتي؟', 'angry'],
     ['F', 'ذهبتُ أرفع كوبك. رأيتُ أول سطر. ثم فتحتُ الورقة.', 'sad'],
     ['L', 'وختمتَها كما كانت؟', 'angry'],
@@ -70,7 +70,7 @@ export const CHAPTERS = [
     ['L', 'لا تكملها. كذبتَ وأنت أمامي.', 'angry'],
     ['L', 'هاك دفترك. ساعة البيت وقفت عند 3:10.'],
     ['L', 'أين كنتَ عشر دقائق؟', 'angry']] },
-  { name: 'موعد العشاء', won: 'عادت الحيلة القديمة', scene: ['scene_warm', 'scene_cold'], mem: [], before: [
+  { name: 'موعد العشاء', won: 'عادت الحيلة القديمة', scene: ['scene_clocks', 'scene_clocks'], mem: [], before: [
     ['L', 'الثالثة وعشر عندي منذ عام. حرّك عقربك قليلًا.'],
     ['F', 'أهذه ساعة المطبخ التي كنتِ تقدّمينها عشر دقائق؟'],
     ['L', 'تركتُ تلك الحيلة. تعبتُ من انتظارك.', 'sad'],
@@ -83,7 +83,7 @@ export const CHAPTERS = [
     ['F', 'كنتُ أحبّ أن تضعي لي صحنًا حتى أيام الخصام.', 'soft'],
     ['L', 'وضعتُه طويلًا يا فادي. لا تظنّ أن ضحكتي جواب.', 'sad'],
     ['F', 'لن أظنّ. هل ترين الطريق عندي؟ انطفأ النور.']] },
-  { name: 'عيناك في العتمة', won: 'وصلا إلى العتبة', scene: ['bg_lab_night', 'bg_lab_night'], mem: ['page', 'cup'], before: [
+  { name: 'عيناك في العتمة', won: 'وصلا إلى العتبة', scene: ['scene_dark', 'scene_dark'], mem: ['page', 'cup'], before: [
     ['F', 'أمامي عتمة. أين أنتهي إن تبعتُ الجدار؟'],
     ['L', 'عند عتبة المطبخ. ضع يدك على الجصّ؛ الحافة التالية تجرح.'],
     ['F', 'كنتُ سأقول لكِ إلى أين تذهبين قبل أن أنظر إلى خريطتك.', 'sad'],
@@ -161,8 +161,6 @@ const CSS = `
 .tale .tx p{flex:1;margin:4px 0 14px;font-size:22px;line-height:1.65;font-weight:700}.tale .tx p.T{color:#e8dcc4}
 .tale .tx div{display:flex;gap:10px;align-items:center;justify-content:space-between}.tale .tx button{min-height:48px;padding:0 22px;border-radius:14px;font-size:17px}.tale .go{background:#ffd98c;color:#2b1a0c!important}.tale .sk{color:#d9c9ad!important;padding:0 6px!important}
 @media (prefers-reduced-motion:reduce){.tale *{transition:none!important}}`;
-// تعابير فادي التي لم تصل بعد، وأقرب بديل لها
-const LATE = { shock: 'calm', angry: 'sad', soft: 'calm' };
 const pic = n => new URL(`art/${n}.webp`, import.meta.url).href;
 /** يعرض حوار فصل: part صفر قبل اللغز، وواحد بعده. ينتهي الوعد حين يفرغ الحوار أو يُتخطى */
 export function tell(host, i, part) {
@@ -170,7 +168,7 @@ export function tell(host, i, part) {
   el.className = 'tale'; el.tabIndex = -1; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', ch.name); el.innerHTML = `<div class="sc">${Object.entries(back).map(([k, n]) => `<i data-k="${k}" style="background-image:url('${pic(n)}')"></i>`).join('')}<span class="who"></span></div><h2></h2><div class="tx"><b></b><p aria-live="polite"></p><div><button class="sk">تخطي الحوار</button><button class="go">التالي</button></div></div>`; host.append(el);
   const $ = q => el.querySelector(q); $('h2').textContent = ch.name; let n = 0;
   return new Promise(done => {
-    const face = (who, mood) => { const o = $('.who'); if (who === 'N') return o.firstChild?.classList.remove('on'); const old = o.firstChild?.classList.contains(who); const src = pic(`${who === 'L' ? 'layan' : 'fadi'}_${who === 'F' && LATE[mood] || mood || 'calm'}`); if (old) o.firstChild.src = src; else o.innerHTML = `<img class="p ${who}" src="${src}" alt="">`; if (old) o.firstChild.classList.add('on'); else requestAnimationFrame(() => requestAnimationFrame(() => o.firstChild?.classList.add('on'))); };
+    const face = (who, mood) => { const o = $('.who'); if (who === 'N') return o.firstChild?.classList.remove('on'); const old = o.firstChild?.classList.contains(who); const src = pic(`${who === 'L' ? 'layan' : 'fadi'}_${mood || 'calm'}`); if (old) o.firstChild.src = src; else o.innerHTML = `<img class="p ${who}" src="${src}" alt="">`; if (old) o.firstChild.classList.add('on'); else requestAnimationFrame(() => requestAnimationFrame(() => o.firstChild?.classList.add('on'))); };
     const show = () => { const [who, t, mood] = lines[n], wide = !n, end = both && n; el.querySelectorAll('.sc i').forEach(x => x.classList.toggle('on', x.dataset.k === (end ? 'E' : wide || who === 'T' ? 'N' : who))); face(wide || end || who === 'T' ? 'N' : who, mood); $('b').textContent = { L: 'ليان', F: 'فادي', T: 'الشريط', N: '' }[who]; $('b').className = who; $('p').textContent = t; $('p').className = who; $('.go').textContent = n < lines.length - 1 ? 'التالي' : part ? (both ? 'النهاية' : 'أكمل') : 'ابدأ'; };
     const end = () => { el.remove(); done(); }, next = () => ++n < lines.length ? show() : end(); el.onclick = e => { e.target.closest('.sk') ? end() : next(); }; el.onkeydown = e => { if (e.key === 'Escape') end(); else if (e.key === 'ArrowLeft') next(); }; show(); el.focus({ preventScroll: true });
   });
