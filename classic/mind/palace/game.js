@@ -1,6 +1,7 @@
 // The memory palace: hide things about the house, let the night empty your head, then bring them back.
 import { view, clamp, mix, ease, out, wait, star, VW } from '../core.js';
 import { INK, tone, fade, line, rr, wash, wood, disc, knob, shade, glow, box, shuffle, paper, sheet } from '../kit.js';
+import { lifted } from '../play.js';
 import { ROOMS, bake, light, W, EDGE, FLOOR } from './rooms.js';
 import { thing, same, called, hues } from './things.js';
 import { STAGES, CHAPTERS, deal } from './plan.js';
@@ -128,7 +129,7 @@ export default {
         if (st.rooms > 1 && dark < .5) { const w = st.rooms * 24 + 12, x0 = 215 - w / 2; g.save(); g.translate(0, 44 / view.s - 44); rr(g, x0, 104, w, 22, 11); g.fillStyle = 'rgba(18,48,56,.66)'; g.fill(); for (let i = 0; i < st.rooms; i++) { const x = 215 + ((st.rooms - 1) / 2 - i) * 24, on = Math.max(0, 1 - Math.abs(cam - i)); rr(g, x - 8, 109, 16, 12, 3); g.fillStyle = `rgba(255,${206 + 20 * on | 0},120,${.24 + .76 * on})`; g.fill(); const k = phase === 'hide' ? spots.filter(s => s.r === i && s.v).length : 0; for (let j = 0; j < k; j++) { g.fillStyle = '#7a2a1c'; g.beginPath(); g.arc(x - 4.500 + j % 2 * 9, 112.500 + (j >> 1) * 5, 1.5, 0, 7); g.fill(); } } g.restore(); }
         /* what is in the air */
         if (fly) { const q = clamp(fly.t, 0, 1), e = ease(q), x = mix(fly.a[0], fly.b[0], e), y = mix(fly.a[1], fly.b[1], e) - Math.sin(q * Math.PI) * 54; thing(g, fly.v, x, y, mix(fly.s0, fly.s1, e), Math.sin(q * Math.PI) * .3); }
-        if (hand) { shade(g, hand.x + 8, hand.y + 50, 36, 10, .35); const o = hand.over ? .86 : 1; hand.z = mix(hand.z ?? .9, o, Math.min(1, dt * 12)); thing(g, hand.v, hand.x, hand.y, 92 * hand.z, hand.r); }
+        if (hand) { const o = hand.over ? .86 : 1; hand.z = mix(hand.z ?? .9, o, Math.min(1, dt * 12)); lifted(g, hand, () => thing(g, hand.v, hand.x, hand.y, 92 * hand.z, hand.r)); }
         if (bits.draw(g, dt)) busy = true;
         if (teach && phase === 'hide') { teach.t += dt; busy = true; const s = spots[2], q = teach.t % 2.6 / 2.6, e = ease((q - .2) / .5), x = mix(SEAT[0], roomX(0) + s.d.x, e), y = mix(SEAT[1], s.d.y, e), a = Math.min(1, q * 6, (1 - q) * 6); g.globalAlpha = a * .9; g.beginPath(); g.arc(x, y, q > .15 && q < .8 ? 15 : 19, 0, 7); g.fillStyle = '#fff8e6'; g.fill(); line(g, 3.6, '#e39a1f'); g.globalAlpha = 1; }
         return busy;

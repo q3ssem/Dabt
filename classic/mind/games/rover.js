@@ -1,6 +1,6 @@
 // The sailing plan: lay the orders in a row, then the ship sails them all by itself.
 import { clamp, wait, ease } from '../core.js';
-import { place, pic, put, text, button, inBox, near, trail, INK, line, rr, shade, glow, disc, knob, wash, tone, fade, TAU, BRASS } from '../play.js';
+import { place, pic, put, text, button, inBox, near, trail, INK, line, rr, shade, glow, disc, knob, wash, tone, fade, TAU, BRASS, lifted } from '../play.js';
 import { sea, desk, palmTop } from '../scene.js';
 import { wood, box, rng, poly } from '../kit.js';
 import ST from '../data/rover.js';
@@ -34,7 +34,7 @@ export default {
         /* the plan */
         const board = (x, y, w, h, on) => { rr(g, x - w / 2, y - h / 2, w, h, 12); g.fillStyle = on ? 'rgba(255,232,170,.26)' : 'rgba(30,14,8,.3)'; g.fill(); line(g, 2, on ? '#e0a63c' : fade(INK, .6)); }; board(215, mY + (rows - 1) * (SW + 10) / 2, Math.min(per, st.m) * SW + 22, rows * SW + (rows - 1) * 10 + 20, st.p && !focus); if (st.p) { board(215, 706, st.p * SW + 78, SW + 20, focus); put(g, cardPic('P', 38), 215 + st.p * SW / 2 + 8, 706); }
         for (const k of st.p ? [0, 1] : [0]) for (let i = 0; i < len(k); i++) { const [x, y] = slot(k, i), c = arr(k)[i], on = phase !== 'plan' && (k ? curP : cur) === i, s = SW - 7; if (!c) { rr(g, x - s / 2, y - s / 2, s, s, 8); g.fillStyle = 'rgba(28,14,10,.35)'; g.fill(); g.setLineDash([5, 5]); line(g, 1.8, 'rgba(250,236,200,.45)'); g.setLineDash([]); } else put(g, cardPic(c, s), x, y + (on ? -5 : 0), on ? 1.1 : 1); if (on) { rr(g, x - s / 2 - 3, y - s / 2 - 8, s + 6, s + 6, 10); line(g, 3, '#ffe28a'); } }
-        PAL.forEach((c, i) => { shade(g, palX(i), 828, 26, 6, .5); put(g, cardPic(c, 56), palX(i), 800); }); P.light(g, now); btn.t = phase === 'run' ? 'توقف' : 'أبحر'; btn.c = phase === 'run' ? '#8f3a2c' : '#1f7f7c'; button(g, btn); if (hand) { trail(hand, dt); put(g, cardPic(hand.c, 56), hand.x, hand.y, 1.05, hand.r); } bits.draw(g, dt); return true; } };
+        PAL.forEach((c, i) => { shade(g, palX(i), 828, 26, 6, .5); put(g, cardPic(c, 56), palX(i), 800); }); P.light(g, now); btn.t = phase === 'run' ? 'توقف' : 'أبحر'; btn.c = phase === 'run' ? '#8f3a2c' : '#1f7f7c'; button(g, btn); if (hand) { trail(hand, dt); lifted(g, hand, () => put(g, cardPic(hand.c, 56), hand.x, hand.y, 1.05, hand.r)); } bits.draw(g, dt); return true; } };
   }
 };
 const shipTop = g => { g.save(); g.translate(3, 5); hull(g); g.fillStyle = 'rgba(14,50,62,.35)'; g.fill(); g.restore(); hull(g); g.fillStyle = wash(g, '#a4472f', -18, -36, 36, 72); g.fill(); line(g, 2.6); g.beginPath(); g.moveTo(0, -27); g.bezierCurveTo(13, -14, 13, 12, 9, 28); g.lineTo(-9, 28); g.bezierCurveTo(-13, 12, -13, -14, 0, -27); g.fillStyle = wash(g, '#d8a868', -12, -26, 24, 54); g.fill(); line(g, 1.8); g.beginPath(); g.moveTo(-26, -4); g.quadraticCurveTo(0, -20, 26, -4); g.quadraticCurveTo(0, 2, -26, -4); g.fillStyle = wash(g, '#fbf0d6', -26, -18, 52, 20); g.fill(); line(g, 2.2); knob(g, 0, -4, 4, '#8a5432'); box(g, -7, 12, 14, 12, 2, '#8a5432', 1.8); };

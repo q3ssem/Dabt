@@ -1,6 +1,6 @@
 // The museum keeper: set every piece in its place as the picture cards say. One arrangement only is right.
 import { clamp, ease } from '../core.js';
-import { place, pic, put, text, card, near, trail, INK, line, rr, shade, glow, disc, knob, wash, tone, fade, tick, arrow, BRASS } from '../play.js';
+import { place, pic, put, text, card, near, trail, INK, line, rr, shade, glow, disc, knob, wash, tone, fade, tick, arrow, BRASS, lifted } from '../play.js';
 import { wall, columns, desk, marble } from '../scene.js';
 import { wood, hollow, box } from '../kit.js';
 import { thing, called } from '../palace/things.js';
@@ -26,7 +26,7 @@ export default {
       draw(g, now, dt) { P.back(g); let busy = !!hand; if (over >= 0 && hand) { const [x, y] = cell(over); rr(g, x - C / 2 + 5, y - C / 2 + 6, C - 10, C - 10, 6); g.fillStyle = 'rgba(255,226,130,.35)'; g.fill(); line(g, 3, '#ffe28a'); }
         for (const q of Q) { if (q === hand) continue; [q.tx, q.ty] = q.p >= 0 ? cell(q.p) : home(q); if (trail(q, dt, 13)) busy = true; const s = q.p >= 0 ? C - 24 : Math.min(48, TS - 1); q.s = q.s ? q.s + (s - q.s) * Math.min(1, dt * 13) : s; if (Math.abs(q.s - s) > .4) busy = true; shade(g, q.x, q.y + q.s * .46, q.s * .4, 5, .5); thing(g, q.v, q.x, q.y, q.s, q.r); if (q.lock) disc(g, q.x + q.s * .4, q.y - q.s * .4, 6, 6, BRASS, 1.6); }
         st.c.forEach((c, i) => { const [x, y] = cpos(i); put(g, pic(`cl${i}`, CW, CH, g => clue(g, c, st, CW - 8, CH - 8)), x, y); if (bad) { const b = bad[i]; if (b) { rr(g, x - CW / 2 + 4, y - CH / 2 + 4, CW - 8, CH - 8, 7); line(g, 4, '#e2583c'); } tick(g, x + CW / 2 - 16, y - CH / 2 + 15, 7, !b); } });
-        P.light(g, now); if (hand) { trail(hand, dt, 19); thing(g, hand.v, hand.x, hand.y, Math.max(64, C - 20), hand.r); } if (bits.draw(g, dt)) busy = true; return busy || api.night && !api.calm; } };
+        P.light(g, now); if (hand) { trail(hand, dt, 19); lifted(g, hand, () => thing(g, hand.v, hand.x, hand.y, Math.max(64, C - 20), hand.r)); } if (bits.draw(g, dt)) busy = true; return busy || api.night && !api.calm; } };
   }
 };
 function clue(g, c, st, w, h) { const [t, a, b] = c, T = k => st.it[k]; card(g, 0, 0, w, h); const s = Math.min((w - 14) / 2, h - 16, 48), cel = (x, y, k, q = s) => { rr(g, x - q / 2, y - q / 2, q, q, 3); g.fillStyle = '#e6cf9f'; g.fill(); line(g, 2); thing(g, T(k), x, y, q - 7); };

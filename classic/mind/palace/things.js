@@ -1,5 +1,5 @@
 // The things that get hidden. Each lives in a box of 100: [outline, colour, line width]; '*' takes the thing's own colour, '' is ink only, '!' is light.
-import { INK, tone, wash, line, sheet } from '../kit.js';
+import { INK, tone, wash, line, sheet, finish, relief } from '../kit.js';
 const B = '#d8a13c', W = '#fff6e0', K = '#4a3a34', R = '#c4472f', N = '#8a5a34';
 export const HUES = { red: '#c8452e', blue: '#3a73ad', green: '#4c8f5a', gold: '#dca23a', plum: '#8a4f92', teal: '#2f9088' };
 const ALL = {
@@ -43,8 +43,8 @@ const made = new Map();
 export function picture(v) {
   const id = idOf(v); if (made.has(id)) return made.get(id); const own = HUES[v.c] || '#c8452e', c = sheet(112, 112, 3, g => { g.translate(6, 6);
     for (const pass of [0, 1]) for (const [d, col, w = 2.6] of ALL[v.k].p) { const p = new Path2D(d); g.lineJoin = g.lineCap = 'round';
-      if (!pass) { if (col && col !== '!' && !(w > 2.6 && !d.includes('Z'))) { g.strokeStyle = '#fff3d6'; g.lineWidth = w + 5.5; g.stroke(p); } continue; }
+      if (!pass) { if (col && col !== '!' && !(w > 2.6 && !d.includes('Z'))) { g.strokeStyle = 'rgba(255,230,178,.34)'; g.lineWidth = w + 4.4; g.stroke(p); } continue; }
       if (col === '!') { g.strokeStyle = 'rgba(255,255,248,.72)'; g.lineWidth = w; g.stroke(p); continue; } const q = col === '*' ? own : col; if (!d.includes('Z')) { g.strokeStyle = q || INK; g.lineWidth = w; g.stroke(p); continue; }
-      if (q) { g.fillStyle = wash(g, q, 10, 8, 80, 84); g.fill(p, 'evenodd'); } g.strokeStyle = INK; g.lineWidth = w; g.stroke(p); } }); made.set(id, c); return c;
+      if (q) { g.fillStyle = wash(g, q, 10, 8, 80, 84); g.fill(p, 'evenodd'); g.save(); g.clip(p, 'evenodd'); relief(g, 0, 0, 100, 100, 'metal', .5, true, .3); const l = g.createRadialGradient(34, 26, 6, 50, 50, 62); l.addColorStop(0, 'rgba(255,248,220,.5)'); l.addColorStop(.42, 'rgba(255,248,220,0)'); l.addColorStop(1, 'rgba(40,12,8,.42)'); g.fillStyle = l; g.fillRect(0, 0, 100, 100); g.restore(); } g.strokeStyle = INK; g.lineWidth = w * .9; g.stroke(p); } }); finish(c, { k: 3, tex: null, rim: .8 }); made.set(id, c); return c;
 }
 export function thing(g, v, x, y, s, r = 0, a = 1) { const p = picture(v), w = s * 1.12; g.save(); g.translate(x, y); if (r) g.rotate(r); if (a < 1) g.globalAlpha *= a; g.drawImage(p, -w / 2, -w / 2, w, w); g.restore(); }
