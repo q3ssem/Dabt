@@ -30,11 +30,11 @@ function game(dir, beta) {
   visit(`${dir}/index.html`); for (const l of looks) visit(`${dir}/look-${l}.js`); for (const e of uses) if (!need.has(e)) warn.push(`${dir}: ${e} مكتوب في البطاقة ولا يستعمله أحد`);
   /* anything nobody reads any more is swept out */
   const lit = [...text, ...[...seen].filter(p => engineOf(p)).map(read)].join('\n'), names = [...lit.matchAll(/((?:[\w./-]|\$\{[^{}]*\})+\.(?:webp|png|jpg|json|svg|mp3|woff2))/g)].map(m => new RegExp('(^|/)' + m[1].replace(/\$\{[^{}]*\}/g, '\u0000').replace(/[.*+?^$()|[\]\\]/g, '\\$&').replace(/\u0000/g, '.*') + '$'));
-  for (const f of files) if (!seen.has(f) && !KEEP.test(f) && !/\/(card\.json|icon(-n)?\.webp)$/.test(f) && !names.some(r => r.test(f))) warn.push(`${f}: لا يستعمله أحد`);
+  for (const f of files) if (!seen.has(f) && !KEEP.test(f) && !/\/(card\.json|icon(-n)?\.webp|logo\.webp)$/.test(f) && !names.some(r => r.test(f))) warn.push(`${f}: لا يستعمله أحد`);
   const ship = files.filter(f => !KEEP.test(f)), kb = Math.round(ship.reduce((n, f) => n + statSync(join(root, f)).size, 0) / 1024); if (c.limit?.kb && kb > c.limit.kb) bad.push(`${dir}: حجمه ${kb} ك.ب وحدّه ${c.limit.kb}`);
   for (const f of files.filter(f => /\/look-/.test(f) && /create\(/.test(read(`${dir}/rules.js`)))) for (const m of clean(read(f)).matchAll(/(?<![\w.])W\.[\w.]+\s*(?:[-+*\/|]?=(?![=>])|\+\+|--)/g)) bad.push(`${f}: الرسم يغيّر القواعد: ${m[0]}`);
   const words = clean(files.filter(f => /look-|rules|sound/.test(f) && f.endsWith('.js')).map(read).join('\n')).match(/['"`][^'"`\n]*[\u0600-\u06FF][^'"`\n]*['"`]/g); if (words) warn.push(`${dir}: كلمات خارج text.js: ${words.slice(0, 3).join(' ')}`);
-  games.push({ id, name: c.name, brief: c.brief, world: c.world, order: c.order ?? 99, ver: c.ver, tags: c.tags || [], looks: Object.fromEntries(looks.map(l => [l, c.looks?.[l] || l])), has: looks, save: c.save, label: c.label, from: c.from, limit: c.limit, uses: [...need].sort(), ...beta ? { beta: true } : {}, kb, hash: hashAll(dir), files: ship });
+  games.push({ id, logo: c.logo, name: c.name, brief: c.brief, world: c.world, order: c.order ?? 99, ver: c.ver, tags: c.tags || [], looks: Object.fromEntries(looks.map(l => [l, c.looks?.[l] || l])), has: looks, save: c.save, label: c.label, from: c.from, limit: c.limit, uses: [...need].sort(), ...beta ? { beta: true } : {}, kb, hash: hashAll(dir), files: ship });
 }
 const dirs = d => existsSync(join(root, d)) ? readdirSync(join(root, d)).filter(f => statSync(join(root, d, f)).isDirectory()).sort().map(f => `${d}/${f}`) : [];
 dirs('games').forEach(d => game(d)); if (has('--beta')) dirs('beta').forEach(d => game(d, true));

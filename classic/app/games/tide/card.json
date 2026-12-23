@@ -1,9 +1,10 @@
 {
-  "id": "tide", "name": "صخور المدّ", "brief": "اجمع اللآلئ واعبر إلى الشاطئ", "world": "coast", "order": 5, "ver": "1.1.0",
+  "id": "tide", "name": "صخور المدّ", "brief": "اجمع اللآلئ واعبر إلى الشاطئ", "world": "coast", "order": 5, "ver": "1.2.0",
   "tags": ["منطق", "تخطيط", "مدّ", "سلطعون", "لؤلؤ", "لغز", "مراحل"],
   "uses": ["door/1", "type/1", "sound/1", "coast/1"],
   "looks": { "modern": "الحديث" },
   "save": 1, "label": { "count": "done", "of": 12 },
   "from": [{ "key": "coast-puzzles:v1", "when": { "set": 2 }, "take": { "done": "done.tide", "half": "half.tide", "tips": "tips.tide", "seen": "seen.tide" } }],
-  "limit": { "kb": 600, "openMs": 2000 }
+  "limit": { "kb": 750, "openMs": 2000 },
+  "logo": ["bob", 50, 44]
 }

@@ -1,9 +1,10 @@
 {
-  "id": "statues", "name": "قاعة التماثيل", "brief": "ادفع التماثيل حتى تقع ظلالها على النقوش", "world": "city", "order": 5, "ver": "1.1.0",
+  "id": "statues", "name": "قاعة التماثيل", "brief": "ادفع التماثيل حتى تقع ظلالها على النقوش", "world": "city", "order": 5, "ver": "1.2.0",
   "tags": ["منطق", "تماثيل", "ظل", "مصباح", "متحف", "لغز", "مراحل"],
   "uses": ["door/1", "type/1"],
   "looks": { "modern": "الحديث" },
   "save": 1, "label": { "count": "done", "of": 15 },
   "from": [{ "key": "lab-statues:v1", "take": { "set": "set", "done": "done", "half": "half", "last": "last" } }],
-  "limit": { "kb": 2400, "openMs": 2500 }
+  "limit": { "kb": 2400, "openMs": 2500 },
+  "logo": ["glow", 24.4, 73]
 }

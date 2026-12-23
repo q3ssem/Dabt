@@ -28,8 +28,9 @@ function crystal(g, c, on, n) {
 function block(g, n) { shade(g, 1); g.fillStyle = n ? '#0d2231' : '#8d7752'; box(g, -20, -19, 40, 40, 9); g.fill(); shade(g, 0); g.fillStyle = n ? '#35536a' : '#c5ae82'; box(g, -20, -20, 40, 36, 9); g.fill(); g.fillStyle = n ? '#446680' : '#dcc99f'; box(g, -16, -16.5, 32, 28, 6); g.fill(); }
 /** one drawn piece round the point 0, 0 */
 export function piece(g, k, n) { const c = +k[1]; if (k === 'seat' || k === 'half') seat(g, n, k === 'half'); else if (k === 'mir' || k === 'cut') mirror(g, n, k === 'cut'); else if (k === 'w') block(g, n); else if (k[0] === 's') lamp(g, c, n); else crystal(g, c, k[2] === '1', n); }
-/** all of them on one sheet, drawn at three times their size */
-export function sheet(c, n) { c.width = COLS * S * 3; c.height = Math.ceil(NAMES.length / COLS) * S * 3; const g = c.getContext('2d'); for (const k of NAMES) { const m = MAP[k]; g.save(); g.translate(m[0] + S * 1.5, m[1] + S * 1.5); g.scale(3, 3); piece(g, k, n); g.restore(); } return c; }
+/** all of them on one sheet, drawn at three times their size. stones: the painted lamps and lit crystals, laid over the drawn ones */
+const PAINTED = ['s1', 's2', 's4', 'l11', 'l21', 'l41', 'l31', 'l51', 'l61', 'l71'];
+export function sheet(c, n, stones) { c.width = COLS * S * 3; c.height = Math.ceil(NAMES.length / COLS) * S * 3; const g = c.getContext('2d'); for (const k of NAMES) { const m = MAP[k]; g.save(); g.translate(m[0] + S * 1.5, m[1] + S * 1.5); g.scale(3, 3); const at = PAINTED.indexOf(k); if (!stones || at < 3) piece(g, k, n); else shade(g, 1); if (stones && at >= 0) g.drawImage(stones, at * 174, 0, 174, 174, -29, -29, 58, 58); g.restore(); } return c; }
 /** the board: one quiet slab with hair lines, laid on the painted shore. g is in board units */
 export function slab(g, n, X, Y, C, W, H) {
   const w = W * C, h = H * C, x = X - 7, y = Y - 8, e = 1.5; let s = 11; const dice = () => (s = s * 16807 % 2147483647) / 2147483647;

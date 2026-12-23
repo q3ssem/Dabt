@@ -2,18 +2,16 @@
 // The painted board: its motion lives here beside its drawing; what is right or possible is asked of the rules.
 import { ring } from '../../engines/coast/1/motion.js'; import { scenery } from '../../engines/coast/1/scenery.js'; import { fit, dot, soft } from '../../engines/coast/1/mini.js';
 import { complete } from './rules.js'; import { PARTS } from './parts.js';
-const HUE = [['#d8432f', '#8a2015', '#ff9a83'], ['#2f6fc4', '#173c74', '#8fc0ff'], ['#f0b429', '#94650a', '#ffe79a'], ['#2f9b62', '#145233', '#93e0b0'], ['#8b4fc0', '#4b2470', '#d2a6f5'], ['#f07f2c', '#8f420c', '#ffc596'], ['#e86aa4', '#8d2f5b', '#ffc4de'], ['#27b0b8', '#0d5b61', '#a5f0ee'], ['#f4ecd8', '#8a7a5c', '#ffffff']];
-// a shape for every colour, so the pairs read without relying on hue
-const MARK = [g => g.arc(0, 0, 4.6, 0, 7), g => g.rect(-4.3, -4.3, 8.6, 8.6), g => { g.moveTo(0, -5.6); g.lineTo(5.4, 4.2); g.lineTo(-5.4, 4.2); }, g => { g.moveTo(0, -6.2); g.lineTo(5, 0); g.lineTo(0, 6.2); g.lineTo(-5, 0); }, g => { g.rect(-1.9, -5.8, 3.8, 11.6); g.rect(-5.8, -1.9, 11.6, 3.8); }, g => { for (let i = 0; i < 10; i++) { const r = i % 2 ? 2.7 : 6.4, a = i * Math.PI / 5 - Math.PI / 2; g.lineTo(Math.cos(a) * r, Math.sin(a) * r); } }, g => { g.rect(-5.4, -4.6, 10.8, 3.2); g.rect(-5.4, 1.4, 10.8, 3.2); }, g => { g.arc(0, 0, 5.6, .6, 5.7); g.arc(2.4, 0, 3.7, 5.3, 1, true); }, g => { g.rect(-4.6, -5.4, 3.2, 10.8); g.rect(1.4, -5.4, 3.2, 10.8); }];
-const ROPE = ['#d8432f', '#2f6fc4', '#e0a520', '#2f9b62', '#8b4fc0', '#f07f2c', '#e86aa4', '#27b0b8', '#a8977a'];
+const HUE = [['#d8432f', '#8a2015', '#ff9a83'], ['#2f6fc4', '#173c74', '#8fc0ff'], ['#f0b429', '#94650a', '#ffe79a'], ['#2f9b62', '#145233', '#93e0b0'], ['#8b4fc0', '#4b2470', '#d2a6f5'], ['#f07f2c', '#8f420c', '#ffc596'], ['#6cc3e8', '#22617f', '#d3f1ff'], ['#27b0b8', '#0d5b61', '#a5f0ee'], ['#f4ecd8', '#8a7a5c', '#ffffff']];
+// every bollard carries its own shape too, so the pairs read without relying on hue
+const ROPE = ['#d8432f', '#2f6fc4', '#e0a520', '#2f9b62', '#8b4fc0', '#f07f2c', '#6cc3e8', '#27b0b8', '#a8977a'];
 /** a stage's small picture in the list: its real layout, never a stock drawing */
 function mini(g, S, n) { fit(g, S.w, S.h); for (let p = 0; p < S.w * S.h; p++) dot(g, p, S.w, .09, soft(n)); S.ends.forEach((e, i) => e.forEach(p => dot(g, p, S.w, .42, ROPE[i]))); }
-/** where the lanterns stand at night, how far they reach, and the sky's own colour from top to bottom */
-const DUSK = { at: [[36, 752], [394, 752]], r: 380, sky: ['#3d578f', '#6d74a0', '#6f7399'] };
+
 export default {
   low: 'dark', scored: false,
   packKey: (S, n) => n ? 'n' : 'd',
-  ...scenery({ parts: PARTS, dusk: DUSK, sea: true }),
+  ...scenery({ parts: PARTS, sea: true }),
   mini,
   create(b, st, api) {
     const W = st.w, H = st.h, C = W > 7 ? 51 : 57, X = (430 - W * C) / 2, Y = 118 + (588 - H * C) / 2, N = W * H, K = st.ends.length; let path, log, hold, finger, ghost, laid, tip, pluck, scraps, last = 0;
@@ -62,7 +60,7 @@ export default {
           const e = (now - pluck[i]) / 1000, a = pluck[i] && !api.calm ? ring(e, 7, .075) * 4.2 : 0; if (pluck[i] && e < 0) live = true; if (a || (pluck[i] && e >= 0 && e < .1)) { live = true; const m = pts.length - 1; pts = pts.map(([x, y], j) => { if (!j || j === m) return [x, y]; const u = pts[j + 1][0] - pts[j - 1][0], v = pts[j + 1][1] - pts[j - 1][1], l = Math.hypot(u, v) || 1, s = Math.sin(j / m * Math.PI) * a; return [x - v / l * s, y + u / l * s]; }); if (m === 1) { const [p0, p1] = pts, u = p1[0] - p0[0], v = p1[1] - p0[1], l = Math.hypot(u, v) || 1; pts = [p0, [(p0[0] + p1[0]) / 2 - v / l * a * .5, (p0[1] + p1[1]) / 2 + u / l * a * .5], p1]; } }
           rope(i, pts, 1, held ? 2.5 : 0);
         });
-        st.ends.forEach((e, i) => { const on = tied(i) && laid[i] >= path[i].length - 1, t = (now - pluck[i]) / 1000, k = on && pluck[i] && !api.calm ? 1 + ring(t, 3.4, .22) * .13 : 1; e.forEach(p => { const x = cx(p), y = cy(p), s = C / 56 * k * (hold?.i === i && path[i][0] === p ? 1.07 : 1); if (on) { const r = g.createRadialGradient(x, y, C * .28, x, y, C * .56); r.addColorStop(0, HUE[i][2] + (api.night ? 'aa' : '88')); r.addColorStop(1, HUE[i][2] + '00'); g.fillStyle = r; g.beginPath(); g.arc(x, y, C * .56, 0, 7); g.fill(); } b.put('b' + i, x, y, { s, lit: 1 }); g.save(); g.translate(x, y); g.scale(s, s); g.beginPath(); MARK[i](g); g.closePath(); g.fillStyle = i === 8 ? 'rgba(60,40,24,.85)' : 'rgba(255,250,236,.93)'; g.strokeStyle = 'rgba(30,14,8,.45)'; g.lineWidth = 1.6; g.stroke(); g.fill(); g.restore(); if (on) { g.strokeStyle = HUE[i][2]; g.lineWidth = 2.6; g.beginPath(); g.arc(x, y, C * .35 * k, 0, 7); g.stroke(); } }); });
+        st.ends.forEach((e, i) => { const on = tied(i) && laid[i] >= path[i].length - 1, t = (now - pluck[i]) / 1000, k = on && pluck[i] && !api.calm ? 1 + ring(t, 3.4, .22) * .13 : 1; e.forEach(p => { const x = cx(p), y = cy(p), s = C / 56 * k * (hold?.i === i && path[i][0] === p ? 1.07 : 1); if (on) { const r = g.createRadialGradient(x, y, C * .28, x, y, C * .56); r.addColorStop(0, HUE[i][2] + (api.night ? 'aa' : '88')); r.addColorStop(1, HUE[i][2] + '00'); g.fillStyle = r; g.beginPath(); g.arc(x, y, C * .56, 0, 7); g.fill(); } b.put('b' + i, x, y, { s, lit: 1 }); if (on) { g.strokeStyle = HUE[i][2]; g.lineWidth = 2.6; g.beginPath(); g.arc(x, y, C * .35 * k, 0, 7); g.stroke(); } }); });
         if (ghost) { const k = now - ghost.t; if (k > 3200) ghost = null; else { live = true; g.globalAlpha = Math.min(1, (3200 - k) / 500); g.setLineDash([9, 9]); g.lineDashOffset = -k / 22; for (const [s, l] of [['rgba(30,14,6,.7)', 8], [HUE[ghost.i][2], 5]]) { g.strokeStyle = s; g.lineWidth = l; line(st.sol[ghost.i].map(p => [cx(p), cy(p)])); } g.setLineDash([]); g.lineDashOffset = 0; g.globalAlpha = 1; } }
         return live;
       }

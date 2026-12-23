@@ -1,9 +1,10 @@
 {
-  "id": "boats", "name": "قوارب الشعاب", "brief": "أوقف القارب الأحمر على طوقه", "world": "coast", "order": 3, "ver": "1.1.0",
+  "id": "boats", "name": "قوارب الشعاب", "brief": "أوقف القارب الأحمر على طوقه", "world": "coast", "order": 3, "ver": "1.2.0",
   "tags": ["منطق", "قوارب", "انزلاق", "بحر", "لغز", "مراحل"],
   "uses": ["door/1", "type/1", "sound/1", "coast/1"],
   "looks": { "modern": "الحديث" },
   "save": 1, "label": { "count": "done", "of": 12 },
   "from": [{ "key": "coast-puzzles:v1", "when": { "set": 2 }, "take": { "done": "done.boats", "half": "half.boats", "tips": "tips.boats", "seen": "seen.boats" } }],
-  "limit": { "kb": 600, "openMs": 2000 }
+  "limit": { "kb": 600, "openMs": 2000 },
+  "logo": ["bob", 55, 47]
 }

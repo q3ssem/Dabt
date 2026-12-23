@@ -1,9 +1,10 @@
 {
-  "id": "wind", "name": "ساعي الرياح", "brief": "وصّل الرسالة إلى بيت البريد", "world": "city", "order": 2, "ver": "1.1.0",
+  "id": "wind", "name": "ساعي الرياح", "brief": "وصّل الرسالة إلى بيت البريد", "world": "city", "order": 2, "ver": "1.2.0",
   "tags": ["منطق", "طائرة", "بريد", "رياح", "لغز", "مراحل"],
   "uses": ["door/1", "type/1", "sound/1", "city/1"],
   "looks": { "modern": "الحديث" },
   "save": 1, "label": { "count": "done", "of": 30 },
   "from": [{ "key": "classic-puzzles:v1", "when": { "windSet": 2 }, "take": { "done": "done.wind", "mid": "mid.wind", "seen": "seen.wind", "spin": "seen.spin" } }],
-  "limit": { "kb": 5200, "openMs": 2000 }
+  "limit": { "kb": 5200, "openMs": 2000 },
+  "logo": ["fly", 67, 26]
 }

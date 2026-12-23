@@ -1,16 +1,15 @@
 // Beams of light. Two-sided mirrors turn until every crystal gets exactly its colour.
 // The painted board: its motion lives here beside its drawing; what is right or possible is asked of the rules.
-import { settle } from '../../engines/coast/1/motion.js'; import { scenery } from '../../engines/coast/1/scenery.js'; import { sheetOf, ART_X, ART_W } from '../../engines/coast/1/base.js'; import { fit, dot, soft } from '../../engines/coast/1/mini.js';
+import { settle } from '../../engines/coast/1/motion.js'; import { scenery } from '../../engines/coast/1/scenery.js'; import { load, sheetOf, ART_X, ART_W } from '../../engines/coast/1/base.js'; import { fit, dot, soft } from '../../engines/coast/1/mini.js';
 import { W, H, DX, DY, trace, reach } from './rules.js'; import { HUE as HUES, DEEP, MAP, sheet, slab } from './parts.js';
 const C = 58, X = 12, Y = 148, NOTE = { 1: 0, 2: 2, 4: 4, 3: 1, 5: 3, 6: 5, 7: 6 }, MS = 17, BEAM = { ...HUES[0], 7: '#8d9aa3' };
 /** a stage's small picture in the list: its real layout, never a stock drawing */
 function mini(g, S, n) { fit(g, 7, 9); g.lineWidth = .17; g.lineCap = 'round'; S.mir.forEach(([p], i) => { const x = p % 7 + .5, y = (p / 7 | 0) + .5, s = S.init[i] ? 1 : -1; g.strokeStyle = n ? '#9fc4c9' : '#7a6240'; g.beginPath(); g.moveTo(x - .32, y - .32 * s); g.lineTo(x + .32, y + .32 * s); g.stroke(); }); S.walls.forEach(p => dot(g, p, 7, .3, soft(n))); S.lamps.forEach(([p, k]) => dot(g, p, 7, .43, BEAM[k])); S.src.forEach(([p, , k]) => { g.fillStyle = BEAM[k]; g.fillRect(p % 7 + .1, (p / 7 | 0) + .1, .8, .8); }); }
-/** where the lanterns stand at night, how far they reach, and the sky's own colour from top to bottom */
-const DUSK = { at: [[34, 742], [396, 742]], r: 300, sky: ['#39548f', '#40598f', '#4a5a86'] }, shore = scenery({ dusk: DUSK, sea: true });
+const shore = scenery({ sea: true });
 export default {
   low: 'dark',
   packKey: (S, n) => n ? 'n' : 'd', warm: shore.warm,
-  async pack(S, n) { const p = await shore.pack(S, n), c = sheetOf(p.bg.width, p.bg.height), g = c.getContext('2d'), q = p.bg.width / ART_W, set = sheet(sheetOf(1, 1), +n); g.drawImage(p.bg, 0, 0); g.setTransform(q, 0, 0, q, -ART_X * q, 0); slab(g, +n, X, Y, C, W, H); return { ...p, bg: c, sheet: set, dim: set, map: MAP }; },
+  async pack(S, n) { const [p, stones] = await Promise.all([shore.pack(S, n), load('art/stones.webp')]), c = sheetOf(p.bg.width, p.bg.height), g = c.getContext('2d'), q = p.bg.width / ART_W, set = sheet(sheetOf(1, 1), +n, stones); g.drawImage(p.bg, 0, 0); g.setTransform(q, 0, 0, q, -ART_X * q, 0); slab(g, +n, X, Y, C, W, H); return { ...p, bg: c, sheet: set, dim: set, map: MAP }; },
   mini,
   create(b, st, api) {
     const N = api.night, HUE = HUES[+N]; let on, log, t, glow = null, old, was = [], far, near, at = 0, turn = {}, lit = new Map(); const cx = p => X + (p % W + .5) * C, cy = p => Y + ((p / W | 0) + .5) * C, ang = st.mir.map(() => 0);

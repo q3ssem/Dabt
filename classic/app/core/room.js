@@ -1,5 +1,7 @@
 // The room a game is played in: a closed frame. If what is inside breaks, the room is cleared and the house still stands.
 import { vault } from './vault.js'; import { settings } from './settings.js'; import { measure, faults } from './records.js'; import { icon } from './ui.js';
+/** a puzzle's own sign: a still half and a moving half on one picture. logo in the card: [how it moves, the point it moves round, in hundredths] */
+const logo = (c, dir) => { const [how, x, y] = c.logo, u = `background-image:url(${dir}/${c.id}/logo.webp)`; return `<div class="sign"><i style="${u}"></i><i class="mv ${how}" style="${u};transform-origin:${x}% ${y}%"></i></div>`; }, SIGHT = 650;
 const box = document.getElementById('room'), WAIT = 15000; let now = null;
 const post = (type, body = {}) => { try { now?.frame.contentWindow?.postMessage({ core: 1, type, ...body }, '*'); } catch {} };
 export const inside = () => now?.card.id || null;
@@ -7,12 +9,12 @@ export const inside = () => now?.card.id || null;
 export function enter(card, away, o = {}) {
   if (now) return; const r = o.replay, f = document.createElement('iframe'), t0 = performance.now(), save = r ? { data: r.save } : vault.open(card), dir = card.beta ? 'beta' : 'games';
   vault.opened(card); now = { card, frame: f, away, replay: r, ready: false, fault: !!o.fault, done: o.done }; const me = now;
-  box.innerHTML = `<div class="hold">${icon(card, settings.night(), 140)}<b>${card.name}</b></div>`; box.hidden = false; document.body.classList.add('in');
+  box.innerHTML = card.logo && !r ? `<div class="hold own">${logo(card, dir)}<b>${card.name}</b></div>` : `<div class="hold">${icon(card, settings.night(), 140)}<b>${card.name}</b></div>`; box.hidden = false; document.body.classList.add('in');
   f.title = card.name; f.allow = 'autoplay'; f.src = `${dir}/${card.id}/index.html${r ? '?hand' : ''}`; if (r) { const [w, h] = r.view, s = Math.min(1, innerWidth / w, (innerHeight - 76) / h); f.className = 'again'; f.style.cssText = `width:${w}px;height:${h}px;transform:translate(-50%,0) scale(${s})`; box.insertAdjacentHTML('beforeend', `<div class="bar"><button id="stop">أغلق</button><b>إعادة العطل</b></div>`); box.querySelector('#stop').onclick = () => leave(); }
   me.hear = e => {
     const m = e.data; if (e.source !== f.contentWindow || m?.door !== 1 || now !== me) return;
     if (m.type === 'hello') post('init', { save: save?.data ?? null, saveVer: save?.v ?? card.save, settings: r ? { ...settings.seen(), ...r.settings } : settings.seen(), card, look: r?.look || undefined, open: r?.open, ...r ? { replay: { seed: r.seed, t0: r.t0, log: r.log, speed: o.speed ?? 1 } } : {}, ...o.fault || r?.fault ? { fault: 1 } : {} });
-    else if (m.type === 'ready') { me.ready = true; clearTimeout(me.late); box.querySelector('.hold')?.remove(); f.classList.add('on'); f.contentWindow.focus(); if (!r) measure.open(card.id, Math.round(performance.now() - t0), o.near); }
+    else if (m.type === 'ready') { me.ready = true; clearTimeout(me.late); const show = () => { if (now !== me) return; box.querySelector('.hold')?.remove(); f.classList.add('on'); f.contentWindow.focus(); }; card.logo && !r ? setTimeout(show, Math.max(0, SIGHT - (performance.now() - t0))) : show(); if (!r) measure.open(card.id, Math.round(performance.now() - t0), o.near); }
     else if (m.type === 'error') broke(m);
     else if (m.type === 'replayed') me.done?.(m.fault);
     else if (r) return;

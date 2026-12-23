@@ -1,9 +1,10 @@
 {
-  "id": "gears", "name": "خزنة التروس", "brief": "ركّب التروس حتى تنفتح الخزنة", "world": "city", "order": 6, "ver": "1.1.0",
+  "id": "gears", "name": "خزنة التروس", "brief": "ركّب التروس حتى تنفتح الخزنة", "world": "city", "order": 6, "ver": "1.2.0",
   "tags": ["منطق", "تروس", "خزنة", "كنز", "لغز", "مراحل"],
   "uses": ["door/1", "type/1", "lab/1"],
   "looks": { "modern": "الحديث" },
   "save": 1, "label": { "count": "done", "of": 15 },
   "from": [{ "key": "lab-gears:v1", "take": { "set": "set", "done": "done", "half": "half", "last": "last" } }],
-  "limit": { "kb": 3000, "openMs": 2500 }
+  "limit": { "kb": 3000, "openMs": 2500 },
+  "logo": ["sway", 38.78, 35.32]
 }

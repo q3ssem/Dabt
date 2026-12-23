@@ -11,7 +11,7 @@ async function run() { while (line.length && going < (tell ? 8 : 4) && !(still &
 const add = (ps, now) => { const l = ps.filter(p => !has(p) && !line.some(o => o.p === p)).map(p => ({ p, now })); now ? line.unshift(...l) : line.push(...l); run(); };
 export const ahead = {
   /** the page is up: engines first, then the games the player is most likely to open */
-  async begin(a, ids) { app = a; await ruled(); await look(); if (navigator.connection?.saveData) return; quiet(() => { add(list('engines').filter(p => !p.includes('/more/'))); for (const id of ids) add(list('games/' + id)); }); },
+  async begin(a, ids) { app = a; await ruled(); await look(); if (navigator.connection?.saveData) return; quiet(() => { add(Object.keys(app.files).filter(p => p.endsWith('/logo.webp'))); add(list('engines').filter(p => !p.includes('/more/'))); for (const id of ids) add(list('games/' + id)); }); },
   /** a finger is on a game: by the time it lifts, the game is on its way */
   touch(g) { if (app) add(list(`${g.beta ? 'beta' : 'games'}/${g.id}`), true); },
   hold(v) { still = v; if (!v) run(); },

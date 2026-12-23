@@ -5,12 +5,11 @@ import { W, H, N, LOW, TOP, up, next, steps, route } from './rules.js'; import {
 const CX = 78, CY = 72, X = 20, Y = 132;
 /** a stage's small picture in the list: its real layout, never a stock drawing */
 function mini(g, S, n) { fit(g, 6, 9); g.translate(.5, .5); pool(g, 5, 8, n); S.tide.forEach((m, p) => m && dot(g, p, 5, m & 1 ? .4 : .2, m === 63 ? '#b3704c' : n ? '#93a3a5' : '#a08a6c')); S.pearls.forEach(p => { dot(g, p, 5, .3, '#c9857f'); dot(g, p, 5, .17, '#fffaf0'); }); }
-/** where the lanterns stand at night, how far they reach, and the sky's own colour from top to bottom */
-const DUSK = { at: [[34, 804], [396, 804]], r: 400, sky: ['#4a5f93', '#4d74ad', '#4a5f93'] };
+
 export default {
   low: 'dark',
   packKey: (S, n) => n ? 'n' : 'd',
-  ...scenery({ parts: PARTS, dusk: DUSK, sea: true }),
+  ...scenery({ parts: PARTS, sea: true }),
   mini,
   create(b, st, api) {
     let s, log, hop, shake, glow, tick, fly, here = null; const cx = p => p === LOW ? s0x : p === TOP ? topx : X + (p % W + .5) * CX, cy = p => p === LOW ? 752 : p === TOP ? 92 : Y + ((p / W | 0) + .5) * CY; let s0x = 215, topx = 215;
@@ -42,7 +41,7 @@ export default {
           const m = st.tide[p]; if (!m) continue; const x = cx(p), y = cy(p), lap = api.calm ? 0 : Math.sin(sec * 1.5 + p * 1.7); if (m === 63) b.put('fix', x, y);
           else {
             const is = up(st, p, s.t) ? 1 : 0, was = tick ? (up(st, p, tick.from) ? 1 : 0) : is, q = Math.max(0, (e0 - lag(p)) / 1000), f = api.calm ? 1 : is === was ? Math.min(1, q / .3) : is ? settle(q - .04, 1.9, .46) : ease((q - .06) / .34), k = was + (is - was) * f, a = Math.max(0, Math.min(1, k * 1.5)), v = (p * 7 + (p / W | 0)) % 3, soon = up(st, p, s.t + 1);
-            if (k < 1) b.put('low' + v, x, y, { a: 1 - Math.min(1, k) * .7, s: 1 + lap * .012 }); if (!is && soon) b.put('up' + v, x, y + 5, { a: .3 * Math.min(1, f), s: .84 }); if (a > 0) { if (k > .9) { g.strokeStyle = `rgba(240,255,250,${.3 + lap * .14})`; g.lineWidth = 2; g.beginPath(); g.ellipse(x, y + 3, 36.5 + lap * 1.6, 32 + lap * 1.4, 0, 0, 7); g.stroke(); } b.put('up' + v, x, y + (1 - k) * 9, { a, s: .82 + .18 * k }); }
+            if (k < 1) b.put('low' + v, x, y, { a: .58 * (1 - Math.min(1, k) * .7), s: .92 + lap * .012 }); if (!is && soon) b.put('up' + v, x, y + 5, { a: .3 * Math.min(1, f), s: .84 }); if (a > 0) { if (k > .9) { g.strokeStyle = `rgba(240,255,250,${.3 + lap * .14})`; g.lineWidth = 2; g.beginPath(); g.ellipse(x, y + 3, 36.5 + lap * 1.6, 32 + lap * 1.4, 0, 0, 7); g.stroke(); } b.put('up' + v, x, y + (1 - k) * 9, { a, s: .82 + .18 * k }); }
             if (is && !soon) { const t = Math.min(1, f); g.globalAlpha = t; g.fillStyle = 'rgba(38,140,152,.42)'; g.beginPath(); g.ellipse(x, y + 1 + lap * 1.5, 27 + lap, 23 + lap, 0, 0, 7); g.fill(); g.globalAlpha = 1; }
             // a dial of six beats round the stone: the pale arcs are the beats when it stands above the water
             g.lineCap = 'butt'; for (let i = 0; i < 6; i++) { const u = i / 6 * Math.PI * 2 - Math.PI / 2, on = m >> i & 1; g.strokeStyle = on ? 'rgba(10,58,70,.7)' : 'rgba(10,58,70,.3)'; g.lineWidth = on ? 6 : 3; g.beginPath(); g.ellipse(x, y, 33.5, 31, 0, u - .4, u + .4); g.stroke(); if (on) { g.strokeStyle = '#fff6da'; g.lineWidth = 3.4; g.beginPath(); g.ellipse(x, y, 33.5, 31, 0, u - .365, u + .365); g.stroke(); } }
