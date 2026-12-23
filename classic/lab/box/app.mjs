@@ -2,7 +2,7 @@
 import * as R from './rules.mjs'; import { STAGES } from './stages.mjs'; import { start, rr, clamp, wrap } from './kit.mjs'; import { art, loader, at as img, cast, backdrop } from './art.mjs';
 const C = 50, S = C * R.N, F = 17, MX = 215, MY = 400, Q = Math.PI / 2, TIP = .82, PULL = 1500;
 // الجدران بخشب واحد كي لا يُظن بعضها قطعًا متحركة، لذلك لا يُستعمل block_1 و block_2
-const load = loader(['box_shell', 'block_3', 'block_4', 'lock', 'lock_open', 'key', 'ball', 'weight_h', 'weight_v', 'weight_big', 'bottle', 'shard_1', 'shard_2', 'shard_3', 'shard_4', 'shard_5', 'shard_6', 'spill', 'button_off', 'button_on', 'gate_frame', 'gate_left', 'gate_right', 'pointer'], ['bg', 'dial']);
+const load = loader(['box_shell'], ['bg', 'dial']);
 function scene(g, b, api) { const d = api.night ? '_night' : '_day'; backdrop(g, 'bg' + d, b); cast(g, 'dial' + d, MX + 6, MY + 14, { a: .5 }); img(g, 'dial' + d, MX, MY, { r: Q / 2 }); } // وصلات القرص الأربع خلف زوايا الصندوق
 // الصندوق وجدرانه وقفله في صورة واحدة تدور كاملة
 let wood = {}; function box(st, id) {

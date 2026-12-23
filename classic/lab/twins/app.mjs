@@ -2,7 +2,7 @@
 import * as R from './rules.mjs'; import { STAGES } from './stages.mjs'; import { start, clamp } from './kit.mjs'; import { art, loader, at as img, cast, backdrop } from './art.mjs';
 const C = 50, X0 = 40, TOP = [130, 412], xy = p => [X0 + (p % R.A % R.W + .5) * C, TOP[p / R.A | 0] + ((p % R.A / R.W | 0) + .5) * C];
 const TONE = [['#ffe9ae', '#e0a52e', '#6d4607'], ['#f3fbff', '#8fb4c9', '#28465a']];
-const load = loader(['wall_a1', 'wall_a2', 'wall_a3', 'wall_a4', 'wall_b1', 'wall_b2', 'wall_b3', 'wall_b4', 'piece_sun', 'piece_moon', 'goal_sun', 'goal_moon', 'goal_sun_lit', 'goal_moon_lit', 'button_off', 'button_on', 'gate_frame', 'gate_left', 'gate_right', 'rift_a', 'rift_b', 'mirror_h', 'mirror_v'], ['bg', 'room_a', 'room_b']);
+const load = loader([], ['bg', 'room_a', 'room_b']);
 const WHO = ['sun', 'moon'];
 function scene(g, b, api) {
   const nt = api.night, st = api.st, d = nt ? '_night' : '_day'; backdrop(g, 'bg' + d, b);

@@ -2,8 +2,7 @@
 import * as R from './rules.mjs'; import { STAGES } from './stages.mjs'; import { start, clamp } from './kit.mjs'; import { art, loader, at as img, cast, backdrop } from './art.mjs';
 const C = 64, X = 23, Y = 128, SP = .84, CP = .543, SZ = .9, CY = C * SP, DROP = 20, Q = Math.PI / 2;
 const px = (x, y, z) => [X + x * C, Y + y * CY - z * C * CP], cxy = p => [p % R.W + .5, (p / R.W | 0) + .5], rnd = n => { const v = Math.sin(n * 127.1 + 11.7) * 43758.5453; return v - Math.floor(v); };
-const six = n => [1, 2, 3, 4, 5, 6].map(i => n + i);
-const load = loader([...six('face_'), ...six('mark_'), ...six('mark_').map(n => n + '_lit'), ...six('debris_').slice(0, 4), ...six('lily_').slice(0, 5), 'splash', 'disc_base', 'disc_cw', 'disc_ccw'], ['bg', ...six('tile_'), 'crack_1', 'crack_2', 'edge_1', 'edge_2']);
+const load = loader([], ['bg']);
 const DN = nt => nt ? '_night' : '_day';
 function tile(g, x, y, p, nt, crack) { const n = crack ? `crack_${1 + p % 2}` : `tile_${1 + p * 5 % 3 + (p % R.W + (p / R.W | 0)) % 2 * 3}`; g.drawImage(art[n + DN(nt)], x, y, C + .4, CY + .4); }
 function scene(g, b, api) {

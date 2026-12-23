@@ -4,8 +4,7 @@ const COL = [['#ffd0a0', '#d9743a', '#6e2c10'], ['#fff2b0', '#e0ae34', '#6b4a08'
 let C = 60, X = 0, Y = 0; const fitTo = st => { C = Math.min(66, 384 / st.w, 500 / st.h); X = 215 - st.w * C / 2; Y = 400 - st.h * C / 2; }; const at = (st, p) => [X + (p % st.w + .5) * C, Y + ((p / st.w | 0) + .5) * C];
 const gem = (g, i, r) => { g.beginPath(); if (i === 0) g.arc(0, 0, r, 0, 7); else { const n = [0, 4, 3, 4, 6][i], o = [0, 0, -Math.PI / 2, Math.PI / 4, 0][i]; for (let q = 0; q < n; q++) g.lineTo(Math.cos(o + q * 6.2832 / n) * r * 1.2, Math.sin(o + q * 6.2832 / n) * r * 1.2); g.closePath(); } };
 const trace = (g, pts) => { g.beginPath(); g.moveTo(...pts[0]); if (pts.length < 2) return g.lineTo(pts[0][0] + .01, pts[0][1]); for (let i = 1; i < pts.length - 1; i++) { const [x, y] = pts[i], [u, v] = pts[i - 1], [p, q] = pts[i + 1]; g.arcTo(x, y, p, q, Math.min(C * .42, Math.hypot(x - u, y - v) * .98, Math.hypot(x - p, y - q) * .98)); } g.lineTo(...pts[pts.length - 1]); };
-const five = f => [1, 2, 3, 4, 5].flatMap(i => f.map(n => n.replace('#', i)));
-const load = loader(['floor_a', 'floor_b', 'frame_corner', 'frame_edge', 'pillar_1', 'pillar_2', 'pillar_3', 'pillar_4', 'burrow', 'burrow_shade', ...five(['snake#_head', 'snake#_link_a', 'snake#_link_b', 'snake#_tail', 'snake#_stone', 'goal#_end', 'goal#_straight', 'goal#_corner'])], ['bg']);
+const load = loader([], ['bg']);
 function scene(g, b, api) {
   const nt = api.night, st = api.st; fitTo(st); backdrop(g, nt ? 'bg_night' : 'bg_day', b, 1.13); const W = st.w * C, H = st.h * C, z = C / 66;
   g.save(); g.shadowColor = 'rgba(10,20,10,.55)'; g.shadowBlur = 36; g.shadowOffsetY = 18; g.fillStyle = '#5a4a20'; g.fillRect(X - 13, Y - 13, W + 26, H + 26); g.restore();
