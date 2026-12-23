@@ -1,5 +1,5 @@
 // The room a game is played in: a closed frame. If what is inside breaks, the room is cleared and the house still stands.
-import { vault } from './vault.js'; import { settings } from './settings.js'; import { measure, faults } from './records.js';
+import { vault } from './vault.js'; import { settings } from './settings.js'; import { measure, faults } from './records.js'; import { icon } from './ui.js';
 const box = document.getElementById('room'), WAIT = 15000; let now = null;
 const post = (type, body = {}) => { try { now?.frame.contentWindow?.postMessage({ core: 1, type, ...body }, '*'); } catch {} };
 export const inside = () => now?.card.id || null;
@@ -7,7 +7,7 @@ export const inside = () => now?.card.id || null;
 export function enter(card, away, o = {}) {
   if (now) return; const r = o.replay, f = document.createElement('iframe'), t0 = performance.now(), save = r ? { data: r.save } : vault.open(card), dir = card.beta ? 'beta' : 'games';
   vault.opened(card); now = { card, frame: f, away, replay: r, ready: false, fault: !!o.fault, done: o.done }; const me = now;
-  box.innerHTML = `<div class="hold"><img src="${dir}/${card.id}/icon${settings.night() ? '-n' : ''}.webp" alt=""><b>${card.name}</b></div>`; box.hidden = false; document.body.classList.add('in');
+  box.innerHTML = `<div class="hold">${icon(card, settings.night(), 140)}<b>${card.name}</b></div>`; box.hidden = false; document.body.classList.add('in');
   f.title = card.name; f.allow = 'autoplay'; f.src = `${dir}/${card.id}/index.html${r ? '?hand' : ''}`; if (r) { const [w, h] = r.view, s = Math.min(1, innerWidth / w, (innerHeight - 76) / h); f.className = 'again'; f.style.cssText = `width:${w}px;height:${h}px;transform:translate(-50%,0) scale(${s})`; box.insertAdjacentHTML('beforeend', `<div class="bar"><button id="stop">أغلق</button><b>إعادة العطل</b></div>`); box.querySelector('#stop').onclick = () => leave(); }
   me.hear = e => {
     const m = e.data; if (e.source !== f.contentWindow || m?.door !== 1 || now !== me) return;

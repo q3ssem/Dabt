@@ -1,0 +1,26 @@
+# Makes the copy that goes to the phone: each game's own scripts become one file and all the small pictures one sheet, so that a game opens in fewer trips.
+# The folders stay as they are; only the copy is packed.      python3 check/pack.py <folder> [path to esbuild]
+import hashlib, json, os, shutil, subprocess, sys, tempfile
+from PIL import Image
+HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.normpath(HERE + '/..'); OUT = os.path.abspath(sys.argv[1]); ES = sys.argv[2] if len(sys.argv) > 2 else shutil.which('esbuild') or sys.exit('يحتاج esbuild: npm i -g esbuild')
+r = subprocess.run(['node', HERE + '/build.mjs', '--out', OUT], capture_output=True, text=True); print(r.stdout.strip().split('\n')[-1]) if not r.returncode else sys.exit(r.stdout + r.stderr)
+app = json.load(open(OUT + '/app.json')); before = len(app['files'])
+def walk(d): return sorted(os.path.relpath(os.path.join(p, f), OUT) for p, _, fs in os.walk(os.path.join(OUT, d)) for f in fs)
+for g in app['games']:
+    d = f"{OUT}/games/{g['id']}"; t = d + '/main.packed.js'
+    r = subprocess.run([ES, d + '/main.js', '--bundle', '--format=esm', '--target=safari16', '--charset=utf8', '--external:../../engines/*', '--legal-comments=none', '--log-level=error', '--outfile=' + t], capture_output=True, text=True)
+    if r.returncode: sys.exit(g['id'] + ': ' + r.stderr)
+    for f in os.listdir(d):
+        if f.endswith('.js') and f != 'main.packed.js': os.remove(f'{d}/{f}')
+    os.rename(t, d + '/main.js'); os.remove(d + '/card.json')
+cols = 8; rows = -(-len(app['games']) // cols); w, h = Image.open(f"{OUT}/games/{app['games'][0]['id']}/icon.webp").size
+for n in ('', '-n'):
+    s = Image.new('RGBA', (cols * w, rows * h))
+    for i, g in enumerate(app['games']): f = f"{OUT}/games/{g['id']}/icon{n}.webp"; s.paste(Image.open(f).convert('RGBA'), (i % cols * w, i // cols * h)); os.remove(f)
+    s.save(f'{OUT}/core/art/icons{n}.webp', 'webp', quality=90, method=5)
+app['icons'] = {'cols': cols, 'rows': rows, 'at': {g['id']: i for i, g in enumerate(app['games'])}}
+mark = lambda f: hashlib.sha256(open(f'{OUT}/{f}', 'rb').read()).hexdigest()[:12]; size = lambda l: round(sum(os.path.getsize(f'{OUT}/{f}') for f in l) / 1024)
+files = [f for f in walk('.') if f not in ('app.json', 'switch.json', 'sw.js')]; app['files'] = {f: mark(f) for f in files}
+for g in app['games']: g['kb'] = size([f for f in files if f.startswith(f"games/{g['id']}/")])
+app['kb'] = size(files); app['build'] = hashlib.sha256(json.dumps(app['files']).encode()).hexdigest()[:12]; json.dump(app, open(OUT + '/app.json', 'w'), ensure_ascii=False, separators=(',', ':'))
+print(f"حُزم: {before} ملفًا صارت {len(files)}، {app['kb']} ك.ب، البناء {app['build']}")

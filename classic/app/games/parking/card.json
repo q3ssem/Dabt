@@ -5,5 +5,5 @@
   "looks": { "modern": "الحديث" },
   "save": 1, "label": { "count": "done", "of": 30 },
   "from": [{ "key": "classic-puzzles:v1", "when": { "parkSet": 2 }, "take": { "done": "done.parking", "mid": "mid.parking", "seen": "seen.parking" } }],
-  "limit": { "kb": 5200, "openMs": 2000 }
+  "limit": { "kb": 5900, "openMs": 2000 }
 }

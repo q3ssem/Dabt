@@ -9,4 +9,4 @@
 .open .leaf.l,.open .leaf.r{transform:scaleX(.12);opacity:0}
 .leaf.lo,.leaf.ro{transform:scaleY(.2);transform-origin:50% 0;opacity:0;transition-delay:0s}
 .open .leaf.lo,.open .leaf.ro{transform:none;opacity:1;transition-delay:.18s}
-[data-t=night] #sc>img.ed{filter:brightness(.52) saturate(.85) hue-rotate(8deg)}
+.ed{position:absolute;pointer-events:none}[data-t=night] #sc>.ed{filter:brightness(.52) saturate(.85) hue-rotate(8deg)}

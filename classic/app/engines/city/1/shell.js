@@ -1,11 +1,12 @@
 // city/1: the house of one city puzzle. Its list of stages, the header, the sheets, the kept half-played stage.
+import { $, sc, snd, fit, night, pickTheme, mark, fx, pic } from './base.js'; import { icon } from './marks.js';
 const door = self.door, root = document.documentElement;
 document.body.insertAdjacentHTML('afterbegin', `<div id="home" hidden></div>
-<div id="play" hidden><div id="back"></div><div id="sc"></div>
+<div id="play" hidden><div id="back"></div>
 <div class="hd"><div><button id="out" aria-label="رجوع إلى المراحل"></button><span><b id="ttl"></b><small id="mv"></small></span></div><button id="q" aria-label="طريقة اللعب">؟</button></div>
 <div class="sheet" id="win" hidden><b id="wt"></b><p id="ws"></p><div class="bs"><button class="btn" id="next">المرحلة التالية</button><button class="btn two" id="again">إعادة اللعب</button></div></div>
 <div class="sheet" id="help" hidden><b id="ht"></b><p id="hp"></p><div class="bs"><button class="btn" id="hok">فهمت</button><button class="btn two" id="solve">شاهد الحل</button></div></div></div>`);
-const { $, snd, fit, night, pickTheme, mark, fx, pic } = await import('./base.js'), { icon } = await import('./marks.js');
+$('back').after(sc);
 let G, X, D, STAGES, R = null, ix = 0, n0 = 0, over = false, t0 = 0;
 const back = `<img src="${mark('back')}" width="28" height="28" alt="" style="transform:scaleX(-1)">`, count = () => Object.keys(D.done).length, put = () => door.save(D, count() ? `${count()} من ${STAGES.length}` : `${STAGES.length} مرحلة`), spent = () => Math.round((performance.now() - t0) / 100) / 10;
 const word = (k, ...a) => typeof X[k] === 'function' ? X[k](...a) : X[k], moved = n => X.count ? X.count(n) : `${n} ${X.unit} · الأقل ${STAGES[ix].par}`;

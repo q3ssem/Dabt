@@ -13,15 +13,16 @@ export function pickTheme() { root.dataset.t = door.settings.theme === 'dark' ? 
 /* ---------- the 430×932 stage; the painting is 1600 wide and the phone shows its middle 1290 ---------- */
 export const pic = n => `art/${n}.webp`;
 export let scale = 1;
-const sc = $('sc');
+export const sc = Object.assign(document.createElement('div'), { id: 'sc' }); // made here, so that it is there whichever file the phone reads first
 export function fit() { const w = innerWidth, h = innerHeight; scale = Math.min(w / 430, h / 932); root.style.setProperty('--s', scale); sc.style.transform = `translate(${-215 * scale}px,${(h - 932 * scale) / 2}px) scale(${scale})`; fx.size(); }
 addEventListener('resize', () => { if (!$('play').hidden) fit(); });
 export const el = (t, c, p = sc) => { const e = document.createElement(t); if (c) e.className = c; p.append(e); return e; };
 export const im = (n, x, y, w, h, p = sc) => { const e = el('img', '', p); e.src = pic(n); e.alt = ''; e.draggable = false; e.style.cssText = `left:${x}px;top:${y}px;width:${w}px;height:${h}px`; return e; };
 export function scene(n) { sc.textContent = ''; const t = night() ? 'night' : 'day', b = im(`${n}_${t}`, -51.67, 0, 533.33, 932); b.id = 'bg'; $('back').style.backgroundImage = `url(${pic(`${n}_${t}`)})`; const s = el('div'); s.id = 'say'; fx.mount(); return t; }
 let sayT; export function say(t, ms = 2600) { const b = $('say'); if (!b) return; b.textContent = ''; el('span', '', b).textContent = t; b.style.opacity = 1; clearTimeout(sayT); sayT = setTimeout(() => { b.style.opacity = 0; }, ms); }
+const SIGN = { back: 'M61 19 31 48l30 29', hint: 'M34 69v-5c0-7-13-12-13-29a27 27 0 0 1 54 0c0 17-13 22-13 29v5 M34 70h28 M38 79h20 M44 87h8', launch: 'M11 31 85 8 65 83 44 52z M44 52 85 8 M44 52l-5 25-10-15 M16 83l12-11', mute: 'M13 38h16l21-16v52L29 58H13z M64 37l19 22 M83 37 64 59', reset: 'M72 27A30 30 0 1 0 78 59 M77 13v23H54', sound: 'M13 38h16l21-16v52L29 58H13z M63 35q14 13 0 26 M73 24q25 24 0 48', undo: 'M39 20 17 41l22 22 M19 41h34c16 0 25 10 25 22 0 10-8 18-22 18', water: 'M48 9C33 29 20 43 20 60a28 28 0 0 0 56 0C76 43 63 29 48 9Z M30 61c5 5 13 8 19 8 7 0 13-2 18-6' };
 /** the drawn button marks: light ones for a dark ground, dark ones for a light ground */
-export const mark = (n, dark) => new URL(`./art/${dark ? 'd' : 'c'}_${n}.svg`, import.meta.url).href;
+export const mark = (n, dark) => 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="${SIGN[n]}" stroke="${dark ? '#f7e9ca' : '#513a2a'}" stroke-width="8"/><path d="${SIGN[n]}" stroke="${dark ? '#5a3b28' : '#f9edce'}" stroke-width="5.2"/></svg>`);
 export function tool(icon, x, label, fn, dark, big) { const b = el('button', 'tb' + (big ? ' big' : '')); b.style.left = (root.hasAttribute('data-left') ? 430 - x : x) + 'px'; b.ariaLabel = label; const i = el('img', '', b); i.src = mark(icon, dark); i.alt = ''; b.onclick = () => { snd.wake(); fn(); }; return b; }
 export function muteTool(x, dark) { const b = tool(snd.mute ? 'mute' : 'sound', x, 'الصوت', () => { snd.setMute(!snd.mute); b.firstChild.src = mark(snd.mute ? 'mute' : 'sound', dark); snd.tap(); }, dark); return b; }
 

@@ -1,20 +1,21 @@
 // Harbour car park: 6×10 bays. The red car leaves through the gate under the third column.
 // The painted stage: its motion lives here beside its drawing; what is right or possible is asked of the rules.
-import { $, clamp, wait, snd, buzz, still, night, scene, el, im, say, tool, muteTool, fx, glow, scale } from '../../engines/city/1/base.js';
+import { pic, $, clamp, wait, snd, buzz, still, night, scene, el, im, say, tool, muteTool, fx, glow, scale } from '../../engines/city/1/base.js';
 import { startOf, range, route } from './rules.js';
 const X = 35, Y = 122, C = 60, COL = 2;
 const TWO = 'classic_blue_split_window_2u classic_gold_finned_2u utility_blue_pickup_2u classic_ivory_taxi_2u modern_teal_hatch_2u modern_charcoal_sedan_2u utility_olive_camper_2u utility_gold_flower_pickup_2u modern_violet_crossover_2u classic_sand_cabriolet_2u classic_turquoise_rounded_2u modern_blue_fastback_2u classic_lavender_square_2u utility_teal_panel_2u modern_cream_suv_2u classic_olive_wagon_2u modern_gold_coupe_2u classic_slate_sports_2u utility_lavender_minibus_2u modern_sage_sports_2u classic_ochre_wood_wagon_2u utility_tan_canopy_2u classic_teal_open_roadster_2u utility_purple_retro_van_2u'.split(' ');
 const THREE = 'long_trucks_cream_box_3u long_trucks_violet_tanker_3u long_trucks_teal_fish_3u long_trucks_gold_long_van_3u long_trucks_blue_coach_3u long_trucks_ochre_covered_3u long_trucks_olive_produce_3u long_trucks_teal_flatbed_3u long_trucks_blue_transporter_3u long_trucks_cream_long_van_3u'.split(' ');
 function dress(cars, i) { let a = i * 5, b = i * 3; return cars.map((c, k) => !k ? 'car_red' : c[2] === 3 ? THREE[b++ % THREE.length] : TWO[a++ % TWO.length]); }
+const EDGE_AT = { top: [0, 0], left: [0, 191], right: [216, 191] }; // three pieces on one sheet
 const EDGE = ['s01', 'market', 's03', 's04', 's05', 'flowers', 'rush', 's08', 's09', 's10', 's11', 's12', 's13', 's14', 's15', 's16', 's17', 's18', 's19', 's20', 's21', 's22', 's23', 's24', 's25', 's26', 's27', 's28', 's29', 's30'];
 export default {
   cover: 'parking',
   /** the pictures a stage will ask for */
-  ahead: (st, i) => [...dress(st.cars, i).map(n => 'car_' + n), ...['top', 'left', 'right'].map(k => `pe_${EDGE[i]}_${k}`)],
+  ahead: (st, i) => [...dress(st.cars, i).map(n => 'car_' + n), 'pe_' + EDGE[i]],
   /** one stage on the stage. ui: words, the kept half-played state, the counter, the win */
   create(st, idx, ui) {
     const t = scene('parking'), cars = st.cars, skin = dress(cars, idx), dark = t === 'night';
-    const ed = EDGE[idx]; if (ed) for (const [k, x, y, w, h] of [['top', 55, 50, 180, 61.67], ['left', 1.67, 738.33, 70, 75], ['right', 295, 738.33, 131.67, 75]]) { const n = k === 'top' && (ed === 's04' || ed === 's10') ? .9 : 1; im(`pe_${ed}_${k}`, x, y + h * (1 - n), w * n, h * n).className = 'ed'; } // the two widest stay clear of the title
+    const ed = EDGE[idx]; for (const [k, x, y, w, h] of [['top', 55, 50, 180, 61.67], ['left', 1.67, 738.33, 70, 75], ['right', 295, 738.33, 131.67, 75]]) { const n = k === 'top' && (ed === 's04' || ed === 's10') ? .9 : 1, [u, v] = EDGE_AT[k], z = n / 3; el('i', 'ed').style.cssText = `left:${x}px;top:${y + h * (1 - n)}px;width:${w * n}px;height:${h * n}px;background:url(${pic('pe_' + ed)}) ${-u * z}px ${-v * z}px/${611 * z}px ${416 * z}px no-repeat`; } // the two widest stay clear of the title
     const mid = ui.mid;
     let p = mid ? mid.p.slice() : startOf(cars), log = mid ? mid.log.slice() : [], busy = false, dead = false, shown = false, raf = 0, last = 0, car = null;
     const leaf = { l: im('pk_leaf_left_closed', 151, 744, 34, 8.67), r: im('pk_leaf_right_closed', 185, 744, 34, 8.67), lo: im('pk_leaf_left_open', 133, 744, 18, 38.67), ro: im('pk_leaf_right_open', 219, 744, 18, 38.67) };
