@@ -1,7 +1,7 @@
 // Pieces of the painted world: sky and sea, houses, quays, rooms, benches, halls. Each paints into X = { L, R, T, B, n: night }.
 import { INK, tone, fade, blend, rng, wash, line, rr, box, poly, disc, shade, glow, wood, panel, knob, hollow, tiles, paper, relief, sheet, finish } from './kit.js';
 /** what each game adds to its own place, and the place being painted now */
-export const DRESS = {}, BOARD = {}, now0 = { X: null };
+export const DRESS = {}, now0 = { X: null };
 let cp = {}; export const cloudPic = n => cp[n ? 1 : 0] ||= sheet(150, 90, 2.4, g => { g.translate(75, 50); cloud(g, 0, 0, 1.12, n ? '#8f9cc8' : '#fffaf0'); });
 const TAU = Math.PI * 2, BR = '#d9a441';
 export const cloud = (g, x, y, s, c = '#fffaf0', a = 1) => { g.save(); g.translate(x, y); g.scale(s, s); g.globalAlpha *= a; const R = rng(9), P = [[-34, 4, 17], [-14, -8, 22], [12, -12, 25], [34, 0, 18], [0, 6, 22], [-46, 9, 10], [50, 9, 10]]; for (const [dy, t, o] of [[5, -.2, .55], [0, 0, .9], [-4, .5, .8]]) for (const [a, b, r] of P) { const q = g.createRadialGradient(a - r * .25, b + dy - r * .3, r * .1, a, b + dy, r); q.addColorStop(0, fade(tone(c, t), o)); q.addColorStop(.72, fade(tone(c, t), o * .8)); q.addColorStop(1, fade(c, 0)); g.fillStyle = q; g.beginPath(); g.arc(a, b + dy, r, 0, 7); g.fill(); } for (let i = 0; i < 16; i++) { const a = -44 + R() * 88, b = -20 + R() * 32, r = 5 + R() * 9; g.beginPath(); g.arc(a, b, r, 3.4 + R(), 5.4 + R() * .6); g.strokeStyle = fade(R() < .5 ? '#ffffff' : tone(c, -.35), .22); g.lineWidth = 1.3; g.lineCap = 'round'; g.stroke(); } g.restore(); };

@@ -1,5 +1,5 @@
 // The things that get hidden. Each lives in a box of 100: [outline, colour, line width]; '*' takes the thing's own colour, '' is ink only, '!' is light.
-import { INK, tone, wash, line, sheet, finish, relief, raw } from '../kit.js';
+import { INK, tone, wash, line, sheet, finish, relief } from '../kit.js';
 const B = '#d8a13c', W = '#fff6e0', K = '#4a3a34', R = '#c4472f', N = '#8a5a34';
 export const HUES = { red: '#c8452e', blue: '#3a73ad', green: '#4c8f5a', gold: '#dca23a', plum: '#8a4f92', teal: '#2f9088' };
 const ALL = {
@@ -40,8 +40,7 @@ export const KINDS = Object.keys(ALL), COLOURED = KINDS.filter(k => ALL[k].hues)
 export const hues = k => ALL[k].hues, called = k => ALL[k].n, same = (a, b) => a && b && a.k === b.k && a.c === b.c, idOf = v => v.k + (v.c || '');
 const made = new Map();
 /** the drawn thing, kept as a picture: v = { k: kind, c: colour } */
-export const picture = v => raw(() => picture1(v));
-function picture1(v) {
+export function picture(v) {
   const id = idOf(v); if (made.has(id)) return made.get(id); const own = HUES[v.c] || '#c8452e', c = sheet(112, 112, 3, g => { g.translate(6, 6);
     for (const pass of [0, 1]) for (const [d, col, w = 2.6] of ALL[v.k].p) { const p = new Path2D(d); g.lineJoin = g.lineCap = 'round';
       if (!pass) { if (col && col !== '!' && !(w > 2.6 && !d.includes('Z'))) { g.strokeStyle = 'rgba(255,230,178,.34)'; g.lineWidth = w + 4.4; g.stroke(p); } continue; }
