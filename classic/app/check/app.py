@@ -1,0 +1,70 @@
+# The core's promises, tried on a copy of the folder: old progress taken over, a look or a game deleted and brought back,
+# a game broken in different ways, updates, working without the internet.   python3 check/app.py
+import json,os,shutil,subprocess,sys
+from playwright.sync_api import sync_playwright
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));from serve import serve,ROOT as SRC
+W='/tmp/mind-check/site';T='/tmp/mind-check';os.makedirs(T,exist_ok=True)
+shutil.rmtree(W,ignore_errors=True);shutil.copytree(SRC,W,ignore=shutil.ignore_patterns('pictures'));json.dump({},open(W+'/check/locks.json','w'))
+srv=serve(W);U=srv.url+'index.html'
+def build(ok=True):
+    r=subprocess.run(['node',W+'/check/build.mjs'],capture_output=True,text=True)
+    if (r.returncode==0)!=ok:print('BUILD?',r.stdout)
+    return r.stdout
+def edit(f,a,b):
+    s=open(W+'/'+f).read();assert a in s,(f,a);open(W+'/'+f,'w').write(s.replace(a,b,1))
+R=[]
+def ok(n,v,x=''):R.append(v);print('نجح' if v else 'فشل',n,x)
+with sync_playwright() as p:
+    b=p.chromium.launch()
+    def ctx(sw='block',**k):return b.new_context(viewport={'width':430,'height':932},device_scale_factor=1,has_touch=True,service_workers=sw,**k)
+    c=ctx();pg=c.new_page();errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
+    fr=lambda:next((f for f in pg.frames if '/games/' in f.url),None)
+    def enter(i):
+        pg.tap(f'[data-g={i}]')
+        for _ in range(80):
+            pg.wait_for_timeout(100)
+            if pg.query_selector('#room iframe.on'):return fr()
+        raise Exception('not ready '+i)
+    def out():pg.evaluate('__app.leave()');pg.wait_for_timeout(450)
+    # 1. progress of the older app is taken over
+    pg.goto(U);pg.evaluate("""()=>{localStorage.clear();localStorage.setItem('mind-games:v1',JSON.stringify({lv:{mot:9},top:{mot:11},times:{mot:4},pace:{},seen:{mot:1,balance:1},done:{balance:{0:3,1:2,5:3}}}));localStorage.setItem('coast-puzzles:v1',JSON.stringify({set:2,done:{heart:{0:9,1:12}},half:{heart:{s:2,r:{L:[1,2,3,4],w:0,log:[]}}},tips:{heart:['far']},seen:{heart:1}}));localStorage.setItem('classic-brain:v1:library',JSON.stringify({muted:true,theme:'dark'}))}""");before=pg.evaluate("localStorage.getItem('mind-games:v1')");pg.reload();pg.wait_for_timeout(700)
+    t=pg.inner_text('#home');ok('التقدم القديم انتقل',all(x in t for x in('المستوى 11','3 من 30','2 من 15')));ok('المفتاح القديم لم يُمس',before==pg.evaluate("localStorage.getItem('mind-games:v1')"));ok('الإعدادات القديمة انتقلت',pg.evaluate("document.documentElement.dataset.t+__app.settings.get('muted')")=='nighttrue')
+    f=enter('mot');ok('اللعبة تبدأ من مستواه',f.inner_text('.lv b')=='8',f.inner_text('.lv b'));out()
+    f=enter('balance');ok('نجومه في المراحل',f.eval_on_selector_all('em',"e=>e.map(x=>x.textContent).join('|')").startswith('★★★|★★||||★★★'));out()
+    f=enter('heart');ok('مرحلته الناقصة',f.eval_on_selector('.cur','e=>e.textContent').endswith('أكمل اللعب'));out()
+    # 2. a look is deleted
+    os.rename(W+'/games/mot/look-classic.js',T+'/keep.js');o=build();ok('كاشف البقايا يذكر المحرك المتروك','engines/calm/1' in o);pg.reload();pg.wait_for_timeout(500);f=enter('mot');ok('حذف الكلاسيكي: اختفى زر الاختيار واللعبة تعمل',f.query_selector('.look') is None);f.tap('#go');pg.wait_for_timeout(500);ok('  وفي اللعب بلا زر الرسم',f.query_selector('[data-k=look]') is None and f.evaluate("__game.look")=='modern');out()
+    os.rename(T+'/keep.js',W+'/games/mot/look-classic.js');build()
+    os.rename(W+'/games/mot/look-modern.js',T+'/keep.js');build();pg.reload();pg.wait_for_timeout(500);f=enter('mot');ok('حذف الحديث: تعمل بالكلاسيكي وحده',f.query_selector('.look') is None and f.inner_text('h1')=='تتبع الكرات');out();os.rename(T+'/keep.js',W+'/games/mot/look-modern.js');build()
+    pg.reload();pg.wait_for_timeout(500);f=enter('mot');ok('إرجاع الرسم: عاد الاختيار',len(f.query_selector_all('.look button'))==2);out()
+    # 3. a game is deleted and comes back with its progress
+    shutil.move(W+'/games/balance',T+'/balance');build();pg.reload();pg.wait_for_timeout(500);t=pg.inner_text('#home');pg.fill('#q','ميزان');s=pg.inner_text('#list');ok('حذف لعبة: اختفت من الصفحة والبحث','ميزان' not in t and 'لا توجد' in s);n=pg.evaluate("Object.keys(__app.app.files).filter(f=>f.includes('balance')).length");ok('  ومن قائمة الملفات',n==0)
+    shutil.move(T+'/balance',W+'/games/balance');build();pg.reload();pg.wait_for_timeout(500);ok('إرجاع اللعبة: عاد تقدمها','3 من 30' in pg.inner_text('#home'))
+    # 4. closed room
+    edit('games/mot/rules.js','export default {',"const z = () => localStorage.getItem('x');\nexport default {");ok('لعبة تلمس مخزن الجهاز: مرفوضة','يلمس مخزن الجهاز' in build(False));edit('games/mot/rules.js',"const z = () => localStorage.getItem('x');\n",'')
+    edit('games/mot/main.js',"import text",  "import other from '../balance/text.js'; import text");ok('لعبة تمد يدها إلى لعبة أخرى: مرفوضة','يخرج من مجلده' in build(False));edit('games/mot/main.js',"import other from '../balance/text.js'; ",'')
+    subprocess.run(['node',W+'/check/build.mjs','--lock','games/heart'],capture_output=True);edit('games/heart/text.js','عاد النور','عاد الضوء');ok('تعديل لعبة مقفلة: مرفوض','معتمد ومقفل' in build(False));edit('games/heart/text.js','عاد الضوء','عاد النور');build()
+    # 5. broken on purpose, in different ways
+    def broken(n,f,a,z,i,play=None):
+        edit(f,a,z);build();pg.reload();pg.wait_for_timeout(500);pg.tap(f'[data-g={i}]');pg.wait_for_timeout(1300)
+        if play and fr():
+            try:play(fr())
+            except Exception:pass
+        pg.wait_for_timeout(1200);t=pg.inner_text('#card') if pg.is_visible('#veil') else '';home=pg.is_visible('#home') and not pg.is_visible('#room');v=pg.evaluate("__app.faults.all()[0]")or{};ok(n,home and 'توقفت' in t and v.get('id')==i,v.get('text','')[:70])
+        if pg.is_visible('#veil'):pg.click('#card [data-a="1"]')
+        g=enter('heart');ok('  وبقية الألعاب تعمل',g.query_selector('.list') is not None);out();edit(f,z,a);build()
+    broken('خطأ كتابة في ملف','games/balance/rules.js','export default {','export default {{','balance')
+    broken('خطأ أثناء الرسم','games/mot/look-modern.js','const { boats: B, phase, small: sc } = W;','const { boats: B, phase, small: sc } = W; if (W.t > .4) W.none.x = 1;','mot',lambda f:f.tap('#go'))
+    os.rename(W+'/games/balance/sound.js',T+'/keep.js');pg.reload();pg.wait_for_timeout(400);pg.tap('[data-g=balance]');pg.wait_for_timeout(1500);ok('ملف لم يصل',pg.is_visible('#veil') and pg.evaluate("__app.faults.all()[0].kind")=='missing',pg.evaluate("__app.faults.all()[0].text"));os.rename(T+'/keep.js',W+'/games/balance/sound.js');pg.click('#card [data-a="1"]')
+    ok('التقدم سليم بعد الأعطال',all(x in pg.inner_text('#home') for x in('المستوى 11','3 من 30','2 من 15')))
+    # 6. off switch
+    json.dump({'off':{'mot':'نصلح فيها شيئًا.','heart/none':1}},open(W+'/switch.json','w'));pg.reload();pg.wait_for_timeout(500);pg.tap('[data-g=mot]');pg.wait_for_timeout(300);ok('زر الإيقاف من بعيد','نصلح' in pg.inner_text('#card') and not pg.is_visible('#room'));json.dump({'off':{}},open(W+'/switch.json','w'));c.close()
+    # 7. updates and working without the internet
+    c=ctx('allow');pg=c.new_page();pg.goto(U);pg.wait_for_timeout(2500);pg.reload();pg.wait_for_timeout(1200);f=enter('mot');pg.wait_for_timeout(1500);out()
+    v0=pg.evaluate("__app.app.build");edit('games/mot/text.js',"brief: 'لا تضيّع الكرات","brief: 'تابع الكرات");edit('games/mot/card.json','"ver": "1.0.0"','"ver": "1.0.1"');build();srv.seen.clear();f=enter('mot');pg.wait_for_timeout(300);ok('التحديث لا يدخل أثناء اللعب',pg.evaluate("__app.app.build")==v0);out()
+    pg.reload();pg.wait_for_timeout(2500);got=sorted({x.split('?')[0] for x in srv.seen if not x.endswith(('switch.json','sw.js','app.json'))});ok('نزلت الملفات المتغيرة وحدها',got==['/games/mot/card.json','/games/mot/text.js'],str(got));ok('  والنسخة الحالية باقية حتى الفتح القادم',pg.evaluate("__app.app.build")==v0)
+    pg.reload();pg.wait_for_timeout(1200);ok('بعد الفتح التالي وصلت النسخة الجديدة',pg.evaluate("__app.app.games.find(g=>g.id=='mot').ver")=='1.0.1')
+    v1=pg.evaluate("__app.app.build");edit('games/mot/text.js',"brief: 'تابع الكرات","brief: 'راقب الكرات");build();s=open(W+'/games/mot/text.js').read();open(W+'/games/mot/text.js','w').write(s+'\n// half sent');pg.reload();pg.wait_for_timeout(2000);pg.reload();pg.wait_for_timeout(1500);ok('تحديث وصل ناقصًا: بقيت النسخة السابقة',pg.evaluate("__app.app.build")==v1);open(W+'/games/mot/text.js','w').write(s)
+    c.set_offline(True);srv.shutdown();pg.reload();pg.wait_for_timeout(1500);f=enter('mot');f.tap('#go');pg.wait_for_timeout(500);ok('يعمل بلا إنترنت',f.evaluate("!!__game.R"));c.close();b.close()
+errs=[e for e in errs if "token '{'" not in e and "'x'" not in e]
+print(f'{sum(R)} من {len(R)}',errs or '');sys.exit(0 if all(R) and not errs else 1)

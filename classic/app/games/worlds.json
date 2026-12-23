@@ -1,0 +1,9 @@
+[
+ { "id": "street", "name": "الشارع" },
+ { "id": "port", "name": "الميناء" },
+ { "id": "coast", "name": "الساحل" },
+ { "id": "city", "name": "المدينة" },
+ { "id": "house", "name": "البيت" },
+ { "id": "shop", "name": "الورشة والمتحف" },
+ { "id": "light", "name": "خفيفة" }
+]
