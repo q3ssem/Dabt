@@ -11,20 +11,34 @@ c*=tint*(1.+.035*sin(t*7.1)+.025*sin(t*13.7));float vg=length((v-vec2(.5,.36))*v
 if(dark>.01){float l=exp(-pow(distance(q,lamp.xy)/lamp.z,2.)*1.5);c*=mix(1.,.07+l*1.35,dark);c+=vec3(1.,.72,.34)*l*.13*dark;}
 c*=1.-smoothstep(.54,.72,v.y)*.96;c=mix(c,vec3(1.),flash);gl_FragColor=vec4(c*fade,1.);}`;
 // الشخصية: eye عينان، mo الفم، كلها بإحداثيات الصورة. dx التفاتة الرأس
-const FG = HEAD + `uniform sampler2D a,b;uniform float mx,blink,talk,br,tilt,nod,alpha,flip,dark,hair,seed;uniform vec4 e1,e2;uniform vec3 mo;uniform vec2 gaze,px,org;uniform vec3 tint,rim;uniform vec4 lamp;
+const FG = HEAD + `uniform sampler2D a,b;uniform float mx,blink,br,tilt,nod,alpha,flip,dark,hair,seed;uniform vec4 e1,e2,mp;uniform vec3 say;uniform float mc;uniform vec2 gaze,px,org;uniform vec3 tint,rim;uniform vec4 lamp;
 vec2 warp(vec2 u){float n=smoothstep(.56,.38,u.y);vec2 P=vec2(.5,.5);vec2 r=u-P;float A=tilt*n;r=vec2(r.x*cos(A)-r.y*sin(A)*1.167,r.x*sin(A)/1.167+r.y*cos(A));u=mix(u,P+r,n);u.y+=nod*n*.02;
 u.y+=br*.0065*(1.-smoothstep(.5,1.,u.y));u.x+=(u.x-.5)*br*-.007*smoothstep(.45,.75,u.y);
 float out1=smoothstep(.2,.42,distance(u*vec2(.86,1.),vec2(.55,.26)));u.x+=hair*(sin(t*1.7+u.y*13.+seed)*.0042+sin(t*2.9+u.y*21.)*.002)*out1*(.4+.6*n);
 float curl=smoothstep(.735,.77,u.x)*smoothstep(.53,.45,u.y)*(1.-smoothstep(.0,.16,.18-u.y));u.x+=hair*curl*sin(t*2.1+u.y*9.+seed)*.006;
 for(int i=0;i<2;i++){vec4 e=i==0?e1:e2;vec2 d=(u-e.xy)/e.zw;u-=gaze*exp(-dot(d,d)*1.6)*(1.-blink)*e.zw;}return u;}
+// الفم: خط الشفتين المرسوم ينشق. الشفة العليا مكانها، والسفلى والفك واللحية ينزلون معًا، وما بينهما جوف ولسان. say: الفتحة بالبكسل، العرض، الأسنان
+// mp وmc: منتصف الخط ونصف عرضه ومعاملات انحنائه، بإحداثيات القالب 873×1019
+vec4 mouth(inout vec2 u){vec2 P=u*vec2(873.,1019.);float d=(P.x-mp.x)/mp.y,y0=mp.z+mp.w*d+mc*d*d;float near=smoothstep(36.,10.,abs(P.y-y0-say.x*.5)),f=smoothstep(1.7,.9,abs(d))*near*smoothstep(616.,594.,P.x);P.x=mp.x+(P.x-mp.x)*(1.+(1./say.y-1.)*f);d=(P.x-mp.x)/mp.y;y0=mp.z+mp.w*d+mc*d*d;
+float q=d/.84,o=say.x*pow(max(0.,1.-q*q),.62)*(1.-.12*d),v=P.y-y0;vec4 k=vec4(0.);if(v>0.){if(v<o){float r=v/max(o,.01);vec3 c=mix(vec3(.19,.075,.06),vec3(.3,.1,.085),r);float t=smoothstep(1.02,.9,length(vec2(d/.62,(r-1.16)/.62)));c=mix(c,vec3(.78,.34,.3),t*smoothstep(4.,9.,o));float z=smoothstep(3.4,2.6,abs(v-3.6))*smoothstep(.66,.54,abs(d))*say.z*smoothstep(5.,8.,o);c=mix(c,vec3(.96,.9,.81),z);k=vec4(c,smoothstep(0.,1.6,min(v,o-v)));P.y=v<o*.5?y0:y0+.6;}
+else{float jaw=say.x*.62*smoothstep(452.,545.,P.x)*smoothstep(646.,612.,P.x);P.y-=mix(o,jaw,smoothstep(0.,30.,v-o))*smoothstep(512.,440.,P.y);}}u=P/vec2(873.,1019.);return k;}
 vec4 pic(vec2 u){return mix(texture2D(a,u),texture2D(b,u),mx);}
 // الجفن: بشرة من أسفل العين تنزل بقوس وعلى حافتها رمش. والفم: بيضة داكنة تتسع مع الكلام
-vec4 face(vec4 c,vec2 u){if(blink>.02)for(int i=0;i<2;i++){vec4 e=i==0?e1:e2;vec2 d=(u-e.xy)/e.zw;float w=1.16-abs(d.x);if(w<=0.||abs(d.y)>1.5)continue;float h=1.12*sqrt(max(0.,1.-d.x*d.x/1.35));float top=-h*1.02,low=h*.62,edge=mix(top,low,blink);vec4 k=pic(vec2(e1.x+e1.z*.1,e1.y+e1.w*2.1));float on=smoothstep(top-.12,top+.05,d.y)*smoothstep(edge+.05,edge-.05,d.y);c=mix(c,vec4(k.rgb*.965,1.),on*c.a);float ln=smoothstep(.2,.09,abs(d.y-edge))*smoothstep(0.,.16,w);c.rgb=mix(c.rgb,vec3(.17,.08,.05),ln*c.a);float un=smoothstep(low+.02,low+.12,d.y)*smoothstep(h*1.12,h*.95,d.y)*smoothstep(.6,1.,blink);c=mix(c,vec4(k.rgb,1.),un*c.a);}
-if(talk>.02){vec2 d=(u-mo.xy)/vec2(mo.z*(.5-.08*talk),.0045+.0135*talk);float r=length(d);c.rgb=mix(c.rgb,mix(vec3(.42,.13,.1),vec3(.2,.07,.05),smoothstep(.62,.82,r)),smoothstep(1.06,.94,r)*c.a*smoothstep(.02,.2,talk));}return c;}
-void main(){vec2 u=v;if(flip>.5)u.x=1.-u.x;u=warp(u);vec4 c=face(pic(u),u);if(u.x<0.||u.x>1.||u.y<0.||u.y>.995)c=vec4(0.);vec2 q=org+v*px;
+vec4 face(vec4 c,vec2 u){if(blink>.02)for(int i=0;i<2;i++){vec4 e=i==0?e1:e2;vec2 d=(u-e.xy)/e.zw;float w=1.16-abs(d.x);if(w<=0.||abs(d.y)>1.5)continue;float h=1.12*sqrt(max(0.,1.-d.x*d.x/1.35));float top=-h*1.02,low=h*.62,edge=mix(top,low,blink);vec4 k=mix(pic(vec2(e1.x+e1.z*.1,e1.y+e1.w*2.1)),pic(vec2(e1.x+e1.z*1.28,e1.y+e1.w*.7)),.6);float on=smoothstep(top-.2,top+.16,d.y)*smoothstep(edge+.05,edge-.05,d.y)*smoothstep(0.,.2,w);c=mix(c,vec4(k.rgb*.965,1.),on*c.a);float ln=smoothstep(.2,.09,abs(d.y-edge))*smoothstep(0.,.16,w);c.rgb=mix(c.rgb,vec3(.17,.08,.05),ln*c.a);float un=smoothstep(low+.02,low+.12,d.y)*smoothstep(h*1.12,h*.95,d.y)*smoothstep(.6,1.,blink);c=mix(c,vec4(k.rgb,1.),un*c.a);}
+return c;}
+void main(){vec2 u=v;if(flip>.5)u.x=1.-u.x;u=warp(u);vec4 k=say.x>.3||abs(say.y-1.)>.01?mouth(u):vec4(0.);vec4 c=face(pic(u),u);c.rgb=mix(c.rgb,k.rgb,k.a*c.a);if(u.x<0.||u.x>1.||u.y<0.||u.y>.995)c=vec4(0.);vec2 q=org+v*px;
 float s=flip>.5?1.:-1.;float ed=c.a*(1.-mix(texture2D(a,u+vec2(-.011,-.007)),texture2D(b,u+vec2(-.011,-.007)),mx).a);c.rgb*=tint;c.rgb+=rim*ed*.85;
 if(dark>.01){float l=exp(-pow(distance(q,lamp.xy)/lamp.z,2.)*1.4);c.rgb*=mix(1.,.05+l*1.3,dark);}c.rgb*=1.-smoothstep(.72,.97,v.y)*.75;c*=1.-smoothstep(.93,1.,v.y);gl_FragColor=c*alpha;}`;
-export const FACE = { L: { e1: [.579, .261, .052, .040], e2: [.701, .26, .03, .036], mo: [.659, .371, .05], big: 1.18 }, F: { e1: [.592, .257, .05, .036], e2: [.706, .256, .026, .033], mo: [.655, .382, .05], big: 1.22 } };
+// خط الفم في كل تعبير: طرفه الأيسر ومنتصفه وطرفه الأيمن على القالب
+const LIP = { L: { calm: [548, 379, 574, 375, 600, 373], soft: [531, 359, 570, 370, 602, 362], sad: [547, 385, 578, 372, 596, 380], tear: [545, 378, 574, 375, 600, 373], shock: [557, 386, 572, 380, 587, 374], angry: [549, 380, 572, 373, 596, 375] }, F: { calm: [541, 379, 576, 374, 611, 375], soft: [524, 363, 572, 373, 616, 364], sad: [549, 394, 582, 377, 609, 389], tear: [544, 386, 582, 375, 614, 379], shock: [554, 396, 578, 388, 602, 390], angry: [555, 383, 584, 376, 609, 380] } };
+const curve = ([a, b, c, d, e, f]) => { const m = (a + e) / 2, h = (e - a) / 2, t = (c - m) / h, l = (f - b) / 2, q = ((b + f) / 2 - d + l * t) / (1 - t * t); return [m, h, (b + f) / 2 - q, l, q]; };
+/** معاملات الفم بين تعبيرين */
+export const lips = (w, a, b, k) => { const A = LIP[w][a] || LIP[w].calm, B = LIP[w][b] || LIP[w].calm, x = curve(A), y = curve(B), z = x.map((v, i) => v + (y[i] - v) * k); return { mp: z.slice(0, 4), mc: z[4] }; };
+export const FACE = { L: { e1: [.579, .261, .052, .040], e2: [.701, .26, .03, .036] }, F: { e1: [.592, .257, .05, .036], e2: [.706, .256, .022, .031] } };
+/* ---------- النطق: أشكال الفم من حروف الكلمة. [الفتحة، العرض، الأسنان] ---------- */
+const SHAPE = { A: [1, 1.02, .35], O: [.72, .72, 0], E: [.5, 1.1, .9], M: [0, .98, 0], F: [.2, 1, .8], S: [.27, 1.04, 1], K: [.42, .96, .3] }, OF = {}; for (const [k, l] of Object.entries({ A: 'اآأإىعحخهةء\u064e\u064b', O: 'وؤ\u064f\u064c', E: 'يئ\u0650\u064d', M: 'مب', F: 'ف', S: 'سشصزجتدثذنلر', K: 'كقغطظض' })) for (const c of l) OF[c] = k;
+/** أشكال كلمة واحدة، تتناوب فيها الحركات والسواكن ولا يتكرر شكلان متتاليان */
+export const speak = w => { const all = [...w].map(c => OF[c]).filter(Boolean), out = []; let vowel = false; for (const k of all) { const v = 'AOE'.includes(k); if (out[out.length - 1] === k) continue; if (!v && k !== 'M' && k !== 'F' && !vowel && out.length) continue; out.push(k); vowel = v; } if (!out.some(k => 'AOE'.includes(k))) out.push('A'); const max = Math.max(2, Math.ceil(w.length / 1.7)), r = out.length > max ? out.filter((k, i) => 'AOEM'.includes(k) || i === 0).slice(0, max) : out; return r.flatMap((k, i) => k === r[i - 1] ? [SHAPE.S, SHAPE[k]] : [SHAPE[k]]); };
 const cache = new Map(), load = src => { if (!cache.has(src)) cache.set(src, new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => { cache.delete(src); no(Error(src)); }; i.src = src; })); return cache.get(src); };
 export const picture = load;
 /** يفتح طبقة الرسم. يعيد null إن لم يدعمها الجهاز، فيُرسم المشهد ثابتًا */
