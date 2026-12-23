@@ -13,7 +13,7 @@ const lamp = (g, r, x, y, w, h) => { g.save(); g.beginPath(); g.rect(x, y, w, h)
 /** الغرفتان. walls يرسم الجدران ثابتة لمن لا يمشي بينها */
 export function rooms(g, b, api, walls) {
   const nt = api.night, d = DN(nt), st = api.st; wall(g, b, api);
-  for (const r of [0, 1]) { const y0 = TOP[r], n = `room_${'ab'[r]}${d}`; cast(g, n, X0, y0 + 7, { ax: 12, ay: 12, a: .5 }); img(g, n, X0, y0, { ax: 12, ay: 12 }); if (nt) lamp(g, r, X0, y0, 350, 250); line(g, nt, X0, y0, 350, 250); for (const c of st.rifts || [st.rift]) img(g, r ? 'rift_b' : 'rift_a', ...xy(r, c), { s: .94 }); if (walls) for (const c of [...st.walls[r]].sort((p, q) => p - q)) block(g, wallName(r, c, api.idx), ...xy(r, c)); }
+  for (const r of [0, 1]) { const y0 = TOP[r], n = `room_${'ab'[r]}${d}`; cast(g, n, X0, y0 + 7, { ax: 12, ay: 12, a: .5 }); img(g, n, X0, y0, { ax: 12, ay: 12 }); if (nt) lamp(g, r, X0, y0, 350, 250); line(g, nt, X0, y0, 350, 250); for (const c of st.rifts || (st.rift === undefined ? [] : [st.rift])) img(g, r ? 'rift_b' : 'rift_a', ...xy(r, c), { s: .94 }); if (walls) for (const c of [...st.walls[r]].sort((p, q) => p - q)) block(g, wallName(r, c, api.idx), ...xy(r, c)); }
 }
 /** غرفة الموعد: نصفها الأعلى من بيت ليان، والأسفل من بيت فادي، وبينهما شق متعرج */
 export const Y7 = 165, xy7 = c => [X0 + (c % 7 + .5) * C, Y7 + ((c / 7 | 0) + .5) * C];
