@@ -1,4 +1,4 @@
-# فروع وافق المالك على حذفها في 2026-12-23، ورقم آخر حفظ في كل منها. يبقى review/mindlab-vi-p-renumber-r01 نسخة احتياط لمختبر العقل.
+# فروع حُذفت بموافقة المالك وبضغطته في 2026-12-23، ورقم آخر حفظ في كل منها. بقي review/mindlab-vi-p-renumber-r01 نسخة احتياط لمختبر العقل.
 8fdabbab7c5b8ee1922bda50a012875f5027de0c  archive/055-warehouse-pz-soko
 11b634e1682eea908e83be6550f56741e4788708  archive/crystal-r04-1-1
 e74eb9e7bff6e13aaa581250a8e00e3e1479e2da  audit/gemini-zips-20261119
