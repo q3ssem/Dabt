@@ -1,14 +1,13 @@
 // الصندوق المائل: الحركة والعرض. القطع تبدأ الانزلاق أثناء الميل، لا بعده.
 import * as R from './rules.mjs'; import { STAGES } from './stages.mjs'; import { start, rr, clamp, wrap } from './kit.mjs'; import { art, loader, at as img, cast, backdrop } from './art.mjs';
 const C = 50, S = C * R.N, F = 17, MX = 215, MY = 400, Q = Math.PI / 2, TIP = .82, PULL = 1500;
-// الجدران بخشب واحد كي لا يُظن بعضها قطعًا متحركة، لذلك لا يُستعمل block_1 و block_2
 const load = loader(['box_shell'], ['bg', 'dial']);
-function scene(g, b, api) { const d = api.night ? '_night' : '_day'; backdrop(g, 'bg' + d, b); cast(g, 'dial' + d, MX + 6, MY + 14, { a: .5 }); img(g, 'dial' + d, MX, MY, { r: Q / 2 }); } // وصلات القرص الأربع خلف زوايا الصندوق
+function scene(g, b, api) { const d = api.night ? '_night' : '_day'; backdrop(g, 'bg' + d, b); cast(g, 'dial' + d, MX + 6, MY + 14, { a: .5 }); img(g, 'dial' + d, MX, MY); g.strokeStyle = '#4a2f12'; g.lineWidth = 2; g.beginPath(); g.arc(MX, MY, 250.6, 0, 7); g.stroke(); }
 // الصندوق وجدرانه وقفله في صورة واحدة تدور كاملة
 let wood = {}; function box(st, id) {
   if (wood[id]) return wood[id]; wood = {}; const k = 3, z = S + 2 * F, c = document.createElement('canvas'); c.width = c.height = (z + 4) * k; const g = c.getContext('2d'); g.scale(k, k); g.translate(2, 2); const X = p => F + p % R.N * C, Y = p => F + (p / R.N | 0) * C; g.drawImage(art.box_shell, 0, 0, z, z);
   img(g, 'lock', X(st.lock) + C / 2, Y(st.lock) + C / 2); g.save(); g.shadowColor = 'rgba(0,0,0,.75)'; g.shadowBlur = 7 * k; for (const p of st.walls) { g.fillStyle = '#2a1408'; g.fillRect(X(p) + 1, Y(p) + 1, C - 2, C - 2); } g.restore();
-  for (const p of st.walls) g.drawImage(art['block_' + (3 + (p * 5 + (p / R.N | 0)) % 2)], X(p), Y(p), C, C); return wood[id] = c;
+  for (const p of st.walls) g.drawImage(art['block_' + (1 + (p * 5 + (p / R.N | 0)) % 4)], X(p), Y(p), C, C); return wood[id] = c;
 }
 const plate = (g, x, y, on) => { img(g, 'button_off', x, y); if (on > .01) { g.save(); g.globalAlpha = on; img(g, 'button_on', x, y); g.strokeStyle = 'rgba(120,255,232,.8)'; g.lineWidth = 2.5; g.beginPath(); g.arc(x, y, 20.5, 0, 7); g.stroke(); g.restore(); } };
 function gate(g, x, y, k) { // k من 0 مغلقة إلى 1 مفتوحة: مصراعان ينسحبان داخل الإطار
@@ -61,5 +60,5 @@ function make(api) {
   };
 }
 const ease = t => t * t * (3 - 2 * t);
-export const DEF = { id: 'box', rev: 2, title: 'الصندوق المائل', won: 'دخل المفتاح في القفل', help: 'أدر الصندوق حتى يستقر المفتاح على القفل', unit: 'الدورات', base: import.meta.url, sounds: ['creak', 'click', 'clack', 'clang', 'dull', 'hit'], color: { day: '#f0d9b0', night: '#6e6865' }, top: 122, bottom: 678, load, stages: STAGES, rules: R, scene, make };
+export const DEF = { id: 'box', rev: 2, title: 'الصندوق المائل', won: 'دخل المفتاح في القفل', help: 'أدر الصندوق حتى يستقر المفتاح على القفل', unit: 'الدورات', base: import.meta.url, sounds: ['creak', 'click', 'clack', 'clang', 'dull', 'hit'], color: { day: '#f0d9b0', night: '#5b371d' }, top: 122, bottom: 678, load, stages: STAGES, rules: R, scene, make };
 export const run = o => start(DEF, o);

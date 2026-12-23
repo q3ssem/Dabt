@@ -52,5 +52,5 @@ function make(api) {
     }
   };
 }
-export const DEF = { id: 'twins', rev: 2, title: 'الغرفتان', won: 'اجتمع العالمان', help: 'اسحب القطعة فتتحرك توأمها في العالم الآخر', unit: 'السحبات', base: import.meta.url, sounds: ['scrape', 'rocks', 'hit', 'dull'], color: { day: '#d8b27a', night: '#57506a' }, top: 116, bottom: 678, load, stages: STAGES, rules: R, scene, make };
+export const DEF = { id: 'twins', rev: 2, title: 'الغرفتان', won: 'اجتمع العالمان', help: 'اسحب القطعة فتتحرك توأمها في العالم الآخر', unit: 'السحبات', base: import.meta.url, sounds: ['scrape', 'rocks', 'hit', 'dull'], color: { day: '#f3dfc2', night: '#4a4148' }, top: 116, bottom: 678, load, stages: STAGES, rules: R, scene, make };
 export const run = o => start(DEF, o);
