@@ -1,0 +1,23 @@
+/* lab/1: the frame of a puzzle from the second workshop */
+body{margin:0}
+.lab{--ink:#2a2119;--bg:#ddd;--pane:#fffaf0;--sea:#0e6a74;--on:#fff;position:fixed;inset:0;overflow:hidden;background:var(--bg);color:var(--ink);font:700 16px/1.4 T,"Geeza Pro",Tahoma,sans-serif;direction:rtl;-webkit-user-select:none;user-select:none;touch-action:none;-webkit-tap-highlight-color:transparent}
+.lab.night{--ink:#f1ead9;--pane:#28313c;--sea:#5cc6bd;--on:#10202a}
+.lab.light{--ink:#fff7e4}.lab.light .win{color:#2a2119}
+.lab *{box-sizing:border-box}.lab [hidden]{display:none!important}
+.lab canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.lab button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}.lab button:focus-visible{outline:3px solid #d79a2f;border-radius:10px}
+.lab .hd{position:absolute;inset:max(var(--sat,0px),8px) 10px auto;display:flex;align-items:center;gap:2px;z-index:2}
+.lab .hd div{flex:1;font-size:19px;line-height:1.2}.lab .hd small{display:block;font-size:14px;opacity:.88}
+.lab .hd button{display:grid;place-items:center;min-width:44px;height:44px;border-radius:14px}
+.lab .ls{padding:0 12px;font-size:16px;background:color-mix(in srgb,var(--bg) 70%,transparent)}
+.lab .ft{position:absolute;inset:auto 0 max(var(--sab,0px),12px);display:flex;justify-content:center;gap:4px;z-index:2}
+.lab .ft button{width:72px;min-height:56px;font-size:13px;display:grid;justify-items:center;align-content:center;gap:2px}
+.lab .hd,.lab .ft{text-shadow:0 0 6px var(--bg),0 0 3px var(--bg)}
+.lab .say{position:absolute;inset:calc(max(var(--sat,0px),8px) + 50px) 14px auto;text-align:center;opacity:0;transition:opacity .25s;pointer-events:none;z-index:3}
+.lab .say span{display:inline-block;background:#1d1712f2;color:#fff1d2;padding:7px 16px;border-radius:18px;font-size:15px}
+.lab .win{position:absolute;inset:auto 14px max(var(--sab,0px),14px);max-width:400px;margin:auto;background:var(--pane);border-radius:20px;padding:16px 18px;z-index:4;box-shadow:0 10px 40px #0008}
+.lab .win p{margin:2px 0 12px;font-weight:400}.lab .win b{font-size:23px}.lab .win div{display:flex;gap:8px}.lab .win button{flex:1;min-height:48px;border-radius:14px;box-shadow:inset 0 0 0 2px #a08c6888}.lab .win .nx{background:var(--sea);color:var(--on);box-shadow:none}
+.lab .pk{position:absolute;inset:0;z-index:6;background:var(--bg);padding:max(var(--sat,0px),14px) 16px 16px}
+.lab .pk header{display:flex;justify-content:space-between;align-items:center;font-size:24px}.lab .pk header button{min-height:44px;font-size:17px}
+.lab .gr{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}.lab .gr button{height:104px;font-size:28px;border-radius:18px;display:grid;place-content:center;line-height:1.2;background:#0000000f}.lab .gr small{font-size:14px;min-height:19px}.lab .gr [aria-pressed=true]{background:var(--sea);color:var(--on)}
+@media (prefers-reduced-motion:reduce){.lab *{transition:none!important}}
