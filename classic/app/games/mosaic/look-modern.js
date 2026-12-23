@@ -1,17 +1,15 @@
 // Picture logic. Numbers say how many stones sit together in each line; some numbers are missing.
 // The painted board: its motion lives here beside its drawing; what is right or possible is asked of the rules.
 import { ease, settle } from '../../engines/coast/1/motion.js'; import { scenery } from '../../engines/coast/1/scenery.js'; import { fit, soft } from '../../engines/coast/1/mini.js';
-import { W, H, runs, clues, LINES, cells, think } from './rules.js'; import { PARTS } from './parts.js';
+import { W, H, runs, clues, LINES, cells, think } from './rules.js'; import { PARTS } from './parts.js'; import { slab } from '../../engines/coast/1/slab.js';
 const C = 33, X = 84, Y = 232, INK = { r: '#c4502f', b: '#2a5fa3', t: '#2a9097', y: '#e6ad35', w: '#f6eeda', g: '#5a9340', o: '#e07f33', k: '#4b3a33', p: '#e27a9b', s: '#d8b276', l: '#8cc7d6' };
 const tints = new Map();
 /** a stage's small picture in the list: its real layout, never a stock drawing */
 function mini(g, S, n, done) { fit(g, 10, 14); const K = { r: '#c4502f', b: '#2a5fa3', t: '#2a9097', y: '#e6ad35', w: '#f6eeda', g: '#5a9340', o: '#e07f33', k: '#4b3a33', p: '#e27a9b', s: '#d8b276', l: '#8cc7d6' }; if (done) [...S.art].forEach((v, p) => { g.fillStyle = K[v] || (n ? '#28434f' : '#dfe3d0'); g.fillRect(p % 10 + .04, (p / 10 | 0) + .04, .92, .92); }); else { const { rows } = clues(S); g.lineCap = 'round'; g.lineWidth = .56; rows.forEach((c, y) => { if (!c) { g.fillStyle = soft(n); for (const x of [4, 5, 6]) { g.beginPath(); g.arc(x, y + .5, .17, 0, 7); g.fill(); } return; } let x = (10 - c.reduce((a, v) => a + v, c.length - 1)) / 2; for (const v of c) { g.strokeStyle = n ? '#4fb0b4' : '#1f7a84'; g.beginPath(); g.moveTo(x + .3, y + .5); g.lineTo(x + n - .3, y + .5); g.stroke(); x += n + 1; } }); } }
-/** where the lanterns stand at night, how far they reach, and the sky's own colour from top to bottom */
-const DUSK = { at: [[30, 768], [400, 768]], r: 330, k: .5, sky: ['#4d5d92', '#5c679a', '#535c8e'] };
 export default {
-  low: 'light', scored: false,
+  low: 'dark', scored: false,
   packKey: (S, n) => n ? 'n' : 'd',
-  ...scenery({ parts: PARTS, dusk: DUSK }),
+  ...scenery({ parts: PARTS, board: (g, n) => slab(g, +n, X, Y, C, W, H, 5) }),
   mini,
   create(b, st, api) {
     const art = [...st.art], want = art.map(c => c === '.' ? 0 : 1), { rows, cols } = clues(st), all = want.reduce((a, v) => a + v); let m, log, mark = false, paint, show, look, bad, born, gone, shine, told;

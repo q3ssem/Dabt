@@ -31,11 +31,3 @@ export function piece(g, k, n) { const c = +k[1]; if (k === 'seat' || k === 'hal
 /** all of them on one sheet, drawn at three times their size. stones: the painted lamps and lit crystals, laid over the drawn ones */
 const PAINTED = ['s1', 's2', 's4', 'l11', 'l21', 'l41', 'l31', 'l51', 'l61', 'l71'];
 export function sheet(c, n, stones) { c.width = COLS * S * 3; c.height = Math.ceil(NAMES.length / COLS) * S * 3; const g = c.getContext('2d'); for (const k of NAMES) { const m = MAP[k]; g.save(); g.translate(m[0] + S * 1.5, m[1] + S * 1.5); g.scale(3, 3); const at = PAINTED.indexOf(k); if (!stones || at < 3) piece(g, k, n); else shade(g, 1); if (stones && at >= 0) g.drawImage(stones, at * 174, 0, 174, 174, -29, -29, 58, 58); g.restore(); } return c; }
-/** the board: one quiet slab with hair lines, laid on the painted shore. g is in board units */
-export function slab(g, n, X, Y, C, W, H) {
-  const w = W * C, h = H * C, x = X - 7, y = Y - 8, e = 1.5; let s = 11; const dice = () => (s = s * 16807 % 2147483647) / 2147483647;
-  g.save(); shade(g, 1); g.shadowBlur = 22; g.shadowOffsetY = 10; g.fillStyle = n ? '#0a1a26' : '#8a6238'; box(g, x - 4, y - 4, w + 22, h + 24, 20); g.fill(); shade(g, 0); g.fillStyle = n ? '#5b7f95' : '#e8c78d'; box(g, x - 2.6, y - 2.6, w + 19.2, h + 21.2, 18.6); g.fill(); g.fillStyle = n ? '#0a1a26' : '#a87b48'; box(g, x, y, w + 14, h + 16, 16); g.fill();
-  box(g, x + e, y + e, w + 14 - 2 * e, h + 16 - 2 * e, 14.5); g.clip(); g.fillStyle = n ? '#14293a' : '#fbf4e4'; g.fillRect(x, y, w + 14, h + 16);
-  for (let i = 0; i < 26; i++) { const a = x + dice() * w, b = y + dice() * h, r = 50 + dice() * 90, v = g.createRadialGradient(a, b, 0, a, b, r), q = i & 1; v.addColorStop(0, n ? q ? 'rgba(40,80,106,.22)' : 'rgba(6,16,26,.2)' : q ? 'rgba(255,255,255,.55)' : 'rgba(222,196,146,.2)'); v.addColorStop(1, n ? q ? 'rgba(40,80,106,0)' : 'rgba(6,16,26,0)' : q ? 'rgba(255,255,255,0)' : 'rgba(222,196,146,0)'); g.fillStyle = v; g.fillRect(a - r, b - r, r * 2, r * 2); }
-  g.strokeStyle = n ? 'rgba(120,170,196,.17)' : 'rgba(150,112,56,.2)'; g.lineWidth = 1; g.beginPath(); for (let i = 1; i < W; i++) { g.moveTo(X + i * C, y); g.lineTo(X + i * C, y + h + 16); } for (let i = 1; i < H; i++) { g.moveTo(x, Y + i * C); g.lineTo(x + w + 14, Y + i * C); } g.stroke(); g.restore();
-}

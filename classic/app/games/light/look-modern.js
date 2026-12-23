@@ -1,7 +1,7 @@
 // Beams of light. Two-sided mirrors turn until every crystal gets exactly its colour.
 // The painted board: its motion lives here beside its drawing; what is right or possible is asked of the rules.
 import { settle } from '../../engines/coast/1/motion.js'; import { scenery } from '../../engines/coast/1/scenery.js'; import { load, sheetOf, ART_X, ART_W } from '../../engines/coast/1/base.js'; import { fit, dot, soft } from '../../engines/coast/1/mini.js';
-import { W, H, DX, DY, trace, reach } from './rules.js'; import { HUE as HUES, DEEP, MAP, sheet, slab } from './parts.js';
+import { W, H, DX, DY, trace, reach } from './rules.js'; import { HUE as HUES, DEEP, MAP, sheet } from './parts.js'; import { slab } from '../../engines/coast/1/slab.js';
 const C = 58, X = 12, Y = 148, NOTE = { 1: 0, 2: 2, 4: 4, 3: 1, 5: 3, 6: 5, 7: 6 }, MS = 17, BEAM = { ...HUES[0], 7: '#8d9aa3' };
 /** a stage's small picture in the list: its real layout, never a stock drawing */
 function mini(g, S, n) { fit(g, 7, 9); g.lineWidth = .17; g.lineCap = 'round'; S.mir.forEach(([p], i) => { const x = p % 7 + .5, y = (p / 7 | 0) + .5, s = S.init[i] ? 1 : -1; g.strokeStyle = n ? '#9fc4c9' : '#7a6240'; g.beginPath(); g.moveTo(x - .32, y - .32 * s); g.lineTo(x + .32, y + .32 * s); g.stroke(); }); S.walls.forEach(p => dot(g, p, 7, .3, soft(n))); S.lamps.forEach(([p, k]) => dot(g, p, 7, .43, BEAM[k])); S.src.forEach(([p, , k]) => { g.fillStyle = BEAM[k]; g.fillRect(p % 7 + .1, (p / 7 | 0) + .1, .8, .8); }); }

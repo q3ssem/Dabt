@@ -15,9 +15,11 @@ function dusk(img, lamp, D) {
   return c;
 }
 /** the pictures of one puzzle: art/bg, art/sheet and, by the sea, art/water. `parts` says where each piece sits (none: the puzzle draws its own), `dusk` where the lanterns stand */
-/** With no `dusk` the night is a painting of its own, art/bg-n */
-export const scenery = ({ parts, dusk: D, sea = false }) => ({
-  async pack(S, n) { const [bg, sheet, lamp, wet] = await Promise.all([load(n && !D ? 'art/bg-n.webp' : 'art/bg.webp'), parts ? load('art/sheet.webp') : null, n && D ? load(new URL('./lantern.webp', import.meta.url).href) : null, sea ? load('art/water.webp') : null]); return { bg: n && D ? dusk(bg, lamp, D) : bg, sheet, dim: n && sheet ? grade(sheet, '#a9b4d6') : sheet, sea: wet, map: parts }; },
+/** `board(g, night, picture, unit)` draws the playing board on the painting once. With no `dusk` the night is a painting of its own, art/bg-n */
+export const scenery = ({ parts, dusk: D, sea = false, board }) => ({
+  async pack(S, n) { const [bg, sheet, lamp, wet] = await Promise.all([load(n && !D ? 'art/bg-n.webp' : 'art/bg.webp'), parts ? load('art/sheet.webp') : null, n && D ? load(new URL('./lantern.webp', import.meta.url).href) : null, sea ? load('art/water.webp') : null]); return { bg: board ? onto(bg, n, board) : n && D ? dusk(bg, lamp, D) : bg, sheet, dim: n && sheet ? grade(sheet, '#a9b4d6') : sheet, sea: wet, map: parts }; },
   /** bring the pictures before they are asked for */
   warm(n) { for (const f of [n && !D ? 'art/bg-n.webp' : 'art/bg.webp', ...(parts ? ['art/sheet.webp'] : []), ...(sea ? ['art/water.webp'] : []), ...(n && D ? [new URL('./lantern.webp', import.meta.url).href] : [])]) load(f).catch(() => {}); }
 });
+
+function onto(bg, n, board) { const W = Math.max(1240, bg.width), H = Math.round(bg.height * W / bg.width), c = sheetOf(W, H), g = c.getContext('2d'), q = W / ART_W; g.drawImage(bg, 0, 0, W, H); g.setTransform(q, 0, 0, q, -ART_X * q, 0); board(g, n, bg, bg.width / ART_W); return c; }

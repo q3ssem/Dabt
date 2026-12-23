@@ -1,16 +1,14 @@
 // Suns and moons. Equal numbers in every line, never three alike in a row, plus brass links.
 // The painted board: its motion lives here beside its drawing; what is right or possible is asked of the rules.
 import { ease, settle, ring } from '../../engines/coast/1/motion.js'; import { scenery } from '../../engines/coast/1/scenery.js'; import { fit, dot, soft } from '../../engines/coast/1/mini.js';
-import { W, H, N, clash, spread } from './rules.js'; import { PARTS } from './parts.js';
+import { W, H, N, clash, spread } from './rules.js'; import { PARTS } from './parts.js'; import { slab } from '../../engines/coast/1/slab.js';
 const C = 58, X = 41, Y = 124;
 /** a stage's small picture in the list: its real layout, never a stock drawing */
 function mini(g, S, n) { fit(g, 6, 10); for (let p = 0; p < 60; p++) if (S.giv.includes(p)) { dot(g, p, 6, .43, S.sol[p] ? '#f0a52c' : '#3a64a0'); } else dot(g, p, 6, .13, soft(n)); S.lk.forEach(([a, z, k]) => { g.fillStyle = k ? '#b98a2c' : '#c8492f'; g.beginPath(); g.arc((a % 6 + z % 6) / 2 + .5, ((a / 6 | 0) + (z / 6 | 0)) / 2 + .5, .17, 0, 7); g.fill(); }); }
-/** where the lanterns stand at night, how far they reach, and the sky's own colour from top to bottom */
-const DUSK = { at: [[24, 764], [406, 764]], r: 480, sky: ['#4f629a', '#6a76a5', '#606a98'] };
 export default {
-  low: 'light', scored: false,
+  low: 'dark', scored: false,
   packKey: (S, n) => n ? 'n' : 'd',
-  ...scenery({ parts: PARTS, dusk: DUSK }),
+  ...scenery({ parts: PARTS, board: (g, n) => slab(g, +n, X, Y, C, W, H) }),
   mini,
   create(b, st, api) {
     let m, log, turn, glow, bad, buzzAt = 0; const cx = p => X + (p % W + .5) * C, cy = p => Y + ((p / W | 0) + .5) * C, start = () => { m = Array(N).fill(null); st.giv.forEach(p => m[p] = st.sol[p]); log = []; turn = new Map(); glow = null; bad = new Set(); }; start();

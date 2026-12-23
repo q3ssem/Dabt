@@ -1,16 +1,14 @@
 // A sliding tile wall. Whole rows and columns wrap around; rebuild the small pattern above.
 // The painted board: its motion lives here beside its drawing; what is right or possible is asked of the rules.
 import { ease, settle } from '../../engines/coast/1/motion.js'; import { scenery } from '../../engines/coast/1/scenery.js'; import { fit } from '../../engines/coast/1/mini.js';
-import { W, H, shift } from './rules.js'; import { PARTS } from './parts.js';
+import { W, H, shift } from './rules.js'; import { PARTS } from './parts.js'; import { slab } from '../../engines/coast/1/slab.js';
 const C = 72, X = 35, Y = 238;
 /** a stage's small picture in the list: its real layout, never a stock drawing */
-function mini(g, S, n) { fit(g, 5, 6); [...S.goal].forEach((v, p) => { g.fillStyle = ['#2560a8', '#c9522f', '#1f7f74', '#e8a82f', '#22386b'][v]; g.fillRect(p % 5 + .04, (p / 5 | 0) + .04, .92, .92); g.fillStyle = '#fbf0d6'; g.beginPath(); const x = p % 5 + .5, y = (p / 5 | 0) + .5, r = [.3, .22, .26, .2, .24][v]; g.moveTo(x, y - r); g.lineTo(x + r, y); g.lineTo(x, y + r); g.lineTo(x - r, y); g.fill(); }); }
-/** where the lanterns stand at night, how far they reach, and the sky's own colour from top to bottom */
-const DUSK = { at: [[24, 772], [406, 772]], r: 520, sky: ['#5a6ca0', '#737fab', '#676f9a'] };
+function mini(g, S, n) { fit(g, 5, 6); [...S.goal].forEach((v, p) => { g.fillStyle = ['#2560a8', '#c9522f', '#1f7f74', '#e8a82f', '#70308c'][v]; g.fillRect(p % 5 + .04, (p / 5 | 0) + .04, .92, .92); g.fillStyle = '#fbf0d6'; g.beginPath(); const x = p % 5 + .5, y = (p / 5 | 0) + .5, r = [.3, .22, .26, .2, .24][v]; g.moveTo(x, y - r); g.lineTo(x + r, y); g.lineTo(x, y + r); g.lineTo(x - r, y); g.fill(); }); }
 export default {
-  low: 'light',
+  low: 'dark',
   packKey: (S, n) => n ? 'n' : 'd',
-  ...scenery({ parts: PARTS, dusk: DUSK }),
+  ...scenery({ parts: PARTS, board: (g, n) => slab(g, +n, X, Y, C, W, H) }),
   mini,
   create(b, st, api) {
     let big = false, bigAt = 0, m, log, drag, snap, glow, last, shine = 0, sand = null, fits = null; const goal = [...st.goal].map(Number), start = () => { m = [...st.start].map(Number); log = []; drag = snap = glow = null; shine = 0; fits = m.map((v, i) => v === goal[i]); }; start(); const sol = st.sol.map(([c, i, k]) => [c, i, k > (c ? H : W) / 2 ? k - (c ? H : W) : k]);

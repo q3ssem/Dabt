@@ -1,17 +1,15 @@
 // Boats that glide until something stops them. They are each other’s brakes.
 // The painted board: its motion lives here beside its drawing; what is right or possible is asked of the rules.
 import { settle, ring } from '../../engines/coast/1/motion.js'; import { scenery } from '../../engines/coast/1/scenery.js'; import { fit, dot, pool } from '../../engines/coast/1/mini.js';
-import { W, H, N, DX, DY, slide, route } from './rules.js'; import { PARTS } from './parts.js';
+import { W, H, N, DX, DY, slide, route } from './rules.js'; import { PARTS } from './parts.js'; import { pool as roped } from '../../engines/coast/1/slab.js';
 const C = 58, X = 12, Y = 126;
 const DOT = { hero: '#d4482f', b1: '#2d5fa6', b2: '#e6a62c' };
 /** a stage's small picture in the list: its real layout, never a stock drawing */
 function mini(g, S, n) { fit(g, 8, 11); g.translate(.5, .5); pool(g, 7, 10, n); S.rocks.forEach(p => dot(g, p, 7, .4, n ? '#93a3a5' : '#8c7a66')); S.goal.forEach((p, i) => { g.strokeStyle = i ? DOT.b1 : DOT.hero; g.lineWidth = .17; g.beginPath(); g.arc(p % 7 + .5, (p / 7 | 0) + .5, .38, 0, 7); g.stroke(); }); S.boats.forEach((p, i) => { g.fillStyle = [DOT.hero, DOT.b1, DOT.b2][i]; g.beginPath(); g.ellipse(p % 7 + .5, (p / 7 | 0) + .5, .33, .56, 0, 0, 7); g.fill(); }); }
-/** where the lanterns stand at night, how far they reach, and the sky's own colour from top to bottom */
-const DUSK = { at: [[30, 776], [400, 776]], r: 380, sky: ['#4a5f93', '#4d74ad', '#4a5f93'] };
 export default {
   low: 'dark',
   packKey: (S, n) => n ? 'n' : 'd',
-  ...scenery({ parts: PARTS, dusk: DUSK, sea: true }),
+  ...scenery({ parts: PARTS, sea: true, board: (g, n, bg, u) => roped(g, +n, X, Y, C, W, H, bg, u) }),
   mini,
   create(b, st, api) {
     const rock = new Uint8Array(N); st.rocks.forEach(p => rock[p] = 1); let p, log, dir, sel, run, press, next = null, glow, knock, turn;
