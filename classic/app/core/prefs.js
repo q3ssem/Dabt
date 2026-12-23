@@ -14,9 +14,9 @@ export function panel(box, o) {
 <h2>الصوت</h2>${pick('muted', [[false, 'يعمل'], [true, 'صامت']])}<div class="${settings.get('muted') ? 'off' : ''}">${slide('fx', 'المؤثرات', 100, pct(settings.get('fx')), words.fx(pct(settings.get('fx'))))}${slide('music', 'الموسيقى', 100, pct(settings.get('music')), words.music(pct(settings.get('music'))))}</div>
 <h2>اليد والراحة</h2><b class="nm">الأزرار</b>${pick('big', [[false, 'عادية'], [true, 'أكبر']])}<b class="nm">اليد التي تلعب بها</b>${pick('left', [[false, 'اليمنى'], [true, 'اليسرى']])}<b class="nm">ذكّرني بالراحة</b>${pick('rest', [[0, 'لا'], [20, '20 د'], [30, '30 د'], [45, '45 د'], [60, 'ساعة']])}
 <h2>اللعب بلا إنترنت</h2><div id="all"></div>
-<h2>تقدمك</h2><div class="more"><button id="copy">نسخة من تقدمك</button><button id="own">لوحة المالك</button></div><div class="more"><button id="first">أرجع الإعدادات الأصلية</button></div><p class="sub">الإصدار ${o.version}</p>`;
+<h2>تقدمك</h2><div class="more"><button id="copy">نسخة من تقدمك</button><button id="own"${o.live ? ' hidden' : ''}>لوحة المالك</button></div><div class="more"><button id="first">أرجع الإعدادات الأصلية</button></div><p class="sub" id="ver">الإصدار ${o.version}</p>`;
   const $ = q => box.querySelector(q), again = () => panel(box, o);
-  $('#own').onclick = () => { tap(); o.own(); }; $('#copy').onclick = () => { tap(); o.copy(); };
+  $('#own').onclick = () => { tap(); o.own(); }; let hits = 0; $('#ver').onclick = () => { if (++hits > 4) { $('#own').hidden = false; tap(); } }; $('#copy').onclick = () => { tap(); o.copy(); };
   box.querySelectorAll('[data-k]').forEach(b => { b.onclick = () => { settings.set(b.dataset.k, JSON.parse(b.dataset.v)); tap(); again(); }; });
   box.querySelectorAll('[data-s]').forEach(e => { const k = e.dataset.s, put = () => { e.previousElementSibling.textContent = words[k](e.value); e.style.setProperty('--p', `${e.value / e.max * 100}%`); }; put(); e.oninput = () => { put(); if (k === 'size') return; settings.set(k, e.value / 100); }; e.onchange = () => { if (k === 'size') { settings.set('size', SIZES[e.value]); again(); } if (k === 'fx' || k === 'size') tap(); }; });
   $('#first').onclick = () => { const a = settings.reset(); tap(); again(); sheet('<h3>رجعت الإعدادات كما كانت أول مرة</h3><p>تقدمك في الألعاب لم يتغير.</p>', [['تمام'], ['تراجع', () => { settings.fill(a); again(); }]]); };
