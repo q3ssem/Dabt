@@ -14,5 +14,5 @@ export const PAINT = {
 const P = PAINT;
 export const DIRECT = {
   OPEN: { paint: P.e0 }, A: { paint: P.ea }, B: { paint: P.eb, weather: 'rain' }, C: { paint: P.ec },
-  '19-before': { paint: P.e19b }, '19-after': { paint: P.e19a }, '20-before': { paint: P.e20b }, '20-after': { paint: P.e20a }, '21-before': { paint: P.e21b, weather: 'rain' }, '21-after': { paint: P.e21a, tune: 'epic' }
+  '19-before': { paint: P.e19b, acts: { 8: ['drag', 'driver', [120, .55], 'D', 'ضع المفكّ على المائدة'] } }, '19-after': { paint: P.e19a, acts: { 12: ['hold', 'void', 'ابقَ معهما في الصمت'] } }, '20-before': { paint: P.e20b, acts: { 11: ['drag', 'void', [0, .52], [-46, .33], 'ارفع القطعة إلى يدها'] } }, '20-after': { paint: P.e20a, acts: { 8: ['knock', 'void', 1, 'شغّل الشريط، ودعه يدور'] } }, '21-before': { paint: P.e21b, weather: 'rain', acts: { 11: ['drag', 'void', [70, .47], [-58, .42], 'ناولها المظلّة'] } }, '21-after': { paint: P.e21a, tune: 'epic', acts: { 1: ['knock', 'void', 3, 'اطرق ثلاثًا، وتمهّل قبل الثالثة'] } }
 };

@@ -8,6 +8,9 @@ for t in ('day', 'night'):
 op('ALBUM_PAGE').save(O + 'album.webp', quality=82, method=6); op('MAIN_ICON').resize((512, 512), Image.LANCZOS).save(O + 'icon.webp', quality=90, method=6)
 for g, ks in (('meet', (2, 4, 6, 8, 10, 12)), ('before', range(1, 7))):
     for k in ks: Image.open(f'{L}{g}/art/ink_{k}.webp').convert('RGB').resize((320, 480), Image.LANCZOS).save(O + f'th_{g}_{k}.webp', quality=80, method=6)
+for k in ('last', 'secret'): Image.open(f'{O}ink_{k}.webp').convert('RGB').resize((320, 480), Image.LANCZOS).save(O + f'th_{k}.webp', quality=80, method=6)
+for k in ('e0', 'ea', 'eb', 'ec'):
+    i = Image.open(f'{L}meet/art/{k}_back.webp').convert('RGB'); h = round(i.height * .86); w = round(h * 2 / 3); i.crop(((i.width - w) // 2, 0, (i.width + w) // 2, h)).resize((320, 480), Image.LANCZOS).save(O + f'th_{k}.webp', quality=80, method=6)
 T, cur, find, act = {}, None, [], []
 for l in open(L + 'end/STORY_END_AR.txt', encoding='utf-8').read().split('\n'):
     l = l.strip()
