@@ -20,6 +20,18 @@ G = {
  # «قبل الموعد»: مكان واحد بلا شق، فلا خط في الوسط
  'b1a': ([.29, .425, .37, -14, 'angry'], [.70, .285, .387, 20, 'shock']),
  'b1b': ([.27, .30, .37, 5, 'soft'], [.73, .28, .387, 11, 'soft']),
+ 'b2a': ([.25, .30, .37, -4, 'laugh'], [.75, .285, .387, 12, 'calm']),
+ 'b2b': ([.28, .36, .37, -6, 'soft'], [.72, .345, .387, 8, 'soft']),
+ 'b3a': ([.29, .29, .37, 5, 'calm'], [.72, .31, .387, 16, 'shock']),
+ 'b3b': ([.26, .30, .37, 6, 'soft'], [.73, .295, .387, 16, 'soft']),
+ 'b4a': ([.26, .30, .37, 0, 'laugh'], [.75, .28, .387, 10, 'soft']),
+ 'b4b': ([.27, .32, .37, 0, 'laugh'], [.73, .31, .387, 8, 'laugh']),
+ # العنصر السادس يقلب اتجاه الرأس: 1 إلى اليسار، 0 إلى اليمين
+ 'b4c': ([.27, .33, .37, 14, 'sad'], [.72, .28, .387, 10, 'sad', 0]),
+ 'b5a': ([.24, .30, .37, 15, 'tired'], [.77, .29, .387, 8, 'sad']),
+ 'b5b': ([.315, .37, .37, 12, 'sad', 1], [.685, .36, .387, 12, 'sad', 0]),
+ 'b6a': ([.25, .28, .35, 3, 'shock'], [.72, .31, .41, 22, 'shock']),
+ 'b6b': ([.24, .31, .37, 4, 'shock'], [.76, .295, .387, 8, 'shock']),
 }
 EYE = {'layan': (505, 266), 'fadi': (517, 262)}; MOUTH = {'calm': (576, 375), 'soft': (570, 371), 'shock': (574, 384), 'sad': (578, 376), 'tired': (573, 374), 'angry': (575, 375), 'laugh': (563, 372)}
 def cutter(who):
@@ -31,7 +43,8 @@ CUT = {w: cutter(w) for w in EYE}; J = {}
 for k, v in G.items():
     o = np.full((T, W, 3), (236, 228, 212), np.float32); J[k] = []
     if k[0] == 'm' and k != 'm12b': o[:, W // 2 - 2:W // 2 + 2] = (205, 196, 180)
-    for who, flip, (x, y, s, d, m) in zip(('layan', 'fadi'), (0, 1), v):
+    for who, flip, (x, y, s, d, m, *o6) in zip(('layan', 'fadi'), (0, 1), v):
+        flip = o6[0] if o6 else flip
         t = np.asarray(Image.open(A + f'{who}_{m}.webp').convert('RGBA')).astype(np.float32); a = t[..., 3] / 255 * CUT[who]; t = np.dstack([t[..., :3] * a[..., None], a]); d = -d if flip else d
         f = np.array([545., 280.]); q = [np.array(EYE[who], float), np.array(MOUTH[m], float)]
         if flip: t = t[:, ::-1].copy(); f[0] = 327; [p.__setitem__(0, 872 - p[0]) for p in q]
