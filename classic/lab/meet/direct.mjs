@@ -1,5 +1,5 @@
 // إخراج «موعد عند الشق»: لكل فصل حواران [قبل، بعد]. كل واحد منهما في عالمه وبينهما الشق، ويضيق الشق كلما لانا. acts: قبل أي سطر يقع الفعل.
-const LAB = ['scene_warm', 'bg_lab_night'];
+const LAB = ['place_warm_back', 'place_lab_back'];
 export const DIRECT = [
   [{ wide: 'scene_1', acts: { 4: ['drag', 'chest', 'F', 'L', 'ادفع الصندوق نحوها'] } }, { acts: { 1: ['rub', 'scratch', 'امسح الغبار عن الخدش'] } }],
   [{ wide: 'scene_2', acts: { 4: ['knock', 'door', 3, 'اطرق الباب ثلاث طرقات'] } }, { acts: { 1: ['drag', 'flower', 'L', 'D', 'ضع الزهرة'] } }],

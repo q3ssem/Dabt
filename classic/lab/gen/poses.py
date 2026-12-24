@@ -16,6 +16,10 @@ for f in sorted(glob.glob(os.path.join(sys.argv[1], '*_body_*.png'))):
     m[700:] = 1
     top = int(np.nonzero(m.any(1))[0][0])
     m = cv2.GaussianBlur(m.astype(np.float32), (0, 0), 1.6)
+    # أثر مزج رفيع خارج الجسد عند الرقبة: يُمحى كل ما لا يحمله جسم عريض
+    E = lambda n: cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (n, n))
+    solid = cv2.dilate(cv2.morphologyEx((b[..., 3] > 215).astype(np.uint8), cv2.MORPH_OPEN, E(17)), E(5))
+    b[430:620, :, 3] *= np.where((solid[430:620] == 0) & (cv2.dilate(d, E(5))[430:620] > 0), 0, 1)
     o = b.copy(); o[..., 3] *= m; o[o[..., 3] < 1] = 0
     Image.fromarray(o.round().astype(np.uint8)).save(f'{A}/{who}_pose_{p}.webp', quality=88, alpha_quality=95, method=6)
     k = np.zeros((*m.shape, 4), np.uint8); k[..., 3] = (m * 255).round()
