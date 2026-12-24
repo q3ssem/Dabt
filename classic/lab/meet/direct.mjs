@@ -7,7 +7,8 @@ const PAINT = {
   m3b: { id: 'm3b', gap: [.487, .612], L: { x: 0.2599, y: 0.2803, s: 0.3698, r: 0.0348, flip: 0, tint: [0.993, 0.984, 0.981] }, F: { x: 0.7399, y: 0.2853, s: 0.387, r: 0.0342, flip: 1, tint: [0.998, 0.985, 0.977] } },
   m4a: { id: 'm4a', gap: [1.2, 1.3], wob: .4, L: { x: 0.25, y: 0.2902, s: 0.3697, r: 0.2268, flip: 0, tint: [1.006, 0.971, 0.921] }, F: { x: 0.76, y: 0.2803, s: 0.3869, r: -0.2268, flip: 1, tint: [1.002, 0.973, 0.927] } },
   m5b: { id: 'm5b', gap: [1.2, 1.3], wob: .7, L: { x: 0.2701, y: 0.2658, s: 0.3607, r: 0.0688, flip: 0, tint: [0.998, 0.99, 0.97] }, F: { x: 0.6632, y: 0.442, s: 0.3657, r: -0.4884, flip: 1, tint: [1.003, 0.984, 0.962] } },
-  m6a: { id: 'm6a', gap: [1.2, 1.3], wob: .35, L: { x: 0.25, y: 0.2851, s: 0.3697, r: 0.1047, flip: 0, tint: [0.993, 0.977, 0.954] }, F: { x: 0.76, y: 0.2701, s: 0.3873, r: -0.0706, flip: 1, tint: [0.985, 0.971, 0.95] } }
+  m6a: { id: 'm6a', gap: [1.2, 1.3], wob: .35, L: { x: 0.25, y: 0.2851, s: 0.3697, r: 0.1047, flip: 0, tint: [0.993, 0.977, 0.954] }, F: { x: 0.76, y: 0.2701, s: 0.3873, r: -0.0706, flip: 1, tint: [0.985, 0.971, 0.95] } },
+  m8b: { id: 'm8b', gap: [.108, 1.2], wob: .4, L: { x: 0.29, y: 0.29, s: 0.3698, r: 0.1211, flip: 0, tint: [0.978, 0.94, 0.897] }, F: { x: 0.71, y: 0.2801, s: 0.3871, r: -0.1222, flip: 1, tint: [0.974, 0.924, 0.866] } }
 };
 export const DIRECT = [
   [{ wide: 'scene_1', acts: { 4: ['drag', 'chest', 'F', 'L', 'ادفع الصندوق نحوها'] } }, { paint: PAINT.m1b, acts: { 1: ['rub', 'scratch', 'امسح الغبار عن الخدش'] } }],
@@ -17,7 +18,7 @@ export const DIRECT = [
   [{ wide: 'scene_letters', acts: { 3: ['slide', 'paper', 'اطوِ الورقة'] } }, { paint: PAINT.m5b, acts: { 0: ['rub', 'paper', 'امسح السطر ليُقرأ'] } }],
   [{ paint: PAINT.m6a, acts: { 2: ['slide', 'book', 'افتح الصفحة المثنية'] } }, { wide: 'scene_4', acts: { 5: ['drag', 'book', 'L', 'F', 'أعد إليه دفتره'] } }],
   [{ wide: 'scene_clocks', acts: { 1: ['turn', 'clock', .5, 'حرّك العقرب'] } }, { wide: 'scene_clocks', acts: { 6: ['hold', 'candle', 'أطفئ الشمعة'] } }],
-  [{ wide: 'scene_dark', dark: 1, acts: { 1: ['seek', 'F', 'ابحث عنه بالضوء'] } }, { dark: 1, acts: { 6: ['seek', 'L', 'ابحث عن يدها بالضوء'] } }],
+  [{ wide: 'scene_dark', dark: 1, acts: { 1: ['seek', 'F', 'ابحث عنه بالضوء'] } }, { paint: PAINT.m8b, dark: .8, tone: [.78, .8, .84], acts: { 6: ['seek', 'L', 'ابحث عن يدها بالضوء'] } }],
   [{ wide: 'scene_5', acts: { 1: ['drag', 'thread', 'L', 'F', 'مُدّ الخيط إليه'] } }, { wide: 'scene_5', acts: { 4: ['hands', 'افتح كفّه لها'] } }],
   [{ wide: 'scene_warm', reel: 1, acts: { 5: ['slide', 'tape', 'اسحب الشريط من تحت الكرسي'] } }, { wide: 'scene_room', acts: { 1: ['drag', 'chest', 'F', 'D', 'أعد الصندوق إلى أثره'] } }],
   [{ place: LAB, acts: { 5: ['drag', 'photoL', 'L', 'F', 'أعطه القطعة'] } }, { wide: 'scene_6', acts: { 3: ['knock', 'camera', 1, 'اضغط الغالق'] } }],
