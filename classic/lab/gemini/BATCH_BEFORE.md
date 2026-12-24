@@ -5,7 +5,7 @@ ref: b1b,b2a → ref_ch1. b2b,b3a → اللوحة b2a. b3b,b4a → b3a. b4b,b4c
 ```
 Create an image. I attached 2 pictures:
 - the picture marked B1B at the bottom: two finished heads on a plain background. This is the BASE picture. The dark bar with the letters B1B is only a file label: remove it and paint over it.
-- a finished painting of the same two people. Use it for the drawing style and the clothes of both people. Do NOT copy its place or poses.
+- a finished painting of the same two people. Use it for the drawing style and the clothes of both people. Its background is WRONG for this scene: do not copy its walls, doorway, windows, floor or poses. Paint a completely new place, as described in point 6.
 
 Paint a complete, dramatic scene around the two heads of the B1B picture, like the most important frame of an animated film.
 
@@ -25,7 +25,7 @@ Paint a complete, dramatic scene around the two heads of the B1B picture, like t
 ```
 Create an image. I attached 2 pictures:
 - the picture marked B2A at the bottom: two finished heads on a plain background. This is the BASE picture. The dark bar with the letters B2A is only a file label: remove it and paint over it.
-- a finished painting of the same two people. Use it for the drawing style and the MAN's clothes only. Do NOT copy its place or poses.
+- a finished painting of the same two people. Use it for the drawing style and the MAN's clothes only. Its background is WRONG for this scene: do not copy its walls, doorway, windows, floor or poses. Paint a completely new place, as described in point 6.
 
 Paint a complete, dramatic scene around the two heads of the B2A picture, like the most important frame of an animated film.
 
@@ -45,7 +45,7 @@ Paint a complete, dramatic scene around the two heads of the B2A picture, like t
 ```
 Create an image. I attached 2 pictures:
 - the picture marked B2B at the bottom: two finished heads on a plain background. This is the BASE picture. The dark bar with the letters B2B is only a file label: remove it and paint over it.
-- a finished painting of the same two people. Use it for the drawing style and the clothes of both people. Do NOT copy its place or poses.
+- a finished painting of the same two people. Use it for the drawing style and the clothes of both people. Its background is WRONG for this scene: do not copy its walls, doorway, windows, floor or poses. Paint a completely new place, as described in point 6.
 
 Paint a complete, dramatic scene around the two heads of the B2B picture, like the most important frame of an animated film.
 
@@ -65,7 +65,7 @@ Paint a complete, dramatic scene around the two heads of the B2B picture, like t
 ```
 Create an image. I attached 2 pictures:
 - the picture marked B3A at the bottom: two finished heads on a plain background. This is the BASE picture. The dark bar with the letters B3A is only a file label: remove it and paint over it.
-- a finished painting of the same two people. Use it for the drawing style and the MAN's clothes only. Do NOT copy its place or poses.
+- a finished painting of the same two people. Use it for the drawing style and the MAN's clothes only. Its background is WRONG for this scene: do not copy its walls, doorway, windows, floor or poses. Paint a completely new place, as described in point 6.
 
 Paint a complete, dramatic scene around the two heads of the B3A picture, like the most important frame of an animated film.
 
@@ -85,7 +85,7 @@ Paint a complete, dramatic scene around the two heads of the B3A picture, like t
 ```
 Create an image. I attached 2 pictures:
 - the picture marked B3B at the bottom: two finished heads on a plain background. This is the BASE picture. The dark bar with the letters B3B is only a file label: remove it and paint over it.
-- a finished painting of the same two people. Use it for the drawing style and the clothes of both people. Do NOT copy its place or poses.
+- a finished painting of the same two people. Use it for the drawing style and the clothes of both people. Its background is WRONG for this scene: do not copy its walls, doorway, windows, floor or poses. Paint a completely new place, as described in point 6.
 
 Paint a complete, dramatic scene around the two heads of the B3B picture, like the most important frame of an animated film.
 
@@ -105,7 +105,7 @@ Paint a complete, dramatic scene around the two heads of the B3B picture, like t
 ```
 Create an image. I attached 2 pictures:
 - the picture marked B4A at the bottom: two finished heads on a plain background. This is the BASE picture. The dark bar with the letters B4A is only a file label: remove it and paint over it.
-- a finished painting of the same two people. Use it for the drawing style and the MAN's clothes only. Do NOT copy its place or poses.
+- a finished painting of the same two people. Use it for the drawing style and the MAN's clothes only. Its background is WRONG for this scene: do not copy its walls, doorway, windows, floor or poses. Paint a completely new place, as described in point 6.
 
 Paint a complete, dramatic scene around the two heads of the B4A picture, like the most important frame of an animated film.
 
@@ -125,7 +125,7 @@ Paint a complete, dramatic scene around the two heads of the B4A picture, like t
 ```
 Create an image. I attached 2 pictures:
 - the picture marked B4B at the bottom: two finished heads on a plain background. This is the BASE picture. The dark bar with the letters B4B is only a file label: remove it and paint over it.
-- a finished painting of the same two people. Use it for the drawing style and the clothes of both people. Do NOT copy its place or poses.
+- a finished painting of the same two people. Use it for the drawing style and the clothes of both people. It is the same kitchen, but now seen from the other side: do NOT copy its composition, its front door, its stone doorway, the outside or the poses.
 
 Paint a complete, dramatic scene around the two heads of the B4B picture, like the most important frame of an animated film.
 
@@ -145,7 +145,7 @@ Paint a complete, dramatic scene around the two heads of the B4B picture, like t
 ```
 Create an image. I attached 2 pictures:
 - the picture marked B4C at the bottom: two finished heads on a plain background. This is the BASE picture. The dark bar with the letters B4C is only a file label: remove it and paint over it.
-- a finished painting of the same two people. Use it for the drawing style and the clothes of both people. Do NOT copy its place or poses.
+- a finished painting of the same two people. Use it for the drawing style and the clothes of both people. Keep the SAME room and the same table as in it, but many nights later: cold, dark and lonely. Do NOT copy the poses or the warm light.
 
 Paint a complete, dramatic scene around the two heads of the B4C picture, like the most important frame of an animated film.
 
@@ -165,7 +165,7 @@ Paint a complete, dramatic scene around the two heads of the B4C picture, like t
 ```
 Create an image. I attached 2 pictures:
 - the picture marked B5A at the bottom: two finished heads on a plain background. This is the BASE picture. The dark bar with the letters B5A is only a file label: remove it and paint over it.
-- a finished painting of the same two people. Use it for the drawing style and the clothes of both people. Do NOT copy its place or poses.
+- a finished painting of the same two people. Use it for the drawing style and the clothes of both people. Its background is WRONG for this scene: do not copy its walls, doorway, windows, floor or poses. Paint a completely new place, as described in point 6.
 
 Paint a complete, dramatic scene around the two heads of the B5A picture, like the most important frame of an animated film.
 
@@ -185,7 +185,7 @@ Paint a complete, dramatic scene around the two heads of the B5A picture, like t
 ```
 Create an image. I attached 2 pictures:
 - the picture marked B5B at the bottom: two finished heads on a plain background. This is the BASE picture. The dark bar with the letters B5B is only a file label: remove it and paint over it.
-- a finished painting of the same two people. Use it for the drawing style and the clothes of both people. Do NOT copy its place or poses.
+- a finished painting of the same two people. Use it for the drawing style and the clothes of both people. Its background is WRONG for this scene: do not copy its walls, doorway, windows, floor or poses. Paint a completely new place, as described in point 6.
 
 Paint a complete, dramatic scene around the two heads of the B5B picture, like the most important frame of an animated film.
 
@@ -205,7 +205,7 @@ Paint a complete, dramatic scene around the two heads of the B5B picture, like t
 ```
 Create an image. I attached 2 pictures:
 - the picture marked B6A at the bottom: two finished heads on a plain background. This is the BASE picture. The dark bar with the letters B6A is only a file label: remove it and paint over it.
-- a finished painting of the same two people. Use it for the drawing style and the clothes of both people. Do NOT copy its place or poses.
+- a finished painting of the same two people. Use it for the drawing style and the clothes of both people. Its background is WRONG for this scene: do not copy its walls, doorway, windows, floor or poses. Paint a completely new place, as described in point 6.
 
 Paint a complete, dramatic scene around the two heads of the B6A picture, like the most important frame of an animated film.
 
@@ -225,7 +225,7 @@ Paint a complete, dramatic scene around the two heads of the B6A picture, like t
 ```
 Create an image. I attached 2 pictures:
 - the picture marked B6B at the bottom: two finished heads on a plain background. This is the BASE picture. The dark bar with the letters B6B is only a file label: remove it and paint over it.
-- a finished painting of the same two people. Use it for the drawing style and the clothes of both people. Do NOT copy its place or poses.
+- a finished painting of the same two people. Use it for the drawing style and the clothes of both people. Its background is WRONG for this scene: do not copy its walls, doorway, windows, floor or poses. Paint a completely new place, as described in point 6.
 
 Paint a complete, dramatic scene around the two heads of the B6B picture, like the most important frame of an animated film.
 

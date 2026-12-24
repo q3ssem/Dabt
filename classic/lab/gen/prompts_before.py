@@ -2,7 +2,7 @@
 import os
 R="""Create an image. I attached 2 pictures:
 - the picture marked %(K)s at the bottom: two finished heads on a plain background. This is the BASE picture. The dark bar with the letters %(K)s is only a file label: remove it and paint over it.
-- a finished painting of the same two people. Use it for %(use)s. Do NOT copy its place or poses.
+- a finished painting of the same two people. Use it for %(use)s. %(bg)s
 
 Paint a complete, dramatic scene around the two heads of the %(K)s picture, like the most important frame of an animated film.
 
@@ -63,5 +63,5 @@ P={
 'this is the last second of one world. The camera flashes at this moment: a hard white light from the right freezes everything, the splinters, the dust, a cream cup in the air, a red thread that unrolls between them. On the left the shadows have started to turn warm orange, on the right they have started to turn cold blue, for the first time.'),
 }
 o='# «قبل الموعد» — 12 لوحة. مع كل أمر صورتان: ID_heads.png والمرجع المذكور\nref: b1b,b2a → ref_ch1. b2b,b3a → اللوحة b2a. b3b,b4a → b3a. b4b,b4c → b4a. b5a..b6b → ref_now.\n\n'
-for k,(use,cl,body,place,sc,dr) in P.items(): o+=f'## {k}\n```\n'+R%dict(K=k.upper(),use=use,cl=cl,body=body,place=place,sc=sc,dr=dr)+'\n```\n\n'
+for k,(use,cl,body,place,sc,dr) in P.items(): o+=f'## {k}\n```\n'+R%dict(bg='It is the same kitchen, but now seen from the other side: do NOT copy its composition, its front door, its stone doorway, the outside or the poses.' if k=='b4b' else 'Keep the SAME room and the same table as in it, but many nights later: cold, dark and lonely. Do NOT copy the poses or the warm light.' if k=='b4c' else 'Its background is WRONG for this scene: do not copy its walls, doorway, windows, floor or poses. Paint a completely new place, as described in point 6.',K=k.upper(),use=use,cl=cl,body=body,place=place,sc=sc,dr=dr)+'\n```\n\n'
 open(os.path.dirname(os.path.abspath(__file__))+'/../gemini/BATCH_BEFORE.md','w').write(o)
