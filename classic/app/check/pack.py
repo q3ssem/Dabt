@@ -31,7 +31,7 @@ for n in ('', '-n'):
     s.save(f'{OUT}/core/art/icons{n}.webp', 'webp', quality=90, method=5)
 app['icons'] = {'cols': cols, 'rows': rows, 'at': {g['id']: i for i, g in enumerate(app['games'])}}
 mark = lambda f: hashlib.sha256(open(f'{OUT}/{f}', 'rb').read()).hexdigest()[:12]; size = lambda l: round(sum(os.path.getsize(f'{OUT}/{f}') for f in l) / 1024)
-files = [f for f in walk('.') if f not in ('app.json', 'switch.json', 'sw.js')]; app['files'] = {f: mark(f) for f in files}
+files = [f for f in walk('.') if f not in ('app.json', 'switch.json', 'sw.js')]; app['files'] = {f: mark(f) for f in files}; app['sizes'] = [os.path.getsize(f'{OUT}/{f}') for f in files]
 for g in app['games']: g['kb'] = size([f for f in files if f.startswith(f"games/{g['id']}/")])
 app['kb'] = size(files); app['build'] = hashlib.sha256(json.dumps(app['files']).encode()).hexdigest()[:12]; json.dump(app, open(OUT + '/app.json', 'w'), ensure_ascii=False, separators=(',', ':'))
 print(f"حُزم: {before} ملفًا صارت {len(files)}، {app['kb']} ك.ب، البناء {app['build']}")

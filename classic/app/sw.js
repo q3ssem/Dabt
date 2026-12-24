@@ -12,11 +12,20 @@ async function pull(url) {
 }
 async function fetchOne(path, want) { const box = await caches.open(BOX); if (want && await box.match(key(want))) return; const [r, b] = await pull(base + path), h = await hash(b); if (want && h !== want) throw Error('تغيّر أثناء التنزيل ' + path); await box.put(key(h), new Response(b, { headers: { 'content-type': r.headers.get('content-type') || 'application/octet-stream' } })); return h; }
 const unit = p => p.startsWith('games/') || p.startsWith('beta/') ? p.split('/').slice(0, 2).join('/') : p.startsWith('engines/') ? 'engines' : 'core';
-let busy = null;
+let busy = null; const tell = m => self.clients.matchAll({ type: 'window' }).then(l => l.forEach(c => c.postMessage(m)));
+/** what this phone must bring for a list: [path, hash, bytes] of the core, the engines and the games it already keeps */
+async function lacking(next, has) { const box = await caches.open(BOX), there = new Set((await box.keys()).map(q => q.url)); return Object.entries(next.files).map(([p, h], i) => [p, h, next.sizes?.[i] || 0]).filter(([p, h]) => { const u = unit(p); return (u === 'core' || u === 'engines' || has.has(u)) && !there.has(key(h)); }); }
+/** the page of updates asks: look (is there a new version, how big), get (bring it), turn (use it now) */
+const ANSWER = {
+  async look() { const now = await meta('now'), r = await fetch(base + 'app.json', { cache: 'no-store' }); if (!r.ok) throw Error('app.json'); const next = await r.json(); if (!now || now.build === next.build) return { same: true, ver: next.ver }; const l = await lacking(next, new Set(await meta('has') || [])); return { ver: next.ver, news: next.news || [], n: l.length, bytes: l.reduce((a, q) => a + q[2], 0), ready: (await meta('next'))?.build === next.build }; },
+  async get() { await refresh(); return { ready: !!await meta('next') }; },
+  async turn() { const l = (await self.clients.matchAll({ type: 'window' })).filter(c => c.frameType === 'top-level'); if (l.length > 1) return { many: true }; await turn(); return { done: true }; }
+};
+self.addEventListener('message', e => { const f = ANSWER[e.data?.ask], p = e.ports[0]; if (f && p) e.waitUntil(f().then(v => p.postMessage(v), () => p.postMessage({ bad: true }))); });
 /** look for a new list; bring what changed of the things this phone already keeps; only then let it wait for the next opening */
 const refresh = () => busy ||= (async () => {
   const r = await fetch(base + 'app.json', { cache: 'no-store' }); if (!r.ok) return false; const next = await r.json(), now = await meta('now'), has = new Set(await meta('has') || []); if (now?.build === next.build) { await meta('next', null); return false; }
-  const list = Object.entries(next.files).filter(([p]) => { const u = unit(p); return u === 'core' || u === 'engines' || has.has(u); }); for (const [p, h] of list) await bring(p, h); await meta(now ? 'next' : 'now', next); return !!now;
+  const list = await lacking(next, has), of = list.reduce((n, q) => n + q[2], 0); let got = 0; for (const [p, h, b] of list) { await bring(p, h); got += b; tell({ got, of }); } await meta(now ? 'next' : 'now', next); return !!now;
 })().finally(() => { busy = null; });
 /** a new opening: the waiting version steps in, and files nobody lists any more leave */
 async function turn() { const next = await meta('next'); if (!next) return; await meta('now', next); await meta('next', null); const box = await caches.open(BOX), live = new Set(Object.values(next.files).map(key)); for (const q of await box.keys()) if (!live.has(q.url)) await box.delete(q); }
