@@ -1,20 +1,30 @@
-// موسيقى «موعد عند الشق»: لحن ليان في القناة اليسرى ولحن فادي في اليمنى وخلفية مشتركة، تبدأ معًا وتبقى متزامنة. الملفات يولّدها gen/music.py
-const PAD = .15;
-// لكل فصل: [ليان، فادي، الخلفية، العلو، السرعة، الصفاء]
-const MIX = { box: [.95, .4, .7, .98, 1, 5200], echo: [.85, .6, .7, .96, 1, 5200], song: [.45, .45, .5, 1.14, 1, 3000], light: [.75, .75, .8, .91, 1, 6000], letters: [1, .25, .7, .92, .94, 3600], scale: [.4, 1, .8, .89, .94, 3400], time: [1, 1, .6, .75, 1.03, 7500], dark: [.6, .7, 1, .85, .94, 2200], thread: [1, .7, .8, .82, 1, 6500], home: [.8, .8, .8, .87, 1, 5200], photo: [.8, .8, 1, .82, .97, 4200], last: [1, 1, 1, .76, 1, 9000] };
+// موسيقى «موعد» و«قبل الموعد»: لكل فصل مقطوعته. ليان في القناة اليسرى وفادي في اليمنى ومرافقة مستقلة، متزامنة كلها. الملفات من gen/score.py وgen/music.py
+const PAD = .15, HERE = import.meta.url;
+// لكل فصل: [المقطوعة، ليان، فادي، المرافقة، العلو، الصفاء]. تعود مقطوعات من القصة الأولى في الثانية حيث يعود معناها
+const MIX = {
+  rain: ['rain', .95, .9, 1, .92, 12000], carry: ['home', .95, .95, 1, 1, 12000], lamp: ['lamp', 1, .85, 1, 1.05, 9000], pass: ['kitchen', .95, 1, 1, .97, 12000], apart: ['apart', 1, 1, 1, 1.12, 6500], crack: ['crack', .95, 1, 1.05, 1.05, 12000],
+  box: ['duet', .95, .4, .7, .98, 5200], echo: ['duet', .85, .6, .7, .96, 5200], song: ['tape', .9, .9, .95, 1.05, 7500], light: ['glass', .95, .85, 1, .92, 12000], letters: ['apart', 1, .6, .9, 1.15, 5200], scale: ['duet', .4, 1, .8, .92, 3400],
+  time: ['glass', .8, 1, 1.05, .92, 7000], dark: ['night', .95, .9, 1, 1.08, 6500], thread: ['lamp', 1, .9, .9, 1.02, 7500], home: ['kitchen', .8, .95, .75, .95, 2600], photo: ['night', .8, 1, 1, 1.05, 4200], last: ['last', 1, 1, 1, 1, 12000]
+};
 /** snd من الهيكل. on هل الموسيقى مسموحة الآن */
 export function music(snd, base, on) {
-  let node = null, loading = null, mix = MIX.box, quiet = false; const now = () => snd.ctx.currentTime, ramp = (p, v, t = .6) => { p.cancelScheduledValues(now()); p.setTargetAtTime(v, now(), t); };
-  const get = n => fetch(new URL(`sfx/${n}.mp3`, base)).then(r => { if (!r.ok) throw Error(n); return r.arrayBuffer(); }).then(b => snd.ctx.decodeAudioData(b));
-  const level = () => on() && !quiet ? .5 * mix[3] : 0, apply = (t = 1.2) => { if (!node) return; ramp(node.all.gain, level(), on() ? t : .12); node.g.forEach((g, i) => ramp(g.gain, mix[i], t)); ramp(node.low.frequency, mix[5], t); node.src.forEach(s => ramp(s.playbackRate, mix[4], .9)); };
-  const build = ([duet, air]) => { if (!snd.ctx || snd.ctx.state === 'closed') return; const c = snd.ctx, all = c.createGain(), low = c.createBiquadFilter(), g = [0, 1, 2].map(() => c.createGain()), split = c.createChannelSplitter(2), src = [duet, air].map(b => { const s = c.createBufferSource(); s.buffer = b; s.loop = true; s.loopStart = PAD; s.loopEnd = b.duration - PAD; return s; }); all.gain.value = 0; low.type = 'lowpass'; low.frequency.value = mix[5]; g.forEach((x, i) => { x.gain.value = mix[i]; x.connect(low); }); src[0].connect(split); split.connect(g[0], 0); split.connect(g[1], 1); src[1].connect(g[2]); low.connect(all).connect(snd.out); const t = c.currentTime + .08; src.forEach(s => { s.playbackRate.value = mix[4]; s.start(t, PAD); }); node = { all, low, g, src }; apply(2.2); };
+  let node = null, want = null, mix = MIX.box, quiet = false; const now = () => snd.ctx.currentTime, ramp = (p, v, t = .6) => { p.cancelScheduledValues(now()); p.setTargetAtTime(v, now(), t); };
+  const get = n => fetch(new URL(`sfx/${n}.mp3`, HERE)).then(r => { if (!r.ok) throw Error(n); return r.arrayBuffer(); }).then(b => snd.ctx.decodeAudioData(b)), files = n => n === 'duet' ? ['duet', 'air'] : [n + '_duet', n + '_air'];
+  const level = () => on() && !quiet ? .5 * mix[4] : 0, apply = (t = 1.2) => { if (!node) return; ramp(node.all.gain, level(), on() ? t : .12); node.g.forEach((g, i) => ramp(g.gain, mix[i + 1], t)); ramp(node.low.frequency, mix[5], t); };
+  const drop = (n, t) => { if (!n) return; ramp(n.all.gain, 0, t); setTimeout(() => { n.src.forEach(s => { try { s.stop(); } catch {} }); n.all.disconnect(); }, t * 6000); };
+  const build = (name, [duet, air]) => {
+    const c = snd.ctx, all = c.createGain(), low = c.createBiquadFilter(), g = [0, 1, 2].map(() => c.createGain()), split = c.createChannelSplitter(2), pan = v => { if (!c.createStereoPanner) return low; const p = c.createStereoPanner(); p.pan.value = v; p.connect(low); return p; };
+    const src = [duet, air].map(b => { const s = c.createBufferSource(); s.buffer = b; s.loop = true; s.loopStart = PAD; s.loopEnd = b.duration - PAD; return s; }); all.gain.value = 0; low.type = 'lowpass'; low.frequency.value = mix[5]; g.forEach((x, i) => { x.gain.value = mix[i + 1]; x.connect(i < 2 ? pan(i ? .3 : -.3) : low); });
+    src[0].connect(split); split.connect(g[0], 0); split.connect(g[1], 1); src[1].connect(g[2]); low.connect(all).connect(snd.out); const t = c.currentTime + .08; src.forEach(s => s.start(t, PAD)); node = { name, all, low, g, src }; apply(1.6);
+  };
+  /** يحمّل مقطوعة الفصل وحدها، ويخفت القديمة حين تجهز الجديدة */
+  const tune = () => { const n = mix[0]; if (!on() || !snd.ctx || node?.name === n || want === n) return; want = n; Promise.all(files(n).map(get)).then(b => { if (want !== n) return; want = null; if (!snd.ctx || snd.ctx.state === 'closed' || mix[0] !== n) return tune(); drop(node, .5); node = null; build(n, b); }).catch(() => { if (want === n) want = null; }); };
   return {
-    /** بعد أول لمسة. التحميل مرة واحدة ولا يؤخر اللعب */
-    start() { if (!on() || node || loading || !snd.ctx) return; loading = Promise.all([get('duet'), get('air')]).then(build).catch(() => { loading = null; }); },
-    set() { this.start(); apply(); }, scene(kind) { mix = MIX[kind] || MIX.box; apply(); }, hush(v) { quiet = v; apply(.2); },
+    /** بعد أول لمسة. التحميل لا يؤخر اللعب */
+    start() { tune(); }, set() { tune(); apply(); }, scene(kind) { mix = MIX[kind] || MIX.box; if (want && want !== mix[0]) want = null; tune(); if (node?.name === mix[0]) apply(); }, hush(v) { quiet = v; apply(.2); },
     /** يميل إلى لحن من تحرك وحده، ويجمعهما حين يتحركان معًا */
-    lean([a, b]) { if (!node || !on()) return; const k = a === b ? [1.12, 1.12] : a ? [1.15, .5] : [.5, 1.15]; [0, 1].forEach(i => { const p = node.g[i].gain; p.cancelScheduledValues(now()); p.setTargetAtTime(mix[i] * k[i], now(), .18); p.setTargetAtTime(mix[i], now() + 1.6, 1.1); }); },
+    lean([a, b]) { if (!node || !on()) return; const k = a === b ? [1.12, 1.12] : a ? [1.15, .5] : [.5, 1.15]; [0, 1].forEach(i => { const p = node.g[i].gain; p.cancelScheduledValues(now()); p.setTargetAtTime(mix[i + 1] * k[i], now(), .18); p.setTargetAtTime(mix[i + 1], now() + 1.6, 1.1); }); },
     duck(s) { if (!node || !on()) return; const p = node.all.gain; p.cancelScheduledValues(now()); p.setTargetAtTime(level() * .22, now(), .12); p.setTargetAtTime(level(), now() + s, .9); },
-    close() { node?.src.forEach(s => { try { s.stop(); } catch {} }); node = null; }
+    close() { want = null; node?.src.forEach(s => { try { s.stop(); } catch {} }); node = null; }, get state() { return { name: node?.name, want, gain: node?.all.gain.value }; }
   };
 }
