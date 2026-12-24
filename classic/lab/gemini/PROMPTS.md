@@ -22,7 +22,13 @@ COMPOSITION: vertical 3:4. Faces, hands and all key objects between 7% and 60% o
 Correct hands with five fingers. No text, no letters, no numbers, no signature, no frame.
 ```
 OUTFIT NOW: exactly as in the references (Layan: teal shawl with cream embroidery over a cream dress. Fadi: navy coat, rust-red scarf, white collar).
-OUTFIT YOUNG: same faces and hair. Layan: ivory shawl with a thin red floral embroidery line, plain cream dress. Fadi: light brown jacket, open cream shirt, NO scarf.
+OUTFIT YOUNG (owner: Layan must NOT keep the same clothes): Fadi: light brown jacket, open cream shirt, NO scarf (ref_fadi2). Layan changes with every chapter, never a shawl:
+ ch1 (b1a b1b): long belted mustard-yellow coat, small red floral embroidery on collar and cuffs, cream dress hem below.
+ ch2 (b2a b2b): sage-green long dress, sleeves rolled to the elbow, plain cream apron.
+ ch3 (b3a b3b): long plum knitted cardigan over a simple pale long dress.
+ ch4 (b4a b4b b4c): brick-red long dress with cream embroidered yoke.
+ ch5 ch6: teal shawl as in the references (leads into the second game).
+ From the second painting of a chapter on, attach the first one as the clothes reference.
 
 ## STEP 2, after the owner approves a painting: layers
 ```
