@@ -83,7 +83,7 @@ function tick(now) {
   draw(now); if (live) wake();
 }
 /* ---------- drawing: the parts of STATUES ART R01, the shadow by code alone ---------- */
-const KIND = ['circle', 'diamond', 'triangle', 'square'], NAMES = [...KIND.flatMap(n => ['engraving_' + n, 'engraving_lit_' + n]), 'wall_01', 'wall_02', 'wall_03', 'wall_04', 'gate_frame', 'gate_bars', 'eye_open', 'eye_shut', 'lamp'], CAST = ['statue_01', 'statue_02', 'statue_03', 'statue_04'], TALL = [86, 86, 86, 86], WIDE = 48.8, FOOT = 29;
+const KIND = ['circle', 'diamond', 'triangle', 'square'], NAMES = [...KIND.flatMap(n => ['engraving_' + n, 'engraving_lit_' + n]), 'wall_01', 'wall_02', 'wall_03', 'wall_04', 'gate_frame', 'gate_bars', 'eye_open', 'eye_shut', 'lamp', 'cast'], CAST = Array.from({ length: 12 }, (_, i) => 'statue_' + i), TALL = [86, 86, 86, 86], WIDE = 48.8, FOOT = 29;
 /** who stands on which base: another company in every stage, never the same one twice in a stage */
 const who = i => (i + idx * 3 + (idx >> 2)) % CAST.length;
 const art = {}, halls = {}, walls = [], dark = [], ghost = []; let ready = false, fade = [0, 0, 0, 0], litK = [0, 0, 0, 0];
@@ -91,8 +91,8 @@ const load = n => new Promise((ok, no) => { const i = new Image(); i.onload = ()
 const sheet = (w, h, f) => { const c = document.createElement('canvas'); c.width = w; c.height = h; f(c.getContext('2d')); return c; };
 async function hall(n) { if (!halls[n]) { try { halls[n] = await load('hall_' + n); } catch { return $('ld').textContent = word('noArt'); } } wake(); }
 async function loadArt() {
-  try { await Promise.all([...NAMES, ...CAST].map(async n => { art[n] = await load(n); })); } catch { $('ld').textContent = word('noArt'); return; }
-  CAST.forEach((n, i) => { const im = art[n], w = im.width, h = im.height;
+  try { await Promise.all(NAMES.map(async n => { art[n] = await load(n); })); } catch { $('ld').textContent = word('noArt'); return; }
+  CAST.forEach((n, i) => { const w = 180, h = 317, im = art[n] = sheet(w, h, c => c.drawImage(art.cast, i % 6 * 184 + 2, (i / 6 | 0) * 321 + 2, w, h, 0, 0, w, h));
     dark[i] = sheet(w, h, c => { c.drawImage(im, 0, 0); c.globalCompositeOperation = 'source-in'; c.fillStyle = '#1b1420'; c.fillRect(0, 0, w, h); });
     ghost[i] = sheet(w, h, c => { c.drawImage(im, 0, 0); c.globalCompositeOperation = 'destination-in'; const y = h * .62, q = c.createLinearGradient(0, y - 24, 0, y + 36); q.addColorStop(0, 'rgba(0,0,0,.36)'); q.addColorStop(1, '#000'); c.fillStyle = q; c.fillRect(0, 0, w, h); }); });
   for (let i = 1; i < 5; i++) { const w = art['wall_0' + i], tint = c => sheet(w.width, w.height, q => { q.drawImage(w, 0, 0); q.globalCompositeOperation = 'multiply'; q.fillStyle = c; q.fillRect(0, 0, w.width, w.height); q.globalCompositeOperation = 'destination-in'; q.drawImage(w, 0, 0); }); walls.push([tint('#c4aa84'), tint('#9c9390')]); }
