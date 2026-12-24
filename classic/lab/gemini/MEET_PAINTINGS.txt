@@ -1,0 +1,22 @@
+NANO BANANA 3 — PAINTINGS FOR "MAWID"
+Make ONE painting per message, the one whose ID I name. Attached every time: guide_ID.png, ref_layan.png, ref_fadi.png, ref_style.png.
+
+RULES FOR EVERY PAINTING
+1. THE HEADS ARE FINAL. guide_ID.png already holds the two finished heads. Keep them exactly: same faces, eyes, hair, curls, beard, colours, size, tilt and position. Do not redraw, move, resize, turn or restyle them. Do not change their expressions.
+2. Draw everything else around those heads: necks, bodies, clothes, hands, furniture and room. Necks join the heads naturally with no visible seam. Remove the plain guide background and the thin guide line.
+3. Bodies and clothes come from ref_layan.png and ref_fadi.png. Layan: teal shawl with cream embroidery and small tassels, long cream dress with embroidered cuffs. Fadi: navy coat, rust-red scarf, white collar, brown trousers. Adult proportions that fit the size of the heads.
+4. Style exactly as ref_style.png; its large left picture is the finished model. Hand-drawn cartoon ink: dark BROWN outline of even thickness, flat colours with ONE hard-edged shadow tone, light paper grain. No gradients on skin, no glossy hair, no 3D, no painterly or photographic rendering, no rim light.
+5. Two worlds side by side. Left half: Layan's warm orange room at sunset, pink bougainvillea and a warm lantern at the top. Right half: Fadi's cold blue room at night, an olive branch and a window with the moon at the top. The colours change on a straight vertical line in the exact middle.
+6. Leave a calm strip around that middle line, 8% wide, with only plain wall or floor in it, except where the scene says something stands in the middle.
+7. Vertical 3:4, highest resolution. All hands and key objects above 70% of the height. The bottom 28% is empty calm dark floor.
+8. Correct hands with five fingers. No text, letters, numbers, signature or frame.
+
+SCENES
+m2b — Layan stands at her window and sets a single flower in a small vase on the sill with both hands, looking down at it. Fadi stands holding an old folded cream apron against himself with both hands, looking down at it. Quiet grief. No graves.
+m3b — Each sits at a small wooden table with an old reel-to-reel tape recorder on it. Layan's hand has frozen just above the switch: she has heard something. Fadi rests both hands beside his recorder and looks across at her, questioning.
+m4a — Each leans sideways toward a tall oval gilt mirror standing near the middle, one mirror on each side of the calm strip, trying to see the other. In Layan's mirror only a navy shoulder shows, in Fadi's mirror only a teal shoulder. No faces in the mirrors. Fadi's room is a small laboratory with glass flasks on a shelf.
+m5b — Layan stands holding a letter pressed to her chest with both hands, hurt but calm. Fadi sits bent forward on a low stool, forearms on his knees, a folded sheet of paper hanging from his fingers.
+m6a — Layan hugs a closed brown leather notebook to her chest with both arms. Fadi stretches one open palm toward her, asking for it, the other hand on his heart. His hand stops before the calm strip.
+m8b — Near darkness. One closed wooden door stands exactly in the middle, seen straight from the front, half warm and half cold. Layan on its left and Fadi on its right, close to it, each with one palm flat on the wood at the same height. The palms are opposite each other and do not touch. A small lamp lights her side, moonlight lights his.
+m10a — Layan tilts a wooden chair back with both hands, looking down at its legs. Fadi crouches low on his side and pulls a loose strip of brown magnetic tape from under a chair leg.
+m11a — Each leans over a small wooden table on their own side, fingertips arranging torn pieces of one photograph. The pieces show only parts of a room, no faces.

@@ -1,4 +1,5 @@
 # Nano Banana 3 — paintings for two story games
+> The «موعد» section is replaced by `MEET_PAINTINGS.txt` with `guide_*.png` (heads placed first). The «قبل الموعد» section will follow the same method.
 For the artist model. Contains story details: do not show to the owner.
 
 ## Attach every time
