@@ -157,5 +157,5 @@ export const CHAPTERS = [
 export const MEMORY = { glasses: 'نظارته', scarf: 'شالها', cup: 'كوبه', letter: 'الرسالة', page: 'الصفحة الثانية', watch: 'ساعته', photoL: 'نصف الصورة', photoR: 'النصف الآخر', book: 'دفتره', key: 'مفتاح البيت', ring: 'الخاتم', comb: 'مشطها' };
 /** يعرض حوار فصل على المسرح: part صفر قبل اللغز، وواحد بعده. ينتهي الوعد حين يفرغ الحوار أو يُتخطى */
 /** لوحة الحبر بعد كل فصلين */
-export const tell = async (host, i, part, snd) => { await talk(host, i, part, snd); if (part && i % 2 && host.isConnected) await inkArt(host, { url: new URL(`./art/ink_${i + 1}`, import.meta.url).href, step: 0, snd, go: i === CHAPTERS.length - 1 ? 'النهاية' : 'أكمل' }); };
-const talk = (host, i, part, snd) => { const c = CHAPTERS[i]; return perform(host, { title: c.name, lines: part ? c.after : c.before, dir: DIRECT[i][part], snd, base: import.meta.url, end: !!part, turn: snd?.turn, last: !!part && i === CHAPTERS.length - 1 }); };
+export const tell = async (host, i, part, snd, more) => { await talk(host, i, part, snd, more); if (part && i % 2 && host.isConnected) await inkArt(host, { url: new URL(`./art/ink_${i + 1}`, import.meta.url).href, step: 0, snd, go: i === CHAPTERS.length - 1 && !more ? 'النهاية' : 'أكمل' }); };
+const talk = (host, i, part, snd, more) => { const c = CHAPTERS[i]; return perform(host, { title: c.name, lines: part ? c.after : c.before, dir: DIRECT[i][part], snd, base: import.meta.url, end: !!part, turn: snd?.turn, more, last: !!part && i === CHAPTERS.length - 1 }); };

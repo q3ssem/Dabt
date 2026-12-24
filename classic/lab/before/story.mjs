@@ -46,5 +46,5 @@ export const sound = { quiet() {} };
 /** يعرض حوار مشهد على مسرح «موعد»: end صفر قبله وواحد بعده */
 /** لوحات الحبر الجاهزة: رقم التشابتر من صفر. ترتسم على مشاهده الثلاثة، بعد كل مشهد طبقة */
 const INKS = ['ink_1', 'ink_2', 'ink_3', 'ink_4', 'ink_5', 'ink_6'];
-export const tell = async (host, i, end, snd) => { await talk(host, i, end, snd); const k = INKS[i / PARTS | 0]; if (end && k && host.isConnected) await inkArt(host, { url: new URL('./art/' + k, import.meta.url).href, step: part(i) + 1, snd }); };
-const talk = (host, i, end, snd) => { const c = chap(i); return perform(host, { title: c.name, sub: c.scenes[part(i)], lines: LINES(i, end), dir: direct(i, end), snd, base: new URL('../meet/stage.mjs', import.meta.url), end: !!end, last: !!end && i === CHAPTERS.length * PARTS - 1, extra: { ...NEW, big: { cup: 'cup_blue', cup2: 'cup_plain' } }, quiet: v => sound.quiet(v), turn: snd?.turn }); };
+export const tell = async (host, i, end, snd, more) => { await talk(host, i, end, snd, more); const k = INKS[i / PARTS | 0]; if (end && k && host.isConnected) await inkArt(host, { url: new URL('./art/' + k, import.meta.url).href, step: part(i) + 1, snd }); };
+const talk = (host, i, end, snd, more) => { const c = chap(i); return perform(host, { title: c.name, sub: c.scenes[part(i)], lines: LINES(i, end), dir: direct(i, end), snd, base: new URL('../meet/stage.mjs', import.meta.url), end: !!end, more, last: !!end && i === CHAPTERS.length * PARTS - 1, extra: { ...NEW, big: { cup: 'cup_blue', cup2: 'cup_plain' } }, quiet: v => sound.quiet(v), turn: snd?.turn }); };
