@@ -15,6 +15,9 @@ thick = big(cv2.morphologyEx(m, cv2.MORPH_OPEN, E(4)), 26, 80); clean = (cv2.Gau
 near = cv2.distanceTransform(cv2.morphologyEx(m, cv2.MORPH_CLOSE, E(6)), cv2.DIST_L2, 5); edge = (near < 5.5).astype(np.uint8); area = (cv2.GaussianBlur(ink, (0, 0), 16) > .62).astype(np.uint8)
 keep = (cv2.dilate(thick, np.ones((3, 3))) & edge & (1 - area)) | (cv2.dilate(thick, np.ones((3, 3))) & edge & cv2.dilate(1 - area, E(15))) | fine
 line = cv2.GaussianBlur(big(keep, 22, 40).astype(np.float32), (0, 0), .7) * ink; line = np.clip(line * 1.15, 0, 1)
+# حدّ الشكل الفاتح على خلفية داكنة: لا خط له في الحبر، فيُرسم من التقاء الكتلتين
+g4 = cv2.GaussianBlur(ink, (0, 0), 4.5); gx, gy = cv2.Sobel(g4, cv2.CV_32F, 1, 0) / 8, cv2.Sobel(g4, cv2.CV_32F, 0, 1) / 8; gr = np.hypot(gx, gy); rim = ((np.abs(g4 - .52) / np.maximum(gr, 1e-4) < 1.5) & (gr > .034)).astype(np.uint8)
+rim = big(rim & (cv2.dilate((line > .4).astype(np.uint8), E(13)) == 0), 46, 60); line = np.maximum(line, np.clip(cv2.GaussianBlur(rim.astype(np.float32), (0, 0), .8) * 1.1, 0, 1))
 yy, xx = np.mgrid[:H, :W]
 for f in sys.argv[5:]: # وجه: س,ص,نصف العرض,نصف الارتفاع بالبكسل. يُرسم كاملًا من أول مرة
     u, v, rx, ry = map(float, f.split(',')); k = np.clip((1 - np.hypot((xx - u) / rx, (yy - v) / ry)) * 8, 0, 1); line = np.maximum(line, ink * k)
@@ -23,5 +26,5 @@ k = 2; q = cv2.resize(np.maximum(line, ink * .35), (W // k, H // k), interpolati
 t, _ = MCP_Geometric(.12 + 2.2 * (1 - np.clip(q * 1.6, 0, 1)) ** 2).find_costs([(int(y * (H // k - 1)), int(x * (W // k - 1)))])
 w = q.ravel() + 1e-4; o = np.argsort(t.ravel()); r = np.empty(o.size); r[o] = np.cumsum(w[o]) / w.sum(); t = (t / t.max() * .45 + r.reshape(t.shape) * .55); t = (t - t.min()) / np.ptp(t)
 sv = lambda a, f, q: Image.fromarray((a * 255).round().clip(0, 255).astype(np.uint8)).convert('RGB').save(f, quality=q, method=6)
-Image.open(C).convert('RGB').save(N + '.webp', quality=86, method=6); sv(np.hstack([ink, line]), N + '_i.webp', 76); sv(t, N + '_t.webp', 84)
+Image.open(C).convert('RGB').save(N + '.webp', quality=82, method=6); sv(np.hstack([ink, line]), N + '_i.webp', 68); sv(t, N + '_t.webp', 84)
 sv(1 - line, '/tmp/line.webp', 90); sv(1 - ink, '/tmp/ink.webp', 90); sv(t, '/tmp/t.webp', 90); print([(f, os.path.getsize(N + f) // 1024) for f in ('.webp', '_i.webp', '_t.webp')])

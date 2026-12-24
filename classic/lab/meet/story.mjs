@@ -1,6 +1,6 @@
 // قصة «موعد عند الشق»: نص الفصول وشاشة الحوار. المتكلم: L ليان، F فادي، T صوت الشريط القديم، بلا وجه. والثالث تعبير الوجه. كل فصل: قبل اللغز وبعده
 // إخراج كل حوار في direct.mjs، والمسرح الذي يعرضه في stage.mjs
-import { perform } from './stage.mjs'; import { DIRECT } from './direct.mjs';
+import { perform } from './stage.mjs'; import { inkArt } from './ink.mjs'; import { DIRECT } from './direct.mjs';
 export const CHAPTERS = [
   { name: 'الصندوق', won: 'أحسّ كل منهما بالآخر', mem: ['glasses', 'scarf'], hide: ['scratch', 'flower'], find: [
     'نظارتك مطويّة كما تركتَها.', 'شالك. ما زال فيه عطرك.', 'خدش مقوّس في الخشب. من أين جاء؟', 'زهرة يابسة. لم أقطفها أنا.'], before: [
@@ -156,4 +156,6 @@ export const CHAPTERS = [
 // find: ما يقوله الواحد حين يجد: ذكرى ليان، ذكرى فادي، المخفي عند ليان، المخفي عند فادي
 export const MEMORY = { glasses: 'نظارته', scarf: 'شالها', cup: 'كوبه', letter: 'الرسالة', page: 'الصفحة الثانية', watch: 'ساعته', photoL: 'نصف الصورة', photoR: 'النصف الآخر', book: 'دفتره', key: 'مفتاح البيت', ring: 'الخاتم', comb: 'مشطها' };
 /** يعرض حوار فصل على المسرح: part صفر قبل اللغز، وواحد بعده. ينتهي الوعد حين يفرغ الحوار أو يُتخطى */
-export const tell = (host, i, part, snd) => { const c = CHAPTERS[i]; return perform(host, { title: c.name, lines: part ? c.after : c.before, dir: DIRECT[i][part], snd, base: import.meta.url, end: !!part, turn: snd?.turn, last: !!part && i === CHAPTERS.length - 1 }); };
+/** لوحة الحبر بعد كل فصلين */
+export const tell = async (host, i, part, snd) => { await talk(host, i, part, snd); if (part && i % 2 && host.isConnected) await inkArt(host, { url: new URL(`./art/ink_${i + 1}`, import.meta.url).href, step: 0, snd, go: i === CHAPTERS.length - 1 ? 'النهاية' : 'أكمل' }); };
+const talk = (host, i, part, snd) => { const c = CHAPTERS[i]; return perform(host, { title: c.name, lines: part ? c.after : c.before, dir: DIRECT[i][part], snd, base: import.meta.url, end: !!part, turn: snd?.turn, last: !!part && i === CHAPTERS.length - 1 }); };
