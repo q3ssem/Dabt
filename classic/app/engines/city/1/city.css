@@ -23,7 +23,7 @@ main{max-width:560px;margin:auto;padding:10px 16px calc(var(--sab,0px) + 28px)}
 .list .ok svg{stroke:var(--sea)}
 .list small{color:var(--soft);font-size:13px;font-variant-numeric:tabular-nums}.list .ok small{color:var(--sea);font-weight:700}
 .list .cur small{color:var(--clay);font-weight:700}
-#play{position:fixed;inset:0;overflow:hidden;background:#222;touch-action:none}
+#play{position:fixed;inset:0;overflow:hidden;overflow:clip;background:#222;touch-action:none}
 #back{position:absolute;inset:-30px;background-size:cover;background-position:center;filter:blur(14px)}
 #sc{position:absolute;left:50%;top:0;width:430px;height:932px;transform-origin:0 0;direction:ltr}
 #sc img{position:absolute;max-width:none;pointer-events:none;-webkit-user-drag:none}
