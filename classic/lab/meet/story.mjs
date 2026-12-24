@@ -156,4 +156,4 @@ export const CHAPTERS = [
 // find: ما يقوله الواحد حين يجد: ذكرى ليان، ذكرى فادي، المخفي عند ليان، المخفي عند فادي
 export const MEMORY = { glasses: 'نظارته', scarf: 'شالها', cup: 'كوبه', letter: 'الرسالة', page: 'الصفحة الثانية', watch: 'ساعته', photoL: 'نصف الصورة', photoR: 'النصف الآخر', book: 'دفتره', key: 'مفتاح البيت', ring: 'الخاتم', comb: 'مشطها' };
 /** يعرض حوار فصل على المسرح: part صفر قبل اللغز، وواحد بعده. ينتهي الوعد حين يفرغ الحوار أو يُتخطى */
-export const tell = (host, i, part, snd) => { const c = CHAPTERS[i]; return perform(host, { title: c.name, lines: part ? c.after : c.before, dir: DIRECT[i][part], snd, base: import.meta.url, end: !!part, last: !!part && i === CHAPTERS.length - 1 }); };
+export const tell = (host, i, part, snd) => { const c = CHAPTERS[i]; return perform(host, { title: c.name, lines: part ? c.after : c.before, dir: DIRECT[i][part], snd, base: import.meta.url, end: !!part, turn: snd?.turn, last: !!part && i === CHAPTERS.length - 1 }); };

@@ -24,9 +24,9 @@ export const DIRECT = [
   [{ wide: 'scene_letters', acts: { 3: ['slide', 'paper', 'اطوِ الورقة'] } }, { paint: PAINT.m5b, acts: { 0: ['rub', 'paper', 'امسح السطر ليُقرأ'] } }],
   [{ paint: PAINT.m6a, acts: { 2: ['slide', 'book', 'افتح الصفحة المثنية'] } }, { wide: 'scene_4', acts: { 5: ['drag', 'book', 'L', 'F', 'أعد إليه دفتره'] } }],
   [{ paint: PAINT.m7a, acts: { 1: ['turn', 'clock', .5, 'حرّك العقرب'] } }, { wide: 'scene_clocks', acts: { 6: ['hold', 'candle', 'أطفئ الشمعة'] } }],
-  [{ wide: 'scene_dark', dark: 1, acts: { 1: ['seek', 'F', 'ابحث عنه بالضوء'] } }, { paint: PAINT.m8b, dark: .8, tone: [.78, .8, .84], acts: { 6: ['seek', 'L', 'ابحث عن يدها بالضوء'] } }],
+  [{ wide: 'scene_dark', dark: 1, acts: { 1: ['seek', 'F', 'ابحث عنه بالضوء'] } }, { paint: PAINT.m8b, tune: 'epic', dark: .8, tone: [.78, .8, .84], acts: { 6: ['seek', 'L', 'ابحث عن يدها بالضوء'] } }],
   [{ wide: 'scene_5', acts: { 1: ['drag', 'thread', 'L', 'F', 'مُدّ الخيط إليه'] } }, { paint: PAINT.m9b, acts: { 4: ['hold', 'thread', 'أمسك الخيط، ولا تشدّه'] } }],
   [{ paint: PAINT.m10a, acts: { 5: ['slide', 'tape', 'اسحب الشريط من تحت الكرسي'] } }, { wide: 'scene_room', acts: { 1: ['drag', 'chest', 'F', 'D', 'أعد الصندوق إلى أثره'] } }],
-  [{ paint: PAINT.m11a, acts: { 5: ['drag', 'photoL', 'L', 'F', 'أعطه القطعة'] } }, { wide: 'scene_6', acts: { 3: ['knock', 'camera', 1, 'اضغط الغالق'] } }],
-  [{ paint: PAINT.m12a, weather: 'fall', acts: { 5: ['drag', 'chest', 'F', [150, .66], 'اترك الصندوق'] } }, { paint: PAINT.m12a, paint2: PAINT.m12b, weather: 'fall', merge: 1, acts: { 2: ['hands', 'ضع يده في يدها'], 7: ['turn', 'clock', .25, 'دع العقرب يتحرّك'] } }]
+  [{ paint: PAINT.m11a, acts: { 5: ['drag', 'photoL', 'L', 'F', 'أعطه القطعة'] } }, { wide: 'scene_6', tune: 'epic', acts: { 3: ['knock', 'camera', 1, 'اضغط الغالق'] } }],
+  [{ paint: PAINT.m12a, tune: 'epic', weather: 'fall', acts: { 5: ['drag', 'chest', 'F', [150, .66], 'اترك الصندوق'] } }, { paint: PAINT.m12a, paint2: PAINT.m12b, weather: 'fall', merge: 1, acts: { 2: ['hands', 'ضع يده في يدها'], 7: ['turn', 'clock', .25, 'دع العقرب يتحرّك'] } }]
 ].map(p => p.map(d => ({ split: 1, ...d })));

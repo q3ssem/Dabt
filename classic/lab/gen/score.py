@@ -54,6 +54,12 @@ ney = lambda f, d, v: held(f, d, v, [(1, 1), (2, .34), (3, .12), (4, .05)], .13,
 cello = lambda f, d, v: held(f, d, v, SAW, .11, .22, (5.2, 11), .012, 1500, (-2, 3))
 violin = lambda f, d, v: held(f, d, v, SAW, .08, .18, (5.6, 13), .015, 3000, (-2.5, 2))
 pad = lambda f, d, v, cut=1100: held(f, d, v, SAW, min(1.1, d * .4), min(1.3, d * .5), (3.1, 4), 0, cut, (-9, -3, 4, 10))
+def choir(f, d, v):
+    x = held(f, d, 1, SAW, .22, .4, (4.8, 15), .02, 5000, (-11, -5, 0, 6, 12)); return nz(sum(g * bp(x, a, b) for a, b, g in ((560, 800, 1), (1000, 1250, .55), (2500, 3100, .2))) + .35 * lp(x, 500), v)
+horn = lambda f, d, v: held(f, d, v, [(1, 1), (2, .8), (3, .55), (4, .34), (5, .2), (6, .12), (7, .07)], .09, .2, (4.4, 6), .01, 1500, (-2, 2))
+def soar(f, d, v): a = violin(f, d, 1); b = violin(f / 2, d, .6); c = choir(f, d, .55); n = max(map(len, (a, b, c))); return nz(sum(np.pad(x, (0, n - len(x))) for x in (a, b, c)), v)
+def deep(f, d, v): a = horn(f, d, 1); b = cello(f, d, .8); n = max(len(a), len(b)); return nz(np.pad(a, (0, n - len(a))) + np.pad(b, (0, n - len(b))), v)
+ARC = np.array([.34, .36, .42, .46, .5, .52, .56, .6, .62, .66, .7, .74, .78, .84, .9, .94, 1, 1, 1, .98, .98, .96, .9, .62])
 def thump(f0, f1, sec, v, click=.2):
     t = np.arange(int(SR * sec)) / SR; return nz(np.sin(2 * np.pi * np.cumsum(f1 + (f0 - f1) * np.exp(-t * 38)) / SR) * np.exp(-t * 9 / sec * .6) + click * bp(R.normal(0, 1, len(t)), 700, 3000) * np.exp(-t * 90), v)
 def burst(a, b, k, v, sec=.16): t = np.arange(int(SR * sec)) / SR; return nz(bp(R.normal(0, 1, len(t)), a, b) * np.exp(-t * k) * np.clip(t / .002, 0, 1), v)
@@ -112,6 +118,14 @@ def dawn(T, B, c):
     for b in range(B):
         r, u = chord(c[b % 16]); g = .7 + .3 * min(1, b / 8); [T.air(pad(hz(n), 4.6 * T.beat, .15 * g, 1500), b * 4, p) for n, p in zip(u + [u[0] + 12], (-.7, -.2, .2, .7))]; T.air(cello(hz(r + 12), 4 * T.beat, .26 * g), b * 4); [T.air(harp(hz(([r + 24] + u + [u[0] + 12, u[1] + 12])[i % 6]), 1, .2), b * 4 + i * .5, -.7 + i * .2) for i in range(8)]
         if b >= 8: [T.air(thump(120, 60, .4, .22, .05), b * 4 + t) for t in (0, 2)]
+def epic(T, B, c):
+    for b in range(B):
+        r, u = chord(c[b]); g = ARC[b]; full = b >= 16; mid_ = b >= 8
+        [T.air(pad(hz(n), 4.8 * T.beat, .16 * g, 700 + 1300 * g), b * 4, p) for n, p in zip(u + [u[0] - 12, u[2] - 12], (-.8, 0, .8, -.4, .4))]; T.air(cello(hz(r + 12), 4 * T.beat, .3 * g), b * 4); [T.air(choir(hz(n), 4.3 * T.beat, .1 * g), b * 4, p) for n, p in zip(u, (.6, -.6, 0))]
+        if mid_: [T.air(oud(hz(n), .4, .2 * g), b * 4 + i * .5, (-.35, .35)[i % 2]) for i, n in enumerate([r + 24, u[0], u[1], u[0], u[2], u[0], u[1], r + 24])]
+        for t, a in ((0, 1),) + (((2.5, .55), (3, .8)) if mid_ else ()) + (((1.5, .5), (2, .7), (3.5, .6), (3.75, .5)) if full else ()): T.air(thump(88, 41, 1.1, .62 * g * a, .06), b * 4 + t); T.air(thump(170, 90, .5, .2 * g * a, .25), b * 4 + t, .3)
+        if b % 8 == 7: [T.air(burst(300, 2600, 9, .05 * g * (i + 1) / 8, .4), b * 4 + 2 + i * .25, -.5 + i * .14) for i in range(8)]
+        if b in (8, 16): n = int(SR * 3.6); t = np.arange(n) / SR; T.air(nz(bp(R.normal(0, 1, n), 2500, 12000) * np.exp(-t * 1.5) * np.clip(t / .02, 0, 1), .13 * g), b * 4, 0)
 V = {  # الاسم: [السرعة، النبضات في المقياس، ليان، فادي، التتابع، آلة ليان، آلة فادي، المرافقة، تبادل الدورين في دورة ثانية، [رنين الصوتين، رنين المرافقة، مدته]]
  'rain': [126, 3, '''A4:1 D5:1 E5:1|F#5:2 A5:1|B5:1.5 A5:.5 G5:1|E5:2 -:1|A4:1 D5:1 E5:1|F#5:1 D5:1 B4:1|E5:1.5 F#5:.5 G5:1|E5:2 C#5:1|D5:1 G5:1 B5:1|A5:1.5 G5:.5 E5:1|F#5:1 A5:1 C#6:1|B5:2 F#5:1|G5:1 F#5:1 E5:1|C#5:1 E5:1 G5:1|F#5:1.5 E5:.5 D5:1|D5:2 -:1''',
    '''F#4:2 A4:1|D4:2 F#4:1|G4:1 B4:1 D5:1|C#5:1 A4:1 G4:1|F#4:2 A4:1|D4:1 F#4:1 B4:1|G4:2 B4:1|A4:1 G4:1 E4:1|B4:2 G4:1|C#5:2 A4:1|A4:2 F#4:1|D4:1 F#4:1 B4:1|B4:1 A4:1 G4:1|E4:2 A4:1|A4:2 F#4:1|F#4:1 E4:1 A3:1''', 'D D G A D Bm Em A G A F#m Bm Em A D D', qanun, clar, rain, 1, [.3, .22, 1.8]],
@@ -130,6 +144,8 @@ V = {  # الاسم: [السرعة، النبضات في المقياس، ليا
    'A3:1 -:1 E4:1 -:1|F3:1 -:1 C4:1 A3:1|C4:1 -:1 G3:1 -:1|G3:1 B3:1 D4:2|A3:1 -:1 E4:1 C4:1|F3:1 A3:1 C4:2|D4:1 -:1 A3:1 F3:1|E3:1 G#3:1 B3:2|F3:1 C4:1 A3:2|G3:1 D4:1 B3:2|E3:1 B3:1 G3:2|A3:1 E4:1 C4:2|D4:1 F4:1 A3:2|C4:1 A3:1 F3:2|E3:1 B3:1 D4:2|C4:1 B3:1 A3:2', 'Am F C G Am F Dm E F G Em Am Dm F E Am', qanun, guitar, ticks, 0, [.4, .34, 2.8]],
  'night': [56, 4, '-:2 B4:2|E5:1.5 F5:.5 E5:2|C5:1 A4:3|-:1 B4:3|C5:1 E5:1 A5:2|G5:1.5 F5:.5 E5:2|D5:1 F5:1 A4:2|B4:4|-:1 G5:1 E5:2|F5:1.5 E5:.5 D5:2|C5:2 A4:2|B4:3 -:1',
    'E3:4|-:2 G3:2|A3:2 F3:2|E3:1 F3:1 G3:2|A3:4|B3:2 G3:2|F3:2 D3:2|E3:4|C4:2 G3:2|A3:2 F3:2|F3:1 G3:1 A3:2|G3:1 F3:1 E3:2', 'Em Em F Em Am Em Dm Em C Dm F Em', ney, cello, drone, 0, [.55, .42, 3.8]],
+ 'epic': [84, 4, '-:4|-:4|A4:1 D5:1 E5:1 F5:1|E5:2 C5:2|D5:1.5 Bb4:.5 G4:2|A4:4|D5:2 F5:2|E5:3 -:1|A4:1 D5:1 E5:1 F5:1|F5:2 D5:2|A5:1.5 G5:.5 F5:2|G5:3 E5:1|Bb5:1.5 A5:.5 G5:2|F5:1 Bb5:1 D6:2|C#6:2 A5:2|E5:4|F5:1 Bb5:1 C6:1 D6:1|E6:2 C6:2|D6:1.5 C6:.5 A5:2|C6:1 A5:1 F5:2|D6:2 Bb5:2|F6:1.5 D6:.5 Bb5:2|E6:2 C#6:2|A5:4',
+   'D3:2 A3:2|Bb2:2 F3:2|F3:2 C4:2|C3:2 G3:2|G3:2 D4:2|D4:1 C4:1 A3:2|Bb3:2 F3:2|A3:2 C#4:2|D4:3 A3:1|Bb3:2 D4:2|C4:2 A3:2|G3:2 C4:2|D4:2 Bb3:2|F4:2 D4:2|E4:2 C#4:2|A3:2 E3:2|D4:2 F4:2|E4:2 G4:2|F4:2 D4:2|A3:2 C4:2|G3:2 D4:2|D4:2 F4:2|E4:2 A3:2|C#4:2 A3:2', 'Dm Bb F C Gm Dm Bb A Dm Bb F C Gm Bb A A Bb C Dm F Gm Bb A A', soar, deep, epic, 0, [.44, .3, 3.2]],
  'last': [80, 4, HUM + 'D5:4', HUM2 + 'A3:1 D4:1 F#4:2', HC + 'D', qanun, felt, dawn, 0, [.42, .34, 3]],
 }
 rms = lambda x: np.sqrt((x ** 2).mean())
@@ -138,6 +154,7 @@ def render(name):
     play(T, 'L', A, il, beats=beats); play(T, 'F', F, jf, shift=.02, beats=beats)
     if swap: play(T, 'F', A, jf, shift=B * beats, oct=-12, beats=beats); play(T, 'L', F, il, shift=B * beats, oct=12, v=.45, beats=beats)
     if name == 'last': play(T, 'L', A[len(A) // 2:], violin, v=.3, beats=beats)
+    if name == 'epic': t = np.arange(T.N) / SR / T.beat / 4; e = np.interp(t, np.arange(24) + .5, ARC ** .8); T.b['L'] *= e; T.b['F'] *= e
     air(T, n, c); [T.room(k, wl, sec) for k in 'LF']; T.room('Al', wa, sec); T.room('Ar', wa, sec * 1.03); b = T.b; q = max(rms(b['Al']), rms(b['Ar'])); b['L'] *= .088 / rms(b['L']); b['F'] *= .086 / rms(b['F']); b['Al'] *= .07 / q; b['Ar'] *= .07 / q
     if name == 'apart': b['L'] *= .82; b['F'] *= .82
     g = max(1, *(np.abs(x).max() / .9 for x in b.values())); b = {k: x / g for k, x in b.items()}; W = lambda x: np.concatenate([x[-PAD:], x, x[:PAD]])
