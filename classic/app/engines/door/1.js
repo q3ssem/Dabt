@@ -18,9 +18,12 @@
   const held = p => { if (top) return null; try { return parent.__held?.(new URL(p, location.href).href) || null; } catch { return null; } };
   const src = Object.getOwnPropertyDescriptor(HTMLImageElement.prototype, 'src'), want = new WeakMap(), net = self.fetch.bind(self);
   /* what is still on its way: pictures asked for, and whatever the game said it cannot begin without */
-  const pend = new Set(), owed = new Set(), track = i => { if (pend.has(i)) return; pend.add(i); const off = () => pend.delete(i); i.addEventListener('load', off, { once: true }); i.addEventListener('error', off, { once: true }); };
-  /** everything asked for has come; nothing is waited for longer than twenty seconds */
-  const drawn = () => new Promise(ok => { const t = R.now(); let calm = 0; const look = () => { calm = pend.size || owed.size ? 0 : calm + 1; calm > 2 || R.now() - t > 20000 ? ok() : R.set(look, 16); }; look(); });
+  const pend = new Set(), owed = new Set(), lost = new Set(), track = i => { lost.delete(i); if (pend.has(i)) return; pend.add(i); const off = e => { if (!pend.delete(i)) return; came++; if (e.type === 'error') lost.add(i); }; i.addEventListener('load', off, { once: true }); i.addEventListener('error', off, { once: true }); };
+  /** a picture brought early for the stage after this one stands nowhere and nobody listens to it: this stage does not wait for it */
+  const needed = i => i.isConnected || i.onload || i.ours, some = s => [...s].some(needed); let came = 0;
+  const life = () => { try { return came + (top ? 0 : parent.__bytes || 0); } catch { return came; } };
+  /** true when everything asked for has come, false when nothing at all has moved for twenty seconds. Time asleep in the background is not counted */
+  const drawn = () => new Promise(ok => { let calm = 0, still = 0, t = R.now(), seen = life(); const look = () => { const n = R.now(), l = life(); still = l === seen ? still + Math.min(n - t, 100) : 0; t = n; seen = l; calm = some(pend) || owed.size ? 0 : calm + 1; if (calm > 2) ok(true); else if (still > 20000) ok(false); else R.set(look, 16); }; look(); });
   Object.defineProperty(HTMLImageElement.prototype, 'src', { ...src, set(v) { track(this); const h = held(v); if (h && h.then) { want.set(this, v); h.then(u => { if (want.get(this) === v) src.set.call(this, u || v); }, () => src.set.call(this, v)); } else { want.delete(this); src.set.call(this, h || v); } } });
   self.fetch = (p, o) => { const h = typeof p === 'string' && !o ? held(p) : null; return h ? Promise.resolve(h).then(u => net(u || p)) : net(p, o); };
 
@@ -91,20 +94,23 @@
     /** pictures a round cannot begin without: a round played again waits for them, as the player did */
     after(p) { const w = Promise.resolve(p).catch(() => {}); waits.push(w); owed.add(w); w.then(() => owed.delete(w)); return p; },
     /** the game stands ready behind its door */
-    ready() { const go = () => { up = true; send('ready', { ms: Math.round(R.now() - born) }); }; pend.size || owed.size ? drawn().then(go) : go(); },
-    /** a stage was opened: if its pictures take more than a moment, the app shows the game's sign until they are all here */
-    busy() { if (!up || top || driven) return; const n = ++turnNo; R.set(() => { if (n !== turnNo || !pend.size && !owed.size) return; send('busy', { v: true }); drawn().then(() => { if (n === turnNo) send('busy', { v: false }); }); }, 140); },
+    ready() { const go = () => { up = true; send('ready', { ms: Math.round(R.now() - born) }); }, all = came => (came && !some(lost)) || top || driven || hand ? go() : fail(Error('لم تصل كل صور اللعبة'), 'late'); some(pend) || owed.size ? drawn().then(all) : all(true); },
+    /** a stage was opened: if its pictures take more than a moment, the app shows the game's sign until they are all here. If one of them cannot come, the app says so and offers to open the game again: a stage is never shown with a hole in it */
+    busy() {
+      if (!up || top || driven) return; const n = ++turnNo; lost.clear();
+      R.set(async () => { if (n !== turnNo) return; let came = true; if (some(pend) || owed.size) { if (!signed) { signed = true; send('busy', { v: true }); } came = await drawn(); } if (n !== turnNo) return; if (!came || some(lost)) return fail(Error('لم تصل كل صور المرحلة'), 'late'); if (signed) { signed = false; send('busy', { v: false }); } }, 140);
+    },
     /** a round or a stage begins: new dice, a fresh page in the black box. open is all that is needed to begin it again */
     take(open = {}, look) {
       const r = init?.replay; if (hand && !driven) { driven = true; Element.prototype.setPointerCapture = () => {}; /* a finger played back is not one the phone knows */ T = r ? r.t0 : 10070; } else clock();
       seed = r && !told ? r.seed : hand ? +q.get('seed') || 11 : (R.rnd() * 2 ** 32) >>> 0; told = 1; t0 = T; a = die(seed); b = die(seed ^ 0x9e3779b9); base = tid; log = []; size = 0; full = false;
       take = { open: copy(open), save: saved, settings: copy(door.settings), look: look || null, ver: init?.card?.ver || '', ...init?.fault ? { fault: 1 } : {} }; if (r && r.log !== undefined && !r.on) { r.on = 1; R.set(() => again(r.log ? r.log.split(',') : [], r.speed ?? 1), 30); }
     },
-    result(v) { send('result', { v: copy(v) }); }, /** a picture for a style: from memory when it is there */ url(p) { const h = held(p); if (typeof h === 'string') return h; new Image().src = p; /* counted among what is on its way */ return p; }, measure(name, v) { send('measure', { name, v: copy(v) }); }, exit() { send('exit'); },
+    result(v) { send('result', { v: copy(v) }); }, /** a picture for a style: from memory when it is there */ url(p) { const h = held(p); if (typeof h === 'string') return h; const i = new Image(); i.ours = 1; i.src = p; /* counted among what is on its way */ return p; }, measure(name, v) { send('measure', { name, v: copy(v) }); }, exit() { send('exit'); },
     on(type, f) { (calls[type] ||= []).push(f); }, step: hand ? step : undefined, get box() { return box(); }, get pace() { return { ...pace }; },
     init: null
   };
-  let up = false, turnNo = 0, open; door.init = new Promise(r => { open = v => { if (init) return; init = v; saved = copy(v.save); Object.assign(door.settings, v.settings, hand ? { muted: true, haptics: false } : {}); wear(door.settings).then(() => r(v)); }; });
+  let up = false, turnNo = 0, signed = false, open; door.init = new Promise(r => { open = v => { if (init) return; init = v; saved = copy(v.save); Object.assign(door.settings, v.settings, hand ? { muted: true, haptics: false } : {}); wear(door.settings).then(() => r(v)); }; });
   const solo = async () => { let card = {}; try { card = await (await fetch('card.json')).json(); } catch {} const given = k => { try { return hand && JSON.parse(q.get(k)); } catch { return null; } }; open({ save: given('save'), settings: given('set') || {}, open: given('open') || undefined, look: q.get('look') || undefined, card, alone: true }); };
   addEventListener('message', e => { const m = e.data; if (e.source !== parent || top || !m || m.core !== 1) return; if (m.type === 'init') open(m); else if (m.type === 'settings') { if (!driven) { note(`s${b36(clock())}.${encodeURIComponent(JSON.stringify(m.v))}`); settle(m.v); } } else if (m.type === 'pause' || m.type === 'resume') tell(m.type); else if (m.type === 'close') { tell('close'); send('bye', { pace: { ...pace } }); } });
   if (top) solo(); else { send('hello'); R.set(() => { if (!init) solo(); }, 4000); }

@@ -157,7 +157,7 @@ export default async function enter(stages, text, { save, open: want, card }) {
   $('hm').innerHTML = SVG('M4 11l8-7 8 7v9h-5v-6H9v6H4z'); $('hm').onclick = () => { snd.stop(); door.exit(); };
   $('ls').onclick = () => pick($('pk').hidden); $('cl').onclick = () => pick(false); $('nx').onclick = () => open(idx + 1); $('ag').onclick = () => open(idx);
   $('mu').onclick = () => { door.set('muted', !door.settings.muted); if (!door.settings.muted) { snd.wake(); snd.settle(1); } }; $('th').onclick = () => door.set('theme', night() ? 'light' : 'dark');
-  door.on('settings', () => { const n = night(); if (door.settings.muted) snd.stop(); theme(); hud(); if (n !== night() && ready) hall(night() ? 'night' : 'day'); wake(); }); door.on('close', () => { quit(); snd.stop(); });
+  door.on('settings', () => { const n = night(); if (door.settings.muted) snd.stop(); theme(); hud(); if (n !== night() && ready) { door.after(hall(night() ? 'night' : 'day')); door.busy(); } wake(); }); door.on('close', () => { quit(); snd.stop(); });
   for (const e of ['pointerup', 'touchend', 'click']) addEventListener(e, () => snd.wake(), { capture: true, passive: true }); addEventListener('resize', fit); document.addEventListener('visibilitychange', () => { if (document.hidden) snd.stop(); });
   theme(); const come = door.after(loadArt()); await document.fonts?.load('700 16px T', word('help')).catch(() => {}); const h = want ? null : sv.half?.i === sv.last ? sv.half : null; if (want) open(want.stage, want.from ? structuredClone(want.from) : undefined); else if (h && STAGES[h.i]) open(h.i, structuredClone(h)); else open(Math.min(STAGES.length - 1, sv.last || 0)); fit(); if (!h) say(word('help'), 4200);
   await come; door.ready();
