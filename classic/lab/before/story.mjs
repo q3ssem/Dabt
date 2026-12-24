@@ -1,6 +1,6 @@
 // «قبل الموعد»: النص المعتمد في STORY_AR.md، موزّعًا على ثلاثة مشاهد لكل فصل. before للفصل قبل المشهد الأول، وafter بعد الثالث، كما اعتُمدا حرفيًا.
 // mid حوار قصير بين المشاهد، وfind ما يقوله الواحد حين يجد شيئًا، وهما إضافة تملأ الفصل ولا تغيّر النص. المتكلم: L ليان، F فادي، N الراوي، T الشريط
-import { perform } from '../meet/stage.mjs'; import { direct } from './direct.mjs'; import { NEW } from './sketch.mjs';
+import { inkArt } from '../meet/ink.mjs'; import { perform } from '../meet/stage.mjs'; import { direct } from './direct.mjs'; import { NEW } from './sketch.mjs';
 export const CHAPTERS = [
   { name: 'نصف المظلّة', scenes: ['أول المطر', 'خلف الزاوية', 'باب المخبز'], won: ['الخطوتان صارتا واحدة', 'بقي شارع واحد', 'وصلا، ونصفهما مبلّل'],
     tip: ['تحرّكا تحت المظلّة معًا، ولا تتباعدا أكثر من خطوة', 'البركة تُفسد قماش ليان، وفادي لا يمرّ تحت السقيفة', 'خذا ما سقط، ثم قفا عند باب المخبز'],
@@ -44,4 +44,7 @@ const LINES = (i, end) => { const c = chap(i), p = part(i); return end ? p === P
 /** app يضع هنا ما يُسكت الموسيقى: بعد «طقّة.» صمت كامل */
 export const sound = { quiet() {} };
 /** يعرض حوار مشهد على مسرح «موعد»: end صفر قبله وواحد بعده */
-export const tell = (host, i, end, snd) => { const c = chap(i); return perform(host, { title: c.name, sub: c.scenes[part(i)], lines: LINES(i, end), dir: direct(i, end), snd, base: new URL('../meet/stage.mjs', import.meta.url), end: !!end, last: !!end && i === CHAPTERS.length * PARTS - 1, extra: { ...NEW, big: { cup: 'cup_blue', cup2: 'cup_plain' } }, quiet: v => sound.quiet(v), turn: snd?.turn }); };
+/** لوحات الحبر الجاهزة: رقم التشابتر من صفر. ترتسم على مشاهده الثلاثة، بعد كل مشهد طبقة */
+const INKS = { 0: 'ink_1' };
+export const tell = async (host, i, end, snd) => { await talk(host, i, end, snd); const k = INKS[i / PARTS | 0]; if (end && k && host.isConnected) await inkArt(host, { url: new URL('./art/' + k, import.meta.url).href, step: part(i) + 1, snd }); };
+const talk = (host, i, end, snd) => { const c = chap(i); return perform(host, { title: c.name, sub: c.scenes[part(i)], lines: LINES(i, end), dir: direct(i, end), snd, base: new URL('../meet/stage.mjs', import.meta.url), end: !!end, last: !!end && i === CHAPTERS.length * PARTS - 1, extra: { ...NEW, big: { cup: 'cup_blue', cup2: 'cup_plain' } }, quiet: v => sound.quiet(v), turn: snd?.turn }); };
