@@ -38,7 +38,7 @@ $('next').onclick = () => play(ix + 1); $('again').onclick = () => { delete D.mi
 /** begin: the puzzle (cover, create), its stages and its words */
 export async function start({ look, stages, text }) {
   const { save, card = {}, open } = await door.init, safe = door.settings.safe || [0, 0]; root.style.setProperty('--sat', `max(env(safe-area-inset-top),${safe[0]}px)`); root.style.setProperty('--sab', `max(env(safe-area-inset-bottom),${safe[1]}px)`);
-  STAGES = stages; X = { id: card.id, name: card.name, ...text }; D = save || {}; D.done ||= {}; pickTheme(); G = (await look()).default;
+  STAGES = stages; X = { id: card.id, name: card.name, ...text }; D = save || {}; if (X.set && D.set !== X.set) { /* the puzzle has new stages: what was done in the old ones is put aside */ const old = D.done && Object.keys(D.done).length ? D.done : D.first; D = { set: X.set, done: {} }; if (old) D.first = old; if (save) put(); } D.done ||= {}; pickTheme(); G = (await look()).default;
   door.on('settings', () => { const n = night(); pickTheme(); if (n === night()) return; if ($('play').hidden) list(); else if (R && !over) play(ix); }); door.on('close', leave);
   await document.fonts?.load('700 16px T', 'ا').catch(() => {}); if (open?.stage !== undefined) play(open.stage); else list(); door.ready();
   self.__game = { play, list, fx, get R() { return R; }, get D() { return D; } };

@@ -1,3 +1,3 @@
 /* the pieces of this puzzle */
-canvas.pipes{position:absolute;left:35px;top:172px;width:360px;height:560px;z-index:3;touch-action:none}
+canvas.pipes{position:absolute;left:35px;top:172px;width:360px;height:620px;z-index:3;touch-action:none}
 [data-t=night] canvas.pipes{filter:brightness(.92)}

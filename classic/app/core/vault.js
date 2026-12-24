@@ -5,7 +5,7 @@ const label = (c, d) => { const l = c.label; if (!l || !d) return ''; if (l.coun
 const plain = v => !!v && typeof v === 'object' && !Array.isArray(v);
 /** the joined progress of one game, or null when the one that comes adds nothing */
 const grow = (c, now, s) => {
-  const l = c.label || {}, b = s.data, k = l.count || l.level; if (l.count ? !plain(b[k]) : k && !(b[k] >= 0)) return null; if (!now) return b; const a = now.data;
+  const l = c.label || {}, b = s.data, k = l.count || l.level; if (l.count ? !plain(b[k]) : k && !(b[k] >= 0)) return null; if (!now) return b; if (s.v < now.v) return null; /* from before the game was made anew */ const a = now.data;
   if (l.count) { if (now.v !== s.v || a.set !== b.set) return Object.keys(b[k]).length > Object.keys(a[k] || {}).length ? b : null; const more = Object.entries(b[k]).filter(([i]) => !(i in (a[k] || {}))); return more.length ? { ...b, ...a, [k]: { ...a[k], ...Object.fromEntries(more) } } : null; }
   return b[k] > (a[k] || 0) ? b : null;
 };
