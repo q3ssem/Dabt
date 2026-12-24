@@ -1061,7 +1061,10 @@ async function enter(stages, text, { save, open: want, card }) {
     if (door2.settings.muted) snd.stop();
     theme();
     hud();
-    if (n !== night() && ready) hall(night() ? "night" : "day");
+    if (n !== night() && ready) {
+      door2.after(hall(night() ? "night" : "day"));
+      door2.busy();
+    }
     wake();
   });
   door2.on("close", () => {
@@ -1074,7 +1077,7 @@ async function enter(stages, text, { save, open: want, card }) {
     if (document.hidden) snd.stop();
   });
   theme();
-  const come = loadArt();
+  const come = door2.after(loadArt());
   await document.fonts?.load("700 16px T", word("help")).catch(() => {
   });
   const h = want ? null : sv.half?.i === sv.last ? sv.half : null;
@@ -1083,7 +1086,7 @@ async function enter(stages, text, { save, open: want, card }) {
   else open(Math.min(STAGES.length - 1, sv.last || 0));
   fit();
   if (!h) say(word("help"), 4200);
-  if (want) await come;
+  await come;
   door2.ready();
   self.__game = { get ready() {
     return ready && !!halls[night() ? "night" : "day"];

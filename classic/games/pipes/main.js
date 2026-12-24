@@ -210,7 +210,7 @@ var init_look_modern = __esm({
             if (Math.random() < 0.04) fx.add({ x: X + x / K, y: Y - oy + y / K, vx: D[d][1] * 30, vy: D[d][0] * 30, g: 200, r: 2.2, life: 0.5, col: "#a9f0ec" });
           }
           st.houses.forEach((i, j) => {
-            const on = wet.has(i) && now > at[i] + STEP, d = [1, 2, 4, 8].indexOf(m[i]), S = 47 * K, x = ((i % 6 + 0.5) * C - D[d][1] * 4) * K, y = (((i / 6 | 0) + 0.5) * C - D[d][0] * 4 + oy) * K;
+            const on = wet.has(i) && now > at[i] + STEP, d = [1, 2, 4, 8].indexOf(m[i]), S = 56 * K, x = ((i % 6 + 0.5) * C - D[d][1] * 4) * K, y = (((i / 6 | 0) + 0.5) * C - D[d][0] * 4 + oy) * K;
             g.drawImage(I[`h_${COL[(j + idx) % 8]}_${on ? "wet" : "dry"}`], x - S / 2, y - S / 2, S, S);
             if (on && !still()) {
               const f = (now / 1500 + j * 0.3) % 1;

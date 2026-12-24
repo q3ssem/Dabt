@@ -4,7 +4,13 @@ const meta = async (n, v) => { const c = await caches.open(META); if (v === unde
 const hash = async b => [...new Uint8Array(await crypto.subtle.digest('SHA-256', b))].map(v => v.toString(16).padStart(2, '0')).join('').slice(0, 12);
 /** fetch one file and keep it under its own hash; a file that is not what the list says is refused */
 const flying = new Map(), bring = (path, want) => { const k = path + want; if (!flying.has(k)) flying.set(k, fetchOne(path, want).finally(() => flying.delete(k))); return flying.get(k); };
-async function fetchOne(path, want) { const box = await caches.open(BOX); if (want && await box.match(key(want))) return; const r = await fetch(base + path, { cache: 'reload' }); if (!r.ok) throw Error(path); const b = await r.arrayBuffer(), h = await hash(b); if (want && h !== want) throw Error('تغيّر أثناء التنزيل ' + path); await box.put(key(h), new Response(b, { headers: { 'content-type': r.headers.get('content-type') || 'application/octet-stream' } })); return h; }
+/** while the bytes come the page is told, once a second at most; a request silent for eight seconds, with nothing else moving, is let go so that the next try is a new one */
+const SILENT = 8000; let beat = 0, told = 0; const moved = () => { beat = performance.now(); if (beat - told < 1000) return; told = beat; self.clients.matchAll({ type: 'window' }).then(l => l.forEach(c => c.postMessage({ moved: true }))); };
+async function pull(url) {
+  const cut = new AbortController(), t0 = performance.now(); let t = 0; const look = () => { const left = SILENT - (performance.now() - Math.max(t0, beat)); if (left <= 0) return cut.abort(); t = setTimeout(look, left + 20); }; look();
+  try { const r = await fetch(url, { cache: 'reload', signal: cut.signal }); if (!r.ok) throw Error(url); moved(); if (!r.body?.getReader) return [r, await r.arrayBuffer()]; const g = r.body.getReader(), parts = []; for (let q; !(q = await g.read()).done;) { moved(); parts.push(q.value); } return [r, await new Blob(parts).arrayBuffer()]; } finally { clearTimeout(t); }
+}
+async function fetchOne(path, want) { const box = await caches.open(BOX); if (want && await box.match(key(want))) return; const [r, b] = await pull(base + path), h = await hash(b); if (want && h !== want) throw Error('تغيّر أثناء التنزيل ' + path); await box.put(key(h), new Response(b, { headers: { 'content-type': r.headers.get('content-type') || 'application/octet-stream' } })); return h; }
 const unit = p => p.startsWith('games/') || p.startsWith('beta/') ? p.split('/').slice(0, 2).join('/') : p.startsWith('engines/') ? 'engines' : 'core';
 let busy = null;
 /** look for a new list; bring what changed of the things this phone already keeps; only then let it wait for the next opening */
