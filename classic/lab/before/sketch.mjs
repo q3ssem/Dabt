@@ -1,5 +1,5 @@
 // رسم مؤقت بالكود للأشياء التي ليست في رسم «موعد» بعد. كل شيء في مربع ±14 حول الصفر.
-import { memory } from '../meet/parts.mjs';
+import { memory } from '../meet/parts.mjs'; import { put } from './art.mjs';
 const p = (g, d, f, s, w = 1.6) => { const q = new Path2D(d); if (f) { g.fillStyle = f; g.fill(q); } if (s) { g.strokeStyle = s; g.lineWidth = w; g.stroke(q); } }, K = '#3a2210', disc = (g, x, y, z, f, s = K, w = 1.5) => { g.fillStyle = f; g.strokeStyle = s; g.lineWidth = w; g.beginPath(); g.arc(x, y, z, 0, 7); g.fill(); g.stroke(); };
 export const NEW = {
   cloth: g => { p(g, 'M-12-10L11-12L12 10Q4 13-1 10Q-7 8-11 12Z', '#fbf1dc', K); p(g, 'M-7 5Q0-9 7 4M-4 0Q-8-3-6-6M4-1Q8-4 6-7', null, '#c2382e', 2); disc(g, 0, -4, 2.4, '#c2382e', '#7d1f18', 1); },
@@ -17,5 +17,7 @@ export const NEW = {
   camera: g => { p(g, 'M-13-6L-7-6L-5-10L5-10L7-6L13-6L13 10L-13 10Z', '#3d434a', K); p(g, 'M-13-2L13-2L13 5L-13 5Z', '#8a6a4a', K, 1); disc(g, 0, 2, 6.600, '#cfd6da'); disc(g, 0, 2, 4, '#2b3f58', K, 1); disc(g, -1.300, .7, 1.100, '#fff', '#fff', .4); },
   chest: g => { p(g, 'M-13-2Q-13-11 0-11Q13-11 13-2Z', '#9a5a30', K); p(g, 'M-13-2L13-2L13 11L-13 11Z', '#7d4522', K); p(g, 'M-6-9Q0-4 6-9', null, '#f2cf95', 1.8); disc(g, 0, 0, 2.200, '#e6b94c', K, 1); }
 };
-export const thing = (g, n, x, y, z = 1) => { if (!NEW[n]) return memory(g, n, x, y, z); g.save(); g.translate(x, y); g.scale(z, z); g.lineCap = g.lineJoin = 'round'; g.shadowColor = 'rgba(0,0,0,.35)'; g.shadowBlur = 3; g.shadowOffsetY = 1.5; NEW[n](g); g.restore(); };
+const MEM = { cup: 'cup_blue', cup2: 'cup_plain' };
+/** الرسم المعتمد أولًا، والرسم بالكود أعلاه احتياط حتى يُحمّل */
+export const thing = (g, n, x, y, z = 1) => { if (put(g, 'mem_' + (MEM[n] || n), x, y, { s: z * .7 })) return; if (!NEW[n]) return memory(g, n, x, y, z); g.save(); g.translate(x, y); g.scale(z, z); g.lineCap = g.lineJoin = 'round'; g.shadowColor = 'rgba(0,0,0,.35)'; g.shadowBlur = 3; g.shadowOffsetY = 1.5; NEW[n](g); g.restore(); };
 export const NAMES = ['bread', 'candle', 'plate', 'battery', ...Object.keys(NEW), 'glasses', 'scarf', 'letter', 'page', 'book', 'key', 'comb', 'watch'];

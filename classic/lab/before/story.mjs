@@ -44,4 +44,4 @@ const LINES = (i, end) => { const c = chap(i), p = part(i); return end ? p === P
 /** app يضع هنا ما يُسكت الموسيقى: بعد «طقّة.» صمت كامل */
 export const sound = { quiet() {} };
 /** يعرض حوار مشهد على مسرح «موعد»: end صفر قبله وواحد بعده */
-export const tell = (host, i, end, snd) => { const c = chap(i); return perform(host, { title: c.name, sub: c.scenes[part(i)], lines: LINES(i, end), dir: direct(i, end), snd, base: new URL('../meet/stage.mjs', import.meta.url), end: !!end, last: !!end && i === CHAPTERS.length * PARTS - 1, extra: NEW, quiet: v => sound.quiet(v) }); };
+export const tell = (host, i, end, snd) => { const c = chap(i); return perform(host, { title: c.name, sub: c.scenes[part(i)], lines: LINES(i, end), dir: direct(i, end), snd, base: new URL('../meet/stage.mjs', import.meta.url), end: !!end, last: !!end && i === CHAPTERS.length * PARTS - 1, extra: { ...NEW, big: { cup: 'cup_blue', cup2: 'cup_plain' } }, quiet: v => sound.quiet(v) }); };

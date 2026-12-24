@@ -2,7 +2,7 @@
 import * as R from './rules.mjs'; import { STAGES } from './stages.mjs'; import { start, rr, clamp, wrap } from './kit.mjs';
 const { BW, BH } = R, OX = 20, OY = 128, TY = OY + BH + 76, TX = [76, 193, 328], LIFT = 34, BOLTS = [92, 255, 418], HAND = 46;
 /* ---------- رسم GEARS ART R01: مركز كل صورة محور دورانها، والعرض بالأبعاد المنطقية لا بالبكسلات ---------- */
-const SIZES = ['small', 'medium', 'large'], NAMES = [...SIZES.flatMap(s => ['gear_' + s, 'bolted_' + s, 'plate_' + s]), 'gear_crank', 'lock_off', 'lock_on', 'handle', 'peg', 'bolt', 'badge', 'inside', 'treasure_1', 'treasure_2', 'treasure_3', 'treasure_4', 'treasure_5'], art = {}, wait = {};
+const SIZES = ['small', 'medium', 'large'], NAMES = [...SIZES.flatMap(s => ['gear_' + s, 'bolted_' + s, 'plate_' + s]), 'gear_crank', 'lock_off', 'lock_on', 'handle', 'peg', 'bolt', 'badge', 'pulley', 'inside', 'treasure_1', 'treasure_2', 'treasure_3', 'treasure_4', 'treasure_5'], art = {}, wait = {};
 const get = n => wait[n] ||= new Promise((ok, no) => { const i = new Image(); i.onload = () => { art[n] = i; ok(); }; i.onerror = () => { delete wait[n]; no(Error(n)); }; i.src = new URL(`art/${n}.webp`, import.meta.url); });
 const load = night => Promise.all([...NAMES, ...(night ? ['bg_night', 'door_night'] : ['bg_day', 'door_day'])].map(get));
 const put = (g, n, w, h = w, x = -w / 2, y = -h / 2) => g.drawImage(art[n], x, y, w, h);

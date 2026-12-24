@@ -1,7 +1,7 @@
 // الصندوق المائل: الحركة والعرض. القطع تبدأ الانزلاق أثناء الميل، لا بعده.
 import * as R from './rules.mjs'; import { STAGES } from './stages.mjs'; import { start, rr, clamp, wrap } from './kit.mjs'; import { art, loader, at as img, cast, backdrop } from './art.mjs';
 const C = 50, S = C * R.N, F = 17, MX = 215, MY = 400, Q = Math.PI / 2, TIP = .82, PULL = 1500;
-const load = loader(['box_shell'], ['bg', 'dial']);
+const load = loader(['box_shell', 'magnet_off', 'magnet_on'], ['bg', 'dial']);
 function scene(g, b, api) { const d = api.night ? '_night' : '_day'; backdrop(g, 'bg' + d, b); cast(g, 'dial' + d, MX + 6, MY + 14, { a: .5 }); img(g, 'dial' + d, MX, MY); g.strokeStyle = '#4a2f12'; g.lineWidth = 2; g.beginPath(); g.arc(MX, MY, 250.6, 0, 7); g.stroke(); }
 // الصندوق وجدرانه وقفله في صورة واحدة تدور كاملة
 let wood = {}; function box(st, id) {
@@ -15,7 +15,7 @@ function gate(g, x, y, k) { // k من 0 مغلقة إلى 1 مفتوحة: مصر
 }
 /** المغناطيس: حدوة حمراء في أرض الصندوق. k شدة الالتقاط من 0 إلى 1. رسم مؤقت حتى يصل magnet_off وmagnet_on */
 function magnet(g, x, y, k) {
-  if (art.magnet_off) { img(g, 'magnet_off', x, y); if (k > .01) { g.save(); g.globalAlpha = k; img(g, 'magnet_on', x, y); g.restore(); } } else {
+  if (art.magnet_off) { img(g, 'magnet_off', x, y, { s: 1.12 }); if (k > .01) { g.save(); g.globalAlpha = k; img(g, 'magnet_on', x, y, { s: 1.12 }); g.restore(); } } else {
     g.fillStyle = '#1d232b'; g.beginPath(); g.arc(x, y, 22, 0, 7); g.fill(); g.strokeStyle = '#8d6a35'; g.lineWidth = 3; g.stroke(); g.lineCap = 'butt';
     for (const [c, w] of [['#0c0d10', 13], ['#c8382c', 9]]) { g.strokeStyle = c; g.lineWidth = w; g.beginPath(); g.moveTo(x - 9, y + 11); g.lineTo(x - 9, y - 2); g.arc(x, y - 2, 9, Math.PI, 0); g.lineTo(x + 9, y + 11); g.stroke(); } g.fillStyle = '#dfe6ea'; for (const s of [-1, 1]) g.fillRect(x + s * 9 - 4.5, y + 6, 9, 6); }
 }
