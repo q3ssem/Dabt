@@ -6,7 +6,8 @@ A = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'meet', 'art'
 rd = lambda p: np.asarray(Image.open(p).convert('RGBA')).astype(np.float32)
 for f in sorted(glob.glob(os.path.join(sys.argv[1], '*_body_*.png'))):
     who, p = os.path.basename(f)[:-4].split('_body_')
-    b, c = rd(f), rd(f'{A}/{who}_calm.webp')
+    b, c = rd(f), rd(f'{A}/{who.removeprefix("y_")}_calm.webp')
+    if who.startswith('y_'): who, p = who[2:], 'y' if p == 'idle' else 'y' + p   # الزي الأصغر: layan_pose_y
     pm = lambda x: x[..., :3] * x[..., 3:] / 255
     d = np.maximum(np.abs(pm(b) - pm(c)).max(2), np.abs(b[..., 3] - c[..., 3])) > 22
     d = cv2.morphologyEx(d.astype(np.uint8), cv2.MORPH_OPEN, np.ones((3, 3)))
