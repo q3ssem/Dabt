@@ -2,16 +2,20 @@
 // The painted stage: its motion lives here beside its drawing; what is right or possible is asked of the rules.
 import { $, clamp, wait, snd, buzz, still, scene, el, im, pic, say, tool, muteTool, fx, scale } from '../../engines/city/1/base.js';
 import { D, SH, HOME, rot, turns, flow, well, solved } from './rules.js';
-const X = 35, Y = 242, C = 60, ENV = [['01', 'blue', 152, 181], ['03', 'ochre', 190, 131]]; // a place and the house that stands in it
+const X = 35, Y = 242, C = 60, ENV = [['01', 'blue', 152, 181, '#eed6aa', '#68708e'], ['03', 'ochre', 190, 131, '#f6c168', '#76687a']]; // a place, the house that stands in it, and its sand by day and by night
+/** the sand is painted once in grey and takes the colour of the place */
+const tint = (im, col) => { const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const g = c.getContext('2d'); g.drawImage(im, 0, 0); g.globalCompositeOperation = 'multiply'; g.fillStyle = col; g.fillRect(0, 0, c.width, c.height); g.globalCompositeOperation = 'destination-in'; g.drawImage(im, 0, 0); return c; };
+const PIECES = ['straight', 'elbow', 'tee', 'cross', 'fixed_straight'];
 export default {
   /** one stage on the stage. ui: words, the kept half-played state, the counter, the win */
   create(st, idx, ui) {
-    const [env, home, HW, HH] = ENV[idx % ENV.length], src = well(st), t = scene('env_' + env), dark = t === 'day', mid = ui.mid, STEP = 95;
-    $('bg').style.cssText = 'left:-176px;top:0;width:730px;height:1277px';
-    const K = Math.min(3, Math.max(2, (devicePixelRatio || 1) * scale)), cv = el('canvas', 'pipes'); cv.width = 360 * K; cv.height = 560 * K; const g = cv.getContext('2d');
-    im('i_tank', X + st.well * C - 30, 757, 120, 60).style.cssText += ';z-index:4;clip-path:inset(0 0 27% 0)'; const HX = 152, HY = 234, lit = ['dry', 'wet'].map(s => { const e = im(`home_${home}_${s}`, HX - HW / 2, HY - HH, HW, HH); e.style.zIndex = 4; return e; }); lit[1].style.cssText += ';opacity:0;transition:opacity .5s';
+    const [env, home, HW, HH, SD, SN] = ENV[idx % ENV.length], src = well(st), t = scene('env_' + env), dark = t === 'day', mid = ui.mid, STEP = 95;
+    const K = Math.min(3, Math.max(2, (devicePixelRatio || 1) * scale)), cv = el('canvas', 'pipes'); cv.width = 360 * K; cv.height = 600 * K; const g = cv.getContext('2d');
+    const HX = 152, HY = 234, lit = ['dry', 'wet'].map(s => { const e = im(`home_${home}_${s}`, HX - HW / 2, HY - HH, HW, HH); e.style.zIndex = 4; return e; }); lit[1].style.cssText += ';opacity:0;transition:opacity .5s';
     const wc = document.createElement('canvas'); wc.width = cv.width; wc.height = cv.height; const w = wc.getContext('2d'), I = {};
-    const names = ['straight', 'elbow', 'tee', 'cross', 'fixed_straight'].flatMap(n => ['i_' + n, `i_${n}_m`]).concat('i_leak', 'i_tex', 'i_collar');
+    const foot = el('canvas'); foot.width = 660; foot.height = 90; foot.style.cssText = `position:absolute;left:${HX - 122}px;top:${HY - 22}px;width:244px;height:33px;z-index:5;pointer-events:none`;
+    const tank = el('canvas'); tank.width = 528; tank.height = 150; tank.style.cssText = `position:absolute;left:${X + (st.well + .5) * C - 88}px;top:756px;width:176px;height:50px;z-index:4;pointer-events:none`;
+    const names = PIECES.flatMap(n => ['i_' + n, `i_${n}_m`, `s_${n}_under`, `s_${n}_over`]).concat('i_tank', 's_foot', 'i_leak', 'i_tex', 'i_collar');
     let m = (mid ? mid.m : st.init).slice(), log = mid?.log?.slice() || [], dead = false, done = false, auto = false, wet = new Map, leaks = [], at = new Array(48).fill(0), spin = new Array(48).fill(0), sv = new Array(48).fill(0), hot = -1, hotT = 0, tex = null, last = 0, hush = 0, homeAt = 0;
     const water = snd.hum('water'), kind = i => st.fixed.includes(i) ? ['fixed_straight', 5] : SH.find(([, b]) => { let x = b; for (let k = 0; k < 4; k++, x = rot(x)) if (x === m[i]) return 1; });
     function update(first) { const old = wet, f = flow(st, m), was = homeAt; if (!f.home) { homeAt = 0; lit[1].style.opacity = 0; } wet = f.wet; leaks = f.leaks; let base = 1e9, fresh = 0; for (const [i, [d]] of wet) if (!old.has(i)) base = Math.min(base, d); const now = performance.now(); for (const [i, [d]] of wet) if (!old.has(i)) { at[i] = now + (first ? 300 : 120) + (d - base) * STEP; fresh++; }
@@ -23,9 +27,10 @@ export default {
     function draw(now) { const k = K * C / 204, oy = 10; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cv.width, cv.height); w.setTransform(1, 0, 0, 1, 0, 0); w.globalCompositeOperation = 'source-over'; w.clearRect(0, 0, wc.width, wc.height);
       // the last length of pipe between the tank and the board, always full
       for (const [q, n] of [[g, 'i_straight'], [w, 'i_straight_m']]) { q.setTransform(1, 0, 0, 1, 0, 0); q.save(); q.beginPath(); q.rect(0, (8 * C + oy) * K, cv.width, 46 * K); q.clip(); q.setTransform(0, k, -k, 0, (st.well + .5) * C * K, (8.5 * C + oy) * K); q.drawImage(I[n], -102, -102, 204, 204); q.restore(); }
+      for (let i = 0; i < 48; i++) { const [n, b] = kind(i); g.setTransform(k, 0, 0, k, (i % 6 + .5) * C * K, (((i / 6 | 0) + .5) * C + oy) * K); g.rotate((turns(b, m[i]) * 90 + spin[i]) * Math.PI / 180); g.drawImage(I['u_' + n], -132, -132); }
       for (let i = 0; i < 48; i++) { const [n, b] = kind(i), a = (turns(b, m[i]) * 90 + spin[i]) * Math.PI / 180, x = (i % 6 + .5) * C * K, y = (((i / 6 | 0) + .5) * C + oy) * K, W = wet.get(i), pr = W ? clamp((now - at[i]) / (STEP * 1.35), 0, 1) : 0, lift = Math.min(1, Math.abs(spin[i]) / 45), kk = k * (1 + lift * .05);
         g.setTransform(kk, 0, 0, kk, x, y); g.rotate(a);
-        g.drawImage(I['i_' + n], -102, -102, 204, 204);
+        g.drawImage(I['p_' + n], -102, -102, 204, 204);
         if (pr > 0) { w.setTransform(1, 0, 0, 1, 0, 0); if (pr < 1) { const e = D[W[1]]; w.save(); w.beginPath(); w.arc(x + e[1] * C * K / 2, y + e[0] * C * K / 2, pr * C * K * 1.12, 0, 6.283); w.clip(); } w.setTransform(kk, 0, 0, kk, x, y); w.rotate(a); w.drawImage(I[`i_${n}_m`], -102, -102, 204, 204); if (pr < 1) w.restore(); }
         if (i === hot && now < hotT) { g.setTransform(1, 0, 0, 1, 0, 0); g.strokeStyle = '#ffd35c'; g.lineWidth = 4 * K; g.globalAlpha = .55 + .45 * Math.sin(now / 110); g.beginPath(); g.arc(x, y, 28 * K, 0, 6.283); g.stroke(); g.globalAlpha = 1; } }
       w.setTransform(1, 0, 0, 1, 0, 0); w.globalCompositeOperation = 'source-in'; const s = K / 3.4, o = still() ? 0 : now / 26 % 204; tex ||= w.createPattern(I.i_tex, 'repeat'); tex.setTransform(new DOMMatrix([s, 0, 0, s, 0, o * s])); w.fillStyle = tex; w.fillRect(0, 0, wc.width, wc.height); g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(wc, 0, 0);
@@ -34,7 +39,7 @@ export default {
       if (homeAt && now > homeAt && !still()) { if (Math.random() < .06) fx.add({ x: HX + HW * .2, y: HY - HH, vx: 6, vy: -22, r: 3, grow: 1.6, life: 1.8, a: .5, col: '#fff' }); } }
     let lf = 0; function loop(now) { if (dead) return; const dt = Math.min(.03, (now - last) / 1000); last = now; let busy = false; for (let i = 0; i < 48; i++) if (spin[i] || sv[i]) { for (let k = 0; k < 3; k++) { sv[i] += (-spin[i] * 620 - sv[i] * 30) * dt / 3; spin[i] += sv[i] * dt / 3; } if (Math.abs(spin[i]) + Math.abs(sv[i]) < .4) spin[i] = sv[i] = 0; busy = true; }
       water.set(ui.flag('dry') ? 0 : now < hush ? .045 : leaks.length ? .008 : 0, now < hush ? 900 : 1300); if (busy || now - lf > 30) { lf = now; draw(now); } requestAnimationFrame(loop); }
-    const ready = self.door.after(Promise.all(names.map(n => new Promise(r => { const i = new Image; i.onload = i.onerror = () => { I[n] = i; r(); }; i.src = pic(n); })))).then(() => { if (dead) return; update(true); last = performance.now(); requestAnimationFrame(loop); });
+    const ready = self.door.after(Promise.all(names.map(n => new Promise(r => { const i = new Image; i.onload = i.onerror = () => { I[n] = i; r(); }; i.src = pic(n); })))).then(() => { if (dead) return; const col = t === 'day' ? SD : SN; for (const n of PIECES) { I['u_' + n] = tint(I[`s_${n}_under`], col); const c = I['p_' + n] = document.createElement('canvas'); c.width = c.height = 204; const q = c.getContext('2d'); q.drawImage(I['i_' + n], 0, 0, 204, 204); q.drawImage(tint(I[`s_${n}_over`], col), 0, 0); } I.foot = tint(I.s_foot, col); foot.getContext('2d').drawImage(I.foot, 0, 0); const h = tank.getContext('2d'); h.drawImage(I.i_tank, 0, 0, I.i_tank.width, I.i_tank.height * .73, 28 * 3, 0, 360, 131); h.drawImage(I.foot, 0, 74, 528, 74); update(true); last = performance.now(); requestAnimationFrame(loop); });
     cv.onpointerdown = q => { if (done || auto) return; snd.wake(); const b = cv.getBoundingClientRect(), x = Math.floor((q.clientX - b.left) / scale / C), y = Math.floor(((q.clientY - b.top) / scale - 10) / C); if (y < 0 || y > 7 || x < 0 || x > 5) return; const i = y * 6 + x; if (!st.fixed.includes(i)) log.push(i); tap(i); if (!done) keep(); };
     ui.moves(log.length);
     tool('undo', 75, ui.word('undo'), () => { if (!done && log.length) { tap(log.pop(), 3, true); snd.tap(); keep(); } }, dark); tool('reset', 145, ui.word('reset'), () => { if (done) return; log = []; m = st.init.slice(); snd.tap(); update(); keep(); }, dark);
