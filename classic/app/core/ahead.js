@@ -9,7 +9,7 @@ const root = new URL('./', location.href).href.split(/[?#]/)[0];
 self.__held = u => { if (!mem || !app) return null; u = u.split(/[?#]/)[0]; if (!u.startsWith(root)) return null; const p = decodeURIComponent(u.slice(root.length)); return held.get(p) || (MEDIA.test(p) && app.files[p] ? bring(p, true).then(v => typeof v === 'string' ? v : null) : null); };
 /** the picture of the other hour, day or night, can wait */
 const other = p => self.document.documentElement.dataset.t === 'night' ? /_day[^/]*\.webp$/.test(p) || !!app.files[p.replace(/\.webp$/, '-n.webp')] : /(-n|_night[^/]*)\.webp$/.test(p);
-const rank = p => /index\.html$/.test(p) ? 0 : !MEDIA.test(p) ? 1 : /\/cover/.test(p) ? 2 : /(day|night|bg|sheet)(-n)?\.webp$/.test(p) ? 3 : 4, soon = u => list(u).filter(p => !other(p)).sort((a, b) => rank(a) - rank(b));
+const rank = p => /\/logo\.webp$/.test(p) ? -1 : /index\.html$/.test(p) ? 0 : !MEDIA.test(p) ? 1 : /\/cover/.test(p) ? 2 : /(day|night|bg|sheet)(-n)?\.webp$/.test(p) ? 3 : 4, soon = u => list(u).filter(p => !other(p)).sort((a, b) => rank(a) - rank(b));
 const list = u => Object.keys(app.files).filter(p => p.startsWith(u + '/')).sort((a, b) => a.endsWith('index.html') - b.endsWith('index.html') || /\.(js|css|json)$/.test(b) - /\.(js|css|json)$/.test(a));
 /** what this phone already keeps, by the marks of the files */
 async function look() { try { const box = await caches.open(BOX); kept = new Set((await box.keys()).map(q => q.url.split('/__/')[1])); } catch { kept = null; } return kept; }
@@ -25,6 +25,11 @@ export const ahead = {
     const all = app.games.filter(g => app.worlds.find(w => w.id === g.world)?.part === 'puzzles'), code = g => soon('games/' + g.id).filter(p => rank(p) < 3); for (const g of all) add(code(g)); for (const g of app.games) add(code(g)); if (mem) for (const g of all.sort((a, b) => a.kb - b.kb)) if (g.kb < 3200) add(soon('games/' + g.id)); }); },
   /** a finger is on a game: by the time it lifts, the game is on its way */
   touch(g) { if (app) add((mem ? soon : list)(`${g.beta ? 'beta' : 'games'}/${g.id}`), true); },
+  /** all that a game needs at this hour, before its door opens. each: (part from 0 to 1). Gives how many could not come */
+  async need(g, each) {
+    if (!app) return 0; if (!mem) await look(); const want = soon(`${g.beta ? 'beta' : 'games'}/${g.id}`).filter(p => !(g.later && p.includes('/' + g.later)) && !(deaf && !MEDIA.test(p))), lack = want.filter(p => !has(p)); let n = want.length - lack.length, bad = 0; each(n / (want.length || 1));
+    const hand = async () => { for (let p; p = lack.shift();) { if (!await bring(p, true, true) && !await bring(p, true, true) && !/\.mp3$/.test(p)) bad++; each(++n / want.length); } }; await Promise.all(Array.from({ length: 6 }, hand)); return bad;
+  },
   hold(v, own) { still = v; if (v) for (const [p, c] of cuts) if (!p.startsWith(own + '/') && !p.startsWith('engines/')) c.abort(); if (!v) run(); },
   /** can this page keep things for the days without a network? */
   get keeps() { return self === top && 'serviceWorker' in navigator && !!navigator.serviceWorker.controller; },

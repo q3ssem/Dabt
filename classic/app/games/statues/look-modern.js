@@ -159,7 +159,7 @@ export default async function enter(stages, text, { save, open: want, card }) {
   $('mu').onclick = () => { door.set('muted', !door.settings.muted); if (!door.settings.muted) { snd.wake(); snd.settle(1); } }; $('th').onclick = () => door.set('theme', night() ? 'light' : 'dark');
   door.on('settings', () => { const n = night(); if (door.settings.muted) snd.stop(); theme(); hud(); if (n !== night() && ready) hall(night() ? 'night' : 'day'); wake(); }); door.on('close', () => { quit(); snd.stop(); });
   for (const e of ['pointerup', 'touchend', 'click']) addEventListener(e, () => snd.wake(), { capture: true, passive: true }); addEventListener('resize', fit); document.addEventListener('visibilitychange', () => { if (document.hidden) snd.stop(); });
-  theme(); const come = loadArt(); await document.fonts?.load('700 16px T', word('help')).catch(() => {}); const h = want ? null : sv.half?.i === sv.last ? sv.half : null; if (want) open(want.stage, want.from ? structuredClone(want.from) : undefined); else if (h && STAGES[h.i]) open(h.i, structuredClone(h)); else open(Math.min(STAGES.length - 1, sv.last || 0)); fit(); if (!h) say(word('help'), 4200);
-  if (want) await come; door.ready();
+  theme(); const come = door.after(loadArt()); await document.fonts?.load('700 16px T', word('help')).catch(() => {}); const h = want ? null : sv.half?.i === sv.last ? sv.half : null; if (want) open(want.stage, want.from ? structuredClone(want.from) : undefined); else if (h && STAGES[h.i]) open(h.i, structuredClone(h)); else open(Math.min(STAGES.length - 1, sv.last || 0)); fit(); if (!h) say(word('help'), 4200);
+  await come; door.ready();
   self.__game = { get ready() { return ready && !!halls[night() ? 'night' : 'day']; }, get s() { return { at, lamp, busy, over, n: log.length, drag: !!drag, still: still(), ang, glow: glow?.m, thinking, pos, turn, v: drag?.v, s: drag?.s }; }, get view() { return { sc, ox, oy }; }, open, STAGES };
 }

@@ -46,7 +46,7 @@ main{max-width:560px;margin:auto;padding:10px 16px calc(var(--sab,0px) + 28px)}
 .bs{display:flex;gap:10px;margin-top:16px}
 .btn{flex:1;min-height:50px;border-radius:16px;background:var(--sea);color:var(--seaink);font-weight:700}
 .btn.two{background:none;box-shadow:inset 0 0 0 2px var(--line);color:var(--ink)}
-#wait{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-weight:700;background:#1d5a63;z-index:8}
+#wait{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-weight:700;background:#1d5a63;z-index:8;animation:wait .2s .5s backwards}@keyframes wait{from{opacity:0}}
 /* the size of the words, larger buttons, and the left hand */
 main,.sheet,#say span{zoom:var(--fs,1)}.sheet{max-height:calc(80vh / var(--fs,1));overflow:auto}.hd span{zoom:var(--fs2,1)}:root[data-size=big] .list{grid-template-columns:repeat(2,minmax(0,1fr))}
 :root[data-big] .hd button,:root[data-big] .top .r button.ic{width:54px;height:54px;border-radius:50%}:root[data-big] .top .r button{height:54px;border-radius:27px}:root[data-big] #tools svg{transform:scale(1.24)}:root[data-big] #tools button:active svg{transform:scale(1.08)}:root[data-big] .btn{min-height:62px}

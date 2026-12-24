@@ -29,7 +29,7 @@ function play(i) {
     flag(k, v) { if (v === undefined) return !!D[k]; if (v) D[k] = 1; else delete D[k]; put(); return v; },
     moves(n) { n0 = n; $('mv').textContent = moved(n); },
     win(n, par, shown) { over = true; snd.win(); delete D.mid; if (!shown) { if (!(D.done[i] <= n)) D.done[i] = n; door.result({ stage: i, moves: n, par: st.par ?? null, secs: spent() }); } put(); $('wt').textContent = X.won; $('ws').textContent = shown ? 'هذا عرض الحل. جرّبها بنفسك.' : X.score ? X.score(n) : n <= par ? `${n}، وهو أقل عدد ممكن!` : `${n}، وأقل عدد ممكن ${par}.`; $('next').hidden = i >= STAGES.length - 1; $('win').hidden = false; }
-  }); fit(); const me = R; setTimeout(() => { if (R === me && STAGES[i + 1]) for (const n of G.ahead?.(STAGES[i + 1], i + 1) || []) new Image().src = pic(n); }, 1500); if (!D.seen) { D.seen = 1; put(); help(); }
+  }); door.busy(); fit(); const me = R; setTimeout(() => { if (R === me && STAGES[i + 1]) for (const n of G.ahead?.(STAGES[i + 1], i + 1) || []) new Image().src = pic(n); }, 1500); if (!D.seen) { D.seen = 1; put(); help(); }
 }
 function help() { $('ht').textContent = X.name; $('hp').textContent = X.help; $('help').hidden = false; }
 $('out').innerHTML = back; $('out').onclick = list; $('q').onclick = () => { if ($('win').hidden) help(); }; $('hok').onclick = () => { $('help').hidden = true; }; $('solve').onclick = () => { $('help').hidden = true; R?.solve(); };
