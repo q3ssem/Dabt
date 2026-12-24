@@ -1,5 +1,5 @@
 // موعد عند الشق، اللعبة الواحدة: غلاف، وخريطة واحد وعشرين تشابترًا، وألبوم، وانتقالات. اللعب نفسه من مجلدي meet وbefore بلا نسخ.
-import { NODES, SLOTS } from './places.mjs'; import { TEXT } from './text.mjs'; import { CHAPTERS as MEET } from '../meet/story.mjs'; import { CHAPTERS as BEFORE } from '../before/story.mjs'; import { perform } from '../meet/stage.mjs'; import { inkArt } from '../meet/ink.mjs'; import { sound } from '../meet/kit.mjs'; import { music } from '../meet/music.mjs';
+import { NODES, SLOTS } from './places.mjs'; import { TEXT } from './text.mjs'; import { DIRECT } from './direct.mjs'; import { CHAPTERS as MEET } from '../meet/story.mjs'; import { CHAPTERS as BEFORE } from '../before/story.mjs'; import { perform } from '../meet/stage.mjs'; import { inkArt } from '../meet/ink.mjs'; import { sound } from '../meet/kit.mjs'; import { music } from '../meet/music.mjs';
 const url = f => new URL(`art/${f}.webp`, import.meta.url).href, MB = new URL('../meet/app.mjs', import.meta.url).href, KEY = 'lab-story:v1';
 const read = k => { try { return JSON.parse(localStorage.getItem(k)) || {}; } catch { return {}; } }, write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
 export const PARTS = ['اللقاء', 'الشقّ', 'قبل الموعد', 'الخاتمة'], END = ['لكل شيء اثنان', 'ما لم أقله', 'الموعد'];
@@ -73,7 +73,7 @@ export function run({ host = document.body, home = null } = {}) {
     $('.bk').onclick = () => back(); $('.pv').onclick = () => album(pg - 1, back); $('.nxp').onclick = () => album(pg + 1, back); el.querySelectorAll('[data-a]').forEach(b => b.onclick = () => { const a = ALBUM[pg][+b.dataset.a]; if (!got(a)) return toast(`تُفتح بعد التشابتر ${a.n}`); inkArt(el, { url: new URL('../' + a.f, import.meta.url).href, step: 0, snd, go: 'رجوع' }); });
   }
   /* ---------- الانتقالات والقصة ---------- */
-  const link = async (n, when) => { const l = LINK[n]; if (!l || l[0] !== when || sv.link[l[1]]) return; hum(); wake(); screen('cv', ''); await perform(el, { title: l[2], lines: TEXT[l[1]], dir: { split: 1 }, snd, base: MB, end: when === 'after' }); sv.link[l[1]] = 1; save(); };
+  const link = async (n, when) => { const l = LINK[n]; if (!l || l[0] !== when || sv.link[l[1]]) return; hum(); wake(); screen('cv', ''); await perform(el, { title: l[2], lines: TEXT[l[1]], dir: DIRECT[l[1]], snd, base: MB, end: when === 'after' }); sv.link[l[1]] = 1; save(); };
   async function retell(c) { const m = await import(`../${c.g}/story.mjs`), h = el; for (const s of c.st) for (const e of [0, 1]) { if (el !== h || dead) return; await m.tell(h, s, e, snd, 1); } }
   /* ---------- دخول تشابتر ---------- */
   async function enter(k, at) {
