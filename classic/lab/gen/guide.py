@@ -13,8 +13,10 @@ G = {
  'm8b': ([0.29, 0.29, 0.37, 7, 'calm'], [0.71, 0.28, 0.387, 7, 'sad']),
  'm10a': ([0.26, 0.26, 0.361, 17, 'calm'], [0.73, 0.4, 0.378, 12, 'calm']),
  'm11a': ([0.25, 0.3, 0.37, 10, 'soft'], [0.75, 0.29, 0.387, 10, 'soft']),
+ # «قبل الموعد»: مكان واحد بلا شق، فلا خط في الوسط
+ 'b1a': ([.29, .425, .37, -14, 'angry'], [.70, .285, .387, 20, 'shock']),
 }
-EYE = {'layan': (505, 266), 'fadi': (517, 262)}; MOUTH = {'calm': (576, 375), 'soft': (570, 371), 'shock': (574, 384), 'sad': (578, 376), 'tired': (573, 374)}
+EYE = {'layan': (505, 266), 'fadi': (517, 262)}; MOUTH = {'calm': (576, 375), 'soft': (570, 371), 'shock': (574, 384), 'sad': (578, 376), 'tired': (573, 374), 'angry': (575, 375), 'laugh': (563, 372)}
 def cutter(who):
     t = np.asarray(Image.open(A + who + '_calm.webp').convert('RGBA')).astype(int); yy, xx = np.mgrid[0:1019, 0:873]; r, g, b = t[..., 0], t[..., 1], t[..., 2]
     if who == 'layan': m = ((yy < 492) | ((xx > 300) & (xx < 470) & (yy < 540))) & ~((g > r + 12) | (yy > 470) & (r + g + b < 200))
@@ -22,7 +24,8 @@ def cutter(who):
     m = cv2.morphologyEx(m.astype(np.uint8), cv2.MORPH_OPEN, np.ones((5, 5))); n, l, s, _ = cv2.connectedComponentsWithStats(m); return cv2.GaussianBlur((l == 1 + s[1:, 4].argmax()).astype(np.float32), (0, 0), .8)
 CUT = {w: cutter(w) for w in EYE}; J = {}
 for k, v in G.items():
-    o = np.full((T, W, 3), (236, 228, 212), np.float32); o[:, W // 2 - 2:W // 2 + 2] = (205, 196, 180); J[k] = []
+    o = np.full((T, W, 3), (236, 228, 212), np.float32); J[k] = []
+    if k[0] == 'm': o[:, W // 2 - 2:W // 2 + 2] = (205, 196, 180)
     for who, flip, (x, y, s, d, m) in zip(('layan', 'fadi'), (0, 1), v):
         t = np.asarray(Image.open(A + f'{who}_{m}.webp').convert('RGBA')).astype(np.float32); a = t[..., 3] / 255 * CUT[who]; t = np.dstack([t[..., :3] * a[..., None], a]); d = -d if flip else d
         f = np.array([545., 280.]); q = [np.array(EYE[who], float), np.array(MOUTH[m], float)]
