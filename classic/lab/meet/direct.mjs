@@ -2,11 +2,12 @@
 const LAB = ['place_warm_back', 'place_lab_back'];
 /** لوحات جمناي وموضع الرأسين في كل لوحة. gap ما بين ارتفاعين يختفي فيه الشق خلف ما في الوسط */
 const PAINT = {
-  m1b: { id: 'm1b', gap: [.485, .712], L: { x: .3789, y: .4474, s: .393, r: .8878, flip: 0, tint: [1, .983, .954] }, F: { x: .6385, y: .3769, s: .4255, r: -.3717, flip: 1, tint: [.994, .982, .956] } }
+  m1b: { id: 'm1b', gap: [.485, .712], L: { x: .3789, y: .4474, s: .393, r: .8878, flip: 0, tint: [1, .983, .954] }, F: { x: .6385, y: .3769, s: .4255, r: -.3717, flip: 1, tint: [.994, .982, .956] } },
+  m2b: { id: 'm2b', gap: [1.2, 1.3], L: { x: 0.2699, y: 0.3001, s: 0.4096, r: 0.3484, flip: 0, tint: [0.992, 0.964, 0.919] }, F: { x: 0.7299, y: 0.2951, s: 0.43, r: -0.3492, flip: 1, tint: [1.0, 0.976, 0.939] } }
 };
 export const DIRECT = [
   [{ wide: 'scene_1', acts: { 4: ['drag', 'chest', 'F', 'L', 'ادفع الصندوق نحوها'] } }, { paint: PAINT.m1b, acts: { 1: ['rub', 'scratch', 'امسح الغبار عن الخدش'] } }],
-  [{ wide: 'scene_2', acts: { 4: ['knock', 'door', 3, 'اطرق الباب ثلاث طرقات'] } }, { acts: { 1: ['drag', 'flower', 'L', 'D', 'ضع الزهرة'] } }],
+  [{ wide: 'scene_2', acts: { 4: ['knock', 'door', 3, 'اطرق الباب ثلاث طرقات'] } }, { paint: PAINT.m2b, acts: { 1: ['drag', 'flower', 'L', [-56, .37], 'ضع الزهرة'] } }],
   [{ wide: 'scene_tape', reel: 1, acts: { 3: ['turn', 'reel', .9, 'أدر البكرة ليعود اللحن'] } }, { reel: 1, acts: { 1: ['knock', 'reel', 2, 'انقر نغمتين قصيرتين'] } }],
   [{ place: LAB, acts: { 1: ['turn', 'mirror', .5, 'أدر المرآة نحو يمينه'] } }, { wide: 'scene_3', acts: { 1: ['drag', 'photoR', 'F', 'C', 'قرّب النصفين'] } }],
   [{ wide: 'scene_letters', acts: { 3: ['slide', 'paper', 'اطوِ الورقة'] } }, { acts: { 0: ['rub', 'paper', 'امسح السطر ليُقرأ'] } }],
