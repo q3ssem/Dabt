@@ -1,5 +1,5 @@
 // رسم مؤقت بالكود لما ليس في الرسم المعتمد بعد. كل شيء في مربع ±14 حول الصفر
-import { thing as base, NEW as OLD } from '../before/sketch.mjs';
+import { thing as base, NEW as OLD } from '../before/sketch.mjs'; import { piece } from './art.mjs';
 const p = (g, d, f, s, w = 1.6) => { const q = new Path2D(d); if (f) { g.fillStyle = f; g.fill(q); } if (s) { g.strokeStyle = s; g.lineWidth = w; g.stroke(q); } }, K = '#3a2210', disc = (g, x, y, z, f, s = K, w = 1.5) => { g.fillStyle = f; g.strokeStyle = s; g.lineWidth = w; g.beginPath(); g.arc(x, y, z, 0, 7); g.fill(); g.stroke(); };
 const MINE = {
   apron: g => { p(g, 'M-6-11Q-9-4-12-2L-10 12Q0 15 10 12L12-2Q9-4 6-11Z', '#f3e3c2', K); p(g, 'M-6-11Q0-16 6-11M-12-2Q-16 0-15 5M12-2Q16 0 15 5', null, K, 1.8); p(g, 'M-6 2L6 2L5 9L-5 9Z', '#e2c896', K, 1.2); p(g, 'M-4-6Q0-3 4-6', null, '#c2382e', 1.6); },
@@ -10,4 +10,5 @@ const MINE = {
 };
 const SAME = { nail: 'screw', broken: 'cup', driver: 'tools' };
 export const NEW = { ...OLD, ...MINE, driver: OLD.tools };
-export const thing = (g, n, x, y, z = 1) => { if (!MINE[n]) return base(g, SAME[n] || n, x, y, z); g.save(); g.translate(x, y); g.scale(z, z); g.lineCap = g.lineJoin = 'round'; g.shadowColor = 'rgba(0,0,0,.35)'; g.shadowBlur = 3; g.shadowOffsetY = 1.5; MINE[n](g); g.restore(); };
+/** المرسوم أولًا، والرسم بالكود احتياط */
+export const thing = (g, n, x, y, z = 1) => { if (piece(g, n, x, y, 31 * z)) return; if (!MINE[n]) return base(g, SAME[n] || n, x, y, z); g.save(); g.translate(x, y); g.scale(z, z); g.lineCap = g.lineJoin = 'round'; g.shadowColor = 'rgba(0,0,0,.35)'; g.shadowBlur = 3; g.shadowOffsetY = 1.5; MINE[n](g); g.restore(); };
