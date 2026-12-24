@@ -4,11 +4,11 @@ Make ONE painting per message, the one whose ID I name. Attached every time: gui
 RULES FOR EVERY PAINTING
 1. THE HEADS ARE FINAL. guide_ID.png already holds the two finished heads. Keep them exactly: same faces, eyes, hair, curls, beard, colours, size, tilt and position. Do not redraw, move, resize, turn or restyle them. Do not change their expressions.
 2. Draw everything else around those heads: necks, bodies, clothes, hands, furniture and room. Necks join the heads naturally with no visible seam. Remove the plain guide background and the thin guide line.
-3. Bodies and clothes come from ref_layan.png and ref_fadi.png. Layan: teal shawl with cream embroidery and small tassels, long cream dress with embroidered cuffs. Fadi: navy coat, rust-red scarf, white collar, brown trousers. Adult proportions that fit the size of the heads.
+3. Bodies and clothes come from ref_layan.png and ref_fadi.png. Layan: teal shawl with cream embroidery and small tassels, long cream dress with embroidered cuffs. Fadi: navy coat, rust-red scarf, white collar, brown trousers. TALL SLIM ADULTS, 7.5 heads high, never short or stocky: longer neck, long torso, long arms and thighs, narrow waist, hands in proportion. Never shrink the body to fit it all in. A standing figure is cut off by the bottom edge at the knees, with no feet visible. A sitting, kneeling or crouching figure keeps the same long limbs and may also be cut off by the edges.
 4. Style exactly as ref_style.png; its large left picture is the finished model. Hand-drawn cartoon ink: dark BROWN outline of even thickness, flat colours with ONE hard-edged shadow tone, light paper grain. No gradients on skin, no glossy hair, no 3D, no painterly or photographic rendering, no rim light.
 5. Two worlds side by side. Left half: Layan's warm orange room at sunset, pink bougainvillea and a warm lantern at the top. Right half: Fadi's cold blue room at night, an olive branch and a window with the moon at the top. The colours change on a straight vertical line in the exact middle.
 6. Leave a calm strip around that middle line, 8% wide, with only plain wall or floor in it, except where the scene says something stands in the middle.
-7. Vertical 3:4, highest resolution. All hands and key objects above 70% of the height. The bottom 28% is empty calm dark floor.
+7. Vertical 3:4, highest resolution. All hands and key objects above 70% of the height. The bottom 28% is dark and calm, with nothing important in it.
 8. Correct hands with five fingers. No text, letters, numbers, signature or frame.
 
 SCENES
