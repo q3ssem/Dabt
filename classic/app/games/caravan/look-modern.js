@@ -3,7 +3,8 @@
 import { $, sc, clamp, wait, snd, buzz, still, night, scene, el, im, pic, say, tool, muteTool, fx, scale, glow } from '../../engines/city/1/base.js';
 import { AT, SIZE } from './pieces.js';
 import { pour, can, watered, way, nexts, roads, COLS, tops, faults, crossed, laid, turnPiece, placeAt, slide, mended, order } from './rules.js';
-const door = self.door, READY = 4, PX = [[420, 1990], [930, 1850], [1010, 1600], [560, 1470], [390, 1210], [860, 1070], [970, 810], [620, 560]].map(([x, y]) => [x / 2.625 - 51.67, y / 2.625]);
+import { mat, echo, sand, sluice } from './look-road.js';
+const door = self.door, READY = 8, PX = [[420, 1990], [930, 1850], [1010, 1600], [560, 1470], [390, 1210], [860, 1070], [970, 810], [620, 560]].map(([x, y]) => [x / 2.625 - 51.67, y / 2.625]);
 const ease = t => t < .5 ? 2 * t * t : 1 - (2 - 2 * t) ** 2 / 2;
 
 /* ---------- the painted pieces, all in one picture ---------- */
@@ -22,17 +23,17 @@ let kept = null; // what the player has done, as the map last saw it
 /* ---------- the map ---------- */
 /** ui: D (the kept data), put, play(stage), stages, word */
 function home(ui) {
-  const { D, stages, word } = ui, t = scene('map'), dark = t === 'day', first = s => stages.findIndex((q, i) => q.stop === s && D.done[i] === undefined), done = s => s < READY && first(s) < 0; kept = D; let cur = 0, dead = false; while (cur < READY && done(cur)) cur++;
+  const { D, stages, word } = ui, t = scene('map'), dark = t === 'day', first = s => stages.findIndex((q, i) => q.stop === s && D.done[i] === undefined), done = s => s < READY && first(s) < 0; kept = D; let cur = 0, dead = false; while (cur < READY && done(cur)) cur++; const goal = Math.min(cur, PX.length - 1); // after the last stop he stays at the oasis
   PX.forEach(([x, y], s) => { const b = el('button', 'stop'); b.style.left = x + 'px'; b.style.top = y + 'px'; b.ariaLabel = word('stops')[s]; if (s === cur && s < READY) el('i', '', b); piece('stop_' + (done(s) ? 'done' : s === cur && s < READY ? 'open' : s === 7 ? 'goal' : 'locked'), 60, b);
     b.onclick = () => { snd.wake(); if (s > cur) { snd.tone(200, 150, .08, 0, 'triangle', .3); return say(word('far')); } if (s >= READY) return say(word('soon')); if (busy) return; snd.tap(); ui.play(done(s) ? stages.findIndex(q => q.stop === s) : first(s)); }; });
   const h = el('div', 'hero'), pics = Object.fromEntries(['idle', 'move', 'happy'].map(n => [n, piece('hero_' + n, 104, h)])), pose = n => { for (const k in pics) pics[k].className = k === n ? 'cut on' : 'cut'; }, stand = ([x, y], up = 0) => { h.style.left = x + 'px'; h.style.top = y - 26 - up + 'px'; };
-  const tale = el('div', 'tale'); tale.textContent = word('lines')[cur]; let busy = false, at = Math.min(D.at ?? 0, cur); pose('idle'); stand(PX[at]);
-  async function walk() { busy = true; pose('happy'); tale.textContent = word('leaving')[at]; await wait(still() ? 0 : 500); while (at < cur && !dead) { const a = PX[at], b = PX[at + 1], len = Math.hypot(b[0] - a[0], b[1] - a[1]), T = still() ? 1 : len * 9, t0 = performance.now(); h.classList.toggle('left', b[0] < a[0]); pose('move'); let step = 0;
+  const tale = el('div', 'tale'); tale.textContent = word('lines')[cur]; if (goal === 7) tale.style.top = '796px'; /* the oasis lies where the line stands */ let busy = false, at = Math.min(D.at ?? 0, goal); pose(cur >= READY ? 'happy' : 'idle'); stand(PX[at]);
+  async function walk() { busy = true; pose('happy'); tale.textContent = word('leaving')[at]; await wait(still() ? 0 : 500); while (at < goal && !dead) { const a = PX[at], b = PX[at + 1], len = Math.hypot(b[0] - a[0], b[1] - a[1]), T = still() ? 1 : len * 9, t0 = performance.now(); h.classList.toggle('left', b[0] < a[0]); pose('move'); let step = 0;
       await new Promise(ok => { const go = now => { if (dead) return ok(); const k = clamp((now - t0) / T, 0, 1), e = ease(k), s = Math.sin(k * Math.PI) * 14; stand([a[0] + (b[0] - a[0]) * e, a[1] + (b[1] - a[1]) * e + s * .3], Math.abs(Math.sin(now / 105)) * 4); if (now - step > 210) { step = now; snd.air(900, 500, .05, 0, .07); fx.add({ x: +h.style.left.slice(0, -2), y: +h.style.top.slice(0, -2) + 6, vx: 0, vy: -8, r: 3.5, grow: 1.4, life: .5, a: .5, col: night() ? '#8f8aa0' : '#fff0c8' }); } k < 1 ? requestAnimationFrame(go) : ok(); }; requestAnimationFrame(go); }); at++; D.at = at; }
     if (dead) return; h.classList.remove('left'); stand(PX[at]); pose(cur >= READY ? 'happy' : 'idle'); snd.tone(660, 880, .14, 0, 'sine', .2); ui.put(); busy = false; await wait(still() ? 0 : 1100); if (!dead) tale.textContent = word('lines')[cur]; }
   muteTool(215, dark);
   if (!D.told) page('story_1', word('tale'), word('begin'), () => { D.told = 1; ui.put(); });
-  if (at < cur) walk();
+  if (at < goal) walk();
   return { stop() { dead = true; }, get s() { return { cur, at, busy }; } };
 }
 
@@ -159,6 +160,8 @@ function shards(st, idx, ui) {
   return { stop() { dead = true; cancelAnimationFrame(raf); }, get s() { return { at, done, form }; }, answer, slot, spanOf: j => span(form[j]), X, Y, S, turnsTo: (j, c) => { let k = 0, p = form[j]; const w = String(fit(j, c)[0]); while (String(p) !== w && k < 4) { p = turnPiece(p); k++; } return k; }, async solve() { if (done) return; at = at.map(() => null); for (const [j, c] of answer()) { if (dead) return; const [p, a] = fit(j, c); form[j] = p; await wait(still() ? 20 : 480); lay(j, a, true); } } };
 }
 /** the first time the fifth puzzle is solved, a page of the story lies over the news of it. Whether it was solved before is read from the player's own list; nothing new is kept */
-const TALE = 4, told = ui => { const first = !!kept && kept.done[TALE] === undefined; return { ...ui, win(n, par, shown) { ui.win(n, par, shown); if (!first || shown) return; const w = $('win'); w.hidden = true; page('story_2', [ui.word('after')[TALE]], ui.word('nextOne'), () => { w.hidden = false; }); } }; };
-const KINDS = { well, stars: sky, gate, jar: shards };
-export default { home, helps: st => ({ stars: 'helpStars', well: st.dry ? 'helpDry' : 'helpWell', gate: st.stones?.some(Array.isArray) ? 'helpWide' : 'helpGate', jar: st.eye !== undefined ? 'helpEye' : 'helpJar' })[st.kind], create: (st, idx, ui) => KINDS[st.kind](st, idx, idx === TALE ? told(ui) : ui), ahead: st => { const t = night() ? 'night' : 'day'; return [{ well: 'well_' + t, stars: 'sky_night', gate: 'gate_' + t, jar: 'mat_' + t }[st.kind]]; } };
+/** the pages of the story that come after a puzzle, the first time it is truly solved */
+const TALES = { 4: ui => ['story_2', [ui.word('after')[4]], ui.word('nextOne')], 23: ui => ['story_3', ui.word('ending'), ui.word('theEnd')] };
+const told = (ui, i) => { const first = !!kept && kept.done[i] === undefined; return { ...ui, win(n, par, shown) { ui.win(n, par, shown); if (!first || shown) return; const w = $('win'); w.hidden = true; page(...TALES[i](ui), () => { w.hidden = false; }); } }; };
+const KINDS = { well, stars: sky, gate, jar: shards, mat, echo, sand, sluice };
+export default { home, helps: st => ({ stars: 'helpStars', well: st.dry ? 'helpDry' : 'helpWell', gate: st.stones?.some(Array.isArray) ? 'helpWide' : 'helpGate', jar: st.eye !== undefined ? 'helpEye' : 'helpJar', mat: st.fold === undefined ? 'helpMat' : 'helpFold', echo: st.two?.length ? 'helpTwo' : 'helpEcho', sand: st.bar ? 'helpBar' : 'helpSand', sluice: st.drain ? 'helpDrain' : 'helpSluice' })[st.kind], create: (st, idx, ui) => KINDS[st.kind](st, idx, TALES[idx] ? told(ui, idx) : ui), ahead: st => { const t = night() ? 'night' : 'day'; return [{ well: 'well_' + t, stars: 'sky_night', gate: 'gate_' + t, jar: 'mat_' + t, mat: 'mat_' + t, echo: 'gate_' + t, sand: 'gate_' + t, sluice: 'mat_' + t }[st.kind]]; } };
