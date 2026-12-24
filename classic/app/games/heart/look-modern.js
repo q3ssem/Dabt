@@ -18,7 +18,7 @@ export default {
   high: true, low: 'light', sparks: ['#ffe28a', '#ffd257', '#fff3c9', '#e8a53a'],
   packKey: (S, n) => S.room + (n ? 'n' : 'd'),
   /** the painted room and the sheet of brass parts */
-  async pack(S, n) { const [room, parts] = await Promise.all([load(`art/room-${S.room + 1}${n ? '-n' : ''}.webp`), load('art/parts.webp')]); return { bg: paintRoom(n, S.room, null, room), parts }; },
+  async pack(S, n) { const [room, parts] = await Promise.all([load(`art/room-${S.room + 1}${n ? '-n' : ''}.webp`), load('art/parts.webp')]); return { bg: paintRoom(room), parts }; },
   /** bring a room before it is asked for */
   warm(n, S) { for (const f of [`art/room-${S.room + 1}${n ? '-n' : ''}.webp`, 'art/parts.webp']) load(f).catch(() => {}); },
   /** the desk keeps its switches from one stage to the next */

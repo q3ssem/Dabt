@@ -1,18 +1,6 @@
 // The owner's panel: every game with its version, its state, what was measured and what broke. Loaded only when it is asked for.
-import { measure, faults } from './records.js'; import { store } from './store.js'; import { sheet, tap, svg, esc, icon } from './ui.js';
+import { measure, faults } from './records.js'; import { store } from './store.js'; import { take } from './move.js'; import { sheet, tap, svg, esc, icon } from './ui.js';
 const $ = id => document.getElementById(id), day = t => new Date(t).toLocaleString('ar', { day: 'numeric', month: 'long', hour: 'numeric', minute: '2-digit', numberingSystem: 'latn' }), pct = v => Math.round(v * 100) + '%';
-/** a text to take out: copy it, or save it as a file where the page allows that */
-function take(title, note, name, text) {
-  sheet(`<h3>${title}</h3><p>${note}</p><textarea id="out" readonly dir="ltr" rows="5"></textarea><div class="more"><button id="cp">انسخ</button><button id="fl">احفظ ملفًا</button></div>`, [['تم']]); $('out').value = text;
-  $('cp').onclick = async () => { let ok = false; try { await navigator.clipboard.writeText(text); ok = true; } catch { $('out').select(); try { ok = document.execCommand('copy'); } catch {} } $('cp').textContent = ok ? 'نُسخ' : 'حدّد النص وانسخه'; };
-  $('fl').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: 'application/json' })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); };
-}
-export function backup({ app, vault, fav, after }) {
-  const text = JSON.stringify({ kind: 'mind-games-progress', v: 1, app: app.ver, at: new Date().toISOString(), games: vault.all(), fav: [...fav] }), n = Object.keys(vault.all()).length;
-  sheet(`<h3>تقدمك</h3><p>${n ? `نسخة فيها ${n === 1 ? 'لعبة واحدة' : n === 2 ? 'لعبتان' : n + ' ألعاب'}. احفظها، وأعدها هنا أو على جوال آخر.` : 'لا يوجد تقدم بعد. يمكنك إعادة نسخة سابقة.'}</p><div class="more"><button id="ex">خذ نسخة</button><button id="im">أعد نسخة</button></div>`, [['رجوع']]);
-  $('ex').onclick = () => { tap(); take('نسخة من تقدمك', 'انسخ النص أو احفظه ملفًا.', 'mind-games-progress.json', text); };
-  $('im').onclick = () => { tap(); sheet(`<h3>أعد نسخة</h3><p>الصق النص الذي حفظته. تقدمك الحالي يبقى نسخة سابقة يمكن الرجوع إليها.</p><textarea id="in" dir="ltr" rows="5"></textarea><p class="sub" id="er"></p>`, [['أعدها', () => { let o = null; try { o = JSON.parse(v); } catch {} if (o?.kind !== 'mind-games-progress' || !o.games) return sheet('<h3>لم تُعد النسخة</h3><p>النص ليس نسخة تقدم من هذا التطبيق. لم يتغير شيء.</p>', [['حسنًا']]); const k = vault.fill(o.games); if (Array.isArray(o.fav)) store.write('fav', o.fav.filter(x => typeof x === 'string')); sheet(`<h3>عادت النسخة</h3><p>${k === 1 ? 'لعبة واحدة' : k === 2 ? 'لعبتان' : k + ' ألعاب'}.</p>`, [['تم', after]]); }], ['رجوع']]); let v = ''; $('in').oninput = () => { v = $('in').value; }; };
-}
 export function panel(el, { app, parts, partOf, games, mine, off, go, vault, looks, close }) {
   const draw = () => {
     const y = scrollY, all = faults.all(), fresh = all.filter(f => f.state === 'new').length; el.hidden = false;
