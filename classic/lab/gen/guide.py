@@ -13,6 +13,10 @@ G = {
  'm8b': ([0.29, 0.29, 0.37, 7, 'calm'], [0.71, 0.28, 0.387, 7, 'sad']),
  'm10a': ([0.26, 0.26, 0.361, 17, 'calm'], [0.73, 0.4, 0.378, 12, 'calm']),
  'm11a': ([0.25, 0.3, 0.37, 10, 'soft'], [0.75, 0.29, 0.387, 10, 'soft']),
+ 'm7a': ([.25, .29, .37, 6, 'calm'], [.75, .28, .387, 6, 'soft']),
+ 'm9b': ([.25, .28, .37, 10, 'sad'], [.75, .27, .387, 12, 'sad']),
+ 'm12a': ([.25, .28, .37, 4, 'sad'], [.75, .285, .387, 4, 'shock']),
+ 'm12b': ([.345, .315, .40, -5, 'soft'], [.66, .27, .418, 14, 'soft']),
  # «قبل الموعد»: مكان واحد بلا شق، فلا خط في الوسط
  'b1a': ([.29, .425, .37, -14, 'angry'], [.70, .285, .387, 20, 'shock']),
  'b1b': ([.27, .30, .37, 5, 'soft'], [.73, .28, .387, 11, 'soft']),
@@ -26,7 +30,7 @@ def cutter(who):
 CUT = {w: cutter(w) for w in EYE}; J = {}
 for k, v in G.items():
     o = np.full((T, W, 3), (236, 228, 212), np.float32); J[k] = []
-    if k[0] == 'm': o[:, W // 2 - 2:W // 2 + 2] = (205, 196, 180)
+    if k[0] == 'm' and k != 'm12b': o[:, W // 2 - 2:W // 2 + 2] = (205, 196, 180)
     for who, flip, (x, y, s, d, m) in zip(('layan', 'fadi'), (0, 1), v):
         t = np.asarray(Image.open(A + f'{who}_{m}.webp').convert('RGBA')).astype(np.float32); a = t[..., 3] / 255 * CUT[who]; t = np.dstack([t[..., :3] * a[..., None], a]); d = -d if flip else d
         f = np.array([545., 280.]); q = [np.array(EYE[who], float), np.array(MOUTH[m], float)]
