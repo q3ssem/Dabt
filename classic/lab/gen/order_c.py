@@ -62,8 +62,8 @@ def one(k, ref, cl, body, place, sc, dr): return f"""Inputs: {k}_HEADS.png (base
 9. Vertical 3:4, highest resolution. Hands and key objects between 8% and 67% of the height. The bottom 28% is dark and calm.
 10. Exactly two people. Correct hands with five fingers. No text, letters, numbers, signature or frame. No clock with numbers or hands."""
 INKR = """RULES FOR LAST AND SECRET
-CODE_B = black pen-and-ink drawing. Inputs: CODE_HEADS.png (base), STYLE_BLACK.jpg (technique only), REF_STREET.jpg (clothes only).
-CODE_C = the same drawing in coloured ink. Inputs: your own OUT/CODE_B.png (base), STYLE_COLOUR.jpg (technique only), REF_STREET.jpg (colours of the clothes only). NOTHING MOVES between B and C.
+CODE_B = black pen-and-ink drawing. Inputs: CODE_HEADS.png (base), STYLE_BLACK.jpg (technique only), the clothes file: REF_TWO.jpg for LAST, REF_STREET.jpg for SECRET (clothes only).
+CODE_C = the same drawing in coloured ink. Inputs: your own OUT/CODE_B.png (base), STYLE_COLOUR.jpg (technique only), the same clothes file (colours only). NOTHING MOVES between B and C.
 - Heads final in place, size, direction and expression, drawn by the image tool in one piece with the picture. No hatching on faces. Tall slim adults, correct hands. Remove the label bar.
 - Real dip-pen work: swelling lines, hatching that follows the form, solid blacks, empty warm paper, loose torn edges at the top and bottom. B only black, no grey wash.
 - THE SECOND PICTURE appears only from light and dark, never outlined, readable at small size at the second look.
