@@ -83,16 +83,18 @@ function tick(now) {
   draw(now); if (live) wake();
 }
 /* ---------- drawing: the parts of STATUES ART R01, the shadow by code alone ---------- */
-const KIND = ['circle', 'diamond', 'triangle', 'square'], NAMES = [...KIND.flatMap(n => ['statue_' + n, 'engraving_' + n, 'engraving_lit_' + n]), 'wall_01', 'wall_02', 'wall_03', 'wall_04', 'gate_frame', 'gate_bars', 'eye_open', 'eye_shut', 'lamp'], SIZE = .93, TALL = [90, 120, 90, 90].map(h => h * SIZE), WIDE = 60 * SIZE, FOOT = 29;
+const KIND = ['circle', 'diamond', 'triangle', 'square'], NAMES = [...KIND.flatMap(n => ['engraving_' + n, 'engraving_lit_' + n]), 'wall_01', 'wall_02', 'wall_03', 'wall_04', 'gate_frame', 'gate_bars', 'eye_open', 'eye_shut', 'lamp'], CAST = ['statue_01', 'statue_02', 'statue_03', 'statue_04'], TALL = [86, 86, 86, 86], WIDE = 48.8, FOOT = 29;
+/** who stands on which base: another company in every stage, never the same one twice in a stage */
+const who = i => (i + idx * 3 + (idx >> 2)) % CAST.length;
 const art = {}, halls = {}, walls = [], dark = [], ghost = []; let ready = false, fade = [0, 0, 0, 0], litK = [0, 0, 0, 0];
 const load = n => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(Error(n)); i.src = `art/${n}.webp`; });
 const sheet = (w, h, f) => { const c = document.createElement('canvas'); c.width = w; c.height = h; f(c.getContext('2d')); return c; };
 async function hall(n) { if (!halls[n]) { try { halls[n] = await load('hall_' + n); } catch { return $('ld').textContent = word('noArt'); } } wake(); }
 async function loadArt() {
-  try { await Promise.all(NAMES.map(async n => { art[n] = await load(n); })); } catch { $('ld').textContent = word('noArt'); return; }
-  KIND.forEach((n, i) => { const im = art['statue_' + n], w = im.width, h = im.height;
+  try { await Promise.all([...NAMES, ...CAST].map(async n => { art[n] = await load(n); })); } catch { $('ld').textContent = word('noArt'); return; }
+  CAST.forEach((n, i) => { const im = art[n], w = im.width, h = im.height;
     dark[i] = sheet(w, h, c => { c.drawImage(im, 0, 0); c.globalCompositeOperation = 'source-in'; c.fillStyle = '#1b1420'; c.fillRect(0, 0, w, h); });
-    ghost[i] = sheet(w, h, c => { c.drawImage(im, 0, 0); c.globalCompositeOperation = 'destination-in'; const y = h - 56 * 3, q = c.createLinearGradient(0, y - 24, 0, y + 36); q.addColorStop(0, 'rgba(0,0,0,.36)'); q.addColorStop(1, '#000'); c.fillStyle = q; c.fillRect(0, 0, w, h); }); });
+    ghost[i] = sheet(w, h, c => { c.drawImage(im, 0, 0); c.globalCompositeOperation = 'destination-in'; const y = h * .62, q = c.createLinearGradient(0, y - 24, 0, y + 36); q.addColorStop(0, 'rgba(0,0,0,.36)'); q.addColorStop(1, '#000'); c.fillStyle = q; c.fillRect(0, 0, w, h); }); });
   for (let i = 1; i < 5; i++) { const w = art['wall_0' + i], tint = c => sheet(w.width, w.height, q => { q.drawImage(w, 0, 0); q.globalCompositeOperation = 'multiply'; q.fillStyle = c; q.fillRect(0, 0, w.width, w.height); q.globalCompositeOperation = 'destination-in'; q.drawImage(w, 0, 0); }); walls.push([tint('#c4aa84'), tint('#9c9390')]); }
   ready = true; await hall(night() ? 'night' : 'day'); $('ld').hidden = true; wake();
 }
@@ -117,7 +119,7 @@ function draw(now) {
   const dx = -Math.cos(ang), dy = -Math.sin(ang); g.save(); g.beginPath(); g.rect(X, Y, W * C, H * C); g.clip();
   pos.forEach(([x, y], i) => { let L = LONG[i] * C, cut = false; if (calmLamp) { const s = shadow(st, cur, i, lamp); if (s.tip < 0) { cut = true; L = s.cells.length * C + 28; } } const foot = 14 * Math.abs(dy), full = LONG[i] * C + 20 - foot * dy - (LONG[i] === 1 ? 18 * Math.max(0, -dy) : 0), h = TALL[i], w = WIDE * (1 - .3 * Math.max(0, -dy)), sh = nt ? .66 : .50;
     g.save(); if (cut) { g.beginPath(); const a = 34; g.moveTo(x - dy * a, y + dx * a); g.lineTo(x - dy * a + dx * L, y + dx * a + dy * L); g.lineTo(x + dy * a + dx * L, y - dx * a + dy * L); g.lineTo(x + dy * a, y - dx * a); g.closePath(); g.clip(); }
-    g.globalAlpha = sh; g.transform(-dy, dx, dx * full / (h - 8), dy * full / (h - 8), x, y + foot); g.scale(1, -1); g.drawImage(dark[i], -w / 2, -(h - 8), w, h); g.restore();
+    g.globalAlpha = sh; g.transform(-dy, dx, dx * full / (h - 8), dy * full / (h - 8), x, y + foot); g.scale(1, -1); g.drawImage(dark[who(i)], -w / 2, -(h - 8), w, h); g.restore();
     if (!cut && !ok[i]) { const lift = LONG[i] === 1 ? Math.max(0, -dy) : 0, u = x + dx * L, v = y + dy * L - 13 * lift; const under = calmLamp ? st.goal.findIndex((p, j) => j !== i && Math.hypot(cx(p) - x - dx * L, cy(p) - y - dy * L) < 20) : -1; if (under >= 0) cell('engraving_' + KIND[under], st.goal[under], .6); else if (calmLamp && st.gate >= 0 && Math.hypot(cx(st.eye) - x - dx * L, cy(st.eye) - y - dy * L) < 20) cell('eye_shut', st.eye, .6 * doorK); sym(i, u, v, 17 - 3 * lift); if (under < 0) { g.fillStyle = `rgba(27,20,32,${sh})`; g.fill(); } g.lineJoin = 'round'; g.strokeStyle = nt ? 'rgba(10,8,14,.9)' : 'rgba(255,248,226,.9)'; g.lineWidth = 5; g.stroke(); g.strokeStyle = ok[i] ? '#ffdb62' : HUE[i]; g.lineWidth = 2.8; g.stroke(); } }); g.restore();
   st.goal.forEach((p, i) => cell('engraving_lit_' + KIND[i], p, litK[i])); // the golden engraving lies over the shadow, so that it does not dim
   for (const p of dust) { g.fillStyle = `rgba(${nt ? '190,180,160' : '160,136,98'},${.55 * (1 - p.t)})`; g.beginPath(); g.arc(p.x, p.y, p.r * (1 + p.t * 2), 0, 7); g.fill(); }
@@ -125,9 +127,9 @@ function draw(now) {
   const things = st.walls.map(p => [cy(p) + 1, () => { g.fillStyle = nt ? 'rgba(6,6,10,.42)' : 'rgba(74,48,22,.34)'; g.fillRect(cx(p) - 31, cy(p) - 26, 65, 61); g.drawImage(walls[(p * 7 + (p / W | 0) * 3) % 4][nt ? 1 : 0], cx(p) - 30, cy(p) - 44, 60, 74); }]);
   if (st.gate >= 0) things.push([cy(st.gate) - 1, () => { const x = cx(st.gate), y = cy(st.gate); if (doorK < 1) { g.save(); g.beginPath(); g.rect(x - 30, y - 25, 60, 55); g.clip(); g.drawImage(art.gate_bars, x - 30, y - 30 - doorK * 52, 60, 60); g.restore(); } cell('gate_frame', st.gate); }]);
   pos.forEach(([x0, y], i) => things.push([y, () => { const x = x0 + Math.sin(now / 15) * shakes[i] * 4, h = TALL[i], want = hides(i, cur, ok, dx, dy) ? 1 : 0; fade[i] += (want - fade[i]) * .22; if (Math.abs(want - fade[i]) < .02) fade[i] = want; else wake();
-    g.fillStyle = 'rgba(20,14,16,.30)'; g.beginPath(); g.ellipse(x, y + 21, 27, 4.5, 0, 0, 7); g.fill(); // only a touch of dark where it stands
+    g.fillStyle = 'rgba(20,14,16,.30)'; g.beginPath(); g.ellipse(x, y + 27, 28, 5, 0, 0, 7); g.fill(); // only a touch of dark where it stands
     const tilt = calm.matches || i !== leanI ? 0 : -lean * DX[leanD] * .06; if (tilt) { g.save(); g.translate(x, y + 25); g.rotate(tilt); g.translate(-x, -y - 25); }
-    if (fade[i] > 0) { g.drawImage(ghost[i], x - WIDE / 2, y + FOOT - h, WIDE, h); g.globalAlpha = 1 - fade[i]; } if (fade[i] < 1) g.drawImage(art['statue_' + KIND[i]], x - WIDE / 2, y + FOOT - h, WIDE, h); g.globalAlpha = 1; if (tilt) g.restore(); }]));
+    if (fade[i] > 0) { g.drawImage(ghost[who(i)], x - WIDE / 2, y + FOOT - h, WIDE, h); g.globalAlpha = 1 - fade[i]; } if (fade[i] < 1) g.drawImage(art[CAST[who(i)]], x - WIDE / 2, y + FOOT - h, WIDE, h); g.globalAlpha = 1; sym(i, x, y + FOOT - h * .147, 8.4); g.fillStyle = HUE[i]; g.fill(); g.strokeStyle = '#4a2a10'; g.lineWidth = 1.4; g.lineJoin = 'round'; g.stroke(); if (tilt) g.restore(); }]));
   things.sort((a, b) => a[0] - b[0]).forEach(q => q[1]());
   // where the one who pushes stands: his steps while the stone moves, and a marked place when there is no room for him
   if (drag && drag.s > 6 && !busy) feet(pos[drag.i][0] - DX[drag.d] * 47, pos[drag.i][1] - DY[drag.d] * 47, drag.d, nt ? 'rgba(255,232,180,.75)' : 'rgba(70,42,18,.62)', Math.floor(drag.s / 15));

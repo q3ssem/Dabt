@@ -2,13 +2,12 @@
 // The painted stage: its motion lives here beside its drawing; what is right or possible is asked of the rules.
 import { clamp, wait, snd, buzz, still, scene, el, im, pic, say, tool, muteTool, fx, scale } from '../../engines/city/1/base.js';
 import { D, SH, rot, turns, flow, solved } from './rules.js';
-const X = 35, Y = 182, C = 60, COL = ['ochre', 'teal', 'terracotta', 'wisteria', 'blue', 'pink', 'white', 'olive'];
+const X = 35, Y = 182, C = 60, COL = ['ochre', 'blue'], ENV = ['01', '03'];
 export default {
   /** one stage on the stage. ui: words, the kept half-played state, the counter, the win */
   create(st, idx, ui) {
-    const t = scene('pipes'), dark = t === 'day', mid = ui.mid, STEP = 95;
-    st.houses.forEach((q, j) => { const g = im('i_garden_' + ((j + idx) % 8 + 1), X + q % 6 * C - 1, Y + (q / 6 | 0) * C - 1, 62, 62); g.style.zIndex = 1; });
-    st.fixed.forEach(q => { im('i_base', X + q % 6 * C - 2, Y + (q / 6 | 0) * C - 2, 64, 64).style.zIndex = 1; });
+    const t = scene('env_' + ENV[idx % ENV.length]), dark = t === 'day', mid = ui.mid, STEP = 95;
+    im('asphalt_' + t, 25, 172, 380, 560);
     const K = Math.min(3, Math.max(2, (devicePixelRatio || 1) * scale)), cv = el('canvas', 'pipes'); cv.width = 360 * K; cv.height = 560 * K; const g = cv.getContext('2d');
     im('i_tank', 126, 123.33, 120, 60).style.zIndex = 4;
     const wc = document.createElement('canvas'); wc.width = cv.width; wc.height = cv.height; const w = wc.getContext('2d'), I = {};
@@ -29,7 +28,7 @@ export default {
       w.setTransform(1, 0, 0, 1, 0, 0); w.globalCompositeOperation = 'source-in'; const s = K / 3.4, o = still() ? 0 : now / 26 % 204; tex ||= w.createPattern(I.i_tex, 'repeat'); tex.setTransform(new DOMMatrix([s, 0, 0, s, 0, o * s])); w.fillStyle = tex; w.fillRect(0, 0, wc.width, wc.height); g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(wc, 0, 0);
       g.drawImage(I.i_collar, (2.5 * C - 15) * K, (oy - 5) * K, 30 * K, 13 * K);
       for (const [i, d] of leaks) if (now > at[i] + STEP) { const x = (i % 6 + .5 + D[d][1] * .5) * C * K, y = (((i / 6 | 0) + .5 + D[d][0] * .5) * C + oy) * K, z = 24 * K, b = still() ? 0 : Math.abs(Math.sin(now / 170 + i)) * 4 * K; g.drawImage(I.i_leak, x - z / 2, y - z / 2 + b, z, z); if (Math.random() < .04) fx.add({ x: X + x / K, y: Y - oy + y / K, vx: D[d][1] * 30, vy: D[d][0] * 30, g: 200, r: 2.2, life: .5, col: '#a9f0ec' }); }
-      st.houses.forEach((i, j) => { const on = wet.has(i) && now > at[i] + STEP, d = [1, 2, 4, 8].indexOf(m[i]), S = 56 * K, x = ((i % 6 + .5) * C - D[d][1] * 4) * K, y = (((i / 6 | 0) + .5) * C - D[d][0] * 4 + oy) * K; g.drawImage(I[`h_${COL[(j + idx) % 8]}_${on ? 'wet' : 'dry'}`], x - S / 2, y - S / 2, S, S); if (on && !still()) { const f = (now / 1500 + j * .3) % 1; g.globalAlpha = (1 - f) * .75; g.drawImage(I.i_smoke, x + S * .12, y - S * .6 - f * 9 * K, S * .34, S * .34); g.globalAlpha = 1; } }); }
+      st.houses.forEach((i, j) => { const on = wet.has(i) && now > at[i] + STEP, d = [1, 2, 4, 8].indexOf(m[i]), S = 58 * K, x = ((i % 6 + .5) * C - D[d][1] * 4) * K, y = (((i / 6 | 0) + .5) * C - D[d][0] * 4 + oy) * K; g.drawImage(I[`h_${COL[(j + idx) % COL.length]}_${on ? 'wet' : 'dry'}`], x - S / 2, y - S / 2, S, S); if (on && !still()) { const f = (now / 1500 + j * .3) % 1; g.globalAlpha = (1 - f) * .75; g.drawImage(I.i_smoke, x + S * .12, y - S * .6 - f * 9 * K, S * .34, S * .34); g.globalAlpha = 1; } }); }
     let lf = 0; function loop(now) { if (dead) return; const dt = Math.min(.03, (now - last) / 1000); last = now; let busy = false; for (let i = 0; i < 54; i++) if (spin[i] || sv[i]) { for (let k = 0; k < 3; k++) { sv[i] += (-spin[i] * 620 - sv[i] * 30) * dt / 3; spin[i] += sv[i] * dt / 3; } if (Math.abs(spin[i]) + Math.abs(sv[i]) < .4) spin[i] = sv[i] = 0; busy = true; }
       water.set(ui.flag('dry') ? 0 : now < hush ? .045 : leaks.length ? .008 : 0, now < hush ? 900 : 1300); if (busy || now - lf > 30) { lf = now; draw(now); } requestAnimationFrame(loop); }
     const ready = self.door.after(Promise.all(names.map(n => new Promise(r => { const i = new Image; i.onload = i.onerror = () => { I[n] = i; r(); }; i.src = pic(n); })))).then(() => { if (dead) return; update(true); last = performance.now(); requestAnimationFrame(loop); });
