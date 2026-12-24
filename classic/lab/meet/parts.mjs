@@ -29,9 +29,12 @@ export const arrow = (g, x, y, k, now) => { const e = Math.sin(now / 160) * 4; g
 export const halo = (g, x, y, z, c, a) => { const q = g.createRadialGradient(x, y, 2, x, y, z); q.addColorStop(0, `rgba(${c},${a})`); q.addColorStop(1, `rgba(${c},0)`); g.fillStyle = q; g.fillRect(x - z, y - z, z * 2, z * 2); };
 export const text = (g, t, x, y, px, c, line) => { g.font = `700 ${px}px Tajawal,"Geeza Pro",Tahoma,sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; if (line) { g.lineJoin = 'round'; g.strokeStyle = line; g.lineWidth = px * .28; g.strokeText(t, x, y); } g.fillStyle = c; g.fillText(t, x, y); };
 /** شخص، القدمان عند (0، 17). f اتجاه الوجه ويقبل الكسور أثناء الالتفات، w طور المشي (دورة كل 2π، وصفر للوقوف)، ghost طيف الآخر، pose: push أو reach، sun ميل الظل */
+const SUIT = ['L5_', 'F2_'];
+/** ملابس الاثنين على اللوح */
+export const dress = (l, f) => { SUIT[0] = l + '_'; SUIT[1] = f + '_'; };
 export function person(g, r, f, w, ghost, pose, sun = 0) {
-  const who = r ? 'fadi_' : 'layan_', TAU = Math.PI * 2, i = art[who + (pose || (w ? 'walk' + (1 + Math.floor((w % TAU + TAU) % TAU / TAU * 6) % 6) : 'stand'))], k = Math.abs(f) < .16 ? .16 * (f < 0 ? -1 : 1) : f; if (!ghost) { g.fillStyle = 'rgba(20,10,4,.36)'; g.beginPath(); g.ellipse(1 + sun * 7, 16, 14 + Math.abs(sun) * 5, 4.8, 0, 0, 7); g.fill(); }
-  g.save(); g.translate(0, 17); g.scale(k, 1); if (ghost) { g.globalAlpha *= ghost; g.shadowColor = r ? '#9ff0ff' : '#ffd98a'; g.shadowBlur = 14; } else { g.shadowColor = 'rgba(255,246,214,.85)'; g.shadowBlur = 7; } g.drawImage(i, -30, -70.3, 60, 76); g.restore();
+  const who = SUIT[r ? 1 : 0], TAU = Math.PI * 2, i = art[who + (pose || (w ? 'walk' + (1 + Math.floor((w % TAU + TAU) % TAU / TAU * 6) % 6) : 'stand'))], k = Math.abs(f) < .16 ? .16 * (f < 0 ? -1 : 1) : f; if (!ghost) { g.fillStyle = 'rgba(20,10,4,.36)'; g.beginPath(); g.ellipse(1 + sun * 7, 16, 14 + Math.abs(sun) * 5, 4.8, 0, 0, 7); g.fill(); }
+  g.save(); g.translate(0, 17); g.scale(k, 1); if (ghost) { g.globalAlpha *= ghost; g.shadowColor = r ? '#9ff0ff' : '#ffd98a'; g.shadowBlur = 14; } else { g.shadowColor = 'rgba(255,246,214,.85)'; g.shadowBlur = 7; } g.drawImage(i, -27, -80, 63, 82.8); g.restore();
 }
 /** حياة الغرفة: ظل أغصان يتمايل نهارًا، ومصباح يرتعش ليلًا، وغبار يطفو في الضوء. box: [[x, y, w, h, العالم]] */
 export function ambient(g, api, now, boxes) {
