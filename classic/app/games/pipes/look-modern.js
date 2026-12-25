@@ -1,6 +1,6 @@
 // Water to the house: the tank stands under the board, the house over it.
 // The painted stage: its motion lives here beside its drawing; what is right or possible is asked of the rules.
-import { $, clamp, wait, snd, buzz, still, night, sc, el, im, pic, say, tool, muteTool, fx, scale } from '../../engines/city/1/base.js';
+import { $, clamp, wait, snd, buzz, still, scene, el, im, pic, say, tool, muteTool, fx, scale } from '../../engines/city/1/base.js';
 import { D, SH, HOME, rot, turns, flow, well, solved } from './rules.js';
 import { PLACES, LANDS, AT } from './world.js';
 const X = 35, Y = 242, C = 60, PIPE = 204, HX = 185, HY = 238, HH = 290; // the board, a pipe in its picture, and the house: the base of its tank stands over the third column
@@ -9,16 +9,21 @@ const two = n => String(n).padStart(2, '0'), at3 = i => (i / 3 | 0) % 10, one = 
 /** in the pixels of the picture (1600 x 870): the lamps of a place, that shine more when the water is there, and where steam rises */
 const LAMPS = { '01': [[328, 222], [1113, 590], [198, 604]], '06': [[430, 118], [1108, 118], [1107, 556]] }, STEAM = { '01': [[383, 664], [540, 700]], '06': [[195, 640], [343, 640], [490, 640]] };
 const HU = 'position:absolute;pointer-events:none;', px = x => (x - 155) / 3, py = y => HY - HH + y / 3;
+const BACK = .75, WALL = [-29.67, 479.67, HY - HH + 13.33]; // how far back, and the outer walls and the top of the house before that
+/** the tiles along the top of the house, until each place has a painted roof */
+function roof(p) { const [l, r, top] = WALL, w = r - l + 26, c = el('canvas', 'roof', p), g = c.getContext('2d'), T = 17; c.width = w * 3; c.height = 34 * 3; c.style.cssText = HU + `left:${l - 13}px;top:${top - 26}px;width:${w}px;height:34px`; g.scale(3, 3); g.lineWidth = 1.3; g.strokeStyle = '#5a2614';
+  for (let y = 0; y < 3; y++) for (let x = -1; x * T < w; x++) { const X = x * T + (y & 1 ? T / 2 : 0), a = X < 0 ? 0 : X, b = Math.min(w, X + T); if (b - a < 4) continue; const Y = y * 9 + 1, k = (x * 7 + y * 5 & 3) * 5, q = g.createLinearGradient(0, Y, 0, Y + 15); q.addColorStop(0, `hsl(14 58% ${38 + k * .6}%)`); q.addColorStop(1, `hsl(17 62% ${50 + k * .6}%)`); g.fillStyle = q; g.beginPath(); g.moveTo(a, Y); g.lineTo(b, Y); g.lineTo(b, Y + 9); g.quadraticCurveTo((a + b) / 2, Y + 18, a, Y + 9); g.closePath(); g.fill(); g.stroke(); } }
 export default {
   /** one stage on the stage. ui: words, the kept half-played state, the counter, the win */
   create(st, idx, ui) {
-    const src = well(st), t = night() ? 'night' : 'day', mid = ui.mid, STEP = 95, dark = false; sc.textContent = ''; el('div').id = 'say'; fx.mount(); $('back').style.backgroundImage = t === 'day' ? 'linear-gradient(#8a5226 25%,#8d5330 40%)' : 'linear-gradient(#5d3719 25%,#573320 40%)';
+    const src = well(st), t = scene('env_sky'), mid = ui.mid, STEP = 95, dark = false; $('bg').style.height = '266.67px'; $('back').style.backgroundImage = t === 'day' ? 'linear-gradient(#6cb6ee 20%,#8d5330 40%)' : 'linear-gradient(#07123c 20%,#573320 40%)';
     im('env_l' + land(idx), -51.67, 175.24, 533.33, 756.57).className = 'land';
     const K = Math.min(3, Math.max(2, (devicePixelRatio || 1) * scale)), cv = el('canvas', 'pipes'); cv.width = 360 * K; cv.height = 600 * K; const g = cv.getContext('2d');
-    const n = place(idx), hall = im('env_p' + n, -51.67, HY - HH, 533.33, HH), glow = el('div', 'glow'); hall.className = 'hall'; glow.style.cssText = `left:-51.67px;top:${HY - HH}px;width:533.33px;height:${HH}px;background-image:${(LAMPS[n] || []).map(([x, y]) => `radial-gradient(circle at ${x / 3}px ${y / 3 + 8}px,#ffd98a99,#ffc45e33 38px,#ffc45e00 92px)`).join() || 'none'}`;
-    const lights = [hall, glow, ...(!still() && STEAM[n] || []).map(([x, y], j) => { const e = el('div', 'steam'); e.style.cssText = `left:${px(x)}px;top:${py(y)}px;--w:${-j * .9}s`; e.innerHTML = '<i></i><i></i><i></i>'; return e; })];
+    /* the whole house stands a little back, so that its surroundings are seen on both sides: all in it is drawn at 3 pixels to the point, then made smaller around the foot of its tank */
+    const n = place(idx), all = el('div', 'house'), hall = im('env_p' + n, -51.67, HY - HH, 533.33, HH, all), glow = el('div', 'glow', all); all.style.cssText = `transform-origin:${HX}px ${HY}px;transform:scale(${BACK})`; roof(all); all.append(hall, glow); hall.className = 'hall'; glow.style.cssText = `left:-51.67px;top:${HY - HH}px;width:533.33px;height:${HH}px;background-image:${(LAMPS[n] || []).map(([x, y]) => `radial-gradient(circle at ${x / 3}px ${y / 3 + 8}px,#ffd98a99,#ffc45e33 38px,#ffc45e00 92px)`).join() || 'none'}`;
+    const lights = [hall, glow, ...(!still() && STEAM[n] || []).map(([x, y], j) => { const e = el('div', 'steam', all); e.style.cssText = `left:${px(x)}px;top:${py(y)}px;--w:${-j * .9}s`; e.innerHTML = '<i></i><i></i><i></i>'; return e; })];
     /* the way in: a base on the floor, and on it the small tank of the house, which fills when the water comes */
-    const piece = (w, h, css) => { const c = el('canvas', 'home'); c.width = w; c.height = h; c.style.cssText = HU + `width:${w / 3}px;height:${h / 3}px;` + css; return c; }, foot = piece(120, 160, `left:${HX - 20}px;top:${HY - 50.5}px`), [dry, full] = [0, 1].map(() => piece(250, 219, `left:${HX - 41.67}px;top:${HY - 79.4}px`)); full.classList.add('full'); lights.push(full);
+    const piece = (w, h, css) => { const c = el('canvas', 'home', all); c.width = w; c.height = h; c.style.cssText = HU + `width:${w / 3}px;height:${h / 3}px;` + css; return c; }, foot = piece(120, 160, `left:${HX - 20}px;top:${HY - 50.5}px`), [dry, full] = [0, 1].map(() => piece(250, 219, `left:${HX - 41.67}px;top:${HY - 79.4}px`)); full.classList.add('full'); lights.push(full);
     const shine = on => lights.forEach(e => e.classList.toggle('on', on));
     const wc = document.createElement('canvas'); wc.width = cv.width; wc.height = cv.height; const w = wc.getContext('2d'), I = {};
     const tank = el('canvas'); tank.width = 420; tank.height = 324; tank.style.cssText = `position:absolute;left:${X + (st.well + .5) * C - 70}px;top:720px;width:140px;height:108px;z-index:2;pointer-events:none`; if (t === 'night') tank.style.filter = 'brightness(.88)';

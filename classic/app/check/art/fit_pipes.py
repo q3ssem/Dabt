@@ -1,4 +1,4 @@
-"""Puts the painted world of «ماء إلى البيت» (R16, R18) into the game: the places seen from inside, the lands and the pieces.
+"""Puts the painted world of «ماء إلى البيت» (R16, R18) into the game: the places seen from inside, the two skies, the lands and the pieces.
    python3 check/art/fit_pipes.py <folder with the PNG files of all batches> [another folder] ...
 It writes games/pipes/art/env_*.webp, pieces.webp and games/pipes/world.js. The PNG files are only read."""
 import sys, numpy as np
@@ -8,12 +8,15 @@ sys.path.insert(0, str(Path(__file__).resolve().parent)); from pieces import pac
 src = {p.stem: p for d in sys.argv[1:] for p in Path(d).rglob('*.png')}; game = Path(__file__).resolve().parents[2] / 'games/pipes'; art = game / 'art'
 def get(n, size): i = Image.open(src[n]).convert('RGBA'); assert i.size == size, (n, i.size); return i
 places, lands = (sorted(n[-2:] for n in src if n.startswith(k)) for k in ('place_', 'land_'))
+for t in ('day', 'night'): get(f'sky_{t}', (1400, 700)).convert('RGB').save(art / f'env_sky_{t}.webp', quality=84, method=6)
 def sides(i, a=146, b=1254):  # a land whose outer strips were stretched: they are the inner ones mirrored
     F = Image.FLIP_LEFT_RIGHT; i.paste(i.crop((a, 0, 2 * a, i.height)).transpose(F), (0, 0)); w = 1400 - b; i.paste(i.crop((b - w, 0, b, i.height)).transpose(F), (b, 0))
     for x, y, X, Y, q in ((55, 900, 142, 1058, 240), (1257, 905, 1330, 1035, 1040), (1278, 1930, 1332, 2055, 1000)):  # its treasures are there once, not twice
         m = Image.new('L', (X - x, Y - y)); m.paste(255, (8, 8, X - x - 8, Y - y - 8)); i.paste(i.crop((q, y, q + X - x, Y)), (x, y), m.filter(ImageFilter.GaussianBlur(4)))
     return i
-for n in lands: i = get(f'land_{n}', (1400, 2446)); (sides(i) if n == '01' else i).crop((0, 460, 1400, 2446)).save(art / f'env_l{n}.webp', quality=74, method=6)  # the sky above is empty
+def field(i):  # this land came with a bare edge: the meadow of land_07 stands on it
+    m = Image.new('L', (1400, 2446)); m.paste(255, (0, 0, 1400, 640)); m = m.filter(ImageFilter.GaussianBlur(3)); g = get('land_07', (1400, 2446)); i.paste((0, 0, 0, 0), (0, 0, 1400, 632)); return Image.composite(g, i, m)
+for n in lands: i = get(f'land_{n}', (1400, 2446)); i = field(sides(i)) if n == '01' else i; i.crop((0, 460, 1400, 2446)).save(art / f'env_l{n}.webp', quality=74, method=6)  # the sky above is empty
 for n in places: get(f'place_{n}', (1600, 870)).convert('RGB').save(art / f'env_p{n}.webp', quality=80, method=6)
 L = [(n, get(n, (240, 240)).resize((204, 204), Image.LANCZOS)) for k in ('straight', 'elbow', 'tee', 'cross') for n in (k + '_dry', k + '_wet')]
 for n, i in L[1::2]:  # where the water of a piece is: the moving light is laid there alone
