@@ -1,5 +1,5 @@
-// The houses and the lands that are painted, and the place of every piece in art/pieces.webp, [x, y, width, height]. Written by check/art/fit_pipes.py.
-export const HOUSES = ['07', '15', '25'], LANDS = ['07'];
+// The houses, the buildings, the lands and the walkers (with their number of steps) that are painted, and the place of every piece in art/pieces.webp, [x, y, width, height]. Written by check/art/fit_pipes.py.
+export const HOUSES = ['07', '15', '25'], BLDGS = ['07', '16'], WALKS = {'03': 1, '06': 1}, LANDS = ['03', '06', '07'];
 export const AT = {
   straight_dry: [428, 4, 204, 204],
   straight_wet: [636, 4, 204, 204],

@@ -3,5 +3,6 @@ canvas.pipes{position:absolute;left:35px;top:232px;width:360px;height:600px;z-in
 [data-t=night] canvas.pipes{filter:brightness(.92)}
 /* the land is painted by day and darkened for the night; the house is dark until the water comes, then its lamps go on */
 [data-t=night] .land{filter:brightness(.6) saturate(.85)}
-.house{z-index:4}.house.off{filter:brightness(.62) saturate(.6)}[data-t=night] .house.off{filter:brightness(.36) saturate(.5)}
+.house{z-index:4}.house.off{filter:brightness(.62) saturate(.6)}[data-t=night] .house.off{filter:brightness(.46) saturate(.55)}
+.walker{position:absolute;left:0;top:0;width:60px;height:48.75px;z-index:5;pointer-events:none;background-repeat:no-repeat;filter:brightness(.62) saturate(.6);transition:filter .6s;transform-origin:50% 100%}[data-t=night] .walker{filter:brightness(.46) saturate(.55)}#sc .walker.on{filter:none}
 .house.lit{opacity:0;transition:opacity .6s}.house.lit.on{opacity:1}
