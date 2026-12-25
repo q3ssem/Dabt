@@ -1,0 +1,8 @@
+{
+  "id": "curse", "name": "لعنة المدّ", "brief": "نموذج أول: سلّم المدّ", "world": "story", "order": 9, "ver": "0.0.1",
+  "tags": ["منطق", "قصة", "مدّ", "جزيرة", "بحر", "لغز", "مراحل"],
+  "uses": ["door/1", "type/1", "lab/2", "keys/1"],
+  "looks": { "modern": "الحديث" },
+  "save": 1, "label": { "count": "done", "of": 3 },
+  "limit": { "kb": 2000, "openMs": 2500 }
+}
