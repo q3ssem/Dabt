@@ -12,7 +12,7 @@ function make(api) {
     tick(dt, now) { const a = cur().tick(dt, now), b = T.tick(dt); return a || b; }, draw(g, now) { cur().draw(g, now, () => T.draw(g, now)); T.note(g); }
   };
 }
-export const DEF = { id: 'meet', rev: 5, title: 'موعد عند الشق', chapter: i => `${i + 1} ${CHAPTERS[i].name}`, won: i => CHAPTERS[i].won, help: 'خذا الذكريتين، ثم قفا على الشق معًا', stuck: 'لا حل من هنا، تراجع خطوة أو أكثر', unit: 'السحبات', wait: 1900, base: import.meta.url, music, who: (st, a, b) => who(st.kind, a, b), sounds: ['scrape', 'rocks', 'hit', 'dull'], color: { day: '#f3dfc2', night: '#4a4148' }, top: 116, bottom: 692, load: loader(['photo', 'letters', 'letter_paper', 'scale_post', 'photo_frame'], ['bg', 'bg_lab', 'bg_garden', 'room_a', 'room_b', 'cover']), tale: tell, stages: STAGES, rules: R, scene: (g, b, api) => PLAY[api.st.kind][1](g, b, api), make };
+export const DEF = { id: 'meet', rev: 5, redo: [2, [0, 1], true], title: 'موعد عند الشق', chapter: i => `${i + 1} ${CHAPTERS[i].name}`, won: i => CHAPTERS[i].won, help: 'خذا الذكريتين، ثم قفا على الشق معًا', stuck: 'لا حل من هنا، تراجع خطوة أو أكثر', unit: 'السحبات', wait: 1900, base: import.meta.url, music, who: (st, a, b) => who(st.kind, a, b), sounds: ['scrape', 'rocks', 'hit', 'dull'], color: { day: '#f3dfc2', night: '#4a4148' }, top: 116, bottom: 692, load: loader(['photo', 'letters', 'letter_paper', 'scale_post', 'photo_frame'], ['bg', 'bg_lab', 'bg_garden', 'room_a', 'room_b', 'cover']), tale: tell, stages: STAGES, rules: R, scene: (g, b, api) => PLAY[api.st.kind][1](g, b, api), make };
 export const run = o => start(DEF, o);
 /** من اللعبة الواحدة: التعريف نفسه بأسماء تشابتراتها */
 export const launch = (more, o) => start({ ...DEF, ...more }, o);
