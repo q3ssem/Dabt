@@ -6,10 +6,10 @@ import { PLACES, LANDS, AT } from './world.js';
 const X = 58.5, Y = 308, C = 53, PIPE = 204, HX = 191, HY = 304; // the board, a pipe in its picture, and the house: the base of its tank stands over the third column
 /** ten places, three stages in each, seen from inside and as wide as the screen. Until all are painted, those there are take turns */
 const two = n => String(n).padStart(2, '0'), at3 = i => (i / 3 | 0) % 10, one = (all, i) => all.includes(two(at3(i) + 1)) ? two(at3(i) + 1) : all[at3(i) % all.length], place = i => one(PLACES, i), land = i => one(LANDS, i);
-/** in the pixels of the picture (1600 x 870): the lamps of a place, that shine more when the water is there, and where steam rises */
-const LAMPS = { '01': [[328, 222], [1113, 590], [198, 604]], '06': [[430, 118], [1108, 118], [1107, 556]] }, STEAM = { '01': [[383, 664], [540, 700]], '06': [[195, 640], [343, 640], [490, 640]] };
-/** the picture is 1980 x 1130: 190 more on each side for wide screens, and one more storey, 260 high, over the place itself; it stands on the ground, its pipe over the third column */
-const HU = 'position:absolute;pointer-events:none;', S = .26875, px = x => HX + (x - 710) * S, py = y => HY - (870 - y) * S;
+/** in the pixels of the picture (1600 x 1130, four rooms): the lamps of a place, that shine more when the water is there, and where steam rises */
+const LAMPS = { '01': [[347, 190], [319, 775], [1106, 800]], '06': [[434, 190], [1189, 190], [1138, 795]] }, STEAM = { '01': [[430, 895], [356, 940]], '06': [[194, 875], [319, 875], [433, 875]] };
+/** 190 more of the picture stands on each side for wide screens; it stands on the ground, its pipe over the third column */
+const HU = 'position:absolute;pointer-events:none;', S = .26875, px = x => HX + (x - 710) * S, py = y => HY - (1130 - y) * S;
 /** pebbles along the edge of the earth that covers the great tank: [x, y, size] */
 const STONES = [[22, 811.1, 7], [33, 816.7, 4], [96, 836.0, 4], [108, 838.3, 6], [172, 842.1, 3.5], [262, 843.9, 5], [273, 840.7, 3.4], [352, 836.1, 4], [391, 819.8, 6], [403, 815.6, 4], [416, 808.3, 7.5]];
 function stones() { const c = el('canvas', 'stones'), g = c.getContext('2d'); c.width = 1290; c.height = 210; c.style.cssText = HU + 'left:0;top:808px;width:430px;height:70px;z-index:2'; g.scale(3, 3); g.lineWidth = .9; g.strokeStyle = '#5b4231'; for (const [x, y, r] of STONES) { const q = g.createRadialGradient(x - r * .3, y - 800 - r * .4, r * .1, x, y - 800, r * 1.2); q.addColorStop(0, '#d9c9b3'); q.addColorStop(1, '#8d7763'); g.fillStyle = q; g.beginPath(); g.ellipse(x, y - 800, r, r * .74, r % 1 - .3, 0, 6.283); g.fill(); g.stroke(); } }
@@ -20,7 +20,6 @@ export default {
     im('env_l' + land(idx), -51.67, 241.24, 533.33, 756.57).className = 'land';
     const K = Math.min(3, Math.max(2, (devicePixelRatio || 1) * scale)), cv = el('canvas', 'pipes'); cv.width = 6 * C * K; cv.height = (8 * C + 60) * K; const g = cv.getContext('2d');
     const n = place(idx), hall = im('env_p' + n, px(-190), HY - 1130 * S, 1980 * S, 1130 * S), glow = el('div', 'glow'); hall.className = 'hall'; glow.style.cssText = `left:0;top:0;width:430px;height:${HY}px;background-image:${(LAMPS[n] || []).map(([x, y]) => `radial-gradient(circle at ${px(x)}px ${py(y) + 6}px,#ffd98a99,#ffc45e33 31px,#ffc45e00 74px)`).join() || 'none'}`;
-    for (const [l, k] of [[-6, ''], [409, ' far']]) im('env_post', l, HY - 1130 * S, 100 * S, 1130 * S).className = 'post' + k;
     const lights = [hall, glow, ...(!still() && STEAM[n] || []).map(([x, y], j) => { const e = el('div', 'steam'); e.style.cssText = `left:${px(x)}px;top:${py(y)}px;--w:${-j * .9}s`; e.innerHTML = '<i></i><i></i><i></i>'; return e; })];
     /* the way in: a base on the floor, and on it the small tank of the house, which fills when the water comes */
     const piece = (w, h, css) => { const c = el('canvas', 'home'); c.width = w; c.height = h; c.style.cssText = HU + `width:${w * S}px;height:${h * S}px;` + css; return c; }, foot = piece(120, 160, `left:${HX - 60 * S}px;top:${HY - 152 * S}px`), [dry, full] = [0, 1].map(() => piece(250, 219, `left:${HX - 125 * S}px;top:${HY - 238 * S}px`)); full.classList.add('full'); lights.push(full);
