@@ -1,25 +1,19 @@
-"""Turns the painted houses and places of R13 into what the pipes puzzle uses.
-   python3 check/art/fit_pipes.py <folder with the PNG files> 02 04 05 06 07 08 09 10
-With --homes only the houses are made again.
-It prints the colour of the sand by day and by night: these go into ENV in games/pipes/look-modern.js."""
+"""Puts the painted world of «ماء إلى البيت» (R16) into the game: the cut-away houses, the lands, the two skies and the pieces.
+   python3 check/art/fit_pipes.py <folder with the PNG files, all batches>
+It writes games/pipes/art/env_*.webp, pieces.webp and games/pipes/world.js. The PNG files are only read."""
 import sys, numpy as np
 from pathlib import Path
 from PIL import Image
-src, ids = Path(sys.argv[1]), [a for a in sys.argv[2:] if a != '--homes']; out = Path(__file__).resolve().parents[2] / 'games/pipes/art'
-DARKEN = {'01', '03'}  # the first two were painted with a night sand as light as the day's
-LIGHTEN = {'04', '09'}  # the sand of these is near the colour of the copper by day: the sand alone is made lighter, from the horizon down
-def home(i):
-    """the dry house and the wet one stand side by side in one file; its name starts as the place's does, so that it comes with its own stage"""
-    both = Image.new('RGBA', (1140, 556))
-    for k, s in enumerate(('dry', 'wet')): both.paste(Image.open(src / f'home_{i}_{s}.png').convert('RGBA').resize((570, 556), Image.LANCZOS), (k * 570, 0))
-    both.save(out / f'env_{i}_home.webp', quality=88, method=6)
-for i in ids:
-    home(i)
-    if '--homes' in sys.argv: continue
-    tone = []
-    for t in ('day', 'night'):
-        a = np.array(Image.open(src / f'env_{i}_{t}.png').convert('RGB')).astype(float); assert a.shape == (2446, 1400, 3), a.shape
-        if t == 'night' and i in DARKEN: k = np.clip((np.arange(2446)[:, None, None] - 444) / 6, 0, 1); a = a * (1 - k) + a * np.array([.50, .53, .70]) * k
-        if t == 'day' and i in LIGHTEN: k = np.clip((np.arange(2446)[:, None, None] - 446) / 6, 0, 1) * .42; a = a * (1 - k) + np.array([255, 226, 184]) * k
-        tone.append('#%02x%02x%02x' % tuple(int(v) for v in a[700:].mean((0, 1)))); Image.fromarray(np.clip(a, 0, 255).astype('uint8')).save(out / f'env_{i}_{t}.webp', quality=84, method=6)
-    print(f"['{i}', '{tone[0]}', '{tone[1]}'],")
+sys.path.insert(0, str(Path(__file__).resolve().parent)); from pieces import pack
+src = {p.stem: p for p in Path(sys.argv[1]).rglob('*.png')}; game = Path(__file__).resolve().parents[2] / 'games/pipes'; art = game / 'art'
+def get(n, size): i = Image.open(src[n]).convert('RGBA'); assert i.size == size, (n, i.size); return i
+houses, lands = (sorted(n[-2:] for n in src if n.startswith(k)) for k in ('house_', 'land_'))
+for t in ('day', 'night'): get(f'sky_{t}', (1400, 700)).convert('RGB').save(art / f'env_sky_{t}.webp', quality=84, method=6)
+for n in lands: get(f'land_{n}', (1400, 2446)).crop((0, 460, 1400, 2446)).save(art / f'env_l{n}.webp', quality=74, method=6)  # the sky above is empty
+for n in houses: get(f'house_{n}', (1320, 840)).resize((990, 630), Image.LANCZOS).save(art / f'env_h{n}.webp', quality=78, method=6)
+L = [(n, get(n, (240, 240)).resize((204, 204), Image.LANCZOS)) for k in ('straight', 'elbow', 'tee', 'cross') for n in (k + '_dry', k + '_wet')]
+for n, i in L[1::2]:  # where the water of a piece is: the moving light is laid there alone
+    a = np.array(i).astype(int); m = (a[..., 2] > a[..., 0] + 24) & (a[..., 1] > a[..., 0] + 14) & (a[..., 3] > 200); z = np.zeros(a.shape, 'uint8'); z[..., :3] = 255; z[..., 3] = m * 255; L.append((n[:-4] + '_m', Image.fromarray(z)))
+L += [('bracket', get('bracket', (240, 240)).resize((204, 204), Image.LANCZOS)), ('inlet', get('inlet', (108, 200)).resize((81, 150), Image.LANCZOS)), ('leak', get('leak', (96, 96))), ('tank', get('tank', (560, 432)).resize((420, 324), Image.LANCZOS)), ('tex', Image.open(Path(__file__).with_name('pipes_water.png')).convert('RGBA'))]
+at, _ = pack(L, art / 'pieces.webp')
+(game / 'world.js').write_text('// The houses and the lands that are painted, and the place of every piece in art/pieces.webp, [x, y, width, height]. Written by check/art/fit_pipes.py.\n' + f"export const HOUSES = {houses}, LANDS = {lands};\nexport const AT = {{\n" + ',\n'.join(f'  {n}: {v}' for n, v in at.items()) + '\n};\n')

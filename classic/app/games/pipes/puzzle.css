@@ -1,3 +1,7 @@
 /* the pieces of this puzzle */
 canvas.pipes{position:absolute;left:35px;top:232px;width:360px;height:600px;z-index:3;touch-action:none}
 [data-t=night] canvas.pipes{filter:brightness(.92)}
+/* the land is painted by day and darkened for the night; the house is dark until the water comes, then its lamps go on */
+[data-t=night] .land{filter:brightness(.6) saturate(.85)}
+.house{z-index:4}.house.off{filter:brightness(.62) saturate(.6)}[data-t=night] .house.off{filter:brightness(.36) saturate(.5)}
+.house.lit{opacity:0;transition:opacity .6s}.house.lit.on{opacity:1}
