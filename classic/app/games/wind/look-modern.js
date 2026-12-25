@@ -16,7 +16,7 @@ export default {
     const hx = X + st.goal % 6 * C, hy = Y + C - 93.33; z(im('w_mail_interior_' + t, hx, hy, 60, 93.33), 4); const door = z(im('w_mail_doors_closed_' + t, hx, hy, 60, 93.33), 6); door.className = 'door'; z(im('w_mail_front_' + t, hx, hy, 60, 93.33), 7);
     const shade = z(im('w_plane', 0, 0, 44, 54), 5); shade.className = 'shade'; const plane = z(im('w_plane', 0, 0, 44, 54), 8);
     const vs = st.vanes.map((q, i) => { const b = el('button', 'vane'); b.style.cssText = `left:${cx(q) - 30}px;top:${cy(q) - 30}px`; b.ariaLabel = ui.word('vane'); im('w_vane_base', 0, 0, 60, 60, b); if (i < st.spin) { b.classList.add('spin'); b.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 60 60"><path d="M30 3.500A26.500 26.500 0 0 1 56.500 30M30 56.500A26.500 26.500 0 0 1 3.500 30"/><path class="h" d="M51 27h11l-5.500 8zM-2 33h11l-5.500-8z"/></svg>'); } im('w_vane_arrow_north', 0, 0, 60, 60, b);
-      b.onpointerdown = () => { if (busy) { boost = 2.4; return; } snd.wake(); log.push(i); turn(i, 1); snd.tone(560, 500, .05, 0, 'triangle', .22); snd.tone(1250, 1050, .04, .035, 'sine', .1); snd.air(900, 1500, .12, .01, .08); buzz(6); reset(); keep(); }; return b; });
+      b.onpointerdown = () => { if (busy) { boost = 2.4; return; } log.push(i); turn(i, 1); snd.tone(560, 500, .05, 0, 'triangle', .22); snd.tone(1250, 1050, .04, .035, 'sine', .1); snd.air(900, 1500, .12, .01, .08); buzz(6); reset(); keep(); }; return b; });
     const keep = () => shown || ui.keep({ h, tries });
     function turn(i, n) { h[i] = (h[i] + n + 4) % 4; ang[i] += n * 90; run(); }
     // arrows are weighted: they swing past and settle

@@ -29,7 +29,7 @@ export default {
       m.style.cssText = `width:${C}px;height:${c[2] * C}px;left:50%;top:50%;transform:translate(-50%,-50%) rotate(${c[3] ? (i ? face : 180) : face ? 90 : -90}deg)`;
       if (!i) el('i', 'beam', e);
       const v = { e, b, x: p[i], v: 0, n: 0, nv: 0, a: 0, held: null }; let d = null;
-      e.onpointerdown = q => { if (busy || d) return; snd.wake(); snd.clip('s_car.mp3'); e.setPointerCapture(q.pointerId); const [a, z, x] = range(cars, p, i); d = { o: (c[3] ? q.clientY : q.clientX) - (v.x - p[i]) * scale * C, a, z: x ? z + 2.4 : z, x, hit: 0 }; v.lim = [p[i] + a, p[i] + d.z]; v.held = v.x; e.style.zIndex = 4; run(); };
+      e.onpointerdown = q => { if (busy || d) return; snd.clip('s_car.mp3'); e.setPointerCapture(q.pointerId); const [a, z, x] = range(cars, p, i); d = { o: (c[3] ? q.clientY : q.clientX) - (v.x - p[i]) * scale * C, a, z: x ? z + 2.4 : z, x, hit: 0 }; v.lim = [p[i] + a, p[i] + d.z]; v.held = v.x; e.style.zIndex = 4; run(); };
       e.onpointermove = q => { if (d) v.held = p[i] + clamp(((c[3] ? q.clientY : q.clientX) - d.o) / scale / C, d.a - .08, d.z + .08); };
       const end = () => { if (!d) return; const q = d; d = null; v.held = null; const off = v.x - p[i] + v.v * .05; if (q.x && off > q.z - 2.4 + .4) { v.lim = null; return leave(); } const n = clamp(Math.round(off), q.a, q.x ? q.z - 2.4 : q.z); v.lim = [p[i] + q.a, p[i] + (q.x ? q.z - 2.4 : q.z)]; if (n) { log.push([i, n]); p[i] += n; note(); } run(); };
       e.onpointerup = e.onpointercancel = end; return v;

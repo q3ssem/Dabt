@@ -83,6 +83,7 @@
   const wear = async v => { thrift(v); if (!worn && plain(v)) return; try { worn ||= import(new URL('../type/1/wear.js', HERE)); await (await worn).wear(v); } catch {} };
   const settle = v => { Object.assign(door.settings, v); wear(door.settings); tell('settings', v); };
   const copy = v => v === undefined ? null : JSON.parse(JSON.stringify(v));
+  const lone = { ctx: null, wake(fresh) { if (fresh || this.ctx?.state === 'closed') this.drop(); this.ctx ||= new (window.AudioContext || window.webkitAudioContext)(); if (this.ctx.state !== 'running') this.ctx.resume(); return this.ctx; }, drop() { const c = this.ctx; this.ctx = null; try { c?.close(); } catch {} } };
   const door = self.door = {
     v: 1, hand, top, settings: { theme: matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light', muted: hand, fx: .5, calm: matchMedia('(prefers-reduced-motion:reduce)').matches, haptics: true, safe: [0, 0] },
     /** the game's own dice: the drawing never touches them, so another look gives the same round */
@@ -107,6 +108,8 @@
       take = { open: copy(open), save: saved, settings: copy(door.settings), look: look || null, ver: init?.card?.ver || '', ...init?.fault ? { fault: 1 } : {} }; if (r && r.log !== undefined && !r.on) { r.on = 1; R.set(() => again(r.log ? r.log.split(',') : [], r.speed ?? 1), 30); }
     },
     result(v) { send('result', { v: copy(v) }); }, /** a picture for a style: from memory when it is there */ url(p) { const h = held(p); if (typeof h === 'string') return h; const i = new Image(); i.ours = 1; i.src = p; /* counted among what is on its way */ return p; }, measure(name, v) { send('measure', { name, v: copy(v) }); }, exit() { send('exit'); },
+    /** the app's one sound engine; a game that stands alone has its own */
+    get ear() { try { if (!top && parent.__ear) return parent.__ear; } catch {} return lone; },
     on(type, f) { (calls[type] ||= []).push(f); }, step: hand ? step : undefined, get box() { return box(); }, get pace() { return { ...pace }; },
     init: null
   };

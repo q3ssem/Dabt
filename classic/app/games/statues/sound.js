@@ -9,8 +9,8 @@ export function createSound() {
     await Promise.all(NAMES.map(async n => { const b = await raw[n]; if (b) try { buf[n] = await ctx.decodeAudioData(b.slice(0)); } catch {} }));
   }
   const on = () => ctx && !door.settings.muted; door.on('settings', () => { if (out) out.gain.setTargetAtTime(.6 * (door.settings.fx ?? .5) ** 1.6, ctx.currentTime, .05); });
-  // iPhones cut the sound when the page is left: let the engine go, and the next touch builds a fresh one
-  const drop = () => { const c = ctx; ctx = null; out = null; loop = spin = null; try { c?.close(); } catch {} }; document.addEventListener('visibilitychange', () => { if (document.hidden) drop(); }); door.on('close', drop);
+  // this puzzle falls silent; the engine is the app's and stays
+  const drop = () => { for (const x of [...(loop || []), ...(spin ? [spin] : [])]) try { x.s.stop(); } catch {} try { out?.disconnect(); } catch {} ctx = null; out = null; loop = spin = null; }; document.addEventListener('visibilitychange', () => { if (document.hidden) drop(); }); door.on('close', drop);
   /** a short piece of a recording */
   const cut = (n, { at = 0, from = 0, len = .3, vol = .5, rate = 1, low = 14000, high = 60 } = {}) => {
     if (!buf[n]) return; const t = ctx.currentTime + at, s = ctx.createBufferSource(), l = ctx.createBiquadFilter(), h = ctx.createBiquadFilter(), g = ctx.createGain(); s.buffer = buf[n]; s.playbackRate.value = rate; l.type = 'lowpass'; l.frequency.value = low; h.type = 'highpass'; h.frequency.value = high;
@@ -19,7 +19,8 @@ export function createSound() {
   const tone = (f, to, len, vol, at = 0, type = 'sine') => { const t = ctx.currentTime + at, o = ctx.createOscillator(), g = ctx.createGain(); o.type = type; o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(to, t + len); g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(vol, t + .005); g.gain.exponentialRampToValueAtTime(.0001, t + len); o.connect(g).connect(out); o.start(t); o.stop(t + len + .02); };
   const any = () => .2 + Math.random() * 4;
   return {
-    wake() { if (door.hand) return; try { if (!ctx) { ctx = new (window.AudioContext || window.webkitAudioContext)(); setup(); } if (ctx.state !== 'running') ctx.resume(); } catch {} },
+    wake(fresh) { if (!door.hand && !door.settings.muted) try { this.join(door.ear.wake(fresh)); } catch {} },
+    join(e = door.ear.ctx) { if (door.hand || door.settings.muted || !e || ctx === e) return; drop(); ctx = e; setup(); },
     /** v: speed from 0 to 1, w: the statue's weight */
     scrape(v, w) {
       if (!on()) return this.stop(); const t = ctx.currentTime;
