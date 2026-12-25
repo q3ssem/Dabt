@@ -1,8 +1,9 @@
 // فصل الرسالة: حبر ليان بلا نقاط، والنقاط من ورقة فادي في غير مواضعها. النقاط الموضوعة على حرفين تتبادل.
-import { art } from './art.mjs'; import { wall, halo, INK } from './parts.mjs';
+import { art } from './art.mjs'; import { halo, INK } from './parts.mjs'; import { placeScene, scaled } from './place.mjs';
 const X = 40, Y = 172, WORD = [[0, 1, 2], [3, 4, 5, 6], [7], [8, 9], [10, 11], [12], [13, 14]];
+export const view = scaled(.955, 215, 396, 215, 401);
 export function scene(g, b, api) {
-  wall(g, b, api); g.save(); g.translate(215, 396); g.rotate(-.012); g.shadowColor = 'rgba(0,0,0,.5)'; g.shadowBlur = 22; g.shadowOffsetY = 9; g.drawImage(art.letter_paper, -197, -262, 394, 524); g.restore();
+  placeScene(g, b, api, 'desk', { grid: null }); g.save(); view.into(g); g.translate(215, 396); g.rotate(-.012); g.shadowColor = 'rgba(0,0,0,.5)'; g.shadowBlur = 22; g.shadowOffsetY = 9; g.drawImage(art.letter_paper, -197, -262, 394, 524); g.restore();
 }
 /** العلامات: 1 نقطة، 2 نقطتان، 3 ثلاث، وكلها فوق. 4 نقطة تحت */
 const dots = (g, k, z = 1) => { const D = 4.9 * z, one = (x, y) => { g.beginPath(); g.moveTo(x, y - D); g.lineTo(x + D, y); g.lineTo(x, y + D); g.lineTo(x - D, y); g.closePath(); g.fill(); g.stroke(); }; if (k === 1 || k === 4) one(0, 0); else { one(-D * 1.15, k === 3 ? D * .5 : 0); one(D * 1.15, k === 3 ? D * .5 : 0); if (k === 3) one(0, -D * 1.05); } };

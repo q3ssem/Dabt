@@ -1,7 +1,6 @@
 // فصل العتمة: كل واحد لا يرى أرضه، وخريطتها مرسومة في غرفة الآخر. يمشي حتى يلمس جدارًا.
-import * as R from './rules.mjs'; import { feel } from './rules-new.mjs'; import { at as img } from './art.mjs'; import { CHAPTERS, MEMORY } from './story.mjs'; import { home, across, FLOOR } from './house.mjs'; import { rooms, C, X0, TOP, xy, single, person, memory, arrow, halo, text } from './parts.mjs';
+import * as R from './rules.mjs'; import { feel } from './rules-new.mjs'; import { at as img } from './art.mjs'; import { CHAPTERS, MEMORY } from './story.mjs'; import { home, across, FLOOR } from './house.mjs'; import { C, X0, TOP, xy, person, memory, arrow, halo, text } from './parts.mjs';
 const INKS = ['255,206,120', '140,220,255'];
-export const scene = (g, b, api) => rooms(g, b, api);
 export default function make(api) {
   const { snd } = api, H = home(api), box = r => api.st.set ? [FLOOR[r][0], FLOOR[r][1] - 48, FLOOR[r][2], FLOOR[r][3] + 48] : [X0, TOP[r], 350, 250]; let mv = null, hold = null, glow = null, joy = 0, seen = [new Set(), new Set()], dirs = [1, -1], gait = 0, lay = null, got = [];
   const go = (r, d) => { const f = feel(api.st, api.s, r, d); if (f.way.length < 2) { bump(r, f); return false; } mv = { r, d, f, x: 0, n: f.way.length - 1 }; if (R.DX[d]) dirs[r] = R.DX[d]; api.wake(); return true; };
@@ -15,7 +14,7 @@ export default function make(api) {
     async play([r, d]) { go(r, d); while (mv) await new Promise(q => setTimeout(q, 16)); await new Promise(q => setTimeout(q, 90)); }, glow(m) { glow = { m, t: performance.now() }; },
     draw(g, now, line) { line();
       const st = api.st, s = api.s; lay ||= document.createElement('canvas');
-      for (const r of [0, 1]) { const [bx, y0, bw, bh] = box(r), hs = !!st.set, o = 1 - r, me = where(r), c = INKS[o]; if (hs) H.still(g, now, (q, cs) => q === r && (joy || cs.some(b => seen[r].has(b)))); else for (const b of st.walls[r]) if (joy || seen[r].has(b)) { g.save(); g.globalAlpha = joy || .95; single(g, st, r, b, api.idx); g.restore(); }
+      for (const r of [0, 1]) { const [bx, y0, bw, bh] = box(r), hs = !!st.set, o = 1 - r, me = where(r), c = INKS[o]; if (hs) H.still(g, now, (q, cs) => q === r && (joy || cs.some(b => seen[r].has(b))));
         // عتمة الغرفة، وحول صاحبها ضوء صغير
         lay.width = bw * 2; lay.height = bh * 2; const q = lay.getContext('2d'); q.scale(2, 2); q.fillStyle = `rgba(9,10,24,${.8 * (1 - joy)})`; q.fillRect(0, 0, bw, bh); q.globalCompositeOperation = 'destination-out'; const z = q.createRadialGradient(me[0] - bx, me[1] - y0, 6, me[0] - bx, me[1] - y0, 46); z.addColorStop(0, 'rgba(0,0,0,.85)'); z.addColorStop(1, 'rgba(0,0,0,0)'); q.fillStyle = z; q.fillRect(0, 0, bw, bh); g.drawImage(lay, bx, y0, bw, bh);
         img(g, r ? 'rift_b' : 'rift_a', ...xy(r, st.rift), { s: .8 });

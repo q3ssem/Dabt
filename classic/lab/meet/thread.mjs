@@ -1,7 +1,6 @@
 // فصل الخيط: اسحب من رأس الخيط في أي مكان على الشاشة. الرجوع بعكس الاتجاه يفك الخيط، ولمس خانة على الخيط يقصه إليها.
-import * as R from './rules.mjs'; import { clamp } from './kit.mjs'; import { home, BEAM } from './house.mjs'; import { rooms, xy, cell, cellAt, C, person, memory, halo, text, INK } from './parts.mjs';
+import * as R from './rules.mjs'; import { clamp } from './kit.mjs'; import { home, BEAM } from './house.mjs'; import { xy, cell, cellAt, C, person, memory, halo, text, INK } from './parts.mjs';
 const MARK = ['letter', 'watch', 'ring', 'key'], NAME = ['الرسالة', 'الساعة', 'الخاتم', 'المفتاح'], at = p => xy(p / R.A | 0, p % R.A), twin = p => (p + R.A) % (2 * R.A);
-export const scene = (g, b, api) => rooms(g, b, api, true);
 export default function make(api) {
   const { snd } = api, H = home(api); let hold = null, lead = [0, 0], glow = null, joy = 0, told = '', head = [0, 0], pop = [];
   const end = () => api.s.p[api.s.p.length - 1], back = p => { const n = p.length > 1 && p[p.length - 1] === twin(p[p.length - 2]) && api.st.rifts.includes(p[p.length - 1] % R.A) ? 2 : 1; return p.length > n ? p.slice(0, -n) : null; };

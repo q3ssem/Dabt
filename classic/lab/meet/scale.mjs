@@ -1,10 +1,10 @@
 // فصل الميزان: ثمانية أشياء، لكل شيء صاحب ووزن. اسحب الشيء إلى الجهة الأخرى فيعبر الشق، والميزان يميل بثقله.
-import * as R from './rules.mjs'; import { art, at as img } from './art.mjs'; import { memory, person, halo, text, wall, DN, INK } from './parts.mjs';
+import * as R from './rules.mjs'; import { art, at as img } from './art.mjs'; import { memory, person, halo, text, INK } from './parts.mjs'; import { placeScene, scaled } from './place.mjs';
 const THING = ['scarf', 'ring', 'comb', 'letter', 'book', 'glasses', 'cup', 'watch'], NAME = ['شالها', 'خاتمها', 'مشطها', 'رسالتها', 'دفتره', 'نظارته', 'كوبه', 'ساعته'], OWN = ['#ffb84a', '#79d3f2'], PX = 215, PY = 182, ARM = 118, DROP = 268, SLOT = [[-54, -32], [0, -32], [54, -32], [-27, -86], [27, -86]];
+export const view = scaled(.9, 215, 410, 215, 408);
 export function scene(g, b, api) {
-  const d = DN(api.night); wall(g, b, api); const i = art['cover' + d], x = 12, y = 122, w = 406, h = 456, z = 1.9; g.save(); g.fillStyle = 'rgba(10,5,2,.45)'; g.beginPath(); g.roundRect(x - 2, y + 5, w + 4, h + 4, 20); g.fill(); g.beginPath(); g.roundRect(x, y, w, h, 18); g.clip(); g.drawImage(i, 215 - 215 * z, y - 4, 430 * z, 300 * z); const q = g.createLinearGradient(0, y, 0, y + h); q.addColorStop(0, 'rgba(20,10,4,.1)'); q.addColorStop(.6, 'rgba(20,10,4,.3)'); q.addColorStop(1, 'rgba(20,10,4,.6)'); g.fillStyle = q; g.fillRect(x, y, w, h); g.restore();
-  g.strokeStyle = '#6d3f1a'; g.lineWidth = 7; g.beginPath(); g.roundRect(x, y, w, h, 18); g.stroke(); g.strokeStyle = '#e2b260'; g.lineWidth = 2; g.stroke();
-  img(g, 'scale_post', PX, PY, { ax: 70, ay: 14 });
+  placeScene(g, b, api, 'one', { grid: null, still: [['at2', [0]], ['bt5', [6]], ['as1', [42, 49]], ['ac8', [56]], ['bs2', [48, 55]], ['bc7', [62]]] }); g.save(); view.into(g);
+  img(g, 'scale_post', PX, PY, { ax: 70, ay: 14 }); g.restore();
 }
 export default function make(api) {
   const { snd } = api; let slot = [], pos = [], tilt = 0, spin = 0, held = null, glow = null, joy = 0, sway = 0;

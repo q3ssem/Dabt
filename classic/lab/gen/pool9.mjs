@@ -1,0 +1,18 @@
+// غرفة واحدة 7×9 مفروشة، لكل مكان قطعه. قطعة: [الاسم الكامل، خاناتها]. c شارع، d بيت جديد، e مطبخ، f ورشة، a وb بيتا ليان وفادي
+const rnd = n => Math.random() * n | 0, shuf = a => { a = a.slice(); for (let i = a.length; i > 1;) { const j = rnd(i--); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+export const PLACES = { rain: 'street', dry: 'street', carry: 'newhome', lamp: 'kitchen', pass: 'kitchen', crack: 'stone', pair: 'one', strip: 'one', tape: 'one', last: 'two' };
+const P0 = { street: 'c', newhome: 'd', kitchen: 'e', stone: 'f' }, SHORT = { c: ['s1'] };
+export function room(place, { lo = 14, hi = 19, isle = [2, 5], keep = [] } = {}) {
+  for (;;) {
+    const S = [], on = new Set(), cnt = {}, add = (n, cs, max = 1) => { if (!n || cs.some(c => c < 0 || c > 62 || on.has(c) || keep.includes(c)) || (cnt[n] || 0) >= max) return false; cs.forEach(c => on.add(c)); cnt[n] = (cnt[n] || 0) + 1; S.push([n, cs]); return true; };
+    const p = P0[place], side = c => place === 'one' ? 'ab'[+(c % 7 > 3)] : place === 'two' ? 'ab'[+(c > 30)] : p, small = c => p ? p + 'c' + (1 + rnd(4)) : side(c) + ['c5', 'c6', 'c7', 'c8', 'b2', 'b1'][rnd(c > 34 ? 6 : 4)];
+    if (place === 'street') { add('ct1', [0]); add('cw1', [4, 5]); if (rnd(2)) add('ct2', [rnd(2) ? 6 : 1]); }
+    else if (place === 'stone') { for (const [i, c] of shuf(['ft1', 'ft2', 'ft3']).entries()) add(c, [2 + i]); }
+    else if (p) { const w = rnd(2), T = shuf(['t2', 't3']), a = w ? [5, 6] : [0, 1]; add(p + 'w1', w ? [0, 1] : [5, 6]); add(p + 't1', [a[place === 'kitchen' ? (w ? 0 : 1) : rnd(2)]]); add(p + T[0], [on.has(a[0]) ? a[1] : a[0]]); }
+    else { const A = shuf(['t1', 't2', 't3', 't5', 't6', 't4']), r = +(place === 'one'); add('aw2', [2, 3, 4]); if (rnd(2)) add('aw' + (rnd(2) ? 1 : 3), [0, 1]); else { add('a' + A.pop(), [0]); add('a' + A.pop(), [1]); } if (rnd(2)) add('ab'[r] + 'w' + (cnt.aw1 ? 3 : 1), [5, 6]); else { add('ab'[r] + A.pop(), [5]); add('ab'[r] + A.pop(), [6]); } if (rnd(3)) rnd(2) ? add('am1', [7, 8]) : add('ab'[r] + 'm1', [12, 13]); }
+    for (const e of [0, 6]) for (let y = 1 + rnd(2); y < 9;) { const c = y * 7 + e, q = side(c), k = Math.random(); if (place === 'two' && (y === 3 || y === 4)) { y++; continue; } if (k < .5 && y < 8) { const n = q + (p ? 's' + (1 + rnd(3)) : ['s1', 's2', 's4'][rnd(3)]); add(n, SHORT[q]?.includes(n.slice(1)) ? [c] : [c, c + 7]); y += 2 + rnd(3); } else if (k < .75) { add(!p && rnd(2) ? q + 's3' : small(c), [c], 2); y += 1 + rnd(3); } else y += 1 + rnd(2); }
+    const n = isle[0] + rnd(isle[1] - isle[0] + 1); for (let i = 0; i < n; i++) { const c = 7 * (2 + rnd(7)) + 1 + rnd(5), near = [c - 1, c + 1, c - 7, c + 7]; if (near.some(q => on.has(q)) && rnd(4)) continue; if (place === 'street' && !rnd(4)) add('ct3', [c]); else if (place === 'stone' && !cnt.fw1 && !rnd(3) && c % 7 < 5) add('fw1', [c, c + 1]); else add(small(c), [c], 2); }
+    const w = [...on].sort((a, b) => a - b); if (w.length < lo || w.length > hi) continue; const open = [...Array(63).keys()].filter(c => !on.has(c)), q = [open[0]], v = new Set(q); for (const c of q) for (const d of [1, -1, 7, -7]) { const t = c + d; if (t < 0 || t > 62 || Math.abs(d) === 1 && (t / 7 | 0) !== (c / 7 | 0) || on.has(t) || v.has(t)) continue; v.add(t); q.push(t); } if (v.size !== open.length) continue; return { S, w };
+  }
+}
+if (process.argv[1].endsWith('pool9.mjs')) { const [, , place, n, out, o] = process.argv, L = [], J = []; for (let i = 0; i < +n; i++) { const z = room(place, JSON.parse(o || '{}')); L.push([...Array(63).keys()].map(c => +z.w.includes(c)).join('')); J.push(z.S); } const { writeFileSync: W } = await import('fs'); W(out + '.txt', L.join('\n') + '\n'); W(out + '.json', JSON.stringify(J)); console.log(place, new Set(L).size); }

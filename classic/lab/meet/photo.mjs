@@ -1,8 +1,9 @@
 // فصل الصورة: تسع قطع، وأربعة مقابض يدير كل منها القطع الأربع حوله باتجاهه وحده. الأيسران لليان والأيمنان لفادي. لمسة أو سحبة دائرية.
-import * as R from './rules.mjs'; import { clamp, wrap } from './kit.mjs'; import { art, at as img } from './art.mjs'; import { halo, wall, INK } from './parts.mjs';
+import * as R from './rules.mjs'; import { clamp, wrap } from './kit.mjs'; import { art, at as img } from './art.mjs'; import { halo, INK } from './parts.mjs'; import { placeScene, scaled } from './place.mjs';
 const S = 110, X = 50, Y = 222, KX = k => X + S * (1 + k % 2), KY = k => Y + S * (1 + (k >> 1));
+export const view = scaled(.96, 215, 387, 215, 401);
 export function scene(g, b, api) {
-  wall(g, b, api); g.fillStyle = 'rgba(10,5,2,.5)'; g.beginPath(); g.roundRect(X - 26, Y - 18, S * 3 + 52, S * 3 + 52, 16); g.fill(); g.fillStyle = '#20140c'; g.fillRect(X - 7, Y - 7, S * 3 + 14, S * 3 + 14); img(g, 'photo_frame', X + S * 1.5, Y + S * 1.5);
+  placeScene(g, b, api, 'desk', { grid: null }); g.save(); view.into(g); g.fillStyle = 'rgba(10,5,2,.5)'; g.beginPath(); g.roundRect(X - 26, Y - 18, S * 3 + 52, S * 3 + 52, 16); g.fill(); g.fillStyle = '#20140c'; g.fillRect(X - 7, Y - 7, S * 3 + 14, S * 3 + 14); img(g, 'photo_frame', X + S * 1.5, Y + S * 1.5); g.restore();
 }
 export default function make(api) {
   const { snd } = api; let mv = null, v = 0, hold = null, glow = null, joy = 0, q0 = [], spun = [0, 0, 0, 0];

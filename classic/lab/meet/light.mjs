@@ -1,7 +1,6 @@
 // فصل المرايا: لمسة تدير المرآة في العالمين، وكل عالم يراها معكوسة. الشعاع يخرج من فانوس كل واحد.
-import * as R from './rules.mjs'; import { at as img } from './art.mjs'; import { home } from './house.mjs'; import { rooms, xy, cellAt, person, memory, halo, INK } from './parts.mjs';
+import * as R from './rules.mjs'; import { at as img } from './art.mjs'; import { home } from './house.mjs'; import { xy, cellAt, person, memory, halo, INK } from './parts.mjs';
 const RAY = ['255,206,92', '130,232,255'];
-export const scene = (g, b, api) => rooms(g, b, api, true);
 export default function make(api) {
   const { snd } = api, H = home(api); let ang = [], vel = [], glow = null, joy = 0, lit = [0, 0], t0 = 0; const want = i => ang[i] === undefined ? 0 : ang[i].to;
   const reset = () => { ang = api.st.mir.map((_, i) => { const a = api.s >> i & 1 ? -45 : 45; return { x: a, to: a }; }); vel = ang.map(() => 0); };

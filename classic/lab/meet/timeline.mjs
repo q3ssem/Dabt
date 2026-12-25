@@ -12,7 +12,7 @@ const SPOT = { box: [366, 64, 396], home: [366, 64, 396], light: [366, 64, 396],
 /** من تحرك بين حالتين: [ليان، فادي] */
 export const who = (k, a, b) => a.w ? [a.w[0] !== b.w[0], a.w[1] !== b.w[1]] : k === 'thread' ? [0, 1].map(r => (b.p[b.p.length - 1] / A | 0) === r) : k === 'scale' ? [b > a, b < a].map((v, r) => (r ? b > a : b < a)) : [true, true];
 export function timeline(api) {
-  let grab = null, head = 0, joy = 0, spark = 0; const house = () => !!api.st.set, spot = () => house() ? STRIP : SPOT[api.st.kind], tall = () => house() ? 7 : api.st.kind === 'song' ? 20 : 14;
+  let grab = null, head = 0, joy = 0, spark = 0; const house = () => true, spot = () => house() ? STRIP : SPOT[api.st.kind], tall = () => house() ? 7 : api.st.kind === 'song' ? 20 : 14;
   return {
     get held() { return !!grab; }, reset() { grab = null; joy = 0; head = api.count; },
     /** true إذا بدأت اللمسة على الخط. يُحسم بعدها: أفقي يرجع الزمن، ورأسي يعود إلى اللعب */
