@@ -15,11 +15,15 @@ var __export = (target, all) => {
 
 // games/matrix/rules.js
 import { shuffle, inBox } from "../../engines/math/1.js";
-var T, C, rules_default;
+var T, C, twoWays, rules_default;
 var init_rules = __esm({
   "games/matrix/rules.js"() {
     T = 104;
     C = [215, 306];
+    twoWays = (v) => {
+      const a = new Set(v.slice(0, 3));
+      return a.size === 3 && v.slice(3, 6).every((q) => a.has(q)) && new Set(v.slice(3, 6)).size === 3 && a.has(v[6]) && a.has(v[7]) && v[6] !== v[7] && (!a.has(v[8]) || v[8] === v[6] || v[8] === v[7]);
+    };
     rules_default = {
       id: "matrix",
       mode: "run",
@@ -34,21 +38,23 @@ var init_rules = __esm({
           const L = run.lv + 1, n = Math.min(5, 2 + (L > 3) + (L > 7) + (L > 13)), pool = L < 3 ? ["shape", "color", "count"] : L < 7 ? ["shape", "color", "count", "turn"] : ["shape", "color", "count", "turn", "bg", "ring"];
           use = shuffle(pool, rnd).slice(0, n);
           if (use.includes("turn") && use.includes("shape") && 0) use = use;
-          const base = { shape: rnd() * 3 | 0, color: rnd() * 4 | 0, count: 0, turn: 0, bg: 0, ring: 0 };
-          const R = {};
-          for (const a of use) {
-            const m = ATT[a][1], kinds = L < 2 ? ["step", "row"] : L < 6 ? ["step", "latin", "row"] : ["step", "latin", "latin", "back", "sum"];
-            let k = shuffle(kinds, rnd)[0];
-            if (k === "sum" && a !== "count") k = "latin";
-            if (a === use[0] && k === "row") k = "latin";
-            const s = rnd() * m | 0, p = shuffle([...Array(m).keys()], rnd).slice(0, 3), d = rnd() < 0.5 ? 1 : 2, A = [[1, 1], [2, 1], [1, 2], [1, 3], [2, 2], [3, 1]], q = shuffle(A, rnd).slice(0, 3);
-            R[a] = { k, f: (r, c) => k === "row" ? p[r] : k === "step" ? a === "count" ? Math.min(3, [0, 0, 1][r] === 0 ? c + (r === 1 ? 1 : 0) : c) : (s + c + r * d) % m : k === "back" ? (s + 2 * m - c + r) % m : k === "sum" ? c < 2 ? q[r][c] - 1 : q[r][0] + q[r][1] - 1 : p[(c + r * d) % 3] };
-          }
-          G = Array.from({ length: 9 }, (_2, i) => {
-            const v = { ...base };
-            for (const a of use) v[a] = R[a].f(i / 3 | 0, i % 3);
-            return v;
-          });
+          do {
+            const base = { shape: rnd() * 3 | 0, color: rnd() * 4 | 0, count: 0, turn: 0, bg: 0, ring: 0 };
+            const R = {};
+            for (const a of use) {
+              const m = ATT[a][1], kinds = L < 2 ? ["step", "row"] : L < 6 ? ["step", "latin", "row"] : ["step", "latin", "latin", "back", "sum"];
+              let k = shuffle(kinds, rnd)[0];
+              if (k === "sum" && a !== "count") k = "latin";
+              if (a === use[0] && k === "row") k = "latin";
+              const s = rnd() * m | 0, p = shuffle([...Array(m).keys()], rnd).slice(0, 3), d = rnd() < 0.5 ? 1 : 2, A = [[1, 1], [2, 1], [1, 2], [1, 3], [2, 2], [3, 1]], q = shuffle(A, rnd).slice(0, 3);
+              R[a] = { k, f: (r, c) => k === "row" ? p[r] : k === "step" ? a === "count" ? Math.min(3, [0, 0, 1][r] === 0 ? c + (r === 1 ? 1 : 0) : c) : (s + c + r * d) % m : k === "back" ? (s + 2 * m - c + r) % m : k === "sum" ? c < 2 ? q[r][c] - 1 : q[r][0] + q[r][1] - 1 : p[(c + r * d) % 3] };
+            }
+            G = Array.from({ length: 9 }, (_2, i) => {
+              const v = { ...base };
+              for (const a of use) v[a] = R[a].f(i / 3 | 0, i % 3);
+              return v;
+            });
+          } while (use.some((a) => twoWays(G.map((v) => v[a]))));
           dials = ["shape", "color", "count", "turn", "bg", "ring"].filter((a) => use.includes(a));
           mine = { ...G[8] };
           for (const a of dials) {

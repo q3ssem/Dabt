@@ -92,22 +92,28 @@ var init_rules = __esm({
           }
         };
         const solve = () => {
-          const key = (s) => s.map((t) => t.join("")).join("|"), goal = key(st.b), q = [[S, null]], seen = /* @__PURE__ */ new Set([key(S)]);
-          for (let h = 0; h < q.length && h < 9e4; h++) {
-            const [t, f] = q[h];
-            for (let a = 0; a < N; a++) if (t[a].length) {
-              for (let b = 0; b < N; b++) if (a !== b && t[b].length < st.cap) {
-                const u = t.slice();
-                u[a] = t[a].slice(0, -1);
-                u[b] = [...t[b], t[a].at(-1)];
-                const k = key(u);
-                if (seen.has(k)) continue;
-                seen.add(k);
-                const m = f || [a, b];
-                if (k === goal) return m;
-                q.push([u, m]);
+          const key = (s) => s.map((t) => t.join("")).join("|"), A = /* @__PURE__ */ new Map([[key(S), null]]), B = /* @__PURE__ */ new Map([[key(st.b), null]]);
+          let fa = [S], fb = [st.b.map((t) => t.slice())];
+          while (fa.length && fb.length) {
+            const fwd = fa.length <= fb.length, mine = fwd ? A : B, other = fwd ? B : A, z = [];
+            for (const t of fwd ? fa : fb) {
+              const f = mine.get(key(t));
+              for (let a = 0; a < N; a++) if (t[a].length) {
+                for (let b = 0; b < N; b++) if (a !== b && t[b].length < st.cap) {
+                  const u = t.slice();
+                  u[a] = t[a].slice(0, -1);
+                  u[b] = [...t[b], t[a].at(-1)];
+                  const k = key(u);
+                  if (mine.has(k)) continue;
+                  const m = fwd ? f || [a, b] : null;
+                  mine.set(k, m);
+                  if (other.has(k)) return fwd ? m : A.get(k) || [b, a];
+                  z.push(u);
+                }
               }
             }
+            if (fwd) fa = z;
+            else fb = z;
           }
           return null;
         };
@@ -161,7 +167,7 @@ var init_rules = __esm({
           hint() {
             if (won || busy || held) return;
             const m = solve();
-            if (!m) return api.say(api.word("undoFirst"));
+            if (!m) return;
             hints++;
             plan = { m, t: 4 };
             api.say(hints > 1 ? api.word("oneStar") : api.word("hinted"));
@@ -361,7 +367,6 @@ var text_default = {
   full: (n) => `الكومة ممتلئة، أقصاها ${n}`,
   least: "أقل عدد ممكن من النقلات.",
   tallyEnd: (moves, min) => `نقلاتك ${moves}، والأقل ${min}.`,
-  undoFirst: "تراجع قليلًا ثم اطلب التلميح",
   oneStar: "أعلى نتيجة الآن نجمة",
   hinted: "انقل كما يشير السهم. أعلى نتيجة الآن نجمتان"
 };

@@ -59,13 +59,13 @@ var init_rules = __esm({
         let rule, pool, test, tried, phase, hand = null, over = 0, lampOn = 0, lampC = 0, shake = 0, btn = { x: 215, y: 826, w: 230, h: 50, t: api.word("know") }, ans = "", eat = null, slot = { v: 0 };
         const key = (t) => `${t.s}${t.c}${t.n}${t.o}`;
         function next() {
-          const L = run.lv + 1, R = RULES(L);
+          const L = run.lv + 1, R = RULES(L), plain = RULES(2), known = [...R, ...plain.filter((q) => !R.some((r) => r[0] === q[0]))];
           for (let g = 0; g < 500; g++) {
             const r = R[rnd() * R.length | 0], yes = shuffle(ALLT.filter(r[1]), rnd), no = shuffle(ALLT.filter((t) => !r[1](t)), rnd), k = Math.min(5, yes.length >> 1);
             if (yes.length < 6 || no.length < 6) continue;
             const p = shuffle([...yes.slice(0, k), ...no.slice(0, 10 - k)], rnd), a = 2 + (rnd() * 3 | 0), T = shuffle([...yes.slice(k, k + a), ...no.slice(10 - k, 16 - k - a)], rnd);
             if (T.length < 6 || !T.some(r[1]) || T.every(r[1])) continue;
-            const alike = R.filter((q) => q !== r && p.every((t) => q[1](t) === r[1](t)));
+            const alike = known.filter((q) => q !== r && p.every((t) => q[1](t) === r[1](t)));
             if (alike.some((q) => T.some((t) => q[1](t) !== r[1](t))) && g < 400) continue;
             rule = r;
             pool = p;

@@ -15,7 +15,7 @@ var __export = (target, all) => {
 
 // games/fold/rules.js
 import { shuffle, inBox } from "../../engines/math/1.js";
-var B, EPS, area, inside, cut, mir, Q, rules_default;
+var B, EPS, area, inside, cut, mir, Q, PLACES, rules_default;
 var init_rules = __esm({
   "games/fold/rules.js"() {
     B = [215, 600, 56];
@@ -51,6 +51,7 @@ var init_rules = __esm({
       return [x - k * d * n[0], y - k * d * n[1]];
     };
     Q = Math.SQRT1_2;
+    PLACES = [-1.5, -0.5, 0.5, 1.5].flatMap((x) => [-1.5, -0.5, 0.5, 1.5].map((y) => [x, y]));
     rules_default = {
       id: "fold",
       mode: "run",
@@ -70,10 +71,10 @@ var init_rules = __esm({
           }
           return { stay, mv, done: [...stay, ...mv.slice().reverse().map((l) => ({ p: l.p.map((q) => mir(q, f.n, f.c)), inv: [f, ...l.inv], up: 1 - l.up }))] };
         };
-        const back = (l, q) => l.inv.reduce((p, f) => mir(p, f.n, f.c), q);
         function next() {
           const L = run.lv, nf = Math.min(4, 1 + (L > 1) + (L > 5) + (L > 11)), nh = Math.min(3, 1 + (L > 3) + (L > 8)), diag = L > 2;
-          for (let g = 0; g < 900; g++) {
+          for (let g = 0; ; g++) {
+            const few = g < 600 ? nh : 1;
             F = [];
             let S = base();
             layersAt = [S];
@@ -96,10 +97,13 @@ var init_rules = __esm({
               if (H.length && S.every((l) => !area(l.p) || inside(l.p, x, y, 0.3) || !inside(l.p, x, y, 0))) pts.push([x, y, H.length]);
             }
             const good2 = pts.filter((p) => p[2] > 1);
-            if (good2.length < nh) continue;
-            holes = shuffle(good2, rnd).slice(0, nh);
-            want = new Set(holes.flatMap(([x, y]) => S.filter((l) => inside(l.p, x, y, 0.3)).map((l) => back(l, [x, y]).map((v) => Math.round(v * 2) / 2).join())));
-            if (want.size < 2 || want.size > 12 || [...want].some((k) => k.split(",").some((v) => Math.abs(v) !== 0.5 && Math.abs(v) !== 1.5))) continue;
+            if (good2.length < few) continue;
+            holes = shuffle(good2, rnd).slice(0, few);
+            want = new Set(PLACES.filter((q) => {
+              const p = F.reduce((p2, f) => p2[0] * f.n[0] + p2[1] * f.n[1] - f.c > EPS ? mir(p2, f.n, f.c) : p2, q);
+              return holes.some((h) => Math.hypot(h[0] - p[0], h[1] - p[1]) < 0.01);
+            }).map((q) => q.join()));
+            if (want.size < 2 || want.size > 12) continue;
             break;
           }
           pk = /* @__PURE__ */ new Set();

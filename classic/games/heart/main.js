@@ -801,7 +801,8 @@ var init_look_modern = __esm({
           hint() {
             if (run) return;
             const r = route(st, L, w);
-            if (!r?.length) return;
+            if (!r) return api.say(api.word("noWay"));
+            if (!r.length) return;
             glow = { m: r[0], t: performance.now() };
             api.say(api.word("hint", r[0][0] === "w", r.length));
             b.wake();
@@ -2892,6 +2893,7 @@ var text_default = {
   tips: [["far", () => true, "العمود البعيد يميل المنصة ضعف القريب"], ["way", (st) => st.pipes.some((p) => p[2]), "الصمام ذو السهم يمرّر الزيت في اتجاه واحد"], ["level", (st) => st.level, "حلقات ممسوحة، والمصباح لا يشتعل إلا والمنصة مستوية"]],
   why: { level: "المنصة مستوية، فلا يجري الزيت", way: "هذا الصمام يمرّر في اتجاه سهمه فقط", empty: "العمود المرتفع فارغ", full: "العمود المنخفض ممتلئ", red: "المؤشر على الخط الأحمر" },
   peek: (on) => on ? "المعاينة تعمل: المس الصمام لترى أين يقف الزيت، ثم المسه ليفتح" : "أُطفئت المعاينة",
+  noWay: "لا طريق من هنا، تراجع خطوة أو أكثر",
   hint: (weight, n) => weight ? `ادفع المقبض إلى المكان المضيء، ويبقى ${n}` : `افتح الصمام المضيء، ويبقى ${n}`
 };
 

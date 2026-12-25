@@ -363,7 +363,8 @@ function say(t, ms = 2400) {
   $("say").firstChild.textContent = t;
   $("say").style.opacity = 1;
   clearTimeout(sayT);
-  sayT = setTimeout(() => $("say").style.opacity = 0, ms);
+  stays = !ms;
+  if (ms) sayT = setTimeout(() => $("say").style.opacity = 0, ms);
 }
 function fit() {
   k = Math.min(3, devicePixelRatio || 1);
@@ -1092,7 +1093,7 @@ async function enter(stages, text, { save, open: want, card }) {
   else if (h && STAGES[h.i]) open(h.i, structuredClone(h));
   else open(Math.min(STAGES.length - 1, sv.last || 0));
   fit();
-  if (!h) say(word("help"), 4200);
+  if (!h) say(word("help"), 0);
   await come;
   door2.ready();
   self.__game = { get ready() {
@@ -1103,7 +1104,7 @@ async function enter(stages, text, { save, open: want, card }) {
     return { sc, ox, oy };
   }, open, STAGES };
 }
-var door2, $, root, C, X, Y, VW, VH, VT, VB, CXR, CYR, HEAVY, sv, STAGES, T, t0, word, count, put, spent, snd, calm, cv, g, SVG, I, HUE, st, idx, at, lamp, log, busy, over, run, sc, ox, oy, k, raf, last, pos, drag, ang, dust, shakes, quake, doorK, doorWas, glow, deny, sayT, lampHold, turn, lean, leanI, leanD, av, tickA, haste, wrap, still, night, cx, cy, SIDE, wake, lampXY, quit, keep, blocker, rush, P, pid, press, KIND, NAMES2, CAST, TALL, WIDE, FOOT, who, art, halls, walls, dark, ghost, ready, fade, litK, load, sheet, sym, cell, thinking, TOOLS, pick, theme;
+var door2, $, root, C, X, Y, VW, VH, VT, VB, CXR, CYR, HEAVY, sv, STAGES, T, t0, word, count, put, spent, snd, calm, cv, g, SVG, I, HUE, st, idx, at, lamp, log, busy, over, run, sc, ox, oy, k, raf, last, pos, drag, ang, dust, shakes, quake, doorK, doorWas, glow, deny, sayT, lampHold, turn, lean, leanI, leanD, av, tickA, haste, wrap, still, night, cx, cy, SIDE, stays, wake, lampXY, quit, keep, blocker, rush, P, pid, press, KIND, NAMES2, CAST, TALL, WIDE, FOOT, who, art, halls, walls, dark, ghost, ready, fade, litK, load, sheet, sym, cell, thinking, TOOLS, pick, theme;
 var init_look_modern = __esm({
   "games/statues/look-modern.js"() {
     init_rules();
@@ -1169,6 +1170,13 @@ var init_look_modern = __esm({
     cx = (p) => X + (p % W + 0.5) * C;
     cy = (p) => Y + ((p / W | 0) + 0.5) * C;
     SIDE = (a) => a * Math.PI / 2 - Math.PI / 2;
+    stays = false;
+    addEventListener("pointerdown", () => {
+      if (stays) {
+        stays = false;
+        $("say").style.opacity = 0;
+      }
+    }, true);
     wake = () => {
       if (!raf) {
         last = performance.now();
@@ -1375,7 +1383,7 @@ var stages_default = [
 
 // games/statues/text.js
 var text_default = {
-  help: "ادفع التماثيل وانقل المصباح حتى يقع كل ظل على نقشه. الدفع يحتاج خانة فارغة خلف التمثال. ظل المعيّن خانتان، والبقية خانة",
+  help: "ادفع التماثيل وانقل المصباح حتى يقع كل ظل على نقشه. الدفع يحتاج خانة فارغة خلف التمثال. ظل المعيّن خانتان، والبقية خانة. وفي بعض المراحل بوابة لا يمر منها تمثال حتى يغطي العينَ ظلٌّ أو تمثال",
   won: "وقعت الظلال في أماكنها",
   wait: "جارٍ إضاءة القاعة…",
   noArt: "تعذّر تحميل الرسم. تحقق من الاتصال ثم أعد فتح الصفحة.",

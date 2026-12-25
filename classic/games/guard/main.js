@@ -279,7 +279,6 @@ var rules_default = {
       rule = r;
       flip = 0;
       left = (L < 8 ? 5 : 3) + (rnd() * 3 | 0);
-      prev = null;
     }
     function spawn() {
       if (left-- <= 0) {
