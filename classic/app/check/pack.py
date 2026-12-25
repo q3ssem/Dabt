@@ -8,7 +8,7 @@ app = json.load(open(OUT + '/app.json')); before = len(app['files'])
 def walk(d): return sorted(os.path.relpath(os.path.join(p, f), OUT) for p, _, fs in os.walk(os.path.join(OUT, d)) for f in fs)
 for g in app['games']:
     d = f"{OUT}/games/{g['id']}"; t = d + '/main.packed.js'
-    r = subprocess.run([ES, d + '/main.js', '--bundle', '--format=esm', '--target=safari16', '--charset=utf8', '--external:../../engines/*', '--legal-comments=none', '--log-level=error', '--outfile=' + t], capture_output=True, text=True)
+    r = subprocess.run([os.path.abspath(ES), f"games/{g['id']}/main.js", '--bundle', '--format=esm', '--target=safari16', '--charset=utf8', '--external:../../engines/*', '--legal-comments=none', '--log-level=error', '--outfile=' + t], capture_output=True, text=True, cwd=OUT)  # from inside the copy: the names of folders outside must not get into the files, or every update would change every game
     if r.returncode: sys.exit(g['id'] + ': ' + r.stderr)
     for f in os.listdir(d):
         if f.endswith('.js') and f != 'main.packed.js': os.remove(f'{d}/{f}')
