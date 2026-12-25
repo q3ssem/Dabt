@@ -1,5 +1,5 @@
 {
-  "id": "piano", "name": "العازف", "brief": "اسمع اللحن ثم اعزفه", "world": "light", "order": 3, "ver": "1.0.0",
+  "id": "piano", "name": "العازف", "brief": "اسمع اللحن ثم اعزفه", "world": "light", "order": 3, "ver": "1.0.1",
   "tags": ["سمع", "لحن", "ذاكرة", "موسيقى", "بيانو"],
   "uses": ["door/1", "type/1", "math/1", "sound/1", "paint/1", "round/1"],
   "looks": { "modern": "الحديث" },

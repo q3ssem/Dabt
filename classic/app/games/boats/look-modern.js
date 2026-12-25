@@ -37,7 +37,7 @@ export default {
       move(x, y) { if (!press || api.busy()) return; const u = x - press.x, v = y - press.y; press.u = u; press.v = v; if (Math.max(Math.abs(u), Math.abs(v)) < 15) return; press = null; const d = Math.abs(u) > Math.abs(v) ? (u > 0 ? 1 : 3) : v > 0 ? 2 : 0; if (run) next = [sel, d]; else go(sel, d); }, // a pull made while a boat still sails waits for it
       up() { press = null; },
       undo() { if (!log.length) return; run = next = null; const [j, q, d] = log.pop(); p[j] = q; dir[j] = d; head(j, d); sel = j; api.snd.glide(.16); api.moves(log.length); },
-      hint() { const r = route(st, p); if (!r?.length) return; sel = r[0] >> 2; glow = { j: sel, d: r[0] & 3, t: performance.now() }; api.say(r.length === 1 ? api.word('lastPull') : api.word('tryThis')); b.wake(); },
+      hint() { const r = route(st, p); if (!r) return api.say(api.word('noWay')); if (!r.length) return; sel = r[0] >> 2; glow = { j: sel, d: r[0] & 3, t: performance.now() }; api.say(r.length === 1 ? api.word('lastPull') : api.word('tryThis')); b.wake(); },
       solution: () => st.sol.map(m => () => go(m >> 2, m & 3, 1)), pace: 820,
       draw(g, now) {
         const sway = (k, a) => api.calm ? 0 : Math.sin(now / 1000 * 1.25 + k * 2.1) * a;
