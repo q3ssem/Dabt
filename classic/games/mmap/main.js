@@ -13,11 +13,11 @@ var __export = (target, all) => {
     __defProp(target, name, { get: all[name], enumerable: true });
 };
 
-// ../../../tmp/mind-release/games/mmap/rules.js
+// games/mmap/rules.js
 import { spring, trail, shuffle, near } from "../../engines/math/1.js";
 var N, S, OX, OY, rules_default;
 var init_rules = __esm({
-  "../../../tmp/mind-release/games/mmap/rules.js"() {
+  "games/mmap/rules.js"() {
     N = 6;
     S = 58;
     OX = 215 - N * S / 2;
@@ -149,7 +149,7 @@ var init_rules = __esm({
   }
 });
 
-// ../../../tmp/mind-release/games/mmap/look-modern.js
+// games/mmap/look-modern.js
 var look_modern_exports = {};
 __export(look_modern_exports, {
   default: () => look_modern_default
@@ -161,7 +161,7 @@ import { palmTop, roofTop, bush } from "../../engines/paint/1/scene.js";
 import { ground, grass, stack } from "../../engines/paint/1/clutter.js";
 var MS, ROOF, look_modern_default;
 var init_look_modern = __esm({
-  "../../../tmp/mind-release/games/mmap/look-modern.js"() {
+  "games/mmap/look-modern.js"() {
     init_rules();
     MS = 31;
     ROOF = ["#c0593c", "#4f8a86", "#d3a04e", "#8a5a7a"];
@@ -340,16 +340,16 @@ var init_look_modern = __esm({
   }
 });
 
-// ../../../tmp/mind-release/games/mmap/main.js
+// games/mmap/main.js
 init_rules();
 import { start } from "../../engines/round/1/round.js";
 
-// ../../../tmp/mind-release/games/mmap/text.js
+// games/mmap/text.js
 var text_default = {
   help: ["الخريطة الصغيرة فوق ترسم الحي نفسه، لكنها مدارة.", "السهم الأحمر يدلك على الشمال في الخريطة وفي الحي.", "اسحب الدبوس إلى البيت الذي عليه علامة × في الخريطة.", "مع التقدم تتشابه البيوت، وتصبح الزوايا أصعب، ثم تُطوى الخريطة."]
 };
 
-// ../../../tmp/mind-release/games/mmap/sound.js
+// games/mmap/sound.js
 var sound_default = {
   fold(snd) {
     snd.air(1400, 500, 0.22, 0, 0.2);
@@ -362,5 +362,5 @@ var sound_default = {
   }
 };
 
-// ../../../tmp/mind-release/games/mmap/main.js
+// games/mmap/main.js
 start({ rules: rules_default, text: text_default, sound: sound_default, looks: { modern: () => Promise.resolve().then(() => (init_look_modern(), look_modern_exports)) } });

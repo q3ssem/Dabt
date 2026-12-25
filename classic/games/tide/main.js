@@ -13,7 +13,7 @@ var __export = (target, all) => {
     __defProp(target, name, { get: all[name], enumerable: true });
 };
 
-// ../../../tmp/mind-release/games/tide/rules.js
+// games/tide/rules.js
 function next(st, s, z) {
   const { p, t, got } = s, n = t + 1, all = (1 << st.pearls.length) - 1;
   if (z === TOP) {
@@ -51,7 +51,7 @@ function route(st, s0) {
 }
 var W, H, N, LOW, TOP, up, steps;
 var init_rules = __esm({
-  "../../../tmp/mind-release/games/tide/rules.js"() {
+  "games/tide/rules.js"() {
     W = 5;
     H = 8;
     N = 40;
@@ -62,15 +62,15 @@ var init_rules = __esm({
   }
 });
 
-// ../../../tmp/mind-release/games/tide/parts.js
+// games/tide/parts.js
 var PARTS;
 var init_parts = __esm({
-  "../../../tmp/mind-release/games/tide/parts.js"() {
+  "games/tide/parts.js"() {
     PARTS = { up0: [0, 0, 246, 234], low0: [250, 0, 246, 234], up1: [500, 0, 246, 234], low1: [750, 0, 246, 234], up2: [1e3, 0, 246, 234], low2: [0, 238, 246, 234], fix: [250, 238, 246, 234], crab: [500, 238, 192, 192], pearl: [696, 238, 120, 120] };
   }
 });
 
-// ../../../tmp/mind-release/games/tide/look-modern.js
+// games/tide/look-modern.js
 var look_modern_exports = {};
 __export(look_modern_exports, {
   default: () => look_modern_default
@@ -90,7 +90,7 @@ function mini(g, S, n) {
 }
 var CX, CY, X, Y, look_modern_default;
 var init_look_modern = __esm({
-  "../../../tmp/mind-release/games/tide/look-modern.js"() {
+  "games/tide/look-modern.js"() {
     init_rules();
     init_parts();
     CX = 78;
@@ -396,10 +396,10 @@ var init_look_modern = __esm({
   }
 });
 
-// ../../../tmp/mind-release/games/tide/main.js
+// games/tide/main.js
 import { start } from "../../engines/coast/1/shell.js";
 
-// ../../../tmp/mind-release/games/tide/stages.js
+// games/tide/stages.js
 var stages_default = [
   { "par": 38, "tide": [24, 39, 14, 0, 0, 51, 12, 35, 28, 57, 60, 60, 12, 57, 51, 60, 30, 30, 56, 63, 28, 3, 15, 15, 63, 57, 48, 39, 39, 57, 57, 51, 51, 51, 15, 12, 0, 24, 0, 0], "pearls": [16, 9, 32], "sol": [40, 40, 37, 32, 27, 22, 21, 20, 20, 25, 26, 21, 16, 15, 20, 25, 26, 21, 21, 20, 25, 26, 27, 22, 17, 12, 13, 8, 7, 7, 7, 8, 9, 8, 7, 7, 2, 41], "lost": 0.92 },
   { "par": 40, "tide": [6, 14, 6, 28, 48, 24, 35, 15, 6, 24, 6, 12, 30, 14, 35, 30, 60, 63, 14, 35, 15, 7, 15, 49, 28, 39, 48, 51, 39, 49, 33, 14, 56, 63, 60, 0, 3, 0, 0, 0], "pearls": [30, 0, 19], "sol": [36, 31, 31, 26, 25, 30, 31, 31, 31, 26, 25, 20, 15, 10, 5, 5, 6, 6, 1, 0, 5, 5, 6, 6, 7, 8, 9, 9, 14, 14, 19, 24, 24, 24, 19, 14, 13, 8, 3, 41], "lost": 0.92 },
@@ -415,7 +415,7 @@ var stages_default = [
   { "par": 64, "tide": [63, 57, 3, 7, 7, 28, 3, 15, 30, 28, 7, 56, 35, 0, 57, 24, 51, 56, 35, 28, 35, 57, 35, 0, 57, 49, 12, 56, 7, 51, 33, 14, 30, 7, 51, 48, 0, 0, 0, 24], "pearls": [9, 17, 39], "sol": [40, 40, 39, 40, 35, 30, 31, 26, 21, 16, 17, 18, 18, 19, 24, 29, 34, 33, 32, 31, 26, 25, 25, 30, 31, 26, 21, 16, 11, 10, 10, 10, 11, 11, 12, 7, 8, 9, 14, 19, 18, 18, 18, 19, 24, 29, 34, 33, 32, 31, 26, 25, 25, 30, 31, 26, 21, 16, 11, 10, 10, 5, 0, 41], "lost": 0.78 }
 ];
 
-// ../../../tmp/mind-release/games/tide/text.js
+// games/tide/text.js
 var text_default = {
   goal: "اجمع اللآلئ واعبر إلى الشاطئ",
   unit: "نبضة",
@@ -432,5 +432,5 @@ var text_default = {
   nextHere: "الخطوة التالية هنا"
 };
 
-// ../../../tmp/mind-release/games/tide/main.js
+// games/tide/main.js
 start({ stages: stages_default, text: text_default, look: () => Promise.resolve().then(() => (init_look_modern(), look_modern_exports)) });

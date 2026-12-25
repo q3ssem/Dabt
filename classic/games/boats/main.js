@@ -13,7 +13,7 @@ var __export = (target, all) => {
     __defProp(target, name, { get: all[name], enumerable: true });
 };
 
-// ../../../tmp/mind-release/games/boats/rules.js
+// games/boats/rules.js
 function slide(rock, p, d, a, b) {
   let x = p % W, y = p / W | 0;
   for (; ; ) {
@@ -56,7 +56,7 @@ function route(st, from) {
 }
 var W, H, N, DX, DY;
 var init_rules = __esm({
-  "../../../tmp/mind-release/games/boats/rules.js"() {
+  "games/boats/rules.js"() {
     W = 7;
     H = 10;
     N = W * H;
@@ -65,15 +65,15 @@ var init_rules = __esm({
   }
 });
 
-// ../../../tmp/mind-release/games/boats/parts.js
+// games/boats/parts.js
 var PARTS;
 var init_parts = __esm({
-  "../../../tmp/mind-release/games/boats/parts.js"() {
+  "games/boats/parts.js"() {
     PARTS = { hero: [0, 0, 174, 174], b1: [178, 0, 174, 174], b2: [356, 0, 174, 174], g0: [534, 0, 174, 174], g1: [712, 0, 174, 174], r0: [890, 0, 192, 192], r1: [1086, 0, 192, 192], r2: [0, 196, 192, 192], r3: [196, 196, 192, 192] };
   }
 });
 
-// ../../../tmp/mind-release/games/boats/look-modern.js
+// games/boats/look-modern.js
 var look_modern_exports = {};
 __export(look_modern_exports, {
   default: () => look_modern_default
@@ -103,7 +103,7 @@ function mini(g, S, n) {
 }
 var C, X, Y, DOT, look_modern_default;
 var init_look_modern = __esm({
-  "../../../tmp/mind-release/games/boats/look-modern.js"() {
+  "games/boats/look-modern.js"() {
     init_rules();
     init_parts();
     C = 58;
@@ -363,10 +363,10 @@ var init_look_modern = __esm({
   }
 });
 
-// ../../../tmp/mind-release/games/boats/main.js
+// games/boats/main.js
 import { start } from "../../engines/coast/1/shell.js";
 
-// ../../../tmp/mind-release/games/boats/stages.js
+// games/boats/stages.js
 var stages_default = [
   { "w": 7, "h": 10, "par": 18, "rocks": [4, 5, 6, 10, 19, 27, 34, 38, 42, 44, 54, 61], "boats": [58, 20, 68], "goal": [23], "sol": [1, 0, 4, 9, 8, 11, 2, 7, 6, 1, 2, 8, 7, 9, 8, 11, 0, 3] },
   { "w": 7, "h": 10, "par": 20, "rocks": [8, 12, 13, 16, 18, 31, 32, 42, 46, 57, 59, 60, 67], "boats": [55, 65, 5], "goal": [17], "sol": [4, 7, 11, 10, 5, 9, 10, 3, 0, 3, 7, 8, 5, 1, 9, 8, 3, 0, 7, 2] },
@@ -382,7 +382,7 @@ var stages_default = [
   { "w": 7, "h": 10, "par": 36, "rocks": [7, 10, 26, 28, 34, 36, 38, 40, 44, 65, 66], "boats": [45, 24, 5], "goal": [46, 2], "sol": [4, 10, 11, 7, 6, 10, 5, 9, 6, 11, 4, 5, 8, 1, 10, 11, 8, 0, 7, 6, 7, 6, 5, 2, 3, 2, 1, 0, 7, 4, 5, 4, 3, 2, 1, 2] }
 ];
 
-// ../../../tmp/mind-release/games/boats/text.js
+// games/boats/text.js
 var text_default = {
   goal: "أوقف القارب الأحمر على طوقه",
   unit: "نقلة",
@@ -395,5 +395,5 @@ var text_default = {
   tryThis: "جرّب هذا الاتجاه"
 };
 
-// ../../../tmp/mind-release/games/boats/main.js
+// games/boats/main.js
 start({ stages: stages_default, text: text_default, look: () => Promise.resolve().then(() => (init_look_modern(), look_modern_exports)) });

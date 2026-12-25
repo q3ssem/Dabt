@@ -13,7 +13,7 @@ var __export = (target, all) => {
     __defProp(target, name, { get: all[name], enumerable: true });
 };
 
-// ../../../tmp/mind-release/games/light/rules.js
+// games/light/rules.js
 function trace(st, on) {
   const kind = /* @__PURE__ */ new Map();
   st.walls.forEach((p) => kind.set(p, "x"));
@@ -74,7 +74,7 @@ function reach(st, on) {
 }
 var W, H, DX, DY, SLASH, BACK;
 var init_rules = __esm({
-  "../../../tmp/mind-release/games/light/rules.js"() {
+  "games/light/rules.js"() {
     W = 7;
     H = 9;
     DX = [0, 1, 0, -1];
@@ -84,7 +84,7 @@ var init_rules = __esm({
   }
 });
 
-// ../../../tmp/mind-release/games/light/parts.js
+// games/light/parts.js
 function lamp(g, c, n) {
   shade(g, 1);
   g.fillStyle = INK[n];
@@ -234,7 +234,7 @@ function sheet(c, n, stones) {
 }
 var HUE, DEEP, INK, S, COLS, NAMES, MAP, box, disc, hex, shade, down, PAINTED;
 var init_parts = __esm({
-  "../../../tmp/mind-release/games/light/parts.js"() {
+  "games/light/parts.js"() {
     HUE = [{ 1: "#e5382c", 2: "#f4ad00", 4: "#1c72e8", 3: "#f36c10", 5: "#9a3dd8", 6: "#1ba24c", 7: "#ffffff" }, { 1: "#ff5444", 2: "#ffc63a", 4: "#3f93ff", 3: "#ff9238", 5: "#c97bfa", 6: "#55d873", 7: "#fff8e2" }];
     DEEP = { 1: "#9c1a14", 2: "#a96900", 4: "#0c469c", 3: "#a63d00", 5: "#5f1f93", 6: "#0a662c", 7: "#5a6873" };
     INK = ["#4b3324", "#06121c"];
@@ -270,7 +270,7 @@ var init_parts = __esm({
   }
 });
 
-// ../../../tmp/mind-release/games/light/look-modern.js
+// games/light/look-modern.js
 var look_modern_exports = {};
 __export(look_modern_exports, {
   default: () => look_modern_default
@@ -301,7 +301,7 @@ function mini(g, S2, n) {
 }
 var C, X, Y, NOTE, MS, BEAM, shore, look_modern_default;
 var init_look_modern = __esm({
-  "../../../tmp/mind-release/games/light/look-modern.js"() {
+  "games/light/look-modern.js"() {
     init_rules();
     init_parts();
     C = 58;
@@ -551,10 +551,10 @@ var init_look_modern = __esm({
   }
 });
 
-// ../../../tmp/mind-release/games/light/main.js
+// games/light/main.js
 import { start } from "../../engines/coast/1/shell.js";
 
-// ../../../tmp/mind-release/games/light/stages.js
+// games/light/stages.js
 var stages_default = [
   { "w": 7, "h": 9, "n": 17, "paths": 18645, "near": 1333, "src": [[18, 0, 1], [58, 0, 2], [2, 2, 4]], "walls": [43, 60, 1], "mir": [[21, 0], [38, 1], [23, 0], [46, 0], [48, 0], [26, 0], [4, 0], [49, 0], [45, 0], [9, 1], [54, 0], [3, 0], [24, 1], [36, 0], [39, 0], [10, 1], [13, 0]], "lamps": [[30, 6], [44, 6], [34, 4], [47, 6], [8, 7], [11, 5]], "sol": [0, 0, 1, 1, 0, 1, 1, 1, 1, 1, 0, 0, 0, 1, 1, 0, 1], "init": [1, 1, 1, 0, 1, 1, 1, 0, 0, 1, 1, 1, 0, 0, 1, 1, 1] },
   { "w": 7, "h": 9, "n": 18, "paths": 18564, "near": 1782, "src": [[21, 0, 1], [62, 3, 2], [10, 1, 4]], "walls": [9, 6, 58], "mir": [[24, 0], [13, 0], [16, 0], [48, 0], [14, 1], [50, 0], [30, 1], [45, 1], [37, 0], [19, 0], [43, 0], [49, 0], [59, 0], [61, 1], [38, 0], [28, 0], [22, 0], [41, 1]], "lamps": [[8, 5], [47, 6], [18, 2], [20, 6], [0, 1], [12, 6]], "sol": [1, 1, 1, 0, 0, 0, 1, 0, 1, 1, 0, 1, 1, 1, 0, 0, 1, 0], "init": [0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 0, 0, 1, 1, 1, 1, 1, 0] },
@@ -570,7 +570,7 @@ var stages_default = [
   { "w": 7, "h": 9, "n": 22, "paths": 235419, "near": 7334, "src": [[0, 1, 1], [33, 2, 2], [49, 1, 4]], "walls": [56, 59], "mir": [[35, 0], [29, 1], [41, 1], [13, 0], [43, 0], [62, 0], [46, 0], [10, 0], [1, 1], [22, 0], [19, 0], [11, 0], [47, 1], [61, 0], [48, 1], [28, 0], [31, 0], [24, 0], [4, 0], [27, 1], [26, 0], [52, 0]], "lamps": [[45, 6], [30, 6], [51, 6], [36, 6], [42, 2], [16, 3], [39, 6]], "sol": [1, 1, 1, 1, 0, 0, 1, 0, 0, 1, 1, 1, 0, 1, 1, 0, 1, 0, 1, 0, 1, 0], "init": [0, 0, 1, 1, 1, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 0, 0] }
 ];
 
-// ../../../tmp/mind-release/games/light/text.js
+// games/light/text.js
 var text_default = {
   goal: "أوصل لكل بلورة لونها",
   unit: "نقلة",
@@ -582,5 +582,5 @@ var text_default = {
   turnThis: "هذه المرآة تحتاج دورة"
 };
 
-// ../../../tmp/mind-release/games/light/main.js
+// games/light/main.js
 start({ stages: stages_default, text: text_default, look: () => Promise.resolve().then(() => (init_look_modern(), look_modern_exports)) });

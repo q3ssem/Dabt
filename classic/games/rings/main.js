@@ -13,11 +13,11 @@ var __export = (target, all) => {
     __defProp(target, name, { get: all[name], enumerable: true });
 };
 
-// ../../../tmp/mind-release/games/rings/rules.js
+// games/rings/rules.js
 import { inBox } from "../../engines/math/1.js";
 var UP, wrap, rules_default;
 var init_rules = __esm({
-  "../../../tmp/mind-release/games/rings/rules.js"() {
+  "games/rings/rules.js"() {
     UP = -Math.PI / 2;
     wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
     rules_default = {
@@ -117,7 +117,7 @@ var init_rules = __esm({
   }
 });
 
-// ../../../tmp/mind-release/games/rings/look-modern.js
+// games/rings/look-modern.js
 var look_modern_exports = {};
 __export(look_modern_exports, {
   default: () => look_modern_default
@@ -139,7 +139,7 @@ function poly3(g, r) {
 }
 var C, R0, Wd, mp, metal, look_modern_default;
 var init_look_modern = __esm({
-  "../../../tmp/mind-release/games/rings/look-modern.js"() {
+  "games/rings/look-modern.js"() {
     init_rules();
     C = [215, 520];
     R0 = 62;
@@ -306,18 +306,18 @@ var init_look_modern = __esm({
   }
 });
 
-// ../../../tmp/mind-release/games/rings/main.js
+// games/rings/main.js
 init_rules();
 import { start } from "../../engines/round/1/round.js";
 
-// ../../../tmp/mind-release/games/rings/text.js
+// games/rings/text.js
 var text_default = {
   help: ["في كل حلقة فتحة واحدة، والحلقات تدور بسرعات مختلفة.", "حين تجتمع الفتحات كلها في الأعلى، اضغط «أطلق» ليخرج الضوء إلى السفينة.", "لك طلقة واحدة لكل إشارة، فلا تستعجل.", "الفتحة الزجاجية الملونة خدعة، لا يمر منها الضوء."],
   launch: "أطلق",
   timeUp: "انتهى الوقت"
 };
 
-// ../../../tmp/mind-release/games/rings/sound.js
+// games/rings/sound.js
 var sound_default = {
   fire(snd, { late, ok }) {
     snd.tone(late ? 200 : 700, ok ? 1300 : 220, 0.3, 0, "sawtooth", 0.05);
@@ -325,5 +325,5 @@ var sound_default = {
   }
 };
 
-// ../../../tmp/mind-release/games/rings/main.js
+// games/rings/main.js
 start({ rules: rules_default, text: text_default, sound: sound_default, looks: { modern: () => Promise.resolve().then(() => (init_look_modern(), look_modern_exports)) } });

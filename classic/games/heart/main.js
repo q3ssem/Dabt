@@ -13,7 +13,7 @@ var __export = (target, all) => {
     __defProp(target, name, { get: all[name], enumerable: true });
 };
 
-// ../../../tmp/mind-release/games/heart/rules.js
+// games/heart/rules.js
 function flow(st, L, w, e) {
   const T = torque(st, L, w), [p, q, way] = st.pipes[e];
   if (!T) return { n: 0, why: "level" };
@@ -58,7 +58,7 @@ function route(st, L0, w0) {
 }
 var ARM, REACH, torque, lit;
 var init_rules = __esm({
-  "../../../tmp/mind-release/games/heart/rules.js"() {
+  "games/heart/rules.js"() {
     ARM = [-2, -1, 1, 2];
     REACH = 3;
     torque = (st, L, w) => L[0] * -2 - L[1] + L[2] + L[3] * 2 + st.m * w;
@@ -66,7 +66,7 @@ var init_rules = __esm({
   }
 });
 
-// ../../../tmp/mind-release/games/heart/room.js
+// games/heart/room.js
 function archPath(g, o = 0) {
   const a = ARCH, r = a.w + o;
   g.beginPath();
@@ -255,7 +255,7 @@ function paintRoom(art) {
 }
 var TAU, ARCH, rng, tiles, pats;
 var init_room = __esm({
-  "../../../tmp/mind-release/games/heart/room.js"() {
+  "games/heart/room.js"() {
     TAU = Math.PI * 2;
     ARCH = { x: 215, top: 116, spring: 214, w: 118, sill: 300 };
     rng = (s) => () => {
@@ -269,10 +269,10 @@ var init_room = __esm({
   }
 });
 
-// ../../../tmp/mind-release/games/heart/parts.js
+// games/heart/parts.js
 var PARTS;
 var init_parts = __esm({
-  "../../../tmp/mind-release/games/heart/parts.js"() {
+  "games/heart/parts.js"() {
     PARTS = {
       column_glass: [0, 0, 162, 558, 81, 279],
       lens_off: [164, 0, 396, 396, 198, 198],
@@ -333,7 +333,7 @@ var init_parts = __esm({
   }
 });
 
-// ../../../tmp/mind-release/games/heart/look-modern.js
+// games/heart/look-modern.js
 var look_modern_exports = {};
 __export(look_modern_exports, {
   default: () => look_modern_default
@@ -379,7 +379,7 @@ function mini(g, S2, n) {
 }
 var PX, PY, HX, BOT, FOOT, U, GW, TILT, ROW, HUB, ARC, GRIP, INK, SL, desk, MORSE, PTS, DRAWN, FOG, GX, GY, GW2, GH, AR, dimmed, BTN, sheetFor, S, look_modern_default;
 var init_look_modern = __esm({
-  "../../../tmp/mind-release/games/heart/look-modern.js"() {
+  "games/heart/look-modern.js"() {
     init_rules();
     init_room();
     init_parts();
@@ -2856,10 +2856,10 @@ var init_look_modern = __esm({
   }
 });
 
-// ../../../tmp/mind-release/games/heart/main.js
+// games/heart/main.js
 import { start } from "../../engines/coast/1/shell.js";
 
-// ../../../tmp/mind-release/games/heart/stages.js
+// games/heart/stages.js
 var stages_default = [
   { "room": 0, "cap": [4, 4, 5, 7], "m": 2, "lim": 7, "pipes": [[0, 1, 0], [1, 2, 0], [2, 3, 0]], "init": [2, 2, 5, 2], "goal": [4, 0, 4, 3], "par": 9, "sol": ["w-3", "v0", "v1", "w1", "v0", "v1", "v2", "w-3", "v0"], "code": "I", "n": 0 },
   { "room": 0, "cap": [9, 4, 7, 5], "m": 2, "lim": 5, "pipes": [[0, 1, 0], [1, 2, 0], [2, 3, 0]], "init": [2, 2, 5, 3], "goal": [0, 3, 7, 2], "par": 10, "sol": ["w-3", "v2", "v1", "w0", "v0", "v1", "v2", "w-2", "v0", "v1"], "code": "A", "n": 1 },
@@ -2878,7 +2878,7 @@ var stages_default = [
   { "room": 2, "cap": [3, 3, 8, 6], "m": 1, "lim": 6, "pipes": [[0, 1, 0], [1, 2, 0], [1, 3, 0]], "init": [2, 1, 7, 0], "goal": [null, 2, 0, 5], "par": 22, "sol": ["w-3", "v1", "w3", "v2", "w-3", "v1", "w2", "v2", "w-3", "v1", "v0", "w2", "v2", "w-3", "v1", "w3", "v2", "w-3", "v1", "w2", "v2", "w-2"], "level": 1, "boat": 3, "code": "W", "n": 14 }
 ];
 
-// ../../../tmp/mind-release/games/heart/text.js
+// games/heart/text.js
 var text_default = {
   goal: "وازن الأعمدة حتى يعود النور",
   won: "عاد النور",
@@ -2895,7 +2895,7 @@ var text_default = {
   hint: (weight, n) => weight ? `ادفع المقبض إلى المكان المضيء، ويبقى ${n}` : `افتح الصمام المضيء، ويبقى ${n}`
 };
 
-// ../../../tmp/mind-release/games/heart/sound.js
+// games/heart/sound.js
 var sound_default = {
   valve() {
     this.air(1500, 2600, 0.16, 0, 0.09, 7);
@@ -2989,5 +2989,5 @@ var sound_default = {
   }
 };
 
-// ../../../tmp/mind-release/games/heart/main.js
+// games/heart/main.js
 start({ stages: stages_default, text: text_default, sound: sound_default, look: () => Promise.resolve().then(() => (init_look_modern(), look_modern_exports)) });

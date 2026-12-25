@@ -13,11 +13,11 @@ var __export = (target, all) => {
     __defProp(target, name, { get: all[name], enumerable: true });
 };
 
-// ../../../tmp/mind-release/games/piano/rules.js
+// games/piano/rules.js
 import { clamp } from "../../engines/math/1.js";
 var F, KW, K0, KY, KH, rules_default;
 var init_rules = __esm({
-  "../../../tmp/mind-release/games/piano/rules.js"() {
+  "games/piano/rules.js"() {
     F = [262, 294, 330, 349, 392, 440, 494, 523];
     KW = 48;
     K0 = 215 - 4 * KW;
@@ -134,7 +134,7 @@ var init_rules = __esm({
   }
 });
 
-// ../../../tmp/mind-release/games/piano/look-modern.js
+// games/piano/look-modern.js
 var look_modern_exports = {};
 __export(look_modern_exports, {
   default: () => look_modern_default
@@ -146,7 +146,7 @@ import { wall, desk } from "../../engines/paint/1/scene.js";
 import { stack, sheets } from "../../engines/paint/1/clutter.js";
 var C8, look_modern_default;
 var init_look_modern = __esm({
-  "../../../tmp/mind-release/games/piano/look-modern.js"() {
+  "games/piano/look-modern.js"() {
     init_rules();
     C8 = ["#c8452e", "#e0803c", "#e0a63c", "#4c8f5a", "#2f9a94", "#3a73ad", "#6a5a9a", "#a84f7a"];
     look_modern_default = (api, W) => {
@@ -281,18 +281,18 @@ var init_look_modern = __esm({
   }
 });
 
-// ../../../tmp/mind-release/games/piano/main.js
+// games/piano/main.js
 init_rules();
 import { start } from "../../engines/round/1/round.js";
 
-// ../../../tmp/mind-release/games/piano/text.js
+// games/piano/text.js
 var text_default = {
   help: ["اسمع اللحن وراقب المفاتيح.", "اعزفه بالترتيب نفسه.", "كل مفتاح عليه لون، فاحفظ اللحن سمعًا ولونًا معًا.", "من المستوى 9 لا يضيء إلا المفتاح الأول، والباقي بالسمع."],
   notes: (n) => n > 10 ? `${n} نغمة` : `${n} نغمات`,
   yourTurn: "دورك"
 };
 
-// ../../../tmp/mind-release/games/piano/sound.js
+// games/piano/sound.js
 var sound_default = {
   note(snd, { f, v }) {
     snd.tone(f, f * 0.999, 0.9, 0, "triangle", 0.26 * v);
@@ -302,5 +302,5 @@ var sound_default = {
   }
 };
 
-// ../../../tmp/mind-release/games/piano/main.js
+// games/piano/main.js
 start({ rules: rules_default, text: text_default, sound: sound_default, looks: { modern: () => Promise.resolve().then(() => (init_look_modern(), look_modern_exports)) } });

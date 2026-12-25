@@ -13,7 +13,7 @@ var __export = (target, all) => {
     __defProp(target, name, { get: all[name], enumerable: true });
 };
 
-// ../../../tmp/mind-release/games/mot/look-modern.js
+// games/mot/look-modern.js
 var look_modern_exports = {};
 __export(look_modern_exports, {
   default: () => look_modern_default
@@ -24,7 +24,7 @@ import { sky, sea, quay, lighthouse, hills, row, boat, palm, bush } from "../../
 import { ground, rock, coil, barrel } from "../../engines/paint/1/clutter.js";
 var HULL, look_modern_default;
 var init_look_modern = __esm({
-  "../../../tmp/mind-release/games/mot/look-modern.js"() {
+  "games/mot/look-modern.js"() {
     HULL = "#a4472f";
     look_modern_default = (api, W) => {
       const { bits } = api, P = place((g, X) => {
@@ -174,7 +174,7 @@ var init_look_modern = __esm({
   }
 });
 
-// ../../../tmp/mind-release/games/mot/look-classic.js
+// games/mot/look-classic.js
 var look_classic_exports = {};
 __export(look_classic_exports, {
   default: () => look_classic_default
@@ -183,7 +183,7 @@ import { pal, tint, lines, pane, marble, board, keep, press, fade, rr, line as l
 import { put as put2 } from "../../engines/paint/1/play.js";
 var HOT, PLAIN, look_classic_default;
 var init_look_classic = __esm({
-  "../../../tmp/mind-release/games/mot/look-classic.js"() {
+  "games/mot/look-classic.js"() {
     HOT = "#e0a020";
     PLAIN = "#5560a8";
     look_classic_default = (api, W) => {
@@ -232,10 +232,10 @@ var init_look_classic = __esm({
   }
 });
 
-// ../../../tmp/mind-release/games/mot/main.js
+// games/mot/main.js
 import { start } from "../../engines/round/1/round.js";
 
-// ../../../tmp/mind-release/games/mot/rules.js
+// games/mot/rules.js
 import { clamp, inBox, near } from "../../engines/math/1.js";
 var A = [44, 236, 386, 716];
 var rules_default = {
@@ -417,7 +417,7 @@ var rules_default = {
   }
 };
 
-// ../../../tmp/mind-release/games/mot/text.js
+// games/mot/text.js
 var text_default = {
   help: ["بعض القوارب تضيء فوانيسها في البداية. احفظها.", "تنطفئ الفوانيس وتتحرك القوارب كلها. تابع قواربك بعينك.", "حين تقف القوارب، المس قواربك ثم اضغط «تم».", "القوارب سريعة، وقد تأتي هبّة ريح أو ضباب. ثبّت نظرك بينها بدل أن تلاحق واحدًا فقط."],
   count: (k, n) => `${k} من ${n}`,
@@ -428,7 +428,7 @@ var text_default = {
   looks: { classic: { name: "تتبع الكرات", brief: "لا تضيّع الكرات الملوّنة بين البقية", help: ["بعض الكرات تتلوّن في البداية. احفظها.", "ترجع كلها بلون واحد وتتحرك بسرعة. تابع كراتك بعينك.", "حين تقف الكرات، المس كراتك ثم اضغط «تم».", "ثبّت نظرك في الوسط بينها، فقد تمر خلف لوح يخفيها لحظة."], pick: "المس كراتك" } }
 };
 
-// ../../../tmp/mind-release/games/mot/sound.js
+// games/mot/sound.js
 var sound_default = {
   sail(s) {
     s.tone(330, 300, 0.5, 0, "sine", 0.12);
@@ -448,5 +448,5 @@ var sound_default = {
   }
 };
 
-// ../../../tmp/mind-release/games/mot/main.js
+// games/mot/main.js
 start({ rules: rules_default, text: text_default, sound: sound_default, looks: { modern: () => Promise.resolve().then(() => (init_look_modern(), look_modern_exports)), classic: () => Promise.resolve().then(() => (init_look_classic(), look_classic_exports)) } });

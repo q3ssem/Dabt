@@ -23,7 +23,7 @@ main{max-width:560px;margin:auto;padding:10px 16px calc(var(--sab,0px) + 28px)}
 .list .ok svg{stroke:var(--sea)}
 .list small{color:var(--soft);font-size:13px;font-variant-numeric:tabular-nums}.list .ok small{color:var(--sea);font-weight:700}
 .list .cur small{color:var(--clay);font-weight:700}
-#play{position:fixed;inset:0;overflow:hidden;background:#222;touch-action:none}
+#play{position:fixed;inset:0;overflow:hidden;overflow:clip;background:#222;touch-action:none}
 #back{position:absolute;inset:-30px;background-size:cover;background-position:center;filter:blur(14px)}
 #sc{position:absolute;left:50%;top:0;width:430px;height:932px;transform-origin:0 0;direction:ltr}
 #sc img{position:absolute;max-width:none;pointer-events:none;-webkit-user-drag:none}
@@ -46,6 +46,7 @@ main{max-width:560px;margin:auto;padding:10px 16px calc(var(--sab,0px) + 28px)}
 .sheet{position:absolute;inset:auto 14px max(16px,var(--sab,0px));z-index:40;max-width:404px;margin:auto;padding:20px;border-radius:26px;background:var(--paper);color:var(--ink);text-align:center;box-shadow:0 14px 44px #0009;animation:up .34s cubic-bezier(.2,1.2,.4,1)}
 @keyframes up{from{transform:translateY(60px);opacity:0}}
 .sheet b{display:block;font-size:24px;line-height:1.3}.sheet p{margin:6px 0 0;line-height:1.6}
+.sheet.told b{font-size:20px;line-height:1.5}
 .sheet .bs{display:flex;gap:10px;margin-top:16px}
 .btn{flex:1;min-height:50px;border-radius:16px;background:var(--sea);color:var(--seaink);font-weight:700}
 .btn.two{background:none;box-shadow:inset 0 0 0 2px var(--line);color:var(--ink)}

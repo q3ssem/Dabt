@@ -13,7 +13,7 @@ var __export = (target, all) => {
     __defProp(target, name, { get: all[name], enumerable: true });
 };
 
-// ../../../tmp/mind-release/games/guard/look-modern.js
+// games/guard/look-modern.js
 var look_modern_exports = {};
 __export(look_modern_exports, {
   default: () => look_modern_default
@@ -25,7 +25,7 @@ import { sky, row, cobbles, house, palm, motor, awning, bush, vine } from "../..
 import { ground, worn, flags } from "../../engines/paint/1/clutter.js";
 var COL, H, at, booth, look_modern_default;
 var init_look_modern = __esm({
-  "../../../tmp/mind-release/games/guard/look-modern.js"() {
+  "games/guard/look-modern.js"() {
     COL = [PAINTS[0], PAINTS[1], PAINTS[2], PAINTS[3]];
     H = 356;
     at = (p) => {
@@ -227,10 +227,10 @@ var init_look_modern = __esm({
   }
 });
 
-// ../../../tmp/mind-release/games/guard/main.js
+// games/guard/main.js
 import { start } from "../../engines/round/1/round.js";
 
-// ../../../tmp/mind-release/games/guard/rules.js
+// games/guard/rules.js
 import { spring } from "../../engines/math/1.js";
 var KIND = ["car", "van", "bus", "cart"];
 var rules_default = {
@@ -399,7 +399,7 @@ var rules_default = {
   }
 };
 
-// ../../../tmp/mind-release/games/guard/text.js
+// games/guard/text.js
 var text_default = {
   help: ["اللوحة فوق تقول لك ما الممنوع. قد تتغير في أي وقت، فراقبها.", "حين تصل المركبة إلى الخط الأبيض، ارفع الحاجز إن كانت مسموحة.", "الممنوع لا تفعل له شيئًا، وسيرجع وحده.", "إذا اشتعل المصباح الأحمر فلا ترفع الحاجز لأحد."],
   missed: "كانت مسموحة",
@@ -414,7 +414,7 @@ var text_default = {
   redLamp: "المصباح أحمر"
 };
 
-// ../../../tmp/mind-release/games/guard/sound.js
+// games/guard/sound.js
 var sound_default = {
   redOn(snd) {
     snd.tone(330, 320, 0.3, 0, "square", 0.05);
@@ -436,5 +436,5 @@ var sound_default = {
   }
 };
 
-// ../../../tmp/mind-release/games/guard/main.js
+// games/guard/main.js
 start({ rules: rules_default, text: text_default, sound: sound_default, looks: { modern: () => Promise.resolve().then(() => (init_look_modern(), look_modern_exports)) } });

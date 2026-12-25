@@ -13,11 +13,11 @@ var __export = (target, all) => {
     __defProp(target, name, { get: all[name], enumerable: true });
 };
 
-// ../../../tmp/mind-release/games/conf/rules.js
+// games/conf/rules.js
 import { spring, mix, clamp, inBox } from "../../engines/math/1.js";
 var J, BAR, rules_default;
 var init_rules = __esm({
-  "../../../tmp/mind-release/games/conf/rules.js"() {
+  "games/conf/rules.js"() {
     J = [[318, 356], [112, 356]];
     BAR = [215, 668, 330];
     rules_default = {
@@ -163,7 +163,7 @@ var init_rules = __esm({
   }
 });
 
-// ../../../tmp/mind-release/games/conf/look-modern.js
+// games/conf/look-modern.js
 var look_modern_exports = {};
 __export(look_modern_exports, {
   default: () => look_modern_default
@@ -175,7 +175,7 @@ import { wall, columns, shelf, desk } from "../../engines/paint/1/scene.js";
 import { lantern, stack } from "../../engines/paint/1/clutter.js";
 var jp, jarBack, jarFront, cloth, look_modern_default;
 var init_look_modern = __esm({
-  "../../../tmp/mind-release/games/conf/look-modern.js"() {
+  "games/conf/look-modern.js"() {
     init_rules();
     jp = (g) => {
       g.beginPath();
@@ -321,11 +321,11 @@ var init_look_modern = __esm({
   }
 });
 
-// ../../../tmp/mind-release/games/conf/main.js
+// games/conf/main.js
 init_rules();
 import { start } from "../../engines/round/1/round.js";
 
-// ../../../tmp/mind-release/games/conf/text.js
+// games/conf/text.js
 var text_default = {
   help: ["تنكشف الجرتان لحظة. أيهما فيها خرز أكثر؟", "اسحب المؤشر نحو الجرة التي تختارها. كلما ابتعد عن الوسط كانت ثقتك أكبر.", "الثقة العالية تكسب نقاطًا أكثر إن أصبت، وتخسر أكثر إن أخطأت. فلا تبالغ وأنت تخمّن.", "في النهاية تعرف: هل ثقتك في مكانها؟"],
   drag: "اسحب نحو الجرة الأكثر",
@@ -338,7 +338,7 @@ var text_default = {
   summary: (length, length2, n, n2, coins) => `أصبت ${length} من ${length2}، أي ${n}%، وكانت ثقتك ${n2}%. نقاطك ${coins}.`
 };
 
-// ../../../tmp/mind-release/games/conf/sound.js
+// games/conf/sound.js
 var sound_default = {
   show(snd) {
     snd.air(500, 1300, 0.2, 0, 0.16);
@@ -354,5 +354,5 @@ var sound_default = {
   }
 };
 
-// ../../../tmp/mind-release/games/conf/main.js
+// games/conf/main.js
 start({ rules: rules_default, text: text_default, sound: sound_default, looks: { modern: () => Promise.resolve().then(() => (init_look_modern(), look_modern_exports)) } });

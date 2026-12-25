@@ -13,11 +13,11 @@ var __export = (target, all) => {
     __defProp(target, name, { get: all[name], enumerable: true });
 };
 
-// ../../../tmp/mind-release/games/nav/rules.js
+// games/nav/rules.js
 import { TAU, clamp } from "../../engines/math/1.js";
 var N, G0, GS, Y0, X, Y, D, TURN, rules_default;
 var init_rules = __esm({
-  "../../../tmp/mind-release/games/nav/rules.js"() {
+  "games/nav/rules.js"() {
     N = 5;
     G0 = 55;
     GS = 80;
@@ -182,7 +182,7 @@ var init_rules = __esm({
   }
 });
 
-// ../../../tmp/mind-release/games/nav/look-modern.js
+// games/nav/look-modern.js
 var look_modern_exports = {};
 __export(look_modern_exports, {
   default: () => look_modern_default
@@ -193,7 +193,7 @@ import { line, shade, rr, wash, wood } from "../../engines/paint/1/kit.js";
 import { carTop, palmTop, roofTop, bush } from "../../engines/paint/1/scene.js";
 var flag, look_modern_default;
 var init_look_modern = __esm({
-  "../../../tmp/mind-release/games/nav/look-modern.js"() {
+  "games/nav/look-modern.js"() {
     init_rules();
     flag = () => pic("nflag", 50, 60, (g) => {
       shade(g, -8, 26, 14, 5, 0.5);
@@ -348,17 +348,17 @@ var init_look_modern = __esm({
   }
 });
 
-// ../../../tmp/mind-release/games/nav/main.js
+// games/nav/main.js
 init_rules();
 import { start } from "../../engines/round/1/round.js";
 
-// ../../../tmp/mind-release/games/nav/text.js
+// games/nav/text.js
 var text_default = {
   help: ["البطاقات فوق تُقرأ من اليمين: إلى الأمام، أو يمين السائق، أو يساره.", "اسحب السيارة من تقاطع إلى تقاطع كما تقول البطاقات.", "انتبه: يمين السائق غير يمينك إذا كانت السيارة متجهة نحوك.", "من المستوى 4 تختفي البطاقات عند أول حركة، فاحفظها قبل أن تنطلق."],
   noBack: "لا ترجع إلى الخلف"
 };
 
-// ../../../tmp/mind-release/games/nav/sound.js
+// games/nav/sound.js
 var sound_default = {
   drive(snd) {
     snd.air(260, 420, 0.26, 0, 0.2, 1.2);
@@ -366,5 +366,5 @@ var sound_default = {
   }
 };
 
-// ../../../tmp/mind-release/games/nav/main.js
+// games/nav/main.js
 start({ rules: rules_default, text: text_default, sound: sound_default, looks: { modern: () => Promise.resolve().then(() => (init_look_modern(), look_modern_exports)) } });

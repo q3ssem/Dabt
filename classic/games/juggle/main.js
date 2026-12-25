@@ -13,7 +13,7 @@ var __export = (target, all) => {
     __defProp(target, name, { get: all[name], enumerable: true });
 };
 
-// ../../../tmp/mind-release/games/juggle/look-modern.js
+// games/juggle/look-modern.js
 var look_modern_exports = {};
 __export(look_modern_exports, {
   default: () => look_modern_default
@@ -24,7 +24,7 @@ import { sky, cloud, hills, row, palm, bush } from "../../engines/paint/1/scene.
 import { ground } from "../../engines/paint/1/clutter.js";
 var look_modern_default;
 var init_look_modern = __esm({
-  "../../../tmp/mind-release/games/juggle/look-modern.js"() {
+  "games/juggle/look-modern.js"() {
     look_modern_default = (api, W) => {
       const { bits } = api;
       const P = place((g, X) => {
@@ -130,7 +130,7 @@ var init_look_modern = __esm({
   }
 });
 
-// ../../../tmp/mind-release/games/juggle/look-classic.js
+// games/juggle/look-classic.js
 var look_classic_exports = {};
 __export(look_classic_exports, {
   default: () => look_classic_default
@@ -139,7 +139,7 @@ import { pal, tint, lines, pane, marble, board, keep, plate, label } from "../..
 import { put as put2, text as text2, PAINTS as PAINTS2 } from "../../engines/paint/1/play.js";
 var look_classic_default;
 var init_look_classic = __esm({
-  "../../../tmp/mind-release/games/juggle/look-classic.js"() {
+  "games/juggle/look-classic.js"() {
     look_classic_default = (api, W) => {
       const { bits } = api, back = board((g, X, P) => {
         pane(g, 14, 176, 402, 656, 24, tint("#6c9bd0", 0.13));
@@ -166,10 +166,10 @@ var init_look_classic = __esm({
   }
 });
 
-// ../../../tmp/mind-release/games/juggle/main.js
+// games/juggle/main.js
 import { start } from "../../engines/round/1/round.js";
 
-// ../../../tmp/mind-release/games/juggle/rules.js
+// games/juggle/rules.js
 import { clamp, near } from "../../engines/math/1.js";
 var A = [54, 196, 376, 640];
 var rules_default = {
@@ -288,7 +288,7 @@ var rules_default = {
   }
 };
 
-// ../../../tmp/mind-release/games/juggle/text.js
+// games/juggle/text.js
 var text_default = {
   help: ["يظهر على كل منطاد رقم مرة واحدة ثم يختفي، والمناطيد تتحرك.", "تابع المناطيد واحفظ أرقامها.", "حين تتوقف، المسها من الأصغر إلى الأكبر.", "إذا ظهرت لوحة «من الأكبر» فاعكس الترتيب."],
   fromBig: "من الأكبر",
@@ -298,7 +298,7 @@ var text_default = {
   looks: { classic: { brief: "احفظ رقم كل كرة وهي تتحرك", help: ["على كل كرة رقم، يظهر لحظة ثم يختفي.", "تابع الكرات وهي تتحرك، واحفظ رقم كل واحدة.", "حين تتوقف، المسها من الأصغر إلى الأكبر.", "وقد يُطلب منك العكس: من الأكبر إلى الأصغر."] } }
 };
 
-// ../../../tmp/mind-release/games/juggle/sound.js
+// games/juggle/sound.js
 var sound_default = {
   begin(snd) {
     snd.tone(520, 500, 0.3, 0, "sine", 0.14);
@@ -311,5 +311,5 @@ var sound_default = {
   }
 };
 
-// ../../../tmp/mind-release/games/juggle/main.js
+// games/juggle/main.js
 start({ rules: rules_default, text: text_default, sound: sound_default, looks: { modern: () => Promise.resolve().then(() => (init_look_modern(), look_modern_exports)), classic: () => Promise.resolve().then(() => (init_look_classic(), look_classic_exports)) } });

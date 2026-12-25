@@ -13,11 +13,11 @@ var __export = (target, all) => {
     __defProp(target, name, { get: all[name], enumerable: true });
 };
 
-// ../../../tmp/mind-release/games/symspan/rules.js
+// games/symspan/rules.js
 import { shuffle, inBox } from "../../engines/math/1.js";
 var C, S, rules_default;
 var init_rules = __esm({
-  "../../../tmp/mind-release/games/symspan/rules.js"() {
+  "games/symspan/rules.js"() {
     C = [215, 380];
     S = 300;
     rules_default = {
@@ -181,7 +181,7 @@ var init_rules = __esm({
   }
 });
 
-// ../../../tmp/mind-release/games/symspan/look-modern.js
+// games/symspan/look-modern.js
 var look_modern_exports = {};
 __export(look_modern_exports, {
   default: () => look_modern_default
@@ -193,7 +193,7 @@ import { wall, desk, vine } from "../../engines/paint/1/scene.js";
 import { pot } from "../../engines/paint/1/clutter.js";
 var TI, mosaicOf, look_modern_default;
 var init_look_modern = __esm({
-  "../../../tmp/mind-release/games/symspan/look-modern.js"() {
+  "games/symspan/look-modern.js"() {
     init_rules();
     TI = ["#c4472f", "#2f8f88", "#e0a63c", "#3f6f9a"];
     mosaicOf = (g, m) => {
@@ -337,11 +337,11 @@ var init_look_modern = __esm({
   }
 });
 
-// ../../../tmp/mind-release/games/symspan/main.js
+// games/symspan/main.js
 init_rules();
 import { start } from "../../engines/round/1/round.js";
 
-// ../../../tmp/mind-release/games/symspan/text.js
+// games/symspan/text.js
 var text_default = {
   help: ["تظهر فسيفساء: هل نصفها الأيمن مرآة للأيسر؟ اضغط «متناظر» أو «مختلف».", "بعدها يضيء حجر واحد. احفظ مكانه وترتيبه.", "يتكرر ذلك مرات، ثم المس الأحجار بالترتيب نفسه.", "خطأ واحد في الفسيفساء مسموح."],
   mirror: "متناظر",
@@ -351,7 +351,7 @@ var text_default = {
   tapInOrder: "المس الأحجار بالترتيب"
 };
 
-// ../../../tmp/mind-release/games/symspan/sound.js
+// games/symspan/sound.js
 var sound_default = {
   lay(snd) {
     snd.wood(0.5);
@@ -370,5 +370,5 @@ var sound_default = {
   }
 };
 
-// ../../../tmp/mind-release/games/symspan/main.js
+// games/symspan/main.js
 start({ rules: rules_default, text: text_default, sound: sound_default, looks: { modern: () => Promise.resolve().then(() => (init_look_modern(), look_modern_exports)) } });

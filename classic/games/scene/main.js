@@ -13,12 +13,12 @@ var __export = (target, all) => {
     __defProp(target, name, { get: all[name], enumerable: true });
 };
 
-// ../../../tmp/mind-release/games/scene/rules.js
+// games/scene/rules.js
 import { spring, shuffle, inBox } from "../../engines/math/1.js";
 import { KINDS, hues } from "../../engines/things/1.js";
 var X0, X1, Y0, Y1, rules_default;
 var init_rules = __esm({
-  "../../../tmp/mind-release/games/scene/rules.js"() {
+  "games/scene/rules.js"() {
     X0 = 26;
     X1 = 404;
     Y0 = 150;
@@ -184,7 +184,7 @@ var init_rules = __esm({
   }
 });
 
-// ../../../tmp/mind-release/games/scene/look-modern.js
+// games/scene/look-modern.js
 var look_modern_exports = {};
 __export(look_modern_exports, {
   default: () => look_modern_default
@@ -197,7 +197,7 @@ import { wall, desk } from "../../engines/paint/1/scene.js";
 import { thing } from "../../engines/paint/1/things.js";
 var curtain, look_modern_default;
 var init_look_modern = __esm({
-  "../../../tmp/mind-release/games/scene/look-modern.js"() {
+  "games/scene/look-modern.js"() {
     init_rules();
     curtain = (g) => {
       const w = X1 - X0 + 6, h = Y1 - Y0 + 8;
@@ -294,11 +294,11 @@ var init_look_modern = __esm({
   }
 });
 
-// ../../../tmp/mind-release/games/scene/main.js
+// games/scene/main.js
 init_rules();
 import { start } from "../../engines/round/1/round.js";
 
-// ../../../tmp/mind-release/games/scene/text.js
+// games/scene/text.js
 var text_default = {
   help: ["تأمل الخزانة: الأغراض وألوانها واتجاهها وأماكنها.", "تنزل الستارة لحظة ثم ترتفع وقد تغيّر شيء.", "المس كل ما تغيّر: لون، أو غرض آخر، أو اتجاه، أو مكان فرغ أو امتلأ.", "لمسة خاطئة واحدة تنهي المحاولة، فتأكد أولًا."],
   learntT: (n) => `حفظتها · ${n}`,
@@ -310,7 +310,7 @@ var text_default = {
   left: (n) => `بقي ${n}`
 };
 
-// ../../../tmp/mind-release/games/scene/sound.js
+// games/scene/sound.js
 var sound_default = {
   spark(snd) {
     snd.air(1600, 400, 0.5, 0, 0.25);
@@ -323,5 +323,5 @@ var sound_default = {
   }
 };
 
-// ../../../tmp/mind-release/games/scene/main.js
+// games/scene/main.js
 start({ rules: rules_default, text: text_default, sound: sound_default, looks: { modern: () => Promise.resolve().then(() => (init_look_modern(), look_modern_exports)) } });

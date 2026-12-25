@@ -13,13 +13,13 @@ var __export = (target, all) => {
     __defProp(target, name, { get: all[name], enumerable: true });
 };
 
-// ../../../tmp/mind-release/games/pm/rules.js
+// games/pm/rules.js
 import { spring, trail, shuffle, inBox } from "../../engines/math/1.js";
 import { HOUSE } from "../../engines/house/1/spots.js";
 import { COLOURED, hues } from "../../engines/things/1.js";
 var SPOTS, spot, KET, CLK, BK, SEAT, rules_default;
 var init_rules = __esm({
-  "../../../tmp/mind-release/games/pm/rules.js"() {
+  "games/pm/rules.js"() {
     SPOTS = HOUSE[2].spots;
     spot = (id) => SPOTS.find((s) => s.id === id);
     KET = [94, 402];
@@ -267,7 +267,7 @@ var init_rules = __esm({
   }
 });
 
-// ../../../tmp/mind-release/games/pm/look-modern.js
+// games/pm/look-modern.js
 var look_modern_exports = {};
 __export(look_modern_exports, {
   default: () => look_modern_default
@@ -281,7 +281,7 @@ import { disc, line, INK, wash, fade, shade, rr, knob, wood } from "../../engine
 import { thing, HUES } from "../../engines/paint/1/things.js";
 var ROOM, basket, look_modern_default;
 var init_look_modern = __esm({
-  "../../../tmp/mind-release/games/pm/look-modern.js"() {
+  "games/pm/look-modern.js"() {
     init_rules();
     ROOM = ROOMS[2];
     basket = (g, c) => {
@@ -479,11 +479,11 @@ var init_look_modern = __esm({
   }
 });
 
-// ../../../tmp/mind-release/games/pm/main.js
+// games/pm/main.js
 init_rules();
 import { start } from "../../engines/round/1/round.js";
 
-// ../../../tmp/mind-release/games/pm/text.js
+// games/pm/text.js
 var text_default = {
   help: ["اقرأ الوصايا في البداية جيدًا، فلن تظهر بعدها.", "اسحب كل غرض إلى السلة التي لونها مثل لونه، وواصل بلا توقف.", "حين يأتي وقت الوصية نفّذها: المس الإبريق إذا غلى، أو ضع السمكة في الثلاجة، وهكذا.", "وصية الفرن بالوقت: المسه كل 20 ثانية. الساعة مغطاة، والمسها لترى الوقت لحظة."],
   kettleLate: "فات وقت الإبريق",
@@ -515,7 +515,7 @@ var text_default = {
   otherBasket: "السلة الأخرى"
 };
 
-// ../../../tmp/mind-release/games/pm/sound.js
+// games/pm/sound.js
 var sound_default = {
   birdLands(snd) {
     snd.tone(2400, 1900, 0.1, 0, "sine", 0.06);
@@ -558,5 +558,5 @@ var sound_default = {
   }
 };
 
-// ../../../tmp/mind-release/games/pm/main.js
+// games/pm/main.js
 start({ rules: rules_default, text: text_default, sound: sound_default, looks: { modern: () => Promise.resolve().then(() => (init_look_modern(), look_modern_exports)) } });

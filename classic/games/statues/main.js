@@ -13,7 +13,7 @@ var __export = (target, all) => {
     __defProp(target, name, { get: all[name], enumerable: true });
 };
 
-// ../../../tmp/mind-release/games/statues/rules.js
+// games/statues/rules.js
 function shadow(st2, at2, i, lamp2) {
   const c = [];
   let p = at2[i];
@@ -109,7 +109,7 @@ function* search(st2, at2, lamp2) {
 }
 var W, H, N, LONG, DX, DY, LAMP, PUSH, read, step, masks, solid, gateOpen, free, hits, won;
 var init_rules = __esm({
-  "../../../tmp/mind-release/games/statues/rules.js"() {
+  "games/statues/rules.js"() {
     W = 6;
     H = 10;
     N = W * H;
@@ -140,7 +140,7 @@ var init_rules = __esm({
   }
 });
 
-// ../../../tmp/mind-release/games/statues/sound.js
+// games/statues/sound.js
 function createSound() {
   let ctx, out, loop = null, spin = null;
   const buf = {};
@@ -344,7 +344,7 @@ function createSound() {
 }
 var door, PAD, LEN, NAMES, raw;
 var init_sound = __esm({
-  "../../../tmp/mind-release/games/statues/sound.js"() {
+  "games/statues/sound.js"() {
     door = self.door;
     PAD = 0.15;
     LEN = { scrape: 5.9236, grind: 4.5749 };
@@ -353,7 +353,7 @@ var init_sound = __esm({
   }
 });
 
-// ../../../tmp/mind-release/games/statues/look-modern.js
+// games/statues/look-modern.js
 var look_modern_exports = {};
 __export(look_modern_exports, {
   default: () => enter
@@ -637,8 +637,8 @@ async function loadArt() {
     $("ld").textContent = word("noArt");
     return;
   }
-  KIND.forEach((n, i) => {
-    const im = art["statue_" + n], w = im.width, h = im.height;
+  CAST.forEach((n, i) => {
+    const w = 180, h = 317, im = art[n] = sheet(w, h, (c) => c.drawImage(art.cast, i % 6 * 184 + 2, (i / 6 | 0) * 321 + 2, w, h, 0, 0, w, h));
     dark[i] = sheet(w, h, (c) => {
       c.drawImage(im, 0, 0);
       c.globalCompositeOperation = "source-in";
@@ -648,7 +648,7 @@ async function loadArt() {
     ghost[i] = sheet(w, h, (c) => {
       c.drawImage(im, 0, 0);
       c.globalCompositeOperation = "destination-in";
-      const y = h - 56 * 3, q = c.createLinearGradient(0, y - 24, 0, y + 36);
+      const y = h * 0.62, q = c.createLinearGradient(0, y - 24, 0, y + 36);
       q.addColorStop(0, "rgba(0,0,0,.36)");
       q.addColorStop(1, "#000");
       c.fillStyle = q;
@@ -778,7 +778,7 @@ function draw(now) {
     g.globalAlpha = sh;
     g.transform(-dy, dx, dx * full / (h - 8), dy * full / (h - 8), x, y + foot);
     g.scale(1, -1);
-    g.drawImage(dark[i], -w / 2, -(h - 8), w, h);
+    g.drawImage(dark[who(i)], -w / 2, -(h - 8), w, h);
     g.restore();
     if (!cut && !ok[i]) {
       const lift = LONG[i] === 1 ? Math.max(0, -dy) : 0, u = x + dx * L, v = y + dy * L - 13 * lift;
@@ -831,7 +831,7 @@ function draw(now) {
     else wake();
     g.fillStyle = "rgba(20,14,16,.30)";
     g.beginPath();
-    g.ellipse(x, y + 21, 27, 4.5, 0, 0, 7);
+    g.ellipse(x, y + 27, 28, 5, 0, 0, 7);
     g.fill();
     const tilt = calm.matches || i !== leanI ? 0 : -lean * DX[leanD] * 0.06;
     if (tilt) {
@@ -841,11 +841,18 @@ function draw(now) {
       g.translate(-x, -y - 25);
     }
     if (fade[i] > 0) {
-      g.drawImage(ghost[i], x - WIDE / 2, y + FOOT - h, WIDE, h);
+      g.drawImage(ghost[who(i)], x - WIDE / 2, y + FOOT - h, WIDE, h);
       g.globalAlpha = 1 - fade[i];
     }
-    if (fade[i] < 1) g.drawImage(art["statue_" + KIND[i]], x - WIDE / 2, y + FOOT - h, WIDE, h);
+    if (fade[i] < 1) g.drawImage(art[CAST[who(i)]], x - WIDE / 2, y + FOOT - h, WIDE, h);
     g.globalAlpha = 1;
+    sym(i, x, y + FOOT - h * 0.147, 8.4);
+    g.fillStyle = HUE[i];
+    g.fill();
+    g.strokeStyle = "#4a2a10";
+    g.lineWidth = 1.4;
+    g.lineJoin = "round";
+    g.stroke();
     if (tilt) g.restore();
   }]));
   things.sort((a, b) => a[0] - b[0]).forEach((q) => q[1]());
@@ -1096,9 +1103,9 @@ async function enter(stages, text, { save, open: want, card }) {
     return { sc, ox, oy };
   }, open, STAGES };
 }
-var door2, $, root, C, X, Y, VW, VH, VT, VB, CXR, CYR, HEAVY, sv, STAGES, T, t0, word, count, put, spent, snd, calm, cv, g, SVG, I, HUE, st, idx, at, lamp, log, busy, over, run, sc, ox, oy, k, raf, last, pos, drag, ang, dust, shakes, quake, doorK, doorWas, glow, deny, sayT, lampHold, turn, lean, leanI, leanD, av, tickA, haste, wrap, still, night, cx, cy, SIDE, wake, lampXY, quit, keep, blocker, rush, P, pid, press, KIND, NAMES2, SIZE, TALL, WIDE, FOOT, art, halls, walls, dark, ghost, ready, fade, litK, load, sheet, sym, cell, thinking, TOOLS, pick, theme;
+var door2, $, root, C, X, Y, VW, VH, VT, VB, CXR, CYR, HEAVY, sv, STAGES, T, t0, word, count, put, spent, snd, calm, cv, g, SVG, I, HUE, st, idx, at, lamp, log, busy, over, run, sc, ox, oy, k, raf, last, pos, drag, ang, dust, shakes, quake, doorK, doorWas, glow, deny, sayT, lampHold, turn, lean, leanI, leanD, av, tickA, haste, wrap, still, night, cx, cy, SIDE, wake, lampXY, quit, keep, blocker, rush, P, pid, press, KIND, NAMES2, CAST, TALL, WIDE, FOOT, who, art, halls, walls, dark, ghost, ready, fade, litK, load, sheet, sym, cell, thinking, TOOLS, pick, theme;
 var init_look_modern = __esm({
-  "../../../tmp/mind-release/games/statues/look-modern.js"() {
+  "games/statues/look-modern.js"() {
     init_rules();
     init_sound();
     door2 = self.door;
@@ -1264,11 +1271,12 @@ var init_look_modern = __esm({
       wake();
     };
     KIND = ["circle", "diamond", "triangle", "square"];
-    NAMES2 = [...KIND.flatMap((n) => ["statue_" + n, "engraving_" + n, "engraving_lit_" + n]), "wall_01", "wall_02", "wall_03", "wall_04", "gate_frame", "gate_bars", "eye_open", "eye_shut", "lamp"];
-    SIZE = 0.93;
-    TALL = [90, 120, 90, 90].map((h) => h * SIZE);
-    WIDE = 60 * SIZE;
+    NAMES2 = [...KIND.flatMap((n) => ["engraving_" + n, "engraving_lit_" + n]), "wall_01", "wall_02", "wall_03", "wall_04", "gate_frame", "gate_bars", "eye_open", "eye_shut", "lamp", "cast"];
+    CAST = Array.from({ length: 12 }, (_, i) => "statue_" + i);
+    TALL = [86, 86, 86, 86];
+    WIDE = 48.8;
     FOOT = 29;
+    who = (i) => (i + idx * 3 + (idx >> 2)) % CAST.length;
     art = {};
     halls = {};
     walls = [];
@@ -1346,7 +1354,7 @@ var init_look_modern = __esm({
   }
 });
 
-// ../../../tmp/mind-release/games/statues/stages.js
+// games/statues/stages.js
 var stages_default = [
   { "par": 9, "lamps": 1, "walls": [4, 5, 15, 16, 18, 33, 34, 37, 41, 46, 49, 50, 56], "gate": -1, "eye": -1, "at": [44, 39, 27], "lamp": 0, "goal": [32, 13, 29], "sol": [1002, 17, 113, 1, 146, 66, 49, 113, 161] },
   { "par": 11, "lamps": 1, "walls": [9, 12, 19, 24, 26, 29, 34, 38, 43, 46, 50, 53], "gate": -1, "eye": -1, "at": [10, 14, 21], "lamp": 1, "goal": [14, 23, 3], "sol": [1003, 34, 82, 129, 49, 97, 177, 1, 113, 130, 50] },
@@ -1365,9 +1373,9 @@ var stages_default = [
   { "par": 23, "lamps": 3, "walls": [0, 3, 7, 9, 15, 21, 23, 24, 27, 29, 33, 43, 44, 45, 51, 54, 57], "gate": 39, "eye": 34, "at": [37, 40, 8, 22], "lamp": 3, "goal": [31, 38, 40, 49], "sol": [1e3, 225, 113, 228, 81, 67, 19, 1, 194, 244, 33, 226, 52, 1, 165, 146, 1002, 161, 99, 116, 129, 177, 1003] }
 ];
 
-// ../../../tmp/mind-release/games/statues/text.js
+// games/statues/text.js
 var text_default = {
-  help: "ادفع التماثيل وانقل المصباح حتى يقع كل ظل على نقشه. الدفع يحتاج خانة فارغة خلف التمثال",
+  help: "ادفع التماثيل وانقل المصباح حتى يقع كل ظل على نقشه. الدفع يحتاج خانة فارغة خلف التمثال. ظل المعيّن خانتان، والبقية خانة",
   won: "وقعت الظلال في أماكنها",
   wait: "جارٍ إضاءة القاعة…",
   noArt: "تعذّر تحميل الرسم. تحقق من الاتصال ثم أعد فتح الصفحة.",
@@ -1394,7 +1402,7 @@ var text_default = {
   lampHere: "انقل المصباح إلى هنا"
 };
 
-// ../../../tmp/mind-release/games/statues/main.js
+// games/statues/main.js
 var T2 = text_default;
 var door3 = self.door;
 var init = await door3.init;

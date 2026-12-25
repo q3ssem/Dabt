@@ -13,11 +13,11 @@ var __export = (target, all) => {
     __defProp(target, name, { get: all[name], enumerable: true });
 };
 
-// ../../../tmp/mind-release/games/driver/rules.js
+// games/driver/rules.js
 import { mix, clamp, near } from "../../engines/math/1.js";
 var SHAPES, H, NEAR, CAR, t2y, y2t, rules_default;
 var init_rules = __esm({
-  "../../../tmp/mind-release/games/driver/rules.js"() {
+  "games/driver/rules.js"() {
     SHAPES = ["circle", "square", "tri", "star", "moon", "drop", "cross", "hex"];
     H = 336;
     NEAR = 800;
@@ -186,7 +186,7 @@ var init_rules = __esm({
   }
 });
 
-// ../../../tmp/mind-release/games/driver/look-modern.js
+// games/driver/look-modern.js
 var look_modern_exports = {};
 __export(look_modern_exports, {
   default: () => look_modern_default
@@ -198,7 +198,7 @@ import { carBack, sky, hills, row, palm } from "../../engines/paint/1/scene.js";
 import { ground, rock, grass } from "../../engines/paint/1/clutter.js";
 var look_modern_default;
 var init_look_modern = __esm({
-  "../../../tmp/mind-release/games/driver/look-modern.js"() {
+  "games/driver/look-modern.js"() {
     init_rules();
     look_modern_default = (api, W) => {
       const { bits, run } = api;
@@ -379,11 +379,11 @@ var init_look_modern = __esm({
   }
 });
 
-// ../../../tmp/mind-release/games/driver/main.js
+// games/driver/main.js
 init_rules();
 import { start } from "../../engines/round/1/round.js";
 
-// ../../../tmp/mind-release/games/driver/text.js
+// games/driver/text.js
 var text_default = {
   help: ["حرّك إصبعك يمينًا ويسارًا لتبقى السيارة على الطريق.", "فوق لوحة فيها العلامة المطلوبة. المسها كلما ظهرت على جانب الطريق.", "العلامات الأخرى اتركها تمر.", "الأسهل أن تقود بإبهام وتلمس العلامات بالآخر."],
   newSign: "علامة جديدة",
@@ -393,12 +393,12 @@ var text_default = {
   wrong: "ليست العلامة المطلوبة"
 };
 
-// ../../../tmp/mind-release/games/driver/sound.js
+// games/driver/sound.js
 var sound_default = {
   bell(snd) {
     snd.tone(880, 860, 0.4, 0, "sine", 0.15);
   }
 };
 
-// ../../../tmp/mind-release/games/driver/main.js
+// games/driver/main.js
 start({ rules: rules_default, text: text_default, sound: sound_default, looks: { modern: () => Promise.resolve().then(() => (init_look_modern(), look_modern_exports)) } });

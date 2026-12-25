@@ -13,19 +13,19 @@ var __export = (target, all) => {
     __defProp(target, name, { get: all[name], enumerable: true });
 };
 
-// ../../../tmp/mind-release/games/balance/stages.js
+// games/balance/stages.js
 var stages_default;
 var init_stages = __esm({
-  "../../../tmp/mind-release/games/balance/stages.js"() {
+  "games/balance/stages.js"() {
     stages_default = [{ "arm": 3, "fix": [[2, 2]], "box": [1, 2], "q": -1, "sol": [[0, -2], [0, -1]] }, { "arm": 3, "fix": [[3, 2]], "box": [1, 3], "q": -1, "sol": [[0, -3], [0, -1]] }, { "arm": 3, "fix": [[3, 3]], "box": [3, 4], "q": -1, "sol": [[0, 1], [0, -3]] }, { "arm": 4, "fix": [[4, 5], [2, 2]], "box": [1, 3, 5], "q": -1, "sol": [[0, 3], [0, -4], [0, -3]] }, { "arm": 4, "fix": [[1, 5], [3, 1]], "box": [1, 3, 5], "q": -1, "sol": [[0, -4], [0, 2], [0, -2]] }, { "arm": 4, "fix": [[-4, 4], [-1, 2]], "box": [1, 2, 3], "q": -1, "sol": [[0, 1], [0, 4], [0, 3]] }, { "arm": 4, "fix": [[-3, 3], [3, 6]], "box": [1, 5, 6], "q": -1, "sol": [[0, -1], [0, -4], [0, 2]] }, { "arm": 4, "fix": [[4, 6], [-1, 1]], "box": [1, 4, 5], "q": 1, "sol": [[0, 3], [0, -4], [0, -2]] }, { "arm": 4, "fix": [[2, 1], [4, 6]], "box": [1, 2, 6], "q": -1, "sol": [[0, -4], [0, -2], [0, -3]] }, { "arm": 4, "fix": [[-1, 2], [-2, 1]], "box": [1, 2, 3, 7], "q": -1, "sol": [[0, 1], [0, -3], [0, -4], [0, 3]] }, { "arm": 4, "fix": [[3, 6], [4, 5]], "box": [1, 2, 3, 6], "q": -1, "sol": [[0, -1], [0, -2], [0, -3], [0, -4]] }, { "arm": 4, "fix": [[2, 7], [-2, 5]], "box": [2, 4, 6, 7], "q": 2, "sol": [[0, 1], [0, -4], [0, -3], [0, 4]] }, { "arm": 5, "fix": [[4, 2]], "box": [3, 4, 5, 7], "q": -1, "sub": { "d": 2, "arm": 2, "fix": [[1, 2]] }, "sol": [[1, 2], [1, -2], [0, -1], [0, -3]] }, { "arm": 5, "fix": [[1, 3]], "box": [1, 4, 5, 7], "q": -1, "sub": { "d": -3, "arm": 2, "fix": [[1, 3]] }, "sol": [[1, 2], [0, -1], [1, -1], [0, 4]] }, { "arm": 5, "fix": [[-2, 5], [2, 1]], "box": [4, 5, 6, 8], "q": -1, "sol": [[0, -5], [0, -4], [0, 4], [0, 3]] }, { "arm": 5, "fix": [[-4, 6]], "box": [1, 3, 6, 7], "q": 2, "sub": { "d": -3, "arm": 2, "fix": [[1, 2]] }, "sol": [[1, -2], [0, 2], [0, 1], [0, 3]] }, { "arm": 5, "fix": [[-2, 8]], "box": [1, 2, 4, 7], "q": -1, "sub": { "d": 3, "arm": 2, "fix": [[-2, 3]] }, "sol": [[0, -4], [1, -1], [1, 2], [0, -1]] }, { "arm": 5, "fix": [[4, 8], [5, 9]], "box": [3, 5, 7, 8], "q": -1, "sol": [[0, -5], [0, -2], [0, -4], [0, -3]] }, { "arm": 5, "fix": [[-5, 2]], "box": [1, 2, 8, 9, 9], "q": -1, "sub": { "d": -3, "arm": 2, "fix": [[-2, 3]] }, "sol": [[0, 4], [1, -1], [1, 1], [0, 2], [0, 3]] }, { "arm": 5, "fix": [[2, 3]], "box": [1, 3, 4, 4, 8], "q": 3, "sub": { "d": -2, "arm": 2, "fix": [[-2, 3]] }, "sol": [[1, 1], [1, -1], [0, -4], [1, 2], [0, 4]] }, { "arm": 5, "fix": [[-4, 1], [5, 9]], "box": [1, 2, 6, 7, 7], "q": -1, "sol": [[0, -5], [0, 2], [0, -2], [0, -3], [0, -1]] }, { "arm": 5, "fix": [[-4, 3]], "box": [5, 5, 6, 7, 9], "q": -1, "sub": { "d": -3, "arm": 2, "fix": [[2, 1]] }, "sol": [[0, 4], [0, 5], [0, 3], [1, 1], [1, -1]] }, { "arm": 5, "fix": [[-5, 9], [2, 2]], "box": [3, 4, 5, 5, 8], "q": -1, "sub": { "d": -3, "arm": 2, "fix": [[-2, 5]] }, "sol": [[0, 4], [0, 1], [0, 3], [1, 2], [0, 5]] }, { "arm": 5, "fix": [[-4, 9], [-3, 8], [4, 1]], "box": [2, 3, 5, 5, 6], "q": 3, "sol": [[0, -1], [0, 1], [0, 2], [0, 3], [0, 5]] }, { "arm": 5, "fix": [[2, 1], [3, 3]], "box": [1, 4, 4, 7, 9], "q": -1, "sub": { "d": -2, "arm": 2, "fix": [[1, 5]] }, "sol": [[1, 2], [0, 1], [0, 5], [1, -1], [0, -1]] }, { "arm": 5, "fix": [[-5, 11], [1, 2]], "box": [2, 2, 9, 10, 11], "q": -1, "sub": { "d": -2, "arm": 2, "fix": [[2, 4]] }, "sol": [[0, -3], [1, 1], [0, 4], [1, -1], [0, 5]] }, { "arm": 5, "fix": [[-3, 11], [1, 11], [-5, 9]], "box": [1, 3, 4, 5, 5, 6], "q": -1, "sol": [[0, -2], [0, -1], [0, 2], [0, 3], [0, 5], [0, 4]] }, { "arm": 5, "fix": [[2, 11], [1, 8]], "box": [4, 5, 7, 10, 10, 11], "q": 4, "sub": { "d": 3, "arm": 2, "fix": [[-1, 3]] }, "sol": [[1, -2], [0, 4], [0, -2], [0, -5], [0, -4], [1, 1]] }, { "arm": 5, "fix": [[-4, 12], [2, 8]], "box": [2, 3, 6, 8, 12, 12], "q": -1, "sub": { "d": -2, "arm": 2, "fix": [[-1, 4]] }, "sol": [[1, 2], [0, 4], [1, -2], [0, 1], [0, 5], [1, 1]] }, { "arm": 5, "fix": [[5, 12], [-5, 3], [2, 10]], "box": [3, 4, 6, 7, 8, 9], "q": -1, "sol": [[0, 1], [0, 3], [0, -1], [0, -2], [0, -3], [0, -4]] }];
   }
 });
 
-// ../../../tmp/mind-release/games/balance/rules.js
+// games/balance/rules.js
 import { clamp, near, trail, spring } from "../../engines/math/1.js";
 var PIVOT, SMALL, rules_default;
 var init_rules = __esm({
-  "../../../tmp/mind-release/games/balance/rules.js"() {
+  "games/balance/rules.js"() {
     init_stages();
     PIVOT = [215, 278];
     SMALL = 34;
@@ -189,7 +189,7 @@ var init_rules = __esm({
   }
 });
 
-// ../../../tmp/mind-release/games/balance/look-modern.js
+// games/balance/look-modern.js
 var look_modern_exports = {};
 __export(look_modern_exports, {
   default: () => look_modern_default,
@@ -229,7 +229,7 @@ function mini(g, s, i, n) {
 }
 var FLOOR, WOODS, look_modern_default;
 var init_look_modern = __esm({
-  "../../../tmp/mind-release/games/balance/look-modern.js"() {
+  "games/balance/look-modern.js"() {
     init_rules();
     FLOOR = 716;
     WOODS = ["#c08a4e", "#b5703e", "#cf9d58", "#a9683a", "#c47f45", "#b98a56"];
@@ -428,11 +428,11 @@ var init_look_modern = __esm({
   }
 });
 
-// ../../../tmp/mind-release/games/balance/main.js
+// games/balance/main.js
 init_rules();
 import { start } from "../../engines/round/1/round.js";
 
-// ../../../tmp/mind-release/games/balance/text.js
+// games/balance/text.js
 var text_default = {
   help: ["علّق كل الصناديق على الخطاطيف حتى تستوي العارضة.", "أثر الصندوق = وزنه × بُعد الخطاف عن الوسط. صندوق 2 على البعد 3 يساوي صندوق 6 على البعد 1.", "اللوحة فوق تقول كم الفرق وإلى أي جهة تميل.", "العارضة الصغيرة يجب أن تستوي وحدها أيضًا، وثقلها كله على خطافها.", "الصندوق «؟» وزنه مجهول. علّقه واقرأ الفرق لتعرفه."],
   chapters: ["أول الأوزان", "عارضة تحت عارضة", "كبار الوزّانين"],
@@ -444,7 +444,7 @@ var text_default = {
   unknown: "؟"
 };
 
-// ../../../tmp/mind-release/games/balance/sound.js
+// games/balance/sound.js
 var sound_default = {
   lift(s) {
     s.tone(300, 420, 0.07, 0, "triangle", 0.14);
@@ -473,5 +473,5 @@ var sound_default = {
   }
 };
 
-// ../../../tmp/mind-release/games/balance/main.js
+// games/balance/main.js
 start({ rules: rules_default, text: text_default, sound: sound_default, looks: { modern: () => Promise.resolve().then(() => (init_look_modern(), look_modern_exports)) } });

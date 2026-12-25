@@ -13,7 +13,7 @@ var __export = (target, all) => {
     __defProp(target, name, { get: all[name], enumerable: true });
 };
 
-// ../../../tmp/mind-release/games/river/rules.js
+// games/river/rules.js
 function seats(it, lim) {
   const n = it.length, w = it.map((k) => WT[k]), I = [-1, ...it.keys()], bad = (a, b) => a >= 0 && b >= 0 && foe(it[a], it[b]), v = (x) => x < 0 ? 0 : w[x], ok = /* @__PURE__ */ new Map([[0, [-1, -1, -1, -1]]]);
   for (const a of I) for (const b of I) for (const c of I) for (const d of I) {
@@ -60,7 +60,7 @@ function route(st, on, at) {
 }
 var WT, FOES, THING, NEXT, foe;
 var init_rules = __esm({
-  "../../../tmp/mind-release/games/river/rules.js"() {
+  "games/river/rules.js"() {
     WT = { wolf: 3, sheep: 3, dog: 3, fox: 2, cat: 2, hen: 1, mouse: 1, grass: 1, corn: 1, cheese: 1 };
     FOES = [["wolf", "sheep"], ["wolf", "hen"], ["fox", "hen"], ["dog", "cat"], ["dog", "fox"], ["cat", "mouse"], ["sheep", "grass"], ["hen", "corn"], ["mouse", "cheese"]];
     THING = { grass: 1, corn: 1, cheese: 1 };
@@ -69,7 +69,7 @@ var init_rules = __esm({
   }
 });
 
-// ../../../tmp/mind-release/games/river/look-modern.js
+// games/river/look-modern.js
 var look_modern_exports = {};
 __export(look_modern_exports, {
   default: () => look_modern_default
@@ -77,7 +77,7 @@ __export(look_modern_exports, {
 import { $, clamp, wait, snd, buzz, still, night, el, im, pic, say, tool, muteTool, fx, scale } from "../../engines/city/1/base.js";
 var SEAT, HS, SLIM, look_modern_default;
 var init_look_modern = __esm({
-  "../../../tmp/mind-release/games/river/look-modern.js"() {
+  "games/river/look-modern.js"() {
     init_rules();
     SEAT = [[-36, -36], [36, -36], [-36, 36], [36, 36]];
     HS = 77;
@@ -753,10 +753,10 @@ var init_look_modern = __esm({
   }
 });
 
-// ../../../tmp/mind-release/games/river/main.js
+// games/river/main.js
 import { start } from "../../engines/city/1/shell.js";
 
-// ../../../tmp/mind-release/games/river/stages.js
+// games/river/stages.js
 var stages_default = [
   { "mark": "waves arrow", "it": ["sheep", "dog", "fox", "cat", "hen"], "lim": 5, "N": 2, "par": 9, "at": 0, "on": [0, 0, 0, 0, 0], "cur": 0.55, "side": 0 },
   { "mark": "leaf waves", "it": ["wolf", "dog", "fox", "cat", "grass"], "lim": 5, "N": 2, "par": 9, "at": 0, "on": [0, 0, 0, 0, 0], "cur": -0.72, "side": 0 },
@@ -790,7 +790,7 @@ var stages_default = [
   { "mark": "crown waves", "it": ["sheep", "dog", "fox", "mouse", "cheese"], "lim": 5, "N": 3, "par": 20, "at": 0, "on": [0, 0, 0, 0, 0], "cur": -1.23, "side": 0 }
 ];
 
-// ../../../tmp/mind-release/games/river/text.js
+// games/river/text.js
 var text_default = {
   goal: "اعبر بالجميع إلى الضفة البعيدة",
   won: "وصل الجميع بسلام",
@@ -810,5 +810,5 @@ var text_default = {
   why: { "wolf-sheep": "الذئب يتربص بالخروف", "wolf-hen": "الذئب يتربص بالدجاجة", "fox-hen": "الثعلب يتربص بالدجاجة", "dog-cat": "الكلب سيطارد القطة", "dog-fox": "الكلب سيطارد الثعلب", "cat-mouse": "القطة تتربص بالفأر", "sheep-grass": "الخروف سيأكل العشب", "hen-corn": "الدجاجة ستأكل الذرة", "mouse-cheese": "الفأر سيأكل الجبن" }
 };
 
-// ../../../tmp/mind-release/games/river/main.js
+// games/river/main.js
 start({ stages: stages_default, text: text_default, look: () => Promise.resolve().then(() => (init_look_modern(), look_modern_exports)) });

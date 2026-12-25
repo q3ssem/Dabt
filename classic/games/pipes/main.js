@@ -13,7 +13,7 @@ var __export = (target, all) => {
     __defProp(target, name, { get: all[name], enumerable: true });
 };
 
-// ../../../tmp/mind-release/games/pipes/rules.js
+// games/pipes/rules.js
 function flow(m) {
   const wet = /* @__PURE__ */ new Map(), leaks = [];
   if (m[2] & 1) {
@@ -36,7 +36,7 @@ function flow(m) {
 }
 var D, SH, rot, turns, solved;
 var init_rules = __esm({
-  "../../../tmp/mind-release/games/pipes/rules.js"() {
+  "games/pipes/rules.js"() {
     D = [[-1, 0], [0, 1], [1, 0], [0, -1]];
     SH = [["straight", 10], ["elbow", 3], ["tee", 11], ["cross", 15]];
     rot = (m) => m << 1 & 15 | m >> 3;
@@ -55,7 +55,7 @@ var init_rules = __esm({
   }
 });
 
-// ../../../tmp/mind-release/games/pipes/look-modern.js
+// games/pipes/look-modern.js
 var look_modern_exports = {};
 __export(look_modern_exports, {
   default: () => look_modern_default
@@ -63,7 +63,7 @@ __export(look_modern_exports, {
 import { clamp, wait, snd, buzz, still, scene, el, im, pic, say, tool, muteTool, fx, scale } from "../../engines/city/1/base.js";
 var X, Y, C, COL, look_modern_default;
 var init_look_modern = __esm({
-  "../../../tmp/mind-release/games/pipes/look-modern.js"() {
+  "games/pipes/look-modern.js"() {
     init_rules();
     X = 35;
     Y = 182;
@@ -336,10 +336,10 @@ var init_look_modern = __esm({
   }
 });
 
-// ../../../tmp/mind-release/games/pipes/main.js
+// games/pipes/main.js
 import { start } from "../../engines/city/1/shell.js";
 
-// ../../../tmp/mind-release/games/pipes/stages.js
+// games/pipes/stages.js
 var stages_default = [
   { "mark": "drop tree", "sol": [3, 7, 5, 4, 6, 12, 3, 7, 5, 5, 5, 5, 5, 3, 5, 7, 9, 5, 6, 10, 9, 1, 6, 13, 5, 6, 10, 12, 5, 1, 3, 9, 4, 5, 3, 12, 6, 10, 13, 3, 10, 13, 7, 12, 1, 6, 10, 9, 1, 3, 10, 9, 3, 3], "need": [2, 3, 4, 5, 8, 9, 10, 11, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51], "houses": [3, 21, 29, 32, 44, 48], "fixed": [17, 33], "init": [12, 11, 10, 8, 3, 9, 6, 11, 10, 10, 10, 10, 10, 6, 10, 14, 3, 5, 12, 5, 12, 2, 9, 7, 10, 3, 5, 6, 10, 2, 9, 6, 2, 5, 12, 9, 9, 5, 7, 6, 5, 11, 14, 6, 8, 3, 5, 6, 2, 12, 5, 3, 6, 12], "par": 78 },
   { "mark": "waves house", "sol": [6, 10, 15, 10, 8, 4, 5, 6, 9, 6, 10, 13, 5, 3, 10, 9, 5, 5, 5, 6, 10, 10, 10, 9, 1, 5, 3, 5, 5, 3, 4, 3, 10, 10, 14, 12, 3, 10, 12, 3, 5, 1, 2, 10, 15, 10, 9, 4, 5, 3, 3, 10, 10, 9], "need": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 17, 18, 19, 20, 21, 22, 23, 24, 25, 30, 31, 32, 33, 34, 35, 36, 37, 38, 40, 41, 42, 43, 44, 45, 46, 47, 50, 51, 52, 53], "houses": [4, 5, 24, 30, 41, 42, 47], "fixed": [], "init": [9, 5, 15, 5, 4, 1, 10, 3, 12, 3, 5, 7, 10, 9, 5, 12, 10, 10, 10, 9, 5, 5, 5, 6, 8, 10, 9, 10, 10, 6, 2, 12, 5, 5, 13, 3, 12, 5, 9, 6, 10, 4, 8, 5, 15, 5, 6, 2, 10, 12, 6, 5, 5, 12], "par": 61 },
@@ -373,7 +373,7 @@ var stages_default = [
   { "mark": "crown pipe", "sol": [5, 3, 5, 7, 5, 3, 7, 3, 5, 7, 5, 5, 3, 5, 7, 8, 3, 3, 3, 3, 3, 12, 6, 8, 3, 7, 5, 7, 9, 3, 6, 10, 10, 13, 2, 12, 5, 5, 6, 11, 10, 13, 3, 12, 3, 12, 5, 1, 2, 11, 8, 3, 10, 8], "need": [2, 8, 14, 15, 20, 21, 22, 23, 27, 28, 30, 31, 32, 33, 34, 35, 36, 38, 39, 40, 41, 42, 43, 44, 45, 47, 48, 49, 50, 51, 52, 53], "houses": [15, 23, 34, 47, 48, 50, 53], "fixed": [], "init": [10, 12, 10, 13, 10, 12, 13, 12, 10, 11, 10, 10, 12, 10, 14, 4, 6, 9, 12, 9, 6, 3, 3, 2, 12, 11, 10, 14, 12, 9, 12, 5, 5, 7, 1, 3, 10, 10, 9, 13, 5, 11, 12, 6, 9, 6, 10, 4, 4, 14, 2, 6, 5, 2], "par": 56 }
 ];
 
-// ../../../tmp/mind-release/games/pipes/text.js
+// games/pipes/text.js
 var text_default = {
   goal: "اسقِ البيوت كلها بلا تسرّب",
   won: "وصل الماء إلى البيوت",
@@ -390,5 +390,5 @@ var text_default = {
   dryOn: "صوت جريان الماء يعمل"
 };
 
-// ../../../tmp/mind-release/games/pipes/main.js
+// games/pipes/main.js
 start({ stages: stages_default, text: text_default, look: () => Promise.resolve().then(() => (init_look_modern(), look_modern_exports)) });

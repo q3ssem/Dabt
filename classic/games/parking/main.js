@@ -13,7 +13,7 @@ var __export = (target, all) => {
     __defProp(target, name, { get: all[name], enumerable: true });
 };
 
-// ../../../tmp/mind-release/games/parking/rules.js
+// games/parking/rules.js
 function range(cars, p, i) {
   const o = new Int8Array(60).fill(-1);
   cars.forEach((c2, j) => {
@@ -69,12 +69,12 @@ function route(cars, p0) {
 }
 var startOf;
 var init_rules = __esm({
-  "../../../tmp/mind-release/games/parking/rules.js"() {
+  "games/parking/rules.js"() {
     startOf = (cars) => cars.map((c) => c[3] ? c[0] : c[1]);
   }
 });
 
-// ../../../tmp/mind-release/games/parking/look-modern.js
+// games/parking/look-modern.js
 var look_modern_exports = {};
 __export(look_modern_exports, {
   default: () => look_modern_default
@@ -86,7 +86,7 @@ function dress(cars, i) {
 }
 var X, Y, C, COL, TWO, THREE, EDGE_AT, EDGE, look_modern_default;
 var init_look_modern = __esm({
-  "../../../tmp/mind-release/games/parking/look-modern.js"() {
+  "games/parking/look-modern.js"() {
     init_rules();
     X = 35;
     Y = 122;
@@ -109,10 +109,15 @@ var init_look_modern = __esm({
         }
         const mid = ui.mid;
         let p = mid ? mid.p.slice() : startOf(cars), log = mid ? mid.log.slice() : [], busy = false, dead = false, shown = false, raf = 0, last = 0, car = null;
-        const leaf = { l: im("pk_leaf_left_closed", 151, 744, 34, 8.67), r: im("pk_leaf_right_closed", 185, 744, 34, 8.67), lo: im("pk_leaf_left_open", 133, 744, 18, 38.67), ro: im("pk_leaf_right_open", 219, 744, 18, 38.67) };
+        const part = ([a, b], k, x, y, w, h) => {
+          const e = el("i", "");
+          e.style.cssText = `position:absolute;left:${x}px;top:${y}px;width:${w}px;height:${h}px;background:url(${door.url(pic("gate"))}) ${-a * k}px ${-b * k}px / ${632 * k}px ${530 * k}px no-repeat`;
+          return e;
+        }, dusk = t === "night" ? 236 : 0;
+        const leaf = { l: part([2, 2], 1 / 6, 151, 744, 34, 8.67), r: part([210, 2], 1 / 6, 185, 744, 34, 8.67), lo: part([522, 2], 1 / 6, 133, 744, 18, 38.67), ro: part([522, 240], 1 / 6, 219, 744, 18, 38.67) };
         for (const k in leaf) leaf[k].className = "leaf " + k;
-        im("pk_pillar_left_" + t, 108.33, 722, 42.67, 38.67).style.zIndex = 5;
-        im("pk_pillar_right_" + t, 219, 722, 42.67, 38.67).style.zIndex = 5;
+        part([2, 58 + dusk], 1 / 6, 108.33, 722, 42.67, 38.67).style.zIndex = 5;
+        part([262, 58 + dusk], 1 / 6, 219, 722, 42.67, 38.67).style.zIndex = 5;
         let isOpen = null;
         function gate() {
           const o = range(cars, p, 0)[2];
@@ -346,10 +351,10 @@ var init_look_modern = __esm({
   }
 });
 
-// ../../../tmp/mind-release/games/parking/main.js
+// games/parking/main.js
 import { start } from "../../engines/city/1/shell.js";
 
-// ../../../tmp/mind-release/games/parking/stages.js
+// games/parking/stages.js
 var stages_default = [
   { "mark": "sun ship", "par": 14, "cars": [[0, 2, 2, 1], [4, 5, 3, 1], [7, 1, 3, 0], [2, 1, 2, 0], [8, 1, 2, 1], [4, 2, 2, 0], [2, 4, 2, 0], [3, 1, 2, 0], [3, 4, 2, 0], [8, 5, 2, 1], [7, 4, 3, 1], [2, 3, 2, 1], [4, 1, 2, 1], [0, 1, 2, 1], [4, 4, 3, 1], [6, 1, 2, 0]] },
   { "mark": "fish crate", "par": 15, "cars": [[0, 2, 2, 1], [7, 0, 3, 1], [4, 3, 2, 0], [3, 5, 3, 1], [4, 1, 2, 0], [5, 3, 3, 1], [8, 3, 2, 1], [9, 1, 2, 0], [6, 1, 2, 0], [0, 0, 2, 0], [1, 4, 3, 1], [1, 3, 2, 1], [1, 0, 2, 0], [4, 0, 3, 1], [3, 0, 3, 0], [0, 3, 2, 0]] },
@@ -383,7 +388,7 @@ var stages_default = [
   { "mark": "crown ship", "par": 33, "cars": [[2, 2, 2, 1], [6, 1, 2, 0], [9, 0, 2, 0], [9, 2, 3, 0], [6, 3, 2, 1], [4, 3, 2, 1], [4, 0, 3, 0], [3, 3, 3, 0], [1, 0, 3, 0], [5, 0, 3, 1], [1, 3, 3, 0], [5, 5, 3, 1], [8, 3, 3, 0], [5, 4, 2, 1], [2, 3, 3, 0], [5, 1, 2, 0]] }
 ];
 
-// ../../../tmp/mind-release/games/parking/text.js
+// games/parking/text.js
 var text_default = {
   goal: "أخرج الحمراء إلى الشارع",
   won: "خرجت الحمراء إلى الشارع",
@@ -402,5 +407,5 @@ var text_default = {
   push: (way, n) => `حرّك المضيئة ${way}، ويبقى ${n}`
 };
 
-// ../../../tmp/mind-release/games/parking/main.js
+// games/parking/main.js
 start({ stages: stages_default, text: text_default, look: () => Promise.resolve().then(() => (init_look_modern(), look_modern_exports)) });

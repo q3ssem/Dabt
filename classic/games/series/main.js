@@ -13,7 +13,7 @@ var __export = (target, all) => {
     __defProp(target, name, { get: all[name], enumerable: true });
 };
 
-// ../../../tmp/mind-release/games/series/look-modern.js
+// games/series/look-modern.js
 var look_modern_exports = {};
 __export(look_modern_exports, {
   default: () => look_modern_default
@@ -26,7 +26,7 @@ import { at } from "../../engines/paint/1/clutter.js";
 import { thing } from "../../engines/paint/1/things.js";
 var bead, bowlPic, look_modern_default;
 var init_look_modern = __esm({
-  "../../../tmp/mind-release/games/series/look-modern.js"() {
+  "games/series/look-modern.js"() {
     bead = (g, b, s = 1) => {
       const c = PAINTS[b.c];
       g.save();
@@ -202,10 +202,10 @@ var init_look_modern = __esm({
   }
 });
 
-// ../../../tmp/mind-release/games/series/main.js
+// games/series/main.js
 import { start } from "../../engines/round/1/round.js";
 
-// ../../../tmp/mind-release/games/series/rules.js
+// games/series/rules.js
 import { trail, shuffle } from "../../engines/math/1.js";
 var PATH = Array.from({ length: 3 }, (_, r) => r).flatMap((r) => Array.from({ length: 8 }, (_, k) => {
   const q = r % 2 ? 7 - k : k;
@@ -389,12 +389,12 @@ var rules_default = {
   }
 };
 
-// ../../../tmp/mind-release/games/series/text.js
+// games/series/text.js
 var text_default = {
   help: ["العقد يبدأ من أعلى اليمين ويلتف سطرًا بعد سطر.", "اكتشف القاعدة: قد يكون للون نمط، وللشكل نمط آخر بطول مختلف.", "اسحب الخرزات من الأوعية إلى الأماكن الفارغة بالترتيب.", "مع التقدم تكبر المجموعات وتتداخل الأنماط."]
 };
 
-// ../../../tmp/mind-release/games/series/sound.js
+// games/series/sound.js
 var sound_default = {
   thread(snd) {
     snd.wood(0.6);
@@ -405,5 +405,5 @@ var sound_default = {
   }
 };
 
-// ../../../tmp/mind-release/games/series/main.js
+// games/series/main.js
 start({ rules: rules_default, text: text_default, sound: sound_default, looks: { modern: () => Promise.resolve().then(() => (init_look_modern(), look_modern_exports)) } });

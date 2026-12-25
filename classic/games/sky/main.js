@@ -13,7 +13,7 @@ var __export = (target, all) => {
     __defProp(target, name, { get: all[name], enumerable: true });
 };
 
-// ../../../tmp/mind-release/games/sky/rules.js
+// games/sky/rules.js
 function clash(st, m) {
   const bad = /* @__PURE__ */ new Set();
   for (const l of LINES) {
@@ -58,7 +58,7 @@ function spread(st, m) {
 }
 var W, H, N, LINES;
 var init_rules = __esm({
-  "../../../tmp/mind-release/games/sky/rules.js"() {
+  "games/sky/rules.js"() {
     W = 6;
     H = 10;
     N = 60;
@@ -66,15 +66,15 @@ var init_rules = __esm({
   }
 });
 
-// ../../../tmp/mind-release/games/sky/parts.js
+// games/sky/parts.js
 var PARTS;
 var init_parts = __esm({
-  "../../../tmp/mind-release/games/sky/parts.js"() {
+  "games/sky/parts.js"() {
     PARTS = { shut: [0, 0, 174, 174], sun: [178, 0, 174, 174], moon: [356, 0, 174, 174], lock: [534, 0, 174, 174], eq: [712, 0, 84, 84], no: [800, 0, 84, 84] };
   }
 });
 
-// ../../../tmp/mind-release/games/sky/look-modern.js
+// games/sky/look-modern.js
 var look_modern_exports = {};
 __export(look_modern_exports, {
   default: () => look_modern_default
@@ -97,7 +97,7 @@ function mini(g, S, n) {
 }
 var C, X, Y, look_modern_default;
 var init_look_modern = __esm({
-  "../../../tmp/mind-release/games/sky/look-modern.js"() {
+  "games/sky/look-modern.js"() {
     init_rules();
     init_parts();
     C = 58;
@@ -297,10 +297,10 @@ var init_look_modern = __esm({
   }
 });
 
-// ../../../tmp/mind-release/games/sky/main.js
+// games/sky/main.js
 import { start } from "../../engines/coast/1/shell.js";
 
-// ../../../tmp/mind-release/games/sky/stages.js
+// games/sky/stages.js
 var stages_default = [
   { "giv": [8, 7, 5, 29, 39, 20], "lk": [[15, 16, 0], [34, 40, 0], [48, 49, 1], [33, 34, 1], [2, 8, 1], [24, 30, 0], [38, 44, 0], [31, 37, 1]], "sol": [1, 0, 0, 1, 0, 1, 1, 0, 0, 1, 0, 1, 0, 1, 1, 0, 1, 0, 1, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 1, 1, 0, 0, 1, 0, 1, 1, 0, 1, 0, 1, 0, 0, 1, 1, 0, 0, 0, 1, 1, 0, 1, 0, 1, 1, 0, 1, 0], "deep": 19 },
   { "giv": [32, 17, 22, 55, 54], "lk": [[48, 49, 0], [18, 24, 1], [16, 17, 1], [56, 57, 0], [1, 7, 1], [38, 39, 0], [23, 29, 0], [40, 46, 1]], "sol": [1, 1, 0, 1, 0, 0, 1, 1, 0, 1, 0, 0, 0, 0, 1, 0, 1, 1, 1, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 1, 0, 1, 0, 1, 1, 0, 1, 0, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 0, 0, 1, 0, 1, 1], "deep": 18 },
@@ -316,7 +316,7 @@ var stages_default = [
   { "giv": [5, 44, 40, 53, 26], "lk": [[49, 55, 1], [36, 37, 0], [15, 16, 1], [30, 36, 1], [50, 56, 1], [2, 8, 0], [32, 33, 1], [18, 24, 0], [4, 10, 0]], "sol": [1, 0, 1, 1, 0, 0, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 0, 0, 1, 1, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 0, 0, 1, 1, 0, 1, 1, 0, 0, 1, 1, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 1], "deep": 24 }
 ];
 
-// ../../../tmp/mind-release/games/sky/text.js
+// games/sky/text.js
 var text_default = {
   goal: "وزّع الشموس والأقمار بالتساوي",
   unit: "نافذة",
@@ -331,5 +331,5 @@ var text_default = {
   settled: "هذه النافذة محسومة الآن"
 };
 
-// ../../../tmp/mind-release/games/sky/main.js
+// games/sky/main.js
 start({ stages: stages_default, text: text_default, look: () => Promise.resolve().then(() => (init_look_modern(), look_modern_exports)) });

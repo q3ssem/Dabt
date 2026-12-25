@@ -13,11 +13,11 @@ var __export = (target, all) => {
     __defProp(target, name, { get: all[name], enumerable: true });
 };
 
-// ../../../tmp/mind-release/games/deduce/rules.js
+// games/deduce/rules.js
 import { spring, trail, shuffle, inBox, near } from "../../engines/math/1.js";
 var CO, BOX, ALLT, rules_default;
 var init_rules = __esm({
-  "../../../tmp/mind-release/games/deduce/rules.js"() {
+  "games/deduce/rules.js"() {
     CO = [0, 1, 2, 3];
     BOX = [215, 262];
     ALLT = [];
@@ -264,7 +264,7 @@ var init_rules = __esm({
   }
 });
 
-// ../../../tmp/mind-release/games/deduce/look-modern.js
+// games/deduce/look-modern.js
 var look_modern_exports = {};
 __export(look_modern_exports, {
   default: () => look_modern_default
@@ -309,7 +309,7 @@ function ring2(g, k, x, y, s, c) {
 }
 var SH, look_modern_default;
 var init_look_modern = __esm({
-  "../../../tmp/mind-release/games/deduce/look-modern.js"() {
+  "games/deduce/look-modern.js"() {
     init_rules();
     SH = ["circle", "square", "tri", "star"];
     look_modern_default = (api, W) => {
@@ -459,11 +459,11 @@ var init_look_modern = __esm({
   }
 });
 
-// ../../../tmp/mind-release/games/deduce/main.js
+// games/deduce/main.js
 init_rules();
 import { start } from "../../engines/round/1/round.js";
 
-// ../../../tmp/mind-release/games/deduce/text.js
+// games/deduce/text.js
 var text_default = {
   help: ["للصندوق قاعدة سرية. اسحب إليه البلاطات واحدة بعد أخرى.", "الضوء الأخضر: البلاطة توافق القاعدة. الأحمر: لا توافقها.", "لا تجرّب ما تتوقع نجاحه فقط، جرّب ما قد يكسر ظنك.", "حين تعرف القاعدة اضغط «عرفت القاعدة»، ثم حدد لون كل بلاطة جديدة بلمسها."],
   know: "عرفت القاعدة",
@@ -493,7 +493,7 @@ var text_default = {
   markEach: "المس كل بلاطة لتحدد لونها"
 };
 
-// ../../../tmp/mind-release/games/deduce/sound.js
+// games/deduce/sound.js
 var sound_default = {
   accept(snd) {
     snd.chime(4);
@@ -513,5 +513,5 @@ var sound_default = {
   }
 };
 
-// ../../../tmp/mind-release/games/deduce/main.js
+// games/deduce/main.js
 start({ rules: rules_default, text: text_default, sound: sound_default, looks: { modern: () => Promise.resolve().then(() => (init_look_modern(), look_modern_exports)) } });

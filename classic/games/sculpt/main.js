@@ -13,7 +13,7 @@ var __export = (target, all) => {
     __defProp(target, name, { get: all[name], enumerable: true });
 };
 
-// ../../../tmp/mind-release/games/sculpt/rules.js
+// games/sculpt/rules.js
 import { rng } from "../../engines/math/1.js";
 function solve(n, F, S, K) {
   const h = Array.from({ length: n * n }, (_, k) => Math.min(F[k % n], S[k / n | 0])), keep = /* @__PURE__ */ new Set(), X = new Set(F.keys()), Y = new Set(S.keys());
@@ -41,7 +41,7 @@ function solve(n, F, S, K) {
 }
 var rot, front, side, over, seen, FROM, stages, rules_default;
 var init_rules = __esm({
-  "../../../tmp/mind-release/games/sculpt/rules.js"() {
+  "games/sculpt/rules.js"() {
     rot = (h, n, r) => {
       let a = h;
       for (let k = 0; k < r; k++) {
@@ -261,7 +261,7 @@ var init_rules = __esm({
   }
 });
 
-// ../../../tmp/mind-release/games/sculpt/look-modern.js
+// games/sculpt/look-modern.js
 var look_modern_exports = {};
 __export(look_modern_exports, {
   default: () => look_modern_default,
@@ -360,7 +360,7 @@ function mini(g, s, i, n) {
 }
 var flagAt, look_modern_default;
 var init_look_modern = __esm({
-  "../../../tmp/mind-release/games/sculpt/look-modern.js"() {
+  "games/sculpt/look-modern.js"() {
     init_rules();
     flagAt = (n, r) => {
       let x = 0, y = n - 1;
@@ -480,11 +480,11 @@ var init_look_modern = __esm({
   }
 });
 
-// ../../../tmp/mind-release/games/sculpt/main.js
+// games/sculpt/main.js
 init_rules();
 import { start } from "../../engines/round/1/round.js";
 
-// ../../../tmp/mind-release/games/sculpt/text.js
+// games/sculpt/text.js
 var text_default = {
   help: ["المس عمودًا لتنحت مكعبه العلوي. زر التراجع يعيد المكعب.", "اسحب يمينًا أو يسارًا لتدير الكتلة في مراحل الظلال.", "في مراحل الظلال: يجب أن يطابق ظل الجهة البرتقالية وظل الجهة الزرقاء الرسمين، وأن يبقى العدد المطلوب من المكعبات.", "في مراحل المجسم: انحت مثل النموذج فوق، لكنه مدار. العلم الأحمر يدلك على الركن نفسه.", "ابدأ بالأعمدة التي يجب أن تكون قصيرة، فهي التي لا خيار فيها."],
   chapters: ["نحت الظلال", "المجسم المدار", "كبار النحّاتين"],
@@ -500,7 +500,7 @@ var text_default = {
   hinted: "ضبطت لك عمودًا. أعلى نتيجة الآن نجمتان"
 };
 
-// ../../../tmp/mind-release/games/sculpt/sound.js
+// games/sculpt/sound.js
 var sound_default = {
   turn(snd) {
     snd.air(300, 500, 0.3, 0, 0.16);
@@ -522,5 +522,5 @@ var sound_default = {
   }
 };
 
-// ../../../tmp/mind-release/games/sculpt/main.js
+// games/sculpt/main.js
 start({ rules: rules_default, text: text_default, sound: sound_default, looks: { modern: () => Promise.resolve().then(() => (init_look_modern(), look_modern_exports)) } });

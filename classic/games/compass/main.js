@@ -13,11 +13,11 @@ var __export = (target, all) => {
     __defProp(target, name, { get: all[name], enumerable: true });
 };
 
-// ../../../tmp/mind-release/games/compass/rules.js
+// games/compass/rules.js
 import { spring, shuffle, inBox, TAU } from "../../engines/math/1.js";
 var LANDS, C, M, near, rules_default;
 var init_rules = __esm({
-  "../../../tmp/mind-release/games/compass/rules.js"() {
+  "games/compass/rules.js"() {
     LANDS = ["tower", "palm", "dome", "tent", "well", "boat", "mill", "home"];
     C = [215, 672, 104];
     M = [215, 296, 356, 306];
@@ -160,7 +160,7 @@ var init_rules = __esm({
   }
 });
 
-// ../../../tmp/mind-release/games/compass/look-modern.js
+// games/compass/look-modern.js
 var look_modern_exports = {};
 __export(look_modern_exports, {
   default: () => look_modern_default
@@ -173,7 +173,7 @@ import { coil } from "../../engines/paint/1/clutter.js";
 import { thing } from "../../engines/paint/1/things.js";
 var look_modern_default;
 var init_look_modern = __esm({
-  "../../../tmp/mind-release/games/compass/look-modern.js"() {
+  "games/compass/look-modern.js"() {
     init_rules();
     look_modern_default = (api, W) => {
       const { bits } = api;
@@ -371,11 +371,11 @@ var init_look_modern = __esm({
   }
 });
 
-// ../../../tmp/mind-release/games/compass/main.js
+// games/compass/main.js
 init_rules();
 import { start } from "../../engines/round/1/round.js";
 
-// ../../../tmp/mind-release/games/compass/text.js
+// games/compass/text.js
 var text_default = {
   help: ["تخيّل أنك واقف في المكان الأول على الخريطة، ووجهك إلى المكان الثاني.", "في أي اتجاه يكون المكان الثالث منك؟ أدر عقرب البوصلة إليه ثم اضغط «ثبّت».", "أعلى البوصلة هو الأمام دائمًا، حتى لو كنت على الخريطة متجهًا إلى الأسفل.", "مع التقدم تختفي الخريطة ويضيق الخطأ المسموح."],
   youAre: "أنت عند",
@@ -384,7 +384,7 @@ var text_default = {
   fix: "ثبّت"
 };
 
-// ../../../tmp/mind-release/games/compass/sound.js
+// games/compass/sound.js
 var sound_default = {
   cloth(snd) {
     snd.air(1200, 500, 0.3, 0, 0.2);
@@ -397,5 +397,5 @@ var sound_default = {
   }
 };
 
-// ../../../tmp/mind-release/games/compass/main.js
+// games/compass/main.js
 start({ rules: rules_default, text: text_default, sound: sound_default, looks: { modern: () => Promise.resolve().then(() => (init_look_modern(), look_modern_exports)) } });

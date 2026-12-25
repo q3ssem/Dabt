@@ -13,10 +13,10 @@ var __export = (target, all) => {
     __defProp(target, name, { get: all[name], enumerable: true });
 };
 
-// ../../../tmp/mind-release/games/ropes/rules.js
+// games/ropes/rules.js
 var complete;
 var init_rules = __esm({
-  "../../../tmp/mind-release/games/ropes/rules.js"() {
+  "games/ropes/rules.js"() {
     complete = (st, path) => {
       const n = path.reduce((a, p) => a + (p?.length || 0), 0);
       return n === st.w * st.h && st.ends.every(([a, z], i) => {
@@ -27,15 +27,15 @@ var init_rules = __esm({
   }
 });
 
-// ../../../tmp/mind-release/games/ropes/parts.js
+// games/ropes/parts.js
 var PARTS;
 var init_parts = __esm({
-  "../../../tmp/mind-release/games/ropes/parts.js"() {
+  "games/ropes/parts.js"() {
     PARTS = { b0: [0, 0, 168, 168], b1: [168, 0, 168, 168], b2: [336, 0, 168, 168], b3: [504, 0, 168, 168], b4: [672, 0, 168, 168], b5: [840, 0, 168, 168], b6: [1008, 0, 168, 168], b7: [1176, 0, 168, 168], b8: [1344, 0, 168, 168] };
   }
 });
 
-// ../../../tmp/mind-release/games/ropes/look-modern.js
+// games/ropes/look-modern.js
 var look_modern_exports = {};
 __export(look_modern_exports, {
   default: () => look_modern_default
@@ -50,7 +50,7 @@ function mini(g, S, n) {
 }
 var HUE, ROPE, look_modern_default;
 var init_look_modern = __esm({
-  "../../../tmp/mind-release/games/ropes/look-modern.js"() {
+  "games/ropes/look-modern.js"() {
     init_rules();
     init_parts();
     HUE = [["#d8432f", "#8a2015", "#ff9a83"], ["#2f6fc4", "#173c74", "#8fc0ff"], ["#f0b429", "#94650a", "#ffe79a"], ["#2f9b62", "#145233", "#93e0b0"], ["#8b4fc0", "#4b2470", "#d2a6f5"], ["#f07f2c", "#8f420c", "#ffc596"], ["#6cc3e8", "#22617f", "#d3f1ff"], ["#27b0b8", "#0d5b61", "#a5f0ee"], ["#f4ecd8", "#8a7a5c", "#ffffff"]];
@@ -369,10 +369,10 @@ var init_look_modern = __esm({
   }
 });
 
-// ../../../tmp/mind-release/games/ropes/main.js
+// games/ropes/main.js
 import { start } from "../../engines/coast/1/shell.js";
 
-// ../../../tmp/mind-release/games/ropes/stages.js
+// games/ropes/stages.js
 var stages_default = [
   { "w": 8, "h": 10, "k": 7, "turns": 41, "rate": 108.5, "left": 78, "ends": [[13, 30], [50, 15], [9, 65], [60, 63], [27, 67], [10, 19], [52, 78]], "sol": [[13, 14, 22, 23, 31, 30], [50, 42, 34, 35, 36, 28, 29, 21, 20, 12, 4, 5, 6, 7, 15], [9, 1, 0, 8, 16, 24, 32, 40, 48, 56, 64, 72, 73, 65], [60, 59, 51, 43, 44, 45, 37, 38, 39, 47, 46, 54, 55, 63], [27, 26, 18, 17, 25, 33, 41, 49, 57, 58, 66, 74, 75, 76, 77, 69, 68, 67], [10, 2, 3, 11, 19], [52, 53, 61, 62, 70, 71, 79, 78]] },
   { "w": 8, "h": 11, "k": 6, "turns": 53, "rate": 106.6, "left": 101, "ends": [[74, 85], [27, 32], [16, 4], [33, 52], [83, 18], [55, 10]], "sol": [[74, 75, 76, 84, 85], [27, 26, 25, 24, 32], [16, 17, 9, 8, 0, 1, 2, 3, 4], [33, 34, 35, 43, 44, 52], [83, 82, 81, 80, 72, 73, 65, 64, 56, 57, 49, 48, 40, 41, 42, 50, 51, 59, 58, 66, 67, 68, 60, 61, 53, 45, 37, 36, 28, 29, 21, 20, 19, 18], [55, 63, 71, 79, 87, 86, 78, 77, 69, 70, 62, 54, 46, 47, 39, 38, 30, 31, 23, 22, 14, 15, 7, 6, 5, 13, 12, 11, 10]] },
@@ -388,7 +388,7 @@ var stages_default = [
   { "w": 8, "h": 11, "k": 6, "turns": 42, "rate": 147.2, "left": 70, "ends": [[76, 86], [67, 12], [13, 50], [35, 75], [45, 10], [8, 73]], "sol": [[76, 84, 85, 77, 78, 79, 87, 86], [67, 68, 69, 70, 71, 63, 55, 47, 39, 31, 23, 15, 7, 6, 5, 4, 12], [13, 14, 22, 30, 38, 46, 54, 62, 61, 60, 59, 58, 50], [35, 34, 42, 41, 49, 57, 65, 66, 74, 82, 83, 75], [45, 53, 52, 51, 43, 44, 36, 37, 29, 21, 20, 28, 27, 26, 18, 19, 11, 3, 2, 10], [8, 0, 1, 9, 17, 16, 24, 25, 33, 32, 40, 48, 56, 64, 72, 80, 81, 73]] }
 ];
 
-// ../../../tmp/mind-release/games/ropes/text.js
+// games/ropes/text.js
 var text_default = {
   goal: "اربط كل لونين وغطِّ الألواح",
   unit: "خانة",
@@ -400,5 +400,5 @@ var text_default = {
   path: "هذا مسار الحبل المضيء"
 };
 
-// ../../../tmp/mind-release/games/ropes/main.js
+// games/ropes/main.js
 start({ stages: stages_default, text: text_default, look: () => Promise.resolve().then(() => (init_look_modern(), look_modern_exports)) });

@@ -13,7 +13,7 @@ var __export = (target, all) => {
     __defProp(target, name, { get: all[name], enumerable: true });
 };
 
-// ../../../tmp/mind-release/games/faces/look-modern.js
+// games/faces/look-modern.js
 var look_modern_exports = {};
 __export(look_modern_exports, {
   default: () => look_modern_default
@@ -27,7 +27,7 @@ import { thing } from "../../engines/paint/1/things.js";
 import { face } from "../../engines/paint/1/faces.js";
 var look_modern_default;
 var init_look_modern = __esm({
-  "../../../tmp/mind-release/games/faces/look-modern.js"() {
+  "games/faces/look-modern.js"() {
     look_modern_default = (api, W) => {
       const { bits } = api;
       const P = place((g, X) => {
@@ -135,10 +135,10 @@ var init_look_modern = __esm({
   }
 });
 
-// ../../../tmp/mind-release/games/faces/main.js
+// games/faces/main.js
 import { start } from "../../engines/round/1/round.js";
 
-// ../../../tmp/mind-release/games/faces/rules.js
+// games/faces/rules.js
 import { trail, shuffle, inBox, near } from "../../engines/math/1.js";
 import { PEOPLE } from "../../engines/things/1.js";
 var rules_default = {
@@ -344,7 +344,7 @@ var rules_default = {
   }
 };
 
-// ../../../tmp/mind-release/games/faces/text.js
+// games/faces/text.js
 var text_default = {
   help: ["يدخل الضيوف واحدًا بعد الآخر، ولكل ضيف اسم.", "اربط الاسم بشيء بارز في وجهه، فهذا أسهل من الحفظ المجرد.", "بعد القهوة، اسحب كل بطاقة اسم إلى صاحبها.", "مع التقدم يكثر الضيوف وتتشابه الأسماء، وبعضهم يغيّر لباسه."],
   men: [["سعد", "سعيد", "سعود"], ["سالم", "سلمان", "سليمان"], ["عمر", "عامر", "عمّار"], ["ماجد", "ماهر"], ["بدر", "بندر"], ["راشد", "رشيد"], ["زياد", "يزيد"], ["ناصر", "نصّار"], ["خالد", "خلف"], ["فهد", "فيصل", "فارس"], ["طارق"], ["يوسف"]],
@@ -357,7 +357,7 @@ var text_default = {
   notHis: "ليس اسمه، بقيت لك محاولة"
 };
 
-// ../../../tmp/mind-release/games/faces/sound.js
+// games/faces/sound.js
 var sound_default = {
   turn(snd) {
     snd.tone(660, 650, 0.5, 0, "sine", 0.14);
@@ -384,5 +384,5 @@ var sound_default = {
   }
 };
 
-// ../../../tmp/mind-release/games/faces/main.js
+// games/faces/main.js
 start({ rules: rules_default, text: text_default, sound: sound_default, looks: { modern: () => Promise.resolve().then(() => (init_look_modern(), look_modern_exports)) } });

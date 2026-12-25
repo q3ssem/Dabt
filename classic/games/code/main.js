@@ -13,7 +13,7 @@ var __export = (target, all) => {
     __defProp(target, name, { get: all[name], enumerable: true });
 };
 
-// ../../../tmp/mind-release/games/code/look-modern.js
+// games/code/look-modern.js
 var look_modern_exports = {};
 __export(look_modern_exports, {
   default: () => look_modern_default
@@ -25,7 +25,7 @@ import { sky, hills, sea, lighthouse, quay, palm, bush } from "../../engines/pai
 import { rock, coil } from "../../engines/paint/1/clutter.js";
 var COL, TOP, look_modern_default;
 var init_look_modern = __esm({
-  "../../../tmp/mind-release/games/code/look-modern.js"() {
+  "games/code/look-modern.js"() {
     COL = ["#ffd045", "#f2543f", "#3fb56a", "#3f8fe0"];
     TOP = [215, 214];
     look_modern_default = (api, W) => {
@@ -152,10 +152,10 @@ var init_look_modern = __esm({
   }
 });
 
-// ../../../tmp/mind-release/games/code/main.js
+// games/code/main.js
 import { start } from "../../engines/round/1/round.js";
 
-// ../../../tmp/mind-release/games/code/rules.js
+// games/code/rules.js
 import { shuffle } from "../../engines/math/1.js";
 var AT = [[365, 778], [265, 778], [165, 778], [65, 778]];
 var rules_default = {
@@ -280,7 +280,7 @@ var rules_default = {
   }
 };
 
-// ../../../tmp/mind-release/games/code/text.js
+// games/code/text.js
 var text_default = {
   help: ["راقب ألوان المنارة واحدًا بعد الآخر.", "المس المصابيح الملونة بالترتيب نفسه.", "إذا ظهرت لوحة «بالعكس» فابدأ من آخر لون.", "مع التقدم يطول الترتيب وتسرع الومضات، ثم تتبدل أماكن المصابيح."],
   reverse: "بالعكس",
@@ -288,7 +288,7 @@ var text_default = {
   yourTurn: "دورك"
 };
 
-// ../../../tmp/mind-release/games/code/sound.js
+// games/code/sound.js
 var F = [523, 392, 659, 294];
 var sound_default = {
   flash(snd, { c, T }) {
@@ -301,5 +301,5 @@ var sound_default = {
   }
 };
 
-// ../../../tmp/mind-release/games/code/main.js
+// games/code/main.js
 start({ rules: rules_default, text: text_default, sound: sound_default, looks: { modern: () => Promise.resolve().then(() => (init_look_modern(), look_modern_exports)) } });

@@ -13,11 +13,11 @@ var __export = (target, all) => {
     __defProp(target, name, { get: all[name], enumerable: true });
 };
 
-// ../../../tmp/mind-release/games/fold/rules.js
+// games/fold/rules.js
 import { shuffle, inBox } from "../../engines/math/1.js";
 var B, EPS, area, inside, cut, mir, Q, rules_default;
 var init_rules = __esm({
-  "../../../tmp/mind-release/games/fold/rules.js"() {
+  "games/fold/rules.js"() {
     B = [215, 600, 56];
     EPS = 1e-6;
     area = (p) => Math.abs(p.reduce((a, [x, y], i) => {
@@ -221,7 +221,7 @@ var init_rules = __esm({
   }
 });
 
-// ../../../tmp/mind-release/games/fold/look-modern.js
+// games/fold/look-modern.js
 var look_modern_exports = {};
 __export(look_modern_exports, {
   default: () => look_modern_default
@@ -233,7 +233,7 @@ import { top as table } from "../../engines/paint/1/scene.js";
 import { pencil, at } from "../../engines/paint/1/clutter.js";
 var A, look_modern_default;
 var init_look_modern = __esm({
-  "../../../tmp/mind-release/games/fold/look-modern.js"() {
+  "games/fold/look-modern.js"() {
     init_rules();
     A = [215, 282, 54];
     look_modern_default = (api, W) => {
@@ -389,17 +389,17 @@ var init_look_modern = __esm({
   }
 });
 
-// ../../../tmp/mind-release/games/fold/main.js
+// games/fold/main.js
 init_rules();
 import { start } from "../../engines/round/1/round.js";
 
-// ../../../tmp/mind-release/games/fold/text.js
+// games/fold/text.js
 var text_default = {
   help: ["شاهد الورقة وهي تُطوى ثم تُثقب.", "المس في الورقة السفلى كل موضع تتوقع فيه ثقبًا بعد الفتح، ثم اضغط «افتح».", "كل طبقة يمر منها المثقاب تترك ثقبًا، والثقب ينعكس حول خط الطي.", "المس الورقة العليا لتعيد مشاهدة الطي."],
   open: "افتح"
 };
 
-// ../../../tmp/mind-release/games/fold/sound.js
+// games/fold/sound.js
 var sound_default = {
   crease(snd) {
     snd.air(1500, 700, 0.4, 0.1, 0.16);
@@ -416,5 +416,5 @@ var sound_default = {
   }
 };
 
-// ../../../tmp/mind-release/games/fold/main.js
+// games/fold/main.js
 start({ rules: rules_default, text: text_default, sound: sound_default, looks: { modern: () => Promise.resolve().then(() => (init_look_modern(), look_modern_exports)) } });

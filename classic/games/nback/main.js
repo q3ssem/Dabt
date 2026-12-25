@@ -13,11 +13,11 @@ var __export = (target, all) => {
     __defProp(target, name, { get: all[name], enumerable: true });
 };
 
-// ../../../tmp/mind-release/games/nback/rules.js
+// games/nback/rules.js
 import { clamp, shuffle, inBox } from "../../engines/math/1.js";
 var SET, rules_default;
 var init_rules = __esm({
-  "../../../tmp/mind-release/games/nback/rules.js"() {
+  "games/nback/rules.js"() {
     SET = [{ k: "bird", c: "blue" }, { k: "key", c: "gold" }, { k: "apple", c: "red" }, { k: "umbrella", c: "plum" }, { k: "pot", c: "green" }, { k: "bell" }, { k: "fish", c: "teal" }, { k: "lantern" }];
     rules_default = {
       id: "nback",
@@ -128,7 +128,7 @@ var init_rules = __esm({
   }
 });
 
-// ../../../tmp/mind-release/games/nback/look-modern.js
+// games/nback/look-modern.js
 var look_modern_exports = {};
 __export(look_modern_exports, {
   default: () => look_modern_default
@@ -141,7 +141,7 @@ import { pot } from "../../engines/paint/1/clutter.js";
 import { thing } from "../../engines/paint/1/things.js";
 var C, OX, OY, look_modern_default;
 var init_look_modern = __esm({
-  "../../../tmp/mind-release/games/nback/look-modern.js"() {
+  "games/nback/look-modern.js"() {
     init_rules();
     C = 112;
     OX = 215 - C;
@@ -208,11 +208,11 @@ var init_look_modern = __esm({
   }
 });
 
-// ../../../tmp/mind-release/games/nback/main.js
+// games/nback/main.js
 init_rules();
 import { start } from "../../engines/round/1/round.js";
 
-// ../../../tmp/mind-release/games/nback/text.js
+// games/nback/text.js
 var text_default = {
   help: ["يظهر غرض في شباك، ثم يختفي ويظهر آخر.", "اضغط «المكان» إذا كان الشباك هو نفسه قبل عدد من الخطوات، و«الغرض» إذا كان الغرض هو نفسه.", "العدد هو مستواك: في المستوى 2 قارن بما ظهر قبل خطوتين.", "قد يتكرر الاثنان معًا، فاضغط الزرين. وإن لم يتكرر شيء فلا تضغط."],
   levelUp: "ارتفع مستواك",
@@ -232,7 +232,7 @@ var text_default = {
   step: " خطوة"
 };
 
-// ../../../tmp/mind-release/games/nback/sound.js
+// games/nback/sound.js
 var TONE = [1319, 880, 440, 330, 262, 1047, 587, 698];
 var sound_default = {
   show(snd, { s }) {
@@ -248,5 +248,5 @@ var sound_default = {
   }
 };
 
-// ../../../tmp/mind-release/games/nback/main.js
+// games/nback/main.js
 start({ rules: rules_default, text: text_default, sound: sound_default, looks: { modern: () => Promise.resolve().then(() => (init_look_modern(), look_modern_exports)) } });

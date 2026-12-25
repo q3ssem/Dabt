@@ -13,10 +13,10 @@ var __export = (target, all) => {
     __defProp(target, name, { get: all[name], enumerable: true });
 };
 
-// ../../../tmp/mind-release/games/sorter/rules.js
+// games/sorter/rules.js
 var BIN, rules_default;
 var init_rules = __esm({
-  "../../../tmp/mind-release/games/sorter/rules.js"() {
+  "games/sorter/rules.js"() {
     BIN = [[356, 666], [74, 666]];
     rules_default = {
       id: "sorter",
@@ -154,7 +154,7 @@ var init_rules = __esm({
   }
 });
 
-// ../../../tmp/mind-release/games/sorter/look-modern.js
+// games/sorter/look-modern.js
 var look_modern_exports = {};
 __export(look_modern_exports, {
   default: () => look_modern_default
@@ -166,7 +166,7 @@ import { wall, lamp, desk } from "../../engines/paint/1/scene.js";
 import { gear } from "../../engines/paint/1/clutter.js";
 var look_modern_default;
 var init_look_modern = __esm({
-  "../../../tmp/mind-release/games/sorter/look-modern.js"() {
+  "games/sorter/look-modern.js"() {
     init_rules();
     look_modern_default = (api, W) => {
       const { bits } = api;
@@ -345,11 +345,11 @@ var init_look_modern = __esm({
   }
 });
 
-// ../../../tmp/mind-release/games/sorter/main.js
+// games/sorter/main.js
 init_rules();
 import { start } from "../../engines/round/1/round.js";
 
-// ../../../tmp/mind-release/games/sorter/text.js
+// games/sorter/text.js
 var text_default = {
   help: ["ادفع القطعة يمينًا أو يسارًا إلى السلة الصحيحة.", "اللوحة فوق البوابة تقول بأي صفة تفرز الآن: اللون أو الشكل أو العدد.", "على كل سلة علامتها في كل صفة. انتبه: القطعة قد توافق سلة في اللون والأخرى في الشكل.", "اسحب بسرعة قبل أن تسقط القطعة من الحزام."],
   fell: "سقطت القطعة",
@@ -360,7 +360,7 @@ var text_default = {
   rule: "القاعدة: "
 };
 
-// ../../../tmp/mind-release/games/sorter/sound.js
+// games/sorter/sound.js
 var sound_default = {
   fell(snd) {
     snd.wood(0.4);
@@ -380,5 +380,5 @@ var sound_default = {
   }
 };
 
-// ../../../tmp/mind-release/games/sorter/main.js
+// games/sorter/main.js
 start({ rules: rules_default, text: text_default, sound: sound_default, looks: { modern: () => Promise.resolve().then(() => (init_look_modern(), look_modern_exports)) } });

@@ -13,7 +13,7 @@ var __export = (target, all) => {
     __defProp(target, name, { get: all[name], enumerable: true });
 };
 
-// ../../../tmp/mind-release/games/mosaic/rules.js
+// games/mosaic/rules.js
 function clues(st) {
   const a = [...st.art].map((c) => c !== ".");
   return { rows: Array.from({ length: H }, (_, y) => st.hr.includes(y) ? null : runs(a.slice(y * W, y * W + W))), cols: Array.from({ length: W }, (_, x) => st.hc.includes(x) ? null : runs(Array.from({ length: H }, (_2, y) => a[y * W + x]))) };
@@ -62,7 +62,7 @@ function think(st, m) {
 }
 var W, H, runs, LINES, cells, book, ways;
 var init_rules = __esm({
-  "../../../tmp/mind-release/games/mosaic/rules.js"() {
+  "games/mosaic/rules.js"() {
     W = 10;
     H = 14;
     runs = (v) => {
@@ -99,15 +99,15 @@ var init_rules = __esm({
   }
 });
 
-// ../../../tmp/mind-release/games/mosaic/parts.js
+// games/mosaic/parts.js
 var PARTS;
 var init_parts = __esm({
-  "../../../tmp/mind-release/games/mosaic/parts.js"() {
+  "games/mosaic/parts.js"() {
     PARTS = { t0: [0, 0, 99, 99], t1: [103, 0, 99, 99], t2: [206, 0, 99, 99], t3: [309, 0, 99, 99], x: [412, 0, 99, 99] };
   }
 });
 
-// ../../../tmp/mind-release/games/mosaic/look-modern.js
+// games/mosaic/look-modern.js
 var look_modern_exports = {};
 __export(look_modern_exports, {
   default: () => look_modern_default
@@ -151,7 +151,7 @@ function mini(g, S, n, done) {
 }
 var C, X, Y, INK, tints, look_modern_default;
 var init_look_modern = __esm({
-  "../../../tmp/mind-release/games/mosaic/look-modern.js"() {
+  "games/mosaic/look-modern.js"() {
     init_rules();
     init_parts();
     C = 33;
@@ -493,10 +493,10 @@ var init_look_modern = __esm({
   }
 });
 
-// ../../../tmp/mind-release/games/mosaic/main.js
+// games/mosaic/main.js
 import { start } from "../../engines/coast/1/shell.js";
 
-// ../../../tmp/mind-release/games/mosaic/stages.js
+// games/mosaic/stages.js
 var stages_default = [
   { "art": ".l..yy.y..y..rrrr..yyy.kyyk.yy...kyyk.....rrrrrr.ll..wwww.l.l..rrrr.l..l.wwww...l.rrrrrr..l.wwwkww....wwwkww...rrrrkrrr.ggssssssggtttltttltt", "passes": 22, "suppose": 1, "hr": [], "hc": [3, 4, 6] },
   { "art": ".o...l.o...oo...oo...ooooooo...okooook...ooopooo....oowwoo..l..oooo..ol.oooooo.o.oowwwooo..oowwwooo..oowwwooo..oowwwoo...ooooooo..oo.oo.ooo.", "passes": 26, "suppose": 5, "hr": [0, 1, 2, 3, 4, 7, 12], "hc": [] },
@@ -512,7 +512,7 @@ var stages_default = [
   { "art": "ll.yyy..ll..yyyyy..l.yykyyyy..yyyyyyyy..y...yyyyy.....yyyyyo...yyyyyoo...yy.yyo....yy..y...l..yy.y.....l.yyy...yy...yy...y.yyyyy....yyyyy...", "passes": 59, "suppose": 8, "hr": [], "hc": [4, 5] }
 ];
 
-// ../../../tmp/mind-release/games/mosaic/text.js
+// games/mosaic/text.js
 var text_default = {
   goal: "اكشف الصورة المخفية بالأرقام",
   unit: "حجرًا",
@@ -530,5 +530,5 @@ var text_default = {
   suppose: "افترض هذه الخانة، فأحد الفرضين يتناقض"
 };
 
-// ../../../tmp/mind-release/games/mosaic/main.js
+// games/mosaic/main.js
 start({ stages: stages_default, text: text_default, look: () => Promise.resolve().then(() => (init_look_modern(), look_modern_exports)) });

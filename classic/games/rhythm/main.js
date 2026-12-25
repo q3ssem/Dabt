@@ -13,10 +13,10 @@ var __export = (target, all) => {
     __defProp(target, name, { get: all[name], enumerable: true });
 };
 
-// ../../../tmp/mind-release/games/rhythm/rules.js
+// games/rhythm/rules.js
 var PAD, rules_default;
 var init_rules = __esm({
-  "../../../tmp/mind-release/games/rhythm/rules.js"() {
+  "games/rhythm/rules.js"() {
     PAD = [[215, 700], [350, 690], [80, 690]];
     rules_default = {
       id: "rhythm",
@@ -160,7 +160,7 @@ var init_rules = __esm({
   }
 });
 
-// ../../../tmp/mind-release/games/rhythm/look-modern.js
+// games/rhythm/look-modern.js
 var look_modern_exports = {};
 __export(look_modern_exports, {
   default: () => look_modern_default
@@ -172,7 +172,7 @@ import { sky, hills, sea, lighthouse, boat, quay } from "../../engines/paint/1/s
 import { flags, barrel, coil } from "../../engines/paint/1/clutter.js";
 var COL, drum, post, bell, anvil, hammer, look_modern_default;
 var init_look_modern = __esm({
-  "../../../tmp/mind-release/games/rhythm/look-modern.js"() {
+  "games/rhythm/look-modern.js"() {
     init_rules();
     COL = ["#c8553a", "#e0a63c", "#4f8fa0"];
     drum = (g) => {
@@ -350,11 +350,11 @@ var init_look_modern = __esm({
   }
 });
 
-// ../../../tmp/mind-release/games/rhythm/main.js
+// games/rhythm/main.js
 init_rules();
 import { start } from "../../engines/round/1/round.js";
 
-// ../../../tmp/mind-release/games/rhythm/text.js
+// games/rhythm/text.js
 var text_default = {
   help: ["اسمع الإيقاع وراقب الآلات: الدف ثم الجرس ثم المطرقة.", "أعده بالضربات نفسها وفي الوقت نفسه. الضربة الأولى تبدأ العد.", "بعد كل محاولة ترى إيقاعك تحت الإيقاع الأصلي.", "المقبول من الفرق يضيق كلما ارتفع المستوى."],
   rhythm: "الإيقاع",
@@ -364,7 +364,7 @@ var text_default = {
   yourTurn: "دورك"
 };
 
-// ../../../tmp/mind-release/games/rhythm/sound.js
+// games/rhythm/sound.js
 var sound_default = {
   drum(snd) {
     snd.tone(170, 62, 0.26, 0, "sine", 0.5);
@@ -381,5 +381,5 @@ var sound_default = {
   }
 };
 
-// ../../../tmp/mind-release/games/rhythm/main.js
+// games/rhythm/main.js
 start({ rules: rules_default, text: text_default, sound: sound_default, looks: { modern: () => Promise.resolve().then(() => (init_look_modern(), look_modern_exports)) } });

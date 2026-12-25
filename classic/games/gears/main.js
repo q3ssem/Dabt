@@ -13,7 +13,7 @@ var __export = (target, all2) => {
     __defProp(target, name, { get: all2[name], enumerable: true });
 };
 
-// ../../../tmp/mind-release/games/gears/rules.js
+// games/gears/rules.js
 var rules_exports = {};
 __export(rules_exports, {
   BH: () => BH,
@@ -62,7 +62,7 @@ function hint(st, s) {
 }
 var R, T, RF, TF, TOL, BW, BH, fresh, all, mesh, fits, won, left, apply;
 var init_rules = __esm({
-  "../../../tmp/mind-release/games/gears/rules.js"() {
+  "games/gears/rules.js"() {
     R = [26, 38, 50];
     T = [13, 19, 25];
     RF = 32;
@@ -91,7 +91,7 @@ var init_rules = __esm({
   }
 });
 
-// ../../../tmp/mind-release/games/gears/look-modern.js
+// games/gears/look-modern.js
 var look_modern_exports = {};
 __export(look_modern_exports, {
   default: () => look_modern_default
@@ -728,7 +728,7 @@ function make(api) {
 }
 var BW2, BH2, OX, OY, TY, TX, LIFT, BOLTS, HAND, SIZES, NAMES, art, wait, get, load, put, memo, sheet, shade, cast, shine, gear, arrow, FEET, look_modern_default;
 var init_look_modern = __esm({
-  "../../../tmp/mind-release/games/gears/look-modern.js"() {
+  "games/gears/look-modern.js"() {
     init_rules();
     ({ BW: BW2, BH: BH2 } = rules_exports);
     OX = 20;
@@ -843,11 +843,11 @@ var init_look_modern = __esm({
   }
 });
 
-// ../../../tmp/mind-release/games/gears/main.js
+// games/gears/main.js
 init_rules();
 import { start } from "../../engines/lab/1/kit.js";
 
-// ../../../tmp/mind-release/games/gears/stages.js
+// games/gears/stages.js
 var stages_default = [
   { "par": 8, "fixed": [[101, 458], [315.06, 239.23], [97.29, 54.79]], "bolt": [], "pegs": [[303.07, 360.24], [235.19, 443.27], [49.29, 105.75], [90.01, 344.76], [131.8, 296.29], [125.8, 261.03], [281.87, 314.21], [227.39, 367.21], [44.87, 443.39], [78.15, 281.87], [71.68, 165.7], [48.28, 225.27], [233.1, 241.78], [158.71, 399.75]], "stock": [3, 3, 2], "want": [1, -1], "sol": [[13, 2], [3, 1], [7, 0], [9, 0], [6, 2], [11, 1], [10, 0], [2, 1]] },
   { "par": 9, "fixed": [[199, 458], [243.05, 45.43], [298.4, 290.36]], "bolt": [], "pegs": [[136.09, 472.24], [57.51, 277.02], [244.86, 221.55], [195.87, 294.65], [133.95, 232.13], [282.16, 88.26], [255.06, 146.24], [119.9, 339.07], [250.23, 364.42], [341.41, 329.28], [329.28, 392.12], [148.56, 409.46], [183.56, 345.64], [261.93, 427.34], [339.16, 59.15]], "stock": [2, 6, 1], "want": [-1, 1], "sol": [[11, 1], [13, 1], [7, 1], [10, 1], [3, 2], [9, 0], [2, 1], [6, 1], [5, 0]] },
@@ -866,7 +866,7 @@ var stages_default = [
   { "par": 13, "fixed": [[229, 458], [217.71, 80.67], [53.51, 56.98], [328.53, 300.88]], "bolt": [[94.79, 184.8, 0], [162.1, 338.26, 2], [191.39, 255.28, 1]], "pegs": [[114.78, 111.47], [166.67, 426.14], [285.32, 151.06], [275.64, 77.83], [87.79, 236.33], [337.55, 90.64], [46.63, 407.28], [305.3, 399.39], [216.63, 183.6], [220.27, 391.17], [314.96, 43.8], [66.4, 309.25], [346.5, 217.43], [295.23, 348.37], [187.29, 134.23], [348.59, 141.45], [126.02, 262.12], [286.08, 447.7]], "stock": [9, 3, 3], "want": [1, -1, 1], "sol": [[1, 1], [17, 0], [7, 0], [11, 2], [13, 0], [8, 1], [4, 0], [2, 1], [15, 0], [0, 2], [5, 0], [10, 0], [3, 0]] }
 ];
 
-// ../../../tmp/mind-release/games/gears/text.js
+// games/gears/text.js
 var text_default = {
   won: "انفتحت الخزنة",
   help: "صل التروس حتى يدور كل قفل باتجاه سهمه",
@@ -877,5 +877,5 @@ var text_default = {
   tight: "لا يتسع هذا المحور لهذا الحجم"
 };
 
-// ../../../tmp/mind-release/games/gears/main.js
+// games/gears/main.js
 start({ rules: rules_exports, stages: stages_default, text: text_default, look: () => Promise.resolve().then(() => (init_look_modern(), look_modern_exports)) });

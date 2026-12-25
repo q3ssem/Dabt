@@ -13,7 +13,7 @@ var __export = (target, all) => {
     __defProp(target, name, { get: all[name], enumerable: true });
 };
 
-// ../../../tmp/mind-release/games/zellige/rules.js
+// games/zellige/rules.js
 function shift(m, col, i, k) {
   const o = m.slice();
   if (col) for (let y = 0; y < H; y++) o[(y + k + H) % H * W + i] = m[y * W + i];
@@ -22,21 +22,21 @@ function shift(m, col, i, k) {
 }
 var W, H;
 var init_rules = __esm({
-  "../../../tmp/mind-release/games/zellige/rules.js"() {
+  "games/zellige/rules.js"() {
     W = 5;
     H = 6;
   }
 });
 
-// ../../../tmp/mind-release/games/zellige/parts.js
+// games/zellige/parts.js
 var PARTS;
 var init_parts = __esm({
-  "../../../tmp/mind-release/games/zellige/parts.js"() {
+  "games/zellige/parts.js"() {
     PARTS = { z0: [0, 0, 216, 216], z1: [220, 0, 216, 216], z2: [440, 0, 216, 216], z3: [660, 0, 216, 216], z4: [880, 0, 216, 216] };
   }
 });
 
-// ../../../tmp/mind-release/games/zellige/look-modern.js
+// games/zellige/look-modern.js
 var look_modern_exports = {};
 __export(look_modern_exports, {
   default: () => look_modern_default
@@ -62,7 +62,7 @@ function mini(g, S, n) {
 }
 var C, X, Y, look_modern_default;
 var init_look_modern = __esm({
-  "../../../tmp/mind-release/games/zellige/look-modern.js"() {
+  "games/zellige/look-modern.js"() {
     init_rules();
     init_parts();
     C = 72;
@@ -302,10 +302,10 @@ var init_look_modern = __esm({
   }
 });
 
-// ../../../tmp/mind-release/games/zellige/main.js
+// games/zellige/main.js
 import { start } from "../../engines/coast/1/shell.js";
 
-// ../../../tmp/mind-release/games/zellige/stages.js
+// games/zellige/stages.js
 var stages_default = [
   { "goal": "001220012211311113112210022100", "start": "111011102122322122300011000112", "par": 6, "wrong": 23, "sol": [[1, 4, 1], [0, 1, 1], [0, 3, 4], [1, 0, 2], [1, 1, 2], [1, 3, 4]] },
   { "goal": "010101232323010101232323010101", "start": "012113113002302102213302310100", "par": 6, "wrong": 19, "sol": [[0, 4, 4], [1, 4, 5], [0, 2, 4], [0, 4, 3], [1, 2, 4], [0, 1, 4]] },
@@ -321,7 +321,7 @@ var stages_default = [
   { "goal": "421240303012421124210303042124", "start": "224112303304244142241030001212", "par": 8, "wrong": 23, "sol": [[1, 0, 2], [0, 2, 1], [0, 3, 1], [0, 5, 4], [1, 4, 3], [0, 0, 2], [0, 4, 4], [1, 0, 3]] }
 ];
 
-// ../../../tmp/mind-release/games/zellige/text.js
+// games/zellige/text.js
 var text_default = {
   goal: "حرّك الصفوف حتى يطابق النقش",
   unit: "نقلة",
@@ -334,5 +334,5 @@ var text_default = {
   pull: (col, n) => `اسحب هذا ${col ? "العمود" : "الصف"} ${["", "خانة واحدة", "خانتين", "3 خانات"][n]}`
 };
 
-// ../../../tmp/mind-release/games/zellige/main.js
+// games/zellige/main.js
 start({ stages: stages_default, text: text_default, look: () => Promise.resolve().then(() => (init_look_modern(), look_modern_exports)) });

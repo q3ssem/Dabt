@@ -13,11 +13,11 @@ var __export = (target, all) => {
     __defProp(target, name, { get: all[name], enumerable: true });
 };
 
-// ../../../tmp/mind-release/games/radar/rules.js
+// games/radar/rules.js
 import { TAU, near } from "../../engines/math/1.js";
 var C, RR, SH, rules_default;
 var init_rules = __esm({
-  "../../../tmp/mind-release/games/radar/rules.js"() {
+  "games/radar/rules.js"() {
     C = [215, 452];
     RR = 186;
     SH = ["tri", "square", "circle", "cross"];
@@ -133,7 +133,7 @@ var init_rules = __esm({
   }
 });
 
-// ../../../tmp/mind-release/games/radar/look-modern.js
+// games/radar/look-modern.js
 var look_modern_exports = {};
 __export(look_modern_exports, {
   default: () => look_modern_default
@@ -146,7 +146,7 @@ import { sheets, pencil } from "../../engines/paint/1/clutter.js";
 import { thing } from "../../engines/paint/1/things.js";
 var CO, look_modern_default;
 var init_look_modern = __esm({
-  "../../../tmp/mind-release/games/radar/look-modern.js"() {
+  "games/radar/look-modern.js"() {
     init_rules();
     CO = ["#ff6b4a", "#ffd257", "#7ff0b0"];
     look_modern_default = (api, W) => {
@@ -296,11 +296,11 @@ var init_look_modern = __esm({
   }
 });
 
-// ../../../tmp/mind-release/games/radar/main.js
+// games/radar/main.js
 init_rules();
 import { start } from "../../engines/round/1/round.js";
 
-// ../../../tmp/mind-release/games/radar/text.js
+// games/radar/text.js
 var text_default = {
   help: ["الشعاع يدور، والسفن تظهر لحظة مروره فقط ثم تخفت.", "المس الهدف المرسوم فوق قبل أن يصل إلى المركز.", "السفن الأخرى تشبهه في الشكل أو اللون. اتركها.", "إذا أضاءت الحلقة الداخلية، فالمطلوب داخلها فقط حتى تنطفئ."],
   reached: "وصل الهدف إلى المركز",
@@ -311,7 +311,7 @@ var text_default = {
   notTarget: "ليست الهدف"
 };
 
-// ../../../tmp/mind-release/games/radar/sound.js
+// games/radar/sound.js
 var sound_default = {
   blip(snd) {
     snd.tone(1180, 1160, 0.07, 0, "sine", 0.05);
@@ -330,5 +330,5 @@ var sound_default = {
   }
 };
 
-// ../../../tmp/mind-release/games/radar/main.js
+// games/radar/main.js
 start({ rules: rules_default, text: text_default, sound: sound_default, looks: { modern: () => Promise.resolve().then(() => (init_look_modern(), look_modern_exports)) } });

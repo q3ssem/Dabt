@@ -13,7 +13,7 @@ var __export = (target, all) => {
     __defProp(target, name, { get: all[name], enumerable: true });
 };
 
-// ../../../tmp/mind-release/games/wind/rules.js
+// games/wind/rules.js
 function fly(s, h) {
   h = h.slice();
   let q = s.start, d = 0, m = 0;
@@ -43,12 +43,12 @@ function fly(s, h) {
 }
 var D;
 var init_rules = __esm({
-  "../../../tmp/mind-release/games/wind/rules.js"() {
+  "games/wind/rules.js"() {
     D = [[-1, 0], [0, 1], [1, 0], [0, -1]];
   }
 });
 
-// ../../../tmp/mind-release/games/wind/look-modern.js
+// games/wind/look-modern.js
 var look_modern_exports = {};
 __export(look_modern_exports, {
   default: () => look_modern_default
@@ -56,7 +56,7 @@ __export(look_modern_exports, {
 import { $, clamp, wait, snd, buzz, still, scene, el, im, pic, say, tool, muteTool, fx, glow, scale } from "../../engines/city/1/base.js";
 var X, Y, C, cx, cy, look_modern_default;
 var init_look_modern = __esm({
-  "../../../tmp/mind-release/games/wind/look-modern.js"() {
+  "games/wind/look-modern.js"() {
     init_rules();
     X = 35;
     Y = 122;
@@ -370,10 +370,10 @@ var init_look_modern = __esm({
   }
 });
 
-// ../../../tmp/mind-release/games/wind/main.js
+// games/wind/main.js
 import { start } from "../../engines/city/1/shell.js";
 
-// ../../../tmp/mind-release/games/wind/stages.js
+// games/wind/stages.js
 var stages_default = [
   { "mark": "letter wind", "start": 49, "goal": 3, "spin": 0, "vanes": [21, 12, 35, 30, 7, 36, 54, 27, 39, 33, 42, 55, 56, 58], "walls": [44, 29, 16, 24], "stamps": [32, 48], "sol": [0, -1, -1, 1, 2, 0, 0, 0, -1, 0, 0, 3, -1, -1], "init": [3, 0, 0, 3, 1, 3, 1, 2, 3, 2, 1, 0, 1, 3] },
   { "mark": "house chimney", "start": 51, "goal": 4, "spin": 0, "vanes": [16, 50, 3, 23, 7, 56, 26, 38, 44, 25, 57, 0, 54, 14], "walls": [37, 48, 59, 11], "stamps": [39, 9], "sol": [0, 0, 2, -1, -1, 0, 0, 0, 0, -1, 3, -1, -1, 1], "init": [3, 3, 3, 1, 1, 2, 3, 2, 3, 0, 0, 0, 0, 3] },
@@ -407,7 +407,7 @@ var stages_default = [
   { "mark": "crown wind", "start": 51, "goal": 2, "spin": 3, "vanes": [14, 12, 18, 53, 41, 36, 39, 42, 17, 48, 47, 3, 35], "walls": [57, 40, 34, 0], "stamps": [30, 49], "sol": [3, 2, 2, 0, 0, 2, 3, 2, 3, 1, 0, -1, 0], "init": [0, 0, 0, 2, 2, 3, 2, 0, 2, 2, 1, 1, 3] }
 ];
 
-// ../../../tmp/mind-release/games/wind/text.js
+// games/wind/text.js
 var text_default = {
   goal: "وصّل الرسالة إلى بيت البريد",
   won: "وصل البريد",
@@ -431,5 +431,5 @@ var text_default = {
   score: (n) => n === 1 ? "من أول محاولة!" : `من المحاولة ${n}.`
 };
 
-// ../../../tmp/mind-release/games/wind/main.js
+// games/wind/main.js
 start({ stages: stages_default, text: text_default, look: () => Promise.resolve().then(() => (init_look_modern(), look_modern_exports)) });

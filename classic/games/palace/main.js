@@ -13,7 +13,7 @@ var __export = (target, all) => {
     __defProp(target, name, { get: all[name], enumerable: true });
 };
 
-// ../../../tmp/mind-release/games/palace/stages.js
+// games/palace/stages.js
 import { COLOURED, PLAIN, hues } from "../../engines/things/1.js";
 import { shuffle } from "../../engines/math/1.js";
 function deal(st, extra = 8, R) {
@@ -26,7 +26,7 @@ function deal(st, extra = 8, R) {
 }
 var S, stages;
 var init_stages = __esm({
-  "../../../tmp/mind-release/games/palace/stages.js"() {
+  "games/palace/stages.js"() {
     S = (name, n, rooms2, by, ask, o = {}) => ({ name, n, rooms: rooms2, by, ask, fly: 0, pair: 0, swap: 1, ...o });
     stages = [
       S("أول ليلة", 6, 2, "you", "fetch"),
@@ -63,13 +63,13 @@ var init_stages = __esm({
   }
 });
 
-// ../../../tmp/mind-release/games/palace/rules.js
+// games/palace/rules.js
 import { clamp, mix, shuffle as shuffle2 } from "../../engines/math/1.js";
 import { HOUSE, W as Wd, EDGE } from "../../engines/house/1/spots.js";
 import { same } from "../../engines/things/1.js";
 var SEAT, OPT, rules_default;
 var init_rules = __esm({
-  "../../../tmp/mind-release/games/palace/rules.js"() {
+  "games/palace/rules.js"() {
     init_stages();
     SEAT = [215, 794];
     OPT = [47, 131, 215, 299, 383];
@@ -753,7 +753,7 @@ var init_rules = __esm({
   }
 });
 
-// ../../../tmp/mind-release/games/palace/look-modern.js
+// games/palace/look-modern.js
 var look_modern_exports = {};
 __export(look_modern_exports, {
   cover: () => cover,
@@ -807,7 +807,7 @@ function cover(c, n) {
 }
 var rooms, lights, pic, lamp, ledge, ledgeW, look_modern_default;
 var init_look_modern = __esm({
-  "../../../tmp/mind-release/games/palace/look-modern.js"() {
+  "games/palace/look-modern.js"() {
     init_rules();
     rooms = /* @__PURE__ */ new Map();
     lights = /* @__PURE__ */ new Map();
@@ -1138,11 +1138,11 @@ var init_look_modern = __esm({
   }
 });
 
-// ../../../tmp/mind-release/games/palace/main.js
+// games/palace/main.js
 init_rules();
 import { start } from "../../engines/round/1/round.js";
 
-// ../../../tmp/mind-release/games/palace/text.js
+// games/palace/text.js
 var text_default = {
   help: ["اسحب الغرض من الوسادة إلى أي مخبأ في البيت. المخبأ ينفتح حين تقترب منه.", "اسحب الشاشة يمينًا ويسارًا لتمشي بين الغرف.", "في الليل المس اليراعات كلها حتى يطلع الصبح.", "ثم استرجع الأغراض: هات المطلوب، أو أعد كل غرض إلى مكانه، أو أخرج ما بدّله اللص.", "كل خطأ يطفئ شمعة، ومعك ثلاث.", "سر اللعبة: اربط الغرض بمكانه بصورة غريبة. سمكة تسبح في الثلاجة تبقى في رأسك أكثر من سمكة في الثلاجة."],
   chapters: ["المفاتيح الأولى", "البيت يكبر", "سادة الذاكرة"],
@@ -1175,7 +1175,7 @@ var text_default = {
   lookIn: (n) => `ابحث في ${n}. أعلى نتيجة الآن نجمتان`
 };
 
-// ../../../tmp/mind-release/games/palace/sound.js
+// games/palace/sound.js
 var NOISE = {
   door: (s, o) => {
     s.air(o ? 700 : 1200, o ? 1500 : 600, 0.16, 0, 0.1, 5);
@@ -1266,5 +1266,5 @@ var sound_default = {
   }
 };
 
-// ../../../tmp/mind-release/games/palace/main.js
+// games/palace/main.js
 start({ rules: rules_default, text: text_default, sound: sound_default, looks: { modern: () => Promise.resolve().then(() => (init_look_modern(), look_modern_exports)) } });

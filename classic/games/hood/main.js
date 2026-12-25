@@ -13,11 +13,11 @@ var __export = (target, all) => {
     __defProp(target, name, { get: all[name], enumerable: true });
 };
 
-// ../../../tmp/mind-release/games/hood/rules.js
+// games/hood/rules.js
 import { ease, clamp, mix, trail, shuffle, near } from "../../engines/math/1.js";
 var FOOT, HOT, WALL, SPOT, rules_default;
 var init_rules = __esm({
-  "../../../tmp/mind-release/games/hood/rules.js"() {
+  "games/hood/rules.js"() {
     FOOT = 604;
     HOT = ["#c8452e", "#3a73ad", "#e0a63c", "#4c8f5a", "#8a4f92", "#2f9a94"];
     WALL = ["#e6c69a", "#dba987", "#ead9b4", "#cfb58c", "#e0b694"];
@@ -210,7 +210,7 @@ var init_rules = __esm({
   }
 });
 
-// ../../../tmp/mind-release/games/hood/look-modern.js
+// games/hood/look-modern.js
 var look_modern_exports = {};
 __export(look_modern_exports, {
   default: () => look_modern_default
@@ -222,7 +222,7 @@ import { sky, hills, row, cobbles, desk, awning, bush } from "../../engines/pain
 import { flags } from "../../engines/paint/1/clutter.js";
 var PART, look_modern_default;
 var init_look_modern = __esm({
-  "../../../tmp/mind-release/games/hood/look-modern.js"() {
+  "games/hood/look-modern.js"() {
     init_rules();
     PART = {
       roof: { w: 1.14, h: 52, draw(g, w, v, c) {
@@ -446,11 +446,11 @@ var init_look_modern = __esm({
   }
 });
 
-// ../../../tmp/mind-release/games/hood/main.js
+// games/hood/main.js
 init_rules();
 import { start } from "../../engines/round/1/round.js";
 
-// ../../../tmp/mind-release/games/hood/text.js
+// games/hood/text.js
 var text_default = {
   help: ["تأمل الحي: السقف والشباك والمظلة والباب والزرع عند كل بيت.", "تهب الريح فتطير بعض الأجزاء إلى الأسفل.", "اسحب كل قطعة إلى البيت الذي كانت عليه.", "الخطأ مسموح مرة واحدة في كل جولة."],
   learnt: "حفظته",
@@ -459,7 +459,7 @@ var text_default = {
   notThere: "ليس مكانها، بقيت لك محاولة"
 };
 
-// ../../../tmp/mind-release/games/hood/sound.js
+// games/hood/sound.js
 var sound_default = {
   wind(snd) {
     snd.air(240, 900, 1.3, 0, 0.42, 0.7);
@@ -477,5 +477,5 @@ var sound_default = {
   }
 };
 
-// ../../../tmp/mind-release/games/hood/main.js
+// games/hood/main.js
 start({ rules: rules_default, text: text_default, sound: sound_default, looks: { modern: () => Promise.resolve().then(() => (init_look_modern(), look_modern_exports)) } });

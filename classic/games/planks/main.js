@@ -13,7 +13,7 @@ var __export = (target, all) => {
     __defProp(target, name, { get: all[name], enumerable: true });
 };
 
-// ../../../tmp/mind-release/games/planks/look-modern.js
+// games/planks/look-modern.js
 var look_modern_exports = {};
 __export(look_modern_exports, {
   default: () => look_modern_default,
@@ -76,7 +76,7 @@ function mini(g, s, i, n) {
 }
 var TINT, look_modern_default;
 var init_look_modern = __esm({
-  "../../../tmp/mind-release/games/planks/look-modern.js"() {
+  "games/planks/look-modern.js"() {
     TINT = ["#c98f52", "#b3693a", "#d9ab66", "#9c5a34", "#c27a45", "#e0b678", "#a8733f", "#cf8f5e", "#8d5a38", "#d39a50", "#b88552", "#c86f42"];
     look_modern_default = (api, W) => {
       const { bits } = api;
@@ -179,16 +179,16 @@ var init_look_modern = __esm({
   }
 });
 
-// ../../../tmp/mind-release/games/planks/main.js
+// games/planks/main.js
 import { start } from "../../engines/round/1/round.js";
 
-// ../../../tmp/mind-release/games/planks/rules.js
+// games/planks/rules.js
 import { trail, rng } from "../../engines/math/1.js";
 
-// ../../../tmp/mind-release/games/planks/stages.js
+// games/planks/stages.js
 var stages_default = [{ "w": 4, "h": 4, "g": "ABBBAABCADCCDDDC", "n": 4, "turn": 0 }, { "w": 4, "h": 4, "g": "AABBACCBDCCEDDEE", "n": 5, "turn": 0 }, { "w": 4, "h": 4, "g": "AAABDDABDCBBDCCC", "n": 4, "turn": 0 }, { "w": 4, "h": 5, "g": "AABBACCBCCDEFDDEFFEE", "n": 6, "turn": 0 }, { "w": 4, "h": 5, "g": "ABBBAABCDDCCDEFFEEEF", "n": 6, "turn": 0 }, { "w": 5, "h": 4, "g": "ABBCCAABBCDDEEFDEEFF", "n": 6, "turn": 0 }, { "w": 5, "h": 4, "g": "AABBBA.CCBADCEE.DDDE", "n": 5, "turn": 1 }, { "w": 5, "h": 4, "g": "AA.BBA.DDBEECDBEECCC", "n": 5, "turn": 1 }, { "w": 5, "h": 5, "g": ".AADDBAADDBBBD.C.EEFCCEFF", "n": 6, "turn": 1 }, { "w": 5, "h": 5, "g": "FF.AAFEE.ABBEEEBCCCDB.CDD", "n": 6, "turn": 1 }, { "w": 5, "h": 5, "g": "DDE.ADEEAADE.BBFFCB.FFCCC", "n": 6, "turn": 1 }, { "w": 5, "h": 5, "g": "DEE.ADDEAAFFEBBFFCB.CCCC.", "n": 6, "turn": 1 }, { "w": 6, "h": 5, "g": "DDEAAADEECA.FFGCC.FFGCBBFGG..B", "n": 7, "turn": 1 }, { "w": 6, "h": 5, "g": "AA.DD.BACCDDBBC.GGEB.FFGEEFFFG", "n": 7, "turn": 1 }, { "w": 6, "h": 5, "g": "AAAABBA.DDDB.EDCCCEEFFC.EEFFC.", "n": 6, "turn": 1 }, { "w": 6, "h": 6, "g": "DEEGGGDE.FGGDDFFHHDCC.HH.ACBB.AAABBB", "n": 8, "turn": 1 }, { "w": 6, "h": 6, "g": ".ABBBCAAB.CCDDDDCEFD..EEFFGGHEFF.GHH", "n": 8, "turn": 1 }, { "w": 6, "h": 6, "g": "AAA.DD..AEDE.FFEEEGFFCCCGGHBC.HHHBBB", "n": 8, "turn": 1 }, { "w": 6, "h": 6, "g": "..BBCCAABBBC.AADDCEEEDHHFE..GHFFFGGG", "n": 8, "turn": 1 }, { "w": 6, "h": 6, "g": "DDBBAADDBAA...CCCCEEEFC.G.EFFHGGGFHH", "n": 8, "turn": 1 }, { "w": 6, "h": 6, "g": "AAA.FGBA.FFGBBBFGGC.EHHHC.EED.CC.EDD", "n": 8, "turn": 1 }, { "w": 6, "h": 6, "g": ".DDEEFGDH.EFGDHFFFGDHH.C.ABBCCAAB.C.", "n": 8, "turn": 1 }, { "w": 7, "h": 6, "g": "BBC..DDBBCCCCDBEEA.DDEE.AGGGFEAAGGHFF.A.HH", "n": 8, "turn": 1 }, { "w": 7, "h": 6, "g": "EE.BBAAEEFBAA..FF.GHHCFFGGGHCCCDI.HC.DDIIH", "n": 9, "turn": 1 }, { "w": 7, "h": 6, "g": "BBC.DD.B.CCCDEBGG.FFE.GGFFEEA.HHHIIAA.HIII", "n": 9, "turn": 1 }, { "w": 7, "h": 6, "g": "CCDDDE.C..FDEEBBFFHHE.B.FHHI.AAFGIIAA.GGGG", "n": 9, "turn": 1 }, { "w": 8, "h": 6, "g": "HHHHI.FFJJJHI.EFB.JIIDEEB.GDDDECBAGG.DCCBAAAA..C", "n": 10, "turn": 1 }, { "w": 8, "h": 6, "g": "FGG.A.BBFFGAAAABFHG..C.DHHH.CCDDIHEECCJJIIEEE.JJ", "n": 10, "turn": 1 }, { "w": 8, "h": 7, "g": ".AAA..B.CAA.HIBBCCGHHIBDCCGGGIBD.EGFIIDDEEEFJJKDE.FFFJKK", "n": 11, "turn": 1 }, { "w": 8, "h": 7, "g": ".BBDEEEF.BDDDEEFCBD.LLFFCCC.LL.GH.JJKKGGHHIJKKA.HIIIIKAA", "n": 12, "turn": 1 }];
 
-// ../../../tmp/mind-release/games/planks/rules.js
+// games/planks/rules.js
 var turn = (c) => {
   const r = c.map(([x, y]) => [-y, x]), mx = Math.min(...r.map((a) => a[0])), my = Math.min(...r.map((a) => a[1]));
   return r.map(([x, y]) => [x - mx, y - my]).sort((a, b) => a[1] - b[1] || a[0] - b[0]);
@@ -412,7 +412,7 @@ var rules_default = {
   }
 };
 
-// ../../../tmp/mind-release/games/planks/text.js
+// games/planks/text.js
 var text_default = {
   help: ["اسحب الألواح إلى الفتحة حتى تُسد كلها بلا فراغ.", "المس اللوح ليدور ربع دورة، من المرحلة 7 فما بعد.", "الأعمدة الحجرية ثابتة، واللوح لا يمر فوقها.", "تقدر تلتقط لوحًا وضعته وتنقله."],
   chapters: ["فتحات صغيرة", "ألواح تدور", "الجسر الكبير"],
@@ -424,7 +424,7 @@ var text_default = {
   placed: "وضعت لك لوحًا. أعلى نتيجة الآن نجمتان"
 };
 
-// ../../../tmp/mind-release/games/planks/sound.js
+// games/planks/sound.js
 var sound_default = {
   no(snd) {
     snd.no();
@@ -454,5 +454,5 @@ var sound_default = {
   }
 };
 
-// ../../../tmp/mind-release/games/planks/main.js
+// games/planks/main.js
 start({ rules: rules_default, text: text_default, sound: sound_default, looks: { modern: () => Promise.resolve().then(() => (init_look_modern(), look_modern_exports)) } });
