@@ -20,7 +20,7 @@ const CSS = `
 @media (max-height:700px){.ui .stage:not(.x) .bx{height:206px;padding:30px 28px 22px}}
 .ui .inkart button{${pill('gold')};background:none!important;color:#3a1c06!important}
 /* اللعب */
-.ui.lab .hd{gap:4px}.ui.lab .hd div{${plank()};padding:3px 14px 5px;min-height:46px}.ui.lab .hd button,.ui.lab .hd button.ls{background:none;box-shadow:none}.ui.lab .hd button{min-width:46px;height:46px}
+.ui.lab .hd{gap:4px}.ui.lab .hd div{${plank()};padding:3px 14px 5px;min-height:46px}.ui.lab .hd div{white-space:nowrap;min-width:0;padding-inline:12px;font-size:clamp(15.5px,4.5vw,19px)}.ui.lab .hd span,.ui.lab .hd small{overflow:hidden;text-overflow:ellipsis}.ui.lab .hd span{display:block}.ui.lab .hd button,.ui.lab .hd button.ls{background:none;box-shadow:none}.ui.lab .hd button{min-width:46px;height:46px}
 .ui.lab .ft{${plank(18)};padding:3px 8px 2px;gap:2px}.ui.lab .ft button{width:74px;min-height:66px;gap:1px;font-size:14px}.ui.lab .ft .ti{width:44px;height:44px}
 .ui.lab .say span{${plank()};padding:8px 18px;font-size:16px}
 .ui.lab .win{inset:auto 0 max(env(safe-area-inset-bottom),8px);--bw:min(100vw - 12px,420px);width:var(--bw);max-width:none;padding:30px 30px 26px;border:1px solid transparent;border-radius:0;border-image:${u('frame')} 124 132 fill/calc(var(--bw)*.0882) calc(var(--bw)*.0939) stretch;background:none;box-shadow:none;color:#fff0cf;filter:drop-shadow(0 8px 20px #000c);text-align:center}
