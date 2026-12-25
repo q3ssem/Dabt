@@ -78,7 +78,7 @@
 
   /* ---------- what a game may ask of the app ---------- */
   const tell = (type, v) => calls[type]?.forEach(f => guard(() => f(v)));
-  const plain = v => !v.font && !v.heavy && !v.clear && !v.big && !v.left && (v.size || 1) === 1; let worn = null;
+  const plain = v => !v.font && !v.heavy && !v.clear && !v.big && !v.left && !v.tone && !v.dim && (v.size || 1) === 1; let worn = null;
   /** letters, sizes and buttons as the player chose them; a page with the usual choices loads nothing for it */
   const wear = async v => { thrift(v); if (!worn && plain(v)) return; try { worn ||= import(new URL('../type/1/wear.js', HERE)); await (await worn).wear(v); } catch {} };
   const settle = v => { Object.assign(door.settings, v); wear(door.settings); tell('settings', v); };

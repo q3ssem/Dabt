@@ -8,5 +8,5 @@ async function letters(font, heavy) {
 }
 export async function wear(s) {
   const z = s.size || 1; root.style.setProperty('--fs', z); root.style.setProperty('--fs2', Math.min(z, 1.2)); root.dataset.size = z > 1.2 ? 'big' : '';
-  root.toggleAttribute('data-clear', !!s.clear); root.toggleAttribute('data-big', !!s.big); root.toggleAttribute('data-left', !!s.left); await letters(s.font, s.heavy);
+  root.dataset.tone = s.tone || ''; root.dataset.dim = s.dim || ''; root.toggleAttribute('data-clear', !!s.clear); root.toggleAttribute('data-big', !!s.big); root.toggleAttribute('data-left', !!s.left); await letters(s.font, s.heavy);
 }
