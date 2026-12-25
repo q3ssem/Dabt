@@ -39,7 +39,7 @@ const CSS = `
 .ui .cd .sc{gap:6px;margin-bottom:8px}.ui .cd .sc button,.night.ui .cd .sc button{min-height:44px;padding:0 12px;border-radius:10px;background:#7a4a1f1c;box-shadow:inset 0 0 0 1.5px #a9793f88;font-size:16px}
 .ui .cd .rw{gap:6px}.ui .cd .rw button{${pill('grey')};min-height:52px;padding:0 6px;box-shadow:none;color:#2b1a0c;font-size:16px;white-space:nowrap}.ui .cd .rw .go{border-image-source:${u('gold')};background:none;color:#3a1c06;font-size:19px}.ui .cd .rw .go:not(:only-child){font-size:16px}
 .ui .ts span{${plank()};padding:9px 22px}
-.ui.al .nv button{${pill('gold')};min-width:112px;box-shadow:none;color:#3a1c06}.ui.al .nv button:disabled{border-image-source:${u('grey')};opacity:.75}
+.ui.ol .nv button,.ui.al .nv button{${pill('gold')};min-width:112px;box-shadow:none;color:#3a1c06}.ui.al .nv button:disabled{border-image-source:${u('grey')};opacity:.75}
 @media (prefers-reduced-motion:reduce){.ui *{animation:none!important;transition:none!important}}`;
 /** يضع الواجهة في الصفحة ويحمّل صورها مبكرًا */
 export function dressUp() { if (document.getElementById('ui-css')) return; const s = document.createElement('style'); s.id = 'ui-css'; s.textContent = CSS; document.head.append(s); for (const n of ALL) new Image().src = new URL(`ui/${n}.webp`, import.meta.url).href; }
