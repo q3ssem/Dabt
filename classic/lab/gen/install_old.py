@@ -13,5 +13,5 @@ for n in range(1, 8):
 if D == 'temp': T = [['مخطوطة ' + str(n), 'هنا سطر الحكاية حين يصل نصّها، وهو من عشر كلمات إلى ثماني عشرة كلمة تقريبًا.'] for n in range(1, 8)]
 else:
     T = [[c.strip() for c in l.split('|')][1:3] for l in open(D + '/OLD_TEXT.txt', encoding='utf-8-sig').read().splitlines() if l.strip()[:1].isdigit() and '|' in l]; assert len(T) == 7, len(T)
-    for t in ('DAY', 'NIGHT'): Image.open(f'{D}/MAP2_{t}.png').convert('RGB').save(S + f'art/map_{t.lower()}.webp', quality=84, method=6)
+    os.system(f'python3 {os.path.dirname(os.path.abspath(__file__))}/map_road.py {D}')
 open(O + 'text.mjs', 'w').write('// حكاية المخطوطات السبع: العنوان والنص. يولّده gen/install_old.py\nexport const OLD = ' + json.dumps(T, ensure_ascii=False, indent=1) + ';\n'); print({f: os.path.getsize(O + f) // 1024 for f in sorted(os.listdir(O))})
