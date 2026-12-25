@@ -9,10 +9,10 @@ def place(d):
     for f in os.listdir(W) if os.path.exists(W) else []: p = f'{W}/{f}'; shutil.rmtree(p) if os.path.isdir(p) else os.remove(p)
     shutil.copytree(d, W, dirs_exist_ok=True)
 def list_(): return json.load(open(W + '/app.json'))
-def newer(ver, line):   # a small change in one game and in the core, as a later version would have it
-    a = list_(); f = 'games/mot/main.js'; open(f'{W}/{f}', 'a').write(f'\n// {ver}\n'); c = 'core/style.css'; open(f'{W}/{c}', 'a').write(f'/* {ver} */\n')
+def newer(ver, line, f='games/mot/main.js'):   # a small change in one game and in the core, as a later version would have it
+    a = list_(); open(f'{W}/{f}', 'a').write(f'\n// {ver}\n'); c = 'core/style.css'; open(f'{W}/{c}', 'a').write(f'/* {ver} */\n')
     for i, p in enumerate(a['files']):
-        if p in (f, c): b = open(f'{W}/{p}', 'rb').read(); a['files'][p] = hashlib.sha256(b).hexdigest()[:12]; a['sizes'][i] = len(b)
+        if p in (f, c, 'games/mot/main.js'): b = open(f'{W}/{p}', 'rb').read(); a['files'][p] = hashlib.sha256(b).hexdigest()[:12]; a['sizes'][i] = len(b)
     a['ver'] = ver; a['news'] = [{'ver': ver, 'lines': [line]}] + a['news']; a['build'] = hashlib.sha256(json.dumps(a['files']).encode()).hexdigest()[:12]; json.dump(a, open(W + '/app.json', 'w'), ensure_ascii=False)
 place(OLD or NEW); srv = serve(W)
 with sync_playwright() as p:
@@ -31,5 +31,6 @@ with sync_playwright() as p:
     srv.seen.clear(); g.click('#up'); g.wait_for_function("self.__app?.app.ver === '9.9.1'", timeout=20000); g.wait_for_timeout(1200); got = sorted({x.split('?')[0] for x in srv.seen if not x.endswith(('switch.json', 'sw.js', 'app.json'))}); ok('نزل ما تغيّر وحده، وفتح بالنسخة الجديدة', got == ['/core/style.css', '/games/mot/main.js'], str(got))
     ok('التقدم باقٍ', g.evaluate("localStorage.getItem('app:v1:g:mot')||''").find('"lv":7') > 0); left = g.evaluate("caches.open('mind:files').then(c=>c.keys()).then(k=>k.length)"); live = set(list_()['files'].values()); ok('لا ملفات قديمة على الجهاز', all(k.split('/')[-1] in live for k in g.evaluate("caches.open('mind:files').then(c=>c.keys()).then(k=>k.map(x=>x.url))")), left)
     play(); newer('9.9.2', 'تحديث وصل ناقصًا'); open(W + '/games/mot/main.js', 'a').write('// half'); page(); g.click('#up'); g.wait_for_function("document.querySelector('#upd').innerText.includes('9.9.2')"); g.click('#up'); g.wait_for_function("document.querySelector('#upd').innerText.includes('انقطع')", timeout=40000); shot('u3'); g.reload(); g.wait_for_function('self.__app'); ok('تحديث ناقص: النسخة السابقة باقية', g.evaluate('__app.app.ver') == '9.9.1'); play()
+    g.evaluate('__app.ahead.all(()=>{})'); g.wait_for_timeout(500); newer('9.9.3', 'لعبة لم تُفتح قط', 'games/caravan/art/r_road.webp'); g.reload(); g.wait_for_function('self.__app'); g.wait_for_timeout(6000); g.reload(); g.wait_for_function('self.__app'); g.wait_for_timeout(1500); s = g.evaluate('__app.ahead.state()'); ok('بعد التحميل الكامل: التحديث يُبقي كل الألعاب محفوظة', g.evaluate('__app.app.ver') == '9.9.3' and s['games'] == s['of'], str(s))
     c.set_offline(True); srv.shutdown(); g.reload(); g.wait_for_function('self.__app'); page(); g.click('#up'); g.wait_for_function("document.querySelector('#upd').innerText.includes('تعذّر')", timeout=20000); ok('بلا إنترنت: تقول ذلك وتبقى تعمل', True); play(); b.close()
 print(f'{sum(R)} من {len(R)}', er or ''); sys.exit(0 if all(R) and not er else 1)
