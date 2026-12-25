@@ -2,9 +2,9 @@
 import { key, turn } from '../../keys/1.js';
 const door = self.door;
 const PAD = .15, VW = 430;
-function sound(files) {
-  let ctx, out; const buf = {}, loops = {}, raw = Object.fromEntries(files.map(n => [n, fetch(`sfx/${n}.mp3`).then(r => r.ok ? r.arrayBuffer() : null).catch(() => null)])), on = () => ctx && !door.settings.muted;
-  const loud = () => .62 * (door.settings.fx ?? .5) ** 1.6; door.on('settings', () => { if (out) out.gain.setTargetAtTime(loud(), ctx.currentTime, .05); });
+export function sound(files, from = 'sfx/') {
+  let ctx, out; const buf = {}, loops = {}, raw = Object.fromEntries(files.map(n => [n, fetch(`${from}${n}.mp3`).then(r => r.ok ? r.arrayBuffer() : null).catch(() => null)])), on = () => ctx && !door.settings.muted;
+  const loud = () => .62 * (door.settings.fx ?? .5) ** 1.6; const off = door.on('settings', () => { if (out) out.gain.setTargetAtTime(loud(), ctx.currentTime, .05); });
   const api = {
     join() { api.use(door.ear.ctx); }, wake(fresh) { if (!door.hand && !door.settings.muted) try { api.use(door.ear.wake(fresh)); } catch {} },
     use(e) { if (door.hand || door.settings.muted || !e) return; try { if (ctx !== e) { api.close(); ctx = e; const c = ctx.createDynamicsCompressor(); c.threshold.value = -10; c.ratio.value = 5; out = ctx.createGain(); out.gain.value = loud(); out.connect(c); c.connect(ctx.destination); files.forEach(async n => { const b = await raw[n]; if (b) try { buf[n] = await ctx.decodeAudioData(b.slice(0)); } catch {} }); } } catch {} },
@@ -15,7 +15,9 @@ function sound(files) {
     tone(f, len = .5, vol = .15, at = 0) { if (!on()) return; const t = ctx.currentTime + at, o = ctx.createOscillator(), g = ctx.createGain(); o.type = 'triangle'; o.frequency.value = f; g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(vol, t + .006); g.gain.exponentialRampToValueAtTime(.0001, t + len); o.connect(g).connect(out); o.start(t); o.stop(t + len + .02); },
     seal() { api.tone(262, .5, .16); api.tone(392, .7, .12, .05); }, win() { [196, 247, 294, 392, 494].forEach((f, i) => api.tone(f, .9, .17, i * .12)); }, 
     /** this puzzle falls silent; the engine is the app's and stays */
-    close() { for (const k of Object.keys(loops)) { try { loops[k].s.stop(); } catch {} delete loops[k]; } try { out?.disconnect(); } catch {} ctx = null; out = null; }
+    close() { for (const k of Object.keys(loops)) { try { loops[k].s.stop(); } catch {} delete loops[k]; } try { out?.disconnect(); } catch {} ctx = null; out = null; },
+    /** nobody will ask it for a sound again */
+    end() { api.close(); off?.(); }
   }; return api;
 }
 export const rr = (g, x, y, w, h, r) => { g.beginPath(); g.roundRect(x, y, w, h, r); };

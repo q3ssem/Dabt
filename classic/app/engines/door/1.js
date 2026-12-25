@@ -77,7 +77,7 @@
   async function step(ms) { for (let n = Math.max(1, Math.round(ms * .06)); n-- && !dead;) { T += 1000 / 6; for (;;) { const o = [...timers.values()].filter(o => o.at <= T + .01).sort((x, y) => x.at - y.at || x.n - y.n)[0]; if (!o) break; runTimer(o.n); await soon(); } runFrame(); await soon(); } return T / 10; }
 
   /* ---------- what a game may ask of the app ---------- */
-  const tell = (type, v) => calls[type]?.forEach(f => guard(() => f(v)));
+  const tell = (type, v) => calls[type]?.slice().forEach(f => guard(() => f(v)));
   const plain = v => !v.font && !v.heavy && !v.clear && !v.big && !v.left && !v.tone && !v.dim && (v.size || 1) === 1; let worn = null;
   /** letters, sizes and buttons as the player chose them; a page with the usual choices loads nothing for it */
   const wear = async v => { thrift(v); if (!worn && plain(v)) return; try { worn ||= import(new URL('../type/1/wear.js', HERE)); await (await worn).wear(v); } catch {} };
@@ -110,7 +110,7 @@
     result(v) { send('result', { v: copy(v) }); }, /** a picture for a style: from memory when it is there */ url(p) { const h = held(p); if (typeof h === 'string') return h; const i = new Image(); i.ours = 1; i.src = p; /* counted among what is on its way */ return p; }, measure(name, v) { send('measure', { name, v: copy(v) }); }, exit() { send('exit'); },
     /** the app's one sound engine; a game that stands alone has its own */
     get ear() { try { if (!top && parent.__ear) return parent.__ear; } catch {} return lone; },
-    on(type, f) { (calls[type] ||= []).push(f); }, step: hand ? step : undefined, get box() { return box(); }, get pace() { return { ...pace }; },
+    /** gives the way to stop hearing it */ on(type, f) { (calls[type] ||= []).push(f); return () => { const l = calls[type], i = l.indexOf(f); if (i >= 0) l.splice(i, 1); }; }, step: hand ? step : undefined, get box() { return box(); }, get pace() { return { ...pace }; },
     init: null
   };
   let up = false, turnNo = 0, signed = false, open; door.init = new Promise(r => { open = v => { if (init) return; init = v; saved = copy(v.save); Object.assign(door.settings, v.settings, hand ? { muted: true, haptics: false } : {}); wear(door.settings).then(() => r(v)); }; });

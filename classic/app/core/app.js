@@ -1,7 +1,7 @@
 // The core: it shows the games, opens one, and keeps what the player reached. It knows nothing of what is inside a game.
 import { store } from './store.js'; import { vault } from './vault.js'; import { settings } from './settings.js'; import { faults } from './records.js'; import { enter, inside, leave } from './room.js'; import { sheet, tap, svg, esc, icon, icons } from './ui.js'; import { ahead } from './ahead.js'; import { music } from './music.js'; import { rest } from './rest.js';
 const $ = id => document.getElementById(id), root = document.documentElement, [app, off] = await Promise.all([fetch('app.json', { cache: 'no-cache' }).then(r => r.json()), fetch('switch.json', { cache: 'no-store' }).then(r => r.json()).then(v => v.off || {}).catch(() => ({}))]); root.dataset.build = app.build; icons(app.icons);
-const mine = store.read('off', {}), fav = new Set(store.read('fav', [])), games = app.games.filter(g => !g.beta || store.read('beta', false)); let last = store.read('last', []); games.forEach(g => vault.adopt(g));
+const mine = store.read('off', {}), fav = new Set(store.read('fav', [])), games = app.games.filter(g => !g.beta || app.stage === 'trial' || store.read('beta', false)); let last = store.read('last', []); games.forEach(g => vault.adopt(g));
 /** a look or a game switched off here or from afar is simply not there */
 const stopped = g => off[g.id] || mine[g.id], looks = g => g.has.filter(l => !off[`${g.id}/${l}`] && !mine[`${g.id}/${l}`]);
 /* ---------- search: forgiving about hamza, ta marbuta and marks ---------- */
