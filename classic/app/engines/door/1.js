@@ -25,7 +25,7 @@
   /** true when everything asked for has come, false when nothing at all has moved for twenty seconds. Time asleep in the background is not counted */
   const drawn = () => new Promise(ok => { let calm = 0, still = 0, t = R.now(), seen = life(); const look = () => { const n = R.now(), l = life(); still = l === seen ? still + Math.min(n - t, 100) : 0; t = n; seen = l; calm = some(pend) || owed.size ? 0 : calm + 1; if (calm > 2) ok(true); else if (still > 20000) ok(false); else R.set(look, 16); }; look(); });
   Object.defineProperty(HTMLImageElement.prototype, 'src', { ...src, set(v) { track(this); const h = held(v); if (h && h.then) { want.set(this, v); h.then(u => { if (want.get(this) === v) src.set.call(this, u || v); }, () => src.set.call(this, v)); } else { want.delete(this); src.set.call(this, h || v); } } });
-  self.fetch = (p, o) => { const h = typeof p === 'string' && !o ? held(p) : null; return h ? Promise.resolve(h).then(u => net(u || p)) : net(p, o); };
+  self.fetch = (p, o) => { const h = (typeof p === 'string' || p instanceof URL) && !o ? held(p) : null; return h ? Promise.resolve(h).then(u => net(u || p)) : net(p, o); };
 
   /* ---------- frames and timers, one at a time and in a known order ---------- */
   const frames = new Map(), timers = new Map(), guard = f => { if (dead) return; try { f(); } catch (e) { fail(e); } };

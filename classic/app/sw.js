@@ -11,10 +11,11 @@ async function pull(url) {
   try { const r = await fetch(url, { cache: 'reload', signal: cut.signal }); if (!r.ok) throw Error(url); moved(); if (!r.body?.getReader) return [r, await r.arrayBuffer()]; const g = r.body.getReader(), parts = []; for (let q; !(q = await g.read()).done;) { moved(); parts.push(q.value); } return [r, await new Blob(parts).arrayBuffer()]; } finally { clearTimeout(t); }
 }
 async function fetchOne(path, want) { const box = await caches.open(BOX); if (want && await box.match(key(want))) return; const [r, b] = await pull(base + path), h = await hash(b); if (want && h !== want) throw Error('تغيّر أثناء التنزيل ' + path); await box.put(key(h), new Response(b, { headers: { 'content-type': r.headers.get('content-type') || 'application/octet-stream' } })); return h; }
-const unit = p => p.startsWith('games/') || p.startsWith('beta/') ? p.split('/').slice(0, 2).join('/') : p.startsWith('engines/') ? 'engines' : 'core';
+/* a long story comes in parts: each is a thing of its own, brought whole when the player reaches it */
+const partOf = p => p.match(/^games\/[^/]+\/parts\/[^/]+/)?.[0], unit = p => partOf(p) || (p.startsWith('games/') || p.startsWith('beta/') ? p.split('/').slice(0, 2).join('/') : p.startsWith('engines/') ? 'engines' : 'core');
 let busy = null; const tell = m => self.clients.matchAll({ type: 'window' }).then(l => l.forEach(c => c.postMessage(m)));
 /** what this phone must bring for a list: [path, hash, bytes] of the core, the engines and the games it already keeps; of every game, once the player has asked for them all */
-async function lacking(next) { const has = new Set(await meta('has') || []), whole = await meta('whole'), box = await caches.open(BOX), there = new Set((await box.keys()).map(q => q.url)); return Object.entries(next.files).map(([p, h], i) => [p, h, next.sizes?.[i] || 0]).filter(([p, h]) => { const u = unit(p); return (whole || u === 'core' || u === 'engines' || has.has(u)) && !there.has(key(h)); }); }
+async function lacking(next) { const has = new Set(await meta('has') || []), whole = await meta('whole'), box = await caches.open(BOX), there = new Set((await box.keys()).map(q => q.url)); return Object.entries(next.files).map(([p, h], i) => [p, h, next.sizes?.[i] || 0]).filter(([p, h]) => { const u = unit(p); return (whole && !partOf(p) || u === 'core' || u === 'engines' || has.has(u)) && !there.has(key(h)); }); }
 /** the page of updates asks: look (is there a new version, how big), get (bring it), turn (use it now) */
 const ANSWER = {
   async look() { const now = await meta('now'), r = await fetch(base + 'app.json', { cache: 'no-store' }); if (!r.ok) throw Error('app.json'); const next = await r.json(); if (!now || now.build === next.build) return { same: true, ver: next.ver }; const l = await lacking(next); return { ver: next.ver, news: next.news || [], n: l.length, bytes: l.reduce((a, q) => a + q[2], 0), ready: (await meta('next'))?.build === next.build }; },
@@ -34,7 +35,7 @@ self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(refresh(
 self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
 async function serve(e, path) {
   const now = await meta('now'), h = now?.files[path]; if (path === 'app.json') return now ? new Response(JSON.stringify(now), { headers: { 'content-type': 'application/json' } }) : fetch(e.request);
-  if (!h) return fetch(e.request); const u = unit(path); if (path === u + '/index.html' && (e.request.mode === 'navigate' || e.request.destination === 'iframe')) { const has = await meta('has') || []; if (!has.includes(u)) { has.push(u); await meta('has', has); e.waitUntil((async () => { for (const [p, x] of Object.entries(now.files)) if (unit(p) === u) await bring(p, x).catch(() => {}); })()); } }
+  if (!h) return fetch(e.request); const u = unit(path); if (path === u + '/index.html' && (e.request.mode === 'navigate' || e.request.destination === 'iframe') || partOf(path) && /\/art\/.*\.webp$/.test(path)) { const has = await meta('has') || []; if (!has.includes(u)) { has.push(u); await meta('has', has); e.waitUntil((async () => { for (const [p, x] of Object.entries(now.files)) if (unit(p) === u) await bring(p, x).catch(() => {}); })()); } }
   const box = await caches.open(BOX), kept = await box.match(key(h)); if (kept) return kept; try { await bring(path, h); } catch { return fetch(e.request); } return await box.match(key(h));
 }
 self.addEventListener('fetch', e => {

@@ -1,0 +1,9 @@
+// يثبت كل مشهد بقواعد اللعب نفسها: الحل المكتوب قانوني خطوة خطوة، ولا حل أقصر منه ببحث كامل، ولكل شيء رسم وسطر.
+import { STAGES } from './stages.mjs'; import * as R from './rules.mjs'; import { CHAPTERS, PARTS } from './story.mjs'; import { readFileSync } from 'node:fs';
+let bad = 0; const err = (i, m) => { bad++; console.log('خطأ', i + 1, m); }, art = readFileSync(new URL('./sketch.mjs', import.meta.url), 'utf8') + readFileSync(new URL('../meet/art/things.mjs', import.meta.url), 'utf8');
+STAGES.forEach((st, i) => {
+  let s = R.fresh(st); if (R.won(st, s)) err(i, 'محلول من البداية'); for (const [k, m] of st.sol.entries()) { if (!R.moves(st, s).some(x => JSON.stringify(x.m) === JSON.stringify(m))) return err(i, 'نقلة غير قانونية ' + k); s = R.apply(st, s, m); if (R.won(st, s) !== (k === st.sol.length - 1)) return err(i, 'الفوز في غير موضعه'); }
+  if ((R.count(st, s) ?? st.sol.length) !== st.par) err(i, 'طول الحل'); const find = CHAPTERS[i / PARTS | 0].find[i % PARTS]; if (find.length !== st.items.length) err(i, 'عدد الأسطر'); for (const [n] of find) if (!new RegExp(`\\b(mem_)?${n}("|:)`).test(art)) err(i, 'بلا رسم ' + n);
+  const s0 = R.fresh(st), D = new Map([[R.key(s0), 0]]), q = [s0], out = []; let d = null; for (let j = 0; j < q.length; j++) { const a = q[j], e = D.get(R.key(a)); if (R.won(st, a)) { d ??= e; break; } for (const n of R.moves(st, a)) { const k = R.key(n.s); if (!D.has(k)) { D.set(k, e + 1); q.push(n.s); } } }
+  if (d !== st.par) err(i, 'أقصر حل ' + d); console.log(`${(i / PARTS | 0) + 1}.${i % PARTS + 1} ${st.kind}: أقصر حل ${d}، أوضاع ${D.size}`);
+}); if (STAGES.length !== CHAPTERS.length * PARTS) { bad++; console.log('عدد المشاهد', STAGES.length); } if (new Set(STAGES.map(s => JSON.stringify([s.walls, s.at]))).size !== STAGES.length) { bad++; console.log('مشهد مكرر'); } console.log(bad ? 'أخطاء ' + bad : 'كل المشاهد مثبتة'); process.exit(bad ? 1 : 0);
