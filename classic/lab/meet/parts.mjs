@@ -1,19 +1,23 @@
 // موعد عند الشق: رسم مشترك بين الفصول. الغرفتان، والشخصيتان بلقطات المشي، والذكريات، وحياة الغرفة.
-import * as R from './rules.mjs'; import { art, at as img, cast, backdrop } from './art.mjs';
+import * as R from './rules.mjs'; import { art, at as img, cast, backdrop } from './art.mjs'; import { arrange, furnish, corners, rug, stand } from './furn.mjs';
 export const C = 50, X0 = 40, TOP = [130, 412], INK = '#3a2210', DN = nt => nt ? '_night' : '_day', xy = (r, c) => [X0 + (c % R.W + .5) * C, TOP[r] + ((c / R.W | 0) + .5) * C];
 /** أي غرفة وخانة تحت الإصبع، أو فراغ */
 export const cellAt = (x, y) => { for (const r of [0, 1]) { const a = Math.floor((x - X0) / C), b = Math.floor((y - TOP[r]) / C); if (a >= 0 && b >= 0 && a < R.W && b < R.H) return [r, b * R.W + a]; } return null; };
 export const wallName = (r, c, k) => `wall_${'ab'[r]}${r ? 1 + (c * 5 + (c / R.W | 0) * 2 + k) % 4 : [1, 3, 4][(c * 5 + (c / R.W | 0) + k) % 3]}`;
 export const block = (g, n, x, y) => { cast(g, n, x + 3, y + 5, { ax: 25, ay: 33, a: .5 }); img(g, n, x, y, { ax: 25, ay: 33 }); };
+/** أثاث غرفة العالم r. في لغز الصندوق لا يظهر صندوق ثانٍ يشبهه */
+export const roomSet = (st, r, k) => arrange(st.walls[r], { k, side: () => r, no: st.kind === 'box' || st.kind === 'home' ? r ? [5] : [2, 4] : [] });
+export const single = (g, st, r, c, k) => { const [, n, [u, v]] = arrange(st.walls[r], { k, side: () => r, single: true }).find(q => q[0][0] === c); stand(g, n, X0 + u * C, TOP[r] + v * C - 2); };
 const line = (g, nt, x0, y0, w, h) => { g.strokeStyle = nt ? 'rgba(255,255,255,.12)' : 'rgba(60,35,10,.17)'; g.lineWidth = 1; g.beginPath(); for (let x = C; x < w; x += C) { g.moveTo(x0 + x, y0); g.lineTo(x0 + x, y0 + h); } for (let y = C; y < h; y += C) { g.moveTo(x0, y0 + y); g.lineTo(x0 + w, y0 + y); } g.stroke(); };
 /** خلفية مكان الفصل: البيتان أو المختبر أو الحديقة */
 export const wall = (g, b, api) => backdrop(g, ({ light: 'bg_lab', dark: 'bg_lab', photo: 'bg_lab', thread: 'bg_garden' }[api.st.kind] || 'bg') + DN(api.night), b);
 /** ضوء الليل: مصباح في بيت ليان، وقمر في بيت فادي */
 const lamp = (g, r, x, y, w, h) => { g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip(); g.globalCompositeOperation = 'soft-light'; const q = g.createRadialGradient(x + (r ? 290 : 80), y + 40, 10, x + (r ? 250 : 110), y + 90, 330); q.addColorStop(0, r ? 'rgba(205,235,255,1)' : 'rgba(255,205,110,1)'); q.addColorStop(.55, r ? 'rgba(150,200,255,.55)' : 'rgba(255,150,50,.6)'); q.addColorStop(1, 'rgba(10,10,30,.25)'); g.fillStyle = q; g.fillRect(x, y, w, h); g.restore(); };
+const RUGS = ['box', 'echo', 'time'];
 /** الغرفتان. walls يرسم الجدران ثابتة لمن لا يمشي بينها */
 export function rooms(g, b, api, walls) {
   const nt = api.night, d = DN(nt), st = api.st; wall(g, b, api);
-  for (const r of [0, 1]) { const y0 = TOP[r], n = `room_${'ab'[r]}${d}`; cast(g, n, X0, y0 + 7, { ax: 12, ay: 12, a: .5 }); img(g, n, X0, y0, { ax: 12, ay: 12 }); if (nt) lamp(g, r, X0, y0, 350, 250); line(g, nt, X0, y0, 350, 250); for (const c of st.rifts || (st.rift === undefined ? [] : [st.rift])) img(g, r ? 'rift_b' : 'rift_a', ...xy(r, c), { s: .94 }); if (walls) for (const c of [...st.walls[r]].sort((p, q) => p - q)) block(g, wallName(r, c, api.idx), ...xy(r, c)); }
+  for (const r of [0, 1]) { const y0 = TOP[r], n = `room_${'ab'[r]}${d}`; cast(g, n, X0, y0 + 7, { ax: 12, ay: 12, a: .5 }); img(g, n, X0, y0, { ax: 12, ay: 12 }); if (nt) lamp(g, r, X0, y0, 350, 250); if (RUGS.includes(st.kind)) rug(g, r, X0 + 175, y0 + 125); line(g, nt, X0, y0, 350, 250); for (const c of st.rifts || (st.rift === undefined ? [] : [st.rift])) img(g, r ? 'rift_b' : 'rift_a', ...xy(r, c), { s: .94 }); if (walls) furnish(g, roomSet(st, r, api.idx), X0, y0); corners(g, X0 - 12, y0 - 12, 374, 274, r ? [2, 3] : [0, 1]); }
 }
 /** غرفة الموعد: نصفها الأعلى من بيت ليان، والأسفل من بيت فادي، وبينهما شق متعرج */
 export const Y7 = 165, xy7 = c => [X0 + (c % 7 + .5) * C, Y7 + ((c / 7 | 0) + .5) * C];
@@ -22,7 +26,7 @@ export function oneRoom(g, b, api) {
   g.fillStyle = 'rgba(10,5,2,.45)'; g.beginPath(); g.roundRect(X0 - 10, Y7 - 4, 370, 474, 14); g.fill();
   for (const r of [0, 1]) { const n = `room_${'ab'[r]}${d}`; g.save(); g.beginPath(); g.moveTo(X0 - 20, r ? Y7 + 470 : Y7 - 20); for (const [x, y] of zig) g.lineTo(x, y); g.lineTo(X0 + 370, r ? Y7 + 470 : Y7 - 20); g.closePath(); g.clip(); img(g, n, X0, r ? Y7 + 200 : Y7, { ax: 12, ay: 12 }); g.restore(); }
   if (nt) { lamp(g, 0, X0, Y7, 350, 225); lamp(g, 1, X0, M, 350, 225); }
-  for (const [w, c] of [[12, 'rgba(90,240,220,.28)'], [6, 'rgba(255,214,120,.65)'], [2.4, '#fffbe6']]) { g.strokeStyle = c; g.lineWidth = w; g.lineJoin = 'round'; g.beginPath(); zig.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.stroke(); } line(g, nt, X0, Y7, 350, 450);
+  for (const [w, c] of [[12, 'rgba(90,240,220,.28)'], [6, 'rgba(255,214,120,.65)'], [2.4, '#fffbe6']]) { g.strokeStyle = c; g.lineWidth = w; g.lineJoin = 'round'; g.beginPath(); zig.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.stroke(); } line(g, nt, X0, Y7, 350, 450); corners(g, X0 - 12, Y7 - 12, 374, 474);
 }
 /** سهم التلميح */
 export const arrow = (g, x, y, k, now) => { const e = Math.sin(now / 160) * 4; g.save(); g.translate(x, y); g.rotate([-Math.PI / 2, 0, Math.PI / 2, Math.PI][k]); g.translate(36 + e, 0); g.fillStyle = '#ffd84d'; g.strokeStyle = '#3d1d08'; g.lineWidth = 3; g.beginPath(); g.moveTo(15, 0); g.lineTo(-5, -13); g.lineTo(-5, 13); g.closePath(); g.stroke(); g.fill(); g.restore(); };

@@ -1,5 +1,5 @@
 // فصل العتمة: كل واحد لا يرى أرضه، وخريطتها مرسومة في غرفة الآخر. يمشي حتى يلمس جدارًا.
-import * as R from './rules.mjs'; import { feel } from './rules-new.mjs'; import { at as img } from './art.mjs'; import { CHAPTERS, MEMORY } from './story.mjs'; import { rooms, C, X0, TOP, xy, wallName, block, person, memory, arrow, halo, text } from './parts.mjs';
+import * as R from './rules.mjs'; import { feel } from './rules-new.mjs'; import { at as img } from './art.mjs'; import { CHAPTERS, MEMORY } from './story.mjs'; import { rooms, C, X0, TOP, xy, single, person, memory, arrow, halo, text } from './parts.mjs';
 const INKS = ['255,206,120', '140,220,255'];
 export const scene = (g, b, api) => rooms(g, b, api);
 export default function make(api) {
@@ -15,7 +15,7 @@ export default function make(api) {
     async play([r, d]) { go(r, d); while (mv) await new Promise(q => setTimeout(q, 16)); await new Promise(q => setTimeout(q, 90)); }, glow(m) { glow = { m, t: performance.now() }; },
     draw(g, now, line) { line();
       const st = api.st, s = api.s; lay ||= document.createElement('canvas');
-      for (const r of [0, 1]) { const y0 = TOP[r], o = 1 - r, me = where(r), c = INKS[o]; for (const b of st.walls[r]) if (joy || seen[r].has(b)) { g.save(); g.globalAlpha = joy || .95; block(g, wallName(r, b, api.idx), ...xy(r, b)); g.restore(); }
+      for (const r of [0, 1]) { const y0 = TOP[r], o = 1 - r, me = where(r), c = INKS[o]; for (const b of st.walls[r]) if (joy || seen[r].has(b)) { g.save(); g.globalAlpha = joy || .95; single(g, st, r, b, api.idx); g.restore(); }
         // عتمة الغرفة، وحول صاحبها ضوء صغير
         lay.width = 700; lay.height = 500; const q = lay.getContext('2d'); q.scale(2, 2); q.fillStyle = `rgba(9,10,24,${.8 * (1 - joy)})`; q.fillRect(0, 0, 350, 250); q.globalCompositeOperation = 'destination-out'; const z = q.createRadialGradient(me[0] - X0, me[1] - y0, 6, me[0] - X0, me[1] - y0, 46); z.addColorStop(0, 'rgba(0,0,0,.85)'); z.addColorStop(1, 'rgba(0,0,0,0)'); q.fillStyle = z; q.fillRect(0, 0, 350, 250); g.drawImage(lay, X0, y0, 350, 250);
         img(g, r ? 'rift_b' : 'rift_a', ...xy(r, st.rift), { s: .8 });

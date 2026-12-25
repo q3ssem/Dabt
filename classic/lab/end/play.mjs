@@ -3,6 +3,8 @@ import * as R from './rules.mjs'; import { clamp } from '../meet/kit.mjs'; impor
 const Y0 = 165, BW = 350, BH = 450, xy = c => [X0 + (c % 7 + .5) * C, Y0 + (Math.floor(c / 7) + .5) * C], OWN = ['#ffb84a', '#79d3f2'], WHO = ['ليان', 'فادي'], TUNE = [392, 440, 523, 494, 587, 523];
 const WHY = { other: ['هذه من بيته. يدفعها فادي', 'هذه من بيتها. تدفعها ليان'], shelf: 'الرفّ للقطع الزائدة فقط', cross: 'الشريط لا يعبر نفسه', note: 'هذه ليست النغمة التالية', wet: 'بركة. ستبتلّ العينات', rain: 'سيبتلّ. لا شرفة هنا، والمظلّة بعيدة', leave: 'سيبقى فادي تحت المطر' };
 const PLACE = { pair: 'one', strip: 'apart_a', tape: 'one', dry: 'street', home: 'one' };
+import { arrange, furnish, corners } from '../meet/furn.mjs';
+const HOME = new WeakMap(), indoor = st => { let q = HOME.get(st); if (!q) HOME.set(st, q = st.kind === 'home' ? st.walls.filter(c => c > 20) : st.kind === 'dry' ? [] : st.walls); return q; }, half = c => c % 7 > 3 ? 1 : 0;
 const box = (g, x, y, w, h, r, f, s, l = 1.5) => { g.beginPath(); g.roundRect(x, y, w, h, r); if (f) { g.fillStyle = f; g.fill(); } if (s) { g.strokeStyle = s; g.lineWidth = l; g.stroke(); } }, block = (g, n, x, y) => { shade(g, n, x + 3, y + 5, { ax: 25, ay: 33 }); put(g, n, x, y, { ax: 25, ay: 33 }); };
 const grid = (g, y0 = 0, y1 = 9) => { g.strokeStyle = 'rgba(30,14,4,.2)'; g.lineWidth = 1; g.beginPath(); for (let i = 1; i < 7; i++) { g.moveTo(X0 + i * C, Y0 + y0 * C); g.lineTo(X0 + i * C, Y0 + y1 * C); } for (let i = y0 + 1; i < y1; i++) { g.moveTo(X0, Y0 + i * C); g.lineTo(X0 + BW, Y0 + i * C); } g.stroke(); };
 /** أرض البيت الواحد: دافئة عند ليان وباردة عند فادي، وبينهما أثر الشق مرمّمًا بالذهب */
@@ -16,7 +18,7 @@ export function scene(g, b, api) {
   else if (kd === 'home') { street(3); grid(g, 0, 3); oneHouse(g, Y0 + 4 * C, 5 * C, nt); grid(g, 4, 9); for (let i = 0; i < 7; i++) if (i !== st.door) { const [x, y] = xy(21 + i); put(g, 'part_wall', x, y + 2, { s: 1.02 }); } for (const [x, y] of [xy(st.items[1][3])]) { shade(g, 'carry_table_h', x + 25, y + 6, { a: .5 }); put(g, 'carry_table_h', x + 25, y, { s: 1.02 }); } }
   else { oneHouse(g, Y0, BH, nt); grid(g); }
   if (kd === 'strip') { for (const c of st.shelf) { piece(g, 'shelf', ...xy(c), 50); } }
-  g.drawImage(pic['frame_' + (kd === 'dry' ? 'street' : 'wood')], X0 + BW / 2 - 565 / 3, Y0 + BH / 2 - 715 / 3, 1130 / 3, 1430 / 3);
+  g.drawImage(pic['frame_' + (kd === 'dry' ? 'street' : 'wood')], X0 + BW / 2 - 565 / 3, Y0 + BH / 2 - 715 / 3, 1130 / 3, 1430 / 3); corners(g, X0 - 11, Y0 - 11, BW + 22, BH + 22);
 }
 /** لوح النسخة: دافئ أو بارد أو ذهبي للواحد */
 const tile = (g, n, x, y, w) => { g.save(); g.shadowColor = 'rgba(0,0,0,.5)'; g.shadowBlur = 6; g.shadowOffsetY = 3; piece(g, ['tray_a', 'tray_b', 'tray_one'][w], x, y, 46); g.restore(); g.fillStyle = w === 2 ? 'rgba(255,248,222,.45)' : w ? 'rgba(244,251,255,.55)' : 'rgba(255,240,208,.86)'; g.beginPath(); g.roundRect(x - 17, y - 17, 34, 34, w === 1 ? 2 : 6); g.fill(); thing(g, n, x, y, w === 2 ? .92 : 1.02); };
@@ -62,7 +64,7 @@ export function make(api) {
       if (lean > .01 && leanD >= 0 && !mv) for (const r of [0, 1]) if (both() || hold?.t === r) { pos[r][0] += R.DX[leanD] * lean * 4; pos[r][1] += R.DY[leanD] * lean * 4; }
       const mark = (c, col, r = 18) => { const [x, y] = xy(c); g.strokeStyle = 'rgba(20,10,4,.6)'; g.lineWidth = 5.5; g.beginPath(); g.arc(x, y, r + pulse, 0, 7); g.stroke(); g.strokeStyle = col; g.lineWidth = 3; g.stroke(); return [x, y]; }, feet = (c, r) => { const [x, y] = mark(c, OWN[r]); g.fillStyle = OWN[r]; for (const e of [-1, 1]) { g.beginPath(); g.ellipse(x + e * 5, y + e * 2, 3.4, 6.5, e * .12, 0, 7); g.fill(); } };
       const spot = (n, c, hot) => { const [x, y] = xy(c); g.setLineDash([5, 4]); box(g, x - 20, y - 20, 40, 40, 10, 'rgba(255,248,228,.34)', hot ? '#ffe08a' : 'rgba(60,30,10,.75)', hot ? 3.2 : 2); g.setLineDash([]); g.save(); g.globalAlpha = .4; thing(g, n, x, y, .95); g.restore(); };
-      for (const c of st.walls) { const [x, y] = xy(c), out = K === 'dry' || K === 'home' && c < 21; L.push([y, () => block(g, out ? `street_${1 + (c * 5 + (c / 7 | 0)) % 4}` : `home_${1 + (c * 3 + (c / 7 | 0) + i0) % 5}`, x, y)]); }
+      for (const c of st.walls) if (K === 'dry' || K === 'home' && c < 21) { const [x, y] = xy(c); L.push([y, () => block(g, `street_${1 + (c * 5 + (c / 7 | 0)) % 4}`, x, y)]); } furnish(g, arrange(indoor(st), { k: i0, side: half }), X0, Y0, L);
       if (K === 'pair') {
         if (st.place) st.place.forEach((c, j) => { if (!(s.k >> j & 1)) spot(names[j][0], c, s.p[j * 2] === s.p[j * 2 + 1]); });
         for (let j = 0; j < s.p.length / 2; j++) { const one = s.p[j * 2] === s.p[j * 2 + 1], end = mv && mv.push ? R.go(mv.b.w[mv.t], mv.d) : -1; for (const q of one ? [0] : [0, 1]) { const c = s.p[j * 2 + q]; if (c < 0) continue; const moves = mv?.push && c === mv.b.w[mv.t], [x, y] = moves ? mix(c, end, x1) : xy(c); L.push([y - 2, () => { tile(g, names[j][0], x, y, one ? 2 : q); if (one && s.k >> j & 1) halo(g, x, y, 32, '255,230,150', .4); }]); } }
