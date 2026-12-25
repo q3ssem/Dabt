@@ -1,8 +1,10 @@
 // موعد عند الشق: رسم مشترك بين الفصول. الغرفتان، والشخصيتان بلقطات المشي، والذكريات، وحياة الغرفة.
-import * as R from './rules.mjs'; import { art, at as img, cast, backdrop } from './art.mjs'; import { arrange, furnish, corners, rug, stand } from './furn.mjs';
-export const C = 50, X0 = 40, TOP = [130, 412], INK = '#3a2210', DN = nt => nt ? '_night' : '_day', xy = (r, c) => [X0 + (c % R.W + .5) * C, TOP[r] + ((c / R.W | 0) + .5) * C];
+import * as R from './rules.mjs'; import { art, at as img, cast, backdrop } from './art.mjs'; import { mode, hxy, FLOOR, cw, ch } from './house.mjs'; import { arrange, furnish, corners, rug, stand } from './furn.mjs';
+export const C = 50, X0 = 40, TOP = [130, 412], INK = '#3a2210', DN = nt => nt ? '_night' : '_day', xy = (r, c) => mode.on ? hxy(r, c) : [X0 + (c % R.W + .5) * C, TOP[r] + ((c / R.W | 0) + .5) * C];
 /** أي غرفة وخانة تحت الإصبع، أو فراغ */
-export const cellAt = (x, y) => { for (const r of [0, 1]) { const a = Math.floor((x - X0) / C), b = Math.floor((y - TOP[r]) / C); if (a >= 0 && b >= 0 && a < R.W && b < R.H) return [r, b * R.W + a]; } return null; };
+/** مقاس الخانة في الغرفة r */
+export const cell = r => mode.on ? [cw(r), ch(r)] : [C, C];
+export const cellAt = (x, y) => { for (const r of [0, 1]) { const [w, h] = cell(r), a = Math.floor((x - (mode.on ? FLOOR[r][0] : X0)) / w), b = Math.floor((y - (mode.on ? FLOOR[r][1] : TOP[r])) / h); if (a >= 0 && b >= 0 && a < R.W && b < R.H) return [r, b * R.W + a]; } return null; };
 export const wallName = (r, c, k) => `wall_${'ab'[r]}${r ? 1 + (c * 5 + (c / R.W | 0) * 2 + k) % 4 : [1, 3, 4][(c * 5 + (c / R.W | 0) + k) % 3]}`;
 export const block = (g, n, x, y) => { cast(g, n, x + 3, y + 5, { ax: 25, ay: 33, a: .5 }); img(g, n, x, y, { ax: 25, ay: 33 }); };
 /** أثاث غرفة العالم r. في لغز الصندوق لا يظهر صندوق ثانٍ يشبهه */

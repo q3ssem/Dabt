@@ -27,6 +27,12 @@ for r, z in enumerate('ab'):
             c = im.crop(bx); q = c.getchannel('A').point(lambda v: 255 * (v > 70)).getbbox(); c = c.crop(q); w, (h0, h1) = FIT.get(n) or FIT[n[0]]; h = (h0, h1)[r]; k = min(w / c.width, h / c.height); tw, th = c.width * k, c.height * k
             if n[0] in 'tw': tw = min(w, tw * 1.13)
             P[z + n] = c.resize((round(tw * 3), round(th * 3)), Image.LANCZOS); M[z + n] = {'p': [[p[0], *[round((v - bx[i % 2] - q[i % 2]) / (c.width, c.height)[i % 2], 4) if i < (4 if p[0] == 'p' else 2) else round(v / c.width, 4) for i, v in enumerate(p[1:])]] for p in PT[z].get(n, [])]}
+# الأبواب والأزرار: x1 باب ليان مغلق وx2 مفتوح، x3 وx4 لفادي، x5 زر ليان وx6 مضغوط، x7 وx8 لفادي. الياقوتة بنفسجية فلا يُزال لونها
+from scipy import ndimage as nd
+raw = np.asarray(L('TOKENS')).astype(int); bg = (raw[..., 0] > 170) & (raw[..., 2] > 170) & (raw[..., 1] < 95); lb, _ = nd.label(bg); out = lb == lb[0, 0]
+for i in range(8):
+    X0, Y0 = i % 4 * 384, i // 4 * 512; q = raw[Y0:Y0 + 512, X0:X0 + 384]; m = (~(bg if i < 4 else out))[Y0:Y0 + 512, X0:X0 + 384]; al = nd.gaussian_filter(nd.binary_erosion(m, iterations=1).astype(float), .7); c = q.copy(); edge = nd.distance_transform_edt(m) < (99 if i < 4 else 4); v = np.maximum(0, np.minimum(c[..., 0], c[..., 2]) - c[..., 1] - 3) * edge; c[..., 0] -= v; c[..., 2] -= v
+    im = Image.fromarray(np.dstack([c, al * 255]).clip(0, 255).astype(np.uint8), 'RGBA'); ys, xs = np.where(al > .3); im = im.crop((xs.min(), ys.min(), xs.max() + 1, ys.max() + 1)); k = (44 / 228 if i < 4 else 42 / 202) * 3; P[f'x{i + 1}'] = im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS); M[f'x{i + 1}'] = {'p': []}
 sh = Image.new('RGBA', (1400, 2400)); x = y = h = 0
 for n, c in sorted(P.items(), key=lambda q: -q[1].height):
     if x + c.width + 4 > 1400: x = 0; y += h + 4; h = 0

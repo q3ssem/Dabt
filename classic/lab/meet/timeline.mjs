@@ -23,7 +23,7 @@ export function timeline(api) {
     draw(g, now) {
       const st = api.st, k = st.kind, [R, L, Y] = spot(), log = api.log, n = log.length, per = Math.min(STEP, (R - L - 14) / Math.max(st.par || 10, n, 6)), X = i => R - 6 - i * per, H = tall(), calm = api.calm.matches;
       if (k !== 'time') { const l = { echo: 64, thread: 64 }[k] ?? L; if (!house()) bar(g, l, R, Y, H); if (grab?.on) { g.strokeStyle = 'rgba(255,240,192,.9)'; g.lineWidth = 2; g.beginPath(); g.roundRect(l - 6, Y - H - 2, R - l + 12, H * 2 + 4, 8); g.stroke(); } }
-      if (k === 'song' && !grab?.on) return;
+      if (k === 'song' && !house() && !grab?.on) return;
       const at = i => i < 1 ? [0, 0] : i > n ? [0, 0] : who(k, log[i - 1], i < n ? log[i] : api.s), off = (r, i) => { const m = at(i), a = i < 1 ? 5 : m[0] && m[1] ? 2 : m[r] ? 8.5 : 4; return (r ? 1 : -1) * a * (1 - joy) * (house() ? .6 : 1); }, hx = X(head);
       // ما لم يمضِ بعد
       g.strokeStyle = 'rgba(235,225,255,.28)'; g.lineWidth = 1.6; g.setLineDash([2, 7]); g.lineDashOffset = calm ? 0 : now / 60; g.beginPath(); g.moveTo(hx - 6, Y); g.lineTo(L, Y); g.stroke(); g.setLineDash([]);

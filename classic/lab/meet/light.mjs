@@ -1,9 +1,9 @@
 // فصل المرايا: لمسة تدير المرآة في العالمين، وكل عالم يراها معكوسة. الشعاع يخرج من فانوس كل واحد.
-import * as R from './rules.mjs'; import { at as img } from './art.mjs'; import { rooms, xy, cellAt, person, memory, halo, INK } from './parts.mjs';
+import * as R from './rules.mjs'; import { at as img } from './art.mjs'; import { home } from './house.mjs'; import { rooms, xy, cellAt, person, memory, halo, INK } from './parts.mjs';
 const RAY = ['255,206,92', '130,232,255'];
 export const scene = (g, b, api) => rooms(g, b, api, true);
 export default function make(api) {
-  const { snd } = api; let ang = [], vel = [], glow = null, joy = 0, lit = [0, 0], t0 = 0; const want = i => ang[i] === undefined ? 0 : ang[i].to;
+  const { snd } = api, H = home(api); let ang = [], vel = [], glow = null, joy = 0, lit = [0, 0], t0 = 0; const want = i => ang[i] === undefined ? 0 : ang[i].to;
   const reset = () => { ang = api.st.mir.map((_, i) => { const a = api.s >> i & 1 ? -45 : 45; return { x: a, to: a }; }); vel = ang.map(() => 0); };
   const flip = i => { if (api.over) return; glow = null; const s = R.apply(api.st, api.s, i), was = [0, 1].map(r => R.beam(api.st, api.s, r)); ang[i].to += 90; snd.cut('dull', { len: .16, vol: .5, rate: 1.25 }); snd.tone(660 + i * 34, .35, .05); api.commit(s); [0, 1].forEach(r => { const b = R.beam(api.st, s, r); if (b.gem && !was[r].gem) snd.tone(r ? 784 : 880, .5, .1); if (b.ok && !was[r].ok) snd.seal(); }); t0 = performance.now(); };
   return {
@@ -11,7 +11,7 @@ export default function make(api) {
     down(x, y) { let b = null, d = 30; api.st.mir.forEach((c, i) => { for (const r of [0, 1]) { const [u, w] = xy(r, c), e = Math.hypot(u - x, w - y); if (e < d) { d = e; b = i; } } }); if (b !== null) flip(b); else if (cellAt(x, y)) api.say('المس مرآة لتديرها'); }, move() {}, up() {},
     tick(dt) { let live = !api.calm.matches; ang.forEach((a, i) => { vel[i] += ((a.to - a.x) * 210 - vel[i] * 19) * dt; a.x += vel[i] * dt; if (Math.abs(a.to - a.x) < .3 && Math.abs(vel[i]) < 2) { a.x = a.to; vel[i] = 0; } else live = true; }); if (api.over && joy < 1) { joy = Math.min(1, joy + dt * .8); live = true; } if (glow && performance.now() - glow.t > 3200) glow = null; return live || !!glow; },
     async play(i) { flip(i); await new Promise(q => setTimeout(q, 330)); }, glow(m) { glow = { m, t: performance.now() }; },
-    draw(g, now, line) { line();
+    draw(g, now, line) { line(); if (api.st.set) { H.still(g, now); H.light(g, now); }
       const st = api.st, turning = ang.some((a, i) => Math.abs(a.x - a.to) > 14), fl = api.calm.matches ? 1 : .88 + .12 * Math.sin(now / 90);
       for (const r of [0, 1]) {
         const b = R.beam(st, api.s, r), pts = b.path.map(c => xy(r, c)), [ex, ey] = pts[pts.length - 1]; if (!b.end && b.out !== undefined) pts.push([ex + R.DX[b.out] * 24, ey + R.DY[b.out] * 24]); const c = RAY[r];
