@@ -18,45 +18,27 @@ var look_modern_exports = {};
 __export(look_modern_exports, {
   default: () => look_modern_default
 });
-import { TAU } from "../../engines/math/1.js";
-import { pic, BRASS, sign, text, arrow, place } from "../../engines/paint/1/play.js";
-import { shade, wood, wash, line, knob, tone, fade, glow, rr, disc } from "../../engines/paint/1/kit.js";
-import { sky, hills, sea, lighthouse, quay, palm, bush } from "../../engines/paint/1/scene.js";
-import { rock, coil } from "../../engines/paint/1/clutter.js";
-var COL, TOP, look_modern_default;
+import { text, arrow, place, put, pic } from "../../engines/paint/1/play.js";
+import { shade, line, tone, fade, glow, rr, disc } from "../../engines/paint/1/kit.js";
+import { sky } from "../../engines/paint/1/scene.js";
+import { art, ground, tint, board } from "../../engines/hand/1.js";
+var A, COL, TOP, look_modern_default;
 var init_look_modern = __esm({
-  "games/code/look-modern.js"() {
+  async "games/code/look-modern.js"() {
+    A = await art("bg", "ring", "glass");
     COL = ["#ffd045", "#f2543f", "#3fb56a", "#3f8fe0"];
-    TOP = [215, 214];
+    TOP = [215, 215];
     look_modern_default = (api, W) => {
       const { bits } = api;
       const P = place((g, X) => {
-        sky(g, X, 452, { sun: [80, 176, 26], top: X.n ? void 0 : "#5d9fb6", low: "#f4c98a" });
-        hills(g, X, 456, 54, "#8f7a72", 7);
-        sea(g, X, 452, 720, "#2f7f8d");
-        g.beginPath();
-        g.moveTo(90, 520);
-        g.quadraticCurveTo(130, 462, 215, 462);
-        g.quadraticCurveTo(310, 462, 346, 520);
-        g.quadraticCurveTo(220, 548, 90, 520);
-        g.fillStyle = wash(g, "#8a7058", 90, 462, 256, 80);
-        g.fill();
-        line(g, 2.4);
-        lighthouse(g, 215, 486, 296, X.n, "#b5493a");
-        quay(g, X, 690);
-      }, {
-        lamps: () => [[215, 800, 260, 0.8], [215, 230, 150, 0.7]],
-        dress(g, X) {
-          for (const [x, y, r, s] of [[98, 524, 15, 3], [330, 522, 17, 4], [130, 532, 9, 5], [300, 534, 10, 7], [350, 530, 8, 8]]) rock(g, x, y, r, s);
-          palm(g, 122, 508, 78, 0.72);
-          palm(g, 318, 506, 60, 0.6);
-          for (const [x, y, s, c, d] of [[146, 500, 0.5, "#d8447f", 3], [292, 498, 0.55, "#f0a030", 5], [172, 512, 0.36, "", 7]]) bush(g, x, y, s, c, d);
-          g.beginPath();
-          g.ellipse(215, 526, 142, 14, 0, 0.1, 3);
-          line(g, 3.4, "rgba(240,255,250,.75)");
-          coil(g, 40, 846, 0.8);
-        }
-      });
+        sky(g, X, 452, { sun: [80, 176, 26] });
+        ground(g, A.bg, X);
+      }, { lamps: () => [[215, 800, 260, 0.8], [215, 230, 150, 0.7]] });
+      const lamp = (k) => pic("hand sl" + k, 100, 114, (g) => {
+        g.translate(0, -9);
+        g.drawImage(tint(A.glass, COL[k]), -32, -32, 64, 64);
+        g.drawImage(A.ring, -48, -48, 96, 110.4);
+      }, 1);
       return {
         on: {
           spark() {
@@ -68,30 +50,12 @@ var init_look_modern = __esm({
           for (let k = 0; k < 4; k++) {
             const [x, y] = W.pos[k];
             const on = W.press?.c === k;
-            g.drawImage(pic("sl", 108, 124, (g2) => {
-              shade(g2, 0, 50, 48, 11, 0.6);
-              wood(g2, -28, 32, 56, 19, "#6d4429", { r: 4 });
-              g2.beginPath();
-              g2.arc(0, 0, 43, 0, 7);
-              g2.fillStyle = wash(g2, BRASS, -43, -43, 86, 86);
-              g2.fill();
-              line(g2, 3);
-              for (let i = 0; i < 8; i++) knob(g2, Math.cos(i * TAU / 8) * 37, Math.sin(i * TAU / 8) * 37, 2.6);
-            }), x - 54, y - 62 + (on ? 2 : 0), 108, 124);
-            const c = COL[k];
-            const o = W.lit[k];
+            shade(g, x, y + 56, 44, 9, 0.5);
+            put(g, lamp(k), x, y + 9 + (on ? 2 : 0));
             g.beginPath();
-            g.arc(x, y + (on ? 2 : 0), 30, 0, 7);
-            const q = g.createRadialGradient(x - 9, y - 11, 2, x, y, 32);
-            q.addColorStop(0, tone(c, 0.35 + o * 0.5));
-            q.addColorStop(0.5, tone(c, -0.12 + o * 0.3));
-            q.addColorStop(1, tone(c, -0.5 + o * 0.4));
-            g.fillStyle = q;
+            g.arc(x, y + (on ? 2 : 0), 28, 0, 7);
+            g.fillStyle = W.lit[k] > 0.02 ? fade("#fffbe0", 0.6 * W.lit[k]) : "rgba(30,14,20,.16)";
             g.fill();
-            line(g, 2.4);
-            g.beginPath();
-            g.arc(x - 3, y - 4, 19, 3.5, 4.7);
-            line(g, 3.6, "rgba(255,255,248,.6)");
           }
           P.light(g, now);
           if (W.shine === 1) {
@@ -109,17 +73,15 @@ var init_look_modern = __esm({
               g.fill();
             }
             glow(g, ...TOP, 150, c, 0.95);
-            rr(g, TOP[0] - 29, TOP[1] - 14, 58, 42, 4);
-            g.fillStyle = tone(c, 0.12);
-            g.fill();
-            glow(g, ...TOP, 40, tone(c, 0.6), 0.9);
+            glow(g, ...TOP, 34, c, 1);
+            glow(g, ...TOP, 26, tone(c, 0.6), 1);
             glow(g, 215, 580, 170, c, 0.3);
           }
           g.globalCompositeOperation = "lighter";
           for (let k = 0; k < 4; k++) if (W.lit[k] > 0.02) glow(g, ...W.pos[k], 105, COL[k], 0.75 * W.lit[k]);
           g.globalCompositeOperation = "source-over";
           if (W.back && W.phase === "say") {
-            sign(g, 215, 612, 178, 54, "#8a3d6a");
+            board(g, 215, 612, 190, 56, "#8a3d6a");
             text(g, api.word("reverse"), 232, 612, 22);
             arrow(g, 156, 612, Math.PI, 13);
           }
@@ -302,4 +264,4 @@ var sound_default = {
 };
 
 // games/code/main.js
-start({ rules: rules_default, text: text_default, sound: sound_default, looks: { modern: () => Promise.resolve().then(() => (init_look_modern(), look_modern_exports)) } });
+start({ rules: rules_default, text: text_default, sound: sound_default, looks: { modern: () => init_look_modern().then(() => look_modern_exports) } });

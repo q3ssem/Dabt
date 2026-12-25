@@ -154,111 +154,39 @@ var look_modern_exports = {};
 __export(look_modern_exports, {
   default: () => look_modern_default
 });
-import { clamp, ease, rng } from "../../engines/math/1.js";
+import { clamp, ease } from "../../engines/math/1.js";
 import { put, pic, place } from "../../engines/paint/1/play.js";
-import { rr, line, disc, shade, wood, wash, paper, fade, tone } from "../../engines/paint/1/kit.js";
-import { palmTop, roofTop, bush } from "../../engines/paint/1/scene.js";
-import { ground, grass, stack } from "../../engines/paint/1/clutter.js";
-var MS, ROOF, look_modern_default;
+import { rr, line, shade } from "../../engines/paint/1/kit.js";
+import { art, ground, sprite, tint } from "../../engines/hand/1.js";
+var A, MS, PW, ROOF, T, roof, look_modern_default;
 var init_look_modern = __esm({
-  "games/mmap/look-modern.js"() {
+  async "games/mmap/look-modern.js"() {
     init_rules();
+    A = await art("bg", "ground", "roof", "palm", "paper", "pin", "north");
     MS = 31;
-    ROOF = ["#c0593c", "#4f8a86", "#d3a04e", "#8a5a7a"];
+    PW = 900 * MS / 144;
+    ROOF = ["#c0593c", "#3f8f8a", "#d3a04e", "#8a5a9a"];
+    T = {};
+    roof = (c) => T[c] ||= tint(A.roof, ROOF[c]);
     look_modern_default = (api, W) => {
       const { bits } = api;
-      const P = place((g, E) => {
-        wood(g, E.L - 6, E.T - 6, E.R - E.L + 12, 430 - E.T + 6, "#8a5535", { r: 0, up: false, n: 200 });
-        g.fillStyle = wash(g, "#8fa468", E.L, 420, E.R - E.L, E.B - 420, 0.6);
-        g.fillRect(E.L, 420, E.R - E.L, E.B - 420);
-        wood(g, E.L - 6, 414, E.R - E.L + 12, 13, "#a8693c", { r: 0, up: false });
-      }, {
-        lamps: () => [[215, 260, 240, 0.85], [70, 520, 120, 0.6], [360, 700, 130, 0.6]],
-        dress(g, X) {
-          g.save();
-          g.beginPath();
-          g.rect(X.L, 428, X.R - X.L, X.B);
-          g.clip();
-          ground(g, X, 428, X.B, "stone", 0.8, 0.5);
-          const R = rng(4);
-          for (let i = 0; i < 90; i++) {
-            const x = X.L + R() * (X.R - X.L), y = 436 + R() * (X.B - 440);
-            if (x > 30 && x < 400 && y < 806) continue;
-            grass(g, x, y, 0.5 + R() * 0.4, "#6f8f3c", i + 2);
-          }
-          g.restore();
-          for (const [x, y, s, c, d] of [[14, 470, 0.7, "#d8447f", 2], [418, 640, 0.8, "#f0a030", 3], [12, 690, 0.8, "", 4], [416, 800, 0.9, "#d8447f", 5], [26, 836, 1.1, "#f0c040", 6], [390, 866, 0.9, "", 7]]) bush(g, x, y, s, c, d);
-          stack(g, 54, 410, 0.6);
-        }
-      });
-      const ground0 = () => pic("gr" + W.seed, N * S + 20, N * S + 20, (g) => {
-        g.translate(-(N * S) / 2, -(N * S) / 2);
-        rr(g, -6, -6, N * S + 12, N * S + 12, 8);
-        g.fillStyle = wash(g, "#d6b98c", 0, 0, N * S, N * S, 0.7);
+      const P = place((g, E) => ground(g, A.bg, E), { lamps: () => [[215, 260, 240, 0.85], [70, 520, 120, 0.6], [360, 700, 130, 0.6]] });
+      const at = (g, i, o, s, z) => g.drawImage(i, (o.i + 0.5) * s - N * s / 2 - z / 2, (o.j + 0.5) * s - N * s / 2 - z / 2, z, z);
+      const ground0 = () => pic("hand gr" + W.seed, 372, 372, (g) => {
+        g.drawImage(A.ground, -184, -184, 368, 368);
+        for (const o of W.H.trees) at(g, A.palm, o, S, 46);
+        for (const o of W.H) at(g, roof(o.c), o, S, 54);
+      }, 1);
+      const chart = () => pic("hand mp" + W.seed, PW + 14, PW + 16, (g) => {
+        g.fillStyle = "rgba(28,14,10,.35)";
+        g.beginPath();
+        g.roundRect(-PW / 2 + 4, -PW / 2 + 6, PW - 4, PW - 4, 5);
         g.fill();
-        line(g, 2.4);
-        g.strokeStyle = "rgba(255,244,214,.38)";
-        g.lineWidth = 2;
-        g.setLineDash([7, 8]);
-        for (let i = 1; i < N; i++) {
-          g.beginPath();
-          g.moveTo(i * S, 0);
-          g.lineTo(i * S, N * S);
-          g.moveTo(0, i * S);
-          g.lineTo(N * S, i * S);
-          g.stroke();
-        }
-        g.setLineDash([]);
-        for (const o of W.H.trees) palmTop(g, (o.i + 0.5) * S, (o.j + 0.5) * S, 20);
-        for (const o of W.H) {
-          const x = (o.i + 0.5) * S, y = (o.j + 0.5) * S;
-          rr(g, x - 25, y - 25, 50, 50, 5);
-          g.fillStyle = "#dcc096";
-          g.fill();
-          line(g, 1.4);
-          roofTop(g, x, y, 38, ROOF[o.c], 0);
-        }
-        paper(g, -6, -6, N * S + 12, N * S + 12, 0.5);
-      });
-      const chart = () => pic("mp" + W.seed, N * MS + 40, N * MS + 40, (g) => {
-        const w = N * MS;
-        rr(g, -w / 2 - 12 + 3, -w / 2 - 12 + 6, w + 24, w + 24, 4);
-        g.fillStyle = "rgba(28,14,10,.4)";
-        g.fill();
-        rr(g, -w / 2 - 12, -w / 2 - 12, w + 24, w + 24, 4);
-        g.fillStyle = wash(g, "#ecd7a6", -w / 2, -w / 2, w, w, 0.5);
-        g.fill();
-        line(g, 2.2);
-        g.save();
-        g.clip();
-        paper(g, -w / 2 - 12, -w / 2 - 12, w + 24, w + 24, 0.8);
-        g.restore();
-        g.strokeStyle = fade("#8a5a30", 0.28);
-        g.lineWidth = 1.4;
-        for (let i = 0; i <= N; i++) {
-          g.beginPath();
-          g.moveTo(i * MS - w / 2, -w / 2);
-          g.lineTo(i * MS - w / 2, w / 2);
-          g.moveTo(-w / 2, i * MS - w / 2);
-          g.lineTo(w / 2, i * MS - w / 2);
-          g.stroke();
-        }
-        for (const o of W.H.trees) {
-          g.beginPath();
-          g.arc((o.i + 0.5) * MS - w / 2, (o.j + 0.5) * MS - w / 2, 8, 0, 7);
-          g.fillStyle = "#7a9a5a";
-          g.fill();
-          line(g, 1.4);
-        }
-        for (const o of W.H) {
-          const x2 = (o.i + 0.5) * MS - w / 2, y2 = (o.j + 0.5) * MS - w / 2;
-          rr(g, x2 - 11, y2 - 11, 22, 22, 2);
-          g.fillStyle = tone(ROOF[o.c], 0.12);
-          g.fill();
-          line(g, 1.8);
-        }
-        const x = (W.X0.i + 0.5) * MS - w / 2, y = (W.X0.j + 0.5) * MS - w / 2;
-        for (const [c, k] of [["#fbf2dc", 8], ["#a5201a", 4.4]]) {
+        g.drawImage(A.paper, -PW / 2, -PW / 2, PW, PW);
+        for (const o of W.H.trees) at(g, A.palm, o, MS, 23);
+        for (const o of W.H) at(g, roof(o.c), o, MS, 28);
+        const x = (W.X0.i + 0.5) * MS - N * MS / 2, y = (W.X0.j + 0.5) * MS - N * MS / 2;
+        for (const [c, k] of [["#fffaf0", 8.4], ["#a5201a", 4.6]]) {
           g.beginPath();
           g.moveTo(x - 10, y - 10);
           g.lineTo(x + 10, y + 10);
@@ -266,22 +194,8 @@ var init_look_modern = __esm({
           g.lineTo(x - 10, y + 10);
           line(g, k, c);
         }
-      });
-      const north = (g, x, y, r) => {
-        g.save();
-        g.translate(x, y);
-        g.rotate(r);
-        g.beginPath();
-        g.moveTo(0, -20);
-        g.lineTo(9, 10);
-        g.lineTo(0, 4);
-        g.lineTo(-9, 10);
-        g.closePath();
-        g.fillStyle = wash(g, "#c4472f", -9, -20, 18, 30);
-        g.fill();
-        line(g, 2.2);
-        g.restore();
-      };
+      }, 1);
+      const north = (g, x, y, r) => put(g, sprite("north", A.north, 27, 38.6), x, y, 1, r);
       return {
         on: {
           spark({ x, y }) {
@@ -315,23 +229,9 @@ var init_look_modern = __esm({
           put(g, chart(), 0, 0, 1, nr);
           g.restore();
           if (k > 0.5) north(g, 368, 210, nr);
-          else {
-            disc(g, 205, 262, 0, 0, "#000000", 0);
-          }
           const py = W.pin.y;
           shade(g, W.pin.x + 5, py + 6, 14, 6, 0.4);
-          put(g, pic("pin", 40, 62, (g2) => {
-            g2.beginPath();
-            g2.moveTo(0, 28);
-            g2.lineTo(0, -8);
-            line(g2, 5.4);
-            line(g2, 2.6, "#d8d2c2");
-            disc(g2, 0, -14, 13, 13, "#c4472f", 2.4);
-            g2.beginPath();
-            g2.arc(-4, -18, 4, 0, 7);
-            g2.fillStyle = "rgba(255,255,240,.7)";
-            g2.fill();
-          }), W.pin.x, py - 26, W.pin.on ? 1.12 : 1 + Math.sin(now / 260) * 0.04, W.pin.r);
+          put(g, sprite("pin", A.pin, 40, 64), W.pin.x, py - 28, W.pin.on ? 1.12 : 1 + Math.sin(now / 260) * 0.04, W.pin.r);
           P.light(g, now);
           bits.draw(g, dt);
         }
@@ -363,4 +263,4 @@ var sound_default = {
 };
 
 // games/mmap/main.js
-start({ rules: rules_default, text: text_default, sound: sound_default, looks: { modern: () => Promise.resolve().then(() => (init_look_modern(), look_modern_exports)) } });
+start({ rules: rules_default, text: text_default, sound: sound_default, looks: { modern: () => init_look_modern().then(() => look_modern_exports) } });

@@ -274,7 +274,6 @@ __export(look_modern_exports, {
 });
 import { clamp, ease, TAU } from "../../engines/math/1.js";
 import { ROOMS } from "../../engines/house/1/rooms.js";
-import { HOUSE as HOUSE2 } from "../../engines/house/1/spots.js";
 import { hues as hues2 } from "../../engines/things/1.js";
 import { BRASS, put, pic, lifted, card, text, button, place } from "../../engines/paint/1/play.js";
 import { disc, line, INK, wash, fade, shade, rr, knob, wood } from "../../engines/paint/1/kit.js";

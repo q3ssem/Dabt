@@ -18,51 +18,38 @@ var look_modern_exports = {};
 __export(look_modern_exports, {
   default: () => look_modern_default
 });
-import { place, pic, put, button, line, glow } from "../../engines/paint/1/play.js";
+import { place, pic, put, line, glow } from "../../engines/paint/1/play.js";
 import { rng } from "../../engines/paint/1/kit.js";
-import { sky, sea, quay, lighthouse, hills, row, boat, palm, bush } from "../../engines/paint/1/scene.js";
-import { ground, rock, coil, barrel } from "../../engines/paint/1/clutter.js";
-var HULL, look_modern_default;
+import { sky } from "../../engines/paint/1/scene.js";
+import { art, ground, button } from "../../engines/hand/1.js";
+var A2, look_modern_default;
 var init_look_modern = __esm({
-  "games/mot/look-modern.js"() {
-    HULL = "#a4472f";
+  async "games/mot/look-modern.js"() {
+    A2 = await art("bg", "boat", "boat_lit");
     look_modern_default = (api, W) => {
-      const { bits } = api, P = place((g, X) => {
-        sky(g, X, 184, { sun: [120, 150, 20] });
-        hills(g, X, 186, 34, "#a98a6a", 6);
-        row(g, { ...X, L: 250 }, 186, 38, { seed: 5, k: 0.5 });
-        sea(g, X, 184, 790, "#358c98");
-        lighthouse(g, 56, 214, 118, X.n);
-        g.beginPath();
-        g.ellipse(56, 216, 70, 14, 0, 0, 7);
-        g.fillStyle = "#c9a676";
-        g.globalCompositeOperation = "destination-over";
-        g.fill();
-        g.globalCompositeOperation = "source-over";
-        quay(g, X, 776);
-      }, {
-        lamps: () => [[56, 108, 130, 1], [26, 760, 130, 0.7], [404, 760, 130, 0.7], [215, 470, 330, 0.6, "#a9c6ff"]],
-        dress(g, X) {
-          g.save();
-          g.beginPath();
-          g.ellipse(56, 216, 70, 14, 0, 0, 7);
-          g.clip();
-          ground(g, X, 196, 234, "sand", 1);
-          g.restore();
-          g.beginPath();
-          g.ellipse(56, 218, 76, 17, 0, -0.2, 3.3);
-          line(g, 3, "rgba(240,255,250,.7)");
-          for (const [x, y, r, s] of [[8, 224, 9, 3], [100, 222, 8, 5], [116, 226, 5, 6]]) rock(g, x, y, r, s);
-          palm(g, 92, 216, 40, 0.42);
-          bush(g, 28, 210, 0.3, "", 3);
-          coil(g, 372, 850, 0.8);
-          barrel(g, 34, 868, 0.82);
+      const { bits } = api;
+      const P = place((g, X) => {
+        sky(g, X, 184, { sun: [215, 150, 20] });
+        ground(g, A2.bg, X);
+        const l = g.createLinearGradient(0, 230, 0, 780);
+        l.addColorStop(0, "rgba(10,84,104,0)");
+        l.addColorStop(1, "rgba(10,84,104,.34)");
+        g.fillStyle = l;
+        g.fillRect(X.L, 230, X.R - X.L, 546);
+      }, { lamps: () => [[56, 108, 130, 1], [26, 760, 130, 0.7], [404, 760, 130, 0.7], [215, 470, 330, 0.6, "#a9c6ff"]] });
+      const spr = (lit) => pic("hand mb" + lit, 100, 114, (g) => {
+        g.scale(-1, 1);
+        g.drawImage(lit ? A2.boat_lit : A2.boat, -50, -57, 100, 114);
+        if (lit) {
+          g.globalCompositeOperation = "source-atop";
+          const q = g.createRadialGradient(-1, 16, 2, -1, 16, 56);
+          q.addColorStop(0, "rgba(255,214,96,.75)");
+          q.addColorStop(1, "rgba(255,196,70,.22)");
+          g.fillStyle = q;
+          g.fillRect(-50, -57, 100, 114);
+          g.globalCompositeOperation = "source-over";
         }
-      });
-      const spr = (lit) => pic("mb" + lit, 100, 116, (g) => {
-        g.translate(0, 12);
-        boat(g, 1.02, { hull: HULL, lamp: lit });
-      });
+      }, 1);
       const mist = () => pic("mist", 230, 620, (g) => {
         const R = rng(8);
         for (let i = 0; i < 46; i++) {
@@ -81,13 +68,13 @@ var init_look_modern = __esm({
         const v = Math.min(1, w[n - 1][2] / 130), side = (k) => w.map(([x, y], i) => {
           const [p, q] = w[Math.max(0, i - 1)], [u, z] = w[Math.min(n - 1, i + 1)], d = Math.atan2(z - q, u - p) + k * 1.571, r = ((1 - i / n) * 19 + 6) * sc;
           return [x + Math.cos(d) * r, y + Math.sin(d) * r * 0.55];
-        }), A2 = side(1), B2 = side(-1);
+        }), A22 = side(1), B2 = side(-1);
         g.lineCap = g.lineJoin = "round";
         for (let i = 1; i < n; i++) {
           const a = (i / n) ** 1.5 * v;
           g.beginPath();
-          g.moveTo(...A2[i - 1]);
-          g.lineTo(...A2[i]);
+          g.moveTo(...A22[i - 1]);
+          g.lineTo(...A22[i]);
           g.lineTo(...B2[i]);
           g.lineTo(...B2[i - 1]);
           g.closePath();
@@ -96,8 +83,8 @@ var init_look_modern = __esm({
           g.strokeStyle = `rgba(244,255,252,${a * 0.78})`;
           g.lineWidth = 1 + a * 1.8;
           g.beginPath();
-          g.moveTo(...A2[i - 1]);
-          g.lineTo(...A2[i]);
+          g.moveTo(...A22[i - 1]);
+          g.lineTo(...A22[i]);
           g.moveTo(...B2[i - 1]);
           g.lineTo(...B2[i]);
           g.stroke();
@@ -144,7 +131,7 @@ var init_look_modern = __esm({
             g.translate(b.x, y - 2);
             g.rotate(api.calm ? 0 : b.h + Math.sin(now / 600 + b.ph) * 0.035 + Math.sin(now / 45) * 0.07 * (b.k || 0));
             g.scale(Math.abs(b.f) < 0.18 ? 0.18 * b.fd : b.f, 1);
-            put(g, spr(lit ? 1 : 0), 0, 0, (1 + b.pop * 0.1) * z, 0);
+            put(g, spr(lit ? 1 : 0), 0, -4 * z, (1 + b.pop * 0.1) * z, 0);
             g.restore();
             g.beginPath();
             g.ellipse(b.x, y + 34 * z, 40 * z, 6 * z, 0, 0.25, 2.9);
@@ -163,7 +150,7 @@ var init_look_modern = __esm({
           P.light(g, now);
           if (phase === "show") {
             g.globalCompositeOperation = "lighter";
-            for (const b of B) if (b.hot) glow(g, b.x - 30 * sc * b.f, b.y - 8 * sc, 40 + Math.sin(now / 120) * 3, "#ffcf5e", 0.7);
+            for (const b of B) if (b.hot) glow(g, b.x, b.y + 12 * sc, 46 + Math.sin(now / 120) * 3, "#ffcf5e", 0.7);
             g.globalCompositeOperation = "source-over";
           }
           if (phase === "pick") button(g, { ...W2.done, t: W2.picked < W2.k ? api.word("left", W2.picked, W2.k) : api.word("done") });
@@ -449,4 +436,4 @@ var sound_default = {
 };
 
 // games/mot/main.js
-start({ rules: rules_default, text: text_default, sound: sound_default, looks: { modern: () => Promise.resolve().then(() => (init_look_modern(), look_modern_exports)), classic: () => Promise.resolve().then(() => (init_look_classic(), look_classic_exports)) } });
+start({ rules: rules_default, text: text_default, sound: sound_default, looks: { modern: () => init_look_modern().then(() => look_modern_exports), classic: () => Promise.resolve().then(() => (init_look_classic(), look_classic_exports)) } });

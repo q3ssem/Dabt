@@ -318,10 +318,9 @@ __export(look_modern_exports, {
   default: () => look_modern_default,
   mini: () => mini
 });
-import { rng, TAU as TAU2 } from "../../engines/math/1.js";
-import { put, pic, button, lifted, place } from "../../engines/paint/1/play.js";
-import { shade, wood, knob, line, disc, box, rr, fade, INK, wash, tone } from "../../engines/paint/1/kit.js";
-import { sea, palmTop, desk } from "../../engines/paint/1/scene.js";
+import { put, pic, lifted, place } from "../../engines/paint/1/play.js";
+import { shade, line, rr, fade, INK } from "../../engines/paint/1/kit.js";
+import { art, ground, sprite, tint, button } from "../../engines/hand/1.js";
 function mini(g, s, i, n) {
   const c = Math.min(100 / s.w, 78 / s.h), x = 70 - s.w * c / 2, y = 52 - s.h * c / 2;
   g.fillStyle = n ? "#255866" : "#5fb0b4";
@@ -342,56 +341,19 @@ function mini(g, s, i, n) {
   dot(s.e, "#c4472f", 0.36);
   dot(s.s, "#fff6dc", 0.34);
 }
-var COL, shipTop, hull, look_modern_default;
+var A, COL, SIGN, look_modern_default;
 var init_look_modern = __esm({
-  "games/rover/look-modern.js"() {
+  async "games/rover/look-modern.js"() {
     init_rules();
+    A = await art("bg", "ship", "rock", "isle", "dock", "buoy", "card", "sign_forward", "sign_right", "sign_repeat");
     COL = { F: "#3f78a8", L: "#c98a34", R: "#4c8f5a", P: "#8a4f86" };
-    shipTop = (g) => {
-      g.save();
-      g.translate(3, 5);
-      hull(g);
-      g.fillStyle = "rgba(14,50,62,.35)";
-      g.fill();
-      g.restore();
-      hull(g);
-      g.fillStyle = wash(g, "#a4472f", -18, -36, 36, 72);
-      g.fill();
-      line(g, 2.6);
-      g.beginPath();
-      g.moveTo(0, -27);
-      g.bezierCurveTo(13, -14, 13, 12, 9, 28);
-      g.lineTo(-9, 28);
-      g.bezierCurveTo(-13, 12, -13, -14, 0, -27);
-      g.fillStyle = wash(g, "#d8a868", -12, -26, 24, 54);
-      g.fill();
-      line(g, 1.8);
-      g.beginPath();
-      g.moveTo(-26, -4);
-      g.quadraticCurveTo(0, -20, 26, -4);
-      g.quadraticCurveTo(0, 2, -26, -4);
-      g.fillStyle = wash(g, "#fbf0d6", -26, -18, 52, 20);
-      g.fill();
-      line(g, 2.2);
-      knob(g, 0, -4, 4, "#8a5432");
-      box(g, -7, 12, 14, 12, 2, "#8a5432", 1.8);
-    };
-    hull = (g) => {
-      g.beginPath();
-      g.moveTo(0, -38);
-      g.bezierCurveTo(20, -18, 20, 14, 14, 35);
-      g.lineTo(-14, 35);
-      g.bezierCurveTo(-20, 14, -20, -18, 0, -38);
-      g.closePath();
-    };
+    SIGN = { F: "sign_forward", L: "sign_right", R: "sign_right", P: "sign_repeat" };
     look_modern_default = (api, W) => {
       const { bits } = api;
       const P = place((g, E) => {
-        sea(g, E, E.T - 60, 548, "#3a97a2");
-        g.fillStyle = "rgba(20,60,74,.25)";
-        g.fillRect(E.L, E.T, E.R - E.L, 548 - E.T);
+        ground(g, A.bg, E);
         rr(g, W.OX - 9, W.OY - 9, W.st.w * W.C + 18, W.st.h * W.C + 18, 10);
-        g.fillStyle = "rgba(150,222,218,.4)";
+        g.fillStyle = "rgba(190,240,230,.3)";
         g.fill();
         line(g, 2.6, "rgba(250,246,220,.75)");
         g.setLineDash([5, 7]);
@@ -407,66 +369,20 @@ var init_look_modern = __esm({
         line(g, 1.6, "rgba(250,246,220,.5)");
         g.setLineDash([]);
         W.st.r.forEach(([i, j], k) => {
-          const R = rng(k * 7 + i * 3 + 1), x = W.X(i), y = W.Y(j), s = W.C * 0.42;
-          g.beginPath();
-          g.ellipse(x, y + 4, s * 1.12, s * 1.02, 0, 0, 7);
-          g.fillStyle = "rgba(240,255,250,.4)";
-          g.fill();
-          g.beginPath();
-          for (let a = 0; a < 9; a++) {
-            const q = s * (0.78 + R() * 0.26);
-            g.lineTo(x + Math.cos(a * TAU2 / 9) * q, y + Math.sin(a * TAU2 / 9) * q);
-          }
-          g.closePath();
-          g.fillStyle = wash(g, k % 3 ? "#9c8568" : "#d8bd84", x - s, y - s, s * 2, s * 2);
-          g.fill();
-          line(g, 2.4);
-          if (k % 3 === 0) palmTop(g, x, y, s * 0.8);
-          else {
-            g.beginPath();
-            g.moveTo(x - s * 0.4, y - s * 0.1);
-            g.lineTo(x, y - s * 0.4);
-            g.lineTo(x + s * 0.3, y);
-            g.moveTo(x, y - s * 0.4);
-            g.lineTo(x - s * 0.1, y + s * 0.4);
-            line(g, 1.6, fade(INK, 0.5));
-          }
+          const q = W.C * 1.02;
+          g.drawImage(k % 3 ? A.rock : A.isle, W.X(i) - q / 2, W.Y(j) - q / 2, q, q);
         });
-        desk(g, E, 526, "#7d4c2e");
       }, { lamps: () => [[215, 312, 290, 0.75], [90, 640, 170, 0.7], [340, 640, 170, 0.7], [215, 780, 200, 0.5]] });
-      const cardPic = (c, s) => pic(`rc${c}${s | 0}`, s + 6, s + 10, (g) => {
-        const h = s / 2;
-        rr(g, -h, -h + 3, s, s, 8);
-        g.fillStyle = tone(COL[c], -0.55);
-        g.fill();
-        line(g, 2);
-        rr(g, -h, -h, s, s - 1, 8);
-        g.fillStyle = wash(g, COL[c], -h, -h, s, s, 0.8);
-        g.fill();
-        line(g, 2.2);
-        const q = s * 0.24;
+      const cardPic = (c, s) => pic(`hand rc${c}${s | 0}`, s + 6, s + 12, (g) => {
+        const q = s * 0.62;
+        g.fillStyle = "rgba(28,14,10,.35)";
         g.beginPath();
-        if (c === "F") {
-          g.moveTo(0, q * 1.2);
-          g.lineTo(0, -q);
-          g.moveTo(-q * 0.8, -q * 0.3);
-          g.lineTo(0, -q * 1.15);
-          g.lineTo(q * 0.8, -q * 0.3);
-        } else if (c === "P") {
-          for (const y of [-q * 0.8, 0, q * 0.8]) {
-            g.moveTo(-q, y);
-            g.lineTo(q, y);
-          }
-        } else {
-          const k = c === "R" ? 1 : -1;
-          g.arc(0, 0, q, k > 0 ? -Math.PI : 0, k > 0 ? 0.6 : Math.PI - 0.6 - TAU2 + TAU2, k < 0);
-          const e = k > 0 ? 0.5 : Math.PI - 0.5, x = Math.cos(e) * q, y = Math.sin(e) * q;
-          g.moveTo(x - q * 0.75 * k - (k > 0 ? 0 : 0), y - q * 0.25);
-          g.lineTo(x, y + q * 0.1);
-          g.lineTo(x + k * q * 0.55, y - q * 0.6);
-        }
-        line(g, s * 0.1, "#fff6dc");
-      });
+        g.roundRect(-s / 2 + 1, -s / 2 + 4, s - 2, s - 1, 9);
+        g.fill();
+        g.drawImage(tint(A.card, COL[c]), -s * 0.515, -s * 0.552, s * 1.03, s * 1.104);
+        if (c === "L") g.scale(-1, 1);
+        g.drawImage(A[SIGN[c]], -q / 2, -q / 2, q, q);
+      }, 1);
       return {
         on: {
           crash({ X, ship, C, Y }) {
@@ -482,49 +398,13 @@ var init_look_modern = __esm({
         back: (g) => P.back(g),
         draw(g, _, now, dt) {
           const [ex, ey] = [W.X(W.st.e[0]), W.Y(W.st.e[1])];
-          put(g, pic("rk" + (W.C | 0), W.C + 10, W.C + 30, (g2) => {
-            const s = W.C * 0.86;
-            g2.translate(0, 6);
-            shade(g2, 2, 6, s * 0.62, s * 0.58, 0.4);
-            for (let i = 0; i < 4; i++) wood(g2, -s / 2, -s / 2 + i * s / 4, s, s / 4, "#a87443", { r: 1, up: false, lw: 1.8 });
-            for (const [a, b] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) knob(g2, a * s * 0.42, b * s * 0.42, 4, "#6d4429");
-            g2.beginPath();
-            g2.moveTo(-s * 0.18, s * 0.26);
-            g2.lineTo(-s * 0.18, -s * 0.62);
-            line(g2, 5);
-            line(g2, 2.4, "#e4cf9c");
-            g2.beginPath();
-            g2.moveTo(-s * 0.16, -s * 0.62);
-            g2.lineTo(s * 0.36, -s * 0.42);
-            g2.lineTo(-s * 0.16, -s * 0.2);
-            g2.closePath();
-            g2.fillStyle = "#c4472f";
-            g2.fill();
-            line(g2, 2.2);
-          }), ex, ey);
+          put(g, sprite("rk" + (W.C | 0), A.dock, W.C * 0.98, W.C * 1.21), ex, ey - W.C * 0.03);
           W.st.b.forEach((b, k) => {
             if (W.got.has(k)) return;
             const y = W.Y(b[1]) + (api.calm ? 0 : Math.sin(now / 380 + k) * 2);
-            put(g, pic("rbu", 46, 54, (g2) => {
-              g2.beginPath();
-              g2.ellipse(0, 14, 20, 7, 0, 0, 7);
-              g2.fillStyle = "rgba(14,50,62,.35)";
-              g2.fill();
-              disc(g2, 0, 2, 15, 15, "#f0b23a", 2.4);
-              g2.save();
-              g2.beginPath();
-              g2.arc(0, 2, 14, 0, 7);
-              g2.clip();
-              g2.fillStyle = "#c4472f";
-              g2.fillRect(-15, -2, 30, 8);
-              g2.restore();
-              g2.beginPath();
-              g2.arc(0, 2, 15, 0, 7);
-              line(g2, 2.4);
-              box(g2, -4, -22, 8, 10, 2, "#fbf0d6", 1.8);
-            }), W.X(b[0]), y, W.C / 74);
+            put(g, sprite("rbu", A.buoy, 46, 54), W.X(b[0]), y, W.C / 74);
           });
-          put(g, pic("rsh", 70, 84, shipTop), W.ship.x + D[W.ship.d][0] * Math.sin((W.ship.bump || 0) * 9) * 7, W.ship.y + D[W.ship.d][1] * Math.sin((W.ship.bump || 0) * 9) * 7 + (api.calm ? 0 : Math.sin(now / 460) * 1.4), W.C / 78, W.ship.a);
+          put(g, sprite("rsh", A.ship, 68, 84), W.ship.x + D[W.ship.d][0] * Math.sin((W.ship.bump || 0) * 9) * 7, W.ship.y + D[W.ship.d][1] * Math.sin((W.ship.bump || 0) * 9) * 7 + (api.calm ? 0 : Math.sin(now / 460) * 1.4), W.C / 78, W.ship.a);
           const board = (x, y, w, h, on) => {
             rr(g, x - w / 2, y - h / 2, w, h, 12);
             g.fillStyle = on ? "rgba(255,232,170,.26)" : "rgba(30,14,8,.3)";
@@ -630,4 +510,4 @@ var sound_default = {
 };
 
 // games/rover/main.js
-start({ rules: rules_default, text: text_default, sound: sound_default, looks: { modern: () => Promise.resolve().then(() => (init_look_modern(), look_modern_exports)) } });
+start({ rules: rules_default, text: text_default, sound: sound_default, looks: { modern: () => init_look_modern().then(() => look_modern_exports) } });

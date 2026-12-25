@@ -98,7 +98,6 @@ var init_look_modern = __esm({
     X = 20;
     Y = 132;
     look_modern_default = {
-      low: "dark",
       packKey: (S, n) => n ? "n" : "d",
       ...scenery({ parts: PARTS, sea: true }),
       mini,

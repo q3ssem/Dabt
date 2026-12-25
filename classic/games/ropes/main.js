@@ -56,7 +56,6 @@ var init_look_modern = __esm({
     HUE = [["#d8432f", "#8a2015", "#ff9a83"], ["#2f6fc4", "#173c74", "#8fc0ff"], ["#f0b429", "#94650a", "#ffe79a"], ["#2f9b62", "#145233", "#93e0b0"], ["#8b4fc0", "#4b2470", "#d2a6f5"], ["#f07f2c", "#8f420c", "#ffc596"], ["#6cc3e8", "#22617f", "#d3f1ff"], ["#27b0b8", "#0d5b61", "#a5f0ee"], ["#f4ecd8", "#8a7a5c", "#ffffff"]];
     ROPE = ["#d8432f", "#2f6fc4", "#e0a520", "#2f9b62", "#8b4fc0", "#f07f2c", "#6cc3e8", "#27b0b8", "#a8977a"];
     look_modern_default = {
-      low: "dark",
       scored: false,
       packKey: (S, n) => n ? "n" : "d",
       ...scenery({ parts: PARTS, sea: true }),

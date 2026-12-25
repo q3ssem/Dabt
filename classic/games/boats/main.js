@@ -111,7 +111,6 @@ var init_look_modern = __esm({
     Y = 126;
     DOT = { hero: "#d4482f", b1: "#2d5fa6", b2: "#e6a62c" };
     look_modern_default = {
-      low: "dark",
       packKey: (S, n) => n ? "n" : "d",
       ...scenery({ parts: PARTS, sea: true, board: (g, n, bg, u) => roped(g, +n, X, Y, C, W, H, bg, u) }),
       mini,

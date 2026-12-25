@@ -104,7 +104,6 @@ var init_look_modern = __esm({
     X = 41;
     Y = 124;
     look_modern_default = {
-      low: "dark",
       scored: false,
       packKey: (S, n) => n ? "n" : "d",
       ...scenery({ parts: PARTS, board: (g, n) => slab(g, +n, X, Y, C, W, H) }),

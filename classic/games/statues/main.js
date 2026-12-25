@@ -67,7 +67,7 @@ function backs(st2, at2, lamp2) {
 }
 function* search(st2, at2, lamp2) {
   if (won(st2, at2, lamp2)) return [];
-  const key = (s) => s.at.reduce((a, p) => a * N + p, 0) * 4 + s.lamp, s0 = { at: at2, lamp: lamp2 }, A = /* @__PURE__ */ new Map([[key(s0), null]]), B = /* @__PURE__ */ new Map();
+  const key2 = (s) => s.at.reduce((a, p) => a * N + p, 0) * 4 + s.lamp, s0 = { at: at2, lamp: lamp2 }, A = /* @__PURE__ */ new Map([[key2(s0), null]]), B = /* @__PURE__ */ new Map();
   let fa = [s0], fb = [], work = 0;
   for (let l = 0; l < 4; l++) {
     const z = st2.goal.map((g2, i) => {
@@ -77,7 +77,7 @@ function* search(st2, at2, lamp2) {
     });
     if (z.every((p, i) => p >= 0 && !solid(st2, p) && z.indexOf(p) === i) && won(st2, z, l)) {
       const s = { at: z, lamp: l };
-      B.set(key(s), null);
+      B.set(key2(s), null);
       fb.push(s);
     }
   }
@@ -91,9 +91,9 @@ function* search(st2, at2, lamp2) {
     const fwd = fa.length <= fb.length, F = fwd ? fa : fb, mine = fwd ? A : B, other = fwd ? B : A, next = [];
     let met = null;
     for (const s of F) {
-      const k2 = key(s);
+      const k2 = key2(s);
       for (const n of (fwd ? moves : backs)(st2, s.at, s.lamp)) {
-        const q = key(n);
+        const q = key2(n);
         if (mine.has(q)) continue;
         mine.set(q, { k: k2, m: n.m });
         if (met === null && other.has(q)) met = q;
@@ -358,6 +358,7 @@ var look_modern_exports = {};
 __export(look_modern_exports, {
   default: () => enter
 });
+import { key, turn as swap } from "../../engines/keys/1.js";
 function say(t, ms = 2400) {
   $("say").innerHTML = "<span></span>";
   $("say").firstChild.textContent = t;
@@ -379,8 +380,8 @@ function fit() {
 function hud() {
   $("n").textContent = word("moves", log.length, st.par);
   $("t").textContent = `${T.name} ${idx + 1}`;
-  $("mu").innerHTML = SVG(door2.settings.muted ? I.off : I.on);
-  $("th").innerHTML = SVG(night() ? I.sun : I.moon);
+  swap($("mu"), door2.settings.muted ? "mute" : "sound");
+  swap($("th"), night() ? "sun" : "moon");
 }
 function sync() {
   pos = at.map((p) => [cx(p), cy(p)]);
@@ -1045,9 +1046,12 @@ async function enter(stages, text, { save, open: want, card }) {
     sv.set = 16;
   }
   sv.done ||= {};
-  $("f").innerHTML = TOOLS.map(([i, l]) => `<button data-k="${i}">${SVG(I[i])}<span>${word(l)}</span></button>`).join("");
+  $("f").innerHTML = TOOLS.map(([i, l]) => `<button data-k="${i}">${key(i, word(l))}</button>`).join("");
   [...$("f").children].forEach((b, i) => b.onclick = TOOLS[i][2]);
-  $("hm").innerHTML = SVG("M4 11l8-7 8 7v9h-5v-6H9v6H4z");
+  $("hm").innerHTML = key("home", "");
+  $("ls").innerHTML = key("stages", "");
+  $("mu").innerHTML = key("sound", "");
+  $("th").innerHTML = key("moon", "");
   $("hm").onclick = () => {
     snd.stop();
     door2.exit();
@@ -1104,7 +1108,7 @@ async function enter(stages, text, { save, open: want, card }) {
     return { sc, ox, oy };
   }, open, STAGES };
 }
-var door2, $, root, C, X, Y, VW, VH, VT, VB, CXR, CYR, HEAVY, sv, STAGES, T, t0, word, count, put, spent, snd, calm, cv, g, SVG, I, HUE, st, idx, at, lamp, log, busy, over, run, sc, ox, oy, k, raf, last, pos, drag, ang, dust, shakes, quake, doorK, doorWas, glow, deny, sayT, lampHold, turn, lean, leanI, leanD, av, tickA, haste, wrap, still, night, cx, cy, SIDE, stays, wake, lampXY, quit, keep, blocker, rush, P, pid, press, KIND, NAMES2, CAST, TALL, WIDE, FOOT, who, art, halls, walls, dark, ghost, ready, fade, litK, load, sheet, sym, cell, thinking, TOOLS, pick, theme;
+var door2, $, root, C, X, Y, VW, VH, VT, VB, CXR, CYR, HEAVY, sv, STAGES, T, t0, word, count, put, spent, snd, calm, cv, g, HUE, st, idx, at, lamp, log, busy, over, run, sc, ox, oy, k, raf, last, pos, drag, ang, dust, shakes, quake, doorK, doorWas, glow, deny, sayT, lampHold, turn, lean, leanI, leanD, av, tickA, haste, wrap, still, night, cx, cy, SIDE, stays, wake, lampXY, quit, keep, blocker, rush, P, pid, press, KIND, NAMES2, CAST, TALL, WIDE, FOOT, who, art, halls, walls, dark, ghost, ready, fade, litK, load, sheet, sym, cell, thinking, TOOLS, pick, theme;
 var init_look_modern = __esm({
   "games/statues/look-modern.js"() {
     init_rules();
@@ -1133,8 +1137,6 @@ var init_look_modern = __esm({
     } };
     cv = $("c");
     g = cv.getContext("2d");
-    SVG = (d) => `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
-    I = { undo: "M9 7L4 12l5 5M4 12h10a5 5 0 0 1 0 10h-2", reset: "M20 12a8 8 0 1 1-2.6-5.9M20 3v5h-5", hint: "M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z", solve: "M7 4.5v15l12-7.5z", on: "M4 9.5h4L13 5v14l-5-4.5H4zM16.5 9a4 4 0 0 1 0 6", off: "M4 9.5h4L13 5v14l-5-4.5H4zM17 9.5l4.5 5M21.5 9.5l-4.5 5", sun: "M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2", moon: "M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z" };
     HUE = ["#c4552f", "#2a7f8a", "#8a5bb0", "#4f7d35"];
     idx = 0;
     busy = false;
@@ -1418,8 +1420,8 @@ var safe = door3.settings.safe || [0, 0];
 document.documentElement.style.setProperty("--sat", `max(env(safe-area-inset-top),${safe[0]}px)`);
 document.documentElement.style.setProperty("--sab", `max(env(safe-area-inset-bottom),${safe[1]}px)`);
 document.body.insertAdjacentHTML("afterbegin", `<canvas id="c"></canvas><div id="ld">${T2.wait}</div>
-<header><div><span id="t"></span><small id="n"></small></div><button id="hm" aria-label="${T2.home}"></button><button id="ls">${T2.stages}</button><button id="th" aria-label="${T2.theme}"></button><button id="mu" aria-label="${T2.sound}"></button></header>
-<div id="say" role="status"></div><footer id="f"></footer>
+<header><div class="plate"><span id="t"></span><small id="n"></small></div><button id="hm" aria-label="${T2.home}"></button><button id="ls" aria-label="${T2.stages}"></button><button id="th" aria-label="${T2.theme}"></button><button id="mu" aria-label="${T2.sound}"></button></header>
+<div id="say" role="status"></div><footer id="f" class="tray"></footer>
 <div id="pk" hidden><header><button id="cl">${T2.close}</button><h2 id="pt"></h2><p id="pn"></p></header><div id="gr"></div></div>
 <div id="win" hidden><b>${T2.won}</b><p id="wp"></p><div><button id="nx">${T2.next}</button><button id="ag">${T2.again}</button></div></div>`);
 (await Promise.resolve().then(() => (init_look_modern(), look_modern_exports))).default(stages_default, text_default, init);

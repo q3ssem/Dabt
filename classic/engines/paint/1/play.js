@@ -1,5 +1,5 @@
 // What the games share: a painted place with its light, kept pictures, letters, signs, buttons and a hand that has weight.
-import { view, night, calm, clamp, mix, VW, VH } from './core.js';
+import { view, night, calm, clamp } from './core.js';
 import { INK, tone, fade, line, rr, wash, wood, disc, knob, shade, glow, paper, sheet, blend, finish, caustic, relief, mat } from './kit.js';
 import { cloudPic, DRESS, now0 } from './scene.js';
 export const TAU = Math.PI * 2, BRASS = '#d9a441', CREAM = '#f7e9c8', RED = '#c4472f', TEAL = '#2f8f88', BLUE = '#3f78a8', GREEN = '#5a955a', GOLD = '#e0a63c', PLUM = '#8a4f86';
@@ -52,7 +52,6 @@ export function spring(o, to, dt, k = 170, d = 17) { if (calm()) { o.v = to; o.s
 export function arrow(g, x, y, r, s = 14, c = CREAM, w = 5) { g.save(); g.translate(x, y); g.rotate(r); g.beginPath(); g.moveTo(-s, 0); g.lineTo(s, 0); g.moveTo(s * .3, -s * .62); g.lineTo(s, 0); g.lineTo(s * .3, s * .62); line(g, w + 4, INK); line(g, w, c); g.restore(); }
 
 /* ---------- shapes with a colour: tiles, stamps, beads ---------- */
-export const SHAPES = ['circle', 'square', 'tri', 'star', 'moon', 'drop', 'cross', 'hex'];
 export function shape(g, k, x, y, s, c, lw = 2.2, r = 0) { g.save(); g.translate(x, y); if (r) g.rotate(r); g.beginPath(); if (k === 'circle') g.arc(0, 0, s, 0, 7); else if (k === 'square') g.roundRect(-s * .86, -s * .86, s * 1.72, s * 1.72, s * .16); else if (k === 'tri') { g.moveTo(0, -s * 1.08); g.lineTo(s * 1.02, s * .74); g.lineTo(-s * 1.02, s * .74); g.closePath(); } else if (k === 'star') { for (let i = 0; i < 10; i++) { const q = i % 2 ? s * .5 : s * 1.12, u = i * Math.PI / 5 - Math.PI / 2; g.lineTo(Math.cos(u) * q, Math.sin(u) * q); } g.closePath(); } else if (k === 'moon') { g.arc(0, 0, s, .7, 5.58); g.quadraticCurveTo(-s * .35, 0, Math.cos(.7) * s, Math.sin(.7) * s); g.closePath(); } else if (k === 'drop') { g.moveTo(0, -s * 1.15); g.bezierCurveTo(s * .3, -s * .5, s * .85, -s * .1, s * .85, s * .3); g.bezierCurveTo(s * .85, s * 1.25, -s * .85, s * 1.25, -s * .85, s * .3); g.bezierCurveTo(-s * .85, -s * .1, -s * .3, -s * .5, 0, -s * 1.15); } else if (k === 'cross') { const a = s * .38, b = s * 1.02; for (const [X, Y] of [[-a, -b], [a, -b], [a, -a], [b, -a], [b, a], [a, a], [a, b], [-a, b], [-a, a], [-b, a], [-b, -a], [-a, -a]]) g.lineTo(X, Y); g.closePath(); } else { for (let i = 0; i < 6; i++) g.lineTo(Math.cos(i * Math.PI / 3) * s, Math.sin(i * Math.PI / 3) * s); g.closePath(); }
   if (c) { g.fillStyle = c[0] === '#' ? wash(g, c, -s, -s, s * 2, s * 2) : c; g.fill(); } if (lw) line(g, lw); g.restore(); }
 export { shade, glow, line, rr, wash, disc, knob, tone, fade, INK, blend, mat, relief };

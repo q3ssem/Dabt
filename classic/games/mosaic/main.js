@@ -160,7 +160,6 @@ var init_look_modern = __esm({
     INK = { r: "#c4502f", b: "#2a5fa3", t: "#2a9097", y: "#e6ad35", w: "#f6eeda", g: "#5a9340", o: "#e07f33", k: "#4b3a33", p: "#e27a9b", s: "#d8b276", l: "#8cc7d6" };
     tints = /* @__PURE__ */ new Map();
     look_modern_default = {
-      low: "dark",
       scored: false,
       packKey: (S, n) => n ? "n" : "d",
       ...scenery({ parts: PARTS, board: (g, n) => slab(g, +n, X, Y, C, W, H, 5) }),

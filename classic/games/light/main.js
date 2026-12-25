@@ -312,7 +312,6 @@ var init_look_modern = __esm({
     BEAM = { ...HUE[0], 7: "#8d9aa3" };
     shore = scenery({ sea: true });
     look_modern_default = {
-      low: "dark",
       packKey: (S2, n) => n ? "n" : "d",
       warm: shore.warm,
       async pack(S2, n) {

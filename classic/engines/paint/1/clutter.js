@@ -1,6 +1,6 @@
 // paint/1: plants, tools and clutter that a game lays into its own background.
-import { INK, tone, fade, blend, rng, wash, line, rr, box, poly, disc, shade, glow, wood, knob, relief } from './kit.js';
-import { bush, vine, palm, palmTop, frond, cloud, boat } from './scene.js';
+import { tone, rng, wash, line, rr, poly, disc, shade, glow, wood, relief } from './kit.js';
+import { bush } from './scene.js';
 import { thing } from './things.js';
 const TAU = Math.PI * 2, P = Math.PI, BR = '#d9a441';
 /* ---------- small things of the place ---------- */
@@ -16,7 +16,6 @@ export const chisel = (g, x, y, r) => at(g, x, y, 1, g => { shade(g, 3, 6, 40, 6
 export const mallet = (g, x, y, r) => at(g, x, y, 1, g => { shade(g, 4, 8, 46, 8, .45); wood(g, -48, -5, 70, 10, '#b5703c', { r: 4, up: false }); wood(g, 14, -22, 32, 44, '#8a5432', { r: 6 }); }, r);
 export const stack = (g, x, y, s) => at(g, x, y, s, g => { shade(g, 4, 2, 42, 8, .5); [['#8a3a30', 74, 0], ['#2f6f7a', 64, 5], ['#c99a3c', 68, -3]].forEach(([c, w, d], i) => { const Y = -13 * (i + 1); rr(g, -w / 2 + d, Y, w, 12, 2); g.fillStyle = '#f3e6c6'; g.fill(); line(g, 1.8); rr(g, -w / 2 + d, Y, w * .16, 12, 2); g.fillStyle = c; g.fill(); line(g, 1.6); rr(g, -w / 2 + d, Y - 1, w, 3.4, 1); g.fillStyle = c; g.fill(); rr(g, -w / 2 + d, Y + 9.500, w, 3.4, 1); g.fillStyle = c; g.fill(); }); });
 export const rock = (g, x, y, r, s = 3) => { const R = rng(s * 19); shade(g, x + 4, y + r * .5, r * 1.2, r * .4, .5); g.beginPath(); for (let i = 0; i < 9; i++) { const a = i * TAU / 9, k = r * (.78 + R() * .34); g.lineTo(x + Math.cos(a) * k, y + Math.sin(a) * k * .66); } g.closePath(); g.save(); g.clip(); const l = g.createLinearGradient(x - r, y - r, x + r * .6, y + r); l.addColorStop(0, '#cdbfa6'); l.addColorStop(.5, '#93846f'); l.addColorStop(1, '#574a40'); g.fillStyle = l; g.fillRect(x - r * 1.3, y - r, r * 2.6, r * 2); relief(g, x - r * 1.3, y - r, r * 2.6, r * 2, 'stone', 1); g.restore(); line(g, 1.8); };
-export const grass = (g, x, y, s, c = '#6f8f3c', sd = 2) => { const R = rng(sd * 37); g.lineCap = 'round'; for (let i = 0; i < 13; i++) { const a = -P / 2 + (R() - .5) * 1.5, l = (9 + R() * 13) * s, X = x + (R() - .5) * 13 * s; g.beginPath(); g.moveTo(X, y); g.quadraticCurveTo(X + Math.cos(a) * l * .4, y - l * .6, X + Math.cos(a) * l, y + Math.sin(a) * l); g.strokeStyle = tone(c, (R() - .5) * .7); g.lineWidth = 1.7 * s; g.stroke(); } };
 export const sheets = (g, x, y, r, f) => at(g, x, y, 1, g => { for (const [d, a] of [[4, .1], [0, 0]]) at(g, d, d, 1, g => { shade(g, 4, 6, 44, 34, .3); g.beginPath(); g.rect(-38, -28, 76, 56); g.save(); g.clip(); g.fillStyle = wash(g, '#f1e4c4', -38, -28, 76, 56, .5); g.fillRect(-38, -28, 76, 56); relief(g, -38, -28, 76, 56, 'sand', .6); if (!d) f?.(g); g.restore(); line(g, 1.4); }, a); }, r);
 /** cracks, patches, ruts in a dusty road or a floor */
 export const worn = (g, x, y, w, h, n = 9, c = 'rgba(34,20,14,.5)', sd = 5) => { const R = rng(sd * 41); for (let i = 0; i < n; i++) { let a = x + R() * w, b = y + R() * h, d = R() * TAU; g.beginPath(); g.moveTo(a, b); for (let k = 0; k < 6; k++) { d += (R() - .5) * 1.3; a += Math.cos(d) * (5 + R() * 9); b += Math.sin(d) * (3 + R() * 5); g.lineTo(a, b); } g.strokeStyle = c; g.lineWidth = .8 + R(); g.lineJoin = 'round'; g.stroke(); } };

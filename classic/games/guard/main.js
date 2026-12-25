@@ -19,122 +19,36 @@ __export(look_modern_exports, {
   default: () => look_modern_default
 });
 import { ease } from "../../engines/math/1.js";
-import { put, sign, text, button, place, pic, PAINTS } from "../../engines/paint/1/play.js";
-import { shade, disc, glow, rr, line, wood, knob, wash, tone } from "../../engines/paint/1/kit.js";
-import { sky, row, cobbles, house, palm, motor, awning, bush, vine } from "../../engines/paint/1/scene.js";
-import { ground, worn, flags } from "../../engines/paint/1/clutter.js";
-var COL, H, at, booth, look_modern_default;
+import { put, pic, text, place, PAINTS } from "../../engines/paint/1/play.js";
+import { shade, glow } from "../../engines/paint/1/kit.js";
+import { sky } from "../../engines/paint/1/scene.js";
+import { art, ground, sprite, tint, board, button } from "../../engines/hand/1.js";
+var A, COL, H, at, face, look_modern_default;
 var init_look_modern = __esm({
-  "games/guard/look-modern.js"() {
+  async "games/guard/look-modern.js"() {
+    A = await art("bg", "booth", "bar", "stand", "car", "van", "bus", "cart", "color");
     COL = [PAINTS[0], PAINTS[1], PAINTS[2], PAINTS[3]];
     H = 356;
     at = (p) => {
       const s = 0.13 + 0.87 * p ** 1.9;
       return [215, H + (646 - H) * ((s - 0.13) / 0.87), s];
     };
-    booth = () => pic("booth", 120, 214, (g) => {
-      g.translate(0, 107);
-      wood(g, -36, -150, 72, 146, "#3f7f86", { r: 4 });
-      rr(g, -24, -128, 48, 52, 5);
-      g.fillStyle = "#ffdf9a";
-      g.fill();
-      line(g, 2.2);
+    face = (d) => d.k ? sprite("g" + d.k, A[d.k], 150, 161.5, d.c === void 0 ? "#cbbfa8" : COL[d.c]) : pic("hand gcol" + d.c, 74, 66, (g) => {
+      g.fillStyle = "#fbf2dc";
+      g.strokeStyle = "#4a2a18";
+      g.lineWidth = 2;
       g.beginPath();
-      g.moveTo(0, -128);
-      g.lineTo(0, -76);
-      line(g, 2);
-      rr(g, -18, -102, 36, 26, 4);
-      g.fillStyle = tone("#3f7f86", -0.2);
+      g.roundRect(-35, -30, 70, 60, 12);
       g.fill();
-      awning(g, -46, -166, 92, 20, "#c8452e", 7);
-    });
+      g.stroke();
+      g.drawImage(tint(A.color, COL[d.c]), -31, -26.5, 62, 53);
+    }, 1);
     look_modern_default = (api, W) => {
       const { bits } = api;
       const P = place((g, X) => {
-        sky(g, X, H, { sun: [96, 196, 26] });
-        row(g, { ...X }, H, 118, { seed: 3 });
-        cobbles(g, X, H - 2, X.B, "#c2a27c", 30);
-        g.beginPath();
-        g.moveTo(190, H);
-        g.lineTo(240, H);
-        g.lineTo(450, 740);
-        g.lineTo(640, X.B);
-        g.lineTo(-210, X.B);
-        g.lineTo(-20, 740);
-        g.closePath();
-        g.fillStyle = wash(g, "#8b7a70", 0, H, 430, 500, 0.5);
-        g.fill();
-        line(g, 3);
-        for (const p of [0.12, 0.3, 0.47, 0.8, 0.92]) {
-          const [, y2, s2] = at(p);
-          g.beginPath();
-          g.moveTo(215, y2);
-          g.lineTo(215, y2 + 26 * s2);
-          line(g, 7 * s2, "rgba(255,244,214,.6)");
-        }
-        const [, y, s] = at(0.6);
-        g.beginPath();
-        g.moveTo(215 - 196 * s * 0.98, y);
-        g.lineTo(215 + 196 * s * 0.98, y);
-        line(g, 9 * s, "#fff6dc");
-        house(g, X.L - 60, 560, 118 - X.L, 330, "#dfb184", { n: X.n, win: 2, floors: 3, awn: 1, door: 2, seed: 4 });
-        house(g, 372, 540, 150, 290, "#cda37a", { n: X.n, win: 2, floors: 3, awn: 3, door: 1, seed: 8, doorC: "#8a4a2c" });
-        palm(g, 92, 520, 150, 1.25);
-        palm(g, 342, 486, 110, 1);
-      }, {
-        lamps: () => [[52, 610, 120, 0.9], [330, 470, 90, 0.5], [215, 420, 120, 0.4]],
-        dress(g, X) {
-          g.save();
-          g.beginPath();
-          g.moveTo(190, 356);
-          g.lineTo(240, 356);
-          g.lineTo(450, 740);
-          g.lineTo(640, X.B);
-          g.lineTo(-210, X.B);
-          g.lineTo(-20, 740);
-          g.closePath();
-          g.clip();
-          ground(g, X, 356, X.B, "sand", 0.8, 1);
-          ground(g, X, 356, X.B, "stone", 0.3, 1.2);
-          for (const s of [-1, 1]) {
-            g.beginPath();
-            g.moveTo(215 + s * 9, 356);
-            g.lineTo(215 + s * 150, X.B);
-            g.lineTo(215 + s * 240, X.B);
-            g.lineTo(215 + s * 14, 356);
-            g.closePath();
-            g.fillStyle = "rgba(36,24,20,.16)";
-            g.fill();
-          }
-          worn(g, 60, 520, 330, 380, 14);
-          g.beginPath();
-          g.ellipse(330, 846, 30, 13, 0, 0, 7);
-          g.fillStyle = "#5b5552";
-          g.fill();
-          line(g, 2);
-          g.beginPath();
-          g.ellipse(330, 846, 22, 9, 0, 0, 7);
-          line(g, 1.4, "rgba(20,14,12,.6)");
-          g.restore();
-          for (const [x, y, s, c, d] of [[70, 534, 0.8, "#d8447f", 3], [118, 512, 0.5, "", 5], [356, 498, 0.62, "#f0a030", 7], [326, 482, 0.42, "", 9], [400, 524, 0.74, "#d8447f", 11]]) bush(g, x, y, s, c, d);
-          vine(g, 10, 246, 130, "#d8447f", 6);
-          vine(g, 424, 262, 120, "#e07a3c", 9);
-          flags(g, 118, 300, 372, 296, 22, 11);
-        }
-      });
-      const face = (d) => d.k ? pic(`gf${d.k}${d.c ?? "-"}`, 130, 140, (g) => {
-        g.translate(0, 58);
-        motor(g, d.k, d.c === void 0 ? "#cbbfa8" : COL[d.c]);
-      }) : pic(`gc${d.c}`, 70, 60, (g) => {
-        g.beginPath();
-        g.moveTo(-26, 4);
-        g.bezierCurveTo(-30, -22, 0, -28, 12, -18);
-        g.bezierCurveTo(32, -20, 34, 8, 18, 16);
-        g.bezierCurveTo(4, 28, -24, 22, -26, 4);
-        g.fillStyle = wash(g, COL[d.c], -28, -26, 60, 50);
-        g.fill();
-        line(g, 2.4);
-      });
+        sky(g, X, H, { sun: [215, 262, 24] });
+        ground(g, A.bg, X);
+      }, { lamps: () => [[52, 610, 120, 0.9], [40, 330, 90, 0.5], [392, 330, 90, 0.5], [215, 420, 120, 0.4]] });
       return {
         on: {
           spark() {
@@ -157,16 +71,15 @@ var init_look_modern = __esm({
             g.save();
             g.translate(x, y + (c.p < 1 && !api.calm ? Math.sin(now / 45) * s * 0.8 : 0));
             if (c.off) g.globalAlpha = 1 - c.off * 0.7;
-            put(g, face(c), 0, -58 * s * 1.24, s * 1.24);
+            if (!c.off) shade(g, 0, 0, 62 * s, 9 * s, 0.4);
+            put(g, face(c), 0, -66 * s * 0.92, s * 0.92);
             g.restore();
           };
           for (const c of W.cars) if (c.p <= 1.04) paint(c);
           g.save();
           g.translate(52, 0);
           shade(g, 0, 676, 62, 13, 0.5);
-          g.drawImage(booth(), -60, 470, 120, 214);
-          g.globalAlpha = 1;
-          disc(g, 0, 545, 13, 13, W.red ? "#ff5a3c" : "#6b3a30", 2.4);
+          g.drawImage(A.booth, -60, 468, 120, 215);
           if (W.red) {
             g.globalCompositeOperation = "lighter";
             glow(g, 0, 545, 90, "#ff5a30", 0.9);
@@ -176,27 +89,10 @@ var init_look_modern = __esm({
           g.save();
           g.translate(92, 640);
           g.rotate(-W.open.v * 1.15);
-          rr(g, -6, -9, 318, 18, 7);
-          g.fillStyle = "#fbf0d6";
-          g.fill();
-          g.save();
-          g.clip();
-          g.fillStyle = "#c8452e";
-          for (let i = 0; i < 6; i++) {
-            g.beginPath();
-            g.moveTo(8 + i * 54, 12);
-            g.lineTo(20 + i * 54, -12);
-            g.lineTo(46 + i * 54, -12);
-            g.lineTo(34 + i * 54, 12);
-            g.fill();
-          }
+          g.drawImage(A.bar, -8, -11.5, 320, 23);
           g.restore();
-          rr(g, -6, -9, 318, 18, 7);
-          line(g, 2.6);
-          g.restore();
-          wood(g, 80, 626, 26, 58, "#6d4429", { r: 4 });
-          knob(g, 93, 640, 6);
-          wood(g, 392, 632, 18, 52, "#6d4429", { r: 4 });
+          g.drawImage(A.stand, 77, 626, 32, 62);
+          g.drawImage(A.stand, 388, 630, 27, 54);
           for (const c of W.cars) if (c.p > 1.04) paint(c);
           P.light(g, now);
           if (W.red) {
@@ -207,15 +103,15 @@ var init_look_modern = __esm({
           g.save();
           g.translate(215, 182);
           g.scale(1, Math.abs(Math.cos((1 - ease(W.flip)) * Math.PI / 2)) || 0.02);
-          const w = W.rule.same ? 300 : 210 + W.rule.d.length * 62;
-          sign(g, 0, 0, w, 74, W.rule.ok ? "#2f7a4c" : "#a13a2c");
+          const w = W.rule.same ? 300 : 196 + W.rule.d.length * 80;
+          board(g, 0, 0, w, 78, W.rule.ok ? "#2f7a4c" : "#a13a2c");
           if (W.rule.same) text(g, W.rule.t, 0, 0, 23);
           else {
             text(g, W.rule.t, w / 2 - 22, 0, 22, "#fff6dc", { al: "right", hold: 1 });
             W.rule.d.forEach((d, i) => {
-              const x = -w / 2 + 42 + (W.rule.d.length - 1 - i) * 74;
-              put(g, face(d), x, d.k ? 4 : 0, d.k ? 0.5 : 0.82);
-              if (i) text(g, api.word("or"), x + 38, 0, 16, "#fff6dc", { hold: 1 });
+              const x = -w / 2 + 48 + (W.rule.d.length - 1 - i) * 90;
+              put(g, face(d), x, 0, d.k ? 0.4 : 0.82);
+              if (i) text(g, api.word("or"), x + 45, 0, 16, "#fff6dc", { hold: 1 });
             });
           }
           g.restore();
@@ -436,4 +332,4 @@ var sound_default = {
 };
 
 // games/guard/main.js
-start({ rules: rules_default, text: text_default, sound: sound_default, looks: { modern: () => Promise.resolve().then(() => (init_look_modern(), look_modern_exports)) } });
+start({ rules: rules_default, text: text_default, sound: sound_default, looks: { modern: () => init_look_modern().then(() => look_modern_exports) } });

@@ -485,7 +485,7 @@ var init_rules_road = __esm({
 });
 
 // games/caravan/look-road.js
-import { $, sc, pic, clamp, wait, snd, buzz, still, night, scene, el, say, tool, muteTool, fx, scale, glow } from "../../engines/city/1/base.js";
+import { sc, pic, clamp, wait, snd, buzz, still, night, scene, el, say, tool, muteTool, fx, scale, glow } from "../../engines/city/1/base.js";
 function nine(g, P, n, x, y, w, h, c, k) {
   const [a, b, W, H] = AT2[n], q = c * k, X = [[a, c, x, q], [a + c, W - 2 * c, x + q - 0.3, w - 2 * q + 0.6], [a + W - c, c, x + w - q, q]], Y = [[b, c, y, q], [b + c, H - 2 * c, y + q - 0.3, h - 2 * q + 0.6], [b + H - c, c, y + h - q, q]];
   for (const [sy, sh, dy, dh] of Y) for (const [sx, sw, dx, dw] of X) g.drawImage(P, sx, sy, sw, sh, dx, dy, dw, dh);
@@ -1478,7 +1478,7 @@ var look_modern_exports = {};
 __export(look_modern_exports, {
   default: () => look_modern_default
 });
-import { $ as $2, sc as sc2, clamp as clamp2, wait as wait2, snd as snd2, buzz as buzz2, still as still2, night as night2, scene as scene2, el as el2, im, pic as pic2, say as say2, tool as tool2, muteTool as muteTool2, fx as fx2, scale as scale2, glow as glow2 } from "../../engines/city/1/base.js";
+import { $, sc as sc2, clamp as clamp2, wait as wait2, snd as snd2, buzz as buzz2, still as still2, night as night2, scene as scene2, el as el2, im, pic as pic2, say as say2, tool as tool2, muteTool as muteTool2, fx as fx2, scale as scale2, glow as glow2 } from "../../engines/city/1/base.js";
 function page(n, lines, label, then) {
   const p = el2("div", "page"), i = im(n, 0, 0, 360, 360, p);
   i.style.cssText = "";
@@ -2642,7 +2642,7 @@ var init_look_modern = __esm({
       return { ...ui, win(n, par, shown) {
         ui.win(n, par, shown);
         if (!first || shown) return;
-        const w = $2("win");
+        const w = $("win");
         w.hidden = true;
         page(...TALES[i](ui), () => {
           w.hidden = false;

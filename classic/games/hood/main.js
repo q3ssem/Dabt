@@ -51,8 +51,8 @@ var init_rules = __esm({
             if (tray.some((s) => tray.some((o) => o !== s && o.k === s.k))) break;
           }
           tray = shuffle(tray, rnd).map((s, i, a) => {
-            const r = a.length > 5 ? Math.ceil(a.length / 2) : a.length, row2 = i < r ? 0 : 1, m = row2 ? a.length - r : r;
-            return { k: s.k, v: s.v, c: s.c, s, x: 0, y: 0, tx: 215 + ((m - 1) / 2 - (row2 ? i - r : i)) * 78, ty: a.length > 5 ? 746 + row2 * 72 : 780, r: 0, w: 0, fly: 0 };
+            const r = a.length > 5 ? Math.ceil(a.length / 2) : a.length, row = i < r ? 0 : 1, m = row ? a.length - r : r;
+            return { k: s.k, v: s.v, c: s.c, s, x: 0, y: 0, tx: 215 + ((m - 1) / 2 - (row ? i - r : i)) * 78, ty: a.length > 5 ? 746 + row * 72 : 780, r: 0, w: 0, fly: 0 };
           });
           errs = 0;
           phase = "look";
@@ -215,146 +215,51 @@ var look_modern_exports = {};
 __export(look_modern_exports, {
   default: () => look_modern_default
 });
-import { rng, clamp as clamp2 } from "../../engines/math/1.js";
+import { clamp as clamp2 } from "../../engines/math/1.js";
 import { put, pic, text, lifted, place } from "../../engines/paint/1/play.js";
-import { shade, box, fade, tone, line, rr, INK, poly, wash, knob, disc } from "../../engines/paint/1/kit.js";
-import { sky, hills, row, cobbles, desk, awning, bush } from "../../engines/paint/1/scene.js";
-import { flags } from "../../engines/paint/1/clutter.js";
-var PART, look_modern_default;
+import { shade, fade, line, rr, INK } from "../../engines/paint/1/kit.js";
+import { sky } from "../../engines/paint/1/scene.js";
+import { art, ground, tint } from "../../engines/hand/1.js";
+var A, PART, look_modern_default;
 var init_look_modern = __esm({
-  "games/hood/look-modern.js"() {
+  async "games/hood/look-modern.js"() {
     init_rules();
+    A = await art("bg", "wall", "roof_1", "roof_2", "roof_3", "window_1", "window_2", "window_3", "awning_1", "awning_2", "awning_3", "door_1", "door_2", "door_3", "pot_1", "pot_2", "pot_3");
     PART = {
-      roof: { w: 1.14, h: 52, draw(g, w, v, c) {
-        const h = w / 2;
-        if (v === 0) poly(g, [[-h, 24], [0, -24], [h, 24]], c, 2.4);
-        else if (v === 1) {
-          g.beginPath();
-          g.ellipse(0, 24, h * 0.7, 44, 0, Math.PI, 0);
-          g.closePath();
-          g.fillStyle = wash(g, c, -h, -20, w, 44);
-          g.fill();
-          line(g, 2.4);
-          knob(g, 0, -22, 4);
-        } else {
-          g.beginPath();
-          g.moveTo(-h * 0.94, 24);
-          g.lineTo(-h * 0.94, -6);
-          for (let i = 0; i < 4; i++) {
-            const s = h * 1.88 / 4, x = -h * 0.94 + i * s;
-            g.lineTo(x, -14);
-            g.lineTo(x + s * 0.55, -14);
-            g.lineTo(x + s * 0.55, 0);
-            g.lineTo(x + s, 0);
-          }
-          g.lineTo(h * 0.94, 24);
-          g.closePath();
-          g.fillStyle = wash(g, c, -h, -14, w, 38);
-          g.fill();
-          line(g, 2.4);
-        }
-      } },
-      win: { w: 0.5, h: 50, draw(g, w, v, c) {
-        const s = Math.min(34, w * 0.86);
-        rr(g, -s / 2, -22, s, 44, v === 1 ? 2 : s / 2);
-        g.fillStyle = "#f7e9c8";
-        g.fill();
-        line(g, 2.2);
-        rr(g, -s / 2 + 4, -18, s - 8, 36, v === 1 ? 1 : s / 2 - 4);
-        g.fillStyle = "#5a8f98";
-        g.fill();
-        line(g, 1.6);
-        for (const i of [-1, 1]) {
-          rr(g, i < 0 ? -s / 2 - 5 : s / 2 - 5, -17, 10, 36, 2);
-          g.fillStyle = wash(g, c, -s / 2, -18, s, 36);
-          g.fill();
-          line(g, 1.8);
-        }
-        if (v === 2) {
-          rr(g, -s / 2 - 4, 16, s + 8, 8, 2);
-          g.fillStyle = "#8a5432";
-          g.fill();
-          line(g, 1.8);
-          for (const x of [-9, 0, 9]) disc(g, x, 13, 5, 5, ["#e58aa6", "#f0b23a", "#c8452e"][(x + 9) / 9], 1.2);
-        }
-      } },
-      awn: { w: 0.86, h: 34, draw(g, w, v, c) {
-        awning(g, -w / 2, -14, w, 20, c, v === 0 ? 7 : v === 1 ? 5 : 9);
-      } },
-      door: { w: 0.5, h: 66, draw(g, w, v, c) {
-        const s = Math.min(40, w * 0.92), y = 33;
-        g.beginPath();
-        if (v === 1) g.rect(-s / 2, y - 60, s, 60);
-        else {
-          g.moveTo(-s / 2, y);
-          g.lineTo(-s / 2, y - 60 + s / 2);
-          g.arc(0, y - 60 + s / 2, s / 2, Math.PI, 0);
-          g.lineTo(s / 2, y);
-          g.closePath();
-        }
-        g.fillStyle = wash(g, c, -s / 2, y - 60, s, 60);
-        g.fill();
-        line(g, 2.4);
-        g.beginPath();
-        g.moveTo(0, y);
-        g.lineTo(0, y - 60);
-        line(g, 1.5);
-        if (v === 2) {
-          for (const a of [-1, 1]) for (const b of [14, 28, 42]) knob(g, a * s * 0.25, y - b, 2.2);
-        } else for (const a of [-1, 1]) {
-          rr(g, a * s * 0.26 - s * 0.15, y - 36, s * 0.3, 28, 2);
-          line(g, 1.4, fade(INK, 0.6));
-        }
-        knob(g, 4, y - 26, 2.6);
-      } },
-      pot: { w: 0.36, h: 48, draw(g, w, v, c) {
-        poly(g, [[-11, 2], [11, 2], [8, 22], [-8, 22]], c, 2.2);
-        g.beginPath();
-        if (v === 0) {
-          g.arc(0, -9, 12, 0, 7);
-        } else if (v === 1) {
-          g.moveTo(-9, 2);
-          g.quadraticCurveTo(-4, -34, 0, -24);
-          g.quadraticCurveTo(5, -34, 9, 2);
-        } else {
-          for (const a of [-2.4, -1.57, -0.74]) {
-            g.moveTo(0, 2);
-            g.quadraticCurveTo(Math.cos(a) * 9 - 5, Math.sin(a) * 16, Math.cos(a) * 17, Math.sin(a) * 25);
-            g.quadraticCurveTo(Math.cos(a) * 9 + 5, Math.sin(a) * 14, 3, 2);
-          }
-        }
-        g.closePath();
-        g.fillStyle = wash(g, "#5f9150", -14, -28, 28, 30);
-        g.fill();
-        line(g, 2);
-      } }
+      roof: { w: 1.14, h: 52, n: "roof", size: (w) => [w, clamp2(w / 2.46, 44, 58)], foot: 27 },
+      win: { w: 0.5, h: 50, n: "window", size: (w) => {
+        const s = clamp2(w * 1.12, 44, 54);
+        return [s, s];
+      }, foot: 26 },
+      awn: { w: 0.86, h: 34, n: "awning", size: (w) => [w + 4, clamp2(w / 3.25, 27, 34)], foot: 16 },
+      door: { w: 0.5, h: 66, n: "door", size: (w) => {
+        const s = Math.min(47, w * 1.1);
+        return [s, Math.min(65, s * 1.5)];
+      }, foot: 33 },
+      pot: { w: 0.36, h: 48, n: "pot", size: (w) => {
+        const s = clamp2(w, 30, 37);
+        return [s, s * 1.35];
+      }, foot: 24 }
     };
     look_modern_default = (api, W) => {
       const { bits } = api;
       const P = place((g, X) => {
         sky(g, X, 470, { sun: [352, 196, 26] });
-        hills(g, X, 480, 90, "#c99f72", 4);
-        row(g, X, 500, 96, { seed: 12, k: 0.8, cols: ["#d6b48c", "#cda888", "#d8c4a0"] });
-        {
-          const l = g.createLinearGradient(0, 330, 0, 505), c = X.n ? "90,110,160" : "255,240,210";
-          l.addColorStop(0, `rgba(${c},0)`);
-          l.addColorStop(0.6, `rgba(${c},.45)`);
-          l.addColorStop(1, `rgba(${c},.45)`);
-          g.fillStyle = l;
-          g.fillRect(X.L, 330, X.R - X.L, 175);
-        }
-        cobbles(g, X, 498, 720, "#c9a981", 28);
-        desk(g, X, 690, "#7d4c2e");
-      }, {
-        windows: false,
-        lamps: () => [[60, 480, 130, 0.75], [215, 470, 150, 0.8], [372, 480, 130, 0.75], [215, 780, 260, 0.7]],
-        dress(g, X) {
-          flags(g, X.L - 4, 330, 215, 300, 34, 9);
-          flags(g, 215, 300, X.R + 4, 336, 34, 9);
-          for (const [x, y, s, c, d] of [[14, 600, 0.5, "#d8447f", 2], [416, 602, 0.5, "#f0a030", 5]]) bush(g, x, y, s, c, d);
-        }
-      });
-      const sp = (k, w, v, c) => pic(`h${k}${w | 0}${v}${c}`, w * PART[k].w + 16, PART[k].h + 22, (g) => PART[k].draw(g, w * PART[k].w, v, c));
+        ground(g, A.bg, X);
+      }, { windows: false, lamps: () => [[60, 480, 130, 0.75], [215, 470, 150, 0.8], [372, 480, 130, 0.75], [215, 780, 260, 0.7]] });
+      const sp = (k, w, v, c) => {
+        const p = PART[k], [a, b] = p.size(w * p.w);
+        return pic(`hand h${k}${w | 0}${v}${c}`, Math.max(a, w * p.w) + 8, 84, (g) => g.drawImage(tint(A[`${p.n}_${v + 1}`], c), -a / 2, p.foot - b, a, b), 1);
+      };
+      const wall = (h) => pic(`hand hw${h.w | 0}${h.c}`, h.w + 4, 184, (g) => {
+        g.drawImage(A.wall, -h.w / 2, -90, h.w, 180);
+        g.globalCompositeOperation = "source-atop";
+        g.globalAlpha = 0.42;
+        g.fillStyle = h.c;
+        g.fillRect(-h.w / 2, -90, h.w, 180);
+        g.globalCompositeOperation = "source-over";
+        g.globalAlpha = 1;
+      }, 1);
       return {
         on: {
           settle({ x, y }) {
@@ -365,27 +270,7 @@ var init_look_modern = __esm({
         draw(g, _, now, dt) {
           for (const h of W.homes) {
             shade(g, h.x, FOOT + 2, h.w * 0.56, 9, 0.5);
-            put(g, pic(`hw${h.w | 0}${h.c}`, h.w + 10, 190, (g2) => {
-              const w = h.w;
-              box(g2, -w / 2, -86, w, 176, 2, h.c, 2.4);
-              const R = rng(h.w * 7 | 0);
-              g2.strokeStyle = fade(tone(h.c, -0.6), 0.25);
-              g2.lineWidth = 1.3;
-              for (let i = 0; i < 12; i++) {
-                const a = -w / 2 + 5 + R() * (w - 20), b = -78 + R() * 156;
-                g2.beginPath();
-                g2.moveTo(a, b);
-                g2.lineTo(a + 6 + R() * 9, b);
-                g2.stroke();
-              }
-              g2.fillStyle = tone(h.c, 0.3);
-              g2.fillRect(-w / 2 - 2, -90, w + 4, 8);
-              g2.beginPath();
-              g2.rect(-w / 2 - 2, -90, w + 4, 8);
-              line(g2, 1.8);
-              g2.fillStyle = "rgba(70,40,24,.2)";
-              g2.fillRect(-w / 2 + 1, 74, w - 2, 15);
-            }), h.x, FOOT - 86);
+            put(g, wall(h), h.x, FOOT - 86);
           }
           for (const s of W.slots) {
             const [x, y] = W.at(s);
@@ -478,4 +363,4 @@ var sound_default = {
 };
 
 // games/hood/main.js
-start({ rules: rules_default, text: text_default, sound: sound_default, looks: { modern: () => Promise.resolve().then(() => (init_look_modern(), look_modern_exports)) } });
+start({ rules: rules_default, text: text_default, sound: sound_default, looks: { modern: () => init_look_modern().then(() => look_modern_exports) } });

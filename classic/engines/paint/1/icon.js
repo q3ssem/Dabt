@@ -1,7 +1,7 @@
 // paint/1: the frame every game's small picture sits in, and the painted strips of the worlds.
-import { INK, tone, fade, wash, line, rr, box, disc, glow, wood, knob, paper } from './kit.js';
+import { INK, fade, wash, line, rr, box, glow, wood, paper } from './kit.js';
 import { sky, sea, row, hills, palm, lighthouse, boat, motor, wall, shelf, cobbles, SADU, lamp } from './scene.js';
-import { thing } from './things.js'; import { face, PEOPLE } from './faces.js'; import { shape, PAINTS } from './play.js';
+import { thing } from './things.js'; import { face, PEOPLE } from './faces.js'; import { PAINTS } from './play.js';
 const W = 132, H = 100;
 const X = n => ({ L: -70, R: 70, T: -54, B: 60, n });
 const BG = { street(g, n) { sky(g, X(n), 22, { sun: [42, -32, 9], clouds: 0 }); g.fillStyle = wash(g, '#c9a981', -70, 20, 140, 40); g.fillRect(-70, 20, 140, 40); }, port(g, n) { sky(g, X(n), 8, { sun: [44, -32, 9], clouds: 0 }); sea(g, X(n), 8, 60, '#358c98'); }, house(g, n, c = '#a65a45') { g.fillStyle = wash(g, c, -70, -54, 140, 110, .7); g.fillRect(-70, -54, 140, 110); wood(g, -72, 34, 144, 24, '#7d4c2e', { r: 0, up: false }); }, shop(g, n, c = '#6f7f74') { BG.house(g, n, c); }, light(g, n) { sky(g, X(n), 34, { sun: null, clouds: 0, top: n ? undefined : '#86b9cc', low: '#f4d0a0' }); g.fillStyle = wash(g, '#c9a06a', -70, 32, 140, 30); g.fillRect(-70, 32, 140, 30); } };

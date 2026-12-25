@@ -139,83 +139,28 @@ var look_modern_exports = {};
 __export(look_modern_exports, {
   default: () => look_modern_default
 });
-import { clamp as clamp2, TAU } from "../../engines/math/1.js";
-import { place, BRASS } from "../../engines/paint/1/play.js";
-import { rr, tone, line, disc, glow, wash, wood, shade, fade, INK, box } from "../../engines/paint/1/kit.js";
-import { wall, desk } from "../../engines/paint/1/scene.js";
-import { stack, sheets } from "../../engines/paint/1/clutter.js";
-var C8, look_modern_default;
+import { clamp as clamp2 } from "../../engines/math/1.js";
+import { place, pic, put } from "../../engines/paint/1/play.js";
+import { rr, tone, disc, glow } from "../../engines/paint/1/kit.js";
+import { art, ground, sprite } from "../../engines/hand/1.js";
+var A, C8, look_modern_default;
 var init_look_modern = __esm({
-  "games/piano/look-modern.js"() {
+  async "games/piano/look-modern.js"() {
     init_rules();
+    A = await art("bg", "key", "key_black", "felt");
     C8 = ["#c8452e", "#e0803c", "#e0a63c", "#4c8f5a", "#2f9a94", "#3a73ad", "#6a5a9a", "#a84f7a"];
     look_modern_default = (api, W) => {
       const { bits, run } = api;
-      const P = place((g, X) => {
-        wall(g, X, 780, "#6f8f8a", { pat: 1 });
-        desk(g, X, 812, "#6d4429");
-        shade(g, 215, 836, 260, 24, 0.5);
-        wood(g, 2, 170, 426, 20, "#9a5a38", { r: 5, up: false });
-        wood(g, 10, 188, 410, 330, "#7a3f28", { r: 4, up: true, n: 200 });
-        for (const x of [30, 230]) {
-          rr(g, x, 210, 170, 200, 8);
-          g.fillStyle = wash(g, "#8a4a30", x, 210, 170, 200);
-          g.fill();
-          line(g, 2.2, fade(INK, 0.7));
-          g.save();
-          g.translate(x + 85, 310);
-          for (let i = 0; i < 8; i++) {
-            g.rotate(TAU / 8);
-            g.beginPath();
-            g.moveTo(0, 0);
-            g.quadraticCurveTo(16, -30, 0, -56);
-            g.quadraticCurveTo(-16, -30, 0, 0);
-            g.fillStyle = i % 2 ? "#d9a441" : "#c8703c";
-            g.fill();
-            line(g, 1.6);
-          }
-          disc(g, 0, 0, 10, 10, "#f3e2bd", 1.8);
-          g.restore();
+      const P = place((g, X) => ground(g, A.bg, X), { lamps: () => [[52, 398, 190, 1], [378, 398, 190, 1], [215, 680, 260, 0.75]] });
+      const key = (c) => pic("hand key" + c, KW, KH + 2, (g) => {
+        g.drawImage(A.key, -KW / 2 + 0.5, -KH / 2, KW - 1, KH);
+        if (c) {
+          g.globalCompositeOperation = "source-atop";
+          g.globalAlpha = 0.72;
+          g.fillStyle = c;
+          g.fillRect(-KW / 2, -KH / 2, KW, KH);
         }
-        wood(g, 0, 500, 430, 34, "#8a4a30", { r: 4, up: false });
-        wood(g, 0, 530, 20, 290, "#7a3f28", { r: 3 });
-        wood(g, 410, 530, 20, 290, "#7a3f28", { r: 3 });
-        wood(g, 4, KY + KH, 422, 24, "#8a4a30", { r: 4, up: false });
-        for (const x of [52, 378]) {
-          box(g, x - 4, 440, 8, 56, 2, BRASS, 1.8);
-          wood(g, x - 7, 396, 14, 46, "#f3e6c6", { r: 3, n: 3 });
-          g.beginPath();
-          g.moveTo(x, 376);
-          g.quadraticCurveTo(x + 8, 390, x, 397);
-          g.quadraticCurveTo(x - 8, 390, x, 376);
-          g.fillStyle = "#ffb63a";
-          g.fill();
-          line(g, 1.6);
-        }
-      }, {
-        lamps: () => [[52, 384, 190, 1], [378, 384, 190, 1], [215, 680, 260, 0.75]],
-        dress(g, X) {
-          stack(g, 386, 862, 0.84);
-          sheets(g, 50, 862, 0.12, (g2) => {
-            for (let i = 0; i < 5; i++) {
-              g2.beginPath();
-              g2.moveTo(-32, -14 + i * 7);
-              g2.lineTo(32, -14 + i * 7);
-              line(g2, 0.9, "rgba(60,40,30,.6)");
-            }
-            for (const [x, y] of [[-20, 4], [-6, -3], [8, 8], [22, -6]]) {
-              g2.beginPath();
-              g2.ellipse(x, y, 4, 3, -0.4, 0, 7);
-              g2.fillStyle = INK;
-              g2.fill();
-              g2.beginPath();
-              g2.moveTo(x + 4, y);
-              g2.lineTo(x + 4, y - 14);
-              line(g2, 1.3);
-            }
-          });
-        }
-      });
+      }, 1);
       return {
         on: {
           spark() {
@@ -225,7 +170,7 @@ var init_look_modern = __esm({
         back: (g) => P.back(g),
         draw(g, _, now, dt) {
           g.fillStyle = "#1d1412";
-          g.fillRect(20, KY - 14, 390, KH + 14);
+          g.fillRect(21, KY - 14, 388, KH + 14);
           for (let k = 0; k < 8; k++) {
             const p = clamp2(W.dn[k] * 1.6, 0, 1);
             const x = K0 + k * KW;
@@ -233,17 +178,7 @@ var init_look_modern = __esm({
             const bad = W.phase === "end" && k === W.wrong;
             const good = W.phase === "end" && W.wrong >= 0 && k === W.seq[W.i];
             g.save();
-            rr(g, x + 1, y - 10, KW - 2, KH, 6);
-            const c = bad ? "#f0a48c" : good ? "#a9dba0" : p > 0.1 ? tone(C8[k], 0.62) : "#fbf4e2";
-            const l = g.createLinearGradient(0, y, 0, y + KH);
-            l.addColorStop(0, tone(c, -0.2));
-            l.addColorStop(0.2, c);
-            l.addColorStop(1, tone(c, 0.2));
-            g.fillStyle = l;
-            g.fill();
-            line(g, 2.4);
-            g.fillStyle = "rgba(60,40,30,.18)";
-            g.fillRect(x + 3, y + KH - 20, KW - 6, 7);
+            put(g, key(bad ? "#f0a48c" : good ? "#a9dba0" : p > 0.1 ? tone(C8[k], 0.5) : ""), x + KW / 2, y - 10 + KH / 2);
             disc(g, x + KW / 2, y + KH - 44, 11, 11, C8[k], 2);
             if (p > 0.1 && !bad) {
               g.globalCompositeOperation = "lighter";
@@ -254,15 +189,9 @@ var init_look_modern = __esm({
           }
           for (const k of [0, 1, 3, 4, 5]) {
             const x = K0 + (k + 1) * KW;
-            rr(g, x - 13, KY - 12, 26, 124, 4);
-            g.fillStyle = wash(g, "#3a2c28", x - 13, KY, 26, 124);
-            g.fill();
-            line(g, 2.4);
-            rr(g, x - 8, KY - 8, 16, 104, 3);
-            g.fillStyle = "rgba(255,255,255,.12)";
-            g.fill();
+            put(g, sprite("bkey", A.key_black, 28, 127), x, KY - 14 + 63.5);
           }
-          wood(g, 14, KY - 28, 402, 18, "#a8362f", { r: 3, up: false, n: 20 });
+          g.drawImage(A.felt, 20, KY - 26, 390, 22);
           const n = W.seq.length;
           const w = Math.min(26, 330 / n);
           rr(g, 215 - n * w / 2 - 12, 452, n * w + 24, 34, 17);
@@ -303,4 +232,4 @@ var sound_default = {
 };
 
 // games/piano/main.js
-start({ rules: rules_default, text: text_default, sound: sound_default, looks: { modern: () => Promise.resolve().then(() => (init_look_modern(), look_modern_exports)) } });
+start({ rules: rules_default, text: text_default, sound: sound_default, looks: { modern: () => init_look_modern().then(() => look_modern_exports) } });

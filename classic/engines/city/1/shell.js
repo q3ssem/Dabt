@@ -1,14 +1,14 @@
 // city/1: the house of one city puzzle. Its list of stages, the header, the sheets, the kept half-played stage.
-import { $, sc, snd, fit, night, pickTheme, mark, fx, pic } from './base.js'; import { icon } from './marks.js';
+import { $, sc, snd, fit, night, pickTheme, fx, pic } from './base.js'; import { key } from '../../keys/1.js'; import { icon } from './marks.js';
 const door = self.door, root = document.documentElement;
 document.body.insertAdjacentHTML('afterbegin', `<div id="home" hidden></div>
 <div id="play" hidden><div id="back"></div>
-<div class="hd"><div><button id="out" aria-label="رجوع إلى المراحل"></button><span><b id="ttl"></b><small id="mv"></small></span></div><button id="q" aria-label="طريقة اللعب">؟</button></div>
+<div class="hd"><div><button id="out" aria-label="رجوع إلى المراحل"></button><span class="plate"><b id="ttl"></b><small id="mv"></small></span></div><button id="q" aria-label="طريقة اللعب">${key('help', '')}</button></div>
 <div class="sheet" id="win" hidden><b id="wt"></b><p id="ws"></p><div class="bs"><button class="btn" id="next">المرحلة التالية</button><button class="btn two" id="again">إعادة اللعب</button></div></div>
 <div class="sheet" id="help" hidden><b id="ht"></b><p id="hp"></p><div class="bs"><button class="btn" id="hok">فهمت</button><button class="btn two" id="solve">شاهد الحل</button></div></div></div>`);
 $('back').after(sc);
 let G, X, D, STAGES, map = false, R = null, ix = 0, n0 = 0, over = false, t0 = 0;
-const back = `<img src="${mark('back')}" width="28" height="28" alt="" style="transform:scaleX(-1)">`, count = () => Object.keys(D.done).length, put = () => door.save(D, count() ? `${count()} من ${STAGES.length}` : `${STAGES.length} مرحلة`), spent = () => Math.round((performance.now() - t0) / 100) / 10;
+const back = key('back', ''), count = () => Object.keys(D.done).length, put = () => door.save(D, count() ? `${count()} من ${STAGES.length}` : `${STAGES.length} مرحلة`), spent = () => Math.round((performance.now() - t0) / 100) / 10;
 const word = (k, ...a) => typeof X[k] === 'function' ? X[k](...a) : X[k], moved = n => X.count ? X.count(n) : `${n} ${X.unit} · الأقل ${STAGES[ix].par}`;
 function leave() { if (R && !over && n0) door.measure('quit', { at: ix, moves: n0, secs: spent() }); R?.stop(); R = null; }
 
@@ -16,7 +16,7 @@ function leave() { if (R && !over && n0) door.measure('quit', { at: ix, moves: n
 function list() {
   leave(); pickTheme(); if (G.home) { /* a journey: its map stands where the list of stages would be */ map = true; over = false; $('home').hidden = true; $('play').hidden = false; $('win').hidden = $('help').hidden = true; $('sc').className = X.id; $('ttl').textContent = X.name; $('mv').textContent = X.brief || `أنجزت ${count()} من ${STAGES.length}`; R = G.home({ D, put, play, stages: STAGES, word }); door.busy(); return fit(); }
   const mid = D.mid?.i; $('play').hidden = true; $('home').hidden = false;
-  $('home').innerHTML = `<header class="top" style="background-image:url(${door.url(`art/cover${night() ? '-n' : ''}.webp`)})"><div class="r"><button class="ic" id="bk" aria-label="رجوع إلى الألعاب">${back}</button><button id="th">${night() ? 'نهاري' : 'ليلي'}</button></div><h1>${X.name}</h1><p>${X.goal}. أنجزت ${count()} من ${STAGES.length}</p></header><main><div class="list">${STAGES.map((s, i) => `<button data-i="${i}" class="${D.done[i] ? 'ok' : ''}${mid === i ? ' cur' : ''}">${icon(s.mark)}<span>${X.names[i]}</span><small>${mid === i ? 'أكمل اللعب' : D.done[i] ? `✓ ${D.done[i]} ${X.unit}` : i + 1}</small></button>`).join('')}</div></main>`;
+  $('home').innerHTML = `<header class="top" style="background-image:url(${door.url(`art/cover${night() ? '-n' : ''}.webp`)})"><div class="r"><button class="ic" id="bk" aria-label="رجوع إلى الألعاب">${back}</button><button class="ic" id="th" aria-label="${night() ? 'نهاري' : 'ليلي'}">${key(night() ? 'sun' : 'moon', '')}</button></div><h1>${X.name}</h1><p>${X.goal}. أنجزت ${count()} من ${STAGES.length}</p></header><main><div class="list">${STAGES.map((s, i) => `<button data-i="${i}" class="${D.done[i] ? 'ok' : ''}${mid === i ? ' cur' : ''}">${icon(s.mark)}<span>${X.names[i]}</span><small>${mid === i ? 'أكمل اللعب' : D.done[i] ? `✓ ${D.done[i]} ${X.unit}` : i + 1}</small></button>`).join('')}</div></main>`;
   $('th').onclick = () => door.set('theme', night() ? 'light' : 'dark'); $('bk').onclick = () => { snd.tap(); door.exit(); }; $('home').querySelectorAll('[data-i]').forEach(b => { b.onclick = () => { list.y = scrollY; play(+b.dataset.i); }; }); scrollTo(0, list.y || 0);
 }
 /* ---------- one stage ---------- */

@@ -195,7 +195,7 @@ __export(look_modern_exports, {
   default: () => look_modern_default,
   mini: () => mini
 });
-import { place, pic, put, text, sign, INK, line, shade, disc, knob, BRASS, arrow, TAU, lifted, mat } from "../../engines/paint/1/play.js";
+import { place, pic, put, text, sign, line, shade, disc, knob, BRASS, arrow, TAU, lifted, mat } from "../../engines/paint/1/play.js";
 import { wood, box, poly } from "../../engines/paint/1/kit.js";
 import { sky, sea, quay, hills, row, crate, lighthouse, palm } from "../../engines/paint/1/scene.js";
 import { barrel, coil, rock } from "../../engines/paint/1/clutter.js";

@@ -191,95 +191,39 @@ var look_modern_exports = {};
 __export(look_modern_exports, {
   default: () => look_modern_default
 });
-import { rng } from "../../engines/math/1.js";
-import { put, sign, text, place, pic, shape, PAINTS } from "../../engines/paint/1/play.js";
-import { line, fade, INK, mat, wash, shade, rr } from "../../engines/paint/1/kit.js";
-import { carBack, sky, hills, row, palm } from "../../engines/paint/1/scene.js";
-import { ground, rock, grass } from "../../engines/paint/1/clutter.js";
-var look_modern_default;
+import { put, text, place, pic, shape, PAINTS } from "../../engines/paint/1/play.js";
+import { line, fade, INK, shade } from "../../engines/paint/1/kit.js";
+import { sky } from "../../engines/paint/1/scene.js";
+import { art, ground, sprite, board } from "../../engines/hand/1.js";
+var A, look_modern_default;
 var init_look_modern = __esm({
-  "games/driver/look-modern.js"() {
+  async "games/driver/look-modern.js"() {
     init_rules();
+    A = await art("bg", "road", "car", "plate", "post", "palm", "rock", "bush");
     look_modern_default = (api, W) => {
       const { bits, run } = api;
       const P = place((g, X) => {
         sky(g, X, H + 4, { sun: [330, 215, 28] });
-        hills(g, X, H + 2, 70, "#c79a6a", 5);
-        hills(g, X, H + 3, 34, "#b98352", 9);
-        row(g, X, H + 4, 52, { seed: 6, k: 0.62 });
-        const l = g.createLinearGradient(0, H, 0, X.B);
-        l.addColorStop(0, "#dcb582");
-        l.addColorStop(1, "#c08d58");
-        g.fillStyle = l;
-        g.fillRect(X.L, H + 2, X.R - X.L, X.B - H);
-        g.beginPath();
-        g.moveTo(X.L, H + 3);
-        g.lineTo(X.R, H + 3);
-        line(g, 1.6, fade(INK, 0.5));
-        let s = 5;
-        for (let i = 0; i < 90; i++) {
-          s = s * 16807 % 2147483647;
-          const q = s / 2147483647, x = X.L + (X.R - X.L) * q, y = H + 14 + s % 997 / 997 * (X.B - H);
-          g.strokeStyle = "rgba(110,66,34,.3)";
-          g.lineWidth = 1.4;
-          g.beginPath();
-          g.moveTo(x, y);
-          g.quadraticCurveTo(x + 10, y - 4, x + 22, y);
-          g.stroke();
-        }
+        ground(g, A.bg, X);
       }, {
         lamps: () => [[215, 640, 200, 0.7], [215, 520, 90, 0.5]],
-        dress(g, X) {
-          g.save();
-          g.beginPath();
-          g.rect(X.L, 338, X.R - X.L, X.B - 338);
-          g.clip();
-          ground(g, X, 338, X.B, "sand", 1, 0.9);
-          const R = rng(9);
-          for (let i = 0; i < 16; i++) {
-            const q = R(), y = 352 + q * q * 540, k = (y - 330) / 560, x = X.L + R() * (X.R - X.L), w = 60 + 260 * k, h = 8 + 34 * k, l = g.createLinearGradient(0, y - h, 0, y + h);
-            l.addColorStop(0, "rgba(255,238,196,.5)");
-            l.addColorStop(0.5, "rgba(255,238,196,.05)");
-            l.addColorStop(1, "rgba(120,66,30,.3)");
-            g.beginPath();
-            g.moveTo(x - w, y + h * 0.4);
-            g.bezierCurveTo(x - w * 0.4, y - h * 1.2, x + w * 0.2, y - h, x + w, y + h * 0.4);
-            g.quadraticCurveTo(x, y + h * 0.9, x - w, y + h * 0.4);
-            g.fillStyle = l;
-            g.fill();
+        dress(g) {
+          for (const [x, y, k] of [[14, 476, 0.2], [408, 452, 0.17], [0, 712, 0.34], [428, 640, 0.3], [-6, 872, 0.44]]) {
+            shade(g, x, y + 66 * k, 104 * k, 12 * k, 0.4);
+            g.drawImage(A.rock, x - 120 * k, y - 85 * k, 240 * k, 170 * k);
           }
-          g.restore();
-          for (const [x, y, r, s] of [[24, 470, 9, 1], [398, 452, 8, 2], [30, 700, 20, 3], [404, 640, 16, 4], [10, 860, 26, 5]]) rock(g, x, y, r, s);
-          for (const [x, y, s, d] of [[60, 462, 0.6, 1], [372, 500, 0.7, 2], [16, 610, 1, 3], [416, 720, 1.2, 4], [48, 800, 1.5, 5]]) grass(g, x, y, s, "#8f8a3c", d);
+          for (const [x, y, k] of [[44, 440, 0.12], [384, 512, 0.15], [8, 596, 0.22], [424, 742, 0.28]]) g.drawImage(A.bush, x - 110 * k, y - 150 * k, 220 * k, 190 * k);
         }
       });
       const plate = (q) => pic(`dp${q.k}${q.c}`, 74, 74, (g) => {
-        g.beginPath();
-        g.arc(0, 2, 32, 0, 7);
-        g.fillStyle = "rgba(28,14,10,.35)";
-        g.fill();
-        g.beginPath();
-        g.arc(0, 0, 32, 0, 7);
-        g.fillStyle = wash(g, "#fbf2dc", -32, -32, 64, 64, 0.4);
-        g.fill();
-        line(g, 3);
-        shape(g, q.k, 0, 0, 17, PAINTS[q.c], 2.4);
-      });
-      const tree = pic("palmy", 110, 170, (g) => {
-        g.translate(0, 78);
-        shade(g, 0, 0, 30, 7, 0.4);
-        palm(g, 0, 0, 112, 1.05);
-      });
-      const post = pic("post", 14, 92, (g) => {
-        rr(g, -4, -44, 8, 88, 2);
-        g.fillStyle = wash(g, "#c9c2b4", -4, -44, 8, 88);
-        g.fill();
-        line(g, 2);
-      });
+        g.drawImage(A.plate, -36, -36, 72, 72);
+        shape(g, q.k, 0, 0, 17.5, PAINTS[q.c], 2.4);
+      }, 1), tree = () => sprite("palm", A.palm, 110, 170), post = () => sprite("post", A.post, 14.5, 92), car = () => sprite("car", A.car, 118, 103.25);
+      let tile = null;
       return {
         on: {
-          dust({ car }) {
-            bits.add(car + (Math.random() - 0.5) * 70, CAR + 4, 1, { dir: -1.57, arc: 1.4, v: 70, r: 6, grow: 1.6, life: 0.5, o: 0.45, col: "#e8cfa0" });
+          dust({ car: car2 }) {
+            bits.add(car2 + (Math.random() - 0.5) * 70, CAR + 4, 1, { dir: -1.57, arc: 1.4, v: 70, r: 6, grow: 1.6, life: 0.5, o: 0.45, col: "#e8cfa0" });
           },
           spark({ X, Y, k }) {
             bits.add(X, Y - 82 * k, 14, { v: 110, r: 3, star: 1, life: 0.8, col: ["#ffe28a", "#fff"] });
@@ -303,17 +247,20 @@ var init_look_modern = __esm({
             g.closePath();
           };
           path(16);
-          g.fillStyle = "#e8d0a0";
+          g.fillStyle = "#ecd09a";
           g.fill();
-          line(g, 1.6, fade(INK, 0.45));
+          line(g, 1.6, fade(INK, 0.4));
           path();
+          tile ||= g.createPattern(A.road, "repeat");
+          tile.setTransform(new DOMMatrix([0.5, 0, 0, 0.5, 0, W.s * 190 % 192]));
+          g.fillStyle = tile;
+          g.fill();
           const l = g.createLinearGradient(0, H, 0, 940);
-          l.addColorStop(0, "#9d8d80");
-          l.addColorStop(0.6, "#83746a");
-          l.addColorStop(1, "#6b5d55");
+          l.addColorStop(0, "rgba(255,232,196,.42)");
+          l.addColorStop(0.5, "rgba(255,232,196,.12)");
+          l.addColorStop(1, "rgba(255,232,196,0)");
           g.fillStyle = l;
           g.fill();
-          mat(g, "sand", 0.75, 1.1, 0, W.s * 190);
           g.save();
           g.clip();
           for (const k of [-0.52, 0.5]) {
@@ -349,18 +296,21 @@ var init_look_modern = __esm({
             if (q.t > 1.12) continue;
             const [x, y, k] = W.where(q);
             if (q.tree) {
-              put(g, tree, x, y - 78 * k, k);
+              shade(g, x, y, 34 * k, 7 * k, 0.4);
+              put(g, tree(), x, y - 83 * k, k);
               continue;
             }
             const a = Math.min(1, (q.t - 0.1) * 9);
-            put(g, post, x, y - 40 * k, k, 0, a);
+            put(g, post(), x, y - 40 * k, k, 0, a);
             if (!q.hit) put(g, plate(q), x, y - 82 * k, k, 0, a);
           }
           const [cx, w] = W.road(W.tc);
           const out = Math.abs(W.car - cx) > w - 26 && !run.over && !stop;
           g.save();
           g.translate(W.car, CAR + (api.calm ? 0 : Math.sin(now / 60) * 0.7));
-          carBack(g, "#c8452e", 1.12, W.lean + (out && !api.calm ? Math.sin(now / 28) * 0.02 : 0));
+          shade(g, 0, 8, 62, 12, 0.55);
+          g.rotate(W.lean + (out && !api.calm ? Math.sin(now / 28) * 0.02 : 0));
+          put(g, car(), 0, -42);
           g.restore();
           P.light(g, now);
           if (api.night) {
@@ -370,8 +320,8 @@ var init_look_modern = __esm({
             }
           }
           bits.draw(g, dt);
-          sign(g, 215, 172, 250, 72, "#2f6f7a");
-          text(g, api.word("find"), 322, 172, 21, "#fff6dc", { al: "right" });
+          board(g, 215, 172, 256, 76, "#2f6f7a");
+          text(g, api.word("find"), 318, 172, 21, "#fff6dc", { al: "right", edge: 3 });
           put(g, plate(W.goal), 135, 172, 0.92 + W.target * 0.25);
         }
       };
@@ -401,4 +351,4 @@ var sound_default = {
 };
 
 // games/driver/main.js
-start({ rules: rules_default, text: text_default, sound: sound_default, looks: { modern: () => Promise.resolve().then(() => (init_look_modern(), look_modern_exports)) } });
+start({ rules: rules_default, text: text_default, sound: sound_default, looks: { modern: () => init_look_modern().then(() => look_modern_exports) } });

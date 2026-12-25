@@ -18,87 +18,38 @@ var look_modern_exports = {};
 __export(look_modern_exports, {
   default: () => look_modern_default
 });
-import { put, text, sign, place, pic, PAINTS } from "../../engines/paint/1/play.js";
-import { disc, wash, line, box, fade, INK } from "../../engines/paint/1/kit.js";
-import { sky, cloud, hills, row, palm, bush } from "../../engines/paint/1/scene.js";
-import { ground } from "../../engines/paint/1/clutter.js";
-var look_modern_default;
+import { put, text, place, pic, PAINTS } from "../../engines/paint/1/play.js";
+import { sky } from "../../engines/paint/1/scene.js";
+import { art, ground, tint, board } from "../../engines/hand/1.js";
+var A2, look_modern_default;
 var init_look_modern = __esm({
-  "games/juggle/look-modern.js"() {
+  async "games/juggle/look-modern.js"() {
+    A2 = await art("bg", "balloon", "label", "cloud_1", "cloud_2");
     look_modern_default = (api, W) => {
       const { bits } = api;
       const P = place((g, X) => {
-        sky(g, X, 760, { sun: [350, 176, 28], clouds: 1 });
-        cloud(g, 80, 420, 1.1, X.n ? "#a9b4d8" : "#fff8e8", 0.7);
-        cloud(g, 340, 560, 0.9, X.n ? "#a9b4d8" : "#fff8e8", 0.7);
-        hills(g, X, 770, 90, "#c99f72", 4);
-        row(g, X, 830, 110, { seed: 21, k: 0.9 });
-        g.fillStyle = wash(g, "#c2a27c", X.L, 828, X.R - X.L, X.B - 828);
-        g.fillRect(X.L, 828, X.R - X.L, X.B - 828);
-        g.beginPath();
-        g.moveTo(X.L, 829);
-        g.lineTo(X.R, 829);
-        line(g, 2.4);
-        palm(g, 40, 836, 90, 1);
-        palm(g, 398, 836, 78, 0.9);
-      }, {
-        lamps: () => [[90, 800, 120, 0.7], [215, 790, 120, 0.7], [340, 800, 120, 0.7], [215, 420, 330, 0.45, "#a9c6ff"]],
-        dress(g, X) {
-          g.save();
-          g.beginPath();
-          g.rect(X.L, 828, X.R - X.L, X.B);
-          g.clip();
-          ground(g, X, 828, X.B, "sand", 1);
-          g.restore();
-          for (const [x, y, s, c, d] of [[20, 836, 0.8, "#d8447f", 2], [76, 838, 0.44, "", 4], [406, 838, 0.8, "#f0a030", 6], [352, 838, 0.5, "#d8447f", 8], [214, 840, 0.36, "", 9]]) bush(g, x, y, s, c, d);
-        }
-      });
-      const img = (c) => pic("bal" + c, 104, 148, (g) => {
-        g.translate(0, -8);
-        const col = PAINTS[c];
-        g.beginPath();
-        g.moveTo(-11, 38);
-        g.bezierCurveTo(-24, 28, -44, 10, -44, -18);
-        g.bezierCurveTo(-44, -72, 44, -72, 44, -18);
-        g.bezierCurveTo(44, 10, 24, 28, 11, 38);
-        g.closePath();
-        g.fillStyle = wash(g, col, -44, -62, 88, 100);
-        g.fill();
+        sky(g, X, 720, { sun: [350, 176, 28], clouds: 0 });
         g.save();
-        g.clip();
-        for (const x of [-1, 1]) {
+        g.globalAlpha = X.n ? 0.28 : 0.95;
+        for (const [n, x, y, w] of [[1, 86, 250, 150], [2, 338, 356, 170], [1, 330, 610, 130], [2, 70, 520, 150], [2, -150, 330, 170], [1, 590, 300, 170]]) g.drawImage(A2["cloud_" + n], x - w / 2, y, w, w * 0.577);
+        g.restore();
+        ground(g, A2.bg, X);
+      }, { lamps: () => [[90, 800, 120, 0.7], [215, 790, 120, 0.7], [340, 800, 120, 0.7], [215, 420, 330, 0.45, "#a9c6ff"]] });
+      const img = (c) => pic("hand bal" + c, 106, 148, (g) => {
+        const i = A2.balloon, w = i.width, h = i.height;
+        g.drawImage(tint(i, PAINTS[c]), 0, 0, w, h * 0.78, -53, -73.7, 106, 115);
+        g.drawImage(i, 0, h * 0.78, w, h * 0.22, -53, 41.3, 106, 32.4);
+      }, 1);
+      const label2 = (c) => pic("hand lab" + c, 58, 58, (g) => {
+        g.drawImage(A2.label, -28, -28, 56, 56);
+        if (c) {
+          g.fillStyle = c;
           g.beginPath();
-          g.moveTo(0, -62);
-          g.bezierCurveTo(x * 30, -40, x * 30, 10, x * 7, 40);
-          g.lineTo(x * 2, 40);
-          g.bezierCurveTo(x * 14, 6, x * 14, -40, 0, -62);
-          g.fillStyle = "rgba(255,246,220,.75)";
+          g.arc(0, 0, 22.5, 0, 7);
+          g.globalAlpha = 0.9;
           g.fill();
         }
-        g.restore();
-        g.beginPath();
-        g.moveTo(-11, 38);
-        g.bezierCurveTo(-24, 28, -44, 10, -44, -18);
-        g.bezierCurveTo(-44, -72, 44, -72, 44, -18);
-        g.bezierCurveTo(44, 10, 24, 28, 11, 38);
-        g.closePath();
-        line(g, 2.6);
-        g.beginPath();
-        g.moveTo(-10, 38);
-        g.lineTo(-8, 56);
-        g.moveTo(10, 38);
-        g.lineTo(8, 56);
-        line(g, 1.6);
-        box(g, -12, 55, 24, 19, 4, "#a8693c", 2.2);
-        g.beginPath();
-        g.moveTo(-11, 62);
-        g.lineTo(11, 62);
-        line(g, 1.3, fade(INK, 0.6));
-        g.beginPath();
-        g.ellipse(-22, -34, 6, 13, 0.5, 0, 7);
-        g.fillStyle = "rgba(255,255,250,.5)";
-        g.fill();
-      });
+      }, 1);
       return {
         on: {
           spark({ b }) {
@@ -113,14 +64,14 @@ var init_look_modern = __esm({
           });
           P.light(g, now);
           for (const b of W.B) if (b.on > 0) {
-            const c = b.done < 0 ? "#e2583c" : b.done ? "#4f9a5a" : "#fbf2dc";
+            const c = b.done < 0 ? "#d24a30" : b.done ? "#3f8a4c" : "";
             g.globalAlpha = b.on;
-            disc(g, b.x, b.Y - 28, 25, 25, c, 2.6);
-            text(g, String(b.v), b.x, b.Y - 28, 29, b.done ? "#fff8e4" : "#3a281e");
+            put(g, label2(c), b.x, b.Y - 25, 1, 0, b.on);
+            text(g, String(b.v), b.x, b.Y - 25, 29, b.done ? "#fff8e4" : "#3a281e");
             g.globalAlpha = 1;
           }
           if (W.phase === "tap") {
-            sign(g, 215, 700, 214, 54, W.down ? "#8a3d6a" : "#2f6f7a");
+            board(g, 215, 700, 230, 58, W.down ? "#8a3d6a" : "#2f6f7a");
             text(g, W.down ? api.word("bigToSmall") : api.word("smallToBig"), 215, 700, 19);
           }
           bits.draw(g, dt);
@@ -135,14 +86,14 @@ var look_classic_exports = {};
 __export(look_classic_exports, {
   default: () => look_classic_default
 });
-import { pal, tint, lines, pane, marble, board, keep, plate, label } from "../../engines/calm/1/calm.js";
+import { pal, tint as tint2, lines, pane, marble, board as board2, keep, plate, label } from "../../engines/calm/1/calm.js";
 import { put as put2, text as text2, PAINTS as PAINTS2 } from "../../engines/paint/1/play.js";
 var look_classic_default;
 var init_look_classic = __esm({
   "games/juggle/look-classic.js"() {
     look_classic_default = (api, W) => {
-      const { bits } = api, back = board((g, X, P) => {
-        pane(g, 14, 176, 402, 656, 24, tint("#6c9bd0", 0.13));
+      const { bits } = api, back = board2((g, X, P) => {
+        pane(g, 14, 176, 402, 656, 24, tint2("#6c9bd0", 0.13));
         lines(g, 14, 176, 416, 832, 50);
       }), ball = (c) => keep("ball" + c, 104, 148, (g) => marble(g, 0, -18, 41, PAINTS2[c]));
       return {
@@ -312,4 +263,4 @@ var sound_default = {
 };
 
 // games/juggle/main.js
-start({ rules: rules_default, text: text_default, sound: sound_default, looks: { modern: () => Promise.resolve().then(() => (init_look_modern(), look_modern_exports)), classic: () => Promise.resolve().then(() => (init_look_classic(), look_classic_exports)) } });
+start({ rules: rules_default, text: text_default, sound: sound_default, looks: { modern: () => init_look_modern().then(() => look_modern_exports), classic: () => Promise.resolve().then(() => (init_look_classic(), look_classic_exports)) } });
