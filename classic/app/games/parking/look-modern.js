@@ -17,9 +17,11 @@ export default {
     const ed = EDGE[idx]; for (const [k, x, y, w, h] of [['top', 55, 50, 180, 61.67], ['left', 1.67, 738.33, 70, 75], ['right', 295, 738.33, 131.67, 75]]) { const n = k === 'top' && (ed === 's04' || ed === 's10') ? .9 : 1, [u, v] = EDGE_AT[k], z = n / 3; el('i', 'ed').style.cssText = `left:${x}px;top:${y + h * (1 - n)}px;width:${w * n}px;height:${h * n}px;background:url(${door.url(pic('pe_' + ed))}) ${-u * z}px ${-v * z}px/${611 * z}px ${416 * z}px no-repeat`; } // the two widest stay clear of the title
     const mid = ui.mid;
     let p = mid ? mid.p.slice() : startOf(cars), log = mid ? mid.log.slice() : [], busy = false, dead = false, shown = false, raf = 0, last = 0, car = null;
-    const leaf = { l: im('pk_leaf_left_closed', 151, 744, 34, 8.67), r: im('pk_leaf_right_closed', 185, 744, 34, 8.67), lo: im('pk_leaf_left_open', 133, 744, 18, 38.67), ro: im('pk_leaf_right_open', 219, 744, 18, 38.67) };
+    /* the gate: leaves and pillars, all in one picture */
+    const part = ([a, b], k, x, y, w, h) => { const e = el('i', ''); e.style.cssText = `position:absolute;left:${x}px;top:${y}px;width:${w}px;height:${h}px;background:url(${door.url(pic('gate'))}) ${-a * k}px ${-b * k}px / ${632 * k}px ${530 * k}px no-repeat`; return e; }, dusk = t === 'night' ? 236 : 0;
+    const leaf = { l: part([2, 2], 1 / 6, 151, 744, 34, 8.67), r: part([210, 2], 1 / 6, 185, 744, 34, 8.67), lo: part([522, 2], 1 / 6, 133, 744, 18, 38.67), ro: part([522, 240], 1 / 6, 219, 744, 18, 38.67) };
     for (const k in leaf) leaf[k].className = 'leaf ' + k;
-    im('pk_pillar_left_' + t, 108.33, 722, 42.67, 38.67).style.zIndex = 5; im('pk_pillar_right_' + t, 219, 722, 42.67, 38.67).style.zIndex = 5;
+    part([2, 58 + dusk], 1 / 6, 108.33, 722, 42.67, 38.67).style.zIndex = 5; part([262, 58 + dusk], 1 / 6, 219, 722, 42.67, 38.67).style.zIndex = 5;
     let isOpen = null; function gate() { const o = range(cars, p, 0)[2]; if (o === isOpen) return; if (isOpen !== null) { snd.tone(o ? 180 : 240, o ? 260 : 150, .3, 0, 'triangle', .14); snd.air(500, 300, .25, 0, .16); if (o) snd.tone(784, 988, .18, .12, 'sine', .14); } isOpen = o; $('sc').classList.toggle('open', o); }
     const roll = snd.hum('tyre');
     const V = cars.map((c, i) => {
