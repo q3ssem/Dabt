@@ -5,7 +5,7 @@ export const W = 7, H = 5, A = W * H, DX = [0, 1, 0, -1], DY = [-1, 0, 1, 0];
 const go = (c, d, h = H) => { const x = c % W + DX[d], y = (c / W | 0) + DY[d]; return x < 0 || y < 0 || x >= W || y >= h ? -1 : y * W + x; };
 const bits = x => { let n = 0; for (; x; x &= x - 1) n++; return n; };
 /** المشي بالسحب: النقلة [الاتجاه، الخطوات] */
-/** قاعدة الوقوف (st.stop): الشيء يُؤخذ في آخر السحبة، لا عند المرور فوقه. والفوز كذلك بالوقوف على الشق */
+/** قاعدة الوقوف (st.stop): الشيء يُؤخذ بلمسة بعد الوقوف عليه، لا عند المرور فوقه، واللمسة لا تُحسب. لذلك يأخذه الإثبات في آخر السحبة. والفوز كذلك بالوقوف على الشق */
 export const settle = (st, s) => st.stop ? { ...s, k: take(st, s.w, s.k), z: 1 } : s;
 const walker = step => ({
   step, same: (a, b) => a.w[0] === b.w[0] && a.w[1] === b.w[1], apply: (st, s, [d, n]) => { for (; n--;) s = step(st, s, d) || s; return settle(st, s); },
