@@ -1,9 +1,9 @@
 {
-  "id": "nav", "name": "الملّاح", "brief": "وصّل السيارة باتباع بطاقات الطريق", "world": "street", "order": 4, "ver": "1.0.1",
+  "id": "nav", "name": "الملّاح", "brief": "وصّل السيارة باتباع بطاقات الطريق", "world": "street", "order": 4, "ver": "2.0.0",
   "tags": ["اتجاهات", "مكان", "طريق", "يمين ويسار"],
-  "uses": ["door/1", "type/1", "math/1", "sound/1", "paint/1", "round/1"],
+  "uses": ["door/1", "type/1", "math/1", "sound/1", "paint/1", "round/1", "hand/1"],
   "looks": { "modern": "الحديث" },
   "save": 1, "label": { "level": "top" },
   "from": [{ "key": "mind-games:v1", "take": { "lv": "lv.nav", "top": "top.nav", "times": "times.nav", "pace": "pace.nav", "seen": "seen.nav" } }],
-  "limit": { "kb": 60, "openMs": 1500 }
+  "limit": { "kb": 700, "openMs": 1500 }
 }

@@ -1,9 +1,9 @@
 {
-  "id": "mmap", "name": "الخريطة المقلوبة", "brief": "خريطة مائلة، وأنت تجد البيت", "world": "street", "order": 5, "ver": "1.0.0",
+  "id": "mmap", "name": "الخريطة المقلوبة", "brief": "خريطة مائلة، وأنت تجد البيت", "world": "street", "order": 5, "ver": "2.0.0",
   "tags": ["خريطة", "مكان", "تدوير", "بيت"],
-  "uses": ["door/1", "type/1", "math/1", "sound/1", "paint/1", "round/1"],
+  "uses": ["door/1", "type/1", "math/1", "sound/1", "paint/1", "round/1", "hand/1"],
   "looks": { "modern": "الحديث" },
   "save": 1, "label": { "level": "top" },
   "from": [{ "key": "mind-games:v1", "take": { "lv": "lv.mmap", "top": "top.mmap", "times": "times.mmap", "pace": "pace.mmap", "seen": "seen.mmap" } }],
-  "limit": { "kb": 60, "openMs": 1500 }
+  "limit": { "kb": 700, "openMs": 1500 }
 }

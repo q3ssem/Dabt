@@ -1,9 +1,9 @@
 {
-  "id": "piano", "name": "العازف", "brief": "اسمع اللحن ثم اعزفه", "world": "light", "order": 3, "ver": "1.0.1",
+  "id": "piano", "name": "العازف", "brief": "اسمع اللحن ثم اعزفه", "world": "light", "order": 3, "ver": "2.0.0",
   "tags": ["سمع", "لحن", "ذاكرة", "موسيقى", "بيانو"],
-  "uses": ["door/1", "type/1", "math/1", "sound/1", "paint/1", "round/1"],
+  "uses": ["door/1", "type/1", "math/1", "sound/1", "paint/1", "round/1", "hand/1"],
   "looks": { "modern": "الحديث" },
   "save": 1, "label": { "level": "top" },
   "from": [{ "key": "mind-games:v1", "take": { "lv": "lv.piano", "top": "top.piano", "times": "times.piano", "pace": "pace.piano", "seen": "seen.piano" } }],
-  "limit": { "kb": 60, "openMs": 1500 }
+  "limit": { "kb": 700, "openMs": 1500 }
 }
