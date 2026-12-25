@@ -1,3 +1,3 @@
 // The full search proves each stage: solvable, and its par is the true least.
-import { FOES, route } from './rules.js'; import stages from './stages.js'; import text from './text.js';
-export default ok => { stages.forEach((s, i) => { const r = route(s, s.on, s.at); ok(r?.length === s.par, `المرحلة ${i + 1}: الأقل ${r?.length} والمكتوب ${s.par}`); }); ok(FOES.every(f => text.why[f.join('-')]), 'لكل عدوين جملة'); ok(stages.length === 30 && new Set(text.names).size === 30, 'ثلاثون مرحلة بأسماء مختلفة'); };
+import { FOES, route, seats } from './rules.js'; import stages from './stages.js'; import text from './text.js';
+export default ok => { stages.forEach((s, i) => { const r = route(s, s.on, s.at); ok(r?.length === s.par, `المرحلة ${i + 1}: الأقل ${r?.length} والمكتوب ${s.par}`); }); ok(text.help.includes('نقطة واحدة') && [...seats(['sheep', 'fox'], 5).keys()].includes(3) && ![...seats(['sheep', 'mouse'], 5).keys()].includes(3), 'فرق نقطة واحدة مسموح، والشرح يقوله'); ok(FOES.every(f => text.why[f.join('-')]), 'لكل عدوين جملة'); ok(stages.length === 30 && new Set(text.names).size === 30, 'ثلاثون مرحلة بأسماء مختلفة'); };
