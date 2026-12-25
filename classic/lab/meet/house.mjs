@@ -22,7 +22,7 @@ export const soft = (g, x, y, a, b, k) => { g.save(); g.translate(x, y); g.scale
 export function shell(g, b, nt) {
   g.fillStyle = nt ? '#1d0f08' : '#2b150b'; g.fillRect(b.x, b.y, b.w, b.h); const I = art.house;
   if (b.x < 0) for (const [sx, dx, dw] of [[0, b.x, -b.x + 1], [1280, 429, b.x + b.w - 429]]) g.drawImage(I, sx, 0, 10, I.height, dx, 0, dw, 826);
-  if (b.y + b.h > 825) g.drawImage(I, 0, I.height - 30, 1290, 24, b.x, 822, b.w, b.y + b.h - 822); g.drawImage(I, 0, 0, 430, 826);
+  if (b.y < 1) { g.save(); g.translate(0, 0); g.scale(1, -1); g.drawImage(I, 0, I.height - 30, 1290, 24, b.x, -1, b.w, -b.y + 1); g.restore(); const q = g.createLinearGradient(0, b.y, 0, 0); q.addColorStop(0, 'rgba(20,8,2,.72)'); q.addColorStop(1, 'rgba(20,8,2,.3)'); g.fillStyle = q; g.fillRect(b.x, b.y, b.w, -b.y + 1); } if (b.y + b.h > 825) g.drawImage(I, 0, I.height - 30, 1290, 24, b.x, 822, b.w, b.y + b.h - 822); g.drawImage(I, 0, 0, 430, 826);
 }
 export const shade = (g, b, nt) => { if (nt) { g.save(); g.globalCompositeOperation = 'multiply'; g.fillStyle = NIGHT; g.fillRect(b.x, b.y, b.w, b.h); g.restore(); } };
 /** ما لا يتحرك: البيت والفرشة وظلال الأثاث وخطوط المربعات والشق */
