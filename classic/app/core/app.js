@@ -3,7 +3,7 @@ import { store } from './store.js'; import { vault } from './vault.js'; import {
 const $ = id => document.getElementById(id), root = document.documentElement, app = await self.__list.catch(() => fetch('app.json', { cache: 'no-cache' }).then(r => r.json())); root.dataset.build = app.build; icons(app.icons);
 /* what is switched off from afar: the page opens with what was known last time and does not wait for the network */
 const off = store.read('afar', {}), afar = fetch('switch.json', { cache: 'no-store' }).then(r => r.json()).then(v => { const next = v.off || {}; if (JSON.stringify(next) === JSON.stringify(off)) return; for (const k in off) delete off[k]; Object.assign(off, next); store.write('afar', off); if (!inside() && !$('home').hidden && $('list')) list(); }).catch(() => {});
-const mine = store.read('off', {}), fav = new Set(store.read('fav', [])), games = app.games.filter(g => !g.beta || store.read('beta', false)); let last = store.read('last', []); games.forEach(g => vault.adopt(g));
+const mine = store.read('off', {}), fav = new Set(store.read('fav', [])), games = app.games.filter(g => !g.beta || app.stage === 'trial' || store.read('beta', false)); let last = store.read('last', []); games.forEach(g => vault.adopt(g));
 /** a look or a game switched off here or from afar is simply not there */
 const stopped = g => off[g.id] || mine[g.id], looks = g => g.has.filter(l => !off[`${g.id}/${l}`] && !mine[`${g.id}/${l}`]);
 /* ---------- search: forgiving about hamza, ta marbuta and marks ---------- */

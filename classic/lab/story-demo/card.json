@@ -1,0 +1,9 @@
+{
+  "id": "demo", "name": "نموذج القصة", "brief": "هيكل قصة كبيرة: بابان ونوعا لعب", "world": "story", "order": 90, "ver": "0.1.0",
+  "tags": ["قصة", "نموذج"],
+  "uses": ["door/1", "type/1", "lab/2", "lab/3", "keys/1"],
+  "looks": { "modern": "الحديث" },
+  "save": 1, "label": { "count": "done", "of": 4 },
+  "first": "/parts/(p01|flip)/",
+  "limit": { "kb": 6000, "part": 4096, "openMs": 3000 }
+}
