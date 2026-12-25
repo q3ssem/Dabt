@@ -21,7 +21,7 @@ const CSS = `
 /* */.ol .nv button{min-height:48px;padding:0 20px}.ol .nv{position:absolute;z-index:3;inset:auto 0 max(env(safe-area-inset-bottom),10px);display:flex;justify-content:center;gap:10px}
 .fd h2{position:absolute;inset:max(env(safe-area-inset-top),14px) 12px auto;margin:0;text-align:center;font-size:24px;line-height:1.3;transition:opacity .5s}.fd h2 small{display:block;font-size:16px;font-weight:400;opacity:.9}
 .fd .bd{position:absolute;inset:calc(max(env(safe-area-inset-top),14px) + 66px) 0 calc(max(env(safe-area-inset-bottom),10px) + 186px);display:grid;place-items:center;touch-action:none}.fd .bd .lf{height:100%;max-width:92vw;cursor:zoom-in;transition:transform .35s}.fd .bd .lf.zm{cursor:grab;z-index:5}
-.fd .tl{position:absolute;inset:80% 12% 8%;display:grid;place-items:center;font-size:clamp(17px,2.8vh,26px);color:#5a2c10;opacity:0;transition:opacity .9s;pointer-events:none}
+.fd .tl{position:absolute;inset:77% 10% 8%;display:grid;place-items:center;font-size:clamp(17px,2.8vh,26px);color:#5a2c10;opacity:0;transition:opacity .9s;pointer-events:none}
 .st.fd .tx{position:absolute;inset:auto 22px calc(max(env(safe-area-inset-bottom),10px) + 72px);height:104px;display:grid;place-items:center;max-width:560px;margin:auto;text-align:center;font-size:19px;line-height:1.65;opacity:0;transition:opacity .9s}@media (max-height:700px){.st.fd .tx{font-size:17px;line-height:1.5;height:84px}.fd .bd{bottom:calc(max(env(safe-area-inset-bottom),10px) + 160px)}}
 .st.fd .tl.on,.st.fd .tx.on{opacity:1}
 .st.fd .big{position:absolute;inset:auto 0 max(env(safe-area-inset-bottom),10px);margin:auto;width:min(230px,70vw);min-height:56px;opacity:0;pointer-events:none;transition:opacity .5s}.st.fd .big.on{opacity:1;pointer-events:auto}
