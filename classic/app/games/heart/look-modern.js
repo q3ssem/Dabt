@@ -63,7 +63,7 @@ export default {
       move(x, y) { if (wiping) { wipe(x, y); return; } if (!grab) return; const [lo, hi] = grab.span, want = Math.atan2(x - HUB[0], Math.max(4, HUB[1] - y)) / ARC - grab.da, v = Math.max(lo - .16, Math.min(hi + .16, want)); if ((want > hi + .35 && hi < REACH) || (want < lo - .35 && lo > -REACH)) { if (performance.now() - red > 600) { red = performance.now(); vj += 30; api.snd.clack(); api.buzz(14); } } grab.to = v; grab.k = Math.round(Math.max(lo, Math.min(hi, v))); },
       up() { wiping = null; if (!grab) return; const k = grab.k; grab = null; hum?.stop(); hum = null; slide(k); },
       undo() { look = null; if (run || !log.length || won) return; [L, w] = log.pop(); api.snd.suck(); marks = L.map((_, i) => ok(i)); api.moves(log.length); },
-      hint() { if (run) return; const r = route(st, L, w); if (!r?.length) return; glow = { m: r[0], t: performance.now() }; api.say(api.word('hint', r[0][0] === 'w', r.length)); b.wake(); },
+      hint() { if (run) return; const r = route(st, L, w); if (!r) return api.say(api.word('noWay')); if (!r.length) return; glow = { m: r[0], t: performance.now() }; api.say(api.word('hint', r[0][0] === 'w', r.length)); b.wake(); },
       solution: () => st.sol.map(m => () => m[0] === 'w' ? slide(+m.slice(1)) : pull(+m[1], 1)), get pace() { return run ? 700 + run.n * 130 + Math.abs(wf - w) * 420 : 620 + Math.abs(wf - w) * 440; },
       draw(g, now) {
         const dt = Math.min(.04, (now - last) / 1000) || 0; last = now; const calm = api.calm, dark = api.night, sec = now / 1000; let live = false; AR = sheetFor(b.pack?.parts, dark);

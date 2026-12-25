@@ -1,5 +1,5 @@
 {
-  "id": "guard", "name": "حارس الشارع", "brief": "افتح الحاجز للمسموح وامنع الممنوع", "world": "street", "order": 1, "ver": "1.0.0",
+  "id": "guard", "name": "حارس الشارع", "brief": "افتح الحاجز للمسموح وامنع الممنوع", "world": "street", "order": 1, "ver": "1.0.1",
   "tags": ["انتباه", "سرعة", "منع", "قواعد", "سيارات"],
   "uses": ["door/1", "type/1", "math/1", "sound/1", "paint/1", "round/1"],
   "looks": { "modern": "الحديث" },
