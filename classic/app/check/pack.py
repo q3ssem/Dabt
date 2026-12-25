@@ -24,7 +24,7 @@ for g in app['games']:
     d = f"games/{g['id']}"; p = f'{OUT}/{d}/index.html'; h = open(p, encoding='utf8').read(); L = ''.join(f'<link rel="modulepreload" href="{os.path.relpath(q, d)}">\n' for q in needs(d + '/main.js', []))
     L += ''.join(f'<link rel="preload" as="font" type="font/woff2" crossorigin href="../../engines/type/1/{n}.woff2">\n' for n in ('tajawal-700', 'tajawal-latin-700', 'tajawal-400', 'tajawal-latin-400'))
     open(p, 'w', encoding='utf8').write(h.replace('<link rel="stylesheet"', L + '<link rel="stylesheet"', 1))
-cols = 8; rows = -(-len(app['games']) // cols); w, h = Image.open(f"{OUT}/games/{app['games'][0]['id']}/icon.webp").size
+cols = 8; rows = max(2, -(-len(app['games']) // cols)); w, h = Image.open(f"{OUT}/games/{app['games'][0]['id']}/icon.webp").size
 for n in ('', '-n'):
     s = Image.new('RGBA', (cols * w, rows * h))
     for i, g in enumerate(app['games']): f = f"{OUT}/games/{g['id']}/icon{n}.webp"; s.paste(Image.open(f).convert('RGBA'), (i % cols * w, i // cols * h)); os.remove(f)
