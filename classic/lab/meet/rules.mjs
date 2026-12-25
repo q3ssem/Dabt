@@ -5,9 +5,11 @@ export const W = 7, H = 5, A = W * H, DX = [0, 1, 0, -1], DY = [-1, 0, 1, 0];
 const go = (c, d, h = H) => { const x = c % W + DX[d], y = (c / W | 0) + DY[d]; return x < 0 || y < 0 || x >= W || y >= h ? -1 : y * W + x; };
 const bits = x => { let n = 0; for (; x; x &= x - 1) n++; return n; };
 /** المشي بالسحب: النقلة [الاتجاه، الخطوات] */
+/** قاعدة الوقوف (st.stop): الشيء يُؤخذ في آخر السحبة، لا عند المرور فوقه. والفوز كذلك بالوقوف على الشق */
+export const settle = (st, s) => st.stop ? { ...s, k: take(st, s.w, s.k), z: 1 } : s;
 const walker = step => ({
-  step, same: (a, b) => a.w[0] === b.w[0] && a.w[1] === b.w[1], apply: (st, s, [d, n]) => { for (; n--;) s = step(st, s, d) || s; return s; },
-  moves: (st, s) => [0, 1, 2, 3].flatMap(d => { const o = []; let a = s; for (let n = 1; n < 9; n++) { const b = step(st, a, d); if (b.w[0] === a.w[0] && b.w[1] === a.w[1]) break; o.push({ m: [d, n], s: b }); a = b; } return o; })
+  step, same: (a, b) => a.w[0] === b.w[0] && a.w[1] === b.w[1], apply: (st, s, [d, n]) => { for (; n--;) s = step(st, s, d) || s; return settle(st, s); },
+  moves: (st, s) => [0, 1, 2, 3].flatMap(d => { const o = []; let a = s; for (let n = 1; n < 9; n++) { const b = step(st, a, d); if (b.w[0] === a.w[0] && b.w[1] === a.w[1]) break; o.push({ m: [d, n], s: settle(st, b) }); a = b; } return o; })
 });
 export const K = {
   // 1. الصندوق المشترك: يتحركان معًا، والصندوق شيء واحد في العالمين ولا يتحرك إلا إن فرغت وجهته فيهما
@@ -15,8 +17,8 @@ export const K = {
     const t = [0, 1].map(r => go(s.w[r], d)), ok = [0, 1].map(r => t[r] >= 0 && !st.walls[r].includes(t[r])), bx = [-1, -1], to = [-1, -1];
     for (const r of [0, 1]) if (ok[r] && (bx[r] = s.b.indexOf(t[r])) >= 0) { const c = go(t[r], d); if (c < 0 || st.walls[0].includes(c) || st.walls[1].includes(c) || s.b.includes(c) || s.w.includes(c) || c === st.rift || st.mem.includes(c) || [0, 1].some(q => c === st.hide[q] && s.k >> 1 - q & 1 && !(s.k >> 2 + q & 1))) ok[r] = false; else to[r] = c; }
     for (const r of [0, 1]) if (ok[r] && bx[r] >= 0 && ok[1 - r] && t[1 - r] === to[r]) ok[1 - r] = false;
-    const w = s.w.slice(), b = s.b.slice(); for (const r of [0, 1]) if (ok[r]) { w[r] = t[r]; if (bx[r] >= 0) b[bx[r]] = to[r]; } return { w, b, k: take(st, w, s.k) };
-  }), fresh: st => ({ w: st.at.slice(), b: st.box.slice(), k: 0 }), won: (st, s) => s.k === full(st) && s.w[0] === st.rift && s.w[1] === st.rift, key: s => s.w.join() + '|' + s.b.join() + '|' + s.k },
+    const w = s.w.slice(), b = s.b.slice(); for (const r of [0, 1]) if (ok[r]) { w[r] = t[r]; if (bx[r] >= 0) b[bx[r]] = to[r]; } return { w, b, k: st.stop ? s.k : take(st, w, s.k) };
+  }), fresh: st => ({ w: st.at.slice(), b: st.box.slice(), k: 0 }), won: (st, s) => (!st.stop || !!s.z) && s.k === full(st) && s.w[0] === st.rift && s.w[1] === st.rift, key: s => s.w.join() + '|' + s.b.join() + '|' + s.k },
   // 2. الصدى: ليان تتحرك، وفادي يكرر كل خطوة بعد ثلاث خطوات. باب gate[r] في عالم r يفتحه وقوف الآخر على plate[r] في عالمه. خطوة ليان المصدودة لا تُحسب
   echo: { ...walker((st, s, d) => {
     const can = (r, k) => { const t = go(s.w[r], k); return t < 0 || st.walls[r].includes(t) || t === st.gate[r] && s.w[1 - r] !== st.plate[r] ? -1 : t; }, t = can(0, d); if (t < 0) return s;
