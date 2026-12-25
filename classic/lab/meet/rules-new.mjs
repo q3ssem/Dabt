@@ -6,8 +6,10 @@ function swaps(goal, s) {
 }
 /** العتمة: يمشي حتى يلمس جدارًا أو يبلغ موضع الآخر أو العتبة. فراغ إن كان في طريقه زجاج أو لم يتحرك */
 export function feel(st, s, r, d) { let c = s.w[r]; const way = [c]; for (;;) { const x = c % W + DX[d], y = (c / W | 0) + DY[d], t = y * W + x; if (x < 0 || y < 0 || x >= W || y >= H || st.walls[r].includes(t)) return { way, bump: x < 0 || y < 0 || x >= W || y >= H ? -1 : t }; if (t === s.w[1 - r] && t !== st.rift) return { way, bump: -2 }; if (st.glass[r].includes(t)) return { way: [...way, t], glass: t }; way.push(c = t); if (c === st.rift) return { way, bump: -3 }; } }
+/** قاعدة الوقوف (st.stop): الشيء يُؤخذ بلمسة بعد الوقوف عليه، لا عند المرور فوقه، واللمسة لا تُحسب. لذلك يأخذه الإثبات في آخر السحبة. والفوز بالوقوف على الشق */
+export const settle = (st, s) => st.stop ? { ...s, k: take(st, s.w, s.k), z: 1 } : s;
 /** المشي بهما معًا، وهو أساس الفصل الأول: السحبة [الاتجاه، الخطوات] تحرّك الاثنين */
-const walker = step => ({ step, same: (a, b) => a.w[0] === b.w[0] && a.w[1] === b.w[1], apply: (st, s, [d, n]) => { for (; n--;) s = step(st, s, d) || s; return s; }, moves: (st, s) => [0, 1, 2, 3].flatMap(d => { const o = []; let a = s; for (let n = 1; n < 9; n++) { const b = step(st, a, d); if (b.w[0] === a.w[0] && b.w[1] === a.w[1]) break; o.push({ m: [d, n], s: b }); a = b; } return o; }) });
+const walker = step => ({ step, same: (a, b) => a.w[0] === b.w[0] && a.w[1] === b.w[1], apply: (st, s, [d, n]) => { for (; n--;) s = step(st, s, d) || s; return settle(st, s); }, moves: (st, s) => [0, 1, 2, 3].flatMap(d => { const o = []; let a = s; for (let n = 1; n < 9; n++) { const b = step(st, a, d); if (b.w[0] === a.w[0] && b.w[1] === a.w[1]) break; o.push({ m: [d, n], s: settle(st, b) }); a = b; } return o; }) });
 const next = (c, d) => { const x = c % W + DX[d], y = (c / W | 0) + DY[d]; return x < 0 || y < 0 || x >= W || y >= H ? -1 : y * W + x; };
 /** اللحن: ما تعزفه الخطوة، [الصاحب، النغمة] لكل من تحرك إلى بلاطة نغمة */
 export const played = (st, a, b) => [0, 1].flatMap(r => a.w[r] !== b.w[r] && st.tiles[r][b.w[r]] !== undefined ? [[r, st.tiles[r][b.w[r]]]] : []);
@@ -26,8 +28,8 @@ export const NEW = {
     const w = s.w.map((c, r) => { const t = next(c, d); return t < 0 || st.walls[r].includes(t) ? c : t; }), z = { w, b: [], k: 3, n: s.n }, hit = played(st, s, z), is = n => hit.length === 1 && st.song[n]?.[0] === hit[0][0] && st.song[n][1] === hit[0][1]; if (hit.length) z.n = is(s.n) ? s.n + 1 : is(0) ? 1 : 0; return z;
   }), fresh: st => ({ w: st.at.slice(), b: [], k: 3, n: 0 }), won: (st, s) => s.n === st.song.length, key: s => s.w.join() + '|' + s.n },
   time: { ...walker((st, s, d) => {
-    const w = s.w.map((c, r) => { const t = next(c, d); return t < 0 || st.walls[r].includes(t) || t === st.gate[r] && !ajar(st, s, r) ? c : t; }); return { w, b: [], k: take(st, w, s.k), t: s.t.map((v, r) => w[r] === s.w[r] ? v : (v + 1) % 6) };
-  }), fresh: st => ({ w: st.at.slice(), b: [], k: 0, t: [0, 0] }), won: (st, s) => s.k === full(st) && s.w[0] === st.rift && s.w[1] === st.rift && (s.t[0] - s.t[1] + 6) % 6 === 1, key: s => s.w.join() + '|' + s.t.join() + '|' + s.k },
+    const w = s.w.map((c, r) => { const t = next(c, d); return t < 0 || st.walls[r].includes(t) || t === st.gate[r] && !ajar(st, s, r) ? c : t; }); return { w, b: [], k: st.stop ? s.k : take(st, w, s.k), t: s.t.map((v, r) => w[r] === s.w[r] ? v : (v + 1) % 6) };
+  }), fresh: st => ({ w: st.at.slice(), b: [], k: 0, t: [0, 0] }), won: (st, s) => (!st.stop || !!s.z) && s.k === full(st) && s.w[0] === st.rift && s.w[1] === st.rift && (s.t[0] - s.t[1] + 6) % 6 === 1, key: s => s.w.join() + '|' + s.t.join() + '|' + s.k },
   home: { ...walker((st, s, d) => {
     const t = s.w.map(c => next(c, d)), ok = t.map((c, r) => c >= 0 && !st.walls[r].includes(c) && c !== st.gate), hit = t.map((c, r) => ok[r] ? s.b.findIndex((p, i) => span(st, i, p).includes(c)) : -1), b = s.b.slice(), open = unlocked(st, s);
     for (const r of [0, 1]) { const i = hit[r]; if (i < 0 || b[i] !== s.b[i]) continue; const from = span(st, i, s.b[i]), to = from.map(c => next(c, d)), free = (st.size[i] < 2 || hit[1 - r] === i) && to.every(c => c >= 0 && !st.walls[0].includes(c) && !st.walls[1].includes(c) && !s.w.includes(c) && (c !== st.gate || i === st.box && open) && b.every((p, j) => j === i || !span(st, j, p).includes(c))); if (free) b[i] = next(s.b[i], d); }
