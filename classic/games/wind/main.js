@@ -100,7 +100,6 @@ var init_look_modern = __esm({
               boost = 2.4;
               return;
             }
-            snd.wake();
             log.push(i);
             turn(i, 1);
             snd.tone(560, 500, 0.05, 0, "triangle", 0.22);

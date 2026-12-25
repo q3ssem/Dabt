@@ -611,7 +611,6 @@ var init_look_modern = __esm({
           return c;
         };
         cv.onpointerdown = (e) => {
-          snd.wake();
           if (!ready || pid != null || ev || won || auto != null || shown) return;
           const [x, y] = pt(e);
           pid = e.pointerId;

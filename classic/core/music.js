@@ -1,5 +1,5 @@
 // A quiet tune written by code while it plays: a plucked string, a low breath under it, and each world with its own scale. No recordings.
-import { settings } from './settings.js';
+import { settings } from './settings.js'; import { ear } from './ear.js';
 // scales in cents, some with the quarter tones of their maqam; pace in notes a minute; low: the note everything returns to
 const TUNE = { home: { s: [0, 200, 300, 500, 700, 800, 1000], low: 146.83, pace: 62 }, street: { s: [0, 200, 350, 500, 700, 900, 1050], low: 130.81, pace: 76 }, port: { s: [0, 200, 400, 500, 700, 900, 1100], low: 146.83, pace: 68 }, coast: { s: [0, 200, 300, 500, 700, 800, 1000], low: 123.47, pace: 58 }, city: { s: [0, 200, 350, 500, 700, 900, 1000], low: 146.83, pace: 72 }, house: { s: [0, 150, 300, 500, 700, 800, 1000], low: 146.83, pace: 60 }, shop: { s: [0, 100, 300, 500, 700, 800, 1000], low: 138.59, pace: 64 }, light: { s: [0, 200, 400, 700, 900], low: 164.81, pace: 74 } };
 const hz = (t, k, oct = 0) => { const n = t.s.length, o = Math.floor(k / n); return t.low * 2 ** (oct + o + t.s[(k % n + n) % n] / 1200); };
@@ -29,10 +29,10 @@ export function player(c, to, dice = Math.random) {
 let c = null, p = null, out = null, timer = 0, now = 'home', playing = false; const want = () => (settings.get('tune') === 'all' || settings.get('tune') === 'menu' && !playing) && settings.get('music') > 0 && !settings.get('muted') && !document.hidden, level = () => 1.6 * settings.get('music') ** 1.6;
 export const music = {
   /** call it from a touch: phones let sound begin only then */
-  wake() { if (!want()) return this.hush(); try { if (!c) { c = new (window.AudioContext || window.webkitAudioContext)(); out = c.createGain(); out.gain.value = 0; const k = c.createDynamicsCompressor(); k.threshold.value = -16; k.ratio.value = 5; out.connect(k); k.connect(c.destination); p = player(c, out); p.world(now); p.from(c.currentTime + .3); } if (c.state !== 'running') c.resume(); out.gain.setTargetAtTime(level(), c.currentTime, .6); timer ||= setInterval(() => { if (c?.state === 'running') { p.from(c.currentTime + .1); p.fill(c.currentTime + 1.6); } }, 400); } catch {} },
-  hush() { if (!c) return; clearInterval(timer); timer = 0; const d = c; c = p = null; try { out.gain.setTargetAtTime(0, d.currentTime, .12); setTimeout(() => d.close(), 700); } catch {} },
+  wake() { if (!want()) return this.hush(); try { const e = ear.wake(); if (!e) return; if (c !== e) { c = e; out = c.createGain(); out.gain.value = 0; const k = c.createDynamicsCompressor(); k.threshold.value = -16; k.ratio.value = 5; out.connect(k); k.connect(c.destination); p = player(c, out); p.world(now); p.from(c.currentTime + .3); } out.gain.setTargetAtTime(level(), c.currentTime, .6); timer ||= setInterval(() => { if (c?.state === 'running') { p.from(c.currentTime + .1); p.fill(c.currentTime + 1.6); } }, 400); } catch {} },
+  hush() { if (!c) return; clearInterval(timer); timer = 0; const d = c, o = out; c = p = null; try { o.gain.setTargetAtTime(0, d.currentTime, .12); setTimeout(() => o.disconnect(), 700); } catch {} },
   world(id) { now = id || 'home'; playing = now !== 'home'; p?.world(now); want() ? c || music.wake() : music.hush(); }, get on() { return c?.state === 'running'; }
 };
 settings.on(() => { if (c) want() ? out.gain.setTargetAtTime(level(), c.currentTime, .15) : music.hush(); else if (want()) music.wake(); });
-document.addEventListener('visibilitychange', () => { document.hidden ? music.hush() : music.wake(); });
-for (const e of ['pointerup', 'touchend', 'click']) addEventListener(e, () => { if (!c || c.state !== 'running') music.wake(); }, { capture: true, passive: true });
+document.addEventListener('visibilitychange', () => { if (document.hidden) music.hush(); });
+for (const e of ['touchend', 'click', 'keydown']) addEventListener(e, () => { if (!settings.get('muted')) ear.wake(); if (want() && c !== ear.ctx) music.wake(); }, { capture: true, passive: true });

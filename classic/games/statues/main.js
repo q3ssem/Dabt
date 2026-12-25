@@ -166,14 +166,17 @@ function createSound() {
     if (out) out.gain.setTargetAtTime(0.6 * (door.settings.fx ?? 0.5) ** 1.6, ctx.currentTime, 0.05);
   });
   const drop = () => {
-    const c = ctx;
+    for (const x of [...loop || [], ...spin ? [spin] : []]) try {
+      x.s.stop();
+    } catch {
+    }
+    try {
+      out?.disconnect();
+    } catch {
+    }
     ctx = null;
     out = null;
     loop = spin = null;
-    try {
-      c?.close();
-    } catch {
-    }
   };
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) drop();
@@ -209,16 +212,17 @@ function createSound() {
   };
   const any = () => 0.2 + Math.random() * 4;
   return {
-    wake() {
-      if (door.hand) return;
-      try {
-        if (!ctx) {
-          ctx = new (window.AudioContext || window.webkitAudioContext)();
-          setup();
-        }
-        if (ctx.state !== "running") ctx.resume();
+    wake(fresh) {
+      if (!door.hand && !door.settings.muted) try {
+        this.join(door.ear.wake(fresh));
       } catch {
       }
+    },
+    join(e = door.ear.ctx) {
+      if (door.hand || door.settings.muted || !e || ctx === e) return;
+      drop();
+      ctx = e;
+      setup();
     },
     /** v: speed from 0 to 1, w: the statue's weight */
     scrape(v, w) {
@@ -1063,7 +1067,7 @@ async function enter(stages, text, { save, open: want, card }) {
   $("mu").onclick = () => {
     door2.set("muted", !door2.settings.muted);
     if (!door2.settings.muted) {
-      snd.wake();
+      snd.wake(true);
       snd.settle(1);
     }
   };
@@ -1083,7 +1087,9 @@ async function enter(stages, text, { save, open: want, card }) {
     quit();
     snd.stop();
   });
-  for (const e of ["pointerup", "touchend", "click"]) addEventListener(e, () => snd.wake(), { capture: true, passive: true });
+  for (const e of ["touchend", "click"]) addEventListener(e, () => snd.wake(), { capture: true, passive: true });
+  addEventListener("pointerdown", () => snd.join(), { capture: true, passive: true });
+  snd.join();
   addEventListener("resize", fit);
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) snd.stop();
@@ -1213,7 +1219,6 @@ var init_look_modern = __esm({
     pid = null;
     press = null;
     cv.onpointerdown = (e) => {
-      snd.wake();
       if (pid !== null && e.isPrimary) {
         pid = null;
         press = null;

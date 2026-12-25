@@ -141,7 +141,6 @@ var init_look_modern = __esm({
           let d = null;
           e.onpointerdown = (q) => {
             if (busy || d) return;
-            snd.wake();
             snd.clip("s_car.mp3");
             e.setPointerCapture(q.pointerId);
             const [a, z, x] = range(cars, p, i);

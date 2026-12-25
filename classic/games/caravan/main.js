@@ -514,7 +514,6 @@ function table(bg, o, ui) {
   };
   cv.onpointerdown = (e) => {
     if (pid !== null) return;
-    snd.wake();
     if (o.down(...at(e))) {
       pid = e.pointerId;
       try {
@@ -1734,7 +1733,6 @@ function well(st, idx, ui) {
   }
   cv.onpointerdown = (e) => {
     if (busy || done) return;
-    snd2.wake();
     const r = cv.getBoundingClientRect(), x = (e.clientX - r.left) / scale2, y = (e.clientY - r.top) / scale2, i = CX.findIndex((c, q) => Math.abs(c - x) < W[q] / 2 + 6 && y > Y - H[q] - 40 && y < Y + 14);
     flash = null;
     if (i < 0) {
@@ -1939,7 +1937,6 @@ function sky(st, idx, ui) {
   };
   cv.onpointerdown = (e) => {
     if (done || auto) return;
-    snd2.wake();
     flash = null;
     const r = cv.getBoundingClientRect(), x = (e.clientX - r.left) / scale2, y = (e.clientY - r.top) / scale2;
     let b = -1, m = 30;
@@ -2203,7 +2200,6 @@ function gate(st, idx, ui) {
   };
   cv.onpointerdown = (e) => {
     if (done || pid !== null) return;
-    snd2.wake();
     flash = null;
     const [x, y] = P(e);
     let j = st.stones.findIndex((q, k) => at[k] < 0 && x > home2[k] - 5 && x < home2[k] + TW * len(q) + 5 && y > TY - 118 && y < TY + 20);
@@ -2470,7 +2466,6 @@ function shards(st, idx, ui) {
   };
   cv.onpointerdown = (e) => {
     if (done || pid !== null) return;
-    snd2.wake();
     flash = null;
     const [x, y] = P(e);
     let j = st.pieces.findIndex((_, k) => at[k] && placeAt(form[k], ...at[k]).some(([r, c]) => x >= X + c * S && x < X + (c + 1) * S && y >= Y + r * S && y < Y + (r + 1) * S));

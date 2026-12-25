@@ -356,7 +356,6 @@ var init_look_modern = __esm({
         });
         cv.onpointerdown = (q) => {
           if (done || auto) return;
-          snd.wake();
           const b = cv.getBoundingClientRect(), x = Math.floor((q.clientX - b.left) / scale / C), y = Math.floor(((q.clientY - b.top) / scale - 10) / C);
           if (y < 0 || y > 7 || x < 0 || x > 5) return;
           const i = y * 6 + x;
