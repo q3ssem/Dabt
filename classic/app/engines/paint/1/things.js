@@ -1,5 +1,5 @@
 // The things that get hidden. Each lives in a box of 100: [outline, colour, line width]; '*' takes the thing's own colour, '' is ink only, '!' is light.
-import { INK, tone, wash, line, sheet, finish, relief } from './kit.js';
+import { INK, wash, line, sheet, finish, relief } from './kit.js';
 const B = '#d8a13c', W = '#fff6e0', K = '#4a3a34', R = '#c4472f', N = '#8a5a34';
 export const HUES = { red: '#c8452e', blue: '#3a73ad', green: '#4c8f5a', gold: '#dca23a', plum: '#8a4f92', teal: '#2f9088' };
 const ALL = {

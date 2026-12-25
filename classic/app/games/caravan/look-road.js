@@ -1,7 +1,7 @@
 // The second half of the caravan's road, painted by R15: the mat, the hollow stones, the sand and the channel.
 import { AT } from './road.js';
-import { $, sc, pic, clamp, wait, snd, buzz, still, night, scene, el, say, tool, muteTool, fx, scale, glow } from '../../engines/city/1/base.js';
-import { plaits, weave, face, torn, woven, plait, units, round as ring, agrees, hollows, run, poured, rests, pours, begin, shut, slides, push, climbs, climb, clean, service } from './rules-road.js';
+import { sc, pic, clamp, wait, snd, buzz, still, night, scene, el, say, tool, muteTool, fx, scale, glow } from '../../engines/city/1/base.js';
+import { weave, face, torn, woven, plait, units, round as ring, agrees, hollows, run, poured, rests, pours, begin, slides, push, climbs, climb, clean, service } from './rules-road.js';
 const door = self.door, ease = t => t < .5 ? 2 * t * t : 1 - (2 - 2 * t) ** 2 / 2, mix = (a, b, k) => a + (b - a) * k;
 
 /* ---------- what the four puzzles share: a canvas, a line above it, the row of buttons ---------- */

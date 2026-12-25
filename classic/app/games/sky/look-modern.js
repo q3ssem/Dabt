@@ -6,7 +6,7 @@ const C = 58, X = 41, Y = 124;
 /** a stage's small picture in the list: its real layout, never a stock drawing */
 function mini(g, S, n) { fit(g, 6, 10); for (let p = 0; p < 60; p++) if (S.giv.includes(p)) { dot(g, p, 6, .43, S.sol[p] ? '#f0a52c' : '#3a64a0'); } else dot(g, p, 6, .13, soft(n)); S.lk.forEach(([a, z, k]) => { g.fillStyle = k ? '#b98a2c' : '#c8492f'; g.beginPath(); g.arc((a % 6 + z % 6) / 2 + .5, ((a / 6 | 0) + (z / 6 | 0)) / 2 + .5, .17, 0, 7); g.fill(); }); }
 export default {
-  low: 'dark', scored: false,
+  scored: false,
   packKey: (S, n) => n ? 'n' : 'd',
   ...scenery({ parts: PARTS, board: (g, n) => slab(g, +n, X, Y, C, W, H) }),
   mini,

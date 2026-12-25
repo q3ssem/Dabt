@@ -37,3 +37,6 @@ for n, i in L[1::2]:  # where the water of a piece is: the moving light is laid 
 L += [('bracket', get('bracket', (240, 240)).resize((204, 204), Image.LANCZOS)), *[(n, get(n, (320, 280)).resize((250, 219), Image.LANCZOS)) for n in ('home_tank_dry', 'home_tank_wet')], ('home_base', get('home_base', (120, 160))), ('leak', get('leak', (96, 96))), *[(n, bare(b, k).resize(z, Image.LANCZOS)) for n, b, k, z in (('neck', (218, 0, 340, 174), (0, 122), (92, 131)), ('gauge', (358, 38, 484, 168), (35, 89), (114, 118)), ('valve', (98, 62, 198, 168), (18, 83), (90, 95)))], ('tex', Image.open(Path(__file__).with_name('pipes_water.png')).convert('RGBA'))]
 at, _ = pack(L, art / 'pieces.webp')
 (game / 'world.js').write_text('// The place of every piece in art/pieces.webp, [x, y, width, height]. Written by check/art/fit_pipes.py.\n' + "export const AT = {\n" + ',\n'.join(f'  {n}: {v}' for n, v in at.items()) + '\n};\n')
+from PIL import ImageEnhance
+c = get('home_01', (1600, 1130)).convert('RGB').crop((60, 478, 1360, 1128)).resize((1290, 645), Image.LANCZOS); c.save(art / 'cover.webp', quality=78, method=6)  # over the list of stages
+n = np.array(ImageEnhance.Brightness(c).enhance(.62)).astype(float) * [.92, .9, 1.08]; Image.fromarray(n.clip(0, 255).astype('uint8')).save(art / 'cover-n.webp', quality=78, method=6)

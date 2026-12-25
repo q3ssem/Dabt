@@ -7,7 +7,6 @@ const CX = 78, CY = 72, X = 20, Y = 132;
 function mini(g, S, n) { fit(g, 6, 9); g.translate(.5, .5); pool(g, 5, 8, n); S.tide.forEach((m, p) => m && dot(g, p, 5, m & 1 ? .4 : .2, m === 63 ? '#b3704c' : n ? '#93a3a5' : '#a08a6c')); S.pearls.forEach(p => { dot(g, p, 5, .3, '#c9857f'); dot(g, p, 5, .17, '#fffaf0'); }); }
 
 export default {
-  low: 'dark',
   packKey: (S, n) => n ? 'n' : 'd',
   ...scenery({ parts: PARTS, sea: true }),
   mini,

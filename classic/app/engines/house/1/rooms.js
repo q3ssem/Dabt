@@ -1,5 +1,5 @@
 // house/1: five painted rooms of one old house by the sea, and the twenty places in them that open. Their middles and sizes are in spots.js.
-import { INK, tone, fade, blend, rng, wash, line, rr, box, poly, disc, shade, glow, wood, panel, knob, hollow, tiles, paper, sheet } from '../../paint/1/kit.js';
+import { INK, tone, fade, rng, wash, line, rr, box, poly, disc, shade, glow, wood, panel, knob, hollow, tiles, paper, sheet } from '../../paint/1/kit.js';
 import { W, FLOOR, EDGE } from './spots.js';
 const TAU = Math.PI * 2, BR = '#d9a441';
 

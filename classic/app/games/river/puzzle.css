@@ -9,3 +9,4 @@ canvas.raft{position:absolute;inset:0;width:430px;height:932px;z-index:5;touch-a
 .rules{position:absolute;left:0;right:0;top:109px;z-index:7;display:flex;justify-content:center;gap:5px;pointer-events:none}
 .rules span{display:flex;align-items:center;gap:0;padding:1px 6px;border-radius:16px;background:#fff6e2e6;box-shadow:0 1px 4px #0005}
 #sc .rules img{position:static;width:30px;height:30px}.rules span::before{content:"";order:1;border:5px solid transparent;border-left:7px solid #b3361f;border-right:0;margin:0 1px 0 2px}.rules img:last-child{order:2}
+#sc{--tb:839px} /* the row of the banks ends lower here */

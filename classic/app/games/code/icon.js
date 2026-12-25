@@ -1,4 +1,3 @@
-// The small picture on the front page.
-import { lighthouse } from '../../engines/paint/1/scene.js';
-import { glow } from '../../engines/paint/1/play.js';
-export default ['port', (g, n, S) => { lighthouse(g, 0, 50, 98, n); g.fillStyle = 'rgba(255,222,120,.62)'; for (const s of [-1, 1]) { g.beginPath(); g.moveTo(0, -34); g.lineTo(s * 70, -52); g.lineTo(s * 70, -14); g.closePath(); g.fill(); } glow(g, 0, -34, 30, '#ffe08a', .9); }];
+// The small picture on the front page: the game's own painted ground and pieces.
+import { view } from '../../engines/paint/1/badge.js';
+export default await view(import.meta.url, ['bg', 700, 760, 9], [['glass', -42, 34, 22, 0, '#3f8fe0'], ['glass', -14, 34, 22, 0, '#3fb56a'], ['glass', 14, 34, 22, 0, '#f2543f'], ['glass', 42, 34, 22, 0, '#ffd045']]);

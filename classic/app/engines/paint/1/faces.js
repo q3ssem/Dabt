@@ -1,5 +1,5 @@
 // People drawn from a handful of traits: skin, age, headwear, beard, eyes, glasses, clothes. The middle of the face is 0,0.
-import { INK, tone, fade, wash, line, rr, blend } from './kit.js';
+import { INK, tone, fade, wash, line } from './kit.js';
 export const SKIN = ['#f0c9a0', '#e2b083', '#cf9668', '#b57a4e', '#94603c', '#e9bd92'];
 const HAIR = { black: '#2e2624', brown: '#5b3a28', grey: '#a9a39a', white: '#ece6da', red: '#9a4a2a' };
 export function face(g, p) {

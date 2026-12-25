@@ -6,7 +6,6 @@ const C = 72, X = 35, Y = 238;
 /** a stage's small picture in the list: its real layout, never a stock drawing */
 function mini(g, S, n) { fit(g, 5, 6); [...S.goal].forEach((v, p) => { g.fillStyle = ['#2560a8', '#c9522f', '#1f7f74', '#e8a82f', '#70308c'][v]; g.fillRect(p % 5 + .04, (p / 5 | 0) + .04, .92, .92); g.fillStyle = '#fbf0d6'; g.beginPath(); const x = p % 5 + .5, y = (p / 5 | 0) + .5, r = [.3, .22, .26, .2, .24][v]; g.moveTo(x, y - r); g.lineTo(x + r, y); g.lineTo(x, y + r); g.lineTo(x - r, y); g.fill(); }); }
 export default {
-  low: 'dark',
   packKey: (S, n) => n ? 'n' : 'd',
   ...scenery({ parts: PARTS, board: (g, n) => slab(g, +n, X, Y, C, W, H) }),
   mini,

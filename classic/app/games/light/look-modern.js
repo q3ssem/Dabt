@@ -7,7 +7,6 @@ const C = 58, X = 12, Y = 148, NOTE = { 1: 0, 2: 2, 4: 4, 3: 1, 5: 3, 6: 5, 7: 6
 function mini(g, S, n) { fit(g, 7, 9); g.lineWidth = .17; g.lineCap = 'round'; S.mir.forEach(([p], i) => { const x = p % 7 + .5, y = (p / 7 | 0) + .5, s = S.init[i] ? 1 : -1; g.strokeStyle = n ? '#9fc4c9' : '#7a6240'; g.beginPath(); g.moveTo(x - .32, y - .32 * s); g.lineTo(x + .32, y + .32 * s); g.stroke(); }); S.walls.forEach(p => dot(g, p, 7, .3, soft(n))); S.lamps.forEach(([p, k]) => dot(g, p, 7, .43, BEAM[k])); S.src.forEach(([p, , k]) => { g.fillStyle = BEAM[k]; g.fillRect(p % 7 + .1, (p / 7 | 0) + .1, .8, .8); }); }
 const shore = scenery({ sea: true });
 export default {
-  low: 'dark',
   packKey: (S, n) => n ? 'n' : 'd', warm: shore.warm,
   async pack(S, n) { const [p, stones] = await Promise.all([shore.pack(S, n), load('art/stones.webp')]), c = sheetOf(p.bg.width, p.bg.height), g = c.getContext('2d'), q = p.bg.width / ART_W, set = sheet(sheetOf(1, 1), +n, stones); g.drawImage(p.bg, 0, 0); g.setTransform(q, 0, 0, q, -ART_X * q, 0); slab(g, +n, X, Y, C, W, H); return { ...p, bg: c, sheet: set, dim: set, map: MAP }; },
   mini,

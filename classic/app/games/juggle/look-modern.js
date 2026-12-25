@@ -2,7 +2,7 @@
 // The hand-painted look (R20). It reads the rules and changes nothing in them.
 import { put, text, place, pic, PAINTS } from '../../engines/paint/1/play.js';
 import { sky } from '../../engines/paint/1/scene.js';
-import { art, ground, tint, board, sprite } from '../../engines/hand/1.js';
+import { art, ground, tint, board } from '../../engines/hand/1.js';
 const A = await art('bg', 'balloon', 'label', 'cloud_1', 'cloud_2');
 export default (api, W) => {
   const { bits } = api;

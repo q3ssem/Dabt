@@ -3,7 +3,6 @@ const TAU = Math.PI * 2;
 export const ARCH = { x: 215, top: 116, spring: 214, w: 118, sill: 300 }; // the window: centre, crown, where the curve starts, half width, sill
 export function archPath(g, o = 0) { const a = ARCH, r = a.w + o; g.beginPath(); g.moveTo(a.x - r, a.sill + o * .4); g.lineTo(a.x - r, a.spring); g.bezierCurveTo(a.x - r, a.spring - 62 - o * .4, a.x - r * .56, a.top - o, a.x, a.top - o); g.bezierCurveTo(a.x + r * .56, a.top - o, a.x + r, a.spring - 62 - o * .4, a.x + r, a.spring); g.lineTo(a.x + r, a.sill + o * .4); g.closePath(); }
 const rng = s => () => { s = s + 0x6d2b79f5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
-const mix = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t), rgb = (c, a = 1) => `rgba(${c.map(v => Math.max(0, Math.min(255, v | 0))).join()},${a})`;
 /** brass, lit from the upper left */
 export function brass(g, x0, y0, x1, y1, cold) { const l = g.createLinearGradient(x0, y0, x1, y1), c = cold ? ['#3b2a1a', '#8f6c35', '#dcc27e', '#7c5a2a', '#33210f'] : ['#5b3710', '#c58a30', '#ffe6a0', '#b27423', '#4a2b0e']; [0, .24, .42, .72, 1].forEach((p, i) => l.addColorStop(p, c[i])); return l; }
 /** how far each spot lies in the crowd, 0..1, so that a threshold is also a share of the surface */

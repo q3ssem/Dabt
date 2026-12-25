@@ -2,7 +2,6 @@
 // The painted look. It reads the rules and changes nothing in them.
 import { clamp, ease, TAU } from '../../engines/math/1.js';
 import { ROOMS } from '../../engines/house/1/rooms.js';
-import { HOUSE } from '../../engines/house/1/spots.js';
 import { hues } from '../../engines/things/1.js';
 import { BRASS, put, pic, lifted, card, text, button, place } from '../../engines/paint/1/play.js';
 import { disc, line, INK, wash, fade, shade, rr, knob, wood } from '../../engines/paint/1/kit.js';

@@ -7,7 +7,6 @@ const DOT = { hero: '#d4482f', b1: '#2d5fa6', b2: '#e6a62c' };
 /** a stage's small picture in the list: its real layout, never a stock drawing */
 function mini(g, S, n) { fit(g, 8, 11); g.translate(.5, .5); pool(g, 7, 10, n); S.rocks.forEach(p => dot(g, p, 7, .4, n ? '#93a3a5' : '#8c7a66')); S.goal.forEach((p, i) => { g.strokeStyle = i ? DOT.b1 : DOT.hero; g.lineWidth = .17; g.beginPath(); g.arc(p % 7 + .5, (p / 7 | 0) + .5, .38, 0, 7); g.stroke(); }); S.boats.forEach((p, i) => { g.fillStyle = [DOT.hero, DOT.b1, DOT.b2][i]; g.beginPath(); g.ellipse(p % 7 + .5, (p / 7 | 0) + .5, .33, .56, 0, 0, 7); g.fill(); }); }
 export default {
-  low: 'dark',
   packKey: (S, n) => n ? 'n' : 'd',
   ...scenery({ parts: PARTS, sea: true, board: (g, n, bg, u) => roped(g, +n, X, Y, C, W, H, bg, u) }),
   mini,

@@ -1,9 +1,10 @@
 {
-  "id": "box", "name": "الصندوق المائل", "brief": "أدر الصندوق حتى يستقر المفتاح على القفل", "world": "city", "order": 9, "ver": "1.0.0",
+  "id": "box", "name": "الصندوق المائل", "brief": "أدر الصندوق حتى يستقر المفتاح على القفل", "world": "city", "order": 9, "ver": "1.1.0",
   "tags": ["منطق", "صندوق", "ميل", "مفتاح", "مغناطيس", "لغز", "مراحل"],
-  "uses": ["door/1", "type/1", "lab/2"],
+  "uses": ["door/1", "type/1", "lab/2", "keys/1"],
   "looks": { "modern": "الحديث" },
   "save": 1, "label": { "count": "done", "of": 15 },
   "from": [{ "key": "lab-box:v1", "take": { "set": "set", "done": "done", "half": "half", "last": "last" } }],
-  "limit": { "kb": 2700, "openMs": 2500 }
+  "limit": { "kb": 2700, "openMs": 2500 },
+  "logo": ["sway", 28, 47]
 }

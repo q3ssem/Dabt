@@ -1,7 +1,7 @@
 {
-  "id": "ropes", "name": "حبال المرسى", "brief": "اربط كل لونين وغطِّ الألواح", "world": "coast", "order": 4, "ver": "1.3.0",
+  "id": "ropes", "name": "حبال المرسى", "brief": "اربط كل لونين وغطِّ الألواح", "world": "coast", "order": 4, "ver": "1.4.0",
   "tags": ["منطق", "حبال", "توصيل", "ألوان", "لغز", "مراحل"],
-  "uses": ["door/1", "type/1", "sound/1", "coast/1"],
+  "uses": ["door/1", "type/1", "sound/1", "coast/1", "keys/1"],
   "looks": { "modern": "الحديث" },
   "save": 1, "label": { "count": "done", "of": 12 },
   "from": [{ "key": "coast-puzzles:v1", "when": { "set": 2 }, "take": { "done": "done.ropes", "half": "half.ropes", "tips": "tips.ropes", "seen": "seen.ropes" } }],

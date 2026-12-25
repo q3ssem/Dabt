@@ -1,3 +1,3 @@
-// The small picture on the front page.
-import { boat } from '../../engines/paint/1/scene.js';
-export default ['port', (g, n, S) => { S(g, -26, 6, .62, g => boat(g, 1, { lamp: 1 })); S(g, 28, -4, .5, g => boat(g, 1, { hull: '#3f6f9a' })); S(g, 26, 36, .62, g => boat(g, 1)); }];
+// The small picture on the front page: the game's own painted ground and pieces.
+import { view } from '../../engines/paint/1/badge.js';
+export default await view(import.meta.url, ['bg', 700, 700, 8], [['boat', -34, -6, 48], ['boat', 36, -2, 48], ['boat_lit', 0, 14, 72]]);

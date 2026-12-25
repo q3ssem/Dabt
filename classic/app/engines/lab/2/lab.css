@@ -7,11 +7,10 @@ body{margin:0}
 .lab button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}.lab button:focus-visible{outline:3px solid #d79a2f;border-radius:10px}
 .lab .hd{position:absolute;inset:max(var(--sat,0px),8px) 10px auto;display:flex;align-items:center;gap:2px;z-index:2}
 .lab .hd div{flex:1;font-size:19px;line-height:1.2}.lab .hd small{display:block;font-size:14px;opacity:.88}
-.lab .hd button{display:grid;place-items:center;min-width:44px;height:44px;border-radius:14px}
-.lab .ls{padding:0 12px;font-size:16px}
+.lab .hd button{display:grid;place-items:center;width:46px;height:46px}.lab .hd .key{width:100%}
 .lab .ft{position:absolute;inset:auto 0 max(var(--sab,0px),12px);display:flex;justify-content:center;gap:4px;z-index:2}
-.lab .ft button{width:72px;min-height:56px;font-size:13px;display:grid;justify-items:center;align-content:center;gap:2px}
-.lab .hd{gap:5px;inset-inline:8px}.lab .hd button{flex:none}.lab .ls{padding:0 9px;font-size:15px}.lab .hd div,.lab .hd button,.lab .ft{background:color-mix(in srgb,var(--pane) 84%,transparent);box-shadow:0 1px 5px #0003}.lab .hd div{flex:0 1 auto;margin-inline-end:auto;min-width:0;border-radius:14px;padding:3px 10px 4px;font-size:17px}.lab .hd small{font-size:13px}.lab .ft{inset-inline:0;width:max-content;max-width:calc(100% - 16px);margin:auto;border-radius:20px;padding:0 6px}
+.lab .ft button{width:70px;height:80px;display:grid;justify-items:center;align-content:center;gap:1px}.lab .ft .key{width:46px}
+.lab .hd{gap:5px;inset-inline:8px}.lab .hd button{flex:none}.lab .hd div{flex:0 1 auto;margin-inline-end:auto;min-width:0;padding:8px 15px 7px;font-size:15.5px}.lab .hd small{font-size:13px}.lab .ft{inset-inline:0;width:max-content;max-width:calc(100% - 16px);margin:auto;padding:0 38px}
 .lab .say{position:absolute;inset:calc(max(var(--sat,0px),8px) + 50px) 14px auto;text-align:center;opacity:0;transition:opacity .25s;pointer-events:none;z-index:3}
 .lab .say span{display:inline-block;background:#1d1712f2;color:#fff1d2;padding:7px 16px;border-radius:18px;font-size:15px}
 .lab .win{position:absolute;inset:auto 14px max(var(--sab,0px),14px);max-width:400px;margin:auto;background:var(--pane);border-radius:20px;padding:16px 18px;z-index:4;box-shadow:0 10px 40px #0008}
@@ -23,6 +22,5 @@ body{margin:0}
 @media (prefers-reduced-motion:reduce){.lab *{transition:none!important}}
 /* the size of the words, larger buttons, and the left hand */
 .lab .win,.lab .say span,.lab .gr{zoom:var(--fs,1)}.lab .ft span{zoom:var(--fs2,1)}.lab .hd span,.lab .hd small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}:root[data-big] .lab .say{margin-top:12px}
-:root[data-big] .lab .hd button{min-width:52px;height:52px}:root[data-big] .lab .ft button{width:82px;min-height:70px}:root[data-big] .lab .ft svg{width:38px;height:38px}:root[data-big] .lab .win button{min-height:60px}
+:root[data-big] .lab .hd button{min-width:52px;height:52px}:root[data-big] .lab .ft button{height:90px}:root[data-big] .lab .ft .key{width:56px}:root[data-big] .lab .win button{min-height:60px}
 :root[data-left] .lab .hd,:root[data-left] .lab .ft,:root[data-left] .lab .win div{flex-direction:row-reverse}
-:root[data-clear] .lab .hd div,:root[data-clear] .lab .hd button,:root[data-clear] .lab .ft button{background:color-mix(in srgb,var(--bg) 88%,transparent);border-radius:14px}:root[data-clear] .lab .hd div{padding:2px 12px}

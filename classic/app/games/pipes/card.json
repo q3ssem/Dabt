@@ -1,7 +1,7 @@
 {
-  "id": "pipes", "name": "ماء إلى البيت", "brief": "أوصل الماء إلى البيت بلا تسرّب", "world": "city", "order": 3, "ver": "3.6.0",
+  "id": "pipes", "name": "ماء إلى البيت", "brief": "أوصل الماء إلى البيت بلا تسرّب", "world": "city", "order": 3, "ver": "4.0.0",
   "tags": ["منطق", "ماء", "أنابيب", "بيت", "لغز", "مراحل"],
-  "uses": ["door/1", "type/1", "sound/1", "city/1"],
+  "uses": ["door/1", "type/1", "sound/1", "city/1", "keys/1"],
   "looks": { "modern": "الحديث" },
   "save": 2, "label": { "count": "done", "of": 30 },
   "from": [{ "key": "classic-puzzles:v1", "take": { "done": "done.pipes", "mid": "mid.pipes", "seen": "seen.pipes", "dry": "dryPipes" } }],

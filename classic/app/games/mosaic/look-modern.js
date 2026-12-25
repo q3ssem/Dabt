@@ -7,7 +7,7 @@ const tints = new Map();
 /** a stage's small picture in the list: its real layout, never a stock drawing */
 function mini(g, S, n, done) { fit(g, 10, 14); const K = { r: '#c4502f', b: '#2a5fa3', t: '#2a9097', y: '#e6ad35', w: '#f6eeda', g: '#5a9340', o: '#e07f33', k: '#4b3a33', p: '#e27a9b', s: '#d8b276', l: '#8cc7d6' }; if (done) [...S.art].forEach((v, p) => { g.fillStyle = K[v] || (n ? '#28434f' : '#dfe3d0'); g.fillRect(p % 10 + .04, (p / 10 | 0) + .04, .92, .92); }); else { const { rows } = clues(S); g.lineCap = 'round'; g.lineWidth = .56; rows.forEach((c, y) => { if (!c) { g.fillStyle = soft(n); for (const x of [4, 5, 6]) { g.beginPath(); g.arc(x, y + .5, .17, 0, 7); g.fill(); } return; } let x = (10 - c.reduce((a, v) => a + v, c.length - 1)) / 2; for (const v of c) { g.strokeStyle = n ? '#4fb0b4' : '#1f7a84'; g.beginPath(); g.moveTo(x + .3, y + .5); g.lineTo(x + n - .3, y + .5); g.stroke(); x += n + 1; } }); } }
 export default {
-  low: 'dark', scored: false,
+  scored: false,
   packKey: (S, n) => n ? 'n' : 'd',
   ...scenery({ parts: PARTS, board: (g, n) => slab(g, +n, X, Y, C, W, H, 5) }),
   mini,

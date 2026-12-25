@@ -1,11 +1,10 @@
 // The hall of statues as painted: its motion, its weight and its drawing. The shadows are drawn by code alone.
-import { W, H, N, LONG, DX, DY, step, shadow, gateOpen, reach, hits, won, search, read, moves, LAMP } from './rules.js';
+import { W, H, LONG, DX, DY, step, shadow, gateOpen, reach, hits, won, search, read, moves, LAMP } from './rules.js';
 import { createSound } from './sound.js';
+import { key, turn as swap } from '../../engines/keys/1.js';
 const door = self.door, $ = i => document.getElementById(i), root = document.documentElement, C = 60, X = 35, Y = 166, VW = 430, VH = 932, VT = 108, VB = 812, CXR = X + W * C / 2, CYR = Y + H * C / 2, HEAVY = [1, 1.35, 1, 1.1];
 let sv, STAGES, T, t0 = 0; const word = (k, ...a) => typeof T[k] === 'function' ? T[k](...a) : T[k], count = () => Object.keys(sv.done).length, put = () => door.save(sv, word('label', count(), STAGES.length)), spent = () => Math.round((performance.now() - t0) / 100) / 10;
 const snd = createSound(), calm = { get matches() { return door.settings.calm === true; } }, cv = $('c'), g = cv.getContext('2d');
-const SVG = d => `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
-const I = { undo: 'M9 7L4 12l5 5M4 12h10a5 5 0 0 1 0 10h-2', reset: 'M20 12a8 8 0 1 1-2.6-5.9M20 3v5h-5', hint: 'M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z', solve: 'M7 4.5v15l12-7.5z', on: 'M4 9.5h4L13 5v14l-5-4.5H4zM16.5 9a4 4 0 0 1 0 6', off: 'M4 9.5h4L13 5v14l-5-4.5H4zM17 9.5l4.5 5M21.5 9.5l-4.5 5', sun: 'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2', moon: 'M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z' };
 const HUE = ['#c4552f', '#2a7f8a', '#8a5bb0', '#4f7d35'];
 let st, idx = 0, at, lamp, log, busy = false, over = false, run = 0, sc = 1, ox = 0, oy = 0, k = 1, raf = 0, last = 0;
 let pos, drag = null, ang = 0, dust = [], shakes = [0, 0, 0, 0], quake = 0, doorK = 1, doorWas = true, glow = null, deny = null, sayT = 0, lampHold = null, turn = null, lean = 0, leanI = 0, leanD = 0, av = 0, tickA = 0, haste = false;
@@ -15,7 +14,7 @@ function say(t, ms = 2400) { $('say').innerHTML = '<span></span>'; $('say').firs
 let stays = false; addEventListener('pointerdown', () => { if (stays) { stays = false; $('say').style.opacity = 0; } }, true); // words said without a time stay until the player touches the screen
 function fit() { k = Math.min(3, devicePixelRatio || 1); cv.width = innerWidth * k; cv.height = innerHeight * k; const a = document.querySelector('header').getBoundingClientRect().bottom, b = $('f').getBoundingClientRect().top; sc = Math.min(innerWidth / VW, Math.max(200, b - a) / (VB - VT)); ox = (innerWidth - VW * sc) / 2; oy = a + (b - a - (VB - VT) * sc) / 2 - VT * sc; wake(); }
 const wake = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); } };
-function hud() { $('n').textContent = word('moves', log.length, st.par); $('t').textContent = `${T.name} ${idx + 1}`; $('mu').innerHTML = SVG(door.settings.muted ? I.off : I.on); $('th').innerHTML = SVG(night() ? I.sun : I.moon); }
+function hud() { $('n').textContent = word('moves', log.length, st.par); $('t').textContent = `${T.name} ${idx + 1}`; swap($('mu'), door.settings.muted ? 'mute' : 'sound'); swap($('th'), night() ? 'sun' : 'moon'); }
 const lampXY = a => { const c = Math.cos(a), s = Math.sin(a), hw = W * C / 2 + 17, hh = H * C / 2 + 17, m = Math.min(hw / (Math.abs(c) || 1e-6), hh / (Math.abs(s) || 1e-6)); return [CXR + c * m, CYR + s * m]; };
 function sync() { pos = at.map(p => [cx(p), cy(p)]); ang = SIDE(lamp); doorWas = gateOpen(st, at, lamp); doorK = doorWas ? 1 : 0; }
 const quit = () => { if (log?.length && !over && !busy) door.measure('quit', { at: idx, moves: log.length, secs: spent() }); };
@@ -156,8 +155,8 @@ const theme = () => { root.dataset.t = door.settings.theme === 'dark' ? 'night' 
 /** begin, once the page stands and the door has spoken */
 export default async function enter(stages, text, { save, open: want, card }) {
   STAGES = stages; T = { name: card?.name, ...text }; sv = save || {}; if (sv.set !== 16) { delete sv.half; delete sv.stone; sv.done = {}; sv.last = 0; sv.set = 16; } sv.done ||= {};
-  $('f').innerHTML = TOOLS.map(([i, l]) => `<button data-k="${i}">${SVG(I[i])}<span>${word(l)}</span></button>`).join(''); [...$('f').children].forEach((b, i) => b.onclick = TOOLS[i][2]);
-  $('hm').innerHTML = SVG('M4 11l8-7 8 7v9h-5v-6H9v6H4z'); $('hm').onclick = () => { snd.stop(); door.exit(); };
+  $('f').innerHTML = TOOLS.map(([i, l]) => `<button data-k="${i}">${key(i, word(l))}</button>`).join(''); [...$('f').children].forEach((b, i) => b.onclick = TOOLS[i][2]);
+  $('hm').innerHTML = key('home', ''); $('ls').innerHTML = key('stages', ''); $('mu').innerHTML = key('sound', ''); $('th').innerHTML = key('moon', ''); $('hm').onclick = () => { snd.stop(); door.exit(); };
   $('ls').onclick = () => pick($('pk').hidden); $('cl').onclick = () => pick(false); $('nx').onclick = () => open(idx + 1); $('ag').onclick = () => open(idx);
   $('mu').onclick = () => { door.set('muted', !door.settings.muted); if (!door.settings.muted) { snd.wake(); snd.settle(1); } }; $('th').onclick = () => door.set('theme', night() ? 'light' : 'dark');
   door.on('settings', () => { const n = night(); if (door.settings.muted) snd.stop(); theme(); hud(); if (n !== night() && ready) { door.after(hall(night() ? 'night' : 'day')); door.busy(); } wake(); }); door.on('close', () => { quit(); snd.stop(); });

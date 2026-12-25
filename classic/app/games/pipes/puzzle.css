@@ -11,5 +11,5 @@ canvas.pipes{position:absolute;left:58.5px;top:298px;width:318px;height:484px;z-
 /* the earth over the great tank: the same land again, cut along a wave; the tools stand on it */
 .great,.part{z-index:2;pointer-events:none}[data-t=night] :is(.great,.part){filter:brightness(.82)}
 .earth{position:absolute;left:0;top:0;width:430px;height:932px;z-index:2;pointer-events:none;filter:drop-shadow(0 -1.2px 0 #c08a5c99) drop-shadow(0 -4px 4px #2a140acc)}.earth .land{clip-path:path("M0 568Q5 566 10 571Q15 567 20 571Q26 570 32 588Q38 585 45 605Q51 602 57 619Q62 615 67 630Q75 626 83 638Q88 634 93 647Q102 645 110 654Q116 651 122 660Q127 658 131 661Q137 654 143 658Q148 654 153 661Q161 659 168 661Q175 660 182 665Q188 664 194 665Q199 661 203 663Q209 660 214 667Q220 662 226 665Q233 663 240 667Q246 666 252 669Q259 664 266 666Q273 664 280 668Q288 665 296 668Q301 664 307 670Q312 662 317 666Q325 660 332 663Q339 659 345 662Q352 658 359 666Q366 664 373 665Q379 659 384 663Q391 656 398 660Q404 655 411 659Q419 648 427 652Q435 640 442 643Q449 636 456 638Q465 625 473 626Q479 609 485 612Q492 590 499 591Q505 571 512 572Q517 565 522 567Q529 565 537 567V757H0Z")}
-.tb{top:845px}
+#sc{--tb:844px}
 [data-t=night] .earth{filter:drop-shadow(0 -1.2px 0 #7a553a99) drop-shadow(0 -4px 4px #140a05cc)}[data-t=night] .stones{filter:brightness(.6)}

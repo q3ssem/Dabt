@@ -1,7 +1,7 @@
 {
-  "id": "zellige", "name": "زليج الجدار", "brief": "حرّك الصفوف حتى يطابق النقش", "world": "coast", "order": 8, "ver": "1.4.0",
+  "id": "zellige", "name": "زليج الجدار", "brief": "حرّك الصفوف حتى يطابق النقش", "world": "coast", "order": 8, "ver": "1.5.0",
   "tags": ["منطق", "زليج", "نقش", "تحريك", "لغز", "مراحل"],
-  "uses": ["door/1", "type/1", "sound/1", "coast/1"],
+  "uses": ["door/1", "type/1", "sound/1", "coast/1", "keys/1"],
   "looks": { "modern": "الحديث" },
   "save": 1, "label": { "count": "done", "of": 12 },
   "from": [{ "key": "coast-puzzles:v1", "when": { "set": 2 }, "take": { "done": "done.zellige", "half": "half.zellige", "tips": "tips.zellige", "seen": "seen.zellige" } }],

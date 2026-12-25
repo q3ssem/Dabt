@@ -9,7 +9,7 @@ const ROPE = ['#d8432f', '#2f6fc4', '#e0a520', '#2f9b62', '#8b4fc0', '#f07f2c', 
 function mini(g, S, n) { fit(g, S.w, S.h); for (let p = 0; p < S.w * S.h; p++) dot(g, p, S.w, .09, soft(n)); S.ends.forEach((e, i) => e.forEach(p => dot(g, p, S.w, .42, ROPE[i]))); }
 
 export default {
-  low: 'dark', scored: false,
+  scored: false,
   packKey: (S, n) => n ? 'n' : 'd',
   ...scenery({ parts: PARTS, sea: true }),
   mini,
