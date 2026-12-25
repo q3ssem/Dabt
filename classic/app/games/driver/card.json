@@ -1,9 +1,9 @@
 {
-  "id": "driver", "name": "السائق اليقظ", "brief": "قُد السيارة وعينك على اللافتات", "world": "street", "order": 2, "ver": "1.0.0",
+  "id": "driver", "name": "السائق اليقظ", "brief": "قُد السيارة وعينك على اللافتات", "world": "street", "order": 2, "ver": "2.0.0",
   "tags": ["انتباه", "سرعة", "قيادة", "سيارة", "لوحات"],
-  "uses": ["door/1", "type/1", "math/1", "sound/1", "paint/1", "round/1"],
+  "uses": ["door/1", "type/1", "math/1", "sound/1", "paint/1", "round/1", "hand/1"],
   "looks": { "modern": "الحديث" },
   "save": 1, "label": { "level": "top" },
   "from": [{ "key": "mind-games:v1", "take": { "lv": "lv.driver", "top": "top.driver", "times": "times.driver", "pace": "pace.driver", "seen": "seen.driver" } }],
-  "limit": { "kb": 60, "openMs": 1500 }
+  "limit": { "kb": 1200, "openMs": 1500 }
 }
