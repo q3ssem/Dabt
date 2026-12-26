@@ -1,25 +1,42 @@
 // The signal window: brass rings turn, each with one gap; let the light out the moment all the gaps meet.
-// The painted look. It reads the rules and changes nothing in them.
+// The hand-painted look (R23). It reads the rules and changes nothing in them.
 import { TAU, clamp } from '../../engines/math/1.js';
-import { put, pic, button, place } from '../../engines/paint/1/play.js';
-import { glow, shade, wash, line, knob, INK, tone, disc, rr, wood, texture } from '../../engines/paint/1/kit.js';
-import { boat, wall, sky, hills, sea, desk, vine } from '../../engines/paint/1/scene.js';
-import { worn, stack, lantern } from '../../engines/paint/1/clutter.js';
-import { UP, wrap } from './rules.js';
+import { put, pic, place, glow, line, knob, shade, INK } from '../../engines/paint/1/play.js';
+import { art, ground, button } from '../../engines/hand/1.js';
+import { UP } from './rules.js';
+const A = await art('bg', 'frame', 'metal', 'core', 'ship');
 const C = [215, 520], R0 = 62, Wd = 27;
-let mp;
-const metal = (g, a) => { mp ||= g.createPattern(texture('metal'), 'repeat'); mp.setTransform?.(new DOMMatrix().translateSelf(...C).rotateSelf(a * 57.296).scaleSelf(.5, .5)); return mp; };
-function poly3(g, r) { g.beginPath(); g.moveTo(-15, -r - 20); g.lineTo(15, -r - 20); g.lineTo(0, -r - 2); g.closePath(); g.fillStyle = '#c4472f'; g.fill(); line(g, 2.4); }
+/* the middle and the size of each round thing, measured in its picture: the hollow of the frame, the brass disc, the lamp */
+const HOLE = [495, 476, 256], DISC = [440, 427, 322], LAMP = [143.5, 143.5, 137];
+const COL = ['#ffe6a8', '#d8935c', '#fff0c4', '#c98a58'];
 export default (api, W) => {
-  const { bits } = api;
-  const P = place((g, X) => { wall(g, X, 732, '#7f6a58', { pat: 3, beam: null }); g.save(); g.beginPath(); g.roundRect(44, 134, 342, 150, 10); g.clip(); sky(g, { ...X, T: 90 }, 226, { sun: [330, 176, 18], clouds: 0 }); hills(g, X, 228, 18, '#a98a6a', 6); sea(g, X, 226, 300, '#358c98'); g.restore(); rr(g, 44, 134, 342, 150, 10); line(g, 15, '#6d4429'); line(g, 11, '#9a6238'); rr(g, 37, 127, 356, 164, 14); line(g, 2.4); rr(g, 51, 141, 328, 136, 6); line(g, 2.2); desk(g, X, 722, '#7a4a2e'); shade(g, 215, 724, 190, 30, .6); wood(g, 120, 690, 190, 40, '#6d4429', { r: 6 }); }, { lamps: () => [[215, 520, 230, .9], [215, 210, 190, .5, '#a9c6ff'], [215, 800, 160, .6]],
-    dress(g, X) { vine(g, 12, 294, 170, '', 4, 1.1); vine(g, 420, 294, 140, '#d8447f', 6, 1.1); worn(g, 0, 300, 430, 390, 7, 'rgba(24,14,10,.45)'); stack(g, 52, 852, .8); lantern(g, 392, 760, 0, .01, 0); }
-  });
+  const { bits } = api, P = place((g, X) => { g.imageSmoothingQuality = 'high'; ground(g, A.bg, X); shade(g, 215, 806, 130, 24, .5); }, { lamps: () => [[215, 520, 230, .9], [215, 210, 190, .5, '#a9c6ff'], [215, 800, 160, .6]] });
+  /* the frame around so many rings: as wide as the picture gives it, and cut to a round rim where the screen has no more room */
+  const frame = (n, out) => pic('rf' + n, 440, 440, g => { const k = (out - 2) / HOLE[2], cut = n > 2; g.imageSmoothingQuality = 'high'; shade(g, 4, 12, Math.min(213, out * 1.36), Math.min(213, out * 1.36), .55); g.save(); if (cut) { g.beginPath(); g.arc(0, 0, 212, 0, 7); g.clip(); } g.drawImage(A.frame, -HOLE[0] * k, -HOLE[1] * k, 992 * k, 992 * k); g.restore(); if (cut) { g.beginPath(); g.arc(0, 0, 212, 0, 7); line(g, 3); } const s = g.createRadialGradient(0, 0, out - 26, 0, 0, out - 1); s.addColorStop(0, 'rgba(12,5,4,.35)'); s.addColorStop(1, 'rgba(12,5,4,.75)'); g.fillStyle = s; g.beginPath(); g.arc(0, 0, out - 1, 0, 7); g.fill(); g.beginPath(); g.moveTo(-15, -out - 19); g.lineTo(15, -out - 19); g.lineTo(0, -out - 1); g.closePath(); g.fillStyle = '#d2452c'; g.fill(); line(g, 2.8); }, 1);
+  /* a ring is the painted disc, brought to its size and cut to its width; the gap is cut as it turns */
+  const ring = (i, c) => { const r = R0 + i * (Wd + 5) + Wd; return pic('rr' + i + c, r * 2 + 4, r * 2 + 4, g => { const k = r / DISC[2]; g.imageSmoothingQuality = 'high'; g.beginPath(); g.arc(0, 0, r, 0, 7); g.arc(0, 0, r - Wd, 0, 7, true); g.clip('evenodd'); g.drawImage(A.metal, -DISC[0] * k, -DISC[1] * k, 880 * k, 880 * k); g.globalCompositeOperation = 'multiply'; g.fillStyle = c; g.fillRect(-r, -r, r * 2, r * 2); g.globalCompositeOperation = 'source-over'; for (const [d, w, q] of [[r - 2.6, 2, 'rgba(255,246,214,.55)'], [r - Wd + 2.6, 2.4, 'rgba(60,30,12,.45)']]) { g.beginPath(); g.arc(0, 0, d, 0, 7); line(g, w, q); } }, 1); };
   return {
     on: {
       spark() { bits.add(215, 220, 16, { v: 120, r: 3, star: 1, life: .9, col: ['#ffe28a', '#fff'] }); }
     },
     back: g => P.back(g),
-    draw(g, _, now, dt) { const T = W.t; put(g, pic('rb', 110, 120, g => { g.translate(0, 10); boat(g, .95, { hull: '#3f6f9a' }); }), 215, 212 + (api.calm ? 0 : Math.sin(now / 500) * 2), 1, api.calm ? 0 : Math.sin(now / 700) * .04); if (W.ship) { g.globalCompositeOperation = 'lighter'; glow(g, 215, 190, 70, '#ffe28a', .5 + Math.sin(now / 90) * .3); g.globalCompositeOperation = 'source-over'; } const n = W.Q.length; const rOut = R0 + n * (Wd + 5) + 6; put(g, pic('rp' + n, rOut * 2 + 30, rOut * 2 + 30, g => { shade(g, 4, 10, rOut + 14, rOut + 14, .5); g.beginPath(); g.arc(0, 0, rOut + 7, 0, 7); g.fillStyle = wash(g, '#5b4636', -rOut, -rOut, rOut * 2, rOut * 2); g.fill(); line(g, 3); g.beginPath(); g.arc(0, 0, rOut - 3, 0, 7); g.fillStyle = '#2b1d18'; g.fill(); line(g, 2); for (let i = 0; i < 12; i++) { const a = i * TAU / 12 + .26; knob(g, Math.cos(a) * (rOut + 2), Math.sin(a) * (rOut + 2), 3); } poly3(g, rOut); }), ...C); if (W.beam > 0 && (W.ok || W.beam > .55)) { g.globalCompositeOperation = 'lighter'; const len = W.ok ? 330 : R0 + Wd * .4, a = W.ok ? Math.min(1, W.beam * 1.6) : W.beam; const l = g.createLinearGradient(0, C[1], 0, C[1] - len); l.addColorStop(0, `rgba(255,236,170,${a})`); l.addColorStop(1, `rgba(255,226,140,${a * .35})`); g.fillStyle = l; g.beginPath(); g.moveTo(C[0] - 12, C[1]); g.lineTo(C[0] - (W.ok ? 34 : 14), C[1] - len); g.lineTo(C[0] + (W.ok ? 34 : 14), C[1] - len); g.lineTo(C[0] + 12, C[1]); g.fill(); g.globalCompositeOperation = 'source-over'; } W.Q.forEach((r, i) => { const rad = R0 + i * (Wd + 5) + Wd / 2, a = r.a + r.w * T, good = W.phase === 'end' && Math.abs(W.gap(r, T)) < r.h; g.beginPath(); g.arc(...C, rad, a + r.h, a - r.h + TAU); g.lineCap = 'butt'; g.lineWidth = Wd + 4; g.strokeStyle = INK; g.stroke(); g.lineWidth = Wd; const w = g.createLinearGradient(C[0] - rad, C[1] - rad, C[0] + rad, C[1] + rad), c = W.phase === 'end' ? good ? '#8fc07a' : '#c8664a' : ['#d9a441', '#c08a4a', '#cfae74', '#b9793c'][i]; w.addColorStop(0, tone(c, .4)); w.addColorStop(.5, c); w.addColorStop(1, tone(c, -.35)); g.strokeStyle = w; g.stroke(); g.save(); g.globalCompositeOperation = 'overlay'; g.globalAlpha = .55; g.strokeStyle = metal(g, a); g.stroke(); g.restore(); g.lineWidth = 1.3; g.strokeStyle = 'rgba(255,248,220,.45)'; g.beginPath(); g.arc(...C, rad + Wd / 2 - 4, a + r.h + .03, a - r.h - .03 + TAU); g.stroke(); for (const s of [-1, 1]) { const e = a + s * r.h; g.beginPath(); g.moveTo(C[0] + Math.cos(e) * (rad - Wd / 2 - 1), C[1] + Math.sin(e) * (rad - Wd / 2 - 1)); g.lineTo(C[0] + Math.cos(e) * (rad + Wd / 2 + 1), C[1] + Math.sin(e) * (rad + Wd / 2 + 1)); g.lineWidth = 3; g.strokeStyle = INK; g.stroke(); } for (let k = 0; k < 6; k++) { const e = a + Math.PI + (k - 2.5) * .7; if (Math.abs(wrap(e - a)) > r.h + .2) knob(g, C[0] + Math.cos(e) * rad, C[1] + Math.sin(e) * rad, 2.6); } if (r.fake) { const f = a + r.fake; g.beginPath(); g.arc(...C, rad, f - r.h, f + r.h); g.lineWidth = Wd - 5; g.strokeStyle = '#5a3a6a'; g.stroke(); g.lineWidth = Wd - 11; g.strokeStyle = '#9a6ab0'; g.stroke(); } }); g.lineCap = 'round'; disc(g, ...C, R0 - 10, R0 - 10, '#3a2a22', 2.6); disc(g, ...C, R0 - 20, R0 - 20, '#ffd97a', 2.4); P.light(g, now); g.globalCompositeOperation = 'lighter'; glow(g, ...C, 78 + (api.calm ? 0 : Math.sin(now / 130) * 3), '#ffcf5e', .75); g.globalCompositeOperation = 'source-over'; { const q = clamp(1 - W.t / W.limit, 0, 1); g.beginPath(); g.arc(...C, R0 - 8, UP, UP + TAU * q); line(g, 5, q < .25 ? '#ff7a4a' : '#fff0c0'); } button(g, W.btn); bits.draw(g, dt); }
+    draw(g, _, now, dt) {
+      const T = W.t, n = W.Q.length, out = R0 + n * (Wd + 5) + 6;
+      put(g, pic('rb', 120, 112, g => { g.imageSmoothingQuality = 'high'; g.drawImage(A.ship, -56, -58, 110, 120); }, 1), 215, 213 + (api.calm ? 0 : Math.sin(now / 500) * 2), 1, api.calm ? 0 : Math.sin(now / 700) * .04);
+      if (W.ship) { g.globalCompositeOperation = 'lighter'; glow(g, 215, 190, 70, '#ffe28a', .5 + Math.sin(now / 90) * .3); g.globalCompositeOperation = 'source-over'; }
+      put(g, frame(n, out), ...C);
+      if (W.beam > 0 && (W.ok || W.beam > .55)) { g.globalCompositeOperation = 'lighter'; const len = W.ok ? 330 : R0 + Wd * .4, a = W.ok ? Math.min(1, W.beam * 1.6) : W.beam, l = g.createLinearGradient(0, C[1], 0, C[1] - len); l.addColorStop(0, `rgba(255,236,170,${a})`); l.addColorStop(1, `rgba(255,226,140,${a * .35})`); g.fillStyle = l; g.beginPath(); g.moveTo(C[0] - 12, C[1]); g.lineTo(C[0] - (W.ok ? 34 : 14), C[1] - len); g.lineTo(C[0] + (W.ok ? 34 : 14), C[1] - len); g.lineTo(C[0] + 12, C[1]); g.fill(); g.globalCompositeOperation = 'source-over'; }
+      W.Q.forEach((r, i) => {
+        const rad = R0 + i * (Wd + 5) + Wd / 2, a = r.a + r.w * T, good = W.phase === 'end' && Math.abs(W.gap(r, T)) < r.h, band = (d, p) => { g.beginPath(); g.arc(...C, rad + d, a + r.h + p, a - r.h - p + TAU); g.arc(...C, rad - d, a - r.h - p + TAU, a + r.h + p, true); g.closePath(); };
+        band(Wd / 2 + 2, 0); g.fillStyle = INK; g.fill();
+        g.save(); band(Wd / 2, .02); g.clip(); put(g, ring(i, W.phase === 'end' ? good ? '#a8e27c' : '#ff7a58' : COL[i]), ...C, 1, a);
+        const w = g.createLinearGradient(C[0] - rad, C[1] - rad, C[0] + rad, C[1] + rad); w.addColorStop(0, 'rgba(255,246,214,.38)'); w.addColorStop(.45, 'rgba(255,246,214,0)'); w.addColorStop(1, 'rgba(46,18,8,.42)'); g.beginPath(); g.arc(...C, rad, 0, TAU); g.lineWidth = Wd; g.strokeStyle = w; g.stroke(); g.restore();
+        if (r.fake) { const f = a + r.fake; g.lineCap = 'butt'; for (const [w, c, d] of [[Wd - 4, INK, 0], [Wd - 9, '#8f5fb0', .025], [Wd - 17, '#b48ad0', .06]]) { g.beginPath(); g.arc(...C, rad, f - r.h + d, f + r.h - d); g.lineWidth = w; g.strokeStyle = c; g.stroke(); } for (const s of [-1, 1]) knob(g, C[0] + Math.cos(f + s * (r.h + .09)) * rad, C[1] + Math.sin(f + s * (r.h + .09)) * rad, 2.6); }
+      });
+      g.lineCap = 'round'; put(g, pic('rl', 116, 116, g => { const k = (R0 - 8) / LAMP[2]; g.imageSmoothingQuality = 'high'; g.drawImage(A.core, -LAMP[0] * k, -LAMP[1] * k, 288 * k, 288 * k); }, 1), ...C);
+      P.light(g, now); g.globalCompositeOperation = 'lighter'; glow(g, ...C, 78 + (api.calm ? 0 : Math.sin(now / 130) * 3), '#ffcf5e', .5); g.globalCompositeOperation = 'source-over';
+      { const q = clamp(1 - W.t / W.limit, 0, 1); g.beginPath(); g.arc(...C, R0 - 11, 0, TAU); line(g, 8, 'rgba(40,18,10,.75)'); g.beginPath(); g.arc(...C, R0 - 11, UP, UP + TAU * q); line(g, 5, q < .25 ? '#ff7a4a' : '#fff0c0'); }
+      button(g, W.btn); bits.draw(g, dt);
+    }
   };
 };
