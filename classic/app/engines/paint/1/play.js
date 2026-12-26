@@ -1,6 +1,6 @@
 // What the games share: a painted place with its light, kept pictures, letters, signs, buttons and a hand that has weight.
 import { view, night, calm, clamp } from './core.js';
-import { INK, tone, fade, line, rr, wash, wood, disc, knob, shade, glow, paper, sheet, blend, finish, caustic, relief, mat } from './kit.js';
+import { INK, tone, fade, line, rr, wash, disc, knob, shade, glow, paper, sheet, blend, finish, caustic, relief, mat } from './kit.js';
 import { cloudPic, DRESS, now0 } from './scene.js';
 export const TAU = Math.PI * 2, BRASS = '#d9a441', CREAM = '#f7e9c8', RED = '#c4472f', TEAL = '#2f8f88', BLUE = '#3f78a8', GREEN = '#5a955a', GOLD = '#e0a63c', PLUM = '#8a4f86';
 export const PAINTS = ['#c8452e', '#3a73ad', '#e0a63c', '#4c8f5a', '#8a4f92', '#2f9a94'];
@@ -37,9 +37,6 @@ export function put(g, c, x, y, s = 1, r = 0, a = 1) { g.save(); g.translate(x, 
 /* ---------- letters, signs, buttons ---------- */
 /** small words grow with the player's letter size, up to a quarter; big ones are already easy to read. `hold` keeps a crowded line as it is */
 export function text(g, t, x, y, s = 18, c = '#fff6dc', { w = 700, al = 'center', edge = 0, hold = 0 } = {}) { if (s <= 22 && !hold) s *= Math.min(1.25, Math.max(1, door.settings.size || 1)); g.font = `${w} ${s}px T,"Geeza Pro",Tahoma,sans-serif`; g.textAlign = al; g.textBaseline = 'middle'; g.direction = 'rtl'; if (edge) { g.strokeStyle = fade(INK, .9); g.lineWidth = edge; g.lineJoin = 'round'; g.strokeText(t, x, y + s * .06); } g.fillStyle = c; g.fillText(t, x, y + s * .06); }
-/** a wooden sign with brass corners */
-export function sign(g, x, y, w, h, c = '#7d4c2e') { const k = pic(`sign${w | 0},${h | 0},${c}`, w + 16, h + 20, g => { g.save(); g.translate(0, 5); rr(g, -w / 2 + 1, -h / 2 + 1, w, h, 9); g.fillStyle = 'rgba(28,14,10,.38)'; g.fill(); g.restore(); wood(g, -w / 2, -h / 2, w, h, c, { r: 9, up: false, seed: 5 }); for (const i of [-1, 1]) for (const j of [-1, 1]) knob(g, i * (w / 2 - 9), j * (h / 2 - 9), 3.2); }); put(g, k, x, y); }
-export function card(g, x, y, w, h, r = 0, c = '#fbf2dc') { const k = pic(`card${w | 0},${h | 0},${c}`, w + 14, h + 16, g => { rr(g, -w / 2 + 1, -h / 2 + 4, w, h, 7); g.fillStyle = 'rgba(28,14,10,.32)'; g.fill(); rr(g, -w / 2, -h / 2, w, h, 7); g.fillStyle = wash(g, c, -w / 2, -h / 2, w, h, .32); g.fill(); line(g, 2.2); rr(g, -w / 2 + 4, -h / 2 + 4, w - 8, h - 8, 4); line(g, 1, fade('#b98a48', .5)); }); put(g, k, x, y, 1, r); }
 /** a button in the world: b = { x, y, w, h, t, on, c, down } */
 export function button(g, b) { const d = b.down ? 3 : 0, off = b.on === false; g.save(); if (off) g.globalAlpha *= .45; const c = b.c || '#1f7f7c'; rr(g, b.x - b.w / 2, b.y - b.h / 2 + 5, b.w, b.h, b.h / 2.4); g.fillStyle = tone(c, -.55); g.fill(); line(g, 2.2); g.translate(0, d); rr(g, b.x - b.w / 2, b.y - b.h / 2, b.w, b.h, b.h / 2.4); g.fillStyle = wash(g, c, b.x - b.w / 2, b.y - b.h / 2, b.w, b.h, .8); g.fill(); line(g, 2.2); rr(g, b.x - b.w / 2 + 4, b.y - b.h / 2 + 3, b.w - 8, b.h * .36, b.h / 4); g.fillStyle = 'rgba(255,255,240,.16)'; g.fill(); if (b.t) text(g, b.t, b.x, b.y, b.s || 20, '#fff8e4'); b.ink?.(g, b.x, b.y); g.restore(); }
 export const inBox = (x, y, b, p = 6) => b.on !== false && Math.abs(x - b.x) < b.w / 2 + p && Math.abs(y - b.y) < b.h / 2 + p;

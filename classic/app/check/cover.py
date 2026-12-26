@@ -15,4 +15,4 @@ for t in ('day', 'night'):
         c = Image.composite(Image.new('RGBA', (W, H), (38, 16, 8, 255)), c, full)
         if n: k = ImageChops.multiply(m.convert('RGB'), Image.new('RGB', m.size, (150, 122, 112))); k.putalpha(a); m = k
         c.alpha_composite(m, at)
-    c.convert('RGB').resize((1000, 488), Image.LANCZOS).save(f"{G}/../core/art/cover-puzzles{'-n' if n else ''}.webp", 'webp', quality=84, method=6)
+    c.convert('RGB').resize((1000, 488), Image.LANCZOS).save(f"{G}/../core/art/cover-puzzles{'-n' if n else ''}.webp", 'webp', quality=72, method=6)

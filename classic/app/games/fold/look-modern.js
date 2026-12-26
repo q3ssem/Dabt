@@ -1,7 +1,7 @@
 // Paper folding: the sheet is folded, a hole is punched through; where are the holes when it opens?
 // The hand-painted look (R23). It reads the rules and changes nothing in them.
 import { ease, clamp } from '../../engines/math/1.js';
-import { put, pic, tick, place, line, disc, shade } from '../../engines/paint/1/play.js';
+import { put, pic, tick, place, line, disc } from '../../engines/paint/1/play.js';
 import { art, ground, button } from '../../engines/hand/1.js';
 import { B, mir } from './rules.js';
 const A = [215, 282, 54], ART = await art('bg', 'paper', 'back', 'punch');
