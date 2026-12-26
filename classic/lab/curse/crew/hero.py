@@ -24,6 +24,6 @@ for (who, act), L in groups.items():
     for p in P:
         if x + p.width > W: x = 0; y += row + 2; row = 0
         at.append((x, y)); x += p.width + 2; row = max(row, p.height)
-    A = Image.new('RGBA', (W, y + row)); [A.paste(p, q) for p, q in zip(P, at)]; name = f'{who.lower()}_{act.lower()}'; A.save(f'{OUT}/{name}.webp', quality=88, method=6, alpha_quality=92)
+    A = Image.new('RGBA', (W, y + row)); [A.paste(p, q) for p, q in zip(P, at)]; name = f'{who.lower()}_{act.lower()}'; A.save(f'{OUT}/{name}.webp', quality=76, method=6, alpha_quality=80)
     out.setdefault(who.lower(), {})[act.lower()] = [[*q, *p.size, round(m * Q, 1), round(g * Q, 1)] for p, q, (_, m, g) in zip(P, at, F)]; print(name, len(P), A.size, os.path.getsize(f'{OUT}/{name}.webp') // 1024, 'KB', [round(m) for _, m, _ in F], file=sys.stderr)
 print('// Written by lab/curse/crew/hero.py from the painted sheets\nexport const SCALE = ' + str(Q) + ', HERO = ' + json.dumps(out, separators=(',', ':')) + ';')
