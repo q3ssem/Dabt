@@ -1,26 +1,38 @@
 // The rule detective: a strongbox lights green for some tiles and red for others. Try, think, then sort new ones.
-// The painted look. It reads the rules and changes nothing in them.
-import { TAU } from '../../engines/math/1.js';
-import { pic, put, tick, button, sign, text, lifted, BRASS, place, shape, PAINTS } from '../../engines/paint/1/play.js';
-import { hollow, rr, wood, line, disc, tone, glow, fade, wash, box, knob, shade } from '../../engines/paint/1/kit.js';
-import { wall, desk } from '../../engines/paint/1/scene.js';
-import { gear } from '../../engines/paint/1/clutter.js';
+// The hand-painted look (R23). It reads the rules and changes nothing in them.
+import { pic, put, tick, text, lifted, place, line, glow, shade, shape as flat, PAINTS } from '../../engines/paint/1/play.js';
+import { art, ground, board, button, sprite } from '../../engines/hand/1.js';
+import { props, piece, shape } from '../../engines/props/1.js';
 import { BOX } from './rules.js';
+const A = await art('bg', 'box', 'door', 'lamp'); await props('tile', 'shelf', 'shapes');
 const SH = ['circle', 'square', 'tri', 'star'];
-function shapeRing(g, k, x, y, s, c) { shape(g, k, x, y, s, '#fdf6e4', 0); shape(g, k, x, y, s, null, 7); g.save(); shape(g, k, x, y, s, null, 0); g.restore(); ring2(g, k, x, y, s, c); }
-function ring2(g, k, x, y, s, c) { g.save(); const f = g.stroke.bind(g); shape(g, k, x, y, s, 'rgba(0,0,0,0)', 0); g.restore(); g.save(); g.translate(x, y); g.beginPath(); if (k === 'circle') g.arc(0, 0, s, 0, 7); else if (k === 'square') g.roundRect(-s * .86, -s * .86, s * 1.72, s * 1.72, s * .16); else if (k === 'tri') { g.moveTo(0, -s * 1.08); g.lineTo(s * 1.02, s * .74); g.lineTo(-s * 1.02, s * .74); g.closePath(); } else { for (let i = 0; i < 10; i++) { const q = i % 2 ? s * .5 : s * 1.12, u = i * Math.PI / 5 - Math.PI / 2; g.lineTo(Math.cos(u) * q, Math.sin(u) * q); } g.closePath(); } line(g, 4, c); g.restore(); }
+/* the painted strongbox at .44 of its picture; the places on it are measured in the picture and counted from its middle on the stage: the mouth, the two lamps, the cream disc */
+const K = .44, at0 = (x, y) => [(x - 352) * K, y * K - 156], MOUTH = [...at0(169, 361), 376 * K, 108 * K], LAMPS = [at0(184, 271), at0(527, 271)], ASK = at0(356, 263);
 export default (api, W) => {
-  const { bits } = api;
-  const vault = g => { g.save(); g.translate(5, 9); rr(g, -132, -112, 264, 214, 20); g.fillStyle = 'rgba(20,10,8,.45)'; g.fill(); g.restore(); for (const x of [-96, 96]) box(g, x - 16, 96, 32, 20, 4, '#4a3a34', 2.4); rr(g, -132, -112, 264, 214, 20); g.fillStyle = wash(g, '#3f6f78', -132, -112, 264, 214); g.fill(); line(g, 3); rr(g, -118, -98, 236, 186, 13); g.fillStyle = wash(g, '#4f8790', -118, -98, 236, 186, .7); g.fill(); line(g, 2.2); for (const [x, y] of [[-124, -104], [124, -104], [-124, 94], [124, 94]]) knob(g, x, y, 4.5); disc(g, 0, -66, 22, 22, BRASS, 2.6); disc(g, 0, -66, 15, 15, '#fbf0d6', 1.8); text(g, api.word('ask'), 0, -67, 22, '#3a281e'); for (const s of [-1, 1]) { disc(g, s * 88, 22, 21, 21, BRASS, 2.4); for (let i = 0; i < 3; i++) { const a = i * TAU / 3 + s * .4; g.beginPath(); g.moveTo(s * 88, 22); g.lineTo(s * 88 + Math.cos(a) * 20, 22 + Math.sin(a) * 20); line(g, 6); line(g, 3, '#f0cd7e'); } knob(g, s * 88, 22, 6); } };
-  const P = place((g, X) => { wall(g, X, 560, '#7a5a4a', { pat: 2 }); desk(g, X, 540, '#7d4c2e'); shade(g, 215, 372, 130, 18, .5); }, { lamps: () => [[215, 250, 260, .9], [215, 700, 300, .8]],
-    dress(g, X) { gear(g, 34, 250, 30, '#b98a4a'); gear(g, 74, 296, 20, '#8a979c', .4); gear(g, 398, 300, 32, '#a9744a'); gear(g, 372, 246, 18, '#8a979c', .2); }
-  });
-  const tile = t => pic('dt' + W.key(t), 74, 80, g => { rr(g, -31, -28, 62, 64, 8); g.fillStyle = 'rgba(28,14,10,.4)'; g.fill(); rr(g, -32, -32, 64, 64, 8); g.fillStyle = wash(g, '#f7ecd2', -32, -32, 64, 64, .5); g.fill(); line(g, 2.4); const P2 = t.n === 1 ? [[0, 0, 17]] : t.n === 2 ? [[-13, 0, 11.5], [13, 0, 11.5]] : [[0, -11, 10], [-13, 11, 10], [13, 11, 10]]; for (const [x, y, s] of P2) if (t.o) { shape(g, SH[t.s], x, y, s - 1, null, 0); g.save(); g.translate(x, y); g.restore(); shapeRing(g, SH[t.s], x, y, s - 1, PAINTS[t.c]); } else shape(g, SH[t.s], x, y, s, PAINTS[t.c], 1.8); });
+  const { bits } = api, P = place((g, X) => { g.imageSmoothingQuality = 'high'; ground(g, A.bg, X); shade(g, 215, 404, 176, 14, .55); piece(g, 'shelf', 215, 386, 356, 22); shade(g, 215, 379, 134, 7, .6); }, { lamps: () => [[215, 250, 260, .9], [215, 700, 300, .8]] });
+  const vault = g => { g.imageSmoothingQuality = 'high'; g.drawImage(A.box, -352 * K, -156, 704 * K, 664 * K); text(g, api.word('ask'), ASK[0], ASK[1], 24, '#3a281e'); };
+  /* the shutter keeps its ends, its boards are drawn out to the width of the mouth */
+  const shut = () => pic('shut', MOUTH[2] + 4, MOUTH[3] + 6, g => { g.imageSmoothingQuality = 'high'; const w = MOUTH[2] + 2, h = MOUTH[3] + 4, k = h / 125; for (const [x, q, X, Q] of [[10, 26, -w / 2, 26 * k], [36, 150, -w / 2 + 26 * k - .3, w - 100 * k + .6], [186, 84, w / 2 - 74 * k - .3, 74 * k + .3]]) g.drawImage(A.door, x, 38, q, 125, X, -h / 2, Q, h); }, 1);
+  const tile = t => pic('dt' + W.key(t), 78, 84, g => { g.fillStyle = 'rgba(28,14,10,.42)'; g.beginPath(); g.roundRect(-32, -27, 66, 64, 10); g.fill(); piece(g, 'tile', 0, 0, 68, 68); g.beginPath(); g.roundRect(-33.4, -33.4, 66.8, 66.8, 11); line(g, 2);
+    for (const [x, y, s] of t.n === 1 ? [[0, 0, 19]] : t.n === 2 ? [[-14, 0, 12.5], [14, 0, 12.5]] : [[0, -12, 11], [-14, 12, 11], [14, 12, 11]]) { shape(g, SH[t.s], x, y, s, PAINTS[t.c]); if (t.o) flat(g, SH[t.s], x, y + (t.s === 2 ? s * .08 : 0), s * (t.s > 1 ? .5 : .58), '#fbecca', 1.6); } }, 1);
   return {
     on: {
       spark({ at, i }) { bits.add(...at(i), 7, { v: 100, r: 2.8, star: 1, life: .9, col: ['#ffe28a', '#fff'] }); }
     },
     back: g => P.back(g),
-    draw(g, _, now, dt) { const sx = api.calm ? 0 : Math.sin(now / 24) * 4 * W.shake; g.save(); g.translate(BOX[0] + sx, BOX[1]); g.drawImage(pic('vault', 290, 270, vault), -145, -135, 290, 270); hollow(g, -54, -20, 108, 78, 8, '#1f1613'); g.save(); rr(g, -54, -20, 108, 78, 8); g.clip(); if (W.eat) { const q = W.eat.t; put(g, tile(W.eat.p), 0, 20 + q * 24, .95 - q * .35, 0, 1 - q); } wood(g, -56, -98 - W.slot.v * 0 + (-20 + 98) - W.slot.v * 80, 112, 80, '#b08a4e', { r: 4, up: false, n: 30 }); g.restore(); rr(g, -54, -20, 108, 78, 8); line(g, 3); for (const [x, c, on] of [[52, '#58d07a', W.lampC > 0], [-52, '#ff5a3c', W.lampC < 0]]) { const v = on ? W.lampOn : 0; disc(g, x, -66, 17, 17, v > .05 ? c : tone(c, -.55), 2.8); if (v > .05) { g.globalCompositeOperation = 'lighter'; glow(g, x, -66, 80, c, Math.min(1, v * 1.4)); g.globalCompositeOperation = 'source-over'; } g.beginPath(); g.ellipse(x - 5, -72, 5, 3, -.6, 0, 7); g.fillStyle = 'rgba(255,255,255,.6)'; g.fill(); } g.restore(); for (const [ok, x, c] of [[true, 312, '#3f9a55'], [false, 118, '#c4472f']]) { rr(g, x - 96, 436, 192, 74, 10); g.fillStyle = fade(c, .3); g.fill(); line(g, 2.4, c); } for (const p of W.tried) { put(g, tile(p), p.x, p.y, .62); } if (W.phase === 'try') { for (const p of W.pool) { if (!p.used && p !== W.hand) { put(g, tile(p), p.x, p.y, 1, p.r); } } } if (W.phase !== 'try') { W.test.forEach((t, i) => { const [x, y] = W.at(i); const c = t.a === null ? '#5a4030' : t.a ? '#3f9a55' : '#c4472f'; rr(g, x - 46, y - 45, 92, 90, 13); g.fillStyle = wash(g, c, x - 46, y - 45, 92, 90, .7); g.fill(); line(g, 2.6); put(g, tile(t), x, y + 1, 1 + Math.sin(t.f * Math.PI) * .07); if (W.phase === 'end') tick(g, x + 34, y - 34, 12, t.good); }); } P.light(g, now); if (W.phase !== 'end') button(g, W.btn); else { sign(g, 215, 826, 380, 48, '#2f6f7a'); text(g, W.ans, 215, 826, 20); } if (W.hand) { lifted(g, W.hand, () => put(g, tile(W.hand), W.hand.x, W.hand.y, 1.12, W.hand.r)); } bits.draw(g, dt); }
+    draw(g, _, now, dt) {
+      const sx = api.calm ? 0 : Math.sin(now / 24) * 4 * W.shake, [mx, my, mw, mh] = MOUTH;
+      g.save(); g.translate(BOX[0] + sx, BOX[1]); put(g, pic('vault', 312, 312, vault, 1), 0, 0);
+      /* the mouth is lower than a tile: the tile goes in small, and the shutter slides aside for it */
+      g.save(); g.beginPath(); g.rect(mx, my, mw, mh); g.clip(); if (W.eat) { const q = W.eat.t; put(g, tile(W.eat.p), 0, my + mh / 2 + q * 8, .66 - q * .24, 0, 1 - q); } put(g, shut(), mx + mw / 2 - W.slot.v * (mw - 10), my + mh / 2); const l = g.createLinearGradient(0, my, 0, my + 12); l.addColorStop(0, 'rgba(14,6,4,.6)'); l.addColorStop(1, 'rgba(14,6,4,0)'); g.fillStyle = l; g.fillRect(mx, my, mw, 12); g.restore();
+      for (const [[x, y], c, G, on] of [[LAMPS[1], '#37b85e', '#58d07a', W.lampC > 0], [LAMPS[0], '#e2402a', '#ff5a3c', W.lampC < 0]]) { const v = on ? Math.min(1, W.lampOn) : 0; put(g, sprite('dlamp', A.lamp, 46, 46, c), x, y); if (v < 1) { g.beginPath(); g.arc(x, y, 18.6, 0, 7); g.fillStyle = `rgba(20,10,8,${.62 * (1 - v)})`; g.fill(); } if (v > .05) { g.globalCompositeOperation = 'lighter'; glow(g, x, y, 80, G, Math.min(1, v * 1.2)); g.globalCompositeOperation = 'source-over'; } }
+      g.restore();
+      for (const [x, c] of [[312, '#3f9a55'], [118, '#c4472f']]) board(g, x, 473, 194, 78, c);
+      for (const p of W.tried) put(g, tile(p), p.x, p.y, .62);
+      if (W.phase === 'try') for (const p of W.pool) if (!p.used && p !== W.hand) put(g, tile(p), p.x, p.y, 1, p.r);
+      if (W.phase !== 'try') W.test.forEach((t, i) => { const [x, y] = W.at(i); g.beginPath(); g.roundRect(x - 45, y - 40, 92, 90, 13); g.fillStyle = 'rgba(24,12,8,.4)'; g.fill(); g.beginPath(); g.roundRect(x - 46, y - 45, 92, 90, 13); g.fillStyle = t.a === null ? '#6b4a34' : t.a ? '#3f9a55' : '#c4472f'; g.fill(); g.save(); g.clip(); g.globalCompositeOperation = 'soft-light'; g.drawImage(A.bg, 300 + i * 40, 1750, 368, 360, x - 46, y - 45, 92, 90); g.restore(); g.beginPath(); g.roundRect(x - 46, y - 45, 92, 90, 13); line(g, 2.8); put(g, tile(t), x, y + 1, 1 + Math.sin(t.f * Math.PI) * .07); if (W.phase === 'end') tick(g, x + 34, y - 34, 12, t.good); });
+      P.light(g, now); if (W.phase !== 'end') button(g, W.btn); else { board(g, 215, 826, 384, 52, '#2f6f7a'); text(g, W.ans, 215, 826, 20, '#fff8e4', { edge: 3 }); }
+      if (W.hand) lifted(g, W.hand, () => put(g, tile(W.hand), W.hand.x, W.hand.y, 1.12, W.hand.r)); bits.draw(g, dt);
+    }
   };
 };

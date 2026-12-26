@@ -1,5 +1,4 @@
-// The small picture on the front page.
-import { box, hollow } from '../../engines/paint/1/kit.js';
-import { disc, glow, rr, line, shape, PAINTS } from '../../engines/paint/1/play.js';
-const tile = (g, x, y, s, k, c) => { rr(g, x - s, y - s, s * 2, s * 2, 4); g.fillStyle = '#f7ecd2'; g.fill(); line(g, 1.8); if (k) shape(g, k, x, y, s * .58, PAINTS[c], 1.8); };
-export default ['house', (g, n, S) => { box(g, -46, -36, 92, 74, 10, '#3f6f78', 2.6); hollow(g, -22, -4, 44, 32, 4, '#1f1613'); disc(g, 24, -20, 9, 9, '#58d07a', 2.2); disc(g, -24, -20, 9, 9, '#7a2a20', 2.2); glow(g, 24, -20, 24, '#7dffa0', .7); tile(g, 0, 14, 13, 'star', 0); }];
+// The small picture on the front page: the painted strongbox, its green lamp lit, a red star before its mouth.
+const A = {}; await Promise.all([['bg', './art/bg.webp'], ['box', './art/box.webp'], ['tile', '../../engines/props/1/tile.webp'], ['star', '../../engines/props/1/shape_star.webp']].map(async ([n, u]) => { const i = new Image(); i.src = new URL(u, import.meta.url).href; await i.decode(); A[n] = i; }));
+import { glow, disc } from '../../engines/paint/1/play.js';
+export default ['house', (g, n, S) => { g.imageSmoothingQuality = 'high'; g.drawImage(A.bg, 300, 1010, 800, 651, -70, -54, 140, 114); const k = .165; g.fillStyle = 'rgba(20,10,6,.45)'; g.beginPath(); g.ellipse(0, 50, 54, 7, 0, 0, 7); g.fill(); g.drawImage(A.box, -352 * k, -54, 704 * k, 664 * k); disc(g, 28.9, -9.3, 7, 7, '#4fd873', 1.6); disc(g, -27.7, -9.3, 7, 7, '#8a2a1c', 1.6); g.globalCompositeOperation = 'lighter'; glow(g, 28.9, -9.3, 22, '#7dffa0', .8); g.globalCompositeOperation = 'source-over'; S(g, 4, 30, 1, g => { g.drawImage(A.tile, -19, -19, 38, 38); g.drawImage(A.star, -13, -14, 26, 26); }, -.12); }];
