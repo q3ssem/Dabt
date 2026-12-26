@@ -1,7 +1,7 @@
 # Takes the other movements of the story out of recordings of real people (CMU Graphics Lab Motion Capture Database, mocap.cs.cmu.edu): python3 moves.py folder-of-data [name …]
-# Writes moves/<name>.json and out/<name>.png: the recording and what was taken, at the same moments, from the side and from the front. Then every file is read again and checked: python3 moves.py check
+# Writes moves/<name>.json and out/<name>.png: the recording and what was taken, at the same moments, from the side and from behind. Then every file is read again and checked: python3 moves.py check
 # A point is [forward, up, to his right], in lengths of his leg; the ground is 0 and the first moment stands over 0. N is his right side and F his left, as in the game. lean: how far the neck is before the hips, in radians.
-# loop: the last moment is followed by the first one, moved by travel. contact: what stands still on something: the toes of a foot, a hand. For what is pushed, pulled or carried a hand is held on the thing and goes with it: thing is true then
+# loop: the last moment is followed by the first one, moved by travel. contact: what stands still on something: the toes of a foot, a hand. For what is pushed, pulled, carried or hung on a hand is held on the thing and goes with it: thing is true then
 import sys, os, json, glob, numpy as np
 from PIL import Image
 from draw import load, leg, facing, sheet, HERE, OUT
@@ -12,6 +12,23 @@ MOVES = { # gait: a round is chosen among all the rounds of these; once: this pi
     'push': dict(gait=[('81_05', 3, 10), ('81_06', 3, 10), ('82_06', 2.2, 7.8), ('82_07', 3.4, 10)], thing='NF'),
     'pull': dict(gait=[('81_07', 4.2, 10.1)], thing='NF', back=True),
     'drag': dict(gait=[('81_08', 4.4, 11.5), ('81_09', 3.9, 10.8)], thing='NF', back=True),
+    'pickup': dict(once=('69_70', 1.85, 4.35), thing='NF', grab=3.15),
+    'carry': dict(gait=[('69_69', 3.9, 6.7), ('111_36', .9, 12.2), ('113_26', 1, 11)], thing='NF'),
+    'balance': dict(gait=[('132_01', 3, 11), ('132_02', 3.3, 9.4), ('132_03', 3, 11.5)]),
+    'rough': dict(gait=[('03_01', 0, 3.6), ('03_02', 0, 3), ('03_03', 0, 38)]),
+    'sneak': dict(gait=[('77_14', 1, 8.2), ('77_15', .7, 9), ('77_29', 2.5, 16), ('77_30', 1.6, 10), ('77_32', 1.6, 15.2)]),
+    'crawl': dict(gait=[('111_03', 4.9, 9.9), ('133_01', 4.6, 7.7), ('133_02', 3.8, 8.3)], by='Hand', grip=.3),
+    'jump': dict(once=('13_11', .95, 3.2)),
+    'reach': dict(once=('13_10', .02, 1.5)),
+    'hang': dict(once=('01_03', 32, 34.75), thing='NF'),
+    'sit': dict(once=('14_31', .95, 3.1)),
+    'stand': dict(once=('111_09', 2.1, 4)),
+    'getup': dict(once=('111_07', 7.7, 14.8), look='end', grip=.25, still=.12),
+    'wave': dict(round=('13_26', 1.1, 2.35), secs=(.4, .8)),
+    'laugh': dict(round=('79_70', .95, 4), secs=(1.5, 2.6)),
+    'sad': dict(gait=[('82_10', .9, 4.7), ('91_13', 3, 24)]),
+    'scared': dict(round=('79_73', 1.1, 5.5), secs=(1.4, 3)),
+    'limp': dict(gait=[('77_19', 1, 8.3), ('77_20', 1.2, 12)], hurt='N'),
 }
 def norm(v): return v / np.maximum(1e-9, np.linalg.norm(v, axis=-1, keepdims=True))
 def smooth(a, k): w = np.hanning(k + 2)[1:-1]; w /= w.sum(); f = lambda v: np.convolve(np.pad(v, (k, k), 'edge'), w, 'same')[k:-k]; return f(a) if a.ndim == 1 else np.stack([f(a[:, i]) for i in range(a.shape[1])], 1)
@@ -35,22 +52,23 @@ def still(p, dt, most, least=.1):
             i = j
     return s
 def runs(s): e = np.flatnonzero(np.diff(np.concatenate([[0], s.astype(int), [0]]))); return list(zip(e[::2], e[1::2]))
-def rounds(f, a, b, back):
+def rounds(f, a, b, back, by='ToeBase'):
     """from one landing of the right foot to its next, along the way he goes; back: he goes backwards and still looks forward"""
-    P, dt, L, low = tracks(f); i0, i1 = int(a / dt), min(len(P['Hips']) - 1, int(b / dt)); C = []; T = {k: P[s + 'ToeBase'] / L for k, s in S.items()}; v = np.linalg.norm(np.gradient(smooth(P['Hips'][:, [0, 2]] / L, 61), dt, axis=0), axis=1); lim = max(.2, .3 * np.median(v[i0:i1])); st = {k: still(t, dt, lim) for k, t in T.items()}
+    P, dt, L, low = tracks(f); i0, i1 = int(a / dt), min(len(P['Hips']) - 1, int(b / dt)); C = []; T = {k: P[s + by] / L for k, s in S.items()}; v = np.linalg.norm(np.gradient(smooth(P['Hips'][:, [0, 2]] / L, 61), dt, axis=0), axis=1); lim = max(.2, .3 * np.median(v[i0:i1])); st = {k: still(t, dt, lim) for k, t in T.items()}
     land = [r[0] for r in runs(st['N']) if i0 <= r[0] < i1 and r[0] > 0]
     for i, j in zip(land, land[1:]):
         go = (P['Hips'][j] - P['Hips'][i])[[0, 2]] / L; secs = (j - i) * dt
         if not .5 < secs < 4 or np.linalg.norm(go) < .15 or not any(i < r[0] < j for r in runs(st['F'])): continue
-        face = facing(P)[i:j].mean(0); C.append(dict(f=f, i=i, j=j, way=-go if back else go, turn=1 - abs(np.dot(norm(face), norm(go))), secs=secs))
+        face = facing(P)[i:j].mean(0); C.append(dict(f=f, i=i, j=j, way=-go if back else go, turn=1 - abs(np.dot(norm(face), norm(go))), secs=secs, stand={k: float(st[k][i:j].mean()) for k in S}))
     return C
 def pose(T, m=24): q = np.linspace(0, len(T['pelvis']) - 1, m); g = lambda k: np.stack([np.interp(q, np.arange(len(T[k])), T[k][:, c]) for c in range(3)], 1); p = g('pelvis'); return np.stack([g(k) - p * [1, 0, 1] for k in NAME], 1)
 def gap(T): return max(np.linalg.norm((T[k][-1] - T['pelvis'][-1]) - (T[k][0] - T['pelvis'][0])) for k in NAME)
 def choose(M):
     """the round that is most like all the others, goes straight, and ends as it began"""
-    C = [c for f, a, b in M['gait'] for c in rounds(f, a, b, M.get('back'))]
-    for c in C: T, _ = turned(c['f'], c['i'], c['j'] + 1, c['way']); c['pose'] = pose(T); c['gap'] = gap(T) + abs(T['pelvis'][-1, 1] - T['pelvis'][0, 1])
-    for c in C: c['far'] = float(np.mean([np.sqrt(((c['pose'] - d['pose']) ** 2).sum(-1).mean()) for d in C])); c['cost'] = c['far'] + .5 * c['gap'] + .5 * c['turn']
+    C = [c for f, a, b in M['gait'] for c in rounds(f, a, b, M.get('back'), M.get('by', 'ToeBase'))]
+    if M.get('hurt'): a, b = M['hurt'], 'NF'.replace(M['hurt'], ''); C = [c for c in C if c['stand'][a] < .75 * c['stand'][b]]  # only the rounds in which he spares that leg
+    for c in C: T, _ = turned(c['f'], c['i'], c['j'] + 1, c['way']); c['pose'] = pose(T); c['gap'] = gap(T) + 2 * abs(T['pelvis'][-1, 1] - T['pelvis'][0, 1])
+    for c in C: c['far'] = float(np.mean([np.sqrt(((c['pose'] - d['pose']) ** 2).sum(-1).mean()) for d in C])); c['cost'] = c['far'] + .5 * c['gap'] + 2 * c['turn']
     C.sort(key=lambda c: c['cost']); print('  rounds', len(C), [' '.join([c['f'], *(f'{v:.2f}' for v in (c['i'] / 120, c['secs'], c['far'], c['gap'], c['turn']))]) for c in C[:4]]); return C[0]
 def joint(H, A, K, a, b):
     """the knee or the elbow again, so that both bones keep their length and it points where it pointed"""
@@ -81,13 +99,13 @@ def make(name):
         if 'gait' not in M: travel = travel * 0
         travel[2] = 0; travel[1] = 0  # straight on, on level ground
         for k in T: r = T[k][-1] - T[k][0] - travel; T[k] = T[k] - r * (u[:, None] - .5)
-    v = np.linalg.norm(travel) / secs; lim = max(.2, .3 * v); m = n if loop else n + 1; T = {k: a[:m] for k, a in T.items()}; low = M.get('floor', 9); on = {}
+    v = np.linalg.norm(travel) / secs; lim = M.get('still', max(.2, .3 * v)); m = n if loop else n + 1; T = {k: a[:m] for k, a in T.items()}; low = M.get('floor', 9); on = {}
     whole = {k: turned(f, max(0, i - 40), min(len(tracks(f)[0]['Hips']), j + 41), way)[0][k] for k in ('toeN', 'toeF', 'handN', 'handF')}; cut = min(40, i)
     worst = {}
     for k in S: on['foot' + k] = (still(whole['toe' + k], dt, lim)[cut:cut + m]) & (T['toe' + k][:, 1] < low); 
     for k in S:
         g = M.get('grip'); h = T['hand' + k]
-        on['hand' + k] = np.full(m, k in M.get('thing', '')) if not g else still(whole['hand' + k], dt, lim)[cut:cut + m] & ((h[:, 1] < g) if g > 0 else (h[:, 1] > -g))
+        on['hand' + k] = (np.arange(m) * dt + i * dt >= M.get('grab', 0)) & (k in M.get('thing', '')) if not g else still(whole['hand' + k], dt, lim)[cut:cut + m] & ((h[:, 1] < g) if g > 0 else (h[:, 1] > -g))
     for k in on:  # a stand that is broken for less than one moment is one stand
         z = np.concatenate([on[k], on[k]]) if loop else on[k].copy()
         for (a, b), (c, d) in zip(runs(z), runs(z)[1:]):
@@ -117,7 +135,7 @@ def make(name):
     os.makedirs(HERE + '/moves', exist_ok=True); s = json.dumps(out, separators=(',', ':')).replace('"frames":[', '"frames":[\n').replace('},{', '},\n{').replace('],"contact"', '],\n"contact"'); open(f'{HERE}/moves/{name}.json', 'w').write(s + '\n'); print(name, f, out['piece'], 'secs', out['seconds'], 'travel', out['travel'], 'moved at most', {k: round(v, 3) for k, v in worst.items()}); picture(name, f, i, pick, way, out)
 def picture(name, f, i, pick, way, out):
     P, dt, L, low = tracks(f); F = way / np.linalg.norm(way); R = np.array([-F[1], F[0]]); sel = list(range(0, N, 2)); box = (150, 230); q = {b: np.array([fr[k] for fr in out['frames']]) for k, b in NAME.items()}; w1 = [f'{f} {(i + pick[s]) * dt:.2f}s' for s in sel]; w2 = [' '.join(k[0] + k[-1] for k, v in out['contact'][s].items() if v) for s in sel]
-    rows = [sheet(P, L, [i + pick[s] for s in sel], F, box=box, words=w1, floor=low / L), sheet(q, 1, sel, np.array([1., 0]), box=box, words=w2, floor=0), sheet(P, L, [i + pick[s] for s in sel], R, box=box, words=['front'] * 12, floor=low / L), sheet(q, 1, sel, np.array([0., 1]), box=box, words=['front'] * 12, floor=0)]
+    rows = [sheet(P, L, [i + pick[s] for s in sel], F, box=box, words=w1, floor=low / L), sheet(q, 1, sel, np.array([1., 0]), box=box, words=w2, floor=0), sheet(P, L, [i + pick[s] for s in sel], R, box=box, words=['from behind'] * 12, floor=low / L), sheet(q, 1, sel, np.array([0., 1]), box=box, words=['from behind'] * 12, floor=0)]
     im = Image.new('RGB', (rows[0].width, sum(r.height for r in rows))); y = 0
     for r in rows: im.paste(r, (0, y)); y += r.height
     os.makedirs(OUT, exist_ok=True); im.save(f'{OUT}/{name}.png')
