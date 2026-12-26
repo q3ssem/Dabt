@@ -1,4 +1,4 @@
-// The small picture on the front page.
-import { poly } from '../../engines/paint/1/kit.js';
-import { disc } from '../../engines/paint/1/play.js';
-export default ['shop', (g, n, S) => { g.fillStyle = '#2f6a66'; g.fillRect(-70, -54, 140, 114); poly(g, [[-38, -34], [38, -34], [38, 42], [-38, 42]], '#f7ecd2', 2.4); poly(g, [[0, -34], [38, -34], [38, 4]], '#2f6a66', 0); poly(g, [[0, -34], [0, 4], [38, 4]], '#d98a5a', 2.4); for (const [x, y] of [[-18, -14], [-18, 24], [14, -8]]) disc(g, x, y, 5.5, 5.5, '#1f4a48', 2); }];
+// The small picture on the front page: a sheet with one corner folded over, and the holes punched through it.
+const A = {}; await Promise.all(['bg', 'paper', 'back'].map(async n => { const i = new Image(); i.src = new URL(`./art/${n}.webp`, import.meta.url).href; await i.decode(); A[n] = i; }));
+import { disc, line } from '../../engines/paint/1/play.js';
+export default ['shop', (g, n) => { g.imageSmoothingQuality = 'high'; g.drawImage(A.bg, 180, 360, 900, 733, -70, -54, 140, 114); const cut = (p, i) => { const way = () => { g.beginPath(); p.forEach(v => g.lineTo(...v)); g.closePath(); }; g.save(); g.translate(1, 3); way(); g.fillStyle = 'rgba(10,20,14,.45)'; g.fill(); g.restore(); way(); g.save(); g.clip(); g.drawImage(i, 20, 20, 680, 680, -46, -44, 100, 100); g.restore(); line(g, 2.4); }; cut([[-42, -40], [6, -40], [42, -4], [42, 44], [-42, 44]], A.paper); cut([[6, -40], [6, -4], [42, -4]], A.back); for (const [x, y] of [[-21, -19], [-21, 23], [21, 23], [15, -13]]) disc(g, x, y, 6, 6, '#123c30', 2); }];
