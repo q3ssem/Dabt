@@ -1,7 +1,7 @@
 // props/1: what the hand-painted games of the mind share (R23): the things that get hidden and sorted, the eight shapes, and a few plain pieces.
 // thing() and shape() are called as those of paint/1 are, so a look changes its import and nothing else:
 //   import { props, thing, shape, piece } from '../../engines/props/1.js';
-//   await props('things')            before the first drawing: 'things' (all 32), 'shapes' (all 8), or a piece by its name: 'tile' 'paper' 'shelf' 'brass' 'pot_1' 'pot_2'
+//   await props('things')            before the first drawing: 'things' (all 32), 'shapes' (all 8), or a piece by its name: 'tile' 'paper' 'shelf' 'brass'
 // Each picture is coloured once and kept in two sizes; a frame only lays it down.
 import { HUES } from '../paint/1/things.js'; import { KINDS } from '../things/1.js'; import { put, pic } from '../paint/1/play.js'; import { tint } from '../hand/1.js';
 const I = {}, KEPT = new Map(), SHAPES = { circle: [-1, -1, 1, 1], square: [-.86, -.86, .86, .86], tri: [-1.02, -1.08, 1.02, .74], star: [-1.06, -1.12, 1.06, .9], moon: [-1, -1, .76, 1], drop: [-.85, -1.14, .85, 1.01], cross: [-1.02, -1.02, 1.02, 1.02], hex: [-1, -.86, 1, .86] };
@@ -21,7 +21,7 @@ export function shape(g, k, x, y, s, c, lw, r = 0) { const [a, b, e, f] = SHAPES
 export const raw = n => I[n];
 /* a piece that keeps its corners while its middle stretches: box = where it is painted, e = its corner, in pixels of the picture */
 const NINE = { paper: [[11, 13, 888, 588], 60, 3.2], tile: [[7, 6, 233, 234], 52, 3.4], shelf: [[4, 1, 867, 41], 18, 2.6] };
-/** 'paper', 'tile' or 'shelf' in any size, its middle at x, y; 'brass', 'pot_1' and 'pot_2' keep their own proportion and take w alone */
+/** 'paper', 'tile' or 'shelf' in any size, its middle at x, y; 'brass' keeps its own proportion and takes w alone */
 export function piece(g, n, x, y, w, h, r = 0) {
   const i = I[n]; if (!NINE[n]) { h = w * i.height / i.width; put(g, pic('prop ' + n + (w | 0), w, h, g => { g.imageSmoothingQuality = 'high'; g.drawImage(i, -w / 2, -h / 2, w, h); }, 1), x, y, 1, r); return; }
   put(g, pic(`prop ${n}${w | 0},${h | 0}`, w + 4, h + 4, g => { g.imageSmoothingQuality = 'high'; const [[x0, y0, x1, y1], e, d] = NINE[n], k = Math.min(e / d, w / 2, h / 2), xs = [[x0, e, -w / 2, k], [x0 + e, x1 - x0 - 2 * e, -w / 2 + k, w - 2 * k], [x1 - e, e, w / 2 - k, k]], ys = [[y0, e, -h / 2, k], [y0 + e, y1 - y0 - 2 * e, -h / 2 + k, h - 2 * k], [y1 - e, e, h / 2 - k, k]]; for (const [sy, sh, dy, dh] of ys) for (const [sx, sw, dx, dw] of xs) if (dw > 0 && dh > 0 && sh > 0) g.drawImage(i, sx, sy, sw, sh, dx, dy, dw + .3, dh + .3); }, 1), x, y, 1, r);
