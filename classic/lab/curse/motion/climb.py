@@ -1,0 +1,58 @@
+# Learns climbing from recordings of real people (CMU Graphics Lab Motion Capture Database, mocap.cs.cmu.edu): python3 climb.py folder-of-data        writes the numbers into app/beta/curse/acts.js, between its two marks
+# A clip is one movement seen from the side, forward to the right, in lengths of the leg; u runs from 0 to 1. hip [x, height above a flat ankle], lean of the back, feet N (right) and F (left): x, height and slope of the sole; hands: from the shoulder, in lengths of the arm.
+# hold: when each foot and hand stands or grips [from, to]; the game puts these on its own ground and the rest follows. Waits are taken out: time never runs slower than the body moves
+import sys, os, re, json, numpy as np
+from PIL import Image; from draw import load, leg, facing, sheet, HERE, OUT
+D = sys.argv[1]; ACTS = HERE + '/../../../app/beta/curse/acts.js'; N = 28; SEEN = []; SIDE = {'N': 'Right', 'F': 'Left'}
+def smooth(a, k): w = np.hanning(k + 2)[1:-1]; w /= w.sum(); f = lambda v: np.convolve(np.pad(v, (k, k), 'edge'), w, 'same')[k:-k]; return f(a) if a.ndim == 1 else np.stack([f(a[:, i]) for i in range(a.shape[1])], 1)
+def body(name, turn=1):
+    """a whole recording as [x, y] tracks; turn -1: the way forward is behind him"""
+    P, dt = load(D, name); L = leg(P); hip = (P['LeftUpLeg'] + P['RightUpLeg']) / 2; low = min(P[s + 'Foot'][:, 1].min() for s in SIDE.values()); toe0 = min(P[s + 'ToeBase'][:, 1].min() for s in SIDE.values())
+    return dict(P=P, dt=dt, L=L, hip=hip, low=low, toe0=toe0, F=facing(P) * turn)
+def cut(name, a, b, turn=1, still=None):
+    """the piece from a to b seconds (b before a: played backwards); still: a moment he stands straight, to know the slope of his back"""
+    B = body(name, turn); P, dt, L = B['P'], B['dt'], B['L']; i, j = sorted((int(a / dt), int(b / dt))); F = B['F'][i:j].mean(0); F /= np.linalg.norm(F); T = lambda p: np.stack([p[:, [0, 2]] @ F / L, (p[:, 1] - B['low']) / L], 1); o = {'hip': T(B['hip'])}
+    back = lambda: np.arctan2((P['Neck'] - B['hip'])[:, [0, 2]] @ F, (P['Neck'] - B['hip'])[:, 1]); lean = back(); o['lean'] = lean - lean[int(still / dt)] if still else lean
+    for k, s in SIDE.items():
+        ank, toe = T(P[s + 'Foot']), T(P[s + 'ToeBase']); foot = np.hypot(*(toe - ank).T).mean(); rest = (B['low'] - B['toe0']) / L; flat = np.sqrt(max(0, foot ** 2 - rest ** 2)); th = np.arctan2(ank[:, 1] - toe[:, 1], np.maximum(.02, toe[:, 0] - ank[:, 0])) ; th = th - th[int((still or 0) / dt)]
+        c = np.clip(th, -.35, 1.15); on = np.clip(c / .25, 0, 1); o['f' + k] = np.stack([ank[:, 0] * (1 - on) + (toe[:, 0] - flat) * on, ank[:, 1] * (1 - on) + (toe[:, 1] + rest) * on, c], 1)
+        sh, ha, el = T(P[s + 'Arm']), T(P[s + 'Hand']), T(P[s + 'ForeArm']); arm = (np.linalg.norm(P[s + 'Arm'] - P[s + 'ForeArm'], axis=1) + np.linalg.norm(P[s + 'ForeArm'] - P[s + 'Hand'], axis=1)).mean() / L; o['h' + k] = (ha - sh) / arm
+    o = {k: smooth(v, 9)[i:j] for k, v in o.items()}; x0 = o['hip'][0 if b > a else -1, 0]
+    for k in ('hip', 'fN', 'fF'): o[k][:, 0] -= x0
+    t = np.arange(i, j) * dt
+    if b < a: o = {k: v[::-1] for k, v in o.items()}; t = t[::-1]
+    o['t'] = t; o['at'] = np.arange(i, j)[::1 if b > a else -1] + 0.; o['who'] = np.full(j - i, len(SEEN), float); SEEN.append((P, L, F, dt, name)); return o
+def join(A, B, s, over=26):
+    """B goes on from A; foot s stands in both and is laid on itself; the rest passes softly from one to the other"""
+    d = A['f' + s][-1, :2] - B['f' + s][0, :2]; B = {k: v.copy() for k, v in B.items()}
+    for k in ('hip', 'fN', 'fF'): B[k][:, :2] += d
+    e = 1 - np.linspace(0, 1, over); e = e * e * (3 - 2 * e)
+    for k in A:
+        if k in ('t', 'at', 'who'): continue
+        g = A[k][-1] - B[k][0]; B[k][:over] += (e if B[k].ndim == 1 else e[:, None]) * g
+    return {k: np.concatenate([A[k], B[k]]) for k in A}
+def pace(o, T, floor=.45):
+    """new times 0..1 for the frames: where nobody moves, time hurries"""
+    v = sum(np.linalg.norm(np.gradient(o[k][:, :2], axis=0), axis=1) for k in ('hip', 'fN', 'fF')); v = smooth(v, 25); r = np.clip(v / (np.median(v) * floor * 2), .12, 1); u = np.concatenate([[0], np.cumsum(r)[:-1]]); return u / u[-1]
+def strip(o, u, name, n=12, tall=250 / 150):
+    """the recording itself, whole figures, at the moments that film.mjs shows of the game"""
+    im = Image.new('RGB', (150 * n, int(150 * tall)), 'white')
+    for m in range(n):
+        i = int(np.argmin(abs(u - m / (n - 1)))); P, L, F, dt, f = SEEN[int(o['who'][i])]; k = int(o['at'][i]); im.paste(sheet(P, L, [k], F, per=1, box=(150, int(150 * tall)), span=3.4 * tall / 1.667, words=[f'{f}  {k * dt:.2f}s'], floor=None), (150 * m, 0))
+    os.makedirs(OUT, exist_ok=True); im.save(f'{OUT}/clip_{name}.png')
+def clip(name, o, T, holds, tall=250 / 150):
+    """holds: {limb: [(from, to)]} in seconds of the recording; written in u"""
+    u = pace(o, T); strip(o, u, name, tall=tall); q = np.linspace(0, 1, N + 1); at = lambda v: np.interp(q, u, v); when = lambda s: round(float(u[np.argmin(abs(o['t'] - s) if not isinstance(s, tuple) else abs(np.arange(len(u)) - s[0]))]), 3); R = lambda v: [round(float(z), 3) for z in at(v)]
+    d = dict(T=T, hip=[R(o['hip'][:, 0]), R(o['hip'][:, 1])], lean=R(o['lean']))
+    for k in ('fN', 'fF', 'hN', 'hF'): d[k] = [R(o[k][:, i]) for i in range(o[k].shape[1])]
+    d['hold'] = {k: [[when(a), when(b)] for a, b in v] for k, v in holds.items()}; return d
+def low(): # up a low stone: a boy goes up the bars of a playground: the left foot on the first, the right on the second, the left beside it
+    return clip('low', cut('01_04', 4.7, 7.25, still=3.1), 1.4, dict(fN=[(4.7, 5.36), (6.15, 7.25)], fF=[(4.7, 4.71), (5.12, 6.28), (6.93, 7.25)], hN=[(5.55, 6.5)], hF=[(5.62, 6.6)]))
+def off(): # down again, forward: steps, one foot to each
+    return clip('off', cut('13_35', 6.2, 9.6, still=9.95), 1.25, dict(fN=[(6.2, 6.51), (7.24, 8.38), (9.23, 9.6)], fF=[(6.2, 7.05), (8.39, 9.6)], hN=[], hF=[]))
+def short(v):
+    if isinstance(v, dict): return '{' + ','.join(f'{k}:{short(w)}' for k, w in v.items()) + '}'
+    if isinstance(v, list): return '[' + ','.join(map(short, v)) + ']'
+    t = f'{v:.3f}'.rstrip('0').rstrip('.'); return '0' if t in ('-0', '') else re.sub(r'^(-?)0\.', r'\1.', t)
+if __name__ == '__main__':
+    C = dict(low=low(), off=off()); s = open(ACTS, encoding='utf8').read(); a, b = '/*< numbers: lab/curse/motion/climb.py */', '/*>*/'; i, j = s.index(a) + len(a), s.index(b); s = s[:i] + ' const CLIP = ' + short(C) + '; ' + s[j:]; open(ACTS, 'w', encoding='utf8').write(s); print({k: (v['T'], v['hold']) for k, v in C.items()})
