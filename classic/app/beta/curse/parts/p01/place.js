@@ -1,16 +1,16 @@
 // The old quay, seen from the side. A trial of the way a stage goes, not a page of the story.
 // The painting is one long picture, cut by lab/curse/quay_cut.py into what is near, its door, and what is far, which passes slower. One point here is 2.5 of its pixels, and the lines below are read off it: a lane, and behind it a low jetty (1), a tower (2) and a terrace (3), to whose tops she climbs
-import { walkTo, loadCrew, loadHero, side, STRIDE, LEG, SHAPE } from '../crew/crew.js';
+import { walkTo, loadHero, side, STRIDE, LEG, SHAPE } from '../crew/crew.js';
 const IMG = {}, get = n => IMG[n] ||= new Promise((ok, no) => { const i = new Image(); i.onload = () => { IMG[n] = i; ok(i); }; i.onerror = () => { delete IMG[n]; no(Error(n)); }; i.src = new URL(`./art/${n}.webp`, import.meta.url).href; });
 const DUO = { r: 0, n: 1 }, W = 1843, FLOOR = 600, BACK = 44, INK = '#3a2414', JETTY = { x0: 236, x1: 455, h: 55 }, TOWER = { x0: 621, x1: 897, h: 145 }, TERRACE = { x0: 1188, x1: 1831, h: 143 }, LX = 690, RX = 1275, GX = 1631, DESK = 1042;
 const top = b => FLOOR - b.h, mid = b => top(b) - 20, deck = b => [b.x0 + 10, top(b) - 6, b.x1 - 10, top(b) - 6, b.x1 - 10, top(b) - BACK + 14, b.x0 + 10, top(b) - BACK + 14], at = (b, x, y) => x > b.x0 - 2 && x < b.x1 + 2 && y < top(b) + 4;
-const person = (g, api, o, n) => { g.save(); g.translate(o.x, o.y); g.scale(o.face, 1); walkTo(g, n, Object.assign(o, { paint: true, climbs: n === 'riwaa' }), api.t, api.size(o.y), api.calm); g.restore(); };
+const person = (g, api, o, n) => { g.save(); g.translate(o.x, o.y); g.scale(o.face, 1); walkTo(g, n, Object.assign(o, { paint: true, climbs: true }), api.t, api.size(o.y), api.calm); g.restore(); };
 // what is far: the same painting beside itself turned over, so that it never ends
 const far = (g, api, X, w, t) => { const i = IMG.far, k = .4, iw = i.width * k, ih = i.height * k, y = 600 - 1038 * k, x0 = api.cam * .8; for (let j = Math.floor((X - x0) / iw); j * iw + x0 < X + w; j++) { g.save(); g.translate(x0 + j * iw + (j & 1 ? iw : 0), y); g.scale(j & 1 ? -1 : 1, 1); g.drawImage(i, 0, 0, iw + .6, ih); g.restore(); }
   g.strokeStyle = '#fff'; g.lineCap = 'round'; for (let n = 0; n < 34; n++) { const v = (n * .618) % 1, y = 484 + v * 100, p = .5 + v * .35, x = X + ((n * 171 - api.cam * p + t * (5 + v * 9)) % (w + 120) + w + 120) % (w + 120) - 60; g.globalAlpha = Math.max(0, Math.sin(t * (.7 + v) + n * 1.9)) * .5; g.lineWidth = .8 + v; g.beginPath(); g.moveTo(x - 9 - v * 12, y); g.quadraticCurveTo(x, y - 2 - v * 2, x + 9 + v * 12, y); g.stroke(); } g.globalAlpha = 1; };
 export default {
-  load: () => Promise.all([loadCrew(['riwaa', 'nabdh']), loadHero(['riwaa', 'nabdh']), ...['far', 'near', 'gate', 'boat', 'rungs', 'rope', 'arm', 'net', 'idle', 'works', 'crank'].map(n => IMG[n] instanceof Image ? IMG[n] : get(n))]),
-  name: 'الرصيف القديم', w: W, side, run: true, lead: 46, show: [222, 782], from: [150, 634], mate: [92, 628], stride: [STRIDE.riwaa, STRIDE.nabdh], leg: [LEG.riwaa, LEG.nabdh], shape: [SHAPE.riwaa, SHAPE.nabdh], gaze: GX, size: () => .92,
+  load: () => Promise.all([loadHero(['riwaa', 'nabdh']), ...['far', 'near', 'gate', 'boat', 'rungs', 'rope', 'arm', 'net', 'idle', 'works', 'crank'].map(n => IMG[n] instanceof Image ? IMG[n] : get(n))]),
+  name: 'الرصيف القديم', w: W, side, run: false, lead: 16, show: [222, 782], from: [150, 634], mate: [92, 628], stride: [STRIDE.riwaa, STRIDE.nabdh], leg: [LEG.riwaa, LEG.nabdh], shape: [SHAPE.riwaa, SHAPE.nabdh], gaze: GX, size: () => .92,
   land: [[14, 612, W - 14, 612, W - 14, 656, 14, 656], deck(JETTY), deck(TOWER), deck(TERRACE)], region: (x, y) => at(JETTY, x, y) ? 1 : at(TOWER, x, y) ? 2 : at(TERRACE, x, y) ? 3 : 0,
   links: [
     { kind: 'low', a: [JETTY.x0 - 16, 618], b: [JETTY.x0 + 26, mid(JETTY)], ra: 0, rb: 1, edge: [JETTY.x0, top(JETTY) - 12], side: 1 }, { kind: 'low', a: [JETTY.x1 + 16, 618], b: [JETTY.x1 - 26, mid(JETTY)], ra: 0, rb: 1, edge: [JETTY.x1, top(JETTY) - 12], side: -1 },

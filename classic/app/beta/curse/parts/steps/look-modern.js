@@ -1,5 +1,5 @@
 // The ladder of the tide in plain shapes, until its painting comes: terraces seen from above and a little in front, and a sea that rises and falls between them.
-import * as R from './rules.js'; import SAY from './text.js'; import { stand, loadCrew } from '../crew/crew.js'; import { clamp, rr } from '../../../../engines/lab/3/kit.js';
+import * as R from './rules.js'; import SAY from './text.js'; import { stand, loadHero } from '../crew/crew.js'; import { clamp, rr } from '../../../../engines/lab/3/kit.js';
 const C = 56, RH = 50, Z = 10, X0 = 19, Y0 = 152, BAR = { x: 84, y: 590, w: 262 }, col = c => c % R.W, row = c => c / R.W | 0;
 const LAND = { day: ['#7fb0a8', '#e3c48c', '#eed7a4', '#d6c6a6', '#b7c98a', '#94b571'], night: ['#24474d', '#8c7550', '#9d8860', '#857a68', '#64794f', '#4c6a42'] };
 const SIDE = { day: ['#5f8f88', '#b28f58', '#bfa06b', '#a08f70', '#8c7a55', '#7d6c4c'], night: ['#173238', '#574729', '#625232', '#524a3c', '#4b4330', '#40392a'] };
@@ -84,4 +84,4 @@ function make(api) {
     }
   };
 }
-export default { load: () => loadCrew(NAMES), sounds: ['creak', 'dull', 'hit', 'wave'], color: { day: '#8fd4d6', night: '#0b2a35' }, top: 92, bottom: 638, scene, make };
+export default { load: () => loadHero(NAMES), sounds: ['creak', 'dull', 'hit', 'wave'], color: { day: '#8fd4d6', night: '#0b2a35' }, top: 92, bottom: 638, scene, make };
