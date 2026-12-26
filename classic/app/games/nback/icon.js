@@ -1,4 +1,5 @@
-// The small picture on the front page.
-import { wood, hollow } from '../../engines/paint/1/kit.js';
-import { thing } from '../../engines/paint/1/things.js';
-export default ['house', (g, n, S) => { g.fillStyle = '#4f7f8a'; g.fillRect(-70, -54, 140, 114); wood(g, -50, -48, 100, 100, '#8a5432', { r: 5 }); for (let i = 0; i < 9; i++) hollow(g, -43 + (i % 3) * 30, -41 + (i / 3 | 0) * 30, 26, 26, 3, '#4a2c20'); thing(g, { k: 'bird', c: 'blue' }, 30, -28, 27); thing(g, { k: 'bird', c: 'blue' }, 0, 32, 27, 0, .45); }];
+// The small picture on the front page: the painted cabinet, and the same bird in two windows.
+import { glow } from '../../engines/paint/1/kit.js';
+import { props, thing } from '../../engines/props/1.js';
+await props('thing_bird'); const bg = new Image(); bg.src = new URL('./art/bg.webp', import.meta.url).href; await bg.decode();
+export default ['house', (g, n) => { const s = .104, at = (i, j) => [(700 + (i - 1) * 294) * s - 700 * s, (1045 + (j - 1) * 294) * s - 1045 * s - 1]; g.imageSmoothingQuality = 'high'; g.drawImage(bg, -700 * s, -1045 * s - 1, 1400 * s, 2446 * s); for (const [i, j, a] of [[2, 0, 1], [1, 2, .5]]) { const [x, y] = at(i, j); g.globalCompositeOperation = 'lighter'; glow(g, x, y, 17, '#ffcf7a', .6 * a); g.globalCompositeOperation = 'source-over'; thing(g, { k: 'bird', c: 'blue' }, x, y, 25, 0, a); } }];
