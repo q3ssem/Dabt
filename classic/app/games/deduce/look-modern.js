@@ -5,6 +5,8 @@ import { art, ground, board, button, sprite } from '../../engines/hand/1.js';
 import { props, piece, shape } from '../../engines/props/1.js';
 import { BOX } from './rules.js';
 const A = await art('bg', 'box', 'door', 'lamp'); await props('tile', 'shelf', 'shapes');
+/* a painted shape has only a thin line of its own colour: a dark edge goes under it, so that every colour stands clear of every ground */
+const edged = (g, k, x, y, s, c, r = 0, w = 1.8) => { for (let i = 0; i < 8; i++) shape(g, k, x + Math.cos(i * Math.PI / 4) * w, y + Math.sin(i * Math.PI / 4) * w, s, '#24140c', 0, r); shape(g, k, x, y, s, c, 0, r); };
 const SH = ['circle', 'square', 'tri', 'star'];
 /* the painted strongbox at .44 of its picture; the places on it are measured in the picture and counted from its middle on the stage: the mouth, the two lamps, the cream disc */
 const K = .44, at0 = (x, y) => [(x - 352) * K, y * K - 156], MOUTH = [...at0(169, 361), 376 * K, 108 * K], LAMPS = [at0(184, 271), at0(527, 271)], ASK = at0(356, 263);
@@ -14,7 +16,7 @@ export default (api, W) => {
   /* the shutter keeps its ends, its boards are drawn out to the width of the mouth */
   const shut = () => pic('shut', MOUTH[2] + 4, MOUTH[3] + 6, g => { g.imageSmoothingQuality = 'high'; const w = MOUTH[2] + 2, h = MOUTH[3] + 4, k = h / 125; for (const [x, q, X, Q] of [[10, 26, -w / 2, 26 * k], [36, 150, -w / 2 + 26 * k - .3, w - 100 * k + .6], [186, 84, w / 2 - 74 * k - .3, 74 * k + .3]]) g.drawImage(A.door, x, 38, q, 125, X, -h / 2, Q, h); }, 1);
   const tile = t => pic('dt' + W.key(t), 78, 84, g => { g.fillStyle = 'rgba(28,14,10,.42)'; g.beginPath(); g.roundRect(-32, -27, 66, 64, 10); g.fill(); piece(g, 'tile', 0, 0, 68, 68); g.beginPath(); g.roundRect(-33.4, -33.4, 66.8, 66.8, 11); line(g, 2);
-    for (const [x, y, s] of t.n === 1 ? [[0, 0, 19]] : t.n === 2 ? [[-14, 0, 12.5], [14, 0, 12.5]] : [[0, -12, 11], [-14, 12, 11], [14, 12, 11]]) { shape(g, SH[t.s], x, y, s, PAINTS[t.c]); if (t.o) flat(g, SH[t.s], x, y + (t.s === 2 ? s * .08 : 0), s * (t.s > 1 ? .5 : .58), '#fbecca', 1.6); } }, 1);
+    for (const [x, y, s] of t.n === 1 ? [[0, 0, 19]] : t.n === 2 ? [[-14, 0, 12.5], [14, 0, 12.5]] : [[0, -12, 11], [-14, 12, 11], [14, 12, 11]]) { edged(g, SH[t.s], x, y, s, PAINTS[t.c]); if (t.o) flat(g, SH[t.s], x, y + (t.s === 2 ? s * .08 : 0), s * (t.s > 1 ? .5 : .58), '#fbecca', 1.6); } }, 1);
   return {
     on: {
       spark({ at, i }) { bits.add(...at(i), 7, { v: 100, r: 2.8, star: 1, life: .9, col: ['#ffe28a', '#fff'] }); }

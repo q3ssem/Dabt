@@ -6,8 +6,11 @@ import { tone } from '../../engines/paint/1/kit.js';
 import { art, ground, button, sprite } from '../../engines/hand/1.js';
 import { C, S } from './rules.js';
 const TI = ['#c4472f', '#2f8f88', '#e0a63c', '#3f6f9a'], A = await art('bg', 'stone_1', 'stone_2', 'stone_3', 'stone_lit', 'bit_1', 'bit_2', 'bit_3');
+/* a piece of the mosaic in its colour, with a dark edge around it: the yellow one is faint on its light square without it */
+const SIL = {}, sil = k => SIL[k] ||= (() => { const q = document.createElement('canvas'), g = q.getContext('2d'); q.width = q.height = 180; g.drawImage(A['bit_' + (k + 1)], 0, 0); g.globalCompositeOperation = 'source-in'; g.fillStyle = '#24140c'; g.fillRect(0, 0, 180, 180); return q; })();
+const bit = (k, c) => pic(`sb${k}${c}`, 50, 50, g => { g.imageSmoothingQuality = 'high'; for (let i = 0; i < 8; i++) g.drawImage(sil(k), -22 + Math.cos(i * Math.PI / 4) * 1.4, -22 + Math.sin(i * Math.PI / 4) * 1.4, 44, 44); put(g, sprite('bit' + k, A['bit_' + (k + 1)], 44, 44, TI[c]), 0, 0); }, 1);
 /* the mosaic: a square in the light tone of its colour, and on it one of the three painted pieces in the full colour */
-const mosaicOf = (g, m) => { const s = S / 6; g.imageSmoothingQuality = 'high'; g.fillStyle = '#f3e6c6'; g.fillRect(-S / 2, -S / 2, S, S); m.forEach(([c, k], i) => { const x = -S / 2 + (i % 6 + .5) * s, y = -S / 2 + ((i / 6 | 0) + .5) * s, h = s / 2 - 1.5; g.beginPath(); g.rect(x - h, y - h, h * 2, h * 2); g.fillStyle = tone(TI[c], .62); g.fill(); line(g, 1.6); put(g, sprite('bit' + k, A['bit_' + (k + 1)], 46, 46, TI[c]), x, y); }); };
+const mosaicOf = (g, m) => { const s = S / 6; g.imageSmoothingQuality = 'high'; g.fillStyle = '#f3e6c6'; g.fillRect(-S / 2, -S / 2, S, S); m.forEach(([c, k], i) => { const x = -S / 2 + (i % 6 + .5) * s, y = -S / 2 + ((i / 6 | 0) + .5) * s, h = s / 2 - 1.5; g.beginPath(); g.rect(x - h, y - h, h * 2, h * 2); g.fillStyle = tone(TI[c], .62); g.fill(); line(g, 1.6); put(g, bit(k, c), x, y); }); };
 export default (api, W) => {
   const { bits } = api, P = place((g, X) => { g.imageSmoothingQuality = 'high'; ground(g, A.bg, X); const l = g.createLinearGradient(0, C[1] - S / 2, 0, C[1] - S / 2 + 18); l.addColorStop(0, 'rgba(12,6,4,.55)'); l.addColorStop(1, 'rgba(12,6,4,0)'); g.fillStyle = l; g.fillRect(C[0] - S / 2, C[1] - S / 2, S, 18); }, { lamps: () => [[215, 380, 270, .95], [215, 780, 240, .6]] });
   const w = S / 4 - 6, rim = (g, x, y) => rr(g, x - w / 2 + 1, y - w / 2 + 1, w - 2, w - 2, 9);
