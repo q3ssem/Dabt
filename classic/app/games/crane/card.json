@@ -1,9 +1,9 @@
 {
   "id": "crane", "name": "رافعة الحاويات", "brief": "رتّب الحاويات بأقل عدد من النقلات", "world": "port", "order": 8, "ver": "1.0.1",
   "tags": ["منطق", "تخطيط", "ترتيب", "رافعة", "مراحل"],
-  "uses": ["door/1", "type/1", "math/1", "sound/1", "paint/1", "round/1"],
+  "uses": ["door/1", "type/1", "math/1", "sound/1", "paint/1", "round/1", "hand/1", "props/1"],
   "looks": { "modern": "الحديث" },
   "save": 1, "label": { "count": "done", "of": 30 },
   "from": [{ "key": "mind-games:v1", "take": { "done": "done.crane", "seen": "seen.crane" } }],
-  "limit": { "kb": 70, "openMs": 1500 }
+  "limit": { "kb": 660, "openMs": 1500 }
 }

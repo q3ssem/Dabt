@@ -1,5 +1,7 @@
-// The small picture on the front page.
-import { wood } from '../../engines/paint/1/kit.js';
+// The small picture on the front page: the crane brings a container to the stack.
+const A = {}; await Promise.all(['bg', 'box', 'cart', 'grab'].map(async n => { const i = new Image(); i.src = new URL(`./art/${n}.webp`, import.meta.url).href; await i.decode(); A[n] = i; }));
+import { sky } from '../../engines/paint/1/scene.js';
 import { line } from '../../engines/paint/1/play.js';
-import { crate } from '../../engines/paint/1/scene.js';
-export default ['port', (g, n, S) => { wood(g, -70, -46, 140, 10, '#7f929b', { r: 1, up: false }); wood(g, -14, -50, 34, 15, '#e0a63c', { r: 3, up: false }); g.beginPath(); g.moveTo(-4, -36); g.lineTo(-4, -16); g.moveTo(10, -36); g.lineTo(10, -16); line(g, 2); crate(g, -19, -16, 44, 22, '#3a73ad', 1); crate(g, -56, 28, 44, 22, '#c8452e', 1); crate(g, -56, 6, 44, 22, '#e0a63c', 1); crate(g, 14, 28, 44, 22, '#4c8f5a', 1); }];
+import { tint } from '../../engines/hand/1.js';
+const HUE = {}, hue = c => HUE[c] ||= tint(A.box, c);
+export default ['port', (g, n) => { sky(g, { L: -70, R: 70, T: -54, B: 60, n }, 4, { sun: [-46, -22, 9], clouds: 0 }); g.imageSmoothingQuality = 'high'; g.drawImage(A.bg, 200, 1130, 1000, 814, -70, -54, 140, 114); g.drawImage(A.bg, 200, 797, 1000, 50, -70, -46, 140, 10); const b = (x, y, c) => { g.drawImage(hue(c), 9, 2, 323, 145, x, y, 46, 22); g.beginPath(); g.rect(x, y, 46, 22); line(g, 1.7); }; b(-60, 30, '#c8452e'); b(-60, 8, '#e0a63c'); b(12, 30, '#4c8f5a'); g.beginPath(); g.moveTo(-1, -40); g.lineTo(-1, -26); g.moveTo(11, -40); g.lineTo(11, -26); line(g, 2); g.drawImage(A.cart, 48, 58, 162, 62, -15, -53, 40, 15.3); b(-18, -21, '#3a73ad'); g.drawImage(A.grab, 7, 3, 305, 104, -21, -28, 52, 16); }];
