@@ -5,5 +5,5 @@
   "looks": { "modern": "الحديث" },
   "save": 1, "label": { "level": "top" },
   "from": [{ "key": "mind-games:v1", "take": { "lv": "lv.driver", "top": "top.driver", "times": "times.driver", "pace": "pace.driver", "seen": "seen.driver" } }],
-  "limit": { "kb": 760, "openMs": 1500 }
+  "limit": { "kb": 1000, "openMs": 1500 }
 }

@@ -5,23 +5,16 @@ import { view } from '../../engines/paint/1/core.js';
 import { line, fade, INK, shade, glow, sheet, rng } from '../../engines/paint/1/kit.js';
 import { art, board } from '../../engines/hand/1.js';
 import { HALF, LEG, JOIN, bend } from './rules.js';
-const BUSH = ['bush_1', 'bush_2', 'bush_3'], ROCK = ['rock_1', 'rock_2', 'rock_3'], EDGE = ['edge_1', 'edge_2', 'edge_3', 'edge_4'], HOME = [1, 2, 3, 4, 5, 6].map(n => 'block_' + n), DUST = ['dust_1', 'dust_2', 'dust_3'];
-const A = await art('sand', 'road', 'line', 'car', 'plate', 'post', 'palm', ...BUSH, ...ROCK, ...EDGE, ...HOME, ...DUST);
-/* what grows and stands in each kind of place: [pictures, how many, size from, to, room it needs] */
-const PLACES = [
-  { wash: null, set: [[['palm'], 11, 54, 78, .42], [BUSH, 7, 36, 50, .5], [ROCK, 3, 34, 46, .5]] },
-  { wash: 'rgba(222,196,160,.4)', set: [[HOME, 9, 78, 92, .56], [['palm'], 5, 46, 60, .42], [BUSH, 3, 32, 40, .5]] },
-  { wash: 'rgba(150,170,84,.3)', set: [[['block_6', 'block_5'], 4, 84, 96, .56], [['palm'], 6, 50, 66, .42], [BUSH, 10, 36, 52, .5]] },
-  { wash: 'rgba(196,138,92,.24)', set: [[ROCK, 11, 38, 66, .5], [BUSH, 5, 34, 46, .5], [['palm'], 3, 48, 60, .42]] }
-];
-const TAU = Math.PI * 2;
+const EDGE = ['edge_1', 'edge_2', 'edge_3', 'edge_4'], DUST = ['dust_1', 'dust_2', 'dust_3'];
+/* the lands of the road, each with its two painted scenes; the small ones also go to the other lands to fill what is left */
+const LANDS = ['oasis', 'village', 'orchard', 'rocks', 'wadi', 'palms'].map(n => [n + '_1', n + '_2']), SMALL = { oasis: ['oasis_2', 'orchard_2'], village: ['oasis_2', 'orchard_2'], orchard: ['orchard_2', 'oasis_2', 'wadi_2'], rocks: ['rocks_2', 'orchard_2'], wadi: ['wadi_2', 'orchard_2'], palms: ['oasis_2', 'orchard_2', 'rocks_2'] };
+const A = await art('sand', 'road', 'line', 'car', 'car_lit', 'plate', 'post', ...LANDS.flat(), ...EDGE, ...DUST);
 /** one piece of the road with its land. It goes JOIN beyond both ends, and its foot fades out over the piece before it, so that no seam shows */
 function scene(l, X) {
   const top = -JOIN, h = LEG + 2 * JOIN, foot = LEG + JOIN, w = X.R - X.L + 4, k = Math.min(2.6, view.k * view.s), px = y => bend(l.kind, l.turn, LEG - y);
   return sheet(w, h, k, g => {
-    g.translate(-X.L + 2, -top); g.imageSmoothingQuality = 'high'; const R = rng(l.n * 97 + 13), kind = PLACES[(l.n >> 1) % PLACES.length], sw = 630 / 2.625, sh = 725 / 2.625;
+    g.translate(-X.L + 2, -top); g.imageSmoothingQuality = 'high'; const R = rng(l.n * 97 + 13), land = LANDS[l.n % LANDS.length], sw = 1000 / 2.625, sh = 980 / 2.625;
     for (let i = Math.floor(X.L / sw) - 1; i * sw < X.R; i++) for (let j = -1; j * sh < foot; j++) { g.save(); g.translate(i * sw + (i & 1 ? sw : 0), j * sh + (j & 1 ? sh : 0)); g.scale(i & 1 ? -1 : 1, j & 1 ? -1 : 1); g.drawImage(A.sand, 0, 0, sw + .4, sh + .4); g.restore(); }
-    if (kind.wash) { g.fillStyle = kind.wash; g.fillRect(X.L - 2, top, w, h); }
     /* the road: one ribbon, laid with the painted cloth */
     const L = []; for (let y = foot + 40; y > top - 40; y -= 8) L.push([px(y), y]); const way = () => { g.beginPath(); L.forEach(p => g.lineTo(...p)); }, lay = (n, c) => { way(); g.lineWidth = n; g.strokeStyle = c; g.stroke(); }; g.lineJoin = 'round'; g.lineCap = 'butt';
     lay(HALF * 2 + 26, 'rgba(120,78,44,.16)'); lay(HALF * 2 + 15, '#dcb27a'); lay(HALF * 2 + 4.4, fade(INK, .85));
@@ -31,15 +24,16 @@ function scene(l, X) {
     /* grass on both edges */
     const paint = (n, x, y, s, turn = 0) => { const i = A[n], r = i.height / i.width; g.save(); g.translate(x, y); if (turn) g.rotate(turn); g.drawImage(i, -s / 2, -s * r / 2, s, s * r); g.restore(); };
     for (let y = top; y < foot; y += 26 + R() * 40) for (const s of [-1, 1]) if (R() < .62) paint(EDGE[R() * 4 | 0], px(y) + s * (HALF + 13 + R() * 9), y, 30 + R() * 20);
-    /* the rest finds its own room: off the road, clear of each other. The wide sides of a tablet get their share */
-    const kept = [], more = Math.max(1, (X.R - X.L) / 430);
-    for (const [names, n, a, b, room] of kind.set) for (let i = 0, tries = 0; i < n * more && tries < 400; tries++) { const s = a + R() * (b - a), r = s * room, x = X.L + 6 + R() * (X.R - X.L - 12), y = JOIN + r + R() * (LEG - 2 * JOIN - 2 * r); if ([-r, -r / 2, 0, r / 2, r].some(d => Math.abs(x - px(y + d)) < HALF + 14 + r) || kept.some(q => Math.hypot(q[0] - x, q[1] - y) < q[2] + r + 5)) continue; kept.push([x, y, r, names[R() * names.length | 0], s]); i++; }
-    kept.sort((p, q) => p[1] - q[1]); for (const [x, y, r, n, s] of kept) { const flat = n.startsWith('block'); shade(g, x + (flat ? 5 : 6), y + (n === 'palm' ? 9 : flat ? 7 : s * .3), flat ? s * .56 : s * .46, flat ? s * .56 : n === 'palm' ? s * .42 : s * .16, .34); paint(n, x, y, s, n === 'palm' ? R() * TAU : 0); }
+    /* the scenes stand close to the road, first the large ones where the road leaves them the most room, then the small ones in what is left. What does not fit goes on beyond the edge of the screen */
+    const kept = [], near = (s, y, h) => { let e = 0; for (let q = -h / 2; q <= h / 2; q += 12) e = Math.max(e, s * (px(y + q) - 215)); return 215 + s * (e + HALF + 13); };
+    const put1 = (n, k, sides, least) => { const i = A[n], w = i.width / 2.625 * k, h = i.height / 2.625 * k; let best = null; for (let t = 0; t < 46; t++) { const s = sides[t % sides.length], y = JOIN + h / 2 + R() * Math.max(1, LEG - 2 * JOIN - h), x = near(s, y, h) + s * w / 2; if (kept.some(q => Math.abs(q[0] - x) < (q[2] + w) / 2 - 8 && Math.abs(q[1] - y) < (q[3] + h) / 2 - 6)) continue; const seen = s > 0 ? (X.R - (x - w / 2)) / w : (x + w / 2 - X.L) / w, v = Math.min(1, seen) + R() * .12; if (seen > least && (!best || v > best[4])) best = [x, y, w, h, v]; } if (best) { kept.push(best); const f = R() < .5; g.save(); g.translate(best[0], best[1]); if (f) g.scale(-1, 1); g.drawImage(i, -best[2] / 2, -best[3] / 2, best[2], best[3]); g.restore(); } return best; };
+    const a = R() < .5 ? -1 : 1, two = [land[0], land[1]]; put1(two[0], .92, [a], .5); put1(two[1], .92, [-a], .5); put1(two[0], .8, [-a], .55) || put1(two[1], .85, [a, -a], .5); put1(two[1], .8, [a, -a], .55);
+    const fill = SMALL[land[0].slice(0, -2)]; for (let i = 0; i < 9 * Math.max(1, (X.R - X.L) / 430); i++) put1(fill[R() * fill.length | 0], .5 + R() * .45, [-1, 1], .6);
     g.globalCompositeOperation = 'destination-out'; const f = g.createLinearGradient(0, foot - 2 * JOIN, 0, foot); f.addColorStop(0, 'rgba(0,0,0,0)'); f.addColorStop(1, '#000'); g.fillStyle = f; g.fillRect(X.L - 2, foot - 2 * JOIN, w, 2 * JOIN + 1); g.globalCompositeOperation = 'source-over';
   });
 }
 const plate = q => pic(`dp${q.k}${q.c}`, 74, 74, g => { g.imageSmoothingQuality = 'high'; g.drawImage(A.plate, 10, 6, 300, 309, -36, -37, 72, 74); shape(g, q.k, 0, 0, 17.5, PAINTS[q.c], 2.4); }, 1);
-const body = () => pic('car top', 60, 118, g => { g.imageSmoothingQuality = 'high'; g.drawImage(A.car, -28.5, -57, 57, 114); }, 1);
+const body = lit => pic('car top' + (lit ? ' lit' : ''), 60, 118, g => { g.imageSmoothingQuality = 'high'; g.drawImage(lit ? A.car_lit : A.car, -28.5, -57, 57, 114); }, 1);
 export default (api, W) => {
   const { bits } = api, made = new Map(); let puffs = [], puffed = 0, size = '';
   const X = () => ({ L: view.L, R: view.R, T: view.T, B: view.B });
@@ -48,7 +42,7 @@ export default (api, W) => {
   const head = i => W.d + W.y - (i + 1) * LEG;
   function land(g) { const a = Math.max(0, Math.floor((W.d + W.y - view.B) / LEG)), b = Math.floor((W.d + W.y - view.T + JOIN) / LEG); for (let i = a; i <= b; i++) g.drawImage(get(i), view.L - 2, head(i) - JOIN, view.R - view.L + 4, LEG + 2 * JOIN); if (head(b) > view.T - 500) get(b + 1); for (const i of made.keys()) if (i < a) made.delete(i); }
   function car(g, now, a) {
-    const calm = api.calm; g.save(); if (a < 1) g.globalAlpha = a; g.translate(W.car, W.y); g.rotate(W.lean + (W.out && !calm ? Math.sin(now / 28) * .025 : 0)); shade(g, 4, 6, 31, 55, .42); put(g, body(), 0, 0); g.restore();
+    const calm = api.calm; g.save(); if (a < 1) g.globalAlpha = a; g.translate(W.car, W.y); g.rotate(W.lean + (W.out && !calm ? Math.sin(now / 28) * .025 : 0)); shade(g, 4, 6, 31, 55, .42); put(g, body(api.night), 0, 0); g.restore();
   }
   function lamps(g) { g.save(); g.globalCompositeOperation = 'lighter'; g.translate(W.car, W.y); g.rotate(W.lean); for (const s of [-1, 1]) { for (let i = 0; i < 9; i++) glow(g, s * (17 + i * 2.6), -62 - i * 17, 19 + i * 5, '#ffdc9c', .3 * (1 - i / 9.5)); glow(g, s * 20, 42, 12, '#ff5a36', .55); } g.restore(); }
   return {
