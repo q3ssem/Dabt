@@ -1,6 +1,1 @@
-/* keys/1: how the painted keys, their tray and the title's plate look. It comes after the engine's own sheet */
-.key{display:block;pointer-events:none;-webkit-user-drag:none;filter:drop-shadow(0 2px 2px #1c0e0a66)}
-button:active>.key{transform:scale(.9)}
-.plate{background:none!important;box-shadow:none!important;border-radius:0!important;border:0 solid;border-image:var(--title) 46 fill/14px;color:#3a2416!important;text-shadow:none!important}
-.tray{border:0 solid;border-image:var(--tray) 0 140 fill/0 54px;background:none!important;box-shadow:none!important}
-.tray button span,.tb span{color:#fff1d2!important;text-shadow:0 1px 2px #2a1208!important;font-weight:700;font-size:12.5px;line-height:1.1;white-space:nowrap}
+.key{display:block;pointer-events:none;-webkit-user-drag:none;filter:drop-shadow(0 2px 2px #1c0e0a66)}button:active>.key{transform:scale(.9)}.plate{background:none!important;box-shadow:none!important;border-radius:0!important;border:0 solid;border-image:var(--title) 46 fill/14px;color:#3a2416!important;text-shadow:none!important}.tray{border:0 solid;border-image:var(--tray) 0 140 fill/0 54px;background:none!important;box-shadow:none!important}.tray button span,.tb span{color:#fff1d2!important;text-shadow:0 1px 2px #2a1208!important;font-weight:700;font-size:12.5px;line-height:1.1;white-space:nowrap}

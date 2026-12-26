@@ -1,12 +1,1 @@
-/* the pieces of this puzzle */
-.wat{position:absolute;left:-400px;right:-400px;top:200px;height:570px;background-size:256px}
-.wat.two{background-size:340px;opacity:.38;mix-blend-mode:soft-light;top:160px;height:640px}
-.river #say{top:302px}
-[data-t=night] #sc>img.isl{filter:brightness(.72) sepia(.25)}
-canvas.raft{position:absolute;inset:0;width:430px;height:932px;z-index:5;touch-action:none}
-[data-t=night] canvas.raft{filter:brightness(.84) saturate(.94)}[data-t=night] #sc>img.dk{filter:brightness(.6)}
-.lamp{position:absolute;width:120px;height:120px;z-index:6;pointer-events:none;background:radial-gradient(#ffc96a66,#ffb84a22 45%,#ffb84a00 70%);mix-blend-mode:screen}
-.rules{position:absolute;left:0;right:0;top:109px;z-index:7;display:flex;justify-content:center;gap:5px;pointer-events:none}
-.rules span{display:flex;align-items:center;gap:0;padding:1px 6px;border-radius:16px;background:#fff6e2e6;box-shadow:0 1px 4px #0005}
-#sc .rules img{position:static;width:30px;height:30px}.rules span::before{content:"";order:1;border:5px solid transparent;border-left:7px solid #b3361f;border-right:0;margin:0 1px 0 2px}.rules img:last-child{order:2}
-#sc{--tb:839px} /* the row of the banks ends lower here */
+.wat{position:absolute;left:-400px;right:-400px;top:200px;height:570px;background-size:256px}.wat.two{background-size:340px;opacity:.38;mix-blend-mode:soft-light;top:160px;height:640px}.river #say{top:302px}[data-t=night] #sc>img.isl{filter:brightness(.72) sepia(.25)}canvas.raft{position:absolute;inset:0;width:430px;height:932px;z-index:5;touch-action:none}[data-t=night] canvas.raft{filter:brightness(.84) saturate(.94)}[data-t=night] #sc>img.dk{filter:brightness(.6)}.lamp{position:absolute;width:120px;height:120px;z-index:6;pointer-events:none;background:radial-gradient(#ffc96a66,#ffb84a22 45%,#ffb84a00 70%);mix-blend-mode:screen}.rules{position:absolute;left:0;right:0;top:109px;z-index:7;display:flex;justify-content:center;gap:5px;pointer-events:none}.rules span{display:flex;align-items:center;gap:0;padding:1px 6px;border-radius:16px;background:#fff6e2e6;box-shadow:0 1px 4px #0005}#sc .rules img{position:static;width:30px;height:30px}.rules span:before{content:"";order:1;border:5px solid transparent;border-left:7px solid #b3361f;border-right:0;margin:0 1px 0 2px}.rules img:last-child{order:2}#sc{--tb:839px}

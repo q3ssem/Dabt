@@ -8,6 +8,14 @@
 <meta name="theme-color" content="#f8f1e2">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="core/app.webmanifest"><link rel="icon" href="core/art/app-180.png"><link rel="apple-touch-icon" href="core/art/app-180.png">
+<script>/* the list of games and the first picture are asked for at once, not after the scripts */
+self.__list = fetch('app.json', { cache: 'no-cache' }).then(r => r.json()); self.__list.catch(() => {});
+{ let t = ''; try { t = JSON.parse(localStorage.getItem('app:v1:set')).theme; } catch {} const n = t === 'dark' || t !== 'light' && matchMedia('(prefers-color-scheme:dark)').matches; if (t !== 'sun') { const l = document.createElement('link'); l.rel = 'preload'; l.as = 'image'; l.href = `core/art/cover${n ? '-n' : ''}.webp`; document.head.append(l); } }
+</script>
+<link rel="modulepreload" href="core/app.js">
+<link rel="modulepreload" href="core/chunk-NLJ45ASO.js">
+<link rel="modulepreload" href="core/chunk-K4GI65MH.js">
+<link rel="modulepreload" href="core/chunk-E66TO45Q.js">
 <link rel="stylesheet" href="engines/type/1/type.css">
 <link rel="stylesheet" href="core/style.css">
 </head>

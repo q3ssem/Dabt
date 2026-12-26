@@ -1,8 +1,1 @@
-/* the pieces of this puzzle */
-.vane{position:absolute;width:60px;height:60px;z-index:3}
-[data-t=night] .vane img,[data-t=night] #sc>img.nt{filter:brightness(.86)}
-.vane svg{position:absolute;inset:0;overflow:visible;fill:none;stroke:#ffcf4a;stroke-width:4;stroke-linecap:round;filter:drop-shadow(0 1px 1px #0009)}.vane svg .h{fill:#ffcf4a;stroke:#5b3410;stroke-width:1}
-.trail{position:absolute;inset:0;width:430px;height:932px;z-index:4;pointer-events:none;fill:none;stroke-linecap:round;stroke-linejoin:round}
-#t1{stroke:#4a241266;stroke-width:6}#t2{stroke:#fff0c0;stroke-width:3;stroke-dasharray:7 6}
-.door{transition:clip-path .7s cubic-bezier(.4,0,.2,1);clip-path:inset(0)}.door.up{clip-path:inset(0 0 58% 0);transition-delay:.15s}
-.shade{filter:brightness(0)}
+.vane{position:absolute;width:60px;height:60px;z-index:3}[data-t=night] .vane img,[data-t=night] #sc>img.nt{filter:brightness(.86)}.vane svg{position:absolute;inset:0;overflow:visible;fill:none;stroke:#ffcf4a;stroke-width:4;stroke-linecap:round;filter:drop-shadow(0 1px 1px #0009)}.vane svg .h{fill:#ffcf4a;stroke:#5b3410;stroke-width:1}.trail{position:absolute;inset:0;width:430px;height:932px;z-index:4;pointer-events:none;fill:none;stroke-linecap:round;stroke-linejoin:round}#t1{stroke:#4a241266;stroke-width:6}#t2{stroke:#fff0c0;stroke-width:3;stroke-dasharray:7 6}.door{transition:clip-path .7s cubic-bezier(.4,0,.2,1);clip-path:inset(0)}.door.up{clip-path:inset(0 0 58% 0);transition-delay:.15s}.shade{filter:brightness(0)}
