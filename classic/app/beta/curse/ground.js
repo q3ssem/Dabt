@@ -16,5 +16,5 @@ export function ways(d, N = 5) {
       for (let v = -1; v < 2; v++) for (let u = -1; u < 2; u++) { const x = c % W + u, y = (c / W | 0) + v, n = y * W + x; if (!u && !v || x < 0 || y < 0 || x >= W || y >= H || !ok[n]) continue; const e = D[c] + Math.hypot(u, v) * N * (1 + 2.5 * Math.max(0, 1 - D0[n] / WIDE)); if (e < D[n] - .01) { D[n] = e; P[n] = c; heap.push([e + Math.hypot(x * N - gx, y * N - gy), n]); } } }
     if (P[goal] < 0) return []; const L = [end]; for (let c = goal; c !== s; c = P[c]) L.unshift(at(c)); const o = []; let a = from, i = 0; while (i < L.length) { let j = L.length - 1; while (j > i && !clear(a, L[j])) j--; o.push(L[j]); a = L[j]; i = j + 1; } return o;
   };
-  route.room = room; return route;
+  route.room = room; route.near = (x, y) => at(near(x, y)); return route;
 }
