@@ -6,7 +6,7 @@ const none = new Proxy(function () {}, { get: (t, k) => k === Symbol.toPrimitive
 globalThis.window = globalThis.self = globalThis; globalThis.addEventListener ||= () => {}; Object.assign(globalThis, { innerWidth: 390, innerHeight: 760, devicePixelRatio: 1 });
 globalThis.document = none; globalThis.door = { settings: { theme: 'light', calm: false }, on() {}, init: {}, url: u => u };
 globalThis.Path2D = C ? C.Path2D : class { };
-globalThis.Image = C ? class extends C.Image { set src(u) { super.src = readFileSync(fileURLToPath(u)); } get src() { return super.src; } } : class { height = 100; width = 50; set src(u) { queueMicrotask(() => this.onload?.()); } };
+globalThis.Image = C ? class extends C.Image { set src(u) { this.file = String(u); super.src = readFileSync(fileURLToPath(u)); } get src() { return super.src; } } : class { height = 100; width = 50; set src(u) { queueMicrotask(() => this.onload?.()); } };
 Object.defineProperty(globalThis, 'performance', { value: { now: () => 0 }, writable: true, configurable: true });
 (0, eval)(PY.match(/^CLOCK = "(.*)"$/m)[1]); (0, eval)('(' + PY.match(/^PROBE = """([\s\S]*?)"""$/m)[1] + ')')();
 const APP = new URL('../../../app/beta/curse/', import.meta.url), { place } = await import(new URL('place.js', APP));
