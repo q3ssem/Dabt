@@ -1,27 +1,21 @@
 // The old quay, in plain shapes until its painting comes. A trial of the way a stage goes, not a page of the story.
+import { walkTo, loadCrew } from '../crew/crew.js';
 const box = (g, x, y, w, h, r, c, o = '#3a2414', l = 3) => { g.beginPath(); g.roundRect(x, y, w, h, r); g.fillStyle = c; g.fill(); if (l) { g.strokeStyle = o; g.lineWidth = l; g.stroke(); } };
 const SKY = ['#ffe9c4', '#a9dfe2', '#0a1a28', '#1e4654'];
 /** the handle of the wheel, lying down, its middle at zero */
 const handle = g => { g.lineCap = 'round'; g.strokeStyle = '#4a2d12'; g.lineWidth = 11; g.beginPath(); g.moveTo(-17, 8); g.lineTo(15, -8); g.stroke(); g.strokeStyle = '#c98a3c'; g.lineWidth = 6; g.stroke(); g.fillStyle = '#8f9aa0'; g.strokeStyle = '#33393c'; g.lineWidth = 2.5; g.beginPath(); g.arc(17, -9, 7.5, 0, 7); g.fill(); g.stroke(); };
-function person(g, api, o, big) {
-  const s = api.size(o.y) * (big ? 1 : .68), n = api.night, sw = Math.sin(o.step * Math.PI) * o.go, bob = Math.abs(Math.cos(o.step * Math.PI)) * 4 * o.go + (api.calm ? 0 : Math.sin(api.t * 2 + (big ? 0 : 1)) * 1.1 * (1 - o.go)), c = big ? ['#c2543a', '#7d2f1e', '#f3e3c3'] : ['#e9a92b', '#8d5c0c', '#5b3a20'];
-  g.save(); g.translate(o.x, o.y); g.scale(s * o.face * -1, s); g.fillStyle = 'rgba(0,0,0,.24)'; g.beginPath(); g.ellipse(0, 2, 31, 9, 0, 0, 7); g.fill(); g.strokeStyle = '#2c1a10'; g.lineWidth = 3.4; g.lineCap = g.lineJoin = 'round';
-  for (const k of [-1, 1]) { g.save(); g.translate(k * 8, -30); g.rotate(sw * k * .55); g.fillStyle = '#4a3527'; g.beginPath(); g.roundRect(-6.5, 0, 13, 27, 5); g.fill(); g.stroke(); g.fillStyle = '#2f2018'; g.beginPath(); g.roundRect(-11, 21, 19, 10, 5); g.fill(); g.stroke(); g.restore(); }
-  g.translate(0, -bob); g.fillStyle = c[0]; g.beginPath(); g.moveTo(-26, -20); g.quadraticCurveTo(-27, -72, -13, -99); g.lineTo(13, -99); g.quadraticCurveTo(27, -72, 26 + sw * 4, -20); g.quadraticCurveTo(0, -11, -26, -20); g.fill(); g.stroke(); g.strokeStyle = c[1]; g.lineWidth = 6; g.beginPath(); g.moveTo(-21, -56); g.quadraticCurveTo(0, -49, 22, -56); g.stroke();
-  g.strokeStyle = '#2c1a10'; g.lineWidth = 3.4; g.save(); g.translate(-3, -88); g.rotate(-sw * .6 + .08); g.fillStyle = c[1]; g.beginPath(); g.roundRect(-7, -3, 14, 43, 7); g.fill(); g.stroke(); g.fillStyle = '#eec39a'; g.beginPath(); g.arc(0, 43, 6.5, 0, 7); g.fill(); g.stroke(); g.restore();
-  g.fillStyle = c[2]; g.beginPath(); g.arc(1, -121, 25, 0, 7); g.fill(); g.stroke(); if (big) { g.beginPath(); g.moveTo(12, -106); g.quadraticCurveTo(27, -88, 16, -76); g.quadraticCurveTo(4, -84, 0, -99); g.fill(); g.stroke(); }
-  g.fillStyle = '#f0c9a0'; g.beginPath(); g.ellipse(-6, -118, 16.5, 18, 0, 0, 7); g.fill(); g.stroke(); g.fillStyle = '#22140c'; const wink = !api.calm && api.t % 4.2 < .12 ? .15 : 1; for (const x of [-14, -2]) { g.beginPath(); g.ellipse(x, -119, 2.3, 3.4 * wink, 0, 0, 7); g.fill(); } g.lineWidth = 2.2; g.beginPath(); g.arc(-8, -112, 4.5, .4, 2.5); g.stroke(); g.restore();
-}
+const person = (g, api, o, n) => { g.save(); g.translate(o.x, o.y); g.scale(o.face, 1); walkTo(g, n, o, api.t, api.size(o.y), api.calm); g.restore(); };
 const DUO = { r: 0, n: 1 };
 export default {
+  load: () => loadCrew(['riwaa', 'nabdh']),
   name: 'الرصيف القديم', w: 1040, walk: [56, 990, 520, 690], from: [150, 610], gaze: 930,
   hello: [[DUO.r, 'البوابة هناك. لنرَ إن كانت تُفتح.'], [DUO.n, 'المكان ساكن أكثر من اللازم.']],
-  changed: [[DUO.n, 'انظري! الماء نزل، والبوابة ترتفع.'], [DUO.r, 'الطريق مفتوح. هيا.']],
+  changed: [[DUO.n, 'بيب! الماء نزل، والبوابة ترتفع.'], [DUO.r, 'الطريق مفتوح. هيا.']],
   items: { crank: { name: 'مقبض معدني', draw(g) { g.save(); g.translate(29, 30); g.scale(1.15, 1.15); handle(g); g.restore(); } } },
   spots: [
     { id: 'boat', box: [60, 400, 150, 90], stand: [170, 530], lines: [[[DUO.r, 'قارب مربوط من زمن. الحبل يبس عليه.']], [[DUO.n, 'لن يحملنا هذا.']]] },
     { id: 'mark', box: [262, 330, 84, 96], stand: [304, 530], lines: [[[DUO.r, 'خطوط على الجدار… أربعة. كل خط أعلى من الثاني.'], [DUO.n, 'كأن أحدًا كان يقيس الماء.']], [[DUO.r, 'أربعة خطوط للماء. سأتذكرها.']]] },
-    { id: 'net', box: [392, 440, 118, 78], stand: [452, 548], take: 'crank', cover: 'net', found: [[DUO.n, 'تحت الشبك شيء يلمع!']], taken: [[DUO.r, 'مقبض معدني. من أي آلة سقط؟']], lines: [[[DUO.r, 'شبك قديم، ولا شيء غيره.']]] },
+    { id: 'net', box: [392, 440, 118, 78], stand: [452, 548], take: 'crank', cover: 'net', found: [[DUO.n, 'بيب! تحت الشبك شيء يلمع.']], taken: [[DUO.r, 'مقبض معدني. من أي آلة سقط؟']], lines: [[[DUO.r, 'شبك قديم، ولا شيء غيره.']]] },
     { id: 'desk', box: [588, 384, 156, 134], stand: [664, 552], play: 'p01.0', needs: 'crank', lack: [[DUO.r, 'نموذج صغير للميناء، وفيه ماء حقيقي.'], [DUO.n, 'هنا ثقب. كان فيه مقبض.']], have: [[DUO.n, 'المقبض الذي وجدناه! اختاريه من الحقيبة.']], fits: [[DUO.r, 'دخل في مكانه. لنرَ ما الذي يحركه.']], after: [[DUO.r, 'النموذج يعمل، والبوابة تتبعه.']] },
     { id: 'gate', box: [856, 236, 150, 270], stand: [916, 532], exit: [932, 520], shut: [[DUO.r, 'بوابة حديد، ولا قفل فيها.'], [DUO.n, 'السلاسل تنزل تحت الأرض… إلى الطاولة تلك.']] }
   ],
@@ -50,6 +44,6 @@ export default {
     // what is near catches the light
     for (const p of this.spots) { if (!api.seen(p) || api.busy) continue; const c = api.close(p); if (c <= 0) continue; const x = p.box[0] + p.box[2] / 2, y = p.box[1] - 14 + Math.sin(api.t * 3) * 3; g.globalAlpha = c; g.fillStyle = '#ffd84d'; g.strokeStyle = '#5b3a0c'; g.lineWidth = 2.5; g.beginPath(); g.arc(x, y, 7, 0, 7); g.fill(); g.stroke(); g.globalAlpha = 1; }
     if (api.ring) { const r = api.ring; g.globalAlpha = 1 - r.t; g.strokeStyle = '#fff6da'; g.lineWidth = 4; g.beginPath(); g.ellipse(r.x, r.y, 14 + r.t * 24, 6 + r.t * 10, 0, 0, 7); g.stroke(); g.globalAlpha = 1; }
-    for (const [p, b] of [[api.A, true], [api.B, false]].sort((a, b) => a[0].y - b[0].y)) person(g, api, p, b);
+    for (const [p, b] of [[api.A, 'riwaa'], [api.B, 'nabdh']].sort((a, b) => a[0].y - b[0].y)) person(g, api, p, b);
   }
 };

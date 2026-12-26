@@ -1,9 +1,10 @@
 // The ladder of the tide in plain shapes, until its painting comes: terraces seen from above and a little in front, and a sea that rises and falls between them.
-import * as R from './rules.js'; import SAY from './text.js'; import { clamp, rr } from '../../../../engines/lab/3/kit.js';
+import * as R from './rules.js'; import SAY from './text.js'; import { stand, loadCrew } from '../crew/crew.js'; import { clamp, rr } from '../../../../engines/lab/3/kit.js';
 const C = 56, RH = 50, Z = 10, X0 = 19, Y0 = 152, BAR = { x: 84, y: 590, w: 262 }, col = c => c % R.W, row = c => c / R.W | 0;
 const LAND = { day: ['#7fb0a8', '#e3c48c', '#eed7a4', '#d6c6a6', '#b7c98a', '#94b571'], night: ['#24474d', '#8c7550', '#9d8860', '#857a68', '#64794f', '#4c6a42'] };
 const SIDE = { day: ['#5f8f88', '#b28f58', '#bfa06b', '#a08f70', '#8c7a55', '#7d6c4c'], night: ['#173238', '#574729', '#625232', '#524a3c', '#4b4330', '#40392a'] };
-const SEA = { day: ['#4db9c4', '#8fe0df', '#ffffff'], night: ['#11424f', '#2b7480', '#bfe9ea'] }, WHO = [{ c: '#c2543a', d: '#7d2f1e', k: '#fff3dd', t: 46, w: 15 }, { c: '#e9a92b', d: '#8d5c0c', k: '#33261a', t: 30, w: 13 }];
+const SEA = { day: ['#4db9c4', '#8fe0df', '#ffffff'], night: ['#11424f', '#2b7480', '#bfe9ea'] }, WHO = [{ c: '#c2543a', d: '#7d2f1e', t: 66, w: 15 }, { c: '#e9a92b', d: '#8d5c0c', t: 46, w: 13 }];
+const NAMES = ['riwaa', 'nabdh'], look = [1, 1];
 const notch = i => BAR.x + BAR.w * i / 3;
 function scene(g, b, api) { const nt = api.night, q = g.createLinearGradient(0, b.y, 0, b.y + b.h), S = SEA[nt ? 'night' : 'day']; q.addColorStop(0, nt ? '#0c2f3b' : '#9fdcdc'); q.addColorStop(1, nt ? '#0a2630' : '#56bcc6'); g.fillStyle = q; g.fillRect(b.x, b.y, b.w, b.h); g.strokeStyle = S[2]; g.globalAlpha = nt ? .08 : .3; g.lineWidth = 2; g.lineCap = 'round'; for (let i = 0; i < 46; i++) { const x = b.x + (i * 137 % 997) / 997 * b.w, y = b.y + (i * 71 % 53) / 53 * b.h, w = 8 + i * 7 % 13; g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + w / 2, y - 4, x + w, y); g.stroke(); } g.globalAlpha = 1; }
 function make(api) {
@@ -40,8 +41,8 @@ function make(api) {
     g.restore();
   };
   const ring = (g, c, color, w = 3, r = 0) => { const x = X0 + col(c) * C, y = top(c); g.strokeStyle = color; g.lineWidth = w; rr(g, x + 3 - r, y + 3 - r, C - 6 + r * 2, RH - 6 + r * 2, 9); g.stroke(); };
-  const man = (g, i, x, y, hop, nt) => { const q = WHO[i]; g.save(); g.translate(x, y); g.fillStyle = 'rgba(0,0,0,.26)'; g.beginPath(); g.ellipse(0, 3, q.w, 6, 0, 0, 7); g.fill(); g.translate(0, -hop); g.lineWidth = 2.4; g.strokeStyle = nt ? '#0d0b08' : '#3a2414'; const t = q.t; g.fillStyle = q.c; g.beginPath(); g.moveTo(-q.w, 0); g.quadraticCurveTo(-q.w * .8, -t * .62, 0, -t * .7); g.quadraticCurveTo(q.w * .8, -t * .62, q.w, 0); g.quadraticCurveTo(0, 6, -q.w, 0); g.fill(); g.stroke(); g.fillStyle = q.d; g.beginPath(); g.arc(0, -t * .74, 10.5, 0, 7); g.fill(); g.stroke(); g.fillStyle = '#f0c9a0'; g.beginPath(); g.ellipse(0, -t * .74 + 1.5, 7, 7.4, 0, 0, 7); g.fill(); g.fillStyle = '#2a1a10'; for (const k of [-1, 1]) { g.beginPath(); g.arc(k * 2.8, -t * .74 + 1.5, 1.2, 0, 7); g.fill(); } g.restore(); };
-  const place = i => { if (!mv || mv.m[0] !== i) return [...mid(api.s[i + 1]), 0]; const n = mv.p.length - 1, f = Math.min(n, mv.k), a = Math.min(n - 1, Math.floor(f)), t = f - a, e = t * t * (3 - 2 * t), A = mid(mv.p[a]), B = mid(mv.p[a + 1]), up = Math.abs(h(mv.p[a]) - h(mv.p[a + 1])) > .5 ? 13 : 5; return [A[0] + (B[0] - A[0]) * e, A[1] + (B[1] - A[1]) * e, Math.sin(t * Math.PI) * up]; };
+  const man = (g, i, x, y, hop) => { g.save(); g.translate(x, y + 5); g.fillStyle = 'rgba(0,0,0,.26)'; g.beginPath(); g.ellipse(0, 0, WHO[i].w, 5.5, 0, 0, 7); g.fill(); g.translate(0, -hop); stand(g, NAMES[i], WHO[i].t, look[i]); g.restore(); };
+  const place = i => { if (!mv || mv.m[0] !== i) return [...mid(api.s[i + 1]), 0]; const n = mv.p.length - 1, f = Math.min(n, mv.k), a = Math.min(n - 1, Math.floor(f)), t = f - a, e = t * t * (3 - 2 * t), A = mid(mv.p[a]), B = mid(mv.p[a + 1]), _ = (look[i] = Math.sign(B[0] - A[0]) || look[i]), up = Math.abs(h(mv.p[a]) - h(mv.p[a + 1])) > .5 ? 13 : 5; return [A[0] + (B[0] - A[0]) * e, A[1] + (B[1] - A[1]) * e, Math.sin(t * Math.PI) * up]; };
   const bar = (g, nt, now) => {
     const on = R.manned(st(), api.s) || mv?.m[0] === 'w', want = hold?.n ?? null, x = BAR.x, y = BAR.y; g.save(); g.fillStyle = nt ? '#14262ce8' : '#fffaf0f2'; rr(g, x - 58, y - 32, BAR.w + 116, 76, 24); g.fill(); g.strokeStyle = on ? '#e2a63a' : nt ? '#ffffff22' : '#00000022'; g.lineWidth = on ? 3.5 : 2; g.stroke(); if (!on) g.globalAlpha = .5;
     g.lineCap = 'round'; g.strokeStyle = nt ? '#2f5560' : '#bfe3e2'; g.lineWidth = 12; g.beginPath(); g.moveTo(x, y); g.lineTo(x + BAR.w, y); g.stroke(); g.strokeStyle = nt ? '#5cc6bd' : '#1f93a1'; g.beginPath(); g.moveTo(x, y); g.lineTo(x + BAR.w * lv / 3, y); g.stroke();
@@ -77,10 +78,10 @@ function make(api) {
           if (up !== null && up !== api.s[0] && s.land[c] !== 'r') { const a = R.dry(s, c, api.s[0]), b = R.dry(s, c, up); if (a !== b) { g.fillStyle = a ? 'rgba(20,110,140,.45)' : 'rgba(255,225,130,.5)'; g.fillRect(X0 + x * C, top(c), C, RH); } }
           if (bad?.cells.includes(c)) { g.globalAlpha = clamp(bad.t * 1.6, 0, 1); ring(g, c, '#e0402b', 4.5); g.globalAlpha = 1; }
           if (glow && glow.m[1] === c && glow.m[0] !== 'w') ring(g, c, '#ffd84d', 4.5, Math.sin(now / 160) * 2); }
-        for (const i of [0, 1]) if (foot[i] === r) { const [x, y, hop] = P[i]; if (i === who && !mv && !api.busy) { g.strokeStyle = '#ffd84d'; g.lineWidth = 4; g.beginPath(); g.ellipse(x, y + 2, 21, 12, 0, 0, 7); g.stroke(); } man(g, i, x, y, hop, nt); }
+        for (const i of [0, 1]) if (foot[i] === r) { const [x, y, hop] = P[i]; if (i === who && !mv && !api.busy) { g.strokeStyle = '#ffd84d'; g.lineWidth = 4; g.beginPath(); g.ellipse(x, y + 2, 21, 12, 0, 0, 7); g.stroke(); } man(g, i, x, y, hop); }
       }
       bar(g, nt, now);
     }
   };
 }
-export default { sounds: ['creak', 'dull', 'hit', 'wave'], color: { day: '#8fd4d6', night: '#0b2a35' }, top: 92, bottom: 638, scene, make };
+export default { load: () => loadCrew(NAMES), sounds: ['creak', 'dull', 'hit', 'wave'], color: { day: '#8fd4d6', night: '#0b2a35' }, top: 92, bottom: 638, scene, make };
