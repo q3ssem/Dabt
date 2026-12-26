@@ -1,9 +1,9 @@
 {
-  "id": "balance", "name": "ميزان الميناء", "brief": "علّق الصناديق حتى تستوي العارضة", "world": "port", "order": 3, "ver": "1.0.0",
+  "id": "balance", "name": "ميزان الميناء", "brief": "علّق الصناديق حتى تستوي العارضة", "world": "port", "order": 3, "ver": "2.0.0",
   "tags": ["منطق", "حساب", "وزن", "توازن", "صناديق", "مراحل"],
-  "uses": ["door/1", "type/1", "math/1", "sound/1", "paint/1", "round/1"],
+  "uses": ["door/1", "type/1", "math/1", "sound/1", "paint/1", "round/1", "hand/1", "props/1"],
   "looks": { "modern": "الحديث" },
   "save": 1, "label": { "count": "done", "of": 30 },
   "from": [{ "key": "mind-games:v1", "take": { "done": "done.balance", "seen": "seen.balance" } }],
-  "limit": { "kb": 40, "openMs": 1500 }
+  "limit": { "kb": 460, "openMs": 1500 }
 }
